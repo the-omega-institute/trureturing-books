@@ -147,6 +147,63 @@ $$
 
 由此可作手工推导（ARGUED）：在 $C\succ0$ 的前提下，$H\succeq0$ 恰等价于 $S\succeq0$。一向由配方直接得出；另一向在每个固定 $x$ 的极小点检验 $H$。因此正定背景不会掩盖经过消元的负残差，但检验残差需要保留跨块读数 $B$。
 
+有限维定理中的“最小值实际达到”在无限谱下需要单独证明。即使正则化后的 Schur 读数收敛，内部响应也可能逃出原希尔伯特空间。
+
+::: {.example #ex-ou-appb-finite-schur-unattained title="有限 Schur 能量与未取得的下确界"}
+以下是手工推导（`ARGUED`）。在实希尔伯特空间 $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb R)$ 上，取标准基 $e_n$，令 $Ce_n=n^{-2}e_n$、$b=(n^{-2})_{n\ge1}$。算子 $C$ 有界、自伴且核为零；截断到前 $N$ 个坐标的有限秩算子 $C_N$ 满足 $\|C-C_N\|_{\mathrm{op}}=(N+1)^{-2}$，故 $C$ 紧。对 $a,x\in\mathbb R$、$y\in\mathcal H$ 与 $\varepsilon\ge0$，定义
+
+$$
+\begin{aligned}
+q_\varepsilon(x,y)
+&=ax^2+2x\langle b,y\rangle+\langle Cy,y\rangle
++\varepsilon\|y\|^2,\\
+E&=\sum_{n=1}^\infty\frac1{n^2}<\infty.
+\end{aligned}
+$$
+
+当 $\varepsilon>0$ 时，逐项配方给出实际极小点与残差
+
+$$
+\begin{aligned}
+(y_\varepsilon)_n&=-\frac{x}{1+\varepsilon n^2},\\
+s_\varepsilon&=a-\sum_{n=1}^\infty
+\frac1{n^2(1+\varepsilon n^2)},\\
+q_\varepsilon(x,y)&=x^2s_\varepsilon+
+\langle(C+\varepsilon I)(y-y_\varepsilon),y-y_\varepsilon\rangle,\\
+\min_{y\in\mathcal H}q_\varepsilon(x,y)&=x^2s_\varepsilon.
+\end{aligned}
+$$
+
+这里 $y_\varepsilon\in\mathcal H$，因为其尾项的平方由 $x^2\varepsilon^{-2}n^{-4}$ 控制。和式逐项趋于 $n^{-2}$ 并被这一可求和序列控制，所以 $s_\varepsilon\to a-E$（$\varepsilon\to0^+$）。
+
+然而，未正则化的配方是
+
+$$
+q_0(x,y)=(a-E)x^2+
+\sum_{n=1}^\infty\frac{(y_n+x)^2}{n^2}.
+$$
+
+右侧和式有限，因为 $(y_n/n)_n$ 与 $(x/n)_n$ 均在 $\ell^2$。若 $x\ne0$，等号 $q_0(x,y)=(a-E)x^2$ 要求每个 $n$ 都满足 $y_n=-x$，这不是平方可和序列。对整数 $N\ge1$，取有限支撑向量 $y_n^{(N)}=-x$（$n\le N$）、$y_n^{(N)}=0$（$n>N$），则
+
+$$
+\begin{aligned}
+\|y^{(N)}\|^2&=Nx^2,\\
+q_0(x,y^{(N)})-(a-E)x^2
+&=x^2\sum_{n>N}\frac1{n^2},\\
+\frac{x^2}{N+1}
+&\le q_0(x,y^{(N)})-(a-E)x^2\le\frac{x^2}{N}.
+\end{aligned}
+$$
+
+最后一行由递减函数 $t^{-2}$ 的积分比较得到。因此每个固定 $x$ 都有 $\inf_y q_0(x,y)=(a-E)x^2$，但仅在 $x=0$ 时取得，且此时唯一极小点为 $y=0$。特别地，取 $a=E$，整个二次型在每个非零 $(x,y)$ 上严格为正，但固定 $x=1$ 的下确界仍是未取得的 $0$。
+
+这恰好区分两种值域：$b=C^{1/2}(1/n)_n\in\operatorname{ran}C^{1/2}$，所以消元能量有限；若 $b=Cy$，则 $y_n=1$ 对每个 $n$ 成立，故 $b\notin\operatorname{ran}C$，无法实现极小点公式。正则化极小点也逐坐标趋于 $(-x)_n$，当 $x\ne0$ 时没有 $\mathcal H$ 中的范数极限。
+
+约 $76\,000$ 行的 [`grh-compact`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md) 给出的 RH 与 Dirichlet GRH 形式化证明，并不替代独立谱路线所需的算术构造与谱识别。本例只说明这种路线在无限维消元时必须区分能量收敛与极小点存在，不指定实际零点谱；一般 Dedekind、Hecke、Artin GRH 与零点单重性也不由上述 Dirichlet 结论解决。
+:::
+
+回到有限端口，联合调整可以把完整矩阵中的负方向压缩为一个残差读数。
+
 ::: {.example #ex-ou-appb-collective-schur-residual title="正定背景后的单个负残差"}
 以下矩阵代入与显式见证是手工推导（ARGUED）。取整数 $n\ge3$、实数 $1/(n-1)<a<1/(n-2)$，记 $\mathbf1_k=(1,\ldots,1)^T$，并把一个端口与其余 $n-1$ 个端口分块：
 
