@@ -397,18 +397,22 @@ $$
 重线投影先把取优复基限制在有界缩放坐标内。两项直接旋转各满足《OMEGA 数学》§5.1 的凯莱闭合式 $(I-K)R=I+K$，这里 $K$ 是相应的块反厄米生成元。以此控制平方成本的解析分子，再用 Cauchy 估计控制余项。下型成本约束实平面分角，上型成本中的配方则同时限制其余的实偏转与虚偏转。每次缩小取优坐标域，都能在更大的复尺度圆盘上控制凯莱逆矩阵。三次估计所用的圆盘半径分别为 $1/200$、$1/24$ 和 $1/4$。最后一次配方给出上式的欧氏半径。两个实偏转中心相距超过 $0.45$，全局取优由此归结为两个分离邻域内的比较。[全复基定位推导与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980)
 
 首项的约化 Hessian 还可以给出显式下界（手工推导）。在平衡面 $D_0=0$ 上消去 $X$，令
+
 $$
-L(Z)=\frac{|Z|^2-2\mu S\operatorname{Re}Z}{2\mu},\qquad X=A_0+L(Z).
+L(Z)=\frac{|Z|^2-2\mu S\operatorname{Re}Z}{2\mu},\qquad X=A_0+L(Z),\quad A_0=4\mu.
 $$
+
 代回上型首项得到
+
 $$
-U_0=A_0^2+L(Z)^2+4(\operatorname{Im}Z)^2+I^2+|Y|^2.
+U_0\big|_{X=A_0+L(Z)}=A_0^2+L(Z)^2+4(\operatorname{Im}Z)^2+I^2+|Y|^2.
 $$
-在 $Z=0$ 与 $Z=2\mu S$ 两个中心，按 $(\operatorname{Re}Z,\operatorname{Im}Z,I,\operatorname{Re}Y,\operatorname{Im}Y)$ 排列的 Hessian 分别为
+
+在 $Z=0$ 与 $Z=2\mu S$ 两个中心，按 $(\operatorname{Re}Z,\operatorname{Im}Z,I,\operatorname{Re}Y,\operatorname{Im}Y)$ 排列的 Hessian 均为
 $$
 \operatorname{diag}(2S^2,8,2,2,2),
 $$
-因为 $\nabla L=(-S,0)$ 或 $(S,0)$ 且 $L=0$。参数盒给出 $2S^2=2vw\ge1.7628$。在半径 $\rho=10^{-3}$ 的任一中心邻域内，取
+因为 $\nabla L=(-S,0)$ 或 $(S,0)$ 且 $L=0$。参数盒给出 $2S^2=2vw\ge1.7628$。在五个自由坐标中，以两分支的中心为圆心，取欧氏半径 $\rho=10^{-3}$。令
 $$
 \mu_-=\sqrt{1-0.79\cdot1.14},\quad S_+=\sqrt{0.79\cdot1.14},\quad
 g_\Delta=\frac{\sqrt2\rho}{\mu_-},\quad
@@ -416,14 +420,28 @@ L_+=S_+\rho+\frac{\rho^2}{2\mu_-},
 $$
 则秩一项和 $2L\nabla^2L$ 的扰动分别至多
 $$
-2(2S_++g_\Delta)g_\Delta=0.01706762,\qquad
-\frac{2L_+}{\mu_-}=0.00603015.
+2(2S_++g_\Delta)g_\Delta<0.01706762,\qquad
+\frac{2L_+}{\mu_-}<0.00603015.
 $$
-所以首项约化 Hessian 在两个邻域内的最小特征值仍大于 $1.7397$。有限尺度下还要控制等成本图的二阶导数余项。
+所以首项约化 Hessian 在两个邻域内的最小特征值均大于 $1.7397$。[首项曲率界的推导与端点复算](https://github.com/the-omega-institute/trureturing-books/issues/2203#issuecomment-7241143812)
+
+在同一参数盒内，对 $0<\varepsilon\le10^{-36}$，局部等成本图的约化 Hessian 在这两个邻域内的最小特征值均大于 $1.7396$（手工推导）。把六个实缩放坐标独立复化，在每个坐标的半径 $1$ 多圆盘和复尺度圆盘 $|\varepsilon|\le10^{-3}$ 上，取零尺度处为正的平方根支。坐标绝对值的上界从 $20000$ 放宽到 $20001$。对所用的小尺度，解析余项
+
+$$
+R_u=E_u-q-\varepsilon^4U_0,\qquad R_d=E_d-q-\varepsilon^2D_0
+$$
+
+满足
+
+$$
+|R_u|\le10^{30}|\varepsilon|^5,\qquad |R_d|\le10^{24}|\varepsilon|^3.
+$$
+
+令 $F_u=(E_u-q)/\varepsilon^4$、$F_d=(E_d-q)/\varepsilon^2$。半径 $1$ 的 Cauchy 估计给出 $F_u-U_0$ 和 $F_d-D_0$ 的 Hessian 逐项绝对值上界，分别为 $2\times10^{30}\varepsilon$ 和 $2\times10^{24}\varepsilon$。归一化等成本条件是 $F_d-\varepsilon^2 F_u=0$，其首项满足 $\partial_XD_0=-2\mu$、$\mu\ge\mu_-$。用一阶余项界控制等成本方程沿 $X$ 的导数，其绝对值大于 $0.6305$，从而得到从 $X=A_0+L(Z)$ 延拓的解析图 $X=X_\varepsilon(Z,I,Y)$。把该图代入 $F_u$ 后，链式法则给出的约化 Hessian 与首项约化 Hessian 的算子范数差小于 $3\times10^{-5}$，因此保有上述曲率下界。[Cauchy 导数证书与端点复算](https://github.com/the-omega-institute/trureturing-books/issues/2203#issuecomment-7241378323)
 
 若保持线性平衡并取 $\kappa+8\mu^2q=\eta\varepsilon$，两处分支在有限 $\varepsilon$ 下的等成本点会偏离五阶阈值（手工推导）。固定 $\mu$ 与下型轻块，调相取 $C>0$ 和实数 $S$，保留其相对符号。令 $v,w$ 分别为下型轻块沿 $e_0,e_2$ 的对角元，$c=\sqrt{\mu^2+|S|^2}$。实际交换点满足 $\eta_{\mathrm c}(\varepsilon)=-8\mu^2c^2w+O(\varepsilon)$。对于有界的 $\eta$ 和充分小的正 $\varepsilon$，$\eta>\eta_{\mathrm c}(\varepsilon)$ 时反射支胜出，$\eta<\eta_{\mathrm c}(\varepsilon)$ 时零偏转附近的分支胜出。
 
-在上述 $c=1$ 的参数盒内，对每个 $0<\varepsilon\le10^{-13}$，两个邻域各有唯一的严格局部极小基（手工推导，模列相位与置换）。六个缩放坐标逐项偏离各自中心不到 $350\varepsilon$。固定其余坐标时，上、下型成本沿 $X$ 一升一降，最大成本在两者交点处最小。凯莱闭合控制复尺度半径 $1/4$ 内的成本分子。先显式展开归一化成本的一阶项，再对二阶及以上余项用 Cauchy 估计，便能在复尺度半径 $2\times10^{-6}$ 内求出等成本图和唯一解析驻点。在实参数与尺度范围内，约化 Hessian 的最小特征值大于 $1.73$。结合全复基的 $2100\sqrt{\varepsilon}$ [定位半径界](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980)，全局取优只需比较这两个候选基。
+在上述 $c=1$ 的参数盒内，对每个 $0<\varepsilon\le10^{-13}$，两个邻域各有唯一的严格局部极小基（手工推导，模列相位与置换）。六个缩放坐标逐项偏离各自中心不到 $350\varepsilon$。固定其余坐标时，上、下型成本沿 $X$ 一升一降，最大成本在两者交点处最小。凯莱闭合控制复尺度半径 $1/4$ 内的成本分子。先显式展开归一化成本的一阶项，再对二阶及以上余项用 Cauchy 估计，便能在复尺度半径 $2\times10^{-6}$ 内延拓同一等成本图并求出各支唯一的解析驻点。在实参数与这一实尺度范围内，五个自由坐标距各自分支中心逐项至多 $10^{-3}$ 时，约化 Hessian 的最小特征值大于 $1.73$。全复基定位给出的 $2100\sqrt{\varepsilon}$ 界保证全局取优只需比较这两个候选基。[全复基定位](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980)
 
 记反射支减去零偏转附近分支的最优平方成本差为 $\Delta E$。两支在缩放极限有相同的驻点值。除去共同值，再控制驻点的位移与等成本图的余项，可得 $\Delta E/\varepsilon^5$ 与 $-2|S|^2(\eta+8\mu^2w)$ 的误差及该误差的一阶 $\eta$ 导数均小于 $1.15\times10^8\varepsilon$。因此归一化差在 $[-2,2]$ 严格递减且两端异号，唯一交换点满足
 
@@ -435,13 +453,13 @@ $$
 
 若允许轻块形状随 $\varepsilon$ 变化，固定平面可以在等成本点上精确取优（手工推导）。固定共同尺度 $c$，让 $t=v/c$ 和 $r=w/c$ 独立微调，保持 $S=-c\sqrt{tr}$、$\mu=c\sqrt{1-tr}$ 及上述线性平衡。两条归一化横向梯度在 $\varepsilon=0$ 的延拓值为 $(r-t)\sqrt{tr/(1-tr)}-1$ 和 $2-4t+r$。在共同零点 $t\simeq0.783854$、$r=4t-2$，第一式沿第二式的零线严格递增，所以两梯度对形状的雅可比可逆。
 
-记此极限形状为 $(t_0,r_0)$。沿两支的实际交换曲线，两条横向梯度同时为零的条件确定了有限尺度的精确调谐。对 $c=1$ 和每个 $0<\varepsilon\le10^{-16}$，在以 $(t_0,r_0)$ 为中心、半边长 $10^{-3}$ 的形状盒中，这个调谐根唯一，且
+记此极限形状为 $(t_0,r_0)$。沿两支的实际交换曲线，两条横向梯度同时为零的条件确定了有限尺度的精确调谐。利用尺度至 $10^{-13}$ 的[全复基定位](https://github.com/the-omega-institute/trureturing-books/issues/2467#issuecomment-7243225980)与[实际换支界](https://github.com/the-omega-institute/trureturing-books/issues/2316#issuecomment-7243481557)，对 $c=1$ 和每个 $0<\varepsilon\le10^{-13}$，在以 $(t_0,r_0)$ 为中心、半边长 $10^{-3}$ 的形状盒中，这个调谐根唯一，且
 
 $$
-\max\bigl(|t-t_0|,|r-r_0|\bigr)<1.3\times10^{11}\varepsilon\le1.3\times10^{-5}.
+\max\bigl(|t-t_0|,|r-r_0|\bigr)<1.6\times10^6\varepsilon\le1.6\times10^{-7}.
 $$
 
-先用凯莱闭合控制原矩阵的解析成本分子，求平面上的标量等成本图。该图可延拓到复尺度半径 $10^{-5}$，沿实际交换曲线的两条归一化横向梯度与其极限值之差逐项小于 $2.6\times10^{11}\varepsilon$，形状雅可比的误差行和小于 $5.2\times10^{14}\varepsilon$。用极限雅可比的逆构造收缩映射，便得到此根界。实矩阵使虚方向驻定，正定二次变分使平面点成为零偏转支的极小点。全复基的极小点都落在两支的邻域内，故调谐后 $D_{\mathrm{plane}}=D_*$，反射支也达到同一最小值。[尺度界的手工推导与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2326#issuecomment-7242899416)
+用凯莱闭合控制原矩阵成本的解析分子，将上、下型归一化成本的一阶射流显式分离。按《OMEGA 数学》§7.1 的截断乘积与零位移复合方法，先求等成本图的一阶系数，再代入上型射流求横向梯度的极限值；其中与 $\eta$ 有关的项正好相消。等成本图可延拓到复尺度半径 $10^{-4}$。沿实际交换曲线，两条归一化横向梯度与其极限值之差逐项小于 $3.2\times10^6\varepsilon$，形状雅可比的误差行和小于 $6.4\times10^9\varepsilon$。用极限雅可比的逆构造收缩映射，便得到此根界。实矩阵使虚方向驻定，正定二次变分使平面点成为零偏转支的极小点。全复基的极小点都落在两支的邻域内，故调谐后 $D_{\mathrm{plane}}=D_*$，反射支也达到同一最小值。[射流、误差界与原矩阵复算（手工推导）](https://github.com/the-omega-institute/trureturing-books/issues/2516#issuecomment-7243669577)
 
 若保持形状和 $\mu$ 固定，两支实际等成本时，可从零偏转附近的两个方向算出固定平面的代价。
 
@@ -665,7 +683,7 @@ $$
 | :--- | :--- | :--- | :--- |
 | 中性壳谱、轻子跷跷板与热轻子生成 | $\det(xI - L_0(0))$ 精确分解；四分量跷跷板与 NuFit 6.0 基准校准 | 轻模 $\{0, 15.23524308, 15.23524308\}$（三特征标各一）；单味（$M_1=5\times 10^{12}\,\mathrm{GeV}$）与双味（$2\times 10^{11}\,\mathrm{GeV}$）均达 $\eta_B = +6.10\times 10^{-10}$；惰性对称全迹 $4.584\times 10^{29}\,\mathrm{GeV}^2$ | ARGUED / NUM |
 | 直接钟强 CP 障碍与单对三维普适 Nelson–Barr | 单对 $\mathbb{Z}_2$ 奇矢量类夸克 $(D_L,D_R)$ $+$ 复单态 $\Sigma$ 精确退耦实现 | 直接钟相达 $(-0.125,-0.078)\,\mathrm{rad}$（#11661 六面解 $3.289\times 10^{-5}\,\mathrm{rad}$）；TeV 见证（$M_F\approx 2.153\,\mathrm{TeV}$）给 $J=3.080\times 10^{-5}$、一圈 $+6.407\times 10^{-12}$、两圈对数 $-8.347\times 10^{-14}$、五维 $\le 7.946\times 10^{-12}$，窗 $538.55\,\mathrm{GeV} < |\Sigma| < 11.763\,\mathrm{TeV}$ | ARGUED / NUM |
-| 输运格拉姆重块锐界与主夹角反例 | 互反弗罗贝尼乌斯下确界 $\Gamma = \|A G_B^{+1/2}\|_{\rm op}$ 与层级条件 PSD 证书 | 两点反例证主夹角自身不强迫重块下界；无约束固定 $h$ 重轻比下界仅 $0.0349$（$8$ 项）/ $0.00514$（$27$ 项），施加 $r_d, r_e$ 层级约束后跃升至 $16.637$ / $0.2977$–$0.4473$ | ARGUED / NUM |
+| 输运格拉姆重块锐界与主夹角反例 | 互反弗罗贝尼乌斯下确界 $\Gamma = \|A G_B^{+1/2}\|_{\mathrm{op}}$ 与层级条件 PSD 证书 | 两点反例证主夹角自身不强迫重块下界；无约束固定 $h$ 重轻比下界仅 $0.0349$（$8$ 项）/ $0.00514$（$27$ 项），施加 $r_d, r_e$ 层级约束后跃升至 $16.637$ / $0.2977$–$0.4473$ | ARGUED / NUM |
 
 1. **中性壳特征多项式、循环马约拉纳简并障碍与轻子生成见证（ARGUED / NUM）**：在 $\delta = 0$ 时，十九点中性拉普拉斯算子的精确特征多项式分解为
 
@@ -675,7 +693,7 @@ $$
 x(x-19)^4(x-17)^3(x-11)^3(x^2-28x+191)(x^3-41x^2+537x-2201)^2.
 $$
 
-截断 $|\lambda(\lambda - c_0)| < 9$（$c_0 = 15 - \delta/3$）在整个物理区间 $0 \le \delta \le 10^{-8}$ 上稳定保留 $\{0, 15.23524308, 15.23524308\}$（三循环特征标各一，距截断裕度 $>5.416$）。在精确未破缺的循环真空下，任何单一特征标下的对称马约拉纳质量矩阵（包括 $M_R$ 与有效轻中微子矩阵 $m_\nu$）都会被特征标乘积律锁死为一对相等的 Takagi 奇异值 $(|a|, |b|, |b|)$，且简单左格拉姆矩阵迫使置换混合，因此大 PMNS 混合与非共振轻子生成同样必须破缺壳循环对称。采用自洽四分量约定 $m_\nu = -v^2 Y_\nu M_R^{-1} Y_\nu^T = U_\nu D_m U_\nu^T$（$v = 174\,\mathrm{GeV}$，带电流 $U_e^\dagger U_\nu$）并代入 NuFit 6.0 正序基准（$m_1 = 5\,\mathrm{meV}$、$\Delta m_{21}^2 = 7.41\times 10^{-5}\,\mathrm{eV}^2$、$\Delta m_{31}^2 = 2.51\times 10^{-3}\,\mathrm{eV}^2$、$\sin^2\theta_{12,23,13} = (0.307, 0.546, 0.0220)$、$\delta_{\rm PMNS} = -\pi/2$，得 $J_{\rm PMNS} = -0.03331273$），在衰减／逆衰减热轻子生成动力学截断下（$z_T = 0.2 \to 45$），单味（$M_1 = 5\times 10^{12}\,\mathrm{GeV}$）与双味（$M_1 = 2\times 10^{11}\,\mathrm{GeV}$）基准均严格满足锋利的 Davidson–Ibarra 上确界 $|m^2 - ab| \le (b-a)m$ 并命中 $\eta_B = +6.10\times 10^{-10}$。以最优三站点 $(11,25,11),(23,17,7),(25,11,11)$（$\sigma_{\min}=0.249519$）做谱投影压缩可令重—重块严格归零，仅留物理惰性中微子对希格斯匹配的裸四次质量迹；对称块矩阵 $\mathcal{M} = \left(\begin{smallmatrix}0 & hY_\nu\\ hY_\nu^T & D_M\end{smallmatrix}\right)$ 的全迹 $\operatorname{Tr}[(\mathcal{M}^\dagger \mathcal{M})^2]$ 在 $h^2$ 项的精确系数为 $4\operatorname{Tr}(D_M^2 Y_\nu^\dagger Y_\nu) = 4.5839652\times 10^{29}\,\mathrm{GeV}^2$（外尔归一半迹 $2\operatorname{Tr} = 2.2919826\times 10^{29}\,\mathrm{GeV}^2$）。相反，在固定希格斯向量的 $27$ 项输运字典中，中微子重—重块弗罗贝尼乌斯极小解仍给出谱范数下界 $5.15337 > \sqrt{4\pi}$ 与 $1.1154\times 10^{32}\,\mathrm{GeV}^2$ 的重块迹代价。
+截断 $|\lambda(\lambda - c_0)| < 9$（$c_0 = 15 - \delta/3$）在整个物理区间 $0 \le \delta \le 10^{-8}$ 上稳定保留 $\{0, 15.23524308, 15.23524308\}$（三循环特征标各一，距截断裕度 $>5.416$）。在精确未破缺的循环真空下，任何单一特征标下的对称马约拉纳质量矩阵（包括 $M_R$ 与有效轻中微子矩阵 $m_\nu$）都会被特征标乘积律锁死为一对相等的 Takagi 奇异值 $(|a|, |b|, |b|)$，且简单左格拉姆矩阵迫使置换混合，因此大 PMNS 混合与非共振轻子生成同样必须破缺壳循环对称。采用自洽四分量约定 $m_\nu = -v^2 Y_\nu M_R^{-1} Y_\nu^T = U_\nu D_m U_\nu^T$（$v = 174\,\mathrm{GeV}$，带电流 $U_e^\dagger U_\nu$）并代入 NuFit 6.0 正序基准（$m_1 = 5\,\mathrm{meV}$、$\Delta m_{21}^2 = 7.41\times 10^{-5}\,\mathrm{eV}^2$、$\Delta m_{31}^2 = 2.51\times 10^{-3}\,\mathrm{eV}^2$、$\sin^2\theta_{12,23,13} = (0.307, 0.546, 0.0220)$、$\delta_{\mathrm{PMNS}} = -\pi/2$，得 $J_{\mathrm{PMNS}} = -0.03331273$），在衰减／逆衰减热轻子生成动力学截断下（$z_T = 0.2 \to 45$），单味（$M_1 = 5\times 10^{12}\,\mathrm{GeV}$）与双味（$M_1 = 2\times 10^{11}\,\mathrm{GeV}$）基准均严格满足锋利的 Davidson–Ibarra 上确界 $|m^2 - ab| \le (b-a)m$ 并命中 $\eta_B = +6.10\times 10^{-10}$。以最优三站点 $(11,25,11),(23,17,7),(25,11,11)$（$\sigma_{\min}=0.249519$）做谱投影压缩可令重—重块严格归零，仅留物理惰性中微子对希格斯匹配的裸四次质量迹；对称块矩阵 $\mathcal{M} = \left(\begin{smallmatrix}0 & hY_\nu\\ hY_\nu^T & D_M\end{smallmatrix}\right)$ 的全迹 $\operatorname{Tr}[(\mathcal{M}^\dagger \mathcal{M})^2]$ 在 $h^2$ 项的精确系数为 $4\operatorname{Tr}(D_M^2 Y_\nu^\dagger Y_\nu) = 4.5839652\times 10^{29}\,\mathrm{GeV}^2$（外尔归一半迹 $2\operatorname{Tr} = 2.2919826\times 10^{29}\,\mathrm{GeV}^2$）。相反，在固定希格斯向量的 $27$ 项输运字典中，中微子重—重块弗罗贝尼乌斯极小解仍给出谱范数下界 $5.15337 > \sqrt{4\pi}$ 与 $1.1154\times 10^{32}\,\mathrm{GeV}^2$ 的重块迹代价。
 
 2. **直接钟强 CP 障碍与三维单对普适 Nelson–Barr 实现（ARGUED / NUM）**：在联合零点上，固定轴向标架下直接由壳钟相位输运构造的四个代表单项式给出 $\arg\det(Y_u Y_d) \in (-0.1254, -0.0780)\,\mathrm{rad}$（多项式零点测度为零，泛泛不消），即便第 8.4.1 节的 #11661 六面重建仍留有 $3.28907\times 10^{-5}\,\mathrm{rad}$ 的轻行列式相位。若改由微观 CP（$\theta = 0$、实普通汤川）配单对 $\mathbb{Z}_2$ 奇下型矢量类夸克 $(D_L, D_R)$ 与复单态 $\Sigma$ 自发破缺 CP，则成立如下**三维普适实现定理**：对任意正定厄米目标 $H = G + iC$（白化反对称部 $G^{-1/2} C G^{-1/2} = \rho(xy^T - yx^T)$，$0 \le \rho < 1$，平面投影 $P = xx^T + yy^T$，$a = 2\rho/(1+\rho)$），取实可逆矩阵
 
@@ -685,17 +703,17 @@ m \;=\; G^{1/2}\Bigl(I + \bigl[(1 - a/2)^{-1/2} - 1\bigr] P\Bigr),
 \frac{F}{M_D} \;=\; \sqrt{\frac{a}{2(1-a)}}\,(x - iy)^T,
 $$
 
-即可在退耦极限内精确重现 $m\bigl(I - F^\dagger F/(M_D^2 + FF^\dagger)\bigr)m^T = H$，同时在正行列式支上严格保持树级 $\bar\theta = 0$。在 $M_D = |\Sigma| = 1\,\mathrm{TeV}$（物理重夸克质量 $2.153\,\mathrm{TeV}$）的显式校准中，精确 $4\times 4$ 对角化给出 $J_{\rm CKM} = 3.0800000\times 10^{-5}$；精确零动量一圈门户积分（$\lambda_R = \lambda_I = 0.01$）给出 $\Delta\bar\theta^{(1)} = +6.4074\times 10^{-12}$，两圈费米子诱导门户对数（$\Lambda = 10^5\,\mathrm{GeV}$）给出 $-8.3466\times 10^{-14}$，单位立方体上全部 $256$ 个五维算符顶点的最大偏移为 $7.9462\times 10^{-12}$，使固定 $M_D = 1\,\mathrm{TeV}$ 切片上的微扰与指定阈值窗宽达 $538.55\,\mathrm{GeV} < |\Sigma| < 11.763\,\mathrm{TeV}$（从动态链作用导出紫外 CP 隔离及完整有限两圈匹配仍属开放问题，OPEN）。
+即可在退耦极限内精确重现 $m\bigl(I - F^\dagger F/(M_D^2 + FF^\dagger)\bigr)m^T = H$，同时在正行列式支上严格保持树级 $\bar\theta = 0$。在 $M_D = |\Sigma| = 1\,\mathrm{TeV}$（物理重夸克质量 $2.153\,\mathrm{TeV}$）的显式校准中，精确 $4\times 4$ 对角化给出 $J_{\mathrm{CKM}} = 3.0800000\times 10^{-5}$；精确零动量一圈门户积分（$\lambda_R = \lambda_I = 0.01$）给出 $\Delta\bar\theta^{(1)} = +6.4074\times 10^{-12}$，两圈费米子诱导门户对数（$\Lambda = 10^5\,\mathrm{GeV}$）给出 $-8.3466\times 10^{-14}$，单位立方体上全部 $256$ 个五维算符顶点的最大偏移为 $7.9462\times 10^{-12}$，使固定 $M_D = 1\,\mathrm{TeV}$ 切片上的微扰与指定阈值窗宽达 $538.55\,\mathrm{GeV} < |\Sigma| < 11.763\,\mathrm{TeV}$（从动态链作用导出紫外 CP 隔离及完整有限两圈匹配仍属开放问题，OPEN）。
 
-3. **输运格拉姆矩阵的重块锐界与层级驱动机制（ARGUED / NUM）**：固定希格斯向量 $h$ 与输运系数空间 $E$，令 $A$ 与 $B$ 分别向量化轻—轻块与重—重块（格拉姆矩阵 $G_A = A^\dagger A$、$G_B = B^\dagger B$）。当 $\ker B \subseteq \ker A$ 且 $A, B \ne 0$ 时，互反弗罗贝尼乌斯下确界精确等于 $\Gamma = \|A G_B^{+1/2}\|_{\rm op}$，从而对一切 $Aw \ne 0$ 给出重—轻算子范数比的下界
+3. **输运格拉姆矩阵的重块锐界与层级驱动机制（ARGUED / NUM）**：固定希格斯向量 $h$ 与输运系数空间 $E$，令 $A$ 与 $B$ 分别向量化轻—轻块与重—重块（格拉姆矩阵 $G_A = A^\dagger A$、$G_B = B^\dagger B$）。当 $\ker B \subseteq \ker A$ 且 $A, B \ne 0$ 时，互反弗罗贝尼乌斯下确界精确等于 $\Gamma = \|A G_B^{+1/2}\|_{\mathrm{op}}$，从而对一切 $Aw \ne 0$ 给出重—轻算子范数比的下界
 
 $$
-\frac{\|\operatorname{mat}(Bw)\|_{\rm op}}{\|\operatorname{mat}(Aw)\|_{\rm op}}
+\frac{\|\operatorname{mat}(Bw)\|_{\mathrm{op}}}{\|\operatorname{mat}(Aw)\|_{\mathrm{op}}}
 \;\ge\;
 \frac{1}{\sqrt{r_B}\,\Gamma}.
 $$
 
-两点反例（$P_L = |1\rangle\langle 1|$、$P_R = |2\rangle\langle 2|$ 配单跳 $Y = |1\rangle\langle 2|$ 与 $|2\rangle\langle 1|$）证明：单凭轻子空间主夹角或站点泄漏既不能强迫任何正的重—重下界，也不能限制重块上界。在 #22027、#28325 与 #2,306,888,100,085 上，不加轻质量层级条件时，固定 $h$ 的无约束重—轻算子比下界落在 $[0.0349, 0.1048]$（$8$ 项）与 $[0.00514, 0.0127]$（$27$ 项）；而一旦通过半正定条件 $s G_{\rm HH} - U + \mu(D - U) \succeq 0$ 注入所需的轻味比率 $r_d = 61.365$、$r_e = 84.981$，重块下界立即跃升至 $16.637$–$16.687$（$8$ 项）与 $0.2977$–$0.4473$（$27$ 项），清晰揭示了第 8.2 节重块代价来源于跨味层级约束而非单纯的轻空间几何夹角。
+两点反例（$P_L = |1\rangle\langle 1|$、$P_R = |2\rangle\langle 2|$ 配单跳 $Y = |1\rangle\langle 2|$ 与 $|2\rangle\langle 1|$）证明：单凭轻子空间主夹角或站点泄漏既不能强迫任何正的重—重下界，也不能限制重块上界。在 #22027、#28325 与 #2,306,888,100,085 上，不加轻质量层级条件时，固定 $h$ 的无约束重—轻算子比下界落在 $[0.0349, 0.1048]$（$8$ 项）与 $[0.00514, 0.0127]$（$27$ 项）；而一旦通过半正定条件 $s G_{\mathrm{HH}} - U + \mu(D - U) \succeq 0$ 注入所需的轻味比率 $r_d = 61.365$、$r_e = 84.981$，重块下界立即跃升至 $16.637$–$16.687$（$8$ 项）与 $0.2977$–$0.4473$（$27$ 项），清晰揭示了第 8.2 节重块代价来源于跨味层级约束而非单纯的轻空间几何夹角。
 
 ::: {.problem #prob-ou-ch08-common-flavor-law title="第三问味侧未解边界：从同一弧作用律导出味谱、轻子混合与无校准混合门"}
 本章完成了对十九点球壳味机制的系统清障与正向测绘：确立了 $\max_{X\in\{A,B\}}\|[T,X]\|_{\mathrm{HS}}>0.0428$ 的轮换破缺下界、五类朴素汤川层级的精确禁行界、四步有理牛顿折叠（$4^{-16}$ 精度）、$|\lambda| > 0.03010$ 的定向耦合下界、五／七零点跨背景刚性，以及跨七零点精确至 $10^{-11}$ 的有限有理响应 $(I + T^{16})^{-1}$。但两大核心环节依然开放：

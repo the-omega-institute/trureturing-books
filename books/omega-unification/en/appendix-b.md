@@ -281,7 +281,65 @@ If $P_0B^*x\ne0$, this minimum reading tends to $-\infty$; otherwise it tends to
 A positivity check at one fixed scale certifies only $H_\varepsilon=H+\operatorname{diag}(0,\varepsilon I)$. For example, $A=[1],B=[1],C=[0]$ gives $S_\dagger=[1]$ but $S_\varepsilon=[1-1/\varepsilon]$; $H_\varepsilon$ is positive semidefinite for $\varepsilon\ge1$ and fails to be so for $0<\varepsilon<1$. If $H_\varepsilon\succeq0$ can be proved along a sequence of $\varepsilon$ tending to zero, taking limits at each fixed vector does imply $H\succeq0$. These finite-dimensional conclusions provide no uniform positive spectral gap across windows and do not identify the actual zero spectrum; an independent RH spectral route still needs control of complete observation, limits, and spectral tails.
 :::
 
-Finite-dimensional recoverability leaves an observation question: must detecting some negative direction first reconstruct a prescribed negative direction accurately? A two-point model separates these error requirements.
+::: {.example #ex-ou-appb-compact-schur-range title="A Compact Internal Block Can Diverge despite Having No Kernel"}
+The finite-dimensional condition in [@rem-ou-appb-schur-regularization] does not extend to infinite dimensions merely by assuming a trivial kernel: positive spectral values may accumulate at zero. The example and range criterion below are manual derivations (`ARGUED`), outside the Lean-checked scope of [@thm-ou-appb-schur-attained-minimum].
+
+On $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb C)$, let $e_n$ be the standard unit vectors and set
+
+$$
+Ce_n=n^{-2}e_n,\qquad b=(n^{-1})_{n\ge1},\qquad
+By=\langle b,y\rangle,\qquad B^*x=xb.
+$$
+
+The inner product is linear in its second variable. Since $\sum_{n\ge1}n^{-2}\le2$, we have $b\in\mathcal H$, so $B:\mathcal H\to\mathbb C$ is bounded. The operator $C$ is bounded, self-adjoint, positive, and injective. Truncation to its first $N$ coordinates gives a finite-rank operator $C_N$ with $\|C-C_N\|_{\mathrm{op}}=(N+1)^{-2}\to0$, so $C$ is compact. But $\langle e_n,Ce_n\rangle=n^{-2}\to0$, ruling out a uniform positive lower bound.
+
+For any $a\in\mathbb R$, let $H=\begin{pmatrix}a&B\\B^*&C\end{pmatrix}$ act on $\mathbb C\oplus\mathcal H$, and write $q(x,y)=\langle(x,y),H(x,y)\rangle$. For every $\varepsilon>0$, the operator $C+\varepsilon I$ has a bounded inverse, and completing the square gives
+
+$$
+\begin{aligned}
+s_\varepsilon
+&=\min_{y\in\mathcal H}\bigl(q(1,y)+\varepsilon\|y\|^2\bigr)\\
+&=a-\langle b,(C+\varepsilon I)^{-1}b\rangle
+=a-\sum_{n=1}^{\infty}\frac1{1+\varepsilon n^2}.
+\end{aligned}
+$$
+
+The minimizer is $y_\varepsilon=-(C+\varepsilon I)^{-1}b\in\mathcal H$. The series is bounded by $\varepsilon^{-1}\sum n^{-2}$, so the calculation is valid at every fixed positive regularization scale. To quantify the limit, take the decreasing function $f_\varepsilon(t)=(1+\varepsilon t^2)^{-1}$. Comparing areas on successive unit intervals places the series between $\int_1^\infty f_\varepsilon(t)\,dt$ and $\int_0^\infty f_\varepsilon(t)\,dt$. Using $\int_0^1f_\varepsilon\le1$ then gives
+
+$$
+\begin{aligned}
+\int_0^\infty f_\varepsilon(t)\,dt&=\frac{\pi}{2\sqrt\varepsilon},\\
+\frac{\pi}{2\sqrt\varepsilon}-1
+&\le\sum_{n=1}^{\infty}f_\varepsilon(n)
+\le\frac{\pi}{2\sqrt\varepsilon},\\
+a-\frac{\pi}{2\sqrt\varepsilon}
+&\le s_\varepsilon\le a+1-\frac{\pi}{2\sqrt\varepsilon}.
+\end{aligned}
+$$
+
+Thus $s_\varepsilon\to-\infty$ and $\sqrt\varepsilon\,s_\varepsilon\to-\pi/2$. Here $\ker C=0$, so there is no $\varepsilon^{-1}$ pole from a kernel projection; divergence comes from the positive spectral values accumulating at zero. There are also direct witnesses with finite support: take $y_n^{(N)}=-n$ for $n\le N$ and zero otherwise. Then
+
+$$
+q(1,y^{(N)})=a+2\operatorname{Re}\langle b,y^{(N)}\rangle
++\langle y^{(N)},Cy^{(N)}\rangle=a-2N+N=a-N.
+$$
+
+For any fixed $a$, some finite truncation therefore already has a negative reading, and the infimum at fixed retained coefficient $x=1$ is $-\infty$. This is not an example in which every finite truncation is positive but the limit is negative.
+
+The missing condition has an exact expression in the same diagonal setting. More generally, if $Ce_n=\lambda_ne_n$ with $0<\lambda_n\le M<\infty$ and $b\in\mathcal H$, then
+
+$$
+\lim_{\varepsilon\downarrow0}
+\langle b,(C+\varepsilon I)^{-1}b\rangle
+=\sum_{n=1}^{\infty}\frac{|b_n|^2}{\lambda_n}\in[0,+\infty].
+$$
+
+Each term increases as $\varepsilon\downarrow0$. The limit of every finite partial sum supplies a lower bound, and the sum of all limiting terms supplies an upper bound, proving the identity also when the sum diverges. The right side is finite exactly when $(b_n/\sqrt{\lambda_n})_n\in\ell^2$, equivalently $b\in\operatorname{ran}C^{1/2}$. Every vector with finite support lies in this range, so its closure is all of $\mathcal H$; membership in the closure alone adds no information. In this example the quotient sequence is $(1,1,\ldots)\notin\ell^2$. Kernel compatibility is automatic, yet the square-root range condition needed for a finite Schur limit fails.
+
+This identifies a concrete boundary for the independent spectral route in [Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1): finite-dimensional elimination does not itself control infinite spectral tails. For comparison, [`lsernau/grh-lean`'s `grh-compact`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md) covers classical RH and Dirichlet GRH in about $7.6\times10^4$ lines of code; it supplies no independent operator construction of the kind needed here. This example specifies no actual zero spectrum, proves or disproves no general Dedekind, Hecke, or Artin GRH, and does not resolve simplicity of zeros.
+:::
+
+Beyond the range condition for spectral tails, finite-dimensional recoverability leaves an observation question: must detecting some negative direction first reconstruct a prescribed negative direction accurately? A two-point model separates these error requirements.
 
 ::: {.example #ex-ou-appb-optimal-negative-detection title="Precision Thresholds for Detecting Negativity and Testing a Prescribed Witness"}
 The following is a complete manual derivation (`ARGUED`). Take exact nodes $1,u=1+h$, where $h>0$, and fix the readout scale by
@@ -432,6 +490,63 @@ $$
 $$
 
 The missing ingredient is therefore a test of joint port positivity, even with every source direction present. These submatrices select sublists of the fixed observation vectors; they do not test arbitrary linear combinations of those vectors. For any fixed limit $r\ge2$, choosing $n=r+1$ gives positive definite principal submatrices on every set of at most $r$ ports while the whole matrix is indefinite. Kernel positivity in a finite window requires control of the full quadratic form for arbitrary coefficients. These are algebraic models, with no claim to arise from actual zeros or to alter the external RH fact cited in Chapter 3.
+:::
+
+Complete Gram testing must also account for null directions in the block being eliminated. A positive definite block can be inverted directly; a singular positive semidefinite block can contain directions with zero self-pairing but nonzero cross-pairings with the remaining ports. Merely replacing the inverse by a pseudoinverse misses this obstruction.
+
+::: {.theorem #thm-ou-appb-singular-schur-refutation title="A Schur Counterexample at a Singular Corner" lean="D5/S3/Quantum/Completion/SingularSchurResidualRefutation.result"}
+The complex Hermitian matrix
+
+$$
+H=\begin{pmatrix}0&1\\1&1\end{pmatrix}
+$$
+
+is not positive semidefinite.
+:::
+
+::: proof
+Take $w=(1,-1)^T$. Direct calculation gives $w^*Hw=-1<0$, contradicting the requirement that every quadratic value be nonnegative. The full proof is checked by the Lean kernel.
+:::
+
+Place the internal block first, writing $H=\begin{pmatrix}C&B^*\\B&A\end{pmatrix}$. Here $C=[0]$, $B=[1]$, and $A=[1]$. The following residual calculation is manual (`ARGUED`): the Moore–Penrose inverse of $C$ is $C^\dagger=[0]$, so $A-BC^\dagger B^*=[1]$ is strictly positive, but the cross block $B$ does not annihilate $\ker C$.
+
+::: {.remark #rem-ou-appb-singular-schur-range title="Kernel Compatibility for Pseudoinverse Elimination"}
+The following general criterion and proof are manual derivations (`ARGUED`). Let $p,q\in\mathbb N$, let $C\in\mathbb C^{p\times p}$ be positive semidefinite, let $A\in\mathbb C^{q\times q}$ be Hermitian, and let $B\in\mathbb C^{q\times p}$. Define $C^\dagger$ by reciprocating the positive eigenvalues of $C$ and setting it to zero on $\ker C$, and put
+
+$$
+\begin{aligned}
+H&=\begin{pmatrix}C&B^*\\B&A\end{pmatrix},\\
+S&=A-BC^\dagger B^*.
+\end{aligned}
+$$
+
+The complete finite-dimensional criterion is
+
+$$
+H\succeq0
+\quad\Longleftrightarrow\quad
+\bigl(B(\ker C)=\{0\}\ \land\ S\succeq0\bigr).
+$$
+
+First, the kernel condition is necessary. If some $k\in\ker C$ has $u=Bk\ne0$, fix the boundary vector $x=u$ and take the internal vector $y=-tk$, where $t>0$. Then
+
+$$
+\begin{pmatrix}y\\x\end{pmatrix}^*
+H\begin{pmatrix}y\\x\end{pmatrix}
+=u^*Au-2t\|u\|^2\longrightarrow-\infty.
+$$
+
+Thus the full matrix is not positive semidefinite, and elimination has no finite minimum even at this fixed $x$.
+
+Conversely, assume $B(\ker C)=\{0\}$. Then $\operatorname{Ran}B^*\subseteq(\ker C)^\perp=\operatorname{Ran}C$. Spectral decomposition gives $CC^\dagger=C^\dagger C=P$, where $P$ is the orthogonal projection onto $\operatorname{Ran}C$, so $CC^\dagger B^*x=B^*x$. Expanding the square gives, for every $x\in\mathbb C^q$ and $y\in\mathbb C^p$,
+
+$$
+\begin{pmatrix}y\\x\end{pmatrix}^*
+H\begin{pmatrix}y\\x\end{pmatrix}
+=(y+C^\dagger B^*x)^*C(y+C^\dagger B^*x)+x^*Sx.
+$$
+
+The first term is nonnegative and vanishes exactly when $y=-C^\dagger B^*x+k$ with $k\in\ker C$. Hence, for every fixed $x$, the minimum is exactly $x^*Sx$, with all minimizers as displayed, proving both directions of the criterion. The kernel condition is equivalent to $\operatorname{Ran}B^*\subseteq\operatorname{Ran}C$ and to $B=BP$: all cross readings between null directions and the remaining ports must vanish. Deleting zero eigenvalues cannot replace this condition. These finite-dimensional algebraic conclusions do not identify the actual zero spectrum or supply an independent RH positivity construction.
 :::
 
 Detecting a negative direction also requires a precision budget: a finite observation map can be algebraically invertible while its inverse amplifies errors as two support points approach each other. The following model separates recovery of every direction from reliable certification of one negative direction. It uses the full sesquilinear Gram readings, rather than the few scalar clock readings of [Chapter 12](ch12-shared-arithmetic-clock.md).
