@@ -930,7 +930,7 @@ L\ge\max\left\{1,\frac{4(\chi\pi K/\Delta+\mathcal E)}{\mathcal P},
 L\operatorname{dist}(g,V_L)^2\ge\mathcal B+\frac{\mathcal P}{2}.
 $$
 
-此时两项损失分别至多为 $\mathcal P/4$。若 $\mathcal P=0$，保留加性下界，不除以 $\mathcal P$。对固定有限族，完整证书趋于 $K$。只有相对交叉频率常数不依赖节点个数；$\mathcal E,\mathcal T$ 仍保留整个族的高度包络。深度等于实际重数时，遗漏的 Li 质量为 $2\lambda_1-\mathcal B\ge0$。这项尾和、以及与此冲突的算术逼近率上界均未受控制，故本证书没有排除实际重零点。
+此时两项损失分别至多为 $\mathcal P/4$。若 $\mathcal P=0$，保留加性下界，不除以 $\mathcal P$。对固定有限族，完整证书趋于 $K$。只有相对交叉频率常数不依赖节点个数；$\mathcal E,\mathcal T$ 仍保留整个族的高度包络。深度等于实际重数时，遗漏的 Li 质量为 $2\lambda_1-\mathcal B\ge0$。[配套卷的尾项比较](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/appendix-m.md#rem-appm-li-tail-surplus)在明示的全高度计数包络下控制高零点尾项，并将遗漏的低零点或重数亏额另行保留。与本证书冲突的同一距离算术上界仍未给出，故尚未排除实际重零点。
 
 **算术输入的身份。** Burnol 的原文还给出实际消去关系与目标相关极限。在其应用中，变换后的目标为 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$，临界线上的目标相关量满足 $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$，故每个重数为 $m_\rho$ 的块贡献 $m_\rho^2/|\rho|^2$。实际消去关系、正则化、原文全空间估计及逼近空间的对应，均保留为文献解析输入；上面的有限尺度积分推导补齐 $E,T$，没有把这些输入变成 Lean 定理。在临界线定位已知时，由固定有限零点集出发，再取有限集下界的上确界，才得到全体零点的非负和；无须预先假定平方重数和收敛。
 

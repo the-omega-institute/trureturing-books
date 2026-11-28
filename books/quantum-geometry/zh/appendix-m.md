@@ -240,6 +240,67 @@ $$
 因此，对 $T>0$，若 $\varepsilon<4/(1/4+T^2)$，则 $|\operatorname{Im}\rho|\le T$ 内每个非平凡零点都单重；若 $\varepsilon=0$，则所有非平凡零点都单重。常数 $4$ 包含一对共轭二重零点的两份贡献。此处需要一个无界尺寸序列的渐近控制，单个有限 $U_j$ 或任何有限张证书都不提供上述前提。反过来，零点全为单重只使 $E=0$，Burnol 下界本身不提供达到 $C_{\mathrm{Li}}$ 的上界。
 :::
 
+::: {.remark #rem-appm-li-tail-surplus title="遗漏 Li 尾项与有限尺度射流盈余（手工推导）"}
+有限零点族的射流下界只包含部分 Li 质量。要把它与全体零点的基线 $C_{\mathrm{Li}}$ 比较，先量化未选入的质量。沿用 [@rem-appm-burnol-li-multiplicity-penalty] 的临界线定位与重数约定，令 $\mathcal N(t)=\sum_{0<\operatorname{Im}\rho\le t}m_\rho$，包含上端点。假设已提供明确的 $H_0\ge14$ 与 $A,B,C\ge0$，满足
+
+$$
+\mathcal N(t)\le At\log t+Bt+C\qquad(t\ge H_0).
+$$
+
+这是所有 $t\ge H_0$ 上的计数输入；有限零点表或没有明确常数与起始高度的渐近记号不能代替它。对任意 $H\ge H_0$，共轭配对给出遗漏质量及其上界
+
+$$
+\begin{aligned}
+\mathcal R(H)&:=\sum_{|\operatorname{Im}\rho|>H}\frac{m_\rho}{|\rho|^2}
+ =4\int_H^\infty\frac{t(\mathcal N(t)-\mathcal N(H))}{(t^2+1/4)^2}\,dt,\\
+0\le\mathcal R(H)&\le U_H:=
+ \frac{4[A(\log H+1)+B]}H+\frac{2(C-\mathcal N(H))}{H^2}\\
+&\le\overline U_H:=\frac{4[A(\log H+1)+B]}H+\frac{2C}{H^2}.
+\end{aligned}
+$$
+
+证明直接来自 $2/(\gamma^2+1/4)=\int_\gamma^\infty4t/(t^2+1/4)^2\,dt$：对 $\gamma>H$ 按重数求和，交换非负积分，便得到等式。因 $\mathcal N(t)-\mathcal N(H)\ge0$，可将核上界换成 $4/t^3$，再用计数包络。积分 $\int_H^\infty(\log t)/t^2\,dt=(\log H+1)/H$、$\int_H^\infty t^{-2}dt=1/H$ 与 $\int_H^\infty t^{-3}dt=1/(2H^2)$ 给出 $U_H$。减项 $\mathcal N(H)$ 保留了实际有限计数；高度恰为 $H$ 的零点已计入有限部分，不在尾项中。在有效包络下 $U_H\ge0$，即使 $C-\mathcal N(H)<0$。
+
+这个尾项可以压到任意给定的 $\eta>0$ 以下。一个保守的明确条件是
+
+$$
+H\ge\max\left\{H_0,\left(\frac{24A}{\eta}\right)^2,
+ \frac{12B}{\eta},\sqrt{\frac{6C}{\eta}}\right\}
+\quad\Longrightarrow\quad \overline U_H\le\eta.
+$$
+
+这里用到 $\log H+1\le2\sqrt H$（$H\ge1$），将 $\overline U_H$ 的三项分别上界为 $8A/\sqrt H$、$4B/H$、$2C/H^2$，每项至多 $\eta/3$。此条件只控制线性重数尾项，不控制平方重数尾项。
+
+**与有限尺度证书比较。** 使用[配套卷的混合深度 Burnol 证书](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/appendix-b.md#rem-om-appb-hilbert-multiplicity)，保留同一全空间中的实际湮灭关系。取共轭封闭的有限非空零点族 $F\subseteq\{\rho:14\le|\operatorname{Im}\rho|\le H\}$，选择 $n_\rho\in\{1,2\}$ 且 $n_\rho\le m_\rho$、$n_{\bar\rho}=n_\rho$；令
+
+$$
+\begin{aligned}
+\mathcal B_F&=\sum_{\rho\in F}\frac{n_\rho}{|\rho|^2},\qquad
+\mathcal P_F=\sum_{\rho\in F}\frac{n_\rho(n_\rho-1)}{|\rho|^2},\quad K=\mathcal B_F+\mathcal P_F,\\
+\delta_H&=\sum_{|\operatorname{Im}\rho|\le H}\frac{m_\rho}{|\rho|^2}-\mathcal B_F\ge0,\qquad
+J=\frac{\chi\pi K}{\Delta}+\mathcal E.
+\end{aligned}
+$$
+
+$\Delta>0$ 是所选有符号高度的最小间距，$\mathcal E,\mathcal T\ge0$ 沿用该证书的完整 Gram 与截断预算。一般取 $\chi=11$；深度全为 $1$ 或全为 $2$ 时可分别降为 $2$ 或 $10$。$\delta_H$ 包含遗漏的低零点及实际重数超出所选深度的亏额；仅在全部低零点均已选入且 $n_\rho=m_\rho\in\{1,2\}$ 时为零。恒等式 $C_{\mathrm{Li}}=\mathcal B_F+\delta_H+\mathcal R(H)$ 与配套证书给出
+
+$$
+Q_L:=L\operatorname{dist}(g,V_L)^2
+\ge C_{\mathrm{Li}}+\mathcal P_F-\delta_H-U_H
+ -\frac JL-2\mathcal T e^{-5L/2}\qquad(L\ge1).
+$$
+
+若 $\sigma:=\mathcal P_F-\delta_H-U_H>0$，则
+
+$$
+L\ge\max\left\{1,\frac{4J}{\sigma},
+ \frac25\log\max\left\{1,\frac{8\mathcal T}{\sigma}\right\}\right\}
+\quad\Longrightarrow\quad Q_L\ge C_{\mathrm{Li}}+\frac\sigma2.
+$$
+
+两项有限尺度损失各至多 $\sigma/4$，该写法也涵盖 $\mathcal T=0$。因此，只有对**同一距离**给出严格低于 $C_{\mathrm{Li}}+\sigma/2$ 的上界，才能排除这一重数配置；这里尚未提供该算术上界。低零点或重数亏额也不能藏入高零点尾项。这些都是手工推导，未另经 Lean 核验，单零点问题仍开放。
+:::
+
 ::: {.problem #prob-appm-nyman-first-li-subsequence-rate title="达到第一 Li 质量的试探子序列"}
 在不预设 $\zeta'(\rho)\ne0$ 或以此为前提的负导数矩估计的条件下，构造 $N_j\to\infty$、$v_j\in V_{N_j}$ 及全空间误差上界 $U_j$，使 $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$。这已足以由 [@rem-appm-burnol-li-multiplicity-penalty] 推出单零点猜想，却弱于证明全部尺寸上的精确渐近律 $d_N^2\sim C_{\mathrm{Li}}/\log N$；本书没有给出这一构造。
 :::

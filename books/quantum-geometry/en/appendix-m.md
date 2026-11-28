@@ -240,6 +240,67 @@ $$
 Thus, for $T>0$, if $\varepsilon<4/(1/4+T^2)$, every nontrivial zero with $|\operatorname{Im}\rho|\le T$ is simple; if $\varepsilon=0$, all nontrivial zeros are simple. The constant $4$ includes both contributions of a conjugate pair of double zeros. This requires asymptotic control of a sequence of unbounded dimensions: one finite $U_j$, or any finite collection of certificates, does not supply the hypothesis. Conversely, simplicity only makes $E=0$; Burnol's lower bound itself supplies no upper bound attaining $C_{\mathrm{Li}}$.
 :::
 
+::: {.remark #rem-appm-li-tail-surplus title="Omitted Li Tails and Finite-Scale Jet Surplus (Manual Derivation)"}
+A finite zero family's jet lower bound contains only part of the Li mass. Comparing it with the full baseline $C_{\mathrm{Li}}$ requires a bound for the missing mass. Retain critical-line localization and the multiplicity convention of [@rem-appm-burnol-li-multiplicity-penalty], and let $\mathcal N(t)=\sum_{0<\operatorname{Im}\rho\le t}m_\rho$, including the upper endpoint. Suppose explicit $H_0\ge14$ and $A,B,C\ge0$ have been supplied such that
+
+$$
+\mathcal N(t)\le At\log t+Bt+C\qquad(t\ge H_0).
+$$
+
+This is a counting input for every $t\ge H_0$; a finite zero table or asymptotic notation without explicit constants and a starting height cannot replace it. For any $H\ge H_0$, conjugate pairing gives the omitted mass and its bound
+
+$$
+\begin{aligned}
+\mathcal R(H)&:=\sum_{|\operatorname{Im}\rho|>H}\frac{m_\rho}{|\rho|^2}
+ =4\int_H^\infty\frac{t(\mathcal N(t)-\mathcal N(H))}{(t^2+1/4)^2}\,dt,\\
+0\le\mathcal R(H)&\le U_H:=
+ \frac{4[A(\log H+1)+B]}H+\frac{2(C-\mathcal N(H))}{H^2}\\
+&\le\overline U_H:=\frac{4[A(\log H+1)+B]}H+\frac{2C}{H^2}.
+\end{aligned}
+$$
+
+The proof starts from $2/(\gamma^2+1/4)=\int_\gamma^\infty4t/(t^2+1/4)^2\,dt$: sum with multiplicity over $\gamma>H$ and exchange nonnegative integrals to obtain the equality. Since $\mathcal N(t)-\mathcal N(H)\ge0$, bound the kernel by $4/t^3$, then apply the counting envelope. The integrals $\int_H^\infty(\log t)/t^2\,dt=(\log H+1)/H$, $\int_H^\infty t^{-2}dt=1/H$ and $\int_H^\infty t^{-3}dt=1/(2H^2)$ give $U_H$. The subtraction of $\mathcal N(H)$ retains the actual finite count; zeros exactly at height $H$ belong to the finite part and are excluded from the tail. A valid envelope ensures $U_H\ge0$ even when $C-\mathcal N(H)<0$.
+
+The tail can be made smaller than any prescribed $\eta>0$. One conservative explicit condition is
+
+$$
+H\ge\max\left\{H_0,\left(\frac{24A}{\eta}\right)^2,
+ \frac{12B}{\eta},\sqrt{\frac{6C}{\eta}}\right\}
+\quad\Longrightarrow\quad \overline U_H\le\eta.
+$$
+
+Indeed, $\log H+1\le2\sqrt H$ for $H\ge1$ bounds the three terms of $\overline U_H$ by $8A/\sqrt H$, $4B/H$ and $2C/H^2$, each at most $\eta/3$. This condition controls only the linear-multiplicity tail, not the squared-multiplicity tail.
+
+**Comparison with the finite-scale certificate.** Use the [companion volume's mixed-depth Burnol certificate](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/en/appendix-b.md#rem-om-appb-hilbert-multiplicity), retaining actual annihilation in the same full space. Take a finite nonempty conjugation-closed zero family $F\subseteq\{\rho:14\le|\operatorname{Im}\rho|\le H\}$ and choose $n_\rho\in\{1,2\}$ with $n_\rho\le m_\rho$ and $n_{\bar\rho}=n_\rho$. Put
+
+$$
+\begin{aligned}
+\mathcal B_F&=\sum_{\rho\in F}\frac{n_\rho}{|\rho|^2},\qquad
+\mathcal P_F=\sum_{\rho\in F}\frac{n_\rho(n_\rho-1)}{|\rho|^2},\quad K=\mathcal B_F+\mathcal P_F,\\
+\delta_H&=\sum_{|\operatorname{Im}\rho|\le H}\frac{m_\rho}{|\rho|^2}-\mathcal B_F\ge0,\qquad
+J=\frac{\chi\pi K}{\Delta}+\mathcal E.
+\end{aligned}
+$$
+
+Here $\Delta>0$ is the selected signed heights' minimum separation, and $\mathcal E,\mathcal T\ge0$ retain that certificate's complete Gram and cutoff budgets. Use $\chi=11$ in general; if all depths are $1$ or all are $2$, respectively, it may be lowered to $2$ or $10$. The deficit $\delta_H$ includes omitted low zeros and actual multiplicities beyond the selected depths; it vanishes precisely when all low zeros are included and $n_\rho=m_\rho\in\{1,2\}$. The identity $C_{\mathrm{Li}}=\mathcal B_F+\delta_H+\mathcal R(H)$ and the companion certificate give
+
+$$
+Q_L:=L\operatorname{dist}(g,V_L)^2
+\ge C_{\mathrm{Li}}+\mathcal P_F-\delta_H-U_H
+ -\frac JL-2\mathcal T e^{-5L/2}\qquad(L\ge1).
+$$
+
+If $\sigma:=\mathcal P_F-\delta_H-U_H>0$, then
+
+$$
+L\ge\max\left\{1,\frac{4J}{\sigma},
+ \frac25\log\max\left\{1,\frac{8\mathcal T}{\sigma}\right\}\right\}
+\quad\Longrightarrow\quad Q_L\ge C_{\mathrm{Li}}+\frac\sigma2.
+$$
+
+Each finite-scale loss is at most $\sigma/4$, and this form also covers $\mathcal T=0$. Excluding this multiplicity pattern therefore requires an upper bound for **the same distance** strictly below $C_{\mathrm{Li}}+\sigma/2$; no such arithmetic upper bound is supplied here. Missing low zeros or multiplicity deficits cannot be absorbed into the high-zero tail either. These are manual derivations, not separately checked in Lean, and simplicity remains open.
+:::
+
 ::: {.problem #prob-appm-nyman-first-li-subsequence-rate title="A Trial Subsequence Attaining the First Li Mass"}
 Without assuming $\zeta'(\rho)\ne0$ or a negative derivative-moment estimate that presupposes it, construct $N_j\to\infty$, $v_j\in V_{N_j}$ and full-space error bounds $U_j$ such that $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$. By [@rem-appm-burnol-li-multiplicity-penalty], this already implies Simple Zeros, while requiring less than the full asymptotic $d_N^2\sim C_{\mathrm{Li}}/\log N$ at every dimension. This book supplies no such construction.
 :::
