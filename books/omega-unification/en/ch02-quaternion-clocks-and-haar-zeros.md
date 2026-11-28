@@ -208,7 +208,7 @@ A far sharper physical boundary emerges when we impose an **interacting two-dime
   \log \rho_N \;=\; -\frac{3}{2} N\log N \;+\; N\log\!\left(\frac{4t^{3/2}}{\sqrt{\pi}}\right) \;-\; t \;+\; o(1).
   $$
 
-  As $N \to \infty$, the surviving zero density plunges like $N^{-3N/2}$: **no positive-density zero subsequence can simultaneously realize arbitrarily fine interacting marginals on fixed Haar coordinates** (`ARGUED`).
+  As $N \to \infty$, the surviving zero density plunges at leading logarithmic scale like $N^{-3N/2}$ (with the explicit exponential prefactor $e^{N\log(4t^{3/2}/\sqrt{\pi}) - t}$ above): **no positive-density zero subsequence can simultaneously realize arbitrarily fine interacting marginals on fixed Haar coordinates** (`ARGUED`).
 - **Conditional heat-kernel subdivision preserves the area law zero by zero:** Conversely, encoding the area action directly into the map from new independent angles to sub-plaquettes—sampling the root plaquette from $K_t(g)\,dg$ and subdividing any face of heat time $s + s'$ using three fresh angles drawn from the exact conditional law
 
   $$
@@ -221,7 +221,7 @@ A far sharper physical boundary emerges when we impose an **interacting two-dime
 
 We close this chapter by testing how finitely many Wilson-loop observables constrain unification dynamics on the quotient group $G = (\mathrm{U}(1)\times\mathrm{SU}(2)\times\mathrm{SU}(3))/\mathbb{Z}_6$ (with integer hypercharge $q = 6Y$). Consider any conjugation- and inversion-invariant convolution semigroup of plaquette distributions converging weakly to the identity as area $A \downarrow 0$. Every irreducible representation $R$ obeys $W_R(A) = \exp(-A\lambda_R)$.
 
-Take the faithful quark doublet $Q = (q = 1, \mathbf{2}, \mathbf{3})$ ($\dim Q = 6$), write $\phi_Q := \operatorname{Re}\operatorname{tr} Q / 6$, and inspect the fourth-order test function $f := (1 - \phi_Q)^2$, which vanishes solely at the identity up to third order. Decomposing $Q \otimes Q$ and $Q \otimes \bar{Q}$ into their eight irreducible summands yields the nonnegative **jump-defect functional** (`ARGUED`):
+Take the faithful quark doublet $Q = (q = 1, \mathbf{2}, \mathbf{3})$ ($\dim Q = 6$), write $\phi_Q := \operatorname{Re}\operatorname{tr} Q / 6$, and inspect the fourth-order test function $f := (1 - \phi_Q)^2$, which is strictly positive off the identity and whose derivatives through order three vanish at the identity. Decomposing $Q \otimes Q$ and $Q \otimes \bar{Q}$ into their eight irreducible summands yields the nonnegative **jump-defect functional** (`ARGUED`):
 
 $$
 D \;:=\; \lim_{a \downarrow 0} \frac{\mathbb{E}_a[f]}{a} \;=\; 2\lambda_Q - \frac{1}{72}\sum_{R \subset Q\otimes Q\text{ or }Q\otimes\bar{Q}} (\dim R)\,\lambda_R \;\ge\; 0.
@@ -236,26 +236,32 @@ This single finite combination acts as a precision stethoscope for gauge dynamic
    $$
 
    Conversely, any jump measure $\nu$ gives $D = \int f\,d\nu$ and bounds jumps of Hilbert–Schmidt amplitude $\|Q(g) - I\|_{\mathrm{HS}} \ge u$ by at most $144 D / u^4$.
-2. **Finite Wilson unification identities vs. $1\,\mathrm{TeV}$ experimental inputs:** Let $C, W, e$ denote the hypercharge-zero color adjoint, the hypercharge-zero weak adjoint, and the $q = 6$ singlet lepton, whose decay rates are $3a_3$, $2a_2$, and $36a_Y$. Under the canonical normalization $g_1^2 = \frac{5}{3}g_Y^2$, equal gauge couplings correspond to $a_Y : a_2 : a_3 = 1/60 : 1 : 1$. Under $D = 0$, **coupling unification is therefore equivalent to two parameter-free Wilson identities**:
+2. **Finite Wilson unification identities vs. $1\,\mathrm{TeV}$ running-coupling inputs:** Let $C, W, e$ denote the hypercharge-zero color adjoint, the hypercharge-zero weak adjoint, and the $q = 6$ singlet lepton, whose decay rates are $3a_3$, $2a_2$, and $36a_Y$. Under the canonical normalization $g_1^2 = \frac{5}{3}g_Y^2$, equal gauge couplings correspond to $a_Y : a_2 : a_3 = 1/60 : 1 : 1$. Under $D = 0$ and $\lambda_W > 0$ (excluding the trivial semigroup, where both power identities hold with undefined ratios), **coupling unification is equivalent to two parameter-free Wilson identities**:
 
    $$
    W_C(A)^2 = W_W(A)^3, \qquad W_e(A)^{10} = W_W(A)^3 \qquad \Longleftrightarrow \qquad \frac{\lambda_C}{\lambda_W} = 1.5, \quad \frac{\lambda_e}{\lambda_W} = 0.3.
    $$
 
-   Plug the actual $1\,\mathrm{TeV}$ Standard Model couplings directly into this two-dimensional heat-diffusion ansatz and the verdict is immediate:
+   Plugging the $1\,\mathrm{TeV}$ Standard Model running-coupling input pair directly into this two-dimensional heat-diffusion ansatz gives
 
    $$
    \frac{\lambda_C}{\lambda_W} \approx 4.1259\;\;(4.12589\ldots), \qquad \frac{\lambda_e}{\lambda_W} \approx 0.1610\;\;(0.160993\ldots),
    $$
 
-   far outside $(1.5,\; 0.3)$! The Haar integrator itself lets $(a_Y, a_2, a_3)$ vary freely; it never hands us high-scale unification for free, nor can it replace four-dimensional renormalization-group running (the subject of [Volume II](ch04-gauge-crossings-and-monotone-barriers.md)).
-3. **A sharp color-weak correlation bound:** Letting $CW$ denote the outer tensor product of the color and weak adjoints, the elementary inequality $(1 - u^2)(1 - v^2) \le (1 - uv)^2$ yields $(1 - \phi_C)(1 - \phi_W) \le \frac{3}{2}(1 - \phi_Q)^2$ and hence
+   far outside $(1.5,\; 0.3)$! The Haar integrator itself lets $(a_Y, a_2, a_3)$ vary freely; it never hands us high-scale unification for free, nor can it replace four-dimensional renormalization-group running (the subject of [Volume II](ch04-gauge-crossings-and-monotone-barriers.md)). Moreover, when pure jumps or unified bare diffusion ($a \ge 0$, $a_Y : a_2 : a_3 = 1/60 : 1 : 1$) are allowed at these fixed $1\,\mathrm{TeV}$ ratios (normalized to $\lambda_W = 1$), separate small axial jumps drive the jump defect arbitrarily close to zero while keeping $D > 0$: $D_{\inf} = 0$ is **unattained** (tracking issue `#2646`).
+3. **Sharp color-weak correlation cone and exact equality classification (`ARGUED`):** Letting $CW$ denote the outer tensor product of the color and weak adjoints and setting $K := \lambda_C + \lambda_W - \lambda_{CW}$, $u := |\operatorname{tr}_3|/3$, $v := |\cos\alpha|$, and $h := \phi_Q$, the exact pointwise identity
 
    $$
-   0 \;\le\; \lambda_C + \lambda_W - \lambda_{CW} \;\le\; \frac{3}{2} D,
+   (1 - h)^2 - (1 - u^2)(1 - v^2) \;=\; (u - v)^2 + (uv - h)(2 - h - uv) \;\ge\; 0
    $$
 
-   with the constant $3/2$ attained exactly by compound Poisson jumps on the zero-fundamental-trace conjugacy classes.
+   proves $(1 - \phi_C)(1 - \phi_W) \le \frac{3}{2}(1 - \phi_Q)^2$ and shows that the projected joint cone in $(C, W, K, D)$ is the exact four-ray simplicial cone generated by $(1,0,0,0)$, $(0,1,0,0)$, $(0,0,0,1)$, and $(9/8, 4/3, 3/2, 1)$:
+
+   $$
+   K \;\ge\; 0, \qquad C \;\ge\; \frac{3}{4}K, \qquad W \;\ge\; \frac{8}{9}K, \qquad D \;\ge\; \frac{2}{3}K.
+   $$
+
+   The constant $3/2$ in $K \le \frac{3}{2}D$ is saturated **if and only if** the Lévy measure $\nu$ is supported almost everywhere on the phase-aligned equal-magnitude classes $u = v$ and $h = uv$ off the identity (with arbitrary bare Gaussian diffusion permitted, and even infinite-activity aligned measures allowed—not solely zero-fundamental-trace compound Poisson jumps: for instance, $\theta = 0$, $\cos\alpha = 1/2$, $\cos\beta = 1/4$ with color lift $\operatorname{diag}(1, e^{i\beta}, e^{-i\beta})$ has nonzero fundamental traces $1$ and $3/2$, lepton rate $0$, and $C = 27/32, W = 1, K = 27/32, D = 9/16 = \frac{2}{3}K$). At the fixed $1\,\mathrm{TeV}$ ratios ($\lambda_W = 1$), both pure jumps and unified bare diffusion ($a \ge 0$) realize precisely $0 \le K \le 9/8$ with strict inequality $D > \frac{2}{3}K$ (equality would force $C/W \le 3/2$; $K = 9/8$ forces $a = 0$, while $D \downarrow \frac{2}{3}K$ remains sharp; tracking issue `#2646`).
 
 ::: {.example #ex-ou-ch02-commutator-and-wilson title="Hand Check of D = 0 on the Eight-Summand Quark Decomposition"}
 Substitute the quadratic Casimir law $\lambda_{q,j;p,r}$ directly into $D$ to verify exact cancellation across all three gauge factors. For the quark doublet $Q = (1, \frac{1}{2}; 1, 0)$, we have $\lambda_Q = a_Y + \frac{3}{4}a_2 + \frac{4}{3}a_3$, so $2\lambda_Q = 2a_Y + \frac{3}{2}a_2 + \frac{8}{3}a_3$. Meanwhile $Q \otimes Q$ splits into $(q = 2,\; \mathbf{1}\oplus\mathbf{3},\; \bar{\mathbf{3}}\oplus\mathbf{6})$ (dimensions $3 + 6 + 9 + 18 = 36$) and $Q \otimes \bar{Q}$ splits into $(q = 0,\; \mathbf{1}\oplus\mathbf{3},\; \mathbf{1}\oplus\mathbf{8})$ (dimensions $1 + 8 + 3 + 24 = 36$), totaling $72$. Averaging sector by sector:
@@ -264,7 +270,7 @@ Substitute the quadratic Casimir law $\lambda_{q,j;p,r}$ directly into $D$ to ve
 - **$a_2$ sector:** weak triplets ($j(j+1) = 2$) total $(9 + 18) + (3 + 24) = 54$ dimensions, giving $\frac{54 \times 2}{72} = \frac{3}{2}$;
 - **$a_3$ sector:** color Casimirs are $0$ ($\mathbf{1}$), $\frac{4}{3}$ ($\bar{\mathbf{3}}$, dim $12$), $\frac{10}{3}$ ($\mathbf{6}$, dim $24$), and $3$ ($\mathbf{8}$, dim $32$), giving $\frac{12\cdot(4/3) + 24\cdot(10/3) + 32\cdot 3}{72} = \frac{16 + 80 + 96}{72} = \frac{192}{72} = \frac{8}{3}$.
 
-All three coefficients match $2\lambda_Q$ identically, so $D \equiv 0$; any non-local jump measure pushes $D$ strictly positive.
+All three coefficients match $2\lambda_Q$ identically, so $D \equiv 0$; every nonzero Lévy measure pushes $D$ strictly positive.
 :::
 
 We have seen how dual quaternion clocks and $22$ independent shell frequencies turn Riemann zeros into a non-commutative spectral probe and an optimal Standard Model Haar integrator.
