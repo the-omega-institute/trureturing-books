@@ -30517,6 +30517,32 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/New/Data/Different.Parameters.chiK_eq_one_of_dvd": {
+      "module": "D5/S3/Zeros/GRH/New/Data/Different",
+      "name": "Parameters.chiK_eq_one_of_dvd",
+      "kind": "theorem",
+      "statement_id": "sha256:c8807958f7403af148fc4394916b4da85c921d875e01f546ab9d65776ffc8cea",
+      "line": 69,
+      "signature": "lemma chiK_eq_one_of_dvd {s} (hp : p.Prime) (h : p ∣ P.N₁ s) : chiK P.d p = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Data/Different.Parameters.thirteen_le_of_chiK_ne_one": {
+      "module": "D5/S3/Zeros/GRH/New/Data/Different",
+      "name": "Parameters.thirteen_le_of_chiK_ne_one",
+      "kind": "theorem",
+      "statement_id": "sha256:c8807958f7403af148fc4394916b4da85c921d875e01f546ab9d65776ffc8cea",
+      "line": 74,
+      "signature": "lemma thirteen_le_of_chiK_ne_one (hp : p.Prime) : chiK P.d p ≠ 1 → 13 ≤ p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.eq_zero_of_weightedChain": {
       "module": "D5/S3/Zeros/GRH/New/Exchange/TriangleNorms",
       "name": "IsTriangle.eq_zero_of_weightedChain",

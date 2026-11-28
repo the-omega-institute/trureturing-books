@@ -132,6 +132,36 @@ $$
 
 This gives a positive lower bound on fixed $W$, with no uniform constant as the level, rank, or twist varies. The [compact Schur example in Appendix B](appendix-b.md#ex-ou-appb-schur-norm-budget) already shows that finite energy alone does not control the required response norm; likewise, injectivity for each set of data does not establish a uniform inverse bound on the image.
 
+**The analytic endgame and the arithmetic modulus.** The fixed-modulus prime-number-theorem route discussed by Brox appears in the readable edition's [`OneSidedBound.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean): fix the auxiliary prime and modulus first, then finish the reduction using decay of the prime remainders at the secondary scale. This and changing the small-prime conditions of the theta construction are separate simplifications. Rubinstein's *An outline of the shortened proof of the Riemann Hypothesis* (v1.5, 27 November 2026, Section 6) reports recompilation with $1680$ replacing $18480$. Relating that report to the compact version cited here requires checking the following interface, which remains in use.
+
+::: {.theorem #thm-ou-ch03-small-prime-splitting title="Small-Prime Splitting Guaranteed by the Auxiliary Modulus" lean="D5/S3/Zeros/GRH/New/Data/Different.Parameters.chiK_eq_one_of_dvd D5/S3/Zeros/GRH/New/Data/Different.Parameters.thirteen_le_of_chiK_ne_one"}
+Let $N_0,d$ be natural numbers satisfying $18480\mid N_0$, $d$ prime, $N_0\mid2(d+1)$, and $N_0\nmid d+1$. Set $K=\mathbb Q(\sqrt{-d})$, let $\chi_d$ be its quadratic character, and put $N_1=N_0\,3^{\lfloor\log_3 s\rfloor+5}2^s$ for $s\in\mathbb N$ (with the logarithm term taken as $0$ at $s=0$). For every prime $p$,
+
+$$
+\begin{aligned}
+p\mid N_1&\ \Longrightarrow\ \chi_d(p)=1,\\
+\chi_d(p)\ne1&\ \Longrightarrow\ p\ge13.
+\end{aligned}
+$$
+:::
+
+::: proof
+The parameter conditions give $d\equiv7\pmod8$ and ensure that every prime dividing $N_1$ divides $(d+1)/4$. Quadratic reciprocity gives the first implication. The primes below $13$ are exactly $2,3,5,7,11$, all dividing $18480$, so the second implication follows from the first. The full proof is checked by the Lean kernel.
+:::
+
+Replacing only $18480$ by $1680$ in these hypotheses makes the second implication false. Here is a manual derivation (`ARGUED`): $839$ is prime, $2(839+1)=1680$, and $839+1=840$, so $N_0=1680,d=839$ satisfies the modified congruence conditions. Yet at $p=11$, quadratic reciprocity gives
+
+$$
+\chi_{839}(11)
+=\left(\frac{11}{839}\right)
+=\left(\frac{-839}{11}\right)
+=\left(\frac{8}{11}\right)=-1,
+$$
+
+since the nonzero squares modulo $11$ are $1,3,4,5,9$. This is a counterexample to retaining the conclusion after deleting the factor $11$, not to the original theorem. The compact edition's [`thetaProducts_normal_form`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/ThetaProducts.lean#L95), [`DepthPairs`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/DepthPairs.lean#L39), and [`IsMarked.hasType_markOperator`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/MarkedPrimeType.lean#L22) actually invoke this lower bound of $13$ (external source evidence, `EXT-LEAN`).
+
+One sufficient choice to exclude this counterexample separates the geometric modulus from the modulus used to select $d$: retain $N_0=1680$ and additionally require the prime $d\equiv9239\pmod{18480}$. A manual congruence calculation gives $d\equiv839\pmod{1680}$ and $d\equiv-1\pmod{11}$, so $11$ splits in $K$. This repairs only the displayed small-prime condition; the remaining constructions and consumers still require individual checks. The reduction from $\varphi(18480)=3840$ to $\varphi(1680)=384$ alone certifies neither a tenfold code reduction nor a verified replacement proof.
+
 In the compact proof, [`Data.auxLift_injective_and_hasSum_inner`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean) applies this mechanism to auxiliary adjoint lifts, retaining a constant independent of twists, an explicit level factor, and a Hecke sum. The [proof outline in `New/Main.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean) explains how volumes of lift chains, twist ratios, and the product formula for heights subsequently establish the covolume lower bound for integral forms being long. Comparing it with the upper bound from short and sufficiently numerous forms leads to the prime-error estimate and the analytic reduction to Dirichlet GRH. These describe uses in the external source (`EXT-LEAN`), rather than further conclusions of the theorem box above. The [triangle-chain formula in Appendix B](appendix-b.md#sec-ou-appb-theta-chain-volume) supplies the interface from first-arrow Gram identities to the whole chain's determinant; converting total-volume control to a uniform lower bound in the weakest direction also requires quantitative control of the operator norm and dimension.
 
 In the same external module, `LValueData.inner_trivialLift_self_eq_L` expresses the squared norm of a lift from $U(1)$ through a CM-field Hecke $L$-value at an integer $k>1$ and explicit factors, under the specified character and even-target-rank conditions. Such special-value identities do not locate every zero of general Hecke $L$-functions. Theta lifts thus supply a concrete mechanism for Gram positivity and arithmetic volume control, while constructing no self-adjoint operator with the Riemann zeros as its spectrum and supplying no independent human-readable RH proof on their own. General Dedekind, Hecke, and Artin GRH and simplicity of zeros each require further arguments. We now return to the zero-phase sums used in this book: their quantitative cancellation still requires separate analytic estimates.
