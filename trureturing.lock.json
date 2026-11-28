@@ -30504,6 +30504,32 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.eq_zero_of_weightedChain": {
+      "module": "D5/S3/Zeros/GRH/New/Exchange/TriangleNorms",
+      "name": "IsTriangle.eq_zero_of_weightedChain",
+      "kind": "theorem",
+      "statement_id": "sha256:546243e8d5597e332448b3a5442a8879daeabd9d6fcf669508bb4d9784563dbf",
+      "line": 61,
+      "signature": "lemma IsTriangle.eq_zero_of_weightedChain {t} : ∀ n i, i + n ≤ m → ∀ y, weightedChain w a t i n (j i y) = 0 → y = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.inner_weightedChain_eq": {
+      "module": "D5/S3/Zeros/GRH/New/Exchange/TriangleNorms",
+      "name": "IsTriangle.inner_weightedChain_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:546243e8d5597e332448b3a5442a8879daeabd9d6fcf669508bb4d9784563dbf",
+      "line": 68,
+      "signature": "lemma IsTriangle.inner_weightedChain_eq (hG : G) {U} [AddCommGroup U] [Module ℂ U] {s : U → V} (S : I → ℕ → End ℂ U) (hS : ∀ i < m, ∀ t x y, w t 0 * ⟪a t i 0 (j i x), a t i 0 (j i (s y))⟫ = ⟪x, s (S t i y)⟫) : ∀ n i, i + n = m → ∃ κ, M (n * n) κ ∧ ∀ t, ∃ T : End ℂ U, T.det = ∏ k ∈ Ico i m, (S t k).det ∧ ∀ x y, ⟪weightedChain w a t i n (j i x), weightedChain w a t i n (j i (s y))⟫ = κ t * (w t 0 * w t 1 ^ n / w t n) * ⟪x, s (T y)⟫",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization.FixedLineLocalization": {
       "module": "D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization",
       "name": "D5.S3.Zeros.SymmetricPolynomial.FullSymmetryNonlocalization.FixedLineLocalization",

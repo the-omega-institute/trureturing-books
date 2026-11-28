@@ -132,7 +132,7 @@ $$
 
 这只给出固定 $W$ 上的正下界，并未给出随等级、秩或扭曲变化的一致常数。[附录 B 的紧 Schur 算例](appendix-b.md#ex-ou-appb-schur-norm-budget)已经说明，有限能量本身不控制所需响应的范数；这里同样不能从逐个单射直接跳到像上的一致逆范数界。
 
-在紧凑证明的实际用法中，[`Data.auxLift_injective_and_hasSum_inner`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean)把这一机制用于辅助伴随提升，保留无扭曲依赖的常数、显式等级因子与 Hecke 和。[`New/Main.lean` 的证明骨架](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean)说明，后续以提升链的体积、扭曲比值及高度的乘积公式建立“整形式必须长”的余体积下界，再与短且足够多的形式给出的上界比较，最后进入素数余项和 Dirichlet GRH 的解析归约。这些是外部源码中的用途说明（`EXT-LEAN`），不是上方定理盒另行证明的结论；其强度也不等同于每个提升算子具有一致的最小奇异值。
+在紧凑证明的实际用法中，[`Data.auxLift_injective_and_hasSum_inner`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean)把这一机制用于辅助伴随提升，保留无扭曲依赖的常数、显式等级因子与 Hecke 和。[`New/Main.lean` 的证明骨架](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean)说明，后续以提升链的体积、扭曲比值及高度的乘积公式建立“整形式必须长”的余体积下界，再与短且足够多的形式给出的上界比较，最后进入素数余项和 Dirichlet GRH 的解析归约。这些是外部源码中的用途说明（`EXT-LEAN`），不是上方定理盒另行证明的结论。[附录 B 的三角链公式](appendix-b.md#sec-ou-appb-theta-chain-volume)给出首步 Gram 恒等式到整条链行列式的接口；将整体体积控制转为最弱方向的统一下界，还需算子范数与维数的定量控制。
 
 同一外部模块中的 `LValueData.inner_trivialLift_self_eq_L` 在规定的特征与偶数目标秩下，把来自 $U(1)$ 的提升范数平方写为整数点 $k>1$ 处的 CM 域 Hecke $L$-值及显式因子；这类特殊值恒等式没有给出一般 Hecke $L$-函数的全部零点位置。因此，theta 提升的 Gram 正性与算术体积控制已有明确机制，但仍不构造以黎曼零点为谱的自伴算子，也不单独构成独立的人类可读 RH 证明。一般 Dedekind、Hecke、Artin GRH 与零点单重性仍各需新的论证。下面转回本书使用的零点相位和：它们的定量抵消仍需各自的解析估计。
 
