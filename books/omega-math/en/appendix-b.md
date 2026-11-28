@@ -389,6 +389,76 @@ $$
               -v'(s)\frac{s-1}{s^2}\right).
 $$
 
+**Explicit constants for the first two remainders (literature kernel formulas and manual derivation).** Numerical use requires concrete envelopes in place of existence constants. We derive them from the kernel formulas in §4, Theorems 4.7–4.11 of the same version of Burnol's paper. Write $\mathcal M f(t)=t^{-1}\int_0^tf(u)du$ and let $\mathcal U$ be the source's unitary operator satisfying $\mathcal V=(I-\mathcal M)^2\mathcal U$, with scalar multiplier $U(s)=((1-s)/s)^2v(s)$. For $s=1/2+i\gamma$, $|\gamma|\ge14$, define
+
+$$
+\begin{aligned}
+D&=1/4+\gamma^2,\quad r=\sqrt D,\quad d=|s+2|=\sqrt{\gamma^2+25/4},\\
+A_+&=\log\frac r{2\pi}+\frac1D+\frac1{\gamma^2},\quad
+\nu=A_++\frac3{2D},\quad \mu=A_++\frac1{2D}.
+\end{aligned}
+$$
+
+The digamma derivation below gives $0<A\le A_+$, $v'/v=A+3/(2D)$ and $U'/U=A-1/(2D)$, hence $|v'/v|\le\nu$ and $|U'|\le\mu$; here $|U|=1$. For the pointwise continuation $\varphi_{s,k}$ of $\mathcal U\psi_{s,k}$, the source's integration by parts gives, for $k=0,1$,
+
+$$
+\begin{aligned}
+\varphi_{s,0}(t)&=\frac{\sin(2\pi t)}{\pi t}
+ +\frac{s}{\pi t}\int_1^\infty u^{s-2}\sin(2\pi tu)du,\\
+\varphi_{s,1}(t)&=\frac1{\pi t}\int_1^\infty
+ (1+s\log u)u^{s-2}\sin(2\pi tu)du.
+\end{aligned}
+$$
+
+The zeroth-order formula retains its boundary term. Absolute integration using $\int_1^\infty u^{-3/2}du=2$ and $\int_1^\infty u^{-3/2}\log u\,du=4$ gives $|\varphi_{s,k}(t)|\le b_k^{\mathrm U}/t$ for $t\ge1$, where $b_0^{\mathrm U}=(1+2r)/\pi$ and $b_1^{\mathrm U}=2b_0^{\mathrm U}$. On the small interval the same kernel expands as
+
+$$
+\varphi_{s,k}(t)-\frac{d^k}{ds^k}(U(s)t^{-s})
+ =2(-1)^kk!\sum_{j\ge1}
+ \frac{(-1)^j(2\pi t)^{2j}}{(2j+1)!}
+ \frac{2j}{(s+2j)^{k+1}}\quad(k=0,1).
+$$
+
+The series converges absolutely and uniformly on $0\le t\le1$. Since $2j/|s+2j|\le1$ and $|s+2j|\ge d$, the respective remainders are at most $c_k^{\mathrm U}t^2$, where $c_0^{\mathrm U}=84$ and $c_1^{\mathrm U}=84/d$. The constant $84$ has a direct rational check: put $a_j=(44/7)^{2j}/(2j+1)!$ and $q=(44/7)^2/(28\cdot29)<1$. Using $2\pi<44/7$ and the ratio bound after term $13$ gives
+
+$$
+2\sum_{j\ge1}\frac{(2\pi)^{2j}}{(2j+1)!}
+ <2\sum_{j=1}^{12}a_j+\frac{2a_{13}}{1-q}<84.
+$$
+
+Applying $(I-\mathcal M)^2$ termwise multiplies each $t^{2j}$ coefficient by $(2j/(2j+1))^2\le1$, so the remainder of $\Phi_{(s,k)}$ relative to its original principal term $P_{(s,k)}$ also satisfies the bound $c_k^{\mathrm U}t^2$. For the tail we must integrate the whole $\varphi_{s,k}$. Its small-interval principal term and remainder give the bounds
+
+$$
+\begin{aligned}
+J_0&=2+c_0^{\mathrm U}/3,& K_0&=4+c_0^{\mathrm U}/9,\\
+J_1&=4+2\mu+c_1^{\mathrm U}/3,&
+K_1&=16+4\mu+c_1^{\mathrm U}/9,
+\end{aligned}
+$$
+
+for $\int_0^1|\varphi_{s,k}(t)|dt$ and $\int_0^1|\varphi_{s,k}(t)|\log(1/t)dt$, respectively. With $y=\log t\ge0$, two Hardy averages give
+
+$$
+\begin{aligned}
+|\mathcal M\varphi_{s,k}(t)|&\le(J_k+b_k^{\mathrm U}y)/t,\\
+|\mathcal M^2\varphi_{s,k}(t)|&\le(K_k+J_ky+b_k^{\mathrm U}y^2/2)/t.
+\end{aligned}
+$$
+
+In particular, Fubini's formula supplies the weight $\log(1/t)$ in the second average's integral over $0<t<1$; that contribution is retained. Thus admissible constants are
+
+$$
+\begin{aligned}
+d_0^{\mathrm V}&=b_0^{\mathrm U}+8+7c_0^{\mathrm U}/9,\\
+d_1^{\mathrm V}&=b_1^{\mathrm U}+24+8\mu+7c_1^{\mathrm U}/9,\\
+\widetilde C_{s,0}&=84,&\widetilde C_{s,1}&=84(d^{-1}+\nu),\\
+\widetilde D_{s,0}&=d_0^{\mathrm V},&
+\widetilde D_{s,1}&=d_1^{\mathrm V}+\nu d_0^{\mathrm V}.
+\end{aligned}
+$$
+
+Indeed, the numerator bounding $|(I-\mathcal M)^2\varphi_{s,k}(t)|$ is $b_k^{\mathrm U}+2J_k+K_k+(2b_k^{\mathrm U}+J_k)y+b_k^{\mathrm U}y^2/2$; each coefficient is bounded by the corresponding coefficient of $(b_k^{\mathrm U}+2J_k+K_k)(1+y)^2$. The last two lines also apply the triangular change of basis with $|u|=1$ and $|u'|=|v'/v|\le\nu$. These normalized constants therefore satisfy both the stronger small-interval remainder bound $|\widetilde R_{s,k}(t)|\le\widetilde C_{s,k}t^2$ and the preceding full-half-line tail bound. They are explicit at every $|\gamma|\ge14$ and grow with height; arithmetic annihilation still requires actual zeros and the corresponding multiplicities.
+
 **Choosing the witness direction from the complete target moments (manual derivation).** The first moment can help choose the witness rather than being charged entirely as error. Assume that $s=1/2+i\gamma$ is an actual zero of multiplicity at least $2$, and retain the annihilation assumptions for the actual approximation space above. Use only the first two normalized jets at this zero. Set
 
 $$
@@ -628,7 +698,7 @@ $$
  \le C_w:=\frac{\sqrt{56N_+}}{1-\eta(a)}.
 $$
 
-This requires no conjugate symmetry of the actual remainders. To obtain budgets using only scalar remainder constants, take $C_*\ge\max_{\sigma,k}\widetilde C_{s_\sigma,k}$ and $D_*\ge\max_{\sigma,k}\widetilde D_{s_\sigma,k}$, where $\sigma=\pm$ and $k=0,1$. Retaining $C_0=8\pi^2/9$ from above, define
+This requires no conjugate symmetry of the actual remainders. To obtain budgets using only scalar remainder constants, take $C_*\ge\max_{\sigma,k}\widetilde C_{s_\sigma,k}$ and $D_*\ge\max_{\sigma,k}\widetilde D_{s_\sigma,k}$, where $\sigma=\pm$ and $k=0,1$. The first two kernel envelopes give the same constants at conjugate heights, so an explicit choice is $C_*=84\max\{1,d^{-1}+\nu\}$ and $D_*=\max\{d_0^{\mathrm V},d_1^{\mathrm V}+\nu d_0^{\mathrm V}\}$, with $d=\sqrt{\gamma^2+25/4}$. Retaining $C_0=8\pi^2/9$ from above, define
 
 $$
 \begin{aligned}
@@ -649,7 +719,7 @@ L\operatorname{dist}(g,V_L)^2
 \end{aligned}
 $$
 
-The last step first enlarges $E,T$, then uses the proved monotonicity in the principal mass. The right-hand side depends only on $\gamma,L,C_*,D_*$, without the phase of $v$; bounds for $C_*,D_*$ at that height must still be supplied from the actual remainders. The tail moment $65$, actual mixed-parity errors and cutoff remainder are all retained. If $T_*\ge M_-$, the certificate gives only the zero lower bound.
+The last step first enlarges $E,T$, then uses the proved monotonicity in the principal mass. Substituting the explicit $C_*,D_*$ above leaves a right-hand side depending only on $\gamma,L$, evaluable through interval enclosures for square roots, logarithms and exponentials, with no multiplier phase or unspecified existence constants. The tail moment $65$, actual mixed-parity errors and cutoff remainder are all retained. If $T_*\ge M_-$, the certificate gives only the zero lower bound.
 
 For fixed $\gamma$ as $L\to\infty$, we have $c,d,e\to0$ and $p_1+p_0/2=O(L^{-1})$, hence $M\to8/D$; in the stated height range, $M_\pm$ tend to the same value, recovering the squared-multiplicity cost of two double zeros. Fixed remainder constants give $E_*=O(L^{-1})$ and $T_*=O(e^{-5L/2})$, so the complete lower bound also tends to $8/D$. The stability bound for $a\ge14$ does not cover coalescing frequencies: both blocks become singular as $a\to0$. This derivation provides no arithmetic approximation-rate upper bound; simplicity remains open.
 
