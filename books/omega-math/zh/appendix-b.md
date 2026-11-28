@@ -391,6 +391,90 @@ $$
 
 因此消去 Gram 主项中的低阶项，并不消去高阶目标矩或异频耦合。这是同一射流空间内的换基；所得标量见证的完整误差界未必更小。固定有限族仍有 $\widetilde E,\widetilde T=O(L^{-1})$，数值使用仍须控制逆乘子导数、余项常数与频率间距，不能据此声称单重性或全高度一致性。
 
+**首阶目标矩的符号与高度（手工推导）。** 对重数至少为 $2$ 的零点，使用前两个射流构造的端点评价见证，其系数为 $(4,-6)$。首阶目标矩若有确定符号，就能在配对中直接使用，避免把它的全部模长列为损失。令 $s=1/2+i\gamma$、$|\gamma|\ge14$，并记
+
+$$
+\begin{aligned}
+D&=|s|^2=1/4+\gamma^2,\qquad \psi(z)=\Gamma'(z)/\Gamma(z),\\
+A_0(\gamma)&=\log\frac{\sqrt D}{2\pi}+\frac1D,\qquad
+A_\pm(\gamma)=A_0(\gamma)\pm\frac1{\gamma^2}.
+\end{aligned}
+$$
+
+直接对乘子求对数导数，并利用两个 Gamma 参数互为共轭，得到实数恒等式
+
+$$
+\frac{v'(s)}{v(s)}
+ =\frac3D-\log\pi+\operatorname{Re}\psi(s/2).
+$$
+
+这里使用解析延拓的 $v$，无需在零点处对两个为零的 zeta 值作商。digamma 的经典级数给出 $\psi(z)=\lim_{n\to\infty}(\log n-\sum_{j=0}^{n-1}(z+j)^{-1})$，见 NIST *Digital Library of Mathematical Functions*，式 [5.7.6](https://dlmf.nist.gov/5.7.E6)。下面给出所需的显式余项，而不把渐近符号当作数值界。对 $\operatorname{Re}z>0$，在每个单位区间上对 $f(x)=(z+x)^{-1}$ 两次分部积分，梯形公式的误差为 $\int_j^{j+1}\{x\}(1-\{x\})(z+x)^{-3}dx$，其中 $\{x\}$ 是小数部分。将区间相加，再用上述级数取极限，得到主支对数下的恒等式
+
+$$
+\psi(z)=\log z-\frac1{2z}+R(z),\qquad
+R(z)=-\int_0^\infty\frac{\{x\}(1-\{x\})}{(z+x)^3}\,dx.
+$$
+
+若 $z=a+ib$、$a>0$、$b\ne0$，则 $0\le\{x\}(1-\{x\})\le1/4$，故
+
+$$
+|R(z)|\le\frac14\int_0^\infty
+ \frac{dx}{((a+x)^2+b^2)^{3/2}}
+ =\frac1{4b^2}\left(1-\frac a{\sqrt{a^2+b^2}}\right).
+$$
+
+代入 $z=s/2$，余项的模不超过 $\gamma^{-2}$。因此首阶目标矩可精确写成
+
+$$
+\begin{aligned}
+A(\gamma)&=\operatorname{Re}\psi(s/2)-\log\pi+\frac3{2D},\\
+|A(\gamma)-A_0(\gamma)|&\le\gamma^{-2},\\
+\frac{\widetilde\beta_{s,1}}{\widetilde b_s}
+ &=-A(\gamma)-i\frac\gamma D.
+\end{aligned}
+$$
+
+最后一式也可由 $-F'/F-v'/v$ 直接核对。由于 $2\pi<7$、$\log2>1/2$，在所列高度范围有 $A_-(\gamma)>1/2-1/196>0$。这既确定符号，也给出完整模长包围：
+
+$$
+\frac{\sqrt{A_-(\gamma)^2+\gamma^2/D^2}}{\sqrt D}
+ \le|\widetilde\beta_{s,1}|
+ \le\frac{\sqrt{A_+(\gamma)^2+\gamma^2/D^2}}{\sqrt D}.
+$$
+
+其大小随高度为 $\log|\gamma|/|\gamma|$ 的量级；首阶矩自身并非只含截断的指数小量。
+
+现在**假设 $s$ 确为重数至少为 $2$ 的零点**，并保留上文实际逼近空间的消去假设。只取该零点的前两个归一化射流，置 $b=\widetilde b_s$、$W=b(4\widetilde X_{s,0}-6\widetilde X_{s,1})$。简记 $B_k=\widetilde B_{(s,k)}(L)$、$Q_{kl}=\widetilde Q_{(s,k),(s,l)}(L)$。由同一完整半直线误差预算，定义
+
+$$
+\begin{aligned}
+K&=\frac4D,\qquad
+E_2=\frac{16Q_{00}+48Q_{01}+36Q_{11}}D,\\
+T_{\mathrm{cut}}&=\frac{4B_0+6B_1/L}{\sqrt D}.
+\end{aligned}
+$$
+
+内积第一槽的共轭线性给出
+
+$$
+\begin{aligned}
+\|W\|^2&\le K+E_2,\\
+\left|\sqrt L\,\langle W,g\rangle
+ -\frac1D\left(4+\frac{6A(\gamma)}L
+                    +i\frac{6\gamma}{LD}\right)\right|
+ &\le T_{\mathrm{cut}}.
+\end{aligned}
+$$
+
+于是取配对的实部，再用正交性与柯西—施瓦茨不等式，即得强化的有限尺度证书
+
+$$
+L\,\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{K+6A_-(\gamma)/(LD)-T_{\mathrm{cut}},0\}^2}{K+E_2}.
+$$
+
+首阶修正对这个见证的分子有正贡献；若先取各目标矩的模再作三角估计，就会把它当成损失。其余误差仍全部保留：$Q_{kl}$ 包含尾矩 $65$，$B_k$ 包含截断余项，二者仍依赖实际射流的高度常数。这个带符号的估计不提供算术逼近率上界，也不排除重零点；它改进的是给定消去假设下的下界。
+
 **算术输入的身份。** Burnol 的原文还给出实际消去关系与目标相关极限。在其应用中，变换后的目标为 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$，临界线上的目标相关量满足 $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$，故每个重数为 $m_\rho$ 的块贡献 $m_\rho^2/|\rho|^2$。实际消去关系、正则化、原文全空间估计及逼近空间的对应，均保留为文献解析输入；上面的有限尺度积分推导补齐 $E,T$，没有把这些输入变成 Lean 定理。在临界线定位已知时，由固定有限零点集出发，再取有限集下界的上确界，才得到全体零点的非负和；无须预先假定平方重数和收敛。
 
 因此迹留数中的线性重数和逼近障碍中的平方重数测量不同对象。这里没有证明达到相应下界的算术逼近率，也没有解决 [@prob-ch15-post-grh-simplicity]。有限有理恒等式、带明示假设的希尔伯特空间推导及 Burnol 的文献定理，各自保留其证据身份。

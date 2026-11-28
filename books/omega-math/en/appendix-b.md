@@ -391,6 +391,90 @@ $$
 
 Removing lower terms from the Gram principal part therefore leaves higher target moments and couplings between distinct frequencies to control. This is a change of basis within the same jet space; the resulting scalar witness need not have a smaller complete error bound. For a fixed finite family, $\widetilde E,\widetilde T=O(L^{-1})$ still holds. Numerical use still requires bounds on inverse-multiplier derivatives, remainder constants and frequency gaps; neither simplicity nor uniformity over all heights follows.
 
+**The sign and height of the first target moment (manual derivation).** At a zero of multiplicity at least $2$, the endpoint-evaluation witness using the first two jets has coefficients $(4,-6)$. A known sign for the first target moment lets us retain it in the pairing instead of charging its full modulus as a loss. Let $s=1/2+i\gamma$, $|\gamma|\ge14$, and write
+
+$$
+\begin{aligned}
+D&=|s|^2=1/4+\gamma^2,\qquad \psi(z)=\Gamma'(z)/\Gamma(z),\\
+A_0(\gamma)&=\log\frac{\sqrt D}{2\pi}+\frac1D,\qquad
+A_\pm(\gamma)=A_0(\gamma)\pm\frac1{\gamma^2}.
+\end{aligned}
+$$
+
+Logarithmically differentiating the multiplier and using the conjugate Gamma arguments gives the real identity
+
+$$
+\frac{v'(s)}{v(s)}
+ =\frac3D-\log\pi+\operatorname{Re}\psi(s/2).
+$$
+
+This uses the analytically continued $v$, with no quotient of two vanishing zeta values at a zero. The classical digamma series gives $\psi(z)=\lim_{n\to\infty}(\log n-\sum_{j=0}^{n-1}(z+j)^{-1})$; see the NIST *Digital Library of Mathematical Functions*, equation [5.7.6](https://dlmf.nist.gov/5.7.E6). We derive an explicit remainder rather than use asymptotic notation as a numerical bound. For $\operatorname{Re}z>0$, two integrations by parts for $f(x)=(z+x)^{-1}$ on each unit interval give the trapezoidal-rule error $\int_j^{j+1}\{x\}(1-\{x\})(z+x)^{-3}dx$, where $\{x\}$ is the fractional part. Sum the intervals and pass to the limit using the series above. With the principal logarithm, this gives
+
+$$
+\psi(z)=\log z-\frac1{2z}+R(z),\qquad
+R(z)=-\int_0^\infty\frac{\{x\}(1-\{x\})}{(z+x)^3}\,dx.
+$$
+
+For $z=a+ib$, $a>0$, $b\ne0$, use $0\le\{x\}(1-\{x\})\le1/4$ to obtain
+
+$$
+|R(z)|\le\frac14\int_0^\infty
+ \frac{dx}{((a+x)^2+b^2)^{3/2}}
+ =\frac1{4b^2}\left(1-\frac a{\sqrt{a^2+b^2}}\right).
+$$
+
+At $z=s/2$, the remainder has modulus at most $\gamma^{-2}$. The first target moment therefore has the exact expression
+
+$$
+\begin{aligned}
+A(\gamma)&=\operatorname{Re}\psi(s/2)-\log\pi+\frac3{2D},\\
+|A(\gamma)-A_0(\gamma)|&\le\gamma^{-2},\\
+\frac{\widetilde\beta_{s,1}}{\widetilde b_s}
+ &=-A(\gamma)-i\frac\gamma D.
+\end{aligned}
+$$
+
+The last identity can also be checked directly from $-F'/F-v'/v$. Since $2\pi<7$ and $\log2>1/2$, the stated height range gives $A_-(\gamma)>1/2-1/196>0$. This determines the sign and encloses the full modulus:
+
+$$
+\frac{\sqrt{A_-(\gamma)^2+\gamma^2/D^2}}{\sqrt D}
+ \le|\widetilde\beta_{s,1}|
+ \le\frac{\sqrt{A_+(\gamma)^2+\gamma^2/D^2}}{\sqrt D}.
+$$
+
+Its size at large heights is of order $\log|\gamma|/|\gamma|$; the first moment itself is not merely an exponentially small cutoff term.
+
+Now **assume that $s$ is an actual zero of multiplicity at least $2$**, retaining the annihilation hypotheses for the actual approximation space above. Use only its first two normalized jets, and put $b=\widetilde b_s$, $W=b(4\widetilde X_{s,0}-6\widetilde X_{s,1})$. Abbreviate $B_k=\widetilde B_{(s,k)}(L)$ and $Q_{kl}=\widetilde Q_{(s,k),(s,l)}(L)$. From the same full-half-line error budgets, define
+
+$$
+\begin{aligned}
+K&=\frac4D,\qquad
+E_2=\frac{16Q_{00}+48Q_{01}+36Q_{11}}D,\\
+T_{\mathrm{cut}}&=\frac{4B_0+6B_1/L}{\sqrt D}.
+\end{aligned}
+$$
+
+Conjugate-linearity in the first slot gives
+
+$$
+\begin{aligned}
+\|W\|^2&\le K+E_2,\\
+\left|\sqrt L\,\langle W,g\rangle
+ -\frac1D\left(4+\frac{6A(\gamma)}L
+                    +i\frac{6\gamma}{LD}\right)\right|
+ &\le T_{\mathrm{cut}}.
+\end{aligned}
+$$
+
+Taking the real part of the pairing, then using orthogonality and Cauchy–Schwarz, yields the stronger finite-scale certificate
+
+$$
+L\,\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{K+6A_-(\gamma)/(LD)-T_{\mathrm{cut}},0\}^2}{K+E_2}.
+$$
+
+The first-order correction contributes positively to this witness's numerator; taking absolute values of each target moment before applying the triangle inequality would charge it as a loss. All other errors remain: $Q_{kl}$ includes the tail moment $65$, $B_k$ includes the cutoff remainder, and both still depend on the actual jets' height constants. This signed estimate supplies no arithmetic approximation-rate upper bound and excludes no multiple zero; it strengthens a lower bound under the stated annihilation hypotheses.
+
 **The status of the arithmetic input.** Burnol's source also establishes actual annihilation relations and target-correlation limits. In its application, the transformed target is $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$, and the critical-line target correlations satisfy $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$, so a block of multiplicity $m_\rho$ contributes $m_\rho^2/|\rho|^2$. Actual annihilation, regularization, the source's full-space estimates and the identification of approximation spaces remain literature analytic inputs. The finite-scale integral derivations above supply $E,T$ without turning these inputs into Lean theorems. Once critical-line location is known, start with each fixed finite zero set, then take the supremum of its lower bounds to obtain the nonnegative sum over all zeros; convergence of the squared-multiplicity sum need not be assumed beforehand.
 
 Thus linear multiplicity in a trace residue and squared multiplicity in an approximation obstruction measure different objects. No arithmetic approximation rate attaining the lower bound has been proved here, and [@prob-ch15-post-grh-simplicity] remains open. The finite rational identity, the Hilbert-space derivation with explicit hypotheses and Burnol's literature theorem retain their separate evidence status.
