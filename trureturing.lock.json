@@ -30765,6 +30765,19 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.mul": {
+      "module": "D5/S3/Zeros/GRH/New/Heights/Heights",
+      "name": "HeightLe.mul",
+      "kind": "theorem",
+      "statement_id": "sha256:ad039d87c6b1c460474b4dc627daad87020183ff9eca3a828c9b72d6f036538c",
+      "line": 61,
+      "signature": "lemma HeightLe.mul : HeightLe c y → HeightLe c' y' → HeightLe (c + c') (y * y')",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.nonneg": {
       "module": "D5/S3/Zeros/GRH/New/Heights/Heights",
       "name": "HeightLe.nonneg",
@@ -30772,6 +30785,19 @@
       "statement_id": "sha256:ad039d87c6b1c460474b4dc627daad87020183ff9eca3a828c9b72d6f036538c",
       "line": 79,
       "signature": "lemma HeightLe.nonneg (h : HeightLe c 1) : 0 ≤ c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.pow": {
+      "module": "D5/S3/Zeros/GRH/New/Heights/Heights",
+      "name": "HeightLe.pow",
+      "kind": "theorem",
+      "statement_id": "sha256:ad039d87c6b1c460474b4dc627daad87020183ff9eca3a828c9b72d6f036538c",
+      "line": 73,
+      "signature": "lemma HeightLe.pow (h : HeightLe c y) (n : ℕ) : HeightLe (n * c) (y ^ n)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

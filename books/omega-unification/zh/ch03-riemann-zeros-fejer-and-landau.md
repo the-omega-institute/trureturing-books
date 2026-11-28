@@ -166,7 +166,7 @@ $$
 
 在紧凑证明的实际用法中，[`Data.auxLift_injective_and_hasSum_inner`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean)把这一机制用于辅助伴随提升，保留无扭曲依赖的常数、显式等级因子与 Hecke 和。[`New/Main.lean` 的证明骨架](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean)说明，后续以提升链的体积、扭曲比值及高度的乘积公式建立“整形式必须长”的余体积下界，再与短且足够多的形式给出的上界比较，最后进入素数余项和 Dirichlet GRH 的解析归约。这些是外部源码中的用途说明（`EXT-LEAN`），不是上方定理盒另行证明的结论。[附录 B 的三角链公式](appendix-b.md#sec-ou-appb-theta-chain-volume)给出首步 Gram 恒等式到整条链行列式的接口；将整体体积控制转为最弱方向的统一下界，还需算子范数与维数的定量控制。
 
-上述体积下界的算术输入可由一条短链明确。[附录 B 的行列式高度界](appendix-b.md#thm-ou-appb-volume-height)把所有复共轭下的 Gram 界与各素数处的整性接成高度界，再与反向体积比的高度界相乘，对恒等族 $1$ 使用乘积公式，得到 Theorem C。仅把目标特征取平凡并不会消去辅助扭曲、同余分母与 Hecke 特殊值控制。这也区分了两种简化任务：Brox（2026 年 11 月 26 日）的固定模数素数定理归约与 Rubinstein v1.5（11 月 27 日）的纲要为解析终局提供简化方向；上述约 $76\,000$ 行紧凑版的算术高度输入仍须逐项保留或另证可替代。
+上述体积下界的算术输入可由一条短链明确。[附录 B 的行列式高度界](appendix-b.md#thm-ou-appb-volume-height)把所有复共轭下的 Gram 界与各素数处的整性接成高度界，再与反向体积比的高度界相乘，对恒等族 $1$ 使用乘积公式，得到 Theorem C。其中 jet 的同一个归一化因子先于所有素数与局部嵌入选定，再经逆 Hecke 值比与比较形式进入高度界；它所承担的 $F(p)$、阶乘与分母代价，不随目标特征取平凡而消失。这也区分了两种简化任务：Brox（2026 年 11 月 26 日）的固定模数素数定理归约与 Rubinstein v1.5（11 月 27 日）的纲要为解析终局提供简化方向；上述约 $76\,000$ 行紧凑版的算术高度输入仍须逐项保留或另证可替代。
 
 同一外部模块中的 `LValueData.inner_trivialLift_self_eq_L` 在规定的特征与偶数目标秩下，把来自 $U(1)$ 的提升范数平方写为整数点 $k>1$ 处的 CM 域 Hecke $L$-值及显式因子；这类特殊值恒等式没有给出一般 Hecke $L$-函数的全部零点位置。因此，theta 提升的 Gram 正性与算术体积控制已有明确机制，但仍不构造以黎曼零点为谱的自伴算子，也不单独构成独立的人类可读 RH 证明。一般 Dedekind、Hecke、Artin GRH 与零点单重性仍各需新的论证。
 

@@ -82,6 +82,12 @@ $$
 以未扭曲 Gram 行列式作辅助数；基与单射性保证它非零。分别在 $j$ 与 $j\circ\mathrm{conj}$ 下重组向量，混合配对的整性给出重组后 Gram 行列式的局部范数至多为 $1$。两个重组矩阵的行列式下界产生 $2e_\ell$ 的代价，$\gamma$ 的归一化产生 $kg$；同一源基的体积因子在比值中抵消。最后一款把辅助数放进数域，对其范数应用有理数乘积公式。完整证明由 Lean 内核检查。
 :::
 
+**同一个辅助数从哪里来？** 以下接口来自紧凑版外部源码（`EXT-LEAN`）。[`depth_indicator_jet`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean#L33)先固定完整数据 $D$ 与各处阶数 $w_\sigma\le n_\sigma\le w_\sigma+x^{42}$（$w=D.\operatorname{nominalWeight}$），再选一个 $t\ne0$，满足每个复共轭的 $|\sigma t|\le\exp(fmb/k)$。这个 $t$ 同时适用于所有理想为 $(\overline\pi_G)$ 的允许模数、所有素数 $p$ 与局部嵌入：总能选到十二副本 jet 的系数，使 $|\iota_p(J/t)|_p\ge p^{-F(p)}$；$J$ 保留 $\kappa_0^{12}$ 与 $\prod_\sigma n_\sigma!$，$F(p)=D.\operatorname{forcedPart}(p)$ 是预测的强制整除量。系数可随局部选择变化，$t$ 则不能逐素数重选；它也不是导读中表示秩间距的整数参数 $t=5r$。
+
+[`heightLe_inv_ratio`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean#L154)把这个 $t$ 与有限多个整代数部分相乘、取根，得到另一个非零公共辅助数 $V_{\rm aux}$，其所有复共轭至多为 $e^{B_0}$（$B_0=D.B_0$）。整测试形式把 jet 的局部下界转成 $\operatorname{HeightLe}(6B_0-\mathcal U,(\rho_\iota^{-1})_\iota)$；这里 $\mathcal U=D.\operatorname{dirCost}$，$j\in D.\operatorname{LiftIndex}$，$q$ 满足 `IsRankOne j`，$\theta$ 满足 `IsFitFamily`，且 $\rho_\iota=q.\operatorname{ratio}((\theta_\iota)^j)$。这个转换仍支付类群平均因子与平方分母；对 $q=(\nu,z)$，[`denomBound`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean#L235)为 $g^{4fz}(gd)^{\sum_\tau(c_\tau-z)}$，$g=g_0g_1$。因此 $F(p)$、阶乘与分母控制是同一局部—整体估计的组成部分。
+
+[`exists_comparison_forms`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean#L200)另构造满射 $A$ 与比较映射 $G_\vartheta$；令 $u_\vartheta=\operatorname{goodLift}(\vartheta,j)$，则 $u_\vartheta^*G_\vartheta=\gamma_\vartheta A$、$\gamma_\vartheta\ne0$，且 $|\gamma_\vartheta/\gamma_1|^2=\Gamma(\vartheta)/\Gamma(1)$，$\Gamma$ 为 `heckeValueProd`。这里的 $\gamma$ 与 jet 的 $t$ 作用不同。未扭曲比较形式的全部复共轭大小界、与扭曲导子互素处的整性、测试条件及 `IsFitFamily` 的同余分母界，在 [`heightLe_liftVolume_ratio`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean#L103)中与逆 Hecke 值比汇合，给出 $\operatorname{HeightLe}(d_{\rm row}k(\log b\,B_0-\mathcal U),(\lambda_j(1)/\lambda_j(\theta_\iota))_\iota)$；$d_{\rm row}=D.\operatorname{rowDim}$，$\lambda_j=\operatorname{liftVolume}(\cdot,j)$，$j\in D.\operatorname{LiftIndex}$，$\theta$ 须满足完整 `IsFitFamily`。只恢复小素数分裂，尚未提供这些统一控制。
+
 **Theorem C 如何使用这个接口？** 以下追踪固定版本的外部源码，最后的代数整理是手工推导（`ARGUED`）。在 [`New/Endgame/LongForms.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean) 中，在完整 `Data` 与尺度假设下，令 $D=\operatorname{rowDim}$、$h=\operatorname{mainHeight}$、$B=\operatorname{logB}\cdot\operatorname{budget}$。取 $n\ge(1-4/b^2)D$ 个独立行，要求 `IndexLe(y,δ)`，且未扭曲提升的平方余体积对所有复共轭均不超过 $e^V$。[`IndexLe` 的定义](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L130)要求对每个素数、每个局部嵌入与每个模数和 $\ell$ 互素的允许扭曲，都有一个整矩阵把行组合的提升送入整形式，且其行列式范数至少为 $e^{-e_\ell}$；矩阵可随扭曲而变，只有复处的格子数据不够。
 
 `heightLe_volume_rows` 用粗行补成基，再调用上述行列式界；`heightLe_volume_ratio_sq` 则汇总各次提升的高度界。对满足完整 `IsFitFamily` 条件的辅助扭曲，非零体积比 $Z_\iota=\mathfrak z(\theta_\iota)/\mathfrak z(1)$ 满足
@@ -93,7 +99,7 @@ $$
 \end{aligned}
 $$
 
-高度在乘积中相加，平方使上界加倍。由 $Z^2Z^{-2}=1$，乘积公式给出
+[高度在乘积中相加](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.mul)，[平方使上界加倍](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.pow)。由 $Z^2Z^{-2}=1$，乘积公式给出
 
 $$
 \begin{aligned}
