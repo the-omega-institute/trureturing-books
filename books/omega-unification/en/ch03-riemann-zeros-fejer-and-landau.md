@@ -87,7 +87,54 @@ The pairing in the first factor is the library's `dataInner`; $[U(T)]$ is the ta
 Double the two theta kernels and apply the Siegel–Weil formula. The clean condition removes boundary orbits, leaving graph orbits indexed by rational isometries of the source space; unfolding these orbits gives the matrix-coefficient integral. The strict rank inequality and rapid-decay hypotheses ensure integrability. The full proof is checked by the Lean kernel.
 :::
 
-Setting $f'=f$ and $y'=y$ makes the left side the squared norm of the lifted form (manual substitution, `ARGUED`). This makes the link between arithmetic constructions and spectral inner products explicit. The identity alone neither proves that the lift is nonzero nor bounds its norm from below, and it supplies no self-adjoint operator with the Riemann zeros as its spectrum. We now return to the zero-phase sums used in this book, whose quantitative cancellation requires its own analytic estimates.
+Taking $f'=f$ and $y'=y$ makes the left side the squared norm of the lifted form (manual substitution, `ARGUED`). The identity alone does not ensure a nonzero lift: the choice of data must make its right side both computable and capable of detecting every nonzero source form. [Section 2 of the `grh-compact` guide](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md#2-folders-and-reading-order), for the edition of about $76\,000$ lines, identifies three arithmetic inputs: short forms, enough forms, and integral forms being long. The next result supplies one mechanism used in the last of these.
+
+::: {.theorem #thm-ou-ch03-rallis-sharp-control title="Injectivity and the Gram Formula for Theta Lifts with Sharp Data" lean="D5/S3/Zeros/GRH/Lib/Weil/CompactLift/RallisFormula.rallis_inner_product_euler"}
+Retain the field and space structures above, and assume $2|n|<|m|$. Fix archimedean Fock data $v$, source and target type kernels $e,e'$, and the library's edge condition
+
+$$
+K:\operatorname{IsEdge}(\operatorname{realPairWeil}(\gamma,\gamma'),e,e',v).
+$$
+
+There exists $A\in\mathbb C\setminus\{0\}$ such that, for all automorphic characters $a,b$ with compatible weights `a.HasWeight γ ψ`, `b.HasWeight γ' ψ'`, and finite data $F$, level subgroup $J$, set of places $S_0$, and mass $c$ satisfying `IsSharp b S₀ F J c`, let
+
+$$
+L=\operatorname{formLift}(\operatorname{pairThetaKer}(S,T,a,b),e,e',\operatorname{integrated}(v,F)).
+$$
+
+For every $y\in S.\operatorname{Form}(e)$ satisfying `HasLevel y J`, we have $Ly=0\Rightarrow y=0$; for every $y'\in S.\operatorname{Form}(e)$, also
+
+$$
+\sum_{\eta} A c\,\operatorname{cosetTerm}(|m|,b,S_0^c,y',y,\eta)
+=\langle Ly',Ly\rangle_T.
+$$
+
+The sum has the library's `HasSum` meaning and is indexed by $G_f(E,n)/\operatorname{localLevel}(n,S_0^c)$. The `IsSharp` condition includes $\langle F,F\rangle\ne0$, the finite-part and vacuum conditions, and cleanliness of every $\operatorname{integrated}(v,F)$. For $g\in\operatorname{localLevel}(n,S_0^c)$, its matrix coefficient equals $\operatorname{dataInner}(F,F)$ on $J\cap K_f$ and zero elsewhere, with $c=\operatorname{dataInner}(F,F)/\operatorname{stdLevelIndex}(J)$. The constant $A$ is chosen before $a,b,F,J,c$; it is not separately normalized to $1$ here.
+:::
+
+::: proof
+Insert the finite-place matrix coefficient of the sharp datum into the doubling formula to obtain the coset sum. If the lift vanishes, the formula first forces convolution of the archimedean matrix coefficient with the source form to vanish. The edge condition makes that convolution a nonzero scalar on the specified type, so the source form vanishes too. The full proof is checked by the Lean kernel.
+:::
+
+**Which norm control does this supply?** The following is a manual derivation (`ARGUED`), with $y$ still a $J$-invariant source form as above. Write $g_\eta=\operatorname{cosetRep}(\eta)$ and $\rho_\eta=\operatorname{vacuumCoeff}(|m|,b,g_\eta)$; the coset term is $\rho_\eta\langle y',R(g_\eta)y\rangle_S$. If we additionally know $B_\rho=\sum_\eta|\rho_\eta|<\infty$, unitarity of right translation and Cauchy–Schwarz give
+
+$$
+\|Ly\|_T^2\le |Ac|B_\rho\,\|y\|_S^2.
+$$
+
+The extra absolute-summability condition is retained: convergence of a particular matrix-coefficient sum above does not by itself justify omitting it. Conversely, fix all the data and a nonzero finite-dimensional subspace $W\subset\{y:\operatorname{HasLevel}(y,J)\}$. In an orthonormal basis $u_1,\ldots,u_d$ of $W$, the Gram matrix $G_{ij}=\langle Lu_i,Lu_j\rangle_T$ is positive definite: for $z\ne0$, $z^*Gz=\|L\sum_i z_i u_i\|_T^2>0$, where injectivity gives the strict inequality. Hence
+
+$$
+\lambda_{\min}(G)\|y\|_S^2
+\le\|Ly\|_T^2\le\lambda_{\max}(G)\|y\|_S^2
+\qquad(y\in W),\qquad\lambda_{\min}(G)>0.
+$$
+
+This gives a positive lower bound on fixed $W$, with no uniform constant as the level, rank, or twist varies. The [compact Schur example in Appendix B](appendix-b.md#ex-ou-appb-schur-norm-budget) already shows that finite energy alone does not control the required response norm; likewise, injectivity for each set of data does not establish a uniform inverse bound on the image.
+
+In the compact proof, [`Data.auxLift_injective_and_hasSum_inner`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean) applies this mechanism to auxiliary adjoint lifts, retaining a constant independent of twists, an explicit level factor, and a Hecke sum. The [proof outline in `New/Main.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean) explains how volumes of lift chains, twist ratios, and the product formula for heights subsequently establish the covolume lower bound for integral forms being long. Comparing it with the upper bound from short and sufficiently numerous forms leads to the prime-error estimate and the analytic reduction to Dirichlet GRH. These describe uses in the external source (`EXT-LEAN`), rather than further conclusions of the theorem box above; their strength is also different from a uniform least singular value for every lift operator.
+
+In the same external module, `LValueData.inner_trivialLift_self_eq_L` expresses the squared norm of a lift from $U(1)$ through a CM-field Hecke $L$-value at an integer $k>1$ and explicit factors, under the specified character and even-target-rank conditions. Such special-value identities do not locate every zero of general Hecke $L$-functions. Theta lifts thus supply a concrete mechanism for Gram positivity and arithmetic volume control, while constructing no self-adjoint operator with the Riemann zeros as its spectrum and supplying no independent human-readable RH proof on their own. General Dedekind, Hecke, and Artin GRH and simplicity of zeros each require further arguments. We now return to the zero-phase sums used in this book: their quantitative cancellation still requires separate analytic estimates.
 
 ## 3.2 Harmonic Pair-Moment Ratios, Reciprocal-Time Deficits, and Landau Vertical Bounds {#sec-ou-3-2}
 

@@ -87,7 +87,54 @@ $$
 将两个 theta 核倍增并应用 Siegel–Weil 公式。洁净条件排除边界轨道，留下由源空间有理等距映射给出的图轨道；展开这些轨道得到矩阵系数积分。严格秩不等式与快速衰减假设保证可积性。完整证明由 Lean 内核检查。
 :::
 
-取 $f'=f$、$y'=y$，左边就是提升形式的范数平方（手工代入，`ARGUED`）。这使算术构造与谱内积之间的联系具体可见，但该恒等式本身没有证明提升非零，也没有给出范数下界或构造以黎曼零点为谱的自伴算子。下面转回本书使用的零点相位和：它们的定量抵消仍需各自的解析估计。
+取 $f'=f$、$y'=y$，左边就是提升形式的范数平方（手工代入，`ARGUED`）。恒等式本身不保证提升非零；关键是选取什么数据，使右边不仅可计算，而且不消灭源形式。约 $76\,000$ 行的 [`grh-compact` 导读 §2](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md#2-folders-and-reading-order)把“短形式”“足够多的形式”与“整形式必须长”列为算术证明的三项输入。下面的结论给出最后一项所用的一个基础机制。
+
+::: {.theorem #thm-ou-ch03-rallis-sharp-control title="尖锐数据下 theta 提升的单射性与 Gram 公式" lean="D5/S3/Zeros/GRH/Lib/Weil/CompactLift/RallisFormula.rallis_inner_product_euler"}
+沿用上述域与空间结构，假设 $2|n|<|m|$。给定实处 Fock 数据 $v$、源与目标的类型核 $e,e'$，以及库中的边条件
+
+$$
+K:\operatorname{IsEdge}(\operatorname{realPairWeil}(\gamma,\gamma'),e,e',v).
+$$
+
+存在 $A\in\mathbb C\setminus\{0\}$，使对所有带相容权重 `a.HasWeight γ ψ`、`b.HasWeight γ' ψ'` 的自守特征 $a,b$，及满足 `IsSharp b S₀ F J c` 的有限数据 $F$、等级子群 $J$、处集合 $S_0$ 与质量 $c$，令
+
+$$
+L=\operatorname{formLift}(\operatorname{pairThetaKer}(S,T,a,b),e,e',\operatorname{integrated}(v,F)).
+$$
+
+则对每个满足 `HasLevel y J` 的 $y\in S.\operatorname{Form}(e)$，有 $Ly=0\Rightarrow y=0$；对任意 $y'\in S.\operatorname{Form}(e)$，还有
+
+$$
+\sum_{\eta} A c\,\operatorname{cosetTerm}(|m|,b,S_0^c,y',y,\eta)
+=\langle Ly',Ly\rangle_T.
+$$
+
+求和按库中的 `HasSum` 理解，指标为 $G_f(E,n)/\operatorname{localLevel}(n,S_0^c)$。`IsSharp` 包含 $\langle F,F\rangle\ne0$、有限部分与真空条件、全部 $\operatorname{integrated}(v,F)$ 的洁净性；对 $g\in\operatorname{localLevel}(n,S_0^c)$，其矩阵系数在 $J\cap K_f$ 上等于 $\operatorname{dataInner}(F,F)$，其余为零，且 $c=\operatorname{dataInner}(F,F)/\operatorname{stdLevelIndex}(J)$。常数 $A$ 在选择 $a,b,F,J,c$ 之前确定；这里不把它另行归一化为 $1$。
+:::
+
+::: proof
+把尖锐数据的有限处矩阵系数代入倍增公式，得到陪集和。若提升为零，该公式先迫使实处矩阵系数与源形式的卷积为零；边条件使此卷积在指定类型上具有非零标量，因而源形式也为零。完整证明由 Lean 内核检查。
+:::
+
+**这提供哪一种范数控制？** 以下为手工推导（`ARGUED`），$y$ 仍是上述 $J$ 不变源形式。写 $g_\eta=\operatorname{cosetRep}(\eta)$、$\rho_\eta=\operatorname{vacuumCoeff}(|m|,b,g_\eta)$；陪集项是 $\rho_\eta\langle y',R(g_\eta)y\rangle_S$。若额外知道 $B_\rho=\sum_\eta|\rho_\eta|<\infty$，右平移的酉性与 Cauchy–Schwarz 不等式给出
+
+$$
+\|Ly\|_T^2\le |Ac|B_\rho\,\|y\|_S^2.
+$$
+
+这里保留了额外的绝对可求和条件；不能只凭上述某个矩阵系数和收敛就省略它。另一方面，固定全部数据，并取非零有限维子空间 $W\subset\{y:\operatorname{HasLevel}(y,J)\}$。在其正交归一基 $u_1,\ldots,u_d$ 下，Gram 矩阵 $G_{ij}=\langle Lu_i,Lu_j\rangle_T$ 正定：对非零 $z$，$z^*Gz=\|L\sum_i z_i u_i\|_T^2>0$，严格不等式来自单射性。因此
+
+$$
+\lambda_{\min}(G)\|y\|_S^2
+\le\|Ly\|_T^2\le\lambda_{\max}(G)\|y\|_S^2
+\qquad(y\in W),\qquad\lambda_{\min}(G)>0.
+$$
+
+这只给出固定 $W$ 上的正下界，并未给出随等级、秩或扭曲变化的一致常数。[附录 B 的紧 Schur 算例](appendix-b.md#ex-ou-appb-schur-norm-budget)已经说明，有限能量本身不控制所需响应的范数；这里同样不能从逐个单射直接跳到像上的一致逆范数界。
+
+在紧凑证明的实际用法中，[`Data.auxLift_injective_and_hasSum_inner`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean)把这一机制用于辅助伴随提升，保留无扭曲依赖的常数、显式等级因子与 Hecke 和。[`New/Main.lean` 的证明骨架](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean)说明，后续以提升链的体积、扭曲比值及高度的乘积公式建立“整形式必须长”的余体积下界，再与短且足够多的形式给出的上界比较，最后进入素数余项和 Dirichlet GRH 的解析归约。这些是外部源码中的用途说明（`EXT-LEAN`），不是上方定理盒另行证明的结论；其强度也不等同于每个提升算子具有一致的最小奇异值。
+
+同一外部模块中的 `LValueData.inner_trivialLift_self_eq_L` 在规定的特征与偶数目标秩下，把来自 $U(1)$ 的提升范数平方写为整数点 $k>1$ 处的 CM 域 Hecke $L$-值及显式因子；这类特殊值恒等式没有给出一般 Hecke $L$-函数的全部零点位置。因此，theta 提升的 Gram 正性与算术体积控制已有明确机制，但仍不构造以黎曼零点为谱的自伴算子，也不单独构成独立的人类可读 RH 证明。一般 Dedekind、Hecke、Artin GRH 与零点单重性仍各需新的论证。下面转回本书使用的零点相位和：它们的定量抵消仍需各自的解析估计。
 
 ## 3.2 调和权配对矩比、倒高度亏损与兰道围道竖边界 {#sec-ou-3-2}
 
