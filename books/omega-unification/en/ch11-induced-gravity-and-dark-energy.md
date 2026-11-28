@@ -673,6 +673,34 @@ Evaluated on this chapter's positive-measure benchmarks, the $1{,}790$-visible $
 
 2. **Signed Four-Cutoff Stationary Counterexamples and Total-Variation Cost (ARGUED / NUM).** Once normalized signed cutoff measures with total variation $B = \sum |w_j| > 1$ are admitted, the Newton bound relaxes to $1 \le B x_{\max}\sum |\alpha_k|/(2\pi)$, so universal species-scale exclusion **fails** within the chapter's own stationary equations. At zero #11934, the explicit first-order stationary layout ($t_4 \simeq -8.50984$, $\mathrm{TV} \approx 507{,}234$) places all four nodes below the unreduced species scale ($Q_{\max}/\Lambda_{\mathrm{sp}} \approx 0.60053 < 1$; reduced $3.0106$). More sharply, the #11661 four-node layout of Section 11.2 ($t_1 = -21.61$, $t_2 = -21.58$, $t_3 \simeq -14.1412$, $t_4 \simeq -14.1291$) reaches $\mathrm{TV} \approx 2.98943\times 10^{10}$ and drives all four nodes below **both** species scales (**$0.03617$ unreduced** and **$0.18132$ reduced**). By contrast, the near-minimum-TV layouts anchored at $x = 1$ ($\mathrm{TV} \approx 3.16\times 10^5$–$3.29\times 10^5$) sit at $42.308$ (unreduced) / $212.103$ (reduced). Signed measures can thus push every cutoff node below $\Lambda_{\mathrm{sp}}$ only at the price of $O(10^{10})$ non-probabilistic cancellation, whose unitary quantum realization remains open (OPEN).
 
+### 11.4.2 Nonminimal-Scalar Singlet Unitarity Obstruction and Hybrid Bare-Newton Calibration Boundaries {#sec-ou-ch11-nonminimal-singlet-and-hybrid-bounds}
+
+Testing whether negative nonminimal curvature couplings $\xi < 0$ or an explicit bare Newton fraction $K_0$ can bypass the species-scale floor of Section 11.4.1 (tracking issue `#2464`) yields two sharp boundaries under the single-positive-cutoff, fixed-polarization-count conventions:
+
+1. **Double-Scale Window and Singlet-Channel Unitarity Obstruction for Nonminimal Scalars ($\xi = -\delta < 0$) (ARGUED).** Under the Jordan coupling $f = 1 - \xi\sum_{i=1}^n \phi_i^2/\bar{M}_P^2$ consistent with the Euclidean heat operator $-\nabla^2 + \xi R$ (real-scalar Newton weight $1/6 - \xi = a + \delta$, $a = 1/6$), pure induction by $n$ massless scalars stays below both a prescribed species scale $\Lambda_{\mathrm{sp}} = \eta M_P/\sqrt{N}$ and a prescribed unitarity scale $\Lambda_{\mathrm{u}} = c_u M_P/(\sigma\delta)$ (closed-cutoff test $K(x_{\max}) \ge 1$; strict-cutoff test $K(x_{\max}) > 1$) if and only if
+
+$$
+\delta \in (0,\infty) \cap [A - a,\infty) \cap \left[0,\; \frac{B + \sqrt{B^2 + 4aB}}{2}\right],
+\qquad
+A = \frac{2\pi N}{\eta^2 n},\quad B = \frac{c_u^2 n}{2\pi \sigma^2}.
+$$
+
+Computing the Einstein-frame target-space sectional curvature directly for $n \ge 2$ equal massless real scalars gives $\kappa = (6\xi^2 - 2\xi)/\bar{M}_P^2 = 2\delta(1+3\delta)/\bar{M}_P^2$, whose energy-enhanced derivative contact amplitude fixes the tree-level $J=0$ singlet unitarity cutoff ($|\operatorname{Re}a_0| \le 1/2$) at
+
+$$
+\Lambda_{\mathrm{singlet}}^2 \;=\; \frac{M_P^2}{(n-1)\delta(1+3\delta)}, \qquad n \ge 2.
+$$
+
+For $\eta \le 1$ and $N \ge n \ge 2$, species admissibility forces $\delta \ge A - a > 6$, while staying below $\Lambda_{\mathrm{singlet}}$ simultaneously requires $2\pi(1+3\delta) \le \frac{n}{n-1}(1 + \frac{1}{6\delta})$—whose left-hand side exceeds $114$ whereas its right-hand side is below $2\cdot\frac{37}{36}$. The massless many-scalar contact channel thus **strictly excludes** pure induction below both scales via $\xi < 0$ (for a single scalar $n=1$, the one-dimensional target metric is locally flat and the contact vertex vanishes, requiring another scattering channel).
+
+2. **Sharp Hybrid Bare-Newton Lower Boundaries in the $1{,}790 + 311$ Model (ARGUED / NUM).** Retaining fixed polarization count $N_{\mathrm{sp}} = 2{,}101$ and a single positive cutoff $x < x_\eta = \eta^2/2101$ (unreduced $\eta=1$; reduced $\eta=1/\sqrt{8\pi}$) with $K_0 + K_{\mathrm{ind}} = 1$ and zero bare vacuum term: under Newton calibration alone, varying all $311$ hidden scalar masses yields the strict sub-species infimum $K_{0,\inf} = 1 - x_\eta[A_v(x_\eta) + 311/6]/(2\pi)$ as $x \uparrow x_\eta$, whereas freezing the common hidden mass in $[0.01725, 0.01727]M_P$ moves the Newton maximum strictly inside the interval and forces $0.99999749 < K_{0,\min} < 0.99999753$. Enforcing **joint** Newton and vacuum calibration ($W = 10^{-122}$), strict Cauchy–Schwarz ($E_1^2 < E_0 E_2$) proves strict convexity of $f = E_2 \circ E_3^{-1}$ ($f'(s) = E_1/E_2$) and pins down the exact feasible hidden-moment strip $311 f(S/311) \le T \le \lfloor 2S\rfloor + f(S - \lfloor 2S\rfloor/2)$: in the unreduced convention the infimum is approached at $x \uparrow x_1$ by $310$ massless scalars plus one massive scalar, while at the reduced species cap $S(x_\eta) > 311/2$ forces the cutoff inward to the unique root $x_* \in (9.27, 9.31)\times 10^{-10}$ (all $311$ hidden scalars massless), attaining an interior joint minimum $K_{0,\min}$ extremely close to $1$; with the original heavy hidden scalars frozen, the unique sub-species vacuum solution collapses to $x \in (6,7)\times 10^{-62}$ ($W \simeq 31 x^2/(4\pi)$), pushing $K_0$ exponentially close to $1$:
+
+| Replay Zero | Newton Only (Unreduced $K_{0,\inf}$) | Newton Only (Reduced $K_{0,\inf}$) | Joint Vacuum (Unreduced $K_{0,\inf}$) | Joint Reduced Root $x_*$ ($10^{-10}$) | Joint Vacuum (Reduced $K_{0,\min}$) |
+| ---: | ---: | ---: | ---: | :---: | ---: |
+| #11661 | $0.99734636$ | $0.99988010$ | $0.99735725$ | $(9.298, 9.300)$ | $0.99999998868$ |
+| #11934 | $0.99734626$ | $0.99988005$ | $0.99735709$ | $(9.272, 9.274)$ | $0.99999998870$ |
+| #12207 | $0.99734637$ | $0.99988010$ | $0.99735726$ | $(9.302, 9.304)$ | $0.99999998867$ |
+
 On the side of **non-circular first-principles derivation**, however, the original core problem remains open in full:
 
 ::: {.problem #prob-ou-ch11-noncircular-gravity title="Non-Circular Derivation of Covariant Lorentzian Gravity, Newton's Constant, and Dark Energy"}
