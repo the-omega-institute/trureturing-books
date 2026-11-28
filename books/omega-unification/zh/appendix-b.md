@@ -345,7 +345,7 @@ $$
 :::
 
 ::: {.example #ex-ou-appb-compact-schur-range title="没有核仍会发散的紧内部块"}
-[@rem-ou-appb-schur-regularization] 的有限维条件不能只凭“没有核”推广到无限维：正谱值可以无限趋近于零。以下算例与值域判据均为手工推导（`ARGUED`），不属于 [@thm-ou-appb-schur-attained-minimum] 的 Lean 验证范围。
+即使内部算子是单射，正谱值也可以无限趋近于零。设希尔伯特空间上的内部块 $C$ 有界且为正，取 $T=C^{1/2}$。固定保留系数 $x=1$ 后，能量的变动项是 $\|Ty\|^2+2\operatorname{Re}\langle b,y\rangle$。把 $-b$ 代入 Lean 判据可知，能量存在有限下界当且仅当 $b\in\operatorname{ran}C^{1/2}$，能取得下确界当且仅当 $b\in\operatorname{ran}C$。这里取算子的实际值域。下例对对角模型的正则化能量作手工计算（`ARGUED`）。 [值域判据的 Lean 证明](lean:D5/S3/HilbertOperators/SchurQuadraticRange.bounded_and_attained_iff)
 
 在 $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb C)$ 上，令 $e_n$ 为标准单位向量，取
 
@@ -712,6 +712,79 @@ $$
 :::
 
 因此，函数方程给出的镜像守恒允许正、负方向相互配平；第三章单位圆条件要求的是每个凯莱系数自身的模长等于 $1$。把前者用于独立谱证明时，还须证明额外的正定性或相应的普通酉性条件。已知外部 RH 证明可以支持临界线结论，却不会仅凭这条镜像恒等式给出独立的希尔伯特—波利亚算子构造。
+
+### B.2.2 Theta 链：首步 Gram、整体体积与最弱方向 {#sec-ou-appb-theta-chain-volume}
+
+[第三章 §3.1.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) 的 Rallis 公式计算一次提升的内积。若连续做多次提升，每一步之间的相容性如何保留下来？紧凑证明把提升与回落排成三角形：加权方块交换律让长链的 Gram 计算递归到各行首步，归一化代价则由同一个分级谓词记录。
+
+::: {.theorem #thm-ou-appb-theta-chain-gram title="加权三角链的首步 Gram 因子化" lean="D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.inner_weightedChain_eq D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.eq_zero_of_weightedChain"}
+以下取所引声明的 $U=V$、$s=\operatorname{id}$ 特例。设 $V$ 为有限维复内积空间，$F_{i,r}$ 为复内积空间，$j_i:V\to F_{i,0}$ 为线性等距嵌入，$t\in I$ 为参数，$m\in\mathbb N$。给定线性箭头
+
+$$
+\begin{aligned}
+a_{t,i,r}&:F_{i,r}\longrightarrow F_{i,r+1},\\
+b_{t,i,r}&:F_{i,r+1}\longrightarrow F_{i+1,r},
+\end{aligned}
+$$
+
+非零自然数权重 $w_{t,r}$、命题 $G$ 与谓词 $M(N,c)$（$c:I\to\mathbb C$）。假设完整的 `IsTriangle m w M a b j G` 成立，且 $G$ 成立。这里的结构要求加权方块交换律、首步伴随与回落非退化律、$G$ 下的相容伴随律，以及 $M(0,1)$ 和代价的乘积封闭律；不能只保留箭头的单射性。记
+
+$$
+A_{t,i,n}=(w_{t,n-1}a_{t,i,n-1})\circ\cdots\circ
+(w_{t,0}a_{t,i,0})\circ j_i,\qquad A_{t,i,0}=j_i.
+$$
+
+设 $S_{t,k}\in\operatorname{End}_{\mathbb C}V$ 对所有 $k<m$、$t\in I$ 与 $x,y\in V$ 满足首步公式
+
+$$
+w_{t,0}\langle a_{t,k,0}j_kx,a_{t,k,0}j_ky\rangle
+=\langle x,S_{t,k}y\rangle.
+$$
+
+则 $i+n\le m$ 时 $A_{t,i,n}$ 单射。若 $i+n=m$，存在函数 $\kappa:I\to\mathbb C$ 满足 $M(n^2,\kappa)$，且对每个 $t$ 存在 $T_{t,i,n}\in\operatorname{End}_{\mathbb C}V$，使对所有 $x,y\in V$ 有
+
+$$
+\begin{aligned}
+\det T_{t,i,n}&=\prod_{k=i}^{m-1}\det S_{t,k},\\
+\langle A_{t,i,n}x,A_{t,i,n}y\rangle
+&=\alpha_{t,i,n}\langle x,T_{t,i,n}y\rangle,\\
+\alpha_{t,i,n}&=\kappa(t)\frac{w_{t,0}w_{t,1}^{\,n}}{w_{t,n}}.
+\end{aligned}
+$$
+
+内积对第一变量共轭线性；$M(n^2,\kappa)$ 只记录所给谓词，未自行指定任何数值上界。
+:::
+
+::: proof
+链长为零时用等距嵌入与恒等算子。递归步骤用加权方块交换律将回落箭头移过链，再用相容伴随律把两端内积化为短一层的公式。首步回落的非退化性逐层给出单射性；行列式的乘法性给出首步因子乘积，代价封闭律累计为 $n^2$。完整证明由 Lean 内核检查。
+:::
+
+下面的体积与稳定性比较是手工推导（`ARGUED`）。固定 $t,i,n$ 且 $i+n=m$，令 $d=\dim_{\mathbb C}V\ge1$、$A=A_{t,i,n}$、$\alpha=\alpha_{t,i,n}$，按递增顺序记奇异值为 $0<\sigma_1\le\cdots\le\sigma_d$。内积恒等式给出 $A^*A=\alpha T_{t,i,n}$，从而
+
+$$
+\begin{aligned}
+\Delta:=\det(A^*A)
+&=\alpha^d\prod_{k=i}^{m-1}\det S_{t,k}>0,\\
+\Delta&=|\alpha|^d\prod_{k=i}^{m-1}|\det S_{t,k}|
+=\prod_{r=1}^d\sigma_r^2.
+\end{aligned}
+$$
+
+第一行右侧虽写成复数乘积，却由左侧保证是正实数；不应擅自把 $\kappa$ 当作正实数。$\sqrt\Delta$ 是 Hermitian 体积伸缩因子；转为算术格的余体积还须采用该格的实维数与测度约定。
+
+这正是紧凑证明的实际接口：[`New/Rows/RowVolume.lean` 中的 `Data.volume_iota_eq_prod_liftVolume`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L37) 调用三角链公式，并结合 Hecke 限制、维数比较与层级归一化，把行空间上整条提升的 Gram 行列式分解为单次提升的体积因子和归一化代价。这个固定上游版本的消费者是外部源码依据，不另冒用本条定理的徽章。余体积进入算术行列式论证，并不要求它已经控制每个方向的响应。
+
+最弱方向需要额外的上界。若已分别证明 $\Delta\ge\delta>0$ 与 $\|A\|_{\mathrm{op}}\le L$（$L>0$），则
+
+$$
+\begin{aligned}
+\delta\le\prod_{r=1}^d\sigma_r^2
+&\le\sigma_1^2L^{2(d-1)},\\
+\|Ax\|&\ge\frac{\sqrt\delta}{L^{d-1}}\|x\|.
+\end{aligned}
+$$
+
+这个转换是锐的：在 $0<\delta\le L^{2d}$ 时，$\operatorname{diag}(\sqrt\delta/L^{d-1},L,\ldots,L)$ 取等号。若只固定行列式，二维模型 $A_\varepsilon=\operatorname{diag}(\varepsilon,\varepsilon^{-1})$（$0<\varepsilon\le1$）始终有 $\Delta=1$，但 $\sigma_1=\varepsilon\to0$。因此跨算术参数的一致恢复界还需同时控制 $\delta,L,d$。这个手算模型没有指定实际 theta 提升或黎曼零点；它说明把算术体积公式转成独立谱构造中的强制正性时，还必须提供哪一类定量输入。
 
 ## B.3 交互实验室与全书九幅静态图索引 {#sec-ou-appb-media-map}
 

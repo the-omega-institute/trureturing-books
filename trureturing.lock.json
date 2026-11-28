@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e36feda281c02097674adc54622621eb93415cb1",
-  "pinned_at": "2026-11-28T18:14:22Z",
+  "commit": "173a6df8cd590c7feefd17c961aa14cb37a23bc2",
+  "pinned_at": "2026-11-28T20:35:02Z",
   "declarations": {
     "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes": {
       "module": "D5/S0/Automata/BinaryZeckendorfLanguage",
@@ -13043,6 +13043,19 @@
       "line": 117,
       "signature": "theorem exists_mulEquiv_orthogonal (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] : ∃ e : pointwiseStabilizer K ≃* (Kᗮ ≃ₗᵢ[𝕜] Kᗮ), (∀ (U : pointwiseStabilizer K) (y : Kᗮ), ((e U y : Kᗮ) : E) = (U : E ≃ₗᵢ[𝕜] E) y) ∧ (FiniteDimensional 𝕜 E → ∀ U : pointwiseStabilizer K, LinearMap.det ((U : E ≃ₗᵢ[𝕜] E).toLinearEquiv : E →ₗ[𝕜] E) = LinearMap.det ((e U).toLinearEquiv : Kᗮ →ₗ[𝕜] Kᗮ))"
     },
+    "D5/S3/HilbertOperators/PrincipalMinorSpectralReadout.charpoly_delete_eval_at_simple_eigenvalue": {
+      "module": "D5/S3/HilbertOperators/PrincipalMinorSpectralReadout",
+      "name": "D5.S3.HilbertOperators.PrincipalMinorSpectralReadout.charpoly_delete_eval_at_simple_eigenvalue",
+      "kind": "theorem",
+      "statement_id": "sha256:4ed45990a22ae4717b3d970bfa28f011eccc9c2e090606600135ef898fa1bb40",
+      "line": 105,
+      "signature": "theorem charpoly_delete_eval_at_simple_eigenvalue {n : ℕ} {H : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ} (hH : H.IsHermitian) (k i : Fin (n + 1)) (hSimple : ∀ j ≠ k, hH.eigenvalues j ≠ hH.eigenvalues k) : let x : ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/HilbertOperators/RankOneProjectionCommutator.norm_rankOne_projection_commutator": {
       "module": "D5/S3/HilbertOperators/RankOneProjectionCommutator",
       "name": "D5.S3.HilbertOperators.RankOneProjectionCommutator.norm_rankOne_projection_commutator",
@@ -13050,6 +13063,19 @@
       "statement_id": "sha256:4e44827b7612707e3812a67fa00e1543e28ec6df70bb51a8b151a13c242b5c24",
       "line": 21,
       "signature": "theorem norm_rankOne_projection_commutator (P : H →L[𝕜] H) (hP : P.toLinearMap.IsSymmetricProjection) (v : H) : ‖rankOne 𝕜 v v ∘L P - P ∘L rankOne 𝕜 v v‖ = ‖P v‖ * ‖v - P v‖"
+    },
+    "D5/S3/HilbertOperators/SchurQuadraticRange.bounded_and_attained_iff": {
+      "module": "D5/S3/HilbertOperators/SchurQuadraticRange",
+      "name": "D5.S3.HilbertOperators.SchurQuadraticRange.bounded_and_attained_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:6e03a582b4de22f24c321647d76a1031fc6d1daba59f114919738fb618eef709",
+      "line": 105,
+      "signature": "theorem bounded_and_attained_iff (T : E →L[𝕜] F) (b : E) : let q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/HilbertOperators/Stinespring.stinespring_dilation": {
       "module": "D5/S3/HilbertOperators/Stinespring",
@@ -30498,6 +30524,32 @@
       "statement_id": "sha256:38b13182e786c149e694d6b0118003eb0140ae02a821f094337909bf9ab0420c",
       "line": 264,
       "signature": "lemma rallis_inner_product_euler {γ v e e'} (K : IsEdge (realPairWeil γ γ') e e' v) (hM : 2 * card n < card m) : ∃ A ≠ 0, ∀ (a b : AutChar E) {ψ ψ' S₀ J F c} [a.HasWeight γ ψ] [b.HasWeight γ' ψ'], IsSharp b S₀ F J c → ∀ y : S.Form e, HasLevel y J → let L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.eq_zero_of_weightedChain": {
+      "module": "D5/S3/Zeros/GRH/New/Exchange/TriangleNorms",
+      "name": "IsTriangle.eq_zero_of_weightedChain",
+      "kind": "theorem",
+      "statement_id": "sha256:546243e8d5597e332448b3a5442a8879daeabd9d6fcf669508bb4d9784563dbf",
+      "line": 61,
+      "signature": "lemma IsTriangle.eq_zero_of_weightedChain {t} : ∀ n i, i + n ≤ m → ∀ y, weightedChain w a t i n (j i y) = 0 → y = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.inner_weightedChain_eq": {
+      "module": "D5/S3/Zeros/GRH/New/Exchange/TriangleNorms",
+      "name": "IsTriangle.inner_weightedChain_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:546243e8d5597e332448b3a5442a8879daeabd9d6fcf669508bb4d9784563dbf",
+      "line": 68,
+      "signature": "lemma IsTriangle.inner_weightedChain_eq (hG : G) {U} [AddCommGroup U] [Module ℂ U] {s : U → V} (S : I → ℕ → End ℂ U) (hS : ∀ i < m, ∀ t x y, w t 0 * ⟪a t i 0 (j i x), a t i 0 (j i (s y))⟫ = ⟪x, s (S t i y)⟫) : ∀ n i, i + n = m → ∃ κ, M (n * n) κ ∧ ∀ t, ∃ T : End ℂ U, T.det = ∏ k ∈ Ico i m, (S t k).det ∧ ∀ x y, ⟪weightedChain w a t i n (j i x), weightedChain w a t i n (j i (s y))⟫ = κ t * (w t 0 * w t 1 ^ n / w t n) * ⟪x, s (T y)⟫",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

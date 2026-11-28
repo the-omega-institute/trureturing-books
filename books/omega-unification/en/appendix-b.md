@@ -345,7 +345,7 @@ A positivity check at one fixed scale certifies only $H_\varepsilon=H+\operatorn
 :::
 
 ::: {.example #ex-ou-appb-compact-schur-range title="A Compact Internal Block Can Diverge despite Having No Kernel"}
-The finite-dimensional condition in [@rem-ou-appb-schur-regularization] does not extend to infinite dimensions merely by assuming a trivial kernel: positive spectral values may accumulate at zero. The example and range criterion below are manual derivations (`ARGUED`), outside the Lean-checked scope of [@thm-ou-appb-schur-attained-minimum].
+Positive spectral values can accumulate at zero even for an injective operator. For a bounded positive internal block $C$ on a Hilbert space, write $T=C^{1/2}$. The part of the energy that varies with $y$ at retained coefficient $x=1$ is $\|Ty\|^2+2\operatorname{Re}\langle b,y\rangle$. Apply the Lean criterion with datum $-b$. The energy has a finite lower bound exactly when $b\in\operatorname{ran}C^{1/2}$, and it has a global minimum exactly when $b\in\operatorname{ran}C$. These are actual operator ranges. The following diagonal example computes the regularized energy by hand (`ARGUED`). [Lean range criteria](lean:D5/S3/HilbertOperators/SchurQuadraticRange.bounded_and_attained_iff)
 
 On $\mathcal H=\ell^2(\mathbb N_{\ge1};\mathbb C)$, let $e_n$ be the standard unit vectors and set
 
@@ -712,6 +712,79 @@ The error $E=\eta\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$ attains this error boun
 :::
 
 Thus the mirror conservation supplied by the functional equation allows positive and negative directions to balance. Chapter 3's unit-circle condition instead requires each Cayley coefficient itself to have modulus $1$. An independent spectral proof using mirror conservation still needs an additional positivity argument or the corresponding ordinary-unitarity condition. The external RH proof can support the critical-line conclusion, but this mirror identity alone supplies no independent Hilbert–Pólya operator construction.
+
+### B.2.2 Theta Chains: First-Arrow Grams, Total Volume, and the Weakest Direction {#sec-ou-appb-theta-chain-volume}
+
+The Rallis formula in [Chapter 3 §3.1.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) computes the inner product of a single lift. What preserves compatibility through several successive lifts? The compact proof arranges lifting and descent in a triangle: weighted square relations reduce the long-chain Gram calculation to the first arrow in each row, while one graded predicate records the normalization cost.
+
+::: {.theorem #thm-ou-appb-theta-chain-gram title="First-Arrow Gram Factorization for a Weighted Triangle" lean="D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.inner_weightedChain_eq D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.eq_zero_of_weightedChain"}
+We use the specialization $U=V$, $s=\operatorname{id}$ of the cited statement. Let $V$ be a finite-dimensional complex inner-product space, $F_{i,r}$ complex inner-product spaces, $j_i:V\to F_{i,0}$ linear isometric embeddings, $t\in I$ a parameter, and $m\in\mathbb N$. Take linear arrows
+
+$$
+\begin{aligned}
+a_{t,i,r}&:F_{i,r}\longrightarrow F_{i,r+1},\\
+b_{t,i,r}&:F_{i,r+1}\longrightarrow F_{i+1,r},
+\end{aligned}
+$$
+
+nonzero natural-number weights $w_{t,r}$, a proposition $G$, and a predicate $M(N,c)$ for $c:I\to\mathbb C$. Assume the full structure `IsTriangle m w M a b j G` and assume $G$. This structure requires weighted square relations, first-arrow adjoint and nondegenerate descent laws, a compatible adjoint law under $G$, and both $M(0,1)$ and multiplicative closure of costs; injectivity of the arrows alone does not suffice. Write
+
+$$
+A_{t,i,n}=(w_{t,n-1}a_{t,i,n-1})\circ\cdots\circ
+(w_{t,0}a_{t,i,0})\circ j_i,\qquad A_{t,i,0}=j_i.
+$$
+
+Suppose $S_{t,k}\in\operatorname{End}_{\mathbb C}V$ satisfies the first-arrow formula for every $k<m$, $t\in I$, and $x,y\in V$:
+
+$$
+w_{t,0}\langle a_{t,k,0}j_kx,a_{t,k,0}j_ky\rangle
+=\langle x,S_{t,k}y\rangle.
+$$
+
+Whenever $i+n\le m$, the map $A_{t,i,n}$ is injective. If $i+n=m$, there exists a function $\kappa:I\to\mathbb C$ satisfying $M(n^2,\kappa)$ such that, for each $t$, some $T_{t,i,n}\in\operatorname{End}_{\mathbb C}V$ satisfies, for all $x,y\in V$,
+
+$$
+\begin{aligned}
+\det T_{t,i,n}&=\prod_{k=i}^{m-1}\det S_{t,k},\\
+\langle A_{t,i,n}x,A_{t,i,n}y\rangle
+&=\alpha_{t,i,n}\langle x,T_{t,i,n}y\rangle,\\
+\alpha_{t,i,n}&=\kappa(t)\frac{w_{t,0}w_{t,1}^{\,n}}{w_{t,n}}.
+\end{aligned}
+$$
+
+The inner product is conjugate-linear in its first variable. The assertion $M(n^2,\kappa)$ records the supplied predicate; it specifies no numerical upper bound by itself.
+:::
+
+::: proof
+At chain length zero, use the isometric embedding and identity endomorphism. The induction step moves a descent arrow through the chain using the weighted square relation, then applies the compatible adjoint law to reduce the inner product to a shorter-chain formula. Nondegeneracy of first-arrow descent gives injectivity at each step. Multiplicativity of determinants gives the first-arrow product, and closure of costs accumulates the degree $n^2$. The complete proof is checked by the Lean kernel.
+:::
+
+The following comparison of volume and stability is a manual derivation (`ARGUED`). Fix $t,i,n$ with $i+n=m$, put $d=\dim_{\mathbb C}V\ge1$, $A=A_{t,i,n}$, and $\alpha=\alpha_{t,i,n}$, and order the singular values as $0<\sigma_1\le\cdots\le\sigma_d$. The inner-product identity gives $A^*A=\alpha T_{t,i,n}$, hence
+
+$$
+\begin{aligned}
+\Delta:=\det(A^*A)
+&=\alpha^d\prod_{k=i}^{m-1}\det S_{t,k}>0,\\
+\Delta&=|\alpha|^d\prod_{k=i}^{m-1}|\det S_{t,k}|
+=\prod_{r=1}^d\sigma_r^2.
+\end{aligned}
+$$
+
+Although the first right-hand side is written as a complex product, the left-hand side ensures that it is positive real; $\kappa$ must not simply be treated as positive real. The factor $\sqrt\Delta$ measures Hermitian volume distortion. Passing to an arithmetic lattice's covolume also requires that lattice's real dimension and measure convention.
+
+This is a live interface in the compact proof: [`Data.volume_iota_eq_prod_liftVolume` in `New/Rows/RowVolume.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L37) invokes the triangle-chain formula and combines it with Hecke restrictions, dimension comparisons, and level normalization. It factors the full lift's Gram determinant on the row space into single-lift volume factors and a normalization cost. This consumer at the fixed upstream revision is external source evidence; it does not acquire the cited theorem's badge. Covolume enters the arithmetic determinant argument without already controlling the response in every direction.
+
+The weakest direction needs an additional upper bound. If one separately proves $\Delta\ge\delta>0$ and $\|A\|_{\mathrm{op}}\le L$ with $L>0$, then
+
+$$
+\begin{aligned}
+\delta\le\prod_{r=1}^d\sigma_r^2
+&\le\sigma_1^2L^{2(d-1)},\\
+\|Ax\|&\ge\frac{\sqrt\delta}{L^{d-1}}\|x\|.
+\end{aligned}
+$$
+
+This conversion is sharp: when $0<\delta\le L^{2d}$, the matrix $\operatorname{diag}(\sqrt\delta/L^{d-1},L,\ldots,L)$ attains equality. With only a fixed determinant, the two-dimensional model $A_\varepsilon=\operatorname{diag}(\varepsilon,\varepsilon^{-1})$ for $0<\varepsilon\le1$ always has $\Delta=1$, while $\sigma_1=\varepsilon\to0$. A recovery bound uniform across arithmetic parameters therefore also requires simultaneous control of $\delta,L,d$. This manual model specifies neither an actual theta lift nor Riemann zeros; it identifies the quantitative input still needed to turn an arithmetic volume formula into coercive positivity for an independent spectral construction.
 
 ## B.3 Interactive Laboratory and Nine-Figure Visual Media Index {#sec-ou-appb-media-map}
 

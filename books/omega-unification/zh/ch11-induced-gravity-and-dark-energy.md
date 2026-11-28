@@ -46,6 +46,12 @@ $$
 
 在自由、最小曲率耦合的重狄拉克模型中，把表示 $R$ 的平方质量移动 $\sigma+\eta\Xi_R$，其中 $\sigma$ 是普适位移，$\Xi_R=2Y_R^2-5C_2(R)/12$ 由超荷与色二次卡西米尔决定。将 $(Q,u^c,d^c,L,e^c)$ 的规范极化按 $(-3,1,-1,1,2)$ 加权，再把三个高度的结果作带符号组合。在同一有限固有时带内，这个组合对欧氏动量平方的零动量斜率等于归一化曲率响应的 $1/30$。后者等于 $6\pi$ 乘以牛顿项在零源处对 $\sigma,\eta$ 的混合导数的加权和，两边使用相同的三高度权。十九站壳在极点有五条固定闭路，能读出这五个源值。每条闭路的相位在整个高度区间内固定。对荷 $q=6Y_R$ 的读数 $2-2\operatorname{Re}(U^q)$ 作有理加权，其中 $U$ 是荷一闭路相位。一组单位根相位的实现最长走 120 条原边，五个权的绝对值之和仅为 $23/24$。其他站沿辐边往返极点，就可把同一源逐站对角施加，每条闭路多走两步。放开单位根限制，极点处五条四步闭路也能精确实现同一源。若每条完整闭路的读数误差可在 $[-\varepsilon,\varepsilon]$ 内独立变化，则极点处任何仅用至多四步静态闭路的此类有理加权实现，其最坏输出误差都超过 $6.38\times10^{13}\varepsilon$（$\varepsilon>0$）。由原物质作用选出这些闭路耦合及其系数，仍是开放问题。 [共用质量源的曲率与规范响应](https://github.com/the-omega-institute/trureturing-experiments/blob/66bb702a7e8dbe4f567fb3fb586cd992e4d614bc/experiments/ch39-omega-research/replay/ch39-three-height-polarization-sign.py) · [五条有限阶闭路](https://github.com/the-omega-institute/trureturing-experiments/blob/3e6b9647b48f7e9fe1816c14366be08e8318b986/experiments/ch39-omega-research/replay/ch39-shell-casimir-mass-source.py) · [四步读数的误差下界](https://github.com/the-omega-institute/trureturing-experiments/blob/a935af5b4bdb45ad384c4b72795af005ab454088/experiments/ch39-omega-research/replay/ch39-four-step-casimir-source.py)
 
+这五个质量系数也可由同一对背景确定。在完整规范群的 $SU(5)$ 嵌入中，超荷生成元 $6Y=\operatorname{diag}(-2,-2,-2,3,3)$ 的基本五维平方迹为 30。取整数无迹色对角生成元的等权混合，使其平均五维平方迹同为 30。将各表示的迹除以维数后，色三重态及反三重态的色二次矩均为 10，色单态的为零。因此对这五个场，$\Xi_R=(q^2-10\,\mathbf{1}_{\rm colored})/18$。取原壳一条四步静态闭路的相位，在两种背景中对其重复绕行的归一化角色的实部作同一有理加权，便能精确读出此二次矩差。选取等平方迹背景、将角色差耦合到平方质量并确定耦合强度，仍需原物质作用给出。 [等平方迹背景与有理角色读数](https://github.com/the-omega-institute/trureturing-experiments/blob/1883bb7330e1f3b01b44d8ed1693bde990a93f04/experiments/ch39-omega-research/replay/ch39-equal-index-color-source.py)
+
+若在这条四步闭路上同时打开超荷与色背景，还能区分色权 $+k$ 和 $-k$。在十二阶色迹锐界固定六个绝对频率的平均占据数后，对单代十五态取不除以维数的角色实部。五个选定绕数的迹均值与色生成元无迹条件一起，恰好确定各频率的平均占据差 $d_k=\mathbb E(N_k-N_{-k})$。四个固定的线性均值总会留下歧义。取共同裸平方质量为 1、欧氏动量平方为 1 及自由一圈最小电磁顶角，三个参考零点各自的前一个正零点（编号 2,346,291、2,346,311、4,000,010）给出的电磁响应组合就是这五个均值的仿射函数。可由同一组读数分别计算十九站谱和删行十六重谱的预测。 [混合实迹与三高度电磁读数](https://github.com/the-omega-institute/trureturing-experiments/blob/31dbb0b6385ebd7ab2c67496e66498820c511e39/experiments/ch39-omega-research/replay/ch39-mixed-color-windings.py)
+
+若按原十九站磁拉普拉斯 $L_q$ 逐边传播，一步取 $P_q=I-L_q/36$，在同一制备下用两绕返回减去一绕返回并合计所有起点，得到 $D_k=\operatorname{Tr}(P_2^k-P_1^k)$。荷一目标要求负号，而 $D_0=D_1=D_2=0$，从第三至第十一步即使任意选取两钟相位也始终为正。首次能取负的是第十二步，第 396 个正零点就给出一例。在证书所列的另六个零点高度上，任意非负混合高度、热时间或传播步数，即使各高度分别选权，也达不到所需负号。在其中第 2,346,228 个零点，即便按任意经典概率选择起点，仍得不到负号。若预先按选定的概率和相对正负号制备实两站叠加态的混合，一步传播即可得到五场目标方向的同一个正倍数。原作用仍须选出这些制备权。 [全相位步数界与六高度全时核验](https://github.com/the-omega-institute/trureturing-experiments/blob/6f7a975ec769527cc54aa000ce29b06d06a52102/experiments/ch39-omega-research/replay/ch39-native-winding-heat-order.py) · [单站概率与两站干涉](https://github.com/the-omega-institute/trureturing-experiments/blob/6a73fcb699e6399e04aae3333d05cbb55a9fd01c/experiments/ch39-omega-research/replay/ch39-native-winding-preparation.py)
+
 同样巨大的数量级鸿沟也出现在几何一侧。回到[第十章](ch10-regge-gravity-and-spin2.md)带有局部形状界 $\chi_\sigma \ge 1/16$ 的四维连续平方边长雷吉模型，取六个牛顿匹配零点共用的刚度区间 $\lambda \in [30484476, 30484477]$，并以宇宙学体积系数 $L_*$ 将平均四体积锚定在平直参考体积 $V_b = n/\sqrt{5}$。对整体缩放 $q \mapsto s q$ 在 $s = 1$ 求导给出精确的尺度恒等式 $2L_*\mathbb{E}V = M + \xi\lambda\tau\mathbb{E}S$（$M = 15n$ 为边数），配合大偏差下界把 $L_*/\lambda$ 严格夹在 $(1/50, 600)$ 之内。按牛顿标定 $M_P^2 a_{\mathrm{lat}}^2 = 8\pi\lambda$ 恢复物理单位后，裸宇宙学系数满足（[微观体积系数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-cosmological-volume-scale.py)）
 
 $$
@@ -362,6 +368,22 @@ $$
 首项系数在 $(1.38477211,1.38477213)$ 内。用两道抛物线包住等预算边界，对 $0<\delta\le10^{-10}$ 得到 $1.383\,\delta^{3/2}<A(\rho)<1.387\,\delta^{3/2}$。面积以 $ds\,dr$ 计，每对可行坐标在预算内唯一确定前两枚截止与全部权重。 [面积推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2490#issuecomment-7243446134)
 
 共同标度的驻定仍允许对单个截止的移动高度敏感。对单独检验截止敏感性的四点算例，移动最敏感的截止，相对移动不到 $8.6\times 10^{-120}$ 曲率就已转负，比上表的通用上界小 $800$ 倍以上，与 $311$ 单态实例同量级，截止之间的比值须精确到约 $120$ 位。$10^{-122}$ 的微调没有减少，只是转移并分摊到截止比值与权重上（[共同标度驻定及其代价](https://github.com/the-omega-institute/trureturing-experiments/blob/f516e0f09642194c1a309ffc0cfd94e129844b15/experiments/ch39-omega-research/replay/%E4%B8%A4%E7%82%B9%E6%88%AA%E6%AD%A2%E5%9C%A8%E5%8C%B9%E9%85%8D%E7%89%9B%E9%A1%BF%E9%A1%B9%E6%97%B6%E4%B8%8D%E8%83%BD%E9%A9%BB%E5%AE%9A%E7%9C%9F%E7%A9%BA%E8%AF%BB%E6%95%B0%E8%80%8C%E5%9B%9B%E7%82%B9%E6%B5%8B%E5%BA%A6%E5%AF%B9%E5%85%B1%E5%90%8C%E6%88%AA%E6%AD%A2%E6%A0%87%E5%BA%A6%E4%B8%80%E9%98%B6%E9%A9%BB%E5%AE%9A.md) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/f516e0f09642194c1a309ffc0cfd94e129844b15/experiments/ch39-omega-research/replay/ch39-cutoff-scale-stationarity.py)）。
+
+改用原来的平方截止坐标时，面积元为 $dx_3\,dx_4=e^{s-r}ds\,dr$。记实际面积为 $A_x$，并用同一面积元计算二次边界 $r=\rho_*-b(s-s_*)^2/(2a)$ 在同一硬上限下的面积 $A_{x,2}$。令 $J_*=e^{s_*-\rho_*}$。**手工推导与区间计算。** 对上述固定谱、配对与预算，当 $0<\delta\le10^{-10}$ 时，
+
+$$
+0.485<\frac{A_x-A_{x,2}}{J_*\,\delta^{5/2}}<0.491.
+$$
+
+距阈值 $q=\rho_*-r$ 的切片两端为 $s=s_*+\psi(\pm\sqrt q)$，其中 $\psi(z)=s(z)-s_*$。用《OMEGA 数学》§8.1–8.2 的截断卷积和指数复合，比较 $e^{z^2+\psi(z)}$ 与二次边界的 $e^{z^2+p_1z}$，其中 $p_j$ 为 $\psi$ 的第 $j$ 阶系数。偶次格在两端相减时消去。指数复合使 $p_2$ 贡献三次项 $p_1p_2$。积分给出 $\frac45(p_3+p_1p_2)\in(0.48803,0.48805)$，这是归一化面积差的 $\delta^{5/2}$ 项系数。五阶导数的区间包络将余项绝对值限制在 $2.4\times10^7\delta^{7/2}$ 以内。 [推导与平方截止切片复算](https://github.com/the-omega-institute/trureturing-books/issues/2583#issuecomment-7244115951)
+
+同一谱与配对在预算 $B\in[1\,030\,993.7779,1\,030\,993.778]$ 内还允许逐切片比较。**手工推导与区间计算。** 对各预算取各自的阈值布局。令 $q=\rho_*-r$、$J_*=e^{s_*-\rho_*}$，以 $D(q)$ 表示实际边界与局部二次边界在固定 $r$ 处的切片贡献之差，两者均用平方截止面积元 $dx_3\,dx_4=e^{s-r}ds\,dr$。二次边界为 $r=\rho_*-b(s-s_*)^2/(2a)$。当 $0<q\le10^{-9}$ 时，
+
+$$
+0.444<\frac{D(q)}{J_*q^{3/2}}<2.056.
+$$
+
+强凸性使完整切片落在认证条带内。用《OMEGA 数学》§8.1–8.2 的卷积与复合，将逆位移 $\psi(z)=s(z)-s_*$ 代入指数，对比 $e^{z^2+\psi(z)}$ 与 $e^{z^2+\sqrt{2a/b}\,z}$。两端 $z=\pm\sqrt q$ 相减消去偶次格，两个指数的一次格相同，故差从三次格开始。闭格上的五阶余项界保证每条正深度切片的贡献都更大。沿深度积分，实际面积比同测度的二次参照面积多出 $0.184J_*\delta^{5/2}$ 至 $0.816J_*\delta^{5/2}$，适用于 $0<\delta\le10^{-9}$。 [有限射流复合](https://github.com/the-omega-institute/trureturing-books/blob/2cca15af66f204602814069c605bf2afba3d1125/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-cayley-composition-unification) · [条带覆盖、推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/2655#issuecomment-7244628919)
 
 若要求移动截止时牛顿标定始终精确等于 $K=1$，真空读数还能翻负吗？固定这些驻定解的有符号权重 $p_j$，记单点牛顿、真空响应为 $k,w$，则 $K=\sum_jp_jk(x_j)$、$W=\sum_jp_jw(x_j)$，沿标定面有 $C=W$。在对数坐标 $u_j=\log(x'_j/x_j)$ 中，记 $a_j=p_jDk(x'_j)$、$b_j=p_jDw(x'_j)$，其中 $D=x\,d/dx$。在内部正规点 $a\ne0$，允许的速度满足 $a\cdot v=0$。各坐标限速 $|v_j|\le1$ 时，最大的一阶真空下降率为 $\min_\lambda\sum_j|b_j-\lambda a_j|$。任取 $\lambda$ 即给出上界。取 $b_j/a_j$ 按 $|a_j|$ 加权的中位数（仅计 $a_j\ne0$），令非零剩余量对应的速度取其符号的相反数，中位数处的速度即可补足约束并达到上界。
 
