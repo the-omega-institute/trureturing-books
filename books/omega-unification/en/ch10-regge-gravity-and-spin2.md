@@ -524,6 +524,55 @@ $$
 
 forcing superluminal radial group speed $d\Omega/dq = 1 + \tfrac{3}{2}\gamma q^2 + O(q^4) > 1$ arbitrarily close to $q=0$ (with real-branch collisions on the axes and diagonal at $c = 4/5, c_A \approx 0.80890, c_D \approx 0.96098$). Generic-direction collision loci, residue-sign charts, and an interacting Lorentzian quantum measure remain open (OPEN).
 
+### 10.3.5 Exact Lorentzian $A_4^*$ Lapse Phases, the Unmodified Stable Zero-Shift Witness $g_*$, and Ghost-Residue Stabilization {#sec-ou-ch10-lorentzian-lapse-phases-and-gstar}
+
+Mapping the full lapse and shift phase diagram of the periodic 4D Kuhn/$A_4^*$ Lorentzian Regge triangulation (tracking issue `#2610`) shows that the instability of Section 10.3.4 is universal along the original nonzero-shift lapse line, yet disappears completely on the **unmodified** Regge action once the flat embedding is tuned to zero shift—whereas local higher-derivative stabilization at $\alpha = 2$ pays an exact negative-residue ghost price:
+
+| Audit Axis | Exact Family or Construction | Quantitative Outcome & Scope | Epistemic Tier |
+| :--- | :--- | :--- | :--- |
+| Original lapse line $g(\alpha) = I_4 - J_4/5 - \alpha e_0 e_0^{\mathsf T}$ | $\det g = (1-2\alpha)/5$, $N=-\mathbf{1}/2$, $\ell^2=\alpha-1/2$; chambers $(4/5,1)$, $(1,6/5)$, $(6/5,\infty)$ | Exact $P_{\mathrm{hom}}(z;\alpha)=(z-1)^{12}[z^2+(250\alpha-102)z+1]$ gives a growing mode for **every** regular $\alpha>1/2$; exact axis/diagonal quartics $\gamma>0$ for all $\alpha>4/5$ ($\gamma_{\mathrm{axis},2}>0$ on all $\alpha>1/2$); static no-doubler Bernstein certificates at $\alpha=9/10, 11/10, 2$ (`27, 26, 26` boxes) | ARGUED / NUM |
+| Unmodified zero-shift witness $g_* = (-1/40)\oplus(I_3 - J_3/8)$ | $S_3$-symmetric flat family $g_{00}=-a, g_{0i}=s_0, g_{ij}=\delta_{ij}+b$; $g_*$ has $a=1/40, b=-1/8, s_0=0, \det=-1/64$ | Passes **all three** free-theory tests unmodified: unit-circle homogeneous roots $z=(103\pm 8i\sqrt{119})/135$ with positive graviton slope $+4.4572$; $4$ rational Bernstein boxes certify all-direction subluminality ($\gamma_1,\gamma_2<0$ on $S^2$); $24$ Bernstein boxes exclude all static doublers; degree-$6$ small-$q$ stable causal neighborhood | ARGUED / NUM / OPEN |
+| Hinge reweighting & local $\alpha=2$ stabilization | Constant spacelike weight $\lambda_S\ne 1$ vs. local gauge-invariant $\Delta H_{\mathrm{hom}}+\Delta H_{\mathrm{mix}}$ ($\Lambda=18694073/8$) | Bare $\lambda_S\ne 1$ produces an exact flat-background tadpole and breaks the leading Ward identity (`1/18` vs. `0`); $\Delta H_{\mathrm{hom}}+\Delta H_{\mathrm{mix}}$ passes all three tests at $\alpha=2$ for $\eta\in(\tfrac{731}{90000}+\tfrac{11\sqrt{69}}{11250}, \tfrac{1}{48})$ but creates an exact opposite-residue ghost pole ($d\lambda_0/d\omega = +0.1106, -0.7825$ at $\eta=1/50$) | ARGUED / NUM / OPEN |
+
+1. **Universal Lapse-Line Obstruction Across All Three Regular Chambers (ARGUED / NUM).** Along $g(\alpha) = I_4 - J_4/5 - \alpha e_0 e_0^{\mathsf T}$, the spatial block $A = I_3 - J_3/5$ fixes ADM shift $N = -\mathbf{1}/2$, squared lapse $\ell^2 = \alpha - 1/2$, and $\det g = (1 - 2\alpha)/5$ (degenerate at $\alpha = 1/2$, null faces at $2/3, 3/4, 4/5, 1, 6/5$). Above the null-edge threshold $\alpha = 4/5$, the three regular chambers $(4/5, 1)$, $(1, 6/5)$, and $(6/5, \infty)$ carry timelike/spacelike counts $(2/13, 26/24, 54/6)$, $(2/13, 38/12, 54/6)$, and $(8/7, 38/12, 54/6)$ in edge–hinge–tetrahedron order, with every hinge link winding once and flat deficits telescoping to zero. Across the entire regular Lorentzian line, the rational Schläfli Hessian satisfies the exact four-variable Laurent Ward identity $HY = 0$ and yields in both unimodular homogeneous gauge slices ($X = z + z^{-1} - 2$)
+
+$$
+\det H_{II} \;=\; \frac{2025\,X^6(X + 250\alpha - 100)}{262144\,(2\alpha - 1)^{11}},
+\qquad
+z_\pm \;=\; -A_\alpha \pm \sqrt{A_\alpha^2 - 1},
+\qquad
+A_\alpha \;=\; 125\alpha - 51 > \frac{23}{2},
+$$
+
+proving an alternating-sign growing homogeneous mode throughout $\alpha > 1/2$ (limits $-49\pm 20\sqrt{6}$ at $4/5$ and $(-23\pm 5\sqrt{21})/2$ at $1/2$). Simultaneously, the exact $O(q^4)$ radiative dispersion coefficients $\Omega^2 = q^2 + \gamma q^4 + O(q^6)$ along $(p,0,0)$ and $(p,p,p)$ read
+
+$$
+\gamma_{\mathrm{axis},1} = \frac{\alpha(3\alpha-2)}{18(2\alpha-1)},
+\qquad
+\gamma_{\mathrm{axis},2} = \frac{\alpha(3375\alpha^2-2808\alpha+580)}{4050(2\alpha-1)(5\alpha-2)},
+\qquad
+\gamma_{\mathrm{diag}} = \frac{75\alpha^2-30\alpha-8}{450(2\alpha-1)},
+$$
+
+all strictly positive for every $\alpha > 4/5$ (and $\gamma_{\mathrm{axis},2} > 0$ throughout $\alpha > 1/2$), excluding an all-direction causal lapse anywhere on this line—even though rational Bernstein certificates on `27, 26, 26` boxes prove zero static ($z=1$) doublers in all three chambers ($\alpha = 9/10, 11/10, 2$).
+
+2. **Three-Parameter Shift Family, Independent Obstructions, and the Unmodified Stable Witness $g_*$ (ARGUED / NUM / OPEN).** In the $S_3$-symmetric flat family $g_{00} = -a$, $g_{0i} = s_0$, $g_{ij} = \delta_{ij} + b$ ($b > -1/3$, $d = a(3b+1) + 3s_0^2 > 0$), both homogeneous gauge slices factor as $\frac{3(2b+1)^2(3b+1)^2}{2097152\,d^{11}} X^6(FX - J)$, showing that the three free-theory criteria are mutually independent: setting $b = s_0 = 0$ leaves the four-coordinate body edge with an identically zero row and column outside vertex gauge, while along $b = s_0 = -1/4$, $0 < \alpha < 3/16$ ($a = \alpha - 3/4$) all faces are regular, $J/F = -64\alpha/3 \in (-4, 0)$ places the homogeneous roots on the unit circle, and both axis and diagonal quartics are negative—yet $\det H_{II}(1, y, 1, 1) \propto X_y^6[(4\alpha-3)X_y + 64\alpha(2\alpha-1)]$ produces an exact static doubler in $X_y \in (-4, 0)$. Conversely, choosing the zero-shift rational background
+
+$$
+g_* \;=\; \left(-\frac{1}{40}\right) \oplus \left(I_3 - \frac{1}{8}J_3\right),
+\qquad
+\det g_* = -\frac{1}{64},
+\qquad
+\det D_0 = -110592,
+$$
+
+passes **all three tests on the unmodified Lorentzian Regge action**:
+- **Unit-circle homogeneous spectrum with graviton-sign residue**: $\det H_{II} = 2831155200\,X^6(135X + 64)$ gives unit-circle roots $z = (103 \pm 8i\sqrt{119})/135$; at positive frequency $\omega_* \approx 0.702912$, the exact adjugate trace is negative and direct eigenvalue differentiation confirms positive slope $d\lambda_0/d\omega \approx +4.4572$, matching the positive-frequency graviton sign of the continuum TT principal term $(\Omega^2 - q^2)\mathcal{N}/4$.
+- **All-direction strict subluminality**: in a polynomial TT screen basis covering all directions on $S^2$, four rational Bernstein boxes certify $Q_{11} > 0$ and $\det Q > 0$ uniformly, proving both quartics strictly negative in every spatial direction (numerical ranges $\gamma_1 \in [-0.06736, -0.02985]$ and $\gamma_2 \in [-0.04406, -0.02396]$).
+- **Zero static doublers and small-momentum all-mode stability**: $8+8+2+6 = 24$ rational Bernstein boxes certify strict positivity of the $145$-monomial static polynomial across the entire 3-torus away from the origin. At small nonzero spatial momentum, removing the time-gauge factor reduces the temporal polynomial to degree $6$, exhausted by the two continued simple homogeneous roots and the four radiative cone roots (counted with multiplicity; on the exact diagonal $y_1=y_2=y_3=y$, the radiative pair doubles into two copies of $1200(z+z^{-1}) = T^3 + 10T^2 + 92T + 2168$ alongside $2700(z+z^{-1}) = T^3 - 15T^2 - 108T + 4388$, meeting at $(-1,-1,-1)$ as $(25z^2 - 42z + 25)^3$), yielding an all-mode stable, radiatively subluminal neighborhood at small $q$ (with $0/686$ off-circle roots found on finite-zone $7^3$ grids; a rigorous full-zone temporal proof and full ten-parameter phase classification remain open, OPEN).
+
+3. **Bare Hinge-Reweighting Tadpole vs. Ghost-Residue Cost of Local $\alpha = 2$ Stabilization (ARGUED / NUM / OPEN).** Attempting to stabilize the original $\alpha = 2$ background by multiplying all spacelike hinges by a constant relative weight $\lambda_S \ne 1$ generates a nonzero flat-background action gradient proportional to $(\lambda_S - 1)(3,1,1,1,-1,-1,-1,1,1,1,-1,-1,-1,-3,3)^{\mathsf T}/(2\alpha-1)$ (annihilating all $10$ affine metric modes but carrying a nonzero heavy projection) and breaks the leading continuum Ward identity at $k=(1,0,0,0)$ (`(h_{00}, h_{12})` entry $1/18$ vs. $0$), forcing $\lambda_S = 1$. Adding two explicit local gauge-invariant quadratic operators at $\alpha = 2$—a temporal-difference deficit-square term $\Delta H_{\mathrm{hom}} = \eta X C^\dagger C$ ($CY = 0$, $O(k^6)$ on metrics, vanishing at $z=1$) and a mixed spatial-Einstein term $\Delta H_{\mathrm{mix}} = \Lambda(2 - z - z^{-1})\operatorname{tr}(\widehat{h}^\dagger \mathcal{B}_{d/i}[\widehat{h}])$ ($\Delta H_{\mathrm{mix}} Y = 0$ including $\xi^0$, $O(k^4)$ on edges, vanishing on static and homogeneous slices) with exact uniform strength $\Lambda = 4(B+1) = 18694073/8$—restores all three criteria simultaneously throughout the open window $\frac{731}{90000} + \frac{11\sqrt{69}}{11250} < \eta < \frac{1}{48}$ ($\det(H+\Delta H_{\mathrm{hom}})_{II} = \frac{25 X^6}{573308928}[3312\eta X^2 + (1+18000\eta)X + 400]$). However, the exact adjugate trace proves that the two resulting positive-frequency unit-circle roots carry **opposite kinetic residue signs** throughout the entire open stabilization window (at $\eta = 1/50$: $\omega \approx 2.8281$ has $d\lambda_0/d\omega \approx +0.1106$, while $\omega \approx 1.3425$ has ghost slope $-0.7825$), contrasting sharply with the unmodified graviton-sign witness $g_*$. Ghost-free local counterterm classification at $\alpha = 2$ and interacting Lorentzian quantization remain open (OPEN).
+
 | Audit Axis | Benchmark (#11366 vs #11431 or Window Extremum) | Established Model-Internal Result or Bound | Remaining First-Principles Gap |
 | --- | --- | --- | --- |
 | Bare couplings & matter determinants | $(20,54)$ and $(24,64)$ $4$-spheres | $d_1 - 2d_2 = -4\pi A b$; shell matter resolves identical-histogram $S^4$ via $252$ 6-step dual walks | Derivation of bare action and continuum renormalization |
