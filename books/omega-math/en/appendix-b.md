@@ -490,6 +490,32 @@ $$
 
 The full integration needs only three moments: $\int_{-1/2}^{1/2}\cos(2ay)\,dy=c(a)$, differentiation in $a$ gives $\int y\sin(2ay)\,dy=-c'(a)/2=d(a)$, and a second derivative gives $\int y^2\cos(2ay)\,dy=-c''(a)/4=e(a)$. The trigonometric square identities and $\int y^2dy=1/12$ give every block entry; mixed even-odd integrals vanish. Both blocks are positive definite for every $a>0$. A linear dependence between the two even functions has zero coefficients by evaluating the function and its second derivative at $y=0$. For the odd pair, the first and third derivatives at $0$ give a coefficient matrix of determinant $-2a^3\ne0$. A nonzero continuous function has strictly positive squared integral, so this function independence proves positive definiteness.
 
+Positive definiteness can also be quantified away from coalescing frequencies. Set $R=\operatorname{diag}(\sqrt2,\sqrt{24})$, $A_{\mathrm e}=RP_{\mathrm e}R$, $A_{\mathrm o}=RP_{\mathrm o}R$, and write $u=\sin a$, $t=\cos a$. Direct substitution gives
+
+$$
+\begin{aligned}
+A_{\mathrm e}-I
+ &=\frac1a\begin{pmatrix}u&-\sqrt3t\\-\sqrt3t&-3u\end{pmatrix}\\
+ &\quad+\frac1{a^2}\begin{pmatrix}0&\sqrt3u\\\sqrt3u&-6t\end{pmatrix}
+  +\frac1{a^3}\begin{pmatrix}0&0\\0&6u\end{pmatrix},\\
+A_{\mathrm o}-I&=-J(A_{\mathrm e}-I)J,\qquad
+J=\operatorname{diag}(1,-1).
+\end{aligned}
+$$
+
+The three numerator matrices have Euclidean operator norms at most $3,6,6$: the first two have eigenvalues $-u\pm\sqrt{3+u^2}$ and $-3t\pm\sqrt{3+6t^2}$, respectively, and $u^2+t^2=1$. Thus both blocks satisfy
+
+$$
+\begin{aligned}
+\|A_{\mathrm e}-I\|,\ \|A_{\mathrm o}-I\|
+ &\le\eta(a):=\frac3a+\frac6{a^2}+\frac6{a^3},\\
+\eta(a)&\le\eta(14)=\frac{339}{1372}<\frac14
+ \qquad(a\ge14).
+\end{aligned}
+$$
+
+Every eigenvalue of either scaled block therefore lies in $[1-\eta(a),1+\eta(a)]\subset[3/4,5/4]$, and its inverse has operator norm at most $(1-\eta(a))^{-1}<4/3$. These bounds concern the scaled principal matrices; actual remainders retain the budgets below.
+
 **Targets and actual errors in the same coordinates.** Put $b=\widetilde\beta_{s_+,0}$ and retain the complete first target moment:
 
 $$
@@ -541,8 +567,34 @@ $$
 
 For the exact principal model and every nonzero complex column $h$, Cauchy–Schwarz in the positive definite inner product gives
 $|h^*q|^2/(h^*Ph)\le q^*P^{-1}q=M$, with equality at $h=P^{-1}q$. This is optimality for the **principal model** only: the actual Gram matrix's mixed parity blocks need not vanish. All such errors and the tail moment $65$ remain in $E$, and the cutoff errors remain in $T$.
-For fixed $\gamma$ as $L\to\infty$, we have $c,d,e\to0$ and $p_1+p_0/2=O(L^{-1})$, hence
-$M=2|p_0|^2+24|p_1|^2+o(1)\to8/(1/4+\gamma^2)$, recovering the squared-multiplicity cost of two double zeros. Both blocks become singular as $a\to0$, so pointwise invertibility supplies no uniform stability. This derivation provides no arithmetic approximation-rate upper bound; simplicity remains open.
+
+The scaled spectral bounds also enclose the principal mass without knowing the multiplier's phase. Since $P_{\mathrm e}^{-1}=RA_{\mathrm e}^{-1}R$, with the same identity for the odd block, the inverse spectral bounds give
+
+$$
+\frac{N}{1+\eta(a)}\le M\le\frac{N}{1-\eta(a)},\qquad
+N=\|Rq_{\mathrm e}\|^2+\|Rq_{\mathrm o}\|^2
+ =2|p_0|^2+24|p_1|^2\quad(a\ge14).
+$$
+
+Take $\gamma\ge14$, $L\ge1$. Write $D=1/4+\gamma^2$ and use $A_\pm(\gamma)$ and $0<A_-\le A(\gamma)\le A_+$ from the digamma derivation below. Since $|b|^2=1/D$ and $p_1=p_0(-1/2-(A(\gamma)+i\gamma/D)/L)$, the phase cancels completely from $N$. Consequently,
+
+$$
+\begin{aligned}
+N_\pm&=\frac1D\left(8+\frac{24A_\pm(\gamma)}L
+             +\frac{24(A_\pm(\gamma)^2+\gamma^2/D^2)}{L^2}\right),\\
+M_-&:=\frac{N_-}{1+\eta(\gamma L)}\le M
+ \le\frac{N_+}{1-\eta(\gamma L)}=:M_+.
+\end{aligned}
+$$
+
+Here $A\mapsto8+24A/L+24(A^2+\gamma^2/D^2)/L^2$ is increasing for $A\ge0$. In particular, $M_-\ge4N_-/5>0$. Retaining $E,T$ for the same actual witness, this lower bound also enters the complete certificate: for fixed nonnegative $E,T$, the function $x\mapsto\max\{x-T,0\}^2/(x+E)$ is nondecreasing on $x>0$ (its derivative for $x>T$ is $(x-T)(x+T+2E)/(x+E)^2$). Therefore
+
+$$
+L\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{M_--T,0\}^2}{M_-+E}.
+$$
+
+The principal-mass enclosure requires no choice of phase for $v$, but $E,T$ still require the original-coordinate coefficients and actual remainder bounds; stability of the principal matrix does not set them to zero. For fixed $\gamma$ as $L\to\infty$, we have $c,d,e\to0$ and $p_1+p_0/2=O(L^{-1})$, hence $M\to8/D$; in the stated height range, $M_\pm$ tend to the same value, recovering the squared-multiplicity cost of two double zeros. The stability bound for $a\ge14$ does not cover coalescing frequencies: both blocks become singular as $a\to0$. This derivation provides no arithmetic approximation-rate upper bound; simplicity remains open.
 
 **The sign and height of the first target moment (manual derivation).** At a zero of multiplicity at least $2$, the endpoint-evaluation witness using the first two jets has coefficients $(4,-6)$. A known sign for the first target moment lets us retain it in the pairing instead of charging its full modulus as a loss. Let $s=1/2+i\gamma$, $|\gamma|\ge14$, and write
 

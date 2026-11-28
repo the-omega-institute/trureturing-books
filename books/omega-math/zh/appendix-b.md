@@ -490,6 +490,32 @@ $$
 
 完整积分计算只需三项：$\int_{-1/2}^{1/2}\cos(2ay)\,dy=c(a)$，对 $a$ 求导给出 $\int y\sin(2ay)\,dy=-c'(a)/2=d(a)$，再求导给出 $\int y^2\cos(2ay)\,dy=-c''(a)/4=e(a)$。利用三角平方公式与 $\int y^2dy=1/12$ 即得各个块元；奇偶交叉积分为零。两个块对每个 $a>0$ 都正定：偶块的两个函数若线性相关，在 $y=0$ 取值及二阶导数就迫使系数为零；奇块在 $0$ 取一阶和三阶导数，所得系数矩阵行列式为 $-2a^3\ne0$。非零连续函数的模平方积分严格为正，故此函数独立性证明了正定性。
 
+正定性还可以量化为远离频率合流时的稳定界。令 $R=\operatorname{diag}(\sqrt2,\sqrt{24})$、$A_{\mathrm e}=RP_{\mathrm e}R$、$A_{\mathrm o}=RP_{\mathrm o}R$，并记 $u=\sin a$、$t=\cos a$。直接代入上式得到
+
+$$
+\begin{aligned}
+A_{\mathrm e}-I
+ &=\frac1a\begin{pmatrix}u&-\sqrt3t\\-\sqrt3t&-3u\end{pmatrix}\\
+ &\quad+\frac1{a^2}\begin{pmatrix}0&\sqrt3u\\\sqrt3u&-6t\end{pmatrix}
+  +\frac1{a^3}\begin{pmatrix}0&0\\0&6u\end{pmatrix},\\
+A_{\mathrm o}-I&=-J(A_{\mathrm e}-I)J,\qquad
+J=\operatorname{diag}(1,-1).
+\end{aligned}
+$$
+
+三个分子矩阵的欧氏算子范数分别至多为 $3,6,6$：前两者的特征值分别为 $-u\pm\sqrt{3+u^2}$ 与 $-3t\pm\sqrt{3+6t^2}$，再用 $u^2+t^2=1$ 即得。故对两个块都有
+
+$$
+\begin{aligned}
+\|A_{\mathrm e}-I\|,\ \|A_{\mathrm o}-I\|
+ &\le\eta(a):=\frac3a+\frac6{a^2}+\frac6{a^3},\\
+\eta(a)&\le\eta(14)=\frac{339}{1372}<\frac14
+ \qquad(a\ge14).
+\end{aligned}
+$$
+
+因此缩放后两个块的每个特征值都在 $[1-\eta(a),1+\eta(a)]\subset[3/4,5/4]$ 中，其逆的算子范数至多为 $(1-\eta(a))^{-1}<4/3$。这些是缩放后主矩阵的界；实际余项仍按下文预算处理。
+
 **同一换基下的目标与实际误差。** 记 $b=\widetilde\beta_{s_+,0}$，并保留完整首阶矩
 
 $$
@@ -541,8 +567,34 @@ $$
 
 对精确主项模型与任意非零复列向量 $h$，正定内积中的 Cauchy–Schwarz 给出
 $|h^*q|^2/(h^*Ph)\le q^*P^{-1}q=M$，等号由 $h=P^{-1}q$ 达到。这只是**主项模型**的最优性；实际 Gram 矩阵的奇偶交叉块未必为零，所有这类误差及尾部矩 $65$ 已保留在 $E$，截断误差保留在 $T$。
-固定 $\gamma$ 而 $L\to\infty$ 时，$c,d,e\to0$，$p_1+p_0/2=O(L^{-1})$，故
-$M=2|p_0|^2+24|p_1|^2+o(1)\to8/(1/4+\gamma^2)$，恢复两个双零点的平方重数代价。在 $a\to0$ 时两个块均趋于奇异，不能从逐点可逆性推断一致稳定性。本推导不提供算术逼近率上界，零点单重性仍是开放问题。
+
+缩放谱界还能给出不依赖乘子相位的主质量包络。因为 $P_{\mathrm e}^{-1}=RA_{\mathrm e}^{-1}R$，奇块也有同一恒等式，逆矩阵的谱界给出
+
+$$
+\frac{N}{1+\eta(a)}\le M\le\frac{N}{1-\eta(a)},\qquad
+N=\|Rq_{\mathrm e}\|^2+\|Rq_{\mathrm o}\|^2
+ =2|p_0|^2+24|p_1|^2\quad(a\ge14).
+$$
+
+取 $\gamma\ge14$、$L\ge1$。记 $D=1/4+\gamma^2$，并使用下文 digamma 推导的 $A_\pm(\gamma)$ 与 $0<A_-\le A(\gamma)\le A_+$。由 $|b|^2=1/D$ 和 $p_1=p_0(-1/2-(A(\gamma)+i\gamma/D)/L)$，相位在 $N$ 中完全消去。于是
+
+$$
+\begin{aligned}
+N_\pm&=\frac1D\left(8+\frac{24A_\pm(\gamma)}L
+             +\frac{24(A_\pm(\gamma)^2+\gamma^2/D^2)}{L^2}\right),\\
+M_-&:=\frac{N_-}{1+\eta(\gamma L)}\le M
+ \le\frac{N_+}{1-\eta(\gamma L)}=:M_+.
+\end{aligned}
+$$
+
+这里用到 $A\mapsto8+24A/L+24(A^2+\gamma^2/D^2)/L^2$ 在 $A\ge0$ 上递增。特别地，$M_-\ge4N_-/5>0$。保持同一实际见证的 $E,T$，还可在完整证书中使用此下界：对固定非负 $E,T$，函数 $x\mapsto\max\{x-T,0\}^2/(x+E)$ 在 $x>0$ 上单调不减（$x>T$ 时导数为 $(x-T)(x+T+2E)/(x+E)^2$）。所以
+
+$$
+L\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{M_--T,0\}^2}{M_-+E}.
+$$
+
+主质量的包络不需要选择 $v$ 的相位，但 $E,T$ 仍须由原坐标系数和实际余项界求得，不能因主矩阵稳定就将它们置零。固定 $\gamma$ 而 $L\to\infty$ 时，$c,d,e\to0$，$p_1+p_0/2=O(L^{-1})$，故 $M\to8/D$；在上述高度范围内 $M_\pm$ 也趋于同一值，恢复两个双零点的平方重数代价。$a\ge14$ 的稳定界不覆盖频率合流：$a\to0$ 时两个块均趋于奇异。本推导不提供算术逼近率上界，零点单重性仍是开放问题。
 
 **首阶目标矩的符号与高度（手工推导）。** 对重数至少为 $2$ 的零点，使用前两个射流构造的端点评价见证，其系数为 $(4,-6)$。首阶目标矩若有确定符号，就能在配对中直接使用，避免把它的全部模长列为损失。令 $s=1/2+i\gamma$、$|\gamma|\ge14$，并记
 
