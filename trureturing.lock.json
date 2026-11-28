@@ -30556,6 +30556,32 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/New/Endgame/PrimeError.primeError_eq_sum": {
+      "module": "D5/S3/Zeros/GRH/New/Endgame/PrimeError",
+      "name": "primeError_eq_sum",
+      "kind": "theorem",
+      "statement_id": "sha256:0589c9c33c73deffe9ebe7f6353a3d5d82c8ff36e6f603da4ee1876960bcc698",
+      "line": 74,
+      "signature": "lemma primeError_eq_sum (A : ℕ) {z : ℝ} (u : 0 < z) (h : z ≤ A) : primeError d M z = ∑ ν ∈ Icc 1 A, lambdaClass d M ν * (A / ν - A / z)⁺ / A - z.log / φ M - re (logDerivMean d M 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Endgame/PrimeError.re_logDerivMean_one": {
+      "module": "D5/S3/Zeros/GRH/New/Endgame/PrimeError",
+      "name": "re_logDerivMean_one",
+      "kind": "theorem",
+      "statement_id": "sha256:0589c9c33c73deffe9ebe7f6353a3d5d82c8ff36e6f603da4ee1876960bcc698",
+      "line": 66,
+      "signature": "lemma re_logDerivMean_one : (logDerivMean d 1 1).re = -1 - chowlaSelbergConst d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.eq_zero_of_weightedChain": {
       "module": "D5/S3/Zeros/GRH/New/Exchange/TriangleNorms",
       "name": "IsTriangle.eq_zero_of_weightedChain",

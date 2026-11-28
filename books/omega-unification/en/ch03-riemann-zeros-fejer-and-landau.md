@@ -4,7 +4,7 @@
 
 This final chapter of Volume I lays out the analytic number-theoretic bedrock of the monograph, placing **formally verified global theorems** right beside **certified finite-window computations**. We proceed in four steps:
 
-1. State the exact **external formalized status** of the classical Riemann Hypothesis (RH) and Dirichlet GRH, establish the Lean-verified Fejér critical-gap and Cayley unit-circle criteria, and use theta lifting to connect an arithmetic kernel to a spectral inner product;
+1. State the exact **external formalized status** of the classical Riemann Hypothesis (RH) and Dirichlet GRH, establish the Lean-verified Fejér critical-gap and Cayley unit-circle criteria, and use theta lifting to connect an arithmetic kernel to a spectral inner product, then identify the quadratic prime remainder retained by classical specialization;
 2. Walk through the frozen Lean 4 analytic chain linking harmonic pair-moment ratios, reciprocal-time and periodic phase deficits, unconditional Landau left/right vertical contour bounds, and the Gaussian hard-band collision limit $1/\sqrt{\pi}$, and identify the cutoff endpoint term for a fixed arc mode;
 3. Zoom into two concrete finite zero landmarks—the 19-zero neighborhood of zero #11431 in $[10000, 12999]$ (midpoint isolation, $94.62\%$ diagonal Fejér weight, $23.657\% / 23.670\%$ maximal extra-pair share, finite observation radii $111521$ and $111532$) and the first triple-window hits #8236 and #8359;
 4. Draw the honest boundary separating global harmonic average bounds from single-zero clock selection.
@@ -164,7 +164,56 @@ One sufficient choice to exclude this counterexample separates the geometric mod
 
 In the compact proof, [`Data.auxLift_injective_and_hasSum_inner`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean) applies this mechanism to auxiliary adjoint lifts, retaining a constant independent of twists, an explicit level factor, and a Hecke sum. The [proof outline in `New/Main.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean) explains how volumes of lift chains, twist ratios, and the product formula for heights subsequently establish the covolume lower bound for integral forms being long. Comparing it with the upper bound from short and sufficiently numerous forms leads to the prime-error estimate and the analytic reduction to Dirichlet GRH. These describe uses in the external source (`EXT-LEAN`), rather than further conclusions of the theorem box above. The [triangle-chain formula in Appendix B](appendix-b.md#sec-ou-appb-theta-chain-volume) supplies the interface from first-arrow Gram identities to the whole chain's determinant; converting total-volume control to a uniform lower bound in the weakest direction also requires quantitative control of the operator norm and dimension.
 
-In the same external module, `LValueData.inner_trivialLift_self_eq_L` expresses the squared norm of a lift from $U(1)$ through a CM-field Hecke $L$-value at an integer $k>1$ and explicit factors, under the specified character and even-target-rank conditions. Such special-value identities do not locate every zero of general Hecke $L$-functions. Theta lifts thus supply a concrete mechanism for Gram positivity and arithmetic volume control, while constructing no self-adjoint operator with the Riemann zeros as its spectrum and supplying no independent human-readable RH proof on their own. General Dedekind, Hecke, and Artin GRH and simplicity of zeros each require further arguments. We now return to the zero-phase sums used in this book: their quantitative cancellation still requires separate analytic estimates.
+In the same external module, `LValueData.inner_trivialLift_self_eq_L` expresses the squared norm of a lift from $U(1)$ through a CM-field Hecke $L$-value at an integer $k>1$ and explicit factors, under the specified character and even-target-rank conditions. Such special-value identities do not locate every zero of general Hecke $L$-functions. Theta lifts thus supply a concrete mechanism for Gram positivity and arithmetic volume control, while constructing no self-adjoint operator with the Riemann zeros as its spectrum and supplying no independent human-readable RH proof on their own. General Dedekind, Hecke, and Artin GRH and simplicity of zeros each require further arguments.
+
+### 3.1.2 Classical $\zeta$ specialization retains a quadratic prime weight {#sec-ou-3-1-2-prime-error}
+
+Choosing the trivial target character of modulus $q=1$ specifies which $L$ function is to be shown nonvanishing. [The compact proof's `New.grh`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L171) still raises it to the auxiliary modulus $N_0=18480q=18480$. Setting the separate modulus $M=1$ in the error function removes the residue-class filter; it leaves the quadratic character of the auxiliary prime $d$ in place.
+
+::: {.theorem #thm-ou-ch03-quadratic-prime-error title="Quadratically weighted finite sum and the modulus-one constant" lean="D5/S3/Zeros/GRH/New/Endgame/PrimeError.primeError_eq_sum D5/S3/Zeros/GRH/New/Endgame/PrimeError.re_logDerivMean_one"}
+Let $d$ be prime, $M\ge1$ an integer, $\chi_d=\operatorname{chiK}(d)$ the library's integer-valued quadratic character, and $\Lambda$ the von Mangoldt function. Write
+
+$$
+\begin{aligned}
+\lambda_{d,M}(n)&=\mathbf1_{n\equiv1\pmod M}\Lambda(n)(1-\chi_d(n)),\\
+R_{d,M}(x)&=\operatorname{primeError}(d,M,x),\\
+\kappa_{d,M}&=\operatorname{Re}\operatorname{logDerivMean}(d,M,1),\qquad
+\ell_d=\operatorname{chowlaSelbergConst}(d).
+\end{aligned}
+$$
+
+For every natural number $A$ and real $0<z\le A$,
+
+$$
+R_{d,M}(z)=\frac1A\sum_{n=1}^{A}\lambda_{d,M}(n)
+\left(\frac A n-\frac A z\right)_+
+-\frac{\log z}{\varphi(M)}-\kappa_{d,M},
+$$
+
+where $u_+=\max(u,0)$. Also, $\kappa_{d,1}=-1-\ell_d$.
+:::
+
+::: proof
+For the first identity, expand the two finite sums in the definition. The positive-part kernel vanishes for $n>z$, so the upper limit can be extended to $A$. The second identity uses the unique character of modulus one and the library's regularization identity for the principal-character $L$ function at $1$. The complete proof is checked by the Lean kernel.
+:::
+
+The following substitution is a manual derivation (`ARGUED`). With $M=1$, for $x>0$ it gives
+
+$$
+R_{d,1}(x)=\sum_{1\le n\le x}\Lambda(n)(1-\chi_d(n))
+\left(\frac1n-\frac1x\right)-\log x+1+\ell_d.
+$$
+
+The prime-power sum and quadratic weight thus survive removal of the congruence filter. For the odd prime $d$ used here, $\chi_d(n)=(n/d)$, and [unfolding the constant's definition](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/NumberTheory/QuadField.lean#L32) gives $\ell_d=\gamma_{\mathrm{EM}}-\operatorname{Re}(L'(1,\chi_d)/L(1,\chi_d))$, where $\gamma_{\mathrm{EM}}$ is Euler's constant. For the actual parameters $d\equiv7\pmod8$, in $K=\mathbb Q(\sqrt{-d})$ a split prime $p\ne d$ has weight $0$, while an inert prime has weight $2\log p$; the ramified prime $p=d$ has weight $\log d$. This is not the ordinary Chebyshev remainder.
+
+The distinction enters the connection between arithmetic volumes and the analytic endgame directly. [`Data.remainder_eq`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L84) gives the following identity for admissible data, with external formalized source code as its evidence (`EXT-LEAN`). Write $a=D.a$, $h=\#D.\mathrm{thick}$, and $t=\#D.\mathrm{tops}$. Then
+
+$$
+\operatorname{rem}(D)=a\left[h\bigl(R_{d,N_0}(x)-R_{d,N_0}(x_1)\bigr)
++tR_{d,1}(x_1)\right].
+$$
+
+The volume bounds control precisely this combination. In Brox's [fixed-modulus prime-number-theorem endgame](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L91), error control for fixed $d,N_0$ must still cover both twisted remainders; making the target character trivial does not turn them into untwisted prime counts. Analytic simplification and removal of auxiliary arithmetic require separate checks. We now return to the zero phase sums used in this book: their quantitative cancellation still requires its own analytic estimates.
 
 ## 3.2 Harmonic Pair-Moment Ratios, Reciprocal-Time Deficits, and Landau Vertical Bounds {#sec-ou-3-2}
 
