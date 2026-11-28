@@ -389,6 +389,70 @@ $$
               -v'(s)\frac{s-1}{s^2}\right).
 $$
 
+**Choosing the witness direction from the complete target moments (manual derivation).** The first moment can help choose the witness rather than being charged entirely as error. Assume that $s=1/2+i\gamma$ is an actual zero of multiplicity at least $2$, and retain the annihilation assumptions for the actual approximation space above. Use only the first two normalized jets at this zero. Set
+
+$$
+\begin{aligned}
+D&=1/4+\gamma^2,\qquad b=\widetilde b_s,\qquad h=\gamma/D,\\
+A&=\frac{v'(s)}{v(s)}-\frac3{2D},\qquad
+z=\frac{\widetilde\beta_{s,1}}{Lb}=-\frac{A+ih}{L},\qquad
+p=b\begin{pmatrix}1\\z\end{pmatrix}.
+\end{aligned}
+$$
+
+Here $A$ is real: differentiating $|v(s)|=1$ along the critical line gives $v'(s)/v(s)\in\mathbb R$. Substituting $F'/F=1/(s-1)-2/s$ into the preceding formula then gives the expression for $z$. Since $|b|^2=1/D$, the vector $p$ is nonzero. The principal Gram matrix in two dimensions and its inverse are
+
+$$
+H_2=\begin{pmatrix}1&1/2\\1/2&1/3\end{pmatrix},\qquad
+H_2^{-1}=\begin{pmatrix}4&-6\\-6&12\end{pmatrix}.
+$$
+
+Choose coefficients depending on $L$ by $w=H_2^{-1}p=b(4-6z,-6+12z)^{\mathsf T}$. Then
+
+$$
+\begin{aligned}
+M_L=w^*H_2w=w^*p
+ &=\frac{4-12\operatorname{Re}z+12|z|^2}{D}\\
+ &=\frac1D\left(4+\frac{12A}{L}
+                  +\frac{12(A^2+h^2)}{L^2}\right)>0.
+\end{aligned}
+$$
+
+The scope of optimality is explicit. The first leading principal minor of $H_2$ is $1$ and its determinant is $1/12$, so it is positive definite. Applying Cauchy–Schwarz in the inner product $\langle a,c\rangle_{H_2}=a^*H_2c$ gives
+
+$$
+\sup_{a\in\mathbb C^2\setminus\{0\}}
+ \frac{|a^*p|^2}{a^*H_2a}=p^*H_2^{-1}p=M_L,
+$$
+
+with equality exactly when $a$ is a nonzero complex multiple of $w$. The same ratio for the fixed direction $a=b(4,-6)^{\mathsf T}$ is $D^{-1}(4-12\operatorname{Re}z+9|z|^2)$, so using the complete target moments adds exactly $3|z|^2/D$. This comparison concerns the exact principal model.
+
+The actual certificate must retain errors on the entire half-line. Write $B_k=\widetilde B_{(s,k)}(L)$ and $Q_{kl}=\widetilde Q_{(s,k),(s,l)}(L)$, and set
+
+$$
+\begin{aligned}
+E(w)&=|w_0|^2Q_{00}+2|w_0||w_1|Q_{01}+|w_1|^2Q_{11},\\
+T(w)&=|w_0|B_0+|w_1|B_1/L,\qquad
+W=w_0\widetilde X_{s,0}+w_1\widetilde X_{s,1}.
+\end{aligned}
+$$
+
+The entrywise budgets above give $|\|W\|^2-M_L|\le E(w)$ and $|\sqrt L\langle W,g\rangle-M_L|\le T(w)$. Together with $W\in V_L^\perp$, they yield
+
+$$
+L\,\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{M_L-T(w),0\}^2}{M_L+E(w)}.
+$$
+
+A lower bound for the first moment also suffices to choose a direction. If $0\le a\le A$ has been proved, replace $z$ by $z_a=-(a+ih)/L$ and set $p_a=b(1,z_a)^{\mathsf T}$, $w_a=H_2^{-1}p_a$ and $M_L(a)=p_a^*H_2^{-1}p_a$. The actual principal target remains $p$, but direct expansion gives
+
+$$
+\operatorname{Re}(w_a^*p)
+ =M_L(a)+\frac{(6+12a/L)(A-a)}{DL}\ge M_L(a).
+$$
+
+Thus the preceding certificate remains valid with $M_L(a),E(w_a),T(w_a)$ replacing $M_L,E(w),T(w)$; take the real part of the target pairing in the proof. The unknown nonnegative difference $A-a$ need not be charged as another error. The tail moment $65$ in $Q_{kl}$ and the cutoff remainder in $B_k$ are retained. Choosing the optimal principal direction does not establish optimality for the perturbed arithmetic Gram matrix, nor guarantee that the complete certificate improves on the fixed direction at every finite scale.
+
 Removing lower terms from the Gram principal part therefore leaves higher target moments and couplings between distinct frequencies to control. This is a change of basis within the same jet space; the resulting scalar witness need not have a smaller complete error bound. For a fixed finite family, $\widetilde E,\widetilde T=O(L^{-1})$ still holds. Numerical use still requires bounds on inverse-multiplier derivatives, remainder constants and frequency gaps; neither simplicity nor uniformity over all heights follows.
 
 **The status of the arithmetic input.** Burnol's source also establishes actual annihilation relations and target-correlation limits. In its application, the transformed target is $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$, and the critical-line target correlations satisfy $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$, so a block of multiplicity $m_\rho$ contributes $m_\rho^2/|\rho|^2$. Actual annihilation, regularization, the source's full-space estimates and the identification of approximation spaces remain literature analytic inputs. The finite-scale integral derivations above supply $E,T$ without turning these inputs into Lean theorems. Once critical-line location is known, start with each fixed finite zero set, then take the supremum of its lower bounds to obtain the nonnegative sum over all zeros; convergence of the squared-multiplicity sum need not be assumed beforehand.

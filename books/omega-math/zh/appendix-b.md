@@ -389,6 +389,70 @@ $$
               -v'(s)\frac{s-1}{s^2}\right).
 $$
 
+**由完整目标矩选择见证方向（手工推导）。** 首阶矩也能直接参与选择见证，而不必全被计作误差。假设 $s=1/2+i\gamma$ 确为重数至少为 $2$ 的零点，并保留上文实际逼近空间的消去假设。以下只取这个零点的前两个归一化射流。令
+
+$$
+\begin{aligned}
+D&=1/4+\gamma^2,\qquad b=\widetilde b_s,\qquad h=\gamma/D,\\
+A&=\frac{v'(s)}{v(s)}-\frac3{2D},\qquad
+z=\frac{\widetilde\beta_{s,1}}{Lb}=-\frac{A+ih}{L},\qquad
+p=b\begin{pmatrix}1\\z\end{pmatrix}.
+\end{aligned}
+$$
+
+这里 $A$ 是实数：沿临界线对 $|v(s)|=1$ 求导即得 $v'(s)/v(s)\in\mathbb R$；再将 $F'/F=1/(s-1)-2/s$ 代入前式，得到 $z$ 的表达式。由于 $|b|^2=1/D$，向量 $p$ 非零。两维主格拉姆矩阵及其逆为
+
+$$
+H_2=\begin{pmatrix}1&1/2\\1/2&1/3\end{pmatrix},\qquad
+H_2^{-1}=\begin{pmatrix}4&-6\\-6&12\end{pmatrix}.
+$$
+
+取随 $L$ 变化的系数 $w=H_2^{-1}p=b(4-6z,-6+12z)^{\mathsf T}$，则
+
+$$
+\begin{aligned}
+M_L=w^*H_2w=w^*p
+ &=\frac{4-12\operatorname{Re}z+12|z|^2}{D}\\
+ &=\frac1D\left(4+\frac{12A}{L}
+                  +\frac{12(A^2+h^2)}{L^2}\right)>0.
+\end{aligned}
+$$
+
+这一步的最优性范围可以完全说清。$H_2$ 的首个主子式为 $1$、行列式为 $1/12$，所以正定。在内积 $\langle a,c\rangle_{H_2}=a^*H_2c$ 中应用柯西—施瓦茨不等式，便有
+
+$$
+\sup_{a\in\mathbb C^2\setminus\{0\}}
+ \frac{|a^*p|^2}{a^*H_2a}=p^*H_2^{-1}p=M_L,
+$$
+
+且等号恰在 $a$ 是 $w$ 的非零复数倍时成立。固定方向 $a=b(4,-6)^{\mathsf T}$ 的同一比值为 $D^{-1}(4-12\operatorname{Re}z+9|z|^2)$，因此选用完整目标矩恰增加 $3|z|^2/D$。这是精确主模型的比较。
+
+实际证书仍须保留整个半直线上的误差。简记 $B_k=\widetilde B_{(s,k)}(L)$、$Q_{kl}=\widetilde Q_{(s,k),(s,l)}(L)$，并令
+
+$$
+\begin{aligned}
+E(w)&=|w_0|^2Q_{00}+2|w_0||w_1|Q_{01}+|w_1|^2Q_{11},\\
+T(w)&=|w_0|B_0+|w_1|B_1/L,\qquad
+W=w_0\widetilde X_{s,0}+w_1\widetilde X_{s,1}.
+\end{aligned}
+$$
+
+前面的逐项预算给出 $|\|W\|^2-M_L|\le E(w)$ 与 $|\sqrt L\langle W,g\rangle-M_L|\le T(w)$。结合 $W\in V_L^\perp$，得到
+
+$$
+L\,\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{M_L-T(w),0\}^2}{M_L+E(w)}.
+$$
+
+还可以只用首阶矩的下界来选方向。若已证明 $0\le a\le A$，把 $z$ 换为 $z_a=-(a+ih)/L$，并置 $p_a=b(1,z_a)^{\mathsf T}$、$w_a=H_2^{-1}p_a$、$M_L(a)=p_a^*H_2^{-1}p_a$。实际目标主项仍是 $p$，但直接展开给出
+
+$$
+\operatorname{Re}(w_a^*p)
+ =M_L(a)+\frac{(6+12a/L)(A-a)}{DL}\ge M_L(a).
+$$
+
+于是上一证书中可同时以 $M_L(a),E(w_a),T(w_a)$ 替换 $M_L,E(w),T(w)$；证明改取目标配对的实部即可。这样不需要把未知的非负差 $A-a$ 再作为误差扣除。$Q_{kl}$ 中的尾矩 $65$ 和 $B_k$ 中的截断余项均未删除。选择主模型的最优方向并不证明它对扰动后的算术格拉姆矩阵仍最优，也不保证每个有限尺度上的完整证书均强于固定方向证书。
+
 因此消去 Gram 主项中的低阶项，并不消去高阶目标矩或异频耦合。这是同一射流空间内的换基；所得标量见证的完整误差界未必更小。固定有限族仍有 $\widetilde E,\widetilde T=O(L^{-1})$，数值使用仍须控制逆乘子导数、余项常数与频率间距，不能据此声称单重性或全高度一致性。
 
 **算术输入的身份。** Burnol 的原文还给出实际消去关系与目标相关极限。在其应用中，变换后的目标为 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$，临界线上的目标相关量满足 $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$，故每个重数为 $m_\rho$ 的块贡献 $m_\rho^2/|\rho|^2$。实际消去关系、正则化、原文全空间估计及逼近空间的对应，均保留为文献解析输入；上面的有限尺度积分推导补齐 $E,T$，没有把这些输入变成 Lean 定理。在临界线定位已知时，由固定有限零点集出发，再取有限集下界的上确界，才得到全体零点的非负和；无须预先假定平方重数和收敛。
