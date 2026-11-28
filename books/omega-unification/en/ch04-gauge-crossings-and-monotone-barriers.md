@@ -277,6 +277,20 @@ Going to two loops inside the equal-coupling 19-site $\mathrm{SU}(5)$ comparison
 
 Taken together, these two-loop findings teach a sobering physical lesson: on the 19-point Behrend shell, **gauge unification is never a one-loop geometric puzzle insulated from heavy-particle widths or scalar breaking potentials**—the closer a model approaches precision crossing, the more decisively multi-particle cuts and on-shell resonances expose the microscopic action.
 
+### 4.4.1 External Two-Loop Spectator Refits: Equal-Threshold Crossing Exclusion and Split-Threshold CP-Yukawa Perturbative Ceiling {#sec-ou-ch04-external-spectator-nb-bounds}
+
+As an external continuum comparison alongside the native shell spectrum, testing the product-group spectator Route A of Section 15.3.2 (real/complex color octets `3R`/`3C` plus weak doublet $Q_f$ and Nelson–Barr vectorlike quarks) under sharp two-loop running and anomaly completion (Section 9.4.3) establishes two sharp obstructions (tracking issue `#2463`):
+
+1. **Heavier-$D$ Refits and All-Mask Equal-Threshold Crossing Exclusion (ARGUED / NUM).** In the external sharp-threshold projection, raising a single dynamical-mass down-like pair $D$ to $3\times 10^{11}\,\mathrm{GeV}$ or $6.4586\times 10^{11}\,\mathrm{GeV}$ lifts $m_Q$ to $1.682/1.674\,\mathrm{TeV}$ and $1.866/1.855\,\mathrm{TeV}$ while preserving $\min\lambda_H > +0.0067 > 0$ (freezing $y_D = 0.01$ shifts $m_Q$ by only $\approx 0.0024\,\mathrm{GeV}$). Once the anomaly-canceling companion block $(D, U, E', N')$ is appended with equal activation thresholds for $(D, U, E')$, outward-interval envelopes over all $48$ activation masks certify strict two-gap margins at the split boundary $t = 31.06$ ($+0.05503$ in $2\pi(A_1 - A_2)$ and $+0.38484$ in $2\pi(A_2 - A_3)$), **rigorously excluding any guarded three-way crossing** across $0 \le t = \log(\mu/M_Z) \le 40$.
+
+2. **Split-Threshold Crossings vs. One-Loop CP-Yukawa Perturbative Blowup (ARGUED / NUM).** Splitting the heavy thresholds ($m_Q = 1700\,\mathrm{GeV}$, $m_{G_s} = 0.9 M_U$) recovers projected crossings at $M_U \simeq 2.84\text{–}3.23\times 10^{15}\,\mathrm{GeV}$ and $M_{UE} \simeq 3.17\text{–}6.72\times 10^{12}\,\mathrm{GeV}$ with $\min\lambda_H \approx 0.00695$. However, for the two real CP-Yukawa rows $Y$ ($G = YY^{\mathsf T}$, $T = \operatorname{tr}G = 2r$) under weak additional Abelian gauge damping ($\Gamma \le 15$, zero kinetic mixing), the exact one-loop beta inequality
+
+$$
+16\pi^2\, T' \;\ge\; T^2 + 7\operatorname{tr}G^2 - 2\Gamma T \;\ge\; \frac{9}{2}T^2 - 2\Gamma T
+$$
+
+drives $r$ from its split-point matching value $r_0 = 7.77974$ to $4\pi$ within $\Delta t \le \frac{16\pi^2}{30}\log\frac{4.5 - 15/(4\pi)}{4.5 - 15/r_0} = 1.32222$; even with activation delayed to $2 M_F$, the perturbative guard exits at or below **$4.846\times 10^{12}\,\mathrm{GeV}$**, well below all projected split crossings (strong-coupling continuations or alternative flavor textures remain open, OPEN).
+
 ::: {.remark #rem-ou-ch04-evidence-boundary title="Evidence Tiers in This Chapter and Transition to Chapter 5"}
 Every result in this chapter falls cleanly into one of three tiers:
 
