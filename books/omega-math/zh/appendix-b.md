@@ -594,7 +594,64 @@ L\operatorname{dist}(g,V_L)^2
  \ge\frac{\max\{M_--T,0\}^2}{M_-+E}.
 $$
 
-主质量的包络不需要选择 $v$ 的相位，但 $E,T$ 仍须由原坐标系数和实际余项界求得，不能因主矩阵稳定就将它们置零。固定 $\gamma$ 而 $L\to\infty$ 时，$c,d,e\to0$，$p_1+p_0/2=O(L^{-1})$，故 $M\to8/D$；在上述高度范围内 $M_\pm$ 也趋于同一值，恢复两个双零点的平方重数代价。$a\ge14$ 的稳定界不覆盖频率合流：$a\to0$ 时两个块均趋于奇异。本推导不提供算术逼近率上界，零点单重性仍是开放问题。
+**从谱稳定性到不依赖相位的距离证书（手工推导）。** 主质量的包络还可控制同一实际见证的全部系数，从而消去 $E,T$ 中对乘子相位的需求。继续假设 $\gamma\ge14$、$L\ge1$，且共轭两点确为重数至少为 $2$ 的零点，保留上述消去关系。将实系数写为 $z=(z_{\mathrm e,0},z_{\mathrm e,1},z_{\mathrm o,0},z_{\mathrm o,1})$，还原换基即得
+
+$$
+\begin{aligned}
+w_{+,0}&=\frac{e^{-ia/2}}2
+ \left(z_{\mathrm e,0}-iz_{\mathrm o,0}
+       -\frac{z_{\mathrm o,1}-iz_{\mathrm e,1}}2\right),\\
+w_{+,1}&=\frac{e^{-ia/2}}2
+       (z_{\mathrm o,1}-iz_{\mathrm e,1}),\qquad
+w_{-,k}=\overline{w_{+,k}}.
+\end{aligned}
+$$
+
+令 $r_0=(z_{\mathrm e,0},z_{\mathrm o,0})$、$r_1=(z_{\mathrm o,1},z_{\mathrm e,1})$，并置 $\mathcal R=R\oplus R$、$h=\mathcal R^{-1}z$。以下范数均为欧氏范数；三角不等式和二维 Cauchy–Schwarz 给出
+
+$$
+\begin{aligned}
+\sum_{\sigma,k}|w_{\sigma,k}|
+ &=\|r_0-r_1/2\|+\|r_1\|\\
+ &\le\|r_0\|+\tfrac32\|r_1\|\\
+ &\le\sqrt{56}
+       \sqrt{\|r_0\|^2/2+\|r_1\|^2/24}
+ =\sqrt{56}\,\|h\|.
+\end{aligned}
+$$
+
+最后一个不等式使用 $2+(3/2)^2\,24=56$。由 $P^{-1}=\mathcal R(A_{\mathrm e}^{-1}\oplus A_{\mathrm o}^{-1})\mathcal R$，有 $h=(A_{\mathrm e}^{-1}\oplus A_{\mathrm o}^{-1})\mathcal Rq$，故谱界与 $N\le N_+$ 给出
+
+$$
+\sum_{\sigma,k}|w_{\sigma,k}|
+ \le\frac{\sqrt{56N}}{1-\eta(a)}
+ \le C_w:=\frac{\sqrt{56N_+}}{1-\eta(a)}.
+$$
+
+这不要求实际余项共轭对称。为得到仅用标量余项常数的预算，取 $C_*\ge\max_{\sigma,k}\widetilde C_{s_\sigma,k}$、$D_*\ge\max_{\sigma,k}\widetilde D_{s_\sigma,k}$，其中 $\sigma=\pm$、$k=0,1$。沿用上文 $C_0=8\pi^2/9$，定义
+
+$$
+\begin{aligned}
+Q_*&=\frac{8C_*+C_*^2+65D_*^2}{L},\\
+B_*&=C_0\left[
+ \left(\frac25+\frac4{25L}\right)e^{-5L/2}
+ +\frac{C_*}{3}e^{-3L}\right].
+\end{aligned}
+$$
+
+因为 $\widetilde A_{s,0}=2$、$\widetilde A_{s,1}=4$ 且 $L\ge1$，每个 $\widetilde Q_{ab}\le Q_*$。同样，$I_0=(2/5)e^{-5L/2}$、$I_1/L=(2/5+4/(25L))e^{-5L/2}$，所以每个 $\widetilde B_{(s,k)}/L^k\le B_*$。于是同一见证的实际预算满足
+
+$$
+\begin{aligned}
+E&\le E_*:=C_w^2Q_*,\qquad T\le T_*:=C_wB_*,\\
+L\operatorname{dist}(g,V_L)^2
+ &\ge\frac{\max\{M_--T_*,0\}^2}{M_-+E_*}.
+\end{aligned}
+$$
+
+最后一步先放大 $E,T$，再使用已证的主质量单调性。右侧只依赖 $\gamma,L,C_*,D_*$，不需要 $v$ 的相位；但仍须从实际余项提供该高度上的 $C_*,D_*$。尾部矩 $65$、实际奇偶交叉误差及截断余项均已计入；若 $T_*\ge M_-$，证书只给出零下界。
+
+固定 $\gamma$ 而 $L\to\infty$ 时，$c,d,e\to0$，$p_1+p_0/2=O(L^{-1})$，故 $M\to8/D$；在上述高度范围内 $M_\pm$ 也趋于同一值，恢复两个双零点的平方重数代价。固定的余项常数给出 $E_*=O(L^{-1})$、$T_*=O(e^{-5L/2})$，故完整下界同样趋于 $8/D$。$a\ge14$ 的稳定界不覆盖频率合流：$a\to0$ 时两个块均趋于奇异。本推导不提供算术逼近率上界，零点单重性仍是开放问题。
 
 **首阶目标矩的符号与高度（手工推导）。** 对重数至少为 $2$ 的零点，使用前两个射流构造的端点评价见证，其系数为 $(4,-6)$。首阶目标矩若有确定符号，就能在配对中直接使用，避免把它的全部模长列为损失。令 $s=1/2+i\gamma$、$|\gamma|\ge14$，并记
 

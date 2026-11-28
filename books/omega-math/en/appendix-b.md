@@ -594,7 +594,64 @@ L\operatorname{dist}(g,V_L)^2
  \ge\frac{\max\{M_--T,0\}^2}{M_-+E}.
 $$
 
-The principal-mass enclosure requires no choice of phase for $v$, but $E,T$ still require the original-coordinate coefficients and actual remainder bounds; stability of the principal matrix does not set them to zero. For fixed $\gamma$ as $L\to\infty$, we have $c,d,e\to0$ and $p_1+p_0/2=O(L^{-1})$, hence $M\to8/D$; in the stated height range, $M_\pm$ tend to the same value, recovering the squared-multiplicity cost of two double zeros. The stability bound for $a\ge14$ does not cover coalescing frequencies: both blocks become singular as $a\to0$. This derivation provides no arithmetic approximation-rate upper bound; simplicity remains open.
+**From spectral stability to a phase-independent distance certificate (manual derivation).** The principal-mass enclosure also controls every coefficient of the same actual witness, removing the need for the multiplier's phase in $E,T$. Continue to assume $\gamma\ge14$, $L\ge1$ and actual conjugate zeros of multiplicity at least $2$, retaining the annihilation relations above. Write the real coefficients as $z=(z_{\mathrm e,0},z_{\mathrm e,1},z_{\mathrm o,0},z_{\mathrm o,1})$. Undoing the change of basis gives
+
+$$
+\begin{aligned}
+w_{+,0}&=\frac{e^{-ia/2}}2
+ \left(z_{\mathrm e,0}-iz_{\mathrm o,0}
+       -\frac{z_{\mathrm o,1}-iz_{\mathrm e,1}}2\right),\\
+w_{+,1}&=\frac{e^{-ia/2}}2
+       (z_{\mathrm o,1}-iz_{\mathrm e,1}),\qquad
+w_{-,k}=\overline{w_{+,k}}.
+\end{aligned}
+$$
+
+Put $r_0=(z_{\mathrm e,0},z_{\mathrm o,0})$, $r_1=(z_{\mathrm o,1},z_{\mathrm e,1})$, $\mathcal R=R\oplus R$ and $h=\mathcal R^{-1}z$. All norms below are Euclidean. The triangle inequality and two-dimensional Cauchy–Schwarz give
+
+$$
+\begin{aligned}
+\sum_{\sigma,k}|w_{\sigma,k}|
+ &=\|r_0-r_1/2\|+\|r_1\|\\
+ &\le\|r_0\|+\tfrac32\|r_1\|\\
+ &\le\sqrt{56}
+       \sqrt{\|r_0\|^2/2+\|r_1\|^2/24}
+ =\sqrt{56}\,\|h\|.
+\end{aligned}
+$$
+
+The last inequality uses $2+(3/2)^2\,24=56$. Since $P^{-1}=\mathcal R(A_{\mathrm e}^{-1}\oplus A_{\mathrm o}^{-1})\mathcal R$, we have $h=(A_{\mathrm e}^{-1}\oplus A_{\mathrm o}^{-1})\mathcal Rq$. The spectral bounds and $N\le N_+$ therefore give
+
+$$
+\sum_{\sigma,k}|w_{\sigma,k}|
+ \le\frac{\sqrt{56N}}{1-\eta(a)}
+ \le C_w:=\frac{\sqrt{56N_+}}{1-\eta(a)}.
+$$
+
+This requires no conjugate symmetry of the actual remainders. To obtain budgets using only scalar remainder constants, take $C_*\ge\max_{\sigma,k}\widetilde C_{s_\sigma,k}$ and $D_*\ge\max_{\sigma,k}\widetilde D_{s_\sigma,k}$, where $\sigma=\pm$ and $k=0,1$. Retaining $C_0=8\pi^2/9$ from above, define
+
+$$
+\begin{aligned}
+Q_*&=\frac{8C_*+C_*^2+65D_*^2}{L},\\
+B_*&=C_0\left[
+ \left(\frac25+\frac4{25L}\right)e^{-5L/2}
+ +\frac{C_*}{3}e^{-3L}\right].
+\end{aligned}
+$$
+
+Since $\widetilde A_{s,0}=2$, $\widetilde A_{s,1}=4$ and $L\ge1$, every $\widetilde Q_{ab}\le Q_*$. Likewise, $I_0=(2/5)e^{-5L/2}$ and $I_1/L=(2/5+4/(25L))e^{-5L/2}$, so every $\widetilde B_{(s,k)}/L^k\le B_*$. Thus the actual budgets for the same witness satisfy
+
+$$
+\begin{aligned}
+E&\le E_*:=C_w^2Q_*,\qquad T\le T_*:=C_wB_*,\\
+L\operatorname{dist}(g,V_L)^2
+ &\ge\frac{\max\{M_--T_*,0\}^2}{M_-+E_*}.
+\end{aligned}
+$$
+
+The last step first enlarges $E,T$, then uses the proved monotonicity in the principal mass. The right-hand side depends only on $\gamma,L,C_*,D_*$, without the phase of $v$; bounds for $C_*,D_*$ at that height must still be supplied from the actual remainders. The tail moment $65$, actual mixed-parity errors and cutoff remainder are all retained. If $T_*\ge M_-$, the certificate gives only the zero lower bound.
+
+For fixed $\gamma$ as $L\to\infty$, we have $c,d,e\to0$ and $p_1+p_0/2=O(L^{-1})$, hence $M\to8/D$; in the stated height range, $M_\pm$ tend to the same value, recovering the squared-multiplicity cost of two double zeros. Fixed remainder constants give $E_*=O(L^{-1})$ and $T_*=O(e^{-5L/2})$, so the complete lower bound also tends to $8/D$. The stability bound for $a\ge14$ does not cover coalescing frequencies: both blocks become singular as $a\to0$. This derivation provides no arithmetic approximation-rate upper bound; simplicity remains open.
 
 **The sign and height of the first target moment (manual derivation).** At a zero of multiplicity at least $2$, the endpoint-evaluation witness using the first two jets has coefficients $(4,-6)$. A known sign for the first target moment lets us retain it in the pairing instead of charging its full modulus as a loss. Let $s=1/2+i\gamma$, $|\gamma|\ge14$, and write
 
