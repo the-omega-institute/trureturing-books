@@ -128,6 +128,8 @@ The resolvent has a first-order pole, but its residue projection has rank $2$ an
 They also identify additional inputs a spectral route to simplicity would need: a **multiplicity-preserving** correspondence between arithmetic zeros and the spectrum, followed by a condition excluding higher-dimensional eigenspaces. For example, if a finite-dimensional self-adjoint operator has a cyclic vector $b$, so that $b,Ab,A^2b,\ldots$ span the space, their projections onto any eigenspace $E_\gamma$ are all $\gamma^kP_\gamma b$. They span at most one dimension, so $\dim E_\gamma=1$. The arithmetic correspondence and cyclicity would still require proof. This finite-dimensional argument constructs no spectral operator for zeta.
 :::
 
+Approximation theory supplies another reading of multiplicity: retaining the derivative constraints at a zero together can raise the cost from $m$ to $m^2$. [Appendix B §B.2.1](appendix-b.md#sec-om-appb-hilbert-multiplicity) derives this factor from a rational Hilbert matrix and states the analytic conditions needed to apply it to actual zeros.
+
 ::: {.problem #prob-ch15-post-grh-simplicity title="After Critical-Line Localization: Are All Nontrivial Zeros Simple?"}
 For every $\rho$ with $0<\operatorname{Re}\rho<1$ and $\zeta(\rho)=0$, prove $\zeta'(\rho)\ne0$, or $m(\rho)=1$. Classical RH and Dirichlet GRH locate zeros without resolving this problem. The positivity and self-adjointness examples above show that these abstract properties alone do not exclude multiplicity.
 :::

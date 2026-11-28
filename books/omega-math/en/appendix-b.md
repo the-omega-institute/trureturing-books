@@ -41,6 +41,72 @@ Classical RH and GRH for all Dirichlet $L$-functions are cited separately as ext
 | **Tier 5 — Exact Rational, Arb, and Lean Computational Certificates** (`NUM`) | Pure integer/fraction trajectories, exact rational PSD matrix shift certificates, rigorous Arb interval enclosures, and finite decidable Lean checks | Zero floating-point rounding drift; verifiable line by line via exact integer arithmetic (core finite witnesses `phalf_qhalf_noncommutative`, `g120_spin_six_beat_orbit`, `orthogonal_triad_excess_quarter`, and `p_omega_halts_at_22` are now promoted to Tier 1 zero-axiom frozen theorems) | $\mathbb{QP}^1$ anchor tables ([Ch 2](ch02-homogeneous-projective-line.md)), worked canonical ternions ([Ch 3](ch03-canonical-ternion-manifold.md)), $\eta = 1/2$ jet truncation ledgers ([Ch 8](ch08-dfinite-jets-and-cayley-unification.md)), `QSqrt2`/`QPhi` checks ([Ch 12](ch12-algebraic-extensions-and-schur-positivity.md)), pointwise $\mathbf{q}=(3,1,-2,4)$ verification and the $1092\times 1092$ exact rational shift certificate $M \succeq I_{1092}$ for the 2184-vertex graph $X^{5,13}$ ([Ch 15](ch15-rational-hecke-ramanujan-spectrum.md)), and 18-beat Conway multiplier runs ([Ch 16](ch16-omega-fractran-and-nonabelian-stack.md)) |
 | **Tier 6 — Structural Unification Models & Genuine Open Frontiers** (`MODEL` and `OPEN`) | Separates interpretive syntheses (`MODEL`) from genuinely unsolved problems (`OPEN`) | `MODEL` claims never pose as deductive theorems; `OPEN` items retain unproved status without verification links | **`MODEL`**: `{0 · 1/2 · 1}` causal jet interpretation ([Ch 7](ch07-second-order-jet-calculus.md)), osculating manifold $\mathcal{M}_\Omega$ ([Ch 9](ch09-telescoping-stokes-and-arc-manifold.md)), primes as ultrametric curvature reclamation cores ([Ch 14](ch14-adelic-closure-and-hurwitz-primes.md)), rational internalization of critical Hecke spectra ([Ch 15](ch15-rational-hecke-ramanujan-spectrum.md)), and the observer-universe / static-canvas / TFT synthesis ([Ch 17](ch17-observer-universe-and-single-gradient.md)); **`OPEN`**: Extended RH for general number fields and Grand RH for higher automorphic $L$-functions, general Maass and $\mathrm{GL}_n$ ($n \ge 3$) Ramanujan–Petersson conjectures, standalone zero-axiom $\zeta(s)$ spectral theory without $\mathbb{R}/\mathbb{C}$, all-degree actual-matrix Hecke trace closure, non-isotropic Weyl/Ricci curvature coupling, and deriving $3+1$D Lorentzian Einstein equations and horizon unitarity from discrete ternary comparisons |
 
+### B.2.1 How a Rational Matrix Records Squared Zero Multiplicity {#sec-om-appb-hilbert-multiplicity}
+
+The resolvent example in [Chapter 15](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes) records multiplicity $m$ in a residue. Approximation theory can instead produce $m^2$: evaluation and derivatives through order $m-1$ at the same zero impose correlated constraints whose Gram energy must be computed together. We separate the finite rational calculation from the analytic interface it requires.
+
+::: {.remark #rem-om-appb-hilbert-multiplicity title="The exact cost of endpoint evaluation and Burnol's jet blocks (manual derivation and literature result)"}
+**The finite rational calculation.** For an integer $m\ge1$, set
+
+$$
+H_m=\left[\frac1{i+j+1}\right]_{0\le i,j<m},\qquad
+P_m(t)=t^{m-1}(1-t)^m,\qquad
+q_m(t)=-\frac{P_m^{(m)}(t)}{(m-1)!}
+       =\sum_{k=0}^{m-1}c_{m,k}t^k,
+$$
+
+where the binomial expansion gives
+
+$$
+c_{m,k}=m(-1)^k\binom{m-1}{k}\binom{m+k}{k+1}.
+$$
+
+Every complex polynomial $p$ of degree less than $m$ satisfies $\int_0^1p(t)q_m(t)\,dt=p(0)$. Here is the full boundary calculation: integrate $\int pP_m^{(m)}$ by parts $m$ times. The zeros of $P_m$ have orders $m$ at $1$ and $m-1$ at $0$, so the only surviving boundary term is $-p(0)P_m^{(m-1)}(0)=-p(0)(m-1)!$ at the lower endpoint. The remainder vanishes because $p^{(m)}=0$. Multiplication by the negative factor defining $q_m$ gives the identity.
+
+Taking $p=t^j$ yields $H_mc_m=e_0$, where $c_m=(c_{m,0},\ldots,c_{m,m-1})^{\mathsf T}$ and $e_0=(1,0,\ldots,0)^{\mathsf T}$. The matrix is invertible: for a nonzero complex vector $a$, $a^*H_ma=\int_0^1|\sum a_kt^k|^2dt>0$, since a nonzero polynomial cannot vanish on an entire interval. Consequently,
+
+$$
+(H_m^{-1})_{00}=c_{m,0}=m^2,\qquad
+\int_0^1q_m(t)^2dt=q_m(0)=m^2.
+$$
+
+This is the squared norm of **endpoint evaluation** $p\mapsto p(0)$, not the smallest eigenvalue. Cauchy--Schwarz gives the sharp bound
+
+$$
+|p(0)|^2\le m^2\int_0^1|p(t)|^2dt,\qquad
+\min_{\deg p<m,\ p(0)=1}\int_0^1|p(t)|^2dt=\frac1{m^2},
+$$
+
+with the minimum attained by $p=q_m/m^2$. For example, $q_2(t)=4-6t$ gives $\int q_2=1$, $\int tq_2=0$ and $\int q_2^2=4$, rather than the cost $2$ of two independent unit constraints. The polynomial integrations used for the matrix identity can all be defined by the rational coefficient functional $t^j\mapsto1/(j+1)$, so that identity itself needs no continuum. This is a manual proof, not a formalization in the zero-axiom kernel.
+
+**The exact conditions for an approximation obstruction.** In a complex Hilbert space, let $g$ be a target and $V_L$ a linear approximation space depending on $L>0$. Use an inner product conjugate linear in the first variable. Fix a finite label set $R$, integers $m_r\ge1$ and complex numbers $b_r$. Suppose vectors $X_{r,k}(L)\in V_L^\perp$ exist for $0\le k<m_r$ and satisfy, as $L\to\infty$,
+
+$$
+\langle X_{r,k},X_{s,l}\rangle\longrightarrow
+\frac{\delta_{rs}}{k+l+1},\qquad
+\sqrt L\,\langle X_{r,k},g\rangle\longrightarrow\delta_{k0}b_r.
+$$
+
+Put
+
+$$
+W_L=\sum_{r\in R}b_r\sum_{k<m_r}c_{m_r,k}X_{r,k}(L),\qquad
+K=\sum_{r\in R}m_r^2|b_r|^2.
+$$
+
+Finite summation and $H_mc_m=e_0$ give $\|W_L\|^2\to K$ and $\sqrt L\langle W_L,g\rangle\to K$. For every $v\in V_L$, orthogonality gives $|\langle W_L,g\rangle|=|\langle W_L,g-v\rangle|\le\|W_L\|\|g-v\|$. Taking the infimum and, when $K>0$, dividing by the eventually positive $\|W_L\|^2$ yields
+
+$$
+\liminf_{L\to\infty}L\,\operatorname{dist}(g,V_L)^2\ge K;
+$$
+
+the case $K=0$ follows from nonnegativity. This proof uses a single scalar witness $W_L$ and never inverts a Gram matrix varying with $L$.
+
+**The status of the arithmetic input.** Burnol, *A lower bound in an approximation problem involving the zeros of the Riemann zeta function* (2002, [arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2), the polynomial model in §2 and actual zero vectors in §5), provides the literature source for this squared-multiplicity mechanism. In the actual application, $L=\log(1/\lambda)$, $\lambda\downarrow0$, and the transformed target is $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$. On the critical line, the actual target correlations satisfy $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$, so a block of multiplicity $m_\rho$ contributes $m_\rho^2/|\rho|^2$. The actual annihilation relations, regularization, both scalar limits using the full $L^2(0,\infty)$ inner product and the identification of approximation spaces are analytic inputs. Rational matrix positivity or formal monomial jets cannot replace them. Once critical-line location is known, start with each fixed finite zero set, then take the supremum of its lower bounds to obtain the nonnegative sum over all zeros; convergence of the squared-multiplicity sum need not be assumed beforehand.
+
+Thus linear multiplicity in a trace residue and squared multiplicity in an approximation obstruction measure different objects. No arithmetic approximation rate attaining the lower bound has been proved here, and [@prob-ch15-post-grh-simplicity] remains open. The finite rational identity, the Hilbert-space derivation with explicit hypotheses and Burnol's literature theorem retain their separate evidence status.
+:::
+
 ## B.3 Interactive 3D Laboratories and Media Coverage Map {#sec-om-appb-media-map}
 
 The six volumes are paired with **four 3D interactive laboratories (16 experimental presets in total)**, **19 bespoke static figures (one for the Prelude and one per chapter across Chapters 1–18)**, and the **bilingual `overview` presentation deck**. The table below summarizes the four laboratories and the overview deck:

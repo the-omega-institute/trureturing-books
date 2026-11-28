@@ -41,6 +41,72 @@
 | **第 5 层 · 精确有理、Arb 与 Lean 计算证书**（`NUM`） | 纯整数与精确分数轨迹、有理矩阵正定移位证书、Arb 严格区间与有限可判定 Lean 核验 | 零浮点舍入误差，读者可逐行复算或交由精确整数算术独立复核（核心有限见证 `phalf_qhalf_noncommutative`、`g120_spin_six_beat_orbit`、`orthogonal_triad_excess_quarter` 与 `p_omega_halts_at_22` 已升格入第 1 层零公理冻结定理） | $\mathbb{QP}^1$ 锚点表（[第 2 章](ch02-homogeneous-projective-line.md)）、五枚整三元锚手算（[第 3 章](ch03-canonical-ternion-manifold.md)）、$\eta = 1/2$ 截断对账（[第 8 章](ch08-dfinite-jets-and-cayley-unification.md)）、`QSqrt2`/`QPhi` 账本（[第 12 章](ch12-algebraic-extensions-and-schur-positivity.md)）、$\mathbf{q}=(3,1,-2,4)$ 逐点验算与 $2184$ 顶图 $X^{5,13}$ 的 $1092\times 1092$ 精确有理移位证书 $M \succeq I_{1092}$（[第 15 章](ch15-rational-hecke-ramanujan-spectrum.md)）及 18 拍康威乘法器轨迹（[第 16 章](ch16-omega-fractran-and-nonabelian-stack.md)） |
 | **第 6 层 · 结构统一模型与开放前沿**（`MODEL` 与 `OPEN`） | 明确区分建构诠释框架（`MODEL`）与真正未解问题（`OPEN`） | `MODEL` 不得冒充演绎定理；`OPEN` 严格保留未证身份，不附验证引用 | **`MODEL`**：`0 · 1/2 · 1` 因果射流诠释（[第 7 章](ch07-second-order-jet-calculus.md)）、吻合流形 $\mathcal{M}_\Omega$（[第 9 章](ch09-telescoping-stokes-and-arc-manifold.md)）、素数曲率回收核（[第 14 章](ch14-adelic-closure-and-hurwitz-primes.md)）、赫克临界谱内化（[第 15 章](ch15-rational-hecke-ramanujan-spectrum.md)）与观察者即宇宙／静止画布／TFT 框架（[第 17 章](ch17-observer-universe-and-single-gradient.md)）；**`OPEN`**：一般数域的扩展黎曼猜想与高阶自守 $L$ 函数的全广义黎曼猜想、$\mathrm{GL}_n$（$n \ge 3$）与马斯波形拉马努金猜想、零公理内核内独立重构 $\zeta(s)$ 谱理论、任意高阶实际矩阵赫克迹的零公理闭合、非各向同性外尔／里奇曲率耦合，以及从离散三元比较导出 $3+1$ 维洛伦兹爱因斯坦方程与视界幺正性 |
 
+### B.2.1 有理矩阵如何记录零点重数的平方 {#sec-om-appb-hilbert-multiplicity}
+
+[第十五章](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-independent-rh-routes)的预解式算例用留数记录重数 $m$。逼近论却能产生 $m^2$：同一零点处的函数值、一次导数直到 $m-1$ 次导数，是彼此相关的约束，须一起计算其格拉姆能量。下面把这一步拆成有限有理代数与需要另证的解析接口。
+
+::: {.remark #rem-om-appb-hilbert-multiplicity title="端点评估的精确代价与 Burnol 射流块（手工推导与文献结果）"}
+**有限有理计算。** 对整数 $m\ge1$，令
+
+$$
+H_m=\left[\frac1{i+j+1}\right]_{0\le i,j<m},\qquad
+P_m(t)=t^{m-1}(1-t)^m,\qquad
+q_m(t)=-\frac{P_m^{(m)}(t)}{(m-1)!}
+       =\sum_{k=0}^{m-1}c_{m,k}t^k,
+$$
+
+其中二项式展开给出
+
+$$
+c_{m,k}=m(-1)^k\binom{m-1}{k}\binom{m+k}{k+1}.
+$$
+
+任意次数小于 $m$ 的复系数多项式 $p$ 满足 $\int_0^1p(t)q_m(t)\,dt=p(0)$。完整的边界核对如下：对 $\int pP_m^{(m)}$ 分部积分 $m$ 次；$P_m$ 在 $1$ 处有 $m$ 重零点，在 $0$ 处有 $m-1$ 重零点，因而边界项中只有下端点的 $-p(0)P_m^{(m-1)}(0)=-p(0)(m-1)!$ 留下；余项因 $p^{(m)}=0$ 消失。乘上 $q_m$ 定义中的负系数便得所述恒等式。
+
+取 $p=t^j$ 得 $H_mc_m=e_0$，其中 $c_m=(c_{m,0},\ldots,c_{m,m-1})^{\mathsf T}$，$e_0=(1,0,\ldots,0)^{\mathsf T}$。矩阵可逆：对非零复向量 $a$，$a^*H_ma=\int_0^1|\sum a_kt^k|^2dt>0$，因为非零多项式不可能在整个区间消失。因此
+
+$$
+(H_m^{-1})_{00}=c_{m,0}=m^2,\qquad
+\int_0^1q_m(t)^2dt=q_m(0)=m^2.
+$$
+
+这给出的不是最小特征值，而是**端点评估** $p\mapsto p(0)$ 的范数平方。柯西—施瓦茨不等式给出锐界
+
+$$
+|p(0)|^2\le m^2\int_0^1|p(t)|^2dt,\qquad
+\min_{\deg p<m,\ p(0)=1}\int_0^1|p(t)|^2dt=\frac1{m^2},
+$$
+
+后一等号由 $p=q_m/m^2$ 达到。例如 $q_2(t)=4-6t$，直接积分有 $\int q_2=1$、$\int tq_2=0$、$\int q_2^2=4$，而不是把两个独立单位约束的代价相加得到 $2$。用于矩阵恒等式的多项式积分均可定义为有理系数泛函 $t^j\mapsto1/(j+1)$，所以矩阵恒等式本身不需要连续统；本段是手工证明，未宣称在零公理内核中形式化。
+
+**从矩阵到逼近障碍的确切条件。** 取复希尔伯特空间中的目标 $g$ 与随 $L>0$ 变化的线性逼近空间 $V_L$，内积对第一变量共轭线性。固定有限标签集 $R$、整数 $m_r\ge1$ 与复数 $b_r$。假设存在 $X_{r,k}(L)\in V_L^\perp$（$0\le k<m_r$），并且当 $L\to\infty$ 时
+
+$$
+\langle X_{r,k},X_{s,l}\rangle\longrightarrow
+\frac{\delta_{rs}}{k+l+1},\qquad
+\sqrt L\,\langle X_{r,k},g\rangle\longrightarrow\delta_{k0}b_r.
+$$
+
+令
+
+$$
+W_L=\sum_{r\in R}b_r\sum_{k<m_r}c_{m_r,k}X_{r,k}(L),\qquad
+K=\sum_{r\in R}m_r^2|b_r|^2.
+$$
+
+有限求和与 $H_mc_m=e_0$ 给出 $\|W_L\|^2\to K$ 及 $\sqrt L\langle W_L,g\rangle\to K$。对每个 $v\in V_L$，正交性给出 $|\langle W_L,g\rangle|=|\langle W_L,g-v\rangle|\le\|W_L\|\|g-v\|$。取下确界，若 $K>0$ 再除以最终为正的 $\|W_L\|^2$，得到
+
+$$
+\liminf_{L\to\infty}L\,\operatorname{dist}(g,V_L)^2\ge K;
+$$
+
+$K=0$ 时由非负性成立。这个证明只用一个标量见证 $W_L$，不需要求逆随 $L$ 变化的格拉姆矩阵。
+
+**算术输入的身份。** Burnol，*A lower bound in an approximation problem involving the zeros of the Riemann zeta function*（2002，[arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2)，§2 的多项式模型与 §5 的实际零点向量），给出了这一平方重数机制的文献来源。在该文的实际应用中，$L=\log(1/\lambda)$、$\lambda\downarrow0$，变换后的目标为 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$。在临界线上，实际向量的目标相关量满足 $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$，故每个重数为 $m_\rho$ 的块贡献 $m_\rho^2/|\rho|^2$。实际消去关系、正则化、使用完整 $L^2(0,\infty)$ 内积的两个标量极限及逼近空间的对应，都是解析输入；不能从有理矩阵正定或形式上的单项式射流直接省略。在临界线定位已知时，由固定有限零点集出发，再取有限集下界的上确界，才得到全体零点的非负和；无须预先假定平方重数和收敛。
+
+因此迹留数中的线性重数和逼近障碍中的平方重数测量不同对象。这里没有证明达到相应下界的算术逼近率，也没有解决 [@prob-ch15-post-grh-simplicity]。有限有理恒等式、带明示假设的希尔伯特空间推导及 Burnol 的文献定理，各自保留其证据身份。
+:::
+
 ## B.3 交互三维实验室与全书视觉媒体索引 {#sec-om-appb-media-map}
 
 全书六卷由**四座交互三维实验室（合计 16 张独立实验卡）**、**十九幅定制语义静态图（序曲与第一至十八章每章一幅）**以及**双语全书概览演示文稿 `overview`** 构成完整视觉体系。下表先总览四座交互实验室与演示文稿的职责分工：
