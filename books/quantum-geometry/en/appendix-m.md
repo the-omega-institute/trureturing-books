@@ -189,6 +189,61 @@ $$
 Item 4 of [@prop-ch34-nyman-beurling-frozen-facts] therefore excludes zeros with $\tfrac12<\operatorname{Re}\rho<1$ and $\tfrac14\le|1-1/\rho|^2\le\tfrac34$: that annulus would force $d_3^2\ge\tfrac3{16}$. For the rectangle interpretation take $\delta=\tfrac14$, $h=\tfrac34$, $T=1$. Then $K=\tfrac{136}{625}<B=\tfrac{144}{625}$ and $U_{256}<\tfrac3{16}<K$, so [@rem-appm-nyman-rectangle-infimum] excludes nontrivial zeros with $\tfrac34\le\operatorname{Re}\rho<1$ and $\tfrac34\le|\operatorname{Im}\rho|\le1$, including the stated closed boundaries. This is a teaching example at low height, showing how a finite rational residual invokes a zero-induced floor. Its evidence covers the stated regions; a single finite certificate provides local exclusion.
 :::
 
+Finite error certificates constrain the locations of zeros. As the dimension tends to infinity, the leading error rate also constrains the multiplicity at each location. This connects Nyman approximation and Li mass to the simplicity problem that remains open after RH.
+
+::: {.remark #rem-appm-burnol-li-multiplicity-penalty title="The Burnol–Li Multiple-Zero Penalty and Subsequence Rates (Literature and manual derivation)"}
+Use the full-space distance $d_N$ from [@prop-ch34-nyman-beurling-frozen-facts]. We use the externally verified RH ([@conj-riemann-hypothesis]). Let $\mathcal Z$ be the set of distinct nontrivial zeros, including both signs of the imaginary part, and let $m_\rho\ge1$ be the analytic multiplicity. The frozen mass identity in items 2–3 of [@prop-ch34-li-sagitta-frozen], together with $\rho(1-\rho)=|\rho|^2$, gives the manual consequence
+
+$$
+C_{\mathrm{Li}}:=2\lambda_1
+=2+\gamma_{\mathrm{EM}}-\log(4\pi)
+=\sum_{\rho\in\mathcal Z}\frac{m_\rho}{|\rho|^2}.
+$$
+
+**The literature input.** J.-F. Burnol, *A lower bound in an approximation problem involving the zeros of the Riemann zeta function*, *Adv. Math.* **170**(1), 56–70, 2002, Theorem 1.3 ([fixed preprint math/0103058v2](https://arxiv.org/abs/math/0103058v2), DOI [10.1006/aima.2001.2066](https://doi.org/10.1006/aima.2001.2066)), treats the continuous-dilation space $\mathcal B_a=\operatorname{span}_{\mathbb C}\{x\mapsto\{\theta/x\}:a\le\theta\le1\}$ and distance $D(a)=\operatorname{dist}(\chi,\mathcal B_a)$. Since $V_N\subseteq\mathcal B_{1/N}$, we have $d_N\ge D(1/N)$. Squaring his nonnegative lower bound and taking the lower limit along $a=1/N$ gives
+
+$$
+L:=\liminf_{N\to\infty}d_N^2\log N
+\ \ge\ \sum_{\rho\in\mathcal Z}\frac{m_\rho^2}{|\rho|^2}.
+$$
+
+This is a **manual application of a literature result, not separately checked in Lean**. The distance is always in $L^2(0,\infty)$. For real trial coefficients, the error $|\sum_{k\le N}q_k/k|^2$ on $x>1$ must be retained, as in [@rem-appm-nyman-breakpoint-certificate]; the smaller error integrated only over $(0,1)$ cannot replace it.
+
+**The exact additional cost of multiplicity (manual derivation).** Define the nonnegative extended real number
+
+$$
+E:=\sum_{\rho\in\mathcal Z}\frac{m_\rho(m_\rho-1)}{|\rho|^2}.
+$$
+
+Then $L\ge C_{\mathrm{Li}}+E$, and $E=0$ if and only if every zero is simple. No prior convergence assumption on the squared-multiplicity sum is needed. Fix a finite set $F\subset\mathcal Z$. For any finite $G$ containing $F$,
+
+$$
+L\ge\sum_{\rho\in G}\frac{m_\rho^2}{|\rho|^2}
+\ge\sum_{\rho\in G}\frac{m_\rho}{|\rho|^2}
++\sum_{\rho\in F}\frac{m_\rho(m_\rho-1)}{|\rho|^2}.
+$$
+
+First let $G$ exhaust the zeros, so the first term tends to the finite number $C_{\mathrm{Li}}$, then take the supremum over $F$. All summands are nonnegative and their denominators are strictly positive; hence $E=0$ forces precisely $m_\rho=1$ for every zero.
+
+**Trial sequences and simplicity up to finite height (manual consequence).** Let integers $N_j\ge2$ tend to infinity, let $v_j\in V_{N_j}$, and suppose $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. If a real $\varepsilon\ge0$ satisfies
+
+$$
+\liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon,
+$$
+
+then $C_{\mathrm{Li}}+E\le L\le\liminf_jU_j\log N_j$, so $E\le\varepsilon$. A zero of multiplicity $m$ at height $\tau>0$ and its distinct conjugate have the same multiplicity, whence
+
+$$
+E\ge\frac{2m(m-1)}{1/4+\tau^2}.
+$$
+
+Thus, for $T>0$, if $\varepsilon<4/(1/4+T^2)$, every nontrivial zero with $|\operatorname{Im}\rho|\le T$ is simple; if $\varepsilon=0$, all nontrivial zeros are simple. The constant $4$ includes both contributions of a conjugate pair of double zeros. This requires asymptotic control of a sequence of unbounded dimensions: one finite $U_j$, or any finite collection of certificates, does not supply the hypothesis. Conversely, simplicity only makes $E=0$; Burnol's lower bound itself supplies no upper bound attaining $C_{\mathrm{Li}}$.
+:::
+
+::: {.problem #prob-appm-nyman-first-li-subsequence-rate title="A Trial Subsequence Attaining the First Li Mass"}
+Without assuming $\zeta'(\rho)\ne0$ or a negative derivative-moment estimate that presupposes it, construct $N_j\to\infty$, $v_j\in V_{N_j}$ and full-space error bounds $U_j$ such that $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$. By [@rem-appm-burnol-li-multiplicity-penalty], this already implies Simple Zeros, while requiring less than the full asymptotic $d_N^2\sim C_{\mathrm{Li}}/\log N$ at every dimension. This book supplies no such construction.
+:::
+
 The remaining window and spectral-perturbation proofs are organized by their arithmetic objects:
 
 - [M.1 Power sampling, window mass, and auxiliary primes](ch34-s28-s03-s01-sampling-windows.md)
