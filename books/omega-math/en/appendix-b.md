@@ -227,9 +227,64 @@ $$
 \end{cases}
 $$
 
-All parameters here lie on the critical line, so $s\ne z$ ensures $\omega\ne\gamma$. For a fixed finite zero set and fixed orders, this gives $\varepsilon_{ab}=O(L^{-1})$; weighting these entries gives the actual-jet budget for $E$ above. It retains multiplier phases, lower derivatives and the $t\ge1$ tail. A numerical certificate still needs concrete bounds for $C_a,D_a,v^{(j)}(s)$ and an independent target-correlation error $T$. Existence estimates at bounded heights supply neither these numbers nor control at moving heights or shrinking gaps.
+All parameters here lie on the critical line, so $s\ne z$ ensures $\omega\ne\gamma$. For a fixed finite zero set and fixed orders, this gives $\varepsilon_{ab}=O(L^{-1})$; weighting these entries gives the actual-jet budget for $E$ above. It retains multiplier phases, lower derivatives and the $t\ge1$ tail. The same unitary representation supplies the target-correlation error $T$ below. A numerical certificate still needs concrete bounds for $C_a,D_a,v^{(j)}(s)$. Existence estimates at bounded heights supply neither these numbers nor control at moving heights or shrinking gaps.
 
-**The status of the arithmetic input.** Burnol's source also establishes actual annihilation relations and target-correlation limits. In its application, the transformed target is $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$, and the critical-line target correlations satisfy $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$, so a block of multiplicity $m_\rho$ contributes $m_\rho^2/|\rho|^2$. Actual annihilation, regularization, the full-space estimates above, target-correlation limits and the identification of approximation spaces remain literature analytic inputs; the integral error derivation here does not turn them into Lean theorems. Once critical-line location is known, start with each fixed finite zero set, then take the supremum of its lower bounds to obtain the nonnegative sum over all zeros; convergence of the squared-multiplicity sum need not be assumed beforehand.
+**Explicit target-correlation errors (manual derivation).** The same unitary representation also supplies $T$. Retain the inner product conjugate-linear in its first slot, and set $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$ and $h=\mathcal Vg$. The target-correlation theorem and its proof in §6 of the same fixed version of Burnol's paper give
+
+$$
+h(t)=f(t)-\frac1t\int_0^tf(u)\,du,\qquad
+f(t)=\frac{\sin(2\pi t)}{\pi t}.
+$$
+
+Since $f(t)=2\int_0^1\cos(2\pi tu)\,du$ and $|\sin x|\le|x|$, we have $|f'(t)|\le8\pi^2t/3$. Thus, for $0<u<t$, we have $|f(t)-f(u)|\le4\pi^2(t^2-u^2)/3$. Averaging over $u$ gives $|h(t)|\le C_0t^2$, where $C_0=8\pi^2/9$.
+
+Let $\Phi_a(t)$ be the source's pointwise analytic continuation of $\mathcal V\psi_{w,k}$, evaluated at $w=s$. Then $F_a=Q_\lambda\Phi_a$, and on $0<t\le1$ the expansion $\Phi_a=P_a+R_a$ uses the same $\alpha_{a,j},C_a$ as above. This construction does not place a non-$L^2$ critical-line function $\psi_{s,k}$ in the unitary operator's domain. Apply unitarity first for $\operatorname{Re}w<1/2$, subtract the removed integral, and then take the boundary limit to obtain the exact identity
+
+$$
+\begin{aligned}
+\langle Y_a^\lambda,g\rangle&=\beta_{s,k}
+ -\int_0^\lambda\overline{\Phi_a(t)}h(t)\,dt,\\
+\beta_{s,k}&=\int_0^1(1+\log t)(\log(1/t))^kt^{s-1}\,dt
+ =\frac{k!}{s^{k+1}}-\frac{(k+1)!}{s^{k+2}}.
+\end{aligned}
+$$
+
+Here the critical-line relation is $1-\overline s=s$. The second integral follows by $t=e^{-y}$ and integration by parts for exponential moments. For the first identity, the source's locally uniform principal-term and remainder estimates, together with $h(t)=O(t^2)$, justify passage to the limit. More explicitly, in a left neighborhood of $w=s$ choose a fixed $\sigma<1$: the integrand of the removed integral is bounded by a constant times $t^{2-\sigma}(1+|\log t|^k)+t^2$, an integrable function. On the left, the defining limit for $Y_a^\lambda$ converges in $L^2$, so pairing is continuous. The full half-line pairing transforms both the vector and the target: $\langle Y_a^\lambda,g\rangle=\langle F_a,h\rangle$. The outer contribution is already included in $\beta_{s,k}$ through unitarity.
+
+For an integer $r\ge0$, define the explicit truncated exponential moment
+
+$$
+\begin{aligned}
+I_r(L)&=\int_L^\infty y^re^{-5y/2}\,dy
+ =e^{-5L/2}\sum_{j=0}^r
+ \frac{r!}{(r-j)!}\left(\frac25\right)^{j+1}L^{r-j},\\
+B_a(L)&=C_0\left(\sum_{j=0}^k|\alpha_{a,j}|I_{k-j}(L)
+                 +\frac{C_a}{3}e^{-3L}\right).
+\end{aligned}
+$$
+
+Integration by parts gives the finite sum for $I_r$. Insert $|h(t)|\le C_0t^2$ into the removed integral. Each principal term contributes $\int_0^\lambda t^{3/2}(\log(1/t))^{k-j}dt=I_{k-j}(L)$, and the remainder contributes $\int_0^\lambda t^2dt=e^{-3L}/3$. Hence
+
+$$
+\left|\sqrt L\,\langle X_a,g\rangle
+       -\frac{\beta_{s,k}}{L^k}\right|
+\le\frac{B_a(L)}{L^k}.
+$$
+
+For the scalar witness take $b_s=\beta_{s,0}=(s-1)/s^2$. Admissible bounds are then
+
+$$
+\eta_{s,k}=\begin{cases}
+B_{(s,0)}(L),&k=0,\\
+\displaystyle\frac{|\beta_{s,k}|+B_{(s,k)}(L)}{L^k},&k\ge1,
+\end{cases}
+\qquad
+|\beta_{s,k}|=\frac{k!\,|s-k-1|}{|s|^{k+2}}.
+$$
+
+All jet orders and height dependence remain explicit. For a fixed finite family, the cutoff part $B_a(L)/L^k=O(e^{-5L/2})$, but higher target correlations also contain $\beta_{s,k}/L^k$. For example, the first-order term is $(s-2)/(Ls^3)$, so the entire $T$ cannot be treated as exponentially small. Substituting into $T=\sum_a|w_a|\eta_a$ gives $T=O(L^{-1})$, or exponential decay when only zeroth-order jets occur. Together with $E=O(L^{-1})$ above, this gives a $K-O(L^{-1})$ distance lower bound for the fixed family. Actual annihilation is still required; numerical use still needs concrete bounds for $C_a,D_a,v^{(j)}(s)$. No uniform estimate for moving heights or shrinking gaps is claimed.
+
+**The status of the arithmetic input.** Burnol's source also establishes actual annihilation relations and target-correlation limits. In its application, the transformed target is $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$, and the critical-line target correlations satisfy $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$, so a block of multiplicity $m_\rho$ contributes $m_\rho^2/|\rho|^2$. Actual annihilation, regularization, the source's full-space estimates and the identification of approximation spaces remain literature analytic inputs. The finite-scale integral derivations above supply $E,T$ without turning these inputs into Lean theorems. Once critical-line location is known, start with each fixed finite zero set, then take the supremum of its lower bounds to obtain the nonnegative sum over all zeros; convergence of the squared-multiplicity sum need not be assumed beforehand.
 
 Thus linear multiplicity in a trace residue and squared multiplicity in an approximation obstruction measure different objects. No arithmetic approximation rate attaining the lower bound has been proved here, and [@prob-ch15-post-grh-simplicity] remains open. The finite rational identity, the Hilbert-space derivation with explicit hypotheses and Burnol's literature theorem retain their separate evidence status.
 :::
