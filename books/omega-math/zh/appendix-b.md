@@ -159,7 +159,7 @@ $$
 
 只有一个频率时去掉第一项。目标相关误差 $\eta_a$ 仍须单独证明。临界线上的算术应用有 $|w_{\rho,k}|=|c_{m_\rho,k}|/\sqrt{1/4+\gamma_\rho^2}$；因此高度、重数、频率间距，以及实际比较与目标相关界中的常数都须保留。仅给出高度上限并不提供这些量的一致定量控制。特别地，若随 $L$ 变化的两个频率之差为 $c/L$、$c\ne0$，其模型格拉姆项就是一般不趋零的 $J_{k+l}(c)$。这一区分说明固定有限族的下界为什么不能直接升级为缩小间距或对关联结论。
 
-**实际射流的全空间误差预算（文献输入与手工推导）。** 不必先证明实际向量与模型在范数上接近；可以直接比较内积。以下使用 Burnol，*A lower bound in an approximation problem involving the zeros of the Riemann zeta function*（2002，[arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2)，§5 最后的射流估计定理及 §6 的格拉姆极限定理）的向量与估计。记其酉算子为 $\mathcal V$，标量乘子用解析延拓后的表达式
+**实际射流的全空间误差预算（文献输入与手工推导）。** 不必先证明实际向量与模型在范数上接近；可以直接比较内积。以下使用 Burnol，*A lower bound in an approximation problem involving the zeros of the Riemann zeta function*（2002，[arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2)，§4 最后的射流估计定理及 §5 的格拉姆极限定理）的向量与估计。记其酉算子为 $\mathcal V$，标量乘子用解析延拓后的表达式
 
 $$
 v(s)=\left(\frac{s}{1-s}\right)^3
@@ -229,7 +229,7 @@ $$
 
 这里所有参数都在临界线上，故 $s\ne z$ 确保 $\omega\ne\gamma$。对固定有限零点集与固定阶数，这给出 $\varepsilon_{ab}=O(L^{-1})$，加权后便是前述 $E$ 的实际射流预算。它没有丢弃乘子相位、低阶导数或 $t\ge1$ 的尾部。下面从同一酉表示推导目标相关误差 $T$。数值证书仍须提供 $C_a,D_a,v^{(j)}(s)$ 的具体界；有界高度的存在性估计本身不是这些数值，也不控制移动高度或缩小间距。
 
-**目标相关量的显式误差（手工推导）。** 同一个酉表示也能补齐 $T$。沿用第一变量共轭线性的内积，令 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$、$h=\mathcal Vg$。Burnol 同一固定版本 §6 的目标相关定理及其证明给出
+**目标相关量的显式误差（手工推导）。** 同一个酉表示也能补齐 $T$。沿用第一变量共轭线性的内积，令 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$、$h=\mathcal Vg$。Burnol 同一固定版本 §5 的目标相关定理及其证明给出
 
 $$
 h(t)=f(t)-\frac1t\int_0^tf(u)\,du,\qquad
@@ -283,6 +283,113 @@ B_{(s,0)}(L),&k=0,\\
 $$
 
 这保留了全部射流阶数与高度依赖。对固定有限族，截断部分 $B_a(L)/L^k=O(e^{-5L/2})$，但高阶目标相关量还含有 $\beta_{s,k}/L^k$；例如一阶项为 $(s-2)/(Ls^3)$，不能把整个 $T$ 都算作指数小。代入 $T=\sum_a|w_a|\eta_a$，得到 $T=O(L^{-1})$（只有零阶射流时为指数小），与上述 $E=O(L^{-1})$ 一起给出固定族的 $K-O(L^{-1})$ 距离下界。该式仍要求实际消去关系；数值化仍须具体界定 $C_a,D_a,v^{(j)}(s)$，这里不声称移动高度或缩小间距下的一致估计。
+
+**把乘子移出主项（手工推导）。** 同一零点块的低阶主项来自对乘子 $v(s)$ 求导，而非新的零点约束。可以用可逆的三角换基将它们精确消去。令 $u=1/v$；在每个临界线点附近，$v$ 解析且非零。定义
+
+$$
+\begin{aligned}
+\widetilde Y_{s,k}^\lambda
+ &=\sum_{j=0}^k\binom{k}{j}u^{(j)}(s)Y_{s,k-j}^\lambda,\\
+\widetilde X_{s,k}
+ &=L^{-k-1/2}\widetilde Y_{s,k}^\lambda
+ =\sum_{j=0}^k\binom{k}{j}\frac{u^{(j)}(s)}{L^j}X_{s,k-j}.
+\end{aligned}
+$$
+
+Leibniz 公式与 $uv=1$ 给出逆变换
+
+$$
+Y_{s,k}^\lambda
+ =\sum_{j=0}^k\binom{k}{j}v^{(j)}(s)\widetilde Y_{s,k-j}^\lambda.
+$$
+
+因此前 $m$ 个向量在每个固定的 $L$ 上的张成空间相同。若 $V_L$ 取原文 §4 的伸缩逼近空间或其子空间，$s$ 是重数为 $m_s$ 的实际零点且 $k<m_s$，该节的消去关系保证所用各个低阶射流都在 $V_L^\perp$ 中，故 $\widetilde X_{s,k}\in V_L^\perp$。这一零点条件不能由任意临界线参数代替。
+
+令 $\widetilde F_a=\mathcal V\widetilde Y_a^\lambda$。同一 Leibniz 公式把中段主项化为
+
+$$
+\sum_{j=0}^k\binom{k}{j}u^{(j)}(s)
+ \frac{d^{k-j}}{ds^{k-j}}\bigl(v(s)t^{-s}\bigr)
+ =\frac{d^k}{ds^k}t^{-s}
+ =t^{-s}(\log(1/t))^k.
+$$
+
+所以 $\widetilde F_a$ 在 $t<\lambda$ 上仍为零，在中段等于这个单项式主项加上余项，在 $t\ge1$ 上仍保留完整尾部。相应常数可取
+
+$$
+\begin{aligned}
+\widetilde C_{s,k}
+ &=\sum_{j=0}^k\binom{k}{j}|u^{(j)}(s)|C_{(s,k-j)},\\
+\widetilde D_{s,k}
+ &=\sum_{j=0}^k\binom{k}{j}|u^{(j)}(s)|D_{(s,k-j)},\qquad
+\widetilde A_{s,k}=2^{k+1}k!.
+\end{aligned}
+$$
+
+把它们代入前面的中段与尾部积分证明，便得
+
+$$
+\begin{aligned}
+\widetilde Q_{ab}(L)
+ &=\frac{\widetilde C_b\widetilde A_a+
+          \widetilde C_a\widetilde A_b+
+          \widetilde C_a\widetilde C_b+
+          65\widetilde D_a\widetilde D_b}{L^{k+l+1}},\\
+\left|\langle\widetilde X_a,\widetilde X_b\rangle
+ -J_{k+l}(L(\omega-\gamma))\right|
+ &\le\widetilde Q_{ab}(L).
+\end{aligned}
+$$
+
+主项现在是**精确的有限尺度振荡矩阵**；同频块恰为 $H_m$，没有乘子导数的低阶修正。用于距离证书的误差可取
+
+$$
+\widetilde\varepsilon_{ab}=\widetilde Q_{ab}(L)+
+\begin{cases}
+0,&s=z,\\
+\displaystyle\min\left\{\frac1{k+l+1},\frac2{L|\omega-\gamma|}\right\},&s\ne z.
+\end{cases}
+$$
+
+**换基后的目标也须同步。** 记 $F(s)=(s-1)/s^2$，这里的标量 $F$ 与带下标的函数 $F_a(t)$ 不同。第一变量共轭线性要求把换基系数取共轭。因此
+
+$$
+\begin{aligned}
+\widetilde\beta_{s,k}
+ &=\sum_{j=0}^k\binom{k}{j}\overline{u^{(j)}(s)}\,\beta_{s,k-j}
+ =(-1)^k\frac{d^k}{ds^k}\bigl(v(s)F(s)\bigr),\\
+\widetilde b_s&=\widetilde\beta_{s,0}=v(s)F(s).
+\end{aligned}
+$$
+
+第二个等号可逐步核对：在临界线上 $\overline{u(s)}=v(s)$，沿 $s=1/2+i\gamma$ 反复求导给出 $\overline{u^{(j)}(s)}=(-1)^jv^{(j)}(s)$；又有 $\beta_{s,r}=(-1)^rF^{(r)}(s)$，再用 Leibniz 公式即可。对边界延拓函数也作相同的有限线性组合，截断恒等式与 $|h(t)|\le C_0t^2$ 给出
+
+$$
+\begin{aligned}
+\widetilde B_a(L)
+ &=C_0\left(I_k(L)+\frac{\widetilde C_a}{3}e^{-3L}\right),\\
+\left|\sqrt L\,\langle\widetilde X_a,g\rangle
+       -\frac{\widetilde\beta_{s,k}}{L^k}\right|
+ &\le\frac{\widetilde B_a(L)}{L^k},\\
+\widetilde\eta_{s,k}
+ &=\begin{cases}
+\widetilde B_{(s,0)}(L),&k=0,\\
+\displaystyle\frac{|\widetilde\beta_{s,k}|+\widetilde B_{(s,k)}(L)}{L^k},&k\ge1.
+\end{cases}
+\end{aligned}
+$$
+
+这里 $I_k$ 与 $C_0$ 沿用上面的显式值。取 $\widetilde w_{s,k}=\widetilde b_sc_{m_s,k}$，以 $\widetilde\varepsilon,\widetilde\eta$ 加权得到 $\widetilde E,\widetilde T$，便可原样使用有限尺度距离证书；由于 $|v(s)|=1$，其中 $K=\sum_sm_s^2|\widetilde b_s|^2=\sum_sm_s^2/|s|^2$ 不变。
+
+例如同一零点块的 $(k,l)=(0,1)$ 和 $(1,1)$ 误差界现在分别为 $O(L^{-2})$ 和 $O(L^{-3})$，而 $(0,0)$ 仍为 $O(L^{-1})$。目标的一阶主项则为
+
+$$
+\frac{\widetilde\beta_{s,1}}L
+ =\frac1L\left(v(s)\frac{s-2}{s^3}
+              -v'(s)\frac{s-1}{s^2}\right).
+$$
+
+因此消去 Gram 主项中的低阶项，并不消去高阶目标矩或异频耦合。这是同一射流空间内的换基；所得标量见证的完整误差界未必更小。固定有限族仍有 $\widetilde E,\widetilde T=O(L^{-1})$，数值使用仍须控制逆乘子导数、余项常数与频率间距，不能据此声称单重性或全高度一致性。
 
 **算术输入的身份。** Burnol 的原文还给出实际消去关系与目标相关极限。在其应用中，变换后的目标为 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$，临界线上的目标相关量满足 $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$，故每个重数为 $m_\rho$ 的块贡献 $m_\rho^2/|\rho|^2$。实际消去关系、正则化、原文全空间估计及逼近空间的对应，均保留为文献解析输入；上面的有限尺度积分推导补齐 $E,T$，没有把这些输入变成 Lean 定理。在临界线定位已知时，由固定有限零点集出发，再取有限集下界的上确界，才得到全体零点的非负和；无须预先假定平方重数和收敛。
 
