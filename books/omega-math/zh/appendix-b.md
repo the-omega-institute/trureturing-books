@@ -861,6 +861,68 @@ $$
 
 首阶修正对这个见证的分子有正贡献；若先取各目标矩的模再作三角估计，就会把它当成损失。其余误差仍全部保留：$Q_{kl}$ 包含尾矩 $65$，$B_k$ 包含截断余项，二者仍依赖实际射流的高度常数。这个带符号的估计不提供算术逼近率上界，也不排除重零点；它改进的是给定消去假设下的下界。
 
+**分离共轭双零点族的共同证书（手工推导）。** 多个零点的距离下界不能直接相加；必须让所有射流消去同一个逼近空间，再估计一个共同见证。取有限非空的不同正高度 $\gamma_j\ge14$，假设 $1/2\pm i\gamma_j$ 均为重数至少 $2$ 的实际零点。以 $r$ 标记全部带符号高度 $\gamma_r\in\{\pm\gamma_j\}$，令 $\Delta=\min_{r\ne s}|\gamma_r-\gamma_s|>0$、$D_r=1/4+\gamma_r^2$、$b_r=\widetilde b_{1/2+i\gamma_r}$，并保留 $\widetilde X_{r,k}\in V_L^\perp$、$L\ge1$。使用同一个端点多项式与实际见证：
+
+$$
+q(x)=4-6x,\qquad W=\sum_rb_r(4\widetilde X_{r,0}-6\widetilde X_{r,1}),\qquad
+K=4\sum_r|b_r|^2=8\sum_j\frac1{1/4+\gamma_j^2}.
+$$
+
+先用经典的分离节点 Hilbert 不等式得到不随零点个数增长的交叉频率界（Montgomery–Vaughan，*Hilbert's Inequality*，1974，[10.1112/jlms/s2-8.1.73](https://doi.org/10.1112/jlms/s2-8.1.73)）；以下给出所需有限矩阵证明。对 $\delta>0$ 分离的有限实节点 $\Omega_r$，定义实矩阵 $A_{rs}=1/(\Omega_r-\Omega_s)$、$B_{rs}=A_{rs}^2$（均取零对角线），以及 $a_r=\sum_sA_{rs}$、$h_r=\sum_sB_{rs}$、$R=\operatorname{diag}(a_r)$、$S=\operatorname{diag}(h_r)$。三节点部分分式给出非对角项 $(A^2)_{rs}=(a_r-a_s)/(\Omega_r-\Omega_s)-2/(\Omega_r-\Omega_s)^2$，对角项为 $-h_r$，故
+
+$$
+A^2=RA-AR-S-2B.
+$$
+
+由于 $A^*=-A$，其正交特征基上的特征值为 $i\tau$、$\tau\in\mathbb R$。在对应特征向量 $v$ 上，交换子 $RA-AR$ 的二次型为零，故 $\tau^2\|v\|^2=v^*Sv+2v^*Bv\le3\sum_rh_r|v_r|^2$；最后一步用 $2|v_rv_s|\le|v_r|^2+|v_s|^2$。节点排序后，每侧第 $n$ 个邻点至少相距 $n\delta$，因此 $h_r\le2\delta^{-2}\sum_{n\ge1}n^{-2}=\pi^2/(3\delta^2)$。有限维谱定理于是给出 $\|A\|\le\pi/\delta$，特别有
+
+$$
+\left|\sum_{r\ne s}\frac{\overline{c_r}c_s}{\Omega_s-\Omega_r}\right|
+ \le\frac\pi\delta\sum_r|c_r|^2.
+$$
+
+取 $\Omega_r=L\gamma_r$、$f=q^2$。对每个非对角积分 $\int_0^1f(x)e^{i(\Omega_s-\Omega_r)x}dx$ 分部积分一次，在两个端点及余项内分别将上界用于 $c_r=b_re^{i\Omega_rx}$。其平方范数始终是 $\sum_r|b_r|^2$。因 $f(0)=16$、$f(1)=4$，且 $\int_0^1|f'|=16+4=20$，得到精确振荡主模型的估计
+
+$$
+\left|\int_0^1\left|q(x)\sum_rb_re^{iL\gamma_rx}\right|^2dx-K\right|
+ \le\frac{40\pi}{L\Delta}\sum_r|b_r|^2
+ =\frac{10\pi}{L\Delta}K.
+$$
+
+这里利用带符号的差核，避免对 $1/|\gamma_r-\gamma_s|$ 的绝对行和引入随维数增长的损失。实际余项则仍须对整个零点族求和。令 $C_r=C_*(|\gamma_r|)$、$D_r^{\rm tail}=D_*(|\gamma_r|)$ 使用前述显式核包络，故小区间余项至多为 $C_rt^2$、整个外段的包络为 $D_r^{\rm tail}(1+\log t)^2/t$。记
+
+$$
+\begin{aligned}
+S_0&=\sum_rD_r^{-1/2},\quad S_C=\sum_rC_rD_r^{-1/2},\quad
+S_D=\sum_rD_r^{\rm tail}D_r^{-1/2},\\
+\mathcal E&=100\left(\frac{4S_0S_C+S_C^2}{5}+65S_D^2\right),\\
+\mathcal T&=10C_0\left(\frac{14S_0}{25}+\frac{S_C}{5}\right).
+\end{aligned}
+$$
+
+确实，对 $k,l\in\{0,1\}$，两个主项—余项积分分别至多为 $2C_s/5$、$2C_r/5$，余项乘积至多为 $C_rC_s/5$，完整尾部至多为 $65D_r^{\rm tail}D_s^{\rm tail}$；归一化分母至少为 $L$。用每个节点的系数模长和 $10|b_r|$ 加权即得格拉姆误差 $\mathcal E/L$。目标截断的逐坐标误差至多为 $C_0[(2/5+4/(25L))e^{-5L/2}+C_re^{-5L}/5]$，加权后至多为 $\mathcal T e^{-5L/2}$。实际目标主配对的实部为 $K+(6/L)\sum_r A(\gamma_r)/D_r\ge K$。因此同一见证满足
+
+$$
+\begin{aligned}
+\|W\|^2&\le K\left(1+\frac{10\pi}{L\Delta}\right)+\frac{\mathcal E}{L},\\
+\sqrt L\operatorname{Re}\langle W,g\rangle&\ge K-\mathcal T e^{-5L/2},\\
+L\operatorname{dist}(g,V_L)^2&\ge
+\frac{\max\{K-\mathcal T e^{-5L/2},0\}^2}
+ {K(1+10\pi/(L\Delta))+\mathcal E/L}.
+\end{aligned}
+$$
+
+最后一步仍是共同消去关系与 Cauchy–Schwarz，而非各对下界的相加。一个显式的充分尺度是
+
+$$
+L\ge\max\left\{1,\frac{40\pi}{\Delta},\frac{2\mathcal E}{K},
+ \frac25\log\frac{16\mathcal T}{K}\right\}
+\quad\Longrightarrow\quad
+L\operatorname{dist}(g,V_L)^2\ge\frac{225}{448}K>\frac K2.
+$$
+
+因为此时分母至多为 $7K/4$，分子至少为 $(15K/16)^2$。固定有限族时，完整证书随 $L\to\infty$ 趋于 $K$。只有主模型的相对交叉频率常数不依赖节点个数；$\mathcal E,\mathcal T$ 仍含整个零点族的高度与余项和。本推导既未控制遗漏零点的尾和，也未给出与下界冲突的算术逼近率上界，因此没有排除实际重零点。
+
 **算术输入的身份。** Burnol 的原文还给出实际消去关系与目标相关极限。在其应用中，变换后的目标为 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$，临界线上的目标相关量满足 $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$，故每个重数为 $m_\rho$ 的块贡献 $m_\rho^2/|\rho|^2$。实际消去关系、正则化、原文全空间估计及逼近空间的对应，均保留为文献解析输入；上面的有限尺度积分推导补齐 $E,T$，没有把这些输入变成 Lean 定理。在临界线定位已知时，由固定有限零点集出发，再取有限集下界的上确界，才得到全体零点的非负和；无须预先假定平方重数和收敛。
 
 因此迹留数中的线性重数和逼近障碍中的平方重数测量不同对象。这里没有证明达到相应下界的算术逼近率，也没有解决 [@prob-ch15-post-grh-simplicity]。有限有理恒等式、带明示假设的希尔伯特空间推导及 Burnol 的文献定理，各自保留其证据身份。
