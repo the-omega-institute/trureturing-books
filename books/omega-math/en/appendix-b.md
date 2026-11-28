@@ -391,6 +391,95 @@ $$
 
 Removing lower terms from the Gram principal part therefore leaves higher target moments and couplings between distinct frequencies to control. This is a change of basis within the same jet space; the resulting scalar witness need not have a smaller complete error bound. For a fixed finite family, $\widetilde E,\widetilde T=O(L^{-1})$ still holds. Numerical use still requires bounds on inverse-multiplier derivatives, remainder constants and frequency gaps; neither simplicity nor uniformity over all heights follows.
 
+**Parity blocks for conjugate double zeros (manual derivation).** Discarding the different-frequency block at conjugate zeros loses finite-scale information that can be retained exactly. Assume that $s_\pm=1/2\pm i\gamma$, $\gamma>0$, are actual zeros of multiplicity at least $2$, retaining the annihilation relations above and $L\ge1$. Put $a=\gamma L$ and $X_{\pm,k}=\widetilde X_{s_\pm,k}$ for $k=0,1$. Their exact Gram principal part is the Gram matrix of $x^ke^{\pm iax}$ in $L^2(0,1)$. Center the interval at $y=x-1/2$ by the invertible change of actual vectors
+
+$$
+\begin{aligned}
+Z_{\pm,0}&=e^{\mp ia/2}X_{\pm,0},&
+Z_{\pm,1}&=e^{\mp ia/2}(X_{\pm,1}-X_{\pm,0}/2),\\
+C_k&=(Z_{+,k}+Z_{-,k})/2,&
+S_k&=(Z_{+,k}-Z_{-,k})/(2i).
+\end{aligned}
+$$
+
+The corresponding principal functions are $y^k\cos(ay)$ and $y^k\sin(ay)$. In the order $(C_0,S_1,S_0,C_1)$, the first pair is even and the second odd, so the **principal** Gram matrix splits exactly as $P=P_{\mathrm e}\oplus P_{\mathrm o}$. Write
+
+$$
+\begin{aligned}
+c(a)&=\frac{\sin a}{a},\\
+d(a)&=\frac{\sin a-a\cos a}{2a^2},\\
+e(a)&=\frac{\sin a}{4a}+\frac{\cos a}{2a^2}
+                         -\frac{\sin a}{2a^3}.
+\end{aligned}
+$$
+
+The two real symmetric blocks are
+
+$$
+\begin{aligned}
+P_{\mathrm e}&=\frac12
+ \begin{pmatrix}1+c(a)&d(a)\\d(a)&1/12-e(a)\end{pmatrix},\\
+P_{\mathrm o}&=\frac12
+ \begin{pmatrix}1-c(a)&d(a)\\d(a)&1/12+e(a)\end{pmatrix}.
+\end{aligned}
+$$
+
+The full integration needs only three moments: $\int_{-1/2}^{1/2}\cos(2ay)\,dy=c(a)$, differentiation in $a$ gives $\int y\sin(2ay)\,dy=-c'(a)/2=d(a)$, and a second derivative gives $\int y^2\cos(2ay)\,dy=-c''(a)/4=e(a)$. The trigonometric square identities and $\int y^2dy=1/12$ give every block entry; mixed even-odd integrals vanish. Both blocks are positive definite for every $a>0$. A linear dependence between the two even functions has zero coefficients by evaluating the function and its second derivative at $y=0$. For the odd pair, the first and third derivatives at $0$ give a coefficient matrix of determinant $-2a^3\ne0$. A nonzero continuous function has strictly positive squared integral, so this function independence proves positive definiteness.
+
+**Targets and actual errors in the same coordinates.** Put $b=\widetilde\beta_{s_+,0}$ and retain the complete first target moment:
+
+$$
+p_0=e^{ia/2}b,\qquad
+p_1=e^{ia/2}\left(\frac{\widetilde\beta_{s_+,1}}L-\frac b2\right).
+$$
+
+The multiplier satisfies $v(\overline s)=\overline{v(s)}$, as does the rational target function $F$, so $\widetilde\beta_{s_-,k}=\overline{\widetilde\beta_{s_+,k}}$. Conjugate-linearity in the first slot gives a minus sign for the sine coordinates. The two real target columns are precisely
+
+$$
+q_{\mathrm e}=
+ \begin{pmatrix}\operatorname{Re}p_0\\-\operatorname{Im}p_1\end{pmatrix},
+\qquad
+q_{\mathrm o}=
+ \begin{pmatrix}-\operatorname{Im}p_0\\\operatorname{Re}p_1\end{pmatrix}.
+$$
+
+For example, the principal part of $\sqrt L\langle S_k,g\rangle$ is $i(p_k-\overline p_k)/2=-\operatorname{Im}p_k$. This uses conjugacy of the target principal parts, without requiring reflection symmetry of the actual remainders. Set
+
+$$
+\begin{aligned}
+z_{\mathrm e}&=P_{\mathrm e}^{-1}q_{\mathrm e},&
+z_{\mathrm o}&=P_{\mathrm o}^{-1}q_{\mathrm o},\\
+M&=q_{\mathrm e}^{\mathsf T}P_{\mathrm e}^{-1}q_{\mathrm e}
+  +q_{\mathrm o}^{\mathsf T}P_{\mathrm o}^{-1}q_{\mathrm o}>0.
+\end{aligned}
+$$
+
+Here $b\ne0$, so $q_{\mathrm e},q_{\mathrm o}$ cannot both vanish. Each inverse uses only the formula
+$\begin{pmatrix}u&v\\v&w\end{pmatrix}^{-1}
+=(uw-v^2)^{-1}\begin{pmatrix}w&-v\\-v&u\end{pmatrix}$.
+Use the real coefficients $z=(z_{\mathrm e},z_{\mathrm o})$ on the actual vectors $(C_0,S_1,S_0,C_1)$ to obtain a witness $W$, and put $q=(q_{\mathrm e},q_{\mathrm o})$. Substitute the displayed change of basis back to write $W=\sum_{\sigma=\pm}\sum_{k=0}^1w_{\sigma,k}X_{\sigma,k}$ with the resulting original-coordinate coefficients. Use the original budgets directly:
+
+$$
+\begin{aligned}
+E&=\sum_{\sigma,k,\tau,l}|w_{\sigma,k}|\,|w_{\tau,l}|\,
+       \widetilde Q_{(s_\sigma,k),(s_\tau,l)}(L),\\
+T&=\sum_{\sigma,k}|w_{\sigma,k}|\,
+       \frac{\widetilde B_{(s_\sigma,k)}(L)}{L^k}.
+\end{aligned}
+$$
+
+Then $|\|W\|^2-M|\le E$ and $|\sqrt L\langle W,g\rangle-M|\le T$: the principal identities are $z^{\mathsf T}Pz=M$ and $z^{\mathsf T}q=M$, and triangle inequalities bound the remainders. Every actual vector remains in $V_L^\perp$, so the same Cauchy–Schwarz argument gives
+
+$$
+L\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{M-T,0\}^2}{M+E}.
+$$
+
+For the exact principal model and every nonzero complex column $h$, Cauchy–Schwarz in the positive definite inner product gives
+$|h^*q|^2/(h^*Ph)\le q^*P^{-1}q=M$, with equality at $h=P^{-1}q$. This is optimality for the **principal model** only: the actual Gram matrix's mixed parity blocks need not vanish. All such errors and the tail moment $65$ remain in $E$, and the cutoff errors remain in $T$.
+For fixed $\gamma$ as $L\to\infty$, we have $c,d,e\to0$ and $p_1+p_0/2=O(L^{-1})$, hence
+$M=2|p_0|^2+24|p_1|^2+o(1)\to8/(1/4+\gamma^2)$, recovering the squared-multiplicity cost of two double zeros. Both blocks become singular as $a\to0$, so pointwise invertibility supplies no uniform stability. This derivation provides no arithmetic approximation-rate upper bound; simplicity remains open.
+
 **The sign and height of the first target moment (manual derivation).** At a zero of multiplicity at least $2$, the endpoint-evaluation witness using the first two jets has coefficients $(4,-6)$. A known sign for the first target moment lets us retain it in the pairing instead of charging its full modulus as a loss. Let $s=1/2+i\gamma$, $|\gamma|\ge14$, and write
 
 $$

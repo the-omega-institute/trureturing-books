@@ -391,6 +391,95 @@ $$
 
 因此消去 Gram 主项中的低阶项，并不消去高阶目标矩或异频耦合。这是同一射流空间内的换基；所得标量见证的完整误差界未必更小。固定有限族仍有 $\widetilde E,\widetilde T=O(L^{-1})$，数值使用仍须控制逆乘子导数、余项常数与频率间距，不能据此声称单重性或全高度一致性。
 
+**共轭双零点的奇偶分块（手工推导）。** 对共轭零点，直接舍去异频块会丢掉可精确利用的有限尺度信息。假设 $s_\pm=1/2\pm i\gamma$、$\gamma>0$ 均为重数至少为 $2$ 的实际零点，保留上述消去关系与 $L\ge1$。令 $a=\gamma L$、$X_{\pm,k}=\widetilde X_{s_\pm,k}$，其中 $k=0,1$。其精确 Gram 主项是 $L^2(0,1)$ 中 $x^ke^{\pm iax}$ 的 Gram 矩阵。把区间中心移到 $y=x-1/2$，定义实际向量的可逆换基
+
+$$
+\begin{aligned}
+Z_{\pm,0}&=e^{\mp ia/2}X_{\pm,0},&
+Z_{\pm,1}&=e^{\mp ia/2}(X_{\pm,1}-X_{\pm,0}/2),\\
+C_k&=(Z_{+,k}+Z_{-,k})/2,&
+S_k&=(Z_{+,k}-Z_{-,k})/(2i).
+\end{aligned}
+$$
+
+相应主项是 $y^k\cos(ay)$ 与 $y^k\sin(ay)$。按 $(C_0,S_1,S_0,C_1)$ 排列，前两个为偶函数，后两个为奇函数，故**主项** Gram 矩阵精确分解为 $P=P_{\mathrm e}\oplus P_{\mathrm o}$。记
+
+$$
+\begin{aligned}
+c(a)&=\frac{\sin a}{a},\\
+d(a)&=\frac{\sin a-a\cos a}{2a^2},\\
+e(a)&=\frac{\sin a}{4a}+\frac{\cos a}{2a^2}
+                         -\frac{\sin a}{2a^3}.
+\end{aligned}
+$$
+
+两个实对称块为
+
+$$
+\begin{aligned}
+P_{\mathrm e}&=\frac12
+ \begin{pmatrix}1+c(a)&d(a)\\d(a)&1/12-e(a)\end{pmatrix},\\
+P_{\mathrm o}&=\frac12
+ \begin{pmatrix}1-c(a)&d(a)\\d(a)&1/12+e(a)\end{pmatrix}.
+\end{aligned}
+$$
+
+完整积分计算只需三项：$\int_{-1/2}^{1/2}\cos(2ay)\,dy=c(a)$，对 $a$ 求导给出 $\int y\sin(2ay)\,dy=-c'(a)/2=d(a)$，再求导给出 $\int y^2\cos(2ay)\,dy=-c''(a)/4=e(a)$。利用三角平方公式与 $\int y^2dy=1/12$ 即得各个块元；奇偶交叉积分为零。两个块对每个 $a>0$ 都正定：偶块的两个函数若线性相关，在 $y=0$ 取值及二阶导数就迫使系数为零；奇块在 $0$ 取一阶和三阶导数，所得系数矩阵行列式为 $-2a^3\ne0$。非零连续函数的模平方积分严格为正，故此函数独立性证明了正定性。
+
+**同一换基下的目标与实际误差。** 记 $b=\widetilde\beta_{s_+,0}$，并保留完整首阶矩
+
+$$
+p_0=e^{ia/2}b,\qquad
+p_1=e^{ia/2}\left(\frac{\widetilde\beta_{s_+,1}}L-\frac b2\right).
+$$
+
+乘子满足 $v(\overline s)=\overline{v(s)}$，目标有理函数 $F$ 也有此性质，所以 $\widetilde\beta_{s_-,k}=\overline{\widetilde\beta_{s_+,k}}$。由于内积第一变量共轭线性，正弦坐标的目标主项带负号，两个实目标列向量恰为
+
+$$
+q_{\mathrm e}=
+ \begin{pmatrix}\operatorname{Re}p_0\\-\operatorname{Im}p_1\end{pmatrix},
+\qquad
+q_{\mathrm o}=
+ \begin{pmatrix}-\operatorname{Im}p_0\\\operatorname{Re}p_1\end{pmatrix}.
+$$
+
+例如 $\sqrt L\langle S_k,g\rangle$ 的主项是 $i(p_k-\overline p_k)/2=-\operatorname{Im}p_k$。这一步使用目标主项的共轭关系，无须假定实际余项具有区间反射对称性。令
+
+$$
+\begin{aligned}
+z_{\mathrm e}&=P_{\mathrm e}^{-1}q_{\mathrm e},&
+z_{\mathrm o}&=P_{\mathrm o}^{-1}q_{\mathrm o},\\
+M&=q_{\mathrm e}^{\mathsf T}P_{\mathrm e}^{-1}q_{\mathrm e}
+  +q_{\mathrm o}^{\mathsf T}P_{\mathrm o}^{-1}q_{\mathrm o}>0.
+\end{aligned}
+$$
+
+这里 $b\ne0$，故 $q_{\mathrm e},q_{\mathrm o}$ 不会同时为零；两个逆矩阵只需公式
+$\begin{pmatrix}u&v\\v&w\end{pmatrix}^{-1}
+=(uw-v^2)^{-1}\begin{pmatrix}w&-v\\-v&u\end{pmatrix}$。
+将实系数 $z=(z_{\mathrm e},z_{\mathrm o})$ 用于实际向量 $(C_0,S_1,S_0,C_1)$，得到见证 $W$，并记 $q=(q_{\mathrm e},q_{\mathrm o})$。把上述换基代回，以所得原坐标系数写成 $W=\sum_{\sigma=\pm}\sum_{k=0}^1w_{\sigma,k}X_{\sigma,k}$，然后直接用原坐标的预算
+
+$$
+\begin{aligned}
+E&=\sum_{\sigma,k,\tau,l}|w_{\sigma,k}|\,|w_{\tau,l}|\,
+       \widetilde Q_{(s_\sigma,k),(s_\tau,l)}(L),\\
+T&=\sum_{\sigma,k}|w_{\sigma,k}|\,
+       \frac{\widetilde B_{(s_\sigma,k)}(L)}{L^k}.
+\end{aligned}
+$$
+
+于是 $|\|W\|^2-M|\le E$ 且 $|\sqrt L\langle W,g\rangle-M|\le T$：主项等式分别是 $z^{\mathsf T}Pz=M$ 与 $z^{\mathsf T}q=M$，余项用三角不等式控制。每个实际向量仍属于 $V_L^\perp$，所以同一 Cauchy–Schwarz 论证给出
+
+$$
+L\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{M-T,0\}^2}{M+E}.
+$$
+
+对精确主项模型与任意非零复列向量 $h$，正定内积中的 Cauchy–Schwarz 给出
+$|h^*q|^2/(h^*Ph)\le q^*P^{-1}q=M$，等号由 $h=P^{-1}q$ 达到。这只是**主项模型**的最优性；实际 Gram 矩阵的奇偶交叉块未必为零，所有这类误差及尾部矩 $65$ 已保留在 $E$，截断误差保留在 $T$。
+固定 $\gamma$ 而 $L\to\infty$ 时，$c,d,e\to0$，$p_1+p_0/2=O(L^{-1})$，故
+$M=2|p_0|^2+24|p_1|^2+o(1)\to8/(1/4+\gamma^2)$，恢复两个双零点的平方重数代价。在 $a\to0$ 时两个块均趋于奇异，不能从逐点可逆性推断一致稳定性。本推导不提供算术逼近率上界，零点单重性仍是开放问题。
+
 **首阶目标矩的符号与高度（手工推导）。** 对重数至少为 $2$ 的零点，使用前两个射流构造的端点评价见证，其系数为 $(4,-6)$。首阶目标矩若有确定符号，就能在配对中直接使用，避免把它的全部模长列为损失。令 $s=1/2+i\gamma$、$|\gamma|\ge14$，并记
 
 $$
