@@ -30582,6 +30582,45 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_hasLargeSplit_of_pairs": {
+      "module": "D5/S3/Zeros/GRH/New/Curve/DepthPairs",
+      "name": "exists_hasLargeSplit_of_pairs",
+      "kind": "theorem",
+      "statement_id": "sha256:1c213b74a781d946fe79b6b4b2c3478f5dfbeec368cda042fafce785769e637b",
+      "line": 115,
+      "signature": "lemma exists_hasLargeSplit_of_pairs {P s p} [hp : Fact p.Prime] [PadicPlace p] (l : chiK (Parameters.d P) p ≠ 1) {N Θ i y} {n : _ →₀ ℕ} (A : IsFrobPacking p (fun σ ↦ n (σ, ())) i y) (h0 : IsCarriedBy N 1 Θ) (h1 : constantCoeff Θ = 1) (r : IsCarriedBy N 5 Θ⁻¹) (H : Θ ∈ P.thetaProducts s 1 1 _) : ∃ b ≤ n, ∃ τ ≤ n, b.degree = ∑ σ, y σ * (p ^ i σ + 1) ∧ τ.degree = ∑ σ, y σ ∧ HasLargeSplit N 6 b (p ^ ((1 - 1 / (p - 1)) * τ.degree + nonsplitWeight P.d p * b.degree + ∑ x, ↑(padicValNat p (τ x)!)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_isFrobPacking": {
+      "module": "D5/S3/Zeros/GRH/New/Curve/DepthPairs",
+      "name": "Data.exists_isFrobPacking",
+      "kind": "theorem",
+      "statement_id": "sha256:1c213b74a781d946fe79b6b4b2c3478f5dfbeec368cda042fafce785769e637b",
+      "line": 48,
+      "signature": "lemma Data.exists_isFrobPacking {n : _ → ℕ} (hn : ∀ σ, D.nominalWeight σ ≤ n σ ∧ n σ ≤ D.nominalWeight σ + D.x ^ 42) (hp : p.Prime) (h : chiK P.d p ≠ 1) : ∃ i y, IsFrobPacking p n i y ∧ let L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Curve/ThetaProducts.thetaProducts_normal_form": {
+      "module": "D5/S3/Zeros/GRH/New/Curve/ThetaProducts",
+      "name": "Parameters.thetaProducts_normal_form",
+      "kind": "theorem",
+      "statement_id": "sha256:2b3897a19fddacdb049e19f0a0dc0de3c6b59b048dabe7879b867291fe6a9977",
+      "line": 100,
+      "signature": "lemma thetaProducts_normal_form (hp : chiK P.d p ≠ 1) : ∃ ϖ π, ‖ϖ‖ = p ^ (-nonsplitWeight P.d p) ∧ ‖π.1‖ = p ^ ((chiK P.d p - 1) / 2 : ℝ) ∧ ∀ {I} [Fintype I], ∀ r ≤ 1, ∀ Θ ∈ P.thetaProducts s 1 r I, (∀ B, IsIntegralOnNullCone (fun j v ↦ P.placeOfInt s (-p ^ j) * v) {j ≤ p.log B | Odd j ∨ p = P.d} ϖ π B Θ) ∧ (chiK P.d p = -1 → r = 1 → ∃ (κ : ℂ_[p]) (Ψ V : MvPowerSeries _ (valRingCp p)), ‖κ‖ = p ^ (1 - 1 / (p - 1) : ℝ) ∧ constantCoeff Ψ = 0 ∧ Θ.rescale (fun _ ↦ ϖ) = expSubst (κ • seriesToCp Ψ) * seriesToCp V ∧ ∀ x d, (pderiv x (Ψ.map (residue _))).coeff d ≠ 0 ↔ ∃ j y, Odd j ∧ (P.placeOfInt s (-p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/New/Data/Different.Parameters.chiK_eq_one_of_dvd": {
       "module": "D5/S3/Zeros/GRH/New/Data/Different",
       "name": "Parameters.chiK_eq_one_of_dvd",

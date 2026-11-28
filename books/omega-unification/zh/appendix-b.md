@@ -915,6 +915,29 @@ $$
 
 这不以 RH 为前提，将局部分裂修补与解析选择接在同一枚素数上。它没有给出 $N_0=1680$ 下其余 theta 构造，也没有给出 $R_{d,M}$ 的算术上界。若沿用原判据的量词次序，只需先在所需余项模数 $M$ 上，对细化同余类中的每枚 $d$ 证明该上界，再调用选择；起始门槛可以依赖 $d$。所引紧凑版判据使用同一个公共模数；把选择模数改为 $S$，不会自动把 $R_{d,S}$ 的界转为 $R_{d,1680}$ 或 $R_{d,1}$ 的界。这里的同余与 Euler 因子组合是手工推导，不是已经验证的替代证明，也未给出紧凑版源码的实测缩减。
 
+**分裂条件保护的几何估计。** 回到原来的完整 `Parameters`（仍要求 $18480\mid N_0$），[`thetaProducts_normal_form`](lean:D5/S3/Zeros/GRH/New/Curve/ThetaProducts.thetaProducts_normal_form)在非分裂素数处取 $|\varpi|_p=p^{-\rho_p}$；惰性情形 $\chi_d(p)=-1$、尺度 $r=1$ 时，给出形式幂级数恒等式 $\Theta(\varpi Z)=\exp(\kappa\Psi(Z))V(Z)$，其中 $\Psi,V$ 整、$\Psi(0)=0$、$|\kappa|_p=p^{1-1/(p-1)}$，且 $\Psi$ 的模极大理想导数精确记录奇数次 Frobenius 配对。这里 $\rho_p=1/(p^2-1)$（惰性）或 $1/(2(p-1))$（分歧）。正规形的证明把 $p\ge13$ 传给形式参数的系数估计；它不只是要求指数参数 $|\kappa|_p>1$。
+
+::: {.theorem #thm-ou-appb-frobenius-depth title="Frobenius 配对给出的六份系数下界" lean="D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_hasLargeSplit_of_pairs"}
+设 $P$ 满足原库的完整参数条件，固定层 $s$、素数 $p$ 及到 $\mathbb C_p$ 的局部嵌入，且 $\chi_d(p)\ne1$。指标为 $X=\Phi_s\times\{*\}$；$|\alpha|=\sum_x\alpha_x$。取 $\Theta\in P.\operatorname{thetaProducts}(s,1,1,\{*\})$ 且 $\Theta(0)=1$，非负函数 $N$ 定义在 $X$ 上的多重指标上。假设 `IsCarriedBy(N,1,Θ)` 与 `IsCarriedBy(N,5,Θ⁻¹)`：对 $H=\Theta$ 或 $\Theta^{-1}$ 的每个系数 $H_\alpha$，可将 $\alpha$ 分成相应的 $1$ 或 $5$ 份，使各份 $N$ 值之积至少为 $|H_\alpha|_p$。给定多重指标 $n$ 与 $i,y:\Phi_s\to\mathbb N$，假设库中的完整 `IsFrobPacking(p,n,i,y)` 条件成立（将 $n_\sigma=n_{(\sigma,*)}$ 识别）。则存在 $b,\tau\le n$ 及六个多重指标 $\alpha_1,\ldots,\alpha_6$，满足
+
+$$
+\begin{aligned}
+|b|&=\sum_\sigma y_\sigma(p^{i_\sigma}+1),\\
+|\tau|&=\sum_\sigma y_\sigma,\qquad\sum_{j=1}^6\alpha_j=b,\\
+\prod_{j=1}^6N(\alpha_j)&\ge
+p^{(1-1/(p-1))|\tau|+\rho_p|b|+\sum_{x\in X}v_p(\tau_x!)}.
+\end{aligned}
+$$
+:::
+
+::: proof
+正规形中的单位导数系数允许沿选定配对逐次取射流；配对的排斥条件避免更早的奇数次 Frobenius 项抵消最低项，容量条件保证所需多重指标不超过 $n$。指数因子每次贡献 $p^{1-1/(p-1)}$，撤销变量缩放贡献 $p^{\rho_p|b|}$，普通导数与 Taylor 系数之间的阶乘给出最后一项。将所得系数与 $\Theta^{-1}$ 相乘，非阿基米德三角不等式选出一个乘积项；$1+5$ 份承载假设给出六份分解。完整证明由 Lean 内核检查。
+:::
+
+配对并非任意选择。记 $w_\sigma=\operatorname{nominalWeight}(\sigma)$、$F(p)=\operatorname{forcedPart}(p)$；[`Data.exists_isFrobPacking`](lean:D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_isFrobPacking)在完整 `Data` 与 $w_\sigma\le n_\sigma\le w_\sigma+x^{42}$ 下构造它，并将损失控制在 $F(p)+\sum_\sigma v_p(\operatorname{depthLossInt}(n_\sigma))$；第一种备选还要求 $\chi_d(p)=-1$ 与每个 $i_\sigma=1$；两种界分别比较 $\sum_\sigma(v_p(n_\sigma!)-y_\sigma)$ 或 $\sum_\sigma((1/(p-1)-\rho_p)n_\sigma+4b_2-y_\sigma)$。这一步也使用 $p\ge13$。上述定理允许分歧素数，但此时非零 $y_\sigma$ 不被允许，不能把惰性正规形直接套到分歧情形。
+
+外部紧凑源码的 [`Data.depth_indicator_jet`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean#L33)把六份界补成十二份射流，并吸收 `depthLossInt` 等损失：在其完整假设下，同一个 $t\ne0$ 的所有复共轭满足 $|\sigma(t)|\le e^{fm_0b/k}$（$m_0=\operatorname{Data.m}$），且对每个素数、局部嵌入与允许模数，存在原文规定的缩放后 Taylor 系数 $a_\alpha$，在每个 $\sigma$ 处总阶恰为 $m_\sigma$，使 $|\iota_p(\kappa_0^{12}(\prod_\sigma m_\sigma!)a_\alpha/t)|_p\ge p^{-F(p)}$，其中 $\kappa_0=\operatorname{vacuumScale}$、$F=\operatorname{forcedPart}$。这是外部源码接口（`EXT-LEAN`），不借用上方定理的徽章。模数 $1680$ 的重参数化须保留或重新证明这些带常数、阶乘与统一 $t$ 的界；补回小素数分裂只恢复了它们的一项输入，尚不能实例化仍含 $18480\mid N_0$ 的原参数结构。
+
 现在假设 $\rho$ 是 $\zeta$ 的一个零点，$1/2<\beta<\operatorname{Re}\rho<1$；取 $y=|\operatorname{Im}\rho|$，再选择 $d$。设其解析重数为 $m\ge1$，则
 
 $$

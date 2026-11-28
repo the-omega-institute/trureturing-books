@@ -915,6 +915,29 @@ All these factors are nonzero in the same right half-plane.
 
 This joins the local splitting repair to the analytic selection without assuming RH. It supplies neither the remaining theta constructions at $N_0=1680$ nor an arithmetic upper bound for $R_{d,M}$. To retain the original order of quantifiers, it suffices to prove that bound at the intended remainder modulus $M$ for every $d$ in the refined class, with its starting threshold allowed to depend on $d$, then invoke selection. The cited compact criterion uses one common modulus; changing selection to $S$ does not automatically turn a bound for $R_{d,S}$ into one for $R_{d,1680}$ or $R_{d,1}$. The congruence and Euler-factor combination here is manual, not a verified replacement proof or a measured reduction of the compact source.
 
+**The geometric estimate protected by splitting.** Return to the original full `Parameters`, still requiring $18480\mid N_0$. At nonsplit primes, [`thetaProducts_normal_form`](lean:D5/S3/Zeros/GRH/New/Curve/ThetaProducts.thetaProducts_normal_form) uses $|\varpi|_p=p^{-\rho_p}$. In the inert case $\chi_d(p)=-1$ at scale $r=1$, it gives the formal power series identity $\Theta(\varpi Z)=\exp(\kappa\Psi(Z))V(Z)$ with $\Psi,V$ integral, $\Psi(0)=0$, and $|\kappa|_p=p^{1-1/(p-1)}$; the derivatives of $\Psi$ modulo the maximal ideal record exactly the odd Frobenius pairings. Here $\rho_p=1/(p^2-1)$ in the inert case and $1/(2(p-1))$ in the ramified case. The proof passes $p\ge13$ to the formal-parameter coefficient estimate; requiring the exponential parameter to satisfy $|\kappa|_p>1$ is only part of this argument.
+
+::: {.theorem #thm-ou-appb-frobenius-depth title="A Six-Copy Coefficient Bound from Frobenius Pairings" lean="D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_hasLargeSplit_of_pairs"}
+Let $P$ satisfy the library's original full parameter conditions. Fix a layer $s$, a prime $p$, and a local embedding into $\mathbb C_p$, with $\chi_d(p)\ne1$. The index set is $X=\Phi_s\times\{*\}$; write $|\alpha|=\sum_x\alpha_x$. Take $\Theta\in P.\operatorname{thetaProducts}(s,1,1,\{*\})$ with $\Theta(0)=1$, and a nonnegative function $N$ on multi-indices over $X$. Assume `IsCarriedBy(N,1,Θ)` and `IsCarriedBy(N,5,Θ⁻¹)`: for every coefficient $H_\alpha$ of $H=\Theta$ or $\Theta^{-1}$, respectively, $\alpha$ splits into $1$ or $5$ parts whose $N$ values have product at least $|H_\alpha|_p$. Given a multi-index $n$ and $i,y:\Phi_s\to\mathbb N$, assume the library's full `IsFrobPacking(p,n,i,y)` conditions, identifying $n_\sigma=n_{(\sigma,*)}$. Then there are $b,\tau\le n$ and six multi-indices $\alpha_1,\ldots,\alpha_6$ such that
+
+$$
+\begin{aligned}
+|b|&=\sum_\sigma y_\sigma(p^{i_\sigma}+1),\\
+|\tau|&=\sum_\sigma y_\sigma,\qquad\sum_{j=1}^6\alpha_j=b,\\
+\prod_{j=1}^6N(\alpha_j)&\ge
+p^{(1-1/(p-1))|\tau|+\rho_p|b|+\sum_{x\in X}v_p(\tau_x!)}.
+\end{aligned}
+$$
+:::
+
+::: proof
+The unit derivative coefficients in the normal form permit successive jets along the chosen pairs. The exclusion conditions prevent earlier odd Frobenius terms from cancelling the lowest term, while the capacity conditions keep the required multi-indices within $n$. Each exponential step contributes $p^{1-1/(p-1)}$, undoing the variable scaling contributes $p^{\rho_p|b|}$, and the factorials relating ordinary derivatives to Taylor coefficients give the last term. Multiplying the resulting coefficient by $\Theta^{-1}$ and using the non-Archimedean triangle inequality selects a product term; the $1+5$ carrying assumptions provide the six-part split. The full proof is checked by the Lean kernel.
+:::
+
+The pairs require a construction. Write $w_\sigma=\operatorname{nominalWeight}(\sigma)$ and $F(p)=\operatorname{forcedPart}(p)$. Under full `Data` and $w_\sigma\le n_\sigma\le w_\sigma+x^{42}$, [`Data.exists_isFrobPacking`](lean:D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_isFrobPacking) supplies them with loss at most $F(p)+\sum_\sigma v_p(\operatorname{depthLossInt}(n_\sigma))$. The first alternative also requires $\chi_d(p)=-1$ and every $i_\sigma=1$; the two bounds compare $\sum_\sigma(v_p(n_\sigma!)-y_\sigma)$ or $\sum_\sigma((1/(p-1)-\rho_p)n_\sigma+4b_2-y_\sigma)$ with that loss. This step also uses $p\ge13$. The theorem above permits ramified primes, but their packing has $y_\sigma=0$ throughout; the inert normal form cannot simply be applied to that case.
+
+In the external compact source, [`Data.depth_indicator_jet`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/GluedFormTheta.lean#L33) augments the six-copy bound to a twelve-copy jet and absorbs `depthLossInt` and other losses. Under its full hypotheses, one $t\ne0$ has all complex conjugates bounded by $|\sigma(t)|\le e^{fm_0b/k}$, where $m_0=\operatorname{Data.m}$. For every prime, local embedding, and allowed modulus, some scaled Taylor coefficient $a_\alpha$ specified in the source, of total order $m_\sigma$ at each $\sigma$, satisfies $|\iota_p(\kappa_0^{12}(\prod_\sigma m_\sigma!)a_\alpha/t)|_p\ge p^{-F(p)}$, where $\kappa_0=\operatorname{vacuumScale}$ and $F=\operatorname{forcedPart}$. This is an external source interface (`EXT-LEAN`), outside the theorem box's badge. A modulus-$1680$ parameterization must preserve or reprove these constants, factorials, and uniform $t$. Restoring small-prime splitting supplies one input; it does not instantiate the original parameter structure, which still contains $18480\mid N_0$.
+
 Now suppose $\rho$ is a zero of $\zeta$ with $1/2<\beta<\operatorname{Re}\rho<1$. Set $y=|\operatorname{Im}\rho|$, then choose $d$. If its analytic multiplicity is $m\ge1$, then
 
 $$
