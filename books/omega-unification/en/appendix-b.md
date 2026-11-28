@@ -853,6 +853,35 @@ $$
 
 Here $d\equiv7\pmod8$ gives $\chi_d(2)=1$. The twisted characters are nonprincipal, so their $L$ functions are the corresponding $\widetilde L$ functions. For $\operatorname{Re}s>0$, $|2^{-s}|<1$ and the Euler factor is nonzero. Thus the selected $d$ also makes the modulus-$d$ function $L(s,\chi_d)$ zero-free on the same half-strip. This Euler-factor comparison is a manual derivation connecting the interfaces, not an additional assertion of part 2.
 
+**One auxiliary prime for splitting and noncancellation (manual derivation, `ARGUED`).** To connect this detector to the proposed geometric modulus $N_0=1680$ in [Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge), fix $\beta>1/2,y\ge0$ and use the selection modulus $S=18480$. The class $a=9239$ is a unit modulo $S$, since $S=16\cdot3\cdot5\cdot7\cdot11$, $a\equiv7\pmod{16}$ and $a\equiv-1$ modulo each odd prime factor. Every prime in this class satisfies $d\equiv7\pmod8$ and $(S,d)=1$. Part 2 therefore selects one such $d$ whose twists of all characters modulo $S$ are zero-free on the specified half-strip.
+
+Write $d=9239+18480k$ with $k\in\mathbb N$. Then $d+1=840(11+22k)$, so
+
+$$
+d\equiv839\pmod{1680},\qquad d\equiv-1\pmod{11},\qquad
+1680\mid2(d+1),\quad1680\nmid d+1.
+$$
+
+For $K=\mathbb Q(\sqrt{-d})$, the supplementary law gives $\chi_d(2)=1$. At $p=3,5,7,11$, quadratic reciprocity gives $\chi_d(p)=(-d/p)=(1/p)=1$. Thus every prime below $13$ splits, including the $11$ omitted from $N_0$. The primes dividing $N_1=N_0\,3^{\lfloor\log_3 r\rfloor+5}2^r$, for $r\in\mathbb N$, are still among $2,3,5,7$.
+
+Selection at $S$ also controls the twists needed at $N_0$. For a character $\xi$ modulo $N_0$, let $\xi^\uparrow$ be its change of level to $S$. The Euler products and analytic continuation give
+
+$$
+L(s,\xi^\uparrow\chi_d)
+=\bigl(1-\xi(11)11^{-s}\bigr)L(s,\xi\chi_d).
+$$
+
+Both twists are nonprincipal because $d\nmid S$, and $\chi_d(11)=1$ was used in the factor. For $\operatorname{Re}s>0$, $|\xi(11)11^{-s}|\le11^{-\operatorname{Re}s}<1$, so their zeros agree there. Since every $\xi^\uparrow$ is covered by the selection, the same $d$ has zero-free twists for every character modulo $1680$. For the scalar remainder $M=1$, the selected principal character modulo $S$ gives
+
+$$
+L(s,\xi_{0,S}\chi_d)
+=\prod_{p\in\{2,3,5,7,11\}}(1-p^{-s})L(s,\chi_d).
+$$
+
+All these factors are nonzero in the same right half-plane.
+
+This joins the local splitting repair to the analytic selection without assuming RH. It supplies neither the remaining theta constructions at $N_0=1680$ nor an arithmetic upper bound for $R_{d,M}$. To retain the original order of quantifiers, it suffices to prove that bound at the intended remainder modulus $M$ for every $d$ in the refined class, with its starting threshold allowed to depend on $d$, then invoke selection. The cited compact criterion uses one common modulus; changing selection to $S$ does not automatically turn a bound for $R_{d,S}$ into one for $R_{d,1680}$ or $R_{d,1}$. The congruence and Euler-factor combination here is manual, not a verified replacement proof or a measured reduction of the compact source.
+
 Now suppose $\rho$ is a zero of $\zeta$ with $1/2<\beta<\operatorname{Re}\rho<1$. Set $y=|\operatorname{Im}\rho|$, then choose $d$. If its analytic multiplicity is $m\ge1$, then
 
 $$
