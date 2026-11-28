@@ -164,6 +164,8 @@ $$
 
 在紧凑证明的实际用法中，[`Data.auxLift_injective_and_hasSum_inner`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean)把这一机制用于辅助伴随提升，保留无扭曲依赖的常数、显式等级因子与 Hecke 和。[`New/Main.lean` 的证明骨架](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean)说明，后续以提升链的体积、扭曲比值及高度的乘积公式建立“整形式必须长”的余体积下界，再与短且足够多的形式给出的上界比较，最后进入素数余项和 Dirichlet GRH 的解析归约。这些是外部源码中的用途说明（`EXT-LEAN`），不是上方定理盒另行证明的结论。[附录 B 的三角链公式](appendix-b.md#sec-ou-appb-theta-chain-volume)给出首步 Gram 恒等式到整条链行列式的接口；将整体体积控制转为最弱方向的统一下界，还需算子范数与维数的定量控制。
 
+上述体积下界的算术输入可由一条短链明确。[附录 B 的行列式高度界](appendix-b.md#thm-ou-appb-volume-height)把所有复共轭下的 Gram 界与各素数处的整性接成高度界，再与反向体积比的高度界相乘，对恒等族 $1$ 使用乘积公式，得到 Theorem C。仅把目标特征取平凡并不会消去辅助扭曲、同余分母与 Hecke 特殊值控制。这也区分了两种简化任务：Brox（2026 年 11 月 26 日）的固定模数素数定理归约与 Rubinstein v1.5（11 月 27 日）的纲要为解析终局提供简化方向；上述约 $76\,000$ 行紧凑版的算术高度输入仍须逐项保留或另证可替代。
+
 同一外部模块中的 `LValueData.inner_trivialLift_self_eq_L` 在规定的特征与偶数目标秩下，把来自 $U(1)$ 的提升范数平方写为整数点 $k>1$ 处的 CM 域 Hecke $L$-值及显式因子；这类特殊值恒等式没有给出一般 Hecke $L$-函数的全部零点位置。因此，theta 提升的 Gram 正性与算术体积控制已有明确机制，但仍不构造以黎曼零点为谱的自伴算子，也不单独构成独立的人类可读 RH 证明。一般 Dedekind、Hecke、Artin GRH 与零点单重性仍各需新的论证。
 
 ### 3.1.2 经典 $\zeta$ 特化仍保留二次素数权重 {#sec-ou-3-1-2-prime-error}
@@ -424,6 +426,16 @@ $$
 
 剩余格点为 $(A,B)=(p\ell,q\ell)$。它们的除数权之和 $\sum_\ell\tau(p\ell)\tau(q\ell)/(\sqrt{pq}\,\ell)$ 为 $O(q^{-1/2}(1+\log C)^4)$。在 $C=10^{12}$ 时，条带 $|A-XB|<1/(2q)$ 在 $1\le A,B\le C$ 内恰含一对 $(904311948389,855338904489)$，频差绝对值夹在 $(2.62109,2.62110)\times10^{-25}$ 内（有理区间复算）。把 $-i\log(e^{i\lambda})-\log(p/q)$ 代入 Waldschmidt 的对数线性型估计，其中底数 $e^{i\lambda}$ 为代数数，支取 $\log(e^{i\lambda})=i\lambda$。结合渐近分数误差界得到 $\log q\gg_\lambda\log C/\log\log C$，因此这组格点的总权重比任意固定对数负幂都小。要把均方界传回下文的一次偏移矩，还需控制相位加权的对数线性化误差与磨光器自身的对数模。[Waldschmidt，定理 1.1，第 466–467 页](https://doi.org/10.1017/S1446788700021443) · [推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7243880151)
 
+若要从同频均方进一步读出小振幅，可在幅度平面上做一次傅里叶变换。令 $Z(t)=\zeta(1/2+1/\log U+it)M(1/2+1/\log U+it)$，取长度参数 $U^{1/4}$ 的 Baluyot 原权。写 $H(t)=|Z(t)|^2$、$E_0=\int_U^V e^{i\lambda t}e^{-6H(t)}\,dt$。这就是以 $H/(1/4)$ 为振幅变量、阻尼点取 $3/2$ 时的第零阶读数。将《OMEGA 数学》§8.1 的指数柯西乘积应用到 $\exp(i r\sqrt{H}\,e^{\pm i\varphi}/2)$ 两因子，在归一圆周平均中只有阶数相等的项留存。所得读数是零阶贝塞尔函数 $J_0(r\sqrt H)$，它的绝对值至多为 $1$，并且只依赖幅度。均方提供的是这个读数在 $r=0$ 处的二次项。记 $\Phi(r;U,V)=\int_U^V e^{i\lambda t}J_0(r\sqrt{H(t)})\,dt$。两坐标的 Gaussian 傅里叶公式转成极坐标后给出（手工推导，`ARGUED`）
+
+$$
+E_0=\int_0^\infty \frac r{12}e^{-r^2/24}\Phi(r;U,V)\,dr,\qquad
+\left|E_0-\int_0^R\frac r{12}e^{-r^2/24}\Phi(r;U,V)\,dr\right|
+\le (V-U)e^{-R^2/24}.
+$$
+
+取 $R=\sqrt{24\log\log U}$，目标便等价于将该保留复相位的截内积分控制到 $O_\lambda(U/\log U)$，对 $U\le V\le2U$ 一致。半径平方中的系数 $24$ 对一般幅度已有前导阶障碍。把有界总变差的幅度平面符号测度调制到 $R<|\xi|<R+4/R$，再将正负部分安排在相位相反的两段周期上，可使整周期的同频均方和所有 $r\le R$ 的 $\Phi$ 都消失，同时保留有界的无权均方和至少为 $cU R^{-4}e^{-R^2/24}$ 的 $E_0(U,2U)$，其中 $c>0$ 与 $R,U$ 无关。因此对任意固定 $0<\epsilon<24$，若只在 $R^2\le(24-\epsilon)\log\log U$ 内取得相消，这些数据容许 $E_0$ 超出目标阶。实际磨光信号的截内积分仍待估计。[Baluyot，式 (1.2.6)–(1.2.7)](https://hdl.handle.net/1802/32855) · [《OMEGA 数学》§8.1](https://github.com/the-omega-institute/trureturing-books/blob/4260ecd591e0a1d63ac0fc2eaf2a6ec961c857c0/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-dfinite-calculus-laws) · [反例与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244935701)
+
 固定实部上的同频积分读出的是一次偏移矩。固定上文的非共振频率 $\lambda>0$。对充分大的 $U$，令 $L_U=\log U$、$0\le a\le 1/2$，零点按重数计，并设 $M_a(U,V)=\sum_{U<\gamma\le V}(\delta_\rho-a)_+e^{i\lambda\gamma}$。同一割线计算（`ARGUED`）在 $U\le V\le 2U$ 上一致给出
 
 $$
@@ -449,6 +461,16 @@ $$
 在 $a=1/L_U$ 处，给磨光器均方加上相位会产生另一种算术读数（手工推导，`ARGUED`）。取 $y=U^\theta$、$0<\theta<4/7$，沿用 Baluyot 的磨光器。若频率为 $\log(p/q)$，其中 $p>q>1$ 互素，则正负两列的总指标 $m,n$ 在 $qm=pn$ 时精确共振。磨光器指标为 $h,k$ 时，其权重由 $\gcd(qh,pk)$ 决定。《OMEGA 数学》§8.1 的柯西卷积逐项记录每个素数在 $h,k$ 中的四种出现方式。分子和分母中的素因子分别消掉一个 Mellin 极点，剩下直接项与对偶项共用的卷积积分。若 $p,q$ 各为不同素数的幂，积分由两个正核的互相关给出，严格为正。
 
 例如 $p/q=3/2$、$\theta=1/2$ 时，取宽度 $\Delta=U^{1-\delta}$（固定 $0<\delta<1/3$），对 Gaussian 高度中心在 $[U,2U]$ 上积分，精确共振项等于 $cU/L_U+O(U/L_U^2)$，其中 $c\approx0.09277$（`NUM`）。这给出了完整均方中需要扣除的有理频率首项。对原弧模态，$e^\lambda$ 为超越数，剩余的是非对角误差。从均方通向上式的对数模积分还需要控制相位加权的对数误差及磨光器自身的对数模。 [Baluyot，(1.2.6)–(1.2.7)、(3.3.6)–(3.3.12) 与 §3.5](https://hdl.handle.net/1802/32855) · [留数推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7243570123) · [原弧频率的超越性](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3)
+
+有理频率的例子表明，一次配对的算术权重能够决定同频均方的量级。幅度的非线性读数还会把更多指标配在一起。取 $Z(t)=\zeta(1/2+1/\log U+it)M(1/2+1/\log U+it)$，其中 $M$ 取长度参数 $U^{1/4}$ 的 Baluyot 原权。用《OMEGA 数学》§8.1 的指数射流乘积做归一化圆周平均，定义 $\Phi_Z(r;U,V)=\int_U^V e^{i\lambda t}J_0(r|Z(t)|)\,dt$。贝塞尔展开的 $r^2$ 项来自同频均方，$r^4$ 项则读出同频四次矩。对狄利克雷多项式，四次矩的频率由两个指标的乘积比值决定。一次配对的分离无法单独将 $\int_1^2(r/12)e^{-r^2/24}|\Phi_Z(r;U,V)|\,dr$ 控制到 $O_\lambda(U/\log U)$。[《OMEGA 数学》§8.1](https://github.com/the-omega-institute/trureturing-books/blob/a6eb7b490095b784755b2272a6c63ddcf63d053a/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-dfinite-calculus-laws) · [Baluyot，式 (1.2.6)–(1.2.7)](https://hdl.handle.net/1802/32855)
+
+取 $e^\lambda$ 的渐近分数 $p/q$，令 $U=q^2/8$、$b=1/32$，并用四项狄利克雷多项式 $P(t)=b\sum_{n\in\{1,2,q,2p\}}n^{-it}$ 作对照（手工推导，`ARGUED`）。当 $q$ 增长时，单指标比值的对数与 $\lambda$ 保持固定正距离。由此 $P$ 的同频均方对所有右端点为 $O_\lambda(1)$。到了 $|P|^4$，乘积比值 $(2p\cdot1)/(2\cdot q)$ 出现四次。欧拉–沃利斯行列式给出的相邻渐近分数夹逼使 $|\lambda-\log(p/q)|<1/q^2$，所以这个相位在 $[U,2U]$ 上的实部至少为 $31/32$。其余比值的频差保持固定正距离。由于 $|P|\le1/8$，贝塞尔级数从六次项起的余差小于上述四次近共振项的九分之一（以未乘相位的系数计）。于是对充分大的 $q$ 及全部 $1\le r\le2$，有
+
+$$
+\operatorname{Re}\Phi_P(r;U,2U)\ge \frac{r^4b^4}{32}U.
+$$
+
+因此，即使最大指标只有 $O_\lambda(\sqrt U)$，而且振幅有一致上界，固定半径上的加权绝对积分仍可达到 $U$ 量级。这个例子的高指标系数固定为 $b$。实际 $\zeta M$ 的固定半径估计仍待建立。沿乘积展开的路线，首先需要估计实际算术权下的四次近共振，并控制更高项和幅度尾部。[四项构造、复算与充分条件](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7245068745)
 
 即使二次矩在每个右闭窗中都很小，一次矩仍可达到 $U\log L_U/L_U$ 量级（合成谱，`ARGUED`）。令 $P=2\pi/\lambda$、$t_j=jP$、$d_j=4\log\log t_j/\log t_j$。从此后恒有 $d_j<1/2$ 的指标起，在每个周期末端放一对偏移 $\pm d_j$，两点均在临界带内。在 $t_j-P/2$ 处放两对偏移 $\pm d_j/\sqrt{2}$，相位与末端相反。完整周期的二次矩恰为零，一次矩却为 $(1-\sqrt{2})d_j+a$，只要两组正偏移都大于 $a$。于是二进窗内的二次矩只剩边界贡献，而 $M_{1/L_U}(U,2U)\sim-4(\sqrt{2}-1)U\log L_U/(P L_U)$。用带限核补偿这些偏轴点，可同时保留光滑计数、Selberg 型密度、同频带权硬窗首项和固定无素幂频带的平滑显式公式读数。[构造与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240412364)
 

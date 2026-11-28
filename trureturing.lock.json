@@ -30608,6 +30608,45 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe": {
+      "module": "D5/S3/Zeros/GRH/New/Heights/Heights",
+      "name": "HeightLe",
+      "kind": "def",
+      "statement_id": "sha256:ad039d87c6b1c460474b4dc627daad87020183ff9eca3a828c9b72d6f036538c",
+      "line": 35,
+      "signature": "def HeightLe c (y : _ → ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.nonneg": {
+      "module": "D5/S3/Zeros/GRH/New/Heights/Heights",
+      "name": "HeightLe.nonneg",
+      "kind": "theorem",
+      "statement_id": "sha256:ad039d87c6b1c460474b4dc627daad87020183ff9eca3a828c9b72d6f036538c",
+      "line": 79,
+      "signature": "lemma HeightLe.nonneg (h : HeightLe c 1) : 0 ≤ c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Heights/OneDeterminant.one_determinant": {
+      "module": "D5/S3/Zeros/GRH/New/Heights/OneDeterminant",
+      "name": "one_determinant",
+      "kind": "theorem",
+      "statement_id": "sha256:07c2ab4f4872012293f6f9f46d0a685120d4831da0a998d7cb3fc7e4d8ede076",
+      "line": 143,
+      "signature": "lemma one_determinant {θ : _ → Θ} {H : Θ → Type} [∀ ϑ, NormedAddCommGroup (H ϑ)] [∀ ϑ, InnerProductSpace ℂ (H ϑ)] (u : ∀ ϑ, W →ₗ[ℂ] H ϑ) {o} (hu : (⇑(u o)).Injective) [Fintype S] {x : S → W} (i : LinearIndependent ℂ x) (hk : finrank ℂ W = card S) {α δ g} (hα : ∀ σ : ℂ ≃+* ℂ, ‖σ (gram ℂ (u o ∘ x)).det‖ ≤ Real.exp α) {γ : _ → ℂ} (γ0 : ∀ ι, γ ι ≠ 0) (hγ : HeightLe g fun ι ↦ (‖γ ι‖ ^ 2 :)⁻¹) {e : ℕ → ℝ} (he : ∀ U, ∑ l ∈ U, e l ≤ δ) (Λ : ∀ ι : PrimePadicIso, (ℂ →+* ℂ_[ι.1]) → Set (H (θ ι))) (k : ℕ) (w : ∀ ι j, ∀ x ∈ Λ ι (j.comp (starRingEnd ℂ)), ∀ y ∈ Λ ι j, ‖j ⟪x, y⟫_ℂ‖ ≤ 1) (l : ∀ ι j, ∃ m, Real.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization.FixedLineLocalization": {
       "module": "D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization",
       "name": "D5.S3.Zeros.SymmetricPolynomial.FullSymmetryNonlocalization.FixedLineLocalization",

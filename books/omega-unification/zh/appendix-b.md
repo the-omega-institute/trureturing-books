@@ -42,7 +42,70 @@
 
 本书对每一条定理、数值区间、模型构造与开放目标均执行严格六层划界。各层之间实行**单向不可越级原则**：Arb 高精度区间认证、上游独立 `Init` 重放或外部 RH 形式化里程碑均不会自动把 `ARGUED`、`NUM`、`MODEL` 或 `OPEN` 条目抬升为本书所钉提交上的 `LEAN ✓` 冻结定理。
 
-下面的谱例子把“计算正确”与“独立证明正性”分开：[第三章 §3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的凯莱判据可以用有限维负惯性指数精确读出，但矩阵本身仍由实际零点构造。
+[第三章的 theta 提升](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)需要另一种证据接口：复内积给出体积，有限素数处的整性把体积比变成算术高度。这里的高度不是非负范数。
+
+指标 $\iota=(\ell,\iota_\ell)$ 遍历 `PrimePadicIso`：$\ell$ 为素数，$\iota_\ell:\mathbb C\simeq\overline{\mathbb Q}_\ell$ 为域同构。库中的 [`HeightLe(c,z)`](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe) 表示存在 $H\ne0$、$\alpha\in\mathbb R$、$e:\mathbb N\to\mathbb R$，使
+
+$$
+\begin{aligned}
+|\sigma H|&\le e^\alpha&& (\sigma\in\operatorname{Aut}\mathbb C),\\
+|\iota_\ell(H z_\iota)|_\ell&\le e^{e_\ell}&& (\text{每个 }\iota),\\
+\alpha+\sum_{\substack{\ell<M\\\ell\ \mathrm{prime}}}e_\ell&\le c&& (M\text{ 充分大}).
+\end{aligned}
+$$
+
+$e_\ell$ 不要求非负。例如常值族 $z_\iota=2$ 可取 $H=1/2$、$\alpha=-\log2$、$e_\ell=0$，得到负的高度上界（手工代入，`ARGUED`）。乘积公式的非负性适用于下面的恒等族 $1$。
+
+::: {.theorem #thm-ou-appb-volume-height title="一个行列式的高度界与乘积公式" lean="D5/S3/Zeros/GRH/New/Heights/OneDeterminant.one_determinant D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.nonneg"}
+设 $W$ 为有限维复内积空间，$x:S\to W$ 为有限指标的基，$H_\vartheta$ 为复内积空间，$u_\vartheta:W\to H_\vartheta$ 为复线性映射，且 $u_o$ 单射。给定 $\theta:\operatorname{PrimePadicIso}\to\Theta$，记 $\nu_\vartheta=\operatorname{normDet}(u_\vartheta)$，采用库中的内积体积归一化。设 $\alpha,\delta,g\in\mathbb R$、$k\in\mathbb N$，满足：
+
+1. 对每个 $\sigma\in\operatorname{Aut}\mathbb C$，$|\sigma\det\operatorname{Gram}(u_o\circ x)|\le e^\alpha$。
+2. $\gamma_\iota\ne0$，且 $\operatorname{HeightLe}(g,(|\gamma_\iota|^{-2})_\iota)$，其中实数嵌入复数。存在 $e:\mathbb N\to\mathbb R$，对每个有限集 $U\subset\mathbb N$ 都有 $\sum_{\ell\in U}e_\ell\le\delta$。
+3. 对每个 $\iota$ 与环同态 $j:\mathbb C\to\mathbb C_\ell$（$\mathbb C_\ell$ 为 $\overline{\mathbb Q}_\ell$ 的完备化），给定集合 $\Lambda_{\iota,j}\subset H_{\theta(\iota)}$。若 $a\in\Lambda_{\iota,j\circ\mathrm{conj}}$、$b\in\Lambda_{\iota,j}$，则 $|j\langle a,b\rangle|_\ell\le1$。
+4. 对每个 $\iota,j$，存在复矩阵 $M_{\iota,j}\in\mathbb C^{S\times S}$，其每行给出的 $\sum_{s\in S}(M_{\iota,j})_{rs}u_{\theta(\iota)}x_s$ 都属于 $\Lambda_{\iota,j}$，且
+
+   $$
+   |j\det M_{\iota,j}|_\ell\ge e^{-e_\ell}|j\gamma_\iota|_\ell^k.
+   $$
+
+则
+
+$$
+\operatorname{HeightLe}\left(\alpha+2\delta+kg,
+\left(\frac{\nu_{\theta(\iota)}^2}{\nu_o^2}\right)_\iota\right).
+$$
+
+此外，对任意实数 $c$，$\operatorname{HeightLe}(c,1)\Rightarrow0\le c$。
+:::
+
+::: proof
+以未扭曲 Gram 行列式作辅助数；基与单射性保证它非零。分别在 $j$ 与 $j\circ\mathrm{conj}$ 下重组向量，混合配对的整性给出重组后 Gram 行列式的局部范数至多为 $1$。两个重组矩阵的行列式下界产生 $2e_\ell$ 的代价，$\gamma$ 的归一化产生 $kg$；同一源基的体积因子在比值中抵消。最后一款把辅助数放进数域，对其范数应用有理数乘积公式。完整证明由 Lean 内核检查。
+:::
+
+**Theorem C 如何使用这个接口？** 以下追踪固定版本的外部源码，最后的代数整理是手工推导（`ARGUED`）。在 [`New/Endgame/LongForms.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean) 中，在完整 `Data` 与尺度假设下，令 $D=\operatorname{rowDim}$、$h=\operatorname{mainHeight}$、$B=\operatorname{logB}\cdot\operatorname{budget}$。取 $n\ge(1-4/b^2)D$ 个独立行，要求 `IndexLe(y,δ)`，且未扭曲提升的平方余体积对所有复共轭均不超过 $e^V$。[`IndexLe` 的定义](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L130)要求对每个素数、每个局部嵌入与每个模数和 $\ell$ 互素的允许扭曲，都有一个整矩阵把行组合的提升送入整形式，且其行列式范数至少为 $e^{-e_\ell}$；矩阵可随扭曲而变，只有复处的格子数据不够。
+
+`heightLe_volume_rows` 用粗行补成基，再调用上述行列式界；`heightLe_volume_ratio_sq` 则汇总各次提升的高度界。对满足完整 `IsFitFamily` 条件的辅助扭曲，非零体积比 $Z_\iota=\mathfrak z(\theta_\iota)/\mathfrak z(1)$ 满足
+
+$$
+\begin{aligned}
+\operatorname{HeightLe}(V+2\delta+Db,Z),\\
+\operatorname{HeightLe}(2D(2B-h),Z^{-2}).
+\end{aligned}
+$$
+
+高度在乘积中相加，平方使上界加倍。由 $Z^2Z^{-2}=1$，乘积公式给出
+
+$$
+\begin{aligned}
+0&\le2(V+2\delta+Db)+2D(2B-h),\\
+D(h-2B-b)&\le V+2\delta,\\
+D(h-3B)&\le V+2\delta\qquad(b\le B).
+\end{aligned}
+$$
+
+最后一行就是 `integral_forms_long` 的“整形式必须长”。这两个高度输入与 Theorem C 的完整应用在此属于外部源码证据，不沿用上方定理盒的徽章。即使最终只取经典 $\zeta$，原证明仍构造带合适同余与分母界的辅助扭曲、控制单次提升的 Hecke 特殊值比，并支付补基与归一化代价；目标狄利克雷特征取平凡并不会自动删除它们。
+
+转回零点谱，下面的例子把“计算正确”与“独立证明正性”分开：[第三章 §3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 的凯莱判据可以用有限维负惯性指数精确读出，但矩阵本身仍由实际零点构造。
 
 ::: {.theorem #thm-ou-appb-mirror-gram-inertia title="有限镜像奇子空间的 Gram 惯性" lean="D5/S3/Midline/Cayley/FiniteMirrorKreinGramInertia.canonical_zeta_finite_mirror_gram_inertia"}
 取库中无外部参数的典范表示 `zetaZeroData`，记其互异非平凡零点为 $\rho_n$、解析重数为 $m_n>0$。同高镜像指标置换 $\sigma$ 保持重数并满足 $\rho_{\sigma(n)}=1-\overline{\rho_n}$。对任意 $T\in\mathbb R$，定义

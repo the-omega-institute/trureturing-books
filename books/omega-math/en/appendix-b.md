@@ -389,7 +389,160 @@ $$
               -v'(s)\frac{s-1}{s^2}\right).
 $$
 
+**Choosing the witness direction from the complete target moments (manual derivation).** The first moment can help choose the witness rather than being charged entirely as error. Assume that $s=1/2+i\gamma$ is an actual zero of multiplicity at least $2$, and retain the annihilation assumptions for the actual approximation space above. Use only the first two normalized jets at this zero. Set
+
+$$
+\begin{aligned}
+D&=1/4+\gamma^2,\qquad b=\widetilde b_s,\qquad h=\gamma/D,\\
+A&=\frac{v'(s)}{v(s)}-\frac3{2D},\qquad
+z=\frac{\widetilde\beta_{s,1}}{Lb}=-\frac{A+ih}{L},\qquad
+p=b\begin{pmatrix}1\\z\end{pmatrix}.
+\end{aligned}
+$$
+
+Here $A$ is real: differentiating $|v(s)|=1$ along the critical line gives $v'(s)/v(s)\in\mathbb R$. Substituting $F'/F=1/(s-1)-2/s$ into the preceding formula then gives the expression for $z$. Since $|b|^2=1/D$, the vector $p$ is nonzero. The principal Gram matrix in two dimensions and its inverse are
+
+$$
+H_2=\begin{pmatrix}1&1/2\\1/2&1/3\end{pmatrix},\qquad
+H_2^{-1}=\begin{pmatrix}4&-6\\-6&12\end{pmatrix}.
+$$
+
+Choose coefficients depending on $L$ by $w=H_2^{-1}p=b(4-6z,-6+12z)^{\mathsf T}$. Then
+
+$$
+\begin{aligned}
+M_L=w^*H_2w=w^*p
+ &=\frac{4-12\operatorname{Re}z+12|z|^2}{D}\\
+ &=\frac1D\left(4+\frac{12A}{L}
+                  +\frac{12(A^2+h^2)}{L^2}\right)>0.
+\end{aligned}
+$$
+
+The scope of optimality is explicit. The first leading principal minor of $H_2$ is $1$ and its determinant is $1/12$, so it is positive definite. Applying Cauchy–Schwarz in the inner product $\langle a,c\rangle_{H_2}=a^*H_2c$ gives
+
+$$
+\sup_{a\in\mathbb C^2\setminus\{0\}}
+ \frac{|a^*p|^2}{a^*H_2a}=p^*H_2^{-1}p=M_L,
+$$
+
+with equality exactly when $a$ is a nonzero complex multiple of $w$. The same ratio for the fixed direction $a=b(4,-6)^{\mathsf T}$ is $D^{-1}(4-12\operatorname{Re}z+9|z|^2)$, so using the complete target moments adds exactly $3|z|^2/D$. This comparison concerns the exact principal model.
+
+The actual certificate must retain errors on the entire half-line. Write $B_k=\widetilde B_{(s,k)}(L)$ and $Q_{kl}=\widetilde Q_{(s,k),(s,l)}(L)$, and set
+
+$$
+\begin{aligned}
+E(w)&=|w_0|^2Q_{00}+2|w_0||w_1|Q_{01}+|w_1|^2Q_{11},\\
+T(w)&=|w_0|B_0+|w_1|B_1/L,\qquad
+W=w_0\widetilde X_{s,0}+w_1\widetilde X_{s,1}.
+\end{aligned}
+$$
+
+The entrywise budgets above give $|\|W\|^2-M_L|\le E(w)$ and $|\sqrt L\langle W,g\rangle-M_L|\le T(w)$. Together with $W\in V_L^\perp$, they yield
+
+$$
+L\,\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{M_L-T(w),0\}^2}{M_L+E(w)}.
+$$
+
+A lower bound for the first moment also suffices to choose a direction. If $0\le a\le A$ has been proved, replace $z$ by $z_a=-(a+ih)/L$ and set $p_a=b(1,z_a)^{\mathsf T}$, $w_a=H_2^{-1}p_a$ and $M_L(a)=p_a^*H_2^{-1}p_a$. The actual principal target remains $p$, but direct expansion gives
+
+$$
+\operatorname{Re}(w_a^*p)
+ =M_L(a)+\frac{(6+12a/L)(A-a)}{DL}\ge M_L(a).
+$$
+
+Thus the preceding certificate remains valid with $M_L(a),E(w_a),T(w_a)$ replacing $M_L,E(w),T(w)$; take the real part of the target pairing in the proof. The unknown nonnegative difference $A-a$ need not be charged as another error. The tail moment $65$ in $Q_{kl}$ and the cutoff remainder in $B_k$ are retained. Choosing the optimal principal direction does not establish optimality for the perturbed arithmetic Gram matrix, nor guarantee that the complete certificate improves on the fixed direction at every finite scale.
+
 Removing lower terms from the Gram principal part therefore leaves higher target moments and couplings between distinct frequencies to control. This is a change of basis within the same jet space; the resulting scalar witness need not have a smaller complete error bound. For a fixed finite family, $\widetilde E,\widetilde T=O(L^{-1})$ still holds. Numerical use still requires bounds on inverse-multiplier derivatives, remainder constants and frequency gaps; neither simplicity nor uniformity over all heights follows.
+
+**Parity blocks for conjugate double zeros (manual derivation).** Discarding the different-frequency block at conjugate zeros loses finite-scale information that can be retained exactly. Assume that $s_\pm=1/2\pm i\gamma$, $\gamma>0$, are actual zeros of multiplicity at least $2$, retaining the annihilation relations above and $L\ge1$. Put $a=\gamma L$ and $X_{\pm,k}=\widetilde X_{s_\pm,k}$ for $k=0,1$. Their exact Gram principal part is the Gram matrix of $x^ke^{\pm iax}$ in $L^2(0,1)$. Center the interval at $y=x-1/2$ by the invertible change of actual vectors
+
+$$
+\begin{aligned}
+Z_{\pm,0}&=e^{\mp ia/2}X_{\pm,0},&
+Z_{\pm,1}&=e^{\mp ia/2}(X_{\pm,1}-X_{\pm,0}/2),\\
+C_k&=(Z_{+,k}+Z_{-,k})/2,&
+S_k&=(Z_{+,k}-Z_{-,k})/(2i).
+\end{aligned}
+$$
+
+The corresponding principal functions are $y^k\cos(ay)$ and $y^k\sin(ay)$. In the order $(C_0,S_1,S_0,C_1)$, the first pair is even and the second odd, so the **principal** Gram matrix splits exactly as $P=P_{\mathrm e}\oplus P_{\mathrm o}$. Write
+
+$$
+\begin{aligned}
+c(a)&=\frac{\sin a}{a},\\
+d(a)&=\frac{\sin a-a\cos a}{2a^2},\\
+e(a)&=\frac{\sin a}{4a}+\frac{\cos a}{2a^2}
+                         -\frac{\sin a}{2a^3}.
+\end{aligned}
+$$
+
+The two real symmetric blocks are
+
+$$
+\begin{aligned}
+P_{\mathrm e}&=\frac12
+ \begin{pmatrix}1+c(a)&d(a)\\d(a)&1/12-e(a)\end{pmatrix},\\
+P_{\mathrm o}&=\frac12
+ \begin{pmatrix}1-c(a)&d(a)\\d(a)&1/12+e(a)\end{pmatrix}.
+\end{aligned}
+$$
+
+The full integration needs only three moments: $\int_{-1/2}^{1/2}\cos(2ay)\,dy=c(a)$, differentiation in $a$ gives $\int y\sin(2ay)\,dy=-c'(a)/2=d(a)$, and a second derivative gives $\int y^2\cos(2ay)\,dy=-c''(a)/4=e(a)$. The trigonometric square identities and $\int y^2dy=1/12$ give every block entry; mixed even-odd integrals vanish. Both blocks are positive definite for every $a>0$. A linear dependence between the two even functions has zero coefficients by evaluating the function and its second derivative at $y=0$. For the odd pair, the first and third derivatives at $0$ give a coefficient matrix of determinant $-2a^3\ne0$. A nonzero continuous function has strictly positive squared integral, so this function independence proves positive definiteness.
+
+**Targets and actual errors in the same coordinates.** Put $b=\widetilde\beta_{s_+,0}$ and retain the complete first target moment:
+
+$$
+p_0=e^{ia/2}b,\qquad
+p_1=e^{ia/2}\left(\frac{\widetilde\beta_{s_+,1}}L-\frac b2\right).
+$$
+
+The multiplier satisfies $v(\overline s)=\overline{v(s)}$, as does the rational target function $F$, so $\widetilde\beta_{s_-,k}=\overline{\widetilde\beta_{s_+,k}}$. Conjugate-linearity in the first slot gives a minus sign for the sine coordinates. The two real target columns are precisely
+
+$$
+q_{\mathrm e}=
+ \begin{pmatrix}\operatorname{Re}p_0\\-\operatorname{Im}p_1\end{pmatrix},
+\qquad
+q_{\mathrm o}=
+ \begin{pmatrix}-\operatorname{Im}p_0\\\operatorname{Re}p_1\end{pmatrix}.
+$$
+
+For example, the principal part of $\sqrt L\langle S_k,g\rangle$ is $i(p_k-\overline p_k)/2=-\operatorname{Im}p_k$. This uses conjugacy of the target principal parts, without requiring reflection symmetry of the actual remainders. Set
+
+$$
+\begin{aligned}
+z_{\mathrm e}&=P_{\mathrm e}^{-1}q_{\mathrm e},&
+z_{\mathrm o}&=P_{\mathrm o}^{-1}q_{\mathrm o},\\
+M&=q_{\mathrm e}^{\mathsf T}P_{\mathrm e}^{-1}q_{\mathrm e}
+  +q_{\mathrm o}^{\mathsf T}P_{\mathrm o}^{-1}q_{\mathrm o}>0.
+\end{aligned}
+$$
+
+Here $b\ne0$, so $q_{\mathrm e},q_{\mathrm o}$ cannot both vanish. Each inverse uses only the formula
+$\begin{pmatrix}u&v\\v&w\end{pmatrix}^{-1}
+=(uw-v^2)^{-1}\begin{pmatrix}w&-v\\-v&u\end{pmatrix}$.
+Use the real coefficients $z=(z_{\mathrm e},z_{\mathrm o})$ on the actual vectors $(C_0,S_1,S_0,C_1)$ to obtain a witness $W$, and put $q=(q_{\mathrm e},q_{\mathrm o})$. Substitute the displayed change of basis back to write $W=\sum_{\sigma=\pm}\sum_{k=0}^1w_{\sigma,k}X_{\sigma,k}$ with the resulting original-coordinate coefficients. Use the original budgets directly:
+
+$$
+\begin{aligned}
+E&=\sum_{\sigma,k,\tau,l}|w_{\sigma,k}|\,|w_{\tau,l}|\,
+       \widetilde Q_{(s_\sigma,k),(s_\tau,l)}(L),\\
+T&=\sum_{\sigma,k}|w_{\sigma,k}|\,
+       \frac{\widetilde B_{(s_\sigma,k)}(L)}{L^k}.
+\end{aligned}
+$$
+
+Then $|\|W\|^2-M|\le E$ and $|\sqrt L\langle W,g\rangle-M|\le T$: the principal identities are $z^{\mathsf T}Pz=M$ and $z^{\mathsf T}q=M$, and triangle inequalities bound the remainders. Every actual vector remains in $V_L^\perp$, so the same Cauchy–Schwarz argument gives
+
+$$
+L\operatorname{dist}(g,V_L)^2
+ \ge\frac{\max\{M-T,0\}^2}{M+E}.
+$$
+
+For the exact principal model and every nonzero complex column $h$, Cauchy–Schwarz in the positive definite inner product gives
+$|h^*q|^2/(h^*Ph)\le q^*P^{-1}q=M$, with equality at $h=P^{-1}q$. This is optimality for the **principal model** only: the actual Gram matrix's mixed parity blocks need not vanish. All such errors and the tail moment $65$ remain in $E$, and the cutoff errors remain in $T$.
+For fixed $\gamma$ as $L\to\infty$, we have $c,d,e\to0$ and $p_1+p_0/2=O(L^{-1})$, hence
+$M=2|p_0|^2+24|p_1|^2+o(1)\to8/(1/4+\gamma^2)$, recovering the squared-multiplicity cost of two double zeros. Both blocks become singular as $a\to0$, so pointwise invertibility supplies no uniform stability. This derivation provides no arithmetic approximation-rate upper bound; simplicity remains open.
 
 **The sign and height of the first target moment (manual derivation).** At a zero of multiplicity at least $2$, the endpoint-evaluation witness using the first two jets has coefficients $(4,-6)$. A known sign for the first target moment lets us retain it in the pairing instead of charging its full modulus as a loss. Let $s=1/2+i\gamma$, $|\gamma|\ge14$, and write
 

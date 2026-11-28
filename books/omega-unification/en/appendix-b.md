@@ -42,7 +42,70 @@ For rapid equation lookup across volumes, the table below summarizes recurring m
 
 Every theorem, interval bound, effective construction, and open target across the monograph is strictly assigned to one of six epistemic tiers governed by a **strict non-escalation rule**: neither Arb ball enclosures, nor standalone upstream `Init` replays, nor external RH formalizations automatically elevate an `ARGUED`, `NUM`, `MODEL`, or `OPEN` claim into a pinned `LEAN ✓` frozen theorem.
 
-The following spectral example separates an exact calculation from an independent positivity proof: the Cayley criterion in [Chapter 3, Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) admits a finite negative-index test, but the matrix itself is still built from the actual zeros.
+[The theta lifts in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) need another evidence interface: complex inner products give volumes, and integrality at finite primes turns volume ratios into arithmetic heights. This height is not a nonnegative norm.
+
+The index $\iota=(\ell,\iota_\ell)$ ranges over `PrimePadicIso`: $\ell$ is prime and $\iota_\ell:\mathbb C\simeq\overline{\mathbb Q}_\ell$ is a field isomorphism. The library's [`HeightLe(c,z)`](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe) means that some $H\ne0$, $\alpha\in\mathbb R$, and $e:\mathbb N\to\mathbb R$ satisfy
+
+$$
+\begin{aligned}
+|\sigma H|&\le e^\alpha&& (\sigma\in\operatorname{Aut}\mathbb C),\\
+|\iota_\ell(H z_\iota)|_\ell&\le e^{e_\ell}&& (\text{every }\iota),\\
+\alpha+\sum_{\substack{\ell<M\\\ell\ \mathrm{prime}}}e_\ell&\le c&& (M\text{ sufficiently large}).
+\end{aligned}
+$$
+
+The $e_\ell$ need not be nonnegative. For example, the constant family $z_\iota=2$ admits $H=1/2$, $\alpha=-\log2$, and $e_\ell=0$, giving a negative height bound (manual substitution, `ARGUED`). The product formula's nonnegativity applies to the constant family $1$ below.
+
+::: {.theorem #thm-ou-appb-volume-height title="One-Determinant Height Bound and the Product Formula" lean="D5/S3/Zeros/GRH/New/Heights/OneDeterminant.one_determinant D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.nonneg"}
+Let $W$ be a finite-dimensional complex inner-product space, $x:S\to W$ a basis indexed by a finite set, $H_\vartheta$ complex inner-product spaces, and $u_\vartheta:W\to H_\vartheta$ complex-linear maps, with $u_o$ injective. Given $\theta:\operatorname{PrimePadicIso}\to\Theta$, write $\nu_\vartheta=\operatorname{normDet}(u_\vartheta)$ with the library's inner-product volume normalization. Let $\alpha,\delta,g\in\mathbb R$ and $k\in\mathbb N$, and assume:
+
+1. For every $\sigma\in\operatorname{Aut}\mathbb C$, $|\sigma\det\operatorname{Gram}(u_o\circ x)|\le e^\alpha$.
+2. $\gamma_\iota\ne0$ and $\operatorname{HeightLe}(g,(|\gamma_\iota|^{-2})_\iota)$, with real numbers embedded in $\mathbb C$. There is $e:\mathbb N\to\mathbb R$ such that $\sum_{\ell\in U}e_\ell\le\delta$ for every finite $U\subset\mathbb N$.
+3. For every $\iota$ and ring homomorphism $j:\mathbb C\to\mathbb C_\ell$, where $\mathbb C_\ell$ is the completion of $\overline{\mathbb Q}_\ell$, take sets $\Lambda_{\iota,j}\subset H_{\theta(\iota)}$. Whenever $a\in\Lambda_{\iota,j\circ\mathrm{conj}}$ and $b\in\Lambda_{\iota,j}$, require $|j\langle a,b\rangle|_\ell\le1$.
+4. For every $\iota,j$, there is a complex matrix $M_{\iota,j}\in\mathbb C^{S\times S}$ whose row combinations $\sum_{s\in S}(M_{\iota,j})_{rs}u_{\theta(\iota)}x_s$ all belong to $\Lambda_{\iota,j}$, and
+
+   $$
+   |j\det M_{\iota,j}|_\ell\ge e^{-e_\ell}|j\gamma_\iota|_\ell^k.
+   $$
+
+Then
+
+$$
+\operatorname{HeightLe}\left(\alpha+2\delta+kg,
+\left(\frac{\nu_{\theta(\iota)}^2}{\nu_o^2}\right)_\iota\right).
+$$
+
+Also, for every real $c$, $\operatorname{HeightLe}(c,1)\Rightarrow0\le c$.
+:::
+
+::: proof
+Use the untwisted Gram determinant as the auxiliary number; the basis and injectivity make it nonzero. Recombine vectors separately at $j$ and $j\circ\mathrm{conj}$. Integrality of the mixed pairings bounds the local norm of the recombined Gram determinant by $1$. The two determinant lower bounds cost $2e_\ell$, and the normalization by $\gamma$ costs $kg$; the source-basis volume cancels in the ratio. For the last assertion, place the auxiliary number in a number field and apply the rational product formula to its norm. The full proof is checked by the Lean kernel.
+:::
+
+**How does Theorem C use this interface?** The following traces the external source at a fixed revision; the final algebra is a manual derivation (`ARGUED`). In [`New/Endgame/LongForms.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean), under the full `Data` and scale assumptions, put $D=\operatorname{rowDim}$, $h=\operatorname{mainHeight}$, and $B=\operatorname{logB}\cdot\operatorname{budget}$. Take $n\ge(1-4/b^2)D$ independent rows, require `IndexLe(y,δ)`, and bound the squared covolume of their untwisted lifts by $e^V$ at every complex conjugate. [The definition of `IndexLe`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L130) requires, for every prime, local embedding, and allowed twist of modulus coprime to $\ell$, an integral matrix making the lifts of the row combinations integral, with determinant norm at least $e^{-e_\ell}$. The matrix may depend on the twist; complex lattice data alone do not suffice.
+
+`heightLe_volume_rows` completes the family to a basis with crude rows and invokes the determinant bound above; `heightLe_volume_ratio_sq` combines the single-lift height bounds. For auxiliary twists satisfying the full `IsFitFamily` conditions, the nonzero volume ratios $Z_\iota=\mathfrak z(\theta_\iota)/\mathfrak z(1)$ satisfy
+
+$$
+\begin{aligned}
+\operatorname{HeightLe}(V+2\delta+Db,Z),\\
+\operatorname{HeightLe}(2D(2B-h),Z^{-2}).
+\end{aligned}
+$$
+
+Height bounds add in products, and squaring doubles the bound. Since $Z^2Z^{-2}=1$, the product formula gives
+
+$$
+\begin{aligned}
+0&\le2(V+2\delta+Db)+2D(2B-h),\\
+D(h-2B-b)&\le V+2\delta,\\
+D(h-3B)&\le V+2\delta\qquad(b\le B).
+\end{aligned}
+$$
+
+The last line is `integral_forms_long`: integral forms are long. The two height inputs and the full application of Theorem C are external source evidence here; they do not inherit the theorem box's badge. Even when the final target is classical $\zeta$, the existing proof still constructs auxiliary twists with suitable congruence and denominator bounds, controls single-lift Hecke special-value ratios, and pays basis-completion and normalization costs. Taking the target Dirichlet character to be trivial does not automatically remove these inputs.
+
+Returning to the zero spectrum, the following example separates an exact calculation from an independent positivity proof: the Cayley criterion in [Chapter 3, Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) admits a finite negative-index test, but the matrix itself is still built from the actual zeros.
 
 ::: {.theorem #thm-ou-appb-mirror-gram-inertia title="Gram Inertia of the Finite Mirror-Odd Sector" lean="D5/S3/Midline/Cayley/FiniteMirrorKreinGramInertia.canonical_zeta_finite_mirror_gram_inertia"}
 Use the library's parameter-free canonical presentation `zetaZeroData`, with distinct nontrivial zeros $\rho_n$ and analytic multiplicities $m_n>0$. The same-height mirror permutation $\sigma$ preserves multiplicities and satisfies $\rho_{\sigma(n)}=1-\overline{\rho_n}$. For every $T\in\mathbb R$, define
