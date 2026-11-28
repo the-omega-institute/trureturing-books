@@ -861,67 +861,76 @@ $$
 
 The first-order correction contributes positively to this witness's numerator; taking absolute values of each target moment before applying the triangle inequality would charge it as a loss. All other errors remain: $Q_{kl}$ includes the tail moment $65$, $B_k$ includes the cutoff remainder, and both still depend on the actual jets' height constants. This signed estimate supplies no arithmetic approximation-rate upper bound and excludes no multiple zero; it strengthens a lower bound under the stated annihilation hypotheses.
 
-**A common certificate for separated conjugate double-zero families (manual derivation).** Distance lower bounds from several zeros cannot simply be added: all jets must annihilate the same approximation space, and one common witness must be estimated. Take a finite nonempty family of distinct positive heights $\gamma_j\ge14$, and assume that every $1/2\pm i\gamma_j$ is an actual zero of multiplicity at least $2$. Let $r$ label all signed heights $\gamma_r\in\{\pm\gamma_j\}$, put $\Delta=\min_{r\ne s}|\gamma_r-\gamma_s|>0$, $D_r=1/4+\gamma_r^2$, $b_r=\widetilde b_{1/2+i\gamma_r}$, and retain $\widetilde X_{r,k}\in V_L^\perp$, $L\ge1$. Use the same endpoint polynomial and actual witness:
+**Mixed jet depths: the finite Li baseline and derivative surplus (manual derivation).** Distance lower bounds cannot simply be added: all jets must annihilate the same approximation space. Take a finite nonempty family of distinct positive heights $\gamma_j\ge14$ such that every $1/2\pm i\gamma_j$ is an actual zero, and label all signed heights by $r$. Choose conjugation-invariant depths $n_r\in\{1,2\}$ not exceeding the actual multiplicities. Set $\Delta=\min_{r\ne s}|\gamma_r-\gamma_s|>0$, $D_r=1/4+\gamma_r^2$, $b_r=\widetilde b_{1/2+i\gamma_r}$ and $L\ge1$. Retain $\widetilde X_{r,k}\in V_L^\perp$ for every used jet. Define
 
 $$
-q(x)=4-6x,\qquad W=\sum_rb_r(4\widetilde X_{r,0}-6\widetilde X_{r,1}),\qquad
-K=4\sum_r|b_r|^2=8\sum_j\frac1{1/4+\gamma_j^2}.
+\begin{aligned}
+p_r(x)&=1\quad(n_r=1),\qquad p_r(x)=4-6x\quad(n_r=2),\\
+W&=\sum_{n_r=1}b_r\widetilde X_{r,0}
+ +\sum_{n_r=2}b_r(4\widetilde X_{r,0}-6\widetilde X_{r,1}),\\
+K&=\sum_r\frac{n_r^2}{D_r}=\mathcal B+\mathcal P,\qquad
+\mathcal B=\sum_r\frac{n_r}{D_r},\quad
+\mathcal P=2\sum_{n_r=2}\frac1{D_r}.
+\end{aligned}
 $$
 
-The classical separated-node Hilbert inequality supplies a cross-frequency bound whose constant does not grow with the number of zeros (Montgomery–Vaughan, *Hilbert's Inequality*, 1974, [10.1112/jlms/s2-8.1.73](https://doi.org/10.1112/jlms/s2-8.1.73)); here is the finite matrix proof needed. For finitely many $\delta$-separated real nodes $\Omega_r$, $\delta>0$, define real matrices $A_{rs}=1/(\Omega_r-\Omega_s)$ and $B_{rs}=A_{rs}^2$, both with zero diagonal, and set $a_r=\sum_sA_{rs}$, $h_r=\sum_sB_{rs}$, $R=\operatorname{diag}(a_r)$, $S=\operatorname{diag}(h_r)$. Partial fractions at three distinct nodes give the off-diagonal entry $(A^2)_{rs}=(a_r-a_s)/(\Omega_r-\Omega_s)-2/(\Omega_r-\Omega_s)^2$ and diagonal entry $-h_r$, hence
+With critical-line localization, use the [Burnol–Li identity in the companion volume](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/appendix-m.md#rem-appm-burnol-li-multiplicity-penalty). When $n_r$ equals the actual multiplicity at every selected zero, $\mathcal B$ is precisely that finite family's contribution to the Li mass $2\lambda_1=\sum_\rho m_\rho/|\rho|^2$, and $\mathcal P$ is its squared-minus-linear multiplicity penalty. Otherwise these are truncated-jet quantities; $\mathcal B$ must not be substituted for the full finite Li contribution. Both conjugate zeros occur in all sums.
+
+The classical separated-node Hilbert inequality supplies a bound independent of the number of zeros (Montgomery–Vaughan, *Hilbert's Inequality*, 1974, [10.1112/jlms/s2-8.1.73](https://doi.org/10.1112/jlms/s2-8.1.73)); here is the finite matrix proof needed. For finitely many real nodes $\Omega_r$ with separation at least $\delta>0$, define real matrices $A_{rs}=1/(\Omega_r-\Omega_s)$ and $B_{rs}=A_{rs}^2$, both with zero diagonal, and set $a_r=\sum_sA_{rs}$, $h_r=\sum_sB_{rs}$, $R=\operatorname{diag}(a_r)$, $S=\operatorname{diag}(h_r)$. Partial fractions at three distinct nodes give $(A^2)_{rs}=(a_r-a_s)/(\Omega_r-\Omega_s)-2/(\Omega_r-\Omega_s)^2$ off the diagonal and $-h_r$ on it, hence
 
 $$
 A^2=RA-AR-S-2B.
 $$
 
-Since $A^*=-A$, its eigenvalues in an orthonormal eigenbasis are $i\tau$ with $\tau\in\mathbb R$. On a corresponding eigenvector $v$, the quadratic form of $RA-AR$ vanishes, so $\tau^2\|v\|^2=v^*Sv+2v^*Bv\le3\sum_rh_r|v_r|^2$; the last step uses $2|v_rv_s|\le|v_r|^2+|v_s|^2$. After sorting the nodes, the $n$th neighbor on either side is at distance at least $n\delta$, hence $h_r\le2\delta^{-2}\sum_{n\ge1}n^{-2}=\pi^2/(3\delta^2)$. The finite-dimensional spectral theorem gives $\|A\|\le\pi/\delta$, and in particular
+Since $A^*=-A$, its eigenvalues in an orthonormal eigenbasis are $i\tau$, $\tau\in\mathbb R$. On a corresponding eigenvector $v$, the commutator's quadratic form vanishes, so $\tau^2\|v\|^2=v^*Sv+2v^*Bv\le3\sum_rh_r|v_r|^2$, using $2|v_rv_s|\le|v_r|^2+|v_s|^2$. After sorting the nodes, the $n$th neighbor on either side is at distance at least $n\delta$, hence $h_r\le2\delta^{-2}\sum_{n\ge1}n^{-2}=\pi^2/(3\delta^2)$. The spectral theorem gives $\|A\|\le\pi/\delta$, including the bilinear bound $|u^*Av|\le(\pi/\delta)\|u\|\|v\|$.
 
-$$
-\left|\sum_{r\ne s}\frac{\overline{c_r}c_s}{\Omega_s-\Omega_r}\right|
- \le\frac\pi\delta\sum_r|c_r|^2.
-$$
-
-Take $\Omega_r=L\gamma_r$ and $f=q^2$. Integrate each off-diagonal integral $\int_0^1f(x)e^{i(\Omega_s-\Omega_r)x}dx$ by parts once, applying the bound at both endpoints and inside the remainder with $c_r=b_re^{i\Omega_rx}$. Its squared norm is always $\sum_r|b_r|^2$. Since $f(0)=16$, $f(1)=4$ and $\int_0^1|f'|=16+4=20$, the exact oscillatory principal model satisfies
-
-$$
-\left|\int_0^1\left|q(x)\sum_rb_re^{iL\gamma_rx}\right|^2dx-K\right|
- \le\frac{40\pi}{L\Delta}\sum_r|b_r|^2
- =\frac{10\pi}{L\Delta}K.
-$$
-
-Using the signed difference kernel avoids a dimension loss from absolute row sums of $1/|\gamma_r-\gamma_s|$. Actual remainders must still be summed over the whole zero family. Let $C_r=C_*(|\gamma_r|)$ and $D_r^{\rm tail}=D_*(|\gamma_r|)$ use the explicit kernel envelopes above: the small-interval remainder is at most $C_rt^2$, and the entire outer interval has envelope $D_r^{\rm tail}(1+\log t)^2/t$. Write
+Take $\Omega_r=L\gamma_r$, $d(x)=(b_rp_r(x))_r$, and $\alpha,\beta\ge0$ with $\alpha^2=\sum_{n_r=1}|b_r|^2$ and $\beta^2=\sum_{n_r=2}|b_r|^2$, so $K=\alpha^2+4\beta^2$. Integrate each off-diagonal oscillatory term by parts once. Phase conjugation preserves the matrix norm, so the two endpoints cost $\|d(0)\|^2+\|d(1)\|^2=2\alpha^2+20\beta^2$, while the differentiated profiles cost at most $2\int_0^1\|d\|\|d'\|\le12\alpha\beta+20\beta^2$, since $\|d\|\le\alpha+|4-6x|\beta$, $\|d'\|=6\beta$ and $\int_0^1|4-6x|dx=5/3$. Therefore
 
 $$
 \begin{aligned}
-S_0&=\sum_rD_r^{-1/2},\quad S_C=\sum_rC_rD_r^{-1/2},\quad
-S_D=\sum_rD_r^{\rm tail}D_r^{-1/2},\\
-\mathcal E&=100\left(\frac{4S_0S_C+S_C^2}{5}+65S_D^2\right),\\
-\mathcal T&=10C_0\left(\frac{14S_0}{25}+\frac{S_C}{5}\right).
+\left|\int_0^1\left|\sum_rb_rp_r(x)e^{iL\gamma_rx}\right|^2dx-K\right|
+ &\le\frac\pi{L\Delta}(2\alpha^2+12\alpha\beta+40\beta^2)\\
+ &\le\frac{11\pi}{L\Delta}K,
 \end{aligned}
 $$
 
-Indeed, for $k,l\in\{0,1\}$, the two principal/remainder integrals are at most $2C_s/5$ and $2C_r/5$, their remainder product at most $C_rC_s/5$, and the full tail at most $65D_r^{\rm tail}D_s^{\rm tail}$; the normalization denominator is at least $L$. Weighting by the coefficient sum $10|b_r|$ at each node gives Gram error $\mathcal E/L$. The target-cutoff error in each coordinate is at most $C_0[(2/5+4/(25L))e^{-5L/2}+C_re^{-5L}/5]$; after weighting, it is at most $\mathcal T e^{-5L/2}$. The real principal target pairing is $K+(6/L)\sum_r A(\gamma_r)/D_r\ge K$. Thus the same witness satisfies
+where the final difference is $(3\alpha-2\beta)^2\ge0$. Write $\chi=11$; if every depth is $1$ or every depth is $2$, respectively, the preceding bound allows $\chi=2$ or $\chi=10$. The latter recovers the conjugate double-zero family without weakening its constant. Using the signed difference kernel avoids a dimension loss from absolute inverse-gap row sums.
+
+Actual remainders still cover the whole family and the full half-line. Let $C_r=C_*(|\gamma_r|)$ and $D_r^{\rm tail}=D_*(|\gamma_r|)$ be the explicit kernel envelopes above, and put $\ell_r=1$ for $n_r=1$, $\ell_r=10$ for $n_r=2$. Thus $\ell_r|b_r|$ is the coefficient sum at node $r$. Define
 
 $$
 \begin{aligned}
-\|W\|^2&\le K\left(1+\frac{10\pi}{L\Delta}\right)+\frac{\mathcal E}{L},\\
-\sqrt L\operatorname{Re}\langle W,g\rangle&\ge K-\mathcal T e^{-5L/2},\\
+S_0&=\sum_r\ell_rD_r^{-1/2},\quad S_C=\sum_r\ell_rC_rD_r^{-1/2},\quad
+S_D=\sum_r\ell_rD_r^{\rm tail}D_r^{-1/2},\\
+\mathcal E&=\frac{4S_0S_C+S_C^2}{5}+65S_D^2,\qquad
+\mathcal T=C_0\left(\frac{14S_0}{25}+\frac{S_C}{5}\right).
+\end{aligned}
+$$
+
+For each used $k,l\in\{0,1\}$, the principal/remainder integrals are at most $2C_s/5$ and $2C_r/5$, the remainder product at most $C_rC_s/5$, and the full tail at most $65D_r^{\rm tail}D_s^{\rm tail}$; the normalization denominator is at least $L$. Weighting by the actual coefficients gives Gram error $\mathcal E/L$. Each target-cutoff error is at most $C_0[(2/5+4/(25L))e^{-5L/2}+C_re^{-5L}/5]$, giving total error at most $\mathcal T e^{-5L/2}$. The real principal target pairing is $K+(6/L)\sum_{n_r=2}A(\gamma_r)/D_r\ge K$. Consequently common annihilation and Cauchy–Schwarz give
+
+$$
+\begin{aligned}
+\|W\|^2&\le K\left(1+\frac{\chi\pi}{L\Delta}\right)+\frac{\mathcal E}{L},\qquad
+\sqrt L\operatorname{Re}\langle W,g\rangle\ge K-\mathcal T e^{-5L/2},\\
 L\operatorname{dist}(g,V_L)^2&\ge
 \frac{\max\{K-\mathcal T e^{-5L/2},0\}^2}
- {K(1+10\pi/(L\Delta))+\mathcal E/L}.
+ {K(1+\chi\pi/(L\Delta))+\mathcal E/L}\\
+&\ge\mathcal B+\mathcal P-
+ \frac{\chi\pi K/\Delta+\mathcal E}{L}-2\mathcal T e^{-5L/2}.
 \end{aligned}
 $$
 
-The last step again uses common annihilation and Cauchy–Schwarz, rather than adding separate pairwise lower bounds. An explicit sufficient scale is
+The last inequality uses $\max\{K-t,0\}^2/(K+e)\ge K-e-2t$ for $e,t\ge0$: when $t\le K$ the difference is $(e+t)^2/(K+e)$; when $t>K$ the right-hand side is negative. This retains the finite baseline with an additive error instead of losing a fixed fraction of it. If $\mathcal P>0$, an explicit sufficient scale retaining half the derivative surplus is
 
 $$
-L\ge\max\left\{1,\frac{40\pi}{\Delta},\frac{2\mathcal E}{K},
- \frac25\log\frac{16\mathcal T}{K}\right\}
+L\ge\max\left\{1,\frac{4(\chi\pi K/\Delta+\mathcal E)}{\mathcal P},
+ \frac25\log\frac{8\mathcal T}{\mathcal P}\right\}
 \quad\Longrightarrow\quad
-L\operatorname{dist}(g,V_L)^2\ge\frac{225}{448}K>\frac K2.
+L\operatorname{dist}(g,V_L)^2\ge\mathcal B+\frac{\mathcal P}{2}.
 $$
 
-At that scale the denominator is at most $7K/4$ and the numerator at least $(15K/16)^2$. For a fixed finite family, the complete certificate tends to $K$ as $L\to\infty$. Only the principal model's relative cross-frequency constant is independent of the number of nodes; $\mathcal E,\mathcal T$ retain height and remainder sums over the whole family. Neither an omitted-zero tail nor an arithmetic approximation-rate upper bound conflicting with this lower bound has been controlled, so no actual multiple zero has been excluded.
+Each loss term is then at most $\mathcal P/4$. With $\mathcal P=0$, retain the additive bound without dividing by $\mathcal P$. For a fixed finite family the complete certificate tends to $K$. Only the relative cross-frequency constant is independent of cardinality; $\mathcal E,\mathcal T$ still retain the whole family's height envelopes. For exact depths, the omitted Li mass is $2\lambda_1-\mathcal B\ge0$. This tail and any conflicting arithmetic approximation-rate upper bound remain uncontrolled, so this certificate excludes no actual multiple zero.
 
 **The status of the arithmetic input.** Burnol's source also establishes actual annihilation relations and target-correlation limits. In its application, the transformed target is $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$, and the critical-line target correlations satisfy $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$, so a block of multiplicity $m_\rho$ contributes $m_\rho^2/|\rho|^2$. Actual annihilation, regularization, the source's full-space estimates and the identification of approximation spaces remain literature analytic inputs. The finite-scale integral derivations above supply $E,T$ without turning these inputs into Lean theorems. Once critical-line location is known, start with each fixed finite zero set, then take the supremum of its lower bounds to obtain the nonnegative sum over all zeros; convergence of the squared-multiplicity sum need not be assumed beforehand.
 
