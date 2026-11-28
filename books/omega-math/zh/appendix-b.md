@@ -159,7 +159,77 @@ $$
 
 只有一个频率时去掉第一项。目标相关误差 $\eta_a$ 仍须单独证明。临界线上的算术应用有 $|w_{\rho,k}|=|c_{m_\rho,k}|/\sqrt{1/4+\gamma_\rho^2}$；因此高度、重数、频率间距，以及实际比较与目标相关界中的常数都须保留。仅给出高度上限并不提供这些量的一致定量控制。特别地，若随 $L$ 变化的两个频率之差为 $c/L$、$c\ne0$，其模型格拉姆项就是一般不趋零的 $J_{k+l}(c)$。这一区分说明固定有限族的下界为什么不能直接升级为缩小间距或对关联结论。
 
-**算术输入的身份。** Burnol，*A lower bound in an approximation problem involving the zeros of the Riemann zeta function*（2002，[arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2)，§2 的多项式模型与 §5 的实际零点向量），给出了这一平方重数机制的文献来源。在该文的实际应用中，$L=\log(1/\lambda)$、$\lambda\downarrow0$，变换后的目标为 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$。在临界线上，实际向量的目标相关量满足 $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$，故每个重数为 $m_\rho$ 的块贡献 $m_\rho^2/|\rho|^2$。实际消去关系、正则化、使用完整 $L^2(0,\infty)$ 内积的两个标量极限及逼近空间的对应，都是解析输入；不能从有理矩阵正定或形式上的单项式射流直接省略。在临界线定位已知时，由固定有限零点集出发，再取有限集下界的上确界，才得到全体零点的非负和；无须预先假定平方重数和收敛。
+**实际射流的全空间误差预算（文献输入与手工推导）。** 不必先证明实际向量与模型在范数上接近；可以直接比较内积。以下使用 Burnol，*A lower bound in an approximation problem involving the zeros of the Riemann zeta function*（2002，[arXiv:math/0103058v2](https://arxiv.org/abs/math/0103058v2)，§5 最后的射流估计定理及 §6 的格拉姆极限定理）的向量与估计。记其酉算子为 $\mathcal V$，标量乘子用解析延拓后的表达式
+
+$$
+v(s)=\left(\frac{s}{1-s}\right)^3
+\pi^{1/2-s}\frac{\Gamma(s/2)}{\Gamma((1-s)/2)}.
+$$
+
+在 $s=1/2+i\gamma$ 上，$1-s=\overline s$，Gamma 函数在这里有限且非零，故 $|v(s)|=1$ 逐点成立。不能在 ζ 零点处直接以 $\zeta(1-s)/\zeta(s)$ 代替其中的 Gamma 比值；未经延拓的 $0/0$ 不定义这个相位。
+
+取 $L\ge1$、$\lambda=e^{-L}$，标签 $a=(s,k)$、$b=(z,l)$，其中 $s=1/2+i\gamma$、$z=1/2+i\omega$。该文的实际正则化射流由 $L^2(0,\infty)$ 中的边界极限定义：
+
+$$
+Y_{s,k}^\lambda=
+\lim_{\substack{w\to s\\\operatorname{Re}w<1/2}}
+\mathcal V^{-1}Q_\lambda\mathcal V\psi_{w,k},\qquad
+\psi_{w,k}(t)=(\log(1/t))^kt^{-w}\mathbf1_{(0,1]}(t),
+$$
+
+其中 $Q_\lambda$ 为保留 $t\ge\lambda$ 部分的正交投影，极限的存在性是原文的解析结果。令 $X_a=L^{-k-1/2}Y_a^\lambda$。原文给出与 $\lambda$ 无关的非负常数 $C_a,D_a$，使得 $F_a=\mathcal VY_a^\lambda$ 满足
+
+$$
+\begin{aligned}
+F_a(t)&=0 &&(0<t<\lambda),\\
+F_a(t)&=P_a(t)+R_a(t),\quad |R_a(t)|\le C_a
+    &&(\lambda<t\le1),\\
+|F_a(t)|&\le D_a\frac{(1+\log t)^2}{t} &&(t\ge1),\\
+P_a(t)&=t^{-s}\sum_{j=0}^k\alpha_{a,j}(\log(1/t))^{k-j},\quad
+\alpha_{a,j}=\binom{k}{j}v^{(j)}(s).
+\end{aligned}
+$$
+
+这些常数对固定射流阶数与有界高度可一致选取；原文此处没有给出全高度一致的数值常数。定义
+
+$$
+\begin{aligned}
+A_a&=\sum_{j=0}^k|\alpha_{a,j}|\,2^{k-j+1}(k-j)!,\\
+Q_{ab}(L)&=\frac{C_bA_a+C_aA_b+C_aC_b+65D_aD_b}{L^{k+l+1}},\\
+M_{ab}(L)&=\sum_{j=0}^k\sum_{h=0}^l
+\frac{\overline{\alpha_{a,j}}\alpha_{b,h}}{L^{j+h}}
+J_{k+l-j-h}(L(\omega-\gamma)).
+\end{aligned}
+$$
+
+于是完整半直线内积满足 $|\langle X_a,X_b\rangle-M_{ab}(L)|\le Q_{ab}(L)$。证明如下：酉性把内积转为 $F_a,F_b$ 的积分；在中段展开两项主项与余项交叉项和余项乘积，在外段保留整个尾积分。对非负整数 $r$，代换 $y=\log(1/t)$ 及 $y=\log t$ 分别给出
+
+$$
+\begin{aligned}
+\int_0^1t^{-1/2}(\log(1/t))^r\,dt&=2^{r+1}r!,\\
+\int_1^\infty\frac{(1+\log t)^4}{t^2}\,dt
+&=\sum_{r=0}^4\binom4r r!=65.
+\end{aligned}
+$$
+
+两式中的指数矩由分部积分递推得到。因此 $\int_\lambda^1|P_a|\le A_a$，四项误差依次不超过 $C_bA_a,C_aA_b,C_aC_b,65D_aD_b$。再除以归一化因子 $L^{k+l+1}$ 即得 $Q_{ab}$。主项积分作 $t=e^{-Lx}$ 的代换，恰得 $M_{ab}$；实际 $t^{-s}$ 对应正号指数，因此这里的频率差为 $\omega-\gamma$，与前面负号指数模型相反。
+
+把它接到上面的证书时，同一零点的目标块为 $1/(k+l+1)$。此时 $\overline{v(s)}v(s)=1$，只需预算其余低阶项；不同零点则预算全部有限项。具体可取
+
+$$
+\varepsilon_{ab}=Q_{ab}(L)+
+\begin{cases}
+\displaystyle\sum_{\substack{0\le j\le k,\ 0\le h\le l\\j+h\ge1}}
+\frac{|\alpha_{a,j}\alpha_{b,h}|}{L^{j+h}(k+l-j-h+1)},&s=z,\\
+\displaystyle\sum_{j=0}^k\sum_{h=0}^l
+\frac{|\alpha_{a,j}\alpha_{b,h}|}{L^{j+h}}
+\min\left\{\frac1{k+l-j-h+1},\frac2{L|\omega-\gamma|}\right\},&s\ne z.
+\end{cases}
+$$
+
+这里所有参数都在临界线上，故 $s\ne z$ 确保 $\omega\ne\gamma$。对固定有限零点集与固定阶数，这给出 $\varepsilon_{ab}=O(L^{-1})$，加权后便是前述 $E$ 的实际射流预算。它没有丢弃乘子相位、低阶导数或 $t\ge1$ 的尾部。数值证书仍须提供 $C_a,D_a,v^{(j)}(s)$ 的具体界及独立的目标相关误差 $T$；有界高度的存在性估计本身不是这些数值，也不控制移动高度或缩小间距。
+
+**算术输入的身份。** Burnol 的原文还给出实际消去关系与目标相关极限。在其应用中，变换后的目标为 $g(t)=(1+\log t)\mathbf1_{(0,1]}(t)$，临界线上的目标相关量满足 $|b_\rho|=|\rho-1|/|\rho|^2=1/|\rho|$，故每个重数为 $m_\rho$ 的块贡献 $m_\rho^2/|\rho|^2$。实际消去关系、正则化、上述全空间估计、目标相关极限及逼近空间的对应，均保留为文献解析输入；这里的积分误差推导没有把它们变成 Lean 定理。在临界线定位已知时，由固定有限零点集出发，再取有限集下界的上确界，才得到全体零点的非负和；无须预先假定平方重数和收敛。
 
 因此迹留数中的线性重数和逼近障碍中的平方重数测量不同对象。这里没有证明达到相应下界的算术逼近率，也没有解决 [@prob-ch15-post-grh-simplicity]。有限有理恒等式、带明示假设的希尔伯特空间推导及 Burnol 的文献定理，各自保留其证据身份。
 :::
