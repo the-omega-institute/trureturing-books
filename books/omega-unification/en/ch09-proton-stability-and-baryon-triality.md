@@ -566,6 +566,20 @@ The exact enumeration uses $c=0,1,2$ and the four orthogonal orbits of $\ell$. T
 | Norm $1$ | 384 | 2,240 | 0 |
 | Norm $2$ | 384 | 0 | 2,240 |
 
+With four unshifted readings and four nonzero isotropic shifts among $133$ readings, the largest minimum Hamming distance from zero is $91$. If the distance were at least $92$, the agreement count $A_x$ for each nonzero field would be at most $41$. Over the $48$ fields of nonzero norm, a zero shift, a nonzero isotropic shift, and a shift of nonzero norm contribute $0,18,15$ agreements, respectively. The nonnegative deficits $d_x=41-A_x$ would therefore sum to $48\cdot41-4\cdot18-125\cdot15=21$.
+
+Write $k_p$ for the shift multiplicities and put $\ell=\sum_p k_p p$ and $Q(x)=\sum_p k_p(x\cdot p)^2$. Expanding the agreement indicator $1-(x\cdot p-q(x))^2$ gives $d_x\equiv2+Q(x)+q(x)x\cdot\ell\pmod3$. Sign changes and coordinate permutations put $1$ in the first $w$ coordinates of $\ell$ and $0$ in the rest. For each $w=0,1,2,3,4$, assign the coefficients of the ten monomials $x_i x_j$ ($1\le i\le j\le4$) every value in $0,1,2$. For each assignment, sum the least nonnegative residues over the $48$ fields. Minimizing over the $3^{10}$ assignments gives $24,27,27,24,27$ in support order. Each exceeds $21$. The distance-$93$ test with nine unshifted readings required an integer inverse check. Here the deficit sum already excludes distance $92$. [Integer obstruction with nine unshifted readings](https://github.com/the-omega-institute/trureturing-books/issues/1938#issuecomment-7256370873)
+
+To reach distance $91$, take four zero shifts, one copy each of $0111,1110,1120,2102$, and two copies of each shift listed below. Take three copies of every other shift of nonzero norm. The four digits are coordinates in $\mathbb F_3^4$.
+
+~~~text
+0001 0010 0011 0020 0100 0102 0201
+1002 1020 1111 1112 1121 1200
+2001 2002 2100 2121 2212 2222
+~~~
+
+Comparing the phase words of all $80$ nonzero fields gives exactly five at distance $91$ from zero. The lift decision survives any $45$ phase substitutions. Splitting the $91$ differing positions of a nearest field into groups of $45$ and $46$ gives a record compatible with either background when $46$ substitutions are allowed. With the Yukawa spectra and left singular lines of §9.2 fixed, zero and $(1,1,1,0)$ share the local operator dimensions and unshifted phase. Their flat $\mathbb Z_9$ lift counts are $81$ and $0$, respectively. [Even highest-weight operator counts](https://github.com/the-omega-institute/trureturing-books/pull/2273) · [Mixed-parity operator counts](https://github.com/the-omega-institute/trureturing-books/pull/2290)
+
 Which controls give the best chance of guessing the full obstruction? Give the $3^r$ obstructions equal prior probabilities, where $r=\dim W$. A decoder can guess one obstruction correctly per distinct phase word, so its optimal success rate is the number of distinct words divided by $3^r$. Write $n=\dim U$, $R=K\cap U$, $\rho=\dim R$ and $m=\dim K-\rho$. Fixing the linear reading $\lambda=B(x,-)|_U$ leaves an affine coset of $K$. If $\lambda$ is nonzero on $R$, moving along the radical cycles the quadratic reading through all three values equally often. Otherwise, completing the square leaves a nondegenerate form of rank $m$, which takes $\min(3,1+m)$ values. Thus there are exactly $3(3^n-3^{n-\rho})+3^{n-\rho}\min(3,1+m)$ distinct words.
 
 With one independent direction missing, an anisotropic invisible line gives optimal full recovery probability $2/3$ and still permits the correct lift decision on every background. An isotropic invisible line raises the optimal full recovery probability to $7/9$, while a nonzero obstruction on that line is indistinguishable from zero. On the triple lens sum, the control planes $e_1^\perp$ and $(1,1,1)^\perp$ give respectively $18$ and $21$ distinct words for the $27$ obstructions. [Phase-word multiplicities and optimal guessing](https://github.com/the-omega-institute/trureturing-experiments/blob/7b344caa4acc3581fae8d93c2672d4245ccc80b7/experiments/ch39-omega-research/replay/ch39-triality-flat-lift.md#ambiguity-of-a-restricted-reading)
