@@ -369,6 +369,47 @@ $$
 :::
 
 
+::: {.example #ex-ch11-three-adic-divisible-anchors title="两个权重同时为零的三进赋值判据"}
+**手算推导。** 在平方范数为 $7$ 的四元数球面上，令 $x=4w^2=28\kappa$，将 Haar 矩泛函 $L$ 扩张到 $\mathbb Q_3$。当分母非零时，记 $R(p,q,r)$ 为 $X(X-p)(X-q)(X-r)$ 与 $(X-p)(X-q)(X-r)$ 的 Haar 均值之比。取 $9\mathbb Z_3$ 中互异的平方数 $a,b$。节点组 $\{R(a,a,b),a,b,c,d\}$ 在 $b$ 处的权重与节点组 $\{R(a,a,c),a,b,c,d\}$ 在 $a$ 处的权重能同时为零，当且仅当 $a,b$ 的三进赋值有限且相同。此时有序补点 $(c,d)$ 唯一，且 $v_3(c-d)=v_3(a-b)+1$。
+
+使用矩向量 $(1,7,98,1715,33614)$。令 $A=X-a$、$B=X-b$、$C=X-c$，计算
+
+$$
+\begin{aligned}
+(E,N)&=(L(A^2B),L(XA^2B)),&
+(F,M)&=(L(A^2C),L(XA^2C)),\\
+(V,W)&=(L((EX-N)AC),L(X(EX-N)AC)),&
+(J,K)&=(L((FX-M)BC),L(X(FX-M)BC)).
+\end{aligned}
+$$
+
+在两个比值有定义且两组各有五个互异节点时，两个 Lagrange 权重的分子同时为零等价于 $W-dV=K-dJ=0$，从而必有 $P(c)=VK-JW=0$。按 $c$ 展开，$P/3$ 是整系数三次多项式，模三为 $c^2(c+2)$。首项系数为单位，故根均为三进整数。此外 $(V,W)\equiv(7c+6,3c)\pmod9$。若 $c$ 为单位，则 $v_3(d)=1$。因此平方节点上的两个零权重要求 $c\in9\mathbb Z_3$。
+
+写成 $s=9z=9^k$，其中 $k\ge1$，并令 $a=su$、$b=sv$、$c=st$。直接展开得 $(E,N,F,M)\equiv(5,8,5,8)\pmod9$。两个强制节点都是模九等于七的单位，因而是平方数。下列各式为 $u,v,t,z$ 的整系数多项式，并满足相应同余式。
+
+$$
+\begin{aligned}
+V_*=\frac{V}{3}&\equiv8+3z(u+t)\pmod9,\\
+\frac{W}{3s}&\equiv2(u+v)+t\pmod3,\\
+Q(t)=\frac{P(st)}{9s}&\equiv u+7v+t
+  +3z(u^2+uv+2ut+v^2+2vt+2t^2)\pmod9 .
+\end{aligned}
+$$
+
+先取尺度 $9$。由于 $Q(t)\equiv u+v+t\pmod3$，Hensel 引理给出唯一可能的 $c$。再取 $s=3^{\min(v_3(a),v_3(b))}$，约定 $v_3(0)=+\infty$。这个指数是有限偶数。以同样的单根提升得到 $c\in s\mathbb Z_3$，它与尺度 $9$ 的根重合。由于 $u,v$ 均为平方数且至少有一个为单位，只有二者都是单位时，$t\equiv-u-v\pmod3$ 才可能为平方数。此时 $t\equiv1\pmod3$。由上述同余式，唯一的 $d=W/V$ 满足 $d/s\equiv1\pmod3$，也是平方数。每个三进整数平方数 $y$ 都可实现为平方范数为七的四元数节点。若 $y\equiv0\pmod3$，取 $(\sqrt y,\sqrt{28-y},0,0)/2$。若 $y\equiv1\pmod3$，取 $(\sqrt y,1,1,\sqrt{26-y})/2$。两种情形中第二个被开方数都是模三等于一的单位。
+
+还须检查节点互异。由于在对角线 $u=v$ 上相关收缩相同，多项式 $Q(u)$ 和 $Q(v)$ 均被 $u-v$ 整除。所得商模三分别为二和一，故 $c$ 与 $a,b$ 均不同。第一个四次式给出 $W-aV=(b-c)V|_{c=a}$，且 $V|_{c=a}$ 的赋值为一。于是 $d\ne a$。交换第一个四次式中的 $c,d$，同样可排除 $d=b$。
+
+为比较两个补点，令 $G=Q(v)/(u-v)$、$H=(Q(t)-Q(v))/(t-v)$ 及 $V_a=V_*|_{t=u}$。由 $Q$ 的同余式得 $G\equiv1+3z(u+v)$、$H\equiv1+6z(u+2v+t)$（模九）。在根处有 $t-v=-(u-v)G/H$。代入第一个四次式的恒等式，得到
+
+$$
+\frac{c-d}{a-b}=-\frac{HV_*+G(V_*+V_a)}{HV_*}.
+$$
+
+分母为单位，负号内的分子模九等于六。因此 $v_3(c-d)=v_3(a-b)+1$，两个补点互异。两个强制节点均为单位，其余四点均被九整除，所以两组节点各有五个互异值。
+:::
+
+
 ## 11.4 交互实验台与迈向二次代数扩张的边界 {#sec-ch11-interactive-haar-lab}
 
 在下面这座交互实验卡中，读者可以在紫色三元球面上拖动琥珀色保真度层级 $\kappa$，并在抽屉控件中切换单项式指数 $(a, b, c, d)$ 与特征核对 $(\chi_i, \chi_j)$，实时核对无 $\pi$ 阶乘比 $H(a, b, c, d)$、[@thm-ch11-haar-kappa-moment-succ] 的卡塔兰矩递推律 $\mathbb{E}[\kappa^{k+1}] = \frac{2k+1}{2(k+2)}\mathbb{E}[\kappa^k]$，以及作为 [@thm-ch11-all-degree-peter-weyl-orthonormal] 低阶切片的 [@thm-ch11-peter-weyl-chi012-orthonormal] $3 \times 3$ 单位正交格拉姆表。

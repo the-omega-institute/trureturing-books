@@ -369,6 +369,47 @@ For example, the prescribed quaternions $(1,1,1,5)/2$ and $(2,1,1,1)$ give $a=1,
 :::
 
 
+::: {.example #ex-ch11-three-adic-divisible-anchors title="Equal three-adic valuations characterize two vanishing weights"}
+**Hand derivation.** On the squared-norm-seven quaternion sphere, write $x=4w^2=28\kappa$ and extend its Haar moment functional $L$ to $\mathbb Q_3$. Define $R(p,q,r)$ as the ratio of the Haar means of $X(X-p)(X-q)(X-r)$ and $(X-p)(X-q)(X-r)$ when the denominator is nonzero. Take distinct squares $a,b\in9\mathbb Z_3$. The weight at $b$ on $\{R(a,a,b),a,b,c,d\}$ and the weight at $a$ on $\{R(a,a,c),a,b,c,d\}$ can both vanish exactly when $a,b$ have the same finite three-adic valuation. In this case the ordered supplements $(c,d)$ are unique, and $v_3(c-d)=v_3(a-b)+1$.
+
+Use the moments $(1,7,98,1715,33614)$ and put $A=X-a$, $B=X-b$, $C=X-c$. Compute
+
+$$
+\begin{aligned}
+(E,N)&=(L(A^2B),L(XA^2B)),&
+(F,M)&=(L(A^2C),L(XA^2C)),\\
+(V,W)&=(L((EX-N)AC),L(X(EX-N)AC)),&
+(J,K)&=(L((FX-M)BC),L(X(FX-M)BC)).
+\end{aligned}
+$$
+
+The two Lagrange numerators vanish if and only if $W-dV=K-dJ=0$, provided the ratios and the five-node supports are defined. Thus their vanishing requires $P(c)=VK-JW=0$. Expanding in $c$ gives a cubic $P/3$ with integral coefficients and reduction $c^2(c+2)$ modulo three. Its leading coefficient is a unit, so any root is integral. Also $(V,W)\equiv(7c+6,3c)\pmod9$. A unit $c$ would force $v_3(d)=1$. Therefore a simultaneous zero on square supports requires $c\in9\mathbb Z_3$.
+
+Write $s=9z=9^k$ with $k\ge1$ and $a=su$, $b=sv$, $c=st$. Direct expansion gives $(E,N,F,M)\equiv(5,8,5,8)\pmod9$. In particular the two forced nodes are units congruent to seven modulo nine, hence are squares. The following are integral polynomials in $u,v,t,z$ with the displayed reductions:
+
+$$
+\begin{aligned}
+V_*=\frac{V}{3}&\equiv8+3z(u+t)\pmod9,\\
+\frac{W}{3s}&\equiv2(u+v)+t\pmod3,\\
+Q(t)=\frac{P(st)}{9s}&\equiv u+7v+t
+  +3z(u^2+uv+2ut+v^2+2vt+2t^2)\pmod9 .
+\end{aligned}
+$$
+
+At scale $9$, Hensel's lemma gives a unique possible $c$ because $Q(t)\equiv u+v+t\pmod3$. Choose instead $s=3^{\min(v_3(a),v_3(b))}$, with $v_3(0)=+\infty$. The exponent is finite and even. The same simple-root argument produces $c\in s\mathbb Z_3$, which coincides with the root at scale $9$. Since $u,v$ are squares and at least one is a unit, $t\equiv-u-v\pmod3$ can be a square only when both are units. In that case $t\equiv1\pmod3$. The unique $d=W/V$ has $d/s\equiv1\pmod3$ by the displayed reductions and is also a square. Every integral square $y$ lifts to a quaternion of squared norm seven. For $y\equiv0\pmod3$ use $(\sqrt y,\sqrt{28-y},0,0)/2$. For $y\equiv1\pmod3$ use $(\sqrt y,1,1,\sqrt{26-y})/2$. The second radicand in each case is a unit congruent to one modulo three.
+
+For distinctness, $Q(u)$ and $Q(v)$ are divisible as polynomials by $u-v$ because their contractions coincide on the diagonal $u=v$. Their quotients have residues two and one modulo three, so $c$ differs from $a,b$. The first quartic gives $W-aV=(b-c)V|_{c=a}$, with $V|_{c=a}$ of valuation one. This also excludes $d=a$, and symmetry in $c,d$ in the first quartic excludes $d=b$.
+
+To compare the supplements, put $G=Q(v)/(u-v)$, $H=(Q(t)-Q(v))/(t-v)$ and $V_a=V_*|_{t=u}$. The polynomial reduction of $Q$ gives $G\equiv1+3z(u+v)$ and $H\equiv1+6z(u+2v+t)$ modulo nine. At the root $t-v=-(u-v)G/H$. Substituting into the first quartic identity gives
+
+$$
+\frac{c-d}{a-b}=-\frac{HV_*+G(V_*+V_a)}{HV_*}.
+$$
+
+The denominator is a unit and the numerator inside the minus sign is six modulo nine. Thus $v_3(c-d)=v_3(a-b)+1$, completing distinctness. Both forced nodes are units while the other four nodes are divisible by nine, so each of the two supports has five distinct nodes.
+:::
+
+
 ## 11.4 Interactive Laboratory and the Threshold of Algebraic Extensions {#sec-ch11-interactive-haar-lab}
 
 In the interactive workbench card below, slide the amber fidelity level $\kappa$ on the purple three-sphere, and open the drawer controls to vary monomial exponents $(a, b, c, d)$ and character pairs $(\chi_i, \chi_j)$, checking the $\pi$-free factorial ratio $H(a, b, c, d)$, the Catalan recurrence $\mathbb{E}[\kappa^{k + 1}] = \frac{2k + 1}{2(k + 2)}\mathbb{E}[\kappa^k]$ of [@thm-ch11-haar-kappa-moment-succ], and the $3 \times 3$ identity Gram slice of [@thm-ch11-peter-weyl-chi012-orthonormal] and [@thm-ch11-all-degree-peter-weyl-orthonormal].
