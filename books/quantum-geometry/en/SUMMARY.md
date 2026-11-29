@@ -291,6 +291,7 @@
       - [E.8.1.11 Pinned Crossings in Hilbert, Finite-Dimensional Euclidean, and Real $L_p$ Spaces](appendix-e-s08-s01-s11-hilbert-euclid-lp-pinned-crossings.md)
       - [E.8.1.12 Finite-Height Banach Bounds Strictly Below $4$ and Sharp Periodic-Band Asymptotics](appendix-e-s08-s01-s12-banach-finite-height-sub4.md)
       - [E.8.1.13 Exact Octagon Reconstruction and Projection Constants and the Strict Finite-Graph Gap](appendix-e-s08-s01-s13-exact-octagon-constant.md)
+      - [E.8.1.14 The König–Lewis–Lin Bound and Strict Gaps for Chordal Reconstruction](appendix-e-s08-s01-s14-all-dim-kll-chordal-gap.md)
     - [E.8.2 Born weights, dynamics, and ensembles](appendix-e-s08-s02-born-dynamics-ensembles.md)
     - [E.8.3 Orbits, observers, and complex structure](appendix-e-s08-s03-orbits-and-structure.md)
 - [Appendix F Exclusion Balls, Face Polarity, and Spin-Factor Orientation Classification](appendix-f.md)

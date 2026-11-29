@@ -77,6 +77,32 @@ $$
 
 The limit has the sign of $g(c)-\eta$, where $g(c)=2/c-1/c^3-21/c^5$. Its unique maximum occurs at the positive solution of $2c^4-3c^2-105=0$ and lies strictly between $1/3$ and $2/3$. To control the whole positive axis, consider the scaled polynomial $c^{23}P_h(c/h)/(h^6(c/h)^{24})$. For sufficiently small $h$, its coefficients from $c^0$ through $c^{17}$ are negative, and the coefficient of $c^{17}$ tends to $-42$. The remaining coefficients stay bounded, so that term ensures negativity for small $c$, while the leading term $-2\eta c^{22}$ ensures negativity for large $c$. On the intervening compact interval, the polynomial and its derivative converge uniformly, preserving the simple limiting roots and the signs on either side. For sufficiently small $h$ at $\eta=1/3$, there are therefore two simple crossings whose scaled squared masses $hx$ converge to the limiting roots in $(2,3)$ and $(5,6)$. At $\eta=2/3$, there are no crossings on the positive axis for sufficiently small perturbations. [Original biased-diffusion calculation](https://github.com/the-omega-institute/trureturing-books/commit/334d38fc95c1f623b0569e4411b71af5a4511efc)
 
+**Two squared-mass crossings meet at a critical diffusion bias.** For the $24$-simplex pair in the table, paths A and B start from the common $16$-simplex parent. They first subdivide $\{0,1,2,4,6\}$ and $\{0,1,2,4,7\}$ respectively, inserting vertex $8$, then both subdivide $\{0,1,2,5,7\}$, inserting vertex $9$. In the last subdivision of path A, label each child by the old vertex it omits. Increase the dual edge weight between children $7,5$ by $h^2+\eta h^5$ and decrease the weight between children $2,1$ by $h^2$, with $h=1/100$ and $\eta>0$. All other weights are $1$. The observable is the weight of one real Gaussian scalar with dimensionless squared mass $x>0$.
+
+Put $c=h x$, let $M=xI+L_A(h,0)$ be the mass matrix after the balanced update, and let $u$ be the oriented incidence vector of the strengthened edge. The rank-one determinant identity gives the bias profile
+
+$$
+\Phi(c)=
+\frac{\det(xI+L_B)-\det M}{h^5\det M\,u^{\mathsf T}M^{-1}u},
+\qquad x=c/h .
+$$
+
+Its denominator is strictly positive. The scalar favors A where $\Phi(c)>\eta$ and B where $\Phi(c)<\eta$. Exact rational arithmetic encloses the unique positive-bias maximum and its value by
+
+$$
+2.7958361019<c_*<2.7958361020,\qquad
+0.5435212078<\eta_*=\Phi(c_*)<0.5435212079 .
+$$
+
+For $0<\eta<\eta_*$ there are exactly two simple crossings. As $x$ increases, the preference is B, A, B. At $\eta=\eta_*$ the weight difference has a double zero at $c_*$, and B is favored on either side. For $\eta>\eta_*$, B is favored at every positive squared mass. Just below the threshold the crossings satisfy
+
+$$
+c_\pm=c_*\pm K\sqrt{\eta_*-\eta}+O(\eta_*-\eta),\qquad
+2.525162<K<2.525163 .
+$$
+
+The calculation uses integer coefficients. Multiply both Laplacians by $10^4$ and write $p_A(z),p_B(z)$ for the polynomials of balanced A and unmodified B, with the convention $p(z)=\det(zI+10^4L)$. Adding $uu^{\mathsf T}$ to scaled A gives the polynomial $p_+(z)$. Removing the common zero-mode factor $z$ gives $N(c)=10^6(p_B(z)-p_A(z))/z$ and $D(c)=(p_+(z)-p_A(z))/z$, where $z=10^6c$, so $\Phi=N/D$. Newton's identities compute the coefficients from matrix power traces. Every coefficient of $D$ is positive, $N(0)<0$, and $\Phi$ approaches zero from above at infinity. In ascending degree the coefficients of $N'D-ND'$ are $2$ negative, $38$ positive, then $3$ negative. Its endpoint signs differ on each of $(0.001,0.005)$ and $(2.5,3.25)$. Descartes' rule therefore gives exactly two simple stationary points. The coefficients of $N$ change sign once, and $N(0.005)<0$, placing the first stationary point in the negative-bias region. The second is the maximum quoted above. Rational interval evaluation gives $-0.31365447<\Phi''(c_*)<-0.31365446$, so $K=\sqrt{-2/\Phi''(c_*)}$. Direct integer elimination checks determinant signs on either side of the threshold. [Replay for the sphere pair and balanced weights](https://github.com/the-omega-institute/trureturing-books/issues/2916#issuecomment-7246408065)
+
 A single diffusion reading can detect the same difference. Write $M_X=\mathrm{Adj}_X$ and use the unnormalized heat-trace gap $D(t)=\operatorname{tr}e^{-tL_B}-\operatorname{tr}e^{-tL_A}$ at dimensionless time $t$. Traces of adjacency powers count closed walks with a marked start and direction, so the coefficient of $t^k$ in $e^{5t}D(t)$ is $(\operatorname{tr}M_B^k-\operatorname{tr}M_A^k)/k!$. The first nonzero term is $(7/20)t^6$. Counting walks through order $40$ and factoring out $t^6$ gives a polynomial whose smallest Bernstein coefficient on $[0,1]$ is $7/20$. At most $24\cdot5^k$ walks return at each order, so the factored tail has absolute value below $10^{-19}$. Exact rational arithmetic gives
 
 $$

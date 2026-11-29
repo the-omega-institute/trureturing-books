@@ -474,8 +474,36 @@ $$
 \end{aligned}
 $$
 
-The last step follows from $B/g\le D$, $D\ge1$, and the chosen integers: each term is at most $\eta^2/2$. The truncation term has only quadratic inverse-gap dependence $g^{-2}$, while the anchor-precision term remains $2B/(gP^2)$; the rounded anchor is not assumed to preserve exact Gram positivity. This constructs a direction in finitely many steps for every positive dimension and every positive rational accuracy, with tail moment exactly $1$; for a requested accuracy greater than $1$, first construct at $\eta=1$. For $K=1$, take $r=e_1$ and the error is zero. The balancing bound below can use $\mathcal D_K=\eta^2$. These are **manual derivations, not separately checked in Lean**. The spectral gap may deteriorate with dimension; no polynomial complexity in dimension and precision bit length is claimed.
+The last step follows from $B/g\le D$, $D\ge1$, and the chosen integers: each term is at most $\eta^2/2$. The truncation term has only quadratic inverse-gap dependence $g^{-2}$, while the anchor-precision term remains $2B/(gP^2)$; the rounded anchor is not assumed to preserve exact Gram positivity. This constructs a direction in finitely many steps for every positive dimension and every positive rational accuracy, with tail moment exactly $1$; for a requested accuracy greater than $1$, first construct at $\eta=1$. For $K=1$, take $r=e_1$ and the error is zero. The balancing bound below can use $\mathcal D_K=\eta^2$. These are **manual derivations, not separately checked in Lean**.
 
+
+**Rational construction in the precision bit length.** For dimension $K\ge2$ and integer $p\ge1$, a number of bit operations polynomial in $K,p$ suffices to construct a rational vector with tail moment exactly $1$ and direction error at most $2^{-p}$. The preceding finite construction sums the cells up to a cutoff that grows with the reciprocal of the error. Here the residue period of each matrix entry reduces exponentially long sums to finite differences.
+
+Split $1\le j<2^L$ into blocks $[2^s,2^{s+1})$ with $0\le s<L$. For $b_s=3\cdot 2^s/2$, approximate $u^{-2}$ on each block by the rational polynomial
+
+$$
+Q_s(u)=\frac1{b_s^2}\sum_{m=0}^{2L+3}(m+1)(1-u/b_s)^m .
+$$
+
+For $u=j+t$ with $0\le t\le1$, we have $|1-u/b_s|\le1/3$. The expansion $(1-z)^{-2}=\sum_{m\ge0}(m+1)z^m$ and $m+1\le2^m$ give $|u^{-2}-Q_s(u)|\le b_s^{-2}3(2/3)^{2L+4}\le b_s^{-2}2^{-L}$. A Gram entry uses $\int_0^1(j+t)^{-2}\,dt$, and an anchor entry uses $\int_0^1t(j+t)^{-2}\,dt$. Replace these integrals by $\int_0^1Q_s(j+t)\,dt$ and $\int_0^1tQ_s(j+t)\,dt$, respectively, and multiply by the corresponding residue factor. The factors lie in $[0,1]$, and $\sum_{s=0}^{L-1}2^s/b_s^2<1$. Thus the total error within the blocks is at most $2^{-L}$. The omitted part for $j\ge2^L$ is also at most $2^{-L}$ by telescoping $1/[j(j+1)]$. Every entry of the rational approximations $\widehat A,\widehat q$ therefore has error at most $\varepsilon=2^{1-L}$.
+
+Each integrated polynomial is rational in $j$ with degree at most $D=2L+3$. The residue factor in a Gram entry has period $\operatorname{lcm}(k,l)\le K^2$, and the anchor factor has period $k$. For a single residue class, let $F(i)$ be the polynomial evaluated at the $i$th term of the arithmetic progression, indexed from $0$. With the forward difference $\Delta F(i)=F(i+1)-F(i)$, the exact sum is
+
+$$
+\sum_{i=0}^{n-1} F(i)=\sum_{m=0}^{D}\binom{n}{m+1}\Delta^m F(0).
+$$
+
+This follows by summing the Newton expansion using $\sum_{i=0}^{n-1}\binom{i}{m}=\binom{n}{m+1}$. It takes $D+1$ polynomial evaluations, and each binomial coefficient has at most $(D+1)(L+1)$ bits. The integrated polynomials in each block have common denominator $(3\cdot2^s)^{D+2}(D+2)!$. The residue factor contributes a denominator of at most $K^2$. The counts of blocks, residue classes, and entries are polynomial in $K,L$, as are the bit lengths of the positions, numerators, and denominators in these evaluations.
+
+Write $d=K-1$ and use the weighted Gram inequality from Appendix N with $36H_K^2$ to take $g=(36K^4)^{-1}$. Since $(Zy)_k=y_k$ for $k\ge2$ and $H_K\le K$, we have $A\succeq gI$. Choose $L$ so that $\varepsilon\le 2^{-p}g^2/(5d^2)$, which takes $L=p+O(\log K)$. The entry bounds give $\|\widehat A-A\|_{\mathrm{op}}\le d\varepsilon\le g/2$ and $\|\widehat q-q\|_{\ell^2}\le\sqrt d\,\varepsilon$. Hence $\widehat A\succeq (g/2)I$ and $\|\widehat q\|_{\ell^2}\le2\sqrt d$. Solving $y=-\widehat A^{-1}\widehat q$ exactly gives $\|y\|_{\ell^2}\le4\sqrt d/g$. For $r=e_1+Zy$, the tail moment is exactly $1$ and the stationary residual identity gives
+
+$$
+\|Tr-w_*\|_2\le g^{-1/2}\|q+Ay\|_{\ell^2}
+\le\varepsilon\sqrt{d/g}\,(1+4d/g)
+\le5(d/g)^2\varepsilon\le2^{-p}.
+$$
+
+After clearing denominators, fraction-free elimination solves the rational system. Its intermediate integer minors have bit lengths polynomial in $K,L$ by Hadamard's inequality. Combining the block sums and the solve gives polynomial bit complexity in $K,p$. For $K=1$, take $r=e_1$. This **written derivation** applies to the finite-dimensional tail direction and gives $\mathcal D_K=2^{-2p}$ in the balancing error. Constructing an original trial sequence that reaches the sharp constant remains a separate problem. For classical progression sums and integer elimination, see [Báez-Duarte, Balazard, Landreau and Saias, §5](https://arxiv.org/html/math/0306251v1#S5) and [Bareiss](https://doi.org/10.1090/S0025-5718-1968-0226829-0).
 
 For the original rational trial $v\in V_N$, set $\widehat Bv=v-S(v)\widehat w$. Its coefficients remain rational and its tail moment is exactly zero. In the following estimate, $\mathcal D_K$ can be any applicable direction-error bound above. When $\chi\in\mathcal V$, the triangle inequality and $|S(v)|\le\sqrt{R(v)}$ give
 
@@ -578,8 +606,8 @@ $$
 
 The finite systems above construct a normalized tail direction at every positive rational accuracy.
 
-Therefore, first rationalize any original real trial using the preceding budget with squared-error overhead $o(1/\log N_j)$, then choose any $1\le K_j\le N_j$, $K_j\to\infty$, construct the normalized direction in dimension $K_j$ at positive rational accuracy $\eta_j\to0$, and balance; finally, take $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$. This produces zero-tail certificates $U_j$ using only rational arithmetic, with $\liminf_jU_j\log N_j\le L$. The final certificates require no logarithm intervals or additional moment hypothesis on the original trials. The argument supplies finite sufficient checks and a terminating direction construction; it claims neither polynomial complexity in dimension and precision bit length nor an original trial construction attaining $C_{\mathrm{Li}}$. These are also **manual derivations, not separately Lean-checked**.
+Therefore, first rationalize any original real trial using the preceding budget with squared-error overhead $o(1/\log N_j)$, then choose any $1\le K_j\le N_j$, $K_j\to\infty$, construct the normalized direction in dimension $K_j$ at positive rational accuracy $\eta_j\to0$, and balance; finally, take $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$. This produces zero-tail certificates $U_j$ using only rational arithmetic, with $\liminf_jU_j\log N_j\le L$. The final certificates require no logarithm intervals or additional moment hypothesis on the original trials. The argument supplies finite sufficient checks and a terminating direction construction. An original trial construction attaining $C_{\mathrm{Li}}$ remains open. These are also **manual derivations, not separately Lean-checked**.
 
-For full preconditioning, set $m_j=K_j$. The normalized direction can use $\mathcal Q_{N_j,K_j}^{\ker}$ or $\mathcal Q_{N_j,K_j}^{\mathrm{wt}}$. Given any applicable bound $\mathcal Q_j$, taking $\delta_j=1/N_j$ and $M_j\ge\max\{1,\mathcal Q_j/\delta_j\}$ controls the cutoff overhead. Every budget uses the actual normalization denominator and the original trial moment. No polynomial complexity in dimension and precision bit length is claimed.
+For full preconditioning, set $m_j=K_j$. The normalized direction can use $\mathcal Q_{N_j,K_j}^{\ker}$ or $\mathcal Q_{N_j,K_j}^{\mathrm{wt}}$. Given any applicable bound $\mathcal Q_j$, taking $\delta_j=1/N_j$ and $M_j\ge\max\{1,\mathcal Q_j/\delta_j\}$ controls the cutoff overhead. Every budget uses the actual normalization denominator and the original trial moment.
 
 At the boundary $N=0$, both spans are $\{0\}$, so $d_0=\widetilde d_0=1$ and the denominator formula is not used. For $N=1$, the tail-moment constraint forces the sole coefficient to vanish, so $W_1=\{0\}$ and $\widetilde d_1^2=1$, in agreement with the correction formula.

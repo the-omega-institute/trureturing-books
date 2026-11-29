@@ -291,6 +291,7 @@
       - [E.8.1.11 Hilbert、有限维欧氏与实 $L_p$ 的钉住团越界见证](appendix-e-s08-s01-s11-hilbert-euclid-lp-pinned-crossings.md)
       - [E.8.1.12 有限高 Banach 重构严格低于 $4$ 与周期带渐近尖锐性](appendix-e-s08-s01-s12-banach-finite-height-sub4.md)
       - [E.8.1.13 正八边形的精确重构常数、投影常数与有限图严格间隙](appendix-e-s08-s01-s13-exact-octagon-constant.md)
+      - [E.8.1.14 全维度弦图重构的 König–Lewis–Lin 界与严格间隙](appendix-e-s08-s01-s14-all-dim-kll-chordal-gap.md)
     - [E.8.2 玻恩权重、动力学与系综](appendix-e-s08-s02-born-dynamics-ensembles.md)
     - [E.8.3 轨道、观察者与复结构](appendix-e-s08-s03-orbits-and-structure.md)
 - [附录 F 排除球、面极性与自旋因子定向分类](appendix-f.md)
