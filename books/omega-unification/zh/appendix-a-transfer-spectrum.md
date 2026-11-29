@@ -240,6 +240,19 @@ $E X_I=K$，且 $E\succ0$，因为投影余项在 $\operatorname{ran}X_I$ 的正
 
 在这个全维盒的开稠密、满测度子集中，七站也是必要的。由无穷远展开，全频交换为零的扰动后核必须有一个含 $p$ 且正交于 $u$ 的约化子空间。设其维数为 $k$。选子空间和两个厄米块的实维数至多为 $2(k-1)(18-k)+k^2+(19-k)^2=19^2-36$。含极点的 $m$ 站质量至多再增加 $m^2-1$ 个自由度，因为极点的对角增量可以转入扰动后核而不改变约化子空间。不含极点的支撑则须满足 $p^*Hu=0$。因此 $m\le6$ 的原核合在一起仍处于正余维半代数集合，其闭包亦无内点。这一维数论证针对全维厄米扰动，原壳与只改变磁相位的族仍须分别判断。[全维邻域的书面推导与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260191169)
 
+### 原图约束下的质量支撑与秩 {#sec-ou-appa-graph-local-mass}
+
+要求 $\Delta$ 与三重轮换对易，且在原图的每一对无边站上取零矩阵元。七个轨道依次记为 $O_0,\ldots,O_6$，其中 $O_0=\{14\}$、$O_1=\{0,3,4\}$、$O_2=\{1,2,5\}$。极点与均匀源都在固定扇区，故全频条件只取决于该扇区上的质量 $M\succeq0$。以下写 $U$ 为归一化轨道常数列，$U_+$ 为去掉极点列后的矩阵，$C$ 为 $M$ 的相应六阶主块。
+
+从每个三站轨道依次取一站，得 $(0,2,6,9,10,11)$、$(3,1,7,15,17,12)$、$(4,5,8,16,13,18)$ 三组。每组与极点合成原图的一个团。原图的 $36$ 对缺边都至少有一端在 $O_1\cup O_2$。这两条轨道内部均无边，彼此也只有同组站的配对边。令 $J_t$ 把六维坐标嵌入第 $t$ 组，令 $W=\{1,2\}$ 指这两条轨道。用 Moore–Penrose 逆作 Gram 补全
+$$
+N=C_{:W}(C_{WW})^+C_{W:},\qquad
+\Delta=UMU^*+\sum_{t=0}^{2}J_t N J_t^*-U_+NU_+^* .
+$$
+若 $C=Z^*Z$，则 $N$ 来自把 $Z$ 的列正交投影到 $W$ 中两列的张成空间。于是 $0\preceq N\preceq C$，且 $C-N$ 在 $W$ 的行列皆为零，升回原图时所有缺边上的增量都消失。对三组做离散 Fourier 变换，三个扇区的质量块为 $M,N,N$。这给出半正定补全，保持 $M$ 的站点轨道支撑和算子范数，也保持极点到均匀源的全部频率读数。反过来，在 $O_1\cup O_2$ 上，任意允许的补全只有三个按组重复的二阶块。因此两个非平凡扇区在这两条轨道上的主块都等于 $C_{WW}$，最低总秩恰为 $\operatorname{rank}M+2\operatorname{rank}C_{WW}$。[原图与补全的公开复算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260607566)
+
+在七维固定扇区，区间证书排除只用极点、源轨道和至多一条辅助轨道的方案。任取两条辅助轨道，都有消去全频的正质量，加上极点和源轨道共十站。上面的补全保存这十种支撑。高频系数又强制 $p^*\Delta u=3$，故 $C_{WW}$ 至少秩一。总秩三要求 $M$ 恰秩一，单模态的 $32$ 种约化子空间检验表明，此时质量须占满十九站，其最小范数为 $8.442218027753293\ldots$。在十站上，$M$ 至少秩二。取辅助轨道 $(4,5)$ 有秩二见证，它避开 $O_2$，使 $C_{WW}$ 恰秩一，从而达到总秩四。此处以手工推导和区间复算给出指定辅助场的界。[十站证书](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260381539) · [单模态的最小范数](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260393122) · [单模态的十九站支撑](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260474883) · [十站秩二见证](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260556505)
+
 ## 十九站四次作用的静态源标定 {#sec-ou-appa-quartic-static-exchange}
 
 在第 $11431$ 个正零点处取电荷为五的十九站磁拉普拉斯 $H$。用复标量场 $\phi_n\in\mathbb C^{19}$，取固定时间步长 $h=1/4$ 和周期 $\phi_N=\phi_0$。给每站加入相同强度的四次势，作用为
