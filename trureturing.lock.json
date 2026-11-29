@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "72e305c69d872a8fc5c28d9bcd99f9f0290a07ee",
-  "pinned_at": "2026-11-28T22:03:28Z",
+  "commit": "ce171e22819357e13c1915c401bde5d35bef972b",
+  "pinned_at": "2026-11-29T00:19:58Z",
   "declarations": {
     "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes": {
       "module": "D5/S0/Automata/BinaryZeckendorfLanguage",
@@ -2652,6 +2652,227 @@
       "statement_id": "sha256:2b6ee1cc3ee0e169555107cb1806afb171e6d682d5bd03e26c089e27db5953d7",
       "line": 284,
       "signature": "theorem realL1_hilbert_banach_phase_reversal : sInf {C | RealL1CliqueUpper 4 C} = 1 ∧ 1 < hilbertCliqueCoefficient 4 ∧ hilbertCliqueCoefficient 5 < (3 / 2 : ℝ) ∧ (3 / 2 : ℝ) ≤ sInf {C | RealL1CliqueUpper 5 C} ∧ sInf {C | RealL1CliqueUpper 5 C} ≤ sInf {C | BanachCliqueUpper 5 C}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.StrictChordalCrossing.mono": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.StrictChordalCrossing.mono",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 342,
+      "signature": "theorem StrictChordalCrossing.mono {R Q : ℝ} (h : StrictChordalCrossing X Q) (hRQ : R ≤ Q) : StrictChordalCrossing X R",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.euclideanEleven_pinned_crossing": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.euclideanEleven_pinned_crossing",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 536,
+      "signature": "theorem euclideanEleven_pinned_crossing : StrictChordalCrossing (EuclideanSpace ℝ (Fin 11)) (14145 / 10000) ∧ Real.sqrt 2 < (14145 / 10000 : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.euclideanPlane_pinned_crossing": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.euclideanPlane_pinned_crossing",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 354,
+      "signature": "theorem euclideanPlane_pinned_crossing : StrictChordalCrossing (EuclideanSpace ℝ (Fin 2)) (116557 / 100000) ∧ 2 / Real.sqrt 3 < (116557 / 100000 : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.euclideanThree_pinned_crossing": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.euclideanThree_pinned_crossing",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 523,
+      "signature": "theorem euclideanThree_pinned_crossing : StrictChordalCrossing (EuclideanSpace ℝ (Fin 3)) (12408 / 10000) ∧ Real.sqrt (3 / 2) < (12408 / 10000 : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.euclidean_all_dimensions_pinned_crossing": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.euclidean_all_dimensions_pinned_crossing",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 465,
+      "signature": "theorem euclidean_all_dimensions_pinned_crossing (d : ℕ) (hd : 2 ≤ d) : StrictChordalCrossing (EuclideanSpace ℝ (Fin d)) (Real.sqrt (2 * (d : ℝ) / (d + 1)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.exists_pinned_word_core_crossing": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.exists_pinned_word_core_crossing",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 117,
+      "signature": "theorem exists_pinned_word_core_crossing (T : SimpleGraph (A ⊕ B)) (hT : T.IsChordal) (hS : T.IsClique (Set.range (Sum.inl : A → A ⊕ B))) (g₀ : (A ⊕ B) → (A ⊕ B) → X) (hg : Skew g₀) (hc : ∀ a b : A, ‖g₀ (.inl a) (.inl b)‖ ≤ 1) (ht : ∀ a b c, Triangle T a b c → ‖holonomy g₀ a b c‖ ≤ 1) (φ : (A ⊕ B) → (A ⊕ B) → Dual X) (hφ : Skew φ) (hφT : Supported T φ) (hzero : ∀ b, divergence φ (Sum.inr b) = 0) (hφS : ∀ a b, φ (Sum.inl a) (Sum.inl b) = 0) (hM : 0 < mass φ) {R : ℝ} (hR : 0 ≤ R) (h : R < pairing φ g₀ / mass φ) : ∃ (n : ℕ) (Q : ℝ), R < Q ∧ (graph (n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.height_two_simplex_limit_crossing": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.height_two_simplex_limit_crossing",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 663,
+      "signature": "theorem height_two_simplex_limit_crossing {R : ℝ} (hR : 0 ≤ R) (h : R < heightTwoValue) : ∃ m : ℕ, 2 ≤ m ∧ StrictChordalCrossing (Ambient (fun _ : Fin 2 => m)) R",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.height_two_simplex_scalar_minimax": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.height_two_simplex_scalar_minimax",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 180,
+      "signature": "theorem height_two_simplex_scalar_minimax : (∀ z t : ℝ, 0 ≤ z → 0 ≤ t → t ≤ Real.sqrt 2 → z ^ 2 + t ^ 2 ≤ (1 + Real.sqrt 2) ^ 2 → ∃ p : ℝ, max |p| (Real.sqrt ((z - p) ^ 2 + t ^ 2)) ≤ heightTwoValue) ∧ (∀ p : ℝ, heightTwoValue ≤ max |p| (Real.sqrt ((Real.sqrt (1 + 2 * Real.sqrt 2) - p) ^ 2 + (Real.sqrt 2) ^ 2))) ∧ (148939 / 100000 : ℝ) < heightTwoValue",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.hilbert_pinned_crossing_153225": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.hilbert_pinned_crossing_153225",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 624,
+      "signature": "theorem hilbert_pinned_crossing_153225 : StrictChordalCrossing (Ambient Rational.heightFourteen.sizes) (153225 / 100000)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.hilbert_pinned_crossing_three_halves": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.hilbert_pinned_crossing_three_halves",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 610,
+      "signature": "theorem hilbert_pinned_crossing_three_halves : StrictChordalCrossing (Ambient Rational.heightThree.sizes) (3 / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.hilbert_star_of_cliques_gain_potential": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.hilbert_star_of_cliques_gain_potential",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 151,
+      "signature": "theorem hilbert_star_of_cliques_gain_potential {V I E : Type*} [Finite V] [NormedAddCommGroup E] [InnerProductSpace ℝ E] {G : SimpleGraph V} (T : CliqueTree G I) (root : I) (hroot : T.parent root = none) (hleaf : ∀ i, i ≠ root → T.parent i = some root) (g : V → V → E) (hg : Skew g) (ht : ∀ i j k, Triangle G i j k → ‖holonomy g i j k‖ ≤ 1) : (∃ u : V → E, ∀ i j, G.Adj i j → ‖g i j + u i - u j‖ ≤ 2 - (2 - Real.sqrt 2) / (1 + Real.sqrt (1 + 2 * Real.sqrt 2) - Real.sqrt 2)) ∧ (2 - (2 - Real.sqrt 2) / (1 + Real.sqrt (1 + 2 * Real.sqrt 2) - Real.sqrt 2) : ℝ) < 1621 / 1000",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.lp_all_exponents_pinned_crossing": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.lp_all_exponents_pinned_crossing",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 683,
+      "signature": "theorem lp_all_exponents_pinned_crossing (p : ℝ) (hp : 1 < p) : letI : Fact (1 ≤ ENNReal.ofReal p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.lp_signed_pair_pinned_crossing": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.lp_signed_pair_pinned_crossing",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 555,
+      "signature": "theorem lp_signed_pair_pinned_crossing (p : ℝ) (hp : 2 ≤ p) : letI : Fact (1 ≤ ENNReal.ofReal p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.lp_unit_interval_pinned_crossing": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.lp_unit_interval_pinned_crossing",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 736,
+      "signature": "theorem lp_unit_interval_pinned_crossing (p : ℝ) (hp : 1 < p) : letI : Fact (1 ≤ ENNReal.ofReal p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.pinned_ratio_le_uniform_word_core_cap": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.pinned_ratio_le_uniform_word_core_cap",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 76,
+      "signature": "theorem pinned_ratio_le_uniform_word_core_cap (T : SimpleGraph (A ⊕ B)) (hT : T.IsChordal) (hS : T.IsClique (Set.range (Sum.inl : A → A ⊕ B))) (g₀ : (A ⊕ B) → (A ⊕ B) → X) (hg : Skew g₀) (hc : ∀ a b : A, ‖g₀ (.inl a) (.inl b)‖ ≤ 1) (ht : ∀ a b c, Triangle T a b c → ‖holonomy g₀ a b c‖ ≤ 1) (φ : (A ⊕ B) → (A ⊕ B) → Dual X) (hφ : Skew φ) (hφT : Supported T φ) (hzero : ∀ b, divergence φ (Sum.inr b) = 0) (hφS : ∀ a b, φ (Sum.inl a) (Sum.inl b) = 0) (hM : 0 < mass φ) {R : ℝ} (hR : 0 ≤ R) (h : ∀ n, ∃ u : Vertex A B n → X, ∀ i j, (graph T).Adj i j → ‖gain g₀ i j + u i - u j‖ ≤ R) : pairing φ g₀ / mas",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.pinned_word_core_cliqueTree": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.pinned_word_core_cliqueTree",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 99,
+      "signature": "theorem pinned_word_core_cliqueTree {I : Type*} {T : SimpleGraph (A ⊕ B)} {S : SimpleGraph I} {K : I → Set (A ⊕ B)} (hK : IsCliqueTree S T K) (r : I) (hr : K r = Set.range (Sum.inl : A → A ⊕ B)) (n : ℕ) : IsCliqueTree (PinnedWordCopy.copiedTree (C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings.SimpleGraph.pinned_word_core_reconstruction": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertEuclideanLpPinnedCrossings",
+      "name": "SimpleGraph.pinned_word_core_reconstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2189fcd1c3d8077af5c9c096603631c59fd94971110cdd4e0f8b6efe8918de",
+      "line": 40,
+      "signature": "theorem pinned_word_core_reconstruction (T : SimpleGraph (A ⊕ B)) (hT : T.IsChordal) (hS : T.IsClique (Set.range (Sum.inl : A → A ⊕ B))) (g₀ : (A ⊕ B) → (A ⊕ B) → X) (hg : Skew g₀) (hc : ∀ a b : A, ‖g₀ (.inl a) (.inl b)‖ ≤ 1) (ht : ∀ a b c, Triangle T a b c → ‖holonomy g₀ a b c‖ ≤ 1) (φ : (A ⊕ B) → (A ⊕ B) → Dual X) (hφ : Skew φ) (hφT : Supported T φ) (hzero : ∀ b, divergence φ (Sum.inr b) = 0) (hφS : ∀ a b, φ (Sum.inl a) (Sum.inl b) = 0) (hM : 0 < mass φ) (n : ℕ) : (graph (n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

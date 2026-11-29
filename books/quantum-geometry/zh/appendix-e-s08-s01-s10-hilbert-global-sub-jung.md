@@ -88,7 +88,7 @@ $$
 求 $C_{\mathrm{Hilb}}^*$ 的精确值。
 :::
 
-更紧的数值界需要各自的证据。例如，全局上界 $2.413469$、全局下界 $C_{\mathrm{Hilb}}^*>1.53225$，以及有限团数下的 $C_{\mathrm{Hilb}}^{(6)}<3/2$、$C_{\mathrm{Hilb}}^{(22)}<2$，都超出本节所引冻结声明的结论范围。
+词核越界见证给出全局下界 $C_{\mathrm{Hilb}}^*>1.53225$，见[附录 E.8.1.11](appendix-e-s08-s01-s11-hilbert-euclid-lp-pinned-crossings.md#sec-appe-hilbert-euclid-lp-pinned-crossings)。全局上界 $2.413469$ 与有限团数下的 $C_{\mathrm{Hilb}}^{(6)}<3/2$、$C_{\mathrm{Hilb}}^{(22)}<2$ 仍需各自的证据。
 
 [global-certificate]: https://github.com/the-omega-institute/trureturing/blob/8cb826a0a80a9e3bff77cd9126e1c3314d23e974/D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertGlobalSubJungCertificate.lean#L72
 [unit-budget]: https://github.com/the-omega-institute/trureturing/blob/8cb826a0a80a9e3bff77cd9126e1c3314d23e974/D5/S3/Combinatorics/Graph/Chordal/Reconstruction/HilbertGlobalSubJungFinite.lean#L701

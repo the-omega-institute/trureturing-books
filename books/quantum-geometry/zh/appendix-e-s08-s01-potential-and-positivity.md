@@ -959,3 +959,5 @@ $$
 内积空间与实 $L_1$ 的系数次序反转、路径幂的圆周系数以及 $\mathrm{SU}(2)$ 切空间下界和球冠上界见[附录 E.8.1.9](appendix-e-s08-s01-s09-hilbert-reversal-circle-su2.md#sec-appe-hilbert-reversal-circle-su2)。
 
 对任意有限弦图成立的全局 Hilbert 重构界及有限团数改进见[附录 E.8.1.10](appendix-e-s08-s01-s10-hilbert-global-sub-jung.md#sec-appe-hilbert-global-sub-jung)。
+
+词核复制给出 Hilbert、有限维欧氏与实 $L_p$ 重构的严格下界，见[附录 E.8.1.11](appendix-e-s08-s01-s11-hilbert-euclid-lp-pinned-crossings.md#sec-appe-hilbert-euclid-lp-pinned-crossings)。
