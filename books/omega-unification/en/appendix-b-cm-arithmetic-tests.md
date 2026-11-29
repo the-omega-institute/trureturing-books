@@ -892,7 +892,7 @@ The strict inequalities use $\log((1+x)/(1-x))>2x$ for $0<x<1$ and $281<5^4$. Mo
 
 This rules out combining the existing margin with that separate absolute-value estimate; it constructs no negative test for $\mathcal W_{\rho,5}$. Whether retaining signs suffices must be tested for a concrete window.
 
-**A signed test for the sine window.** Its explicit derivative energy makes the sine window a natural candidate for testing small-displacement losses; such control does not ensure a sufficiently small complete remainder. The following is again a manual derivation (`ARGUED`). Set $L=\log281$, $B=\log311$, and define
+**From the sine window to every short window.** Sines have an explicit autocorrelation: test this candidate first, then ask whether another window can remove the loss. The following is still a manual derivation (`ARGUED`). Set $L=\log281$ and $B=\log311$, and define
 
 $$
 \begin{aligned}
@@ -905,39 +905,61 @@ k(x)&=(1-x)\cos(\pi x)+\frac{\sin(\pi x)}\pi\quad(0\le x\le1),
 \end{aligned}
 $$
 
-The autocorrelation formula follows by integrating the product of two sines over $0<u<T-|v|$. For $0<x<1$, $k'(x)=-\pi(1-x)\sin(\pi x)\le0$, so $0\le k\le1$. Take the window $g=h_L$ and test $f=h_B$. Among prime powers below $311$ congruent to $1$ modulo $5$, only $281$ is added to the preceding census. The cubic $q$ has exactly one root, $129$, modulo $281$, so Frobenius is a transposition and $b_\rho(281,1)=0$; the autocorrelation at the endpoint $311$ vanishes. Thus the nonzero arithmetic terms are precisely the same thirteen, including the primitive correction at $25$; $23^4$ remains outside the support. Write
+Integrating the product of two sines gives the autocorrelation. Since $k'(x)=-\pi(1-x)\sin(\pi x)\le0$, we have $0\le k\le1$. Among prime powers below $311$ congruent to $1$ modulo $5$, only $281$ is added to the preceding census; $q$ has just one root, $129$, modulo $281$, so $b_\rho(281,1)=0$. The endpoint $311$ has zero autocorrelation. The nonzero arithmetic terms remain precisely the same thirteen, including the primitive correction at $25$, with $23^4$ outside the support. Take $g=h_L$, $f=h_B$, and write $J=\sum_ja_j(1-k(s_j/L))k(s_j/B)$. Divide the Gamma integral into $1024$ cells in $v/B$, taking right endpoints for decreasing $K,k$ and left endpoints for increasing $1-k$. This gives
 
 $$
-J=\sum_{j=1}^{13}a_j\bigl(1-k(s_j/L)\bigr)k(s_j/B).
+\Gamma_{h_L}(h_B)>\frac{5769}{10000},\qquad
+\frac{3568}{10000}<J<\frac{3569}{10000},\qquad
+\mathcal R_{h_L}(h_B)>\frac{22}{100}.
 $$
 
-Then $\mathcal R_{h_L}(h_B)=\Gamma_{h_L}(h_B)-J$, retaining every sign. With $N=1024$, use the decrease of $K,k$ and increase of $1-k$ to minorize each cell of the integral under $v=Bx$:
+The [exact rational certificate](https://github.com/the-omega-institute/trureturing-books/issues/3681) uses logarithmic series with tail bounds, Machin's formula, and Taylor remainders, independently of floating-point quadrature. Approximate $h_L,h_B$ in $H^1$ by normalized real $C_c^\infty$ functions inside their respective open intervals. Autocorrelation convergence and $1-\kappa_g(v)\le\min\{2,v^2\|g'\|_2^2/2\}$ permit dominated convergence, so sufficiently close smooth windows and tests still give $\mathcal R_g(f)>1/5$.
+
+For any real $g\in C_c^\infty(\mathbb R)$ with $\|g\|_2=1$ supported in an interval of length $L$, a stronger obstruction holds: $\mathcal R_g(h_B)>1/100$. Translate the support to $[0,L]$ and set $\varphi(x)=\sqrt Lg(Lx)$, zero outside $(0,1)$. Writing the loss $1-\kappa_g$ as a squared translation difference gives
 
 $$
 \begin{aligned}
-\Gamma_{h_L}(h_B)
- &=2B\int_0^1K(Bx)\bigl(1-k(Bx/L)\bigr)k(x)\,dx\\
- &\ge G_N:=\frac{2B}{N}\sum_{i=0}^{N-1}
- K\!\left(\frac{B(i+1)}N\right)
- \left(1-k\!\left(\frac{Bi}{NL}\right)\right)
- k\!\left(\frac{i+1}N\right),\\
-G_{1024}&>\frac{5769}{10000},\qquad
- \frac{3568}{10000}<J<\frac{3569}{10000},\\
-\mathcal R_{h_L}(h_B)&>\frac{22}{100}.
+w(v)&=K(v)k(v/B),\qquad c_j=a_jk(s_j/B),\qquad S=\sum_jc_j,\\
+(T_c\varphi)(x)&=\frac12\sum_jc_j\bigl(\varphi(x-s_j/L)+\varphi(x+s_j/L)\bigr),\\
+V(x)&=\int_{Lx}^{B}w(v)\,dv+\int_{L(1-x)}^{B}w(v)\,dv,\\
+\mathcal R_g(h_B)&=\int_0^1(V(x)-S)|\varphi(x)|^2\,dx+\langle T_c\varphi,\varphi\rangle\\
+&\quad+\frac L2\int_0^1\!\int_0^1w(L|x-y|)|\varphi(x)-\varphi(y)|^2\,dx\,dy.
 \end{aligned}
 $$
 
-These rational inequalities have a finite interval certificate, independent of floating-point quadrature. It encloses logarithms using the tail of $\log y=2\sum_{j\ge0}z^{2j+1}/(2j+1)$, $z=(y-1)/(y+1)$, encloses $\pi$ by Machin's formula, and bounds trigonometric and exponential functions by Taylor polynomials with remainders. Each cell uses only the monotone minorant above; the $i=0$ term vanishes because $1-k(0)=0$, avoiding evaluation of the singular kernel at zero. [Exact rational verifier and bounds](https://github.com/the-omega-institute/trureturing-books/issues/3681)
-
-The endpoint regularity of the sines must still be reconciled with the original test class. Both $h_L\in H_0^1(0,L)$ and $h_B\in H_0^1(0,B)$ admit real $C_c^\infty$ approximations inside their respective open intervals, converging in $H^1$ and then normalized. Call the resulting windows and tests $g_n,f_n$. Their autocorrelations converge pointwise, their derivative norms are uniformly bounded, and
+Choosing a window has become a fixed signed energy problem. Take $N=64$, $h=1/N$, $I_i=(ih,(i+1)h)$, and write $\varphi=p+r$, where $p|_{I_i}=z_i$ and $\int_{I_i}r=0$. Choose rational minorants $q_{ik}\le Lw(L(|i-k|+1)h)$ and $v_i\le\inf_{I_i}V$. Since $w$ is nonnegative and decreasing, the first bounds the kernel on each pair of cells. For the second, integrate from $L(i+1)h$ and $L(1-ih)$ to $B$, keeping the complete contained cells of a $4096$-step uniform mesh and using right rectangles. Then
 
 $$
-1-\kappa_{g_n}(v)\le
- \min\left\{2,\frac{v^2}2\|g_n'\|_2^2\right\},
-\qquad |C_{f_n}(v)|\le1.
+\begin{aligned}
+\gamma_i&=h\sum_kq_{ik},\qquad
+ z^*Gz=h^2\sum_{i<k}q_{ik}|z_i-z_k|^2,\\
+\Gamma_g(h_B)&\ge z^*(G+h\operatorname{diag}(v_i))z
+ +\sum_i(v_i+\gamma_i)\|r\|_{L^2(I_i)}^2,\\
+A&=\frac{71}{100},\quad S_+=\frac{438}{1000},\quad
+ \varepsilon=\frac1{100},\quad\beta=\frac{49}{10},\quad\eta=10^{-6},\\
+\|T_c\|&\le\sum_j|c_j|<A,\qquad \sum_j|\bar c_j|<A,\qquad S<S_+,\\
+ \min_i(v_i+\gamma_i-S_+-A-\varepsilon)>\beta.
+\end{aligned}
 $$
 
-This bound cancels the singularity of $K(v)$ near zero and is integrable at infinity. Dominated convergence and the finite arithmetic sum give $\mathcal R_{g_n}(f_n)\to\mathcal R_{h_L}(h_B)$. Consequently, for sufficiently large $n$, $\mathcal R_{g_n}(f_n)>1/5$, with window and test support lengths still at most $L,B$. Even with all arithmetic signs retained, the sine window and these sufficiently close smooth windows therefore fail the uniform bound $\mathcal R_g(f)\le\|f\|_2^2/1000$ needed for the current margin. This excludes that window combined with the fixed margin; it does not refute positivity of the complete form or exclude other windows or estimates retaining more local energy. The missing arithmetic conclusion for arbitrary support remains
+The [complete rational generator](https://github.com/the-omega-institute/trureturing-books/issues/3693) verifies these bounds and the following matrices. It uses the elementary-function enclosures above, taking lower endpoints for $q_{ik},v_i$, and rational approximations $\bar c_j,\bar d_j$ to $c_j,d_j=s_j/L$ with error strictly below $\delta=10^{-12}$. Put $B_{ik}=\langle T_c\mathbf1_{I_k},\mathbf1_{I_i}\rangle$, using the mass matrix $hI$ to normalize operator norms. Thus
+
+$$
+\begin{aligned}
+(B_0)_{ik}&=\frac12\sum_{j,\sigma=\pm1}\bar c_j
+ |I_i\cap(I_k+\sigma\bar d_j)|,\\
+\|B-B_0\|_{hI}&\le64^2\delta(A+13h)
+ =\frac{1461}{390625000000}<\eta,\\
+H&=G+h\operatorname{diag}\!\left(v_i-S_+-\varepsilon-\frac{A^2}{\beta}-\eta\right)+B_0,\\
+\mathcal R_g(h_B)-\varepsilon\|\varphi\|_2^2
+ &\ge z^*Hz+\beta\|r\|_2^2-2A\|p\|_2\|r\|_2
+       +\frac{A^2}{\beta}\|p\|_2^2\ge z^*Hz.
+\end{aligned}
+$$
+
+Overlap lengths in the first line are $1$-Lipschitz in displacement, giving the error bound in the second. The reserved $\eta$ absorbs that error; the last line uses $|\langle T_cp,r\rangle|\le A\|p\|_2\|r\|_2$ and completes a square. All $64$ outward-rounded rational LDL pivots exceed $1/1000$, so $H$ is positive definite. If $p\ne0$, then $z^*Hz>0$; if $p=0$, the term $\beta\|r\|_2^2>0$ remains. Hence every normalized window satisfies the strict bound $\mathcal R_g(h_B)>1/100$, including all fluctuations within cells.
+
+Finally fix any such $g$ and approximate $h_B$ in $H^1$ by normalized real smooth $f_n$ inside $(0,B)$. The same dominating bound gives $\mathcal R_g(f_n)\to\mathcal R_g(h_B)$, so eventually $\mathcal R_g(f_n)>1/200>1/1000$. This excludes the uniform remainder bound with fixed margin $1/1000$ for every normalized smooth real window of length at most $\log281$; it produces no negative test for the complete Weil form. Stronger local lower bounds, longer windows, or gluing that retains local energy remain possible. The missing arithmetic conclusion for arbitrary support remains
 
 $$
 \mathcal P_5(f*\widetilde f)+\mathcal E_5(f*\widetilde f)

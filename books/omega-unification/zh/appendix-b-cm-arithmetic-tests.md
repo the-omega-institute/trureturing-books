@@ -892,7 +892,7 @@ $$
 
 这排除了用现有裕度逐项估计后直接拼接的证明，未构造 $\mathcal W_{\rho,5}$ 的负测试。保留符号是否足够，须对具体窗检验。
 
-**正弦窗的带符号检验。** 正弦窗的导数能量可显式求出，因而是检验小位移损失的自然候选；但小位移控制不保证完整余项足够小。以下仍为手工推导（`ARGUED`）。令 $L=\log281$、$B=\log311$，定义
+**从正弦窗到所有短窗。** 正弦给出可手算的自相关，先看这一候选，再检验换窗能否消除损失。以下仍为手工推导（`ARGUED`）。令 $L=\log281$、$B=\log311$，定义
 
 $$
 \begin{aligned}
@@ -905,39 +905,61 @@ k(x)&=(1-x)\cos(\pi x)+\frac{\sin(\pi x)}\pi\quad(0\le x\le1),
 \end{aligned}
 $$
 
-自相关公式由在 $0<u<T-|v|$ 上积分两个正弦的乘积得到。对 $0<x<1$，$k'(x)=-\pi(1-x)\sin(\pi x)\le0$，所以 $0\le k\le1$。取窗 $g=h_L$、测试函数 $f=h_B$。小于 $311$ 且模 $5$ 余 $1$ 的素数幂，在此前清单之外仅增加 $281$。三次式 $q$ 模 $281$ 仅有根 $129$，故其 Frobenius 为换位，$b_\rho(281,1)=0$；端点 $311$ 的自相关为零。因此非零算术项仍恰为上述十三项，包括 $25$ 处的原始修正；$23^4$ 仍在支撑之外。记
+自相关公式由积分两个正弦的乘积得到。$k'(x)=-\pi(1-x)\sin(\pi x)\le0$，故 $0\le k\le1$。小于 $311$ 且模 $5$ 余 $1$ 的素数幂在此前清单之外仅增加 $281$；$q$ 模 $281$ 仅有根 $129$，所以 $b_\rho(281,1)=0$。端点 $311$ 的自相关为零，非零算术项仍恰为上述十三项，包括 $25$ 的原始修正，$23^4$ 仍在支撑外。取 $g=h_L$、$f=h_B$，记 $J=\sum_ja_j(1-k(s_j/L))k(s_j/B)$。把 Gamma 积分在 $v/B$ 上分成 $1024$ 格，逐格对递减的 $K,k$ 取右端、对递增的 $1-k$ 取左端，得到
 
 $$
-J=\sum_{j=1}^{13}a_j\bigl(1-k(s_j/L)\bigr)k(s_j/B).
+\Gamma_{h_L}(h_B)>\frac{5769}{10000},\qquad
+\frac{3568}{10000}<J<\frac{3569}{10000},\qquad
+\mathcal R_{h_L}(h_B)>\frac{22}{100}.
 $$
 
-于是 $\mathcal R_{h_L}(h_B)=\Gamma_{h_L}(h_B)-J$。这保留每项的符号。令 $N=1024$，利用 $K,k$ 递减、$1-k$ 递增，对 $v=Bx$ 的积分逐格取下界，得到
+[精确有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3681)以带尾界的对数级数、Machin 公式及 Taylor 余项给出这些界，不依赖浮点积分。$h_L,h_B$ 可由各自开区间内归一化的实值 $C_c^\infty$ 函数在 $H^1$ 中逼近。自相关收敛及 $1-\kappa_g(v)\le\min\{2,v^2\|g'\|_2^2/2\}$ 使支配收敛适用，故充分接近的平滑窗与测试仍有 $\mathcal R_g(f)>1/5$。
+
+换用任意实值 $g\in C_c^\infty(\mathbb R)$、$\|g\|_2=1$，支撑包含在长度 $L$ 的区间内，结论仍强于所需的反例：$\mathcal R_g(h_B)>1/100$。平移支撑至 $[0,L]$，置 $\varphi(x)=\sqrt Lg(Lx)$，在 $(0,1)$ 外补零。把损失 $1-\kappa_g$ 写成平移差平方，得到
 
 $$
 \begin{aligned}
-\Gamma_{h_L}(h_B)
- &=2B\int_0^1K(Bx)\bigl(1-k(Bx/L)\bigr)k(x)\,dx\\
- &\ge G_N:=\frac{2B}{N}\sum_{i=0}^{N-1}
- K\!\left(\frac{B(i+1)}N\right)
- \left(1-k\!\left(\frac{Bi}{NL}\right)\right)
- k\!\left(\frac{i+1}N\right),\\
-G_{1024}&>\frac{5769}{10000},\qquad
- \frac{3568}{10000}<J<\frac{3569}{10000},\\
-\mathcal R_{h_L}(h_B)&>\frac{22}{100}.
+w(v)&=K(v)k(v/B),\qquad c_j=a_jk(s_j/B),\qquad S=\sum_jc_j,\\
+(T_c\varphi)(x)&=\frac12\sum_jc_j\bigl(\varphi(x-s_j/L)+\varphi(x+s_j/L)\bigr),\\
+V(x)&=\int_{Lx}^{B}w(v)\,dv+\int_{L(1-x)}^{B}w(v)\,dv,\\
+\mathcal R_g(h_B)&=\int_0^1(V(x)-S)|\varphi(x)|^2\,dx+\langle T_c\varphi,\varphi\rangle\\
+&\quad+\frac L2\int_0^1\!\int_0^1w(L|x-y|)|\varphi(x)-\varphi(y)|^2\,dx\,dy.
 \end{aligned}
 $$
 
-这些有理不等式由有限区间证书给出，不依赖浮点积分。证书以 $\log y=2\sum_{j\ge0}z^{2j+1}/(2j+1)$、$z=(y-1)/(y+1)$ 的尾界包围对数，以 Machin 公式包围 $\pi$，并用带余项的 Taylor 多项式包围三角与指数函数。每格只用上述单调下界；$i=0$ 项因 $1-k(0)=0$ 而为零，避开核在零处的奇性。[精确有理复算程序与界](https://github.com/the-omega-institute/trureturing-books/issues/3681)
-
-还须把端点不光滑的正弦函数接回原测试类。$h_L\in H_0^1(0,L)$ 与 $h_B\in H_0^1(0,B)$ 均可由各自开区间内的实值 $C_c^\infty$ 函数在 $H^1$ 中逼近，再归一化。记所得窗和测试为 $g_n,f_n$。它们的自相关逐点收敛，导数范数一致有界，且
+这把“选好窗口”化成一个固定的带符号能量问题。取 $N=64$、$h=1/N$、$I_i=(ih,(i+1)h)$，写 $\varphi=p+r$，$p|_{I_i}=z_i$、$\int_{I_i}r=0$。取有理下包络 $q_{ik}\le Lw(L(|i-k|+1)h)$、$v_i\le\inf_{I_i}V$。因 $w$ 非负递减，前者控制每对格的核；后者由从 $L(i+1)h$ 和 $L(1-ih)$ 至 $B$ 的两个积分各取 $4096$ 等分网格的完整内含小格、用右端矩形给出。于是
 
 $$
-1-\kappa_{g_n}(v)\le
- \min\left\{2,\frac{v^2}2\|g_n'\|_2^2\right\},
-\qquad |C_{f_n}(v)|\le1.
+\begin{aligned}
+\gamma_i&=h\sum_kq_{ik},\qquad
+ z^*Gz=h^2\sum_{i<k}q_{ik}|z_i-z_k|^2,\\
+\Gamma_g(h_B)&\ge z^*(G+h\operatorname{diag}(v_i))z
+ +\sum_i(v_i+\gamma_i)\|r\|_{L^2(I_i)}^2,\\
+A&=\frac{71}{100},\quad S_+=\frac{438}{1000},\quad
+ \varepsilon=\frac1{100},\quad\beta=\frac{49}{10},\quad\eta=10^{-6},\\
+\|T_c\|&\le\sum_j|c_j|<A,\qquad \sum_j|\bar c_j|<A,\qquad S<S_+,\\
+ \min_i(v_i+\gamma_i-S_+-A-\varepsilon)>\beta.
+\end{aligned}
 $$
 
-该界在零附近抵消 $K(v)$ 的奇性，在远处可积；支配收敛及有限算术和给出 $\mathcal R_{g_n}(f_n)\to\mathcal R_{h_L}(h_B)$。故充分大的 $n$ 满足 $\mathcal R_{g_n}(f_n)>1/5$，窗与测试的支撑长度仍分别不超过 $L,B$。因此即使保留完整算术符号，正弦窗及充分接近它的这些平滑窗，也不满足用现有裕度所需的统一界 $\mathcal R_g(f)\le\|f\|_2^2/1000$。这排除的是该窗与固定裕度的组合，并非完整二次型的正性，也不排除其他窗或保留更多局部能量的估计。任意支撑所缺少的算术结论仍为
+这些界和下述矩阵均由[完整有理生成程序](https://github.com/the-omega-institute/trureturing-books/issues/3693)复算。程序沿用上述初等函数包络，取 $q_{ik},v_i$ 的下端；对 $c_j,d_j=s_j/L$ 取误差严格小于 $\delta=10^{-12}$ 的有理近似 $\bar c_j,\bar d_j$。令 $B_{ik}=\langle T_c\mathbf1_{I_k},\mathbf1_{I_i}\rangle$，以质量矩阵 $hI$ 归一化算子范数，则
+
+$$
+\begin{aligned}
+(B_0)_{ik}&=\frac12\sum_{j,\sigma=\pm1}\bar c_j
+ |I_i\cap(I_k+\sigma\bar d_j)|,\\
+\|B-B_0\|_{hI}&\le64^2\delta(A+13h)
+ =\frac{1461}{390625000000}<\eta,\\
+H&=G+h\operatorname{diag}\!\left(v_i-S_+-\varepsilon-\frac{A^2}{\beta}-\eta\right)+B_0,\\
+\mathcal R_g(h_B)-\varepsilon\|\varphi\|_2^2
+ &\ge z^*Hz+\beta\|r\|_2^2-2A\|p\|_2\|r\|_2
+       +\frac{A^2}{\beta}\|p\|_2^2\ge z^*Hz.
+\end{aligned}
+$$
+
+第一行的交长随位移为 $1$-Lipschitz，给出第二行误差界。倒数第二行中预留的 $\eta$ 吸收该误差；最后一行用 $|\langle T_cp,r\rangle|\le A\|p\|_2\|r\|_2$，并补成一个平方。有理区间 LDL 的全部 $64$ 个主元严格大于 $1/1000$，故 $H$ 正定。若 $p\ne0$，则 $z^*Hz>0$；若 $p=0$，则尚有 $\beta\|r\|_2^2>0$。因此对每个归一化窗口都有严格下界 $\mathcal R_g(h_B)>1/100$，格内涨落并未被有限矩阵遗漏。
+
+最后固定任一这样的 $g$，在 $(0,B)$ 内用归一化实值平滑 $f_n$ 在 $H^1$ 中逼近 $h_B$。上述支配界给出 $\mathcal R_g(f_n)\to\mathcal R_g(h_B)$，故充分大的 $n$ 有 $\mathcal R_g(f_n)>1/200>1/1000$。这排除了所有长度至多 $\log281$ 的归一化平滑实窗配合固定裕度 $1/1000$ 的统一余项界；它没有给出完整 Weil 形式的负测试。更强的局部下界、较长窗口或保留局部能量的拼接仍可研究。任意支撑所缺少的算术结论仍为
 
 $$
 \mathcal P_5(f*\widetilde f)+\mathcal E_5(f*\widetilde f)
