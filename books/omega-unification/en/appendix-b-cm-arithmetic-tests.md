@@ -268,6 +268,78 @@ $$
 
 For the first line use $\log2>6931/10000$, obtained from the same four-term series with parameter $1/3$; the last line uses only $\sqrt5>20/9$ and $\pi<22/7$. Hence $\delta_0>257/200-2(29/50)=1/8$. This is a rigorous bound for the entire short-support test class, with no assumption on zero real parts and no restriction to real or even $f$.
 
+The same exterior energy still proves positivity after the first nonzero prime-power term appears. More precisely, the manual argument above extends to every support interval of length $0<L\le\log19$, with
+
+$$
+\begin{aligned}
+\mathcal W_{\rho,5}(f)&\ge\delta_{19}\|f\|_2^2,\\
+\delta_{19}&=a_0+2\log\coth\!\left(\frac{\log19}{8}\right)
+ >\frac1{100}.
+\end{aligned}
+$$
+
+The exact margin $\delta_{19}$ is approximately $0.033482833$. The key is to locate the autocorrelation at the prime-power displacement without assuming its sign.
+
+Put $a=\log16$ and $L_*=\log19$. The stronger bound above covers $L\le a$, so consider $a<L\le L_*$. The only prime powers below $19$ congruent to $1$ modulo $5$ are $11$ and $16$; the term at $11$ still vanishes. The cubic $x^3-x-1$ defining this $S_3$ extension has no root modulo $2$, hence is irreducible there, so $\operatorname{Frob}_2$ is a three-cycle. Its standard eigenvalues are $\zeta_3,\zeta_3^{-1}$, giving $b_\rho(2,4)=\zeta_3^4+\zeta_3^{-4}=-1$. The local terms still begin at $25$ and $23^4$, so the complete identity becomes
+
+$$
+\mathcal W_{\rho,5}(f)
+ =\mathcal A(f)+\frac{\log2}{2}\operatorname{Re}C(a).
+$$
+
+Translate the support into $(0,L)$ and write $d=L-a$. The autocorrelation pairs only narrow strips at the two ends:
+
+$$
+\begin{aligned}
+E&=(0,d)\cup(a,L),\qquad c=\frac{\log2}{4},\\
+C(a)&=\int_0^d f(u+a)\overline{f(u)}\,du,\\
+|\operatorname{Re}C(a)|
+ &\le\frac12\int_0^d\bigl(|f(u+a)|^2+|f(u)|^2\bigr)\,du
+ =\frac12\int_E|f(u)|^2\,du.
+\end{aligned}
+$$
+
+The strips are disjoint because $L_*<2a$. Put $V_L(u)=h(u)+h(L-u)$. Convexity gives $V_L(u)\ge2h(L/2)$ throughout the interval. On $E$, the distance to at least one endpoint is at most $d$. Since
+
+$$
+0<d\le\log(19/16)<\frac14,\qquad
+h(d)=\log\coth(d/4)>\log(4/d)>\log16,
+$$
+
+and $h$ is positive and decreasing, the strips satisfy
+
+$$
+V_L(u)-c>\frac{15}{4}\log2
+ >2\log3\ge2h(L/2).
+$$
+
+The middle strict inequality is equivalent to $2^{15}>3^8$; the last uses $L>a$. Thus subtracting the worst autocorrelation loss preserves the central lower bound of the exterior potential:
+
+$$
+\begin{aligned}
+\mathcal W_{\rho,5}(f)
+ &\ge a_0\|f\|_2^2+
+   \int_0^L\bigl(V_L(u)-c\mathbf1_E(u)\bigr)|f(u)|^2\,du\\
+ &\ge\bigl(a_0+2h(L/2)\bigr)\|f\|_2^2
+ \ge\delta_{19}\|f\|_2^2.
+\end{aligned}
+$$
+
+Rational arithmetic also certifies the sign of the margin. Since $19\cdot11^4=278179<279841=23^4$, we have $19^{1/4}<23/11$ and therefore $\coth((\log19)/8)>17/6$. Combine the proved bound $\delta_0>1/8$ with $\log(1+t)<t-t^2/2+t^3/3$ for $t>0$ to obtain
+
+$$
+\begin{aligned}
+\delta_{19}
+ &=\delta_0+2\log\!\left(\frac{\coth((\log19)/8)}3\right)\\
+ &>\frac18-2\log(18/17)\\
+ &>\frac18-2\left(\frac1{17}-\frac1{2\cdot17^2}
+                           +\frac1{3\cdot17^3}\right)
+ =\frac{1259}{117912}>\frac1{100}.
+\end{aligned}
+$$
+
+This extension controls the complete first arithmetic shift, while still covering only a restricted support class. It does not establish positivity for arbitrary support.
+
 ### The Arithmetic Input Still Needed for Arbitrary Support
 
 Beyond this short interval, the missing input remains an independent arithmetic inequality
