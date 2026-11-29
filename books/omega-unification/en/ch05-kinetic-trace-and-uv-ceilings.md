@@ -32,44 +32,13 @@ $$
 where $W_X = S_X(u)$ denotes the total thermal weight of sector $X$ at that cutoff.
 :::
 
-**Growth of the heat trace as the mass cap recedes.** For positive real spectral weights fixed across cutoffs, write $S(u)=\int e^{-uy}\,\mathrm d\rho(y)$. Two balance readings give the common values $A=S(u_0)>0$ and $m=S(u_0+h)/A$. Weight the measure by $e^{-u_0 y}/A$ and set $x=e^{-hy}$, so that $m$ is the mean of $x$. A finite reading at a smaller inverse cutoff gives $R=S(u_0-ph)/A=E[x^{-p}]$. Take $0<p<r<u_0/h$, $0<m<1$, and $\Delta=R-m^{-p}>0$. A cap $y\le Y$ gives the lower endpoint $b=e^{-hY}$. Let $U_b$ be the largest target reading $S(u_0-rh)/A$ under these constraints. With the three calibration readings held fixed, as $b$ tends to zero,
-
-$$
-\begin{aligned}
-b^{r-p}U_b={}&\Delta+(p+1)m^{-p}\Delta b^p+m^{-r}b^{r-p}\\
-&+O\bigl(b^{2p}+b^{p+1}+b^r\bigr).
-\end{aligned}
-$$
-
-The first correction has power $\min(p,r-p)$. For $r<2p$ it comes from the lighter level's contribution. For $r>2p$ it comes from the change in the heavier level's weight. At $r=2p$ the two coefficients add.
-
-The expansion follows from the two-level spectrum that attains the upper bound. For sufficiently small $b$, choose a two-point probability on $\{b,t\}$ with mean $m$ and mean inverse power $R$. Strict convexity makes the chord of $x^{-p}$ from $b$ to $t$ strictly increasing at $m$ as $t$ increases. Its value crosses $R$ between $t=m$ and $t=1$, giving a unique $m<t<1$. Let $H$ be a linear combination of $1,x,x^{-p}$ that agrees with $x^{-r}$ at $b,t$ and matches its slope at $t$. The coefficient of the inverse power is the ratio of the two tangent errors at $b$, whose denominator is positive by strict convexity. Divide the second derivative of the error $x^{-r}-H$ by $(x^{-p})''$. The result is the strictly decreasing function $r(r+1)x^{p-r}/[p(p+1)]$ minus a constant. Rolle's theorem gives at most three zeros of the error, counted with multiplicity. Thus the only zeros are simple at $b$ and double at $t$. The error is positive near $x=0$, so it is nonpositive on $[b,1]$. The expectation of $H$ is fixed by $m,R$, and the two-level law attains the bound.
-
-Write $w$ for the tilted heat weight at $b$. The two moment conditions give
-
-$$
-\frac{w}{b^p}=\frac{R-t^{-p}}{1-b^pt^{-p}},\qquad t-m=w(t-b).
-$$
-
-First these yield $w=O(b^p)$ and $t=m+O(b^p)$. Substitution then gives $t-m=m\Delta b^p+O(b^{2p}+b^{p+1})$. Expanding $t^{-p}$ at $m$ gives the first two terms of $w/b^p$. The lighter level contributes $b^{r-p}(1-w)t^{-r}=b^{r-p}(m^{-r}+O(b^p))$. If $R=m^{-p}$, equality in Jensen's inequality for the strictly convex inverse power forces a single level at $x=m$, giving $U_b=m^{-r}$ at every feasible cap.
-
-For example, take $u_0=3h$, $p=1$, $r=2$, and fix $S(2h)=513$, $S(3h)=171$, and $S(4h)=171/2$. For $b=1/8$, a spectrum with multiplicities $18432,625$ at $x=1/8,3/5$ attains the sharp upper bound $S(h)=2679$. An independent reading above this value would rule out the combination of these calibration data, the mass cap, and the fixed-positive-weight model. With the same calibration and a receding cap, the sharp upper bound over positive real weights is asymptotic to $171e^{hY}$.
+Two balance readings determine the total thermal weight and its normalized mean. A third reading can give a sharp prediction interval at an earlier inverse cutoff. At a fixed mass cap, a third reading on the endpoint chord determines the thermal law from the mean. When both endpoints tie in the linear prediction, the optimal spectrum allocates the calibration deficit at quadratic order. See [Appendix A.6](appendix-a-heat-trace-prediction.md#sec-ou-appa-heat).
 
 How many zeta-zero heights can rule out the bare trace ratio $5/3:1:1$? On the nineteen-site shell, each of the five Weyl fields propagates with its own hypercharge, with all spectra in the same energy units. Give each field a nonnegative heat-time measure of freely chosen mass, fixed across the selected heights, and require the heat traces to be finite. For any choice of up to three distinct positive zero heights and any $\varepsilon>0$, one can choose measures for those heights that balance the traces, with each field carrying positive mass and all mass in $0<t<\varepsilon$. Now take the positive zeros numbered 1,500,028, 2,346,292, 2,346,312 and 4,000,011, chosen from the spectra. Simultaneous balance there is impossible if even one field has positive mass at positive heat times. A linear combination across the four heights cancels the spectral moments of orders zero through two, leaving every field’s positive-time contribution with the same strict sign. Four is therefore the minimum number of heights that can exclude balance in this class. Connecting these bare traces to physical couplings still requires a common action that fixes the spectral weights across heights. [Four-height interval certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/cc24e7dcb7f17143a7f7fdabf80d583505c22e39/experiments/ch39-omega-research/replay/ch39-four-height-field-trace-barrier.py)
 
 The same gauge traces can distinguish two mass spectra through the direction of their response to spacelike momentum. Take the heights of positive zeros numbered 2,346,292, 2,346,312 and 4,000,011. At each height, give the five fields $(Q,u^c,d^c,L,e^c)$ equal weight and use the one-loop Dirac vacuum polarization for a vector current. Write $p=Q_E^2$ and measure each squared mass $M$ in the same units as $p$. The change from zero momentum for one mode is $\Pi_M(p)=\int_0^1 z\log(1+pz/M)\,dx$, where $z=x(1-x)$. Sum the modes of each field, weight the fields by $(3,-1,1,-1,-2)$ and the heights by $(1,-1-\gamma,\gamma)$, and take the negative of the sum to define $P(p)$. The heavy Dirac squared-mass traces at the three heights fix $\gamma\approx0.0000256437$. Both mass prescriptions use these same coefficients.
 
 Using the eigenvalues of the original 19-site magnetic Laplacian as squared masses gives $P'(p)<0$. Using the 16 heavy Dirac squared masses left by the three-ray chiral boundary gives $P'(p)>0$. Both signs hold for every $p\ge0$. Increasing $p$ from zero to one changes the two readings by approximately $-0.07463$ and $+0.002794$, respectively. Every individual mode has increasing polarization. The sign reversal occurs in the weighted combination of fields and heights. An independent determination of its sign would distinguish the two mass prescriptions under these assumptions. The stiffness postulate leaves the choice of propagating mass spectrum to a common action. [Three-height finite-momentum interval calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/8e8c07b343a17c971183a0a280da058e9661993f/experiments/ch39-omega-research/replay/ch39-three-height-polarization-sign.py)
-
-**Extrapolating an earlier heat trace after two-scale balancing (hand derivation, `ARGUED`).** With fixed positive spectral weights, two exact balance readings give $A=S(u_0)>0$ and the thermally tilted mean $m=S(u_0+h)/A$ of $x=e^{-hy}$. The probability weights are the original spectral weights multiplied by $e^{-u_0y}/A$. Fix $0<m<1$ and $0<p<r<u_0/h$. A squared-mass-ratio cap $Y$ puts $x$ in $[b,1]$, where $b=e^{-hY}$. The third reading has excess $\Delta=S(u_0-ph)/A-m^{-p}$ above its Jensen bound. Let $L_b,U_b$ be the sharp bounds on the normalized target $S(u_0-rh)/A$. For sufficiently small $\Delta>0$, uniformly as $b\downarrow0$,
-$$
-U_b-L_b=\Delta b^{p-r}\bigl(1+O(b^p+b^{r-p})\bigr).
-$$
-If $\Delta/b^{r-p}\to c<\infty$, the raw prediction interval tends to $[A m^{-r},A(m^{-r}+c)]$. If the ratio diverges while $\Delta\to0$, the lower bound still tends to $A m^{-r}$ and the upper bound diverges. At $\Delta=0$, strict Jensen forces a point spectrum at $x=m$. To retain a fixed extrapolation precision as the cap recedes, the raw excess in the third reading must be of order $A e^{-(r-p)hY}$ or smaller.
-
-Put $g(x)=x^{-p}$ and $f(x)=x^{-r}$. The chord of $g$ through $b,t$ has value $R=m^{-p}+\Delta$ at $m$, which by strict convexity determines $t\in[m,1]$. Interpolate $f$ by $\alpha+\beta x+\gamma g(x)$ at $b$ and match its value and derivative at $t$. The second derivative of the error divided by $g''$ is strictly decreasing. By Rolle's theorem the error has a simple root at $b$ and a double root at $t$, with no further roots. It is positive near zero and hence nonpositive on $[b,1]$. The law on $b,t$ of mean $m$ attains $U_b$. Differentiating the chord values in $t$ and taking their ratio gives $dU_b/dR=D_f/D_g$, where $D_k=k(b)-k(t)-k'(t)(b-t)$. For $k(x)=x^{-q}$, $D_k=b^{-q}+O(1)$ uniformly for $m\le t\le1$. Integration from $R=m^{-p}$ gives $U_b-m^{-r}=\Delta b^{p-r}(1+O(b^p))$. Mixing the point at $m$ with a law of mean $m$ on $m/2,1$ realizes any sufficiently small excess, with a target excess proportional to $\Delta$. Thus $0\le L_b-m^{-r}=O(\Delta)$.
-
-For $u_0=3h$, $p=1$, $r=2$, $m=1/2$, $b=1/16$ and $\Delta=1/8$, the reading $S(2h)/A=17/8$ gives the sharp interval $[149/32,2911/448]$ for $S(h)/A$. The endpoint spectra use $(4/9,1)$ and $(1/16,56/111)$, respectively. Interpolating at $1$ with tangency at $4/9$ gives the lower bound by the same argument. With $A=19694080$, both spectra have positive integer multiplicities, so three identical readings allow two different values at the independent cutoff.
 
 Whenever continuous-arc spectra are compressed to finite subdivisions or quadratic moment inequalities are minimized over an internal variable, the core algebraic move is completing the square. Its exact rational form is certified in Lean 4:
 
@@ -95,26 +64,6 @@ For any finite rationals $a, b, c, x, y \in \mathrm{Omega.FiniteRatio}$, set $\m
 For the first statement, `c.num ≠ 0` supplies the rational inverse of $c$; expanding the right-hand side by commutative-ring laws cancels $\pm (b^2/c)x^2$ identically under `FiniteRatio.Equivalent`. For the second statement, $0 < c$ together with nonnegativity of squares in `Omega.FiniteRatio` guarantees $c(y + (b/c)x)^2 \ge 0$ for all $y$, giving the global lower bound, while substituting $y^* = -(b/c)x$ annihilates the squared remainder and attains $(a - b^2/c)x^2$. The full proof is checked by the Lean kernel.
 :::
 
-**Extrapolating to a smaller inverse cutoff with a third reading (hand derivation, ARGUED).** Fix the positive spectral weights and take $h>0$ and $0<p<r<u_0/h$. The two balance readings $S(u_0),S(u_0+h)$ fix the normalization $A=S(u_0)>0$ and the mean $m=S(u_0+h)/A$ of $x=e^{-hy}$ under the thermal weights. Fixing the finite reading $S(u_0-ph)$ fixes the negative-power moment $R=S(u_0-ph)/A$. The normalized prediction $S(u_0-rh)/A$ is the expectation of $f(x)=x^{-r}$. Write $g(x)=x^{-p}$ and let $T_{a,c}(k)$ be the expectation of $k$ under the two-point law at nodes $a,c$ with $a\le m\le c$ and $a<c$, using weights $(c-m)/(c-a)$ and $(m-a)/(c-a)$.
-
-A cap $Y>0$ on the squared mass ratio gives $x\in[b,1]$ with $b=e^{-hY}$. Jensen's inequality and the endpoint chord give $b\le m\le1$ and $g(m)\le R\le T_{b,1}(g)$. Equality at the lower bound concentrates the thermal weight at $m$. Equality at the upper bound confines it to $b,1$, with weights fixed by the mean. Between those bounds, strict convexity makes $T_{b,t}(g)$ strictly increasing in $t$ and $T_{s,1}(g)$ strictly decreasing in $s$. The equations $T_{b,t}(g)=T_{s,1}(g)=R$ determine unique $t\in(m,1)$ and $s\in(b,m)$ and give feasible spectra. The normalized reading at the smaller inverse cutoff ranges over exactly
-
-$$
-[\,T_{s,1}(f),\ T_{b,t}(f)\,].
-$$
-
-Choose $H(x)=\alpha+\beta x+\gamma g(x)$ to match $f$ at $a,c$ and the slope of $f$ at $c$. Subtracting the tangent at $c$ gives a unique $\gamma$ because the tangent error of $g$ at $a$ is positive by strict convexity. For the error $E=f-H$,
-
-$$
-\frac{E''(x)}{g''(x)}=\frac{r(r+1)}{p(p+1)}x^{p-r}-\gamma .
-$$
-
-The right side is strictly decreasing and has at most one zero, which is simple if it exists. By Rolle's theorem with multiplicities, $E$ has at most three zeros. The interpolation conditions account for all three, so $a$ is a simple root and $c$ is double. Since $x^r E(x)\to1$ as $x\downarrow0$, the error changes from positive to negative only at $a$. Taking $(a,c)=(1,s)$ gives the lower bound and taking $(a,c)=(b,t)$ gives the upper bound. Both integrals use only the fixed $1,m,R$. Equality confines each spectrum to its two contact nodes, and mixtures of the extremizing spectra give all intermediate readings.
-
-With the cap removed, if $0<m<1$ and $R>g(m)$, the node $s\in(0,m)$ still gives the same attained lower bound. Mix the mean-$m$ law on $\{a,1\}$ with the point at $m$, taking weight $\lambda_a=(R-g(m))/(T_{a,1}(g)-g(m))$ on the two-point law for sufficiently small $a>0$. The mean and negative-power moment stay exact. The heavy node $a$ contributes at least $(R-g(m))(1-m)a^{p-r}$ to the target, which diverges as $a\downarrow0$. Mixing spectra whose target moments reach at least $2^n$ with weights $2^{-n}$ for $n\ge1$ gives the same three finite readings and an infinite target. At $R=g(m)$ the spectrum always occupies just one level.
-
-For example, take $u_0=4h$, $p=2$, $r=3$ and $b=1/4$. Put multiplicities $(40625,512)$ at nodes $(2/5,1)$ in one tower and $(65536,6561)$ at nodes $(1/4,2/3)$ in the other. Both give $(S(2h),S(4h),S(5h))=(7012,1552,928)$ and attain the sharp endpoints $16762$ and $20758$ at $h$, respectively. An observed $S(h)$ outside this interval would rule out the fixed-positive-weight model with these three readings and the stated mass cap. With the cap removed, the same three readings still force the lower bound $16762$ and permit arbitrarily large values.
-
 Three sharp structural consequences follow immediately from [@def-ou-ch05-kinetic-trace]:
 
 1. **Full-interval Laplace uniqueness $\implies$ zero differential one-loop running**.
@@ -122,29 +71,7 @@ Three sharp structural consequences follow immediately from [@def-ou-ch05-kineti
 
    When one tower has $d\ge1$ distinct finite mass levels, finitely many equally spaced readings suffice. Take $u_j=u_0+jh$ with $u_0,h>0$. For a reference tower with positive masses, $2d+1$ readings suffice. A massless level in the reference tower reduces the count to $2d$. The competitor may be any positive tower with finite trace at $u_0$. These counts are sharp in the worst case for the stated reference towers. Set $x=e^{-hy}$ and multiply the weight of each level by $e^{-u_0y}$. The reading $S(u_j)$ becomes the $j$th moment of this measure on $(0,1]$. For reference nodes $x_i$, form $p(x)=\prod_i(x-x_i)^2$, replacing $(x-1)^2$ by $1-x$ if the reference has a node at $1$. This nonnegative polynomial integrates to zero on the reference tower. Equality of the readings confines the competing measure to its zeros, and the Vandermonde system for the first $d$ moments gives the weight at each node. Dividing by the corresponding $e^{-u_0y}$ recovers the total spectral weight at that mass level. [Boundary criterion for truncated moments, Theorem 3.5](https://arxiv.org/abs/2008.12698)
 
-   **Hand derivation (`ARGUED`).** For spectral measures with positive real weights, two balance readings fix the first heat trace $A=S(u_0)>0$ and the mean $m=S(u_0+h)/A\in(0,1)$ of $x=e^{-hy}$ under the normalized spectral weight $e^{-u_0y}/A$, with $h>0$. A mass cap $y\le Y$ gives $x\in[b,1]$, where $b=e^{-hY}$. Fix $0<p<r_0<u_0/h$ and put $a=r_0-p$ and $L=|\log b|$. Suppose the earlier calibration reading gives $\Delta_b=S(u_0-ph)/A-m^{-p}$ with $\Delta_b/b^a\to c>0$. Write the excess reading near the center as
-
-   $$
-   G_b(\xi)=S(u_0-h(r_0+\xi/L))/A-m^{-(r_0+\xi/L)}.
-   $$
-
-   Even for spectra whose central readings match exactly at each cap, with $G_b(0)\to\lambda\in(0,c)$, the first correction can have any limiting coefficient in $[0,(\lambda/a)\log(c/\lambda)]$. Uniformly on any fixed bounded interval of offsets,
-
-   $$
-   e^{-\xi}G_b(\xi)=G_b(0)-\xi K_b/L+O(L^{-2}).
-   $$
-
-   For the coefficient $K_b$, use the tangent remainder $D_q(x)=x^{-q}-m^{-q}+q m^{-q-1}(x-m)$ and put $z=\log(x/b)$ and $W=e^{-az}$. Since $E D_p=\Delta_b$, reweight the normalized spectrum by $D_p/\Delta_b$ and write $E_*$ for expectation under the new probability. With $C_b=\Delta_b/b^a$ and $\lambda_b=C_b E_*W$, the coefficient is $K_b=C_b E_*(Wz)$. As $x$ approaches zero, $D_q/D_p=x^{p-q}(1+O(x^p))$. On intervals away from zero, the second-order Taylor remainders bound the quotient uniformly and give a continuous extension at $m$. For $q=r_0+\xi/L$ this gives
-
-   $$
-   e^{-\xi}b^aD_q/D_p=W e^{-\xi z/L}+O(b^{\min(a,p)}).
-   $$
-
-   Since $Wz^2$ is bounded, expanding the exponential and integrating gives the stated correction with coefficient $K_b$ and $\lambda_b-G_b(0)=O(b^{\min(a,p)})$. Nonnegativity and concavity of $-W\log W$ give $0\le K_b\le(\lambda_b/a)\log(C_b/\lambda_b)$. If $\lambda=0$ or $\lambda=c$, then $K_b\to0$.
-
-   To approach the upper endpoint, place the heavy layer at $x=kb$ and fit the mean and calibration by choosing the companion node and both weights. As $b\to0$, the heavy layer carries a fraction tending to $1$ of the calibration remainder. The central excess tends to $ck^{-a}$ and $K_b$ tends to $ck^{-a}\log k$. These limits are uniform on bounded intervals of $k\ge1$. Varying $k$ continuously matches any prescribed sequence of central readings with interior limit $\lambda$. To approach the lower endpoint, mix the spectra with heavy layers at $b$ and a fixed $d\in(0,m)$, choosing the mixture to match the central reading exactly. Both coefficients tend to zero. Mixtures of the two endpoint constructions fill the limiting interval.
-
-   An additional reading $G_b(\eta)$ at a fixed $\eta\ne0$ estimates $K_b$ by $L(G_b(0)-e^{-\eta}G_b(\eta))/\eta$ and predicts the remaining normalized readings on any fixed bounded interval with error $O(L^{-2})$. For a finite integer example, take $(m,p,r_0,u_0/h)=(1/2,1,2,4)$, $b=2^{-64}$ and $\Delta_b=b$. For a heavy node $d$, use the companion $t=(m-d)/(1-d(2+b))$ and heavy thermal weight $(t-m)/(t-d)$. Compare the $d=2b$ spectrum with a mixture of the $d=b,1/4$ spectra that matches its central reading, then clear denominators in the raw weights with a common factor. The two spectra have positive integer multiplicities and match four readings exactly. At $\eta=\log 2$, rational root enclosures give slopes of approximately $0.344704$ and $0$.
+   As the mass cap recedes, extra nearby readings can measure the slope and curvature of the prediction curve. See [Appendix A.6.2](appendix-a-heat-trace-prediction.md#sec-ou-appa-heat-receding-cap).
 
    One fewer reading can be ambiguous. For $d=1$ and $u_0=h$, put three states at $x=1/2$. A second tower puts three at $x=1/4$ and one at $x=3/4$. Both give $3/2,3/4$ for the first two readings, while their third readings are $3/8$ and $15/32$. More generally, write $m=\deg p$ and place signed weights $(-1)^j\binom mj$ on $m+1$ equally spaced rational nodes. Their sum against every polynomial of degree less than $m$ vanishes. Take all nodes in $(0,1)$, or end at $1$ in the massless case. The odd-indexed side then has exactly $d$ nodes, counting from $j=0$. Dividing by $x_j^{u_0/h}$ restores the thermal weights. The two sides agree at the first $m$ readings and differ at the next. When $u_0=h$, clearing denominators gives positive integer multiplicities on both sides. For any $a=u_0/h>0$, perturb the signed thermal weights $c_i$ to nearby rationals and hold the rightmost node fixed. The Jacobian of the first $m$ differences in the other $m$ nodes has entries $(a+j)c_i x_i^{a-1}x_i^j$, an invertible Vandermonde matrix up to nonzero row and column factors. The implicit function theorem preserves the equalities with nearby ordered nodes. The next reading still differs by continuity, and the rational weights can now be scaled to integers. If each reading differs by at most $\eta$, the competitor’s **tilted** mass on $p(x)\ge b>0$ is at most $\eta\sum_j|p_j|/b$, where $p_j$ are the coefficients of $p$. A heavy state still carries the factor $e^{-u_0 y}$ in this bound.
 
@@ -168,88 +95,15 @@ Three sharp structural consequences follow immediately from [@def-ou-ch05-kineti
 
    With only $N$ readings, even a fixed reference tower with positive real weights admits a different competitor. Add a sufficiently small positive weight at any extra positive mass. The implicit function theorem adjusts the original $d$ weights and $d-\delta$ positive locations, keeping the massless location fixed. The Jacobian is invertible because a left null vector would give an exponential sum vanishing at the reference levels and with zero first derivative at every movable one, for a total multiplicity of $N$. Worst-case ambiguity also occurs with positive integer multiplicities. Take $N+1$ ordered levels. Their maximal evaluation minors are nonzero and have a common sign, so the signed cofactors alternate. Split the positive and negative weights into two towers and use the side with $d$ levels as reference, selecting the endpoint side when it has a massless level. Fix the first location and vary the other $N$. The Jacobian of the reading differences is the invertible exponential evaluation matrix times nonzero row and column factors. This lets the signed weights be adjusted to nearby rationals while keeping the readings equal. Clearing denominators gives integer multiplicities.
 
-   **Nearby heat traces after three calibrations (hand derivation, ARGUED).** Two balance readings fix $A=S(u_0)>0$ and $m=S(u_0+h)/A\in(0,1)$. Weight the spectrum by $e^{-u_0y}/A$ to obtain a probability with mean $m$ in $x=e^{-hy}$. A squared mass ratio cap $Y$ gives $x\ge b=e^{-hY}$. For $0<p<r_0<u_0/h$, a third reading fixes $\Delta=S(u_0-ph)/A-m^{-p}$. Set $a=r_0-p$. If $b\to0$ with $\Delta/b^a\to c\in(0,\infty)$, take $r=r_0+\xi/|\log b|$. The excess over the one-layer spectrum with the same $A,m$ satisfies
-
-   $$
-   \begin{aligned}
-   G_b(\xi)&=S(u_0-hr)/A-m^{-r},\\
-   G_b(\xi)&=e^\xi G_b(0)+O(1/|\log b|).
-   \end{aligned}
-   $$
-
-   The error is uniform on each fixed bounded interval of $\xi$. The possible limits are $\lambda e^\xi$, and finite spectra with positive real weights realize every $0\le\lambda\le c$. To obtain the restriction, let $D_q(x)$ be the nonnegative remainder after subtracting the tangent to $x^{-q}$ at $m$. Its expectation equals the corresponding normalized excess. Near zero, $D_r/D_p=x^{p-r}(1+O(x^p))$. Away from zero, the ratio is bounded and extends continuously at $m$. With $z=\log(x/b)$ we have $b^a x^{p-r}=e^\xi e^{-az}e^{-\xi z/|\log b|}$, and $ze^{-az}$ is bounded. On integration, the amplitude comes from the calibration remainder weighted by $(b/x)^a$. A two-layer spectrum concentrating that remainder at $x=b$ gives the upper amplitude. A spectrum supported away from zero gives the zero amplitude. Mixing the two preserves all three calibration readings.
-
-   For two towers with common $A,m,\Delta$, the trace difference divided by $A$ at $\xi=\log 2$ approaches four times the normalized difference at $\xi=-\log 2$. Take $m=1/2$, $p=1$, $r_0=2$, $u_0=4h$, $b=2^{-16}$ and $\Delta=b$. Give one two-layer tower a heavy node at $b$ and another a heavy node at $1/4$. Choose the lighter nodes and weights to match the calibrations. Clearing a common denominator gives integer multiplicities. At $\xi=\log 2$ their normalized excesses are approximately $2.000122$ and $0.000137$.
-
    With errors in the readings, the spacing of the inverse cutoffs matters. Keep the coordinate $x=e^{-hy}$ fixed and take $m+1$ distinct cutoffs $u_0<u_1<\cdots<u_m$, with $m=2d$ for an interior $d$-level reference and $m=2d-1$ if the reference contains the massless level. Write $a_j=(u_j-u_0)/h$, so $a_0=0$. Each normalized reading is now the moment of $x^{a_j}$. If the two towers differ by at most $\varepsilon$ in each such moment, then $W_1\le C\varepsilon^{1/K}$ in the same $x$ coordinate. The optimal power depends on the allowed mass range and is uniform over the corresponding class of reference and comparison spectra. With both spectra supported on $[b,1]$ for a fixed $0<b<1$, $K=m$. With arbitrarily heavy levels allowed, $K=\max(m,a_m)$ for an interior reference and $K=\max(m,a_{m-1})$ for a reference containing $1$. Within the stated mass range the comparison spectrum may be any positive spectrum of finite nonzero heat trace at $u_0$. The constant can depend on the fixed design and on $b$ when used. For a reference concentrated at $1$, $1-x^{a_1}$ is bounded above and below by constant multiples of $1-x$, giving a linear bound for every $a_1>0$.
-
-   **Measuring curvature with symmetric cutoffs (hand derivation, `ARGUED`).** Set $A=S(u_0)>0$ and push the thermal weight $e^{-u_0y}\,\mathrm d\rho/A$ to the probability $\mu_b$ in $x=e^{-hy}\in[b,1]$. Balancing at two scales fixes $A$ and $m=S(u_0+h)/A\in(0,1)$. Set $L=|\log b|$, $0<p<r_0<u_0/h$, and $a=r_0-p$. Express earlier readings using the tangent remainder $D_q(x)=x^{-q}-m^{-q}+q m^{-q-1}(x-m)$. Suppose $C_b=b^{-a}E D_p\to c>0$ and write $G_b(\xi)=E D_{r_0+\xi/L}$ and $F_b(\xi)=e^{-\xi}G_b(\xi)$. Push the positive measure $b^{-a}D_p(x)e^{-az}\,\mathrm d\mu_b$ to $z=\log(x/b)$. Its mass and first two moments are $\lambda_b,K_b,J_b$, and its exponential moment is $C_b$. Uniformly on bounded intervals of $\xi$,
-   $$
-   F_b(\xi)=G_b(0)-\frac{\xi K_b}{L}+\frac{\xi^2 J_b}{2L^2}+O(L^{-3}).
-   $$
-   The ratio $D_q/D_p=x^{p-q}(1+O(x^p))$ holds uniformly near zero. Away from zero the ratio is bounded, with the ratio of second derivatives giving its continuous value at $m$. Substitution in the integral incurs an error of $O(b^{\min(a,p)})$. The exponential moment bounds the third moment, allowing the quadratic expansion of $e^{-\xi z/L}$.
-
-   If $G_b(0)\to\lambda>0$ and $K_b\to k>0$, then $k\le(\lambda/a)\log(c/\lambda)$. Let $t>0$ be the unique solution of $(e^{at}-1)/t=(c-\lambda)/k$. Every subsequential second-moment limit $J$ lies in the sharp interval
-   $$
-   \frac{k^2}{\lambda}\le J\le kt .
-   $$
-   After normalization by $\lambda_b$, Jensen's inequality for the exponential gives the restriction on $k$, and the square $(z-K_b/\lambda_b)^2$ gives the second-moment floor by the same completion used above. The upper bound follows from the tangent at $t$ to the strictly convex function $f(z)=\int_0^a e^{sz}\,\mathrm ds$. Multiplying the tangent inequality by $z$ and integrating gives $C_b-\lambda_b\ge f(t)K_b+f'(t)(J_b-tK_b)$. If $\lambda=0$ or $k=0$, Cauchy–Schwarz and bounded higher moments give $J_b\to0$.
-
-   The lower endpoint uses the single point $z=k/\lambda$, with any remaining calibration weight on a level with $z\to\infty$. The upper endpoint puts tilted masses $\lambda-k/t,k/t$ at $0,t$, respectively. A finite spectrum places thermal weights $w,1-w-w\alpha,w\alpha$ at $d=be^z$, $m$, and $1$, with $\alpha=(m-d)/(1-m)$ and $w=b^a C_b/(D_p(d)+\alpha D_p(1))$. A fixed $d\in(0,m)$ gives the limit $z\to\infty$. Mixtures preserve balance and calibration and reach both endpoints and the values between them. At a strict interior point $0<k<(\lambda/a)\log(c/\lambda)$, four nearby limiting readings from such mixtures enclose the target center and slope. Mixing in a vanishing weight of these spectra matches the center and one-sided reading exactly at each sufficiently large mass cap, preserving the second-order limit.
-
-   For fixed $\eta\ne0$, the symmetric difference $L^2(F_b(\eta)+F_b(-\eta)-2G_b(0))/\eta^2$ gives $J_b+O(L^{-1})$. The antisymmetric difference gives $K_b+O(L^{-2})$. Together they permit prediction on bounded cutoff offsets with error $O(L^{-3})$. For example, take $b=2^{-64}$, $p=1$, $r_0=2$, $u_0=4h$, and $m=(1-1/64)^{64}$. Write $r=1+1/64$ and set $C_b=(1+r^{128})/2$. Mix the contacts at the left nodes $(r/2)^{64},(1-2/64)^{64}$ for one spectrum and $2^{-64},(r^2/2)^{64}$ for the other. Equal readings at the center and at $\eta=\log 2$ determine the weights by intersection of two line segments in the plane of those readings. Every node is a rational $64$th power, so the readings are rational and a common denominator yields positive integer multiplicities. The resulting spectra agree at five cutoffs and give symmetric curvature estimates of about $0.979$ and $1.973$.
 
    For example, take two reference levels with one at $1$. Both designs $(a_1,a_2,a_3)=(1,2,10)$ and $(1,4,10)$ use four readings including the baseline. Without a mass cap the first gives the sharp power $1/3$, the second $1/4$. To see why the penultimate exponent matters, put a common fixed fraction of the probability at $1$ in both towers. Place their remaining nodes at positive multiples of a small $r$. The ordered maximal minors of the real-power evaluation matrix have the same sign. Their signed cofactors alternate and give two positive distributions that match all powers below $a_{m-1}$ in the design. Their remaining moment differences are $O(r^{a_{m-1}})$ while their transport distance is proportional to $r$. Without the prescribed endpoint the same construction cancels one more power. Away from zero, the alternating binomial distributions still force the power $1/m$ on the same design by finite differences.
 
    For the upper bound, the cumulative difference changes sign at most $m-1$ times as before. A linear combination of the derivatives $a_jx^{a_j-1}$ can match those signs by vanishing at each crossing. Its integral against the cumulative difference is controlled by the moment errors. The generalized Vandermonde determinant of the real powers bounds the size of this combination away from the crossings. At maximal alternation with the endpoint occupied, all interior reference jumps have been used, so the final sign interval is monotone as $x$ approaches $1$ from the left. This controls its contribution separately when the last crossing approaches zero and removes $a_m$ from the heavy-tail exponent. [Real-power determinant bound, endpoint argument and sharp spectra](https://github.com/the-omega-institute/trureturing-experiments/blob/050c4d63996fcbe02d0698e049fe98142c7ce43e/experiments/ch39-omega-research/replay/ch05-irregular-heat-transport.md)
 
-   **One uncertain calibration and the nearby heat-trace interval (hand derivation, `ARGUED`).** Let $q(u)=S(u)/S(u_0)$, with $S(u_0)>0$ fixed and squared mass ratios $0\le y\le Y$ for spectra with positive real weights. Keep the other calibrations fixed. At a selected $\sigma>u_0$, widen the central reading $m=q(\sigma)$ to $[m-\varepsilon,m+\varepsilon]$. Suppose $m+\delta$ is feasible for every $|\delta|\le\eta$, with $\eta>0$. Such an $\eta$ exists when the normalized moment vector lies in the interior of the feasible set. Let $\Delta$ be the largest minus the smallest slope $q'(\sigma)$ when the central reading is exact, and let $W_\varepsilon(t)$ be the width of the feasible reading interval at $\sigma+t$.
-
-   If $\sigma+t\ge u_0$, $0\le\varepsilon\le\eta/2$ and $2Y|t|<\eta$, the upper reading is attained at $q(\sigma)=m+\varepsilon$ and the lower reading at $q(\sigma)=m-\varepsilon$. The width obeys
-
-   $$
-   \left|W_\varepsilon(t)-2\varepsilon-\Delta |t|\right|
-   \le \frac{4Y}{\eta}\varepsilon |t|+\frac{Y^2t^2}{2}.
-   $$
-
-   First fix $q(\sigma)=m+\delta$. Normalizing the thermal weights at the first scale gives probability measures on the compact interval $[0,Y]$, so the extrema are attained. Mixing spectra at different $\delta$ makes the upper endpoint of $q(\sigma+t)-q(\sigma)$ concave in $\delta$ and the lower endpoint convex. Since $-Y\le q'(u)\le0$ for $u\ge u_0$, both functions take values in one interval of length at most $Y|t|$. Comparing their secant slopes with secants extending to $\pm\eta$ bounds their Lipschitz constants on $[-\eta/2,\eta/2]$ by $2Y|t|/\eta$. Adding back $m+\delta$ makes both endpoints strictly increasing. Moving the upper endpoint from the center to $\varepsilon$ and the lower endpoint to $-\varepsilon$ incurs a combined residual error of at most $4Y\varepsilon|t|/\eta$.
-
-   At the central reading, $0\le q''(u)\le Y^2$. Replacing each curve by its tangent therefore shifts the upper and lower reading extrema by remainders between $0$ and $Y^2t^2/2$. Their difference has absolute value at most $Y^2t^2/2$. The tangent readings span exactly $\Delta|t|$. If $\Delta>0$, then at $|t|=2\varepsilon/\Delta$ the reading tolerance and the cutoff displacement make equal first-order contributions to the width.
-
-   **Extrapolation with uncertainty in the common readings (hand derivation).** Take two spectra with positive real weights and squared mass ratios $0\le y\le Y$ that balance exactly at $u_0<u_1$. The common readings are known only to lie in positive intervals $A=S(u_0)\in[a_0,a_1]$ and $B=S(u_1)\in[c_0,c_1]$. Test an extra reading at $0<v<u_0$. Set $h=u_1-u_0$, $p=(u_0-v)/h$, $b=e^{-hY}$ and $m=B/A$. If $Y=0$, both spectra are massless and the gap is zero whenever the readings are feasible. If $Y>0$, the feasible means form the interval $I=[\max(b,c_0/a_1),\min(1,c_1/a_0)]$. An empty $I$ rules out exact balance under the mass cap for the given reading intervals.
-
-   In the coordinate $x=e^{-hy}$, dividing the thermal weights by the first reading gives a probability distribution of mean $m$. Jensen’s inequality and the secant of the convex function $x^{-p}$ on $[b,1]$ give the largest absolute gap at $v$ as $A g(m)$, where $k=(b^{-p}-1)/(1-b)$ and $g(m)=1+k(1-m)-m^{-p}$. The single node $m$ and the distribution on $b,1$ with the same mean attain the lower and upper readings. At fixed $m$, the largest available first reading is $\min(a_1,c_1/m)$, so it suffices to maximize $\min(a_1,c_1/m)g(m)$.
-
-   Let $r=c_1/a_1$. The objective is proportional to $g$ to the left of $r$ and to $g/m$ to the right. Differentiation gives their peaks at $t=(p/k)^{1/(p+1)}$ and $s=((p+1)/(1+k))^{1/p}$, respectively, with $b<s<t<1$. Indeed $g$ vanishes at $b,1$ and is positive between them, and the derivative of $g/m$ at $t$ is $-g(t)/t^2<0$. Clip $r$ to $[s,t]$ and then to $I$ to obtain the maximizing mean $m_*$. The sharp gap is
-
-   $$
-   D_*=\min(a_1,c_1/m_*)\,g(m_*).
-   $$
-
-   Swapping the towers reverses the sign of the difference. Mixing the two endpoint distributions at the same maximizing $(A,B)$ realizes every signed difference in $[-D_*,D_*]$. For example, take $(v,u_0,u_1)=(1,2,3)$, $b=1/4$, $A\in[1,12]$ and $B\in[2,3]$. The rectangle’s only feasible corner $(12,3)$ gives zero gap. At the maximizing readings $(15/2,3)$, the two towers give $75/4$ and $51/2$ at $v$, a gap of $27/4$.
-
    At a fixed background, suppose the scalar heat traces of two positive-weight towers are finite and agree exactly throughout a nonempty open interval of positive inverse cutoffs. Then the towers have the same total spectral weight at each mass level. This weight is the sum of the weights of the states at that level. In the unit-weight sector trace $S_X$ used here, it equals the total multiplicity at that level in sector $X$. For squared masses $m_i+t_i s$, changing $t_i$ preserves the gauge heat trace at every cutoff when $s=0$. Identifying the slopes requires a response to the background. See [Section 6.1](ch06-higgs-portals-and-electroweak-scale.md#sec-ou-ch06-s01).
 
    **Two-scale readings and an upper bound on the plus tower's fourth heat trace (hand derivation, `ARGUED`).** For a positive spectral measure, divide the heat weights at the first scale by the first trace $S_0=S(u_0)>0$ and put $x=e^{-hy}$, where $h>0$. The first two readings determine $S_0$ and the mean $m=E x$. If $m=1$, all spectral weight is massless. If $0<m<1$, the third trace divided by $S_0$ fills $[m^2,m)$. Jensen's inequality gives the lower endpoint, and $x^2<x$ for $0<x<1$ excludes the upper endpoint. A two-point law on $r,1$ with mean $m$ has second moment $m-(1-m)r$ for $0<r\le m$. For example, a single node at $1/2$ and equal weights at $1/4,3/4$ share their first two readings and give third readings of $1/4,5/16$ in first-trace units.
-
-   **Six readings and sharp bounds on the cubic heat-trace coefficient (hand derivation, `ARGUED`).** As the mass cap recedes, write $\mu_b$ for the normalized thermal probability on $x\in[b,1]$. Take $m\in(0,1)$ and $0<p<r_0<u_0/h$, and set $a=r_0-p$, $L=|\log b|$, and $z=\log(x/b)$. Let $D_q(x)=x^{-q}-m^{-q}+qm^{-q-1}(x-m)$ and suppose the earlier reading gives $C_b=b^{-a}\int D_p\,\mathrm d\mu_b\to c>0$. Push $b^{-a}D_p(x)e^{-az}\,\mathrm d\mu_b$ to the $z$ coordinate and call the resulting measure $\nu_b$. Its exponential moment is $C_b$. If its moments of degrees zero through two tend to $(\lambda,k,J)$ with $k>0$, the third moment $H_b=\int z^3\,\mathrm d\nu_b$ has limiting lower bound $J^2/k$, by integrating $z(z-J/k)^2\ge0$.
-
-   Put $u=k/\lambda$ and $v=J/\lambda-u^2$. If $v=0$, the limiting measure concentrates at $u$ and $H_b\to\lambda u^3$. If $v>0$, consider the two-point measures with $0<d\le u$ and
-   $$
-   s=u-d,\quad t=u+v/d,\qquad
-   w_s=\frac{\lambda v}{d^2+v},\quad w_t=\frac{\lambda d^2}{d^2+v}.
-   $$
-   These measures share their moments of degrees zero through two. As $d$ decreases, their exponential moment increases from its minimum at $d=u$ to infinity. Strict monotonicity follows from the positive third divided difference of the exponential at the two interlaced pairs, since the difference of the two measures annihilates every quadratic. The unique $d$ solving $w_se^{as}+w_te^{at}=c$ gives the limiting upper bound $w_ss^3+w_tt^3$.
-
-   Interpolate $e^{az}$ and its first derivative at $s,t$ by a cubic $P$. Its leading coefficient is a positive third divided difference, and the remainder is a positive fourth divided difference times $(z-s)^2(z-t)^2$. Integrating $P\le e^{az}$ gives the upper bound, with equality for the two-point law. Finite spectra can approach both contacts. For each fixed $z$, balance weights at $be^z$ and $1$ to preserve the mean, put the remaining probability at $m$, and set the total weight of the pair by calibration to $C_b$. Mix the resulting spectra in proportion to the exponential moments contributed by the two contacts. For the lower bound use contacts $0,J/k$, with unused calibration assigned at a fixed $x\in(0,m)$ whose contribution to each $z$ moment tends to zero.
-
-   Let $F_b(\xi)=e^{-\xi}\int D_{r_0+\xi/L}\,\mathrm d\mu_b$. For bounded $\xi$, its difference from $\int e^{-\xi z/L}\,\mathrm d\nu_b$ is $O(b^{\min(a,p)})$. This follows from $D_q/D_p=x^{p-q}(1+O(x^p))$ at small $x$ and boundedness of the ratio away from zero. The exponential moment controls the fourth moment and hence the remainder of the cubic expansion. Readings at offsets $-\eta,0,\eta$ estimate the coefficients of degrees zero through two. A reading at $2\eta$ gives the cubic estimate
-   $$
-   -\frac{L^3}{\eta^3}\bigl(F_b(2\eta)-3F_b(\eta)+3F_b(0)-F_b(-\eta)\bigr)
-   =H_b+O(L^{-1}) .
-   $$
-
-   For example, take $p=1,r_0=2,u_0=4h$, $b=2^{-N}$, $\eta=\log 2$, and set $r=1+1/N$, $m=(1-1/N)^N$, and $C_b=(2r^N+r^{4N})/3$. The limiting triple $(\lambda,k,J)=(1,2,6)$ has sharp cubic bounds $18$ and $22$. Calibrate the contacts $x=(r^j/2)^N$ for $j=0,1,3,4$ and $x=(1-2/N)^N$ individually as above. The alternating signed minors of the matrix of three nearby readings and a row of ones split the five spectra into two towers with equal readings. Clearing the raw weight denominators with one common factor gives positive integer multiplicities. At $N=64$ the two balance readings, the earlier calibration and the three nearby readings agree exactly. The seventh reading gives cubic estimates $17.188$ and $20.862$, respectively.
 
    In a conditional experiment, two positive real-weight towers share $S_0$. Set $z=17x\in[2,17]$, with means $5$ and $9/2$ for the plus and minus towers. Let their second moments be $Q,q$ with $Q\in[54,217/4]$, $q\in[89/4,45/2]$, and $|Q-q|\le65/2$. Both towers use the same event $z>3$ or $z\ge3$, with probabilities $p_+,p_-$ and deficit $\eta=1/6-p_++p_-$. The supremum of the plus fourth heat trace divided by $S_0$ equals $53981/314432$ precisely for $\eta\in[115/231,461/462]$. The strict convention attains the bound on the closed interval. The inclusive convention attains it on $(115/231,461/462]$ and approaches it at the left endpoint with finite spectra at exactly that deficit.
 
@@ -264,37 +118,7 @@ Three sharp structural consequences follow immediately from [@def-ou-ch05-kineti
 
    If the deficit lies a distance $d>0$ from the closed interval, then $|p_+-13/77|\ge d$. For the plus event indicator $J$, comparison on each side of the threshold gives $R(z)\ge[J(z)-(z-a)/(17-a)]^2$. Integrating and using Jensen's inequality gives $53981/64-E_+z^3\ge d^2$. Thus every feasible reading outside the interval falls at least $d^2/4913$ below the plateau in first-trace units.
 
-   **Two readings with balance tolerances (hand derivation, `ARGUED`).** Let both positive real-weight spectra satisfy $0\le y\le Y$, with $0<Y<\infty$. Each reading $A_\pm=S_\pm(u_0)$ or $B_\pm=S_\pm(u_1)$ lies in its own strictly positive closed interval, and each difference between the two towers obeys a specified absolute tolerance. To test an earlier reading, take $0<v<u_0<u_1$ and set $h=u_1-u_0$, $b=e^{-hY}$ and $p=(u_0-v)/h$. In the coordinate $x=e^{-hy}$, multiply the spectral weights by $e^{-u_0y}$. The readings $A,B,S(v)$ are then the total heat weight, the first moment and the $x^{-p}$ moment. Add $bA_\pm\le B_\pm\le A_\pm$ to the reading constraints to obtain a compact polytope $P$. Each reading pair in it is realized by weight $A$ at the single node $B/A$.
-
-   For fixed readings, convexity of $x^{-p}$ gives the lower bound $A(B/A)^{-p}$ and the endpoint chord gives the upper bound $(1+k)A-kB$, where $k=(b^{-p}-1)/(1-b)$. A single heat node attains the lower bound and a heat spectrum supported on $b,1$ attains the upper bound. The upper endpoint of $S_+(v)-S_-(v)$ is therefore
-
-   $$
-   \max_{P}\bigl[(1+k)A_+-kB_+-A_-(B_-/A_-)^{-p}\bigr].
-   $$
-
-   Exchange the towers and negate the result to get the lower endpoint. Mixing the two extremizing pairs of spectra realizes every intermediate value. To find the upper endpoint, fix the ratio $m=B_-/A_-$ at any maximizer. The objective becomes affine on the section $B_-=mA_-$ and attains its maximum at a vertex of that section. Every such vertex lies on a vertex or edge of $P$. In the relative interior of a face of dimension at least two, a point could move a short distance in both directions along the face while staying in the section. Thus the vertices and edges suffice for the sharp bound.
-
-   Take $(v,u_0,u_1)=(1,2,3)$ and $b=1/4$. Give $(A_+,B_+,A_-,B_-)$ the respective windows $[3,12],[3,4],[2,8],[1,2]$ and the two tolerances $(1,2)$. Since $A_+\le A_-+1$, $B_+\ge3$ and $B_-\le2$, the objective is at most $11/2-(A_--5)^2/2$. It reaches $11/2$ only at $(6,3,5,2)$, in the relative interior of an edge. The plus tower has heat weights $4,2$ at $1/4,1$ and the minus tower has weight $5$ at $2/5$. Their earlier readings are $18$ and $25/2$. A measured signed gap above $11/2$ rules out these reading windows, tolerances and mass cap jointly under the positive-spectrum assumption.
-
-   **Third differences at nearby cutoffs (hand derivation, `ARGUED`).** Use the probability measure $\mu_b$ normalized at the first scale and the coordinate $x=e^{-hy}\in[b,1]$, with fixed mean $m\in(0,1)$. Set $L=|\log b|$, $0<p<r_0<u_0/h$, $a=r_0-p$, and let $D_q=x^{-q}-m^{-q}+qm^{-q-1}(x-m)$ be the tangent remainder. Suppose the earlier reading satisfies $C_b=b^{-a}\int D_p\,\mathrm d\mu_b\to c>0$. Push $b^{-a}D_p(x)e^{-az}\,\mathrm d\mu_b$ to the coordinate $z=\log(x/b)$ and call the resulting measure $\nu_b$. Write its moments of degrees zero through three as $\lambda_b,K_b,J_b,H_b$. The rescaled reading $F_b(\xi)=e^{-\xi}\int D_{r_0+\xi/L}\,\mathrm d\mu_b$ satisfies
-
-   $$
-   F_b(\xi)=\lambda_b-\frac{\xi K_b}{L}+\frac{\xi^2 J_b}{2L^2}
-             -\frac{\xi^3 H_b}{6L^3}+O(L^{-4}).
-   $$
-
-   The error is uniform over spectra on bounded intervals of $\xi$. Near zero, $D_q/D_p=x^{p-q}(1+O(x^p))$. Away from zero the ratio is bounded and extends continuously at $m$. Substitution gives $F_b(\xi)=\int e^{-\xi z/L}\,\mathrm d\nu_b+O(b^{\min(a,p)})$. The exponential moment $\int e^{az}\,\mathrm d\nu_b=C_b$ uniformly bounds the fourth moment, which controls the Taylor remainder.
-
-   Suppose $(\lambda_b,K_b,J_b)\to(\lambda,k,J)$ and $k>0$. Integrating $z(z-J/k)^2\ge0$ gives $\liminf H_b\ge J^2/k$. The limiting lower bound is attained by placing weights $\lambda-k^2/J,k^2/J$ at $z=0,J/k$, respectively. The first weight is nonnegative by $J\lambda\ge k^2$. This law has exponential moment $\lambda+kf(J/k)$, where $f(v)=\int_0^a e^{sv}\,\mathrm ds$. Multiply the tangent inequality for $f$ at $J/k$ by $z$ and integrate to see that this exponential moment is at most $c$. To approximate the two points with finite spectra, pair each node $be^z$ with $1$ to preserve the mean and put the remaining probability at $m$. Assign the unused calibration to a fixed node $d\in(0,m)$ in the original coordinate. Its shifted coordinate tends to infinity and its contribution to each fixed-order moment tends to zero.
-
-   The readings at $-\eta,0,\eta$ give the central value and the antisymmetric first and symmetric second differences. Together with the two balanced readings and earlier calibration, these make six heat traces. A reading at $2\eta$ measures the cubic coefficient. For fixed $\eta>0$,
-
-   $$
-   -\frac{L^3}{\eta^3}\bigl(F_b(2\eta)-3F_b(\eta)+3F_b(0)-F_b(-\eta)\bigr)
-      =H_b+O(L^{-1}).
-   $$
-
-   For example, take $b=2^{-64}$, $p=1$, $r_0=2$, $u_0=4h$, and $\eta=\log 2$. Set $m=(1-1/N)^N$ and $C_b=(3s^N+s^{3N})/4$ with $N=64$ and $s=1+1/N$. Calibrate the left nodes $(s^j/2)^N$ for $j=0,1,2,3$ and $(1-2/N)^N$ individually as above. In the space of three nearby readings, the segment from the contacts with $j=1,3$ intersects the triangle from the contacts with $j=0,2$ and the fixed node. Solving for the mixing weights over the rationals and clearing the raw denominators with a common factor gives positive integer spectra with six exactly equal readings. The third-difference estimates are $5.773$ and $7.172$. Cubic interpolation from the four nearby readings has error $O(L^{-4})$ on bounded offset intervals.
+   [Appendix A.6](appendix-a-heat-trace-prediction.md#sec-ou-appa-heat) treats two-scale measurement tolerances and third differences at nearby cutoffs.
 
 2. **Single-scale value + slope matching for the light Higgs**.
    Matching both value $S$ and first derivative $M_1$ at $u = 1$ for a single light Higgs doublet $H$ forces $\sum_j e^{-y_j} = e^{-y_H}$ (hence $y_j \ge y_H$ for every color triplet) and $\sum_j y_j e^{-y_j} = y_H e^{-y_H}$ (hence weighted mean equals $y_H$), trapping a single color triplet at the **exact light Higgs mass**—experimentally impossible. Matching value alone is achieved by shifting $3$ right copies by $+Q^2\log 3$ so all right modes sit above $Q$ (ratio $3^{1-u}$, with $3$ minimal for uniform-shift copies).
@@ -313,25 +137,7 @@ Three sharp structural consequences follow immediately from [@def-ou-ch05-kineti
    4.9114 \times 10^{14} < Q/\mathrm{GeV} < 5.1633 \times 10^{14} \quad (Q \approx 5 \times 10^{14}\;\mathrm{GeV}), \qquad 33.1367 < \alpha_G^{-1} < 33.2625 \quad (\alpha_G^{-1} \approx 33.2).
    $$
 
-**Sharp later-trace bounds from any earlier inverse cutoff (hand derivation, `ARGUED`).** Fix the positive spectral weights. Suppose two towers balance at $u_0,u_0+h$ and share a finite reading at any earlier inverse cutoff $v=u_0-ph>0$, where $h,p>0$. Divide the thermal weights at $u_0$ by the common reading $A=S(u_0)>0$ to obtain a probability measure in the coordinate $x=e^{-hy}$. The balance readings fix $m=E[x]$, and the earlier reading fixes $R=E[x^{-p}]$. At any later inverse cutoff $u_0+qh$, with $q>1$, the normalized reading is $E[x^q]$.
-
-A cap $Y>0$ on the squared mass ratio gives $x\in[b,1]$, where $b=e^{-hY}$. For $a\le m\le c$ with $a<c$, let $T_{a,c}(k)$ be the mean of $k$ under the two-point law on $a,c$ with mean $m$ and weights $(c-m)/(c-a)$ and $(m-a)/(c-a)$. Put $g(x)=x^{-p}$ and $f(x)=x^q$. Jensen's inequality and the endpoint chord give the conditions $b\le m\le1$ and $g(m)\le R\le T_{b,1}(g)$. Equality at the lower bound concentrates the spectrum at $x=m$. Equality at the upper bound confines it to $b,1$. If $R$ lies strictly between the bounds, strict monotonicity of the chord slopes gives unique $s\in(b,m)$ and $t\in(m,1)$ such that $T_{b,t}(g)=T_{s,1}(g)=R$. This also shows that the conditions suffice. The exact range of the normalized later reading is then
-
-$$
-[\,T_{b,t}(f),\ T_{s,1}(f)\,].
-$$
-
-To verify both bounds, write $D_c k(x)=k(x)-k(c)-k'(c)(x-c)$. Since $f''(x)/g''(x)=q(q-1)x^{p+q}/[p(p+1)]$ strictly increases, the derivative ratio $(f'(x)-f'(c))/(g'(x)-g'(c))$ strictly increases as well. It is the weighted average of the curvature ratio over the segment with endpoints $x,c$, with weight $g''$. For fixed $c$, increasing $x$ removes smaller values on the left or adds larger values on the right. Averaging once more with weight $|g'(z)-g'(c)|$ gives the same monotonicity for $K_c(x)=D_c f(x)/D_c g(x)$. The function
-
-$$
-H_{a,c}(x)=f(c)+f'(c)(x-c)+K_c(a)D_c g(x)
-$$
-
-is a linear combination of $1,x,g(x)$, so the readings fix its integral. For $x\ne c$, the error is $D_c g(x)(K_c(x)-K_c(a))$ and has the sign of $x-a$. Taking $(a,c)=(b,t)$ gives the lower bound, and taking $(a,c)=(1,s)$ gives the upper bound. Equality confines the thermal weights to the two contacts, with weights fixed by the mean. Mixing the two spectra attains every reading between the bounds.
-
-Without a mass cap and with $0<m<1$, every finite $R\ge g(m)$ is feasible, since $T_{a,1}(g)$ increases from $g(m)$ to infinity as $a$ decreases from $m$ to zero. When $R>g(m)$, the two-point law on $s,1$ still attains the upper bound. The infimum is $f(m)$ and strict Jensen inequality excludes equality. As $a\downarrow0$, mix in the law on $a,1$ with weight $(R-g(m))/(T_{a,1}(g)-g(m))$ and put the remaining thermal weight at $m$. The mean and negative-power moment stay exact while the mixing weight tends to zero, so the later reading tends to $f(m)$. When $R=g(m)$, the spectrum has a single level. When $m=1$, all the weight is at the massless level and $R=1$.
-
-For example, take $u_0=3h$, $v=h$, and $b=1/4$. Put integer multiplicities $8192,2187$ at $x=1/4,2/3$ or $8125,256$ at $x=2/5,1$. Both spectra read $3506,776,464$ at $h,3h,4h$, respectively, and attain the sharp endpoints $296$ and $1696/5$ at $5h$. The two balance readings and the same cap alone allow the normalized interval $[3364/9409,193/388]$. The earlier reading narrows it to $[37/97,212/485]$. With the three readings and the cap specified, an observed heat trace at $5h$ outside the sharp bounds excludes this fixed positive-weight model.
+When an earlier inverse cutoff is measured, spectra supported on an endpoint and an interior node give [sharp later-trace bounds](appendix-a-heat-trace-prediction.md#sec-ou-appa-heat-earlier-tail).
 
 ## 5.2 Exact Left-Rank Floors, Higher-Moment Positivity Obstructions, and Two-Scale Irreconcilability {#sec-ou-ch05-s02}
 
