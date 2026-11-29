@@ -627,6 +627,24 @@ Let $n_j$ be the difference in the pair counts at offset $\delta_j$, with the hi
 
 At the strict threshold $\delta>\delta_4$, sum $e^{i\lambda\gamma}$ over the selected zeros to the right of the critical line. Divide its absolute value by the total number of reflected pairs, assuming at least one pair in the window. The maximum is $10741514625/37594727653$, strictly between $0.2857186444$ and $0.2857186445$. Set $f_j=\mathbf{1}_{j>4}$. The certificate gives a polynomial $p$ in the span of $1,x,x^3,x^5$ for which $|f_j-p(x_j)|$ at all nine nodes is at most this fraction. The zero moments let us subtract $\sum_j n_j p(x_j)$ inside the numerator $\left|\sum_j n_j f_j\right|$. The pair count is at least $\sum_j|n_j|$, which gives the upper bound. An integer configuration supported at $j=2,4,5,7,9$ attains the bound because the error at each occupied node has the required magnitude and the sign of $n_j$. The fraction applies to this finite model on the prescribed grid and two heights. [Integer configuration, dual coefficients, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7252159013)
 
+If the weighted correction at harmonic $7$ is also canceled and each offset occurs at just one height, the integer cost of attaining the sharp bounds grows with a sixth-power scaling under grid refinement (finite model, `CERT`). Set $t=2^n$ with $n\ge15$ and $x_j=1+j/t$. The signed counts now satisfy $\sum_j n_jx_j^m=0$ for $m\in\{0,1,3,5,7\}$. The total pair count is $\sum_j|n_j|$. Let $N_k(t)$ be the least total pair count attaining the maximum absolute normalized phase sum at the strict cut $j>k$. Then
+
+$$
+N_4(2^n)=\Theta(2^{6n}),\qquad N_5(2^n)=\Theta(2^{6n}).
+$$
+
+The five-row signed moment matrix gives an exact cofactor calculation. Vertices in each normalized sign orthant occupy at most six nodes. With $h=1/t$, the lowest nonzero power in the five-column minors is $h^{10}$, since the determinant expansion must use five distinct powers. After dividing by that factor, bounding each minor's deviation from its constant term by the absolute coefficient sum at $h\le1/32768$ certifies positivity of all $126$ reduced minors. Comparing the tail ratios for every six-node support and both sign orientations by cross-multiplication and the same coefficient estimate gives the unique optimal supports up to a global sign, $\{1,2,4,5,7,9\}$ and $\{1,3,5,6,8,9\}$, respectively.
+
+For one of these supports $S$, take the six minors $\det((t+j)^m)_{m\in\{0,1,3,5,7\},\,j\in S\setminus\{j_i\}}$, where the columns are in increasing offset order. Divide all six by the greatest common divisor of their integer coefficients to obtain $p_i(t)$. Alternating their signs gives a vector with zero moments. Thus
+
+$$
+N_k(t)=\frac{\sum_i p_i(t)}{\gcd_i p_i(t)}.
+$$
+
+All six integer polynomials have degree six and positive coefficients, and their leading coefficients sum to $12600$. The extended Euclidean algorithm over the rationals, applied successively to the six polynomials and followed by clearing denominators, gives integer-polynomial linear combinations equal to $1826973414604800$ and $1879602278400$, respectively. Each evaluated integer gcd is therefore bounded independently of $t$. In both cases $\sum_i p_i(t)<13000t^6$, so $N_k(t)$ is at least $12600t^6$ divided by the corresponding constant integer and at most $13000t^6$. This gives the growth order for all $n\ge15$.
+
+At $t=32768$ and $65536$, the evaluated integer gcds for $j>4$ are $1080$ and $360$, and for $j>5$ they are $10800$ and $720$. An independent Chebyshev-recurrence calculation reproduces the four primitive integer pair counts and checks the strict dual inequalities at unused nodes. Because the gcd varies with the grid, the growth order does not prescribe a fixed count multiplier for each halving of the spacing.
+
 For the actual zeta spectrum, one can study the smooth bulk integral directly to bound the weight correction at a specified frequency. A sharp-threshold bound also needs control of how the phase depends on the size of the offset. The collision estimate in the next section requires control of ordinate sums across a frequency band that grows with height. [Reflected construction, endpoint derivation, and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240037839)
 
 ## 3.3 Periodic Phase Deficits, Landau Window Transfer, and the $1/\sqrt{\pi}$ Collision Limit {#sec-ou-3-3}
