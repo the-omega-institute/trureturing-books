@@ -33,6 +33,18 @@ $$
 
 低高度项来自 $\gamma\le M$ 的归一化质量上界，高高度项来自核亏损 $c/(\gamma^2+c)$ 的上界。两个质量界共用因子 $Z_{0,H}$，故可直接约去。若 $e^{54\beta_H D}/N_\Gamma(H)\to0$，先令 $H\to\infty$ 再令 $M\to\infty$，每个固定 $j\ge1$、$A>0$ 的读数都趋于 $1$。固定有限逆温度满足这一条件。反过来，若读数亏损始终至少为某个正数，固定充分大的 $M$ 使第二项小于该数的一半，便知 $54D\beta_H$ 至少要达到 $\log N_\Gamma(H)$ 减去一个常数。经典 RH 下，参考读数 $T_j<1$，所以在上述趋于 $1$ 的情形，读数差趋于 $1-T_j>0$。使用随高度改变的积分域时，须另行控制各高度的积分质量。[共同算术钟与中性壳响应](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
 
+**移动三窗的高度计数（手工推导，ARGUED）。** 取第 13.4 节的固定 $105$ 圈权重，将每个积分域改为该高度实际的五荷 min-cut、强耦合与曲率三窗交集 $E_\gamma$。在旗舰相位 $t_*=(x_*,y_*)$ 周围写 $s=y-y_*$、$t=(x-y)-(x_*-y_*)$。区间证书给出共同包含的平行四边形 $P$，其坐标半宽为 $9\times10^{-6}$ 与 $2\times10^{-7}$。它覆盖原生软化的整个区间 $0\le\delta\le D_*=(23/25)2^{-20}/14^2$，且 $\mu(P)>1.82378\times10^{-13}$。同一证书在单位辐边情形给出以 $t_*$ 为中心的二次能差上界。若 $P_r$ 是将 $P$ 围绕 $t_*$ 缩小至原来线性尺度的 $r$ 倍，则 $S_0\le m_0+\varepsilon r^2$ 于 $P_r$，其中 $m_0=S_0(t_*)$ 是全环面的最小值，$\varepsilon=10^{-7}$。这来自证书在整个 $P$ 上的二阶导数界和中心的零梯度。[三窗与二阶导数的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-joint-zero-vacuum-flavor-density.py) · [单位辐边全局最小值的复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-height-independent-flavor-vacuum.py)
+
+取 $r=(1+\varepsilon\beta_H)^{-1/2}$。在 $P_r$ 上有 $\beta_H(S_\gamma-m_0)\le1$，且 $\mu(P_r)=r^2\mu(P)$。故各高度的积分至少为 $e^{-\beta_Hm_0-1}\mu(P)/(1+\varepsilon\beta_H)$。另一方面，全环面上 $S_\gamma\ge m_0-54D_*$，所以各高度的积分至多为 $e^{-\beta_Hm_0+54D_*\beta_H}$。将这两个界代入对 $F_H$ 的同一分割，得到
+
+$$
+1-F_H(j)\le
+\frac{19 e}{\mu(P)}(1+\varepsilon\beta_H)e^{54D_*\beta_H}
+\frac{N_\Gamma(M)}{N_\Gamma(H)}+\frac{c}{M^2+c}.
+$$
+
+因此即使相位域随高度移动，固定逆温度仍使每个固定阶读数趋于 $1$。在变温情形，维持正的读数亏损要求 $54D_*\beta_H+\log(1+\varepsilon\beta_H)\ge\log N_\Gamma(H)-O(1)$。这里 $54D_*<2.42\times10^{-7}$。这些质量界由球壳与积分规定给出，RH 用于将极限读数与全谱参考比较。
+
 在离散球壳上，之所以三角面回路能够区分取向、锁定 $J$ 的符号并撑起非平凡的相位势垒，根源在于四元数旋转的三元合成既不可交换，又在正交旋转轴基准半步三元组上给出严格正的有理球面盈余。如果两条相继旋转的合成可交换，那么闭合三角面的和乐便退化为平庸的阿贝尔相加，手征取向与 $\mathrm{CP}$ 符号也将随之蒸发。这两块几何基石在 Lean 4 内核中直接以精确代数恒等式冻结（其中第二条的传递公理表为空集 `axioms: []`）：
 
 ::: {.theorem #thm-ou-ch13-noncommutative-witness title="射影三元非交换见证与正交旋转轴半步三元组四分之一格拉姆余量" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.phalf_qhalf_noncommutative D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"}
