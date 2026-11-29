@@ -141,7 +141,8 @@ const GIDS = [
   'D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift',
   'D5/S3/Arith/RepeatingDecimal/RepeatingDecimalQuotient.long_division_invariant',
   'D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula',
-  'D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint'
+  'D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint',
+  'D5/S3/Zeros/GRH.riemannHypothesis'
 ];
 // forbidden words are kept as code points so this suite itself carries no such identifier
 const [numbered, ...forbidden] = [
@@ -569,7 +570,7 @@ for (const lang of ['zh', 'en']) {
   await page.click('[data-lang-set="' + lang + '"]');
   await settle(page);
   const links = await page
-    .locator('#drawer .refs a, #evidence .lean.open a')
+    .locator('#drawer .refs a, #evidence .lean.open a, #evidence [class="lean"] a[href^="../../"]')
     .evaluateAll((els) =>
       els.filter((el) => getComputedStyle(el.parentElement).display !== 'none').map((el) => el.getAttribute('href'))
     );
@@ -579,7 +580,7 @@ for (const lang of ['zh', 'en']) {
     'ch34-s25-generations-and-quantitative-boundary.html#prob-ch34-sm-generations-and-couplings'
   ];
   check(
-    lang + ' theory and open-problem links',
+    lang + ' theory, frozen RH and open-problem links',
     expected.every((x) => links.includes('../../' + lang + '/' + x))
   );
   check(

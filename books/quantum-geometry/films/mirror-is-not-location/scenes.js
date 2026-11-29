@@ -16,10 +16,10 @@
               (computed) ..... FullSymmetryNonlocalization.full_symmetry_not_fixed_line_localization (LEAN), for every
               δ ≠ 0, γ ≠ 0.
      idol     symmetry does not seat the zeros (argued; the formal content is the forgery above).
-     edge     the Riemann hypothesis: external Lean proof, independently replayed, not frozen in the pinned repository
-              (no badge colour of its own); the lamps are a picture (argued); prob-ch34-arithmetic-pivot-area-law (open).
+     edge     the frozen Riemann hypothesis (LEAN), the lamps as a picture (ARGUED), and the arithmetic
+              pivot area law (OPEN).
 
-   On load, FILM.init checks DATA.lean against the four theorems and re-derives every number on screen by an independent
+   On load, FILM.init checks DATA.lean against the five theorems and re-derives every number on screen by an independent
    route (complex arithmetic on random points, the quartic expanded by its four linear factors, a dense scan of the line).
    Any disagreement is pushed to window.FILM_ERRORS, which stops the render. */
 'use strict';
@@ -28,6 +28,7 @@
 /*                             exact quantities                             */
 /* ======================================================================= */
 const MI_LEAN = {
+  riemannHypothesis: 'D5/S3/Zeros/GRH.riemannHypothesis',
   cayley_ratio_norm_one_iff_critical_line: 'D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line',
   cayley_critical_line_zeta_criterion: 'D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion',
   golden_right_half_strip_implies_rh: 'D5/S3/Weil/ZetaBridge/RightHalfStripRiemannReduction.golden_right_half_strip_implies_rh',
@@ -411,14 +412,11 @@ SCENES.idol = S => {
 /*                          scene 6 · WHAT IT DOES NOT SAY                   */
 /* ======================================================================= */
 SCENES.edge = S => {
-  const u = S.u, a = miFade(S);
-  if (a <= 0) return;
-  /* line 0 has no badge colour: the Riemann hypothesis is an external formal fact, not frozen here */
-  const b1 = clamp((u - lineAt(S, 1).s) / 0.5) * (1 - clamp((u - lineAt(S, 2).s) / 0.3)) * clamp((S.d - u) / 0.5);
-  badge(b1, 'argued');
-  badge(clamp((u - lineAt(S, 2).s) / 0.5) * clamp((S.d - u) / 0.5), 'open');
+  const a = miFade(S);
+  if (a <= 0.003) return;
+  badgeQ(S, [[0, null, 'lean'], [1, null, 'argued'], [2, null, 'open']]);
   const rows = [
-    { k: 0, col: C.white, frame: C.dim, en: 'Riemann hypothesis: external Lean proof (2026)', zh: '黎曼猜想：外部 Lean 证明，经多方独立重放', note: "not frozen in this book's repository · 未冻结于本书所钉仓库" },
+    { k: 0, col: C.lean, frame: C.lean, en: 'Every nontrivial zeta zero lies on the critical line', zh: 'ζ 的每个非平凡零点都在临界线上' },
     { k: 1, col: C.argued, frame: C.argued, en: 'lamps and mirror: pictures, not proofs', zh: '灯与镜子：比方，不是证明', note: 'interpretation · 诠释' },
     { k: 2, col: C.open, frame: C.open, en: 'arithmetic area law of the pivots', zh: '算术枢轴面积律', note: 'open problem · 开放问题  (prob-ch34-arithmetic-pivot-area-law)' }
   ];
@@ -429,7 +427,8 @@ SCENES.edge = S => {
     panel(260, y, 1400, 190, ra, rw.frame);
     txt(rw.en, 300, y + 62, { size: 32, fam: F.disp, w: 700, c: rw.col, a: ra });
     txt(rw.zh, 300, y + 112, { size: 30, fam: F.zh, w: 700, c: C.white, a: ra });
-    txt(rw.note, 300, y + 160, { size: 20, fam: F.zh, w: 700, c: rw.k === 0 ? C.dim : rw.col, a: ra * 0.95 });
+    if (i === 0) miLean(300, y + 160, MI_LEAN.riemannHypothesis, ra, { size: 20 });
+    else txt(rw.note, 300, y + 160, { size: 20, fam: F.zh, w: 700, c: rw.col, a: ra * 0.95 });
   });
 };
 

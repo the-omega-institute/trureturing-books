@@ -669,8 +669,8 @@
       const off = Math.abs(S.sigma - 0.5) > 1e-9;
       $('roNote').innerHTML = S.sigma > 1
         ? L('σ &gt; 1：路径链与欧拉乘积都收敛，琥珀珠就是它们的共同极限；页面只在这里对照两边。', 'σ &gt; 1: both the path chain and the Euler product converge, and the amber bead is their common limit; only here does the page compare the two sides.')
-        : off ? L('离开临界线，ξ/|G| 带上虚部：零点要两个方程同时成立。这一点不是零点，不等于别处没有离线零点（开放）。', 'Off the line ξ/|G| acquires an imaginary part: a zero needs two equations at once. This point is not a zero, which says nothing about off-line zeros elsewhere (open).')
-          : L('在临界线上 ξ/|G| 是实数，零点只是它的变号点；琥珀珠落进 O 时 |ζ| 的四位小数全是 0。', 'On the critical line ξ/|G| is real and a zero is a sign change; when the amber bead sits in O, |ζ| reads 0 to four places.');
+        : off ? L('离开临界线，ξ/|G| 带上虚部：零点要两个方程同时成立。冻结的黎曼猜想定理保证临界线外没有非平凡零点。', 'Off the line ξ/|G| acquires an imaginary part: a zero needs two equations at once. The frozen Riemann hypothesis theorem places every nontrivial zero on the critical line.')
+          : L('在临界线上 ξ/|G| 是实数，变号区间内有零点；琥珀珠落进 O 时 |ζ| 的四位小数全是 0。', 'On the critical line ξ/|G| is real and a sign change brackets a zero; when the amber bead sits in O, |ζ| reads 0 to four places.');
     } else {
       $('roKeyZh').innerHTML = `x* = ${fix(S.xs, 2)} 处的 ψ₀ 与重建`; $('roKeyEn').innerHTML = `ψ₀ and its rebuild at x* = ${fix(S.xs, 2)}`;
       $('roKey').textContent = fix(M.rec, 4);
@@ -860,8 +860,8 @@
       'σ = 1.50, t = γ₁: each integer n is a violet arrow of length n<sup>−σ</sup>, lifted to its action ln n; the rungs of a prime power pᵐ sit at m ln p and never share a height with another prime. The violet chain closes on the amber bead ζ(s) = 0.5421 + 0.0499i, where the Euler product over p ≤ 160 points too; the magenta chain Σ μ(n)n<sup>−s</sup> climbs without moving at 4, 8, 9, 12 … (μ = 0) and closes on 1/ζ(s) = 1.8291 − 0.1683i.'],
     'critical-zero-cancellation': ['σ = 0.50、t = γ₁ = 14.1347：紫色链越往上越张开，它绕的竖轴就是琥珀色的 ζ(s)；链顶的墨色虚线（余项）把它收回这根轴，琥珀珠落进原点 O，|ζ| = 0.0000。地上青色的正向壳 p<sup>−σ</sup> 与品红的对偶壳 p<sup>−(1−σ)</sup> 两两重合于 p<sup>−1/2</sup>。点五颗胶囊，每个 γₖ 上都一样。',
       'σ = 0.50, t = γ₁ = 14.1347: the violet chain opens up as it climbs, round the amber axis ζ(s); the dashed ink remainder at the top brings it back to that axis, and the amber bead sits in the origin O, |ζ| = 0.0000. On the floor the cyan forward shells p<sup>−σ</sup> and the magenta dual shells p<sup>−(1−σ)</sup> coincide in pairs at p<sup>−1/2</sup>. Try the five pills: every γₖ does the same.'],
-    'off-line-shell-imbalance': ['σ = 0.62、t = γ₁：青色壳缩到 2<sup>−0.62</sup> = 0.6507，品红壳胀到 2<sup>−0.38</sup> = 0.7684，两环分开；链收窄，琥珀珠离开 O，|ζ(0.62 + iγ₁)| = 0.0907。这一点不是零点；离线零点是否存在，正是开放的黎曼猜想。',
-      'σ = 0.62, t = γ₁: the cyan shell shrinks to 2<sup>−0.62</sup> = 0.6507 and the magenta one grows to 2<sup>−0.38</sup> = 0.7684, so the rings split; the chain narrows and the amber bead leaves O, |ζ(0.62 + iγ₁)| = 0.0907. This point is not a zero; whether off-line zeros exist at all is the open Riemann Hypothesis.'],
+    'off-line-shell-imbalance': ['σ = 0.62、t = γ₁：青色壳缩到 2<sup>−0.62</sup> = 0.6507，品红壳胀到 2<sup>−0.38</sup> = 0.7684，两环分开；链收窄，琥珀珠离开 O，|ζ(0.62 + iγ₁)| = 0.0907。冻结的黎曼猜想定理保证所有非平凡零点都在临界线上。',
+      'σ = 0.62, t = γ₁: the cyan shell shrinks to 2<sup>−0.62</sup> = 0.6507 and the magenta one grows to 2<sup>−0.38</sup> = 0.7684, so the rings split; the chain narrows and the amber bead leaves O, |ζ(0.62 + iγ₁)| = 0.0907. The frozen Riemann hypothesis theorem places every nontrivial zero on the critical line.'],
     'weil-explicit-prime-staircase': ['谱截止 t = 145 已越过前 50 个零点：最后面一行只有主项，每过一个 γₖ，紫色曲面向前多叠一层驻波 −2Re(x<sup>ρ</sup>/ρ)；按播放从 t = 0 重看这一扫。琥珀色的最新一行紧贴青色的精确阶梯 ψ₀(x)：在 2、3、4、5、7、8、9、11、13 处陡升，在 6、10、12 处几乎平坦；前方地上品红的零点残差逼近青色锯齿。',
       'The cut-off t = 145 has passed the first 50 zeros: the back row is the main term alone, and at each γₖ the violet sheet gains one more standing-wave row −2Re(x<sup>ρ</sup>/ρ) towards the front; press play to replay the sweep from t = 0. The newest, amber row hugs the exact cyan staircase ψ₀(x): it rises steeply at 2, 3, 4, 5, 7, 8, 9, 11, 13 and stays nearly flat at 6, 10, 12; on the floor in front the magenta zero residual approaches the cyan sawtooth.']
   };

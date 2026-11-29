@@ -1946,6 +1946,9 @@
         },
         {
           "gid": "D5/S3/Zeros/ZetaIdentities.riemann_zeta_residue_one"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
         }
       ],
       "capture_lock": "links"
@@ -2932,6 +2935,9 @@
         },
         {
           "gid": "D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization.full_symmetry_not_fixed_line_localization"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
         }
       ],
       "capture_lock": "links"
@@ -5777,7 +5783,11 @@
           "href": "https://dlmf.nist.gov/25.16"
         }
       ],
-      "lean": [],
+      "lean": [
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
+        }
+      ],
       "capture_lock": "links"
     },
     {
@@ -5785,8 +5795,8 @@
       "code": "ARITH//SCHUR",
       "title": "ARITH//SCHUR · 整除图上的标量舒尔消元：舒尔补与次序无关，填充与运算量随次序而变",
       "title_en": "ARITH//SCHUR · Scalar Schur Elimination on the Divisor Graph: The Schur Complement Ignores the Order, Fill and Work Do Not",
-      "summary": "顶点 2…N 按 (v₂(n), v₃(n), log 余因子) 摆在三维里，整除关系连边，G = L + αI（α = 0.25）。固定终端 4n > 3N，按自然次序或叶优先逐个标量地消去其余顶点：N = 6 时先消 2 在 4 与 6 之间长出填充，先消 4 则一条填充也没有，终端上的舒尔补却相同。页面数出实际执行的乘、除、加次数，沿消元约化 b = e_N、回代并在原方程上算残差；ε 丢弃最终舒尔补的小元只是近似，不证明半正定。P = I − τL 的反复平方让图变稠、行和保持 1，不放大。数值演示，不是证明；与黎曼猜想的联系只是有条件的类比。",
-      "summary_en": "Vertices 2…N sit in 3D at (v₂(n), v₃(n), log of the cofactor), joined by divisibility, with G = L + αI (α = 0.25). With fixed terminals 4n > 3N the other vertices are eliminated one scalar at a time, in the natural order or leaf first: for N = 6, eliminating 2 first grows a fill between 4 and 6, eliminating 4 first grows none, and the Schur complement on the terminals is the same. The page counts the multiplications, divisions and additions actually performed, reduces b = e_N along the elimination, back-substitutes and computes the residual of the original system; dropping the small entries of the final Schur complement with ε is an approximation, with no positive-semidefiniteness claimed. Repeated squaring of P = I − τL makes the graph denser while the row sums stay 1, with no amplification. A numerical illustration, not a proof; the link to the Riemann hypothesis is a conditional analogy only.",
+      "summary": "顶点 2…N 按 (v₂(n), v₃(n), log 余因子) 摆在三维里，整除关系连边，G = L + αI（α = 0.25）。固定终端 4n > 3N，按自然次序或叶优先逐个标量地消去其余顶点：N = 6 时先消 2 在 4 与 6 之间长出填充，先消 4 则一条填充也没有，终端上的舒尔补却相同。页面数出实际执行的乘、除、加次数，沿消元约化 b = e_N、回代并在原方程上算残差；ε 丢弃最终舒尔补的小元只是近似，不证明半正定。P = I − τL 的反复平方让图变稠、行和保持 1，不放大。数值演示，不是证明。",
+      "summary_en": "Vertices 2…N sit in 3D at (v₂(n), v₃(n), log of the cofactor), joined by divisibility, with G = L + αI (α = 0.25). With fixed terminals 4n > 3N the other vertices are eliminated one scalar at a time, in the natural order or leaf first: for N = 6, eliminating 2 first grows a fill between 4 and 6, eliminating 4 first grows none, and the Schur complement on the terminals is the same. The page counts the multiplications, divisions and additions actually performed, reduces b = e_N along the elimination, back-substitutes and computes the residual of the original system; dropping the small entries of the final Schur complement with ε is an approximation, with no positive-semidefiniteness claimed. Repeated squaring of P = I − τL makes the graph denser while the row sums stay 1, with no amplification. A numerical illustration, not a proof.",
       "path": "arithmetic-schur-lab/",
       "thumbnail": "arithmetic-schur-lab/thumb.jpg",
       "status": "live",
@@ -5871,7 +5881,11 @@
           "href": "https://doi.org/10.7146/math.scand.a-10453"
         }
       ],
-      "lean": [],
+      "lean": [
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
+        }
+      ],
       "capture_lock": "links"
     },
     {
@@ -6052,8 +6066,8 @@
       "code": "ZETA//SPIRAL",
       "title": "ZETA//SPIRAL · 黎曼路径积分与素数极小圆弧体：欧拉绕行算子、半密度平方律与临界线相消沙盘",
       "title_en": "ZETA//SPIRAL · The Riemann Path Integral and Prime Minimal Arc-Trihedra: Euler Winding Operators, Half-Density Square Law and Critical-Line Cancellation Sandbox",
-      "summary": "每个整数 n 是一支长 n^(−σ)、转过 t ln n 的箭头，首尾相接，第 n 个顶点抬到作用量 ln n 的高度（由分解算出）。临界带里部分和发散，但链绕着过 ζ(s) 的竖轴张开：琥珀色的轴由交错 η 级数的延拓算出，在临界线的前五个零点上穿过原点 O，|ζ| = 0.0000；地上青色正向壳 p^(−σ) 与品红对偶壳 p^(−(1−σ)) 此时两两重合。σ = 0.62 时双壳分开（2^(−0.62) = 0.6507、2^(−0.38) = 0.7684），终点离开 O（|ζ| = 0.0907）；ξ 在线上是实数（余维数 1），离线要两个方程，对称性本身排除不了离线四点组，黎曼猜想标为开放。σ = 1.5 时路径链与欧拉乘积落在同一点，莫比乌斯链落在 1/ζ(s)。韦伊显式公式把前 50 个零点的驻波叠成素数阶梯：素数幂处陡升，6、10、12 处几乎平坦。四张实验卡可独立引用。",
-      "summary_en": "Every integer n is an arrow of length n^(−σ) turned by t ln n, chained head to tail, its n-th vertex lifted to the height of its action ln n (computed from the factorization). In the critical strip the partial sums diverge, but the chain opens up round a vertical axis through ζ(s): the amber axis, computed by continuation from the alternating η series, passes through the origin O at the first five zeros on the critical line, |ζ| = 0.0000, while the cyan forward shells p^(−σ) and the magenta dual shells p^(−(1−σ)) on the floor coincide in pairs. At σ = 0.62 the shells split (2^(−0.62) = 0.6507, 2^(−0.38) = 0.7684) and the end point misses O (|ζ| = 0.0907); ξ is real on the line (codimension 1) and needs two equations off it, symmetry alone cannot exclude off-line quadruplets, and the Riemann Hypothesis is marked open. At σ = 1.5 the path chain and the Euler product land on one point and the Möbius chain on 1/ζ(s). The Weil explicit formula stacks the standing waves of the first 50 zeros into the prime staircase: steep rises at prime powers, nearly flat at 6, 10 and 12. Four independently citable experiments.",
+      "summary": "每个整数 n 是一支长 n^(−σ)、转过 t ln n 的箭头，首尾相接，第 n 个顶点抬到作用量 ln n 的高度（由分解算出）。临界带里部分和发散，但链绕着过 ζ(s) 的竖轴张开：琥珀色的轴由交错 η 级数的延拓算出，在临界线的前五个零点上穿过原点 O，|ζ| = 0.0000；地上青色正向壳 p^(−σ) 与品红对偶壳 p^(−(1−σ)) 此时两两重合。σ = 0.62 时双壳分开（2^(−0.62) = 0.6507、2^(−0.38) = 0.7684），终点离开 O（|ζ| = 0.0907）；ξ 在线上是实数（余维数 1），离线要两个方程，对称性本身排除不了离线四点组，冻结的黎曼猜想定理排除了 ζ 的非平凡离线零点。σ = 1.5 时路径链与欧拉乘积落在同一点，莫比乌斯链落在 1/ζ(s)。韦伊显式公式把前 50 个零点的驻波叠成素数阶梯：素数幂处陡升，6、10、12 处几乎平坦。四张实验卡可独立引用。",
+      "summary_en": "Every integer n is an arrow of length n^(−σ) turned by t ln n, chained head to tail, its n-th vertex lifted to the height of its action ln n (computed from the factorization). In the critical strip the partial sums diverge, but the chain opens up round a vertical axis through ζ(s): the amber axis, computed by continuation from the alternating η series, passes through the origin O at the first five zeros on the critical line, |ζ| = 0.0000, while the cyan forward shells p^(−σ) and the magenta dual shells p^(−(1−σ)) on the floor coincide in pairs. At σ = 0.62 the shells split (2^(−0.62) = 0.6507, 2^(−0.38) = 0.7684) and the end point misses O (|ζ| = 0.0907); ξ is real on the line (codimension 1) and needs two equations off it, symmetry alone cannot exclude off-line quadruplets, and the frozen Riemann hypothesis theorem excludes off-line nontrivial zeros of ζ. At σ = 1.5 the path chain and the Euler product land on one point and the Möbius chain on 1/ζ(s). The Weil explicit formula stacks the standing waves of the first 50 zeros into the prime staircase: steep rises at prime powers, nearly flat at 6, 10 and 12. Four independently citable experiments.",
       "path": "riemann-prime-arc-path-integral-sandbox/",
       "thumbnail": "riemann-prime-arc-path-integral-sandbox/thumb.jpg",
       "status": "live",
@@ -6129,6 +6143,9 @@
         },
         {
           "gid": "D5/S3/Weil/ZetaBridge/AlternatingZetaContinuation.tendsto_alternating_partialSums_eta_of_ne_one"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
         }
       ],
       "capture_lock": "links"
@@ -6138,8 +6155,8 @@
       "code": "ARITH//PIVOT",
       "title": "ARITH//PIVOT · 算术枢轴重整与临界带多级共振隧穿沙盘",
       "title_en": "ARITH//PIVOT · Arithmetic Pivot Renormalization & Multi-Stage Resonant Tunneling Sandbox",
-      "summary": "复平面临界带画成受光的地形块，高度是 ln|ζ(s)|：σ > 1 的青色欧拉高原、s = 1 的品红单极点山峰、σ = 1/2 的临界脊与零点的坑。三种跨越方案：按 n ≤ M 硬截断时 ζ_M 削平山峰，M = 19 在 t ≈ 1.554×10¹⁴ 处于 Re s = 1.006988 > 1 挖出零点（放大窗与 19 个首尾闭合的向量）；单级磨光器的比例 κ(θ) 由 Levinson—Conrey 公式当场优化，只在 θ ≤ 4/7 时已证；窗口 {1, 2, 3, 6} 的分块舒尔补 G̃_PP = [[5/9, 5/18], [5/18, 8/9]]、det G = 5/16 与补全区间 [−7/12, 11/12]；t = γ₁ 剖面上的多级凯莱中继，δ = 0 时 |w| = 1，假想的 δ > 0 经反复平方在约 log₂(γ₁²/δ) 层内爆开。黎曼猜想与跨枢轴面积律问题标为开放。四张实验卡可独立引用。",
-      "summary_en": "The critical strip as a lit terrain block whose height is ln|ζ(s)|: the cyan Euler plateau σ > 1, the magenta peak of the simple pole at s = 1, the critical spine σ = 1/2 with the pits of the zeros. Three ways across: the hard cutoff n ≤ M planes the peak down, and M = 19 digs a zero at Re s = 1.006988 > 1 near t ≈ 1.554×10¹⁴ (a magnifier and 19 vectors that close head to tail); the proportion κ(θ) of one mollifier is optimized on the page from the Levinson–Conrey formula and is proved only for θ ≤ 4/7; block Schur complements on the window {1, 2, 3, 6}, G̃_PP = [[5/9, 5/18], [5/18, 8/9]], det G = 5/16 and the completion interval [−7/12, 11/12]; a multi-stage Cayley relay on the section t = γ₁, with |w| = 1 at δ = 0 and a hypothetical δ > 0 blowing up by repeated squaring within about log₂(γ₁²/δ) layers. The Riemann hypothesis and the cross-pivot area-law problem stay open. Four independently citable experiments.",
+      "summary": "复平面临界带画成受光的地形块，高度是 ln|ζ(s)|：σ > 1 的青色欧拉高原、s = 1 的品红单极点山峰、σ = 1/2 的临界脊与零点的坑。三种跨越方案：按 n ≤ M 硬截断时 ζ_M 削平山峰，M = 19 在 t ≈ 1.554×10¹⁴ 处于 Re s = 1.006988 > 1 挖出零点（放大窗与 19 个首尾闭合的向量）；用 Levinson—Conrey 公式当场优化单级磨光器给出的比例下界 κ(θ)，只在 θ ≤ 4/7 时已证；窗口 {1, 2, 3, 6} 的分块舒尔补 G̃_PP = [[5/9, 5/18], [5/18, 8/9]]、det G = 5/16 与补全区间 [−7/12, 11/12]；t = γ₁ 剖面上的多级凯莱中继，δ = 0 时 |w| = 1，假想的 δ > 0 经反复平方在约 log₂(γ₁²/δ) 层内爆开。经典黎曼猜想已由 Lean 验证，跨枢轴面积律仍开放。四张实验卡可独立引用。",
+      "summary_en": "The critical strip as a lit terrain block whose height is ln|ζ(s)|: the cyan Euler plateau σ > 1, the magenta peak of the simple pole at s = 1, the critical spine σ = 1/2 with the pits of the zeros. Three ways across: the hard cutoff n ≤ M planes the peak down, and M = 19 digs a zero at Re s = 1.006988 > 1 near t ≈ 1.554×10¹⁴ (a magnifier and 19 vectors that close head to tail); the proportion κ(θ) of one mollifier is optimized on the page from the Levinson–Conrey formula and is proved only for θ ≤ 4/7; block Schur complements on the window {1, 2, 3, 6}, G̃_PP = [[5/9, 5/18], [5/18, 8/9]], det G = 5/16 and the completion interval [−7/12, 11/12]; a multi-stage Cayley relay on the section t = γ₁, with |w| = 1 at δ = 0 and a hypothetical δ > 0 blowing up by repeated squaring within about log₂(γ₁²/δ) layers. Lean verifies the classical Riemann hypothesis. The cross-pivot area law stays open. Four independently citable experiments.",
       "path": "arithmetic-pivot-resonant-tunneling-sandbox/",
       "thumbnail": "arithmetic-pivot-resonant-tunneling-sandbox/thumb.jpg",
       "status": "live",
@@ -6221,6 +6238,9 @@
         },
         {
           "gid": "D5/S3/Arith/Robin/OffLinePeak/OriginalLocalA.original_zero_robin5040_localA"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
         }
       ],
       "capture_lock": "links"
@@ -7039,8 +7059,8 @@
       "code": "RIEMANN//STOKES",
       "title": "RIEMANN//STOKES · 极小圆弧体微积分证明推演台：径向单调势面、埃尔米特—比勒正定核与有限精度斯托克斯相消沙盘",
       "title_en": "RIEMANN//STOKES · Minimal Circular-Arc Calculus Proof Workbench: Radial Monotonic Potential, Hermite–Biehler Kernel & Finite-Precision Stokes Sandbox",
-      "summary": "临界带窗口 z = s − ½ = u + it 画成受光的势面，高度是对数径向势 ln(|ξ|²/W₀(t) + 10⁻⁴)，ξ 用前十二个零点 γ₁ … γ₁₂ 的对称阿达马乘积模型，五道临界线峡谷一样深。素数旋子的矢高总和 Σ(1 − cos p^{−σ}) 在 σ > ½ 收敛、在 σ = ½ 沿 ½ ln ln P_ε + C_sag 发散（C_sag = 0.1121458）；零点都在临界线上时，双壳差 Δ_ε^HB = |E_ε(½ + u + it)|² − |E_ε(½ − u + it)|² = 2ε Re(ξ̄ξ′) > 0，核 K(w, s) 的 4 × 4 格拉姆矩阵半正定，右半区检验框的有限网格内棱正反相消、绕数 N = 0；注入假想的离轴四元组 ½ ± 0.22 ± 23i，Δ < 0 的品红沟与 λ_min < 0 一起出现，框内 N = 1。乘性层 K_{Mξ} = (M ⊗ M̄)∘K_ξ + (ξ ⊗ ξ̄)∘K_M 与分块舒尔补把正性一层层交接。对真正的 ξ，核正定等价于黎曼猜想，是开放的桥接引理。五张实验卡可单独引用。",
-      "summary_en": "The window z = s − ½ = u + it of the critical strip as a lit terrain whose height is the log radial potential ln(|ξ|²/W₀(t) + 10⁻⁴), with ξ replaced by a symmetric Hadamard product over the first twelve zeros γ₁ … γ₁₂, so that the five critical-line canyons are equally deep. The sagitta sum Σ(1 − cos p^{−σ}) of the prime rotors converges for σ > ½ and diverges along ½ ln ln P_ε + C_sag at σ = ½ (C_sag = 0.1121458); with every zero on the critical line the dual-shell defect Δ_ε^HB = |E_ε(½ + u + it)|² − |E_ε(½ − u + it)|² = 2ε Re(ξ̄ξ′) is positive, the 4 × 4 Gram matrix of the kernel K(w, s) is positive semidefinite, and in a right-half box the interior arcs of a finite mesh cancel in pairs and the winding number is N = 0; inject the hypothetical off-line quartet ½ ± 0.22 ± 23i and a magenta trough with Δ < 0 appears together with λ_min < 0, and N = 1 in the box. Multiplicative layers K_{Mξ} = (M ⊗ M̄)∘K_ξ + (ξ ⊗ ξ̄)∘K_M and block Schur complements hand positivity on layer by layer. For the true ξ, kernel positivity is equivalent to the Riemann hypothesis: the open bridge lemma. Five experiment cards can be cited on their own.",
+      "summary": "临界带窗口 z = s − ½ = u + it 画成受光的势面，高度是对数径向势 ln(|ξ|²/W₀(t) + 10⁻⁴)，ξ 用前十二个零点 γ₁ … γ₁₂ 的对称阿达马乘积模型，五道临界线峡谷一样深。素数旋子的矢高总和 Σ(1 − cos p^{−σ}) 在 σ > ½ 收敛、在 σ = ½ 沿 ½ ln ln P_ε + C_sag 发散（C_sag = 0.1121458）；零点都在临界线上时，双壳差 Δ_ε^HB = |E_ε(½ + u + it)|² − |E_ε(½ − u + it)|² = 2ε Re(ξ̄ξ′) > 0，核 K(w, s) 的 4 × 4 格拉姆矩阵半正定，右半区检验框的有限网格内棱正反相消、绕数 N = 0；注入假想的离轴四元组 ½ ± 0.22 ± 23i，Δ < 0 的品红沟与 λ_min < 0 一起出现，框内 N = 1。乘性层 K_{Mξ} = (M ⊗ M̄)∘K_ξ + (ξ ⊗ ξ̄)∘K_M 与分块舒尔补把正性一层层交接。对真正的 ξ，核正定性由已证的黎曼猜想推出。独立的乘性舒尔补证明仍开放。五张实验卡可单独引用。",
+      "summary_en": "The window z = s − ½ = u + it of the critical strip as a lit terrain whose height is the log radial potential ln(|ξ|²/W₀(t) + 10⁻⁴), with ξ replaced by a symmetric Hadamard product over the first twelve zeros γ₁ … γ₁₂, so that the five critical-line canyons are equally deep. The sagitta sum Σ(1 − cos p^{−σ}) of the prime rotors converges for σ > ½ and diverges along ½ ln ln P_ε + C_sag at σ = ½ (C_sag = 0.1121458); with every zero on the critical line the dual-shell defect Δ_ε^HB = |E_ε(½ + u + it)|² − |E_ε(½ − u + it)|² = 2ε Re(ξ̄ξ′) is positive, the 4 × 4 Gram matrix of the kernel K(w, s) is positive semidefinite, and in a right-half box the interior arcs of a finite mesh cancel in pairs and the winding number is N = 0; inject the hypothetical off-line quartet ½ ± 0.22 ± 23i and a magenta trough with Δ < 0 appears together with λ_min < 0, and N = 1 in the box. Multiplicative layers K_{Mξ} = (M ⊗ M̄)∘K_ξ + (ξ ⊗ ξ̄)∘K_M and block Schur complements hand positivity on layer by layer. For ξ itself, kernel positivity follows from the proved Riemann hypothesis. An independent multiplicative Schur-complement proof remains open. Five experiment cards can be cited on their own.",
       "path": "arc-calculus-riemann-hermite-biehler-sandbox/",
       "thumbnail": "arc-calculus-riemann-hermite-biehler-sandbox/thumb.jpg",
       "status": "live",
@@ -7129,6 +7149,9 @@
         },
         {
           "gid": "D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
         }
       ],
       "capture_lock": "links"
@@ -7695,6 +7718,9 @@
         },
         {
           "gid": "D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
         }
       ],
       "capture_lock": "links"
@@ -8900,6 +8926,12 @@
         },
         {
           "gid": "D5/S3/Fourier/CharacterSelection/SimplexTwoCochainRepair.tetra_defects_incidence_repair_and_exactness"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.LFunction_eq_zero_re"
         }
       ],
       "capture_lock": "links"
@@ -9016,6 +9048,12 @@
         },
         {
           "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.LFunction_eq_zero_re"
         }
       ],
       "capture_lock": "links"
@@ -9355,6 +9393,12 @@
         },
         {
           "gid": "D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.LFunction_eq_zero_re"
         }
       ],
       "capture_lock": "links"
@@ -9468,6 +9512,12 @@
         },
         {
           "gid": "D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.LFunction_eq_zero_re"
         }
       ],
       "capture_lock": "links"
@@ -10158,6 +10208,12 @@
         },
         {
           "gid": "D5/S3/Fourier/TorusOrbitClosure.result"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.LFunction_eq_zero_re"
         }
       ],
       "capture_lock": "links"
@@ -10397,6 +10453,12 @@
         },
         {
           "gid": "D5/S3/Analytic/CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.LFunction_eq_zero_re"
         }
       ],
       "capture_lock": "links"

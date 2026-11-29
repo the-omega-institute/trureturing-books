@@ -11,7 +11,7 @@ hypothesis puts every nontrivial zero on this line.
 
 from _ch22 import ZEROS, check_zeta, smooth
 
-SIZE = (740, 272)
+SIZE = (740, 280)
 WRAP = True
 ALT = {
     "zh": "三栏。第一栏：横轴每走一步乘 2，竖轴每走一步乘 3，格点上标着 1、2、4、8、3、6、12、24、9、18、36、72；两支青色箭头"
@@ -32,7 +32,7 @@ def title(p, zh, en):
 
 
 def draw(fig):
-    one, two, three = fig.row([236, 236, 236], 272, gap=16)
+    one, two, three = fig.row([236, 236, 236], 280, gap=16)
 
     # ---- I: integers on prime axes
     title(one, "I　整数是素数轴上的点", "I  integers on prime axes")
@@ -91,4 +91,4 @@ def draw(fig):
     for t in ZEROS:
         three.dot(sx(0.5), ty(t), 3.8, "dim", ring="bg")
     three.text(sx(0.5), ty(52) - 6, "σ = ½", size=13, color="ink", anchor="middle")
-    three.chip(118, 264, three.t("黎曼猜想 · LEAN ✓", "RH · LEAN ✓"), "lean", anchor="middle")
+    three.chip(sx(0.5), 272, three.t("黎曼猜想 · LEAN ✓", "RH · LEAN ✓"), "lean", anchor="middle")

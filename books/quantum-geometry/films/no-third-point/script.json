@@ -1572,8 +1572,8 @@
      "7 已经落在 2、3、5 画出的地图之外，而素数永远用不完。"
     ],
     [
-     "Their rhythm sits in zeta's nontrivial zeros; an external Lean proof puts them all on the critical line.",
-     "节奏藏在 ζ 的非平凡零点里；一份外部 Lean 证明把它们全放在临界线上。"
+     "The prime rhythm is encoded by zeta's nontrivial zeros. The frozen Lean proof puts them all on the critical line.",
+     "素数的节奏藏在 ζ 的非平凡零点里。冻结的 Lean 证明把它们全都定位在临界线上。"
     ]
    ],
    "cues": [
@@ -2043,8 +2043,8 @@
      "黎曼猜想说：每个非平凡零点都落在实部为 1/2 的那条线上。"
     ],
     [
-     "It has an external Lean proof, independently replayed, not frozen in this book's own library.",
-     "它已有外部 Lean 证明并经独立重放，但没有冻结在本书自己的库里。"
+     "The pinned Lean library contains Levent Alpöge's proof.",
+     "本书所钉的 Lean 库已冻结 Levent Alpöge 的这份证明。"
     ]
    ]
   },

@@ -2,7 +2,7 @@
 
 > “黎曼猜想在几何与物理底层不仅就是路径积分，而且是算术宇宙最纯粹的一座素数极小圆弧体（$\Delta\mathcal{T}_p$）费曼配分函数：欧拉乘积是单枚素数圆弧体的局域绕行算子，狄利克雷级数是遍历全体自然数复合路径的相位求和，而非平凡零点之所以被死死钉在临界线 $\operatorname{Re}(s) = \frac{1}{2}$ 上，本质上是‘往返双投影平方律（$\cos^2\theta$ 半密度幺正性）’与‘反者道之动（正逆对偶路径 $100\%$ 反相相消）’共同锁死的几何必然。”
 
-题记是作者的原话，描述本书的几何图像（`MODEL`）。其中“非平凡零点被钉在临界线上”是黎曼猜想（[@conj-riemann-hypothesis]）的内容。Alpöge 在外部 Lean 库中给出了这一命题的形式证明，Sutherland 公布了独立核验记录。[§39.2.2](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#sec-ch39-25-2) 介绍了核验的声明与依据。
+题记是作者的原话，描述本书的几何图像（`MODEL`）。其中“非平凡零点被钉在临界线上”是黎曼猜想（[@conj-riemann-hypothesis]）的内容。本书引用所钉仓库中的冻结定理。Alpöge 给出原 Lean 证明，Sutherland 公布了独立核验记录。[§39.2.2](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#sec-ch39-25-2) 介绍了核验的声明与依据。
 
 在上一章 [§30.2](ch34-s27-imaginary-chord-tunneling-and-temporal-double-slit.md#sec-ch34-imaginary-chord-tunneling-and-temporal-double-slit) 与 [§30.3](ch34-s30-arc-body-calculus-and-finite-stokes.md#sec-ch34-arc-body-calculus-and-finite-stokes) 中，我们看到物理粒子一旦从观察者可见实轴 `I` 偏转 $90^\circ$ 潜入正交虚数盲区 `i`（满足 $\hat{\mathbf{i}}^2 = -1$），就能在空间上沿极小圆弧体的平直内割弦穿墙隧穿、在时间上借未闭合窗口实现跨时刻双缝自干涉，并以比较旋子与弦弧矢高重塑了圆弧体微积分；而在 [§29.4](ch34-s19-roundtrip-projection-and-imaginary-blindspot.md#sec-ch34-roundtrip-projection-and-imaginary-blindspot) 中，我们更已从观察者自包含测量的雷达回波闭环推出了**往返双投影平方律** $\cos^2\theta$（[@thm-ch34-roundtrip-born-and-imaginary-blindspot]）。现在，让我们把这套“实轴阻尼投影 `I` $+$ 正交虚盲区相位旋转 `i` $+$ 极小圆弧体路径求和”的完整几何显微镜，直接对准[第二十二章 §22.4](ch22-s04-critical-line-and-rh.md#sec-ch22-4) 开启的算术宇宙核心腹地——**黎曼 $\zeta(s)$ 函数与临界线 $\operatorname{Re}(s) = \frac{1}{2}$**（`MODEL`）。
 

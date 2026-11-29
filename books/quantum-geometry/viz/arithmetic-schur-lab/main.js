@@ -761,8 +761,8 @@
         row('wide', L('行和误差 max |Σ<sub>j</sub> − 1| · 最小元', 'Row-sum error max |Σ<sub>j</sub> − 1| · smallest entry'), `${sci(lv.rowErr)} · ${sci(lv.minEntry)}`),
         row('v wide', L('‖P<sup>2<sup>d</sup></sup>‖<sub>∞</sub>（非负、行随机 ⇒ 谱半径 ≤ 1，标准界）', '‖P<sup>2<sup>d</sup></sup>‖<sub>∞</sub> (nonnegative, row-stochastic ⇒ spectral radius ≤ 1, a standard bound)'), fix(lv.infNorm, 12))
       ];
-      note = L('平方让权重在每个连通分支里摊开并收缩，不放大；不保证任何“共振爆发”，与黎曼猜想只是有条件的类比。运算数只计所示算法的 d 次稠密乘积，n² 只是一个输出矩阵的元数；页面实际一次算好并缓存了 d = 0…6 的全部层，所以这些数不是页面的总工作量或总存储，也不是任何运行时间的断言。',
-        'Squaring spreads and contracts the weights inside each component and does not amplify them; no “resonance explosion” is guaranteed, and the analogy with the Riemann hypothesis is conditional. The counts are those of the d dense products of the displayed algorithm, and n² is only the number of entries of one output matrix; the page actually computes and caches all levels d = 0…6 at once, so these are not the total work or storage of the page, nor any running-time claim.');
+      note = L('平方让权重在每个连通分支里摊开并收缩，不放大；不保证任何“共振爆发”。运算数只计所示算法的 d 次稠密乘积，n² 只是一个输出矩阵的元数；页面实际一次算好并缓存了 d = 0…6 的全部层，所以这些数不是页面的总工作量或总存储，也不是任何运行时间的断言。',
+        'Squaring spreads and contracts the weights inside each component and does not amplify them; no “resonance explosion” is guaranteed. The counts are those of the d dense products of the displayed algorithm, and n² is only the number of entries of one output matrix; the page actually computes and caches all levels d = 0…6 at once, so these are not the total work or storage of the page, nor any running-time claim.');
       pill1 = `d <strong>${M.d}</strong>`; pill2 = `nnz <strong>${lv.nnz}</strong>`;
     }
     $('roList').innerHTML = rows.join('');

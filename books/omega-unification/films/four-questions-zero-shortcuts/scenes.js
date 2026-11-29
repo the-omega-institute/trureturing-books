@@ -63,12 +63,12 @@ const SPINE = (() => {
 /* Summary (en): The prelude sets the exam: four questions of grand unification (gauge crossing and the Higgs,
    three chiral generations, flavour and the proton, spin-two gravity and the cosmological constant), all to be
    answered from one master connection with no after-the-fact fitting. The ledger is shown at once: every question
-   has a recomputable model-internal witness (4/4), none is derived outright under that rule (0/4). The six-tier
-   honesty contract (LEAN, EXT-LEAN, ARGUED, NUM, MODEL, OPEN) is introduced as the colours the whole film uses, and
+   has a recomputable model-internal witness (4/4), none is derived outright under that rule (0/4). The five-tag
+   evidence key (LEAN, ARGUED, NUM, MODEL, OPEN) is introduced as the colours the whole film uses, and
    two exact obstructions show why a sharp no is worth more than a blurry close enough.
    Summary (zh)：前言立下考卷：大统一的四道问题（规范交汇与希格斯、三代手征费米子、味谱与质子、自旋二引力与宇宙学常数），
    都须从同一条主联络、不做事后拟合地回答。总账当场亮出：每一问都有可复算的模型内见证（4/4），按此铁律完整推出的为 0/4。
-   六层认识论诚实契约（LEAN、EXT-LEAN、ARGUED、NUM、MODEL、OPEN）作为全片的颜色登场，两条精确障碍说明为什么清晰的
+   五种证据标记（LEAN、ARGUED、NUM、MODEL、OPEN）作为全片的颜色登场，两条精确障碍说明为什么清晰的
    “不行”比含混的“差不多”更有分量。
    Scenes and what each rests on (source: books/omega-unification/zh/README.md, authoritative, and en/README.md):
      a0_title   SPINE title card; the prelude's two ways of writing unification, the victor's myth and the
@@ -79,8 +79,8 @@ const SPINE = (() => {
                 first-principles problems, §0.2 tier 6).
      a0_score   §0.1 table: one representative model-internal witness per question, quoted verbatim (MODEL / NUM),
                 and the 0/4 zero-fit column (OPEN); the two totals are counted from the rows on screen (computed).
-     a0_tiers   §0.2 remark rem-ou-epistemic-contract: the six tiers and their boundaries, each in the film colour it
-                uses (green LEAN, violet EXT-LEAN / ARGUED / MODEL, cyan NUM, red OPEN); a colour key, not a claim.
+     a0_tiers   §0.2 remark rem-ou-epistemic-contract: the five evidence tags and their boundaries, each in the film colour it
+                uses (green LEAN, violet ARGUED / MODEL, cyan NUM, red OPEN); a colour key, not a claim.
      a0_no      §0.1: under every non-increasing winding weight a native rival lies more than 1/4 below any
                 reference-flavour phase (ch13 rem-ou-ch13-monotone-cone-geometry, interval certificate: NUM);
                 the 19-point unit-edge Laplacian has real rank 18 but minimal rational Gram dimension exactly 21
@@ -121,10 +121,9 @@ const A0 = (() => {
   ];
   const WITNESSED = LEDGER.filter(r => r.witness).length, DERIVED = LEDGER.filter(r => r.derived).length;
 
-  /* the six tiers of rem-ou-epistemic-contract and the film colour each one wears */
+  /* The five evidence tags used in this film. */
   const TIERS = [
     { tag: 'LEAN ✓', col: 'lean', en: 'a frozen theorem, checked by the Lean kernel', zh: 'Lean 4 内核冻结定理', never: 'never more than its signature says' },
-    { tag: 'EXT-LEAN', col: 'argued', en: 'RH and Dirichlet GRH, a Lean proof outside trureturing', zh: '外部已核验形式化事实', never: 'never green · says nothing about physics' },
     { tag: 'ARGUED', col: 'argued', en: 'written proofs, literature results, no-go arguments', zh: '文献结果与手工推导', never: 'never counted as kernel-checked' },
     { tag: 'NUM', col: 'cyan', en: 'exact certificates, interval enclosures, computations', zh: '计算证书与数值诊断', never: 'only over its stated window and inputs' },
     { tag: 'MODEL', col: 'argued', en: 'the chosen shell, clock maps and physical readings', zh: '模型内构造与诠释', never: 'nearby Lean algebra never makes it a law' },
@@ -169,7 +168,7 @@ FILM.init.push(() => {
   /* the ledger totals and the tier table */
   check(A0.LEDGER.length === 4 && A0.WITNESSED === 4 && A0.DERIVED === 0, 'ledger 4/4 and 0/4');
   check(A0.QUESTIONS.map(q => q.k).join() === 'Q1,Q2,Q3,Q4', 'four questions');
-  check(A0.TIERS.map(t => t.tag).join() === 'LEAN ✓,EXT-LEAN,ARGUED,NUM,MODEL,OPEN', 'six tiers');
+  check(A0.TIERS.map(t => t.tag).join() === 'LEAN ✓,ARGUED,NUM,MODEL,OPEN', 'five evidence tags');
   check(A0.TIERS.filter(t => t.col === 'lean').length === 1 && A0.TIERS[1].col !== 'lean', 'only LEAN is green');
   check(SPINE.PARTS.length === 7, 'seven parts');
   /* the 21 cells of the rational Gram picture: 18 real-rank cells plus 3 */
@@ -293,16 +292,16 @@ SCENES.a0_score = S => {
   if (sb > 0.003) { box(cW - 24, ty - 40, 640, 76, C.now, sb, 2); box(cD - 24, ty - 40, 444, 76, C.now, sb, 2); }
 };
 
-/* ------------------------------------------------------------ the six tiers ------------------------------------------------------------ */
+/* ------------------------------------------------------------ the five evidence tags ------------------------------------------------------------ */
 SCENES.a0_tiers = S => {
   const A = A0.fadeS(S);
   SPINE.rail(S, 0, A);
   badgeQ(S, [[0, null, 'argued']]);
   const head = at(S, 0, 0.6) * A;
-  txt('SIX TIERS · 六层认识论诚实契约', W / 2, 214, { size: 30, fam: F.orb, w: 900, align: 'center', c: C.white, a: head, ls: 4 });
+  txt('EVIDENCE TAGS · 证据标记', W / 2, 214, { size: 30, fam: F.orb, w: 900, align: 'center', c: C.white, a: head, ls: 4 });
   A0.note('the colours this film uses · 本片使用的颜色', W / 2, 248, head, { align: 'center', size: 18 });
   /* when each tier is named */
-  const on = [Q(S, 1, 'Green LEAN', 0.5), Q(S, 2, 'EXT-LEAN', 0.5), Q(S, 3, 'ARGUED', 0.5), Q(S, 3, 'NUM', 0.5), Q(S, 3, 'MODEL', 0.5), Q(S, 4, 'Red OPEN', 0.5)];
+  const on = [Q(S, 1, 'Green LEAN', 0.5), Q(S, 2, 'ARGUED', 0.5), Q(S, 2, 'NUM', 0.5), Q(S, 2, 'MODEL', 0.5), Q(S, 3, 'Red OPEN', 0.5)];
   const cur = on.reduce((b, v, i) => (v > 0 ? i : b), -1);
   const y0 = 296, step = 80;
   A0.TIERS.forEach((t, i) => {
@@ -315,7 +314,7 @@ SCENES.a0_tiers = S => {
     txt(t.zh, 390, y + 28, { size: 20, fam: F.zh, w: 700, c: col, a: a * 0.95 });
     txt(t.never, 1780, y + 8, { size: 20, fam: F.mono, w: 700, align: 'right', c: C.white, a: a * 0.62 });
   });
-  const nb = Q(S, 4, 'No claim may borrow', 0.6) * A;
+  const nb = Q(S, 3, 'No claim may borrow', 0.6) * A;
   if (nb > 0.003) {
     panel(460, 770, 1000, 62, nb, C.mag);
     txt('NO BORROWED BADGES · 不借邻居的徽章', W / 2, 811, { size: 26, fam: F.mono, w: 700, align: 'center', c: C.mag, a: nb, ls: 3 });
@@ -418,14 +417,14 @@ Object.assign(FILM.speed, { a0_title: 0.6, a0_exam: 0.8, a0_score: 0.7, a0_tiers
    independent frequencies (one relation, θ136 = θ12 + θ68), and whose Laplacian has real rank 18 but needs 21 rational
    coordinates. Two quaternion clocks on the 724 and 804 edges fail to commute by one number, the defect E, a Gram
    determinant Lean checks is never negative; fed the Riemann zeros, a parameter-free rule keeps zeros 8, 15, 28, 31,
-   38, 50, … with density 1/(2π) and, given RH (an external Lean proof, violet, not frozen here), their averages give
+   38, 50, … with density 1/(2π) and, using the frozen RH proof, their averages give
    Haar integrals, with Lean's Schur orthogonality and Cayley criterion as kernel-checked anchors. Finite windows
    (#11431, #8236, #8359) are interval certificates conditional on chosen inputs, and the bridge from global zero
    averages to a single zero's clock reading stays open.
    Summary (zh): 第一卷搭起全书每个问题都要交付的小实验台：x² + y² + z² = 867 的十九个整点，135 条边围出 529 个三角面，
    23 个弧角恰留 22 个有理独立频率（唯一关系 θ136 = θ12 + θ68），拉普拉斯实秩 18 却要 21 个有理坐标。724 与 804 两类边上的
    四元数双时钟以一个亏量 E 不交换，E 是 Lean 检验永不为负的格拉姆行列式；喂入黎曼零点，无参数挑选规则留下第 8、15、28、
-   31、38、50 个……零点，密度 1/(2π)，在 RH（外部 Lean 证明，紫色，未在本库冻结）之下平均出哈尔积分，舒尔正交与凯莱判据
+   31、38、50 个……零点，密度 1/(2π)，借助已冻结的 RH平均出哈尔积分，舒尔正交与凯莱判据
    是 Lean 内核检验的锚点。有限零点窗（#11431、#8236、#8359）是依赖选定输入的区间证书，从全局零点平均到单个零点时钟读数的
    桥梁仍是开放问题。
    What each scene shows, and where it rests:
@@ -443,9 +442,9 @@ Object.assign(FILM.speed, { a0_title: 0.6, a0_exam: 0.8, a0_score: 0.7, a0_tiers
                  E as the three-anchor Gram determinant ..... OmegaBargmannHaarHecke.detGram3_nonneg (LEAN).
      a1_haar     the parameter-free selection u < sin²p sin²q |sin v| on the first 50 zeros: hits 8, 15, 28, 31, 38, 50
                  (computed from the published ordinates); density 1/(2π), maximal, Haar averages given RH (argued:
-                 Weyl + external RH, 2.3); the compact-group tool ..... SchurOrthogonality.integral_dual_mul_dual_inv_self
+                 Weyl and frozen RH, 2.3); the compact-group tool ..... SchurOrthogonality.integral_dual_mul_dual_inv_self
                  (LEAN); the 1 TeV ratios 4.1259 and 0.1610 against 1.5 and 0.3 (quoted from 2.5, argued, MODEL).
-     a1_zeros    RH and Dirichlet GRH as an external formalized fact (Alpöge; violet, never green; 3.1); the Cayley
+     a1_zeros    RH and Dirichlet GRH as cited frozen Lean theorems (3.1); the Cayley
                  criterion ..... CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion (LEAN); the
                  images (s − 1)/s of the first ten zeros on the circle (computed).
      a1_windows  #11431 midway between #11427 and #11436, Δ ∈ (1.6812114283, 1.6812114285)·10⁻⁶, runner-up #11628
@@ -457,6 +456,8 @@ Object.assign(FILM.speed, { a0_title: 0.6, a0_exam: 0.8, a0_score: 0.7, a0_tiers
    any disagreement is pushed to window.FILM_ERRORS. */
 const A1 = (() => {
   const GID = {
+    rh: 'D5/S3/Zeros/GRH.riemannHypothesis',
+    grh: 'D5/S3/Zeros/GRH.LFunction_eq_zero_re',
     gram: 'D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg',
     schur: 'D5/S3/Quantum/Analysis/CompactGroups/SchurOrthogonality.integral_dual_mul_dual_inv_self',
     cayley: 'D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion'
@@ -941,9 +942,9 @@ SCENES.a1_haar = S => {
   txt(`kept ${nHit} / ${Math.min(50, Math.floor(sw + 1e-9))}`, X0 + 49 * DX + 20, BASE + 62, { size: 22, fam: F.mono, w: 700, align: 'right', c: C.cyan, a: at(S, 1, 0.6) });
   /* three panels: density, Schur, the 1 TeV check */
   const a3 = at(S, 3, 0.6);
-  panel(140, 628, 540, 200, a3, C.argued, 'GIVEN RH · DENSITY · 密度');
+  panel(140, 628, 540, 200, a3, C.argued, 'HAAR DENSITY · 哈尔采样密度');
   txt('ρ = 1/(2π) ≈ 0.159154943…', 165, 696, { size: 28, fam: F.math, w: 700, c: C.white, a: a3 });
-  txt('the largest possible (ess sup w = 2π)', 165, 732, { size: 18, fam: F.mono, c: C.white, a: a3 * Q(S, 3, 'the largest possible', 0.4) });
+  txt('the largest possible (ess sup w = 2π)', 165, 732, { size: 18, fam: F.mono, c: C.white, a: a3 * Q(S, 3, 'optimal density', 0.4) });
   txt('averages → Haar integrals, U(1)×SU(2)×SU(3)', 165, 764, { size: 18, fam: F.mono, c: C.white, a: a3 * Q(S, 3, 'Haar integrals', 0.4) });
   txt('22 = 4 + 2 + 16 shell frequencies · 16/128 kept', 165, 796, { size: 18, fam: F.mono, c: C.argued, a: a3 * Q(S, 3, 'Haar integrals', 0.4) });
   const a4 = at(S, 4, 0.6);
@@ -969,21 +970,17 @@ SCENES.a1_haar = S => {
 SCENES.a1_zeros = S => {
   const u = S.u;
   A1.rail(S);
-  badgeQ(S, [[0, null, 'argued'], [2, null, 'lean']]);
+  badgeQ(S, [[0, null, 'lean']]);
   const a0 = at(S, 0, 0.6), a1 = at(S, 1, 0.6), dimL = 1 - 0.55 * at(S, 2, 0.8);
-  panel(140, 205, 780, 610, a0 * dimL, C.argued, 'EXTERNAL FORMALIZED FACT · 外部形式化事实');
-  const L = [
-    ['RH and Dirichlet GRH', 36, C.white, 700, F.disp, 290],
-    ['Lean 4 proof by Levent Alpöge · 20 Nov 2026', 21, C.white, 700, F.mono, 345],
-    ['175,187 modules · axioms: propext, Classical.choice,', 19, C.white, 400, F.mono, 385],
-    ['Quot.sound · replayed by independent kernels', 19, C.white, 400, F.mono, 413],
-    ['certified 21 Nov 2026 by Lean FRO and Mathlib Initiative', 19, C.white, 400, F.mono, 447]
-  ];
-  L.forEach(([s, size, c, w, fam, y], i) => txt(s, 170, y, { size, fam, w, c, a: a0 * dimL * (i === 0 ? 1 : Q(S, 0, 'Lean proof of RH', 0.5, 0.1 * i)) }));
-  txt('not frozen in trureturing@dev', 170, 530, { size: 24, fam: F.mono, w: 700, c: C.argued, a: a1 * dimL });
-  txt('→ violet, never green · 紫色，不是绿色', 170, 568, { size: 22, fam: F.mono, w: 700, c: C.argued, a: a1 * dimL * Q(S, 1, 'never green', 0.5) });
-  txt('scope: ζ and Dirichlet L-functions over ℚ', 170, 632, { size: 20, fam: F.mono, c: C.white, a: a1 * dimL * Q(S, 1, 'says nothing about physics', 0.5) });
-  txt('physics: untouched · 物理：不受其约束', 170, 668, { size: 20, fam: F.mono, w: 700, c: C.white, a: a1 * dimL * Q(S, 1, 'says nothing about physics', 0.5) });
+  panel(140, 205, 780, 610, a0 * dimL, C.lean, 'FROZEN LEAN PROOFS · Lean 冻结定理');
+  txt('RH and Dirichlet GRH', 170, 290, { size: 36, fam: F.disp, w: 700, c: C.white, a: a0 * dimL });
+  const origin = a0 * dimL * Q(S, 0, 'Levent Alpöge', 0.5);
+  txt('Levent Alpöge · 20 Nov 2026', 170, 345, { size: 24, fam: F.mono, w: 700, c: C.white, a: origin });
+  const proofs = a1 * dimL * Q(S, 1, 'frozen in the pinned library', 0.5);
+  A1.leanChip(170, 430, A1.GID.rh, proofs, 21);
+  A1.leanChip(170, 485, A1.GID.grh, proofs, 21);
+  txt('ζ and Dirichlet L-functions over ℚ', 170, 632, { size: 22, fam: F.math, c: C.white, a: proofs });
+  txt('有理数域上的 ζ 函数与狄利克雷 L 函数', 170, 675, { size: 22, fam: F.zh, w: 700, c: C.white, a: proofs });
   /* the Cayley picture */
   const a2 = at(S, 2, 0.7);
   if (a2 <= 0.003) return;
@@ -3586,7 +3583,7 @@ const A6 = (() => {
   /* the receipt rows: SPINE part index → tiers present and the volume's cited frozen anchor (film.json "lean") */
   const G = 'D5/S3/Quantum/AURICOmega/';
   const ROWS = [
-    { tiers: ['argued'], note: 'six-tier evidence contract', nzh: '六层证据契约' },
+    { tiers: ['argued'], note: 'film evidence key', nzh: '影片证据标记' },
     { tiers: ['lean', 'num', 'model', 'open'], gid: G + 'OmegaTernionHeap.triad_assoc' },
     { tiers: ['lean', 'num', 'model', 'open'], gid: G + 'OmegaQuadraticAndSchur.rational_schur_min' },
     { tiers: ['lean', 'num', 'model', 'open'], gid: G + 'OmegaSphericalHaarMidpoint.all_degree_peter_weyl_orthonormal' },

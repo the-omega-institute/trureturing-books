@@ -221,9 +221,10 @@ check('source: the 3D stages are the shared kit.stage3 and kit.solid, nothing lo
 check('source: the budget evidence links the exact source blob, the unmerged PR and Boas', sources['index.html'].includes(`href="${BLOB}"`) && sources['index.html'].includes(`href="${PR}"`)
   && sources['index.html'].includes(`href="${BOAS}"`) && /PR 31043 尚未合入/.test(sources['index.html']) && /PR 31043, not merged/.test(sources['index.html']));
 check('source: only the shared runtime and the page script', JSON.stringify([...sources['index.html'].matchAll(/<script src="([^"]+)"/g)].map((m) => m[1])) === '["../assets/shell.js","../assets/kit.js","main.js"]');
-check('source: no green Lean box', !/class="lean"|class="lean frozen"|data-lean-gid/.test(sources['index.html']));
+const RH_GID = 'D5/S3/Zeros/GRH.riemannHypothesis';
+check('source: one frozen Riemann hypothesis link', JSON.stringify([...sources['index.html'].matchAll(/data-lean-gid="([^"]+)"/g)].map((m) => m[1])) === JSON.stringify([RH_GID]));
 const entry = JSON.parse(fs.readFileSync(path.join(DIR, '..', 'visualizations.json'), 'utf8')).visualizations.find((v) => v.id === ID) || {};
-check('registry: live entry, no Lean list, bilingual theory links to Appendix N', entry.status === 'live' && Array.isArray(entry.lean) && entry.lean.length === 0 && entry.code === 'ARITH//SCHUR'
+check('registry: live entry, frozen Riemann hypothesis, bilingual theory links to Appendix N', entry.status === 'live' && entry.lean.length === 1 && entry.lean[0].gid === RH_GID && entry.code === 'ARITH//SCHUR'
   && (entry.theory || []).some((t) => t.href === '../zh/appendix-n.html#sec-ch34-18-5'
     && t.href_en === '../en/appendix-n.html#sec-ch34-18-5'));
 check('registry: the budget card is listed and its source is linked at the exact blob', (entry.presets || []).includes('budget') && (entry.theory || []).some((t) => t.href === BLOB));

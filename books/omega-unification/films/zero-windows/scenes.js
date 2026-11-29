@@ -2,9 +2,8 @@
    Scenes for the shared engine theme/film/engine.js.
 
    What each scene shows, and where it rests (chapter 3 of the book):
-     ground   RH and Dirichlet GRH as an external formalized fact (Alpöge, Lean v4.33.1, 175,187 modules, kernel
-              replays), chapter 3.1: not frozen in trureturing@dev, so never green (argued, EXT-LEAN); scope ends at
-              ζ and Dirichlet L over ℚ; ERH, Grand RH, simplicity, GUE and every physics claim stay open (open).
+     ground   RH and Dirichlet GRH as frozen Lean theorems. Their scope is ζ and Dirichlet L over ℚ.
+              ERH, Grand RH, simplicity, GUE and Hilbert–Pólya remain open.
      circle   CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion (LEAN): |cayleyCoefficient s| = 1
               ⟺ Re s = 1/2, and RH ⟺ every nontrivial zero has logarithmicRadialDefect 0. The moving points and
               their images under the chapter's Möbius map (s − 1)/s are computed here (computed).
@@ -28,11 +27,13 @@
      gap      the open comparison gap of chapter 3.5 (open); local sharpness of #11431 has density-1 beaters higher up
               (argued).
 
-   On load, FILM.init checks DATA.lean against the nine theorems and re-derives every closed form on screen by a
+   On load, FILM.init checks DATA.lean against the eleven theorems and re-derives every closed form on screen by a
    second route; any disagreement is pushed to window.FILM_ERRORS, which stops the render. */
 'use strict';
 
 const ZW_LEAN = {
+  rh: 'D5/S3/Zeros/GRH.riemannHypothesis',
+  grh: 'D5/S3/Zeros/GRH.LFunction_eq_zero_re',
   fejer: 'D5/S3/Weil/Mertens/IntegratedExplicit/MangoldtFejerGap.rh_iff_eventually_fejer_gap',
   cayley: 'D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion',
   ratio: 'D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHHarmonicPairMoment.harmonic_pair_ratio',
@@ -75,7 +76,7 @@ FILM.init.push(() => {
   const check = (ok, m) => { if (!ok) fail(m); };
   /* 0. the nine cited theorems at the pinned commit */
   const lean = DATA.lean || [];
-  check(lean.length === Object.keys(ZW_LEAN).length, `film.json cites ${lean.length} declarations, expected 9`);
+  check(lean.length === Object.keys(ZW_LEAN).length, `film.json cites ${lean.length} declarations, expected ${Object.keys(ZW_LEAN).length}`);
   for (const gid of Object.values(ZW_LEAN)) {
     const r = leanCite(gid);
     if (!r) { fail(`film.json does not cite ${gid}`); continue; }
@@ -181,36 +182,20 @@ SCENES.ground = S => {
   }
   const a = clamp((u - L1.s + 0.2) / 0.7) * clamp((S.d - u) / 0.5);
   if (a <= 0.003) return;
-  badgeQ(S, [[1, 'First, the ground', 'argued'], [3, 'Grand RH stays open', 'open']]);
-  /* line 1: the external dossier */
-  panel(140, 200, 820, 430, a, C.argued, 'EXT-LEAN · 外部形式化事实');
-  txt('RiemannHypothesis', 180, 285, { size: 38, fam: F.mono, w: 700, c: C.white, a });
-  txt('Dirichlet GRH over ℚ · 狄利克雷广义黎曼猜想', 180, 335, { size: 26, fam: F.zh, w: 700, c: C.white, a: a * Q(S, 1, 'Dirichlet GRH', 0.5) });
-  const da = a * Q(S, 1, 'external Lean proof', 0.6);
-  txt('Levent Alpöge · 2026-11-20', 180, 400, { size: 26, fam: F.mono, w: 700, c: C.argued, a: da });
-  txt('Lean v4.33.1 · 175,187 modules', 180, 445, { size: 24, fam: F.mono, w: 700, c: C.white, a: da });
-  txt('kernel replays: leanchecker · lean4lean', 180, 495, { size: 22, fam: F.mono, w: 700, c: C.dim, a: da });
-  txt('                nanoda · con-leche', 180, 528, { size: 22, fam: F.mono, w: 700, c: C.dim, a: da });
-  txt('axioms: propext · Classical.choice · Quot.sound', 180, 585, { size: 20, fam: F.mono, w: 700, c: C.dim, a: da });
-  /* line 2: not frozen, so no green badge */
-  const na = a * at(S, 2, 0.6);
-  if (na > 0.003) {
-    panel(1020, 200, 760, 250, na, C.dim, 'IN THIS BOOK · 本书');
-    ctx.save(); ctx.setLineDash([6, 6]); box(1060, 258, 190, 56, C.dim, na, 2); ctx.restore();
-    txt('LEAN ✓', 1155, 297, { size: 26, fam: F.mono, w: 700, align: 'center', c: C.dim, a: na * 0.8 });
-    line(1052, 322, 1258, 250, C.white, na * Q(S, 2, 'never wears', 0.4), 3);
-    txt('not frozen in trureturing@dev', 1280, 285, { size: 22, fam: F.mono, w: 700, c: C.white, a: na });
-    txt('尚未冻结 → 不佩戴绿色徽章', 1280, 322, { size: 22, fam: F.zh, w: 700, c: C.dim, a: na });
-    txt('labelled  ARGUED · EXT-LEAN', 1060, 395, { size: 24, fam: F.mono, w: 700, c: C.argued, a: na * Q(S, 2, 'wears green', 0.5) });
-  }
+  badgeQ(S, [[1, 'First, the ground', 'lean'], [3, 'Grand RH stays open', 'open']]);
+  panel(140, 200, 820, 430, a, C.lean, 'RH & DIRICHLET GRH · 黎曼猜想与狄利克雷 GRH');
+  txt('Levent Alpöge · 2026-11-20', 180, 285, { size: 26, fam: F.mono, w: 700, c: C.white, a });
+  const proofs = a * Q(S, 2, 'frozen in the pinned library', 0.6);
+  zwLean(180, 370, ZW_LEAN.rh, proofs, { size: 24 });
+  zwLean(180, 428, ZW_LEAN.grh, proofs, { size: 24 });
+  txt('ζ(s) = 0 (nontrivial)  ⇒  Re s = ½', 180, 505, { size: 26, fam: F.math, w: 700, c: C.white, a: proofs });
+  txt('L(s, χ) = 0 and 0 < Re s < 1  ⇒  Re s = ½', 180, 556, { size: 24, fam: F.math, w: 700, c: C.white, a: proofs });
   /* line 3: scope */
   const sa = a * at(S, 3, 0.6);
   if (sa > 0.003) {
-    panel(1020, 480, 760, 340, sa, C.open, 'SCOPE · 范围');
+    panel(1020, 480, 760, 340, sa, C.dim, 'SCOPE · 范围');
     txt('covers · 覆盖', 1060, 540, { size: 20, fam: F.zh, w: 700, c: C.cyan, a: sa });
     txt('ζ(s) and Dirichlet L(s, χ) over ℚ', 1060, 580, { size: 26, fam: F.math, w: 700, c: C.white, a: sa });
-    const pa = a * Q(S, 3, 'nothing in physics', 0.5);
-    txt('physics: says nothing · 物理：不置一词', 1060, 630, { size: 22, fam: F.zh, w: 700, c: C.white, a: pa });
     const oa = a * Q(S, 3, 'Grand RH stays open', 0.5);
     txt('still OPEN · 仍开放', 1060, 685, { size: 20, fam: F.zh, w: 700, c: C.open, a: oa });
     txt('ERH (Dedekind ζ_K) · Grand RH', 1060, 725, { size: 24, fam: F.math, w: 700, c: C.open, a: oa });
@@ -308,7 +293,7 @@ const ZWX = p => 950 + p * 820;                    /* schematic log |t| axis */
 SCENES.phases = S => {
   const a = zwFade(S);
   if (a <= 0) return;
-  badgeQ(S, [[0, null, 'computed'], [2, 'Lean bounds', 'lean']]);
+  badgeQ(S, [[0, null, 'computed'], [2, 'Lean gives a lower bound', 'lean']]);
   /* left: the phasor chain, with t pulled to 0 while line 1 says "lines up again" */
   const pull = at(S, 1, 2.0) * (1 - Q(S, 1, 'lines up', 1.8, 1.0));
   const t = (0.85 + 0.02 * S.u) * (1 - ease(pull));
@@ -335,7 +320,7 @@ SCENES.phases = S => {
   panel(900, 190, 900, 190, pa, C.cyan, 'HARMONIC WEIGHT · 调和权');
   zwRich([['a_γ = γ / (1/4 + γ²)', C.white], ['      w_γ = a_γ / W(T)', C.cyan]], 935, 255, { size: 28, fam: F.math, a: pa });
   zwRich([['Z_T(t) = Σ_(0<γ≤T) w_γ e^(iγt)', C.white]], 935, 302, { size: 26, fam: F.math, a: pa * Q(S, 0, 'add the phases', 0.6) });
-  const ra = a * Q(S, 2, 'Lean bounds', 0.6);
+  const ra = a * Q(S, 2, 'Lean gives a lower bound', 0.6);
   zwRich([['P₄(T)/P₂(T)² ≤ 4096 log T', C.lean]], 935, 352, { size: 24, fam: F.math, a: ra });
   zwLean(1340, 352, ZW_LEAN.ratio, ra, { size: 18, last: true });
   /* right: the three windows on a schematic log |t| axis */
@@ -610,7 +595,7 @@ SCENES.gap = S => {
 /* ======================================================================= */
 /*                                scene 8 · LEDGER                           */
 /* ======================================================================= */
-/* the end card of closingCard, with the nine citations set smaller so that they stay above the subtitles */
+/* Compact citation ledger above the subtitles. */
 SCENES.close = S => {
   badgeQ(S, [[0, null, 'lean']]);
   const from = 0.1, a = clamp((S.u - from) / 1.0) * clamp((S.d - S.u) / 1.2);
@@ -624,7 +609,7 @@ SCENES.close = S => {
   txt(`${(STR.en.film || 'FILM').toUpperCase()} · ${f.title.toUpperCase()}`, cx, 410, { size: 22, fam: F.mono, w: 700, align: 'center', c: C.mag, a: p2, ls: 3 });
   txt(f.title_zh, cx, 446, { size: 26, fam: F.zh, w: 700, align: 'center', c: C.white, a: p2 * 0.85 });
   const p3 = clamp((S.u - from - 1.6) / 0.8) * a;
-  const y = leanList(cx, 510, p3, { align: 'center', size: 18, gap: 33 });
+  const y = leanList(cx, 510, p3, { align: 'center', size: 18, gap: 29 });
   const pin = DATA.pin || {};
   if (pin.commit) txt(`github.com/${pin.repo} @ ${pin.commit.slice(0, 12)}`, cx, y + 4, { size: 18, fam: F.mono, align: 'center', c: C.dim, a: p3, ls: 1 });
 };

@@ -83,7 +83,7 @@ $$
 :::
 
 ::: {.figure src="ch22-critical-line"}
-**沿临界线往上走，$\lvert\zeta\rvert$ 一次次落到零。** 墨色的曲线是 $\lvert\zeta(\frac{1}{2} + it)\rvert$，$0 \le t \le 50$；十个灰色的点是它落到零的地方，第一个在 $t \approx 14.13$，与上例中 $\xi$ 在 $t = 14$ 与 $t = 15$ 之间变号相符。曲线与零点位置是数值结果；图中红色标注指向 1859 年以来的经典黎曼问题（所有非平凡零点是否均在这条线上），该结论已于 2026 年由外部 Lean 4 形式化证明确立，现由 D5 导出（[@conj-riemann-hypothesis]）。
+**沿临界线往上走，$\lvert\zeta\rvert$ 一次次落到零。** 墨色的曲线是 $\lvert\zeta(\frac{1}{2} + it)\rvert$，$0 \le t \le 50$；十个灰色的点是它落到零的地方，第一个在 $t \approx 14.13$，与上例中 $\xi$ 在 $t = 14$ 与 $t = 15$ 之间变号相符。曲线与零点位置是数值结果。绿色标签引用 [@conj-riemann-hypothesis]，该定理把全体非平凡零点定位在临界线上。
 :::
 
 [@thm-xi-reading-entire-reflection] 给出反射轴。D5 的 [@conj-riemann-hypothesis] 确立所有非平凡零点都在该线上。
@@ -292,7 +292,7 @@ $\psi(x)/x$ 在 $x = 10^6$ 时与 $1$ 只差 $0.00041$，而 $\pi(x)\ln x/x$ 在
 结论 1：任取 Mathlib 意义下的非平凡零点 $\rho$（不是 $-2(n+1)$，也不是 $1$），设 $\operatorname{Re}(\rho) \neq \frac{1}{2}$，按实部分四种情形导出矛盾。$\operatorname{Re}(\rho) \ge 1$：与 Mathlib 的“$\zeta$ 在该半平面无零点”矛盾。$\frac{1}{2} < \operatorname{Re}(\rho) < 1$：与假设矛盾。$0 < \operatorname{Re}(\rho) < \frac{1}{2}$：Mathlib 的函数方程 $\zeta(1 - \rho) = 2\,(2\pi)^{-\rho}\,\Gamma(\rho)\cos\bigl(\tfrac{\pi\rho}{2}\bigr)\,\zeta(\rho)$ 给出 $\zeta(1 - \rho) = 0$，而 $1 - \rho$ 落在右半带内，仍与假设矛盾。$\operatorname{Re}(\rho) \le 0$：先由 $\zeta(0) = -\frac{1}{2}$ 知 $\rho \neq 0$；令 $t = 1 - \rho$，则 $\operatorname{Re}(t) \ge 1$，函数方程把 $\zeta(\rho) = \zeta(1 - t)$ 写成 $2\,(2\pi)^{-t}\,\Gamma(t)\cos\bigl(\tfrac{\pi t}{2}\bigr)\,\zeta(t)$；其中 $(2\pi)^{-t}$、$\Gamma(t)$、$\zeta(t)$ 都不为零，只能 $\cos\bigl(\tfrac{\pi t}{2}\bigr) = 0$，即 $t = 2k + 1$，$k \ge 0$ 为整数，于是 $\rho = -2k$，而 $\rho \neq 0$ 迫使 $\rho = -2(n+1)$，与“非平凡”矛盾（这一步在模块 `RightHalfStripRiemannReduction` 中是一条私有辅助引理）。结论 2 的正向：临界带内的零点实部大于 $0$，不是 $-2(n+1)$；实部小于 $1$，也不是 $1$；`RiemannHypothesis` 直接适用。反向：右半带内的零点属于临界带，按假设实部为 $\frac{1}{2}$，与实部大于 $\frac{1}{2}$ 矛盾，再用结论 1。结论 3 在另一个冻结模块中证明，用的正是结论 1 首尾两种情形的论证：实部小于 $1$，因为 Mathlib 的 $\zeta$ 在 $\operatorname{Re}(s) \ge 1$ 上无零点；实部大于 $0$，因为若 $\operatorname{Re}(\rho) \le 0$，上面对 $t = 1 - \rho$ 使用函数方程的推理会迫使 $\rho = -2(n+1)$，与假设矛盾。在那个模块里，这一步是公开的冻结定理。完整证明由 Lean 内核检查。
 :::
 
-结论 1 就是本节的镜像图像：函数方程把左半带 $0 < \operatorname{Re}(s) < \frac{1}{2}$ 中的零点 $\rho$ 送到右半带的 $1 - \rho$，所以只需守住镜子的一侧。以后文 [@ex-quartic-mock-quartet] 的伪造四点组为例，左半带的 $\tfrac{1}{4} + 14i$ 在 $s \mapsto 1 - s$ 下落到右半带的 $\tfrac{3}{4} - 14i$。（Lean 证明用的是 Mathlib 关于 $\zeta$ 本身的函数方程，不是 [@thm-xi-reading-entire-reflection] 的 $\xi$ 反射；两者描述的是同一个对称 $s \mapsto 1 - s$。）结论 3 回答了开头那个措辞问题：Mathlib 意义下的非平凡零点都在临界带内；反过来，临界带内的零点实部严格介于 $0$ 与 $1$ 之间，既不是 $-2(n+1)$，也不是 $1$（一行手工推导）。两种说法圈出的是同一组零点。结论 2 的右端就是 [@conj-riemann-hypothesis] 中的临界带公式，所以 Mathlib 的 `RiemannHypothesis`、[@thm-cayley-critical-line-criterion] 的径向形式与 [@conj-riemann-hypothesis] 是同一个命题的三种等价写法。本章的这几条冻结定理本身只是**改写与归约，不是证明**；但正因这一经内核验证的等价性，外部 Lean 4 工程对 Mathlib 命题 `RiemannHypothesis` 的证明（[@conj-riemann-hypothesis]）直接将上述三种表述一并确立。
+结论 1 就是本节的镜像图像：函数方程把左半带 $0 < \operatorname{Re}(s) < \frac{1}{2}$ 中的零点 $\rho$ 送到右半带的 $1 - \rho$，所以只需守住镜子的一侧。以后文 [@ex-quartic-mock-quartet] 的伪造四点组为例，左半带的 $\tfrac{1}{4} + 14i$ 在 $s \mapsto 1 - s$ 下落到右半带的 $\tfrac{3}{4} - 14i$。（Lean 证明用的是 Mathlib 关于 $\zeta$ 本身的函数方程，不是 [@thm-xi-reading-entire-reflection] 的 $\xi$ 反射；两者描述的是同一个对称 $s \mapsto 1 - s$。）结论 3 回答了开头那个措辞问题：Mathlib 意义下的非平凡零点都在临界带内；反过来，临界带内的零点实部严格介于 $0$ 与 $1$ 之间，既不是 $-2(n+1)$，也不是 $1$（一行手工推导）。两种说法圈出的是同一组零点。结论 2 的右端是经典黎曼猜想的临界带表述。通过这条等价关系与 [@thm-cayley-critical-line-criterion] 的径向等价关系，[@conj-riemann-hypothesis] 的第一条结论给出经典黎曼猜想的这两种形式。
 
 ::: {.remark #rem-zeta-zero-free-region-literature title="ζ 的平凡零点（文献结果，未在本书形式化）"}
 **文献结果，未在本书形式化。** 负偶数 $-2, -4, -6, \dots$ 确实都是 $\zeta$ 的零点（Riemann, 1859）。上面的冻结结论只管另一个方向：[@prop-zeta-real-axis-sign] 的结论 3 说 $(0, 1)$ 之外的实零点只能是这些负偶数；[@thm-right-half-strip-rh-forms] 的结论 3 说临界带之外的零点只能是这些负偶数或 $s = 1$，而 $s = 1$ 已被 [@prop-xi-zeros-strip-zeros] 之后的手工推导排除。“这些负偶数确实是零点”本身在 Mathlib 中是定理 `riemannZeta_neg_two_mul_nat_add_one`，所钉仓库只在证明中用到它，没有把它冻结为可引用的声明。
@@ -405,10 +405,10 @@ $$
 **对称锁不住零点。** 伪造的四点组 $\frac{1}{2} \pm \frac{1}{4} \pm 14i$ 都不在镜面上（左）。右上是同样对称的四次式沿临界线的值 $F(\frac{1}{2} + it)$：实数、处处为正，琥珀色的点是最低处 $49$；右下是 $\xi(\frac{1}{2} + it)$，在 $14$ 与 $15$ 之间穿过零（灰点是第一个零点，数值结果）。两条曲线各用各的标尺（[@thm-full-symmetry-not-localization]）。
 :::
 
-所以，任何证明黎曼猜想的论证所需要的信息都必然来自这两种对称性之外。这句话由 [@thm-full-symmetry-not-localization] 保证；2026 年的外部 Lean 4 形式化证明同样超越了单纯对称性（详见 [@conj-riemann-hypothesis]），而本书所钉仓库不冻结其内部证明细节。
+[@thm-full-symmetry-not-localization] 表明，零点定位需要反射与共轭之外的信息。冻结定理 [@conj-riemann-hypothesis] 的证明使用了素数分布的算术信息。
 
 ::: {.viz src="critical-mirror" height="560"}
-**镜子与凯莱圆：完整实验室。** 两个场景共用一条时间轴，它是 $\rho$ 到镜面的距离 $\delta$：镜子场景把临界带与凯莱坐标 $w = (s - 1)/s$ 并排，四次式场景把同样对称的四次式与 $\xi$ 沿临界线并排。在左边拖动 $\rho$ 改它的位置。页面不画“全部零点”，也不提供全谱证明；证据抽屉仍保留本书所钉 `trureturing` 仓库未冻结该证明时的标注，2026 年外部形式化证明见 [@conj-riemann-hypothesis]。
+**镜子与凯莱圆：完整实验室。** 两个场景共用一条时间轴，它是 $\rho$ 到镜面的距离 $\delta$：镜子场景把临界带与凯莱坐标 $w = (s - 1)/s$ 并排，四次式场景把同样对称的四次式与 $\xi$ 沿临界线并排。在左边拖动 $\rho$ 改它的位置。拖动的是对称性模型中的点；实际的非平凡零点由 [@conj-riemann-hypothesis] 定位。
 :::
 
 **在 $s = 1$ 处读欧拉乘积：罗宾不等式。** 欧拉乘积的算术与零点之间，有一条已经被内核检查过的单向通道，而通道的整数一端连复数都用不着。取正整数 $n$，把它的全部因子之和 $\sigma(n)$ 除以 $n$。按 22.1 节的素数轴分解（手工推导），$\sigma(n)/n = \sum_{d \mid n} 1/d$ 恰好是欧拉乘积在 $s = 1$ 处的一个有限截断：只开启 $n$ 实际占据的素数轴，每根轴上的等比级数截在指数 $v_p(n)$ 处。对 $n \ge 2$，
@@ -489,7 +489,7 @@ $$
 :::
 
 ::: {.figure src="ch22-robin-ruler"}
-**越过尺子的整数全在 5040 左边。** 横轴是对数刻度的 $n$，墨色曲线是罗宾的尺子 $e^{\gamma}\ln\ln n$；$3 \le n \le 5040$ 中有 $26$ 个品红点在它上方，最后一个是 $5040$。竖虚线右边只剩尺子下方的淡青点云（只画出离尺子 $15\%$ 以内的整数），青色圆圈是 $10080$、$55440$、$720720$，从下方贴着尺子。绿色箭头标出 [@thm-robin-at-most-eight-primes] 覆盖的范围：$5040 < n < 223092870$ 中没有一个越过。点是数值结果；罗宾判据是文献结果（[@rem-robin-criterion-literature]），结合外部已验证的 [@conj-riemann-hypothesis]，该不等式对一切 $n > 5040$ 成立（[@rem-rh-grh-direct-consequences]），但本书所钉仓库仅内核验证了绿色箭头所示片段。
+**越过尺子的整数全在 5040 左边。** 横轴是对数刻度的 $n$，墨色曲线是罗宾的尺子 $e^{\gamma}\ln\ln n$；$3 \le n \le 5040$ 中有 $26$ 个品红点在它上方，最后一个是 $5040$。竖虚线右边只剩尺子下方的淡青点云（只画出离尺子 $15\%$ 以内的整数），青色圆圈是 $10080$、$55440$、$720720$，从下方贴着尺子。绿色箭头标出 [@thm-robin-at-most-eight-primes] 覆盖的范围：$5040 < n < 223092870$ 中没有一个越过。点是数值结果。整个范围 $n > 5040$ 上的不等式由 [@thm-robin-of-rh] 与 [@conj-riemann-hypothesis] 合起来得到。
 :::
 
 **反方向：离线零点在整数上留下证据。** [@thm-robin-at-most-eight-primes] 检验的是一个片段：至多占八根素数轴的整数。另一侧是一个蕴含式：只要 $\zeta$ 在临界线右侧有一个零点，就一定有一个大于 $5040$ 却违反罗宾不等式的整数，而且它的形状是确定的——$1, 2, \dots, \lfloor t\rfloor$ 的最小公倍数，占据 $t$ 以下的每一根素数轴。
@@ -537,8 +537,8 @@ $$
 
 由此手工推出：把尺子的常数 $e^{\gamma}$ 换成任何更小的正数 $c$，第 2 条（取 $\varepsilon$ 使 $(1 - \varepsilon)e^{\gamma} > c$）就给出任意大的违反者；换成任何更大的 $c$，第 1 条就说不等式从某处起总成立。罗宾不等式问的恰是不留 $\varepsilon$ 余地的常数 $e^{\gamma}$ 本身，而且要求从 $5040$ 之后就成立。在 Lean 中，上包络的证明以一个截断把 $n$ 的素因子分成大小两组，小素数一侧补齐成截断以下的全部素数轴，再用同样已冻结的梅尔滕斯第三定理 [`E₃.bound''`](lean:D5/S3/Weil/Mertens/Third.E₃.bound'') 估计：当实数 $x \to \infty$ 时 $\prod_{p \le x}(1 - 1/p) \sim e^{-\gamma}/\ln x$；取倒数（手工推导），灌满 $x$ 以下全部素数轴的饱和值 $\prod_{p \le x}(1 - 1/p)^{-1}$ 渐近于 $e^{\gamma}\ln x$。下包络则取素数阶乘的幂作为见证。
 
-::: {.remark #rem-robin-criterion-literature title="罗宾判据（文献结果，未在本书形式化）"}
-**文献结果，未在本书形式化。** **罗宾判据**（G. Robin, 1984）：黎曼猜想成立，当且仅当对一切 $n > 5040$ 有 $\sigma(n)/n < e^{\gamma}\ln\ln n$。其中“不等式蕴含黎曼猜想”的方向，在本书中可由 [@thm-off-line-zero-robin-violation] 与本节的对称性手工推出（见上文）；“黎曼猜想蕴含不等式”的方向没有以这一形式冻结在所钉仓库中，但结合外部已验证的 [@conj-riemann-hypothesis]，它立即给出全体 $n > 5040$ 上的无条件罗宾不等式（见 [@rem-rh-grh-direct-consequences]）。
+::: {.remark #rem-robin-criterion-literature title="罗宾判据"}
+**罗宾判据（G. Robin，1984）。** 正向蕴含由 [@thm-robin-of-rh] 给出，反向蕴含由上文的对称性与 [@thm-off-line-zero-robin-violation] 手工推出。将冻结的 [@conj-riemann-hypothesis] 代入正向蕴含，再除以 $n$，即得到每个 $n>5040$ 上的原不等式 $\sigma(n)/n < e^\gamma\ln\ln n$。
 :::
 
 [@thm-full-symmetry-not-localization] 说明，零点的对称性允许离线零点。Levent Alpöge 的算术证明已导入 D5。
@@ -553,11 +553,15 @@ $$
 
 **外部证明来源、组织仓库与全球多方独立重放凭据。** 该证明由 Levent Alpöge 于 2026 年 11 月 20 日发布（技术说明见 [`alpo.ge/remark.pdf`](https://alpo.ge/remark.pdf)，按紧致定正幺正群上的 $\theta$-提升链、Rallis 跷跷板内积对偶、Gan–Gross–Prasad 周期与 Bost 斜率正定不等式将有限域曲线的 Stepanov 重数法移植至 $\mathbb{Z}$ 情形），共 175,187 个 Lean 4（`v4.33.1` + 固定 `Mathlib`）模块；2026 年 11 月 21 日 Lean 与 Mathlib 联合声明核验并确认了经典 RH 规约 `Mathlib.RiemannHypothesis`（[联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)）。本组织仓库 [`the-omega-institute/riemann-hypothesis`](https://github.com/the-omega-institute/riemann-hypothesis/tree/b14f2bd19e5e12a4ba6b1d207e3c5fbb06e49ed6) 维护其可复现分片构建与公开重放清单（[`Statements.lean`](https://github.com/the-omega-institute/riemann-hypothesis/blob/b14f2bd19e5e12a4ba6b1d207e3c5fbb06e49ed6/src/Statements.lean) 定义所用命题，[`Main.lean`](https://github.com/the-omega-institute/riemann-hypothesis/blob/b14f2bd19e5e12a4ba6b1d207e3c5fbb06e49ed6/src/Main.lean#L4-L12) 导出五条顶层定理：`riemannHypothesis : RiemannHypothesis`、`riemannZeta_eq_zero_re : RiemannZetaZerosOnLine`、`LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf`、`LFunction_eq_zero_re : DirichletLZerosOnLine` 与 `LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine`；配套导读专著 *Symmetry on the Critical Line: How the Riemann Hypothesis Is Proved* 见 [英文线上版](https://rh.trureturing.org/riemann-hypothesis/en/) 与 [源码仓库](https://github.com/the-omega-institute/riemann-hypothesis-book)）。固定源码静态扫描（[`static-scan.txt`](https://github.com/the-omega-institute/riemann-hypothesis/blob/b14f2bd19e5e12a4ba6b1d207e3c5fbb06e49ed6/verification/static-scan.txt)）确认不含 `sorry`、`admit`、`opaque`、`native_decide` 或自定义 `axiom`，五条终端定理的公理审计（[公理审计](https://math.mit.edu/~drew/grh/audit.log)）确认仅依赖 Lean 标准三大公理 `{propext, Classical.choice, Quot.sound}`。全球多方独立重放凭据汇总如下：Andrew Sutherland（MIT）使用 `leanchecker` 与 `lean4lean` 零拒收重放全部 `175,187` 个模块，独立 Rust 内核 `nanoda` 与 `con-leche --verified` 接受完整导出产物，另行运行的 `con-leche` 对照纯 Mathlib 挑战确认全部五条定理成立（[`math.mit.edu/~drew/grh/`](https://math.mit.edu/~drew/grh/) · [公理审计](https://math.mit.edu/~drew/grh/audit.log) · [con-leche 比对](https://math.mit.edu/~drew/grh/con-leche-compare.log)）；`mrubinst/grh-lean-verification` 通过 Lean 4.33.1 `replayFromImports` 逐模块复核全部 `175,187` 个模块（[重放摘要](https://github.com/mrubinst/grh-lean-verification/blob/cd2dad86c884ab17f348189edae2e5c3248533a9/replay_summary.txt)）；Elliot Arledge 与 Luis Rivera 两套独立构建的五定理导出归档具有逐字节一致的 SHA-256（`4301ce4828d397c728e87f3e6a1251aa42abe5e12809bb9e0b73cc3d33072e7e`），各自 `nanoda` 零错误检验全部 `1,484,729` 条声明且 Rivera 同步完成纯 Mathlib 挑战 `con-leche` 比对（[Arledge 回执](https://github.com/Infatoshi/rh-verification-receipts/blob/ac99f18cef21952de094234fab95db342ed16638/VERIFICATION_RESULT.txt) · [Rivera 校验和](https://github.com/chubakueno/riemann-lean-verification/blob/975074872445beee5af4ea2d8e296b4b59f1d592/evidence/export/main.ndjson.sha256) · [Rivera nanoda](https://github.com/chubakueno/riemann-lean-verification/blob/975074872445beee5af4ea2d8e296b4b59f1d592/evidence/nanoda/nanoda-out.txt) · [Rivera con-leche](https://github.com/chubakueno/riemann-lean-verification/blob/975074872445beee5af4ea2d8e296b4b59f1d592/evidence/con-leche-compare/compare-out-windows.txt)）；LUMI 超算团队完成全部 `175,187` 个模块的全沙盒构建且最终零失败（含 718 次重试），产出 `Main.olean` 的 SHA-256（`9146dfb4148e24d2252e04c50742f3e49dd126dfcc5006d10bf5f873ddf796ad`）与 MIT 一致（[LUMI 记录](https://github.com/aapolipponen/rh-lean-check-lumi/blob/82d91dbbd04d71f2cb45c3f2898f421b91c1c9d7/results/build-summary.json)）。
 
+::: {.theorem #thm-robin-of-rh title="由黎曼猜想推出罗宾不等式" lean="D5/S3/Arith/Robin/PriceRecord/Effective/RobinEffectiveLargeBand.effective_robin_of_rh"}
+若经典黎曼猜想成立，则每个自然数 $n>5040$ 都满足 $\sigma(n)<e^\gamma n\ln\ln n$，其中 $\sigma(n)=\sum_{d\mid n}d$，$\gamma$ 是欧拉–马歇罗尼常数。
+:::
+
 ::: {.remark #rem-rh-grh-direct-consequences title="黎曼猜想与狄利克雷广义黎曼猜想确立后的直接数学推论（手工推导与经典文献结果，未在本书形式化）"}
 **手工推导与经典解析数论文献结果（未在本书形式化），以 [@conj-riemann-hypothesis] 为前提。** 经典黎曼猜想与狄利克雷 GRH 一经确立，数论与算法中以下五组严格蕴含即无条件成立；同时须划清尚未被其覆盖的开放边界：
 
 1. **凯莱单位圆零亏量与窄弧聚拢（冻结等价 $+$ [@conj-riemann-hypothesis]）**：由本章已冻结的 [@thm-cayley-critical-line-criterion] 结论 2 与 [@thm-right-half-strip-rh-forms] 结论 2，全体非平凡零点 $\rho$ 满足 $\operatorname{logarithmicRadialDefect}\ \rho = 0$，其凯莱像 $w_\rho = (\rho - 1)/\rho$ 全部落在单位圆 $\lvert w\rvert = 1$ 上；结合已知首颗正虚部零点 $t_1 \approx 14.134725$（[@ex-cayley-unit-circle-zeros]），上半平面全体非平凡零点的像全部压缩在辐角 $0 < \arg w \le 2\arctan\frac{1}{2t_1} \approx 4.0519^\circ$ 的极窄圆弧内并唯一聚向 $w = 1$。
-2. **初等除数和不等式终结（Robin 1984；Lagarias 2002）**：由经典罗宾判据（[@rem-robin-criterion-literature]）与 J. C. Lagarias（*Amer. Math. Monthly* **109**, 534–543, 2002）的等价定理，以下两条初等算术不等式对全体目标整数无条件成立：
+2. **初等除数和不等式终结（Robin 1984；Lagarias 2002）**：由 [@thm-robin-of-rh]与 J. C. Lagarias（*Amer. Math. Monthly* **109**, 534–543, 2002）的等价定理，以下两条初等算术不等式对全体目标整数无条件成立：
    $$
    \forall n > 5040,\quad \frac{\sigma(n)}{n} < e^{\gamma}\ln\ln n; \qquad\qquad \forall n \ge 1,\quad \sigma(n) \le H_n + e^{H_n}\ln H_n \quad \left(H_n := \sum_{k=1}^n \frac{1}{k}\right).
    $$

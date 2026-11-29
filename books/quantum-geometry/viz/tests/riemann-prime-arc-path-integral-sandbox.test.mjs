@@ -25,7 +25,8 @@ const GIDS = [
   'D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_one_sub_conj',
   'D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization.full_symmetry_not_fixed_line_localization',
   'D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula',
-  'D5/S3/Weil/ZetaBridge/AlternatingZetaContinuation.tendsto_alternating_partialSums_eta_of_ne_one'
+  'D5/S3/Weil/ZetaBridge/AlternatingZetaContinuation.tendsto_alternating_partialSums_eta_of_ne_one',
+  'D5/S3/Zeros/GRH.riemannHypothesis'
 ];
 const THEORY = ['zh', 'en'].map((lang) => `../../${lang}/ch34-s28-riemann-path-integral-and-prime-arcs.html#sec-ch34-riemann-path-integral-and-prime-arcs`);
 const RH = ['zh', 'en'].map((lang) => `../../${lang}/ch22-s04-critical-line-and-rh.html#conj-riemann-hypothesis`);
@@ -165,7 +166,7 @@ check('source: the page loads only the shared runtime and its own files', same([
 check('source: .okmark only inside .lean boxes (none on this page)', !/okmark/.test(sources['index.html'] + sources['main.js']));
 check('suite: no fixed waits', !new RegExp('wait' + 'ForTimeout').test(suite));
 const entry = JSON.parse(fs.readFileSync(path.join(DIR, '..', 'visualizations.json'), 'utf8')).visualizations.find((v) => v.id === ID);
-check('registry: live §31.1 entry with four bilingual cards and the seven theorems', !!entry && entry.status === 'live' && entry.chapter === 31 && entry.section === '31.1'
+check('registry: live §31.1 entry with four bilingual cards and the eight theorems', !!entry && entry.status === 'live' && entry.chapter === 31 && entry.section === '31.1'
   && entry.code === 'ZETA//SPIRAL' && same(entry.presets, Object.keys(CARDS)) && entry.presets.every((c) => entry.preset_titles[c].zh && entry.preset_titles[c].en)
   && same(entry.lean.map((x) => x.gid).sort(), [...GIDS].sort()) && entry.tags.length === entry.tags_en.length
   && entry.theory.length === 1 && entry.theory[0].href === THEORY[0].slice(3) && entry.theory[0].href_en === THEORY[1].slice(3));
@@ -336,12 +337,12 @@ async function checkStrip(p, tag) {
 }
 
 async function checkLinks(p, tag) {
-  check(`${tag}: exactly the seven green Lean links, in #evidence`, same(await p.$$eval('[data-lean-gid]', (els) => els.map((e) => e.dataset.leanGid).sort()), [...GIDS].sort())
+  check(`${tag}: exactly the eight green Lean links, in #evidence`, same(await p.$$eval('[data-lean-gid]', (els) => els.map((e) => e.dataset.leanGid).sort()), [...GIDS].sort())
     && await p.$$eval('[data-lean-gid]', (els) => els.every((e) => e.closest('.col.side #evidence .lean') && e.closest('.lean').querySelector('.ok').textContent.trim() === 'LEAN ✓')));
-  check(`${tag}: one red OPEN box for the Riemann Hypothesis in #evidence, linked to the conjecture`, await p.evaluate((rh) => {
-    const o = [...document.querySelectorAll('#evidence .lean.open')];
-    return o.length === 1 && o[0].querySelector('.ok').textContent.trim() === 'OPEN' && !o[0].querySelector('[data-lean-gid]')
-      && JSON.stringify([...o[0].querySelectorAll('a')].map((a) => a.getAttribute('href')).sort()) === JSON.stringify([...rh].sort());
+  check(`${tag}: the frozen RH box links both editions`, await p.evaluate((links) => {
+    const box = document.querySelector('#evidence [class="lean"]:has([data-lean-gid$=".riemannHypothesis"])');
+    return box && links.every((href) => [...box.querySelectorAll('a')].some((a) => a.getAttribute('href') === href))
+      && !document.querySelector('#evidence .lean.open');
   }, RH));
   check(`${tag}: one ARGUED, one MODEL and one NUM box`, await p.evaluate(() => ['argued', 'model', 'num'].every((c) => document.querySelectorAll(`#evidence .lean.${c}`).length === 1)));
   check(`${tag}: bilingual theory link to §31.1`, same(await p.$$eval('#drawer a[href^="../../"]', (els) => els.map((e) => e.getAttribute('href')).sort()), [...THEORY].sort()));

@@ -31,12 +31,13 @@ const GIDS = [
   'D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization.full_symmetry_not_fixed_line_localization',
   'D5/S3/Weil/ZetaBridge/RightHalfStripRiemannReduction.golden_right_half_strip_implies_rh',
   'D5/S3/Fourier/CharacterSelection/SimplexTwoCochainRepair.tetra_defects_incidence_repair_and_exactness',
-  'D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least'
+  'D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least',
+  'D5/S3/Zeros/GRH.riemannHypothesis'
 ];
 const CHAPTER = 'ch34-s31-arc-calculus-riemann-and-hermite-biehler';
 const CHAPTER_FILES = ['zh', 'en'].map((lang) => path.join(BOOK_DIR, lang, `${CHAPTER}.md`));
 const HAS_CHAPTER = CHAPTER_FILES.every((f) => fs.existsSync(f));
-const RH_LINKS = ['zh', 'en'].map((lang) => `../../${lang}/ch22-s04-critical-line-and-rh.html#conj-riemann-hypothesis`);
+const BRIDGE_LINKS = ['zh', 'en'].map((lang) => `../../${lang}/${CHAPTER}.html#prob-ch34-schur-hb-kernel-positivity-bridge`);
 const AREA_LINKS = ['zh', 'en'].map((lang) => `../../${lang}/ch34-s29-arithmetic-pivots-and-resonant-tunneling.html#prob-ch34-arithmetic-pivot-area-law`);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const near = (a, b, tol = 1e-10) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= tol;
@@ -278,7 +279,7 @@ check('source (colour contract): the script never paints amber, red or green; am
   && [...sources['style.css'].matchAll(/([^{}]+)\{[^}]*--amber[^}]*\}/g)].every((m) => /\.handle|lens-toggle/.test(m[1])) && !/--(?:warn|ok)\b/.test(sources['style.css']));
 check('source: the holomorphic involution E#(s) = E(1 − s), never E(1 − s̄)', /E_ε\(1 − s\) = ξ\(s\) − \(ε\/2\)ξ′\(s\)/.test(sources['main.js'] + sources['index.html']) && !/E<sub>ε<\/sub>\(1 − s̄\) =/.test(sources['index.html']));
 const entry = JSON.parse(fs.readFileSync(path.join(DIR, '..', 'visualizations.json'), 'utf8')).visualizations.find((v) => v.id === ID);
-check('registry: live §31.3 entry, five bilingual cards, links capture, the nine theorems', !!entry && entry.status === 'live' && entry.chapter === 31 && entry.section === '31.3' && entry.capture_lock === 'links'
+check('registry: live §31.3 entry, five bilingual cards, links capture, the ten theorems', !!entry && entry.status === 'live' && entry.chapter === 31 && entry.section === '31.3' && entry.capture_lock === 'links'
   && entry.code === 'RIEMANN//STOKES' && same(entry.presets, Object.keys(CARDS)) && entry.presets.every((c) => entry.preset_titles[c].zh && entry.preset_titles[c].en)
   && same(entry.lean.map((x) => x.gid).sort(), [...GIDS].sort()) && entry.theory.every((t) => fs.existsSync(path.join(BOOK_DIR, t.href.replace('../', '').split('#')[0].replace(/\.html$/, '.md')))));
 const deps = JSON.parse(fs.readFileSync(path.join(DIR, '..', 'tests', 'dependencies.json'), 'utf8')).suites[`${ID}.test.mjs`];
@@ -308,10 +309,10 @@ async function pick(card, p = page) {
 async function checkLinks(p, tag) {
   check(`${tag}: exact Lean evidence links in green boxes`, same(await p.$$eval('[data-lean-gid]', (els) => els.map((e) => e.dataset.leanGid).sort()), [...GIDS].sort())
     && await p.$$eval('[data-lean-gid]', (els) => els.every((e) => e.closest('.col.side #evidence .lean') && e.closest('.lean').querySelector('.ok')?.textContent.trim() === 'LEAN ✓')));
-  check(`${tag}: one ARGUED, one MODEL, one NUM and three red OPEN boxes`, same(await p.$$eval('#evidence .lean:not([class="lean"])', (els) => els.map((e) => e.className).sort()), ['lean argued', 'lean model', 'lean num', 'lean open', 'lean open', 'lean open']));
-  check(`${tag}: the OPEN boxes name the Riemann hypothesis, the kernel bridge and the area law`, await p.$$eval('#evidence .lean.open', (els) => els.length === 3 && /conj-riemann-hypothesis/.test(els[0].textContent)
-    && /prob-ch34-schur-hb-kernel-positivity-bridge/.test(els[1].textContent) && /prob-ch34-arithmetic-pivot-area-law/.test(els[2].textContent))
-    && same(await p.$$eval('#evidence .lean.open a', (els) => els.map((e) => e.getAttribute('href')).sort()), [...RH_LINKS, ...AREA_LINKS].sort()));
+  check(`${tag}: one ARGUED, one MODEL, one NUM and two red OPEN boxes`, same(await p.$$eval('#evidence .lean:not([class="lean"])', (els) => els.map((e) => e.className).sort()), ['lean argued', 'lean model', 'lean num', 'lean open', 'lean open']));
+  check(`${tag}: OPEN covers the independent kernel proof and the area law`, await p.$$eval('#evidence .lean.open', (els) => els.length === 2
+    && /prob-ch34-schur-hb-kernel-positivity-bridge/.test(els[0].textContent) && /prob-ch34-arithmetic-pivot-area-law/.test(els[1].textContent))
+    && same(await p.$$eval('#evidence .lean.open a', (els) => els.map((e) => e.getAttribute('href')).sort()), [...BRIDGE_LINKS, ...AREA_LINKS].sort()));
   const theory = await p.$$eval('#drawer a[href^="../../"]', (els) => els.map((e) => e.getAttribute('href')));
   check(`${tag}: the drawer links existing chapters in both languages${HAS_CHAPTER ? ', §31.3 among them' : ''}`, theory.length >= 2 && theory.every((h) => fs.existsSync(path.join(BOOK_DIR, h.replace('../../', '').split('#')[0].replace(/\.html$/, '.md'))))
     && theory.filter((h) => h.startsWith('../../zh/')).length === theory.filter((h) => h.startsWith('../../en/')).length && (!HAS_CHAPTER || theory.some((h) => h.includes(CHAPTER))), JSON.stringify(theory));

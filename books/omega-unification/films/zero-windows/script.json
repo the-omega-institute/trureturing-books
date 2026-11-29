@@ -38,16 +38,16 @@
      "第二章在无穷多枚零点上取平均。一个有限的窗口，究竟能给出什么？"
     ],
     [
-     "First, the ground: RH and Dirichlet GRH have an external Lean proof, by Levent Alpöge.",
-     "先看地基：RH 与狄利克雷 GRH 如今有了 Levent Alpöge 的外部 Lean 证明。"
+     "First, the ground: Levent Alpöge proved RH and Dirichlet GRH in Lean.",
+     "先看地基。Levent Alpöge 用 Lean 证明了 RH 与狄利克雷 GRH。"
     ],
     [
-     "It is not frozen in the pinned library, so it never wears green.",
-     "它尚未冻结进所钉的库，所以从不佩戴绿色徽章。"
+     "Both proofs are frozen in the pinned library.",
+     "两条定理都已在所钉的库中冻结。"
     ],
     [
-     "It covers only zeta and Dirichlet L functions, nothing in physics. Grand RH stays open.",
-     "它只管 ζ 函数与狄利克雷 L 函数，不涉物理；全广义黎曼猜想仍是开放问题。"
+     "The proofs cover zeta and Dirichlet L functions over the rationals. Grand RH stays open.",
+     "这两条定理覆盖有理数域上的 ζ 函数与狄利克雷 L 函数。全广义黎曼猜想仍是开放问题。"
     ]
    ],
    "cues": [
@@ -128,7 +128,7 @@
      "Z 的长度只有在所有相位对齐时才能达到 1。"
     ],
     [
-     "Under RH, Lean bounds the shortfall near one over T by a constant over a power of log T.",
+     "Using RH, Lean gives a lower bound for the shortfall near one over T: a constant over a power of log T.",
      "在 RH 前提下，Lean 给亏损定下界：在 1/T 附近，下界是常数除以 log T 的幂。"
     ],
     [
