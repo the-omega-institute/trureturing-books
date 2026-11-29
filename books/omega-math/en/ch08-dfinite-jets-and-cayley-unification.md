@@ -267,6 +267,40 @@ The least shared denominator is then $h(q^2+1)/2$.
 For example, at $t=3/4$ we have $P=(7+24i)/25$. The order-2 and order-3 tolerances $27/50$ and $81/200$ both lie between the error $127/325$ at $q=5$ and the error $79/125$ at $q=3$. Both orders therefore require a least shared denominator of $325$, attained by $\{(-36+323i)/325,(204+253i)/325\}$. One factor has negative real coordinate. The order-4 tolerance $243/800$ lies between the error $7/25$ at $q=7$ and the error $127/325$ at $q=5$, raising the least shared denominator to $625$.
 :::
 
+::: {.example #ex-ch08-signed-reverse-remainder title="The signed ninth-order remainder and the reverse-product denominator"}
+Return to the quaternion midpoint from [@ex-ch07-midpoint-drift-audit]. Put $P=(11,18,12,6)/25$, take $\sigma=i/2+j/3+k/6$ and write the ninth-order truncation as $J_9=1+2\sum_{n=1}^{9}\sigma^n$. The finite geometric sum and $\sigma^2=-7/18$ give
+
+$$
+P-J_9=-(7/18)^5(1+P)=-\epsilon(1,1/2,1/3,1/6),
+\qquad \epsilon=16807/1312200.
+$$
+
+Choose distinct rational unit quaternions $z,w$ with $zw=P^2$ and each factor's largest coordinate deviation from $P$ strictly below $\tau=1399/112350$. In every coordinate, place the reverse-product defect $\delta=wz-P^2$ between the remainder and zero, so $P-J_9\le\delta\le0$. Reversing the product preserves its real part and norm, so the real part of $\delta$ vanishes. Let $t=(396,264,132)/625$ be the imaginary vector of $P^2$. Equality of the squared norms gives
+
+$$
+0=\sum_{j=1}^3 \delta_j(2t_j+\delta_j),
+$$
+
+where $\delta_j$ denotes an imaginary coordinate. Since $2t=(1584/625)(1/2,1/3,1/6)$ and $\epsilon<1584/625$, each bracket is strictly positive. Every $\delta_j$ is nonpositive, so the sum can vanish only when all three are zero. Conversely, $wz=P^2$ satisfies all four signed bounds.
+
+The least shared denominator is $532375$. The unique unordered pair is
+
+$$
+\begin{aligned}
+z&=(227671,385848,257232,128616)/532375,\\
+w&=(240775,380700,253800,126900)/532375.
+\end{aligned}
+$$
+
+The factors have respective maximum coordinate errors $6574/532375$ and $1306/106475$. To reproduce the endpoint, use the commuting denominator argument in [@ex-ch08-quaternion-commuting-denominator]. Write $R=\bar Pz=(D-s+BU)/D$ in lowest terms, with $U=3i+2j+k$. Then $z=PR$ and $w=\bar RP$ have least shared denominator $25D$. The displayed pair gives the feasible cap $D=21295$, and $2s/D=\lVert z-P\rVert_2^2<4\tau^2$ leaves integer deficits $1$ through $6$. Enumerate $1\le |B|\le\lfloor\sqrt{(42590s-s^2)/14}\rfloor$ and recover $D$ from the unit norm equation $2sD=s^2+14B^2$. Keep integral $D$ with $\gcd(D,s,B)=1$ and test the strict coordinate bound
+
+$$
+4494\max\{11s+84|B|,18s+33|B|\}<1399D.
+$$
+
+Over $25D$ the real error numerators are $-11s\mp84B$ and the imaginary coefficient numerators along $U$ are $-6s\pm11B$. Only $(D,s,B)=(21295,2,\pm78)$ pass, giving the two orders of the same pair.
+:::
+
 ::: {.example #ex-ch08-cayley-half-truncation title="Truncation error table at $\eta = 1/2$ mapping to $(3/5, 4/5)$"}
 At $\eta = \frac{1}{2}$, the untruncated zero-axiom rational Cayley map ([@thm-ch08-cayley-circle-unit], $p = 1, q = 2$) lands directly on the exact Pythagorean rational point $\bigl(\frac{3}{5}, \frac{4}{5}\bigr)$ with zero error. Evaluating instead the canonical degree-$\le N$ polynomial representatives $U_N(\eta)$ and $V_N(\eta)$ of the $J_N(\mathbb{Q})$ congruence at the nonzero point $\eta = \frac{1}{2}$ (evaluation at a nonzero point does not factor through the quotient ideal) produces alternating geometric rational errors across $N = 2, 4, 6, 8, 12$ (manual derivation):
 
