@@ -55,7 +55,7 @@ $$
 
 假设经典 RH。沿用[第 3.2 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)的调和权 $w_\gamma$ 与相位和 $Z_T(t)=\sum_{0<\gamma\le T}w_\gamma e^{i\gamma t}$；权重包含解析重数，总和为一。在时刻 $0,1/T,2/T$ 读数，Gram 矩阵为 $G_T=(Z_T((j-k)/T))_{0\le j,k\le2}$。两个时刻时，较小特征值恰是 $1-|Z_T(1/T)|$。
 
-三个时刻都趋于零，主项矩阵的每个条目都趋于一。把黎曼—冯·曼戈尔特计数式代入调和权的分部求和，乘以 $\log T$ 后，两个小特征值的极限就是 $c_0+c_1+c_2=0$ 上二次型 $2\int_0^1|\sum_{j=0}^2\overline{c_j}e^{ijx}|^2\,dx/x$ 的特征值。取正交归一基 $(1,0,-1)/\sqrt2$、$(1,-2,1)/\sqrt6$。约去共同相位 $e^{ix}$ 后，两个相位和分别正比于 $\sin x$ 与 $1-\cos x$，混合项是非零纯虚数。两个系数的有理包围分别为 $(0.009519,0.009520)$ 与 $(1.759820,1.759821)$。较小系数给出 $G_T$ 到奇异矩阵的算子范数距离的首项。 [三时刻推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262321956)
+固定 $d=j-k$。由 $|e^{ix}-1|\le|x|$ 和 $\gamma^2/(1/4+\gamma^2)\le1$，有 $|Z_T(d/T)-1|\le |d|N(T)/(T W(T))$。黎曼—冯·曼戈尔特计数给出 $N(T)=O(T\log T)$，分部求和给出 $W(T)\sim(\log T)^2/(4\pi)$，因而每个条目都以 $O(1/\log T)$ 的误差趋于一。把黎曼—冯·曼戈尔特计数式代入调和权的分部求和，乘以 $\log T$ 后，两个小特征值的极限就是 $c_0+c_1+c_2=0$ 上二次型 $2\int_0^1|\sum_{j=0}^2\overline{c_j}e^{ijx}|^2\,dx/x$ 的特征值。取正交归一基 $(1,0,-1)/\sqrt2$、$(1,-2,1)/\sqrt6$。约去共同相位 $e^{ix}$ 后，两个相位和分别正比于 $\sin x$ 与 $1-\cos x$，混合项是非零纯虚数。两个系数的有理包围分别为 $(0.009519,0.009520)$ 与 $(1.759820,1.759821)$。较小系数给出 $G_T$ 到奇异矩阵的算子范数距离的首项。 [三时刻推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262321956)
 
 ## 三次热迹读数的最优误差与低谱 {#sec-ou-appa-late-heat-inverse}
 
