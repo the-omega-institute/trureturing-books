@@ -264,6 +264,23 @@ $$
 
 取 $z=(2-X-X^{-1})/8$、$\gamma=3/10$ 和 $w=(z+1)/\gamma$，两处位置就是 $w=0,-1$。算例取留数 $P$ 和 $10S$，其中 $S=I-P$ 投影到横向迹通道。代入得 $H=P/(9w)+S/(1+w)$，故 $R_1=P/9+S/2$、$I_1=-S/2$、$R_2-R_1=3S/10$。这组读数检出了距壳一个展宽单位的迹极点。对实际旋转后的雷吉交换，仍须由守恒源核建立正矩阵转移谱和统一的一层接触界。
 
+若极点位置可自由取值，前三项读数相容于秩二与秩三的壳上留数。**手工推导。** 在滤波后的正矩阵谱类中，考虑
+
+$$
+H_*(w)=\frac{P/9+3S/8}{w}+\frac{17S/8}{4+w}.
+$$
+
+按 $u=(1+\gamma x)^{-1}$，以质量位置 $x=0,4$ 的各滤波权 $W$ 对应原权 $u(x^2+9)W$，故它也是原正谱表示的一个例子。原算例与 $H_*$ 的迹通道读数 $e^*R_1e$、$e^*I_1e$、$e^*R_2e$ 都是 $1/2,-1/2,4/5$，其中 $e$ 为横向迹的单位向量，$S=ee^*$。TT 块相同，三个矩阵读数也相同，但 $H_*$ 的滤波壳上留数具有第三条正方向，迹通道权为 $3/8$。
+
+再读同一展宽下的 $e^*I_2e$，就能辨认原算例。令 $d\rho_e=e^*d\rho\,e$。直接通分得到
+
+$$
+0\le\int\frac{(x-1)^2}{(1+x^2)(4+x^2)}\,d\rho_e(x)
+=e^*\left(\frac{R_2}{4}+\frac{2I_1-I_2}{3}\right)e.
+$$
+
+只固定 $\operatorname{tr}(R_2-R_1)=3/10$ 也够，因为 $R_2-R_1\succeq0$ 蕴含 $e^*R_2e\le4/5$。若附加读数为原算例的 $e^*I_2e=-2/5$，右边至多为零。于是迹谱支撑在 $x=1$，并用尽 $R_2-R_1$ 的迹。TT 块在 $R_2-R_1$ 中为零，而其积分核只在 $x=0$ 处为零，故 TT 谱支撑在 $x=0$。两个支撑不交，矩阵谱的正性迫使交叉块为零。再由 $R_1$ 读出两处权 $P/9$、$S$，唯一恢复 $H$。若前三项准确、附加项误差至多为 $\varepsilon$，则同一非负积分不超过 $\varepsilon/3$。核在零处为 $1/4$，所以滤波壳上迹权不超过 $4\varepsilon/3$。
+
 然而，在欧氏格点上构造正定希尔伯特空间还需要**时间反射正性**。在 $g = I - J/5$ 的四维单纯形格上，若要求每个四单纯形只跨越相邻两层时间片，忽略正负号后恰有 **$10$ 种**无向原始时间切片 $h(x) = g(v_i - v_j, x)$（$1 \le i < j \le 5$，其中 $v_1,\dots,v_4$ 为坐标基，$v_5 = -\sum_{m=1}^4 v_m$）。对任何保持该层反射对称的非负玻色局域权重，两层法向平移的转移算子精确分解为 $T = AA^\dagger \ge 0$，包含紧支撑及分数次零点面权（[十种时间切片与反射正性](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-simplex-reflection-slices.py)）。反观交叉引力偏振在一维投影动量 $(t+s, t+s, t-s, t-s)$ 下的精确动能 $K = (12 - 2T^2 - TV)/20$（$T = 2\cos t,\; V = 2\cos s$）：它给出正负两支传递根 $a = (-V + \sqrt{V^2+96})/4 > 2$ 与 $b = (-V - \sqrt{V^2+96})/4 < -2$，两点函数 $C_n = c x^{|n|} + d y^{|n|}$（$x > 0,\; y < 0$）在双步偶数片上传递为正且恢复无质量连续传播 $\ell C_n \to (\sqrt{5}/|p|)\exp(-|p|\tau/\sqrt{5})$，但单步半片反射在 $s = \pi/2$ 的八片周期格上显式给出有理负二次型 **$-5/3$**（[交叉偏振传递证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-cross-transfer.py)）。同时，未放大的单份零点规范面权在反射时间切片上具有巨大转移能隙 $a\Delta E > 20.39$，缺乏趋近零能量的传播态。
 
 反射正性也可以直接用格上的一组尺子检验。取时间 $n=y_1-y_2$，在每一片对步长 $(1,1,0,0)$ 的边平方长度扰动求和，再取相邻三片的二阶差分。对每个铰链放一个伯努利标记，并把共轭二次作用的两支负逆等权平均。在三十周期格上，用十二个连续的正侧差分作源，反射矩阵在每个 $0<\eta\le1/250$ 都有六个正方向和六个负方向，其中 $\eta$ 是角亏方差项的系数。原系数约为 0.0036932，落在这个区间内。即使只看这些守恒边源，这一具体传播核也无法给所选时间切片定义正的反射内积。直接读一个同片三角铰链的角亏，在十六周期格也得到严格的负反射量。格上的五个生成向量可任意置换，因而十种相邻层原始时间切片都能读到相应负方向。[有限格的反射矩阵与惯性复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b84ff28160734a6bfe71fa378b9d1808cfd3d9fa/experiments/ch39-omega-research/replay/ch39-regge-reflection-inertia.py) · [角亏复算](https://github.com/the-omega-institute/trureturing-experiments/blob/127310b717a4a17ad14b7f998c28743b83d38d55/experiments/ch39-omega-research/replay/ch39-regge-hinge-time-reflection.py) · [十种切片的整数等距](https://github.com/the-omega-institute/trureturing-experiments/blob/35748ba7e5b2ae9157bebc8ce8c3ff90c0b2dd3c/experiments/ch39-omega-research/replay/ch39-regge-ten-reflection-sources.py)
