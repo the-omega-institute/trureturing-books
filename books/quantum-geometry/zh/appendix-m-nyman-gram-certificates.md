@@ -419,6 +419,28 @@ $$
 
 因 $\theta_M^2/(1+\theta_M)\le\min\{\theta_M^2,\theta_M\}$，遗漏能量相对谱隙小时得到二次界，粗截断时则得到线性界。预算直接使用实际计算的 $\mathcal F_M$；若有理检验给出 $\mathcal F_M\le4$，截断项便至多 $8\theta_M^2/(1+\theta_M)$。比如在一维抽象模型 $A_M=g$、$R_M=g\theta_M$ 中，上述矩阵不等式取等号；这只说明该矩阵估计的锐性，并不声称实际 Nyman 数据取等。配平误差预算可直接取 $\mathcal D_K=\mathcal D_K^{\mathrm{pos}}$。这些仍是**手工推导，未另经 Lean 核验**。
 
+**按截断位置修正遗漏矩阵。** 固定一对指标 $k,l$，取周期 $p=\operatorname{lcm}(k,l)$，置 $f_j=v_{j,k}v_{j,l}$，令 $\mu$ 为其周期均值。从第一个遗漏单元 $j=M$ 起，定义
+
+$$
+\begin{aligned}
+S_m&=\sum_{i=0}^{m-1}(f_{M+i}-\mu),&
+D_M&=\frac1p\sum_{m=1}^p S_m,\\
+E_M&=\max_{0\le m\le p}\left|\sum_{r=1}^m(S_r-D_M)\right|,&
+(\widehat R_M)_{kl}&=\frac{\mu}{M}+\frac{D_M}{M(M+1)}.
+\end{aligned}
+$$
+
+对每个整数 $M\ge1$，[遗漏 Gram 尾项的书面证明](https://github.com/the-omega-institute/trureturing/issues/36029#issuecomment-7259897710) 给出
+
+$$
+\left|(R_M)_{kl}-(\widehat R_M)_{kl}\right|
+\le e_{kl}:=\frac{2E_M}{M(M+1)(M+2)}.
+$$
+
+两次中心化使两个前缀和每隔 $p$ 步复位。对单元质量 $1/[j(j+1)]$ 两次分部求和，误差因子是首次差分的首项 $2/[M(M+1)(M+2)]$。每对指标只需一个周期的数据。
+
+令 $\eta=\max_k\sum_l e_{kl}$。对称误差矩阵的算子范数不超过最大绝对行和，因此 $R_M\preceq\widehat R_M+\eta I$。若有理验证给出 $\widehat R_M+\eta I\preceq\theta A_M$，上文的逆能量证书可用这个 $\theta$ 代入。这一步是书面推导。锚点交叉矩由下文另行包络。
+
 上述**受限谱隙检验**无须对数。驻点方程中的锚点交叉矩仍须包络：对 $q=Z^{\top}H_0e_1$，逐区间积分给出
 
 $$

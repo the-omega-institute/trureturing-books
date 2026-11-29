@@ -419,6 +419,28 @@ This congruence does not require $R_M$ and $A_M$ to commute. Now use $q+Ay=(q-\w
 
 Because $\theta_M^2/(1+\theta_M)\le\min\{\theta_M^2,\theta_M\}$, the bound is quadratic when the omitted energy is small relative to the spectral gap and linear for coarse cutoffs. The budget uses the computed value $\mathcal F_M$ directly; if a rational check gives $\mathcal F_M\le4$, the truncation term is at most $8\theta_M^2/(1+\theta_M)$. In the one-dimensional abstract model $A_M=g$, $R_M=g\theta_M$, the matrix inequality is an equality. This establishes sharpness of that matrix estimate without asserting equality for actual Nyman data. The balancing budget can take $\mathcal D_K=\mathcal D_K^{\mathrm{pos}}$ directly. These are still **manual derivations, not separately checked in Lean**.
 
+**Correcting the omitted matrix at the cutoff.** For a pair of indices $k,l$, take period $p=\operatorname{lcm}(k,l)$ and write $f_j=v_{j,k}v_{j,l}$, with period mean $\mu$. Starting at the first omitted cell $j=M$, set
+
+$$
+\begin{aligned}
+S_m&=\sum_{i=0}^{m-1}(f_{M+i}-\mu),&
+D_M&=\frac1p\sum_{m=1}^p S_m,\\
+E_M&=\max_{0\le m\le p}\left|\sum_{r=1}^m(S_r-D_M)\right|,&
+(\widehat R_M)_{kl}&=\frac{\mu}{M}+\frac{D_M}{M(M+1)}.
+\end{aligned}
+$$
+
+For every integer $M\ge1$, the [written proof of the omitted Gram tail bound](https://github.com/the-omega-institute/trureturing/issues/36029#issuecomment-7259897710) gives
+
+$$
+\left|(R_M)_{kl}-(\widehat R_M)_{kl}\right|
+\le e_{kl}:=\frac{2E_M}{M(M+1)(M+2)}.
+$$
+
+The two centerings make both prefix sums return to zero every $p$ steps. Summing by parts twice against the cell masses $1/[j(j+1)]$ gives the first difference at the cutoff, $2/[M(M+1)(M+2)]$, as the error factor. Each entry uses data from a single period.
+
+Take $\eta=\max_k\sum_l e_{kl}$. The operator norm of the symmetric error matrix is at most its maximum absolute row sum, so $R_M\preceq\widehat R_M+\eta I$. If a rational check establishes $\widehat R_M+\eta I\preceq\theta A_M$, the inverse-energy certificate above can use this $\theta$. This matrix argument is a written derivation. The anchor cross-moment has its own enclosure below.
+
 The **restricted spectral-gap test** above is logarithm-free. The anchor cross-moment in the stationarity equation still needs an enclosure: for $q=Z^{\top}H_0e_1$, cellwise integration gives
 
 $$
