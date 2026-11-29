@@ -115,6 +115,8 @@ $$
 
 若正整数 $d$ 整除两个周期，把共同均值写成 $1+e/d$，其中 $e$ 为非负整数。精确的有向误差界介于 $\min(e,C)$ 和 $C$ 之间，因此均值达到 $1+C/d$ 时就可以取到观测上界。对于周期 $d$ 和 $2d$，如果每次观测都允许绝对差 $C$，这个下界在第一步恰好取到。令 $a=\min(e,C)$，从每步代价 1 开始，给左循环第 1 步加 $a$，给右循环第 $d+1$ 步和第 $2d$ 步各加 $a$。再给两边每个长度为 $d$ 的区间的第 1 步都加 $e-a$。共同增加的部分抵消，第 1 到第 $2d-1$ 步的累计差恒为 $a$。左循环的总额外代价为 $e$，所以第一步的有向差也无法超过 $e$。 [Omega Math 的有理均值界](https://github.com/the-omega-institute/omegamath/blob/64592eac0129509c70505c350438799f855fc5b8/src/OmegaMath/Computability/ArchiveClockFixedRate.lean#L1028)
 
+同一个观测上界在两个方向可以有不同的临界均值。取周期 2 和 4，第 0 至第 3 步的绝对差上界依次为 $(0,2,1,1)$。第一步的观测路径权重为 2。均值为 1 时，每步只能花费 1。均值为 $3/2$ 时，右循环用 $(3,1,1,1)$、左循环用 $(1,2)$，右减左在第一步达到 2。此时左循环两步合计 3，第一步最多花费 2，左减右至多为 1。均值为 2 时，左循环用 $(3,1)$、右循环用 $(1,2,3,2)$，第一步左减右达到 2。两组取到上界的序列都满足第 2 和第 3 步的观测约束。两个周期的共同均值只能取半整数，因此右减左和左减右的临界均值分别为 $3/2$ 和 2。 [从观测计算临界均值的 Lean 程序](https://github.com/the-omega-institute/omegamath/blob/0483b2f81843113d4d5f0fa2612dd5318a1344d2/src/OmegaMath/Computability/ArchiveClockObservationThreshold.lean#L232)
+
 在线性模型里，固定演化与观测会给出一座递增子空间塔。下面的定理给出这座塔的增长次数上界与永久稳定条件。
 
 ::: {.theorem #thm-om-ch17-krylov-growth-and-stability title="有限维可观测克雷洛夫子空间的严格增长次数界与永久稳定性" lean="D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently"}

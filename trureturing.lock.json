@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "120d4e86c0093edf4d4b2aa7bddc730183d80e31",
-  "pinned_at": "2026-11-29T19:10:41Z",
+  "commit": "74c8777ae091fff04c3d5d10daf163ef27cc7564",
+  "pinned_at": "2026-11-29T19:38:31Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1209,6 +1209,19 @@
       "statement_id": "sha256:70e9565d09cef1737b811736851f7f65559e1bd1aafdb2357ee9477340a8fc83",
       "line": 299,
       "signature": "theorem strict_normalized_cap_of_matching {S : Spectrum} {P : Type*} {H t κ η c₁ c₂ c₃ : ℝ} (M : MatchingData (Σ j : S.index, Fin (S.mult j)) P (CutDensity.copies (S.cut H) S.mult) (fun p => S.gamma p.1)) (hH : 1 < H) (hc₂ : 0 ≤ c₂) (hc₃ : 0 ≤ c₃) (hpairs : c₁ * H * Real.log H ≤ (M.pairs.card : ℝ)) (hres : ∀ p ∈ M.pairs, c₂ ≤ phaseResidual (t * S.gamma (M.left p).1) (t * S.gamma (M.right p).1)) (hhood : ∀ p ∈ M.pairs, c₃ * Real.log H ≤ (localCopies (CutDensity.copies (S.cut H) S.mult) (fun q => S.gamma q.1) (M.left p)).card) (hbase : pairSum S H 0 ≤ (κ - η + 4 * c₁ * c₂ * c₃ / 13) * (H * Real.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Oscillation/MontgomeryShiftedAlignment.exists_commensurate_shift_with_phase_cancellation": {
+      "module": "D5/S3/Analytic/Oscillation/MontgomeryShiftedAlignment",
+      "name": "D5.S3.Analytic.Oscillation.MontgomeryShiftedAlignment.exists_commensurate_shift_with_phase_cancellation",
+      "kind": "theorem",
+      "statement_id": "sha256:ceb889d84a242c253d2d4f884c10165846d8b4eb07b133049606d86a97417473",
+      "line": 368,
+      "signature": "theorem exists_commensurate_shift_with_phase_cancellation : ∃ (S : Spectrum) (p : ℝ → ℝ) (B : ℝ), 1 < B ∧ (∃ D : ℝ, 0 ≤ D ∧ ∀ᶠ Y : ℝ in atTop, |(S.N Y : ℝ) - Y / (2 * Real.pi) * (Real.log (Y / (2 * Real.pi)) - 1)| ≤ D) ∧ (∀ᶠ Y : ℝ in atTop, Real.log Y ≤ p Y ∧ p Y + 2 * Real.pi / Y ≤ B * Real.log Y ∧ ∀ j ∈ S.cut Y, Real.sin (S.gamma j * p Y) = 1) ∧ Tendsto (fun Y : ℝ => ‖∑ j ∈ S.cut Y, (S.mult j : ℂ) * phase (S.gamma j) (p Y + 2 * Real.pi / Y)‖ / (S.N Y : ℝ)) atTop (𝓝 0) ∧ Tendsto (fun Y : ℝ => pairSum S Y (p Y + 2 * Real.pi / Y) / (Y * Real.log Y ^ 2)) atTop (𝓝 (2 * Real.pi * (1 / (2 * Real.pi",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

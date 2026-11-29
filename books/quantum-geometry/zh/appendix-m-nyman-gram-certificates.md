@@ -417,6 +417,38 @@ $$
 
 这个合同变换不要求 $R_M$ 与 $A_M$ 交换。又有 $q+Ay=(q-\widehat q)+R_My$、$A^{-1}\preceq g^{-1}I$，在 $A^{-1}$ 内积中使用平方和界即可得到证书。锚点舍入项始终保留。
 
+有限矩阵本身还能收紧两个误差项。谱隙只提供统一上界 $1/g$；已经计算的逆矩阵给出另一个完全有理的上界。令
+
+$$
+\begin{aligned}
+\tau_M&=\Tr(A_M^{-1}),&
+u_M&=\min\{1/g,\tau_M\},&
+\vartheta_M&=\frac{Bu_M}{M},\\
+\mathcal E_M^{\mathrm{tr}}
+ &=\frac{2\mathcal F_M\vartheta_M^2}{1+\vartheta_M}
+   +\frac{2Bu_M}{P^2}.&&
+\end{aligned}
+$$
+
+正定矩阵的最大特征值不超过其迹，因此 $A^{-1}\preceq A_M^{-1}\preceq u_MI$。结合 $R_M\preceq(B/M)I$，便有 $C_M\preceq\vartheta_MI$。在同一个逆能量证明中分别使用这两个界，得到 $\|Tr-w_*\|_2^2\le\mathcal E_M^{\mathrm{tr}}\le\mathcal D_K^{\mathrm{pos}}$；后一不等式由 $u_M\le1/g$ 和上述标量函数的单调性推出。这里没有把 $\Tr(A_M^{-1})$ 当作最大特征值的精确值。
+
+固定同一个 $P,\widehat q$ 后，这个更紧的证书仍随 $M\ge K$ 单调不增。确实，$A_{M+1}\succeq A_M$ 使逆矩阵按半正定序递减，故 $\tau_M$、$u_M$ 与 $\mathcal F_M$ 都非负且不增；$\vartheta_M$ 也不增。迹还可逐区间精确更新。令 $\omega_M=1/[M(M+1)]$，对 $A_{M+1}=A_M+\omega_Mv_Mv_M^{\top}$ 的秩一逆公式直接相乘验证并取迹，得
+
+$$
+\tau_{M+1}=\tau_M-
+\frac{\omega_M\|A_M^{-1}v_M\|_{\ell^2}^2}
+ {1+\omega_Mv_M^{\top}A_M^{-1}v_M}.
+$$
+
+分母至少为 $1$，所以零留数向量也适用。实际 $K=3$、$g=1/24$ 的下一个截断给出
+
+$$
+A_4=\begin{pmatrix}7/48&1/12\\1/12&7/54\end{pmatrix},
+\qquad u_4=\tau_4=\frac{714}{31}<24=\frac1g.
+$$
+
+有限停止同样有显式保证。给定正有理精度 $\eta$，先选整数 $P\ge1$ 使 $\Delta_{\mathrm{tr}}:=\eta^2-2Bu_K/P^2>0$，再固定一个满足锚点包络的有理 $\widehat q$。因为 $u_M\le u_K$、$\mathcal F_M\le\mathcal F_K$ 及 $x^2/(1+x)\le x^2$，任何满足 $M\ge K$、$M^2\ge2\mathcal F_KB^2u_K^2/\Delta_{\mathrm{tr}}$ 的整数截断都使 $\mathcal E_M^{\mathrm{tr}}\le\eta^2$。这保证逐区间检验必在有限步内停止，包括 $\mathcal F_K=0$ 时从起点就满足容差的情形。单调的是可计算的证书，实际方向误差不必单调；改变锚点时也须重新论证。此处仍为**手工推导，未另经 Lean 核验**。
+
 因 $\theta_M^2/(1+\theta_M)\le\min\{\theta_M^2,\theta_M\}$，遗漏能量相对谱隙小时得到二次界，粗截断时则得到线性界。预算直接使用实际计算的 $\mathcal F_M$；若有理检验给出 $\mathcal F_M\le4$，截断项便至多 $8\theta_M^2/(1+\theta_M)$。比如在一维抽象模型 $A_M=g$、$R_M=g\theta_M$ 中，上述矩阵不等式取等号；这只说明该矩阵估计的锐性，并不声称实际 Nyman 数据取等。配平误差预算可直接取 $\mathcal D_K=\mathcal D_K^{\mathrm{pos}}$。这些仍是**手工推导，未另经 Lean 核验**。
 
 **逐区间更新与单调停止证书。** 这个正性预算允许根据已经算出的能量选择截断位置。固定 $K,g,P$ 及同一个满足上述包络的有理向量 $\widehat q$，随整数 $M\ge K$ 变化，将有限解与归一化系数写为 $y_M=-A_M^{-1}\widehat q$、$r_M=e_1+Zy_M$。每增加一个区间，只给 Gram 矩阵添上一项秩至多一的半正定矩阵。记
@@ -462,6 +494,52 @@ M^2&\ge\frac{2\mathcal F_KB^2}{g^2\Delta}
 $$
 
 若 $\mathcal F_K=0$，初始检查已经成功。每个候选始终满足 $a^{\top}r_M=1$，停止时可在配平界中取 $\mathcal D_K=\mathcal U_M$。递减的是可核算的上界；没有断言实际误差单调或等于该上界。这个逐区间算法没有给出关于精度位数的多项式复杂度，后文的按周期求和构造另行处理该问题。更新与停止论证均为**手工推导，未另经 Lean 核验**。
+
+**保留锚点误差盒的方向。** 同一个逐项包络还包含被标量范数界丢弃的方向信息。固定上述 $\widehat q$ 及有理向量 $0\le\varepsilon\le\beta/P$，满足 $|q-\widehat q|\le\varepsilon$；原有包络允许直接取 $\varepsilon=\beta/P$。记 $D_\varepsilon=\operatorname{diag}(\varepsilon_2,\ldots,\varepsilon_K)$，定义
+
+$$
+\begin{aligned}
+\mathcal E_M^{\mathrm{box}}
+ &=\max_{\sigma\in\{-1,1\}^{K-1}}
+ (D_\varepsilon\sigma)^{\top}\mathsf J_M(D_\varepsilon\sigma)\\
+ &=\max_{|e|\le\varepsilon}e^{\top}\mathsf J_Me,\\
+0\le\mathcal E_M^{\mathrm{box}}
+ &\le\min\{g^{-1},\operatorname{tr}\mathsf J_M\}
+       \|\varepsilon\|_{\ell^2}^2
+ \le\frac{B}{gP^2}.
+\end{aligned}
+$$
+
+第二个等号来自二次型对每个坐标的凸性：固定其余坐标，把该坐标移到两个端点之一，总可使值不减；依次处理全部坐标便到达顶点。零宽坐标也适用。上界来自 $0\prec\mathsf J_M\preceq g^{-1}I$ 及正定矩阵的最大特征值不超过其迹。故有限个有理顶点值给出整个误差盒上的精确最大值；相反顶点同值，只需检查 $2^{K-2}$ 个符号选择。这个数量仍随维数指数增长。
+
+令 $\delta=q-\widehat q$。由 $A^{-1}\preceq\mathsf J_M$ 得 $\delta^{\top}A^{-1}\delta\le\mathcal E_M^{\mathrm{box}}$。在原逆能量论证中只替换锚点项，便得到
+
+$$
+\begin{aligned}
+\|Tr_M-w_*\|_2^2&\le\mathcal U_M^{\mathrm{box}},\\
+\mathcal U_M^{\mathrm{box}}
+ &=\frac{2\mathcal F_M\theta_M^2}{1+\theta_M}
+   +2\mathcal E_M^{\mathrm{box}}
+ \le\mathcal U_M,\\
+\mathcal E_{M+1}^{\mathrm{box}}&\le\mathcal E_M^{\mathrm{box}},&
+\mathcal U_{M+1}^{\mathrm{box}}&\le\mathcal U_M^{\mathrm{box}}.
+\end{aligned}
+$$
+
+这里仍用 $\theta_M=B/(gM)$。顶点、误差盒和锚点均固定时，$\mathsf J_{M+1}\preceq\mathsf J_M$ 使每个顶点值非增，故其最大值非增；再结合前面的 $\mathcal F_M$ 与截断因子单调性即得最后一式。又因 $A_M\to A$、逆矩阵一致有界，有限个顶点值的极限给出 $\mathcal E_M^{\mathrm{box}}\downarrow\max_{|e|\le\varepsilon}e^{\top}A^{-1}e$；于是 $\mathcal U_M^{\mathrm{box}}$ 收敛到这个最大值的两倍。精确性针对整个认证误差盒，实际锚点误差可以更小。
+
+有限停止也保留有理预算。若 $\Delta_{\mathrm{box}}=\eta^2-2\mathcal E_K^{\mathrm{box}}>0$，则
+
+$$
+M\ge K,\qquad
+M^2\ge\frac{2\mathcal F_KB^2}{g^2\Delta_{\mathrm{box}}}
+\quad\Longrightarrow\quad
+\mathcal U_M^{\mathrm{box}}\le\eta^2.
+$$
+
+确实，截断项至多 $2\mathcal F_KB^2/(g^2M^2)$，而锚点项至多 $2\mathcal E_K^{\mathrm{box}}$。原有 $c_P<\eta^2$ 已保证这个严格余量，也可直接检验更宽松的盒条件。$\mathcal F_K=0$ 时初始检查即可成功；所有候选仍精确满足 $a^{\top}r_M=1$。
+
+实际 $K=3,M=4$ 时，由留数阶梯矩阵可精确算得 $\mathsf J_4=\frac1{31}\begin{pmatrix}336&-216\\-216&378\end{pmatrix}$。取 $\varepsilon=(1/2,2/3)^{\top}/P$，最大值在相反符号处取得，给出 $\mathcal E_4^{\mathrm{box}}=396/(31P^2)$，严格小于标量界 $\min\{24,714/31\}B/P^2=2975/(186P^2)$。这里矩阵来自实际 Nyman 基；计算没有把未知的实际锚点误差当作有理数。这些盒上界与停止结论均为**手工推导，未另经 Lean 核验**。
 
 **按截断位置修正遗漏矩阵。** 固定一对指标 $k,l$，取周期 $p=\operatorname{lcm}(k,l)$，置 $f_j=v_{j,k}v_{j,l}$，令 $\mu$ 为其周期均值。从第一个遗漏单元 $j=M$ 起，定义
 
