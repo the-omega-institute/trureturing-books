@@ -369,6 +369,28 @@ For example, the prescribed quaternions $(1,1,1,5)/2$ and $(2,1,1,1)$ give $a=1,
 :::
 
 
+::: {.example #ex-ch11-three-adic-pole title="A weight obstruction when an anchor has denominator divisible by three"}
+Use $x=4w^2=28\kappa$ and $L(X^k)=7^k C_k$ as above. Take four distinct rational squares $a,b,c,d$. Set $R(u,v,r)=L(X(X-u)(X-v)(X-r))/L((X-u)(X-v)(X-r))$ and take $e_1=R(a,a,b)$ and $e_2=R(a,a,c)$. Assume the ratios are defined and the five nodes of each support $\{e_i,a,b,c,d\}$ are distinct. If $v_3(a)=0$ and $v_3(b)<0$, the weight at $b$ in the first rule and the weight at $a$ in the second cannot both vanish. Here $v_3$ is the three-adic valuation.
+
+Let $A_j(u,v)=L(X^j(X-u)(X-v))$, put $s=1/b$, and write
+$$
+\begin{aligned}
+E&=sA_1(a,a)-A_0(a,a), & N&=sA_2(a,a)-A_1(a,a),\\
+T&=A_1(a,a)-cA_0(a,a), & U&=A_2(a,a)-cA_1(a,a),\\
+V&=EA_1(a,c)-NA_0(a,c), & W&=EA_2(a,c)-NA_1(a,c).
+\end{aligned}
+$$
+Then $e_1=N/E$ and $e_2=U/T$. The first zero weight gives $L((X-e_1)(X-a)(X-c)(X-d))=0$. Clearing its denominator gives $Vd=W$. Put $Q_j=L(X^j(sX-1)(X-c))$. Multiply the second zero-weight equation by $TV$ and substitute $Vd=W$ to obtain
+$$
+P(c)=TVQ_2-(UV+TW)Q_1+UWQ_0=0.
+$$
+The cubic has coefficients in $\mathbb Z[a,s]$. Since $a,b$ are rational squares, $a\equiv1\pmod3$ and $s\equiv0\pmod9$. Substituting the five Haar moments gives $P(c)\equiv1+c+2c^3\pmod3$. Its value at each finite residue is one. The leading coefficient two also excludes the projective point $[1:0]$, covering rational roots with denominators divisible by three. The obstruction holds at every negative valuation of $b$.
+
+For example, the squared-norm-seven quaternions $(5,1,1,1)/2$ and $(43,1,15,65)/30$ give $a=25$ and $b=1849/225$, with valuations zero and negative two. If instead $a$ is a three-adic integral square divisible by three, then $a\equiv0\pmod9$ and the same cubic reduces to $3+3c+4c^2+5c^3\pmod9$. The only residue root is $c\equiv7\pmod9$. It is simple modulo three and lifts to a unique three-adic root. Its rationality and the remaining conditions for the original weight equations are open.
+:::
+
+
+
 ## 11.4 Interactive Laboratory and the Threshold of Algebraic Extensions {#sec-ch11-interactive-haar-lab}
 
 In the interactive workbench card below, slide the amber fidelity level $\kappa$ on the purple three-sphere, and open the drawer controls to vary monomial exponents $(a, b, c, d)$ and character pairs $(\chi_i, \chi_j)$, checking the $\pi$-free factorial ratio $H(a, b, c, d)$, the Catalan recurrence $\mathbb{E}[\kappa^{k + 1}] = \frac{2k + 1}{2(k + 2)}\mathbb{E}[\kappa^k]$ of [@thm-ch11-haar-kappa-moment-succ], and the $3 \times 3$ identity Gram slice of [@thm-ch11-peter-weyl-chi012-orthonormal] and [@thm-ch11-all-degree-peter-weyl-orthonormal].

@@ -369,6 +369,28 @@ $$
 :::
 
 
+::: {.example #ex-ch11-three-adic-pole title="锚点分母含三因子时的权重障碍"}
+沿用 $x=4w^2=28\kappa$ 与 $L(X^k)=7^k C_k$。取四个互异的有理标量平方值 $a,b,c,d$，设 $R(u,v,r)=L(X(X-u)(X-v)(X-r))/L((X-u)(X-v)(X-r))$，并取 $e_1=R(a,a,b)$、$e_2=R(a,a,c)$。假定比值有定义，两个五节点支撑 $\{e_i,a,b,c,d\}$ 各自的节点互异。若 $v_3(a)=0$ 而 $v_3(b)<0$，第一个求积公式在 $b$ 处的权重与第二个公式在 $a$ 处的权重不能同时为零。这里 $v_3$ 记有理数的三进赋值。
+
+令 $A_j(u,v)=L(X^j(X-u)(X-v))$，取 $s=1/b$，并设
+$$
+\begin{aligned}
+E&=sA_1(a,a)-A_0(a,a), & N&=sA_2(a,a)-A_1(a,a),\\
+T&=A_1(a,a)-cA_0(a,a), & U&=A_2(a,a)-cA_1(a,a),\\
+V&=EA_1(a,c)-NA_0(a,c), & W&=EA_2(a,c)-NA_1(a,c).
+\end{aligned}
+$$
+于是 $e_1=N/E$，$e_2=U/T$。第一个权重为零意味着 $L((X-e_1)(X-a)(X-c)(X-d))=0$，清去分母得 $Vd=W$。令 $Q_j=L(X^j(sX-1)(X-c))$。把第二个权重的零值方程乘以 $TV$，再代入 $Vd=W$，得
+$$
+P(c)=TVQ_2-(UV+TW)Q_1+UWQ_0=0.
+$$
+这个三次式的系数属于 $\mathbb Z[a,s]$。因为 $a,b$ 是有理平方，$a\equiv1\pmod3$ 且 $s\equiv0\pmod9$。代入五个 Haar 矩，得 $P(c)\equiv1+c+2c^3\pmod3$。三个有限剩余类的函数值均为一。齐次化后，最高次系数二还排除了射影点 $[1:0]$，从而覆盖分母可被三整除的有理根。这个障碍对 $b$ 的任意负三进赋值都成立。
+
+例如，范数平方为七的四元数 $(5,1,1,1)/2$ 与 $(43,1,15,65)/30$ 给出 $a=25$、$b=1849/225$，其赋值分别为零与负二。若改取可被三整除的三进整数平方 $a$，则 $a\equiv0\pmod9$，同一个三次式化为 $3+3c+4c^2+5c^3\pmod9$。唯一的剩余根为 $c\equiv7\pmod9$，它是模三单根，故提升为唯一的三进根。其有理性与原权重方程的其余约束仍待判定。
+:::
+
+
+
 ## 11.4 交互实验台与迈向二次代数扩张的边界 {#sec-ch11-interactive-haar-lab}
 
 在下面这座交互实验卡中，读者可以在紫色三元球面上拖动琥珀色保真度层级 $\kappa$，并在抽屉控件中切换单项式指数 $(a, b, c, d)$ 与特征核对 $(\chi_i, \chi_j)$，实时核对无 $\pi$ 阶乘比 $H(a, b, c, d)$、[@thm-ch11-haar-kappa-moment-succ] 的卡塔兰矩递推律 $\mathbb{E}[\kappa^{k+1}] = \frac{2k+1}{2(k+2)}\mathbb{E}[\kappa^k]$，以及作为 [@thm-ch11-all-degree-peter-weyl-orthonormal] 低阶切片的 [@thm-ch11-peter-weyl-chi012-orthonormal] $3 \times 3$ 单位正交格拉姆表。
