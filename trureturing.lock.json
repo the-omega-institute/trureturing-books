@@ -30633,6 +30633,32 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/Lib/ClassField/HeckeCharacter/LevelModulus.IsTameFor.inv": {
+      "module": "D5/S3/Zeros/GRH/Lib/ClassField/HeckeCharacter/LevelModulus",
+      "name": "IsTameFor.inv",
+      "kind": "theorem",
+      "statement_id": "sha256:389c045918b285fe30423ada1cb3702331e073c1dbb60e2e10a061dc3a305204",
+      "line": 102,
+      "signature": "lemma IsTameFor.inv {E : Type} [Field E] [CMType E] {𝔪 : Modulus E} {ν e χ} (h : IsTameFor 𝔪 ν e χ) : IsTameFor 𝔪 ν⁻¹ (-e) χ⁻¹",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/Lib/ClassField/HeckeCharacter/LevelModulus.IsTameFor.mul": {
+      "module": "D5/S3/Zeros/GRH/Lib/ClassField/HeckeCharacter/LevelModulus",
+      "name": "IsTameFor.mul",
+      "kind": "theorem",
+      "statement_id": "sha256:389c045918b285fe30423ada1cb3702331e073c1dbb60e2e10a061dc3a305204",
+      "line": 106,
+      "signature": "lemma IsTameFor.mul {E : Type} [Field E] [CMType E] {𝔪 : Modulus E} {ν e χ} (h : IsTameFor 𝔪 ν e χ) {μ d} (a : μ.HasWeight d 1) : IsTameFor 𝔪 (ν * μ) (e + d) χ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/Lib/SiegelWeil/RallisInner/SharpData.inner_product_formula": {
       "module": "D5/S3/Zeros/GRH/Lib/SiegelWeil/RallisInner/SharpData",
       "name": "inner_product_formula",

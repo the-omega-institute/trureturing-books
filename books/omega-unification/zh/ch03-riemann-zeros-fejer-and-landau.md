@@ -168,7 +168,27 @@ $$
 
 上述体积下界的算术输入可由一条短链明确。[附录 B 的行列式高度界](appendix-b.md#thm-ou-appb-volume-height)把所有复共轭下的 Gram 界与各素数处的整性接成高度界，再与反向体积比的高度界相乘，对恒等族 $1$ 使用乘积公式，得到 Theorem C。其中 jet 的同一个归一化因子先于所有素数与局部嵌入选定，再经逆 Hecke 值比与比较形式进入高度界；它所承担的 $F(p)$、阶乘与分母代价，不随目标特征取平凡而消失。这也区分了两种简化任务：Brox（2026 年 11 月 26 日）的固定模数素数定理归约与 Rubinstein v1.5（11 月 27 日）的纲要为解析终局提供简化方向；上述约 $76\,000$ 行紧凑版的算术高度输入仍须逐项保留或另证可替代。
 
-同一外部模块中的 `LValueData.inner_trivialLift_self_eq_L` 在规定的特征与偶数目标秩下，把来自 $U(1)$ 的提升范数平方写为整数点 $k>1$ 处的 CM 域 Hecke $L$-值及显式因子；这类特殊值恒等式没有给出一般 Hecke $L$-函数的全部零点位置。因此，theta 提升的 Gram 正性与算术体积控制已有明确机制，但仍不构造以黎曼零点为谱的自伴算子，也不单独构成独立的人类可读 RH 证明。一般 Dedekind、Hecke、Artin GRH 与零点单重性仍各需新的论证。
+**为什么辅助扭曲必须经得住取幂？** 提升链逐次使用 $\vartheta^j$，所以还要防止局部特征在某一步变平凡、丢掉分歧处。先看两种保持同一模数的运算。
+
+::: {.theorem #thm-ou-ch03-tame-support-stability title="固定模数下的驯特征运算" lean="D5/S3/Zeros/GRH/Lib/ClassField/HeckeCharacter/LevelModulus.IsTameFor.inv D5/S3/Zeros/GRH/Lib/ClassField/HeckeCharacter/LevelModulus.IsTameFor.mul"}
+设 $E$ 为带库中 `CMType` 结构的域，$\mathfrak m$ 为其模数，$\nu,\mu$ 为 $U(1)$ 的自守特征，$e,d:\operatorname{InfinitePlace}(E)\to\mathbb Z$ 为权，$\chi$ 为剩余环上的乘法特征。假设 $\operatorname{IsTameFor}(\mathfrak m,\nu,e,\chi)$：$\mathfrak m$ 的处集非空，$\nu$ 的驯部分恰在这些处非平凡，且 $\chi$ 是相应的剩余特征之积。则
+
+$$
+\operatorname{IsTameFor}(\mathfrak m,\nu^{-1},-e,\chi^{-1}).
+$$
+
+若另有 $\mu.\operatorname{HasWeight}(d,1)$，即 $\mu$ 的驯部分处处平凡，则还有 $\operatorname{IsTameFor}(\mathfrak m,\nu\mu,e+d,\chi)$。
+:::
+
+::: proof
+求逆保留每个局部特征的非平凡性；乘以驯部分为 $1$ 的特征保留原有驯部分。权与剩余特征按相应运算变化。完整证明由 Lean 内核检查。
+:::
+
+取幂则要检查局部阶。[紧凑版的 `MFoldTwist`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/LValueRatio.lean#L25)要求 $\psi_w^j\ne1$ 对每个 $w\in Q$ 与 $1\le j\le m$ 成立；`powTwist` 才能沿用同一个 $Q$。以下为手工推导（`ARGUED`）：若 $\psi_w$ 的有限阶为 $r_w$，这个条件恰为每个 $r_w>m$，因为 $\psi_w^j=1$ 当且仅当 $r_w\mid j$。例如 $3$ 生成 $\mathbb F_7^\times$，令 $\psi(3^a)=e^{2\pi ia/3}$，得到导子为 $7$ 的三阶狄利克雷特征。其三次幂为模 $7$ 的主特征，最小导子为 $1$；因此当 $m\ge3$ 时，它不能在原分歧处集上充当这样的多重扭曲。这是局部阶条件的算例，不是对完整 `Data` 的反例。平凡扭曲则取 $Q=\varnothing$，条件为空，始终允许。
+
+保住分歧处仍须另付同余代价。[`IsFitFamily`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean#L250)还要求每个 $\iota$ 的等级范数与 $\ell$ 互素；对每个提升指标 $j$，存在素数预算 $\gamma_{j,\ell}$，对所有 $\iota$ 共用，并使 $\sum_{\ell\in T}\gamma_{j,\ell}\le B_0=\operatorname{budget}/(mk)$ 对每个有限素数集 $T$ 成立，并同时控制提升像与秩一特殊值线的 `DenominatorLe`。后者按受测整形式的投影配对行列式定义，上界为 $\exp(\dim Z\cdot\operatorname{rank}W\cdot\gamma_{j,\ell})$，并非一个不带维数因子的范数界。此外，每个分歧配对的逆特殊值比在两个符号 $s=\pm1$ 下都须有高度上界 $x^{999}$。[`exists_isFitFamily`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean#L20)在完整数据下选择满足这些条件的族；这些分母、高度及存在性陈述在此均属外部源码证据（`EXT-LEAN`），不沿用上方定理的徽章。经典 $\zeta$ 特化与向更一般 Hecke 函数的推广，都须分别核对这些输入。
+
+上述 `CharacterLiftNorm.lean` 中的 `LValueData.inner_trivialLift_self_eq_L` 在规定的特征与偶数目标秩下，把来自 $U(1)$ 的提升范数平方写为整数点 $k>1$ 处的 CM 域 Hecke $L$-值及显式因子；这类特殊值恒等式没有给出一般 Hecke $L$-函数的全部零点位置。因此，theta 提升的 Gram 正性与算术体积控制已有明确机制，但仍不构造以黎曼零点为谱的自伴算子，也不单独构成独立的人类可读 RH 证明。一般 Dedekind、Hecke、Artin GRH 与零点单重性仍各需新的论证。
 
 ### 3.1.2 经典 $\zeta$ 特化仍保留二次素数权重 {#sec-ou-3-1-2-prime-error}
 
