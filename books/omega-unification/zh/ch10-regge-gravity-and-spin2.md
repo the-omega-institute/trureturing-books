@@ -292,6 +292,20 @@ $$
 
 只固定 $\operatorname{tr}(R_2-R_1)=3/10$ 也够，因为 $R_2-R_1\succeq0$ 蕴含 $e^*R_2e\le4/5$。若附加读数为原算例的 $e^*I_2e=-2/5$，右边至多为零。于是迹谱支撑在 $x=1$，并用尽 $R_2-R_1$ 的迹。TT 块在 $R_2-R_1$ 中为零，而其积分核只在 $x=0$ 处为零，故 TT 谱支撑在 $x=0$。两个支撑不交，矩阵谱的正性迫使交叉块为零。再由 $R_1$ 读出两处权 $P/9$、$S$，唯一恢复 $H$。若前三项准确、附加项误差至多为 $\varepsilon$，滤波在壳迹权的锐上确界在小容差下为 $4\varepsilon/3-10\varepsilon^2/9$。固定矩阵增量时此式覆盖 $0\le\varepsilon\le9/20$，只固定增量的迹时覆盖 $0\le\varepsilon\le3/10$。[全部容差的锐界与正谱构造](appendix-a-regge-stability.md#sec-ou-regge-trace-readout-tolerance)
 
+在四维平直线性极限中，设实欧氏曲率协方差旋转协变，具有正的洛伦兹质量谱，允许有限次局域紫外减除，并在两个插入端满足包含接触项的微分 Bianchi 恒等式。把曲率的任一对反对称指标视为二形式 $\omega$，在全部有序三元组上取 $F(x,y,z)=(p(x)+p(y)+p(z))\omega(y-x,z-x)$。展开 $\delta_2F(0,x,y,z)$ 的四项，得到 $(p\wedge\omega)(x,y,z)$，由 Bianchi 恒等式知其为零。取 $p(v)=1$，在 $(0,v,x,y)$ 上代入同一恒等式，得 $\omega=p\wedge\omega(v,\cdot)$。对两对指标各用一次便得 $R=D(p)h$，其中 $D(p)h$ 由 $p_a p_c h_{bd}/2$ 对 $a,b$ 与 $c,d$ 分别交换取交错和得到。[《OMEGA 数学》§9.2 的四项上边缘](https://github.com/the-omega-institute/trureturing-books/blob/d01076093b6a89f08f3a2ec594b89956ade25285/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#L70)
+
+取 $p=t e_0$、$s=t^2$，横向迹 $X=2\sum_{i=1}^3R_{0i0i}=s\operatorname{tr}h_\perp$，其中 $h_\perp$ 是空间块。自旋二投影的扣迹系数在无质量极化平面上为 $1/2$，在有质量静止系中为 $1/3$。$D$ 消去含 $p$ 的纵向项，故延拓后的分子用 $I_3$ 收缩分别给出 $3-9/2$ 和 $3-9/3=0$。按 $h_{\mu\nu}=\phi\eta_{\mu\nu}$ 归一化的零质量标量给出 $9$。
+
+局域接触项从 $s^2$ 起。固定非零 $p$ 后，旋转将横向对称张量分为迹与无迹两块，因此 $k$ 次齐次接触项可写成 $s^{k/2-2}N$，其中 $N=D(\alpha I+\beta\,\delta\otimes\delta)D^\top$，$I$ 为对称张量空间上的恒等算子。旋转 $-I_4$ 排除奇次项。零次或二次项若为多项式，则 $N$ 必须可被 $s$ 整除。在复零模长点 $(1,i,0,0)$，以 $2(R_{0202}-R_{0303})$ 和 $2(R_{0202}+R_{0303})$ 收缩 $N$，分别得到 $2\alpha$ 与 $2\alpha+4\beta$，两者都必须为零。
+
+记双螺旋度与零质量标量的极点权重为 $a,b$，并以 $u=m^2$ 记质量变量。洛伦兹零模长动量 $(1,1,0,0)$ 附近，$2R_{0202}$ 的标量谱系数有正下界，故曲率谱的局部有限性给出 $\rho_0((0,u_*])<\infty$，其中 $\rho_0$ 是正质量标量测度，$u_*>0$ 充分小且固定。于是
+
+$$
+\frac{\langle XX\rangle_E}{s}=-\frac{3a}{2}+9b+9\int_{(0,u_*]}\frac{s}{s+u}\,d\rho_0(u)+O(s).
+$$
+
+即使正质量谱在零处累积，积分也由支配收敛趋于零。因此完整曲率协方差的普通正性要求 $b\ge a/6$。仍须从格点缩放导出满足 Bianchi 恒等式的曲率协方差，并检验分离点外尔协方差的时间反射正性。
+
 然而，在欧氏格点上构造正定希尔伯特空间还需要**时间反射正性**。在 $g = I - J/5$ 的四维单纯形格上，若要求每个四单纯形只跨越相邻两层时间片，忽略正负号后恰有 **$10$ 种**无向原始时间切片 $h(x) = g(v_i - v_j, x)$（$1 \le i < j \le 5$，其中 $v_1,\dots,v_4$ 为坐标基，$v_5 = -\sum_{m=1}^4 v_m$）。对任何保持该层反射对称的非负玻色局域权重，两层法向平移的转移算子精确分解为 $T = AA^\dagger \ge 0$，包含紧支撑及分数次零点面权（[十种时间切片与反射正性](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-simplex-reflection-slices.py)）。反观交叉引力偏振在一维投影动量 $(t+s, t+s, t-s, t-s)$ 下的精确动能 $K = (12 - 2T^2 - TV)/20$（$T = 2\cos t,\; V = 2\cos s$）：它给出正负两支传递根 $a = (-V + \sqrt{V^2+96})/4 > 2$ 与 $b = (-V - \sqrt{V^2+96})/4 < -2$，两点函数 $C_n = c x^{|n|} + d y^{|n|}$（$x > 0,\; y < 0$）在双步偶数片上传递为正且恢复无质量连续传播 $\ell C_n \to (\sqrt{5}/|p|)\exp(-|p|\tau/\sqrt{5})$，但单步半片反射在 $s = \pi/2$ 的八片周期格上显式给出有理负二次型 **$-5/3$**（[交叉偏振传递证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-cross-transfer.py)）。同时，未放大的单份零点规范面权在反射时间切片上具有巨大转移能隙 $a\Delta E > 20.39$，缺乏趋近零能量的传播态。
 
 反射正性也可以直接用格上的一组尺子检验。取时间 $n=y_1-y_2$，在每一片对步长 $(1,1,0,0)$ 的边平方长度扰动求和，再取相邻三片的二阶差分。对每个铰链放一个伯努利标记，并把共轭二次作用的两支负逆等权平均。在三十周期格上，用十二个连续的正侧差分作源，反射矩阵在每个 $0<\eta\le1/250$ 都有六个正方向和六个负方向，其中 $\eta$ 是角亏方差项的系数。原系数约为 0.0036932，落在这个区间内。即使只看这些守恒边源，这一具体传播核也无法给所选时间切片定义正的反射内积。直接读一个同片三角铰链的角亏，在十六周期格也得到严格的负反射量。格上的五个生成向量可任意置换，因而十种相邻层原始时间切片都能读到相应负方向。[有限格的反射矩阵与惯性复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b84ff28160734a6bfe71fa378b9d1808cfd3d9fa/experiments/ch39-omega-research/replay/ch39-regge-reflection-inertia.py) · [角亏复算](https://github.com/the-omega-institute/trureturing-experiments/blob/127310b717a4a17ad14b7f998c28743b83d38d55/experiments/ch39-omega-research/replay/ch39-regge-hinge-time-reflection.py) · [十种切片的整数等距](https://github.com/the-omega-institute/trureturing-experiments/blob/35748ba7e5b2ae9157bebc8ce8c3ff90c0b2dd3c/experiments/ch39-omega-research/replay/ch39-regge-ten-reflection-sources.py)
