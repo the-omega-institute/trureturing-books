@@ -325,6 +325,13 @@ p'(s_i)H_{ij}p'(s_j)=\frac{(-1)^{k-1}}2(s_i-s_j)^2J(-s_i-s_j).
 $$
 This diagonal congruence also holds on the zero diagonal. The five-group determinant above already gives a nonzero example for $k=5$. For $k\ge6$, let three distinct positive samples tend to zero and the other samples tend to positive infinity. Divide $J$ by the product of the negatives of those distant samples so that its coefficientwise limit is $X^3$. Up to a nonzero constant, the resulting limit on any six slopes is the matrix obtained by evaluating $(s-t)^2(s+t)^3$ on pairs of slopes. In the monomial basis $1,s,\ldots,s^5$ the coefficient matrix is antidiagonal with entries $1,1,-2,-2,1,1$. The two square Vandermonde matrices are invertible, so the minor stays nonzero for suitable finite distinct samples.
 
+For a parabolic arrangement with $k\ge6$, every set of $k-2$ eligible backgrounds suffices. Put $E(s,t)=(s-t)^2J(-s-t)$ and take the remainder modulo $p$ in each variable. This preserves the evaluation matrix and gives a coefficient matrix with degrees below $k$ in both variables. The evaluation matrix is the coefficient matrix multiplied on both sides by invertible Vandermonde matrices. Taking remainders changes only the pure powers $s^k$ and $t^k$. When both indices are in $1,\ldots,k-1$, the coefficients with index sum greater than $k$ vanish, and the coefficients with sum $k$ come from the highest homogeneous term. Up to a common sign, the coefficient of $s^jt^{k-j}$ is
+$$
+\binom{k-2}{j}-2\binom{k-2}{j-1}+\binom{k-2}{j-2}
+=\binom{k}{j}\frac{(k-2j)^2-k}{k(k-1)}.
+$$
+Keep the rows with nonzero antidiagonal entries and their matching columns. Reversing those columns gives a triangular matrix with nonzero diagonal. If $k$ is nonsquare, its order is $k-1$. If $k\ge6$ is square, then $k\ge9$ and at most two indices are removed, leaving order at least $k-3$. Both cases force the rank of $H$ above four. The rank bound uses only the leading coefficient of $J$.
+
 For general spectral lines, the intersection formula makes the minors rational functions of the parameters. These examples show that the numerator of at least one required minor is a nonzero polynomial. Its zero set has empty interior and measure zero. For a parabolic arrangement with $k\ge6$, the argument holds for every fixed set of distinct nonzero slopes. The samples can therefore be chosen in arbitrarily small positive intervals where the spectrum is positive, avoiding intersections of the group diagonals.
 
 ## Four-point certificates for near-minimizing cutoff measures {#sec-ou-appa-cutoff-contact}
