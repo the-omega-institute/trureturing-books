@@ -627,6 +627,47 @@ Let $n_j$ be the difference in the pair counts at offset $\delta_j$, with the hi
 
 At the strict threshold $\delta>\delta_4$, sum $e^{i\lambda\gamma}$ over the selected zeros to the right of the critical line. Divide its absolute value by the total number of reflected pairs, assuming at least one pair in the window. The maximum is $10741514625/37594727653$, strictly between $0.2857186444$ and $0.2857186445$. Set $f_j=\mathbf{1}_{j>4}$. The certificate gives a polynomial $p$ in the span of $1,x,x^3,x^5$ for which $|f_j-p(x_j)|$ at all nine nodes is at most this fraction. The zero moments let us subtract $\sum_j n_j p(x_j)$ inside the numerator $\left|\sum_j n_j f_j\right|$. The pair count is at least $\sum_j|n_j|$, which gives the upper bound. An integer configuration supported at $j=2,4,5,7,9$ attains the bound because the error at each occupied node has the required magnitude and the sign of $n_j$. The fraction applies to this finite model on the prescribed grid and two heights. [Integer configuration, dual coefficients, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7252159013)
 
+### Pair counts needed to attain the sharp bound on integer grids {#sec-ou-3-2-integer-grid-gcd}
+
+In the same finite synthetic spectrum, take $x_j=1+j/t$ for any integer $t\ge32768$. Use each offset at only one height and cancel the weighted corrections at the four odd harmonics $\lambda,3\lambda,5\lambda,7\lambda$. At the strict cuts $j>4$ and $j>5$, the signed pair counts that maximize the absolute normalized reading have supports $\{1,2,4,5,7,9\}$ and $\{1,3,5,6,8,9\}$, respectively. Exchanging the two heights reverses all the signs. At each cut, order the rows of $((t+j)^m)_{m,j}$ by $m=0,1,3,5,7$ and its columns by increasing $j$ in the support. Delete each column in turn and divide each of the six minors by the common coefficient factor $20160$. Write the resulting polynomials as $p_{k,i}(t)$, where $k$ indexes the cut and $i$ the deleted column. Define
+
+$$
+G_k(t)=\gcd_i p_{k,i}(t),\qquad
+N_k(t)=\frac{\sum_i p_{k,i}(t)}{G_k(t)}.
+$$
+
+Here $N_k(t)$ is the smallest number of reflected pairs that attains the maximum. The Chebyshev recurrence turns the equal pair totals and the four cancellations into the five moment conditions. With fixed signs and normalization, a vertex occupies at most six nodes. Set $s=1/(t+5)$ and use the powers $(1+(j-5)s)^m$ in the matrix. Each five-column minor has the common factor $s^{10}$. After division, the minors and the denominators of the candidate readings are positive. Cross-multiply the readings on the displayed supports against the other supports and sign choices. Bounding the absolute contribution of the nonconstant terms on $0<s\le1/32773$ gives positive differences. The maximizing weights therefore lie along the unique direction given by the alternating cofactors. Division by $G_k(t)$ gives the primitive integer counts in that direction.
+
+In this exact integer calculation (`CERT`), both functions $G_k$ have least period
+
+$$
+L=64\cdot729\cdot25\cdot7\cdot11\cdot109=9789595200.
+$$
+
+The factor $2^2\cdot3^2\cdot5$ is present in $G_4(t)$ throughout. Each row gives all the residues for which the indicated prime power divides $G_4(t)$. These rows and the constant factors exhaust the possible prime powers in $G_4(t)$.
+
+| Factor | Residues of $t$ |
+| --- | --- |
+| $2^3$ | $0,1,2\pmod{4}$ |
+| $2^4$ | $1,4,5,6\pmod{8}$ |
+| $2^5$ | $1,5,9,12,13,14\pmod{16}$ |
+| $2^6$ | $13\pmod{16}$ |
+| $2^7$ | $29\pmod{32}$ |
+| $2^8$ | $61\pmod{64}$ |
+| $3^3$ | $0,2,8\pmod{9}$ |
+| $3^4$ | $8,18,20\pmod{27}$ |
+| $3^5$ | $72\pmod{81}$ |
+| $3^6$ | $153\pmod{243}$ |
+| $3^7$ | $153\pmod{729}$ |
+| $5^2$ | $22\pmod{25}$ |
+| $7$ | $6\pmod{7}$ |
+| $11$ | $4\pmod{11}$ |
+| $109$ | $5\pmod{109}$ |
+
+For $G_5(t)$, evaluate the same table at $-t-10$ and keep the constant factors. This substitution is for the residue calculation. The supports correspond under $j\mapsto10-j$. The substitution sends a column's base to $-(t+10-j)$. The row exponents sum to $16$ and reversal of five columns uses $10$ swaps, so the minors keep their signs. For instance, $G_4(32768)=1080$ and $G_5(32768)=10800$.
+
+To check the table, apply the extended Euclidean algorithm to the first set of polynomials $p_{4,i}$ over the rationals and clear denominators. This gives the constant $2^{14}3^{12}5^2\cdot7\cdot11\cdot109$ as an integer polynomial combination of the six polynomials. Their gcd at any integer divides that constant. For each prime $p$ in the constant, start with the unique residue modulo $1$. From a common root $r$ modulo $p^a$, try every $r+d p^a$ with $0\le d<p$ and retain those for which all six values are divisible by $p^{a+1}$. The recurrence includes residues divisible by $p$. For each prime, the highest divisibility condition in the table is a single class modulo its period factor. Every period of $G_4$ must thus be divisible by all six moduli, and their product is a period of the entire table. Reflection gives the same least period at the other cut. The periodic quantity is the divisor used to obtain primitive counts. The numerator of the minimum pair count still depends on the grid.
+
 For the actual zeta spectrum, one can study the smooth bulk integral directly to bound the weight correction at a specified frequency. A sharp-threshold bound also needs control of how the phase depends on the size of the offset. The collision estimate in the next section requires control of ordinate sums across a frequency band that grows with height. [Reflected construction, endpoint derivation, and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240037839)
 
 ## 3.3 Periodic Phase Deficits, Landau Window Transfer, and the $1/\sqrt{\pi}$ Collision Limit {#sec-ou-3-3}
