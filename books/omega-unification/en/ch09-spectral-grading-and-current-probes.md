@@ -28,7 +28,7 @@ The sharpest denouement of Volume III unfolds on the joint witness zero **#2,306
   - **Orthogonal auxiliary currents.** With the common scalar exchange kernel of this extension, orthogonal sources cancel the dimension-six exchange term. Extending this cancellation to all-orders baryon triality requires the exact symmetry conditions in Section 9.4.3.
   - **Parallel auxiliary currents.** Aligning the two sources produces a nonzero dimension-six $QQQL$ term with a dimensionless Wilson factor of at least approximately $0.03144$.
 
-The joint zero matches the 105-winding vacuum, all three physical windows and part-per-million CKM observables, while admitting these two UV extensions with different dimension-six exchange coefficients.
+The joint zero passes all three physical windows. Its 105-winding action lies $4.857224 \times 10^{-8}$ above the free minimum at the same height. The relative deviations of $|V_{ub}|^2$ and signed $J$ from their reference values are both below two parts per million. On this background, the two UV extensions give different dimension-six exchange coefficients.
 
 The difference between the two branches reduces to one complex number, the overlap $c = g_L^\dagger g_D$ of the two auxiliary current directions: the orthogonal branch has $c = 0$, the parallel branch has $|c| = 1$, and a one-dimensional auxiliary space realizes only the latter. With the common scalar kernel, $c$ determines the orientation dependence of the exchange term.
 
