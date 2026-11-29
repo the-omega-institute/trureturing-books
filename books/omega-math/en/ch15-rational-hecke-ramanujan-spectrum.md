@@ -388,6 +388,28 @@ Between its first and last steps, a first-return walk follows a Dyck path of sem
 Any graph walk of length at most $176$ that closes reduces to the empty walk by cancelling immediate reversals. A nonempty reduced closed walk would contain a cycle no longer than the walk. The lifts to the covering tree are therefore closed, and the normalized adjacency trace agrees with the tree moments to the required order. The negative expectation forces spectral mass in the union of the two intervals and bipartite symmetry gives an eigenvalue in each. The certificate uses only the matching moments and reflection symmetry.
 :::
 
+::: {.example #ex-ch15-hecke-characteristic-envelope title="Bounding a Window Endpoint with Two Tree Trace Moments"}
+Let a connected six-regular bipartite graph have $N=2m\ge2000$ vertices and normalized second and fourth adjacency trace moments $6$ and $66$. Suppose that all squared eigenvalues outside the trivial pair $\pm6$ are at most $20$. Put $\alpha=121/1600$ and take any squared eigenvalue $y_i$ in $[0,\alpha]$.
+
+Bipartite symmetry gives the adjacency characteristic polynomial the form $R(x^2)$, where $R$ is a monic integer polynomial with roots $y_j$ counted with multiplicity. The integer $1600^mR(\alpha)$ is congruent to $121^m$ modulo $1600$, so its absolute value is at least $1$. To bound its factors other than $1600(\alpha-y_i)$, put
+$$
+f(y)=\log\frac{1600y+121}{7921},\qquad r=\frac{27}{7}.
+$$
+Let the quadratic $H$ have the same value and derivative as $f$ at $r$ and the same value at $20$. Since $f'''>0$, the interpolation remainder on $[0,20]$ has the sign of $(y-r)^2(y-20)$, so $f\le H$. The two nodes $r,20$ with weights $98/113,15/113$ have mean $6$ and second moment $66$. Thus, summing over all $y_j$, including the trivial square $36$, gives
+$$
+\frac{1}{m}\sum_j H(y_j)=\frac{98f(r)+15f(20)}{113}<-\frac{1}{100}.
+$$
+For the last inequality, compare integer powers of the rational numerators and denominators to check $\exp(98f(r)+15f(20))<(1-1/100)^{113}$. To check the cost of deleting terms, put $t=(y-r)/(20-r)$. Then
+$$
+H(y)=(1-t^2)f(r)+t^2f(20)+(20-r)f'(r)t(1-t).
+$$
+The brackets $-24/100<f(r)<-22/100$ and $139/100<f(20)<141/100$ show that $H$ is concave and that $H(0),H(20),H(36)$ all exceed $-2$. Omitting $H(y_i)$ and $H(36)$ costs less than $4$. Restoring the actual trivial factor adds $\log(57479/7921)<3$. Since $m/100\ge10$ and $|1600y-121|\le1600y+121$, the product of the $m-1$ factors other than the target is less than $7921^{m-1}$. Therefore
+$$
+\alpha-y_i>\frac{7921}{1600}\,89^{-N}.
+$$
+The two tree trace moments determine the average of the quadratic, and the integer adjacency characteristic polynomial turns that control into an excluded interval at the window endpoint.
+:::
+
 ::: {.example #ex-ch15-hecke-window-moment-lifting title="Finite Tree Moments and a Hecke Spectral Window"}
 The free group in Chapter 14 has three free generators. Its Cayley graph with these generators and their inverses as edge labels is a six-regular tree. Let $t_j$ count root return walks of length $2j$ on that tree. A six-regular bipartite graph of girth at least $108$ has the same normalized adjacency moments as the tree through order $106$. Consider the closed radius-$1/8$ window about the spherical shell eigenvalue $-2/5$. Those moments, together with the Ramanujan band and mass $1/N$ at each of $\pm6$, allow a window with mass only $8/N$.
 
