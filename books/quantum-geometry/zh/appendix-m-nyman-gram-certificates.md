@@ -235,6 +235,60 @@ $$
 
 因此，对前述缩放误差下极限有限的试探，沿维数趋于无穷的序列认证 $\mathcal E_{N_j}\to0$ 就足够保留尖锐可达上界，不需要计算 $P_N\chi$。这里没有给出与维数无关的谱隙：$g,\ell,\sigma$ 可能缩小，Gram 包络误差还会被候选系数与换基放大，这些因素均须保留在精度预算中。Gram 认证阶段使用有理对数包络；配平后的试探误差证书才没有对数项。这些残差与包络公式仍是手工推导，未另经 Lean 核验。
 
+**直接认证归一化尾方向（手工推导）。** 配平只使用 $u_K/\alpha_K$，所以也可直接认证这个方向，而不先逼近未归一化的 $u_K$。在 $1\le K\le N$ 内简记 $T=T_K$、$G=G_K$、$a=a_K$，并令内区间 Gram 矩阵为
+
+$$
+H_0=\left[\int_0^1\rho_k(x)\rho_l(x)\,dx\right]_{k,l\le K},
+\qquad G=H_0+aa^{\top}.
+$$
+
+后一等式精确保留 $(1,\infty)$ 上的公共倒数尾。若 $H_0$ 正定，定义 $x=H_0^{-1}a$、$\nu=a^{\top}x>0$，则
+
+$$
+G^{-1}a=\frac{x}{1+\nu},\qquad
+\alpha_K=\frac{\nu}{1+\nu},\qquad
+w_*:=\frac{u_K}{\alpha_K}=\frac{Tx}{\nu}.
+$$
+
+确实，$Gx=(1+\nu)a$，再代入投影公式即可。这也表明 $w_*$ 是 $V_K$ 中尾矩为 $1$ 的唯一最小范数方向：对任意 $a^{\top}b=1$，有 $\|Tb\|_2^2=1+1/\nu+\|Tb-w_*\|_2^2$，因为 $b-x/\nu$ 与 $x$ 在 $H_0$ 内积下正交，且其倒数尾为零。
+
+取有理向量 $r$，只要求实际有理尾矩 $s=a^{\top}r\ne0$；令 $\widehat w=Tr/s$，并任选有理数 $\tau$。写 $e=H_0r-\tau a$，则有精确恒等式
+
+$$
+\begin{aligned}
+\|\widehat w-w_*\|_2^2
+ &=\frac{1}{s^2}\left(e^{\top}H_0^{-1}e
+       -\frac{(a^{\top}H_0^{-1}e)^2}{\nu}\right)\\
+ &\le\frac{e^{\top}H_0^{-1}e}{s^2}.
+\end{aligned}
+$$
+
+**证明。** 令 $z=H_0^{-1}e$，则 $r=\tau x+z$、$s=\tau\nu+a^{\top}z$，故 $r/s-x/\nu=(z-(a^{\top}z)x/\nu)/s$。括号内是 $z$ 在 $H_0$ 内积下垂直于 $x$ 的分量。差向量的尾矩为零，因此全空间 Gram 二次型等于内区间二次型；正交分解给出上式。$\square$
+
+这给出完全有理的充分检查。沿用断点包络 $|G-\widehat G|\le E$，令 $\widehat H_0=\widehat G-aa^{\top}$，于是同一个 $E$ 包络内矩阵误差，$\delta_G=\max_i\sum_jE_{ij}$ 也不变。若有理数 $g_0>0$ 满足 $\widehat H_0-(g_0+\delta_G)I\succeq0$（可用精确有理 $LDL^{\top}$ 分解认证），便有 $H_0\succeq g_0I$。定义
+
+$$
+\begin{aligned}
+U_0&=\sum_i\left(
+ |(\widehat H_0r-\tau a)_i|+(E|r|)_i\right)^2,\\
+\mathcal D_K&=\frac{U_0}{g_0s^2},&
+\|\widehat w-w_*\|_2^2&\le\mathcal D_K.
+\end{aligned}
+$$
+
+逐项包络先给出 $\|e\|_{\ell^2}^2\le U_0$，再用 $H_0^{-1}\preceq g_0^{-1}I$ 即得。检查不需要计算 $x,\nu$ 或目标矩；$s$ 可以为负。任选 $\tau$ 是因为归一化消去了沿 $x$ 的分量；同时将 $(r,\tau)$ 乘以任意非零有理数，$\widehat w$ 与 $\mathcal D_K$ 都不变。谱隙 $g_0$、系数放大的包络项 $E|r|$ 及实际分母 $s^2$ 仍不可省略。
+
+对原有理试探 $v\in V_N$，令 $\widehat Bv=v-S(v)\widehat w$，则其系数仍为有理数且尾矩精确为零。当 $\chi\in\mathcal V$ 时，由三角不等式与 $|S(v)|\le\sqrt{R(v)}$，
+
+$$
+\sqrt{R(\widehat Bv)}
+\le\left(\sqrt{\frac{\alpha_\infty}{\alpha_K}}
+             +\sqrt{\mathcal D_K}\right)\sqrt{R(v)}.
+$$
+
+不假设 $\chi\in\mathcal V$ 时，将根号比值换成 $1/\sqrt{\alpha_K}$ 即得无条件界。于是前述有限缩放下极限的试探只需 $K_j\to\infty$ 与 $\mathcal D_{K_j}\to0$，就保留可达尖锐上界；原断点证书直接应用于系数 $c-S(v)r/s$，其中将 $r$ 补零。这是归一化方向的有限误差认证，未另经 Lean 核验，也未构造原始尖锐试探或证明零点单重性。
+
+
 **从系数条件数到有限截断。** 在维数 $1\le m\le N$ 上应用全预条件检验，取有理数 $0<\eta<1/2$ 且 $U_C/(1-\kappa)\le\eta^2$。它认证 $\|T_mr-u_m\|_2\le\eta$ 以及严格正的有理尾矩 $\gamma=a_m^{\top}r\ge1/2-\eta$。给定有理试探 $v_c\in V_N$，将 $r$ 补零并令 $b=c-S(c)r/\gamma$，则 $S(b)=0$ 精确成立。记 $C_b=1+\|b\|_{\ell^1}$，定义有理预算
 
 $$

@@ -204,6 +204,34 @@ For a direct derivation, $\varepsilon_N\le16/145<20/29$ puts both factors in the
 The largest of the four coordinate errors is $E(u)=(40u^2+42u)/(29(1+u^2))$, which increases strictly for $0<u<1$. The displayed inequality gives $E(1/q)\le\varepsilon_N$, and $q\ge15$. The previous odd integer $q-2$ misses the tolerance, so every feasible parameter satisfies $p/k<1/(q-2)$. For $p\ge2$ this implies $D>2((q-2)^2+1)>(q^2+1)/2$. For $p=1$ and even $k$, we have $D\ge(q-1)^2+1>(q^2+1)/2$. For $p=1$ and odd $k$, we have $k\ge q$, with equality of denominators exactly at $k=q$.
 :::
 
+::: {.example #ex-ch08-cayley-primitive-shared-denominator title="Least shared denominator at a primitive rational circle point"}
+The preceding example starts with the truncation tolerance at $P=(21+20i)/29$ and finds the least shared denominator. To let the target vary, start instead with a denominator budget and minimize the error. Take positive integers $a,b,h$ with $a^2+b^2=h^2$ and $\gcd(a,b,h)=1$. Put $P=(a+bi)/h$, $m=\min(a,b)$, $M=\max(a,b)$, and $C(u)=(1-u^2+2iu)/(1+u^2)$. Require two distinct rational unit factors $z,w$ with $zw=P^2$. Their shared denominator is the least positive integer that clears all four coordinates. The error is the largest absolute coordinate deviation from $P$ across the two factors.
+
+A budget $B<h$ admits no pair. For $B\ge h$, take the largest positive odd integer $q$ with $h(q^2+1)/2\le B$. The unique minimizing unordered pair is $\{PC(1/q),PC(-1/q)\}$. Its error and shared denominator are
+
+$$
+E_B=\frac{2(m+Mq)}{h(1+q^2)},\qquad d=\frac{h(q^2+1)}{2}.
+$$
+
+Primitivity and the square identity make $a,b,h$ pairwise coprime, and reduction modulo $4$ shows that the legs have opposite parity, so $h$ is odd. The imaginary part $2ab/h^2$ of $P^2$ is reduced, so every shared clearing denominator $d$ satisfies $h^2\mid d^2$ and hence $h\mid d$. The two relative factors are unit points whose product is one, so they are conjugates. Write them as $z/P=(R+iS)/D$ and $w/P=(R-iS)/D$, with $\gcd(R,S,D)=1$ and $D>0$. Reducing $R^2+S^2=D^2$ modulo $4$ makes $D$ odd. For $d=hj$, the expressions $d(z+w)=2j(a+bi)R/D$ and $d(z-w)=2ij(a+bi)S/D$ have integer coordinates. Since $\gcd(a,b)=1$, it follows that $D\mid 2jR$ and $D\mid 2jS$, and then $D\mid j$. Conversely, $hD$ clears all four coordinates, so it is the least shared denominator.
+
+Distinctness excludes the relative points $1$ and $-1$. Interchange the factors if needed so that $S>0$. Then $u=S/(D+R)$ gives $z/P=C(u)$. Write $u$ as the reduced fraction $u=p/k>0$. The common divisor of $k^2-p^2,2kp,k^2+p^2$ has no odd prime factor, and reduction modulo $4$ gives a factor of exactly $2$ when both $p,k$ are odd. Thus $D=(k^2+p^2)/2$ when both are odd and $D=k^2+p^2$ when they have opposite parity. For $u\ne1$, the larger of $p,k$ is at least $2$, or at least $3$ when both are odd. Thus $D\ge5$, leaving only the pair $\{iP,-iP\}$ with $q=1$ when $h\le B<5h$.
+
+Set $A=2u^2/(1+u^2)$ and $L=2u/(1+u^2)$. The coordinate deviations maximized over both factors are $(aA+bL)/h$ and $(bA+aL)/h$. For $0<u\le1$, we have $L\ge A$, so the larger deviation is $(mA+ML)/h$. On this interval $A$ is strictly increasing and $L=2/(u+1/u)$ is increasing, so the error is strictly increasing. For $u>1$, we have $A>1$, giving error greater than $M/h$. At $B\ge5h$, the feasible $u=1/3$ has error $(m+3M)/(5h)<M/h$, so the minimum lies in $0<u\le1$.
+
+Here $q\ge3$ and $B/h<((q+2)^2+1)/2$. If $p/k\le1/q$ with $p\ge2$, then $k\ge pq$, giving $D\ge2(q^2+1)>((q+2)^2+1)/2$. If $p=1$ and $k$ is even, then $k\ge q+1$, giving $D\ge(q+1)^2+1>((q+2)^2+1)/2$. If $p=1$ and $k$ is odd, the budget gives $k\le q$ directly. Thus $1/q$ is the smallest feasible parameter and gives the error $E_B$.
+
+Now use the truncation error as the tolerance. Put $t=b/(h+a)$, so $0<t<1$ and $C(t)=P$. The finite sum $J_N(t)=1+2\sum_{j=1}^N(it)^j$ satisfies $J_N(t)-P=-2(it)^{N+1}(1+it)/(1+t^2)$, so its maximum coordinate error for $N\ge2$ is $\varepsilon_N=2t^{N+1}/(1+t^2)$. To fit both factors within this tolerance, take the smallest positive odd integer $q$ satisfying
+
+$$
+h\varepsilon_N(q^2+1)\ge 2(m+Mq).
+$$
+
+The least shared denominator is then $h(q^2+1)/2$.
+
+For example, at $t=3/4$ we have $P=(7+24i)/25$. The order-2 and order-3 tolerances $27/50$ and $81/200$ both lie between the error $127/325$ at $q=5$ and the error $79/125$ at $q=3$. Both orders therefore require a least shared denominator of $325$, attained by $\{(-36+323i)/325,(204+253i)/325\}$. One factor has negative real coordinate. The order-4 tolerance $243/800$ lies between the error $7/25$ at $q=7$ and the error $127/325$ at $q=5$, raising the least shared denominator to $625$.
+:::
+
 ::: {.example #ex-ch08-cayley-half-truncation title="Truncation error table at $\eta = 1/2$ mapping to $(3/5, 4/5)$"}
 At $\eta = \frac{1}{2}$, the untruncated zero-axiom rational Cayley map ([@thm-ch08-cayley-circle-unit], $p = 1, q = 2$) lands directly on the exact Pythagorean rational point $\bigl(\frac{3}{5}, \frac{4}{5}\bigr)$ with zero error. Evaluating instead the canonical degree-$\le N$ polynomial representatives $U_N(\eta)$ and $V_N(\eta)$ of the $J_N(\mathbb{Q})$ congruence at the nonzero point $\eta = \frac{1}{2}$ (evaluation at a nonzero point does not factor through the quotient ideal) produces alternating geometric rational errors across $N = 2, 4, 6, 8, 12$ (manual derivation):
 

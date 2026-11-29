@@ -7715,6 +7715,14 @@
       "line": 527,
       "signature": "theorem finite_codebook_upper_bound (n : ℕ) (hn : 0 < n) {L ε : ℝ} (hL : 0 < L) (hε : 0 < ε) : ∃ C : Finset (Fin n → ℝ), Adequate n L ε C ∧ C.card ≤ (⌈L * n / (2 * ε)⌉₊) ^ n ∧ (L = 2 * Real.pi → FixedDecoderAdequate n ε C)"
     },
+    "D5/S3/Geometry/ColourfulCaratheodory.colourful_caratheodory": {
+      "module": "D5/S3/Geometry/ColourfulCaratheodory",
+      "name": "D5.S3.Geometry.ColourfulCaratheodory.colourful_caratheodory",
+      "kind": "theorem",
+      "statement_id": "sha256:cee88ecaab0e0abf51b8761d4b1b07f0407e63f2c32f66921ee7c9c232c8a5ef",
+      "line": 157,
+      "signature": "theorem colourful_caratheodory {d : ℕ} (p : EuclideanSpace ℝ (Fin d)) (S : Fin (d + 1) → Set (EuclideanSpace ℝ (Fin d))) (hS : ∀ i, p ∈ convexHull ℝ (S i)) : ∃ f : Fin (d + 1) → EuclideanSpace ℝ (Fin d), (∀ i, f i ∈ S i) ∧ p ∈ convexHull ℝ (range f)"
+    },
     "D5/S3/Geometry/FiniteGeometry/SingerTracePlane.result": {
       "module": "D5/S3/Geometry/FiniteGeometry/SingerTracePlane",
       "name": "D5.S3.Geometry.FiniteGeometry.SingerTracePlane.result",

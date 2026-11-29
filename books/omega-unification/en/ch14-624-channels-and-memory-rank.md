@@ -97,6 +97,15 @@ For example, poles $\pm1/2$ each of residue $1/32$ give the same readings $S(1)=
 
 Even if the pole count is known, full rank does not locate the poles. Give $(0,1/2)$ the probability weights $(1/4,3/4)$ and $(1/4,3/4)$ the weights $(3/4,1/4)$. Both families have the first three moments $(1,3/8,3/16)$, yet their third-degree moments differ by $3/128$. For every $r\ge1$, two disjoint rational supports in $[0,1)$ can each have $r$ poles with strictly positive probability weights and agree on $m_0,\ldots,m_{2r-2}$. The next scalar moment $m_{2r-1}$ distinguishes the two families. [Moment collision for equal pole counts](lean:D5/S3/Analytic/GoldenTomography/FinitePronyMomentCollision.finite_prony_moment_collision)
 
+A sweep of the two diagonal port responses, followed by one full matrix reading, can leave the coupling between the ports undetermined. Take poles $-1<a<b<1$ and a real frequency $c>b$ for the full reading. Let $u=\lambda(c-a)$ and $v=\lambda(c-b)$ with $\lambda>0$. The first system has rank-one residues along $(1,1)$ and $(1,-1)$ with diagonal entries $u$ and $v$, respectively. The second has residues $uI_2$ and $vI_2$. Divide each residue by its corresponding $z-a$ or $z-b$ and sum. The diagonal responses agree at every frequency off the poles. At $c$ the first system's off-diagonal entry is $\lambda-\lambda=0$, so the full matrices agree. At any real $z>b$, the first response minus the second has off-diagonal entry
+
+$$
+\lambda\left(\frac{c-a}{z-a}-\frac{c-b}{z-b}\right)
+=\frac{\lambda(b-a)(z-c)}{(z-a)(z-b)} .
+$$
+
+The off-diagonal entry distinguishes the two systems at any other real frequency on that side of the poles. Take $a=-1/2$, $b=1/2$, $c=1$ and $\lambda=1/32$. Both responses equal $I_2/16$ at $1$, and their off-diagonal entries differ by $1/120$ at $2$. With the visible block zero, $B^*B$ is the sum of the residues and $\|B\|^2\le3/32$ in both realizations. Thus the full matrix norm is at most $1/2+\sqrt{3/32}<1$. To reproduce the full response, the rank of the residue $B^*P_tB$ at each pole $t$ bounds the dimension of its hidden eigenspace from below, where $P_t$ is the spectral projection. A Gram factorization with exactly that rank attains the bound at each pole. The two full responses therefore require $1+1=2$ and $2+2=4$ hidden states.
+
 With several visible ports, the three moments are matrices that need not commute. Fix the visible block $A=A^*$ and suppose the readings come from a finite-dimensional self-adjoint strict contraction with hidden block $H$ and coupling $B$ from visible to hidden space. Interpolate the three clock values of $S(z)=B^*(zI-H)^{-1}B$ as $M_0z^2+M_1z+M_2$. We can calculate the minimum hidden dimension directly. Set $Y=(I-H^3)^{-1/2}B$. The same cubic factorization gives $M_j=Y^*H^jY$, so every realization needs at least
 
 $$
@@ -261,6 +270,20 @@ To obtain a minimum realization, compress the tail to the column space of $(xI-D
 In suitable unitary coordinates the minimum tail has block $J$ and coupling $(xI-J)^{1/2}M^{1/2}$. Eliminating the $K$ block from $I\mp H$ and substituting $N=M^{1/2}[I-(y-x)(yI-J)^{-1}]M^{1/2}$ converts strict positivity at both endpoints into the displayed interval. The fractional transformation is invertible, giving a realization for every $N$ inside the interval. Reconstructing $B=p_4(H)^{1/2}U$ retains the four-clock values of $S(\pm1)$, so the visible Schur margins of the full propagation matrix stay strictly positive. Any realization needs at least $\operatorname{rank}G_x=\dim R$ tail states, and the construction attains this bound. The total hidden dimension is $\dim K+\dim R$. [Compression lemma, inverse construction, and endpoints](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7251598113)
 
 In the single-port example above, the first edge weight is $1/2$, the weighted port amplitude is $1/4$, and the gap $7/1760$ at frequency $2$ fixes $M=5/32$. For a one-state tail with diagonal entry $j$, the squared tail edge is $(2-j)5/32$. Strict positivity at the two endpoints holds exactly when $-14/29<j<14/19$. Substitution into the resolvent at frequency $3$ gives the open gap interval $(39/20440,117/47600)$. The original three-pole response has a gap of $13/5670$, corresponding to $j=0$. The 19-site shell additionally requires the constructed coupling to meet its local edge constraints.
+
+With the four clock readings held exact, the fourth moment can approach that of the two-state model. Use the reference poles $\pm1/2$ with four-clock weights $1/32$ each. For $1/2<b\le2/3$, put weight $1/(128b^2)$ at each of $\pm b$ and weight $1/16-1/(64b^2)>0$ at zero. Both moment sequences start with $(1/16,0,1/64,0)$, so the readings at the four roots of $p_4$ agree. The fourth-moment difference is $(b^2-1/4)/64$, which tends to zero as $b$ decreases to $1/2$. The physical residues $p_4(t_j)w_j$ of the three-state model are all positive and sum to $1/16-b^2/64$. Use a zero visible block in both models, put their poles on the hidden diagonal and take the square roots of the physical residues as couplings. Both full matrices have norm at most $2/3+1/4=11/12$.
+
+The normalized resolvent sum $\sum_j w_j/(x-t_j)$ in the three-state model is $1/(16x)+1/[64x(x^2-b^2)]$. Setting $b=1/2$ gives the two-state case. On dividing $p_4(t)/(x-t)$, the cubic part cancels in the response difference because the first four moments agree. This gives, for every real $x>1$,
+
+$$
+\begin{aligned}
+0<S_{\min}(x)-S_b(x)
+&=\frac{(1+x)(x^3-1)(b^2-1/4)}{64x(x^2-b^2)(x^2-1/4)}\\
+&\le\frac{b^2-1/4}{12}.
+\end{aligned}
+$$
+
+The bound uses $(1+x)(x^3-1)\le2x^4$, $x^2-b^2\ge x^2/2$ and $x^2-1/4\ge3x^2/4$. The zero pole stays more than $1/2$ from either outer pole, and its residue tends to zero as $b$ decreases to $1/2$. For any positive absolute tolerance, one can therefore choose a three-pole model that shares the fixed two-pole model's four exact clock readings and lies within tolerance of its response at every real $x>1$. At $b=2/3$ and $x=2$ the response gap is exactly $49/20480$.
 
 One scalar port also admits an exact test at any imaginary frequency $z=i\eta$ with $\eta>0$. Let $\mu$ be the spectral measure of $U=p_4(H)^{-1/2}B$. If the four-clock compression has dimension two, put $Q(t)=\det(tI-T)$. The original and compressed measures have the same integral of the cubic $(Q(z)^2-Q(t)^2)/(z-t)$, and $Q$ vanishes on the compressed spectrum. Hence
 
