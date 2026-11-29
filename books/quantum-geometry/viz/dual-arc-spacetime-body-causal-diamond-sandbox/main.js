@@ -803,7 +803,7 @@
       }
       default: {
         const g = m.penrose;
-        return g.d ? `d = ${g.d} · ♢/ℬ<sub>Ω</sub> ≈ ${fix(BLOAT[g.d - 1].ratio, 4)}×` : `d = ${g.k + 1} → ${g.k + 2}`;
+        return g.d ? `d = ${g.d} · ♢/ℬ<sub>Ω</sub> ≈ ${fix(BLOAT[g.d - 1].ratio, 4)}×` : `d ${g.k + 1} → ${g.k + 2}`;
       }
     }
   }
@@ -1045,7 +1045,7 @@
       N('e1', off([0, 0, 1], 0, 16), '1', 'c-vi');
       N('smooth', off(scale(Rh, -R_WAIST), -24, 22), 'Δw′ = 0', 'c-cy');
       const rc = 2 * wLam(0.5, g.lam);
-      if (g.lam > 0.01) N('corner', off(scale(Rh, -rc), -26, -18), `Δw′ = ${g.lamQ ? fstr(times(whole(-2), g.lamQ)) : approx(-2 * g.lam, 2)}`, 'c-mg');
+      if (g.lam > 0.01) N('corner', off(scale(Rh, -rc), -26, -18), g.lamQ ? `Δw′ = ${fstr(times(whole(-2), g.lamQ))}` : `Δw′ ${approx(-2 * g.lam, 2)}`, 'c-mg');
       N('dia', off([0.5 * Rh[0], 0.5 * Rh[1], 0.52], 50, 6), lens ? 'I⁺(0) ∩ I⁻(1)' : '♢', 'c-mg');
       if (!tiny && g.lam > 0.25) N('ear', off([-0.75 * Rh[0], -0.75 * Rh[1], -0.42], -36, -8), '♢ \\ ℬ<sub>Ω</sub>', 'c-mg');
       if (!tiny) N('body', off([0, 0, 0.62], 30, 0), 'ℬ<sub>Ω</sub>', 'c-vi');
@@ -1379,7 +1379,7 @@
         g.line(sample(100, (u) => [u, wPlus(u)]), P.violet, { width: 2 });
         if (lam > 0.01) g.line(up, P.magenta, { width: 2 });
         g.dot(0.5, wLam(0.5, lam), P.amber, 4.5);
-        if (!narrow && lam > 0.01) g.text(0.53, wLam(0.5, lam) + 0.03, `Δw′ = ${g0.lamQ ? fstr(times(whole(-2), g0.lamQ)) : fix(-2 * lam, 2)}`, P.magenta, { size: 10 });
+        if (!narrow && lam > 0.01) g.text(0.53, wLam(0.5, lam) + 0.03, g0.lamQ ? `Δw′ = ${fstr(times(whole(-2), g0.lamQ))}` : `Δw′ ${approx(-2 * lam, 2)}`, P.magenta, { size: 10 });
       });
     } else {
       const g0 = m.penrose;
@@ -1486,7 +1486,9 @@
     label: $('tau'),
     loop: false,
     rate: RAILS.meridian.rate,
+    // the arrow keys and the step button move by whole stations; the slider itself is continuous
     step: 1,
+    rangeStep: '0.01',
     max: RAILS.meridian.max,
     t: STILL.meridian,
     format: (t) => {
@@ -1505,17 +1507,13 @@
         case 'envelope':
           return f > 0 ? `λ ${approx(v / 4, 2)}` : `λ = ${fstr(LAMBDAS[k])}`;
         default:
-          return f > 0 ? `d = ${k + 1} → ${k + 2}` : `d = ${k + 1}`;
+          return f > 0 ? `d ${k + 1} → ${k + 2}` : `d = ${k + 1}`;
       }
     },
     onChange: (t, c) => {
       playBtn.textContent = c.playing ? '❚❚' : '▷';
       playBtn.setAttribute('aria-pressed', String(c.playing));
-      // a rail that counts comes to rest on a whole number
-      if (!c.playing && abs(t - Math.round(t)) > TINY) {
-        c.set(Math.round(t));
-        return;
-      }
+      // the rail is continuous: a value between two stations stays there and reads as ≈; only a whole station is exact
       state.at[state.scene] = settled(t);
       // a card plays from its start up to its still and parks there; a step button plays one step
       if (stopAt != null && c.playing && t >= stopAt - TINY) {
@@ -1535,15 +1533,22 @@
     const r = rail();
     clock.rate = r.rate;
     clock.step = 1;
-    $('now').step = '1';
+    $('now').step = '0.01';
     const at = Math.min(state.at[state.scene], r.max);
     clock.setMax(r.max, true);
     clock.set(at, true);
     state.at[state.scene] = at;
   }
-  $('now').addEventListener('input', () => {
-    const v = Math.round(clock.t);
-    if (v !== clock.t) clock.set(v);
+  // a focused slider steps by whole stations from the keyboard (the clock's step), not by the 0.01 of its drag
+  const RAIL_KEYS = { ArrowRight: 1, ArrowUp: 1, PageUp: 1, ArrowLeft: -1, ArrowDown: -1, PageDown: -1, Home: 0, End: 0 };
+  $('now').addEventListener('keydown', (ev) => {
+    if (!(ev.key in RAIL_KEYS) || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    ev.preventDefault();
+    stopBootPlay();
+    clock.pause();
+    if (ev.key === 'Home') clock.set(0);
+    else if (ev.key === 'End') clock.set(clock.max);
+    else clock.stepBy(RAIL_KEYS[ev.key]);
   });
   playBtn.addEventListener('click', () => {
     stopBootPlay();
@@ -1570,7 +1575,11 @@
           clock.set(0);
           stopAt = target;
           clock.play();
-        } else if (!inView && clock.playing) clock.pause();
+        } else if (!inView && clock.playing) {
+          // the reader did not choose this frame: the card waits on the nearest whole station
+          clock.pause();
+          clock.set(Math.round(clock.t));
+        }
       },
       { threshold: [0, 0.5, 1] }
     );
@@ -1673,7 +1682,8 @@
   function nextStep() {
     stopBootPlay();
     clock.pause();
-    const k = Math.round(state.at[state.scene]),
+    // the station at or just below the present value: from between two stations the next one is the upper of them
+    const k = Math.floor(state.at[state.scene] + TINY),
       end = rail().max;
     if (k >= end) clock.set(0);
     stopAt = (k >= end ? 0 : k) + 1;
