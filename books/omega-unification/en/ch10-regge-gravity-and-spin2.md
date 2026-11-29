@@ -171,6 +171,28 @@ $$
 
 On the closed rectangle $0\le h\le1/100$, $0\le y\le3/500$, collect like powers in each polynomial, bound each monomial using its endpoint values, and sum. This gives $3.999<A_0<4.03$, $1.999<D<2.02$, and $-2.03<E<-1.99$. These rational bounds give the stated error. The same method gives $\partial_y(N-\eta D)>3$. The gap equals $-2\eta$ at $y=0$ and exceeds $0.003$ at $y=3/500$, so the unique simple root in this interval gives the largest $x$. At $h=\eta=1/100$, direct determinant differences at the two ends of $(19993.7002,19993.8002)$ are positive and negative respectively, bracketing the crossing. [Rational resolvent, mass brackets and dyadic tolerance replay](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254774671)
 
+**Heat crossing after the first drift correction (derivation and rational interval certificate, ARGUED / NUM).** On the path A dual, take $u,v$ to be the endpoint-coordinate differences for the edges $01256$–$01259$ and $01247$–$01248$, respectively. Each string of five digits lists the vertices of a four-simplex. Set $s=a^2$, give these edges weights $1+\beta s+a$ and $1+\beta s-a$, and swap them for the second assignment. Write $B=uu^{\mathsf T}-vv^{\mathsf T}$, $C=uu^{\mathsf T}+vv^{\mathsf T}$, and $M=5I-L_A$, so $L_\pm=L_A+\beta sC\pm aB$. Set $H(t)=\operatorname{tr}e^{-tL_+}-\operatorname{tr}e^{-tL_-}$ and $G(t,s,\beta)=e^{5t}H(t)/(2a)$. The gap is odd in $a$, so $G$ admits a series in $s$.
+
+Let $g_{j,k}(t)$ be the coefficient of $a^jb^k$ in $\operatorname{tr} e^{t(M-aB-bC)}$, and let $t_0$ be the simple zero of $g_{1,0}$ in $(1.826915842876926,1.826915842876928)$. Evaluate the coefficients below at $t_0$. Substituting $b=\beta s$ gives
+
+$$
+\begin{aligned}
+G(t_0,s,\beta)&=s(g_{3,0}+\beta g_{1,1})+s^2Q(\beta)+s^3R(\beta)+O(s^4),\\
+Q(\beta)&=g_{5,0}+\beta g_{3,1}+\beta^2g_{1,2},\\
+R(\beta)&=g_{7,0}+\beta g_{5,1}+\beta^2g_{3,2}+\beta^3g_{1,3}.
+\end{aligned}
+$$
+
+Set $\beta_*=-g_{3,0}/g_{1,1}$ and $c_1=-Q(\beta_*)/g_{1,1}$, and choose $\beta(s)=\beta_*+c_1s$. The terms in $s$ and $s^2$ cancel exactly, leaving $c_1Q'(\beta_*)+R(\beta_*)$ as the limit of $G(t_0,s,\beta(s))/s^3$. It lies in $(0.1017,0.1018)$. The interval calculation cancels the lower orders and retains the exact remainder $s c_1^2g_{1,2}$ from $Q$. Starting from the identity, multiply on the left by $M-aB-bC$ through power $72$, keeping coefficients with $j+2k\le13$. The bounds $\|M\|=5$ and $\|B\|=\|C\|=2$ control the time series tail. A scalar exponential majorant at $|a|=1$ and $|b|=3/8$ controls the omitted weight degrees.
+
+For $0<|a|\le1/50$, $G$ is strictly decreasing on the time window $[1.82689,1.82694]$ and has opposite signs at the endpoints, giving exactly one simple zero there. The mean value theorem between $t_0$ and the crossing gives the uniform bound
+
+$$
+0.0028527<\frac{t_{\mathrm{cross}}-t_0}{a^6}<0.0028668 .
+$$
+
+The first correction thus leaves a small delay relative to the limiting crossing. At $a=1/50$, use the rational approximation $\beta=0.348776355121915$ and recompute the two traces from integer multiples of $6I-L_\pm$. The gap $H$ is positive at $t=1.82691584287709$ and negative at $t=1.82691584287713$. At these two times, an absolute error of $10^{-18}$ on each trace still distinguishes the orderings.
+
 The same simplicial complexes also support discrete gauge variations. Their algebraic starting point is the nilpotency of simplicial coboundaries, the discrete prototype of both curl-of-gradient vanishing and the Bianchi identity. The next two identities have an empty axiom closure.
 
 ::: {.theorem #thm-ou-ch10-coboundary-zero title="Zero-Axiom Nilpotency of Simplicial Coboundary Operators" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
