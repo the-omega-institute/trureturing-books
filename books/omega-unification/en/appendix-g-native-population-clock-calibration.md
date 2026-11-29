@@ -640,3 +640,40 @@ Write $s=b+c+d$, $u=b-c$ and $v=c-d$. The reading and normalization become $s^2+
 By unique factorization in the Eisenstein integers, the number of norm representations of a positive integer $t$ is $6f(t)$. The six units supply the factor six. Exponent $e$ at a split prime can be distributed between its conjugate factors in $e+1$ ways, an inert prime needs even exponent, and the ramified prime three allows one choice. The second equation has $6f(K)$ solutions directly. Since $M$ is odd, there are three equally represented nonzero classes modulo two, and the class of one corresponds exactly to the signed solutions of $s^2+3a^2=M$. This gives $2f(M)$ solutions of the first equation. Multiplication with the modulo-three compatibility factor gives the formula.
 
 Set $C=0$ for readings outside the allowed congruence classes. For preparations of least denominator exactly $H$, the count is $\sum_{e\mid H,\,e^2\mid N}\mu(e)\,C(H/e,N/e^2)$, where $\mu$ denotes the arithmetic Möbius function. Dividing all four numerators by $e$ divides the height by $e$ and the integer reading numerator by $e^2$, giving the inversion. For example $H=3,N=-1$ gives $24$ signed preparations and $H=13,N=11$ gives $48$. An observer identifying $q$ with $-q$ as one rotation divides every count by two.
+
+## Quartic gaps and prime calibration {#octant-prime-four-tick-measurements}
+
+<a id="octant-prime-cubic-clock-rational-feedback"></a>
+
+**How can one rational axial seed per zero control the accumulated preparation error?** `MODEL` Each row of the [cubic-moment experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-speed-cubic-prime-readout) still uses all $384$ signed coordinate preparations of its selected seed. Reduce the externally supplied $\theta=\gamma\log(m)/2$ to $[-\pi,\pi)$ and put $t=\tan(\theta/4)$. A grid point $x=k/Q$ gives the rational seed $q(x)=(1-x^2+2xk_0)/(1+x^2)$, where $k_0$ is the third quaternion unit and $Q$ is a positive integer. Its reading is $f(x)=\cos(8\arctan x)$, also evaluated exactly by the cubic-moment polynomial in rational coordinates.
+
+`ARGUED` Put $j=\lfloor Qt\rfloor$ and compute the readings $L,R$ at the two neighboring grid points $j/Q,(j+1)/Q$. Round the interpolation weight $Qt-j$ to a nearest multiple $w$ of $1/Q$ and put $\bar C=(1-w)L+wR$. Since $|f'|\le8$ and $|f''|\le80$, linear interpolation with the original weight differs from the target by at most $10/Q^2$. Rounding the weight adds at most $4/Q^2$. Every selected seed has least denominator at most $2Q^2$.
+
+Keep a rational register $\Delta$, initially zero. If $\Delta>0$ choose the seed with the lower reading, otherwise choose the higher, allowing either in a tie. After reading $C$, update $\Delta\gets\Delta+C-\bar C$. Since $\bar C$ lies between the endpoint readings, the increment opposes the accumulated error or is zero, and has magnitude at most $8/Q$. Thus $|\Delta|\le8/Q$ at every step. Processing the $N(T)$ rows with $0<\gamma\le T$ in order of increasing ordinate and counting analytic multiplicity gives
+
+$$
+\left|\frac1T\sum_{\gamma}(C_\gamma-\cos(\gamma\log m))\right|
+\le\frac{14N(T)}{TQ^2}+\frac8{TQ}.
+$$
+
+This guarantee uses calibrated endpoint responses and grid locations and weights set by external zero ordinates. If $Q/\sqrt{\log T}\to\infty$, then $N(T)=O(T\log T)$ gives the same prime-power limit as the ideal readings. For the 128 zeros through $T=284$ and $Q=16$, the height-normalized readings for $m=2,4,6$ are approximately $-0.072603,-0.054323,0.000619$. The absolute discrepancies from the corresponding ideal finite sums are approximately $0.001240,0.000933,0.000241$.
+
+<a id="octant-prime-exact-triad-prime-fourth-gap"></a>
+
+**Once three orthogonal windows are installed, which hidden axis is hardest to distinguish from a uniform sphere?** `ARGUED` In the [three-window experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-three-windows-test-hidden-prime-axis), let $w_i$ be the squared coordinate of the hidden unit axis along window $i$, and let $p(w)=(-3+30w-35w^2)/10$ be that window's fourth-moment deviation. Read the largest absolute deviation over the three windows. Set
+
+$$
+u=\frac{11-2\sqrt{11}}{35},\qquad v=1-2u,\qquad e_*=p(u)\simeq0.01981144 .
+$$
+
+The equation $p(u)+p(1-2u)=0$ reduces to $175u^2-110u+11=0$. Its smaller root gives $p(v)=-e_*$. A coordinate with $|p(w)|<e_*$ must satisfy either $w<u$ or $1/2<w<v$. Indeed, $p$ is concave on $[u,1/2]$ with $p(1/2)>p(u)$, and on $[v,1]$ it decreases strictly from $-e_*$. At most one of the three coordinates can exceed $1/2$ because they sum to one. If all three deviations had magnitude strictly below $e_*$, their squared axis coordinates would sum to strictly less than $2u+v=1$. The axis $(\sqrt u,\sqrt u,\sqrt v)$ attains deviations $(e_*,e_*,-e_*)$.
+
+Thus $e_*$ is the exact fourth-moment separation at the hardest orientation. Under coordinatewise absolute measurement error at most $\eta$ in each window, the sets of possible readings of the two models are disjoint for all axis orientations precisely when $2\eta<e_*$. At equality their coordinatewise midpoint for the hardest orientation is compatible with both models.
+
+<a id="octant-prime-24-native-starts-miss-quartic"></a>
+
+**Can testing all twenty-four Hurwitz starts rule out a quartic error in the observer's orthogonal slice?** `MODEL` Use the [equatorial mean experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-all-starts-even-readout), sampling uniformly from the current point's orthogonal equator on each step. Prepare each of the twenty-four signed Hurwitz units in turn. They comprise eight signed coordinate axes and sixteen points with all coordinates equal to $\pm1/2$. Use the fixed endpoint readout $f(q)=4q_0q_1(q_0^2-q_1^2)$ in both the one- and two-step means.
+
+`ARGUED` Every one of these twenty-four starting-point comparisons gives zero discrepancy. The Laplacian of the polynomial $f$ vanishes because its two nonzero pure second derivatives $24q_0q_1$ and $-24q_0q_1$ cancel. Its restriction is a degree-four spherical harmonic, so the mean discrepancy is $(1/5-1/25)f=4f/25$. Each coordinate axis has $q_0q_1=0$, and each half-integral unit has $q_0^2=q_1^2$. One extra rational start $(3,4,0,0)/5$ gives the signed discrepancy $-1344/15625$ with the same readout.
+
+Under normalized uniform spherical measure, $\mathbb E(q_0^6q_1^2)=15/1920$ and $\mathbb E(q_0^4q_1^4)=9/1920$, from the eighth moments of the direction of a standard four-dimensional Gaussian. Expanding $f^2$ gives $\mathbb E(f^2)=1/10$ and thus an all-start root mean square discrepancy of $4/(25\sqrt{10})$. This quantifies the discrepancy missed by the finite set of starts. The transitions still have their continuous uniform laws. Only the initial preparation uses a finite catalogue.

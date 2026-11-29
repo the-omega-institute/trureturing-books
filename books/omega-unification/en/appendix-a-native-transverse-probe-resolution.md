@@ -297,3 +297,83 @@ $$
 Here $\alpha,\beta$ are its only two zeros. For any two nonparallel windows choose their signs so that $a\cdot b\ge0$, which preserves fourth moments. The vector $n_0=\sqrt\alpha(a+b)/(1+a\cdot b)$ has projection $\sqrt\alpha$ on each and squared length at most $2\alpha<1$. Adding a component perpendicular to both gives a unit axis. Thus two windows can both miss the difference. Parallel windows give the same reading.
 
 Three orthogonal windows suffice. Their $w_1+w_2+w_3=1$. Among sums of three choices from $\{\alpha,\beta\}$ the smallest distance to one is $g=(2\sqrt{30}-10)/35>0$, by checking zero through three choices of $\beta$. At least one $w_i$ is at distance at least $g/3$ from its nearest root, and its distance to the other root is at least $(\beta-\alpha)/2$. Since $|p(w)|=(7/2)|w-\alpha||w-\beta|$, some window has an absolute fourth-moment gap of at least $(12-2\sqrt{30})/105$. This guarantee compares ensemble moments in preset windows.
+
+## Clocks, azimuths and precision for octant observations {#octant-inversion-four-tick-measurements}
+
+<a id="octant-inversion-octant-equal-clock-phase-interval"></a>
+
+**How much geometric phase can vary at fixed clock share in the spherical octant?** `MODEL` Fix endpoints $e_1,e_2$ in the closed spherical octant of *Quantum Geometry* §30.7. Extend the median pivot of §30.10 to any unit vector $w=(x,y,z)$ with nonnegative components. Follow the short great-circle arcs $e_1\to w\to e_2$ and return along the direct arc. The comparator records $\det G(e_1,w,e_2)=z^2$ and the model's floor clock share $1-z^2$. Converting that share to seconds on a carried clock requires a spacetime metric and a traversal schedule. [Octant definition](https://github.com/the-omega-institute/trureturing-books/blob/2c1bff7593f8085ff5ac9667624e4c8f0c0c2b7d/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) · [Median-pivot experiment](https://github.com/the-omega-institute/trureturing-books/blob/2c1bff7593f8085ff5ac9667624e4c8f0c0c2b7d/books/quantum-geometry/en/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
+
+`ARGUED` Let $\Omega$ be the oriented solid angle of the loop, $t=\tan(|\Omega|/2)$ and $r=\sqrt{1-z^2}$. The spherical triangle formula gives $t=z/(1+x+y)$. The numerator is the absolute determinant of the three vertices, and the denominator is one plus the sum of their pairwise dot products. At fixed $0<z<1$ the attainable interval is
+
+$$
+\frac{z}{1+\sqrt2\,r}\ \le\ t\ \le\ \frac{z}{1+r}.
+$$
+
+Since $x^2+y^2=r^2$, the sum $x+y$ runs continuously through $[r,\sqrt2\,r]$ on the quarter-circle. The median $x=y$ minimizes the phase magnitude and the boundary $xy=0$ maximizes it. Conversely, $z,t$ determine the sum $s=x+y=z/t-1$ and the product $xy=(s^2-r^2)/2$. Thus these two readings recover the pivot up to exchanging $x$ and $y$.
+
+`MODEL` Superpose equal coherent amplitudes for a loop and its reverse, both based at $e_1$, with matched dynamical phases. The two spin-half geometric phases are $\pm\Omega/2$, so the dark-port probability is $\sin^2(\Omega/2)=t^2/(1+t^2)$. For $w=(4/5,0,3/5)$ and $w'=(12/25,16/25,3/5)$ the paths via the pivots share endpoints and clock share $16/25$. Their values of $t$ are $1/3$ and $15/53$, giving dark-port probabilities $1/10$ and $225/3034$. Under the stated preparation and recombination, these two rational predictions test whether equal clock share suffices for equal transport readings.
+
+<a id="octant-inversion-octant-recover-two-leg-lengths"></a>
+
+**Which route can a clock and an interferometer identify together?** `MODEL` In the [octant pivot experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-equal-clock-phase-interval), travel from $e_1$ via $w=(x,y,z)$ to $e_2$. The two angular leg lengths are $a=\arccos x$ and $b=\arccos y$. Prescribe a known constant angular speed $\omega>0$ on both legs, with no holds en route or at either endpoint. The laboratory clock yields the total angle $\ell=\omega T=a+b$. A separate calibrated experiment with the loop and its reverse gives dark-port probability $P=\sin^2(\Omega/2)$.
+
+`ARGUED` For a pivot off the floor, $z>0$, these two numbers recover the unordered pair $\{a,b\}$. Set
+
+$$
+A=\cos(\ell/2),\qquad B=\cos((a-b)/2),\qquad K=\sqrt{2(1-P)}.
+$$
+
+Since $z^2=1-x^2-y^2$ and $\tan(|\Omega|/2)=z/(1+x+y)$, we have $K=(1+x+y)/\sqrt{(1+x)(1+y)}=(1+2AB)/(A+B)$. For $z>0$ we have $\sin a\sin b>\cos a\cos b$, so $\ell>\pi/2$ and $K-2A=(1-2A^2)/(A+B)>0$. Thus $B=(1-KA)/(K-2A)$ and the lengths are $\ell/2\pm\arccos B$. Exchanging $x$ and $y$ gives the same clock and fringe readings. Recording the waypoint time $a/\omega$ also fixes the order. When $z=0$, every floor pivot gives $\ell=\pi/2$ and $P=0$. These two endpoint readings cannot locate a mark along the same direct arc traversed at constant speed.
+
+<a id="octant-inversion-quarter-turn-detector-resolution"></a>
+
+**When the one- and two-arc means nearly agree, how much directional structure can the observer's slice retain?** `MODEL` The [all-start equatorial experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-all-starts-even-readout) gives two means at each starting point $p\in S^3$. Let $g$ be the even part of the common endpoint readout minus its spherical mean, and let $Dg=(P-P^2)g$ be the difference of the two means. Errors below are root mean squares over all starts with normalized spherical measure. For the degree-$d$ spherical harmonic component $g_d$, write $\|g\|_{H^{-1}}^2=\sum_{d\ge2}\|g_d\|_2^2/(d+1)^2$. This is the standard norm defined by $1-\Delta$ on the unit three-sphere.
+
+`ARGUED` The mean discrepancy measures one negative derivative, with optimal bounds
+
+$$
+\frac45\|g\|_{H^{-1}}\ \le\ \|Dg\|_2\ \le\ \frac43\|g\|_{H^{-1}}.
+$$
+
+Indeed, for $d=2r$ and $n=d+1$, one-step sampling has multiplier $\lambda=(-1)^r/n$, so the magnitude of the multiplier of $D$ is $(1-\lambda)/n$. On positive even degrees the minimum and maximum of $1-\lambda$ are $4/5$ and $4/3$, attained at degrees four and two respectively. Summing the squared norms of orthogonal components gives the bounds. With only $\|g\|_2=1$ prescribed, single even harmonics of increasing degree make $\|Dg\|_2$ tend to zero.
+
+For an instrument with a specified highest even degree, the [finite-band inverse bound](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-one-two-orthogonal-inverse-gain) gives the optimal factor for recovering the centered even readout from the mean discrepancy.
+
+<a id="octant-inversion-octant-small-excess-fringe"></a>
+
+**At exactly matched elapsed times, how much fringe precision is needed near the direct arc?** `MODEL` Use the [octant clock and interferometer](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-recover-two-leg-lengths) with constant angular speed and no holds. Parameterize the pivot as $w=(\sqrt{1-z^2}\cos h,\sqrt{1-z^2}\sin h,z)$ for $0<h<\pi/2$. Let $\varepsilon=\omega T-\pi/2$ be the total angular length in excess of the direct arc, and let $P$ be the dark-port probability for interference between the loop and its reverse.
+
+`ARGUED` Fix the floor direction $h$ and put $s=\cos h+\sin h$. As $z$ tends to zero,
+
+$$
+\varepsilon=\frac{z^2}{\sin(2h)}+O_h(z^4),\qquad
+P=\frac{z^2}{(1+s)^2}+O_h(z^4).
+$$
+
+For the first expansion, differentiate the two leg lengths in $\arccos w_x+\arccos w_y$ with respect to $z^2$ at zero. Their derivatives are $(\cot h)/2$ and $(\tan h)/2$. The second follows from $P=z^2/[(1+w_x+w_y)^2+z^2]$. The derivative of the excess with respect to $z^2$ is positive at zero. Hence every sufficiently small positive $\varepsilon$ is realized at a unique nearby height for this floor direction, with total length exactly $\pi/2+\varepsilon$. Substituting $\sin(2h)=s^2-1$ eliminates the height and gives
+
+$$
+P=\frac{s-1}{s+1}\,\varepsilon+O_h(\varepsilon^2).
+$$
+
+Use the two floor directions $(\cos h,\sin h)=(3,4)/5$ and $(5,12)/13$, adjusting their heights to match the elapsed time. The dark-port probabilities are $\varepsilon/6+O(\varepsilon^2)$ and $2\varepsilon/15+O(\varepsilon^2)$ respectively. Their difference is $\varepsilon/30+O(\varepsilon^2)$. If time is known and the absolute error of a probability reading is at most $\eta$, the two prediction intervals are disjoint exactly when $2\eta<|P_1-P_2|$. The floor directions stay a fixed angle apart while the admissible readout error tends to zero with the excess length.
+
+<a id="octant-inversion-octant-clock-error-one-ninth"></a>
+
+**Can an interferometer identify the floor direction if the clock reports an interval?** `MODEL` In the [two-direction experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-small-excess-fringe), the indicated excess angle is $e>0$, while the true excess $\varepsilon$ can lie in $[(1-\delta)e,(1+\delta)e]$ with $0\le\delta<1$. The relative timing tolerance refers to the excess above the direct arc. Each candidate may fit any true elapsed time in the reported interval. First suppose the dark-port probability can be read exactly.
+
+`ARGUED` Write $H=\sin\varepsilon$, $v=\sin(2h)$ and $s=\cos h+\sin h$. Given the true duration and floor direction, the required height satisfies the exact formula
+
+$$
+z^2=\frac{H(H+v)}{1+Hv}.
+$$
+
+Indeed, $-\cos(a+b)=\sqrt{(1-x^2)(1-y^2)}-xy=H$. Rearranging and squaring gives $z^2=H^2+2Hxy$, while $2xy=(1-z^2)v$. Hence $z^2=v\varepsilon+(1-v^2)\varepsilon^2+O_h(\varepsilon^3)$. Substituting into the exact probability $P=z^2/[(1+s\sqrt{1-z^2})^2+z^2]$ gives
+
+$$
+P_h(\varepsilon)=\frac{s-1}{s+1}\varepsilon+
+\frac{-s^3+3s-1}{(s+1)^2}\varepsilon^2+O_h(\varepsilon^3).
+$$
+
+The two directions $(3,4)/5$ and $(5,12)/13$ have first coefficients $1/6,2/15$ and second coefficients $19/240,503/3900$ respectively. Both probability curves are strictly increasing near zero. For sufficiently small $e$, the signed gap between prediction intervals is $P_1((1-\delta)e)-P_2((1+\delta)e)=(1-9\delta)e/30+O(e^2)$. Positive values give separation and negative values give overlap. At $\delta=1/9$ the first-order term vanishes and the second-order term is $-509e^2/5265$, giving overlap. Thus for fixed $\delta$, an exact probability measurement guarantees identification for all sufficiently small positive $e$ precisely when $\delta<1/9$. If the probability measurement has absolute error at most $\eta$, subtract a further $2\eta$ from the signed gap to obtain the gap between measured intervals.

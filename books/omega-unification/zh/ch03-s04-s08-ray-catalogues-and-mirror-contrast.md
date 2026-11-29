@@ -830,120 +830,21 @@ $J_m$ 的符号确定旋转方向。若两拍的旋子共享符号参照，$L_m$
 
 - <a id="mirror-arc-unsigned-axial-phase-collision"></a> [从钟速大小能否重建整个轴向角？](appendix-g-native-phase-readouts.md#prime-phase-unsigned-axial-phase-collision)
 
-<a id="mirror-arc-cubic-clock-rational-feedback"></a>
+- <a id="mirror-arc-cubic-clock-rational-feedback"></a> [每个零点只采用一个有理轴向种子怎样控制累计制备误差？](appendix-g-native-population-clock-calibration.md#octant-prime-cubic-clock-rational-feedback)
 
-**每个零点只采用一个有理轴向种子怎样控制累计制备误差？** `MODEL` 在[三次矩实验](#mirror-arc-native-speed-cubic-prime-readout)中，每行仍做所选种子的全部 $384$ 个带符号坐标制备。把外部给定的 $\theta=\gamma\log(m)/2$ 约化到 $[-\pi,\pi)$，设 $t=\tan(\theta/4)$。格点 $x=k/Q$ 对应有理种子 $q(x)=(1-x^2+2xk_0)/(1+x^2)$，这里 $k_0$ 是四元数第三虚单位，$Q$ 为正整数。读数为 $f(x)=\cos(8\arctan x)$，也可由有理坐标的三次矩多项式精确计算。
+- <a id="mirror-arc-octant-equal-clock-phase-interval"></a> [在八分球中，知道钟份额以后，几何相位还有多少自由？](appendix-a-native-transverse-probe-resolution.md#octant-inversion-octant-equal-clock-phase-interval)
 
-`ARGUED` 设 $j=\lfloor Qt\rfloor$，在相邻两个格点 $j/Q,(j+1)/Q$ 求读数 $L,R$。将插值权 $Qt-j$ 舍入到最近的 $1/Q$ 倍数 $w$，取 $\bar C=(1-w)L+wR$。因为 $|f'|\le8$、$|f''|\le80$，未舍入的线性插值与目标之差至多 $10/Q^2$，舍入权重再增加至多 $4/Q^2$。所有种子的最小分母至多 $2Q^2$。
+- <a id="mirror-arc-octant-recover-two-leg-lengths"></a> [总用时与几何相位合起来，能认出哪条路线？](appendix-a-native-transverse-probe-resolution.md#octant-inversion-octant-recover-two-leg-lengths)
 
-让观察者保存有理寄存器 $\Delta$，初值为零。若 $\Delta>0$，本行采用读数较小的种子，否则采用较大的种子；两值相同任选。读得 $C$ 后更新 $\Delta\gets\Delta+C-\bar C$。因 $\bar C$ 在两端之间，这一增量与已有偏差反向或为零，绝对值至多 $8/Q$，故每一步都有 $|\Delta|\le8/Q$。按零点纵坐标从小到大、计入解析重数，处理 $0<\gamma\le T$ 的 $N(T)$ 行后，
+- <a id="mirror-arc-exact-triad-prime-fourth-gap"></a> [三个正交窗都已安装，哪一条隐藏轴最难与均匀球面区分？](appendix-g-native-population-clock-calibration.md#octant-prime-exact-triad-prime-fourth-gap)
 
-$$
-\left|\frac1T\sum_{\gamma}(C_\gamma-\cos(\gamma\log m))\right|
-\le\frac{14N(T)}{TQ^2}+\frac8{TQ}.
-$$
+- <a id="mirror-arc-quarter-turn-detector-resolution"></a> [一次和两次正交的平均读数只差一点，观察切面可以有多大的方向差异？](appendix-a-native-transverse-probe-resolution.md#octant-inversion-quarter-turn-detector-resolution)
 
-这项保证使用已标定的端点响应和由外部零点纵坐标确定的格点、权重。若 $Q/\sqrt{\log T}\to\infty$，由 $N(T)=O(T\log T)$ 得到与原读数相同的素数幂极限。在 $T=284,Q=16$ 的 128 个零点上，$m=2,4,6$ 的高度归一化读数依次约为 $-0.072603,-0.054323,0.000619$，与各自的理想有限和之差的绝对值约为 $0.001240,0.000933,0.000241$。
+- <a id="mirror-arc-24-native-starts-miss-quartic"></a> [逐一试过二十四个 Hurwitz 起点，能否排除正交切面中的四阶偏差？](appendix-g-native-population-clock-calibration.md#octant-prime-24-native-starts-miss-quartic)
 
-<a id="mirror-arc-octant-equal-clock-phase-interval"></a>
+- <a id="mirror-arc-octant-small-excess-fringe"></a> [总用时调成完全相同，靠近直达弧时需要多高的干涉精度？](appendix-a-native-transverse-probe-resolution.md#octant-inversion-octant-small-excess-fringe)
 
-**在八分球中，知道钟份额以后，几何相位还有多少自由？** `MODEL` 在《量子几何》§30.7 的闭球面八分体取 $e_1,e_2$ 为两端点。把 §30.10 中线上的中转点推广到任意单位向量 $w=(x,y,z)$，其中 $x,y,z\ge0$。走最短大圆弧 $e_1\to w\to e_2$，沿直达弧折返。比较仪记录 $\det G(e_1,w,e_2)=z^2$ 及按该模型定义的底面钟份额 $1-z^2$。把这份额换算为随行钟的秒数仍需给出时空度规和行进时程。[八分球的定义](https://github.com/the-omega-institute/trureturing-books/blob/2c1bff7593f8085ff5ac9667624e4c8f0c0c2b7d/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) · [中线实验](https://github.com/the-omega-institute/trureturing-books/blob/2c1bff7593f8085ff5ac9667624e4c8f0c0c2b7d/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
-
-`ARGUED` 设 $\Omega$ 为闭路所围的有向立体角，$t=\tan(|\Omega|/2)$，$r=\sqrt{1-z^2}$。球三角形公式给出 $t=z/(1+x+y)$，其中分子为三个顶点行列式的绝对值，分母为一加三个两两内积之和。固定 $0<z<1$ 时，八分球内可取得的全部值为
-
-$$
-\frac{z}{1+\sqrt2\,r}\ \le\ t\ \le\ \frac{z}{1+r}.
-$$
-
-因为 $x^2+y^2=r^2$，$x+y$ 在四分之一圆上连续取遍 $[r,\sqrt2\,r]$。中线 $x=y$ 取得最小相位幅度，边界 $xy=0$ 取得最大相位幅度。反过来，由 $z,t$ 可求和 $s=x+y=z/t-1$ 及积 $xy=(s^2-r^2)/2$，所以这两个读数把中转点确定到交换 $x,y$ 为止。
-
-`MODEL` 用等振幅相干叠加同一闭路的正向与逆向，共同起止于 $e_1$，匹配动力学相位。两方向的自旋半几何相位为 $\pm\Omega/2$，暗端口概率为 $\sin^2(\Omega/2)=t^2/(1+t^2)$。取 $w=(4/5,0,3/5)$ 和 $w'=(12/25,16/25,3/5)$，两条中转路线的端点及钟份额 $16/25$ 相同，$t$ 却分别为 $1/3$ 和 $15/53$，暗端口概率分别为 $1/10$ 和 $225/3034$。因此，只要相干制备和复合条件成立，即可用两个有理数检验相同钟份额是否足以预言相同的输运读数。
-
-<a id="mirror-arc-octant-recover-two-leg-lengths"></a>
-
-**总用时与几何相位合起来，能认出哪条路线？** `MODEL` 在[八分球的中转实验](#mirror-arc-octant-equal-clock-phase-interval)中，从 $e_1$ 经 $w=(x,y,z)$ 到 $e_2$，两段角长为 $a=\arccos x,\ b=\arccos y$。规定两段采用同一已知恒定角速度 $\omega>0$，途中和端点均不停等。实验室时钟给出总角长 $\ell=\omega T=a+b$。另做已标定的正反向干涉实验读出暗端口概率 $P=\sin^2(\Omega/2)$。
-
-`ARGUED` 若中转点离开底边，即 $z>0$，这两个数已能重建无序的一对角长 $\{a,b\}$。令
-
-$$
-A=\cos(\ell/2),\qquad B=\cos((a-b)/2),\qquad K=\sqrt{2(1-P)}.
-$$
-
-由 $z^2=1-x^2-y^2$ 和 $\tan(|\Omega|/2)=z/(1+x+y)$，
-$K=(1+x+y)/\sqrt{(1+x)(1+y)}=(1+2AB)/(A+B)$。
-因 $z>0$，有 $\sin a\sin b>\cos a\cos b$，故 $\ell>\pi/2$ 且 $K-2A=(1-2A^2)/(A+B)>0$。于是 $B=(1-KA)/(K-2A)$，两段角长是 $\ell/2\pm\arccos B$。仅凭总用时和干涉读数，交换 $x,y$ 仍是同一读数；再记中转时刻 $a/\omega$，即可确定次序。当 $z=0$ 时所有底边中转点都给出 $\ell=\pi/2,\ P=0$。在恒速走过同一条直达弧的过程中，单靠这两项终点数据无法辨认在哪一处做过标记。
-
-<a id="mirror-arc-exact-triad-prime-fourth-gap"></a>
-
-**三个正交窗都已安装，哪一条隐藏轴最难与均匀球面区分？** `ARGUED` 在[三窗实验](#mirror-arc-three-windows-test-hidden-prime-axis)中，用 $w_i$ 表示隐藏单位轴沿第 $i$ 个窗的坐标平方，$p(w)=(-3+30w-35w^2)/10$ 表示该窗的四次矩偏差。观察者记录三窗中最大的绝对差。令
-
-$$
-u=\frac{11-2\sqrt{11}}{35},\qquad v=1-2u,\qquad e_*=p(u)\simeq0.01981144 .
-$$
-
-方程 $p(u)+p(1-2u)=0$ 化为 $175u^2-110u+11=0$，取较小根可得 $p(v)=-e_*$。任何满足 $|p(w)|<e_*$ 的坐标都必须满足 $w<u$ 或 $1/2<w<v$。这是因为 $p$ 在 $[u,1/2]$ 上为凹函数，且 $p(1/2)>p(u)$；在 $[v,1]$ 上它从 $-e_*$ 严格下降。三坐标之和为一，所以至多一个大于 $1/2$。若三个偏差的绝对值都严格小于 $e_*$，坐标和就严格小于 $2u+v=1$，矛盾。取隐藏轴 $(\sqrt u,\sqrt u,\sqrt v)$ 则三个偏差恰为 $(e_*,e_*,-e_*)$。
-
-所以 $e_*$ 就是最坏朝向的精确四次矩间距。若每窗实测误差的绝对值至多为 $\eta$，两种模型的可能读数在所有轴向上都分离的充要条件是 $2\eta<e_*$。达到等号时，最坏朝向与均匀模型的两组三窗读数的逐坐标中点可由双方同时产生。
-
-<a id="mirror-arc-quarter-turn-detector-resolution"></a>
-
-**一次和两次正交的平均读数只差一点，观察切面可以有多大的方向差异？** `MODEL` 在[全起点赤道采样实验](#mirror-arc-all-starts-even-readout)中，每个起点 $p\in S^3$ 都产生两个平均数。令 $g$ 为同一端点读数的偶部减去球面均值，令 $Dg=(P-P^2)g$ 为两次实验的均值之差。以下的误差取所有起点上的归一化均方根。以 $g_d$ 表示 $g$ 的 $d$ 次球谐分量，记 $\|g\|_{H^{-1}}^2=\sum_{d\ge2}\|g_d\|_2^2/(d+1)^2$。这是单位三维球面上由 $1-\Delta$ 定出的标准范数。
-
-`ARGUED` 均值差恰好控制一个负阶导数范数，最佳上下界为
-
-$$
-\frac45\|g\|_{H^{-1}}\ \le\ \|Dg\|_2\ \le\ \frac43\|g\|_{H^{-1}}.
-$$
-
-事实上，在 $d=2r$ 阶，令 $n=d+1$，一步采样的乘子是 $\lambda=(-1)^r/n$，故 $D$ 的乘子绝对值为 $(1-\lambda)/n$。在所有正偶阶，$1-\lambda$ 的最小值为 $4/5$，最大值为 $4/3$，分别在四阶和二阶取到。对正交分量平方求和即得双界。若只限制 $\|g\|_2=1$，可逐次选取越来越高阶的单个偶球谐，使 $\|Dg\|_2$ 趋零。
-
-若仪器限定最高偶阶，[有限带宽的反演界](#mirror-arc-one-two-orthogonal-inverse-gain)给出该频带内从均值差恢复偶部的最佳误差放大系数。
-
-<a id="mirror-arc-24-native-starts-miss-quartic"></a>
-
-**逐一试过二十四个 Hurwitz 起点，能否排除正交切面中的四阶偏差？** `MODEL` 沿用[赤道均值实验](#mirror-arc-all-starts-even-readout)，每一步从当前起点的正交赤道上均匀抽样。在制备端逐一使用二十四个带符号的 Hurwitz 单位，即八个带符号坐标轴端点与十六个坐标全为 $\pm1/2$ 的点。固定端点读数 $f(q)=4q_0q_1(q_0^2-q_1^2)$。两种实验分别对同一读数取一步和两步均值。
-
-`ARGUED` 所有这二十四次起点比较都给出零差。多项式 $f$ 的拉普拉斯算子为零，因两个非零二阶导数 $24q_0q_1$ 与 $-24q_0q_1$ 抵消。因此它在单位球面上是四阶球谐，均值差为 $(1/5-1/25)f=4f/25$。每个坐标轴端点都有 $q_0q_1=0$，而十六个半整点都有 $q_0^2=q_1^2$。补做一个有理起点 $(3,4,0,0)/5$，同一读数立即给出有符号差 $-1344/15625$。
-
-对归一化球面均匀测度，$\mathbb E(q_0^6q_1^2)=15/1920$，$\mathbb E(q_0^4q_1^4)=9/1920$，两式可由四维标准高斯方向的八阶矩求得。展开 $f^2$ 得 $\mathbb E(f^2)=1/10$，故全体起点的均方根差为 $4/(25\sqrt{10})$。这给出一次有限起点校验漏掉非零差异的确切大小。这里跃迁本身仍取连续均匀分布，有限制备只发生在起点。
-
-<a id="mirror-arc-octant-small-excess-fringe"></a>
-
-**总用时调成完全相同，靠近直达弧时需要多高的干涉精度？** `MODEL` 沿用[恒速、无停等的八分球钟与干涉实验](#mirror-arc-octant-recover-two-leg-lengths)。把中转点写为 $w=(\sqrt{1-z^2}\cos h,\sqrt{1-z^2}\sin h,z)$，其中 $0<h<\pi/2$。记 $\varepsilon=\omega T-\pi/2$ 为走完全程相对于直达弧多出的角长，$P$ 为正反向干涉的暗端口概率。
-
-`ARGUED` 固定底面方位 $h$，令 $s=\cos h+\sin h$。当 $z$ 趋于零时，
-
-$$
-\varepsilon=\frac{z^2}{\sin(2h)}+O_h(z^4),\qquad
-P=\frac{z^2}{(1+s)^2}+O_h(z^4).
-$$
-
-第一式由两段角长 $\arccos w_x+\arccos w_y$ 对 $z^2$ 在零处展开得到，两项的一阶系数分别是 $(\cot h)/2$ 和 $(\tan h)/2$。第二式来自 $P=z^2/[(1+w_x+w_y)^2+z^2]$。由于第一式对 $z^2$ 的导数在零处严格为正，对每个足够小的正 $\varepsilon$，该方位有唯一邻近底面的高度使总角长恰等于 $\pi/2+\varepsilon$。用 $\sin(2h)=s^2-1$ 消去高度，得
-
-$$
-P=\frac{s-1}{s+1}\,\varepsilon+O_h(\varepsilon^2).
-$$
-
-取两个底面方位 $(\cos h,\sin h)=(3,4)/5$ 和 $(5,12)/13$，分别调节高度至同一总用时。两路的暗端口概率依次为 $\varepsilon/6+O(\varepsilon^2)$ 和 $2\varepsilon/15+O(\varepsilon^2)$。它们之间的差为 $\varepsilon/30+O(\varepsilon^2)$。若总用时已知，每次概率读数的绝对误差至多为 $\eta$，两种预测区间互不相交当且仅当 $2\eta<|P_1-P_2|$。这两条路线的底面方位相隔一个固定角度，辨认它们所容许的概率误差却随多出的角长趋于零。
-
-<a id="mirror-arc-octant-clock-error-one-ninth"></a>
-
-**若时钟只报一个误差区间，干涉仪还能认出底面方位吗？** `MODEL` 在[两个固定底面方位的实验](#mirror-arc-octant-small-excess-fringe)中，读出的额外角长为 $e>0$，真实额外角长 $\varepsilon$ 可在 $[(1-\delta)e,(1+\delta)e]$ 内取值，其中 $0\le\delta<1$。这是相对于超出直达弧的角长的误差。对两个候选方位分别允许区间内的任意真实用时。先假定能精确读出暗端口概率。
-
-`ARGUED` 令 $H=\sin\varepsilon$、$v=\sin(2h)$、$s=\cos h+\sin h$。给定真实用时和底面方位，所需离面高度满足精确公式
-
-$$
-z^2=\frac{H(H+v)}{1+Hv}.
-$$
-
-事实上，$-\cos(a+b)=\sqrt{(1-x^2)(1-y^2)}-xy=H$，两边移项平方得 $z^2=H^2+2Hxy$，而 $2xy=(1-z^2)v$。于是 $z^2=v\varepsilon+(1-v^2)\varepsilon^2+O_h(\varepsilon^3)$。代入精确概率 $P=z^2/[(1+s\sqrt{1-z^2})^2+z^2]$ 可得
-
-$$
-P_h(\varepsilon)=\frac{s-1}{s+1}\varepsilon+
-\frac{-s^3+3s-1}{(s+1)^2}\varepsilon^2+O_h(\varepsilon^3).
-$$
-
-两方位 $(3,4)/5$ 和 $(5,12)/13$ 的一阶系数依次为 $1/6,2/15$，二阶系数为 $19/240,503/3900$。两条概率曲线在零附近都严格递增。故当 $e$ 充分小时，两预测区间之间的有符号间隔是 $P_1((1-\delta)e)-P_2((1+\delta)e)=(1-9\delta)e/30+O(e^2)$；正值表示可分，负值表示有重叠。在 $\delta=1/9$ 时一阶项消失，二阶项为 $-509e^2/5265$，仍有重叠。因此对固定的 $\delta$，在所有充分小的正 $e$ 上，精确概率读数能保证辨认方位的充要条件是 $\delta<1/9$。若概率本身还有绝对误差 $\eta$，应从该有符号间隔再减去 $2\eta$，才得到实测区间之间的间隔。
+- <a id="mirror-arc-octant-clock-error-one-ninth"></a> [若时钟只报一个误差区间，干涉仪还能认出底面方位吗？](appendix-a-native-transverse-probe-resolution.md#octant-inversion-octant-clock-error-one-ninth)
 
 <a id="mirror-arc-first-rational-same-duration-pair"></a>
 
