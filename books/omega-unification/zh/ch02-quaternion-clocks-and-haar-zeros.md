@@ -228,7 +228,7 @@ $$
 \int_0^1 A_\tau(T)\,d\tau=\frac{N(T)}{2\pi}+o(T).
 $$
 
-手工推导用归一化平方 Fejér 核夹逼 $|\sin v|$。除以核的余弦均值后，卷积的偏差只来自跨过尖点的位移。用两条错开 $\pi/(2n)$ 的 Fejér 核控制这项偏差，夹逼的均值差为 $O(n^{-2})$，第 $k$ 项系数为 $O((1+k^2)^{-1})$。两个平方正弦各只有三个模态，所以频率落在九列 $2(ia+jb+k\theta_{12})$ 上，其中 $a=\theta_{724}-\theta_{244}$、$b=\theta_{804}-\theta_{244}$、$i,j\in\{-1,0,1\}$。取 $n\asymp(\log T)^{2/3}$，夹逼均值和零点密度转移的误差都是 $O(T/(\log T)^{1/3})$。兰道和中的素幂项在每个固定非零模态上除以 $T$ 后趋于零，各模态的归一化贡献则有指数可和上界。固定原点 $A_0(T)$ 的误差还取决于第四相位的非零模态。 [兰道和与密度估计](https://arxiv.org/pdf/math/0405459v2#page=7) · [@thm-ou-ch07-zeta-density-transfer] [平均计数的夹逼与求和证明](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7249161476)
+对 $|\sin v|$，以 $e^{2iv}$ 为基、次数不超过 $n$ 的最优单侧夹逼均值误差分别为 $\frac{2}{\pi}-\frac1m\cot\frac{\pi}{2m}$ 与 $\frac1m\csc\frac{\pi}{2m}-\frac{2}{\pi}$，其中 $m=n+1$。在均匀网格及其半步平移上作 Hermite 插值可得两侧夹逼，网格求积的精确性给出最优性。两个平方正弦各贡献三个模态，频率落在九列 $2(ia+jb+k\theta_{12})$ 上，其中 $a=\theta_{724}-\theta_{244}$、$b=\theta_{804}-\theta_{244}$、$i,j\in\{-1,0,1\}$。在零点计数中，作用于由 $i$ 与四个原生弧相位生成的 $32$ 次域上的自包含 Gelfond–Hermite–Vandermonde 下界控制这九列近素幂项各自的前 $O(\log\log T)$ 个模态，尾项由指数衰减控制。平方 Fejér 核夹逼的二阶导数集中在尖点附近。一致兰道估计控制刻画这种集中的非负三角多项式在零点上的总和，从而经 [@thm-ou-ch07-zeta-density-transfer] 可用同高反射整体转移夹逼和。取 $n\asymp\log T/\log\log T$ 且带宽常数足够小，相位平均的无条件误差为 $O(T(\log\log T)^2/\log T)$。固定相位原点的计数还涉及第四相位的非零模态。 [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
 
 在给定高度可以逐个检验窗条件，再用全谱计数控制未检验的尾部。第十二章用这一方法给出起始高度 $H=100$ 时逆平方加权的共同钟读数的上下界，并从窗口计数余项推出按对数高度平均的一阶偏差（[@rem-ou-ch12-windowed-rate]、[@prob-ou-ch12-windowed-haar-rate]）。
 
@@ -304,6 +304,10 @@ $$
    $$
 
    上界 $K \le \frac{3}{2}D$ 中的常数 $3/2$ 饱和**当且仅当** Lévy 测度 $\nu$ 在单位元外几乎处处支承在同模长、同相位对齐共轭类 $u = v$ 且 $h = uv$ 上（同时允许任意裸高斯扩散乃至无穷活动度对齐测度，而绝非仅限于基本迹为零的复合泊松跳跃：例如取 $\theta = 0$、$\cos\alpha = 1/2$、$\cos\beta = 1/4$ 与色提升 $\operatorname{diag}(1, e^{i\beta}, e^{-i\beta})$，弱、色基本迹分别为 $1$ 与 $3/2$ 均非零，轻子率为 $0$，却有 $C = 27/32, W = 1, K = 27/32, D = 9/16 = \frac{2}{3}K$）。在固定的 $1\,\mathrm{TeV}$ 比值（$\lambda_W = 1$）下，纯跳跃与统一裸扩散（$a \ge 0$）精确实现 $0 \le K \le 9/8$ 且严格满足 $D > \frac{2}{3}K$（取等会迫使 $C/W \le 3/2$；端点 $K = 9/8$ 迫使 $a = 0$，但下确界 $D \downarrow \frac{2}{3}K$ 依然锐紧；追踪议题 `#2646`）。
+
+将轻子衰减率 $e=\lambda_e$ 加入投影，只给此锥增加一个独立的高斯扩散坐标。对外张量积的关联亏量 $K_{eW}=\lambda_e+\lambda_W-\lambda_{eW}$ 和 $K_{eC}=\lambda_e+\lambda_C-\lambda_{eC}$，尖锐界为 $K_{eW}\le24D$ 和 $K_{eC}\le81D/4$。归一化关联量的尖锐联合界为 $(2/3)K+K_{eW}/24+4K_{eC}/81\le(4/3)D$。任一界取等时 Lévy 测度均为零。小跳跃在超荷与弱方向、超荷与归一化色方向、三个方向上的平方长度分别趋于相等，且其余方向可忽略时，依次逼近这三个常数。 [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
+
+把跑动耦合给出的归一化衰减率记为 $(r_C,1,r_e)$。统一裸扩散恰在 $0\le a\le5r_e/3$ 时可行。固定 $a$ 后，恰能实现满足 $0\le K\le9(1-2a)/8$ 和 $D>2K/3$ 的数对。若最小跳跃幅度为 $u_0$ 且测度可行，则有正下界 $D\ge u_0^2(r_C-3a)/27$。在每个可行的正跳跃间隙下，加入色弱混合跳跃可严格改进纯轴向跳跃的最优分配。端点 $u_0=2\sqrt6$ 与这些衰减率不相容。 [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
 
 ::: {.example #ex-ou-ch02-commutator-and-wilson title="八分量夸克张量分解中 D = 0 的手算核验"}
 直接把纯二次卡西米尔谱 $\lambda_{q,j;p,r}$ 代回跳跃亏量公式，检验为何三个独立系数 $(a_Y, a_2, a_3)$ 的贡献全部精确相消。对夸克双重态 $Q = (1, \frac{1}{2}; 1, 0)$，有 $\lambda_Q = a_Y + \frac{3}{4}a_2 + \frac{4}{3}a_3$，故 $2\lambda_Q = 2a_Y + \frac{3}{2}a_2 + \frac{8}{3}a_3$。另一方面，$Q \otimes Q$ 拆为 $(q = 2,\; \mathbf{1}\oplus\mathbf{3},\; \bar{\mathbf{3}}\oplus\mathbf{6})$（维数 $3 + 6 + 9 + 18 = 36$），$Q \otimes \bar{Q}$ 拆为 $(q = 0,\; \mathbf{1}\oplus\mathbf{3},\; \mathbf{1}\oplus\mathbf{8})$（维数 $1 + 8 + 3 + 24 = 36$），总维数恰为 $72$。逐扇区加权求平均：
