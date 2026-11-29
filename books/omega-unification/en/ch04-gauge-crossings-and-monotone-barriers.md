@@ -101,6 +101,26 @@ $$
 
 A triple crossing therefore requires $D(t)>8.05440519+1.1751(t-s)$. Keeping $D\le8.05440519$ after every matching step excludes exact triple crossings throughout. If only $A_3$ jumps, the corresponding sufficient condition is a cumulative signed shift $\sum_{j=1}^{k}\Delta_{j3}\le4.027202595$ after every threshold $k$. In the two-loop model with freely chosen matching shifts and zero Yukawa matrices, the first Dirac color octet can activate at the electroweak crossing in $0<t<40$, with a shift that raises $A_3$ to the common value. Activating a second octet at $t=40$ and undoing that shift returns the final sum to zero after a triple crossing on the right side of the first threshold. Applying the bound to a particular spectrum requires computing the matching shifts in the chosen renormalization scheme. [Representation indices and written derivation](https://github.com/the-omega-institute/trureturing-books/issues/2686#issuecomment-7244734399) · [Color-only counterexample and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/2686#issuecomment-7244839969)
 
+::: {.example #ex-ou-ch04-trace-five-gap-optimum title="The smallest inverse-coupling spread at a common trace cap of five"}
+Use continuous one-loop step matching. Restrict the heavy fields to the whole $L,R,H,C$ complex scalar and vectorlike Dirac blocks of Chapter 5, require the three heavy thermal traces to agree at each mass, and cap the common total at $5$. The mass floor satisfies $250\le M/\mathrm{TeV}\le600$. At $M_Z=91.1876\,\mathrm{GeV}$, vary $(\alpha_{\mathrm{em}}^{-1},\sin^2\theta_W,\alpha_s)$ independently in $[127.90,127.96]\times[0.23125,0.23133]\times[0.117,0.119]$. At each comparison energy $Q$, choose one heavy spectrum and take the largest spread of the three inverse couplings over the input box. [Whole blocks and one-loop weights](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s03)
+
+Write $t=\log(Q/M_Z)/(2\pi)$, $f=\log(M/M_Z)/(2\pi)$, and $h=t-f$. Use the closed interval $[a,b]$ between the two intrinsic-tolerance windows at trace cap $9$. Its endpoints are $a=(w-U_0-f)/10$ and $b=2(V_0-2w+f)/69$, where $w=1137/156250$, $U_0=-13177527654743/278460000000$, and $V_0=5499638625023/34807500000$. Put $x=t-a$, $E_2=(69/8)(b-t)$, $B=12353975533/139230000000$, and $S=9578509021/139230000000$. [Derivation of the closed interval](https://github.com/the-omega-institute/trureturing-books/issues/3909#issuecomment-7260798288)
+
+Subtract the color inverse coupling from the hypercharge and weak readings. Let $d_p,d_q$ be the shifts of these two differences at the input center from the upper endpoint of the segment allowed at tolerance $B$. Use the midpoint in inverse strong coupling. Let $u,v$ denote the signed exposures for the two families. If $k,j$ sum the absolute Dirac-count differences at each mass in the two families, the common total trace is at least $4k+j$, with $|u|\le kh$ and $|v|\le jh$. For $k=1$, this leaves $j\le1$. The maxima of $A_2-A_3$ and $A_2-A_1$ over the input box are $B+d_q$ and $B+d_q-d_p-S$, respectively. Both decrease strictly in each of $u,v$. At $u=v=h$,
+
+$$
+\begin{aligned}
+d_p^*&=(4/5)E_2-4x,\\
+d_q^*&=(4/3)E_2+(20/3)x,\\
+e_5&=\max\{d_q^*,\,d_q^*-d_p^*-S\}.
+\end{aligned}
+$$
+
+Place one Dirac $L$ and two scalar $R$ blocks at the floor, together with one Dirac $H$ and two scalar $C$ blocks. This gives $u=v=h$ and uses exactly $5$ trace units. Split the parameter domain along $d_p^*=-S$ and check the remaining ordered differences at the vertices of both regions. The worst spread for this spectrum is exactly $B+e_5$. The same spectrum works throughout the closed interval, and all three inverse couplings stay above $8$ along the flow. For $k=0$, $u=0$. Using $u=h+10x+(5d_p-3d_q)/4$ and the upper bounds on $-d_p$ and $d_q$ at extra tolerance $e$ gives $e\ge h/2+5x>e_5$. Hence $B+e_5$ is the optimum at trace cap $5$.
+
+The two weak-channel differences have slopes $-29/6$ and $91/15$ in $t$, so the unique best comparison time on the closed interval is $\min\{b,\,a+[69(b-a)+10S]/109\}$. As the floor rises to $b-a=S/4$, the best time reaches the tie between the two differences. It then moves into the interior. The switching floor lies in $(375849,375850)\,\mathrm{GeV}$. At floors of $250\,\mathrm{TeV}$ and $600\,\mathrm{TeV}$ the minimum spreads lie in $(0.147590442943,0.147590442944)$ and $(0.284436488470,0.284436488471)$, respectively. [Derivation and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/3949#issuecomment-7261634709)
+:::
+
 To test whether the discrete heavy tower of the 19-point Behrend shell can generate such an asymmetric hierarchy and close the $\Delta\alpha^{-1} > 3.66$ gap on its own, we first define the charged magnetic Laplacian, its two-step mass operator, and the weak-center parity decomposition.
 
 ::: {.definition #def-ou-ch04-magnetic-laplacian title="The 19-Point Behrend Magnetic Laplacian, Two-Step Mass Operator, and Weak-Center Parity Sectors"}
