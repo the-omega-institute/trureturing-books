@@ -497,7 +497,21 @@ q&=\sum_{j=1}^{\infty}v_j
 \end{aligned}
 $$
 
-The second line is entrywise: the omitted integral is $\int_0^{1/M}\psi_k\rho_1$, bounded by $\beta_k/M$. Rational intervals for the finitely many logarithms, together with this tail bound, give a rational midpoint $\widehat q$ and half-width $\varepsilon$ satisfying $|q-\widehat q|\le\varepsilon$. For a candidate $r$ with actual nonzero tail moment $s$, write $r/s=e_1+Zy$, so $y_k=r_k/s$. With any $g$ certified above, define
+The second line is entrywise. Write $Q_{M,k}=\int_0^{1/M}\psi_k\rho_1$ and $w_j=\int_0^1 t/(j+t)^2\,dt$. On the reciprocal cell $j$, the anchor factor is $t=\{1/x\}$, so $Q_{M,k}=\sum_{j\ge M}v_{j,k}w_j$. For this profile use the same definitions of $\mu,S_m,D_M,E_M$ as above, with $f_j=v_{j,k}$ and period $p=k$. Since $w_j=\log((j+1)/j)-1/(j+1)$, its tail sums to $H_M-\log M-\gamma$, where $H_M$ is the $M$th harmonic number and $\gamma$ is Euler's constant. Two summations by parts give the [anchor remainder bound](https://github.com/the-omega-institute/trureturing/issues/36057#issuecomment-7260829711).
+
+$$
+\left|Q_{M,k}-\mu(H_M-\log M-\gamma)-D_Mw_M\right|
+ \le E_M(w_M-w_{M+1}).
+$$
+
+A rational interval follows by taking $c_M=(2M)^{-1}-(12M^2)^{-1}$ and $b_M=(2M^2)^{-1}-2/(3M^3)$. The [digamma expansion and its remainder](https://dlmf.nist.gov/5.11#ii.p1) bound the error of $c_M$ by $1/(120M^4)$. Integrating $0\le(1+z)^{-2}-(1-2z)\le3z^2$ with $z=t/M$ and weight $t/M^2$ bounds the error of $b_M$ by $3/(4M^4)$. The kernel difference gives $0\le w_M-w_{M+1}\le M^{-3}$. The resulting written estimate is
+
+$$
+\left|Q_{M,k}-(\mu c_M+D_Mb_M)\right|
+ \le \frac{E_M}{M^3}+\frac{\mu/120+3|D_M|/4}{M^4}.
+$$
+
+Intersect this interval with $[0,\beta_k/M]$ and add rational intervals for the retained cells. For fixed $k>1$, the new upper endpoint divided by $\beta_k/M$ tends to $1/4$. The explicit finite bound retains its phase-dependent constants. The combined interval gives a rational midpoint $\widehat q$ and half-width $\varepsilon$ satisfying $|q-\widehat q|\le\varepsilon$. For a candidate $r$ with actual nonzero tail moment $s$, write $r/s=e_1+Zy$, so $y_k=r_k/s$. With any $g$ certified above, define
 
 $$
 \begin{aligned}
