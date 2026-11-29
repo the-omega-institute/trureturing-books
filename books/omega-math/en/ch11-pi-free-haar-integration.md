@@ -369,6 +369,30 @@ For example, the prescribed quaternions $(1,1,1,5)/2$ and $(2,1,1,1)$ give $a=1,
 :::
 
 
+::: {.example #ex-ch11-three-adic-three-prescriptions title="When three prescriptions need a fourth or fifth three-adic node"}
+**Hand derivation.** Prescribe three quaternions of squared norm $7$ over $\mathbb Q_3$ with distinct scaled scalar squares $a,b,c$, where $x=4w^2=28\kappa$. Keeping all three quaternions with nonzero $\mathbb Q_3$ weights, the spin-$0,1,2$ Haar Gram matrix requires exactly four or five distinct nodes. The five moments $L(1),\ldots,L(X^4)=(1,7,98,1715,33614)$ determine the matrix because the character products include five polynomials of consecutive degrees zero through four.
+
+Use class $N$ for negative-valuation squares and the classes $0,1,4,7$ for integral square residues modulo nine. Set $S=F_aF_bF_c$, with $F_x=X-x$ for integral squares and $F_x=X/x-1$ in class $N$. Write $A=L(S)$ and $B=L(XS)$. The fourth node $d$ of a four-node rule must satisfy $L(S(X-d))=0$, or $B-dA=0$. The table gives the possible classes of $d$ modulo nine. Every unlisted triple of classes requires five nodes.
+
+| Prescribed classes with multiplicity | Fourth class |
+| :--- | :--- |
+| $(N,N,7),(0,0,4)$ | $N$ |
+| $(N,0,4),(0,0,7)$ | $0$ |
+| $(1,1,1),(1,4,7),(4,4,4),(7,7,7)$ | $1$ |
+| $(N,0,0),(1,1,7),(1,4,4),(4,7,7)$ | $4$ |
+| $(N,N,N),(0,0,0),(1,1,4),(1,7,7),(4,4,7)$ | $7$ |
+
+To compute the table, substitute $-1,X,X-1,X-4,X-7$ for the five class factors and evaluate $(A,B)$ on all products of three factors with repetition. Each of the $35$ pairs differs from $(0,0)$ modulo nine. A rule with at most three nodes would require both entries to vanish for its support polynomial, padded to degree three with factors of $X$ and normalized at nonintegral roots. This excludes such rules. For each triple, a fourth value in $N$ requires $A\equiv0\pmod9$. A fourth value in any integral class $r$ requires $B-rA\equiv0\pmod9$.
+
+In the last three rows $A$ is a unit and $d=B/A$ is a square. In the class-$0$ row $A\ne0$, and $d$ must be zero or have even valuation at least two and leading unit digit one. In the class-$N$ row $B\ne0$, and $A/B$ must be a nonzero square of that same valuation and leading unit type, giving $d=B/A$. If the fourth class occurs among the prescriptions, also test that $d$ differs from each of the three values. For example, the three-adic squares $1,4,12089/593$ force $d=1$, so they require five distinct nodes.
+
+Every admissible square $x$ lifts to a quaternion of squared norm $7$. Take $w=\sqrt{x}/2$. In class $N$ use $(w,u,u,0)$, where $u^2=(7-x/4)/2$ has even valuation and leading unit digit one. In class $0$ use $(w,\sqrt{7-x/4},0,0)$, and in a unit class use $(w,1,1,\sqrt{5-x/4})$. Both extra radicands are units congruent to one modulo three. The cubic Lagrange weights on four distinct nodes match the quartic moment since the support polynomial has $L$ value zero. A zero weight would give an impossible rule with at most three nodes.
+
+For a five-node rule, choose two supplements $s,t$ from any nine distinct unit squares. Apply $L$ to the quartic Lagrange basis. On deleting a prescribed value the weight numerator is $L(R(X-s)(X-t))$, where $R$ has the two remaining prescribed roots. This is a nonzero polynomial in $s,t$. Otherwise $L(R),L(XR),L(X^2R)$ would all vanish, and both contractions of the cubic $XR$ would be zero. On deleting a supplement the numerator is proportional to $B-As$ or $B-At$, also nonzero as a polynomial. Multiply the five numerators by all pairwise node differences. The resulting nonzero polynomial has degree at most eight in each supplement. If it vanished on the entire nine-by-nine grid, applying the univariate root bound in each variable would make it identically zero. Some grid pair therefore gives five distinct nodes and five nonzero weights.
+
+The rational quaternions $(1,5,1,1)/2$, $(1,2,1,1)$ and $(3,3,3,1)/2$ give prescriptions $1,4,9$. The forced fourth value $7077/325$ has three-adic valuation one, so five nodes are required. Replacing the third quaternion by $(5,1,1,1)/2$ gives $1,4,25$. Here the fourth value $2947/211\equiv1\pmod9$ is distinct from the three prescriptions, so four nodes suffice.
+:::
+
 ## 11.4 Interactive Laboratory and the Threshold of Algebraic Extensions {#sec-ch11-interactive-haar-lab}
 
 In the interactive workbench card below, slide the amber fidelity level $\kappa$ on the purple three-sphere, and open the drawer controls to vary monomial exponents $(a, b, c, d)$ and character pairs $(\chi_i, \chi_j)$, checking the $\pi$-free factorial ratio $H(a, b, c, d)$, the Catalan recurrence $\mathbb{E}[\kappa^{k + 1}] = \frac{2k + 1}{2(k + 2)}\mathbb{E}[\kappa^k]$ of [@thm-ch11-haar-kappa-moment-succ], and the $3 \times 3$ identity Gram slice of [@thm-ch11-peter-weyl-chi012-orthonormal] and [@thm-ch11-all-degree-peter-weyl-orthonormal].
