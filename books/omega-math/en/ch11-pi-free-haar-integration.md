@@ -377,6 +377,28 @@ In the interactive workbench card below, slide the amber fidelity level $\kappa$
 **Pi-free factorial Haar integration and Peter–Weyl character orthonormality workbench card (`pi-free-haar-peter-weyl`).** Slide the amber $\kappa$-level ring across the purple three-sphere $\mathrm{SU}(2)$ to inspect the zonal nodal bands of the even Chebyshev characters $\chi_0 = 1,\;\chi_1 = 4\kappa - 1,\;\chi_2 = 16\kappa^2 - 12\kappa + 1$; open the drawer or full workbench to choose monomial powers $(a, b, c, d)$ and character pairs $(\chi_i, \chi_j)$, inspecting the cyan exact rational moments $\mathbb{E}[\kappa^k]$ ($1, \frac{1}{4}, \frac{1}{8}, \frac{5}{64}, \frac{7}{128}$) and the $3 \times 3$ identity Gram matrix $I_3$ produced with zero factors of $\pi$.
 :::
 
+::: {.example #ex-ch11-three-adic-reciprocal-root title="A three-adic root of the elimination equation and the square condition"}
+On the squared-norm-seven sphere, take $x=4w^2=28\kappa$ and write $L(X^k)=7^kC_k$. Given four distinct rational squares $a,b,c,d$, define $R(u,v,r)=L(X(X-u)(X-v)(X-r))/L((X-u)(X-v)(X-r))$ and take $e_1=R(a,a,b)$ and $e_2=R(a,a,c)$. Assume the two ratios are defined and each support $\{e_i,a,b,c,d\}$ consists of five distinct nodes. Give each support its Lagrange weights for exactness through degree four. If $v_3(a)<0$ and $b\in\mathbb Z_3$, the weight at $b$ in the first rule and the weight at $a$ in the second cannot both vanish.
+
+The weight numerators are the Haar means of the quartics obtained by deleting $b$ and $a$, respectively. Set $s=1/a$ and replace each factor $X-a$ by $sX-1$ to clear the power of three from its denominator. For $j=0,1,2$, write
+
+$$
+A_j=L(X^j(sX-1)^2),\qquad B_j=L(X^j(sX-1)(X-c)),\qquad Q_j=L(X^j(X-b)(X-c)).
+$$
+
+Put $E=A_1-bA_0$, $N=A_2-bA_1$, $T=A_1-cA_0$, $U=A_2-cA_1$, $V=EB_1-NB_0$, and $W=EB_2-NB_1$. Then $e_1=N/E$ and $e_2=U/T$. The first zero weight requires $Vd=W$. Multiply the second weight numerator by $TV$ and substitute $Vd=W$ to get the necessary condition
+
+$$
+P(c)=TVQ_2-(UV+TW)Q_1+UWQ_0=0.
+$$
+
+Since $b,s\in\mathbb Z_3$, the cubic has coefficients in $\mathbb Z_3$. Substitute the five moments $1,7,98,1715,33614$. For unit $b$, we have $b\equiv1\pmod3$ and $P(c)\equiv(2-c)(c^2+c+2)\pmod3$. The leading coefficient is a unit, so every root is integral. The sole residue root $c=2$ is simple and lifts uniquely by Hensel's lemma. A unit congruent to two modulo three cannot be a square.
+
+If three divides $b$, then nine divides it because $b$ is a square. Now $P(c)\equiv1+2c+2c^2\pmod3$ has no finite residue root. The homogeneous cubic's sole residue root is at infinity. In the coordinate $t=1/c$, the derivative of $t^3P(1/t)$ at zero is two modulo three. Setting $b=s=0$ gives $-3\cdot7^5$ as the coefficient of $c^3$, so that coefficient is six modulo nine at the original anchors. The lifted root satisfies $t\equiv6\pmod9$, which gives $v_3(c)=-1$ and rules out a square. Each case has a unique three-adic root, and the node condition requires $c=4w^2$.
+
+For example, $(43,1,15,65)/30$ gives the first anchor $a=1849/225$. For the second anchor, $(5,1,1,1)/2$ gives $b=25$ and $(3,1,3,3)/2$ gives $b=9$.
+:::
+
 ::: {.example #ex-ch11-seven-adic-five-node-completion title="Four fixed supplements for a seven-adic quadrature rule"}
 On the quaternion sphere of squared norm $7$, write $w$ for the scalar coordinate and set $x=4w^2=28\kappa$. Extend the rational Haar moment functional $L$ to $\mathbb Q_7$. The five character products $\chi_0^2,\chi_0\chi_1,\chi_0\chi_2,\chi_1\chi_2,\chi_2^2$ have degrees $0,1,2,3,4$, so matching the Gram matrix is equivalent to exactness through degree four. The moments are $L(x^k)=7^k C_k$ with first five Catalan numbers $1,1,2,5,14$. If the prescribed quaternion has $w\notin7\mathbb Z_7$, the minimum is five nodes.
 
