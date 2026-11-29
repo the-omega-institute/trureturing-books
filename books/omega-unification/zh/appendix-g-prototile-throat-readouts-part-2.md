@@ -93,3 +93,9 @@ $$
 $$
 
 这 $56$ 个频率互不相同；$\delta$ 充分小且为正时，整个扫描为偶函数恰等价于配对分布可交换。边缘相等使 $h=t\delta$ 下的二阶总项消失。取某对 $e_{ij}=-o_{ij}\ne0$，即可让所有偶读数保持原值，而在 $0<t<1/2$ 的偏置上产生四阶差异。这提供了对抽样次序的检验，两条几何路径的端点、总长和带号输运仍由原构造固定。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426891792)
+
+<a id="mirror-arc-qomega-ordered-stable-calibration"></a>
+
+**模型 · [可交换性检验](#mirror-arc-qomega-ordered-pair-tests)发现路线有序后，怎样复原全部配对概率？** 对前八对带号高度，令 $W_{ij}$ 为依次抽中绝对高度 $g_i,g_j$ 的概率，$S_{ij}$ 为同一事件上两路符号乘积的无条件加权和。同时翻号保持联合分布时，具体带号结果 $(\sigma g_i,\tau g_j)$ 的质量是 $(W_{ij}+\sigma\tau S_{ij})/4$。已知边缘 $p_i$ 确定 $W$ 的最后一行与最后一列，因而需恢复 $49$ 个 $W_{ij}-p_ip_j$ 和全部 $64$ 个 $S_{ij}$。
+
+允许两臂独立设定正时延 $s,t$，且标定与目标实验使用同一配对律。令 $c_i(s)=\cos(sg_i)$、$u_i(s)=\sin(sg_i)$，测量值便是 $c(s)^\top Wc(t)+u(s)^\top Su(t)$。从 $1/20,2/20,\ldots,2$ 的网格选取 $113$ 对时延。扣去已知边缘的贡献后，区间算术给出的逆变换，从各次均值到任一具体带号概率的最大绝对行和小于 $1.839$。在边缘与时延已准确标定的前提下，每个余弦均值误差至多为 $\eta$，每个带号结果的概率误差就至多为 $1.839\eta$。该界允许初态终态有不同的顺序相关；每个均值须由足够多次制备估计。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427022131)
