@@ -404,9 +404,49 @@ $$
 \delta_G=\max_k\sum_lE_{kl}.
 $$
 
-Indeed, $|(G-\widehat G)_{kl}|\le E_{kl}$; symmetry and $2|z_kz_l|\le z_k^2+z_l^2$ give the required operator bound. Increasing $M$ and then refining the finitely many logarithm intervals makes these half-widths arbitrarily small at fixed $N$; certification must also retain a positive margin $g$.
+Indeed, $|(G-\widehat G)_{kl}|\le E_{kl}$; symmetry and $2|z_kz_l|\le z_k^2+z_l^2$ give the required operator bound. Increasing $M$ and then refining the finitely many logarithm intervals makes these half-widths arbitrarily small at fixed $N$; the scalar check above must also retain a positive margin $g$.
 
-If the rational checks additionally give $\mathcal E_N\le\eta_N^2$ for rational $0<\eta_N<1/2$, then $\varepsilon_N=\eta_N$ meets the preceding approximation hypothesis, and the actual tail moment remains exactly computable:
+**Two-sided energy certification with a rational preconditioner.** The same entry enclosure can certify the residual directly in an approximately orthonormal basis. Take any rational $N\times N$ matrix $C$, without assuming invertibility; absolute values of matrices and vectors below are entrywise. Define
+
+$$
+\begin{aligned}
+K&=C^{\top}GC,&\widehat K&=C^{\top}\widehat G C,&
+F&=|C|^{\top}E|C|,\\
+\kappa&=\max_i\sum_j|(\widehat K-I)_{ij}|
+       +\max_i\sum_jF_{ij}<1,\\
+\widehat s&=C^{\top}(\widehat G r-a),&
+d&=|C|^{\top}E|r|.
+\end{aligned}
+$$
+
+The condition $\kappa<1$ is an alternative sufficient check, requiring no prior value of $g$. From the rational data compute
+
+$$
+\begin{aligned}
+L_C&=\sum_i\max\{|\widehat s_i|-d_i,0\}^2,&
+U_C&=\sum_i(|\widehat s_i|+d_i)^2,\\
+\frac{L_C}{1+\kappa}
+ &\le\|T_Nr-u_N\|_2^2\le\frac{U_C}{1-\kappa}.
+\end{aligned}
+$$
+
+**Proof.** Entry errors give $|(K-\widehat K)_{ij}|\le F_{ij}$. The operator norm of a symmetric matrix is bounded by its maximum absolute row sum, so $\|K-I\|_{\mathrm{op}}\le\kappa$, hence $(1-\kappa)I\preceq K\preceq(1+\kappa)I$. Thus $K$ is positive definite; $Cz=0$ implies $z^{\top}Kz=0$, proving that the square matrix $C$ is invertible and then that $G$ is positive definite. Put $e=Gr-a$ and $s=C^{\top}e$. Then
+
+$$
+\begin{aligned}
+\|T_Nr-u_N\|_2^2&=e^{\top}G^{-1}e=s^{\top}K^{-1}s,\\
+\frac{\|s\|_{\ell^2}^2}{1+\kappa}
+ &\le s^{\top}K^{-1}s\le\frac{\|s\|_{\ell^2}^2}{1-\kappa},\\
+|s_i-\widehat s_i|&\le d_i,\qquad
+L_C\le\|s\|_{\ell^2}^2\le U_C.
+\end{aligned}
+$$
+
+The first line uses the invertible change of basis and the preceding projection formula, the second uses the reversed bounds for inverses of positive definite matrices, and the last uses componentwise triangle inequalities. Together they give the certificate, whose endpoints require only rational arithmetic. $\square$
+
+Even an exact solution of $\widehat G r=a$ must retain $U_C=\sum_i d_i^2$: a zero approximate-equation residual does not eliminate entry errors. If $E=0$, then $L_C=U_C$, leaving only the energy factors $1\pm\kappa$. Large entries of $C$ amplify $F$ and $d$, so this basis change supplies no stability or complexity bound uniform in dimension; if $\kappa\ge1$, this check provides neither an inverse nor an error upper bound. This remains a manual derivation, not separately checked in Lean.
+
+If either rational check gives $\mathcal E_N\le\eta_N^2$ (taking $\mathcal E_N=U_C/(1-\kappa)$ in the preconditioned case) for rational $0<\eta_N<1/2$, then $\varepsilon_N=\eta_N$ meets the preceding approximation hypothesis, and the actual tail moment remains exactly computable:
 
 $$
 \gamma_N=a^{\top}r\ge\alpha_N-\eta_N

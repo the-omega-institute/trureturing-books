@@ -404,9 +404,49 @@ $$
 \delta_G=\max_k\sum_lE_{kl}.
 $$
 
-确实，$|(G-\widehat G)_{kl}|\le E_{kl}$，对称性及 $2|z_kz_l|\le z_k^2+z_l^2$ 给出所需的算子范数界。先增大 $M$、再细化有限个对数区间，就能在固定 $N$ 上任意缩小这些半宽；认证还须保留正定裕量 $g$。
+确实，$|(G-\widehat G)_{kl}|\le E_{kl}$，对称性及 $2|z_kz_l|\le z_k^2+z_l^2$ 给出所需的算子范数界。先增大 $M$、再细化有限个对数区间，就能在固定 $N$ 上任意缩小这些半宽；上述标量检查还须保留正定裕量 $g$。
 
-若上述有理检查进一步给出 $\mathcal E_N\le\eta_N^2$，其中 $0<\eta_N<1/2$ 为有理数，则 $\varepsilon_N=\eta_N$ 满足前述逼近条件，且实际尾矩仍可精确计算：
+**有理预条件的双边能量证书。** 同一个条目包络还可直接认证近似正交基中的残差。取任意有理 $N\times N$ 矩阵 $C$，不预设它可逆；以下矩阵与向量的绝对值均逐项取值。定义
+
+$$
+\begin{aligned}
+K&=C^{\top}GC,&\widehat K&=C^{\top}\widehat G C,&
+F&=|C|^{\top}E|C|,\\
+\kappa&=\max_i\sum_j|(\widehat K-I)_{ij}|
+       +\max_i\sum_jF_{ij}<1,\\
+\widehat s&=C^{\top}(\widehat G r-a),&
+d&=|C|^{\top}E|r|.
+\end{aligned}
+$$
+
+$\kappa<1$ 是新的充分检查，不要求先给出 $g$。由有理数据再计算
+
+$$
+\begin{aligned}
+L_C&=\sum_i\max\{|\widehat s_i|-d_i,0\}^2,&
+U_C&=\sum_i(|\widehat s_i|+d_i)^2,\\
+\frac{L_C}{1+\kappa}
+ &\le\|T_Nr-u_N\|_2^2\le\frac{U_C}{1-\kappa}.
+\end{aligned}
+$$
+
+**证明。** 条目误差给出 $|(K-\widehat K)_{ij}|\le F_{ij}$。对称矩阵的算子范数由最大绝对行和控制，故 $\|K-I\|_{\mathrm{op}}\le\kappa$，即 $(1-\kappa)I\preceq K\preceq(1+\kappa)I$。因此 $K$ 正定；若 $Cz=0$ 则 $z^{\top}Kz=0$，故方阵 $C$ 可逆，进而 $G$ 正定。令 $e=Gr-a$、$s=C^{\top}e$，则
+
+$$
+\begin{aligned}
+\|T_Nr-u_N\|_2^2&=e^{\top}G^{-1}e=s^{\top}K^{-1}s,\\
+\frac{\|s\|_{\ell^2}^2}{1+\kappa}
+ &\le s^{\top}K^{-1}s\le\frac{\|s\|_{\ell^2}^2}{1-\kappa},\\
+|s_i-\widehat s_i|&\le d_i,\qquad
+L_C\le\|s\|_{\ell^2}^2\le U_C.
+\end{aligned}
+$$
+
+第一行用可逆换基及前面的投影公式，第二行用正定矩阵的逆序界，最后一行用逐项三角不等式；合并即得双边证书。全部端点均可用有理运算计算。$\square$
+
+即使精确解出 $\widehat G r=a$，仍须保留 $U_C=\sum_i d_i^2$；近似方程残差为零并不消除条目误差。若 $E=0$，则 $L_C=U_C$，只余 $1\pm\kappa$ 的能量因子。大的 $C$ 会放大 $F$ 与 $d$，所以此换基没有提供随维数一致的稳定性或复杂度界；$\kappa\ge1$ 时本检验不给出逆或误差上界。这仍是手工推导，未另经 Lean 核验。
+
+若上述任一种有理检查给出 $\mathcal E_N\le\eta_N^2$（预条件情形取 $\mathcal E_N=U_C/(1-\kappa)$），其中 $0<\eta_N<1/2$ 为有理数，则 $\varepsilon_N=\eta_N$ 满足前述逼近条件，且实际尾矩仍可精确计算：
 
 $$
 \gamma_N=a^{\top}r\ge\alpha_N-\eta_N
