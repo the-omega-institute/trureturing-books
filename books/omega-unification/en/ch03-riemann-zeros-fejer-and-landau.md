@@ -627,6 +627,21 @@ Let $n_j$ be the difference in the pair counts at offset $\delta_j$, with the hi
 
 At the strict threshold $\delta>\delta_4$, sum $e^{i\lambda\gamma}$ over the selected zeros to the right of the critical line. Divide its absolute value by the total number of reflected pairs, assuming at least one pair in the window. The maximum is $10741514625/37594727653$, strictly between $0.2857186444$ and $0.2857186445$. Set $f_j=\mathbf{1}_{j>4}$. The certificate gives a polynomial $p$ in the span of $1,x,x^3,x^5$ for which $|f_j-p(x_j)|$ at all nine nodes is at most this fraction. The zero moments let us subtract $\sum_j n_j p(x_j)$ inside the numerator $\left|\sum_j n_j f_j\right|$. The pair count is at least $\sum_j|n_j|$, which gives the upper bound. An integer configuration supported at $j=2,4,5,7,9$ attains the bound because the error at each occupied node has the required magnitude and the sign of $n_j$. The fraction applies to this finite model on the prescribed grid and two heights. [Integer configuration, dual coefficients, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7252159013)
 
+Vary the grid to $x_j=1+hj$. Keep the same two heights and equal pair counts, assign an offset to either height or leave it unused, and also cancel the weighted correction at harmonic $7$. Write $F_k(h)$ for the largest normalized phase with the strict cut $j>k$, allowing real weights for the pair counts. At positive rational spacing, clearing denominators in the maximizing weights gives integer pair counts.
+
+In this finite synthetic spectrum, both cut readings approach $163/630$. An exact rational certificate gives the gap as the spacing shrinks (`CERT`).
+
+$$
+\left|F_5(h)-F_4(h)-\frac{544}{2625}h\right|\le 2h^2,
+\qquad 0<h\le \frac{1}{32768}.
+$$
+
+Raising the cut therefore increases the maximum phase throughout this interval. Halving the spacing from $1/32768$ leaves about $0.500038$ times the original gap.
+
+The Chebyshev recurrence gives moment rows of degrees $0,1,3,5,7$. After fixing the sign at each offset, mass normalization adds one row, so each vertex occupies at most six nodes. Expand each five-column determinant in powers of $h$ using $(1+hj)^d$. Every nonzero term uses five distinct powers and hence contains the factor $h^{10}$. After division, the constant term comes from the Vandermonde determinant for powers $0,1,2,3,4$ and its coefficient determinant. For each reduced determinant, bounding the positive and negative coefficient contributions separately with powers of the upper endpoint gives a strictly positive lower bound. Each vertex thus occupies exactly six nodes. Deleting each occupied column in turn gives the signed weights as alternating cofactors.
+
+Write each cut reading as a ratio of cofactor sums. Cross-multiplication and the same coefficient bounds compare every six-node support in both sign orientations. The maximizing supports for the two strict cuts across the interval are $\{1,2,4,5,7,9\}$ and $\{1,3,5,6,8,9\}$, respectively. Subtracting the two maximizing ratios cancels the constant term of the numerator. Its linear coefficient divided by the denominator's constant term is $544/2625$. After subtracting this linear term, apply the same coefficient bounds to the absolute value of the remaining numerator divided by $h^2$ and to the lower bound on the denominator to obtain the displayed estimate.
+
 For the actual zeta spectrum, one can study the smooth bulk integral directly to bound the weight correction at a specified frequency. A sharp-threshold bound also needs control of how the phase depends on the size of the offset. The collision estimate in the next section requires control of ordinate sums across a frequency band that grows with height. [Reflected construction, endpoint derivation, and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240037839)
 
 ## 3.3 Periodic Phase Deficits, Landau Window Transfer, and the $1/\sqrt{\pi}$ Collision Limit {#sec-ou-3-3}
