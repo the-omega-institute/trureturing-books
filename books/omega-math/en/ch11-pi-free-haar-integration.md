@@ -369,6 +369,31 @@ For example, the prescribed quaternions $(1,1,1,5)/2$ and $(2,1,1,1)$ give $a=1,
 :::
 
 
+::: {.example #ex-ch11-three-adic-forced-fourth-square title="The fourth squared scalar at a three-adic root"}
+On the squared-norm-seven quaternion sphere, take $x=4w^2=28\kappa$ and use the Haar moment functional $L$ above. Given four distinct rational squares $a,b,c,d$, define $R(u,v,r)=L(X(X-u)(X-v)(X-r))/L((X-u)(X-v)(X-r))$ and put $e_1=R(a,a,b)$ and $e_2=R(a,a,c)$. Assume the ratios are defined and each support $\{e_i,a,b,c,d\}$ has five distinct nodes. Assign Lagrange weights for exactness through degree four. If $a\in9\mathbb Z_3$ and $v_3(b)<0$, the weight at $b$ in the first rule and the weight at $a$ in the second cannot both vanish.
+
+Deleting the corresponding node gives a quartic whose Haar mean is the weight numerator. Since $b$ is a square, $s=1/b$ lies in $9\mathbb Z_3$. Write $A_j(u,v)=L(X^j(X-u)(X-v))$ and set
+
+$$
+\begin{aligned}
+E&=sA_1(a,a)-A_0(a,a), &N&=sA_2(a,a)-A_1(a,a),\\
+T&=A_1(a,a)-cA_0(a,a), &U&=A_2(a,a)-cA_1(a,a),\\
+V&=EA_1(a,c)-NA_0(a,c), &W&=EA_2(a,c)-NA_1(a,c).
+\end{aligned}
+$$
+
+Then $e_1=N/E$ and $e_2=U/T$. The first zero weight requires $Vd=W$. Multiply the second weight numerator by $sTV$ and substitute $Vd=W$ to get the necessary condition
+
+$$
+P(c)=L\bigl((TX-U)(VX-W)(sX-1)(X-c)\bigr)=0.
+$$
+
+Expanding with the moments $1,7,98,1715,33614$ and using that $a$ and $s$ are multiples of nine gives $P(c)\equiv3+3c+4c^2+5c^3\pmod9$. The leading coefficient is a unit, so every three-adic root is integral. The roots modulo three are zero and one. The three candidates $0,3,6$ above zero all give $P(c)\equiv3\pmod9$. The residue one is simple and lifts to $7$ modulo nine. Hensel's lemma gives a unique three-adic root, which is a square because it is one modulo three.
+
+At that root the formulas give $(E,N,T,U,V,W)\equiv(1,4,3,0,5,6)\pmod9$. Thus $E$ and $V$ are units, $T$ has valuation one, and both forced-node ratios are defined. The first zero weight forces $d=W/V\equiv3\pmod9$, giving $v_3(d)=1$. Squares have even valuation, so the three-adic root cannot be completed with the required squared scalar. The rational quaternions $(3,1,3,3)/2$ and $(43,1,15,65)/30$ give the first two values $a=9$ and $b=1849/225$ in this profile.
+:::
+
+
 ## 11.4 Interactive Laboratory and the Threshold of Algebraic Extensions {#sec-ch11-interactive-haar-lab}
 
 In the interactive workbench card below, slide the amber fidelity level $\kappa$ on the purple three-sphere, and open the drawer controls to vary monomial exponents $(a, b, c, d)$ and character pairs $(\chi_i, \chi_j)$, checking the $\pi$-free factorial ratio $H(a, b, c, d)$, the Catalan recurrence $\mathbb{E}[\kappa^{k + 1}] = \frac{2k + 1}{2(k + 2)}\mathbb{E}[\kappa^k]$ of [@thm-ch11-haar-kappa-moment-succ], and the $3 \times 3$ identity Gram slice of [@thm-ch11-peter-weyl-chi012-orthonormal] and [@thm-ch11-all-degree-peter-weyl-orthonormal].
