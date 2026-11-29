@@ -101,6 +101,24 @@ Three sharp structural consequences follow immediately from [@def-ou-ch05-kineti
 
    [Appendix A.6](appendix-a-heat-trace-prediction.md#sec-ou-appa-heat) treats two-scale measurement tolerances and third differences at nearby cutoffs.
 
+   **A seventh heat reading under a mass cap (hand derivation, `ARGUED`).** Let the positive real-weight spectrum lie in $0\le y\le Y$, with $0<Y<\infty$. Fix the positive heat traces at six distinct inverse cutoffs $0<u_0<\cdots<u_5$, and take $0<u_*<u_0$. Keep $x=e^{-hy}$ and the first-trace normalization. Write $b=e^{-hY}$, $a_j=(u_j-u_0)/h$ and $a_*=(u_*-u_0)/h$. The six readings determine $S(u_0)$ and five moments of the thermal probability $\mu$.
+
+   $$
+   m_j=\int_b^1x^{a_j}\,\mathrm d\mu(x),\qquad 1\le j\le5.
+   $$
+
+   If the five moments lie in the interior of the convex hull of $x\mapsto(x^{a_1},\ldots,x^{a_5})$ on $[b,1]$, the attainable values of $S(u_*)/S(u_0)$ fill a closed interval of positive width. The unique minimizing spectrum has three interior mass levels. The unique maximizing spectrum has two interior levels and both levels $y=0,Y$. On the boundary of the moment hull, the six readings determine the whole spectrum.
+
+   Include the unknown moment as an extra coordinate. The joint convex hull has a vertical section over the given moments. Its length is positive at interior data because the joint hull is full-dimensional and its interior projects onto the interior of the calibration hull. A supporting plane at either end gives $R(x)=x^{a_*}-\sum_{j=0}^5 c_jx^{a_j}$, with $R\ge0$ at the minimum and $R\le0$ at the maximum throughout the cap. Equality confines the spectrum to the zeros of $R$. Each interior zero counts at least twice, and each endpoint zero counts at least once. If the count were at most five, a nonzero combination of the six calibrated powers could match those zero multiplicities and stay nonnegative on the cap, placing the moment vector on the boundary. The seven powers give at most six zeros, so all six multiplicities are used. Since $a_*<0$, the residual starts positive near zero. The minimizer omits the left endpoint and the maximizer includes it. The parity of the interior multiplicities forces both endpoints to appear together. On the resulting support the real-power evaluation matrix fixes the weights. At boundary data, a supporting function of the calibration hull already restricts the support to finitely many zeros and fixes the weights in the same way. [Principal representations and moment-space boundaries, Dette and Schorning](https://arxiv.org/abs/1306.4872)
+
+   For example, take $x=j/7$ for $1\le j\le7$ and read at $u/h=2,3,4,5,6,7$. In node order the two towers have integer multiplicities
+
+   $$
+   (0,4410,0,3675,0,490,0),\qquad (2940,0,4900,0,1764,0,60).
+   $$
+
+   They match all six readings. After multiplication by $x^2$, the difference of their weights is proportional to the alternating sixth-order binomial coefficients, which cancel moments of orders zero through five. The two towers together put positive weight at seven nodes, so the common moment vector is interior. Their normalized readings at $u=h$ are the sharp lower bound $63/32$ and upper bound $2$. With these six readings and this mass cap, a normalized observation outside the interval at $h$ would rule out the positive-spectrum model.
+
 2. **Single-scale value + slope matching for the light Higgs**.
    Matching both value $S$ and first derivative $M_1$ at $u = 1$ for a single light Higgs doublet $H$ forces $\sum_j e^{-y_j} = e^{-y_H}$ (hence $y_j \ge y_H$ for every color triplet) and $\sum_j y_j e^{-y_j} = y_H e^{-y_H}$ (hence weighted mean equals $y_H$), trapping a single color triplet at the **exact light Higgs mass**—experimentally impossible. Matching value alone is achieved by shifting $3$ right copies by $+Q^2\log 3$ so all right modes sit above $Q$ (ratio $3^{1-u}$, with $3$ minimal for uniform-shift copies).
 3. **Heavy scalar $L, R$ crossing window: $r \le 189$ strictly excluded, $r = 400$ constructed at two loops**.
