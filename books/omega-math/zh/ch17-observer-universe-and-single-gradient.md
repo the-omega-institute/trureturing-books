@@ -111,6 +111,8 @@ $$
 
 平均代价也决定了观测上界何时能取到。让左边每步花费正整数 $m$，右边两步一循环，总代价为 $2m$。若第一步的绝对差至多为 $C$，则左减右至多为 $C$，也至多为 $m-1$，因为右边第一步至少花费 1。取 $a=\min(C,m-1)$，让右边依次花费 $m-a$ 和 $m+a$，恰好取到上界 $a$。因此在这个例子里，共同均值至少要达到 $C+1$，才能取到观测允许的最大差 $C$。
 
+对任意两个周期，设目标相位之间仅用观测边得到的最短路径权重为 $C$，并将两个初始相位并在一起。若共同均值的分母整除两个周期，且均值至少为 $C+1$，就能取到有向差 $C$。取到观测界的两列累计代价修正可以截在同一个宽度为 $C$ 的区间内。从两列的同一刻度取差时，截取只会缩小绝对差，目标处的两个端点保持原值。共同基准的每步增量至少为 $C+1$，加上修正量在相邻两步间的变化后，每步代价仍至少为 1。 [Omega Math 的形式化结论](https://github.com/the-omega-institute/omegamath/blob/e9d588a56b41d5b22bb4c7c321d9c2276e844c0a/src/OmegaMath/Computability/ArchiveClockFixedRate.lean#L486)
+
 在线性模型里，固定演化与观测会给出一座递增子空间塔。下面的定理给出这座塔的增长次数上界与永久稳定条件。
 
 ::: {.theorem #thm-om-ch17-krylov-growth-and-stability title="有限维可观测克雷洛夫子空间的严格增长次数界与永久稳定性" lean="D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently"}
