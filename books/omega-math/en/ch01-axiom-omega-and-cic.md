@@ -73,6 +73,16 @@ $$
 Two slopes share a reading at a radius below $10^{-45}/M$. The precision contract $1/M$ sets the denominator cap. The finite model also depends on the fidelity map and the allowed readings. [Finite calculation and witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [Rational bounds and integer exclusion](ch02-homogeneous-projective-line.md#ex-ch02-finite-fidelity-radius)
 :::
 
+The height bound determines which fractions can serve as readings. Distinguishing slopes from those readings also requires an error radius. Set $N=2^{25}$ and $M=\lceil(N+7/16)^4\rceil$. Take both slopes and readings from the reduced fractions in $[0,1]$ with denominator at most $M$. Write $\kappa(t)=1/(1+t^2)$ for the fidelity of slope $t$ to $[0:1]$, and use closed intervals defined by absolute error. Exact integer checks give two error radii (`NUM`).
+
+$$
+E_- = \frac{1}{2^{150}M}\left(1-\frac{24}{25N}\right),
+\qquad
+E_+ = \frac{1}{2^{150}M}\left(1-\frac{179}{200N}\right).
+$$
+
+At radius $E_-$, each allowed reading fits at most one slope. At radius $E_+$, two distinct slopes can share an allowed reading. Expressed in units of the precision contract $1/M$, the two radii differ by just $13/(200\cdot 2^{175})$. [Projective fidelity in Chapter 2](ch02-homogeneous-projective-line.md#def-ch02-qp1-kappa-spread)
+
 From mathematical logic, finite horizons offer a second deep safeguard. Over the unbounded integer ring $(\mathbb{Z}, +, \times)$, arbitrary existentially quantified Diophantine equations are undecidable by the negative solution to Hilbert's tenth problem (Yu. Matiyasevich, 1970, `ARGUED`). Inside any bounded finite horizon $M$, every boundedly quantified arithmetic claim is constructively decidable in finitely many steps. The observer precision contract is simultaneously a statement of physical honesty and a natural boundary of algorithmic decidability.
 
 ## 1.3 The Three Mother Laws of AXIOM-Ω {#sec-ch01-mother-laws}
