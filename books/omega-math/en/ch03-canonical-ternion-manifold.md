@@ -192,6 +192,29 @@ The Lean carrier `Omega.Ternion.ProjTernion` requires only that the representati
 
 Passing to the canonical model takes a separate hand derivation (`ARGUED`). Write two primitive quadruples on the same ray as $\mathbf{b}=(m/n)\mathbf{a}$ with $m,n$ coprime and $n>0$. Then $n$ divides every entry of $\mathbf{a}$, so $n=1$, and primitivity of $\mathbf{b}$ gives $\lvert m\rvert=1$. The leading-positive condition forces $m=1$. Rescaling any slot of the ternary product changes only the overall scalar, so reducing an intermediate product leaves its ray intact. Applying $\operatorname{norm}$ to the final representatives turns ray cancellation into entrywise equality and carries raw associativity over to the canonical model.
 
+**Reversal fidelity at canonical height (written derivation).** Fix the outer rays $[1]$ and $[q]$, where $q=1+p\mathbf i+\mathbf j$ for an integer $p\ge2$. Cap the middle-ray height at a positive integer $H$, taking height to be the largest absolute coordinate of its primitive integer representative. Independent nonzero rational redisplays of the three inputs multiply both orders of the ternary product by the same total factor, preserving the output rays and fidelity.
+
+Write the middle representative as $b=(s,x,y,z)$ and set $S=\lVert b\rVert^2$ and $N=p^2+2$. Hamilton multiplication gives both products squared norm $NS$ and their difference squared norm $4d$. This expresses the deficit $1-\kappa_{\mathrm{proj}}(\bar b q,q\bar b)$ as $4\rho(1-\rho)$, where $\rho=d/(NS)$ and $d=(x-py)^2+(p^2+1)z^2$. The smallest positive deficit is attained at $d=1$ with $S$ maximal. Indeed, at every height cap $H$, the middle representative $(H,1,0,0)$ has $d=1$ and $S>H^2$. All other positive values of $d$ are at least $4$, so $S\le4H^2$ gives $d/S\ge1/H^2$ and therefore a larger deficit on the increasing branch $\rho\le1/2$. Since $d\le (N-1)(x^2+y^2+z^2)$, the other branch satisfies $1/2\le\rho\le1-1/N$ and has deficit at least $4(N-1)/N^2$. With $d=1$ and $S>H^2$, we have $\rho<1/N$ and the deficit is below this bound.
+
+At $d=1$ we have $z=0$ and can use an overall sign change to arrange $x>0$. Both $x-py=1$ and $x-py=-1$ are still needed. For $p=3$ and $H=2$, the canonical representatives $(2,1,0,0)$ and $(2,2,1,0)$ have respective deficits $216/3025$ and $392/9801$. Keeping only the positive sign misses the second ray. Write $H=pk+j$ with $0\le j<p$. On each of the two integer lines, $x,y$ increase with the integer parameter. For a nonempty positive-$x$ branch the greatest feasible parameter is $y=\lfloor(H-\varepsilon)/p\rfloor$, where $\varepsilon=x-py$. Comparing the endpoints gives the coordinates that maximize $S_p(H)=H^2+x^2+y^2$.
+
+$$
+ (x,y)=
+ \begin{cases}
+ (pk-1,k), & j=0,\\
+ (pk+1,k), & 1\le j\le p-2,\\
+ (H,k+1), & j=p-1.
+ \end{cases}
+$$
+
+For $p=2$, the middle row is empty and the two signs allow the same positive odd $x$. The larger $y$ gives the maximum. Each listed middle representative $(H,x,y,0)$ is primitive because $x-py=\pm1$. The minimum positive deficit at each $H\ge1$ is
+
+$$
+ \frac{4(NS_p(H)-1)}{N^2 S_p(H)^2}.
+$$
+
+On every height residue, $S_p(H)$ is a quadratic polynomial with leading coefficient $2+1/p^2$. The coefficient of $H$ attains its largest value $2/p^2$ only at $j=p-1$. The other coefficients are $-2$ at $j=0$ and $-2(j-1)(1+1/p^2)-2/p^2$ at $1\le j\le p-2$. If $t$ is another eventual quasipolynomial period, any two residues modulo $p$ that occur within the same residue class modulo $t$ must give the same polynomial, since each intersection contains arbitrarily large heights. Comparing $j=p-1$ and $j=(p-1+t)\bmod p$ yields $p\mid t$. The least period is therefore $p$, the largest absolute coordinate of the primitive axis $(p,1,0)$.
+
 The reading is scale-invariant. All six minors vanish exactly when the two nonzero vectors lie on the same ray, so [@thm-ch03-lagrange-and-kappa-invariance] gives separation for canonical representatives. Squaring gives nonnegativity, and $1$ and $\mathbf{i}$ give a zero reading. Common left and right multiplication both scale the inner product and squared norms by the same positive factor. The projector coordinates below give finite Gram positivity because the quadratic form equals $\sum_{i,j}(\sum_k c_k P(\mathbf{a}_k)_{ij})^2$.
 
 **Keeping signs on four rays (`ARGUED`).** With equivalence under positive rational scaling, every projective ray has two lifts. Choose one lift for each of the rays of $1,\mathbf{i},\mathbf{j},\mathbf{k}$, and let $s(x)$ be its unit representative. The projective product $[\mathbf{i},1,\mathbf{i}]$ lies on the ray of $1$. For every sign choice, the lifted product is $s(\mathbf{i})\overline{s(1)}s(\mathbf{i})=-s(1)$, in the opposite positive-scale class. Thus every choice of signs fails to preserve a ternary product on these four rays.
