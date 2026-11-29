@@ -374,6 +374,18 @@ $$
 The $1091$ nontrivial squared singular values of $B$ all satisfy $\sigma_i^2<19$. The corresponding adjacency eigenvalues have magnitude less than $\sqrt{19}<2\sqrt5$.
 :::
 
+The integer characteristic polynomial gives a quantitative exclusion at the left endpoint of the spectral window. Suppose a connected six-regular bipartite graph has $N=2m\ge16000$ vertices, its normalized adjacency moments match those of the six-regular tree through order $10$, and its squared eigenvalues outside the trivial pair $\pm6$ are at most $20$. Put $\alpha=121/1600$. Every squared eigenvalue $y_i$ at or below $\alpha$ satisfies
+
+$$
+\alpha-y_i>\frac{1369}{400}\,74^{-N}.
+$$
+
+Bipartite symmetry gives the characteristic polynomial $R(x^2)$ with $R$ monic, integral, and of degree $m$. Since $1600^mR(\alpha)\equiv121^m\pmod{1600}$, its absolute value is at least $1$. In particular, every root differs from $\alpha$. For $y>\alpha$, set $f(y)=\log((1600y-121)/5476)$. Let $H$ be the quintic Hermite interpolant matching the value and first derivative of $f$ at $9/7$, $28/3$, and $173/10$. Since $f^{(6)}<0$ and all node factors in the remainder are squares, $H(y)\ge f(y)$ on $\alpha<y\le20$.
+
+Rational bounds from the exponential series give the three log intervals $(-1039678,-1039677)/10^6$, $(995085,995086)/10^6$, and $(1615954,1615955)/10^6$. The first-return recurrence gives squared spectral moments $(1,6,66,876,12786,197796)$. Substitute each combination of interval endpoints in the interpolation equations and take the scalar product of the monomial coefficients with these moments. The mean of $H$ is strictly below $-1/300$ (NUM). The same calculation gives $H(36)>-10$ and degree-five Bernstein coefficients of $H(\alpha s)$ on $0\le s\le1$ all greater than $-3$. Since $\log(121/5476)<-3$, $H(y)$ also bounds the logarithm of the normalized absolute factor on $0\le y<\alpha$.
+
+To bound the log sum over the other $m-1$ roots, remove the target term $H(y_i)$ and replace $H(36)$ by the actual value $\log(57479/5476)<3$. The total increase is less than $16$. Since $m/300>16$, the product of the other absolute factors is less than $5476^{m-1}$. Substituting this into $|1600^m R(\alpha)|\ge1$ yields the exclusion bound.
+
 ::: {.example #ex-ch15-hecke-window-order-176 title="Tree Moments Force an Eigenvalue Inside the Window"}
 Every finite six-regular bipartite graph of girth at least $178$ has an adjacency eigenvalue in $(11/40,111/250)$ and one in its reflection. Both intervals lie inside the radius-$1/8$ Hecke windows and avoid the six conjugate roots of [@ex-ch15-hecke-window-conjugates]. Indeed, the cubic $q(y)=y^3-5y^2+6y-1$ has opposite signs at the endpoints of $(12321/62500,441/1600)$, $(1,2)$, and $(3,4)$. These intervals account for all its roots.
 
