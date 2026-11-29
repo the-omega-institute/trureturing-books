@@ -391,6 +391,28 @@ Any graph walk of length at most $176$ that closes reduces to the empty walk by 
 ::: {.example #ex-ch15-hecke-window-moment-lifting title="Finite Tree Moments and a Hecke Spectral Window"}
 The free group in Chapter 14 has three free generators. Its Cayley graph with these generators and their inverses as edge labels is a six-regular tree. Let $t_j$ count root return walks of length $2j$ on that tree. A six-regular bipartite graph of girth at least $108$ has the same normalized adjacency moments as the tree through order $106$. Consider the closed radius-$1/8$ window about the spherical shell eigenvalue $-2/5$. Those moments, together with the Ramanujan band and mass $1/N$ at each of $\pm6$, allow a window with mass only $8/N$.
 
+The sixth tree moment sharpens the algebraic-integrality restriction at the window endpoint. Suppose a connected six-regular bipartite graph has $N=2m\ge8000$ vertices, normalized second, fourth and sixth adjacency trace moments $6,66,876$, and squared eigenvalues at most $20$ outside the trivial pair $\pm6$. Put $\alpha=121/1600$. For a squared eigenvalue $y_i$ in $[0,\alpha]$,
+
+$$
+\alpha-y_i>4\cdot80^{-N}.
+$$
+
+By bipartite symmetry the characteristic polynomial has the form $R(x^2)$, where $R$ is monic with integer coefficients. The integer $1600^mR(\alpha)$ is congruent to $121^m$ modulo $1600$, so its absolute value is at least $1$. Put $f(y)=\log((1600y-121)/6400)$ and let the cubic Hermite interpolant $H$ match its value and first derivative at $r=13/6$ and $s=83/6$. With $t=(y-r)/(s-r)$, $L=f(r)$, $U=f(s)$, $D=(s-r)/(r-\alpha)$, and $E=(s-r)/(s-\alpha)$,
+
+$$
+H=(1-3t^2+2t^3)L+(3t^2-2t^3)U+t(1-t)^2D+t^2(t-1)E.
+$$
+
+For $y>\alpha$ the interpolation remainder is $f^{(4)}(\xi)(y-r)^2(y-s)^2/24\le0$. The rational brackets $-65/100<L<-64/100$ and $123/100<U<124/100$, together with $-1/5\le t\le0$ on $0\le y<\alpha$, give $H>-3>\log(121/6400)$. The same cubic therefore bounds the log of the normalized absolute characteristic factor on the lower side. Substitution at $y=36$ also gives $H(36)>-3$.
+
+The normalized moments $1,6,66,876$ of all squared eigenvalues, including $36$, give the mean of $H$ directly,
+
+$$
+\frac{57581}{85750}L+\frac{28169}{85750}U+\frac{47}{343000}D-\frac{23}{343000}E<-\frac{1}{100}.
+$$
+
+The rational logarithm brackets can be verified exactly using the exponential series and its remainder (NUM). Removing $H(y_i)$ and $H(36)$ and restoring the actual trivial log factor $\log(57479/6400)<3$ costs less than $9$ in total. Since $m/100\ge40$, the product of the other $m-1$ absolute characteristic factors is below $6400^{m-1}$. Substituting into the scaled integer lower bound and dividing by $1600$ gives the stated separation from the endpoint.
+
 Let $N_0=71644981210233326310635361499670402764$. For each of the first $6025$ even values of $N$ above $N_0$, a finite symmetric rational spectral measure has these properties. The two reflected windows carry exactly $8/N$ at each of $\pm2/5$. With those atoms fixed, the greatest compatible even count is $N_0+12050$. If both windows must be empty, the moments are compatible at $N_0$ and incompatible from $N_0+2$ onward.
 
 To perform the exact check, take $z=25x^2$. Remove the trivial and window atoms from the pushforward measure of total mass $N$. The remaining moment functional is
