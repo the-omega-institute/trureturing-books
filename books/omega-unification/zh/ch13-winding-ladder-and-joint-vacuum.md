@@ -21,6 +21,18 @@ $$
 单圈时该刚度加权和与磁拉普拉斯第三谱矩满足 $6 S_{(1)} = \operatorname{tr}(L_1^3) - \operatorname{tr}(L_0^3)$；后文交互实验卡展示的实时热图 $W_K(\phi_1, \phi_2) = \frac{1}{529}\sum_{\triangle} \cos(K\,\phi_\triangle)$ 则是用于直观演示谐波起伏的无刚度加权单位辐边均值，不替代带 $s_\triangle(\gamma)$ 的复算证书作用量 $S_w$。一个双钟背景 $(\theta_1, \theta_2; \gamma)$ 通过**三窗检验 `[1]+[2]+[4]`**，当且仅当它同时满足五荷各三轻模 `[2]`、两圈强耦合窗 `[1]` 以及四层曲率千分之二窗 `[4]`；其夸克味读出由含双钟的六面味和乐坐标 $c(\theta_1, \theta_2)$ 控制，由此给出 $|V_{ub}|^2$ 与带符号雅尔斯科格不变量 $J$。
 :::
 
+**以高度计数作底测度的相位积分（手工推导，ARGUED）。** 要把定高度的作用量用于共同算术钟，还需给出高度之间的权重。考察在同一个正 Haar 测度相位域 $E$ 上积分 Wilson 因子，再以所得积分作为各候选高度的权重。固定绕行系数，记单位辐边作用量为 $S_0$，有限高度的作用量可写成 $S_\gamma=S_0-\delta(\gamma)B$。每条软化辐边连接全邻接极点和一个度数为 $10$ 的外点，故恰有 $9$ 个三角面包含此边。三组面互不重叠，且每个面在归一化绕行权重下贡献至多 $2$，所以 $0\le B\le54$。[球壳顶点的度数](ch01-behrend-shell-and-frequencies.md)
+
+对任意有限逆温度 $\beta_H\ge0$，设 $Z_{\gamma,H}=\int_E e^{-\beta_H S_\gamma}\,d\mu$，并以同一域和逆温度定义 $Z_{0,H}$。逐点比较给出 $Z_{0,H}\le Z_{\gamma,H}\le e^{54\beta_H\delta(\gamma)}Z_{0,H}$。取局部有限的无限候选高度集 $\Gamma$，按重数记 $N_\Gamma(H)=\#\{\gamma\in\Gamma:\gamma\le H\}$，并设 $D=\sup_{\gamma\in\Gamma}\delta(\gamma)$。以 $Z_{\gamma,H}$ 乘中性壳响应 $\eta_\gamma\in[1,19]$ 作截至 $H$ 的读数权重，记归一化读数为 $F_H(j)$。在 $N_\Gamma(H)>0$ 时，对 $0<M<H$、$c=j^2A^2$，有
+
+$$
+0\le 1-F_H(j)
+\le 19 e^{54\beta_H D}\frac{N_\Gamma(M)}{N_\Gamma(H)}
++\frac{c}{M^2+c}.
+$$
+
+低高度项来自 $\gamma\le M$ 的归一化质量上界，高高度项来自核亏损 $c/(\gamma^2+c)$ 的上界。两个质量界共用因子 $Z_{0,H}$，故可直接约去。若 $e^{54\beta_H D}/N_\Gamma(H)\to0$，先令 $H\to\infty$ 再令 $M\to\infty$，每个固定 $j\ge1$、$A>0$ 的读数都趋于 $1$。固定有限逆温度满足这一条件。反过来，若读数亏损始终至少为某个正数，固定充分大的 $M$ 使第二项小于该数的一半，便知 $54D\beta_H$ 至少要达到 $\log N_\Gamma(H)$ 减去一个常数。经典 RH 下，参考读数 $T_j<1$，所以在上述趋于 $1$ 的情形，读数差趋于 $1-T_j>0$。使用随高度改变的积分域时，须另行控制各高度的积分质量。[共同算术钟与中性壳响应](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+
 在离散球壳上，之所以三角面回路能够区分取向、锁定 $J$ 的符号并撑起非平凡的相位势垒，根源在于四元数旋转的三元合成既不可交换，又在正交旋转轴基准半步三元组上给出严格正的有理球面盈余。如果两条相继旋转的合成可交换，那么闭合三角面的和乐便退化为平庸的阿贝尔相加，手征取向与 $\mathrm{CP}$ 符号也将随之蒸发。这两块几何基石在 Lean 4 内核中直接以精确代数恒等式冻结（其中第二条的传递公理表为空集 `axioms: []`）：
 
 ::: {.theorem #thm-ou-ch13-noncommutative-witness title="射影三元非交换见证与正交旋转轴半步三元组四分之一格拉姆余量" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.phalf_qhalf_noncommutative D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"}
