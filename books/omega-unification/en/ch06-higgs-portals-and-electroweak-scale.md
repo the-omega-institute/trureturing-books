@@ -414,6 +414,34 @@ Writing $\rho=f_1/f_2$, the difference $g'_1(s_0)-\rho(s_0)g'_2(s_0)$ cancels th
 
 Suppose $x_{44}\ge\alpha>0$, $\|x\|_\infty\le M$, and $|s-s_0|\le10^{-366}\alpha/(256M)$. Set $K=10^{176}$. If each Euclidean reading has absolute error at most $\delta\le\alpha/(4K)$, the chosen prediction is monotone with slope magnitude greater than $\alpha/4$ across this interval. For spectral error at most $\eta$, project the report onto the range of that prediction and invert it there. The resulting softening error is at most $4(\eta+2K\delta)/\alpha$, and the weight estimate $A(\hat s)^{-1}y$ has maximum error at most $2K(\delta+672000M|\hat s-s|)$. [Adaptive selection proof and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/1962#issuecomment-7251800725)
 
+**Optimal timelike sampling with fixed endpoints (hand derivation and rational interval certificate).** Use the same two fourteen-layer mass tables at midpoint softening $s_*=5\times10^{-15}$, where only the lightest diagonal channel is open over the sampling window. Set $a=m_4(s_*)$ and $x=x_{44}>0$. Measure the imaginary part of the bubble divided by $\pi$ at three commands, with the same deterministic absolute error bound on each amplitude. The actual squared energy is $T(C)=t+k(C-t)$, where $t=5/16$ is read independently and exactly at command $5/16$, and the unknown gain has nominal value $k=1$. With outer commands $L=1/4$ and $R=3/8$, each mass table has a unique optimal interior command $E$, with $0.2895328643<E<0.2895328648$ in both. This lowers the first-order worst-case softening error coefficient by about $13.03\%$ relative to equal spacing. The comparison uses the three amplitudes and the independent energy readback. Fixed rescalings of existing bubble readings preserve their exact equalities. [Threshold and mass certificate](https://github.com/the-omega-institute/trureturing-books/issues/1962#issuecomment-7251005961)
+
+Let $q=x^2$ and $v_i=1/T(C_i)$. Variations in the squared amplitudes form a quadratic in $v_i$, given by $z_0+z_1v_i+z_2v_i^2$, where $z_0=\mathrm{d}q$, $z_1=-4a\,\mathrm{d}q-4q\,\mathrm{d}a+4qa\,\mathrm{d}k/k$, and $z_2=-4qat\,\mathrm{d}k/k$. Three distinct commands determine the coefficients by interpolation and recover the mass variation as $\mathrm{d}a=-(4az_0+z_1+z_2/t)/(4q)$, giving a stable local inverse. Write $f(u)=u^2\sqrt{1-4a/u}$. Converting the squared-amplitude variations to raw amplitude variations and summing the absolute entries of the mass inverse row gives
+
+$$
+K_a(E)=\frac{1}{2x}\left[
+\left(t-4a+\frac{(R-t)^2}{t}\right) F(E)
+-\frac{f(L)+f(R)}{2t}
+\right],
+$$
+
+$$
+F(E)=\frac{f(L)}{(R-L)(E-L)}
++\frac{f(E)}{(E-L)(R-E)}
++\frac{f(R)}{(R-L)(R-E)}.
+$$
+
+The softening error coefficient is $K_a(E)/m_4'(s_*)$. Opposite perturbations of equal magnitude along the signs of the inverse row give two amplitude vectors compatible with one report and attain the first-order lower bound.
+
+The two endpoint terms of $F$ are strictly convex. The middle term $g(E)=f(E)/[(E-L)(R-E)]$ has logarithmic curvature
+
+$$
+(\log g)''(E)=\frac{1}{(E-L)^2}+\frac{1}{(R-E)^2}
+-\frac{3}{2E^2}-\frac{1}{2(E-4a)^2}>0.
+$$
+
+Split the left pole $1/(E-L)^2$ into two halves. Since $4a<L$, one half exceeds $1/[2(E-4a)^2]$. Since $L^2>3(R-L)^2$, the other exceeds $3/(2E^2)$. The middle term is therefore strictly convex as well, and $F$ diverges at both endpoints. Using the common rational bounds $0.05713140157934<a<0.05713140157946$ and rounding square roots outward with integer square roots gives a negative value of $F'$ at the stated bracket's left end and a positive value at its right end. The ratio of the optimal and equal-spacing error coefficients lies in $(0.8696561,0.8696562)$.
+
 **Light-mass correction with a shared offset (hand derivation).** When the readings also carry an arbitrary shared additive offset, oriented differences remove it and absorb the divergent constant in the light column. Write $J=L-\log(1/a)+2$ and approximate the heavy kernel $H$ uniformly using $1,J,M$. For $0<a\le10^{-4}$, the best residual alternates with equal magnitude at $1,u(a),v(a),3$. These four points give the unique optimal fixed design in increasing order. If $d(a)$ is their magnitude and each reading has error at most $\sigma$, the sharp error for the heavy squared modulus is $C(a)\sigma=\sigma/d(a)$.
 
 Set $t=a\log(1/a)$. Factoring the quadratics in the bubble integrals gives leading coefficients of $2/P$ and $1/(P+2)-1/2$ in the $t$ direction for the light and mixed columns, respectively. The heavy column first changes at order $a$. Expanding the equal-magnitude and stationarity equations at the limiting design gives $t$ coefficients of about $0.14023604,0.17152850,9245.57075$ for the shifts in $u,v,C$, respectively, with errors of order $a$. Rational intervals bound the $a$ terms and the second-order remainders. Throughout $0<a\le10^{-8}$, both interior points and the heavy-coordinate amplification exceed their respective zero-mass limits. [Leading terms and check against the original integrals](https://github.com/the-omega-institute/trureturing-books/issues/2508#issuecomment-7243551882)
