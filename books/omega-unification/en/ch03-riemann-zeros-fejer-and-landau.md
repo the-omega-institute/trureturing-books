@@ -629,6 +629,17 @@ At the strict threshold $\delta>\delta_4$, sum $e^{i\lambda\gamma}$ over the sel
 
 For the actual zeta spectrum, one can study the smooth bulk integral directly to bound the weight correction at a specified frequency. A sharp-threshold bound also needs control of how the phase depends on the size of the offset. The collision estimate in the next section requires control of ordinate sums across a frequency band that grows with height. [Reflected construction, endpoint derivation, and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240037839)
 
+Moving the strict threshold from $\delta_4$ to $\delta_5$ raises the maximum phase slightly and increases the budget needed to reach it in this finite synthetic spectrum. Keep the nine offsets and equal pair counts at the two heights. Also cancel the correction at harmonic $7$ and use each offset at at most one height. Write $M=\sum_j|n_j|$ for the total number of reflected pairs. At cut $k$ the phase reading is $|\sum_{j>k}n_j|/M$. Both heights have phase $1$ at the second harmonic, so its weighted correction per point is $c=\sum_j|n_j|\,2(x_j^2-1)/M$. The least budget is the smallest $b$ for which the uncapped maximum phase is feasible under $c\le b$.
+
+| Strict cut | Max. phase (approx.) | Least budget (approx.) | Offsets at $2P$ | Offsets at $3P/2$ |
+| --- | ---: | ---: | --- | --- |
+| $j>4$ | $0.258726996405$ | $0.000512721494$ | $\{2,5,9\}$ | $\{1,4,7\}$ |
+| $j>5$ | $0.258733319845$ | $0.000708063796$ | $\{3,6,9\}$ | $\{1,5,8\}$ |
+
+The table assigns the heights so that the signed phase is positive. Reflecting the indices by $j\mapsto10-j$ and swapping the heights sends the occupied offsets in the first row to those in the second. Carrying over the reflected pair counts leaves a nonzero weighted correction at harmonic $3$. The second row requires new weights. The maximum phase increases by about $6.32344\times10^{-6}$, while the least budget needed to reach it increases by about $1.95342\times10^{-4}$.
+
+Integer minors reproduce both rows. Once each offset is assigned to a height, the normalized vector $n/M$ satisfies five homogeneous moment equations (degrees $0,1,3,5,7$) and one total-mass equation. Each vertex occupies at most six offsets. The matrix columns are $((32768+j)^d)_{d\in\{0,1,3,5,7\}}$. The determinant on every five columns is nonzero, so any nonzero solution uses at least six offsets. For each set of six columns, delete one column at a time and take the resulting five-column determinants with alternating signs to get integer pair counts. Comparing all $84$ sets of six offsets in both height orientations gives a unique positive-phase maximizer for each cut. Its second-harmonic correction per point gives the least budget in the table.
+
 ## 3.3 Periodic Phase Deficits, Landau Window Transfer, and the $1/\sqrt{\pi}$ Collision Limit {#sec-ou-3-3}
 
 We now weld the reciprocal-time, periodic-phase, and logarithmic-time regimes into a single quantitative engine. In `trureturing@dev`, the following three-part frozen theorem establishes a $1/(4096\log T)$ deficit across $16\pi/T \le |t| \le b/\log T$ using opposing phase arcs, transfers any uniform Landau ordinate-sum envelope to a $1/(32\log T)$ deficit across $b/\log T \le |t| \le \log T$, and concludes the exact **Gaussian hard-band collision limit $1/\sqrt{\pi}$**:
