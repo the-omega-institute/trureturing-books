@@ -146,6 +146,31 @@ $$
 
 At $t=1/10$, an absolute error of up to $7.5\cdot10^{-7}$ on each trace reading still distinguishes which assignment has the higher trace.
 
+**Finite-amplitude correction to the common heat-crossing drift (hand derivation and rational interval certificate, ARGUED / NUM).** Give the same two edges on path A weights $1+\beta a^2+a$ and $1+\beta a^2-a$, then swap these two weights. All other edges have weight $1$. Set $B=uu^{\mathsf T}-vv^{\mathsf T}$, $C=uu^{\mathsf T}+vv^{\mathsf T}$, $M=5I-L_A$, and $s=a^2$, so $L_\pm=L_A+\beta sC\pm aB$. Let $H$ be the unnormalized heat trace of $L_+$ minus that of $L_-$, and set $G=e^{5t}H/(2a)$. Reversing the sign of $a$ reverses $H$, so $G$ extends analytically to $s=0$.
+
+Write $g_{j,k}(t)$ for the coefficient of $a^jb^k$ in $\operatorname{tr}e^{t(M-aB-bC)}$. Let $t_0$ be the simple zero of $g_{1,0}$ in $(1.826915842876926,1.826915842876928)$. At $t_0$, substitute $b=\beta s$, take the odd powers, and divide by $s$ to get
+$$
+\frac{G(t_0,s,\beta)}{s}
+=g_{3,0}+\beta g_{1,1}
++s\bigl(g_{5,0}+\beta g_{3,1}+\beta^2g_{1,2}\bigr)+O(s^2),
+$$
+where all coefficients on the right are evaluated at $t_0$. Set $\beta_*=-g_{3,0}/g_{1,1}$. Rational intervals give $\beta_*\in(0.3487927609491,0.3487927609492)$.
+
+For $0<s\le1/2500$ and $1/3\le\beta\le3/8$, the time slope of $G$ is below $-30$ on $J=[1.82689,1.82694]$, and $|G(t_0,s,\beta)|<s$. Thus there is exactly one simple crossing in $J$. The derivative of $G(t_0,s,\beta)/s$ with respect to $\beta$ is below $-10$. At $\beta_* -0.0411s$ and $\beta_* -0.0409s$, the signs of $G(t_0,s,\beta)/s^2$ are positive and negative, respectively. The unique drift $\beta(s)$ holding the crossing at $t_0$ therefore satisfies
+$$
+-0.0411<\frac{\beta(s)-\beta_*}{s}<-0.0409,
+\qquad \beta'(0)\in(-0.0410145680357,-0.0410145680356).
+$$
+The derivative follows by matching the linear term in $s$ in the expansion above. At fixed $\beta_*$, the mean value theorem and the same interval bounds give
+$$
+-0.0125<\frac{t_{\mathrm{cross}}-t_0}{a^4}<-0.0123
+\qquad(0<s\le1/2500).
+$$
+
+Starting at $I$, multiply on the left by $M-aB-bC$ repeatedly, keeping matrix coefficients with $j+2k\le13$ through power $72$, then sum their traces with the exponential series weights. A geometric series from $\|M\|=5$ and $\|B\|=\|C\|=2$ bounds the time tail. For the weight-degree tail, bound the sum of absolute coefficients by the scalar exponential series at $|a|=1/2$ and $|b|=(3/8)(1/2)^2$, then scale back to $|a|\le1/50$. Cancel the exactly vanishing coefficients before dividing by $s$ or $s^2$.
+
+At $a=1/50$ and $t=1.826915842877$, recompute the heat traces directly with integer multiples of $6I-L_\pm$. At the rational drifts $\beta=0.34877632094913$ and $\beta=0.34877640094913$, the gaps lie in $(6.532178987,6.532178988)\cdot10^{-16}$ and $(-8.365253781,-8.365253780)\cdot10^{-16}$, respectively. The signs remain positive and negative with an absolute error of $10^{-16}$ per trace reading.
+
 **The high squared-mass crossing at weak bias (rational calculation).** Use the equal-valence pair in the table. Subdivide $\{0,1,2,4,5\}$ in $T_2$ by inserting vertex $7$ to obtain the common parent. Paths A and B subdivide $\{0,1,2,4,6\}$ and $\{0,1,2,4,7\}$ respectively by inserting vertex $8$, then each subdivides $\{0,1,2,5,7\}$ by inserting vertex $9$. Label each child of the final subdivision by the old vertex it omits. In path A, set the weight of the dual edge joining children $7$ and $5$ to $1+h^2+\eta h^5$, and that of the edge joining $2$ and $1$ to $1-h^2$. All other edges have weight $1$. For $0<h,\eta\le 1/100$, the largest squared mass $x$ at which the Gaussian weights of a single scalar coincide satisfies
 
 $$
