@@ -629,6 +629,20 @@ At the strict threshold $\delta>\delta_4$, sum $e^{i\lambda\gamma}$ over the sel
 
 For the actual zeta spectrum, one can study the smooth bulk integral directly to bound the weight correction at a specified frequency. A sharp-threshold bound also needs control of how the phase depends on the size of the offset. The collision estimate in the next section requires control of ordinate sums across a frequency band that grows with height. [Reflected construction, endpoint derivation, and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240037839)
 
+Return to the finite two-height model and set $x_j=1+hj$ with $0<h\le 1/32768$. Keep equal total pair counts at the two heights, let each offset occur at most at one height, and cancel the weighted correction at harmonics $1,3,5,7$. Write $d_j$ for the higher pair count minus the lower pair count, divided by the total across both heights. Then $\sum_j |d_j|=1$. The Chebyshev recurrence and the equal pair counts give $\sum_j d_jx_j^m=0$ for $m\in\{0,1,3,5,7\}$. Let $M_k(s)$ be the maximum of $\left|\sum_{j>k}d_j\right|$ at the strict cut $j>k$, where $s=h/(1+5h)$. At rational spacing, clearing denominators in the maximizing weights gives integer counts of reflected pairs.
+
+Center the grid by writing $x_j=(1+5h)(1+s(j-5))$ and factor out the common power from each moment row. Replacing $s$ by $-s$ and $d_j$ by $-d_{10-j}$ preserves the moments and total mass, while $\sum_j d_j=0$ turns the tail sum at $j>4$ into the one at $j>5$. Thus $M_5(s)=M_4(-s)$, with the negative parameter used to extend the moment equations. Both cuts have limiting reading $163/630$. The gap $D(s)=M_5(s)-M_4(s)$ is analytic near zero and has the following rational bound (`CERT`).
+
+$$
+\left|D(s)-\frac{544}{2625}s-\frac{7628668}{11484375}s^3\right|\le 4s^5,
+\qquad 0<s\le \frac{1}{32773}.
+$$
+
+For a fixed choice of signs, the five moment rows and the mass constraint give vertices supported on at most six nodes. Form the five-column determinants with entries $(1+s(j-5))^m$. The nonzero terms in their expansions use five distinct powers, so each determinant contains $s^{10}$. Divide by this factor and bound each reduced polynomial's variation from its constant term by summing the absolute nonconstant coefficients multiplied by the corresponding powers of $1/32773$. All reduced minors have positive lower bounds, so every vertex occupies exactly six nodes. Alternating cofactors give the weights, and both sign orientations of each support give candidate tail ratios. Applying the same coefficient bound to the differences after cross-multiplication gives the two winning supports $\{1,2,4,5,7,9\}$ and $\{1,3,5,6,8,9\}$ throughout the interval, including negative spacing in the extended equations. Subtracting the two winning ratios gives an odd numerator and an even denominator. After removing the linear and cubic terms, the coefficient bound controls the remainder divided by $s^5$.
+
+The cubic coefficient is positive. Halving the centered spacing anywhere in the interval therefore leaves strictly less than half the gap. At $s=1/32773$, the difference $D(s/2)-D(s)/2$ lies in $(-7.076590,-7.076589)\times 10^{-15}$.
+
+
 ## 3.3 Periodic Phase Deficits, Landau Window Transfer, and the $1/\sqrt{\pi}$ Collision Limit {#sec-ou-3-3}
 
 We now weld the reciprocal-time, periodic-phase, and logarithmic-time regimes into a single quantitative engine. In `trureturing@dev`, the following three-part frozen theorem establishes a $1/(4096\log T)$ deficit across $16\pi/T \le |t| \le b/\log T$ using opposing phase arcs, transfers any uniform Landau ordinate-sum envelope to a $1/(32\log T)$ deficit across $b/\log T \le |t| \le \log T$, and concludes the exact **Gaussian hard-band collision limit $1/\sqrt{\pi}$**:
