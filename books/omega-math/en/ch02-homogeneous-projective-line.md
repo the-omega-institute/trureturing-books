@@ -233,6 +233,20 @@ $$
 This shared reading occurs at an error radius less than $10^{-45}$ times the precision contract $1/M$. [Shared-reading witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [Exact integer exclusion for the lower bound](https://github.com/the-omega-institute/trureturing-books/commit/bfa8f57caf62a875f12c90ebe307e801052bf8d4) · [Integer exclusion at the stated bound](https://github.com/the-omega-institute/trureturing-books/commit/6e335378051abd66934a0759987f2e4b4da2e785) · [Reproduce the calculation](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7254148622)
 :::
 
+**An error plateau under a common denominator (NUM)**
+
+At state horizon $M=5$, compare the projective points $[3:4]$ and $[4:5]$. For each reference $[0:1]$ and $[1:1]$, divide the squared dot product by the product of the squared norms to obtain the fidelity vectors $(16/25,49/50)$ and $(25/41,81/82)$. Require each report to have the form $(a/d,b/d)$ with integers $0\le a,b\le d$ and $1\le d\le N$. Write $F(N)$ for the least closed absolute-error radius at which the same report fits both states in both coordinates. The state horizon $M$ determines which projective points can be compared, and the report horizon $N$ determines which pairs of readings are available.
+
+For $d\le32$, a second reading of $1$ has error $1/50$ against $49/50$. Every smaller second reading is at most $31/32$, giving an error of at least $25/1312$ against $81/82$. The report $(20/32,31/32)$ attains the smaller lower bound $F(32)=25/1312$. To reduce the radius strictly, the first reading must satisfy
+
+$$
+\frac{16}{25}-\frac{25}{1312}<\frac{a}{d}<\frac{25}{41}+\frac{25}{1312}.
+$$
+
+Both endpoints lie within $2/(8\cdot35)$ of $5/8$, so for $d\le35$ the integer $8a-5d$ must be $-1$, $0$, or $1$. Reducing modulo $8$ gives the corresponding residues $5$, $0$, and $3$ for $d$. Neither denominator $33$ nor $34$ can reduce the radius. The first feasible new denominator is $35$, where the first reading must be $22/35$. With the second reading $34/35$, the largest of the four errors is $\lvert22/35-25/41\rvert=27/1435$.
+
+At radius $27/1435$ the two states remain distinguishable with a report horizon of $34$. At horizon $35$ they can share a report.
+
 ::: {.film src="the-line-that-closes"}
 **A slope ruler that breaks at $1/0$ closes into a rational circle with finite readings everywhere once directions are kept as homogeneous integer pairs $[P : Q]$ (2 min 49 s).** A white ray tilts toward upright while the amber slope readout climbs through $1/2$, $1$, $2$, $5$, $10$ and turns into a magenta $1/0$ at $Q = 0$; on the lattice, $2 : 4$, $3 : 6$ and $-1 : -2$ light up as the single point $[1 : 2]$, with $\kappa(2, 4) = 16/20 \equiv 4/5$ (computed on screen), and the green labels for scale invariance point to [@thm-ch02-nat-kappa-scale] and [@thm-ch02-int-kappa-scale]. Cyan and magenta cell bars split $[1 : 2]$ into $4/5 + 1/5$ and $[2 : 3]$ into $9/13 + 4/13$, with the green $\kappa + s \equiv 1$ resting on [@thm-ch02-kappa-add-spread]; points on the vertical line slide onto the Cayley circle, $[1 : 2] \mapsto (3/5, 4/5)$ and $[2 : 3] \mapsto (5/13, 12/13)$, with the green $X^2 + Y^2 \equiv 1$ resting on [@thm-ch02-cayley-unit]. The readings of the three anchors $[0 : 1]$, $[1 : 1]$, $[1 : 0]$ come from the table above, and the green label at the antipodal pole is [@thm-ch02-antipodal-closure]; a cyan and a magenta arc join to show $[1 : 2] \odot [1 : 3] = [1 : 1]$ and $5 \times 10 = 50 = 5^2 + 5^2$, with the green label for norm multiplicativity resting on [@thm-ch02-circle-mul-normsq], while the amber squaring walk $[1 : 1] \to [1 : 0] \to [0 : 1]$ is computed on screen (see [@ex-ch02-hand-calculations]). Finally the horizon counts $4$, $8$, $184$ at $M = 1, 2, 12$ are enumerated on screen, and the general count $4\Phi(M)$ and the commutativity limit ([@rem-ch02-abelian-limit]) are marked violet as argued.
 :::
