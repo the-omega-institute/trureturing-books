@@ -151,7 +151,27 @@ $$
 
 The mass factor follows from $\int_0^\infty \tau^{n-3}e^{-m\tau}\,d\tau=(n-3)!m^{2-n}$. Every derivative of $f$ is bounded on the real axis, so these derivatives can be taken under the integral. [Proper-time integral at fourth order](lean:D5/S3/Quantum/Gauge/DiracLandauEulerHeisenberg4D.euler_heisenberg_proper_time_quartic_coeff)
 
-Inverting the series for $\sinh z/z$ gives $c_4=7/360$ and $c_8=127/604800$. The fourth- and eighth-order criteria therefore apply to this magnetic response. Identical squared-charge multisets give equal responses at every field strength. For ordinary hypercharge with $m_1=1,m_2=3$, the coefficient is $(4\pi)^2[b^4]\Delta\mathcal L=-14/729$. Minimal coupling supplies additional physical input here. A common curvature coupling that adds $\lambda(qb)^4$ to the squared mass in this field, with $\lambda\ge0$, escapes both the zero-field portal readings and quadratic gauge matching, yet changes the fixed-time factor $f(z)$ to $f(z)e^{-\lambda z^4/\tau^3}$. Which coupling the physical shell selects remains open. [Scalar heat-kernel derivation, counterexample and replay](https://github.com/the-omega-institute/trureturing-books/issues/1659#issuecomment-7251306765)
+Inverting the series for $\sinh z/z$ gives $c_4=7/360$ and $c_8=127/604800$. The fourth- and eighth-order criteria therefore apply to this magnetic response. Identical squared-charge multisets give equal responses at every field strength. For ordinary hypercharge with $m_1=1,m_2=3$, the coefficient is $(4\pi)^2[b^4]\Delta\mathcal L=-14/729$.
+
+At a fixed heat time, increasing the magnetic field can bring the two traces back together. Take $X=\operatorname{diag}(1,1,1,1,-4)$ and put $t=\tau|b|$. The multiplicities of absolute charges $0$ through $4$ are $(5,4,6,4,1)$ in $A$ and $(0,16,0,0,4)$ in $B$. Dividing the heat-trace difference by the positive factor $(e^{-\tau m_1}-e^{-\tau m_2})/(4\pi\tau)^2$ gives
+
+$$
+D(t)=5-12f(t)+6f(2t)+4f(3t)-3f(4t).
+$$
+
+At weak field $D(t)=-7t^4+O(t^6)$. At strong field only the neutral components survive, so $D(t)\to5$. A hand calculation gives a unique crossing $t_*>0$, with $2.29364687089<t_*<2.29364687090$. Thus at least one of any two distinct positive field magnitudes distinguishes the assignments at the same heat time.
+
+To count the crossings, multiply $D$ by $S(t)=\sinh(2t)+\sinh(4t)+\sinh(6t)$. Expanding with the hyperbolic addition formulas gives a vanishing linear term. For $n=2k+1$ and $k\ge1$, $n![t^n](SD)=5(2^n+4^n+6^n)+24n(4^{n-1}-5^{n-1}-3^{n-1}-2)$. This is zero for $k=1$ and negative for $2\le k\le6$. At $k=7$ the quantity $24(2k+1)(5^{2k}+3^{2k}+2)/6^{2k}$ is already below $30$, and each summand decreases thereafter. All subsequent coefficients are positive. Hence $SD/t^{13}$ increases strictly from negative to positive infinity.
+
+Along the same direction the one-loop action distinguishes the assignments at every nonzero field. Both collections have total absolute charge $32$. By substitution, the convergent integral $\int_0^\infty[1-f(qt)]\,dt/t^2$ equals $|q|$ times its value at unit charge. The component counts also agree, so $\int_0^\infty D(t)\,dt/t^2=0$. Writing $W(t)=\int_{m_1}^{m_2}e^{-mt/|b|}\,dm$ in the proper-time integral and using this cancellation gives
+
+$$
+(4\pi)^2\Delta\mathcal L(b)=-|b|\int_0^\infty D(t)\,[W(t)-W(t_*)]\,\frac{dt}{t^2}>0.
+$$
+
+Since $W$ decreases strictly and $D$ changes from negative to positive at $t_*$, the product inside the integral is negative on both sides. [Rational enclosure of the crossing and derivation of the action sign](https://github.com/the-omega-institute/trureturing-books/issues/1659#issuecomment-7257118408)
+
+Minimal coupling supplies additional physical input here. A common curvature coupling that adds $\lambda(qb)^4$ to the squared mass in this field, with $\lambda\ge0$, escapes both the zero-field portal readings and quadratic gauge matching, yet changes the fixed-time factor $f(z)$ to $f(z)e^{-\lambda z^4/\tau^3}$. Which coupling the physical shell selects remains open. [Scalar heat-kernel derivation, counterexample and replay](https://github.com/the-omega-institute/trureturing-books/issues/1659#issuecomment-7251306765)
 
 Just below the exchange threshold, how accurate must the readings be to tell which layer has positive slope? Let only the two uncolored species be active, each with weight one. Their slope order is known to be either $(L,-L)$ or $(-L,L)$. Keep the normalization and local terms of the subtracted bubble fixed. Take commands $|s|\le S$ with $S>0$, put $B=LS$ and $h=\Delta/2-L\eta>0$, and assume $\bar m>B+\Delta/2+L\eta$ so every allowed squared mass stays positive. The two orders still give identical gauge heat traces at physical zero. Write $F_P(y)=K_P(\bar m-y)+K_P(\bar m+y)$. A hand calculation gives a sharp threshold for the absolute error $\sigma$ per reading. For available squared momenta $0<P\le P_*$, the readings identify the slope order for every allowed offset and error exactly when
 
