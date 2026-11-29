@@ -172,6 +172,32 @@ $$
 
 At $t=1/10$, an absolute error of up to $7.5\cdot10^{-7}$ on each trace reading still distinguishes which assignment has the higher trace.
 
+**Amplitude calibration of the heat crossing (derivation and rational interval certificate, ARGUED / NUM).** Keep path A and the marked edges $u,v$ from the swap above. Set $s=a^2$, assign weights $1+\beta s+a$ and $1+\beta s-a$, then swap them. All other edges keep weight $1$. Put $M=5I-L_A$, $B=uu^{\mathsf T}-vv^{\mathsf T}$, and $C=uu^{\mathsf T}+vv^{\mathsf T}$. Let $H$ be the first heat trace minus the second and put $G=e^{5t}H/(2a)$. Write $g_{j,k}(t)=[a^jb^k]\operatorname{tr}e^{t(M-aB-bC)}$. Let $t_0$ be the unique root of $g_{1,0}$ in $J=[1.82689,1.82694]$, and evaluate the coefficients below at $t_0$. With $P_n(\beta)=\sum_{j\ {\rm odd},\,j+2k=2n+1}g_{j,k}\beta^k$, we have $G(t_0,s,\beta)=\sum_{n\ge1}s^nP_n(\beta)$.
+
+Write $Q=P_2$, $R=P_3$, and $U=P_4$. Choose $\beta_*=-g_{3,0}/g_{1,1}$ and $c_1=-Q(\beta_*)/g_{1,1}$. For $\beta=\beta_*+c_1s+\kappa s^2$, the terms in $s$ and $s^2$ cancel. For $0<|a|\le1/50$, exactly one $\kappa_0(s)\in(0,1/50)$ puts the local crossing at $t_0$. Its limit is $K=-[c_1Q'(\beta_*)+R(\beta_*)]/g_{1,1}$. Rational intervals give
+
+$$
+\begin{aligned}
+0.009429618129415037&<K<0.009429618129415038,\\
+-0.002677360722430&<\kappa_0'(0)<-0.002677360722429,\\
+-0.002716741105&<\frac{\kappa_0(s)-K}{s}<-0.002637664896 .
+\end{aligned}
+$$
+
+Thus the constant choice $\kappa=K$ puts the crossing before $t_0$ over the entire amplitude range. With $\kappa=K-0.00268s$, the common-weight error $s^3|\kappa-\kappa_0(s)|$ on each marked edge falls below $1.7\%$ of the error under the constant choice.
+
+For the calculation, put $w=c_1+sK$ and $\beta_K=\beta_*+sw$. Write $R[x,y]$ for the first divided difference of $R$, with its derivative at $x=y$. Cancelling the known lower-order terms gives
+
+$$
+\frac{G(t_0,s,\beta_K)}{s^4}
+=KQ'(\beta_*)+w^2g_{1,2}+wR[\beta_K,\beta_*]+U(\beta_K)
++\sum_{n\ge5}s^{n-4}P_n(\beta_K).
+$$
+
+The mean value theorem in $\kappa$ gives $(\kappa_0(s)-K)/s$ as the negative of this expression divided by $G_\beta/s$ at an intermediate calibration. That denominator tends to $g_{1,1}$ at $s=0$. Starting at $I$, multiply repeatedly on the left by $M-aB-bC$ through power $72$, keeping $j+2k\le13$. Bound the time-series remainder using $\|M\|=5$ and $\|B\|=\|C\|=2$. For the weight remainder in the displayed expression, the absolute coefficient sum at $|a|=r=3/2$ and $|b|=(3/8)r^2$ gives the bound $24e^{1.9(5+2r+3r^2/4)}s^3/r^{15}$. Rational intervals give $G_t<-30$ on $J$ and $G_\beta/s<-10$ at $t_0$. At $\kappa=0$ and $\kappa=1/50$, $G/s^3$ exceeds $0.101$ and lies below $-0.113$, respectively. Throughout the calibration interval, $|G(t_0,s,\beta)|<0.115s^3$, so the time bracket has opposite endpoint signs and the crossing is simple.
+
+At $a=1/50$, take the rational midpoint $t=3831320213721032834531/2097152000000000000000$ of the enclosure for $t_0$. Approximate the two schedules with $\beta=0.348776356630654117539125$ and $\beta=0.348776356630482597539125$, respectively. Rebuild integer multiples of $6I-L_\pm$ directly and compute $H$ from their power traces. With an absolute error of $10^{-23}$ per trace, the constant choice still gives a negative gap and the corrected gap has magnitude less than one tenth of the constant gap.
+
 **The high squared-mass crossing at weak bias (rational calculation).** Use the equal-valence pair in the table. Subdivide $\{0,1,2,4,5\}$ in $T_2$ by inserting vertex $7$ to obtain the common parent. Paths A and B subdivide $\{0,1,2,4,6\}$ and $\{0,1,2,4,7\}$ respectively by inserting vertex $8$, then each subdivides $\{0,1,2,5,7\}$ by inserting vertex $9$. Label each child of the final subdivision by the old vertex it omits. In path A, set the weight of the dual edge joining children $7$ and $5$ to $1+h^2+\eta h^5$, and that of the edge joining $2$ and $1$ to $1-h^2$. All other edges have weight $1$. For $0<h,\eta\le 1/100$, the largest squared mass $x$ at which the Gaussian weights of a single scalar coincide satisfies
 
 $$
