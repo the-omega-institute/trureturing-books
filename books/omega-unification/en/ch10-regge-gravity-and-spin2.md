@@ -77,6 +77,32 @@ $$
 
 The limit has the sign of $g(c)-\eta$, where $g(c)=2/c-1/c^3-21/c^5$. Its unique maximum occurs at the positive solution of $2c^4-3c^2-105=0$ and lies strictly between $1/3$ and $2/3$. To control the whole positive axis, consider the scaled polynomial $c^{23}P_h(c/h)/(h^6(c/h)^{24})$. For sufficiently small $h$, its coefficients from $c^0$ through $c^{17}$ are negative, and the coefficient of $c^{17}$ tends to $-42$. The remaining coefficients stay bounded, so that term ensures negativity for small $c$, while the leading term $-2\eta c^{22}$ ensures negativity for large $c$. On the intervening compact interval, the polynomial and its derivative converge uniformly, preserving the simple limiting roots and the signs on either side. For sufficiently small $h$ at $\eta=1/3$, there are therefore two simple crossings whose scaled squared masses $hx$ converge to the limiting roots in $(2,3)$ and $(5,6)$. At $\eta=2/3$, there are no crossings on the positive axis for sufficiently small perturbations. [Original biased-diffusion calculation](https://github.com/the-omega-institute/trureturing-books/commit/334d38fc95c1f623b0569e4411b71af5a4511efc)
 
+**Two squared-mass crossings meet at a critical diffusion bias.** For the $24$-simplex pair in the table, paths A and B start from the common $16$-simplex parent. They first subdivide $\{0,1,2,4,6\}$ and $\{0,1,2,4,7\}$ respectively, inserting vertex $8$, then both subdivide $\{0,1,2,5,7\}$, inserting vertex $9$. In the last subdivision of path A, label each child by the old vertex it omits. Increase the dual edge weight between children $7,5$ by $h^2+\eta h^5$ and decrease the weight between children $2,1$ by $h^2$, with $h=1/100$ and $\eta>0$. All other weights are $1$. The observable is the weight of one real Gaussian scalar with dimensionless squared mass $x>0$.
+
+Put $c=h x$, let $M=xI+L_A(h,0)$ be the mass matrix after the balanced update, and let $u$ be the oriented incidence vector of the strengthened edge. The rank-one determinant identity gives the bias profile
+
+$$
+\Phi(c)=
+\frac{\det(xI+L_B)-\det M}{h^5\det M\,u^{\mathsf T}M^{-1}u},
+\qquad x=c/h .
+$$
+
+Its denominator is strictly positive. The scalar favors A where $\Phi(c)>\eta$ and B where $\Phi(c)<\eta$. Exact rational arithmetic encloses the unique positive-bias maximum and its value by
+
+$$
+2.7958361019<c_*<2.7958361020,\qquad
+0.5435212078<\eta_*=\Phi(c_*)<0.5435212079 .
+$$
+
+For $0<\eta<\eta_*$ there are exactly two simple crossings. As $x$ increases, the preference is B, A, B. At $\eta=\eta_*$ the weight difference has a double zero at $c_*$, and B is favored on either side. For $\eta>\eta_*$, B is favored at every positive squared mass. Just below the threshold the crossings satisfy
+
+$$
+c_\pm=c_*\pm K\sqrt{\eta_*-\eta}+O(\eta_*-\eta),\qquad
+2.525162<K<2.525163 .
+$$
+
+The calculation uses integer coefficients. Multiply both Laplacians by $10^4$ and write $p_A(z),p_B(z)$ for the polynomials of balanced A and unmodified B, with the convention $p(z)=\det(zI+10^4L)$. Adding $uu^{\mathsf T}$ to scaled A gives the polynomial $p_+(z)$. Removing the common zero-mode factor $z$ gives $N(c)=10^6(p_B(z)-p_A(z))/z$ and $D(c)=(p_+(z)-p_A(z))/z$, where $z=10^6c$, so $\Phi=N/D$. Newton's identities compute the coefficients from matrix power traces. Every coefficient of $D$ is positive, $N(0)<0$, and $\Phi$ approaches zero from above at infinity. In ascending degree the coefficients of $N'D-ND'$ are $2$ negative, $38$ positive, then $3$ negative. Its endpoint signs differ on each of $(0.001,0.005)$ and $(2.5,3.25)$. Descartes' rule therefore gives exactly two simple stationary points. The coefficients of $N$ change sign once, and $N(0.005)<0$, placing the first stationary point in the negative-bias region. The second is the maximum quoted above. Rational interval evaluation gives $-0.31365447<\Phi''(c_*)<-0.31365446$, so $K=\sqrt{-2/\Phi''(c_*)}$. Direct integer elimination checks determinant signs on either side of the threshold. [Replay for the sphere pair and balanced weights](https://github.com/the-omega-institute/trureturing-books/issues/2916#issuecomment-7246408065)
+
 A single diffusion reading can detect the same difference. Write $M_X=\mathrm{Adj}_X$ and use the unnormalized heat-trace gap $D(t)=\operatorname{tr}e^{-tL_B}-\operatorname{tr}e^{-tL_A}$ at dimensionless time $t$. Traces of adjacency powers count closed walks with a marked start and direction, so the coefficient of $t^k$ in $e^{5t}D(t)$ is $(\operatorname{tr}M_B^k-\operatorname{tr}M_A^k)/k!$. The first nonzero term is $(7/20)t^6$. Counting walks through order $40$ and factoring out $t^6$ gives a polynomial whose smallest Bernstein coefficient on $[0,1]$ is $7/20$. At most $24\cdot5^k$ walks return at each order, so the factored tail has absolute value below $10^{-19}$. Exact rational arithmetic gives
 
 $$
@@ -231,6 +257,14 @@ This site positivity belongs to the cross sector alone, and only to the diagonal
 **Tolerance for finite lattice shape readings (hand derivation, `ARGUED`).** The edge variables in the path integral assign one squared length to each periodic edge. When the input consists of labeled squared-edge ratios within each 4-simplex, how much error does it take to assemble a single metric? Write $q^\sigma$ for the local representative and $L$ for the candidate global squared lengths. The tolerance factor $F$ is the maximum of $(L_f/L_e)/(q^\sigma_f/q^\sigma_e)$ over ordered pairs $(e,f)$ of edges in each simplex. Including both orders bounds deviations in both directions.
 
 On the $4^4$ periodic lattice take $r=101/100$. For the coordinate chain starting at $b$, use lifted vertices $u,v$ and set $q^\sigma_{\{u,v\}}=r^{\min(u_1,v_1)-b_1}$. The squared lengths are $1$ or $r$. All edges from the initial vertex have length squared $1$, so the perturbation of the equilateral edge Gram matrix $G_0=(I+J)/2$ has absolute row sums at most $3(r-1)/2$. The smallest eigenvalue of $G_0$ is $1/2$, giving $G\ge(97/100)G_0$ and $\chi_\sigma\ge(5/16)(97/101)^4>1/4$. Setting $L_e=1$ globally gives $\chi_\sigma=5/16$ in every simplex and $F=r$.
+
+**A six-step bound for transverse readings (hand derivation and exact enumeration, `ARGUED / NUM`).** Use the same local readings and write the tolerance in terms of $u=F/r$ and $z=\log_r u$. For $2\le z\le3$, the largest ordered squared-length ratio among the $1536$ transverse edges that step along one or two axes other than the first is exactly $u^6$.
+
+Draw an arc from $e$ to $f$ for each simplex comparison $L_e/L_f\le Fq_e^\sigma/q_f^\sigma$, with factor $r^ku$ where $k=1+\log_r(q_e^\sigma/q_f^\sigma)\in\{0,1,2\}$. Intermediate lengths cancel along a path. With $n$ steps and cumulative exponent $m$, it gives $L_s/L_t\le r^{nz+m}$. Translations and transverse axis permutations reduce the sources to one one-axis edge and one two-axis edge from the origin. With integer arc weights $2+k$, the shortest distances for all $3072$ targets from these two sources are at most $12$. Each pair therefore has a path with $2n+m\le12$. Since $m\ge0$, this gives $n\le6$ and the same path satisfies $nz+m\le6z$ for $z\ge2$.
+
+From the two-axis source $\{(0,0,0,0),(0,1,1,0)\}$ to $\{(2,0,2,3),(2,1,3,3)\}$, the shortest distances with integer arc weights $2+k$ and $3+k$ are $12$ and $18$, respectively. A path with $n=6$ and $m=0$ attains both. Each path exponent is affine in $z$, so the shortest path exponent is $6z$ throughout the interval. Give each edge the squared length $L_e$ equal to the reciprocal of the shortest path factor from the source. The shortest-path inequality ensures all local comparisons and realizes equality for this pair.
+
+The shape condition can be checked within each simplex. The comparisons bound the ratio of the largest to the smallest squared edge there by $Fr\le r^5$. Normalizing the maximum to $1$ puts all ten squared lengths in $[a,1]$ for $a=r^{-5}$. The squared-distance matrix differs from the equilateral matrix with off-diagonal entries $(1+a)/2$ by a matrix whose absolute row sums are at most $2(1-a)$. On the zero-sum subspace, the form given by the squared-distance matrix times $-1/2$ has least eigenvalue at least $(5a-3)/4$. Changing to a basis of four vertex differences multiplies the determinant by $5$. Every positive squared-edge assignment satisfying the comparisons therefore gives positive-definite Grams with $\chi_\sigma\ge5((5a-3)/4)^4>1/16$.
 
 To see why the factor is sharp, let $x$ be the first coordinate vector and let $a,c,d$ be the other three. Starting at $b=0$, compare the first and third chain edges in order $(a,x,c,d)$. Their target ratio, third over first, is $r$. The third edge becomes the first edge of the next chain based at $b+a+x$ in order $(c,x,a,d)$. Alternating the orders for eight steps displaces the base by $8x+4a+4c$, returning to the first edge in the periodic quotient. The eight global ratios telescope to $1$. Each candidate ratio is at least $r/F$, so $1\ge(r/F)^8$. This finite reading is therefore realizable by a periodic metric with $\chi_\sigma\ge1/16$ exactly at tolerances $F\ge101/100$.
 
