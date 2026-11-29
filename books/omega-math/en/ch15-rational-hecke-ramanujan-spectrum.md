@@ -402,6 +402,21 @@ Fraction-free integer elimination gives $47$ positive leading principal minors f
 The polynomial is nonnegative everywhere outside the two open windows and vanishes at all six prescribed roots. A positive spectral measure matching the tree moments through order $204$ must therefore give positive mass to the union of the two open windows with the six prescribed roots removed. In particular, a six-regular bipartite graph of girth at least $206$ has an adjacency eigenvalue distinct from the prescribed roots in each open window. The normalized graph trace gives the required moments, and bipartite symmetry reflects an eigenvalue into the other window. The certificate allows any masses at the six roots and requires no Ramanujan bound.
 :::
 
+::: {.example #ex-ch15-hecke-endpoint-atom-count title="Optimal Residual Spectral Bound and Forced Endpoint Atoms"}
+Take the two open windows $(a,c)\cup(d,b)$ with $a=11/40$, $c=89/200$, $d=223/500$, and $b=21/40$, together with their reflections. Fix $N=8286670265890452908611798172618692794178993072583150688$ and put mass $1/N$ at each of $\pm6$. Require a symmetric probability measure to match the six-regular tree's root adjacency moments through order $157$ and its residual support to avoid the windows. Let $u_*$ be the least feasible upper bound on the squared residual spectral points. The unique measure attaining $u_*$ has $83$ atoms, including $\pm a$ and $\pm c$. An integer adjacency matrix cannot attain the optimum because these four rational endpoints are nonintegral.
+
+Set $y=x^2$ and use residual moments $M(y^j)=Nt_j-2\cdot36^j$ for $0\le j\le78$, where $t_j$ counts root returns of length $2j$. The allowed squared support is $K_u=[0,a^2]\cup[c^2,d^2]\cup[b^2,u]$. Put $g_1=(y-a^2)(y-c^2)$ and $g_2=(y-d^2)(y-b^2)$. For each square-free product $w$ of $y,u-y,g_1,g_2$, take the largest square matrix $[M(wy^{i+j})]$ subject to $\deg w+i+j\le78$. At the rational point
+
+$$
+u_0=19.968389469283300227271891739014+
+\frac{4110432084767087018779725472}{10^{58}}
+$$
+
+integer elimination gives $15$ positive definite matrices. The remaining matrix, of order $38$ for $w=(u-y)yg_1$, has $37$ positive leading principal minors followed by a negative final minor (exact arithmetic, NUM). The eight matrices with $u-y$ increase strictly with $u$, since each slope matrix is a principal submatrix of a positive definite matrix. All eight are positive definite at $u=10469187/524288$. Between $u_0$ and that upper bound, only the matrix for $w=(u-y)yg_1$ is singular when all the matrices first become positive semidefinite. Its kernel is spanned by a polynomial $p$ of degree $37$. Pair the odd-multiplicity roots in each closed gap, orient the exterior factors, and absorb the squares. This expresses every polynomial nonnegative on $K_u$ as a weighted sum of squares within the same degree cap. Positive semidefiniteness gives a nonnegative moment functional on these polynomials. By separation, the normalized moment vector lies in the convex hull of the moment curve on $K_u$. The singular point thus admits a measure and equals $u_*$.
+
+Since $M((u_*-y)yg_1p^2)=0$, every squared support point is a root of $p$ or belongs to $\{0,a^2,c^2,u_*\}$. For weight $(u_*-y)g_1$, only $0$ and the roots of $p$ can contribute to rank. Rank $38$ forces $0$ and $37$ distinct roots to occur. For weight $(u_*-y)y$, rank $39$ forces both $a^2$ and $c^2$. For weight $yg_1$, rank $38$ forces $u_*$. The first $41$ moments then fix the weights by a Vandermonde system. Restoring the signs gives one atom at zero and $40$ nonzero pairs, plus the two prescribed trivial atoms.
+:::
+
 ## 15.5 Volume V Synthesis and Interactive Workbench Exploration
 
 Volume V moves from finite arithmetic to the six rational rotations represented by $S_5$, the three free generators of $F_3$ and their inverses. On the sphere these six spinors yield a rational test for spectral mixing. The frozen scalar and low-degree matrix identities, the higher finite-shell calculations, and the finite graph certificate each give exact information about a specific part of this picture.
