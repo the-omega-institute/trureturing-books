@@ -588,6 +588,14 @@ Can a mass-weighted gauge trace also fix the induced gravitational trace? Consid
 
 With $(z_a,z_b)=(1,9)$ the matched mass ratio is $z_*\simeq1.43824$, and $2E_2(z_*)-E_2(1)-E_2(9)\simeq0.0106356$. Splitting the masses therefore changes the gravitational moment even when the gauge moment is held exactly fixed. The comparison uses identical representations and the stated proper-time kernels. Determining Newton's coupling for the full model also requires the spin weights and the other particle species.
 
+Could the matched gauge scale itself supply the observed Newton coupling? Use the minimally coupled proper-time prescription with zero bare Newton term and set $Q=\mu$ in the spectator benchmark. Above electroweak breaking the six complex links contain $300$ real coordinates, of which $60$ are eaten. The two fundamental Higgs multiplets add $20$ real scalars. The Weyl count is $7\cdot10+3\cdot5+12\cdot5=145$, including the spectators. Treat the small hierarchy spurion as a nondynamical input. Each of the $260$ physical real scalars and $145$ Weyl components has positive Newton weight $1/6$. The gauge-vector weights are negative. Since $0<E_2(z)\le1$ for nonnegative squared masses, the normalized inverse Newton coupling satisfies
+
+$$
+ K\le\frac{405}{12\pi}\frac{Q^2}{M_P^2}.
+$$
+
+At $\mu\simeq5.07180\times10^{15}\,\mathrm{GeV}$ and $M_P=1.22089\times10^{19}\,\mathrm{GeV}$ the right side is about $1.85\times10^{-6}$. Even saturating every positive contribution and dropping every negative one would require $Q\ge3.72\times10^{18}\,\mathrm{GeV}$ to reach $K=1$ with this field content. Identifying the two scales therefore fails for the stated minimal induced-gravity prescription. [Proper-time normalization and spin weights](ch11-induced-gravity-and-dark-energy.md)
+
 If each family axis is fixed to an energy eigenline of the common graph, can the triples that fit the mass splittings also account for mixing? In this construction the orthogonal projector onto the two pulse sites lies within operator distance $0.000128$ of the projector onto energy levels $1,4$. In the energy basis the product of the two pulses is therefore close to a diagonal phase matrix. On any three energy levels, its compression lies within $0.000221$ of the corresponding diagonal unitary.
 
 For all $969$ triples, family assignments, rephasings and external row and column permutations, placing this compression on either side of $W$ leaves at least one lepton modulus more than $0.49072$ outside its interval. Taking the unitary polar factor of the compression still gives a strict lower bound of $0.49050$. These bounds include every triple passing the mass-splitting test. Connecting this spectrum to observed mixing therefore requires an explanation for the rotation of family axes relative to energy eigenlines, or additional propagation or interactions.
