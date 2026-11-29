@@ -629,6 +629,24 @@ At the strict threshold $\delta>\delta_4$, sum $e^{i\lambda\gamma}$ over the sel
 
 For the actual zeta spectrum, one can study the smooth bulk integral directly to bound the weight correction at a specified frequency. A sharp-threshold bound also needs control of how the phase depends on the size of the offset. The collision estimate in the next section requires control of ordinate sums across a frequency band that grows with height. [Reflected construction, endpoint derivation, and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240037839)
 
+Cancel the weighted correction at the fourth odd harmonic, $7$, as well, and allow each offset at only one height. Refine the nine-node grid to $x_j=1+j/t$, where $t=2^n$ and $n\ge15$. In this finite synthetic spectrum (`CERT`), the maximum absolute normalized phase sums at the strict cuts $j>4$ and $j>5$ occur only on the supports $\{1,2,4,5,7,9\}$ and $\{1,3,5,6,8,9\}$, respectively. The Chebyshev recurrence expresses the equal pair counts and the four cancellations as five moment conditions of degrees $0,1,3,5,7$. With the signs fixed, every normalized vertex occupies at most six nodes. Comparing the cofactor ratios across these supports by cross multiplication and bounding the resulting polynomials by their coefficients on $0<1/t\le1/32768$ certifies uniqueness up to exchanging the two heights.
+
+For each support, compute the six five-column minors of the matrix $((t+j)^m)_{m,j}$ by deleting one column at a time, ordering the columns by increasing $j$. Divide out $20160$, the common content of the six polynomials, and write $p_i(t)$ for the results. Give them alternating signs and divide their evaluated values by $g_k(n)=\gcd_i p_i(2^n)$ to obtain the primitive signed multiplicities for the cut $j>k$. The least number of reflected pairs needed to attain the maximum is $\sum_i p_i(2^n)/g_k(n)$.
+
+For all $n\ge15$, the least period of $g_4$ is $180$ and that of $g_5$ is $4860$. Both are always divisible by $3^2\cdot5$. The exact powers of two are $2^3$ and $2^4$, respectively. Each entry below gives the complete condition for the indicated factor to divide the gcd.
+
+| Factor | Condition for $g_4(n)$ | Condition for $g_5(n)$ |
+| --- | --- | --- |
+| $3^3$ | $n\equiv1,3\pmod{6}$ | $n\equiv3\pmod{6}$ |
+| $3^4$ | $n\equiv3,7\pmod{18}$ | $n\equiv9\pmod{18}$ |
+| $3^5$ | Never | $n\equiv27\pmod{54}$ |
+| $3^6$ | Never | $n\equiv27\pmod{162}$ |
+| $3^7$ | Never | $n\equiv189\pmod{486}$ |
+| $5^2$ | $n\equiv17\pmod{20}$ | $n\equiv15\pmod{20}$ |
+| $11$ | $n\equiv2\pmod{10}$ | $n\equiv3\pmod{10}$ |
+
+Apply the Euclidean algorithm and back-substitution from *OMEGA Math* §13.1 to rational polynomials, then clear denominators. The resulting integer-polynomial combinations are the constants $2^{14}3^{12}5^2\cdot7\cdot11\cdot109$ and $2^{12}3^75^2\cdot7\cdot11\cdot109$. Each evaluated gcd divides its corresponding constant. For each candidate prime $p$, lift the common roots from modulo $p$ to modulo $p^a$ and intersect them with the residue orbit of $2^n$. The intersections are empty for $7$ and $109$ at both cuts, and the table exhausts the remaining powers. The highest powers of three occur in two classes separated by $4$ modulo $18$ and in one class modulo $486$, respectively, and these patterns have least periods equal to their moduli. The single classes modulo $20$ and $10$ likewise have least periods equal to their moduli. Unique factorization makes each prime exponent recoverable from the gcd, so the least period is the least common multiple of the local periods. Over a complete period, $g_4$ first reaches $16200$ at $n=57$, and $g_5$ first reaches $1924560$ at $n=2133$. [Bézout identity in *OMEGA Math*](https://github.com/the-omega-institute/trureturing-books/blob/09e936a4b3bbce15308910765c5a82a370d1da6e/books/omega-math/en/ch13-computable-arithmetic-horizon.md#thm-ch13-bezout-identity)
+
 ## 3.3 Periodic Phase Deficits, Landau Window Transfer, and the $1/\sqrt{\pi}$ Collision Limit {#sec-ou-3-3}
 
 We now weld the reciprocal-time, periodic-phase, and logarithmic-time regimes into a single quantitative engine. In `trureturing@dev`, the following three-part frozen theorem establishes a $1/(4096\log T)$ deficit across $16\pi/T \le |t| \le b/\log T$ using opposing phase arcs, transfers any uniform Landau ordinate-sum envelope to a $1/(32\log T)$ deficit across $b/\log T \le |t| \le \log T$, and concludes the exact **Gaussian hard-band collision limit $1/\sqrt{\pi}$**:
