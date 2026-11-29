@@ -135,12 +135,24 @@ $m^2-3(ab+ac+bc)=\big((a-b)^2+(a-c)^2+(b-c)^2\big)/2\ge0$。对整数 $ab+ac+bc$
 每个 $q\in\mathbb N$ 都满足 $|R(q,q,q)|=M(3q)$。
 :::
 
+::: proof
+取 $(a,b,c)=(q,q,q)$。三组两两乘积都是 $q^2$，其和为 $3q^2=(3q)^2/3$。代入准确计数式得到 $1+3q+3q^2=M(3q)$。 完整证明由 Lean 内核检查。
+:::
+
 ::: {.theorem #thm-ou-relative-record-one title="有效时隙数为 $3q+1$ 时的达成" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_one"}
 每个 $q\in\mathbb N$ 都满足 $|R(q,q,q+1)|=M(3q+1)$。
 :::
 
+::: proof
+取 $(a,b,c)=(q,q,q+1)$。两两乘积和为 $q^2+2q(q+1)=3q^2+2q$，而 $(3q+1)^2=3(3q^2+2q)+1$。因此该和等于 $\lfloor(3q+1)^2/3\rfloor$，代入准确计数式便达到 $M(3q+1)$。 完整证明由 Lean 内核检查。
+:::
+
 ::: {.theorem #thm-ou-relative-record-two title="有效时隙数为 $3q+2$ 时的达成" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_two"}
 每个 $q\in\mathbb N$ 都满足 $|R(q,q+1,q+1)|=M(3q+2)$。
+:::
+
+::: proof
+取 $(a,b,c)=(q,q+1,q+1)$。两两乘积和为 $2q(q+1)+(q+1)^2=3q^2+4q+1$。由 $(3q+2)^2=3(3q^2+4q+1)+1$ 得到所需的整数商，准确计数式给出 $M(3q+2)$。 完整证明由 Lean 内核检查。
 :::
 
 ::: {.theorem #thm-ou-relative-record-exist title="每个有效时隙数的容量都能达到" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.exists_attain"}

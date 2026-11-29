@@ -135,12 +135,24 @@ The identity $m^2-3(ab+ac+bc)=\big((a-b)^2+(a-c)^2+(b-c)^2\big)/2\ge0$ bounds th
 For every $q\in\mathbb N$, $|R(q,q,q)|=M(3q)$.
 :::
 
+::: proof
+Take $(a,b,c)=(q,q,q)$. Each pairwise product is $q^2$, so their sum is $3q^2=(3q)^2/3$. The exact count gives $1+3q+3q^2=M(3q)$. The full proof is checked by the Lean kernel.
+:::
+
 ::: {.theorem #thm-ou-relative-record-one title="Attainment at $3q+1$ active slots" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_one"}
 For every $q\in\mathbb N$, $|R(q,q,q+1)|=M(3q+1)$.
 :::
 
+::: proof
+Take $(a,b,c)=(q,q,q+1)$. The sum of pairwise products is $q^2+2q(q+1)=3q^2+2q$. Since $(3q+1)^2=3(3q^2+2q)+1$, that sum is $\lfloor(3q+1)^2/3\rfloor$. Substituting it into the exact count gives $M(3q+1)$. The full proof is checked by the Lean kernel.
+:::
+
 ::: {.theorem #thm-ou-relative-record-two title="Attainment at $3q+2$ active slots" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.attain_two"}
 For every $q\in\mathbb N$, $|R(q,q+1,q+1)|=M(3q+2)$.
+:::
+
+::: proof
+Take $(a,b,c)=(q,q+1,q+1)$. The sum of pairwise products is $2q(q+1)+(q+1)^2=3q^2+4q+1$. The identity $(3q+2)^2=3(3q^2+4q+1)+1$ gives the required integer quotient. Substitution in the exact count gives $M(3q+2)$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-ou-relative-record-exist title="Attainment for every active length" lean="D5/S3/Combinatorics/Lattices/RelativePhaseRecordCapacity.exists_attain"}
