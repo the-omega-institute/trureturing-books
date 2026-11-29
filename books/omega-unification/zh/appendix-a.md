@@ -100,6 +100,32 @@ $$
 | [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-nine-cycle.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-nine-cycle.py) | `stdlib` / Arb | $D = 392$ 处用九环二次代数解显式达成 24 态极小辅助维数的对称构造证书 |
 | [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-minimal-memory.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-minimal-memory.py) | `python-flint` (`fmpq_mat`) | 固定旧块需 38 态与秩十九正定修正需 19 态的精确有理矩阵双极小构造 |
 
+**顶–粲质量平方简并处的相位灵敏度（手工推导）。** 在[第 8 章的质量矩阵算例](ch08-flavor-hierarchy-and-ckm.md#ex-ou-ch08-commutator-floor)中，取实正交标架 $(t,v,n)$，并令 $b=(4t+3v)/5$、$s=(-3t+4v)/5$、$u=(-3v+4n)/5$。记 $P_x=xx^*$，则 $P=I-P_u$ 是简并的上型平面的投影。固定下型矩阵 $B=P_b+(2/5)P_{(4s+3in)/5}$。在简并点，平面内任意正交质量基都给出同一个 $P$，而有符号六次迹 $W(A,B)=\operatorname{Im}\operatorname{tr}(A^2B^2AB)$ 满足 $W(P,B)=0$。
+
+令 $A_H=\lambda P+\delta H$，其中 $H=H^*=PHP$、$\operatorname{tr}H=0$、$\|H\|_{\mathrm F}=1/\sqrt2$。上型质量平方为 $0,\lambda-\delta/2,\lambda+\delta/2$。当 $0<\delta<2\lambda$ 时，上端谱隙为 $\delta$。在 $A_H$ 的本征基中，交换子每个非对角元都带一个质量差。由 $6iW=\operatorname{tr}([A_H,B]^3)$ 可得
+$$
+W(A_H,B)=\delta(\lambda^2-\delta^2/4)\operatorname{tr}(GH),
+\qquad
+G=\frac{P[B,[P,B]^2]P}{2i}.
+$$
+
+令 $v_1=PBu$、$v_2=PB^2u$。展开交换子的平方得到 $G=(v_1v_2^*-v_2v_1^*)/(2i)$。由于 $v_1^*v_2$ 为实数，$G$ 的迹为零，其 Frobenius 范数平方等于 $v_1,v_2$ 的 Gram 行列式的一半。若 $Q_j$ 为下型谱投影，令 $p_j=\operatorname{tr}(P_uQ_j)$，并以 $\Delta_B$ 表示下型三个正谱隙之积。将 $u,Bu,B^2u$ 写入下型本征基并分解范德蒙德行列式，得到
+$$
+\|G\|_{\mathrm F}^2=\frac{\Delta_B^2p_dp_sp_b}{2}
+=\frac{66247414272}{95367431640625}.
+$$
+
+本例的 $(p_b,p_s,p_d)=(81/625,5904/15625,7696/15625)$。Cauchy–Schwarz 等号条件给出最大正、负迹读数的唯二相反方向 $H_\pm=\pm G/(\sqrt2\|G\|_{\mathrm F})$。例如，用高斯有理数矩阵 $A=(1-h)P\pm hG$，在 $h=1/16,1/32$ 时分别得到绝对值约为 $3.81585\times10^{-5}$、$2.03724\times10^{-5}$ 的相反迹读数。
+
+将两对质量矩阵的距离取为共同酉共轭下两个 Frobenius 残差的平方和开方，并记最小值为 $d_{\rm orb}$。设 $a=\delta\|H-K\|_{\mathrm F}$，则恒等对齐给出 $d_{\rm orb}\le a$。写 $U=\alpha I+Z$，其中 $\operatorname{tr}Z=0$、$|\alpha|^2=1-\|Z\|_{\mathrm F}^2/3$。右乘 $U$ 后，上型残差为 $\alpha\delta(H-K)+\lambda[P,Z]+\delta(HZ-ZK)$，下型残差为 $[B,Z]$。上型残差的首项支撑在平面内，与次项 Frobenius 正交，末项范数至多为 $\delta\|Z\|_{\mathrm F}$。当 $\lambda\ge1/2$ 时，存在 $m>0$ 使 $\|\lambda[P,Z]\|_{\mathrm F}^2+\|[B,Z]\|_{\mathrm F}^2\ge m^2\|Z\|_{\mathrm F}^2$。这是因为同时与 $P,B$ 对易的矩阵在下型本征基中为对角矩阵，而 $u$ 的三个坐标均非零，迫使其三个对角元相等。
+
+令 $e=m^2-a^2/3$。对 $x=\|Z\|_{\mathrm F}$，残差范数至少为 $\sqrt{a^2+ex^2}-\delta x$。当 $e>\delta^2$ 时，对所有 $x\ge0$ 取下界得到
+$$
+a\sqrt{1-\delta^2/e}\ \le\ d_{\rm orb}\ \le\ a .
+$$
+
+因而当 $\lambda=1-\delta/2$ 时，即使两个分裂方向彼此趋近，这个距离估计也一致成立。所有不同方向之间的最大绝对迹反差与轨道距离之比在 $\delta\to0$ 时趋于 $\|G\|_{\mathrm F}\approx0.0263563$。取 $H_+,H_-$ 即可在极限中达到此值。
+
 ## A.4 本地复现环境、断言规程与标准核验命令 {#sec-ou-appa-reproducibility}
 
 仓库中全部脚本按依赖分为两档：纯整数、有理数与组合证书仅需 **Python 3 标准库**；使用严格实复球算术（Arb）或精确有理矩阵（FLINT `fmpq_mat`）的证书需要 **`python-flint 0.9.0`**。少数多面体有限元探索与连续试探拟合脚本另使用 **`NumPy 2.x`**（其最终不等式仍由 `python-flint` 独立外包认证），八面体手征精确矩阵运算另使用 **`SymPy 1.14`**；`ShellProjection.lean` 使用 **Lean `v4.35.0`** 核验。
