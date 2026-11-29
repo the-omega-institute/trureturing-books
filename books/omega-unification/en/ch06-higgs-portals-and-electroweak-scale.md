@@ -32,6 +32,19 @@ $$
 
 Changing $f$ to $-f$ therefore preserves both the one-loop mass and quartic corrections. For example, the species slopes $(0.02,0.06)$ and $(0.04,0)$ both have weighted sum $0.48$ and weighted sum of squares $0.0192$. The derivative of the uncolored minus colored squared mass with respect to $s$ distinguishes them, giving $+0.04$ and $-0.04$, respectively. This degeneracy uses the common $M^2$ and $G$. Split thresholds or species-resolved probes require separate weights.
 
+A shared mass operator imposes a joint constraint on the two reduced portal readings. Suppose Chapter 5's heat weights are $w_i=e^{-y_i}$ with $y_i=m_i^2/Q^2$, and the same squared masses enter the determinant at subtraction scale $Q$. Fix its included modes with $0<y_i\le1$ and at least one $y_i<1$. Let the real leading portal $F_i$ be diagonal in the mass basis and the common portal be $B_i=\int_{[0,\infty)}e^{-t y_i}\,d\mu(t)$ for a nonzero finite positive measure. With $s=H^\dagger H/Q^2$, suppress the common loop factor and take $G(y)=y^2(\log y-3/2)$. For $g_i=y_i(1-\log y_i)$ and $L_i=-\log y_i$, the weighted species multiplicities give the dimensionless readings
+$$
+M=-V_1'(0)=32\sum_i g_i B_i,\qquad
+K=-V_1''(0)=32\sum_i L_i(B_i^2+3F_i^2).
+$$
+At fixed $M>0$ their sharp inequality is
+$$
+K\ge \frac{M^2}{32}\frac{\sum_i L_i}{(\sum_i g_i)^2}.
+$$
+The frozen Schur minimum applied to the Gram matrix of $(\sqrt{L_i}B_i)_i$ and $(\sqrt{L_i})_i$ gives $\sum_i L_i B_i^2\ge(\sum_i L_i B_i)^2/\sum_i L_i$. Under weights proportional to $g_i$, the functions $L_i/g_i$ and $B_i$ are both decreasing in $y_i$, so their covariance is nonnegative. Hence the $L_i$-weighted mean of $B_i$ is at least its $g_i$-weighted mean. A constant common portal supplied by an atom at heat time zero, with $F_i=0$, attains the lower bound for any fixed $M$. [OmegaMath Schur minimum](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Quantum/Matrix/SchurMinimum.lean#L44)
+
+At the attained rank-seven heat trace for $u=1.4065$ and shortfall $4.59$, the squared-mass ratios are about $0.330488424483$ seven times, $0.696204889012$ once, and one five times. The coefficient of $M^2$ exceeds $0.00747635$ with the eight strictly subthreshold modes and $0.00216418$ with all thirteen. Thus each fixed inclusion rule excludes the reduced pair $(M,K)=(1,1/500)$ on this heat-trace maximizer. In the outgoing rank-seven contact at shortfall $5.253$, the coefficient exceeds $0.00532717$ using the eight subthreshold modes and lies between $0.00139511$ and $0.00142186$ when the six threshold modes are included. For the latter rule set $B_i=b=1/(32\sum_i g_i)$ and $K_0=32b^2\sum_iL_i$. Taking $F_i=b\sqrt{((1/500)/K_0-1)/3}$ gives $(1,1/500)$ with positive colored and uncolored slopes. The microscopic derivation of the shared operator, its positive heat representation, the threshold prescription, and the gauge matching conditions remains open.
+
 How much could one recover by knowing the whole one-loop potential near $s=0$? Suppose the number of layers $N$ and their common positive squared mass $M^2>0$ are known. Both squared masses in each layer are affine in $s$, and all real components have the same known normalization. Take the scalar determinant kernel $G(x)=x^2[\log(x/\mu^2)-3/2]$, suppressing the common loop factor. Let $C_t,U_t$ count the layers whose colored or uncolored slope, respectively, takes the real value $t$, and put $w_t=3C_t+U_t$. Since $G'''(x)=2/x$,
 $$
 V_1(s)=4\sum_t w_t G(M^2+ts),\qquad

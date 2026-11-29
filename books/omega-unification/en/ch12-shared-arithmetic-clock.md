@@ -340,7 +340,18 @@ $$
 \limsup_{H\to\infty}H\|Q_H-P_H\|_\infty\ge P .
 $$
 
-For example, at $H=7980$ the gate rejects every ordinate through $7992$. Thus $Q_H(665/666)=1$, exceeding the smooth prediction by more than $0.00131733$. These plateau bounds hold unconditionally. Whether the fixed gate has an all-height counting remainder of $o(T)$ remains open. [Derivation and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7253350170)
+For example, at $H=7980$ the gate rejects every ordinate through $7992$. Thus $Q_H(665/666)=1$, exceeding the smooth prediction by more than $0.00131733$. These plateau bounds hold unconditionally. [Derivation and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7253350170)
+
+Sampling height uniformly on $[H,2H]$ detects fluctuations beyond those visible on a single plateau. Let $\sigma_H$ be the standard deviation of $R_W(t)$ under this real-height distribution, subtracting the mean separately on each interval. For the strict Chapter 2 gate at its original phase origin, with positive zeros counted with multiplicity, a hand derivation gives
+
+$$
+\liminf_{H\to\infty}\frac{\sigma_H}{\log H}>1.27625239,\qquad
+\liminf_{H\to\infty}H\|Q_H-P_H\|_\infty>50.38442484 .
+$$
+
+Why does a fluctuation survive centering? Take the phases of the two squared sines, the absolute sine, and the threshold in that order, all in radians. Let $\omega$ be the phase velocity, $B_h=\int_W e^{-\mathrm i h\cdot x}\,d\mu(x)$ the Haar coefficient of the window at integer mode $h$, and $\lambda_h=h\cdot\omega$. Equidistribution of the zero phases gives the modulated count $e^{-\mathrm i\lambda_h t}\,dA_W(t)$ leading mean density $B_h\log H/(2\pi)$ on each fixed interval of rescaled heights. Smoothly taper both endpoints and integrate by parts. Passing from the count measure to its centered cumulative remainder introduces a factor $1/(\mathrm i\lambda_h)$. For example, $h=(-78,42,32,18)$ has absolute frequency below $2.918\times10^{-6}$ and contributes an amplitude $|B_h|/(2\pi|\lambda_h|)$ above $0.49719$. Distinct frequencies become orthogonal under real-height averaging. Projecting onto five modes and their conjugates, then letting the taper approach the interval indicator, gives the standard-deviation lower bound with coefficient $C=(2\sum_h |B_h/(2\pi\lambda_h)|^2)^{1/2}$.
+
+The same projection applies to the strict tail. Since $c=1/(4\pi^2)$ and $S_W(H)\sim c\log H/H$, the derivative measure of $H Q_H(H/t)$ at $y=t/H$ multiplies each mode by the additional factor $-y^{-2}/c$. The smooth reference term has zero limit at every nonzero frequency. On $1<y<1+\eta$ for fixed $\eta>0$, the supremum dominates the root mean square. Averaging $y^{-2}$ on this interval gives $1/(1+\eta)$, hence a lower coefficient $C/[c(1+\eta)]$. Letting $\eta\downarrow0$ proves the second bound even on every fixed left neighborhood of $s=1$. Both estimates are unconditional asymptotic bounds. Whether the fixed gate has an all-height counting remainder of $o(T)$ remains open. [Projection argument, five interval bounds, and independent quadrature](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7256187960)
 
 **First-order bias averaged over cutoff heights (`ARGUED`).** The linear counting remainder for the fixed Chapter 2 Haar window, derived below, supplies a constant $E$ with $|\delta_x|\le E$ for all sufficiently large $x$. Choose $X>1$ so this bound holds for $x\ge X$ and $L_X>E$. Write $\langle g\rangle_X=(\log X)^{-1}\int_X^{X^2}g(H)\,dH/H$. For $0<s\le1$ put $u=\log(1/s)$. The ratio of tail masses gives the identity
 
@@ -578,7 +589,7 @@ pushing the lower exponent threshold up to $\theta_0 = 2/3$ for the rational pol
 
    The cost satisfies
    $$
-   2e^{1/240000}
+   2e^{1/9500}
    < C_*\le\frac{48597724283}{351982350720}
    e^{21431953643/8001504000}<2.010707.
    $$
@@ -600,7 +611,13 @@ pushing the lower exponent threshold up to $\theta_0 = 2/3$ for the rational pol
 
    An explicit phase law gives the stronger lower bound in the dual problem. Set $L=147/2$ and $U=1859/20$. Let $c_0,\sigma$ be the midpoint and half-width of $[1/U,1/L]$. Define $h(v)=(1-((v-c_0)/\sigma)^2)_+^3$ and $H(s)=\sum_{k\ge1}\mu(k)h(s/k)$, with $\mu$ the Möbius function. At fixed $s$, each superlevel set of $h(s/k)$ is an interval of integers. Integrating over these superlevel sets bounds $|H(s)|$ by the range of Möbius prefix sums among the active integers. Enumerating the rational cut points $k/L,k/U$ gives $|H|\le4$ on $0\le s\le1$. Let $Q(\theta)=H(|\cos\theta|)$, and let the circular Fourier operator $|D|$ multiply mode $n$ by $|n|$. Use $\epsilon=1451/5000000$. Splitting the circular singular integral and bounding $Q''$ gives a probability density $p=1-\epsilon|D|Q/2$ with $0<p<2$.
 
-   Draw the angle from $p$ and take the phase $|\sec\theta|$. Jensen terms at the sine zeros and Möbius inversion give an affine dual lower bound for every $t\ge0$. Its gain over $\log2-1$ is $\epsilon/\pi$ times $\int_L^U h(1/q)[-G(q)]\,dq$, where $G(q)=\sum_{k\le q}(\mu(k)/k)\sqrt{1-(k/q)^2}$. Endpoint enclosures on 2,048 closed cells give $G<0$ and an integral lower bound of $0.04530588477$. Condition at phase $10^{10}$, smooth with a compactly supported mean-one factor, and normalize the dual multiplier to one. The interval check gives a gain above $4.17905928\times10^{-6}$ after conditioning and smoothing, yielding the strict lower bound $2e^{1/240000}$ above.
+   Draw the angle from $p$ and take the phase $|\sec\theta|$. Jensen terms at the sine zeros and Möbius inversion give an affine dual lower bound for every $t\ge0$. Its gain over $\log2-1$ is $\epsilon/\pi$ times $\int_L^U h(1/q)[-G(q)]\,dq$, where $G(q)=\sum_{k\le q}(\mu(k)/k)\sqrt{1-(k/q)^2}$. Endpoint enclosures on 2,048 closed cells give $G<0$ and an integral lower bound of $0.04530588477$. Condition at phase $10^{10}$, smooth with a compactly supported mean-one factor, and normalize the dual multiplier to one. The interval check gives a gain above $4.17905928\times10^{-6}$ after conditioning and smoothing, yielding the strict lower bound $2e^{1/240000}$.
+
+   A sum of five smooth bumps gives the sharper bound. Take $(L,U,\gamma)$ in order as $(29,39,0.37)$, $(45,63,0.45)$, $(66,106,0.73)$, $(100,166,0.91)$ and $(176,228,0.83)$. For each row let $c,r$ be the midpoint and half-width of $[1/U,1/L]$, and add $\gamma r(1-((v-c)/r)^2)_+^3$ to $h(v)$. Set $H(s)=\sum_{k\ge1}\mu(k)h(s/k)$ and $Q(\theta)=H(|\cos\theta|)$ as before and use $p=1-|D|Q/2$. An interval trigonometric interpolation on $2^{19}$ angle samples bounds the interpolant, while the total variation of $Q'''$ controls aliasing and the Fourier tail. This gives $\||D|Q\|_\infty<1.961173$, so $0<p<2$ and its angular mean is one.
+
+   Put $A(s)=\langle p\log|s-\cos\theta|\rangle$ and $J(s)=2(A(s)-A(0))$. The cosine expansion gives $J=H$ on $[0,1]$. Symmetry gives $J'(s)\ge2/s$ for $s>1$. Since interval arithmetic gives $H'<0.246708$ on $[1,2]$, we have $J\ge H$ there. Thus for $y=t/\pi\le2$ Möbius inversion gives $\sum_{n\ge1}J(y/n)\ge h(y)\ge0$. For $y\ge2$, $H(1)>0$ and the same derivative bound give at least $2\int_1^y\lfloor v\rfloor\,dv/v\ge y/2$ from $n\le y$. For the remaining terms, group $q=n/y$ into unit intervals. Each group has at most $y+1$ terms, and $H(1/q)=0$ for $q\ge228$. The sum of the bounds on the negative parts over the groups is below $0.210091$, so the total negative contribution is smaller than $y/2$.
+
+   The gain $\pi^{-1}\int h(1/q)[-G(q)]\,dq$ exceeds $0.00010630894$. The same phase conditioning, smoothing and multiplier normalization leave a gain greater than $0.000106302935849$. It follows that $C_*>2e^{1/9500}$. A separate integer lower sum also gives $C_*>2.00021$.
 
    Without a fixed angular deficit, RH still gives a uniform necessary bound. Let $\omega_1=\arccos(1-724/1734)-\arccos(1-244/1734)$ and let $\omega_2=\omega$, the second-clock frequency above. A cosine sum with 24 terms is strictly positive on the accepted angular corridor $|x|,|y|\le\pi/16$, $|x-y|\le0.215915$. Write each term as $c_p\cos(px-qy)$ with $q$ the nearest integer to $37p/42$. The mode indices and coefficients, in corresponding order, are
    $$
