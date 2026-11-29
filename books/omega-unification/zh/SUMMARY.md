@@ -124,6 +124,7 @@
     - [互补角校准设置的选择](appendix-a-complementary-calibration-design.md)
     - [用两项或三项时钟谐波读取两个 CKM 概率](appendix-a-native-ckm-clock-harmonics.md)
     - [闭合门误差的旋转代价](appendix-g-closed-gate-errors.md)
+      - [标架与双侧旋子的旋转代价](appendix-g-frame-and-spinor-rotation-costs.md)
     - [半转环面与霍普夫读数给出的固有时](appendix-g-timed-hopf-proper-time.md)
     - [原生门商的相容提升](appendix-a-native-quotient-sections.md)
   - [G.8 霍普夫纤维的原生门计时](appendix-a-hopf-fiber-clocks.md)
