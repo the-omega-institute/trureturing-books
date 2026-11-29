@@ -157,6 +157,16 @@ where $J$ is the $3\times3$ all-ones matrix. Both residues have diagonal $1/8$, 
 
 The all-ones direction has eigenvalue $3$ for $J$ and its orthogonal complement has eigenvalue zero. The spectra of $R_+$ and $R_-$ are therefore $(1/4,1/16,1/16)$ and $(0,3/16,3/16)$. A Gram factorization $R=B^*B$ realizes the two responses with three and two hidden states, respectively. The full block norms are the coupling norms $\|B\|$, namely $1/2$ and $\sqrt{3}/4$, so both systems are strict contractions. In any realization the rank of $S(1)=B^*(I-H)^{-1}B$ is at most the hidden dimension, so these dimensions are minimal for the two full responses. One coherent reading at $z=1$ distinguishes the pair. Using $(e_1+e_2)/\sqrt{2}$ as both input and readout gives $3/16$ and $1/16$, a gap of $1/8$.
 
+Even with one visible port, measuring the magnitude along the imaginary axis can hide the memory dimension. Fix $A=0$ and take
+$$
+S_1(z)=\frac{1/16}{z-1/2},\qquad
+S_2(z)=\frac{1/48}{z-1/2}+\frac{1/24}{z+1/4}
+      =S_1(z)\frac{z-1/4}{z+1/4}.
+$$
+For every real $\omega$, the factors $i\omega-1/4$ and $i\omega+1/4$ have the same magnitude, so $|S_1(i\omega)|=|S_2(i\omega)|$. All residues are positive and their total is $1/16$ in both systems. Taking the square roots of the residues as the couplings bounds the full operator norm by $1/2+1/4=3/4$. The full responses have one and two poles with nonzero residues, respectively. Each such pole needs an eigenvector of the hidden block, and the diagonal realizations attain those lower bounds. The minimum hidden dimensions are one and two.
+
+A real-part reading at the same clock $z=i$ separates the two systems. The readings are $-1/40$ and $1/680$, with a gap of $9/340$. The total residue is the zeroth moment, while the first moments are $1/32$ and $0$. The rank criterion for exact moments uses information that magnitude readings can lose.
+
 An instrument that reports only the unordered eigenvalues at each frequency loses the correspondence between ports across frequencies. Set $A=0$ and fix the known poles $-1/2,1/2$. Denote the residues at these poles by $R_-,R_+$. Both responses have diagonal residues, with the entries for the two ports listed below.
 
 | Response | $R_-$ | $R_+$ |
