@@ -48,6 +48,21 @@ $$
 
 At this error radius each allowed reading fits at most one slope. With an error budget of $10^{-45}/M$, two distinct slopes can already share an allowed reading. Multiplying this budget by $10^{45}$ gives the precision contract $1/M$. [Finite exclusion proof, integer census and common-reading witness](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254782242)
 
+**First shared report from two references at the original denominator cap (NUM)**
+
+Add $[1:1]$ as a second reference. Choose each reading independently from the finite grid above and require it to be within $E$ of the corresponding fidelity. For odd $M\ge5$, take the two largest slopes below $1$, namely $(M-2)/(M-1)$ and $(M-1)/M$. Write $D_j=j^2+(j-1)^2$. The squared normalized inner products at slope $(j-1)/j$ give the two fidelities $F_j=j^2/D_j$ and $1-1/(2D_j)$.
+
+The first-coordinate centers satisfy $L<F_M<F_{M-1}<U$, where $L=(M+1)/(2M)$ and $U=(M-1)/(2(M-2))$. As reduced fractions, $L$ and $U$ have cross determinant $1$. If $L<a/b<U$, the numbers $Ma-(M+1)b/2$ and $(M-1)b/2-(M-2)a$ are positive integers. Multiplying the first by $M-2$ and the second by $M$ and adding gives $b$, so $b\ge 2M-2>M$.
+
+The first reading must therefore be at or below $L$ or at or above $U$. The smallest errors on the two sides are
+
+$$
+F_{M-1}-L=\frac{3M-5}{2M D_{M-1}},\qquad
+U-F_M=\frac{3M-1}{2(M-2)D_M}.
+$$
+
+Since $M D_{M-1}-(M-2)D_M=2$, the left-hand error is smaller. The second reading can be $1$ at an error of $1/(2D_{M-1})$, which is smaller than the left-hand error. With these slopes and the original denominator cap, $(L,1)$ is thus a first shared report at radius $(3M-5)/(2M D_{M-1})$. For example, at $M=21$ the first radius at which $19/20$ and $20/21$ share $(11/21,1)$ is $29/15981$.
+
 For these readouts to belong intrinsically to the projective point $[p : q]$ rather than to an arbitrary representative, the first check is **scale invariance**: rescaling both coordinates by a common nonzero factor must leave the reading unchanged. We begin with positive natural rescaling—a zero-axiom theorem in `OmegaInit`/`OmegaMath` with empty axiom closure:
 
 ::: {.theorem #thm-ch02-nat-kappa-scale title="Positive Natural Scaling Preserves Projective Fidelity" lean="D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale"}
