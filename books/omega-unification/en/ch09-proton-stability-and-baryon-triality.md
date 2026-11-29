@@ -510,6 +510,18 @@ If any known flat shift $s$ can be applied and the resulting phase read exactly,
 
 When phase readings can be wrong at arbitrary positions, prescribed shifts must keep the zero-field word far from every nonzero-field word. Take the connected sum of four equally oriented copies of $L(3,1)$. Then $x\in\mathbb F_3^4$, $q(x)=x\cdot x$, and only zero lifts. The phase exponents $-q(x+p)$ and $-q(p)$ agree exactly when $x\cdot p=q(x)$. For an integer $j\ge0$, correcting any $10+18j$ errors in $31+51j$ readings requires Hamming distance at least $21+36j$. At distance at most $20+36j$, splitting the differing positions produces an observation that either field can give with the allowed number of errors.
 
+Four unshifted readings suffice to correct any $45$ errors in a design of $133$ prescribed readings. Take four zero shifts and three copies of each of the $48$ shifts of nonzero norm, giving the following $15$ shifts only two copies each. Each group of four digits denotes a vector in $\mathbb F_3^4$.
+
+~~~text
+0012 0021 0100 0101 0200
+1001 1002 1010 1122 1211
+1222 2002 2020 2111 2211
+~~~
+
+Comparing phases at all $80$ nonzero fields gives minimum distance $92$, attained by exactly $26$ fields. One is $(0,0,1,2)$. Splitting its $92$ differing positions with the zero field equally gives a record at distance $46$ from each.
+
+Distance $92$ requires at least three unshifted readings. With $z$ unshifted readings and $s$ nonzero isotropic shifts, the total agreements over the $48$ fields of nonzero norm are $15(133-z)+3s$, at most $48\cdot41$. Hence $z\ge2$, and at $z=2$ we have $s\in\{0,1\}$. At this boundary write $m$ and $h$ for the shift multiplicities on the nonzero-norm and isotropic lines, respectively. Write $b$ for the sums of the two deficits below the cap of $41$ on each antipodal pair of nonzero-norm fields, so $\sum b=3-3s$. The inverse plane incidence matrix gives $9m=(48+3s)\mathbf1+Bb-9Hh$. Here $H$ records perpendicularity between the two kinds of lines, and $B$ has entries $3$ on the diagonal, $0$ off the diagonal within a norm class, and $3[u\cdot v=0]-1$ across norm classes. If $s=1$, then $b=0$ and each component of $9m$ would fail divisibility by $9$. If $s=0$, reduction modulo $3$ makes the total deficit in each norm class a multiple of $3$, placing all three units in one class. Choose a line in that class with zero deficit. Then $(Bb)_u=0$, and $48$ is indivisible by $9$. Whether three unshifted readings can reach distance $92$ remains open. [Incidence matrix and its integer inverse identity](https://github.com/the-omega-institute/trureturing-books/issues/1938#issuecomment-7243669545)
+
 Suppose exactly $2+3j$ readings are unshifted, and let $Z$ count nonzero isotropic shifts with repetition. Assume the required distance is attained. Three unshifted readings and each of the $48$ nonisotropic shifts once form a balanced block, contributing $15$ agreements for every nonzero field. Subtracting $j$ blocks gives signed integral shift multiplicities $k_p$ of total mass $31$. Let $d_x$ be ten minus the normalized agreement count. Zero, nonzero isotropic and nonisotropic shifts agree with $32,14,8$ nonzero isotropic fields, respectively, and with $0,18,15$ nonisotropic fields. The nonnegative deficits in the two field classes therefore sum to $24-6Z$ and $45-3Z$, respectively.
 
 Over $\mathbb F_3$ put $\ell=\sum_p k_pp$ and $M=\sum_p k_ppp^{\mathsf T}$. The agreement indicator $1-(x\cdot p-q(x))^2$ gives
