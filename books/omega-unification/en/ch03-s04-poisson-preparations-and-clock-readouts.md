@@ -268,15 +268,19 @@ Can a clock accumulate using only the composed gate action? Take all $288$ bilat
 Dazhuang has order $3$ in this quotient, and the corresponding single gate maps to its square. Periodic clocks can therefore distinguish one execution of Dazhuang from two, while every such clock agrees on the corresponding single gate and two Dazhuang executions. Assigning positive, unbounded elapsed time to repeated instructions requires retaining path history or adding an external parameter. For a specified nonzero spectral ordinate $\gamma$, realizing the physical phase $e^{i\gamma t}$ as a character of this finite group also requires compatibility with every gate relation. An order-three gate, for example, must satisfy $e^{3i\gamma t}=1$.
 
 The minimum gate count depends on the allowed primitive. Take the $64$ hexagram gates acting on both sides as the alphabet, and take the $24^2/2=288$ signed bilateral Hurwitz rotors as states. Exact enumeration of all $\binom{64}{2}=2016$ two-gate alphabets finds $576$ alphabets that generate every state. All have worst-case shortest word length $15$, average shortest length $851/96$, and the common layer counts
+
 $$
 1,2,4,6,10,16,22,28,32,37,38,36,28,18,8,2
 $$
+
 for lengths $0$ through $15$. Two gates are therefore minimal for generation, while no choice among these generating pairs improves depth under this metric. If left and right rotors are counted as separate chiral primitives, the four-gate minimum in the original section uses a different cost model.
 
 How much hidden Hopf phase survives independent random hexagram gates? Compare inputs $q=1$ and $q'=\exp(i\pi/8)$. Both have initial Hopf direction $i$ under $h(q)=qi\bar q$. At every step choose each of the two trigrams independently and uniformly, then discard the gate labels. After $n\ge1$ steps the output laws of the two Hopf directions have total variation distance
+
 $$
 d_{\rm TV}=\frac23\bigl[1-(-1/2)^n\bigr].
 $$
+
 Here total variation is the largest difference in probability assigned to a measured set of directions. It equals $1$ after one step, $1/2$ after two, and tends to $2/3$.
 
 To see which event distinguishes the inputs, follow the inverse right rotation acting on $i$. Each trigram sends a coordinate axis to either of the other two axes, each with probability $1/2$ after erasing signs. The probability of returning to the initial unoriented axis after $n$ steps is $p_n=[1+2(-1/2)^n]/3$. On this event the hidden phase has no effect. Otherwise $q'$ rotates a transverse axis by $\pi/4$ to a face diagonal, while $q$ retains a coordinate axis. All left rotations permute signed axes and face diagonals separately. The total mass on the face diagonals is therefore $1-p_n$, and the common return event gives the matching upper bound.
@@ -284,16 +288,20 @@ To see which event distinguishes the inputs, follow the inverse right rotation a
 Lower moments conceal this difference. For any signed coordinate input a fresh uniform left trigram gives zero mean and covariance equal to half the projection onto the perpendicular plane. For a general input, averaging over the four compatible sign choices for each cyclic axis permutation cancels the mixed quadratic terms. The two preparations differ only by a rotation in the transverse plane, whose two unsigned axes have equal probability. The resulting second moments agree, and antipodal output symmetry kills the odd moments. For $v=(x,y,z)$ the degree-four reading $x^4+y^4+z^4$ has mean $1$ from $q$ and $1-d_{\rm TV}/2$ from $q'$. Thus the first separating polynomial degree is four. The hidden phase sensitivity is a prediction for the specified random gates and readout.
 
 What does the probability gap at small phase mean for finite angular resolution? Compare $q=1$ and $q'=\exp(i\theta/2)$, and put $\delta=\min_{k\in\mathbb Z}|\theta-k\pi/2|\in[0,\pi/4]$. Write $w_n=2[1-(-1/2)^n]/3$ for the transverse probability after the preceding $n$-step preparation. For $\delta>0$ the total variation stays at $w_n$, while for $\delta=0$ the two output laws coincide. If the cost of a displacement is its spherical angle, the Wasserstein distances are
+
 $$
 W_p=\delta\, w_n^{1/p},\qquad 1\le p<\infty .
 $$
+
 Here $W_p$ minimizes the mean angular error to the power $p$ over all couplings, then takes the $p$th root. Every off-axis output is at least $\delta$ from the nearest coordinate axis, giving a lower bound. Before applying the common left rotation, pair each transverse output with the nearest signed axis. The two transverse axes are equally probable with equally likely signs, so the paired axes have the original law. At a tie, choose one nearest quarter turn consistently. Common left rotation preserves the distances, attaining the lower bound. An event with unlimited angular resolution can thus detect arbitrarily small phase offsets, while the angular displacement cost tends continuously to zero with $\delta$.
 
 A fourth-order Hopf detector can read the arithmetic clock directly. Start with spinor $q_t=\exp(i\gamma t/2)$, using the complete signed four-center Poisson preparation from this chapter. Choose $n\ge1$ independent uniform bilateral hexagram gates as above, independently of the sampled ordinate $\gamma$. For the final Hopf direction $v=(x,y,z)$ read $P(v)=x^4+y^4+z^4$. On an axial return $P=1$. On the transverse event the phase rotates the axis by $\gamma t$, giving $P=\cos^4(\gamma t)+\sin^4(\gamma t)$, unchanged by the final signed axis permutation. Consequently the deficit is
+
 $$
 1-\mathbb E P(v)=\frac{w_n}{4}[1-\Re F(4t)],\qquad
 w_n=\frac23[1-(-1/2)^n].
 $$
+
 The factor $4$ in the argument identifies the harmonic accessible to this detector. A phase offset by any multiple of $\pi/2$ gives the same instantaneous quartic reading. The phase-to-spinor conversion and the independence of gate selection specify the physical model.
 
 For $n=1$ and $t=\pi/8$, retaining the four central atoms and bounding every omitted signed ordinate puts the deficit between $0.4504875732$ and $0.4504875736$ under classical RH. Near zero the earlier paired-zero expansion gives a leading deficit $(w_n A/2)|t|\log(1/|t|)$, with $A=\sum_j p_j a/Z_j$. For the same detector at a single fixed height $\gamma$, the leading deficit is $2w_n\gamma^2 t^2$. The full signed distribution has an infinite second ordinate moment, as follows from the zero count and the inverse-square kernel tail. Averaging the fixed-height quadratic coefficient would therefore miss the observed small-time law.
