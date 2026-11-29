@@ -127,6 +127,32 @@ $$
 
 反过来，在任意给定的保留节点中选 $\min(7,m)$ 个，令 $Q$ 为以它们为根的首一多项式（空乘积为一）。$Q/D$ 的多项式部分至多为仿射项，且每条留数增量 $\delta_t=Q(-t)/D'(-t)$ 都非零，因为节点为正而极点为负。取基准响应的各条留数为 $1+|\delta_t|$，加上 $Q/D$ 后各条留数仍为正。两响应恰在 $\max(0,m-7)$ 个保留节点上不同。若 $e+2b\ge11$，可把这些节点分成两组，每组至多 $b$ 个，各组分别报告一个响应的值。两种解释于是都符合报告，六条留数却逐条不同。
 
+## 十九站高斯壳的键流与通量反演 {#sec-ou-appa-shell-flux-current}
+
+沿用第 $11431$ 个正零点的荷五空间核 $H$，并在 $135$ 条定向边上分别增加实角 $\xi_e$。角度以荷五核中的相位弧度计，边的非对角元模长为一。时间采用连续复高斯作用，写 $F_\beta=-\beta^{-1}\log Z$，在零温用基态能量。实键流 $j_\beta=\nabla F_\beta$ 由自由能定义。令 $B$ 是边乘站点的有向关联矩阵。站点重相位对应 $\xi\mapsto\xi+B\theta$，自由能不变，于是 $B^Tj_\beta=0$。用 $S=\ker B^T$ 中的角向量表示局部规范类。
+
+**缺边读数的精确界。** 令 $D$ 为 $B$ 删去一个站点列后的矩阵。$Q=D(D^TD)^{-1}D^T$ 是割空间的正交投影，$I-Q$ 投影到 $S$。若 $F$ 为缺失边集、$M$ 为保留坐标的限制，则在本壳的单边和双边缺失情形有
+$$
+\min_{j\in S,\ \|j\|_2=1}\|Mj\|_2^2=\lambda_{\min}(Q_{FF}).
+$$
+确实，缺失坐标限制在 $S$ 上的算子范数平方是 $\lambda_{\max}((I-Q)_{FF})$，其余坐标承载余下的范数。由完全图的拉普拉斯上界 $B^TB\preceq19I$，在常数的正交补上取逆给出 $Q_{FF}\succeq B_F B_F^T/19$。单边的关联向量平方范数是 $2$，两条相邻边的 Gram 特征值为 $1,3$，不相邻时为 $2,2$。因此单边、双边的最小可见范数平方分别至少为 $2/19,1/19$。有理计算在单边 $(6,7)$、双边集合 $\{(0,6),(0,7)\}$ 取得等号，沿用零起算站点编号。最小二乘恢复的最坏误差放大分别恰为 $\sqrt{19/2}$ 和 $\sqrt{19}$。缺边集为森林时反复剥叶会消去其中的守恒流，有环时沿环流动则能隐去整个非零电流。三条缺边导致失效的集合恰为本壳的 $529$ 个三角形。[固定边集与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7258913108) · [《OMEGA 数学》的 Gram 与舒尔消元](https://github.com/the-omega-institute/trureturing-books/blob/caec051cd203c35c509501348c144ebdd8411b47/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#sec-ch12-lagrange-schur-positivity)
+
+**有限角度的反演。** 取 $x,y\in S$，$\|x\|_2,\|y\|_2\le10^{-5}$，且 $x\ne y$。对同一 $\beta>0$ 或同在零温，解析估计和区间复算给出
+$$
+\|M(j_\beta(y)-j_\beta(x))\|_2
+ > 5.118\times10^{-6}\|y-x\|_2
+$$
+其中 $M$ 可以略去任意两条已知位置的边。在原点，把 $18$ 条辐边角固定为零，得到 $117$ 阶树规范 Hessian $K_T$。将全角送入树规范的矩阵 $C$ 含有单位列块，所以 $CC^T\succeq I$。全角 Hessian 为 $C^T K_T C$，其在 $S$ 上的逆范数至多为 $\|K_T^{-1}\|_{\mathrm{op}}$。这一步依靠逆范数，兼容正负曲率。
+
+在角球内，$\|H(\xi)-H(0)\|_{\mathrm{op}}\le\sqrt{2}\|\xi\|_2$，故空间特征值统一大于 $m=1.9$。对单位角方向，空间核的一阶和混合二阶插入的 Frobenius 范数都至多为 $\sqrt{2}$，三阶插入的迹范数至多为 $2$。对每一 Matsubara 频率写 $r=m+(2\pi n/\beta)^2$。对数行列式的三次角导数由一项三阶插入、三项一阶与二阶乘积和两项三重乘积组成，范数合计至多 $2/r+6/r^2+4\sqrt{2}/r^3$。将这个界按 $\beta^{-1}$ 求和得到 Hessian 的 Lipschitz 常数
+$$
+L(\beta)=\left(2+\frac6m+\frac{4\sqrt2}{m^2}\right)
+\frac{\coth(\beta\sqrt m/2)}{2\sqrt m}.
+$$
+零温由频率积分给出同式极限。在线段上积分 Hessian，键流差与原点 Hessian 作用在 $y-x$ 上的差距至多为 $10^{-5}L(\beta)\|y-x\|_2$。中温的 $32$ 个区间逐片扣除该余量，高温对 $\beta K_T$ 扣除相应缩放后的余量，低温用基态间隙扣除热误差和角度余量。三段合计得到完整键流割线下界 $2.2312\times10^{-5}\|y-x\|_2$。键流差也属 $S$，双缺边估计再乘 $1/\sqrt{19}$ 即给所示下界。该反演以给定温度和指定高斯核为条件。相互作用下的曲率控制仍待建立。[全温区原点间隙](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7258767240) · [有限角导数界和区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7258925234)
+
+逆温若也未知，原点的可逆曲率只保证局部存在一条以 $\beta$ 为参数的等键流曲线。对任一补测标量 $O$，沿曲线的导数是雅可比的舒尔补 $\partial_\beta O-(\nabla_\xi O)^TK_T^{-1}\partial_\beta j_T$，式中角与电流均用树规范坐标。区间计算在 $3.29736434284<\beta<3.29736434296$ 找到原背景上的临界点。总均方振幅在穿过该点的等流曲线上有严格局部极小值，因此相邻曲线点可同时给出相同的全部键流和振幅。热平均总能量在临界点沿曲线的一阶导数位于 $(-0.0610,-0.0609)$，故能量与键流的联合读数在该点附近可辨温度与通量。整个温区的联合辨识仍开放。[振幅极小值、能量斜率与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259004413)
+
 ## 十九站四次作用的静态源标定 {#sec-ou-appa-quartic-static-exchange}
 
 在第 $11431$ 个正零点处取电荷为五的十九站磁拉普拉斯 $H$。用复标量场 $\phi_n\in\mathbb C^{19}$，取固定时间步长 $h=1/4$ 和周期 $\phi_N=\phi_0$。给每站加入相同强度的四次势，作用为
