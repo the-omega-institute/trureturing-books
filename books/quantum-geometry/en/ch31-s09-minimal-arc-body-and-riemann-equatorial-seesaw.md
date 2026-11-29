@@ -1,0 +1,237 @@
+# 31.9 The Minimal Circular-Arc Spacetime Body and the Riemann Critical-Line Equatorial Spectral Law: 0 · 1/2 · 1 Isomorphism, m-Step Theta-Lift Seesaw Balance, and Off-Line Breaking {#sec-ch31-minimal-arc-body-and-riemann-equatorial-seesaw}
+
+> *"The minimal circular-arc body ($\mathcal{B}_\Omega$) is the geometric cavity carrying causal evolution, while the Riemann Hypothesis ($\operatorname{Re}(\rho) \equiv \frac{1}{2}$) is the equatorial self-dual spectral conservation law ensuring that this cavity closes without corner creases under discrete prime weaving rather than degenerating into a flat polyhedron."*
+
+From the corner-free primordial minimal circular-arc spacetime body $\mathcal{B}_\Omega$ carved by the conjugate double-arc loop `0 ⇉ 1/2 ⇉ 1` in [§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md), across the arithmetic edifice built step by step in [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md)–[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md) from prime-arc path integrals, Adelic error reclamation, Riemann's 1854 + 1859 spectral polishing, and prime-register / zero-eigenmode duality to primorial cascade bootstrap and the finite register cap, the crowning question of Chapter 31 strikes straight at the deepest joint uniting geometry and number theory: **what exact structural isomorphism and variational seesaw law bind the causal spacetime cavity $\mathcal{B}_\Omega$ to the Riemann critical-line law pinning every nontrivial zero to $\operatorname{Re}(\rho) = \frac{1}{2}$?**
+
+Before unfolding the mathematics, we state **the terminological boundary and four-tier epistemological contract** up front: First, **"minimal circular-arc body" ($\mathcal{B}_\Omega$)** is not a pre-existing classical textbook term; it is the elementary causal spacetime cell defined within `OmegaMath` ([§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)) by joining past pole `0` and future pole `1` along conjugate minimal circular arcs, and synthesizing its equatorial waist geometry with critical-line spectral conservation and $\theta$-lift seesaw balance is designated **`MODEL` (interpretive model, [@def-ch31-arc-body-riemann-seesaw-duality])**. Second, by contrast, the **Riemann Hypothesis** ($\operatorname{Re}(\rho) = \frac{1}{2}$) is a central theorem of classical number theory—for which mathematician Levent Alpöge released on November 20, 2026 a `175,187`-module Lean 4 formalization of both the classical Riemann Hypothesis (RH) and the Dirichlet Generalized Riemann Hypothesis (Dirichlet GRH) (`alpo.ge/remark.pdf`, independently replayed by `lean4lean`, `nanoda`, and `con-leche`), and whose ~`76,000`-line compact edition (`lsernau/grh-lean` `grh-compact`, following the same Stepanov / $\theta$-lift covolume method) has been imported and frozen in our pinned `trureturing@dev` lockfile under `D5/S3/Zeros/GRH` ([`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis), [`LFunction_eq_zero_re`](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re); see [§22.4](ch22-s04-critical-line-and-rh.md) [@conj-riemann-hypothesis] and [@rem-ch31-alpoge-landau-seesaw-literature] below). Third, eight pure `OmegaMath` theorems with strictly empty transitive axiom closure (`axioms = []`) anchoring orthogonal dual-arc volume excess, the `1/2` equatorial rational 2-jet, compact prime-rotor Hecke traces, and finite simplicial loop exactness are assembled in [@thm-ch31-arc-rh-omega-axiom-free-anchors] (blue **`LEAN ✓ · Axiom-free`** badge), paired with ten general frozen theorems anchoring completed-$\xi$ reflection and endpoints, Cayley unit-circle midline unitarity, the unconditional integrated explicit formula and RH square-root threshold, the rational Adelic product formula, power-sum Toeplitz circle positivity, and classical RH alongside Dirichlet GRH in [@thm-ch31-arc-rh-critical-adelic-explicit-anchors] (green **`LEAN ✓`** badge). Fourth, the AM–GM square-root seesaw minimum, ramp-kernel smoothing integral, and exact $X = 64$ seesaw and counterfactual off-line tearing audits carry **`manual derivation` / `NUM`** ([@ex-ch31-seesaw-ramp-and-offline-tear-audit]), whereas Hilbert–Pólya self-adjoint operators and unrestricted GUE number variance ([@prob-ch31-hilbert-polya-and-full-gue-duality]), independent elementary Schur–Hermite–Biehler modifiers ([@prob-ch34-schur-hb-kernel-positivity-bridge]), multiplicative-tree shift-entanglement area laws ([@prob-ch34-arithmetic-pivot-area-law]), zero simplicity, general number-field `ERH` / higher-rank `Grand RH`, and continuum 4D spin-$2$ gravitational dynamics ([@prob-ch34-gravity-dynamics-and-coupling]) are not implied by this proof and remain strictly red **`OPEN`**.
+
+---
+
+## 31.9.1 The 0 · 1/2 · 1 Topological Isomorphism: The Critical Line as the Equatorial Waist Ring of the Minimal Circular-Arc Body {#sec-ch31-9-1}
+
+We begin by recording the eight strictly zero-axiom theorems (`axioms = []` at the pinned `trureturing@dev` commit) anchoring orthogonal dual-arc volume excess, the `1/2` equatorial rational 2-jet, compact quaternion prime-rotor lattices, and finite simplicial coboundary exactness, each carrying the blue **`LEAN ✓ · Axiom-free`** badge:
+
+::: {.theorem #thm-ch31-arc-rh-omega-axiom-free-anchors title="Zero-Axiom Orthogonal-Triad Quarter Volume Excess, Self-Dual Equatorial Rational 2-Jet & Cubic Nilpotency, Hurwitz Core & p = 5 Rotor Six-Degree Hecke Traces, and Simplicial Loop & Two-Cochain Exactness" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"}
+Across the zero-axiom Bargmann–Gram, second-order rational jet, Hurwitz and Chebyshev–Hecke prime-rotor, and simplicial coboundary modules of `OmegaMath`, the following four groups of eight axiom-free propositions hold:
+
+1. **Orthogonal Dual-Arc Triad Quarter Volume Excess** ([`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)): The canonical integral quaternion triad $\mathbf{1} = (1,0,0,0)$, $p_{1/2} = (1,1,0,0)$, and $q_{1/2} = (1,0,1,0)$ satisfies $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4}$ under `IntRatio.Equivalent`;
+
+2. **Self-Dual Equatorial Second-Order Rational Fidelity Jet and Infinitesimal Cubic Nilpotency** ([`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one), [`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)): Under `Jet2.Equivalent`, the fidelity jet at `IntRatio.one` ($x_0 = 1$) satisfies $\operatorname{kappaJetAt}(1) \approx \langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$, and the first-order generator `Jet2.var` satisfies `(Jet2.var · Jet2.var) · Jet2.var ≈ Jet2.zero`;
+
+3. **Hurwitz Twelve-Core Doubled Norm Four and $p = 5$ Rotor Norm & Six-Degree Hecke Trace Table** ([`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit), [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five), [`lps_hecke_traces`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces)): Every Hurwitz core lattice unit `u : Hurwitz.Core` satisfies `u.doubled.normSq = 4`; every $p = 5$ generator `g : S5.Generator` satisfies `g.coordinates.normSq = 5` and ray fidelity `g.coordinates.kappa = 1/5`; and the recursive rational Hecke trace table `S5.traceTable` (`a(n)/5^n` with $a_0=1, a_1=-1, a_{n+2}=-6a_{n+1}-25a_n$) across degrees $n = 1\dots 6$ equals $-\frac{1}{5}, -\frac{19}{25}, +\frac{139}{125}, -\frac{359}{625}, -\frac{1321}{3125}, +\frac{16901}{15625}$;
+
+4. **Finite Dual-Arc Closed-Loop Vanishing and Choice-Free Simplicial Two-Cochain Exactness** ([`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop), [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)): Over any `G : AddCommGroup A` obeying `laws : G.Laws`, every $0$-cochain $f : C^0(V, A)$, vertex $\mathrm{base} \in V$, and closed loop $\mathrm{chain} : \operatorname{VertexChain}(V, \mathrm{base}, \mathrm{base})$ satisfy $\mathrm{chain}.\operatorname{sum}(G, d_0(G, f)) = 0$; and every $F : C^2(V, A)$ satisfies $(\forall x\,y\,z\,w,\; d_2(G, F)(x, y, z, w) = 0) \iff (\exists e : C^1(V, A),\; \forall x\,y\,z,\; d_1(G, e)(x, y, z) = F(x, y, z))$.
+:::
+
+::: proof
+Clauses 1 and 2 reduce directly to exact integer cross-multiplication under `IntRatio.Equivalent` and `Jet2.Equivalent`, evaluating the $3 \times 3$ Gram determinant over squared-norm product $1 \cdot 2 \cdot 2 = 4$ to $\frac{1}{4}$ and verifying $(1 + (1 + \eta)^2)^{-1} \equiv \frac{1}{2} - \frac{1}{2}\eta + \frac{1}{4}\eta^2 \pmod{\eta^3}$ alongside $\eta^3 \equiv 0$ by finite rational inversion.
+
+Clause 3 checks squared norms $4$ and $1^2 + (\pm 2)^2 = 5$ across the finite constructors of `Hurwitz.Core` and `S5.Generator` together with the six-degree Chebyshev–Hecke trace recurrence; Clause 4 inducts structurally on finite vertex chains to cancel interior vertices at `first = last = base`, and witnesses two-cochain exactness without choice via the explicit vertex-cone homotopy $e(x, y) := F(\mathrm{base}, x, y)$ and $d_1 H_2 + H_3 d_2 = \mathrm{id}$. The full proof is checked by the Lean kernel.
+:::
+
+Now place side by side the dual-arc meridian locus of the primordial minimal circular-arc spacetime body $\mathcal{B}_\Omega$ over $u \in [0, 1]$ ([§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)) and the analytic reflection structure of completed $\xi(s) = \operatorname{xiReading}(s)$ across the critical strip $\operatorname{Re}(s) \in [0, 1]$ (`MODEL` + `manual derivation` + `LEAN ✓`):
+
+$$
+\begin{aligned}
+\left(u - \frac{1}{2}\right)^2 + \left(\lvert w\rvert + \frac{1}{2}\right)^2 &= \frac{1}{2} \qquad (u \in [0, 1]), \\
+w_+\!\left(\frac{1}{2} + x\right) &= \frac{\sqrt{2} - 1}{2} - \frac{\sqrt{2}}{2}\,x^2 - \mathcal{O}(x^4),
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\operatorname{xiReading}(1 - s) &= \operatorname{xiReading}(s), \qquad \operatorname{xiReading}(0) = \operatorname{xiReading}(1) = \frac{1}{2}, \\
+\left\lVert\frac{\rho - 1}{\rho}\right\rVert = 1 &\Longleftrightarrow \operatorname{Re}(\rho) = \frac{1}{2}.
+\end{aligned}
+$$
+
+Across the **`0 · 1/2 · 1` three-anchor symmetry spine**, causal cavity geometry and critical-strip spectral theory align along three exact structural correspondences:
+
+1. **Two-Pole Symmetric Closure (`0` and `1`)**: In $\mathcal{B}_\Omega$, $u = 0$ is the past launch pole where conjugate arcs $(\Gamma_+, \Gamma_-)$ part with orthogonal Gram excess $\frac{1}{4}$ ([`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)), and $u = 1$ is the future re-closure pole where the loop cancels identically ([`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)); in the completed Riemann spectrum, $s = 0$ and $s = 1$ are the left and right boundary poles of the critical strip $0 \le \operatorname{Re}(s) \le 1$, where the pole-cleared reading [`xi_reading_eq_completed_zeta`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta) locks symmetrically to $\operatorname{xiReading}(0) = \operatorname{xiReading}(1) = \frac{1}{2}$ ([`xi_reading_endpoint_values`](lean:D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values) in Clause 1 of [@thm-ch31-arc-rh-critical-adelic-explicit-anchors]).
+
+2. **Equatorial Self-Dual Waist Ring (`1/2`)**: In $\mathcal{B}_\Omega$, the unique fixed plane of Cayley past–future reflection $u \leftrightarrow 1 - u$ is the present equator $u = \frac{1}{2}$, where the spindle attains its widest phase-space girth $w_{\max} = \frac{\sqrt{2} - 1}{2} \approx 0.20710678$ with corner-free zero slope $\frac{dw_+}{du}\big|_{u=1/2} = 0$ and midpoint rational 2-jet $\kappa^* = \frac{1}{2}$ ([`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)); in the completed Riemann spectrum, the fixed ridge of functional reflection $s \leftrightarrow 1 - s$ ([`xi_reading_reflection`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_reflection)) composed with conjugation is the critical line $\operatorname{Re}(\rho) = \frac{1}{2}$, characterized as the unit-modulus locus $\lVert(\rho - 1)/\rho\rVert = 1$ by [`cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line) (mapping $\operatorname{Re}(\rho) = \frac{1}{2}$ bijectively onto the punctured unit circle $S^1 \setminus \{1\}$)—making the physical meaning of the Riemann Hypothesis transparent in our `MODEL`: **$100\%$ of the global prime-bus dark standing-wave eigenmodes ([§31.7](ch31-s07-prime-register-riemann-zero-duality-and-dual-uniformity.md)) are pinned onto the widest, self-dual, corner-free equatorial waist ring $u = \frac{1}{2}$ of the minimal circular-arc body!**
+
+3. **Cavity Tearing Under Counterfactual Off-Line Breaking ($\delta > 0$)**: Were a counterfactual off-line zero quartet $\rho_\pm = \frac{1}{2} \pm \delta + \hat{\mathbf{i}}\gamma$ ($\delta > 0$) to exist, forward scale expansion $X^{\frac{1}{2}+\delta}$ and conjugate return contraction $X^{\frac{1}{2}-\delta}$ would immediately break equal-modulus unitarity while their Cayley rotor images $u_+ := \operatorname{cayleyRatio}(\rho_-) = \frac{-1/2 - \delta + \hat{\mathbf{i}}\gamma}{1/2 - \delta + \hat{\mathbf{i}}\gamma}$ and $u_- := \operatorname{cayleyRatio}(\rho_+) = \frac{-1/2 + \delta + \hat{\mathbf{i}}\gamma}{1/2 + \delta + \hat{\mathbf{i}}\gamma} = \frac{1}{\overline{u_+}}$ split off the unit circle:
+
+   $$
+   X^{\frac{1}{2}+\delta} \;>\; X^{\frac{1}{2}} \;>\; X^{\frac{1}{2}-\delta} \quad (X > 1), \qquad \lVert u_+\rVert \;>\; 1 \;>\; \lVert u_-\rVert,
+   $$
+
+   violating power-sum Toeplitz circle positivity ([`toeplitz_posSemidef_iff_norm_eq_one`](lean:D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one))—geometrically causing one flank of $\mathcal{B}_\Omega$ to bulge and its conjugate flank to pinch so the causal cavity tears open at pole `1` (`MODEL`)!
+
+::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="equatorial-waist-standing-wave-modes" height="520"}
+**`0 · 1/2 · 1` Minimal Circular-Arc Equatorial Waist Ring and Critical-Line Standing-Wave Eigenmodes (`equatorial-waist-standing-wave-modes`).** Along the ink axial baseline joining past pole `0` to future pole `1` ($\xi(0) = \xi(1) = 1/2$), the violet minimal circular-arc spacetime body $\mathcal{B}_\Omega$ and its conjugate arcs $\Gamma_+, \Gamma_-$ inside the mother sphere open smoothly at the self-dual equator `u = 1/2` ($\operatorname{Re}(\rho) = 1/2$) to host the zero-slope waist ($w_+'(1/2) = 0$) and first six cyan critical-line standing-wave modes; drag the amber handle across $\gamma_1 \dots \gamma_6$ to audit unit Cayley norms and loop closure (see [@thm-ch31-arc-rh-omega-axiom-free-anchors], [@thm-ch31-arc-rh-critical-adelic-explicit-anchors]).
+:::
+
+---
+
+## 31.9.2 Why Pinned at 1/2? Three Seesaw Balances Along the Circular-Arc Chain in the 2026 Formalized Proof Architecture {#sec-ch31-9-2}
+
+As the symmetric quartic counterexample in [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md) proved, functional symmetry $\xi(s) = \xi(1 - s)$ alone cannot prevent zeros from drifting off the critical line. To anchor our analysis of the critical-line locking mechanism on machine-checked ground, we first record the ten general frozen theorems (green **`LEAN ✓`**) covering completed-$\xi$ reflection and endpoints, Cayley midline and Toeplitz circle positivity, the integrated explicit formula and RH power threshold, the rational Adelic product formula, and classical RH alongside Dirichlet GRH:
+
+::: {.theorem #thm-ch31-arc-rh-critical-adelic-explicit-anchors title="Completed ξ Reflection & Endpoints, Cayley Midline & Power-Sum Toeplitz Circle Criteria, Unconditional Integrated Explicit Formula & RH Square-Root Threshold, Rational Adelic Product Formula, and RH & Dirichlet GRH" lean="D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta D5/S3/Zeros/CompletedZeta.xi_reading_reflection D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one D5/S3/Zeros/GRH.riemannHypothesis D5/S3/Zeros/GRH.LFunction_eq_zero_re"}
+Across completed Riemann $\xi$ analysis, Cayley midline geometry, integrated explicit formulas, rational Adelic embeddings, Toeplitz spectral positivity, and Dirichlet $L$-function zeros, the following five groups of ten frozen propositions hold:
+
+1. **Completed $\xi$ Identity, Entire Reflection Symmetry, and Polar Endpoint Values** ([`xi_reading_eq_completed_zeta`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta), [`xi_reading_reflection`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_reflection), [`xi_reading_endpoint_values`](lean:D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values)): For every $s \in \mathbb{C}$ with $s \neq 0$ and $s \neq 1$, $\operatorname{xiReading}(s) = \frac{1}{2}s(s - 1)\operatorname{completedZetaReading}(s)$; for all $s \in \mathbb{C}$, $\operatorname{xiReading}(1 - s) = \operatorname{xiReading}(s)$; and at the polar endpoints, $\operatorname{xiReading}(0) = \frac{1}{2}$ and $\operatorname{xiReading}(1) = \frac{1}{2}$;
+
+2. **Cayley Unit-Circle Critical-Line Criterion and Finite Power-Sum Toeplitz Circle Lock** ([`cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line), [`toeplitz_posSemidef_iff_norm_eq_one`](lean:D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one)): For every $s \in \mathbb{C}$, $\operatorname{cayleyRatio}(s) = \frac{s - 1}{s}$ (taking value $0$ at $s = 0$ under Lean's total division) satisfies $\lVert\operatorname{cayleyRatio}(s)\rVert = 1 \iff \operatorname{Re}(s) = \frac{1}{2}$; and for any finite nonzero family $u : \operatorname{Fin}\,m \to \mathbb{C}$ invariant under inverse conjugation $u(\sigma(j)) = (\overline{u(j)})^{-1}$ for some permutation $\sigma$ of $\operatorname{Fin}\,m$ and any $N \in \mathbb{N}$ with $\lvert\operatorname{range}(u)\rvert \le N + 1$, the power-sum Toeplitz matrix $[p_{j-k}]_{0 \le j,k \le N}$ ($p_n = \sum_j u_j^n$) is positive semidefinite if and only if $\lVert u(j)\rVert = 1$ for every $j$;
+
+3. **Unconditional Integrated Explicit Formula and Square-Root Threshold Under `RiemannHypothesis`** ([`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula), [`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)): Unconditionally for every real $y > 0$, the integrated zero sum $\operatorname{actualH}(y) = \sum_\rho \frac{e^{y\rho}}{\rho(1 - \rho)}$ over all nontrivial zeros with multiplicity equals $U(e^y) - \ln(2\pi) + \operatorname{trivialT}(y)$; and under Mathlib's `hRH : RiemannHypothesis` (that every zero of `riemannZeta` outside $-2(n+1)$ and $1$ has real part $\frac{1}{2}$), every real $\theta \in \mathbb{R}$ satisfies $\lim_{x \to +\infty} U(x)/x^\theta = 0 \iff \frac{1}{2} < \theta$;
+
+4. **Rational Adelic Finite-Product Formula** ([`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula)): For every nonzero rational $x \in \mathbb{Q} \setminus \{0\}$, the product of its real absolute value $\lvert x\rvert$ and the finitely supported product $\prod^{\mathrm{fin}}_{p : \mathrm{Nat.Primes}} \operatorname{padicNorm}(p, x)$ over all primes equals $1$;
+
+5. **The Riemann Hypothesis and Dirichlet GRH** ([`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis), [`LFunction_eq_zero_re`](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re)): Every complex zero $\rho$ of $\zeta$ outside $\{1, -2, -4, \ldots\}$ has real part $\frac{1}{2}$ (`RiemannHypothesis`), and for every positive modulus $q \ge 1$ and Dirichlet character $\chi \bmod q$, every zero of $L(\rho, \chi)$ in the open strip $0 < \operatorname{Re}(\rho) < 1$ also has real part $\frac{1}{2}$ (`DirichletLZerosOnLine`).
+:::
+
+::: proof
+Clause 1 follows from the pole-cleared `completedRiemannZeta₀` decomposition, symmetry $\Lambda_0(1 - s) = \Lambda_0(s)$, and vanishing of $s(s - 1)$ at $\{0, 1\}$; Clause 2 combines $\lvert s - 1\rvert^2 - \lvert s\rvert^2 = 1 - 2\operatorname{Re}(s)$ with Lagrange interpolation test vectors against unit-circle rank-one outer products.
+
+Clause 3 equates Laplace transforms along $\operatorname{Re}(s) = 2$ and applies $L^1$ Fourier inversion in `WholeFormula`, establishing the $\frac{1}{2} < \theta$ threshold in `RHPowerThreshold`; Clause 4 cancels prime factorizations between $\lvert x\rvert$ and `finprod padicNorm`; Clause 5 combines the $\theta$-lift covolume one-sided weighted prime-error bound with Landau's lemma in `D5/S3/Zeros/GRH` to rule out zeros on $\operatorname{Re}(s) > \frac{1}{2}$ (excluding $s = 1$ for the principal character), applies the functional equation on the left half-strip, and specializes to modulus $1$. The full proof is checked by the Lean kernel.
+:::
+
+Now examine the November 2026 Lean 4 proof architecture of Levent Alpöge and its modular `D5/S3/Zeros/GRH` realization (~$76{,}000$-line `lsernau/grh-lean` compact edition and companion guide *Symmetry on the Critical Line*): why are all nontrivial zeros locked at $\sigma = \frac{1}{2}$ rather than $\frac{3}{5}$ or $\frac{4}{7}$? Three interlocking mathematical engines drive the proof, and each one exhibits a transparent structural counterpart inside the circular-arc geometry of `OmegaMath` (`manual derivation` / `MODEL`):
+
+### 31.9.2.1 Landau One-Sided Positivity and the Corner-Free Ramp Smoothing Kernel {#sec-ch31-9-2-1}
+
+Truncating von Mangoldt's sum with a discontinuous flat step $\psi(x) = \sum_{n \le x} \Lambda(n)$ produces the Mellin kernel $\frac{1}{s}$, whose slow $\mathcal{O}(\lvert t\rvert^{-1})$ vertical decay unleashes boundary Gibbs–Turán pseudo-zero spikes ([§31.2](ch34-s29-arithmetic-pivots-and-resonant-tunneling.md)). Replacing the hard step $\mathbf{1}_{u \ge 1}$ by the continuous **piecewise-linear ramp smoothing kernel** $k_{\mathrm{ramp}}(u) := (u - 1)_+ = \max(u - 1, 0)$ in $\psi_1(x) = \sum_{n \le x}\Lambda(n)\bigl(\frac{x}{n} - 1\bigr)$ upgrades the Mellin kernel to quadratic vertical decay (`manual derivation`):
+
+$$
+\begin{aligned}
+\int_1^\infty (u - 1)\,u^{-s}\,\frac{du}{u} &= \frac{1}{s - 1} - \frac{1}{s} = \frac{1}{s(s - 1)} \qquad (\operatorname{Re}(s) > 1), \\
+\lim_{x \to +\infty}\frac{U(x)}{x^\theta} = 0 &\Longleftrightarrow \theta > \frac{1}{2},
+\end{aligned}
+$$
+
+matching the exact weight $\frac{1}{\rho(1 - \rho)}$ in the frozen integrated explicit formula [`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) alongside the square-root threshold [`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)!
+
+In the 2026 proof architecture (`Literature`), combining ramp-smoothed pole cancellations at $s = 1$ with **Landau's (1905) real-axis singularity lemma** for Dirichlet series with nonnegative coefficients reduces zero-freeness on $\operatorname{Re}(s) > \frac{1}{2}$ to a **one-sided upper bound** $G(x) \le x^{\frac{1}{2} + \varepsilon}$ rather than a two-sided modulus estimate; geometrically (`MODEL`), smoothing away the step discontinuity mirrors how $\mathcal{B}_\Omega$'s second-order circular-arc waist ([`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one), [`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)) eliminates the spurious $90^\circ$ midpoint crease $\Delta w_\diamondsuit'(\frac{1}{2}) = -2$ of the flat causal diamond $\diamondsuit$ ([§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md))!
+
+::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="landau-ramp-smoothing-vs-diamond-crease" height="520"}
+**Landau One-Sided Ramp Smoothing Kernel Versus Flat Step Cutoff and the $90^\circ$ Diamond Crease (`landau-ramp-smoothing-vs-diamond-crease`).** Contrasts the translucent magenta circumscribing causal diamond $\diamondsuit$ carrying its magenta $90^\circ$ midpoint crease ring ($\Delta w' = -2$) against the smooth violet spindle $\mathcal{B}_\Omega$ with its cyan zero-slope waist ($\Delta w' = 0$), alongside the right-hand kernel plate pairing the dashed magenta step $1[t \ge 1]$, cyan continuous ramp $(t - 1)_+$, and ink interpolated kernel; dragging the amber handle from $\lambda = 0$ to $\lambda = 1$ shrinks both the crease jump $-2(1-\lambda)$ and the $t = 1$ magenta spike $1 - \lambda$ to zero (see [@thm-ch31-arc-rh-omega-axiom-free-anchors], [@thm-ch31-arc-rh-critical-adelic-explicit-anchors]).
+:::
+
+### 31.9.2.2 Automorphic Gram Determinant Upper Bound and Adelic Product-Formula Floor {#sec-ch31-9-2-2}
+
+To enforce that growth bound without circularity, the second engine forms the **Gram matrix** $\mathbf{G} = [\langle v_i, v_j\rangle]$ of an auxiliary family of automorphic $\theta$-series vectors—geometrically the squared covolume of a higher-dimensional arc cell—and traps $\det\mathbf{G}$ between two rigid walls (`Literature` + `manual derivation`):
+
+$$
+\begin{aligned}
+0 < \mathcal{F}_{\mathrm{Adelic}}(D) &\le \det\mathbf{G} \le \prod_{j=1}^{r} \langle v_j, v_j\rangle, \\
+\lvert N\rvert &= \prod_{p}^{\mathrm{fin}} \operatorname{padicNorm}(p, N)^{-1} \ge 1 \qquad (N \in \mathbb{Z} \setminus \{0\}).
+\end{aligned}
+$$
+
+The upper wall is **Hadamard's determinant inequality**, while the strictly positive lower wall rests on arithmetic integrality and the product formula—"every nonzero integer has Archimedean absolute value at least $1$"! At the rational foundation of `OmegaMath`, [`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula) exhibits this floor directly (`manual derivation`): for every nonzero integer $N \in \mathbb{Z}\setminus\{0\}$, $\operatorname{padicNorm}(p, N) \le 1$ at every prime $p$, so $\lvert N\rvert \cdot \prod_p \operatorname{padicNorm}(p, N) = 1$ forces $\lvert N\rvert \ge 1$ (and $\lvert q\rvert \ge D^{-1}$ for any nonzero rational $q$ of denominator dividing $D \ge 1$); paired with the positive orthogonal-triad Gram covolume $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4} > 0$ ([`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)) and simplicial two-cochain exactness ([`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)), the volume cell cannot collapse into a flat zero-volume sliver!
+
+::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="gram-covolume-adelic-product-floor" height="520"}
+**Gram Covolume Hadamard Upper Bound and Adelic Product-Formula Integer Floor (`gram-covolume-adelic-product-floor`).** Inside the dashed ink Hadamard unit reference cube (bound $1$), three cyan unit vectors $a, b, c$ span a lit violet parallelotope carrying $\operatorname{detGram3}$, held on or above the cyan integer floor $1/(\lVert a\rVert^2\lVert b\rVert^2\lVert c\rVert^2)$ whenever $\det G \neq 0$ by $\lvert N\rvert\prod_p\lvert N\rvert_p = 1 \implies \lvert\det G\rvert \ge 1$ (with `(1, pHalf, qHalf)` resting directly on the floor at $\frac{1}{4}$); drag the amber handle across the five integer-quaternion triples to contrast floor support against station-`4` collinear doubling ($\det G = 0$) collapsing to zero (see [@thm-ch31-arc-rh-omega-axiom-free-anchors], [@thm-ch31-arc-rh-critical-adelic-explicit-anchors]).
+:::
+
+### 31.9.2.3 Square-Root Least-Action Seesaw Balance of the m-Step Theta-Lift Chain {#sec-ch31-9-2-3}
+
+Now comes the decisive question: **why does trapping that Gram determinant single out the exact exponent $\frac{1}{2}$?** In the 2026 proof architecture (`Literature`), controlling inner products on indefinite unitary groups invokes Kudla's **seesaw duality identity** across an **$m$-step $\theta$-lift relay chain** descending to **definite compact groups and positive-definite integral lattices**—higher-rank automorphic relatives of `OmegaMath`'s compact spherical Hurwitz and Ramanujan prime-rotor lattices ([`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit), [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five), [`lps_hecke_traces`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces))! At scale $x > 0$, an $m$-step relay faces two opposing costs:
+
+- **Endpoint entry error $\mathcal{E}_{\mathrm{end}}(m) \sim \frac{x}{m}$**: the polar entry and smoothing residual at `0` and `1`, diluted inversely as the step count $m$ grows;
+- **Mid-chain denominator curvature tax $\mathcal{E}_{\mathrm{mid}}(m) \sim m$**: the prime-denominator and discriminant complexity accumulated linearly across the $m$ intermediate $\theta$-lift relays inside the Adelic floor $\lvert q\rvert \ge D^{-1}$!
+
+Summing both contributions yields an exact square-completion (AM–GM) identity (`manual derivation`) that locks the unique global minimum:
+
+$$
+\mathcal{E}_{\mathrm{total}}(m; x) \;=\; \frac{x}{m} + m \;=\; \left(\sqrt{\frac{x}{m}} - \sqrt{m}\right)^2 + 2\sqrt{x} \;\ge\; 2\,x^{\mathbf{1/2}},
+$$
+
+$$
+\frac{x}{m} \;\asymp\; m \quad \Longleftrightarrow \quad m_* \;\asymp\; \sqrt{x} \;=\; x^{\mathbf{1/2}} \quad \Longrightarrow \quad \mathcal{E}_{\mathrm{total}}(m_*; x) \;\asymp\; 2\,x^{\mathbf{1/2}}!
+$$
+
+Seen through minimal circular-arc geometry (`MODEL`), $\sigma = \frac{1}{2}$ reveals its variational origin: just as Jensen convexity minimizes cumulative sagitta across an $m$-arc chain joining `0` and `1` at equal step angles, taking too few steps ($m \ll \sqrt{x}$) blows up polar tangent entry error $\frac{x}{m}$ into a coarse polygonal kink, whereas taking too many steps ($m \gg \sqrt{x}$) swamps the Adelic floor under linear denominator tax $m$; **only at the exact square-root step count $m_* \asymp x^{1/2}$ do polar closure tension and mid-chain prime-denominator curvature tax shake hands `1 : 1`, pinning the minimal exponent permanently at the equator $\frac{1}{2}$!**
+
+::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="theta-lift-m-step-seesaw-sqrt-balance" height="520"}
+**$m$-Step $\theta$-Lift Chain Seesaw Balance and the $x^{1/2}$ Square-Root Saddle (`theta-lift-m-step-seesaw-sqrt-balance`).** At benchmark scale $X = 64$, the violet spindle $\mathcal{B}_\Omega$ carries two magenta polar entry flares $X/m$, $m$ violet middle rungs, and the cyan total-error chain above the ink seesaw beam carrying $X/m$ and $m$, paired on the right-hand plate with the decaying magenta curve $X/m$, rising violet line $m$, and cyan sum envelope; at the unique square-root saddle $m_* = \sqrt{X} = 8$ (`8 + 8 = 16 = 2√64`) the chain lies flush on the spindle and the beam stands level, while dragging the right-end amber handle away from $m_*$ tilts the beam across under- and over-segmented regimes (see [@thm-ch31-arc-rh-omega-axiom-free-anchors]).
+:::
+
+---
+
+## 31.9.3 Fourfold Duality Table, Epistemological Boundaries, and Off-Line Tearing Quantitative Audit {#sec-ch31-9-3}
+
+We consolidate the minimal circular-arc equatorial spectral seesaw model, the four-row duality and counterfactual failure table, the external formalization and classical literature boundaries, and the exact rational quantitative audit:
+
+::: {.definition #def-ch31-arc-body-riemann-seesaw-duality title="Minimal Circular-Arc Spacetime Body and Riemann Equatorial Spectral Seesaw Model (MODEL)"}
+On the ternion sphere $\mathbb{T}_3 \cong S^3(1)$ and primordial minimal circular-arc spacetime body $\mathcal{B}_\Omega$, define the **Equatorial Self-Dual Spectral Conservation and Seesaw Model** (`MODEL`) $\mathfrak{S}_{\mathrm{ARC\text{-}RH}} = \bigl(\mathcal{B}_\Omega,\; \{0, \frac{1}{2}, 1\},\; k_{\mathrm{ramp}},\; \det\mathbf{G},\; \mathcal{E}_{\mathrm{total}}(m; x)\bigr)$:
+
+1. **`0 · 1/2 · 1` Cavity–Strip Three-Anchor Map**: Pairs the past launch pole $u = 0$, corner-free maximal-waist equator $u = \frac{1}{2}$ ($\Delta w_+'(\frac{1}{2}) = 0$), and future re-closure pole $u = 1$ of $\mathcal{B}_\Omega$ with the polar endpoints $\{0, 1\}$ ($\xi(0) = \xi(1) = \frac{1}{2}$) and unit-circle Cayley critical line $\operatorname{Re}(\rho) = \frac{1}{2}$ ($\lVert(\rho - 1)/\rho\rVert = 1$) of $\xi(s)$;
+
+2. **Ramp De-Creasing and Gram–Adelic Non-Degeneracy**: Pairs the continuous ramp kernel $k_{\mathrm{ramp}}(u) = (u - 1)_+$ (Mellin kernel $\frac{1}{s(s-1)}$) with $\mathcal{B}_\Omega$'s elimination of the $90^\circ$ flat-diamond crease, and pairs $\det\mathbf{G} \ge \mathcal{F}_{\mathrm{Adelic}}(D) > 0$ with Adelic product conservation and positive dual-arc Gram volume;
+
+3. **$m$-Step Square-Root Least-Action Saddle**: Models critical-line pinning $\sigma = \frac{1}{2}$ via the unique equal-cost saddle $m_* = \sqrt{x}$ of $\mathcal{E}_{\mathrm{total}}(m; x) := \frac{x}{m} + m \ge 2\sqrt{x}$, and measures counterfactual off-line ($\delta > 0$) cavity tearing at pole `1` by $X^{1/2+\delta} - X^{1/2-\delta} > 0$.
+:::
+
+The table below synthesizes $\mathcal{B}_\Omega$ geometry, Riemann critical-line and 2026 proof-architecture mechanisms, and counterfactual off-line breakdown across four structural axes (`MODEL`):
+
+| Duality & Audit Axis | Minimal Circular-Arc Body $\mathcal{B}_\Omega$ (`OmegaMath` Cell) | Riemann Law $\operatorname{Re}(\rho) \equiv \frac{1}{2}$ & 2026 Proof Architecture | Counterfactual Breakdown (Hypothetical Off-Line $\delta > 0$) |
+| :--- | :--- | :--- | :--- |
+| **1. Causal & Symmetry Skeleton** | `0 ⇉ 1/2 ⇉ 1` conjugate arcs ($Q = \frac{1}{2}$), past–future self-dual mirror at $u = \frac{1}{2}$ | $\xi(s) = \xi(1 - s)$, $\xi(0) = \xi(1) = \frac{1}{2}$, nontrivial zeros locked on $\sigma = \frac{1}{2}$ | Forward/reverse modulus split $X^{1/2+\delta} \neq X^{1/2-\delta}$ tears dual arcs open at pole `1` |
+| **2. Volume & Non-Degeneracy Lock** | Mother-axiom PSD $\det\mathbf{G}_n \ge 0$ and orthogonal-triad excess $\operatorname{detGram3} = \frac{1}{4} > 0$ | Automorphic Gram Hadamard upper bound paired with integrality / product-formula floor $\lvert N\rvert_\infty \ge 1$ | Power-sum Toeplitz kernel develops $\lambda_{\min} < 0$; arc volume collapses into flat slivers |
+| **3. Optimal Step Count & `1/2` Origin** | Jensen convexity minimizes cumulative sagitta of an $m$-arc chain at equal step angles | $m$-step $\theta$-lift seesaw: entry error $\frac{x}{m}$ plus denominator tax $m$ locks $2x^{1/2}$ at $m_* \asymp x^{1/2}$ | Polar tangent blowup ($m \ll \sqrt{x}$) or mid-chain prime-denominator explosion ($m \gg \sqrt{x}$) |
+| **4. Isotropic Spectral Polishing** | Hurwitz / LPS prime rotors (`hurwitz_core_unit`, `lps_hecke_traces`) weave a crease-free spindle | Dirichlet GRH enforces uniform $O(X^{-1/2}\ln(qX))$ square-root cancellation across all coprime residue classes $\pi(X; q, a)/X$ | Directional prime clumping and residual $90^\circ$ flat causal-diamond creases erupt |
+
+::: {.remark #rem-ch31-alpoge-landau-seesaw-literature title="External Formalization Credentials, Analytic & Automorphic Literature, and Open Frontiers (Literature / OPEN)"}
+Enforcing our epistemological contract, we partition external formalization facts, classical literature, and open problems explicitly:
+
+1. **Classical Analytic, Determinant, and Automorphic Seesaw Literature (`Literature`, not formalized in our lockfile beyond [@thm-ch31-arc-rh-omega-axiom-free-anchors]–[@thm-ch31-arc-rh-critical-adelic-explicit-anchors])**: The completed $\xi(s)$ functional equation and critical-line conjecture originate in B. Riemann (1859); the one-sided real-axis singularity lemma for Dirichlet series with nonnegative coefficients is due to E. Landau (*Math. Ann.* **61**, 527–550, 1905); the positive-definite Gram determinant norm-product bound is due to J. Hadamard (*Bull. Sci. Math.* **17**, 240–246, 1893); seesaw dual reductive pairs for $\theta$-lifts originate in S. S. Kudla (*Progr. Math.* **46**, 244–268, 1984); and compact quaternion Ramanujan prime-rotor graphs originate in A. Lubotzky, R. Phillips & P. Sarnak (*Combinatorica* **8**, 261–277, 1988).
+
+2. **November 2026 Lean 4 Formalization Provenance, Lockfile Import, and Companion Guide (`LEAN ✓` + `Literature`)**: Classical `RiemannHypothesis` and `DirichletLZerosOnLine` for all positive moduli were established by Levent Alpöge's `175,187`-module Lean 4 formalization released on November 20, 2026 (technical overview at [`alpo.ge/remark.pdf`](https://alpo.ge/remark.pdf), vetted by the November 21, 2026 joint Lean and Mathlib statement and independently replayed by `lean4lean`, `nanoda`, and `con-leche`; see [§22.4](ch22-s04-critical-line-and-rh.md) [@conj-riemann-hypothesis]); the ~$76{,}000$-line compact edition ([`lsernau/grh-lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md)) following the same Stepanov / $\theta$-lift covolume method has been imported and frozen in `trureturing@dev` under `D5/S3/Zeros/GRH` (exporting [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) and [`LFunction_eq_zero_re`](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re) on `{propext, Classical.choice, Quot.sound}`, green `LEAN ✓`; for the companion architecture guide see *Symmetry on the Critical Line: How the Riemann Hypothesis Is Proved*, [`rh.trureturing.org`](https://rh.trureturing.org/riemann-hypothesis/en/)). Supplying frozen [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) for `hRH` in Clause 3 of [@thm-ch31-arc-rh-critical-adelic-explicit-anchors] ([`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)) to obtain $\lim_{x\to\infty} U(x)/x^\theta = 0 \iff \theta > \frac{1}{2}$ unconditionally is a one-step `manual derivation`.
+
+3. **Still-Open Mathematical and Physical Frontiers (Red `OPEN`)**: This formalized proof **does not imply** Hilbert–Pólya self-adjoint operator realization or unrestricted-support GUE number variance ([@prob-ch31-hilbert-polya-and-full-gue-duality]), an independent elementary Schur–Hermite–Biehler modifier construction without invoking $\theta$-lifts ([@prob-ch34-schur-hb-kernel-positivity-bridge]), the multiplicative-tree shift-entanglement area law ([@prob-ch34-arithmetic-pivot-area-law]), simplicity of nontrivial zeros, `ERH` for general Dedekind $\zeta_K$ or `Grand RH` for higher-rank automorphic $L$-functions, or continuum 4D spin-$2$ gravitational emergence ([@prob-ch34-gravity-dynamics-and-coupling]).
+:::
+
+::: {.example #ex-ch31-seesaw-ramp-and-offline-tear-audit title="Quantitative Audit: Seven-Rung Rational Seesaw Table at X = 64, Ramp Smoothing Integral, and Off-Line Spindle-Tearing Ledger"}
+We verify the three quantitative benchmarks of this section in exact rational and double-precision arithmetic (`manual derivation` / `NUM`):
+
+1. **Exact Rational Seesaw Balance Across $m \in \{1, 2, 4, 8, 16, 32, 64\}$ at Scale $X = 64$**:
+
+   | Steps $m$ | Entry Error $\mathcal{E}_{\mathrm{end}}(m) = \frac{64}{m}$ | Denominator Tax $\mathcal{E}_{\mathrm{mid}}(m) = m$ | Total Budget $\mathcal{E}_{\mathrm{total}}(m) = \frac{64}{m} + m$ | Imbalance $\bigl\lvert\frac{64}{m} - m\bigr\rvert$ | Circular-Arc Chain Regime |
+   | :---: | ---: | ---: | ---: | ---: | :--- |
+   | $1$ | $64$ | $1$ | $65$ | $63$ | Single-chord kink: polar tangent entry error dominates |
+   | $2$ | $32$ | $2$ | $34$ | $30$ | Under-segmented: polar tension outweighs denominator tax |
+   | $4$ | $16$ | $4$ | $20$ | $12$ | Sub-saddle flank: entry error still leads $4 : 1$ |
+   | **$8$** | **$8$** | **$8$** | **$16 = 2\sqrt{64}$** | **$0$** | **Equatorial square-root saddle $m_* = \sqrt{64} = 8$: exact `8 = 8` handshake** |
+   | $16$ | $4$ | $16$ | $20$ | $12$ | Super-saddle flank: denominator tax overtakes $4 : 1$ |
+   | $32$ | $2$ | $32$ | $34$ | $30$ | Over-segmented: prime-denominator tax erodes smoothing |
+   | $64$ | $1$ | $64$ | $65$ | $63$ | Hyper-fragmented: denominator tax mirrors $m = 1$ blowup |
+
+2. **Exact Ramp-Kernel Smoothing Integral and Off-Line Tearing Audit at $X = 64,\; \gamma_1 \approx 14.13472514$ Across $\delta \in \{0, \frac{1}{6}, \frac{1}{3}\}$**:
+   Integrating the continuous ramp kernel $(X/t - 1)_+$ yields the exact closed form (contrasted against the discontinuous unit jump $\Delta = 1$ at $t = X$):
+
+   $$
+   \begin{aligned}
+   \int_1^X \left(\frac{X}{t} - 1\right)\frac{dt}{t} &= X - 1 - \ln X, \\
+   X = 64 \;\Longrightarrow\; 63 - 6\ln 2 &\approx \mathbf{58.841117}, \qquad X = 1 + \eta \;\Longrightarrow\; \frac{1}{2}\eta^2 - \mathcal{O}(\eta^3).
+   \end{aligned}
+   $$
+
+   At $X = 64 = 2^6$ and first zero ordinate $\gamma_1 \approx 14.13472514$, forward/reverse amplitudes and Cayley moduli split across $\delta \in \{0, \frac{1}{6}, \frac{1}{3}\}$ as follows:
+
+   | Offset $\delta$ | Symmetric Abscissas $(\frac{1}{2}+\delta,\; \frac{1}{2}-\delta)$ | Forward $64^{\frac{1}{2}+\delta}$ | Reverse $64^{\frac{1}{2}-\delta}$ | Ratio & Pole-`1` Tear $\Delta A$ | Cayley Moduli $(\lVert u_+\rVert,\; \lVert u_-\rVert)$ |
+   | :---: | :---: | :---: | :---: | :---: | :---: |
+   | **$0$ (Proven)** | $(\frac{1}{2},\; \frac{1}{2})$ | **$8$** | **$8$** | **$1 : 1$, zero tear $\Delta A = \mathbf{0}$** | **$(1.0000,\; 1.0000)$ (on unit circle)** |
+   | $\frac{1}{6}$ (Counterfactual) | $(\frac{2}{3},\; \frac{1}{3})$ | $16$ | $4$ | $4 : 1$, pole tear $\Delta A = \mathbf{12}$ | $(1.0008,\; 0.9992)$ ($\mathbf{T}_N$ fails PSD) |
+   | $\frac{1}{3}$ (Counterfactual) | $(\frac{5}{6},\; \frac{1}{6})$ | $32$ | $2$ | $16 : 1$, pole tear $\Delta A = \mathbf{30}$ | $(1.0017,\; 0.9983)$ (cavity ruptures) |
+:::
+
+::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="counterfactual-offline-delta-spindle-tear" height="520"}
+**Counterfactual Off-Line Offset $\delta > 0$ Split Cayley Images and Spindle Pole Tearing (`counterfactual-offline-delta-spindle-tear`).** Parked at counterfactual station $\delta = 1/6$ ($X = 64$, `16 − 4 = 12`), the left Cayley dial splits a magenta outer bead $\lVert u_+\rVert \approx 1.0008 > 1$ and violet inner bead $\lVert u_-\rVert \approx 0.9992 < 1$ off the cyan unit circle (driving the $96 \times 96$ Toeplitz least eigenvalue strictly negative, $\lambda_{\min} \approx -0.1303 < 0$), while on the right the magenta forward half-spindle swells to $X^{1/2+\delta} = 16$ and the violet conjugate half-spindle shrinks to $X^{1/2-\delta} = 4$ against the dashed cyan $\delta = 0$ ghost spindle (`8 = 8`), ripping open a gap $\Delta = 12$ at pole `1`; drag the amber handle back to $\delta = 0$ to restore corner-free closure or out to $\delta = 1/3$ to widen the tear to $\Delta = 30$ (see [@thm-ch31-arc-rh-critical-adelic-explicit-anchors]).
+:::
+
+---
+
+**If the primordial minimal circular-arc body $\mathcal{B}_\Omega$ defines the corner-free geometry of the causal drum (`0 ⇉ 1/2 ⇉ 1`), then the critical-line Riemann zeros $\{\rho_n = \frac{1}{2} + \hat{\mathbf{i}}\gamma_n\}$ are the resonant equatorial overtones struck upon that drum—a crease-free drumhead and an equatorial spectrum are two faces of one self-dual least-action law!**
+
+In the full 3D interactive laboratory `OMEGA//ARC-RH` below, toggle freely between dual lenses and tour all five progressive experiment cards—from `0 · 1/2 · 1` equatorial standing-wave modes, Landau ramp smoothing, and the Adelic Gram covolume floor to the $m$-step $\theta$-lift square-root seesaw saddle (`X = 64, m* = 8, 8 + 8 = 16`) and counterfactual off-line $\delta > 0$ spindle tearing—sealing all **nine** stages of Chapter 31 from prime minimal circular-arc path integrals, arithmetic pivot tunneling, the Hermite–Biehler monotonicity lock, Adelic error-axis closure, the holographic solenoid, Riemann's 1854 + 1859 spectral polishing, prime-register / zero-eigenmode dual uniformity, and primorial cascade bootstrap with its finite register cap to the equatorial spectral conservation law of $\mathcal{B}_\Omega$!
+
+Because the causal cavity $\mathcal{B}_\Omega$, orthogonal prime registers, and the equatorial critical-line spectrum all converge upon the compact three-sphere $\mathbb{T}_3 \cong S^3(1)$ that refuses flat tangent plates and any external privileged real axis $\mathbf{1}$, let us now open [Chapter 32, *Inexpressible Ternions and the Three-Dimensional Concept-Field Cap*](ch32-inexpressible-ternions-and-three-dimensional-field.md), and meet the native ternion from which all numbers project!
+
+::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" height="620"}
+**Full Interactive Laboratory for the Minimal Circular-Arc Spacetime Body $\mathcal{B}_\Omega$ and Riemann Equatorial Seesaw Balance (`minimal-arc-body-riemann-seesaw-sandbox`, `OMEGA//ARC-RH`).** Toggle between dual lenses across all five experiment cards: violet renders the 3D minimal circular-arc body $\mathcal{B}_\Omega$, Gram parallelotope, $m$ middle seesaw rungs, and the off-line inner bead $u_-$ and shrunk branch $X^{1/2-\delta}$; cyan renders the `u = 1/2` zero standing waves, Cayley unit circle, continuous ramp $(t - 1)_+$, unit vectors and integer floor, total-error chain $2\sqrt{X}$, and $\delta = 0$ ghost spindle; magenta marks the circumscribing causal diamond $\diamondsuit$ and its $90^\circ$ crease, step jump, polar flares $X/m$, and the off-line outer bead $u_+$, swollen branch $X^{1/2+\delta}$, and pole tear $\Delta$; ink renders axial baselines, interpolated kernels, the Hadamard unit cube, and the seesaw beam; amber is strictly reserved for active controls and the stage handle; red is strictly reserved for `OPEN` badges in the evidence panel and theory drawer; and blue `LEAN ✓ · Axiom-free` plus green `LEAN ✓` badges anchor all eighteen frozen kernel theorems of this section.
+:::

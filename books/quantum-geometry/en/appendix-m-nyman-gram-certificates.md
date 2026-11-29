@@ -495,6 +495,52 @@ $$
 
 If $\mathcal F_K=0$, the initial check already succeeds. Every candidate retains $a^{\top}r_M=1$, and the balancing bound can use $\mathcal D_K=\mathcal U_M$ at termination. The computable upper bound decreases; no monotonicity of the actual error or equality with that bound is asserted. This cellwise algorithm supplies no polynomial complexity in the precision bit length; the periodic-summation construction below addresses that separately. The updates and stopping argument are **manual derivations, not separately checked in Lean**.
 
+**Retaining the direction of the anchor error box.** The componentwise enclosure contains directional information discarded by a scalar norm bound. Fix the same $\widehat q$ and a rational vector $0\le\varepsilon\le\beta/P$ with $|q-\widehat q|\le\varepsilon$; the original enclosure permits $\varepsilon=\beta/P$. Write $D_\varepsilon=\operatorname{diag}(\varepsilon_2,\ldots,\varepsilon_K)$ and define
+
+$$
+\begin{aligned}
+\mathcal E_M^{\mathrm{box}}
+ &=\max_{\sigma\in\{-1,1\}^{K-1}}
+ (D_\varepsilon\sigma)^{\top}\mathsf J_M(D_\varepsilon\sigma)\\
+ &=\max_{|e|\le\varepsilon}e^{\top}\mathsf J_Me,\\
+0\le\mathcal E_M^{\mathrm{box}}
+ &\le\min\{g^{-1},\operatorname{tr}\mathsf J_M\}
+       \|\varepsilon\|_{\ell^2}^2
+ \le\frac{B}{gP^2}.
+\end{aligned}
+$$
+
+The second equality follows from convexity of the quadratic form in each coordinate: with the others fixed, moving that coordinate to one of its endpoints can always avoid decreasing the value. Repeating this reaches a vertex, including for zero-width coordinates. The upper bounds use $0\prec\mathsf J_M\preceq g^{-1}I$ and the fact that the largest eigenvalue of a positive definite matrix is at most its trace. Thus finitely many rational vertex values give the exact maximum over the entire error box. Opposite vertices have the same value, so only $2^{K-2}$ sign choices need checking. This count remains exponential in dimension.
+
+Put $\delta=q-\widehat q$. Since $A^{-1}\preceq\mathsf J_M$, we have $\delta^{\top}A^{-1}\delta\le\mathcal E_M^{\mathrm{box}}$. Replacing only the anchor term in the original inverse-energy argument gives
+
+$$
+\begin{aligned}
+\|Tr_M-w_*\|_2^2&\le\mathcal U_M^{\mathrm{box}},\\
+\mathcal U_M^{\mathrm{box}}
+ &=\frac{2\mathcal F_M\theta_M^2}{1+\theta_M}
+   +2\mathcal E_M^{\mathrm{box}}
+ \le\mathcal U_M,\\
+\mathcal E_{M+1}^{\mathrm{box}}&\le\mathcal E_M^{\mathrm{box}},&
+\mathcal U_{M+1}^{\mathrm{box}}&\le\mathcal U_M^{\mathrm{box}}.
+\end{aligned}
+$$
+
+Here $\theta_M=B/(gM)$ is retained. With the vertices, error box, and anchor fixed, $\mathsf J_{M+1}\preceq\mathsf J_M$ makes each vertex value nonincreasing, hence also their maximum. Combining this with the preceding monotonicity of $\mathcal F_M$ and the truncation factor proves the last inequality. Since $A_M\to A$ and the inverses are uniformly bounded, taking limits of finitely many vertex values gives $\mathcal E_M^{\mathrm{box}}\downarrow\max_{|e|\le\varepsilon}e^{\top}A^{-1}e$. Thus $\mathcal U_M^{\mathrm{box}}$ converges to twice this maximum. Exactness concerns the whole certified error box; the actual anchor error may be smaller.
+
+Finite stopping also retains a rational budget. If $\Delta_{\mathrm{box}}=\eta^2-2\mathcal E_K^{\mathrm{box}}>0$, then
+
+$$
+M\ge K,\qquad
+M^2\ge\frac{2\mathcal F_KB^2}{g^2\Delta_{\mathrm{box}}}
+\quad\Longrightarrow\quad
+\mathcal U_M^{\mathrm{box}}\le\eta^2.
+$$
+
+Indeed, the truncation term is at most $2\mathcal F_KB^2/(g^2M^2)$, and the anchor term is at most $2\mathcal E_K^{\mathrm{box}}$. The original condition $c_P<\eta^2$ guarantees this strict margin; the weaker box condition can also be checked directly. If $\mathcal F_K=0$, the initial check succeeds. Every candidate still satisfies $a^{\top}r_M=1$ exactly.
+
+For the actual $K=3,M=4$ residue-step matrix, exact arithmetic gives $\mathsf J_4=\frac1{31}\begin{pmatrix}336&-216\\-216&378\end{pmatrix}$. With $\varepsilon=(1/2,2/3)^{\top}/P$, opposite signs maximize the form, giving $\mathcal E_4^{\mathrm{box}}=396/(31P^2)$, strictly below the scalar bound $\min\{24,714/31\}B/P^2=2975/(186P^2)$. The matrix comes from the actual Nyman basis; this computation does not treat the unknown actual anchor error as rational. These box bounds and stopping conclusions are **manual derivations, not separately checked in Lean**.
+
 **Correcting the omitted matrix at the cutoff.** For a pair of indices $k,l$, take period $p=\operatorname{lcm}(k,l)$ and write $f_j=v_{j,k}v_{j,l}$, with period mean $\mu$. Starting at the first omitted cell $j=M$, set
 
 $$

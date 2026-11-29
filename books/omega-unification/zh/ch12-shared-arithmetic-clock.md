@@ -31,6 +31,18 @@ $$
 
 :::
 
+**参考读数的谱表示（手工推导，ARGUED）。** 假设经典黎曼猜想成立，由配对的 $\xi$ 函数乘积可得到 $T_j$ 的零点谱表示。在尺度 $A=1$，取全部正零点高度（按重数计），并给每个高度赋予概率 $\gamma^{-2}/\sum_{\gamma'>0}(\gamma')^{-2}$，就有 $F(j)=T_j$。这组概率提供全谱基准。三窗筛选或中性壳重加权之后，需要用相应测度另算读数。[Hadamard–Stieltjes 表示与刚性](#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening)
+
+**中性壳读数的截断误差（手工推导，ARGUED）。** 若给定正候选高度上的算术测度 $p$ 的尾质量 $\delta=p(\gamma>H)<1$，其中 $H>0$，便能同时控制所有中性壳读数的截断误差。记 $F_\nu(j)$ 为测度 $\nu$ 的读数，$F_{\nu,H}(j)$ 为把 $\nu$ 限制在 $\gamma\le H$ 并重新归一化后的读数。十八条正本征值都大于 $8$，而恒定零模对 $\eta_\gamma$ 贡献 $1$。因此保留部分的加权质量至少为 $1-\delta$，尾部的加权质量至多为 $U_H\delta$，其中 $U_H=1+18 A^2/(A^2+8H^2)$。归一化后得到 $\nu(\gamma>H)\le U_H\delta/(1-\delta+U_H\delta)$。预解式核 $\gamma^2/(\gamma^2+j^2 A^2)$ 随高度递增且至多为 $1$。若有尾质量，将完整读数分解成保留部分与尾部两个条件平均，便有
+
+$$
+0\le F_\nu(j)-F_{\nu,H}(j)
+\le \frac{U_H\delta}{1-\delta+U_H\delta}\bigl(1-F_{\nu,H}(j)\bigr)
+\qquad (j\ge 1).
+$$
+
+当 $\delta=0$ 时两项读数相同，误差界仍成立。若要用于三窗筛选后的读数，$\delta$ 须取筛选并归一化后的算术尾质量。
+
 这一定义先给定正半定算子，再研究它的读数。若反过来想从有限读数证明某个候选谱实现的正性，就必须先问：源向量及其滤波像看见了哪些方向？最小的例子是 $Q=\operatorname{diag}(1,-1)$：只沿第一坐标观测，读数为正，第二坐标上的负方向却完全不可见。以下矩阵定理把“看见”写成精确的线性代数条件。
 
 ::: {.theorem #thm-ou-ch12-observation-inertia title="有限观测的负惯性界与右逆恢复" lean="D5/S3/Weil/ZetaLinear/FullRankInertiaPullback.negIndex_conj_le D5/S3/Weil/ZetaLinear/FullRankInertiaPullback.inertia_conj_eq_of_rightInverse"}

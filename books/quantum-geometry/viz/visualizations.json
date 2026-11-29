@@ -11042,6 +11042,146 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "minimal-arc-body-riemann-seesaw-sandbox",
+      "code": "OMEGA//ARC-RH",
+      "title": "极小圆弧体与黎曼临界线赤道拉锯",
+      "title_en": "The Minimal Arc Body and the Riemann Critical-Line Seesaw",
+      "summary": "沿极小圆弧体的赤道腰环观察前六个零点的驻波与单位凯莱模。用朗道斜坡磨平菱形折痕，核对格拉姆体积的有理下界与阿代尔乘积公式。在 X = 64 时找出 m = 8 的 θ 提升平衡，再用反事实离轴偏移观察纺锤撕裂。",
+      "summary_en": "Trace the standing waves of the first six zeros around the waist of the minimal arc body and check their unit Cayley norms. Smooth the diamond crease with the Landau ramp and check the rational Gram volume floor and adelic product formula. Find the θ-lift balance at m = 8 for X = 64, then use a counterfactual off-line offset to see the spindle tear.",
+      "path": "minimal-arc-body-riemann-seesaw-sandbox/",
+      "thumbnail": "minimal-arc-body-riemann-seesaw-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-11-30",
+      "chapter": "ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw",
+      "section": "31.9",
+      "presets": [
+        "equatorial-waist-standing-wave-modes",
+        "landau-ramp-smoothing-vs-diamond-crease",
+        "gram-covolume-adelic-product-floor",
+        "theta-lift-m-step-seesaw-sqrt-balance",
+        "counterfactual-offline-delta-spindle-tear"
+      ],
+      "preset_titles": {
+        "equatorial-waist-standing-wave-modes": {
+          "zh": "赤道腰环上前六个零点的驻波",
+          "en": "Standing waves of the first six zeros on the equatorial waist"
+        },
+        "landau-ramp-smoothing-vs-diamond-crease": {
+          "zh": "朗道斜坡磨平菱形折痕",
+          "en": "The Landau ramp smooths out the diamond crease"
+        },
+        "gram-covolume-adelic-product-floor": {
+          "zh": "格拉姆体积落在整性地板上",
+          "en": "The Gram volume rests on the integer floor"
+        },
+        "theta-lift-m-step-seesaw-sqrt-balance": {
+          "zh": "m 步 θ 提升的平方根拉锯",
+          "en": "The square-root seesaw of the m-step θ-lift"
+        },
+        "counterfactual-offline-delta-spindle-tear": {
+          "zh": "反事实离轴 δ 撕开纺锤",
+          "en": "A counterfactual off-line δ tears the spindle"
+        }
+      },
+      "tags": [
+        "黎曼临界线",
+        "凯莱对偶",
+        "朗道斜坡",
+        "阿代尔乘积公式",
+        "θ 提升"
+      ],
+      "tags_en": [
+        "Riemann critical line",
+        "Cayley duality",
+        "Landau ramp",
+        "Adelic product formula",
+        "θ-lift"
+      ],
+      "theory": [
+        {
+          "label": "§31.9 · 极小圆弧体与黎曼临界线赤道拉锯",
+          "label_en": "§31.9 · The Minimal Arc Body and the Riemann Critical-Line Seesaw",
+          "href": "../zh/ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.html#sec-ch31-minimal-arc-body-and-riemann-equatorial-seesaw",
+          "href_en": "../en/ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.html#sec-ch31-minimal-arc-body-and-riemann-equatorial-seesaw"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter",
+          "label": "orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one",
+          "label": "kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube",
+          "label": "var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit",
+          "label": "hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five",
+          "label": "lps_norm_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces",
+          "label": "lps_hecke_traces"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop",
+          "label": "sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff",
+          "label": "d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta",
+          "label": "xi_reading_eq_completed_zeta"
+        },
+        {
+          "gid": "D5/S3/Zeros/CompletedZeta.xi_reading_reflection",
+          "label": "xi_reading_reflection"
+        },
+        {
+          "gid": "D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values",
+          "label": "xi_reading_endpoint_values"
+        },
+        {
+          "gid": "D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line",
+          "label": "cayley_ratio_norm_one_iff_critical_line"
+        },
+        {
+          "gid": "D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula",
+          "label": "actual_integrated_explicit_formula"
+        },
+        {
+          "gid": "D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff",
+          "label": "u_div_rpow_tendsto_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula",
+          "label": "rational_padic_product_formula"
+        },
+        {
+          "gid": "D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one",
+          "label": "toeplitz_posSemidef_iff_norm_eq_one"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis",
+          "label": "riemannHypothesis"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.LFunction_eq_zero_re",
+          "label": "LFunction_eq_zero_re"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }

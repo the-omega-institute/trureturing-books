@@ -54,6 +54,7 @@
   - [Hecke 特殊值、范数下降与 GRH 边界](appendix-b-hecke-frontier.md)
   - [CM 素数误差、显式公式与 Weil 正性](appendix-b-cm-arithmetic-tests.md)
   - [CM Weil 局部化与短窗障碍](appendix-b-cm-localization.md)
+  - [CM 格 Schur 证书与逆界](appendix-b-cm-schur-inverses.md)
 - [附录 C 固定哈尔窗计数的显式常数](appendix-c.md)
 - [附录 D Fourier 双基的支撑差集与秩界](appendix-d.md)
 - [附录 E CKM 质量重线趋于正交时的过渡区](appendix-e.md)

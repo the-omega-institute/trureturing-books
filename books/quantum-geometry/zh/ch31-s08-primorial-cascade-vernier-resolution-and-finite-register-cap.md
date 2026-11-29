@@ -4,7 +4,7 @@
 
 在 [§31.7](ch31-s07-prime-register-riemann-zero-duality-and-dual-uniformity.md) 揭开局域素数硬件寄存器与全局黎曼零点暗态本征模的双内禀均匀律之后，三道直击算术本体与计算硬件自洽性的追问接踵而至：**第一，既然素数在内禀标尺上均匀分布，能否仅靠少数基础素数围出一个固定不变的静态周期 $T$ 来持续吐出素数？若不能，宇宙如何在不预设 $\aleph_0$ 条无穷先验规则的前提下，仅凭单一或有限颗种子素数确定性地自举生成素数谱？第二，倘若观察者原生语言 $\Omega\text{-FRACTRAN}$ 预设了一排预先铺向无穷远的 $\aleph_0$ 座空白素数寄存器，康托尔的实无穷岂非从硬件后门重新溜回了无无穷有理数学 $\mathbf{Math}_\Omega$（[§32.7](ch39-s35-infinity-free-transcendental-free-rational-mathematics.md)）？第三，在有限时间与有限绕数预算下，拥有更多素数寄存器 $K$ 究竟赋予观察者怎样的几何分辨率与感知维度优势，而在寄存器总数严格封顶 $K \le K_{\max}$ 时，观察者又如何免于庞加莱回归死循环？**
 
-本节将这三道追问一次性彻底贯通：**以两行纯整数算术证伪一切固定单周期 $T$，确立素数阶乘级联筛轮 $M_k = P_k\#$ 在平方视界 $(1, p_{k+1}^2)$ 内的 $100\%$ 零误差自举律；以乘法单位元 $q^0 = \mathbf{1}$ 零槽位属性、严格有限支撑阿代尔闭合与自定停机容差 $\varepsilon_{\mathrm{self}} = \frac{1}{M_\Omega}$ 的按需成核防火墙清退一切实无穷机架（锁死 $K \le K_{\max}$）；并以狄利克雷—贝克有理游标卡尺律、零串扰并行自由度、中国剩余定理反混叠视界与有限格拉姆记忆窗遗忘刷新，完成第三十一章算术—几何大厦的压轴收官**（认识论严格分层：[@thm-ch31-primorial-vernier-omega-axiom-free-anchors] 的三条 FRACTRAN 定理不依赖公理。另两组定理见 [@thm-ch31-primorial-vernier-omega-arithmetic-anchors] 与 [@thm-ch31-primorial-crt-adelic-anti-deadlock-anchors]；明斯基双计数器、贝克对数线性型、斯特默平滑相邻整数与中国剩余数系归入 [@rem-ch31-minsky-baker-stormer-crt-literature] 的 `文献结果`；观察者按需成核防火墙、高阶素数暗态透明性与有限记忆非回归诠释标 `MODEL`；大整数精确核验归入 [@ex-ch31-primorial-vernier-and-horizon-audit] 的 `NUM`）。
+本节将这三道追问一次性彻底贯通：**以两行纯整数算术证伪一切固定单周期 $T$，确立素数阶乘级联筛轮 $M_k = P_k\#$ 在平方视界 $(1, p_{k+1}^2)$ 内的 $100\%$ 零误差自举律；以乘法单位元 $q^0 = \mathbf{1}$ 零槽位属性、严格有限支撑阿代尔闭合与自定停机容差 $\varepsilon_{\mathrm{self}} = \frac{1}{M_\Omega}$ 的按需成核防火墙清退一切实无穷机架（锁死 $K \le K_{\max}$）；并以狄利克雷—贝克有理游标卡尺律、零串扰并行自由度、中国剩余定理反混叠视界与有限格拉姆记忆窗遗忘刷新，筑牢第三十一章算术硬件层的有限视界闭环**（认识论严格分层：[@thm-ch31-primorial-vernier-omega-axiom-free-anchors] 的三条 FRACTRAN 定理不依赖公理。另两组定理见 [@thm-ch31-primorial-vernier-omega-arithmetic-anchors] 与 [@thm-ch31-primorial-crt-adelic-anti-deadlock-anchors]；明斯基双计数器、贝克对数线性型、斯特默平滑相邻整数与中国剩余数系归入 [@rem-ch31-minsky-baker-stormer-crt-literature] 的 `文献结果`；观察者按需成核防火墙、高阶素数暗态透明性与有限记忆非回归诠释标 `MODEL`；大整数精确核验归入 [@ex-ch31-primorial-vernier-and-horizon-audit] 的 `NUM`）。
 
 ---
 
@@ -251,9 +251,9 @@ $$
 
 **宇宙既不囚于固定单周期的死晶重播，亦不赊借实无穷纸带的虚空机架——从单颗种子素数出发，它在平方视界内零误差级联扩轮，以有限座正交素数寄存器咬合成指数加密的有理游标卡尺，并在自定停机视界 $\varepsilon_{\mathrm{self}}$ 处干净收刀！**
 
-在下面的完整三维交互实验室中，先对比固定周期 `T = 6` 在第 `m = 8` 拍撞上平方墙 `49 = 7²` 与级联筛轮 `M₃ = 30` 在 `(1, 49)` 内的 `12` 颗零误差青色素数，再检视 `M_Ω = 15` 状态机如何在 `p₇ = 17 > 15` 处触发幂等停机门，随后将寄存器秩从 `K = 1` 推至 `K = 6` 亲眼目睹球面有理星壳加密至 `10648/10647`、引理素数通道 `1` 拍横跨球面以及高阶素数暗态环随唤醒逐一点亮——至此，整部第三十一章从素数极小圆弧体路径积分、实数误差轴阿代尔闭合、黎曼双璧谱磨光、素数—零点全息对偶直至级联自举与有限寄存器视界封顶的八重阶梯全部合龙！
+在下面的完整三维交互实验室中，先对比固定周期 `T = 6` 在第 `m = 8` 拍撞上平方墙 `49 = 7²` 与级联筛轮 `M₃ = 30` 在 `(1, 49)` 内的 `12` 颗零误差青色素数，再检视 `M_Ω = 15` 状态机如何在 `p₇ = 17 > 15` 处触发幂等停机门，随后将寄存器秩从 `K = 1` 推至 `K = 6` 亲眼目睹球面有理星壳加密至 `10648/10647`、引理素数通道 `1` 拍横跨球面以及高阶素数暗态环随唤醒逐一点亮——把素数极小圆弧体路径积分、实数误差轴阿代尔闭合、黎曼双璧谱磨光、素数—零点全息对偶直至级联自举与有限寄存器视界封顶前八阶链条悉数焊牢！
 
-既然素数寄存器、零点暗态与有限有理游标共同指向那只拒绝外置特权实轴 $\mathbf{1}$ 与平直坐标卡的紧致三维球面 $\mathbb{T}_3 \cong S^3(1)$，现在让我们正式推开下一章——[第三十二章 不可表达的三元数与三维概念场封顶](ch32-inexpressible-ternions-and-three-dimensional-field.md)——的大门，直探万数归弧的原生三元数本源！
+接下来，让我们迈入本章收官第 [§31.9](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md) 节，将 [§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md) 的原初极小圆弧时空体 $\mathcal{B}_\Omega$ 与黎曼临界线赤道自对偶谱守恒律及 $m$ 步 $\theta$-提升平方根拉锯平衡正式合拢，再推开下一章——[第三十二章 不可表达的三元数与三维概念场封顶](ch32-inexpressible-ternions-and-three-dimensional-field.md)——的大门！
 
 ::: {.viz src="primorial-cascade-vernier-horizon-sandbox" height="620"}
 完整实验室：在“级联素数阶乘与有限视界透镜”与“静态单周期与图灵无限纸带对照透镜（MODEL）”双透镜间自由切换，依次巡览两行算术证伪固定单周期（`static-period-composite-refutation`）、单种子级联筛轮与平方视界（`primorial-wheel-square-horizon`）、零槽位单位元与 $\varepsilon_{\mathrm{self}}$ 视界封顶（`jit-allocator-epsilon-horizon-cap`）、有理游标卡尺与球面星壳加密（`rational-vernier-caliper-sphere`）、时空折衷串行幂塔对单拍引理捷径（`minsky-tower-vs-lemma-shortcut`）以及同余解混叠、高素数暗态与有限记忆防死锁（`crt-dark-sector-and-memory-refresh`）六张实验卡，支持在右侧旋钮栏切换固定周期 `T` 与起点 `r`、筛轮基础素数个数 `k`、视界 `M_Ω`、有限支撑账本有理数 `r`、游标 `K` 与指数盒 `H`、串行程序（`36 → 625` 或 `PRIMEGAME 2 → 2⁵`）及同余 `K`，并在底部条带小图中实时追踪余数轨素数与合数、平方视界新素数、`K_max` 随 `M_Ω` 的台阶、游标步长随 `K` 的缩小、串行轨迹 `log N` 与模数 `P_K#` 越过 `30`。本节的冻结定理，连同 `ARGUED` 明斯基—康威—斯特默—贝克文献与手工推导、`MODEL` 本书读法与画法约定、`NUM` 大整数精确现算对账及相邻章节红色 `OPEN` 谱前沿在依据栏与理论接口抽屉中严格分层列出。

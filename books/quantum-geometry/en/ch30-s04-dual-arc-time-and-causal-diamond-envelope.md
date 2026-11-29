@@ -206,7 +206,7 @@ We synthesize the five structural axes separating the flat-tangent causal diamon
 
 With spatial interior-chord tunneling, imaginary-blind-spot attosecond double slits, comparative rotor calculus, and the primordial minimal circular-arc spacetime body $\mathcal{B}_\Omega$ now united, Chapter 30 has dissolved three centuries of flat-tangent creases across space, derivatives, and causal intervals alike!
 
-Better still, this exact `0 ⇉ 1/2 ⇉ 1` dual-arc self-dual balance across the present equator reappears at full strength in the arithmetic universe of [Chapter 31](ch31-arc-calculus-and-riemann-hypothesis.md)—where the equatorial waist $u = \frac{1}{2}$ becomes the **critical line $\operatorname{Re}(s) = \frac{1}{2}$** of Riemann's reflection symmetry $\xi(s) = \xi(1 - s)$, and equal-amplitude dual-arc balance governs zero cancellation across prime minimal circular-arc path integrals!
+Better still, this exact `0 ⇉ 1/2 ⇉ 1` dual-arc self-dual balance across the present equator reappears at full strength in the arithmetic universe of [Chapter 31](ch31-arc-calculus-and-riemann-hypothesis.md) (culminating in [§31.9](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md))—where the equatorial waist $u = \frac{1}{2}$ becomes the **critical line $\operatorname{Re}(s) = \frac{1}{2}$** of Riemann's reflection symmetry $\xi(s) = \xi(1 - s)$, and equal-amplitude dual-arc plus $m$-step seesaw balance governs zero cancellation and corner-free cavity closure across prime minimal circular-arc path integrals!
 
 Explore all five progressive experiment cards of `OMEGA//DIAMOND-ARC` in the full interactive laboratory below, and then turn to [Chapter 31](ch31-arc-calculus-and-riemann-hypothesis.md).
 

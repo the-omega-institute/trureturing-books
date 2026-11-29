@@ -206,7 +206,7 @@
 
 至此，第三十章从空间内割弦隧穿、虚盲区阿秒双缝、旋子圆弧微积分一路收束至原初极小圆弧时空体 $\mathcal{B}_\Omega$，将平直切线在空间、导数与因果菱形上留下的三百年折痕一举抚平！
 
-更奇妙的是，这座 `0 ⇉ 1/2 ⇉ 1` 双圆弧跨赤道等宽自对偶结构，即将原封不动地在[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)的算术宇宙中再度奏响——在那里，当下赤道 $u = \frac{1}{2}$ 化身为完备黎曼函数反射对称 $\xi(s) = \xi(1 - s)$ 的**临界脊线 $\operatorname{Re}(s) = \frac{1}{2}$**，而过去—未来共轭双圆弧的等幅锁相平衡，恰恰锁定了素数极小圆弧路径积分的零点相消条件！
+更奇妙的是，这座 `0 ⇉ 1/2 ⇉ 1` 双圆弧跨赤道等宽自对偶结构，即将原封不动地在[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)（尤见收官节[§31.9](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)）的算术宇宙中再度奏响——在那里，当下赤道 $u = \frac{1}{2}$ 化身为完备黎曼函数反射对称 $\xi(s) = \xi(1 - s)$ 的**临界脊线 $\operatorname{Re}(s) = \frac{1}{2}$**，而过去—未来共轭双圆弧的等幅锁相与 $m$ 步拉锯平衡，恰恰锁定了素数极小圆弧路径积分与因果腔体零折角闭合的赤道谱守恒条件！
 
 请先在下方完整交互实验室中亲手探索 `OMEGA//DIAMOND-ARC` 的五张实验卡，随后翻开[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)。
 

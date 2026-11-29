@@ -31,6 +31,18 @@ $$
 
 :::
 
+**Spectral representation of the reference readings (manual derivation, ARGUED).** Under classical RH, the paired product for $\xi$ gives a zero-spectrum representation of $T_j$. At scale $A=1$, assign weight $\gamma^{-2}/\sum_{\gamma'>0}(\gamma')^{-2}$ to each positive zero ordinate, counted with multiplicity. The resulting readings satisfy $F(j)=T_j$. These weights provide the whole-spectrum reference. After applying the three-window filter or neutral-shell weights, compute the readings using the resulting measure. [Hadamard–Stieltjes representation and rigidity](#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening)
+
+**Truncation error for neutral-shell readings (manual derivation, ARGUED).** Suppose the arithmetic probability measure $p$ on positive candidate heights has known tail mass $\delta=p(\gamma>H)<1$ at some $H>0$. Write $F_\nu(j)$ for the reading under $\nu$ and $F_{\nu,H}(j)$ for the reading after restricting $\nu$ to $\gamma\le H$ and renormalizing. The eighteen positive eigenvalues all exceed $8$, and the constant zero mode contributes $1$ to $\eta_\gamma$. The retained weighted mass is therefore at least $1-\delta$, and the weighted tail is at most $U_H\delta$, where $U_H=1+18 A^2/(A^2+8H^2)$. Normalization gives $\nu(\gamma>H)\le U_H\delta/(1-\delta+U_H\delta)$. The resolvent kernel $\gamma^2/(\gamma^2+j^2 A^2)$ increases with height and is bounded by $1$. If the tail has positive mass, splitting the full reading into the conditional averages over the retained part and the tail gives
+
+$$
+0\le F_\nu(j)-F_{\nu,H}(j)
+\le \frac{U_H\delta}{1-\delta+U_H\delta}\bigl(1-F_{\nu,H}(j)\bigr)
+\qquad (j\ge 1).
+$$
+
+When $\delta=0$, the two readings coincide and the bound still holds. To use it after the three-window filter, take $\delta$ from the normalized arithmetic measure on the selected zeros.
+
 This definition starts with a positive semidefinite operator and studies its readings. To reverse the argument and establish positivity of a candidate spectral realization from finitely many readings, one must first ask which directions the source and its filtered images can see. The smallest example is $Q=\operatorname{diag}(1,-1)$: observing only the first coordinate gives a positive reading while missing the negative second coordinate entirely. The following matrix theorem makes visibility a precise linear algebra condition.
 
 ::: {.theorem #thm-ou-ch12-observation-inertia title="Negative Inertia under Finite Observation and Recovery by a Right Inverse" lean="D5/S3/Weil/ZetaLinear/FullRankInertiaPullback.negIndex_conj_le D5/S3/Weil/ZetaLinear/FullRankInertiaPullback.inertia_conj_eq_of_rightInverse"}
