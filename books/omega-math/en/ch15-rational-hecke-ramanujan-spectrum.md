@@ -315,6 +315,37 @@ Newton's identities for the cubic give integer power sums. Put $a=121/1600$, $b=
 A polynomial nonnegative on $[0,a]\cup[b,20]$ is a sum of squares with these weights within the original degree bound. To see this, pair the odd-multiplicity roots in the gap and express each linear factor in a pair as a convex combination of $y-a$ and $y-b$. Exterior linear factors can be oriented as nonnegative linear combinations of $y$ and $20-y$. Even root multiplicities and positive quadratic factors supply squares. Strict positivity then places the normalized residual moment vector in the interior of the moment-curve hull, so finitely many nodes can be chosen in the two allowed interval interiors and reflected after taking square roots. The prescribed root in each window contributes exactly eight units of multiplicity. The remaining atoms still require algebraic integrality and integer multiplicities for an adjacency spectrum. Whether girth at least $108$ forces nine adjacency eigenvalues in the window remains open.
 :::
 
+::: {.example #ex-ch15-hecke-integer-endpoint-gap title="Algebraic Integrality Raises the Squared Spectral Endpoint"}
+Split the gap into $(a,c)$ and $(d,b)$, where $a=11/40$, $c=89/200$, $d=223/500$, and $b=21/40$, and exclude their reflections as well. Fix $N=8286670265890452908611798172618692794178993072583150688$ and put mass $1/N$ at each of $\pm6$. Require a symmetric probability measure to match the root spectral moments of the six-regular tree through order $157$. Let $u_*$ be the least feasible upper bound on the squared residual spectrum in this moment model. If the same moments and windows come from an integer adjacency matrix of order $N$ with spectrum in $[-6,6]$, its largest squared residual eigenvalue $u$ satisfies
+
+$$
+u-u_*>2^{-(8N+32768)}.
+$$
+
+Set $y=x^2$, let $t_j$ count root returns of length $2j$, and write the residual moments as $M(y^j)=Nt_j-2\cdot36^j$ for $0\le j\le78$. Put $g_1=(y-a^2)(y-c^2)$, $g_2=(y-d^2)(y-b^2)$, and $K_u=[0,a^2]\cup[c^2,d^2]\cup[b^2,u]$. For each square-free product $w$ of $y,u-y,g_1,g_2$, take the largest square matrix $[M(wy^{i+j})]$ with $\deg w+i+j\le78$. At the rational point
+
+$$
+u_0=19.968389469283300227271891739014+
+\frac{4110432084767087018779725472}{10^{58}}
+$$
+
+there are $15$ positive definite matrices. The remaining matrix, of order $38$ for $(u-y)yg_1$, has $37$ positive leading principal minors and a negative final minor. It becomes positive definite at $u=10469187/524288$ (exact arithmetic, NUM). The matrices containing $u-y$ increase strictly with $u$ because each slope matrix is a principal submatrix of the corresponding matrix without $u-y$. Pairing odd-multiplicity roots in each closed gap and handling the exterior and square factors expresses every polynomial nonnegative on $K_u$ as a weighted sum of squares within the same degree cap. Separation of a point outside the moment-curve hull therefore identifies $u_*$ with the first point at which all matrices are positive semidefinite. Choose a kernel polynomial $p$ for the $(u-y)yg_1$ matrix there, normalize its coefficient vector to Euclidean norm $1$, and set $q=(y-c^2)p$.
+
+The integer characteristic polynomial gives $|x|$ degree at most $N$, with every conjugate of absolute value at most $6$. The algebraic norm of $40|x|-11$ is a nonzero integer, and all other factors in its defining product have absolute value at most $251$. Hence when $|x|\le a$,
+
+$$
+a^2-y\ge \frac{a}{40\cdot251^{N-1}}>h,\qquad h=2^{-8N}.
+$$
+
+On the squared residual spectrum, $g_1\ge h(y-c^2)^2$. For $y\le a^2-h$ this follows by bounding the factor $a^2-y$ and the ratio $1/(c^2-y)$ from below. For $y\ge c^2$ it follows from $y-a^2\ge y-c^2$. Nonnegativity on the support and the kernel equality $M((u_*-y)yg_1p^2)=0$ give
+
+$$
+(u-u_*)M(yg_1p^2)\ge hM((u-y)yq^2).
+$$
+
+The positive definite matrix $B=[M((u_0-y)y^{i+j+1})]$ of order $39$ at $u_0$ bounds the right-hand side. Write $D<2^{200}$ for the denominator of $u_0$. Since $t_j\le36^j$ and $N<2^{183}$, the entries of the integer matrix $DB$ have absolute value below $2^{813}$. All its eigenvalues are below $2^{819}$ and its determinant is at least $1$, so the smallest eigenvalue of $B$ exceeds $2^{-31322}$. Multiplication by $y$ shifts the coefficient vector, so the coefficient norm of $q$ is at least $1-c^2>1/2$. When $u\le20$, Cauchy–Schwarz bounds $p^2$ pointwise and gives $M(yg_1p^2)\le(N-2)38\cdot20^{77}<2^{574}$. Combining these bounds gives the stated gap. For $u>20$, the bound follows from $u_*<10469187/524288$. Graph realization above this lower bound remains open.
+:::
+
 ::: {.example #ex-ch15-hecke-window-one-sided title="A One-Sided Tree Moment Certificate at Girth 167"}
 For any finite six-regular graph of girth at least $167$, each of the open intervals $I=(11/40,111/250)$ and its reflection $-I$ contains at least $N/10^5$ adjacency eigenvalues, counted with multiplicity, where $N$ is the vertex count. Both intervals avoid the six conjugate roots in [@ex-ch15-hecke-window-conjugates]. The reflection symmetry used here comes from the six-regular tree of Chapter Fourteen.
 
