@@ -49,3 +49,9 @@ $$\cos A\cos B\cos(A+B)=\tfrac14[1+\cos(2A)+\cos(2B)+\cos(2A+2B)].$$
 `ARGUED` 让任意一个钟独立重抽、另两个钟共用一个纵坐标。随截止高度增大，三个折叠角 $(a,b,c)=(\arccos x,\arccos y,\arccos z)/\pi$ 趋于单位立方体上的均匀分布。理由是 $\log14,\log65$ 的每个非零整数组合取指数后，至多取一次倒数就是固定的非素数幂，[附录 C](appendix-c.md#尖截断的陆道和) 的估计与[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 消去相应的非恒定傅里叶系数。把两相位之一换成两者之和保留环面上的均匀分布。配方给出 $D=(1-x^2)(1-y^2)-(z-xy)^2$，故 $D\ge0$ 等价于 $|a-b|\le c\le1-|1-a-b|$。不满足的点占据四个体积各为 $1/6$ 的角部四面体，所以 $D<0$ 的极限概率是 $2/3$，$D>0$ 的概率是 $1/3$。前一种读数无法作为同一组三个实单位向量的内积。
 
 `NUM` 以头十万个正纵坐标的全部 $10^{10}$ 个抽样索引对复算，仅刷新母地址 $910$ 时，有 $6\,666\,433\,309$ 至 $6\,666\,434\,290$ 对严格给出 $D<0$。界限计入了纵坐标表的舍入误差。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7425135714)
+
+<a id="mirror-arc-qomega-natural-clock-aperture"></a>
+
+**模型 · 要看清两条短路径上的零点配对，共同增益要有多大？** 取[离腰部与腰部斜向的路径对](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426928793)，两路累计时延记作 $x=\kappa C_2,\ y=\kappa C_3$，$\delta=x-y>0$。在各次制备中维持同一联合分布，扫描前八对正负高度的复均值 $\mathbb E e^{it(xX-yY)}$。只要 $0<\delta/x\le0.00034$，$256$ 个频率的最小间距就恰为 $d\delta$，其中 $d=2.4083542687675\ldots$ 是这些带号高度的最小间距。同一 $X-Y$ 类内的读数因第二项高度而分开，$X=Y$ 的类达到此下界；不同类的间距由实际零点区间另行核验。
+
+设 $|t|\le H$。若 $H\ge10.2/\delta$，把复均值分别与各频率的共轭指数相乘，再在 $[-H,H]$ 上取平均，得到对角元为一的线性方程组。按频率排序，每行非对角元绝对值之和至多为 $2\sum_{j=1}^{255}(1/j)/(Hd\delta)<1/2$。整个区间的复均值若误差至多为 $\eta$，反演所得每项配对概率误差至多为 $2\eta$。另一方面，在完全同步时已有两份相异、边缘相同的配对律给出相同读数；现在它们在整个区间的读数差至多为 $O(H\delta)$。因而保持反演误差倍率有界所需的增益范围恰为 $\Theta(1/\delta)$。离腰部为 $\Theta(L^{-4})$，腰部斜向为 $\Theta(L^{-6})$。这里的成本是共同增益的可扫描范围。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427387705)
