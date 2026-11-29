@@ -375,6 +375,40 @@ $$
 
 Its width is $2223585/262144$. Convex mixtures of the two spectra keep the three calibrations and attain every prediction in the interval with positive real weights. A measured combination outside the interval excludes this fixed-positive-weight model with the stated mass cap.
 
+### Gain when both support points enter the interior {#sec-ou-appa-heat-contact-gain}
+
+**Hand derivation (ARGUED).** Keep the finite mass cap, fixed positive spectral weights and three exact heat readings. Take $d>2/3$ and write $a=1-d$, $B=2-d$, $e_*=2a/3$. Throughout $e_*\le e\le da$, the law on $t=e/a$ and $1$ still satisfies the calibrations. Let $G$ be the gain in the maximum of $E_\nu p$ over that law when both support points may enter the interior. The sharp lower bound for the original probe decreases by $L^5G$.
+
+The endpoint law has thermal weights $a/(1-t),(d-t)/(1-t)$ and satisfies $E_\nu q=0$, so $q(t)=-(d-t)q(1)/a$. The previous quadratic majorant is tight on the optimal law. Thus $G$ is the expectation of $(z+2w-1)q(z)^2$ on the endpoint law. Substituting the weights and cancelling $1-t$ gives
+
+$$
+G=\frac{d-t}{a}(2w-d+t)q(1)^2.
+$$
+
+Set $\eta=e-e_*$ and $k=w-2/3$. The equation for $w$ gives $\eta=k(B+3k/2)$ and $q(1)=k(1+3k/2)$. At fixed $d$, as $\eta$ tends to zero from above,
+
+$$
+G=\frac{d-2/3}{(1-d)(2-d)}\eta^2+O(\eta^3).
+$$
+
+Now set $\varepsilon=d-2/3$ and $\theta=\eta/(a\varepsilon)$. Then $d-t=\varepsilon(1-\theta)$. The exact factorization becomes
+
+$$
+G=\frac{a}{B}\theta^2(1-\theta)\varepsilon^3
+\left(\frac{1+3k/2}{1+3k/(2B)}\right)^2
+\left(1+\frac{2k+\theta\varepsilon}{B}\right).
+$$
+
+Since $B>1$ and $0\le k\le\varepsilon/3$, the last two factors have product between $1$ and $(1+\varepsilon/2)^2(1+5\varepsilon/3)$, which is at most $1+4\varepsilon$. Also $1-3\varepsilon\le 4a/B\le1$. The relative error from the leading term $\theta^2(1-\theta)\varepsilon^3/4$ is therefore between $-3\varepsilon$ and $4\varepsilon$ throughout $0<\theta<1$. At $\theta=0$ one has $q(1)=0$, and at $\theta=1$ one has $t=d$. The gain vanishes at both endpoints.
+
+Take $b=1/2$, $s=x-b$, $u_0=h$, $d=4/5$ and $e=192/1225$. The interior spectrum has integer multiplicities $43450036,10051874$ at $x=31/35,67/70$. The spectrum retaining the endpoint has multiplicities $49868770,3630596$ at $x=437/490,1$. Both read $48105397,432948573/10,191122742281/4900$ at $h,2h,3h$. Expanding the terms of degree three and above in the probe gives the combination
+
+$$
+\frac{25}{4}S(4h)-4S(5h)+S(6h).
+$$
+
+The interior spectrum gives a value smaller by $1149911409888/18015003125$. With the first three readings exact, a contrast error smaller than $574955704944/18015003125$ permits a midpoint test of the two spectra.
+
 ### An exact case testable with seven heat readings
 
 Take $g=x^2$, $H_g=(x-b)(1-x)$, any positive affine $W$, and $f=-H_g^3/W^2$. Since $E_\nu W=W(m)$, the exact sharp upper bound is $-\delta^3/W(m)^2$ throughout $0\le\delta\le H_g(m)$. Take the law on the two roots of $H_g=\delta W/W(m)$ with weights determined by the mean to attain equality. The roots straddle $m$, with a coincident root giving the point law at $m$.
