@@ -434,6 +434,10 @@ On a charged sector choose a plane with flux and shifts $U,V$ satisfying $UV=e^{
 
 Under refinement the signed shift in the squared mass of a neutral constant mode tends to $\tfrac14\tanh(8\pi^2 k)$. These limits are distinct in all four sectors. For consecutive positive integers $k,k+1$, the difference between the limiting shifts is strictly between zero and $\tfrac12e^{-16\pi^2 k}$ by the identity $1-\tanh x=2/(e^{2x}+1)$. This bound uses the chosen scalar operator's coefficients and the unit-torus normalization.
 
+The lowest squared masses in the positive-flux sectors $k=1,2$ are also distinct at every fixed admissible period. Set $x=2\pi/N^2$, $s(x)=\sin(x)/x$, and $A=8\pi^2$. The two hyperbolic-tangent inputs are $a_1=As(x)^2$ and $a_2=2a_1\cos x$, and the lowest squared-mass separation is $\Delta_N=(\tanh a_2-\tanh a_1)/4$. On $0<x<0.01$, the identity $s(x)=\int_0^1\cos(tx)\,dt$ gives $-s'(x)\ge x/6$, hence $0<a_2'/a_1'\le8$. Also $a_2-a_1>70$, so $\cosh a_2/\cosh a_1>\sqrt8$. Differentiation gives strict decrease of $\Delta_N$ with $N$. Arb evaluation of the endpoints gives $1.31200\times10^{-69}<\Delta_N<1.31201\times10^{-69}$.
+
+For one reading of the lowest squared mass at known $N$ with absolute error at most $\eta$, the two sectors can be distinguished for every allowed error exactly when $2\eta<\Delta_N$. The two closed intervals of possible readings are then disjoint. At equality either sector can produce the midpoint of the two exact readings.
+
 **Reflection and the sign of the orientation-dependent coupling.** Replace the coefficient $1/4$ by a real parameter $g$ and denote the squared-mass operator by $K_g$. On a periodic box admitting the exchange of axes $2,3$, let $R$ be that reflection and $W_R$ its site permutation. The permutation conjugates the Laplacian and reverses the sign of the oriented readout, giving
 $$
 K_g(RU)=W_R K_{-g}(U)W_R^{-1}.
