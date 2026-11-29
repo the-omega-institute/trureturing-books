@@ -297,7 +297,7 @@ Refine the counts by the total number $K$ of central choices and the sum $D$ of 
 $$
 [x^K y^D]\big((1+x)^3+12(1+x)y^2\big)^r .
 $$
-The factor in parentheses retains the even powers of $y$ in $(1+x+2y)^3$ separately for each frame. Seed $2$ admits all gates at each frame, giving $[x^K y^D](1+x+2y)^{3r}$. For example, two frames of distance one have total distance two, yet seed $1$ halts at the first frame. Filtering before multiplication excludes these paths.
+The factor in parentheses retains the even powers of $y$ in $(1+x+2y)^3$ separately for each frame. Seed $2$ admits all gates at each frame, giving $[x^K y^D]\,(1+x+2y)^{3r}$. For example, two frames of distance one have total distance two, yet seed $1$ halts at the first frame. Filtering before multiplication excludes these paths.
 
 <a id="mirror-arc-octant-three-view-joint-law"></a>
 
