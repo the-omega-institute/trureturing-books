@@ -61,6 +61,32 @@ Keep the archival boundary clear: the file `ShellProjection.lean` lives in the u
 
 ## A.3 Chapter-by-Chapter Index of Core Replay Scripts and Certificates {#sec-ou-appa-script-index}
 
+**Phase sensitivity at the top–charm squared-mass degeneracy (hand derivation).** In the [Chapter 8 mass-matrix example](ch08-flavor-hierarchy-and-ckm.md#ex-ou-ch08-commutator-floor), take the real orthonormal frame $(t,v,n)$ and set $b=(4t+3v)/5$, $s=(-3t+4v)/5$ and $u=(-3v+4n)/5$. With $P_x=xx^*$, the projector $P=I-P_u$ describes the degenerate up-type plane. Fix the down matrix $B=P_b+(2/5)P_{(4s+3in)/5}$. At the tie every orthonormal mass basis of the plane gives the same $P$, and the signed sextic trace $W(A,B)=\operatorname{Im}\operatorname{tr}(A^2B^2AB)$ obeys $W(P,B)=0$.
+
+Write $A_H=\lambda P+\delta H$, where $H=H^*=PHP$, $\operatorname{tr}H=0$ and $\|H\|_{\mathrm F}=1/\sqrt2$. The squared masses are $0,\lambda-\delta/2,\lambda+\delta/2$. For $0<\delta<2\lambda$ the upper gap is $\delta$. In an eigenbasis of $A_H$, each off-diagonal commutator entry carries one mass difference. The identity $6iW=\operatorname{tr}([A_H,B]^3)$ then gives
+$$
+W(A_H,B)=\delta(\lambda^2-\delta^2/4)\operatorname{tr}(GH),
+\qquad
+G=\frac{P[B,[P,B]^2]P}{2i}.
+$$
+
+Put $v_1=PBu$ and $v_2=PB^2u$. Expanding the commutator square gives $G=(v_1v_2^*-v_2v_1^*)/(2i)$. Since $v_1^*v_2$ is real, $G$ is traceless and its squared Frobenius norm is half the Gram determinant of $v_1,v_2$. Let $Q_j$ be the down spectral projectors, put $p_j=\operatorname{tr}(P_uQ_j)$ and write $\Delta_B$ for the product of the three positive down gaps. Expressing $u,Bu,B^2u$ in the down eigenbasis gives a Vandermonde determinant and yields
+$$
+\|G\|_{\mathrm F}^2=\frac{\Delta_B^2p_dp_sp_b}{2}
+=\frac{66247414272}{95367431640625}.
+$$
+
+Here $(p_b,p_s,p_d)=(81/625,5904/15625,7696/15625)$. Equality in Cauchy–Schwarz selects the two opposite directions $H_\pm=\pm G/(\sqrt2\|G\|_{\mathrm F})$ for the largest positive and negative readings. For example, the Gaussian-rational matrices $A=(1-h)P\pm hG$ at $h=1/16,1/32$ give opposite readings of absolute size approximately $3.81585\times10^{-5}$ and $2.03724\times10^{-5}$, respectively. In the down eigenbasis rephased to make the coordinates of $u$ real, $P,B$ are real and $G$ is purely imaginary. The two splittings are complex conjugates. They have the same nine squared CKM moduli and opposite signed quartets at positive gap.
+
+Measure distance between the mass pairs by the minimum $d_{\mathrm{orb}}$ of the product Frobenius norm under common unitary conjugation. Put $a=\delta\|H-K\|_{\mathrm F}$. The identity alignment gives $d_{\mathrm{orb}}\le a$. Write $U=\alpha I+Z$ with $\operatorname{tr}Z=0$ and $|\alpha|^2=1-\|Z\|_{\mathrm F}^2/3$. After right multiplication by $U$, the up residual is $\alpha\delta(H-K)+\lambda[P,Z]+\delta(HZ-ZK)$ and the down residual is $[B,Z]$. The first up term lies in the plane and is Frobenius orthogonal to the second. The third has norm at most $\delta\|Z\|_{\mathrm F}$. For $\lambda\ge1/2$ there is an $m>0$ with $\|\lambda[P,Z]\|_{\mathrm F}^2+\|[B,Z]\|_{\mathrm F}^2\ge m^2\|Z\|_{\mathrm F}^2$. Indeed, a matrix commuting with $P,B$ is diagonal in the down basis, and the three nonzero coordinates of $u$ force its diagonal entries to agree.
+
+Put $e=m^2-a^2/3$. For $x=\|Z\|_{\mathrm F}$, the residual norm is at least $\sqrt{a^2+ex^2}-\delta x$. When $e>\delta^2$, minimizing that expression over $x\ge0$ gives
+$$
+a\sqrt{1-\delta^2/e}\ \le\ d_{\mathrm{orb}}\ \le\ a .
+$$
+
+For $\lambda=1-\delta/2$ the estimate therefore holds uniformly even as two splitting directions approach each other. As $\delta\to0$, the supremum of the absolute trace contrast per unit orbit distance tends to $\|G\|_{\mathrm F}\approx0.0263563$. The opposite directions $H_+,H_-$ attain this limit.
+
 The table below selects 34 representative certificates from the 1,668 Python files in `replay/`, ordered across Volumes I–V. Every link points to a verified source file at commit `ba0ac9539cdb641744054bf3a0398494f4cba1c8` and pairs directly with the proof dossiers indexed in §A.1:
 
 | Chapters | Script Filename (Permanent Snapshot Link) | Engine | Core Mathematical Claim or Obstruction Certified |
