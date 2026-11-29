@@ -519,13 +519,31 @@ $$
 
 ### 适合支撑穷尽的目标
 
-只需独立证明一列长度无界的估计：
+只需对某个有限常数 $C$ 和一列 $R_j\to\infty$ 独立证明 $c(R_j)\ge-C$，便可得到四因子的 CM 零点定位。若所有零点都在临界线上，上文的零点间隙波包已给出 $c(R)\to0$。只要有一个离线零点，便有 $c(R)\to-\infty$。下面给出支撑长度增长时的两种情形，并把问题化到一个固定权函数的素数和。
+
+写 $z=\varrho-1/2$，以 $m(z)$ 记四个完备因子在 $z$ 的总重数。函数方程和共轭使这些带重数的点在 $z\mapsto-z$ 与 $z\mapsto\bar z$ 下不变。取单位实偶帐篷函数 $h(u)=\sqrt{3/2}(1-|u|)_+$。其双边 Laplace 变换为 $P(z)=\sqrt{3/2}(\sinh(z/2)/(z/2))^2$，在零点按连续值取值。设
 
 $$
-R_j\longrightarrow\infty,\qquad \eta_j\ge0,\qquad \eta_j\longrightarrow0,
-\qquad c(R_j)\ge-\eta_j.
+B(t)=\frac14\sum_z m(z)P(z)^2e^{tz}.
 $$
 
-事实上，每个固定非零紧支撑平滑测试经平移和归一化后，都属于所有充分大的测试类，其下界趋于零；由齐次性，原测试也满足所述结论。这将给出完整 Weil 正性，再由同一判据得到四因子的 CM 零点定位。它允许趋于零的误差；固定的正裕量则不能一直保留。上述有限证书尚未建立这样的穷尽估计。
+闭临界带上 $P(z)=O((1+|\operatorname{Im}z|)^{-2})$，所以按零点计数该和绝对收敛。对称性使 $B$ 为实偶函数。对 $t>2$，两个帐篷不相交，故 $(h\pm h(\,\cdot-t))/\sqrt2$ 都有单位范数。代入完整 Weil 配对，能量分别为 $B(0)\pm B(t)$，所以 $c(t+2)\le B(0)-|B(t)|$。平移到 $(0,t+2)$ 后，两个试探态属于 $H^1_0((0,t+2))$。用归一化的紧支撑平滑函数在此范数下逼近，分部积分统一给出变换的 $O_t((1+|\operatorname{Im}z|)^{-1})$ 界。零点计数使乘积可求和，因此能量随逼近收敛。
+
+记 $\Theta=\sup_z\operatorname{Re}z$。绝对收敛给出 $|B(t)|=O(e^{\Theta t})$。在 $\operatorname{Re}s>\Theta$ 对 $t$ 作单边 Laplace 变换，逐项积分得到
+
+$$
+\int_0^\infty e^{-st}B(t)\,dt=\frac14\sum_z\frac{m(z)P(z)^2}{s-z}.
+$$
+
+右边在零点集以外局部一致收敛，给出亚纯延拓。对每个 $\operatorname{Re}z_0>0$ 的零点，$P(z_0)\ne0$，故 $s=z_0$ 有非零留数 $m(z_0)P(z_0)^2/4$。若 $\limsup_{t\to\infty}t^{-1}\log(1+|B(t)|)<\operatorname{Re}z_0$，左边的积分会在含 $z_0$ 的半平面全纯。该极点排除这种情形。取上确界得到 $\limsup_{t\to\infty}t^{-1}\log(1+|B(t)|)=\Theta$。有离线零点时，对称性给出 $\Theta>0$，而 $c(R)$ 单调不增，所以较小的双帐篷能量推得 $c(R)\to-\infty$。
+
+令 $D(v)=\int h(u+v)h(u)\,du$。写 $x=|v|$，逐段积分给出 $D(v)=1-3x^2/2+3x^3/4$（$0\le x\le1$）、$D(v)=(2-x)^3/4$（$1<x<2$），以及 $D(v)=0$（$x\ge2$）。将双帐篷代入本附录的 Gamma 能量和带符号位移和，交叉项为
+
+$$
+B(t)=-\int_{t-2}^{t+2}\frac{D(v-t)}{2\sinh(v/2)}\,dv
+      +\frac12\sum_{|r-t|<2}a_rD(r-t).
+$$
+
+积分为 $O(e^{-t/2})$。一次素数幂的贡献是 $-S(t)$，其中 $S(t)=\sum_{p\equiv1\pmod5} b_\rho(p,1)(\log p)D(\log p-t)/\sqrt p$。平方幂只含 $e^{(t-2)/2}\le p\le e^{(t+2)/2}$ 的素数，Chebyshev 界使这段的 $\sum(\log p)/p$ 一致有界。更高次幂用绝对收敛级数控制，$5$ 的原始局部修正也绝对可和。所以 $B(t)=-S(t)+O(1)$。四因子零点都在临界线上，当且仅当这一个固定权函数的有符号素数和在 $t\to\infty$ 时有界。有限支撑证书尚未建立这个有界性。
 
 这一边界补充了约 $76\,000$ 行的[紧凑版 Dirichlet GRH 证明](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md)及[第 3 章讨论的 Brox 与 Rubinstein 简化](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)，为这些不可约 CM 因子的独立正性论证给出目标。一般 Dedekind、Hecke、Artin GRH 与零点单重性各自仍保持开放；整个论证允许任意大小的正重数。

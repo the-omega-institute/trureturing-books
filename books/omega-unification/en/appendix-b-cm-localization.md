@@ -519,13 +519,31 @@ Adding only $T_{11}$ to $M$ gives a positive definite matrix with determinant $2
 
 ### A Suitable Target for Support Exhaustion
 
-It suffices to prove independently, for an unbounded sequence of lengths, that
+It suffices to prove independently that $c(R_j)\ge-C$ for one finite constant $C$ and a sequence $R_j\to\infty$. This implies critical-line localization for all four CM factors. If all zeros lie on the line, the zero-gap packets above already give $c(R)\to0$. A single off-line zero instead gives $c(R)\to-\infty$. The argument also reduces the localization question to one fixed prime weight.
+
+Write $z=\varrho-1/2$ and let $m(z)$ be the total multiplicity across the four completions. The functional equations and conjugation preserve the zero multiset under $z\mapsto-z$ and $z\mapsto\bar z$. Use the real even unit tent $h(u)=\sqrt{3/2}(1-|u|)_+$. Its bilateral Laplace transform is $P(z)=\sqrt{3/2}(\sinh(z/2)/(z/2))^2$, with the continuous value at zero. Set
 
 $$
-R_j\longrightarrow\infty,\qquad \eta_j\ge0,\qquad \eta_j\longrightarrow0,
-\qquad c(R_j)\ge-\eta_j.
+B(t)=\frac14\sum_z m(z)P(z)^2e^{tz}.
 $$
 
-Indeed, after translation and normalization, each fixed nonzero compact smooth test belongs to all sufficiently large classes. Its lower bound tends to zero; homogeneity gives the assertion for the original test as well. This would establish full Weil positivity and hence the four-factor CM zero localization by the same criterion. It permits an error tending to zero; a fixed positive margin cannot persist. No such exhaustion estimate is established by the finite certificates above.
+On the closed critical strip $P(z)=O((1+|\operatorname{Im}z|)^{-2})$, so the zero count gives absolute convergence. Symmetry makes $B$ real and even. For $t>2$, the tents are disjoint, so $(h\pm h(\,\cdot-t))/\sqrt2$ have unit norm. Substituting in the complete Weil pairing gives energies $B(0)\pm B(t)$ and hence $c(t+2)\le B(0)-|B(t)|$. Translated into $(0,t+2)$, both trial functions belong to $H^1_0((0,t+2))$. Approximate them in that norm by normalized compact smooth functions. Integration by parts gives uniform transform bounds of order $O_t((1+|\operatorname{Im}z|)^{-1})$. The zero count makes the products summable, so their energies converge as well.
+
+Put $\Theta=\sup_z\operatorname{Re}z$. Absolute convergence gives $|B(t)|=O(e^{\Theta t})$. For $\operatorname{Re}s>\Theta$, termwise integration gives the one-sided Laplace transform
+
+$$
+\int_0^\infty e^{-st}B(t)\,dt=\frac14\sum_z\frac{m(z)P(z)^2}{s-z}.
+$$
+
+The right side converges locally uniformly away from the zero set and gives a meromorphic continuation. At a zero with $\operatorname{Re}z_0>0$, $P(z_0)\ne0$, so the residue at $s=z_0$ is $m(z_0)P(z_0)^2/4$. If $\limsup_{t\to\infty}t^{-1}\log(1+|B(t)|)<\operatorname{Re}z_0$, the integral would be holomorphic in a half-plane containing $z_0$. The pole contradicts that bound. Taking the supremum gives $\limsup_{t\to\infty}t^{-1}\log(1+|B(t)|)=\Theta$. An off-line zero gives $\Theta>0$ by symmetry, and monotonicity of $c(R)$ then gives $c(R)\to-\infty$ from the smaller tent-pair energy.
+
+Let $D(v)=\int h(u+v)h(u)\,du$ and write $x=|v|$. Direct integration gives $D(v)=1-3x^2/2+3x^3/4$ for $0\le x\le1$, $D(v)=(2-x)^3/4$ for $1<x<2$, and $D(v)=0$ for $x\ge2$. Substituting the tent pairs in the Gamma energy and the signed displacement sum gives their interaction
+
+$$
+B(t)=-\int_{t-2}^{t+2}\frac{D(v-t)}{2\sinh(v/2)}\,dv
+      +\frac12\sum_{|r-t|<2}a_rD(r-t).
+$$
+
+The integral is $O(e^{-t/2})$. The first prime powers contribute $-S(t)$, with $S(t)=\sum_{p\equiv1\pmod5} b_\rho(p,1)(\log p)D(\log p-t)/\sqrt p$. Squares use primes in $[e^{(t-2)/2},e^{(t+2)/2}]$, where the Chebyshev bound gives a uniform bound on $\sum(\log p)/p$. Higher powers are bounded by an absolutely convergent series, as is the primitive correction at $5$. Thus $B(t)=-S(t)+O(1)$. All four factors have their zeros on the critical line if and only if this signed prime sum with one fixed weight stays bounded as $t\to\infty$. The finite-support certificates have yet to establish that bound.
 
 This boundary complements the roughly $76\,000$-line [compact Dirichlet GRH proof](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md) and the [Brox and Rubinstein simplifications discussed in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge). It supplies a target for an independent positivity argument for these irreducible CM factors. General Dedekind, Hecke, and Artin GRH and simplicity of zeros retain their separate open status; positive multiplicities of any size are allowed throughout this argument.
