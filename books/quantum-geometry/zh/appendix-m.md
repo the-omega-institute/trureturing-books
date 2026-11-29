@@ -71,7 +71,7 @@ d_N^2&\le R(q)\le U_M^{\mathrm{bal}}(q),\\
 \end{aligned}
 $$
 
-有限证书只含有理数，不再需要任何对数区间。对满足上述尾矩条件的序列，取 $\eta_j=1/N_j$，便得到同维数的平衡有理证书 $U_j=U_{M_j}^{\mathrm{bal}}(q^{(j)})$，其 $\liminf_jU_j\log N_j$ 等于原试探序列的缩放误差极限下确界。这是带条件的速率保留，不是达到 $C_{\mathrm{Li}}$ 的构造；[@prob-appm-nyman-first-li-subsequence-rate] 所需的尖锐试探序列及其尾矩控制仍未给出，单零点问题仍开放。
+有限证书只含有理数，不再需要任何对数区间。对满足上述尾矩条件的序列，取 $\eta_j=1/N_j$，便得到同维数的平衡有理证书 $U_j=U_{M_j}^{\mathrm{bal}}(q^{(j)})$，其 $\liminf_jU_j\log N_j$ 等于原试探序列的缩放误差极限下确界。上述额外尾矩条件针对沿 $\rho_1$ 的配平；[@rem-appm-nyman-balanced-rank-one] 将用投影尾方向消除此条件。[@prob-appm-nyman-first-li-subsequence-rate] 所需的原始尖锐试探序列仍未构造，单零点问题仍开放。
 :::
 
 ::: {.remark #rem-appm-nyman-breakpoint-certificate title="倒数断点上的 Nyman 试探误差证书（手工推导）"}
@@ -303,7 +303,81 @@ $$
 
 若右侧无穷，由 $\widetilde d_N\ge d_N$ 即得；若右侧有限，先取实现有限下极限的子序列，则 $d_{N_j}\to0$，而 $d_N$ 的单调性使全序列 $d_N\to0$。再用上面的渐近因子夹逼，即得两侧下极限相等。这不以外部 RH 为前提。
 
-因此，假定任意全空间试探序列 $v_j\in V_{N_j}$ 已有有限的缩放误差下极限，可以先换成 $p_{N_j}$、再取 $P_{W_{N_j}}\chi$，得到不大于原下极限的平衡试探速率。它不声称直接配平原来的同一试探函数就保留尖锐常数。精确尾矩为零的系数也可在该约束内有理逼近：舍入 $k\ge2$ 的系数后令 $q_1=-\sum_{k=2}^Nq_k/k$，有限合成的连续性给出任意小的误差开销；取开销为 $o(1/\log N_j)$，再用前述 $S=0$ 的断点证书，就保留这个上界而不需对数区间。这里尚无有效的计算复杂度界，也未构造 [@prob-appm-nyman-first-li-subsequence-rate] 所需的原始尖锐试探速率或证明零点单重性。以上渐近比较同样是手工推导，未另经 Lean 核验。
+**直接配平给定试探。** 上述最优距离比较还能落实到每个原试探函数，而修正不必计算 $p_N=P_N\chi$。沿用 $t,u_N,\alpha_N,\mu_N$，对 $N\ge1$ 与 $v=\sum_{k\le N}c_k\rho_k\in V_N$，定义
+
+$$
+\begin{aligned}
+S(v)&=\langle v,t\rangle=\sum_{k\le N}\frac{c_k}{k},&
+B_Nv&=v-\frac{S(v)}{\alpha_N}u_N,\\
+R(v)&=\|\chi-v\|_2^2.
+\end{aligned}
+$$
+
+因为 $\langle v,u_N\rangle=S(v)$，$B_N$ 在 $V_N$ 上就是到 $W_N$ 的正交投影，故精确消去尾矩。又有 $\langle\chi,u_N\rangle=\mu_N$，所以将残差分成平行与垂直于 $u_N$ 的两部分，得到精确恒等式
+
+$$
+R(B_Nv)=R(v)
+ -\frac{|\mu_N-S(v)|^2}{\alpha_N}
+ +\frac{|\mu_N|^2}{\alpha_N}.
+$$
+
+配平将平行分量从 $(\mu_N-S(v))u_N/\alpha_N$ 换成 $\mu_Nu_N/\alpha_N$，垂直分量不变。前面的粗矩界因而给出恒成立的 $R(B_Nv)\le R(v)/\alpha_N\le2R(v)$。若 $d_N\to0$，更小的极限空间余项则给出
+
+$$
+R(B_Nv)\le R(v)
+ +\frac{\alpha_\infty-\alpha_N}{\alpha_N}d_N^2
+ \le\frac{\alpha_\infty}{\alpha_N}R(v),
+\qquad \frac{\alpha_\infty}{\alpha_N}\longrightarrow1.
+$$
+
+这是对每个给定试探的比较，实际修正只使用 $P_Nt$。对 $N_j\ge2$、$N_j\to\infty$，若 $L=\liminf_jR(v_j)\log N_j<\infty$，则沿实现下极限的子序列有 $v_j\to\chi$。由 $d_{N_j}^2\le R(v_j)$ 及距离单调性，全序列 $d_N\to0$，无须外部 RH。因此
+
+$$
+\liminf_jR(B_{N_j}v_j)\log N_j\le L.
+$$
+
+该比较保留的是可达上界。由 $B_N(v+a u_N)=B_Nv$ 可见，配平会删去原试探的平行误差分量，不能从此估计推出任意试探序列的下极限恒等式。若原上界达到 $C_{\mathrm{Li}}$，则下文的 Burnol 下界另行将平衡序列的下极限夹定为该常数；这仍以原始尖锐上界为条件。
+
+**近似方向与精确有理配平。** 精确的 $P_Nt$ 也可用有限合成 $\widehat u_N\in V_N$ 逼近。设 $0\le\varepsilon_N<\sqrt{\alpha_N}$ 且 $\|\widehat u_N-u_N\|_2\le\varepsilon_N$，定义
+
+$$
+\begin{aligned}
+\gamma_N&=\langle\widehat u_N,t\rangle,&
+D_N&=\alpha_N-\sqrt{\alpha_N}\varepsilon_N>0,\\
+\widehat B_Nv&=v-\frac{S(v)}{\gamma_N}\widehat u_N.
+\end{aligned}
+$$
+
+在 $V_N$ 内与 $t$ 配对等于与 $u_N$ 配对，故 $|\gamma_N-\alpha_N|\le\sqrt{\alpha_N}\varepsilon_N$、$\gamma_N\ge D_N$，且 $S(\widehat B_Nv)=0$ 恰好成立。令 $Q_N$ 为 $H$ 上到 $u_N^\perp$ 的正交投影，则
+
+$$
+\begin{aligned}
+\frac{\widehat u_N}{\gamma_N}-\frac{u_N}{\alpha_N}
+ &=\frac{Q_N(\widehat u_N-u_N)}{\gamma_N},\\
+\|\widehat B_Nv-B_Nv\|_2
+ &\le |S(v)|\frac{\varepsilon_N}{D_N}
+ \le\sqrt{R(v)}\frac{\varepsilon_N}{D_N},\\
+\sqrt{R(\widehat B_Nv)}
+ &\le\left(\sqrt{\frac{\alpha_\infty}{\alpha_N}}
+        +\frac{\varepsilon_N}{D_N}\right)\sqrt{R(v)}
+ \qquad(\chi\in\mathcal V).
+\end{aligned}
+$$
+
+第二行保留了原试探在 $x>1$ 上的完整误差 $|S(v)|^2\le R(v)$，第三行再用三角不等式。由于 $\alpha_N\ge1/2$，只需 $\varepsilon_{N_j}\to0$，括号因子就趋于 $1$；不需要额外的 $\sqrt{\log N_j}\varepsilon_{N_j}\to0$ 条件。
+
+对每个正精度 $\varepsilon_N$，这种近似在有理系数内存在：若 $u_N=\sum_{k\le N}a_k\rho_k$，取有理 $r_k$ 并用前面的合成范数界，使 $\sum_k|r_k-a_k|\sqrt{2/k}\le\varepsilon_N$，即可令 $\widehat u_N=\sum_kr_k\rho_k$。原试探系数 $c_k$ 也为有理数时，$\gamma_N=\sum_kr_k/k$ 为严格正的有理数，故 $b_k=c_k-S(v)r_k/\gamma_N$ 全为有理数且 $\sum_kb_k/k=0$。记 $C_b=1+\sum_k|b_k|$、$A_j(b)=1+\sum_kb_k\lfloor j/k\rfloor$，原积分证书化为
+
+$$
+\begin{aligned}
+U_M^{\mathrm{bal}}(b)&=\frac{C_b^2}{M}
+       +\sum_{j=1}^{M-1}\frac{A_j(b)^2}{j(j+1)},\\
+d_N^2&\le R(\widehat B_Nv)\le U_M^{\mathrm{bal}}(b),\\
+0&\le U_M^{\mathrm{bal}}(b)-R(\widehat B_Nv)\le\frac{C_b^2}{M}.
+\end{aligned}
+$$
+
+因此，先将任意实系数原试探按前面的预算有理化，使平方误差开销为 $o(1/\log N_j)$，再取 $\varepsilon_{N_j}\to0$ 并精确归一化配平，最后选 $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$，就得到仅含有理运算的零尾证书 $U_j$，满足 $\liminf_jU_j\log N_j\le L$。证书不再需要对数区间，也没有额外的原试探尾矩假设；这里给出的是近似存在性与误差预算，未给出投影的计算复杂度或达到 $C_{\mathrm{Li}}$ 的原始试探构造。 以上同样是**手工推导，未另经 Lean 核验**。
 
 边界上，$N=0$ 时两个空间均为 $\{0\}$，所以 $d_0=\widetilde d_0=1$，不使用分母公式。$N=1$ 时尾矩条件迫使唯一系数为零，故 $W_1=\{0\}$、$\widetilde d_1^2=1$；这与修正式完全一致。
 :::

@@ -71,7 +71,7 @@ d_N^2&\le R(q)\le U_M^{\mathrm{bal}}(q),\\
 \end{aligned}
 $$
 
-The finite certificate contains only rational numbers and needs no logarithm intervals. For a sequence satisfying the tail-moment condition above, take $\eta_j=1/N_j$. This gives balanced rational certificates $U_j=U_{M_j}^{\mathrm{bal}}(q^{(j)})$ in the same dimensions, with $\liminf_jU_j\log N_j$ equal to the original trial sequence's scaled-error lower limit. This conditionally preserves a rate; it does not construct trials attaining $C_{\mathrm{Li}}$. The sharp trial sequence required by [@prob-appm-nyman-first-li-subsequence-rate] and control of its tail moment are still missing, and simplicity remains open.
+The finite certificate contains only rational numbers and needs no logarithm intervals. For a sequence satisfying the tail-moment condition above, take $\eta_j=1/N_j$. This gives balanced rational certificates $U_j=U_{M_j}^{\mathrm{bal}}(q^{(j)})$ in the same dimensions, with $\liminf_jU_j\log N_j$ equal to the original trial sequence's scaled-error lower limit. The extra moment condition here concerns balancing along $\rho_1$; [@rem-appm-nyman-balanced-rank-one] removes it by using the projected tail direction. The original sharp trial sequence required by [@prob-appm-nyman-first-li-subsequence-rate] is still missing, and simplicity remains open.
 :::
 
 ::: {.remark #rem-appm-nyman-breakpoint-certificate title="Nyman Trial-Error Certificates at Reciprocal Breakpoints (Manual derivation)"}
@@ -303,7 +303,81 @@ $$
 
 If the right side is infinite, use $\widetilde d_N\ge d_N$. If it is finite, first take a subsequence realizing that finite lower limit. Then $d_{N_j}\to0$, and monotonicity of $d_N$ forces $d_N\to0$ along the full sequence. The asymptotic factor above now bounds the two lower limits by the same value. This argument does not invoke external RH.
 
-Consequently, given any full-space trial sequence $v_j\in V_{N_j}$ with a finite scaled-error lower limit, first replacing it by $p_{N_j}$ and then by $P_{W_{N_j}}\chi$ gives a balanced trial rate no larger than the original lower limit. This does not assert that directly balancing the original trial function preserves its sharp constant. Zero-tail coefficients can also be approximated by rationals within the constraint: round the coefficients for $k\ge2$, then set $q_1=-\sum_{k=2}^Nq_k/k$. Continuity of finite synthesis makes the error overhead arbitrarily small. Choosing overhead $o(1/\log N_j)$ and then using the preceding breakpoint certificate with $S=0$ preserves this upper bound without logarithm intervals. No effective computational complexity bound is supplied, nor is the original sharp trial rate in [@prob-appm-nyman-first-li-subsequence-rate] constructed or simplicity of zeros proved. These asymptotic comparisons are also manual derivations, not separately checked in Lean.
+**Balancing a given trial directly.** The optimal-distance comparison above can also be realized on each original trial without computing $p_N=P_N\chi$ for the correction. Retain $t,u_N,\alpha_N,\mu_N$. For $N\ge1$ and $v=\sum_{k\le N}c_k\rho_k\in V_N$, define
+
+$$
+\begin{aligned}
+S(v)&=\langle v,t\rangle=\sum_{k\le N}\frac{c_k}{k},&
+B_Nv&=v-\frac{S(v)}{\alpha_N}u_N,\\
+R(v)&=\|\chi-v\|_2^2.
+\end{aligned}
+$$
+
+Since $\langle v,u_N\rangle=S(v)$, the map $B_N$ on $V_N$ is the orthogonal projection onto $W_N$, so it cancels the tail moment exactly. Moreover, $\langle\chi,u_N\rangle=\mu_N$. Decomposing the residual into components parallel and perpendicular to $u_N$ therefore gives the exact identity
+
+$$
+R(B_Nv)=R(v)
+ -\frac{|\mu_N-S(v)|^2}{\alpha_N}
+ +\frac{|\mu_N|^2}{\alpha_N}.
+$$
+
+Balancing changes the parallel component from $(\mu_N-S(v))u_N/\alpha_N$ to $\mu_Nu_N/\alpha_N$ and leaves the perpendicular component unchanged. The preceding coarse moment bound thus gives the unconditional estimate $R(B_Nv)\le R(v)/\alpha_N\le2R(v)$. If $d_N\to0$, the smaller remainder in the limiting space gives
+
+$$
+R(B_Nv)\le R(v)
+ +\frac{\alpha_\infty-\alpha_N}{\alpha_N}d_N^2
+ \le\frac{\alpha_\infty}{\alpha_N}R(v),
+\qquad \frac{\alpha_\infty}{\alpha_N}\longrightarrow1.
+$$
+
+This compares each given trial, and the correction itself uses only $P_Nt$. For $N_j\ge2$ with $N_j\to\infty$, if $L=\liminf_jR(v_j)\log N_j<\infty$, then $v_j\to\chi$ along a subsequence realizing the lower limit. Since $d_{N_j}^2\le R(v_j)$ and the distances decrease, the full sequence satisfies $d_N\to0$, without external RH. Consequently
+
+$$
+\liminf_jR(B_{N_j}v_j)\log N_j\le L.
+$$
+
+The comparison preserves attainable upper bounds. The identity $B_N(v+a u_N)=B_Nv$ shows that balancing removes a parallel error component from the original trial, so this estimate does not give a lower-limit identity for arbitrary trial sequences. If the original upper bound attains $C_{\mathrm{Li}}$, the Burnol lower bound below separately pins the balanced sequence's lower limit to that constant; the original sharp upper bound remains a hypothesis.
+
+**Approximate directions and exact rational balancing.** The exact $P_Nt$ can itself be approximated by a finite synthesis $\widehat u_N\in V_N$. Suppose $0\le\varepsilon_N<\sqrt{\alpha_N}$ and $\|\widehat u_N-u_N\|_2\le\varepsilon_N$, and define
+
+$$
+\begin{aligned}
+\gamma_N&=\langle\widehat u_N,t\rangle,&
+D_N&=\alpha_N-\sqrt{\alpha_N}\varepsilon_N>0,\\
+\widehat B_Nv&=v-\frac{S(v)}{\gamma_N}\widehat u_N.
+\end{aligned}
+$$
+
+Pairing with $t$ inside $V_N$ equals pairing with $u_N$, so $|\gamma_N-\alpha_N|\le\sqrt{\alpha_N}\varepsilon_N$, $\gamma_N\ge D_N$, and $S(\widehat B_Nv)=0$ holds exactly. Let $Q_N$ be the orthogonal projection in $H$ onto $u_N^\perp$. Then
+
+$$
+\begin{aligned}
+\frac{\widehat u_N}{\gamma_N}-\frac{u_N}{\alpha_N}
+ &=\frac{Q_N(\widehat u_N-u_N)}{\gamma_N},\\
+\|\widehat B_Nv-B_Nv\|_2
+ &\le |S(v)|\frac{\varepsilon_N}{D_N}
+ \le\sqrt{R(v)}\frac{\varepsilon_N}{D_N},\\
+\sqrt{R(\widehat B_Nv)}
+ &\le\left(\sqrt{\frac{\alpha_\infty}{\alpha_N}}
+        +\frac{\varepsilon_N}{D_N}\right)\sqrt{R(v)}
+ \qquad(\chi\in\mathcal V).
+\end{aligned}
+$$
+
+The second line retains the original trial's full error on $x>1$, namely $|S(v)|^2\le R(v)$; the third then uses the triangle inequality. Since $\alpha_N\ge1/2$, the factor in parentheses tends to $1$ whenever $\varepsilon_{N_j}\to0$. No extra condition $\sqrt{\log N_j}\varepsilon_{N_j}\to0$ is needed.
+
+For every positive tolerance $\varepsilon_N$, such approximation exists within rational coefficients: if $u_N=\sum_{k\le N}a_k\rho_k$, choose rational $r_k$ using the preceding synthesis norm bound so that $\sum_k|r_k-a_k|\sqrt{2/k}\le\varepsilon_N$, and set $\widehat u_N=\sum_kr_k\rho_k$. When the original trial coefficients $c_k$ are also rational, $\gamma_N=\sum_kr_k/k$ is a strictly positive rational number. Hence $b_k=c_k-S(v)r_k/\gamma_N$ are rational and satisfy $\sum_kb_k/k=0$ exactly. Writing $C_b=1+\sum_k|b_k|$ and $A_j(b)=1+\sum_kb_k\lfloor j/k\rfloor$, the original integral certificate becomes
+
+$$
+\begin{aligned}
+U_M^{\mathrm{bal}}(b)&=\frac{C_b^2}{M}
+       +\sum_{j=1}^{M-1}\frac{A_j(b)^2}{j(j+1)},\\
+d_N^2&\le R(\widehat B_Nv)\le U_M^{\mathrm{bal}}(b),\\
+0&\le U_M^{\mathrm{bal}}(b)-R(\widehat B_Nv)\le\frac{C_b^2}{M}.
+\end{aligned}
+$$
+
+Therefore, first rationalize any original real trial using the preceding budget with squared-error overhead $o(1/\log N_j)$, then choose $\varepsilon_{N_j}\to0$ and balance by exact normalization, and finally take $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$. This produces zero-tail certificates $U_j$ using only rational arithmetic, with $\liminf_jU_j\log N_j\le L$. They require no logarithm intervals or additional moment hypothesis on the original trials. This is an approximation-existence argument with error budgets; it provides neither a computational complexity bound for the projection nor the original trial construction attaining $C_{\mathrm{Li}}$. These are also **manual derivations, not separately Lean-checked**.
 
 At the boundary $N=0$, both spans are $\{0\}$, so $d_0=\widetilde d_0=1$ and the denominator formula is not used. For $N=1$, the tail-moment constraint forces the sole coefficient to vanish, so $W_1=\{0\}$ and $\widetilde d_1^2=1$, in agreement with the correction formula.
 :::
