@@ -447,34 +447,6 @@ $$
 
 `ARGUED` 该比值趋于 $2/\pi$。对固定和最佳两种读法分别取 $f(u)=1-\cos u$ 与 $f(u)=1-|\cos u|$。用正纵标计数公式在 $Y=\sqrt n$ 处分段。低段至多贡献 $O(Y\log Y)$；高段把相位换成 $n/\gamma$ 的总误差为 $O(n\log Y/Y^2)$。再用 $N(T)$ 与平滑主项之间的 $O(\log T)$ 误差作分部求和，余量为 $O(\sqrt n\log n)$。在主积分换元 $u=n/T$，得到配对总和的首项为 $(n\log n/\pi)\int_0^\infty f(u)\,du/u^2$。固定读法的积分为 $\pi/2$。对最佳读法沿半周期折叠，由 $\sum_{k\in\mathbb Z}(u+k\pi)^{-2}=\csc^2u$，积分变成 $\int_0^{\pi/2}(1+\cos u)^{-1}du=1$。所以在同一制备下，允许调换标签改变了亏额首项的大小。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397676760)
 
-<a id="mirror-arc-qomega-zero-phase-coherent-sampling"></a>
-
-**正零点的相位能采样多少个实振幅？** 给观测装置配备共同相位参照，在每个 $z=2^{i\gamma}$ 处记录实系数多项式 $P(z)=\sum_{j=0}^{d-1}v_jz^j$ 的实部与虚部。如果 $d=2n$，少于 $n$ 个正零点只能提供少于 $d$ 个实线性读数。若所取 $n$ 个相位都不在实轴且实部互异，零读数意味着 $P$ 在这 $n$ 个相位连同共轭处都消失；次数至多 $2n-1$，于是全部系数为零。用含误差区间的零点表核验，前四个正零点足以区分任意八个实振幅，前三十二个足以区分任意六十四个实系数。此处每个系数都是独立的线性输入。恰取这三十二个零点时，六十四维归一化格拉姆行列式的常用对数约为 $-202.8340$。增至前十万个正零点，各行所有非对角绝对值之和均小于 $0.468$，故每个输入的观测范数平方介于原值的 $0.532$ 倍与 $1.468$ 倍之间。此读数要求保留相位；仅测强度时可出现前述八槽制备的整圆歧义。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
-
-<a id="mirror-arc-qomega-positive-zero-octant-rule"></a>
-
-**最早用哪几个零点就能把三根相位轴调回正交？** 在底数 $2$ 处记 $u_i=\cos(\gamma_i\log2)$，按正零点高度排序。要使 $1,z,z^2$ 三个通道的格拉姆矩阵恰等于 $I_3$，归一化非负权重需要满足 $\sum_i w_i u_i=0$ 及 $\sum_i w_i u_i^2=1/2$。取第 $1,2,6$ 个零点。对这三个不同节点，二次拉格朗日插值给出精确权重 $w_i=(1/2+u_ju_k)/[(u_i-u_j)(u_i-u_k)]$，其中 $j,k$ 为其余两节点。区间计算证实三者为正，约为 $0.31229,0.12252,0.56519$。按精确权重平均，三维线性编码的每个点积都恢复，包括八分球的原始边长与四分之一圈的输运转角。前五个节点做不到：其余弦范围 $[m,M]$ 满足 $-mM<0.055$；任意支持在此区间且均值为零的分布都满足 $\mathbb E u^2\le-mM$，达不到 $1/2$。因此第六个零点首次使这种正权校准成为可能。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
-
-<a id="mirror-arc-qomega-bell-return-field"></a>
-
-**一次贝尔返回测量能保留整个最短弧系数域吗？** 制备一对最大纠缠自旋。第一颗沿一个叶胞的最短弧边界绕行，另一颗作参照，最后投影回初始贝尔态。若 $U_f$ 是该面闭路的旋子，返回概率为 $\kappa_f=|\operatorname{tr}U_f/2|^2=\cos^2(\Omega_f/2)$，其中 $\Omega_f$ 为球面角盈。对整数顶点 $a,b,c$，置 $A=a\cdot a,B=b\cdot b,C=c\cdot c$，$D=\det[a,b,c]$，$X=\sqrt{ABC}+(a\cdot b)\sqrt C+(b\cdot c)\sqrt A+(c\cdot a)\sqrt B$。立体角公式给出 $\kappa_f=Y/(1+Y)$，其中 $Y=X^2/D^2$。第三层每个面的三个边点积均正，故 $Y$ 的根号展开具有正系数，含有生成[该面射影域](#mirror-arc-qomega-six-prime-transport-field)的三个平方类。改变其中任一生成元符号都会降低 $Y$，所有共轭值仍为非负平方，故也降低 $\kappa_f$。任取一组面并赋予严格正的有理采样概率，其平均返回概率生成各面射影域的合成域。对全部 $64$ 面等概率取样，该概率约为 $0.99981730880844$，单个精确值在 $\mathbb Q$ 上的次数为 $64$。最少三个面就能达到这个次数：按上游三角角支 $0,1,2$、中央支 $3$ 的顺序，$001,011,301$ 就是一组。一共有 $1080$ 组三面可以做到。有限次实验只给出对这一精确概率的估计。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399414202)
-
-<a id="mirror-arc-qomega-positive-eight-phase-rule"></a>
-
-**八个系数可以读出之后，何时能把它们的距离也精确还原？** 底数固定为 $2$，沿用复振幅读数和归一化非负采样权重。要使 $1,z,\ldots,z^7$ 的格拉姆矩阵等于 $I_8$，必须且只需让从一阶到七阶的余弦矩同时为零。前十八个正零点首次允许这种选择。取序号 $1,2,3,4,6,7,8,18$，用总权为一和七项矩约束解八个权重，区间线性代数验证了唯一解的每个分量均严格为正。前十七个零点还有一项可直接复算的排除凭证：以 $-43618,-39865,0,0,1330,19528,12005$ 为一阶至七阶余弦的系数，所得函数在十七个采样点的值都超过 $9999$。任何归一化非负平均都为正，而七项余弦矩若全为零，此函数的平均也必须为零。在这个观察方案中，前四个正零点足以区分所有八维输入，第十八个才首次允许精确保持每个输入的长度。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
-
-<a id="mirror-arc-qomega-bell-field-twelve-faces"></a>
-
-**删掉哪些面会让平均返回概率的系数域变小？** 在[贝尔返回实验](#mirror-arc-qomega-bell-return-field)中，对保留的每个面赋予严格正的有理权重并令总和为一。一个根号符号变换固定平均概率，当且仅当它固定每个被保留的面域。逐一比较六个素数根号的 $63$ 种非恒等符号变换，单种变换最多固定 $52$ 个面；唯一达到上限的是仅翻转 $\sqrt{11}$。因此无论删去哪八个面，甚至任意删去十一个，剩余平均概率仍生成六素数域。真正能使域缩小的最少删法恰有一组十二面：按上游分支编号，删去全部 $3ij$、$i\ne j$（$i,j\in\{0,1,2,3\}$）。余下 $52$ 面的域为 $\mathbb Q(\sqrt2,\sqrt3,\sqrt5,\sqrt7,\sqrt{13})$，次数 $32$。若预先选面，只需选中特定三个面就可得到完整域；这里的 $53$ 是对任意保留集都有效的保证。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399414202)
-
-<a id="mirror-arc-qomega-bell-composed-monitoring"></a>
-
-**走完六十四个面，什么时候测量？** 对[短弧贝尔返回实验](#mirror-arc-qomega-bell-return-field)中的每个面，先从同一基点沿连接路径到达该面，再正向绕边一周，最后沿连接路径逆向输运回基点。每条闭路都绕同一基点法轴转过该面的球面面积 $\Omega_f$。各面铺满八分球，故 $\sum_f\Omega_f=\pi/2$。制备一对最大纠缠自旋，让第一颗依次走完所有闭路，第二颗留作参照。仅在最后投影回初始贝尔态，成功率为 $\cos^2((\sum_f\Omega_f)/2)=1/2$。若每走完一面就作一次二元投影并要求每次都通过，成功率变为 $\prod_f\kappa_f\approx0.9883737138$，其中 $\kappa_f=\cos^2(\Omega_f/2)$。若同样逐面测量，但只保留最后一次的结果，则最终通过率为 $(1+\prod_f(2\kappa_f-1))/2\approx0.9884391838$。原因是可达的两个正交贝尔态在每次未读测量后，以概率 $1-\kappa_f$ 交换占据。前一种事件要求全程通过，后一种还计入中途离开又返回的记录。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399682045)
-
-<a id="mirror-arc-qomega-positive-sixtyfour-rule"></a>
-
-**扩大到六十四个独立实振幅。** 将第 $j$ 个通道编为 $z^j$，$0\le j<64$，在成对零点相位上读取复振幅。取底数 $2$，前三十二个正零点足以区分任意两个输入。若要求同一套归一化非负权重精确保留所有输入的点积，最早可用的前缀则止于第 $301$ 个正零点。上界来自在此前缀中选出的 $64$ 个节点，对零至六十三阶余弦矩列方程；用零点区间解线性系统，每个权重都严格为正。下界由一组公开的整数系数给出：相应的余弦多项式无常数项，在前 $300$ 个采样点均大于 $9985$。若存在等距的正权采样，六十三个非恒定余弦矩应全为零，故多项式均值为零，与逐点正性冲突。这一门槛针对任意六十四个独立系数。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
-
 ## 对照黎曼零点的校准
 
 [已冻结的黎曼猜想定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)给出非平凡零点的临界线位置。下面的闭弧测量指定如何将这些零点用于滤波。
@@ -522,15 +494,81 @@ $P_B(z)=(1+4z)\prod_{p\notin B}(1+pz)\prod_{p\in B}(p+z).$
 
 <a id="mirror-arc-qomega-prime-word-phase-slope"></a>
 
-**把六个素数开关串起来，观察者能还原哪些动作？** 相对于未翻转制备，翻转素数 $p$ 引入单位模传递因子 $h_p(z)=(p+z)/(1+pz)$。一个拼接词在各素数上的有向净次数为 $n_p$，总传递为 $\prod_p h_p^{n_p}$。完整复传递只依赖六个净次数；在整圆上两传递相同，其在 $-p$ 的零极点阶数也相同，故六个净次数逐一相等。总绕数为 $-\sum_p n_p$。在 $z=e^{i\phi}$ 处相对未翻转参照读负相位导数，所得 $\sum_p n_p(p^2-1)/(p^2+1+2p\cos\phi)$ 对拼接可加。对 $64$ 个二元地址，仅取 $\cos\phi=0$，此斜率已有 $64$ 个不同值，最小间隔 $24/5185$；在 $\cos\phi=1$ 则只得 $52$ 个值。对任意实权重，任选六个不同的余弦即可恢复全部权重：两条响应之差通分后分子次数至多五，在六点消失便恒为零；各极点互异，可逐个取出系数。这里的斜率是相对于相位设定的导数。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398813859)
+**把六个素数开关串起来，观察者能还原哪些动作？** `MODEL` 相对于未翻转制备，翻转素数 $p$ 引入单位模传递因子 $h_p(z)=(p+z)/(1+pz)$。一个拼接词在各素数上的有向净次数为 $n_p$，总传递为 $\prod_p h_p^{n_p}$。
+
+`ARGUED` 完整复传递只依赖六个净次数；在整圆上两传递相同，其在 $-p$ 的零极点阶数也相同，故六个净次数逐一相等。总绕数为 $-\sum_p n_p$。在 $z=e^{i\phi}$ 处相对未翻转参照读负相位导数，所得 $\sum_p n_p(p^2-1)/(p^2+1+2p\cos\phi)$ 对拼接可加。
+
+`CERT` 对 $64$ 个二元地址，仅取 $\cos\phi=0$，此斜率已有 $64$ 个不同值，最小间隔 $24/5185$；在 $\cos\phi=1$ 则只得 $52$ 个值。
+
+`ARGUED` 对任意实权重，任选六个不同的余弦即可恢复全部权重：两条响应之差通分后分子次数至多五，在六点消失便恒为零；各极点互异，可逐个取出系数。这里的斜率是相对于相位设定的导数。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398813859)
 
 <a id="mirror-arc-qomega-spectral-centroid-map"></a>
 
-**黎曼零点的谱正性怎样传到原胞？** 取固定素数 $p$。书中经典 RH [@thm-ou-ch03-imported-rh] 给出 $z=p^{\rho-1/2}=p^{i\gamma}$。取[六十四个顶点和重心](#mirror-arc-qomega-centroid-gram-flats)的正本原代表用于下列两种编码。负纵坐标给出其正伙伴的共轭相位，两者等权平均相当于取正纵坐标平均的实部。对同一批正零点按重数取平均，以 $\operatorname{Re}\mathbb E(f\bar g)$ 为内积。把重心 $v$ 编为 $v_1+v_2z+v_3z^2$，令 $c_j=\mathbb E\cos(j\gamma\log p)$。三根坐标轴像的格拉姆矩阵 $H$ 对角元为 $1$，相邻元为 $c_1$，首尾元为 $c_2$。展开行列式得 $\det H=(1-c_2)(1+c_2-2c_1^2)=4\,\mathbb E[\sin^2(\gamma\log p)]\,\operatorname{Var}[\cos(\gamma\log p)]$。当 $p=2$ 时，仅用前两个正零点就得到 $0.12460375\pm8\cdot10^{-9}$。任意三条重心射线以 $V$ 为列矩阵，都满足 $\det(V^\top H V)=\det(H)\det(V)^2$。在上述底数 $2$、前两个正零点的样本上，半正定矩阵 $H$ 的行列式严格为正，故实线性映射是单射，$\operatorname{rank}(V^\top H V)=\operatorname{rank}(V)$。全部 $684$ 个共面三元组及 $40980$ 个满秩三元组都保持各自的秩。若改为先取正本原坐标，再为同一个 $v$ 编入乘法地址 $(2^{v_1}3^{v_2}5^{v_3})^{i\gamma}$，共面的 $[1:1:1],[3:1:1],[5:2:2]$ 在同一零点样本中得到行列式 $0.7496831\pm6\cdot10^{-8}$。两种观察方式均给出半正定格拉姆矩阵，保留共面性的机制可由显式映射逐项检验。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
+**黎曼零点的谱正性怎样传到原胞？** `MODEL` 取固定素数 $p$。书中经典 RH [@thm-ou-ch03-imported-rh] 给出 $z=p^{\rho-1/2}=p^{i\gamma}$。下列两种编码均采用[六十四条顶点和重心射线](#mirror-arc-qomega-centroid-gram-flats)的正本原代表，每条射线由对应叶胞的三个顶点相加得到。负纵坐标给出其正伙伴的共轭相位，两者等权平均相当于取正纵坐标平均的实部。对同一批正零点按重数取平均，以 $\operatorname{Re}\mathbb E(f\bar g)$ 为内积。把重心 $v$ 编为 $v_1+v_2z+v_3z^2$，令 $c_j=\mathbb E\cos(j\gamma\log p)$。
+
+`ARGUED` 三根坐标轴像的格拉姆矩阵 $H$ 对角元为 $1$，相邻元为 $c_1$，首尾元为 $c_2$。展开行列式得 $\det H=(1-c_2)(1+c_2-2c_1^2)=4\,\mathbb E[\sin^2(\gamma\log p)]\,\operatorname{Var}[\cos(\gamma\log p)]$。
+
+`CERT` 当 $p=2$ 时，仅用前两个正零点就得到 $0.12460375\pm8\cdot10^{-9}$。
+
+`ARGUED` 任意三条重心射线以 $V$ 为列矩阵，都满足 $\det(V^\top H V)=\det(H)\det(V)^2$。在上述底数 $2$、前两个正零点的样本上，半正定矩阵 $H$ 的行列式严格为正，故实线性映射是单射，$\operatorname{rank}(V^\top H V)=\operatorname{rank}(V)$。全部 $684$ 个共面三元组及 $40980$ 个满秩三元组都保持各自的秩。
+
+`MODEL` 第二种编码先取正本原坐标，再为同一个 $v$ 编入乘法地址 $(2^{v_1}3^{v_2}5^{v_3})^{i\gamma}$。
+
+`CERT` 共面的 $[1:1:1],[3:1:1],[5:2:2]$ 在同一零点样本中得到行列式 $0.7496831\pm6\cdot10^{-8}$。两种观察方式均给出半正定格拉姆矩阵，保留共面性的机制可由显式映射逐项检验。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
 
 <a id="mirror-arc-qomega-spectral-octant-holonomy"></a>
 
-**同端点的两条路，钟差和输运是否随零点谱一起变化？** 在[三个相位通道的线性编码](#mirror-arc-qomega-spectral-centroid-map)中，以下球面构造要求 $H$ 正定。固定 $p$ 时，$b_T=N(T)/T\to\infty$，下述兰道公式给出 $H\to I$，故充分大高度满足此条件。令单位球上的短大圆弧以单位速度运行。从第一轴直接到第二轴，或经第三轴再到第二轴，两路用时之差（绕行减直达）恰为 $\ell=\arccos c_2$。采用第一、第二、第三轴为正序，沿第一轴到第二轴到第三轴再返回的闭路取有向面积 $+\Omega$。先绕行再逆走直达的闭路取负号。正面积读数代表正向闭路的转角（模一圈），其值为 $\Omega=2\operatorname{atan2}(\sqrt{\det H},1+2c_1+c_2)$。取 $0<\gamma\le T$ 的全部正零点，固定素数 $p$，写 $b_T=N(T)/T$、$a=\log(p)/(2\pi)$。定底数兰道公式给出 $b_T c_j\to-a/p^{j/2}$。在正交原胞附近，$\Omega-\pi/2=-2c_1-c_2+O(\max_j|c_j|^2)$，$\ell-\pi/2=-c_2+O(|c_2|^3)$，式中的指标取 $j=1,2$。直达和绕行时长分别为 $\arccos c_1$ 与 $\arccos c_1+\arccos c_2$；减去各自基线 $\pi/2,\pi$ 后乘 $b_T$，依次趋于 $a/\sqrt p$ 和 $a(1/\sqrt p+1/p)$。因此 $b_T(\ell-\pi/2)\to a/p$、$b_T(\Omega-\pi/2)\to a(2/\sqrt p+1/p)$，两种修正的比值趋于 $1+2\sqrt p$。同一度量的体积平方因子满足 $b_T^2(1-\det H)\to a^2(2/p+1/p^2)$，晚一阶才改变。取 $p=2$ 和前十万个正零点，两种修正之比约 $4.040395$，极限约 $3.828427$。这些计时值依赖所选单位速度。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
+**同端点的两条路，钟差和输运是否随零点谱一起变化？** `MODEL` 在[三个相位通道的线性编码](#mirror-arc-qomega-spectral-centroid-map)中，以下球面构造要求 $H$ 正定。
+
+`ARGUED` 固定 $p$ 时，$b_T=N(T)/T\to\infty$，下述兰道公式给出 $H\to I$，故充分大高度满足此条件。
+
+`MODEL` 令单位球上的短大圆弧以单位速度运行。
+
+`ARGUED` 从第一轴直接到第二轴，或经第三轴再到第二轴，两路用时之差（绕行减直达）恰为 $\ell=\arccos c_2$。采用第一、第二、第三轴为正序，沿第一轴到第二轴到第三轴再返回的闭路取有向面积 $+\Omega$。先绕行再逆走直达的闭路取负号。正面积读数代表正向闭路的转角（模一圈），其值为 $\Omega=2\operatorname{atan2}(\sqrt{\det H},1+2c_1+c_2)$。取 $0<\gamma\le T$ 的全部正零点，固定素数 $p$，写 $b_T=N(T)/T$、$a=\log(p)/(2\pi)$。定底数兰道公式给出 $b_T c_j\to-a/p^{j/2}$。在正交原胞附近，$\Omega-\pi/2=-2c_1-c_2+O(\max_j|c_j|^2)$，$\ell-\pi/2=-c_2+O(|c_2|^3)$，式中的指标取 $j=1,2$。直达和绕行时长分别为 $\arccos c_1$ 与 $\arccos c_1+\arccos c_2$；减去各自基线 $\pi/2,\pi$ 后乘 $b_T$，依次趋于 $a/\sqrt p$ 和 $a(1/\sqrt p+1/p)$。因此 $b_T(\ell-\pi/2)\to a/p$、$b_T(\Omega-\pi/2)\to a(2/\sqrt p+1/p)$，两种修正的比值趋于 $1+2\sqrt p$。同一度量的体积平方因子满足 $b_T^2(1-\det H)\to a^2(2/p+1/p^2)$，晚一阶才改变。
+
+`NUM` 取 $p=2$ 和前十万个正零点，两种修正之比约 $4.040395$，极限约 $3.828427$。这些计时值依赖所选单位速度。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
+
+<a id="mirror-arc-qomega-zero-phase-coherent-sampling"></a>
+
+**正零点的相位能采样多少个实振幅？** `MODEL` 给观测装置配备共同相位参照，在每个 $z=2^{i\gamma}$ 处记录实系数多项式 $P(z)=\sum_{j=0}^{d-1}v_jz^j$ 的实部与虚部。
+
+`ARGUED` 如果 $d=2n$，少于 $n$ 个正零点只能提供少于 $d$ 个实线性读数。若所取 $n$ 个相位都不在实轴且实部互异，零读数意味着 $P$ 在这 $n$ 个相位连同共轭处都消失；次数至多 $2n-1$，于是全部系数为零。
+
+`CERT` 用含误差区间的零点表核验，前四个正零点足以区分任意八个实振幅，前三十二个足以区分任意六十四个实系数。此处每个系数都是独立的线性输入。
+
+`NUM` 恰取这三十二个零点时，六十四维归一化格拉姆行列式的常用对数约为 $-202.8340$。
+
+`CERT` 增至前十万个正零点，各行所有非对角绝对值之和均小于 $0.468$，故每个输入的观测范数平方介于原值的 $0.532$ 倍与 $1.468$ 倍之间。此读数要求保留相位；仅测强度时可出现前述八槽制备的整圆歧义。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
+
+<a id="mirror-arc-qomega-positive-zero-octant-rule"></a>
+
+**最早用哪几个零点就能把三根相位轴调回正交？** `MODEL` 在底数 $2$ 处记 $u_i=\cos(\gamma_i\log2)$，按正零点高度排序。
+
+`ARGUED` 要使 $1,z,z^2$ 三个通道的格拉姆矩阵恰等于 $I_3$，归一化非负权重需要满足 $\sum_i w_i u_i=0$ 及 $\sum_i w_i u_i^2=1/2$。取第 $1,2,6$ 个零点。对这三个不同节点，二次拉格朗日插值给出精确权重 $w_i=(1/2+u_ju_k)/[(u_i-u_j)(u_i-u_k)]$，其中 $j,k$ 为其余两节点。
+
+`CERT` 区间计算证实三者为正，`NUM` 约为 $0.31229,0.12252,0.56519$。
+
+`ARGUED` 按精确权重平均，三维线性编码的每个点积都恢复，包括八分球的原始边长与四分之一圈的输运转角。
+
+`CERT` 前五个节点做不到：其余弦范围 $[m,M]$ 满足 $-mM<0.055$；任意支持在此区间且均值为零的分布都满足 $\mathbb E u^2\le-mM$，达不到 $1/2$。因此第六个零点首次使这种正权校准成为可能。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
+
+<a id="mirror-arc-qomega-positive-eight-phase-rule"></a>
+
+**八个系数可以读出之后，何时能把它们的距离也精确还原？** `MODEL` 底数固定为 $2$，沿用复振幅读数和归一化非负采样权重。
+
+`ARGUED` 要使 $1,z,\ldots,z^7$ 的格拉姆矩阵等于 $I_8$，必须且只需让从一阶到七阶的余弦矩同时为零。
+
+`CERT` 前十八个正零点首次允许这种选择。取序号 $1,2,3,4,6,7,8,18$，用总权为一和七项矩约束解八个权重，区间线性代数验证了唯一解的每个分量均严格为正。前十七个零点还有一项可直接复算的排除凭证：以 $-43618,-39865,0,0,1330,19528,12005$ 为一阶至七阶余弦的系数，所得函数在十七个采样点的值都超过 $9999$。任何归一化非负平均都为正，而七项余弦矩若全为零，此函数的平均也必须为零。
+
+`ARGUED` 在这个观察方案中，前四个正零点足以区分所有八维输入，第十八个才首次允许精确保持每个输入的长度。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
+
+<a id="mirror-arc-qomega-positive-sixtyfour-rule"></a>
+
+**扩大到六十四个独立实振幅。** `MODEL` 将第 $j$ 个通道编为 $z^j$，$0\le j<64$，在成对零点相位上读取复振幅。
+
+`CERT` 取底数 $2$，前三十二个正零点足以区分任意两个输入。若要求同一套归一化非负权重精确保留所有输入的点积，最早可用的前缀则止于第 $301$ 个正零点。上界来自在此前缀中选出的 $64$ 个节点，对零至六十三阶余弦矩列方程；用零点区间解线性系统，每个权重都严格为正。下界由一组公开的整数系数给出：相应的余弦多项式无常数项，在前 $300$ 个采样点均大于 $9985$。
+
+`ARGUED` 若存在等距的正权采样，六十三个非恒定余弦矩应全为零，故多项式均值为零，与逐点正性冲突。这一门槛针对任意六十四个独立系数。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7398737861)
 
 ## 有理自旋和乐与输运数域
 
@@ -575,6 +613,40 @@ $$
 :::
 
 六位寄存器因此有一种精确的算术实现。用六个素数的子集 $S$ 寻址基元 $b_S=\prod_{p\in S}\sqrt p$，保留 $64$ 个有理系数。乘法可逐项计算为 $b_Sb_T=(\prod_{p\in S\cap T}p)b_{S\triangle T}$。把六位地址拆成两个三位地址即可在八行八列中排布这些系数。若使用通常的矩阵乘法，任何保幺嵌入 $E\hookrightarrow M_d(\mathbb Q)$ 都将 $\mathbb Q^d$ 变为 $E$ 上的向量空间，故 $64\mid d$。域在自身上的乘法给出 $d=64$ 的可达表示。这样就能检验从六素数寄存器到原胞 $8\times8$ 密度算符的拟议对应保留了哪种运算。域次数描述射影转动的系数，带符号单位旋量的归一化另有平方根条件。
+
+<a id="mirror-arc-qomega-bell-return-field"></a>
+
+**一次贝尔返回测量能保留整个最短弧系数域吗？** `MODEL` 制备一对最大纠缠自旋。第一颗沿一个叶胞的最短弧边界绕行，另一颗作参照，最后投影回初始贝尔态。
+
+`ARGUED` 若 $U_f$ 是该面闭路的旋子，返回概率为 $\kappa_f=|\operatorname{tr}U_f/2|^2=\cos^2(\Omega_f/2)$，其中 $\Omega_f$ 为球面角盈。对整数顶点 $a,b,c$，置 $A=a\cdot a,B=b\cdot b,C=c\cdot c$，$D=\det[a,b,c]$，$X=\sqrt{ABC}+(a\cdot b)\sqrt C+(b\cdot c)\sqrt A+(c\cdot a)\sqrt B$。立体角公式给出 $\kappa_f=Y/(1+Y)$，其中 $Y=X^2/D^2$。第三层每个面的三个边点积均正，故 $Y$ 的根号展开具有正系数，含有生成[该面射影域](#mirror-arc-qomega-six-prime-transport-field)的三个平方类。改变其中任一生成元符号都会降低 $Y$，所有共轭值仍为非负平方，故也降低 $\kappa_f$。任取一组面并赋予严格正的有理采样概率，其平均返回概率生成各面射影域的合成域。
+
+`NUM` 对全部 $64$ 面等概率取样，该概率约为 $0.99981730880844$。`ARGUED` 单个精确值在 $\mathbb Q$ 上的次数为 $64$。
+
+`CERT` 最少三个面就能达到这个次数：按上游三角角支 $0,1,2$、中央支 $3$ 的顺序，$001,011,301$ 就是一组。一共有 $1080$ 组三面可以做到。有限次实验只给出对这一精确概率的估计。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399414202)
+
+<a id="mirror-arc-qomega-bell-field-twelve-faces"></a>
+
+**删掉哪些面会让平均返回概率的系数域变小？** `MODEL` 在[贝尔返回实验](#mirror-arc-qomega-bell-return-field)中，对保留的每个面赋予严格正的有理权重并令总和为一。
+
+`ARGUED` 一个根号符号变换固定平均概率，当且仅当它固定每个被保留的面域。
+
+`CERT` 逐一比较六个素数根号的 $63$ 种非恒等符号变换，单种变换最多固定 $52$ 个面；唯一达到上限的是仅翻转 $\sqrt{11}$。
+
+`ARGUED` 因此无论删去哪八个面，甚至任意删去十一个，剩余平均概率仍生成六素数域。
+
+`CERT` 真正能使域缩小的最少删法恰有一组十二面：按上游分支编号，删去全部 $3ij$、$i\ne j$（$i,j\in\{0,1,2,3\}$）。余下 $52$ 面的域为 $\mathbb Q(\sqrt2,\sqrt3,\sqrt5,\sqrt7,\sqrt{13})$，次数 $32$。若预先选面，只需选中特定三个面就可得到完整域；这里的 $53$ 是对任意保留集都有效的保证。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399414202)
+
+<a id="mirror-arc-qomega-bell-composed-monitoring"></a>
+
+**走完六十四个面，什么时候测量？** `MODEL` 对[短弧贝尔返回实验](#mirror-arc-qomega-bell-return-field)中的每个面，先从同一基点沿连接路径到达该面，再正向绕边一周，最后沿连接路径逆向输运回基点。
+
+`ARGUED` 每条闭路都绕同一基点法轴转过该面的球面面积 $\Omega_f$。各面铺满八分球，故 $\sum_f\Omega_f=\pi/2$。
+
+`MODEL` 制备一对最大纠缠自旋，让第一颗依次走完所有闭路，第二颗留作参照。
+
+`ARGUED` 仅在最后投影回初始贝尔态，成功率为 $\cos^2((\sum_f\Omega_f)/2)=1/2$。若每走完一面就作一次二元投影并要求每次都通过，成功率变为 $\prod_f\kappa_f\approx0.9883737138$，其中 $\kappa_f=\cos^2(\Omega_f/2)$。若同样逐面测量，但只保留最后一次的结果，则最终通过率为 $(1+\prod_f(2\kappa_f-1))/2\approx0.9884391838$。`NUM` 所列两个小数由两个有限乘积求得。
+
+`ARGUED` 原因是可达的两个正交贝尔态在每次未读测量后，以概率 $1-\kappa_f$ 交换占据。前一种事件要求全程通过，后一种还计入中途离开又返回的记录。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7399682045)
 
 <a id="mirror-arc-qomega-bilateral-register"></a>
 
