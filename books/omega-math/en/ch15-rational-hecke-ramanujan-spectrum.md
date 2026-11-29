@@ -357,6 +357,20 @@ $$
 The $1091$ nontrivial squared singular values of $B$ all satisfy $\sigma_i^2<19$. The corresponding adjacency eigenvalues have magnitude less than $\sqrt{19}<2\sqrt5$.
 :::
 
+::: {.example #ex-ch15-hecke-window-moore-floor title="Trivial Eigenvalues and a Spectral Window at the Vertex Floor"}
+Use the root spectral moments of the six-regular tree from the preceding chapter. At girth $158$, growing $78$ layers from either end of an edge without overlap gives the vertex floor $N_0=2\sum_{i=0}^{78}5^i=(5^{79}-1)/2$. Let a symmetric probability measure on $[-6,6]$ match the root spectral moments through order $157$ and give mass $1/N_0$ to each of $6$ and $-6$. Then it has positive mass in $(11/40,89/200)$ and in its reflection.
+
+Let $L$ be the root moment functional. The sphere polynomials $s_k$ satisfy $s_k(A)\delta_o=\mathbf{1}_{\{v:\operatorname{dist}(o,v)=k\}}$, where $A$ is tree adjacency and $o$ is the root. Thus the $s_k$ are orthogonal for $L$, with $L(s_k^2)=s_k(6)$ equal to the size of sphere $k$. Set $q_0=1$, $q_1=x$ and $q_{k+1}=xq_k-5q_{k-1}$ for $k\ge1$. The sphere recurrence gives $s_k=q_k-q_{k-2}$ for $k\ge2$, hence $q_{78}=\sum_{j=0}^{39}s_{2j}$. It follows that
+
+$$
+L(q_{78}^2)=q_{78}(6)=1+\sum_{j=1}^{39}6\cdot5^{2j-1}=N_0/2.
+$$
+
+After removing the masses at $\pm6$, the integral of $q_{78}^2$ is zero, so the residual measure is supported on the zeros of $q_{78}$. On even polynomials of degree at most $78$, the tree's square-integral form is positive definite of rank $40$. Subtracting the two masses makes a rank-one change because an even polynomial has the same value at the two endpoints. The null direction $q_{78}$ gives residual rank exactly $39$. In $y=x^2$, the polynomial $q_{78}$ has degree $39$, so there are at most $39$ squared support points. The residual rank requires at least $39$, so each root carries positive mass.
+
+For a rational endpoint $p/r$, compute the sign of $q_{78}(p/r)$ by the integer recurrence $Q_0=1$, $Q_1=p$ and $Q_{k+1}=pQ_k-5r^2Q_{k-1}$, since $Q_k=r^kq_k(p/r)$. The sign is negative at $11/40$ and positive at $89/200$, giving a root in the window. Symmetry gives mass in the reflected interval. The argument uses the trivial eigenvalue mass at equality in the vertex bound.
+:::
+
 ::: {.example #ex-ch15-hecke-window-moment-lifting title="Finite Tree Moments and a Hecke Spectral Window"}
 The free group in Chapter 14 has three free generators. Its Cayley graph with these generators and their inverses as edge labels is a six-regular tree. Let $t_j$ count root return walks of length $2j$ on that tree. A six-regular bipartite graph of girth at least $108$ has the same normalized adjacency moments as the tree through order $106$. Consider the closed radius-$1/8$ window about the spherical shell eigenvalue $-2/5$. Those moments, together with the Ramanujan band and mass $1/N$ at each of $\pm6$, allow a window with mass only $8/N$.
 
