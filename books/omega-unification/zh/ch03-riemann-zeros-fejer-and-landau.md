@@ -342,6 +342,19 @@ $$
 
 对这些输入，$T/\log T$ 的尺度可以达到（合成谱，`ARGUED`）。取 $\lambda=1$，在每个 $2\pi$ 周期里轻推等间距的纵坐标，使未加权的相位和偏向负实轴。点仍按同高镜像成对放置，实部偏移取 $O(1/\log T)$，并随相位调整，让带权和在周期端点恰好跟随光滑端点项的增量。该谱的计数余项有界，满足 Selberg 型密度界，带权和在所有高度以 $O(1)$ 的误差跟随端点项，而 $C_1(T)\sim T/(4\pi\log T)$。[构造与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7239117179)
 
+**偶次谐波的最小修正量（有限合成谱，有理证书）。** 取球壳的双时钟差 $\lambda=\theta_{804}-\theta_{724}$ 及 $P=2\pi/\lambda$。在右闭窗 $(P,2P]$ 内，仅在 $2P$ 与 $3P/2$ 放置镜像对。两个高度的镜像对数量相同且为正。每对的实部为 $1/2\pm\delta_j$，其中 $\cosh(\lambda\delta_j)=x_j=1+j/32768$，$1\le j\le9$。由 $\cos\theta_j=1-j/1734$，可在两角之间用 $\sin\theta<7/8$ 得到 $\lambda>(80/1734)(8/7)$，从而 $\cosh(\lambda/2)>1+\lambda^2/8>x_9$。所有偏移都严格落在临界带内。令 $f_j=\mathbf{1}_{j>4}$，只取临界线右侧满足严格截断 $\delta>\delta_4$ 的点，对 $e^{i\lambda\gamma}$ 求和并以镜像对总数归一化。若该读数的绝对值至少为 $1/4$，且 $\lambda,3\lambda,5\lambda,7\lambda$ 处的兰道修正恰好相消，则 $2\lambda$ 处的修正除以窗内总点数的最小值为
+
+$$
+\frac{76514068813210299055261806913}{153167615452465602672789028864000}
+\ \in\ (0.0004995446,\ 0.0004995447).
+$$
+
+因此 $1/2048$ 的偶次修正预算无法容纳四分之一的阈值读数。奇次谐波在两个高度的相位分别为 $+1$ 与 $-1$，而 $2\lambda$ 处的两个相位同为 $+1$，故该次修正把各偏移的贡献相加。[九偏移模型与奇次谐波证书](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7252737667)
+
+令 $u_j^\sigma$ 为偏移编号 $j$、高度标签 $\sigma=\pm1$ 的镜像对数量除以镜像对总数，其中 $+$ 对应 $2P$。于是 $\sum_j u_j^\sigma=1/2$，交换两高度的分布可令 $F=\sum_{j,\sigma}\sigma f_j u_j^\sigma\ge1/4$。对 $\cosh(m\lambda\delta_j)=T_m(x_j)$ 使用切比雪夫递推，两高度的质量相等，故常数项相消，四条奇次约束化为 $\sum_{j,\sigma}\sigma x_j^d u_j^\sigma=0$，$d=1,3,5,7$。由 $T_2(x)=2x^2-1$，待最小化的每点平均修正即 $\sum_{j,\sigma}r_j u_j^\sigma$，其中 $r_j=2(x_j^2-1)$。[《OMEGA 数学》§5.4 的递推](https://github.com/the-omega-institute/trureturing-books/blob/fb45b77d7afa44e040738b05eb584114b8206bee/books/omega-math/zh/ch05-rational-cayley-rotations.md)
+
+有理证书的支撑为 $(+,1),(+,2),(+,5),(+,9),(-,1),(-,4),(-,7)$。在这七个位置求解两个半质量等式、四个矩等式及 $F=1/4$，得到正有理数，通分即给出整数个镜像对。为验证下界，取 $q$ 在 $x,x^3,x^5,x^7$ 的张成空间中，以同一组位置的七个等式确定 $a_+,a_-,q,w$，使 $a_\sigma+\sigma(q(x_j)+wf_j)=r_j$。逐项有理代入给出 $w>0$，且十八个位置均有 $a_\sigma+\sigma(q(x_j)+wf_j)\le r_j$。以 $u_j^\sigma$ 加权求和即得下界 $(a_++a_-)/2+w/4$。支撑上的等式使下界可达，等于上式分数。
+
 在固定无素幂频带上，即使显式公式在所有平滑窗上都匹配到一致的 $O_{J,B}(U^{-3})$ 精度，仍可能出现偏轴二次矩的累积。取围住 $\lambda$、避开所有 $\pm\log(p^m)$ 的紧频带 $J$，并让平滑窗 $h(z)=e^{i\nu z}(K_B*\mathbf 1_{(U,V]})(z)$ 的傅里叶支撑落在带内，$B$ 固定。以下合成谱的构造为手工推导（`ARGUED`）。同一个谱对所有这些平滑窗复现伽马密度积分与两项极点值，误差为 $O_{J,B}(U^{-3})$，对允许的 $\nu$ 及 $U\le V\le 2U$ 一致。构造在每个相位周期末端放一对偏轴点。对带内的测试函数，同高镜像对的复取样等于实轴上某个带限核的积分。将补偿核从光滑密度中扣除，记剩余密度为 $g$，令 $G(t)=\int_0^t g(x)\,dx$。取充分大的 $A$ 使 $G(A)=K$ 为正整数。在 $(0,A)$ 补入 $K$ 枚临界线点，在 $A$ 以上按 $G(t)+1/2$ 的整数层取点，再作负高度镜像。于是高处的正临界线点数为 $\lfloor G(t)+1/2\rfloor$，全谱也满足累计计数界 $\int_1^T(N(t)-L(t))\,dt=O(\log T)$。计数的有界余差、Selberg 型密度和带权硬窗端点首项仍同时成立。[合成谱构造与一致离散误差](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240279673) · [低高度归一化与累计计数界](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240573705) · [黎曼 $\zeta$ 函数的显式公式，Carneiro 与 Milinovich 引理 4](https://arxiv.org/pdf/2403.17803v1#page=5)
 
 右闭窗中的偏轴二次矩却会累积，因为周期末端的相位都是 $1$。取偏移大小 $4\log\log\gamma/\log\gamma$，手工推导（`ARGUED`）给出
