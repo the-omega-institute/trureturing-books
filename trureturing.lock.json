@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "acd1d41ff97e6db4eadb2fb208529f07658eee83",
-  "pinned_at": "2026-12-03T07:38:51Z",
+  "commit": "4b1390da1e3470c95143fc941878e5281d8548bb",
+  "pinned_at": "2026-12-03T08:34:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1980,7 +1980,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.TranslatedSamplingCoefficient.fixed_tail_slope",
       "kind": "theorem",
-      "statement_id": "sha256:e29f157f0bf104c3d96691b60ce74a518a73682da3780548b83c5d669af19cea",
+      "statement_id": "sha256:de0a1d193ad377d0c7626136cf535355c7776e11b3a2afad5d39578b3d12b33e",
       "line": 452,
       "signature": "theorem fixed_tail_slope (tail : Finset ℝ) (hn : Odd (tail.card + 1)) {t s : ℝ} (ht : 0 < t) (hts : t < s) (hs : s ≤ 1) (hrest : ∀ x ∈ tail, s < x ∧ x ≤ 1) : let D (u : ℝ)"
     },
@@ -1988,7 +1988,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.TranslatedSamplingCoefficient.translated_sampling_classification",
       "kind": "theorem",
-      "statement_id": "sha256:e29f157f0bf104c3d96691b60ce74a518a73682da3780548b83c5d669af19cea",
+      "statement_id": "sha256:de0a1d193ad377d0c7626136cf535355c7776e11b3a2afad5d39578b3d12b33e",
       "line": 294,
       "signature": "theorem translated_sampling_classification (n : ℕ) (hn : Even (n + 1)) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) (hmax : u (Fin.last (n + 1)) < 1) : let b"
     },
@@ -15891,6 +15891,19 @@
       "statement_id": "sha256:aa98f3d97aefae1bd76833f5e8f63d71879209a9a35f8af5d9afd5f31ebb96f7",
       "line": 30,
       "signature": "theorem finite_record_pinching_idempotent {n kappa : Type*} [Fintype n] [DecidableEq n] [Fintype kappa] (P : kappa -> Matrix n n ℂ) (hP : IsRecordMeasurement P) : Function.comp (unreadState P) (unreadState P) = unreadState P"
+    },
+    "D5/S3/Observer/Conditioning/FourLabelledThroatInverse.sharp_four_output_floor": {
+      "module": "D5/S3/Observer/Conditioning/FourLabelledThroatInverse",
+      "name": "D5.S3.Observer.Conditioning.FourLabelledThroatInverse.sharp_four_output_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:3f13373d188012f9a2eedb9c886e1dede5cc35d7883593b920b8c7a7c62a04a0",
+      "line": 87,
+      "signature": "theorem sharp_four_output_floor (z : (ℝ × ℝ) × (ℝ × ℝ)) (hm : z.1.1^2+z.1.2^2=1) (hh : z.2.1^2+z.2.2^2=1) (hx : 0≤z.2.1) (hs : 0<z.2.2) : 70/Real.sqrt 4581161 ≤ fourSecant z ∧ ∃ p : ℝ × ℝ, p.1^2+p.2^2=1 ∧ fourSecant (p,(0,1))=70/Real.sqrt 4581161",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/Conditioning/LaggedRetentionInverse.lagged_inverse": {
       "module": "D5/S3/Observer/Conditioning/LaggedRetentionInverse",
