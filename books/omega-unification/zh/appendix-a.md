@@ -146,4 +146,48 @@ lean +leanprover/lean4:v4.35.0 ShellProjection.lean
 
 双半周点的标签只取 $0,\pi$。若十个单点分量的相位不全相同，它们之间的零标签完全图至少损失九条边。三对主分量之间各有六条平行边，两条标为 $0$，四条标为 $\pi$，故每组至少改两条，合计至少改六条，主分量通往单点分量的九组双零边束和十八组单零边束各至少改一条，所以总数至少为 $42$。若十个单点分量同相，可取其公共相位为零。每个主分量相位为 $0,\pi$ 或其他角时，通往单点分量的改边数分别为 $10,12,22$。任何其他角都会使总数至少为 $48$。若有 $r$ 个主分量取相位 $\pi$，总数为 $30+2r+12-2r(3-r)$，在 $r=1$ 时最少，恰为 $40$。
 
+## A.6 顶粲开隙后的六次轨道代价 {#sec-ou-appa-upper-gap-sixth}
+
+沿用第 8 章固定顶底夹角的实正交标架 $(t,v,n)$，取 $b=(4t+3v)/5$、$s=(-3t+4v)/5$、$c=(4v+3n)/5$ 和 $u=(-3v+4n)/5$。记 $P_x=xx^*$，比较两对质量平方阵 $(I-P_u-\delta P_c,B_{z,i})$ 与 $(I-P_u-\delta P_c,B_{w,1})$，其中 $B_{\theta,q}=P_b+(2/5)P_{\cos\theta\,s+q\sin\theta\,n}$。取 $(\cos z,\sin z)=(4/5,3/5)$，并令 $w\in(0,\pi/2)$ 满足 $(4/5)\sin w-(12/25)\cos w=12\sqrt{41}/125$。两组下型本征线按质量递减排序，$u$ 在其上的模平方均为 $(81/625,5904/15625,7696/15625)$。令 $U_0$ 将第一组下型本征线送到第二组，并利用各线重定相使 $U_0u=u$。当顶粲质量平方相等时，两对沿此共同酉变换精确对齐。 [第 8 章固定夹角算例](ch08-flavor-hierarchy-and-ckm.md#ex-ou-ch08-commutator-floor)
+
+在对齐坐标中记 $P=I-P_u$、$Q=P_c$、$R=U_0QU_0^*$、$D=R-Q$、$B=B_{w,1}$。以 $\langle X,Y\rangle=\operatorname{Re}\operatorname{tr}(X^*Y)$ 计算 Frobenius 内积，记 $d_{\mathrm{orb}}^2$ 为对两阵同时作酉共轭所能达到的最小平方残差之和。由 $B$ 的简单谱及 $u$ 的三个非零坐标，共同稳定子只含标量相位。模去这一相位，取无迹斜 Hermite 矩阵的实基 $K_j$ 并记 $K(x)=\sum_j x_j K_j$。令
+
+$$
+\begin{aligned}
+G_{ij}&=\langle[K_i,P],[K_j,P]\rangle+\langle[K_i,B],[K_j,B]\rangle,\\
+g_j&=\langle D,[K_j,R]\rangle,\qquad x_*=-G^{-1}g.
+\end{aligned}
+$$
+
+$G$ 的零空间由与 $P$ 和 $B$ 同时对易的生成元组成，所以 $G$ 正定。紧致性使开隙后的全局极小点在 $\delta\to0$ 时趋于端点对齐。驻点方程在端点的导数为 $2G$，解析隐函数定理给出模标量相位的唯一局部极小分支。由于 $D=PDP$，有 $\langle D,[K_j,P]\rangle=0$，驻点生成元从 $\delta^2$ 阶开始。
+
+用凯莱变换 $C(S)=(I-S/2)^{-1}(I+S/2)$，先固定 $x$ 并置 $S=\delta^2K(x)$。记 $\alpha^2=\|D\|_F^2$。代价展开为 $\alpha^2\delta^2+\delta^4(F_0(x)+\delta F_1(x)+\delta^2F_2(x)+O(\delta^3))$，其中
+
+$$
+\begin{aligned}
+F_0(x)&=x^{\mathsf T}Gx+2g^{\mathsf T}x,\\
+F_1(x)&=-\langle[K(x),P],[K(x),Q+R]\rangle,\\
+F_2(x)&=\langle[K(x),Q],[K(x),R]\rangle.
+\end{aligned}
+$$
+
+事实上，上型残差的前五阶依次来自 $\delta D$、$-[S,P]$、$\delta[S,R]$、$-[S,[S,P]]/2$ 和 $\delta[S,[S,R]]/2$。下型残差从 $-[S,B]$ 开始。对易映射 $[S,\cdot]$ 关于实 Frobenius 内积斜自伴，因此六次项中的两个自配对消失，余下 $\|[K(x),R]\|_F^2+\langle D,[K(x),[K(x),R]]\rangle=F_2(x)$。
+
+记 $h=\nabla F_1(x_*)/2$。把 $x=x_*+\delta\ell+O(\delta^2)$ 代回，六次系数为 $F_2(x_*)+2h^{\mathsf T}\ell+\ell^{\mathsf T}G\ell$。更高阶的生成元在该阶与 $\nabla F_0(x_*)=0$ 配对。配方给出 $\ell=-G^{-1}h$、$\kappa=h^{\mathsf T}G^{-1}h$ 和 $\gamma=F_2(x_*)-\kappa$，从而
+
+$$
+d_{\mathrm{orb}}^2
+=\alpha^2\delta^2-\beta\delta^4-\eta\delta^5+\gamma\delta^6+O(\delta^7),
+\qquad \beta=g^{\mathsf T}G^{-1}g,\quad \eta=-F_1(x_*).
+$$
+
+求数值时，可将两组下型本征向量各乘以 $u$ 在该组的相应坐标。此时 $u$ 的三个坐标都为 $1$，内积权重阵 $W$ 的对角元就是上述模平方，伴随变为 $X^\dagger=W^{-1}X^*W$。选基 $i\,\mathrm{diag}(1,-1,0)$、$i\,\mathrm{diag}(0,1,-1)$ 及每个 $j<k$ 的 $E_{jk}-E_{jk}^\dagger$、$i(E_{jk}+E_{jk}^\dagger)$，其中 $E_{jk}$ 是矩阵单位。解两次八维线性系统后用有理数夹逼 $\sqrt{19721}$，得到
+
+$$
+0.1580679821<\kappa<0.1580679823,\qquad
+-3.5894327167<\gamma<-3.5894327165.
+$$
+
+取 $\delta=1/128$ 和 $1/256$。以行列式清分母比较带 $\delta^3K(\ell)$ 修正的凯莱试探与只保留 $\delta^2 K(x_*)$ 的试探，平方代价之差除以 $\delta^6$ 分别约为 $0.1660622033$ 和 $0.1620618430$。这两个数衡量两次可行对齐之间的改进。 [凯莱变换的有理闭合](https://github.com/the-omega-institute/trureturing-books/blob/75d9bb3f737c45349592c0a722b2fee819357839/books/omega-math/zh/ch05-rational-cayley-rotations.md)
+
 上述复算产物与全书认识论证据分级、九幅静态图、交互实验室及 `trureturing@dev` 实时形式化统计的总对照，请继续参阅 [附录 B](appendix-b.md)。

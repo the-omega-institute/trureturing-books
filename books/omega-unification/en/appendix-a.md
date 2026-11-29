@@ -146,4 +146,48 @@ First absorb the long-edge clock shift $\beta$ at the three inner sites to make 
 
 At the double half turn, every label is $0$ or $\pi$. If the ten singleton components do not all share a phase, the complete graph of zero labels among them loses at least nine edges. Each of the three pairs of main components has six parallel edges, two labeled $0$ and four labeled $\pi$. The three bundles therefore require at least six changes in total, and each of the nine main-to-singleton bundles with two zero labels and the eighteen with one zero label costs at least one. The total is at least $42$. If the ten singletons agree, take their common phase as zero. A main component with phase $0$, $\pi$, or any other angle costs $10$, $12$, or $22$ changes to the singletons, respectively. Any other angle brings the total to at least $48$. If $r$ of the three main components have phase $\pi$, the total is $30+2r+12-2r(3-r)$, with minimum $40$ at $r=1$.
 
+## A.6 Sixth-Order Orbit Cost After Reopening the Top–Charm Gap {#sec-ou-appa-upper-gap-sixth}
+
+Use the real orthonormal frame $(t,v,n)$ of the fixed top–bottom angle in Chapter 8, with $b=(4t+3v)/5$, $s=(-3t+4v)/5$, $c=(4v+3n)/5$ and $u=(-3v+4n)/5$. Write $P_x=xx^*$ and compare the squared-mass pairs $(I-P_u-\delta P_c,B_{z,i})$ and $(I-P_u-\delta P_c,B_{w,1})$, where $B_{\theta,q}=P_b+(2/5)P_{\cos\theta\,s+q\sin\theta\,n}$. Take $(\cos z,\sin z)=(4/5,3/5)$, and choose $w\in(0,\pi/2)$ to satisfy $(4/5)\sin w-(12/25)\cos w=12\sqrt{41}/125$. The squared coordinates of $u$ in both down eigenbases, ordered by decreasing mass, are $(81/625,5904/15625,7696/15625)$. Let $U_0$ send the first set of down eigenlines to the second. Choose the eigenvector phases so that $U_0u=u$. This common unitary aligns the mass pairs exactly at top–charm degeneracy. [Chapter 8 fixed-angle example](ch08-flavor-hierarchy-and-ckm.md#ex-ou-ch08-commutator-floor)
+
+In the aligned coordinates set $P=I-P_u$, $Q=P_c$, $R=U_0QU_0^*$, $D=R-Q$ and $B=B_{w,1}$. Use the Frobenius inner product $\langle X,Y\rangle=\operatorname{Re}\operatorname{tr}(X^*Y)$ and let $d_{\mathrm{orb}}^2$ be the minimum sum of squared residuals over common unitary conjugations. Because $B$ has simple spectrum and all three coordinates of $u$ are nonzero, the common stabilizer consists of scalar phases. Modulo this phase, take a real basis $K_j$ of trace-zero skew-Hermitian matrices and write $K(x)=\sum_j x_j K_j$. Put
+
+$$
+\begin{aligned}
+G_{ij}&=\langle[K_i,P],[K_j,P]\rangle+\langle[K_i,B],[K_j,B]\rangle,\\
+g_j&=\langle D,[K_j,R]\rangle,\qquad x_*=-G^{-1}g.
+\end{aligned}
+$$
+
+The kernel of $G$ consists of generators that commute with both $P$ and $B$, so $G$ is positive definite. Compactness forces the global minimizers toward the endpoint alignment as $\delta\to0$. The stationary equation has derivative $2G$ at the endpoint. The analytic implicit function theorem gives a unique local minimizing branch modulo scalar phase. Since $D=PDP$, one has $\langle D,[K_j,P]\rangle=0$, and the stationary generator starts at order $\delta^2$.
+
+Use the Cayley transform $C(S)=(I-S/2)^{-1}(I+S/2)$ and first hold $x$ fixed with $S=\delta^2K(x)$. Write $\alpha^2=\|D\|_F^2$. The cost is $\alpha^2\delta^2+\delta^4(F_0(x)+\delta F_1(x)+\delta^2F_2(x)+O(\delta^3))$, where
+
+$$
+\begin{aligned}
+F_0(x)&=x^{\mathsf T}Gx+2g^{\mathsf T}x,\\
+F_1(x)&=-\langle[K(x),P],[K(x),Q+R]\rangle,\\
+F_2(x)&=\langle[K(x),Q],[K(x),R]\rangle.
+\end{aligned}
+$$
+
+The first five orders of the up residual come from $\delta D$, $-[S,P]$, $\delta[S,R]$, $-[S,[S,P]]/2$ and $\delta[S,[S,R]]/2$ in order. The down residual starts with $-[S,B]$. The commutator map $[S,\cdot]$ is skew-adjoint for the real Frobenius inner product, so the two self-pairings at order six vanish. What remains is $\|[K(x),R]\|_F^2+\langle D,[K(x),[K(x),R]]\rangle=F_2(x)$.
+
+Write $h=\nabla F_1(x_*)/2$. Substituting $x=x_*+\delta\ell+O(\delta^2)$ gives the sixth coefficient $F_2(x_*)+2h^{\mathsf T}\ell+\ell^{\mathsf T}G\ell$. The higher generator terms pair at this order with $\nabla F_0(x_*)=0$. Completing the square gives $\ell=-G^{-1}h$, $\kappa=h^{\mathsf T}G^{-1}h$ and $\gamma=F_2(x_*)-\kappa$. Hence
+
+$$
+d_{\mathrm{orb}}^2
+=\alpha^2\delta^2-\beta\delta^4-\eta\delta^5+\gamma\delta^6+O(\delta^7),
+\qquad \beta=g^{\mathsf T}G^{-1}g,\quad \eta=-F_1(x_*).
+$$
+
+For the numerical calculation, scale each down eigenvector by the corresponding coordinate of $u$ in its eigenbasis. The coordinates of $u$ are now all $1$, the weight matrix $W$ has the squared coordinates above on its diagonal, and the adjoint is $X^\dagger=W^{-1}X^*W$. Use the basis $i\,\mathrm{diag}(1,-1,0)$, $i\,\mathrm{diag}(0,1,-1)$ and $E_{jk}-E_{jk}^\dagger$, $i(E_{jk}+E_{jk}^\dagger)$ for each $j<k$, where $E_{jk}$ is a matrix unit. Two eight-dimensional linear solves and rational bounds for $\sqrt{19721}$ give
+
+$$
+0.1580679821<\kappa<0.1580679823,\qquad
+-3.5894327167<\gamma<-3.5894327165.
+$$
+
+At $\delta=1/128$ and $1/256$, clear the determinants in the Cayley fractions to compare the trial with the correction $\delta^3K(\ell)$ to the trial retaining only $\delta^2 K(x_*)$. The squared-cost improvements divided by $\delta^6$ are approximately $0.1660622033$ and $0.1620618430$, respectively. These values compare two feasible alignments. [Rational Cayley closure](https://github.com/the-omega-institute/trureturing-books/blob/75d9bb3f737c45349592c0a722b2fee819357839/books/omega-math/en/ch05-rational-cayley-rotations.md)
+
 For the controlled glossary, six-tier epistemic evidence stratification, full visual media map, and live build-generated `trureturing@dev` verification statistics, proceed to [Appendix B](appendix-b.md).
