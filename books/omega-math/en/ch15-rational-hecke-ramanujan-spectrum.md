@@ -386,6 +386,16 @@ $$
 Fraction-free integer elimination gives $47$ positive leading principal minors followed by a negative $48$th minor. Hence there is a rational polynomial $s$ of degree $47$ with $L(ws^2)<0$. Every nonzero polynomial $s$ of lower degree gives a positive value in this family. As a polynomial in $x$, $w(x^2)s(x^2)^2$ has degree $204$.
 
 The polynomial is nonnegative everywhere outside the two open windows and vanishes at all six prescribed roots. A positive spectral measure matching the tree moments through order $204$ must therefore give positive mass to the union of the two open windows with the six prescribed roots removed. In particular, a six-regular bipartite graph of girth at least $206$ has an adjacency eigenvalue distinct from the prescribed roots in each open window. The normalized graph trace gives the required moments, and bipartite symmetry reflects an eigenvalue into the other window. The certificate allows any masses at the six roots and requires no Ramanujan bound.
+
+The same sign argument can bound spectral multiplicity. Set $a=11/40$ and $c=89/200$ and use the inner open intervals $(a,c)$ and $(-c,-a)$. Put $w_1(y)=y(1600y-121)(40000y-7921)$ and define the tree sphere polynomials by $p_0=1$, $p_1=x$, $p_2=x^2-6$ and $p_{k+1}=xp_k-5p_{k-1}$ for $k\ge2$. Set $b_j(x^2)=p_{2j}(x)$ and use the return-walk recurrence above to form $G=(L(w_1 b_i b_j))_{0\le i,j\le38}$. Take $s=\sum_{j=0}^{38}u_jb_j$, with $u_{38}=1$ and the other coefficients determined by $(Gu)_i=0$ for $0\le i<38$. Exact elimination gives $\mu=-L(w_1s^2)>0$. The polynomial $F=w_1s^2$ has degree $79$ in $y$, and $F(x^2)$ can be negative only in the two open intervals.
+
+To bound the negative values, divide $[a^2,c^2]$ into $16$ equal subintervals of half-width $r$. Take the largest Taylor bound over their midpoints $m$,
+
+$$
+H=\max_m\sum_{j=0}^{79}\frac{|F^{(j)}(m)|}{j!}r^j.
+$$
+
+Rational arithmetic gives $\mu/(2H)>421/10^6$. For a six-regular bipartite graph on $N$ vertices of girth at least $160$, the return moments agree with the tree through degree $158$, so the normalized spectral trace of $F(x^2)$ is $-\mu$. Each eigenvalue in the windows contributes at most $H$ to the negative sum. Contributions outside are nonnegative. Bipartite symmetry then gives more than $421N/10^6$ eigenvalues in each open interval, counting multiplicity. The radius-$79$ tree ball gives $N\ge 1+6(5^{79}-1)/4$, so each interval contains at least nine eigenvalues. This uses a higher girth than $108$ in the earlier example.
 :::
 
 ## 15.5 Volume V Synthesis and Interactive Workbench Exploration
