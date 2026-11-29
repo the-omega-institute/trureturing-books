@@ -134,6 +134,7 @@
   - [30.1 Minimal Arc-Trihedron Interior-Chord Cuts, Pivot Octave Renormalization Breaking the Sorting Barrier, and Instanton Tunneling](ch34-s26-chord-tunneling-and-pivot-renormalization.md)
   - [30.2 Orthogonal Imaginary-Chord Tunneling and Attosecond Temporal Double-Slit Self-Interference](ch34-s27-imaginary-chord-tunneling-and-temporal-double-slit.md)
   - [30.3 Rebuilding Calculus from Minimal Circular-Arc Bodies: Rotor Differentials, the Sagitta Phase Transition, and Finite-Precision Stokes Exactness](ch34-s30-arc-body-calculus-and-finite-stokes.md)
+  - [30.4 Dual-Arc Temporal Closure, the Primordial Minimal Circular-Arc Spacetime Body, and Flat-Tangent Deconstruction of the Causal Diamond](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)
 - [Chapter 31 Minimal Circular-Arc Calculus Enters the Riemann Hypothesis: Prime-Arc Path Integrals, Arithmetic Pivot Tunneling, and the Hermite–Biehler Monotonicity Lock](ch31-arc-calculus-and-riemann-hypothesis.md)
   - [31.1 The Riemann Path Integral and Prime Minimal Arc-Trihedra: Euler Winding Operators, Half-Density Square Law, and Critical-Line Cancellation](ch34-s28-riemann-path-integral-and-prime-arcs.md)
     - [31.1.1 Euler Product $\equiv$ Path Integral: Irreducible Prime Minimal Arc-Trihedra $\Delta\mathcal{T}_p$, Additive Action $S[\Gamma_n] = \ln n$, and Fermionic Möbius Exterior Grade $\Lambda^k$](ch34-s28-s01-euler-paths.md)

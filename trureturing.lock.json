@@ -8694,6 +8694,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Lorentz/CausalOrderWeylDeformation4D.alexandrov_diamond_flat_volume": {
+      "module": "D5/S3/Geometry/Lorentz/CausalOrderWeylDeformation4D",
+      "name": "D5.S3.Geometry.Lorentz.CausalOrderWeylDeformation4D.alexandrov_diamond_flat_volume",
+      "kind": "theorem",
+      "statement_id": "sha256:9e17c7ee033a765c0a89cfcf5bc2a8108b03ebcf7afb9bf2441dfe7350c1645e",
+      "line": 182,
+      "signature": "theorem alexandrov_diamond_flat_volume (τ : ℝ) (hτ : 0 ≤ τ) : (∫ t in (-τ / 2)..(τ / 2), (4 * Real.pi / 3) * (τ / 2 - |t|)^3) = (Real.pi / 24) * τ^4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq": {
       "module": "D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D",
       "name": "D5.S3.Geometry.Lorentz.ConformalGroupSO24In4D.conformalInv_diff_normSq",
