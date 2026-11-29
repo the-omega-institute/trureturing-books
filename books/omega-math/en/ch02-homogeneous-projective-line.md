@@ -213,6 +213,26 @@ This single identity turns transcendental angle addition into mental integer ari
 3. **Finite Farey horizon counts**: coupling $\mathbb{QP}^1$ with the precision contract $\varepsilon_{\mathrm{self}} = 1/M$ from [Chapter 1](ch01-axiom-omega-and-cic.md), the horizon $M = 1$ contains exactly the $4$ cardinal anchors $\{[0:1], [1:1], [1:0], [-1:1]\}$, while $M = 2$ contains exactly $8$ coprime points $\{[0:1], [1:2], [1:1], [2:1], [1:0], [-2:1], [-1:1], [-1:2]\}$. In general, writing $\Phi(M) = \sum_{j=1}^M \varphi(j)$ for the totient summatory function, $\mathbb{QP}^1_{\le M}$ contains exactly $4\Phi(M)$ rational points—exactly $184$ points at $M = 12$ (`ARGUED`).
 :::
 
+**The error when the reading cap is one below the midpoint denominator (hand derivation)**
+
+Let the state horizon $M\ge5$ be odd and set $k=M-1$. Take the two largest slopes strictly below $1$, namely $(k-1)/k$ and $k/(k+1)$, and compute squared normalized dot products against $[0:1]$ and $[1:1]$. Each reading is independently a reduced fraction in $[0,1]$ with denominator at most $N$. Both coordinates use the same closed absolute-error radius.
+
+Write $A=k^2+(k-1)^2$, $B=k^2+(k+1)^2$, $D=AB=4k^4+1$, $Q=2D$, $p=D+4k^3$ and $h=2k^2-1$. The first coordinate has fidelities $k^2/A$ and $(k+1)^2/B$, with midpoint $p/Q$ and half-gap $E_*=h/Q$. The larger of the two errors at a reading $r$ is $E_*+|r-p/Q|$.
+
+Set $b_\pm=D\pm k$ and $a_\pm=(pb_\pm\pm1)/Q$. Since $k$ is even, $pD\equiv D\pmod Q$ and $pk\equiv D-1\pmod Q$, so $a_\pm$ are integers. The identity $pb_--Qa_-=1$ shows that $p/Q$ is reduced. The fractions $a_-/b_-$ and $a_+/b_+$ bracket the midpoint and satisfy $a_+b_--a_-b_+=1$. Any fraction $c/d$ strictly between them satisfies
+
+$$
+d=b_+(b_-c-a_-d)+b_-(a_+d-b_+c)\ge b_++b_-=Q.
+$$
+
+At $N=Q-1$ both endpoints are admissible. Their distances from the midpoint are $1/(Qb_-)$ and $1/(Qb_+)$, so the right endpoint is nearer. In the second coordinate, the reading $1-1/(2h)$ has denominator $2h\le N$. Since $A<h<B$, it lies between $1-1/(2A)$ and $1-1/(2B)$. Its larger error is at most the full second gap $4k/Q<E_*$. Thus the first shared radius for this pair is
+
+$$
+E_{\min}(Q-1)=E_*+\frac{1}{Q(D+k)}.
+$$
+
+For example, at $M=5$ and $N=2049$, radius $31/2050$ still distinguishes $3/4$ from $4/5$. Increasing the radius to $638/42189$ first admits the shared report $(643/1029,61/62)$. Raising $N$ to $2050$ admits the first midpoint $1281/2050$, so radius $31/2050$ then suffices.
+
 ::: {.example #ex-ch02-finite-fidelity-radius title="Ambiguous Fidelity Readings in a Finite Farey Horizon (NUM)"}
 Relative to $[0:1]$, a slope $t$ has fidelity $\kappa(t)=1/(1+t^2)$. Use horizon $M$ from the [Chapter 1 precision contract](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision), and restrict slopes and allowed readings to reduced fractions in $[0,1]$ with denominator at most $M$. At absolute error radius $E$, ambiguity occurs when the closed intervals $[\kappa(t)-E,\kappa(t)+E]$ for two distinct slopes contain the same allowed reading. Let $\rho_M$ be the first radius at which this occurs.
 
