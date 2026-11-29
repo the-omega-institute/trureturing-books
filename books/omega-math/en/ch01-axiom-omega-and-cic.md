@@ -203,6 +203,20 @@ At $h=1$ the pairs $(p,q)=(-t,t),(-u,u-1),(1-v,v)$ give the three necessary ineq
 :::
 
 Take the rational readings $x=3/4,y=1/4$. Both caps initially equal one. Raising the first cap to two admits the weights $(-2,1,1)$ and gives a Gram value of $-1/2$. Raising the second cap instead gives $(P,Q)=(1,2)$, which passes for every integer $h$. The readings agree in the two experiments. The channel that can carry the larger weight determines the outcome.
+
+The sharp contrast between two pairs of readings in a four-point Gram table is attainable with all readings nonnegative (hand derivation). Fix the mutual readings $r=\kappa(x,y)$ and $s=\kappa(z,w)$ in $[0,1]\cap\mathbb Q$. Put $d=\kappa(x,z)-\kappa(x,w)-\kappa(y,z)+\kappa(y,w)$. Weights $(t,-t,h,-h)$ give $2(1-r)t^2+2dth+2(1-s)h^2$, so $d^2\le4(1-r)(1-s)$. For $r<1$, take $h=1$ and $t=-d/[2(1-r)]$. For $r=1$, taking $h=1$ forces the linear coefficient in $t$ to vanish.
+
+Conversely, for any rational $d$ satisfying this bound, choose the four cross readings in that order to be $(|d|+d)/4,(|d|-d)/4,(|d|-d)/4,(|d|+d)/4$. These lie in $[0,1]$ since $|d|\le2$. For arbitrary weights $(p,q,u,v)$, set $t=(p-q)/2,\ h=(u-v)/2,\ T=(p+q)/2,\ H=(u+v)/2$. The Gram form is
+
+$$
+\begin{aligned}
+ &2(1-r)t^2+2dth+2(1-s)h^2\\
++{}&2(1+r)T^2+2|d|TH+2(1+s)H^2.
+\end{aligned}
+$$
+
+Each line is a nonnegative quadratic form by completing the square. The first uses the original bound. The second uses $d^2\le4(1+r)(1+s)$, since $(1-r)(1-s)\le(1+r)(1+s)$. If a leading coefficient is zero, its mixed term vanishes. At $r=1/2$ and $s=7/8$, the cross readings $(1/4,0,0,1/4)$ attain $d=1/2$, and swapping $z,w$ gives $d=-1/2$. This four-point realization uses Gram positivity alone.
+
 Return to the $3/5$ example and include both transported points $w=[x,y,z]$ and $v=[y,x,z]$. Invariance under transport gives $\kappa(z,w)=\kappa(z,v)=t=\kappa(x,y)$ and $\kappa(x,w)=b$, $\kappa(y,v)=a$, where $a=\kappa(x,z)$ and $b=\kappa(y,z)$. Can the original difference of $4/5$ survive? At $t=3/5$ the criterion below gives $13/20$ as the largest contrast allowed by the five-point matrix. A positive semidefinite rational matrix attaining this bound is given by $(a,b,c,e,r)=(3/4,1/10,0,359/440,7/22)$ (computed witness).
 
 ::: {.theorem #thm-ch01-five-point-transported-contrast title="Reading contrasts with two transported points" lean="D5/S3/Quantum/AURICOmega/FivePointTransportedContrast.exists_transported_readings_iff"}
