@@ -915,6 +915,10 @@ $$
 
 采用相同权重和同一相位原点，仅用六个指定高度的格拉姆贡献，减去 $0.001I$ 后三个顺序主子式就已经为正。因此对每个单位系数向量 $c$，全谱都有 $c^\dagger Gc>0.001$。这种制备在宽度严格为正、谱尾质量非零的情况下同时通过两项检验。它引入六个可控中心及其混合概率，如何在微观上制备它们仍是物理输入。
 
+若允许改变混合概率，在 $a=10^{-5}$ 处至少需要上面六个中心中的几个？三个就够。依次给 $11431,11432,10889$ 号中心分配权重 $(613,361,26)/1000$。按前述方法包络全部正负高度的尾项后，重建的三个正弦分别与 $0.22496424$、$0.04178407$、$0.00374700$ 相差不到 $10^{-7}$，相位与 $1.14200$ 相差不到 $0.00002$。仅用三个中心的格拉姆贡献就足以保证每个单位向量 $c$ 满足 $c^\dagger Gc>0.001$。
+
+若只取指定六个中心中的一个或两个，可选一个同时正交于这些中心时钟向量的单位系数向量。该方向在每个所选中心的振幅均为零，各自归一化的核在本中心以外的质量为 $1-1/[aZ_a(u)]$。即使任意混合两个核，六个核中最大剩余质量的三倍仍小于 $2.78\times10^{-9}$。每个时钟向量的范数平方为 $3$，因此这个值控制了所选方向的均方振幅。对这个宽度和这份中心名单，最少需要三个中心。上面的有理权重给出达到这个最小数目的制备。
+
 ### 3.4.2 第 $8236$ 枚与第 $8359$ 枚如何跨入三物理窗口筛选
 
 把单窗统计升级为[第二卷](ch04-gauge-crossings-and-monotone-barriers.md)–[第四卷](ch10-regge-gravity-and-spin2.md)共同使用的**三物理窗口筛选**——同时要求（i）五种规范荷各留恰好三个轻模、（ii）两圈尖阈值强耦合落入 $0.117 < \alpha_s(M_Z) < 0.119$、（iii）四层一圈曲率比相对目标误差低于 $0.2\%$——逐枚编号穷举揭示出另一幕极具戏剧性的图景（`CERT / MODEL`，复算脚本 [`ch39-first-three-mode-observables.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-first-three-mode-observables.py) 与 [`ch39-neutral-site-variance-gap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-neutral-site-variance-gap.py)）：
