@@ -428,6 +428,19 @@ C(V)=\max\bigl\{11+|b\cdot V|,\ \max_j\bigl(|(b\times V)_j-b_j|+11|V_j|\bigr)\bi
 $$
 
 Sweep integer $x,y$ in $[-1180,1180]$. For each pair, intersect the four intervals in $u$ given by $C(V)\le17434$. Keep the integer points in the odd squared-norm range above that satisfy $40C(V)\le D$. The only survivors are $(518,146,1051)$ and $(517,144,1052)$, with largest errors $17428/17428025$ and $1162/1162275$, respectively. Each point enters the feasible set at equality with its error, giving the two intervals in the table. [Strict endpoint, exhaustive enumeration and unique ordered pair](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254786112)
+
+**The seventh-order endpoint with equal leg fidelities.** Keep $z,w$ distinct, of unit norm, and with $zw=P^2$. Require equal projective fidelity on the two legs of $(1,w,zw)$. The finite remainder formula gives the seventh-order tolerance $\epsilon_7=2401/72900$. At this tolerance the least shared denominator with equal leg fidelities is $26675$, and the largest coordinate error of that pair is $\eta=35/1067<\epsilon_7$. The pair still attains the minimum at the inclusive tolerance $\eta$. Requiring error strictly below $\eta$ raises the minimum by $2375$, to $29050$. Each minimum has one ordered pair.
+
+| Error test | Least shared denominator | Relative quaternion $(D,s,V)$ | Maximum errors of the factors |
+| --- | ---: | --- | --- |
+| $E\le\eta$ | $26675$ | $(1067,1,(14,1,-44))$ | $35/1067$, $853/26675$ |
+| $E<\eta$ | $29050$ | $(1162,1,(17,-3,-45))$ | $867/29050$, $933/29050$ |
+
+Here $E$ is the largest absolute error across all eight factor coordinates. At the strict endpoint the factors in product order are $(12771,20563,14811,6213)/29050$ and $(12771,20189,14877,7203)/29050$, with common fidelity $163098441/843902500$. This pair also gives the least shared denominator $29050$ at every inclusive tolerance in $[933/29050,35/1067)$.
+
+Right multiplication by $\bar w$ preserves the inner product, so the two fidelities are the squared scalar parts of $w,z$, respectively. For the reduced relative quaternion $R=(D-s,V)/D$, the chord bound gives $s\le2D\eta^2<D$. Equal fidelity is therefore equivalent to $b\cdot V=0$, or $V=(x,y,-3x-2y)$. Write $C_s(V)$ for the error numerator obtained from $C(V)$ above by replacing $11+|b\cdot V|$ with $11s$ and $b_j$ with $sb_j$.
+
+The candidate $(1382,1,(3,-27,45))$ has error $1101/34550<\eta$, so it suffices to check $D\le1382$. The chord bound gives $s\in\{1,2\}$, and the norm equation $\lVert V\rVert_2^2=s(2D-s)$ gives $|x|,|y|\le74$. Sweep these integers, recover $D=(\lVert V\rVert_2^2+s^2)/(2s)$, and retain primitive integer points satisfying the denominator and chord bounds. The test $1067C_s(V)\le875D$ leaves $43$ pairs, of which $42$ satisfy the strict inequality. The first row of the table is the only equality case, and the second row is the first pair admitted by the strict test.
 :::
 
 ## 8.3 Purely Rational Machin Tangent Chain and $\pi$-Free Alternating Brackets {#sec-ch08-machin-brackets}
