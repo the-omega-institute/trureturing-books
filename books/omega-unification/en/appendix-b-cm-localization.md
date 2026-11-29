@@ -154,7 +154,18 @@ $$
 
 Overlap lengths in the first line are $1$-Lipschitz in displacement, giving the error bound in the second. The reserved $\eta$ absorbs that error; the last line uses $|\langle T_cp,r\rangle|\le A\|p\|_2\|r\|_2$ and completes a square. All $64$ outward-rounded rational LDL pivots exceed $1/1000$, so $H$ is positive definite. If $p\ne0$, then $z^*Hz>0$; if $p=0$, the term $\beta\|r\|_2^2>0$ remains. Hence every normalized window satisfies the strict bound $\mathcal R_g(h_B)>1/100$, including all fluctuations within cells.
 
-Finally fix any such $g$ and approximate $h_B$ in $H^1$ by normalized real smooth $f_n$ inside $(0,B)$. The same dominating bound gives $\mathcal R_g(f_n)\to\mathcal R_g(h_B)$, so eventually $\mathcal R_g(f_n)>1/200>1/1000$. This excludes the uniform remainder bound with fixed margin $1/1000$ for every normalized smooth real window of length at most $\log281$; it produces no negative test for the complete Weil form. Stronger local lower bounds, longer windows, or gluing that retains local energy remain possible. The missing arithmetic conclusion for arbitrary support remains
+One smooth test can be chosen before the window. Set $t=10^{-8}$ and smooth $(h_B-t)_+$ by convolution with the nonnegative unit-integral kernel proportional to $\exp[-1/(1-(2x/t)^2)]$ on $|x|<t/2$ and zero elsewhere. Call the result $w$. Since $5<B<6$, the sine has Lipschitz constant below $2/5$, so $w$ is supported in $[t/2,B-t/2]$. Clipping costs at most $\sqrt B\,t$ in $L^2$. The clipped derivative has norm at most $\|h_B'\|_2<1$, so averaging translations costs at most another $t/2$. Thus $\|w-h_B\|_2<3t$. The normalized real smooth test $f=w/\|w\|_2$ satisfies $d=\|f-h_B\|_2<6t$ and $\|f'\|_2+\|h_B'\|_2<3$.
+
+Write $C_q$ for the autocorrelation of a real unit test $q$. Expressing $1-C_q(v)$ as half the squared translation increment and factoring the difference of squares gives $|C_f(v)-C_{h_B}(v)|\le3|v|d$. Expanding the inner products also gives the bound $2d$. Since $K(v)\le1/v$, $|1-\kappa_g|\le2$, and both correlations vanish for $v\ge B$, the Gamma error is at most $12Bd<72d$. Each of the twelve ordinary coefficients has magnitude below $4$ because $|b_\rho|\le2$ and $\log(p)/\sqrt{p^j}\le2/e$. The primitive correction has magnitude below $1$, so the arithmetic error is at most $4d(12\cdot4+1)=196d$. The sine bound above now gives $\mathcal R_g(f)>m=1/100-268\cdot6t=124799/12500000$ simultaneously for all single-interval windows of length at most $L$.
+
+Allow the real smooth unit window $g$ to occupy finitely many intervals of length at most $L$ separated by gaps of at least $L$. Each nonzero restriction extends smoothly by zero across the gaps. Write $p_i$ for its squared norm and $u_i$ for its unit normalization, so $\sum_i p_i=1$. For $0\le v\le L$, distinct intervals can meet after translation only at an endpoint, giving $\kappa_g(v)=\sum_i p_i\kappa_{u_i}(v)$. Beyond $L$ each diagonal correlation vanishes. Every active arithmetic shift is at most $\log271$, leaving only the Gamma tail in the cross term.
+
+$$
+\mathcal R_g(f)-\sum_i p_i\mathcal R_{u_i}(f)
+=-2\int_L^B K(v)C_f(v)\kappa_g(v)\,dv .
+$$
+
+Clipping and averaging preserve the sine's Lipschitz bound, and $\|w\|_2>1-3t>4/5$, so $f$ has Lipschitz constant below $1/2$. For $s=B-v$, the two endpoint bounds give $|C_f(B-s)|\le\int_0^s x(s-x)\,dx/4=s^3/24$. Since $K(L)=\sqrt{281}/280<17/280$ and $B-L<30/281<11/100$, the absolute cross term is below $17(11/100)^4/13440$. Thus $\mathcal R_g(f)>13418139583/1344000000000>1/200$ independently of the number and positions of the intervals. This bounds the signed remainder. Positivity of the complete form on arbitrary support still requires
 
 $$
 \mathcal P_5(f*\widetilde f)+\mathcal E_5(f*\widetilde f)
