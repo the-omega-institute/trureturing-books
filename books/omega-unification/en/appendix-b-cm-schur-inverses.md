@@ -1,6 +1,6 @@
 # CM Cell Schur Certificates and Inverse Bounds
 
-[The seven-packet complement obstruction](appendix-b-cm-localization.md#sec-ou-appb-cm-complement) requires us to retain the directional relation between energy and residual coupling. Starting from the same truncated operator $L=L_{2048}=sI+V-K$, this page separates the infinite remainder by cell averages, compares scalar, affine and quadratic inverse bounds, and controls continuous projection errors by Gram forms, first on two directions and then on the entire coarse cell space. All continuous arguments remain manual derivations (`ARGUED`).
+[The seven-packet complement obstruction](appendix-b-cm-localization.md#sec-ou-appb-cm-complement) requires us to retain the directional relation between energy and residual coupling. Starting from the same truncated operator $L=L_{2048}=sI+V-K$, this page separates the infinite remainder by cell averages. When fixed truncations fail on longer support, explicit boundary residuals of the complete Gamma form give a Schur reduction. Affine and quadratic inverse bounds and Gram forms then control continuous projection errors at length nine, first on two directions and then on the entire coarse cell space. All continuous arguments remain manual derivations (`ARGUED`).
 
 ## Cell-Average Reduction and the Scalar Inverse Bound
 
@@ -77,7 +77,7 @@ $$
 
 The translation entries are cell overlap lengths, and the kernel entries are exact double integrals over two cells. The first term of $E$ is also determined by finite integrals: $Ve_k$ is a signed sum of translated indicators, while $K_\alpha e_k$ is an exponential difference outside its cell and equals $[2-e^{-\alpha(u-k\Delta)}-e^{-\alpha((k+1)\Delta-u)}]/(\alpha\sqrt\Delta)$ inside it. Thus overlap lengths and exponential integrals suffice to assemble $M,E$, while retaining the relation between energy and residual coupling.
 
-All block operations take place on $L^2$ using the bounded operator $L$; the step functions themselves need not have finite complete Gamma tail energy. Write $p=\sum_kx_ke_k$, $f=p+h$, and $P_Nh=0$. The complement bound gives
+These block operations use only the bounded truncated operator $L$ on $L^2$. The domain properties of the same step functions for the complete Gamma operator are established below. Write $p=\sum_kx_ke_k$, $f=p+h$, and $P_Nh=0$. The complement bound gives
 
 $$
 \langle f,Lf\rangle\ge
@@ -193,6 +193,93 @@ $$
 The second line retains the arbitrary finite-dimensional $F$ from the first and uses $s_J\le s_{65536}$. For any finite cell-average projection $P_N$, the witness can also lie in $C_c^\infty((0,10);\mathbb C)$ with $P_Nh=0$: first approximate in $L^2$ by smooth functions, then subtract in each cell a fixed interior smooth bump of integral $1$, multiplied by that cell's integral error. The correction norm tends to zero, and boundedness preserves the strict negative bound.
 
 Refining the finite cell partition alone therefore cannot restore positive complement bounds for these truncations. Continuing this route at length ten requires retaining more Gamma energy or changing the reduction. The complete Weil form still contains the whole omitted positive Gamma tail. This witness supplies no negative test for that form and resolves neither general Hecke, Dedekind or Artin GRH nor zero simplicity.
+
+## Boundary Residuals and Schur Reduction for the Complete Gamma Form {#sec-ou-appb-cm-complete-schur}
+
+Retaining the complete Gamma energy can restore complement positivity, but it also changes the finite and coupling blocks. This manual derivation (`ARGUED`) retains all three blocks, giving the complete operator action on step functions and a directional error bound for finite truncations.
+
+On $\mathcal H_R=L^2((0,R);\mathbb C)$, define $K_\alpha$ using zero extension and put
+
+$$
+\begin{aligned}
+\mathcal G_J&=\sum_{j=0}^{J-1}(2\alpha_j^{-1}I-K_{\alpha_j}),
+ \qquad\alpha_j=j+\tfrac12,\\
+\mathfrak g(f)&=\sup_J\langle f,\mathcal G_Jf\rangle,
+ \qquad\mathcal Q=\{f\in\mathcal H_R:\mathfrak g(f)<\infty\},\\
+\mathfrak w(f)&=a_0\|f\|_2^2+\langle f,Vf\rangle+\mathfrak g(f),
+ \qquad\mathcal L=a_0I+V+\mathcal G.
+\end{aligned}
+$$
+
+Each $2\alpha^{-1}I-K_\alpha$ is nonnegative, so $\mathfrak g$, the supremum of increasing continuous quadratic forms, is closed. Compact smooth functions belong to its domain, making that domain dense. Let $\mathcal G$ be the associated nonnegative self-adjoint operator. For fixed finite $R$, the signed translation operator $V$ has finitely many terms and is bounded. Thus $\mathfrak w$ is still a closed form bounded below, and agrees with the complete Weil form on smooth tests.
+
+**Logarithmic boundary action on step functions.** Take $\Delta=R/N$ and $t_m=m\Delta$. If $p$ has value $z_k$ on cell $k$, its zero extension has jumps $d_0=z_0$, $d_m=z_m-z_{m-1}$ ($1\le m<N$), and $d_N=-z_{N-1}$. Then almost everywhere,
+
+$$
+\begin{aligned}
+H(v)&=\sum_{j=0}^\infty\frac{e^{-\alpha_jv}}{\alpha_j}
+ =\log\coth(v/4)\quad(v>0),\\
+\Phi(t)&=\operatorname{sgn}(t)H(|t|),\\
+(\mathcal Gp)(u)&=\sum_{m=0}^Nd_m\Phi(u-t_m),\qquad 0<u<R.
+\end{aligned}
+$$
+
+Values at boundary points can be assigned arbitrarily. For one cell indicator $\mathbf1_{(a,b)}$, direct integration gives $(2\alpha^{-1}I-K_\alpha)\mathbf1_{(a,b)}=(e^{-\alpha(u-a)}+e^{-\alpha(b-u)})/\alpha$ inside the cell, and a signed difference of exponentials outside it. Adding adjacent cells leaves just the jump $d_m$ at each internal boundary. Summing the half-integer exponential series as $2\operatorname{arctanh}(e^{-v/2})$ gives $H$. Since $H(v)=\log(4/v)+O(v^2)$ as $v\downarrow0$ and decays exponentially at infinity, $\Phi\in L^2(\mathbb R)$. Dominated convergence therefore gives $\mathcal G_Jp\to\sum_md_m\Phi(\cdot-t_m)$ in $L^2$. In particular, $\mathfrak g(p)<\infty$. Polarizing against any vector in $\mathcal Q$ and taking limits shows that this limit vector represents $\mathfrak g(p,\cdot)$, so every such $p$ belongs to $\operatorname{Dom}\mathcal G$.
+
+**The complete complement and its exact minimum.** Let $P_N$ project onto these cell constants and put $Q_N=I-P_N$. The Robin variational formula gives, term by term,
+
+$$
+\begin{aligned}
+\tau_0(c)&=\sum_{j=0}^\infty\frac{2c^2}{\alpha_j(\alpha_j^2+c^2)},
+ \qquad c=\pi/\Delta,\\
+\mathfrak w(h)&\ge\delta_N\|h\|_2^2
+ \quad(h\in Q_N\mathcal H_R\cap\mathcal Q),\\
+\delta_N&=a_0+\tau_0(\pi/\Delta)-\nu,\qquad\|V\|\le\nu.
+\end{aligned}
+$$
+
+Subtract the earlier bound $\langle h,K_\alpha h\rangle\le2\alpha\|h\|_2^2/(\alpha^2+c^2)$ from $2\alpha^{-1}\|h\|_2^2$, then sum monotonically. Zero cell means have not been treated as a Fourier cutoff. The [rational constants for the complete tail](https://github.com/the-omega-institute/trureturing-books/issues/4024) give $a_0>-103/50$, $\tau_0(\pi/\Delta)>559/20$, and $\nu<1269/50$ at $R=10$, $N=524288$, yielding the strict complement lower bound $51/100>1/2$. This input still controls only the complement.
+
+Now assume just $\delta_N>0$. Write $\iota_Nx=\sum_kx_k\mathbf1_{(t_k,t_{k+1})}/\sqrt\Delta$, and let $D_\infty$ be the self-adjoint operator associated with the restriction of $\mathfrak w$ to $Q_N\mathcal H_R\cap\mathcal Q$. The step-function domain result ensures that $P_N$ preserves $\mathcal Q$. The restricted form is closed and densely defined, with $D_\infty\succeq\delta_NI$. Define
+
+$$
+\begin{aligned}
+M_\infty&=\iota_N^*\mathcal L\iota_N,
+ &B_\infty&=Q_N\mathcal L\iota_N,\\
+S_\infty&=M_\infty-B_\infty^*D_\infty^{-1}B_\infty,\\
+\mathfrak w(\iota_Nx+h)
+ &=x^*S_\infty x
+ +\bigl\|D_\infty^{1/2}(h+D_\infty^{-1}B_\infty x)\bigr\|_2^2.
+\end{aligned}
+$$
+
+The last identity holds for every $h\in Q_N\mathcal H_R\cap\mathcal Q$, since $D_\infty^{-1}B_\infty x\in\operatorname{Dom}D_\infty$. Choosing $h=-D_\infty^{-1}B_\infty x$ attains the minimum. Thus nonnegativity of the complete closed form is equivalent to $S_\infty\succeq0$ for this finite matrix. This argument treats the unbounded operator through its form and requires no finite upper bound for the complement block.
+
+**Using truncation to enclose the coupling.** The complete boundary kernel can be integrated directly or enclosed by finite exponential sums. For an integer $J\ge1$, put $b=J-1/2$, $(\nabla_Nx)_0=x_0$, $(\nabla_Nx)_m=x_m-x_{m-1}$ ($1\le m<N$), and $(\nabla_Nx)_N=-x_{N-1}$. Then
+
+$$
+\begin{aligned}
+\kappa_{J,\Delta}&=\frac{4\log2}{b}+\frac4{b^2\Delta},\\
+\| (\mathcal G-\mathcal G_J)\iota_Nx\|_2^2
+ &\le\frac{\kappa_{J,\Delta}}\Delta\|\nabla_Nx\|_2^2,\\
+\|B_\infty-B_J\|^2
+ &\le\frac{16\log2}{b\Delta}+\frac{16}{(b\Delta)^2},
+ \qquad B_J=Q_N(a_0I+V+\mathcal G_J)\iota_N.
+\end{aligned}
+$$
+
+To check the constants, define $E_1(s)=\int_1^\infty e^{-sv}\,dv/v$. Integral comparison for a decreasing function gives $0\le H(v)-\sum_{j<J}e^{-\alpha_jv}/\alpha_j\le E_1(bv)$. Put $g(u)=E_1(b|u|)$. Then $\|g\|_1=2/b$ and $\|g\|_2^2=4\log2/b$; the second identity follows by integration by parts from $\int_0^\infty E_1(s)^2ds=2\int_0^\infty e^{-s}E_1(s)ds=2\log2$. Absolute values of the translated residual Gram entries are bounded by $(g*g)((m-n)\Delta)$. The convolution $g*g$ is even and decreasing on the positive half-line, as follows by writing $g$ as a layer integral of centered interval indicators. Each row sum is therefore at most $\|g\|_2^2+\|g\|_1^2/\Delta=\kappa_{J,\Delta}$. The Schur row bound and $\|\nabla_Nx\|_2\le2\|x\|_2$ prove the estimates. For example, if $b\Delta\ge1024$, using $\log2<7/10$ gives $\|B_\infty-B_J\|<21/200$, without sampled eigenvalues.
+
+This also supplies a fully finite sufficient condition. Put $M_J=\iota_N^*(a_0I+V+\mathcal G_J)\iota_N$. The complete tail is nonnegative on the finite block, while the preceding estimate controls the coupling error. For every $\theta>0$,
+
+$$
+M_J-\delta_N^{-1}\left[(1+\theta)B_J^*B_J
+ +(1+\theta^{-1})\frac{\kappa_{J,\Delta}}\Delta
+                 \nabla_N^*\nabla_N\right]\succeq0
+\quad\Longrightarrow\quad S_\infty\succeq0.
+$$
+
+This directional matrix bound follows from $D_\infty^{-1}\preceq\delta_N^{-1}I$ and the vector Young inequality. The complement always uses the complete form; substituting a truncated complement with known negative directions would invalidate the argument. Every matrix retains the original signs in $V$, including all $322$ terms and the primitive corrections at $25,625,15625$ for length ten. Nonnegativity of the finite matrix here has not been proved, so positivity on the whole length-ten test class remains unresolved. This is separate from the length-nine certificate below, the existing classical RH and Dirichlet GRH proofs, and the open frontiers of general Hecke, Dedekind and Artin GRH, simplicity, and an independent human proof. [Derivation and exact constant checks](https://github.com/the-omega-institute/trureturing-books/issues/4034)
 
 ## Affine Inverse Bounds and Unresolved Residuals
 
