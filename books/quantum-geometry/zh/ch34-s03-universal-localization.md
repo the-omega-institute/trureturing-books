@@ -54,6 +54,9 @@
 | **4. 六维黄金母格 $\mathbb{Z}^6 \subset \mathbb{R}^6 = E_\parallel^3 \oplus E_\perp^3$** | 幂等物理投影 $P_\parallel^2 = P_\parallel$ 与内部补空间 $E_\perp^3$ 内的正交转动（[@prop-ch34-null-cone-and-golden-cut-orientation] 推广之 `MODEL`） | 整个三维内部共轭子空间 $E_\perp^3 = \ker P_\parallel$ 在单次静态物理坐标投影下完全隐身 | 简并核的正交补 $(E_\perp^3)^\perp = E_\parallel^3$ 唯一锁定观察者三维物理世界在六维超立方中的黄金切片朝向 |
 :::
 
+在表中的四维情形取 $\eta$ 的号差为 $(+---)$，设未来指向单位四速度为 $u=\gamma(1,\mathbf v)$。两个等长空间位移 $(0,L\mathbf e_x)$、$(0,L\mathbf e_y)$ （$L>0$）的区间平方同为 $-L^2$，观察者时间读数分别为 $-\gamma Lv_x$ 与 $-\gamma Lv_y$。读数重合只要求 $v_x=v_y$。在非退化闵氏度规下，完整的零读数超平面 $u^\perp$ 才能恢复 $u$，因为它的法线唯一，未来指向与单位长度固定了法线的方向和尺度。
+
+
 ::: {.figure src="ch34-three-localizations"}
 **三个舞台上的同一条定位律：读数看不见的方向（品红）与观察者（琥珀）互相垂直。** 第 I 栏，单平面里 $\mathbf{u}_0 = \mathbf{e}_1$ 转一次到 $\mathbf{u}_1 = \mathbf{e}_2$（实心点）、转两次到 $\mathbf{u}_2 = -\mathbf{e}_1$（空心圈），琥珀色虚线是与品红弦 $\mathbf{u}_2 - \mathbf{u}_1$ 垂直的反角平分线 $O_2 = -O_1$，两点在它上面的影子落在同一个青色点；第 II 栏，时空图里运动观察者的世界线 $u$（琥珀）与它的同时线（品红）关于灰色光锥对称，二者闵氏正交（示意取 $v = 0.5c$；文献结果，未在本书形式化）；第 III 栏，黄金切片 $E_\parallel$ 与内部方向 $E_\perp$，青色窄带是接受窗 $[-\varphi^{-2}, \varphi^{-1}]$（[@prop-ch34-null-cone-and-golden-cut-orientation] 第 2 款；切片即站位是模型诠释，`MODEL`）。
 :::

@@ -258,7 +258,18 @@ $$
 H(w)-R_1/w+I_1=-\frac{1+w^2}{w}\int_{\mathbb R}\frac{x\,d\rho(x)}{(x+w)(1+x^2)}
 $$
 
-和柯西–施瓦茨不等式，左端在任一非实紧集上的范数至多为 $\sqrt{\operatorname{tr}R_1\,\operatorname{tr}(R_2-R_1)}$ 的常数倍。令 $P$ 为双 TT 投影，$b>0$。目标 $bP/w$ 的插值为 $-bwP/9$，相应的 $H$ 为 $bP/(9w)$。因此，允许扣除仿射项时，$G$ 在非实域局部一致趋于 $bP/w$ 的充要条件是 $R_1\to bP/9$、$I_1\to0$ 且 $\operatorname{tr}(R_2-R_1)\to0$。插值及在 $-i,-2i$ 处求值给出必要性。用误差界并从 $G$ 扣除 $L+bwP/9$，即得充分性。
+和柯西–施瓦茨不等式可定量控制余项。对每个非实频率 $w$，左端的算子范数至多为 $C(w)\sqrt{\operatorname{tr}R_1\,\operatorname{tr}(R_2-R_1)}$，其中对所有尺度都适用的最小常数是
+
+$$
+ C(w)=\frac{|1+w^2|}{\sqrt{3}\,|w|}
+       \frac{|w+2i|+|w-2i|}{2|\Im w|}.
+$$
+
+为求这个常数，令 $w=a+ih$。把余项核的模除以两个读数核的几何平均，在 $x\ne0$ 处得到 $|1+w^2|\sqrt{x^2+4}/(\sqrt{3}|w|\,|x+w|)$；在 $x=0$ 处余项核为零。谱的正性使积分的算子范数受核的模对迹测度的积分控制，再对两个读数核用柯西–施瓦茨不等式即可。比值 $\sqrt{x^2+4}/|x+w|$ 是将向量 $(x+a,h)$ 映到 $(x,2)$ 的矩阵 $M=\left(\begin{smallmatrix}1&-a/h\\0&2/h\end{smallmatrix}\right)$ 在该方向上的伸长率。这些方向在实射影直线上稠密。由 $M^{\mathsf T}M$ 的迹与行列式，最大奇异值为 $(|w+2i|+|w-2i|)/(2|h|)$。
+
+每个非零有限 $x$ 在 $1+\gamma x>0$ 时都给出锐性见证：在 $u=(1+\gamma x)^{-1}$ 放置质量 $u(x^2+9)Q$，其中 $Q$ 是秩一正交投影，滤波后即得单位迹原子。这样可逐个实现上述方向的比值，因而非实紧集上的最优常数就是 $C$ 在其上的最大值。在虚轴上，伸长率的平方为 $(x^2+4)/(x^2+h^2)$。当 $0<|h|<2$ 且 $|h|\ne1$ 时令非零 $x\to0$，当 $|h|>2$ 时令 $x\to+\infty$；当 $|h|=2$ 时任一可取的非零原子都达到等号。在 $w=\pm i$ 处余项恒为零。
+
+令 $P$ 为双 TT 投影，$b>0$。目标 $bP/w$ 的插值为 $-bwP/9$，相应的 $H$ 为 $bP/(9w)$。因此，允许扣除仿射项时，$G$ 在非实域局部一致趋于 $bP/w$ 的充要条件是 $R_1\to bP/9$、$I_1\to0$ 且 $\operatorname{tr}(R_2-R_1)\to0$。插值及在 $-i,-2i$ 处求值给出必要性。用误差界并从 $G$ 扣除 $L+bwP/9$，即得充分性。
 
 在几何镜面 $y_1=y_2$ 上，横向 $(1,-1,-1)$ 的物理因子在 $X+X^{-1}$ 中的根包括 $10$ 和 $62/5$。[几何镜面上的极点位置复算](https://github.com/the-omega-institute/trureturing-experiments/issues/259#issuecomment-7253233047)
 
@@ -280,6 +291,20 @@ $$
 $$
 
 只固定 $\operatorname{tr}(R_2-R_1)=3/10$ 也够，因为 $R_2-R_1\succeq0$ 蕴含 $e^*R_2e\le4/5$。若附加读数为原算例的 $e^*I_2e=-2/5$，右边至多为零。于是迹谱支撑在 $x=1$，并用尽 $R_2-R_1$ 的迹。TT 块在 $R_2-R_1$ 中为零，而其积分核只在 $x=0$ 处为零，故 TT 谱支撑在 $x=0$。两个支撑不交，矩阵谱的正性迫使交叉块为零。再由 $R_1$ 读出两处权 $P/9$、$S$，唯一恢复 $H$。若前三项准确、附加项误差至多为 $\varepsilon$，滤波在壳迹权的锐上确界在小容差下为 $4\varepsilon/3-10\varepsilon^2/9$。固定矩阵增量时此式覆盖 $0\le\varepsilon\le9/20$，只固定增量的迹时覆盖 $0\le\varepsilon\le3/10$。[全部容差的锐界与正谱构造](appendix-a-regge-stability.md#sec-ou-regge-trace-readout-tolerance)
+
+在四维平直线性极限中，设实欧氏曲率协方差旋转协变，具有正的洛伦兹质量谱，允许有限次局域紫外减除，并在两个插入端满足包含接触项的微分 Bianchi 恒等式。把曲率的任一对反对称指标视为二形式 $\omega$，在全部有序三元组上取 $F(x,y,z)=(p(x)+p(y)+p(z))\omega(y-x,z-x)$。展开 $\delta_2F(0,x,y,z)$ 的四项，得到 $(p\wedge\omega)(x,y,z)$，由 Bianchi 恒等式知其为零。取 $p(v)=1$，在 $(0,v,x,y)$ 上代入同一恒等式，得 $\omega=p\wedge\omega(v,\cdot)$。对两对指标各用一次便得 $R=D(p)h$，其中 $D(p)h$ 由 $p_a p_c h_{bd}/2$ 对 $a,b$ 与 $c,d$ 分别交换取交错和得到。[《OMEGA 数学》§9.2 的四项上边缘](https://github.com/the-omega-institute/trureturing-books/blob/d01076093b6a89f08f3a2ec594b89956ade25285/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#L70)
+
+取 $p=t e_0$、$s=t^2$，横向迹 $X=2\sum_{i=1}^3R_{0i0i}=s\operatorname{tr}h_\perp$，其中 $h_\perp$ 是空间块。自旋二投影的扣迹系数在无质量极化平面上为 $1/2$，在有质量静止系中为 $1/3$。$D$ 消去含 $p$ 的纵向项，故延拓后的分子用 $I_3$ 收缩分别给出 $3-9/2$ 和 $3-9/3=0$。按 $h_{\mu\nu}=\phi\eta_{\mu\nu}$ 归一化的零质量标量给出 $9$。
+
+局域接触项从 $s^2$ 起。固定非零 $p$ 后，旋转将横向对称张量分为迹与无迹两块，因此 $k$ 次齐次接触项可写成 $s^{k/2-2}N$，其中 $N=D(\alpha I+\beta\,\delta\otimes\delta)D^\top$，$I$ 为对称张量空间上的恒等算子。旋转 $-I_4$ 排除奇次项。零次或二次项若为多项式，则 $N$ 必须可被 $s$ 整除。在复零模长点 $(1,i,0,0)$，以 $2(R_{0202}-R_{0303})$ 和 $2(R_{0202}+R_{0303})$ 收缩 $N$，分别得到 $2\alpha$ 与 $2\alpha+4\beta$，两者都必须为零。
+
+记双螺旋度与零质量标量的极点权重为 $a,b$，并以 $u=m^2$ 记质量变量。洛伦兹零模长动量 $(1,1,0,0)$ 附近，$2R_{0202}$ 的标量谱系数有正下界，故曲率谱的局部有限性给出 $\rho_0((0,u_*])<\infty$，其中 $\rho_0$ 是正质量标量测度，$u_*>0$ 充分小且固定。于是
+
+$$
+\frac{\langle XX\rangle_E}{s}=-\frac{3a}{2}+9b+9\int_{(0,u_*]}\frac{s}{s+u}\,d\rho_0(u)+O(s).
+$$
+
+即使正质量谱在零处累积，积分也由支配收敛趋于零。因此完整曲率协方差的普通正性要求 $b\ge a/6$。仍须从格点缩放导出满足 Bianchi 恒等式的曲率协方差，并检验分离点外尔协方差的时间反射正性。
 
 然而，在欧氏格点上构造正定希尔伯特空间还需要**时间反射正性**。在 $g = I - J/5$ 的四维单纯形格上，若要求每个四单纯形只跨越相邻两层时间片，忽略正负号后恰有 **$10$ 种**无向原始时间切片 $h(x) = g(v_i - v_j, x)$（$1 \le i < j \le 5$，其中 $v_1,\dots,v_4$ 为坐标基，$v_5 = -\sum_{m=1}^4 v_m$）。对任何保持该层反射对称的非负玻色局域权重，两层法向平移的转移算子精确分解为 $T = AA^\dagger \ge 0$，包含紧支撑及分数次零点面权（[十种时间切片与反射正性](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-simplex-reflection-slices.py)）。反观交叉引力偏振在一维投影动量 $(t+s, t+s, t-s, t-s)$ 下的精确动能 $K = (12 - 2T^2 - TV)/20$（$T = 2\cos t,\; V = 2\cos s$）：它给出正负两支传递根 $a = (-V + \sqrt{V^2+96})/4 > 2$ 与 $b = (-V - \sqrt{V^2+96})/4 < -2$，两点函数 $C_n = c x^{|n|} + d y^{|n|}$（$x > 0,\; y < 0$）在双步偶数片上传递为正且恢复无质量连续传播 $\ell C_n \to (\sqrt{5}/|p|)\exp(-|p|\tau/\sqrt{5})$，但单步半片反射在 $s = \pi/2$ 的八片周期格上显式给出有理负二次型 **$-5/3$**（[交叉偏振传递证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-cross-transfer.py)）。同时，未放大的单份零点规范面权在反射时间切片上具有巨大转移能隙 $a\Delta E > 20.39$，缺乏趋近零能量的传播态。
 

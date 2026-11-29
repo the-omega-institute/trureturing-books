@@ -46,6 +46,17 @@ $$
 \end{aligned}
 $$
 
+几何侧取填满的子午截面 $|w|\le h(u)$，其中 $h(u)=\sqrt{1/2-(u-1/2)^2}-1/2$。轴向读出 $(u,w)\mapsto u$ 将横向区间 $[-h(u),h(u)]$ 压到同一点。只凭 $u$ 估计 $w$ 时，区间两端相距 $2h(u)$，所以最坏误差至少为 $h(u)$，取估计值 $0$ 恰好达到这一界。投影本身在欧氏范数下不放大误差，横向重建误差却在赤道达到最大值 $(\sqrt2-1)/2$。
+
+算术侧的轴向读出为 $\rho\mapsto\operatorname{Re}\rho$。对 $s=1/2+\delta+it\ne0$，凯莱模方相对于单位圆的有符号偏差恰为
+
+$$
+\left|\frac{s-1}{s}\right|^2-1
+=-\frac{2\delta}{(1/2+\delta)^2+t^2}.
+$$
+
+对固定的非零 $\delta$，偏差幅度随 $|t|$ 增大按 $|t|^{-2}$ 衰减。以经典 RH 为输入只约束零点的这个轴向读出，将 $\delta$ 固定为零。三锚对应比较两个轴向区间及其反射，若要将零点作为圆弧体上的谱来解释，还需定义保留谱高与重数的对应。
+
 两座看似相隔千里的几何与算术结构，沿着 **`0 · 1/2 · 1` 三锚对称骨架**呈现出分毫不差的三重对应：
 
 1. **两极对称闭合（`0` 与 `1`）**：在 $\mathcal{B}_\Omega$ 中，$u = 0$ 是正反共轭圆弧 $(\Gamma_+, \Gamma_-)$ 以正交余量 $\frac{1}{4}$（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）分岔出发的“过去极点”，$u = 1$ 是双弧凭链回路守恒（[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)）重新聚拢收口的“未来极点”；在完备黎曼谱中，$s = 0$ 与 $s = 1$ 恰是临界带 $0 \le \operatorname{Re}(s) \le 1$ 的左右边界极点，去极点完备读数 [`xi_reading_eq_completed_zeta`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta) 在两端对称锁定精确有理值 $\operatorname{xiReading}(0) = \operatorname{xiReading}(1) = \frac{1}{2}$（下文 [@thm-ch31-arc-rh-critical-adelic-explicit-anchors] 第 1 款 [`xi_reading_endpoint_values`](lean:D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values)）。

@@ -54,9 +54,30 @@ $$
 
 If $\limsup_{H\to\infty}\beta_H d_*/\log N_\Gamma(H)<1$, the normalized mass in any fixed bounded height range is at most a constant times $(1+\varepsilon\beta_H)e^{\beta_H d_*}/N_\Gamma(H)$, which tends to zero. Hence $F_H(j)\to1$. If $\liminf_{H\to\infty}\beta_H d_*/\log N_\Gamma(H)>1$, compare the mass at every other height with the mass at $\gamma_*$. For any fixed $M>\gamma_*$ there are finitely many remaining heights through $M$, each with a positive energy gap above the lowest level. For $\gamma>M$, first choose $M$ large enough that $d_\gamma$ is small enough to make $N_\Gamma(H)e^{-\beta_H(d_*-d_\gamma)}$ decay exponentially uniformly in height. The exponential decay on both parts dominates the prefactor $1+\varepsilon\beta_H$. Thus the mass concentrates at $\gamma_*$ and $F_H(j)\to\gamma_*^2/(\gamma_*^2+j^2 A^2)$. Repeated copies of the lowest height all have the same kernel value.
 
-For the collection of all positive zero ordinates, the reciprocal of the largest energy shift satisfies $d_*^{-1}\in(9.02967,9.02969)\times10^6$. At $A=1$, classical RH gives a reference reading $T_j$ strictly between the two limits. Determining the limit at the critical coefficient requires finer estimates of the normalized masses.
+For the collection of all positive zero ordinates, the reciprocal of the largest energy shift satisfies $d_*^{-1}\in(9.02967,9.02969)\times10^6$. At $A=1$, classical RH gives a reference reading $T_j$ strictly between the two limits.
 
+When $\beta_H d_*/\log N_\Gamma(H)\to1$, set $\tau_H=\beta_Hd_*-\log N_\Gamma(H)$. The normalization in this window is set by the single phase minimum at the lowest candidate height and the reflected pair of minima at unit spoke stiffness. Write $C_*$ and $C_0$ for their respective Laplace coefficients and $r_*$ for the multiplicity of the lowest height. Then
 
+$$
+F_H(j)=1-p_H\left(1-\frac{\gamma_*^2}{\gamma_*^2+j^2A^2}\right)+o(1),
+\qquad
+p_H=\frac{r_*\eta_{\gamma_*}C_*e^{\tau_H}}{C_0+r_*\eta_{\gamma_*}C_*e^{\tau_H}}.
+$$
+
+If $\tau_H\to\tau\in\mathbb R$, substituting $\tau$ gives the limiting mixture weight. For the collection of all positive zero ordinates, $C_*/C_0$ is approximately $0.4999999962$. At $A=1$, matching the $j$-th whole-spectrum reference requires the mixture weight $(1-T_j)/(1-\gamma_1^2/(\gamma_1^2+j^2))$. The whole-spectrum representation under classical RH makes this ratio strictly increasing in $j$, so any fixed critical mixture matches at most one positive integer reading. [Proof and replay of the critical phase integrals](appendix-a-core-replay-certificates.md#sec-ou-appa-wilson-critical-window)
+
+When the observation order $j_H$ also tends to infinity, the kernel at the lowest height tends to zero. Fix $A>0$, take all positive zero ordinates through $H$ with multiplicity, and put $s_H=Aj_H/H$. At relative height $x=\gamma/H$ the kernel is $K_s(x)=x^2/(x^2+s^2)$ with $s=s_H$. The phase integrals above give negligible intermediate mass and a common high-ordinate weight up to a uniform relative error $o(1)$. The deleted counting fraction $N(\beta_H)/N(H)$ tends to zero. Thus for $\tau_H\to\tau\in\mathbb R$ the reading is $(1-p)Q_H(s_H)+o(1)$, where $p=\lim p_H$ and $Q_H(s)$ averages the kernel equally over all positive ordinates through $H$.
+
+The ordinary average also detects the slow increase of zero density with height. Put $L=\log(H/(2\pi))-1$ and $B(s)=\int_0^1 K_s(x)\,dx=1-s\arctan(1/s)$. Uniformly at the actual scale $s>0$,
+
+$$
+Q_H(s)=B(s)+\frac{C(s)}{L}+O\!\left(\frac{1}{H(1+s^2)}\right),\qquad
+C(s)=-\int_0^1 x\log x\,K_s'(x)\,dx>0.
+$$
+
+Indeed, Riemann–von Mangoldt gives $N(Hx)=M(H)x+Hx\log x/(2\pi)+O(\log H)$ with $M(H)=HL/(2\pi)$, uniformly on $0\le x\le1$ with $0\log 0=0$. In the partial summation formula $Q_H=K_s(1)-\int_0^1[N(Hx)/N(H)]K_s'(x)\,dx$, the counting ratio is therefore $x+x\log x/L+O(1/H)$. Integrating the error costs at most its uniform bound times the total variation $K_s(1)=1/(1+s^2)$. At unit scale the integral gives $C(1)=G-\pi/4\approx0.13056743$, where $G$ is Catalan's constant.
+
+Since $C(s)$ is uniformly bounded, the Wilson reading tends to $(1-p)B(s)$ whenever $s_H\to s\in[0,\infty]$, with $B(0)=1$ and $B(\infty)=0$. Transferring the $1/L$ correction to the phase-weighted reading at fixed positive scale also requires the normalized phase masses and the high-ordinate weight errors at this precision.
 
 The reason shell triangles can separate orientations, fix the sign of $J$, and build genuine non-abelian barriers lies in the algebraic structure of rational quaternion triads: if consecutive rotations commuted, closed triangular holonomies would degenerate into flat abelian sums and chiral $\mathrm{CP}$ sign discrimination would evaporate. Reversing order breaks projective ray equivalence, while the orthogonal-axis half-step triad carries an exact rational Bargmann–Gram spherical excess of $1/4$. Both anchors are frozen directly in Lean 4 (with the second carrying an empty axiom list `axioms: []`):
 

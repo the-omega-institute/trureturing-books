@@ -25,14 +25,14 @@ $$
 为什么我们在[第九章](ch09-axes-and-state-addressing.md)和本章前两节里总觉得“一步直达”与“两步拐弯”是两条竞争路线？因为观察者每次只取了一个低维投影切面，却没看见立在中间的那枚三维弧面体 $\Delta\mathcal{T}_\epsilon$（`MODEL`）：
 
 1. **第一重投影（沿中脊棱 $OB = \mathbf{e}_2$ 正视，积掉中间态 $\mathbf{B}$）$\longrightarrow$ “正交一次”**：
-   当观察者的视线顺着中脊棱 $\mathbf{B} = \mathbf{e}_2$ 看过去（即施加读出投影 $x \mapsto (x_1, x_3)$），原点 $O$ 与顶点 $\mathbf{B}$ 的读数同为 $(0, 0)$，按 [@thm-ch34-readout-kernel-and-covariant-commutator] 第 1 款 `partition_inseparable_iff_kernel` 缩成同一个不可分点，两面垂直侧墙 $OBA$ 与 $OBC$ 压扁成两条正交线段。此时中间态 $\mathbf{B}$ 彻底隐身，首尾两态之间只剩连接 $\mathbf{A}(\epsilon)$ 与 $\mathbf{C}(\epsilon)$ 的单条**青色大圆直弧 $\widehat{AC}$**，其内积直接读出球面勾股余弦律：
+   当观察者的视线顺着中脊棱 $\mathbf{B} = \mathbf{e}_2$ 看过去（即施加读出投影 $x \mapsto (x_1, x_3)$），原点 $O$ 与顶点 $\mathbf{B}$ 的读数同为 $(0, 0)$，按 [@thm-ch34-readout-kernel-and-covariant-commutator] 第 1 款 `partition_inseparable_iff_kernel` 缩成同一个不可分点，两面垂直侧墙 $OBA$ 与 $OBC$ 压扁成两条正交线段。由同一原胞的两个球面端点 $\mathbf{A}(\epsilon)$、$\mathbf{C}(\epsilon)$ 另取最短测地弧，即图中的**青色大圆直弧 $\widehat{AC}$**。两段墙弧的投影经过 $(0,0)$，而直弧的投影始终避开该点。直弧的两端内积读出球面勾股余弦律：
 
    $$
    \mathbf{A}(\epsilon)\cdot\mathbf{C}(\epsilon) \;=\; \cos c_\epsilon \;=\; \cos^2\epsilon.
    $$
 
 ::: {.viz src="spherical-trihedron-cell" preset="once-ridge" height="520"}
-**沿棱 $OB$ 看过去：两面墙收成两条腿，“正交一次”只剩一条青色直弧。** 在读出映射 $x \mapsto (x_1, x_3)$ 下，$O$ 与 $B$ 落在同一根不可分核纤维上（绿色 `LEAN ✓` `partition_inseparable_iff_kernel`），弧面体投影成首尾直接相连的单步大圆弧 $\widehat{AC}$，满足 $\cos c_\epsilon = \cos^2\epsilon$。
+**沿棱 $OB$ 看过去：两面墙收成两条腿，“正交一次”只剩一条青色直弧。** 在读出映射 $x \mapsto (x_1, x_3)$ 下，$O$ 与 $B$ 落在同一根不可分核纤维上（绿色 `LEAN ✓` `partition_inseparable_iff_kernel`），青色单步大圆弧 $\widehat{AC}$ 由同一原胞的两个球面端点确定，满足 $\cos c_\epsilon = \cos^2\epsilon$。
 :::
 
 2. **第二重投影（向两面正交坐标墙 $\mathbf{e}_1\wedge\mathbf{e}_2$ 与 $\mathbf{e}_2\wedge\mathbf{e}_3$ 分解，滤掉斜穿弦面）$\longrightarrow$ “正交两次”**：
@@ -75,7 +75,7 @@ $$
    R_{\triangle}(\epsilon) \;=\; \exp\!\left(-\frac{1}{2}\Omega(\epsilon)\,\hat{\mathbf{I}}_{\mathbf{A}}\right),
    $$
 
-   其中 $\hat{\mathbf{I}}_{\mathbf{A}}$ 为起点 $\mathbf{A}(\epsilon)$ 处切平面的单位双向量。
+   其中 $\hat{\mathbf{I}}_{\mathbf{A}}$ 为起点 $\mathbf{A}(\epsilon)$ 处切平面的单位双向量。从 $\mathbf A$ 出发，一步与两步都到达 $\mathbf C$，因而终点读数等价。将同一个初始单位切向量沿两条路径平行移动到 $\mathbf C$，所得向量的欧氏距离精确为 $2\sin(\Omega(\epsilon)/2)$。这是在同一范数下的精确误差，随小步长以二阶衰减。沿棱读出诱导的等价关系也随观察方向协变。态与观察方向共同旋转时保留等读数关系，单独把视线从 $\mathbf e_2$ 转向 $\mathbf e_1$ 则会分辨出原先重合的 $O$ 和 $\mathbf B$。这些是球面原胞与其读出的结论，时空读出对应的条件见 [§29.3](ch34-s03-universal-localization.md#rem-ch34-localization-master-table)。
 2. **坐标墙两步旋子横项与闭环半角超的二阶吻合及四阶分离**：与此同时，仅走两面固定坐标墙而不补第三段回程测地弧的未闭合旋子乘积 $U_{23}(\epsilon)U_{12}(\epsilon)$，其横向交叉项系数为 $-\sin^2\frac{\epsilon}{2} = -\frac{\epsilon^2}{4} + \frac{\epsilon^4}{48} + O(\epsilon^6)$；而三段测地边闭合后的旋量半角超为 $-\frac{1}{2}\Omega(\epsilon) = -\frac{\epsilon^2}{4} - \frac{\epsilon^4}{24} + O(\epsilon^6)$。两者在无穷小极限 $\epsilon \to 0^+$ 下的**二阶主项 $O(\epsilon^2)$ 在模上精确吻合**（放到同一基片 $\mathbf{e}_1\mathbf{e}_3$ 上二者符号相反），但在有限步长 $\epsilon$ 下于四阶项 $O(\epsilon^4)$ 发生分离——例如在宏观八分球面端点 $\epsilon = \frac{\pi}{2}$ 处，未闭合双墙乘积的横向分量为 $-\sin^2\frac{\pi}{4} = -\frac{1}{2}$，唯有左乘第三段闭合测地边旋子 $U_{CA}(\frac{\pi}{2})$ 构成完整回路 $U_{CA}(\frac{\pi}{2})\,U_{23}(\frac{\pi}{2})\,U_{12}(\frac{\pi}{2})$，才能精确恢复八分球面积 $\Omega(\frac{\pi}{2}) = \frac{\pi}{2}$ 对应的完整旋量贝里相位 $-\frac{1}{2}\Omega(\frac{\pi}{2}) = -\frac{\pi}{4} \approx -0.7854$（与第二节 [@ex-ch34-spherical-addressing-and-octant-rotors] 完全衔接）！
 
 这枚夹在“两次正交”与“一次正交”之间的二维面缺陷二上链，正是现代物理学四大曲率与非对易结构的共同几何胚胎（文献背景与本书 `MODEL` 综合）：放到量子自旋态上，它是李代数换位子 $[\hat{J}_{12}, \hat{J}_{23}] = i\hbar\hat{J}_{31}$ 与贝里几何相位 $-\frac{1}{2}\Omega$；放到局域相位丛上，它是杨—米尔斯规范场强 $F_{\mu\nu} = [D_\mu, D_\nu]$；放到切丛平行移动上，它就是黎曼曲率张量 $R^\rho_{\ \sigma\mu\nu}$！

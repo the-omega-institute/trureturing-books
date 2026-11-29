@@ -331,6 +331,7 @@
   - [M.3 Critical Mangoldt gaps and character windows](ch34-s28-s03-s03-mangoldt-and-characters.md)
   - [M.4 Late-window mass, cluster values, and spectral errors](ch34-s28-s03-s04-late-window-clusters.md)
   - [M.5 Nyman projection balancing and rational certificates](appendix-m-nyman-gram-certificates.md)
+    - [M.5.1 Polygon certificates for planar anchor errors](appendix-m-nyman-planar-certificates.md)
 - [Appendix N Resource Ledger of Arithmetic Elimination: Exact Circuits Are Not Sparse Algorithms](appendix-n.md)
 - [Appendix O Forbidden-$1^K$ Encoders, Parry Stationary Laws, and Ternary Matroid Proofs](appendix-o.md)
   - [O.1 Cross-Cut $1^K$ Prohibition and Attainable Schmidt Ranks of Direct Encoders](ch39-s05-s07-cut-entanglement.md)

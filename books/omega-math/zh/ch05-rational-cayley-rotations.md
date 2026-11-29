@@ -310,6 +310,8 @@ $$
 检验倍增关系：$\kappa_2 = (2\cdot\frac{4}{5} - 1)^2 = \frac{9}{25}$，$\kappa_4 = (2\cdot\frac{9}{25} - 1)^2 = \frac{49}{625}$，全程不见半个 $\sin$、$\cos$ 或浮点数舍入，而每一步均严丝合缝地留在 $S^3(\mathbb{Q})$ 之上。
 :::
 
+若同一读出混合几条有理轨道，前两拍平均谐波能辨认哪些量？在 $S^3(\mathbb Q)$ 的同一坐标平面取四个种子，首坐标依次为 $c=-4/5,0,3/5,4/5$，第二坐标取 $3/5,1,4/5,3/5$。按此顺序用权重 $(0,2/5,0,3/5)$ 或 $(3/35,0,32/35,0)$ 读数，都有 $E[T_1(c)]=12/25$、$E[T_2(c)]=-29/125$。若再读共享算术钟的预解式 $f_3(c)=(1+c)/(10-8c)$，两组权重却分别给出 $17/50$ 与 $301/1066$。两个多项式谐波留下的权重自由度，已经能被一次有理预解式读数分开。将这一算例用于零点谱时，须指定共同尺度 $A$，用 $c=(\gamma^2-A^2)/(\gamma^2+A^2)$ 代入所选纵坐标，并在两次测量中使用同一探针。[有理种子与有限零点窗复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262538649)
+
 至此，两道深层问题自然收束到一起：既然流群倍增律 $\varphi(g^2) = (2\varphi(g) - 1)^2$ 与切比雪夫递推完全不需要圆周率 $\pi$，那么经典物理中的 $\pi$ 与 $\cos^2$ 究竟是在哪一步闯进来的？另一方面，在三维旋转的基底单位球面 $S^2$ 上，能否完全不用无理数与三角函数就构筑出无正交对的有限开覆盖？下面这条经典实阴影侧的冻结定理同时回答了这两个问题。
 
 ::: {.theorem #thm-ch05-continuous-ray-and-six-axis title="连续射线倍角律分类与模方 5 有理六轴球面开覆盖" lean="D5/S3/Quantum/Algebra/Comparison/RoundTripPeriodMetric.comparison_classification_of_continuous_rays D5/S3/Geometry/Orthogonality/RationalSixAxisCover.rational_six_axis_open_cover"}
