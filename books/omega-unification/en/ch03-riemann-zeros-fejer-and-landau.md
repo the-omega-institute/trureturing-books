@@ -555,6 +555,21 @@ $$
 
 Taking $N=\lceil\sqrt{L_U}\rceil$ makes an $O_\lambda(U/L_U)$ bound for the weighted sum of raw readings sufficient. Let $H=B(1+\cos(\lambda t/m)/2)$, where $m$ is the smallest even integer greater than $N$. Over whole periods the model satisfies the time bound, and $W$ and the first $N$ raw readings all vanish. Clipping at the upper level $B$ gives $C_1/(V-U)=B(-1)^{m/2}/(2\pi d(m^2-1))$ by direct integration, attaining the quadratic error order. For the actual $\zeta M$, the same-frequency second moment supplies information about $R_1$ alone. Applying the criterion still requires bounds for the part where $H$ exceeds the fixed interval, the time near the two clipping levels, and the higher raw readings. [Derivation and reproducible calculation](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7244477073)
 
+**The second crossover and the minimum feasible second-harmonic budget (finite synthetic spectrum, exact rational calculation).** Set $\lambda=\theta_{804}-\theta_{724}$ and $P=2\pi/\lambda$. In $(P,2P]$, place equal numbers of reflected pairs $1/2\pm\delta_j+i\gamma$ at $2P$ and $3P/2$, with $x_j=\cosh(\lambda\delta_j)=1+j/32768$ for $j=1,\ldots,9$. Use each offset at most once across the two heights. The chord-angle formula in Chapter 1 gives $\lambda>(80/1734)(8/7)$, so $x_9<\cosh(\lambda/2)$ and every point lies in the critical strip.
+
+Let $w_j$ be the fraction of all pairs at offset $j$, with $\sigma_j=1,-1$ marking the two heights, respectively. Each height has total mass $1/2$. Require the four odd corrections $\sum_j\sigma_j w_j(T_m(x_j)-1)$ to vanish at $m=1,3,5,7$, where $T_m$ is the Chebyshev polynomial of the first kind. The second-harmonic correction is $c=\sum_j2(x_j^2-1)w_j$. Let $F(b)$ be the maximum sharp-cut phase $|\sum_{j>4}\sigma_jw_j|$ under $c\le b$. Swapping heights reduces the problem to maximizing the signed sum.
+
+As the budget decreases from $b=39/100000$, the initial maximizing assignment uses $\{2,4,5,9\}$ at $2P$ and $\{1,3,7\}$ at $3P/2$. It remains optimal down to $b_*\approx0.000381706494$, where $F(b_*)\approx0.07373253559$ and all seven masses are still positive. For $3817/10000000\le b<b_*$, the assignment with $\{1,3,5,6\}$ at $2P$ and $\{2,4,9\}$ at $3P/2$ overtakes it and attains the maximum. Both assignments use the full budget $c=b$. On the seven offsets of each assignment, solve the two height-mass equations, the four odd cancellations and $c=b$. This gives two affine functions of $b$ for the signed phase. Their intersection defines $b_*$ exactly.
+
+The least feasible budget over all assignments is
+
+$$
+b_{\min}=\frac{52517040858647055814921909175}{146032766066600810978479689433088}
+\approx 0.0003596250504.
+$$
+
+At that budget, the unique normalized configuration up to height exchange uses $\{1,3,7\}$ at $2P$ and $\{2,4,9\}$ at $3P/2$, giving $F(b_{\min})\approx0.02123279321$. To reproduce the calculation, assign each of the nine offsets to one of the two heights and allow zero masses. The six mass and odd-cancellation equations have rank six for every feasible assignment, so every uncapped vertex has at most six positive masses. The Chebyshev recurrence and exact rational elimination enumerate $168$ distinct vertices. The linear cost $c$ is minimized at two vertices whose signs are reversed, so their assignments are incompatible. After imposing $c\le b$, every new vertex lies on a segment between two original vertices of the same assignment. Compare the phases on these segments at both endpoints of their common budget intervals to verify the maxima on either side of the crossover. Clearing mass denominators at a rational budget gives integer pair counts.
+
 For the actual zeta zeros, retaining the real-part weights recovers the endpoint term on average over heights without using RH. Let $S(t)$ be the argument term in the Riemann–von Mangoldt formula. Away from zero ordinates, $N(t)=1+\vartheta(t)/\pi+S(t)$, with $\vartheta$ the Riemann–Siegel theta function. Subtract the smooth endpoint term from the weighted sum
 
 $$
