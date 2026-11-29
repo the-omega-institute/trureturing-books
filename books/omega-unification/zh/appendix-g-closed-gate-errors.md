@@ -817,3 +817,16 @@ $$
 `ARGUED` 对以 $e_1=v$ 出发的定向标准正交标架，记 $G=K_m=2+1/f\ge4+2\sqrt2$、$\lambda=f'/f\ne0$、$a_1=e_1\cdot U$ 和 $a_3=e_3\cdot U$。[一般标架下的计算](https://github.com/the-omega-institute/trureturing-books/blob/838f1747f96b3892990b1d1c8b71613d9aae4b31/books/omega-unification/zh/appendix-g-closed-gate-errors.md#L694-L713)给出 $\beta_v=c^2/4$，其中 $c=-(G-2)\lambda a_3[1-(1+4/G)a_1^2]/3$。为在给定点同时安装六个标架，先取一组使 $U=(1,-1,0)/\sqrt2$ 的正交坐标轴 $v_1,v_2,v_3$。依次取三根轴及 $12,13,23$ 三个两轴和的平分方向，所得 $a_1^2$ 分别为 $1/2,1/2,0,0,1/4,1/4$。对每个 $v$，沿 $U$ 在 $v^\perp$ 上的投影取 $e_3$，则 $a_3\ge1/\sqrt2$ 且 $1-(1+4/G)a_1^2\ge(G-4)/(2G)>0$。这组安装中的六个方向均满足 $\beta_v\ge(G-2)^2\lambda^2(G-4)^2/(288G^2)>0$。若 $U$ 未知，对预设的六个完整标架施以同一次按 Haar 概率均匀抽取的旋转。对每个标架，旋转后坐标中的例外方向满足 $a_3=0$ 或 $a_1^2=G/(G+4)$，在单位球上只占有限条面积为零的圆。六个标架因而几乎必然都有 $\beta_v>0$，可分别测量各自的 $m/L^2$ 极限来定标。
 
 对称矩阵的对角元为 $M_{ii}=Y(v_i)$，非对角元为 $M_{ij}=Y((v_i+v_j)/\sqrt2)-(M_{ii}+M_{jj})/2$。最小特征值给出 $2\kappa$，相应的特征直线给出子午轴。二重最大特征值给出 $\kappa T$，于是当地球面纤维半径为 $f=1/(\sqrt{2T}-2)$。每项归一化读数若误差至多为 $\epsilon$，则三个特征值各自的误差至多为 $5\epsilon$。令 $\eta=5\epsilon$、$g=\kappa(T-2)$。当 $\eta<\min(2\kappa,g/2)$ 时，以最小特征值的一半估计增益，以最大与最小特征值之比的两倍估计 $T$，两项绝对误差分别至多为 $\eta/2$ 和 $(T+2)\eta/(2\kappa-\eta)$。估计子午轴与真轴夹角的正弦至多为 $\eta/(g-\eta)$。原始数据若满足 $|\widehat D-D|\le d$、$|\widehat\beta-\beta|\le b<\beta$，则归一化误差至多为 $Z(d+|D|b/\beta)/[2(\beta-b)]$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426414338)
+
+<a id="mirror-arc-qomega-spectrum-independent-curvature"></a>
+
+**模型 · 换一张零点高度表，还能辨认同一处曲率吗？** 对[六方向短程实验](#mirror-arc-qomega-octarcon-six-curvature-directions)，各方向沿用同一谱律和公共增益，在两条等长路径内共用同一带号纵坐标。记实测相位亏损为 $d_v(L)=\mathbb E[1-\cos(\kappa\gamma(C_2-C_3))]$，并令 $Q(v)=|dN_p(v)|^2$。取一参考方向 $w$。书中宽度 $1/2$ 的全谱泊松律在小时延 $s$ 下有亏损 $s\log(1/s)/(4Z)$ 的首项；任意固定、具有有限非零二阶矩的高度律则有首项 $s^2\mathbb E[\gamma^2]/2$，由 $1-\cos y\le y^2/2$ 和支配收敛得到。由于路径时延与 $L^4$ 成正比，把路径加长一倍，亏损比 $d_w(2L)/d_w(L)$ 分别趋于 $16$ 和 $256$。
+
+在这两种实验中，可取 $\alpha=\log(\lim d_w(2L)/d_w(L))/\log16$，再计算
+
+$$
+\frac{Q(v)}{Q(w)}=\frac{\beta_w}{\beta_v}
+\left(\lim_{L\to0}\frac{d_v(L)}{d_w(L)}\right)^{1/\alpha}.
+$$
+
+对六个方向的比值作极化，最小特征直线仍给出子午轴，最大、最小特征值之比仍等于 $K_t/2$。有限谱甚至可以只用一个未知的非零绝对高度。若高度单位也未知，同时将高度乘以 $c>0$、将增益除以 $c$ 保留所有读数，因而只凭这组观测能确定二者的乘积尺度。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426460758)
