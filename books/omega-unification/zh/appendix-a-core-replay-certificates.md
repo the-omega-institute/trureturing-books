@@ -53,7 +53,7 @@ $$
 
 ## Wilson 临界窗口的相位积分 {#sec-ou-appa-wilson-critical-window}
 
-[第 13.1 节](ch13-winding-ladder-and-joint-vacuum.md#def-ou-ch13-wilson-winding-action)的固定 $105$ 圈见证在单位辐边下有两个相位极小点 $\pm t_*$。钉住的相位覆盖逐格排除能量较高或梯度不为零的格子，余下格子落在这两个小方框内，两框中 Hessian 均正定。单位辐边下，反射对称性和权重方程给出两个驻点。原生软化为正时，负相位框中每一点的能量均严格高于其反射的能量，因此有限高度只有 $t_*$ 取得全局最小值。[全相位覆盖复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-reference-flavor-global-winding.py)
+[第 13.1 节](ch13-winding-ladder-and-joint-vacuum.md#def-ou-ch13-wilson-winding-action)的固定 $105$ 圈见证在单位辐边下有两个相位极小点 $\pm t_*$。固定权重复算的 `verify()` 以 `minimum_order_weights` 构造 105 圈见证，再调用 `global_cover()`。相位覆盖逐格排除能量较高或梯度不为零的格子，余下格子落在这两个小方框内，两框中 Hessian 均正定。单位辐边下，反射对称性和权重方程给出两个驻点。原生软化为正时，负相位框中每一点的能量均严格高于其反射的能量，因此有限高度只有 $t_*$ 取得全局最小值。[固定 105 圈相位覆盖复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-height-independent-flavor-vacuum.py)
 
 两个极小点各有一个完全包含在全部原生三窗 $E_\gamma$ 内的邻域。正相位使用第 13.1 节的平行四边形 $P$。复算负相位时，将区间脚本中用于谱计算的中心和角度方框反射，仍取相同的软化区间和角度半宽。按电荷比较各谱，第三个两步能级的上界小于 $7.828$，第四个能级的下界大于 $10.572$，强耦合与曲率比分别在 $(0.11837,0.11839)$ 和 $(0.99998,1.00002)$ 内。[共同三窗的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-joint-zero-vacuum-flavor-density.py)
 
@@ -63,7 +63,7 @@ $$
 C_*=\frac{1}{2\pi\sqrt{D_*}},\qquad C_0=\frac{2}{2\pi\sqrt{D_0}}.
 $$
 
-取全部正零点时，代入钉住的 $105$ 圈权重，一区间复算给出 $4575468.3430<D_0<4575468.3431$，$4575468.4117<D_*<4575468.4118$。计算 $D_*$ 时使用 $\gamma_1$ 的原生软化量，两个行列式使用同一对原始钟角坐标。
+取全部正零点时，代入钉住的 $105$ 圈权重，一区间复算给出 $4575468.3430<D_0<4575468.3431$，$4575468.4117<D_*<4575468.4118$。在书库根目录运行 `python3 books/omega-unification/replay/wilson-critical-window.py <pinned-replay-directory>` 可同时核验反射三窗、两处单位辐边 Hessian 和首枚正零点的行列式。使用 `python-flint`，参数为两份钉住复算所用版本的 `experiments/ch39-omega-research/replay` 目录。计算 $D_*$ 时使用 $\gamma_1$ 的原生软化量，两个行列式使用同一对原始钟角坐标。
 
 记 $N=N_\Gamma(H)$、$\beta=\beta_H$。在 $\beta d_*/\log N\to1$ 的范围内，$\beta\to\infty$ 且 $\beta=O(\log N)$。对每个 $\gamma>\beta$，作用量偏离单位辐边作用量至多为 $54\delta(\gamma)=O(\beta^{-2})$。单位辐边积分在两个共同邻域的并集与全环面上具有相同的主项。将 $E_\gamma$ 的积分夹在这两个积分之间，再乘逐点能量差给出的 $1+O(\beta^{-1})$ 因子，可得在 $\gamma>\beta$ 上一致的主项 $C_0 e^{-\beta m_0}/\beta$。第 12.1 节的壳响应满足 $\eta_\gamma-1\le18 A^2/(A^2+8\gamma^2)$，故此处一致趋于 $1$。全零点计数给出 $N_\Gamma(\beta)=O(\beta\log\beta)=o(N)$，所以高处的总质量为 $(1+o(1))NC_0e^{-\beta m_0}/\beta$，且固定阶核一致趋于 $1$。
 
