@@ -26,6 +26,8 @@ $$
 The product rule also contributes $\sum_h A_h(t)\delta_h'(t)$. Reindexing this term by local triangles gives, for each four-simplex, the negative of the sum of its areas times the corresponding dihedral-angle derivatives. Area compatibility supplies the local areas, and the Euclidean Schläfli identity makes the sum vanish for each simplex. The full proof is checked by the Lean kernel.
 :::
 
+**PROVED / CERT.** For constant affine metric perturbations, every hinge deficit stays zero. A constant positive definite metric sends the flat coordinate-chain tiling to another Euclidean tiling by a linear isometry to Euclidean coordinates. The affine deficit gradient consequently has rank $0$ and its nonnegative stationarity cone is $\mathbb R_{\ge0}^{50}$. The uniform positive load has rational amplitudes and can be selected by a rational test on one copy. The short-edge shift below varies ambient independent squared-edge length coordinates jointly outside the affine metric family. [#3828](https://github.com/the-omega-institute/trureturing-books/issues/3828#issuecomment-7259925684)
+
 On the flat four-dimensional coordinate-chain cell (30 four-valent hinges, 20 six-valent hinges), shift every short squared edge ($4/5$) uniformly by $\eta$ while holding the long edges fixed. Dihedral differentiation yields $d\delta/d\eta = 3$ on every four-valent hinge and $d\delta/d\eta = -3\sqrt{3}$ on every six-valent hinge, so the first variation along this shape direction (omitting $1/(8\pi)$) is exactly ([hinge-load stationarity certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-hinge-load.py))
 
 $$
@@ -153,6 +155,8 @@ $$
 $$
 
 forcing superluminal radial group speed $d\Omega/dq = 1 + \tfrac{3}{2}\gamma q^2 + O(q^4) > 1$ arbitrarily close to $q=0$ (with real-branch collisions on the axes and diagonal at $c = 4/5, c_A \approx 0.80890, c_D \approx 0.96098$). Generic-direction collision loci, residue-sign charts, and an interacting Lorentzian quantum measure remain open (OPEN).
+
+**PROVED / CERT / OPEN.** For the unmodified $\alpha=2$ background, the time reflection makes the gauge quotient a real polynomial of degree at most three in $W=2\cos(\omega+(k_1+k_2+k_3)/2)$. Write $c=\cos(\theta/2)$ with $\theta$ the shared nonzero spatial coordinate on the axis $(\theta,0,0)$ or body diagonal $(\theta,\theta,\theta)$. On the axis, the two radiative branches reach $W=-2$ at $c=4/5$ and $808901/10^6<c_A<808902/10^6$. On the body diagonal, both polarizations reach $W=-2$ at $960979/10^6<c_D<960980/10^6$. On a face diagonal $(\theta,\theta,0)$ the first crossing is at $\cos\theta=13/18$, with a strictly smaller physical radius than on the axis or body diagonal. On these lines a simple temporal crossing on the open positive comoving arc has positive kinetic slope, and time reflection reverses its sign. Global directional extrema remain open. [#3828](https://github.com/the-omega-institute/trureturing-books/issues/3828#issuecomment-7259925684)
 
 ## 10.3.5 Exact Lorentzian $A_4^*$ Lapse Phases, the Unmodified Stable Zero-Shift Witness $g_*$, and Ghost-Residue Stabilization {#sec-ou-ch10-lorentzian-lapse-phases-and-gstar}
 

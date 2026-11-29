@@ -372,7 +372,64 @@ To attain the radius at a prescribed deficit, give $\nu$ mass $1/8$ at $-1$ and 
 
 How much mass can one phase in an excluded arc carry before it fills the only target it can reach? Fix $u_*=e^{3\pi i/4}$. If it carries at least half the total mass, remove half the total mass there and normalize the remainder to obtain $V$ with $E[V^4]=-1/2$. The half-angle bound above gives $\operatorname{Re}E[V]\le\sqrt3/2$. Equality confines $V$ to $e^{\pm i\pi/6}$, and the zero imaginary fourth moment gives these phases equal weights. The minimum deficit is therefore $D_*=c-(\sqrt3-\sqrt2)/4$. Its unique minimizer $\mu_*$ puts half the mass at $u_*$ and a quarter at each of the other two points. Sending $u_*$ to $z_+$ and the other points to $z_-$ uses three chords shorter than $R$.
 
-An arbitrarily small excess at $u_*$ makes the bottleneck jump. Give $\eta$ mass $3/4$ at $u_*$ and $1/8$ at each of $e^{\pm i\pi/8}$. The latter phases have fourth powers $\pm i$, so $\eta$ also has fourth moment $-3/4$. For $0<t\le1$, the mixture $(1-t)\mu_*+t\eta$ must send at least $t/4$ from $u_*$ to $z_-$. That chord subtends $3\pi/4+\theta$, strictly between $\pi-\theta$ and $\pi$, so its length exceeds $R$. As $t$ tends to zero the deficit approaches $D_*$ from above. Thus $D_*$ is the unattained infimum for a strict majority at this phase. Every deficit budget above $D_*$ admits a failure of the radius bound. When the majority can spread over an entire excluded arc, the infimum of failing deficits remains between $L$ and $D_*$. [Fixed-phase extremum and transport plan](https://github.com/the-omega-institute/trureturing-books/issues/3346#issuecomment-7259316285)
+An arbitrarily small excess at $u_*$ makes the bottleneck jump. Give $\eta$ mass $3/4$ at $u_*$ and $1/8$ at each of $e^{\pm i\pi/8}$. The latter phases have fourth powers $\pm i$, so $\eta$ also has fourth moment $-3/4$. For $0<t\le1$, the mixture $(1-t)\mu_*+t\eta$ must send at least $t/4$ from $u_*$ to $z_-$. That chord subtends $3\pi/4+\theta$, strictly between $\pi-\theta$ and $\pi$, so its length exceeds $R$. As $t$ tends to zero the deficit approaches $D_*$ from above. Thus $D_*$ is the unattained infimum for a strict majority at this phase. Every deficit budget above $D_*$ admits a failure of the radius bound. [Fixed-phase extremum and transport plan](https://github.com/the-omega-institute/trureturing-books/issues/3346#issuecomment-7259316285)
+
+Moving the majority phase can lower the deficit further. Place mass $p=51/100$ at $a=(-3+4i)/5$. The normalized remainder must have fourth moment
+
+$$
+w=u+iv=\frac{-3/4-pa^4}{1-p}=\frac{-19998-17136i}{30625},
+\qquad |w|^2=\frac{44388}{60025}<1.
+$$
+
+Put $\phi=\arccos(u)/4$ and split the remainder between $e^{\pm i\phi}$ in proportions $(1\pm v/\sin(4\phi))/2$. Both weights are positive and the weighted mean of the fourth powers is exactly $w$. Since $u>8(5/6)^4-8(5/6)^2+1$ and $8x^4-8x^2+1$ increases strictly on $[1/\sqrt2,1]$, we get $\cos\phi>5/6$. The real mean of the three atoms exceeds $-3p/5+(1-p)5/6=307/3000>(\sqrt3-\sqrt2)/4$.
+
+Write $z_\pm=e^{\pm i\theta}$, $c=\cos\theta$, $s=\sin\theta$, and $R=\sqrt{2+2c}$. Capacity at $z_+$ forces at least $1/100$ of the mass at $a$ to travel to $z_-$. Send half the total mass from $a$ to $z_+$ and all remaining mass to $z_-$. Since $2s>c$ by $\theta>\pi/6$, this plan gives
+
+$$
+W_\infty^2=|a-z_-|^2=2+\frac{6c+8s}{5}>2+2c=R^2.
+$$
+
+The two remainder atoms reach $z_-$ along chords shorter than $\sqrt2$, so this is the exact bottleneck for the displayed coupling. Its deficit $\Delta_m$ satisfies
+
+$$
+\Delta_m<c-\frac{307}{3000}<D_*.
+$$
+
+Let $F$ be the infimum of deficits of all failing residual laws with $\mathbb E[U^4]=-3/4$. Failure is equivalent to mass greater than one half on one of the two excluded open arcs. On the closure of either arc, put $x=\operatorname{Re}U$. The polynomial
+
+$$
+g=1-x-\frac{1-\operatorname{Re}(U^4)}{16}
+  =1-x+\frac{x^4-x^2}{2}
+$$
+
+is decreasing on $[-1,-\cos(2\theta)]$, and its minimum there is
+
+$$
+g_{\min}=2c^2-\frac{7}{128},
+$$
+
+because $\operatorname{Re}(U^4)=\cos(8\theta)=1/8$ at the endpoint. Since $g\ge0$ globally and
+
+$$
+\mathbb E[g]=1-c+\Delta-\frac{7}{64},
+$$
+
+every failing law satisfies
+
+$$
+\Delta>L+\frac{9}{256},
+\qquad
+L=c^2+c-1+\frac{3}{64}.
+$$
+
+If a failing law assigns mass $m>1/2$ to an excluded arc, mix it with the zero-deficit target law. The mixture remains failing while the failing component has weight approaching $1/(2m)$ from above. Its deficit approaches $\Delta/(2m)<\Delta$. Thus the infimum $F$ is itself a safe budget. Applied to the moved witness, this gives the current bracket
+
+$$
+L+\frac{9}{256}\le F\le\frac{50}{51}\Delta_m
+<\Delta_m<c-\frac{307}{3000}<D_*.
+$$
+
+The exact value of $F$, its limiting laws, joint-law transport, and physical current matching remain open. [Calculation and transport plan](https://github.com/the-omega-institute/trureturing-books/issues/3346#issuecomment-7259752624)
 
 ## Lower bound on the cost of four preselected bubble readings {#sec-ou-appa-bubble-four-point}
 

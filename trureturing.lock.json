@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "83a9b7d1a7fa6d503879bab66d2510a635938ff9",
-  "pinned_at": "2026-11-29T17:34:15Z",
+  "pinned_at": "2026-11-29T17:57:14Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14394,6 +14394,19 @@
       "statement_id": "sha256:0f365cea940068f0695d1e8fe2c85bb0a041ab0b133a4f3d1288b2490978be59",
       "line": 312,
       "signature": "theorem visible_weighted_archive_radius_iff (S : System X A Y) (starts states : List X) (radius : Nat) (complete : ∀ x, x ∈ states) : HasVisibleArchiveDecoder S starts radius ↔ VisibleRadiusCertificate S starts (states.length.mul states.length.pred) (radius.add radius)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ObserverMemory/Algorithms/WeightedArchiveClockPrefix.has_visible_archive_decoder_through_iff": {
+      "module": "D5/S3/ObserverMemory/Algorithms/WeightedArchiveClockPrefix",
+      "name": "D5.S3.ObserverMemory.Algorithms.WeightedArchiveClockPrefix.has_visible_archive_decoder_through_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:76e5d66cea678b0623f64972373cdc8d142e385eb1386e44eeaeffc38ee767cc",
+      "line": 24,
+      "signature": "theorem has_visible_archive_decoder_through_iff (S : System X A Y) (starts : List X) (limit radius : Nat) : HasVisibleArchiveDecoderThrough S starts limit radius ↔ ∀ x ∈ starts, ∀ y ∈ starts, ∀ left right, left.length ≤ limit → right.length ≤ limit → Legal S x left → Legal S y right → visibleArchive S x left = visibleArchive S y right → clock S x left - clock S y right ≤ (radius : Int) + radius",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
