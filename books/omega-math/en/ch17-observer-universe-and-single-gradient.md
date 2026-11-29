@@ -109,6 +109,8 @@ Fixing the mean can give different bounds in the two directions. The left clock 
 
 When comparing the extreme cost differences at consecutive lengths, also check the pairs reached by synchronized replays. Take four states again. The sole action gives a constant reading, follows $0\to1\to2\to1$, and leaves 3 fixed. The allowed starts are 0 and 3. Each step costs 1, except that leaving 2 costs 4. From $(0,3)$, the extreme differences are 0 and 3 for archives of length at most 3, and the same extremes hold at length at most 4. From $(1,3)$, reached after one step, the maximum grows from 3 to 6. Each circuit $1\to2\to1$ adds 3 to the difference while the other execution stays at 3, so there is no finite uniform radius.
 
+The mean cost also determines when the observation bound is attainable. Let the left clock cost a positive integer $m$ per step and the right clock have a two-step cycle with total cost $2m$. If the absolute gap after one step is at most $C$, the left-minus-right gap is at most $C$ and at most $m-1$, since the first right-hand step costs at least 1. Set $a=\min(C,m-1)$. Right-hand costs $m-a$ and $m+a$ attain the gap $a$. In this example the common mean must reach $C+1$ for the gap to attain the full allowance $C$.
+
 In the linear model, a fixed evolution and observation give a tower of growing subspaces. The next theorems bound its growth and characterize when a plateau persists.
 
 ::: {.theorem #thm-om-ch17-krylov-growth-and-stability title="Strict Growth Bound and Permanent Stability of Observable Krylov Subspaces" lean="D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently"}
