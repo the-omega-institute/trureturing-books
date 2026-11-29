@@ -332,6 +332,18 @@ $$
 Exact rational comparison gives $E/M>1/10^5$. Cancelling immediate reversals reduces every closed walk of length at most $166$ to the empty walk, since a nonempty reduced closed walk would contain a cycle of length at most $166$. The spectral measure at each vertex therefore has the tree moments through order $166$. Since $F$ is nonnegative outside $I$, the spectral mass in $I$ is at least $E/M$ at each vertex. Apply the same argument to $F(-x)$ for the mass in $-I$. The odd tree moments vanish, so this polynomial also has expectation $-E$. Summing over the vertices gives the eigenvalue count. Distinct nonbacktracking paths of length at most $83$ from the same vertex have distinct endpoints. Thus $N\ge1+6(5^{83}-1)/4$, and each interval contains more than $10^{53}$ eigenvalues.
 :::
 
+Integrality of the characteristic polynomial gives a quantitative separation from the left endpoint of the spectral window. Suppose a connected six-regular bipartite graph has $N=2m\ge 2\cdot10^7$ vertices, its normalized adjacency moments match the root spectral moments of the six-regular tree through order $12$, and every squared eigenvalue outside the trivial pair $\pm6$ is at most $20$. Put $\alpha=121/1600$. Every squared eigenvalue $y_i\le\alpha$ satisfies
+
+$$
+\alpha-y_i>\frac{5041}{1600}\,71^{-N}.
+$$
+
+Bipartite symmetry gives the characteristic polynomial $R(x^2)$, where $R$ is monic and integral of degree $m$. Since $1600^mR(\alpha)\equiv121^m\pmod{1600}$, this integer has absolute value at least $1$. Thus every root of $R$ differs from $\alpha$. For $y>\alpha$, put $f(y)=\log((1600y-121)/5041)$. Let $H$ be the sextic Hermite interpolant matching the value and derivative of $f$ at $6/7$, $34/5$, and $147/10$, and the value of $f$ at $20$. Since $f^{(7)}>0$, the sign of the interpolation remainder is governed by the product of $(y-20)$ and three squared factors. Thus $H\ge f$ on $\alpha<y\le20$.
+
+The exponential series brackets the logarithms at the four interpolation points in $(-1394119,-1394118)/10^6$, $(758138,758139)/10^6$, $(1535088,1535089)/10^6$, and $(1844342,1844344)/10^6$. The first-return recurrence gives the normalized moments of all $m$ squared roots as $(1,6,66,876,12786,197796,3183156)$. Substitute each combination of logarithm endpoints into the interpolation equations and take the scalar product of the monomial coefficients with these moments. Exact rational arithmetic gives a mean of $H$ below $-1/250$. The same calculation gives $H(36)>-10000$ and all seven degree-six Bernstein coefficients of $H(\alpha s)$ on $0\le s\le1$ greater than $-7/2$. Since $\log(121/5041)<-7/2$, $H$ also bounds the logarithm of the normalized absolute factor on $0\le y<\alpha$.
+
+Remove the target term $H(y_i)$ from the log sum and replace $H(36)$ by the actual contribution from the trivial pair, $\log(57479/5041)<3$. Together these changes increase the sum by less than $7/2+10000+3$. Since $m/250>7/2+10000+3$, the product of the other $m-1$ absolute factors is below $5041^{m-1}$. Substitution into $|1600^mR(\alpha)|\ge1$ gives the separation bound.
+
 The same six generators also give a finite test. Reduce $S_5$ modulo $13$ and use the projective matrix action to obtain the **$2184$-vertex bipartite Cayley graph $X^{5,13}$**.
 
 ::: {.example #ex-ch15-x513-certificate title="The 2184-Vertex Bipartite Ramanujan Cayley Graph $X^{5,13}$: Girth 8 and Exact Rational PSD Shift Certificate"}
