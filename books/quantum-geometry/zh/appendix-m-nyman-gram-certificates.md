@@ -417,6 +417,38 @@ $$
 
 这个合同变换不要求 $R_M$ 与 $A_M$ 交换。又有 $q+Ay=(q-\widehat q)+R_My$、$A^{-1}\preceq g^{-1}I$，在 $A^{-1}$ 内积中使用平方和界即可得到证书。锚点舍入项始终保留。
 
+有限矩阵本身还能收紧两个误差项。谱隙只提供统一上界 $1/g$；已经计算的逆矩阵给出另一个完全有理的上界。令
+
+$$
+\begin{aligned}
+\tau_M&=\Tr(A_M^{-1}),&
+u_M&=\min\{1/g,\tau_M\},&
+\vartheta_M&=\frac{Bu_M}{M},\\
+\mathcal E_M^{\mathrm{tr}}
+ &=\frac{2\mathcal F_M\vartheta_M^2}{1+\vartheta_M}
+   +\frac{2Bu_M}{P^2}.&&
+\end{aligned}
+$$
+
+正定矩阵的最大特征值不超过其迹，因此 $A^{-1}\preceq A_M^{-1}\preceq u_MI$。结合 $R_M\preceq(B/M)I$，便有 $C_M\preceq\vartheta_MI$。在同一个逆能量证明中分别使用这两个界，得到 $\|Tr-w_*\|_2^2\le\mathcal E_M^{\mathrm{tr}}\le\mathcal D_K^{\mathrm{pos}}$；后一不等式由 $u_M\le1/g$ 和上述标量函数的单调性推出。这里没有把 $\Tr(A_M^{-1})$ 当作最大特征值的精确值。
+
+固定同一个 $P,\widehat q$ 后，这个更紧的证书仍随 $M\ge K$ 单调不增。确实，$A_{M+1}\succeq A_M$ 使逆矩阵按半正定序递减，故 $\tau_M$、$u_M$ 与 $\mathcal F_M$ 都非负且不增；$\vartheta_M$ 也不增。迹还可逐区间精确更新。令 $\omega_M=1/[M(M+1)]$，对 $A_{M+1}=A_M+\omega_Mv_Mv_M^{\top}$ 的秩一逆公式直接相乘验证并取迹，得
+
+$$
+\tau_{M+1}=\tau_M-
+\frac{\omega_M\|A_M^{-1}v_M\|_{\ell^2}^2}
+ {1+\omega_Mv_M^{\top}A_M^{-1}v_M}.
+$$
+
+分母至少为 $1$，所以零留数向量也适用。实际 $K=3$、$g=1/24$ 的下一个截断给出
+
+$$
+A_4=\begin{pmatrix}7/48&1/12\\1/12&7/54\end{pmatrix},
+\qquad u_4=\tau_4=\frac{714}{31}<24=\frac1g.
+$$
+
+有限停止同样有显式保证。给定正有理精度 $\eta$，先选整数 $P\ge1$ 使 $\Delta_{\mathrm{tr}}:=\eta^2-2Bu_K/P^2>0$，再固定一个满足锚点包络的有理 $\widehat q$。因为 $u_M\le u_K$、$\mathcal F_M\le\mathcal F_K$ 及 $x^2/(1+x)\le x^2$，任何满足 $M\ge K$、$M^2\ge2\mathcal F_KB^2u_K^2/\Delta_{\mathrm{tr}}$ 的整数截断都使 $\mathcal E_M^{\mathrm{tr}}\le\eta^2$。这保证逐区间检验必在有限步内停止，包括 $\mathcal F_K=0$ 时从起点就满足容差的情形。单调的是可计算的证书，实际方向误差不必单调；改变锚点时也须重新论证。此处仍为**手工推导，未另经 Lean 核验**。
+
 因 $\theta_M^2/(1+\theta_M)\le\min\{\theta_M^2,\theta_M\}$，遗漏能量相对谱隙小时得到二次界，粗截断时则得到线性界。预算直接使用实际计算的 $\mathcal F_M$；若有理检验给出 $\mathcal F_M\le4$，截断项便至多 $8\theta_M^2/(1+\theta_M)$。比如在一维抽象模型 $A_M=g$、$R_M=g\theta_M$ 中，上述矩阵不等式取等号；这只说明该矩阵估计的锐性，并不声称实际 Nyman 数据取等。配平误差预算可直接取 $\mathcal D_K=\mathcal D_K^{\mathrm{pos}}$。这些仍是**手工推导，未另经 Lean 核验**。
 
 上述**受限谱隙检验**无须对数。驻点方程中的锚点交叉矩仍须包络：对 $q=Z^{\top}H_0e_1$，逐区间积分给出

@@ -417,6 +417,38 @@ $$
 
 This congruence does not require $R_M$ and $A_M$ to commute. Now use $q+Ay=(q-\widehat q)+R_My$, $A^{-1}\preceq g^{-1}I$, and the squared-sum bound in the $A^{-1}$ inner product to obtain the certificate. The anchor rounding term remains explicit.
 
+The finite matrix can tighten both error terms further. The spectral gap supplies the uniform bound $1/g$; the inverse already computed supplies another entirely rational bound. Put
+
+$$
+\begin{aligned}
+\tau_M&=\Tr(A_M^{-1}),&
+u_M&=\min\{1/g,\tau_M\},&
+\vartheta_M&=\frac{Bu_M}{M},\\
+\mathcal E_M^{\mathrm{tr}}
+ &=\frac{2\mathcal F_M\vartheta_M^2}{1+\vartheta_M}
+   +\frac{2Bu_M}{P^2}.&&
+\end{aligned}
+$$
+
+The largest eigenvalue of a positive definite matrix is at most its trace, so $A^{-1}\preceq A_M^{-1}\preceq u_MI$. Together with $R_M\preceq(B/M)I$, this gives $C_M\preceq\vartheta_MI$. Using these two bounds in the same inverse-energy argument yields $\|Tr-w_*\|_2^2\le\mathcal E_M^{\mathrm{tr}}\le\mathcal D_K^{\mathrm{pos}}$; the second inequality follows from $u_M\le1/g$ and monotonicity of the scalar function above. The trace $\Tr(A_M^{-1})$ is an upper bound, not an exact value for the largest eigenvalue.
+
+With the same $P,\widehat q$ fixed throughout, this tighter certificate remains nonincreasing for $M\ge K$. Indeed, $A_{M+1}\succeq A_M$ makes the inverses decrease in positive semidefinite order, so $\tau_M$, $u_M$, and $\mathcal F_M$ are nonnegative and nonincreasing; so is $\vartheta_M$. The trace also admits an exact cellwise update. Put $\omega_M=1/[M(M+1)]$. The rank-one inverse formula for $A_{M+1}=A_M+\omega_Mv_Mv_M^{\top}$, verified by direct multiplication, gives upon taking traces
+
+$$
+\tau_{M+1}=\tau_M-
+\frac{\omega_M\|A_M^{-1}v_M\|_{\ell^2}^2}
+ {1+\omega_Mv_M^{\top}A_M^{-1}v_M}.
+$$
+
+The denominator is at least $1$, so zero residue vectors are allowed. For the actual $K=3$, $g=1/24$ data, the next cutoff gives
+
+$$
+A_4=\begin{pmatrix}7/48&1/12\\1/12&7/54\end{pmatrix},
+\qquad u_4=\tau_4=\frac{714}{31}<24=\frac1g.
+$$
+
+Finite stopping has an explicit guarantee as well. Given a positive rational tolerance $\eta$, first choose an integer $P\ge1$ with $\Delta_{\mathrm{tr}}:=\eta^2-2Bu_K/P^2>0$, then fix a rational $\widehat q$ satisfying the anchor enclosure. Since $u_M\le u_K$, $\mathcal F_M\le\mathcal F_K$, and $x^2/(1+x)\le x^2$, every integer cutoff satisfying $M\ge K$, $M^2\ge2\mathcal F_KB^2u_K^2/\Delta_{\mathrm{tr}}$ has $\mathcal E_M^{\mathrm{tr}}\le\eta^2$. Thus cellwise checking terminates after finitely many steps, including immediate success when $\mathcal F_K=0$. Monotonicity concerns the computable certificate; the actual direction error need not decrease, and changing the anchor requires a new argument. This remains a **manual derivation, not separately checked in Lean**.
+
 Because $\theta_M^2/(1+\theta_M)\le\min\{\theta_M^2,\theta_M\}$, the bound is quadratic when the omitted energy is small relative to the spectral gap and linear for coarse cutoffs. The budget uses the computed value $\mathcal F_M$ directly; if a rational check gives $\mathcal F_M\le4$, the truncation term is at most $8\theta_M^2/(1+\theta_M)$. In the one-dimensional abstract model $A_M=g$, $R_M=g\theta_M$, the matrix inequality is an equality. This establishes sharpness of that matrix estimate without asserting equality for actual Nyman data. The balancing budget can take $\mathcal D_K=\mathcal D_K^{\mathrm{pos}}$ directly. These are still **manual derivations, not separately checked in Lean**.
 
 The **restricted spectral-gap test** above is logarithm-free. The anchor cross-moment in the stationarity equation still needs an enclosure: for $q=Z^{\top}H_0e_1$, cellwise integration gives
