@@ -7092,8 +7092,8 @@
           "en": "Finite-mesh Stokes: interior arcs cancel, zero vortex locked in the right half"
         },
         "schur-modifier-conrey-li-bridge": {
-          "zh": "乘性舒尔枢轴层与 Conrey–Li 障碍：通往 ZFC 的最后一座桥",
-          "en": "Multiplicative Schur pivot layers and the Conrey–Li obstruction: the last bridge to ZFC"
+          "zh": "乘性舒尔枢轴层与 Conrey–Li 的位移正性障碍",
+          "en": "Multiplicative Schur pivot layers and the Conrey–Li shift obstruction"
         }
       },
       "tags": [

@@ -883,7 +883,7 @@ $$
 :::
 
 ::: {.viz src="arc-calculus-riemann-hermite-biehler-sandbox" preset="schur-modifier-conrey-li-bridge" height="500"}
-**乘性舒尔枢轴层与 Conrey–Li 障碍：通往独立舒尔补构造的桥接实验卡（`schur-modifier-conrey-li-bridge`）。** 右侧层塔逐层乘入 $F_L = \frac{1}{2}\prod_{k \le L}$，按乘积核恒等式 $K_{M\xi} = (M \otimes \overline{M})\circ K_\xi + (\xi \otimes \overline{\xi})\circ K_M$ 与枢轴块 $\{s_3, s_4\}$ 的分块舒尔补 $S = A - B C^{-1} B^*$（绿色 `LEAN ✓` 锚定 `schur_quadratic_is_least`）追踪四节点核格拉姆矩阵：前十二层临界线因子圆盘（青色）的 $K_M$ 皆半正定，$\lambda_{\min}$ 始终非负（$L = 12$ 时 $0.0582$，节点连弦呈青色）；第 $13$ 层乘入假想离轴四元组 $\delta = 0.22$（品红圆盘）后，其不定的 $K_M$ 将整体 $\lambda_{\min}$ 拉至 $-1.0585 < 0$、连弦翻为品红，直观呈现 Conrey–Li（2000）障碍（`ARGUED`）与舒尔修饰子桥接构型。算术枢轴面积律与独立的舒尔修饰子路线仍为开放问题（[@prob-ch34-arithmetic-pivot-area-law]、[@prob-ch34-schur-hb-kernel-positivity-bridge]）。
+**乘性舒尔枢轴层与 Conrey–Li 的位移正性障碍（`schur-modifier-conrey-li-bridge`）。** 右侧层塔逐层乘入 $F_L = \frac{1}{2}\prod_{k \le L}$，按乘积核恒等式 $K_{M\xi} = (M \otimes \overline{M})\circ K_\xi + (\xi \otimes \overline{\xi})\circ K_M$ 与枢轴块 $\{s_3, s_4\}$ 的分块舒尔补 $S = A - B C^{-1} B^*$（绿色 `LEAN ✓` 锚定 `schur_quadratic_is_least`）追踪四节点核格拉姆矩阵：前十二层临界线因子圆盘（青色）的 $K_M$ 皆半正定，$\lambda_{\min}$ 始终非负（$L = 12$ 时 $0.0582$，节点连弦呈青色）；第 $13$ 层乘入假想离轴四元组 $\delta = 0.22$（品红圆盘）后，其不定的 $K_M$ 将整体 $\lambda_{\min}$ 拉至 $-1.0585 < 0$、连弦翻为品红，显示反事实模型中的二变量核失去半正定性。Conrey–Li（2000）的结果涉及更强的单位位移正性条件。算术枢轴面积律与独立的舒尔修饰子路线仍为开放问题（[@prob-ch34-arithmetic-pivot-area-law]、[@prob-ch34-schur-hb-kernel-positivity-bridge]）。
 :::
 
 ::: {.remark #rem-ch34-arc-riemann-literature title="极小圆弧体切入黎曼猜想、德布朗热空间与径向单调判据的文献脉络及五层认识论审计（文献结果，未在本书形式化）"}

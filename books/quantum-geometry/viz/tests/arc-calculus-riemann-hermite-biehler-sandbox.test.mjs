@@ -500,6 +500,14 @@ check('sagitta scene: no handle', await page.evaluate(() => window.RIEMANN_STOKE
 }
 await page.click('#infoBtn'); await settle(page);
 check('info button opens the theory drawer', await page.locator('#drawer [role="dialog"]').isVisible());
+{
+  const zh = await page.locator('#drawer .zh ol li:last-child').textContent();
+  const en = await page.locator('#drawer .en ol li:last-child').textContent();
+  check('theory drawer grounds ξ kernel positivity in frozen RH and reserves the open question for an independent modifier proof',
+    /已冻结的经典黎曼猜想.*再生核 Kξ 的半正定性/.test(zh) && /开放问题是独立于该黎曼猜想证明.*容许修饰核/.test(zh)
+    && /frozen classical RH.*positive semidefiniteness.*reproducing kernel Kξ/.test(en)
+    && /open problem is a direct Schur-complement proof for an admissible modified kernel independent of that RH proof/.test(en));
+}
 await page.keyboard.press('Escape'); await settle(page);
 check('Escape closes the theory drawer', await page.locator('#drawer').isHidden());
 check('play: ▶ advances the rail', await playsAfter(page, () => page.click('#play'), () => window.RIEMANN_STOKES_DEBUG.state));

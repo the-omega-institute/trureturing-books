@@ -894,8 +894,8 @@ check(
       document.querySelectorAll('#basis .lean.argued').length === 1 &&
       document.querySelectorAll('#basis .lean.model').length === 1 &&
       document.querySelectorAll('#basis .lean.num').length === 1 &&
-      document.querySelectorAll('#basis .lean:not(.argued):not(.model):not(.num)').length === 15 &&
-      document.querySelectorAll('#drawerEvidence .lean').length === 18 &&
+      document.querySelectorAll('#basis .lean:not(.argued):not(.model):not(.num)').length === 17 &&
+      document.querySelectorAll('#drawerEvidence .lean').length === 20 &&
       [...document.querySelectorAll('#drawer .sheet > div.zh, #drawer .sheet > div.en')].every((el) => el.querySelector('p.lede') && el.querySelectorAll('ol li b').length === 6 && el.querySelector('p.lede.refs a')) &&
       document.querySelectorAll('[id]').length === new Set([...document.querySelectorAll('[id]')].map((e) => e.id)).size
     );

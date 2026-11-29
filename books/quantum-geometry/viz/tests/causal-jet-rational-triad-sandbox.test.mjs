@@ -859,8 +859,8 @@ check(
       document.querySelectorAll('#basis .lean.argued').length === 1 &&
       document.querySelectorAll('#basis .lean.model').length === 1 &&
       document.querySelectorAll('#basis .lean.num').length === 1 &&
-      document.querySelectorAll('#basis .lean:not(.argued):not(.model):not(.num)').length === 16 &&
-      document.querySelectorAll('#drawerEvidence .lean').length === 19 &&
+      document.querySelectorAll('#basis .lean:not(.argued):not(.model):not(.num)').length === 18 &&
+      document.querySelectorAll('#drawerEvidence .lean').length === 21 &&
       [...document.querySelectorAll('#drawer .sheet > div.zh, #drawer .sheet > div.en')].every((el) => el.querySelector('p.lede') && el.querySelectorAll('ol li b').length === 7 && el.querySelector('p.lede.refs a') && el.querySelectorAll('table.matrix tbody tr').length === 5 && el.querySelectorAll('table.matrix thead th').length === 4)
     );
   })

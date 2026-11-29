@@ -171,6 +171,10 @@ check('registry: live §31.1 entry with four bilingual cards and the eight theor
   && same(entry.lean.map((x) => x.gid).sort(), [...GIDS].sort()) && entry.tags.length === entry.tags_en.length
   && entry.theory.length === 1 && entry.theory[0].href === THEORY[0].slice(3) && entry.theory[0].href_en === THEORY[1].slice(3));
 
+check('the bilingual codimension explanation distinguishes a sign-change bracket from a zero of even multiplicity',
+  sources['index.html'].includes('取值异号，则两者之间至少有一个零点。偶重零点处函数可以保持同号')
+  && sources['index.html'].includes('Opposite signs at two heights guarantee a zero between them. At a zero of even multiplicity the function can keep the same sign'));
+
 /* ---------- helpers on the page ---------- */
 const state = (p = page) => p.evaluate(() => window.ZETA_SPIRAL_DEBUG.state);
 async function input(selector, value, p = page) {

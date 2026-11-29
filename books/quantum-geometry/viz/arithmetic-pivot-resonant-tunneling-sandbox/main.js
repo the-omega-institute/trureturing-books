@@ -775,7 +775,7 @@
     const s = M.schur, R = M.relay;
     const keys = {
       cutoff: [L('M 与 Re s &gt; 1 的零点', 'M and zeros in Re s &gt; 1'), `M = ${S.M} · ${M.zeroFree ? L('无零点', 'zero-free') : S.M === 19 ? L('有零点（第一个）', 'zeros (the first)') : L('有零点', 'zeros')}`, ` · C/ln M = ${M.nbb == null ? '—' : fix(M.nbb, 5)}`],
-      mollifier: [L('磨光器的比例下界 κ(θ)', 'Mollifier’s proportion bound κ(θ)'), `${pct(M.mol.kappa)}${M.mol.proved ? '' : L('（未证）', ' (unproved)')}`, ` · θ = ${fix(S.theta, 3)}`],
+      mollifier: [L('磨光器的比例下界 κ(θ)', 'Mollifier proportion bound κ(θ)'), `${pct(M.mol.kappa)}${M.mol.proved ? '' : L('（未证）', ' (unproved)')}`, ` · θ = ${fix(S.theta, 3)}`],
       schur: [L('det G = det G<sub>II</sub> · det G̃<sub>PP</sub>', 'det G = det G<sub>II</sub> · det G̃<sub>PP</sub>'), `${qt(s.detG)} = ${qt(s.detII)} · ${qt(s.detS)}`, ''],
       relay: [L('|w|<sup>2<sup>ℓ</sup></sup> 在第 ℓ 层', '|w|<sup>2<sup>ℓ</sup></sup> at layer ℓ'), sciPow10(R.log10, 3), ` · ℓ = ${fix(M.ell, 2)}`]
     }[S.scene];
