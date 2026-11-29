@@ -449,7 +449,7 @@ $$
 
 当 $h=\varepsilon/2$、$\tan(z/2)=\varepsilon/2$、$q=i$ 时，迹读数之差 $W(q)-W(\bar q)=-(432/3125)\varepsilon^3+O(\varepsilon^4)$。这个三次项来自两个轻谱隙和一个倾角因子。在同一路径上，质量基中的 $J$ 为一阶小量。从 $W$ 恢复它需要除以趋零的谱隙乘积。[对易子恒等式](https://doi.org/10.1103/PhysRevLett.55.1039) · [有理 Cayley 坐标的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7244676070)
 
-若要比较两组共轭质量平方阵在共同酉变换下能对齐到什么程度，只让法线变相位会漏掉更好的对齐。沿用 $t,v,n,b,s$，取 $a=\varepsilon/2+29\varepsilon^3/48$、$c=(v+an)/\sqrt{1+a^2}$、$h=\varepsilon/2$、$\tan(z/2)=\varepsilon/2$ 和 $q=\pm i$。把 $q=-i$ 的矩阵对用同一个 $U$ 共轭，再与 $q=+i$ 的矩阵对比较。记 $B_\pm=B_{\pm i}$，成本为 $F(U)=\|A-UAU^*\|_{\mathrm{HS}}^2+\|B_+-UB_-U^*\|_{\mathrm{HS}}^2$。对 $0<\varepsilon\le1/2$，在同时保持两个端点重投影的变换中，恒等变换取得最小成本。令 $T=sn^*+ns^*$，取 $\tan(\theta/2)=\varepsilon^3/40$，则横向转动 $\exp(i\theta T)$ 将成本从该最小值再降低超过 $\varepsilon^6/45$。 [稳定子上的精确最小值与横向成本界](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7251886952) 当 $\varepsilon$ 充分小时，所有共同酉变换中的最优解模整体相位唯一。在端点稳定子的正交指数坐标中，它的法线相位趋向 $-i$，偏离角首项为 $(12199/7680)\varepsilon^2$。 [法线相位与轨道距离的展开](appendix-a.md#sec-ou-appa-ckm-common-alignment)
+若要比较两组共轭质量平方阵在共同酉变换下能对齐到什么程度，只让法线变相位会漏掉更好的对齐。沿用 $t,v,n,b,s$，取 $a=\varepsilon/2+29\varepsilon^3/48$、$c=(v+an)/\sqrt{1+a^2}$、$h=\varepsilon/2$、$\tan(z/2)=\varepsilon/2$ 和 $q=\pm i$。把 $q=-i$ 的矩阵对用同一个 $U$ 共轭，再与 $q=+i$ 的矩阵对比较。记 $B_\pm=B_{\pm i}$，成本为 $F(U)=\|A-UAU^*\|_{\mathrm{HS}}^2+\|B_+-UB_-U^*\|_{\mathrm{HS}}^2$。对 $0<\varepsilon\le1/2$，在同时保持两个端点重投影的变换中，恒等变换取得最小成本。令 $T=sn^*+ns^*$，取 $\tan(\theta/2)=\varepsilon^3/40$，则横向转动 $\exp(i\theta T)$ 将成本从该最小值再降低超过 $\varepsilon^6/45$。 [稳定子上的精确最小值与横向成本界](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7251886952) 当 $\varepsilon$ 充分小时，所有共同酉变换中的最优解模整体相位唯一。在端点稳定子的正交指数坐标中，它的法线相位趋向 $-i$，偏离角首项为 $(12199/7680)\varepsilon^2$。 [法线相位与轨道距离的展开](appendix-a-core-replay-certificates.md#sec-ou-appa-ckm-common-alignment)
 
 在这条共轭路径中用 $a=\varepsilon/2+\tau\varepsilon^3$ 替换固定系数，可以选定最优变换的极限法线相位。略去整体相位，将极小元写成 $Q(K)\operatorname{diag}(1,1,\lambda)$，其中 $Q$ 是 Cayley 变换，$K$ 取在端点稳定子李代数的七维实 Hilbert–Schmidt 正交补中。$\lambda$ 给出法线相对于顶底平面的相位。令 $p=29/12-4\tau$、$q_0=40/9$。对每个固定实数 $\tau$，当 $\varepsilon\downarrow0$ 时，法线相位为 $-(p+iq_0)/\sqrt{p^2+q_0^2}+O(\varepsilon^2)$。给定开下半圆上的 $x+iy$，恰有一个参数 $\tau=29/48-(10/9)x/y$ 使相位趋于该点。例如，$\tau=23/16$ 给出 $(3-4i)/5$。 [相位反演与七阶消去](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7252218535)
 
@@ -763,6 +763,16 @@ $$
 $$
 
 将试探基代回两部门的原矩阵，可独立取得上界。对保留法线的基，则在二维平面内用加权成本给下界、用实旋转给上界。在表 2 的中心输入与 $\varepsilon=1$ 处，有理区间夹定 $D_{\mathrm{plane}}-D_*$ 约为 $1.124926\times10^{-7}$，二阶近似约为 $7.558872\times10^{-8}$。实际收益超出二阶近似的量介于 $3.690385\times10^{-8}$ 与 $3.690390\times10^{-8}$ 之间。这个双侧界使用中心输入。[二阶推导与整盒横向下降](https://github.com/the-omega-institute/trureturing-books/issues/2981#issuecomment-7246908751) · [同尺度输入表 2](https://arxiv.org/pdf/2510.01312v2#page=14) · [有限尺度区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3022#issuecomment-7247212092)
+
+固定极限质量矩阵对时，带符号 $J$ 的歧义有精确区间。保留孤立的顶投影 $P$ 与简单下型谱的投影 $Q_d,Q_s,Q_b$，令 $p_j=\operatorname{tr}(PQ_j)$。若仅上型轻谱隙闭合，可达的极限值为
+$$
+-\frac{\sqrt{p_dp_sp_b}}2\le J\le\frac{\sqrt{p_dp_sp_b}}2.
+$$
+调整下型基的相位，使顶行是实单位向量 $r=(\sqrt{p_d},\sqrt{p_s},\sqrt{p_b})$。将粲行写成 $x+iy$，其中 $x,y\in r^\perp$。于是 $x\times y=\kappa r$，Gram 恒等式与单位范数给出 $\kappa^2\le1/4$。通用四元组给 $J=-\kappa r_dr_sr_b$。取 $a\times b=r$ 的实正交单位对，再置 $x=\cos t\,a$、$y=\sin t\,b$。补全酉矩阵并沿该基打开轻谱隙，便实现整个区间。证明也容许顶行坐标为零。 [OmegaMath Gram 恒等式](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/QuantumBounds/LagrangeGramIdentity.lean#L17) · [通用四元组](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Quantum/Gauge/CKMFlavorJarlskog4D.lean#L359)
+
+两套轻谱隙都闭合时，固定顶、底投影并写 $c=\sqrt{\operatorname{tr}(PQ_b)}$。相容区间为 $[-c(1-c^2)/4,c(1-c^2)/4]$。转动下型轻质量基，在区间端点实现 $p_d=p_s=(1-c^2)/2$。只有 $c=0$ 或 $c=1$ 时极限唯一，值为零。若再给定全部九个相容的模，则粲行与顶行的三角形边长为 $|V_{cj}||V_{tj}|$，其两倍面积给 $|J|$。面积非零时两个取向给相反符号。
+
+同一界也可只用质量算子表示。取 $G_{ij}=\operatorname{tr}(PB^{i+j})$，$0\le i,j\le2$，谱 Vandermonde 分解给 $\det G=\Delta_B^2p_dp_sp_b$。对易子恒等式给 $|\det[A,B]|\le\Delta_A\sqrt{\det G}$，重根处仍成立。若 $B$ 为简单谱，$\det G=0$ 恰当顶线正交于某条下型本征线。 [OmegaMath 对易子恒等式](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Quantum/Gauge/KobayashiMaskawaJarlskogRigidity.lean#L549)
 
 沿这条路径，两对矩阵在秩一端点重合。记 $B_\pm=B_{\pm i}$。对 $0<\varepsilon\le1/4$，以两部门 Frobenius 范数的平方和开根计距离，并在所有共同酉共轭中取最小值 $d_{\mathrm{orb}}$。距端点越近，轨道距离的首项越精确地由下型轻平面决定。 $d_{\mathrm{orb}}=\sqrt2\,\varepsilon^2+O(\varepsilon^3)$.
 

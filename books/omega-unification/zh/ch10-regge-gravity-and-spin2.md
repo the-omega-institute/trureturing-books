@@ -205,6 +205,26 @@ $$
 
 它在物理源空间上严格半正定且秩恰为 $2$；绕传播轴转动角度 $\theta$ 时，双分量 $(T^{11} - T^{22}, 2T^{12})$ 以二倍角 $2\theta$ 旋转，正好给出两个正留数的**无质量自旋二洛伦兹螺旋度 $\pm 2$**。在静态单位质量密度源下，分子取 $1/2$，于该归一化下给出静态势核 $10/|p|^2$（实空间 $10/(4\pi r)$）。这一计算确认了：只要给定欧氏雷吉作用，长波线性极限确实承载两个自旋二自由度。
 
+要检验两个横向无迹（TT）偏振的极点留数是否相等，固定镜面与横向方向。设各尺度的守恒源交换 $G(w)=\gamma E(-1+\gamma w)$ 由反射偶接触项与谱项 $\int_{[0,\infty)}\gamma\,d\nu(u)/(1-u+\gamma uw)$ 组成，其中 $\gamma\downarrow0$，$\nu$ 是有限半正定矩阵测度，接触项在平方频率中至多为仿射，因而在 $w$ 中也是如此。对 $u>0$ 令 $x=(1-u)/(\gamma u)$。记 $L$ 为 $G$ 在 $\pm3i$ 的仿射插值。对 $f_x(w)=1/(x+w)$，按有向差 $(\delta_0 f)(a,b)=f(b)-f(a)$ 取 $3i$ 与 $-3i$ 处的值之差，再除以 $6i$，得斜率 $-1/(x^2+9)$，故插值式为 $(x-w)/(x^2+9)$。[《OMEGA 数学》§9.2 的零阶上边缘](https://github.com/the-omega-institute/trureturing-books/blob/af3f5e04e7c13c6cad271f0374e5ada7c871e6f4/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#L70)
+
+扣除 $L$ 时，仿射项与 $u=0$ 的常数贡献同时消去。对其余谱核作上述减法即得
+
+$$
+H(w)=\frac{G(w)-L(w)}{w^2+9}=\int_{\mathbb R}\frac{d\rho(x)}{x+w},
+$$
+
+其中 $\rho$ 是在 $u>0$ 处用 $1/[u(x^2+9)]$ 加权后推到 $x$ 的谱测度。权因子为正，且在每个固定尺度上随 $u\downarrow0$ 趋零。写 $-isH(-is)=R_s+iI_s$，其中 $R_s,I_s$ 为厄米分量。$R_2-R_1$ 的谱核是 $3x^2/[(1+x^2)(4+x^2)]$。由恒等式
+
+$$
+H(w)-R_1/w+I_1=-\frac{1+w^2}{w}\int_{\mathbb R}\frac{x\,d\rho(x)}{(x+w)(1+x^2)}
+$$
+
+和柯西–施瓦茨不等式，左端在任一非实紧集上的范数至多为 $\sqrt{\operatorname{tr}R_1\,\operatorname{tr}(R_2-R_1)}$ 的常数倍。令 $P$ 为双 TT 投影，$b>0$。目标 $bP/w$ 的插值为 $-bwP/9$，相应的 $H$ 为 $bP/(9w)$。因此，允许扣除仿射项时，$G$ 在非实域局部一致趋于 $bP/w$ 的充要条件是 $R_1\to bP/9$、$I_1\to0$ 且 $\operatorname{tr}(R_2-R_1)\to0$。插值及在 $-i,-2i$ 处求值给出必要性。用误差界并从 $G$ 扣除 $L+bwP/9$，即得充分性。
+
+在几何镜面 $y_1=y_2$ 上，横向 $(1,-1,-1)$ 的物理因子在 $X+X^{-1}$ 中的根包括 $10$ 和 $62/5$。[几何镜面上的极点位置复算](https://github.com/the-omega-institute/trureturing-experiments/issues/259#issuecomment-7253233047)
+
+取 $z=(2-X-X^{-1})/8$、$\gamma=3/10$ 和 $w=(z+1)/\gamma$，两处位置就是 $w=0,-1$。算例取留数 $P$ 和 $10S$，其中 $S=I-P$ 投影到横向迹通道。代入得 $H=P/(9w)+S/(1+w)$，故 $R_1=P/9+S/2$、$I_1=-S/2$、$R_2-R_1=3S/10$。这组读数检出了距壳一个展宽单位的迹极点。对实际旋转后的雷吉交换，仍须由守恒源核建立正矩阵转移谱和统一的一层接触界。
+
 然而，在欧氏格点上构造正定希尔伯特空间还需要**时间反射正性**。在 $g = I - J/5$ 的四维单纯形格上，若要求每个四单纯形只跨越相邻两层时间片，忽略正负号后恰有 **$10$ 种**无向原始时间切片 $h(x) = g(v_i - v_j, x)$（$1 \le i < j \le 5$，其中 $v_1,\dots,v_4$ 为坐标基，$v_5 = -\sum_{m=1}^4 v_m$）。对任何保持该层反射对称的非负玻色局域权重，两层法向平移的转移算子精确分解为 $T = AA^\dagger \ge 0$，包含紧支撑及分数次零点面权（[十种时间切片与反射正性](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-simplex-reflection-slices.py)）。反观交叉引力偏振在一维投影动量 $(t+s, t+s, t-s, t-s)$ 下的精确动能 $K = (12 - 2T^2 - TV)/20$（$T = 2\cos t,\; V = 2\cos s$）：它给出正负两支传递根 $a = (-V + \sqrt{V^2+96})/4 > 2$ 与 $b = (-V - \sqrt{V^2+96})/4 < -2$，两点函数 $C_n = c x^{|n|} + d y^{|n|}$（$x > 0,\; y < 0$）在双步偶数片上传递为正且恢复无质量连续传播 $\ell C_n \to (\sqrt{5}/|p|)\exp(-|p|\tau/\sqrt{5})$，但单步半片反射在 $s = \pi/2$ 的八片周期格上显式给出有理负二次型 **$-5/3$**（[交叉偏振传递证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-cross-transfer.py)）。同时，未放大的单份零点规范面权在反射时间切片上具有巨大转移能隙 $a\Delta E > 20.39$，缺乏趋近零能量的传播态。
 
 反射正性也可以直接用格上的一组尺子检验。取时间 $n=y_1-y_2$，在每一片对步长 $(1,1,0,0)$ 的边平方长度扰动求和，再取相邻三片的二阶差分。对每个铰链放一个伯努利标记，并把共轭二次作用的两支负逆等权平均。在三十周期格上，用十二个连续的正侧差分作源，反射矩阵在每个 $0<\eta\le1/250$ 都有六个正方向和六个负方向，其中 $\eta$ 是角亏方差项的系数。原系数约为 0.0036932，落在这个区间内。即使只看这些守恒边源，这一具体传播核也无法给所选时间切片定义正的反射内积。直接读一个同片三角铰链的角亏，在十六周期格也得到严格的负反射量。格上的五个生成向量可任意置换，因而十种相邻层原始时间切片都能读到相应负方向。[有限格的反射矩阵与惯性复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b84ff28160734a6bfe71fa378b9d1808cfd3d9fa/experiments/ch39-omega-research/replay/ch39-regge-reflection-inertia.py) · [角亏复算](https://github.com/the-omega-institute/trureturing-experiments/blob/127310b717a4a17ad14b7f998c28743b83d38d55/experiments/ch39-omega-research/replay/ch39-regge-hinge-time-reflection.py) · [十种切片的整数等距](https://github.com/the-omega-institute/trureturing-experiments/blob/35748ba7e5b2ae9157bebc8ce8c3ff90c0b2dd3c/experiments/ch39-omega-research/replay/ch39-regge-ten-reflection-sources.py)

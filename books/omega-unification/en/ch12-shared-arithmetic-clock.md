@@ -589,7 +589,7 @@ pushing the lower exponent threshold up to $\theta_0 = 2/3$ for the rational pol
 
    The cost satisfies
    $$
-   2e^{1/9500}
+   2e^{11/100000}
    < C_*\le\frac{48597724283}{351982350720}
    e^{21431953643/8001504000}<2.010707.
    $$
@@ -618,6 +618,10 @@ pushing the lower exponent threshold up to $\theta_0 = 2/3$ for the rational pol
    Put $A(s)=\langle p\log|s-\cos\theta|\rangle$ and $J(s)=2(A(s)-A(0))$. The cosine expansion gives $J=H$ on $[0,1]$. Symmetry gives $J'(s)\ge2/s$ for $s>1$. Since interval arithmetic gives $H'<0.246708$ on $[1,2]$, we have $J\ge H$ there. Thus for $y=t/\pi\le2$ Möbius inversion gives $\sum_{n\ge1}J(y/n)\ge h(y)\ge0$. For $y\ge2$, $H(1)>0$ and the same derivative bound give at least $2\int_1^y\lfloor v\rfloor\,dv/v\ge y/2$ from $n\le y$. For the remaining terms, group $q=n/y$ into unit intervals. Each group has at most $y+1$ terms, and $H(1/q)=0$ for $q\ge228$. The sum of the bounds on the negative parts over the groups is below $0.210091$, so the total negative contribution is smaller than $y/2$.
 
    The gain $\pi^{-1}\int h(1/q)[-G(q)]\,dq$ exceeds $0.00010630894$. The same phase conditioning, smoothing and multiplier normalization leave a gain greater than $0.000106302935849$. It follows that $C_*>2e^{1/9500}$. A separate integer lower sum also gives $C_*>2.00021$.
+
+   Four bumps with rows $(29,39,434/1000)$, $(68,106,733/1000)$, $(101,165,931/1000)$, and $(169,238,1023/1000)$ give a net gain above $0.00011048065$. With the same Fourier interpolant, interval arithmetic gives $\||D|Q\|_\infty<1.998160$, $H(1)>0.01584569$, $\sup_{[1,2]}H'<0.223665$, and a sum of the unit-interval bounds on the negative part below $0.211943$. Apply Euler's sine product first at $\cos\theta+i\eta$. As $\eta\downarrow0$, local constancy of the cosine potential at zero gives a uniform summable bound on the logarithmic product tail. Reverse Fatou applied after subtracting the imaginary part's linear contribution gives the lower bound, with slope coefficient $p(\pi/2)$ from the Cauchy kernel. This gives an affine dual minorant on the entire half-line.
+
+   The raw gain from the four bumps exceeds $0.00011048916$. Expanding the rational polynomials and integrating term by term gives an independent check. Truncating the phase at $10^{10}$, multiplying it by an independent smooth mean-one factor supported in $[1-10^{-9},1+10^{-9}]$, and normalizing the dual slope cost less than $8.508\times10^{-9}$ in total. Thus $C_*>2e^{11/100000}$.
 
    Without a fixed angular deficit, RH still gives a uniform necessary bound. Let $\omega_1=\arccos(1-724/1734)-\arccos(1-244/1734)$ and let $\omega_2=\omega$, the second-clock frequency above. A cosine sum with 24 terms is strictly positive on the accepted angular corridor $|x|,|y|\le\pi/16$, $|x-y|\le0.215915$. Write each term as $c_p\cos(px-qy)$ with $q$ the nearest integer to $37p/42$. The mode indices and coefficients, in corresponding order, are
    $$

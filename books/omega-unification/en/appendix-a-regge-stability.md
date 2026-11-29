@@ -52,6 +52,8 @@ The same terminal works on $[45,48]$. To lower a squared length, use a reverse s
 
 The same pair extends the exact optimum through $193/4$. The original updates pass 6,179 simplex interval checks on $[48,769/16]$. On $[769/16,193/4]$, six additional raising updates pass 6,295 closed interval checks with $\chi>0.062501796$ and positive definite Gram matrices. At $t=385/8$ the original assignment has two simplices strictly below the shape floor $1/16$, while the updated assignment still attains the global upper bound.
 
+The same source and terminal extend exact attainment through $393/8=49.125$. The clipped shortest-path construction extends the prior update sequence to 93 updates. It preserves the ratio on $[193/4,393/8]$ and gives $\chi>0.062500478$ in 8,104 accepted interval checks covering all 6,144 simplices. At $t=197/4$ the same assignment gives $\chi<0.062344$ in simplex 93. The global bound could still be attained there by a different assignment.
+
 The all-pair upper bound drops strictly below $r^{4t+5}$ for every $t\ge77$. The two transverse source classes produce one one-axis pair and thirty-one two-axis pairs with graph exponent $4t+5$, and two two-axis pairs with exponent $4t+6$. Every other pair has graph exponent at most $4t+4$. Normalize the squared starting length to one. If its ratio to a terminal $f$ is at least $r^{4t+5}/h$ with $h=10011/10000$, then every edge with reverse path exponent $nt+k$ to $f$ has squared length at most $hr^{(n-4)t+k-5}$.
 
 For a simplex containing the starting edge, the squared perpendicular length from its line to a third vertex is exactly
@@ -66,4 +68,4 @@ The two remaining terminal pairs give the same product. With $H(A,B)=(A+B)/2-1/4
 $$
 P(t,h)=H(hr^{-5},hr^{-t-2})\,H(hr^{-4},hr^{-t-1})^2.
 $$
-The projected check already excludes the other thirty-two pairs at $t=76$ with $h=r$. On $76\le t\le79$, $P$ decreases strictly with $t$ and increases strictly with $h$. Rational enclosures give $76.73<t_0<76.74$ for the root $P(t_0,1)=1/16$ and $78.42<t_1<78.43$ for $P(t_1,r)=1/16$. For $t_0<t<t_1$, take the unique $1<h(t)<r$ with $P(t,h(t))=1/16$ to obtain $R(t)\le r^{4t+5}/h(t)$. For $t\ge t_1$ this gives $R(t)\le r^{4t+4}$. At $t=77$ the divisor $h(77)$ exceeds $1.00155$. The first loss of attainment occurs between $193/4$ and $76.74$. Its location and the exact ratio after it remain open.
+The projected check already excludes the other thirty-two pairs at $t=76$ with $h=r$. On $76\le t\le79$, $P$ decreases strictly with $t$ and increases strictly with $h$. Rational enclosures give $76.73<t_0<76.74$ for the root $P(t_0,1)=1/16$ and $78.42<t_1<78.43$ for $P(t_1,r)=1/16$. For $t_0<t<t_1$, take the unique $1<h(t)<r$ with $P(t,h(t))=1/16$ to obtain $R(t)\le r^{4t+5}/h(t)$. For $t\ge t_1$ this gives $R(t)\le r^{4t+4}$. At $t=77$ the divisor $h(77)$ exceeds $1.00155$. The first loss of attainment occurs between $393/8$ and $76.74$. Its location and the exact ratio after it remain open.

@@ -1,0 +1,239 @@
+# CM Weil 局部化与短窗障碍
+
+短支撑的强制性只控制局部测试。下面接续[完整 CM Weil 形式及其 Gamma 能量](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-weil-tests)，推导滑动窗口的精确交互项，再检验局部裕量能否覆盖该项。全部分析仍属手工推导（`ARGUED`）。
+
+## 任意支撑仍需的算术输入
+
+短区间的正性为何不能直接拼成任意支撑的正性？滑动窗口给出精确的交互项。以下仍为手工推导（`ARGUED`），不使用所求的零点定位。把完整算术部分写成
+
+$$
+\begin{aligned}
+\mathcal W_{\rho,5}(f)&=\mathcal A(f)
+ +\sum_{r\in\mathcal D}a_r\operatorname{Re}C(r),\\
+a_{m\log p}&=-\frac{2b_\rho(p,m)\log p}{p^{m/2}}
+ \quad(p\ne5,\ m\ge1,\ p^m\equiv1\pmod5),\\
+a_{2j\log5}&=-\frac{\log5}{5^j}\quad(j\ge1).
+\end{aligned}
+$$
+
+$\mathcal D$ 是这两行列出的正位移集合。第一行系数包含 $23$ 处的惯性不变部分且只计一次，第二行保留 $5$ 处的原始局部修正。若 $f$ 支撑于长度 $R$ 的区间，则只有 $r<R$ 能贡献。
+
+取实值 $g\in C_c^\infty(\mathbb R)$，支撑包含在长度 $L$ 的区间内，且 $\|g\|_2=1$。令
+
+$$
+\begin{aligned}
+f_t(u)&=g(u-t)f(u),\\
+\kappa_g(v)&=\int_{\mathbb R}g(u+v)g(u)\,du,\\
+\int_{\mathbb R}\|f_t\|_2^2\,dt&=\|f\|_2^2,\qquad
+\int_{\mathbb R}C_{f_t}(v)\,dt=\kappa_g(v)C(v).
+\end{aligned}
+$$
+
+换元和 Fubini 定理给出后两式；$\kappa_g$ 为实偶函数，$|\kappa_g|\le1$，$\kappa_g(0)=1$，且 $|v|\ge L$ 时 $\kappa_g(v)=0$。由[完整形式的 Gamma 能量表示](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support)直接得到
+
+$$
+\begin{aligned}
+\Gamma_g(f)&=2\int_0^\infty K(v)
+ (1-\kappa_g(v))\operatorname{Re}C(v)\,dv,\\
+\mathcal R_g(f)&=\Gamma_g(f)
+ -\sum_{r\in\mathcal D}a_r(1-\kappa_g(r))
+                   \operatorname{Re}C(r),\\
+\mathcal W_{\rho,5}(f)
+ &=\int_{\mathbb R}\mathcal W_{\rho,5}(f_t)\,dt
+   -\mathcal R_g(f).
+\end{aligned}
+$$
+
+这里 Gamma 项的符号由 $\int\mathcal A(f_t)\,dt-\mathcal A(f)=\Gamma_g(f)$ 固定；算术项则把每个 $C(r)$ 乘以 $\kappa_g(r)$。又有 $1-\kappa_g(v)=\|g(\cdot+v)-g\|_2^2/2\le v^2\|g'\|_2^2/2$，抵消 $K(v)$ 在零点的奇性。无穷远处 $K$ 指数衰减，而每个算术和有限，故换序与相减均合法。
+
+若长度 $L$ 内所有测试满足 $\mathcal W_{\rho,5}(h)\ge\varepsilon\|h\|_2^2$，积分后便有
+
+$$
+\mathcal W_{\rho,5}(f)\ge\varepsilon\|f\|_2^2-\mathcal R_g(f).
+$$
+
+因此，独立证明所有 $f$ 的带符号界 $\mathcal R_g(f)\le\varepsilon\|f\|_2^2$ 就足以完成这条拼接路线。它同时保留窗口内的部分重叠和窗口外 $\kappa_g(r)=0$ 的全部算术位移。但把局部二次型压成一个标量下界会丢失能量。保留超出该下界的部分，令
+
+$$
+\begin{aligned}
+E_g(f)&=\int_{\mathbb R}\left(\mathcal W_{\rho,5}(f_t)
+                    -\varepsilon\|f_t\|_2^2\right)dt,\\
+\mathcal W_{\rho,5}(f)-\varepsilon\|f\|_2^2
+ &=E_g(f)-\mathcal R_g(f).
+\end{aligned}
+$$
+
+取 $\varepsilon=1/1000$。[完整形式的逐格证书](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support)因保留多余 Gamma 能量，证明了长度至多 $\log331$ 的整个测试类满足 $E_g(f)\ge\mathcal R_g(f)$，对任一这样的归一化平滑窗口均成立。这个比较来自完整二次型的证书，不能仅由较短区间的标量下界推出；下文对余项的障碍并不排除它。
+
+**逐项取绝对值的代价。** 令 $D_g=2\int_0^\infty K(v)(1-\kappa_g(v))\,dv$。柯西–施瓦茨给出
+
+$$
+\mathcal R_g(f)\le
+ \left(D_g+\sum_{\substack{r\in\mathcal D\\r<R}}
+ |a_r|(1-\kappa_g(r))\right)\|f\|_2^2.
+$$
+
+$D_g$ 正是归一化窗口 $g$ 自身的 Gamma 能量。对它使用[双侧外部能量界](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support)，得到
+
+$$
+\begin{aligned}
+D_g&\ge2h(L/2)=2\log\coth(L/8)>4e^{-L/4},\\
+L=\log281\quad&\Longrightarrow\quad
+D_g>\frac4{281^{1/4}}>\frac45>\frac1{1000}.
+\end{aligned}
+$$
+
+严格界用 $\log((1+x)/(1-x))>2x$（$0<x<1$）及 $281<5^4$。而 $D_g$ 作为单独 Gamma 交互项的一致上界不能再降低：取实值 $\phi\in C_c^\infty$、$\|\phi\|_2=1$，令 $f_M(u)=M^{-1/2}\phi(u/M)$。则 $C_{f_M}(v)=C_\phi(v/M)\to1$，由控制收敛得 $\Gamma_g(f_M)\to D_g$。若只使用固定裕度 $\varepsilon=1/1000$，上述绝对值估计想要闭合，必要条件已是 $L>4\log4000$；算术损失还未计入。
+
+这排除了用现有裕度逐项估计后直接拼接的证明，未构造 $\mathcal W_{\rho,5}$ 的负测试。保留符号是否足够，须对具体窗检验。
+
+**从正弦窗到所有短窗。** 正弦给出可手算的自相关，先看这一候选，再检验换窗能否消除损失。以下仍为手工推导（`ARGUED`）。令 $L=\log281$、$B=\log311$，定义
+
+$$
+\begin{aligned}
+h_T(u)&=\sqrt{\frac2T}\sin\frac{\pi u}{T}\quad(0<u<T),
+ \qquad h_T(u)=0\quad(u\notin(0,T)),\\
+k(x)&=(1-x)\cos(\pi x)+\frac{\sin(\pi x)}\pi\quad(0\le x\le1),
+ \qquad k(x)=0\quad(x\ge1),\\
+\kappa_{h_T}(v)&=k(|v|/T),\qquad \|h_T\|_2=1,
+ \qquad \|h_T'\|_2^2=\frac{\pi^2}{T^2}.
+\end{aligned}
+$$
+
+自相关公式由积分两个正弦的乘积得到。$k'(x)=-\pi(1-x)\sin(\pi x)\le0$，故 $0\le k\le1$。这里 $B=\log311$；在[完整算术清单](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support)中，$311$ 项恰处于测试支撑端点。内部新增候选 $281$ 的迹仍为零：$q$ 模 $281$ 仅有根 $129$，所以 $b_\rho(281,1)=0$。端点 $311$ 的自相关为零，非零算术项仍恰为上述十三项，包括 $25$ 的原始修正，$23^4$ 仍在支撑外。取 $g=h_L$、$f=h_B$，记 $J=\sum_ja_j(1-k(s_j/L))k(s_j/B)$。把 Gamma 积分在 $v/B$ 上分成 $1024$ 格，逐格对递减的 $K,k$ 取右端、对递增的 $1-k$ 取左端，得到
+
+$$
+\Gamma_{h_L}(h_B)>\frac{5769}{10000},\qquad
+\frac{3568}{10000}<J<\frac{3569}{10000},\qquad
+\mathcal R_{h_L}(h_B)>\frac{22}{100}.
+$$
+
+[精确有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3681)以带尾界的对数级数、Machin 公式及 Taylor 余项给出这些界，不依赖浮点积分。$h_L,h_B$ 可由各自开区间内归一化的实值 $C_c^\infty$ 函数在 $H^1$ 中逼近。自相关收敛及 $1-\kappa_g(v)\le\min\{2,v^2\|g'\|_2^2/2\}$ 使支配收敛适用，故充分接近的平滑窗与测试仍有 $\mathcal R_g(f)>1/5$。
+
+换用任意实值 $g\in C_c^\infty(\mathbb R)$、$\|g\|_2=1$，支撑包含在长度 $L$ 的区间内，结论仍强于所需的反例：$\mathcal R_g(h_B)>1/100$。平移支撑至 $[0,L]$，置 $\varphi(x)=\sqrt Lg(Lx)$，在 $(0,1)$ 外补零。把损失 $1-\kappa_g$ 写成平移差平方，得到
+
+$$
+\begin{aligned}
+w(v)&=K(v)k(v/B),\qquad c_j=a_jk(s_j/B),\qquad S=\sum_jc_j,\\
+(T_c\varphi)(x)&=\frac12\sum_jc_j\bigl(\varphi(x-s_j/L)+\varphi(x+s_j/L)\bigr),\\
+V(x)&=\int_{Lx}^{B}w(v)\,dv+\int_{L(1-x)}^{B}w(v)\,dv,\\
+\mathcal R_g(h_B)&=\int_0^1(V(x)-S)|\varphi(x)|^2\,dx+\langle T_c\varphi,\varphi\rangle\\
+&\quad+\frac L2\int_0^1\!\int_0^1w(L|x-y|)|\varphi(x)-\varphi(y)|^2\,dx\,dy.
+\end{aligned}
+$$
+
+这把“选好窗口”化成一个固定的带符号能量问题。取 $N=64$、$h=1/N$、$I_i=(ih,(i+1)h)$，写 $\varphi=p+r$，$p|_{I_i}=z_i$、$\int_{I_i}r=0$。取有理下包络 $q_{ik}\le Lw(L(|i-k|+1)h)$、$v_i\le\inf_{I_i}V$。因 $w$ 非负递减，前者控制每对格的核；后者由从 $L(i+1)h$ 和 $L(1-ih)$ 至 $B$ 的两个积分各取 $4096$ 等分网格的完整内含小格、用右端矩形给出。于是
+
+$$
+\begin{aligned}
+\gamma_i&=h\sum_kq_{ik},\qquad
+ z^*Gz=h^2\sum_{i<k}q_{ik}|z_i-z_k|^2,\\
+\Gamma_g(h_B)&\ge z^*(G+h\operatorname{diag}(v_i))z
+ +\sum_i(v_i+\gamma_i)\|r\|_{L^2(I_i)}^2,\\
+A&=\frac{71}{100},\quad S_+=\frac{438}{1000},\quad
+ \varepsilon=\frac1{100},\quad\beta=\frac{49}{10},\quad\eta=10^{-6},\\
+\|T_c\|&\le\sum_j|c_j|<A,\qquad \sum_j|\bar c_j|<A,\qquad S<S_+,\\
+ \min_i(v_i+\gamma_i-S_+-A-\varepsilon)>\beta.
+\end{aligned}
+$$
+
+这些界和下述矩阵均由[完整有理生成程序](https://github.com/the-omega-institute/trureturing-books/issues/3693)复算。程序沿用[初等函数包络](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support)，取 $q_{ik},v_i$ 的下端；对 $c_j,d_j=s_j/L$ 取误差严格小于 $\delta=10^{-12}$ 的有理近似 $\bar c_j,\bar d_j$。令 $B_{ik}=\langle T_c\mathbf1_{I_k},\mathbf1_{I_i}\rangle$，以质量矩阵 $hI$ 归一化算子范数，则
+
+$$
+\begin{aligned}
+(B_0)_{ik}&=\frac12\sum_{j,\sigma=\pm1}\bar c_j
+ |I_i\cap(I_k+\sigma\bar d_j)|,\\
+\|B-B_0\|_{hI}&\le64^2\delta(A+13h)
+ =\frac{1461}{390625000000}<\eta,\\
+H&=G+h\operatorname{diag}\!\left(v_i-S_+-\varepsilon-\frac{A^2}{\beta}-\eta\right)+B_0,\\
+\mathcal R_g(h_B)-\varepsilon\|\varphi\|_2^2
+ &\ge z^*Hz+\beta\|r\|_2^2-2A\|p\|_2\|r\|_2
+       +\frac{A^2}{\beta}\|p\|_2^2\ge z^*Hz.
+\end{aligned}
+$$
+
+第一行的交长随位移为 $1$-Lipschitz，给出第二行误差界。倒数第二行中预留的 $\eta$ 吸收该误差；最后一行用 $|\langle T_cp,r\rangle|\le A\|p\|_2\|r\|_2$，并补成一个平方。有理区间 LDL 的全部 $64$ 个主元严格大于 $1/1000$，故 $H$ 正定。若 $p\ne0$，则 $z^*Hz>0$；若 $p=0$，则尚有 $\beta\|r\|_2^2>0$。因此对每个归一化窗口都有严格下界 $\mathcal R_g(h_B)>1/100$，格内涨落并未被有限矩阵遗漏。
+
+可以先选定一个平滑测试，再让窗口变化。取 $t=10^{-8}$，用积分为一的非负核平滑 $(h_B-t)_+$，得到 $w$。核在 $|x|<t/2$ 内正比于 $\exp[-1/(1-(2x/t)^2)]$，其余处为零。因 $5<B<6$，正弦的 Lipschitz 常数小于 $2/5$，故 $w$ 的支撑包含在 $[t/2,B-t/2]$ 内。截断的 $L^2$ 误差至多 $\sqrt B\,t$。截断后导数范数至多 $\|h_B'\|_2<1$，平均平移又引入至多 $t/2$ 的误差。于是 $\|w-h_B\|_2<3t$。归一化得实值平滑单位测试 $f=w/\|w\|_2$，满足 $d=\|f-h_B\|_2<6t$、$\|f'\|_2+\|h_B'\|_2<3$。
+
+记 $C_q$ 为实值单位测试 $q$ 的自相关。将 $1-C_q(v)$ 写成平移差范数平方的一半，再将平方差分解，可得 $|C_f(v)-C_{h_B}(v)|\le3|v|d$。直接展开内积又得上界 $2d$。由 $K(v)\le1/v$、$|1-\kappa_g|\le2$ 及两自相关在 $v\ge B$ 时为零，Gamma 项的误差至多 $12Bd<72d$。十二个普通系数的绝对值均小于 $4$，因为 $|b_\rho|\le2$ 且 $\log(p)/\sqrt{p^j}\le2/e$。原始修正的绝对值小于 $1$，故算术误差至多 $4d(12\cdot4+1)=196d$。上述正弦下界因此给出 $\mathcal R_g(f)>m=1/100-268\cdot6t=124799/12500000$，对每个长度至多 $L$ 的单区间窗同时成立。
+
+现在让同一归一化平滑实窗 $g$ 的支撑落在有限多个长度至多 $L$、相邻间隙至少为 $L$ 的区间内。各非零限制在间隙中补零后仍光滑，记其平方范数为 $p_i$、单位化后的函数为 $u_i$，则 $\sum_i p_i=1$。位移 $0\le v\le L$ 时异区间至多端点相接，故 $\kappa_g(v)=\sum_i p_i\kappa_{u_i}(v)$。位移超过 $L$ 时各区间自身的相关均为零。全部有效算术位移至多为 $\log271$，因此只有 Gamma 积分的尾段产生交叉项：
+
+$$
+\mathcal R_g(f)-\sum_i p_i\mathcal R_{u_i}(f)
+=-2\int_L^B K(v)C_f(v)\kappa_g(v)\,dv .
+$$
+
+截断与平均保持正弦的 Lipschitz 上界，且 $\|w\|_2>1-3t>4/5$，故 $f$ 的 Lipschitz 常数小于 $1/2$。令 $s=B-v$，由两端点的界有 $|C_f(B-s)|\le\int_0^s x(s-x)\,dx/4=s^3/24$。由 $K(L)=\sqrt{281}/280<17/280$ 及 $B-L<30/281<11/100$，交叉项的绝对值小于 $17(11/100)^4/13440$。因此 $\mathcal R_g(f)>13418139583/1344000000000>1/200$，与区间个数及位置无关。这给出带符号余项的下界。要证明完整形式在任意支撑上的正性，仍需
+
+$$
+\mathcal P_5(f*\widetilde f)+\mathcal E_5(f*\widetilde f)
+ \le\mathcal A(f)\qquad\bigl(f\in C_c^\infty(\mathbb R)\bigr).
+$$
+
+若四个因子的零点都在中线上，则左侧谱配对为 $\tfrac14\sum m_\lambda(\varrho)|F(\varrho)|^2\ge0$。反向的经典 Weil 分离判据要求整个测试类；对四个完成函数的乘积应用它，零点重数为各因子重数之和，没有相互抵消。只验证有限几个测试、只控制[短支撑类](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support)，或把所求零点定位当作正性证明的前提，均未提供这项任意支撑输入。偏离临界线的反射对 $\varrho,1-\bar\varrho$ 的贡献是 $2m\operatorname{Re}(F(\varrho)\overline{F(1-\bar\varrho)})$，并非模平方。类角色的三阶算术信息仍保留在 $\mathcal P_5$ 中的 $S_3$ 幂迹内；外部 Dirichlet GRH 没有估计这整个二次型。[theta 提升的范数恒等式](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)也没有把它识别为一个非负范数。即使得到正性，重数仍只是正权重，零点单重性与独立的人类证明路线仍需各自的论证。
+
+## 正裕量为何必须收缩 {#sec-ou-appb-cm-vanishing-margin}
+
+有限支撑证书为完整形式给出了正裕量。包含区间的长度趋于无穷时，能否一直保留 $1/1000$ 这样的固定裕量？答案是否定的，与这四个 CM 因子是否满足 GRH 无关。下面的手工论证（`ARGUED`）说明障碍所在，并给出支撑穷尽论证真正需要的较弱估计。
+
+对支撑长度 $R>0$，定义最佳下裕量
+
+$$
+c(R)=\inf_{\substack{f\in C_c^\infty((0,R);\mathbb C)\\\|f\|_2=1}}
+       \mathcal W_{\rho,5}(f).
+$$
+
+平移不改变完整形式。Gamma 能量非负，且小于 $R$ 的算术位移只有有限个，故 $c(R)\ge a_0-\sum_{r<R}|a_r|> -\infty$，其中 $a_0$ 来自 [Gamma 能量公式](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support)，$a_r$ 来自上文的算术公式。测试类随 $R$ 增大而包含，故 $c(R)$ 单调不增。然而，
+
+$$
+\lim_{R\to\infty}c(R)\le0.
+$$
+
+极限可以是 $-\infty$。等价地，对每个 $\varepsilon>0$，总有某个有限区间容纳一个复值平滑单位测试，满足 $\mathcal W_{\rho,5}(f)<\varepsilon$。这一断言没有给出有效的区间长度或负测试。
+
+证明时，先假设四个因子的零点全在临界线上。把各因子的重数分别计入局部有限测度
+
+$$
+\mu=\frac14\sum_{\lambda\in\mathcal X_5}
+       \sum_{1/2+i\gamma\in\mathcal Z_\lambda}
+       m_\lambda(1/2+i\gamma)\,\delta_\gamma,
+\qquad
+\mathcal W_{\rho,5}(f)=\int_{\mathbb R}|\widehat f(t)|^2\,d\mu(t).
+$$
+
+零点构成离散集，计入重数后，$|\gamma|\le T$ 的计数为 $O(T\log(2+T))$。选取不属于该集的 $t_0$，以及以 $t_0$ 为中心、不含零点高度的一个小开区间。固定 $h\in C_c^\infty((0,1);\mathbb C)$、$\|h\|_2=1$，令
+
+$$
+\begin{aligned}
+f_R(u)&=R^{-1/2}h(u/R)e^{-it_0u},\qquad \|f_R\|_2=1,\\
+\widehat h(v)&=\int_0^1h(x)e^{ivx}\,dx,\\
+\widehat f_R(t)&=\sqrt R\,\widehat h(R(t-t_0)).
+\end{aligned}
+$$
+
+这些长波包把 Fourier 质量集中到零点高度之间的空隙。分部积分 $N\ge1$ 次没有边界项，给出 $|\widehat h(v)|\le\|h^{(N)}\|_1|v|^{-N}$（$v\ne0$）。空隙排除了下一个积分的奇点，零点计数则控制其尾部：
+
+$$
+\begin{aligned}
+M_N&=\int_{\mathbb R}|t-t_0|^{-2N}\,d\mu(t)<\infty,\\
+0\le c(R)&\le\mathcal W_{\rho,5}(f_R)
+ \le\|h^{(N)}\|_1^2 M_N R^{1-2N}\qquad(R\ge1).
+\end{aligned}
+$$
+
+例如，高度为 $2^j$ 的二进壳层对 $M_N$ 的贡献为 $O(j2^{(1-2N)j})$，对每个 $N\ge1$ 都可求和。因此，在临界线假设下，$c(R)$ 比任意负幂更快趋于零，常数依赖于 $h,t_0,N$ 和零点测度；这里没有声称这些常数的数值。
+
+现在假设某个固定 $\varepsilon>0$ 是所有支撑长度的下界。每个紧支撑平滑测试都能装入某个区间，故完整形式将在整个测试类上非负。对四个整完成函数之积应用经典 Weil 分离判据，就会把它的所有零点放到临界线上；重数相加，不能抵消。刚证得的波包上界随即与固定 $\varepsilon$ 矛盾。这证明了不附加假设的障碍。临界线假设只在反证内部使用，并未由此证明这四个 CM 因子的 GRH。
+
+**适合支撑穷尽的目标。** 只需独立证明一列长度无界的估计：
+
+$$
+R_j\longrightarrow\infty,\qquad \eta_j\ge0,\qquad \eta_j\longrightarrow0,
+\qquad c(R_j)\ge-\eta_j.
+$$
+
+事实上，每个固定非零紧支撑平滑测试经平移和归一化后，都属于所有充分大的测试类，其下界趋于零；由齐次性，原测试也满足所述结论。这将给出完整 Weil 正性，再由同一判据得到四因子的 CM 零点定位。它允许趋于零的误差；固定的正裕量则不能一直保留。上述有限证书尚未建立这样的穷尽估计。
+
+这一边界补充了约 $76\,000$ 行的[紧凑版 Dirichlet GRH 证明](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md)及[第 3 章讨论的 Brox 与 Rubinstein 简化](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)，为这些不可约 CM 因子的独立正性论证给出目标。一般 Dedekind、Hecke、Artin GRH 与零点单重性各自仍保持开放；整个论证允许任意大小的正重数。
