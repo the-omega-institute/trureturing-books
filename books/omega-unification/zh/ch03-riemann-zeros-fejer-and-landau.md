@@ -274,7 +274,7 @@ $$
 记 $c = 1/(2\pi)$。在第一款中，黎曼—冯·曼戈尔特计数渐近式给出充分大 $T$ 时上段 $(3T/4, T]$ 的计数至少为 $cT\log T / 8$，且该段内 $a_\gamma \ge m_\gamma / (2T)$，结合总质量界 $W(T) \le c(\log T)^2$ 与下段质量下界 $W(T/2) \ge c(\log T)^2 / 16$，知下段与上段的归一化权重分别至少为 $1/16$ 与 $1/(16\log T)$、段间频差至少为 $T/4$。仅保留跨段有序对即得 $P_2(T) \ge T^2 / (4096\log T) > 0$；又因全部正纵坐标不超过 $T$，恒有 $P_4(T) \le T^2 P_2(T)$，两式相除即得 $P_4(T)/P_2(T)^2 \le 4096\log T$。在第二款中，令截断高度 $X := 1/|t| \in [L, T]$。因为 $X^2 t^2 = 1$，四阶余项界对截断和 $Z_X(t)$ 给出 $1 - |Z_X(t)| \ge 1/(32768\log X)$；将全和 $Z_T(t)$ 按高度 $X$ 拆为保留项与尾项并施三角不等式得 $W(T)(1 - |Z_T(t)|) \ge W(X)(1 - |Z_X(t)|)$，代入 $W(X) \ge c(\log X)^2/16$ 与 $W(T) \le c(\log T)^2$ 即得所述亏损下界。完整证明由 Lean 内核检查。
 :::
 
-为了把相位亏损的控制一路推过中间时间 $b/\log T$ 直到对数时间 $\log T$，必须把兰道（Landau）有限矩形围道上的 $-\zeta'(s)/\zeta(s)$ 积分误差一项项钉牢。下面这条 Lean 4 冻结定理**完全不依赖 RH**，无条件给出有限兰道围道左、右两条竖边的显式范数上界：
+在有限模型里，正权平方读数还约束可用的求积节点。[附录 B 的 Weil 矩算例](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-weil-model-nodes)。 为了把相位亏损的控制一路推过中间时间 $b/\log T$ 直到对数时间 $\log T$，必须把兰道（Landau）有限矩形围道上的 $-\zeta'(s)/\zeta(s)$ 积分误差一项项钉牢。下面这条 Lean 4 冻结定理**完全不依赖 RH**，无条件给出有限兰道围道左、右两条竖边的显式范数上界：
 
 ::: {.theorem #thm-ou-ch03-landau-vertical title="有限兰道围道左、右竖边积分的显式上界" lean="D5/S3/Weil/ZetaExplicit/LandauLeftVertical.norm_left_vertical_integral D5/S3/Weil/ZetaExplicit/LandauRightVertical.norm_right_vertical_integral"}
 以下两条估计无条件成立（不预设 RH）：
@@ -297,11 +297,11 @@ $$
 在第一款中，借助 $\zeta$ 函数的函数方程将 $-\zeta'(s)/\zeta(s)$ 拆成 $\log(\frac{3}{4} + iu) + r(u)$；由双伽马递推、Binet 估计与反射直线 $\operatorname{Re}(1 - s) = \frac{5}{4}$ 上的绝对收敛级数可得一致界 $|r(u)| \le 80$。提出 $x^{-1/4}$ 后，余项积分至多为 $80(V - 1)$，而对数项用原函数 $e^{iu\log x}/(i\log x)$ 分部积分并利用 $|\frac{d}{du}\log(\frac{3}{4} + iu)| \le 1/u$ 给出 $\frac{20(1+\log V)}{\log x}$。在第二款中，在绝对收敛半平面 $\operatorname{Re} s = c > 1$ 逐项积分冯·曼戈尔特级数：最接近 $x$ 的整数项由区间长度控制（$n = 1$ 时 $\Lambda(1) = 0$）；$[x/2, 2x]$ 内其余整数以 $|\log x - \log n| \ge |x - n|/(2x)$ 化为两段调和和；区间外则 $|\log x - \log n| \ge 1/2$ 由积分判别控制，最后代入 $x^c \le 3x$ 即得统一界。完整证明由 Lean 内核检查。
 :::
 
-[§2.3 的外尔平均](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3)用到固定非零弧度频率 $\lambda$ 的零点和。令 $S_\lambda(T)=\sum_{0<\gamma\le T}e^{i\lambda\gamma}$，按解析重数计并纳入上端点。
+记 $N(t)$ 为正零点纵坐标的计数，按解析重数计并纳入上端点。令 $L(t)=\frac{t}{2\pi}(\log\frac{t}{2\pi}-1)+\frac78$，$Q(t)=N(t)-L(t)$。黎曼–冯·曼戈尔特公式给出 $Q(t)=S(t+0)+O(1/t)$，其中 $S(t+0)$ 是计数公式中辐角项的右极限，且 $S(t+0)=O(\log t)$。Littlewood 的积分界给出 $\int_1^T Q(t)\,dt=O(\log T)$。同一零点计数也可用热权与等距能级作比较。假设经典 RH 成立，在逆截止 $\tau>0$ 处令 $Z(\tau)=\sum_{\gamma>0}m_\gamma e^{-\tau\gamma^2}$。归一化热权下，$\tau\gamma^2$ 的累积量 $k_j$ 由 $\log[Z((1-s)\tau)/Z(\tau)]$ 在 $s=0$ 的第 $j$ 阶导数给出。取比值 $R=k_2k_4/k_3^2$。[Brent、Platt 与 Trudgian，*Accurate Estimation of Sums over Zeros of the Riemann Zeta-Function*（2021），§2，引理 2 与式 (12)](https://doi.org/10.1090/mcom/3652)
 
-先看计数误差如何进入这项相位读数。记 $N(t)$ 为同一右闭截断下的零点数，$L(t)=\frac{t}{2\pi}(\log\frac{t}{2\pi}-1)+\frac78$，$Q(t)=N(t)-L(t)$。黎曼–冯·曼戈尔特公式给出 $Q(t)=S(t+0)+O(1/t)$，其中 $S(t+0)$ 是计数公式中辐角项的右极限。Littlewood 的积分界给出 $\int_1^T Q(t)\,dt=O(\log T)$。[Brent、Platt 与 Trudgian，*Accurate Estimation of Sums over Zeros of the Riemann Zeta-Function*（2021），§2，引理 2 与式 (12)](https://doi.org/10.1090/mcom/3652)
+对间距为 $\delta>0$、各层简并度相同的单一无限朗道能级阶梯，令 $q=e^{-\tau\delta}$。层号服从几何分布，由 $\log[(1-q)/(1-qe^s)]$ 求导得 $R=\frac32-\frac{(1-q)^2}{2(1+q)^2}$。例如 $q=1/2$ 时，层号的二至四阶累积量为 $2,6,26$，比值为 $13/9$。作为平方零点纵坐标的光滑比较，在 $(0,\infty)$ 上用有符号密度 $dL$ 代替计数测度 $dN$。令 $h=-\log(1-s)$，$A=\log(1/\tau)+\psi(1/2)-2\log(2\pi)$，其中 $\psi=\Gamma'/\Gamma$。换元 $y=\tau\gamma^2$ 后，光滑热迹为 $G(\tau)=A/(8\sqrt{\pi\tau})$。取 $A\ne0$，在实数 $s=0$ 的一个邻域内，比值 $G((1-s)\tau)/G(\tau)$ 为正，其对数为 $h/2+\log(1+h/A)$。只保留 $h/2$ 会得到 $R=3/2$。取 $A=10$，两项合起来给出二至四阶导数 $59/100,293/250,17507/5000$，比值为 $1032913/686792>3/2$。若这三个读数各自允许乘或除以 $1.0006$，最小比值仍超过 $3/2$。这个算例计算的是光滑计数项。判断实际全谱在有限逆截止处的比值还需控制计数余项。 [热累积量的推导与精确核对](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262213829)
 
-对 $dN=dL+dQ$ 分部积分，将误差拆成端点读数与频率累积（手工推导，`ARGUED`）。
+[§2.3 的外尔平均](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3)用到固定非零弧度频率 $\lambda$ 的零点和。令 $S_\lambda(T)=\sum_{0<\gamma\le T}e^{i\lambda\gamma}$，按解析重数计并纳入上端点。对 $dN=dL+dQ$ 分部积分，将误差拆成端点读数与频率累积（手工推导，`ARGUED`）。
 
 $$
 \begin{aligned}

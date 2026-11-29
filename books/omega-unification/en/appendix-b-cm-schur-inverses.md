@@ -126,6 +126,74 @@ $$
 
 Adding only $T_{11}$ to $M$ gives a positive definite matrix with determinant $2$. The actual $M+T$ has determinant $-1$ and value $-1/2$ on $(-3/2,1)$. Discarding the whole positive tail is therefore a valid lower bound; selectively retaining its finite block is not. [Exact rational checks and derivation evidence](https://github.com/the-omega-institute/trureturing-books/issues/3829) support the constants and counterexample above; the continuous operator argument remains a manual derivation. The seven-packet certificate alone does not prove the displayed complement inequality; the full-cell argument below retains the coupling throughout the larger space.
 
+## The Support Boundary of a Fixed Gamma Truncation {#sec-ou-appb-cm-truncation-boundary}
+
+Complement positivity must hold before optimizing the inverse bound. Increasing the cell count alone cannot carry the length-nine estimates to length ten: there the fixed Gamma truncation itself has negative directions. The following is a manual derivation (`ARGUED`) retaining every arithmetic sign, without CM zero localization or Dirichlet GRH.
+
+On $\mathcal H_{10}=L^2((0,10);\mathbb C)$, retain zero extension for translations and put
+
+$$
+L_J^{(10)}=s_JI+V^{(10)}-K_J,\qquad
+s_J=a_0+2\sum_{j=0}^{J-1}\frac1{j+1/2},\qquad
+K_J=\sum_{j=0}^{J-1}K_{j+1/2}.
+$$
+
+The constant $a_0$ and arithmetic coefficients are those of the [complete CM Weil form](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support). Since $22026<e^{10}<22027$, direct root counting for $X^3-X-1$ at every relevant prime and enumeration of all $p^m\le22026$ give exactly $322$ nonzero arithmetic terms: $319$ ordinary terms and three primitive corrections at $25,625,15625$. Another $316$ candidate powers passing the modulo-$5$ filter have zero trace. Since $23^4>e^{10}$, no inertia term at $23$ is active. In particular, the length-nine census of $133$ terms cannot be reused unchanged.
+
+**A rational witness with compatible phases.** Take $\delta=10/256$ and the positive integers $w_0,\ldots,w_{255}$ in the [complete integer input and exact rational program](https://github.com/the-omega-institute/trureturing-books/issues/4007#issuecomment-7262658974). Define
+
+$$
+\begin{aligned}
+R_d&=\sum_{i=0}^{255-d}w_iw_{i+d}\quad(0\le d<256),\qquad R_{256}=0,\\
+g(u)&=\frac{w_i}{\sqrt{\delta R_0}}\quad(i\delta<u<(i+1)\delta),\qquad \|g\|_2=1,\\
+C_g(r)&=\frac{(1-t)R_d+tR_{d+1}}{R_0},
+\qquad r/\delta=d+t,\quad0\le t<1.
+\end{aligned}
+$$
+
+For $p\ne5$, let $e_p$ be the order of $p$ in the unit group modulo $5$. If $p\ne5,23$ and the cubic above has no root modulo $p$, take $\theta_p=\pi/e_p$; take $\theta_p=0$ at all other primes. Every ordinary term has $e_p\mid m$, so each $\sigma_{p,m}=\cos(m\theta_p)$ is $\pm1$. All powers of a prime use the same phase; their signs cannot be flipped independently.
+
+Using logarithm and square-root enclosures with rational remainder bounds and the integer correlation formula above, retain all $322$ terms to obtain
+
+$$
+\begin{aligned}
+q&=\sum_{p^m<e^{10}}a_{m\log p}\sigma_{p,m}C_g(m\log p)
+ <-\frac{24127}{1000},\\
+s_{2048}&<\frac{10702}{625},\qquad s_{2048}+q<-7,\\
+s_{65536}&<s_{2048}+2\log32<\frac{4811}{200},\qquad
+s_{65536}+q<-\frac7{100}.
+\end{aligned}
+$$
+
+The sum includes all three primitive corrections. The integer vector is an input to be checked; acceptance uses no floating eigenvalues. The last line requires no larger kernel assembly: convexity of $1/x$ gives $1/(j+1/2)<\int_j^{j+1}dx/x$, which can be summed over $2048\le j<65536$. The program checks the displayed constants by exact rational arithmetic; the continuous conclusions below remain a manual proof.
+
+**Why can no finite-dimensional projection remove this obstruction?** The logarithms of finitely many distinct primes are linearly independent over $\mathbb Q$: clearing denominators and exponentiating a relation would contradict unique factorization. Kronecker density therefore supplies $t_n\to\infty$ with $e^{it_n\log p}\to e^{i\theta_p}$ simultaneously at every relevant prime. Put $f_n(u)=e^{it_nu}g(u)$. Its autocorrelation at $m\log p$ is multiplied by $e^{it_nm\log p}$, hence
+
+$$
+\begin{aligned}
+\langle f_n,V^{(10)}f_n\rangle&\longrightarrow q,\qquad f_n\rightharpoonup0,\\
+\langle f_n,K_Jf_n\rangle&\longrightarrow0,\qquad
+\langle f_n,L_J^{(10)}f_n\rangle\longrightarrow s_J+q.
+\end{aligned}
+$$
+
+Weak convergence follows from the Riemann-Lebesgue lemma, since $g\overline h\in L^1$ for every $h\in\mathcal H_{10}$. For each fixed finite $J$, the operator $K_J$ has a continuous kernel and is compact, proving the kernel limit on the second line. If $F\subset\mathcal H_{10}$ is any finite-dimensional subspace, its orthogonal projection satisfies $P_Ff_n\to0$. Since $L_J^{(10)}$ is bounded, $h_n=(I-P_F)f_n$ has norm tending to $1$ and energy tending to $s_J+q$. Thus
+
+$$
+\begin{aligned}
+\forall F\ (\dim F<\infty),\quad
+&\exists\,0\ne h\in F^\perp:
+\quad\langle h,L_{2048}^{(10)}h\rangle<-7\|h\|_2^2,\\
+1\le J\le65536\quad\Longrightarrow\quad
+&\exists\,0\ne h\in F^\perp:
+\quad\langle h,L_J^{(10)}h\rangle<-\frac7{100}\|h\|_2^2.
+\end{aligned}
+$$
+
+The second line retains the arbitrary finite-dimensional $F$ from the first and uses $s_J\le s_{65536}$. For any finite cell-average projection $P_N$, the witness can also lie in $C_c^\infty((0,10);\mathbb C)$ with $P_Nh=0$: first approximate in $L^2$ by smooth functions, then subtract in each cell a fixed interior smooth bump of integral $1$, multiplied by that cell's integral error. The correction norm tends to zero, and boundedness preserves the strict negative bound.
+
+Refining the finite cell partition alone therefore cannot restore positive complement bounds for these truncations. Continuing this route at length ten requires retaining more Gamma energy or changing the reduction. The complete Weil form still contains the whole omitted positive Gamma tail. This witness supplies no negative test for that form and resolves neither general Hecke, Dedekind or Artin GRH nor zero simplicity.
+
 ## Affine Inverse Bounds and Unresolved Residuals
 
 Can retaining residual energy repair the loss from a scalar complement bound? This manual derivation (`ARGUED`) tests a specific improvement and includes the error between fine-cell calculations and the continuous operator. Fix $L=L_{2048}=sI+W$, where $W=V-\sum_{j=0}^{2047}K_{j+1/2}$. Let $P_N$ project onto cell constants in $(0,9)$ on $N=4096$ equal cells, and set $Q_N=I-P_N$. This differs from the seven-packet projection $P$. Define the blocks on their respective subspaces by
