@@ -58,3 +58,4 @@
 - [附录 D Fourier 双基的支撑差集与秩界](appendix-d.md)
 - [附录 E CKM 质量重线趋于正交时的过渡区](appendix-e.md)
 - [附录 F 有限谱的热迹与真空读数歧义](appendix-f.md)
+  - [F.4 更早热迹的有限上限修正](appendix-f-finite-cap-heat-traces.md)
