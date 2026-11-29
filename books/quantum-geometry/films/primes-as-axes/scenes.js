@@ -21,11 +21,9 @@
              times t = (2a + 1)π / ln 2 when clock 2 points exactly at six, the record misses of clock 3 (computed).
              Both exactly at six never: (2b + 1) ln 2 = (2a + 1) ln 3 is impossible (hand derivation; argued).
      edge    "orthogonal" is a picture (argued); density gives no waiting time (the chapter; argued; the table is
-             computed); the product formula needs Re s > 1, Σ 1/n diverges (classical); the Riemann hypothesis is
-             proved by an external Lean 4 project and is not frozen in the pinned repository (PROJECT.md §14):
-             neither green nor red; number-field ERH and Grand RH stay open (red).
+             computed); the product formula needs Re s > 1, Σ 1/n diverges (classical); the Riemann hypothesis is proved by the cited frozen Lean declaration (PROJECT.md §14); number-field ERH and Grand RH stay open (red).
 
-   On load, FILM.init checks DATA.lean against the four theorems and re-derives every number on screen by an
+   On load, FILM.init checks DATA.lean against the five theorems and re-derives every number on screen by an
    independent route; any disagreement goes to window.FILM_ERRORS, which stops the render. */
 'use strict';
 
@@ -33,6 +31,7 @@
 /*                             exact quantities                             */
 /* ======================================================================= */
 const PA_LEAN = {
+  riemannHypothesis: 'D5/S3/Zeros/GRH.riemannHypothesis',
   riemann_zeta_dirichlet_sum_eq_euler_product: 'D5/S3/Zeros/ZetaUpgrade.riemann_zeta_dirichlet_sum_eq_euler_product',
   riemann_zeta_euler_product: 'D5/S3/Zeros/ZetaIdentities.riemann_zeta_euler_product',
   prime_log_indep: 'D5/S3/Factorization/PrimeLogIndependence.prime_log_indep',
@@ -489,13 +488,13 @@ SCENES.clocks = S => {
 SCENES.edge = S => {
   const a = paFade(S);
   if (a <= 0) return;
-  /* violet only over lines 0–1 (picture, no timetable); lines 2–3 (a classical divergence, an external proof) carry no badge */
   badge(clamp(S.u / 0.8) * (1 - at(S, 2, 0.4)), 'argued');
+  badge(at(S, 3, 0.6) * clamp((S.d - S.u) / 0.5), 'lean');
   const rows = [
     { col: C.argued, en: '"orthogonal" is a picture', zh: '“正交”是一幅图像', note: 'the theorem: linear independence, no angles · 定理是线性无关，不量角度', nc: C.argued },
     { col: C.cyan, en: 'as close as you like ≠ soon', zh: '要多近有多近，不等于很快', note: `with clock 2 at six, clock 3's miss first drops to ${fmtDeg(PA_MISS[7] ? PA_MISS[7].m : 0)}° at t ≈ ${PA_MISS[7] ? PA_MISS[7].t.toFixed(0) : ''} · 证明不给等待时间`, nc: C.dim },
     { col: C.white, en: 'the product needs Re s > 1', zh: '乘积公式要求 Re s > 1', note: 'at s = 1:  1 + ½ + ⅓ + ¼ + ⋯ diverges · 调和级数发散', nc: C.dim },
-    { col: C.white, en: 'zeros further left: the Riemann hypothesis', zh: '更左边的零点：黎曼猜想', note: 'proved by an external Lean 4 project · not frozen in this book\'s pinned repository · 外部已验证，本书所钉仓库未冻结', nc: C.white }
+    { col: C.lean, en: 'nontrivial ζ zeros lie on Re s = ½', zh: '黎曼猜想：非平凡零点都在临界线上' }
   ];
   rows.forEach((rw, i) => {
     const ra = a * at(S, i, 0.6);
@@ -504,8 +503,9 @@ SCENES.edge = S => {
     panel(220, y, 1480, 146, ra, rw.col);
     txt(rw.en, 250, y + 48, { size: 30, fam: F.mono, w: 700, c: rw.col, a: ra });
     txt(rw.zh, 1670, y + 48, { size: 28, fam: F.zh, w: 700, align: 'right', c: C.white, a: ra });
-    txt(rw.note, 250, y + (i === 3 ? 90 : 98), { size: 22, fam: F.zh, w: 700, c: rw.nc, a: ra * 0.95 });
-    if (i === 3) txt('number-field ERH, Grand RH: still open · 一般数域 ERH、大黎曼猜想：仍开放', 250, y + 128, { size: 22, fam: F.zh, w: 700, c: C.open, a: ra * 0.95 });
+    if (i === 3) paLean(250, y + 90, PA_LEAN.riemannHypothesis, ra, { size: 22 });
+    else txt(rw.note, 250, y + 98, { size: 22, fam: F.zh, w: 700, c: rw.nc, a: ra * 0.95 });
+    if (i === 3) txt('number-field ERH, Grand RH: still open · 一般数域 ERH、全广义黎曼猜想：仍开放', 250, y + 128, { size: 22, fam: F.zh, w: 700, c: C.open, a: ra * 0.95 });
   });
 };
 

@@ -184,8 +184,8 @@
      "前 128 个零点中有 16 个通过，开头几个编号是 8、15、28、31、38、50。"
     ],
     [
-     "Assuming classical R H, an external Lean proof, they become exact Haar samples, at the best density, one over two pi.",
-     "以经典 RH（外部 Lean 证明）为前提，它们成为精确的哈尔样本，密度取到最优的 1/(2π)。"
+     "Using frozen classical R H, the book derives Haar averages and the optimal density, one over two pi.",
+     "书中用已冻结的经典 RH 推出，这些样本的平均收敛到哈尔积分，密度达到最优的 1/(2π)。"
     ]
    ],
    "cues": [

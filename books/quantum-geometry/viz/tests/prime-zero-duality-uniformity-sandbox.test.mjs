@@ -38,13 +38,14 @@ try {
   const enChapter = textOf(`en/${CHAPTER}.md`);
   const gidsIn = (chapter) => [...chapter.matchAll(/\blean="([^"]+)"/g)].flatMap(([, list]) => list.split(',').map((gid) => gid.trim()));
   const gids = gidsIn(zhChapter);
+  const evidenceGids = [...gids, 'D5/S3/Zeros/GRH.riemannHypothesis', 'D5/S3/Zeros/GRH.LFunction_eq_zero_re'];
   check('chapter: sixteen distinct frozen citations in the same order in both editions', new Set(gids).size === 16 && gids.length === 16 && same(gids, gidsIn(enChapter)), JSON.stringify(gids));
-  check('registry: live §31.7 lab with five bilingual presets, both theory links and sixteen ordered GIDs',
+  check('registry: live §31.7 lab with five bilingual presets, both theory links and the frozen RH and Dirichlet GRH',
     entry.code === 'OMEGA//PRIME-ZERO' && entry.chapter === 31 && entry.section === '31.7' && entry.status === 'live' &&
     entry.capture_lock === 'links' && same(entry.presets, IDS) && same(Object.keys(entry.preset_titles), IDS) &&
     IDS.every((id) => entry.preset_titles[id].zh && entry.preset_titles[id].en) &&
     entry.theory.some((link) => link.href === `../zh/${CHAPTER}.html#${ANCHOR}` && link.href_en === `../en/${CHAPTER}.html#${ANCHOR}`) &&
-    same(entry.lean, gids.map((gid) => ({ gid }))));
+    same(entry.lean, evidenceGids.map((gid) => ({ gid }))));
   const citations = vizCitations(resolveBook(BOOK), ID);
   for (const lang of LANGUAGES) {
     const cited = citations.filter((cite) => cite.lang === lang);
@@ -70,7 +71,7 @@ try {
   const evidence = await page.locator('#basis .lean').evaluateAll((boxes) => boxes
     .filter((box) => box.querySelector('.ok')?.textContent.trim() === 'LEAN ✓')
     .map((box) => [...box.querySelectorAll('a[data-lean-gid]')].map((link) => link.dataset.leanGid)));
-  check('evidence: precisely sixteen Lean boxes with one citation each in chapter order', same(evidence, gids.map((gid) => [gid])), JSON.stringify(evidence));
+  check('evidence: one green box per frozen declaration, including RH and Dirichlet GRH', same(evidence, evidenceGids.map((gid) => [gid])), JSON.stringify(evidence));
 
   // The shared gate checks the responsive shell and its interactions. Repeat the specified viewport sizes with every card.
   const layouts = [

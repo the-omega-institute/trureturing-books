@@ -54,7 +54,9 @@ const GIDS = [
   'D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight',
   'D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev',
   'D5/S3/Observer/AgencyHolonomy/NamedTreePhaseTransport.selected_tree_transport',
-  'D5/S3/Fourier/CharacterSelection/SimplexTwoCochainRepair.tetra_defects_incidence_repair_and_exactness'
+  'D5/S3/Fourier/CharacterSelection/SimplexTwoCochainRepair.tetra_defects_incidence_repair_and_exactness',
+  'D5/S3/Zeros/GRH.riemannHypothesis',
+  'D5/S3/Zeros/GRH.LFunction_eq_zero_re'
 ];
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const near = (a, b, tol = 1e-9) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= tol;
@@ -435,7 +437,7 @@ check(
   same([...sources['index.html'].matchAll(/<(?:script src|link rel="stylesheet" href)="([^"]+)"/g)].map((m) => m[1]).filter((u) => !u.startsWith('https://fonts.')), ['../assets/theme.css', 'style.css', '../assets/shell.js', '../assets/kit.js', 'main.js'])
 );
 check(
-  'registration: §39.6, live, five cards and the sixteen GIDs in order',
+  'registration: §39.6, live, five cards and the eighteen GIDs in order',
   !!entry &&
     entry.chapter === 39 &&
     entry.section === SECTION &&
@@ -510,10 +512,10 @@ const BOXES = [...sources['index.html'].matchAll(/<div class="lean( [a-z]+)?">(.
   en: plain((/<span class="en">(.*?)<\/span>(?=<a data-lean-gid|<\/span>$)/.exec(m[2]) || ['', ''])[1])
 }));
 const GREEN = BOXES.filter((b) => !b.kind);
-check('the panel holds sixteen green boxes in the order of the theorem box, then ARGUED, MODEL and NUM', same(GREEN.map((b) => b.gid), GIDS) && same(BOXES.slice(16).map((b) => b.kind), ['argued', 'model', 'num']) && BOXES.length === 19);
+check('the panel holds eighteen green boxes in the order of the theorem box, then ARGUED, MODEL and NUM', same(GREEN.map((b) => b.gid), GIDS) && same(BOXES.slice(GIDS.length).map((b) => b.kind), ['argued', 'model', 'num']) && BOXES.length === 21);
 // a green box says what the frozen theorem says: no instance of the page, no computed number, no rounding, no drift
 const INSTANCE = /页面|本页|舞台|探针|滑块|取样点|偏差|余量|数值|演示|这里的|相差|实例|手工推导|this page|the page|on the page|stage|probe|slider|\bgap\b|drift|residue|instance|numerical|computes|differ by|derived by hand|≈|\d\.\d|10⁻|整系数|整数系数|integer.coefficient|integer coefficient/i;
-check('green boxes: no instance, number, rounding, drift or remark of the page in any of the sixteen, in either language', GREEN.every((b) => b.zh.length > 30 && b.en.length > 30 && !INSTANCE.test(b.zh) && !INSTANCE.test(b.en)), GREEN.filter((b) => INSTANCE.test(b.zh) || INSTANCE.test(b.en)).map((b) => b.gid + ' ' + (INSTANCE.exec(b.zh) || INSTANCE.exec(b.en))[0]).join(' | '));
+check('green boxes: no instance, number, rounding, drift or remark of the page in any of the eighteen, in either language', GREEN.every((b) => b.zh.length > 30 && b.en.length > 30 && !INSTANCE.test(b.zh) && !INSTANCE.test(b.en)), GREEN.filter((b) => INSTANCE.test(b.zh) || INSTANCE.test(b.en)).map((b) => b.gid + ' ' + (INSTANCE.exec(b.zh) || INSTANCE.exec(b.en))[0]).join(' | '));
 check('green boxes: no mixed inequality', GREEN.every((b) => !mixed(b.zh).length && !mixed(b.en).length));
 {
   // everything the reader sees before the script runs holds no computed number: the box NUM and the spans of the drawer are empty
@@ -857,8 +859,8 @@ check(
       document.querySelectorAll('#basis .lean.argued').length === 1 &&
       document.querySelectorAll('#basis .lean.model').length === 1 &&
       document.querySelectorAll('#basis .lean.num').length === 1 &&
-      document.querySelectorAll('#basis .lean:not(.argued):not(.model):not(.num)').length === 16 &&
-      document.querySelectorAll('#drawerEvidence .lean').length === 19 &&
+      document.querySelectorAll('#basis .lean:not(.argued):not(.model):not(.num)').length === 18 &&
+      document.querySelectorAll('#drawerEvidence .lean').length === 21 &&
       [...document.querySelectorAll('#drawer .sheet > div.zh, #drawer .sheet > div.en')].every((el) => el.querySelector('p.lede') && el.querySelectorAll('ol li b').length === 7 && el.querySelector('p.lede.refs a') && el.querySelectorAll('table.matrix tbody tr').length === 5 && el.querySelectorAll('table.matrix thead th').length === 4)
     );
   })
@@ -957,8 +959,9 @@ for (const lang of ['zh', 'en']) {
     argued.slice(0, 200)
   );
   check(
-    lang + ' ARGUED box: the external formal proof of classical RH and Dirichlet GRH is an external verified fact, not an open conjecture and without a green badge',
-    /Alpöge/.test(argued) && (lang === 'zh' ? argued.includes('外部已核验的形式化事实') && argued.includes('不带绿色标签') : argued.includes('externally verified formal facts') && argued.includes('no green badge')) && !/猜想|conjecture|\bOPEN\b/i.test(argued) && (await page.locator('#basis .lean.argued a[data-lean-gid]').count()) === 0
+    lang + ' ARGUED box credits the original proof of the frozen RH and Dirichlet GRH',
+    /Alpöge/.test(argued) && (lang === 'zh' ? argued.includes('冻结定理') : argued.includes('frozen theorems')) &&
+      (await page.locator('#basis .lean.argued a[data-lean-gid]').count()) === 0
   );
   check(
     lang + ' the RH note links the recommended proof and original records',
@@ -977,9 +980,9 @@ for (const lang of ['zh', 'en']) {
 // each green box as rendered: the frozen statement, its hypotheses and its conclusions, in both languages
 {
   const rendered = await page.evaluate(() => [...document.querySelectorAll('#basis .lean:not(.argued):not(.model):not(.num)')].map((el) => ({ gid: el.querySelector('a[data-lean-gid]').dataset.leanGid, code: el.querySelector('a[data-lean-gid]').textContent, zh: el.querySelector('.zh').textContent.replace(/\s+/g, ' ').trim(), en: el.querySelector('.en').textContent.replace(/\s+/g, ' ').trim() })));
-  check('as rendered the sixteen green boxes are the static ones: the script writes nothing into them', same(rendered.map((b) => [b.gid, b.zh, b.en]), GREEN.map((b) => [b.gid, b.zh.trim(), b.en.trim()])) && rendered.every((b) => b.gid.endsWith('.' + b.code)));
+  check('as rendered the eighteen green boxes are the static ones: the script writes nothing into them', same(rendered.map((b) => [b.gid, b.zh, b.en]), GREEN.map((b) => [b.gid, b.zh.trim(), b.en.trim()])) && rendered.every((b) => b.gid.endsWith('.' + b.code)));
   const copies = await page.evaluate(() => [...document.querySelectorAll('#drawerEvidence .lean:not(.argued):not(.model):not(.num)')].map((el) => [el.querySelector('a[data-lean-gid]').dataset.leanGid, el.querySelector('.zh').textContent.replace(/\s+/g, ' ').trim(), el.querySelector('.en').textContent.replace(/\s+/g, ' ').trim()]));
-  check('the drawer repeats the sixteen boxes in the same order and words', same(copies, rendered.map((b) => [b.gid, b.zh, b.en])));
+  check('the drawer repeats the eighteen boxes in the same order and words', same(copies, rendered.map((b) => [b.gid, b.zh, b.en])));
   for (const [name, zh, en] of [
     ['exists_unitQuaternion_equiv', ['不交换', '链连通', '读数可任意接近 0', '特征秩为 5', '读取完备', '对每个 o ∈ M 存在双射 u', 'u(o) = 1', 'u(tri(x, y, z)) = u(x) u(y)⁻¹ u(z)', 'κ(x, y) = (1 + ⟨u(x), u(y)⟩)/2'], ['noncommutative', 'chain connected', 'readings come arbitrarily close to 0', 'feature rank 5', 'reading complete', 'for every o ∈ M there is a bijection u', 'u(o) = 1', 'u(tri(x, y, z)) = u(x) u(y)⁻¹ u(z)', 'κ(x, y) = (1 + ⟨u(x), u(y)⟩)/2']],
     ['kappa_eq_one_sub_dist_sq', ['对一切单位四元数 a、b', 'κ(a, b) = 1 − dist(a, b)²/4'], ['for all unit quaternions a and b', 'κ(a, b) = 1 − dist(a, b)²/4']],

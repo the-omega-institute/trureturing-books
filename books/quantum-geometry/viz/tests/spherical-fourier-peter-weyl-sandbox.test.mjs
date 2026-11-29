@@ -20,7 +20,7 @@ const CARDS = {
 };
 const IDS = Object.keys(CARDS);
 const [SHELLS, TRIAD, GIBBS, HEAP, BAND] = IDS;
-// the sixteen frozen declarations of thm-ch39-spherical-fourier-peter-weyl-anchors, in order
+// The chapter anchors followed by the frozen RH and Dirichlet GRH.
 const GIDS = [
   'D5/S3/Quantum/Analysis/CompactGroups/MatrixCoefficientDensity.dense_span_unitary_coefficients',
   'D5/S3/Quantum/Analysis/CompactGroups/UnitaryRepresentationKernel.exists_unitaryRep_ker_subset',
@@ -37,7 +37,9 @@ const GIDS = [
   'D5/S3/Analytic/CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction',
   'D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line',
   'D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one',
-  'D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift'
+  'D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift',
+  'D5/S3/Zeros/GRH.riemannHypothesis',
+  'D5/S3/Zeros/GRH.LFunction_eq_zero_re'
 ];
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const near = (a, b, tol = 1e-9) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= tol;
@@ -289,8 +291,8 @@ check('the two lenses are named as specified', html.includes('ℱ<sub>Ω</sub> T
 check('five cards in order', same([...html.matchAll(/data-preset="([^"]+)"/g)].map((m) => m[1]), IDS));
 const BOXES = [...html.matchAll(/<div class="lean( [a-z]+)?">(.*?)<\/div>\n/g)].map((m) => ({ kind: (m[1] || '').trim(), body: m[2], gids: [...m[2].matchAll(/data-lean-gid="([^"]+)"/g)].map((g) => g[1]) }));
 const green = BOXES.filter((b) => !b.kind);
-check('sixteen green boxes, one per frozen declaration, in the order of the theorem', green.length === 16 && same(green.map((b) => b.gids), GIDS.map((g) => [g])), JSON.stringify(green.map((b) => b.gids)));
-check('RH and Dirichlet GRH stand in one ARGUED box, without a Lean link; no green box speaks of them', BOXES.filter((b) => b.kind === 'argued' && /Alpöge/.test(b.body) && /DirichletLZerosOnLine/.test(b.body) && !b.gids.length).length === 1 && green.every((b) => !/Alpöge|DirichletLZerosOnLine/.test(b.body)));
+check('green boxes, one per frozen declaration, in registry order', green.length === GIDS.length && same(green.map((b) => b.gids), GIDS.map((g) => [g])), JSON.stringify(green.map((b) => b.gids)));
+check('the proof provenance credits Alpöge and the frozen RH and Dirichlet GRH have separate Lean links', BOXES.filter((b) => b.kind === 'argued' && /Alpöge/.test(b.body) && !b.gids.length).length === 1 && same(green.slice(-2).map((b) => b.gids), GIDS.slice(-2).map((gid) => [gid])));
 check('red only for the open frontier: one OPEN box with Grand RH and ERH, no Lean link', BOXES.filter((b) => b.kind === 'open').length === 1 && BOXES.filter((b) => b.kind === 'open').every((b) => /Grand RH/.test(b.body) && /ERH/.test(b.body) && !b.gids.length) && !/\bvar\(--(red|warn)\)/.test(sources['style.css']));
 check('the MODEL box names the temporal triad, the register 𝒦₀ → τ, the horizon ℋ½ and ℓ ⋆ σ ⋆ r', BOXES.some((b) => b.kind === 'model' && /𝒦<sub>0<\/sub>/.test(b.body) && /ℋ<sub>1\/2<\/sub>/.test(b.body) && /ℓ ⋆ σ ⋆ r/.test(b.body) && /past scalar trace anchor/.test(b.body)));
 check('amber is kept for the current choice in the style sheet', (sources['style.css'].match(/var\(--amber\)/g) || []).length >= 3 && !/\.lean[^{]*\{[^}]*--amber/.test(sources['style.css']));
