@@ -45,6 +45,20 @@ $$
 
 :::
 
+The shortest native arc sets the axis angle $v$. How short can the edges be if changing their transport is to shift the two scalar clock phases? Fix the background edge transports at unit charge, allow rephasing at every vertex, and let $D$ bound the squared chord length of any edge that can be changed. Vertex phases cancel in the phase product around a cycle. For $D<372$ neither clock can shift (the shortest chords have squared length $12$). For $372\le D<724$ the two clocks must shift by the same angle, which can be chosen freely, and for $D\ge724$ they can shift independently. At the same unit charge, the two positive zeta zeros used in [Chapter 7](ch07-chiral-three-generations.md) give unequal clock shifts, so the minimum bound is $724$ and at that bound exactly $42$ undirected shell edges need to change in an optimal realization. [Cycles and the minimum number of edge changes](https://github.com/the-omega-institute/trureturing-experiments/blob/78d69c0ea72a7e4e1b8b63562031d5bf35e5e655/experiments/ch39-omega-research/replay/%E5%8D%81%E4%B9%9D%E7%82%B9%E5%A3%B3%E4%B8%A4%E9%92%9F%E8%81%94%E7%BB%9C%E7%9A%84%E5%B1%80%E9%83%A8%E5%BC%A6%E9%95%BF%E9%98%88%E5%80%BC.md)
+
+**Edge changes at the critical chord length (hand derivation, `ARGUED`).** The minimum can also be computed for every target pair of clock shifts. Write $\alpha,\beta$ for the shifts on the $724$ and $804$ edge classes, and put $\delta=\alpha-\beta$. Angles are taken modulo $2\pi$. At the bound $D=724$, the exact counts are
+
+| Target condition | Fewest undirected edge changes |
+| --- | ---: |
+| $\beta=\delta=0$ | $0$ |
+| $\beta=0$ and $\delta\ne0$ | $6$ |
+| $\delta=0$ and $\beta\ne0$ | $36$ |
+| $\beta=\delta=\pi$ | $40$ |
+| All other points with both $\beta$ and $\delta$ nonzero | $42$ |
+
+At the double half turn, bundles between the three main components favor a half turn between their endpoints. Giving exactly one main component that phase saves more edges there than it costs on edges to the singletons, lowering the optimum from $42$ to $40$. For the Chapter 7 up-sector zero $2\,345\,666$ and down-sector zero $964\,890$, the shift from down to up gives $\beta\approx0.09687$ and $\delta\approx2.93212$ radians. These values select the $42$-edge row. [Counting argument in Appendix A.5](appendix-a.md#sec-ou-appa-clock-bundle-count)
+
 Look closely at the commutator defect $E = 1 + 2xyz - x^2 - y^2 - z^2$: it is no ad hoc polynomial, but the $3 \times 3$ Bargmann–Gram determinant of the three comparison anchors $(1, U, V)$. Whenever the two imaginary axes pull apart from collinearity, $E > 0$ registers the non-vanishing squared bivector area and the constant unit sectional curvature $K \equiv +1$ of $S^3$. The following Lean 4 frozen theorem establishes both geometric laws directly in exact integer and rational arithmetic:
 
 ::: {.theorem #thm-ou-ch02-bargmann-gram title="Nonnegativity of the Three-Anchor Bargmann–Gram Determinant and Unit Sectional Curvature" lean="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.lieTriple_unit_sectional_curvature"}
@@ -133,7 +147,7 @@ Let $G$ be a compact topological group equipped with a finite left-invariant Haa
 For fixed $v \in V$ and $\psi \in W^*$, define the intertwiner $T(w) := \int_G \psi(\sigma(g^{-1})w)\,\rho(g)v\,d\mu(g)$. Left invariance of $\mu$ implies $\rho(h)T(w) = T(\sigma(h)w)$ for all $h \in G$. In part 1, Schur's lemma forces $T = 0$ because $\rho$ and $\sigma$ are irreducible and inequivalent, so applying $\varphi$ gives zero. In part 2, Schur's lemma over $\mathbb{C}$ forces $T = c\,I_V$ for a scalar $c \in \mathbb{C}$; taking the trace of both sides and using $\operatorname{Tr}(\rho(g)\circ (v\otimes\psi)\circ\rho(g^{-1})) = \psi(v)$ yields $c\,\dim_{\mathbb{C}} V = \mu(G)\,\psi(v)$, and evaluating $\varphi(T(w))$ gives the stated formula. The full proof is checked by the Lean kernel.
 :::
 
-Now watch how the four-angle selection rule of [@def-ou-ch02-dual-clocks] turns actual Riemann zeros into exact Haar samples (`ARGUED / EXT-LEAN`; see the [gauge-integration study](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-%E9%9B%B6%E7%82%B9%E4%B8%8E%E6%A0%87%E5%87%86%E6%A8%A1%E5%9E%8B%E8%A7%84%E8%8C%83%E7%BE%A4%E7%A7%AF%E5%88%86.md)):
+The four-angle rule of [@def-ou-ch02-dual-clocks] selects positive zeta zeros whose unweighted averages converge to Haar integrals (`ARGUED`, see the [gauge-integration study](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-%E9%9B%B6%E7%82%B9%E4%B8%8E%E6%A0%87%E5%87%86%E6%A8%A1%E5%9E%8B%E8%A7%84%E8%8C%83%E7%BE%A4%E7%A7%AF%E5%88%86.md)):
 
 1. **Constant Haar volume density on the $(x, y, z)$ body:** For two independent Haar-random unit quaternions $U, V$, each scalar part has semicircle density $\frac{2}{\pi}\sqrt{1 - x^2}\,dx$; given $x$ and $y$, the two unit imaginary axes are independent and uniform on $S^2$, so their inner product $\cos\psi$ is uniform on $[-1, 1]$. Under $z = xy + \sqrt{(1-x^2)(1-y^2)}\cos\psi$, the square-root factors cancel completely, leaving a **constant volume density $2/\pi^2$** over the entire admissible convex body!
 2. **Optimal relative density $1/(2\pi)$:** When $p, q, v$ are uniform angles, $x = \cos p$, $y = \cos q$, and $\cos v$ follow arcsine laws. Converting them to the constant Haar density requires the normalized Jacobian weight
@@ -142,7 +156,19 @@ Now watch how the four-angle selection rule of [@def-ou-ch02-dual-clocks] turns 
    w(p, q, v) = 2\pi\sin^2 p\,\sin^2 q\,|\sin v| = 2\pi\sqrt{1 - x^2}\sqrt{1 - y^2}\sqrt{E}.
    $$
 
-   The fourth independent chord angle $u = \{\theta_{200}\gamma / (2\pi)\}$ converts this weight into a parameter-free rejection threshold: $u < w/(2\pi) = \sin^2 p\,\sin^2 q\,|\sin v|$. Under classical RH (`EXT-LEAN`), Landau's explicit formula yields $\sum_{0 < \gamma \le T} e^{i\lambda\gamma} = O_\lambda(T) = o(N(T))$ for every fixed real $\lambda \neq 0$. By Weyl's criterion, all $22$ rationally independent shell phases jointly equidistribute on $\mathbb{T}^{22}$; because the selection boundary has measure zero, the selected subsequence has **exact relative density**
+   The fourth independent chord angle $u = \{\theta_{200}\gamma / (2\pi)\}$ converts this weight into a parameter-free rejection threshold: $u < w/(2\pi) = \sin^2 p\,\sin^2 q\,|\sin v|$. For a fixed nonzero integer Fourier mode, let $\lambda$ be its dot product with the [shell frequency basis](ch01-behrend-shell-and-frequencies.md#sec-ou-1-2), measured in radians. Linear independence over $\mathbb{Q}$ gives $\lambda\ne0$. The number $e^{i\lambda}$ is a product of integer powers of the algebraic arc phases. Hence $X=e^{|\lambda|}$ is transcendental. If $X$ were algebraic, the Gelfond–Schneider theorem would make the power $X^i=e^{i|\lambda|}$, taken using the real logarithm, transcendental. This value equals $e^{i\lambda}$ or its inverse, both algebraic. The prime-power main term in Landau's formula therefore vanishes. [Gelfond's paper, p. 630](https://www.mathnet.ru/eng/im4924)
+
+   Write $W_X(T)=\sum_{0<\gamma\le T}X^\rho$ and $S_\lambda(T)=\sum_{0<\gamma\le T}e^{i\lambda\gamma}$, where $\rho=\beta+i\gamma$ runs over nontrivial zeros through the upper endpoint, counted with multiplicity. For fixed $\lambda$, Landau's formula gives $W_X(T)=O_\lambda(\log T)$. Applying [@thm-ou-ch07-zeta-density-transfer] with Selberg's zero-density estimate bounds the difference between $W_X(T)/\sqrt X$ and $S_{|\lambda|}(T)$ by $O_\lambda(T/\log T)$. Thus $S_\lambda(T)=O_\lambda(T/\log T)$ unconditionally, with negative frequencies handled by conjugation. Under RH, $W_X(T)/\sqrt X=S_{|\lambda|}(T)$, giving the sharper ordinate bound $O_\lambda(\log T)$. [Ford and Zaharescu, equations (1.1), (1.6), (3.8) and Lemma 2](https://arxiv.org/pdf/math/0405459v2) · [External formalization of RH](ch03-riemann-zeros-fejer-and-landau.md)
+
+   Recovering the zero count from the hard-cutoff sum gives a logarithmic lower bound. Put $M(U)=\sup_{U\le t\le 2U}|S_\lambda(t)|$. Stieltjes integration by parts with $e^{-i\lambda t}$ and the step function $S_\lambda(t)$ on $(U,2U]$ writes the zero count $N(2U)-N(U)$ as two endpoint terms and an integral, whose sum has magnitude at most $(2+|\lambda|U)M(U)$. By the Riemann–von Mangoldt formula, $N(2U)-N(U)\sim U\log U/(2\pi)$, so
+
+   $$
+   \liminf_{U\to\infty}\frac{M(U)}{\log U}\ge\frac{1}{2\pi|\lambda|}.
+   $$
+
+   For $W_X$, the same integration by parts gives $\sum_{U<\gamma\le2U}X^\beta$ on the left. Each pair reflected at the same height contributes $X^\beta+X^{1-\beta}\ge2\sqrt X$, and each zero on the critical line contributes $\sqrt X$. The analogous lower bound has constant at least $\sqrt X/(2\pi|\lambda|)$. This makes the logarithmic order sharp for $W_X$ unconditionally and for $S_\lambda$ under RH.
+
+   Dividing each fixed nonzero mode sum by $N(T)$ gives joint equidistribution on $\mathbb{T}^{22}$ by Weyl's criterion. The boundary of the selection region lies in the seam of the threshold coordinate and the graph of the continuous threshold, both of measure zero. Integrating the threshold gives the subsequence **exact relative density**
 
    $$
    \rho_{\max} = \frac{1}{2\pi} \approx 0.159154943091895\ldots
@@ -164,13 +190,15 @@ Now watch how the four-angle selection rule of [@def-ou-ch02-dual-clocks] turns 
 | $1$ | $0.95054808840\ldots$ | $0.12584254589\ldots$ |
 | $2$ | $0.99752136036\ldots$ | $0.15720164049\ldots$ |
 
+The value $1/(2\pi)$ is an asymptotic relative density as the height cutoff tends to infinity. In the supremum metric the volume within $r$ of the acceptance boundary is at most $(6+16/\pi)r$, with equality to first order as $r$ tends to zero. This boundary layer controls the mean error when finitely many Fourier modes are used to bracket the window. [Appendix C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums) At a specified height one can check the window condition zero by zero and bound the remaining tail by the full spectrum. Chapter 12 uses this method to bound the inverse-square weighted clock reading at $H=100$ and derives its signed first-order bias averaged over logarithmic cutoff heights ([@rem-ou-ch12-windowed-rate], [@prob-ou-ch12-windowed-haar-rate]).
+
 ## 2.4 Splitting Primes on the Shortest Arc and Area-Law Density Collapse {#sec-ou-2-4}
 
 Twenty-two frequencies suffice for two Standard Model group elements. To integrate over an arbitrarily large finite lattice gauge graph, must we abandon the 19-point shell?
 
 No—**the single shortest native arc $d^2 = 12$ between $P = (11, 11, 25)$ and $Q = (13, 13, 23)$ already contains infinitely many new rational subdivision angles $\mathbb{Q}$-linearly independent of one another and of all $22$ original frequencies** (`ARGUED / CERT`).
 
-The construction is a miniature gem of algebraic number theory. In the symmetry plane $x_1 = x_2$, represent shell points by $z + x\sqrt{-2}$ with norm $z^2 + 2x^2 = 867$. The ring $\mathbb{Z}[\sqrt{-2}]$ is norm-Euclidean (nearest-integer rounding leaves remainder norm at most $1/4 + 2/4 = 3/4 < 1$). Pick any $m$ rational primes $p_j \equiv 1 \pmod 8$ ($p_j \neq 17$); every such prime splits in $\mathbb{Z}[\sqrt{-2}]$ as $p_j = \pi_j \bar{\pi}_j$. For any mesh cap $h > 0$, set $K = \lceil 4\pi\max(m, h^{-1})/\theta_{12}\rceil$. By Dirichlet pigeonhole approximation on the circle, there exist nonzero integers $|k_j| \le K$ such that each unit-norm rational phase $(\pi_j / \bar{\pi}_j)^{k_j}$ has positive argument at most $2\pi/K$, summing to at most $\theta_{12}/2$ so every rotated rational point stays strictly inside the arc $PQ$. Because the denominators of the original $22$ shell phases involve only the primes $2, 3, 17$, each new phase $(\pi_j / \bar{\pi}_j)^{k_j}$ has valuation $+k_j$ at $(\pi_j)$, $-k_j$ at $(\bar{\pi}_j)$, and zero at every other prime ideal; testing one prime ideal $(\pi_j)$ above each distinct rational prime $p_j$ therefore forces full $\mathbb{Q}$-linear independence! Recursively choosing infinitely many splitting primes supplies a countable independent frequency table capable of generating product Haar measures on any finite lattice graph. The exact integer coordinate cost is nevertheless steep: for $m = 12$ and $h = 0.01$, the $12$ new segments consume just $2.30222\%$ of the arc $PQ$, yet clearing denominators demands a common integer scale factor with **$360{,}297$ decimal digits**.
+The construction is a miniature gem of algebraic number theory. In the symmetry plane $x_1 = x_2$, represent shell points by $z + x\sqrt{-2}$ with norm $z^2 + 2x^2 = 867$. The ring $\mathbb{Z}[\sqrt{-2}]$ is norm-Euclidean (nearest-integer rounding leaves remainder norm at most $1/4 + 2/4 = 3/4 < 1$). Pick any $m$ rational primes $p_j \equiv 1 \pmod 8$ ($p_j \neq 17$); every such prime splits in $\mathbb{Z}[\sqrt{-2}]$ as $p_j = \pi_j \bar{\pi}_j$. For any mesh cap $h > 0$, set $K = \lceil 4\pi\max(m, h^{-1})/\theta_{12}\rceil$. By Dirichlet pigeonhole approximation on the circle, there exist nonzero integers $|k_j| \le K$ such that each unit-norm rational phase $(\pi_j / \bar{\pi}_j)^{k_j}$ has positive argument at most $2\pi/K$, summing to at most $\theta_{12}/2$ so every rotated rational point stays strictly inside the arc $PQ$. Because the denominators of the original $22$ shell phases involve only the primes $2, 3, 17$, each new phase $(\pi_j / \bar{\pi}_j)^{k_j}$ has valuation $+k_j$ at $(\pi_j)$, $-k_j$ at $(\bar{\pi}_j)$, and zero at every other prime ideal; testing one prime ideal $(\pi_j)$ above each distinct rational prime $p_j$ therefore forces full $\mathbb{Q}$-linear independence! Recursively choosing infinitely many splitting primes supplies a countable independent frequency table capable of generating product Haar measures on any finite lattice graph. For each fixed finite set of angles, integer modes still have algebraic phases, so the unconditional equidistribution argument of Section 2.3 applies. The exact integer coordinate cost is nevertheless steep: for $m = 12$ and $h = 0.01$, the $12$ new segments consume just $2.30222\%$ of the arc $PQ$, yet clearing denominators demands a common integer scale factor with **$360{,}297$ decimal digits**.
 
 A far sharper physical boundary emerges when we impose an **interacting two-dimensional heat-kernel area law** on a disk tiled by $N$ equal-area plaquettes of total heat time $t$, with normalized plaquette weight $\prod_{f=1}^N K_{t/N}(g_f)$:
 
@@ -180,20 +208,20 @@ A far sharper physical boundary emerges when we impose an **interacting two-dime
   \log \rho_N \;=\; -\frac{3}{2} N\log N \;+\; N\log\!\left(\frac{4t^{3/2}}{\sqrt{\pi}}\right) \;-\; t \;+\; o(1).
   $$
 
-  As $N \to \infty$, the surviving zero density plunges like $N^{-3N/2}$: **no positive-density zero subsequence can simultaneously realize arbitrarily fine interacting marginals on fixed Haar coordinates** (`ARGUED`).
+  As $N \to \infty$, the surviving zero density plunges at leading logarithmic scale like $N^{-3N/2}$ (with the explicit exponential prefactor $e^{N\log(4t^{3/2}/\sqrt{\pi}) - t}$ above): **no positive-density zero subsequence can simultaneously realize arbitrarily fine interacting marginals on fixed Haar coordinates** (`ARGUED`).
 - **Conditional heat-kernel subdivision preserves the area law zero by zero:** Conversely, encoding the area action directly into the map from new independent angles to sub-plaquettes—sampling the root plaquette from $K_t(g)\,dg$ and subdividing any face of heat time $s + s'$ using three fresh angles drawn from the exact conditional law
 
   $$
   h \sim \frac{K_s(h)\,K_{s'}(h^{-1}g)}{K_{s+s'}(g)}\,dh, \qquad (g_1, g_2) = (h,\; h^{-1}g)
   $$
 
-  —preserves the exact convolution law, enforces $g_1 g_2 = g$ **at every single zero**, yields consistent cylinder laws across all finite dyadic subdivisions, and reproduces the exact Wilson-loop area law $e^{-n(n+2)\tau A}$ in every irreducible representation $n$. Honestly stated, however, RH and integer arcs furnish only the deterministic sampler; the string tension $\tau$ and the 2D lattice action remain external inputs (`MODEL`).
+  —preserves the exact convolution law, enforces $g_1 g_2 = g$ **at every single zero**, yields consistent cylinder laws across all finite dyadic subdivisions, and reproduces the exact Wilson-loop area law $e^{-n(n+2)\tau A}$ in every irreducible representation $n$. The zeros and these algebraic phases provide the deterministic unweighted sampler. The string tension $\tau$ and the 2D lattice action remain external inputs (`MODEL`).
 
 ## 2.5 Finite Wilson Diffusion Criteria: Testing $D = 0$ Unification Against $1\,\mathrm{TeV}$ Inputs {#sec-ou-2-5}
 
 We close this chapter by testing how finitely many Wilson-loop observables constrain unification dynamics on the quotient group $G = (\mathrm{U}(1)\times\mathrm{SU}(2)\times\mathrm{SU}(3))/\mathbb{Z}_6$ (with integer hypercharge $q = 6Y$). Consider any conjugation- and inversion-invariant convolution semigroup of plaquette distributions converging weakly to the identity as area $A \downarrow 0$. Every irreducible representation $R$ obeys $W_R(A) = \exp(-A\lambda_R)$.
 
-Take the faithful quark doublet $Q = (q = 1, \mathbf{2}, \mathbf{3})$ ($\dim Q = 6$), write $\phi_Q := \operatorname{Re}\operatorname{tr} Q / 6$, and inspect the fourth-order test function $f := (1 - \phi_Q)^2$, which vanishes solely at the identity up to third order. Decomposing $Q \otimes Q$ and $Q \otimes \bar{Q}$ into their eight irreducible summands yields the nonnegative **jump-defect functional** (`ARGUED`):
+Take the faithful quark doublet $Q = (q = 1, \mathbf{2}, \mathbf{3})$ ($\dim Q = 6$), write $\phi_Q := \operatorname{Re}\operatorname{tr} Q / 6$, and inspect the fourth-order test function $f := (1 - \phi_Q)^2$, which is strictly positive off the identity and whose derivatives through order three vanish at the identity. Decomposing $Q \otimes Q$ and $Q \otimes \bar{Q}$ into their eight irreducible summands yields the nonnegative **jump-defect functional** (`ARGUED`):
 
 $$
 D \;:=\; \lim_{a \downarrow 0} \frac{\mathbb{E}_a[f]}{a} \;=\; 2\lambda_Q - \frac{1}{72}\sum_{R \subset Q\otimes Q\text{ or }Q\otimes\bar{Q}} (\dim R)\,\lambda_R \;\ge\; 0.
@@ -208,26 +236,32 @@ This single finite combination acts as a precision stethoscope for gauge dynamic
    $$
 
    Conversely, any jump measure $\nu$ gives $D = \int f\,d\nu$ and bounds jumps of Hilbert–Schmidt amplitude $\|Q(g) - I\|_{\mathrm{HS}} \ge u$ by at most $144 D / u^4$.
-2. **Finite Wilson unification identities vs. $1\,\mathrm{TeV}$ experimental inputs:** Let $C, W, e$ denote the hypercharge-zero color adjoint, the hypercharge-zero weak adjoint, and the $q = 6$ singlet lepton, whose decay rates are $3a_3$, $2a_2$, and $36a_Y$. Under the canonical normalization $g_1^2 = \frac{5}{3}g_Y^2$, equal gauge couplings correspond to $a_Y : a_2 : a_3 = 1/60 : 1 : 1$. Under $D = 0$, **coupling unification is therefore equivalent to two parameter-free Wilson identities**:
+2. **Finite Wilson unification identities vs. $1\,\mathrm{TeV}$ running-coupling inputs:** Let $C, W, e$ denote the hypercharge-zero color adjoint, the hypercharge-zero weak adjoint, and the $q = 6$ singlet lepton, whose decay rates are $3a_3$, $2a_2$, and $36a_Y$. Under the canonical normalization $g_1^2 = \frac{5}{3}g_Y^2$, equal gauge couplings correspond to $a_Y : a_2 : a_3 = 1/60 : 1 : 1$. Under $D = 0$ and $\lambda_W > 0$ (excluding the trivial semigroup, where both power identities hold with undefined ratios), **coupling unification is equivalent to two parameter-free Wilson identities**:
 
    $$
    W_C(A)^2 = W_W(A)^3, \qquad W_e(A)^{10} = W_W(A)^3 \qquad \Longleftrightarrow \qquad \frac{\lambda_C}{\lambda_W} = 1.5, \quad \frac{\lambda_e}{\lambda_W} = 0.3.
    $$
 
-   Plug the actual $1\,\mathrm{TeV}$ Standard Model couplings directly into this two-dimensional heat-diffusion ansatz and the verdict is immediate:
+   Plugging the $1\,\mathrm{TeV}$ Standard Model running-coupling input pair directly into this two-dimensional heat-diffusion ansatz gives
 
    $$
    \frac{\lambda_C}{\lambda_W} \approx 4.1259\;\;(4.12589\ldots), \qquad \frac{\lambda_e}{\lambda_W} \approx 0.1610\;\;(0.160993\ldots),
    $$
 
-   far outside $(1.5,\; 0.3)$! The Haar integrator itself lets $(a_Y, a_2, a_3)$ vary freely; it never hands us high-scale unification for free, nor can it replace four-dimensional renormalization-group running (the subject of [Volume II](ch04-gauge-crossings-and-monotone-barriers.md)).
-3. **A sharp color-weak correlation bound:** Letting $CW$ denote the outer tensor product of the color and weak adjoints, the elementary inequality $(1 - u^2)(1 - v^2) \le (1 - uv)^2$ yields $(1 - \phi_C)(1 - \phi_W) \le \frac{3}{2}(1 - \phi_Q)^2$ and hence
+   far outside $(1.5,\; 0.3)$! The Haar integrator itself lets $(a_Y, a_2, a_3)$ vary freely; it never hands us high-scale unification for free, nor can it replace four-dimensional renormalization-group running (the subject of [Volume II](ch04-gauge-crossings-and-monotone-barriers.md)). Moreover, when pure jumps or unified bare diffusion ($a \ge 0$, $a_Y : a_2 : a_3 = 1/60 : 1 : 1$) are allowed at these fixed $1\,\mathrm{TeV}$ ratios (normalized to $\lambda_W = 1$), separate small axial jumps drive the jump defect arbitrarily close to zero while keeping $D > 0$: $D_{\inf} = 0$ is **unattained** (tracking issue `#2646`).
+3. **Sharp color-weak correlation cone and exact equality classification (`ARGUED`):** Letting $CW$ denote the outer tensor product of the color and weak adjoints and setting $K := \lambda_C + \lambda_W - \lambda_{CW}$, $u := |\operatorname{tr}_3|/3$, $v := |\cos\alpha|$, and $h := \phi_Q$, the exact pointwise identity
 
    $$
-   0 \;\le\; \lambda_C + \lambda_W - \lambda_{CW} \;\le\; \frac{3}{2} D,
+   (1 - h)^2 - (1 - u^2)(1 - v^2) \;=\; (u - v)^2 + (uv - h)(2 - h - uv) \;\ge\; 0
    $$
 
-   with the constant $3/2$ attained exactly by compound Poisson jumps on the zero-fundamental-trace conjugacy classes.
+   proves $(1 - \phi_C)(1 - \phi_W) \le \frac{3}{2}(1 - \phi_Q)^2$ and shows that the projected joint cone in $(C, W, K, D)$ is the exact four-ray simplicial cone generated by $(1,0,0,0)$, $(0,1,0,0)$, $(0,0,0,1)$, and $(9/8, 4/3, 3/2, 1)$:
+
+   $$
+   K \;\ge\; 0, \qquad C \;\ge\; \frac{3}{4}K, \qquad W \;\ge\; \frac{8}{9}K, \qquad D \;\ge\; \frac{2}{3}K.
+   $$
+
+   The constant $3/2$ in $K \le \frac{3}{2}D$ is saturated **if and only if** the Lévy measure $\nu$ is supported almost everywhere on the phase-aligned equal-magnitude classes $u = v$ and $h = uv$ off the identity (with arbitrary bare Gaussian diffusion permitted, and even infinite-activity aligned measures allowed—not solely zero-fundamental-trace compound Poisson jumps: for instance, $\theta = 0$, $\cos\alpha = 1/2$, $\cos\beta = 1/4$ with color lift $\operatorname{diag}(1, e^{i\beta}, e^{-i\beta})$ has nonzero fundamental traces $1$ and $3/2$, lepton rate $0$, and $C = 27/32, W = 1, K = 27/32, D = 9/16 = \frac{2}{3}K$). At the fixed $1\,\mathrm{TeV}$ ratios ($\lambda_W = 1$), both pure jumps and unified bare diffusion ($a \ge 0$) realize precisely $0 \le K \le 9/8$ with strict inequality $D > \frac{2}{3}K$ (equality would force $C/W \le 3/2$; $K = 9/8$ forces $a = 0$, while $D \downarrow \frac{2}{3}K$ remains sharp; tracking issue `#2646`).
 
 ::: {.example #ex-ou-ch02-commutator-and-wilson title="Hand Check of D = 0 on the Eight-Summand Quark Decomposition"}
 Substitute the quadratic Casimir law $\lambda_{q,j;p,r}$ directly into $D$ to verify exact cancellation across all three gauge factors. For the quark doublet $Q = (1, \frac{1}{2}; 1, 0)$, we have $\lambda_Q = a_Y + \frac{3}{4}a_2 + \frac{4}{3}a_3$, so $2\lambda_Q = 2a_Y + \frac{3}{2}a_2 + \frac{8}{3}a_3$. Meanwhile $Q \otimes Q$ splits into $(q = 2,\; \mathbf{1}\oplus\mathbf{3},\; \bar{\mathbf{3}}\oplus\mathbf{6})$ (dimensions $3 + 6 + 9 + 18 = 36$) and $Q \otimes \bar{Q}$ splits into $(q = 0,\; \mathbf{1}\oplus\mathbf{3},\; \mathbf{1}\oplus\mathbf{8})$ (dimensions $1 + 8 + 3 + 24 = 36$), totaling $72$. Averaging sector by sector:
@@ -236,10 +270,12 @@ Substitute the quadratic Casimir law $\lambda_{q,j;p,r}$ directly into $D$ to ve
 - **$a_2$ sector:** weak triplets ($j(j+1) = 2$) total $(9 + 18) + (3 + 24) = 54$ dimensions, giving $\frac{54 \times 2}{72} = \frac{3}{2}$;
 - **$a_3$ sector:** color Casimirs are $0$ ($\mathbf{1}$), $\frac{4}{3}$ ($\bar{\mathbf{3}}$, dim $12$), $\frac{10}{3}$ ($\mathbf{6}$, dim $24$), and $3$ ($\mathbf{8}$, dim $32$), giving $\frac{12\cdot(4/3) + 24\cdot(10/3) + 32\cdot 3}{72} = \frac{16 + 80 + 96}{72} = \frac{192}{72} = \frac{8}{3}$.
 
-All three coefficients match $2\lambda_Q$ identically, so $D \equiv 0$; any non-local jump measure pushes $D$ strictly positive.
+All three coefficients match $2\lambda_Q$ identically, so $D \equiv 0$; every nonzero Lévy measure pushes $D$ strictly positive.
 :::
 
 We have seen how dual quaternion clocks and $22$ independent shell frequencies turn Riemann zeros into a non-commutative spectral probe and an optimal Standard Model Haar integrator.
+
+The film below derives the limiting density using RH. Section 2.3 gives an unconditional derivation of the same density.
 
 ::: {.film src="two-quaternion-clocks"}
 **Two quaternion clocks: the commutator defect, the Gram body, Hurwitz words and zeros as dice (2 min 48 s).** The cyan axis of $U = (1 + 2i)/\sqrt{5}$ and the magenta axis of $V = (1 + 2j)/\sqrt{5}$ span a white parallelogram, and the amber normal $u \times v$ marks the commutator defect $E = 16/25$; the ledger shows $x = y = 1/\sqrt{5}$, $z = 1/5$ and $|UV - VU|^2 = 4E = 64/25$ (computed on screen). The cyan wireframe is the admissible $(x, y, z)$ body, its skin $E = 0$ is where the clocks commute, and the amber dot is the sample; the green labels are the nonnegative three-anchor Gram determinant and the Lie-triple curvature identity ([@thm-ou-ch02-bargmann-gram]), with the worked values $16/25$ and $16$ computed on screen. The dots on the sphere are the images of the $x$-axis under the $186$ reduced Hurwitz words of length at most $3$, whose $186$ frames are all distinct (computed on screen); the green label is adjoint injectivity of reduced words ([@thm-ou-ch02-free-group-f3]). The violet panels are inverse spectral uniqueness and the doubling of the spectrum exactly when $E = 0$ (written argument); the closed-walk triangles and the shell ring are schematic, and the cyan panel is the three-probe interval certificate $\operatorname{Lip}_\infty \le 0.331$. The bar chart shows the first $128$ positive Riemann zeros: cyan bars of height $\sin^2 p\,\sin^2 q\,|\sin v|$, amber dots at $u$, and $16$ kept zeros beginning $8, 15, 28, 31, 38, 50$ (computed on screen); the limit density $1/(2\pi)$ in the violet panel rests on classical RH, an external Lean proof. The $22$ frequency tiles split $4 + 2 + 16$; the green labels are Schur orthogonality ([@thm-ou-ch02-schur-orthogonality]), from which the commutator character averages $1/(n+1)$ are argued and then recomputed exactly for $n = 0, 1, 2, 3$; the closing violet strip repeats that the zeros give a sampler, while couplings and lattice actions remain inputs (`MODEL`).

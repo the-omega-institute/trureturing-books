@@ -15,11 +15,11 @@ Inside this bare kernel there is no Cantorian "completed infinite bag" pre-popul
 
 Where, then, do the three standard axioms of classical formalization enter? They arrive through three seemingly convenient classical shortcuts:
 
-1. **Non-constructive Choice (`Classical.choice`)**: extracts a data element from a mere proof that a type is nonempty without giving an algorithm to construct it. Once a definition touches `Classical.choice`, no executable machine code can be extracted from it; `noncomputable` spreads through downstream definitions and kernel reflection stalls.
+1. **Non-constructive Choice (`Classical.choice`)**: extracts a data element from a mere proof that a type is nonempty without giving an algorithm to construct it. A computation that needs this witness as data has no implementation for that step. A use of choice confined to an erased proof can leave the computed value executable.
 2. **Quotient soundness (`Quot.sound`)**: collapses an equivalence relation into a new type so that equivalent representations become propositionally equal even when computation has no canonical normal form. Defining real numbers as equivalence classes of rational Cauchy sequences pulls both `Quot.sound` and `Classical.choice` straight into the foundation.
 3. **Propositional extensionality (`propext`)**: identifies logically equivalent propositions. Though gentler computationally than `Classical.choice`, it remains an external axiom outside bare CIC reduction.
 
-One subtle trap deserves early warning: even without importing `Mathlib`, standard-library types that bundle proof fields inside data—such as a proof-carrying rational type `Rat`—can quietly pull in `propext`, `Quot.sound`, or `Classical.choice` during arithmetic operations. In the zero-axiom libraries `OmegaInit` and `OmegaMath`, we therefore start inside a bare `prelude` environment, building inductive naturals, signed integers, and exact fraction types carrying an explicit zero-denominator `undefined` branch (`Omega.Ratio` and `Omega.IntRatio`) or canonically normalized pure-data tuples. Everything rests on **constructive decidable equality (`DecidableEq`)**: for any two values $a$ and $b$, a terminating decision procedure yields either a proof of $a = b$ or a refutation of $a = b$.
+One subtle trap deserves early warning: even without importing `Mathlib`, standard-library types that bundle proof fields inside data—such as a proof-carrying rational type `Rat`—can quietly pull in `propext`, `Quot.sound`, or `Classical.choice` during arithmetic operations. In the zero-axiom arithmetic of `OmegaInit` and `OmegaMath`, we therefore start inside a bare `prelude` environment, building inductive naturals, signed integers, and exact fraction types carrying an explicit zero-denominator `undefined` branch (`Omega.Ratio` and `Omega.IntRatio`) or canonically normalized pure-data tuples. Everything rests on **constructive decidable equality (`DecidableEq`)**: for any two values $a$ and $b$, a terminating decision procedure yields either a proof of $a = b$ or a refutation of $a = b$.
 
 ::: {.definition #def-ch01-zero-axiom-core title="Zero-Axiom Bare CIC Core and Decidable Equality"}
 A formal module belongs to the **zero-axiom bare CIC core** if the transitive axiom closure of every definition and theorem in it is empty—depending neither on `propext`, `Classical.choice`, `Quot.sound`, nor on any custom `axiom`—and every type check and equality verification proceeds solely by dependent typing and $\beta\delta\iota\zeta$-reduction. A type $T$ carries **constructive decidable equality** (`DecidableEq`) if there is a computable procedure that, given any $a, b : T$, returns either a proof term witnessing $a = b$ or a refutation term witnessing $(a = b) \to \mathrm{False}$.
@@ -104,7 +104,7 @@ Let $\mathcal{M}$ be a nonempty type equipped with a ternary comparison transpor
    and the carrier locks onto the minimal nontrivial degrees of freedom and minimal feature rank compatible with Laws I and II.
 :::
 
-Pause to notice how sparse these laws are. Not a single $\pi$, $e$, $\varphi$, real number $\mathbb{R}$, linear sum $+$, hand-typed dimension "$3$", or privileged identity $\mathbf{1}$ enters the statement. Yet three lines of elementary algebra (`ARGUED`) already unlock both its boundedness and its basepoint democracy:
+Pause to notice how sparse these laws are. Not a single $\pi$, $e$, $\varphi$, real number $\mathbb{R}$, linear sum $+$, hand-typed dimension "$3$", or privileged identity $\mathbf{1}$ enters the statement. Small Gram matrices from Law II constrain the fidelity, and the identities in Law I recover a group at each basepoint (`ARGUED`).
 
 - **The upper bound $\kappa \le 1$ comes for free**: apply Law II's rational Gram positivity with $n = 2$, sample $(x, y)$, and weights $(c_1, c_2) = (1, -1)$. Using $\kappa(x, x) = \kappa(y, y) = 1$ and symmetry gives
 
@@ -112,7 +112,67 @@ Pause to notice how sparse these laws are. Not a single $\pi$, $e$, $\varphi$, r
   1^2\cdot 1 + (-1)^2\cdot 1 + 2(1)(-1)\kappa(x, y) \;=\; 2 - 2\kappa(x, y) \;\ge\; 0 \quad \Longrightarrow \quad \kappa(x, y) \;\le\; 1,
   $$
 
-  so $\kappa(x, y) \in \mathbb{Q} \cap [0, 1]$ needs no separate axiom.
+  so nonnegativity gives $\kappa(x, y) \in \mathbb{Q} \cap [0, 1]$.
+
+  Now add an arbitrary probe point $z$ and write $d = \kappa(x,z)-\kappa(y,z)$. For the sample $(x,y,z)$ and rational weights $(1,-1,-d)$, normalization and symmetry give the Gram inequality $2-2\kappa(x,y)-d^2 \ge 0$. If $\kappa(x,y)=1$, then $x$ and $y$ have the same reading against every $z$. Conversely, if their rows agree, taking $z=y$ gives $\kappa(x,y)=\kappa(y,y)=1$. This argument uses only normalization, symmetry, and rational Gram positivity. Inferring equality of the underlying points from unit fidelity requires precisely that the row map $x\mapsto\kappa(x,\cdot)$ be injective. This is the role of extensional separation in Law II.
+
+  How far apart can two probe readings be? Fix the mutual reading of $x$ and $y$ at $3/5$, and let a third point $z$ read $4/5$ against $x$ and zero against $y$. For rational weights $u,v,w$ on the three points in that order, the Gram form is $(v+3u/5)^2+(w+4u/5)^2$. These readings are therefore attainable on three points. The identity $3^2+4^2=5^2$ suggests testing the mutual reading and the difference between the probe readings in a single sum of squares.
+
+::: {.theorem #thm-ch01-three-reading-contrast title="Exact range of a three-point Gram reading contrast" lean="D5/S3/Quantum/AURICOmega/ThreeReadingContrast.exists_nonnegative_readings_iff"}
+Fix $r,d\in\mathbb Q$. There exist nonnegative rationals $a,b$ such that $a-b=d$ and
+
+$$
+Q(u,v,w)=u^2+v^2+w^2+2(ruv+auw+bvw)\ge 0
+$$
+
+for all $u,v,w\in\mathbb Q$ if and only if $r^2+d^2\le 1$.
+:::
+
+::: {.proof}
+The test $Q(1,-1,0)\ge0$ gives $r\le1$. If $d=a-b\ge0$, then
+$1-r^2-d^2=Q(1,-r,-d)+2(1-r)bd\ge0$. If $d<0$, interchange the first two points. Conversely, suppose $r^2+d^2\le1$. For $d\ge0$, choose $a=d,b=0$. The form becomes
+
+$$
+Q(u,v,w)=(v+ru)^2+(w+du)^2+(1-r^2-d^2)u^2.
+$$
+
+For $d<0$, interchange the first two points and take $a=0,b=-d$. The full proof is checked by the Lean kernel.
+:::
+
+The three-point criterion and the five-point criterion below both use Mathlib’s ordered rational numbers. Both Lean proofs depend on `propext`, `Classical.choice`, and `Quot.sound`. Law II also requires $r\ge0$.
+
+Return to the $3/5$ example and include both transported points $w=[x,y,z]$ and $v=[y,x,z]$. By invariance under left and right translations, $z$ reads $t=\kappa(x,y)$ against both. Can the original difference of $4/5$ survive? At $t=3/5$ the largest difference allowed by the five-point matrix falls to $13/20$, attained at $a=3/4$ and $b=1/10$.
+
+::: {.theorem #thm-ch01-five-point-transported-contrast title="Reading contrasts with two transported points" lean="D5/S3/Quantum/AURICOmega/FivePointTransportedContrast.exists_transported_readings_iff"}
+Fix $t,d\in\mathbb Q$ with $0\le t\le1$. In the order $(x,y,z,w,v)$, there exist nonnegative rationals $a,b,c,e,r$ with $a-b=d$ such that the matrix
+
+$$
+G=\begin{pmatrix}
+1&t&a&b&e\\
+t&1&b&c&a\\
+a&b&1&t&t\\
+b&c&t&1&r\\
+e&a&t&r&1
+\end{pmatrix}
+$$
+
+satisfies $h^{\mathsf T}Gh\ge0$ for every $h\in\mathbb Q^5$ if and only if
+
+$$
+d^2\le
+\begin{cases}
+(1-t^2)^2, & 0\le t\le 1/2,\\
+(5/4-t)^2, & t>1/2,\quad (t-1/2)^2\le 1-t^2,\\
+(2t-1)^2(1-t^2), & t>1/2,\quad (t-1/2)^2>1-t^2.
+\end{cases}
+$$
+:::
+
+::: {.proof}
+Exchanging $x,y$ and $w,v$ simultaneously reverses the sign of $d$, so take $a\ge b$. First omit $v$. Split the four weights into their symmetric and antisymmetric parts under the simultaneous exchange of $x,z$ and $y,w$. This gives two binary quadratic forms whose determinant bounds yield the three cases. Conversely, in each case one can choose rational four-point readings with $c=0$ and $b<1$. To give the fifth point readings $a,t$ against $y,z$, take its projection onto their span with coefficients $(a-bt)/(1-b^2)$ and $(t-ba)/(1-b^2)$. The four-point form guarantees that the slack needed to bring the fifth diagonal entry up to $1$ is nonnegative. The full proof is checked by the Lean kernel.
+:::
+
+These matrices describe compatible readings on five labels. Which such data extend to a kernel invariant under both translations on an entire heap remains a separate existence question.
 
 - **Any point serves temporarily as an origin, recovering a group in three lines**: pick any temporary reference point $o \in \mathcal{M}$, and define a binary product $x \star_o z := [x, o, z]$ and local inverse $x^{-1_o} := [o, x, o]$. Associativity follows straight from Law I: $(x \star_o y) \star_o z = [[x, o, y], o, z] = [x, o, [y, o, z]] = x \star_o (y \star_o z)$. Left and right identity are $[o, o, z] = z$ and $[x, o, o] = x$, and the left and right inverses take two rewrites each:
 
@@ -125,6 +185,136 @@ Pause to notice how sparse these laws are. Not a single $\pi$, $e$, $\varphi$, r
 
   The original ternary transport recovers identically as $x \star_o y^{-1_o} \star_o z = [x, y, z]$, and shifting basepoint $o \mapsto o'$ via $x \mapsto [x, o, o']$ is a bijection (with inverse $x \mapsto [x, o', o]$) preserving both transport and fidelity. Every point stands on equal footing; an observer plants a local reference wherever it stands, computes, and lets the bridge cancel away without trace.
 
+**Identifying points with the same row.** Keep normalization and the other reading conditions of Law II while dropping extensional separation. Can we perform ternary transport on the resulting classes? Write $x\sim y$ when their rows agree. In the group $G$ based at $o$, let $N=\{n\in G:n\sim o\}$. Left translations are invertible and preserve the reading, so $x\sim y$ exactly when $x^{-1}y\in N$. For $n,m\in N$, left translation gives $nm\sim n\sim o$ and $n^{-1}\sim o$, so $N$ is a subgroup. When right translations also preserve the reading, multiplying first on the left by $g$ and then on the right by $g^{-1}$ gives $gng^{-1}\sim o$, so $N$ is normal.
+
+The classes are then the elements of the quotient group $G/N$, where $[xN,yN,zN]=(xy^{-1}z)N$. With left invariance alone, normality is still both necessary and sufficient for transport to descend. Indeed, if transport is independent of representatives, fixing its middle slot at $o$ gives a well-defined multiplication, so we can multiply both sides of $n\sim o$ on the left by $g$ and on the right by $g^{-1}$. Row equality makes the quotient reading independent of the first representative, and symmetry does the same for the second. Computing on representatives carries each available translation invariance to the quotient. The Gram form of a finite sample of classes is the Gram form of its representatives, and the set of reading values stays the same, preserving zero-reaching. Unit fidelity on the quotient holds exactly between equal classes.
+
+To check whether swapping the outer slots can still change the result, compare $xy$ with $yx$ in the quotient. Fixing the middle slot at the identity gives group multiplication, and in an abelian group every ternary transport is symmetric in its outer slots. Noncommutativity therefore survives exactly when some commutator $xyx^{-1}y^{-1}$ lies outside $N$, equivalently when $[G,G]\nsubseteq N$.
+
+Both outcomes occur on the same finite group. Take $G=S_3\times\{+1,-1\}$ with transport $[x,y,z]=xy^{-1}z$. One reading is $1$ when the permutation components agree and $0$ otherwise. Another uses the same rule with permutation parity. Both readings group points by the fibers of a homomorphism, and both left and right translations preserve the grouping relation. If $r_i$ records the permutation or parity of the sample point $x_i$, the Gram form is the sum of squares $\sum_r(\sum_{i:\,r_i=r}c_i)^2$. Both readings identify $(e,+1)$ with $(e,-1)$ and give zero between the identity and a transposition.
+
+The permutation reading gives quotient $S_3$, where the order of $(12)$ and $(23)$ still changes the product. The parity reading gives the abelian group of order two, where both orders give the even class. Passing to reading classes restores extensional separation. The reading still distinguishes the order of transport exactly when some commutator remains visible in the quotient.
+
+**Swapping quaternion axes can obstruct a section.** Keep $S_3$ as the quotient and take the quaternion group $Q_8$ as the identity class. Let $\alpha$ exchange $\mathbf i$ and $\mathbf j$, sending $\mathbf k=\mathbf i\mathbf j$ to $-\mathbf k$. On the same set of forty-eight points $Q_8\times S_3$, choose $b=1$ or $b=-1$ and define multiplication by
+
+$$
+(a,\sigma)(c,\tau)=
+\bigl(a\,\alpha^{\epsilon(\sigma)}(c)\,b^{\epsilon(\sigma)\epsilon(\tau)},\,\sigma\tau\bigr).
+$$
+
+Swapping $\mathbf i$ and $\mathbf j$ preserves their squares and anticommutation, so $\alpha$ is an automorphism and $\alpha^2=1$. The central element $b$ is fixed by $\alpha$. Under either bracketing of a triple product, the exponents of $\alpha$ add modulo two and the exponent of $b$ records the total carry from adding the three parity bits. This gives associativity. The identity is $(1,e)$. To find an inverse, invert the permutation and solve for the quaternion coordinate. Comparing only the permutation component gives identical readings and quotient transport and the same Gram sum of squares. Both models relax extensional separation.
+
+For a transposition $s$, every lift $(a,s)$ squares to $(a\alpha(a)b,e)$. The factor $a\alpha(a)$ is $1$ for $a=\pm1,\pm\mathbf k$, $\mathbf k$ for $a=\pm\mathbf i$, and $-\mathbf k$ for $a=\pm\mathbf j$. Suppose a section preserves ternary transport. Left-multiplying all its values by the inverse of its identity representative preserves their classes and transport, and makes the section preserve the identity. Fixing the middle slot at the identity then shows that it preserves multiplication. When $b=-1$, no lift squares to the identity, so such a section cannot exist. When $b=1$, exactly four lifts of $s$ square to the identity, and $\sigma\mapsto(1,\sigma)$ gives a multiplication-preserving section. The designated lifts $(1,s)$ act on the identity class by the same $\alpha$ in both models. Even with this action fixed, the readings do not determine whether a section exists.
+
+**An identity class that is a vector space over $\mathbb F_3$ (hand derivation).** Suppose the reading quotient is $S_3$ and its identity class $V$ is a finite-dimensional $\mathbb F_3$ vector space, with the group operation written additively on $V$. If $h$ represents a transposition, then $h^2\in V$, so $t=h^3$ represents the same transposition and satisfies $t^2=e$. Fix any such $t$. If the 3-cycle $r$ has a representative $u$ with $u^3=e$, look in that reading class for a representative that pairs with $t$.
+
+Let $R$ and $S$ be conjugation on $V$ by $u$ and $t$, respectively. Expanding $(vu)^3$ shows that the representatives whose cubes are the identity are exactly $vu$ with $v\in W=\ker(I+R+R^2)$. The map $F(g)=tg^{-1}t^{-1}$ sends these representatives to themselves as a set and satisfies $F^2=\mathrm{id}$. If $F(u)=bu$, then $F(vu)=(b-RSv)u$. In the coordinates on $W$, the map exchanges $0$ and $b$, so it fixes their midpoint $b/2$. In $\mathbb F_3$, division by two is multiplication by two. The resulting representative $g=(b/2)u$ satisfies $tgt^{-1}=g^{-1}$. Together $g$ and $t$ satisfy the defining relations of $S_3$ and give a choice of representatives that preserves ternary transport. The fixed coordinates form $b/2+\{v\in W:(I+RS)v=0\}$. Thus once the cube test passes, every transposition representative that squares to the identity has a partner. The number of partners is determined by the actions of $R$ and $S$ on $W$.
+
+**The same transposition squares can coexist with different 3-cycle cubes.** Write each element of $S_3$ as $r^is^j$, where $r=(123)$, $s=(12)$, $i$ is taken modulo $3$, and $j$ modulo $2$. Let representatives of even permutations commute with every point of the identity class, and let representatives of odd permutations act on it by inversion. Two groups of eighteen points realize this action. Use the additive group $H_0=(\mathbb Z/3\mathbb Z)^2$ or $H_1=\mathbb Z/9\mathbb Z$, and multiply points by
+
+$$
+(a,j)(b,k)=(a+(-1)^j b,\ j+k\bmod 2).
+$$
+
+Let $\bar a$ be the first coordinate in $H_0$ and the residue modulo $3$ in $H_1$. The relation $srs^{-1}=r^{-1}$ makes $(a,j)\mapsto r^{\bar a}s^j$ a homomorphism. In both groups, the reading is $1$ for equal projections and $0$ otherwise. Each class has three points, with the same Gram sum of squares and the same noncommutative transport on the quotient. Both models relax extensional separation.
+
+In both groups every transposition representative $(a,1)$ squares to $(a-a,0)=(0,0)$. In the $H_0$ model, the choice $r^is^j\mapsto((i,0),j)$ preserves multiplication by the displayed formula, so it preserves ternary transport.
+
+Once a representative of the 3-cycle cubes to the identity, the two chosen representatives still have to satisfy the conjugation relation. Relabel the points of $H_0$ as $(k,r^is^j)$, where $a=(i,k)$, and put the direct product $\mathbb Z/3\mathbb Z\times S_3$ on the same set. Both readings compare only the permutation coordinate and give the same quotient transport. Fix the transposition representative $t=(0,s)$. Each of the three representatives $u=(k,r)$ satisfies $u^3=e$ and has inverse $(-k,r^{-1})$. To preserve the quotient relation $srs^{-1}=r^{-1}$, the pair must satisfy $tut^{-1}=u^{-1}$. In the direct product, $tut^{-1}=(k,r^{-1})$, so only $k=0$ works. In $H_0$, the transposition also sends $k$ to $-k$, so all three choices work. Both groups admit a choice of representatives that preserves transport. The specified transposition representative has one available partner in the direct product and three in $H_0$.
+
+In the $H_1$ model, the representatives of $r$ are $(1,0),(4,0),(7,0)$, and each cubes to $(3,0)$. A choice preserving ternary transport would preserve the identity after left multiplication by the inverse of its identity representative. It would then preserve multiplication as well. Since $r^3=e$ in the quotient, the cube of its representative would have to be $(0,0)$. The cube thus detects the obstruction even when every transposition has an involutive representative.
+
+**Square and cube returns can distinguish transports with the same readings.** Give each reading class eight points and take the quaternion group $Q_8=\{\pm1,\pm\mathbf i,\pm\mathbf j,\pm\mathbf k\}$ as the identity class. Write $A_\sigma$ for the action of a permutation $\sigma$ on $Q_8$. The trivial action fixes every point. In the parity action, even permutations fix every point and odd permutations swap $\mathbf i,\mathbf j$ and negate $\mathbf k$. The faithful action permutes the three axis units by $\sigma$ and negates all three for odd permutations, preserving their cyclic products and anticommutation. Write $\epsilon(\sigma)$ for the parity bit and choose a central sign $b=\pm1$. Define multiplication on $Q_8\times S_3$ by
+
+$$
+(a,\sigma)(c,\tau)=\bigl(aA_\sigma(c)b^{\epsilon(\sigma)\epsilon(\tau)},\sigma\tau\bigr).
+$$
+
+The central factor records the carry when two parity bits are added. Each action fixes $b$, and the total carry for three factors is independent of the bracketing, so all six choices give groups. Comparing only the permutation component yields the same positive semidefinite reading matrix and the same noncommutative quotient transport in all six models, with extensional separation relaxed.
+
+For any transposition $s$ and either 3-cycle $r$, take all eight points of each class and count how many squares and cubes return to the identity. Both powers use ternary transport with the middle slot fixed. If that slot is set to another point $o$ in the identity class, left multiplication by $o$ preserves each reading class and satisfies $[ox,o,oy]=o(xy)$. The counts of returns to $o$ stay the same.
+
+| Action on the axes | $(\text{square},\text{cube})$ for $b=1$ | $(\text{square},\text{cube})$ for $b=-1$ |
+| --- | --- | --- |
+| Trivial | $(2,1)$ | $(6,1)$ |
+| Parity only | $(4,1)$ | $(0,1)$ |
+| Faithful | $(4,4)$ | $(0,4)$ |
+
+The quaternion coordinate of the square is $aA_s(a)b$. For the trivial action, $a^2$ gives two copies of $1$ and six of $-1$. In the other two actions, $aA_s(a)$ gives four copies of $1$ and two of each sign of an axis unit. That axis is always $\mathbf k$ for the parity action and is the axis fixed by the transposition for the faithful action. The quaternion coordinate of the cube is $aA_r(a)A_r^2(a)$. For the first two actions, this is $a^3$, which runs through all eight kernel elements once. For the faithful action with $r=(123)$, the product $\mathbf i\mathbf j\mathbf k=-1$ gives the cube outcome for each positive axis unit, and each negative axis unit gives $1$. Including $\pm1$ gives four occurrences of $1$ and four of $-1$. Taking inverses gives the same counts for the other orientation.
+
+The six pairs of return counts are distinct. If the kernel elements are labelled, the full square distributions across the three transpositions also distinguish the six models. [Derivation and exact replay of the power distributions](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7242650832)
+
+The table tests each representative on its own. To give a transport section, the transposition representative must also invert the 3-cycle representative. For the faithful action, take $r=(123)$ and $s=(12)$, write $u=(1,r)$ and $t=(1,s)$, and identify $a\in Q_8$ with $(a,e)$. By the power formulas above, the representatives that cube to the identity are $au$ with $a\in\{1,-\mathbf i,-\mathbf j,-\mathbf k\}$. For $b=1$, the representatives that square to the identity are $at$ with $a\in\{\pm1,\pm\mathbf k\}$.
+
+When $b=1$, the carry factor is always $1$, so $tut^{-1}=u^{-1}$. Hence $(at)u(at)^{-1}=a u^{-1}a^{-1}$. This equals $u^{-1}$ exactly when $A_r(a)=a$, that is, when $a=\pm1$. For example, $u$ and $\mathbf k t$ pass the cube and square tests respectively. Since $A_r(\mathbf k)\ne\mathbf k$, this pair fails the inversion test.
+
+Exactly the two elements $\pm1$ of the identity class commute with $u$, so the orbit of $u$ under conjugation by $Q_8$ has four elements and exhausts the order-three representatives. Conjugation preserves the transposition class and the square condition, so each order-three representative is inverted by exactly two involutive representatives. Of the sixteen pairs that pass the power tests, $4\cdot2=8$ satisfy the inversion relation.
+
+The square, cube, and inversion relations present $S_3$. Each pair satisfying all three relations determines a unique homomorphism. The chosen representatives project to $s,r$, so the homomorphism is a unital transport section. Evaluating a section at $s,r$ recovers the corresponding pair. For $b=-1$, the table gives no representative that passes the square test, so there is no such section. [Derivation and finite replay of the inversion pairings](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7242333010)
+
+**Which representatives can serve together after passing the square and cube tests?** Take $V=\mathbb F_3^2$. Let $r$ act on $V$ by $R(x,y)=(x+y,y)$ and let $s$ act by either $S_+(x,y)=(x,-y)$ or $S_-(x,y)=(-x,y)$. Both actions satisfy $R^3=S_\pm^2=I$ and $S_\pm R S_\pm=R^{-1}$. On $V\times S_3$, multiply by $(a,g)(b,h)=(a+gb,gh)$, where $gb$ is the action of $g$ on $b$. Each group has fifty-four points. Comparing only the permutation coordinate as before gives identical readings, Gram sums of squares, and quotient transport.
+
+Write $t=(a,s)$ and $u=(b,r)$. Because $I+R+R^2=0$, all nine choices of $u$ cube to the identity. The equation $(I+S_\pm)a=0$ gives three choices of $t$ that square to the identity in each model. For $t,u$ to determine a choice of representatives preserving transport, they must also satisfy $tu=u^{-1}t$. Expanding the first coordinate on both sides and applying $R$ gives $(I-R)a=(I+RS_\pm)b$.
+
+In the $S_+$ model, write $a=(0,h)$ and $b=(x,y)$. The pairing equation is $x+y=h$. Each of the three transposition representatives has three partners, and each of the nine cycle representatives has exactly one. In the $S_-$ model, write $a=(h,0)$. The equation is $y=0$. The three transposition representatives share the same three partners. The other six cycle representatives all pass the cube test and have no partner. The separate power tests give the same counts in both models. The difference appears when we test a pair of representatives together.
+
+**Transposition lifts with a quaternion identity class (manual derivation, `ARGUED`).** Suppose a lift that commutes with the identity class has a nontrivial square. Can a lift that acts nontrivially on the class still preserve transport? Keep the equal-row quotient $S_3$ and take the identity class to be the quaternion group $Q_8$. Assume each class has a lift commuting with every element of the identity class. Equivalently, the quotient acts trivially by outer automorphisms. Choose such a lift $v$ of the 3-cycle $r$. Its cube lies in the center $\{1,-1\}$, so $u=v^4$ still lifts $r$ and satisfies $u^3=1$. Every lift of $r$ has the form $ku$ with $k\in Q_8$. Since $u$ commutes with $k$, we have $(ku)^3=k^3$, and only $1$ has cube $1$ in $Q_8$. Thus $u$ is the unique order-three lift of $r$, and $u^{-1}$ is the unique order-three lift of $r^{-1}$. Since $srs^{-1}=r^{-1}$, every lift $t$ of $s$ satisfies $tut^{-1}=u^{-1}$.
+
+Choose a lift $t$ of $s$ that commutes with the entire identity class and write $b=t^2\in Z(Q_8)=\{1,-1\}$. A lift $kt$ commutes with the class exactly when $k\in Z(Q_8)$, in which case $(kt)^2=k^2b=b$. Thus $b$ is independent of the choice of commuting lift. If $b=1$, then $u,t$ satisfy the defining relations of $S_3$ and give an identity-preserving section whose image commutes with the identity class. An identity-preserving transport section must preserve $[s,e,s]=e$, so its image of $s$ must square to $1$. If $b=-1$, every lift of $s$ that commutes with the class squares to $-1$. Any noncentral quaternion $k$ has $k^2=-1$, giving $(kt)^2=k^2b=1$. The lifts $u,kt$ still satisfy the defining relations of $S_3$. Thus an identity-preserving transport section exists for either sign, and such a section can have image commuting with the identity class if and only if $b=1$.
+
+**Exact examples (`NUM`).** To compare two examples point for point, use the same 48-point set $Q_8\times S_3$. Let $\epsilon(\sigma)$ be the parity bit, choose $b=1$ or $b=-1$, and multiply by
+
+$$
+(k,\sigma)(\ell,\tau)=
+\bigl(k\ell b^{\epsilon(\sigma)\epsilon(\tau)},\ \sigma\tau\bigr).
+$$
+
+Since $b$ is central, the extra factor in a triple product depends only on the total carry from adding three parity bits. This gives associativity. The identity is $(1,e)$, and one obtains the inverse by first inverting the permutation and then solving for the quaternion coordinate. Comparing only the permutation component again gives identical readings and quotient transport, with the same sum of squares for the Gram form. Both examples relax extensional separation. The lift $t=(1,s)$ commutes with the identity class and has square $t^2=(b,e)$. In both examples take $(1,r)$ as the lift of $r$. For $b=1$, using $t$ as the lift of $s$ gives a section whose image commutes with the identity class. For $b=-1$, one can use $(\mathbf i,s)$. In this case, the image of $s$ under every identity-preserving transport section acts on the identity class by a nontrivial inner automorphism.
+
+When the identity class is central, every lift commutes with it, and a transposition square can obstruct a choice. Return to the earlier permutation reading with quotient $S_3$. Choosing $(\sigma,+1)$ in each class carries ternary transport back to the original twelve points. The same readings arise on a second set of twelve points
+$$
+  G'=\{(\sigma,j)\in S_3\times\mathbb{Z}/4\mathbb{Z}:j\bmod 2=\epsilon(\sigma)\},
+$$
+where $\epsilon$ is $0$ for even permutations and $1$ for odd ones. Multiplication is $(\sigma,j)(\tau,k)=(\sigma\tau,j+k)$. The reading still compares only the permutation component, giving the same classes, quotient transport, and Gram sum of squares.
+
+For a transposition $s$, the two representatives in $G'$ are $(s,1)$ and $(s,3)$. Both square to $(e,2)$. Suppose a choice of representatives preserved ternary transport. Left-multiplying all the representatives by the inverse of the identity class's representative preserves their classes and transport, and sets the identity representative to $(e,0)$. The quotient identity $[s,e,s]=e$ would now require the representative of $s$ to square to $(e,0)$, contradicting the computation. Thus identical readings and quotient transport can give different answers to whether transport-preserving representatives exist. Both examples relax extensional separation. Minimality requires a specified class of models.
+
+**Transposition squares in a noncentral identity class (hand derivation).** Keep the equal-row quotient $S_3$ and take the identity class to be $C_8=\mathbb Z/8\mathbb Z$. Assume lifts of even permutations commute with this class and lifts of odd permutations act on it by multiplication by $a\in\{3,5,7\}$. Choose a lift $t$ of the transposition $s=(12)$ and write $b$ for the index of $t^2$ in the identity class. Since $t$ commutes with its square, $ab=b$. Replacing $t$ by $kt$ changes the square's index to $b+(1+a)k$, since $(kt)^2=k(tkt^{-1})t^2$. Modulo $8$, the fixed values and the possible changes are both $\{0,4\}$ for $a=3$, and both $\{0,2,4,6\}$ for $a=5$. Either action always allows a lift whose square is the identity. For $a=7$, the fixed values are $\{0,4\}$ and the only possible change is $0$. A square of index $4$ thus persists for every lift.
+
+Every lift of the cycle $r=(123)$ commutes with the identity class, so changing the lift adds $3k$ to the index of its cube. Multiplication by $3$ is bijective on $C_8$, so there is a unique lift $u$ of $r$ whose cube is the identity. Both $tut^{-1}$ and $u^{-1}$ are lifts of $r^{-1}$ whose cube is the identity, so uniqueness makes them equal. If we can also choose $t$ with $t^2=e$, the two lifts satisfy the defining relations of $S_3$ and give a section preserving multiplication and hence ternary transport.
+
+Conversely, given a section preserving ternary transport, left-multiply it by the inverse of its chosen representative of the identity class, as above. This gives a section $h$ that preserves the identity. Putting the identity in the middle slot gives $[x,e,y]=xy$, so $h$ preserves multiplication and $h(s)^2=e$. A section preserving ternary transport therefore exists if and only if the class of $b$ in $\ker(a-1)/(1+a)C_8$ is zero. For $a=3,5$ such a section always exists, and for $a=7$ it exists exactly when $b=0$.
+
+For a pair of hand-worked examples, use $a=7$ and put the following multiplication on $S_3\times C_8$ with $b=0$ or $b=4$. The first coordinate is permutation composition and the second is computed modulo $8$.
+
+$$
+(\sigma,k)(\tau,\ell)=
+\bigl(\sigma\tau,\ k+(-1)^{\epsilon(\sigma)}\ell+b\,\epsilon(\sigma)\epsilon(\tau)\bigr).
+$$
+
+The total carry from adding the parities is independent of the parenthesization, and $-b=b$, so multiplication is associative. The identity is $(e,0)$. To find an inverse, take $\sigma^{-1}$ in the first coordinate and solve the second coordinate for the kernel index. Comparing only the permutation component gives two forty-eight-point models with identical readings and quotient transport. Both relax extensional separation. For $b=0$ we can choose $(\sigma,0)$. For $b=4$ every lift of a transposition squares to $(e,4)$, which rules out a transport-preserving choice.
+
+**Transposition squares in a central identity class.** Now take $S_3\times\mathbb Z/6\mathbb Z$ and the parity pullback modulo $12$, $\{(\sigma,j)\in S_3\times\mathbb Z/12\mathbb Z:j\bmod 2=\epsilon(\sigma)\}$, and keep comparing the permutation component. In each group the identity class is a central subgroup indexed by $k\in\mathbb Z/6\mathbb Z$. In the pullback the index $k$ labels $(e,2k)$. In the direct product, squaring a representative $(s,k)$ gives index $2k$ in the identity class, with possible values $0,2,4$. In the pullback, squaring $(s,j)$ gives $(e,2j)$, with possible indices $1,3,5$.
+
+Once a transposition representative passes the square test, which representatives of a 3-cycle can it pair with? Let $S_4$ act on the three ways of partitioning four letters into two pairs, giving a quotient map $q:S_4\to S_3$. The reading still tests equality of quotient coordinates. Each reading class has four points. Take $t=(12)$ to represent the quotient transposition $q(t)$ and fix an oriented 3-cycle $r$ in the quotient. The four order-three representatives of $r$ each fix a different letter. Conjugation by $(12)$ exchanges the letters $1$ and $2$. It inverts precisely the two representatives that move both letters. The other representative that passes the square test, $(34)$, pairs with the remaining two.
+
+Each pair satisfying $t^2=u^3=e$ and $tut^{-1}=u^{-1}$ gives an identity-preserving transport section, since these three relations present $S_3$. When the identity class is a finite $2$-group, the [general counting argument](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7242976850) determines how many partners are available for each representative that passes the square test.
+
+**With six points per class, the square can depend on the representative.** Replace the direct product and parity pullback from the twelve-point example by $S_3\times\mathbb Z/6\mathbb Z$ and the parity pullback modulo $12$, $\{(\sigma,j)\in S_3\times\mathbb Z/12\mathbb Z:j\bmod 2=\epsilon(\sigma)\}$, and keep comparing the permutation component. In each group the identity class is a central subgroup indexed by $k\in\mathbb Z/6\mathbb Z$. In the pullback the index $k$ labels $(e,2k)$. In the direct product, squaring a representative $(s,k)$ gives index $2k$ in the identity class, with possible values $0,2,4$. In the pullback, squaring $(s,j)$ gives $(e,2j)$, with possible indices $1,3,5$.
+
+The parity of the square's index is therefore the same for every choice of representative in a given model. In the direct product, $\sigma\mapsto(\sigma,0)$ preserves ternary transport. In the pullback, once the representative of the identity class has been moved to the identity, the chosen representative of a transposition would have to square to the identity. Its square has odd index. Each model has thirty-six points in six reading classes, with identical readings and quotient transport.
+
+**Worked example. The two obstructions can occur independently.** Keep six reading classes of six points each, and let odd representatives act on the identity class by inversion. Write each factor using integer representatives $(k,i,j)$ with $0\le k<6$, $0\le i<3$, and $0\le j<2$. The quotient coordinates $(i,j)$ represent $(123)^i(12)^j$. Choose $\alpha\in\{0,3\}$ and $\beta\in\{0,2,4\}$. Compute $m=i+(-1)^j i'$ in the integers. Reduce the first coordinate of the following product modulo $6$.
+
+$$
+(k,i,j)(\ell,i',j')
+=\bigl(k+(-1)^j\ell+\beta\lfloor m/3\rfloor+\alpha jj',\ m\bmod 3,\ (j+j')\bmod 2\bigr).
+$$
+
+The first coordinate records two carries, one from the rotation index and one from the parity. In a product of three factors the total signed carry from the rotation index is independent of the bracketing. The same holds for the parity carry since inversion fixes $\alpha$. The identity is $(0,0,0)$. To find an inverse, invert the quotient coordinates and solve uniquely for the first coordinate. Comparing just the quotient coordinates gives the same readings and Gram sum of squares as above.
+
+Every representative of a transposition has square indexed by $\alpha$ in the identity class. The cube of a representative $(k,1,0)$ of the cycle $(123)$ has index $\beta+3k$, so its residue modulo $3$ is always $\beta\bmod 3$. If $\alpha\ne0$ or $\beta\bmod3\ne0$, some required power cannot be the identity for any choice of representative. When $\alpha=\beta=0$, the choice $(i,j)\mapsto(0,i,j)$ preserves multiplication and hence ternary transport. Choosing $\alpha$ and $\beta$ independently gives all four patterns of vanishing and nonvanishing obstructions.
+
 ## 1.4 Why a Computable Typeclass class OmegaSpace Rather Than an Unchecked axiom {#sec-ch01-typeclass-not-axiom}
 
 When formalizing `AXIOM-Ω` in a proof assistant, the most tempting shortcut is also the deadliest: typing `axiom M : Type`, `axiom triad : M → M → M → M`, and `axiom kappa_refl : ∀ x, kappa x x = 1`. **This monograph bans unchecked `axiom` declarations from the very first line.**
@@ -133,7 +323,15 @@ Two decisive failures explain why.
 
 First, **a raw `axiom` provides zero guarantee of consistency and explodes to `False` at the slightest boundary slip**. The Lean kernel accepts every user-declared `axiom` without question. If someone writes `axiom kappa_refl : ∀ x, kappa x x = 1` over raw quadruples while forgetting to exclude the zero quadruple $z_0 = (0, 0, 0, 0)$ where the ratio function returns `undefined` or $0$, substituting $x = z_0$ yields `0 = 1` and hence `False` in three lines—collapsing the entire logic. Every independent kernel auditor rejects non-standard custom axioms on sight.
 
-Second, **a raw `axiom` freezes $\iota$-reduction and severs the Curry–Howard unity of proof and computation**. Because an `axiom` carries no computation rule, any term mentioning it sticks as an irreducible neutral symbol: kernel reflection cannot simplify it, and no native executable code can run it.
+Second, **an axiom that supplies data without an implementation can block computation**. With `axiom n : Nat`, a `match` on `n` has no constructor to inspect, so the kernel's $\iota$-reduction gets stuck at that match and the code generator has no value for `n`. The compiler can erase proofs in `Prop`. The subtype value below pairs `42` with an axiomatic proof `h`. Its `.val` projection yields `42` under both kernel reduction and compiled evaluation.
+
+```lean
+axiom n : Nat
+#reduce (match n with | 0 => 0 | Nat.succ k => k)
+
+axiom h : 42 = 42
+#eval (⟨42, h⟩ : {k : Nat // k = 42}).val
+```
 
 A structure can collect the operations and their individual certificates, so that each theorem depends explicitly on the certificates it takes as input. The schematic `class OmegaSpace` below illustrates Law I and some of the reading conditions in Law II.
 
@@ -155,7 +353,7 @@ This interface guarantees exactly the fields it lists. Take the eight-element qu
 The zero-axiom library verifies integer quaternion laws using nonzero representatives and ray equivalence. Chapter 3 then derives strict cancellation and reading properties by hand for canonical representatives and gives the additional assumptions for the real-valued rank-five result. See [Chapter 3](ch03-canonical-ternion-manifold.md).
 
 ::: {.film src="the-bare-kernel"}
-**The bare CIC kernel has three primitives and four reductions while classical axioms slip in through shortcuts; precision becomes a finite contract $1/M$, and the Mother Axiom keeps only a ternary transport and a fidelity $\kappa$, written as a computable typeclass rather than a raw `axiom` (2 min 49 s).** Cyan panels list dependent functions, universes and finite inductive types with the four reductions $\beta$, $\delta$, $\iota$, $\zeta$, and $3$ is drawn as the finite tree `succ succ succ zero`; magenta cards show `Classical.choice`, `Quot.sound` and `propext`, and this type-theoretic metatheory is labelled violet as a literature result ([@rem-ch01-cic-hedberg-literature]). Deciding $12/18 = 2/3$ and $3/4 \neq 2/3$ by cross-multiplication, the $47$ reduced fractions of $[0, 1]$ with denominators up to $12$ and their least gap $1/132$ (between $1/12$ and $1/11$, amber), and $[1 : 2] \odot [1 : 3] = (5, 5) \sim [1 : 1]$ and $[1 : 2] \odot [2 : 5] = [9 : 8]$ are computed on screen (cyan NUM, [@ex-ch01-finite-horizon-budget]), raising the horizon from $M = 3$ to $M' = 9$. The precision contract and the three Mother Laws are model statements (violet, [@def-ch01-observer-precision], [@def-ch01-axiom-omega]), and the transport picture is schematic; $\kappa \le 1$ from the Gram form and the local group with any point $o$ as identity follow the chapter's derivations and are labelled argued. The raw `axiom` deriving $0 = 1$ and stalling reduction, and the schematic `class OmegaSpace`, are argued; $Q_8$ with constant $\kappa \equiv 1$ satisfies every listed field (checked case by case on screen), yet $\kappa(1, -1) = 1$ breaks separation. This chapter cites no Lean declaration, so the film shows no green.
+**The bare CIC kernel has three primitives and four reductions while classical axioms slip in through shortcuts; precision becomes a finite contract $1/M$, and the Mother Axiom keeps only a ternary transport and a fidelity $\kappa$, written as a computable typeclass rather than a raw `axiom` (3 min 2 s).** Cyan panels list dependent functions, universes and finite inductive types with the four reductions $\beta$, $\delta$, $\iota$, $\zeta$, and $3$ is drawn as the finite tree `succ succ succ zero`; magenta cards show `Classical.choice`, `Quot.sound` and `propext`, and this type-theoretic metatheory is labelled violet as a literature result ([@rem-ch01-cic-hedberg-literature]). Deciding $12/18 = 2/3$ and $3/4 \neq 2/3$ by cross-multiplication, the $47$ reduced fractions of $[0, 1]$ with denominators up to $12$ and their least gap $1/132$ (between $1/12$ and $1/11$, amber), and $[1 : 2] \odot [1 : 3] = (5, 5) \sim [1 : 1]$ and $[1 : 2] \odot [2 : 5] = [9 : 8]$ are computed on screen (cyan NUM, [@ex-ch01-finite-horizon-budget]), raising the horizon from $M = 3$ to $M' = 9$. The precision contract and the three Mother Laws are model statements (violet, [@def-ch01-observer-precision], [@def-ch01-axiom-omega]), and the transport picture is schematic; $\kappa \le 1$ from the Gram form and the local group with any point $o$ as identity follow the chapter's derivations and are labelled argued. The film labels the contradiction $0 = 1$ at the zero quadruple, the blocked match on the Nat axiom `n`, the projection of `42` with its `Prop` proof erased, and the schematic `class OmegaSpace` as argued. With constant $\kappa \equiv 1$, $Q_8$ satisfies every field in the interface (checked case by case on screen). Its readings fail separation at $(1,-1)$ and have infimum $1$, so they also fail zero-reaching.
 :::
 
 ::: {.remark #rem-ch01-three-route-comparison title="Comparison of Raw axiom, Classical Mathlib, and Zero-Axiom OmegaSpace Routes (MODEL)"}
@@ -164,7 +362,7 @@ The architectural contrast across the three formalization routes is stark:
 | Comparison Axis | Raw Custom `axiom` | Classical `Mathlib.Real` Stack | Zero-Axiom `OmegaSpace` Stack |
 | :--- | :--- | :--- | :--- |
 | **Axiom Closure Audit** | Exposes unchecked custom `axiom`; vulnerable to `False` | Imports `{propext, Classical.choice, Quot.sound}` | Empty transitive axiom closure ($\varnothing$) |
-| **Executable Evaluation** | Stalls reduction on inert constants | Real division, roots, and derivatives become `noncomputable` | Pure integer and fraction operations compile natively |
+| **Executable Evaluation** | Computation that needs an unimplemented data axiom stalls. Proofs in `Prop` can erase. | Real division, roots, and derivatives become `noncomputable` | Pure integer and fraction operations compile natively |
 | **How Laws Are Checked** | Declarations enter the trusted base directly | Depends on the declaration and its axiom audit | Supply a certificate for each law on the chosen carrier |
 | **Geometric Singularities** | The domain must be specified separately | Managed via smooth charts, limit filters, and quotients | Nonzero homogeneous coordinates keep squared-norm denominators positive |
 :::
@@ -172,7 +370,7 @@ The architectural contrast across the three formalization routes is stark:
 The diagram below maps these three formalization routes alongside the three Mother Laws of `AXIOM-Ω`, showing at a glance how the zero-axiom bare CIC floor separates cleanly from both the classical three-axiom stack and the unchecked custom `axiom` trap.
 
 ::: {.figure src="ch01-axiom-omega-cic"}
-**Three formalization routes and the Mother Laws of AXIOM-Ω.** The constructive route illustrates how to supply certificates for individual model laws. Bare CIC with OmegaMath provides zero-axiom integer and fraction operations. The classical real and custom-axiom routes have their own trust bases. See [@def-ch01-zero-axiom-core], [@def-ch01-axiom-omega], and [@rem-ch01-three-route-comparison].
+**Three formalization routes and the Mother Laws of AXIOM-Ω.** The constructive route illustrates how to supply certificates for individual model laws. Bare CIC with OmegaMath provides zero-axiom integer and fraction operations. The magenta panel shows why a match on the data axiom `n : Nat` stalls. See [@def-ch01-zero-axiom-core], [@def-ch01-axiom-omega], and [@rem-ch01-three-route-comparison].
 :::
 
 With the logical foundation and model laws in place, start with a commutative carrier in one dimension. The homogeneous integer projective line $\mathbb{QP}^1$ crosses the antipode while keeping every reading finite.

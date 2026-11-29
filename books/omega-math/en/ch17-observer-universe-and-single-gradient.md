@@ -32,7 +32,25 @@ $$
 
 Two structural consequences follow immediately (`MODEL`). First, **tautological idle loops generate zero time**: replaying $[x, x, x] = x$ on a stored state or rescanning an old comparison in $\mathcal{K}_0$ yields $x_\perp = 0$ and $\Delta b_1 = 0$, hence **$\Delta\tau \equiv 0$**; structural time advances only when genuine new structure crystallizes. Second, **the observer is the universe ($\mathfrak{O} \equiv \mathcal{U}_\Omega$)**: every state capable of inducing a nontrivial readout already belongs to $\mathcal{S}$, and under the faithful comparison quotient collapsing zero-response ghosts the exterior complement vanishes, leaving self-contained monadic universes interacting strictly through shared $\kappa$-preserving substructures.
 
-A fixed linear evolution and observation give a concrete tower of growing subspaces. Two frozen theorems give its growth bound and permanence of a plateau.
+If two executions leave the same archive, can a reader tell whether they accumulated the same structural time? First consider a finite model. If each structural increment depends only on the current state and action, and the rational increments share a denominator, they can be expressed as integer costs. The question is then whether the same record of actions and readings can carry different total costs.
+
+::: {.theorem #thm-om-ch17-archive-clock-recovery title="Archive Clock Recovery and a Finite Bound on Ambiguity" lean="D5/S3/ObserverMemory/Algorithms/ArchiveClockRecovery.archive_clock_recovery_and_finite_ambiguity"}
+Consider a finite deterministic system with $n$ states, finite sets of actions and readings, and a nonempty set of allowed initial states. Each action has a domain of legality and, where legal, gives a successor state, a reading, and an integer cost. The archive records the action and reading at each step, and the clock adds the costs. Two executions are synchronized if they use the same action word, both are legal at every step, and their readings agree at every step. The following conditions are equivalent.
+
+1. A single function recovers the total cost from every legal archive starting at an allowed initial state.
+2. The total costs of the two executions agree along every synchronized path from two allowed initial states.
+3. For every state pair reachable along a synchronized path from two allowed initial states, whenever the same action is legal on both sides and yields the same reading, its two costs agree.
+
+If recovery fails, two legal executions from allowed initial states use the same action word of length at most $n^2$ and leave identical archives with different total costs.
+:::
+
+::: {.proof}
+Two legal executions leave the same archive exactly when they are synchronized. If their total costs always agree, assign each realized archive its common cost and every other archive zero. The total-cost difference is the sum of edge differences along the synchronized path. Equal costs on each edge force the sum to vanish. Conversely, subtracting the sums of consecutive prefixes gives the cost difference on the last edge. If recovery fails, choose a shortest synchronized path to the source of an edge with unequal costs. Any segment between repeated state pairs could be removed, so the prefix visits at most $n^2$ pairs. If the prefix already has unequal costs, it supplies the witness. Otherwise appending the last edge supplies it within $n^2$ steps. The full proof is checked by the Lean kernel.
+:::
+
+With a finite transition table, the third condition can be checked directly. Start a breadth-first search from all ordered pairs of allowed initial states and try each action at each pair. When an action is legal on both sides and gives equal readings, compare its two costs. If they agree, enqueue the successor pair if it has yet to be visited, recording its predecessor and the action. If they differ, reconstruct the action word from the predecessor records and append the current action. Every recorded edge had equal costs, so the totals first differ at that final step. If the queue empties, every reachable synchronized edge has been checked and the archive clock can be recovered.
+
+In the linear model, a fixed evolution and observation give a tower of growing subspaces. The next theorems bound its growth and characterize when a plateau persists.
 
 ::: {.theorem #thm-om-ch17-krylov-growth-and-stability title="Strict Growth Bound and Permanent Stability of Observable Krylov Subspaces" lean="D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently"}
 Let $V$ and $Y$ be finite-dimensional inner-product spaces over $\mathbb{k} \in \{\mathbb{R}, \mathbb{C}\}$, let $T : V \to_{\mathbb{k}} V$ and $C : V \to_{\mathbb{k}} Y$ be linear maps, and write $\mathcal{K}_m := \operatorname{observableKrylov}(T, C, m)$ for the $m$-th observable Krylov subspace. Then:
