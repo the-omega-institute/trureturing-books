@@ -138,6 +138,34 @@ python3 ch39-three-clock-minimal-memory.py
 lean +leanprover/lean4:v4.35.0 ShellProjection.lean
 ```
 
+### A.4.1 顶粲等质量时的相位匹配与开隙展开 {#sec-ou-appa-top-charm-replay}
+
+沿用第 8.1 节的实正交标架 $(t,v,n)$，取 $b=(4t+3v)/5$、$s=(-3t+4v)/5$、$c=(4v+3n)/5$ 及 $u=(-3v+4n)/5$。记 $P_x=xx^*$，上型算子为 $P_t+(1-\delta)P_c$，下型算子为 $P_b+(2/5)P_w$。比较 $w_i=(4s+3in)/5$ 和 $w_1=C s+S n$，其中
+$$
+C=\frac{d y-a x}{a^2+d^2},\qquad S=\frac{a y+d x}{a^2+d^2},
+\qquad (a,d,x,y)=\left(\frac{12}{25},\frac45,\frac{12\sqrt{41}}{125},\frac{4\sqrt{481}}{125}\right).
+$$
+$C^2+S^2=1$，且孤立轻线 $u$ 在两套下型本征基上的权重均为 $(81/625,5904/15625,7696/15625)$，按下型本征值 $(1,2/5,0)$ 排列。逐列调相后把第一套基送到第二套基，即得到固定 $u$ 的共同酉对齐 $U_0$。在顶粲简并点 $\delta=0$，两对质量算子因此具有相同的共同酉不变量。若 $0<\delta<1$，两套谱均简单。按第 8 章同一四元组约定，两条支路的有向 CKM 读数分别为 $-5184/78125$ 与 $0$。有向六次迹之差则为 $-(31104/1953125)\delta(1-\delta)$，在简并点连续归零。 [第 8 章的固定角标架与迹不变量](ch08-flavor-hierarchy-and-ckm.md#ex-ou-ch08-commutator-floor)
+
+记对齐后的目标和源分别为 $(P-\delta Q,B)$、$(P-\delta R,B)$，其中 $P=I-P_u$、$Q=P_c$、$R=U_0 Q U_0^*$，且 $D=R-Q=PDP$。用实 Frobenius 内积 $\langle\ ,\ \rangle$ 定义代价为两项残差的范数平方和。取无迹反厄米生成元的实坐标 $K(x)$，令 $G$ 为 $K\mapsto([K,P],[K,B])$ 的 Gram 矩阵，$g_j=\langle D,[K_j,R]\rangle$。$B$ 的简单谱与 $u$ 的三个非零坐标保证共同稳定子只有标量，故 $G>0$。紧性将小间隙下的全局极小点送入单位元的局部坐标（除去标量）。驻定方程在该点的 Hessian 为 $2G$，给出解析的极小分支。因 $\langle D,[K,P]\rangle=0$，生成元的首项为二阶。
+
+对生成元 $\delta^2 K(x)$，扣除 $\delta^2\|D\|_{\mathrm F}^2$ 后再除以 $\delta^4$，代价的前三项为
+$$
+\begin{aligned}
+F_0(x)&=x^{\mathsf T}Gx+2g^{\mathsf T}x,\\
+F_1(x)&=-\langle[K(x),P],[K(x),Q+R]\rangle,\\
+F_2(x)&=\langle[K(x),Q],[K(x),R]\rangle .
+\end{aligned}
+$$
+令 $x_*=-G^{-1}g$、$h=\nabla F_1(x_*)/2$、$\ell=-G^{-1}h$。解析极小分支的缩放坐标为 $x_*+\delta\ell+O(\delta^2)$。三次共轭项可用 $T=[K(x),\,\cdot\,]$ 的反自伴性求出。展开两项残差平方中的交叉迹后，三次项在纯端点处消失，开隙的一次项为 $-\delta\langle D,T^3P\rangle/3$，此处的 $T$ 尚未乘上 $\delta^2$。二次共轭项对间隙至多二次，$T$ 的四次及以上幂从八阶开始。
+
+因此最小平方代价的七阶系数为
+$$
+\zeta=F_1(\ell)+dF_2(x_*)[\ell]
+      -\frac13\langle D,[K_*,[K_*,[K_*,P]]]\rangle,\qquad K_*=K(x_*).
+$$
+缩放坐标的二阶项在七阶系数中只与 $2G\ell+\nabla F_1(x_*)=0$ 配对，更高项由 $\nabla F_0(x_*)=0$ 消去。用 Cayley 变换 $(I-H/2)^{-1}(I+H/2)$ 复算时，取 $H=\delta^2K_*+\delta^3K(\ell)$。Cayley 对数与 $H$ 的首个差项是 $H^3/12$，代价对生成元的一次项自间隙的二阶起算，故该修正从八阶才进入代价。利用对齐基中 $u$ 的三个权重作对角度量，矩阵乘法可在 $\mathbb Q(i,\sqrt{19721})$ 上完成。夹住平方根并代入系数公式得到 $-0.3214837039<\zeta<-0.3214837037$。在 $\delta=1/128,1/256$，分别扣除该酉试探代价的二至六阶项后除以 $\delta^7$，所得数值约为 $0.4231458250$ 和 $0.0505797198$。
+
 ## A.5 临界弦长的边束计数 {#sec-ou-appa-clock-bundle-count}
 
 沿用第 2 章 §2.1 的临界弦长模型，取 $D=724$，用顶点重定相尽可能多地保留原边输运。[第 2 章](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-1)

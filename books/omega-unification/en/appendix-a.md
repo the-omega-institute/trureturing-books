@@ -138,6 +138,34 @@ python3 ch39-three-clock-minimal-memory.py
 lean +leanprover/lean4:v4.35.0 ShellProjection.lean
 ```
 
+### A.4.1 Replaying the top–charm phase match as the gap opens {#sec-ou-appa-top-charm-replay}
+
+In the real orthonormal frame $(t,v,n)$ of §8.1, set $b=(4t+3v)/5$, $s=(-3t+4v)/5$, $c=(4v+3n)/5$ and $u=(-3v+4n)/5$. Write $P_x=xx^*$. Use $P_t+(1-\delta)P_c$ for the up-type operator and $P_b+(2/5)P_w$ for the down-type operator. Compare $w_i=(4s+3in)/5$ and $w_1=C s+S n$, with
+$$
+C=\frac{d y-a x}{a^2+d^2},\qquad S=\frac{a y+d x}{a^2+d^2},
+\qquad (a,d,x,y)=\left(\frac{12}{25},\frac45,\frac{12\sqrt{41}}{125},\frac{4\sqrt{481}}{125}\right).
+$$
+Here $C^2+S^2=1$. The isolated light line $u$ has the same weights $(81/625,5904/15625,7696/15625)$ in both down-type eigenbases, listed in eigenvalue order $(1,2/5,0)$. Rephase the columns and send the first basis to the second to obtain a common unitary alignment $U_0$ fixing $u$. Thus the two mass pairs agree on every common-unitary invariant at the top–charm degeneracy $\delta=0$. For $0<\delta<1$ the spectra are simple. With the quartet convention of Chapter 8, the two paths have signed CKM readings $-5184/78125$ and $0$, respectively. The signed sextic trace contrast is $-(31104/1953125)\delta(1-\delta)$ and tends continuously to zero at the degeneracy. [The fixed-angle frame and trace invariants in Chapter 8](ch08-flavor-hierarchy-and-ckm.md#ex-ou-ch08-commutator-floor)
+
+The aligned target and source are $(P-\delta Q,B)$ and $(P-\delta R,B)$, with $P=I-P_u$, $Q=P_c$, $R=U_0 Q U_0^*$ and $D=R-Q=PDP$. The cost is the sum of squared Frobenius residuals, with real inner product $\langle\ ,\ \rangle$. Use real coordinates $K(x)$ on the traceless skew-Hermitian generators. Let $G$ be the Gram matrix of $K\mapsto([K,P],[K,B])$ and put $g_j=\langle D,[K_j,R]\rangle$. The simple spectrum of $B$ and the three nonzero coordinates of $u$ make the common stabilizer scalar, so $G>0$. Compactness places every small-gap minimizer in a chart about the identity modulo scalars. The endpoint Hessian $2G$ gives an analytic minimizing branch via the stationary equation. The generator starts at second order because $\langle D,[K,P]\rangle=0$.
+
+For the generator $\delta^2 K(x)$, subtract $\delta^2\|D\|_{\mathrm F}^2$ from the cost and divide by $\delta^4$. The first three coefficients are
+$$
+\begin{aligned}
+F_0(x)&=x^{\mathsf T}Gx+2g^{\mathsf T}x,\\
+F_1(x)&=-\langle[K(x),P],[K(x),Q+R]\rangle,\\
+F_2(x)&=\langle[K(x),Q],[K(x),R]\rangle .
+\end{aligned}
+$$
+Set $x_*=-G^{-1}g$, $h=\nabla F_1(x_*)/2$ and $\ell=-G^{-1}h$. The scaled coordinate of the analytic minimizer is $x_*+\delta\ell+O(\delta^2)$. To compute the cubic conjugation term, use the skew-adjoint operator $T=[K(x),\,\cdot\,]$ in the cross traces of the two squared residuals. The endpoint part vanishes, and the part linear in the gap is $-\delta\langle D,T^3P\rangle/3$ before scaling $T$ by $\delta^2$. The quadratic conjugation term is at most quadratic in the gap, and fourth and higher powers of $T$ contribute from order eight.
+
+The seventh-order coefficient of the minimum squared cost is therefore
+$$
+\zeta=F_1(\ell)+dF_2(x_*)[\ell]
+      -\frac13\langle D,[K_*,[K_*,[K_*,P]]]\rangle,\qquad K_*=K(x_*).
+$$
+At order seven the second-order term of the scaled coordinate pairs only with $2G\ell+\nabla F_1(x_*)=0$. Higher terms cancel by $\nabla F_0(x_*)=0$. The Cayley replay uses $(I-H/2)^{-1}(I+H/2)$ with $H=\delta^2K_*+\delta^3K(\ell)$. Its logarithm first differs from $H$ by $H^3/12$. The part of the cost linear in the generator starts at second order in the gap, so the logarithm correction first enters at order eight. The three weights of $u$ give a diagonal metric in the aligned basis, allowing the matrix arithmetic over $\mathbb Q(i,\sqrt{19721})$. Bounding the square root and substituting into the coefficient formula gives $-0.3214837039<\zeta<-0.3214837037$. At $\delta=1/128,1/256$, subtracting orders two through six from the cost of the unitary trial and dividing by $\delta^7$ gives approximately $0.4231458250$ and $0.0505797198$, respectively.
+
 ## A.5 Counting Edge Bundles at the Critical Chord Length {#sec-ou-appa-clock-bundle-count}
 
 Use the critical-chord model in §2.1 with $D=724$. Choose vertex phases to preserve as many original edge transports as possible. [Chapter 2](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-1)
