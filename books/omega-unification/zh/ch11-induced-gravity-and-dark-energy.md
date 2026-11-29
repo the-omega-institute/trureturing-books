@@ -322,7 +322,7 @@ $$
 
 若允许四条谱共用一个裸真空常数 $h$，要求改为 $W_i+h=c$。这个常数与共同截止标度无关，各谱的 $K_i=1$ 和 $DK_i=DW_i=0$ 照旧。此时只需令四个诱导真空读数相等，再选 $h$。用三个压力差消去 $h$ 后，在所有正截止测度与所有实数 $h$ 上，精确标定所需的总变差下确界落在 $1.7916\times10^{10}$ 与 $1.8164\times10^{10}$ 之间。因此一个可自由选择的共同常数仍无法把四谱精确标定纳入 $10^{10}$ 的抵消预算。[共同裸真空项的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2834#issuecomment-7245863860)
 
-总变差接近最优值时，四点对偶证书把测度集中在接触点附近，并给出权重转移的有界 Lipschitz 距离估计。 [复算细节](appendix-a.md#sec-ou-appa-cutoff-contact)
+总变差接近最优值时，四点对偶证书把测度集中在接触点附近，并给出权重转移的有界 Lipschitz 距离估计。 [复算细节](appendix-a-core-replay-certificates.md#sec-ou-appa-cutoff-contact)
 
 若用有界的截止密度 $d\mu=f(x)\,dx$ 分布权重，五矩标定还要求多高的峰值？沿用零裸项、无隐场和 $c=10^{-122}$，分别标定三枚谱，$\operatorname*{ess\,sup}|f|$ 的最小值在 #11661、#11934、#12207 上依次约为 $5.0075193\times10^{10}$、$5.0709008\times10^{10}$、$5.0057400\times10^{10}$。每个最优密度依次取负、正、负、正、负五段，各段绝对值相同。以 #12207 为例，四次换号发生在 $x\approx0.037540,0.214910,0.544173,0.866803$。五个矩确定换号位置与峰值，对偶函数在每一段的符号迫使最优密度几乎处处唯一。若另要求密度连续，同一个峰值仍能任意逼近，换号跳跃使下确界无法取到。[五矩标定所需的最小峰值密度](https://github.com/the-omega-institute/trureturing-books/issues/2787#issuecomment-7246876916)
 
@@ -829,7 +829,7 @@ $$
 
 仍取 $[0,Z]$ 上任意正实权概率谱，令 $h\downarrow0$、$\varepsilon_h\to0$ 且 $\varepsilon_h/h\to\lambda\in[0,\infty]$。可行谱的弱极限恰为满足 $\int B_u\,d\nu=B_u(s)$ 和 $0\le H(s)-\int H\,d\nu\le 2u^3\lambda$ 的概率谱，其中 $H(z)=e^{-uz}$。$\lambda=\infty$ 时略去第二式的上界。两核差商一致趋于 $H/u^3$，而 $H$ 作为 $B_u$ 的函数严格凹。反过来，向适当端点混入 $O(h)$ 权重即可配平两读数的平均，剩余偏差互为相反数。若 $\lambda>0$ 且误差略超预算，再向参考层混入趋零的权重即可。$\lambda=0$ 时严格凹性迫使 $\nu=\delta_s$。任意 $\lambda>0$ 都可混入小份匹配 $B_u(s)$ 的端点谱而产生正输运。例如 $u=s=1,Z=3$、$\lambda=1/16$ 允许逼近纯端点谱，其输运距离约为 $1.79481244$。 [极限谱与端点权重复算](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7243389068)
 
-若改为已知恰有 $N\ge2$ 个等权正单位态，参考仍只有一层 $s>0$，两读数按态数平均，则即使移去质量上限也有正的误差门槛（手工推导）。令 $p=(N-1)/N$、$C_h=(B_u+B_{u+h})/2$。若 $C_h(s)\le p C_h(0)$，用 $pC_h(t_h)=C_h(s)$ 决定剩余 $N-1$ 态的共同平方质量，门槛为 $B_u(s)-pB_u(t_h)$。否则剩余态全取零质量，门槛为 $B_u(s)-pB_u(0)$。低于门槛时所有可行质量一致有界，达到门槛便可有任意重的有限质量态。固定态数迫使最重的一态带走恰 $1/N$ 的权重。对 $u=s=1$、$N=3$，门槛随 $h\downarrow0$ 约为 $0.0194865h$。 [门槛推导与复算](appendix-a.md#sec-ou-appa-vacuum-mass-bound)
+若改为已知恰有 $N\ge2$ 个等权正单位态，参考仍只有一层 $s>0$，两读数按态数平均，则即使移去质量上限也有正的误差门槛（手工推导）。令 $p=(N-1)/N$、$C_h=(B_u+B_{u+h})/2$。若 $C_h(s)\le p C_h(0)$，用 $pC_h(t_h)=C_h(s)$ 决定剩余 $N-1$ 态的共同平方质量，门槛为 $B_u(s)-pB_u(t_h)$。否则剩余态全取零质量，门槛为 $B_u(s)-pB_u(0)$。低于门槛时所有可行质量一致有界，达到门槛便可有任意重的有限质量态。固定态数迫使最重的一态带走恰 $1/N$ 的权重。对 $u=s=1$、$N=3$，门槛随 $h\downarrow0$ 约为 $0.0194865h$。 [门槛推导与复算](appendix-a-core-replay-certificates.md#sec-ou-appa-vacuum-mass-bound)
 
 这一锐界也适用于含端点的实权参考谱（手工推导，`ARGUED`）。若 $d$ 个占据层中有 $e$ 个位于已知平方质量带 $[0,Z]$ 的端点，并且至少有一个内层，令 $r=2d-e-1$，在 $u+a_jh$ 取 $r+1$ 次读数，偏移 $0=a_0<\cdots<a_r$ 固定。对原始读数各偏离参考值至多 $\varepsilon$ 的所有带内概率谱，最坏 $W_1$ 趋零当且仅当 $\varepsilon/h^r\to0$，其间的锐首项为 $C\sqrt{\varepsilon/h^r}$。每占据一个端点便少需一次读数，误差门槛也少一阶。譬如一层无质量、一层在带内时，三次读数要求 $\varepsilon=o(h^2)$。证书在端点呈线性、在内层呈二次，故首项的系数由内层分裂决定。[系数、推导与复算](appendix-a.md#sec-ou-appa-vacuum-confluent-transport)
 

@@ -1,6 +1,6 @@
 # Identification and Error Bounds for Finite-Temperature Transfer Spectra {#sec-ou-appa-transfer-spectrum}
 
-Starting from [the six-pole synthetic center of the common heavy-mass certificate](appendix-a.md#sec-ou-appa-common-heavy-masses), this section identifies the readings that recover spectral lines, transition endpoints, and relative energy levels for a fixed transfer matrix and two local sources.
+Starting from [the six-pole synthetic center of the common heavy-mass certificate](appendix-a-core-replay-certificates.md#sec-ou-appa-common-heavy-masses), this section identifies the readings that recover spectral lines, transition endpoints, and relative energy levels for a fixed transfer matrix and two local sources.
 
 **From time transfer to identifiable spectral lines (hand derivation).** Suppose a positive definite Hermitian transfer matrix $T$, a period of $N$ time layers, spacing $a>0$, and two local source operators $J_i$ are given. Set $Z=\operatorname{tr}T^N$ and $C_{ij}(n)=Z^{-1}\operatorname{tr}(T^{N-n}J_iT^nJ_j^\dagger)$. The reflection-even response is $R(k)=\sum_{n=0}^{N-1}\cos(2\pi kn/N)C(n)$, with $x_k=2[1-\cos(2\pi k/N)]/a^2$. In the transfer eigenbasis, define $p_l=\lambda_l^N/Z$ and $v_{lm}=((J_1)_{lm},(J_2)_{lm})^{\mathsf T}$. Each pair $\lambda_l>\lambda_m$ gives $z=\lambda_m/\lambda_l$ and
 

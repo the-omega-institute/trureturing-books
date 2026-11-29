@@ -118,7 +118,7 @@ $$
 
 直接检验第 8.4.4 节留下的多特征标希格斯出路（追踪议题 `#2611`）表明：在未破缺的 $\mathbb{Z}_3$ 对称十九点球壳上组合三条轻希格斯特征线，不仅越过单特征标与原生单辐 CP 禁行界，还能用同一套跨七枚基准零点共享的参数同时校准夸克、带电轻子与跷跷板中微子：
 
-在七个零点上，同一组希格斯系数可同时检验夸克和轻子混合。具体的相位锚定、谱门控阶数与各零点误差列在附录。 [复算细节](appendix-a.md#sec-ou-appa-seven-zero-higgs)
+在七个零点上，同一组希格斯系数可同时检验夸克和轻子混合。具体的相位锚定、谱门控阶数与各零点误差列在附录。 [复算细节](appendix-a-core-replay-certificates.md#sec-ou-appa-seven-zero-higgs)
 
 ## 8.4.6 动力学 $\mathbb{Z}_3$ 破缺壳层四次势、旗舰零点盲迁移、轻强 CP 审计与低阶全顶点门控 {#sec-ou-ch08-dynamical-z3-higgs-blind-transfer-strong-cp}
 

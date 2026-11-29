@@ -1,6 +1,6 @@
 # 有限温转移谱的辨识与误差 {#sec-ou-appa-transfer-spectrum}
 
-这里从[共同重质量证书的六极点合成中心](appendix-a.md#sec-ou-appa-common-heavy-masses)出发，说明固定时间转移矩阵及两局域源时，可以从哪些读数恢复谱线、跃迁端点与相对能级。
+这里从[共同重质量证书的六极点合成中心](appendix-a-core-replay-certificates.md#sec-ou-appa-common-heavy-masses)出发，说明固定时间转移矩阵及两局域源时，可以从哪些读数恢复谱线、跃迁端点与相对能级。
 
 **从时间转移到可辨识的谱线（手工推导）。** 若已给定正定厄米转移矩阵 $T$、周期 $N$ 个时间层、格距 $a>0$ 及两局域源算符 $J_i$，记 $Z=\operatorname{tr}T^N$、$C_{ij}(n)=Z^{-1}\operatorname{tr}(T^{N-n}J_iT^nJ_j^\dagger)$。反射偶部取 $R(k)=\sum_{n=0}^{N-1}\cos(2\pi kn/N)C(n)$，对应 $x_k=2[1-\cos(2\pi k/N)]/a^2$。在转移本征基中，设 $p_l=\lambda_l^N/Z$，$v_{lm}=((J_1)_{lm},(J_2)_{lm})^{\mathsf T}$。每对 $\lambda_l>\lambda_m$ 给出 $z=\lambda_m/\lambda_l$ 及
 

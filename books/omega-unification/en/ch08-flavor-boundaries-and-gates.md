@@ -118,7 +118,7 @@ $$
 
 Directly testing the multi-character escape route flagged in Section 8.4.4 (tracking issue `#2611`) shows that combining the three light Higgs characters on the unbroken $\mathbb{Z}_3$-symmetric 19-site shell overcomes the single-character and native-spoke CP obstructions while simultaneously calibrating quarks, charged leptons, and seesaw neutrinos across all seven benchmark zeros with one shared coefficient set:
 
-The same Higgs coefficients test quark and lepton mixing across seven zeros. The appendix gives the phase anchors, the orders of the spectral gates, and the errors across the zeros. [Certificate details](appendix-a.md#sec-ou-appa-seven-zero-higgs)
+The same Higgs coefficients test quark and lepton mixing across seven zeros. The appendix gives the phase anchors, the orders of the spectral gates, and the errors across the zeros. [Certificate details](appendix-a-core-replay-certificates.md#sec-ou-appa-seven-zero-higgs)
 
 ## 8.4.6 Dynamical $\mathbb{Z}_3$-Breaking Shell Quartics, Blind Flagship Transfer, Light Strong-CP Audit, and Low-Degree Full-Vertex Gates {#sec-ou-ch08-dynamical-z3-higgs-blind-transfer-strong-cp}
 
