@@ -222,6 +222,36 @@ $$
 For the first identity, expanding $(d^1(d^0 f))(x, y, z) = \bigl((f(z) - f(y)) + (f(y) - f(x))\bigr) - (f(z) - f(x))$ cancels the intermediate term $f(y)$ pairwise in the abelian group. For the second, expanding the four face terms in $(d^2(d^1 e))(x, y, z, w)$ and regrouping by associativity and commutativity reduces both the positive and negative halves identically to $\bigl(e(z, w) + e(y, z) + e(x, y)\bigr) - e(x, w)$, whose difference is zero. Both declarations carry an empty axiom closure (`axioms: []`) in the Lean 4 kernel. The full proof is checked by the Lean kernel.
 :::
 
+**Calibrating the common edge weight at the heat crossing (derivation and rational interval certificate, ARGUED / NUM).** Return to the two dual edges $u,v$ of path A. Give them weights $1+\beta s+a$ and $1+\beta s-a$ in the first assignment, and swap those weights in the second assignment. Every other edge has weight $1$. Here $s=a^2$. Set $B=uu^{\mathsf T}-vv^{\mathsf T}$, $C=uu^{\mathsf T}+vv^{\mathsf T}$, and $M=5I-L_A$, so $L_\pm=L_A+\beta s C\pm aB$. With $H$ again denoting the gap between the two heat traces, remove its odd factor by setting $G(t,s,\beta)=e^{5t}H(t)/(2a)$.
+
+Let $g_{j,k}(t)$ be the coefficient of $a^jb^k$ in $\operatorname{tr}e^{t(M-aB-bC)}$. Take $t_0$ to be the simple root of $g_{1,0}$ in $(1.826915842876926,1.826915842876928)$ and evaluate the coefficients below at $t_0$. Substitute $b=\beta s$ and take the odd part in $a$ to obtain
+
+$$
+\begin{aligned}
+G(t_0,s,\beta)&=s(g_{3,0}+\beta g_{1,1})+s^2Q(\beta)+s^3R(\beta)+O(s^4),\\
+Q(\beta)&=g_{5,0}+\beta g_{3,1}+\beta^2g_{1,2},\\
+R(\beta)&=g_{7,0}+\beta g_{5,1}+\beta^2g_{3,2}+\beta^3g_{1,3}.
+\end{aligned}
+$$
+
+Set $\beta_*=-g_{3,0}/g_{1,1}$ and $c_1=-Q(\beta_*)/g_{1,1}$. With $\beta=\beta_*+c_1s+\kappa s^2$, the terms in $s$ and $s^2$ cancel. Throughout $0<|a|\le1/50$, $0\le\kappa\le1/50$, there is exactly one simple crossing in $J=[1.82689,1.82694]$. For each $s$, exactly one $\kappa_0(s)$ places that crossing at $t_0$, and
+
+$$
+0.00940<\kappa_0(s)<0.00947.
+$$
+
+When $\kappa$ is below the threshold, the crossing occurs later than $t_0$. When $\kappa$ is above it, the crossing occurs earlier than $t_0$. For $\kappa\ne\kappa_0(s)$, two applications of the mean value theorem convert the edge-weight calibration error into a time displacement,
+
+$$
+0.303<\frac{t_0-t_{\mathrm{cross}}}{a^6(\kappa-\kappa_0(s))}<0.304.
+$$
+
+The denominator is the change in the common weight of each marked edge from the value that pins the time. At $s=0$, the continuous extension of $G(t_0,s,\beta)/s^3$ is $c_1Q'(\beta_*)+R(\beta_*)+\kappa g_{1,1}$. The limit of $\kappa_0(s)$ therefore lies in $(0.009429618129415,0.009429618129416)$.
+
+Starting from $I$, multiply on the left by $M-aB-bC$ through power $72$, retaining coefficients with $j+2k\le13$. Bound the time-series remainder using $\|M\|=5$ and $\|B\|=\|C\|=2$, and bound the omitted weight degrees by the absolute coefficient sum at $|a|=1$, $|b|=3/8$. Cancel the low-order terms at $\kappa=0$ first, then use $\partial_\kappa(G/s^3)=G_\beta/s$ to extend the bounds to the rest of the range. Rational intervals give $G_t\in(-35.58936,-35.56078)$ and, at $t_0$, $G_\beta/s\in(-10.79263,-10.78647)$. At $\kappa=0.00940$ and $\kappa=0.00947$, the scaled gap $G(t_0,s,\beta)/s^3$ exceeds $0.000076$ and is below $-0.000203$, respectively. Across the calibration range, $|G(t_0,s,\beta)|<0.115s^3$. The time-slope bound then gives opposite signs at the ends of $J$.
+
+At $a=1/50$ and rational time $t=1.8269158428769268200545$, rebuild the integer multiples of $6I-L_\pm$ directly and sum their power traces at $\beta=0.348776356625915$ and $\beta=0.3487763566371152$. The gap $H$ is positive at the first input and negative at the second. Each comparison allows an absolute error of $10^{-20}$ per heat trace. The rational inputs approximate the two ends of the calibration interval.
+
 [@thm-ou-ch10-coboundary-zero] anchors simplicial exactness; to determine whether discrete geometry yields a physical graviton, however, we must confront propagators, reflection positivity, and extrinsic shear.
 
 ## 10.2 Long-Wave Spin-2 Propagator, Reflection Positivity, and Shear Constraints {#sec-ch10-spin2-reflection-shear}
