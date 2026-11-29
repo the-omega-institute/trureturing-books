@@ -179,6 +179,27 @@ With arbitrary positive real heights, the minimum support for the six input cell
 
 The decimals in the table are exact. From lowest to highest, the three height bands contain the fourth, third and first points, respectively. Substituting into $F(j)=\sum_i p_i(1-y_i)/(1+(j^2-1)y_i)$ places every reading more than $2.68\times10^{-24}$ from the nearest endpoint of its cell. The first point gives a maximum height between $2.90\times10^{17}$ and $2.91\times10^{17}$. The second point lies in the selector gap just below the top band. The threshold of about $8.68908\times10^{17}$ above applies to the radial relaxation with the certified gaps enforced.
 
+The first eight readings already force five support points. **Hand derivation and exact rational checks.** Use the radial clock in the table above and write $c_j=\lfloor 2^{b_j}F(j)\rfloor$. Keep the first six readings at $44$ bits and take $48$ and $47$ bits at readings seven and eight, whose codes are $262733796197938$ and $129034304921111$. Every positive probability clock in these eight half-open cells needs at least five support points, and the table gives a five-point realization.
+
+Put $z=(1-y)/y$, $t_j=j^2$, $Q(z)=\prod_{j=1}^8(z+t_j)$, and $v(z)=(1,z,z^2,z^3,z^4)^T$. Each support point contributes at most one rank to $H=\int v(z)v(z)^T/Q(z)\,dp$, including the compactified endpoint $z=\infty$ by continuity. Partial fractions in each matrix entry, with $e=(0,0,0,0,1)^T$, give
+
+$$
+H=ee^T+\sum_{j=1}^8\frac{1-F(j)}{t_jQ'(-t_j)}\,v(-t_j)v(-t_j)^T .
+$$
+
+Here $F(j)=\int z/(z+t_j)\,dp$, and the constant matrix comes from the polynomial part of $z^8/Q(z)$. Since $Q'(-t_j)$ has sign $(-1)^{j-1}$, the smallest matrix in positive semidefinite order over the closed cell box uses the upper endpoints for odd readings and the lower endpoints for even ones. Its five leading principal minors $\Delta_r$ each lie strictly between $2^{a_r}$ and $2^{a_r+1}$, with $a=(-64,-115,-156,-199,-201)$. Thus $H$ is positive definite throughout the box and every matching clock needs at least five points.
+
+Even the first seven exact readings admit a four-point radial clock. Put $D_7(y)=\prod_{j=2}^{7}(1+(j^2-1)y)$ and apply four-node Gaussian quadrature to the measure $dp/D_7$ from the table above. It integrates polynomials through degree seven, including $D_7$ and its products with the first seven clock kernels. Multiplying the quadrature weights by the values of $D_7$ at their nodes gives normalized positive weights for the four-point clock. With the other precisions fixed, taking one bit off either the seventh or the eighth reading also admits a four-point clock. Each entry below gives $(10^{18}y_i,10^{18}p_i)$.
+
+| One bit removed from reading seven | One bit removed from reading eight |
+| --- | --- |
+| $(999997921534913006,46622350)$ | $(999997619874332126,46622360)$ |
+| $(4902090893864225,234409156693446032)$ | $(4902090894908631,234409156476878107)$ |
+| $(1212672369753559,373990912158596906)$ | $(1212672378065503,373990908938933691)$ |
+| $(53117720415,391599931101334712)$ | $(53121837986,391599934537565842)$ |
+
+At the original precisions, the left column raises only the even seventh code by one, and the right column lowers only the odd eighth code by one. Removing the last bit at the corresponding setting gives the same first eight codes as the benchmark radial clock. The five-point lower bound also applies to clocks supported on eligible Riemann zeros. The four-point witnesses use arbitrary positive real heights.
+
 Changing the number of unrestricted heights also changes how much excess band mass is needed for the same twelve codes. A six-point clock achieves $8.47811\times10^{-11}<p(B)-W<8.47812\times10^{-11}$. Its point with $999999999994<\gamma<999999999995$ lies in the gap below the top band. [Six-point clock with exact rational weights](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7248747252)
 
 Enforcing the certified gaps changes the minimum support to seven under $0<p(B)-W<10^{-10}$. In the third and fourth occupied radial intervals above, write $(a_-,a_+)$ and $(b_-,b_+)$ for the certified gaps between the inner ends of the contact enclosures. Emptying one side of either gap already forces a mass cost from the six input cells alone.
