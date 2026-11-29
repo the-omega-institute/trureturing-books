@@ -705,6 +705,8 @@ $$
 
 沿这条路径，两对矩阵在秩一端点重合。记 $B_\pm=B_{\pm i}$。对 $0<\varepsilon\le1/4$，以两部门 Frobenius 范数的平方和开根计距离，并在所有共同酉共轭中取最小值 $d_{\mathrm{orb}}$。距端点越近，轨道距离的首项越精确地由下型轻平面决定。 $d_{\mathrm{orb}}=\sqrt2\,\varepsilon^2+O(\varepsilon^3)$.
 
+在整个区间 $0<\varepsilon\le1/4$ 上还有显式界 $\varepsilon^2/270\le d_{\mathrm{orb}}\le\sqrt2\,\varepsilon^2$。恒等对齐给出上界。为求下界，先注意秩一端点处 $DW=0$。六次迹函数的二阶导数界给出，沿最优对齐后两对矩阵的连线有 $\|DW\|\le45\varepsilon/2$，而端点的带符号迹值相差至少 $\varepsilon^3/12$。沿线段积分便得下界。[全区间的轨道距离界与有理计算](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7245078055)
+
 恒等对齐的代价为 $\sqrt2\,\varepsilon CS=\sqrt2\,\varepsilon^2+O(\varepsilon^4)$。紧致性保证最小值由某个酉矩阵 $U$ 取得。将残差右乘 $U$，再用 $B_+-B_-=O(\varepsilon^2)$，可得 $[U,A],[U,B_-]=O(\varepsilon^2)$。在各自的质量基中，连接重线和轻平面的矩阵元所乘的谱隙至少为 $1-\varepsilon$，因此 $[U,P_t],[U,P_b]=O(\varepsilon^2)$。前者控制与 $t$ 相连的非对角元，后者控制其余非对角元和对角差 $U_{vv}-U_{tt}$。由 $\varepsilon[U,P_c]=[U,A]-[U,P_t]$，再用 $25[U,P_c]_{nv}=7U_{nv}+12(U_{nn}-U_{vv})$，得 $U_{nn}-U_{vv}=O(\varepsilon)$。酉性允许除去一个整体相位，使 $U=I+O(\varepsilon)$，同时 $U_{sn},U_{ns}=O(\varepsilon^2)$。
 
 将 $B_+U-UB_-$ 压缩到下型轻平面 $(s,n)$，两项重投影都消失。压缩块的 $sn$ 元为 $h(C^2-S^2)U_{sn}-ihCS(U_{ss}+U_{nn})$，$ns$ 元为 $-h(C^2-S^2)U_{ns}+ihCS(U_{ss}+U_{nn})$。由 $2hCS=\varepsilon^2+O(\varepsilon^4)$，两项的首阶分别为 $-i\varepsilon^2$、$i\varepsilon^2$，余项均为 $O(\varepsilon^3)$。把两项的平方模相加再开根，便得到与恒等对齐首项一致的 Frobenius 下界。[尖锐系数的手工推导](https://github.com/the-omega-institute/trureturing-books/commit/e74cb11cd44b9b861a037806cf2a087890ad6479)
