@@ -973,3 +973,11 @@ $$
 允许对实际段作精确原生细分时，同一障碍仍成立。由于复合端点门只有有限多个，足够短的路径中每个实际使用的门都固定 $q_*$。任何不固定 $q_*$ 的门都有正的极限位移，且在有限集合上一致成立。因此每个原生顶点的高度 $\langle q_*,N\rangle$ 相同，因为固定 $q_*$ 的正交作用保持该内积。在实际弧体上，函数 $1-\langle q_*,N\rangle=\tfrac12|N-q_*|^2$ 在极限基点具有正定 Hessian $(dN)^*dN$，故它在共同邻域中沿充分短的诱导测地线严格凸。每个正长段的两端高度相同，该函数在所有内点的值严格低于端点值。若再作正长细分，就会在这样的内点放置一个原生顶点，与保持的高度矛盾。在固定起点 $p_*$ 时，这还给出已配准路点近似的 $L$ 阶障碍。若候选法向都足够接近 $q_*$，则各门都固定 $q_*$，所有候选法向距 $q_*$ 的距离相同。若前两个候选法向与对应实际顶点的法向弦误差都至多为 $e$，则实际首步的法向弦长至多为 $2e$。实际首步长为 $AL$，其中 $A>0$ 固定。由局部逆高斯估计，存在 $c>0$ 使 $e\ge cL$。
 
 <a id="ou-closed-error-exact-holonomy"></a>[闭合误差转动标架所需的累计角长](appendix-g-frame-and-spinor-rotation-costs.md#ou-closed-error-exact-holonomy) · <a id="ou-bilateral-closed-error-length"></a>[旋子两侧同时闭合的门误差](appendix-g-frame-and-spinor-rotation-costs.md#ou-bilateral-closed-error-length)
+
+<a id="mirror-arc-qomega-octarcon-six-rational-probes"></a>
+
+**模型 · 六根纯有理方向的测量误差能放大多少？** 在[六方向曲率实验](#mirror-arc-qomega-octarcon-six-curvature-directions)中，把每份归一化读数看成对未知对称矩阵 $M$ 的测量 $\operatorname{tr}(P_iM)$，其中 $P_i=v_iv_i^\top/\|v_i\|^2$。用欧氏范数度量六项读数误差，用 Frobenius 范数度量线性重建误差。两个范数之间最坏放大倍率由格拉姆矩阵 $G_{ij}=\operatorname{tr}(P_iP_j)=\kappa(v_i,v_j)$ 的最小特征值决定，等于 $1/\sqrt{\lambda_{\min}(G)}$。实方向的最优倍率为 $\sqrt5/2$。
+
+六项测量的框架算子迹为六，沿单位迹方向 $I/\sqrt3$ 的瑞利商为二。余下五个无迹方向的平均瑞利商为 $4/5$。最小特征值达到 $4/5$ 时，五个方向都取该值，并由半正定性消去与迹方向的交叉项，故异线之间的平方保真度全为 $1/5$。正二十面体的六条对顶点轴达到此值。若方向可用有理向量表示，任取三根，其归一化巴格曼三重积为有理数，而所需平方为 $1/125$，矛盾。取 $(0,1,\pm q),(1,\pm q,0),(\pm q,0,1)$，使有理数 $q$ 趋于黄金比，即可逼近。$q=13/8$ 已给出误差倍率 $233/208$，比实方向最优值高不到 $0.2\%$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426498020)
+
+## 由等输运路径读出曲率
