@@ -450,6 +450,22 @@ Set $a=121/1600$, $b=441/1600$, and $g=(y-a)(y-b)$. For each square-free product
 A polynomial of degree at most $53$ nonnegative on $[0,a]\cup[b,20]$ is a sum of squares with these eight weights and the same degree cap. Pair the odd-multiplicity roots in the closed gap and express their linear factors as convex combinations of the endpoint factors. Express exterior factors using $y$ and $20-y$, and absorb the even-multiplicity roots into squares. Strict positivity of the eight forms then puts the normalized residual moment vector in the interior of the moment-curve hull by separation. This permits finitely many nodes that avoid the window endpoints and the prescribed roots. Taking both signs of each square root restores symmetry. Algebraic integrality and integer multiplicities for the residual atoms, and realization by a graph adjacency matrix, remain open.
 :::
 
+The integer adjacency characteristic polynomial also gives a quantitative exclusion at the window endpoint. Suppose a connected six-regular bipartite graph has $N=2m\ge16000$ vertices, its normalized adjacency trace moments of orders two, four, six and eight agree with the tree moments, and the squared eigenvalues outside the trivial pair $\pm6$ are at most $20$. Put $\alpha=121/1600$. Each squared eigenvalue with $0\le y_i\le\alpha$ satisfies
+
+$$
+\alpha-y_i>\frac{361}{100}\,76^{-N}.
+$$
+
+By bipartite symmetry, the adjacency characteristic polynomial has the form $R(x^2)$ with $R$ monic and integral. Since $1600^m R(\alpha)\equiv121^m\pmod{1600}$, its absolute value is at least $1$. On $y>\alpha$, set $f(y)=\log((1600y-121)/5776)$. Let $H$ be the quartic Hermite interpolant matching the value and first derivative of $f$ at $8/5$ and $56/5$, and its value at $20$. Since $f^{(5)}>0$, the interpolation remainder has the sign of $(y-8/5)^2(y-56/5)^2(y-20)$, so $H\ge f$ on $(\alpha,20]$.
+
+Write $H$ as a polynomial in $t=(y-8/5)/(48/5)$. The three interpolated values lie in $(-862124,-862123)/10^6$, $(1125430,1125431)/10^6$, and $(1708236,1708237)/10^6$, respectively, as the exponential series and its remainder show. The first-return recurrence gives the squared spectral moments $(1,6,66,876,12786)$ and hence the moments of $t$,
+
+$$
+\left(1,\frac{11}{24},\frac{617}{1152},\frac{18787}{27648},\frac{2531753}{2654208}\right).
+$$
+
+Taking the scalar product of the interpolant coefficients with these moments bounds the mean of $H$ above by $-1/100$ (NUM). The same rational calculation gives $H(36)>-60$. Under the substitution $t=(s-1)/6$, all degree-four Bernstein coefficients of $H$ on $0\le s\le1$ exceed $-3$. Thus on $0\le y<\alpha$, $H$ also exceeds $\log(121/5776)<-3$ and bounds the logarithm of the normalized absolute factor. Removing the target contribution $H(y_i)$ and replacing $H(36)$ by the actual $\log(57479/5776)<3$ increases the sum by less than $66$. Since $m/100\ge80$, the product of the other $m-1$ absolute factors is less than $5776^{m-1}$. Substitution in the lower bound for the integer evaluation gives the stated exclusion.
+
 ::: {.example #ex-ch15-hecke-window-unbounded-count title="Finite Tree Moments with Growing Multiplicity"}
 A connected six-regular bipartite graph of girth at least $108$ has the same normalized adjacency moments as the root of the six-regular free tree through order $106$. Ask which finite symmetric probability measures have those moments. In the spectral variable $x$, put $I=[-21/40,-11/40]$, assign mass $1/N$ to each of $\pm6$ and assign mass $m/N$ to each of the six roots of $x^6-5x^4+6x^2-1$. Require the remaining atoms to lie in the Ramanujan band outside the closed windows $I$ and $-I$. The six roots are algebraic integers. Their squares are the three roots of $y^3-5y^2+6y-1$, lying in $(19/100,1/5)$, $(3/2,8/5)$ and $(16/5,33/10)$ respectively. Exactly one prescribed root lies in each window.
 
