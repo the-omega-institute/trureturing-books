@@ -417,7 +417,7 @@ For sufficiently small $h>0$, both $f$ and $f(u)+uf'(u)$ are negative on this in
 
 For fixed heat-trace readings, the mass cap constrains the trace at earlier times. [Derivations and spectra attaining the bounds](appendix-f-finite-cap-heat-traces.md).
 
-## Contact spectra for heat-trace shortfalls from 5.052 to 6.185 {#sec-ou-appf-contact-spectra}
+## Contact spectra for heat-trace shortfalls from 5.052 to 6.216 {#sec-ou-appf-contact-spectra}
 
 Use the subthreshold heat weight, exponent, and exposure budget of [Section 5.2](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02).
 
@@ -592,6 +592,12 @@ Rank five reaches $B_5=0$ at shortfall $5\tau_0(u)$. The spectrum there is fourt
 | Rank seven ties its lift from six | 6.174471184 | 6.176456219 | 6.178441023 |
 
 The rank-twenty-six Jensen margin exceeds $0.00794334276$, and the shifted prefix increment is below $0.954$.
+
+From $6.185$ through $6.204$, the rank-six contact with three copies of $p$, one $q$, and eleven copies of $a$ reaches four equal hot weights at $B_6=4T((6-10a)/4)$. The four equal weights then decrease and release mass into a cold remainder beside eleven copies of $a$. Rank eleven loses finite attainment strictly after this rank-six change. Its outgoing contact ties $2+J_9$ at approximately $6.19450229265$, $6.19786341679$, and $6.20122735932$ for $u=1.405,1.4065,1.408$, and still attains at the tie. Ranks above eleven lift from eleven before the tie and from nine after it. Rank eight keeps its lift from seven, and rank ten keeps its lift from nine. The rank-twenty-six Jensen margin exceeds $0.00315691447$, with shifted prefix increment below $0.954$.
+
+From $6.204$ through $6.216$, rank six changes to three equal hot weights with twelve copies of $a$ and a cold remainder. Rank nine changes from its eight-$p$ contact to nine equal hot weights with seven copies of $a$ and a cold remainder. At each crossing both finite spectra at that rank attain. At $u=1.405,1.4065,1.408$, the rank-six crossing shortfalls are approximately $6.210229740967$, $6.211981903152$, and $6.213733632925$. The rank-nine crossing shortfalls are approximately $6.208448801285$, $6.211676597858$, and $6.214903567486$. The rank-nine crossing precedes the rank-six crossing for $u<1.406810396232\ldots$ and follows it for $u>1.406810396232\ldots$. The crossing difference is strictly increasing in $u$. Rank eight still lifts from seven and every rank above nine lifts from nine.
+
+In the latter window, using 31 prefixes at rank twenty-five gives a Jensen margin greater than $0.04578790856$. The shifted prefix increment is less than $0.963$, so each rank increase can still be covered by prepending one unit weight.
 
 ## Neutral thresholds, gravitational partial waves and cutoff dependence {#sec-ou-appf-neutral-threshold-partial-waves}
 
