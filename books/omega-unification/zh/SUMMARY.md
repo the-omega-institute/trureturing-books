@@ -7,6 +7,7 @@
 - [第一章 十九点贝伦德球壳与二十二独立频率](ch01-behrend-shell-and-frequencies.md)
 - [第二章 四元数双时钟、非交换逆谱与零点哈尔积分](ch02-quaternion-clocks-and-haar-zeros.md)
 - [第三章 黎曼零点谱底座：费耶尔碰撞、兰道围道与候选零点窗](ch03-riemann-zeros-fejer-and-landau.md)
+  - [3.2.1 零点实部权重与频率相位抵消](ch03-s02-real-part-weights-and-phase-cancellation.md)
 
 # 第二卷 第一问：规范耦合交汇、动能谱迹与希格斯门户
 
