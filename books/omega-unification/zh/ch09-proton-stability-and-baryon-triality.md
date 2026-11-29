@@ -873,6 +873,14 @@ $$
 $$
 两个查询读数均为零。在全零记录上，两次查询的策略无法将该核与 $6I$ 区分。
 
+**二值探针的作用量条件。** 设固定背景下的欧氏源积分有一个有限维复高斯辅助扇区，保留场 $x$ 与待消去场 $y$ 的正定联合二次核为
+$$
+\begin{pmatrix}A+\operatorname{diag}u&B\\ B^*&C\end{pmatrix}.
+$$
+源项取 $-2\operatorname{Re}(x^*j)$，其中 $j=j_s e_s+j_t e_t$。先积分其余场，并把所得二次修正计入这些矩阵块。设剩下的乘因子有限、非零，且与 $x,y,j$ 无关。非端口的固定坐标必须允许各自平方范数的独立形变，覆盖全部 $u_i\in\{0,\lambda\}$ 设置，并保持 $u_s=u_t=0$。先配 $y$ 的平方得 $K=A-BC^{-1}B^*\succ0$，再配 $x$ 的平方得 $\log[Z_u(j)/Z_u(0)]=j^*(K+\operatorname{diag}u)^{-1}j$。若另有直接混合接触项，扣除后混合源系数就是所需二值移位的逆元。Schur 极小值和有限维高斯积分分别已有形式核验。 [Schur 极小值](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Quantum/Matrix/SchurMinimum.lean#L44) · [高斯积分](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Fourier/MatrixGaussian.lean#L117)
+
+共享控制会使完整的两端口生成函数也无法区分连通性。在坐标顺序 $(s,t,a,b)$ 下，取 $K_H=\left(\begin{smallmatrix}10I&H\\H^\mathsf T&10I\end{smallmatrix}\right)$。当 $H=\left(\begin{smallmatrix}3&4\\4&-3\end{smallmatrix}\right)$ 时端口连通，当 $H=5I$ 时端口分离。两者均有 $HH^\mathsf T=25I$ 和谱 $(5,5,15,15)$。给坐标 $a,b$ 同加 $v\ge0$，两种核具有相同的两端口 Schur 精度 $(10-25/(10+v))I$ 和相同的全行列式。仅给 $a$ 加 $\lambda>0$ 时，连通例的 Schur 非对角元为非零的 $12\lambda/[10(10+\lambda)]$。因此独立二次控制是可辨识性的实质假设。目标相互作用的作用量能否提供这些控制仍待证明。
+
 ### 9.4.3 非提升 $G_6$ 丛上的重子三元性消去与 $c = g_L^\dagger g_D$ 分叉的精确特征标充要准则 {#sec-ou-ch09-nonliftable-b3-and-character-fork}
 
 为澄清第 9.3–9.4 节在“离散反常背景区分”与“正交辅助电流何以保护质子”上的精确逻辑假设（追踪议题 `#2375`），独立复核确立了以下两条严格结论：

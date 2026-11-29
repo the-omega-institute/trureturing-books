@@ -873,6 +873,14 @@ $$
 $$
 so both queried readings vanish. On the all-zero transcript, a two-query strategy cannot distinguish this kernel from $6I$.
 
+**Action-level condition for the binary probes.** Suppose a fixed-background Euclidean source integral has a finite complex Gaussian auxiliary sector. Let retained fields $x$ and eliminated fields $y$ have positive joint quadratic kernel
+$$
+\begin{pmatrix}A+\operatorname{diag}u&B\\ B^*&C\end{pmatrix}.
+$$
+Let the source term be $-2\operatorname{Re}(x^*j)$ with $j=j_s e_s+j_t e_t$. After integrating the other fields and incorporating any quadratic corrections into these blocks, suppose the remaining prefactor is finite, nonzero, and independent of $x,y,j$. The fixed coordinates of $x$ must admit independent squared-norm deformations at the nonports, with all settings $u_i\in\{0,\lambda\}$ and $u_s=u_t=0$. Completing the $y$ square gives $K=A-BC^{-1}B^*\succ0$. Completing the $x$ square gives $\log[Z_u(j)/Z_u(0)]=j^*(K+\operatorname{diag}u)^{-1}j$. The mixed source coefficient is the claimed binary inverse entry after any direct mixed contact term is subtracted. The Schur minimum and the finite Gaussian integral are available as separately verified identities. [Schur minimum](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Quantum/Matrix/SchurMinimum.lean#L44) · [Gaussian integral](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Fourier/MatrixGaussian.lean#L117)
+
+A shared control can hide connectivity even from the full two-port generating function. In the order $(s,t,a,b)$, use $K_H=\left(\begin{smallmatrix}10I&H\\H^\mathsf T&10I\end{smallmatrix}\right)$ with $H=\left(\begin{smallmatrix}3&4\\4&-3\end{smallmatrix}\right)$ for connected support and $H=5I$ for disconnected support. Both have $HH^\mathsf T=25I$ and spectrum $(5,5,15,15)$. A shared shift $v\ge0$ of coordinates $a,b$ gives the same two-port Schur precision $(10-25/(10+v))I$ and the same full determinant in both cases. Shifting $a$ alone by $\lambda>0$ gives the connected example a nonzero off-diagonal Schur entry $12\lambda/[10(10+\lambda)]$. Thus the separate quadratic controls carry a genuine identifiability assumption. Their derivation for the target interacting action remains open.
+
 ### 9.4.3 Non-Liftable $G_6$ Triality Cancellation and the Exact Character Criterion for the $c = g_L^\dagger g_D$ Fork {#sec-ou-ch09-nonliftable-b3-and-character-fork}
 
 To sharpen the background assumptions behind Section 9.3–9.4's discrete anomaly tests and orthogonal-current branch (tracking issue `#2375`), independent verification establishes two exact structural theorems:

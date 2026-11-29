@@ -942,6 +942,16 @@ From $6.204$ through $6.216$, rank six changes to three equal hot weights with t
 
 In the latter window, using 31 prefixes at rank twenty-five gives a Jensen margin greater than $0.04578790856$. The shifted prefix increment is less than $0.963$, so each rank increase can still be covered by prepending one unit weight.
 
+From $6.216$ through $6.238$, rank nine first reaches the common spectrum at $B_9=9T((9-7a)/9)$ and then has nine copies of $p$, one $q$, and seven copies of $a$. Rank fourteen recovers finite attainment strictly after that rank-nine change. Its nineteen-$p$ contact ties $5+J_9$, then reaches twenty equal hot weights at $B_{14}=20T((14+a)/20)$. The equal weights release a cold remainder as the budget falls. When this spectrum ties $5+J_9$ again, the rank-nine lift takes over. The finite rank-fourteen spectra attain at both ties. Above rank fourteen the lift is from fourteen during this interval and from nine elsewhere. Ranks ten through thirteen lift from nine throughout.
+
+| Rank-fourteen event | $u=1.405$ | $u=1.4065$ | $u=1.408$ |
+|---|---:|---:|---:|
+| First tie with the rank-nine lift | 6.222756708 | 6.226763553 | 6.230759234 |
+| Twenty equal hot weights and zero cold remainder | 6.223185379 | 6.228083600 | 6.232980999 |
+| Second tie with the rank-nine lift | 6.223877428 | 6.230284496 | 6.236729430 |
+
+From $6.238$ through $6.255$, rank nine itself ties the rank-seven lift $2+J_7$ once. At $u=1.405,1.4065,1.408$ the crossing shortfalls are approximately $6.245830794817$, $6.248438033022$, and $6.251048201912$. The rank-nine contact still attains at the tie. From this tie onward every rank above seven is lifted from seven over the rest of the window. Rank six retains three equal hot weights and rank seven retains four. The rank-twenty-five Jensen margins in these two windows exceed $0.04612532695$ and $0.04447723975$, respectively, and the shifted prefix increments are below $0.963$.
+
 For $1<u\le2$, the transfer endpoint still gives $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$ in the wider window $0<\varepsilon\le3/25$, with the same attainment conditions. If exactly two of the first $N$ weights fall below the cap, their combined exposure is at most $2\tau-\varepsilon$. Concavity tightens the prefix bound to $N-2+2W(\tau-\varepsilon/2)$. With three or more uncapped weights, the larger loss of unit weight gives the same prefix bound. Closed interval calculations show that $A_r>2W(\tau-\varepsilon/2)-1$ and that the power sum increases strictly along the transfer until the weight with zero exposure vanishes. The one-transfer comparison thus applies throughout this window. [Strengthened prefix bound and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
 Once the exponent reaches the critical value, the zero-transfer endpoint wins over a wider budget window (direct derivation, `ARGUED`). For $u_c\le u\le4$, $\tau=\tau_0(u)$, and $0<\varepsilon\le0.60$, the value is
