@@ -132,7 +132,7 @@ $$
 \qquad(y\in W),\qquad\lambda_{\min}(G)>0.
 $$
 
-这只给出固定 $W$ 上的正下界，并未给出随等级、秩或扭曲变化的一致常数。[附录 B 的紧 Schur 算例](appendix-b.md#ex-ou-appb-schur-norm-budget)已经说明，有限能量本身不控制所需响应的范数；这里同样不能从逐个单射直接跳到像上的一致逆范数界。
+这个下界依赖所选窗口；随等级、秩或扭曲变化时，控制逆范数还需要一致的估计。凯莱时钟给出另一个可直接计算的区别。在经典 RH 下，各坐标的相位 $c_j=(\rho_j-1)/\rho_j$ 都有单位模，但混合内积 $G_{12}$ 会乘以 $\overline{c_1}c_2$。取由紧群 $U(1)^2\rtimes S_2$ 的 Haar 投影得到的模型提升 $L(y_1,y_2)=(y_1+y_2,y_1,y_2)/\sqrt2$。两列的范数均为 $1$，内积为 $1/2$。模型纵坐标 $\pm1/2$ 给出时钟 $\operatorname{diag}(-i,i)$，将 $e_1+e_2$ 的提升范数平方由 $3$ 改为 $1$。用实际 theta 提升检验这一现象，需要计算该窗口的混合内积。 [紧 Schur 范数算例](appendix-b.md#ex-ou-appb-schur-norm-budget) · [紧群实现与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262337533)
 
 从范数估计走到零点排除，还要保证目标零点不会被辅助扭曲抵消。[附录 B.2.3](appendix-b.md#sec-ou-appb-twist-noncancellation)给出素数余项的极点重数公式、无零扭曲的选择与单侧 Landau 引理，并解释为何经典 $\zeta$ 的余项模数取 $1$ 时，选择辅助素数仍可使用模 $8$ 的同余类。坏素数计数中的严格幂次节省保证合格辅助素数不会耗尽；选择先固定离临界线的距离与高度，未给出有效的最小辅助素数界。
 
@@ -241,17 +241,21 @@ $$
 +tR_{d,1}(x_1)\right].
 $$
 
-体积上下界控制的正是这个组合。采用 Brox 的[固定模数素数定理终局](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L91)时，对固定 $d,N_0$ 的误差控制仍须覆盖这两个带扭曲的余项；把目标特征取平凡并不把它们变成无扭曲的素数计数。解析简化与辅助算术的删减必须分别核对。接下来转回本书使用的零点相位和：其定量抵消仍需各自的解析估计。
+体积上下界控制的正是这个组合。采用 Brox 的[固定模数素数定理终局](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L91)时，对固定 $d,N_0$ 的误差控制仍须覆盖这两个带扭曲的余项；把目标特征取平凡并不把它们变成无扭曲的素数计数。
+
+用一个独立的模 $5$ 算例看素数幂怎样进入二次扭曲（`ARGUED`）。取 $X=100$，把偶次素数幂 $p^{2m}\le X$ 按模 $5$ 的余数 $a=1,4$ 分入加权和 $E_a(X)$，每项权重为 $(\log p)(1-p^{2m}/X)$。只计素数平方时，余数 $1$ 类为空。四次幂 $16,81$ 给余数 $1$ 类增加 $\tfrac{21}{25}\log 2+\tfrac{19}{100}\log 3$，六次幂 $64$ 给余数 $4$ 类增加 $\tfrac{9}{25}\log 2$。在差 $E_1-E_4$ 中，平方根 $n=p^m$ 的二次特征 $\chi_5(n)=(n/5)$ 决定符号。因此 $4,16,64$ 的贡献依次取负、正、负，合计 $-\tfrac{12}{25}\log 2$。任意与 $5$ 互素的四次幂都落在余数 $1$ 类，底素数的截断为 $p\le X^{1/4}$。[单侧判据的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262446582)
 
 ## 3.2 调和权配对矩比、倒高度亏损与兰道围道竖边界 {#sec-ou-3-2}
 
-把目光从实轴素数余项转向零点纵坐标自身：若要量化零点相位和 $Z_T(t) = \sum_{0 < \gamma \le T} w_\gamma e^{i\gamma t}$ 在多大时间窗口内绝不会重新同步回峰（即 $1 - |Z_T(t)|$ 保持严格正下界），最自然的全局权选法是**临界线调和权**。对所有满足 $0 < \gamma \le T$ 的正零点纵坐标，按解析重数 $m_\gamma$ 赋权
+把纵坐标差乘以 $\log T/(2\pi)$，就把平均零点间距渐近地归一为 $1$。在经典 RH 下（见 [@thm-ou-ch03-imported-rh]），蒙哥马利加权配对统计的傅里叶分布极限在频带 $|h|<1$ 上由原点的狄拉克质量与密度 $|h|$ 组成。在强度为 $1$ 的平稳标量行列式点过程模型中，取长度为 $1$ 的完全占据动量集 $E$，令核为 $k(r)=\int_E e^{2\pi i p r}\,dp$。由二点行列式得到相应的结构因子 $S(h)=1-|E\cap(E+h)|$。比较 $[0,1]$ 与 $[0,7/8]\cup[1,9/8]$。当 $1/4\le |h|\le 7/8$ 时，双区间的段内重叠长 $7/8-|h|$，跨段重叠长 $1/8$，两种占据都给出 $S(h)=|h|$。当 $0<|h|<1/8$ 时，每段各失去 $|h|$ 的重叠，间隙隔开了两段，故单区间与双区间分别给出 $|h|$ 与 $2|h|$。用局部配对统计检验这两种模型时，靠近原点的斜率能分辨它们。[H. L. Montgomery，*The Pair Correlation of Zeros of the Zeta Function*（1973），主定理](https://doi.org/10.1090/pspum/024/9944) · [动量集的重叠计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262450733)
+
+接下来用全局权重考察相位抵消。若要量化零点相位和 $Z_T(t) = \sum_{0 < \gamma \le T} w_\gamma e^{i\gamma t}$ 在多大时间窗口内绝不会重新同步回峰（即 $1 - |Z_T(t)|$ 保持严格正下界），最自然的全局权选法是**临界线调和权**。对所有满足 $0 < \gamma \le T$ 的正零点纵坐标，按解析重数 $m_\gamma$ 赋权
 
 $$
 a_\gamma := \frac{m_\gamma \gamma}{\frac{1}{4} + \gamma^2}, \qquad W(T) := \sum_{0 < \gamma \le T} a_\gamma, \qquad w_\gamma := \frac{a_\gamma}{W(T)},
 $$
 
-并定义第 $k$ 阶频率差配对矩 $P_k(T) := \sum_{\gamma, \gamma'} w_\gamma w_{\gamma'} (\gamma - \gamma')^k$。以下冻结定理在 RH 前提下先锁定四阶与二阶配对矩的比值上界，并立即推导出短非中心时间区间的定量相位亏损：
+并定义第 $k$ 阶频率差配对矩 $P_k(T) := \sum_{\gamma, \gamma'} w_\gamma w_{\gamma'} (\gamma - \gamma')^k$。在时刻 $0,1/T,2/T$ 读取同一组相位，可以用三个读数的 Gram 矩阵检验小扰动是否会使它奇异。 [附录 A 给出两个小特征值的复算](appendix-a-core-replay-certificates.md#sec-ou-appa-reciprocal-three-times)。 以下冻结定理在 RH 前提下先锁定四阶与二阶配对矩的比值上界，并立即推导出短非中心时间区间的定量相位亏损：
 
 ::: {.theorem #thm-ou-ch03-harmonic-pair-ratio title="调和加权零点配对矩比与倒高度时间相位亏损界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHHarmonicPairMoment.harmonic_pair_ratio D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHHarmonicPairMoment.harmonic_reciprocal_time_deficit"}
 假设经典黎曼假设（`RiemannHypothesis`）成立，沿用上述截至高度 $T$ 的归一化调和权重 $w_\gamma$、配对矩 $P_2(T), P_4(T)$ 与复相位得分 $Z_T(t) := \sum_{0 < \gamma \le T} w_\gamma e^{i\gamma t}$。则以下两条结论成立：
@@ -946,8 +950,23 @@ $$
 
 只看两只钟的平均读数，能认出是哪几枚黎曼零点吗？以第 $11431$ 枚零点的高度 $g_*=\gamma_{11431}$ 为起点，把高度 $g$ 写成两根指针的相位 $z=e^{i\tau_1(g-g_*)}$ 和 $w=e^{i\tau_2(g-g_*)}$。两钟取球壳的原生差频 $\tau_1=\theta_{724}-\theta_{244}$ 与 $\tau_2=\theta_{804}-\theta_{244}$，其中 $\cos\theta_j=1-j/1734$，$\theta_j\in(0,\pi)$。给编号 $11422$ 至 $11440$ 的十九枚实际零点任意严格为正、总和为一的谱权。混合矩 $m_{ab}$ 是 $z^aw^b$ 的加权平均。方形 $K$ 阶读数取所有满足 $|a|,|b|\le K$ 的整数对，保留每个矩的实部和虚部。[§1.2 的时钟差频](ch01-behrend-shell-and-frequencies.md#sec-ou-1-2)
 
-- **精确读数。** 三阶时，可把全部质量移到任意给定高度以上的至多 $49$ 枚实际零点，重配正权，精确复现全部矩。用经典 RH，兰道公式把每个固定非零频率的相位和控制在 $O(T)$，而零点计数按 $T\log T$ 的量级增长。各非零频率的平均趋于零，于是由 Weyl 判据得到相位对等分布。若目标在三阶矩向量凸集的边界上，某个非零的非负三角多项式及其两个一阶偏导就要在十九个相位对上同时为零。区间证书排除了这种可能。目标在凸集内部，因而可用稠密的高零点相位对作凸组合来精确配平。四阶时，正 Gram 二次型给出多项式的平方范数。若平方范数为零，多项式就必须在正测度的支撑上消失。利用插值可使这些检验的共同零点恰为十九个相位对，并读出各点的质量。两钟频率比为无理数，这些相位对各自只对应一个高度。窗内及相邻编号的高度经区间验证严格递增，由此识别具名零点。[附录 C.1 的兰道公式](appendix-c.md#尖截断的陆道和) · [双钟论证与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262294809)
+- **精确读数。**（`ARGUED / CERT`）三阶时，可把全部质量移到任意给定高度以上的至多 $49$ 枚实际零点，重配正权，精确复现全部矩。取 [@thm-ou-ch03-imported-rh] 中的经典 RH 作为输入，得到 $e^{u(\rho-1/2)}=e^{iug}$。据此把兰道公式用于每个固定非零实频率（负频取共轭），相位和为 $O(T)$，而零点计数按 $T\log T$ 的量级增长。各非零频率的平均趋于零，于是由 Weyl 判据得到相位对等分布。若目标在三阶矩向量凸集的边界上，某个非零的非负三角多项式及其两个一阶偏导就要在十九个相位对上同时为零。区间证书排除了这种可能。目标在凸集内部，因而可用稠密的高零点相位对作凸组合来精确配平。四阶时，在所有非负概率测度中，读数唯一确定这十九个相位对及其质量。正 Gram 二次型给出多项式的平方范数。若平方范数为零，多项式就必须在正测度的支撑上消失。利用插值可使这些检验的共同零点恰为十九个相位对，并读出各点的质量。两钟频率比为无理数，这些相位对各自只对应一个高度。窗内及相邻编号的高度经区间验证严格递增，由此识别具名零点。[附录 C.1 的兰道公式](appendix-c.md#尖截断的陆道和) · [双钟论证与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262294809)
+- 若仪器以绝对高度 $g=0$ 为唯一相位原点，只读 $\cos((a\tau_1+b\tau_2)g)$ 的谱平均，辨识门槛为六阶（`ARGUED / CERT`）。在这个原点下，共轭把高度 $g$ 送到 $-g$。五阶的 $60$ 个非常数实读数仍可由任意高处至多 $61$ 枚实际正零点精确复现。五阶候选支撑多项式在十九个相位对处的取值和一阶偏导均为零，留下四维系数空间。五个二阶读数在此空间上满足一条严格正系数的线性关系。由于多项式在每点取非负最小值，各二阶读数都非负，故全部为零，四个独立读数已足以迫使多项式恒为零。到了六阶，把相位测度与它的共轭像取平均，所得复矩恰为原来的余弦读数。格拉姆平方范数据此锁定 $38$ 个相位点，对应十九个正高度及其相反数。只考虑正高度时，每对仅余原来的正高度，原质量等于对称化后该点质量的两倍。[五阶的二阶导数证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262453984) · [六阶的插值证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262379487)
+
+  若同一谱可在两个已知相位原点读数，设一个正频模态的复矩为 $X+iY$。原点平移 $t$ 后的实读数为 $X\cos(\lambda t)+Y\sin(\lambda t)$，其中 $\lambda$ 为该模态频率。只要正弦非零，就能用两次读数解出 $Y$。例如，对四阶的所有模态用同一个位移 $t=3\pi/(5\tau_1)$，若两次实读数逐项误差均至多 $\eta$，重建后的每个复矩误差模至多为 $16.818\eta$。[双原点读数与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262420979)
+
 - **有限精度。** 对任意有限阶数和任意正误差容限，都能在任意给定高度以上为每个目标相位对找到一枚相位足够接近的实际零点。十九枚替换零点可两两不同，保留各自对应的原权重，所有读数便可同时落入容限。作为对照，单用 $\log 2$ 时钟，前十八个精确复矩也容许将质量全部移到任意高处。读到第十九个矩可固定各相位及其总权，而相差整数个周期 $2\pi/\log 2$ 的高度给出同一相位。[单钟论证与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262214746)
+
+  若同时读取高度，有限精度下也可保证一枚具名零点占有正质量（`ARGUED / CERT`）。取第 $11422$ 至 $11440$ 枚正零点的等权分布为参考，或在同一窗口内将 $g/(1/4+g^2)$ 归一化作为调和参考权。候选是全部实际正零点高度上的任意概率测度 $\nu$。用同一个 $\nu$ 读取以 $g_*$ 为原点的单钟矩 $\mathbb{E}_\nu e^{i\ell\log(2)(g-g_*)}$（$1\le\ell\le18$）和 $A=1$ 时的两次预解式 $F(5740),F(21424)$，其中 $F(j)=\mathbb{E}_\nu[g^2/(g^2+j^2)]$。相对于所选参考，每个复矩的模误差至多 $0.020$，每次预解式的绝对误差至多 $4.18\times10^{-9}$，便有 $\nu(\{g_*\})>1/38$。经典 RH 将归一化零点幂化为单钟的单位相位。这一界用到连续编号的局部证书和窗外的解析估计。[§12.1 的共享预解式](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+
+  两次预解式与常数的线性组合给出有界的非负函数
+
+  $$
+  h(g)=H\frac{(g^2-g_*^2)^2}{(g^2+5740^2)(g^2+21424^2)},\qquad H>0.
+  $$
+
+  它在 $g_*$ 二重消失，在两侧均随远离 $g_*$ 而增大。将它与前十八个复矩对应的实三角多项式组合，可构造中心点指示函数的逐点下界。在连续编号 $11390$ 至 $11470$ 上逐点作区间核验，在两端之外以 $h$ 的单调性和三角多项式的系数绝对值之和控制。用正谱权取平均，再扣除各读数误差，得到上述质量界。两次预解式及单钟矩能否从同一个物理作用量读出，仍是物理选点的一部分。[论证与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262907687)
+
 - **物理选点（`OPEN`）。** 足够小的无权逐点傅里叶误差能约束指定窗口内的总密度（§3.4.3），总权为 $\eta$ 的稀疏替换对每个傅里叶模式的扰动不超过 $2\eta$。[@thm-ou-ch03-harmonic-pair-ratio]–[@thm-ou-ch03-harmonic-collision-limit] 控制的是截至 $T$ 的全局调和加权谱平均量。双钟的精确辨识则从给定窗口的混合矩出发。第 $11431$ 枚零点的中点孤立性仍依赖搜索区间与邻域宽度，第 $8236$、$8359$ 枚与 $\#10^{12}+4576$ 的模型命中仍依赖外部指定的场表、质量标尺与轻重分界。哪一种物理作用量能给出可观测的矩和动力学谱权，并选中单枚真空零点？
 
 ::: {.film src="zero-windows"}

@@ -51,6 +51,12 @@ $$
 
 在 $36276.75\le w\le37000$，可让七份与六份分别共用两个阈下质量，再取一层 $65536$ 重的阈上质量。交汇对数、总曝光的规范投影、六份的合计曝光及阈上平方质量组成四维参数盒。两条规范差与两条原始迹差各在对应的相对两面异号。阈值积分随开启时刻连续变化，庞加莱–米兰达定理于是给出共同零点。指数射流及有理马青链提供指数与规范分母的有理计算基础，区间积分和同谱交汇采用书面推导与数值证书。 [排除分支、四面对照与复算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7258752703)
 
+## 倒高度时刻的三个相位读数 {#sec-ou-appa-reciprocal-three-times}
+
+假设经典 RH。沿用[第 3.2 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)的调和权 $w_\gamma$ 与相位和 $Z_T(t)=\sum_{0<\gamma\le T}w_\gamma e^{i\gamma t}$；权重包含解析重数，总和为一。在时刻 $0,1/T,2/T$ 读数，Gram 矩阵为 $G_T=(Z_T((j-k)/T))_{0\le j,k\le2}$。两个时刻时，较小特征值恰是 $1-|Z_T(1/T)|$。
+
+固定 $d=j-k$。由 $|e^{ix}-1|\le|x|$ 和 $\gamma^2/(1/4+\gamma^2)\le1$，有 $|Z_T(d/T)-1|\le |d|N(T)/(T W(T))$。黎曼—冯·曼戈尔特计数给出 $N(T)=O(T\log T)$，分部求和给出 $W(T)\sim(\log T)^2/(4\pi)$，因而每个条目都以 $O(1/\log T)$ 的误差趋于一。把黎曼—冯·曼戈尔特计数式代入调和权的分部求和，乘以 $\log T$ 后，两个小特征值的极限就是 $c_0+c_1+c_2=0$ 上二次型 $2\int_0^1|\sum_{j=0}^2\overline{c_j}e^{ijx}|^2\,dx/x$ 的特征值。取正交归一基 $(1,0,-1)/\sqrt2$、$(1,-2,1)/\sqrt6$。约去共同相位 $e^{ix}$ 后，两个相位和分别正比于 $\sin x$ 与 $1-\cos x$，混合项是非零纯虚数。两个系数的有理包围分别为 $(0.009519,0.009520)$ 与 $(1.759820,1.759821)$。较小系数给出 $G_T$ 到奇异矩阵的算子范数距离的首项。 [三时刻推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262321956)
+
 ## Wilson 临界窗口的相位积分 {#sec-ou-appa-wilson-critical-window}
 
 [第 13.1 节](ch13-winding-ladder-and-joint-vacuum.md#def-ou-ch13-wilson-winding-action)的固定 $105$ 圈见证在单位辐边下有两个相位极小点 $\pm t_*$。固定权重复算的 `verify()` 以 `minimum_order_weights` 构造 105 圈见证，再调用 `global_cover()`。相位覆盖逐格排除能量较高或梯度不为零的格子，余下格子落在这两个小方框内，两框中 Hessian 均正定。单位辐边下，反射对称性和权重方程给出两个驻点。原生软化为正时，负相位框中每一点的能量均严格高于其反射的能量，因此有限高度只有 $t_*$ 取得全局最小值。[固定 105 圈相位覆盖复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-height-independent-flavor-vacuum.py)
@@ -136,6 +142,16 @@ $$
 | 单点协变相位锚定、精确 CP 与 Takagi 判据 | $u_{q,j}=E_{q,j}e_{x_0}/\sqrt{(E_{q,j})_{x_0x_0}}$（$x_0=(1,5,29)$）；$J=\det[H_u,H_d]/(2i\Delta_u\Delta_d)$；Takagi 三次判别式 | 轻顶点坐标严格规范不变；严格实双特征标 $c=(1,1,0)/\sqrt{2}$ 在全七零点（原始与两步）均给 $J<0$；双扇区 Takagi 简并反例 $S_0+2S_1$（`9,3,3`）对照劈裂见证（判别式 `592`） | ARGUED / NUM |
 | 七零点共享系数夸克见证与门控层级 | A 档（未破缺壳多特征标 $h$ 配二次/极点滤波与谱门控 $G_n$）对照 B 档（双/三辐不对称中性种子） | 两步二次滤波 RMS `0.01493`（全部 $10$ 读数 $<5.3\%$，$J\in(2.925,3.238)\times 10^{-5}$）；原始二次滤波 RMS `0.02422`（$<9\%$）；精确投影使 $HH=LH=HL=0$，$\lVert Q_LYP_R\rVert_{\mathrm{op}}$ 在 $n=1$ 时约为 $12.316$，在 $n=4$ 的二次与极点滤波中分别约为 $4.412$ 与 $314.532$。三类涉重块在 $n=45$ 与 $64$ 时分别验证了上界 $4.14\times10^{-5}$ 与 $2.394\times10^{-8}$ | ARGUED / NUM / OPEN |
 | 共享希格斯带电轻子与跷跷板 PMNS | 复用完全相同的原始夸克 $h$、共享四次 $Y_e$ 与中性标架常矩阵 $B$（或精确 $B(\gamma)=N^{-1}S_*N^{-T}$） | 带电轻子对极点质量比偏差 $<4\%$（对 $1\,\mathrm{TeV}$ 基准 $<7.74\%$）；常矩阵 $B$（物理惰性质量 $1.61\times 10^{10}, 8.95\times 10^{11}, 9.38\times 10^{13}\,\mathrm{GeV}$，$\|Y_\nu\|_{\mathrm{op}}\approx 0.231$，裸惰性迹 $1.85\times 10^{27}\,\mathrm{GeV}^2$）使七项独立活跃中微子读数在全七零点皆 $<15\%$（$J_{\mathrm{PMNS}}\in(-0.03404,-0.03152)$） | ARGUED / NUM / OPEN |
+
+在固定的十九站图上，将十六个荷三重层都补成软分裂的完整带荷五重态。从五种荷各有三个轻层的零点中，按双钟相位到已选零点的最小弦距依次选出 $116$ 个零点。在每个共同截止值 $0.0315030\le Q^2/(1.22089\times10^{19}\,\mathrm{GeV})^2\le0.0315032$ 处，记有限希格斯靶为 $T$，门户预测为 $Aw$。矩阵 $A$ 的列对应在所有入选零点均稳定的 $193$ 个有序塔内配对和 $16$ 个独立伙伴，平方耦合 $w$ 非负且跨零点共用。
+
+区间证书为两种模型各给出一个整数法向 $z$，在整个截止窗内对每列都有 $z^{\mathsf T}A_j\le0$，且 $z^{\mathsf T}T>0$。由于 $w\ge0$，
+
+$$
+0<z^{\mathsf T}T\le z^{\mathsf T}(T-Aw)\le\lVert z\rVert_1\lVert T-Aw\rVert_\infty.
+$$
+
+冻结规范模型在截止窗中心可精确拟合前 $100$ 个零点。纳入全部 $116$ 个零点后，窗内任一共同拟合的最大绝对误差都大于 $2.8433\times10^{17}\,\mathrm{GeV}^2$。加入首个规范对数后，前 $100$ 个零点已迫使误差大于 $2.2611\times10^{18}\,\mathrm{GeV}^2$，对全部 $116$ 个零点取最大值仍保有此界。将这些界用于物理模型，还须从底层动力学导出谱、门户响应及希格斯靶，并计入可能的额外贡献。 [共同拟合构造与区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-chiral-gauge-portal-mass.py)
 
 1. **单站点规范协变相位锚定、精确带符号 CP 判据与 Takagi 劈裂二分法（ARGUED / NUM）**：在未破缺的 $\mathbb{Z}_3$ 对称球壳（$P_q = W_q P W_q^\dagger$）上，于站点 $x_0 = (1,5,29)$ 将每条特征标的单重轻投影 $E_{q,j}$ 锚定为
 
