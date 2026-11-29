@@ -906,6 +906,21 @@ From $6.104$ through $6.112$, rank eight meets $2+J_6$ at approximately $6.10450
 
 For rank five throughout $[6.065,6.112]$, one can use a direct small-budget argument. The positive exposures lie in $[0,B_5]$, with $B_5<\tfrac12\log u$ and $B_5<\tau_0$. Write $a=e^{-1}$ and $W(t)=\exp(-e^{-2t})$. After packing the cold mass, transferring exposure from a smaller hot weight to a larger one releases mass into the cold tail by concavity of $W$. For a fixed current cold remainder $r$, the derivative factor $W'(t)(W(t)^{u-1}-r^{u-1})$ is strictly increasing in $t$ on that interval. Lean checks this monotonicity, using $u e^{-2B_5}>1$. The power sum is continuous when the remainder reaches $a$ and fills another cold slot. Iterating the transfer leaves a single hot weight, whose value increases up to the full exposure budget. This proves the one-hot optimum throughout these windows.
 
+From $6.112$ through $6.145$, ranks seven through ten have $J_N=N-6+J_6$. The rank-six contact with two copies of $p$, one $q$, and twelve copies of $a$ reaches the common spectrum at $B_6=3T((6-11a)/3)$. It then has three copies of $p$, one $q$, and eleven copies of $a$. This change preserves finite attainment at rank six.
+
+Before the rank-six change, the rank-thirteen contact with eighteen copies of $p$ and one $q$ reaches nineteen equal hot weights at $B_{13}=19T((13+a)/19)$. It continues with nineteen equal hot weights and a cold remainder until its value ties $7+J_6$. Rank thirteen is finitely attained through the tie and subsequently loses finite attainment. The value at each rank $N>13$ is $N-13+J_{13}$ up to this tie and $N-6+J_6$ from the tie until rank eleven recovers.
+
+The rank-eleven contact with thirteen copies of $p$, one $q$, and four copies of $a$ reaches $5+J_6$ strictly after the rank-six common spectrum throughout $1.405\le u\le1.408$. Rank eleven follows the lift from six up to the tie and attains from the tie through $6.145$. For rank twelve the lift is from six until this tie and from eleven afterward. From the same tie onward, every rank $N\ge13$ has $J_N=N-11+J_{11}$. The directed intervals give the following approximate shortfalls.
+
+| Spectrum or tie | $u=1.405$ | $u=1.4065$ | $u=1.408$ |
+|---|---:|---:|---:|
+| Rank thirteen has nineteen equal hot weights and zero cold remainder | 6.122269928 | 6.126818276 | 6.131365860 |
+| Rank thirteen ties its lift from six | 6.133991215 | 6.138121054 | 6.142228885 |
+| Rank six reaches its common spectrum | 6.139755404 | 6.141854641 | 6.143953526 |
+| Rank eleven ties its lift from six | 6.139768513 | 6.142171898 | 6.144566958 |
+
+Along $B_6=3T((6-11a)/3)$ the rank-eleven contact minus the rank-six lift strictly decreases with $u$ and is already below $-4.8\times10^{-6}$ at $u=1.405$. For each fixed exponent the difference increases with the shortfall on both sides of the common budget. This separates the events even at the lowest tested exponent, where their shortfalls differ by about $1.31\times10^{-5}$. The rank-twenty-six Jensen margin exceeds $0.01741380342$, and the shifted prefix increment is below $0.953$.
+
 For $1<u\le2$, the transfer endpoint still gives $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$ in the wider window $0<\varepsilon\le3/25$, with the same attainment conditions. If exactly two of the first $N$ weights fall below the cap, their combined exposure is at most $2\tau-\varepsilon$. Concavity tightens the prefix bound to $N-2+2W(\tau-\varepsilon/2)$. With three or more uncapped weights, the larger loss of unit weight gives the same prefix bound. Closed interval calculations show that $A_r>2W(\tau-\varepsilon/2)-1$ and that the power sum increases strictly along the transfer until the weight with zero exposure vanishes. The one-transfer comparison thus applies throughout this window. [Strengthened prefix bound and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
 Once the exponent reaches the critical value, the zero-transfer endpoint wins over a wider budget window (direct derivation, `ARGUED`). For $u_c\le u\le4$, $\tau=\tau_0(u)$, and $0<\varepsilon\le0.60$, the value is
