@@ -582,6 +582,30 @@ d_u+\sum_{x\in u^\perp,\ q(x)\ne0}d_x=20-t_u-b_u.
 $$
 When the shifts lie on the same line or on distinct perpendicular lines, no candidate satisfies these bounds on the $16$ lines. On distinct nonperpendicular lines, each of the two nonzero inner products leaves $1\,552$ candidates. For each candidate, subtract the contributions of the two isotropic shifts and invert the agreement matrix over the rationals to recover the $48$ nonisotropic shift multiplicities. Every candidate has at least one noninteger multiplicity. [Four-lens phase detection and the distance question](https://github.com/the-omega-institute/trureturing-books/issues/1938#issuecomment-7243669545)
 
+At length $133$, the best distance with exactly four unshifted readings and two nonzero isotropic shifts is $91$. Suppose the distance is at least $92$, so the agreement cap is $41$. With $d_x=41-A_x$, where $A_x$ counts agreements with zero, summing over the $48$ nonisotropic fields gives total deficit $48\cdot41-2\cdot18-127\cdot15=27$. Let $\ell$ be the first moment of all shifts and put $Q(x)=\sum_p k_p(x\cdot p)^2$, where $k_p$ is the shift multiplicity. Expanding the agreement indicator gives $d_x\equiv 2+Q(x)+q(x)x\cdot\ell\pmod 3$.
+
+Coordinate permutations and sign changes reduce $\ell$ to one representative per support size. Enumerating the $3^{10}$ quadratic forms gives minimum sums of least nonnegative residues $24,27,27,24,27$ in support order. Since the sum must be $27$ modulo $3$, retain the residue vectors of sum $24$ or $27$. In the first case add $3$ at one coordinate. In the second case the residues give the deficits directly. For each deficit vector and each of the $528$ unordered isotropic shift pairs with repetition, subtract the pair's contribution from $41-d_x$ and invert the same $48	imes48$ agreement matrix. The third column counts only nonnegative integer reconstructions.
+
+| Support size | Deficit vectors | Integer reconstructions | Pass all phase comparisons |
+| ---: | ---: | ---: | ---: |
+| 0 | 6,624 | 0 | 0 |
+| 1 | 13 | 84 | 0 |
+| 2 | 13 | 84 | 0 |
+| 3 | 288 | 0 | 0 |
+| 4 | 13 | 84 | 0 |
+
+The inverse of the oriented incidence matrix rules out integer multiplicities for support sizes $0$ and $3$. Every reconstruction in the other three rows exceeds the cap on an isotropic field. The earlier obstruction at cap $40$ rejects candidates by integrality. Here the isotropic fields provide an additional test. At fixed Yukawa data in §9.2, zero and $(1,1,1,0)$ have identical unshifted phases and local operator dimensions, with $81$ and $0$ flat $\mathbb Z_9$ lifts, respectively. [First moment and incidence matrix](https://github.com/the-omega-institute/trureturing-books/issues/1938#issuecomment-7256370873) · [Even right-kernel weights](https://github.com/the-omega-institute/trureturing-books/pull/2273) · [Mixed right-kernel parity](https://github.com/the-omega-institute/trureturing-books/pull/2290)
+
+Use four unshifted readings and one each at $1120,2102$, reading four-digit strings as coordinates in $\mathbb F_3^4$. Use the nonisotropic shift $0001$ four times, the shifts listed below twice each, and all other nonisotropic shifts three times each.
+
+~~~text
+0010 0011 0020 0100 0102 0201
+1002 1020 1111 1112 1121 1200
+2001 2002 2100 2121 2212 2222
+~~~
+
+Exactly the fields $0022,0102,1111,2221$ lie at distance $91$. The design corrects any $45$ phase substitutions. With $46$ substitutions allowed, splitting the $91$ differing positions between zero and a nearest field into groups of $45$ and $46$ gives a record attainable from both.
+
 Lifting that order-9 action back onto the 19-point Behrend shell so that labeled vertices carry a faithful permutation projecting back onto the original coordinate 3-cycle $P$ forces the minimal expansion to exactly **25 states—the 25-state lifted Behrend shell**! Taking ordered pairs of this 25-state lifted register with the pole pair removed yields $25^2 - 1 = 624$ pairs ($85$ three-cycles and $41$ nine-cycles, with $255$ fixed points of $g^3$). This matches the exact cardinality $624$ of the ordered signed-comparison channels in [Chapter 14](ch14-624-channels-and-memory-rank.md), although the two $C_9$ actions are non-isomorphic: Chapter 14's $624$ comparison channels decompose into $160$ three-cycles and $16$ nine-cycles ($480$ fixed points of $g^3$), so the link between the two constructions is equality of cardinality rather than an equivariant bijection.
 
 What hopping on the lifted shell reproduces the dynamics of all nineteen sites? Copy each point of the coordinate orbit of $(13,13,23)$ three times and each other point once. Join sites whose squared chord distance satisfies $0<d^2\le152$, as in the local routing model of Chapter 14. Of the 39 base edges, 27 join two single sites and 12 connect a single site to one with three copies. There are 63 lifted edges. A ninefold-equivariant lift requires base dynamics invariant under the coordinate cycle $P$.
