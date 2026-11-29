@@ -346,6 +346,26 @@ $$
 
 Taking $\tau=K^{-1}\sum_k k(\widehat H_0r)_k$ minimizes the weighted sum of squared midpoint residuals. This derivation applies to the actual Nyman basis. The certificate uses the entrywise matrix enclosure, the rational candidate and its nonzero tail moment. It dispenses with a change of basis and a separate matrix factorization to certify a spectral gap.
 
+**The arithmetic Gram form of the complete divisor jumps.** For complex coefficients $c\in\mathbb C^K$ of the actual half-line synthesis, the normalized divisor jump at an integer $m\ge1$ is $J_m(c)=m^{-1}\sum_{1\le i\le K,\ i\mid m}c_i$. Its [complete energy identity](https://github.com/the-omega-institute/trureturing/issues/36111) is
+
+$$
+\sum_{m=1}^{\infty}|J_m(c)|^2
+=\frac{\pi^2}{6}\sum_{i,j=1}^{K}
+  \frac{\Re(\overline{c_i}c_j)}{\operatorname{lcm}(i,j)^2}.
+$$
+
+In the expansion of the squared jump, the pair $(i,j)$ contributes exactly when both indices divide $m$. Writing $m=\operatorname{lcm}(i,j)u$ gives a convergent inverse-square sum of $\pi^2/(6\operatorname{lcm}(i,j)^2)$ for each pair. For example, with $c=(1,-1)$ the even jumps cancel and the odd jumps equal $1/m$, giving energy $\pi^2/8$. Set $b_i=c_i/i$ and let $G_{ij}=\gcd(i,j)^2/(ij)$ be the entries of the normalized Gram matrix. The complete jump energy is $(\pi^2/6)b^*Gb$. A spectral lower bound for the half-line synthesis also requires a lower eigenvalue bound for $G$ and an upper bound on the jump energy in terms of the squared synthesis norm.
+
+**A lower bound on powers of one prime.** Fix a prime $p$ and suppose that every nonzero $c_i$ is indexed by a power of $p$. Set $y_a=J_{p^a}(c)$ and $y_{-1}=0$. Subtracting the adjacent divisor masks gives $c_{p^a}/p^a=y_a-y_{a-1}/p$. Take a finite sample through the last exponent in the support. Shifting that sample by one place and padding with zero gives a vector of at most the original norm. Thus
+
+$$
+\sum_{i=1}^K |c_i/i|^2
+\le (1+1/p)^2\sum_{m=1}^{\infty}|J_m(c)|^2
+\le 5(1+1/p)^2\|T_Kc\|_{L^2((0,\infty),dx)}^2.
+$$
+
+Lean verifies the [single-prime support bound](lean:D5/S3/Observer/Hilbert/NymanPrimePowerGram.prime_power_weighted_gram_lower) from the weighted coefficient sum to the half-line synthesis norm. The proof uses the complete jump-energy estimate from [Balazard's dual vectors](https://arxiv.org/html/1812.04309v1#Thmprop2). The coefficient-control constant depends only on $p$. For $p=2$ it is $45/4$. To use this constant in the weighted residual certificate above, the actual error vector $d=r/s-b_*$ must also have the indicated support.
+
 **Finite step certificates for the actual zero-tail basis.** Fix $K\ge2$. For the explicit basis $Z_k=e_k-e_1/k$ ($2\le k\le K$), the functions $\psi_k=\rho_k-\rho_1/k$ are exactly constant on reciprocal integer cells:
 
 $$

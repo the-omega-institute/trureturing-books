@@ -202,7 +202,17 @@ Do not subtract $\mathcal E_{23}$ again. The completions are entire, so there is
 
 The zeta case illustrates the restriction imposed by a finite choice of nodes. Under classical RH, the Guinand–Weil test $e^{-\tau u^2}(a+bu^2)^2$ with $\tau>0$ gives a weighted sum of squares on the squared ordinates $x=\gamma^2$. After grouping both signs of each ordinate, the node weight is the total analytic multiplicity times $e^{-\tau x}$. Reproducing the sum for all real $a,b$ requires matching mass and the first two moments.
 
-Take the positive integers as model nodes and assign probabilities $(3/4)(1/4)^{x-1}$. The three moments are $1,4/3,20/9$. The polynomials $x-2$ and $(x-1)(x-3)$ have averages $-2/3$ and $-1/9$, respectively. Each is negative at just one positive integer, so every exact positive rule must keep both $1$ and $2$. The polynomial $(x-1)(x-2)$ vanishes at both nodes and has average $2/9$, forcing a third node. Nodes $1,2,3$ with weights $7/9,1/9,1/9$ suffice. If nodes can lie anywhere on the nonnegative real axis, $1,8/3$ with weights $4/5,1/5$ give the same moments, and positive variance rules out a single node. [@thm-ou-ch03-imported-rh] · [Exact check and Gaussian-weight argument](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262192608)
+Take the positive integers as model nodes with probabilities $(3/4)(1/4)^{x-1}$ and moments $1,4/3,20/9$. The averages of $x-2$ and $(x-1)(x-3)$ are $-2/3,-1/9$. Each polynomial is negative at just one positive integer, forcing any exact positive rule to retain both $1$ and $2$. The average of $(x-1)(x-2)$ is $2/9$, forcing a third node. Nodes $1,2,3$ with weights $7/9,1/9,1/9$ suffice. On the nonnegative real axis, nodes $1,8/3$ with weights $4/5,1/5$ give the same moments, and positive variance rules out a single node. [@thm-ou-ch03-imported-rh] · [Exact check and Gaussian-weight argument](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262192608)
+
+When the three moments are read at several Gaussian scales, the correlations between calibration errors also matter. Shift the synthetic spectrum to $y=x-1$ and take unnormalized mass $Z(s)=2/(1-e^{-s})$, with $e^{-t}=1/32$ and $e^{-d}=31/32$. At $s=t,t+d,t+2d$, fit the value and first two derivatives of the same perturbed function $Z(s)+\delta+\beta(s-t)$. Use the nine-node supports $\{0,\ldots,8\}$ and $\{0,\ldots,7,9\}$, writing the fitted masses as $R_9,R_{10}$.
+
+Compare each fitted mean $-R_k'/R_k$ with the ideal mean $-Z'/Z$. Denote the two central crossings near $(s-t)/d=1\pm1/\sqrt3$ by $c_{k,0},c_{k,1}$. In the $(\delta,\beta)$ plane, the two local tie boundaries are straight lines. Their intersection satisfies
+
+$$
+5.6137\times10^{-27}<\delta_*<5.6138\times10^{-27},\qquad -1.7480\times10^{-28}<\beta_*<-1.7479\times10^{-28}.
+$$
+
+Taking $(\delta,\beta)=\lambda(5.61375\times10^{-27},-1.74795\times10^{-28})$ preserves both orders $c_{9,i}<c_{10,i}$ at $\lambda=1/2$ and reverses both at $\lambda=3/2$. Both rules retain strictly positive weights in each case. With $u=e^{-(s-t)}$, the crossings are polynomial roots of $[(1-u/32)R_k(u)]'=0$, where the derivative is with respect to $u$. A rational interval calculation separates the two roots in each gap. The joint intercept and slope thus control the crossing orders even with positive quadrature weights. [Calibration calculation and interval check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263478763)
 
 ### Direct Positivity in a Short Interval {#sec-ou-appb-cm-short-support}
 
