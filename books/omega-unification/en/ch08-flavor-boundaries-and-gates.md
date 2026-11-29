@@ -596,6 +596,15 @@ $$
 
 At $\mu\simeq5.07180\times10^{15}\,\mathrm{GeV}$ and $M_P=1.22089\times10^{19}\,\mathrm{GeV}$ the right side is about $1.85\times10^{-6}$. Even saturating every positive contribution and dropping every negative one would require $Q\ge3.72\times10^{18}\,\mathrm{GeV}$ to reach $K=1$ with this field content. Identifying the two scales therefore fails for the stated minimal induced-gravity prescription. [Proper-time normalization and spin weights](ch11-induced-gravity-and-dark-energy.md)
 
+The gauge-neutral link scalars are needed to evaluate the Newton moment with their actual masses. On every complex link take the two diagonal matrices proportional to the color and weak identity blocks, and include the real and imaginary fluctuations of each. This gives a $24$-dimensional real subspace closed under the unit-weight link mass operator. Its metric in this unnormalized basis has entries $3$ or $2$. Restricting the Gram matrix with this metric gives the following neutral characteristic polynomial, with $x=m^2/v^2$:
+
+$$
+ x^2(x-3)^{13}(x-5)(x^2-8x+5)(x^2-25x+108)
+ (x^4-51x^3+881x^2-5927x+12980).
+$$
+
+Two modes are eaten. The remaining $22$ singlet eigenvalues have sum $128$ in units of $v^2$. Together with the ten modes for each of the eleven color and weak adjoint directions and the nine modes for each of the twelve color–weak directions, these exhaust the $240$ physical link scalars. Their masses may now be used in the proper-time response without modeling the neutral sector by a common mass.
+
 If each family axis is fixed to an energy eigenline of the common graph, can the triples that fit the mass splittings also account for mixing? In this construction the orthogonal projector onto the two pulse sites lies within operator distance $0.000128$ of the projector onto energy levels $1,4$. In the energy basis the product of the two pulses is therefore close to a diagonal phase matrix. On any three energy levels, its compression lies within $0.000221$ of the corresponding diagonal unitary.
 
 For all $969$ triples, family assignments, rephasings and external row and column permutations, placing this compression on either side of $W$ leaves at least one lepton modulus more than $0.49072$ outside its interval. Taking the unitary polar factor of the compression still gives a strict lower bound of $0.49050$. These bounds include every triple passing the mass-splitting test. Connecting this spectrum to observed mixing therefore requires an explanation for the rotation of family axes relative to energy eigenlines, or additional propagation or interactions.
