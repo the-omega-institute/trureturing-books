@@ -191,6 +191,20 @@ Item 4 of [@prop-ch34-nyman-beurling-frozen-facts] therefore excludes zeros with
 
 Finite error certificates constrain the locations of zeros. As the dimension tends to infinity, the leading error rate also constrains the multiplicity at each location. This connects Nyman approximation and Li mass to the simplicity problem that remains open after RH.
 
+To compare a finite zero family with the total mass, first record a counting bound that retains analytic multiplicities and requires no RH assumption.
+
+::: {.proposition #prop-appm-explicit-unit-zero-count title="An Explicit Zero Count in a Unit Ordinate Window" lean="D5/S3/Weil/ZeroData/ExplicitLargeHeightZeroCount.zetaZeroConfig_large_count_explicit"}
+Let $N_\zeta(a,b)$ be the sum of analytic multiplicities of all nontrivial $\zeta$ zeros with $a<\operatorname{Im}\rho\le b$. For every real $t$ with $4\le|t|$,
+
+$$
+N_\zeta(t,t+1)\le128\log(|t|+3).
+$$
+:::
+
+::: proof
+A Jensen disk estimate first bounds the multiplicity sum in the same window with $\operatorname{Re}\rho\ge1/2$ by $64\log(|t|+3)$. The reflection $\rho\mapsto1-\bar\rho$, preserving ordinate and multiplicity, then covers the whole critical strip. The window is open on the left and closed on the right; the coefficient $128$ requires no simplicity assumption. The full proof is checked by the Lean kernel.
+:::
+
 ::: {.remark #rem-appm-burnol-li-multiplicity-penalty title="The Burnol–Li Multiple-Zero Penalty and Subsequence Rates (Literature and manual derivation)"}
 Use the full-space distance $d_N$ from [@prop-ch34-nyman-beurling-frozen-facts]. We use the externally verified RH ([@conj-riemann-hypothesis]). Let $\mathcal Z$ be the set of distinct nontrivial zeros, including both signs of the imaginary part, and let $m_\rho\ge1$ be the analytic multiplicity. The frozen mass identity in items 2–3 of [@prop-ch34-li-sagitta-frozen], together with $\rho(1-\rho)=|\rho|^2$, gives the manual consequence
 
@@ -199,6 +213,54 @@ C_{\mathrm{Li}}:=2\lambda_1
 =2+\gamma_{\mathrm{EM}}-\log(4\pi)
 =\sum_{\rho\in\mathcal Z}\frac{m_\rho}{|\rho|^2}.
 $$
+
+**A numerical Li tail from unit windows (manual derivation).** For any real $H\ge4$, define
+
+$$
+\mathcal R(H):=\sum_{|\operatorname{Im}\rho|>H}\frac{m_\rho}{|\rho|^2}.
+$$
+
+The positive-ordinate windows $(H+j,H+j+1]$, $j=0,1,\ldots$, partition $(H,\infty)$ without omissions or overlaps. By [@prop-appm-explicit-unit-zero-count], each contains total multiplicity at most $128\log(H+j+3)$. In that window $|\rho|^2\ge(\operatorname{Im}\rho)^2>(H+j)^2$, and conjugate pairing supplies a further factor $2$, so
+
+$$
+\mathcal R(H)\le256\sum_{j=0}^\infty
+ \frac{\log(H+j+3)}{(H+j)^2}.
+$$
+
+Set $f(x)=\log(x+3)/x^2$. For $x\ge4$, we have $f(x)>0$ and $f'(x)=[x/(x+3)-2\log(x+3)]/x^3<0$. Hence the series is at most $f(H)+\int_H^\infty f(x)\,dx$. Integration by parts gives
+
+$$
+\begin{aligned}
+\int_H^\infty f(x)\,dx
+ &=\frac{\log(H+3)}H+\frac13\log\left(1+\frac3H\right),\\
+\mathcal R(H)\le V_H
+ &:=256\left[\frac{(H+1)\log(H+3)}{H^2}
+       +\frac13\log\left(1+\frac3H\right)\right]\\
+ &\le\frac{256}H\left[\left(1+\frac1H\right)\log(H+3)+1\right].
+\end{aligned}
+$$
+
+The last step uses $\log(1+u)\le u$. The entire $j=0$ window is retained: zeros exactly at $H$ belong to the finite part, and zeros at $H+j+1$ occur in that window only. The bound $V_H$ needs only $H$, with no unknown low-height counting constant. The tail bound itself also requires no RH assumption; RH enters the identification of the total mass with $C_{\mathrm{Li}}$ above.
+
+Decimal logarithm calculations can also be avoided. If $H=2^k$ for an integer $k\ge2$, then $H+3<2^{k+1}$ and $\log2<1$, whence
+
+$$
+\mathcal R(2^k)<256\left(\frac{k+2}{2^k}
+                              +\frac{k+1}{2^{2k}}\right).
+$$
+
+For example, at $H=2^{27}=134217728$ the right-hand side is $7424/H+7168/H^2<7425/H<1/10001$. The final strict comparison is the integer inequality $7425\cdot10001=74257425<134217728$. This is a conservative numerical tail certificate. Under the critical-line localization used above, a conjugate pair of zeros of multiplicity at least $2$ at any height $0<\tau\le100$ contributes at least $4/(1/4+\tau^2)>4/10001$ to $E$ below, so the high-zero tail is smaller than one quarter of that extra cost. If $F_H$ denotes all distinct nontrivial zeros with $|\operatorname{Im}\rho|\le H$ and contains such a pair, then
+
+$$
+\begin{aligned}
+\sum_{\rho\in F_H}\frac{m_\rho^2}{|\rho|^2}
+ &=C_{\mathrm{Li}}-\mathcal R(H)
+ +\sum_{\rho\in F_H}\frac{m_\rho(m_\rho-1)}{|\rho|^2}\\
+ &>C_{\mathrm{Li}}+\frac3{10001}.
+\end{aligned}
+$$
+
+This complete mathematical finite set is not a certified complete zero table: omitted low zeros or truncated analytic multiplicities in an actual certificate must still be charged separately. The displayed tail bound estimates linear-multiplicity mass; the squared-multiplicity tail and a matching arithmetic approximation upper bound are not estimated here. The integral and numerical comparisons above are manual derivations, not separately checked in Lean.
 
 **The literature input.** J.-F. Burnol, *A lower bound in an approximation problem involving the zeros of the Riemann zeta function*, *Adv. Math.* **170**(1), 56–70, 2002, Theorem 1.3 ([fixed preprint math/0103058v2](https://arxiv.org/abs/math/0103058v2), DOI [10.1006/aima.2001.2066](https://doi.org/10.1006/aima.2001.2066)), treats the continuous-dilation space $\mathcal B_a=\operatorname{span}_{\mathbb C}\{x\mapsto\{\theta/x\}:a\le\theta\le1\}$ and distance $D(a)=\operatorname{dist}(\chi,\mathcal B_a)$. Since $V_N\subseteq\mathcal B_{1/N}$, we have $d_N\ge D(1/N)$. Squaring his nonnegative lower bound and taking the lower limit along $a=1/N$ gives
 

@@ -191,6 +191,20 @@ $$
 
 有限误差证书限制零点的位置；当尺寸趋于无穷时，误差下降的首项还会限制同一位置能容纳的重数。这把 Nyman 逼近与 Li 质量接到了 RH 之后仍开放的单零点问题上。
 
+要将有限零点族与总质量比较，先给出一个不依赖 RH、且保留解析重数的计数界。
+
+::: {.proposition #prop-appm-explicit-unit-zero-count title="单位虚部窗口的显式零点计数" lean="D5/S3/Weil/ZeroData/ExplicitLargeHeightZeroCount.zetaZeroConfig_large_count_explicit"}
+记 $N_\zeta(a,b)$ 为所有满足 $a<\operatorname{Im}\rho\le b$ 的非平凡 $\zeta$ 零点的解析重数之和。对每个实数 $t$，若 $4\le|t|$，则
+
+$$
+N_\zeta(t,t+1)\le128\log(|t|+3).
+$$
+:::
+
+::: proof
+Jensen 圆盘估计先将同一窗口中 $\operatorname{Re}\rho\ge1/2$ 的重数之和界为 $64\log(|t|+3)$，再用保持虚部与重数的反射 $\rho\mapsto1-\bar\rho$ 覆盖整个临界带。窗口左开右闭，系数 $128$ 不要求单重性。完整证明由 Lean 内核检查。
+:::
+
 ::: {.remark #rem-appm-burnol-li-multiplicity-penalty title="Burnol–Li 重零点惩罚与子序列速率（文献结果与手工推导）"}
 沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的全空间距离 $d_N$。以下使用外部已核验的 RH（[@conj-riemann-hypothesis]）；记 $\mathcal Z$ 为互异非平凡零点的集合，包含正、负两种虚部，$m_\rho\ge1$ 为解析重数。由 [@prop-ch34-li-sagitta-frozen] 第 2、3 款的冻结质量恒等式，再用 $\rho(1-\rho)=|\rho|^2$，手工得到
 
@@ -199,6 +213,54 @@ C_{\mathrm{Li}}:=2\lambda_1
 =2+\gamma_{\mathrm{EM}}-\log(4\pi)
 =\sum_{\rho\in\mathcal Z}\frac{m_\rho}{|\rho|^2}.
 $$
+
+**从单位窗口得到数值 Li 尾界（手工推导）。** 对任意实数 $H\ge4$，定义
+
+$$
+\mathcal R(H):=\sum_{|\operatorname{Im}\rho|>H}\frac{m_\rho}{|\rho|^2}.
+$$
+
+正虚部窗口 $(H+j,H+j+1]$（$j=0,1,\ldots$）无遗漏、无重叠地覆盖 $(H,\infty)$。由 [@prop-appm-explicit-unit-zero-count]，每个窗口中的重数之和至多为 $128\log(H+j+3)$。窗口中 $|\rho|^2\ge(\operatorname{Im}\rho)^2>(H+j)^2$，共轭配对再给出因子 $2$，故
+
+$$
+\mathcal R(H)\le256\sum_{j=0}^\infty
+ \frac{\log(H+j+3)}{(H+j)^2}.
+$$
+
+令 $f(x)=\log(x+3)/x^2$。对 $x\ge4$，有 $f(x)>0$ 且 $f'(x)=[x/(x+3)-2\log(x+3)]/x^3<0$。因而该级数不超过 $f(H)+\int_H^\infty f(x)\,dx$；分部积分给出
+
+$$
+\begin{aligned}
+\int_H^\infty f(x)\,dx
+ &=\frac{\log(H+3)}H+\frac13\log\left(1+\frac3H\right),\\
+\mathcal R(H)\le V_H
+ &:=256\left[\frac{(H+1)\log(H+3)}{H^2}
+       +\frac13\log\left(1+\frac3H\right)\right]\\
+ &\le\frac{256}H\left[\left(1+\frac1H\right)\log(H+3)+1\right].
+\end{aligned}
+$$
+
+最后一步使用 $\log(1+u)\le u$。这里保留了 $j=0$ 的完整窗口；恰好位于 $H$ 的零点属于有限部分，位于 $H+j+1$ 的零点只在该窗口中计入一次。$V_H$ 只需 $H$，不需未知的低高度计数常数。尾界本身也不需 RH；RH 用于上面将总质量识别为 $C_{\mathrm{Li}}$ 的等式。
+
+还可完全避开小数对数计算。若 $H=2^k$、整数 $k\ge2$，则 $H+3<2^{k+1}$、$\log2<1$，从而
+
+$$
+\mathcal R(2^k)<256\left(\frac{k+2}{2^k}
+                              +\frac{k+1}{2^{2k}}\right).
+$$
+
+例如，$H=2^{27}=134217728$ 时，右侧是 $7424/H+7168/H^2<7425/H<1/10001$；最后一个严格比较等价于整数不等式 $7425\cdot10001=74257425<134217728$。这是一项保守的数值尾证书。在前述临界线定位下，任意高度 $0<\tau\le100$、重数至少为 $2$ 的共轭零点对在下文的 $E$ 中贡献至少 $4/(1/4+\tau^2)>4/10001$，所以该高零点尾小于这一额外代价的四分之一。若 $F_H$ 为所有满足 $|\operatorname{Im}\rho|\le H$ 的互异非平凡零点，且含有这样的一对，则
+
+$$
+\begin{aligned}
+\sum_{\rho\in F_H}\frac{m_\rho^2}{|\rho|^2}
+ &=C_{\mathrm{Li}}-\mathcal R(H)
+ +\sum_{\rho\in F_H}\frac{m_\rho(m_\rho-1)}{|\rho|^2}\\
+ &>C_{\mathrm{Li}}+\frac3{10001}.
+\end{aligned}
+$$
+
+这里的完整有限集不等于已经认证完整的零点表；实际证书遗漏的低零点或被截断的解析重数仍须另计。所列尾界只估计线性重数质量；平方重数尾与匹配的算术逼近上界尚未在此估计。上述积分与数值比较均为手工推导，未另经 Lean 核验。
 
 **所用文献下界。** J.-F. Burnol，*A lower bound in an approximation problem involving the zeros of the Riemann zeta function*，*Adv. Math.* **170**(1), 56–70, 2002，定理 1.3（[固定工作稿 math/0103058v2](https://arxiv.org/abs/math/0103058v2)，DOI [10.1006/aima.2001.2066](https://doi.org/10.1006/aima.2001.2066)）处理的是连续伸缩空间 $\mathcal B_a=\operatorname{span}_{\mathbb C}\{x\mapsto\{\theta/x\}:a\le\theta\le1\}$ 与距离 $D(a)=\operatorname{dist}(\chi,\mathcal B_a)$。因 $V_N\subseteq\mathcal B_{1/N}$，有 $d_N\ge D(1/N)$；将其非负下界平方并沿 $a=1/N$ 取极限下确界，得到
 
