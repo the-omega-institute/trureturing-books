@@ -566,6 +566,16 @@ The exact enumeration uses $c=0,1,2$ and the four orthogonal orbits of $\ell$. T
 | Norm $1$ | 384 | 2,240 | 0 |
 | Norm $2$ | 384 | 0 | 2,240 |
 
+A finite test also suffices with exactly $2+3j$ unshifted readings when every other shift has nonzero norm. Subtracting $j$ balanced blocks leaves signed integer multiplicities of total $29$ on those shifts. Let $A_x$ be their normalized agreement count for field $x$. Isotropic fields satisfy $A_x\leq8$, and fields of nonzero norm satisfy $A_x\leq10$. Choose one representative $u$ from each pair of opposite nonzero isotropic fields. Each shift of nonzero norm agrees at exactly four representatives, so their combined deficit is $\sum_u(8-A_u)=16\cdot8-4\cdot29=12$.
+
+Fix a shift $s$ of nonzero norm. Give a representative $u$ weight $27$ if $u\cdot s=0$ and weight $23$ otherwise. Give fields $x$ of nonzero norm weights according to $(q(x)/q(s),x\cdot s/q(s))$. The weight at $-s$ is $-20$. Among the remaining fields, the classes $(1,0),(2,1),(2,0),(1,2)$ have weights $-8,-4,-12,-8$, respectively, and all others have weight zero. Summing over $x\cdot p=q(x)$ gives total weight $108$ at $p=s$ and zero at each other shift of nonzero norm. The weighted agreement total is therefore $108k_s$. The isotropic weights sum to $384$, with maximum $27$. The weights at fields of nonzero norm are nonpositive and sum to $-300$. Hence
+
+$$
+108k_s\geq 384\cdot8-27\cdot12-300\cdot10=-252.
+$$
+
+Each integer $k_s$ is at least $-2$, so adding two balanced blocks makes every multiplicity realizable. Under the nonzero-norm condition on the other shifts, the target is therefore attainable in the family exactly when 133 readings with eight unshifted readings give distance at least 93 from zero to every nonzero field. Existence with eight unshifted readings comes down to this single finite test.
+
 Which controls give the best chance of guessing the full obstruction? Give the $3^r$ obstructions equal prior probabilities, where $r=\dim W$. A decoder can guess one obstruction correctly per distinct phase word, so its optimal success rate is the number of distinct words divided by $3^r$. Write $n=\dim U$, $R=K\cap U$, $\rho=\dim R$ and $m=\dim K-\rho$. Fixing the linear reading $\lambda=B(x,-)|_U$ leaves an affine coset of $K$. If $\lambda$ is nonzero on $R$, moving along the radical cycles the quadratic reading through all three values equally often. Otherwise, completing the square leaves a nondegenerate form of rank $m$, which takes $\min(3,1+m)$ values. Thus there are exactly $3(3^n-3^{n-\rho})+3^{n-\rho}\min(3,1+m)$ distinct words.
 
 With one independent direction missing, an anisotropic invisible line gives optimal full recovery probability $2/3$ and still permits the correct lift decision on every background. An isotropic invisible line raises the optimal full recovery probability to $7/9$, while a nonzero obstruction on that line is indistinguishable from zero. On the triple lens sum, the control planes $e_1^\perp$ and $(1,1,1)^\perp$ give respectively $18$ and $21$ distinct words for the $27$ obstructions. [Phase-word multiplicities and optimal guessing](https://github.com/the-omega-institute/trureturing-experiments/blob/7b344caa4acc3581fae8d93c2672d4245ccc80b7/experiments/ch39-omega-research/replay/ch39-triality-flat-lift.md#ambiguity-of-a-restricted-reading)
