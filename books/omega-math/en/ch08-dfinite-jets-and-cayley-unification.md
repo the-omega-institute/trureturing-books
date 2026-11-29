@@ -400,6 +400,19 @@ $$
 with $\lfloor25D\epsilon_N\rfloor$. The first passing $D$ values are $19$ and $63$. At the cubic threshold $D=19$, the passing vectors $V$ are $(-1,0,-6)$, $(1,6,0)$, $(-1,-6,0)$, and $(1,0,-6)$. At the quartic threshold $D=63$, only $(-10,0,5)$ passes.
 :::
 
+::: {.example #ex-ch08-midpoint-reverse-product-error title="Reverse-product error within a denominator budget at the quaternion midpoint"}
+Use the midpoint $P=(11,18,12,6)/25$ from [@ex-ch08-quaternion-truncation-denominator]. Require two distinct rational unit quaternions with $zw=P^2$, each at maximum coordinate distance strictly less than $\tau=1399/112350$ from $P$. This tolerance is tighter than the ninth-order truncation error $16807/1312200$. With least shared denominator $L\le115525$, the smallest reverse-product error $\|wz-P^2\|_\infty$ is $27166832/1476480625$, attained by exactly one ordered pair.
+
+$$
+z=\frac{(52120,82445,54116,29088)}{115275},\qquad
+w=\frac{(49300,84403,54160,28296)}{115275}.
+$$
+
+The feasible pair with the smallest denominator has $L=113625$ and reverse error $171424/8521875$. Increasing the shared denominator from $113625$ to $115275$ therefore lowers the reverse error while preserving $zw=P^2$.
+
+An integer enumeration gives both extrema. Write $R=\bar Pz=(D-s,V)/D$, so $L=25D$ and $2s/D=\|z-P\|_2^2<4\tau^2$. From $s\ge1$ and $D\le4621$ we get $s=1$ and $3225\le D\le4621$. For each such $D$, enumerate integer points in $[-96,96]^3$ with $\|V\|_2^2=2D-1$ and keep those with $4494C(V)<1399D$, where $C(V)$ is the largest error numerator from the preceding example. This leaves $16$ ordered pairs. Compute $wz-zw=(0,2\,\operatorname{Im}(w)\times\operatorname{Im}(z))$ by the vector cross product. The least denominator occurs at $(D,V)=(4545,(42,10,85))$. The reverse error has its unique minimum at $(D,V)=(4611,(-89,-2,36))$, with its largest absolute coordinate in the $j$ component.
+:::
+
 ::: {.example #ex-ch08-midpoint-denominator-endpoint title="Least shared denominator at the quaternion midpoint within one thousandth"}
 Take the midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit]. Choose distinct rational unit quaternions $z,w$ with $zw=P^2$, and require each coordinate of either factor to differ from its counterpart in $P$ by at most $1/1000$. The least positive integer that clears all eight coordinates is $17428025$. Exactly one ordered pair attains it.
 
