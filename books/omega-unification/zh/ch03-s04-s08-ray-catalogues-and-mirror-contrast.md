@@ -843,92 +843,12 @@ $$
 
 [面对有误差的速率读数，一只仪器应调到哪个增益？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-zero-clock-optimal-single-gain-gap)
 
-<a id="mirror-arc-klein-prime-endpoint-history-multiplicity"></a>
-
-**每条指令历程等权时，同一投影端点收到多少条路径？** `MODEL` 沿用[素转子与喉口的子午线实验](#mirror-arc-klein-word-growth-and-octree)。固定 $S$ 个旋转 $A$、$M\ge1$ 个喉口 $J$，从 $1$ 出发，让每个不同的排列等概率发生。这个抽样约定可以在实验中指定。以 $JA=A^{-1}J$ 把终点写成 $A^eJ^{M\bmod2}(1)$。不同 $e$ 给出不同投影射线，坐标平方窗只读出 $|e|$。
-
-`ARGUED` 按从右向左作用的算子写出排列。$M$ 个喉口把旋转分进 $M+1$ 个空档。把各个 $J$ 移向右端时，从左端数起，旋转的指数符号依次为正、负、正、负。正号空档有 $p=1+\lfloor M/2\rfloor$ 个，负号空档有 $q=\lceil M/2\rceil$ 个。若有 $k$ 个旋转落在负号空档，则 $e=S-2k$。分别向两组有编号的空档分配旋转，每档允许取零，这给出终点的历程条数
-$$
-N_{S-2k}=\binom{S-k+p-1}{p-1}\binom{k+q-1}{q-1},\qquad 0\le k\le S.
-$$
-总数为 $\binom{S+M}{M}$。所有空档在均匀排列下对称，故每档平均有 $S/(M+1)$ 个旋转，有向指数的均值为 $(p-q)S/(M+1)$。
-
-第一层 $(7,1)$ 的每条端点射线恰有一条历程。第二层 $(55,8)$ 的有向指数均值已增至 $55/9$。单看最外一对，$N_{55}/N_{-55}=\binom{59}{4}/\binom{58}{3}=59/4$。对 $e>0$，平方窗口给 $|e|$ 的概率为 $(N_e+N_{-e})/\binom{S+M}{M}$，若出现 $e=0$ 则只计一次。要分别估计两侧的频率，可逐次记录抽到的指令序列，在每条序列的独立复现上估计坐标平方与对角投影概率，用预先校准的读数对辨认端点，再对序列计数。若丢弃序列标记而只汇总一个对角端口，只会得到各端点投影概率的加权平均。这里数的是门的抽象排列。若要据此计算物理干涉，还须为每条历程指定复振幅及相对相位。
-
-<a id="mirror-arc-klein-prime-zero-pair-quadrature"></a>
-
-**把同一素数钟读在一对共轭零点上，还能读出喉口次序的方向偏差吗？** `MODEL` 在[子午线门实验](#mirror-arc-klein-word-growth-and-octree)中均匀抽取含 $S\ge1$ 个旋转、$M\ge1$ 个喉口的排列，用 $p_e$ 表示端点有向指数 $e$ 的概率。给每个有记录的排列赋予单位相位 $\exp(iet)$，读其平均 $F(t)=\sum_e p_e\exp(iet)$。这是对已标记历程的相位平均。令 $C(t)=\operatorname{Re}F(t)$。
-
-`ARGUED` 奇数个喉口给出相同数目的正、负空档，互换两组便有 $p_e=p_{-e}$。若 $M=2h$，则 $h+1$ 个正空档对应 $h$ 个负空档。令 $e=S-2k>0$。分别向两组空档分配旋转，得到 $p_e/p_{-e}=(S-k+h)/(k+h)$，从而
-$$
-p_e-p_{-e}=\frac{e}{S+M}(p_e+p_{-e}),\qquad
-\operatorname{Im}F(t)=-\frac{C'(t)}{S+M}.
-$$
-第二式由有限余弦和逐项求导得到。它给出一次校验：按上述均匀协议制备时，扫描余弦读数所得的斜率预测同一刻度处的正弦读数。
-
-选定素数 $\ell$，由书中采用的[经典 RH 冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点写为 $\rho=1/2+i\gamma$。以归一化素数因子 $\ell^{\rho-1/2}$ 作刻度，即 $t=\gamma\log\ell$。共轭零点给 $-t$。在这一对上等权平均恰得 $[F(t)+F(-t)]/2=C(t)$，有向正弦读数消去，即使原门序列具有偏差也如此。分别保留带正负标记的两次读数，可在实测 $\sin$ 分量非零处检验偏差。每对零点的计算都不需要取无限和。
-
-<a id="mirror-arc-klein-three-history-phase-port"></a>
-
-**三条历程时长相等，某个端点的探测概率能否降到零？** `MODEL` 在[素转子与喉口的子午线](#mirror-arc-klein-word-growth-and-octree)上取一次旋转 $A$ 与两次喉口 $J$。每条指令占一个实验室节拍。三个算子乘积 $AJJ,JAJ,JJA$ 均从 $1$ 出发，从右往左作用。借助 $J^2=1$ 与 $JAJ=A^{-1}$，三条历程按序到达指数 $+1,-1,+1$。另设一个寄存器，以两个正交标签记录指数。这项记录可由已知指令字计算。子午线上的两条实际射线可以有非零重叠。
-
-把三个已知门字编码成正交基态 $|1\rangle,|2\rangle,|3\rangle$。等幅制备历程后，用可逆查表将各自的指数写入标签寄存器，并将临时记录复原到同一个状态。这样只需实现有限的标签运算。校准三条支路的固定相位后，以旋钮制备联合态
-
-$$
-|\Psi_\phi\rangle=(|1,+\rangle+e^{i\phi}|2,-\rangle+e^{2i\phi}|3,+\rangle)/\sqrt3 .
-$$
-
-在历程寄存器上只读出等幅端口 $|u\rangle=(|1\rangle+|2\rangle+|3\rangle)/\sqrt3$，并读出指数标签。`ARGUED` 投影后的两个振幅为 $(1+e^{2i\phi})/3$、$e^{i\phi}/3$。端口与标签的联合概率为
-
-$$
-P(u,+)=\tfrac49\cos^2\phi,\qquad P(u,-)=\tfrac19 .
-$$
-
-调至 $\phi=\pi/2$，原有两条历程抵达的正号标签在这个端口完全变暗。若预先对历程寄存器作完全消相干，同两个联合概率为 $2/9,1/9$，且与旋钮无关。两套制备编码相同的三拍指令字及其端点重数，制备和探测所花的时间另计。区分两套制备的实验读数来自相位扫描及指定的合束端口。
-
-<a id="mirror-klein-two-primes-detect-every-nonreal-zero"></a>
-
-**固定两只素数钟，能否保证每对非实零点都有一只有方向读数？** `MODEL` 在[子午线门实验](#mirror-arc-klein-word-growth-and-octree)中等概率选取 $AJJ,JAJ,JJA$。只含一旋转、一喉口时，两种排列的指数一正一负。这里用三个指令，已能得到有向偏差。从 $1$ 出发，其有向端点指数依次为 $+1,-1,+1$。对记录下来的指数 $e$，素数钟 $\ell$ 取相位 $\exp(ie\gamma\log\ell)$。这里 $\gamma>0$ 是非平凡零点的纵坐标。[书中采用的经典 RH 冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)使 $\ell^{\rho-1/2}$ 本身成为单位相位。
-
-`ARGUED` 等权相位平均为 $F(t)=\cos t+i\sin(t)/3$，其中 $t=\gamma\log\ell$。若 $\ell=2,3$ 两只钟的虚部同时为零，就会有正整数 $m,n$ 满足 $\gamma\log 2=m\pi$、$\gamma\log 3=n\pi$。消去 $\gamma$ 得 $2^n=3^m$，与唯一素因数分解矛盾。因此对于每个正纵坐标，至少有一只钟的虚部非零。保留其正、负纵坐标标签，两次读数的虚部相反；将两次钟读数等权平均，则 $[F(t)+F(-t)]/2=\cos t$。
-
-非共振证明只用了有向权重和实数 $\gamma>0$。在 $\gamma=0$ 处两只钟的虚部都为零。在指定紧窗 $0<a\le\gamma\le b<\infty$ 上，两只钟虚部绝对值的最大值是连续正函数，故有依赖窗口的正下界。在实际零点上也能量化两只钟同时接近实轴的频率。取 $0<\epsilon<1/3$，对 $0<\gamma\le T$ 按重数计数。对非零整数对 $(r,s)$，唯一分解给出 $\lambda=r\log2+s\log3\ne0$。在 $x=\exp|\lambda|$ 处使用[附录 C.1 的 Landau 公式](appendix-c.md)，并用临界线位置归一化，每个这样的相位和均为 $O_\lambda(T)$。除以 $N(T)\sim T\log T/(2\pi)$ 后极限为零。由 Weyl 判据，两相位在二维环面上等分布。单个均匀相位满足 $|\sin t|\le3\epsilon$ 的份额为 $2\arcsin(3\epsilon)/\pi$，边界为零测集。两只钟虚部的绝对值同时至多为 $\epsilon$ 的极限份额因而为 $[2\arcsin(3\epsilon)/\pi]^2$。每个正阈值都有正份额，所以存在无界的实际零点纵坐标序列，使两只钟虚部绝对值的最大值趋于零。
-
-<a id="mirror-arc-orthogonal-area-uniform-detour"></a>
-
-**中间点的方位完全未知时，一个固定面积读数能辨出一次正交和两次正交吗？** `MODEL` 沿用[两条时钟匹配的正交弧路线](#mirror-arc-orthogonal-octant-clock-matching)。在半径 $R$ 的圆 $3$ 维球面上取单位正交方向 $p,q$。直达路线由 $Rp$ 到 $Rq$；绕行路线经 $Rm$，其中 $m$ 是 $\operatorname{span}(p,q)^\perp$ 内任意单位向量。各段取短大圆弧，允许停等。选一个单位二形式 $B$，用欧氏外积空间的内积记录
-
-$$
-I_B(\Gamma)=\frac12\int_\Gamma\langle B,x\wedge dx\rangle .
-$$
-
-若 $B$ 是一个有向平面的单位面积形式，读数就是该平面投影中的有向面积积分。两条开路取同一原点和同一对端点，故其读数之差与原点无关。停等和保向重参数化都保留读数。
-
-`ARGUED` 对任意正交单位向量 $u,v$，按 $x=R(u\cos\theta+v\sin\theta)$ 从 $0$ 到 $\pi/2$ 积分，得到 $\tfrac12\int x\wedge dx=(\pi R^2/4)u\wedge v$。对绕行相加，再作直达减绕行，结果为
-
-$$
-\Delta_B(m)=\frac{\pi R^2}{4}\langle B,p\wedge q-(p-q)\wedge m\rangle .
-$$
-
-选 $B=p\wedge q$ 就得到对所有 $m$ 都相同的差 $\pi R^2/4$。这个设置还最大化最坏情形的绝对差。实际上，令 $a=\langle B,p\wedge q\rangle$，用 $b\in\operatorname{span}(p,q)^\perp$ 表示线性函数 $m\mapsto\langle B,(p-q)\wedge m\rangle$。因为 $m$ 走遍一圈，该函数的值域是 $[-\|b\|,\|b\|]$。归一化后的最小绝对差为 $\max(0,|a|-\|b\|)\le1$，等号仅在 $B=\pm p\wedge q$ 取得。因此选端点平面时，两种路线各有绝对误差至多 $\epsilon$ 的单次读数，在 $\epsilon<\pi R^2/8$ 时一定可分；等号处两误差区间刚好相交。该读数需要记录沿途的投影，给按端点和钟读数配对的路线增加了一项可检验的路径数据。
-
-<a id="mirror-prime-two-offsets-gate-hand-zero-sign"></a>
-
-**把门方向反过来，与把零点换成共轭零点，可以用同一组观测分辨吗？** `MODEL` 在[子午线门序列的相位平均](#mirror-arc-klein-prime-zero-pair-quadrature)中，等概率选取 $AJJ,JAJ,JJA$，端点指数为 $+1,-1,+1$。把三者的指数同时反号作为另一种门制备，记两种制备的标签为 $\alpha=\pm1$。选取已标定的正零点纵坐标 $\gamma>0$ 和素数 $\ell$，置 $t=\gamma\log\ell$，用 $\sigma=\pm1$ 标记这对共轭零点。观察者在指数为 $e$ 的每条历程上施加相位因子 $\exp(ie\delta)$。两次设置 $\delta=0,\pi/2$，各自记录平均相位的实部和虚部。带符号的偏移取决于各条历程的指数。
-
-`ARGUED` 写 $b=1/3$。在设置 $\delta$，令 $u=\sigma t+\delta$，对反号制备后的三个指数 $(\alpha,-\alpha,\alpha)$ 求平均，得 $(2e^{i\alpha u}+e^{-i\alpha u})/3$。两次复读数按顺序为
-
-$$
-Y_{\alpha,\sigma}=(\cos t+i\alpha b\sigma\sin t,\;-\sigma\sin t+i\alpha b\cos t).
-$$
-
-在 $\mathbb C^2$ 取欧氏距离。只翻转 $\alpha$、只翻转 $\sigma$、两者都翻转时，两读数向量距离的一半依次为
-
-$$
-b,\qquad \sqrt{1+b^2}\,|\sin t|,\qquad \sqrt{\sin^2 t+b^2\cos^2 t}.
-$$
-
-第三项至少为 $b$。因此总误差以欧氏范数计时，四个标签组合的最小半间距为 $\min(1,\sqrt{10}|\sin t|)/3$。误差球半径严格小于这个数时可恢复两个标签；达到该数时最近一对的中点可由任一方产生。即使零点标签未知，单独辨认门方向仍有恒定的 $1/3$ 半间距。若 $\sin t=0$，同一门制备的两个零点标签给出完全相同的读数。在这个共振刻度，欧氏误差严格小于 $1/3$ 时仍能辨认门方向。
+- <a id="mirror-arc-klein-prime-endpoint-history-multiplicity"></a> [每条指令历程等权时，同一投影端点收到多少条路径？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-klein-prime-endpoint-history-multiplicity)
+- <a id="mirror-arc-klein-prime-zero-pair-quadrature"></a> [把同一素数钟读在一对共轭零点上，还能读出喉口次序的方向偏差吗？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-klein-prime-zero-pair-quadrature)
+- <a id="mirror-arc-klein-three-history-phase-port"></a> [三条历程时长相等，某个端点的探测概率能否降到零？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-klein-three-history-phase-port)
+- <a id="mirror-klein-two-primes-detect-every-nonreal-zero"></a> [固定两只素数钟，能否保证每对非实零点都有一只有方向读数？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-klein-two-primes-detect-every-nonreal-zero)
+- <a id="mirror-arc-orthogonal-area-uniform-detour"></a> [中间点的方位完全未知时，一个固定面积读数能辨出一次正交和两次正交吗？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-orthogonal-area-uniform-detour)
+- <a id="mirror-prime-two-offsets-gate-hand-zero-sign"></a> [把门方向反过来，与把零点换成共轭零点，可以用同一组观测分辨吗？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-prime-two-offsets-gate-hand-zero-sign)
 
 <a id="mirror-arc-area-midpoint-tolerance"></a>
 

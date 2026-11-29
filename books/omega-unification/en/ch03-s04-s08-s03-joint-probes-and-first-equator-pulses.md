@@ -297,3 +297,92 @@ $$
 \frac{D_H(2g)}{D_H(g)}\ \longrightarrow\ r(a)=\frac{2J(2a)}{J(a)} .
 $$
 The rejection share among errors tends to $(2+r(a))/(4+r(a))$. As $a\downarrow0$, $J(a)\sim a/2$ gives the limit $3/4$. As $a\to\infty$, $J(\infty)=\pi/2$ gives $2/3$. Each finite positive $a$ yields a share strictly between them.
+
+## Observing meridian phases and orthogonal routes {#probes-meridian-and-orthogonal-observations}
+
+<a id="joint-probe-arc-klein-prime-endpoint-history-multiplicity"></a>
+
+**When every instruction history is equally likely, how many histories reach a given projective endpoint?** `MODEL` In the [prime-rotor and throat experiment on the meridian](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-klein-word-growth-and-octree), fix $S$ rotations $A$ and $M\ge1$ throat operations $J$. Start at $1$ and choose uniformly among all distinct orderings. This specifies a sampling protocol. Using $JA=A^{-1}J$, write the endpoint as $A^eJ^{M\bmod2}(1)$. Distinct exponents give distinct projective rays. The coordinate-square window resolves $|e|$.
+
+`ARGUED` Write each ordering as an operator product acting from right to left. The $M$ throats leave $M+1$ slots for rotations. Moving all the throats to the right gives the rotation exponents alternating signs, starting with a positive sign at the left. There are $p=1+\lfloor M/2\rfloor$ positive slots and $q=\lceil M/2\rceil$ negative slots. If $k$ rotations occupy negative slots, the resulting exponent is $e=S-2k$. Counting weak compositions in each group gives the number of histories at that endpoint,
+$$
+N_{S-2k}=\binom{S-k+p-1}{p-1}\binom{k+q-1}{q-1},\qquad 0\le k\le S.
+$$
+The total is $\binom{S+M}{M}$. Under uniform ordering, symmetry among the slots gives a mean of $S/(M+1)$ rotations per slot, so the signed exponent has mean $(p-q)S/(M+1)$.
+
+Each endpoint ray at the first level $(7,1)$ has one history. At the second level $(55,8)$, the mean signed exponent rises to $55/9$. The extreme pair alone gives $N_{55}/N_{-55}=\binom{59}{4}/\binom{58}{3}=59/4$. For $e>0$ the square window gives probability $(N_e+N_{-e})/\binom{S+M}{M}$ for $|e|$, counting $e=0$ just once if present. To estimate the two frequencies separately, keep each sampled schedule on record. Repeat it on independent preparations to estimate the coordinate-square and diagonal projection probabilities, identify the endpoint from this calibrated pair, and then count schedules. Pooling one diagonal port across schedules gives only a weighted mean of the endpoint projection probabilities. These are counts of abstract gate orderings. A physical interference prediction also requires complex amplitudes for the histories and their relative phases.
+
+<a id="joint-probe-arc-klein-prime-zero-pair-quadrature"></a>
+
+**Does a prime clock read at conjugate zeros retain the directional bias of the throat order?** `MODEL` In the [meridian gate experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-klein-word-growth-and-octree), sample uniformly among orderings of $S\ge1$ rotations and $M\ge1$ throats. Write $p_e$ for the probability of signed endpoint exponent $e$. For each recorded schedule assign the unit phase $\exp(iet)$ and read its average $F(t)=\sum_e p_e\exp(iet)$. This is a phase average over labeled histories. Set $C(t)=\operatorname{Re}F(t)$.
+
+`ARGUED` An odd number of throats leaves equally many positive and negative slots. Exchanging the two groups gives $p_e=p_{-e}$. If $M=2h$, there are $h+1$ positive slots and $h$ negative slots. Write $e=S-2k>0$. Distributing rotations among the two groups gives $p_e/p_{-e}=(S-k+h)/(k+h)$, hence
+$$
+p_e-p_{-e}=\frac{e}{S+M}(p_e+p_{-e}),\qquad
+\operatorname{Im}F(t)=-\frac{C'(t)}{S+M}.
+$$
+The second identity follows by differentiating the finite cosine sum term by term. It gives a calibration check for the uniform preparation: the slope measured by scanning the cosine reading predicts the sine reading at the same setting.
+
+Fix a prime $\ell$. By [the book's frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), write a nontrivial zero as $\rho=1/2+i\gamma$. Use the normalized prime factor $\ell^{\rho-1/2}$ as the clock, giving $t=\gamma\log\ell$. The conjugate zero supplies $-t$. The equal-weight pair average is exactly $[F(t)+F(-t)]/2=C(t)$, so it loses the signed sine reading even when the gate distribution is biased. Keeping the two signed readings separately tests the bias at settings with a nonzero sine component. The calculation uses one zero pair at a time.
+
+<a id="joint-probe-arc-klein-three-history-phase-port"></a>
+
+**Can an endpoint go dark at one port when every history takes the same time?** `MODEL` On the [prime-rotor and throat meridian](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-klein-word-growth-and-octree), use one rotation $A$ and two throats $J$, with one laboratory tick assigned to each instruction. The three operator products $AJJ,JAJ,JJA$ act on $1$ from right to left. From $J^2=1$ and $JAJ=A^{-1}$ their endpoint exponents are $+1,-1,+1$ in that order. Add an output register with two orthogonal labels for the exponents, computed from the known word. The actual meridian rays may have nonzero overlap.
+
+Encode the three known words as orthogonal control states $|1\rangle,|2\rangle,|3\rangle$. Prepare their equal superposition, write the exponent label by a reversible lookup, and uncompute scratch records to a common state. This implements the finite label operation. Calibrate the fixed phases of the three arms and use the dial to prepare the joint state
+
+$$
+|\Psi_\phi\rangle=(|1,+\rangle+e^{i\phi}|2,-\rangle+e^{2i\phi}|3,+\rangle)/\sqrt3 .
+$$
+
+ On the history register read the equal-amplitude port $|u\rangle=(|1\rangle+|2\rangle+|3\rangle)/\sqrt3$ and record the exponent label. `ARGUED` The two projected amplitudes are $(1+e^{2i\phi})/3$ and $e^{i\phi}/3$. The joint port and label probabilities are
+
+$$
+P(u,+)=\tfrac49\cos^2\phi,\qquad P(u,-)=\tfrac19 .
+$$
+
+At $\phi=\pi/2$ the positive label, reached by two histories, goes completely dark at this port. With complete dephasing of the history register before recombination, the same joint probabilities are $2/9,1/9$ for every dial setting. Both preparations encode the same three-tick words and endpoint multiplicities. Preparation and detection take additional laboratory time. The phase scan at the specified port distinguishes them.
+
+<a id="joint-probe-klein-two-primes-detect-every-nonreal-zero"></a>
+
+**Can two fixed prime clocks guarantee a directional reading on every nonreal zero pair?** `MODEL` Sample $AJJ,JAJ,JJA$ with equal probabilities in the [meridian gate experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-klein-word-growth-and-octree). With one rotation and one throat the two orders have opposite exponents. Three instructions suffice for a bias. Starting at $1$, their signed endpoint exponents are $+1,-1,+1$, respectively. For each recorded exponent $e$, the clock for prime $\ell$ assigns the phase $\exp(ie\gamma\log\ell)$, where $\gamma>0$ is a nontrivial zero ordinate. By [the book's frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), $\ell^{\rho-1/2}$ itself is a unit phase.
+
+`ARGUED` The equal-weight phase average is $F(t)=\cos t+i\sin(t)/3$, where $t=\gamma\log\ell$. If the imaginary parts vanished for both $\ell=2$ and $\ell=3$, there would be positive integers $m,n$ with $\gamma\log 2=m\pi$ and $\gamma\log 3=n\pi$. Eliminating $\gamma$ would give $2^n=3^m$, contradicting unique factorization. Thus at least one imaginary part is nonzero at every positive ordinate. Keeping the positive and negative ordinate labels gives opposite imaginary parts on that clock. Averaging the two clock readings gives $[F(t)+F(-t)]/2=\cos t$.
+
+Nonresonance uses only the signed weights and a real $\gamma>0$. At $\gamma=0$ both imaginary parts vanish. On a prescribed compact window $0<a\le\gamma\le b<\infty$, the larger absolute imaginary part is a continuous positive function and has a positive window-dependent minimum. The fraction of actual zeros where both clocks approach the real axis can also be quantified. Fix $0<\epsilon<1/3$ and count $0<\gamma\le T$ with analytic multiplicity. For a nonzero integer pair $(r,s)$, unique factorization gives $\lambda=r\log2+s\log3\ne0$. Apply the [Landau formula in Appendix C.1](appendix-c.md) at $x=\exp|\lambda|$ and normalize using critical-line location. Each resulting phase sum is $O_\lambda(T)$. Division by $N(T)\sim T\log T/(2\pi)$ gives zero in the limit. Weyl's criterion yields equidistribution on the two-dimensional phase torus. A uniform phase satisfies $|\sin t|\le3\epsilon$ on a fraction $2\arcsin(3\epsilon)/\pi$ of its circle, with boundary of measure zero. The limiting fraction for which both absolute imaginary parts are at most $\epsilon$ is therefore $[2\arcsin(3\epsilon)/\pi]^2$. Every positive threshold in this range has positive limiting frequency. Hence there is an unbounded sequence of actual zero ordinates along which the larger absolute imaginary part tends to zero.
+
+<a id="joint-probe-arc-orthogonal-area-uniform-detour"></a>
+
+**Can a single fixed area reading identify the two-arc detour when its midpoint direction is unknown?** `MODEL` Use the [clock-matched orthogonal routes](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-orthogonal-octant-clock-matching). On the round three-sphere of radius $R$, choose orthogonal unit directions $p,q$. The direct route runs from $Rp$ to $Rq$. The detour passes through $Rm$, where $m$ is any unit vector in $\operatorname{span}(p,q)^\perp$. Each leg follows the short great-circle arc, with waits allowed. Choose a unit two-form $B$ and use the Euclidean inner product on bivectors to record
+
+$$
+I_B(\Gamma)=\frac12\int_\Gamma\langle B,x\wedge dx\rangle .
+$$
+
+For the unit area form of an oriented plane this measures the signed area integral of the projection onto that plane. Both open paths use the same origin and endpoints, so the difference of their readings is independent of the origin. Waiting and orientation-preserving reparameterization preserve the reading.
+
+`ARGUED` For orthogonal unit vectors $u,v$, set $x=R(u\cos\theta+v\sin\theta)$ and integrate from $0$ to $\pi/2$. This gives $\tfrac12\int x\wedge dx=(\pi R^2/4)u\wedge v$. Add the readings on the two detour legs and subtract from the direct reading to obtain
+
+$$
+\Delta_B(m)=\frac{\pi R^2}{4}\langle B,p\wedge q-(p-q)\wedge m\rangle .
+$$
+
+With $B=p\wedge q$ the gap is $\pi R^2/4$ for every $m$. This setting also maximizes the worst-case absolute gap. Write $a=\langle B,p\wedge q\rangle$ and represent the linear functional $m\mapsto\langle B,(p-q)\wedge m\rangle$ by $b\in\operatorname{span}(p,q)^\perp$. As $m$ ranges over its circle the functional covers $[-\|b\|,\|b\|]$. The normalized minimum absolute gap is $\max(0,|a|-\|b\|)\le1$, with equality only for $B=\pm p\wedge q$. Thus in the endpoint plane a single reading with absolute error at most $\epsilon$ always distinguishes the two routes for $\epsilon<\pi R^2/8$. At equality their error intervals first meet. Recording the projected path supplies an additional test for routes already matched by endpoints and clocks.
+
+<a id="joint-probe-prime-two-offsets-gate-hand-zero-sign"></a>
+
+**Can the same observations distinguish reversing the gate handedness from conjugating the zero?** `MODEL` In the [meridian gate-word phase average](#joint-probe-arc-klein-prime-zero-pair-quadrature), sample $AJJ,JAJ,JJA$ with equal probabilities. Their endpoint exponents are $+1,-1,+1$. Reverse all three exponents to obtain the second gate preparation, and label the preparations by $\alpha=\pm1$. Fix a calibrated positive zero ordinate $\gamma>0$ and a prime $\ell$. Put $t=\gamma\log\ell$ and use $\sigma=\pm1$ for the conjugate-zero label. On each history with exponent $e$ the observer applies the factor $\exp(ie\delta)$. At each setting $\delta=0,\pi/2$, record the real and imaginary parts of the average phase. The sign of the offset thus depends on the exponent of each history.
+
+`ARGUED` Write $b=1/3$ and $u=\sigma t+\delta$. Averaging over the signed exponents $(\alpha,-\alpha,\alpha)$ gives $(2e^{i\alpha u}+e^{-i\alpha u})/3$. The ordered pair of complex readings is
+
+$$
+Y_{\alpha,\sigma}=(\cos t+i\alpha b\sigma\sin t,\;-\sigma\sin t+i\alpha b\cos t).
+$$
+
+Use the Euclidean distance on $\mathbb C^2$. Flipping only $\alpha$, only $\sigma$, or both labels gives the following half-distances in that order,
+
+$$
+b,\qquad \sqrt{1+b^2}\,|\sin t|,\qquad \sqrt{\sin^2 t+b^2\cos^2 t}.
+$$
+
+The third is at least $b$. Thus the minimum half-distance among the four label combinations is $\min(1,\sqrt{10}|\sin t|)/3$. An error ball of strictly smaller Euclidean radius permits recovery of both labels. At equality the midpoint of a closest pair can arise from either member. Gate handedness alone has a constant half-distance of $1/3$ even with the zero label unknown. At $\sin t=0$ the two zero labels of a given gate preparation give identical readings. At this resonance an error of Euclidean norm strictly below $1/3$ still permits recovery of gate handedness.
