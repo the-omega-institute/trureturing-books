@@ -417,7 +417,7 @@ For sufficiently small $h>0$, both $f$ and $f(u)+uf'(u)$ are negative on this in
 
 For fixed heat-trace readings, the mass cap constrains the trace at earlier times. [Derivations and spectra attaining the bounds](appendix-f-finite-cap-heat-traces.md).
 
-## Contact spectra for heat-trace shortfalls from 5.052 to 6.216 {#sec-ou-appf-contact-spectra}
+## Contact spectra for heat-trace shortfalls from 5.052 to 6.255 {#sec-ou-appf-contact-spectra}
 
 Use the subthreshold heat weight, exponent, and exposure budget of [Section 5.2](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02).
 
@@ -598,6 +598,16 @@ From $6.185$ through $6.204$, the rank-six contact with three copies of $p$, one
 From $6.204$ through $6.216$, rank six changes to three equal hot weights with twelve copies of $a$ and a cold remainder. Rank nine changes from its eight-$p$ contact to nine equal hot weights with seven copies of $a$ and a cold remainder. At each crossing both finite spectra at that rank attain. At $u=1.405,1.4065,1.408$, the rank-six crossing shortfalls are approximately $6.210229740967$, $6.211981903152$, and $6.213733632925$. The rank-nine crossing shortfalls are approximately $6.208448801285$, $6.211676597858$, and $6.214903567486$. The rank-nine crossing precedes the rank-six crossing for $u<1.406810396232\ldots$ and follows it for $u>1.406810396232\ldots$. The crossing difference is strictly increasing in $u$. Rank eight still lifts from seven and every rank above nine lifts from nine.
 
 In the latter window, using 31 prefixes at rank twenty-five gives a Jensen margin greater than $0.04578790856$. The shifted prefix increment is less than $0.963$, so each rank increase can still be covered by prepending one unit weight.
+
+From $6.216$ through $6.238$, rank nine first reaches the common spectrum at $B_9=9T((9-7a)/9)$ and then has nine copies of $p$, one $q$, and seven copies of $a$. Rank fourteen recovers finite attainment strictly after that rank-nine change. Its nineteen-$p$ contact ties $5+J_9$, then reaches twenty equal hot weights at $B_{14}=20T((14+a)/20)$. The equal weights release a cold remainder as the budget falls. When this spectrum ties $5+J_9$ again, the rank-nine lift takes over. The finite rank-fourteen spectra attain at both ties. Above rank fourteen the lift is from fourteen during this interval and from nine elsewhere. Ranks ten through thirteen lift from nine throughout.
+
+| Rank-fourteen event | $u=1.405$ | $u=1.4065$ | $u=1.408$ |
+|---|---:|---:|---:|
+| First tie with the rank-nine lift | 6.222756708 | 6.226763553 | 6.230759234 |
+| Twenty equal hot weights and zero cold remainder | 6.223185379 | 6.228083600 | 6.232980999 |
+| Second tie with the rank-nine lift | 6.223877428 | 6.230284496 | 6.236729430 |
+
+From $6.238$ through $6.255$, rank nine itself ties the rank-seven lift $2+J_7$ once. At $u=1.405,1.4065,1.408$ the crossing shortfalls are approximately $6.245830794817$, $6.248438033022$, and $6.251048201912$. The rank-nine contact still attains at the tie. From this tie onward every rank above seven is lifted from seven over the rest of the window. Rank six retains three equal hot weights and rank seven retains four. The rank-twenty-five Jensen margins in these two windows exceed $0.04612532695$ and $0.04447723975$, respectively, and the shifted prefix increments are below $0.963$.
 
 ## Neutral thresholds, gravitational partial waves and cutoff dependence {#sec-ou-appf-neutral-threshold-partial-waves}
 
