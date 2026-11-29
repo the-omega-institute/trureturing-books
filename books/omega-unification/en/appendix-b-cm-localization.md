@@ -444,7 +444,7 @@ Every nonzero smoothed seven-packet combination therefore has normalized energy 
 
 ### Gamma Truncation and the Missing Complement Estimate {#sec-ou-appb-cm-complement}
 
-The seven-packet certificate bounds a finite subspace. How can the remaining directions be expressed as a precise operator problem while retaining the arithmetic signs? The following manual derivation (`ARGUED`) first identifies an obstruction: at any fixed truncation order, the Gamma tail is unbounded on the unit sphere of the seven-packet complement. The repair is to discard the positive tail from the whole quadratic form before eliminating blocks of the same truncated operator.
+The seven-packet certificate bounds a finite subspace. How can the remaining directions be expressed as a precise operator problem while retaining the arithmetic signs? The following manual derivation (`ARGUED`) first identifies an obstruction: at any fixed truncation order, the Gamma tail is unbounded on the unit sphere of the seven-packet complement. The length-nine truncated block method discards the positive tail from the whole quadratic form before eliminating blocks of the same operator; retaining the tail gives a separate cell-complement bound for the complete form.
 
 Take $\mathcal H=L^2((0,9);\mathbb C)$, with the inner product conjugate linear in its first argument and functions extended by zero. Put $T_rf(u)=f(u+r)$ and retain all $133$ nonzero signed coefficients above, defining
 
@@ -480,6 +480,69 @@ N=3\cdot2^kJ,\qquad
 $$
 
 The proof retains the Fourier normalization: $\|b'\|_2^2=4\pi^2/243<1/6$ and $\omega_N=1/3+2\pi N/9>2N/3$. Plancherel's theorem and the second-moment bound place strictly more than $1-3/(2N^2)\ge23/24$ of the Fourier mass of $p_N$ in $|t-\omega_N|<\omega_N/2$. On this band, $J\le j<2^kJ$ implies $\alpha_j<N/3<|t|$, so that term contributes more than $1/\alpha_j$ to $\tau_J(t)$. Divide the indices into $k$ doubling blocks; each reciprocal sum exceeds $1/2$, proving the bound. In particular, $J=2048,N=49152$ gives tail energy greater than $23/16$. Thus the fixed seven-packet derivative tail bounds do not extend uniformly to its whole unit complement. This obstruction supplies no negative direction for the complete Weil form.
+
+**Retaining the Tail's Logarithmic Energy.** The tail's growth admits quantitative bounds. For any integer $J\ge0$, put $a=J+1/2$. For every real $t$,
+
+$$
+\log\left(1+\frac{t^2}{a^2}\right)
+\le\tau_J(t)\le
+\log\left(1+\frac{t^2}{a^2}\right)
+ +\frac{2t^2}{a(a^2+t^2)}.
+$$
+
+Indeed, $q_t(x)=2t^2/[x(x^2+t^2)]$ is nonnegative and decreasing for $x>0$, and its integral from $a$ to infinity is the displayed logarithm. That integral therefore lies between $\sum_{n\ge0}q_t(a+n)$ and this sum minus its first term. At fixed $J$, these two-sided bounds retain the unbounded growth with $|t|$; they also control the error from increasing $J$ at a fixed frequency.
+
+**The Complete Form on a Cell-Average Complement.** Now write the support interval as $(0,R)$, change the integration interval of $K_\alpha$ to $(0,R)$, and retain in $V$ every signed arithmetic term with $r<R$. Let $P_N$ project onto averages on $N$ equal cells, $Q_N=I-P_N$, and $c=\pi N/R$. For $h\in H_0^1((0,R);\mathbb C)$ with zero integral on every cell, the Robin Green operator's variational formula gives
+
+$$
+\begin{aligned}
+\mathfrak a_\alpha(g)&=\|g'\|_2^2+\alpha^2\|g\|_2^2
+ +\alpha\bigl(|g(0)|^2+|g(R)|^2\bigr),\\
+\langle h,K_\alpha h\rangle
+ &=\sup_{g\in H^1((0,R);\mathbb C)}
+ \left(2\operatorname{Re}\langle h,g\rangle
+       -\frac{\mathfrak a_\alpha(g)}{2\alpha}\right)\\
+ &\le\frac{2\alpha}{\alpha^2+c^2}\|h\|_2^2.
+\end{aligned}
+$$
+
+For the last step, use $\langle h,g\rangle=\langle h,Q_Ng\rangle$, cellwise Poincare, and the nonnegative Robin boundary terms to obtain $\mathfrak a_\alpha(g)\ge(\alpha^2+c^2)\|Q_Ng\|_2^2$, then complete the square. Zero cell averages are not assumed to impose a Fourier cutoff. Subtract this bound from $2\|h\|_2^2/\alpha$, sum over finitely many $j$, and pass to the complete Gamma energy by monotone convergence. This yields
+
+$$
+\begin{aligned}
+\mathcal A(h)&\ge\bigl(a_0+\tau_0(c)\bigr)\|h\|_2^2,\\
+\mathcal W_{\rho,5}(h)&\ge
+ \bigl(a_0+\tau_0(c)-\nu\bigr)\|h\|_2^2
+ \qquad(\|V\|\le\nu).
+\end{aligned}
+$$
+
+This complete-form estimate gives a strictly positive complement at length ten. Take $R=10$, $N=524288$. The [standalone integer input, complete generator, and rational bounds](https://github.com/the-omega-institute/trureturing-books/issues/4024#issuecomment-7262960045) regenerate all $p^m<e^{10}$: there are $319$ ordinary nonzero terms and three primitive corrections at $25,625,15625$; $316$ filtered candidates have zero trace, and $23^4>e^{10}$. The complete form retains the original signs of all $322$ terms.
+
+For the estimate of $\|V\|$ alone, replace the coefficients by their absolute values to form $V_{\rm abs}$. A positive rational weight on $256$ cells, denoted $w$, satisfies $V_{\rm abs}w\le\nu w$; the generator encloses the possible target cells for both translation directions on each source cell and checks the weight ratios term by term. Integrating the weighted inequality $2|h(u)h(v)|\le|h(u)|^2w(v)/w(u)+|h(v)|^2w(u)/w(v)$ gives the required operator norm bound. Exact rational arithmetic also verifies
+
+$$
+\begin{aligned}
+\|V\|&\le\frac{79257487}{3125000}<\frac{1269}{50},
+ &a_0&>-\frac{103}{50},\\
+\tau_0(\pi N/10)&>\frac{559}{20},
+ &-\frac{103}{50}+\frac{559}{20}-\frac{1269}{50}
+ &=\frac{51}{100}>\frac12.
+\end{aligned}
+$$
+
+For the Gamma lower bound, take a strict rational lower endpoint for $c$, denoted $c_-$, retain the first $2048$ summands individually, and apply the logarithmic lower bound just proved to the entire remaining tail:
+
+$$
+\tau_0(c)\ge
+2\sum_{j=0}^{2047}\frac{c_-^2}{\alpha_j(\alpha_j^2+c_-^2)}
+ +\log\left(1+\frac{c_-^2}{(2048+1/2)^2}\right)
+ >\frac{559}{20}.
+$$
+
+Consequently, every nonzero $h\in C_c^\infty((0,10);\mathbb C)$ with zero integral on each of these $524288$ cells satisfies $\mathcal W_{\rho,5}(h)>\|h\|_2^2/2$. This is a complement bound for the complete form; the continuous proof remains a manual derivation (`ARGUED`), and the rational calculation assembles or certifies no huge finite matrix. The finite block and all its coupling to the complement still require control, so positivity on the entire length-ten test class and on arbitrary support has not followed. The fixed truncated operator used in the [cell Schur comparison](appendix-b-cm-schur-inverses.md) requires its own positivity test.
+
+Returning to length nine, we now complete the exact block decomposition of one bounded truncated operator. The complete-tail estimate above does not automatically provide a complement bound for that truncation.
 
 **The Exact Schur Remainder of One Truncated Operator.** Let $Ux=\sum_{j=-3}^3x_jp_j$, so $U^*U=B$ and the orthogonal projection is $P=UB^{-1}U^*$. For $0\le\lambda\le9/100000$, take $J=2048$ and define
 
