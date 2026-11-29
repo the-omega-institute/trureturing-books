@@ -615,10 +615,8 @@ From $6.255$ through $6.274$, rank seven reaches its four-equal-hot packing seam
 |---|---:|---:|---:|
 | Rank-seven / rank-twelve packing seams | 6.258094451 / 6.263216790 | 6.260543562 / 6.267415265 | 6.262992261 / 6.271613035 |
 | Rank-twelve entry from $5+J_7$ | 6.261742749 | 6.265194328 | 6.268645548 |
-| Rank-twelve fifteen-hot packing seam | 6.263216790 | 6.267415265 | 6.271613035 |
 
 The rank-six one-hot family is separated from the retained witness by more than $0.0121059862$ on the full rectangle. The stationary-family cutoff leaves no rank-six, rank-seven, or rank-twelve family untested, and the rank-twenty-five Jensen margin exceeds $0.0449515304$ with shifted prefix increment below $0.963$. These are written interval certificates for the stated window. The remaining formalization and the continuation beyond $6.274$ stay open. [Issue #2657](https://github.com/the-omega-institute/trureturing-books/issues/2657)
-
 
 ## Neutral thresholds, gravitational partial waves and cutoff dependence {#sec-ou-appf-neutral-threshold-partial-waves}
 
