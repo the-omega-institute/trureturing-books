@@ -216,7 +216,13 @@ This single identity turns transcendental angle addition into mental integer ari
 ::: {.example #ex-ch02-finite-fidelity-radius title="Ambiguous Fidelity Readings in a Finite Farey Horizon (NUM)"}
 Relative to $[0:1]$, a slope $t$ has fidelity $\kappa(t)=1/(1+t^2)$. Use horizon $M$ from the [Chapter 1 precision contract](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision), and restrict slopes and allowed readings to reduced fractions in $[0,1]$ with denominator at most $M$. At absolute error radius $E$, ambiguity occurs when the closed intervals $[\kappa(t)-E,\kappa(t)+E]$ for two distinct slopes contain the same allowed reading. Let $\rho_M$ be the first radius at which this occurs.
 
-Take $z=2^{25}+7/16$ and $M=\lceil z^4\rceil$. Sharing a reading at radius $E$ requires the fidelities of the two slopes to differ by at most $2E$. Subtraction gives
+For a separate reading cap, fix the state horizon at $M=4$ and compare slopes $2/3$ and $3/4$. Read fidelity against each of $[0:1]$ and $[1:1]$ by the squared normalized inner product. Each reading is independently chosen from reduced fractions in $[0,1]$ with denominator at most $N$. A report fits a slope if both absolute errors are at most $E$.
+
+The first fidelities are $9/13$ and $16/25$. At reading $r$, the larger of the two errors is $17/650+|r-433/650|$. The midpoint $433/650$ lies between $429/644$ and $2/3$, whose cross determinant is $2\cdot644-3\cdot429=1$. Any fraction $a/b$ strictly between them gives positive integers $644a-429b$ and $2b-3a$, so $b=3(644a-429b)+644(2b-3a)\ge647$. For $644\le N\le646$, the left endpoint is the allowed reading closest to the midpoint. At $N=647$ the mediant $431/647$ enters. It and $2/3$ also have cross determinant $1$, so fractions between them require denominator at least $650$.
+
+The left endpoints are at distances $2/(650\cdot644)$ and $1/(650\cdot647)$ from the midpoint, each smaller than the right endpoint's distance $1/(650\cdot3)$. The second reading $33/34$ lies between the fidelities $25/26$ and $49/50$. Its error is at most their gap $6/325<17/650$. The first radius allowing the two slopes to share a report is therefore $219/8372$ throughout $644\le N\le646$. It falls to $220/8411$ at $N=647$, a decrease of $1/416668$ in a single step of the cap.
+
+Return to one reference and a common cap. Take $z=2^{25}+7/16$ and $M=\lceil z^4\rceil$. Sharing a reading at radius $E$ requires the fidelities of the two slopes to differ by at most $2E$. Subtraction gives
 
 $$
 \kappa(a/b)-\kappa(c/d)=\frac{(bc-ad)(bc+ad)}{(a^2+b^2)(c^2+d^2)}.
