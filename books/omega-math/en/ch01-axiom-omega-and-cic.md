@@ -254,6 +254,20 @@ Let $G$ be a symmetric rational four-by-four matrix indexed from zero, with diag
 
 In the transport space above, $A=1-t$ and $C=1-\kappa(z,w')$. Law II gives four-point Gram positivity and nonnegative readings, so $C\le1$ and hence $d^2\le1-t$. At $t=3/5$, the five-point endpoint has $(13/20)^2=169/400>2/5$ and cannot occur in the whole space. This test uses opposite weights within each pair. For a prescribed table, the remaining directions impose further constraints on extension.
 
+**Cross-reading mean and contrast (hand derivation).** In a four-point table with pairs $(x,y)$ and $(z,w)$, fix their mutual readings $r,s\in[0,1]\cap\mathbb Q$. Write $a,b,c,e$ for the four cross readings in row order, and let $m=(a+b+c+e)/4$ and $d=a-b-c+e$. For a rational positive semidefinite table with unit diagonal and all readings in $[0,1]$, rational values $m,d$ are attainable exactly when
+
+$$
+\begin{aligned}
+|d| &\le 4m,\\
+4m^2 &\le (1+r)(1+s),\\
+d^2 &\le 4(1-r)(1-s).
+\end{aligned}
+$$
+
+The first bound follows because $a+e=2m+d/2$ and $b+c=2m-d/2$ are nonnegative. The weights $(t,t,h,h)$ and $(t,-t,h,-h)$ give the forms $2(1+r)t^2+8mth+2(1+s)h^2$ and $2(1-r)t^2+2dth+2(1-s)h^2$, respectively. The rational discriminant criterion above yields the other two bounds.
+
+Conversely, take the cross readings $(m+d/4,m-d/4,m-d/4,m+d/4)$. The first bound gives nonnegativity. The other two bounds and the arithmetic mean inequality give $4m\le 2+r+s$ and $|d|\le 2-r-s$, so the entries are at most $1$. This table is invariant under swapping the points in both pairs simultaneously. Split any weight vector into the part fixed by that swap and the part whose sign it reverses. Their cross term vanishes, so the Gram value is the sum of the two nonnegative forms above. For $r=s=1/2$ and $d=1$, the attainable means are exactly the rationals in $[1/4,3/4]$. The endpoints give cross readings $(1/2,0,0,1/2)$ and $(1,1/2,1/2,1)$, respectively.
+
 **Five-point feasibility and global extension (hand derivation).** Take $t=4/5$, $a=b=c=e=0$, and $r=7/25$. Then $G$ splits into two orthogonal Gram blocks. The first two points have vectors $(1,0),(4/5,3/5)$ and the last three have vectors $(1,0),(4/5,3/5),(4/5,-3/5)$, so $G$ is positive semidefinite.
 
 Suppose these data came from a global model satisfying Laws I and II. The map $T(u)=[x,y,u]$ has inverse $T^{-1}(u)=[y,x,u]$ and preserves the reading. Write $u_j$ for the Gram vectors at $T^jz$. The squared norm of $u_{-1}-2t u_0+u_1$ is $2(1+r-2t^2)=0$. Positive semidefiniteness makes this combination orthogonal to $u_2$, so
