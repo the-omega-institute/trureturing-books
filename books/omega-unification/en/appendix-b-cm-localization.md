@@ -391,7 +391,56 @@ $$
 
 Rational arithmetic on the displayed table endpoints alone verifies these bounds. Use the same clipped and smoothed envelope $w$ with $t=10^{-10}$ as above. Replace $b$ by $w$ in $h$ and normalize to obtain $f\in C_c^\infty((0,9);\mathbb C)$. Since $\|w-b\|_2<4t$, the sum of absolute coefficients is $8/5$, and $\|h\|_2>4/3$, we have $\|f-h/\|h\|_2\|_2<10t$. The frequency magnitudes are at most $11/10,2/5,1/3,21/20,7/4$, respectively; the sum of $1/2+|\omega_j|$ weighted by the absolute coefficients is below $3/2$. Together with $\|b'\|_2,\|w'\|_2<1/2$, this bounds the sum of the two normalized tests' derivative norms by $3$. The same continuity estimate gives error below $11180t$; since $128/10^6+11180t<13/100000$, it preserves strict positivity and yields the stated smooth-test upper bound.
 
-Thus a complete coercivity margin of $1/5000$ also fails for the entire length-$9$ test class, while every nonzero direction in this five-packet space of real coefficient combinations retains a positive lower bound of $1/10000$. Positivity on a finite subspace does not control the directions outside it; these calculations still do not prove nonnegativity for the entire length-$9$ test class.
+Thus a complete coercivity margin of $1/5000$ also fails for the entire length-$9$ test class, while every nonzero direction in this five-packet space of real coefficient combinations retains a positive lower bound of $1/10000$. That lower bound depends on the candidate space: adding the two outer modulations allows signed cross terms to bring the quotient below this threshold.
+
+### Seven Packets Cross the Energy Threshold {#sec-ou-appb-cm-seven-packets}
+
+The following remains a manual derivation (`ARGUED`). Extend the same envelope and centered phase to $j=-3,\ldots,3$, keeping the formula for $B_{ij}$ above. Conjugate reflection $\mathcal J h(u)=\overline{h(9-u)}$ fixes every $p_j$. The complete quadratic form is invariant under this conjugate-linear isometry, so its Hermitian polarization is real between these packets. The same real symmetric $G$ therefore controls arbitrary complex coefficients:
+
+$$
+\left\|\sum_jx_jp_j\right\|_2^2=x^*Bx,\qquad
+\mathcal W_{\rho,5}\!\left(\sum_jx_jp_j\right)=x^*Gx
+\quad(x\in\mathbb C^7).
+$$
+
+For a lower bound, retain the positivity of the Gamma tail matrix instead of bounding its entries separately in absolute value. Let $F_J$ retain the complete constant term, all $133$ signed arithmetic terms, and the first $J=2048$ Gamma terms. Then $G=F_J+T_J$ with $T_J\succeq0$. The [seven-packet rational certificate and complete generator](https://github.com/the-omega-institute/trureturing-books/issues/3809) enclose the entries of $F_J$ by rational intervals rounded outwards in units of $10^{-9}$. Denote their midpoint matrix by $M_J$ and maximum absolute row radius by $\eta_J$. Then
+
+$$
+\begin{aligned}
+\eta_J&=\frac7{2\cdot10^9},\qquad
+G\succeq F_J\succeq M_J-\eta_J I,\\
+H_J&=M_J-\eta_J I-\frac9{100000}B.
+\end{aligned}
+$$
+
+Eliminate in the order $-2,-1,0,1,2,-3,3$. The first five exact rational LDL pivots exceed $87/100,1/1000,39/100000,3/4,7/100$, respectively. Write $S$ for the remaining two-dimensional Schur complement; the table gives strict bounds on $10^6S_{ab}$.
+
+| Entry | Lower bound | Upper bound |
+| --- | ---: | ---: |
+| $S_{11}$ | $12023$ | $12024$ |
+| $S_{12}$ | $29326$ | $29327$ |
+| $S_{22}$ | $871993$ | $871994$ |
+
+Since $12023\cdot871993>29327^2$, $S$ is positive definite, hence so is $H_J$. This proves a quotient strictly greater than $9/100000$ throughout the seven-packet space with complex coefficients. The primitive corrections at $25,625$ remain present. Trigonometric arguments are first reduced by whole periods and then enclosed by rational Taylor remainder bounds, without floating-point acceptance.
+
+For the upper bound, take the following fixed rational combination. Using two-sided tail bounds for the complete $G$, the certificate gives
+
+$$
+\begin{aligned}
+h&=\frac{21p_{-3}-52p_{-2}+895p_{-1}+1000p_0-48p_1+23p_2-p_3}{1000},\\
+\|h\|_2^2&=\frac{8560859}{3000000},\qquad
+\frac{90}{10^6}<\frac{\mathcal W_{\rho,5}(h)}{\|h\|_2^2}<\frac{94}{10^6}.
+\end{aligned}
+$$
+
+One common smoothed envelope also controls all complex coefficients uniformly. An exact rational LDL factorization of $B-I/100$ gives $B>I/100$, so the sum of absolute coefficients is less than $27\|h\|_2$. Use the clipping and convolution above with $t=10^{-12}$, replacing $b$ in every packet by the same $w$. For any normalized original combination, the error before renormalization is below $108t$, and its distance after renormalization satisfies $d<216t$. Since $|\omega_j|<5/2$, the sum of the two unit tests' derivative norms is below $81+81/(1-108t)<163$. Thus the complete energy error satisfies
+
+$$
+|\Delta\mathcal W_{\rho,5}|<(18\cdot163+1064)d
+ =3998d<3998\cdot216t<\frac1{10^6}.
+$$
+
+Every nonzero smoothed seven-packet combination therefore has normalized energy greater than $89/10^6$, while the displayed rational combination gives $f\in C_c^\infty((0,9);\mathbb C)$ with $\|f\|_2=1$ and $0<\mathcal W_{\rho,5}(f)<95/10^6<1/10000$. This excludes a coercivity margin of $1/10000$ for the entire length-nine test class while retaining strict positivity on this seven-dimensional candidate family. The finite-subspace lower bound still does not control directions outside it or prove nonnegativity for the entire length-nine test class.
 
 ### A Suitable Target for Support Exhaustion
 
