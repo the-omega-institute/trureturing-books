@@ -585,14 +585,26 @@ $$
 L=c^2+c-1+\frac{3}{64}.
 $$
 
-If a failing law assigns mass $m>1/2$ to an excluded arc, mix it with the zero-deficit target law. The mixture remains failing while the failing component has weight approaching $1/(2m)$ from above. Its deficit approaches $\Delta/(2m)<\Delta$. Thus the infimum $F$ is itself a safe budget. Applied to the moved witness, this gives the current bracket
+If a failing law assigns mass $m>1/2$ to an excluded arc, mix it with the zero-deficit target law. The mixture remains failing while the failing component has weight approaching $1/(2m)$ from above. Its deficit approaches $\Delta/(2m)<\Delta$. Thus the infimum $F$ is itself a safe budget. Diluting the three-atom witness above gives $F\le(50/51)\Delta_m$.
+
+With $a=(-3+4i)/5$ fixed, how large can the real mean be at the prescribed fourth moment? Write $m_4=-3/4$. Removing mass $p\ge1/2$ at $a$ leaves a normalized remainder with fourth moment $w=u+iv=(m_4-pa^4)/(1-p)$. Since $a^4=(-527+336i)/625$, expanding $|m_4-pa^4|^2\le(1-p)^2$ cancels the quadratic terms and gives $p\le P=4375/7352$. Put $f(t)=\cos(\arccos(t)/4)$. The half-angle bound above gives the largest real mean
 
 $$
-L+\frac{9}{256}\le F\le\frac{50}{51}\Delta_m
+M(p)=-3p/5+(1-p)f(u).
+$$
+
+Indeed, $f$ is strictly concave. Equality forces the real fourth power of the remainder phases to equal $u$ almost surely and selects the roots $e^{\pm i\phi}$ of largest real part, with $\phi=\arccos(u)/4$. The imaginary moment uniquely fixes their proportions at $(1\pm v/\sqrt{1-u^2})/2$. Throughout $1/2\le p\le P$, we have $v<0$ and $|w|\le1$, so the weights exist and are nonnegative. At $P$ the positive-angle weight vanishes. This proves feasibility on the whole interval. Moving some mass from $a$ to $-ia$ preserves the fourth moment and gains $7/5$ in real mean per unit moved, so $M$ decreases strictly.
+
+The deficit for a strict majority at $a$ thus has infimum $D_a=c+3/10-f(-821/1250)/2$, attained only in the limit at half mass. There one can send $a$ to $z_+$ and both remainder atoms to $z_-$ along chords shorter than $R$. The diluted three-atom witness retains target phases whose fourth powers have real part $-3/4\ne-821/1250$, so uniqueness gives $D_a<(50/51)\Delta_m$.
+
+Changing the majority phase improves the bound strictly. Take $b=x+iy=(-1121+1560i)/1921$ with mass $p=501/1000$. Substitution of $b$ for $a$ in the remainder formula gives $|w|<1$. With $T(t)=8t^4-8t^2+1$, direct comparison gives $T(832/1000)<u$ and $T(841/1000)>-821/1250$. Monotonicity of $T$ on the principal-root interval puts the new real mean above $121/1000$ and $M(1/2)$ below it. Since $(1+x)/y<1/\sqrt3<\tan\theta$, the chord from $b$ to $z_-$ exceeds $R$, and capacity forces at least $1/1000$ of the mass across it. Hence
+
+$$
+L+\frac{9}{256}\le F<D_a<\frac{50}{51}\Delta_m
 <\Delta_m<c-\frac{307}{3000}<D_*.
 $$
 
-The exact value of $F$, its limiting laws, joint-law transport, and physical current matching remain open. [Calculation and transport plan](https://github.com/the-omega-institute/trureturing-books/issues/3346#issuecomment-7259752624)
+The exact value of $F$, its limiting laws, joint-law transport, and physical current matching remain open. [Calculation and transport plan](https://github.com/the-omega-institute/trureturing-books/issues/3346#issuecomment-7262784520)
 
 ## Lower bound on the cost of four preselected bubble readings {#sec-ou-appa-bubble-four-point}
 
