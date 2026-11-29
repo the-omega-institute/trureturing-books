@@ -302,6 +302,35 @@ On $V_2$ the unnormalized spherical eigenvalues are $54/25$ twice and $-74/25$ t
 ::: {.example #ex-ch15-hecke-window-conjugates title="Algebraic-Integer Conjugates Across a Spectral Window"}
 An integer adjacency matrix has a monic integer characteristic polynomial. If one eigenvalue lies in the closed radius-$1/8$ window about $-2/5$, its algebraic conjugates must occur in the spectrum with the same multiplicity. The six roots of the reflected cubic factors $x^3-x^2-2x+1$ and $x^3+x^2-2x-1$ give an explicit test. With $y=x^2$, the three squared values $y_i$ are the roots of $y^3-5y^2+6y-1$. This cubic changes sign across each of $(19/100,1/5)$, $(3/2,8/5)$, and $(16/5,33/10)$. Only the first interval lies in the squared window $[121/1600,441/1600]$. The other two lie outside it in $[0,20]$.
 
+**The fourth trace moment excludes a neighborhood of the window edge.** Take a connected six-regular bipartite graph on $N=2m\ge2000$ vertices with normalized second and fourth adjacency moments $6$ and $66$. On the tree, a length-$4$ root return either goes out and back twice, contributing $6^2$, or reaches the second level before returning, contributing $6\cdot5$. Assume the squares of all eigenvalues other than the trivial pair $\pm6$ are at most $20$. Set $\alpha=(11/40)^2=121/1600$. Every squared eigenvalue $y_i$ in $[0,\alpha]$ satisfies
+
+$$
+\alpha-y_i>\frac{9025}{1600}\,95^{-N}.
+$$
+
+Bipartite symmetry writes the adjacency characteristic polynomial as $P(x)=R(x^2)$, where $R$ is monic with integer coefficients, has degree $m$, and has roots $y_j$ counted with multiplicity. The integer $1600^mR(\alpha)$ is congruent to $121^m$ modulo $1600$, so its absolute value is at least $1$. To bound the factor for $y_i$, set $z_j=(1600y_j+121)/9721$. The two trace moments give
+
+$$
+\sum_j(z_j-1)=0,\qquad
+\sum_j(z_j-1)^2=m\frac{76800000}{94497841}.
+$$
+
+Set aside the trivial squared root $36$ and the target root $y_i$. Their deviations $z_j-1$ lie in $(1,5)$ and $(-1,0)$, respectively. The sum of the remaining deviations is negative and their squared sum exceeds $3(m-2)/4$. Each retained term has $0<z_j<4$, so
+
+$$
+2\sqrt{z_j}
+=1+z_j-\frac{(z_j-1)^2}{(1+\sqrt{z_j})^2}
+\le 1+z_j-\frac{(z_j-1)^2}{9}.
+$$
+
+The retained values of $\sqrt{z_j}$ therefore have arithmetic mean less than $23/24$. Apply the arithmetic–geometric mean inequality and square it. The product of the retained factors $|1600y_j-121|\le9721z_j$ is then less than $B^{m-2}$ with $B=9721(23/24)^2$. Bernoulli's inequality gives
+
+$$
+(9025/B)^{m-2}\ge 1+(m-2)(9025/B-1)>57479/9025.
+$$
+
+Including the factor $57479$ for the trivial square, the product of the factors other than the target remains below $9025^{m-1}$. Dividing $|1600^mR(\alpha)|\ge1$ by that product gives the lower bound on the distance to the window edge.
+
 Take $N=71644981210233326310635361499670402766$. Assign mass $1/N$ at each of $\pm6$ and mass $8/N$ at each of the six conjugate roots. The remaining mass can be placed at finitely many symmetric nodes in the Ramanujan band strictly outside both reflected closed windows, with the full measure matching the six-regular tree's root return moments through order $106$. At the same $N$, requiring both windows to be empty makes the moment conditions infeasible.
 
 Write $t_j$ for the number of root return walks of length $2j$ on the tree. On the squared variable, subtract the prescribed atoms from the pushforward measure of total mass $N$. The residual moment functional is
