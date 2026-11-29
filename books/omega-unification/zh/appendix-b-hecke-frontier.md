@@ -234,4 +234,62 @@ $$
 
 **为何不能只按剩余类重写这组权重？** 一次幂的迹在单位元、换位、三循环上为 $2,0,-1$；二次角色 $\chi_K$ 则为 $1,-1,1$，不能区分两种偶置换。例如 $47\equiv599\equiv1\pmod{23}$，但 $f$ 模 $47$ 没有根而模 $599$ 的三个根为 $323,348,527$，故其迹分别为 $-1,2$。事实上任取固定模数 $q\ge1$，令 $A=\mathbb Q(\zeta_q)$。交域 $H\cap A$ 是 $H/\mathbb Q$ 的阿贝尔子扩张，故包含于 $K$。单位元与三循环在该交域上都平凡，所以二者均能与 $\operatorname{Gal}(A/\mathbb Q)$ 的单位元一起提升到 $HA$。对这两个共轭类应用 [Milne, Algebraic Number Theory, Theorem 8.31, p. 147 的 Chebotarev 密度定理](https://www.jmilne.org/math/CourseNotes/ANT.pdf)，得到同一类 $p\equiv1\pmod q$ 内各有无穷多个迹为 $2$ 与 $-1$ 的未分歧素数。因此迹不能由任何固定模数的剩余类决定；有限组固定 Dirichlet 角色的线性组合也不可能精确给出它们。这个障碍针对按同余类重组系数的办法；新的二面体素数和估计仍须另找论证。
 
+**辅助扭曲也可能擦掉目标因子。** [@thm-ou-ch03-quadratic-prime-error] 中的二次掩码提示另一种尝试：比较原表示与二次扭曲，再只观察 $p^m\equiv1\pmod q$ 的项。以下全为手工推导（`ARGUED`）；群论判据、域解释与局部计算不沿用该 Dirichlet 定理的徽章。
+
+令 $C=\mathbb Q(\zeta_q)$、$M/\mathbb Q$ 为二次域，$G=\operatorname{Gal}(HCM/\mathbb Q)$。$\pi:G\to S_3$ 与 $u:G\to\operatorname{Gal}(C/\mathbb Q)$ 为限制映射，$\epsilon=\operatorname{sgn}\circ\pi$，$\eta:G\to\{\pm1\}$ 为固定域为 $M$ 的角色。记标准角色为 $\chi$，置换角色为 $b=1+\chi$。则
+
+$$
+\begin{aligned}
+&\bigl[\forall g\in G,\ m\in\mathbb N,\quad u(g)^m=1\ \Longrightarrow
+ (1-\eta(g)^m)\chi(\pi(g)^m)=0\bigr]\\
+&\hspace{2em}\Longleftrightarrow\quad
+ \ker u\cap\ker\epsilon\subseteq\ker\eta
+ \quad\Longleftrightarrow\quad M\subseteq KC,\\
+&\bigl[\forall g\in G,\ m\in\mathbb N,\quad u(g)^m=1\ \Longrightarrow
+ (1-\eta(g)^m)b(\pi(g)^m)=0\bigr]\\
+&\hspace{2em}\Longleftrightarrow\quad
+ \ker u\subseteq\ker\eta
+ \quad\Longleftrightarrow\quad M\subseteq C.
+\end{aligned}
+$$
+
+第一项的必要性只需在两个核的交上取 $m=1$：偶置换的标准迹为 $2$ 或 $-1$，均非零。充分性则把包含关系用于 $g^m$；若 $\pi(g)^m$ 为奇置换，其标准迹已经为零。对置换角色，若 $u(g)=1$ 且 $\pi(g)$ 固定一个字母，$m=1$ 迫使 $\eta(g)=1$；否则它是三循环，取 $m=3$，置换迹为 $3$，而 $\eta(g)^3=\eta(g)$，仍得同一结论。反向把核包含用于 $g^m$ 即可。固定域对应反转包含关系，且 $\ker u\cap\ker\epsilon$ 的固定域为 $KC$，得到两个域条件。这里包括 $m=0$，其掩码恒为零。
+
+现在取 $q=5$，令 $\chi_5=(\frac5{\cdot})$、$M=\mathbb Q(\sqrt{-115})$。$C$ 唯一的二次子域是 $\mathbb Q(\sqrt5)$，所以 $M\not\subseteq C$，但 $\sqrt{-115}=\sqrt{-23}\sqrt5$ 给出 $M\subseteq KC$。其本原角色为 $\eta=\chi_K\chi_5$，导子为 $115$。对 $p\nmid115$，若 $p^m\equiv1\pmod5$，则 $\chi_5(p)^m=1$，故
+
+$$
+\begin{aligned}
+\eta(p)^m&=\chi_K(p)^m
+ =\operatorname{sgn}(\operatorname{Frob}_p^m),\\
+(1-\eta(p)^m)b_\rho(p,m)&=0.
+\end{aligned}
+$$
+
+这保留全部素数幂：换位的偶次幂虽有标准迹 $2$，此时掩码却为零；奇次幂的迹本身为零。完整置换表示仍可留下信号。例如 $11\equiv1\pmod5$，$f$ 模 $11$ 只有根 $6$，故 Frobenius 为换位，$\eta(11)=-1$；标准掩码为 $0$，置换掩码却为 $2$，完全来自平凡线。
+
+**分歧项决定比较的准确形式。** 对任意有限维、有限像复表示 $\sigma$，此处统一定义 $b_\sigma(p,m)=\operatorname{Tr}(\sigma(\operatorname{Frob}_p)^m\mid V_\sigma^{I_p})$。扭曲差在分歧处必须使用两组各自的不变空间，不能把它写成 $(1-\eta(p)^m)b_\rho(p,m)$。标准表示满足 $\rho\otimes\chi_K\simeq\rho$：其角色乘符号后不变，因为奇置换的标准迹为零。因此 $\rho\otimes\eta\simeq\rho\otimes\chi_5$，也包括分歧处。$\chi_5$ 在 $23$ 处无分歧且 $\chi_5(23)=-1$，于是
+
+$$
+\begin{aligned}
+L_{23}(s,\rho\otimes\eta)&=(1+23^{-s})^{-1},\\
+b_\rho(23,m)-b_{\rho\otimes\eta}(23,m)&=1-(-1)^m.
+\end{aligned}
+$$
+
+$23$ 在模 $5$ 下的阶为 $4$，所以被选中的指数均满足 $4\mid m$，差仍为零。素数 $5$ 的全部幂则被进度条件排除；其原局部因子为 $(1-5^{-2s})^{-1}$，扭曲后因惯性无不变向量而为 $1$。这两处均已逐项处理，并未删除分歧贡献。
+
+因此，对每个实数 $x\ge1$，全素数幂的精确比较为
+
+$$
+\begin{aligned}
+\Delta_{\sigma,5}^{\eta}(x)
+&=\sum_{\substack{p^m\le x,\ m\ge1\\p^m\equiv1\ (\mathrm{mod}\ 5)}}
+ \bigl(b_\sigma(p,m)-b_{\sigma\otimes\eta}(p,m)\bigr)\log p,\\
+\Delta_{\rho,5}^{\eta}(x)&=0,\qquad
+\Delta_{1\oplus\rho,5}^{\eta}(x)=\Delta_{1,5}^{\eta}(x).
+\end{aligned}
+$$
+
+在 $23$ 处误用 $\eta(23)=0$ 的标量公式，会在标准分量中凭空留下 $\lfloor\log x/(4\log23)\rfloor\log23$；真实的标准扭曲差为零，而这个贡献确实存在于平凡分量。逐项消失也意味着：给两边乘相同的有限和权重，例如 $p^{-m}-x^{-1}$，仍看不见标准分量。这不是原 Dirichlet 余项的主项与归一化常数自动相同的声明。要让这种观测探测二面体因子，至少须排除 $M\subseteq K\mathbb Q(\zeta_q)$，再补上不抵消、素数误差与几何估计；仅让完整置换掩码非零还不够。
+
 这个例子在三次 Dedekind、虚二次 Hecke、二维二面体 Artin 与权一模形式四种语言中指向同一个尚需零点控制的因子。在开临界带内两因子均全纯，故 $\zeta_F$ 的零点重数等于 $\zeta$ 与 $L_K(s,\psi)$ 的重数之和；已有 Dirichlet GRH 只控制前者。模形式的构造与上述恒等式并未解决这个新因子的 GRH，也不解决一般 Hecke/Dedekind/Artin GRH、零点单重性或独立人类证明问题。
