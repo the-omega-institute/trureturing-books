@@ -18,9 +18,11 @@
 
 [D5 主证明](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH/New/Main.lean) · [单侧判据](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH/New/Endgame/OneSidedCriterion.lean) · [社区版终局](https://github.com/leanprover-community/riemann-hypothesis/blob/ffc851e551c2f7463f01e5715d42fc179fef3274/src/New/Reduction/OneSidedBound.lean)
 
-在 `trureturing@dev` 内部，下列 Lean 4 冻结定理直接把经典 RH 等价地改写为两道几何—分析刚性判据：一侧是实轴上积分曼戈尔特（Mangoldt）余项 $U(x)$ 相对第一李质量包络 $M\sqrt{x}$ 的**对数平方费耶尔差额**，另一侧则是复平面上凯莱变换把临界线 $\operatorname{Re} s = \frac{1}{2}$ 精确卷成单位圆的**零径向亏量准则**。
+以经典 RH 为输入，取 $F(x)=\xi(1/2+ix)$，其中 $\xi$ 是整的完成黎曼 $\zeta$ 函数，记 $L=F'/F$。为了比较零点间隙，将 $E=F+iF'$ 所定义的 de Branges 实边界核除以 $F(x)F(y)$ 和一个正的常数，得到 $K(x,y)=[L(x)-L(y)]/(y-x)$。探针避开零点，对角值取 $-L'(x)$。这里用到的临界线结论见 [@thm-ou-ch03-imported-rh]。
 
-下面的算子条件把逐点临界线条件提升为真正的无限维算子恒等式，但其希尔伯特空间与对角算子都以完整零点数据为输入；该定理本身不构造这组数据及额外的覆盖证明。要由此获得独立的希尔伯特—波利亚路线，仍须从不预设零点位置的算术或几何构造出发，建立相应的谱识别与酉性。
+在一个四根模型中，取 $F(z)=(z^2-1)(z^2-4)$，则 $K(x,y)=\sum_{r\in\{-2,-1,1,2\}}1/((x-r)(y-r))$。行探针 $(-5/6,-2/3,-1/2)$ 位于 $(-1,1)$，列探针 $(3/2,5/3,11/6)$ 位于 $(1,2)$。九个元素的最小值为 $16/35$，九个二阶子式的最小值为 $11727/30800$，三阶行列式却为 $-212232312/24631289375$。根 $1$ 对这块矩阵的贡献逐项为负，单独改变其权重只产生秩一改动。权重取 $1650/38041$ 时三阶行列式恰好为零。若行列用同一组探针，得到的 Gram 矩阵半正定，其主子式均非负。[精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262563115)
+
+下列冻结定理将经典 RH 等价地改写为两道判据。一侧是积分曼戈尔特（Mangoldt）余项 $U(x)$ 相对第一李质量包络 $M\sqrt{x}$ 的**最终对数平方费耶尔差额**，另一侧要求**每个非平凡 $\zeta$ 零点的对数径向亏量都为零**。其几何依据是凯莱变换把临界线 $\operatorname{Re}s=1/2$ 映到去掉 $1$ 的单位圆。凯莱算子恒等式以完整零点数据及覆盖条件为输入。独立的希尔伯特—波利亚路线仍须从不预设零点位置的算术或几何构造出发，建立相应的谱识别与酉性。
 
 ::: {.theorem #thm-ou-ch03-fejer-gap title="曼戈尔特费耶尔临界差额与凯莱单位圆临界线判据" lean="D5/S3/Weil/Mertens/IntegratedExplicit/MangoldtFejerGap.rh_iff_eventually_fejer_gap D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion D5/S3/Midline/Cayley/ZeroHilbertCayleyUnitarity.cayley_unitarity_defect_formula_on_zero_hilbert_space"}
 1. **费耶尔临界差额充要判据**（[`rh_iff_eventually_fejer_gap`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/MangoldtFejerGap.rh_iff_eventually_fejer_gap)）：记第一李质量 $M := \mathrm{firstLiMass} = 2 + \gamma_{\mathrm{EM}} - \ln(4\pi)$，记 $U(x)$ 为完整积分曼戈尔特余项。经典黎曼假设（`RiemannHypothesis`）成立，当且仅当对每个实数 $c < \frac{1}{48}$，存在充分大的门槛使所有充分大的实数 $x$ 均满足
@@ -62,7 +64,25 @@
 第三款先用 $\zeta$ 在 $0$ 附近的连续性与非零性给出全部 $|\rho_n|$ 的一致正下界，从而使凯莱系数有界；逐坐标取共轭得到伴随与缺陷公式。当全部 $|c_n|=1$ 时，共轭系数还给出双侧逆，因此这里的等距条件确实推出酉性。反向在每个零点的任一重数坐标上测试范数，并用额外的完整覆盖假设回到 RH 的全部量化域。完整证明由 Lean 内核检查。
 :::
 
-在经典 RH 前提下，每个零点的凯莱相位都在单位圆上。一个归一化观测态 $v$ 若同时采到几个相位，一步读数 $m_1=\langle v,C_Zv\rangle$ 仍可落在圆内。取内积对第二个变量线性，再读一步 $m_2=\langle v,C_Z^2v\rangle$。三个态 $v,C_Zv,C_Z^2v$ 的 Gram 行列式为 $D=(1-|m_1|^2)^2-|m_2-m_1^2|^2$。在一个临界线模型中，选两个人工纵坐标 $\gamma=\pm1$ 并赋等权。相位是 $(3\pm4i)/5$，读得 $(m_1,m_2,D)=(3/5,-7/25,0)$。再加入 $\gamma=\pm1/2$，四点等权时，读数变成 $(3/10,-16/25,369/1250)$。这三个态的 Gram 秩等于 $\min\{k,3\}$，其中 $k$ 是观测态支持的相异相位数：取值矩阵是带正权的 Vandermonde 矩阵。因而 $D>0$ 只能识别出至少三个相位。例如，在单位圆上给 $-1$ 权重 $9/178$，给实部为 $24/65$ 的一对共轭相位各 $169/356$，便以三个相位复现了上面四相位算例的两个矩。将它与某个物理通道相配，还需要说明该通道怎样选取观测态及其权重。 [有理算例与行列式复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7261950631)
+**用三次读数限制失效时刻的直径（手工推导，`ARGUED`）。** 在经典 RH 下，仍用上面的完整余项 $U$ 与第一李质量 $M$。令 $d(y)=ye^{-y/2}$、$A(y)=yd(y)$，取共同漂移 $q(y)=A(y)/(65536M)$。三个标称偏移为 $s_j=-1/4,0,1/4$，相应权重为 $p_j=1/4,1/2,1/4$。在 $t_j(y)=y+q(y)+d(y)(s_j+e_j(y))$ 读数，允许每个 $e_j(y)\to0$，读数增益仍取标称值 $e^{-s_jd(y)/2}$。若合成读数的向上误差 $E(y)\le y^2/192$，在单位对数时间窗内记
+
+$$
+\begin{aligned}
+V(y)&=\sum_j p_j e^{-s_jd(y)/2}U(e^{t_j(y)})+E(y),\\
+S_Y&=\{y\in[Y,Y+1]: M e^{y/2}-V(y)<y^2/32\}.
+\end{aligned}
+$$
+
+在谱亏量的尺度 $A(y)$ 上，门槛、向上误差和共同漂移合计给出预算 $L=1/32+1/192+1/131072$。取同窗内两个失效时刻 $u\le v$，沿 $Y\to\infty$，以 $r$ 记 $(v-u)/d(u)$ 的一个极限值。在缩放频率 $\xi$ 上，三点权重给出 $P(\xi)=(1+\cos(\xi/4))/2$，两时刻的相位平均再给出 $|\cos(r\xi/2)|$。素幂斜坡在起点有向上的导数跳跃。对 $G(t)=e^{-t/2}U(e^t)$，这给出分布不等式 $G''\ge G/4-e^{t/2}$。因此可在推导中把每个读数的位置向两边各平移 $hd(u)$，用中点不等式计入代价 $h^2/4$。零点计数极限给出必要条件 $B_h(r)\le L$，其中
+
+$$
+B_h(r)=\frac{1}{2\pi}\int_0^\infty
+\frac{1-P(\xi)\frac{1+\cos(h\xi)}2|\cos(r\xi/2)|}{\xi^2}\,d\xi-\frac{h^2}{4}.
+$$
+
+失败时刻的归一化间距有界，故可沿子列取到其上极限。仅用相位时取 $h=0$。全域递增的 $B_0$ 先排除其与 $L$ 的交点以外的比值，余下区间再用中点估计的分段线性式。$B_0$ 与 $L$ 相交的线性段为 $B_0(r)=(23/240+3r/20)/\pi$。取 $h=1/16$ 时，相交段变为 $B_{1/16}(r)=(11/105+39r/280)/\pi-1/1024$。解这两个方程，所得 $\limsup_{Y\to\infty}\operatorname{diam}(S_Y)/d(Y)$ 的上界系数从约 $0.124852448524$ 降到约 $0.092380309724$，缩小超过 $26\%$。两侧平移只用于推导，观测仍用原来的三次读数。 [推导、适用条件与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262824801)
+
+由凯莱判据，在经典 RH 下每个零点的凯莱相位都在单位圆上。一个归一化观测态 $v$ 若同时采到几个相位，一步读数 $m_1=\langle v,C_Zv\rangle$ 仍可落在圆内。取内积对第二个变量线性，再读一步 $m_2=\langle v,C_Z^2v\rangle$。三个态 $v,C_Zv,C_Z^2v$ 的 Gram 行列式为 $D=(1-|m_1|^2)^2-|m_2-m_1^2|^2$。在一个临界线模型中，选两个人工纵坐标 $\gamma=\pm1$ 并赋等权。相位是 $(3\pm4i)/5$，读得 $(m_1,m_2,D)=(3/5,-7/25,0)$。再加入 $\gamma=\pm1/2$，四点等权时，读数变成 $(3/10,-16/25,369/1250)$。这三个态的 Gram 秩等于 $\min\{k,3\}$，其中 $k$ 是观测态支持的相异相位数：取值矩阵是带正权的 Vandermonde 矩阵。因而 $D>0$ 只能识别出至少三个相位。例如，在单位圆上给 $-1$ 权重 $9/178$，给实部为 $24/65$ 的一对共轭相位各 $169/356$，便以三个相位复现了上面四相位算例的两个矩。将它与某个物理通道相配，还需要说明该通道怎样选取观测态及其权重。 [有理算例与行列式复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7261950631)
 
 ### 3.1.1 Theta 提升：从算术核到谱内积 {#sec-ou-3-1-1-rallis-bridge}
 

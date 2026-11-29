@@ -609,6 +609,15 @@ From $6.216$ through $6.238$, rank nine first reaches the common spectrum at $B_
 
 From $6.238$ through $6.255$, rank nine itself ties the rank-seven lift $2+J_7$ once. At $u=1.405,1.4065,1.408$ the crossing shortfalls are approximately $6.245830794817$, $6.248438033022$, and $6.251048201912$. The rank-nine contact still attains at the tie. From this tie onward every rank above seven is lifted from seven over the rest of the window. Rank six retains three equal hot weights and rank seven retains four. The rank-twenty-five Jensen margins in these two windows exceed $0.04612532695$ and $0.04447723975$, respectively, and the shifted prefix increments are below $0.963$.
 
+From $6.255$ through $6.274$, rank seven reaches its four-equal-hot packing seam before rank twelve enters. Rank twelve then crosses $5+J_7$ exactly once with fifteen equal hot weights, three copies of $a$, and a cold remainder. The crossing remains inside the two packing seams throughout $1.405\le u\le1.408$.
+
+| Rank-seven and rank-twelve event | $u=1.405$ | $u=1.4065$ | $u=1.408$ |
+|---|---:|---:|---:|
+| Rank-seven / rank-twelve packing seams | 6.258094451 / 6.263216790 | 6.260543562 / 6.267415265 | 6.262992261 / 6.271613035 |
+| Rank-twelve entry from $5+J_7$ | 6.261742749 | 6.265194328 | 6.268645548 |
+
+The rank-six one-hot family is separated from the retained witness by more than $0.0121059862$ on the full rectangle. The stationary-family cutoff leaves no rank-six, rank-seven, or rank-twelve family untested, and the rank-twenty-five Jensen margin exceeds $0.0449515304$ with shifted prefix increment below $0.963$. These are written interval certificates for the stated window. The remaining formalization and the continuation beyond $6.274$ stay open. [Issue #2657](https://github.com/the-omega-institute/trureturing-books/issues/2657)
+
 ## Neutral thresholds, gravitational partial waves and cutoff dependence {#sec-ou-appf-neutral-threshold-partial-waves}
 
 Use the spectator benchmark of Chapter 8, with one-loop gauge matching, the free proper-time vacuum and Newton moments, and coherent tree-level spin-zero and spin-two gravitational partial waves. Write $\mu$ for the matching scale. Each new neutral set contains two real scalar degrees of freedom and one Weyl field with a common mass. The mass and scalar-curvature coupling assumptions are specified for each calculation below.
