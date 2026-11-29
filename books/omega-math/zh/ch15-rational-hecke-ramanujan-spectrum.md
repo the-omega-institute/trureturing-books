@@ -130,6 +130,19 @@ $$
 
 逼近论还提供了另一种重数读数：把同一零点处的各阶导数约束共同保留下来，其代价可从 $m$ 升为 $m^2$。[附录 B §B.2.1](appendix-b.md#sec-om-appb-hilbert-multiplicity)从一个有理 Hilbert 矩阵完整推导这个因子，把格拉姆与目标相关误差转成有限尺度的距离下界，并由 Burnol 的酉表示推导保留整个半直线的射流格拉姆与目标相关预算。可逆三角换基将主项化为精确的振荡矩阵，同时把目标配对变为乘子与目标函数乘积的导数。显式 digamma 余项进一步确定高度至少为 $14$ 时首阶目标矩的符号，保留它可加强双射流见证的距离下界分子。对共轭双零点，截断核还给出显式高度常数，使完整距离下界仅凭高度与尺度即可求值；一个显式的充分对数截断尺度可保留该共轭对极限代价的至少一半。乘子导数、频率间距与实际消去关系，决定证书能否用于算术逼近；模型极限中的块正交本身不解决单重性。
 
+这两种障碍也有一个不预设 RH 的共同账本。[姊妹卷的反射分解](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/appendix-m.md#rem-appm-burnol-li-multiplicity-penalty)对整个临界带内的互异非平凡零点、计入实际解析重数 $m_\rho$，手工推出收敛恒等式
+
+$$
+\begin{aligned}
+\sum_\rho\frac{m_\rho^2}{|\rho|^2}-2\lambda_1
+ &=\sum_\rho\frac{m_\rho(m_\rho-1)}{|\rho|^2}\\
+ &\quad+\frac12\sum_\rho
+ \frac{m_\rho(1-2\operatorname{Re}\rho)^2}{|\rho|^2|1-\rho|^2}.
+\end{aligned}
+$$
+
+右侧第一项只测重数，第二项只测偏离临界线的程度，二者均非负。反射平均与无条件 Li 零点和给出该恒等式，完整推导及有限高度尾界留在附录；这项组合未另经 Lean 核验。定位消去第二项后，精确达到 Li 质量仍须排除第一项，故需要独立的单重性输入。
+
 ::: {.problem #prob-ch15-post-grh-simplicity title="临界线定位之后：非平凡零点是否全部单重？"}
 对每个满足 $0<\operatorname{Re}\rho<1$ 与 $\zeta(\rho)=0$ 的 $\rho$，证明 $\zeta'(\rho)\ne0$，即 $m(\rho)=1$。经典 RH 与狄利克雷 GRH 确定零点位置，尚未解决这个问题；上面的正性与自伴性算例说明，单靠这两种抽象性质不能排除重数。
 :::

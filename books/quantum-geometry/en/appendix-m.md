@@ -330,7 +330,58 @@ $$
 
 At $H=2^{40}$, the right side is $1765/2^{25}+1681/2^{65}<1766/2^{25}<1/10001$; the last step is the integer comparison $1766\cdot10001=17661766<33554432$. This gives an explicit truncation error for the total defect. Computing $E_H$ still requires certification of the finite zero table's completeness and actual analytic multiplicities; omitted low zeros or understated multiplicities cannot be charged to $W_H$. Even if that complete finite table contains only simple zeros, it yields only $E\le W_H$ and does not exclude multiple zeros higher up. These tail and convergence arguments are manual derivations, not separately checked in Lean; the distance upper bound attaining $C_{\mathrm{Li}}$ remains the open condition below.
 
-**Trial sequences and simplicity up to finite height (manual consequence).** Let integers $N_j\ge2$ tend to infinity, let $v_j\in V_{N_j}$, and suppose $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. If a real $\varepsilon\ge0$ satisfies
+**Separating localization and multiplicity without RH (manual derivation).** For this spectral calculation, drop critical-line localization and let $\mathcal Z$ contain the distinct nontrivial zeros throughout the critical strip, with their actual analytic multiplicities. Write the two convergent positive masses as
+
+$$
+S_1:=\sum_{\rho\in\mathcal Z}\frac{m_\rho}{|\rho|^2},
+\qquad
+S_2:=\sum_{\rho\in\mathcal Z}\frac{m_\rho^2}{|\rho|^2}.
+$$
+
+Their convergence follows from the unconditional tails above, and $E=S_2-S_1$. The unconditional first Li mass formula is instead
+$C_{\mathrm{Li}}=\sum_\rho m_\rho/[\rho(1-\rho)]$, from items 2–3 of [@prop-ch34-li-sagitta-frozen]; replacing $\rho(1-\rho)$ termwise by $|\rho|^2$ requires localization. After reflection, the difference between the two linear masses is exactly a nonnegative localization defect:
+
+$$
+\begin{aligned}
+D_{\mathrm{off}}
+ &:=\frac12\sum_{\rho\in\mathcal Z}
+ \frac{m_\rho(1-2\operatorname{Re}\rho)^2}
+ {|\rho|^2|1-\rho|^2},\\
+S_1-C_{\mathrm{Li}}&=D_{\mathrm{off}},\qquad
+S_2-C_{\mathrm{Li}}=E+D_{\mathrm{off}}\ge0.
+\end{aligned}
+$$
+
+**Proof.** Write $\rho=\beta+i\gamma$, $A=|\rho|^2$ and $B=|1-\rho|^2$. A common denominator gives
+
+$$
+\begin{aligned}
+\operatorname{Re}\frac1{\rho(1-\rho)}
+ &=\frac{\beta(1-\beta)+\gamma^2}{AB}>0,\\
+\frac12\left(\frac1A+\frac1B\right)
+ -\operatorname{Re}\frac1{\rho(1-\rho)}
+ &=\frac{(1-2\beta)^2}{2AB}.
+\end{aligned}
+$$
+
+The multiplicity-preserving reflection $\rho\mapsto1-\bar\rho$ exchanges $A,B$, so $\sum_\rho m_\rho/B=S_1$. The frozen `HasSum` makes the complex Li series absolutely convergent; the nonnegative series on the right is also dominated by $\frac12\sum_\rho m_\rho(A^{-1}+B^{-1})=S_1$. Summing and taking real parts gives $S_1-C_{\mathrm{Li}}=D_{\mathrm{off}}$; adding $S_2-S_1=E$ gives the second identity. $\square$
+
+Thus $D_{\mathrm{off}}=0$ exactly when every nontrivial zero is on the critical line, whereas $E=0$ exactly when every zero is simple. Equality $S_2=C_{\mathrm{Li}}$ holds if and only if both conditions hold; under the RH already used in the text, the remaining gap is precisely $E$. This separates an independent localization mechanism from the subsequent simplicity problem, without proving equality.
+
+The decomposition also retains finite certificates. For any $H\ge4$, let $F_H$ be the complete finite set of all zeros with $|\operatorname{Im}\rho|\le H$, with their actual multiplicities, and let $E_H,D_{\mathrm{off},H}$ be the corresponding truncations. Both $F_H$ and its complement are reflection invariant, and the real Li kernel above is positive, so
+
+$$
+\begin{aligned}
+0&\le (S_2-C_{\mathrm{Li}})-(E_H+D_{\mathrm{off},H})\\
+ &=\sum_{\rho\notin F_H}\frac{m_\rho^2}{|\rho|^2}
+ -\sum_{\rho\notin F_H}m_\rho\operatorname{Re}\frac1{\rho(1-\rho)}
+ \le W_H.
+\end{aligned}
+$$
+
+The same $W_H$ therefore controls the total defect unconditionally; a finite table containing no multiple or off-line zeros does not make the total defect vanish. The algebra, reflected summation and truncation comparison are manual derivations, not separately checked in Lean; no matching distance upper bound is supplied.
+
+**Trial sequences and simplicity up to finite height (manual consequence).** Return to the externally verified RH localization. Let integers $N_j\ge2$ tend to infinity, let $v_j\in V_{N_j}$, and suppose $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. If a real $\varepsilon\ge0$ satisfies
 
 $$
 \liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon,

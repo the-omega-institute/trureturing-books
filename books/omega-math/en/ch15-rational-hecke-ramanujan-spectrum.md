@@ -130,6 +130,19 @@ They also identify additional inputs a spectral route to simplicity would need: 
 
 Approximation theory supplies another reading of multiplicity: retaining the derivative constraints at a zero together can raise the cost from $m$ to $m^2$. [Appendix B §B.2.1](appendix-b.md#sec-om-appb-hilbert-multiplicity) derives this factor from a rational Hilbert matrix, converts Gram and target-correlation errors into a finite-scale distance lower bound, and derives jet Gram and target-correlation budgets from Burnol's unitary representation on the full half-line. An invertible triangular change of basis gives an exact oscillatory principal matrix while changing target correlations into derivatives of the product of the multiplier and target function. An explicit digamma remainder then determines the first target moment's sign at heights at least $14$; retaining it strengthens the numerator of the two-jet witness's distance lower bound. For conjugate double zeros, the cutoff kernel also supplies explicit height constants, making the complete distance lower bound evaluable from height and scale alone; an explicit sufficient logarithmic cutoff retains at least half of the pair's limiting cost. Multiplier derivatives, frequency separation and actual annihilation relations determine whether the certificate applies to arithmetic approximation; block orthogonality in the model limit alone does not settle simplicity.
 
+The two obstructions also share an identity requiring no RH assumption. For the distinct nontrivial zeros throughout the critical strip, with their actual analytic multiplicities $m_\rho$, the companion volume's [reflected decomposition](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/appendix-m.md#rem-appm-burnol-li-multiplicity-penalty) gives the convergent identity by manual derivation:
+
+$$
+\begin{aligned}
+\sum_\rho\frac{m_\rho^2}{|\rho|^2}-2\lambda_1
+ &=\sum_\rho\frac{m_\rho(m_\rho-1)}{|\rho|^2}\\
+ &\quad+\frac12\sum_\rho
+ \frac{m_\rho(1-2\operatorname{Re}\rho)^2}{|\rho|^2|1-\rho|^2}.
+\end{aligned}
+$$
+
+The first term on the right measures multiplicity alone; the second measures departure from the critical line. Both are nonnegative. Reflection averaging and the unconditional Li zero sum give the identity; its full derivation and finite-height tail bounds belong to the appendix. This combination is not separately checked in Lean. Once localization removes the second term, equality with the Li mass still requires eliminating the first, so simplicity needs an additional input.
+
 ::: {.problem #prob-ch15-post-grh-simplicity title="After Critical-Line Localization: Are All Nontrivial Zeros Simple?"}
 For every $\rho$ with $0<\operatorname{Re}\rho<1$ and $\zeta(\rho)=0$, prove $\zeta'(\rho)\ne0$, or $m(\rho)=1$. Classical RH and Dirichlet GRH locate zeros without resolving this problem. The positivity and self-adjointness examples above show that these abstract properties alone do not exclude multiplicity.
 :::

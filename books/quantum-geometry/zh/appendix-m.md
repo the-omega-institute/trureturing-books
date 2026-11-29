@@ -330,7 +330,58 @@ $$
 
 取 $H=2^{40}$，右侧为 $1765/2^{25}+1681/2^{65}<1766/2^{25}<1/10001$；最后一步是整数比较 $1766\cdot10001=17661766<33554432$。这给出总缺陷的显式截断误差，但计算 $E_H$ 仍须认证有限高度内零点表的完整性与实际解析重数；遗漏低零点或少计重数的损失不能归入 $W_H$。即使该有限表全为单重，也只推出 $E\le W_H$，不排除更高处的重零点。上述尾界及收敛论证均为手工推导，未另经 Lean 核验；达到 $C_{\mathrm{Li}}$ 的距离上界仍是下面的开放条件。
 
-**试探序列与有限高度单重性（手工推论）。** 设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，且 $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。若某个实数 $\varepsilon\ge0$ 满足
+**不预设 RH 的定位—重数分解（手工推导）。** 现在暂不使用临界线定位，仍令 $\mathcal Z$ 包含整个临界带的互异非平凡零点及其实际解析重数。记两个收敛的正质量为
+
+$$
+S_1:=\sum_{\rho\in\mathcal Z}\frac{m_\rho}{|\rho|^2},
+\qquad
+S_2:=\sum_{\rho\in\mathcal Z}\frac{m_\rho^2}{|\rho|^2}.
+$$
+
+它们的收敛性由上面的无条件尾界保证，且 $E=S_2-S_1$。首个 Li 质量的无条件公式则是 [@prop-ch34-li-sagitta-frozen] 第 2、3 款给出的
+$C_{\mathrm{Li}}=\sum_\rho m_\rho/[\rho(1-\rho)]$；不能在未定位前逐项把 $\rho(1-\rho)$ 换成 $|\rho|^2$。反射后，两种线性质量的差恰好为非负的定位缺陷：
+
+$$
+\begin{aligned}
+D_{\mathrm{off}}
+ &:=\frac12\sum_{\rho\in\mathcal Z}
+ \frac{m_\rho(1-2\operatorname{Re}\rho)^2}
+ {|\rho|^2|1-\rho|^2},\\
+S_1-C_{\mathrm{Li}}&=D_{\mathrm{off}},\qquad
+S_2-C_{\mathrm{Li}}=E+D_{\mathrm{off}}\ge0.
+\end{aligned}
+$$
+
+**证明。** 写 $\rho=\beta+i\gamma$、$A=|\rho|^2$ 与 $B=|1-\rho|^2$。直接通分得到
+
+$$
+\begin{aligned}
+\operatorname{Re}\frac1{\rho(1-\rho)}
+ &=\frac{\beta(1-\beta)+\gamma^2}{AB}>0,\\
+\frac12\left(\frac1A+\frac1B\right)
+ -\operatorname{Re}\frac1{\rho(1-\rho)}
+ &=\frac{(1-2\beta)^2}{2AB}.
+\end{aligned}
+$$
+
+保持重数的反射 $\rho\mapsto1-\bar\rho$ 交换 $A,B$，因此 $\sum_\rho m_\rho/B=S_1$。Li 公式中的复级数由其冻结的 `HasSum` 绝对收敛；右侧非负级数又被 $\frac12\sum_\rho m_\rho(A^{-1}+B^{-1})=S_1$ 控制。故可求和取实部，得到 $S_1-C_{\mathrm{Li}}=D_{\mathrm{off}}$；再加上 $S_2-S_1=E$ 即得第二式。$\square$
+
+因此 $D_{\mathrm{off}}=0$ 当且仅当所有非平凡零点均在临界线上，而 $E=0$ 当且仅当它们均单重。精确取等 $S_2=C_{\mathrm{Li}}$ 当且仅当这两个条件同时成立；在正文已知的 RH 下，剩余差恰为 $E$。这分清了独立定位机制与定位之后的单重性问题，没有证明取等。
+
+该分解也保留有限证书。对任意 $H\ge4$，取包含全部 $|\operatorname{Im}\rho|\le H$ 零点、使用实际重数的完整有限集 $F_H$，令 $E_H,D_{\mathrm{off},H}$ 为相应截断。它及其补集均在反射下闭合，且上述 Li 实部核为正，故
+
+$$
+\begin{aligned}
+0&\le (S_2-C_{\mathrm{Li}})-(E_H+D_{\mathrm{off},H})\\
+ &=\sum_{\rho\notin F_H}\frac{m_\rho^2}{|\rho|^2}
+ -\sum_{\rho\notin F_H}m_\rho\operatorname{Re}\frac1{\rho(1-\rho)}
+ \le W_H.
+\end{aligned}
+$$
+
+所以同一 $W_H$ 无条件控制总缺陷，而不能只用有限表内没有重根或离线点就断言总缺陷为零。这里的代数、反射求和与截断比较均为手工推导，未另经 Lean 核验；也没有给出匹配的距离上界。
+
+**试探序列与有限高度单重性（手工推论）。** 回到外部已核验的 RH 定位。设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，且 $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。若某个实数 $\varepsilon\ge0$ 满足
 
 $$
 \liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon,
