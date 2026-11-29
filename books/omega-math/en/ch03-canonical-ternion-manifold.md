@@ -283,6 +283,25 @@ Compute every observable directly in integers:
 
 These anchors generate the cube rotation group of $24$ rays, with two cosets distinguished by whether the rotation preserves one fixed regular tetrahedron on alternating cube vertices. Modulo positive rational scaling, each ray has two signed lifts. Choose one per ray and count the ordered ternary products whose signed output agrees with the chosen lift on its ray. Record the counts with all three inputs in the first coset, all in the second, and across both cosets, in that order. Exact enumeration with integer quaternions (NUM) identifies choices that differ by an overall sign in either coset. Among these normalized choices, those attaining $(1080,1080,5616)$ split into three orbits of sizes $192$, $192$, and $64$ under left and right translation and inversion. The choices attaining $(1000,1000,5888)$ form one orbit of size $576$. Translations preserve the ternary product, and inversion exchanges the two outer inputs in the corresponding inverted product. A symmetry can also exchange the two same-coset counts. [Integer census, normalized masks and orbit replay](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254774806)
 
+**The two signs of reversal fidelity (written derivation).** Fix outer rays $[1]$ and $[q]$, where $q=a+v$, $a\in\mathbb Q$, and $v$ is a nonzero rational pure quaternion. For a middle representative $y$, let $F=\bar yq$ and $G=q\bar y$. They have the same nonzero squared norm, so the signed overlap $c=\langle F,G\rangle/\lVert F\rVert^2$ is rational and $\kappa_{\mathrm{proj}}(F,G)=c^2$. Independent nonzero rational rescaling of the three input representatives multiplies $F$ and $G$ by the product of the scales, so the input rays determine $c$. Squared fidelity forgets the relative sign when the two output rays are displayed independently. Recovering a middle ray from a prescribed fidelity therefore requires checking both signs.
+
+Put $n=\lVert v\rVert^2$ and write $N(x+zv)=x^2+nz^2$ in $K=\mathbb Q(v)$. Choose a nonzero rational pure quaternion $p$ perpendicular to $v$ and put $P=\lVert p\rVert^2$. The orthogonal decomposition $K\oplus Kp$ gives $\bar y=A+Bp$ with $A,B\in K$. Since $pv=-vp$, the two products are $F=Aq+B\bar q p$ and $G=Aq+Bqp$. Multiplication by $B$ on $K$ scales the inner product by $N(B)$, right multiplication by $p$ scales it by $P$, and $\langle\bar q,q\rangle=a^2-n$. Thus
+
+$$
+c=\frac{N(A)+c_0 P N(B)}{N(A)+P N(B)},\qquad
+c_0=\frac{a^2-n}{a^2+n}.
+$$
+
+Taking $B=0$ gives $c=1$, and taking $A=0$ gives $c=c_0$. Any other attainable value must satisfy $c_0<c<1$. In this open interval, solving for $N(A/B)$ shows that a rational middle ray attains $c$ exactly when the equation
+
+$$
+x^2+nz^2=P\frac{c-c_0}{1-c}
+$$
+
+has a rational solution. The reverse construction takes $B=1$ and $A=x+zv$. Choosing another perpendicular direction $p'=Up$ with $U\in K^\times$ multiplies the right-hand side by $N(U)$ and preserves solvability. A nonzero rational rescaling of $q$ leaves $K$ and $c_0$ unchanged, and the coordinate $z$ absorbs the scale of $v$. Thus fidelity $1$ is always attainable. For $0\le f<1$, the condition is $f=s^2$ with $s\in\mathbb Q$ and at least one of $c=s$ and $c=-s$ satisfying the endpoint or norm condition above. If $q$ is a nonzero scalar, every middle ray gives fidelity $1$.
+
+For example, take $q=1+2\mathbf i$ and $p=\mathbf j$. Then $c_0=-3/5$, and the left-hand side $x^2+4z^2$ is a sum of two rational squares. At $f=1/25$, the right-hand sides for $c=1/5$ and $c=-1/5$ are $1$ and $1/3$. Only the positive branch is attainable, with witness $y=1-\mathbf j$. At $f=1/9$, the right-hand sides for $c=1/3$ and $c=-1/3$ are $7/5$ and $1/5$. Only the negative branch is attainable, with witness $y=1-2\mathbf i-5\mathbf j$. A nonzero sum of two rational squares has even valuation at any prime congruent to $3$ modulo $4$. After clearing denominators, such a prime can divide the sum of two integer squares only by dividing both integers. The valuations of $1/3$ at $3$ and $7/5$ at $7$ are $-1$ and $1$, which excludes those branches.
+
 Item 4 above is not merely a hand check (`NUM`): without GCD reduction or `Quot.sound`, the next zero-axiom theorem frozen in `OmegaInit` and `OmegaMath` certifies noncommutativity directly on the projective ray equivalence `Ternion.RayEquiv`:
 
 ::: {.theorem #thm-ch03-phalf-qhalf-noncommutative title="Projective Ternary Noncommutativity Witness for Quarter-Turns about Perpendicular Axes" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.phalf_qhalf_noncommutative"}
