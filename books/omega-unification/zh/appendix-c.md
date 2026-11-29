@@ -1,14 +1,8 @@
 # 附录 C 固定哈尔窗计数的显式常数
 
-令 $W$ 为第二章固定的四相位接收区域。令 $A_W(T)$ 按重数统计截至高度 $T$ 落入窗内的正零点纵坐标。黎曼假设下，C.2 节的计算给出（PROVED / CERT）
+设 $W$ 为第 2 章的固定四相位接受区域，$A_W(T)$ 为不超过高度 $T$ 且落入该区域的正零点纵坐标计数，计入重数。在黎曼假设下，C.2 节给出对每个 $T\ge1$ 均成立的 $|A_W(T)-cm(T)|<4.65T$，其中 $c=1/(4\pi^2)$，$m(T)=T(\log(T/(2\pi))-1)$（PROVED / CERT）。
 
-$$
-|A_W(T)-cm(T)|<4.98T\qquad(T\ge1),
-$$
-
-其中 $c=1/(4\pi^2)$，$m(T)=T(\log(T/(2\pi))-1)$。沿相位方向的 Vaaler 上极限为 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T<0.087$。 [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
-
-对任何起始高度 $H\ge1$，这个界可用于[第 12 章的分部求和](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate)。常数的大小决定了读数误差估计开始起作用的高度。
+方向 Vaaler 估计给出 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T<0.060$。该全高度常数适用于任意 $H\ge1$ 的[第 12 章分部求和](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate)。 [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
 
 ## C.1 尖截断的陆道和 {#尖截断的陆道和}
 
@@ -168,9 +162,9 @@ $$
 
 在沿相位方向的 Vaaler 投影中，两个平方正弦导数因子的无权和最大值为 $3\sqrt3/4$，由此将三个基坐标的归一化图面斜率界定为 $\Omega=\sqrt{((3\sqrt3/4)a_2)^2+a_3^2}$。分别将光滑化后的接缝与图面夹逼投影到相位频率带，得到 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T\le(2a_4+2\pi\Omega)/(8\pi)<0.19334$（$\approx0.193339$），并将第十二章尾和门槛同步降至 $a=48\pi^2$、$L_H\ge96\pi^2$、$L_H\ge144\pi^2$、$H_{\mathrm{env}}=2\pi\exp(144\pi^2-1)$ 与 $T>2\pi\exp(48\pi^2+1)$。全局 $o(T)$ 余项仍属 `OPEN`。
 
-**黎曼假设下的全高度界与平均斜率界（PROVED / CERT / OPEN）。** 当 $y=\log T\ge40$ 时使用平方 Fejér 夹逼：在 $40\le y<45$ 取带宽 $44$，之后取 $K=2\lfloor5y/8\rfloor$。傅里叶衰减控制前因子取 $400$ 或 $10^4$ 的 Landau 误差。半径为 $63$ 的立方体内，匹配素数幂的权重平方和经定向验证低于 $0.014382$。外部使用 Cauchy–Schwarz 不等式和二进壳层变差估计。其余高度由显式零点计数和首个零点下界覆盖。于是每个 $T\ge1$ 均有 $|A_W(T)-cm(T)|<4.98T$。 [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
+**黎曼假设下的全高度界与带符号方向界（PROVED / CERT / OPEN）。** 当 $y=\log T\ge37$ 时使用平方 Fejér 夹逼，在 $37\le y<45$ 取带宽 $44$，此后取 $K=2\lfloor5y/8\rfloor$。逐坐标切片应用 Parseval 恒等式，改进示性函数的傅里叶尾部平方范数界，内立方体继续使用定向权重界。Landau 估计适用于前因子 $400$ 与 $10^4$。其余高度由显式零点计数覆盖，得到对 $T\ge1$ 成立的合并界 $|A_W(T)-cm(T)|<4.65T$。
 
-对三个基坐标采用固定的光滑单位分解，并在每个支集上选取独立的竖向 Vaaler 次数。沿相位频带投影并细分后，图面项取决于 $\int_{\mathbb T^3}|a\cdot\nabla F|$，归一化上极限至多为 $a_4/(4\pi)+\frac14\sqrt{3(a_1^2+a_2^2)/32+9a_3^2/128}<0.087$。全局 $o(T)$ 余项仍为 OPEN。 [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
+相位频带上的局部 Vaaler 次数由图面的带符号法向速度决定。接缝和图面合计给出 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T\le(a_4+\int_{\mathbb T^3}|a_4-D_aF|)/(8\pi)<0.060$。对第三个基坐标解析积分后，采用定向二维求积。全高度 $2.5T$ 界与 $o(T)$ 余项仍为 OPEN。 [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
 
 ## C.3 半径趋零的两钟相位窗 {#sec-ou-appc-shrinking-windows}
 

@@ -353,7 +353,7 @@ $$
 0.02833468<D_H<0.02835970.
 $$
 
-这是全谱基准。在黎曼假设下，对固定哈尔窗的每个 $H\ge1$ 可取 $b_H=4.98$，故 $a=4\pi^2b_H=19.92\pi^2$（PROVED / CERT）。当 $L_H\ge2a=39.84\pi^2$ 时，严格尾和至少为 $cL_H/H$ 的六分之一；当 $L_H\ge3a=59.76\pi^2$ 时，至少为三分之一。对 $H>H_{\mathrm{env}}=2\pi\exp(59.76\pi^2-1)$，绝对误差尾和包络为正；对 $T>T_{\min}=2\pi\exp(19.92\pi^2+1)$，有 $cm(T)>b_HT$。 [附录 C.2](appendix-c.md#带限夹逼和求和常数) · [Hasanalizade、Shen 与 Wong，推论 1.2](https://doi.org/10.1016/j.jnt.2021.06.032) · [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
+这是全谱基准。黎曼假设下，固定哈尔窗对每个 $H\ge1$ 均可取 $b_H=4.65$，从而 $a=4\pi^2 b_H=18.60\pi^2$（PROVED / CERT）。当 $L_H\ge2a=37.20\pi^2$ 时，严格尾和至少为 $cL_H/H$ 的六分之一；当 $L_H\ge3a=55.80\pi^2$ 时，至少为三分之一。对 $H>H_{\mathrm{env}}=2\pi\exp(55.80\pi^2-1)$，绝对误差包络为正；对 $T>T_{\min}=2\pi\exp(18.60\pi^2+1)$，有 $cm(T)>b_HT$。 [附录 C.2](appendix-c.md#带限夹逼和求和常数) · [Hasanalizade、Shen 与 Wong，推论 1.2](https://doi.org/10.1016/j.jnt.2021.06.032) · [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
 
 **起始高度 $H=100$ 的入窗读数（`CERT / ARGUED`）。** 记 $s=H/\gamma$。若 $s$ 均匀分布，单位尺度核 $(1+s^2)^{-1}$ 的均值为 $\pi/4$。对第 2 章的实际相位窗，区间运算与全谱尾界给出
 
@@ -539,10 +539,10 @@ $$
 
 在前述已冻结的公共正则 CCR 实现、协方差正性与强制性前提下（`nullDiamond_full_space_excitable_{4D,5D}`、`nullN{,5D}_coercive`），球谐函数同时对角化两个高斯协方差与辛形式，使相对模对数方差按四维重数 $2\ell+1$ 与五维重数 $(\ell+1)^2$ 可加。将 Simpson–Peano 加权迹范数上界（Peano 核 $(1-t)^3(1+3t)/72$，定向径向 Gram 覆盖 $\ell\le12$ 且四维取 $j<5$、五维取 $j<10$ 截断）与单次联合 $0\le\ell\le8$ 帐篷同相 Donald Fisher 下界（$x=0.45$，并与一模及二模 Fock 精确系数 $0.20467$、$0.24406$、$0.41137$ 交叉核验）相结合，把 $ML=1$ 连续体夹逼分别收窄 $89\times$ 与 $26\times$ 至 **$[K_4^-(1),K_4^+(1)]\subset(0.00211,0.412)$**（独立复核 $(0.00267,0.397)$）与 **$[K_5^-(1),K_5^+(1)]\subset(0.000893,0.185)$**（独立复核 $(0.00103,0.178)$）；$\mathrm{III}$ 型精确系数仍属 `OPEN`。
 
-黎曼假设下，固定哈尔窗对每个 $T\ge1$ 满足 $|A_W(T)-cm(T)|<4.98T$，归一化的方向 Vaaler 上极限为 $<0.087$（PROVED / CERT / OPEN）。全局 $o(T)$ 余项仍为 OPEN。 [附录 C.2](appendix-c.md#带限夹逼和求和常数) · [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
+黎曼假设下，固定哈尔窗对每个 $T\ge1$ 满足 $|A_W(T)-cm(T)|<4.65T$。利用带符号的图面相位导数与解析平均，方向 Vaaler 上极限为 $<0.060$（PROVED / CERT / OPEN）。$o(T)$ 余项仍为 OPEN。 [附录 C.2](appendix-c.md#带限夹逼和求和常数) · [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
 
-在相同的共同 CCR、强制性及高斯连续核假设下，直到 $\ell=12$ 的每个实球谐模式内，五个同中心径向帐篷函数对应的正交分量可交换，因为其径向傅里叶乘积为偶函数。保留精确时钟重叠的高斯系综给出趋于 $1/12$ 的 Fisher 系数。两个 Wick 预解式因子满足互补恒等式，将 $K_D^+(1)$ 的加权迹范数上界缩小为原来的四分之一，即 $\frac{\pi^2}{16}\sum_\ell d_\ell\|BT_\ell B\|_1^2$。$ML=1$ 时定向区间为 $[K_4^-(1),K_4^+(1)]\subset(0.0075,0.10285)$ 和 $[K_5^-(1),K_5^+(1)]\subset(0.00309,0.04614)$（PROVED / CERT / OPEN）。两个区间的端点比均低于 $15$，精确物理极限仍为 OPEN。 [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
+在相同的共同 CCR、强制性及高斯连续核假设下，直到 $\ell=20$ 的每个实球谐模式中的七个同中心径向帐篷函数给出相互对易的正交分量。对具有 BKM 二阶变分的先验，相干标签 Fisher 系数的上确界为 $1/12$，高斯先验可趋近此值。$K_D^+(1)$ 的加权迹范数上界为 $\frac{\pi^2}{16}\sum_\ell d_\ell\|BT_\ell B\|_1^2$，是分别估计两个外侧预解式因子时所得上界的四分之一。$ML=1$ 时的区间为 $[K_4^-(1),K_4^+(1)]\subset(0.00778,0.10285)$ 与 $[K_5^-(1),K_5^+(1)]\subset(0.00331,0.04614)$（PROVED / CERT / OPEN）。精确物理系数仍为 OPEN。 [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
 
-对于黎曼假设下的容量问题，任意归一化非负有理张成空间竞争函数的 $\log R$ 的 Abel 平均，将每个分子根的贡献化为一个根互为倒数的二次圆周多项式。分子根的贡献非负。当竞争函数按完整的 ζ 零点重数消去阈值以下的纵坐标时，其连续尾部的对数增益为 $O(m^{2/3})$，这一结论也适用于精确的振荡极点块乘积。缺失的消去贡献与在零点之间取值的非负对数积分，定量刻画了在实际零点取值时超越该阶所需的增益（PROVED / OPEN）。无约束的 $-\log W_m$ 增长仍为 OPEN。 [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
+对于在实际零点取值的有理竞争函数，每个满足 $\Re\rho\le A^2$ 的分子根都在尾部贡献一个非降因子。若所有分子根均满足此条件且 $A\ge50$，与右侧零点纵坐标比较可得 $E_A(R)\le(2m+2)\log(1+100/A)$。当完全消去且 $A=m^{2/3}$ 时，Abel–Jensen 不等式把该类竞争函数在实际零点上的对数增益限制在 $O(m^{2/3})$（PROVED / CERT / OPEN）。无约束的 $-\log W_m$ 增长仍为 OPEN。 [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
 
 回顾全章，共同算术钟像一把冷酷的卡尺，把“靠外加平滑先验顺手解释四问”的幻想量得支离破碎。逆平方幂律、单调效率、高斯行列式、吉布斯三角重标、短回路相干与单次量子后选择无一幸免；哪怕强行校准出八点或二十三点支撑，留出的第七项 $35$ 位码与 $5.57\%$ 以上的 $\mathrm{CP}$ 亏损（八点 $6.0833\%$，属于那份名单，换一组八枚零点即可压到 $10^{-6}$ 以下；二十三点在固定第六项与 $|V_{cb}|^2$ 偏移后的下端，那里的亏损才是被指定的偏移强迫的）也立刻拉响警报。既然从外部给零点贴概率标签的路线处处触壁，我们就必须转向壳体内部：能否直接用十九点贝伦德球壳自带的 $529$ 个三角面构造一个**内禀双钟变分作用量**，让能量极小化本身把系统拉进三窗与参考夸克混合的联合真空？这正是[第十三章](ch13-winding-ladder-and-joint-vacuum.md)要攀登的陡峭阶梯。

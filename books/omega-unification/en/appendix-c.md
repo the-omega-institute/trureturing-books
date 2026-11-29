@@ -1,14 +1,8 @@
 # Appendix C An Explicit Constant for the Fixed Haar Window
 
-Let $W$ be the fixed four-phase acceptance region of Chapter 2. Let $A_W(T)$ count its accepted positive zero ordinates through height $T$, with multiplicity. Under RH the calculation in Section C.2 gives (PROVED / CERT)
+Let $W$ be the fixed four-phase acceptance region of Chapter 2. Let $A_W(T)$ count its accepted positive zero ordinates through height $T$, with multiplicity. Under RH, Section C.2 gives $|A_W(T)-cm(T)|<4.65T$ for every $T\ge1$, with $c=1/(4\pi^2)$ and $m(T)=T(\log(T/(2\pi))-1)$ (PROVED / CERT).
 
-$$
-|A_W(T)-cm(T)|<4.98T\qquad(T\ge1),
-$$
-
-with $c=1/(4\pi^2)$ and $m(T)=T(\log(T/(2\pi))-1)$. The directional Vaaler upper limit is $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T<0.087$. [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
-
-This bound applies to the [partial summation in Chapter 12](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate) at every starting height $H\ge1$. The size of the constant determines the height at which the resulting readout estimate becomes informative.
+The directional Vaaler estimate gives $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T<0.060$. The all-height constant applies to [partial summation in Chapter 12](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate) for every $H\ge1$. [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
 
 ## C.1 The Landau Sum with a Sharp Height Cutoff {#the-landau-sum-with-a-sharp-height-cutoff}
 
@@ -168,9 +162,9 @@ A squared-Fejér bracket using $\sin(\pi t)\ge3t$ on $0\le t\le1/8$ and the thre
 
 For the directional Vaaler projection, the unweighted sum of the two squared-sine derivative factors is maximized at $3\sqrt3/4$, bounding the three-base normalized graph slope by $\Omega=\sqrt{((3\sqrt3/4)a_2)^2+a_3^2}$. Projecting the separate smoothed seam and graph brackets onto the phase-frequency slab yields $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T\le(2a_4+2\pi\Omega)/(8\pi)<0.19334$ ($\approx0.193339$), lowering the Chapter 12 tail thresholds to $a=48\pi^2$, $L_H\ge96\pi^2$, $L_H\ge144\pi^2$, $H_{\mathrm{env}}=2\pi\exp(144\pi^2-1)$, and $T>2\pi\exp(48\pi^2+1)$. A global $o(T)$ remainder remains `OPEN`.
 
-**All-height and averaged-slope bounds under RH (PROVED / CERT / OPEN).** For $y=\log T\ge40$ use squared Fejér brackets of bandwidth $44$ on $40\le y<45$ and $K=2\lfloor5y/8\rfloor$ thereafter. Fourier damping controls the Landau error with either prefactor $400$ or $10^4$. In the radius-$63$ cube the directed sum of squared matched prime-power weights is below $0.014382$. The outer cube uses Cauchy–Schwarz and dyadic variation estimates. The explicit zero count and the first-zero exclusion cover the remaining heights. This gives $|A_W(T)-cm(T)|<4.98T$ for every $T\ge1$. [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
+**All-height and signed directional bounds under RH (PROVED / CERT / OPEN).** For $y=\log T\ge37$ use squared Fejér brackets with bandwidth $44$ for $37\le y<45$ and $K=2\lfloor5y/8\rfloor$ thereafter. Coordinate-slice Parseval improves the squared Fourier tail bound on the indicator, and the inner cube retains its directed weight bound. The Landau estimate admits both prefactors $400$ and $10^4$. The explicit zero count covers the remaining heights and gives the combined bound $|A_W(T)-cm(T)|<4.65T$ for $T\ge1$.
 
-A fixed smooth partition of unity in the three base coordinates permits a separate vertical Vaaler degree on each support. After phase-slab projection and refinement the graph cost uses $\int_{\mathbb T^3}|a\cdot\nabla F|$, giving the normalized upper limit at most $a_4/(4\pi)+\frac14\sqrt{3(a_1^2+a_2^2)/32+9a_3^2/128}<0.087$. The global $o(T)$ remainder remains OPEN. [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
+Local Vaaler degrees use the signed normal velocity of the graph in the phase slab. The seam and graph together give $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T\le(a_4+\int_{\mathbb T^3}|a_4-D_aF|)/(8\pi)<0.060$. The integral uses analytic averaging in the third base coordinate and directed two-dimensional quadrature. The all-height $2.5T$ bound and the $o(T)$ remainder remain OPEN. [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
 
 ## C.3 Shrinking Windows for the Two Clocks {#sec-ou-appc-shrinking-windows}
 
