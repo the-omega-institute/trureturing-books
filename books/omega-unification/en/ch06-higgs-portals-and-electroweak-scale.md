@@ -403,6 +403,25 @@ Almost every fixed choice of 212 points in the normalized squared-momentum windo
 
 All softenings agree at the zero portal. Even the fixed 105-point grid that recovers the weights at each known softening admits strictly positive portals with identical readings when softening is unknown. Fixed rescalings and linear combinations preserve those exact degeneracies. New Euclidean momenta change the kernel of the same bubble. An independently measured timelike onset or absorptive value supplies a separate reading. A fixed timelike energy in the isolated light-channel band can still leave exact degeneracies among strictly positive portals that share all 105 Euclidean readings. [Fixed grids and degeneracy](https://github.com/the-omega-institute/trureturing-books/issues/1962#issuecomment-7245908914) · [Fixed-energy collisions](https://github.com/the-omega-institute/trureturing-books/issues/1962#issuecomment-7251468960)
 
+**Inversion with error in the independent timelike energy readback (hand derivation and interval certificate).** Use the same two fourteen-layer mass tables. Measure the imaginary part of the bubble divided by $\pi$ at three commands in the window where only the lightest diagonal channel is open. Set $a=m_4(s)$ and $x=x_{44}>0$. The actual squared energy at command $C$ is $T(C)=t+k(C-5/16)$ with $k>0$. At the fixed command $5/16$, measure the actual squared energy $t$ separately. Without this independent reading, multiplying $a,k,t$ by one positive factor within the admissible range leaves every amplitude $B_i=x\sqrt{1-4a/T(C_i)}$ exactly equal. Fixed rescalings of the bubble readings preserve this degeneracy.
+
+Set $q=x^2$, $h=t/k-5/16$, $D=4qa/k$ and $Y_i=B_i^2$. Then $Y_i=q-D/(C_i+h)$. For three increasing commands, the ratio of the adjacent secant slopes is
+
+$$
+\frac{(Y_2-Y_1)/(C_2-C_1)}{(Y_3-Y_2)/(C_3-C_2)}
+=\frac{C_3+h}{C_1+h}.
+$$
+
+Since $C_3>C_1$ and $C_i+h>0$, the ratio determines $h$. Any two distinct readings then determine $D,q$. The independent reading $t$ recovers the gain and mass through $k=t/(h+5/16)$ and $a=Dk/(4q)$. The lightest squared mass $m_4(s)$ has strictly positive slope near the midpoint, so the four readings give a smooth local inverse.
+
+Let $K_a$ be the sum, at fixed readback $t$, of the absolute partial derivatives of the recovered mass $a$ with respect to the three raw amplitudes. The three amplitude readings determine $a/t$, so $\partial a/\partial t=a/t$ at fixed amplitudes. At the interior point $s_*=5\times10^{-15}$, give each raw amplitude deterministic absolute tolerance $\eta$ and the independent energy readback absolute tolerance $\delta_t$. The first-order local worst-case softening error is
+
+$$
+\frac{K_a\eta+(a/t)\delta_t}{m_4'(s_*)}.
+$$
+
+Perturb the same report in opposite directions coordinate by coordinate, using the signs of the inverse derivatives and the full tolerances. The resulting two models fit the same report, and half their softening separation attains this bound to first order. At $t=5/16$ and $k=1$, both tables give $3.9279<a/[t m_4'(s_*)]<3.9281$. The readback contribution is independent of the three commands, so for $\eta>0$ minimizing first-order error still amounts to minimizing $K_a$. [Threshold and mass-slope certificate](https://github.com/the-omega-institute/trureturing-books/issues/1962#issuecomment-7245057994)
+
 **Choosing one timelike reading from the Euclidean calibration (hand derivation and interval certificate).** Keep the same mass table and let $s_0=5\times10^{-15}$. The squared energies $T_1=1/4$ and $T_2=3/8$ both isolate channel $44$. Given the reported Euclidean vector $y$, refit the weights at trial softening $s$ to predict the imaginary part of the bubble divided by $\pi$ at each energy:
 
 $$
