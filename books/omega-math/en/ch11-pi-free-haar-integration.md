@@ -274,6 +274,29 @@ For two odd prescriptions, try $t=4,36,100$. The determinant $D^2-EH$ is two mod
 Every odd supplement $r$ lifts to $(\sqrt r,1,1,\sqrt{26-r})/2$. The even trials lift to $(w,2,1,\sqrt{2-w^2})$ for $w=1,3,5$, respectively. All required square roots exist because their radicands are one modulo eight. Apply $L$ to each cubic Lagrange basis polynomial to obtain its weight. The unnormalized numerators are one modulo four at the even node and two modulo four at the odd nodes, so all weights are nonzero. The vanishing support contraction extends cubic interpolation to quartic exactness. For example, prescriptions $1,9$ are completed by $4,7077/325$, while the pair $4,36$ precludes a four-node rule.
 :::
 
+::: {.example #ex-ch11-two-adic-pool-distinct-even title="One four-value pool fails at two distinct even values"}
+On the squared-norm-seven quaternion sphere, put $x=4w^2$ and extend the moment functional $L$ above to $\mathbb Q_2$. A pool of four distinct odd values can fail to complete two different three-node prescriptions to five nonzero weights even when the prescriptions have different even values.
+
+Write $P_{rst}=(X-r)(X-s)(X-t)$, $R(r,s,t)=L(XP_{rst})/L(P_{rst})$, and $F(e,r,s,t)=L((X-e)P_{rst})$. Take $a=9$, $b=25$, and $c=9+16z$. Set $e_1=R(a,a,b)=756/269$, $d=R(e_1,a,c)$, and $e_2=R(a,a,c)$. The first deleted quartic satisfies $F(e_1,a,c,d)=0$ by construction. The last two ratios are
+
+$$
+d=\frac{1240925-1580936z}{49637-87416z},
+\qquad e_2=\frac{6020-8288z}{41-848z}.
+$$
+
+Both denominators are odd. Multiplying $F(e_2,c,b,d)$ by their product gives $76832p(z)$, where
+
+$$
+p(z)=27346816z^3-35198136z^2+1249029z+8385614.
+$$
+
+Since $p(0)$ is even and $p'(0)$ is odd, Hensel's lemma gives a unique even root $z\in\mathbb Z_2$. Substitution certifies $z\equiv15850\pmod{16384}$. The pool $(a,b,c,d)$ then reduces to $(9,25,7849,6777)$ modulo $16384$, and $e_1,e_2$ reduce to $2500,9892$. The four odd values are nine modulo sixteen and lift via $(\sqrt{x},1,1,\sqrt{26-x})/2$. The even values are four modulo thirty-two and lift via $(\sqrt{e/4},2,1,\sqrt{2-e/4})$.
+
+For each prescription $(a,b,e_1)$ and $(a,c,e_2)$, the four-node condition is affine in the fourth value, with slope two modulo four and sole root $a$, which is already prescribed. Padding a smaller support with zero roots also violates the modulo-eight condition. Appending the two unused pool values gives a five-node rule with uniquely determined cardinal weights. The first rule loses $b$ because $F(e_1,a,c,d)=0$, and the second loses $a$ because $F(e_2,c,b,d)=0$. Both prescriptions attain five nonzero weights with supplements $16,144$, realized by $(2,1,1,1)$ and $(6,1,1,\sqrt{-31})$. Every deleted quartic on either unrestricted support still has a root of residue zero modulo eight, so its Haar mean is nonzero.
+
+The five values of $p$ modulo five are $4,3,1,4,3$, and its leading coefficient is a unit modulo five. The polynomial therefore has no rational root, and this example uses a nonrational value of $c$ in $\mathbb Q_2$.
+:::
+
 The factorial moment functional sends the constant character to one and each positive-degree even character to zero. Section 11.1 identifies this rational evaluation with the normalized real Haar mean.
 
 ::: {.theorem #thm-ch11-haar-even-char-expectation title="All-Degree Pi-Free Haar Expectation of Even Characters" lean="D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation"}
