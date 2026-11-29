@@ -400,13 +400,13 @@ $$
 
 这是前述精确恒等式的直接应用：$h/s=q+Ay$，而 $|q+Ay-\widehat z|\le d$、$A^{-1}\preceq g^{-1}I$。因此可用实际阶梯值认证谱隙，仅对锚点矩使用对数包络；遗漏区间、候选系数及实际归一化分母仍进入误差预算。下文的受限系数预算也可取 $Q_0=1$、$g_Z=g$，并将 $\mathcal D_K^{\ker}$ 换成 $\mathcal D_K^{\mathrm{step}}$。这些有限矩阵与方向误差公式为**手工推导，未另经 Lean 核验**；没有给出随维数一致的谱隙或尖锐原试探。
 
-**从有限证书到终止的有理构造。** 阶梯矩阵还可用来生成达到指定精度的方向。固定 $K\ge2$ 和正有理数 $\eta$，沿用显式基 $Z$、$\beta$ 与 $A_M$，并取满足 $A_K\succeq gI$ 的正有理数 $g$，例如 $g_K^{\mathrm{step}}$。令
+**从有限证书到终止的有理构造。** 阶梯矩阵还可用来生成达到指定精度的方向。关键是把截断锚点与零尾基视为同一个 Gram 系统，以控制有限极小向量的能量。固定 $K\ge2$ 和有理数 $0<\eta\le1$，沿用显式基 $Z$、$\beta$ 与 $A_M$，并取满足 $A_K\succeq gI$ 的正有理数 $g$，例如 $g_K^{\mathrm{step}}$。令
 
 $$
 \begin{aligned}
 B&=\|\beta\|_{\ell^2}^2,& D&=\max\{1,B/g\},\\
 P&\ge\max\{1,2D/\eta\},&
-M&\ge\max\{K,2D^2/\eta\},
+M&\ge\max\{K,4D/\eta\},
 \qquad P,M\in\mathbb N.
 \end{aligned}
 $$
@@ -424,6 +424,34 @@ $$
 
 这是将 $\log((1+z)/(1-z))$ 的正项级数截断，并以几何级数控制余项；$0<z_j\le1/3$ 保证增大 $m$ 必达到所需宽度。所有端点均由有理运算得到。
 
+锚点精度与 Gram 截断必须共同进入能量估计。定义同一截断上的实际矩
+
+$$
+\begin{aligned}
+q_M&=\int_{1/M}^1\psi(x)\rho_1(x)\,dx,&
+h_M&=\int_{1/M}^1\rho_1(x)^2\,dx,\\
+\begin{pmatrix}h_M&q_M^{\top}\\q_M&A_M\end{pmatrix}
+ &=\int_{1/M}^1
+ \begin{pmatrix}\rho_1(x)\\\psi(x)\end{pmatrix}
+ \begin{pmatrix}\rho_1(x)&\psi(x)^{\top}\end{pmatrix}dx\succeq0.
+\end{aligned}
+$$
+
+这里 $\psi=(\psi_2,\ldots,\psi_K)^{\top}$。由 $0\le\rho_1<1$、Schur 补与 $A_M\succeq gI$，有 $q_M^{\top}A_M^{-1}q_M\le h_M\le1$。又因 $|q-q_M|\le\beta/M$、$|q-\widehat q|\le\beta/P$，
+
+$$
+\begin{aligned}
+\Theta_{P,M}&:=\frac Bg\left(\frac1P+\frac1M\right)^2
+ \le\frac{9\eta^2}{16D}\le1,\\
+\widehat q^{\top}A_M^{-1}\widehat q
+ &\le2q_M^{\top}A_M^{-1}q_M
+   +2(\widehat q-q_M)^{\top}A_M^{-1}(\widehat q-q_M)\\
+ &\le2+2\Theta_{P,M}\le4.
+\end{aligned}
+$$
+
+第一行由 $B/g\le D$ 与所选 $P,M$ 得到；第二行是在 $A_M^{-1}$ 内积中使用平方和界。矩误差并未消失，而是通过 $\Theta_{P,M}$ 保留在联合能量中。
+
 现在精确解有限有理方程，定义
 
 $$
@@ -434,19 +462,19 @@ f&=q+Ay=(q-\widehat q)+(A-A_M)y,&
 \end{aligned}
 $$
 
-这里 $A_M\succeq gI$ 保证有理方程唯一可解，且 $\|\widehat q\|_{\ell^2}^2\le B$，故 $\|y\|_{\ell^2}^2\le B/g^2$。受约束误差恒等式和阶梯尾界于是给出
+这里 $A_M\succeq gI$ 保证有理方程唯一可解。联合能量给出 $g\|y\|_{\ell^2}^2\le y^{\top}A_My=\widehat q^{\top}A_M^{-1}\widehat q\le4$。受约束误差恒等式和阶梯尾界于是给出
 
 $$
 \begin{aligned}
 \|Tr-w_*\|_2^2
 &\le\frac2g\left(\frac{B^2}{M^2}\|y\|_{\ell^2}^2
                          +\frac B{P^2}\right)\\
-&\le\frac{2B^3}{g^3M^2}+\frac{2B}{gP^2}
+&\le\frac{8B^2}{g^2M^2}+\frac{2B}{gP^2}
  \le\eta^2.
 \end{aligned}
 $$
 
-最后一步由 $B/g\le D$、$D\ge1$ 及上述整数选择推出，两项分别至多 $\eta^2/2$。这给出每个正维数和每个正有理精度上必然终止的方向构造，尾矩精确为 $1$；$K=1$ 时直接取 $r=e_1$，误差为零。以下配平界可取 $\mathcal D_K=\eta^2$。这些结论均为**手工推导，未另经 Lean 核验**；谱隙可以随维数退化，这里不声称关于维数与精度位数的多项式复杂度。
+最后一步由 $B/g\le D$、$D\ge1$ 及上述整数选择推出，两项分别至多 $\eta^2/2$。截断项只含二次逆谱隙 $g^{-2}$，锚点精度项仍为 $2B/(gP^2)$；没有假设舍入后的锚点保持精确 Gram 正性。这给出每个正维数和每个正有理精度上必然终止的方向构造，尾矩精确为 $1$；若指定精度大于 $1$，先以 $\eta=1$ 构造即可。$K=1$ 时直接取 $r=e_1$，误差为零。以下配平界可取 $\mathcal D_K=\eta^2$。这些结论均为**手工推导，未另经 Lean 核验**；谱隙可以随维数退化，这里不声称关于维数与精度位数的多项式复杂度。
 
 
 对原有理试探 $v\in V_N$，令 $\widehat Bv=v-S(v)\widehat w$，则其系数仍为有理数且尾矩精确为零。下式中的 $\mathcal D_K$ 可取上述任一适用的方向误差上界。当 $\chi\in\mathcal V$ 时，由三角不等式与 $|S(v)|\le\sqrt{R(v)}$，

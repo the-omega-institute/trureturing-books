@@ -400,13 +400,13 @@ $$
 
 This follows directly from the preceding exact identity: $h/s=q+Ay$, while $|q+Ay-\widehat z|\le d$ and $A^{-1}\preceq g^{-1}I$. The actual step values thus certify the spectral gap, leaving logarithm enclosures only for the anchor moment. Omitted cells, candidate coefficients, and the actual normalization denominator all remain in the error budget. The restricted coefficient budget below can also use $Q_0=1$, $g_Z=g$, and $\mathcal D_K^{\mathrm{step}}$ in place of $\mathcal D_K^{\ker}$. These finite-matrix and direction-error formulas are **manual derivations, not separately checked in Lean**; they supply no dimension-uniform spectral gap or sharp original trial.
 
-**From finite certificates to a terminating rational construction.** The step matrices also generate a direction at any prescribed accuracy. Fix $K\ge2$ and a positive rational $\eta$, use the explicit basis $Z$, $\beta$, and $A_M$, and take a positive rational $g$ satisfying $A_K\succeq gI$, for example $g_K^{\mathrm{step}}$. Set
+**From finite certificates to a terminating rational construction.** The step matrices also generate a direction at any prescribed accuracy. Treating the truncated anchor and zero-tail basis as one Gram system controls the finite minimizer's energy. Fix $K\ge2$ and a rational $0<\eta\le1$, use the explicit basis $Z$, $\beta$, and $A_M$, and take a positive rational $g$ satisfying $A_K\succeq gI$, for example $g_K^{\mathrm{step}}$. Set
 
 $$
 \begin{aligned}
 B&=\|\beta\|_{\ell^2}^2,& D&=\max\{1,B/g\},\\
 P&\ge\max\{1,2D/\eta\},&
-M&\ge\max\{K,2D^2/\eta\},
+M&\ge\max\{K,4D/\eta\},
 \qquad P,M\in\mathbb N.
 \end{aligned}
 $$
@@ -424,6 +424,34 @@ $$
 
 This truncates the positive series for $\log((1+z)/(1-z))$ and bounds its remainder by a geometric series. Since $0<z_j\le1/3$, increasing $m$ must reach the required width. All endpoints use rational arithmetic.
 
+The anchor precision and Gram cutoff must enter the energy estimate together. Define the actual moments on the same truncated interval:
+
+$$
+\begin{aligned}
+q_M&=\int_{1/M}^1\psi(x)\rho_1(x)\,dx,&
+h_M&=\int_{1/M}^1\rho_1(x)^2\,dx,\\
+\begin{pmatrix}h_M&q_M^{\top}\\q_M&A_M\end{pmatrix}
+ &=\int_{1/M}^1
+ \begin{pmatrix}\rho_1(x)\\\psi(x)\end{pmatrix}
+ \begin{pmatrix}\rho_1(x)&\psi(x)^{\top}\end{pmatrix}dx\succeq0.
+\end{aligned}
+$$
+
+Here $\psi=(\psi_2,\ldots,\psi_K)^{\top}$. The bounds $0\le\rho_1<1$, the Schur complement, and $A_M\succeq gI$ give $q_M^{\top}A_M^{-1}q_M\le h_M\le1$. Moreover, $|q-q_M|\le\beta/M$ and $|q-\widehat q|\le\beta/P$ imply
+
+$$
+\begin{aligned}
+\Theta_{P,M}&:=\frac Bg\left(\frac1P+\frac1M\right)^2
+ \le\frac{9\eta^2}{16D}\le1,\\
+\widehat q^{\top}A_M^{-1}\widehat q
+ &\le2q_M^{\top}A_M^{-1}q_M
+   +2(\widehat q-q_M)^{\top}A_M^{-1}(\widehat q-q_M)\\
+ &\le2+2\Theta_{P,M}\le4.
+\end{aligned}
+$$
+
+The first line uses $B/g\le D$ and the chosen $P,M$; the second applies the squared-sum bound in the $A_M^{-1}$ inner product. The moment error remains present through $\Theta_{P,M}$ in the joint energy.
+
 Now solve the finite rational system exactly and define
 
 $$
@@ -434,19 +462,19 @@ f&=q+Ay=(q-\widehat q)+(A-A_M)y,&
 \end{aligned}
 $$
 
-Here $A_M\succeq gI$ makes the rational system uniquely solvable, and $\|\widehat q\|_{\ell^2}^2\le B$ gives $\|y\|_{\ell^2}^2\le B/g^2$. The constrained error identity and the step tail bound therefore yield
+Here $A_M\succeq gI$ makes the rational system uniquely solvable. The joint energy gives $g\|y\|_{\ell^2}^2\le y^{\top}A_My=\widehat q^{\top}A_M^{-1}\widehat q\le4$. The constrained error identity and the step tail bound therefore yield
 
 $$
 \begin{aligned}
 \|Tr-w_*\|_2^2
 &\le\frac2g\left(\frac{B^2}{M^2}\|y\|_{\ell^2}^2
                          +\frac B{P^2}\right)\\
-&\le\frac{2B^3}{g^3M^2}+\frac{2B}{gP^2}
+&\le\frac{8B^2}{g^2M^2}+\frac{2B}{gP^2}
  \le\eta^2.
 \end{aligned}
 $$
 
-The last step follows from $B/g\le D$, $D\ge1$, and the chosen integers: each term is at most $\eta^2/2$. This constructs a direction in finitely many steps for every positive dimension and every positive rational accuracy, with tail moment exactly $1$. For $K=1$, take $r=e_1$ and the error is zero. The balancing bound below can use $\mathcal D_K=\eta^2$. These are **manual derivations, not separately checked in Lean**. The spectral gap may deteriorate with dimension; no polynomial complexity in dimension and precision bit length is claimed.
+The last step follows from $B/g\le D$, $D\ge1$, and the chosen integers: each term is at most $\eta^2/2$. The truncation term has only quadratic inverse-gap dependence $g^{-2}$, while the anchor-precision term remains $2B/(gP^2)$; the rounded anchor is not assumed to preserve exact Gram positivity. This constructs a direction in finitely many steps for every positive dimension and every positive rational accuracy, with tail moment exactly $1$; for a requested accuracy greater than $1$, first construct at $\eta=1$. For $K=1$, take $r=e_1$ and the error is zero. The balancing bound below can use $\mathcal D_K=\eta^2$. These are **manual derivations, not separately checked in Lean**. The spectral gap may deteriorate with dimension; no polynomial complexity in dimension and precision bit length is claimed.
 
 
 For the original rational trial $v\in V_N$, set $\widehat Bv=v-S(v)\widehat w$. Its coefficients remain rational and its tail moment is exactly zero. In the following estimate, $\mathcal D_K$ can be any applicable direction-error bound above. When $\chi\in\mathcal V$, the triangle inequality and $|S(v)|\le\sqrt{R(v)}$ give
