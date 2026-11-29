@@ -138,6 +138,33 @@ At $q=10$ and $R=e$, interval arithmetic gives $1.00582<e^{x_q}\sqrt{60q}<1.0058
 
 Before marching through the all-phase obstructions and conditional crossings, we anchor the chapter's two algebraic engines in Lean 4 kernel-verified theorems: the Lagrange–Gram sum-of-squares identity that turns every Cauchy–Schwarz defect and dual-projection bound into explicit nonnegativity, and the exact rational Ramanujan margin theorem on the norm-5 Lubotzky–Phillips–Sarnak (LPS) shell that certifies discrete spherical-sum spectral gaps without floating-point drift.
 
+::: {.example #ex-ou-ch04-gauge-gap-tolerance-switch title="How a higher mass floor changes the tolerance needed to close the gauge energy gap"}
+Use the [whole blocks of Chapter Five](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s03) in the continuous one-loop matching model, with equal heavy thermal traces at each mass and a common total trace of at most $9$. At $M_Z=91.1876\,\mathrm{GeV}$, vary $(\alpha_{\mathrm{em}}^{-1},\sin^2\theta_W,\alpha_s)$ independently across $[127.90,127.96]\times[0.23125,0.23133]\times[0.117,0.119]$. For each comparison energy, use one fixed spectrum and take the worst spread of the three inverse couplings over the box. The intrinsic lower bound on the spread is $B=12353975533/139230000000$. [The 250 TeV example](https://github.com/the-omega-institute/trureturing-books/issues/3903#issuecomment-7260619844)
+
+Write $t=\log(Q/M_Z)/(2\pi)$ and $f=\log(M_{\min}/M_Z)/(2\pi)$, with $250\,\mathrm{TeV}\le M_{\min}\le600\,\mathrm{TeV}$. At tolerance $B$, the two energy windows have facing endpoints
+
+$$
+\begin{aligned}
+a&=(w-U_0-f)/10,\\
+b&=2(V_0-2w+f)/69,
+\end{aligned}
+$$
+
+where $w=1137/156250$, $U_0=-13177527654743/278460000000$, and $V_0=5499638625023/34807500000$. Put $D=b-a$. Let $p,q$ be the hypercharge-minus-color and weak-minus-color readings at the center of the inputs, taking the midpoint in $\alpha_s^{-1}$. At tolerance $B$, $p$ is fixed at $p_*$ and the upper bound on $q$ is $q_+$. The weak-minus-hypercharge inequality has slack $S=9578509021/139230000000$ at $(p_*,q_+)$.
+
+In the gap $a\le t\le b$, write $d_p=p-p_*$ and $d_q=q-q_+$. At tolerance $B+\varepsilon$, the shifts satisfy $|d_p|\le\varepsilon$, $d_q\le\varepsilon$, and $d_q\le d_p+S+\varepsilon$. With at most one $L/R$ pair, the unshifted signed exposure exceeds capacity by $10(t-a)$. The shifts can reduce it by at most $2\varepsilon$ and at most $(5\varepsilon+3S)/4$. The required extra tolerance is therefore at least $E_1=\max\{5(t-a),\,8(t-a)-3S/5\}$. With two $L/R$ pairs, the trace budget allows at most one $H/C$ pair, whose capacity gives $E_2=(69/8)(b-t)$.
+
+Both bounds are attained. Use $(d_p,d_q)=(-E_1,\min(E_1,S))$ with one $L/R$ and two $H/C$ pairs, and $(d_p,d_q)=(E_2,E_2)$ with two $L/R$ and one $H/C$ pair. Rational arithmetic checks the capacities and every input corner in the two regions divided by $t=a+S/5$. The masses lie between the floor and comparison scale, and all three inverse couplings stay above $8$ along the flow.
+
+The least extra tolerance at each energy is $\min(E_1,E_2)$. Its unique peak occurs where the bounds meet, so the least extra tolerance that covers the entire gap is
+
+$$
+\varepsilon_*=\max\left\{\frac{345}{109}D,\ \frac{552}{133}D-\frac{207}{665}S\right\}.
+$$
+
+The weak-minus-hypercharge inequality becomes tight at the peak when $(345/109)D=S$. The switch mass satisfies $468799.6677139<M_{\min}/\mathrm{GeV}<468799.6677141$. Raising the floor from $250\,\mathrm{TeV}$ to $600\,\mathrm{TeV}$ raises the peak extra tolerance from $(0.02794487737078,0.02794487737079)$ to $(0.08982018308171,0.08982018308172)$. [Derivation and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/3909#issuecomment-7260798288)
+:::
+
 ::: {.theorem #thm-ou-ch04-lagrange-gram title="Lagrange–Gram Sum-of-Squares Identity" lean="D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity"}
 Let $\iota$ be any index type, $s \subseteq \iota$ a finite subset, and $u, v : \iota \to \mathbb{R}$ real-valued functions. Then the Cauchy–Schwarz defect equals the manifestly nonnegative double sum of wedge squares:
 
