@@ -832,6 +832,27 @@ $$
 
 Identical histories give this identity with $U=(1,-1)$, $V=(1,1)$ and $e=0$. Complementary histories give it with $U=(1,2)$, $V=(1,1/2)$ and $e=(2D+\lambda)/(5/2)$. A constant $x_j=c$ gives it with $U=(1,2)$, $V=(1,0)$ and $e=(D+\lambda c)/2$. Each kernel satisfies $I\preceq K\preceq2DI$ by row-sum bounds, has a path of length $n-2$, and yields the same zero transcript as $DI$. Thus $q$ readings allow at most $2^{q-1}-1$ usable histories. The derivation concerns the coordinate model with independently controlled diagonal shifts.
 
+**Probes when a shortest path omits at most $r$ vertices.** Fix a positive integer $r$ and assume the connected distance is $d\ge n-1-r$. Put $k=n-1-d$ in the connected case. The cofactor $F(x)=\det A(x)(A(x)^{-1})_{st}$ uses at most $2k$ shift bits. To see this, fix a shortest path. Every simple path crosses each distance layer from zero to $d$, so each vertex in a singleton layer lies on every path. The only shift bits that can occur in the cofactor come from the $k$ vertices outside the chosen path and the at most $k$ vertices on it with another vertex in the same layer. The path term on a shortest path's omitted set $Q$ contributes the single coefficient of $\prod_{i\in Q}x_i$. Chordlessness gives its magnitude at least $\lambda^k\kappa^d$.
+
+Use a binary covering array of strength $q=\min(2r,n-2)$, meaning that its rows realize every pattern on every $q$ columns. There are $A=2^q\binom{n-2}{q}$ requirements, and a uniform random row covers each with probability $2^{-q}$. The union bound gives $1+\lfloor\log(A)/[-\log(1-2^{-q})]\rfloor$ rows. Choosing each bit to maximize conditional expected coverage also constructs such an array in polynomial time for fixed $r$. On the at most $2k$ relevant columns the rows realize the mixed difference over $Q$, with the other relevant bits set to zero. This difference extracts the coefficient despite row-dependent shifts in the remaining columns. The determinant bound $(M+\lambda)^n$ gives the connected signal floor
+
+$$
+\min_{0\le k\le\min(r,n-2)}
+\frac{\lambda^k\kappa^{n-1-k}}{2^k(M+\lambda)^n}.
+$$
+
+The same half-signal threshold works with the corresponding absolute error bound. For fixed $r$, this uses $O_r(\log n)$ settings. The preceding long-path examples require logarithmically many readings even with exact deterministic adaptive queries.
+
+The dependence on $r$ can be improved by permitting partial coverage. For every assignment of the relevant bits outside the shortest path's omitted set $Q$, the mixed difference over $Q$ extracts the same top-degree coefficient. Each such fiber has at least one reading above the same signal floor. On $q$ columns this gives at least $H=2^{q-r}$ patterns with the required signal. It suffices to miss fewer than $H$ patterns on each $q$-set. A uniform random row hits any $H$ fixed patterns on those columns with probability $2^{-r}$. The union bound and conditional expectations yield
+
+$$
+1+\left\lfloor\frac{\log\binom{n-2}{q}+\log\binom{2^q}{H}}{-\log(1-2^{-r})}\right\rfloor
+$$
+
+preselected settings. For the complementary lower estimate, suppose $n\ge3r+1$. Any matching of $r$ pairs of nonports can be arranged into a chain of diamonds with opposite signs on the left hops of each pair, with both right hops set to one and all diagonals equal to six. The port distance is $n-1-r$ and $2I\preceq K\preceq10I$. Eliminating each pair gives a chain hop proportional to the difference of the two shifted inverse diagonals. A row gives a nonzero reading exactly if it separates every pair of the matching.
+
+On the all-zero transcript, take a uniformly random matching of $r-1$ pairs among the $N=n-2$ nonports. A fixed binary row separates every pair with probability at most $2^{1-r}\exp((r-1)/(N-2r+3))$. This follows by counting the ordered pairs across its two bit classes and maximizing their product at an equal split. Some matching is separated by at most this fraction of the algorithm's rows. On just these rows all $N-2r+2$ unused labels must have distinct histories, since equal histories give a final cancelling pair. The resulting adaptive lower bound is $2^{r-1}\exp(-(r-1)/(N-2r+3))\lceil\log_2(N-2r+2)\rceil$ readings.
+
 ### 9.4.3 Non-Liftable $G_6$ Triality Cancellation and the Exact Character Criterion for the $c = g_L^\dagger g_D$ Fork {#sec-ou-ch09-nonliftable-b3-and-character-fork}
 
 To sharpen the background assumptions behind Section 9.3–9.4's discrete anomaly tests and orthogonal-current branch (tracking issue `#2375`), independent verification establishes two exact structural theorems:
