@@ -168,6 +168,10 @@ Divide the residues by $z+1/2$ and $z-1/2$, respectively, and add. At $z=1$ both
 
 The full response has residue $B^*P_tB$ at each pole, where $P_t$ is the hidden spectral projection there. The eigenspaces at different poles are orthogonal, and each has dimension at least the rank of its residue. Conversely, each positive diagonal entry needs just one hidden state at its pole, with coupling given by the square root of that entry. The minimum hidden dimensions are therefore $1+1=2$ and $2+2=4$. Both total residue traces are $13/96$, so each full matrix has norm at most $1/2+\sqrt{13/96}<1$.
 
+Recording the determinant alone can conceal an active pole even across the entire exterior range. Take $A=0$ and $m=1/16$. In one response, port one has a pole at zero with residue $m$, and port two has poles at $\pm1/2$ with residue $m/2$ each. In a second response, port one has only the pole $-1/2$ and port two only $1/2$, each with residue $m$. Both have total residue $mI_2$, so the coupling norm in either diagonal realization is $\sqrt m=1/4$ and the full block norm is at most $3/4$. The active residues all have rank one at distinct poles, so the minimum hidden dimensions for the full responses are three and two.
+
+The second-port entry of the three-state response is $mz/((z+1/2)(z-1/2))$. Its zero at the middle pole cancels the first-port factor $1/z$ in the determinant. The two-state response has the same determinant $m^2/((z+1/2)(z-1/2))$ for every $z\ge1$. A single trace measurement separates these models at any such frequency. The three-state trace minus the two-state trace is $-m/(4z(z+1/2)(z-1/2))$, giving $-1/48$ at $z=1$.
+
 When only the readings are given, we must also decide whether such a realization exists. Write $G$ for the block matrix above, $C=M_0-M_2$ and $D_1=M_0-M_1$. First check that the three moments are self-adjoint, $G\succeq0$, $C\succeq0$ and $\ker C=\ker M_0$. The last two tests follow from $C=Y^*(I-H^2)Y$. Let $C^\dagger$ invert $C$ on its range and vanish on its kernel. On the full visible space the two endpoint conditions are
 
 $$
