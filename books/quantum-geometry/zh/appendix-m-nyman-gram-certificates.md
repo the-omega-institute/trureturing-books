@@ -613,6 +613,54 @@ $$
 
 确实，截断项至多 $2\mathcal F_KB^2/(g^2M^2)$，而锚点项至多 $2\mathcal E_K^{\mathrm{box}}$。原有 $c_P<\eta^2$ 已保证这个严格余量，也可直接检验更宽松的盒条件。$\mathcal F_K=0$ 时初始检查即可成功；所有候选仍精确满足 $a^{\top}r_M=1$。
 
+坐标盒还会丢掉锚点计算本身的相关性：同一个对数误差沿整个向量 $v_j$ 传播，不能在各坐标分别选择符号。为保留这种信息，固定独立于 Gram 截断 $M$ 的锚点截断 $J\ge2$，并取有理数 $m_j,h_j$，满足 $h_j\ge0$ 和 $|\log((j+1)/j)-m_j|\le h_j$。后文的正项级数给出这些区间。记 $n=K-1$、$r=J-1+n$，定义
+
+$$
+\begin{aligned}
+\widehat q
+ &=\sum_{j=1}^{J-1}v_j\left(m_j-\frac1{j+1}\right)
+      +\frac\beta{2J},\\
+U&=\begin{bmatrix}h_1v_1&\cdots&h_{J-1}v_{J-1}
+                   &\operatorname{diag}(\beta/(2J))\end{bmatrix},\\
+\mathcal Z&=\{Ux:x\in\mathbb R^r,\ |x|\le\mathbf1\},&
+\varepsilon&=|U|\mathbf1.
+\end{aligned}
+$$
+
+这里 $U\in\mathbb Q^{n\times r}$；$|U|$ 逐项取绝对值。锚点级数的遗漏向量 $Q_J$ 满足 $0\le Q_J\le\beta/J$，所以减去其中点 $\beta/(2J)$ 后，由 $U$ 的最后 $n$ 列包住。每个保留对数的误差由其对应的一列包住，故 $q-\widehat q\in\mathcal Z\subseteq\{e:|e|\le\varepsilon\}$。集合 $\mathcal Z$ 是线段和，称为 zonotope。它保留了这些对数误差的共享方向；没有断言其中每一点都能由实际对数和遗漏尾部实现。若仍需 $\varepsilon\le\beta/P$，先取 $J\ge P$，再使 $h_j\le1/[2P(J-1)]$ 即可，因为 $v_j\le\beta$。
+
+在整个 Gram 更新过程中固定 $J,m_j,h_j,\widehat q,U$。相同的坐标凸性论证现在作用于生成元参数，给出
+
+$$
+\begin{aligned}
+\mathcal E_M^{\mathrm{corr}}
+ &=\max_{\sigma\in\{-1,1\}^r}
+       (U\sigma)^{\top}\mathsf J_M(U\sigma)
+   =\max_{e\in\mathcal Z}e^{\top}\mathsf J_Me,\\
+(q-\widehat q)^{\top}A^{-1}(q-\widehat q)
+ &\le\mathcal E_M^{\mathrm{corr}}\le\mathcal E_M^{\mathrm{box}},&
+\mathcal E_{M+1}^{\mathrm{corr}}&\le\mathcal E_M^{\mathrm{corr}},\\
+\mathcal E_M^{\mathrm{corr}}
+ &\downarrow\max_{e\in\mathcal Z}e^{\top}A^{-1}e.
+\end{aligned}
+$$
+
+确实，正半定二次型对每个生成元参数都是凸函数，其最大值可取在参数盒的符号顶点；$U$ 无需满秩，零列也适用。集合包含关系给出盒比较，逆矩阵序给出每个顶点值的单调性，有限个顶点值与 $A_M^{-1}\to A^{-1}$ 给出极限。故在上述逆能量证书中用 $\mathcal E_M^{\mathrm{corr}}$ 替换锚点项 $\mathcal E_M^{\mathrm{box}}$，保留相应的误差界、单调性与严格余量下的有限停止论证。这些最大值均为有理数，但枚举 $2^r$ 个生成元符号可能比枚举坐标盒顶点更昂贵；此处没有多项式复杂度断言。若改变锚点或逐项截取其中点，须重新构造误差集合。
+
+改进可发生在实际 Nyman 数据上。取 $K=3$、$J=2$；正项级数的一项截断给出 $2/3\le\log2\le25/36$，故取 $m_1=49/72$、$h_1=1/72$，得到
+
+$$
+\begin{aligned}
+\widehat q&=\begin{pmatrix}31/144\\49/216\end{pmatrix},&
+U&=\begin{pmatrix}1/144&1/8&0\\1/216&0&1/6\end{pmatrix},&
+\varepsilon&=\begin{pmatrix}19/144\\37/216\end{pmatrix},\\
+\mathcal E_4^{\mathrm{corr}}&=\frac{2401}{2976}
+ <\frac{7691}{8928}=\mathcal E_4^{\mathrm{box}}.
+\end{aligned}
+$$
+
+这里的盒使用同一个中点与 $\varepsilon$，且 $\varepsilon\le\beta/3$。代入下文列出的实际 $\mathsf J_4$，共享对数的 $8$ 个生成元符号中，$(1,1,-1)$ 给出最大值；坐标盒的最大值在相反符号处取得，二者相差 $61/1116$。这个严格比较是两个认证误差集合的比较，没有确定未知的实际锚点误差，也不构造达到锐常数的原始试探序列。以上相关包络均为**手工推导，未另经 Lean 核验**。
+
 实际 $K=3,M=4$ 时，由留数阶梯矩阵可精确算得 $\mathsf J_4=\frac1{31}\begin{pmatrix}336&-216\\-216&378\end{pmatrix}$。取 $\varepsilon=(1/2,2/3)^{\top}/P$，最大值在相反符号处取得，给出 $\mathcal E_4^{\mathrm{box}}=396/(31P^2)$，严格小于标量界 $\min\{24,714/31\}B/P^2=2975/(186P^2)$。这里矩阵来自实际 Nyman 基；计算没有把未知的实际锚点误差当作有理数。这些盒上界与停止结论均为**手工推导，未另经 Lean 核验**。
 
 **消去固定误差盒的二倍放大。** 上述极限中的因子 $2$ 来自把两个残差直接作平方和估计。保留 $A=A_M+R_M$ 的分解，可以将锚点误差与遗漏能量分开而不放大。令 $\delta=q-\widehat q$、$z=A^{-1}(\delta+R_My_M)$。直接展开两个非负平方，得
