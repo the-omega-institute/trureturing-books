@@ -359,7 +359,13 @@ Translating the window by $u$ affects only the zeros within $|u|$ of its two end
 
 Restoring the sharp cutoff in the integral against the gamma density $\bigl(\operatorname{Re}(\Gamma^\prime/\Gamma)(1/4+it/2)-\log\pi\bigr)/(2\pi)$ costs $O(\log T/B)$. For $t\ge 1$ this density is $\log(t/(2\pi))/(2\pi)+O(t^{-2})$. Integration by parts gives the displayed endpoint term with an $O_\lambda(1)$ error, since the remaining oscillatory integral $\int_1^T e^{i\lambda t}\,dt/t$ is bounded. Taking $B=\log\log T$, the errors combine to give the stated remainder. Thus $|S_\lambda(T)|/\log T$ tends to $1/(2\pi|\lambda|)$ for the fixed mode. [NIST DLMF, Eq. 5.11.2](https://dlmf.nist.gov/5.11.E2)
 
-The same smooth kernel gives a joint fluctuation calculation for the two endpoint counts (direct derivation, `ARGUED`). Set $q=\log 2$, $B=(\log K)/20$, $U_k=2\pi(k+\alpha)/q$ with $\alpha=\pm1/3$, and $A_c(k)=\sum_{\gamma>0}m_\gamma\,\operatorname{sinc}^4(B(\gamma-cU_k)/4)$ for $c=1,2$, sampling $K\le k\le2K$ uniformly. If $P$ is the density of the sum of four independent uniform variables on $[-1/4,1/4]$, then $\widehat F(v)=2\pi P(v)$ for $F(x)=\operatorname{sinc}^4(x/4)$, $P(0)=4/3$, and $2\int_0^1xP(x)^2\,dx=103/630$. The base-2 terms are constant on the block and disappear after centering. The surviving cross terms satisfy $m=n^2$ for odd prime powers, so
+Assume classical RH and write $\operatorname{sinc}(x)=\sin(x)/x$ with $\operatorname{sinc}(0)=1$. The same smooth kernel gives a joint fluctuation calculation for the two endpoint counts (direct derivation, `ARGUED`). Set $q=\log 2$, $B=(\log K)/20$, $U_k=2\pi(k+\alpha)/q$ with $\alpha=\pm1/3$, and $A_c(k)=\sum_{\gamma>0}m_\gamma\,\operatorname{sinc}^4(B(\gamma-cU_k)/4)$ for $c=1,2$, sampling $K\le k\le2K$ uniformly. If $P$ is the density of the sum of four independent uniform variables on $[-1/4,1/4]$, then $\widehat F(v)=2\pi P(v)$ for $F(x)=\operatorname{sinc}^4(x/4)$, $P(0)=4/3$, and $2\int_0^1xP(x)^2\,dx=103/630$. In the uncentered $B A_c(k)$ the powers of two contribute
+
+$$
+D_{c,B}=-2q\sum_{1\le \ell\le B/q}2^{-\ell/2}P(\ell q/B)\cos(2\pi c\ell\alpha).
+$$
+
+This term is independent of $k$ on the block, tends to $0.7148279744\ldots$, and cancels on subtracting the block mean. In the covariance below, the first term is the variance of the smooth-density trend $\tfrac43\log(k/K)$. The second comes from the odd prime-power resonance $m=n^2$.
 
 $$
 \begin{aligned}
@@ -368,7 +374,7 @@ $$
 \end{aligned}
 $$
 
-and $\operatorname{Var}_K(A_2-A_1)\to103/315$. [Derivation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263074618)
+and $\operatorname{Var}_K(A_2-A_1)\to103/315$. [Derivation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263074618) · [Dyadic term before centering](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264116977)
 
 Reflection across the critical line gives a direct way to compare the weighted and unweighted sums. Fix $X=e^\lambda>1$ with $\Lambda(X)=0$, write $\rho=\beta+i\gamma$ and $\delta_\rho=\beta-1/2$, and let $W_\lambda(T)=\sum_{0<\gamma\le T}X^{\rho-1/2}$. Pairing $\delta_\rho$ with $-\delta_\rho$ at the same ordinate, with multiplicity, gives
 

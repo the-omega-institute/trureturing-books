@@ -359,7 +359,13 @@ $$
 
 对显式公式中的伽马密度 $\bigl(\operatorname{Re}(\Gamma^\prime/\Gamma)(1/4+it/2)-\log\pi\bigr)/(2\pi)$ 同样恢复硬截断，误差为 $O(\log T/B)$。在 $t\ge 1$ 时该密度为 $\log(t/(2\pi))/(2\pi)+O(t^{-2})$。分部积分给出上式中的端点项及 $O_\lambda(1)$。剩余的振荡积分 $\int_1^T e^{i\lambda t}\,dt/t$ 一致有界。取 $B=\log\log T$，各项误差合并即得所示余项。因此固定模态的 $|S_\lambda(T)|/\log T$ 收敛到 $1/(2\pi|\lambda|)$。[NIST DLMF，式 5.11.2](https://dlmf.nist.gov/5.11.E2)
 
-在同一平滑核下，两个端点读数的共同波动也能由素幂频率直接算出（手工推导，`ARGUED`）。令 $q=\log2$、$B=(\log K)/20$、$U_k=2\pi(k+\alpha)/q$，其中 $\alpha=\pm1/3$，并在 $K\le k\le2K$ 上均匀取样，定义 $A_c(k)=\sum_{\gamma>0}m_\gamma\operatorname{sinc}^4(B(\gamma-cU_k)/4)$。若 $P$ 是四个独立 $[-1/4,1/4]$ 均匀变量之和的密度，则 $P(0)=4/3$ 且 $2\int_0^1xP(x)^2\,dx=103/630$。二进素幂项在区块上为常数，中心化后消失；剩余交叉项恰由 $m=n^2$ 的奇素幂匹配产生。
+假设经典黎曼猜想，取 $\operatorname{sinc}(x)=\sin(x)/x$ 且 $\operatorname{sinc}(0)=1$。在同一平滑核下，两个端点 $c=1,2$ 的读数共有的波动可由素幂频率算出（手工推导，`ARGUED`）。令 $q=\log2$、$B=(\log K)/20$、$U_k=2\pi(k+\alpha)/q$，其中 $\alpha=\pm1/3$，并在 $K\le k\le2K$ 上均匀取样，定义 $A_c(k)=\sum_{\gamma>0}m_\gamma\operatorname{sinc}^4(B(\gamma-cU_k)/4)$。若 $P$ 是四个独立 $[-1/4,1/4]$ 均匀变量之和的密度，则 $P(0)=4/3$ 且 $2\int_0^1xP(x)^2\,dx=103/630$。在未中心化的 $B A_c(k)$ 中，二进素幂贡献
+
+$$
+D_{c,B}=-2q\sum_{1\le \ell\le B/q}2^{-\ell/2}P(\ell q/B)\cos(2\pi c\ell\alpha).
+$$
+
+它在同一区块上与 $k$ 无关，趋于 $0.7148279744\ldots$，减去区块均值时恰好消去。下式协方差的第一项来自光滑密度中 $\tfrac43\log(k/K)$ 的方差，第二项来自奇素幂的频率重合 $m=n^2$。
 
 $$
 \begin{aligned}
@@ -368,7 +374,7 @@ $$
 \end{aligned}
 $$
 
-并且 $\operatorname{Var}_K(A_2-A_1)\to103/315$。[推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263074618)
+并且 $\operatorname{Var}_K(A_2-A_1)\to103/315$。[推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263074618) · [未中心化的二进素幂项](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264116977)
 
 同一个端点项在无权和与带权和中的差别，可以从临界线反射直接读出。固定 $X=e^\lambda>1$ 且 $\Lambda(X)=0$，记 $\rho=\beta+i\gamma$，$\delta_\rho=\beta-1/2$，并将带权和记作 $W_\lambda(T)=\sum_{0<\gamma\le T}X^{\rho-1/2}$。按重数配对同高的 $\delta_\rho$ 与 $-\delta_\rho$，得到
 
