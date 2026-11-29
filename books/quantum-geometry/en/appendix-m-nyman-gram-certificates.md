@@ -419,7 +419,51 @@ This congruence does not require $R_M$ and $A_M$ to commute. Now use $q+Ay=(q-\w
 
 Because $\theta_M^2/(1+\theta_M)\le\min\{\theta_M^2,\theta_M\}$, the bound is quadratic when the omitted energy is small relative to the spectral gap and linear for coarse cutoffs. The budget uses the computed value $\mathcal F_M$ directly; if a rational check gives $\mathcal F_M\le4$, the truncation term is at most $8\theta_M^2/(1+\theta_M)$. In the one-dimensional abstract model $A_M=g$, $R_M=g\theta_M$, the matrix inequality is an equality. This establishes sharpness of that matrix estimate without asserting equality for actual Nyman data. The balancing budget can take $\mathcal D_K=\mathcal D_K^{\mathrm{pos}}$ directly. These are still **manual derivations, not separately checked in Lean**.
 
-The **restricted spectral-gap test** above is logarithm-free. The anchor cross-moment in the stationarity equation still needs an enclosure: for $q=Z^{\top}H_0e_1$, cellwise integration gives
+**Cellwise updates and a monotone stopping certificate.** The positive-energy budget allows the computed energy to determine the cutoff. Fix $K,g,P$ and the same rational vector $\widehat q$ satisfying the enclosure above. As the integer $M\ge K$ varies, write the finite solution and normalized coefficients as $y_M=-A_M^{-1}\widehat q$ and $r_M=e_1+Zy_M$. Each additional cell adds one positive semidefinite matrix of rank at most one to the Gram matrix. Put
+
+$$
+\begin{aligned}
+\omega_M&=\frac1{M(M+1)},& \mathsf J_M&=A_M^{-1},&
+\ell_M&=v_M^{\top}\mathsf J_Mv_M\ge0,\\
+A_{M+1}&=A_M+\omega_Mv_Mv_M^{\top},\\
+\mathsf J_{M+1}&=\mathsf J_M-
+ \frac{\omega_M\mathsf J_Mv_Mv_M^{\top}\mathsf J_M}{1+\omega_M\ell_M},\\
+y_{M+1}&=y_M-
+ \frac{\omega_M(v_M^{\top}y_M)\mathsf J_Mv_M}{1+\omega_M\ell_M},\\
+\mathcal F_{M+1}&=\mathcal F_M-
+ \frac{\omega_M(v_M^{\top}y_M)^2}{1+\omega_M\ell_M}.
+\end{aligned}
+$$
+
+Multiplying the proposed inverse by $A_{M+1}$ gives the identity matrix. Its denominator is at least $1$, so no additional invertibility test is needed. Right multiplication by $-\widehat q$ gives the solution update, and the quadratic form at $\widehat q$ gives the energy update. Thus, after one exact rational factorization of $A_K$, all updates use rational arithmetic, with $0\le\mathcal F_{M+1}\le\mathcal F_M\le\mathcal F_K$. The formulas also apply when $v_M=0$. Define
+
+$$
+\begin{aligned}
+c_P&=\frac{2B}{gP^2},&
+\mathcal U_M&=\frac{2\mathcal F_M\theta_M^2}{1+\theta_M}+c_P,\\
+\|Tr_M-w_*\|_2^2&\le\mathcal U_M,&
+\mathcal U_{M+1}&\le\mathcal U_M,&
+\lim_{M\to\infty}\mathcal U_M&=c_P.
+\end{aligned}
+$$
+
+The error bound is the preceding $\mathcal D_K^{\mathrm{pos}}$. Monotonicity follows because both nonnegative factors $\mathcal F_M$ and $\theta_M^2/(1+\theta_M)$ are nonincreasing. The limit follows from $\mathcal F_M\le\mathcal F_K<\infty$ and $\theta_M\to0$. Keeping the anchor approximation fixed is a hypothesis of the energy-decrease argument; changing $\widehat q$ requires a fresh certificate.
+
+For a rational tolerance $\eta>0$, first choose an integer $P\ge1$ with $c_P<\eta^2$, then generate and fix $\widehat q$ by the finite enclosure procedure below. Start at $M=K$, update, and stop when $\mathcal U_M\le\eta^2$. This rational comparison succeeds after finitely many steps: with $\Delta=\eta^2-c_P>0$,
+
+$$
+\begin{aligned}
+0\le\mathcal U_M-c_P
+ &\le\frac{2\mathcal F_KB^2}{g^2M^2},\\
+M\ge K,\qquad
+M^2&\ge\frac{2\mathcal F_KB^2}{g^2\Delta}
+\quad\Longrightarrow\quad\mathcal U_M\le\eta^2.
+\end{aligned}
+$$
+
+If $\mathcal F_K=0$, the initial check already succeeds. Every candidate retains $a^{\top}r_M=1$, and the balancing bound can use $\mathcal D_K=\mathcal U_M$ at termination. The computable upper bound decreases; no monotonicity of the actual error or equality with that bound is asserted. This cellwise algorithm supplies no polynomial complexity in the precision bit length; the periodic-summation construction below addresses that separately. The updates and stopping argument are **manual derivations, not separately checked in Lean**.
+
+The **restricted spectral-gap test** and the updates after fixing the anchor are logarithm-free. The anchor cross-moment in the stationarity equation still needs an enclosure: for $q=Z^{\top}H_0e_1$, cellwise integration gives
 
 $$
 \begin{aligned}

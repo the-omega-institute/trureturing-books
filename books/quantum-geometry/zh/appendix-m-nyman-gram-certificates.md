@@ -419,7 +419,51 @@ $$
 
 因 $\theta_M^2/(1+\theta_M)\le\min\{\theta_M^2,\theta_M\}$，遗漏能量相对谱隙小时得到二次界，粗截断时则得到线性界。预算直接使用实际计算的 $\mathcal F_M$；若有理检验给出 $\mathcal F_M\le4$，截断项便至多 $8\theta_M^2/(1+\theta_M)$。比如在一维抽象模型 $A_M=g$、$R_M=g\theta_M$ 中，上述矩阵不等式取等号；这只说明该矩阵估计的锐性，并不声称实际 Nyman 数据取等。配平误差预算可直接取 $\mathcal D_K=\mathcal D_K^{\mathrm{pos}}$。这些仍是**手工推导，未另经 Lean 核验**。
 
-上述**受限谱隙检验**无须对数。驻点方程中的锚点交叉矩仍须包络：对 $q=Z^{\top}H_0e_1$，逐区间积分给出
+**逐区间更新与单调停止证书。** 这个正性预算允许根据已经算出的能量选择截断位置。固定 $K,g,P$ 及同一个满足上述包络的有理向量 $\widehat q$，随整数 $M\ge K$ 变化，将有限解与归一化系数写为 $y_M=-A_M^{-1}\widehat q$、$r_M=e_1+Zy_M$。每增加一个区间，只给 Gram 矩阵添上一项秩至多一的半正定矩阵。记
+
+$$
+\begin{aligned}
+\omega_M&=\frac1{M(M+1)},& \mathsf J_M&=A_M^{-1},&
+\ell_M&=v_M^{\top}\mathsf J_Mv_M\ge0,\\
+A_{M+1}&=A_M+\omega_Mv_Mv_M^{\top},\\
+\mathsf J_{M+1}&=\mathsf J_M-
+ \frac{\omega_M\mathsf J_Mv_Mv_M^{\top}\mathsf J_M}{1+\omega_M\ell_M},\\
+y_{M+1}&=y_M-
+ \frac{\omega_M(v_M^{\top}y_M)\mathsf J_Mv_M}{1+\omega_M\ell_M},\\
+\mathcal F_{M+1}&=\mathcal F_M-
+ \frac{\omega_M(v_M^{\top}y_M)^2}{1+\omega_M\ell_M}.
+\end{aligned}
+$$
+
+将逆矩阵候选式乘以 $A_{M+1}$ 即得到单位阵；分母至少为 $1$，无需额外的可逆性检验。右乘 $-\widehat q$ 得到解的更新式，再取 $\widehat q$ 的二次型得到能量更新式。因此一次精确有理分解 $A_K$ 后，所有更新只需有理运算，且 $0\le\mathcal F_{M+1}\le\mathcal F_M\le\mathcal F_K$；当 $v_M=0$ 时公式仍成立。令
+
+$$
+\begin{aligned}
+c_P&=\frac{2B}{gP^2},&
+\mathcal U_M&=\frac{2\mathcal F_M\theta_M^2}{1+\theta_M}+c_P,\\
+\|Tr_M-w_*\|_2^2&\le\mathcal U_M,&
+\mathcal U_{M+1}&\le\mathcal U_M,&
+\lim_{M\to\infty}\mathcal U_M&=c_P.
+\end{aligned}
+$$
+
+误差界就是前面的 $\mathcal D_K^{\mathrm{pos}}$。单调性来自两个非负因子 $\mathcal F_M$ 与 $\theta_M^2/(1+\theta_M)$ 均非增；极限则由 $\mathcal F_M\le\mathcal F_K<\infty$ 与 $\theta_M\to0$ 得到。固定锚点近似是能量递减论证的前提；更换 $\widehat q$ 时必须重新计算证书。
+
+给定有理容差 $\eta>0$，先选整数 $P\ge1$ 使 $c_P<\eta^2$，再用下文的有限包络过程生成并固定 $\widehat q$。从 $M=K$ 开始更新，在 $\mathcal U_M\le\eta^2$ 时停止。这个有理比较必在有限步内成功：记 $\Delta=\eta^2-c_P>0$，则
+
+$$
+\begin{aligned}
+0\le\mathcal U_M-c_P
+ &\le\frac{2\mathcal F_KB^2}{g^2M^2},\\
+M\ge K,\qquad
+M^2&\ge\frac{2\mathcal F_KB^2}{g^2\Delta}
+\quad\Longrightarrow\quad\mathcal U_M\le\eta^2.
+\end{aligned}
+$$
+
+若 $\mathcal F_K=0$，初始检查已经成功。每个候选始终满足 $a^{\top}r_M=1$，停止时可在配平界中取 $\mathcal D_K=\mathcal U_M$。递减的是可核算的上界；没有断言实际误差单调或等于该上界。这个逐区间算法没有给出关于精度位数的多项式复杂度，后文的按周期求和构造另行处理该问题。更新与停止论证均为**手工推导，未另经 Lean 核验**。
+
+上述**受限谱隙检验**与固定锚点后的更新无须对数。驻点方程中的锚点交叉矩仍须包络：对 $q=Z^{\top}H_0e_1$，逐区间积分给出
 
 $$
 \begin{aligned}
