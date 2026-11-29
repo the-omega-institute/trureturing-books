@@ -170,6 +170,12 @@ $$
 
 **显式陆道和估计与有限高度界（PROVED / CERT）。** 第 C.1 节的误差在 $x>1$、$T\ge2$ 时小于 $216x\log^2(3xT)+180\log(2T)/\log x$。总零点估计与稀疏频带上界在 RH 下给出 $1\le T\le\exp(51)$ 上的 $|A_W(T)-cm(T)|<2.5T$，傅里叶区间采用陆道和估计的备用系数 $10^4$ 时亦成立。衔接有限高度与渐近区间的显式估计仍为 OPEN。 [#3645](https://github.com/the-omega-institute/trureturing-books/issues/3645#issuecomment-7256352925)
 
+同时消去前三个奇次谐波的带权差项，仍可留下超过四分之一的锐阈值读数（有限合成谱，`CERT`）。取双钟差 $\lambda=\theta_{804}-\theta_{724}$，令 $P=2\pi/\lambda$。在右闭窗 $(P,2P]$ 内，只在高度 $2P$ 和 $3P/2$ 放置镜像对。每对的实部为 $1/2\pm\delta_j$，其中 $\cosh(\lambda\delta_j)=x_j=1+j/32768$，$1\le j\le9$。由 $\cos\theta_{804}>1/2$ 可知两角之间 $\sin\theta<7/8$，所以 $\lambda>(80/1734)(8/7)$。这个下界给出 $\cosh(\lambda/2)\ge 1+\lambda^2/8>x_9$，九个偏移均在 $(0,1/2)$ 内。
+
+令 $n_j$ 为两高度在偏移 $\delta_j$ 处的镜像对数之差，高处计正，低处计负。两高度的总对数相等，两处在每个奇次谐波上的相位分别为 $+1$ 和 $-1$。《OMEGA 数学》§5.4 的切比雪夫递推给出 $\cosh(m\lambda\delta_j)=T_m(x_j)$，故窗内在 $\lambda,3\lambda,5\lambda$ 的带权差项抵消与总对数相等，合起来恰是次数 $0,1,3,5$ 的有符号矩都为零。[切比雪夫递推](https://github.com/the-omega-institute/trureturing-books/blob/c443a6569b412f043587ae69ac5ba629723496d4/books/omega-math/zh/ch05-rational-cayley-rotations.md#thm-ch05-chebyshev-heap-recurrence)
+
+在非空窗内用严格阈值 $\delta>\delta_4$，将右侧零点的 $e^{i\lambda\gamma}$ 之和的绝对值除以镜像对总数，所得最大值为 $10741514625/37594727653$，严格介于 $0.2857186444$ 与 $0.2857186445$ 之间。令 $f_j=\mathbf{1}_{j>4}$。证书在 $1,x,x^3,x^5$ 的张成空间中给出一个多项式 $p$，使九点上的 $|f_j-p(x_j)|$ 均不超过该分数。零矩条件允许在分子 $\left|\sum_j n_j f_j\right|$ 内减去 $\sum_j n_j p(x_j)$，而对数之和至少为 $\sum_j|n_j|$，即得上界。取支撑在 $j=2,4,5,7,9$ 的整数配置，使各占用点的误差恰好取界且符号与 $n_j$ 相同，便达到上界。这个分数刻画固定九点网格和两高度上的有限模型。[整数配置、对偶系数与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7252159013)
+
 ## C.3 半径趋零的两钟相位窗 {#sec-ou-appc-shrinking-windows}
 
 **手工推导（ARGUED）。** 设 $D$ 是归一化两钟环面上一个圆盘、正方形或菱形，由固定形状缩放 $r$ 倍再平移得到。令 $L=\log T$、$n=\lfloor\kappa L\rfloor$，其中 $\kappa>0$ 固定且充分小。对充分小的 $r$ 且 $r\ge 1/n$，有
