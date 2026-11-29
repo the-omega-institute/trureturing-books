@@ -444,6 +444,28 @@ To align the two conjugate pairs of squared-mass matrices by a common unitary, o
 
 Replacing the fixed coefficient along this conjugate path by $a=\varepsilon/2+\tau\varepsilon^3$ lets us choose the limiting normal phase of the minimizing unitary. Modulo an overall phase, write the minimizer as $Q(K)\operatorname{diag}(1,1,\lambda)$, where $Q$ is the Cayley transform and $K$ lies in the seven-dimensional real Hilbert–Schmidt orthogonal complement of the Lie algebra of the endpoint stabilizer. Then $\lambda$ is the phase of the normal relative to the top–bottom plane. Set $p=29/12-4\tau$ and $q_0=40/9$. For each fixed real $\tau$, the normal phase is $-(p+iq_0)/\sqrt{p^2+q_0^2}+O(\varepsilon^2)$ as $\varepsilon\downarrow0$. Each point $x+iy$ on the open lower semicircle occurs for exactly one parameter, $\tau=29/48-(10/9)x/y$. For example, $\tau=23/16$ gives $(3-4i)/5$. [Phase inversion and cancellation at order seven](https://github.com/the-omega-institute/trureturing-books/issues/3433#issuecomment-7252218535)
 
+When both light gaps close, the phase of the optimal alignment also moves with the gap. Keep $t,v,n,b,s$ and now use $a=\varepsilon/2+(29/48)\varepsilon^3$, $c=(v+an)/\sqrt{1+a^2}$, $A=P_t+\varepsilon P_c$ and $B_\pm=P_b+(\varepsilon/2)P_{Cs\pm iSn}$, where $C,S$ are the cosine and sine with Cayley coordinate $\varepsilon/2$. Both squared-mass matrices now have rank one at the endpoint. Once the gaps open, all nine CKM squared moduli still agree and the signed quartets have leading terms $\mp(18/125)\varepsilon^2$.
+
+Minimize $F(U)=\|A-UAU^*\|_{\mathrm{HS}}^2+\|B_+-UB_-U^*\|_{\mathrm{HS}}^2$ over all common unitaries $U$. After removing the common scalar phase, write a minimizer near the endpoint stabilizer as $U=\exp(K)\operatorname{diag}(1,1,\lambda)$ with the skew-Hermitian generator $K$ orthogonal to the stabilizer Lie algebra. For sufficiently small positive $\varepsilon$, the optimal normal phase and squared distance satisfy
+
+$$
+\begin{aligned}
+\lambda_*&=-i\exp\!\left(i\left[\frac{12199}{7680}\varepsilon^2-\frac{459}{640}\varepsilon^3+O(\varepsilon^4)\right]\right),\\
+\min_U F(U)&=2\varepsilon^4-\frac{175}{18}\varepsilon^6+\frac{90443}{1296}\varepsilon^8
+-\frac{3721}{384}\varepsilon^9+O(\varepsilon^{10}).
+\end{aligned}
+$$
+
+The heavy gaps confine every minimizer near the endpoint stabilizer. The residual at the stabilizer is orthogonal to the commutator with the heavy projection in each sector. Comparing the squared costs gives $K=O(\varepsilon^3)$. In the scaled variable $K/\varepsilon^3$, the sixth-order coefficient has a positive definite transverse quadratic form, so its stationary point extends analytically in phase and scale. The leading generator on this branch mixes only the top–bottom plane and its normal. At order seven, the product of two such off-diagonal blocks gives a block-diagonal term orthogonal to the leading residual. The remaining cross terms vanish by orthogonality of the heavy and light lines within each sector. Completing the square for the in-plane correction gives an eighth-order angular derivative of $-12199/1728$ at $\delta=0$ in $\lambda=-ie^{i\delta}$. The sixth-order angular curvature there is $40/9$, so the stationary equation gives the stated quadratic phase shift. An exact replay using the Cayley closure identity of *OMEGA Mathematics*, §5.1, gives a lower cost at $\varepsilon=1/64$ for the rational unitary trial with the predicted shift than for the trials at zero shift and its reflection.
+
+The ninth-order term requires the first two terms of the transverse generator. The first stationary equation cancels the coefficient of the second transverse correction. Splitting the top–bottom plane from its normal leaves a mixed double commutator of the heavy projection with the two transverse terms in the ninth-order inner products. For $\lambda=x+iy$ the ninth-order coefficient on the unit circle is
+
+$$
+\frac{23}{8}x-\frac{5}{16}xy-\frac{123}{128}y^2+\frac{205}{48}y-\frac{107}{24}.
+$$
+
+Its value at $-i$ is $-3721/384$, and its derivative with respect to $\delta$ is $51/16$. The negative of this derivative divided by the angular curvature gives the cubic phase shift. Centering on the quadratic prediction, compare rational Cayley trials whose additional angle shifts have leading terms $\pm\varepsilon^3$. The cost difference divided by $2\varepsilon^{12}$ is in $[2.621,2.622)$ at $\varepsilon=1/64$ and $[2.904,2.905)$ at $\varepsilon=1/128$, approaching the derivative $51/16$.
+
 **Tenth-order distance by hand derivation and exact rational arithmetic (ARGUED / NUM).** Now close both light gaps. Keep $t,v,n,b,s$ from the preceding example and set $a=\varepsilon/2+(29/48)\varepsilon^3$, $c=(v+an)/\sqrt{1+a^2}$, $A=P_t+\varepsilon P_c$, and $B_\pm=P_b+(\varepsilon/2)P_{Cs\pm iSn}$, where $C,S$ use Cayley coordinate $\varepsilon/2$. The CKM squared moduli still agree entry by entry, and the signed quartets have leading terms $\mp(18/125)\varepsilon^2$. Define the common-unitary alignment cost $F(U)=\|A-UAU^*\|_{\mathrm{HS}}^2+\|B_+-UB_-U^*\|_{\mathrm{HS}}^2$.
 
 For sufficiently small positive $\varepsilon$, the optimal normal phase and squared distance are

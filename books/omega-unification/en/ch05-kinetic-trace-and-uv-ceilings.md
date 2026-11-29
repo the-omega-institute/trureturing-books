@@ -150,7 +150,7 @@ Three sharp structural consequences follow immediately from [@def-ou-ch05-kineti
 
    With errors in the readings, the spacing of the inverse cutoffs matters. Keep the coordinate $x=e^{-hy}$ fixed and take $m+1$ distinct cutoffs $u_0<u_1<\cdots<u_m$, with $m=2d$ for an interior $d$-level reference and $m=2d-1$ if the reference contains the massless level. Write $a_j=(u_j-u_0)/h$, so $a_0=0$. Each normalized reading is now the moment of $x^{a_j}$. If the two towers differ by at most $\varepsilon$ in each such moment, then $W_1\le C\varepsilon^{1/K}$ in the same $x$ coordinate. The optimal power depends on the allowed mass range and is uniform over the corresponding class of reference and comparison spectra. With both spectra supported on $[b,1]$ for a fixed $0<b<1$, $K=m$. With arbitrarily heavy levels allowed, $K=\max(m,a_m)$ for an interior reference and $K=\max(m,a_{m-1})$ for a reference containing $1$. Within the stated mass range the comparison spectrum may be any positive spectrum of finite nonzero heat trace at $u_0$. The constant can depend on the fixed design and on $b$ when used. For a reference concentrated at $1$, $1-x^{a_1}$ is bounded above and below by constant multiples of $1-x$, giving a linear bound for every $a_1>0$.
 
-   [Appendix F](appendix-f.md#sec-ou-appf-finite-cap-correction) derives the symmetric readings and third differences.
+   [Appendix F](appendix-f.md#sec-ou-appf-finite-cap-correction) gives bounds on earlier and later traces, mass-cap corrections, balance with reading error, and the higher-order differences.
 
    For example, take two reference levels with one at $1$. Both designs $(a_1,a_2,a_3)=(1,2,10)$ and $(1,4,10)$ use four readings including the baseline. Without a mass cap the first gives the sharp power $1/3$, the second $1/4$. To see why the penultimate exponent matters, put a common fixed fraction of the probability at $1$ in both towers. Place their remaining nodes at positive multiples of a small $r$. The ordered maximal minors of the real-power evaluation matrix have the same sign. Their signed cofactors alternate and give two positive distributions that match all powers below $a_{m-1}$ in the design. Their remaining moment differences are $O(r^{a_{m-1}})$ while their transport distance is proportional to $r$. Without the prescribed endpoint the same construction cancels one more power. Away from zero, the alternating binomial distributions still force the power $1/m$ on the same design by finite differences.
 
@@ -969,7 +969,9 @@ where $L_{\mathrm{Dirac}}$ consists of a conjugate Weyl pair (canceling all gaug
   \left(\frac{1}{3} + \frac{4}{3}\right)L + 3 \cdot \frac{1}{3} R \;=\; \frac{5}{3}L + R \;=\; (2, 2, 2) \;+\; \frac{2}{3}L.
   $$
 
-Differential running springs back to life! Closing the coupling gap now requires only half the cumulative arc exposure of the pure-scalar model ($57.08588/2 \approx 28.543$). Integrating the two-loop gauge and one-loop light Yukawa equations across $4096$ interval steps on the #35 zero window certifies a tight perturbative crossing:
+Differential running springs back to life! Closing the coupling gap now requires only half the cumulative arc exposure of the pure-scalar model ($57.08588/2 \approx 28.543$).
+
+Returning to the original $L,R$ arc tower, integrating the two-loop gauge and one-loop light Yukawa equations across $4096$ interval steps on the #35 zero window certifies a tight perturbative crossing:
 
 $$
 Q \;\in\; (5.268,\; 5.390) \times 10^{14}\;\mathrm{GeV} \quad \bigl((5.26754, 5.39011)\times 10^{14}\bigr),

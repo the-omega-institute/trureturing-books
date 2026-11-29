@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "22aae068d4fe190f6b27f00688ac19cda5141013",
-  "pinned_at": "2026-11-29T13:04:02Z",
+  "commit": "28e90e93ca2fe48b5953e2a2c82e90c103489720",
+  "pinned_at": "2026-11-29T13:37:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -6121,6 +6121,32 @@
       "statement_id": "sha256:11c60c0cc5f217146c81b29cf9b851e69425fc070a7cfc008c4a3e64bd7b21d0",
       "line": 296,
       "signature": "theorem heap_discrepancy_quarter [Fintype G] (p : G ≃ H) (hcard : nonidentityInvolutionCount G ≠ @nonidentityInvolutionCount H _ (Fintype.ofEquiv G p)) : Fintype.card G ^ 3 ≤ 4 * heapDiscrepancyCount p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/FiniteGroups/HeapDiscrepancy/WeightedDigitHeap.switchScore_eq": {
+      "module": "D5/S3/FiniteGroups/HeapDiscrepancy/WeightedDigitHeap",
+      "name": "D5.S3.FiniteGroups.HeapDiscrepancy.WeightedDigitHeap.switchScore_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:82fc6242c9c4f0d8dc56e19e26763aaa79943e34e8fd0bc156df97641d14d02c",
+      "line": 267,
+      "signature": "theorem switchScore_eq {m : ℕ} (a : ℕ → ℤ) (c : ℤ) (f : BitVec m → Bool) (sample : Finset (LiftWord m × LiftWord m × LiftWord m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/FiniteGroups/HeapDiscrepancy/WeightedDigitHeap.switch_agrees_iff": {
+      "module": "D5/S3/FiniteGroups/HeapDiscrepancy/WeightedDigitHeap",
+      "name": "D5.S3.FiniteGroups.HeapDiscrepancy.WeightedDigitHeap.switch_agrees_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:82fc6242c9c4f0d8dc56e19e26763aaa79943e34e8fd0bc156df97641d14d02c",
+      "line": 240,
+      "signature": "theorem switch_agrees_iff {m : ℕ} (a : ℕ → ℤ) (c : ℤ) (f : BitVec m → Bool) (x y z : LiftWord m) : (switchValue a c f x + switchValue a c f z ≡ switchValue a c f y + switchValue a c f (liftHeap x y z) [ZMOD (2 : ℤ) ^ (m + 1)]) ↔ switchAgrees (fun _ => 0) 0 f x y z",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -66,6 +66,39 @@ $$
 The full proof is checked by the Lean kernel.
 :::
 
+Encoding a heap in digits gives two ways to compute its fourth point. Take a two-bit word $(u,b)$, with the low bit first, and read it as $W(u,b)=u+2b$. Set $x=z=(1,0)$ and $y=(0,0)$. Bitwise XOR gives $h=x\oplus y\oplus z=(0,0)$. The integer readings give $W(x)+W(z)=2$ and $W(y)+W(h)=0$, which differ modulo $4$. Changing the low-bit weight to $2$ makes the left side $4$, so the same triple now passes. Which changes of weight preserve the outcome for every triple?
+
+Let $u=(u_0,\ldots,u_{m-1})$ be a word of $m\ge 0$ low bits, and let $b$ be the high bit. Fix a switch $f:\{0,1\}^m\to\{0,1\}$ that flips the high bit when $f(u)=1$. For an integer offset $c$ and integers $a_i$, read the word modulo $2^{m+1}$ as
+
+$$
+W_{a,c,f}(u,b)=c+\sum_{i<m}2^i(2a_i+1)u_i+2^m\bigl(b\oplus f(u)\bigr).
+$$
+
+Write $W_0=W_{0,0,f}$. Both readings apply the same switch to a given low word.
+
+::: {.theorem #thm-ch04-weighted-digit-heap-agreement title="Odd Multipliers Preserve Pointwise Heap Agreement" lean="D5/S3/FiniteGroups/HeapDiscrepancy/WeightedDigitHeap.switch_agrees_iff"}
+For every $m,a,c,f$ as above and every three words $x,y,z$, let $h=x\oplus y\oplus z$ be their bitwise XOR. With $W=W_{a,c,f}$, the following two congruences modulo $2^{m+1}$ are equivalent.
+
+$$
+\begin{aligned}
+W(x)+W(z)&\equiv W(y)+W(h),\\
+W_0(x)+W_0(z)&\equiv W_0(y)+W_0(h).
+\end{aligned}
+$$
+:::
+
+::: {.proof}
+The offset $c$ cancels. At low bit $i$, the difference $x_i+z_i-y_i-h_i$ is $0$ or $\pm2$. If the first nonzero difference occurs at $i<m-1$, its weighted contribution contains exactly $i+1$ factors of $2$. Every higher contribution, including the switch term, is divisible by $2^{i+2}$. Both readings therefore fail the test. If all these differences vanish, the last low bit contributes $0$ or $\pm 2^m(2a_{m-1}+1)$, which depends only on the multiplier's parity modulo $2^{m+1}$. The switch contributes the same term to both readings. When $m=0$, the low sum is empty and only the switch term remains after cancellation. The full proof is checked by the Lean kernel.
+:::
+
+::: {.corollary #cor-ch04-weighted-digit-heap-score title="Agreement Counts on a Finite Sample" lean="D5/S3/FiniteGroups/HeapDiscrepancy/WeightedDigitHeap.switchScore_eq"}
+Fix $m,a,c,f$ as above. For every finite set $S$ of ordered triples of words, the number passing the heap agreement test under $W_{a,c,f}$ equals the number passing under $W_0$. The sample may be empty, a singleton, or the full set of ordered triples.
+:::
+
+::: {.proof}
+By [@thm-ch04-weighted-digit-heap-agreement], both tests give the same answer on each triple in $S$. Filtering $S$ therefore gives the same subset in both cases, with the same cardinality. The full proof is checked by the Lean kernel.
+:::
+
 Look at the geometric force of part 2 of [@thm-ch04-anchored-heap-and-reflection]: the recurrence $x_{n+1} = [x_n, x_{n-1}, x_n]$ uses no coordinates, angles, derivatives, or external origin, yet propagates a single step into an entire equally spaced geodesic orbit $b^0, b^1, b^2, \dots$. On integer quaternions, $[\mathbf{a}, \mathbf{b}, \mathbf{c}] = \mathbf{a}\bar{\mathbf{b}}\mathbf{c}$ involves only integer arithmetic, and multiplicativity of the four-square norm guarantees $\lVert\mathbf{a}\bar{\mathbf{b}}\mathbf{c}\rVert^2 = \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2 \ge 1$, so transport never collapses to zero. Origin-freedom does not mean commutativity: for $\mathbf{i} = (0, 1, 0, 0)$, $\mathbf{j} = (0, 0, 1, 0)$, and $\mathbf{1} = (1, 0, 0, 0)$, we have $[\mathbf{i}, \mathbf{1}, \mathbf{j}] = +\mathbf{k} \neq -\mathbf{k} = [\mathbf{j}, \mathbf{1}, \mathbf{i}]$, preserving non-abelian handedness completely.
 
 ## 4.2 From First-Order Commutators to Lie Triple Curvature
