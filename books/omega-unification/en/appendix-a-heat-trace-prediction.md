@@ -150,3 +150,35 @@ By compactness and uniqueness of the endpoint law at zero deficit, $E_\nu W\to K
 For $g=x^2$, the remainder is $H_g=(x-b)(1-x)$. Take any positive affine function $W$ and set $f=-H_g^2/W$. Since $E_\nu W=W(m)$, the exact upper bound is $-\delta^2/W(m)$ throughout $0\le\delta\le H_g(m)$. The equality law is supported at the roots of $H_g=\delta W/W(m)$ with weights set by the mean. The roots straddle $m$ and the coincident case gives the point law at $m$.
 
 For $b=1/4$, $m=1/2$, $W=1$, $\delta=5/64$, and $u_0=h$, take integer counts $3458,494$ at $x=3/8,7/8$ in one tower, and $3584,273$ at $x=13/32,1$ in another. The first tower attains the bound. Both have readings $1729,1729/2,32851/64$ at $h,2h,3h$. Expanding $-H_g^2$ leaves the measurable combination $2(1+b)S(4h)-S(5h)$ after the terms fixed by the three calibrations. This combination differs by $129675/65536$ between the two towers. With exact calibrations, an absolute measurement error below $129675/131072$ in the combination allows a midpoint test to distinguish the towers.
+
+## A.6.4 Cubic correction when both endpoint slopes vanish {#sec-ou-appa-heat-cubic-endpoints}
+
+**Hand derivation (ARGUED).** Retain the finite mass cap, positive real spectral weights and $b<m<1$. Take $g''>0$. Suppose $R=H_f/H_g$ extends continuously to both endpoints, attains its minimum $r$ only there, and satisfies $R-r=d_i t^2+o(t^2)$ at inward distance $t$ from endpoint $i$, with $d_i>0$. Let $k_i>0$ be the inward slope of $H_g$ at the endpoint and $\lambda_i$ its thermal weight at zero deficit. Put $K=\sum_{i=b,1}\lambda_i k_i/\sqrt{d_i}$. With the deficit $\delta=E_\nu H_g$ fixed by the third reading, the sharp upper bound for the new probe expectation satisfies
+
+$$
+U(\delta)=C_f(m)-r\delta-\frac{\delta^3}{K^2}+o(\delta^3).
+$$
+
+For every family of spectra whose expectation is within $o(\delta^3)$ of the sharp upper bound, the normalized deficit measure $H_g\,\mathrm d\nu/\delta$ converges weakly to the probability law on the two endpoints with weights $\lambda_i k_i/(K\sqrt{d_i})$ at endpoint $i$.
+
+Set $W=H_g/\sqrt{R-r}$ in the interior and $W(i)=k_i/\sqrt{d_i}$ to obtain a continuous positive function. Put $z=H_g/W$ and $a=\delta/E_\nu W$. The loss $J$ from the linear bound satisfies the identity
+
+$$
+J=E_\nu(H_g^3/W^2)
+=\frac{\delta^3}{(E_\nu W)^2}
++E_\nu[W(z-a)^2(z+2a)].
+$$
+
+The residual is nonnegative since $z\ge0$ and $a>0$. Compactness and uniqueness of the zero-deficit endpoint law give $E_\nu W\to K$. To attain the cubic coefficient, move the two endpoint atoms inward by $s/\sqrt{d_i}$ and determine their weights from the fixed mean. Both nodes then satisfy $z=s+o(s)$, giving deficit $Ks+o(s)$ and loss $Ks^3+o(s^3)$. The deficit varies continuously with $s$, so every sufficiently small positive deficit can be matched exactly. For asymptotically optimal spectra the residual is $o(\delta^3)$. Using $z+2a\ge2a$ yields $E_\nu[W(z-a)^2]=o(\delta^2)$, and Cauchy–Schwarz gives $E_\nu|H_g/\delta-W/E_\nu W|=o(1)$, proving the deficit allocation.
+
+### An exact case testable with seven heat readings
+
+Take $g=x^2$, $H_g=(x-b)(1-x)$, any positive affine $W$, and $f=-H_g^3/W^2$. Since $E_\nu W=W(m)$, the exact sharp upper bound is $-\delta^3/W(m)^2$ throughout $0\le\delta\le H_g(m)$. Take the law on the two roots of $H_g=\delta W/W(m)$ with weights determined by the mean to attain equality. The roots straddle $m$, with a coincident root giving the point law at $m$.
+
+Take $b=1/4$, $m=1/2$, $W=1$, $u_0=h$, and $\delta=5/64$. The two integer spectra of the preceding section have multiplicities $3458,494$ at $x=3/8,7/8$ and $3584,273$ at $x=13/32,1$, respectively. Both readings at $h,2h,3h$ are $1729,1729/2,32851/64$. Expanding $-H_g^3$, the terms of degrees zero through two are fixed by the three readings, leaving the observable combination
+
+$$
+-\frac{245}{64}S(4h)+\frac{87}{16}S(5h)-\frac{15}{4}S(6h)+S(7h).
+$$
+
+The first spectrum attains the cubic bound and its combination exceeds the second by $22693125/67108864$. With the three calibrations exact, an absolute measurement error in this combination below $22693125/134217728$ allows a midpoint test to distinguish the two finite spectra.
