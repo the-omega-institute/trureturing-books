@@ -368,6 +368,23 @@ Interpolation gives the five exact moments. After deleting a supplemental node, 
 For example, the prescribed quaternions $(1,1,1,5)/2$ and $(2,1,1,1)$ give $a=1,b=16$. Appending $17,33,49$ gives the weights $49217/92160,\ 19117/8415,\ -3815/2048,\ 2191/34816,\ -1207/202752$ in that order.
 :::
 
+::: {.example #ex-ch11-three-adic-prescribed-completion title="Four-node quadrature through any prescribed three-adic point"}
+**Hand derivation.** Prescribe any quaternion on the squared-norm-seven sphere over $\mathbb Q_3$. Write $w$ for its scalar coordinate and set $a=4w^2$. Two supplemental node values can be chosen from $\{0,9,36,1,4,10\}$, and the moment conditions determine the fourth. The four distinct scalar squares carry nonzero weights and reproduce the spin-$0,1,2$ character Gram matrix.
+
+Extend the rational moment functional $L$ to $\mathbb Q_3$. In the variable $X=4w^2=28\kappa$, the first five moments are $(1,7,98,1715,33614)$. The products $\chi_0^2,\chi_0\chi_1,\chi_0\chi_2,\chi_1\chi_2,\chi_2^2$ have consecutive degrees zero through four, so matching the moments gives Gram exactness. For the chosen $b,c$, let $T=(X-a)(X-b)(X-c)$. If $v_3(a)<0$, replace the first factor by $X/a-1$. A square of negative valuation has $1/a\in9\mathbb Z_3$, so this factor reduces to $-1$ modulo nine.
+
+| Prescribed $a$ | Supplemental $b,c$ | $(L(T),L(XT))\bmod9$ | $d\bmod9$ |
+| :--- | :--- | :--- | :--- |
+| $v_3(a)<0$ | $0,9$ | $(1,4)$ | $4$ |
+| $a\equiv0\pmod9$ | any two of $\{0,9,36\}$ avoiding $a$ | $(5,8)$ | $7$ |
+| $a\equiv1\pmod9$ | $4$ and one of $\{1,10\}$ distinct from $a$ | $(7,4)$ | $7$ |
+| $a\equiv4\pmod9$ | $1,10$ | $(7,4)$ | $7$ |
+| $a\equiv7\pmod9$ | $1,10$ | $(4,7)$ | $4$ |
+
+These cases cover all squares. The residues follow directly from the moments and show that $L(T)$ is a unit, so set $d=L(XT)/L(T)$. In every row $d$ differs from the first three values. Every unit node value $t\equiv1\pmod3$ lifts to $(\sqrt t/2,1,1,\sqrt{5-t/4})$. For $t\in\{0,9,36\}$, use $(\sqrt t/2,\sqrt{7-t/4},0,0)$. All the unit radicands are one modulo three, so Hensel's lemma supplies the roots. Both lifts have squared norm $7$.
+
+Use the $L$ values of the four cubic Lagrange basis polynomials as weights. Each weight has numerator equal to the $L$ value of the cubic obtained by deleting its node. When all four nodes are units these numerators are one modulo three. When $a$ is divisible by nine they are $5$ or $3$ modulo nine. For $v_3(a)<0$, the cubics containing $a$ have normalized contractions $1$ or $2$ modulo nine. Upon deleting $a$, put $U=X(X-9)$ and $(E,D,H)=(L(U),L(XU),L(X^2U))=(35,833,18179)$. The numerator is $D-dE=(D^2-EH)/(D-aE)$, with $D^2-EH=57624\ne0$. All four weights are therefore nonzero. Interpolation gives exactness through degree three. The support quartic has zero $L$ value, so division by it extends exactness through degree four.
+:::
 
 ## 11.4 Interactive Laboratory and the Threshold of Algebraic Extensions {#sec-ch11-interactive-haar-lab}
 
