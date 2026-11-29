@@ -264,6 +264,24 @@ Let $G$ be a symmetric rational four-by-four matrix indexed from zero, with diag
 
 In the transport space above, $A=1-t$ and $C=1-\kappa(z,w')$. Law II gives four-point Gram positivity and nonnegative readings, so $C\le1$ and hence $d^2\le1-t$. At $t=3/5$, the five-point endpoint has $(13/20)^2=169/400>2/5$ and cannot occur in the whole space. This test uses opposite weights within each pair. For a prescribed table, the remaining directions impose further constraints on extension.
 
+**The common-reading ceiling for a fixed table (hand derivation).** Let $G$ be the symmetric rational positive semidefinite table of the first four points, with diagonal entries one and readings in $[0,1]$. Write $\mathbf 1=(1,1,1,1)^{\mathsf T}$. Give a fifth point a common rational reading $q\in[0,1]$ against the four points. The five-point form at weights $(x,h)$ is
+
+$$
+x^{\mathsf T}Gx+2qh\mathbf 1^{\mathsf T}x+h^2.
+$$
+
+If there is a rational solution of $Gu=\mathbf 1$, put $S=\mathbf 1^{\mathsf T}u=u^{\mathsf T}Gu$. For any coordinate vector $e_i$, the inequality $(e_i-u)^{\mathsf T}G(e_i-u)=S-1\ge0$ gives $S\ge1$. The difference of two solutions lies in the kernel of $G$, so $S$ is independent of the solution. Completing the square gives
+
+$$
+(x+qhu)^{\mathsf T}G(x+qhu)+(1-q^2S)h^2.
+$$
+
+The choice $x=-qu,h=1$ forces $q^2\le1/S$, and the displayed identity also proves sufficiency. If the equation has no solution, rational linear elimination and symmetry of $G$ give a rational vector with $Gv=0$ and $\mathbf 1^{\mathsf T}v\ne0$. With $x=v,h=-q\mathbf 1^{\mathsf T}v$, the form is $-q^2(\mathbf 1^{\mathsf T}v)^2$, so only $q=0$ is feasible in this case.
+
+For example, take two pairs with within-pair readings zero and write their four cross readings in row order. Both $(1,0,0,0)$ and $(1/2,0,0,1/2)$ define positive semidefinite tables with cross mean $1/4$ and signed contrast $u_{00}-u_{01}-u_{10}+u_{11}=1$. The first table reduces to three orthogonal directions after identifying its two unit-reading rows. One solution of $Gu=\mathbf 1$ is $(1,1,0,1)^{\mathsf T}$, giving $q^2\le1/3$. The second table can be reordered into two two-by-two blocks with mutual reading $1/2$. Its solution is $(2/3)\mathbf 1$, giving $q^2\le3/8$. The rational reading $3/5$ is feasible only for the second table. The mean and contrast alone lose this distinction.
+
+A positive common reading can also become entirely impossible. Take the rational Gram table of four unit vectors $(1,0),(0,1),(3/5,4/5),(1,0)$. Its readings are all nonnegative, but $v=(-3,-4,5,0)^{\mathsf T}$ lies in its kernel and has sum $-2$, so any positive common reading makes the five-point form negative at some rational weights.
+
 **Five-point feasibility and global extension (hand derivation).** Take $t=4/5$, $a=b=c=e=0$, and $r=7/25$. Then $G$ splits into two orthogonal Gram blocks. The first two points have vectors $(1,0),(4/5,3/5)$ and the last three have vectors $(1,0),(4/5,3/5),(4/5,-3/5)$, so $G$ is positive semidefinite.
 
 Suppose these data came from a global model satisfying Laws I and II. The map $T(u)=[x,y,u]$ has inverse $T^{-1}(u)=[y,x,u]$ and preserves the reading. Write $u_j$ for the Gram vectors at $T^jz$. The squared norm of $u_{-1}-2t u_0+u_1$ is $2(1+r-2t^2)=0$. Positive semidefiniteness makes this combination orthogonal to $u_2$, so
