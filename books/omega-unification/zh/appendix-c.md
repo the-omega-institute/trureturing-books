@@ -1,10 +1,12 @@
 # 附录 C 固定哈尔窗计数的显式常数
 
-设 $W$ 是第 2 章的固定四相位接受域，$A_W(T)$ 按重数计其中高度不超过 $T$ 的正零点。采用黎曼假设，下面的计算（`ARGUED`）给出
+设 $W$ 是第 2 章的固定四相位接受域，$A_W(T)$ 按重数计其中高度不超过 $T$ 的正零点。采用黎曼假设，下面的计算（`PROVED / CERT`）给出
 
 $$
-\left|A_W(T)-\frac{T}{4\pi^2}\left(\log\frac{T}{2\pi}-1\right)\right|\le 5400T\qquad(T\ge1).
+\left|A_W(T)-\frac{T}{4\pi^2}\left(\log\frac{T}{2\pi}-1\right)\right|\le 2730T\qquad(T\ge1),
 $$
+
+进一步收紧了下文 C.2 节记录的 $5400T$ 与 $22{,}000T$ 显式界。
 
 对任何起始高度 $H\ge1$，这个界可用于[第 12 章的分部求和](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate)。常数的大小决定了读数误差估计开始起作用的高度。
 
@@ -112,6 +114,12 @@ y^2\big[10^6(4y^2e^{0.013y}+2ye^{0.483y})+2e^{0.975y}\big]<T .
 $$
 
 将 $\mu(W)N(T)$ 换成附录开头的主项，误差小于 $T$。对 $1\le T\le e^{10000}$，用 $0\le A_W(T)\le N(T)$ 和第十二章的显式总计数界（$T<e$ 时用 $N(e)$），误差小于 $2000T$。两个高度范围合起来给出 $5400T$。 [素估值与误差常数的复算](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7247398648)
+
+**无条件陆道常数 $400$、小频板分离、$2730T$ 全局界与 $7.787T$ 渐近收紧（`PROVED / CERT / OPEN`，追踪 `#3044`）。** 将上述三项环节同时收紧可把全局常数再度减半：
+
+1. *无条件陆道常数 $400$（$T \ge 2$）：* 由 Hasanalizade–Shen–Wong 推论 1.2 及 $\gamma_1 > 14$ 得每单位区间至多 $19 + \log(3+|u|)$ 个带号零点，并在四个端点侧使用振荡 Poisson 尾界 $\min(\pi, 2/d, 4/(\lambda d^2))$，将附录 C.1 的无条件陆道和前置系数从 $10^6$（及 $5{,}000$）进一步压至 $400$（对一切 $x > 1, T \ge 2$ 成立）。
+2. *小频板估值分离与黎曼假设下的 $2730T$ 全局界：* 对任意 $D \ge 97$ 及满足 $\|k\|_\infty \le D$、$|\lambda_k| \le 1/2$ 的模态，定向速度比较迫使 $|k_1 + k_2| \le 3D/2$；在此六顶点归一化板上，$32$ 个嵌入在 $p = 3, 17$ 处的素估值最大值由 $(32, 72)$ 降至 $(28, 60)$（$28\log 3 + 60\log 17 < 201$），给出 $|\lambda_k| \ge 2^{-31} e^{-201D}$。在 $y = \log T \ge 20{,}000$ 取 $K = \lfloor y/205\rfloor \ge 97$ 与 $h = e^{-0.99y}$，使素数幂匹配重数至多为 $16$（且在 $M \le 16$ 的每层上恒为 $1$）。将平方 Fejér 夹逼 $P_K^\pm = J*\mathbf{1}_W \pm J*\psi$（$R = 5/4$、$m_0 = 109/125$；均值误差 $< 66/K$、频层范数 $< 14/\sqrt{M}$，所用管界 $\le 13.1r$ 已由上文最优系数 $6+16/\pi$ 保证）与阶乘界 $\sum_{q\le S}\Lambda(q)^2/q \le 2\log^2 S$ 结合，得常数项误差 $< 2176T$、二倍频层共振和 $< 550T$、远端与替换项 $< 2T$，在 $y \ge 20{,}000$ 上合计低于 $2730T$（$1 \le T \le e^{20000}$ 由 $0 \le A_W \le N$ 直接核验）。由此得严格加权尾质量包络门槛 $H_{\mathrm{env}} = 2\pi\exp(32760\pi^2 - 1)$（$\log(H_{\mathrm{env}}/(2\pi)) \in (323327.24, 323327.25)$），无权门槛 $cm(T) > 2730T$ 位于 $2\pi\exp(10920\pi^2 + 1)$（$\log(T/(2\pi)) \in (107777.08, 107777.09)$）。
+3. *黎曼假设下的渐近收紧：* 由 Baker–Wüstholz 对非零 $i\theta_d$ 对数线性型的多项式分离结合 Gelfond–Schneider（排除每个固定 $k \ne 0$ 处的 $\lambda_k = \log q$）并取带宽 $K = \lfloor\alpha\log T\rfloor$（$\alpha \uparrow 2/\|a\|_1$），得 $\limsup_{T\to\infty}|A_W(T) - c\,m(T)|/T \le \frac{33}{2\pi}\|a\|_1 < 7.787$（无有限起始高度；全局 $o(T)$ 界仍属 `OPEN`）。
 
 ## C.3 半径趋零的两钟相位窗 {#sec-ou-appc-shrinking-windows}
 

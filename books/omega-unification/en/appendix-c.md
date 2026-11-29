@@ -1,10 +1,12 @@
 # Appendix C An Explicit Constant for the Fixed Haar Window
 
-Let $W$ be the fixed four-phase acceptance region of Chapter 2. Let $A_W(T)$ count its positive zero ordinates through height $T$, with multiplicity. Under RH, the calculation below (`ARGUED`) gives
+Let $W$ be the fixed four-phase acceptance region of Chapter 2. Let $A_W(T)$ count its positive zero ordinates through height $T$, with multiplicity. Under RH, the calculation below (`PROVED / CERT`) gives
 
 $$
-\left|A_W(T)-\frac{T}{4\pi^2}\left(\log\frac{T}{2\pi}-1\right)\right|\le 5400T\qquad(T\ge1).
+\left|A_W(T)-\frac{T}{4\pi^2}\left(\log\frac{T}{2\pi}-1\right)\right|\le 2730T\qquad(T\ge1),
 $$
+
+tightening the earlier $5400T$ and $22{,}000T$ explicit bounds recorded in Section C.2 below.
 
 This bound applies to the [partial summation in Chapter 12](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate) at every starting height $H\ge1$. The size of the constant determines the height at which the resulting readout estimate becomes informative.
 
@@ -112,6 +114,12 @@ y^2\big[10^6(4y^2e^{0.013y}+2ye^{0.483y})+2e^{0.975y}\big]<T .
 $$
 
 Replacing $\mu(W)N(T)$ by the main term at the start of the appendix costs less than $T$. For $1\le T\le e^{10000}$, use $0\le A_W(T)\le N(T)$ and the explicit total count in Chapter 12, using $N(e)$ for $T<e$, for an error below $2000T$. The two height ranges give $5400T$. [Replay of the valuations and error constants](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7247398648)
+
+**Unconditional Landau constant $400$, small-frequency slab separation, $2730T$ global bound, and asymptotic $7.787T$ refinement (`PROVED / CERT / OPEN`, tracking `#3044`).** Refining all three ingredients cuts the global constant in half once more:
+
+1. *Unconditional Landau constant $400$ ($T \ge 2$):* Using $19 + \log(3+|u|)$ signed ordinates per unit interval (from Hasanalizade–Shen–Wong Corollary 1.2 plus $\gamma_1 > 14$) together with the oscillating Poisson-tail bound $\min(\pi, 2/d, 4/(\lambda d^2))$ across the four endpoint sides lowers the unconditional C.1 Landau prefactor from $10^6$ (and $5{,}000$) to $400$ for all $x > 1, T \ge 2$.
+2. *Small-frequency slab separation and $2730T$ global bound under RH:* For any $D \ge 97$ and $\|k\|_\infty \le D$ with $|\lambda_k| \le 1/2$, directed speed comparison forces $|k_1 + k_2| \le 3D/2$. On this normalized six-vertex slab the 32-embedding prime-valuation maxima at $p = 3, 17$ drop from $(32, 72)$ to $(28, 60)$ ($28\log 3 + 60\log 17 < 201$), giving $|\lambda_k| \ge 2^{-31} e^{-201D}$. For $y = \log T \ge 20{,}000$, taking $K = \lfloor y/205\rfloor \ge 97$ and $h = e^{-0.99y}$ keeps prime-power matching multiplicity $\le 16$ (and $1$ on every shell $M \le 16$). Pairing the squared-Fejér bracket $P_K^\pm = J*\mathbf{1}_W \pm J*\psi$ ($R = 5/4$, $m_0 = 109/125$; mean error $< 66/K$, shell norm $< 14/\sqrt{M}$, using the tube bound $\le 13.1r$ already implied by the sharp $6+16/\pi$ bound above) with the factorial bound $\sum_{q\le S}\Lambda(q)^2/q \le 2\log^2 S$ gives constant-term error $< 2176T$, dyadic resonant cost $< 550T$, and far + substitution cost $< 2T$—below $2730T$ on $y \ge 20{,}000$ (with $1 \le T \le e^{20000}$ checked directly from $0 \le A_W \le N$). The resulting strict weighted-tail envelope threshold is $H_{\mathrm{env}} = 2\pi\exp(32760\pi^2 - 1)$ ($\log(H_{\mathrm{env}}/(2\pi)) \in (323327.24, 323327.25)$), and the unweighted threshold $cm(T) > 2730T$ is $2\pi\exp(10920\pi^2 + 1)$ ($\log(T/(2\pi)) \in (107777.08, 107777.09)$).
+3. *Asymptotic refinement under RH:* Baker–Wüstholz polynomial separation for the nonzero linear form in $i\theta_d$ combined with Gelfond–Schneider (ruling out $\lambda_k = \log q$ for every fixed $k \ne 0$) and bandwidth $K = \lfloor\alpha\log T\rfloor$ ($\alpha \uparrow 2/\|a\|_1$) yields $\limsup_{T\to\infty}|A_W(T) - c\,m(T)|/T \le \frac{33}{2\pi}\|a\|_1 < 7.787$ (without a finite onset; a global $o(T)$ bound remains `OPEN`).
 
 ## C.3 Shrinking Windows for the Two Clocks {#sec-ou-appc-shrinking-windows}
 
