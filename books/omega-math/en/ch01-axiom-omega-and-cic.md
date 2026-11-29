@@ -213,6 +213,18 @@ At $h=1$ the pairs $(p,q)=(-t,t),(-u,u-1),(1-v,v)$ give the three necessary ineq
 :::
 
 Take the rational readings $x=3/4,y=1/4$. Both caps initially equal one. Raising the first cap to two admits the weights $(-2,1,1)$ and gives a Gram value of $-1/2$. Raising the second cap instead gives $(P,Q)=(1,2)$, which passes for every integer $h$. The readings agree in the two experiments. The channel that can carry the larger weight determines the outcome.
+
+**The range of a third reading with two readings fixed (hand derivation).** Take one reference point and three probes. Their readings against the reference are $0,1/2,0$, respectively. The first probe reads $3/4$ against each of the other two. Write $t$ for the reading between the last two probes. Keep the table symmetric with diagonal $1$. For rational weights $(p,u,v,w)$, with the reference first, completing the squares gives
+
+$$
+Q(p,u,v,w)=(p+v/2)^2+(u+3(v+w)/4)^2
+  +\frac{3}{16}v^2+2(t-9/16)vw+\frac{7}{16}w^2.
+$$
+
+For any $v,w$, rational choices of $p,u$ make the first two terms vanish. Completing the square in $v$ gives the exact criterion $(16t-9)^2\le21$. The feasible readings are the rational numbers in the real interval $[(9-\sqrt{21})/16,(9+\sqrt{21})/16]$. The squared inequality can be tested using rational arithmetic.
+
+Set $t=55/64$. All four three-point subtables are positive semidefinite. Their determinants are $3/16,7/16,47/4096$, and $(1-t)(t-1/8)$ in order, and all their two-point principal minors are nonnegative. The full table gives $Q=-75$ at weights $(38,21,-76,48)$. Changing $t$ to $3/4$ satisfies the squared inequality and makes the full table positive semidefinite.
+
 Return to the $3/5$ example and include both transported points $w=[x,y,z]$ and $v=[y,x,z]$. Invariance under transport gives $\kappa(z,w)=\kappa(z,v)=t=\kappa(x,y)$ and $\kappa(x,w)=b$, $\kappa(y,v)=a$, where $a=\kappa(x,z)$ and $b=\kappa(y,z)$. Can the original difference of $4/5$ survive? At $t=3/5$ the criterion below gives $13/20$ as the largest contrast allowed by the five-point matrix. A positive semidefinite rational matrix attaining this bound is given by $(a,b,c,e,r)=(3/4,1/10,0,359/440,7/22)$ (computed witness).
 
 ::: {.theorem #thm-ch01-five-point-transported-contrast title="Reading contrasts with two transported points" lean="D5/S3/Quantum/AURICOmega/FivePointTransportedContrast.exists_transported_readings_iff"}
