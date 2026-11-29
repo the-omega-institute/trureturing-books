@@ -198,3 +198,7 @@ $$\Theta\!\left(\frac{\log(1/\alpha)}{\epsilon^2r^2A^{450}}\right)=\Theta\!\left
 `ARGUED` 在固定测量设置下，以 $s,d$ 分别表示配对律对称、反对称部分的响应。二值读数 $Y$ 满足 $\mathbb E Y=s$ 与 $\mathbb E[m(Z)Y]=kd$。若 $k>0$，用 $m/k$ 对每次读数加权，便可无偏读出次序响应。在满足 $\mathbb E w=0$、$\mathbb E[wm]=1$ 的标签权重中，它的二阶矩最小，为 $1/k$。第一臂可分辨、$A=Hx\ge A_0>0$、$k>0$、$0<(x-y)/x$ 充分小、两端已知边缘在十六个带号高度上均匀，取 $0<\epsilon\le1/1024$、$0<\alpha\le1/4$。此时，以失败概率至多 $\alpha$ 将固定联合分布的全部配对概率同时估到最大绝对误差 $\epsilon$ 的最坏测量次数阶为 $\max(1,B^{-2})\log(1/\alpha)/(k\epsilon^2)$，其中 $B=H|x-y|$。按每发标签条件化，相对熵下界的检验对给出相同的成本阶。$k=0$ 时全部 $105$ 个反对称方向仍不可见。
 
 以自然对数计算互信息 $I=I(O;Z)$。令 $f(v)=[(1+v)\log(1+v)+(1-v)\log(1-v)]/2$，则 $I/\log2\le k\le[f^{-1}(I)]^2$，取 $f$ 在 $[0,1]$ 上的逆。函数 $f(\sqrt u)$ 严格凸，对它分别用端点连线和詹森不等式即得两界。固定互信息时，每次都记录一条可靠度相同的二值标签可使 $k$ 最大。以概率 $I/\log2$ 完整保留接线符号，其余记录擦除标记，则 $k$ 最小。例如半比特给出 $0.5\le k\le 0.6083\ldots$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427816337)
+
+<a id="mirror-arc-qomega-oblique-analyzer-cost"></a>
+
+**模型 · 两道观察切面接近平行时会损失多少辨别力？** 要把 $48+16$ 地址混合的双叶坐标 $(3/4,0)$ 同任一固定的有理纯态区别开，设纯态本原振幅高度至多为 $M$。每次独立制备，选择一只二值探测器，读出均值为 $x$ 或 $cx+bz$ 的符号，其中 $c^2+b^2=1$。当 $0<|b|\le1$，最难分辨的纯态与混合态在这两个均值上的最大差为 $\Theta(|b|M^{-2})$。第二只探测器对纵坐标的灵敏度恰为 $|b|$。存在第一只探测器永远分不开的纯态，其横坐标严格等于 $3/4$，纵坐标按佩尔递推取 $1/4,1/116,1/3940,\ldots$，相应振幅高度为 $2,12,70,\ldots$。因此把最坏误判概率控制在 $0<\alpha\le1/4$，两轴间夹角为 $\vartheta$ 时，所需独立制备次数为 $\Theta(M^4\log(1/\alpha)/\sin^2\vartheta)$。两轴重合时，这列纯态即使重复任意多次也给出同一读数分布。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7428040871)
