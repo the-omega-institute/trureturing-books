@@ -384,7 +384,20 @@ $$
 
 Put $g=(64z-121)(64z-441)$. For each of the eight square-free products $w$ of $z$, $500-z$, and $g$, take the largest square moment matrix $L_N(wz^{i+j})$ with degrees at most $53$. All eight matrices are positive definite at $N_0+2$ and $N_0+12050$. Pairing the odd-multiplicity real roots in the closed gap and absorbing square factors expresses polynomials nonnegative on $[0,121/64]\cup[441/64,500]$ as weighted sums of squares within the original degree bound. Strict positivity places the moment vector in the interior of the moment-curve hull. This permits a representation by rational square nodes in the two interval interiors and rational weights. The matrices are affine in $N$, which gives feasibility between the checked endpoints. At the next even count the matrix for $(500-z)g$ has negative determinant, and its quadratic form in a negative direction stays negative for all greater $N$.
 
-This example concerns the moment constraints. A graph adjacency spectrum also requires algebraic-integer eigenvalues with integer multiplicities. The centers $\pm2/5$ are nonintegral rationals. Whether the girth condition forces nine graph eigenvalues into this window remains open.
+This example concerns the moment constraints. A graph adjacency spectrum also requires algebraic-integer eigenvalues with integer multiplicities. The centers $\pm2/5$ are nonintegral rationals. Whether girth at least $108$ forces nine graph eigenvalues into this window remains open.
+
+At girth at least $178$, moments of the same tree give a spectral count that grows with the number of vertices. Let $N$ be the number of vertices of a finite six-regular bipartite graph. Each of $(11/40,111/250)$ and its reflection contains at least $29N/10^6$ adjacency eigenvalues, counted with multiplicity. The cubic of [@ex-ch15-hecke-window-conjugates] changes sign across each of $(12321/62500,441/1600)$, $(1,2)$, and $(3,4)$. These intervals contain all the squared values of the six conjugates, so the two narrower windows avoid all six roots.
+
+Set $a=121/1600$, $d=12321/62500$, $w(y)=(1600y-121)(62500y-12321)$, and $L(y^j)=t_j$. Define the tree sphere polynomials by $p_0=1$, $p_1=x$, $p_2=x^2-6$, and for $k\ge2$ set $p_{k+1}=xp_k-5p_{k-1}$. For the tree adjacency operator $A$, the vector $p_k(A)\delta_o$ is the indicator of the sphere at distance $k$ from the root $o$. Put $r_j(x^2)=p_{2j}(x)$ and form $G_{ij}=L(wr_i r_j)$ for $0\le i,j\le43$. Set $c_{43}=1$ and solve $(Gc)_i=0$ for $i<43$ to obtain $s=\sum_{j=0}^{43} c_jr_j$. Write $E=-L(ws^2)$ and $B=\sum_{j=0}^{43}|c_j|5^j$. Exact elimination gives $E/(2M)>29/10^6$ (NUM), where $M=10^8(d-a)^2(3B)^2/4$. To reproduce the entries of $G$, start at $t_0=1$ and decompose walks at their first return.
+
+$$
+t_k=\sum_{j=1}^{k}\frac{6\cdot5^{j-1}}{j}\binom{2j-2}{j-1}t_{k-j}
+$$
+
+The binomial coefficient counts Dyck paths between the first and last steps of the first-return walk.
+
+The polynomial $F(x)=w(x^2)s(x^2)^2$ is nonnegative outside the two open intervals. Inside, $-w(x^2)\le10^8(d-a)^2/4$ and $|p_{2j}(x)|\le3\cdot5^j$. The latter bound follows from $p_k(x)=5^{k/2}(U_k(t)-U_{k-2}(t)/5)$ for $k\ge2$ and $t=x/(2\sqrt5)$, since the Chebyshev polynomials of the second kind satisfy $|U_k(t)|\le2$ for $|t|\le1/2$. Thus $-F\le M$. The girth makes the moments through degree $176$ agree with those of the tree, so the normalized adjacency expectation of $F$ is $-E$. The two windows together carry at least $E/M$ of the spectrum, and bipartite symmetry divides this mass equally. The radius-$88$ tree ball embeds in the graph, so $N\ge 1+6(5^{88}-1)/4$. Even at this vertex floor, each interval contains more than $10^{57}$ eigenvalues.
+
 :::
 
 ::: {.example #ex-ch15-hecke-window-order-204 title="An Order-204 Moment Certificate Beyond the Prescribed Spectral Points"}
