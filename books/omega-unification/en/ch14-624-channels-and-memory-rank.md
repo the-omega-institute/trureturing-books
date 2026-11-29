@@ -157,6 +157,17 @@ where $J$ is the $3\times3$ all-ones matrix. Both residues have diagonal $1/8$, 
 
 The all-ones direction has eigenvalue $3$ for $J$ and its orthogonal complement has eigenvalue zero. The spectra of $R_+$ and $R_-$ are therefore $(1/4,1/16,1/16)$ and $(0,3/16,3/16)$. A Gram factorization $R=B^*B$ realizes the two responses with three and two hidden states, respectively. The full block norms are the coupling norms $\|B\|$, namely $1/2$ and $\sqrt{3}/4$, so both systems are strict contractions. In any realization the rank of $S(1)=B^*(I-H)^{-1}B$ is at most the hidden dimension, so these dimensions are minimal for the two full responses. One coherent reading at $z=1$ distinguishes the pair. Using $(e_1+e_2)/\sqrt{2}$ as both input and readout gives $3/16$ and $1/16$, a gap of $1/8$.
 
+An instrument that reports only the trace-normalized matrix $S(x)/\operatorname{tr}S(x)$ at each frequency can lose information about the pole count while retaining every labeled matrix entry of the normalized response. Set the visible block to zero. Each pair below gives the two diagonal residue entries at the indicated pole.
+
+| Response | $-1/2$ | $-1/4$ | $1/4$ | $1/2$ |
+|---|---|---|---|---|
+| $S$ | $(0,0)$ | $(1/16,0)$ | $(0,1/16)$ | $(0,0)$ |
+| $\widetilde S$ | $(3/64,1/64)$ | $(1/96,0)$ | $(0,1/32)$ | $(1/192,1/64)$ |
+
+Putting the partial fractions over a common denominator gives $\widetilde S(x)=f(x)S(x)$, where $f(x)=1+(1-x)/(8(x^2-1/4))$. With a single fraction and the substitution $u=x-1$, its numerator is $8u^2+15u+6$ and its denominator is $8u^2+16u+6$. Thus $f(x)>0$ for $x\ge1$, so the normalized matrices agree at every such frequency. The common reading varies with frequency. Its first diagonal entry is $3/8$ at $x=1$ and $7/16$ at $x=2$.
+
+Each model has total residue $I_2/16$. Since $f(1)=1$, they also have the same absolute matrix reading at $x=1$. A Gram factorization of each diagonal residue realizes that pole with as many hidden states as its residue rank. In any self-adjoint realization the residue is $B^*P_tB$, whose rank is at most the dimension of the eigenspace at that pole. Summing over the distinct poles gives minimum hidden dimensions $2$ and $6$ for the two full responses. Both realizations have $\|H\|\le1/2$ and $\|B\|=1/4$, so the full block matrices have norm at most $3/4$. One more absolute trace reading separates the two models. At $x=2$ the gap is $\operatorname{tr}S(2)-\operatorname{tr}\widetilde S(2)=2/945$.
+
 An instrument that reports only the unordered eigenvalues at each frequency loses the correspondence between ports across frequencies. Set $A=0$ and fix the known poles $-1/2,1/2$. Denote the residues at these poles by $R_-,R_+$. Both responses have diagonal residues, with the entries for the two ports listed below.
 
 | Response | $R_-$ | $R_+$ |
