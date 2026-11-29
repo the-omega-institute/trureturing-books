@@ -301,6 +301,18 @@ Without a mass cap and with $0<m<1$, every finite $R\ge g(m)$ is feasible, since
 
 For example, take $u_0=3h$, $v=h$, and $b=1/4$. Put integer multiplicities $8192,2187$ at $x=1/4,2/3$ or $8125,256$ at $x=2/5,1$. Both spectra read $3506,776,464$ at $h,3h,4h$, respectively, and attain the sharp endpoints $296$ and $1696/5$ at $5h$. The two balance readings and the same cap alone allow the normalized interval $[3364/9409,193/388]$. The earlier reading narrows it to $[37/97,212/485]$. With the three readings and the cap specified, an observed heat trace at $5h$ outside the sharp bounds excludes this fixed positive-weight model.
 
+**Quadratic correction near the endpoint chord (hand derivation, \x60ARGUED\x60).** In the same normalized coordinate, fix $b<m<1$ and take twice continuously differentiable functions $f,g$ with $g''>0$. Let $C_k$ be the chord of $k$ across $[b,1]$ and put $H_k=C_k-k$. The third reading fixes the chord deficit $\delta=E[H_g]$. At $\delta=0$ the spectrum occupies only the endpoints, with thermal weights fixed by the mean. Extend $R=H_f/H_g$ to the endpoints by the ratios of one-sided derivatives. Suppose $R$ has its unique minimum at endpoint $a$. Let $d>0$ be the inward derivative of $R$ at $a$, $k>0$ the inward derivative of $H_g$ there, and $\lambda_a$ the zero-deficit weight at $a$. The sharp upper bound for $E[f]$ is
+
+$$
+C_f(m)-R(a)\delta-\frac{d}{\lambda_a k}\delta^2+o(\delta^2).
+$$
+
+Move the atom at $a$ inward and retain the opposite endpoint. Adjusting the weights to fix the mean realizes the desired deficit with an inward displacement of $\delta/(\lambda_a k)+o(\delta)$, giving the displayed correction. In the other direction, an optimal law has loss $E[H_g(R-R(a))]$ of order $O(\delta^2)$. The unique minimum forces all but $O(\delta^2)$ of the chord deficit into any fixed neighborhood of $a$. Optimal laws converge weakly to the zero-deficit law, so the thermal weight in a small neighborhood of $a$ tends to $\lambda_a$. Shrinking the neighborhood makes $(R-R(a))/H_g$ arbitrarily close to $d/k$. Cauchy–Schwarz for $H_g$ on that neighborhood gives the same quadratic coefficient as a lower bound on the loss. Applying the argument to $-f$ gives the sharp lower bound for $E[f]$.
+
+For example, take $g(x)=x^2$ and $f(x)=x^4$. Then $R(x)=x^2+(b+1)x+b^2+b+1$. The losses from the linear upper and lower bounds are exactly $\frac{3b+1}{1-m}\delta^2+\frac{\delta^3}{(1-m)^2}$ and $\frac{b+3}{m-b}\delta^2-\frac{\delta^3}{(m-b)^2}$, respectively. The attaining nodes are $z=b+\delta/(1-m)$ with $c=1$ for the upper bound and $z=1-\delta/(m-b)$ with $c=b$ for the lower bound. Subtracting $(x-c)(x-z)^2(x+c+2z)$ from $x^4$ leaves a quadratic whose integral is fixed by the first three readings. The subtracted term has the sign of $x-c$ throughout the cap, proving both bounds.
+
+Take $u_0=h$ and $b=1/4$. Integer multiplicities $(896,105)$ at nodes $(5/16,1)$ and $(924,176)$ at nodes $(1/4,7/8)$ both give $385,385/2,4235/32$ at $h,2h,3h$. They give $882035/8192$ and $186725/2048$ at $5h$, attaining the ends of the prediction interval. With exact calibrations and these two candidate towers, an absolute error strictly below $135135/16384$ at $5h$ allows the midpoint to distinguish them.
+
 ## 5.2 Exact Left-Rank Floors, Higher-Moment Positivity Obstructions, and Two-Scale Irreconcilability {#sec-ou-ch05-s02}
 
 The $r = 400$ two-loop construction looks like a lifeline for trace-generated gauge kinetics. Yet probing three natural questions—how many charged left layers must survive, what happens at second and third thermal derivatives, and whether balance survives a second cutoff scale—exposes sheer mathematical cliffs.
