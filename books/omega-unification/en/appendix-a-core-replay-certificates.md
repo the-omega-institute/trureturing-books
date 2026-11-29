@@ -304,6 +304,17 @@ p e^{ia}+(1-p)e^{ib}=x.
 $$
 At $(h,a,b)=(0,\phi,-\phi)$ the real and imaginary parts on the left have Jacobian determinant $-\sin(2\phi)/4\ne0$ with respect to $(a,b)$. The implicit function theorem gives smooth angles $a(h),b(h)$ solving this equation on both sides of zero. With phases $e^{ia(h)/4},e^{ib(h)/4}$ the deficit is smooth, nonnegative, and zero at the origin, so $\Delta=O(h^2)$. Each target atom can receive only half the mass. At least $|h|$ must travel to the opposite target along a chord whose length tends to $2s>0$. Thus $W_2^2\ge s^2|h|$ near zero, ruling out every distance exponent above $1/4$.
 
+If the cost records the longest chord used, an atom of arbitrarily small mass can determine the answer. Let $W_\infty$ be the minimum over couplings of the essential supremum of the chord length. Write $z_\pm=e^{\pm i\theta}$ and $R=\sqrt{2+2c}$. At each prescribed deficit $0<\Delta\le L=c^2+c-1+3/64$, the maximum of $W_\infty(\mu,\mu_0)$ is $R$. At zero deficit the unique endpoint law gives distance zero.
+
+The closed chord balls of radius $R$ about the two roots exclude the open arcs $(\pi,\pi+2\theta)$ and $(\pi-2\theta,\pi)$, respectively. Every phase can therefore reach at least one root. To send exactly half the mass to each root, we must also bound the mass of each excluded arc. Put $a=\operatorname{Re}U$ and take
+$$
+g=1-a-(1-\operatorname{Re}(U^4))/16
+  =(1-a)^2((a+1)^2+1)/2.
+$$
+Everywhere $g\ge0$. On either open arc, $a<-\cos(2\theta)$ gives $g>2c^2-1/8$. If either arc carried more than half the mass, we would have $E[g]>c^2-1/16$. The fourth moment gives $E[g]=1-c+\Delta-7/64$, which would force $\Delta>L$. Throughout the stated range, send each excluded arc to its only available root and divide the overlap according to the remaining capacities. This coupling can split even a single atom in the overlap.
+
+To attain the radius at a prescribed deficit, give $\nu$ mass $1/8$ at $-1$ and mass $7/16$ at each of $e^{\pm3\pi i/4}$. Its fourth moment is $1/8-7/8=-3/4$ and its deficit is $D=c+(2+7\sqrt2)/16>L$. Mixing $\nu$ into the endpoint law with weight $\Delta/D$ gives exactly the required deficit. Every coupling must move the positive mass at $-1$ along a chord of length $R$. [Extremal calculation](https://github.com/the-omega-institute/trureturing-books/issues/3346#issuecomment-7258678362)
+
 ## Lower bound on the cost of four preselected bubble readings {#sec-ou-appa-bubble-four-point}
 
 Use the two-layer bubble readout from Section 6.1. At each witness mass $a$, put $q=z(1-z)$. The columns $L,M,H$ have the form $K(P)=\int_0^1\log(m+kz+Pq)\,dz$, with $(m,k)=(a,0),(a,2-2a),(2-a,0)$, respectively. The shared offset absorbs the momentum-independent kernel constants. The normalized cofactor weights $w$ annihilate $1,L,M$, have signs $s=(-1,1,-1,1)$, and satisfy $\|w\|_1=w\cdot s=1$. Thus the equal-amplitude interpolation equations $E=H-c_0-c_1L-c_2M=sd$ give $d=wH$. The ratio $M'/L'$ increases strictly, so the nuisance columns are invertible at three distinct points. The derivative of any such residual has at most two distinct positive zeros. Consequently $wH$ is nonzero and has the sign of the positive reference amplitude in the table throughout the ordered domain. With at most three distinct samples the nuisance columns can interpolate the heavy column, and the heavy squared modulus is unidentifiable. [Spectral comparison and zero bound](https://github.com/the-omega-institute/trureturing-books/issues/2649#issuecomment-7244637549)
