@@ -126,6 +126,36 @@ On the 19-point Behrend shell ($19$ vertices, $135$ chord edges, comprising $18$
 
 The physical intuition behind the two-step operator $\kappa L_q(L_q - cI)$ is immediate: a one-step Laplacian $\kappa L_q$ orders every charged mode monotonically away from zero, making it hard to carve out three light generations across five hypercharges simultaneously; folding the spectrum around the neutral mean $c$ allows modes near $\lambda \approx c$ to dip back down to small singular values without hand-assigning masses charge by charge (see [Chapter 7](ch07-chiral-three-generations.md) for the universal cut $9$ chiral spectrum).
 
+::: {.example #ex-ou-ch04-gauge-gap-closing-tolerance title="The extra spread needed to fill the gauge energy gap"}
+Use the [whole blocks of Chapter Five](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s03) with equal heavy thermal traces at each mass, a common total trace of at most $9$, a mass floor of $250\,\mathrm{TeV}$, and continuous one-loop step matching. At each comparison energy $Q$, hold one spectrum fixed across the independent input box $(\alpha_{\mathrm{em}}^{-1},\sin^2\theta_W,\alpha_s)\in[127.90,127.96]\times[0.23125,0.23133]\times[0.117,0.119]$. Hypercharge minus color has the widest range in this box. Its half-width $B=12353975533/139230000000$ bounds the worst inverse-coupling spread from below.
+
+Write $t=\log(Q/M_Z)/(2\pi)$ and $f=\log(250000\,\mathrm{GeV}/M_Z)/(2\pi)$, with $M_Z=91.1876\,\mathrm{GeV}$. The two energy windows attaining $B$ have facing endpoints
+
+$$
+\begin{aligned}
+a&=(w-U_0-f)/10,\\
+b&=(V_0-2w+f)/(69/2),
+\end{aligned}
+$$
+
+where $w=1137/156250$, $U_0=-13177527654743/278460000000$, and $V_0=5499638625023/34807500000$. [Derivation of the window endpoints](https://github.com/the-omega-institute/trureturing-books/issues/3897#issuecomment-7260340326)
+
+On $a\le t\le b$, let $p,q$ be the hypercharge-minus-color and weak-minus-color readings at the midpoints of the $(\alpha_{\mathrm{em}}^{-1},\sin^2\theta_W,\alpha_s^{-1})$ intervals. At tolerance $B$, $p$ is fixed at $p_*$ and $q$ is at most $q_+$. Increasing the tolerance to $B+\varepsilon$ gives $|p-p_*|\le\varepsilon$ and $q-q_+\le\varepsilon$. In signed $L/R$ and $H/C$ log exposures, the readings $(p_*,q_+)$ exceed the respective single-pair capacities $t-f$ by $10(t-a)$ and $(69/2)(b-t)$. Shifting the readings can reduce the exposures by at most $2\varepsilon$ and $4\varepsilon$, respectively. The first capacity bounds every spectrum with at most one $L/R$ pair. With two $L/R$ pairs, the trace budget leaves room for at most one $H/C$ pair, so the second capacity applies.
+
+Each bound is attainable. For $\varepsilon_1=5(t-a)$, choose shifts $(-\varepsilon_1,\varepsilon_1)$ using one $L/R$ pair and two $H/C$ pairs. For $\varepsilon_2=(69/8)(b-t)$, choose shifts $(\varepsilon_2,\varepsilon_2)$ using two $L/R$ pairs and one $H/C$ pair. Choose the masses by dividing each exposure equally among the corresponding threshold pairs. Both spectra satisfy the spread constraint at every input corner, with inverse couplings above $8$ throughout their running.
+
+The minimum extra tolerance is therefore $\min(\varepsilon_1,\varepsilon_2)$. It has a unique maximum $\varepsilon_*=(345/109)(b-a)$ at $t_*=(40a+69b)/109$. The least tolerance that covers every energy in the gap is $B+\varepsilon_*$. Rational outward bounds give
+
+$$
+\begin{aligned}
+352057959639800 &< Q_*/\mathrm{GeV} < 352057959640000,\\
+0.02794487737078 &< \varepsilon_* < 0.02794487737079.
+\end{aligned}
+$$
+
+[Written derivation and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/3903#issuecomment-7260619844)
+:::
+
 For comparison with the shell tower, consider one-loop finite-momentum subtraction at a fixed mass ratio $R=m_C/m_H>1$ and an external momentum scale $Q>M_Z$. Write $q=\log(Q/M_Z)>0$, $b=\log R$, and $x=\log(Rm_H^2/(QM_Z))$. The Feynman parameter $z$ enters through $s=\log(z(1-z))$, which turns the normalized angular weight $3(1-2z)^2\,\mathrm{d}z$ into the density $g(s)=6e^s\sqrt{1-4e^s}$ supported on $s<\log(1/4)$. Set $F=g*K_b$, where $K_b(w)=\sinh b/(\cosh w+\cosh b)$. The net doublet-minus-triplet threshold weight is $(4\pi)^{-1}\int_{x-q}^{x+q}F(u)\,\mathrm{d}u$. Strict log-concavity of $F$ makes equality of the endpoint values determine a unique peak $x_q$. [Peak uniqueness and the mass floor](https://github.com/the-omega-institute/trureturing-books/issues/2513#issuecomment-7243555163)
 
 On the left, $g(s)$ and $K_b(s)$ both decay like $e^s$. Their overlapping exponential tails give $F(u)\sim 12\sinh(b)(-u)e^u$. On the right, the support of $g$ is bounded above and $\int e^s g(s)\,\mathrm{d}s=1/10$, giving $F(u)\sim (\sinh b/5)e^{-u}$. At the trial point $x=-\tfrac12\log(60q)+y$, the ratio $F(x+q)/F(x-q)$ tends to $e^{-2y}$ as $q\to\infty$. Trial points with opposite signs of $y$ bracket the peak. Thus at fixed $R$ the peak doublet mass satisfies

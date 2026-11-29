@@ -126,6 +126,36 @@ $$
 
 之所以需要两步算子 $\kappa L_q(L_q - cI)$ 而非一步拉普拉斯 $\kappa L_q$，直觉异常清晰：一步算子把所有带荷非零本征值单调排布，很难在五种不同超荷下同时切出极轻的三代与高能重塔；而把二次抛物线折在中性谱均值 $c$ 处，$L_q$ 落在 $c$ 附近的本征值会自然折返变轻，在球壳上无需人工逐荷指定质量，便可能同时吐出低能轻谱与高能阈值（参见[第七章](ch07-chiral-three-generations.md)对五荷共同分界 $9$ 的手征分析）。
 
+::: {.example #ex-ou-ch04-gauge-gap-closing-tolerance title="闭合规范极差能窗缺口所需的容差"}
+取[第五章的整块谱](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s03)，要求每个质量处的三路重场热迹相等，共同总迹至多 $9$，质量下限为 $250\,\mathrm{TeV}$，采用连续的一圈阶跃匹配。在每个比较能标 $Q$，对独立输入盒 $(\alpha_{\mathrm{em}}^{-1},\sin^2\theta_W,\alpha_s)\in[127.90,127.96]\times[0.23125,0.23133]\times[0.117,0.119]$ 固定同一谱。超荷减色的读数在这个盒中变化最宽，半宽 $B=12353975533/139230000000$ 给出最坏逆耦合极差的下界。
+
+令 $t=\log(Q/M_Z)/(2\pi)$、$f=\log(250000\,\mathrm{GeV}/M_Z)/(2\pi)$，其中 $M_Z=91.1876\,\mathrm{GeV}$。恰好达到 $B$ 的两个能窗之间，左窗的右端与右窗的左端分别为
+
+$$
+\begin{aligned}
+a&=(w-U_0-f)/10,\\
+b&=(V_0-2w+f)/(69/2),
+\end{aligned}
+$$
+
+其中 $w=1137/156250$、$U_0=-13177527654743/278460000000$、$V_0=5499638625023/34807500000$。[能窗端点的推导](https://github.com/the-omega-institute/trureturing-books/issues/3897#issuecomment-7260340326)
+
+在 $a\le t\le b$，令 $p,q$ 为取 $(\alpha_{\mathrm{em}}^{-1},\sin^2\theta_W,\alpha_s^{-1})$ 区间中点时的超荷减色、弱减色读数。极差容差为 $B$ 时，$p$ 固定为 $p_*$，$q$ 至多为 $q_+$。容差增至 $B+\varepsilon$ 后，$|p-p_*|\le\varepsilon$ 且 $q-q_+\le\varepsilon$。把这两项读数换算为带符号的 $L/R$、$H/C$ 对数曝光量，在 $(p_*,q_+)$ 处，它们分别超出单对容量 $t-f$ 达 $10(t-a)$ 与 $(69/2)(b-t)$。改变读数最多可将两项曝光量分别降低 $2\varepsilon$ 和 $4\varepsilon$。有至多一对 $L/R$ 时，第一项容量给出下界。有两对 $L/R$ 时，迹预算只允许至多一对 $H/C$，第二项容量给出下界。
+
+两条下界各自可达。对 $\varepsilon_1=5(t-a)$，取读数偏移 $(-\varepsilon_1,\varepsilon_1)$，用一对 $L/R$ 和两对 $H/C$。对 $\varepsilon_2=(69/8)(b-t)$，取偏移 $(\varepsilon_2,\varepsilon_2)$，用两对 $L/R$ 和一对 $H/C$。把各曝光量均分到对应的阈值对即可选定质量。两组谱均满足所有输入角点的极差约束，沿跑动的逆耦合均大于 $8$。
+
+因此最小额外容差为 $\min(\varepsilon_1,\varepsilon_2)$。它在 $t_*=(40a+69b)/109$ 处取唯一最大值 $\varepsilon_*=(345/109)(b-a)$。让整个缺口内的每个能标都可达所需的最小容差为 $B+\varepsilon_*$。有理数外包区间给出
+
+$$
+\begin{aligned}
+352057959639800 &< Q_*/\mathrm{GeV} < 352057959640000,\\
+0.02794487737078 &< \varepsilon_* < 0.02794487737079.
+\end{aligned}
+$$
+
+[书面推导与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3903#issuecomment-7260619844)
+:::
+
 作为壳层质量塔的对照，在一圈有限动量减法中，固定质量比 $R=m_C/m_H>1$，取外部动量尺度 $Q>M_Z$。令 $q=\log(Q/M_Z)>0$、$b=\log R$、$x=\log(Rm_H^2/(QM_Z))$。角积分中的费曼参数为 $z$。变量 $s=\log(z(1-z))$ 把归一化权重 $3(1-2z)^2\,\mathrm{d}z$ 变为密度 $g(s)=6e^s\sqrt{1-4e^s}$，支撑为 $s<\log(1/4)$。记 $F=g*K_b$，其中 $K_b(w)=\sinh b/(\cosh w+\cosh b)$。双重态减三重态的净阈值权重为 $(4\pi)^{-1}\int_{x-q}^{x+q}F(u)\,\mathrm{d}u$。$F$ 严格对数凹，所以两端值相等的位置唯一确定峰值 $x_q$。[单峰性与质量下限](https://github.com/the-omega-institute/trureturing-books/issues/2513#issuecomment-7243555163)
 
 向左时，$g(s)$ 和 $K_b(s)$ 都按 $e^s$ 衰减。卷积中两段指数尾部重叠，使 $F(u)\sim 12\sinh(b)(-u)e^u$。向右时，$g$ 的支撑有上界，$\int e^s g(s)\,\mathrm{d}s=1/10$，所以 $F(u)\sim (\sinh b/5)e^{-u}$。在试探点 $x=-\tfrac12\log(60q)+y$，两端值之比 $F(x+q)/F(x-q)$ 随 $q\to\infty$ 趋于 $e^{-2y}$。取任意一对异号的 $y$ 即可夹住峰值。于是固定 $R$ 时，峰值双重态质量满足
