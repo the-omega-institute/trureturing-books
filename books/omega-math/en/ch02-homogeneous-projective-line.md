@@ -148,6 +148,12 @@ In the topology inherited from the real circle, $S^1(\mathbb{Q})$ is noncompact 
 **The homogeneous projective line $\mathbb{QP}^1$ closing into the rational unit circle $S^1(\mathbb{Q})$ via the Cayley map.** The three causal anchors—Past $[0 : 1] \mapsto (1, 0)$ ($\kappa = 1, s = 0$), Present self-dual equator $[1 : 1] \mapsto (0, 1)$ and $[-1 : 1] \mapsto (0, -1)$ ($\kappa = s = \frac{1}{2}$), and the singularity-free Future antipodal pole $[1 : 0] \mapsto (-1, 0)$ ($\kappa = 0, s = 1$)—close the loop without division by zero; formal grounds in [@thm-ch02-cayley-unit] and [@thm-ch02-antipodal-closure].
 :::
 
+Using the Past and Present anchors together as references shows how the denominator cap can change distinguishability. At state horizon $M=5$, compare $[3:4]$ and $[4:5]$. The squared normalized dot products with $[0:1]$ are $16/25$ and $25/41$. With $[1:1]$, they are $49/50$ and $81/82$. Choose the two readings independently from reduced fractions in $[0,1]$ with denominator at most $N$. A report fits both states if each reading is within absolute error $E$ of both fidelities for its reference.
+
+Take $E=1/50$. For the first reference, the two error intervals intersect on $[31/50,1291/2050]$, entirely inside $(3/5,2/3)$. If $a/b$ lies between these fractions, then $5a-3b$ and $2b-3a$ are positive integers, so $b=3(5a-3b)+5(2b-3a)\ge8$. Both intervals for the second reference contain $1$. At $N=7$ the states are therefore distinguishable even though the intervals for each reference overlap. At $N=8$ the mediant $5/8$ lies in the first overlap, and the states can share the report $(5/8,1)$.
+
+The minimum shared radius at each cap can also be computed by hand. At $N=7$ both first-reference fidelities lie between $3/5$ and $2/3$. The maximum errors at these endpoints are $1/25$ and $7/123$, respectively. Moving farther outside the bracket only increases the error. The least shared radius is thus $1/25$, attained by $(3/5,1)$. At $N=8$ every allowed reading below $1$ is at most $7/8$, so its distance from $81/82$ exceeds $1/50$. The second reference therefore gives a lower bound of $1/50$, attained by $(5/8,1)$.
+
 The table below collects five fundamental projective anchors and their exact rational readouts (`NUM`):
 
 | Projective Point $[P : Q]$ | Squared Norm $P^2 + Q^2$ | Fidelity $\kappa$ | Spread $s$ | Cayley Point $C([P : Q])$ | Causal and Geometric Role |
