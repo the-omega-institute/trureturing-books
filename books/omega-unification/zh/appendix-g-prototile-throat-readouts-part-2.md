@@ -31,3 +31,15 @@
 **MODEL · 三次检测共用一个零点纵坐标时，残留多少步数奇偶信息？** 沿用[三次二值检测](#mirror-arc-qomega-octarcon-three-binary-trials)中的等先验、类内均匀旋转和固定标记。对固定素数 $p$，从 $0<\gamma\le T$ 的零点纵坐标按重数等概率抽取一项，独立于旋转。用 $z=\cos(\gamma\log p)$ 校准对称翻转检测器：给定真保真度 $F$ 与 $z$，一次读一的概率为 $(1-z)/2+zF$。三次检测可共用一个 $\gamma$，也可逐次独立抽取。给定各次校准与固定的 $F$ 后，检测结果独立。判读者知道抽样规则，只收到三个输出位，每次实现的纵坐标与可见度留在校准装置内。
 
 把三项二值概率相乘，奇偶两类的一阶、二阶保真度矩相等，余下的三阶差只乘以 $\mathbb E[z_1z_2z_3]$。设同一单位标记的坐标平方为 $A,B,C$。对该标记的最佳判读正确率是 $1/2+10(A-B)^2(B-C)^2(C-A)^2|\mathbb E[z_1z_2z_3]|$。在三次检测开始前优化共同标记，最优坐标平方为 $(0,t,1-t)$ 的排列，其中 $t=(3-\sqrt3)/6$。相应三次正确率为 $1/2+(5/54)|\mathbb E[z_1z_2z_3]|$。记 $m_k$ 为 $\cos(k\gamma\log p)$ 的样本平均，独立抽取时乘子为 $m_1^3$，共用一项时为 $(3m_1+m_3)/4$。共轭零点给出相同余弦。[经典 RH 的冻结声明](lean:D5/S3/Zeros/GRH.riemannHypothesis) 给出 $|p^{k\rho}|=p^{k/2}$。[附录 C 的固定频率兰道公式](appendix-c.md#尖截断的陆道和) 配合 $\Lambda(p^k)=\log p$，给出 $m_k\sim-(\log p)/(p^{k/2}\log T)$。故独立抽取的判别优势按 $(\log T)^{-3}$ 衰减，共用一项时按 $(\log T)^{-1}$ 衰减。用前十万个正纵坐标、取 $p=2$，区间复算得到两种采样的最佳正确率分别约为 $0.500018459$ 和 $0.504733318$。这里 RH 进入的是频谱校准，是否共用同一纵坐标是观察者的实验选择。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7424816942)
+
+<a id="mirror-arc-qomega-clock-reference-centering"></a>
+
+**模型 · 在何处设定时间零点，可以消去[换钟造成的背景](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426651946)？** 允许观察者在两条路径上各自使用该路抽到的纵坐标，减去同一个已标定的参考时延 $g$。两路原有时延为 $x,y$，差为 $\delta=x-y>0$。若取 $g=y$，第二路的相位恒为零，交叉余弦亏损便精确等于 $1-\phi(\delta)$，两次抽样间可以有任意相关。实现这项控制需要每路在相位积累时都能调用自己的纵坐标。
+
+把参考时延连续移到 $g=y+t\delta$，$0\le t\le1$。以概率 $q$ 独立换钟，其余比较共用同一带号高度。对于书中以零为中心、宽度 $1/2$ 的全谱泊松律，亏损相对 $1-\phi(\delta)$ 增加
+
+$$
+\frac{q\delta}{4Z}\,[-t\log t-(1-t)\log(1-t)]+o(\delta)
+$$
+
+（自然对数，约定 $0\log0=0$）。将显式公式分别用到两个剩余时延，$\delta\log(1/\delta)$ 和线性项均按两段长度相加，留下上述分割项。当 $q>0$ 时，关于 $t$ 的这一阶系数在中点最大，两端的修正精确归零。$q=0$ 时各处修正均为零。若固定的带号高度律关于零对称，且有有限非零二阶矩，移动后的亏损与 $1-\phi(\delta)$ 之比趋于 $1-2qt(1-t)$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426704044)
