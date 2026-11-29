@@ -100,6 +100,44 @@ The table below selects 34 representative certificates from the 1,668 Python fil
 | [Ch 14](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-nine-cycle.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-nine-cycle.py) | `stdlib` / Arb | Explicit quadratic-algebraic nine-cycle construction achieving the minimal 24-state symmetric rank at $D = 392$ |
 | [Ch 14](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-minimal-memory.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-minimal-memory.py) | `python-flint` (`fmpq_mat`) | Exact rational-matrix realizations of the 38-state frozen-block and 19-state rank-19-modified minimal memory bounds |
 
+::: {.remark #rem-ou-appa-heat-window-scaling title="Optimal Readings as the Heat-Trace Calibration Range Narrows"}
+**Hand derivation (ARGUED).** In the positive spectral-measure model of [Chapter 5](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s01), put $A=S(u_0)>0$, $b=e^{-hY}$, and $L=1-b$, where $h>0$ and the squared-mass-ratio cap satisfies $0<Y<\infty$. Normalize spectral weights by $e^{-u_0y}/A$ and use $z=(e^{-hy}-b)/L\in[0,1]$. The first two readings give $A$ and $d=E z$. Set $d=2/3+\varepsilon<1$ and $a=1-d$, and write the calibrated third reading as $\theta=(E[z(1-z)]-2a/3)/(a\varepsilon)$. Take $\varepsilon>0$ and $0\le\theta\le1$.
+
+At fixed $\theta$, let $G(\theta)$ be the difference between the maximum expectation of $p(z)=z^2(1-z)^3$ and its expectation on the two-point spectrum retaining the endpoint $1$. Put $t=2/3+\varepsilon\theta$, $B=2-d$, and $w=2/3+k$, where $k(B+3k/2)=a\varepsilon\theta$ defines the nonnegative root. The polynomial $Q(z)=z^2-(1+w)z+3w^2/2$ satisfies $E Q=0$. Since $Q(0)>0$, $Q(d)\le0$, and $Q(1)\ge0$, its roots lie in $[0,1]$ and bracket $d$. The nonnegative remainder $(z+2w-1)Q(z)^2$ makes a quadratic when added to $p$, so the spectrum on the roots with mean $d$ attains the upper bound. Using $E Q=0$ to evaluate the remainder on the spectrum at $t,1$ gives $G=(d-t)(2w-d+t)Q(1)^2/a$.
+
+An absolute half-width $\tau$ in the ordinary third heat trace corresponds to $\delta=\tau/(A L^2a\varepsilon)$. For $0\le\delta<1/2$, let $c$ maximize the minimum gain over a window $[c-\delta,c+\delta]\subseteq[0,1]$, and call the guaranteed gain $W$. The optimal center balances $G(c-\delta)=G(c+\delta)$. Indeed, on $0<\theta<1$, $G$ is a positive constant times the product of $1-\theta$, $B+2k+\varepsilon\theta$, $k^2$, and $(1+3k/2)^2$. The function $k$ is increasing and concave, so $\log G$ is strictly concave and the peak is unique. The maximum guarantee occurs where the window endpoints on opposite sides of the peak give equal gains. At $\delta=0$ use the peak itself.
+
+Write $f(s)=s^2(1-s)$, so $4G(s)/\varepsilon^3=f(s)M(\varepsilon,s)$, where
+$$
+M(\varepsilon,s)=4a(B+2k+\varepsilon s)
+                  \left(\frac{1+3k/2}{B+3k/2}\right)^2 .
+$$
+Here $k$ is evaluated at $\theta=s$. Near $\varepsilon=0$, $M$ is analytic with $M(0,s)=1$ and $\partial_\varepsilon M(0,s)=m_1(s)=-9/4+21s/16$. Set
+$$
+C=\frac{1+\sqrt{1-3\delta^2}}{3},\qquad
+q=1-2\delta,\qquad
+\ell=C-\delta,\qquad
+U=\frac{21 f(\ell)}{16(6C-2)}.
+$$
+As $\varepsilon\downarrow0$, the following expansions hold uniformly for $0\le\delta<1/2$.
+$$
+\begin{aligned}
+c &= C+\varepsilon U+O(\varepsilon^2 q^2),\\
+\frac{4W}{\varepsilon^3q^2}
+  &= \frac{f(\ell)}{q^2}
+    +\varepsilon\,\frac{f(\ell)m_1(\ell)+f'(\ell)U}{q^2}
+    +O(\varepsilon^2).
+\end{aligned}
+$$
+
+Divide the endpoint difference by $2\delta$ and extend it by its derivative value at $\delta=0$. The leading equation is $2c-3c^2-\delta^2=0$, with nonzero slope $2-6C$ at $C$. Since $f(C-\delta)=f(C+\delta)$, the first-order endpoint quotient at $C$ is $21 f(\ell)/16$. Implicit differentiation gives $U$. To control nearly full windows, write $c+\delta=1-q^2R$, so $c-\delta=q-q^2R$. Divide the endpoint equality by $q^2$. At $q=0$ the equation reduces to $R M(\varepsilon,1)=M(\varepsilon,0)$, with positive derivative in $R$. Thus $R$ and the gain after division by $q^2$ extend analytically. Taylor expansion on the compact parameter range gives the uniform remainders and
+$$
+\lim_{\delta\uparrow1/2}\frac{4W}{\varepsilon^3q^2}
+    =M(\varepsilon,0)=\frac{4(1/3-\varepsilon)}{4/3-\varepsilon}.
+$$
+The limit is positive. As the window approaches the full range, the guaranteed gain decays with the square of the uncovered fraction. The corresponding unnormalized probe gap is $A L^5 W$.
+:::
+
 ## A.4 Local Reproduction Environment, Audit Discipline, and Verification Commands {#sec-ou-appa-reproducibility}
 
 Scripts fall into two dependency tiers: purely integer, rational, and combinatorial certificates require only the **Python 3 standard library**, whereas rigorous real/complex ball enclosures (Arb) and exact rational-matrix linear algebra (FLINT `fmpq_mat`) require **`python-flint 0.9.0`**. Selected polyhedral finite-element checks and trial-function fits additionally invoke **`NumPy 2.x`** (with final inequalities independently certified by `python-flint`), octahedral chiral operator matrices use **`SymPy 1.14`**, and `ShellProjection.lean` replays under **Lean `v4.35.0`**.

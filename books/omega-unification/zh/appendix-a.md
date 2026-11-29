@@ -100,6 +100,44 @@ $$
 | [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-nine-cycle.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-nine-cycle.py) | `stdlib` / Arb | $D = 392$ 处用九环二次代数解显式达成 24 态极小辅助维数的对称构造证书 |
 | [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-minimal-memory.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-minimal-memory.py) | `python-flint` (`fmpq_mat`) | 固定旧块需 38 态与秩十九正定修正需 19 态的精确有理矩阵双极小构造 |
 
+::: {.remark #rem-ou-appa-heat-window-scaling title="热迹校准范围收窄时的最优读数"}
+**手工推导（ARGUED）。** 在[第五章](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s01)的正谱测度模型中，令 $A=S(u_0)>0$、$b=e^{-hY}$、$L=1-b$，其中 $h>0$，且平方质量比上限满足 $0<Y<\infty$。以 $e^{-u_0y}/A$ 归一化谱权，取 $z=(e^{-hy}-b)/L\in[0,1]$。前两次读数给出 $A$ 和 $d=E z$。设 $d=2/3+\varepsilon<1$、$a=1-d$，并以 $\theta=(E[z(1-z)]-2a/3)/(a\varepsilon)$ 表示第三次读数。以下取 $\varepsilon>0$ 与 $0\le\theta\le1$。
+
+固定 $\theta$ 时，探针 $p(z)=z^2(1-z)^3$ 的最大期望与保留端点 $1$ 的两点谱之间有一个差值 $G(\theta)$。令 $t=2/3+\varepsilon\theta$、$B=2-d$、$w=2/3+k$，其中 $k(B+3k/2)=a\varepsilon\theta$ 取非负根。多项式 $Q(z)=z^2-(1+w)z+3w^2/2$ 满足 $E Q=0$。由 $Q(0)>0$、$Q(d)\le0$ 和 $Q(1)\ge0$，两根在 $[0,1]$ 内并夹住 $d$。余项 $(z+2w-1)Q(z)^2$ 非负，与 $p$ 相加后为二次式，因此在两根上取均值为 $d$ 的谱即达到上界。令 $E Q=0$，在 $t,1$ 两点谱上求余项期望，得到 $G=(d-t)(2w-d+t)Q(1)^2/a$。
+
+第三次热迹的绝对误差半宽 $\tau$ 对应 $\delta=\tau/(A L^2a\varepsilon)$。在 $0\le\delta<1/2$ 时，使窗口 $[c-\delta,c+\delta]\subseteq[0,1]$ 内最小增益最大的中心记为 $c$，保证增益记为 $W$。等式 $G(c-\delta)=G(c+\delta)$ 确定最优中心。事实上，在 $0<\theta<1$，$G$ 是正因子 $1-\theta$、$B+2k+\varepsilon\theta$、$k^2$ 和 $(1+3k/2)^2$ 的常数倍。$k$ 递增且凹，故 $\log G$ 严格凹，峰值唯一。最大保底增益在峰两侧的两个窗口端点取等值。$\delta=0$ 时取峰值。
+
+写 $f(s)=s^2(1-s)$，则 $4G(s)/\varepsilon^3=f(s)M(\varepsilon,s)$，其中
+$$
+M(\varepsilon,s)=4a(B+2k+\varepsilon s)
+                  \left(\frac{1+3k/2}{B+3k/2}\right)^2 .
+$$
+这里 $k$ 按 $\theta=s$ 计算。在 $\varepsilon=0$ 附近，$M$ 解析，且 $M(0,s)=1$、$\partial_\varepsilon M(0,s)=m_1(s)=-9/4+21s/16$。令
+$$
+C=\frac{1+\sqrt{1-3\delta^2}}{3},\qquad
+q=1-2\delta,\qquad
+\ell=C-\delta,\qquad
+U=\frac{21 f(\ell)}{16(6C-2)}.
+$$
+当 $\varepsilon\downarrow0$ 时，下列展开对 $0\le\delta<1/2$ 一致成立。
+$$
+\begin{aligned}
+c &= C+\varepsilon U+O(\varepsilon^2 q^2),\\
+\frac{4W}{\varepsilon^3q^2}
+  &= \frac{f(\ell)}{q^2}
+    +\varepsilon\,\frac{f(\ell)m_1(\ell)+f'(\ell)U}{q^2}
+    +O(\varepsilon^2).
+\end{aligned}
+$$
+
+把端点差除以 $2\delta$，并在 $\delta=0$ 处以导数延拓。零阶方程为 $2c-3c^2-\delta^2=0$，其根 $C$ 处的斜率 $2-6C$ 不为零。由于 $f(C-\delta)=f(C+\delta)$，一阶端点差商在 $C$ 处为 $21 f(\ell)/16$。隐函数给出上式中的 $U$。为控制接近全宽窗口的情形，写 $c+\delta=1-q^2R$，则 $c-\delta=q-q^2R$。将两端等式除以 $q^2$ 后，$q=0$ 处的方程为 $R M(\varepsilon,1)=M(\varepsilon,0)$，其关于 $R$ 的导数为正。故 $R$ 和除去 $q^2$ 的增益均可解析延拓。紧致参数区间上的泰勒展开给出一致余项，并有
+$$
+\lim_{\delta\uparrow1/2}\frac{4W}{\varepsilon^3q^2}
+    =M(\varepsilon,0)=\frac{4(1/3-\varepsilon)}{4/3-\varepsilon}.
+$$
+这个极限为正。窗口趋于全宽时，保证增益按未覆盖比例的平方衰减。对应的未归一化探针差值为 $A L^5 W$。
+:::
+
 ## A.4 本地复现环境、断言规程与标准核验命令 {#sec-ou-appa-reproducibility}
 
 仓库中全部脚本按依赖分为两档：纯整数、有理数与组合证书仅需 **Python 3 标准库**；使用严格实复球算术（Arb）或精确有理矩阵（FLINT `fmpq_mat`）的证书需要 **`python-flint 0.9.0`**。少数多面体有限元探索与连续试探拟合脚本另使用 **`NumPy 2.x`**（其最终不等式仍由 `python-flint` 独立外包认证），八面体手征精确矩阵运算另使用 **`SymPy 1.14`**；`ShellProjection.lean` 使用 **Lean `v4.35.0`** 核验。
