@@ -1,8 +1,8 @@
 {
   "files": [
-    {"path": "books/omega-unification/replay/three-axis-comb-certificate.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
+    {"path": "books/omega-unification/replay/three-axis-comb-certificate.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/omega-unification/replay/three-axis-comb-witness.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
-    {"path": "books/omega-unification/replay/three-axis-two-stage-certificate.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
+    {"path": "books/omega-unification/replay/three-axis-two-stage-certificate.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/omega-unification/replay/three-axis-two-stage-witness.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": ".chrono-harness/filemap.replay.json", "owner": "maintenance", "surface": "membership", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/omega-unification/replay/prime-octant-itinerary.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
