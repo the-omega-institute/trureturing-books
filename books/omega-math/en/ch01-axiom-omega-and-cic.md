@@ -264,6 +264,14 @@ Let $G$ be a symmetric rational four-by-four matrix indexed from zero, with diag
 
 In the transport space above, $A=1-t$ and $C=1-\kappa(z,w')$. Law II gives four-point Gram positivity and nonnegative readings, so $C\le1$ and hence $d^2\le1-t$. At $t=3/5$, the five-point endpoint has $(13/20)^2=169/400>2/5$ and cannot occur in the whole space. This test uses opposite weights within each pair. For a prescribed table, the remaining directions impose further constraints on extension.
 
+**Choosing nonnegative readings in a four-point completion (hand derivation).** Label four points $0,1,2,3$ and prescribe cyclic readings $(4/5,0,4/5,0)$. Write $u=\kappa(0,2)$ and $v=\kappa(1,3)$ for the two missing chords. Choosing $u=3/5$, the planar vectors $(1,0),(4/5,-3/5),(3/5,4/5),(0,1)$ realize all prescribed readings and give $v=-3/5$. With $u$ fixed at $3/5$, the weights $(-2,1,2,-1)$ give
+
+$$
+Q=-\frac{6}{5}-2v .
+$$
+
+Every nonnegative $v$ therefore makes the form negative. Choose both chords to be zero and the pairs $(0,1)$ and $(2,3)$ instead form two orthogonal positive semidefinite blocks. This completion preserves the four cyclic readings and satisfies the nonnegativity requirement.
+
 **Five-point feasibility and global extension (hand derivation).** Take $t=4/5$, $a=b=c=e=0$, and $r=7/25$. Then $G$ splits into two orthogonal Gram blocks. The first two points have vectors $(1,0),(4/5,3/5)$ and the last three have vectors $(1,0),(4/5,3/5),(4/5,-3/5)$, so $G$ is positive semidefinite.
 
 Suppose these data came from a global model satisfying Laws I and II. The map $T(u)=[x,y,u]$ has inverse $T^{-1}(u)=[y,x,u]$ and preserves the reading. Write $u_j$ for the Gram vectors at $T^jz$. The squared norm of $u_{-1}-2t u_0+u_1$ is $2(1+r-2t^2)=0$. Positive semidefiniteness makes this combination orthogonal to $u_2$, so
