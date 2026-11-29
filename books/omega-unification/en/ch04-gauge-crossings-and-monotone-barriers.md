@@ -101,6 +101,34 @@ $$
 
 A triple crossing therefore requires $D(t)>8.05440519+1.1751(t-s)$. Keeping $D\le8.05440519$ after every matching step excludes exact triple crossings throughout. If only $A_3$ jumps, the corresponding sufficient condition is a cumulative signed shift $\sum_{j=1}^{k}\Delta_{j3}\le4.027202595$ after every threshold $k$. In the two-loop model with freely chosen matching shifts and zero Yukawa matrices, the first Dirac color octet can activate at the electroweak crossing in $0<t<40$, with a shift that raises $A_3$ to the common value. Activating a second octet at $t=40$ and undoing that shift returns the final sum to zero after a triple crossing on the right side of the first threshold. Applying the bound to a particular spectrum requires computing the matching shifts in the chosen renormalization scheme. [Representation indices and written derivation](https://github.com/the-omega-institute/trureturing-books/issues/2686#issuecomment-7244734399) · [Color-only counterexample and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/2686#issuecomment-7244839969)
 
+::: {.example #ex-ou-ch04-pointwise-minimum-gauge-trace title="The least heavy trace that attains the optimum at each energy"}
+Use continuous one-loop step matching with only the whole $L,R,H,C$ blocks of Chapter Five. Require equal heavy thermal traces in all three channels at each mass and a common total trace of at most $9$. At $M_Z=91.1876\,\mathrm{GeV}$, vary $(\alpha_{\mathrm{em}}^{-1},\sin^2\theta_W,\alpha_s)$ independently in $[127.90,127.96]\times[0.23125,0.23133]\times[0.117,0.119]$. At each comparison energy, choose one spectrum for the full input box and take the worst spread of the three inverse couplings. [Whole blocks and their one-loop weights](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s03)
+
+Write $t=\log(Q/M_Z)/(2\pi)$, $f=\log(M_{\min}/M_Z)/(2\pi)$ and $h=t-f$, with $250\le M_{\min}/\mathrm{TeV}\le600$. At the intrinsic tolerance $B=12353975533/139230000000$, the facing endpoints of the two energy windows are $a=(w-U_0-f)/10$ and $b=2(V_0-2w+f)/69$, where $w=1137/156250$, $U_0=-13177527654743/278460000000$, and $V_0=5499638625023/34807500000$. For $a\le t\le b$, the smallest spread at each energy is $B+\min(E_1,E_2)$, where
+
+$$
+\begin{aligned}
+E_1&=\max\{5(t-a),\,8(t-a)-3S/5\},\\
+E_2&=(69/8)(b-t),\qquad S=9578509021/139230000000.
+\end{aligned}
+$$
+
+Let $t_*$ be the unique energy coordinate with $E_1=E_2$. The least common total trace that attains the optimum is $6$ on $[a,t_*]$ and $9$ on $(t_*,b]$. Both spectra attain the optimum at the peak. [Derivation of the pointwise spread](https://github.com/the-omega-institute/trureturing-books/issues/3909#issuecomment-7260798288)
+
+A positive threshold pair consists of one Dirac block and two scalar blocks of the opposite type at the same mass. An $L/R$ pair costs four trace units and an $H/C$ pair costs one. Let $k,j$ be the sums of the absolute Dirac-count differences at each mass. Balance at each mass gives a trace of at least $4k+j$, and the signed exposures satisfy $|u|\le kh$ and $|v|\le jh$. At the center of the input box, let $d_p,d_q$ be the displacements of hypercharge minus color and weak minus color from the upper endpoint of the segment allowed at tolerance $B$. Extra tolerance $e$ requires $|d_p|\le e$, $d_q\le e$, and $d_q\le d_p+S+e$. The exposures are
+
+$$
+\begin{aligned}
+u&=h+10(t-a)+(5d_p-3d_q)/4,\\
+v&=h+4E_2-(5d_p+3d_q)/2.
+\end{aligned}
+$$
+
+On $[a,t_*]$, a spectrum with $k\le1$ can attain $e=E_1$ only at equality in the lower bound for the first exposure. The expression $5d_p-3d_q=5(d_p+e)+3(e-d_q)-8e$ also equals $2(d_p+e)+3(d_p+S+e-d_q)-5e-3S$. Equality forces $(d_p,d_q)=(-E_1,\min(E_1,S))$ and $u=h>0$. Substitution gives $h<v<2h$, with the upper bound checked at the vertices of the affine regions. One $L/R$ pair must sit at the mass floor. Two $H/C$ pairs realize the required exposure if both normalized log masses are $t-v/2$.
+
+On $(t_*,b]$, $E_2<E_1$, so $k=2$ is required. Then $j\le1$, and $v\le h$ together with $5d_p+3d_q\le8E_2$ forces $d_p=d_q=E_2$ and $v=h>0$. One $H/C$ pair must sit at the floor. The two $L/R$ pairs can both take normalized log mass $t-u/2$, with $h<u<2h$. Rational arithmetic covers both endpoints, the peak, and the change of active constraint for one $L/R$ pair. It checks every input corner and the mass constraints and keeps all three inverse couplings above $8$ along the flow. [Full derivation and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/3925#issuecomment-7261022471)
+:::
+
 To test whether the discrete heavy tower of the 19-point Behrend shell can generate such an asymmetric hierarchy and close the $\Delta\alpha^{-1} > 3.66$ gap on its own, we first define the charged magnetic Laplacian, its two-step mass operator, and the weak-center parity decomposition.
 
 ::: {.definition #def-ou-ch04-magnetic-laplacian title="The 19-Point Behrend Magnetic Laplacian, Two-Step Mass Operator, and Weak-Center Parity Sectors"}
