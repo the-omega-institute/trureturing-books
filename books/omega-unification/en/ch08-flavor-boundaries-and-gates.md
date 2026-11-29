@@ -747,6 +747,14 @@ Heavy neutral sets test the mass assumption behind the light-channel bound. Requ
 
 Moving these pairs above threshold also leaves a scattering test using only the original light fields. The $69$ light complex scalar components through $M_Q$ have minimal coupling and give $|a_0(2\mu)|\simeq0.53741$ in the same massless tree approximation. This subset reaches $|\operatorname{Re}a_0|=1/2$ at $E/\mu\simeq1.92913$. The heavy construction can satisfy the algebraic Newton and vacuum equations while closing its added production channels through the tested energies. The original light scalar sector already limits perturbative control at the higher test energy.
 
+How quickly does the scalar wave of the heavy neutral sets grow once their pair channel opens? Let $E=\sqrt s$, $e=E/(2m_N)>1$ and $\beta=\sqrt{1-e^{-2}}$. For a minimally coupled scalar pair, the trace part of the graviton vertex is proportional to $s+2m_N^2$. This multiplies the massless scalar amplitude by $(1+2m_N^2/s)^2$ for two equal-mass vertices. In a channel normalized to include the two-body phase space, a further factor $\beta$ enters. The coherent $s$-channel partial wave of $n$ complex species in the same large-species approximation is therefore
+
+$$
+ |a_0|=\frac{nG_N(2m_N)^2}{12}\,\beta\,\bigl(e+1/(2e)\bigr)^2.
+$$
+
+Both factors depending on $e$ increase above threshold. For $n=2606$ and the fitted heavy singlet mass, the scalar subset alone reaches $1/2$ at $E/(2m_N)-1\simeq5.99339\times10^{-5}$, or $E/\mu\simeq2.00013195$. The velocity there is only $\beta\simeq0.01095$. The retained mass and phase-space dependence resolves a narrow energy interval that the massless approximation cannot describe. [Massive scalar graviton partial wave, equation (4.4)](https://doi.org/10.1007/JHEP11(2020)136)
+
 One can relax the assumptions on the original light scalars as well. Allow their curvature couplings to vary, keep the heavier original fields fixed, and permit extra free light neutral scalars, Weyl fields and massless Abelian vectors. Require the additions to cancel the ordinary character separately at each mass. Let $2L$ be the number of new real scalars and $V$ the number of new vectors. The shell counts then give $L+V$ new Weyl components in total. At $E=k\mu$ the spin-two criterion requires $L+3V\le(3/5)[20/(kq)^2-175]$, with $q=\mu/M_P$. Each extra vector uses part of this allowance and has negative net Newton weight even after counting the additional Weyl component.
 
 For the $69$ original complex light scalar components, denote their proper-time weights by $e_j=E_2(m_j^2/\mu^2)$ and put $S_1=\sum_j e_j$, $S_2=\sum_j e_j^2$. The spin-zero criterion bounds the sum of the squared trace couplings of old and new scalars by $6/(kq)^2$ in complex-scalar units. Cauchy–Schwarz and the unit upper bound on each new kernel therefore bound the improvement over the original minimally coupled Newton moment by
