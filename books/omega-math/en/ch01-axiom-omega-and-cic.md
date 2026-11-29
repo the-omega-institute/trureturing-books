@@ -157,6 +157,16 @@ For $d<0$, interchange the first two points and take $a=0,b=-d$. The full proof 
 
 **A finite integer-weight example (hand derivation).** Take $r=d=3/4$, $a=d$ and $b=0$. Since $r^2+d^2=9/8$, these readings lie outside the unit disk. Can integer weights of absolute value at most $2$ detect this? Simultaneously reversing all signs preserves the Gram form, so write $u=-m$. For $m=0$ the form is $v^2+w^2$. For $m=1,2$ the completed squares above show that the minimum occurs when $v$ and $w$ are each nearest to $3m/4$. The choice $(v,w)=(1,1)$ attains the minimum in both cases, and both minima are zero. The readings pass all $125$ tests. Raising the cap to $3$ admits $(u,v,w)=(-3,2,2)$, which gives $Q=-1$. [Derivation and exact finite-weight tests](https://github.com/the-omega-institute/trureturing/issues/35510#issuecomment-7249247222)
 
+Two probes can compare the same row difference. Take four points $x,y,z,w$, write $r=\kappa(x,y)$ and $s=\kappa(z,w)$, and let $d=[\kappa(x,z)-\kappa(y,z)]-[\kappa(x,w)-\kappa(y,w)]$. At weights $(t,-t,h,-h)$ the Gram form reduces to $At^2+2dth+Bh^2$, where $A=2(1-r)$ and $B=2(1-s)$. If $A>0$, choosing $h=1$ and $t=-d/A$ gives $d^2\le AB$. If $A=0$, setting $h=1$ leaves an affine function that is nonnegative for every rational $t$, so $d=0$. Thus $d^2\le 4(1-r)(1-s)$. For example, at $r=1/2$ and $s=7/8$, the two row differences can differ by at most $1/2$.
+
+The bound is attained for symmetric normalized kernels with signed readings. Fix $r,s\in[-1,1]\cap\mathbb Q$ and choose the four cross readings $\kappa(x,z),\kappa(x,w),\kappa(y,z),\kappa(y,w)$ to be $d/4,-d/4,-d/4,d/4$ in that order. For arbitrary weights $(p,q,u,v)$ on the four points, set $t=(p-q)/2$ and $h=(u-v)/2$. The full Gram form is
+
+$$
+\frac{1+r}{2}(p+q)^2+\frac{1+s}{2}(u+v)^2+At^2+2dth+Bh^2.
+$$
+
+The first two terms are nonnegative. If $A>0$, the remaining terms are $A(t+dh/A)^2+(B-d^2/A)h^2$. If $A=0$, the bound forces $d=0$ and the remaining term is $Bh^2$. This realizes every rational $d$ in the stated range. The construction allows negative readings, and the upper bound also applies to the nonnegative kernels of Law II.
+
 The three-point criterion and the five-point criterion below both use Mathlib’s ordered rational numbers. Both Lean proofs depend on `propext`, `Classical.choice`, and `Quot.sound`. Law II also requires $r\ge0$.
 
 At $r=1$ the three-point criterion gives $d=0$. How closely must the two rows agree if the instrument accepts only integer weights of absolute value at most a positive integer $B$? Write $a,b$ for the readings of the first two points against the third, and put
