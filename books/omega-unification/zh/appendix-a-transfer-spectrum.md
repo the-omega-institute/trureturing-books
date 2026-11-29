@@ -279,7 +279,7 @@ $$
 
 若另有次数至多为 $d$ 的未知复接触多项式 $P$，则任意 $17+d$ 个互异非负谱点的精确零读数迫使 $P$ 与 $T$ 分别恒零，少一档仍有接触与交换的精确抵消。若 $P\ne0$，取其一个非零实分量 $Q$，设次数为 $k$。乘以 $D$ 后对相应实分量求十六阶导，分子 $N$ 消失，只剩 $(DQ)^{(16)}$。$D$ 的十九个严格负根按重数计，故 Rolle 定理使这条 $k+3$ 次多项式至少还保有三个负根。它至多有 $k$ 个非负根，原读数因而至多有 $k+16$ 个互异非负零点。少一档的构造则由相位微分满秩与接触系数的插值自由度给出。[接触项的判定与反例](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261134065)
 
-精确零判定的次数与有限误差的放大率由不同条件决定。在 $Nh=16$、$h=1/20$ 的周期时间格上，十六个指定非零 Matsubara 档可将 $\sup_{x\ge0}|T(x)|$ 界在最大所测振幅的 $3.593$ 倍以内。改用 $h=1/64$ 时，以 $x=8192,16384$ 两个实测高频档拟合仿射函数，再从其余十六个指定非零档中扣除该函数。全轴交换振幅至多为这十六项残差最大模的 $4.969$ 倍。与此相对，$h=1/4$ 只允许 $x=4h^{-2}\sin^2(\pi k/N)\le64$。相位任意可调时，接近标定的背景在 $x=700$ 的振幅可以超过整个带内最大振幅的 $4.00\times10^{10}$ 倍。[实际细格档位与插值界](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261214314) · [粗格带宽的下界见证](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261147848)
+精确零判定的次数与有限误差的放大率由不同条件决定。在 $Nh=16$、$h=1/20$ 的周期时间格上，十六个指定非零 Matsubara 档可将 $\sup_{x\ge0}|T(x)|$ 界在这十六档交换振幅 $|T(x_k)|$ 最大值的 $3.593$ 倍以内。改用 $h=1/64$，设原始读数是 $Y=P+T$，其中 $P$ 为未知仿射函数。用 $x=8192,16384$ 两个高频读数拟合直线，再从其余十六个指定非零档中扣除拟合值。记这十六项残差的最大模为 $R$。读数精确时，全轴交换振幅至多为 $4.969R$。若每档测量误差的模至多为 $\delta$，则用实测残差得到的界为 $4.969(R+4\delta)$。与此相对，$h=1/4$ 只允许 $x=4h^{-2}\sin^2(\pi k/N)\le64$。相位任意可调时，接近标定的背景在 $x=700$ 的振幅可以超过整个带内最大振幅的 $4.00\times10^{10}$ 倍。[实际细格档位与插值界](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261214314) · [粗格带宽的下界见证](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261147848)
 
 原弧联络只让弦长平方为 $724$、$804$ 的两组有向键改变相位。即使允许这两个有效相位 $z,w\in U(1)$ 独立转动，偶数层、$h=1/4$ 的静态与 Nyquist 档也满足
 
@@ -287,7 +287,7 @@ $$
 \max\{|T(0)|,|T(64)|\}\ge4.12\times10^{-11}\max\{|z-1|,|w-1|\}.
 $$
 
-这个界用已扣除接触的读数，覆盖整个两相位环面。两档同时为零恰当两相位同时复位，而在原弧高的一参数族中，两项相位斜率之比无理，只有标定弧高能同时复位。若只在任一个有限 $x\ge0$ 读取复交换，标定零点的实雅可比行列式为正，局部绕数为 $+1$。环面上孤立零点的总绕数为零，因此在独立两相位族中，单档必有另一个零响应背景。这些手工推导与区间证书用于指定的辅助源。物理重子流及其接触仍须从主配分函数导出。[原弧联络](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261266019) · [双频分离与单档盲点](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261365942)
+这个界用已扣除接触的读数，覆盖整个两相位环面。两档同时为零恰当两相位同时复位，而在原弧高的一参数族中，两项相位斜率之比无理，只有标定弧高能同时复位。若只在任一个有限 $x\ge0$ 读取复交换，标定零点的实雅可比行列式为正，局部绕数为 $+1$。若它是唯一零点，挖去包围它的小圆盘后，$T/|T|$ 在剩余环面上处处有定义。由 Stokes 定理，这个曲面的边界绕数为零，却又由标定点的局部绕数得到 $-1$。因此单档必有另一个零响应背景。这些手工推导与区间证书用于指定的辅助源。物理重子流及其接触仍须从主配分函数导出。[原弧联络](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261266019) · [双频分离与单档盲点](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261365942)
 
 ## 十九站四次作用的静态源标定 {#sec-ou-appa-quartic-static-exchange}
 
