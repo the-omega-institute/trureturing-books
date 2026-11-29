@@ -542,13 +542,13 @@ $$
 
 这些整数之和为 $998567$。于是 $J-\beta|m|^2\ge(1-q)J\ge0$，证明了整个 $\log31$ 支撑类的下界。内区间能量控制涨落，对数势能与加权均值估计吸收两种算术平移的损失，未假设任一自相关的符号或零点实部。较短区间的 $\delta_0$、$\delta_{19}$ 与 $1/100$ 下界继续成立；任意支撑的正性仍需下面的算术输入。
 
-**长度 $\log311$：双侧 Schur 损失与反射分块。** 当区间长度越过 $\log256$，位移 $\log16$ 小于区间长度的一半，中央窄带内会同时受到两个方向的平移。保留两侧损失，把各格剩余的 Gamma 能量分别用于补平方。下面的手工推导（`ARGUED`）证明：对支撑包含在任一长度 $0<\ell\le\log311$ 的区间内的复值 $f\in C_c^\infty(\mathbb R)$，有
+**长度 $\log331$：双侧 Schur 损失与反射分块。** 当区间长度越过 $\log256$，位移 $\log16$ 小于区间长度的一半，中央窄带内会同时受到两个方向的平移。保留两侧损失，把各格剩余的 Gamma 能量分别用于补平方。下面的手工推导（`ARGUED`）证明：对支撑包含在任一长度 $0<\ell\le\log331$ 的区间内的复值 $f\in C_c^\infty(\mathbb R)$，有
 
 $$
 \mathcal W_{\rho,5}(f)\ge\frac1{1000}\|f\|_2^2.
 $$
 
-取包含支撑的区间 $[0,L]$，其中 $L=\log311$。小于 $311$ 且模 $5$ 余 $1$ 的素数幂只有 $11,16,31,41,61,71,81,101,121,131,151,181,191,211,241,251,256,271,281$。$11$ 的迹为 $0$，$16$ 的幂迹为 $-1$。三次式 $q(x)=x^3-x-1$ 在 $31,41$ 处无根，故两处的迹均为 $-1$；可分别用 $x^{31}\equiv6x^2+6x+27$、$x^{41}\equiv12x^2+2x-8\pmod q$，再与 $q$ 作最大公因式核对。在 $61,71$ 两处满足
+取包含支撑的区间 $[0,L]$，其中 $L=\log331$。小于 $331$ 且模 $5$ 余 $1$ 的素数幂只有 $11,16,31,41,61,71,81,101,121,131,151,181,191,211,241,251,256,271,281,311$。$11$ 的迹为 $0$，$16$ 的幂迹为 $-1$。三次式 $q(x)=x^3-x-1$ 在 $31,41$ 处无根，故两处的迹均为 $-1$；可分别用 $x^{31}\equiv6x^2+6x+27$、$x^{41}\equiv12x^2+2x-8\pmod q$，再与 $q$ 作最大公因式核对。在 $61,71$ 两处满足
 
 $$
 \begin{aligned}
@@ -616,39 +616,51 @@ b_\rho(251,1)&=0,\qquad b_\rho(2,8)=-1,\qquad b_\rho(271,1)=2.
 \end{aligned}
 $$
 
-$251$ 处的判别式为非平方 $234$。模 $2$ 的三次式不可约，Frobenius 的阶为三，其八次幂仍为三循环。因此 $256$ 贡献 $\log2/8$，而 $271$ 的三个不同根产生负系数 $-4\log271/\sqrt{271}$。在 $281$ 处，$q(x)\equiv(x-129)(x^2+129x+61)\pmod{281}$，二次因子的判别式为非平方 $99$，且 $99^{140}\equiv-1\pmod{281}$，故 $b_\rho(281,1)=0$。边界 $311$ 的自相关为零。原始局部修正 $\mathcal E_5$ 保留 $25$，下一项为 $625$；$\mathcal E_{23}$ 仍不贡献。因此完整恒等式为
+$251$ 处的判别式为非平方 $234$。模 $2$ 的三次式不可约，Frobenius 的阶为三，其八次幂仍为三循环。因此 $256$ 贡献 $\log2/8$，而 $271$ 的三个不同根产生负系数 $-4\log271/\sqrt{271}$。在 $281$ 处，$q(x)\equiv(x-129)(x^2+129x+61)\pmod{281}$，二次因子的判别式为非平方 $99$，且 $99^{140}\equiv-1\pmod{281}$，故 $b_\rho(281,1)=0$。在 $311$ 处有
 
 $$
 \begin{aligned}
-\mathcal W_{\rho,5}(f)&=\mathcal A(f)+\sum_{j=1}^{13}a_j\operatorname{Re}C(s_j),\\
+x^{311}&\equiv-86x^2-27x-150\pmod{(311,q)},\\
+(-30x-141)q(x)+(-145x^2-81x-82)(-86x^2-28x-150)
+ &\equiv1\pmod{311}.
+\end{aligned}
+$$
+
+第二式说明 $q$ 与 $x^{311}-x$ 互素，故三次式无根，$b_\rho(311,1)=-1$，新增系数为 $2\log311/\sqrt{311}$。它乘以自相关，仍须保留符号。边界 $331$ 的自相关为零。原始局部修正 $\mathcal E_5$ 保留 $25$，下一项为 $625$；$\mathcal E_{23}$ 仍不贡献。因此完整恒等式为
+
+$$
+\begin{aligned}
+\mathcal W_{\rho,5}(f)&=\mathcal A(f)+\sum_{j=1}^{14}a_j\operatorname{Re}C(s_j),\\
 (s_1,s_2,s_3)&=(\log16,\log25,\log31),\\
 (s_4,s_5,s_6)&=(\log41,\log71,\log81),\\
 (s_7,s_8,s_9)&=(\log101,\log121,\log131),\\
 (s_{10},s_{11},s_{12},s_{13})&=(\log151,\log211,\log256,\log271),\\
+s_{14}&=\log311,\\
 (a_1,a_2,a_3)&=\left(\frac{\log2}{2},-\frac{\log5}{5},
                          \frac{2\log31}{\sqrt{31}}\right),\\
 (a_4,a_5,a_6)&=\left(\frac{2\log41}{\sqrt{41}},
                          \frac{2\log71}{\sqrt{71}},\frac{2\log3}{9}\right),\\
 (a_7,a_8,a_9)&=\left(-\frac{4\log101}{\sqrt{101}},-\frac{4\log11}{11},\frac{2\log131}{\sqrt{131}}\right),\\
 (a_{10},a_{11})&=\left(\frac{2\log151}{\sqrt{151}},-\frac{4\log211}{\sqrt{211}}\right),\\
-(a_{12},a_{13})&=\left(\frac{\log2}{8},-\frac{4\log271}{\sqrt{271}}\right).
+(a_{12},a_{13})&=\left(\frac{\log2}{8},-\frac{4\log271}{\sqrt{271}}\right),\\
+a_{14}&=\frac{2\log311}{\sqrt{311}}.
 \end{aligned}
 $$
 
 置 $\varphi(x)=\sqrt Lf(Lx)$，在 $(0,1)$ 外补零，并记 $d_j=s_j/L$。$L^2(0,1)$ 上的自伴算子
 
 $$
-(T\varphi)(x)=\frac12\sum_{j=1}^{13}a_j
+(T\varphi)(x)=\frac12\sum_{j=1}^{14}a_j
  \bigl(\varphi(x-d_j)+\varphi(x+d_j)\bigr)\qquad(0<x<1)
 $$
 
-的二次型就是十三项自相关。由 $16^2<311<25^2$，$d_1<1/2$，而 $j\ge2$ 时 $d_j>1/2$。令 $T_{\mathrm{abs}}$ 将系数换为绝对值，下述权在 $(0,1)$ 外补零。在左半区有
+的二次型就是十四项自相关。由 $16^2<331<25^2$，$d_1<1/2$，而 $j\ge2$ 时 $d_j>1/2$。令 $T_{\mathrm{abs}}$ 将系数换为绝对值，下述权在 $(0,1)$ 外补零。在左半区有
 
 $$
 \begin{aligned}
 w(x)&=e^{-3\min(x,1-x)},\\
 \mu(x)&=\frac{(T_{\mathrm{abs}}w)(x)}{w(x)}\\
- &=\frac12\sum_{j=1}^{13}|a_j|\left(
+ &=\frac12\sum_{j=1}^{14}|a_j|\left(
  \mathbf1_{\{x<1-d_j\}}e^{3\max\{-d_j,2x+d_j-1\}}
  +\mathbf1_{\{x>d_j\}}e^{3d_j}\right)\quad(0<x<1/2),\\
 2|r(x)r(y)|&\le
@@ -662,32 +674,33 @@ $$
 
 | $j$ | $10^{16}\bar d_j$ | $10^{16}\bar a_j$ |
 | --- | --- | --- |
-| $1$ | $4830468214901344$ | $3465735902799726$ |
-| $2$ | $5607999929819917$ | $-3218875824868201$ |
-| $3$ | $5982771951926328$ | $12335246180352702$ |
-| $4$ | $6469871166997158$ | $11599250394033145$ |
-| $5$ | $7426539497612116$ | $10117740585649326$ |
-| $6$ | $7656110981544093$ | $2441360641484688$ |
-| $7$ | $8040569733880923$ | $-18368866206232799$ |
-| $8$ | $8355337237726086$ | $-8719619173812257$ |
-| $9$ | $8493681562720665$ | $8518959356607758$ |
-| $10$ | $8741221004975260$ | $8166008851250463$ |
-| $11$ | $9324131053787653$ | $-14737484330935845$ |
-| $12$ | $9660936429802688$ | $866433975699931$ |
-| $13$ | $9760141013088811$ | $-13612179326860018$ |
+| $1$ | $4778580068283420$ | $3465735902799726$ |
+| $2$ | $5547759657108021$ | $-3218875824868201$ |
+| $3$ | $5918505935794495$ | $12335246180352702$ |
+| $4$ | $6400372806014964$ | $11599250394033145$ |
+| $5$ | $7346764752562112$ | $10117740585649326$ |
+| $6$ | $7573870214922762$ | $2441360641484688$ |
+| $7$ | $7954199170473380$ | $-18368866206232799$ |
+| $8$ | $8265585490204819$ | $-8719619173812257$ |
+| $9$ | $8402443741738251$ | $8518959356607758$ |
+| $10$ | $8647324153376767$ | $8166008851250463$ |
+| $11$ | $9223972672098860$ | $-14737484330935845$ |
+| $12$ | $9557160136566840$ | $866433975699931$ |
+| $13$ | $9655299079477390$ | $-13612179326860018$ |
+| $14$ | $9892581538042511$ | $6509475919920861$ |
 
-将 $\{i/960:0\le i\le960\}\cup\{\bar d_j,1-\bar d_j:1\le j\le13\}$ 排序为 $t_0<\cdots<t_{986}$。这给出围绕算术端点细分的 $986$ 格，而不要求真实位移恰好与格边界重合。记
+将 $\{i/1024:0\le i\le1024\}\cup\{\bar d_j,1-\bar d_j:1\le j\le14\}$ 排序为 $t_0<\cdots<t_{1052}$。这给出围绕算术端点细分的 $1052$ 格，而不要求真实位移恰好与格边界重合。记
 
 $$
 \begin{aligned}
 I_i&=(t_i,t_{i+1}),\qquad h_i=t_{i+1}-t_i,\qquad D=\operatorname{diag}(h_i),\\
-\varphi&=p+r,\qquad p=\sum_{i=0}^{985}z_i\mathbf1_{I_i},\qquad
+\varphi&=p+r,\qquad p=\sum_{i=0}^{1051}z_i\mathbf1_{I_i},\qquad
  \int_{I_i}r=0,\\
 \|\varphi\|_2^2&=z^*Dz+\|r\|_2^2.
 \end{aligned}
 $$
 
-使用未归一化的格均值 $z_i$ 可使全部矩阵条目保持有理。下面明确给出核与势能包络的有限生成法，避免逐个列出 $986^2$ 项。令 $\lfloor y\rfloor_q=\lfloor qy\rfloor/q$。记 $L_-<L<L_+$ 为向外取至分母 $10^{18}$ 的对数包络，$\log_-$ 与 $E_+$ 分别为同一精度下的对数下界与指数上界。它们由
+使用未归一化的格均值 $z_i$ 可使全部矩阵条目保持有理。下面明确给出核与势能包络的有限生成法，避免逐个列出 $1052^2$ 项。令 $\lfloor y\rfloor_q=\lfloor qy\rfloor/q$。记 $L_-<L<L_+$ 为向外取至分母 $10^{18}$ 的对数包络，$\log_-$ 与 $E_+$ 分别为同一精度下的对数下界与指数上界。它们由
 
 $$
 \begin{aligned}
@@ -732,7 +745,7 @@ M_i^-&=\frac12\sum_{j:u_i>d_j^-}A_j E_+(3d_j^+),\qquad
 M_i=\lceil M_i^++M_i^-\rceil_{10^6},\\
 \varepsilon&=\frac1{1000},\qquad
 \beta_i=\lfloor v_i+\gamma_i-M_i-\varepsilon\rfloor_{100},\\
-\beta_*&=\min_i\beta_i>\frac{67}{10}.
+\beta_*&=\min_i\beta_i>\frac{33}{5}.
 \end{aligned}
 $$
 
@@ -758,10 +771,10 @@ $$
 
 $$
 \begin{aligned}
-(B_0)_{ik}&=\frac12\sum_{j=1}^{13}\sum_{\sigma=\pm1}
+(B_0)_{ik}&=\frac12\sum_{j=1}^{14}\sum_{\sigma=\pm1}
  \bar a_j\,|I_i\cap(I_k+\sigma\bar d_j)|,\\
 \mathcal L_\beta(A)&=\sum_m\frac{|A\cap I_m|}{\beta_m},\\
-(C_{\beta,0})_{ik}&=\frac14\sum_{j,l=1}^{13}\sum_{\sigma,\tau=\pm1}
+(C_{\beta,0})_{ik}&=\frac14\sum_{j,l=1}^{14}\sum_{\sigma,\tau=\pm1}
  \bar a_j\bar a_l\,
  \mathcal L_\beta\bigl((I_i+\sigma\bar d_j)\cap(I_k+\tau\bar d_l)\bigr),\\
 H&=G+\operatorname{diag}(h_i v_i)+B_0
@@ -769,32 +782,32 @@ H&=G+\operatorname{diag}(h_i v_i)+B_0
 \end{aligned}
 $$
 
-交集长度为 $[\min(\text{右端点})-\max(\text{左端点})]_+$。$\mathcal L_\beta$ 是逐段线性原函数的差，可精确有理计算。单平移交长误差至多 $\delta$，双平移交长误差至多 $2\delta$；加权后乘以 $1/\beta_*$。置 $n=986$、$S=12$、$h_*=\min_i h_i>1/72000$。对质量归一化范数 $\|M\|_D=\|D^{-1/2}MD^{-1/2}\|$，加权行和界给出
+交集长度为 $[\min(\text{右端点})-\max(\text{左端点})]_+$。$\mathcal L_\beta$ 是逐段线性原函数的差，可精确有理计算。单平移交长误差至多 $\delta$，双平移交长误差至多 $2\delta$；加权后乘以 $1/\beta_*$。置 $n=1052$、$S=13$、$h_*=\min_i h_i>1/3000000$。对质量归一化范数 $\|M\|_D=\|D^{-1/2}MD^{-1/2}\|$，加权行和界给出
 
 $$
 \begin{aligned}
-\|B-B_0\|_D&\le n(13+S/h_*)\delta=e_B<10^{-7},\\
-e_C&=(26nS+2nS^2/h_*)\delta<3\cdot10^{-6},\\
+\|B-B_0\|_D&\le n(14+S/h_*)\delta=e_B<\frac1{200000},\\
+e_C&=(28nS+2nS^2/h_*)\delta<\frac{11}{100000},\\
 \|C_\beta-C_{\beta,0}\|_D&\le e_C/\beta_*,\\
-\|B\|_D+\|B_0\|_D&<12,\\
-e_B+\beta_*^{-1}(e_C+12e_B)&<\frac1{10000}.
+\|B\|_D+\|B_0\|_D&<13,\\
+e_B+\beta_*^{-1}(e_C+13e_B)&<\frac1{30000}<\frac1{10000}.
 \end{aligned}
 $$
 
-具体地，$B$ 的单条目误差至多 $13\delta\min(h_i,h_k)+S\delta$；$C_\beta$ 的至多 $(26S\delta\min(h_i,h_k)+2S^2\delta)/\beta_*$。两组系数的绝对值和均小于 $S$。对 $j\ge2$，两条有效端带不交，不含算术系数的成对平移算子的范数至多为 $1/2$；对 $j=1$，由两个截断平移的三角不等式，范数至多为 $1$。真实与有理近似系数均满足 $\sum_j|a_j|<11617/1000$、$|a_1|<347/1000$，故两组算子的范数和小于 $11964/1000<12$。由 $D^{1/2}JD^{1/2}=\operatorname{diag}(1/\beta_i)$，二次乘积的误差至多 $12e_B/\beta_*$。因此 $H$ 中额外的 $D/10000$ 足以覆盖全部矩阵近似误差。
+具体地，$B$ 的单条目误差至多 $14\delta\min(h_i,h_k)+S\delta$；$C_\beta$ 的至多 $(28S\delta\min(h_i,h_k)+2S^2\delta)/\beta_*$。两组系数的绝对值和均小于 $S$。对 $j\ge2$，两条有效端带不交，不含算术系数的成对平移算子的范数至多为 $1/2$；对 $j=1$，由两个截断平移的三角不等式，范数至多为 $1$。真实与有理近似系数均满足 $\sum_j|a_j|<12268/1000$、$|a_1|<347/1000$，故两组算子的范数和小于 $12615/1000<13$。由 $D^{1/2}JD^{1/2}=\operatorname{diag}(1/\beta_i)$，二次乘积的误差至多 $13e_B/\beta_*$。因此 $H$ 中额外的 $D/10000$ 足以覆盖全部矩阵近似误差。
 
 最后利用反射分解这个有理矩阵。格划分、势能、核和加权平移矩阵均在 $x\mapsto1-x$ 下不变，故 $H$ 与格指标的反序置换对易。令
 
 $$
 \begin{aligned}
-\iota(i)&=985-i,\qquad H_{ik}=H_{\iota(i),\iota(k)},\\
-(H_\pm)_{ik}&=H_{ik}\pm H_{i,\iota(k)}\qquad(0\le i,k\le492),\\
+\iota(i)&=1051-i,\qquad H_{ik}=H_{\iota(i),\iota(k)},\\
+(H_\pm)_{ik}&=H_{ik}\pm H_{i,\iota(k)}\qquad(0\le i,k\le525),\\
 q_i^\pm&=\frac{z_i\pm z_{\iota(i)}}{\sqrt2},\\
 z^*Hz&=(q^+)^*H_+q^++(q^-)^*H_-q^-.
 \end{aligned}
 $$
 
-这个变换对复向量也是酉变换。因此 $H$ 正定恰好等价于两个 $413\times413$ 实对称矩阵 $H_+,H_-$ 都正定；不能只检查偶块。分别按指标顺序作 $LDL^{\mathsf T}$ 分解，单位下三角因子记为 $U^\pm$：
+这个变换对复向量也是酉变换。因此 $H$ 正定恰好等价于两个 $526\times526$ 实对称矩阵 $H_+,H_-$ 都正定；不能只检查偶块。分别按指标顺序作 $LDL^{\mathsf T}$ 分解，单位下三角因子记为 $U^\pm$：
 
 $$
 p_i^\pm=(H_\pm)_{ii}-\sum_{k<i}(U_{ik}^\pm)^2p_k^\pm,\qquad
@@ -805,176 +818,20 @@ $$
 
 | $i$ | $10^6p_i^+>$ | $10^6p_i^->$ |
 | --- | --- | --- |
-| $0\le i\le49$ | $320$ | $320$ |
-| $50\le i\le99$ | $1398$ | $1398$ |
-| $100\le i\le149$ | $1871$ | $1872$ |
-| $150\le i\le199$ | $1272$ | $1271$ |
-| $200\le i\le249$ | $165$ | $165$ |
-| $250\le i\le299$ | $643$ | $643$ |
-| $300\le i\le349$ | $1318$ | $1317$ |
-| $350\le i\le399$ | $4044$ | $4045$ |
-| $400\le i\le449$ | $4274$ | $4288$ |
-| $450\le i\le492$ | $127$ | $3272$ |
+| $0\le i\le49$ | $4$ | $4$ |
+| $50\le i\le99$ | $4943$ | $4943$ |
+| $100\le i\le149$ | $5135$ | $5130$ |
+| $150\le i\le199$ | $4265$ | $4271$ |
+| $200\le i\le249$ | $5210$ | $5157$ |
+| $250\le i\le299$ | $3419$ | $3410$ |
+| $300\le i\le349$ | $9782$ | $9709$ |
+| $350\le i\le399$ | $4345$ | $4335$ |
+| $400\le i\le449$ | $647$ | $647$ |
+| $450\le i\le499$ | $1057$ | $1058$ |
+| $500\le i\le525$ | $7$ | $3641$ |
 
-两个块的全部主元严格为正，故 $H$ 正定，结合全空间涨落估计与矩阵误差界，得到整个 $\log311$ 支撑类的下界。非等长格的质量矩阵、十三项算术贡献的符号与 $25$ 处的原始修正均被保留。反射分块同时认证偶、奇方向，加上格内涨落估计，覆盖所有满足支撑条件的复值测试函数；它仍未证明任意支撑的正性。[精确有理复算程序与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3704)
+两个块的全部主元严格为正，故 $H$ 正定，结合全空间涨落估计与矩阵误差界，得到整个 $\log331$ 支撑类的下界。非等长格的质量矩阵、十四项算术贡献的符号与 $25$ 处的原始修正均被保留。反射分块同时认证偶、奇方向，加上格内涨落估计，覆盖所有满足支撑条件的复值测试函数；它仍未证明任意支撑的正性。[精确有理复算程序与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3731#issuecomment-7256973144)
 
 ### 任意支撑仍需的算术输入
 
-短区间的正性为何不能直接拼成任意支撑的正性？滑动窗口给出精确的交互项。以下仍为手工推导（`ARGUED`），不使用所求的零点定位。把完整算术部分写成
-
-$$
-\begin{aligned}
-\mathcal W_{\rho,5}(f)&=\mathcal A(f)
- +\sum_{r\in\mathcal D}a_r\operatorname{Re}C(r),\\
-a_{m\log p}&=-\frac{2b_\rho(p,m)\log p}{p^{m/2}}
- \quad(p\ne5,\ m\ge1,\ p^m\equiv1\pmod5),\\
-a_{2j\log5}&=-\frac{\log5}{5^j}\quad(j\ge1).
-\end{aligned}
-$$
-
-$\mathcal D$ 是这两行列出的正位移集合。第一行系数包含 $23$ 处的惯性不变部分且只计一次，第二行保留 $5$ 处的原始局部修正。若 $f$ 支撑于长度 $R$ 的区间，则只有 $r<R$ 能贡献。
-
-取实值 $g\in C_c^\infty(\mathbb R)$，支撑包含在长度 $L$ 的区间内，且 $\|g\|_2=1$。令
-
-$$
-\begin{aligned}
-f_t(u)&=g(u-t)f(u),\\
-\kappa_g(v)&=\int_{\mathbb R}g(u+v)g(u)\,du,\\
-\int_{\mathbb R}\|f_t\|_2^2\,dt&=\|f\|_2^2,\qquad
-\int_{\mathbb R}C_{f_t}(v)\,dt=\kappa_g(v)C(v).
-\end{aligned}
-$$
-
-换元和 Fubini 定理给出后两式；$\kappa_g$ 为实偶函数，$|\kappa_g|\le1$，$\kappa_g(0)=1$，且 $|v|\ge L$ 时 $\kappa_g(v)=0$。由前述 Gamma 能量表示直接得到
-
-$$
-\begin{aligned}
-\Gamma_g(f)&=2\int_0^\infty K(v)
- (1-\kappa_g(v))\operatorname{Re}C(v)\,dv,\\
-\mathcal R_g(f)&=\Gamma_g(f)
- -\sum_{r\in\mathcal D}a_r(1-\kappa_g(r))
-                   \operatorname{Re}C(r),\\
-\mathcal W_{\rho,5}(f)
- &=\int_{\mathbb R}\mathcal W_{\rho,5}(f_t)\,dt
-   -\mathcal R_g(f).
-\end{aligned}
-$$
-
-这里 Gamma 项的符号由 $\int\mathcal A(f_t)\,dt-\mathcal A(f)=\Gamma_g(f)$ 固定；算术项则把每个 $C(r)$ 乘以 $\kappa_g(r)$。又有 $1-\kappa_g(v)=\|g(\cdot+v)-g\|_2^2/2\le v^2\|g'\|_2^2/2$，抵消 $K(v)$ 在零点的奇性。无穷远处 $K$ 指数衰减，而每个算术和有限，故换序与相减均合法。
-
-若长度 $L$ 内所有测试满足 $\mathcal W_{\rho,5}(h)\ge\varepsilon\|h\|_2^2$，积分后便有
-
-$$
-\mathcal W_{\rho,5}(f)\ge\varepsilon\|f\|_2^2-\mathcal R_g(f).
-$$
-
-因此，独立证明所有 $f$ 的带符号界 $\mathcal R_g(f)\le\varepsilon\|f\|_2^2$ 就足以完成这条拼接路线。它同时保留窗口内的部分重叠和窗口外 $\kappa_g(r)=0$ 的全部算术位移。但把局部二次型压成一个标量下界会丢失能量。保留超出该下界的部分，令
-
-$$
-\begin{aligned}
-E_g(f)&=\int_{\mathbb R}\left(\mathcal W_{\rho,5}(f_t)
-                    -\varepsilon\|f_t\|_2^2\right)dt,\\
-\mathcal W_{\rho,5}(f)-\varepsilon\|f\|_2^2
- &=E_g(f)-\mathcal R_g(f).
-\end{aligned}
-$$
-
-取 $\varepsilon=1/1000$。上述逐格证书因保留多余 Gamma 能量，证明了长度至多 $\log311$ 的整个测试类满足 $E_g(f)\ge\mathcal R_g(f)$，对任一这样的归一化平滑窗口均成立。这个比较来自完整二次型的证书，不能仅由较短区间的标量下界推出；下文对余项的障碍并不排除它。
-
-**逐项取绝对值的代价。** 令 $D_g=2\int_0^\infty K(v)(1-\kappa_g(v))\,dv$。柯西–施瓦茨给出
-
-$$
-\mathcal R_g(f)\le
- \left(D_g+\sum_{\substack{r\in\mathcal D\\r<R}}
- |a_r|(1-\kappa_g(r))\right)\|f\|_2^2.
-$$
-
-$D_g$ 正是归一化窗口 $g$ 自身的 Gamma 能量。对它使用上面的双侧外部能量界，得到
-
-$$
-\begin{aligned}
-D_g&\ge2h(L/2)=2\log\coth(L/8)>4e^{-L/4},\\
-L=\log281\quad&\Longrightarrow\quad
-D_g>\frac4{281^{1/4}}>\frac45>\frac1{1000}.
-\end{aligned}
-$$
-
-严格界用 $\log((1+x)/(1-x))>2x$（$0<x<1$）及 $281<5^4$。而 $D_g$ 作为单独 Gamma 交互项的一致上界不能再降低：取实值 $\phi\in C_c^\infty$、$\|\phi\|_2=1$，令 $f_M(u)=M^{-1/2}\phi(u/M)$。则 $C_{f_M}(v)=C_\phi(v/M)\to1$，由控制收敛得 $\Gamma_g(f_M)\to D_g$。若只使用固定裕度 $\varepsilon=1/1000$，上述绝对值估计想要闭合，必要条件已是 $L>4\log4000$；算术损失还未计入。
-
-这排除了用现有裕度逐项估计后直接拼接的证明，未构造 $\mathcal W_{\rho,5}$ 的负测试。保留符号是否足够，须对具体窗检验。
-
-**从正弦窗到所有短窗。** 正弦给出可手算的自相关，先看这一候选，再检验换窗能否消除损失。以下仍为手工推导（`ARGUED`）。令 $L=\log281$、$B=\log311$，定义
-
-$$
-\begin{aligned}
-h_T(u)&=\sqrt{\frac2T}\sin\frac{\pi u}{T}\quad(0<u<T),
- \qquad h_T(u)=0\quad(u\notin(0,T)),\\
-k(x)&=(1-x)\cos(\pi x)+\frac{\sin(\pi x)}\pi\quad(0\le x\le1),
- \qquad k(x)=0\quad(x\ge1),\\
-\kappa_{h_T}(v)&=k(|v|/T),\qquad \|h_T\|_2=1,
- \qquad \|h_T'\|_2^2=\frac{\pi^2}{T^2}.
-\end{aligned}
-$$
-
-自相关公式由积分两个正弦的乘积得到。$k'(x)=-\pi(1-x)\sin(\pi x)\le0$，故 $0\le k\le1$。小于 $311$ 且模 $5$ 余 $1$ 的素数幂在此前清单之外仅增加 $281$；$q$ 模 $281$ 仅有根 $129$，所以 $b_\rho(281,1)=0$。端点 $311$ 的自相关为零，非零算术项仍恰为上述十三项，包括 $25$ 的原始修正，$23^4$ 仍在支撑外。取 $g=h_L$、$f=h_B$，记 $J=\sum_ja_j(1-k(s_j/L))k(s_j/B)$。把 Gamma 积分在 $v/B$ 上分成 $1024$ 格，逐格对递减的 $K,k$ 取右端、对递增的 $1-k$ 取左端，得到
-
-$$
-\Gamma_{h_L}(h_B)>\frac{5769}{10000},\qquad
-\frac{3568}{10000}<J<\frac{3569}{10000},\qquad
-\mathcal R_{h_L}(h_B)>\frac{22}{100}.
-$$
-
-[精确有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3681)以带尾界的对数级数、Machin 公式及 Taylor 余项给出这些界，不依赖浮点积分。$h_L,h_B$ 可由各自开区间内归一化的实值 $C_c^\infty$ 函数在 $H^1$ 中逼近。自相关收敛及 $1-\kappa_g(v)\le\min\{2,v^2\|g'\|_2^2/2\}$ 使支配收敛适用，故充分接近的平滑窗与测试仍有 $\mathcal R_g(f)>1/5$。
-
-换用任意实值 $g\in C_c^\infty(\mathbb R)$、$\|g\|_2=1$，支撑包含在长度 $L$ 的区间内，结论仍强于所需的反例：$\mathcal R_g(h_B)>1/100$。平移支撑至 $[0,L]$，置 $\varphi(x)=\sqrt Lg(Lx)$，在 $(0,1)$ 外补零。把损失 $1-\kappa_g$ 写成平移差平方，得到
-
-$$
-\begin{aligned}
-w(v)&=K(v)k(v/B),\qquad c_j=a_jk(s_j/B),\qquad S=\sum_jc_j,\\
-(T_c\varphi)(x)&=\frac12\sum_jc_j\bigl(\varphi(x-s_j/L)+\varphi(x+s_j/L)\bigr),\\
-V(x)&=\int_{Lx}^{B}w(v)\,dv+\int_{L(1-x)}^{B}w(v)\,dv,\\
-\mathcal R_g(h_B)&=\int_0^1(V(x)-S)|\varphi(x)|^2\,dx+\langle T_c\varphi,\varphi\rangle\\
-&\quad+\frac L2\int_0^1\!\int_0^1w(L|x-y|)|\varphi(x)-\varphi(y)|^2\,dx\,dy.
-\end{aligned}
-$$
-
-这把“选好窗口”化成一个固定的带符号能量问题。取 $N=64$、$h=1/N$、$I_i=(ih,(i+1)h)$，写 $\varphi=p+r$，$p|_{I_i}=z_i$、$\int_{I_i}r=0$。取有理下包络 $q_{ik}\le Lw(L(|i-k|+1)h)$、$v_i\le\inf_{I_i}V$。因 $w$ 非负递减，前者控制每对格的核；后者由从 $L(i+1)h$ 和 $L(1-ih)$ 至 $B$ 的两个积分各取 $4096$ 等分网格的完整内含小格、用右端矩形给出。于是
-
-$$
-\begin{aligned}
-\gamma_i&=h\sum_kq_{ik},\qquad
- z^*Gz=h^2\sum_{i<k}q_{ik}|z_i-z_k|^2,\\
-\Gamma_g(h_B)&\ge z^*(G+h\operatorname{diag}(v_i))z
- +\sum_i(v_i+\gamma_i)\|r\|_{L^2(I_i)}^2,\\
-A&=\frac{71}{100},\quad S_+=\frac{438}{1000},\quad
- \varepsilon=\frac1{100},\quad\beta=\frac{49}{10},\quad\eta=10^{-6},\\
-\|T_c\|&\le\sum_j|c_j|<A,\qquad \sum_j|\bar c_j|<A,\qquad S<S_+,\\
- \min_i(v_i+\gamma_i-S_+-A-\varepsilon)>\beta.
-\end{aligned}
-$$
-
-这些界和下述矩阵均由[完整有理生成程序](https://github.com/the-omega-institute/trureturing-books/issues/3693)复算。程序沿用上述初等函数包络，取 $q_{ik},v_i$ 的下端；对 $c_j,d_j=s_j/L$ 取误差严格小于 $\delta=10^{-12}$ 的有理近似 $\bar c_j,\bar d_j$。令 $B_{ik}=\langle T_c\mathbf1_{I_k},\mathbf1_{I_i}\rangle$，以质量矩阵 $hI$ 归一化算子范数，则
-
-$$
-\begin{aligned}
-(B_0)_{ik}&=\frac12\sum_{j,\sigma=\pm1}\bar c_j
- |I_i\cap(I_k+\sigma\bar d_j)|,\\
-\|B-B_0\|_{hI}&\le64^2\delta(A+13h)
- =\frac{1461}{390625000000}<\eta,\\
-H&=G+h\operatorname{diag}\!\left(v_i-S_+-\varepsilon-\frac{A^2}{\beta}-\eta\right)+B_0,\\
-\mathcal R_g(h_B)-\varepsilon\|\varphi\|_2^2
- &\ge z^*Hz+\beta\|r\|_2^2-2A\|p\|_2\|r\|_2
-       +\frac{A^2}{\beta}\|p\|_2^2\ge z^*Hz.
-\end{aligned}
-$$
-
-第一行的交长随位移为 $1$-Lipschitz，给出第二行误差界。倒数第二行中预留的 $\eta$ 吸收该误差；最后一行用 $|\langle T_cp,r\rangle|\le A\|p\|_2\|r\|_2$，并补成一个平方。有理区间 LDL 的全部 $64$ 个主元严格大于 $1/1000$，故 $H$ 正定。若 $p\ne0$，则 $z^*Hz>0$；若 $p=0$，则尚有 $\beta\|r\|_2^2>0$。因此对每个归一化窗口都有严格下界 $\mathcal R_g(h_B)>1/100$，格内涨落并未被有限矩阵遗漏。
-
-最后固定任一这样的 $g$，在 $(0,B)$ 内用归一化实值平滑 $f_n$ 在 $H^1$ 中逼近 $h_B$。上述支配界给出 $\mathcal R_g(f_n)\to\mathcal R_g(h_B)$，故充分大的 $n$ 有 $\mathcal R_g(f_n)>1/200>1/1000$。这排除了所有长度至多 $\log281$ 的归一化平滑实窗配合固定裕度 $1/1000$ 的统一余项界；它没有给出完整 Weil 形式的负测试。更强的局部下界、较长窗口或保留局部能量的拼接仍可研究。任意支撑所缺少的算术结论仍为
-
-$$
-\mathcal P_5(f*\widetilde f)+\mathcal E_5(f*\widetilde f)
- \le\mathcal A(f)\qquad\bigl(f\in C_c^\infty(\mathbb R)\bigr).
-$$
-
-若四个因子的零点都在中线上，则左侧谱配对为 $\tfrac14\sum m_\lambda(\varrho)|F(\varrho)|^2\ge0$。反向的经典 Weil 分离判据要求整个测试类；对四个完成函数的乘积应用它，零点重数为各因子重数之和，没有相互抵消。只验证有限几个测试、只控制上面的短支撑类，或把所求零点定位当作正性证明的前提，均未提供这项任意支撑输入。偏离临界线的反射对 $\varrho,1-\bar\varrho$ 的贡献是 $2m\operatorname{Re}(F(\varrho)\overline{F(1-\bar\varrho)})$，并非模平方。类角色的三阶算术信息仍保留在 $\mathcal P_5$ 中的 $S_3$ 幂迹内；外部 Dirichlet GRH 没有估计这整个二次型。[theta 提升的范数恒等式](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)也没有把它识别为一个非负范数。即使得到正性，重数仍只是正权重，零点单重性与独立的人类证明路线仍需各自的论证。
+滑动窗口的精确局部化、固定裕量的损失与所有短窗的障碍，见[CM Weil 局部化与短窗障碍](appendix-b-cm-localization.md)。它保留完整带符号余项，并说明为何有限支撑证书尚不能替代任意支撑的算术正性。
