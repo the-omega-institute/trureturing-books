@@ -878,4 +878,23 @@ Closing Volume I, we draw the boundary line with complete candor—separating wh
 **The global average bounds are welded shut by Lean; selecting a single zero is still the open gap (2 min 45 s).** The opening marks RH and Dirichlet GRH as a violet external formalized fact (`EXT-LEAN`) without the green badge, and Grand RH and the other questions beyond its scope as red `OPEN`. The cyan critical line $\operatorname{Re} s = \frac{1}{2}$ is folded onto the unit circle by $(s-1)/s$: the amber point stays on the circle, the magenta off-line point ($\operatorname{Re} s = 0.85$) lands inside, and the $|w|$ readouts are computed on screen; the green tags are the Cayley criterion and the Fejér critical gap of [@thm-ou-ch03-fejer-gap], and the Fejér kernel curve $|\sum_{j<6} e^{ij\theta}|^2 \ge 0$ below is a computed sketch of the proof idea. A chain of harmonically weighted phase arrows on schematic ordinates lines up to length $1$ at $t = 0$ and then spreads out; the three time windows on a log-$|t|$ axis (positions schematic) and the pair-moment ratio carry the green tags of [@thm-ou-ch03-harmonic-pair-ratio] and [@thm-ou-ch03-harmonic-collision-limit]. The two cyan vertical edges of the Landau rectangle are the unconditional [@thm-ou-ch03-landau-vertical], and the dashed violet top edge marks that assembling the envelope from the edges is argued only; a schematic Gaussian marks the collision limit $1/\sqrt{\pi} = 0.5641895835\ldots$. In the window of zero #11431, the midpoint arc, the $35.60\times$ error bar, the $94.62\%$ diagonal share, the $23.657017\%$ extra-pair ceiling, and the observation radii $111521$ / $111532$ are ball-arithmetic certificates (cyan `NUM`), with the closed form $4/(12+2\sqrt{6})$ recomputed on screen; the triple-window hits #8359 and #8236 rest on chosen inputs marked violet `MODEL`; the red broken bridge between global averages and a single zero is the open problem.
 :::
 
+### Least period of the minimum pair-count ordering {#sec-ou-3-5-strict-cut-period}
+
+In the two-height, nine-node synthetic spectrum of §3.2, take $x_j=1+j/t$ for integer $t\ge32768$. Use equal pair counts at the two heights, place each offset at at most one height, and cancel the weighted corrections at $\lambda,3\lambda,5\lambda,7\lambda$. Let $N_k(t)$ be the fewest reflected pairs that attain the maximum absolute normalized reading for the strict cut $j>k$. On the support attaining the bound, divide the six cofactor polynomials by their common coefficient factor and write $G_k(t)$ for the gcd of their values. Comparing the cofactor sums gives $N_4(t)<N_5(t)$ if and only if $G_4(t)\ge G_5(t)$. [Calculation of the cofactor sums and local periods](https://github.com/the-omega-institute/trureturing-books/blob/3de29a38d015a73fc460965d2f3174cf55ca1303/books/omega-unification/en/ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-5-strict-cut-counts)
+
+The binary sequence recording which cut needs fewer pairs has least period
+$L=64\cdot729\cdot25\cdot7\cdot11\cdot109=9{,}789{,}595{,}200$
+in this finite synthetic model (`CERT`). Each of the six factors is a period for the valuations of both gcds at its prime, so $L$ is a period of the ordering. For each prime factor $p$, shifting by $L/p$ leaves the valuations at the other five primes fixed. Direct evaluation of the cofactors gives the gcd ratios before and after each shift.
+
+| $p$ | $t$ | $G_4(t)/G_5(t)$ | $G_4(t+L/p)/G_5(t+L/p)$ |
+| --- | --- | --- | --- |
+| $2$ | $32857$ | $7/4$ | $7/8$ |
+| $3$ | $35072$ | $55/54$ | $55/162$ |
+| $5$ | $32772$ | $10/7$ | $2/7$ |
+| $7$ | $32779$ | $1/7$ | $7$ |
+| $11$ | $32768$ | $1/10$ | $11/10$ |
+| $109$ | $32794$ | $7/436$ | $7/4$ |
+
+The ratio crosses $1$ in each row, so every $L/p$ reverses the ordering somewhere. Every residue modulo $L$ occurs for $t\ge32768$, and any period induces a translation preserving the reading on these residues. If $d$ is a period, Bézout's identity expresses $\gcd(d,L)$ as an integer combination of $d$ and $L$, so it too is a period. The least period therefore divides $L$. Any proper divisor of $L$ divides some $L/p$, which the table excludes. Solving the Chebyshev equations over the rationals also checks the minimum pair counts for both cuts on all twelve grids in the table.
+
 Armed with this exact arithmetic toolkit—and with zero illusions about what remains unproved—we close Volume I and enter [Volume II: Question 1](ch04-gauge-crossings-and-monotone-barriers.md), putting the 19-point magnetic shell directly under the furnace of Standard Model gauge unification in [Chapter 4](ch04-gauge-crossings-and-monotone-barriers.md).
