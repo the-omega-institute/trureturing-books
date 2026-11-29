@@ -40,6 +40,20 @@ For any natural or signed integer coordinate pair $(p, q)$, define its squared n
 
 Suppose the slopes and allowed readings are reduced fractions in $[0,1]$ with denominator at most $M$. With $[0:1]$ as the reference, an error radius $E$ permits slope $t$ to yield a reading in the closed interval $[\kappa(t)-E,\kappa(t)+E]$. At $M=2$, slopes $0$ and $1/2$ have fidelities $1$ and $4/5$. At radius $1/10$ the intervals touch at $9/10$. The allowed readings are $0$, $1/2$, and $1$. At radius $1/5$ the reading $1$ fits both slopes for the first time. [Observer rational precision contract](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision)
 
+**Separate denominator caps for slopes and readings (hand derivation)**
+
+Fix an odd slope cap $M\ge5$, write $k=M-1$, and take the two largest slopes below $1$, namely $(k-1)/k$ and $k/(k+1)$. Use references $[0:1]$ and $[1:1]$. Choose each reading independently from the reduced fractions in $[0,1]$ with denominator at most $N$, with absolute error at most $E$. Write $A=k^2+(k-1)^2$ and $B=(k+1)^2+k^2$. The second reference gives fidelities $1-1/(2A)$ and $1-1/(2B)$, so reading $1$ in that coordinate requires an error radius of $e=1/(2A)$.
+
+A shared report with $E<e$ must have its second reading in the open interval $(1-e-1/(2B),1)$. At cap $N$, the largest allowed reading below $1$ is $(N-1)/N$. It lies in the interval exactly when
+
+$$
+N>\frac{2AB}{A+B}=2k^2-1+\frac{2}{2k^2+1}.
+$$
+
+The second reading thus requires $N\ge 2k^2$. At this cap the first reading can be $(k+1)/(2k)$. Its errors from the two fidelities $k^2/A$ and $(k+1)^2/B$ are $(k-1)/(2kA)$ and $(k+1)/(2kB)$. Both are smaller than $e$, with the second inequality following from $kB-(k+1)A=B-2>0$. With the slope cap fixed at $M$, the first reading cap that permits a shared report below $e$ is therefore $N=2(M-1)^2$.
+
+For example, at $M=5$ and $N=31$, slopes $3/4$ and $4/5$ share $(5/8,1)$ at radius $1/50$. At cap $32$ they share $(5/8,31/32)$ at the smaller radius $25/1312$.
+
 At the larger finite horizon $M=\lceil z^4\rceil$ with $z=2^{25}+7/16$, exact integer enumeration gives a rational error budget that guarantees distinguishability.
 
 $$
