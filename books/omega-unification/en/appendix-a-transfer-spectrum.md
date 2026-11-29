@@ -71,3 +71,15 @@ $$
 $$
 
 This bound quantifies how the momentum sampling positions affect the accuracy of the endpoint reconstruction. The first-period residue errors need their own bounds, and the relative error budget must cover both periods.
+
+**Eight sampling settings shared by all six lines (hand derivation and interval certificate).** At $36$ layers and $a=1/4$, the candidate momentum variables are $x_k=32[1-\cos(k\pi/18)]$ for $1\le k\le18$. Suppose each trace reading can independently have an absolute error at most $\eta$. In the interpolation model with six fixed poles and an arbitrary affine contact term, the eight settings $k=1,2,3,4,6,8,13,18$ simultaneously attain the minimum worst-case error for each line's residue trace. The error lower bound also holds if all eighteen settings are read.
+
+Write the eight selected nodes as $y_r$ in increasing order and use their Lagrange basis to construct the polynomial of degree at most seven
+
+$$
+q_*(x)=\sum_{r=1}^8(-1)^{r-1}D(y_r)\ell_r(x).
+$$
+
+At the selected nodes, $q_*(y_r)/D(y_r)=(-1)^{r-1}$. At the ten remaining settings, $|q_*(x_k)/D(x_k)|<997/1000$. To reproduce this bound, enclose $\pi$ using Machin's formula, the first $34$ terms of each arctangent series, and the first omitted terms. Bound $x_k$ with the first $30$ cosine terms, the first omitted term, and the $1$-Lipschitz bound for cosine. Evaluate the Lagrange expression with rational outward rounding on a grid of denominator $10^{34}$. The largest upper bound among the unselected settings occurs at $k=12$.
+
+Write the numerator as $p(x)=D(x)R_{\mathrm{tr}}(x)$. The two candidate numerators $p_0\pm\eta q_*$ can give the same noisy readings $p_0(x_k)/D(x_k)$ at all eighteen settings. Any estimate of the residue trace at the pole $-t$ therefore has a worst-case error of at least $\eta |q_*(-t)|/|D'(-t)|$. A baseline $p_0$ with sufficiently large positive residues keeps both candidates positive at the level of the residue traces. Since $-t$ lies to the left of every sampling node, the signs of $\ell_r(-t)$ alternate. The eight-setting interpolation attains the lower bound at all six poles with the same nodes.
