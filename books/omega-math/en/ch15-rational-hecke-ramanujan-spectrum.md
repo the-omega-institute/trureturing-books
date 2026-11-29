@@ -416,6 +416,22 @@ Write $y=x^2$, let $t_j$ count root return walks of length $2j$, and let $S_j$ b
 Strict positivity supplies a finite measure. Factor a polynomial nonnegative on $[0,a]\cup[b,20]$ and pair the odd-multiplicity roots in the closed gap. Each paired product is a nonnegative combination of squared endpoint factors and $g$. The oriented exterior linear factors are nonnegative combinations of $y$ and $20-y$. Absorbing squares and positive real quadratic factors gives a sum of squares with the eight weights $w$ within the original degree bound. The normalized residual moment vector therefore lies inside the convex hull of the moment curve. Dense nodes in the two interval interiors, with the prescribed squared roots omitted, still represent that interior vector. Taking both signs of their square roots restores symmetry. Algebraic integrality and integer multiplicities for the residual atoms, and realization by graph adjacency spectra, remain open.
 :::
 
+::: {.example #ex-ch15-hecke-residual-endpoint title="Smallest Residual Spectral Endpoint at Fixed Trivial Mass"}
+Take $N=8286670265890452908611798172618692794178993072583150688$ and put mass $1/N$ at each of $\pm6$. Require a symmetric probability measure to match the root adjacency moments of the six-regular tree through order $157$, with residual support avoiding $(11/40,89/200)$, $(223/500,21/40)$ and their reflections. Let $u_*$ be the smallest squared endpoint of the residual support compatible with these conditions. Exact rational arithmetic gives
+
+$$
+\frac{20938373}{1048576}<u_*<\frac{10469187}{524288}<20.
+$$
+
+At the upper bound, at most $160$ rational atoms with rational weights suffice for the entire measure. Thus these finite moments allow the windows to remain empty while the residual support contracts strictly inside the Ramanujan band. Realization by a graph adjacency spectrum remains open.
+
+Write $y=x^2$ and set $a=11/40$, $c=89/200$, $d=223/500$, and $b=21/40$. For a squared endpoint $u$, require the residual support to lie in $K_u=[0,a^2]\cup[c^2,d^2]\cup[b^2,u]$. After subtracting $\pm6$, the moments in units of $1/N$ are $M(y^j)=Nt_j-2\cdot36^j$, where $t_j$ counts root returns of length $2j$ and $0\le j\le78$. Set $g_1=(y-a^2)(y-c^2)$ and $g_2=(y-d^2)(y-b^2)$. Take the square-free products $w$ of $y$, $g_1$, $g_2$, and $u-y$. For each $w$, form the matrix $[M(wy^{i+j})]_{0\le i,j\le r}$ at the largest $r$ with $2r+\deg w\le78$.
+
+The eight matrices containing $u-y$ are affine in $u$. At the lower bound the weight $u-y$ gives a negative leading principal minor, which excludes that endpoint and every smaller one. At the upper bound all $612$ leading principal minors of the sixteen matrices are positive. Pairing the odd-multiplicity roots in each closed gap of $K_u$ and expressing exterior factors with $y$ and $u-y$ decomposes polynomials nonnegative on $K_u$ into squares with these weights and preserves the degree bound. Strict positive definiteness therefore places the normalized residual moments in the interior of the moment-curve hull. Dense rational-square nodes in the component interiors can represent the vector. Reduce to at most $79$ affinely independent nodes and solve for their positive rational weights. Taking both square roots and restoring $\pm6$ gives the stated atom bound.
+
+Positive definiteness at the upper bound persists for a small decrease in $u$, giving the strict upper inequality. Weak limits within a fixed compact interval preserve the moments and support restriction, so the smallest feasible endpoint is attained. The rational-weight construction uses strict positive definiteness and applies at the stated rational upper bound.
+:::
+
 ::: {.example #ex-ch15-hecke-window-moment-108 title="Tree Moments through Order 108 with Six Prescribed Spectral Points"}
 Take the interval $[-21/40,-11/40]$ and its reflection about zero. For even $N$, consider a finite symmetric probability measure whose moments through order $108$ match the root adjacency moments of the six-regular tree. Put mass $1/N$ at each of $\pm6$ and mass $m/N$ at each of the six roots of $x^6-5x^4+6x^2-1$, where $m$ is a nonnegative integer. All other atoms lie in $[-2\sqrt5,2\sqrt5]$ and avoid the two closed windows and the six prescribed roots. Each window contains exactly one prescribed root. The moment model admits these conditions with $m=\lfloor N/100\rfloor$ for every sufficiently large even $N$.
 
