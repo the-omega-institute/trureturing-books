@@ -641,6 +641,15 @@ The shell assignment leaves a continuous freedom in the heavy sector. Write $Y_0
 
 For $y=(\log2)/2$ the trace enhancement at fixed mass is $5/4$. Refitting the common mass gives $M_a\simeq6.35196\times10^6\,\mathrm{GeV}$, while the light mass matrix and its complex shell columns still satisfy the same Takagi equation. For an exactly degenerate pair one can choose $x=0$. In this basis the off-diagonal entry of $Y^\dagger Y$ is purely imaginary, so the imaginary part of its square vanishes. Interpreting a decay asymmetry requires an interaction or mass splitting fixing the heavy basis and a dynamical calculation.
 
+How rapidly do the two coupled singlet masses separate compared with their decay widths? At $x=0$ the radiative slopes select the two directions that diagonalize $\operatorname{Re}H$, with $H=Y^\dagger Y$. For the imaginary rotation $iy$, $H_{22}-H_{11}=2M_a(m_3-m_2)/v_{\rm EW}^2$, while $\operatorname{tr}H=2M_a(m_2+m_3)\cosh(2y)/v_{\rm EW}^2$. Dividing the difference of the local one-loop mass slopes by the mean tree-level Majorana width $\bar\Gamma=M_a\operatorname{tr}H/(16\pi)$ gives the dimensionless ratio
+
+$$
+ \frac{|d(M_2-M_1)/d\log\mu|}{\bar\Gamma}
+ =\frac{2(m_3-m_2)}{\pi(m_2+m_3)\cosh(2y)}.
+$$
+
+It is $0.359810$ at $y=(\log2)/2$. In this slope basis the unflavored numerator $\operatorname{Im}(H_{12}^2)$ vanishes. The three flavor contributions need not vanish individually. For the full complex shell columns, $\operatorname{Im}(Y_{\alpha1}^*Y_{\alpha2}H_{12})/(\operatorname{tr}H)^2$ in electron, muon and tau order is approximately $(-0.006071,0.037777,-0.031707)$. Their exact sum vanishes by the definition of $H$. These local mass and coupling diagnostics supply inputs for a flavor-dependent evolution calculation.
+
 If each family axis is fixed to an energy eigenline of the common graph, can the triples that fit the mass splittings also account for mixing? In this construction the orthogonal projector onto the two pulse sites lies within operator distance $0.000128$ of the projector onto energy levels $1,4$. In the energy basis the product of the two pulses is therefore close to a diagonal phase matrix. On any three energy levels, its compression lies within $0.000221$ of the corresponding diagonal unitary.
 
 For all $969$ triples, family assignments, rephasings and external row and column permutations, placing this compression on either side of $W$ leaves at least one lepton modulus more than $0.49072$ outside its interval. Taking the unitary polar factor of the compression still gives a strict lower bound of $0.49050$. These bounds include every triple passing the mass-splitting test. Connecting this spectrum to observed mixing therefore requires an explanation for the rotation of family axes relative to energy eigenlines, or additional propagation or interactions.
