@@ -146,6 +146,16 @@ $$
 
 Conditional on the relative angle $t=\alpha-\beta$, the resultant of the rotating phasors has length $R=\sqrt{L^2-4BC\sin^2(t/2)}$ and uniform common phase. Put $v=\operatorname{sgn}(t)\sqrt{(L-R)/\varepsilon}$. Then $A-R=\varepsilon(\theta+v^2)$, and the Jacobian of the relative angle is $\sqrt{2L\varepsilon/(BC)}(1+O(\varepsilon))$. The normalized length of the allowed common-phase interval is $\varepsilon\sqrt{1-(\theta+v^2)^2}/(\pi L)$ times $1+O(\varepsilon)$. At $\theta=0$ the integral is $\mathrm B(1/4,3/2)/2$. For $\theta\ge1$ the set has zero Haar measure. For $0<\theta<1$ the amplitude has no zero, and its sublevel set still has positive measure. Transferring the boundary layer to a sector’s spectral readout and arithmetic samples requires the corresponding amplitude and distribution estimates.
 
+If one rotating amplitude is on the scale of the threshold, put $C=c\varepsilon$ with $B,c>0$ fixed, and keep $A=B+C+\varepsilon\theta$. The resultant length is $R(t)=B+c\varepsilon\cos t+O(\varepsilon^2)$ uniformly in the relative angle. Write $H(z)=\sqrt{[1-z^2]_+}$. Then
+
+$$
+\Pr\{|p|\le\varepsilon\}
+=\frac{\varepsilon}{2\pi^2 B}\int_{-\pi}^{\pi}
+H(\theta+c(1-\cos t))\,dt+O(\varepsilon^{3/2}).
+$$
+
+The half-order Hölder continuity of $H$ makes the error uniform for $\theta$ in any bounded interval. For sufficiently small $\varepsilon$, the resultant length has exact range $[B-C,B+C]$. Positive Haar measure is therefore equivalent to $-1-2c<\theta<1$. If $C\to0$ and $\varepsilon/C\to0$, the leading term of the fixed-amplitude formula still applies, with relative error $O(\varepsilon/C)$. For example, $C=c\varepsilon^\alpha$ with $0<\alpha<1$ gives the exponent $(3-\alpha)/2$. If $C/\varepsilon\to0$, the probability divided by $\varepsilon$ tends to $H(\theta)/(\pi B)$. The actual phasor amplitudes determine whether a specific sector realizes these scalings.
+
 At fixed charge and clock angles, how far can spoke softening move a light line? Write $H_k(\delta)=H_k(0)-\delta K_k$. The three unit spokes form a star. On the pole and the uniform unit leaf vector its trivial-character block is $\left(\begin{smallmatrix}3&-\sqrt3\\-\sqrt3&1\end{smallmatrix}\right)$. The two nontrivial leaf modes sum to zero at the pole and each has eigenvalue $1$. The star vanishes on the remaining directions. Thus the spectral widths of $K_k$ are $w_k=4,1,1$, respectively. [Definition of the softened weights](https://github.com/the-omega-institute/trureturing-experiments/blob/cb58c8e64ecea67184e0c1d68a690be098a7a384/experiments/ch39-omega-research/replay/ch39-three-ray-chiral-boundary.py#L34)
 
 Take the common gap bound $g=9.6-8.685=183/200$. Along the softening interval choose the phase so that $\langle u_k,u'_k\rangle=0$ and put $P_k=u_ku_k^*$. Differentiating the eigenvalue equation gives $(H_k-\lambda_k I)u'_k=(I-P_k)K_ku_k$. On the right one can subtract $w_k I/2$ from $K_k$, leaving an operator of norm $w_k/2$. On the orthogonal complement of the light line, $H_k-\lambda_k I$ has eigenvalues at least $g$. Regard $u'_k$ and the right-hand side as operators $X,Y$ on a one-dimensional domain. The separated-spectrum estimate $\|X\|\le\|Y\|/g$ gives $\|u'_k\|\le w_k/(2g)$. [Sylvester operator-norm bound](lean:D5/S3/HilbertOperators/DavisKahanProjector.opNorm_le_div_of_comp_sub_comp_eq)

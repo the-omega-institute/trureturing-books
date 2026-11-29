@@ -146,6 +146,16 @@ $$
 
 条件于相对角 $t=\alpha-\beta$，两转动相量的合长度为 $R=\sqrt{L^2-4BC\sin^2(t/2)}$，共同相位均匀。置 $v=\operatorname{sgn}(t)\sqrt{(L-R)/\varepsilon}$ 后，$A-R=\varepsilon(\theta+v^2)$，相对角的雅可比为 $\sqrt{2L\varepsilon/(BC)}(1+O(\varepsilon))$。允许共同相位的归一化长度为 $\varepsilon\sqrt{1-(\theta+v^2)^2}/(\pi L)$ 乘 $1+O(\varepsilon)$。在 $\theta=0$，积分为 $\mathrm B(1/4,3/2)/2$。在 $\theta\ge1$，集合的 Haar 测度为零。对 $0<\theta<1$，虽然振幅已无零点，低于阈值的集合仍有正测度。把边界层传给实际扇区的谱读数和算术采样需要相应的幅度与分布证据。
 
+若一个旋转幅度与阈值同阶，令 $C=c\varepsilon$、$B,c>0$ 固定，仍取 $A=B+C+\varepsilon\theta$。此时合长度为 $R(t)=B+c\varepsilon\cos t+O(\varepsilon^2)$，在相对角上一致。记 $H(z)=\sqrt{[1-z^2]_+}$，则
+
+$$
+\Pr\{|p|\le\varepsilon\}
+=\frac{\varepsilon}{2\pi^2 B}\int_{-\pi}^{\pi}
+H(\theta+c(1-\cos t))\,dt+O(\varepsilon^{3/2}).
+$$
+
+余项用 $H$ 的半阶 Hölder 连续性，在任一有界的 $\theta$ 区间一致。对足够小的 $\varepsilon$，合长度的准确范围是 $[B-C,B+C]$，因而正 Haar 测度恰要求 $-1-2c<\theta<1$。若 $C\to0$ 且 $\varepsilon/C\to0$，固定幅度公式的主项保留，相对误差为 $O(\varepsilon/C)$。例如 $C=c\varepsilon^\alpha$、$0<\alpha<1$ 时，主项的幂为 $(3-\alpha)/2$。若 $C/\varepsilon\to0$，概率除以 $\varepsilon$ 则趋向 $H(\theta)/(\pi B)$。能否在具体扇区实现这些缩放，取决于实际的相量幅度。
+
 固定荷与钟角，轻线随辐边软化能移动多远？写 $H_k(\delta)=H_k(0)-\delta K_k$。三条单位辐边构成一个星图。在极点与三叶均匀单位向量的基下，平凡特征标上的星图块为 $\left(\begin{smallmatrix}3&-\sqrt3\\-\sqrt3&1\end{smallmatrix}\right)$。两个非平凡叶模式在极点相消，各自的本征值为 $1$。其余方向上的星图作用为零，故 $K_k$ 的谱宽依次为 $w_k=4,1,1$。[软化权重的定义](https://github.com/the-omega-institute/trureturing-experiments/blob/cb58c8e64ecea67184e0c1d68a690be098a7a384/experiments/ch39-omega-research/replay/ch39-three-ray-chiral-boundary.py#L34)
 
 取共同谱隙下界 $g=9.6-8.685=183/200$。沿软化区间选取相位使 $\langle u_k,u'_k\rangle=0$，并记 $P_k=u_ku_k^*$。对本征方程求导，得到 $(H_k-\lambda_k I)u'_k=(I-P_k)K_ku_k$。右边可将 $K_k$ 换为 $K_k-w_k I/2$，其范数为 $w_k/2$。在轻线的正交补上，$H_k-\lambda_k I$ 的本征值至少为 $g$，把 $u'_k$ 和右端分别看作一维域上的算子 $X,Y$。分离谱估计 $\|X\|\le\|Y\|/g$ 给出 $\|u'_k\|\le w_k/(2g)$。[Sylvester 算子范数界](lean:D5/S3/HilbertOperators/DavisKahanProjector.opNorm_le_div_of_comp_sub_comp_eq)
