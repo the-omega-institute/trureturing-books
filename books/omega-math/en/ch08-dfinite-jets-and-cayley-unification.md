@@ -417,6 +417,27 @@ The relative quaternion with $D=698453$, $s=1$ and $V=(520,148,1051)$ gives a la
 To reproduce the finite calculation, sweep integer $x,y$ in $[-1181,1181]$. At each pair, intersect the four intervals in $u$ obtained from $C(V)\le17461$. For each integer $u$ in that intersection with odd $q$ in the stated range, substitute $D=(q+1)/2$ and test $40C(V)\le D$. The test leaves 13 triples, and the smallest $D$ is $697121$, attained only at $V=(518,146,1051)$. Substitution in the factor products gives the ordered pair above.
 :::
 
+::: {.example #ex-ch08-ninth-order-strict-midpoint title="Denominator jump at the ninth-order midpoint with equal errors"}
+**Written reduction and exhaustive integer calculation (ARGUED / NUM).** Use the quaternion midpoint $P$ from [@ex-ch08-quaternion-truncation-denominator]. Its ninth-order truncation has maximum coordinate error $16807/1312200$. Take distinct rational unit quaternions $z,w$ with $zw=P^2$ and equal projective fidelity on the legs from $1$ to $w$ and from $w$ to $zw$. Require the maximum coordinate errors of both factors from $P$ to agree and denote their common error by $E$.
+
+| Error condition | Least shared denominator | Ordered pairs |
+| --- | ---: | ---: |
+| $E\le2833/226850$ | $226850$ | $1$ |
+| $E<2833/226850$ | $247175$ | $2$ |
+
+The strict inequality raises the minimum by $20325$. Under an inclusive tolerance $\epsilon$, the number of minimizing pairs with denominator $247175$ rises from one to two as $\epsilon$ goes from $3036/247175$ to $3048/247175$. Both pairs remain optimal until $\epsilon$ reaches $2833/226850$, when the least denominator drops to $226850$.
+
+For the primitive relative quaternion $R=\bar Pz=(D-s,V)/D$, the least shared denominator is $25D$. Right multiplication by $\bar w$ preserves inner products, so the two projective leg fidelities are the squares of the scalar parts of $w$ and $z$. Their scalar numerators are $11(D-s)\pm b\cdot V$, with $b=(18,12,6)$. The chord bound $s/D\le 2(2833/226850)^2<1$ gives $D-s>0$, so equality of fidelities is equivalent to $b\cdot V=0$, or $V=(x,y,-3x-2y)$.
+
+The point $(D,s,V)=(9887,1,(-78,117,0))$ gives $E=3036/247175$, so it suffices to check $D\le9887$. The chord bound and distinctness give $1\le s\le3$. For each $s$, enumerate $|x|,|y|\le\lfloor\sqrt{s(19774-s)}\rfloor$ and recover $D=(\lVert V\rVert_2^2+s^2)/(2s)$. Keep positive integer values of $D$ within the cap, satisfying the chord bound and $\gcd(D,s,V)=1$. The two error numerators are $e_\pm=\max(11s,\lVert b\times V-sb\pm11V\rVert_\infty)$. The tests $e_+=e_-=e$ and $9074e\le2833D$ leave exactly three rows.
+
+| $D$ | $s$ | $V$ | $e$ |
+| ---: | ---: | --- | ---: |
+| $9074$ | $1$ | $(67,-47,-107)$ | $2833$ |
+| $9887$ | $1$ | $(-78,117,0)$ | $3036$ |
+| $9887$ | $1$ | $(78,-117,0)$ | $3048$ |
+:::
+
 ::: {.example #ex-ch08-midpoint-denominator-jump title="The denominator jump as the midpoint tolerance tightens"}
 **Written reduction and exhaustive integer calculation (ARGUED / NUM).** For the factors and coordinate error in [@ex-ch08-midpoint-denominator-endpoint], the table gives the least shared denominator as the tolerance $\epsilon$ decreases.
 
