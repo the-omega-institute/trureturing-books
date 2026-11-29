@@ -537,6 +537,15 @@ How large a matching correction does the minimal light spectrum require? For thi
 
 At that middle crossing $\mu\simeq2.40948\times10^{14}\,\mathrm{GeV}$, the midpoint is $A_*\simeq42.1724$ and the minimum radius is $1.83202$ in inverse-coupling units. Thus an exact match to these inputs in this one-loop light-spectrum approximation needs nonuniversal corrections with a spread of at least $3.66403$ between gauge factors. This quantifies the threshold target for the product-group construction. The vector and scalar masses determine whether it can be reached.
 
+Could the six heavy fermion masses alone reach this threshold target? Consider two Dirac pairs of each type $Q,U,E$ from the projected tens. Keep their masses between $M_Z$ and $\mu$, neglect other nonuniversal thresholds and finite matching terms, and use one-loop step running. Write $L_{Xk}=\log(\mu/M_{Xk})$. The weight vector $(115,-333,218)$ annihilates both a common inverse coupling and the Standard Model slope. Its contractions with the one-pair slope increments for $Q,U,E$ are $-360,268,92$. Matching therefore imposes
+
+$$
+ 2\pi(115A_1-333A_2+218A_3)_{M_Z}
+   =\sum_k(-360L_{Qk}+268L_{Uk}+92L_{Ek}).
+$$
+
+The left side is negative. If every $L_{Xk}\le H$, the right side is at least $-720H$. The smallest allowable $H$ is $10.6476$, corresponding to a scale ratio of about $42090$. Equality takes both $Q$ masses below $\mu$ and all $U,E$ masses at $\mu$. Solving the remaining matching equation gives $\mu\simeq2.40850\times10^{15}\,\mathrm{GeV}$, $M_{Qk}\simeq5.72220\times10^{10}\,\mathrm{GeV}$ and common inverse coupling $38.3862$. The separate projected mass operators permit this choice of coefficients. Nondegenerate gauge and scalar thresholds will shift this fermion-only benchmark.
+
 If each family axis is fixed to an energy eigenline of the common graph, can the triples that fit the mass splittings also account for mixing? In this construction the orthogonal projector onto the two pulse sites lies within operator distance $0.000128$ of the projector onto energy levels $1,4$. In the energy basis the product of the two pulses is therefore close to a diagonal phase matrix. On any three energy levels, its compression lies within $0.000221$ of the corresponding diagonal unitary.
 
 For all $969$ triples, family assignments, rephasings and external row and column permutations, placing this compression on either side of $W$ leaves at least one lepton modulus more than $0.49072$ outside its interval. Taking the unitary polar factor of the compression still gives a strict lower bound of $0.49050$. These bounds include every triple passing the mass-splitting test. Connecting this spectrum to observed mixing therefore requires an explanation for the rotation of family axes relative to energy eigenlines, or additional propagation or interactions.
