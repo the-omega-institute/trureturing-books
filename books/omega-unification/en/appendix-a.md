@@ -569,6 +569,23 @@ All endpoints share the same positive factor. Identifying equal endpoint reading
 
 For example, a star with common upper endpoint $1$ and a chain starting at $1$ and successively multiplying by $z_8,z_2$ and the other four ratios can both match the $18$-layer residues by scaling their own source entries edge by edge. Keeping each model's sources fixed at $36$ layers gives $U_2/U_8=1$ for the star and $2^{-18}$ for the chain. The seven-level hypothesis bounds the scope of this reconstruction. Replacing $T$ by $T\otimes S$ and the sources by $J_i\otimes I$ cancels $\operatorname{tr}S^n$ in the normalized thermal trace at every period, and a positive definite factor $S$ can add energy levels.
 
+Keep the exact poles above. If all residue traces in both periods have relative error at most $\varepsilon<1$, both $\widehat U_t/U_t$ and $\widehat L_t/L_t$ lie in $[(1-\varepsilon)/(1+\varepsilon),(1+\varepsilon)/(1-\varepsilon)]$. Taking the logarithm of each endpoint reading and dividing by $N$ gives an error bound
+
+$$
+E=\frac{1}{N}\log\frac{1+\varepsilon}{1-\varepsilon}.
+$$
+
+Any two readings of the same level differ by at most $2E$. Sort the twelve readings and split the list at each consecutive gap greater than $2E$. All readings of each level must lie in one group. If this produces seven groups, the seven-level hypothesis implies that each group represents one level, and the endpoint assignments recover the line labels. If the minimum true log spectral gap exceeds $4E$, any two readings of different levels are separated by at least their true gap minus $2E$, so the procedure necessarily produces seven groups.
+
+The raw trace readings in the second period give a direct error budget. Put $D(x)=\prod_t(x+t)$ and interpolate the numerator $D(x)R_{\mathrm{tr}}(x)$ using the Lagrange basis $\ell_j(x)$ of the eight distinct nodes $x_j$, where $R_{\mathrm{tr}}$ is the trace of the response. The residue $w_t(2N)$ is the numerator at $-t$ divided by $D'(-t)$. Thus absolute error bounds $\eta_j$ on the node readings give
+
+$$
+|\widehat w_t(2N)-w_t(2N)|
+ \le \frac{\sum_j |D(x_j)\ell_j(-t)|\eta_j}{|D'(-t)|}.
+$$
+
+This bound quantifies how the momentum sampling positions affect the accuracy of the endpoint reconstruction. The first-period residue errors need their own bounds, and the relative error budget must cover both periods.
+
 ### The Mass Bound from Two Vacuum Readings {#sec-ou-appa-vacuum-mass-bound}
 
 Keep the zero bare vacuum term and fixed external $M_P$ of [§11.3.1](ch11-induced-gravity-and-dark-energy.md#sec-ch11-four-layer-hits). Write $B_w(z)=\int_w^\infty t^{-3}e^{-zt}\,dt$ and $z=m^2/M_P^2$. The reference has $N\ge2$ positive unit-weight states, all at $s>0$, and the comparison has $N$ states of arbitrary finite nonnegative squared mass. Compare the per-state averages at $u>0$ and $v=u+h$, with errors $e_1,e_2$. Put $f=B_u$, $g=B_v$, $p=(N-1)/N$, and $C_h=(f+g)/2$. The threshold below is the smallest budget for $\max(|e_1|,|e_2|)$ that permits a state of arbitrarily large finite mass. For a single reference layer, $W_1=N^{-1}\sum_i|z_i-s|$, so the mass and transport bounds fail together.
