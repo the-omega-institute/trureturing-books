@@ -376,6 +376,25 @@ The value $R=1$ gives equal factors and $R=-1$ exceeds the tolerance. Parameteri
 The larger absolute error of the two scalar coordinates is $(308m^2+168mn)/(25(n^2+14m^2))$. The tolerance requires $49n^2-3024mn-4858m^2\ge0$. If $n\le63m$, the left side is at most $63mn-4858m^2\le-889m^2$, so $n>63m$. A shared denominator at most $8775$ gives $D\le351$ and $n^2+14m^2\le14\cdot351$. Thus $m=1$ and $64\le n\le70$. None of the first six integers is a multiple of $7$, so a reduction factor of at most $2$ cannot give $D\le351$. The value $n=70$ gives $A=349$, $B=\pm10$ and $D=351$. Substituting into $z,w$ gives the two displayed orders of the same pair.
 :::
 
+::: {.example #ex-ch08-quaternion-k-sign title="Relaxing one coordinate sign of the reverse product"}
+At the midpoint $P=(11,18,12,6)/25$ of [@ex-ch07-midpoint-drift-audit], take $\sigma=i/2+j/3+k/6$ and $J_9=1+2\sum_{n=1}^9\sigma^n$. The finite geometric sum gives $P-J_9=-\epsilon(1,1/2,1/3,1/6)$ with $\epsilon=16807/1312200$. Choose distinct rational unit quaternions $z,w$ with $zw=P^2$ and with each factor's maximum coordinate error from $P$ strictly below $\tau=1399/112350$. Impose the coordinatewise bounds $|\delta|\le|P-J_9|$ on the reverse defect $\delta=wz-P^2$ and require $\delta_i,\delta_j\le0$. The $k$ coordinate may have either sign.
+
+Reversing the factors preserves the real part and the norm of the product. With $t=(396,264,132)/625$ the imaginary part of $P^2$, the real part of $\delta$ is zero and $\sum_{\ell=1}^3\delta_\ell(2t_\ell+\delta_\ell)=0$. The remainder bounds make each $2t_\ell+\delta_\ell$ strictly positive. If all three defect coordinates are nonpositive, every one must vanish. When the sign on $k$ is relaxed, any nonzero defect must have $\delta_k>0$.
+
+An exhaustive integer calculation gives the least shared denominator $259725$, attained by the following unique ordered pair.
+
+$$
+\begin{aligned}
+z&=(111046,188088,125606,63023)/259725,\\
+w&=(117490,185712,123670,62209)/259725.
+\end{aligned}
+$$
+
+The factors have respective maximum coordinate errors $3233/259725$ and $3211/259725$. The defect is $(0,-39538488,-6721968,131397024)/259725^2$.
+
+Apply the shared-denominator calculation in [@ex-ch07-midpoint-drift-audit] to $R=\bar Pz=(D-s,V)/D$ in lowest terms. The factors have least shared denominator $25D$, so the displayed pair caps the search at $D\le10389$. The inequality $2s/D=\|z-P\|_2^2<4\tau^2$ leaves $3225\le D\le10389$ and $1\le s\le3$. For each $D,s$, enumerate integer vectors with $\|V\|_2^2=s(2D-s)$ and $\gcd(D,s,V)=1$. With $X=25P$ and $T=(D-s,V)$, compute the numerators $XT$ and $\bar TX$ and test the strict factor bounds and the reverse defect. At smaller denominators, $1645727$ ordered pairs pass the factor bounds and none passes the reverse defect test. Of the $890$ pairs passing the factor bounds at $D=10389$, only $s=1$ and $V=(108,88,37)$ pass the defect test.
+:::
+
 ::: {.example #ex-ch08-cayley-product-tolerance title="Coordinate tolerance and squared-norm defect for two Cayley steps"}
 At $t=2/5$, the exact Cayley step is $P=(21+20i)/29$, and the largest coordinate error of the cubic truncation is $\epsilon=32/725$. Choose two rational complex factors $z,w$, each with least common denominator at most $28$ and both coordinates within $\epsilon$ of $P$. Require both coordinates of the product to lie within $\epsilon$ of $P^2=(41+840i)/841$ as well.
 
