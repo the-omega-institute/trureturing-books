@@ -701,6 +701,90 @@ $$
 
 Adding only $T_{11}$ to $M$ gives a positive definite matrix with determinant $2$. The actual $M+T$ has determinant $-1$ and value $-1/2$ on $(-3/2,1)$. Discarding the whole positive tail is therefore a valid lower bound; selectively retaining its finite block is not. [Exact rational checks and derivation evidence](https://github.com/the-omega-institute/trureturing-books/issues/3829) support the constants and counterexample above; the continuous operator argument remains a manual derivation. The seven-packet certificate has not proved the displayed complement inequality, and positivity on the whole length-nine test class remains unresolved.
 
+### Affine Inverse Bounds and Unresolved Residuals {#sec-ou-appb-cm-affine-inverse}
+
+Can retaining residual energy repair the loss from a scalar complement bound? This manual derivation (`ARGUED`) tests a specific improvement and includes the error between fine-cell calculations and the continuous operator. Fix $L=L_{2048}=sI+W$, where $W=V-\sum_{j=0}^{2047}K_{j+1/2}$. Let $P_N$ project onto cell constants in $(0,9)$ on $N=4096$ equal cells, and set $Q_N=I-P_N$. This differs from the seven-packet projection $P$. Define the blocks on their respective subspaces by
+
+$$
+\begin{aligned}
+M_N&=P_NLP_N,&B_N&=Q_NWP_N,\\
+D_N&=Q_NLQ_N,&E_N&=B_N^*B_N,\qquad G_N=B_N^*D_NB_N.
+\end{aligned}
+$$
+
+The [rational weighted Schur bound and cellwise mean-zero estimate](https://github.com/the-omega-institute/trureturing-books/issues/3857) give $\|V\|<31/2$, $428/25<s<35/2$, and $\|Q_N\sum_jK_{j+1/2}Q_N\|<28/25$. The last bound follows from the Robin Green operator's variational formula and the cellwise Poincare inequality: for cell width $\Delta=9/N$,
+
+$$
+\|Q_NK_\alpha Q_N\|\le
+ \frac{2\alpha}{\alpha^2+(\pi/\Delta)^2}.
+$$
+
+For $Q_Nf=f$, replace $\langle f,g\rangle$ in the variational formula by $\langle f,Q_Ng\rangle$, then apply $\|Q_Ng\|\le(\Delta/\pi)\|g'\|$; the Robin boundary terms are nonnegative. Taking the supremum gives the bound without assuming a uniform frequency cutoff. Since $K_\alpha\succeq0$, it follows that $I/2\preceq D_N\preceq33I$. The scalar identity
+
+$$
+\frac{67-2t}{33}-\frac1t
+ =\frac{2(t-1/2)(33-t)}{33t}\ge0
+ \qquad(1/2\le t\le33)
+$$
+
+gives $D_N^{-1}\preceq(67I-2D_N)/33$ by spectral calculus. Consequently, the following nonnegativity condition suffices for $L\succeq0$:
+
+$$
+H_{\rm aff}=M_N-\frac{67}{33}E_N+\frac2{33}G_N\succeq0.
+$$
+
+This retains more residual energy than $D_N^{-1}\preceq2I$, but the sufficient condition still fails. The [integer witness and complete rational certificate](https://github.com/the-omega-institute/trureturing-books/issues/3857) give a nonzero real cell-constant function $p\in\operatorname{ran}P_N$ satisfying
+
+$$
+12<\frac{\langle p,Lp\rangle}{\|p\|_2^2}<13,
+\qquad
+\frac{\langle p,H_{\rm aff}p\rangle}{\|p\|_2^2}<-\frac35.
+$$
+
+The essential step controls the continuous residual rather than identifying one fine-cell compression with the exact $E_N,G_N$. Let $R$ project onto constants after subdividing each coarse cell into $32$ cells, set $T=I-R$, and write
+
+$$
+\begin{aligned}
+b&=B_Np=z+e,&z&=(R-P_N)Wp,&e&=TWp,\\
+h_R(p)&=\langle p,Lp\rangle-\frac{67}{33}\|z\|_2^2
+                         +\frac2{33}\langle z,Lz\rangle.
+\end{aligned}
+$$
+
+The vectors $z,e$ are orthogonal and both belong to $\operatorname{ran}Q_N$. Expanding and completing a square using $D_N\preceq33I$ gives
+
+$$
+\begin{aligned}
+\langle p,H_{\rm aff}p\rangle-h_R(p)
+ &\le\frac{-\|e\|_2^2+4\operatorname{Re}\langle e,TWz\rangle}{33}\\
+ &\le\frac4{33}\|TWz\|_2^2.
+\end{aligned}
+$$
+
+On $131072$ fine cells, the certificate encloses the complete signed Toeplitz kernel by rational intervals with denominator $10^{35}$; its operator error is below $10^{-20}$. Write $z_0$ for the residual obtained from the rational kernel, so that $\|z-z_0\|_2<10^{-20}\|p\|_2$. The following bounds include kernel and scalar rounding errors:
+
+$$
+\begin{aligned}
+\frac{h_R(p)}{\|p\|_2^2}&<-2,\\
+\frac{\|TVz_0\|_2^2}{\|p\|_2^2}&<\frac{67}{10},&
+\frac{\|T\sum_jK_{j+1/2}z_0\|_2^2}{\|p\|_2^2}&<\frac{51}{100},\\
+\|W\|&<100,&\frac{\|TWz\|_2}{\|p\|_2}&<\frac{10}{3}.
+\end{aligned}
+$$
+
+These are not numerical quadrature results. In the normalized cell-indicator basis, for fine-cell width $h$, the exponential kernel has diagonal entry $2/\alpha-2(1-e^{-\alpha h})/(\alpha^2h)$ and, at distance $d\ge1$, entry $(1-e^{-\alpha h})^2e^{-\alpha h(d-1)}/(\alpha^2h)$. An arithmetic shift $r/h=k+t$ occupies exactly the two diagonals at distances $k,k+1$, with weights $1-t,t$. All $133$ terms and the primitive corrections at $25,625$ retain their signs. Since $23^4>e^9$, there is no active inertia term to subtract separately.
+
+The arithmetic fluctuation within cells also admits exact integration. Write the zero-extended cell values as $u_i$ and set $d_i=u_i-u_{i-1}$. For translations $S_au(x)=u(x-a)$, write $a/h=k+t$ and $b/h=\ell+v$. The whole-line cell projection $R_{\mathbb R}$ then satisfies
+
+$$
+\langle(I-R_{\mathbb R})S_au,(I-R_{\mathbb R})S_bu\rangle
+ =h\bigl(\min(t,v)-tv\bigr)\sum_i\overline{d_{i-k}}d_{i-\ell}.
+$$
+
+This is the covariance of two step functions after subtracting their cell averages. The complete signed quadratic sum gives the whole-line error; restricting to $(0,9)$ can only decrease its norm. For the Gamma part, the positive operator $K=\sum_jK_{j+1/2}$ satisfies $K^2\preceq\|K\|K$. Combining this with the fine-cell mean-zero bound gives $\|TKz_0\|^2\le\|K\|\|TKT\|\|z_0\|^2$. The certificate uses rational series remainders and integer convolution; floating eigenvalues play no role in acceptance.
+
+Finally, the triangle inequality gives the residual norm bound, since $\sqrt{67/10}<259/100$, $\sqrt{51/100}<72/100$, and $\|W(z-z_0)\|/\|p\|<10^{-18}$. Thus the continuous affine value is strictly below $-2+400/297<-3/5$. This excludes the sufficient criterion obtained from that affine inverse bound. The witness $p$ itself still has positive $L$ energy; the exact Schur remainder $M_N-B_N^*D_N^{-1}B_N$ and positivity of the complete Weil form remain unresolved.
+
 ### A Suitable Target for Support Exhaustion
 
 It suffices to prove independently that $c(R_j)\ge-C$ for one finite constant $C$ and a sequence $R_j\to\infty$. This implies critical-line localization for all four CM factors. If all zeros lie on the line, the zero-gap packets above already give $c(R)\to0$. A single off-line zero instead gives $c(R)\to-\infty$. The argument also reduces the localization question to one fixed prime weight.

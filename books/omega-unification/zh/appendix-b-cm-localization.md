@@ -701,6 +701,90 @@ $$
 
 只把 $T_{11}$ 加入 $M$ 得到正定矩阵，其行列式为 $2$；实际 $M+T$ 的行列式却为 $-1$，在 $(-3/2,1)$ 上的值为 $-1/2$。因此舍去整个正尾是合法的单侧估计，选择性保留有限块的尾则不是。[精确有理核对与推导依据](https://github.com/the-omega-institute/trureturing-books/issues/3829)支持上述常数与反例；连续算子论证仍为手工推导。七包证书尚未证明所显示的正交补不等式，整个长度九测试类的正性仍未得到结论。
 
+### 仿射逆界与未解析残差 {#sec-ou-appb-cm-affine-inverse}
+
+保留残差的能量，能否修复只用标量正交补界的损失？下面的手工推导（`ARGUED`）检验一个具体改进，并把细格计算与连续算子之间的误差纳入证明。固定 $L=L_{2048}=sI+W$，其中 $W=V-\sum_{j=0}^{2047}K_{j+1/2}$。令 $P_N$ 为区间 $(0,9)$ 上 $N=4096$ 个等长格的常数投影，$Q_N=I-P_N$。它与七包投影 $P$ 不同。定义各自作用在相应子空间上的块
+
+$$
+\begin{aligned}
+M_N&=P_NLP_N,&B_N&=Q_NWP_N,\\
+D_N&=Q_NLQ_N,&E_N&=B_N^*B_N,\qquad G_N=B_N^*D_NB_N.
+\end{aligned}
+$$
+
+[有理加权舒尔界与格内均值零估计](https://github.com/the-omega-institute/trureturing-books/issues/3857)给出 $\|V\|<31/2$、$428/25<s<35/2$，以及 $\|Q_N\sum_jK_{j+1/2}Q_N\|<28/25$。后一个界来自 Robin Green 算子的变分公式及格内 Poincaré 不等式：对格宽 $\Delta=9/N$，有
+
+$$
+\|Q_NK_\alpha Q_N\|\le
+ \frac{2\alpha}{\alpha^2+(\pi/\Delta)^2}.
+$$
+
+具体地，对 $Q_Nf=f$，在变分公式中把 $\langle f,g\rangle$ 换成 $\langle f,Q_Ng\rangle$，再用 $\|Q_Ng\|\le(\Delta/\pi)\|g'\|$；Robin 边界项非负。取上确界便得到该界，无需假定统一的频率截断。由于 $K_\alpha\succeq0$，于是 $I/2\preceq D_N\preceq33I$。标量恒等式
+
+$$
+\frac{67-2t}{33}-\frac1t
+ =\frac{2(t-1/2)(33-t)}{33t}\ge0
+ \qquad(1/2\le t\le33)
+$$
+
+通过谱演算给出 $D_N^{-1}\preceq(67I-2D_N)/33$。因此下式的非负性足以推出 $L\succeq0$：
+
+$$
+H_{\rm aff}=M_N-\frac{67}{33}E_N+\frac2{33}G_N\succeq0.
+$$
+
+这比直接用 $D_N^{-1}\preceq2I$ 多保留了残差能量，但该充分条件仍然失败。[整数见证与完整有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3857)给出非零实格常数函数 $p\in\operatorname{ran}P_N$，满足
+
+$$
+12<\frac{\langle p,Lp\rangle}{\|p\|_2^2}<13,
+\qquad
+\frac{\langle p,H_{\rm aff}p\rangle}{\|p\|_2^2}<-\frac35.
+$$
+
+关键在于控制连续残差，而不把一次细格压缩当作精确的 $E_N,G_N$。令 $R$ 为每个粗格再分成 $32$ 格的常数投影，$T=I-R$，并写
+
+$$
+\begin{aligned}
+b&=B_Np=z+e,&z&=(R-P_N)Wp,&e&=TWp,\\
+h_R(p)&=\langle p,Lp\rangle-\frac{67}{33}\|z\|_2^2
+                         +\frac2{33}\langle z,Lz\rangle.
+\end{aligned}
+$$
+
+$z,e$ 正交且均在 $\operatorname{ran}Q_N$。由 $D_N\preceq33I$，展开并配方得
+
+$$
+\begin{aligned}
+\langle p,H_{\rm aff}p\rangle-h_R(p)
+ &\le\frac{-\|e\|_2^2+4\operatorname{Re}\langle e,TWz\rangle}{33}\\
+ &\le\frac4{33}\|TWz\|_2^2.
+\end{aligned}
+$$
+
+证书在 $131072$ 个细格上，以分母 $10^{35}$ 的有理区间包围完整带符号 Toeplitz 核；其算子误差小于 $10^{-20}$。把由有理核得到的残差记为 $z_0$，则 $\|z-z_0\|_2<10^{-20}\|p\|_2$。下列界已包含核与标量舍入误差：
+
+$$
+\begin{aligned}
+\frac{h_R(p)}{\|p\|_2^2}&<-2,\\
+\frac{\|TVz_0\|_2^2}{\|p\|_2^2}&<\frac{67}{10},&
+\frac{\|T\sum_jK_{j+1/2}z_0\|_2^2}{\|p\|_2^2}&<\frac{51}{100},\\
+\|W\|&<100,&\frac{\|TWz\|_2}{\|p\|_2}&<\frac{10}{3}.
+\end{aligned}
+$$
+
+这些并非数值求积结果。在归一化格指示函数基中，若细格宽为 $h$，指数核的对角元为 $2/\alpha-2(1-e^{-\alpha h})/(\alpha^2h)$，距离 $d\ge1$ 的元为 $(1-e^{-\alpha h})^2e^{-\alpha h(d-1)}/(\alpha^2h)$。算术平移 $r/h=k+t$ 则恰落在距离 $k,k+1$ 的两条对角线上，权重分别为 $1-t,t$；所有 $133$ 项及 $25,625$ 的本原修正保留原符号。$23^4>e^9$，所以没有活跃的惯性项可额外扣除。
+
+算术格内误差也可精确积分。把零延拓的格值写成 $u_i$，令 $d_i=u_i-u_{i-1}$。平移 $S_au(x)=u(x-a)$，写 $a/h=k+t$、$b/h=\ell+v$，则全实轴格投影 $R_{\mathbb R}$ 满足
+
+$$
+\langle(I-R_{\mathbb R})S_au,(I-R_{\mathbb R})S_bu\rangle
+ =h\bigl(\min(t,v)-tv\bigr)\sum_i\overline{d_{i-k}}d_{i-\ell}.
+$$
+
+这来自同一格中两个阶跃函数减去均值后的协方差。完整带符号二次和给出全实轴误差；限制到 $(0,9)$ 只会减小其范数。Gamma 部分用正算子 $K=\sum_jK_{j+1/2}$ 的 $K^2\preceq\|K\|K$，结合细格均值零界，得到 $\|TKz_0\|^2\le\|K\|\|TKT\|\|z_0\|^2$。证书仅用有理级数余项及整数卷积，不以浮点特征值作为验收依据。
+
+最后，三角不等式给出残差范数界，因为 $\sqrt{67/10}<259/100$、$\sqrt{51/100}<72/100$，且 $\|W(z-z_0)\|/\|p\|<10^{-18}$。因此连续仿射值严格小于 $-2+400/297<-3/5$。这排除了该仿射逆界对应的充分判据；$p$ 自身的 $L$ 能量仍为正，精确舒尔余项 $M_N-B_N^*D_N^{-1}B_N$ 以及完整 Weil 型的正性仍未得到结论。
+
 ### 适合支撑穷尽的目标
 
 只需对某个有限常数 $C$ 和一列 $R_j\to\infty$ 独立证明 $c(R_j)\ge-C$，便可得到四因子的 CM 零点定位。若所有零点都在临界线上，上文的零点间隙波包已给出 $c(R)\to0$。只要有一个离线零点，便有 $c(R)\to-\infty$。下面给出支撑长度增长时的两种情形，并把问题化到一个固定权函数的素数和。
