@@ -285,6 +285,30 @@ $$
 
 在七维固定扇区，区间证书排除只用极点、源轨道和至多一条辅助轨道的方案。任取两条辅助轨道，都有消去全频的正质量，加上极点和源轨道共十站。上面的补全保存这十种支撑。高频系数又强制 $p^*\Delta u=3$，故 $C_{WW}$ 至少秩一。总秩三要求 $M$ 恰秩一，单模态的 $32$ 种约化子空间检验表明，此时质量须占满十九站，其最小范数约为 $8.442218027753293$。在十站上，$M$ 至少秩二。取辅助轨道 $(4,5)$ 有秩二见证，它避开 $O_2$，使 $C_{WW}$ 恰秩一，从而达到总秩四。此处以手工推导和区间复算给出指定辅助场的界。[十站证书](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260381539) · [单模态的最小范数](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260393122) · [单模态的十九站支撑](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260474883) · [十站秩二见证](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260556505)
 
+### 连通壳的全频消去与带限读数 {#sec-ou-appa-connected-phase-readout}
+
+图连通时，源也可能只激发在极点振幅为零的模式。取第 $11431$ 枚正零点的荷五磁相位，关闭极点 $14$ 除 $(1,14)$ 以外的十七条键，再关闭 $(1,3)$。余下 $117$ 条键连接所有十九站。取证书中的正键强与非负逐站质量，所得核 $A$ 严格正定。极点 $p=e_{14}$ 与均匀源 $u=e_0+e_3+e_4$ 的交换记为 $T(x)=p^*(A+xI)^{-1}u$。令 $b=(A-128I)u$，则 $b$ 支撑在极点、站 $1$ 和三个源站之外，并且
+
+$$
+Au=128u+b,\qquad Ab=\nu u+128b,\qquad \nu\simeq41.868.
+$$
+
+源只激发空间核 $A$ 的两个本征模式，对应本征值为 $128\pm\sqrt{\nu}$，二者都与 $p$ 正交，故 $T(x)=0$ 对每个 $x\ge0$ 成立。固定键强和质量，单独转动任一条非极点保留键的相位，除整圈外都会使静态交换非零。若协同转动多条键，保持极点和源两条射线的站点重相位取商后，标定附近的全频零集合仍有 $69$ 个实维数。[连通见证](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260882733) · [逐键相位检验](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260953300) · [局部满秩子式](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260991592)
+
+在这些固定键强和站势下，各相位背景的核都严格正定。最短源至极点路径有三条键，故 $p^*A^ku=0$ 对 $k=0,1,2$ 成立，进而 $T(x)=O(x^{-4})$。写 $T=N/D$，其中 $D=\det(A+xI)$ 为十九次，便有 $\deg N\le15$。任意十六个互异非负谱点的精确零读数足以判定全频消去。标定处 $N$ 的十六个复系数对相位的实微分满秩，故任给十五个谱点，可在标定附近使它们都读零，同时让任一另选档位读到非零。
+
+若另有次数至多为 $d$ 的未知复接触多项式 $P$，则任意 $17+d$ 个互异非负谱点的精确零读数迫使 $P$ 与 $T$ 分别恒零，少一档仍有接触与交换的精确抵消。若 $P\ne0$，取其一个非零实分量 $Q$，设次数为 $k$。乘以 $D$ 后对相应实分量求十六阶导，分子 $N$ 消失，只剩 $(DQ)^{(16)}$。$D$ 的十九个严格负根按重数计，故 Rolle 定理使这条 $k+3$ 次多项式至少还保有三个负根。它至多有 $k$ 个非负根，原读数因而至多有 $k+16$ 个互异非负零点。少一档的构造则由相位微分满秩与接触系数的插值自由度给出。[接触项的判定与反例](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261134065)
+
+精确零判定的次数与有限误差的放大率由不同条件决定。在 $Nh=16$、$h=1/20$ 的周期时间格上，十六个指定非零 Matsubara 档可将 $\sup_{x\ge0}|T(x)|$ 界在这十六档交换振幅 $|T(x_k)|$ 最大值的 $3.593$ 倍以内。改用 $h=1/64$，设原始读数是 $Y=P+T$，其中 $P$ 为未知仿射函数。用 $x=8192,16384$ 两个高频读数拟合直线，再从其余十六个指定非零档中扣除拟合值。记这十六项残差的最大模为 $R$。读数精确时，全轴交换振幅至多为 $4.969R$。若每档测量误差的模至多为 $\delta$，则用实测残差得到的界为 $4.969(R+4\delta)$。与此相对，$h=1/4$ 只允许 $x=4h^{-2}\sin^2(\pi k/N)\le64$。相位任意可调时，接近标定的背景在 $x=700$ 的振幅可以超过整个带内最大振幅的 $4.00\times10^{10}$ 倍。[实际细格档位与插值界](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261214314) · [粗格带宽的下界见证](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261147848)
+
+原弧联络只让弦长平方为 $724$、$804$ 的两组有向键改变相位。即使允许这两个有效相位 $z,w\in U(1)$ 独立转动，偶数层、$h=1/4$ 的静态与 Nyquist 档也满足
+
+$$
+\max\{|T(0)|,|T(64)|\}\ge4.12\times10^{-11}\max\{|z-1|,|w-1|\}.
+$$
+
+这个界用已扣除接触的读数，覆盖整个两相位环面。两档同时为零恰当两相位同时复位，而在原弧高的一参数族中，两项相位斜率之比无理，只有标定弧高能同时复位。若只在任一个有限 $x\ge0$ 读取复交换，标定零点的实雅可比行列式为正，局部绕数为 $+1$。若它是唯一零点，挖去包围它的小圆盘后，$T/|T|$ 在剩余环面上处处有定义。由 Stokes 定理，这个曲面的边界绕数为零，却又由标定点的局部绕数得到 $-1$。因此单档必有另一个零响应背景。这些手工推导与区间证书用于指定的辅助源。物理重子流及其接触仍须从主配分函数导出。[原弧联络](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261266019) · [双频分离与单档盲点](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261365942)
+
 ## 十九站四次作用的静态源标定 {#sec-ou-appa-quartic-static-exchange}
 
 在第 $11431$ 个正零点处取电荷为五的十九站磁拉普拉斯 $H$。用复标量场 $\phi_n\in\mathbb C^{19}$，取固定时间步长 $h=1/4$ 和周期 $\phi_N=\phi_0$。给每站加入相同强度的四次势，作用为
