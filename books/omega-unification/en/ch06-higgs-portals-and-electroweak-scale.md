@@ -426,6 +426,27 @@ If two portals match at the old points, call their common reading vector $y$. Th
 
 Suppose the weights are bounded and their total has a positive lower bound. Divide the difference curves by parameter distance and adjoin the unit-direction derivatives. Their closure is compact. On a good grid the maximum absolute reading difference for a curve in this family has a strictly positive minimum $c$. Any two candidates fitting the same readings within pointwise error $\delta$ have parameter distance at most $2\delta/c$. The good grids form an open set of full measure, and the numerical value of $c$ depends on the grid and parameter domain. All softenings give the same readings at the zero portal. Fixed rescalings and linear combinations of the old readings preserve exact degeneracies even among strictly positive weight vectors. New momenta evaluate different kernels of the same bubble. An independently calibrated timelike onset supplies a separate observable.
 
+**Equal spacing and timelike amplitude error (hand derivation and interval certificate).** Use the same two fourteen-layer mass tables at midpoint softening $s_*=5\times10^{-15}$. Let the affine calibration be $T(C)=t+k(C-t)$, with $t=5/16$ measured exactly by a separate readback at command $5/16$. Fix the outer commands $C_1=1/4$ and $C_3=3/8$. Evaluate the local softening error at nominal gain $k=1$ and positive weight $x=x_{44}$, allowing both $k$ and $x$ to vary as unknown parameters. Each of the three independently acquired bubble imaginary parts divided by $\pi$, given by $B_i=x\sqrt{1-4a/T(C_i)}$ with $a=m_4(s_*)$, has the same absolute error tolerance. Only the lightest diagonal channel is open here. The comparison uses these three raw amplitudes and the known $t$. The independent energy readback constrains the calibration. Fixed rescalings of existing bubble readings preserve their equalities. [Threshold and mass certificate](https://github.com/the-omega-institute/trureturing-books/issues/1962#issuecomment-7251005961)
+
+Write $q=x^2$ and $v=1/T(C)$. The linear variation of the squared amplitude is $z_0+z_1v+z_2v^2$, where $z_0=\mathrm{d}q$, $z_1=-4a\,\mathrm{d}q-4q\,\mathrm{d}a+4qa\,\mathrm{d}k/k$, and $z_2=-4qat\,\mathrm{d}k/k$. Three distinct values of $v$ determine these coefficients, and $\mathrm{d}a=-(4az_0+z_1+z_2/t)/(4q)$. The three amplitudes thus have a stable local inverse. Lagrange interpolation, with squared amplitude variations $2B_i\,\mathrm{d}B_i$, gives the inverse derivative row for the mass. Write $E_i=T(C_i)$ and let $f(E)=E^2\sqrt{1-4a/E}$. The absolute row sum is
+
+$$
+K_a=\frac{1}{2x}\sum_{i=1}^3
+\frac{f(E_i)\bigl[t-4a-(E_j-t)(E_\ell-t)/t\bigr]}
+     {|(E_j-E_i)(E_\ell-E_i)|},\qquad \{i,j,\ell\}=\{1,2,3\}.
+$$
+
+The bracket in the numerator is positive throughout the command window. The local worst-case softening error has first-order coefficient $K_a/a'(s_*)$. The inverse gives the upper bound. For the matching lower bound, perturb the same report in opposite directions along the signs of the inverse derivative row, up to the error tolerance. Inverting the two perturbed vectors gives two models compatible with that report.
+
+Let $h=1/16$ and $y=C_2-t$. At nominal gain the three energies are $t-h,t+y,t+h$. Differentiating with respect to $y$ at $y=0$ gives
+
+$$
+2xK_a'(0)=\frac{t-4a+h^2/t}{h^2}
+\left[f'(t)+\frac{f(t+h)-f(t-h)}{2h}\right]>0.
+$$
+
+Since $f$ is strictly increasing, the middle command can be improved by moving it toward the lower endpoint. In both tables, rational interval arithmetic gives $0.92724086<K_a(-1/128)/K_a(0)<0.92724088$. Setting the middle command to $39/128$ lowers the first-order worst-case error coefficient by about $7.28\%$.
+
 **Relative phases for four mixing layers.** Even the full spectrum at every constant background and the complete zero-background Euclidean two-point function can leave two distinct portal phases. Take four complex scalars with identical quantum numbers, squared masses $D=\operatorname{diag}(1,2,3,4)$, and either of the following portals, with $\sigma=\pm1$,
 
 $$
