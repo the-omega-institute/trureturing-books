@@ -2,7 +2,21 @@
 
 In the fixed positive-weight model, two balance readings fix the total thermal weight and the normalized mean. A third reading can narrow the range of a new probe. This appendix derives earlier-cutoff bounds, local variation as the cap recedes, and the fixed-cap quadratic correction near the endpoint chord. See [Chapter 5 §5.1](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s01).
 
+**Probes identified by two balance readings (hand derivation).** Fix a finite mass cap $b=e^{-hY}>0$ and an interior mean $m$ in $(b,1)$ under the normalized weights. Undoing the thermal tilt lifts every probability with mean $m$ to a positive spectrum with the same first heat trace. If the two readings fix the expectation of a continuous $f(x)$, compare the single node $m$ with two nodes $a<m<c$ of mean $m$. This gives $(f(m)-f(a))/(m-a)=(f(c)-f(m))/(c-m)$. Varying $a$ and $c$ independently forces a common slope, so $f$ is affine. Conversely the mean determines the expectation of any affine probe. A mean at either endpoint forces all the weight onto that endpoint.
+
 ## A.6.1 Earlier inverse cutoffs under a mass cap {#sec-ou-appa-heat-earlier-tail}
+
+**Extrapolation to a smaller inverse cutoff (hand derivation).** Suppose two positive spectral measures agree at $u_0,u_1$ with common $0<S(u_0)<\infty$. Set $h=u_1-u_0>0$ and $m=S(u_1)/S(u_0)$. For $0<v<u_0$, put $p=(u_0-v)/h$. The normalized thermal probability in $x=e^{-hy}$ has mean $m$ and gives $S(v)/S(u_0)=\mathbb E[x^{-p}]$. If $m=1$, both spectra are concentrated at zero mass. For $0<m<1$, strict convexity gives the attained minimum $m^{-p}$ at the single node $x=m$. If $y\le Y$ with $Y>0$, put $b=e^{-hY}$. The cap requires $m\ge b$. The secant of $x^{-p}$ between $b$ and $1$ gives the attained maximum
+
+$$
+U_b=1+\frac{1-m}{1-b}(b^{-p}-1).
+$$
+
+The maximizing distribution has thermal weight $(1-m)/(1-b)$ at $b$ and the rest at $1$. Thus the largest possible absolute difference at $v$ is $S(u_0)(U_b-m^{-p})$ for towers with this common cap.
+
+More generally, place thermal weight $q=(1-m)/(1-a)$ at $a\in(0,m]$ and weight $1-q$ at $1$. The reading $1+q(a^{-p}-1)$ varies continuously with $a$ from the minimum at $a=m$ to $U_b$ at $a=b$ if the cap is imposed, attaining every intermediate value. Without a cap it tends to infinity as $a\downarrow0$, so every finite reading at or above the minimum is realized by at most two finite mass levels with positive real weights. An infinite reading is also possible. Assign the nodes $x_n=m2^{-n}$ for $n\ge1$ weights proportional to $2^{-pn}$. Their mean is below $m$, so mixing this geometric distribution with an atom at $1$ gives mean $m$, while each $x_n$ contributes the same positive amount to $\mathbb E[x^{-p}]$.
+
+For an integer-multiplicity check, take $u_0=2h$, $u_1=3h$, and $v=h$. One tower has $12$ states at $x=1/2$. The other has $32$ states at $x=1/4$ and one at $x=1$. The raw readings at $u_0,u_1$ are $3,3/2$ for both towers. At $v$ they give $6$ and $9$, the two sharp endpoints when $b=1/4$.
 
 **Extrapolating to a smaller inverse cutoff with a third reading (hand derivation, ARGUED).** Fix the positive spectral weights and take $h>0$ and $0<p<r<u_0/h$. The two balance readings $S(u_0),S(u_0+h)$ fix the normalization $A=S(u_0)>0$ and the mean $m=S(u_0+h)/A$ of $x=e^{-hy}$ under the thermal weights. Fixing the finite reading $S(u_0-ph)$ fixes the negative-power moment $R=S(u_0-ph)/A$. The normalized prediction $S(u_0-rh)/A$ is the expectation of $f(x)=x^{-r}$. Write $g(x)=x^{-p}$ and let $T_{a,c}(k)$ be the expectation of $k$ under the two-point law at nodes $a,c$ with $a\le m\le c$ and $a<c$, using weights $(c-m)/(c-a)$ and $(m-a)/(c-a)$.
 
@@ -320,6 +334,46 @@ $$
 $$
 
 The optimum gives a value larger by $15540525/4194304$. With exact calibrations, an absolute contrast error below $15540525/8388608$ allows a midpoint test to distinguish the two spectra.
+
+### Sharp lower bound for the same probe {#sec-ou-appa-heat-mixed-lower}
+
+**Hand derivation (ARGUED).** Keep the finite mass cap and three exact heat readings. Set $z=s/L$, $d=D/L$, $e=\delta/L^2$, and write $p(z)=z^2(1-z)^3$. The minimum probe expectation is $-L^5$ times the maximum of $E_\nu p$. The three heat readings fix $E_\nu z=d$ and $E_\nu z^2=d-e$, so they fix the expectation of every quadratic.
+
+Start with the quadratic majorant $(4/27)z(1-z)$. Its difference from $p$ is
+
+$$
+z(1-z)(z-1/3)^2(4/3-z).
+$$
+
+Equality restricts the spectrum to $0,1/3,1$, with thermal weights $1-d-3e,9e/2,d-3e/2$ in that order. These weights are nonnegative exactly when $0\le e\le\min\{2d/3,(1-d)/3\}$, giving the maximum $4e/27$.
+
+Above this range, if $d<1/3$, take the nodes $0,t$ with $t=1-e/d$. If $d>1/3$ and $e\le 2(1-d)/3$, take the nodes $t,1$ with $t=e/(1-d)$. Any two nodes $a<c$ have thermal weights $(c-d)/(c-a)$ and $(d-a)/(c-a)$. Both choices give the required second moment. The nonnegative residuals to add to $p$ for the two quadratic majorants are
+
+$$
+\begin{aligned}
+R_0(z)&=z(z-t)^2\bigl[z^2+(2t-3)z+3(1-t)^2\bigr],\\
+R_1(z)&=v(v-u)^2\bigl[-v^2+(2-2u)v+(1-u)(3u-1)\bigr],
+\qquad v=1-z,\quad u=1-t .
+\end{aligned}
+$$
+
+The first bracket decreases on $[0,1]$ to $(1-t)(1-3t)$ at $z=1$. The second is concave and both endpoint values $(1-u)(3u-1)$ and $u(2-3u)$ are nonnegative since $1/3\le u\le 2/3$. Expansion cancels the terms of degrees five, four and three in $p+R_i$. Continuing $t$ past $2/3$ makes $R_1$ negative just inside $z=1$.
+
+If $d>2/3$ and $2(1-d)/3<e<d(1-d)$, both nodes enter the interior. Set
+
+$$
+w=\frac{d+\sqrt{d^2+6e}}{3},\qquad q(z)=z^2-(1+w)z+3w^2/2 .
+$$
+
+Here $w>2/3$. Since $q(0)>0$, $q(1)=w(3w/2-1)>0$, and $q(d)=e-d(1-d)<0$, the roots lie in $(0,1)$ and straddle $d$. The law of mean $d$ on these roots has $E_\nu q=0$, giving the prescribed second moment. Adding $(z+2w-1)q(z)^2$ to $p$ gives a quadratic majorant by cancellation of the three highest powers. Its residual vanishes only at the two roots. At the join $w=2/3$ the nodes are $2/3,1$. The residual zeros and three readings give a unique equality law in each range. At the largest deficit $e=d(1-d)$, zero variance forces the single node $d$.
+
+For the same mass cap, mean and deficit as in the previous example, use the common first reading $12285$. The lower spectrum has counts $1040,15288,2275$ at $x=7/16,5/8,1$. The upper spectrum has counts $9828,9072$ at $x=1/2,13/16$. Both give $12285,135135/16,1560195/256$ at $h,2h,3h$. The sharp interval for the previous example's combination of the three later traces is
+
+$$
+[2055980745/131072,\ 4114185075/262144].
+$$
+
+Its width is $2223585/262144$. Convex mixtures of the two spectra keep the three calibrations and attain every prediction in the interval with positive real weights. A measured combination outside the interval excludes this fixed-positive-weight model with the stated mass cap.
 
 ### An exact case testable with seven heat readings
 
