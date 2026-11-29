@@ -616,6 +616,26 @@ $$
 $$
 Since $0<q^t<q$ and the variance is strictly positive, $m^2<b<qm$. The equation has a unique $r_2\in(0,q)$ with $r_2\ne r_1$ exactly when $r_1>b/m$ or $r_1<(qm-b)/(q-m)$. The inverse cutoff ranges are $(1,v_{\mathrm a})$ and $(v_{\mathrm b},\infty)$, with $v_{\mathrm a}\approx3.24163927$ and $v_{\mathrm b}\approx4.15533504$. For example, $v_1=2$ has the unique partner $v_2\approx4.51648070$. The two spectra's heat slopes there differ by about $6.76623\times10^{-5}$. One slope reading with absolute error at most $3.38\times10^{-5}$ distinguishes the spectra. [Derivation, interval certificate and independent quadrature](https://github.com/the-omega-institute/trureturing-books/issues/1958#issuecomment-7245342426)
 
+**A cutoff switch with exact heat and imprecise slopes (hand derivation and interval calculation in the reduced model).** Set the bare vacuum term to zero. Use eight unit-weight states with squared masses $i/2$ for $1\le i\le8$ as the reference spectrum. Move the eighth squared mass to $4+10^{-8}$ and adjust the other seven within $10^{-7}$ of their reference values to match heat derivatives of orders $0$ through $4$ at inverse cutoff $1$ and the two integrals $J_0,J_1$, where $J_p=\int_1^\infty H(u)u^{p-3}\,du$. An interval contraction gives a positive spectrum satisfying the matching conditions. Its $J_2$ exceeds the reference value by about $2.56591154804\times10^{-13}$.
+
+Let the spectra have separate cutoffs $s,t$. Require exact equality of the heat values and give each slope reading the same absolute error bound $e$. Write $W(e)$ for the feasible width of the larger inverse cutoff $q=\max(s,t)$. Each band below contains an interior crossing at which the spectrum supplying the larger cutoff switches. The two one-sided limits of $W''$ are finite, with the larger limit on the right.
+
+| Inverse-cutoff band | Error bound at the switch | Increase in $W''$ | Increase relative to the left limit |
+| --- | ---: | ---: | ---: |
+| $[2.72485678499,2.74485678500]$ | $4.598982519\times10^{-13}$ | $1.477636149\times10^{13}$ | $1.506807566\times10^{-11}$ |
+| $[5.53997751405,5.55997751406]$ | $4.952808492\times10^{-13}$ | $4.321314385\times10^{15}$ | $3.598967331\times10^{-11}$ |
+
+For trace $f$, put $v_f=-f'$ and $k_f=f''/v_f$. Use $-$ and $+$ for the spectra supplying the larger cutoff before and after the crossing. At the crossing $v_->v_+>0$ and $K=k_+-k_->0$. Differentiating the inverse of the required slope error along the exact-heat curve gives the one-sided curvatures $C_\pm=4(k_\pm/v_\pm-A/K)/(v_\pm K^2)$. Here $A=V_-/v_--V_+/v_+$ and $V_f$ is the variance of squared mass with weights proportional to $ze^{-uz}$. Subtracting gives
+
+$$
+C_+-C_-=
+ C_-\frac{v_--v_+}{v_+}
+ +\frac{4}{v_+K^2}\left(\frac{K}{v_+}
+ +k_-\frac{v_--v_+}{v_-v_+}\right).
+$$
+
+The interval calculation brackets the heat crossing and pairs the heat derivatives at the same cutoff to certify a positive left limit and the upward jumps in the table. An independent high-precision solve of the heat-and-slope equations with one-sided second differences reproduces the jumps. The residual ambiguity here concerns proper-time heat readings. Chapter 13's order-$33$ readings differentiate relative action in the winding phases.
+
 **Residual ambiguity with two proper-time integrals fixed (hand derivation and interval calculation in the reduced model).** Fix the inverse cutoff at $1$ and take nine squared masses $z_i=m+(i-4)h$, where $0\le i\le8$ and $0<h<m/4$. Set the bare vacuum term to zero and use the same positive real weights in the heat trace $H(t)$ and the integrals $J_p=\int_1^\infty H(t)t^{p-3}\,dt$. For sufficiently small $h$, there is a five-layer spectrum and a four-layer spectrum, each of total weight $27$, with the same readings $H(1)$ through $H^{(4)}(1)$ and the same $J_0,J_1$. Write $\Delta J_2(h)>0$ for their difference in the third integral. At a squared-mass midpoint $m_*$ with $3.8035896123922123893744968<m_*<3.8035896123922123893744971$,
 
 $$
