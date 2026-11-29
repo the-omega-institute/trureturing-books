@@ -943,6 +943,10 @@ $$
 
 在宽度 $0.1$、$0.5$ 和 $1$ 下，中心份额依次约为 $0.94825$、$0.48888$、$0.26080$。从 $11422$ 到 $11440$ 的十九个正高度合计占 $0.99716$、$0.96348$、$0.92237$。分母计入所有零点的正负高度，包含有限窗口之外的全部高度。由此可见，泊松加权可以使算术壳层的中心标号获得较大权重，所需分辨宽度可定量计算。中心的位置以及从标号到物理可观测量的映射仍是模型输入。
 
+泊松权重可以检验一个味读数。将核的中心放在第 $11431$ 枚零点，采用[第 8 章](ch08-flavor-hierarchy-and-ckm.md)系数为 $(1486,5202,5069,6322)/2048$ 的固定局域夸克作用量。在邻近的十九个正高度上分别计算 $P_j=|V_{ub}(\gamma_j)|^2$。考虑按全谱 RH 泊松权重 $w_j$ 非相干取样的制备，令 $A=\sum_{\rm window}w_jP_j$、$r=1-\sum_{\rm window}w_j$，则 $A\le\langle |V_{ub}|^2\rangle\le A+r$。对于其余全部正负高度，只需使用概率界 $0\le P_j\le1$。
+
+宽度 $a=0.001$ 时，全谱平均介于 $1.3900\times10^{-5}$ 与 $1.4201\times10^{-5}$ 之间。整个区间都落在模型的味概率窗口 $(0.003732\pm0.000055)^2$ 内。取 $a=0.5$ 时，仅十九个已计算标号的贡献就超过 $1.4931\times10^{-5}$，高于窗口上端。因此，把同一归一化算术制备展宽，可以排除这一味读数，结论对未计算标号的任意概率取值均成立。中心、局域夸克作用量及非相干取样都是这里显式采用的物理选择。
+
 ### 3.4.2 第 $8236$ 枚与第 $8359$ 枚如何跨入三物理窗口筛选
 
 把单窗统计升级为[第二卷](ch04-gauge-crossings-and-monotone-barriers.md)–[第四卷](ch10-regge-gravity-and-spin2.md)共同使用的**三物理窗口筛选**——同时要求（i）五种规范荷各留恰好三个轻模、（ii）两圈尖阈值强耦合落入 $0.117 < \alpha_s(M_Z) < 0.119$、（iii）四层一圈曲率比相对目标误差低于 $0.2\%$——逐枚编号穷举揭示出另一幕极具戏剧性的图景（`CERT / MODEL`，复算脚本 [`ch39-first-three-mode-observables.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-first-three-mode-observables.py) 与 [`ch39-neutral-site-variance-gap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-neutral-site-variance-gap.py)）：
