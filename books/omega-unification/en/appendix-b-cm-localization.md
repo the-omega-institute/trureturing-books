@@ -442,6 +442,81 @@ $$
 
 Every nonzero smoothed seven-packet combination therefore has normalized energy greater than $89/10^6$, while the displayed rational combination gives $f\in C_c^\infty((0,9);\mathbb C)$ with $\|f\|_2=1$ and $0<\mathcal W_{\rho,5}(f)<95/10^6<1/10000$. This excludes a coercivity margin of $1/10000$ for the entire length-nine test class while retaining strict positivity on this seven-dimensional candidate family. The finite-subspace lower bound still does not control directions outside it or prove nonnegativity for the entire length-nine test class.
 
+### Gamma Truncation and the Missing Complement Estimate {#sec-ou-appb-cm-complement}
+
+The seven-packet certificate bounds a finite subspace. How can the remaining directions be expressed as a precise operator problem while retaining the arithmetic signs? The following manual derivation (`ARGUED`) first identifies an obstruction: at any fixed truncation order, the Gamma tail is unbounded on the unit sphere of the seven-packet complement. The repair is to discard the positive tail from the whole quadratic form before eliminating blocks of the same truncated operator.
+
+Take $\mathcal H=L^2((0,9);\mathbb C)$, with the inner product conjugate linear in its first argument and functions extended by zero. Put $T_rf(u)=f(u+r)$ and retain all $133$ nonzero signed coefficients above, defining
+
+$$
+\begin{aligned}
+V&=\frac12\sum_{r<9}a_r(T_r+T_r^*),\qquad
+\alpha_j=j+\frac12,\\
+(K_\alpha f)(u)&=\int_0^9e^{-\alpha|u-v|}f(v)\,dv,\\
+s_J&=a_0+2\sum_{j=0}^{J-1}\alpha_j^{-1},\qquad
+L_J=s_JI-\sum_{j=0}^{J-1}K_{\alpha_j}+V.
+\end{aligned}
+$$
+
+Each $K_\alpha$ is a bounded self-adjoint integral operator. For $f\in H_0^1((0,9);\mathbb C)$, integrating the first $J$ terms of the positive Gamma kernel series gives
+
+$$
+\begin{aligned}
+\mathcal W_{\rho,5}(f)&=\langle f,L_Jf\rangle+\mathcal T_J(f),\\
+\mathcal T_J(f)&=\frac1{2\pi}\int_{\mathbb R}
+ |\widehat f(t)|^2\tau_J(t)\,dt\ge0,\\
+\tau_J(t)&=2\sum_{j=J}^{\infty}
+ \frac{t^2}{\alpha_j(\alpha_j^2+t^2)}.
+\end{aligned}
+$$
+
+Here the Fourier transform of $e^{-\alpha|u|}$ is $2\alpha/(\alpha^2+t^2)$. Each multiplier is nonnegative, permitting Tonelli's theorem, and the $H^1$ derivative bound makes the tail integral finite. $V$ retains the primitive corrections at $25,625$, without replacing shift coefficients by absolute values or adding the inertia term at $23$ twice.
+
+**No Uniform Small Tail on the Whole Complement.** Extend the definition of $p_j$ above to every integer index and put $\mathcal S=\operatorname{span}\{p_{-3},\ldots,p_3\}$. Since the period-nine Fourier coefficients of $b^2$ have indices only $0,\pm1,\pm2$, every $N\ge6$ satisfies $p_N\perp\mathcal S$ and $\|p_N\|_2=1$. For any integers $J,k\ge1$, take
+
+$$
+N=3\cdot2^kJ,\qquad
+\mathcal T_J(p_N)>\frac{23k}{48}.
+$$
+
+The proof retains the Fourier normalization: $\|b'\|_2^2=4\pi^2/243<1/6$ and $\omega_N=1/3+2\pi N/9>2N/3$. Plancherel's theorem and the second-moment bound place strictly more than $1-3/(2N^2)\ge23/24$ of the Fourier mass of $p_N$ in $|t-\omega_N|<\omega_N/2$. On this band, $J\le j<2^kJ$ implies $\alpha_j<N/3<|t|$, so that term contributes more than $1/\alpha_j$ to $\tau_J(t)$. Divide the indices into $k$ doubling blocks; each reciprocal sum exceeds $1/2$, proving the bound. In particular, $J=2048,N=49152$ gives tail energy greater than $23/16$. Thus the fixed seven-packet derivative tail bounds do not extend uniformly to its whole unit complement. This obstruction supplies no negative direction for the complete Weil form.
+
+**The Exact Schur Remainder of One Truncated Operator.** Let $Ux=\sum_{j=-3}^3x_jp_j$, so $U^*U=B$ and the orthogonal projection is $P=UB^{-1}U^*$. For $0\le\lambda\le9/100000$, take $J=2048$ and define
+
+$$
+A_{J,\lambda}=U^*L_JU-\lambda B=F_J-\lambda B.
+$$
+
+The rational lower certificate for the finite part $F_J$ above already proves $A_{J,\lambda}>0$; the complete $G$ is not needed here. Every $f\in H_0^1$ decomposes uniquely as $f=Ux+h$ with $h\perp\mathcal S$. Put $r_J(h)=U^*L_Jh$. Since $U^*h=0$, completing the square gives
+
+$$
+\begin{aligned}
+\langle f,(L_J-\lambda I)f\rangle
+&=(x+A_{J,\lambda}^{-1}r_J(h))^*
+ A_{J,\lambda}(x+A_{J,\lambda}^{-1}r_J(h))\\
+&\quad+\langle h,(L_J-\lambda I)h\rangle
+ -r_J(h)^*A_{J,\lambda}^{-1}r_J(h).
+\end{aligned}
+$$
+
+Consequently, $L_J\ge\lambda I$ is equivalent to proving, for every $h\in\mathcal S^\perp\cap H_0^1$,
+
+$$
+\langle h,(L_J-\lambda I)h\rangle
+ \ge r_J(h)^*A_{J,\lambda}^{-1}r_J(h).
+$$
+
+This is sufficient for the complete-form bound $\mathcal W_{\rho,5}(f)\ge\lambda\|f\|_2^2$, retaining signed shifts and cross-block readings. Necessity of the condition follows by choosing $x=-A_{J,\lambda}^{-1}r_J(h)$; boundedness and density extend the truncated-operator conclusion to $\mathcal H$. The readings in $r_J$ also come from seven explicit functions: $r_J(h)_j=\langle(I-P)L_Jp_j,h\rangle$. These functions consist of exponential-kernel integrals and finitely many shifts.
+
+Using the complete $G$ to increase only the finite block, while leaving the cross and complement blocks truncated, is invalid. An exact rational counterexample shows how it can falsely certify positivity:
+
+$$
+M=\begin{pmatrix}1&2\\2&3\end{pmatrix},\qquad
+T=\begin{pmatrix}1&1\\1&1\end{pmatrix}\succeq0.
+$$
+
+Adding only $T_{11}$ to $M$ gives a positive definite matrix with determinant $2$. The actual $M+T$ has determinant $-1$ and value $-1/2$ on $(-3/2,1)$. Discarding the whole positive tail is therefore a valid lower bound; selectively retaining its finite block is not. [Exact rational checks and derivation evidence](https://github.com/the-omega-institute/trureturing-books/issues/3829) support the constants and counterexample above; the continuous operator argument remains a manual derivation. The seven-packet certificate has not proved the displayed complement inequality, and positivity on the whole length-nine test class remains unresolved.
+
 ### A Suitable Target for Support Exhaustion
 
 It suffices to prove independently, for an unbounded sequence of lengths, that

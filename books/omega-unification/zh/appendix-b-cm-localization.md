@@ -442,6 +442,81 @@ $$
 
 因此每个非零平滑七波包组合归一化后都具有大于 $89/10^6$ 的正能量，而上述有理组合给出 $f\in C_c^\infty((0,9);\mathbb C)$，满足 $\|f\|_2=1$ 及 $0<\mathcal W_{\rho,5}(f)<95/10^6<1/10000$。这排除了整个长度九测试类上的 $1/10000$ 强制性裕量，同时保留该七维候选族的严格正性。有限子空间上的下界仍不控制其外的方向，也未证明整个长度九测试类非负。
 
+### Gamma 截断与尚缺的正交补估计 {#sec-ou-appb-cm-complement}
+
+七波包证书给出的正下界只覆盖有限子空间。怎样在不丢失算术符号的前提下，把余下的方向写成一个明确的算子问题？以下手工推导（`ARGUED`）先说明一个障碍：固定阶数的 Gamma 尾在七包正交补的单位球上无界。修复方法是先在整个二次型上舍去正尾，再对同一个截断算子做分块消元。
+
+取 $\mathcal H=L^2((0,9);\mathbb C)$，内积对第一变量共轭线性，函数在区间外延零。令 $T_rf(u)=f(u+r)$，并保留上文所有 $133$ 个非零有符号系数，定义
+
+$$
+\begin{aligned}
+V&=\frac12\sum_{r<9}a_r(T_r+T_r^*),\qquad
+\alpha_j=j+\frac12,\\
+(K_\alpha f)(u)&=\int_0^9e^{-\alpha|u-v|}f(v)\,dv,\\
+s_J&=a_0+2\sum_{j=0}^{J-1}\alpha_j^{-1},\qquad
+L_J=s_JI-\sum_{j=0}^{J-1}K_{\alpha_j}+V.
+\end{aligned}
+$$
+
+每个 $K_\alpha$ 都是有界自伴积分算子。对 $f\in H_0^1((0,9);\mathbb C)$，把正 Gamma 核级数的前 $J$ 项积分，得到
+
+$$
+\begin{aligned}
+\mathcal W_{\rho,5}(f)&=\langle f,L_Jf\rangle+\mathcal T_J(f),\\
+\mathcal T_J(f)&=\frac1{2\pi}\int_{\mathbb R}
+ |\widehat f(t)|^2\tau_J(t)\,dt\ge0,\\
+\tau_J(t)&=2\sum_{j=J}^{\infty}
+ \frac{t^2}{\alpha_j(\alpha_j^2+t^2)}.
+\end{aligned}
+$$
+
+这里使用 $e^{-\alpha|u|}$ 的 Fourier 变换 $2\alpha/(\alpha^2+t^2)$；每项的乘子非负，故可用 Tonelli 定理。$H^1$ 导数界保证尾积分有限。$V$ 仍包含 $25,625$ 处的本原修正，没有对移位系数取绝对值，也没有重复加入 $23$ 处的惯性项。
+
+**没有全正交补上的统一小尾界。** 将上述 $p_j$ 的定义延伸到所有整数下标，令 $\mathcal S=\operatorname{span}\{p_{-3},\ldots,p_3\}$。由 $b^2$ 的九周期 Fourier 系数只含下标 $0,\pm1,\pm2$，每个 $N\ge6$ 都满足 $p_N\perp\mathcal S$ 且 $\|p_N\|_2=1$。对任意整数 $J,k\ge1$，取
+
+$$
+N=3\cdot2^kJ,\qquad
+\mathcal T_J(p_N)>\frac{23k}{48}.
+$$
+
+证明保留了 Fourier 归一化：$\|b'\|_2^2=4\pi^2/243<1/6$，$\omega_N=1/3+2\pi N/9>2N/3$。Plancherel 定理与二阶矩界说明，$p_N$ 的 Fourier 质量在 $|t-\omega_N|<\omega_N/2$ 内严格大于 $1-3/(2N^2)\ge23/24$。在此频带，若 $J\le j<2^kJ$，则 $\alpha_j<N/3<|t|$，故该项对 $\tau_J(t)$ 的贡献大于 $1/\alpha_j$。将这些下标分成 $k$ 个二倍区块，每块的倒数和都大于 $1/2$，即得所述下界。特别地，$J=2048,N=49152$ 时尾能量大于 $23/16$。因而固定七包的导数尾界不能统一用于其整个单位正交补；这个障碍没有给出完整 Weil 型的负方向。
+
+**同一截断算子的精确舒尔余项。** 令 $Ux=\sum_{j=-3}^3x_jp_j$，则 $U^*U=B$，正交投影为 $P=UB^{-1}U^*$。对 $0\le\lambda\le9/100000$，取 $J=2048$ 并定义
+
+$$
+A_{J,\lambda}=U^*L_JU-\lambda B=F_J-\lambda B.
+$$
+
+上文对有限部分 $F_J$ 的有理下证书已证明 $A_{J,\lambda}>0$；不需要把完整 $G$ 代入。每个 $f\in H_0^1$ 唯一分解为 $f=Ux+h$，其中 $h\perp\mathcal S$。记 $r_J(h)=U^*L_Jh$。因为 $U^*h=0$，完成平方得到
+
+$$
+\begin{aligned}
+\langle f,(L_J-\lambda I)f\rangle
+&=(x+A_{J,\lambda}^{-1}r_J(h))^*
+ A_{J,\lambda}(x+A_{J,\lambda}^{-1}r_J(h))\\
+&\quad+\langle h,(L_J-\lambda I)h\rangle
+ -r_J(h)^*A_{J,\lambda}^{-1}r_J(h).
+\end{aligned}
+$$
+
+因此 $L_J\ge\lambda I$ 等价于对所有 $h\in\mathcal S^\perp\cap H_0^1$ 证明
+
+$$
+\langle h,(L_J-\lambda I)h\rangle
+ \ge r_J(h)^*A_{J,\lambda}^{-1}r_J(h).
+$$
+
+这是完整型下界 $\mathcal W_{\rho,5}(f)\ge\lambda\|f\|_2^2$ 的充分条件，保留了有符号移位和跨块读数。条件的必要性由取 $x=-A_{J,\lambda}^{-1}r_J(h)$ 得到；有界性与稠密性将截断算子的结论延伸至 $\mathcal H$。$r_J$ 也可由七个确定的函数读出：$r_J(h)_j=\langle(I-P)L_Jp_j,h\rangle$。这些函数由指数核积分与有限移位组成。
+
+不能只用完整 $G$ 增大有限块，却把跨块及正交补块留在截断值。一个精确有理反例说明这为何会伪造正性：
+
+$$
+M=\begin{pmatrix}1&2\\2&3\end{pmatrix},\qquad
+T=\begin{pmatrix}1&1\\1&1\end{pmatrix}\succeq0.
+$$
+
+只把 $T_{11}$ 加入 $M$ 得到正定矩阵，其行列式为 $2$；实际 $M+T$ 的行列式却为 $-1$，在 $(-3/2,1)$ 上的值为 $-1/2$。因此舍去整个正尾是合法的单侧估计，选择性保留有限块的尾则不是。[精确有理核对与推导依据](https://github.com/the-omega-institute/trureturing-books/issues/3829)支持上述常数与反例；连续算子论证仍为手工推导。七包证书尚未证明所显示的正交补不等式，整个长度九测试类的正性仍未得到结论。
+
 ### 适合支撑穷尽的目标
 
 只需独立证明一列长度无界的估计：
