@@ -318,7 +318,73 @@ $$
 
 Here we use the existing length-ten bounds $|a_0|<3$ and $\|V\|<1269/50<26$. The operator $V$ is retained unchanged in $\widehat B$, preserving all $322$ signed arithmetic terms, the primitive corrections at $25,625,15625$, and their cross terms with the Gamma kernel. Absolute values serve only the norm budget.
 
-This separates two precise tasks: the shared kernel template controls the analytic approximation error; $\widehat E$, containing exact logarithms and rational piecewise polynomials, still requires integration and enclosure. If a rational matrix $E_{\rm rat}$ satisfies $\|E_{\rm rat}-\widehat E\|\le1/20000$, the triangle inequality gives $\|E_{\rm rat}-E_\infty\|<1/10000$. No such full matrix has been computed here, and no positive complement bound has been obtained at $256$ cells. This proves no length-ten Schur positivity and assumes neither RH nor Dirichlet GRH.
+**Orthogonal moments enclose the complete signed Gram.** Integrating the singular template in an orthogonal polynomial basis gives a rational $256\times256$ matrix $E_{\rm rat}$ whose operator error relative to the complete $E_\infty$ is below $1/80000$. The following remains a manual derivation (`ARGUED`); finite integer and rational-interval computations check the integration data and error budgets, not a Lean proof.
+
+Partition $(0,10)$ into $1280$ fine intervals of width $h=1/128=\Delta/5$, and take $D=32$. Let $\mathsf P_j$ be the shifted Legendre polynomials on $[0,1]$. Rodrigues' formula and integration by parts give $\int_0^1(-\log s)\mathsf P_j(s)\,ds=(-1)^j/[j(j+1)]$ for $j\ge1$. Since $\int_0^1(-\log s)^2ds=2$ and $\sum_{j=1}^D(2j+1)/[j^2(j+1)^2]=1-1/(D+1)^2$, we obtain
+
+$$
+\begin{aligned}
+\int_0^1\mathsf P_j(s)\mathsf P_k(s)\,ds
+ &=\frac{\delta_{jk}}{2j+1},\\
+c_0&=1,\qquad
+c_j=\frac{(-1)^j(2j+1)}{j(j+1)}\quad(j\ge1),\\
+\ell_D(s)&=-\log s-\sum_{j=0}^Dc_j\mathsf P_j(s),\\
+\int_0^1\ell_D(s)\mathsf P_j(s)\,ds&=0\quad(0\le j\le D),\qquad
+\int_0^1\ell_D(s)^2\,ds=\frac1{(D+1)^2}.
+\end{aligned}
+$$
+
+Use $\ell_D(1-s)$ at a right endpoint. These are exact residuals of the complete singularities; they are not discarded as a high-frequency tail.
+
+Every $t_m=5mh$ is a fine-interval endpoint, and each fine interval touches at most one such singularity. The original unit polynomial boundaries also lie on this grid. On $[ih,(i+1)h]$ with $i\ge1$, expand the smooth $\log(4/v)$ at the midpoint through degree $32$. The expansion variable has absolute value at most $1/(2i+1)\le1/3$, giving remainder at most $1/(22\cdot3^{32})$. On the first interval retain $\log(4/h)-\log s$ exactly. Adding the error of $P_\ell$ and the rational enclosure error of the logarithmic constants still gives kernel error below $\varepsilon$, because
+
+$$
+\frac4{16\cdot6^{16}}+\frac{30^{15}}{15!\,10^{30}}
+ +\frac1{22\cdot3^{32}}+10^{-35}<10^{-13}.
+$$
+
+Let $\mathsf A_q$ be the coefficient matrix in the local normalized Legendre bases, with $42240$ rows and $257$ columns. Round each coefficient to an integer multiple of $q^{-1}$, where $q=2^{52}$, with error below $q^{-1}$. On intervals touching a singularity, restore the exact $\ell_{32}$ or its signed reflection. Orthogonality gives the resulting boundary kernel's Gram and its matching Gamma cell compression:
+
+$$
+\begin{aligned}
+\mathsf K_q&=\mathsf A_q^*\mathsf A_q
+ +\frac{h}{33^2}\operatorname{diag}(1,2,\ldots,2,1),\\
+\mathsf S_{km}&=\sum_{i=5k}^{5k+4}(\mathsf A_q)_{(i,0),m},\\
+C_{\gamma,q}&=\frac{\sqrt h}{\Delta}\mathsf S\nabla_N,\\
+C_{\gamma,q}^*C_{\gamma,q}
+ &=\frac{128}{25}\nabla_N^*\mathsf S^*\mathsf S\nabla_N.
+\end{aligned}
+$$
+
+The interior diagonal residual is $1/69696$, with half that value at either endpoint. All Gram data are rational. The compression uses the same degree-zero coefficients, so a squared approximate kernel is never combined with another kernel's cell means. The coefficient-rounding Hilbert--Schmidt error is below $3300/q$, and its coupling error after the jump map is below $36300/q$.
+
+The arithmetic part retains every signed term. Integrate step-function products at all their breakpoints, then compute their cross terms with the polynomial projection and endpoint-log residuals. Integrating a step function against $\ell_D$ requires only
+
+$$
+J_D(z)=z(1-\log z)-\sum_{j=0}^Dc_j\int_0^z\mathsf P_j(s)\,ds,
+\qquad J_D(0)=J_D(1)=0.
+$$
+
+Signed right-endpoint reflections give the remaining integrals; constants on a whole interval are orthogonal to the residual. Rational displacement errors are below $10^{-34}$, and each translation amplitude $a_r/2$ has error below $q^{-1}$. Zero-extended cell steps satisfy $\|T_r\iota_N-T_s\iota_N\|\le2\sqrt{|r-s|/\Delta}$, while $\sum_r|a_r|<1288$, giving input operator error below $2576\cdot10^{-16}+644/q$. Absolute values serve only this error bound: integration retains the original signs of all $322$ terms and the primitive corrections at $25,625,15625$. The scalar term $a_0I$ disappears after applying $Q_N$.
+
+The full assembly uses $20342$ translated intervals and $20343$ integration panels. Integer coefficients are split into limbs of $13$-bit magnitude, with the sign kept separately. Every dot product's partial absolute sum is below $2^{53}$, so $64$-bit integer arithmetic cannot overflow; the results are then recombined as integers. The squared-action and cell-mean enclosures refer to the same approximate action, with their separate rounding errors included in the budget. Let $e_t,e_p,e_u$ bound the errors in the step integration factor, polynomial arithmetic projection, and endpoint-log cross integrals, respectively. Then
+
+$$
+\begin{aligned}
+e_t&=4000/q,\qquad e_p=3300\cdot644/q,\qquad
+ e_u=257\cdot644/2^{60},\\
+\eta_{\rm int}
+ &=\frac{(12+e_t)e_t+402e_p+4e_u}{\Delta}
+   +(2060+6e_p)6e_p<\frac1{90000},\\
+\eta_B&=514\varepsilon+36300/q+2576\cdot10^{-16}+644/q,\\
+\|E_{\rm rat}-E_\infty\|
+ &\le\eta_{\rm int}+(2060+\eta_B)\eta_B<\frac1{80000}.
+\end{aligned}
+$$
+
+Here the arithmetic action before division by $\sqrt\Delta$ has norm below $6$, the Gamma polynomial projection has norm below $201$, and the cell compression still has norm below $1030$. These give the four integration losses for the step Gram, polynomial cross term, logarithmic cross term, and squared means. The program checks the rational budgets, all matrix data, and the matching compression, without using numerical eigenvalues as acceptance conditions. [Complete generators, input provenance, and rational budgets](https://github.com/the-omega-institute/trureturing-books/issues/4070)
+
+This enclosure controls every direction of the complete residual Gram, including cross coupling among arithmetic shifts and with the Gamma kernel. A positive complement gap at $256$ cells and nonnegativity of the Schur matrix remain unproved. Complete Weil positivity at length ten therefore remains unresolved; this computation assumes neither RH nor Dirichlet GRH.
 
 **Using truncation to enclose the coupling.** The complete boundary kernel can be integrated directly or enclosed by finite exponential sums. For an integer $J\ge1$, put $b=J-1/2$, $(\nabla_Nx)_0=x_0$, $(\nabla_Nx)_m=x_m-x_{m-1}$ ($1\le m<N$), and $(\nabla_Nx)_N=-x_{N-1}$. Then
 
@@ -440,7 +506,7 @@ $$
 =\frac{131584}{5}\eta\qquad(N=256,\ R=10).
 $$
 
-This follows from $\|\nabla_N\|\le2$ and the matrix row-sum bound. Thus entrywise errors of $10^{-5}$ give only an operator error bound of $0.263168$ for this term; errors in $T$, $A$, and $M_\infty$ require separate budgets. The full $E_\infty$ has not been assembled here, and the positive complement bound established at $N=524288$ has not been transferred to $N=256$. These integrals supply verifiable finite inputs; they do not establish nonnegativity of the complete length-ten Schur matrix. [Complete rational program, intervals, and error derivation](https://github.com/the-omega-institute/trureturing-books/issues/4044)
+This follows from $\|\nabla_N\|\le2$ and the matrix row-sum bound. Thus entrywise errors of $10^{-5}$ give only an operator error bound of $0.263168$ for this term; errors in $T$, $A$, and $M_\infty$ require separate budgets. The orthogonal-moment enclosure above controls the full $E_\infty$, while the positive complement bound established at $N=524288$ has not been transferred to $N=256$. These integrals supply verifiable finite inputs; they do not establish nonnegativity of the complete length-ten Schur matrix. [Complete rational program, intervals, and error derivation](https://github.com/the-omega-institute/trureturing-books/issues/4044)
 
 ## Affine Inverse Bounds and Unresolved Residuals
 
