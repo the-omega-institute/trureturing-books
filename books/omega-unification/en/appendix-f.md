@@ -613,7 +613,7 @@ From $6.255$ through $6.274$, rank seven reaches its four-equal-hot packing seam
 
 | Rank-seven and rank-twelve event | $u=1.405$ | $u=1.4065$ | $u=1.408$ |
 |---|---:|---:|---:|
-| Rank-seven four-hot packing seam | 6.258094451 | 6.260543562 | 6.262992261 |
+| Rank-seven / rank-twelve packing seams | 6.258094451 / 6.263216790 | 6.260543562 / 6.267415265 | 6.262992261 / 6.271613035 |
 | Rank-twelve entry from $5+J_7$ | 6.261742749 | 6.265194328 | 6.268645548 |
 | Rank-twelve fifteen-hot packing seam | 6.263216790 | 6.267415265 | 6.271613035 |
 
