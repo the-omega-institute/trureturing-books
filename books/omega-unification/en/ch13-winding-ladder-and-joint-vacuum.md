@@ -45,6 +45,19 @@ $$
 
 A fixed inverse temperature still drives every fixed reading to $1$ with the height-dependent domains. For varying temperature, keeping a positive deficit requires $54D_*\beta_H+\log(1+\varepsilon\beta_H)\ge\log N_\Gamma(H)-O(1)$. Here $54D_*<2.42\times10^{-7}$. The mass bounds follow from the shell and the specified phase integrals. RH enters when comparing the limiting reading with the whole-spectrum reference.
 
+**The critical cooling coefficient (manual derivation, ARGUED).** Keep the same moving three-window model. The fixed $105$-winding witness has a global minimum at $t_*$ at every native height, so $m_\gamma=m_0-d_\gamma$, where $d_\gamma=\delta(\gamma)B(t_*)$. The native softening $\delta(\gamma)=(23/25)2^{-20}/(\gamma^2+\kappa)$ has a positive offset $\kappa$. For the full action, summing the $27$ affected triangle terms at $t_*$ gives $29.05331<B(t_*)<29.05332$, including the terms constant in phase. Thus $d_\gamma$ decreases strictly to zero with height. Set $\gamma_*=\min\Gamma$ and $d_*=d_{\gamma_*}$. Applying the same second-derivative certificate at each height to compare the action with $m_\gamma$ gives
+
+$$
+\frac{\mu(P)e^{-\beta_H m_\gamma-1}}{1+\varepsilon\beta_H}
+\le Z_{\gamma,H}\le e^{-\beta_H m_\gamma}.
+$$
+
+If $\limsup_{H\to\infty}\beta_H d_*/\log N_\Gamma(H)<1$, the normalized mass in any fixed bounded height range is at most a constant times $(1+\varepsilon\beta_H)e^{\beta_H d_*}/N_\Gamma(H)$, which tends to zero. Hence $F_H(j)\to1$. If $\liminf_{H\to\infty}\beta_H d_*/\log N_\Gamma(H)>1$, compare the mass at every other height with the mass at $\gamma_*$. For any fixed $M>\gamma_*$ there are finitely many remaining heights through $M$, each with a positive energy gap above the lowest level. For $\gamma>M$, first choose $M$ large enough that $d_\gamma$ is small enough to make $N_\Gamma(H)e^{-\beta_H(d_*-d_\gamma)}$ decay exponentially uniformly in height. The exponential decay on both parts dominates the prefactor $1+\varepsilon\beta_H$. Thus the mass concentrates at $\gamma_*$ and $F_H(j)\to\gamma_*^2/(\gamma_*^2+j^2 A^2)$. Repeated copies of the lowest height all have the same kernel value.
+
+For the collection of all positive zero ordinates, the reciprocal of the largest energy shift satisfies $d_*^{-1}\in(9.02967,9.02969)\times10^6$. At $A=1$, classical RH gives a reference reading $T_j$ strictly between the two limits. Determining the limit at the critical coefficient requires finer estimates of the normalized masses.
+
+
+
 The reason shell triangles can separate orientations, fix the sign of $J$, and build genuine non-abelian barriers lies in the algebraic structure of rational quaternion triads: if consecutive rotations commuted, closed triangular holonomies would degenerate into flat abelian sums and chiral $\mathrm{CP}$ sign discrimination would evaporate. Reversing order breaks projective ray equivalence, while the orthogonal-axis half-step triad carries an exact rational Bargmann–Gram spherical excess of $1/4$. Both anchors are frozen directly in Lean 4 (with the second carrying an empty axiom list `axioms: []`):
 
 ::: {.theorem #thm-ou-ch13-noncommutative-witness title="Projective Ternion Noncommutativity and Exact Quarter Bargmann–Gram Excess on the Orthogonal-Axis Half-Step Triad" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.phalf_qhalf_noncommutative D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"}
