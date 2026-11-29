@@ -873,3 +873,44 @@ $$
 At nodes $jh$ with $j\le i$ the tail of the degree-$i$ Taylor polynomial for the loss is bounded by $(ihw^2)^{i+1}$. The difference coefficients have absolute sum $2^i$, annihilate powers below $i$, and send $\lambda^i$ to $i!h^i$.
 
 At known duration $T$, the arc-length estimate $T\widehat m$ has absolute error bounded by $T$ times the displayed right-hand side. For lengths $L$ and $2L$, choose $N$, a sufficiently small rational $h$, and a readout tolerance $\epsilon$ in that order so the mean-speed error bound is below $L/(2T)$, equivalently the arc-length error bound is below $L/2$. The mean speed threshold $3L/(2T)$ then classifies the routes. Increasing $N$ reduces the first term. At fixed $N$, the difference truncation error tends to zero linearly in $h$, while high-order noise factors grow as $h^{-i}$. These parameters determine the required measurement precision.
+
+## D.5.20.22 Choosing detector gains for a zero clock {#schedule-zero-clock-gain-calibration}
+
+<a id="schedule-zero-literal-pointer-finite-scan"></a>
+
+**How far must the gain sweep to recover three squared pointer components using just the slope jumps of the [zero clock](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-literal-pointer-prime-gains)?** `MODEL` Use the full signed zero spectrum with multiplicities and ideal measurements of corner locations and signed heights. Order the deficits as $d_1\ge d_2\ge d_3$. Each lies in $[0,1]$ and their sum is two. Consequently $d_1\ge2/3$ and, since $d_1\le1$, also $d_2\ge1/2$.
+
+`ARGUED` The open interval $0<g<2\log2$ suffices. Its first jump gives the largest deficit and its multiplicity. Subtract every jump contributed by those channels, including jumps at higher prime powers. If the largest occurs once and $d_2>1/2$, the first jump from the second deficit lies inside the interval. The sum then determines the third. If neither remaining channel has a jump inside, each deficit is at most $1/2$. The sum forces $(1,1/2,1/2)$. This covers the boundary case without measuring the right endpoint.
+
+For every $0<G<2\log2$, choose $0<\epsilon<1/2$ so that $(1/2+\epsilon)G<\log2$. Both $(1,1/2,1/2)$ and $(1,1/2+\epsilon,1/2-\epsilon)$ come from unit pointers. Throughout $0<g<G$, only their shared unit-deficit channel can contribute jumps. Their jump records therefore agree exactly. This lower bound applies to an instrument recording jump locations and heights. Values of the curve on smooth intervals supply different data.
+
+<a id="schedule-zero-clock-cuts-first-prime-ratio"></a>
+
+**Can the book's verified RH zero clock locate an observer cut between [two trips with reversed speed orders](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-clock-stations-invisible-speed-orders)?** `MODEL` For a block of length $L$ and an interior station at arclength $0<x<L$, write $m=\min(x,L-x)$. The first-arrival differences are $d_t=5m/12$ for coordinate time and $d_\tau=7m/12$ for proper time. Feed either difference to a balanced coherent dark port with a shared zero draw and indistinguishable path records. The apparatus stores the first-arrival readings coherently, compensates the arrival lag and recombines at one event. Both channels use the same gain units and are calibrated dark at zero gain. Use the full signed zero spectrum counted with multiplicity, with weights $1/[Z(1+\gamma^2)]$, and let $F(s)=\mathbb E\cos(\gamma s)$. Each clock gives $P_X(g)=[1-F(gd_X)]/2$. The coupling uses the critical-line spectrum from the [frozen classical RH result](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh). [Upstream frozen entry for GRH.riemannHypothesis](https://github.com/the-omega-institute/trureturing/blob/074c85a26518083daac921bba2e56bbcc98d66e4/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
+
+`ARGUED` The [prime-power corners in the explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) give the location and signed slope jump at the first positive gain:
+$$
+g_X=\frac{\log2}{d_X},\qquad J_X=-\frac{d_X\log2}{2Z\sqrt2}.
+$$
+Thus $g_t/g_\tau=J_\tau/J_t=7/5$ and both channels satisfy $g_XJ_X=-(\log2)^2/(2Z\sqrt2)$. The proper-time channel gives $m=12\log2/(7g_\tau)$, leaving the reflected station locations $x,L-x$ indistinguishable. An instrument recording corners only in the open interval $0<g<G$ sees this prime precisely when $m>12\log2/(7G)$. The midpoint permits the earliest detection, which requires $G>24\log2/(7L)$. A finite zero cutoff gives a smooth curve and calls for a separate finite-precision detection rule.
+
+<a id="schedule-zero-full-zero-trace-symmetric-error"></a>
+
+**Can a two-sided gain scan bound the error in the whole zero reading?** `MODEL` Subtract the record $(1,1/5,1,0,1)$ from $(1,0,1,1/5,1)$, using the midpoint as time zero. The result is $D=(\delta_{1/4}-\delta_{-1/4})/5$. Shifting the real cosine detector to $+1/4$ gives the single-frequency difference $(1-\cos(a\gamma))/5$, where $a$ is half the gain. For $L>0$ let $B(t)=\operatorname{sinc}^4(Lt/2)$, with $\operatorname{sinc}(y)=\sin(y)/y$ continued by $1$ at zero. Using the [book's frozen classical RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis), sum over all signed zero ordinates with multiplicity and put $S(a)=\sum_\gamma B(\gamma)(1-\cos(a\gamma))/5$ and $M_2=\sum_\gamma B(\gamma)\gamma^2$. Summing over dyadic intervals using $N(T)=O(T\log T)$ and $B(t)=O((1+|t|)^{-4})$ gives $M_2<\infty$.
+
+`ARGUED` Make one reading at $a+\eta$ and one at $a-\eta$ and average them equally. Their deviation from $S(a)$ is
+$$
+\frac{S(a+\eta)+S(a-\eta)}2-S(a)=\frac15\sum_\gamma B(\gamma)\cos(a\gamma)[1-\cos(\eta\gamma)].
+$$
+Thus the absolute error is at most $M_2\eta^2/10$ for all real $a,\eta$. At $a=0$, dominated convergence gives limit $M_2/10$ for the deviation divided by $\eta^2$, so the uniform constant is sharp. A single setting $S(a+\eta)$ generally retains the term $S'(a)\eta$. The symmetric scan can also be centered at $a=\log2$. The bound covers the entire spectral reading. The two-setting protocol uses equal and opposite half-gain offsets to cancel the linear terms. At $a=0$, evenness gives $S(-\eta)=S(\eta)$, so either setting alone suffices there.
+
+<a id="schedule-zero-clock-optimal-single-gain-gap"></a>
+
+**Which gain gives a single rate detector the largest margin against readout error?** `MODEL` In the [one-detector experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-one-clock-complete-range-threshold), put $r=L/(Tw)$ for single-arc length $L$, common duration $T$, and speed cap $0<w<1$. Assume $1/4<r\le1/2$ so some setting separates the complete classes of schedules. Read $T^{-1}\int_0^T\sqrt{1-\lambda v^2}\,dt$ and put $x=\lambda w^2$. The signed gap between the two loss intervals is
+$$
+G(x)=1-\sqrt{1-4r^2x}-r(1-\sqrt{1-x}).
+$$
+
+`ARGUED` The derivative has the sign of $4r\sqrt{1-x}-\sqrt{1-4r^2x}$. Both quantities being compared are nonnegative. Squaring leaves one possible turning point $x_0=(16r^2-1)/(12r^2)$, with $G$ increasing to its left and decreasing to its right in the admissible range. The gain maximizing the worst-case gap is therefore $\lambda_*=\min(1,x_0/w^2)$. For $x_0\le w^2$ the maximum simplifies to $1-r-(\sqrt3/2)\sqrt{1-4r^2}$. For $x_0>w^2$ the proper-time setting $\lambda_*=1$ gives the maximum $G(w^2)$.
+
+At $w=12/13,\ T=10L/3$ the proper-time intervals touch. The optimum auxiliary setting is $\lambda_*=23/36$, giving the exact gap $(27-3\sqrt{77})/40$. Admissible routes attain both nearest readings. Absolute error strictly below half the gap allows reliable classification, while errors equal to half the gap permit identical observations for the two classes.

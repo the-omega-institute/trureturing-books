@@ -873,3 +873,44 @@ $$
 因为对设置 $jh,\ j\le i$，损失的第 $i$ 阶泰勒余项至多为 $(ihw^2)^{i+1}$，而差分系数的绝对值总和为 $2^i$。差分消去低于 $i$ 次的项，并把 $\lambda^i$ 变为 $i!h^i$。
 
 在已知时长 $T$ 下，估计弧长 $T\widehat m$ 的绝对误差至多为上式右端乘以 $T$。对于长度 $L$ 与 $2L$ 的路线，依次选择 $N$、足够小的有理 $h$ 与允许的 $\epsilon$，使上述平均速度误差界小于 $L/(2T)$，等价地使弧长误差界小于 $L/2$，即可用平均速度门槛 $3L/(2T)$ 分类。第一项随 $N$ 增大而减小，固定 $N$ 后，截断差分的误差随 $h$ 线性趋零，而高阶噪声因子会按 $h^{-i}$ 增长。这些参数同时决定所需的观测精度。
+
+## D.5.20.22 零点钟的探测增益选择 {#schedule-zero-clock-gain-calibration}
+
+<a id="schedule-zero-literal-pointer-finite-scan"></a>
+
+**只测[零点相位钟](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-literal-pointer-prime-gains)的斜率跳变，增益要扫到多大才能恢复指针的三个平方分量？** `MODEL` 使用全体带重数的正负零点、理想的尖点位置及带符号跳高。设三个亏量按 $d_1\ge d_2\ge d_3$ 排列。每项在 $[0,1]$，且 $\sum d_a=2$。因此 $d_1\ge2/3$，又因 $d_1\le1$ 而有 $d_2\ge1/2$。
+
+`ARGUED` 开区间 $0<g<2\log2$ 足够。第一处跳变给出 $d_1$ 及其重数。从跳变数据中扣去这些通道的全部贡献，包括较高素数幂。若最大值只出现一次且 $d_2>1/2$，第二个亏量的首跳仍在区间内，剩下一个由总和给出。若余下两项在区间内都没有跳变，则二者都至多为 $1/2$。总和迫使三项为 $(1,1/2,1/2)$。这也解释了为何无需测量右端点。
+
+对任何 $0<G<2\log2$，取小量 $0<\epsilon<1/2$ 使 $(1/2+\epsilon)G<\log2$。两组亏量 $(1,1/2,1/2)$ 与 $(1,1/2+\epsilon,1/2-\epsilon)$ 都来自单位指针，在 $0<g<G$ 内只有共同的 $d=1$ 通道可能产生跳变。故二者的跳变记录完全相同。这个下界针对只记录跳变位置和跳高的仪器，光滑区间内的函数值是另一种数据。
+
+<a id="schedule-zero-clock-cuts-first-prime-ratio"></a>
+
+**在[快慢顺序相反的两次行程](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-clock-stations-invisible-speed-orders)间，能否用书中已核验的 RH 零点钟定位观察切面？** `MODEL` 区间长 $L$，中途站的弧长坐标为 $0<x<L$，记 $m=\min(x,L-x)$。两次首次到站的坐标时差 $d_t=5m/12$，固有时差 $d_\tau=7m/12$。将钟差送入两路等幅相干的暗端口，两路共享一次零点抽样，不留可区分的路径记录。装置将两路的首次到站读数相干存储，补偿抵达时差，以同一增益单位在同一事件合束，并在零增益时标定为全暗。选取完整的带重数正负零点谱，权重为 $1/[Z(1+\gamma^2)]$，记 $F(s)=\mathbb E\cos(\gamma s)$。两种钟各给出 $P_X(g)=[1-F(gd_X)]/2$。此耦合使用[经典 RH 冻结声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)所确定的临界线谱。[上游冻结项 GRH.riemannHypothesis](https://github.com/the-omega-institute/trureturing/blob/074c85a26518083daac921bba2e56bbcc98d66e4/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
+
+`ARGUED` 由[显式公式的素数折点](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，首次正增益跳变的位置与导数跃量为
+$$
+g_X=\frac{\log2}{d_X},\qquad J_X=-\frac{d_X\log2}{2Z\sqrt2}.
+$$
+故 $g_t/g_\tau=J_\tau/J_t=7/5$，且两个通道都满足 $g_XJ_X=-(\log2)^2/(2Z\sqrt2)$。固有时通道给出 $m=12\log2/(7g_\tau)$，两个镜像站位 $x,L-x$ 仍给出相同读数。若仪器只在开区间 $0<g<G$ 记录尖点，须有 $m>12\log2/(7G)$ 才能检出这个素数折点。弧长中点最早可检出，条件为 $G>24\log2/(7L)$。有限零点截断给出的光滑曲线需要另行规定有限精度下的检测程序。
+
+<a id="schedule-zero-full-zero-trace-symmetric-error"></a>
+
+**把增益向两侧各偏移一次，能否直接控制整份零点读数的误差？** `MODEL` 对记录 $(1,0,1,1/5,1)$ 减去 $(1,1/5,1,0,1)$，把半拍置于零，得到 $D=(\delta_{1/4}-\delta_{-1/4})/5$。将实余弦探测中心移至 $+1/4$ 后，单频差为 $(1-\cos(a\gamma))/5$，这里 $a$ 是增益的一半。取 $L>0$，令 $B(t)=\operatorname{sinc}^4(Lt/2)$，其中 $\operatorname{sinc}(y)=\sin(y)/y$ 并在 $0$ 取 $1$。采用书中[冻结的经典 RH 声明](lean:D5/S3/Zeros/GRH.riemannHypothesis)，对所有有符号零点纵坐标按重数求和，定义 $S(a)=\sum_\gamma B(\gamma)(1-\cos(a\gamma))/5$ 和 $M_2=\sum_\gamma B(\gamma)\gamma^2$。利用 $N(T)=O(T\log T)$ 及 $B(t)=O((1+|t|)^{-4})$，按倍增区间求和可得 $M_2<\infty$。
+
+`ARGUED` 在 $a+\eta$ 和 $a-\eta$ 分别取一次读数并做等权平均，其偏离 $S(a)$ 的量为
+$$
+\frac{S(a+\eta)+S(a-\eta)}2-S(a)=\frac15\sum_\gamma B(\gamma)\cos(a\gamma)[1-\cos(\eta\gamma)].
+$$
+因此任意实数 $a,\eta$ 均有绝对误差上界 $M_2\eta^2/10$。在 $a=0$ 处用支配收敛可得该差除以 $\eta^2$ 趋于 $M_2/10$，给出全域常数的锐性。若装置只取一次 $S(a+\eta)$，一般仍有 $S'(a)\eta$ 这一项。同样的扫描可选在 $a=\log2$，但此处上界已经覆盖全部谱贡献。双侧方案使用相对目标大小相等、方向相反的半增益偏移，使两次读数的一阶项相消。在 $a=0$ 处，偶性给出 $S(-\eta)=S(\eta)$，只取其中一次也足够。
+
+<a id="schedule-zero-clock-optimal-single-gain-gap"></a>
+
+**面对有误差的速率读数，一只仪器应调到哪个增益？** `MODEL` 在[单表判别实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-one-clock-complete-range-threshold)中令 $r=L/(Tw)$，其中单弧长 $L$，公共时长 $T$，速限 $0<w<1$。设 $1/4<r\le1/2$，使某个设置足以分开两类完整速度表。归一化读数为 $T^{-1}\int_0^T\sqrt{1-\lambda v^2}\,dt$。记 $x=\lambda w^2$。两类损失区间之间的有向间隔为
+$$
+G(x)=1-\sqrt{1-4r^2x}-r(1-\sqrt{1-x}).
+$$
+
+`ARGUED` 导数的符号等于 $4r\sqrt{1-x}-\sqrt{1-4r^2x}$ 的符号。两项均非负，比较平方得到唯一可能的转折点 $x_0=(16r^2-1)/(12r^2)$，在其左侧 $G$ 递增，右侧递减。因此最大最坏情形间隔的设置是 $\lambda_*=\min(1,x_0/w^2)$。若 $x_0\le w^2$，最大间隔可化成 $1-r-(\sqrt3/2)\sqrt{1-4r^2}$。若 $x_0>w^2$，取实验的固有时设置 $\lambda_*=1$，间隔为 $G(w^2)$。
+
+在 $w=12/13,\ T=10L/3$ 时，固有时区间恰好接触。最佳辅助设置为 $\lambda_*=23/36$，得到精确间隔 $(27-3\sqrt{77})/40$。两边最近的读数都可由允许的路线达到，故逐次绝对误差严格小于该间隔的一半时可以可靠分类。在误差恰等于一半时，两类输出可以给出相同的观测值。
