@@ -46,6 +46,41 @@ $$
 
    原作用量在移位极点上的振幅保留其规范补差异。对 $g_*$ 处仅含度规的补全，完整三次微分同胚 Ward 恒等式通过领先零锥上的 Killing 助推强制四阶 TT 极点移位为零。精确保叶项 $-\gamma_0 N\sqrt{\det\gamma}\,\mathcal R_{ij}\mathcal R^{ij}/2$ 给出截至四导数的色散 $\Omega^2=q^2+\gamma_0q^4$。在给定的守恒等模 TT 散射点及所述度规归一化下，de Donder、坐标轴向与倾斜规范补给出同一四阶系数 $7\gamma_0$。空间动量模不等时，lapse 缩并可以非零。 [#3503](https://github.com/the-omega-institute/trureturing-books/issues/3503#issuecomment-7254540556)
 
+## 在壳迹权重对读数误差的锐界 {#sec-ou-regge-trace-readout-tolerance}
+
+沿用第十章的极点算例，固定展宽 $\gamma=3/10$。滤波谱支撑在 $x>-b$，其中 $b=10/3$。令最后一项读数满足 $|e^*I_2e+2/5|\le\varepsilon$，记 $W=e^*\rho(\{0\})e$。定义正测度及其矩
+
+$$
+d\mu(x)=\frac{10\,e^*d\rho(x)e}{(1+x^2)(4+x^2)},\qquad m_j=\int x^j\,d\mu(x).
+$$
+
+于是 $W=(2/5)\mu(\{0\})$。把四项读数核代入，得到 $4m_0+q=5$、$m_1=t$、$m_3=h=5-4t$，其中 $q=m_2=(10/3)e^*(R_2-R_1)e$、$t=1-5\delta/3$、$\delta=-2/5-e^*I_2e$。正文的非负积分给出 $0\le\delta\le\varepsilon$。
+
+**矩阵读数。** 固定 $R_2-R_1=3S/10$ 时，$q=1$、$m_0=1$。令 $z=\mu(\{x:x\ne0\})$。对非零部分分别直接使用 Cauchy–Schwarz，以及先乘非负权 $x+b$ 再使用同一不等式，给出
+
+$$
+z\ge t^2,\qquad (t+bz)(h+b)\ge(1+bt)^2,\qquad
+z\ge f(t):=\frac{1+(b-5)t+(b^2+4)t^2}{b(b+5-4t)}.
+$$
+
+由 $b(h+b)(f(t)-t^2)=(1+bt)(1-th)$，在 $[1/4,1]$ 上较强的界是 $t^2$。在 $t\le1/4$，$f$ 的导数与 $A[-4t^2+2(b+5)t]+b^2-21$ 同号，其中 $A=b^2+4$。该多项式在这一区间严格递增，唯一根 $t_0$ 位于 $(0,1/4)$。令 $T=\max\{t_0,1-5\varepsilon/3\}$。锐上确界在 $T\ge1/4$ 时为 $(2/5)(1-T^2)$，在 $T<1/4$ 时为 $(2/5)(1-f(T))$。特别地，在 $0\le\varepsilon\le9/20$ 时是 $4\varepsilon/3-10\varepsilon^2/9$。
+
+对 $t_0\le t<1/4$，取 $c<b$ 且令 $c$ 趋向 $b$。用两个非零原子 $-c$ 与 $a=(h+c)/(1+ct)$，权重分别为 $(1-at)/(c(a+c))$ 与 $(1+ct)/(a(a+c))$。两权重均为正，第一项由 $th<1$ 保证。代入可核对矩 $t,1,h$，且总质量趋向 $f(t)$。剩余质量放在零处，TT 谱保持基准的在壳权 $P/9$。
+
+**迹读数。** 只固定 $\operatorname{tr}(R_2-R_1)=3/10$ 时，$0<q\le1$。若 $q=0$，则 $t=h=0$，与 $h=5-4t$ 矛盾。Cauchy–Schwarz 给 $W\le(5-q-4t^2/q)/10$。在 $t\ge1/2$ 时，该式在 $q=1$ 最大。在 $0<t\le1/2$ 时，在 $q=2t$ 最大。对于 $0\le\varepsilon<3/5$，两段的最大值都由允许的最小 $t=1-5\varepsilon/3$ 给出。若 $\varepsilon\ge3/5$，则 $W\le e^*R_1e=1/2$，取 $t\downarrow0$ 可逼近。故锐上确界为
+
+$$
+\begin{cases}
+4\varepsilon/3-10\varepsilon^2/9,&0\le\varepsilon\le3/10,\\
+1/10+2\varepsilon/3,&3/10\le\varepsilon\le3/5,\\
+1/2,&\varepsilon\ge3/5.
+\end{cases}
+$$
+
+两种读数的直接 Cauchy–Schwarz 界可用同一构造逼近。对上述选择中 $th>q^2$ 的情形，取充分大的有限 $L$，令 $a=(qL-h)/(tL-q)$，在 $a,L$ 分别放权 $(tL-q)/(a(L-a))$ 与 $(q-at)/(L(L-a))$，零处补足 $m_0=(5-q)/4$。由 $a\to q/t$ 与 $q-at=(th-q^2)/(tL-q)>0$，这些非零权为正。前三个矩恰为 $t,q,h$，非零总质量趋向 $t^2/q$。矩阵读数在 $t=1/4,1$ 时满足 $th=q^2$，仅需一个非零原子 $q/t$。
+
+当 $q<1$ 时，在 $x=\pm2$ 平分 TT 的 $R_1=P/9$ 中比例为 $9(1-q)/10$ 的部分，其余留在零处。对称性保持 $I_1$，增量核与 $R_1$ 核之比为 $3/2$，恰补足 $3(1-q)/10$ 的迹。所有构造都在 $x>-b$ 上，用 $u=(1+\gamma x)^{-1}$ 还原原谱。
+
 ## 较大容差下的横向平方边长比 {#sec-ou-regge-large-tolerance}
 
 沿用[附录 A.10](appendix-a.md#sec-ou-appa-regge-edge-ratios)中的起边、终边与符号。

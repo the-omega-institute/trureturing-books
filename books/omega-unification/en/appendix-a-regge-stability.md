@@ -46,6 +46,41 @@ Extending [the parameter-rectangle certificates](#regge-stability-rectangles) ac
 
    The unmodified shifted-pole amplitude retains its gauge-complement discrepancy. For a metric-only completion at $g_*$, the full cubic diffeomorphism Ward identity forces zero quartic TT pole shift by a Killing boost on the leading null cone. The exact foliation-preserving term $-\gamma_0 N\sqrt{\det\gamma}\,\mathcal R_{ij}\mathcal R^{ij}/2$ yields $\Omega^2=q^2+\gamma_0q^4$ through four derivatives. At a conserved equal-magnitude TT scattering point the order-four coefficient is $7\gamma_0$ in the de Donder, coordinate-axial and tilted complements in the stated metric normalization. The lapse contraction can be nonzero at unequal magnitudes. [#3503](https://github.com/the-omega-institute/trureturing-books/issues/3503#issuecomment-7254540556)
 
+## Sharp on-shell trace bounds with readout error {#sec-ou-regge-trace-readout-tolerance}
+
+Use Chapter 10's pole benchmark at fixed broadening $\gamma=3/10$. The filtered spectrum has support in $x>-b$, where $b=10/3$. Allow the final readout error $|e^*I_2e+2/5|\le\varepsilon$ and write $W=e^*\rho(\{0\})e$. Define a positive measure and its moments
+
+$$
+d\mu(x)=\frac{10\,e^*d\rho(x)e}{(1+x^2)(4+x^2)},\qquad m_j=\int x^j\,d\mu(x).
+$$
+
+Then $W=(2/5)\mu(\{0\})$. Substitution of the four reading kernels gives $4m_0+q=5$, $m_1=t$, and $m_3=h=5-4t$, where $q=m_2=(10/3)e^*(R_2-R_1)e$, $t=1-5\delta/3$, and $\delta=-2/5-e^*I_2e$. Chapter 10's nonnegative integral gives $0\le\delta\le\varepsilon$.
+
+**Matrix readout.** Fixing $R_2-R_1=3S/10$ gives $q=1$ and $m_0=1$. Write $z=\mu(\{x:x\ne0\})$. Apply Cauchy–Schwarz to the off-zero measure, first directly and then after weighting it by $x+b$. This gives
+
+$$
+z\ge t^2,\qquad (t+bz)(h+b)\ge(1+bt)^2,\qquad
+z\ge f(t):=\frac{1+(b-5)t+(b^2+4)t^2}{b(b+5-4t)}.
+$$
+
+On $[1/4,1]$, the stronger bound is $t^2$ because $b(h+b)(f(t)-t^2)=(1+bt)(1-th)$. For $t\le1/4$, the derivative of $f$ has the sign of $A[-4t^2+2(b+5)t]+b^2-21$, with $A=b^2+4$. This polynomial increases strictly there and has a unique root $t_0\in(0,1/4)$. Set $T=\max\{t_0,1-5\varepsilon/3\}$. The sharp supremum is $(2/5)(1-T^2)$ when $T\ge1/4$ and $(2/5)(1-f(T))$ when $T<1/4$. In particular, it is $4\varepsilon/3-10\varepsilon^2/9$ for $0\le\varepsilon\le9/20$.
+
+For $t_0\le t<1/4$, let $c<b$ approach $b$ from below. Put two off-zero atoms at $-c$ and $a=(h+c)/(1+ct)$, with weights $(1-at)/(c(a+c))$ and $(1+ct)/(a(a+c))$, respectively. The first weight is positive by $th<1$, and the second is positive directly. Substitution gives moments $t,1,h$ and total mass approaching $f(t)$. Put the rest at zero and keep the TT benchmark weight $P/9$ on shell.
+
+**Trace readout.** Fixing only $\operatorname{tr}(R_2-R_1)=3/10$ gives $0<q\le1$. If $q=0$, then $t=h=0$, contradicting $h=5-4t$. Cauchy–Schwarz gives $W\le(5-q-4t^2/q)/10$. For $t\ge1/2$ this is largest at $q=1$. For $0<t\le1/2$ it is largest at $q=2t$. For $0\le\varepsilon<3/5$, both branches maximize the bound at the smallest allowed $t=1-5\varepsilon/3$. For $\varepsilon\ge3/5$, the bound $W\le e^*R_1e=1/2$ is approached as $t\downarrow0$. The sharp supremum is
+
+$$
+\begin{cases}
+4\varepsilon/3-10\varepsilon^2/9,&0\le\varepsilon\le3/10,\\
+1/10+2\varepsilon/3,&3/10\le\varepsilon\le3/5,\\
+1/2,&\varepsilon\ge3/5.
+\end{cases}
+$$
+
+The direct Cauchy–Schwarz bound is approached by the same construction for both readouts. For the chosen cases with $th>q^2$, take $L$ large and finite and set $a=(qL-h)/(tL-q)$. Give $a,L$ weights $(tL-q)/(a(L-a))$ and $(q-at)/(L(L-a))$, and put the balance of $m_0=(5-q)/4$ at zero. The off-zero weights are positive because $a\to q/t$ and $q-at=(th-q^2)/(tL-q)>0$. The first three moments are $t,q,h$, and the off-zero mass tends to $t^2/q$. At the matrix endpoints $t=1/4,1$ where $th=q^2$, a single off-zero atom at $q/t$ suffices.
+
+When $q<1$, split the fraction $9(1-q)/10$ of the TT reading $R_1=P/9$ equally between $x=\pm2$, and keep the rest at zero. Symmetry preserves $I_1$. The difference kernel there is $3/2$ times the $R_1$ kernel, supplying the missing trace $3(1-q)/10$. All constructed atoms satisfy $x>-b$, so $u=(1+\gamma x)^{-1}$ recovers the original positive spectrum.
+
 ## Transverse squared-edge ratios at large tolerance {#sec-ou-regge-large-tolerance}
 
 Use the same starting and terminal edges and notation as in [Appendix A.10](appendix-a.md#sec-ou-appa-regge-edge-ratios).
