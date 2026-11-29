@@ -387,6 +387,29 @@ $$
 with $\lfloor25D\epsilon_N\rfloor$. The first passing $D$ values are $19$ and $63$. At the cubic threshold $D=19$, the passing vectors $V$ are $(-1,0,-6)$, $(1,6,0)$, $(-1,-6,0)$, and $(1,0,-6)$. At the quartic threshold $D=63$, only $(-10,0,5)$ passes.
 :::
 
+::: {.example #ex-ch08-sixth-order-midpoint-fidelity title="Equal leg fidelity at the sixth-order truncation tolerance"}
+Use the midpoint $P$ and truncation $J_N$ of [@ex-ch08-quaternion-truncation-denominator]. The finite remainder gives
+
+$$
+J_6-P=(-2401/72900,343/8100,343/12150,343/24300).
+$$
+
+Choose distinct rational unit factors $z,w$ with $zw=P^2$ and each coordinate of either factor within $343/8100$ of its counterpart in $P$. Start at $1$ and apply $w$, then $z$, by left multiplication. If the two legs have equal projective fidelity, the least shared denominator of the eight coordinates is $16275$, attained by just one ordered pair.
+
+$$
+\begin{aligned}
+z&=(7150,11430,8473,3364)/16275,\\
+w&=(7150,11166,8495,4112)/16275.
+\end{aligned}
+$$
+
+The maximum coordinate errors are $661/16275$ and $683/16275$, respectively, and the common projective fidelity is $81796/423801$. With only the coordinate, unit-norm and product conditions, the least shared denominator is $9950$.
+
+Use the relative quaternion $R=(D-s,V)/D$ and $b=(18,12,6)$ from the preceding example. The shared denominator is $25D$ and the chord bound gives $1\le s\le\lfloor117649D/32805000\rfloor$. Right multiplication by $\bar w$ sends the endpoints $(w,zw)$ of the second leg to $(1,z)$, so the leg fidelities are the squares of the scalar coordinates of $w$ and $z$. The corresponding scalar numerators are $11(D-s)\pm b\cdot V$. The chord bound gives $D-s>0$, so the squares are equal exactly when $V=(x,y,-3x-2y)$.
+
+For the error numerator over $25D$, use the preceding formula with $11s$ in place of $11$ in the scalar term and $sb_j$ in place of $b_j$ in the vector term. Test that numerator against $\lfloor343D/324\rfloor$. For the equal-fidelity minimum it suffices to take $279\le D\le651$, $1\le s\le\lfloor117649D/32805000\rfloor$, and $-50\le x,y\le50$. Here $s\le2$, so $\lVert V\rVert_2^2\le2600$. Among primitive solutions of $10x^2+12xy+5y^2=2Ds-s^2$, there are $314$ with $s=1$ and $46$ with $s=2$. Only $(D,s,x,y)=(651,1,12,-1)$ passes the error test. To drop the fidelity condition, take $279\le D\le398$, where $s=1$, and enumerate integer triples with $\lVert V\rVert_2^2=2D-1$. Only $V=(-25,-1,13)$ and $V=(13,1,25)$ at $D=398$ pass. Both pairs have maximum coordinate error $419/9950$, and each pair has unequal scalar squares.
+:::
+
 ::: {.example #ex-ch08-midpoint-denominator-endpoint title="Least shared denominator at the quaternion midpoint within one thousandth"}
 Take the midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit]. Choose distinct rational unit quaternions $z,w$ with $zw=P^2$, and require each coordinate of either factor to differ from its counterpart in $P$ by at most $1/1000$. The least positive integer that clears all eight coordinates is $17428025$. Exactly one ordered pair attains it.
 
