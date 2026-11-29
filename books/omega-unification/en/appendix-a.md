@@ -102,6 +102,43 @@ The table below selects 34 representative certificates from the 1,668 Python fil
 
 ## A.4 Local Reproduction Environment, Audit Discipline, and Verification Commands {#sec-ou-appa-reproducibility}
 
+::: {.remark #rem-ou-appa-heat-window-relative-guarantee title="Relative Contrast Guarantee for a Nearly Full Heat-Trace Window"}
+Use the fixed positive spectral weights of [Chapter 5](ch05-kinetic-trace-and-uv-ceilings.md) and a common finite interval $[0,Y]$ with $Y>0$ for the squared mass ratio $y$. At inverse cutoffs $u_0,u_0+h$ with $h>0$, write $A=S(u_0)>0$, $x=e^{-hy}$, $b=e^{-hY}$, $L=1-b$ and $z=(x-b)/L$. Under the thermal probability defined by the first heat trace, the first two readings determine $A$ and $d=Ez$. The third also determines $E[z(1-z)]$. At an interior mean, comparing the point spectrum at $d$ with every two-point spectrum straddling $d$ shows that the first two readings identify precisely the expectations of affine probes in $z$.
+
+Take $d=2/3+\varepsilon$, $0<\varepsilon<1/3$, $a=1-d$ and $B=1+a$. Restrict the calibration coordinate $s=(E[z(1-z)]-2a/3)/(a\varepsilon)$ to $[0,1]$. Let $k\ge0$ satisfy $k(B+3k/2)=a\varepsilon s$. The contrast between the maximum expectation of $z^2(1-z)^3$ and its expectation on the mean-$d$ spectrum on $\{2/3+\varepsilon s,1\}$ is
+
+$$
+G(s)=\frac{a\varepsilon^3}{4}F(s),\qquad
+F(s)=s^2(1-s)N(s),\qquad
+N(s)=4(B+2k+\varepsilon s)\left(\frac{1+3k/2}{B+3k/2}\right)^2.
+$$
+
+Set $w=2/3+k$ and $Q(z)=z^2-(1+w)z+3w^2/2$. The calibration gives $EQ=0$, and the roots of $Q$ lie in $[0,1]$ and bracket $d$. Adding the nonnegative remainder $(z+2w-1)Q(z)^2$ to the probe leaves a quadratic whose expectation is fixed by the readings. The law on the two roots attains the maximum. Taking the expectation of the remainder on the other two-point law gives $G(s)$.
+
+Let $W(v)$ be the minimum contrast in the window of center $v$ and width $1-q$, where $0<q\le1/32$. The positive factors of $F$ are concave and $1-s$ is strictly log-concave, so the unique optimal center $c$ equalizes the endpoint contrasts. Put $n=N/N(0)$, $r=1/n(1)$ and $D=n'(0)$, and write $c=(1+q)/2-q^2R$. The first-order center $\hat c=(1+q)/2-q^2\hat R$ uses $\hat R=r[1+q(D-1-2r)]$. Its minimum contrast satisfies
+
+$$
+W(\hat c)\ \ge\ (1-12q^2)W(c).
+$$
+
+After canceling the common factors the endpoint equation is $Rt^2n(t)=Pn(q-q^2R)$, where $t=1-q^2R$ and $P=(1-qR)^2(1-q+q^2R)$. Define $E_L=R[n(1)-t^2n(t)]$ and $E_R=Pn(q-q^2R)-[1+q(D-1-2R)]$. Differentiating the explicit formula for $N$ using $0\le k,k'\le1/36$ gives $1\le n\le3/2$, $0\le n'\le\min\{1/2,2(n(1)-1)\}$ and $-1/4\le n''\le D$. The left side of the endpoint equation minus the right is negative at $R=0$ and positive at $R=r$. The right side is at least $(1-q)^3$, so $1/2<R\le r\le1$. The derivative bound yields $0\le E_L\le(4/r-2)R^2q^2$. Expanding $P$ and applying the second derivative bounds to the Taylor remainder of $n$ at zero gives $(3/2)R+(1-3q)R^2-5/8\le E_R/q^2\le3R+R^2$, so $E_R\ge0$.
+
+It follows that $(R-\hat R)/r=E_L+E_R+2q(r-R)$ and $R\ge\hat R\ge r(1-3q)$. Use $r-R=qr(1+2r-D)-(R-\hat R)$ to eliminate $r-R$ on the right. This gives
+
+$$
+\begin{aligned}
+\frac{(1+2qr)(R-\hat R)}{Rq^2}
+&\le (4-r)R+3r+\frac{2r^2(1+2r-D)}{R}\\
+&\le r\left[7-r+\frac{2(1+2r)}{1-3q}\right]
+ \le r(12+24q)\le12(1+2qr).
+\end{aligned}
+$$
+
+The expression in brackets increases with $r$, and its value at $r=1$ is at most $12+24q$. After the shift to the right, the approximate window takes its minimum contrast at its right endpoint $\hat t=1-q^2\hat R$. Since $s^2N(s)$ increases, $W(\hat c)/W(c)\ge\hat R/R$, giving the relative guarantee.
+
+In the extension as $\varepsilon\downarrow0$, $N=3$ and the truncated Taylor product of OmegaMath §8.1 gives the second-order coefficient of the endpoint equation and yields $R=1-3q+12q^2+O(q^3)$, while $\hat R=1-3q$. Hence $F(t)-F(\hat t)=36q^4+O(q^5)$ and $F(t)=3q^2+O(q^3)$. Continuity of the extended root in the parameters allows strictly positive $\varepsilon$ and $q$ to approach the coefficient $12$ arbitrarily closely. The polynomial $(x-b)^2(1-x)^3$ specifies the observable linear combination of six equally spaced heat traces. The third trace has raw half-width $AL^2a\varepsilon(1-q)/2$. In raw trace units both contrasts acquire the same factor $AL^5$, so their ratio carries over.
+:::
+
 Scripts fall into two dependency tiers: purely integer, rational, and combinatorial certificates require only the **Python 3 standard library**, whereas rigorous real/complex ball enclosures (Arb) and exact rational-matrix linear algebra (FLINT `fmpq_mat`) require **`python-flint 0.9.0`**. Selected polyhedral finite-element checks and trial-function fits additionally invoke **`NumPy 2.x`** (with final inequalities independently certified by `python-flint`), octahedral chiral operator matrices use **`SymPy 1.14`**, and `ShellProjection.lean` replays under **Lean `v4.35.0`**.
 
 To guarantee drift-free cross-platform reproduction, every replay run follows five audit rules:
