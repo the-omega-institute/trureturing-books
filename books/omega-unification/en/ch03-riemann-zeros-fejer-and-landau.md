@@ -627,6 +627,19 @@ Let $n_j$ be the difference in the pair counts at offset $\delta_j$, with the hi
 
 At the strict threshold $\delta>\delta_4$, sum $e^{i\lambda\gamma}$ over the selected zeros to the right of the critical line. Divide its absolute value by the total number of reflected pairs, assuming at least one pair in the window. The maximum is $10741514625/37594727653$, strictly between $0.2857186444$ and $0.2857186445$. Set $f_j=\mathbf{1}_{j>4}$. The certificate gives a polynomial $p$ in the span of $1,x,x^3,x^5$ for which $|f_j-p(x_j)|$ at all nine nodes is at most this fraction. The zero moments let us subtract $\sum_j n_j p(x_j)$ inside the numerator $\left|\sum_j n_j f_j\right|$. The pair count is at least $\sum_j|n_j|$, which gives the upper bound. An integer configuration supported at $j=2,4,5,7,9$ attains the bound because the error at each occupied node has the required magnitude and the sign of $n_j$. The fraction applies to this finite model on the prescribed grid and two heights. [Integer configuration, dual coefficients, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7252159013)
 
+**The phase ceiling above one quarter (finite synthetic spectrum, exact rational calculation).** Keep the nine offsets above, require the weighted correction at harmonic $7$ to vanish as well, and confine each offset to at most one height. Let $w_j$ be the fraction of all reflected pairs at offset $j$, with $\sigma_j=1$ for $2P$ and $\sigma_j=-1$ for $3P/2$. Both heights have phase $1$ at harmonic $2$, so its weighted correction divided by the total point count is $c=\sum_j 2(x_j^2-1)w_j$. Let $F(b)$ be the ceiling on the strict-threshold reading $|\sum_{j>4}\sigma_jw_j|$ under $c\le b$.
+
+From the quarter-phase budget $H\approx0.000505320621517$, the ceiling $F(b)$ rises linearly with slope about $1179.18480910$. It levels off at $K\approx0.000512721493999$. The exact ceiling is
+
+$$
+F(b)=\frac14+\left(\frac{285296915941807632656375}{1102694809221591940413222}-\frac14\right)
+\frac{\min(b,K)-H}{K-H}\qquad(b\ge H),
+$$
+
+where $H=186044330289434929758295814977/368170864927252750439247490580480$ and $K=1543710236919246081058991/3010816310581825776558014464$. Exchanging the heights makes the maximizing phase positive. Over $[H,K)$ it is attained on offsets $\{2,5,9\}$ at $2P$ and $\{1,3,4,7\}$ at $3P/2$. At $K$, the mass at offset $3$ falls to zero. The six remaining offsets already attain the maximum phase without a budget constraint, about $0.258726996405$.
+
+To compute the ceiling, fix the height of each offset and allow zero masses. Enumerate the basic feasible solutions using the two height-mass equations $\sum_{\sigma_j=\pm1}w_j=1/2$, the four odd-cancellation equations $\sum_j \sigma_j w_j(T_m(x_j)-1)=0$ for $m=1,3,5,7$, and the budget equality with a nonnegative slack variable. Each solution's phase is affine on its feasible budget interval, so comparing at both ends of each overlap bounds the entire interval. An independent calculation enumerates the vertices of the uncapped Chebyshev moment polytopes and intersects them with the budget plane. For any rational budget $b\ge H$, clearing denominators in the maximizing rational masses gives integer pair counts.
+
 For the actual zeta spectrum, one can study the smooth bulk integral directly to bound the weight correction at a specified frequency. A sharp-threshold bound also needs control of how the phase depends on the size of the offset. The collision estimate in the next section requires control of ordinate sums across a frequency band that grows with height. [Reflected construction, endpoint derivation, and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240037839)
 
 ## 3.3 Periodic Phase Deficits, Landau Window Transfer, and the $1/\sqrt{\pi}$ Collision Limit {#sec-ou-3-3}
