@@ -97,7 +97,22 @@ E_{23,w}(x)&=\log23\sum_{j\ge1}w(23^{4j}/x).
 \end{aligned}
 $$
 
-$W$ is entire and decays faster than any power of the imaginary part in each bounded vertical strip. The removed local term $E_{5,w}$ corresponds to $C_5/4$: only trivial $\lambda$ retains a factor at $5$, with trace $2$ on even powers. In contrast, $E_{23,w}$ is already included in $\Psi_w$ and must not be subtracted again; averaging the four primitive factors at $23$ retains precisely $4\mid m$. Since the weight is supported in $(1,2)$, each local sum has at most one term and is $O_w(1)$. Inserting the same weight $w(p^m/x)$ into $U$ changes $\Psi_w$ only by the even-power contribution already bounded by $O_w(\sqrt{x}\log x)$.
+$W$ is entire and decays faster than any power of the imaginary part in each bounded vertical strip. The removed local term $E_{5,w}$ corresponds to $C_5/4$. Only trivial $\lambda$ retains a factor at $5$, with trace $2$ on even powers. Averaging the four primitive factors at $23$ retains precisely $4\mid m$, and the resulting $E_{23,w}$ is already included in $\Psi_w$. Since the weight is supported in $(1,2)$, each local sum has at most one term and is $O_w(1)$. Inserting the same weight $w(p^m/x)$ into $U$ changes $\Psi_w$ only by the even-power contribution already bounded by $O_w(\sqrt{x}\log x)$.
+
+At sufficiently large log scales, the two local sums have periods $P=2\log 5$ and $Q=4\log 23$. For a scale reading $A(x)$, set $a=1/4$, take a signed average of the normalized delayed readings $(xe^d)^{-a}A(xe^d)$, and multiply the result by $x^a$. For a delay measure $\mu$, this operation multiplies the scale Mellin reading by $\Phi(s-a)$, where $\Phi(r)=\int e^{rd}\,d\mu(d)$. Write $\delta_y$ for a point mass at $y$ and $\ast$ for convolution. Use
+
+$$
+\begin{aligned}
+C_L&=\cosh(aL),&
+K_L&=\frac{\delta_{-L}+\delta_L-2C_L\delta_0}{2(1+C_L)},\\
+h_P(d)&=\frac{\sinh(a(P-|d|))}{a}\mathbf1_{\{|d|\le P\}},&
+\nu&=\frac{h_P(d)\,dd}{2(1+C_P)}\ast K_Q.
+\end{aligned}
+$$
+
+The measure $K_P\ast K_Q$ uses nine point readings and has total variation $1$. Since $Q>2P$, the three translated densities in $\nu$ have disjoint interiors, giving total variation $\tau=(C_P-1)/(a^2(1+C_P))$. Thus $\mu=(K_P\ast K_Q+\delta\nu)/(1+\tau\delta)$ also has total variation $1$ for $\delta\ge0$. The atomic multiplier is $B(r)=\prod_{L=P,Q}(\cosh(Lr)-C_L)/(1+C_L)$. The derivative jumps of $h_P$ give the density multiplier $B(r)/(r^2-a^2)$. The double zeros of $B$ at $r=\pm a$ leave a zero after division, so both parts cancel every Fourier mode of each period.
+
+Set $b=\gamma/40$, using as calibration input the ordinate $\gamma$ of a classical $\zeta$ zero in $(14.1347251417346,14.1347251417348)$. On $b\le\operatorname{Re}r\le 2b$, $|\operatorname{Im}r|\le85b$, the minimum modulus of the nine-point multiplier lies in $(0.39367617,0.39367618)$. Taking $\delta=0.00044824485$ increases it to $(0.39609105,0.39609107)$ using a continuous mixture on the same support. Total variation stays at $1$, so a uniform error bound for the normalized inputs also bounds the error in their average. [Derivation and numerical verification of the delay filter](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264702189)
 
 Use the fixed functions $L_\lambda=L(s,\rho\otimes\lambda)$ and their negative logarithmic derivatives $D_\lambda=-L'_\lambda/L_\lambda$ from [the preceding section](appendix-b-hecke-frontier.md). Their completion retains the full Gamma factor: $\Lambda_\lambda(s)=Q_\lambda^{s/2}\Gamma_{\mathbb C}(s)L_\lambda(s)$, where $Q_\lambda=23\cdot5^{2\mathbf1_{\lambda\ne1}}$. For these nontrivial primitive finite-order Hecke functions, classical continuation, the functional equation, and nonvanishing on $\operatorname{Re}s=1$ make $\Lambda_\lambda$ entire and nonzero at $0$. Thus each $L_\lambda$ has exactly a simple zero at $0$; the next pole of $\Gamma_{\mathbb C}$ is at $-1$. Mellin inversion and absolute convergence give
 

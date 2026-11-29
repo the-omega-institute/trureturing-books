@@ -31,7 +31,19 @@ $$
 
 :::
 
-**参考读数与双时刻重叠（手工推导，ARGUED）。** 假设经典黎曼猜想成立，由配对的 $\xi$ 函数乘积可得到 $T_j$ 的零点谱表示。在尺度 $A=1$，取全部正零点高度（按重数计），并给每个高度赋予概率 $\gamma^{-2}/\sum_{\gamma'>0}(\gamma')^{-2}$，就有 $F(j)=T_j$。三窗筛选或中性壳重加权之后，需要用相应测度另算读数。同一个预解式核也能算出投影舍去的双时刻重叠的平均值。[Hadamard–Stieltjes 表示与刚性](#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening)
+**参考读数、互为倒数的探测刻度与双时刻重叠（手工推导，ARGUED）。** 假设经典黎曼猜想成立，由配对的 $\xi$ 函数乘积可得到 $T_j$ 的零点谱表示。在尺度 $A=1$，取全部正零点高度（按重数计），并给每个高度赋予概率 $\gamma^{-2}/\sum_{\gamma'>0}(\gamma')^{-2}$，就有 $F(j)=T_j$。三窗筛选或中性壳重加权之后，需要用相应测度另算读数。[Hadamard–Stieltjes 表示与刚性](#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening)
+
+同一个核可用来检验尺度标定。取示意谱 $R=1/2,2,3,4,\ldots$，在尺度 $A$ 下令 $r=RA_0/A$，其中 $A_0$ 是基准尺度。所有刻度共用概率律 $q$，读数为 $F_q(t)=\mathbb E_q[r^2/(r^2+t^2)]$。令 $D_\ell=F_q(t)+F_q(1/t)-1$，其中 $\ell=t^2+t^{-2}$。要求 $\ell=2,6,2/\sqrt{\varepsilon}+\sqrt{\varepsilon}/2$ 的三个缺差均满足 $|D_\ell|\le\varepsilon$，并取 $\mathbb E_q[\max(r,r^{-1})^2]\le5$、$|\log(A/A_0)|\le\lambda\varepsilon$，其中 $\lambda\ge0$ 固定。
+
+在这个算例中，奇梅林矩 $S=\mathbb E_q(r-r^{-1})$ 的最大绝对值随 $\varepsilon\to0$ 满足
+
+$$
+\sup |S|=\sqrt{\varepsilon}+\varepsilon\left[1+\frac{9}{40}\min\left(\lambda,\frac{1681}{144}\right)\right]+o(\varepsilon).
+$$
+
+半径约为 $\varepsilon^{-1/2}$ 的谱点承载约 $\varepsilon$ 的概率，给出首项。沿使修正项最大的分支，令 $u=\log(A/A_0)/\varepsilon$，则 $D_6/\varepsilon=1-288u/1681+o(1)$。当 $u$ 达到 $1681/144$ 时，$D_6$ 在首阶上触及下界 $-\varepsilon$，修正系数停在 $2321/640$。若只要求 $D_6\le\varepsilon$，在 $\lambda=20$ 时修正系数会增至 $11/2$。[推导与精确有理数见证](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264544708)
+
+同一个预解式核也能算出投影舍去的双时刻重叠的平均值。
 
 取示意高度 $1,2,3$、尺度 $A=1$，令 $H=\operatorname{diag}(1,2,3)$、$U(t)=e^{itH}$。比较两个单位源 $u=e_2$ 和 $u=(e_1+\sqrt{3}\,e_3)/2$。将两个时刻的态都投影回源直线，完整重叠与投影后重叠之差为
 

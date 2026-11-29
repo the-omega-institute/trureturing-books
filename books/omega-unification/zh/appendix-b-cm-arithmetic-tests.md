@@ -97,7 +97,22 @@ E_{23,w}(x)&=\log23\sum_{j\ge1}w(23^{4j}/x).
 \end{aligned}
 $$
 
-$W$ 为整函数，在每条有界竖直带内随虚部任意幂衰减。$E_{5,w}$ 是 $C_5/4$ 对应的被删局部项：只有平凡 $\lambda$ 在 $5$ 处保留因子，且其偶次幂迹为 $2$。$E_{23,w}$ 则已包含在 $\Psi_w$ 中，不能再减去；四个原始因子在 $23$ 处的平均只留下 $4\mid m$。由于权的支集在 $(1,2)$，这两个局部和各至多一项，均为 $O_w(1)$。在 $U$ 中插入同一权 $w(p^m/x)$ 后，它与 $\Psi_w$ 的差仅为已估计的偶次幂项 $O_w(\sqrt{x}\log x)$。
+$W$ 为整函数，在每条有界竖直带内随虚部任意幂衰减。$E_{5,w}$ 是 $C_5/4$ 对应的被删局部项：只有平凡 $\lambda$ 在 $5$ 处保留因子，且其偶次幂迹为 $2$。四个原始因子在 $23$ 处的平均只留下 $4\mid m$，对应的 $E_{23,w}$ 已包含在 $\Psi_w$ 中。权的支集在 $(1,2)$，两个局部和各至多一项，均为 $O_w(1)$。在 $U$ 中插入同一权 $w(p^m/x)$ 后，它与 $\Psi_w$ 的差仅为已估计的偶次幂项 $O_w(\sqrt{x}\log x)$。
+
+这两个局部和在充分大的对数尺度上分别以 $P=2\log 5$ 和 $Q=4\log 23$ 为周期。对任一尺度读数 $A(x)$，取 $a=1/4$，对归一化读数 $(xe^d)^{-a}A(xe^d)$ 作有符号的延迟平均，再乘回 $x^a$。若延迟测度为 $\mu$，此操作把尺度 Mellin 读数乘以 $\Phi(s-a)$，其中 $\Phi(r)=\int e^{rd}\,d\mu(d)$。记 $\delta_y$ 为位置 $y$ 的点质量，构造（$\ast$ 为卷积）
+
+$$
+\begin{aligned}
+C_L&=\cosh(aL),&
+K_L&=\frac{\delta_{-L}+\delta_L-2C_L\delta_0}{2(1+C_L)},\\
+h_P(d)&=\frac{\sinh(a(P-|d|))}{a}\mathbf1_{\{|d|\le P\}},&
+\nu&=\frac{h_P(d)\,dd}{2(1+C_P)}\ast K_Q.
+\end{aligned}
+$$
+
+$K_P\ast K_Q$ 用九个点读数，总变差为 $1$。由于 $Q>2P$，$\nu$ 的三段平移密度内部互不重叠，其总变差为 $\tau=(C_P-1)/(a^2(1+C_P))$。于是 $\mu=(K_P\ast K_Q+\delta\nu)/(1+\tau\delta)$ 的总变差也为 $1$（$\delta\ge0$）。点质量部分的乘子为 $B(r)=\prod_{L=P,Q}(\cosh(Lr)-C_L)/(1+C_L)$。由 $h_P$ 的导数跳跃可得密度部分的乘子 $B(r)/(r^2-a^2)$。在 $r=\pm a$ 处，$B$ 的双零点在除法后仍留下一个零点，所以两部分都消去两个周期的全部 Fourier 模式。
+
+取 $b=\gamma/40$，以区间 $(14.1347251417346,14.1347251417348)$ 内的经典 $\zeta$ 零点纵坐标 $\gamma$ 为标定输入。在 $b\le\operatorname{Re}r\le 2b$、$|\operatorname{Im}r|\le85b$ 上，九点读数的最小乘子模落在 $(0.39367617,0.39367618)$。取 $\delta=0.00044824485$，同一支撑上的连续混合把它提高到 $(0.39609105,0.39609107)$。总变差保持为 $1$，故归一化输入读数中的一致误差界仍适用于平均后的读数。[延迟滤波的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264702189)
 
 使用[前节](appendix-b-hecke-frontier.md)的固定函数 $L_\lambda=L(s,\rho\otimes\lambda)$ 及其负对数导数 $D_\lambda$。其完备化保留整个 Gamma 因子：$\Lambda_\lambda(s)=Q_\lambda^{s/2}\Gamma_{\mathbb C}(s)L_\lambda(s)$，其中 $Q_\lambda=23\cdot5^{2\mathbf1_{\lambda\ne1}}$。对这些非平凡原始有限阶 Hecke 函数，经典延拓、函数方程与 $\operatorname{Re}s=1$ 上的非消失说明，$\Lambda_\lambda$ 为整函数且在 $0$ 非零。因此每个 $L_\lambda$ 在 $0$ 恰有一个简单零点；$\Gamma_{\mathbb C}$ 的下一个极点在 $-1$。Mellin 反演及绝对收敛给出
 
