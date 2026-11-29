@@ -158,6 +158,20 @@ The table below collects five fundamental projective anchors and their exact rat
 | $[1 : 0]$ | $1$ | $0$ | $1$ | $(-1, 0)$ | Future antipodal pole (taming $\infty$) |
 | $[-1 : 1]$ | $2$ | $1/2$ | $1/2$ | $(0, -1)$ | Southern self-dual mirror of Present |
 
+**A one-step change in the reading denominator cap (hand derivation)**
+
+Fix the state horizon at $M=4$ and compare slopes $2/3$ and $3/4$. Measure fidelity against $[0:1]$ and $[1:1]$ by the squared normalized inner product. Choose each reading independently from the reduced fractions in $[0,1]$ with denominator at most $N$. A report fits a slope if both absolute errors are at most $E$.
+
+For the first reference, the centers are $9/13$ and $16/25$, so the larger error at reading $r$ is $17/650+|r-433/650|$. The midpoint $433/650$ lies between $215/323$ and $2/3$, whose cross determinant is $1$. For any fraction $a/b$ strictly between them, $323a-215b$ and $2b-3a$ are positive integers, giving
+
+$$
+b=3(323a-215b)+323(2b-3a)\ge326.
+$$
+
+At $N=325$, the closer endpoint is $2/3$. At $N=326$, the mediant $217/326$ becomes eligible and lies closer to the midpoint than $2/3$. It also has cross determinant $1$ with $2/3$, so any fraction between them requires denominator at least $329$. For the second reference, the reading $33/34$ is eligible at both caps and lies between the fidelities $25/26$ and $49/50$. Its error is at most their gap $6/325<17/650$.
+
+The first radius allowing a shared report drops from $2/75$ at $N=325$ to $113/4238$ at $N=326$, attained by $(217/326,33/34)$. At the fixed radius $113/4238$, the two closed intervals for each reference overlap at both caps. With cap $325$, the overlap for the first reference contains no eligible reading, so the pair remains distinguishable. At cap $326$, the slopes share a report.
+
 ## 2.3 Homogeneous Circle Multiplication, Norm Multiplicativity, and Finite Farey Horizons {#sec-ch02-circle-multiplication}
 
 Points of $\mathbb{QP}^1$ do not merely sit statically on a circle—they compose by a **purely integer circle multiplication** that never translates through radians or transcendental arctangents.
