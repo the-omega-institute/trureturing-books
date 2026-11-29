@@ -666,6 +666,14 @@ The $\mathrm{SU}(6)$ extension admits a sharper gauge-threshold test. Take a fix
 
 The finite piece imposes a second condition. With $F(w)=w\log(w/w_0)$ and any positive reference $w_0$, the remaining weighted logarithm is proportional to $6F(w_5)-5F(w_X)-F(w_Z)$. Under the slope condition, strict convexity makes it negative whenever $w_X\ne w_Z$. Thus simultaneous cancellation of these two gauge contributions requires $w_5=w_X=w_Z$ in this class-degenerate ansatz. Other heavy representations or scalar thresholds would change the cancellation conditions.
 
+The electron-flavor numerator and the double-beta effective mass have a common dependence on the Majorana phase in this two-column model. Put $D=m_2+m_3$, $L=\bigl|m_2|U_{e2}|^2-m_3|U_{e3}|^2\bigr|$ and $B=|m_2U_{e2}^2+m_3U_{e3}^2|$. In the radiative slope basis, denote the normalized electron numerator above by $j_e$. Direct multiplication of the imaginary rotation gives
+
+$$
+ j_e^2=\frac{\sinh^2(2y)}{16D^2\cosh^4(2y)}(B^2-L^2).
+$$
+
+Indeed, $B^2-L^2=4m_2m_3[\operatorname{Re}(U_{e2}^*U_{e3})]^2$. The same real interference term enters $j_e$, since $H_{12}$ is purely imaginary in this basis. Maximizing over $y$ gives $|j_e|\le\sqrt{B^2-L^2}/(8D)$, with equality when $|\sinh(2y)|=1$. For the shell columns the upper limit is $0.00632380$. The illustrative choice $y=(\log2)/2$ reaches $24/25$ of it. At the lower effective-mass endpoint the electron numerator vanishes for every $y$.
+
 If each family axis is fixed to an energy eigenline of the common graph, can the triples that fit the mass splittings also account for mixing? In this construction the orthogonal projector onto the two pulse sites lies within operator distance $0.000128$ of the projector onto energy levels $1,4$. In the energy basis the product of the two pulses is therefore close to a diagonal phase matrix. On any three energy levels, its compression lies within $0.000221$ of the corresponding diagonal unitary.
 
 For all $969$ triples, family assignments, rephasings and external row and column permutations, placing this compression on either side of $W$ leaves at least one lepton modulus more than $0.49072$ outside its interval. Taking the unitary polar factor of the compression still gives a strict lower bound of $0.49050$. These bounds include every triple passing the mass-splitting test. Connecting this spectrum to observed mixing therefore requires an explanation for the rotation of family axes relative to energy eigenlines, or additional propagation or interactions.
