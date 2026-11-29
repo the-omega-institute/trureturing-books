@@ -113,6 +113,8 @@ $$
 
 对任意两个周期，设目标相位之间仅用观测边得到的最短路径权重为 $C$，并将两个初始相位并在一起。若共同均值的分母整除两个周期，且均值至少为 $C+1$，就能取到有向差 $C$。取到观测界的两列累计代价修正可以截在同一个宽度为 $C$ 的区间内。从两列的同一刻度取差时，截取只会缩小绝对差，目标处的两个端点保持原值。共同基准的每步增量至少为 $C+1$，加上修正量在相邻两步间的变化后，每步代价仍至少为 1。 [Omega Math 的形式化结论](https://github.com/the-omega-institute/omegamath/blob/e9d588a56b41d5b22bb4c7c321d9c2276e844c0a/src/OmegaMath/Computability/ArchiveClockFixedRate.lean#L486)
 
+若正整数 $d$ 整除两个周期，把共同均值写成 $1+e/d$，其中 $e$ 为非负整数。精确的有向误差界介于 $\min(e,C)$ 和 $C$ 之间，因此均值达到 $1+C/d$ 时就可以取到观测上界。对于周期 $d$ 和 $2d$，如果每次观测都允许绝对差 $C$，这个下界在第一步恰好取到。令 $a=\min(e,C)$，从每步代价 1 开始，给左循环第 1 步加 $a$，给右循环第 $d+1$ 步和第 $2d$ 步各加 $a$。再给两边每个长度为 $d$ 的区间的第 1 步都加 $e-a$。共同增加的部分抵消，第 1 到第 $2d-1$ 步的累计差恒为 $a$。左循环的总额外代价为 $e$，所以第一步的有向差也无法超过 $e$。 [Omega Math 的有理均值界](https://github.com/the-omega-institute/omegamath/blob/64592eac0129509c70505c350438799f855fc5b8/src/OmegaMath/Computability/ArchiveClockFixedRate.lean#L1028)
+
 在线性模型里，固定演化与观测会给出一座递增子空间塔。下面的定理给出这座塔的增长次数上界与永久稳定条件。
 
 ::: {.theorem #thm-om-ch17-krylov-growth-and-stability title="有限维可观测克雷洛夫子空间的严格增长次数界与永久稳定性" lean="D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently"}
