@@ -400,6 +400,23 @@ $$
 with $\lfloor25D\epsilon_N\rfloor$. The first passing $D$ values are $19$ and $63$. At the cubic threshold $D=19$, the passing vectors $V$ are $(-1,0,-6)$, $(1,6,0)$, $(-1,-6,0)$, and $(1,0,-6)$. At the quartic threshold $D=63$, only $(-10,0,5)$ passes.
 :::
 
+::: {.example #ex-ch08-midpoint-strict-ninth-coordinate-bound title="Least shared denominator under a strict ninth-order coordinate bound"}
+Take the midpoint $P=(11,18,12,6)/25$ from [@ex-ch08-quaternion-truncation-denominator]. The ninth-order truncation error is $16807/1312200$. Use the slightly smaller threshold $2833/226850$ and choose distinct rational unit quaternions with $zw=P^2$, each with maximum coordinate error strictly below that threshold. The least shared denominator is $112350$, attained by exactly one ordered pair.
+
+$$
+\begin{aligned}
+z&=(48067,82291,52731,27563)/112350,\\
+w&=(50779,81389,52533,25693)/112350 .
+\end{aligned}
+$$
+
+The two maximum coordinate errors are $1399/112350$ and $93/7490$, respectively. Requiring these errors to be equal raises the least shared denominator to $114875$.
+
+To reproduce the calculation, use the relative quaternion $R=(D-s,x,y,u)/D$ and shared denominator $25D$ from [@ex-ch08-quaternion-truncation-denominator]. At $D=4595$, $s=1$ and $(x,y,u)=(33,0,90)$, both maximum errors are $1434/114875$, within the strict bound. Thus it suffices to check $D\le4595$. The squared chord length $2s/D$ is less than $4(2833/226850)^2$ and $s\ge1$, so $3206\le D\le4595$ and $s=1$.
+
+For each $D$, sweep integer $x,y$ and take each integer square root $u$ of $2D-1-x^2-y^2$. Subtract $D(11,18,12,6)$ from each factor numerator to obtain the error numerator vectors. With respective maximum absolute coordinates $e_z,e_w$, test $9074\max(e_z,e_w)<2833D$. There are $13$ passing pairs, and only the pair providing the cap has $e_z=e_w$. The smallest $D$ is $4494$, attained only at $(x,y,u)=(41,9,85)$.
+:::
+
 ::: {.example #ex-ch08-midpoint-denominator-endpoint title="Least shared denominator at the quaternion midpoint within one thousandth"}
 Take the midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit]. Choose distinct rational unit quaternions $z,w$ with $zw=P^2$, and require each coordinate of either factor to differ from its counterpart in $P$ by at most $1/1000$. The least positive integer that clears all eight coordinates is $17428025$. Exactly one ordered pair attains it.
 
