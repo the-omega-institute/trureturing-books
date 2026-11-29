@@ -530,7 +530,9 @@ $$
 Q_s(u)=\frac1{b_s^2}\sum_{m=0}^{2L+3}(m+1)(1-u/b_s)^m .
 $$
 
-For $u=j+t$ with $0\le t\le1$, we have $|1-u/b_s|\le1/3$. The expansion $(1-z)^{-2}=\sum_{m\ge0}(m+1)z^m$ and $m+1\le2^m$ give $|u^{-2}-Q_s(u)|\le b_s^{-2}3(2/3)^{2L+4}\le b_s^{-2}2^{-L}$. A Gram entry uses $\int_0^1(j+t)^{-2}\,dt$, and an anchor entry uses $\int_0^1t(j+t)^{-2}\,dt$. Replace these integrals by $\int_0^1Q_s(j+t)\,dt$ and $\int_0^1tQ_s(j+t)\,dt$, respectively, and multiply by the corresponding residue factor. The factors lie in $[0,1]$, and $\sum_{s=0}^{L-1}2^s/b_s^2<1$. Thus the total error within the blocks is at most $2^{-L}$. The omitted part for $j\ge2^L$ is also at most $2^{-L}$ by telescoping $1/[j(j+1)]$. Every entry of the rational approximations $\widehat A,\widehat q$ therefore has error at most $\varepsilon=2^{1-L}$.
+For $u=j+t$ with $0\le t\le1$, we have $|1-u/b_s|\le1/3$. The expansion $(1-z)^{-2}=\sum_{m\ge0}(m+1)z^m$ and $m+1\le2^m$ give the cellwise polynomial approximation error $b_s^{-2}2^{-L}$. The weight in a Gram entry is the constant product of two residue factors. The weight in an anchor entry is the residue factor times $t$. Both weights are integrable on $[0,1]$ and bounded by $1$ in absolute value. The [weighted quadrature error theorem](lean:D5/S3/Observer/Hilbert/NymanDyadicQuadrature.dyadic_weighted_prefix_error) applies to any real weights that are interval-integrable and bounded by $1$ in absolute value almost everywhere on each cell. It bounds the cumulative error over $1\le j<2^L$ by $\frac89(1-2^{-L})2^{-L}$.
+
+For the omitted cells $j\ge2^L$, telescoping the cell masses $1/[j(j+1)]$ bounds the tail by $2^{-L}$. Adding the two bounds gives the entrywise error budget $\varepsilon=2^{1-L}$ for $\widehat A,\widehat q$.
 
 Each integrated polynomial is rational in $j$ with degree at most $D=2L+3$. The residue factor in a Gram entry has period $\operatorname{lcm}(k,l)\le K^2$, and the anchor factor has period $k$. For a single residue class, let $F(i)$ be the polynomial evaluated at the $i$th term of the arithmetic progression, indexed from $0$. With the forward difference $\Delta F(i)=F(i+1)-F(i)$, the exact sum is
 

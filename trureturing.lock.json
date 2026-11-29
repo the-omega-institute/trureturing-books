@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "aa6a2c6227ba0f670c03c7f8073c4e0d7fdc2770",
-  "pinned_at": "2026-11-29T16:55:11Z",
+  "commit": "83a9b7d1a7fa6d503879bab66d2510a635938ff9",
+  "pinned_at": "2026-11-29T17:34:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14256,6 +14256,19 @@
       "statement_id": "sha256:d482a2fc0f3f22eaf7bb8908e49ce75c11fe75eb2d0060168a44dd94d565d390",
       "line": 121,
       "signature": "theorem nyman_beurling_finite_gram_distance (N : ℕ) : (shell N).starProjection = (synthesis N).comp ((moorePenroseInverse (gramOperator N)).toContinuousLinearMap.comp (synthesis N).adjoint) ∧ (distance N ^ 2 : ℂ) = 1 - inner ℂ (correlations N) (moorePenroseInverse (gramOperator N) (correlations N)) ∧ ∀ G : EuclideanSpace ℂ (Fin N) ≃ₗ[ℂ] EuclideanSpace ℂ (Fin N), G.toLinearMap = gramOperator N → (distance N ^ 2 : ℂ) = 1 - inner ℂ (correlations N) (G.symm (correlations N))"
+    },
+    "D5/S3/Observer/Hilbert/NymanDyadicQuadrature.dyadic_weighted_prefix_error": {
+      "module": "D5/S3/Observer/Hilbert/NymanDyadicQuadrature",
+      "name": "D5.S3.Observer.Hilbert.NymanDyadicQuadrature.dyadic_weighted_prefix_error",
+      "kind": "theorem",
+      "statement_id": "sha256:ab63fbffec83e83ccd64468fb3deabc4eef7161e0df381462ebb6aa01acd0312",
+      "line": 163,
+      "signature": "theorem dyadic_weighted_prefix_error (L : ℕ) (w : ℕ → ℝ → ℝ) (hw : ∀ j ∈ Finset.Ico 1 (2^L), IntervalIntegrable (w j) volume 0 1) (hwNorm : ∀ j ∈ Finset.Ico 1 (2^L), ∀ᵐ t ∂volume, t ∈ Ioc (0 : ℝ) 1 → |w j t| ≤ 1) : |weightedPrefix L w - dyadicQuadrature L w| ≤ (8 / 9 : ℝ) * (1 - (1 / 2 : ℝ)^L) * (1 / 2 : ℝ)^L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/Hilbert/NymanGramLower.synthesis_weighted_gram_lower": {
       "module": "D5/S3/Observer/Hilbert/NymanGramLower",
