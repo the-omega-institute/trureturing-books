@@ -566,6 +566,29 @@ The exact enumeration uses $c=0,1,2$ and the four orthogonal orbits of $\ell$. T
 | Norm $1$ | 384 | 2,240 | 0 |
 | Norm $2$ | 384 | 0 | 2,240 |
 
+At agreement cap $41$, a design of $133$ readings with four unshifted readings and one nonzero isotropic shift can attain distance $92$. The remaining $128$ shifts have nonzero norm. Summing agreements over the $48$ nonisotropic fields gives $128\cdot15+18=1938>48\cdot40$, so distance $93$ is impossible.
+
+Let $d_x=41-A_x$, where $A_x$ counts agreements between field $x$ and zero. The deficits on nonisotropic fields sum to $30$. For shift multiplicities $k_p$, let $\ell=\sum_p k_p p$ and $Q(x)=\sum_p k_p(x\cdot p)^2$. On these fields, $d_x\equiv2+Q(x)+q(x)x\cdot\ell\pmod 3$. Signed coordinate permutations take $\ell$ to the representative with its first $w$ entries equal to one and the rest zero. Enumerate the $3^{10}$ quadratic forms and retain least-residue vectors of sum $24,27,30$. Add respectively two, one or zero increments of $3$, allowing both increments at the same coordinate. For each deficit vector, subtract the single isotropic shift's contribution from $41-d_x$, use the incidence matrix above to recover the remaining multiplicities, and check all phase comparisons.
+
+| $w$ | Deficit vectors | Multisets passing all phase comparisons |
+| ---: | ---: | ---: |
+| 0 | 163,296 | 0 |
+| 1 | 670 | 24 |
+| 2 | 670 | 24 |
+| 3 | 7,098 | 18 |
+| 4 | 670 | 24 |
+
+Each row fixes one first-moment representative. At zero first moment, exact inversion excludes every integer reconstruction. In the other rows, every integer reconstruction is nonnegative and meets the cap on the isotropic fields. Counting the $2^w\binom4w$ moments of each support size gives exactly $1728$ unordered shift multisets of distance $92$.
+
+For one such design, use four zero shifts, one copy of $1220$, two copies of each nonisotropic shift below, and three copies of every other nonisotropic shift. Four-digit strings give coordinates in $\mathbb F_3^4$.
+
+~~~text
+0001 0002 0120 0210 0220 1000 1010 1100
+1121 1212 1221 1222 2020 2111 2112 2200
+~~~
+
+Exactly $29$ nonzero fields lie at distance $92$. The design decides flat liftability after any $45$ phase substitutions. An ambiguous record at $46$ substitutions takes $46$ of the differing positions from each of zero and a nearest field. With the Yukawa spectra and left singular lines in §9.2 fixed, zero and $(1,1,1,0)$ have the same unshifted phase and local operator dimensions. Their flat $\mathbb Z_9$ lift counts are $81$ and $0$, respectively. The shifted readings supply the global information needed to decide liftability. [Incidence inversion and the cap-$40$ obstruction](https://github.com/the-omega-institute/trureturing-books/issues/1938#issuecomment-7256370873) · [Even highest-weight operator counts](https://github.com/the-omega-institute/trureturing-books/pull/2273) · [Mixed-parity operator counts](https://github.com/the-omega-institute/trureturing-books/pull/2290)
+
 Which controls give the best chance of guessing the full obstruction? Give the $3^r$ obstructions equal prior probabilities, where $r=\dim W$. A decoder can guess one obstruction correctly per distinct phase word, so its optimal success rate is the number of distinct words divided by $3^r$. Write $n=\dim U$, $R=K\cap U$, $\rho=\dim R$ and $m=\dim K-\rho$. Fixing the linear reading $\lambda=B(x,-)|_U$ leaves an affine coset of $K$. If $\lambda$ is nonzero on $R$, moving along the radical cycles the quadratic reading through all three values equally often. Otherwise, completing the square leaves a nondegenerate form of rank $m$, which takes $\min(3,1+m)$ values. Thus there are exactly $3(3^n-3^{n-\rho})+3^{n-\rho}\min(3,1+m)$ distinct words.
 
 With one independent direction missing, an anisotropic invisible line gives optimal full recovery probability $2/3$ and still permits the correct lift decision on every background. An isotropic invisible line raises the optimal full recovery probability to $7/9$, while a nonzero obstruction on that line is indistinguishable from zero. On the triple lens sum, the control planes $e_1^\perp$ and $(1,1,1)^\perp$ give respectively $18$ and $21$ distinct words for the $27$ obstructions. [Phase-word multiplicities and optimal guessing](https://github.com/the-omega-institute/trureturing-experiments/blob/7b344caa4acc3581fae8d93c2672d4245ccc80b7/experiments/ch39-omega-research/replay/ch39-triality-flat-lift.md#ambiguity-of-a-restricted-reading)
