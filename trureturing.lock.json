@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6cd07345a47c9e56e998c8b8a4a4d53d693a1848",
-  "pinned_at": "2026-11-29T08:49:14Z",
+  "commit": "22aae068d4fe190f6b27f00688ac19cda5141013",
+  "pinned_at": "2026-11-29T13:04:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1182,7 +1182,12 @@
       "kind": "theorem",
       "statement_id": "sha256:aaf6e407a8696d8b3896181ab4a952aa36aef102dc4cd4457da7ed3e617e7ed5",
       "line": 187,
-      "signature": "theorem pairSum_le_of_bounded_discrepancy (S : Spectrum) {D : ℝ} (hcount : ∀ᶠ Y : ℝ in atTop, |(S.N Y : ℝ) - mainTerm Y| ≤ D) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ Y : ℝ in atTop, ∀ t : ℝ, pairSum S Y t ≤ (2 * Real.pi * c ^ 2 + ε) * (Y * Real.log Y ^ 2)"
+      "signature": "theorem pairSum_le_of_bounded_discrepancy (S : Spectrum) {D : ℝ} (hcount : ∀ᶠ Y : ℝ in atTop, |(S.N Y : ℝ) - mainTerm Y| ≤ D) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ Y : ℝ in atTop, ∀ t : ℝ, pairSum S Y t ≤ (2 * Real.pi * c ^ 2 + ε) * (Y * Real.log Y ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Oscillation/MontgomeryMatchingCap.spectrum_matching_defect": {
       "module": "D5/S3/Analytic/Oscillation/MontgomeryMatchingCap",
@@ -1190,7 +1195,12 @@
       "kind": "theorem",
       "statement_id": "sha256:70e9565d09cef1737b811736851f7f65559e1bd1aafdb2357ee9477340a8fc83",
       "line": 292,
-      "signature": "theorem spectrum_matching_defect {S : Spectrum} {P : Type*} {H t : ℝ} (M : MatchingData (Σ j : S.index, Fin (S.mult j)) P (CutDensity.copies (S.cut H) S.mult) (fun p => S.gamma p.1)) : (4 / 13 : ℝ) * ∑ p ∈ M.pairs, (localCopies (CutDensity.copies (S.cut H) S.mult) (fun q => S.gamma q.1) (M.left p)).card * phaseResidual (t * S.gamma (M.left p).1) (t * S.gamma (M.right p).1) ≤ pairSum S H 0 - pairSum S H t"
+      "signature": "theorem spectrum_matching_defect {S : Spectrum} {P : Type*} {H t : ℝ} (M : MatchingData (Σ j : S.index, Fin (S.mult j)) P (CutDensity.copies (S.cut H) S.mult) (fun p => S.gamma p.1)) : (4 / 13 : ℝ) * ∑ p ∈ M.pairs, (localCopies (CutDensity.copies (S.cut H) S.mult) (fun q => S.gamma q.1) (M.left p)).card * phaseResidual (t * S.gamma (M.left p).1) (t * S.gamma (M.right p).1) ≤ pairSum S H 0 - pairSum S H t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Oscillation/MontgomeryMatchingCap.strict_normalized_cap_of_matching": {
       "module": "D5/S3/Analytic/Oscillation/MontgomeryMatchingCap",
@@ -1198,7 +1208,12 @@
       "kind": "theorem",
       "statement_id": "sha256:70e9565d09cef1737b811736851f7f65559e1bd1aafdb2357ee9477340a8fc83",
       "line": 302,
-      "signature": "theorem strict_normalized_cap_of_matching {S : Spectrum} {P : Type*} {H t κ η c₁ c₂ c₃ : ℝ} (M : MatchingData (Σ j : S.index, Fin (S.mult j)) P (CutDensity.copies (S.cut H) S.mult) (fun p => S.gamma p.1)) (hH : 1 < H) (hc₂ : 0 ≤ c₂) (hc₃ : 0 ≤ c₃) (hpairs : c₁ * H * Real.log H ≤ (M.pairs.card : ℝ)) (hres : ∀ p ∈ M.pairs, c₂ ≤ phaseResidual (t * S.gamma (M.left p).1) (t * S.gamma (M.right p).1)) (hhood : ∀ p ∈ M.pairs, c₃ * Real.log H ≤ (localCopies (CutDensity.copies (S.cut H) S.mult) (fun q => S.gamma q.1) (M.left p)).card) (hbase : pairSum S H 0 ≤ (κ - η + 4 * c₁ * c₂ * c₃ / 13) * (H * Real."
+      "signature": "theorem strict_normalized_cap_of_matching {S : Spectrum} {P : Type*} {H t κ η c₁ c₂ c₃ : ℝ} (M : MatchingData (Σ j : S.index, Fin (S.mult j)) P (CutDensity.copies (S.cut H) S.mult) (fun p => S.gamma p.1)) (hH : 1 < H) (hc₂ : 0 ≤ c₂) (hc₃ : 0 ≤ c₃) (hpairs : c₁ * H * Real.log H ≤ (M.pairs.card : ℝ)) (hres : ∀ p ∈ M.pairs, c₂ ≤ phaseResidual (t * S.gamma (M.left p).1) (t * S.gamma (M.right p).1)) (hhood : ∀ p ∈ M.pairs, c₃ * Real.log H ≤ (localCopies (CutDensity.copies (S.cut H) S.mult) (fun q => S.gamma q.1) (M.left p)).card) (hbase : pairSum S H 0 ≤ (κ - η + 4 * c₁ * c₂ * c₃ / 13) * (H * Real.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Oscillation/MontgomerySublogCount.pairSum_le_of_sublog_discrepancy": {
       "module": "D5/S3/Analytic/Oscillation/MontgomerySublogCount",
@@ -1206,7 +1221,12 @@
       "kind": "theorem",
       "statement_id": "sha256:56d9c71357ef6b056e68314d6ab9c650bb47b661d2a4b2fd8763fccb3ec39446",
       "line": 70,
-      "signature": "theorem pairSum_le_of_sublog_discrepancy (S : Spectrum) (err : Tendsto (fun Y : ℝ => ((S.N Y : ℝ) - countMain C Y) / Real.log Y) atTop (𝓝 0)) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ Y : ℝ in atTop, ∀ t : ℝ, |pairSum S Y t| ≤ (2 * Real.pi * c ^ 2 + ε) * (Y * Real.log Y ^ 2)"
+      "signature": "theorem pairSum_le_of_sublog_discrepancy (S : Spectrum) (err : Tendsto (fun Y : ℝ => ((S.N Y : ℝ) - countMain C Y) / Real.log Y) atTop (𝓝 0)) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ Y : ℝ in atTop, ∀ t : ℝ, |pairSum S Y t| ≤ (2 * Real.pi * c ^ 2 + ε) * (Y * Real.log Y ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Oscillation/SpectrumCommensurateAlignment.exists_logarithmic_full_alignment": {
       "module": "D5/S3/Analytic/Oscillation/SpectrumCommensurateAlignment",
@@ -1747,7 +1767,12 @@
       "kind": "theorem",
       "statement_id": "sha256:50b42f48509819883d63e8e090b8dec9a3b66ff4511e85ac1126c1bdecbf9137",
       "line": 816,
-      "signature": "theorem exists_chordal_banach_gain_lower_four (ε : ℝ) (hε : 0 < ε) : ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V), G.IsChordal ∧ G.Connected ∧ ∃ (E : Type) (N : NormedAddCommGroup E) (S : @NormedSpace ℝ E _ N.toSeminormedAddCommGroup), letI"
+      "signature": "theorem exists_chordal_banach_gain_lower_four (ε : ℝ) (hε : 0 < ε) : ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V), G.IsChordal ∧ G.Connected ∧ ∃ (E : Type) (N : NormedAddCommGroup E) (S : @NormedSpace ℝ E _ N.toSeminormedAddCommGroup), letI",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Combinatorics/Graph/Chordal/ChordalUniversalLowerBound.not_subtwo_universal_chordal": {
       "module": "D5/S3/Combinatorics/Graph/Chordal/ChordalUniversalLowerBound",
@@ -2076,7 +2101,7 @@
       "name": "ChordalL1.l1_uniform_jung_exact",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 645,
+      "line": 570,
       "signature": "theorem l1_uniform_jung_exact (m k : ℕ) (hm : 0 < m) (hmk : 2 * m ≤ k) (hk : k ≤ 2 * m + 1) (C : ℝ) : (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (s : Finset (Lp ℝ 1 μ)), s.card ≤ k → (∀ a ∈ s, ∀ b ∈ s, ‖a - b‖ ≤ 1) → ∃ c : Lp ℝ 1 μ, ∀ a ∈ s, ‖a - c‖ ≤ C) ↔ 1 - 1 / (2 * (m : ℝ)) ≤ C",
       "axioms": [
         "Classical.choice",
@@ -2089,7 +2114,7 @@
       "name": "FiveLaneRouting.BinaryStaircase.exact_graph_envelope_costs",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 943,
+      "line": 868,
       "signature": "theorem exact_graph_envelope_costs : (∃ c, GraphEnvelope c ∧ totalCost c = 16 / 15) ∧ (∀ c, GraphEnvelope c → 16 / 15 ≤ totalCost c) ∧ (∃ c, GraphLinearEnvelope c ∧ totalCost c = 32 / 25) ∧ ∀ c, GraphLinearEnvelope c → 32 / 25 ≤ totalCost c",
       "axioms": [
         "Classical.choice",
@@ -2102,7 +2127,7 @@
       "name": "Omega.PureThreeTree.banach_causal_limit_for_build",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 908,
+      "line": 833,
       "signature": "theorem banach_causal_limit_for_build (R : ℝ) (hR : 0 ≤ R) : (∀ (m : ℕ) (b : StackedTriangleCurvature.Build m) (ε : ℝ), 0 < ε → BuildBanachFeasible.{0} b (R + ε)) ↔ (∀ n : ℕ, ∀ ε : ℝ, 0 < ε → CausalFeasible n (R + ε))",
       "axioms": [
         "Classical.choice",
@@ -2115,7 +2140,7 @@
       "name": "Omega.PureThreeTree.banach_of_causal_for_build",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 929,
+      "line": 854,
       "signature": "theorem banach_of_causal_for_build {m : ℕ} (b : StackedTriangleCurvature.Build m) {R : ℝ} (h : CausalFeasible m R) {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (g : StackedTriangleCurvature.Vertex m → StackedTriangleCurvature.Vertex m → E) (hg : ∀ x y, g y x = -g x y) (ht : ∀ x y z, b.graph.Adj x y → b.graph.Adj y z → b.graph.Adj x z → ‖g x y + g y z - g x z‖ ≤ 1) : ∃ p : StackedTriangleCurvature.Vertex m → E, ∀ x y, b.graph.Adj x y → ‖g x y - (p y - p x)‖ ≤ R",
       "axioms": [
         "Classical.choice",
@@ -2128,7 +2153,7 @@
       "name": "Omega.PureThreeTree.banach_to_causal",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 923,
+      "line": 848,
       "signature": "theorem banach_to_causal {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 < ε) (hk : 0 < k) (h : BanachFeasible.{0} n k R) : CausalFeasible n ((R + ε) + 2 * (R + ε) / (k : ℝ))",
       "axioms": [
         "Classical.choice",
@@ -2141,7 +2166,7 @@
       "name": "Omega.RollingCliques.SpanOne.exists_potential",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 845,
+      "line": 770,
       "signature": "theorem exists_potential (g : Vertex M n k hM → Vertex M n k hM → E) (ε : ℝ) (hε : 0 ≤ ε) (hrev : ∀ u v, g v u = -g u v) (htri : ∀ u v z, (graph M n k hM).Adj u v → (graph M n k hM).Adj v z → (graph M n k hM).Adj u z → ‖g u v + g v z - g u z‖ ≤ ε) : ∃ φ : Vertex M n k hM → E, ∀ u v, (graph M n k hM).Adj u v → ‖g u v - (φ v - φ u)‖ ≤ (2 - 2 / (M : ℝ)^2) * ε",
       "axioms": [
         "Classical.choice",
@@ -2154,7 +2179,7 @@
       "name": "Omega.RollingCliques.SpanOne.uniform_l1_exact",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 855,
+      "line": 780,
       "signature": "theorem uniform_l1_exact (M : ℕ) (hM : 2 ≤ M) (heven : Even M) (C : ℝ) : IsUniformL1Bound M hM C ↔ 2 - 2 / (M : ℝ)^2 ≤ C",
       "axioms": [
         "Classical.choice",
@@ -2167,7 +2192,7 @@
       "name": "SimpleGraph.BanachPathPower.hilbert_powerPath_uniform_lower",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 569,
+      "line": 509,
       "signature": "theorem hilbert_powerPath_uniform_lower {k : ℕ} (hk : 0 < k) {C : ℝ} (hC : 0 ≤ C) (hfit : ∀ n, PairRetention.Upper (pathPower n k) (EuclideanSpace ℝ (Fin k)) C) : Real.sqrt (2 - 2 / (k : ℝ)) ≤ C",
       "axioms": [
         "Classical.choice",
@@ -2180,7 +2205,7 @@
       "name": "SimpleGraph.BanachPathPower.l1_even_powerPath_exact",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 578,
+      "line": 517,
       "signature": "theorem l1_even_powerPath_exact (m : ℕ) (hm : 0 < m) (C : ℝ) : (0 ≤ C ∧ ∀ n, PairRetention.Upper (pathPower n (2 * m)) (PiLp 1 (fun _ : ChordalL1.BalancedCutCoordinate m => ℝ)) C) ↔ 2 - 2 / (2 * (m : ℝ)) ≤ C",
       "axioms": [
         "Classical.choice",
@@ -2193,7 +2218,7 @@
       "name": "SimpleGraph.BanachPathPower.not_subtwo_finite_group",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 633,
+      "line": 558,
       "signature": "theorem not_subtwo_finite_group : ¬ subtwo_finite_group_claim",
       "axioms": [
         "Classical.choice",
@@ -2206,7 +2231,7 @@
       "name": "SimpleGraph.BanachPathPower.path104_l1_three_lower",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 867,
+      "line": 792,
       "signature": "theorem path104_l1_three_lower {C : ℝ} (hfit : PairRetention.Upper (pathPower 104 4) (PiLp 1 (fun _ : Fin 3 => ℝ)) C) : (75 : ℝ) / 53 ≤ C ∧ Real.sqrt 2 < (75 : ℝ) / 53",
       "axioms": [
         "Classical.choice",
@@ -2219,7 +2244,7 @@
       "name": "SimpleGraph.BanachPathPower.pathPower_group_exact_strata",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 330,
+      "line": 328,
       "signature": "theorem pathPower_group_exact_strata (k : ℕ) (hk : 1 ≤ k) (C : ℝ) : GroupUniformBound k C ↔ (if k = 1 then 0 else if k = 2 then 1 else 2) ≤ C",
       "axioms": [
         "Classical.choice",
@@ -2232,7 +2257,7 @@
       "name": "SimpleGraph.BanachPathPower.pathPower_width_three_cyclic_exact",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 412,
+      "line": 392,
       "signature": "theorem pathPower_width_three_cyclic_exact {n : ℕ} (hn : 14 ≤ n) : letI",
       "axioms": [
         "Classical.choice",
@@ -2245,7 +2270,7 @@
       "name": "SimpleGraph.BanachPathPower.powerPath_uniform_ge_doubled_radius",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 528,
+      "line": 498,
       "signature": "theorem powerPath_uniform_ge_doubled_radius {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {k : ℕ} (hk : 0 < k) {C r : ℝ} (hC : 0 ≤ C) (hfit : ∀ n, PairRetention.Upper (pathPower n k) E C) (x : Fin k → E) (hd : ∀ a b, ‖x a - x b‖ ≤ 1) (hr : ∀ y : E, ∃ a, r ≤ ‖(2 : ℝ) • x a - y‖) : r ≤ C",
       "axioms": [
         "Classical.choice",
@@ -2258,7 +2283,7 @@
       "name": "SimpleGraph.BanachPathPower.split_clique_four_group_witness",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 601,
+      "line": 526,
       "signature": "theorem split_clique_four_group_witness : letI",
       "axioms": [
         "Classical.choice",
@@ -2271,7 +2296,7 @@
       "name": "SimpleGraph.CliqueTreeBanachOverlap.cliqueTree_banach_two",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 831,
+      "line": 756,
       "signature": "theorem cliqueTree_banach_two [Finite V] [Finite I] (hK : IsCliqueTree T G K) (r : I) (hsep : ∀ a, a ≠ r → Allowed K r (rootParent hK.isTree r) a) (g : V → V → E) (ε : ℝ) (hε : 0 ≤ ε) (hrev : ∀ i j, g j i = -g i j) (htri : TriangleFlat G g ε) : ∃ φ : V → E, ∀ u v, G.Adj u v → ‖g u v - (φ v - φ u)‖ ≤ 2 * ε",
       "axioms": [
         "Classical.choice",
@@ -2284,7 +2309,7 @@
       "name": "SimpleGraph.CliqueTreeGroupSeparator.cliqueTree_separator_group_potential",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 684,
+      "line": 609,
       "signature": "theorem cliqueTree_separator_group_potential [Finite V] (hK : IsCliqueTree T G K) (hs : ∀ a b, T.Adj a b → (K a ∩ K b).Nonempty) (s : ℕ) (hsep : ∀ a b, T.Adj a b → (K a ∩ K b).ncard ≤ s) (g : V → V → H) (δ : ℝ) (hδ : 0 ≤ δ) (hrev : ∀ x y, G.Adj x y → g y x = (g x y)⁻¹) (htri : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z → Dist.dist (g x y * g y z) (g x z) ≤ δ) : ∃ φ : V → H, ∀ x y, G.Adj x y → Dist.dist (g x y) ((φ x)⁻¹ * φ y) ≤ (max 1 s : ℕ) * δ",
       "axioms": [
         "Classical.choice",
@@ -2297,7 +2322,7 @@
       "name": "SimpleGraph.CliqueTreeL1Separator.cliqueTree_l1_separator_potential",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 744,
+      "line": 669,
       "signature": "theorem cliqueTree_l1_separator_potential [Finite V] [Finite I] (hK : IsCliqueTree T G K) (q : ℕ) (hq : q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5) (hsep : ∀ a b, T.Adj a b → (K a ∩ K b).ncard ≤ q) (g : V → V → Lp ℝ 1 μ) (ε : ℝ) (hε : 0 ≤ ε) (hrev : ∀ i j, g j i = -g i j) (htri : TriangleFlat G g ε) : ∃ φ : V → Lp ℝ 1 μ, ∀ u v, G.Adj u v → ‖g u v - (φ v - φ u)‖ ≤ coefficient q * ε",
       "axioms": [
         "Classical.choice",
@@ -2310,7 +2335,7 @@
       "name": "SimpleGraph.GainReduction.finite_modulus_decides_abelian_reconstruction",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 64,
+      "line": 71,
       "signature": "theorem finite_modulus_decides_abelian_reconstruction [Finite V] [LinearOrder V] (hG : G.IsChordal) (hTG : T ≤ G) (hT : T.IsTree) {k q : ℕ} (hq : 3 * k + 1 < q) : Reconstructs G (fun v w => reduce q (canonical G T v w)) (reduce q '' defects G (canonical G T)) k ↔ ∀ (A : Type u) [AddCommGroup A] (g : V → V → A) (U : Set A), (∀ v w, G.Adj v w → g w v = -g v w) → defects G g ⊆ U → Reconstructs G g U k",
       "axioms": [
         "Classical.choice",
@@ -2323,7 +2348,7 @@
       "name": "SimpleGraph.IsChordal.closed_walk_triangle_factors",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 227,
+      "line": 225,
       "signature": "theorem IsChordal.closed_walk_triangle_factors [Finite V] (hG : G.IsChordal) (g : V → V → H) (hrev : ∀ a b, G.Adj a b → g b a = (g a b)⁻¹) {a : V} (p : G.Walk a a) : ∃ l : List H, l.length ≤ p.length - 2 ∧ l.prod = p.gain g ∧ ∀ y ∈ l, ∃ (a b c : V) (q : H), G.Adj a b ∧ G.Adj b c ∧ G.Adj c a ∧ y = q * (g a b * g b c * g c a) * q⁻¹",
       "axioms": [
         "Classical.choice",
@@ -2336,7 +2361,7 @@
       "name": "SimpleGraph.IsChordal.exists_clique_five_group_gain_potential",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 148,
+      "line": 155,
       "signature": "theorem IsChordal.exists_clique_five_group_gain_potential [Finite V] (hG : G.IsChordal) (hclique : ∀ s : Finset V, G.IsClique (s : Set V) → s.card ≤ 5) (g : V → V → H) {ε : ℝ} (hε : 0 ≤ ε) (hrev : ∀ x y, G.Adj x y → g y x = (g x y)⁻¹) (htri : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z → Dist.dist (g x y * g y z) (g x z) ≤ ε) : ∃ φ : V → H, ∀ x y, G.Adj x y → Dist.dist (g x y) ((φ x)⁻¹ * φ y) ≤ 3 * ε",
       "axioms": [
         "Classical.choice",
@@ -2349,7 +2374,7 @@
       "name": "SimpleGraph.IsChordal.exists_clique_four_group_gain_potential",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 129,
+      "line": 136,
       "signature": "theorem IsChordal.exists_clique_four_group_gain_potential [Finite V] (hG : G.IsChordal) (hclique : ∀ s : Finset V, G.IsClique (s : Set V) → s.card ≤ 4) (g : V → V → H) {ε : ℝ} (hε : 0 ≤ ε) (hrev : ∀ x y, G.Adj x y → g y x = (g x y)⁻¹) (htri : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z → Dist.dist (g x y * g y z) (g x z) ≤ ε) : ∃ φ : V → H, ∀ x y, G.Adj x y → Dist.dist (g x y) ((φ x)⁻¹ * φ y) ≤ 2 * ε",
       "axioms": [
         "Classical.choice",
@@ -2362,7 +2387,7 @@
       "name": "SimpleGraph.IsChordal.exists_clique_number_group_gain_potential",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 782,
+      "line": 707,
       "signature": "theorem IsChordal.exists_clique_number_group_gain_potential [Finite V] (hG : G.IsChordal) (k : ℕ) (hk : ∀ s : Finset V, G.IsClique (s : Set V) → s.card ≤ k) (g : V → V → H) (ε : ℝ) (hε : 0 ≤ ε) (hr : ∀ a b, G.Adj a b → g b a = (g a b)⁻¹) (ht : ∀ a b c, G.Adj a b → G.Adj b c → G.Adj a c → Dist.dist (g a b * g b c) (g a c) ≤ ε) : ∃ p : V → H, ∀ a b, G.Adj a b → Dist.dist (g a b) ((p a)⁻¹ * p b) ≤ ((k - 1 : ℕ) : ℝ) * ε",
       "axioms": [
         "Classical.choice",
@@ -2375,7 +2400,7 @@
       "name": "SimpleGraph.IsChordal.exists_hilbert_jung_gain_potential",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 272,
+      "line": 270,
       "signature": "theorem IsChordal.exists_hilbert_jung_gain_potential {V : Type u} [Finite V] {G : SimpleGraph V} (hG : G.IsChordal) (k : ℕ) (hk : 1 ≤ k) (hclique : ∀ s : Finset V, G.IsClique (s : Set V) → s.card ≤ k + 1) {E : Type v} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (g : V → V → E) (ε : ℝ) (hε : 0 ≤ ε) (hrev : ∀ i j, g j i = -g i j) (htri : ∀ i j l, G.Adj i j → G.Adj j l → G.Adj i l → ‖g i j + g j l - g i l‖ ≤ ε) : ∃ φ : V → E, ∀ u v, G.Adj u v → ‖g u v - (φ v - φ u)‖ ≤ (Real.sqrt (((k : ℝ) - 1) / (2 * k)) / (1 - Real.sqrt (((k : ℝ) - 1) / (2 * k)))) * ε",
       "axioms": [
         "Classical.choice",
@@ -2388,7 +2413,7 @@
       "name": "SimpleGraph.IsChordal.exists_l1_jung_gain_potential",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 372,
+      "line": 370,
       "signature": "theorem IsChordal.exists_l1_jung_gain_potential [Finite V] (hG : G.IsChordal) (m : ℕ) (hm : 1 ≤ m) (hclique : ∀ s : Finset V, G.IsClique (s : Set V) → s.card ≤ 2 * m + 2) (g : V → V → Lp ℝ 1 μ) (ε : ℝ) (hε : 0 ≤ ε) (hrev : ∀ i j, g j i = -g i j) (htri : ∀ i j l, G.Adj i j → G.Adj j l → G.Adj i l → ‖g i j + g j l - g i l‖ ≤ ε) : ∃ φ : V → Lp ℝ 1 μ, ∀ u v, G.Adj u v → ‖g u v - (φ v - φ u)‖ ≤ (2 * (m : ℝ) - 1) * ε",
       "axioms": [
         "Classical.choice",
@@ -2401,7 +2426,7 @@
       "name": "SimpleGraph.IsChordal.exists_radius_approximate_gain_potential",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 255,
+      "line": 253,
       "signature": "theorem IsChordal.exists_radius_approximate_gain_potential [Finite V] (hG : G.IsChordal) (hconn : G.Connected) (o : V) (r : ℕ) (hrad : ∀ a, G.dist o a ≤ r) (g : V → V → H) {ε : ℝ} (hε : 0 ≤ ε) (hrev : ∀ a b, G.Adj a b → g b a = (g a b)⁻¹) (htri : ∀ a b c, G.Adj a b → G.Adj b c → G.Adj a c → Dist.dist (g a b * g b c) (g a c) ≤ ε) : ∃ φ : V → H, ∀ a b, G.Adj a b → Dist.dist (g a b) ((φ a)⁻¹ * φ b) ≤ (2 * (r : ℝ) - 1) * ε",
       "axioms": [
         "Classical.choice",
@@ -2414,7 +2439,7 @@
       "name": "SimpleGraph.IsChordal.exists_tree_spanner_approximate_gain_potential",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 241,
+      "line": 239,
       "signature": "theorem IsChordal.exists_tree_spanner_approximate_gain_potential [Finite V] (hG : G.IsChordal) {T : SimpleGraph V} (hTG : T ≤ G) (hT : T.IsTree) (t : ℕ) (hstretch : ∀ a b, G.Adj a b → T.dist a b ≤ t) (g : V → V → H) {ε : ℝ} (hε : 0 ≤ ε) (hrev : ∀ a b, G.Adj a b → g b a = (g a b)⁻¹) (htri : ∀ a b c, G.Adj a b → G.Adj b c → G.Adj a c → Dist.dist (g a b * g b c) (g a c) ≤ ε) : ∃ φ : V → H, ∀ a b, G.Adj a b → Dist.dist (g a b) ((φ a)⁻¹ * φ b) ≤ ((t : ℝ) - 1) * ε",
       "axioms": [
         "Classical.choice",
@@ -2427,7 +2452,7 @@
       "name": "SimpleGraph.IsChordal.group_coefficient_integral",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 403,
+      "line": 383,
       "signature": "theorem IsChordal.group_coefficient_integral {V : Type*} [Finite V] [LinearOrder V] {G : SimpleGraph V} (hG : G.IsChordal) (hconn : G.Connected) : ∃ k : ℕ, k ≤ 4 ∧ ∀ C : ℝ, GroupCoefficient.Admissible G C ↔ (k : ℝ) ≤ C",
       "axioms": [
         "Classical.choice",
@@ -2440,7 +2465,7 @@
       "name": "SimpleGraph.IsChordal.scalar_circumference_exact",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 173,
+      "line": 171,
       "signature": "theorem IsChordal.scalar_circumference_exact [Finite V] (hG : G.IsChordal) {L : ℕ} (hL : ∀ (a : V) (c : G.Walk a a), c.IsCycle → c.length ≤ L) (hmax : ∃ (a : V) (c : G.Walk a a), c.IsCycle ∧ c.length = L) : (∀ g : V → V → ℝ, (∀ a b, G.Adj a b → g b a = -g a b) → (∀ a b c, G.Adj a b → G.Adj b c → G.Adj a c → |g a b + g b c - g a c| ≤ 1) → ∃ φ : V → ℝ, ∀ a b, G.Adj a b → |g a b - (φ b - φ a)| ≤ 1 - 2 / (L : ℝ)) ∧ ∃ g : V → V → ℝ, (∀ a b, g b a = -g a b) ∧ (∀ a b c, |g a b + g b c - g a c| ≤ 1) ∧ ∀ φ : V → ℝ, ∃ a b, G.Adj a b ∧ 1 - 2 / (L : ℝ) ≤ |g a b - (φ b - φ a)|",
       "axioms": [
         "Classical.choice",
@@ -2453,7 +2478,7 @@
       "name": "SimpleGraph.IsTree.exists_ancestor_banach_gain_potential",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 111,
+      "line": 118,
       "signature": "theorem IsTree.exists_ancestor_banach_gain_potential {S : SimpleGraph V} (hS : S.IsTree) (root : V) {k : ℕ} (hk : 0 < k) (g : V → V → E) (ε : ℝ) (hε : 0 ≤ ε) (hrev : ∀ v w, g w v = -g v w) (htri : ∀ v w x, ((RootedAncestors.ofTree hS root).graph k).Adj v w → ((RootedAncestors.ofTree hS root).graph k).Adj w x → ((RootedAncestors.ofTree hS root).graph k).Adj v x → ‖g v w + g w x - g v x‖ ≤ ε) : ∃ p : V → E, ∀ v w, ((RootedAncestors.ofTree hS root).graph k).Adj v w → ‖g v w - (p w - p v)‖ ≤ (2 - 2 / (k : ℝ)) * ε",
       "axioms": [
         "Classical.choice",
@@ -2466,7 +2491,7 @@
       "name": "SimpleGraph.PairRetention.family_exact",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 503,
+      "line": 473,
       "signature": "theorem family_exact (m n D : ℕ) (hm : 3 ≤ m) (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E] (C : ℝ) : Upper (family m n D).graph E C ↔ 1 - 2 / ((m : ℝ) * (n + 1 : ℝ)^D) ≤ C",
       "axioms": [
         "Classical.choice",
@@ -2479,7 +2504,7 @@
       "name": "SimpleGraph.cliqueTree_height_banach_gain_potential",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 305,
+      "line": 303,
       "signature": "theorem cliqueTree_height_banach_gain_potential {V I E : Type*} [Finite V] [Finite I] [SeminormedAddCommGroup E] [NormedSpace ℝ E] {T : SimpleGraph I} {G : SimpleGraph V} {K : I → Set V} (hK : IsCliqueTree T G K) (hs : ∀ a b, T.Adj a b → (K a ∩ K b).Nonempty) (q : ℕ) (hq : 2 ≤ q) (hsep : ∀ a b, T.Adj a b → (K a ∩ K b).ncard ≤ q) (r : I) (h : ℕ) (hheight : ∀ a, T.dist r a ≤ h) (g : V → V → E) (ε : ℝ) (hε : 0 ≤ ε) (hrev : ∀ i j, g j i = -g i j) (htri : ∀ i j l, G.Adj i j → G.Adj j l → G.Adj i l → ‖g i j + g j l - g i l‖ ≤ ε) : ∃ φ : V → E, ∀ u v, G.Adj u v → ‖g u v - (φ v - φ u)‖ ≤ (((q : ℝ) - 1",
       "axioms": [
         "Classical.choice",
@@ -2492,7 +2517,7 @@
       "name": "SimpleGraph.l1_clique_four_exact",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 443,
+      "line": 423,
       "signature": "theorem l1_clique_four_exact {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [Nontrivial (Lp ℝ 1 μ)] (C : ℝ) : (∀ (n : ℕ) (G : SimpleGraph (Fin (n + 1))), G.IsChordal → (∀ s : Finset (Fin (n + 1)), G.IsClique (s : Set (Fin (n + 1))) → s.card ≤ 4) → ∀ g : Fin (n + 1) → Fin (n + 1) → Lp ℝ 1 μ, (∀ a b, g b a = -g a b) → (∀ a b c, G.Adj a b → G.Adj b c → G.Adj a c → ‖g a b + g b c - g a c‖ ≤ 1) → ∃ p : Fin (n + 1) → Lp ℝ 1 μ, ∀ a b, G.Adj a b → ‖g a b - (p b - p a)‖ ≤ C) ↔ 1 ≤ C",
       "axioms": [
         "Classical.choice",
@@ -2505,7 +2530,7 @@
       "name": "StackedTriangleCurvature.Build.total_order_curvature_stratum",
       "kind": "theorem",
       "statement_id": "sha256:d588a5a3b18083eeee29bf7d09a59cb26595e35b2f0b27ecd2043efa46dddf10",
-      "line": 888,
+      "line": 813,
       "signature": "theorem Build.total_order_curvature_stratum {n : ℕ} (b : Build n) : {x | ∃ g : Vertex n → Vertex n → ℝ, (∀ u v, g v u = -g u v) ∧ b.curvature g = x ∧ ∀ i, |x i| ≤ 1} = convexHull ℝ (Set.range (fun r : Vertex n ↪ ℝ => b.orderCurvature r)) ∧ Nat.card (({x | b.Valid x} : Set (Face n → ℝ)).extremePoints ℝ) = 2 * 3 ^ n ∧ ∀ z : b.EdgeGains, (∀ u, ∑ v, z.val u v = 0) → ∃ r : Vertex n ↪ ℝ, b.triangleFillingNorm z = b.edgePairing z (b.orderGain r) ∧ ∀ s : Vertex n ↪ ℝ, b.edgePairing z (b.orderGain s) ≤ b.edgePairing z (b.orderGain r)",
       "axioms": [
         "Classical.choice",
@@ -2687,7 +2712,7 @@
       "name": "SimpleGraph.CirclePowerPath.admissible_iff_one_le",
       "kind": "theorem",
       "statement_id": "sha256:bf3aab6df7ead4c13a15cba7252f08e531d72ca256af879335a5405485c492f5",
-      "line": 557,
+      "line": 559,
       "signature": "theorem admissible_iff_one_le (C : ℝ) : Admissible C ↔ 1 ≤ C",
       "axioms": [
         "Classical.choice",
@@ -2700,7 +2725,7 @@
       "name": "SimpleGraph.CirclePowerPath.powerPath_circle_coefficient_one",
       "kind": "theorem",
       "statement_id": "sha256:bf3aab6df7ead4c13a15cba7252f08e531d72ca256af879335a5405485c492f5",
-      "line": 320,
+      "line": 322,
       "signature": "theorem powerPath_circle_coefficient_one {n k : ℕ} (g : Fin n → Fin n → U) (hcircle : ∀ i j, (powerPath n k).Adj i j → ∃ t : ℝ, phase t = g i j) (hrev : ∀ i j, (powerPath n k).Adj i j → g j i = (g i j)⁻¹) {δ : ℝ} (hδ : 0 ≤ δ) (htri : TriangleBound (powerPath n k) g δ) : ∃ p : Fin n → U, Fits (powerPath n k) g p δ",
       "axioms": [
         "Classical.choice",
@@ -2713,7 +2738,7 @@
       "name": "SimpleGraph.CirclePowerPath.sharpGain_ambient_lower",
       "kind": "theorem",
       "statement_id": "sha256:bf3aab6df7ead4c13a15cba7252f08e531d72ca256af879335a5405485c492f5",
-      "line": 504,
+      "line": 506,
       "signature": "theorem sharpGain_ambient_lower {L : ℕ} (hL : 0 < L) (p : Fin (2 * L + 2) → U) {E : ℝ} (hfit : Fits (powerPath (2 * L + 2) 2) (sharpGain L) p E) : sharpEpsilon L * L / (L + 1) ≤ E",
       "axioms": [
         "Classical.choice",
@@ -2726,7 +2751,7 @@
       "name": "SimpleGraph.CirclePowerPath.sharpGain_exact_defect",
       "kind": "theorem",
       "statement_id": "sha256:bf3aab6df7ead4c13a15cba7252f08e531d72ca256af879335a5405485c492f5",
-      "line": 515,
+      "line": 517,
       "signature": "theorem sharpGain_exact_defect {L : ℕ} (hL : 0 < L) : TriangleBound (powerPath (2 * L + 2) 2) (sharpGain L) (sharpEpsilon L) ∧ ∃ i j l : Fin (2 * L + 2), (powerPath (2 * L + 2) 2).Adj i j ∧ (powerPath (2 * L + 2) 2).Adj j l ∧ (powerPath (2 * L + 2) 2).Adj i l ∧ roundDist (sharpGain L i j * sharpGain L j l) (sharpGain L i l) = sharpEpsilon L",
       "axioms": [
         "Classical.choice",
@@ -2830,7 +2855,7 @@
       "name": "SimpleGraph.IsChordal.exists_cliqueFive_hilbert_gain_potential",
       "kind": "theorem",
       "statement_id": "sha256:2b6ee1cc3ee0e169555107cb1806afb171e6d682d5bd03e26c089e27db5953d7",
-      "line": 107,
+      "line": 113,
       "signature": "theorem IsChordal.exists_cliqueFive_hilbert_gain_potential (hG : G.IsChordal) (hclique : ∀ c : Finset V, G.IsClique (c : Set V) → c.card ≤ 5) (g : V → V → E) (δ : ℝ) (hδ : 0 ≤ δ) (hrev : Skew g) (htri : ∀ a b c, G.Adj a b → G.Adj b c → G.Adj a c → ‖g a b + g b c - g a c‖ ≤ δ) : ∃ p : V → E, ∀ a b, G.Adj a b → ‖g a b - (p b - p a)‖ ≤ Real.sqrt (10275/4576) * δ",
       "axioms": [
         "Classical.choice",
@@ -2843,7 +2868,7 @@
       "name": "SimpleGraph.IsChordal.exists_cliqueFour_hilbert_gain_potential",
       "kind": "theorem",
       "statement_id": "sha256:2b6ee1cc3ee0e169555107cb1806afb171e6d682d5bd03e26c089e27db5953d7",
-      "line": 75,
+      "line": 81,
       "signature": "theorem IsChordal.exists_cliqueFour_hilbert_gain_potential (hG : G.IsChordal) (hclique : ∀ c : Finset V, G.IsClique (c : Set V) → c.card ≤ 4) (g : V → V → E) (δ : ℝ) (hδ : 0 ≤ δ) (hrev : Skew g) (htri : ∀ a b c, G.Adj a b → G.Adj b c → G.Adj a c → ‖g a b + g b c - g a c‖ ≤ δ) : ∃ p : V → E, ∀ a b, G.Adj a b → ‖g a b - (p b - p a)‖ ≤ (259/200) * δ",
       "axioms": [
         "Classical.choice",
@@ -2856,7 +2881,7 @@
       "name": "SimpleGraph.IsChordal.exists_cliqueFour_hilbert_gain_potential_zeroSplit",
       "kind": "theorem",
       "statement_id": "sha256:2b6ee1cc3ee0e169555107cb1806afb171e6d682d5bd03e26c089e27db5953d7",
-      "line": 90,
+      "line": 96,
       "signature": "theorem IsChordal.exists_cliqueFour_hilbert_gain_potential_zeroSplit (hG : G.IsChordal) (hclique : ∀ c : Finset V, G.IsClique (c : Set V) → c.card ≤ 4) (g : V → V → E) (δ : ℝ) (hδ : 0 ≤ δ) (hrev : Skew g) (htri : ∀ a b c, G.Adj a b → G.Adj b c → G.Adj a c → ‖g a b + g b c - g a c‖ ≤ δ) : ∃ p : V → E, ∀ a b, G.Adj a b → ‖g a b - (p b - p a)‖ ≤ (13/10) * δ",
       "axioms": [
         "Classical.choice",
@@ -2869,7 +2894,7 @@
       "name": "SimpleGraph.IsChordal.exists_euclideanPlane_gain_potential",
       "kind": "theorem",
       "statement_id": "sha256:2b6ee1cc3ee0e169555107cb1806afb171e6d682d5bd03e26c089e27db5953d7",
-      "line": 312,
+      "line": 318,
       "signature": "theorem IsChordal.exists_euclideanPlane_gain_potential (hG : G.IsChordal) (g : V → V → EuclideanSpace ℝ (Fin 2)) {δ : ℝ} (hδ : 0 ≤ δ) (hrev : ∀ a b, G.Adj a b → g b a = -g a b) (htri : ∀ a b c, G.Adj a b → G.Adj b c → G.Adj a c → ‖g a b + g b c - g a c‖ ≤ δ) : ∃ p : V → EuclideanSpace ℝ (Fin 2), ∀ a b, G.Adj a b → ‖g a b - (p b - p a)‖ ≤ (if 3 ≤ Fintype.card V then orderFactor (Fintype.card V) else 1) * (4 / π) * δ",
       "axioms": [
         "Classical.choice",
@@ -2882,7 +2907,7 @@
       "name": "SimpleGraph.IsChordal.exists_euclideanSpaceThree_gain_potential",
       "kind": "theorem",
       "statement_id": "sha256:2b6ee1cc3ee0e169555107cb1806afb171e6d682d5bd03e26c089e27db5953d7",
-      "line": 325,
+      "line": 331,
       "signature": "theorem IsChordal.exists_euclideanSpaceThree_gain_potential (hG : G.IsChordal) (g : V → V → EuclideanSpace ℝ (Fin 3)) {δ : ℝ} (hδ : 0 ≤ δ) (hrev : ∀ a b, G.Adj a b → g b a = -g a b) (htri : ∀ a b c, G.Adj a b → G.Adj b c → G.Adj a c → ‖g a b + g b c - g a c‖ ≤ δ) : ∃ p : V → EuclideanSpace ℝ (Fin 3), ∀ a b, G.Adj a b → ‖g a b - (p b - p a)‖ ≤ (if 3 ≤ Fintype.card V then orderFactor (Fintype.card V) else 1) * (3 / 2) * δ",
       "axioms": [
         "Classical.choice",
@@ -2895,7 +2920,7 @@
       "name": "SimpleGraph.hilbert_cliqueFive_phase_separation",
       "kind": "theorem",
       "statement_id": "sha256:2b6ee1cc3ee0e169555107cb1806afb171e6d682d5bd03e26c089e27db5953d7",
-      "line": 178,
+      "line": 184,
       "signature": "theorem hilbert_cliqueFive_phase_separation : hilbertCliqueCoefficient 5 ≤ Real.sqrt (10275 / 4576) ∧ Real.sqrt (10275 / 4576) < (2997 / 2000 : ℝ) ∧ (2997 / 2000 : ℝ) < 3 / 2 ∧ ∀ C, FiniteL1CliqueUpper 5 C → (3 / 2 : ℝ) ≤ C",
       "axioms": [
         "Classical.choice",
@@ -2908,7 +2933,7 @@
       "name": "SimpleGraph.hilbert_cliqueFour_phase_separation",
       "kind": "theorem",
       "statement_id": "sha256:2b6ee1cc3ee0e169555107cb1806afb171e6d682d5bd03e26c089e27db5953d7",
-      "line": 149,
+      "line": 155,
       "signature": "theorem hilbert_cliqueFour_phase_separation : (1 : ℝ) < 2 / Real.sqrt 3 ∧ 2 / Real.sqrt 3 ≤ hilbertCliqueCoefficient 4 ∧ hilbertCliqueCoefficient 4 ≤ 259 / 200 ∧ (259 / 200 : ℝ) < 4 / 3 ∧ 4 / 3 ≤ cliqueFourBanachCoefficient",
       "axioms": [
         "Classical.choice",
@@ -2921,7 +2946,7 @@
       "name": "SimpleGraph.realL1_hilbert_banach_phase_reversal",
       "kind": "theorem",
       "statement_id": "sha256:2b6ee1cc3ee0e169555107cb1806afb171e6d682d5bd03e26c089e27db5953d7",
-      "line": 284,
+      "line": 290,
       "signature": "theorem realL1_hilbert_banach_phase_reversal : sInf {C | RealL1CliqueUpper 4 C} = 1 ∧ 1 < hilbertCliqueCoefficient 4 ∧ hilbertCliqueCoefficient 5 < (3 / 2 : ℝ) ∧ (3 / 2 : ℝ) ≤ sInf {C | RealL1CliqueUpper 5 C} ∧ sInf {C | RealL1CliqueUpper 5 C} ≤ sInf {C | BanachCliqueUpper 5 C}",
       "axioms": [
         "Classical.choice",
@@ -3207,7 +3232,7 @@
       "name": "SimpleGraph.SU2Tangent.exists_round_width_four_obstruction",
       "kind": "theorem",
       "statement_id": "sha256:38d5fab07852dbb8aa66f47a403215668b9ace37101045a11e0489cc7eaafff0",
-      "line": 138,
+      "line": 141,
       "signature": "theorem exists_round_width_four_obstruction {C : ℝ} (hC : 0 ≤ C) (hlt : C < Real.sqrt (3 / 2 : ℝ)) : ∃ (n : ℕ) (g : Fin n → Fin n → U) (δ : ℝ), 0 < δ ∧ (∀ u v, (BanachPathPower.pathPower n 4).Adj u v → g v u = (g u v)⁻¹) ∧ (∀ u v w, (BanachPathPower.pathPower n 4).Adj u v → (BanachPathPower.pathPower n 4).Adj v w → (BanachPathPower.pathPower n 4).Adj u w → roundDist (g u v * g v w) (g u w) ≤ δ) ∧ ∀ p : Fin n → U, ∃ u v, (BanachPathPower.pathPower n 4).Adj u v ∧ C * δ < roundDist (g u v) ((p u)⁻¹ * p v)",
       "axioms": [
         "Classical.choice",
@@ -3220,7 +3245,7 @@
       "name": "SimpleGraph.SU2Tangent.fixed_graph_euclidean_three_scaled",
       "kind": "theorem",
       "statement_id": "sha256:38d5fab07852dbb8aa66f47a403215668b9ace37101045a11e0489cc7eaafff0",
-      "line": 39,
+      "line": 42,
       "signature": "theorem fixed_graph_euclidean_three_scaled {V : Type*} [Finite V] {G : SimpleGraph V} (hG : G.Connected) {C : ℝ} (hC : 0 ≤ C) (hupper : RoundUpper G C) (a : V → V → R3) {δ : ℝ} (hδ : 0 ≤ δ) (hrev : ∀ u v, a v u = -a u v) (htri : ∀ u v w, G.Adj u v → G.Adj v w → G.Adj u w → ‖a u v + a v w - a u w‖ ≤ δ) : ∃ p : V → R3, ∀ u v, G.Adj u v → ‖a u v - (p v - p u)‖ ≤ C * δ",
       "axioms": [
         "Classical.choice",
@@ -3233,7 +3258,7 @@
       "name": "SimpleGraph.SU2Tangent.fixed_graph_euclidean_three_transfer",
       "kind": "theorem",
       "statement_id": "sha256:38d5fab07852dbb8aa66f47a403215668b9ace37101045a11e0489cc7eaafff0",
-      "line": 24,
+      "line": 27,
       "signature": "theorem fixed_graph_euclidean_three_transfer {V : Type*} [Finite V] {G : SimpleGraph V} (hG : G.Connected) {C : ℝ} (hC : 0 ≤ C) (hupper : RoundUpper G C) : PairRetention.Upper G R3 C",
       "axioms": [
         "Classical.choice",
@@ -3246,7 +3271,7 @@
       "name": "SimpleGraph.SU2Tangent.round_width_four_family_lower",
       "kind": "theorem",
       "statement_id": "sha256:38d5fab07852dbb8aa66f47a403215668b9ace37101045a11e0489cc7eaafff0",
-      "line": 115,
+      "line": 118,
       "signature": "theorem round_width_four_family_lower {C : ℝ} (hC : 0 ≤ C) (hfit : ∀ n, RoundUpper (BanachPathPower.pathPower n 4) C) : Real.sqrt (3 / 2 : ℝ) ≤ C",
       "axioms": [
         "Classical.choice",
@@ -3371,7 +3396,12 @@
       "kind": "theorem",
       "statement_id": "sha256:89227c9daae3a415a7dbf4cb2f72bb26aacf2ccb73f1cff7557065e0ca150d26",
       "line": 612,
-      "signature": "theorem IsChordal.exists_cliqueFour_banach_gain_potential_polygon [Fintype V] {G : SimpleGraph V} (hG : G.IsChordal) (hclique : ∀ C : Set V, G.IsClique C → C.ncard ≤ 4) (g : V → V → E) (ε : ℝ) (hε : 0 ≤ ε) (hg : ∀ i j, g j i = -g i j) (ht : ∀ i j k, G.Adj i j → G.Adj j k → G.Adj i k → ‖g i j + g j k - g i k‖ ≤ ε) : ∃ φ : V → E, ∀ i j, G.Adj i j → ‖g i j - (φ j - φ i)‖ ≤ (72537/50000 : ℝ) * ε"
+      "signature": "theorem IsChordal.exists_cliqueFour_banach_gain_potential_polygon [Fintype V] {G : SimpleGraph V} (hG : G.IsChordal) (hclique : ∀ C : Set V, G.IsClique C → C.ncard ≤ 4) (g : V → V → E) (ε : ℝ) (hε : 0 ≤ ε) (hg : ∀ i j, g j i = -g i j) (ht : ∀ i j k, G.Adj i j → G.Adj j k → G.Adj i k → ‖g i j + g j k - g i k‖ ≤ ε) : ∃ φ : V → E, ∀ i j, G.Adj i j → ‖g i j - (φ j - φ i)‖ ≤ (72537/50000 : ℝ) * ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Combinatorics/Graph/Chordal/ThreeTreeBanachSharpBounds.SimpleGraph.cliqueFour_banach_coefficient_bounds": {
       "module": "D5/S3/Combinatorics/Graph/Chordal/ThreeTreeBanachSharpBounds",
@@ -3379,7 +3409,12 @@
       "kind": "theorem",
       "statement_id": "sha256:89227c9daae3a415a7dbf4cb2f72bb26aacf2ccb73f1cff7557065e0ca150d26",
       "line": 763,
-      "signature": "theorem cliqueFour_banach_coefficient_bounds : (4/3 : ℝ) ≤ cliqueFourBanachCoefficient ∧ cliqueFourBanachCoefficient ≤ (72537/50000 : ℝ) ∧ (72537/50000 : ℝ) < 3/2"
+      "signature": "theorem cliqueFour_banach_coefficient_bounds : (4/3 : ℝ) ≤ cliqueFourBanachCoefficient ∧ cliqueFourBanachCoefficient ≤ (72537/50000 : ℝ) ∧ (72537/50000 : ℝ) < 3/2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Combinatorics/Graph/Chordal/ThreeTreeBanachSharpBounds.SimpleGraph.pathPowerThree_banach_lower_four_thirds": {
       "module": "D5/S3/Combinatorics/Graph/Chordal/ThreeTreeBanachSharpBounds",
@@ -3387,7 +3422,12 @@
       "kind": "theorem",
       "statement_id": "sha256:89227c9daae3a415a7dbf4cb2f72bb26aacf2ccb73f1cff7557065e0ca150d26",
       "line": 366,
-      "signature": "theorem pathPowerThree_banach_lower_four_thirds (m : ℕ) (hm : 1 ≤ m) : ∃ g : Fin (3*m+3) → Fin (3*m+3) → pathHexagon, (∀ i j, g j i = -g i j) ∧ (∀ i j k, (pathPowerThree (3*m+3)).Adj i j → (pathPowerThree (3*m+3)).Adj j k → (pathPowerThree (3*m+3)).Adj i k → ‖g i j + g j k - g i k‖ ≤ 1) ∧ (∀ φ : Fin (3*m+3) → pathHexagon, ∃ i j, (pathPowerThree (3*m+3)).Adj i j ∧ (4*m : ℝ)/(3*m+4) ≤ ‖g i j - (φ j - φ i)‖)"
+      "signature": "theorem pathPowerThree_banach_lower_four_thirds (m : ℕ) (hm : 1 ≤ m) : ∃ g : Fin (3*m+3) → Fin (3*m+3) → pathHexagon, (∀ i j, g j i = -g i j) ∧ (∀ i j k, (pathPowerThree (3*m+3)).Adj i j → (pathPowerThree (3*m+3)).Adj j k → (pathPowerThree (3*m+3)).Adj i k → ‖g i j + g j k - g i k‖ ≤ 1) ∧ (∀ φ : Fin (3*m+3) → pathHexagon, ∃ i j, (pathPowerThree (3*m+3)).Adj i j ∧ (4*m : ℝ)/(3*m+4) ≤ ‖g i j - (φ j - φ i)‖)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Combinatorics/Graph/Chordal/ThreeTreeBanachSharpBounds.SimpleGraph.pathPowerThree_banach_sup_four_thirds": {
       "module": "D5/S3/Combinatorics/Graph/Chordal/ThreeTreeBanachSharpBounds",
@@ -3395,7 +3435,12 @@
       "kind": "theorem",
       "statement_id": "sha256:89227c9daae3a415a7dbf4cb2f72bb26aacf2ccb73f1cff7557065e0ca150d26",
       "line": 708,
-      "signature": "theorem pathPowerThree_banach_sup_four_thirds : (⨆ n : ℕ, BanachPathPower.banachCoefficient n 3) = (4/3 : ℝ)"
+      "signature": "theorem pathPowerThree_banach_sup_four_thirds : (⨆ n : ℕ, BanachPathPower.banachCoefficient n 3) = (4/3 : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Combinatorics/Graph/Chordal/ThreeTreeBanachSharpBounds.SimpleGraph.pathPowerThree_banach_upper_four_thirds": {
       "module": "D5/S3/Combinatorics/Graph/Chordal/ThreeTreeBanachSharpBounds",
@@ -3403,7 +3448,12 @@
       "kind": "theorem",
       "statement_id": "sha256:89227c9daae3a415a7dbf4cb2f72bb26aacf2ccb73f1cff7557065e0ca150d26",
       "line": 157,
-      "signature": "theorem pathPowerThree_banach_upper_four_thirds (n : ℕ) (g : Fin n → Fin n → E) (ε : ℝ) (hε : 0 ≤ ε) (hg : ∀ i j, g j i = -g i j) (ht : ∀ i j k, (pathPowerThree n).Adj i j → (pathPowerThree n).Adj j k → (pathPowerThree n).Adj i k → ‖g i j + g j k - g i k‖ ≤ ε) : ∃ φ : Fin n → E, ∀ i j, (pathPowerThree n).Adj i j → ‖g i j - (φ j - φ i)‖ ≤ (4/3 : ℝ) * ε"
+      "signature": "theorem pathPowerThree_banach_upper_four_thirds (n : ℕ) (g : Fin n → Fin n → E) (ε : ℝ) (hε : 0 ≤ ε) (hg : ∀ i j, g j i = -g i j) (ht : ∀ i j k, (pathPowerThree n).Adj i j → (pathPowerThree n).Adj j k → (pathPowerThree n).Adj i k → ‖g i j + g j k - g i k‖ ≤ ε) : ∃ φ : Fin n → E, ∀ i j, (pathPowerThree n).Adj i j → ‖g i j - (φ j - φ i)‖ ≤ (4/3 : ℝ) * ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Combinatorics/Graph/Chordal/ThreeTreeBanachSharpBounds.SimpleGraph.pathPowerThree_causal_potential_error": {
       "module": "D5/S3/Combinatorics/Graph/Chordal/ThreeTreeBanachSharpBounds",
@@ -3411,7 +3461,12 @@
       "kind": "theorem",
       "statement_id": "sha256:89227c9daae3a415a7dbf4cb2f72bb26aacf2ccb73f1cff7557065e0ca150d26",
       "line": 55,
-      "signature": "theorem pathPowerThree_causal_potential_error (n : ℕ) (g : Fin n → Fin n → E) (ε : ℝ) (hε : 0 ≤ ε) (hg : ∀ i j, g j i = -g i j) (ht : ∀ i j k, (pathPowerThree n).Adj i j → (pathPowerThree n).Adj j k → (pathPowerThree n).Adj i k → ‖g i j + g j k - g i k‖ ≤ ε) : ∀ i j, (pathPowerThree n).Adj i j → ‖g i j - (pathPowerThree_causal_potential n g j - pathPowerThree_causal_potential n g i)‖ ≤ (4/3 : ℝ) * ε"
+      "signature": "theorem pathPowerThree_causal_potential_error (n : ℕ) (g : Fin n → Fin n → E) (ε : ℝ) (hε : 0 ≤ ε) (hg : ∀ i j, g j i = -g i j) (ht : ∀ i j k, (pathPowerThree n).Adj i j → (pathPowerThree n).Adj j k → (pathPowerThree n).Adj i k → ‖g i j + g j k - g i k‖ ≤ ε) : ∀ i j, (pathPowerThree n).Adj i j → ‖g i j - (pathPowerThree_causal_potential n g j - pathPowerThree_causal_potential n g i)‖ ≤ (4/3 : ℝ) * ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Combinatorics/Graph/Chordal/TwoStepBFSAndBarycenterObstructions.SimpleGraph.pure_predecessor_barycenter_unbounded": {
       "module": "D5/S3/Combinatorics/Graph/Chordal/TwoStepBFSAndBarycenterObstructions",
@@ -7714,6 +7769,14 @@
       "statement_id": "sha256:1c05fc7bddec088202fb9af7d1fcc0a5f58c9ba1086a320bcefa0b18d1af68f1",
       "line": 527,
       "signature": "theorem finite_codebook_upper_bound (n : ℕ) (hn : 0 < n) {L ε : ℝ} (hL : 0 < L) (hε : 0 < ε) : ∃ C : Finset (Fin n → ℝ), Adequate n L ε C ∧ C.card ≤ (⌈L * n / (2 * ε)⌉₊) ^ n ∧ (L = 2 * Real.pi → FixedDecoderAdequate n ε C)"
+    },
+    "D5/S3/Geometry/ColourfulCaratheodory.colourful_caratheodory": {
+      "module": "D5/S3/Geometry/ColourfulCaratheodory",
+      "name": "D5.S3.Geometry.ColourfulCaratheodory.colourful_caratheodory",
+      "kind": "theorem",
+      "statement_id": "sha256:cee88ecaab0e0abf51b8761d4b1b07f0407e63f2c32f66921ee7c9c232c8a5ef",
+      "line": 157,
+      "signature": "theorem colourful_caratheodory {d : ℕ} (p : EuclideanSpace ℝ (Fin d)) (S : Fin (d + 1) → Set (EuclideanSpace ℝ (Fin d))) (hS : ∀ i, p ∈ convexHull ℝ (S i)) : ∃ f : Fin (d + 1) → EuclideanSpace ℝ (Fin d), (∀ i, f i ∈ S i) ∧ p ∈ convexHull ℝ (range f)"
     },
     "D5/S3/Geometry/FiniteGeometry/SingerTracePlane.result": {
       "module": "D5/S3/Geometry/FiniteGeometry/SingerTracePlane",
@@ -17177,7 +17240,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRCoherentMemorySectors",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRCoherentMemorySectors.coherentShiftChar_eq_weyl_vacuum_of_summable",
       "kind": "theorem",
-      "statement_id": "sha256:1ee2fdc7fbcf3fb15c869b243073507b4f7b6c23397aa5286b6d1542bb3796cb",
+      "statement_id": "sha256:a62b8a33d2556d4ac1409bf7060c71e7b81e779e30da44296c11ea59668834ac",
       "line": 60,
       "signature": "theorem coherentShiftChar_eq_weyl_vacuum_of_summable (b : HilbertBasis I ℂ H) (h : I → ℂ) (hh : Summable (fun i => ‖h i‖ ^ 2)) : let η",
       "axioms": [
@@ -17190,7 +17253,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRCoherentMemorySectors",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRCoherentMemorySectors.coherentShiftChar_gaussian_avg",
       "kind": "theorem",
-      "statement_id": "sha256:1ee2fdc7fbcf3fb15c869b243073507b4f7b6c23397aa5286b6d1542bb3796cb",
+      "statement_id": "sha256:a62b8a33d2556d4ac1409bf7060c71e7b81e779e30da44296c11ea59668834ac",
       "line": 83,
       "signature": "theorem coherentShiftChar_gaussian_avg (F : Finset I) (h : I → ℂ) : (Real.pi : ℂ)⁻¹ ^ F.card * (∫ w : F → ℂ, (weight w : ℂ) * coherentShiftChar F h w) = ∏ i : F, (Real.exp (-‖h i‖ ^ 2) : ℂ)",
       "axioms": [
@@ -17203,7 +17266,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRCoherentMemorySectors",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRCoherentMemorySectors.coherentShift_gns_disjoint_of_diff_not_summable",
       "kind": "theorem",
-      "statement_id": "sha256:1ee2fdc7fbcf3fb15c869b243073507b4f7b6c23397aa5286b6d1542bb3796cb",
+      "statement_id": "sha256:a62b8a33d2556d4ac1409bf7060c71e7b81e779e30da44296c11ea59668834ac",
       "line": 527,
       "signature": "theorem coherentShift_gns_disjoint_of_diff_not_summable {A Y₁ Y₂ : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] [NormedAddCommGroup Y₁] [InnerProductSpace ℂ Y₁] [CompleteSpace Y₁] [NormedAddCommGroup Y₂] [InnerProductSpace ℂ Y₂] [CompleteSpace Y₂] {σ : (I →₀ ℂ) →ₗ[ℝ] (I →₀ ℂ) →ₗ[ℝ] ℝ} (W : WeylSystem (A",
       "axioms": [
@@ -17216,7 +17279,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRCoherentMemorySectors",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRCoherentMemorySectors.coherentShift_in_fock_folium_iff",
       "kind": "theorem",
-      "statement_id": "sha256:1ee2fdc7fbcf3fb15c869b243073507b4f7b6c23397aa5286b6d1542bb3796cb",
+      "statement_id": "sha256:a62b8a33d2556d4ac1409bf7060c71e7b81e779e30da44296c11ea59668834ac",
       "line": 208,
       "signature": "theorem coherentShift_in_fock_folium_iff (b : HilbertBasis I ℂ H) (h : I → ℂ) : CoherentShiftInFockFolium b h ↔ Summable (fun i => ‖h i‖ ^ 2)",
       "axioms": [
@@ -17229,7 +17292,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRCoherentMemorySectors",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRCoherentMemorySectors.coherentShift_not_in_fock_folium_of_not_summable",
       "kind": "theorem",
-      "statement_id": "sha256:1ee2fdc7fbcf3fb15c869b243073507b4f7b6c23397aa5286b6d1542bb3796cb",
+      "statement_id": "sha256:a62b8a33d2556d4ac1409bf7060c71e7b81e779e30da44296c11ea59668834ac",
       "line": 233,
       "signature": "theorem coherentShift_not_in_fock_folium_of_not_summable (b : HilbertBasis I ℂ H) {h : I → ℂ} (hh : ¬ Summable (fun i => ‖h i‖ ^ 2)) : ¬ CoherentShiftInFockFolium b h",
       "axioms": [
@@ -17242,7 +17305,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRCoherentMemorySectors",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRCoherentMemorySectors.shiftedFockRep_cyclic",
       "kind": "theorem",
-      "statement_id": "sha256:1ee2fdc7fbcf3fb15c869b243073507b4f7b6c23397aa5286b6d1542bb3796cb",
+      "statement_id": "sha256:a62b8a33d2556d4ac1409bf7060c71e7b81e779e30da44296c11ea59668834ac",
       "line": 375,
       "signature": "theorem shiftedFockRep_cyclic (b : HilbertBasis I ℂ H) (h : I → ℂ) : Dense (Submodule.span ℂ (range fun d => shiftedFockRep b h d (fockVacuum I)) : Set (BosonFock I))",
       "axioms": [
@@ -17255,7 +17318,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRCoherentMemorySectors",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRCoherentMemorySectors.shiftedFockRep_disjoint_of_diff_not_summable",
       "kind": "theorem",
-      "statement_id": "sha256:1ee2fdc7fbcf3fb15c869b243073507b4f7b6c23397aa5286b6d1542bb3796cb",
+      "statement_id": "sha256:a62b8a33d2556d4ac1409bf7060c71e7b81e779e30da44296c11ea59668834ac",
       "line": 418,
       "signature": "theorem shiftedFockRep_disjoint_of_diff_not_summable (b : HilbertBasis I ℂ H) (h₁ h₂ : I → ℂ) (hr : ¬ Summable (fun i => ‖h₁ i - h₂ i‖ ^ 2)) (T : BosonFock I →L[ℂ] BosonFock I) (hT : ∀ d, T.comp (shiftedFockRep b h₁ d) = (shiftedFockRep b h₂ d).comp T) : T = 0",
       "axioms": [
@@ -17268,7 +17331,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRCoherentMemorySectors",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRCoherentMemorySectors.shiftedFockRep_mul",
       "kind": "theorem",
-      "statement_id": "sha256:1ee2fdc7fbcf3fb15c869b243073507b4f7b6c23397aa5286b6d1542bb3796cb",
+      "statement_id": "sha256:a62b8a33d2556d4ac1409bf7060c71e7b81e779e30da44296c11ea59668834ac",
       "line": 292,
       "signature": "theorem shiftedFockRep_mul (b : HilbertBasis I ℂ H) (h : I → ℂ) (d e : I →₀ ℂ) : shiftedFockRep b h d * shiftedFockRep b h e = Complex.exp (-(Complex.I * (⟪finiteModeSynthesis b d, finiteModeSynthesis b e⟫_ℂ).im)) • shiftedFockRep b h (d + e)",
       "axioms": [
@@ -17281,7 +17344,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRCoherentMemorySectors",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRCoherentMemorySectors.shiftedFockRep_scalar_commutant",
       "kind": "theorem",
-      "statement_id": "sha256:1ee2fdc7fbcf3fb15c869b243073507b4f7b6c23397aa5286b6d1542bb3796cb",
+      "statement_id": "sha256:a62b8a33d2556d4ac1409bf7060c71e7b81e779e30da44296c11ea59668834ac",
       "line": 360,
       "signature": "theorem shiftedFockRep_scalar_commutant (b : HilbertBasis I ℂ H) (h : I → ℂ) : ScalarCommutant (shiftedFockRep b h)",
       "axioms": [
@@ -17294,7 +17357,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRCoherentMemorySectors",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRCoherentMemorySectors.shiftedFockRep_vacuum_inner",
       "kind": "theorem",
-      "statement_id": "sha256:1ee2fdc7fbcf3fb15c869b243073507b4f7b6c23397aa5286b6d1542bb3796cb",
+      "statement_id": "sha256:a62b8a33d2556d4ac1409bf7060c71e7b81e779e30da44296c11ea59668834ac",
       "line": 337,
       "signature": "theorem shiftedFockRep_vacuum_inner (b : HilbertBasis I ℂ H) (h : I → ℂ) (F : Finset I) (w : F → ℂ) : ⟪fockVacuum I, shiftedFockRep b h (finiteModeDisplacement F w) (fockVacuum I)⟫_ℂ = coherentShiftChar F h w",
       "axioms": [
@@ -17307,7 +17370,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRCoherentMemorySectors",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRCoherentMemorySectors.uncountable_pairwise_disjoint_memory_sectors",
       "kind": "theorem",
-      "statement_id": "sha256:1ee2fdc7fbcf3fb15c869b243073507b4f7b6c23397aa5286b6d1542bb3796cb",
+      "statement_id": "sha256:a62b8a33d2556d4ac1409bf7060c71e7b81e779e30da44296c11ea59668834ac",
       "line": 572,
       "signature": "theorem uncountable_pairwise_disjoint_memory_sectors : Uncountable (Set.range (memorySectorRep)) ∧ ∀ m₁ m₂ : ℝ, m₁ ≠ m₂ → ∀ T : BosonFock ℕ →L[ℂ] BosonFock ℕ, (∀ (F : Finset ℕ) (w : F → ℂ), T.comp (memorySectorRep m₁ F w) = (memorySectorRep m₂ F w).comp T) → T = 0",
       "axioms": [
@@ -21589,7 +21652,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ObserverCrossedProductEntropy.coreWeight_faithful",
       "kind": "theorem",
-      "statement_id": "sha256:84585765176b75a8eec51395d2d38e59731dfa8f64b434e661b3b23f46380b54",
+      "statement_id": "sha256:be40951e90c4e5cda02b88b78f61d76137553900e986f238aa08419af475d306",
       "line": 239,
       "signature": "theorem coreWeight_faithful [Nonempty n] {β : ℝ} (hβ : 0 < β) (E : n → ℝ) (A : MatrixField n) (hA : ∀ᵐ y ∂volume, (A y).PosSemidef) : coreWeight β E A = 0 ↔ A = 0",
       "axioms": [
@@ -21602,7 +21665,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ObserverCrossedProductEntropy.coreWeight_semifinite",
       "kind": "theorem",
-      "statement_id": "sha256:84585765176b75a8eec51395d2d38e59731dfa8f64b434e661b3b23f46380b54",
+      "statement_id": "sha256:be40951e90c4e5cda02b88b78f61d76137553900e986f238aa08419af475d306",
       "line": 246,
       "signature": "theorem coreWeight_semifinite [Nonempty n] {β : ℝ} (hβ : 0 < β) (E : n → ℝ) (A : CoreField n) (hp : ∀ᵐ x ∂volume, 0 ≤ A.1 x) : ∃ B : ℕ → CoreField n, (∀ k, (∀ᵐ x ∂volume, 0 ≤ (B k).1 x ∧ (B k).1 x ≤ A.1 x) ∧ coreWeight β E (B k).1 ≠ ∞) ∧ coreWeight β E A.1 = ⨆ k, coreWeight β E (B k).1",
       "axioms": [
@@ -21615,7 +21678,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ObserverCrossedProductEntropy.cqTraceDensity_field_ae",
       "kind": "theorem",
-      "statement_id": "sha256:84585765176b75a8eec51395d2d38e59731dfa8f64b434e661b3b23f46380b54",
+      "statement_id": "sha256:be40951e90c4e5cda02b88b78f61d76137553900e986f238aa08419af475d306",
       "line": 427,
       "signature": "theorem cqTraceDensity_field_ae [Nonempty n] {β : ℝ} (hβ : 0 < β) (E : n → ℝ) {p : ℝ → ℝ} (hp : Measurable p) (hn : ∀ x, 0 ≤ p x) (hp1 : ∫⁻ x in Ici (0 : ℝ), ENNReal.ofReal (p x) = 1) (σ : ℝ → DensityState n) (hσ : Measurable fun x => CStarMatrix.ofMatrix.symm (σ x).1) : (cqTraceDensity hβ E hp hn hp1 σ hσ).field =ᵐ[volume] cqDensity β E p σ",
       "axioms": [
@@ -21628,7 +21691,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ObserverCrossedProductEntropy.dressed_clock_cutoff",
       "kind": "theorem",
-      "statement_id": "sha256:84585765176b75a8eec51395d2d38e59731dfa8f64b434e661b3b23f46380b54",
+      "statement_id": "sha256:be40951e90c4e5cda02b88b78f61d76137553900e986f238aa08419af475d306",
       "line": 118,
       "signature": "theorem dressed_clock_cutoff (E : n → ℝ) (ξ : n → ℝ → ℂ) (y : ℝ) (i : n) : dress E (fun j x => if 0 ≤ x then ξ j x else 0) i y = (activeProjection E y *ᵥ fun j => dress E ξ j y) i",
       "axioms": [
@@ -21641,7 +21704,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ObserverCrossedProductEntropy.gibbs_clock_moments",
       "kind": "theorem",
-      "statement_id": "sha256:84585765176b75a8eec51395d2d38e59731dfa8f64b434e661b3b23f46380b54",
+      "statement_id": "sha256:be40951e90c4e5cda02b88b78f61d76137553900e986f238aa08419af475d306",
       "line": 185,
       "signature": "theorem gibbs_clock_moments [Nonempty n] {β : ℝ} (hβ : 0 < β) (E : n → ℝ) (A : Matrix n n ℂ) (f : ℝ → ℝ) (hf : Measurable f) (hC : ∃ C, ∀ x, ‖f x‖ ≤ C) : observerTrace β E (AEEqFun.mk (clockObservable E A f) (measurable_clockObservable E A hf).aestronglyMeasurable) = (Matrix.trace (CStarMatrix.ofMatrix.symm (gibbsState β E).1 * A)) * ((∫ x in Ici (0 : ℝ), clockWeight β x * f x : ℝ) : ℂ)",
       "axioms": [
@@ -21654,7 +21717,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ObserverCrossedProductEntropy.observerCorner_mem_iff",
       "kind": "theorem",
-      "statement_id": "sha256:84585765176b75a8eec51395d2d38e59731dfa8f64b434e661b3b23f46380b54",
+      "statement_id": "sha256:be40951e90c4e5cda02b88b78f61d76137553900e986f238aa08419af475d306",
       "line": 109,
       "signature": "theorem observerCorner_mem_iff (E : n → ℝ) (A : CoreField n) : A ∈ ObserverCorner E ↔ cutoffField E * A.val * cutoffField E = A.val",
       "axioms": [
@@ -21667,7 +21730,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ObserverCrossedProductEntropy.observer_entropy_coherence_defect",
       "kind": "theorem",
-      "statement_id": "sha256:84585765176b75a8eec51395d2d38e59731dfa8f64b434e661b3b23f46380b54",
+      "statement_id": "sha256:be40951e90c4e5cda02b88b78f61d76137553900e986f238aa08419af475d306",
       "line": 623,
       "signature": "theorem observer_entropy_coherence_defect [Nonempty n] {β : ℝ} (hβ : 0 < β) (E : n → ℝ) (p : ℝ → ℝ) (hp : Measurable p) (hn : ∀ x, 0 ≤ p x) (hm : ∫⁻ x in Ici (0 : ℝ), ENNReal.ofReal (p x) = 1) (σ : ℝ → DensityState n) (hσm : Measurable fun x => stateMatrix (σ x)) (hpl : IntegrableOn (fun x => p x * Real.log (p x)) (Ici 0)) (hxp : IntegrableOn (fun x => x * p x) (Ici 0)) : let σ₀",
       "axioms": [
@@ -21680,7 +21743,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ObserverCrossedProductEntropy.observer_generalized_entropy",
       "kind": "theorem",
-      "statement_id": "sha256:84585765176b75a8eec51395d2d38e59731dfa8f64b434e661b3b23f46380b54",
+      "statement_id": "sha256:be40951e90c4e5cda02b88b78f61d76137553900e986f238aa08419af475d306",
       "line": 596,
       "signature": "theorem observer_generalized_entropy [Nonempty n] {β : ℝ} (hβ : 0 < β) (E : n → ℝ) (p : ℝ → ℝ) (hp : Measurable p) (hn : ∀ x, 0 ≤ p x) (hm : ∫⁻ x in Ici (0 : ℝ), ENNReal.ofReal (p x) = 1) (σ : ℝ → DensityState n) (hσm : Measurable fun x => stateMatrix (σ x)) (hσ : ∀ x, Commute (stateMatrix (σ x)) (energyDiagonal E)) (hpl : IntegrableOn (fun x => p x * Real.log (p x)) (Ici 0)) (hxp : IntegrableOn (fun x => x * p x) (Ici 0)) : traceEntropy (cqTraceDensity hβ E hp hn hm σ hσm) = ((-(∫ x in Ici (0 : ℝ), p x * (β * x + quantumRelativeEntropy (σ x) (gibbsState β E))) - (∫ x in Ici (0 : ℝ), p x * Rea",
       "axioms": [
@@ -21693,7 +21756,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ObserverCrossedProductEntropy.observer_trace_faithful",
       "kind": "theorem",
-      "statement_id": "sha256:84585765176b75a8eec51395d2d38e59731dfa8f64b434e661b3b23f46380b54",
+      "statement_id": "sha256:be40951e90c4e5cda02b88b78f61d76137553900e986f238aa08419af475d306",
       "line": 281,
       "signature": "theorem observer_trace_faithful [Nonempty n] {β : ℝ} (hβ : 0 < β) (E : n → ℝ) (A : ObserverCorner E) (hA : ∀ᵐ y ∂volume, (A.1.1 y).PosSemidef) : observerTrace β E A.1.1 = 0 ↔ A.1.1 = 0",
       "axioms": [
@@ -21706,7 +21769,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ObserverCrossedProductEntropy.observer_trace_mul_comm",
       "kind": "theorem",
-      "statement_id": "sha256:84585765176b75a8eec51395d2d38e59731dfa8f64b434e661b3b23f46380b54",
+      "statement_id": "sha256:be40951e90c4e5cda02b88b78f61d76137553900e986f238aa08419af475d306",
       "line": 152,
       "signature": "theorem observer_trace_mul_comm (β : ℝ) (E : n → ℝ) (A B : MatrixField n) : observerTrace β E (A * B) = observerTrace β E (B * A)",
       "axioms": [
@@ -21719,7 +21782,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ObserverCrossedProductEntropy.observer_trace_one",
       "kind": "theorem",
-      "statement_id": "sha256:84585765176b75a8eec51395d2d38e59731dfa8f64b434e661b3b23f46380b54",
+      "statement_id": "sha256:be40951e90c4e5cda02b88b78f61d76137553900e986f238aa08419af475d306",
       "line": 215,
       "signature": "theorem observer_trace_one [Nonempty n] {β : ℝ} (hβ : 0 < β) (E : n → ℝ) : observerTrace β E (cutoffField E) = 1",
       "axioms": [
@@ -21732,7 +21795,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ObserverCrossedProductEntropy.traceEntropy_eq_neg_integral",
       "kind": "theorem",
-      "statement_id": "sha256:84585765176b75a8eec51395d2d38e59731dfa8f64b434e661b3b23f46380b54",
+      "statement_id": "sha256:be40951e90c4e5cda02b88b78f61d76137553900e986f238aa08419af475d306",
       "line": 322,
       "signature": "theorem traceEntropy_eq_neg_integral [Nonempty n] {β : ℝ} (hβ : 0 < β) {E : n → ℝ} (ρ : TraceDensity β E) (hℓ : Integrable (fun y => totalWeight β E y * paddedEntropyTrace E ρ.field y)) : traceEntropy ρ = (-(∫ y, totalWeight β E y * paddedEntropyTrace E ρ.field y) : ℝ)",
       "axioms": [
@@ -21745,7 +21808,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ObserverCrossedProductEntropy.trace_entropy_eq_zero_iff",
       "kind": "theorem",
-      "statement_id": "sha256:84585765176b75a8eec51395d2d38e59731dfa8f64b434e661b3b23f46380b54",
+      "statement_id": "sha256:be40951e90c4e5cda02b88b78f61d76137553900e986f238aa08419af475d306",
       "line": 313,
       "signature": "theorem trace_entropy_eq_zero_iff [Nonempty n] {β : ℝ} (hβ : 0 < β) {E : n → ℝ} (ρ : TraceDensity β E) : traceEntropy ρ = 0 ↔ ρ.field = cutoffField E",
       "axioms": [
@@ -21758,7 +21821,7 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ObserverCrossedProductEntropy",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ObserverCrossedProductEntropy.trace_entropy_le_zero",
       "kind": "theorem",
-      "statement_id": "sha256:84585765176b75a8eec51395d2d38e59731dfa8f64b434e661b3b23f46380b54",
+      "statement_id": "sha256:be40951e90c4e5cda02b88b78f61d76137553900e986f238aa08419af475d306",
       "line": 308,
       "signature": "theorem trace_entropy_le_zero {β : ℝ} {E : n → ℝ} (ρ : TraceDensity β E) : traceEntropy ρ ≤ 0",
       "axioms": [
@@ -31346,6 +31409,19 @@
       "statement_id": "sha256:7eb73901f7c24f5e5ece97d053220e94c9256ed1b11a5d80c8af08ceaf38f5a6",
       "line": 102,
       "signature": "lemma IsPolar.landau {r} (h : IsPolar E r) {β : ℝ} (hβ : 0 < β) (hr : ∀ x, β < x → 0 ≤ (r x).re) (hw : ∀ᶠ v in atTop, E v ≤ ((β - 1) * v).exp) {ρ} (hρ : β < ρ.re) : r ρ = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/MollifiedMoment.sum_sq_mollified_quadTwist_div_le": {
+      "module": "D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/MollifiedMoment",
+      "name": "QuadraticTwist.sum_sq_mollified_quadTwist_div_le",
+      "kind": "theorem",
+      "statement_id": "sha256:e9958c2964298c049693d4e26921b54cc58451adf3ba2b98234c5e6d58946e7c",
+      "line": 666,
+      "signature": "theorem sum_sq_mollified_quadTwist_div_le {f : ℕ} [NeZero f] (ψ : DirichletCharacter ℂ f) (hψ : ψ.IsPrimitive) (j : Fin 2) (hpar : ψ (-1) = -(-1) ^ j.1) {a : ℝ} (ha : 0 < a) (ha' : a ≤ 1 / 8) {K : Set ℂ} (hK : IsCompact K) (hstrip : ∀ s ∈ K, 1 / 2 + a ≤ s.re) : ∃ C > (0 : ℝ), ∀ X : ℕ, 2 ≤ X → ∀ s ∈ K, let U",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

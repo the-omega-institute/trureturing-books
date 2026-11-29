@@ -2,7 +2,7 @@
 
 设 $W$ 为第 2 章的固定四相位接受区域，$A_W(T)$ 为不超过高度 $T$ 且落入该区域的正零点纵坐标计数，计入重数。在黎曼假设下，C.2 节给出对每个 $T\ge1$ 均成立的 $|A_W(T)-cm(T)|<4.65T$，其中 $c=1/(4\pi^2)$，$m(T)=T(\log(T/(2\pi))-1)$（PROVED / CERT）。
 
-方向 Vaaler 估计给出 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T<0.060$。该全高度常数适用于任意 $H\ge1$ 的[第 12 章分部求和](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate)。 [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
+方向 Vaaler 与沿流线 Beurling 估计给出 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T<0.059273$（将 $<0.060$ 收紧并确立纵向首项误差常数）。该全高度常数适用于任意 $H\ge1$ 的[第 12 章分部求和](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate)。 [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013) · [#3645](https://github.com/the-omega-institute/trureturing-books/issues/3645#issuecomment-7256352925)
 
 ## C.1 尖截断的陆道和 {#尖截断的陆道和}
 
@@ -165,6 +165,10 @@ $$
 **黎曼假设下的全高度界与带符号方向界（PROVED / CERT / OPEN）。** 当 $y=\log T\ge37$ 时使用平方 Fejér 夹逼，在 $37\le y<45$ 取带宽 $44$，此后取 $K=2\lfloor5y/8\rfloor$。逐坐标切片应用 Parseval 恒等式，改进示性函数的傅里叶尾部平方范数界，内立方体继续使用定向权重界。Landau 估计适用于前因子 $400$ 与 $10^4$。其余高度由显式零点计数覆盖，得到对 $T\ge1$ 成立的合并界 $|A_W(T)-cm(T)|<4.65T$。
 
 相位频带上的局部 Vaaler 次数由图面的带符号法向速度决定。接缝和图面合计给出 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T\le(a_4+\int_{\mathbb T^3}|a_4-D_aF|)/(8\pi)<0.060$。对第三个基坐标解析积分后，采用定向二维求积。全高度 $2.5T$ 界与 $o(T)$ 余项仍为 OPEN。 [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
+
+**纵向平均误差的锐性与 RH 下的上极限（PROVED / CERT / OPEN）。** 在单位周期坐标中记 $\mathcal J=a_4+\int_{\mathbb T^3}|a_4-D_aF|$。频率支撑满足 $|a\cdot k|\le R$ 的逐点三角多项式夹逼，两侧各自的最优平均误差均为 $(\mathcal J/2+o(1))/R$。沿流线的 Beurling 夹逼达到该首项常数，在每处横截交点作局部求积给出适用于任意横向带宽的下界。RH 下，尖截断的陆道和估计给出 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T\le\mathcal J/(8\pi)<0.059273$。当 $R\le(2+o(1))\log T$ 时，单独估计的平均误差项具有正的归一化下极限。实际余项是否为 $o(T)$ 仍为 OPEN。 [#3645](https://github.com/the-omega-institute/trureturing-books/issues/3645#issuecomment-7256352925)
+
+**显式陆道和估计与有限高度界（PROVED / CERT）。** 第 C.1 节的误差在 $x>1$、$T\ge2$ 时小于 $216x\log^2(3xT)+180\log(2T)/\log x$。总零点估计与稀疏频带上界在 RH 下给出 $1\le T\le\exp(51)$ 上的 $|A_W(T)-cm(T)|<2.5T$，傅里叶区间采用陆道和估计的备用系数 $10^4$ 时亦成立。衔接有限高度与渐近区间的显式估计仍为 OPEN。 [#3645](https://github.com/the-omega-institute/trureturing-books/issues/3645#issuecomment-7256352925)
 
 ## C.3 半径趋零的两钟相位窗 {#sec-ou-appc-shrinking-windows}
 

@@ -542,13 +542,13 @@ The constant satisfies $1159/3000=19/30-123/500-1/1000$. The function $D$ is pos
 
 These integers sum to $998567$. Hence $J-\beta|m|^2\ge(1-q)J\ge0$, proving the margin for the entire $\log31$ support class. Interior energy controls fluctuations; the logarithmic potential and weighted mean estimate absorb both arithmetic displacements, without assuming a sign for either autocorrelation or any zero real part. The stronger bounds $\delta_0$, $\delta_{19}$, and $1/100$ for shorter intervals remain valid; arbitrary-support positivity still requires the arithmetic input below.
 
-**Length $\log281$: two-sided Schur losses and reflection blocks.** Once the interval length exceeds $\log256$, the displacement $\log16$ is less than half the length. Both shift directions then act in a central strip. Retaining both losses leaves each cell its own Gamma-energy budget for square completion. The following manual derivation (`ARGUED`) proves that every complex $f\in C_c^\infty(\mathbb R)$ supported in an interval of length $0<\ell\le\log281$ satisfies
+**Length $\log311$: two-sided Schur losses and reflection blocks.** Once the interval length exceeds $\log256$, the displacement $\log16$ is less than half the length. Both shift directions then act in a central strip. Retaining both losses leaves each cell its own Gamma-energy budget for square completion. The following manual derivation (`ARGUED`) proves that every complex $f\in C_c^\infty(\mathbb R)$ supported in an interval of length $0<\ell\le\log311$ satisfies
 
 $$
 \mathcal W_{\rho,5}(f)\ge\frac1{1000}\|f\|_2^2.
 $$
 
-Choose a containing interval $[0,L]$ with $L=\log281$. The only prime powers below $281$ congruent to $1\pmod5$ are $11,16,31,41,61,71,81,101,121,131,151,181,191,211,241,251,256,271$. The trace at $11$ is $0$ and the power trace at $16$ is $-1$. The cubic $q(x)=x^3-x-1$ has no root at $31$ or $41$, so both traces are $-1$; one can check this using $x^{31}\equiv6x^2+6x+27$ and $x^{41}\equiv12x^2+2x-8\pmod q$, followed by a greatest-common-divisor calculation with $q$. At $61$ and $71$,
+Choose a containing interval $[0,L]$ with $L=\log311$. The only prime powers below $311$ congruent to $1\pmod5$ are $11,16,31,41,61,71,81,101,121,131,151,181,191,211,241,251,256,271,281$. The trace at $11$ is $0$ and the power trace at $16$ is $-1$. The cubic $q(x)=x^3-x-1$ has no root at $31$ or $41$, so both traces are $-1$; one can check this using $x^{31}\equiv6x^2+6x+27$ and $x^{41}\equiv12x^2+2x-8\pmod q$, followed by a greatest-common-divisor calculation with $q$. At $61$ and $71$,
 
 $$
 \begin{aligned}
@@ -616,7 +616,7 @@ b_\rho(251,1)&=0,\qquad b_\rho(2,8)=-1,\qquad b_\rho(271,1)=2.
 \end{aligned}
 $$
 
-The discriminant at $251$ is the nonsquare $234$. Modulo $2$, the cubic is irreducible and Frobenius has order three; its eighth power is still a three-cycle. Thus $256$ contributes $\log2/8$, while the three distinct roots at $271$ give the negative coefficient $-4\log271/\sqrt{271}$. The autocorrelation at the endpoint $281$ vanishes. The primitive local correction $\mathcal E_5$ retains $25$, with its next term at $625$; $\mathcal E_{23}$ still contributes nothing. Thus the complete identity is
+The discriminant at $251$ is the nonsquare $234$. Modulo $2$, the cubic is irreducible and Frobenius has order three; its eighth power is still a three-cycle. Thus $256$ contributes $\log2/8$, while the three distinct roots at $271$ give the negative coefficient $-4\log271/\sqrt{271}$. At $281$, $q(x)\equiv(x-129)(x^2+129x+61)\pmod{281}$; the quadratic discriminant is the nonsquare $99$, with $99^{140}\equiv-1\pmod{281}$, so $b_\rho(281,1)=0$. The autocorrelation at the endpoint $311$ vanishes. The primitive local correction $\mathcal E_5$ retains $25$, with its next term at $625$; $\mathcal E_{23}$ still contributes nothing. Thus the complete identity is
 
 $$
 \begin{aligned}
@@ -642,7 +642,7 @@ $$
  \bigl(\varphi(x-d_j)+\varphi(x+d_j)\bigr)\qquad(0<x<1)
 $$
 
-has quadratic form equal to the thirteen autocorrelations. Here $16^2<281<25^2$, so $d_1<1/2$ and $d_j>1/2$ for $j\ge2$. Let $T_{\mathrm{abs}}$ replace the coefficients by their absolute values. Extend the following weight by zero outside $(0,1)$. On the left half,
+has quadratic form equal to the thirteen autocorrelations. Here $16^2<311<25^2$, so $d_1<1/2$ and $d_j>1/2$ for $j\ge2$. Let $T_{\mathrm{abs}}$ replace the coefficients by their absolute values. Extend the following weight by zero outside $(0,1)$. On the left half,
 
 $$
 \begin{aligned}
@@ -662,32 +662,32 @@ Reflection gives $\mu(1-x)=\mu(x)$. For the positive shift, the exponent is $-3d
 
 | $j$ | $10^{16}\bar d_j$ | $10^{16}\bar a_j$ |
 | --- | --- | --- |
-| $1$ | $4917371972571216$ | $3465735902799726$ |
-| $2$ | $5708892068062398$ | $-3218875824868201$ |
-| $3$ | $6090406520828038$ | $12335246180352702$ |
-| $4$ | $6586269017275425$ | $11599250394033145$ |
-| $5$ | $7560148530963224$ | $10117740585649326$ |
-| $6$ | $7793850178622600$ | $2441360641484688$ |
-| $7$ | $8185225633183879$ | $-18368866206232799$ |
-| $8$ | $8505656041256861$ | $-8719619173812257$ |
-| $9$ | $8646489284749495$ | $8518959356607758$ |
-| $10$ | $8898482147820951$ | $8166008851250463$ |
-| $11$ | $9491879186997768$ | $-14737484330935845$ |
-| $12$ | $9834743945142433$ | $866433975699931$ |
-| $13$ | $9935733293524214$ | $-13612179326860018$ |
+| $1$ | $4830468214901344$ | $3465735902799726$ |
+| $2$ | $5607999929819917$ | $-3218875824868201$ |
+| $3$ | $5982771951926328$ | $12335246180352702$ |
+| $4$ | $6469871166997158$ | $11599250394033145$ |
+| $5$ | $7426539497612116$ | $10117740585649326$ |
+| $6$ | $7656110981544093$ | $2441360641484688$ |
+| $7$ | $8040569733880923$ | $-18368866206232799$ |
+| $8$ | $8355337237726086$ | $-8719619173812257$ |
+| $9$ | $8493681562720665$ | $8518959356607758$ |
+| $10$ | $8741221004975260$ | $8166008851250463$ |
+| $11$ | $9324131053787653$ | $-14737484330935845$ |
+| $12$ | $9660936429802688$ | $866433975699931$ |
+| $13$ | $9760141013088811$ | $-13612179326860018$ |
 
-Sort $\{i/800:0\le i\le800\}\cup\{\bar d_j,1-\bar d_j:1\le j\le13\}$ as $t_0<\cdots<t_{826}$. This gives $826$ cells refined at arithmetic endpoints, without requiring the true shifts to align exactly with cell boundaries. Write
+Sort $\{i/960:0\le i\le960\}\cup\{\bar d_j,1-\bar d_j:1\le j\le13\}$ as $t_0<\cdots<t_{986}$. This gives $986$ cells refined at arithmetic endpoints, without requiring the true shifts to align exactly with cell boundaries. Write
 
 $$
 \begin{aligned}
 I_i&=(t_i,t_{i+1}),\qquad h_i=t_{i+1}-t_i,\qquad D=\operatorname{diag}(h_i),\\
-\varphi&=p+r,\qquad p=\sum_{i=0}^{825}z_i\mathbf1_{I_i},\qquad
+\varphi&=p+r,\qquad p=\sum_{i=0}^{985}z_i\mathbf1_{I_i},\qquad
  \int_{I_i}r=0,\\
 \|\varphi\|_2^2&=z^*Dz+\|r\|_2^2.
 \end{aligned}
 $$
 
-Using the unnormalized cell means $z_i$ keeps every matrix entry rational. The following finite recipe specifies the kernel and potential enclosures without listing $826^2$ entries. Let $\lfloor y\rfloor_q=\lfloor qy\rfloor/q$. Let $L_-<L<L_+$ be outward logarithmic bounds with denominator $10^{18}$, and let $\log_-$ and $E_+$ denote logarithmic lower and exponential upper bounds at the same precision. They are obtained from
+Using the unnormalized cell means $z_i$ keeps every matrix entry rational. The following finite recipe specifies the kernel and potential enclosures without listing $986^2$ entries. Let $\lfloor y\rfloor_q=\lfloor qy\rfloor/q$. Let $L_-<L<L_+$ be outward logarithmic bounds with denominator $10^{18}$, and let $\log_-$ and $E_+$ denote logarithmic lower and exponential upper bounds at the same precision. They are obtained from
 
 $$
 \begin{aligned}
@@ -721,7 +721,7 @@ $$
  \ge z^*Gz+\sum_i\gamma_i\|r\|_{L^2(I_i)}^2.
 $$
 
-Only the original smooth function has its energy lowered; the step function $p$ need not have finite Gamma energy. To control arithmetic losses cell by cell, put $(\ell_i,u_i)=(t_i,t_{i+1})$ on the left half, and $(\ell_i,u_i)=(1-t_{i+1},1-t_i)$ on the right. Write $\lceil y\rceil_q=\lceil qy\rceil/q$, and take
+We lower the original smooth function's energy directly, without splitting it into separate energies of $p$ and $r$; same-cell terms remain in $\gamma_i$. To control arithmetic losses cell by cell, put $(\ell_i,u_i)=(t_i,t_{i+1})$ on the left half, and $(\ell_i,u_i)=(1-t_{i+1},1-t_i)$ on the right. Write $\lceil y\rceil_q=\lceil qy\rceil/q$, and take
 
 $$
 \begin{aligned}
@@ -732,7 +732,7 @@ M_i^-&=\frac12\sum_{j:u_i>d_j^-}A_j E_+(3d_j^+),\qquad
 M_i=\lceil M_i^++M_i^-\rceil_{10^6},\\
 \varepsilon&=\frac1{1000},\qquad
 \beta_i=\lfloor v_i+\gamma_i-M_i-\varepsilon\rfloor_{100},\\
-\beta_*&=\min_i\beta_i>\frac{33}{5}.
+\beta_*&=\min_i\beta_i>\frac{67}{10}.
 \end{aligned}
 $$
 
@@ -769,12 +769,12 @@ H&=G+\operatorname{diag}(h_i v_i)+B_0
 \end{aligned}
 $$
 
-An intersection has length $[\min(\text{right endpoints})-\max(\text{left endpoints})]_+$. The weighted length $\mathcal L_\beta$ is a difference of a piecewise linear primitive and is exactly rational. A single-shift overlap has error at most $\delta$, and a two-shift overlap at most $2\delta$; weighting multiplies these bounds by $1/\beta_*$. Put $n=826$, $S=12$, and $h_*=\min_i h_i>1/8200$. For the mass-normalized norm $\|M\|_D=\|D^{-1/2}MD^{-1/2}\|$, weighted row sums give
+An intersection has length $[\min(\text{right endpoints})-\max(\text{left endpoints})]_+$. The weighted length $\mathcal L_\beta$ is a difference of a piecewise linear primitive and is exactly rational. A single-shift overlap has error at most $\delta$, and a two-shift overlap at most $2\delta$; weighting multiplies these bounds by $1/\beta_*$. Put $n=986$, $S=12$, and $h_*=\min_i h_i>1/72000$. For the mass-normalized norm $\|M\|_D=\|D^{-1/2}MD^{-1/2}\|$, weighted row sums give
 
 $$
 \begin{aligned}
-\|B-B_0\|_D&\le n(13+S/h_*)\delta=e_B<9\cdot10^{-9},\\
-e_C&=(26nS+2nS^2/h_*)\delta<2\cdot10^{-7},\\
+\|B-B_0\|_D&\le n(13+S/h_*)\delta=e_B<10^{-7},\\
+e_C&=(26nS+2nS^2/h_*)\delta<3\cdot10^{-6},\\
 \|C_\beta-C_{\beta,0}\|_D&\le e_C/\beta_*,\\
 \|B\|_D+\|B_0\|_D&<12,\\
 e_B+\beta_*^{-1}(e_C+12e_B)&<\frac1{10000}.
@@ -787,8 +787,8 @@ Finally, decompose the rational matrix by reflection. The partition, potential, 
 
 $$
 \begin{aligned}
-\iota(i)&=825-i,\qquad H_{ik}=H_{\iota(i),\iota(k)},\\
-(H_\pm)_{ik}&=H_{ik}\pm H_{i,\iota(k)}\qquad(0\le i,k\le412),\\
+\iota(i)&=985-i,\qquad H_{ik}=H_{\iota(i),\iota(k)},\\
+(H_\pm)_{ik}&=H_{ik}\pm H_{i,\iota(k)}\qquad(0\le i,k\le492),\\
 q_i^\pm&=\frac{z_i\pm z_{\iota(i)}}{\sqrt2},\\
 z^*Hz&=(q^+)^*H_+q^++(q^-)^*H_-q^-.
 \end{aligned}
@@ -805,18 +805,18 @@ Enclose each initial entry in a rational interval with denominator $10^{24}$, ro
 
 | $i$ | $10^6p_i^+>$ | $10^6p_i^->$ |
 | --- | --- | --- |
-| $0\le i\le41$ | $1959$ | $1961$ |
-| $42\le i\le83$ | $4685$ | $4688$ |
-| $84\le i\le125$ | $1692$ | $1694$ |
-| $126\le i\le167$ | $2519$ | $2517$ |
-| $168\le i\le209$ | $2622$ | $2618$ |
-| $210\le i\le251$ | $11971$ | $11766$ |
-| $252\le i\le293$ | $1404$ | $1403$ |
-| $294\le i\le335$ | $3241$ | $3241$ |
-| $336\le i\le377$ | $3972$ | $3982$ |
-| $378\le i\le412$ | $274$ | $5300$ |
+| $0\le i\le49$ | $320$ | $320$ |
+| $50\le i\le99$ | $1398$ | $1398$ |
+| $100\le i\le149$ | $1871$ | $1872$ |
+| $150\le i\le199$ | $1272$ | $1271$ |
+| $200\le i\le249$ | $165$ | $165$ |
+| $250\le i\le299$ | $643$ | $643$ |
+| $300\le i\le349$ | $1318$ | $1317$ |
+| $350\le i\le399$ | $4044$ | $4045$ |
+| $400\le i\le449$ | $4274$ | $4288$ |
+| $450\le i\le492$ | $127$ | $3272$ |
 
-All pivots in both blocks are strictly positive, so $H$ is positive definite. Combining this with the full-space fluctuation estimate and matrix error bounds proves the margin for the entire $\log281$ support class. The unequal-cell mass matrix, all thirteen arithmetic signs, and the primitive correction at $25$ are retained. Reflection certifies both even and odd directions; the fluctuation estimate then covers every complex test function satisfying the support condition. Arbitrary-support positivity remains unproved. [Exact rational verifier and interval certificate](https://github.com/the-omega-institute/trureturing-books/issues/3656#issuecomment-7255511938)
+All pivots in both blocks are strictly positive, so $H$ is positive definite. Combining this with the full-space fluctuation estimate and matrix error bounds proves the margin for the entire $\log311$ support class. The unequal-cell mass matrix, all thirteen arithmetic signs, and the primitive correction at $25$ are retained. Reflection certifies both even and odd directions; the fluctuation estimate then covers every complex test function satisfying the support condition. Arbitrary-support positivity remains unproved. [Exact rational verifier and interval certificate](https://github.com/the-omega-institute/trureturing-books/issues/3704)
 
 ### The Arithmetic Input Still Needed for Arbitrary Support
 
@@ -868,7 +868,18 @@ $$
 \mathcal W_{\rho,5}(f)\ge\varepsilon\|f\|_2^2-\mathcal R_g(f).
 $$
 
-Thus an independent signed bound $\mathcal R_g(f)\le\varepsilon\|f\|_2^2$ for every $f$ would complete this localization route. It retains both partial overlaps within the window and every arithmetic displacement outside it, where $\kappa_g(r)=0$.
+Thus an independent signed bound $\mathcal R_g(f)\le\varepsilon\|f\|_2^2$ for every $f$ would complete this localization route. It retains both partial overlaps within the window and every arithmetic displacement outside it, where $\kappa_g(r)=0$. But replacing each local form by a scalar lower bound discards energy. Retain the excess by setting
+
+$$
+\begin{aligned}
+E_g(f)&=\int_{\mathbb R}\left(\mathcal W_{\rho,5}(f_t)
+                    -\varepsilon\|f_t\|_2^2\right)dt,\\
+\mathcal W_{\rho,5}(f)-\varepsilon\|f\|_2^2
+ &=E_g(f)-\mathcal R_g(f).
+\end{aligned}
+$$
+
+Take $\varepsilon=1/1000$. By retaining excess Gamma energy, the cell certificate above proves $E_g(f)\ge\mathcal R_g(f)$ for the entire test class of support length at most $\log311$, for every such normalized smooth window. This comparison follows from the complete-form certificate; the shorter-interval scalar margin alone does not imply it. The remainder obstructions below do not exclude this comparison.
 
 **The cost of taking absolute values term by term.** Set $D_g=2\int_0^\infty K(v)(1-\kappa_g(v))\,dv$. Cauchy–Schwarz gives
 
@@ -892,7 +903,7 @@ The strict inequalities use $\log((1+x)/(1-x))>2x$ for $0<x<1$ and $281<5^4$. Mo
 
 This rules out combining the existing margin with that separate absolute-value estimate; it constructs no negative test for $\mathcal W_{\rho,5}$. Whether retaining signs suffices must be tested for a concrete window.
 
-**A signed test for the sine window.** Its explicit derivative energy makes the sine window a natural candidate for testing small-displacement losses; such control does not ensure a sufficiently small complete remainder. The following is again a manual derivation (`ARGUED`). Set $L=\log281$, $B=\log311$, and define
+**From the sine window to every short window.** Sines have an explicit autocorrelation: test this candidate first, then ask whether another window can remove the loss. The following is still a manual derivation (`ARGUED`). Set $L=\log281$ and $B=\log311$, and define
 
 $$
 \begin{aligned}
@@ -905,39 +916,61 @@ k(x)&=(1-x)\cos(\pi x)+\frac{\sin(\pi x)}\pi\quad(0\le x\le1),
 \end{aligned}
 $$
 
-The autocorrelation formula follows by integrating the product of two sines over $0<u<T-|v|$. For $0<x<1$, $k'(x)=-\pi(1-x)\sin(\pi x)\le0$, so $0\le k\le1$. Take the window $g=h_L$ and test $f=h_B$. Among prime powers below $311$ congruent to $1$ modulo $5$, only $281$ is added to the preceding census. The cubic $q$ has exactly one root, $129$, modulo $281$, so Frobenius is a transposition and $b_\rho(281,1)=0$; the autocorrelation at the endpoint $311$ vanishes. Thus the nonzero arithmetic terms are precisely the same thirteen, including the primitive correction at $25$; $23^4$ remains outside the support. Write
+Integrating the product of two sines gives the autocorrelation. Since $k'(x)=-\pi(1-x)\sin(\pi x)\le0$, we have $0\le k\le1$. Among prime powers below $311$ congruent to $1$ modulo $5$, only $281$ is added to the preceding census; $q$ has just one root, $129$, modulo $281$, so $b_\rho(281,1)=0$. The endpoint $311$ has zero autocorrelation. The nonzero arithmetic terms remain precisely the same thirteen, including the primitive correction at $25$, with $23^4$ outside the support. Take $g=h_L$, $f=h_B$, and write $J=\sum_ja_j(1-k(s_j/L))k(s_j/B)$. Divide the Gamma integral into $1024$ cells in $v/B$, taking right endpoints for decreasing $K,k$ and left endpoints for increasing $1-k$. This gives
 
 $$
-J=\sum_{j=1}^{13}a_j\bigl(1-k(s_j/L)\bigr)k(s_j/B).
+\Gamma_{h_L}(h_B)>\frac{5769}{10000},\qquad
+\frac{3568}{10000}<J<\frac{3569}{10000},\qquad
+\mathcal R_{h_L}(h_B)>\frac{22}{100}.
 $$
 
-Then $\mathcal R_{h_L}(h_B)=\Gamma_{h_L}(h_B)-J$, retaining every sign. With $N=1024$, use the decrease of $K,k$ and increase of $1-k$ to minorize each cell of the integral under $v=Bx$:
+The [exact rational certificate](https://github.com/the-omega-institute/trureturing-books/issues/3681) uses logarithmic series with tail bounds, Machin's formula, and Taylor remainders, independently of floating-point quadrature. Approximate $h_L,h_B$ in $H^1$ by normalized real $C_c^\infty$ functions inside their respective open intervals. Autocorrelation convergence and $1-\kappa_g(v)\le\min\{2,v^2\|g'\|_2^2/2\}$ permit dominated convergence, so sufficiently close smooth windows and tests still give $\mathcal R_g(f)>1/5$.
+
+For any real $g\in C_c^\infty(\mathbb R)$ with $\|g\|_2=1$ supported in an interval of length $L$, a stronger obstruction holds: $\mathcal R_g(h_B)>1/100$. Translate the support to $[0,L]$ and set $\varphi(x)=\sqrt Lg(Lx)$, zero outside $(0,1)$. Writing the loss $1-\kappa_g$ as a squared translation difference gives
 
 $$
 \begin{aligned}
-\Gamma_{h_L}(h_B)
- &=2B\int_0^1K(Bx)\bigl(1-k(Bx/L)\bigr)k(x)\,dx\\
- &\ge G_N:=\frac{2B}{N}\sum_{i=0}^{N-1}
- K\!\left(\frac{B(i+1)}N\right)
- \left(1-k\!\left(\frac{Bi}{NL}\right)\right)
- k\!\left(\frac{i+1}N\right),\\
-G_{1024}&>\frac{5769}{10000},\qquad
- \frac{3568}{10000}<J<\frac{3569}{10000},\\
-\mathcal R_{h_L}(h_B)&>\frac{22}{100}.
+w(v)&=K(v)k(v/B),\qquad c_j=a_jk(s_j/B),\qquad S=\sum_jc_j,\\
+(T_c\varphi)(x)&=\frac12\sum_jc_j\bigl(\varphi(x-s_j/L)+\varphi(x+s_j/L)\bigr),\\
+V(x)&=\int_{Lx}^{B}w(v)\,dv+\int_{L(1-x)}^{B}w(v)\,dv,\\
+\mathcal R_g(h_B)&=\int_0^1(V(x)-S)|\varphi(x)|^2\,dx+\langle T_c\varphi,\varphi\rangle\\
+&\quad+\frac L2\int_0^1\!\int_0^1w(L|x-y|)|\varphi(x)-\varphi(y)|^2\,dx\,dy.
 \end{aligned}
 $$
 
-These rational inequalities have a finite interval certificate, independent of floating-point quadrature. It encloses logarithms using the tail of $\log y=2\sum_{j\ge0}z^{2j+1}/(2j+1)$, $z=(y-1)/(y+1)$, encloses $\pi$ by Machin's formula, and bounds trigonometric and exponential functions by Taylor polynomials with remainders. Each cell uses only the monotone minorant above; the $i=0$ term vanishes because $1-k(0)=0$, avoiding evaluation of the singular kernel at zero. [Exact rational verifier and bounds](https://github.com/the-omega-institute/trureturing-books/issues/3681)
-
-The endpoint regularity of the sines must still be reconciled with the original test class. Both $h_L\in H_0^1(0,L)$ and $h_B\in H_0^1(0,B)$ admit real $C_c^\infty$ approximations inside their respective open intervals, converging in $H^1$ and then normalized. Call the resulting windows and tests $g_n,f_n$. Their autocorrelations converge pointwise, their derivative norms are uniformly bounded, and
+Choosing a window has become a fixed signed energy problem. Take $N=64$, $h=1/N$, $I_i=(ih,(i+1)h)$, and write $\varphi=p+r$, where $p|_{I_i}=z_i$ and $\int_{I_i}r=0$. Choose rational minorants $q_{ik}\le Lw(L(|i-k|+1)h)$ and $v_i\le\inf_{I_i}V$. Since $w$ is nonnegative and decreasing, the first bounds the kernel on each pair of cells. For the second, integrate from $L(i+1)h$ and $L(1-ih)$ to $B$, keeping the complete contained cells of a $4096$-step uniform mesh and using right rectangles. Then
 
 $$
-1-\kappa_{g_n}(v)\le
- \min\left\{2,\frac{v^2}2\|g_n'\|_2^2\right\},
-\qquad |C_{f_n}(v)|\le1.
+\begin{aligned}
+\gamma_i&=h\sum_kq_{ik},\qquad
+ z^*Gz=h^2\sum_{i<k}q_{ik}|z_i-z_k|^2,\\
+\Gamma_g(h_B)&\ge z^*(G+h\operatorname{diag}(v_i))z
+ +\sum_i(v_i+\gamma_i)\|r\|_{L^2(I_i)}^2,\\
+A&=\frac{71}{100},\quad S_+=\frac{438}{1000},\quad
+ \varepsilon=\frac1{100},\quad\beta=\frac{49}{10},\quad\eta=10^{-6},\\
+\|T_c\|&\le\sum_j|c_j|<A,\qquad \sum_j|\bar c_j|<A,\qquad S<S_+,\\
+ \min_i(v_i+\gamma_i-S_+-A-\varepsilon)>\beta.
+\end{aligned}
 $$
 
-This bound cancels the singularity of $K(v)$ near zero and is integrable at infinity. Dominated convergence and the finite arithmetic sum give $\mathcal R_{g_n}(f_n)\to\mathcal R_{h_L}(h_B)$. Consequently, for sufficiently large $n$, $\mathcal R_{g_n}(f_n)>1/5$, with window and test support lengths still at most $L,B$. Even with all arithmetic signs retained, the sine window and these sufficiently close smooth windows therefore fail the uniform bound $\mathcal R_g(f)\le\|f\|_2^2/1000$ needed for the current margin. This excludes that window combined with the fixed margin; it does not refute positivity of the complete form or exclude other windows or estimates retaining more local energy. The missing arithmetic conclusion for arbitrary support remains
+The [complete rational generator](https://github.com/the-omega-institute/trureturing-books/issues/3693) verifies these bounds and the following matrices. It uses the elementary-function enclosures above, taking lower endpoints for $q_{ik},v_i$, and rational approximations $\bar c_j,\bar d_j$ to $c_j,d_j=s_j/L$ with error strictly below $\delta=10^{-12}$. Put $B_{ik}=\langle T_c\mathbf1_{I_k},\mathbf1_{I_i}\rangle$, using the mass matrix $hI$ to normalize operator norms. Thus
+
+$$
+\begin{aligned}
+(B_0)_{ik}&=\frac12\sum_{j,\sigma=\pm1}\bar c_j
+ |I_i\cap(I_k+\sigma\bar d_j)|,\\
+\|B-B_0\|_{hI}&\le64^2\delta(A+13h)
+ =\frac{1461}{390625000000}<\eta,\\
+H&=G+h\operatorname{diag}\!\left(v_i-S_+-\varepsilon-\frac{A^2}{\beta}-\eta\right)+B_0,\\
+\mathcal R_g(h_B)-\varepsilon\|\varphi\|_2^2
+ &\ge z^*Hz+\beta\|r\|_2^2-2A\|p\|_2\|r\|_2
+       +\frac{A^2}{\beta}\|p\|_2^2\ge z^*Hz.
+\end{aligned}
+$$
+
+Overlap lengths in the first line are $1$-Lipschitz in displacement, giving the error bound in the second. The reserved $\eta$ absorbs that error; the last line uses $|\langle T_cp,r\rangle|\le A\|p\|_2\|r\|_2$ and completes a square. All $64$ outward-rounded rational LDL pivots exceed $1/1000$, so $H$ is positive definite. If $p\ne0$, then $z^*Hz>0$; if $p=0$, the term $\beta\|r\|_2^2>0$ remains. Hence every normalized window satisfies the strict bound $\mathcal R_g(h_B)>1/100$, including all fluctuations within cells.
+
+Finally fix any such $g$ and approximate $h_B$ in $H^1$ by normalized real smooth $f_n$ inside $(0,B)$. The same dominating bound gives $\mathcal R_g(f_n)\to\mathcal R_g(h_B)$, so eventually $\mathcal R_g(f_n)>1/200>1/1000$. This excludes the uniform remainder bound with fixed margin $1/1000$ for every normalized smooth real window of length at most $\log281$; it produces no negative test for the complete Weil form. Stronger local lower bounds, longer windows, or gluing that retains local energy remain possible. The missing arithmetic conclusion for arbitrary support remains
 
 $$
 \mathcal P_5(f*\widetilde f)+\mathcal E_5(f*\widetilde f)

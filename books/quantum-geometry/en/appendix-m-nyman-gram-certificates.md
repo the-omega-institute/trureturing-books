@@ -235,6 +235,100 @@ $$
 
 Thus, for the preceding trials with finite scaled-error lower limit, certifying $\mathcal E_{N_j}\to0$ along dimensions tending to infinity suffices to retain a sharp attainable upper bound without computing $P_N\chi$. No gap uniform in dimension is supplied: $g,\ell,\sigma$ may shrink, and candidate coefficients and changes of basis amplify the Gram enclosure error. All these factors must remain in the accuracy budget. The Gram certification stage uses rational logarithm enclosures; it is the balanced trial-error certificate that has no logarithmic terms. These residual and enclosure formulas remain manual derivations, not separately checked in Lean.
 
+**Certifying the normalized tail direction directly (manual derivation).** Balancing uses only $u_K/\alpha_K$, so we can certify that direction without first approximating the unnormalized $u_K$. For $1\le K\le N$, abbreviate $T=T_K$, $G=G_K$, $a=a_K$, and define the interior Gram matrix by
+
+$$
+H_0=\left[\int_0^1\rho_k(x)\rho_l(x)\,dx\right]_{k,l\le K},
+\qquad G=H_0+aa^{\top}.
+$$
+
+The second identity retains the common reciprocal tail on $(1,\infty)$ exactly. If $H_0$ is positive definite, set $x=H_0^{-1}a$ and $\nu=a^{\top}x>0$. Then
+
+$$
+G^{-1}a=\frac{x}{1+\nu},\qquad
+\alpha_K=\frac{\nu}{1+\nu},\qquad
+w_*:=\frac{u_K}{\alpha_K}=\frac{Tx}{\nu}.
+$$
+
+Indeed, $Gx=(1+\nu)a$, and the projection formula gives the result. It also identifies $w_*$ as the unique direction of minimum norm in $V_K$ with tail moment $1$: whenever $a^{\top}b=1$, we have $\|Tb\|_2^2=1+1/\nu+\|Tb-w_*\|_2^2$, since $b-x/\nu$ is orthogonal to $x$ in the $H_0$ inner product and has zero reciprocal tail.
+
+Take a rational vector $r$, requiring only that its actual rational tail moment $s=a^{\top}r\ne0$. Set $\widehat w=Tr/s$ and choose any rational number $\tau$. Writing $e=H_0r-\tau a$ gives the exact identity
+
+$$
+\begin{aligned}
+\|\widehat w-w_*\|_2^2
+ &=\frac{1}{s^2}\left(e^{\top}H_0^{-1}e
+       -\frac{(a^{\top}H_0^{-1}e)^2}{\nu}\right)\\
+ &\le\frac{e^{\top}H_0^{-1}e}{s^2}.
+\end{aligned}
+$$
+
+**Proof.** Put $z=H_0^{-1}e$. Then $r=\tau x+z$ and $s=\tau\nu+a^{\top}z$, so $r/s-x/\nu=(z-(a^{\top}z)x/\nu)/s$. The bracket is the component of $z$ orthogonal to $x$ in the $H_0$ inner product. The difference has zero tail moment, so its full-space Gram quadratic form equals its interior quadratic form. Orthogonal decomposition gives the identity. $\square$
+
+This yields a sufficient check using rational arithmetic throughout. Retain the breakpoint enclosure $|G-\widehat G|\le E$ and set $\widehat H_0=\widehat G-aa^{\top}$. The same $E$ encloses the interior matrix error, and $\delta_G=\max_i\sum_jE_{ij}$ is unchanged. If a rational $g_0>0$ satisfies $\widehat H_0-(g_0+\delta_G)I\succeq0$, certifiable by exact rational $LDL^{\top}$ factorization, then $H_0\succeq g_0I$. Define
+
+$$
+\begin{aligned}
+U_0&=\sum_i\left(
+ |(\widehat H_0r-\tau a)_i|+(E|r|)_i\right)^2,\\
+\mathcal D_K&=\frac{U_0}{g_0s^2},&
+\|\widehat w-w_*\|_2^2&\le\mathcal D_K.
+\end{aligned}
+$$
+
+The entrywise enclosure gives $\|e\|_{\ell^2}^2\le U_0$; apply $H_0^{-1}\preceq g_0^{-1}I$. The check requires neither $x,\nu$ nor the target moments, and $s$ may be negative. The freedom to choose $\tau$ reflects the component along $x$ removed by normalization. Multiplying $(r,\tau)$ by any nonzero rational leaves both $\widehat w$ and $\mathcal D_K$ unchanged. The spectral margin $g_0$, coefficient amplification $E|r|$, and actual denominator $s^2$ must all remain in the budget.
+
+**Certification on the zero-tail subspace.** The full interior spectral-gap condition can be restricted to the directions that balancing actually changes. For $K\ge2$, take a rational matrix $Z\in\mathbb Q^{K\times(K-1)}$ whose columns form a basis of $\ker(a^{\top})$; since $a_1=1$, an explicit choice is $Z_j=e_j-a_je_1$, $2\le j\le K$. Put $b_0=e_1$ and require only that the restricted interior matrix $A=Z^{\top}H_0Z$ be positive definite, without requiring $H_0$ to be invertible. Define
+
+$$
+q=Z^{\top}H_0b_0,\qquad
+b_*=b_0-ZA^{-1}q.
+$$
+
+Then $a^{\top}b_*=1$ and $Z^{\top}H_0b_*=0$. For any $a^{\top}b=1$, write $b-b_*=Zy$. We have $\langle Tb_*,T(b-b_*)\rangle=0$: stationarity cancels the interior cross term, and the zero tail moment cancels the upper-tail cross term. Thus $Tb_*$ is the unique minimum-norm function with tail moment $1$. Since $\langle u_K,f\rangle=\langle t,f\rangle$ for every $f\in V_K$, this function is again $w_*=u_K/\alpha_K$, without using the inverse of the full interior matrix.
+
+For any $r,s$ as above, put $h=Z^{\top}H_0r$. Writing $r/s-b_*=Zy$ gives $Ay=h/s$ and hence the exact full-space error identity
+
+$$
+\left\|\frac{Tr}{s}-w_*\right\|_2^2
+ =\frac{h^{\top}A^{-1}h}{s^2}.
+$$
+
+Here $Z^{\top}a=0$ automatically removes any residual term $\tau a$. To certify the identity with the same breakpoint enclosure, define the rational quantities
+
+$$
+\begin{aligned}
+\widehat A&=Z^{\top}\widehat H_0Z,&F_Z&=|Z|^{\top}E|Z|,\\
+\delta_Z&=\max_i\sum_j(F_Z)_{ij},\\
+\widehat h&=Z^{\top}\widehat H_0r,&d_Z&=|Z|^{\top}E|r|.
+\end{aligned}
+$$
+
+If a rational $g_Z>0$ satisfies $\widehat A-(g_Z+\delta_Z)I\succeq0$, exact rational factorization certifies $A\succeq g_ZI$. Consequently,
+
+$$
+\begin{aligned}
+U_Z&=\sum_i(|\widehat h_i|+(d_Z)_i)^2,&
+\mathcal D_K^{\ker}&=\frac{U_Z}{g_Zs^2},\\
+\left\|\frac{Tr}{s}-w_*\right\|_2^2&\le\mathcal D_K^{\ker}.
+\end{aligned}
+$$
+
+The proof uses only $|A-\widehat A|\le F_Z$, $|h-\widehat h|\le d_Z$, and $A^{-1}\preceq g_Z^{-1}I$. Thus $\mathcal D_K^{\ker}$ can replace $\mathcal D_K$ in the balancing-rate bound below. The budget must retain change-of-basis amplification $|Z|$, candidate-coefficient amplification $E|r|$, the restricted spectral margin $g_Z$, and the actual denominator $s^2$. Multiplying $r$ by any nonzero rational changes neither the direction nor the error bound. For $K=1$ there are no zero-tail directions: every candidate with nonzero tail moment normalizes to the same function, so the error is zero without a spectral gap or inverse for an empty matrix.
+
+For example, take the abstract Gram data $a=(1,1/2)^{\top}$, $Z=(-1/2,1)^{\top}$, and $H_0=ZZ^{\top}$. The full $H_0$ is singular, but $A=25/16>0$. With $r=e_1$ we have $s=1$, $h=-5/8$, $b_*=(4/5,2/5)^{\top}$, and exact error $1/4$, certified by $E=0$ and $g_Z=25/16$. This illustrates data covered by the restricted test but excluded by the full-gap test; it does not assert that these are interior Gram data of the actual Nyman basis. These constrained identities and enclosure bounds are **manual derivations, not separately checked in Lean**.
+
+For the original rational trial $v\in V_N$, set $\widehat Bv=v-S(v)\widehat w$. Its coefficients remain rational and its tail moment is exactly zero. When $\chi\in\mathcal V$, the triangle inequality and $|S(v)|\le\sqrt{R(v)}$ give
+
+$$
+\sqrt{R(\widehat Bv)}
+\le\left(\sqrt{\frac{\alpha_\infty}{\alpha_K}}
+             +\sqrt{\mathcal D_K}\right)\sqrt{R(v)}.
+$$
+
+Without $\chi\in\mathcal V$, replacing the square-root ratio by $1/\sqrt{\alpha_K}$ gives an unconditional bound. Thus trials with the finite scaled liminf above need only $K_j\to\infty$ and $\mathcal D_{K_j}\to0$ to retain an attainable sharp upper rate. The existing breakpoint certificate applies directly to the coefficients $c-S(v)r/s$, with $r$ extended by zeros. This finite error certificate for the normalized direction is not separately checked in Lean; it constructs neither an original sharp trial nor a proof of zero simplicity.
+
+
 **From coefficient conditioning to a finite cutoff.** Apply the full-preconditioning test in dimension $1\le m\le N$, with rational $0<\eta<1/2$ and $U_C/(1-\kappa)\le\eta^2$. It certifies $\|T_mr-u_m\|_2\le\eta$ and the positive rational moment $\gamma=a_m^{\top}r\ge1/2-\eta$. For a rational trial $v_c\in V_N$, extend $r$ by zeros and set $b=c-S(c)r/\gamma$. Then $S(b)=0$ exactly. Write $C_b=1+\|b\|_{\ell^1}$ and define the rational budgets
 
 $$

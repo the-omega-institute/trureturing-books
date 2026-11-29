@@ -39,9 +39,43 @@ $$
 
 因此，把提升公式中带非零权重的角色直接换成有限阶 $\psi$，不能沿用原假设；若要经变权角色的特殊值逼近有限阶角色，还须另证极限、周期与分母控制。现有特殊值与体积机制服务于约 $76\,000$ 行紧凑证明的 Dirichlet GRH 终局，尚未给出一般 Hecke $L$ 函数的临界带零点控制，也不构造以黎曼零点为谱的自伴算子或单独构成独立的人类可读 RH 证明。一般 Dedekind、Hecke、Artin GRH 与零点单重性仍各需新的论证。
 
+## 固定尺度上的二次扭曲均方 {#sec-ou-appb-twist-mollified-moment}
+
+辅助素数的选择需要避开在目标区域内有零点的扭曲。固定一个本原 Dirichlet 特征后，可以先在每个二倍区间控制磨光后的 $L$ 值偏离 $1$ 的程度，再从这项均方估计得到有零点的素数个数。[辅助二次扭曲](appendix-b.md#sec-ou-appb-twist-noncancellation)
+
+::: {.theorem #thm-ou-appb-twist-mollified-moment title="二次扭曲的归一化均方界" lean="D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/MollifiedMoment.sum_sq_mollified_quadTwist_div_le"}
+设 $f\ge1$，$\psi$ 为模 $f$ 的本原复 Dirichlet 特征，$j\in\{0,1\}$ 满足 $\psi(-1)=-(-1)^j$。取 $0<a\le1/8$ 和紧集 $K\subseteq\{\operatorname{Re}s\ge 1/2+a\}$。对整数 $X\ge2$，记 $\mathcal D_X$ 为 $X<d\le 2X$、$d\equiv7\bmod8$ 且 $(d,f)=1$ 的素数集，并令 $\chi_d(n)=(n/d)$。磨光器取长度 $U=\lfloor X^{a/3}\rfloor$，
+
+$$
+M_d(s)=\sum_{m=1}^{U}\mu(m)(\psi\chi_d)(m)m^{-s}.
+$$
+
+存在 $C>0$，对每个这样的 $X$ 及每个 $s\in K$，都有
+
+$$
+\frac1X\sum_{d\in\mathcal D_X}
+  \lvert L(s,\psi\chi_d)M_d(s)-1\rvert^2
+  \le C X^{-a^2/2}.
+$$
+:::
+
+::: proof
+在 $1/\sqrt{2fX}$ 处分割 theta–Mellin 积分，将保留一侧的高斯级数截断到 $\lfloor X^{1/2+a/16}\rfloor$。与 $M_d$ 相乘后按指标乘积重新分组。低段使用 Möbius 消去，高段分别估计平方、二倍平方的共振项与其余项。合并下截点余项与高斯截断误差后，用高斯 Mellin 因子的模在 $K$ 上的统一正下界完成归一化。完整证明由 Lean 内核检查。
+:::
+
+**从逐点均方到圆盘上的坏素数个数（手工推导）。** 取 $\overline B(c,R)\subseteq\{\operatorname{Re}s\ge1/2+a\}$ 与 $0<r<R$，在外圆周上应用上述均方界。令 $F_d(s)=L(s,\psi\chi_d)M_d(s)-1$。这些扭曲均为非主特征，故 $F_d$ 在闭圆盘的邻域全纯。对每枚使内盘 $\overline B(c,r)$ 中出现 $L$ 零点的素数选一个零点 $w_d$。在 $w_d$ 处有 $F_d(w_d)^2=1$。把各项的柯西公式相加，并用外圆周上的 $\lvert z-w_d\rvert\ge R-r$，得到
+
+$$
+\#\{d\in\mathcal D_X : L(\cdot,\psi\chi_d)
+       \text{ 在 }\overline B(c,r)\text{ 中有零点}\}
+\le \frac{R}{R-r}\,C X^{1-a^2/2}.
+$$
+
+每枚素数至多计一次。常数可依赖固定的特征、圆盘与 $a$。将同一圆盘论证用于一般 Hecke 角色，还需为相应扭曲族建立均方界。[柯西公式推导](https://github.com/the-omega-institute/trureturing-requests/issues/764#issuecomment-7254549489)
+
 ## 三次域的二面体例子 {#sec-ou-appb-cubic-hecke}
 
-上述边界可以用一个具体数域检验。以下为手工推导（`ARGUED`），使用 Milne [Class Field Theory, VIII §10](https://www.jmilne.org/math/CourseNotes/CFT.pdf) 的 Artin $L$ 函数诱导性质。取 $f(x)=x^3-x-1$，$\alpha$ 为其实根，$F=\mathbb Q(\alpha)$。有理根只能为 $\pm1$，二者均非根；故 $f$ 不可约。三次多项式的判别式为
+一个具体数域可以检验范数下降的边界。以下为手工推导（`ARGUED`），使用 Milne [Class Field Theory, VIII §10](https://www.jmilne.org/math/CourseNotes/CFT.pdf) 的 Artin $L$ 函数诱导性质。取 $f(x)=x^3-x-1$，$\alpha$ 为其实根，$F=\mathbb Q(\alpha)$。有理根只能为 $\pm1$，二者均非根；故 $f$ 不可约。三次多项式的判别式为
 
 $$
 \operatorname{disc}(f)=-4(-1)^3-27(-1)^2=-23.
