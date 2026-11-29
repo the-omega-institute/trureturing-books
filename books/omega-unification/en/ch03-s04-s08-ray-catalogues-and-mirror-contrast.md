@@ -674,23 +674,14 @@ The series converges for each $s>0$. The limit follows from a Riemann sum of mes
 - <a id="mirror-arc-two-blind-cuts-same-endpoint"></a> [Can two observers recover the tick count by matching readings from the same endpoint when neither can distinguish it alone?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-two-blind-cuts-same-endpoint)
 - <a id="mirror-arc-prime-clocks-reused-trigram-returns"></a> [When one zeta zero drives two native gate ticks, what returns to its starting value if the trigrams swap sides?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-prime-clocks-reused-trigram-returns)
 - <a id="mirror-arc-swapped-gates-dark-port"></a> [When every path takes two ticks, can all 64 addresses cancel at one detection port?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-swapped-gates-dark-port)
-
 - <a id="mirror-arc-rotor-prime-power-height-contrast"></a> [Can two settings of the same bilateral gate read out the prime-power weight?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-rotor-prime-power-height-contrast)
-
 - <a id="mirror-arc-prime-gram-joined-leg-defect"></a> [Does multiplying the real readings of two prime-clock legs reproduce the reading of the whole path?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-prime-gram-joined-leg-defect)
-
 - <a id="mirror-arc-zero-index-at-shutter-threshold"></a> [How accurate must the shutters be to guarantee at least 100 detour detections in the first 128 zeros?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-zero-index-at-shutter-threshold)
-
 - <a id="mirror-arc-two-native-address-negative-lift-bit-cost"></a> [If two native ticks close projectively with a negative spinor sign, how many address bits must the second tick change?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-two-native-address-negative-lift-bit-cost)
-
 - <a id="mirror-arc-depth-four-missing-prime-exact-gap"></a> [Without the norm-thirteen arc, how close can four norm-five rotors bring the Hopf direction to its target?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-depth-four-missing-prime-exact-gap)
-
 - <a id="mirror-arc-zero-catalogue-dephasing-invisible-total"></a> [Can a fully dephased finite zero catalogue give exactly the same total click rate as its coherent preparation?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-zero-catalogue-dephasing-invisible-total)
-
 - <a id="mirror-arc-smooth-gate-prime-square-bias"></a> [Can the explicit formula predict a bias in spinor returns when the trigram signs are sampled smoothly?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-smooth-gate-prime-square-bias)
-
 - <a id="mirror-arc-swapped-prime-conjugate-optimal-probe"></a> [After the two addresses swap sides, which probe best resolves the directional difference between conjugate zeros?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-swapped-prime-conjugate-optimal-probe)
-
 - <a id="mirror-arc-dark-port-best-memory-bit"></a> [Which one bit of path memory makes the dark port of the 64 gates brightest?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-dark-port-best-memory-bit)
 
 <a id="mirror-arc-eight-octant-clock-metric"></a>
@@ -704,166 +695,29 @@ Constant coefficients turn this distinction into a test on paths with common end
 - <a id="mirror-arc-common-endpoint-clock-reconstruction"></a> [Can terminal clocks recover when a direction slowed down along the way?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-common-endpoint-clock-reconstruction)
 
 - <a id="mirror-arc-octant-clock-optimal-diagonal-recovery"></a> [Which two extra clock directions minimize the error in the diagonal metric components?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-octant-clock-optimal-diagonal-recovery)
-
 - <a id="mirror-arc-prime-clock-octant-design-frequency"></a> [Do conjugate zeros and orthogonal directions supply the same information in a two-clock metric calibration?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-prime-clock-octant-design-frequency)
-
 - <a id="mirror-arc-all-half-route-clock-equivalence"></a> [If the first-axis half of the run may be split into many pieces, what can all common-endpoint routes still miss?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-all-half-route-clock-equivalence)
-
 - <a id="mirror-arc-clifford-common-endpoint-clock-carrier"></a> [Can two-axis clock routes run on a Clifford torus and return to the same Hopf fibre?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-clifford-common-endpoint-clock-carrier)
 
-<a id="mirror-arc-clifford-one-two-turns-clock-and-transport"></a>
+- <a id="mirror-arc-clifford-one-two-turns-clock-and-transport"></a> [Can equal clock readings and equal transport each occur separately for routes with one and two right-angle turns?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-clifford-one-two-turns-clock-and-transport)
 
-**Can equal clock readings and equal transport each occur separately for routes with one and two right-angle turns?** `MODEL` On the [two families of coordinate circles on the Clifford torus](#mirror-arc-clifford-common-endpoint-clock-carrier), take the first-axis time sets $S_1=[0,T/2]$ and $S_2=[0,T/4]\cup[3T/4,T]$. The first route travels along axis one and then axis two. The second travels along axes one, two and one. The axes are orthogonal for the spatial metric $h_t$ at every time, so the piecewise smooth routes make one and two right-angle turns respectively inside the run. Both reach the same spinor at the same laboratory time, with the same integral of the round Hopf connection.
+- <a id="mirror-arc-common-endpoint-phase-noise"></a> [With finite phase precision, how accurately can exchanging two short arcs recover a local metric history?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-common-endpoint-phase-noise)
 
-`ARGUED` The schedules differ only on $I=[T/4,T/2]$ and $J=[3T/4,T]$, both of length $h=T/4$. Put $a=1-s^2$ and $g(v)=\sqrt{a-s^2v}-\sqrt{a+s^2v}$. The first route minus the second has proper-time difference $\int_I g(d)-\int_J g(d)$ and metric-connection integral difference $\sqrt2s(\int_I d-\int_J d)$. Fix $0<c<1$ and $0<\eta<\min(c,1-c)$, and use the history $d(t)=c+\eta\sin(2\pi(t-3T/4)/h)$ on $J$.
+- <a id="mirror-arc-joint-clock-hopf-phase-history"></a> [Can a returning clock and horizontal transport on the same Hopf fibre together identify the full history?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-joint-clock-hopf-phase-history)
 
-First set $d=c$ on $I$ and throughout the remaining times. The mean of $d$ is $c$ on both intervals, so the metric connection gives identical horizontal endpoints. The function $g$ is strictly decreasing and strictly concave on $(0,1)$. The mean of $g(d)$ on $J$ is therefore strictly below $g(c)$. The two carried clocks give different readings.
+- <a id="mirror-arc-clifford-two-turn-algebraic-witness"></a> [What are the calibrated clock and phase gaps for one and two right-angle turns?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-clifford-two-turn-algebraic-witness)
 
-Next keep the history on $J$ and use a constant $c_*$ on $I$ such that $g(c_*)$ equals the mean of $g(d)$ on $J$. Monotonicity and strict concavity give a unique $c<c_*<c+\eta$. On the two remaining time intervals interpolate continuously between $c$ and $c_*$ to obtain a $T$-periodic history. Now the proper times match exactly, while the connection integrals differ by $\sqrt2 s h(c_*-c)$. Taking $\sqrt2 s h\eta<2\pi$ makes the horizontal endpoints distinct even modulo $2\pi$. The pair of orthogonal-turn routes thus tests proper time and the specified transport as independent conditions.
+- <a id="mirror-arc-finite-grid-three-turn-reconstruction"></a> [With finitely many time bins, which terminal phases recover the average metric differences between bins?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-finite-grid-three-turn-reconstruction)
 
-<a id="mirror-arc-common-endpoint-phase-noise"></a>
+- <a id="mirror-arc-clifford-clock-quadratic-invisibility"></a> [Does exact identification from common-endpoint clocks and phases guarantee uniform accuracy with finite precision?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-clifford-clock-quadratic-invisibility)
 
-**With finite phase precision, how accurately can exchanging two short arcs recover a local metric history?** `MODEL` In the [horizontal transport experiment on the Clifford torus](#mirror-arc-clifford-common-endpoint-clock-carrier), assume $d$ is $L$-Lipschitz on the periodic time circle, with $L>0$. One independent local clock calibration gives the exact value of $d(t_0)$. Each horizontal endpoint phase has circular error at most $\delta$ radians. Choose disjoint windows $I,J$ of length $h$ centered at $t,t_0$. Use two common-endpoint routes whose first-axis time sets differ only by exchanging $I$ and $J$, retaining total length $T/2$.
+- <a id="mirror-arc-three-turn-clock-and-phase-sufficiency"></a> [How many right-angle turns must a common-endpoint experiment allow to identify every continuous nonconstant metric history?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-three-turn-clock-and-phase-sufficiency)
 
-`ARGUED` With the sign of the subtraction calibrated, the true phase difference is $\sqrt2 s\int_I d-\sqrt2 s\int_J d$ modulo $2\pi$. Since $|d|<1$, the principal value retains the true small angle with error at most $2\delta$ when $2\sqrt2s h+2\delta<\pi$. Divide the difference by $\sqrt2 s h$ and add $d(t_0)$. A centered window mean differs from its center value by at most $Lh/4$. The resulting absolute error for $d(t)$ is therefore bounded by
+- <a id="mirror-arc-prime-square-one-two-turn-holonomy"></a> [Can the horizontal phase difference between one and two right-angle turns identify prime-power frequencies in the height limit for each fixed integer frequency?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-prime-square-one-two-turn-holonomy)
 
-$$
-\frac{\sqrt2\,\delta}{s h}+\frac{Lh}{2}.
-$$
+- <a id="mirror-arc-three-turn-minimum-dwell-invisible-intervals"></a> [If the probe must dwell on each axis before it can turn, which times still allow reconstruction of metric differences?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-three-turn-minimum-dwell-invisible-intervals)
 
-If $h=(2\sqrt2\,\delta/(sL))^{1/2}$ meets the separation, size and unwrapping conditions, this gives $2^{3/4}\sqrt{L\delta/s}$. It applies at fixed distinct times for sufficiently small positive angular error.
-
-A uniformly smaller order cannot replace the square-root rate for this measurement protocol. Compare the zero history with a triangular pulse away from $t_0$, of height $x$, side slopes of magnitude $L$, width $2x/L$ and area $x^2/L$. Every allowed route phase changes by at most $s x^2/(\sqrt2 L)$. Take $x=(2\sqrt2 L\delta/s)^{1/2}$ and choose $\delta$ small enough to fit the pulse and keep $x<1$. The two sets of phase readings differ by at most $2\delta$ on every route, admitting a common report at each angular midpoint. The histories have identical local calibration at $t_0$ but differ by $x$ at the peak. Any estimator incurs error at least $x/2$ in one of the two cases. The lower bound uses the data consisting of all horizontal endpoint phases and the single local clock calibration.
-
-<a id="mirror-arc-joint-clock-hopf-phase-history"></a>
-
-**Can a returning clock and horizontal transport on the same Hopf fibre together identify the full history?** `MODEL` Use the [two-circle routes on the Clifford torus](#mirror-arc-clifford-common-endpoint-clock-carrier). For every finite union $S$ of intervals of total length $T/2$, measure the terminal clock $R_d(S)$ and the horizontal endpoint phase $U_d(S)\in U(1)$ of the metric-defined connection. The phase is read modulo $2\pi$. Each preparation reproduces the laboratory history and the calibrated speed $s$. Put $\sigma_S=2\mathbf1_S-1$, $a=1-s^2$, and $g(x)=\sqrt{a-s^2x}-\sqrt{a+s^2x}$. The continuous history $d$ takes values in $(-1,1)$.
-
-`ARGUED` If two histories give identical records of both types and either history is nonconstant, they coincide pointwise. To see this, exchange small intervals $I,J$ of equal length between two settings that otherwise agree. Compare the ratio of their horizontal phases for each history. The connection formula on the torus implies that equal data for $d,\tilde d$ require
-
-$$
-\sqrt2s\left(\int_I(d-\tilde d)\,dt-\int_J(d-\tilde d)\,dt\right)
- \ \in\ 2\pi\mathbb Z .
-$$
-
-As the intervals shrink the left side tends to zero, so for sufficiently short intervals it vanishes. Divide by the length and take the limit to get $\tilde d=d+k$ for a constant $k$. Subtracting terminal clock readings for the same two settings and exchanging the intervals likewise gives $g(\tilde d)-g(d)$ constant.
-
-A nonconstant continuous $d$ ranges over an interval with nonempty interior. Consequently $g'(x+k)=g'(x)$ throughout its interior. Here $g'(x)=-s^2[(a-s^2x)^{-1/2}+(a+s^2x)^{-1/2}]/2$ is strictly decreasing as a function of $|x|$. Equality $|x+k|=|x|$ on an interval forces $k=0$. For constant $d$ the anisotropic transport contributions cancel between the two half runs. The clock depends on $\sqrt{a-s^2d}+\sqrt{a+s^2d}$, strictly decreasing with $|d|$. In this case the complete joint data allow $d$ and $-d$ and no other history. Identification requires varying the route and obtaining all the indicated exact readings. The interval-exchange argument includes phase wrapping in the angular readout.
-
-<a id="mirror-arc-clifford-two-turn-algebraic-witness"></a>
-
-**What are the calibrated clock and phase gaps for one and two right-angle turns?** `MODEL` Use the [pair of routes on the same Clifford torus](#mirror-arc-clifford-one-two-turns-clock-and-transport) and choose laboratory units with $T=4$ and reference speed $s=1/2$. The differing time windows are $I=[1,2]$ and $J=[3,4]$. On $J$, ramp $d$ from $1/2$ up to $3/4$, down to $1/4$, and back to $1/2$, using slopes of magnitude one. Its occupation density on $[1/4,3/4]$ is therefore two. Define $g(v)=(\sqrt{3-v}-\sqrt{3+v})/2$.
-
-`ARGUED` Integrating on $J$ gives the mean clock-rate difference
-
-$$
-m=2\int_{1/4}^{3/4}g(v)\,dv
-=\frac{11\sqrt{11}+13\sqrt{13}-27-15\sqrt{15}}{12}.
-$$
-
-Setting $d=1/2$ on $I$ gives zero difference of the metric-connection integrals and a first-minus-second clock difference $g(1/2)-m$. Setting $d=x_*=-2m\sqrt{3-m^2}$ there gives $g(x_*)=m$, exactly matching the clocks, and a connection-integral difference of $(x_*-1/2)/\sqrt2$ radians. In both preparations, linear ramps on $[0,1]$ and $[2,3]$ can make the metric history continuous with equal endpoint values. Those connecting portions contribute nothing to either difference between the routes.
-
-`CERT` Evaluating the displayed radicals with 128-bit interval arithmetic gives $0.00013097<g(1/2)-m<0.00013099$, $0.50044893<x_*<0.50044896$, and $0.00031744<(x_*-1/2)/\sqrt2<0.00031747$. To classify the candidate routes in the first preparation, one calibrated absolute clock reading with error below half the clock gap suffices. In the second preparation a horizontal phase reading with a reference has the corresponding threshold of half the phase gap.
-
-<a id="mirror-arc-finite-grid-three-turn-reconstruction"></a>
-
-**With finitely many time bins, which terminal phases recover the average metric differences between bins?** `MODEL` In the [common-endpoint torus experiment](#mirror-arc-clifford-common-endpoint-clock-carrier), divide $T$ into $2N$ bins of length $\Delta=T/(2N)$, with $N\ge2$. Number them from zero and write $D_i$ for the average of $d(t)$ in bin $i$. All runs share an unknown phase origin, so the instrument reads differences between terminal phases. Orient the dial so that exchanging first-axis bin $i$ for bin $j$ changes its angle by $\sqrt2s\Delta(D_j-D_i)$. If each phase has angular error at most $\eta$ and $2\sqrt2s\Delta\max_i|D_i|+2\eta<\pi$, the principal value of each exchange selects the correct real branch.
-
-`ARGUED` Use two sets of runs. Travel along the first axis in the specified bins and along the second axis elsewhere. First take sliding half-windows $W_k=\{k,\ldots,k+N-1\}$ for $0\le k\le N$. Passing from $W_i$ to $W_{i+1}$ measures $D_{i+N}-D_i$. For the second set use reference bin $r=N-1$. Take $Q_j=(W_0\setminus\{r\})\cup\{N+j\}$ for $0\le j<N-1$. Passing from $W_0$ to $Q_j$ measures $D_{N+j}-D_r$. Divide each angular difference by $\sqrt2s\Delta$. Together the two sets give $2N$ settings, each with at most three turns, the same spinor endpoint and the same total laboratory time.
-
-Taking the bins as vertices, the $2N-1$ measured differences form a tree. Every second-half vertex is adjacent to $r$, including the last bin via the last sliding exchange. Every other first-half vertex is adjacent to its second-half partner. At most two edges from $r$ therefore recover each $D_i-D_r$, with absolute error at most $4\eta/(\sqrt2s\Delta)$ per bin. For this phase-difference instrument, $K$ settings give at most $K-1$ independent real contrasts. All bin differences have dimension $2N-1$, so at least $2N$ settings are needed on any open set where phases unwrap locally. Taking $N=32$ gives an explicit 64-bin design. The waveform inside each bin enters only through its average.
-
-<a id="mirror-arc-clifford-clock-quadratic-invisibility"></a>
-
-**Does exact identification from common-endpoint clocks and phases guarantee uniform accuracy with finite precision?** `MODEL` The preceding joint identification argument gives injectivity for continuous nonconstant histories. Opposite constant histories give the same data. In the [joint readings on a single Hopf fibre](#mirror-arc-joint-clock-hopf-phase-history), put $u(t)=\cos(2\pi t/T)$. Fix $0<c<1$ and compare two smooth nonconstant metric histories $d_\pm(t)=\pm c+\epsilon u(t)$, where $0<\epsilon<1-c$. As before, $S$ ranges over finite unions of intervals with first-axis travel totaling half a run. Put $a=1-s^2$ and $g(x)=\sqrt{a-s^2x}-\sqrt{a+s^2x}$. Use the supremum of the terminal clock differences over all routes.
-
-`ARGUED` Every metric-connection endpoint phase agrees between the two preparations, since $\int_0^T(2\mathbf1_S-1)\,dt=0$ cancels the constant offset $2c$. The sum of the two axial rates is even in $d$. Since $u(t+T/2)=-u(t)$, its integral over a full period agrees exactly for both histories. Hence the clock difference on each route is $\int_0^T(\mathbf1_S-1/2)[g(c+\epsilon u)+g(c-\epsilon u)]\,dt$. For fixed $c,s,T$ and $\epsilon\downarrow0$ the bracket is uniformly $2g(c)+g''(c)\epsilon^2u^2+O(\epsilon^4)$. The weight removes the constant term. Since $u^2=(1+\cos(4\pi t/T))/2$, this gives
-
-$$
-\sup_{|S|=T/2}|R_{d_+}(S)-R_{d_-}(S)|
- =\frac{T|g''(c)|}{2\pi}\epsilon^2+O(\epsilon^4).
-$$
-
-Choosing the portions with $\cos(4\pi t/T)>0$ attains the largest magnitude of the quadratic term and uses an allowed finite union of intervals. For $c>0$ we have $g''(c)<0$, so the coefficient is nonzero. The two histories themselves differ by $2c$ throughout. Allowing nonconstant histories arbitrarily close to constants therefore precludes a uniform recovery error tending to zero with the data error. In this example the phase channel agrees exactly and the best terminal clock contrast appears only at second order in the modulation amplitude.
-
-<a id="mirror-arc-three-turn-clock-and-phase-sufficiency"></a>
-
-**How many right-angle turns must a common-endpoint experiment allow to identify every continuous nonconstant metric history?** `MODEL` In the [Clifford-torus clock and phase experiment](#mirror-arc-joint-clock-hopf-phase-history) each route takes laboratory time $T$ and spends $H=T/2$ on each of two orthogonal coordinate circles. Take $0<s<1/\sqrt2$ and continuous $|d(t)|<1$. Write $S$ for the times spent on the first axis. Count turns strictly between departure and arrival. The experimenter can vary their timing across repetitions and read both terminal proper time and horizontal transport with a common phase reference. Three is the smallest turn limit sufficient with exact readings.
-
-`ARGUED` Suppose $d,\tilde d$ give identical readings. For phase use $f=\tilde d-d$, and for clocks use $f=g(\tilde d)-g(d)$ with $g(x)=\sqrt{1-s^2-s^2x}-\sqrt{1-s^2+s^2x}$. Subtracting readings for different settings in any continuously varying family shows that $\int_S f(t)\,dt$ is constant within that family. The phase coefficient has magnitude $\sqrt2s$. Reading modulo $2\pi$ suffices because a continuously varying integer winding is constant. Traveling on the first axis during $[b,b+H]$ takes at most two turns. Differentiating with respect to $0<b<H$ gives $f(b+H)=f(b)$. Thus every invisible difference has an $H$-periodic extension from the observation interval.
-
-For $0<a<H$, consider the three-turn routes
-
-$$
-S(a,b)=[0,a]\cup[b,b+H-a],\qquad a<b<a+H .
-$$
-
-Differentiating in $b$ gives $f(b+H-a)=f(b)$. Here $b$ runs through an entire half-period. The periodic extension therefore also has period $H-a$ for every $0<a<H$, forcing the continuous function $f$ to be constant. Phase determines $\tilde d=d+k$, and clocks give $g(d+k)-g(d)$ constant. If $d$ is nonconstant its range contains an open interval on which $g'(x+k)=g'(x)$. Since $g'$ decreases strictly with $|x|$, this forces $k=0$. For constant histories the terminal clock determines the absolute value and leaves the sign ambiguity $d,-d$.
-
-To see why two turns can fail, take $d_\pm(t)=\pm\epsilon\sin(4\pi t/T)$ with $0<\epsilon<1$. With at most two turns, either $S$ or its complement is a single interval of length $H$. Both phase corrections vanish, and both clocks agree because the two axial rates integrated over a whole half-period interchange under the sign change. On $S=[0,T/4]\cup[T/2,3T/4]$ the corrections to the metric connection integral are respectively $\pm\sqrt2s\epsilon T/\pi$. Taking $\epsilon$ small enough makes the difference visible in the circle-valued phase. The bound counts turns per route. Recovery of an arbitrary continuous history still uses a family of exact experiments.
-
-<a id="mirror-arc-prime-square-one-two-turn-holonomy"></a>
-
-**Can the horizontal phase difference between one and two right-angle turns identify prime-power frequencies in the height limit for each fixed integer frequency?** `MODEL` On the [common-endpoint Clifford routes](#mirror-arc-clifford-common-endpoint-clock-carrier), use $S_1=[0,T/2]$ and $S_2=[0,T/4]\cup[3T/4,T]$ respectively for first-axis travel, using the second axis on the complement. Keep the one-turn and two-turn schedules fixed across all rows. Use a known positive zero ordinate $\gamma$ and fixed integer $m\ge2$ to set the metric parameter
-
-$$
-d_\gamma(t)=\epsilon\cos(2\pi t/T-3\pi/4+2\gamma\log m),\qquad 0<\epsilon<1 .
-$$
-
-This is a family of experimental inputs selected by the zeros. Read the horizontal endpoint phases against a common reference, calibrating the sign as the first-minus-second difference of metric-connection integrals, denoted $\Delta_\gamma$.
-
-`ARGUED` The two schedules exchange only $I=[T/4,T/2]$ and $J=I+T/2$. The modulation changes sign on $J$, and $I$ has midpoint $3T/8$. Direct integration gives
-
-$$
-\Delta_\gamma=\sqrt2s\left(\int_I d_\gamma-\int_J d_\gamma\right)
-=\frac{2s\epsilon T}{\pi}\cos(2\gamma\log m).
-$$
-
-If $2s\epsilon T/\pi<\pi$, the principal phase reading gives this signed real value. Both routes reach the same spinor on each row and have zero difference in their round-connection phases.
-
-Normalize by height $X$ and count $0<\gamma\le X$ with analytic multiplicity. Use the [book’s frozen classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis) in the [explicit formula of Appendix C.1](appendix-c.md) at fixed $x=m^2$, divide by $m$, and take real parts. This yields
-
-$$
-\frac1X\sum_{0<\gamma\le X}\Delta_\gamma
-=-\frac{s\epsilon T}{\pi^2m}\Lambda(m)
-+O_{m,s,\epsilon,T}\!\left(\frac{\log^2 X}{X}\right).
-$$
-
-For a prime power $m$ the resonant integral equals $X$. If $m$ has at least two distinct prime factors the nearest prime power gives a bounded integral. Set $s=\epsilon=1/2$ and $T=2\pi$ so that the calibrated phase difference has amplitude one radian. Multiplying the [certified height-normalized gate contrast $D_m(284)$](#mirror-arc-rotor-prime-power-height-contrast) by $-4$, the height-normalized phase sum is about $-0.05526$ for $m=2$ and $0.00351$ for $m=6$. Their limits are $-\log2/(4\pi)$ and zero. The zeros select the calibrated metric schedules here. The resulting signal belongs to this specified transport experiment.
-
-<a id="mirror-arc-three-turn-minimum-dwell-invisible-intervals"></a>
-
-**If the probe must dwell on each axis before it can turn, which times still allow reconstruction of metric differences?** `MODEL` In the [common-endpoint experiment with at most three turns](#mirror-arc-three-turn-clock-and-phase-sufficiency), require every constant-direction leg, including the first and last, to last at least $h>0$. The total on each axis is still $H=T/2$, and $h<H/2$. For three turns starting on the first axis the leg durations are $a,c,H-a,H-c$, where $a,c$ vary independently in $[h,H-h]$. Starting on the other axis exchanges the labels.
-
-`ARGUED` Suppose two continuous histories give the same terminal phases on all admissible routes, and let $f$ be their difference. The first-axis time set is $[0,a]\cup[a+c,H+c]$. As the parameters vary continuously across their rectangle, equality of the circle-valued phases makes the following function constant.
-
-$$
-F(a,c)=\int_0^a f(t)\,dt+\int_{a+c}^{H+c}f(t)\,dt .
-$$
-
-The two vanishing partial derivatives give $f(a)=f(a+c)=f(H+c)$. Independence of $a,c$ makes $f$ equal to one common constant on the entire set of possible turn times
-
-$$
-K_h=[h,H-h]\ \cup\ [2h,2H-2h]\ \cup\ [H+h,2H-h] .
-$$
-
-Continuity includes the endpoints. The two turns of a sliding half-window and the single midpoint turn already lie in this union. Thus phase determines all differences between metric values on $K_h$. When $h\le T/6$ the three intervals meet or overlap and give the entire interval $[h,T-h]$. When $T/6<h<T/4$ there are two further open gaps, $(H-h,2h)$ and $(2H-2h,H+h)$.
-
-Every admissible route stays on the same axis throughout any one interval outside $K_h$. Place an asymmetric smooth pulse of compact support in such an open gap, reverse its time profile inside that gap and keep the rest of the history fixed. The two histories differ pointwise, yet the integral of $d$ and the separate integrals of both axial proper-time rates over the gap are preserved. Hence all phase readings and terminal clocks agree. Any positive minimum dwell time leaves this ambiguity near departure and arrival.
-
-<a id="mirror-arc-three-turn-rational-band-calibration"></a>
-
-**Which even harmonics can three right-angle turns reveal when their timings are rational?** `MODEL` In the [three-turn Clifford-torus experiment](#mirror-arc-three-turn-clock-and-phase-sufficiency), put $H=T/2$ and take the first-axis set $S=[0,a]\cup[a+c,H+c]$ with $0<a,c<H$. Drive the metric by $d(t)=\epsilon\cos(\omega_k t+\phi)$, where $\omega_k=2\pi k/H$ and $k$ is a positive integer. Compare the three-turn route to the one-turn route with first-axis set $[0,H]$ under the same input. Prepare $\phi=0$ and $\phi=\pi/2$, take the Euclidean norm of the two phase differences and divide by $\epsilon s/\sqrt2$ to define the response $G_k$. Use a sufficiently small known amplitude to unwrap the readout. Two input phases cover the case where one real component vanishes.
-
-`ARGUED` The one-turn route gives zero correction at these frequencies. The complex integral on the three-turn route is $\int_S e^{i\omega_k t}dt=(e^{i\omega_k a}-1)(1-e^{i\omega_k c})/(i\omega_k)$. Subtracting the route readings doubles this integral, giving
-
-$$
-G_k=\frac{4H}{\pi k}\left|\sin(\pi k a/H)\sin(\pi k c/H)\right| .
-$$
-
-Any finite collection of rational timings has a common blind frequency. Taking $k$ to be a common multiple of their denominators makes every response zero. For a specified band $1\le k\le K$, however, a single rational schedule gives an explicit positive lower bound throughout the band. Put $\alpha=(\sqrt5-1)/2$, take the first Fibonacci number $q\ge4K$ and let $p$ be the preceding Fibonacci number. Set $a=c=Hp/q$. For example, $K=64$ uses a duration of $233/377$ of a half-run.
-
-Let $m$ be a nearest integer to $k\alpha$, and let $\alpha'=(-1-\sqrt5)/2$ be its algebraic conjugate. Then $|(k\alpha-m)(k\alpha'-m)|=|m^2+km-k^2|\ge1$ and $|k\alpha'-m|\le\sqrt5 k+1/2<3k$. Hence $\|k\alpha\|\ge1/(3k)$, where $\|\cdot\|$ is distance to the nearest integer. Consecutive Fibonacci numbers satisfy $|\alpha-p/q|<1/q^2$, since for $q=F_n$ one has $|F_n\alpha-F_{n-1}|=\alpha^n<1/F_n$. For $k\le K$ it follows that $\|kp/q\|\ge1/(3k)-k/q^2>1/(4k)$. Using $|\sin(\pi x)|\ge2\|x\|$ gives $G_k\ge H/(\pi k^3)$. The laboratory timings are rational fractions of a half-run. Detectability near the top of the band still depends on the instrument's sensitivity at this gain.
+- <a id="mirror-arc-three-turn-rational-band-calibration"></a> [Which even harmonics can three right-angle turns reveal when their timings are rational?](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-three-turn-rational-band-calibration)
 
 <a id="mirror-arc-complement-recovers-missing-phase-bin"></a>
 

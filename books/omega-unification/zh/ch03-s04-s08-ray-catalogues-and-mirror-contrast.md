@@ -674,23 +674,14 @@ $$
 - <a id="mirror-arc-two-blind-cuts-same-endpoint"></a> [两位观察者各自看不出走了一拍还是两拍，把同一终点的读数对齐以后能看出吗？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-two-blind-cuts-same-endpoint)
 - <a id="mirror-arc-prime-clocks-reused-trigram-returns"></a> [同一个黎曼零点驱动两拍六十四门时，交换左右卦能使什么返回原位？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-prime-clocks-reused-trigram-returns)
 - <a id="mirror-arc-swapped-gates-dark-port"></a> [每条路径都走两拍时，64 种门地址能在同一个探测端口完全相消吗？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-swapped-gates-dark-port)
-
 - <a id="mirror-arc-rotor-prime-power-height-contrast"></a> [能否从同一套双侧门的两种观测设置直接读出素数幂权重？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-rotor-prime-power-height-contrast)
-
 - <a id="mirror-arc-prime-gram-joined-leg-defect"></a> [两段素数钟各自有实的相位读数，把它们相乘能否得到完整路径的读数？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-prime-gram-joined-leg-defect)
-
 - <a id="mirror-arc-zero-index-at-shutter-threshold"></a> [要保证在前 128 个零点上识别至少 100 次绕行，快门最多可以差多少？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-zero-index-at-shutter-threshold)
-
 - <a id="mirror-arc-two-native-address-negative-lift-bit-cost"></a> [两拍原生门在射影上闭合、在旋子上却差一个负号，第二个地址至少要改几爻？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-two-native-address-negative-lift-bit-cost)
-
 - <a id="mirror-arc-depth-four-missing-prime-exact-gap"></a> [缺少范数十三的弧时，走四枚范数五旋子，最近能把霍普夫方向送到哪里？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-depth-four-missing-prime-exact-gap)
-
 - <a id="mirror-arc-zero-catalogue-dephasing-invisible-total"></a> [有限零点表上，所有相干性都丢掉了，总点击率还能与完全相干时一模一样吗？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-zero-catalogue-dephasing-invisible-total)
-
 - <a id="mirror-arc-smooth-gate-prime-square-bias"></a> [平滑地选取三爻符号时，黎曼显式公式能预测两拍旋子返回率的偏差吗？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-smooth-gate-prime-square-bias)
-
 - <a id="mirror-arc-swapped-prime-conjugate-optimal-probe"></a> [两拍交换地址后，哪一根探针最能读出共轭零点留下的方向差？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-swapped-prime-conjugate-optimal-probe)
-
 - <a id="mirror-arc-dark-port-best-memory-bit"></a> [记录哪一位路径信息，才能使六十四门的全暗端口最亮？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-dark-port-best-memory-bit)
 
 <a id="mirror-arc-eight-octant-clock-metric"></a>
@@ -704,166 +695,29 @@ $$
 - <a id="mirror-arc-common-endpoint-clock-reconstruction"></a> [只读到达终点的钟，能否恢复途中何时沿哪个方向变慢？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-common-endpoint-clock-reconstruction)
 
 - <a id="mirror-arc-octant-clock-optimal-diagonal-recovery"></a> [补测两个方向的钟时，怎样使对角度规误差最小？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-octant-clock-optimal-diagonal-recovery)
-
 - <a id="mirror-arc-prime-clock-octant-design-frequency"></a> [用共轭零点与用一对正交方向补测局部钟，能得到同样的度规信息吗？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-prime-clock-octant-design-frequency)
-
 - <a id="mirror-arc-all-half-route-clock-equivalence"></a> [允许把半段沿第一轴的时间拆成许多段，所有共端点路线合起来还会漏掉什么？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-all-half-route-clock-equivalence)
-
 - <a id="mirror-arc-clifford-common-endpoint-clock-carrier"></a> [共端点的两轴钟实验能否放在克利福德环面上，并回到同一条霍普夫纤维？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-clifford-common-endpoint-clock-carrier)
 
-<a id="mirror-arc-clifford-one-two-turns-clock-and-transport"></a>
+- <a id="mirror-arc-clifford-one-two-turns-clock-and-transport"></a> [一条路线拐一次直角，另一条拐两次：同钟和同输运能否各自单独成立？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-clifford-one-two-turns-clock-and-transport)
 
-**一条路线拐一次直角，另一条拐两次：同钟和同输运能否各自单独成立？** `MODEL` 使用[克利福德环面的两组坐标圆弧](#mirror-arc-clifford-common-endpoint-clock-carrier)，第一轴运行的时间集合分别取 $S_1=[0,T/2]$ 和 $S_2=[0,T/4]\cup[3T/4,T]$。第一条路线先走第一轴再走第二轴；第二条依次走第一、第二、第一轴。两轴对每一时刻的空间度规 $h_t$ 都正交，故这两条分段光滑路线在开时间段内分别有一次、两次直角转向。两者在相同的实验室时刻走到同一旋子；标准圆球霍普夫联络的积分也相同。
+- <a id="mirror-arc-common-endpoint-phase-noise"></a> [相位只有有限精度时，交换两段短圆弧能把局部时程读到多准？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-common-endpoint-phase-noise)
 
-`ARGUED` 两个时序的差只发生在 $I=[T/4,T/2]$ 与 $J=[3T/4,T]$，各长 $h=T/4$。令 $a=1-s^2$、$g(v)=\sqrt{a-s^2v}-\sqrt{a+s^2v}$。第一条减第二条的固有时差为 $\int_I g(d)-\int_J g(d)$，度规所定联络积分之差为 $\sqrt2s(\int_I d-\int_J d)$。固定 $0<c<1$ 和 $0<\eta<\min(c,1-c)$，令 $J$ 上的时程为 $d(t)=c+\eta\sin(2\pi(t-3T/4)/h)$。
+- <a id="mirror-arc-joint-clock-hopf-phase-history"></a> [在同一条霍普夫纤维上会合，同时读随身钟和水平输运，能否确定沿途的整体时程？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-joint-clock-hopf-phase-history)
 
-先令 $I$ 和其余时间上的 $d=c$。两区间的 $d$ 均值同为 $c$，所以度规联络给出相同的水平末端。因 $g$ 在 $(0,1)$ 上严格递减且严格凹，$J$ 上 $g(d)$ 的均值严格小于 $g(c)$。这一次，两只随身钟给出不同的读数。
+- <a id="mirror-arc-clifford-two-turn-algebraic-witness"></a> [一次与两次直角转向的钟差、相位差，能给出带单位标定的精确数值吗？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-clifford-two-turn-algebraic-witness)
 
-再保留 $J$ 的时程，在 $I$ 上用常值 $c_*$，使 $g(c_*)$ 等于 $J$ 上 $g(d)$ 的均值。单调性及严格凹性保证恰有一个 $c<c_*<c+\eta$。在其余两个时间段连续连接 $c$ 与 $c_*$，使时程以 $T$ 为周期。这样两条路线严格同钟，却有非零的联络积分差 $\sqrt2 s h(c_*-c)$。取 $\sqrt2 s h\eta<2\pi$ 即可保证水平末端连模 $2\pi$ 也不同。这两种制备给出同一对正交转向路径上，固有时与所选输运各自独立的可检验条件。
+- <a id="mirror-arc-finite-grid-three-turn-reconstruction"></a> [把一拍切成有限格，怎样从终点相位重建每格的平均度规差？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-finite-grid-three-turn-reconstruction)
 
-<a id="mirror-arc-common-endpoint-phase-noise"></a>
+- <a id="mirror-arc-clifford-clock-quadratic-invisibility"></a> [共端点时钟与相位能唯一辨认时程时，有限精度能否统一保证辨认？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-clifford-clock-quadratic-invisibility)
 
-**相位只有有限精度时，交换两段短圆弧能把局部时程读到多准？** `MODEL` 在[克利福德环面的水平输运](#mirror-arc-clifford-common-endpoint-clock-carrier)中，设 $d$ 在一个周期的时间圆上为 $L$-Lipschitz，$L>0$。用一次独立钟标定给出 $d(t_0)$ 的精确值。每条路线的水平末端相位有至多 $\delta$ 弧度的圆周误差。取分别以 $t,t_0$ 为中心的两个不相交时间窗 $I,J$，各长 $h$。选两条共端点路线，第一轴的时间集合仅交换 $I$ 与 $J$，总长度仍为 $T/2$。
+- <a id="mirror-arc-three-turn-clock-and-phase-sufficiency"></a> [同端点实验至少要允许几次直角转向，才能辨认每个连续的非恒定度规时程？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-three-turn-clock-and-phase-sufficiency)
 
-`ARGUED` 选择相减的定向后，两条路线的真实相位差等于 $\sqrt2 s\int_I d-\sqrt2 s\int_J d$ 模 $2\pi$。因 $|d|<1$，在 $2\sqrt2s h+2\delta<\pi$ 时，主值可解出真实小角及至多 $2\delta$ 的读数误差。用相位差除以 $\sqrt2 s h$ 并加回 $d(t_0)$。每个居中窗的平均值和中心值之差至多是 $Lh/4$，故得到的 $d(t)$ 有绝对误差界
+- <a id="mirror-arc-prime-square-one-two-turn-holonomy"></a> [可否用一次与两次直角转向的水平相位差，在固定整数频率的高度极限中辨认素数幂？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-prime-square-one-two-turn-holonomy)
 
-$$
-\frac{\sqrt2\,\delta}{s h}+\frac{Lh}{2}.
-$$
+- <a id="mirror-arc-three-turn-minimum-dwell-invisible-intervals"></a> [若每次转向后都必须沿选定方向走满一段时间，哪些时刻的度规差还能辨认？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-three-turn-minimum-dwell-invisible-intervals)
 
-若 $h=(2\sqrt2\,\delta/(sL))^{1/2}$ 符合窗口分离、大小及解缠条件，此界成为 $2^{3/4}\sqrt{L\delta/s}$。它适用于固定的两个不同时间点和足够小的正角误差。
-
-对这一测量协议，平方根阶无法被一个统一的更小阶替代。以零时程为参照，在远离 $t_0$ 处取一个峰高 $x$、两侧斜率绝对值 $L$ 的三角脉冲，底宽 $2x/L$、面积 $x^2/L$。对每条容许路线，其相位变化至多 $s x^2/(\sqrt2 L)$。取 $x=(2\sqrt2 L\delta/s)^{1/2}$，并令 $\delta$ 足够小使脉冲可容纳且 $x<1$。全部路线的两组相位读数逐一相距至多 $2\delta$，故可同时报告各对角度的中点。两种时程在 $t_0$ 的钟标定相同，在峰处却相差 $x$，任一估计器在其中一种情形有至少 $x/2$ 的误差。本下界使用全部水平相位与一次局部钟标定这组数据。
-
-<a id="mirror-arc-joint-clock-hopf-phase-history"></a>
-
-**在同一条霍普夫纤维上会合，同时读随身钟和水平输运，能否确定沿途的整体时程？** `MODEL` 采用[克利福德环面的双圆弧路线](#mirror-arc-clifford-common-endpoint-clock-carrier)，对每个长度为 $T/2$ 的有限区间并 $S$ 测量两项数据：末钟 $R_d(S)$ 和度规所定联络的水平末端相位 $U_d(S)\in U(1)$。允许相位只读到模 $2\pi$。实验室时程和标定速度 $s$ 在每次制备中复现。令 $\sigma_S=2\mathbf1_S-1$、$a=1-s^2$、$g(x)=\sqrt{a-s^2x}-\sqrt{a+s^2x}$。连续时程 $d$ 的值在 $(-1,1)$ 内。
-
-`ARGUED` 给出相同全部两类记录的两个时程若有一个非常数，两者必逐时刻相等。证明可用短区间的交换。令两条设置除等长小区间 $I,J$ 的一次互换之外完全相同，比较两时程各自的水平相位之比。依据环面上的联络公式，若两时程 $d,\tilde d$ 数据相同，则
-
-$$
-\sqrt2s\left(\int_I(d-\tilde d)\,dt-\int_J(d-\tilde d)\,dt\right)
- \ \in\ 2\pi\mathbb Z .
-$$
-
-区间长度趋零时左侧趋零，足够短时它只能为零。除以长度取极限可知 $\tilde d=d+k$，$k$ 为常数。对同两条设置相减末钟读数，完全相同的交换论证又给出 $g(\tilde d)-g(d)$ 为常数。
-
-非常数连续 $d$ 的值域包含一段具有内点的区间，因而 $g'(x+k)=g'(x)$ 在该区间的内点成立。这里 $g'(x)=-s^2[(a-s^2x)^{-1/2}+(a+s^2x)^{-1/2}]/2$ 随 $|x|$ 严格递减。在整段上 $|x+k|=|x|$ 只能有 $k=0$。若 $d$ 恒定，各半程对输运贡献的各向异性项抵消，末钟之和由 $\sqrt{a-s^2d}+\sqrt{a+s^2d}$ 确定，其值随 $|d|$ 严格下降。此时 $d$ 与 $-d$ 给出完全相同的联合记录，除此之外没有别的时程。辨识结果要求能改变路线、获取全部这些精确读数；其中一项是角相位，论证直接处理了它的缠绕。
-
-<a id="mirror-arc-clifford-two-turn-algebraic-witness"></a>
-
-**一次与两次直角转向的钟差、相位差，能给出带单位标定的精确数值吗？** `MODEL` 取[同一克利福德环面上的两条路线](#mirror-arc-clifford-one-two-turns-clock-and-transport)，用实验室时间单位标定 $T=4$、基准速度 $s=1/2$。两段不同的时间窗是 $I=[1,2]$ 与 $J=[3,4]$。在 $J$ 上，从 $d=1/2$ 匀速升至 $3/4$，再匀速降至 $1/4$，最后升回 $1/2$，三段斜率的绝对值均为一。于是 $d$ 在 $[1/4,3/4]$ 上的停留时间密度恒为二。定义 $g(v)=(\sqrt{3-v}-\sqrt{3+v})/2$。
-
-`ARGUED` 对 $J$ 直接积分，钟率差的均值为
-
-$$
-m=2\int_{1/4}^{3/4}g(v)\,dv
-=\frac{11\sqrt{11}+13\sqrt{13}-27-15\sqrt{15}}{12}.
-$$
-
-若 $I$ 上置 $d=1/2$，则两条路线的度规联络积分差为零，第一条减第二条的钟差为 $g(1/2)-m$。若 $I$ 上改置 $d=x_*=-2m\sqrt{3-m^2}$，则 $g(x_*)=m$，两只钟严格相同，联络积分差为 $(x_*-1/2)/\sqrt2$ 弧度。两种制备均可在 $[0,1]$ 和 $[2,3]$ 上作线性连接，使整个度规时程连续且首尾相接；这些连接段对路线间的两个差值都没有贡献。
-
-`CERT` 将上述根式以 128 位区间算术求值，得到 $0.00013097<g(1/2)-m<0.00013099$，$0.50044893<x_*<0.50044896$，以及 $0.00031744<(x_*-1/2)/\sqrt2<0.00031747$。因此以已标定的绝对钟读数辨认第一种制备中的两条候选路线时，单次误差小于钟差的一半足以保证区分。对第二种制备使用有参照的水平相位读数，同一判据以相位差的一半为阈值。
-
-<a id="mirror-arc-finite-grid-three-turn-reconstruction"></a>
-
-**把一拍切成有限格，怎样从终点相位重建每格的平均度规差？** `MODEL` 在[同端点环面实验](#mirror-arc-clifford-common-endpoint-clock-carrier)中，把 $T$ 等分为 $2N$ 格，$N\ge2$，格长 $\Delta=T/(2N)$。从零编号，以 $D_i$ 记第 $i$ 格内 $d(t)$ 的平均值。各次实验共享一个未知的相位零点，观测量取两次终点相位之差。选定相位方向使交换第一轴时间格 $i\to j$ 所得角增量为 $\sqrt2s\Delta(D_j-D_i)$。若每个相位的角误差至多 $\eta$，且 $2\sqrt2s\Delta\max_i|D_i|+2\eta<\pi$，每次交换的主值都能读出正确的实数分支。
-
-`ARGUED` 做两组实验，每次在指定格走第一轴，其余时间走第二轴。第一组为滑动半窗 $W_k=\{k,\ldots,k+N-1\}$，$0\le k\le N$。从 $W_i$ 移到 $W_{i+1}$ 测得 $D_{i+N}-D_i$。第二组以 $r=N-1$ 为参考格，取 $Q_j=(W_0\setminus\{r\})\cup\{N+j\}$，$0\le j<N-1$。从 $W_0$ 移到 $Q_j$ 测得 $D_{N+j}-D_r$。这里每个角差都除以 $\sqrt2s\Delta$。两组共 $2N$ 个设置，每条路线至多三次转向，与原来路径有同一旋子终点和同一实验室总时间。
-
-把格当作顶点，所测的 $2N-1$ 个差构成一棵树。每个后半拍顶点都直接连到 $r$，其中末格通过第一组的最后一次交换连到 $r$。每个其余的前半拍顶点都连到自己的后半拍对应点。因此从 $r$ 最多经过两条边便能恢复每个 $D_i-D_r$，逐格误差至多 $4\eta/(\sqrt2s\Delta)$。在只读相位差的实验中，$K$ 个设置至多给出 $K-1$ 个独立实对比，而全部格平均差有 $2N-1$ 维。在任何可局部解缠的开集内至少需要 $2N$ 个设置。取 $N=32$ 得到一项具体的 64 格设计，任意格内波形只通过其平均值进入读数。
-
-<a id="mirror-arc-clifford-clock-quadratic-invisibility"></a>
-
-**共端点时钟与相位能唯一辨认时程时，有限精度能否统一保证辨认？** `MODEL` 对连续非恒定时程，上文已用相位和钟的联合读数证明精确观测的单射性。对于常值时程，读数保留正负歧义。 在[同一霍普夫纤维的联合读数](#mirror-arc-joint-clock-hopf-phase-history)中取 $u(t)=\cos(2\pi t/T)$。固定 $0<c<1$，比较两个光滑、非常数的度规时程 $d_\pm(t)=\pm c+\epsilon u(t)$，其中 $0<\epsilon<1-c$。仍用第一轴占半个总时长的所有有限区间并 $S$。记 $a=1-s^2$、$g(x)=\sqrt{a-s^2x}-\sqrt{a+s^2x}$，用钟读数的上确界差比较两种制备。
-
-`ARGUED` 所有度规联络的末端相位在这两种制备间逐条相同，因为 $\int_0^T(2\mathbf1_S-1)\,dt=0$ 消掉了恒定差 $2c$。两轴钟率之和是 $d$ 的偶函数。由 $u(t+T/2)=-u(t)$，两制备的钟率之和在整个周期上的积分精确相等。因而每条路线的钟差等于 $\int_0^T(\mathbf1_S-1/2)[g(c+\epsilon u)+g(c-\epsilon u)]\,dt$。固定 $c,s,T$ 并令 $\epsilon\downarrow0$，方括号内的函数一致展开为 $2g(c)+g''(c)\epsilon^2 u^2+O(\epsilon^4)$。常数项被权函数消去；又因 $u^2=(1+\cos(4\pi t/T))/2$，有
-
-$$
-\sup_{|S|=T/2}|R_{d_+}(S)-R_{d_-}(S)|
- =\frac{T|g''(c)|}{2\pi}\epsilon^2+O(\epsilon^4).
-$$
-
-取 $\cos(4\pi t/T)>0$ 的时段即达到二阶项的最大值；这是容许的有限区间并。对 $c>0$ 有 $g''(c)<0$，故二阶系数非零。两种时程本身始终相差 $2c$。所以当允许非常数时程任意逼近常值时，全部精确记录的可辨识性并不给出统一的有限误差恢复界。在此例中相位通道完全重合，最灵敏的终点钟差只按变化振幅的平方出现。
-
-<a id="mirror-arc-three-turn-clock-and-phase-sufficiency"></a>
-
-**同端点实验至少要允许几次直角转向，才能辨认每个连续的非恒定度规时程？** `MODEL` 在[克利福德环面的钟与相位实验](#mirror-arc-joint-clock-hopf-phase-history)中，每条路共走实验室时间 $T$，沿两条正交坐标线各走 $H=T/2$。取 $0<s<1/\sqrt2$、连续 $|d(t)|<1$，令 $S$ 为走第一轴的时间集。只数出发和到达之间的转向。实验员可以在各次重复中改变转向的时刻，读取终点固有时及有共同相位基准的水平输运。三次是精确读数下的最小转向上限。
-
-`ARGUED` 设 $d,\tilde d$ 的全部读数相同。对相位取 $f=\tilde d-d$，对钟取 $f=g(\tilde d)-g(d)$，其中 $g(x)=\sqrt{1-s^2-s^2x}-\sqrt{1-s^2+s^2x}$。在任一连续改变的路径族内，两次设置的读数相减，给出 $\int_S f(t)\,dt$ 与设置无关。相位的比例系数绝对值为 $\sqrt2s$，模 $2\pi$ 的读数足以推出该结论，因为连续变化的整数绕数只能恒定。沿第一轴连续走 $[b,b+H]$ 最多转两次。对起点 $0<b<H$ 求导得到 $f(b+H)=f(b)$。故任一盲区时程差在整个观测区间内以 $H$ 为周期延拓。
-
-取 $0<a<H$，再走三次转向的路径
-
-$$
-S(a,b)=[0,a]\cup[b,b+H-a],\qquad a<b<a+H .
-$$
-
-对 $b$ 求导得 $f(b+H-a)=f(b)$。此处 $b$ 走过完整的半周期，故周期延拓后的 $f$ 对每个 $0<a<H$ 都具有周期 $H-a$，连续性给出 $f$ 恒定。相位因此确定 $\tilde d=d+k$，钟又给出 $g(d+k)-g(d)$ 恒定。若 $d$ 非恒定，其值域含有开区间，在该区间上 $g'(x+k)=g'(x)$。$g'$ 随 $|x|$ 严格递减，故 $k=0$。常值时程仅余 $d$ 与 $-d$ 的符号歧义，终点钟确定其绝对值。
-
-为何两次仍不够？取 $d_\pm(t)=\pm\epsilon\sin(4\pi t/T)$，$0<\epsilon<1$。至多两次转向时，$S$ 或其补集总是一段长度 $H$ 的区间。两个时程的相位修正均为零，钟读数也相同，因为完整半周期内积分的两种轴向速率在换号时正好互换。改用 $S=[0,T/4]\cup[T/2,3T/4]$，两时程对度规联络积分的修正分别为 $\pm\sqrt2s\epsilon T/\pi$。取 $\epsilon$ 足够小便能在圆值相位上读出差别。此结果给出每条路径的转向数上限，恢复任意连续时程仍使用一族精确实验。
-
-<a id="mirror-arc-prime-square-one-two-turn-holonomy"></a>
-
-**可否用一次与两次直角转向的水平相位差，在固定整数频率的高度极限中辨认素数幂？** `MODEL` 在[克利福德环面的共端点路线](#mirror-arc-clifford-common-endpoint-clock-carrier)上，分别用 $S_1=[0,T/2]$ 与 $S_2=[0,T/4]\cup[3T/4,T]$ 走第一轴，补集走第二轴。令一次与两次转向的时序在每行都相同。以已知正零点纵标 $\gamma$ 和固定整数 $m\ge2$ 设定度规参数
-
-$$
-d_\gamma(t)=\epsilon\cos(2\pi t/T-3\pi/4+2\gamma\log m),\qquad 0<\epsilon<1 .
-$$
-
-这是由零点选择的一组实验输入。用同一相位参照读取水平末端，将符号标定为第一条减第二条的度规联络积分，记作 $\Delta_\gamma$。
-
-`ARGUED` 两时序仅交换 $I=[T/4,T/2]$ 和 $J=I+T/2$。在 $J$ 上调制反号，而 $I$ 的中心位于 $3T/8$。直接积分得
-
-$$
-\Delta_\gamma=\sqrt2s\left(\int_I d_\gamma-\int_J d_\gamma\right)
-=\frac{2s\epsilon T}{\pi}\cos(2\gamma\log m).
-$$
-
-当 $2s\epsilon T/\pi<\pi$ 时，主值相位读数就给出该带符号实数。两条路线在每一行都到达同一旋子，标准圆球联络的相位差为零。
-
-现在用高度 $X$ 归一化，按解析重数计入 $0<\gamma\le X$。利用[书中冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)，在[附录 C.1 的显式公式](appendix-c.md)中取固定 $x=m^2$、除以 $m$ 并取实部，得到
-
-$$
-\frac1X\sum_{0<\gamma\le X}\Delta_\gamma
-=-\frac{s\epsilon T}{\pi^2m}\Lambda(m)
-+O_{m,s,\epsilon,T}\!\left(\frac{\log^2 X}{X}\right).
-$$
-
-当 $m$ 是素数幂时共振积分等于 $X$，当 $m$ 含至少两个不同素因子时最近素数幂的积分有界。取 $s=\epsilon=1/2,\ T=2\pi$，此时标定后两路线的相位差振幅恰为一弧度。用[已核验的高度归一化门对比量 $D_m(284)$](#mirror-arc-rotor-prime-power-height-contrast)乘以 $-4$，在 $m=2$ 时相位和除以高度约为 $-0.05526$，在 $m=6$ 时约为 $0.00351$。相应极限分别为 $-\log2/(4\pi)$ 和零。这里零点驱动可标定的度规时程，推得的是这套输运协议中的相位信号。
-
-<a id="mirror-arc-three-turn-minimum-dwell-invisible-intervals"></a>
-
-**若每次转向后都必须沿选定方向走满一段时间，哪些时刻的度规差还能辨认？** `MODEL` 在[至多三次转向的同端点实验](#mirror-arc-three-turn-clock-and-phase-sufficiency)中，令每条直线方向的运动段，包括首段和末段，都至少持续 $h>0$。每轴总时长仍为 $H=T/2$，取 $h<H/2$。对第一轴起步的三转向路线，四段时长依次是 $a,c,H-a,H-c$，其中 $a,c$ 可在 $[h,H-h]$ 内独立变化。沿另一轴起步只交换轴名。
-
-`ARGUED` 设两连续时程的终点相位在所有允许路线上相同，记其差为 $f$。第一轴时间集为 $[0,a]\cup[a+c,H+c]$。在参数矩形内连续变动时，模 $2\pi$ 的相位等式使下式保持恒定。
-
-$$
-F(a,c)=\int_0^a f(t)\,dt+\int_{a+c}^{H+c}f(t)\,dt .
-$$
-
-两偏导为零给出 $f(a)=f(a+c)=f(H+c)$。由于 $a,c$ 可独立选择，在所有能发生转向的时刻
-
-$$
-K_h=[h,H-h]\ \cup\ [2h,2H-2h]\ \cup\ [H+h,2H-h]
-$$
-
-上，$f$ 都取同一个常数。端点处用连续性。滑动半窗的两次转向和单独的中点转向已落在此并集内。因此相位确定 $K_h$ 上各时刻之间的度规差。当 $h\le T/6$ 时三个区间首尾相接或重叠，得到完整的 $[h,T-h]$。当 $T/6<h<T/4$ 时，中间又出现两个开隙 $(H-h,2h)$ 和 $(2H-2h,H+h)$。
-
-每条允许路线在 $K_h$ 的每个补区间内始终沿同一轴运动。在任一这样的开隙内选一个有紧支撑的非对称光滑脉冲 $d$，把脉冲在该隙内作时间反转，并在其余时间保持相同。新旧时程逐点有差异，但该隙上的 $\int d$ 和两轴固有时率各自的积分均保持不变。于是全部相位读数和全部终点钟都相同。任意正的最短停留时间都会在出发和抵达附近留下这种歧义。
-
-<a id="mirror-arc-three-turn-rational-band-calibration"></a>
-
-**三次直角转向都安排在有理时刻时，哪些偶次谐波能被看见？** `MODEL` 在[克利福德环面的三转向实验](#mirror-arc-three-turn-clock-and-phase-sufficiency)中取 $H=T/2$，设第一轴时间集为 $S=[0,a]\cup[a+c,H+c]$，其中 $0<a,c<H$。输入的度规时程为 $d(t)=\epsilon\cos(\omega_k t+\phi)$，$\omega_k=2\pi k/H$，$k$ 为正整数。用同一输入比较三转向与第一轴占 $[0,H]$ 的一次转向实验。分别制备 $\phi=0$ 与 $\phi=\pi/2$，从两个相位差读数取欧氏长度，并除以 $\epsilon s/\sqrt2$，定义响应 $G_k$。实际读数取足够小的已知振幅以便解缠。用两种输入相位，可避免单个实分量恰好为零。
-
-`ARGUED` 一次转向在这些频率上给出零修正。三转向的复积分 $\int_S e^{i\omega_k t}dt=(e^{i\omega_k a}-1)(1-e^{i\omega_k c})/(i\omega_k)$，而两路线相减给出两倍该积分。于是
-
-$$
-G_k=\frac{4H}{\pi k}\left|\sin(\pi k a/H)\sin(\pi k c/H)\right| .
-$$
-
-无论预先选多少个有理时刻方案，只要方案数有限，取所有分母的一个公倍数为 $k$ 就使这些读数同时为零。若预先指定频带 $1\le k\le K$，则可仅用一套有理时刻给每个频率正的响应下界。令 $\alpha=(\sqrt5-1)/2$ 并取首个 $q\ge4K$ 的斐波那契数，以前一个斐波那契数作 $p$。选择 $a=c=Hp/q$。例如 $K=64$ 时只需在半拍的 $233/377$ 处规定这个时长。
-
-若 $m$ 是最近于 $k\alpha$ 的整数，$\alpha'=(-1-\sqrt5)/2$ 是共轭根，则 $|(k\alpha-m)(k\alpha'-m)|=|m^2+km-k^2|\ge1$ 且 $|k\alpha'-m|\le\sqrt5 k+1/2<3k$，故 $\|k\alpha\|\ge1/(3k)$，这里 $\|\cdot\|$ 表示到最近整数的距离。相邻斐波那契数满足 $|\alpha-p/q|<1/q^2$（令 $q=F_n$，则 $|F_n\alpha-F_{n-1}|=\alpha^n<1/F_n$）。因此对 $k\le K$ 有 $\|kp/q\|\ge1/(3k)-k/q^2>1/(4k)$。代入 $|\sin(\pi x)|\ge2\|x\|$ 得到 $G_k\ge H/(\pi k^3)$。转向时刻均是半拍的有理份额。频带上端的仪表灵敏度仍需与这个下界比较。
+- <a id="mirror-arc-three-turn-rational-band-calibration"></a> [三次直角转向都安排在有理时刻时，哪些偶次谐波能被看见？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-arc-three-turn-rational-band-calibration)
 
 <a id="mirror-arc-complement-recovers-missing-phase-bin"></a>
 
