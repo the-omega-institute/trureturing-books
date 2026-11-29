@@ -67,3 +67,9 @@ $$\cos A\cos B\cos(A+B)=\tfrac14[1+\cos(2A)+\cos(2B)+\cos(2A+2B)].$$
 **MODEL · 三只钟是否真正共用一个高度？** 采用[相位差读数](#mirror-arc-qomega-octarcon-phase-cycle)，分别用子地址 $(2,1),(1,2),(3,5)$ 校准，每行的母地址都是该行两个子地址的积。地址 $1$ 的对数频率为零。设 $x=\gamma_1-\gamma_3,\ y=\gamma_2-\gamma_3$。`ARGUED` 前两行的余弦读数都等于 $1$ 当且仅当 $(x,y)=2\pi(m,n)/\log2$。第三行再取到 $1$ 就要求 $m\log3+n\log5=\ell\log2$。素因子分解唯一性给出 $m=n=0$。对任意实高度，三行也是最少的。两行实线性相位若不满秩就有非零核；若满秩，就能把某个非零输入恰好送到整圈格点。在同一联合抽样律下重复实验，三行的余弦期望全为 $1$ 同样等价于三个高度几乎处处相等。
 
 这个判据对读数误差有多敏感？取 $\gamma_j\in[0,75000]$，设各行相位至最近整圈的距离都不超过 $\epsilon$ 弧度。若 $\epsilon<6.35926162356\ldots\times10^{-9}$，前两行的整圈数只能是零，故 $|x|,|y|\le\epsilon/\log2$。精确临界值是 $2\pi$ 乘以 $0<\max(|m|,|n|)\le8274$ 时 $m\log_2 3+n\log_2 5$ 到最近整数的最小距离，再除以 $1+\log_2 15$。`CERT` 用区间算术将两列分数部分排序，最近异列邻点给出 $(m,n)=\pm(2791,1312)$。`ARGUED` 在临界值处，前两行误差均朝抵消第三行残差的方向取满，能让 $|x|$ 约为 $25299.63$、$|y|$ 约为 $11892.91$ 的一组三高度同时通过。这个最紧界控制窗口内的任意实高度。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7425004826)
+
+<a id="mirror-arc-qomega-finite-gain-shots"></a>
+
+**模型 · 要用几次二值检测落实[共同增益扫描](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427387705)？** 在前八对共轭零点的十六个带号高度上，取有序载频 $w=xX-yY$、$\delta=x-y>0$ 且 $0<\delta/x\le0.00034$。上述间隔证书给出最小载频间距大于 $2.4083\delta$，相应的标定矩阵满足 $\|G^{-1}\|_\infty\le2$。在已标定的 $H\ge10.2/\delta$ 范围内，各次独立制备共用同一配对律。每次从 $[0,H]$ 均匀抽取增益 $t$，等概率选择实部或虚部探测器，读出均值等于该分量的二值符号 $B=\pm1$。实部读数记为 $Z=2B$，虚部读数记为 $Z=2iB$。对每个可能配对频率 $w_j$，同一次试验都可更新统计量 $\Re(Ze^{-itw_j})$，其取值介于 $-2$ 与 $2$。期望统计量向量满足 $\mathbb E Y=Gp$，其中 $G_{jk}=\operatorname{sinc}(H(w_j-w_k))$，$p$ 是配对概率向量。
+
+以 $N$ 次独立读数的平均估计 $\mathbb E Y$，再用已知的 $G^{-1}$ 解出 $p$。若 $N\ge\lceil32\log(512/\alpha)/\epsilon^2\rceil$，有界变量集中不等式与 $256$ 项的并集界保证，以至少 $1-\alpha$ 的概率，全部配对概率的绝对误差均不超过 $\epsilon$。在这个模型里，缩短路径会提高所需最大增益；这个试验次数上界对路径长度一致。若真时延与标定中心各相差至多 $e_x,e_y$，且标定矩阵满足前述界，最后的概率误差另加至多 $2Hg_{\max}(e_x+e_y)$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427437562)
