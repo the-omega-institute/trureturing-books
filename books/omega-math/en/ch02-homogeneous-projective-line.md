@@ -142,6 +142,16 @@ Because $p \neq 0$, the squared norm $d := \operatorname{normSq}(p, 0) = p^2$ is
 
 Start at $[0 : 1]$, pass $[1 : 1]$ and the antipode $[1 : 0]$, then return through $[-1 : 1]$ to $[0 : 1]$. Homogeneous coordinates keep the readings finite even at the antipode. For any rational unit point $(X,Y)\ne(-1,0)$, take the inverse parameter $p/q=Y/(1+X)$ and clear denominators to get a nonzero integer pair. The point $[1:0]$ supplies $(-1,0)$, so every rational unit point is covered.
 
+**Which reference sets the radius for a shared report? (hand derivation)**
+
+At state horizon $M=4$, take slopes $2/3$ and $3/4$. Compute squared normalized inner products with references $[0:1]$ and $[1:1]$. Choose each reading independently from reduced fractions in $[0,1]$ with denominator at most $N$. A slope fits the report if each reading differs from its corresponding fidelity by at most $E$.
+
+The first reference gives $9/13$ and $16/25$, with midpoint $433/650$. Minimizing the larger of the two absolute errors amounts to choosing the eligible reading closest to that midpoint. For $3\le N\le22$, the reading $2/3$ is only $1/1950$ from the midpoint. Every other eligible reading $a/b$ is at least $1/(3N)>2/1950$ from $2/3$. The smallest possible maximum error for the first reference is therefore $2/75$ throughout this range.
+
+The second reference gives $25/26$ and $49/50$. At reading $1$, the larger error is $1/26$. For $N\le22$, the largest eligible reading below $1$ is $1-1/N$, which lies below both centers. It minimizes the larger error among readings below $1$, giving $1/N-1/50$. This value first falls below $1/26$ at $N=18$ and below $2/75$ at $N=22$.
+
+Both coordinates must satisfy the same error bound, so the larger of the two coordinate minima gives the first radius for a shared report. At $N=17$ it is $1/26$. At $N=18$ it drops to $8/225$, attained by $(2/3,17/18)$. At $N=21$ it still takes $29/1050$. At the fixed radius $E=2/75$, the two error intervals for each reference already overlap at that cap, but the second overlap contains no eligible reading. At $N=22$, $(2/3,21/22)$ fits both slopes and the first reference sets the required radius.
+
 In the topology inherited from the real circle, $S^1(\mathbb{Q})$ is noncompact (hand derivation). Choose rational $t_n\to\sqrt{2}$, for example $t_n=\lfloor 10^n\sqrt{2}\rfloor/10^n$. The rational Cayley images tend to $(-1/3,2\sqrt{2}/3)$, whose irrational second coordinate puts it outside the rational circle. The real circle is Hausdorff, so a compact subset would be closed. The figure traces the ambient real circle and marks specific anchors with homogeneous readouts.
 
 ::: {.figure src="ch02-qp1-antipodal"}
