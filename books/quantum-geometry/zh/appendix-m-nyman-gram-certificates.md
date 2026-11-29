@@ -343,14 +343,56 @@ $$
 
 这里 $\|C\|_{\mathrm F}^2=\sum_{i,k}C_{ik}^2$。为证系数界，令 $y=C^{-1}r$，则 $\|r\|_{\ell^1}^2\le m\|C\|_{\mathrm F}^2\|y\|_{\ell^2}^2$，而 $(1-\kappa)\|y\|_{\ell^2}^2\le\|T_mr\|_2^2\le(\sqrt{\alpha_m}+\eta)^2\le(1+\eta)^2$。再用 $C_b\le1+\|c\|_{\ell^1}+|S(c)|\|r\|_{\ell^1}/\gamma$ 及 $(x+y)^2\le2x^2+2y^2$ 即得预算。因此控制系数代价的是较小合成空间的条件数，不能仅看其维数。
 
-对任意正有理数 $\delta$，取整数 $M\ge\max\{1,\mathcal Q_{N,m}/\delta\}$。记 $A_j(b)=1+\sum_{k\le N}b_k\lfloor j/k\rfloor$，原断点证书给出
+归一化尾方向也有只用受限谱隙的系数预算。沿用零尾检验的 $K\ge2$、$Z$、$g_Z$、$r$ 与 $s=a^{\top}r\ne0$，定义
+
+$$
+\begin{aligned}
+Q_0&=\min\{1,(\widehat H_0)_{11}+E_{11}\},\\
+\mathcal Z_1&=\sum_{j=1}^{K-1}\left(\sum_{i=1}^K|Z_{ij}|\right)^2,\\
+\mathcal B_K&=2+\frac{4\mathcal Z_1}{g_Z}
+                 (Q_0+\mathcal D_K^{\ker}),&
+\left\|\frac r s\right\|_{\ell^1}^2&\le\mathcal B_K.
+\end{aligned}
+$$
+
+这里 $0\le(H_0)_{11}\le Q_0$：断点包络给出第二个上界，而 $0\le\rho_1(x)<1$ 给出 $(H_0)_{11}\le1$。因此也可直接取有理粗界 $Q_0=1$，无须额外的对数包络。为证系数界，令 $y_*=-A^{-1}q$，并写 $r/s=b_*+Zy=e_1+Z(y_*+y)$。内区间上的正交分解与受限谱隙给出
+
+$$
+\begin{aligned}
+g_Z\|y_*\|_{\ell^2}^2
+ &\le y_*^{\top}Ay_*=(H_0)_{11}-b_*^{\top}H_0b_*\le Q_0,\\
+g_Z\|y\|_{\ell^2}^2
+ &\le y^{\top}Ay
+ =\left\|\frac{Tr}{s}-w_*\right\|_2^2\le\mathcal D_K^{\ker}.
+\end{aligned}
+$$
+
+对任意实向量 $z$，列三角不等式与 Cauchy–Schwarz 给出 $\|Zz\|_{\ell^1}^2\le\mathcal Z_1\|z\|_{\ell^2}^2$。再用 $\|r/s\|_{\ell^1}^2\le2+2\|Z(y_*+y)\|_{\ell^1}^2$ 及平方和界即得预算。显式基 $Z_j=e_j-a_je_1$ 对应 $\mathcal Z_1=\sum_{j=2}^K(1+1/j)^2$，不必采用更粗的 $K\|Z\|_{\mathrm F}^2$。将 $r/s$ 补零并取 $b=c-S(c)r/s$，便有精确的 $S(b)=0$ 及有理上界
+
+$$
+C_b^2\le\mathcal Q_{N,K}^{\ker}
+ :=2(1+\|c\|_{\ell^1})^2+2S(c)^2\mathcal B_K.
+$$
+
+$K=1$ 时直接用 $r/s=e_1$、$\mathcal B_1=1$，不使用空矩阵的谱隙。该预算允许完整内矩阵奇异，且用实际 $s$ 归一化；不要求其为正。
+
+锚点能量在抽象 Gram 模型中不可省略。例如，固定 $a=(1,1/2)^{\top}$、$Z=(-1/2,1)^{\top}$、$F_0=(e_1,Z)$，对任意有理数 $\lambda>0$，用
+
+$$
+F_0^{\top}H_0F_0=
+\begin{pmatrix}\lambda^2&-\lambda\\-\lambda&1\end{pmatrix}
+$$
+
+定义半正定的 $H_0$。此时 $A=1$，而 $r=b_*=e_1+\lambda Z$、$s=1$ 的归一化误差为零，仍有 $\|r\|_{\ell^1}\ge\lambda$。因此固定受限谱隙与零残差本身不能统一控制系数；这里增长的锚点能量恰为 $(H_0)_{11}=\lambda^2$。这不是实际 Nyman 内矩阵的例子；实际基的界 $(H_0)_{11}\le1$ 正是额外使用的信息。这些系数与截断预算同样为**手工推导，未另经 Lean 核验**。
+
+对任意正有理数 $\delta$，在全预条件情形取 $\mathcal Q=\mathcal Q_{N,m}$，在受限归一化情形取 $\mathcal Q=\mathcal Q_{N,K}^{\ker}$，再取整数 $M\ge\max\{1,\mathcal Q/\delta\}$。记 $A_j(b)=1+\sum_{k\le N}b_k\lfloor j/k\rfloor$，原断点证书给出
 
 $$
 \begin{aligned}
 U_M^{\mathrm{bal}}(b)&=\frac{C_b^2}{M}
        +\sum_{j=1}^{M-1}\frac{A_j(b)^2}{j(j+1)},\\
 d_N^2&\le R(b)\le U_M^{\mathrm{bal}}(b),&
-0&\le U_M^{\mathrm{bal}}(b)-R(b)\le\frac{\mathcal Q_{N,m}}M\le\delta.
+0&\le U_M^{\mathrm{bal}}(b)-R(b)\le\frac{\mathcal Q}M\le\delta.
 \end{aligned}
 $$
 
@@ -358,6 +400,6 @@ $$
 
 因此，先将任意实系数原试探按前面的预算有理化，使平方误差开销为 $o(1/\log N_j)$，再取 $\varepsilon_{N_j}\to0$ 并精确归一化配平，最后选 $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$，就得到仅含有理运算的零尾证书 $U_j$，满足 $\liminf_jU_j\log N_j\le L$。最终证书不再需要对数区间，也没有额外的原试探尾矩假设；这里给出有限认证及近似存在性，尚无随维数变化的投影计算复杂度界，也未给出达到 $C_{\mathrm{Li}}$ 的原始试探构造。以上同样是**手工推导，未另经 Lean 核验**。
 
-对上述全预条件预算，令 $m_j=K_j$。取 $\delta_j=1/N_j$ 及 $M_j\ge\max\{1,\mathcal Q_{N_j,m_j}/\delta_j\}$，就落实了所需的截断误差开销。显式预算仍保留换基范数、$1-\kappa$、实际 $\gamma$ 及原试探尾矩。
+对全预条件预算取 $m_j=K_j$；对受限归一化预算直接使用 $\mathcal Q_{N_j,K_j}^{\ker}$。任一情形令 $\delta_j=1/N_j$、$M_j\ge\max\{1,\mathcal Q_j/\delta_j\}$，就给出所需截断开销。各自的谱隙、换基代价、实际归一化分母与原试探尾矩均保留在显式预算中；这不提供随维数一致的谱隙或复杂度界。
 
 边界上，$N=0$ 时两个空间均为 $\{0\}$，所以 $d_0=\widetilde d_0=1$，不使用分母公式。$N=1$ 时尾矩条件迫使唯一系数为零，故 $W_1=\{0\}$、$\widetilde d_1^2=1$；这与修正式完全一致。
