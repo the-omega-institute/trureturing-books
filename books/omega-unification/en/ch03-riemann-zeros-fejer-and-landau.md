@@ -623,6 +623,23 @@ $$
 
 For the actual zeta spectrum, one can study the smooth bulk integral directly to bound the weight correction at a specified frequency. A sharp-threshold bound also needs control of how the phase depends on the size of the offset. The collision estimate in the next section requires control of ordinate sums across a frequency band that grows with height. [Reflected construction, endpoint derivation, and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240037839)
 
+**How the second-harmonic budget changes the sharp-cut phase (finite synthetic spectrum, exact rational calculation).** Set $\lambda=\theta_{804}-\theta_{724}$ and $P=2\pi/\lambda$. Place equal numbers of reflected pairs $1/2\pm\delta_j+i\gamma$ at heights $2P$ and $3P/2$ in $(P,2P]$. Take $x_j=\cosh(\lambda\delta_j)=1+j/32768$ for $1\le j\le9$, with each offset used at most at one height. The arc formula in Chapter 1 gives $\lambda>(80/1734)(8/7)$ because $\sin\theta<7/8$ between the two angles. Thus $\cosh(\lambda/2)>1+\lambda^2/8>x_9$, and all the points lie in the critical strip.
+
+Let $w_j$ be the fraction of pairs at offset $j$, and set $\sigma_j=1$ at $2P$ and $\sigma_j=-1$ at $3P/2$. Each height has mass $1/2$, and the phase at odd harmonics is $\sigma_j$. The Chebyshev recurrence reduces cancellation at harmonics $1,3,5,7$ to $\sum_j\sigma_j x_j^m w_j=0$ for $m=1,3,5,7$. At the second harmonic the phases agree, giving a normalized weight correction $c=\sum_j2(x_j^2-1)w_j$. The strict cut sums only the right-hand points with $\delta_j>\delta_4$, so its normalized phase reading is $\bigl|\sum_{j>4}\sigma_j w_j\bigr|$.
+
+For every rational budget $b$ from $1/2000$ to $b_*=(1/4-u)/v$, the maximum under $c\le b$ is $u+vb$, where
+
+$$
+\begin{aligned}
+u&=-\frac{107988104054332768731186683995}{312224904940408644108436523928},\\
+v&=\frac{46021358115906593804905936322560}{39028113117551080513554565491}.
+\end{aligned}
+$$
+
+At the lower endpoint, the maximum lies between $0.2437260039$ and $0.2437260040$. At the upper endpoint, it reaches $1/4$ at a budget between $0.0005053206$ and $0.0005053207$. Throughout the interval, the maximum is attained with offsets $\{2,5,9\}$ at $2P$ and $\{1,3,4,7\}$ at $3P/2$. Set $c=b$ and solve the linear equations for these seven proportions. The solution is affine in $b$ and positive at both ends. At any rational $b$, clearing the denominators gives integer pair counts.
+
+To check the upper bound across the interval, swap the heights as needed to maximize the signed phase sum. Add slack $s\ge0$ to each assignment that uses both heights, so that $c+s=b$. At least five offsets have the same sign. The evaluation matrix for $1,x,x^3,x^5,x^7$ on those five positive nodes is invertible. A nonzero combination with five positive roots would have four distinct positive roots in its derivative, which has degree at most three in $x^2$. An opposite-sign column and the slack column each increase the rank by one. Thus it suffices to enumerate seven columns for the vertices, with at most one slack column. Of $9984$ candidate bases, $116$ are nonsingular and have nonnegative solutions at one or more budgets in the interval. Each basis is feasible on a closed interval, and its signed phase minus $u+vb$ is affine. At both ends of each basis's feasible interval, this difference is at most zero.
+
 ## 3.3 Periodic Phase Deficits, Landau Window Transfer, and the $1/\sqrt{\pi}$ Collision Limit {#sec-ou-3-3}
 
 We now weld the reciprocal-time, periodic-phase, and logarithmic-time regimes into a single quantitative engine. In `trureturing@dev`, the following three-part frozen theorem establishes a $1/(4096\log T)$ deficit across $16\pi/T \le |t| \le b/\log T$ using opposing phase arcs, transfers any uniform Landau ordinate-sum envelope to a $1/(32\log T)$ deficit across $b/\log T \le |t| \le \log T$, and concludes the exact **Gaussian hard-band collision limit $1/\sqrt{\pi}$**:
