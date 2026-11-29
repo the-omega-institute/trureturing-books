@@ -392,6 +392,24 @@ The polynomial is nonnegative everywhere outside the two open windows and vanish
 
 Volume V moves from finite arithmetic to the six rational rotations represented by $S_5$, the three free generators of $F_3$ and their inverses. On the sphere these six spinors yield a rational test for spectral mixing. The frozen scalar and low-degree matrix identities, the higher finite-shell calculations, and the finite graph certificate each give exact information about a specific part of this picture.
 
+::: {.example #ex-ch15-hecke-window-vertex-threshold title="The Vertex-Count Threshold for Moment Feasibility with Trivial Eigenvalues"}
+Set $a=11/40$, $c=89/200$, $d=223/500$, and $b=21/40$. Keep the closed segment $[c,d]$ inside the positive window $(a,b)$ and require the spectral measure to avoid $W=(a,c)\cup(d,b)$ and its reflection $-W$. Take a symmetric probability measure supported on $[-6,6]$ with the six-regular tree's root adjacency moments through order $157$ and mass $1/N$ at each of $\pm6$. The two depth-$78$ trees growing from the ends of an edge give the vertex floor $N_0=(5^{79}-1)/2$ at girth at least $158$. Among even $N\ge N_0$, the least count compatible with the moment constraints is
+
+$$
+N_* = 8286670265890452908611798172618692794178993072583150688.
+$$
+
+Put $y=x^2$ and let $L(y^j)=t_j$ count length-$2j$ root returns on the tree. By symmetry the squared moment cap is $78$. Removing both trivial masses at $y=36$ leaves moments $Nt_j-2\cdot36^j$ in units of $1/N$. The allowed squared support is $[0,a^2]\cup[c^2,d^2]\cup[b^2,36]$. Let $w$ range over the sixteen square-free products of $y$, $36-y$, $g_1=(1600y-121)(40000y-7921)$, and $g_2=(250000y-49729)(1600y-441)$. For each $w$ use $m=\lfloor(78-\deg w)/2\rfloor+1$, $H_w=(L(wy^{i+j}))_{0\le i,j<m}$, and $v=(36^i)_{0\le i<m}$. The residual matrix is
+
+$$
+N H_w-2w(36)vv^\top.
+$$
+
+Exact elimination gives positive definiteness of each $H_w$. Evaluating the rank-one correction along $H_w^{-1}v$ shows that the residual matrix is positive definite exactly when $N>2w(36)v^\top H_w^{-1}v$. Of the sixteen critical counts, the largest comes from $w=g_1$ and lies strictly between $N_*-2$ and $N_*$ (NUM). An independent calculation with tree return counts in the monomial basis gives a negative determinant for the $g_1$ matrix at $N_*-2$ and positive leading principal minors for all sixteen matrices at $N_*$.
+
+Pairing odd-multiplicity roots separately in each closed gap expresses polynomials nonnegative on the allowed support as weighted sums of squares within the degree cap. Strict positivity of the sixteen forms therefore places the normalized residual moment vector inside the moment-curve hull. Choose rational square nodes in the interiors of the three components with positive rational weights, take both signs of each square root, and restore $\pm6$. This gives a finite rational spectral measure for each even $N\ge N_*$. At smaller even $N$ the $g_1$ matrix has a negative direction. Since $g_1(x^2)$ is negative only in the inner window $(a,c)$ and its reflection, each inner window must carry positive mass in that range. A graph spectrum also requires algebraic-integer eigenvalues, integer multiplicities, and realization by an adjacency matrix.
+:::
+
 ::: {.example #ex-ch15-hecke-window-root-multiplicities title="Common Multiplicities of Six Conjugate Roots at a Fixed Count"}
 Let $t_j$ count walks of length $2j$ from the root back to itself on Chapter 14's $6$-regular free tree. Fix $N=71644981210233326310635361499670402766$ and seek finite symmetric probability measures that match the root spectral moments through order $106$. Give $\pm6$ mass $1/N$ each and give each of the six roots of $x^6-5x^4+6x^2-1$ mass $m/N$. Put all remaining atoms in $[-2\sqrt5,2\sqrt5]$ outside the closed window $[-21/40,-11/40]$ and its reflection. Sign changes of the cubic $y^3-5y^2+6y-1$ bracket the three distinct squared roots in $(19/100,1/5)$, $(3/2,8/5)$, and $(16/5,33/10)$. Thus each window holds one prescribed root and has mass $m/N$.
 
