@@ -113,6 +113,10 @@ $$
 
 在 $\ell=9+2m$、$0\le m\le9$ 时，用 $\mathcal O_{30}\prod_i K_i^{m_i}$，其中三个 $m_i$ 的和为 $m$，每个至多为 $3$。每代中性一阶空间射流的非退化交替型提供三对，$\mathcal O_{30}$ 仍提供两枚独立极化的 $d^c$。因此分部积分商在这一段的最低维数为 $30+7m$。连同 $\ell=29$ 及更高各档，覆盖了 $\Delta B=-3$ 时全部正奇数轻子数。[较低轻子数的零动量检验](https://github.com/the-omega-institute/trureturing-books/issues/1641#issuecomment-7232117226)
 
+**正轻子重数（PROVED / CERT）。** 在 $\Delta B=-3$、$\ell=9+2m$、$d=30+7m$ 的取等情形，六个普通中性轻子分量全部占满。若有 $a$ 个右手上夸克及 $p$ 个带荷 Higgs 一阶导数，则反下夸克、普通带荷轻子及中性轻子射流的数目依次为 $9+a$、$3+a+p$、$2m-a-p$，且 $a+p\le3$。每代中性 Weyl 一阶射流按 $(1,1/2)$ 变换。 [#3651](https://github.com/the-omega-institute/trureturing-books/issues/3651#issuecomment-7256604687)
+
+从中性 Higgs 切片恢复弱不变量并抽取颜色与自旋单态，在全场方程及分部积分商中得到 $m=0,\ldots,9$ 的精确算子维数依次为 $960,59052,958344,6819527,24130872,45006750,45440484,24590952,6796620,867464$。总动量为零的在壳波系数证明这些缩并在商中线性无关。$a=p=0$ 的扇区具有互补射流对称性，而其余取等扇区使总重数列失去该对称性。 [#3651](https://github.com/the-omega-institute/trureturing-books/issues/3651#issuecomment-7256604687)
+
 ## 9.2.2 负轻子数的维数与占据界
 
 **负轻子荷的低端维数（`ARGUED`）。** 固定 $\Delta B=-3$，令 $n=-\Delta L>0$。到 $n=11$ 为止，正奇数 $n$ 的最低维数等于费米计数下界 $3(9+n)/2$。先前的三个负轻子算子覆盖 $n=1,3,5$。对 $n=7,9$，在 $C_{u^c}$ 上分别乘 $(N_3e_3^c)\bar J_{12}^{\,3}$ 与 $(P_3e_3^c)\bar J_{12}^{\,4}$，其中 $\bar J_{ij}$ 是 $J_{ij}$ 的共轭。其四元弱自旋配对满秩。对 $n=11$，用跨代的九个 $u^c$ 与一个 $e^c$ 缩并，再乘第一代普通 $L^\dagger$ 的四分量顶次积及 $\bar J_{23}^{\,3}$。把两份 Higgs 场及规范联络取零，所用负荷扇区的常数费米初值满足经典方程，常数项也消去总导数。它们给出全场方程与分部积分商中的相同最低维数。[负轻子低端缩并](https://github.com/the-omega-institute/trureturing-books/issues/1660)
@@ -161,4 +165,10 @@ d_{\min}(-n)&=\frac{7n-21}{2}
 $$
 下界从低档依次占据并施加维数奇偶得到。为构造余下的单分量，令 $S_\mu=\epsilon_{rs}H^{\dagger r}D_\mu H^{\dagger s}$。它的超荷为 $-1$，所以 $S^\mu D_\mu e^c$ 是超荷为零的左旋量。在九反上夸克的颜色种子中以它替代普通 $e^c$，再填满零档，得到维数 $100$ 的三十一轻子代表。正缺额的三族分别以 $H^\dagger$、$D_\mu H^\dagger$ 和 $S_\mu$ 配平荷，使用对应的同阶交替型补整对。对 $e^c$ 的偶数缺额档，把两枚 $S_\mu$ 都缩并到高阶射流的额外两个指标上，在上述背景上得到方向导数平方，由同一主符号秩判据把单分量传到缺额 $k+(k\bmod2)$。
 
-取 $H=0$ 和平坦联络，保留 $H^\dagger,u^c,e^c,L^\dagger$。$L^\dagger$ 的 Yukawa 特解只含 $e^c$ 的系数。取自由 $L^\dagger$ 的全次数保留上述非零系数，再用两个无导数的反上夸克平衡总动量。于是此最小维数在全场方程及分部积分商中取得。对于同样大小的正轻子数，$n\ge31$ 的最低维数比负轻子扇区高九。[负轻子高档的配对与奇偶](https://github.com/the-omega-institute/trureturing-books/issues/1660#issuecomment-7232292405)
+取 $H=0$ 和平坦联络，保留 $H^\dagger,u^c,e^c,L^\dagger$。$L^\dagger$ 的 Yukawa 特解只含 $e^c$ 的系数。取自由 $L^\dagger$ 的全次数保留上述非零系数，再用两个无导数的反上夸克平衡总动量。于是此最小维数在全场方程及分部积分商中取得。在这个 $\Delta B=-3$ 扇区中，对于同样大小的正轻子数，$n\ge31$ 的最低维数比负轻子扇区高九。[负轻子高档的配对与奇偶](https://github.com/the-omega-institute/trureturing-books/issues/1660#issuecomment-7232292405)
+
+## 9.2.3 $\Delta B=-6$ 扇区
+
+**$\Delta B=-6$ 的精确占据律（PROVED）。** 在 $\Delta B=-6$ 时，轻子数为偶数。令局域微分代数取 $q=4$、全场方程及分部积分商取 $q=3$，零缺额容量为 $C_0(q)=12+6q$（分别为 $36$ 或 $30$），正缺额 $p\ge1$ 的容量为 $c_p(q)=6[\binom{p+q}{q-1}+\binom{p+q-1}{q-1}+\binom{p+q-2}{q-1}]$。定义 $0\le N\le C_0(q)$ 时 $P_q(N)=0$，而当 $N=C_0(q)+\sum_{p=1}^{k-1}c_p(q)+s$（$1\le s\le c_k(q)$）时 $P_q(N)=\sum_{p=1}^{k-1}p c_p(q)+ks$。若 $0\le\ell\le12$ 或 $0\le n=-\Delta L\le18$，最低维数为 $3(18+|\Delta L|)/2$；超过各自端点后，正轻子侧为 $3+7\ell/2+P_q(\ell)$，负轻子侧为 $7n/2-15+\max(6,P_q(n))$。 [#3651](https://github.com/the-omega-institute/trureturing-books/issues/3651#issuecomment-7256604687)
+
+正侧荷界取等时在零缺额饱和区间 $12\le\ell\le C_0(q)$ 内强制出现十八反下夸克的行列式，首次见于 $\ell=12$。负侧由额外的超荷界在 $18\le n\le C_0(q)+6$ 内强制出现十八反上夸克的行列式，首次见于 $n=18$。这两个行列式种子配合非退化的投影射流对填满各个偶数占据，用两个未微分的夸克波平衡总动量，即可在全场方程与分部积分商中达到最低维数。 [#3651](https://github.com/the-omega-institute/trureturing-books/issues/3651#issuecomment-7256604687)
