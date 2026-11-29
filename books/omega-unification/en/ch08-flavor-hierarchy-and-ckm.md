@@ -441,6 +441,32 @@ The heavy gaps confine the minimizers near the endpoint stabilizer. After removi
 
 Write the transverse stationary point as $H_0+\varepsilon H_1+\varepsilon^2 Z+O(\varepsilon^3)$. The first two stationary equations eliminate higher corrections. The order-ten dependence on $Z$ is $Z^{\mathsf T}GZ+2g^{\mathsf T}Z$, with $2g=\nabla p_2(H_0)+D^2p_1(H_0)H_1$. At $-i$, retaining $H_0,H_1$ gives the tenth-order coefficient $-1723421/13824$. Completing the transverse square lowers it by $37699975/93312$. Completing the angular square then lowers it by $148815601/26542080$. Rational Cayley multiplication of the residuals through order eight recovers the tenth-order coefficient. At $\varepsilon=1/128$, the two finite cost decreases divided by $\varepsilon^{10}$ lie in $[402.904,402.905)$ and $[5.563,5.564)$, respectively. [Tenth-order coefficient and the two rational Cayley comparisons](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254775837)
 
+**Phase separation after refitting the tilt (hand derivation and rational check).** Return to the fixed top–bottom angle and the light line $c=(4v+3n)/5$ of the one-sided rank-one example. Set $A=P_t+gP_c$ and $B=P_b+hP_{Cs+qSn}$. Hold the simple spectra $(0,g,1)$ and $(0,h,1)$ fixed with $0<g,h<1$. Write $C=\cos z$, $S=\sin z$, $\rho=CS$, $q=x+iy$, $|q|=1$, and $0\le z\le\pi/2$. Use the Euclidean distance between the three raw trace readings $F(z,q)=(M,T,W)$, where $M=\operatorname{tr}(P_tB)$, $T=\operatorname{tr}(AB)$, and $W=\operatorname{Im}\operatorname{tr}(A^2B^2AB)$. The identity $(1-g)P_t=A^2-gA$ lets us compute $M$ directly from the mass matrices as well.
+
+Expanding the projector overlaps and the signed sextic trace gives the following decomposition, with $F_0=F(0,q)$.
+
+$$
+\begin{aligned}
+F(z,q)-F_0 &= \rho V(q)-mS^2 E,\\
+V(q)&=(0,kx,-\ell y),\qquad E=(1,a,0),\\
+m&=9h/25,\qquad a=1+31g/225,\\
+k&=96gh/125,\qquad \ell=(432/3125)g(1-g)h(1-h).
+\end{aligned}
+$$
+
+Hold the competing phase $p$ fixed and allow it any tilt $w\in[0,\pi/2]$. Set $D(z;p)=\min_w\|F(z,q)-F(w,p)\|_2$. As $z\downarrow0$,
+
+$$
+\begin{aligned}
+D(z;p)&=\rho\,\|V(q)-\lambda V(p)\|_2+O(\rho^2),\\
+\lambda&=\max\!\left(0,\frac{V(q)\cdot V(p)}{\|V(p)\|_2^2}\right).
+\end{aligned}
+$$
+
+The trial $w=0$ gives $D=O(\rho)$. Comparing the first readings shows that every minimizer has $\sin^2 w=O(\rho)$ and hence approaches the zero endpoint. Using $T-aM$ and $W$ removes the squared-sine term and gives $\cos w\sin w=O(\rho)$. Thus $\sin^2 w=O(\rho^2)$. After division by $\rho$, the minimizing residual is within $O(\rho)$ of $V(q)-(\cos w\sin w/\rho)V(p)$. Completing the square on the nonnegative ray gives the lower bound, and the trial $w=\lambda z$ gives the matching upper bound. The leading coefficient is positive whenever $p\ne q$, since $k,\ell>0$ and both phases have unit modulus. At $z=0$, the projector itself loses its phase. If the up-type light gap closes instead, a common unitary multiplying the normal by $p\bar q$ sends $q$ to $p$ at any fixed interior tilt.
+
+Take $g=1/3$, $h=2/5$, $q=(3+4i)/5$, and Cayley coordinate $r=\tan(z/2)=10^{-8}$. The projection of $V(q)$ falls in the interior of the ray for $p=\bar q$ and at the origin for $p=-q$. With trial Cayley coordinate $\lambda r$, exact rational matrix traces give upper bounds. The heavy-line and centered-trace bounds above control every minimizer. They give $D/\rho$ in $(0.01174,0.01175)$ and $(0.06172,0.06173)$ for the two candidates, respectively. Both trials reduce the trace distance from its value at fixed tilt. [Rank-one degeneration and conjugate-phase example](https://github.com/the-omega-institute/trureturing-books/issues/1928)
+
 **Near the orthogonal endpoint with nearly equal up-type light diagonals (hand derivation).** Use the endpoint heavy lines $e_0,e_1$ and the normal $e_2$ to the top–bottom plane as an orthonormal basis. Rotate the down-type reference basis toward the up-type heavy line through $\mu\varepsilon$ in that plane, with $\mu>0$. After factoring out $\varepsilon$, write $C,S$ for the off-diagonal entries of the two rank-one light blocks, $p,p_2$ for the up-type diagonal entries, and denote the down-type diagonal entry on $e_0$ by $v$. Assume bounded light blocks with coupling moduli bounded away from zero. The squared cost is the sum of squared off-diagonal moduli divided by $\varepsilon^2$, counting each pair of indices once. Set $q=|C|^2$ and $\ell=(p-p_2)/\varepsilon^{3/2}$. Measure the slack in the down-type cost at the endpoint basis by
 
 $$

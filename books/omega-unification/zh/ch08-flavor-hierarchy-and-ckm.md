@@ -440,6 +440,32 @@ $$
 
 设横向驻点为 $H_0+\varepsilon H_1+\varepsilon^2 Z+O(\varepsilon^3)$。前两阶驻点方程消去更高修正，十阶中含 $Z$ 的项为 $Z^{\mathsf T}GZ+2g^{\mathsf T}Z$，其中 $2g=\nabla p_2(H_0)+D^2p_1(H_0)H_1$。在 $-i$，只保留 $H_0,H_1$ 得到十阶系数 $-1723421/13824$。横向配方使其减少 $37699975/93312$，角度配方再减少 $148815601/26542080$。用有理凯莱变换乘出八阶残差即可复算十阶系数。在 $\varepsilon=1/128$，两次有限成本下降量除以 $\varepsilon^{10}$，分别落在 $[402.904,402.905)$ 和 $[5.563,5.564)$。 [十阶系数与两次有理凯莱比较](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254775837)
 
+**重拟合倾角后的相位分离（手工推导与有理数核验）。** 回到单侧秩一算例的固定顶底夹角与轻线 $c=(4v+3n)/5$，令 $A=P_t+gP_c$、$B=P_b+hP_{Cs+qSn}$。固定简单谱 $(0,g,1)$、$(0,h,1)$，其中 $0<g,h<1$。取 $C=\cos z$、$S=\sin z$、$\rho=CS$、$q=x+iy$、$|q|=1$ 和 $0\le z\le\pi/2$。比较三个原始迹读数 $F(z,q)=(M,T,W)$ 的欧氏距离，其中 $M=\operatorname{tr}(P_tB)$、$T=\operatorname{tr}(AB)$、$W=\operatorname{Im}\operatorname{tr}(A^2B^2AB)$。恒等式 $(1-g)P_t=A^2-gA$ 表明 $M$ 也可直接由质量矩阵求出。
+
+展开投影重叠和有向六次迹，记 $F_0=F(0,q)$，则
+
+$$
+\begin{aligned}
+F(z,q)-F_0 &= \rho V(q)-mS^2 E,\\
+V(q)&=(0,kx,-\ell y),\qquad E=(1,a,0),\\
+m&=9h/25,\qquad a=1+31g/225,\\
+k&=96gh/125,\qquad \ell=(432/3125)g(1-g)h(1-h).
+\end{aligned}
+$$
+
+固定候选相位 $p$，允许它另取任意倾角 $w\in[0,\pi/2]$。令 $D(z;p)=\min_w\|F(z,q)-F(w,p)\|_2$。当 $z\downarrow0$ 时，
+
+$$
+\begin{aligned}
+D(z;p)&=\rho\,\|V(q)-\lambda V(p)\|_2+O(\rho^2),\\
+\lambda&=\max\!\left(0,\frac{V(q)\cdot V(p)}{\|V(p)\|_2^2}\right).
+\end{aligned}
+$$
+
+试取 $w=0$ 得 $D=O(\rho)$。比较第一项读数，任何取优点都满足 $\sin^2 w=O(\rho)$，因而趋向零端点。再用 $T-aM$ 和 $W$ 消去平方正弦项，得到 $\cos w\sin w=O(\rho)$。于是 $\sin^2 w=O(\rho^2)$，除以 $\rho$ 后，取优残差在误差 $O(\rho)$ 内就是 $V(q)-(\cos w\sin w/\rho)V(p)$。配方在非负射线上给出下界，试取 $w=\lambda z$ 给出匹配上界。只要 $p\ne q$，首项系数严格为正，因为 $k,\ell>0$ 且两个相位的模均为一。在 $z=0$，投影本身失去相位。若改令上型轻谱隙为零，则即使倾角固定在内点，给法线乘 $p\bar q$ 的共同酉变换也会把 $q$ 送到 $p$。
+
+取 $g=1/3$、$h=2/5$、$q=(3+4i)/5$ 和凯莱坐标 $r=\tan(z/2)=10^{-8}$。$V(q)$ 投到共轭候选 $p=\bar q$ 的射线上时落在内点，投到反向候选 $p=-q$ 的射线上时落在原点。取试探角的凯莱坐标为 $\lambda r$，用精确有理矩阵迹给出上界，再用上述重线与中心化迹的界控制所有取优点，得到两种候选的 $D/\rho$ 分别落在 $(0.01174,0.01175)$ 和 $(0.06172,0.06173)$。两种试探角都降低了固定倾角时的迹距离。 [秩一退化与共轭相位算例](https://github.com/the-omega-institute/trureturing-books/issues/1928)
+
 **接近正交且上型轻块近等对角时（手工推导）。** 取正交端点的上、下型重线 $e_0,e_1$ 和顶底平面法线 $e_2$ 为单位基。把下型参考质量基在平面内朝上型重线转过 $\mu\varepsilon$（$\mu>0$）。除去共同因子 $\varepsilon$，记两个秩一轻块的非对角元为 $C,S$，上型对角元为 $p,p_2$，下型在 $e_0$ 上的对角元为 $v$。两轻块有界且耦合模有正下界。平方成本为非对角元模平方之和除以 $\varepsilon^2$，每对指标只计一次。令 $q=|C|^2$、$\ell=(p-p_2)/\varepsilon^{3/2}$，再用
 
 $$
