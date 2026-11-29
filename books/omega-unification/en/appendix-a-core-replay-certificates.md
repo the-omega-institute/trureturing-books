@@ -160,6 +160,24 @@ Because spectral vertices lie outside the fixed transport dictionary of Sections
 
 [Return to the chapter](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-multicharacter-covariant-flavor)
 
+## Doublet–triplet splitting supplied entirely by the Higgs portal {#sec-ou-appa-portal-gauge-exposure}
+
+[Chapter 4's eight-scalar prescription](ch04-gauge-crossings-and-monotone-barriers.md) requires net doublet exposure. Suppose $N$ complex scalar $\mathbf 5$ copies share the same pre-breaking mass-squared matrix $X_0$ in copy space, with all splitting supplied by $H^\dagger H(D^\dagger P_DD+C^\dagger P_CC)$. Put $s=v^2/2$, $X_D=X_0+sP_D$, and $X_C=X_0+sP_C$, both bounded below by $M^2I$. Count real components in the portal strength $p^2=4\|P_D\|_F^2+6\|P_C\|_F^2$. At a fixed crossing scale write $w(x)$ for the exposure at squared mass $x$. The maximum net exposure under $p\le p_0$ is the same formula for the step and finite-momentum prescriptions.
+
+$$
+N\left[w(M^2)-w\left(M^2+\frac{s\,p_0}{\sqrt{12N/5}}\right)\right].
+$$
+
+Both kernels $w$ are decreasing and convex. The step kernel takes the maximum of zero and a logarithmic term. The finite-momentum kernel is a positive-weight integral of $\log(x+a)-\log(x+b)$ with $a\ge b\ge0$. Let $x_i,y_i$ be the increasing eigenvalues of $X_D,X_C$, respectively, and put $d_i=(y_i-x_i)_+$. Then $w(x_i)-w(y_i)\le w(M^2)-w(M^2+d_i)$. The squared deviations sum to at most $s^2\|P_C-P_D\|_F^2$, by the Hermitian trace inequality $\operatorname{tr}(X_DX_C)\le\sum_i x_i y_i$. Completing the square gives
+
+$$
+p^2=10\left\|\frac{2P_D+3P_C}{5}\right\|_F^2+\frac{12}{5}\|P_C-P_D\|_F^2 .
+$$
+
+The mean of the $d_i$ is at most $s p_0/\sqrt{12N/5}$, and concavity of $w(M^2)-w(M^2+d)$ gives the upper bound. Equality under this strength budget is attained with $\delta=p_0/\sqrt{12N/5}$, $P_D=-3\delta I/5$, $P_C=2\delta I/5$, and $X_0=(M^2+3s\delta/5)I$.
+
+In a portal eigenbasis, a real heavy component $\phi$ interacts with each real Higgs component $h_a$ through $\lambda h_a^2\phi^2/4$. Between normalized identical-particle pairs the contact entry is $\lambda/2$. The unit equal-weight sum of the four Higgs pair states has entry $\lambda$ into each heavy pair state of slope $\lambda$, so the heavy part of this contact column has norm $p$. Chapter 6 contact unitarity requires $p<8\pi$. Both kernels satisfy $w(x)-w(x+d)\le\log(1+d/x)/(4\pi)$. With $N=8$, $M=1000\,\mathrm{GeV}$, and $v=246.22\,\mathrm{GeV}$ the net exposure is below $0.103$. Chapter 4's crossing equations require more than $27.37$ throughout $0.117\le\alpha_s(M_Z)\le0.119$. This common pre-breaking mass model needs an additional source of splitting.
+
 ## Four-point certificates for near-minimizing cutoff measures {#sec-ou-appa-cutoff-contact}
 
 The four-point certificate also constrains measures whose total variation approaches the infimum. **Hand derivation.** Keep the five moments fixed. Write $\mu_*$ for the closed-interval minimizer, $T_0$ for its total variation, $S$ for the four contact points, and $F_0$ for the dual function. Let $\varepsilon=\|\mu\|_{\mathrm{TV}}-T_0$ and $d(x)=\operatorname{dist}(x,S)$. If the interior contacts have nonzero quadratic curvature and the endpoint gaps grow linearly inward, Taylor expansion near the contacts and strict separation on the rest of the compact interval give $1-|F_0(x)|\ge\kappa d(x)^2$ for some $\kappa>0$. The two measures have the same five moments, so $\int F_0\,d\mu=T_0$ and

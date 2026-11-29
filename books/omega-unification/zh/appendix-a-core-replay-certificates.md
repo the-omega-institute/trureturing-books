@@ -160,6 +160,24 @@ $$
 
 [返回正文](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-multicharacter-covariant-flavor)
 
+## 仅由希格斯门户产生的双重态与三重态质量劈裂 {#sec-ou-appa-portal-gauge-exposure}
+
+[第四章的八重标量处方](ch04-gauge-crossings-and-monotone-barriers.md)要求双重态净暴露。设 $N$ 份复标量 $\mathbf 5$ 在电弱破缺前共用份间质量平方矩阵 $X_0$，且质量劈裂完全来自 $H^\dagger H(D^\dagger P_DD+C^\dagger P_CC)$。令 $s=v^2/2$，$X_D=X_0+sP_D$，$X_C=X_0+sP_C$，二者均不低于 $M^2I$。按实分量数定义门户强度 $p^2=4\|P_D\|_F^2+6\|P_C\|_F^2$。固定交汇尺度，以 $w(x)$ 记平方质量 $x$ 的阈值暴露。阶跃与有限动量两种处方在 $p\le p_0$ 下的最大净暴露均为
+
+$$
+N\left[w(M^2)-w\left(M^2+\frac{s\,p_0}{\sqrt{12N/5}}\right)\right].
+$$
+
+两种 $w$ 均递减且凸。阶跃核取零和对数项的最大值，有限动量核是 $\log(x+a)-\log(x+b)$（$a\ge b\ge0$）的正权积分。令 $x_i,y_i$ 分别为 $X_D,X_C$ 的升序本征值，$d_i=(y_i-x_i)_+$。则 $w(x_i)-w(y_i)\le w(M^2)-w(M^2+d_i)$。由 $\operatorname{tr}(X_DX_C)\le\sum_i x_i y_i$，平方偏差和至多为 $s^2\|P_C-P_D\|_F^2$。配方得到
+
+$$
+p^2=10\left\|\frac{2P_D+3P_C}{5}\right\|_F^2+\frac{12}{5}\|P_C-P_D\|_F^2 .
+$$
+
+平均 $d_i$ 至多为 $s p_0/\sqrt{12N/5}$，而 $w(M^2)-w(M^2+d)$ 对 $d$ 凹，故得上界。取 $\delta=p_0/\sqrt{12N/5}$、$P_D=-3\delta I/5$、$P_C=2\delta I/5$ 和 $X_0=(M^2+3s\delta/5)I$ 在此强度预算内取等。
+
+在门户本征基中，重实分量 $\phi$ 与各 Higgs 实分量 $h_a$ 的作用为 $\lambda h_a^2\phi^2/4$，归一化的同种双粒子态之间矩阵元为 $\lambda/2$。四种 Higgs 双粒子态的单位等权叠加与每种重分量的双粒子态之间矩阵元为 $\lambda$，所以接触矩阵这一列的重分量部分范数为 $p$。第六章的接触酉性由此要求 $p<8\pi$。两个阈值核都满足 $w(x)-w(x+d)\le\log(1+d/x)/(4\pi)$。取 $N=8$、$M=1000\,\mathrm{GeV}$、$v=246.22\,\mathrm{GeV}$，净暴露小于 $0.103$。第四章交汇方程在 $0.117\le\alpha_s(M_Z)\le0.119$ 上要求净暴露大于 $27.37$，所以共同破缺前质量模型需要额外的劈裂机制。
+
 ## 近极小截止测度的四点证书 {#sec-ou-appa-cutoff-contact}
 
 四点证书还约束总变差接近下确界的测度。**手工推导。** 固定五个矩，记闭区间最优测度为 $\mu_*$、其总变差为 $T_0$，四个接触点为 $S$，对偶函数为 $F_0$。令 $\varepsilon=\|\mu\|_{\mathrm{TV}}-T_0$，$d(x)=\operatorname{dist}(x,S)$。若内点有严格的二阶接触、端点间隙向内线性增长，则局部展开和其余紧区间的严格间隙给出 $1-|F_0(x)|\ge\kappa d(x)^2$，其中 $\kappa>0$。由于两个测度的五矩相同，$\int F_0\,d\mu=T_0$，于是
