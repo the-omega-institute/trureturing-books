@@ -506,7 +506,78 @@ $$
  \ge r_J(h)^*A_{J,\lambda}^{-1}r_J(h).
 $$
 
-这是完整型下界 $\mathcal W_{\rho,5}(f)\ge\lambda\|f\|_2^2$ 的充分条件，保留了有符号移位和跨块读数。条件的必要性由取 $x=-A_{J,\lambda}^{-1}r_J(h)$ 得到；有界性与稠密性将截断算子的结论延伸至 $\mathcal H$。$r_J$ 也可由七个确定的函数读出：$r_J(h)_j=\langle(I-P)L_Jp_j,h\rangle$。这些函数由指数核积分与有限移位组成。
+这是完整型下界 $\mathcal W_{\rho,5}(f)\ge\lambda\|f\|_2^2$ 的充分条件，保留了有符号移位和跨块读数。条件的必要性由取 $x=-A_{J,\lambda}^{-1}r_J(h)$ 得到；有界性与稠密性将截断算子的结论延伸至 $\mathcal H$。
+
+**七个残差的显式表达。** 跨块读数不需要引入未知函数。令 $\phi_\beta(u)=e^{-i\beta(u-9/2)}$，则直接分别积分 $v<u$ 与 $v>u$ 两段得到
+
+$$
+\begin{aligned}
+\Psi_{\alpha,\beta}(u)&=(K_\alpha\phi_\beta)(u)\\
+&=\frac{2\alpha}{\alpha^2+\beta^2}\phi_\beta(u)
+ -\frac{e^{-\alpha u}e^{9i\beta/2}}{\alpha-i\beta}
+ -\frac{e^{-\alpha(9-u)}e^{-9i\beta/2}}{\alpha+i\beta},\\
+q_j&=(I-P)\left[
+ -\sqrt{\frac8{27}}\sum_{n=0}^{J-1}\sum_{\ell=-1}^1
+ c_\ell\Psi_{\alpha_n,\omega_{j+\ell}}+Vp_j\right],\\
+r_J(h)_j&=\langle q_j,h\rangle\qquad(h\perp\mathcal S).
+\end{aligned}
+$$
+
+这里仍取 $c_0=1/2,c_{\pm1}=1/4$，且 $-3\le j\le3$。因为 $p_j=\sqrt{8/27}\sum_\ell c_\ell\phi_{\omega_{j+\ell}}$ 且 $(I-P)p_j=0$，标量项 $s_Jp_j$ 完全消失。剩下的投影由已知有理矩阵 $B^{-1}$ 给出；$V$ 中每个移位及其符号全部保留。
+
+**统一标量界不能闭合舒尔条件。** 即使只取 $\lambda=0$，也不能把补空间能量和残差耦合各压成一个常数来完成比较。以下仍是手工推导（ARGUED）。固定 $J=2048$，记 $L=L_J,A=F_J,r=r_J$，并在 $\mathcal S^\perp\cap H_0^1$ 上定义
+
+$$
+\mathcal C(h)=\langle h,Lh\rangle,\qquad
+\mathcal Q(h)=r(h)^*A^{-1}r(h).
+$$
+
+精确目标是同一方向上的 $\mathcal C(h)\ge\mathcal Q(h)$。若改用对每个 $h$ 都成立的标量界
+
+$$
+\mathcal C(h)\ge\delta\|h\|_2^2,\qquad
+\mathcal Q(h)\le\beta\|h\|_2^2,
+$$
+
+则闭合它们需要 $\delta\ge\beta$。两个固定有理方向排除了这个可能。按 $(-6,-5,-4,4,5,6)$ 排列外侧包，令
+
+$$
+\begin{aligned}
+t_C&=(-1/4,\,3/5,\,-1,\,-2/5,\,1/5,\,-1/20),\\
+t_Q&=(1/20,\,-1/8,\,1/5,\,-1,\,11/20,\,-1/5),\\
+h_C&=(I-P)\sum_n(t_C)_np_n,\qquad
+h_Q=(I-P)\sum_n(t_Q)_np_n,\\
+\|h_C\|_2^2&=\frac{61}{2250},\qquad
+\|h_Q\|_2^2=\frac{1091}{24000}.
+\end{aligned}
+$$
+
+这些测试属于 $H_0^1((0,9);\mathbb C)$，投影后严格正交于七包。再按 $(-3,\ldots,3)$ 的顺序取
+
+$$
+y=\frac1{100}(13,-39,338,752,-144,78,-29).
+$$
+
+[有理区间证书与完整生成器](https://github.com/the-omega-institute/trureturing-books/issues/3844)保留全部 $133$ 个有符号算术项和 $25,625$ 处的本原修正，给出
+
+$$
+\begin{aligned}
+\frac{\mathcal C(h_C)}{\|h_C\|_2^2}&<\frac94,\\
+\frac{2\operatorname{Re}(y^*r(h_Q))-y^*Ay}{\|h_Q\|_2^2}
+ &>\frac{27}{10}.
+\end{aligned}
+$$
+
+两个范数由 $B$ 精确计算；能量与跨项仍用前述有限 Laplace 积分及向外舍入的有理区间计算，不使用数值积分或浮点验收。证书对七维有限块的有理下矩阵重新核对正 LDL 主元，保证 $A>0$。因此
+
+$$
+\begin{aligned}
+\mathcal Q(h_Q)&-\bigl(2\operatorname{Re}(y^*r(h_Q))-y^*Ay\bigr)\\
+&=(y-A^{-1}r(h_Q))^*A(y-A^{-1}r(h_Q))\ge0.
+\end{aligned}
+$$
+
+任何上述统一标量界都必须满足 $\delta<9/4<27/10<\beta$，无法闭合。两个见证使用不同方向，分开取最坏常数会丢失能量与耦合的关联；它没有否定逐方向的有符号舒尔不等式，没有给出完整 Weil 型的负测试，也没有证明整个长度九测试类的正性。后续估计必须保留 $\mathcal C$ 与七个残差读数之间的方向关系。
 
 不能只用完整 $G$ 增大有限块，却把跨块及正交补块留在截断值。一个精确有理反例说明这为何会伪造正性：
 

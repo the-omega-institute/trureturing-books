@@ -506,7 +506,78 @@ $$
  \ge r_J(h)^*A_{J,\lambda}^{-1}r_J(h).
 $$
 
-This is sufficient for the complete-form bound $\mathcal W_{\rho,5}(f)\ge\lambda\|f\|_2^2$, retaining signed shifts and cross-block readings. Necessity of the condition follows by choosing $x=-A_{J,\lambda}^{-1}r_J(h)$; boundedness and density extend the truncated-operator conclusion to $\mathcal H$. The readings in $r_J$ also come from seven explicit functions: $r_J(h)_j=\langle(I-P)L_Jp_j,h\rangle$. These functions consist of exponential-kernel integrals and finitely many shifts.
+This is sufficient for the complete-form bound $\mathcal W_{\rho,5}(f)\ge\lambda\|f\|_2^2$, retaining signed shifts and cross-block readings. Necessity of the condition follows by choosing $x=-A_{J,\lambda}^{-1}r_J(h)$; boundedness and density extend the truncated-operator conclusion to $\mathcal H$.
+
+**Explicit Expressions for the Seven Residuals.** The cross-block readings introduce no unknown functions. Put $\phi_\beta(u)=e^{-i\beta(u-9/2)}$. Direct integration over $v<u$ and $v>u$ gives
+
+$$
+\begin{aligned}
+\Psi_{\alpha,\beta}(u)&=(K_\alpha\phi_\beta)(u)\\
+&=\frac{2\alpha}{\alpha^2+\beta^2}\phi_\beta(u)
+ -\frac{e^{-\alpha u}e^{9i\beta/2}}{\alpha-i\beta}
+ -\frac{e^{-\alpha(9-u)}e^{-9i\beta/2}}{\alpha+i\beta},\\
+q_j&=(I-P)\left[
+ -\sqrt{\frac8{27}}\sum_{n=0}^{J-1}\sum_{\ell=-1}^1
+ c_\ell\Psi_{\alpha_n,\omega_{j+\ell}}+Vp_j\right],\\
+r_J(h)_j&=\langle q_j,h\rangle\qquad(h\perp\mathcal S).
+\end{aligned}
+$$
+
+Here $c_0=1/2,c_{\pm1}=1/4$ as before, and $-3\le j\le3$. Since $p_j=\sqrt{8/27}\sum_\ell c_\ell\phi_{\omega_{j+\ell}}$ and $(I-P)p_j=0$, the scalar term $s_Jp_j$ disappears exactly. The remaining projection uses the known rational matrix $B^{-1}$; every shift and its sign in $V$ remains present.
+
+**Uniform Scalar Bounds Cannot Close the Schur Condition.** Even at $\lambda=0$, replacing complement energy and residual coupling by separate constants cannot complete the comparison. The following remains a manual derivation (ARGUED). Fix $J=2048$, write $L=L_J,A=F_J,r=r_J$, and define on $\mathcal S^\perp\cap H_0^1$
+
+$$
+\mathcal C(h)=\langle h,Lh\rangle,\qquad
+\mathcal Q(h)=r(h)^*A^{-1}r(h).
+$$
+
+The exact target is $\mathcal C(h)\ge\mathcal Q(h)$ in each direction. Replacing it by scalar bounds valid for every $h$,
+
+$$
+\mathcal C(h)\ge\delta\|h\|_2^2,\qquad
+\mathcal Q(h)\le\beta\|h\|_2^2,
+$$
+
+requires $\delta\ge\beta$ to close the comparison. Two fixed rational directions exclude this possibility. Order the outer packets as $(-6,-5,-4,4,5,6)$ and put
+
+$$
+\begin{aligned}
+t_C&=(-1/4,\,3/5,\,-1,\,-2/5,\,1/5,\,-1/20),\\
+t_Q&=(1/20,\,-1/8,\,1/5,\,-1,\,11/20,\,-1/5),\\
+h_C&=(I-P)\sum_n(t_C)_np_n,\qquad
+h_Q=(I-P)\sum_n(t_Q)_np_n,\\
+\|h_C\|_2^2&=\frac{61}{2250},\qquad
+\|h_Q\|_2^2=\frac{1091}{24000}.
+\end{aligned}
+$$
+
+These tests belong to $H_0^1((0,9);\mathbb C)$ and are exactly orthogonal to the seven packets after projection. In the order $(-3,\ldots,3)$, take
+
+$$
+y=\frac1{100}(13,-39,338,752,-144,78,-29).
+$$
+
+The [rational interval certificate and complete generator](https://github.com/the-omega-institute/trureturing-books/issues/3844), retaining all $133$ signed arithmetic terms and the primitive corrections at $25,625$, give
+
+$$
+\begin{aligned}
+\frac{\mathcal C(h_C)}{\|h_C\|_2^2}&<\frac94,\\
+\frac{2\operatorname{Re}(y^*r(h_Q))-y^*Ay}{\|h_Q\|_2^2}
+ &>\frac{27}{10}.
+\end{aligned}
+$$
+
+Both norms follow exactly from $B$. The energies and cross term use the preceding finite Laplace integrals and outward-rounded rational intervals, without quadrature or floating-point acceptance. The certificate rechecks positive LDL pivots of the seven-dimensional finite block's rational lower matrix, ensuring $A>0$. Consequently,
+
+$$
+\begin{aligned}
+\mathcal Q(h_Q)&-\bigl(2\operatorname{Re}(y^*r(h_Q))-y^*Ay\bigr)\\
+&=(y-A^{-1}r(h_Q))^*A(y-A^{-1}r(h_Q))\ge0.
+\end{aligned}
+$$
+
+Any such uniform scalar bounds must therefore satisfy $\delta<9/4<27/10<\beta$, so they cannot close the comparison. The two witnesses use different directions, so separate worst-case constants lose the relation between energy and coupling. It does not disprove the signed Schur inequality in each direction, supply a negative test for the complete Weil form, or prove positivity on the whole length-nine test class. Further estimates must preserve the directional relation between $\mathcal C$ and the seven residual readings.
 
 Using the complete $G$ to increase only the finite block, while leaving the cross and complement blocks truncated, is invalid. An exact rational counterexample shows how it can falsely certify positivity:
 
