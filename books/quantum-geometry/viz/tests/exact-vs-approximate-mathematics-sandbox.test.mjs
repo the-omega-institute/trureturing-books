@@ -588,8 +588,11 @@ const BOXES = [...sources['index.html'].matchAll(/<div class="lean( [a-z]+)?">(.
 const GREEN = BOXES.filter((b) => !b.kind);
 check('the panel holds seventeen green boxes in the order of the theorem box, then ARGUED, MODEL and NUM', same(GREEN.map((b) => b.gid), GIDS) && same(BOXES.slice(GIDS.length).map((b) => b.kind), ['argued', 'model', 'num']) && BOXES.length === 20);
 // a green box says what the frozen theorem says: no instance of the page, no computed number, no rounding, no drift
-const INSTANCE = /页面|本页|舞台|探针|滑块|偏差|余量|数值|演示|这里的|相差|实例|手工推导|this page|the page|on the page|stage|probe|slider|\bgap\b|drift|residue|instance|numerical|computes|differ by|derived by hand|≈|\d\.\d|10⁻|黎曼|Riemann|Alpöge/i;
+const INSTANCE = /页面|本页|舞台|探针|滑块|偏差|余量|数值|演示|这里的|相差|实例|手工推导|this page|the page|on the page|stage|probe|slider|\bgap\b|drift|residue|instance|numerical|computes|differ by|derived by hand|≈|\d\.\d|10⁻|Alpöge/i;
 check('green boxes: no instance, number, rounding, drift or remark of the page in any of the seventeen, in either language', GREEN.every((b) => b.zh.length > 30 && b.en.length > 30 && !INSTANCE.test(b.zh) && !INSTANCE.test(b.en) && !/MODEL|NUM|ARGUED/.test(b.zh + b.en)), GREEN.filter((b) => INSTANCE.test(b.zh) || INSTANCE.test(b.en)).map((b) => b.gid + ' ' + (INSTANCE.exec(b.zh) || INSTANCE.exec(b.en))[0]).join(' | '));
+check('only the two frozen RH statements mention Riemann in the green boxes',
+  same(GREEN.filter((b) => /黎曼|Riemann/i.test(b.zh + b.en)).map((b) => b.gid),
+    ['D5/S3/Zeros/GRH.riemannHypothesis', 'D5/S3/Zeros/GRH.LFunction_eq_zero_re']));
 check('green boxes: no mixed inequality and no span the script fills', GREEN.every((b) => !mixed(b.zh).length && !mixed(b.en).length) && [...sources['index.html'].matchAll(/<div class="lean">(.*?)<\/div>/g)].every((m) => !/data-bench|\sid=/.test(m[1])));
 {
   // everything the reader sees before the script runs holds no computed number: the box NUM and the spans of the drawer are empty
