@@ -118,5 +118,4 @@ $$
 
 **门户与汤川同时活跃（PROVED / CERT / OPEN）。** 在纯 $\mathrm{SU}(2)$ 双圈模型中，取两个各自具有符号对称性的实单态以及独立全纯汤川配对或共享双重态配对，记 $G=g^2/(16\pi^2)$ 并将两个门户耦合 $p,b$ 按 $16\pi^2$ 缩放。完整双圈缩并表明，当 $0<G\le1/10$、$|p|,|b|\le1/10$ 且 $0\le y_i^2/(16\pi^2)\le(1+\sqrt{33})G/8$ 时，$\delta_\lambda=0$ 上的法向导数严格为正。两种配对在门户参数域内的首次相切阈值分别满足 $G_*\in(0.06069481,0.06069482)$ 与 $G_*'\in(0.07589593,0.07589594)$。在 $0<G\le1/10$ 内超过阈值时，对任意汤川耦合，法向导数严格为正。对固定的多项式贝塔向量场 $X$，由各阶 $\mathcal D_X^i\delta_\lambda$ 逐步生成的理想在有限阶稳定。首次重复的理想在 $\mathcal D_X$ 下封闭，因此它在开放物理域内的实零点恰是失谐约束的局部不变点。在正则质量坐标中，同一论证适用于 $\operatorname{Str}(M^2)$、$\operatorname{Str}(M^4)$ 与 $\delta_\lambda$ 的联合理想。该参数域之外的不变区间及更高阶质量超迹同步见证仍为 OPEN。 [#3645](https://github.com/the-omega-institute/trureturing-books/issues/3645#issuecomment-7256352925)
 
-
 设结合两圈项后达到接触，且活跃的规范与四次 beta 比率均低于 $1/50$。记 $C=-g\beta_g^{[1]}/4>0$、$L_1=\beta_\lambda^{[1]}$，其中方括号标记的项含单圈因子。由两圈修正的三角不等式，法向导数为零必有 $L_1<0$ 且 $49/51<-L_1/C<51/49$。更高的同步射流与已认证区域外的混合门户–汤川稳定理想仍待确定。 [#3774](https://github.com/the-omega-institute/trureturing-books/issues/3774#issuecomment-7259476625)
