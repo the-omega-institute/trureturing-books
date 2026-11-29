@@ -778,6 +778,37 @@ $$
 
    这个差别会影响联合驻定点。固定第二条截止 $B=(65/3)bb^\top$，其中 $b=(I-H)Hu$。在原点，$\log\det(I-H-\sigma A_r-\tau B)$ 的两个一阶偏导数分别在三个模型中取相同的值，因为 $A_r$ 的对角元由同频读数确定。四个极点之和为零，故对次数至多为三的多项式 $p$ 作拉格朗日插值，得到 $[z^2]p=\sum_i\lambda_i p(\lambda_i)/P'(\lambda_i)$。于是混合曲率为 $-(65/3)\|[z^2]f_r\|^2$，在 $r=2,3,4$ 时分别为 $0,-4,-2$。取 $D=\operatorname{tr}(GA_2GA_2)$、$E=\operatorname{tr}(GBGB)$ 和 $\epsilon=1/[2(1+D)]$。给三者加入同一个二次背景，用线性项抵消共同梯度，背景的 Hessian 取为 $\operatorname{diag}(1+D,E+\epsilon)$。秩二时总 Hessian 为 $\operatorname{diag}(1,\epsilon)$，原点是严格局部极小。秩三、四时两个对角元之积至多为 $(1+D)\epsilon=1/2$，因为 $\operatorname{tr}(GA_rGA_r)\ge0$。混合曲率的平方更大，故两者的原点都是鞍点。这个背景是算例的输入。在壳上还须从同一作用量导出它与两条截止。[共同背景、任意参考频率的秩判据与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3319#issuecomment-7251581164)
 
+   即使在一个谱外频点取得完整的双截止响应，真空混合曲率仍可能不唯一。取固定测度的有限实高斯模型，令
+
+   $$
+   D=\operatorname{diag}(1,2,3,4),\qquad w=(1,1,1,1)^\top,\qquad X_+=\begin{pmatrix}-2&0\\-1&3\\2&-4\\5&3\end{pmatrix},\qquad X_-=\begin{pmatrix}0&-2\\-3&1\\4&-2\\3&5\end{pmatrix}.
+   $$
+
+   令 $Q=\frac15\begin{pmatrix}3&-4\\4&3\end{pmatrix}$、$T=(Q\operatorname{diag}(5/4,3/2)Q^\top)\oplus\operatorname{diag}(4/3,5/3)$、$C_\pm=X_\pm X_\pm^\top$。两模型共用隐藏块 $H=2I-T^2$、固定端口耦合 $u=Tw$ 和正定的第一条截止 $A=TDT$。两个 $X_\pm$ 的前两行行列式均为 $-6$，所以第二条截止 $B_\pm=TC_\pm T$ 均为秩二的半正定矩阵。$H$ 的四个极点 $7/16,-1/4,2/9,-7/9$ 全部可见，因为 $w$ 在 $T$ 的对应本征基中的分量依次为 $7/5,-1/5,1,1$。两模型的完整未扰动响应相同，且均需四个隐藏态。
+
+   在 $z=2$，提出两侧的 $T$ 后，扰动响应化为 $S_\pm=w^\top(I-\sigma D-\tau C_\pm)^{-1}w$。记 $d_i=1-i\sigma$（$i=1,\ldots,4$）、$R=\operatorname{diag}(d_i^{-1})$、$M_\pm=X_\pm^\top RX_\pm$、$b_\pm=X_\pm^\top Rw$。在求逆时消去 $X_\pm$ 的两列所对应的变量，得
+
+   $$
+   S_\pm=w^\top Rw+\tau\frac{\|b_\pm\|^2-\tau b_\pm^\top\operatorname{adj}(M_\pm)b_\pm}{1-\tau\operatorname{tr}M_\pm+\tau^2\det M_\pm}.
+   $$
+
+   对二列拉格朗日–格拉姆恒等式逐项展开，带权形式为 $\det M=\sum_{i<j}d_i^{-1}d_j^{-1}\det\binom{x_i}{x_j}^{2}$，其中 $x_i$ 是 $X$ 的行。对 $M+\xi bb^\top$ 作同样的展开，取 $\xi$ 的系数便得 $b^\top\operatorname{adj}(M)b=\sum_i d_i^{-1}\det\binom{x_i}{b^\top}^{2}$。两组行范数平方均为 $(4,10,20,34)$，按 $12,13,14,23,24,34$ 排列的子式平方均为 $(36,64,36,4,324,676)$，故分母一致。分别对 $\|b\|^2$ 与 $b^\top\operatorname{adj}(M)b$ 取减号模型减加号模型，再乘 $\prod_i d_i$，依次得到下面两式。[《Omega Math》§12.3](https://github.com/the-omega-institute/trureturing-books/blob/202f17ad5aa26d7030cb757462de072d005d5199/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#L198)
+
+   $$
+   \begin{aligned}
+   8(-d_3d_4+2d_2d_4-2d_1d_3+d_1d_2)&=0,\\
+   112d_4-576d_3+816d_2-352d_1&=0.
+   \end{aligned}
+   $$
+
+   代入 $d_i=1-i\sigma$ 后两式恒为零，故 $z=2$ 的完整双截止响应作为有理函数相同。在真空频点 $z=1$，$I-H=T^2-I$ 正定，在小扰动下仍保持正定。对隐藏块的对数行列式在原点求混合偏导，得 $\kappa_\pm=-\operatorname{tr}(WDWC_\pm)$，其中 $W=T(I-H)^{-1}T=(I-T^{-2})^{-1}$。$C_--C_+$ 的对角元全为零，第 $(1,2)$ 项为 $-4$，而 $WDW$ 的非对角元仅可能出现在第一、二坐标之间，故
+
+   $$
+   \kappa_--\kappa_+=8W_{12}(W_{11}+2W_{22})=8\cdot\frac{176}{375}\cdot\frac{7879}{1125}=\frac{11093632}{421875}.
+   $$
+
+   要确定探测读数能在多大程度上约束七十六点壳的真空曲率，仍须从同一壳作用量导出两条截止、测度以及隐藏行列式在配分函数中的权重。
+
 3. **三类维数计数的界分与条件观测者秩比较（ARGUED / OPEN）**：本章 $624$ 条有序带符号比较通道承载的 $C_9$ 表示为 $160\,\mathbb{C}[C_3] \oplus 16\,\mathbb{C}[C_9]$（与第 9.3.2 节 $85\times 3 + 41\times 9$ 笛卡尔对作用不同构，仅基数相等）；第 9.4.1 节的 $1801 = 5(19^2-1)+1$ 李闭包由五种互异荷平方 $\{1, 4, 9, 16, 36\}$ 上的实拉格朗日插值确立。将 $r(D)$ 与第 12.4.1 节引力观测者秩上限——$r(D) \le \operatorname{rank} E_I \le \lfloor B_I/[w_I(g_{\mathrm{gap}} - D_I(\eta))]\rfloor$（当 $g_{\mathrm{gap}} > D_I(\eta)$）或热半群普通迹上限 $\lfloor e^{s_0 R/\hbar}\operatorname{Tr}_{\mathcal{H}} C(s_0)\rfloor$——对接，明确依赖“整个隐藏空间嵌入有限秩物理扇区 $E_I\mathcal{H}$ 并排除弥散因子放大”这一尚未闭合的物理前提（OPEN）。
 
 ::: {.viz src="behrend-unification-lab" preset="memory-rank" height="500"}

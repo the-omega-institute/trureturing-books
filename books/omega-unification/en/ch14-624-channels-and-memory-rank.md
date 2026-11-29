@@ -778,6 +778,37 @@ Independent reconstruction of the $76$-node propagation matrix ($114$ visible–
 
    The rank ambiguity affects joint stationarity. Fix the second cutoff at $B=(65/3)bb^\top$ with $b=(I-H)Hu$. At the origin, both first derivatives of $\log\det(I-H-\sigma A_r-\tau B)$ agree across the three models because the diagonal readings fix the diagonal entries of $A_r$. The four poles sum to zero, so Lagrange interpolation of any polynomial $p$ of degree at most three gives $[z^2]p=\sum_i\lambda_i p(\lambda_i)/P'(\lambda_i)$. The mixed curvature is therefore $-(65/3)\|[z^2]f_r\|^2$, which for $r=2,3,4$ takes the values $0,-4,-2$, respectively. Set $D=\operatorname{tr}(GA_2GA_2)$, $E=\operatorname{tr}(GBGB)$ and $\epsilon=1/[2(1+D)]$. Add the same quadratic background to all three actions, choosing its linear term to cancel the common gradient and its Hessian to be $\operatorname{diag}(1+D,E+\epsilon)$. At rank two the total Hessian is $\operatorname{diag}(1,\epsilon)$, giving a strict local minimum at the origin. At ranks three and four the product of the diagonal entries is at most $(1+D)\epsilon=1/2$, since $\operatorname{tr}(GA_rGA_r)\ge0$. The squared mixed curvature exceeds this bound, so both stationary points are saddles. The background is an input to this example. Its application to the shell requires deriving it and both cutoffs from a common action. [Common background, rank criterion for an arbitrary reference frequency, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/3319#issuecomment-7251581164)
 
+   The full response to two cutoffs at a single frequency outside the spectrum can leave the mixed vacuum curvature undetermined. In a finite real Gaussian model with fixed measure, take
+
+   $$
+   D=\operatorname{diag}(1,2,3,4),\qquad w=(1,1,1,1)^\top,\qquad X_+=\begin{pmatrix}-2&0\\-1&3\\2&-4\\5&3\end{pmatrix},\qquad X_-=\begin{pmatrix}0&-2\\-3&1\\4&-2\\3&5\end{pmatrix}.
+   $$
+
+   Set $Q=\frac15\begin{pmatrix}3&-4\\4&3\end{pmatrix}$, $T=(Q\operatorname{diag}(5/4,3/2)Q^\top)\oplus\operatorname{diag}(4/3,5/3)$, and $C_\pm=X_\pm X_\pm^\top$. The two models share the hidden block $H=2I-T^2$, the fixed port coupling $u=Tw$, and the positive definite first cutoff $A=TDT$. The second cutoffs $B_\pm=TC_\pm T$ are positive semidefinite of rank two, since the first two rows of each $X_\pm$ have determinant $-6$. The four poles $7/16,-1/4,2/9,-7/9$ are all visible, since the components of $w$ in the corresponding eigenbasis of $T$ are $7/5,-1/5,1,1$. The entire unperturbed response is therefore the same in both models and requires four hidden states.
+
+   At $z=2$, factoring out $T$ gives the perturbed response $S_\pm=w^\top(I-\sigma D-\tau C_\pm)^{-1}w$. Put $d_i=1-i\sigma$ for $i=1,\ldots,4$, $R=\operatorname{diag}(d_i^{-1})$, $M_\pm=X_\pm^\top RX_\pm$, and $b_\pm=X_\pm^\top Rw$. Eliminating the two columns of $X_\pm$ in the inverse gives
+
+   $$
+   S_\pm=w^\top Rw+\tau\frac{\|b_\pm\|^2-\tau b_\pm^\top\operatorname{adj}(M_\pm)b_\pm}{1-\tau\operatorname{tr}M_\pm+\tau^2\det M_\pm}.
+   $$
+
+   Expanding the two-column Lagrange–Gram identity with weights $d_i^{-1}$ gives $\det M=\sum_{i<j}d_i^{-1}d_j^{-1}\det\binom{x_i}{x_j}^{2}$, where $x_i$ are the rows of $X$. Applying the same expansion to $M+\xi bb^\top$ and taking the coefficient of $\xi$ gives $b^\top\operatorname{adj}(M)b=\sum_i d_i^{-1}\det\binom{x_i}{b^\top}^{2}$. Both models have squared row norms $(4,10,20,34)$ and squared minors $(36,64,36,4,324,676)$ in the order $12,13,14,23,24,34$, so the denominators agree. Subtracting the plus model from the minus model in $\|b\|^2$ and $b^\top\operatorname{adj}(M)b$ and multiplying by $\prod_i d_i$ gives the following two polynomials, respectively. [Omega Math §12.3](https://github.com/the-omega-institute/trureturing-books/blob/202f17ad5aa26d7030cb757462de072d005d5199/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#L198)
+
+   $$
+   \begin{aligned}
+   8(-d_3d_4+2d_2d_4-2d_1d_3+d_1d_2)&=0,\\
+   112d_4-576d_3+816d_2-352d_1&=0.
+   \end{aligned}
+   $$
+
+   Both vanish identically upon substituting $d_i=1-i\sigma$, so the full two-cutoff responses agree as rational functions at $z=2$. At the vacuum frequency $z=1$, $I-H=T^2-I$ is positive definite and remains so under small perturbations. Differentiating the hidden log determinant at the origin gives $\kappa_\pm=-\operatorname{tr}(WDWC_\pm)$, with $W=T(I-H)^{-1}T=(I-T^{-2})^{-1}$. The diagonal of $C_--C_+$ vanishes and its $(1,2)$ entry is $-4$. The only possible off-diagonal entries of $WDW$ are between coordinates 1 and 2. Thus
+
+   $$
+   \kappa_--\kappa_+=8W_{12}(W_{11}+2W_{22})=8\cdot\frac{176}{375}\cdot\frac{7879}{1125}=\frac{11093632}{421875}.
+   $$
+
+   To determine what the probe readings constrain about the vacuum curvature of the 76-site shell, both cutoffs, the measure, and the weight of the hidden determinant in the partition function still have to be derived from the same shell action.
+
 3. **Separation of the Three Dimension Counts and Conditional Observer-Rank Comparison (ARGUED / OPEN).** The $624$ ordered signed-comparison channels carry the $C_9$-representation $160\,\mathbb{C}[C_3] \oplus 16\,\mathbb{C}[C_9]$ (non-isomorphic to the $85\times 3 + 41\times 9$ Cartesian pairs of Chapter 9 §9.3.2, matching only in cardinality), while Chapter 9 §9.4.1's $1801 = 5(19^2-1)+1$ Lie closure follows from real Lagrange interpolation over the five distinct squared charges $\{1, 4, 9, 16, 36\}$. Comparing $r(D)$ against Chapter 12 §12.4.1's gravitational observer ceilings—either $r(D) \le \operatorname{rank} E_I \le \lfloor B_I/[w_I(g_{\mathrm{gap}} - D_I(\eta))]\rfloor$ (when $g_{\mathrm{gap}} > D_I(\eta)$) or the heat-semigroup rank ceiling $\lfloor e^{s_0 R/\hbar}\operatorname{Tr}_{\mathcal{H}} C(s_0)\rfloor$—remains explicitly conditional on embedding the entire hidden space inside the finite-rank physical sector $E_I\mathcal{H}$ and ruling out diffuse factor amplification (OPEN).
 
 ::: {.viz src="behrend-unification-lab" preset="memory-rank" height="500"}
