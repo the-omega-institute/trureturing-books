@@ -69,6 +69,38 @@ $$
 
 Swapping the towers reverses the sign of the difference. Mixing the two endpoint distributions at the same maximizing $(A,B)$ realizes every signed difference in $[-D_*,D_*]$. For example, take $(v,u_0,u_1)=(1,2,3)$, $b=1/4$, $A\in[1,12]$ and $B\in[2,3]$. The rectangle’s only feasible corner $(12,3)$ gives zero gap. At the maximizing readings $(15/2,3)$, the two towers give $75/4$ and $51/2$ at $v$, a gap of $27/4$.
 
+**Sharp later-trace bounds from any earlier inverse cutoff (hand derivation, `ARGUED`).** Fix the positive spectral weights. Suppose two towers balance at $u_0,u_0+h$ and share a finite reading at any earlier inverse cutoff $v=u_0-ph>0$, where $h,p>0$. Divide the thermal weights at $u_0$ by the common reading $A=S(u_0)>0$ to obtain a probability measure in the coordinate $x=e^{-hy}$. The balance readings fix $m=E[x]$, and the earlier reading fixes $R=E[x^{-p}]$. At any later inverse cutoff $u_0+qh$, with $q>1$, the normalized reading is $E[x^q]$.
+
+A cap $Y>0$ on the squared mass ratio gives $x\in[b,1]$, where $b=e^{-hY}$. For $a\le m\le c$ with $a<c$, let $T_{a,c}(k)$ be the mean of $k$ under the two-point law on $a,c$ with mean $m$ and weights $(c-m)/(c-a)$ and $(m-a)/(c-a)$. Put $g(x)=x^{-p}$ and $f(x)=x^q$. Jensen's inequality and the endpoint chord give the conditions $b\le m\le1$ and $g(m)\le R\le T_{b,1}(g)$. Equality at the lower bound concentrates the spectrum at $x=m$. Equality at the upper bound confines it to $b,1$. If $R$ lies strictly between the bounds, strict monotonicity of the chord slopes gives unique $s\in(b,m)$ and $t\in(m,1)$ such that $T_{b,t}(g)=T_{s,1}(g)=R$. This also shows that the conditions suffice. The exact range of the normalized later reading is then
+
+$$
+[\,T_{b,t}(f),\ T_{s,1}(f)\,].
+$$
+
+To verify both bounds, write $D_c k(x)=k(x)-k(c)-k'(c)(x-c)$. Since $f''(x)/g''(x)=q(q-1)x^{p+q}/[p(p+1)]$ strictly increases, the derivative ratio $(f'(x)-f'(c))/(g'(x)-g'(c))$ strictly increases as well. It is the weighted average of the curvature ratio over the segment with endpoints $x,c$, with weight $g''$. For fixed $c$, increasing $x$ removes smaller values on the left or adds larger values on the right. Averaging once more with weight $|g'(z)-g'(c)|$ gives the same monotonicity for $K_c(x)=D_c f(x)/D_c g(x)$. The function
+
+$$
+H_{a,c}(x)=f(c)+f'(c)(x-c)+K_c(a)D_c g(x)
+$$
+
+is a linear combination of $1,x,g(x)$, so the readings fix its integral. For $x\ne c$, the error is $D_c g(x)(K_c(x)-K_c(a))$ and has the sign of $x-a$. Taking $(a,c)=(b,t)$ gives the lower bound, and taking $(a,c)=(1,s)$ gives the upper bound. Equality confines the thermal weights to the two contacts, with weights fixed by the mean. Mixing the two spectra attains every reading between the bounds.
+
+Without a mass cap and with $0<m<1$, every finite $R\ge g(m)$ is feasible, since $T_{a,1}(g)$ increases from $g(m)$ to infinity as $a$ decreases from $m$ to zero. When $R>g(m)$, the two-point law on $s,1$ still attains the upper bound. The infimum is $f(m)$ and strict Jensen inequality excludes equality. As $a\downarrow0$, mix in the law on $a,1$ with weight $(R-g(m))/(T_{a,1}(g)-g(m))$ and put the remaining thermal weight at $m$. The mean and negative-power moment stay exact while the mixing weight tends to zero, so the later reading tends to $f(m)$. When $R=g(m)$, the spectrum has a single level. When $m=1$, all the weight is at the massless level and $R=1$.
+
+For example, take $u_0=3h$, $v=h$, and $b=1/4$. Put integer multiplicities $8192,2187$ at $x=1/4,2/3$ or $8125,256$ at $x=2/5,1$. Both spectra read $3506,776,464$ at $h,3h,4h$, respectively, and attain the sharp endpoints $296$ and $1696/5$ at $5h$. The two balance readings and the same cap alone allow the normalized interval $[3364/9409,193/388]$. The earlier reading narrows it to $[37/97,212/485]$. With the three readings and the cap specified, an observed heat trace at $5h$ outside the sharp bounds excludes this fixed positive-weight model.
+
+**Two readings with balance tolerances (hand derivation, `ARGUED`).** Let both positive real-weight spectra satisfy $0\le y\le Y$, with $0<Y<\infty$. Each reading $A_\pm=S_\pm(u_0)$ or $B_\pm=S_\pm(u_1)$ lies in its own strictly positive closed interval, and each difference between the two towers obeys a specified absolute tolerance. To test an earlier reading, take $0<v<u_0<u_1$ and set $h=u_1-u_0$, $b=e^{-hY}$ and $p=(u_0-v)/h$. In the coordinate $x=e^{-hy}$, multiply the spectral weights by $e^{-u_0y}$. The readings $A,B,S(v)$ are then the total heat weight, the first moment and the $x^{-p}$ moment. Add $bA_\pm\le B_\pm\le A_\pm$ to the reading constraints to obtain a compact polytope $P$. Each reading pair in it is realized by weight $A$ at the single node $B/A$.
+
+For fixed readings, convexity of $x^{-p}$ gives the lower bound $A(B/A)^{-p}$ and the endpoint chord gives the upper bound $(1+k)A-kB$, where $k=(b^{-p}-1)/(1-b)$. A single heat node attains the lower bound and a heat spectrum supported on $b,1$ attains the upper bound. The upper endpoint of $S_+(v)-S_-(v)$ is therefore
+
+$$
+\max_{P}\bigl[(1+k)A_+-kB_+-A_-(B_-/A_-)^{-p}\bigr].
+$$
+
+Exchange the towers and negate the result to get the lower endpoint. Mixing the two extremizing pairs of spectra realizes every intermediate value. To find the upper endpoint, fix the ratio $m=B_-/A_-$ at any maximizer. The objective becomes affine on the section $B_-=mA_-$ and attains its maximum at a vertex of that section. Every such vertex lies on a vertex or edge of $P$. In the relative interior of a face of dimension at least two, a point could move a short distance in both directions along the face while staying in the section. Thus the vertices and edges suffice for the sharp bound.
+
+Take $(v,u_0,u_1)=(1,2,3)$ and $b=1/4$. Give $(A_+,B_+,A_-,B_-)$ the respective windows $[3,12],[3,4],[2,8],[1,2]$ and the two tolerances $(1,2)$. Since $A_+\le A_-+1$, $B_+\ge3$ and $B_-\le2$, the objective is at most $11/2-(A_--5)^2/2$. It reaches $11/2$ only at $(6,3,5,2)$, in the relative interior of an edge. The plus tower has heat weights $4,2$ at $1/4,1$ and the minus tower has weight $5$ at $2/5$. Their earlier readings are $18$ and $25/2$. A measured signed gap above $11/2$ rules out these reading windows, tolerances and mass cap jointly under the positive-spectrum assumption.
+
 ## A.6.2 Nearby heat traces as the mass cap recedes {#sec-ou-appa-heat-receding-cap}
 
 **Nearby heat traces after three calibrations (hand derivation, ARGUED).** Two balance readings fix $A=S(u_0)>0$ and $m=S(u_0+h)/A\in(0,1)$. Weight the spectrum by $e^{-u_0y}/A$ to obtain a probability with mean $m$ in $x=e^{-hy}$. A squared mass ratio cap $Y$ gives $x\ge b=e^{-hY}$. For $0<p<r_0<u_0/h$, a third reading fixes $\Delta=S(u_0-ph)/A-m^{-p}$. Set $a=r_0-p$. If $b\to0$ with $\Delta/b^a\to c\in(0,\infty)$, take $r=r_0+\xi/|\log b|$. The excess over the one-layer spectrum with the same $A,m$ satisfies
@@ -124,6 +156,26 @@ The lower endpoint uses the single point $z=k/\lambda$, with any remaining calib
 
 For fixed $\eta\ne0$, the symmetric difference $L^2(F_b(\eta)+F_b(-\eta)-2G_b(0))/\eta^2$ gives $J_b+O(L^{-1})$. The antisymmetric difference gives $K_b+O(L^{-2})$. Together they permit prediction on bounded cutoff offsets with error $O(L^{-3})$. For example, take $b=2^{-64}$, $p=1$, $r_0=2$, $u_0=4h$, and $m=(1-1/64)^{64}$. Write $r=1+1/64$ and set $C_b=(1+r^{128})/2$. Mix the contacts at the left nodes $(r/2)^{64},(1-2/64)^{64}$ for one spectrum and $2^{-64},(r^2/2)^{64}$ for the other. Equal readings at the center and at $\eta=\log 2$ determine the weights by intersection of two line segments in the plane of those readings. Every node is a rational $64$th power, so the readings are rational and a common denominator yields positive integer multiplicities. The resulting spectra agree at five cutoffs and give symmetric curvature estimates of about $0.979$ and $1.973$.
 
+**Third differences at nearby cutoffs (hand derivation, `ARGUED`).** Use the probability measure $\mu_b$ normalized at the first scale and the coordinate $x=e^{-hy}\in[b,1]$, with fixed mean $m\in(0,1)$. Set $L=|\log b|$, $0<p<r_0<u_0/h$, $a=r_0-p$, and let $D_q=x^{-q}-m^{-q}+qm^{-q-1}(x-m)$ be the tangent remainder. Suppose the earlier reading satisfies $C_b=b^{-a}\int D_p\,\mathrm d\mu_b\to c>0$. Push $b^{-a}D_p(x)e^{-az}\,\mathrm d\mu_b$ to the coordinate $z=\log(x/b)$ and call the resulting measure $\nu_b$. Write its moments of degrees zero through three as $\lambda_b,K_b,J_b,H_b$. The rescaled reading $F_b(\xi)=e^{-\xi}\int D_{r_0+\xi/L}\,\mathrm d\mu_b$ satisfies
+
+$$
+F_b(\xi)=\lambda_b-\frac{\xi K_b}{L}+\frac{\xi^2 J_b}{2L^2}
+          -\frac{\xi^3 H_b}{6L^3}+O(L^{-4}).
+$$
+
+The error is uniform over spectra on bounded intervals of $\xi$. Near zero, $D_q/D_p=x^{p-q}(1+O(x^p))$. Away from zero the ratio is bounded and extends continuously at $m$. Substitution gives $F_b(\xi)=\int e^{-\xi z/L}\,\mathrm d\nu_b+O(b^{\min(a,p)})$. The exponential moment $\int e^{az}\,\mathrm d\nu_b=C_b$ uniformly bounds the fourth moment, which controls the Taylor remainder.
+
+Suppose $(\lambda_b,K_b,J_b)\to(\lambda,k,J)$ and $k>0$. Integrating $z(z-J/k)^2\ge0$ gives $\liminf H_b\ge J^2/k$. The limiting lower bound is attained by placing weights $\lambda-k^2/J,k^2/J$ at $z=0,J/k$, respectively. The first weight is nonnegative by $J\lambda\ge k^2$. This law has exponential moment $\lambda+kf(J/k)$, where $f(v)=\int_0^a e^{sv}\,\mathrm ds$. Multiply the tangent inequality for $f$ at $J/k$ by $z$ and integrate to see that this exponential moment is at most $c$. To approximate the two points with finite spectra, pair each node $be^z$ with $1$ to preserve the mean and put the remaining probability at $m$. Assign the unused calibration to a fixed node $d\in(0,m)$ in the original coordinate. Its shifted coordinate tends to infinity and its contribution to each fixed-order moment tends to zero.
+
+The readings at $-\eta,0,\eta$ give the central value and the antisymmetric first and symmetric second differences. Together with the two balanced readings and earlier calibration, these make six heat traces. A reading at $2\eta$ measures the cubic coefficient. For fixed $\eta>0$,
+
+$$
+-\frac{L^3}{\eta^3}\bigl(F_b(2\eta)-3F_b(\eta)+3F_b(0)-F_b(-\eta)\bigr)
+   =H_b+O(L^{-1}).
+$$
+
+For example, take $b=2^{-64}$, $p=1$, $r_0=2$, $u_0=4h$, and $\eta=\log 2$. Set $m=(1-1/N)^N$ and $C_b=(3s^N+s^{3N})/4$ with $N=64$ and $s=1+1/N$. Calibrate the left nodes $(s^j/2)^N$ for $j=0,1,2,3$ and $(1-2/N)^N$ individually as above. In the space of three nearby readings, the segment from the contacts with $j=1,3$ intersects the triangle from the contacts with $j=0,2$ and the fixed node. Solving for the mixing weights over the rationals and clearing the raw denominators with a common factor gives positive integer spectra with six exactly equal readings. The third-difference estimates are $5.773$ and $7.172$. Cubic interpolation from the four nearby readings has error $O(L^{-4})$ on bounded offset intervals.
+
 ## A.6.3 Quadratic correction at two cap endpoints {#sec-ou-appa-heat-tied-endpoints}
 
 Let a spectral measure $\rho$ have fixed positive real weights and squared mass ratios $0\le y\le Y$. Write $S(u)=\int e^{-uy}\,\mathrm d\rho(y)$ and take $h,u_0>0$ and $A=S(u_0)>0$. Tilt the weights by $e^{-u_0y}/A$ and change variables to $x=e^{-hy}$ to get a probability measure $\nu$ on $[b,1]$, where $b=e^{-hY}$. Two readings fix $A$ and $m=E_\nu x=S(u_0+h)/A$, hence the expectation of any affine probe. For $b<m<1$, compare two-point laws straddling $m$ with the law concentrated at $m$. If every such pair gives the same probe reading, the secant slopes from $m$ to all points on either side agree, so the probe is affine.
@@ -151,7 +203,7 @@ For $g=x^2$, the remainder is $H_g=(x-b)(1-x)$. Take any positive affine functio
 
 For $b=1/4$, $m=1/2$, $W=1$, $\delta=5/64$, and $u_0=h$, take integer counts $3458,494$ at $x=3/8,7/8$ in one tower, and $3584,273$ at $x=13/32,1$ in another. The first tower attains the bound. Both have readings $1729,1729/2,32851/64$ at $h,2h,3h$. Expanding $-H_g^2$ leaves the measurable combination $2(1+b)S(4h)-S(5h)$ after the terms fixed by the three calibrations. This combination differs by $129675/65536$ between the two towers. With exact calibrations, an absolute measurement error below $129675/131072$ in the combination allows a midpoint test to distinguish the towers.
 
-## A.6.4 Cubic correction when both endpoint slopes vanish {#sec-ou-appa-heat-cubic-endpoints}
+## A.6.4 Cubic correction at the cap endpoints {#sec-ou-appa-heat-cubic-endpoints}
 
 **Hand derivation (ARGUED).** Retain the finite mass cap, positive real spectral weights and $b<m<1$. Take $g''>0$. Suppose $R=H_f/H_g$ extends continuously to both endpoints, attains its minimum $r$ only there, and satisfies $R-r=d_i t^2+o(t^2)$ at inward distance $t$ from endpoint $i$, with $d_i>0$. Let $k_i>0$ be the inward slope of $H_g$ at the endpoint and $\lambda_i$ its thermal weight at zero deficit. Put $K=\sum_{i=b,1}\lambda_i k_i/\sqrt{d_i}$. With the deficit $\delta=E_\nu H_g$ fixed by the third reading, the sharp upper bound for the new probe expectation satisfies
 
@@ -170,6 +222,32 @@ J=E_\nu(H_g^3/W^2)
 $$
 
 The residual is nonnegative since $z\ge0$ and $a>0$. Compactness and uniqueness of the zero-deficit endpoint law give $E_\nu W\to K$. To attain the cubic coefficient, move the two endpoint atoms inward by $s/\sqrt{d_i}$ and determine their weights from the fixed mean. Both nodes then satisfy $z=s+o(s)$, giving deficit $Ks+o(s)$ and loss $Ks^3+o(s^3)$. The deficit varies continuously with $s$, so every sufficiently small positive deficit can be matched exactly. For asymptotically optimal spectra the residual is $o(\delta^3)$. Using $z+2a\ge2a$ yields $E_\nu[W(z-a)^2]=o(\delta^2)$, and Cauchy–Schwarz gives $E_\nu|H_g/\delta-W/E_\nu W|=o(1)$, proving the deficit allocation.
+
+### Endpoint minima of different orders {#sec-ou-appa-heat-mixed-endpoints}
+
+Suppose $R$ still attains its minimum $r$ only at the two endpoints, with $R-r=d_\ell t+o(t)$ inward from endpoint $\ell$ and $R-r=d_qt^2+o(t^2)$ inward from the other endpoint $q$, where $d_\ell,d_q>0$. Set $z=\sqrt{R-r}$ and extend $W$ continuously by $W(\ell)=0$ and $W(q)=k_q/\sqrt{d_q}$. Then $Wz=H_g$ and the loss has the form $J=E_\nu(Wz^3)$, so the same identity applies. Now $E_\nu W\to\lambda_q k_q/\sqrt{d_q}$ and the sharp upper bound is
+
+$$
+U(\delta)=C_f(m)-r\delta-\frac{d_q}{(\lambda_q k_q)^2}\delta^3+o(\delta^3).
+$$
+
+To attain this coefficient, keep the atom at $\ell$, move the atom at $q$ inward by $t$, and adjust the weights to preserve the mean. Then $\delta=\lambda_q k_qt+o(t)$ and $J=\delta(d_qt^2+o(t^2))$. Continuous motion matches every sufficiently small deficit exactly. If a family's loss is within $o(\delta^3)$ of the minimum, the same residual estimate gives $E_\nu|H_g/\delta-W/E_\nu W|=o(1)$. Since $W(\ell)=0$ removes the weight of the zero-deficit law at $\ell$, the normalized deficit converges weakly to unit mass at $q$.
+
+Take $g=x^2$, write $L=1-b$, and let $s$ be distance from $\ell$, with $D=E_\nu s$. Then $H_g=s(L-s)$. For the probe $f=-s^2(L-s)^3$, we have $r=0$ and $W=\sqrt{s}$. The inequality $(\sqrt{s/L}-s/L)^2\le s(L-s)/L^2$ and Cauchy–Schwarz give $E_\nu W\le(D+\sqrt{\delta})/\sqrt L$. Moving only $q$ gives a feasible spectrum supported on $s=0,L-\delta/D$. The minimum loss $J_*(\delta)$ for $0<\delta\le D(L-D)$ therefore satisfies
+
+$$
+\frac{L\delta^3}{(D+\sqrt{\delta})^2}
+\le J_*(\delta)
+\le\frac{L\delta^3}{D^2}\left(1-\frac{\delta}{DL}\right).
+$$
+
+For example, take $b=1/4$, $m=1/2$, $\ell=b$, $u_0=h$, and $\delta=1/32$. Use integer multiplicities $924,176$ at $x=1/4,7/8$ or $896,105$ at $x=5/16,1$. Both spectra give $385,385/2,4235/32$ at $h,2h,3h$. Expanding the probe leaves terms of degrees zero through two fixed by the calibrations. The remaining terms give the observable
+
+$$
+\frac{73}{16}S(4h)-\frac72 S(5h)+S(6h).
+$$
+
+The first spectrum gives a value larger by $31185/131072$. With exact calibrations, an absolute error below $31185/262144$ in the combination lets a midpoint test distinguish the two spectra.
 
 ### An exact case testable with seven heat readings
 
