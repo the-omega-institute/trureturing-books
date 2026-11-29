@@ -37,6 +37,15 @@ $$
 
 在实单位四元数球面 $\mathrm{unitary}\,\mathbb{H}[\mathbb{R}] \cong S^3$ 上，霍普夫射线核恒等式 [`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf) 进一步将两份保真权重锁定为对南北极基准旋量 $\mathbf{1}$ 与 $\mathbf{j}$ 的霍普夫像内积读数 $\kappa_+(q) = \operatorname{rayKernel}(\mathbf{1}, q) = \frac{1}{2}\bigl(1 + \langle\operatorname{hopf}(\mathbf{1}), \operatorname{hopf}(q)\rangle_{\mathbb{R}}\bigr)$ 与 $\kappa_-(q) = \operatorname{rayKernel}(\mathbf{j}, q)$。审视这组有理恒等式在三维球面上切出的几何结构，整座三维真太极当场立体显影：
 
+单个霍普夫读出 $H_n(q)=q n\bar q$ 的等价类是右乘与单位纯虚轴 $n$ 对易的单位圆。若同时读出两根不平行的单位轴 $n,m$，等读数的四元数恰好相差整体符号。写 $\bar q r=a+v$（标量部 $a$、纯虚部 $v$），则
+
+$$
+\|H_n(q)-H_n(r)\|^2+\|H_m(q)-H_m(r)\|^2
+=4v^{\mathsf T}(2I-nn^{\mathsf T}-mm^{\mathsf T})v .
+$$
+
+这是将单轴差写成换位子后平方所得。最小与最大系数分别为 $4(1-|n\cdot m|)$ 和 $8$，乘以同一个 $\|v\|^2$ 给出上下界。两根轴趋于平行时，逆向读出的稳定裕量降至零。
+
 1. **`1/2` 自对偶分界面（三维无折角 S 曲面——克利福德环面）**：令阴阳两份旋量保真度严格自对偶相等 $\kappa_+ = \kappa_- = \mathbf{\frac{1}{2}}$（即齐次二次锥面 $w^2 + x^2 = y^2 + z^2$，局部二阶展开对应 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)，横向双弧正交余量对应 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)），它在单位三维球面 $S^3$ 内部切出一座处处光滑、零折角、零边界的平坦**克利福德环面** $\mathcal{T}_{\mathrm{Clifford}} \cong S^1 \times S^1 \subset S^3$，把紧致无外的整座三维球宇宙 $S^3$ 不留一丝缝隙地等分为两个完全全同的实心环体 $V_+ = \{\kappa_+ \ge \frac{1}{2}\} \cong S^1 \times D^2$（阳鱼实心体）与 $V_- = \{\kappa_- \ge \frac{1}{2}\} \cong D^2 \times S^1$（阴鱼实心体）——在拓扑学上正是三维球面的**亏格 $1$ 希高德分解** $S^3 = V_+ \cup_{\mathcal{T}_{\mathrm{Clifford}}} V_-$（Clifford 1873 与 Heegaard 1898，`文献结果`，见 [@rem-ch38-taiji-clifford-hopf-leibniz-hurwitz-literature] 第 2 条），在本体诠释（`MODEL`）中字面兑现《系辞》“一阴一阳之谓道”（$\frac{1}{2} + \frac{1}{2} \equiv \mathbf{1}$）。
 
 ::: {.viz src="taiji-clifford-hopf-hexagram-fractran-sandbox" preset="clifford-torus-dual-solid-tori-split" height="520"}
@@ -63,7 +72,9 @@ $$
 
 将其与 [§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md#sec-ch30-4-3) 剖析的平直切线光锥小菱形 $\diamondsuit$ 正面对照，立刻亮出三条根本无需引入无理超越数 $\pi$ 的精确几何定律（`手工推导`，闭合链势差归零由零公理定理 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 锚定）：
 
-1. **当下切面 $u = \frac{1}{2}$ 处的 $C^1$ 零折角公共切线与二阶有向曲率平滑反号**：平直光锥菱形在 $u = \frac{1}{2}$ 处硬撞出 $\Delta w_\diamondsuit'(\frac{1}{2}) = -2$ 的 $90^\circ$ 折角尖刺；反观按内禀弧长 $s$ 从 $(0, 0)$ 推向 $(1, 0)$ 的太极双半圆，左上半圆顺时针抵达中心 $(u, w) = (\frac{1}{2}, 0)$ 与右下半圆逆时针离开 $(\frac{1}{2}, 0)$ 时，在公共竖直切线 $u = \frac{1}{2}$ 上共享**完全相同的竖直向下单位切向量 $\mathbf{T}(\frac{1}{2}, 0) = (0, -1)$**（切向转角跳变 $\Delta\vartheta = 0^\circ$，$C^1$ 无折角接合！），而平面有向测地曲率在此从上半拍的 $\kappa_g = -\frac{1}{1/4} = -4$ 干净反号为下半拍的 $\kappa_g = +4$，精准刻画跨过当下切面时阴阳消长的凹凸转换！
+1. **当下切面 $u = \frac{1}{2}$ 处的 $C^1$ 零折角公共切线与二阶有向曲率跳跃**：平直光锥菱形在 $u = \frac{1}{2}$ 处硬撞出 $\Delta w_\diamondsuit'(\frac{1}{2}) = -2$ 的 $90^\circ$ 折角尖刺；反观按内禀弧长 $s$ 从 $(0, 0)$ 推向 $(1, 0)$ 的太极双半圆，左上半圆顺时针抵达中心 $(u, w) = (\frac{1}{2}, 0)$ 与右下半圆逆时针离开 $(\frac{1}{2}, 0)$ 时，在公共竖直切线 $u = \frac{1}{2}$ 上共享**完全相同的竖直向下单位切向量 $\mathbf{T}(\frac{1}{2}, 0) = (0, -1)$**（切向转角跳变 $\Delta\vartheta = 0^\circ$，$C^1$ 无折角接合！），而平面有向测地曲率在此从上半拍的 $\kappa_g = -\frac{1}{1/4} = -4$ 干净反号为下半拍的 $\kappa_g = +4$，精准刻画跨过当下切面时阴阳消长的凹凸转换！
+   以接合点 $J$ 为内禀有向弧长 $s=0$、单位切向量为 $T=(0,-1)$。两侧二阶导数分别为 $(-4,0)$ 和 $(4,0)$，故接合处的二阶导数无共同值。对 $|s|\le1/4$，同一欧氏误差满足 $2s^2-\frac83s^4\le\|\gamma(s)-J-sT\|\le2s^2$。下界来自水平位移 $(1-\cos(4s))/4$，上界来自沿弧积分曲率模长 $4$。中心反演还给出 $\gamma(s)+\gamma(-s)=2J$，所以中心二阶差分在接合点读为零。
+
 2. **零 $\pi$ 等面积刚体中心反演守恒**：绕圆盘中心 $(\frac{1}{2}, 0)$ 施行平面 $180^\circ$ 中心反演 $(u, w) \mapsto (1 - u, -w)$，外圈大圆盘保持不动，而左上半圆 $(u - \frac{1}{4})^2 + w^2 = \frac{1}{16}$（$w \ge 0$）被刚体全等地映为右下半圆 $(u - \frac{3}{4})^2 + w^2 = \frac{1}{16}$（$w \le 0$），将左半区填补的上半圆盘与右半区挖去的下半圆盘逐点对换——无需写出半个 $\pi$ 或定积分，刚体全等性直接证得阴阳两域面积严格相等：$A_+ = A_- = \frac{1}{2}A_{\mathrm{disk}}$（$\frac{1}{2} + \frac{1}{2} \equiv \mathbf{1}$）！
 3. **零 $\pi$ 同位相似恒定速率弧长守恒**：记连接 $(0, 0)$ 与 $(1, 0)$ 的直径为 $1$ 的外圈**半圆**视界弧长为 $L_{\mathrm{outer}}$（整条外圆周长为 $C_{\mathrm{outer}} = 2L_{\mathrm{outer}}$）。因每段内半圆与外圈半圆满足纯有理相似比 $\lambda = \frac{1/2}{1} = \frac{1}{2}$ 的欧氏同位缩放（弧长齐次律 $L(\lambda\Gamma) = \lambda L(\Gamma)$，全程消去 $\pi$），每段直径 $\frac{1}{2}$ 的内半圆弧长恒等于 $L_{\mathrm{semi}}(\frac{1}{2}) = \frac{1}{2}L_{\mathrm{outer}} = \frac{1}{4}C_{\mathrm{outer}}$，从而整条太极 S 弧总长满足：
 
@@ -189,6 +200,10 @@ $$
    $$
 
    （若连正标量部符号 $+u_{\boldsymbol{\sigma}} \in +\mathcal{O}_8$ 一并锁定，亦在纯半群字长 $\le 5$ 内全部跑出：乾 $g_1$、兑 $g_2$ 字长 `1`，坤 $g_1^5$、艮 $g_2^5$、震 $g_1 g_2^2 g_1^2$、巽 $g_2 g_1^2 g_2^2$、离 $g_2^2 g_1^2 g_2$、坎 $g_1^2 g_2^2 g_1$ 字长均为 `5`，其中离、坎亦可借 $g_1^3 = g_2^3 = -1$ 在字长 `6` 写为 $g_1^4 g_2^2$ 与 $g_2^4 g_1^2$）。因此，**仅用 `4` 枚基本手征赫维茨旋子门** $\{L_{g_1}, L_{g_2}, R_{\overline{g_1}}, R_{\overline{g_2}}\}$（左乘 `2` 门 $+$ 右乘 `2` 门；在纯左／纯右手征门类中严格极小——因左右乘法互相对易，若任一侧仅留 `1` 枚生成元，其生成的循环交换子群在 $2T/\{\pm 1\} \cong A_4$ 中阶数至多为 $3 < 8$，绝无可能覆盖八卦或非阿贝尔群 $2T$！），便无遗漏地生成全部 $8 \times 8 = 64$ 卦双侧有理旋转 $H_{\boldsymbol{\alpha},\boldsymbol{\beta}} \in \mathrm{SO}(4, \mathbb{Q})$ 乃至 $(2T_L \times 2T_R)/\{\pm(1,1)\}$ 的全部 $\frac{24 \times 24}{2} = 288$ 枚手征赫维茨四维有理旋转！
+
+   四门下界采用每枚原语只作用一侧的指令集。允许一枚原语同时作用两侧时，取 $H_{g_1,g_1}$ 与 $H_{g_2,\bar g_2}$。从恒等对开始，将每个新对分别右乘两个生成对，并按同时换号合并。用四元数的加倍整数坐标逐层枚举，闭包含全部 $288$ 个算子，$64$ 个标记算子中最长的最短正字长为 $13$。因为双侧群还有 $C_3\times C_3$ 商（每侧除去八个坐标轴单位），一枚双侧门的循环子群不足以覆盖全群。
+
+   算子与探针读数也有不同计数。对 $q=1$ 的四元数输出按坐标去重，$64$ 个算子给出 $23$ 个带符号值，舍去整体符号后为 $12$ 个。用单位探针 $(1,2,4,8)/\sqrt{85}$ 重放同一组算子时得到 $64$ 个输出。对这些带符号输出逐对计算欧氏距离，最小距离平方为 $7/85$。
 
 ::: {.remark #rem-ch38-taiji-clifford-hopf-leibniz-hurwitz-literature title="易学太极与莱布尼茨二进制源流、克利福德—希高德—霍普夫三维球拓扑、赫维茨—康威算术及开放边界（文献结果 / OPEN）"}
 **文献结果，未在本书形式化（兼列锁文件公理记录与开放边界）。** 本节严格划定以下四重文献与认识论边界：
