@@ -104,6 +104,34 @@ The table below selects 34 representative certificates from the 1,668 Python fil
 
 Scripts fall into two dependency tiers: purely integer, rational, and combinatorial certificates require only the **Python 3 standard library**, whereas rigorous real/complex ball enclosures (Arb) and exact rational-matrix linear algebra (FLINT `fmpq_mat`) require **`python-flint 0.9.0`**. Selected polyhedral finite-element checks and trial-function fits additionally invoke **`NumPy 2.x`** (with final inequalities independently certified by `python-flint`), octahedral chiral operator matrices use **`SymPy 1.14`**, and `ShellProjection.lean` replays under **Lean `v4.35.0`**.
 
+**Cayley replay as the top–charm squared-mass gap reopens.** In the real orthonormal frame $(t,v,n)$ of Chapter 8, take $b=(4t+3v)/5$, $s=(-3t+4v)/5$, $c=(4v+3n)/5$ and $u=(-3v+4n)/5$, and write $P_x=xx^*$. Fix the down spectrum $(1,2/5,0)$ and compare $B_i=P_b+(2/5)P_{(4s+3in)/5}$ with $B_1=P_b+(2/5)P_{Cs+Sn}$. Choose the unit vector $(C,S)$ by
+$$
+-\frac{12}{25}C+\frac45 S=\frac{12\sqrt{41}}{125},\qquad
+\frac45 C+\frac{12}{25}S=\frac{4\sqrt{481}}{125}.
+$$
+Then $u$ has the same weights $(81/625,5904/15625,7696/15625)$ in both down mass bases. Rephase the columns and send the first basis to the second by a unitary $U_0$ fixing $u$. With the up spectrum $(1,1-\delta,0)$ the pairs are conjugate at $\delta=0$. For $0<\delta<1$, the signed CKM quartets on the two paths are $-5184/78125$ and $0$, respectively, and the signed sextic trace contrast is $-(31104/1953125)\delta(1-\delta)$. [Mass frame and signed trace in Chapter 8](ch08-flavor-hierarchy-and-ckm.md#ex-ou-ch08-commutator-floor)
+
+After alignment the target and source are $(P-\delta Q,B)$ and $(P-\delta R,B)$, where $P=I-P_u$, $Q=P_c$, $R=U_0QU_0^*$, $D=R-Q$ and $B=B_1$. Use the real Frobenius inner product and write $F$ for the sum of the two squared residuals under common unitary alignment. Let $K(x)$ be real coordinates on the traceless skew-Hermitian generators and put $T=[K(x),\cdot]$. Write $G$ for the Gram matrix of $K\mapsto([K,P],[K,B])$ and set $g_j=\langle D,[K_j,R]\rangle$. The simple down spectrum and the three nonzero coordinates of $u$ give a scalar common stabilizer. Modulo scalars the endpoint Hessian is $2G>0$. Compactness and the implicit function theorem give an analytic branch of global minima for small gaps. The generator starts at order $\delta^2$ since $\langle D,[K,P]\rangle=0$.
+
+At $\exp(\delta^2K(x))$, subtract $\delta^2\|D\|_{\mathrm F}^2$ from $F$ and divide by $\delta^4$. The coefficients in order are
+$$
+\begin{aligned}
+F_0(x)&=x^{\mathsf T}Gx+2g^{\mathsf T}x,\\
+F_1(x)&=-\langle TP,T(Q+R)\rangle,\qquad
+F_2(x)=\langle TQ,TR\rangle,\\
+F_3(x)&=-\tfrac13\langle D,T^3P\rangle,\\
+F_4(x)&=-\tfrac13\langle Q,T^3R\rangle
+-\tfrac1{12}\bigl(\|T^2P\|_{\mathrm F}^2+\|T^2B\|_{\mathrm F}^2\bigr).
+\end{aligned}
+$$
+These follow by expanding the cross traces in the squared residuals and using skew-adjointness of $T$. The triple commutator gives $\langle Q,T^3R\rangle$ from the two gap terms. The fourth commutator gives $\|T^2P\|_{\mathrm F}^2$ and $\|T^2B\|_{\mathrm F}^2$ from the endpoint matrices.
+
+Set $x_*=-G^{-1}g$ and $\ell=-G^{-1}\nabla F_1(x_*)/2$. Substituting $x=x_*+\delta\ell+\delta^2m+O(\delta^3)$, the terms depending on $m$ at order eight are $m^{\mathsf T}Gm+2j^{\mathsf T}m$, where $2j=\nabla^2F_1(x_*)\ell+\nabla F_2(x_*)$. The first two stationarity conditions eliminate the higher coordinate terms. Completing the square gives the eighth-order coefficient of the minimum squared distance
+$$
+F_4(x_*)+dF_3(x_*)[\ell]+F_2(\ell)-j^{\mathsf T}G^{-1}j.
+$$
+For an exact unitary replay use $H=\delta^2K(x_*+\delta\ell-\delta^2G^{-1}j)$ in the Cayley fraction $(I-H/2)^{-1}(I+H/2)$. The first logarithm correction at order six comes from $H^3/12$ and pairs with $\nabla F_0(x_*)=0$ in the eighth-order cost. Rescaling both down bases by the nonzero coordinates of $u$ gives the same diagonal metric and reduces the arithmetic to $\mathbb Q(i,\sqrt{19721})$. The eighth-order coefficient of the minimum squared distance lies in $(84.4803566166,84.4803566169)$, and the gain from completing the square lies in $(10.7046966118,10.7046966121)$. At $\delta=1/512,1/1024$, including $m=-G^{-1}j$ strictly lowers both trial squared costs. [Related matrix replays in issue #1928](https://github.com/the-omega-institute/trureturing-books/issues/1928)
+
 To guarantee drift-free cross-platform reproduction, every replay run follows five audit rules:
 
 1. **Snapshot or archive parity**: obtain identical scripts and JSON reference tables either from pinned commit `ba0ac9539cdb641744054bf3a0398494f4cba1c8` or from the bundled `ch39-omega-math-replay.zip` archive;

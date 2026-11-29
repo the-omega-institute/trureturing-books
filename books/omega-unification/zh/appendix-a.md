@@ -104,6 +104,34 @@ $$
 
 仓库中全部脚本按依赖分为两档：纯整数、有理数与组合证书仅需 **Python 3 标准库**；使用严格实复球算术（Arb）或精确有理矩阵（FLINT `fmpq_mat`）的证书需要 **`python-flint 0.9.0`**。少数多面体有限元探索与连续试探拟合脚本另使用 **`NumPy 2.x`**（其最终不等式仍由 `python-flint` 独立外包认证），八面体手征精确矩阵运算另使用 **`SymPy 1.14`**；`ShellProjection.lean` 使用 **Lean `v4.35.0`** 核验。
 
+**顶–粲质量平方能隙重开时的 Cayley 复算。** 取第 8 章的实正交标架 $(t,v,n)$，令 $b=(4t+3v)/5$、$s=(-3t+4v)/5$、$c=(4v+3n)/5$、$u=(-3v+4n)/5$，并记 $P_x=xx^*$。固定下型谱 $(1,2/5,0)$，比较 $B_i=P_b+(2/5)P_{(4s+3in)/5}$ 与 $B_1=P_b+(2/5)P_{Cs+Sn}$。取单位向量 $(C,S)$ 使得
+$$
+-\frac{12}{25}C+\frac45 S=\frac{12\sqrt{41}}{125},\qquad
+\frac45 C+\frac{12}{25}S=\frac{4\sqrt{481}}{125}.
+$$
+此时 $u$ 在两个下型质量基中的权重同为 $(81/625,5904/15625,7696/15625)$。逐列调相后，将第一个基送到第二个基得到固定 $u$ 的酉算子 $U_0$。上型谱为 $(1,1-\delta,0)$，故在 $\delta=0$ 时两对质量矩阵共轭等价。对 $0<\delta<1$，两条路径的带符号 CKM 四元组分别为 $-5184/78125$ 与 $0$，六次迹的带符号差为 $-(31104/1953125)\delta(1-\delta)$。 [第 8 章的质量标架与带符号迹](ch08-flavor-hierarchy-and-ckm.md#ex-ou-ch08-commutator-floor)
+
+对齐后记目标与源为 $(P-\delta Q,B)$ 和 $(P-\delta R,B)$，其中 $P=I-P_u$、$Q=P_c$、$R=U_0QU_0^*$、$D=R-Q$、$B=B_1$。取实 Frobenius 内积，令 $F$ 为共同酉对齐的两个残差的平方和。以 $K(x)$ 表示无迹斜 Hermitian 生成元的实坐标，令 $T=[K(x),\cdot]$。记 $G$ 为 $K\mapsto([K,P],[K,B])$ 的 Gram 矩阵，$g_j=\langle D,[K_j,R]\rangle$。下型谱为单谱且 $u$ 的三个坐标均非零，故共同稳定子只有标量酉矩阵。模去标量后的端点 Hessian 为 $2G>0$。由紧致性与隐函数定理，小能隙下全局极小点沿解析分支变化。又因 $\langle D,[K,P]\rangle=0$，生成元从 $\delta^2$ 阶开始。
+
+在 $\exp(\delta^2K(x))$ 处，从 $F$ 减去 $\delta^2\|D\|_{\mathrm F}^2$ 再除以 $\delta^4$，依次得到以下系数。
+$$
+\begin{aligned}
+F_0(x)&=x^{\mathsf T}Gx+2g^{\mathsf T}x,\\
+F_1(x)&=-\langle TP,T(Q+R)\rangle,\qquad
+F_2(x)=\langle TQ,TR\rangle,\\
+F_3(x)&=-\tfrac13\langle D,T^3P\rangle,\\
+F_4(x)&=-\tfrac13\langle Q,T^3R\rangle
+-\tfrac1{12}\bigl(\|T^2P\|_{\mathrm F}^2+\|T^2B\|_{\mathrm F}^2\bigr).
+\end{aligned}
+$$
+展开平方残差的交叉迹并利用 $T$ 的斜自伴性可得这些式子。三重交换子在两个含能隙项的因子之间给出 $\langle Q,T^3R\rangle$，四重交换子在两个端点矩阵上分别给出 $\|T^2P\|_{\mathrm F}^2$ 与 $\|T^2B\|_{\mathrm F}^2$。
+
+令 $x_*=-G^{-1}g$、$\ell=-G^{-1}\nabla F_1(x_*)/2$。把 $x=x_*+\delta\ell+\delta^2m+O(\delta^3)$ 代入，八阶中依赖 $m$ 的项为 $m^{\mathsf T}Gm+2j^{\mathsf T}m$，其中 $2j=\nabla^2F_1(x_*)\ell+\nabla F_2(x_*)$。更高阶坐标项由前两阶的驻点条件消去。配方后得到最小平方距离的八阶系数
+$$
+F_4(x_*)+dF_3(x_*)[\ell]+F_2(\ell)-j^{\mathsf T}G^{-1}j.
+$$
+用 $H=\delta^2K(x_*+\delta\ell-\delta^2G^{-1}j)$ 代入 Cayley 分式 $(I-H/2)^{-1}(I+H/2)$ 即可做精确矩阵复算。其对数在六阶的首个修正为 $H^3/12$ 的六阶项，在八阶代价中与 $\nabla F_0(x_*)=0$ 配对。以 $u$ 的非零坐标缩放两个下型质量基，得到同一个对角度量，计算只需 $\mathbb Q(i,\sqrt{19721})$。最小平方距离的八阶系数落在 $(84.4803566166,84.4803566169)$ 内，配方收益落在 $(10.7046966118,10.7046966121)$ 内。在 $\delta=1/512,1/1024$ 两处，加入 $m=-G^{-1}j$ 后试探平方代价均严格下降。 [问题 #1928 的相关矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/1928)
+
 为确保跨平台复现无静默偏差，所有脚本遵循五条审计规程：
 
 1. **快照或离线包一致**：通过固定提交 `ba0ac9539cdb641744054bf3a0398494f4cba1c8` 或离线压缩包 `ch39-omega-math-replay.zip` 获取完全一致的脚本与 JSON 参考输入；
