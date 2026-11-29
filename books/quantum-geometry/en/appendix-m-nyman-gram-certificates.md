@@ -595,6 +595,50 @@ Indeed, the truncation term is at most $2\mathcal F_KB^2/(g^2M^2)$, and the anch
 
 For the actual $K=3,M=4$ residue-step matrix, exact arithmetic gives $\mathsf J_4=\frac1{31}\begin{pmatrix}336&-216\\-216&378\end{pmatrix}$. With $\varepsilon=(1/2,2/3)^{\top}/P$, opposite signs maximize the form, giving $\mathcal E_4^{\mathrm{box}}=396/(31P^2)$, strictly below the scalar bound $\min\{24,714/31\}B/P^2=2975/(186P^2)$. The matrix comes from the actual Nyman basis; this computation does not treat the unknown actual anchor error as rational. These box bounds and stopping conclusions are **manual derivations, not separately checked in Lean**.
 
+**Removing the doubled error-box floor.** The factor $2$ in the preceding limit comes from bounding the squared sum of two residuals. Retaining the decomposition $A=A_M+R_M$ separates anchor error and omitted energy without amplification. Put $\delta=q-\widehat q$ and $z=A^{-1}(\delta+R_My_M)$. Expanding two nonnegative squares gives
+
+$$
+\begin{aligned}
+&\delta^{\top}\mathsf J_M\delta+y_M^{\top}R_My_M
+ -(\delta+R_My_M)^{\top}A^{-1}(\delta+R_My_M)\\
+&\quad=(\delta-A_Mz)^{\top}\mathsf J_M(\delta-A_Mz)
+ +(y_M-z)^{\top}R_M(y_M-z)\ge0.
+\end{aligned}
+$$
+
+Here $R_M$ may be singular, and need not commute with $A_M$. The constrained error identity and $q+Ay_M=\delta+R_My_M$ identify the third term on the left as the actual direction error. Also, $\mathsf J_M\preceq u_MI$ and $R_M\preceq(B/M)I$ give $R_M\preceq\vartheta_M A_M$. Hence
+
+$$
+\begin{aligned}
+\mathcal S_M^{\mathrm{box}}
+ &=\mathcal E_M^{\mathrm{box}}+\vartheta_M\mathcal F_M,&
+\mathcal V_M^{\mathrm{box}}
+ &=\min\{\mathcal U_M^{\mathrm{box}},\mathcal S_M^{\mathrm{box}}\},\\
+\|Tr_M-w_*\|_2^2
+ &\le\mathcal V_M^{\mathrm{box}}\le\mathcal U_M^{\mathrm{box}},&
+\mathcal V_{M+1}^{\mathrm{box}}&\le\mathcal V_M^{\mathrm{box}},\\
+\lim_{M\to\infty}\mathcal V_M^{\mathrm{box}}
+ &=\mathcal E_\infty^{\mathrm{box}}
+ :=\max_{|e|\le\varepsilon}e^{\top}A^{-1}e.
+\end{aligned}
+$$
+
+Monotonicity follows because $\mathcal E_M^{\mathrm{box}}$, $\vartheta_M$, and $\mathcal F_M$ are nonnegative and nonincreasing. Since $\vartheta_M\to0$ and $\mathcal F_M\le\mathcal F_K$, the new branch converges to $\mathcal E_\infty^{\mathrm{box}}$. Taking the minimum with the original branch retains its quadratic truncation bound, including for a zero-width error box. The actual error converges to $\delta^{\top}A^{-1}\delta$: use $y_M\to-A^{-1}\widehat q$ in the exact error identity. Thus $\mathcal E_\infty^{\mathrm{box}}$ is the exact worst limiting error over the perturbations allowed by the fixed box, rather than a lower bound on the actual anchor error.
+
+The anchor margin for finite stopping improves as well. For any computed $M_0\ge K$, if a rational tolerance $\eta>0$ satisfies $\Delta_0:=\eta^2-\mathcal E_{M_0}^{\mathrm{box}}>0$, then
+
+$$
+\begin{aligned}
+M\ge M_0,\qquad
+M&\ge\frac{Bu_{M_0}\mathcal F_{M_0}}{\Delta_0}
+\quad\Longrightarrow\quad\mathcal V_M^{\mathrm{box}}\le\eta^2.
+\end{aligned}
+$$
+
+Indeed, $\mathcal S_M^{\mathrm{box}}\le\mathcal E_{M_0}^{\mathrm{box}}+Bu_{M_0}\mathcal F_{M_0}/M$. If $\mathcal F_{M_0}=0$, the initial check succeeds. Whenever $\eta^2>\mathcal E_\infty^{\mathrm{box}}$, such a finite $M_0$ exists, so cellwise checking terminates. A sufficient precision condition starting from $M_0=K$ is now just $B/(gP^2)<\eta^2$. The anchor and error box must remain fixed throughout, and every candidate still satisfies $a^{\top}r_M=1$ exactly.
+
+For the actual $K=3$ basis, take $P=16$, $\widehat q=(1/7,1/7)^{\top}$, and $\varepsilon=\beta/16$. The logarithm enclosure below with $J=32,m=3$ verifies this anchor enclosure using rational arithmetic. At $M_0=4$, the matrix above gives $\mathcal F_4=282/1519$ and $\mathcal E_4^{\mathrm{box}}=99/1984$. For $\eta=1/4$, the new margin is $25/1984>0$, whereas the old condition $\eta^2>2\mathcal E_4^{\mathrm{box}}$ fails. The new budget is $M\ge51136/217$, so every integer $M\ge236$ meets the tolerance; this does not assert the earliest stopping point. The splitting, limit, and stopping conclusions are **manual derivations, not separately checked in Lean**.
+
 **Correcting the omitted matrix at the cutoff.** For a pair of indices $k,l$, take period $p=\operatorname{lcm}(k,l)$ and write $f_j=v_{j,k}v_{j,l}$, with period mean $\mu$. Starting at the first omitted cell $j=M$, set
 
 $$

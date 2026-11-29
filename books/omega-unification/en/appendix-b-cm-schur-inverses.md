@@ -1,6 +1,6 @@
 # CM Cell Schur Certificates and Inverse Bounds
 
-[The seven-packet complement obstruction](appendix-b-cm-localization.md#sec-ou-appb-cm-complement) requires us to retain the directional relation between energy and residual coupling. Starting from the same truncated operator $L=L_{2048}=sI+V-K$, this page separates the infinite remainder by cell averages, compares scalar, affine and quadratic inverse bounds, and expresses continuous projection errors as Gram forms that can be certified direction by direction. All continuous arguments remain manual derivations (`ARGUED`).
+[The seven-packet complement obstruction](appendix-b-cm-localization.md#sec-ou-appb-cm-complement) requires us to retain the directional relation between energy and residual coupling. Starting from the same truncated operator $L=L_{2048}=sI+V-K$, this page separates the infinite remainder by cell averages, compares scalar, affine and quadratic inverse bounds, and controls continuous projection errors by Gram forms, first on two directions and then on the entire coarse cell space. All continuous arguments remain manual derivations (`ARGUED`).
 
 ## Cell-Average Reduction and the Scalar Inverse Bound
 
@@ -115,7 +115,7 @@ $$
 
 Since $\|Q_NWp-z\|_2^2\ge0$ and $P_Nz=0$, we have $x^*Ex\ge2\langle z,Wp\rangle-\|z\|_2^2$. The third line therefore strictly excludes $M-2E\succeq0$. Meanwhile, this $p$ has positive truncated energy. This witness excludes only the sufficient certificate obtained by replacing the complement inverse by a scalar bound; it supplies no negative test for $L$ or the complete Weil form.
 
-The exact necessary and sufficient condition remains $M-B_N^*D_N^{-1}B_N\succeq0$, where $B_Nx=Q_NWp$ and $D_N=Q_NLQ_N|_{Q_N\mathcal H}\succeq I/2$, hence $D_N^{-1}\preceq2I$. This exact comparison still requires proof. Nonnegativity on the whole length-nine test class remains open; positivity for arbitrary support and general Hecke, Dedekind, and Artin GRH require further arguments.
+The exact necessary and sufficient condition remains $M-B_N^*D_N^{-1}B_N\succeq0$, where $B_Nx=Q_NWp$ and $D_N=Q_NLQ_N|_{Q_N\mathcal H}\succeq I/2$, hence $D_N^{-1}\preceq2I$. The full-cell certificate below proves this comparison on the length-nine interval. Positivity for arbitrary support and general Hecke, Dedekind, and Artin GRH require further arguments.
 
 Using the complete $G$ to increase only the finite block, while leaving the cross and complement blocks truncated, is invalid. An exact rational counterexample shows how it can falsely certify positivity:
 
@@ -124,7 +124,7 @@ M=\begin{pmatrix}1&2\\2&3\end{pmatrix},\qquad
 T=\begin{pmatrix}1&1\\1&1\end{pmatrix}\succeq0.
 $$
 
-Adding only $T_{11}$ to $M$ gives a positive definite matrix with determinant $2$. The actual $M+T$ has determinant $-1$ and value $-1/2$ on $(-3/2,1)$. Discarding the whole positive tail is therefore a valid lower bound; selectively retaining its finite block is not. [Exact rational checks and derivation evidence](https://github.com/the-omega-institute/trureturing-books/issues/3829) support the constants and counterexample above; the continuous operator argument remains a manual derivation. The seven-packet certificate has not proved the displayed complement inequality, and positivity on the whole length-nine test class remains unresolved.
+Adding only $T_{11}$ to $M$ gives a positive definite matrix with determinant $2$. The actual $M+T$ has determinant $-1$ and value $-1/2$ on $(-3/2,1)$. Discarding the whole positive tail is therefore a valid lower bound; selectively retaining its finite block is not. [Exact rational checks and derivation evidence](https://github.com/the-omega-institute/trureturing-books/issues/3829) support the constants and counterexample above; the continuous operator argument remains a manual derivation. The seven-packet certificate alone does not prove the displayed complement inequality; the full-cell argument below retains the coupling throughout the larger space.
 
 ## Affine Inverse Bounds and Unresolved Residuals
 
@@ -409,4 +409,99 @@ $$
 \end{aligned}
 $$
 
-For compactly supported smooth $f$ satisfying the same coarse-average condition, adding back the whole positive Gamma tail preserves this lower bound for the complete CM Weil form. The condition restricts coarse averages to the specified two-dimensional space. It certifies neither the remaining $4094$ coarse directions nor positivity on the whole length-nine test class or arbitrary support, nor general Hecke, Dedekind or Artin GRH. Zero simplicity and an independent human proof still require their own arguments.
+For compactly supported smooth $f$ satisfying the same coarse-average condition, adding back the whole positive Gamma tail preserves this lower bound for the complete CM Weil form. This condition restricts coarse averages to the specified two-dimensional space; this certificate alone does not cover the remaining $4094$ coarse directions. The following comparison controls them together, including all coupling. Arbitrary support, general Hecke, Dedekind or Artin GRH, zero simplicity and an independent human proof still require their own arguments.
+
+### A Certificate for the Entire Coarse Cell Space {#sec-ou-appb-cm-full-cell}
+
+The two-direction error bound remains valid on the whole coarse space, but its sufficient lower matrix fails to be positive there. For alternating coarse coefficients $X_k=(-1)^k$, the same signed covariance formula gives a quotient below $-9/20$ for that sufficient lower matrix. This excludes the error comparison, while leaving the Weil form itself untouched. A full-space comparison must cap the reconstruction loss and retain the arithmetic covariance of the actual residual. The following is a manual derivation (`ARGUED`) with a computational certificate; it assumes neither RH nor CM zero localization.
+
+Take $U=I$ on the entire $4096$-dimensional coarse space, and retain $R,T,\Pi,D_R,C$ and $Z=\Pi WP_N$ above. Write $\mathcal A_P$ for the whole-line arithmetic projection-error Gram matrix on coarse inputs and $\mathcal A_F$ for the corresponding matrix on all fine inputs. Both use the signed shift-covariance formula, including translations outside $(0,9)$ after zero extension. Set
+
+$$
+g=\frac1{2000},\qquad k=\frac9{200},\qquad
+\mathcal G=2k^2g^2Y(k^2I+g^2Y)^{-1}.
+$$
+
+For $F=TK|_{\operatorname{ran}P_N}$, the two Gamma estimates above give $F^*F\preceq g^2Y$ and $F^*F\preceq k^2I$. Split $p=u+v$ and use the squared triangle inequality:
+
+$$
+\begin{aligned}
+\|Fp\|_2^2
+ &\le2g^2\langle u,Yu\rangle+2k^2\|v\|_2^2,\\
+\min_{u+v=p}\left(2g^2\langle u,Yu\rangle+2k^2\|v\|_2^2\right)
+ &=\langle p,\mathcal Gp\rangle.
+\end{aligned}
+$$
+
+The minimizer is $u=k^2(k^2I+g^2Y)^{-1}p$. This proves a simultaneous Gram bound, with $\mathcal G\preceq2g^2Y$ and $\mathcal G\preceq2k^2I$. Define
+
+$$
+\begin{aligned}
+\mathcal E_{\rm new}&=2\mathcal A_P+2\mathcal G,\\
+\mathcal C_{\rm new}&=2Z^*\mathcal A_FZ+2k^2Z^*Z,\\
+K_{\rm new}&=\mathcal H_R-3\mathcal E_{\rm new}
+ -(\gamma+2a_*^2)\mathcal C_{\rm new}-2b_*^2Y_R.
+\end{aligned}
+$$
+
+The squared triangle inequality gives $\|TWp\|_2^2\le\langle p,\mathcal E_{\rm new}p\rangle$ and $\|CZp\|_2^2\le\langle p,\mathcal C_{\rm new}p\rangle$. In particular, the second bound uses the signed arithmetic covariance of $Zp$ itself. In the exact quadratic-error expansion, apply Young's inequality to the two cross terms with parameters $1/2,1/2$. The coefficient on $\|TWp\|^2$ becomes $2+1/2+1/2=3$, and the omitted second moment remains in $\mathcal C_{\rm new}$. Thus
+
+$$
+H_2\succeq K_{\rm new}.
+$$
+
+**Finite acceptance.** The [complete generators, rounding bounds and terminal certificate](https://github.com/the-omega-institute/trureturing-books/issues/3857#issuecomment-7262420935) certify
+
+$$
+K_{\rm new}\succeq\frac1{50000}I
+$$
+
+on both full reflection spaces, each of dimension $2048$. Every column is included; the coupling between low directions and their complements is retained. The exact rational kernel enclosure is regenerated for all $2048$ Gamma terms and all $133$ signed arithmetic terms, including the primitive corrections at $25,625$. The inactive inertia term at $23$ is not subtracted. No numerical eigenvalue or quadrature is an acceptance input.
+
+Here is the finite verification argument. The binary64 computations use explicit rational forward-error allowances under IEEE round-to-nearest arithmetic. A radix-two transform with rationally enclosed unit roots supplies the convolution bounds; a separate scalar allowance covers the inherited Euler-constant enclosure. The inverse in $\mathcal G$ is checked by its residual against the rational tridiagonal matrix $T_0=k^2I+g^2Y$. Since $T_0$ has nonpositive off-diagonal entries and row sums at least $k^2$, $\|T_0^{-1}\|_\infty\le k^{-2}$ bounds the inverse error.
+
+For each parity, let $A$ approximate the restriction of $K_{\rm new}-I/50000$, with operator error at most $e$. A candidate triangular factor $L_0$ and candidate inverse $Q_0$ are accepted only after bounding
+
+$$
+\begin{aligned}
+\|A-L_0L_0^*\|_2&\le\varepsilon,\\
+\|I-L_0Q_0\|_2&\le\delta<1,\\
+\|Q_0\|_F^2&\le M_0,\\
+\frac{(1-\delta)^2}{M_0}-\varepsilon-e&>0.
+\end{aligned}
+$$
+
+Both blocks satisfy the following short rational bounds:
+
+$$
+\frac{(1-\delta)^2}{M_0}>\frac3{10^6},\qquad
+\varepsilon<\frac6{10^{10}},\qquad e<\frac{19}{10^7}.
+$$
+
+Indeed, $L_0^{-1}=Q_0(I-(I-L_0Q_0))^{-1}$, so $L_0L_0^*\succeq(1-\delta)^2I/M_0$. The last strict rational comparison proves positivity of the target matrix. The certificate checks matrix residuals and the complete rounding budget; a successful Cholesky call alone would not establish it. This remains a computational certificate with a manual continuous proof, without a Lean verification claim.
+
+**Restoring the whole smooth test class at fixed support.** For arbitrary $f=p+h_0$ with $p=P_Nf$, exact Schur square completion now gives
+
+$$
+\begin{aligned}
+\langle f,Lf\rangle&\ge E,\\
+E&=\frac{\|p\|_2^2}{50000}+\frac12\|u\|_2^2,\\
+u&=h_0+D_N^{-1}B_Np,\\
+\|B_N\|&<\frac{31}2+\frac{2048\Delta}{\pi}<\frac{847}{50},\\
+\|D_N^{-1}B_N\|&<\frac{847}{25}=:b_0,\\
+\|f\|_2^2&\le\|p\|_2^2+(b_0\|p\|_2+\|u\|_2)^2\\
+ &\le\bigl[50000(1+b_0^2)+2\bigr]E=57442722E.
+\end{aligned}
+$$
+
+For the global coupling bound, coarse-cell Poincare and $\|K'\|\le2048$ give $\|Q_NK\|\le2048\Delta/\pi$; combine this with $\|V\|<31/2$, $\pi>25/8$ and $D_N^{-1}\preceq2I$. The last inequality is weighted Cauchy--Schwarz. The stronger constant $1/100080$ above still applies to its specified two-direction class. Adding back the whole positive Gamma tail and translating the interval therefore gives
+
+$$
+\begin{aligned}
+\mathcal W_{\rho,5}(f)&\ge\frac1{57442722}\|f\|_2^2,\\
+f&\in C_c^\infty(\mathbb R;\mathbb C),\qquad
+\operatorname{supp}f\subset[a,a+9].
+\end{aligned}
+$$
+
+This certifies fixed-support coercivity for these four CM twists. Arbitrary support still requires further estimates, so the Weil separation criterion has not established their zero localization. General Hecke, Dedekind and Artin GRH, zero simplicity, and an independent human proof remain separate frontiers beyond the certified Dirichlet GRH discussed in Chapter 3.
