@@ -585,6 +585,19 @@ Reflection at each ordinate turns the left side into twice a weighted count to t
 
 The Cauchy–Riemann equations give $J(t)/\pi=S_1(t)+\mathrm{const}$. Bounding the weight correction by $O_\lambda(\log T)$ is therefore equivalent to bounding $\int_3^T e^{i\lambda t}S_1(t)\,dt$ on that scale. This requires cancellation across the height interval.
 
+**A continuous crossover under a second-harmonic budget (finite synthetic spectrum, exact rational calculation).** Take the clock difference $\lambda=\theta_{804}-\theta_{724}$ and period $P=2\pi/\lambda$. In $(P,2P]$, place equal numbers of reflected pairs $1/2\pm\delta_j+i\gamma$ at $2P$ and $3P/2$. Use offsets $x_j=\cosh(\lambda\delta_j)=1+j/32768$ for $j=1,\ldots,9$, with each offset confined to one height. Let $w_j$ be the share of all reflected pairs at offset $j$, with $\sigma_j=1$ for $2P$ and $\sigma_j=-1$ for $3P/2$. Require $\sum_j \sigma_j w_j(T_m(x_j)-1)=0$ at $m=1,3,5,7$, where $T_m$ is the Chebyshev polynomial of the first kind. Both heights have phase $1$ at the second harmonic, so the correction divided by the total point count is $c=\sum_j 2(x_j^2-1)w_j$. For the strict right-hand cut $\delta_j>\delta_4$, let $F(b)$ be the maximum of $|\sum_{j>4}\sigma_jw_j|$ under $c\le b$, allowing real masses in the calculation.
+
+Exchanging the heights lets us take the phase sum to be positive. As $b$ runs from $b_1\approx0.000366224572264$ to $b_2\approx0.000381706494$, the maximizing supports at $2P$ and $3P/2$ are $\{1,3,5,6\}$ and $\{2,4,9\}$, respectively. At the lower endpoint, offset $5$ has zero mass and the other masses are positive. On the full closed interval,
+
+$$
+F(b)=\frac{1249592134188572855}{33646276733972575138}
+ +\frac{20362567247011304922152960}{8614976683220324743351}(b-b_1).
+$$
+
+At $b_2$, a second pair of supports $\{2,4,5,9\}$ and $\{1,3,7\}$ also attains $F(b_2)\approx0.07373253558$, with all its masses positive. The two assignments put offset $1$ at opposite heights, so mixing their maximizing mass vectors violates disjointness. The phase is continuous at the crossover. Just above it, the second pair of supports attains the maximum and the slope rises to about $4300.68480729$.
+
+To reproduce the calculation, fix the height of each offset and allow zero masses. Enumerate feasible vertices using two height-mass equations, four odd-cancellation equations and a budget equation with slack. Each basis gives an affine phase on its feasible budget interval, so compare phases at the endpoints of each overlap with the interval under study. Find $b_1$ by setting the mass at offset $5$ in the first solution to zero, and find $b_2$ by equating the two affine phases. There is one positive-phase maximizing mass vector on $[b_1,b_2)$ and exactly two at $b_2$. At the rational budget $b=3/8000$, clearing the denominators of the first solution realizes the phase $44948069010232629851549/776561278487465892358400$ with integer pair counts.
+
 Averaging over a fixed compact frequency interval $I\subset\mathbb R$ gives a quantitative bound on this cancellation. For $U\ge3$, a hand derivation (`ARGUED`) yields
 
 $$
