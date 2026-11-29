@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "74c8777ae091fff04c3d5d10daf163ef27cc7564",
-  "pinned_at": "2026-11-29T19:38:31Z",
+  "commit": "4edfdff650cb32bb36a7d73a42fbb12da9daea54",
+  "pinned_at": "2026-11-29T20:25:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14275,6 +14275,19 @@
       "line": 42,
       "signature": "theorem zeckendorf_real_thread_injective : Function.Injective zeckendorfRealThread"
     },
+    "D5/S3/Observer/Hilbert/NymanAnchorTailPhase.actual_anchor_tail_bound": {
+      "module": "D5/S3/Observer/Hilbert/NymanAnchorTailPhase",
+      "name": "D5.S3.Observer.Hilbert.NymanAnchorTailPhase.actual_anchor_tail_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:99a4a35841e32643fc6c45813e582786f7faa219264a35b1651b16975cfb25ba",
+      "line": 240,
+      "signature": "theorem actual_anchor_tail_bound (M k : ℕ) (hM : 0 < M) (hk : 0 < k) : |omittedAnchor M k - (anchorPhaseEstimate M k).1| ≤ (anchorPhaseEstimate M k).2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Observer/Hilbert/NymanBeurlingFiniteGramDistance.nyman_beurling_finite_gram_distance": {
       "module": "D5/S3/Observer/Hilbert/NymanBeurlingFiniteGramDistance",
       "name": "D5.S3.Observer.Hilbert.NymanBeurlingFiniteGramDistance.nyman_beurling_finite_gram_distance",
@@ -14313,29 +14326,24 @@
       "module": "D5/S3/Observer/Hilbert/NymanGramTailPhase",
       "name": "D5.S3.Observer.Hilbert.NymanGramTailPhase.actual_gram_tail_bound",
       "kind": "theorem",
-      "statement_id": "sha256:040ea95d9d3852f62d5b30db0ae17c68a0fa0fadcc09f5192c4d88220adbe097",
+      "statement_id": "sha256:fa70f2bd5ada4a263bfcca9d8bd01a27e18d2f5eab542c9248d63c2ed0aca5a4",
       "line": 413,
-      "signature": "theorem actual_gram_tail_bound (M k l : ℕ) (hM : 0 < M) (hk : 0 < k) (hl : 0 < l) : |omittedGram M k l - (phaseEstimate M k l).1| ≤ (phaseEstimate M k l).2",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem actual_gram_tail_bound (M k l : ℕ) (hM : 0 < M) (hk : 0 < k) (hl : 0 < l) : |omittedGram M k l - (phaseEstimate M k l).1| ≤ (phaseEstimate M k l).2"
     },
     "D5/S3/Observer/Hilbert/NymanHalflineZeroSeparation.nyman_halfline_distance_bound": {
       "module": "D5/S3/Observer/Hilbert/NymanHalflineZeroSeparation",
       "name": "D5.S3.Observer.Hilbert.NymanHalflineZeroSeparation.nyman_halfline_distance_bound",
       "kind": "theorem",
-      "statement_id": "sha256:5e4d22a2c754769586fe72b57486e68ac9d67bf4ddcd08f19c782352851207e7",
-      "line": 151,
+      "statement_id": "sha256:48e058023dd6cc53407bb097a5ce8a7a5dd6f1e5007d2a18de9117d56681f2cb",
+      "line": 135,
       "signature": "theorem nyman_halfline_distance_bound (rho : ℂ) (hz : Zeta23.IsNontrivialZero rho) (hb : 1 / 2 < rho.re) (N : ℕ) : 1 / (‖rho‖ ^ 2 * (1 / (2 * rho.re - 1) + 1 / ‖rho - 1‖ ^ 2)) ≤ distance N ^ 2"
     },
     "D5/S3/Observer/Hilbert/NymanHalflineZeroSeparation.nyman_halfline_radius_chain": {
       "module": "D5/S3/Observer/Hilbert/NymanHalflineZeroSeparation",
       "name": "D5.S3.Observer.Hilbert.NymanHalflineZeroSeparation.nyman_halfline_radius_chain",
       "kind": "theorem",
-      "statement_id": "sha256:5e4d22a2c754769586fe72b57486e68ac9d67bf4ddcd08f19c782352851207e7",
-      "line": 171,
+      "statement_id": "sha256:48e058023dd6cc53407bb097a5ce8a7a5dd6f1e5007d2a18de9117d56681f2cb",
+      "line": 155,
       "signature": "theorem nyman_halfline_radius_chain (rho : ℂ) (hz : Zeta23.IsNontrivialZero rho) (hb : 1 / 2 < rho.re) : 1 / (‖rho‖ ^ 2 * (1 / (2 * rho.re - 1) + 1 / ‖rho - 1‖ ^ 2)) = (2 * rho.re - 1) * ‖rho - 1‖ ^ 2 / ‖rho‖ ^ 4 ∧ (2 * rho.re - 1) * ‖rho - 1‖ ^ 2 / ‖rho‖ ^ 4 = ‖(1 : ℂ) - 1 / rho‖ ^ 2 * (1 - ‖(1 : ℂ) - 1 / rho‖ ^ 2) ∧ 0 < ‖(1 : ℂ) - 1 / rho‖ ^ 2 * (1 - ‖(1 : ℂ) - 1 / rho‖ ^ 2)"
     },
     "D5/S3/Observer/Linear/ExactTaylorObservationRemainder.exp_tail_le": {
