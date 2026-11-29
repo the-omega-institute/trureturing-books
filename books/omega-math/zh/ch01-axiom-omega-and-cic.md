@@ -81,7 +81,7 @@ E_- = \frac{1}{2^{150}M}\left(1-\frac{24}{25N}\right),
 E_+ = \frac{1}{2^{150}M}\left(1-\frac{179}{200N}\right).
 $$
 
-在半径 $E_-$ 下，每个允许的读数至多与一条斜率相容。在半径 $E_+$ 下，已有两条不同斜率可以共用一个允许的读数。两项半径都以精度契约 $1/M$ 为单位，所乘的有理系数仅相差 $13/(200\cdot 2^{175})$。[第二章的射影保真度](ch02-homogeneous-projective-line.md#def-ch02-qp1-kappa-spread)
+在半径 $E_-$ 下，每个允许的读数至多与一条斜率相容（见[分母窗的模扫描与复算程序](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7258161431)）。在半径 $E_+$ 下，已有两条不同斜率可以共用一个允许的读数。两项半径都以精度契约 $1/M$ 为单位，所乘的有理系数仅相差 $13/(200\cdot 2^{175})$。[第二章的射影保真度](ch02-homogeneous-projective-line.md#def-ch02-qp1-kappa-spread)
 
 从数理逻辑的角度看，有限高度视界还有一道深层庇护：在无界整数环 $(\mathbb{Z}, +, \times)$ 上，任意存在量词丢番图方程因希尔伯特第十问题的否定解而不可判定；但在任何给定有限高度视界 $M$ 内，有界量化命题全都可以由有限步算术精确判定（`ARGUED`，参见 Yu. Matiyasevich, 1970）。有理精度契约既是物理可观测性的诚实表达，也是算法可判定性的天然护栏。
 
