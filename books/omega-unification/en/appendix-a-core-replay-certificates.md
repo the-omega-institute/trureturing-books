@@ -178,6 +178,31 @@ The mean of the $d_i$ is at most $s p_0/\sqrt{12N/5}$, and concavity of $w(M^2)-
 
 In a portal eigenbasis, a real heavy component $\phi$ interacts with each real Higgs component $h_a$ through $\lambda h_a^2\phi^2/4$. Between normalized identical-particle pairs the contact entry is $\lambda/2$. The unit equal-weight sum of the four Higgs pair states has entry $\lambda$ into each heavy pair state of slope $\lambda$, so the heavy part of this contact column has norm $p$. Chapter 6 contact unitarity requires $p<8\pi$. Both kernels satisfy $w(x)-w(x+d)\le\log(1+d/x)/(4\pi)$. With $N=8$, $M=1000\,\mathrm{GeV}$, and $v=246.22\,\mathrm{GeV}$ the net exposure is below $0.103$. Chapter 4's crossing equations require more than $27.37$ throughout $0.117\le\alpha_s(M_Z)\le0.119$. This common pre-breaking mass model needs an additional source of splitting.
 
+Allow separate Hermitian pre-breaking mass-squared matrices $D_0,C_0$, so $X_D=D_0+sP_D$ and $X_C=C_0+sP_C$. Define
+
+$$
+G_0=\frac1N\sum_{i=1}^N[\lambda_i(C_0)-\lambda_i(D_0)]_+,\qquad
+d_*=\min\{d\ge0:N[w(M^2)-w(M^2+d)]\ge r_*\}.
+$$
+
+Order the eigenvalues increasingly and let $r_*$ be the exposure required at Chapter 4's crossing scale. The concavity estimate above gives $r_*\le N[w(M^2)-w(M^2+\overline d)]$, with $\overline d=N^{-1}\sum_i d_i$. Hence $\overline d\ge d_*$. Compare the ordered eigenvalues before and after breaking in each sector. The Hermitian eigenvalue perturbation inequality gives $\|\lambda(X_S)-\lambda(S_0)\|_2\le s\|P_S\|_F$ for $S=D,C$. Taking positive parts, summing, and applying Cauchy–Schwarz gives
+
+$$
+\overline d\le G_0+\frac{s}{\sqrt N}(\|P_D\|_F+\|P_C\|_F)
+\le G_0+s p_0\sqrt{\frac{5}{12N}}.
+$$
+
+Thus $G_0\ge[d_*-s p_0\sqrt{5/(12N)}]_+$ and $\|C_0-D_0\|_F/\sqrt N\ge G_0$. Under the closed portal budget $p\le p_0$ alone, set $\delta=\min\{p_0\sqrt{5/(12N)},d_*/s\}$ and again take $P_D=-3\delta I/5$, $P_C=2\delta I/5$. With $D_0=(M^2+3s\delta/5)I$ and $C_0=D_0+(d_*-s\delta)I$, the physical matrices are $X_D=M^2I$ and $X_C=(M^2+d_*)I$. Both pre-breaking bounds are attained.
+
+For the eight-scalar inputs, $p<8\pi$ permits a mean squared-mass displacement below $173862.494\,\mathrm{GeV}^2$. The step kernel gives $d_*=M^2[\exp(4\pi r_*/8)-1]$. The finite-momentum kernel gives $d_*=M^2(R_*^2-1)$, with $R_*$ determined by Chapter 4's boundary exposure equation. To reproduce the finite-momentum root, put $c=1+4/k$ for $k>0$. Substituting $1-2z$ as the integration variable and integrating by parts gives
+
+$$
+I(k)=c^{3/2}\log\frac{\sqrt c+1}{\sqrt c-1}-2c-\frac23,\qquad
+W(\mu,m)=\frac{I(\mu^2/m^2)-I(M_Z^2/m^2)}{4\pi}.
+$$
+
+At $\alpha_s(M_Z)=0.118$, evaluating $8[W(\mu_*,M)-W(\mu_*,RM)]-r_*$ gives a negative value for $R=3025146700$ and a positive one for $R=3025146800$. At $\alpha_s(M_Z)=0.117$, the two signs occur at $R=2240800300$ and $2240800400$, respectively. The strict contact unitarity constraint therefore requires $G_0>8.2624\times10^{24}\,\mathrm{GeV}^2$ for step thresholds and $G_0>9.1515\times10^{24}\,\mathrm{GeV}^2$ for finite-momentum thresholds at the central input. Both thresholds increase with $\alpha_s(M_Z)$. Across $[0.117,0.119]$, the corresponding strict lower bounds are $4.7021\times10^{24}\,\mathrm{GeV}^2$ and $5.0211\times10^{24}\,\mathrm{GeV}^2$.
+
 ## Four-point certificates for near-minimizing cutoff measures {#sec-ou-appa-cutoff-contact}
 
 The four-point certificate also constrains measures whose total variation approaches the infimum. **Hand derivation.** Keep the five moments fixed. Write $\mu_*$ for the closed-interval minimizer, $T_0$ for its total variation, $S$ for the four contact points, and $F_0$ for the dual function. Let $\varepsilon=\|\mu\|_{\mathrm{TV}}-T_0$ and $d(x)=\operatorname{dist}(x,S)$. If the interior contacts have nonzero quadratic curvature and the endpoint gaps grow linearly inward, Taylor expansion near the contacts and strict separation on the rest of the compact interval give $1-|F_0(x)|\ge\kappa d(x)^2$ for some $\kappa>0$. The two measures have the same five moments, so $\int F_0\,d\mu=T_0$ and
