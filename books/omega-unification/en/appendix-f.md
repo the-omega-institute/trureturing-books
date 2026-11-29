@@ -417,7 +417,7 @@ For sufficiently small $h>0$, both $f$ and $f(u)+uf'(u)$ are negative on this in
 
 For fixed heat-trace readings, the mass cap constrains the trace at earlier times. [Derivations and spectra attaining the bounds](appendix-f-finite-cap-heat-traces.md).
 
-## Contact spectra for heat-trace shortfalls from 5.052 to 6.112 {#sec-ou-appf-contact-spectra}
+## Contact spectra for heat-trace shortfalls from 5.052 to 6.145 {#sec-ou-appf-contact-spectra}
 
 Use the subthreshold heat weight, exponent, and exposure budget of [Section 5.2](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02).
 
@@ -562,6 +562,21 @@ In $[6.094,6.104]$ rank eight reaches $B_8=8T((8-7a)/8)$, where its two adjacent
 From $6.104$ through $6.112$, rank eight meets $2+J_6$ at approximately $6.104506725923$, $6.107072738686$, and $6.109640136089$. Its outgoing contact attains at the tie. Ranks nine through twelve lift from the winning rank-eight value, and rank thirteen remains finitely attained and supplies all higher lifts. Rank seven retains its lift from six. The rank-twenty-six Jensen margin in the last window exceeds $0.02737535475$ and the shifted prefix increment remains below $0.953$.
 
 For rank five throughout $[6.065,6.112]$, one can use a direct small-budget argument. The positive exposures lie in $[0,B_5]$, with $B_5<\tfrac12\log u$ and $B_5<\tau_0$. Write $a=e^{-1}$ and $W(t)=\exp(-e^{-2t})$. After packing the cold mass, transferring exposure from a smaller hot weight to a larger one releases mass into the cold tail by concavity of $W$. For a fixed current cold remainder $r$, the derivative factor $W'(t)(W(t)^{u-1}-r^{u-1})$ is strictly increasing in $t$ on that interval. Lean checks this monotonicity, using $u e^{-2B_5}>1$. The power sum is continuous when the remainder reaches $a$ and fills another cold slot. Iterating the transfer leaves a single hot weight, whose value increases up to the full exposure budget. This proves the one-hot optimum throughout these windows.
+
+From $6.112$ through $6.145$, ranks seven through ten have $J_N=N-6+J_6$. The rank-six contact with two copies of $p$, one $q$, and twelve copies of $a$ reaches the common spectrum at $B_6=3T((6-11a)/3)$. It then has three copies of $p$, one $q$, and eleven copies of $a$. This change preserves finite attainment at rank six.
+
+Before the rank-six change, the rank-thirteen contact with eighteen copies of $p$ and one $q$ reaches nineteen equal hot weights at $B_{13}=19T((13+a)/19)$. It continues with nineteen equal hot weights and a cold remainder until its value ties $7+J_6$. Rank thirteen is finitely attained through the tie and subsequently loses finite attainment. The value at each rank $N>13$ is $N-13+J_{13}$ up to this tie and $N-6+J_6$ from the tie until rank eleven recovers.
+
+The rank-eleven contact with thirteen copies of $p$, one $q$, and four copies of $a$ reaches $5+J_6$ strictly after the rank-six common spectrum throughout $1.405\le u\le1.408$. Rank eleven follows the lift from six up to the tie and attains from the tie through $6.145$. For rank twelve the lift is from six until this tie and from eleven afterward. From the same tie onward, every rank $N\ge13$ has $J_N=N-11+J_{11}$. The directed intervals give the following approximate shortfalls.
+
+| Spectrum or tie | $u=1.405$ | $u=1.4065$ | $u=1.408$ |
+|---|---:|---:|---:|
+| Rank thirteen has nineteen equal hot weights and zero cold remainder | 6.122269928 | 6.126818276 | 6.131365860 |
+| Rank thirteen ties its lift from six | 6.133991215 | 6.138121054 | 6.142228885 |
+| Rank six reaches its common spectrum | 6.139755404 | 6.141854641 | 6.143953526 |
+| Rank eleven ties its lift from six | 6.139768513 | 6.142171898 | 6.144566958 |
+
+Along $B_6=3T((6-11a)/3)$ the rank-eleven contact minus the rank-six lift strictly decreases with $u$ and is already below $-4.8\times10^{-6}$ at $u=1.405$. For each fixed exponent the difference increases with the shortfall on both sides of the common budget. This separates the events even at the lowest tested exponent, where their shortfalls differ by about $1.31\times10^{-5}$. The rank-twenty-six Jensen margin exceeds $0.01741380342$, and the shifted prefix increment is below $0.953$.
 
 ## Neutral thresholds, gravitational partial waves and cutoff dependence {#sec-ou-appf-neutral-threshold-partial-waves}
 

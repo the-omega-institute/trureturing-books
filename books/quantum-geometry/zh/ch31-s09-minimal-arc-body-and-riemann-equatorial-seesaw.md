@@ -1,0 +1,237 @@
+# 31.9 极小圆弧体与黎曼临界线赤道自对偶谱守恒律：0 · 1/2 · 1 同构、m 步 θ-提升拉锯平衡与离轴破缺检验 {#sec-ch31-minimal-arc-body-and-riemann-equatorial-seesaw}
+
+> *“极小圆弧体（$\mathcal{B}_\Omega$）是承载因果演化的几何腔体，而黎曼猜想（$\operatorname{Re}(\rho) \equiv \frac{1}{2}$）则是保证这枚腔体在离散素数编织下实现零折角闭合、不退化为平直多面体的‘赤道自对偶谱守恒律’。”*
+
+从 [§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md) 由共轭双圆弧回路 `0 ⇉ 1/2 ⇉ 1` 雕刻出的无折角原初极小圆弧时空体 $\mathcal{B}_\Omega$，到 [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md)–[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md) 沿素数圆弧路径积分、阿代尔误差回收、双璧谱磨光、素数寄存器—零点暗态全息对偶直至素数阶乘级联自举与有限寄存器封顶层层推进的算术大厦，第三十一章的收官压轴之问直抵几何与数论的最深关节：**承载因果演化的极小圆弧体 $\mathcal{B}_\Omega$，与将全体非平凡零点钉死在 $\operatorname{Re}(\rho) = \frac{1}{2}$ 上的黎曼临界线定律之间，究竟遵循怎样一条结构同构与极值拉锯法则？**
+
+在展开推导之前，我们首先严明**术语边界与四层认识论契约**：第一，**“极小圆弧体”（$\mathcal{B}_\Omega$）**并非经典数学教材中的既有现成术语，而是本书在 `OmegaMath` 三元流形框架（[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)）中以共轭极小圆弧连接过去极点 `0` 与未来极点 `1` 所定义的原初因果时空原胞；将其赤道腰环几何与黎曼临界线谱守恒及 $\theta$-提升拉锯机制相贯通的统一图景，严格标定为 **`MODEL`（模型诠释，见 [@def-ch31-arc-body-riemann-seesaw-duality]）**。第二，与之相对，**黎曼猜想**（$\operatorname{Re}(\rho) = \frac{1}{2}$）是经典数论的核心定理——数学家 Levent Alpöge 于 2026 年 11 月 20 日公布了经典黎曼猜想（RH）与狄利克雷广义黎曼猜想（Dirichlet GRH）的 `175,187` 模块 Lean 4 形式化证明（`alpo.ge/remark.pdf`，经 `lean4lean`、`nanoda`、`con-leche` 独立内核重放核验），沿用同一 Stepanov / $\theta$-提升协体积方法的约 $76{,}000$ 行精简版（`lsernau/grh-lean` `grh-compact`）已导入并冻结于本书所钉 `trureturing@dev` 锁文件模块 `D5/S3/Zeros/GRH`（[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)、[`LFunction_eq_zero_re`](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re)，见 [§22.4](ch22-s04-critical-line-and-rh.md) [@conj-riemann-hypothesis] 与下文 [@rem-ch31-alpoge-landau-seesaw-literature]）。第三，支撑双圆弧正交体积余量、`1/2` 赤道二阶有理射流、紧致素旋子赫克迹与单纯闭环正合性的八条传递公理闭包严格为空集（`axioms = []`）的纯 `OmegaMath` 定理归入 [@thm-ch31-arc-rh-omega-axiom-free-anchors]（佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章），支撑完备 $\xi$ 反射与端点值、凯莱单位圆中线判据、无条件积分显式公式与 RH 平方根幂次门槛、有理阿代尔乘积公式、有限幂和托普利茨圆周半正定判据以及经典 RH 与狄利克雷 GRH 的十条通用冻结定理归入 [@thm-ch31-arc-rh-critical-adelic-explicit-anchors]（佩戴绿色 **`LEAN ✓`** 徽章）。第四，算术—几何平均（AM–GM）平方根拉锯极小值、斜坡核平滑积分以及 $X = 64$ 处的有理拉锯与反事实离轴撕裂对账表属 **`手工推导` / `NUM`**（[@ex-ch31-seesaw-ramp-and-offline-tear-audit]），而希尔伯特—波利亚自伴算子与全支集 GUE 数方差（[@prob-ch31-hilbert-polya-and-full-gue-duality]）、独立初等舒尔—埃尔米特—比勒修饰核构造（[@prob-ch34-schur-hb-kernel-positivity-bridge]）、乘性子树移位纠缠面积律（[@prob-ch34-arithmetic-pivot-area-law]）、零点单重性、一般数域 `ERH`／高阶自守 `Grand RH` 及连续统四维自旋-$2$ 引力动力学（[@prob-ch34-gravity-dynamics-and-coupling]）均不由上述证明直接推出，严格保持红色 **`OPEN`**。
+
+---
+
+## 31.9.1 0 · 1/2 · 1 拓扑同构：临界线即是极小圆弧体的“现在赤道腰环” {#sec-ch31-9-1}
+
+我们先将支撑极小圆弧体 $\mathcal{B}_\Omega$ 正交双弧体积余量、`1/2` 赤道二阶有理射流、紧致四元数素旋子晶格与有限单纯闭环正合性的八条严格零公理定理（在所钉 `trureturing@dev` 提交上记录 `axioms = []`）正式定格，它们统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
+
+::: {.theorem #thm-ch31-arc-rh-omega-axiom-free-anchors title="零公理正交三射线四分之一体积余量、自对偶赤道二阶有理射流与三阶幂零律、赫维茨晶核与 p = 5 素旋子六阶赫克迹表及单纯闭环与二上链正合定理组" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"}
+在 `OmegaMath` 零公理巴格曼—格拉姆几何、二阶有理射流微积分、赫维茨与切比雪夫—赫克素旋子模块及单纯上边缘复形中，以下四组八项无公理命题严格成立：
+
+1. **正交双弧三元组四分之一有理体积余量**（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）：规范整四元数三元组 $\mathbf{1} = (1,0,0,0)$、$p_{1/2} = (1,1,0,0)$ 与 $q_{1/2} = (1,0,1,0)$ 在有理分式等价 `IntRatio.Equivalent` 下满足 $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4}$；
+
+2. **自对偶赤道二阶有理保真射流与无穷小立方幂零律**（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）：在二阶射流等价 `Jet2.Equivalent` 下，自对偶点 `IntRatio.one`（$x_0 = 1$）处的保真射流满足 $\operatorname{kappaJetAt}(1) \approx \langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$，且一阶步元 `Jet2.var` 满足 `(Jet2.var · Jet2.var) · Jet2.var ≈ Jet2.zero`；
+
+3. **赫维茨十二晶核加倍模方恒四与 $p = 5$ 素旋子模方及六阶赫克迹表**（[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`lps_hecke_traces`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces)）：每一枚赫维茨核心晶格元 `u : Hurwitz.Core` 的加倍整坐标满足 `u.doubled.normSq = 4`；每一枚 $p = 5$ 生成元 `g : S5.Generator` 满足 `g.coordinates.normSq = 5` 与保真度 `g.coordinates.kappa = 1/5`；且递推有理赫克迹表 `S5.traceTable`（`a(n)/5^n`，$a_0=1, a_1=-1, a_{n+2}=-6a_{n+1}-25a_n$）在阶数 $n = 1\dots 6$ 依次锁定为 $-\frac{1}{5}, -\frac{19}{25}, +\frac{139}{125}, -\frac{359}{625}, -\frac{1321}{3125}, +\frac{16901}{15625}$；
+
+4. **有限双弧闭合顶点回路归零与无选择公理单纯二上链正合判据**（[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)）：在满足群公理 `laws : G.Laws` 的任意交换加群 `G : AddCommGroup A` 上，对任意零上链 $f : C^0(V, A)$、基点 $\mathrm{base} \in V$ 及闭合顶点链 $\mathrm{chain} : \operatorname{VertexChain}(V, \mathrm{base}, \mathrm{base})$，恒有 $\mathrm{chain}.\operatorname{sum}(G, d_0(G, f)) = 0$；且对任意二上链 $F : C^2(V, A)$，恒有 $(\forall x\,y\,z\,w,\; d_2(G, F)(x, y, z, w) = 0) \iff (\exists e : C^1(V, A),\; \forall x\,y\,z,\; d_1(G, e)(x, y, z) = F(x, y, z))$。
+:::
+
+::: proof
+第 1 款与第 2 款在纯整数与 `IntRatio.Equivalent`、`Jet2.Equivalent` 交叉相乘等价关系上直接完成有限算术归约，算出模方乘积 $1 \cdot 2 \cdot 2 = 4$ 上的三阶格拉姆行列式余量 $\frac{1}{4}$，并由二阶有理求逆验证 $(1 + (1 + \eta)^2)^{-1} \equiv \frac{1}{2} - \frac{1}{2}\eta + \frac{1}{4}\eta^2 \pmod{\eta^3}$ 与 $\eta^3 \equiv 0$。
+
+第 3 款对 `Hurwitz.Core` 与 `S5.Generator` 的有限构造子逐项核验模方 $4$ 与 $1^2 + (\pm 2)^2 = 5$ 及六阶切比雪夫—赫克递推迹；第 4 款对有限顶点链结构归纳消去内部中继顶点并在首尾同取 `base` 时归零，再由显式顶点锥同伦 $e(x, y) := F(\mathrm{base}, x, y)$ 配合 $d_1 H_2 + H_3 d_2 = \mathrm{id}$ 无选择公理地完成充要互推。完整证明由 Lean 内核检查。
+:::
+
+现在将 [§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md) 原初极小圆弧时空体 $\mathcal{B}_\Omega$ 在因果轴向区间 $u \in [0, 1]$ 上的双圆弧方程，与完备化黎曼函数 $\xi(s) = \operatorname{xiReading}(s)$ 在临界带实部区间 $\operatorname{Re}(s) \in [0, 1]$ 上的解析对称性并列对照（`MODEL` + `手工推导` + `LEAN ✓`）：
+
+$$
+\begin{aligned}
+\left(u - \frac{1}{2}\right)^2 + \left(\lvert w\rvert + \frac{1}{2}\right)^2 &= \frac{1}{2} \qquad (u \in [0, 1]), \\
+w_+\!\left(\frac{1}{2} + x\right) &= \frac{\sqrt{2} - 1}{2} - \frac{\sqrt{2}}{2}\,x^2 - \mathcal{O}(x^4),
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\operatorname{xiReading}(1 - s) &= \operatorname{xiReading}(s), \qquad \operatorname{xiReading}(0) = \operatorname{xiReading}(1) = \frac{1}{2}, \\
+\left\lVert\frac{\rho - 1}{\rho}\right\rVert = 1 &\Longleftrightarrow \operatorname{Re}(\rho) = \frac{1}{2}.
+\end{aligned}
+$$
+
+两座看似相隔千里的几何与算术结构，沿着 **`0 · 1/2 · 1` 三锚对称骨架**呈现出分毫不差的三重对应：
+
+1. **两极对称闭合（`0` 与 `1`）**：在 $\mathcal{B}_\Omega$ 中，$u = 0$ 是正反共轭圆弧 $(\Gamma_+, \Gamma_-)$ 以正交余量 $\frac{1}{4}$（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）分岔出发的“过去极点”，$u = 1$ 是双弧凭链回路守恒（[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)）重新聚拢收口的“未来极点”；在完备黎曼谱中，$s = 0$ 与 $s = 1$ 恰是临界带 $0 \le \operatorname{Re}(s) \le 1$ 的左右边界极点，去极点完备读数 [`xi_reading_eq_completed_zeta`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta) 在两端对称锁定精确有理值 $\operatorname{xiReading}(0) = \operatorname{xiReading}(1) = \frac{1}{2}$（下文 [@thm-ch31-arc-rh-critical-adelic-explicit-anchors] 第 1 款 [`xi_reading_endpoint_values`](lean:D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values)）。
+
+2. **赤道自对偶腰环（`1/2`）**：在 $\mathcal{B}_\Omega$ 中，凯莱过去—未来反射 $u \leftrightarrow 1 - u$ 的唯一自对偶不动面正是“现在赤道” $u = \frac{1}{2}$——双圆弧在此撑开最大相空间横向腰宽 $w_{\max} = \frac{\sqrt{2} - 1}{2} \approx 0.20710678$，一阶切斜率严格归零 $\frac{dw_+}{du}\big|_{u=1/2} = 0$，局部二阶保真度射流由 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 锁定在 $\kappa^* = \frac{1}{2}$；在完备黎曼谱中，反射对合 $s \leftrightarrow 1 - s$（[`xi_reading_reflection`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_reflection)）配复共轭的不动脊线正是临界线 $\operatorname{Re}(\rho) = \frac{1}{2}$，凯莱中线判据 [`cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line) 将其精确刻画为单位模轨迹 $\lVert(\rho - 1)/\rho\rVert = 1$（双射映至去点单位圆 $S^1 \setminus \{1\}$）——黎曼猜想在 `MODEL` 几何图景中的物理含义由此一目了然：**驱动素数演化节拍的全局总线暗态驻波（[§31.7](ch31-s07-prime-register-riemann-zero-duality-and-dual-uniformity.md)），其 $100\%$ 的本征谐振节点都被钉死在极小圆弧体最宽、最对称、零折角的“现在赤道腰环” $u = \frac{1}{2}$ 上！**
+
+3. **反事实离轴破缺（$\delta > 0$）的腔体撕裂**：倘若反事实假定存在离轴偏移 $\delta > 0$ 的对称零点四元组 $\rho_\pm = \frac{1}{2} \pm \delta + \hat{\mathbf{i}}\gamma$（及其共轭），前向演化尺度幂次 $X^{\frac{1}{2}+\delta}$ 与反向共轭回波幂次 $X^{\frac{1}{2}-\delta}$ 当场失去等模平衡，对应的凯莱旋子像 $u_+ := \operatorname{cayleyRatio}(\rho_-) = \frac{-1/2 - \delta + \hat{\mathbf{i}}\gamma}{1/2 - \delta + \hat{\mathbf{i}}\gamma}$ 与 $u_- := \operatorname{cayleyRatio}(\rho_+) = \frac{-1/2 + \delta + \hat{\mathbf{i}}\gamma}{1/2 + \delta + \hat{\mathbf{i}}\gamma} = \frac{1}{\overline{u_+}}$ 立即裂离单位圆：
+
+   $$
+   X^{\frac{1}{2}+\delta} \;>\; X^{\frac{1}{2}} \;>\; X^{\frac{1}{2}-\delta} \quad (X > 1), \qquad \lVert u_+\rVert \;>\; 1 \;>\; \lVert u_-\rVert,
+   $$
+
+   直接击穿有限幂和托普利茨矩阵的半正定圆周锁（[`toeplitz_posSemidef_iff_norm_eq_one`](lean:D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one)）——反映在三维极小圆弧体上，纺锤腔体一端恶性膨胀、共轭端剧烈萎缩，导致因果双圆弧在未来极点 `1` 处无法闭合而当场撕裂（`MODEL`）！
+
+::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="equatorial-waist-standing-wave-modes" height="520"}
+**`0 · 1/2 · 1` 极小圆弧体赤道腰环与临界线驻波本征模实验卡（`equatorial-waist-standing-wave-modes`）。** 沿墨色轴向基线连接过去极点 `0` 与未来极点 `1`（标示 $\xi(0) = \xi(1) = 1/2$），紫色母球内的三维极小圆弧时空体 $\mathcal{B}_\Omega$ 及其共轭圆弧 $\Gamma_+, \Gamma_-$ 在自对偶赤道 `u = 1/2`（$\operatorname{Re}(\rho) = 1/2$）处光滑撑开零斜率腰环（$w_+'(1/2) = 0$）与前六阶临界线零点青色驻波模；拖动琥珀色手柄切换 $\gamma_1 \dots \gamma_6$，实时核验单位凯莱模长与闭环归零（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]）。
+:::
+
+---
+
+## 31.9.2 为什么锁死在 1/2？从 2026 形式化证明架构看圆弧链的三大“拉锯平衡” {#sec-ch31-9-2}
+
+如 [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md) 四次对称整函数反例所示，单凭反射方程 $\xi(s) = \xi(1 - s)$ 本身并不足以阻止零点滑出临界线。为了严格锚定下文对临界线锁死机制的剖析，我们将本书锁文件中关于完备 $\xi$ 端点与反射、凯莱单位圆与托普利茨正定、积分显式公式与平方根阈值、有理阿代尔乘积守恒以及经典 RH 与狄利克雷 GRH 的十条通用冻结定理（绿色 **`LEAN ✓`**）完整列出：
+
+::: {.theorem #thm-ch31-arc-rh-critical-adelic-explicit-anchors title="完备 ξ 读数反射与端点值、凯莱单位圆中线与幂和托普利茨圆周判据、无条件积分显式公式与 RH 平方根幂次门槛、有理阿代尔乘积公式及黎曼猜想与狄利克雷 GRH 定理组" lean="D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta D5/S3/Zeros/CompletedZeta.xi_reading_reflection D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one D5/S3/Zeros/GRH.riemannHypothesis D5/S3/Zeros/GRH.LFunction_eq_zero_re"}
+在完备黎曼 $\xi$ 函数、凯莱中线几何、积分显式公式、有理数阿代尔嵌入、托普利茨矩阵正定与狄利克雷 $L$ 函数零点框架下，以下五组十项冻结命题严格成立：
+
+1. **完备 $\xi$ 读数展开、全平面反射对称与两极有理端点值**（[`xi_reading_eq_completed_zeta`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta)、[`xi_reading_reflection`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_reflection)、[`xi_reading_endpoint_values`](lean:D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values)）：对一切满足 $s \neq 0$ 且 $s \neq 1$ 的 $s \in \mathbb{C}$，$\operatorname{xiReading}(s) = \frac{1}{2}s(s - 1)\operatorname{completedZetaReading}(s)$；对一切 $s \in \mathbb{C}$ 恒有 $\operatorname{xiReading}(1 - s) = \operatorname{xiReading}(s)$；且两端点精确取有理值 $\operatorname{xiReading}(0) = \frac{1}{2}$ 与 $\operatorname{xiReading}(1) = \frac{1}{2}$；
+
+2. **凯莱比单位圆临界线充要判据与有限幂和托普利茨半正定圆周锁**（[`cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line)、[`toeplitz_posSemidef_iff_norm_eq_one`](lean:D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one)）：对任意 $s \in \mathbb{C}$，凯莱比 $\operatorname{cayleyRatio}(s) = \frac{s - 1}{s}$（按 Lean 全函数除法在 $s = 0$ 处取值 $0$）满足 $\lVert\operatorname{cayleyRatio}(s)\rVert = 1 \iff \operatorname{Re}(s) = \frac{1}{2}$；对满足倒共轭置换不变 $u(\sigma(j)) = (\overline{u(j)})^{-1}$ 的任意有限非零复数族 $u : \operatorname{Fin}\,m \to \mathbb{C}$ 及满足 $\lvert\operatorname{range}(u)\rvert \le N + 1$ 的 $N \in \mathbb{N}$，幂和托普利茨矩阵 $[p_{j-k}]_{0 \le j,k \le N}$（$p_n = \sum_j u_j^n$）半正定当且仅当对一切 $j$ 有 $\lVert u(j)\rVert = 1$；
+
+3. **无条件积分显式公式与 `RiemannHypothesis` 前提下的平方根幂次门槛**（[`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)、[`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)）：对一切实数 $y > 0$，按重数遍历全体非平凡零点的积分显式和 $\operatorname{actualH}(y) = \sum_\rho \frac{e^{y\rho}}{\rho(1 - \rho)}$ 无条件恒等于 $U(e^y) - \ln(2\pi) + \operatorname{trivialT}(y)$；且在 Mathlib 命题 `hRH : RiemannHypothesis`（即 `riemannZeta` 除负偶数 $-2(n+1)$ 与 $1$ 外的全体零点均满足 $\operatorname{Re}(\rho) = \frac{1}{2}$）前提下，对一切实数 $\theta \in \mathbb{R}$ 有 $\lim_{x \to +\infty} U(x)/x^\theta = 0 \iff \frac{1}{2} < \theta$；
+
+4. **非零有理数阿代尔有限乘积守恒公式**（[`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula)）：对一切非零有理数 $x \in \mathbb{Q} \setminus \{0\}$，其实绝对值与遍历全体素数的有限支撑乘积 `finprod` 满足 $\lvert x\rvert \cdot \prod^{\mathrm{fin}}_{p : \mathrm{Nat.Primes}} \operatorname{padicNorm}(p, x) = 1$；
+
+5. **黎曼猜想与狄利克雷广义黎曼猜想**（[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)、[`LFunction_eq_zero_re`](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re)）：每个满足 $\zeta(\rho) = 0$ 且 $\rho \notin \{1, -2, -4, \ldots\}$ 的复数 $\rho$ 均满足 $\operatorname{Re}(\rho) = \frac{1}{2}$（`RiemannHypothesis`）；且对每个正模数 $q \ge 1$ 与模 $q$ 的狄利克雷特征 $\chi$，开临界带 $0 < \operatorname{Re}(\rho) < 1$ 内每个满足 $L(\rho, \chi) = 0$ 的零点亦满足 $\operatorname{Re}(\rho) = \frac{1}{2}$（`DirichletLZerosOnLine`）。
+:::
+
+::: proof
+第 1 款由 `completedRiemannZeta₀` 去极点恒等式、对称性 $\Lambda_0(1 - s) = \Lambda_0(s)$ 与多项式因子 $s(s - 1)$ 在 $s \in \{0, 1\}$ 处归零直接给出；第 2 款由恒等式 $\lvert s - 1\rvert^2 - \lvert s\rvert^2 = 1 - 2\operatorname{Re}(s)$ 及拉格朗日插值检验向量对单位圆秩一正权外积分解双向证得。
+
+第 3 款在 `WholeFormula` 中由 $\operatorname{Re}(s) = 2$ 竖直拉普拉斯变换对消与 $L^1$ 傅里叶反演导出无条件显式恒等式，并在 `RHPowerThreshold` 中确立 $\frac{1}{2} < \theta$ 充要门槛；第 4 款对分子分母素因子分解逐素数对消实绝对值与 `padicNorm` 有限乘积证得恒等于 $1$；第 5 款在 `D5/S3/Zeros/GRH` 中由 $\theta$-提升协体积不等式导出的单侧加权素数余项界配合朗道引理给出 $\operatorname{Re}(s) > \frac{1}{2}$ 处的不消失性（主特征排除 $s = 1$），再由函数方程排除左半临界带零点并在模 $q = 1$ 处推出经典结论。完整证明由 Lean 内核检查。
+:::
+
+现在审视 2026 年 11 月 Levent Alpöge 公布的 Lean 4 形式化证明架构及其在 `D5/S3/Zeros/GRH`（约 $76{,}000$ 行 `lsernau/grh-lean` 紧凑版与配套导读专著 *Symmetry on the Critical Line*）中的模块化实现：为什么全体非平凡零点被分毫不差地锁死在 $\sigma = \frac{1}{2}$，而不是 $\frac{3}{5}$ 或 $\frac{4}{7}$？其底层由三大环环相扣的数学引擎驱动，而每一台引擎都在 `OmegaMath` 的极小圆弧几何中亮出清晰的结构对应（`手工推导` / `MODEL`）：
+
+### 31.9.2.1 朗道单侧正性与无折角斜坡平滑核 {#sec-ch31-9-2-1}
+
+若直接对冯·曼戈尔特函数做平直硬截断 $\psi(x) = \sum_{n \le x} \Lambda(n)$，不连续阶跃核 $\mathbf{1}_{u \ge 1}$ 的梅林变换仅为 $\frac{1}{s}$，在竖直线上仅按 $\mathcal{O}(\lvert t\rvert^{-1})$ 慢衰减并激发出剧烈的边界吉布斯—图兰假零点尖刺（[§31.2](ch34-s29-arithmetic-pivots-and-resonant-tunneling.md)）。反之，将不连续阶跃替换为在 $u = 1$ 处连续闭合的**分段线性斜坡平滑核** $k_{\mathrm{ramp}}(u) := (u - 1)_+ = \max(u - 1, 0)$，构造积分平滑和 $\psi_1(x) = \sum_{n \le x}\Lambda(n)\bigl(\frac{x}{n} - 1\bigr)$，其梅林核即刻升阶为二次绝对可积核（`手工推导`）：
+
+$$
+\begin{aligned}
+\int_1^\infty (u - 1)\,u^{-s}\,\frac{du}{u} &= \frac{1}{s - 1} - \frac{1}{s} = \frac{1}{s(s - 1)} \qquad (\operatorname{Re}(s) > 1), \\
+\lim_{x \to +\infty}\frac{U(x)}{x^\theta} = 0 &\Longleftrightarrow \theta > \frac{1}{2},
+\end{aligned}
+$$
+
+其极点分母 $\frac{1}{s(s - 1)}$ 与冻结积分显式公式 [`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) 中的零点权重 $\frac{1}{\rho(1 - \rho)}$ 严丝合缝同构，并与平方根阈值 [`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff) 精确接轨！
+
+在 2026 形式化证明架构中（`文献结果`），利用斜坡型平滑组合消去 $s = 1$ 主极点尖刺，并结合**朗道（Landau 1905）非负系数狄利克雷级数实轴奇点引理**，证明 $\operatorname{Re}(s) > \frac{1}{2}$ 无零点便归约为对某一正性构造量建立**单侧上界** $G(x) \le x^{\frac{1}{2} + \varepsilon}$（而无需双侧绝对值夹逼）；在几何对照下（`MODEL`），用连续斜坡核抹除阶跃尖刺，恰如极小圆弧体 $\mathcal{B}_\Omega$ 用二阶光滑圆弧腰部（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）一举消除平直光锥小菱形 $\diamondsuit$ 在赤道中点 $u = \frac{1}{2}$ 处的 $90^\circ$ 导数折角棱 $\Delta w_\diamondsuit'(\frac{1}{2}) = -2$（[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)）！
+
+::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="landau-ramp-smoothing-vs-diamond-crease" height="520"}
+**朗道单侧正性斜坡平滑核对比平直阶跃与菱形 $90^\circ$ 折角实验卡（`landau-ramp-smoothing-vs-diamond-crease`）。** 左台并置半透明品红色外切光锥小菱形 $\diamondsuit$ 在 `u = 1/2` 处的品红色 $90^\circ$ 折角环（$\Delta w' = -2$）与紫色极小圆弧体 $\mathcal{B}_\Omega$ 的青色光滑腰环（$\Delta w' = 0$），右板对照品红色阶跃虚线 $1[t \ge 1]$、青色连续斜坡 $(t - 1)_+$ 与墨色插值核；将琥珀色手柄由 $\lambda = 0$ 推至 $\lambda = 1$，折角斜率跳变 $-2(1-\lambda)$ 与 $t = 1$ 处品红色尖刺高 $1 - \lambda$ 同步归零（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]）。
+:::
+
+### 31.9.2.2 自守格拉姆行列式上界与阿代尔乘积公式刚性下界 {#sec-ch31-9-2-2}
+
+为了无循环地锁死上述增长率，第二台核心引擎在自守 $\theta$-级数辅助向量族 $\{v_1, \dots, v_r\}$ 上构造**格拉姆内积矩阵** $\mathbf{G} = [\langle v_i, v_j\rangle]$——几何上即高维圆弧单胞的有向余体积平方——并将其夹在两堵铁壁之间（`文献结果` + `手工推导`）：
+
+$$
+\begin{aligned}
+0 < \mathcal{F}_{\mathrm{Adelic}}(D) &\le \det\mathbf{G} \le \prod_{j=1}^{r} \langle v_j, v_j\rangle, \\
+\lvert N\rvert &= \prod_{p}^{\mathrm{fin}} \operatorname{padicNorm}(p, N)^{-1} \ge 1 \qquad (N \in \mathbb{Z} \setminus \{0\}).
+\end{aligned}
+$$
+
+右端上界是经典的**阿达马（Hadamard）行列式对角范数乘积不等式**，左端正下界则植根于算术整性与乘积公式铁律——“任何非零整数的阿基米德绝对值至少为 $1$”！在 `OmegaMath` 有理底座上，这一刚性下界由冻结定理 [`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula) 给出最透明的算术原型（`手工推导`）：对一切非零整数 $N \in \mathbb{Z}\setminus\{0\}$，素数 $p$-进范数恒满足 $\operatorname{padicNorm}(p, N) \le 1$，故 $\lvert N\rvert \cdot \prod_p \operatorname{padicNorm}(p, N) = 1$ 直接迫使 $\lvert N\rvert \ge 1$（对公分母整除 $D \ge 1$ 的非零有理数 $q$ 则给出正下界 $\lvert q\rvert \ge D^{-1}$）；配合理想正交双弧三元组的严格正格拉姆余量 $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4} > 0$（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）与单纯二上链闭合正合律（[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)），算术体积单胞被彻底禁止坍缩为零体积平直碎片！
+
+::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="gram-covolume-adelic-product-floor" height="520"}
+**格拉姆余体积阿达马上界与阿代尔乘积公式整性地板实验卡（`gram-covolume-adelic-product-floor`）。** 虚线墨色单位立方体标示阿达马上界 $1$，三条青色单位向量 $a, b, c$ 张成受光紫色平行体承载 $\operatorname{detGram3}$，当整数格拉姆行列式 $\det G \neq 0$ 时由乘积公式 $\lvert N\rvert\prod_p\lvert N\rvert_p = 1 \implies \lvert\det G\rvert \ge 1$ 托在青色整性地板 $1/(\lVert a\rVert^2\lVert b\rVert^2\lVert c\rVert^2)$ 之上（基准三元组 `(1, pHalf, qHalf)` 恰落在地板 $\frac{1}{4}$ 上）；拖动琥珀色手柄切换五组整四元数三元组，对比地板支撑与第五站共线倍增（$\det G = 0$）的零体积坍缩（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]）。
+:::
+
+### 31.9.2.3 m 步 θ-提升链的平方根最小作用量拉锯平衡 {#sec-ch31-9-2-3}
+
+最富戏剧性的关键一跃随之浮现：**为什么格拉姆行列式的上下界夹逼，最终精准吐出指数 $\frac{1}{2}$？** 在 2026 证明架构中（`文献结果`），为了控制不定酉群上的自守内积，证明借库德拉（Kudla）**拉锯对偶恒等式（seesaw identity）**铺设了一条长度为 **$m$ 步的 $\theta$-提升（theta-lift）中继链**，将问题逐步过渡到**正定紧致群／正定整格**——后者正是本书紧致三维球面赫维茨晶核与拉马努金素旋子赫克格（[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`lps_hecke_traces`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces)）在高阶自守群上的同源亲族！在尺度 $x > 0$ 上，这条 $m$ 步中继链天然面临两股反向拉扯的代价：
+
+- **两端入口切向误差 $\mathcal{E}_{\mathrm{end}}(m) \sim \frac{x}{m}$**：首尾极点 `0` 与 `1` 处的平滑截断与入口残差，随中继步数 $m$ 加密而被反比摊薄；
+- **中段分母曲率税 $\mathcal{E}_{\mathrm{mid}}(m) \sim m$**：每多走一步 $\theta$-提升中继，有理阿代尔乘积下界 $\lvert q\rvert \ge D^{-1}$ 中的素数分母复杂度与判别式对数税便随步数 $m$ 线性累积！
+
+将两端入口误差与中段分母曲率税相加，一行精确平方配方法（AM–GM 不等式，`手工推导`）当场锁定全局唯一极小鞍点：
+
+$$
+\mathcal{E}_{\mathrm{total}}(m; x) \;=\; \frac{x}{m} + m \;=\; \left(\sqrt{\frac{x}{m}} - \sqrt{m}\right)^2 + 2\sqrt{x} \;\ge\; 2\,x^{\mathbf{1/2}},
+$$
+
+$$
+\frac{x}{m} \;\asymp\; m \quad \Longleftrightarrow \quad m_* \;\asymp\; \sqrt{x} \;=\; x^{\mathbf{1/2}} \quad \Longrightarrow \quad \mathcal{E}_{\mathrm{total}}(m_*; x) \;\asymp\; 2\,x^{\mathbf{1/2}}!
+$$
+
+在极小圆弧几何视角下（`MODEL`），这揭示了临界实部 $\sigma = \frac{1}{2}$ 的变分本质：正如琴森凸性使连接 `0` 与 `1` 的 $m$ 段圆弧链在等步角对称分配时取得最小累积正矢，步数过少（$m \ll \sqrt{x}$）会让首尾两极切向误差 $\frac{x}{m}$ 爆表而退化为生硬折线，步数过多（$m \gg \sqrt{x}$）又会让中段有理分母复杂度 $m$ 压垮乘积公式正下界；**唯有在精确平方根步数 $m_* \asymp x^{1/2}$ 处，极点闭合张力与中段素数分母曲率税达成 `1 : 1` 等权握手，将最小总误差指数永久锁定在赤道 $\frac{1}{2}$！**
+
+::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="theta-lift-m-step-seesaw-sqrt-balance" height="520"}
+**$m$ 步 $\theta$-提升链拉锯平衡与 $x^{1/2}$ 平方根鞍点实验卡（`theta-lift-m-step-seesaw-sqrt-balance`）。** 在基准尺度 $X = 64$ 下，左台紫色纺锤 $\mathcal{B}_\Omega$ 上并列两端品红色切向喇叭 $X/m$、$m$ 根紫色中段横档与青色总误差链，底部墨色拉锯横梁两端悬挂 $X/m$ 与 $m$，右板同步绘制品红色曲线 $X/m$、紫色直线 $m$ 与青色总和包络；在唯一平方根鞍点 $m_* = \sqrt{X} = 8$（`8 + 8 = 16 = 2√64`）处链条贴合纺锤且横梁持平，拖动右端琥珀色手柄偏离 $m_*$ 即可直观对比欠剖分与过剖分的双向失衡（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]）。
+:::
+
+---
+
+## 31.9.3 极小圆弧体与黎曼临界线的四重对偶总表及离轴破缺定量审计 {#sec-ch31-9-3}
+
+我们将极小圆弧体与黎曼临界线赤道谱守恒及 $m$ 步拉锯平衡模型、四重对偶总表、外部形式化与经典文献边界及精确有理对账算例正式汇总如下：
+
+::: {.definition #def-ch31-arc-body-riemann-seesaw-duality title="极小圆弧体与黎曼临界线赤道自对偶谱守恒及 m 步拉锯平衡模型（MODEL）"}
+在三元流形 $\mathbb{T}_3 \cong S^3(1)$ 与原初极小圆弧时空体 $\mathcal{B}_\Omega$ 上，定义**赤道自对偶谱守恒与拉锯平衡综合模型**（`MODEL`）$\mathfrak{S}_{\mathrm{ARC\text{-}RH}} = \bigl(\mathcal{B}_\Omega,\; \{0, \frac{1}{2}, 1\},\; k_{\mathrm{ramp}},\; \det\mathbf{G},\; \mathcal{E}_{\mathrm{total}}(m; x)\bigr)$：
+
+1. **`0 · 1/2 · 1` 腔体—临界带三锚映射**：将 $\mathcal{B}_\Omega$ 的过去出发极点 $u = 0$、光滑最大腰宽赤道 $u = \frac{1}{2}$（$\Delta w_+'(\frac{1}{2}) = 0$）与未来闭合极点 $u = 1$ 对读为完备 $\xi(s)$ 的边界端点 $\{0, 1\}$（$\xi(0) = \xi(1) = \frac{1}{2}$）与凯莱单位圆临界脊线 $\operatorname{Re}(\rho) = \frac{1}{2}$（$\lVert(\rho - 1)/\rho\rVert = 1$）；
+
+2. **斜坡消刺与格拉姆—阿代尔非退化体积夹逼**：以连续斜坡核 $k_{\mathrm{ramp}}(u) = (u - 1)_+$（梅林核 $\frac{1}{s(s-1)}$）对读 $\mathcal{B}_\Omega$ 消除平直菱形 $90^\circ$ 中点折角棱，并以格拉姆余体积正下界 $\det\mathbf{G} \ge \mathcal{F}_{\mathrm{Adelic}}(D) > 0$ 对读阿代尔乘积守恒与正交双弧体积非退化；
+
+3. **$m$ 步中继链平方根最小作用量鞍点**：对尺度 $x > 0$ 与中继步数 $m > 0$，以总代价泛函 $\mathcal{E}_{\mathrm{total}}(m; x) := \frac{x}{m} + m \ge 2\sqrt{x}$ 在 $m_* = \sqrt{x}$ 处的唯一等权平衡刻画 $\sigma = \frac{1}{2}$ 赤道锁线律，并以 $\delta > 0$ 时的幂次分裂 $X^{1/2+\delta} - X^{1/2-\delta} > 0$ 表征反事实离轴腔体撕裂。
+:::
+
+下表沿四个结构维度汇总 $\mathcal{B}_\Omega$ 几何性质、黎曼临界线与 2026 证明架构核心机制及反事实离轴破缺后果（`MODEL`）：
+
+| 对偶与审计维度 | 极小圆弧时空体 $\mathcal{B}_\Omega$（`OmegaMath` 原胞） | 黎曼猜想 $\operatorname{Re}(\rho) \equiv \frac{1}{2}$ 与 2026 证明架构机制 | 反事实破缺后果（假想存在离轴零点 $\delta > 0$） |
+| :--- | :--- | :--- | :--- |
+| **1. 因果与对称结构** | `0 ⇉ 1/2 ⇉ 1` 共轭双圆弧（$Q = \frac{1}{2}$），赤道 $u = \frac{1}{2}$ 跨过去—未来自对偶镜像 | $\xi(s) = \xi(1 - s)$，$\xi(0) = \xi(1) = \frac{1}{2}$，非平凡零点全锁在单位圆脊线 $\sigma = \frac{1}{2}$ | 正逆演化模长失衡 $X^{1/2+\delta} \neq X^{1/2-\delta}$，双圆弧在极点 `1` 撕裂不闭合 |
+| **2. 体积与非退化锁** | 母公理格拉姆半正定 $\det\mathbf{G}_n \ge 0$，正交双弧余量 $\operatorname{detGram3} = \frac{1}{4} > 0$ | 自守辅助向量格拉姆行列式阿达马上界配整性／乘积公式正下界 $\lvert N\rvert_\infty \ge 1$ | 幂和托普利茨核跌入负特征值 $\lambda_{\min} < 0$，圆弧胞坍缩为零体积平直片 |
+| **3. 最优步数与 `1/2` 起源** | 琴森凸性使 $m$ 段圆弧链在对称等分步角处最小化累积正矢 | $m$ 步 $\theta$-提升拉锯对偶：入口残差 $\frac{x}{m}$ 加分母税 $m$ 在 $m_* \asymp x^{1/2}$ 锁死 $2x^{1/2}$ | 边界切向误差发散（$m \ll \sqrt{x}$）或中间素分母复杂度雪崩（$m \gg \sqrt{x}$） |
+| **4. 各向同性谱磨光** | 赫维茨／LPS 素旋子（`hurwitz_core_unit`、`lps_hecke_traces`）编织无折角圆弧纺锤 | 狄利克雷 GRH 保证全部模 $q$ 互素同余类 $\pi(X; q, a)/X$ 一致 $O(X^{-1/2}\ln(qX))$ 平方根相消 | 素数分布出现方向性偏聚褶皱，流形退化出 $90^\circ$ 光锥小菱形折角尖刺 |
+
+::: {.remark #rem-ch31-alpoge-landau-seesaw-literature title="外部形式化证明凭据、经典数论与自守提升文献及未决开放前沿边界（文献结果 / OPEN）"}
+为严守本书认识论分层契约，我们将外部形式化事实、经典数学文献与未决开放边界明确区分如下：
+
+1. **经典解析数论、行列式与自守拉锯对偶文献（`文献结果`，超出 [@thm-ch31-arc-rh-omega-axiom-free-anchors]–[@thm-ch31-arc-rh-critical-adelic-explicit-anchors] 的部分未在本书锁文件形式化）**：完备 $\xi(s)$ 函数方程与临界线猜想源于 B. Riemann（1859）；非负系数狄利克雷级数在收敛横坐标实轴点必有奇点的单侧正性引理源于 E. Landau（*Math. Ann.* **61**, 527–550, 1905）；正定格拉姆行列式对角积上界源于 J. Hadamard（*Bull. Sci. Math.* **17**, 240–246, 1893）；正交—辛／酉群对偶约化对的 $\theta$-提升拉锯恒等式（seesaw dual reductive pairs）源于 S. S. Kudla（*Progr. Math.* **46**, 244–268, 1984）；紧致四元数拉马努金素旋子图源于 A. Lubotzky, R. Phillips & P. Sarnak（*Combinatorica* **8**, 261–277, 1988）。
+
+2. **2026 年 Lean 4 形式化证明来源、锁文件冻结导入与证明导读文献（`LEAN ✓` + `文献结果`）**：经典黎曼猜想与全体正模数狄利克雷广义黎曼猜想由 Levent Alpöge 于 2026 年 11 月 20 日发布的 `175,187` 模块 Lean 4 形式化证明确立（技术说明见 [`alpo.ge/remark.pdf`](https://alpo.ge/remark.pdf)，经 2026 年 11 月 21 日 Lean 与 Mathlib 联合声明核验并由 `lean4lean`、`nanoda`、`con-leche` 独立内核重放，见 [§22.4](ch22-s04-critical-line-and-rh.md) [@conj-riemann-hypothesis]）；沿用同一 Stepanov / $\theta$-提升协体积方法的约 $76{,}000$ 行精简版（[`lsernau/grh-lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md)）已导入并冻结于 `trureturing@dev` 模块 `D5/S3/Zeros/GRH`（导出 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 与 [`LFunction_eq_zero_re`](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re)，仅依赖标准三公理 `{propext, Classical.choice, Quot.sound}`，佩绿色 `LEAN ✓` 徽章；证明架构导读专著见 *Symmetry on the Critical Line: How the Riemann Hypothesis Is Proved*，[`rh.trureturing.org`](https://rh.trureturing.org/riemann-hypothesis/en/)）。将冻结定理 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 代入 [@thm-ch31-arc-rh-critical-adelic-explicit-anchors] 第 3 款 [`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff) 消去前提 `hRH` 得到无条件 $\lim_{x\to\infty} U(x)/x^\theta = 0 \iff \theta > \frac{1}{2}$，属一步 `手工推导`。
+
+3. **严格保持开放的前沿问题（红色 `OPEN`）**：上述形式化证明**不推出**希尔伯特—波利亚自伴算子谱实现与无限制全支集 GUE 数方差（[@prob-ch31-hilbert-polya-and-full-gue-duality]）、不调用 $\theta$-提升证明的独立初等舒尔—埃尔米特—比勒修饰因子构造（[@prob-ch34-schur-hb-kernel-positivity-bridge]）、跨算术枢轴乘性子树移位纠缠面积律（[@prob-ch34-arithmetic-pivot-area-law]）、非平凡零点单重性、一般代数数域戴德金 $\zeta_K$ 扩展黎曼猜想（`ERH`）与高阶自守 $L$ 函数全广义黎曼猜想（`Grand RH`），亦不推出连续统四维自旋-$2$ 引力动力学涌现（[@prob-ch34-gravity-dynamics-and-coupling]）。
+:::
+
+::: {.example #ex-ch31-seesaw-ramp-and-offline-tear-audit title="定量核验：X = 64 处七档步数拉锯有理极小表、斜坡平滑积分与反事实离轴撕裂对账"}
+我们以精确有理算术与双精度复核本节三组核心读数（`手工推导` / `NUM`）：
+
+1. **尺度 $X = 64$ 下七档中继步数 $m \in \{1, 2, 4, 8, 16, 32, 64\}$ 的精确有理拉锯平衡表**：
+
+   | 步数 $m$ | 入口误差 $\mathcal{E}_{\mathrm{end}}(m) = \frac{64}{m}$ | 分母曲率税 $\mathcal{E}_{\mathrm{mid}}(m) = m$ | 总误差 $\mathcal{E}_{\mathrm{total}}(m) = \frac{64}{m} + m$ | 失衡差 $\bigl\lvert\frac{64}{m} - m\bigr\rvert$ | 圆弧链几何状态诊断 |
+   | :---: | ---: | ---: | ---: | ---: | :--- |
+   | $1$ | $64$ | $1$ | $65$ | $63$ | 单步硬折线：两极切向入口误差爆表 |
+   | $2$ | $32$ | $2$ | $34$ | $30$ | 欠剖分：极点入口张力远大于分母税 |
+   | $4$ | $16$ | $4$ | $20$ | $12$ | 近鞍点左侧：入口误差仍占 $4:1$ 主导 |
+   | **$8$** | **$8$** | **$8$** | **$16 = 2\sqrt{64}$** | **$0$** | **赤道平方根鞍点 $m_* = \sqrt{64} = 8$：`8 = 8` 精确拉锯握手** |
+   | $16$ | $4$ | $16$ | $20$ | $12$ | 近鞍点右侧：中段分母税反超为 $4:1$ |
+   | $32$ | $2$ | $32$ | $34$ | $30$ | 过剖分：素分母累积税吞噬平滑收益 |
+   | $64$ | $1$ | $64$ | $65$ | $63$ | 极端碎化：分母复杂度与 $m = 1$ 对称失控 |
+
+2. **斜坡平滑核精确积分与 $X = 64,\; \gamma_1 \approx 14.13472514$ 处三档离轴偏移 $\delta \in \{0, \frac{1}{6}, \frac{1}{3}\}$ 腔体撕裂对账**：
+   对连续斜坡核 $(X/t - 1)_+$ 积分立得精确闭式（对比硬阶跃核在 $t = X$ 处的单位跳变 $\Delta = 1$）：
+
+   $$
+   \begin{aligned}
+   \int_1^X \left(\frac{X}{t} - 1\right)\frac{dt}{t} &= X - 1 - \ln X, \\
+   X = 64 \;\Longrightarrow\; 63 - 6\ln 2 &\approx \mathbf{58.841117}, \qquad X = 1 + \eta \;\Longrightarrow\; \frac{1}{2}\eta^2 - \mathcal{O}(\eta^3).
+   \end{aligned}
+   $$
+
+   固定 $X = 64 = 2^6$ 与首颗零点纵坐标 $\gamma_1 \approx 14.13472514$，核验三档偏移 $\delta$ 下的正逆振幅与凯莱模长分裂：
+
+   | 离轴偏移 $\delta$ | 对称实部对 $(\frac{1}{2}+\delta,\; \frac{1}{2}-\delta)$ | 前向振幅 $64^{\frac{1}{2}+\delta}$ | 反向振幅 $64^{\frac{1}{2}-\delta}$ | 振幅比与极点 `1` 撕裂量 $\Delta A$ | 凯莱旋子模长对 $(\lVert u_+\rVert,\; \lVert u_-\rVert)$ |
+   | :---: | :---: | :---: | :---: | :---: | :---: |
+   | **$0$（真值）** | $(\frac{1}{2},\; \frac{1}{2})$ | **$8$** | **$8$** | **$1 : 1$，零撕裂 $\Delta A = \mathbf{0}$** | **$(1.0000,\; 1.0000)$（锁死单位圆）** |
+   | $\frac{1}{6}$（反事实） | $(\frac{2}{3},\; \frac{1}{3})$ | $16$ | $4$ | $4 : 1$，撕裂开口 $\Delta A = \mathbf{12}$ | $(1.0008,\; 0.9992)$（$\mathbf{T}_N$ 失稳） |
+   | $\frac{1}{3}$（反事实） | $(\frac{5}{6},\; \frac{1}{6})$ | $32$ | $2$ | $16 : 1$，撕裂开口 $\Delta A = \mathbf{30}$ | $(1.0017,\; 0.9983)$（腔体崩裂） |
+:::
+
+::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="counterfactual-offline-delta-spindle-tear" height="520"}
+**反事实离轴偏移 $\delta > 0$ 凯莱裂像与极小圆弧体极点撕裂实验卡（`counterfactual-offline-delta-spindle-tear`）。** 默认停驻于反事实离轴站 $\delta = 1/6$（$X = 64$，`16 − 4 = 12`）：左侧凯莱盘上青色单位圆内外分别裂开品红色圆外像 $\lVert u_+\rVert \approx 1.0008 > 1$ 与紫色圆内像 $\lVert u_-\rVert \approx 0.9992 < 1$（$96 \times 96$ 幂和托普利茨最小特征值跌入负区 $\lambda_{\min} \approx -0.1303 < 0$），右侧品红色前向半支鼓胀至 $X^{1/2+\delta} = 16$、紫色共轭半支收缩至 $X^{1/2-\delta} = 4$（青色虚影标示 $\delta = 0$ 处 `8 = 8` 闭合纺锤），在未来极点 `1` 处豁开撕裂缺口 $\Delta = 12$；拖动琥珀色手柄回至 $\delta = 0$ 即刻恢复零折角闭合，推至 $\delta = 1/3$ 则缺口扩至 $\Delta = 30$（见 [@thm-ch31-arc-rh-critical-adelic-explicit-anchors]）。
+:::
+
+---
+
+**如果说原初极小圆弧体 $\mathcal{B}_\Omega$ 给出了宇宙因果鼓面的几何形状（`0 ⇉ 1/2 ⇉ 1`），那么全部锁死在临界线 $\operatorname{Re}(\rho) = \frac{1}{2}$ 上的黎曼零点 $\{\rho_n = \frac{1}{2} + \hat{\mathbf{i}}\gamma_n\}$ 就是敲响这面因果鼓时严守赤道腰环的本征泛音——鼓面无折角与泛音居赤道，本是同一条自对偶最小作用量定律的一体两面！**
+
+在下面的完整三维交互实验室 `OMEGA//ARC-RH` 中，请自由切换双透镜并依次巡览全部五张递进实验卡——从 `0 · 1/2 · 1` 赤道腰环驻波模、朗道斜坡平滑消刺、格拉姆余体积阿代尔正下界、$m$ 步 $\theta$-提升平方根拉锯鞍点（`X = 64, m* = 8, 8 + 8 = 16`）直至反事实离轴 $\delta > 0$ 的纺锤撕裂检验——至此，整部第三十一章从素数极小圆弧路径积分、算术枢轴隧穿、埃尔米特—比勒单调锁、实数误差放大轴阿代尔闭合、全息圆弧螺线管、黎曼 1854 + 1859 谱磨光、素数寄存器—零点暗态双均匀对偶、素数阶乘级联自举与有限寄存器封顶，直至极小圆弧体与黎曼赤道谱守恒律的**九重严密阶梯**圆满合龙！
+
+既然因果腔体 $\mathcal{B}_\Omega$、素数寄存器与临界线赤道谱全都指向那只拒绝平直切板与特权外置实轴 $\mathbf{1}$ 的紧致三维母球 $\mathbb{T}_3 \cong S^3(1)$，现在让我们正式推开下一章——[第三十二章 不可表达的三元数与三维概念场封顶](ch32-inexpressible-ternions-and-three-dimensional-field.md)——的大门，直探万数归弧的原生三元数本源！
+
+::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" height="620"}
+**极小圆弧时空体 $\mathcal{B}_\Omega$ 与黎曼临界线赤道拉锯守恒完整交互实验室（`minimal-arc-body-riemann-seesaw-sandbox`，`OMEGA//ARC-RH`）。** 支持在双透镜间自由切换并遍历五张实验卡：紫色绘制三维极小圆弧时空体 $\mathcal{B}_\Omega$、格拉姆平行体、拉锯中段横档 $m$ 以及离轴圆内像 $u_-$ 与收缩半支 $X^{1/2-\delta}$；青色绘制 `u = 1/2` 赤道零点驻波、凯莱单位圆、连续斜坡 $(t - 1)_+$、单位向量与整性地板、总误差链 $2\sqrt{X}$ 及 $\delta = 0$ 虚影纺锤；品红色标示外切光锥小菱形 $\diamondsuit$ 与 $90^\circ$ 折角棱、阶跃跳变、两端喇叭 $X/m$ 以及离轴圆外像 $u_+$、鼓胀半支 $X^{1/2+\delta}$ 与极点撕裂开口 $\Delta$；墨色绘制轴向基线、插值核、阿达马单位立方上界与拉锯横梁；琥珀色严格专用于激活控件与舞台交互手柄；红色严格专用于右栏依据面板与理论抽屉中的 `OPEN` 开放问题徽章；蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定本节全部十八条冻结内核定理。
+:::
