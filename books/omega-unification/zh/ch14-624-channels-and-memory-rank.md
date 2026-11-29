@@ -778,6 +778,26 @@ $$
 
    这个差别会影响联合驻定点。固定第二条截止 $B=(65/3)bb^\top$，其中 $b=(I-H)Hu$。在原点，$\log\det(I-H-\sigma A_r-\tau B)$ 的两个一阶偏导数分别在三个模型中取相同的值，因为 $A_r$ 的对角元由同频读数确定。四个极点之和为零，故对次数至多为三的多项式 $p$ 作拉格朗日插值，得到 $[z^2]p=\sum_i\lambda_i p(\lambda_i)/P'(\lambda_i)$。于是混合曲率为 $-(65/3)\|[z^2]f_r\|^2$，在 $r=2,3,4$ 时分别为 $0,-4,-2$。取 $D=\operatorname{tr}(GA_2GA_2)$、$E=\operatorname{tr}(GBGB)$ 和 $\epsilon=1/[2(1+D)]$。给三者加入同一个二次背景，用线性项抵消共同梯度，背景的 Hessian 取为 $\operatorname{diag}(1+D,E+\epsilon)$。秩二时总 Hessian 为 $\operatorname{diag}(1,\epsilon)$，原点是严格局部极小。秩三、四时两个对角元之积至多为 $(1+D)\epsilon=1/2$，因为 $\operatorname{tr}(GA_rGA_r)\ge0$。混合曲率的平方更大，故两者的原点都是鞍点。这个背景是算例的输入。在壳上还须从同一作用量导出它与两条截止。[共同背景、任意参考频率的秩判据与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3319#issuecomment-7251581164)
 
+沿一条截止方向，真空频率的三阶读数可以补足低阶读数留下的曲率缺口。取有限实高斯模型，固定可见块 $A$、端口耦合 $B$ 与测度。令实对称隐藏块变为 $C+\theta D$，其中 $(C,B)$ 可控，$D=VV^\top$ 的秩至多二，$V$ 不足两列时补零列。记 $R_s=(sI-C)^{-1}$、$G_\theta(s)=B^\top(sI-C-\theta D)^{-1}B$、$Q_\theta=I-A-G_\theta(1)$，并假定 $I-C\succ0$、$Q_0\succ0$。精确的未扰动响应给出极点与留数。在谱投影 $P_\lambda$ 对应的极点处，$G^{(1)}(s)$ 的二重极点系数为 $B^\top P_\lambda D P_\lambda B$。由于 $P_\lambda B$ 满射到该特征空间，这个系数与留数共同确定 $D$ 在该对角块上的迹。各块的迹除以 $1-\lambda$ 后相加，得到 $a=\operatorname{tr}(R_1D)$。
+
+   对端口方向 $x$，记 $M=V^\top R_1V$、$u=V^\top R_1Bx$，并令 $m_j=x^\top G^{(j+1)}(1)x/(j+1)!=u^\top M^ju$（$j=0,1,2$），其中各阶导数均在 $\theta=0$ 处取值。对 $u,Mu$ 用实拉格朗日—格拉姆恒等式，得到 $m_0m_2-m_1^2$ 恰为 $M$ 在未归一化基 $u,(-u_2,u_1)^\top$ 下的合同矩阵的非对角元平方。两个对角元是 $m_1$ 与 $am_0-m_1$。当 $m_0>0$ 时，取行列式即得下式。[《Omega Math》§12.3](https://github.com/the-omega-institute/trureturing-books/blob/8a07deb51bef107d858e2b6eb918f28abcbc8481/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#L198)
+
+   $$
+   m_0^2\det M=m_1(am_0-m_1)-(m_0m_2-m_1^2),\qquad \det M=\frac{am_1-m_2}{m_0}.
+   $$
+
+   舒尔分解给出 $Z(\theta)\propto[\det(I-\theta M)\det Q_\theta]^{-1/2}$。真空频率 $s=1$ 的完整一、二阶导数矩阵已确定 $(\log Z)''(0)$ 的可见项，所选端口的三阶导数则确定隐藏项 $a^2/2-\det M$。
+
+   取 $A=0$、$C=I-L^\top L/4$、$B=L^\top e_1/4$、$D_\pm=L^\top T_\pm L/4$，其中
+
+   $$
+   L=\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix},\qquad
+   T_-=\frac14\begin{pmatrix}4&-2&-2\\-2&17&-3\\-2&-3&2\end{pmatrix},\qquad
+   T_+=\frac14\begin{pmatrix}4&2&2\\2&1&1\\2&1&18\end{pmatrix}.
+   $$
+
+   对 $T_-$ 与 $T_+$ 的首项取舒尔补，依次得到 $ww^\top$（$w=(2,-1/2)^\top$）和 $\operatorname{diag}(0,17/4)$，故两套截止均为秩二半正定。两套 $4D_\pm$ 的迹均为 $17/2$，二阶主子式和均为 $221/16$，故截止同谱。令 $S=L^\top L$、$b=4B$，可算得 $\det[b,Sb,S^2b]=1$ 且 $Q_0=3/4$。取反对称矩阵 $K$，使 $K_{12}=0$、$K_{13}=-K_{23}=1$，则直接相乘得 $KB=0$ 与 $D_+-D_-=-[K,C]$，所以全频一阶响应之差为 $-B^\top[K,R_s]B=0$。展开 $G_{\theta,\pm}(1)=e_1^\top(I-\theta T_\pm)^{-1}e_1/4$，两套模型共有 $a=23/4$、$m_0=1/4$、$m_1=3/8$，而三阶系数分别为 $m_{2,-}=45/64$ 与 $m_{2,+}=53/64$。因此加号模型的真空曲率高出 $(53/64-45/64)/(1/4)=1/2$。要在参考壳上使用这一补测，仍须从壳的作用量导出这种截止，确认可见块、耦合及测度固定，并找到一阶读数为正的允许端口。
+
    即使在一个谱外频点取得完整的双截止响应，真空混合曲率仍可能不唯一。取固定测度的有限实高斯模型，令
 
    $$
