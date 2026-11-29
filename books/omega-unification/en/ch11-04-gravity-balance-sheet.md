@@ -46,6 +46,28 @@ $$
 
 Here $\Delta W(0)=\lim_{u\downarrow0}\Delta W(u)$, $\int_0^\infty(e^{-ty}-e^{-t})\,dt/t=-\int_1^y dr/r$, and the factor $-3/10$ follows by differentiating the moment identity at $s=2$, where $M_2(\Delta D)=0$. Predicting the total physical cosmological constant still requires deriving the actual spectrum, the bare vacuum term, and the Higgs tree potential from the underlying dynamics. [Reproduction of the four-field example and its finite vacuum difference](https://github.com/the-omega-institute/trureturing-books/issues/3410#issuecomment-7252667611)
 
+Keep the three squared masses $y_i>0$, the signed multiplicities $\nu_i$, and the local vacuum counterterm fixed. In the common dimensionless proper-time prescription, move each lower limit from $u$ to $\lambda_i u$, with a fixed multiplier $\lambda_i>0$. Write $v_i=\lambda_i y_i$ and $b_i=\nu_i y_i^2$. Substituting $z=y_i t/u$ in each difference integral $-\nu_i\int_u^{\lambda_i u}e^{-ty_i}t^{-3}\,dt$ gives
+
+$$
+\begin{aligned}
+\Delta W(u)&=-u^{-2}F(u), & F(u)&=\int_0^\infty e^{-uz}z^{-3}G(z)\,dz,\\
+G(z)&=\sum_i b_i\,\operatorname{sgn}(v_i-y_i)\,\mathbf 1_{[\min(y_i,v_i),\max(y_i,v_i)]}(z).
+\end{aligned}
+$$
+
+The support of $G$ is compact and bounded away from zero. From $\partial_u e^{-uz}=-ze^{-uz}$ and the constant coefficient $1$, the formal differentiation rule $(Df)_j=(j+1)f_{j+1}$ gives the coefficient $(-z)^j/j!$. With $m_j=\int_0^\infty z^{j-3}G(z)\,dz$, termwise integration gives $\Delta W(u)=-m_0/u^2+m_1/u-m_2/2+O(u)$. The logarithmic divergence coefficient stays fixed. Matching the other ultraviolet coefficients and the cutoff-removed finite term gives $m_0=m_1=m_2=0$. [Formal differentiation rule in Omega Math §8.1](https://github.com/the-omega-institute/trureturing-books/blob/fb3ce7a6ca55c2571ee83d24c52cfb83c6b33133/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#L7)
+
+The six endpoints give at most four sign changes of $G$. Choose a point $c$ between consecutive nonzero intervals of opposite sign. The operation $F\mapsto e^{-cu}(e^{cu}F)'$ multiplies the density by $c-z$, removing one sign change. For a nonzero density, repetition leads to an integral of strict sign on the real axis. Working backward by Rolle's theorem bounds the real zeros of $F$, counted with multiplicity, by four. The three vanishing moments already give a zero of multiplicity at least three at the origin. Agreement at two distinct positive cutoffs would exceed the bound, so $G=0$ almost everywhere and the matter vacuum difference vanishes at every positive cutoff.
+
+One reading can miss a difference when the intervals overlap. Take $(y_i,v_i,\nu_i)=(1,4,128),(2,16/5,-64),(16/15,4/3,-225)$. Here $b_i=128,-256,-256$. Integrating $m_j=\sum_i b_i\int_{y_i}^{v_i}z^{j-3}\,dz$ gives $(m_0,m_1,m_2,m_3)=(0,0,0,128/15)$, so $F(u)=-64u^3/45+O(u^4)<0$ for sufficiently small positive $u$. On $[1,31/30]$ the positive mass of $z^{-3}G(z)$ is $3904/961$. The two negative intervals, $(16/15,4/3)$ and $(2,16/5)$, have total absolute mass $30$. Thus
+
+$$
+F(u)\ge \frac{3904}{961}e^{-31u/30}-30e^{-16u/15}>0
+\qquad\text{for sufficiently large }u.
+$$
+
+Continuity and the zero count give exactly one simple positive zero. To predict the total vacuum energy, the common discrete partition function must still supply the heavy-shell thresholds and cutoff multipliers, and the calculation must include the bare vacuum term and the Higgs tree potential.
+
 On the side of **non-circular first-principles derivation**, however, the original core problem remains open in full:
 
 ::: {.problem #prob-ou-ch11-noncircular-gravity title="Non-Circular Derivation of Covariant Lorentzian Gravity, Newton's Constant, and Dark Energy"}

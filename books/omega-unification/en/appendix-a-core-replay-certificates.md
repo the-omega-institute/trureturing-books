@@ -203,6 +203,114 @@ $$
 
 At $\alpha_s(M_Z)=0.118$, evaluating $8[W(\mu_*,M)-W(\mu_*,RM)]-r_*$ gives a negative value for $R=3025146700$ and a positive one for $R=3025146800$. At $\alpha_s(M_Z)=0.117$, the two signs occur at $R=2240800300$ and $2240800400$, respectively. The strict contact unitarity constraint therefore requires $G_0>8.2624\times10^{24}\,\mathrm{GeV}^2$ for step thresholds and $G_0>9.1515\times10^{24}\,\mathrm{GeV}^2$ for finite-momentum thresholds at the central input. Both thresholds increase with $\alpha_s(M_Z)$. Across $[0.117,0.119]$, the corresponding strict lower bounds are $4.7021\times10^{24}\,\mathrm{GeV}^2$ and $5.0211\times10^{24}\,\mathrm{GeV}^2$.
 
+## Recovering two-hub portal phases from threshold readings at finitely many backgrounds {#sec-ou-appa-portal-threshold-phases}
+
+[Chapter 6's five-field portal](ch06-higgs-portals-and-electroweak-scale.md) uses a high-frequency coefficient to complete the phase data. Take $n\ge2$ intermediate fields, put $m=n+2$, and set $M(X)=D+XP$. Fix the positive diagonal bare squared masses $D=\operatorname{diag}(d_i)$, the diagonal of $P$, and the moduli of its nonzero edges. The off-diagonal edges join each intermediate field to both hubs $a,b$. Suppose the $d_i$ are all distinct. The mass spectra and normalized one-loop two-particle threshold readings at any $2m-5$ distinct sufficiently small positive backgrounds determine the full phase Gram matrix.
+
+Label the mass-squared eigenvalues $\lambda_i(X)$ by their limits $d_i$ at zero. They remain positive and simple at small backgrounds. A pair with squared masses $u,v$ opens at $s_+=(\sqrt u+\sqrt v)^2$ and has lower root $s_-=(\sqrt u-\sqrt v)^2$. Group the unordered pairs by $s_+$ and process the groups in increasing order. Subtract the groups already recovered and multiply the remaining density by $s/\sqrt{s-s_+}$. In a right neighborhood of $s_+$ this gives $\sum_j q_j\sqrt{s-s_{-,j}}$, with $q_j$ including unordered-pair multiplicity. For a group of $k$ pairs, read derivatives of orders $r=0,\ldots,k-1$ from the right. Divide each by $(1/2)(1/2-1)\cdots(1/2-r+1)$, with an empty product of one. This yields a Vandermonde system in the nodes $1/(s_+-s_{-,j})$ with unknowns $q_j\sqrt{s_+-s_{-,j}}$. The nodes are distinct because the two roots together determine the unordered mass pair. Dividing the recovered off-diagonal $q_j$ by two gives $W_{ij}=|\widetilde P_{ij}|^2$.
+
+Each background gives the characteristic polynomial and the mixed moments
+
+$$
+T_{rs}(X)=\operatorname{tr}(M^r P M^s P)
+=\sum_{i,j}\lambda_i^r\lambda_j^s W_{ij}.
+$$
+
+The characteristic coefficients have degree at most $m$ in $X$, and $T_{rs}$ has degree at most $r+s$. Their values and first derivatives at zero follow from the fixed data. Only diagonal entries of $P$ contribute to the first characteristic derivative. Each term of $T_{rs}'(0)$ contains three $P$ factors in a closed walk. The two-hub graph has no triangle through distinct fields, so each such walk uses only diagonal entries and edge moduli. Since $m\le2m-4$, the two pieces of information at zero and the $2m-5$ positive samples interpolate the characteristic polynomial and all moments with $r+s\le2m-4$.
+
+In the moment matrix with $0\le r,s<m$, the remaining entries are $T_{m-1,m-2}=T_{m-2,m-1}$ and $T_{m-1,m-1}$. For $d=2m-3,\,2m-2$ in succession, use
+
+$$
+\frac{1}{d+2}\partial_X^2\operatorname{tr} M^{d+2}
+=\sum_{r+s=d}T_{rs}(X).
+$$
+
+The recovered characteristic polynomial determines the left-hand side. On the right, Cayley–Hamilton reduces each exponent of at least $m$ and lowers the total degree in the exponents. The entries left at degree $d$ are respectively $2T_{m-1,m-2}$ and $T_{m-1,m-1}$. The full moment matrix is now known. The Vandermonde matrix with entries $\lambda_i^r$ recovers $W$ at any sufficiently small $X>0$.
+
+Finally, expand the eigenvectors of two distinct intermediate fields $i,j$ at $X=0$. This gives
+
+$$
+\begin{aligned}
+\widetilde P_{ij}(X)
+&=X\sum_{h=a,b} B_h P_{ih}P_{hj}+O(X^2),\\
+B_h&=\frac1{d_i-d_h}+\frac1{d_j-d_h}.
+\end{aligned}
+$$
+
+Subtract the two known squared terms from $\lim_{X\downarrow0}W_{ij}/X^2$ to obtain $2B_aB_bg_{ij}$, where $g_{ij}=\Re(w_i\overline{w_j})$ and $w_i=P_{ai}\overline{P_{bi}}$. This recovers the entries with $B_aB_b\ne0$. If $B_h=0$, then $d_i+d_j=2d_h$. Color these midpoint edges by their hub. Each color appears at most once at each vertex. A cycle would alternate colors, but composing the reflections about the two distinct hub squared masses translates a squared mass by a fixed nonzero amount every two steps. Closing the cycle is impossible, so the remaining edges form a forest of paths.
+
+Read the $X^4$ coefficient of the recovered characteristic polynomial. Its phase-dependent permutations are four-cycles through both hubs and two intermediate fields. The two orientations give $-2g_{ij}\prod_{k\ne i,j}(z-d_k)$, with the product over the remaining intermediate fields. Subtract the fixed terms and the recovered four-cycles and divide by $\prod_k(z-d_k)$ over all the intermediate fields. The unknown part is $-2\sum_{ij}g_{ij}/[(z-d_i)(z-d_j)]$ over the midpoint forest. At a leaf $i$, the residue at $z=d_i$ isolates its one edge and equals $-2g_{ij}/(d_i-d_j)$. Successive leaf removal recovers all remaining entries. The diagonal $|w_i|^2$ is known. The real Gram matrix admits complex phases exactly when it is positive semidefinite and has rank at most two. It determines the configuration up to common rotation and complex conjugation.
+
+For a six-field example take hub squared masses $5,13$ and intermediate squared masses $1,9,17,25$. The bare mass sums include $1+5=3+3$. The three midpoint edges form the path $17,9,1,25$, with vertices labeled by squared mass. If the edges have unit modulus and $|P_{ii}|\le2$, the maximum absolute row sum is at most six. At $X=k/10000$ for $1\le k\le7$, each squared mass shifts by at most $6X$, so positivity and simplicity persist.
+
+**Identification at one background.** A single sufficiently small positive background suffices to recover the phase Gram matrix. The range of backgrounds depends only on the fixed bare masses, diagonal slopes and edge moduli. Use $W_{ij}/X^2$ for each intermediate pair outside the midpoint forest. For the forest, use the characteristic polynomial at the same background. Write $z_k=d_k+XP_{kk}$ and let $\chi_{\rm fixed}$ denote the part of the determinant expansion consisting of diagonal factors and transpositions. Each permutation that carries a phase uses both hubs once and leaves only diagonal factors at the remaining intermediate fields. This gives the exact identity
+$$
+\frac{\det(zI-M)-\chi_{\rm fixed}(z)}{-2X^4\prod_k(z-z_k)}
+=\sum_{i<j}\frac{g_{ij}}{(z-z_i)(z-z_j)}.
+$$
+Choose a root in each component of the midpoint forest and take the residue at each nonroot vertex. Combine these residues with the readings for edges outside the forest. In the limit $X=0$, the combined readings are affine in the off-diagonal Gram entries. The rows for edges outside the forest have coefficients $2B_aB_b\ne0$. After subtracting their contributions to the residues, leaf elimination in the midpoint forest gives an invertible system with one residue row per unknown edge. In the six-field example, rooting the path at $25$ gives a limiting linear part with absolute determinant $1/3110400$.
+
+A pointwise limit alone leaves open whether nearby phase configurations can share the same readings. To obtain uniform control, extend the readings by treating the off-diagonal entries as independent variables in the box $|g_{ij}|\le |w_iw_j|$. The mixed moments $T_{rs}$ are polynomials in these variables. Rephase $P_{ai}$ to be positive. Every closed walk then contains as many $w_i$ as conjugated factors $\bar w_j$. Pair them and take the real part, reducing the even products of imaginary factors by $p_{ij}p_{kl}=g_{ik}g_{jl}-g_{il}g_{jk}$, where $p_{ij}=\operatorname{Im}(w_i\bar w_j)$. The determinant identity also extends the characteristic polynomial to the box. Its roots at $X=0$ are the distinct $d_i$, so the roots are real analytic for uniformly small $X$ on the box. The spectral projectors $\Pi_i=\prod_{k\ne i}(M-\lambda_k I)/(\lambda_i-\lambda_k)$ express $W_{ij}=\operatorname{tr}(\Pi_iP\Pi_jP)$ in the roots and mixed moments, giving an analytic extension of $W_{ij}$. For each pair outside the forest, subtract its Taylor polynomial through order two at zero, divide by $X^2$ and add back the known affine second-order coefficient. The result equals $W_{ij}/X^2$ on genuine Gram matrices and extends analytically through $X=0$.
+
+Applying the inverse of the limiting affine map to the combined readings gives $g\mapsto g+R_X(g)$. Analyticity and compactness give $\sup_g\|D R_X(g)\|\to0$ on the box. Take this bound below $1/2$ and integrate along line segments in the box. The distance between any two Gram vectors is at most twice the distance between their transformed readings. Thus a single background gives global identification, including midpoint degeneracies and threshold collisions. At zero background, the mass spectrum and all threshold weights depend only on the fixed bare masses, squared slopes and edge moduli. The relative phase of two intermediate fields can still vary, so one positive background is minimal. This error bound applies after extracting and normalizing the mass and threshold data. In the raw data, recovery uses the $X^2$ scale of the weights outside the forest and the $X^4$ scale of the characteristic polynomial residues.
+
+**Equal bare masses with distinct slopes.** Allow intermediate fields to share a bare squared mass and require distinct slopes $s_i=P_{ii}$ within each equal-mass group. The two hub bare squared masses are distinct from each other and from the intermediates. If every intermediate pair satisfies $d_i+d_j\ne2d_a,2d_b$, the masses and threshold weights at any one sufficiently small positive background still determine the full phase Gram matrix.
+
+Fix an intermediate mass group with bare squared mass $d$ and multiplicity $r$. Substitute $z=d+Xt$ in the characteristic polynomial and divide by $X^r$. The determinant expansion gives an analytic function. At $X=0$ it is a nonzero constant times $\prod_{d_i=d}(t-s_i)$. A term with a transposition has at least one extra factor of $X$. A phase-dependent four-cycle has at least two. This holds on the entire box of independent Gram entries. The distinct slopes and compactness of the box give uniformly analytic branches with $\lambda_i=d_i+Xs_i+O(X^2)$. The positive-background spectrum is simple, so the threshold weights still follow by processing each group of coincident thresholds.
+
+For two fields $i,j$ in the same bare-mass group, let $C_{ij}=\sum_{h=a,b}P_{ih}P_{hj}/(d_i-d_h)$. In the eigenvector equation for $M(X)$, the first-order components outside the group follow from the bare mass gaps. Eliminating those components and dividing the group equation by $X$ gives a first-order matrix $\operatorname{diag}(s_i)+XC+O(X^2)$. The first-order component of $u_i$ along a group member $j$ is therefore $C_{ji}/(s_i-s_j)$. In $\langle u_i,P u_j\rangle$, the components outside the group contribute $2XC_{ij}$, and the rotation within the group contributes $-XC_{ij}$. The resulting first-order coefficient is $C_{ij}$. Pairs with different bare masses retain the coefficient $\sum_h B_hP_{ih}P_{hj}$. Use $B_h=1/(d_i-d_h)$ for equal-mass pairs. In both cases the limit of $W_{ij}/X^2$ is the known squared terms plus $2B_aB_bg_{ij}$, and the assumptions make all these multipliers nonzero.
+
+The spectral projector denominators now have zeros at $X=0$. Within each group, however, the root differences divided by $X$ tend to nonzero slope gaps. Thus $W_{ij}$ has a representation $N_{ij}(X,g)/X^k$ with numerator analytic on the Gram box. One can take $k$ to be the sum of the multiplicities of the groups containing $i,j$, minus two. On genuine Gram matrices the Taylor coefficients of $N_{ij}$ below degree $k+2$ vanish and the coefficient of degree $k+2$ is the affine expression above. Subtract the full Taylor polynomial through that degree, divide by $X^{k+2}$ and add back the affine expression. This extends the normalized weights analytically with an invertible diagonal linear part at zero. The same derivative estimate on the box gives global uniqueness.
+
+For example, take hub squared masses $2,11$, intermediate squared masses $5,5,8$, and slopes $-1,2$ on the first two intermediate fields. Use unit edge moduli and $w=(1,\mathrm i,(3+4\mathrm i)/5)$. The three normalized weight limits are $5/36,1/5,1/10$ in pair order $(1,2),(1,3),(2,3)$. The two branches starting at $5$ separate at positive background because their slopes differ.
+
+**A common mass and slope for all intermediates.** Suppose all $n\ge2$ intermediates share a bare squared mass $d$ and slope $s$. With fixed edge moduli, the phase information in the mass spectra and two-particle densities reduces to $|\sum_i w_i|$. Let $L$ be the $2\times n$ hub-to-intermediate coupling block and write $A=\sum_i|P_{ai}|^2$, $B=\sum_i|P_{bi}|^2$, and $C=\sum_i w_i$. Set $z_0=z-d-Xs$ and $z_h=z-d_h-XP_{hh}$. The Schur complement of the intermediate block gives
+$$
+\det(zI-M)=z_0^{n-2}
+\left[(z_0z_a-X^2A)(z_0z_b-X^2B)-X^4|C|^2\right].
+$$
+The mass spectrum at any nonzero background already determines $|C|^2$. For two candidates with the same $|C|$, rephase the hubs until their row Gram matrices $LL^\ast$ agree. The isometry sending the two rows of one block to the corresponding rows of the other extends to a unitary on the intermediate space. It preserves the common bare mass and slope and, together with the hub phases, simultaneously conjugates $M(X)$ and $P$. Hence the two-particle densities agree at all positive-definite backgrounds. This includes repeated eigenvalues because the weight summed over any fixed pair of masses is a trace with their spectral projectors.
+
+For four intermediates with unit edge moduli, take the two phase vectors $(1,-1,\mathrm i,-\mathrm i)$ and $(1,-1,(3+4\mathrm i)/5,-(3+4\mathrm i)/5)$. Both give $C=0$, so all mass and threshold spectra agree. The four cross-pair Gram entries vanish for the first vector and equal $\pm3/5$ for the second. No relabelling of the intermediate fields identifies the two Gram matrices.
+
+**Identifying multiple intermediate groups from mass spectra.** Divide the $n$ intermediate fields into $k$ groups with common bare squared mass and slope within each group. Let $m_i$ be the multiplicity of group $i$, write $q_i=z-d_i-Xs_i$, and set $C_i=\sum_{j\in i}w_j$. Suppose no three of the homogeneous lines $z-s_iX-d_it=0$ meet at a point. The mass spectra at any $\max(1,k-1)$ distinct nonzero backgrounds where the group diagonal values are distinct then determine the real Gram matrix $G_{ij}=\Re(C_i\bar C_j)$ of the group sums.
+
+Let $L_i$ be the hub coupling block for group $i$. The edge moduli give the diagonal entries $A_i,B_i$ of its row Gram matrix, and the off-diagonal entry is $C_i$. The Schur complement of all intermediate blocks gives
+$$
+\frac{\det(zI-M)}{\prod_i q_i^{m_i}}
+=\left(z_a-X^2\sum_i\frac{A_i}{q_i}\right)
+ \left(z_b-X^2\sum_i\frac{B_i}{q_i}\right)
+ -X^4\left(\sum_i\frac{C_i}{q_i}\right)\left(\sum_i\frac{\bar C_i}{q_i}\right).
+$$
+At any sampled background, subtract the normalized characteristic polynomial from the fixed part and divide by $X^4$. The coefficients of the double poles give $G_{ii}$. Remove those terms and multiply by $\prod_iq_i$ to get
+$$
+F(z,X)=2\sum_{i<j}G_{ij}\prod_{\ell\ne i,j}q_\ell .
+$$
+This bivariate polynomial has total degree at most $k-2$. For $k\ge2$, interpolate each coefficient from the $k-1$ background slices. Homogenize $F$ to degree $k-2$ and evaluate it at the intersection of homogeneous lines $i,j$. Every other summand contains a zero factor, and the product in the surviving summand is nonzero. The value therefore gives $G_{ij}$. The homogeneous intersection also covers a parallel pair of affine lines, provided no third line meets them at that point.
+
+A real Gram matrix determines the group sums up to common phase or complex conjugation. After applying the corresponding hub phases and possible conjugation, the row Gram matrices agree group by group. Unitary maps on the groups preserve the bare masses and slopes and simultaneously match $P$ and $M(X)$. The measured mass spectra thus determine the two-particle densities at all positive-definite backgrounds. Labelled Gram entries within a group can still have the degeneracy exhibited above.
+
+**The linear kernel at concurrent spectral lines.** When three or more lines meet, the kernel of the mass readout on real symmetric off-diagonal entries can be computed separately at each intersection. A point on $r$ lines contributes $\binom{r-1}{2}$ dimensions. This dimension counts linear freedom in the readout. Physical Gram matrices still require positive semidefiniteness and rank at most two.
+
+Choose an affine chart in which all intersections are finite and all spectral lines have distinct slopes $\rho_i$. Choose the line at infinity away from the finite set of intersections, then avoid the finitely many vertical directions. In this chart write each homogeneous line factor as $a_i(u-\rho_i v-\eta_i)$. To test whether the homogenized polynomial difference $\Delta F$ vanishes, restrict it to each spectral line. If all restrictions vanish, every line factor divides $\Delta F$, and the product of the factors has degree larger than $\deg \Delta F$. On line $i$, divide its restriction by the other line factors. This gives a proper rational function of $v$ whose poles occur at the intersections on that line. At an intersection $p$, the residue vanishes exactly when
+$$
+\sum_{\substack{j\ne i\\p\in \ell_j}}
+     \frac{\Delta G_{ij}}{a_i a_j(\rho_i-\rho_j)}=0 .
+$$
+Each summand is antisymmetric in $i,j$. Each pair of lines meets at exactly one point, so these equations decouple by intersection. At a point on $r$ lines, they say that the antisymmetric edge flow on the complete graph has zero sum at each vertex. Choose arbitrary values on the edges outside a spanning tree. Successively balancing the leaves determines all tree edges, and the last balance follows from zero total flow. This gives $\binom r2-(r-1)=\binom{r-1}{2}$ free entries.
+
+Take three intermediates with unit edge moduli, the same bare squared mass and slopes $0,1,2$. The phase vectors $(1,\mathrm i,-1)$ and $(1,-1,1)$ give the same Gram diagonal and off-diagonal difference $\Delta G_{12},\Delta G_{13},\Delta G_{23}=(-1,2,-1)$. Since $-q_3+2q_2-q_1=0$, the mass spectra agree at every background. If the two hub squared masses are distinct and differ from the common intermediate mass, the equal-mass, distinct-slope argument still distinguishes these phases using threshold weights at one small positive background.
+
+**Recovering rank-two phases from ordinary intersections.** Concurrent spectral lines can still give unique physical Gram data. Remove the groups with $G_{ii}=0$, whose entire rows vanish. Join two remaining groups $i,j$ when their spectral lines meet at a point on only those two lines. Evaluating the polynomial there gives $G_{ij}$. If this graph has at least three vertices and is two-vertex-connected, these entries and the known diagonal determine the full real Gram matrix for almost every phase configuration.
+
+Write $C_i=|C_i|e^{\mathrm i\theta_i}$. A normalized reading on an edge is $\cos(\theta_j-\theta_i)$, so any candidate $\phi$ with the same readings has $\phi_j-\phi_i\equiv\sigma_{ij}(\theta_j-\theta_i)\pmod{2\pi}$ with $\sigma_{ij}=\pm1$. The same sign applies in either orientation of the edge. Sum around a simple cycle. If the signs vary around that cycle, the sum gives a nontrivial integer linear congruence on the phases, since each vertex coefficient is the incoming sign minus the outgoing sign. There are finitely many cycles and sign patterns, so their exceptional phase sets have measure zero. On the complement, the signs are constant along each cycle. Any two edges of a two-vertex-connected graph lie on a common simple cycle. Subdivide both edges and take the union of two internally vertex-disjoint paths between the new vertices. It follows that the signs agree on the whole graph, so connectivity gives $\phi_i\equiv\theta_i+\gamma$ or $\phi_i\equiv-\theta_i+\gamma$. Both give the same real Gram matrix.
+
+For example, take five spectral lines with one triple intersection and all other intersections ordinary. The graph has all six edges from the three concurrent lines to the two outside lines, and the edge between the outside lines. It is two-vertex-connected. The one-dimensional linear kernel of the mass readout therefore still permits recovery of the physical Gram matrix for almost every phase configuration.
+
+**Error bound for ordinary-intersection readings.** On the two-vertex-connected graph above, let $s=\min_{ij}|\sin(\theta_j-\theta_i)|>0$ over the edges and let $L$ be the longest simple cycle length. For each simple cycle and each nonconstant sign pattern, take the distance from the signed sum of true phase differences to $2\pi\mathbb Z$. Let $\gamma>0$ be the minimum of those distances. If a candidate's normalized edge readings differ from the true readings by at most $\varepsilon\le\min(s^2/4,\gamma s/(4L))$, its normalized Gram entry for any pair differs by at most $2(k-1)\varepsilon/s$, where $k$ is the number of groups left after removing the zero group sums.
+
+Between the two cosines on an edge, the denominator in the derivative of arccos is at least $s/\sqrt{2}$, since $1-u^2\ge s^2-2\varepsilon$. One can therefore choose a sign so that the candidate phase difference is within $2\varepsilon/s$ of the signed true difference modulo $2\pi$. Around a cycle the error is at most $2L\varepsilon/s\le\gamma/2$, so the signs must still agree on that cycle. Two-vertex connectivity forces one sign across the graph. A simple path between any two vertices uses at most $k-1$ edges. Summing the phase errors along that path and using the unit Lipschitz constant of cosine gives the Gram bound. Here $\varepsilon$ is the error in the edge readings after extraction from the spectral polynomial and normalization.
+
 ## Four-point certificates for near-minimizing cutoff measures {#sec-ou-appa-cutoff-contact}
 
 The four-point certificate also constrains measures whose total variation approaches the infimum. **Hand derivation.** Keep the five moments fixed. Write $\mu_*$ for the closed-interval minimizer, $T_0$ for its total variation, $S$ for the four contact points, and $F_0$ for the dual function. Let $\varepsilon=\|\mu\|_{\mathrm{TV}}-T_0$ and $d(x)=\operatorname{dist}(x,S)$. If the interior contacts have nonzero quadratic curvature and the endpoint gaps grow linearly inward, Taylor expansion near the contacts and strict separation on the rest of the compact interval give $1-|F_0(x)|\ge\kappa d(x)^2$ for some $\kappa>0$. The two measures have the same five moments, so $\int F_0\,d\mu=T_0$ and
@@ -582,6 +690,58 @@ The strict interior requires exactly five finite masses. Put $d\gamma=d\sigma/(s
 These four positive nodes also give the sharp lower bound $8+\lambda_{\max}(K,H)$ on the highest mass square. Support in $s\le R$ implies $RH-K\succeq0$, and the constructed spectrum attains equality. For $B=49/303760000$ and $720S=7/23288985500000$, the bound is approximately $14.0457385306358$. If the bare measurement includes arbitrary positive semidefinite weight at infinity, four finite masses suffice throughout $B_\mathrm{tot}\ge0$, $0\le S\le U(B_\mathrm{tot})$. Use the upper-boundary finite spectrum giving $S$ and assign the remaining bare weight to the endpoint. At $S=0$ the finite spectrum is the central one. Certifying a fifth mass therefore depends on whether the measurement resolves the finite part of the bare weight. The readings here are exact and synthetic. [Rational certificates for the feasible region and generalized eigenvalue](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7255440574)
 
 A fixed-period reading of the six-pole synthetic center requires at least seven transfer levels. At exactly seven levels, doubling the period with the same transfer matrix and sources recovers the six transition pairs. The thermal-trace formula, measurement counts, and error bounds appear in [Identification and Error Bounds for Finite-Temperature Transfer Spectra](appendix-a-transfer-spectrum.md#sec-ou-appa-transfer-spectrum).
+
+## Binary diagonal probes for coordinate ports {#sec-ou-appa-binary-diagonal-probes}
+
+**Finite precision for binary diagonal probes.** In the coordinate-port model, suppose the positive Gaussian kernel satisfies $mI\preceq K\preceq MI$. Choose a shortest nonzero hopping path $P$ between the ports $s,t$. It has $d$ edges with product of magnitudes $p$. The complement $Q$ has size $k=n-d-1$. Allow a shift of zero or $\lambda>0$ on each nonport diagonal. For $T\subseteq Q$, set $A_T=K+\lambda\sum_{j\in T}E_{jj}$. Then
+
+$$
+\max_{T\subseteq Q}|(A_T^{-1})_{st}|
+\ge\frac{p}{M^{d+1}}\left(\frac{\lambda}{2M+\lambda}\right)^k .
+$$
+
+The cofactor $\det(A_T)(A_T^{-1})_{st}$ is multiaffine in the shifts. Its mixed difference over $Q$ fixes every vertex outside the path by a diagonal factor. The marked determinant cycle then follows the chordless shortest path, so the mixed difference has magnitude $\lambda^k p$. At each setting, Hadamard’s bound gives $\det(A_T)\le M^{n-|T|}(M+\lambda)^{|T|}$. Summing over subsets gives the bound. Ports in different connected components give zero at every binary setting. The full cube contains the settings used in the bound, so its maximum magnitude distinguishes the two cases with absolute error below half a known signal bound, even when the path is unknown.
+
+With a known path, one can shift only $Q$. Write $A=K_{PP}$, $B=K_{PQ}$, and $C=K_{QQ}-B^*A^{-1}B$, so $C\succeq mI$. The inverse on the path block differs from the isolated chain by the positive semidefinite correction $E=A^{-1}B(C+\lambda I)^{-1}B^*A^{-1}$. The isolated chain has endpoint signal $p/\det A$. An off-diagonal entry of the correction is at most $\|E\|/2$ in magnitude, so this single reading is at least $p/\det A-\|A^{-1}B\|^2/[2(m+\lambda)]$ in magnitude. These bounds assume the Gaussian kernel and independent diagonal controls. Deriving the kernel and controls from the full action remains open.
+
+**Exact probe count for long paths.** Suppose $n\ge4$ and any connection between the coordinate ports has graph distance at least $n-2$. For a fixed shift $\lambda>0$, the worst-case deterministic query count, including adaptive queries, is $1+\lceil\log_2(n-1)\rceil$ in the class of positive definite kernels. Use the unshifted setting and, for each bit, shift the nonports whose distinct nonzero binary labels have that bit set. If the distance is $n-2$, the cofactor is affine in the shift bits. A shortest path omits one vertex, and after deleting it the retained path is chordless, so the corresponding coefficient is a single hop product multiplied by $\lambda$. Relative to a fixed shortest path, the omitted vertex can replace only the vertex in its own distance layer. At most two coefficients are nonzero, so some tested bit isolates one coefficient. At distance $n-1$ the unshifted cofactor already gives the whole path product. If all nonzero hops have magnitude at least $\kappa$, let $h$ be the largest number of coordinates shifted by one bit setting. The largest true reading is at least
+
+$$
+L=\min\left\{\frac{\lambda\kappa^{n-2}}{M^n+M^{n-h}(M+\lambda)^h},
+\frac{\kappa^{n-1}}{M^n}\right\}.
+$$
+
+This follows by bounding both determinants in the coefficient difference by their diagonal products. The largest observed magnitude distinguishes connection from disconnection at threshold $L/2$ when each reading has absolute error below $L/2$.
+
+For the lower bound, follow the transcript where every reading is zero. Each nonport has a binary history, which must be nonconstant and distinct from all other histories up to complement. To see this, take two intermediate vertices $i,j$ between $s$ and a vertex $z$, then a chain of unit hops from $z$ through the remaining vertices to $t$. For $n=4$ take $z=t$. Put $D=20+4\lambda$ on the diagonal. Let $U=(U_i,U_j)$ and $V=(V_i,V_j)$ be the two rows of hops to $s$ and $z$, and let $e$ be the hop between $i,j$. Eliminating $i,j$ gives an effective $s,z$ hop whose vanishing is equivalent to the numerator identity
+
+$$
+U_i V_i(D+\lambda x_j)+U_j V_j(D+\lambda x_i)
+-e(U_i V_j+U_j V_i)=0.
+$$
+
+Identical histories give this identity with $U=(1,-1)$, $V=(1,1)$ and $e=0$. Complementary histories give it with $U=(1,2)$, $V=(1,1/2)$ and $e=(2D+\lambda)/(5/2)$. A constant $x_j=c$ gives it with $U=(1,2)$, $V=(1,0)$ and $e=(D+\lambda c)/2$. Each kernel satisfies $I\preceq K\preceq2DI$ by row-sum bounds, has a path of length $n-2$, and yields the same zero transcript as $DI$. Thus $q$ readings allow at most $2^{q-1}-1$ usable histories. The derivation concerns the coordinate model with independently controlled diagonal shifts.
+
+**Probes when a shortest path omits at most $r$ vertices.** Fix a positive integer $r$ and assume the connected distance is $d\ge n-1-r$. Put $k=n-1-d$ in the connected case. The cofactor $F(x)=\det A(x)(A(x)^{-1})_{st}$ uses at most $2k$ shift bits. To see this, fix a shortest path. Every simple path crosses each distance layer from zero to $d$, so each vertex in a singleton layer lies on every path. The only shift bits that can occur in the cofactor come from the $k$ vertices outside the chosen path and the at most $k$ vertices on it with another vertex in the same layer. The path term on a shortest path's omitted set $Q$ contributes the single coefficient of $\prod_{i\in Q}x_i$. Chordlessness gives its magnitude at least $\lambda^k\kappa^d$.
+
+Use a binary covering array of strength $q=\min(2r,n-2)$, meaning that its rows realize every pattern on every $q$ columns. There are $A=2^q\binom{n-2}{q}$ requirements, and a uniform random row covers each with probability $2^{-q}$. The union bound gives $1+\lfloor\log(A)/[-\log(1-2^{-q})]\rfloor$ rows. Choosing each bit to maximize conditional expected coverage also constructs such an array in polynomial time for fixed $r$. On the at most $2k$ relevant columns the rows realize the mixed difference over $Q$, with the other relevant bits set to zero. This difference extracts the coefficient despite row-dependent shifts in the remaining columns. The determinant bound $(M+\lambda)^n$ gives the connected signal floor
+
+$$
+\min_{0\le k\le\min(r,n-2)}
+\frac{\lambda^k\kappa^{n-1-k}}{2^k(M+\lambda)^n}.
+$$
+
+The same half-signal threshold works with the corresponding absolute error bound. For fixed $r$, this uses $O_r(\log n)$ settings. The preceding long-path examples require logarithmically many readings even with exact deterministic adaptive queries.
+
+The dependence on $r$ can be improved by permitting partial coverage. For every assignment of the relevant bits outside the shortest path's omitted set $Q$, the mixed difference over $Q$ extracts the same top-degree coefficient. Each such fiber has at least one reading above the same signal floor. On $q$ columns this gives at least $H=2^{q-r}$ patterns with the required signal. It suffices to miss fewer than $H$ patterns on each $q$-set. A uniform random row hits any $H$ fixed patterns on those columns with probability $2^{-r}$. The union bound and conditional expectations yield
+
+$$
+1+\left\lfloor\frac{\log\binom{n-2}{q}+\log\binom{2^q}{H}}{-\log(1-2^{-r})}\right\rfloor
+$$
+
+preselected settings. For the complementary lower estimate, suppose $n\ge3r+1$. Any matching of $r$ pairs of nonports can be arranged into a chain of diamonds with opposite signs on the left hops of each pair, with both right hops set to one and all diagonals equal to six. The port distance is $n-1-r$ and $2I\preceq K\preceq10I$. Eliminating each pair gives a chain hop proportional to the difference of the two shifted inverse diagonals. A row gives a nonzero reading exactly if it separates every pair of the matching.
+
+On the all-zero transcript, take a uniformly random matching of $r-1$ pairs among the $N=n-2$ nonports. A fixed binary row separates every pair with probability at most $2^{1-r}\exp((r-1)/(N-2r+3))$. This follows by counting the ordered pairs across its two bit classes and maximizing their product at an equal split. Some matching is separated by at most this fraction of the algorithm's rows. On just these rows all $N-2r+2$ unused labels must have distinct histories, since equal histories give a final cancelling pair. The resulting adaptive lower bound is $2^{r-1}\exp(-(r-1)/(N-2r+3))\lceil\log_2(N-2r+2)\rceil$ readings.
 
 ## A wall-site source on the nineteen-site Gaussian shell {#sec-ou-appa-gaussian-wall-source}
 
