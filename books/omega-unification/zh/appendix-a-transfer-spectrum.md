@@ -194,6 +194,39 @@ $$
 
 若改读 $(1,5,29)$ 一站的整条虚时间复路径，同一两背景可用归一化 Fourier 模态 $0,1,2,3,4$。时间平移使相干连通矩只出现在总频率相同的两对之间。写 $r_{n,h}=[(H+(2\pi n/\beta)^2I)^{-1}]_{ih}$，其中 $i$ 是观测站，则对应的负响应为 $4r_{a,h}r_{b,h}\overline{r_{c,h}r_{d,h}}/\beta^3$，其中 $a+b=c+d$。仅取相同频率对的功率读数时，两个循环像站的响应列相等。保留同一总频率块中不同配对间的相干矩后，$29$ 个实读数的耦合块满列秩，最小奇异值在两例仅约为 $6.36\times10^{-19}$ 和 $1.80\times10^{-19}$。任选四个互异频率只有十个配对对角元。等和关系只能来自两个内频之一作为中点，或最外一对与中间一对等和，所以至多有三个复交叉元，合计至多十六个额外实读数。这些站数与频率数下界限定在相应的平衡连通四阶观测方案，矩由热系综给出。[单站频域响应与完整秩证书](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259730158)
 
+## 局部质量下的静态及全频交换 {#sec-ou-appa-local-mass-exchange}
+
+取第 $11431$ 个正零点的十九站荷五磁拉普拉斯 $H\succ0$，用零基编号取 $p=e_{14}$、$u=e_0+e_3+e_4$。局部质量 $\Delta\succeq0$ 只在所选站集 $S$ 的行列上有支撑，可含非对角元。连续时间二次作用给出交换 $F_\Delta(x)=p^*(H+\Delta+xI)^{-1}u$，其中 $x$ 是欧氏频率的平方。固定任意有限正逆温时，Matsubara 频率给出无穷多个互异的 $x$。由于 $F_\Delta$ 是有理函数，该序列上全为零即等价于 $F_\Delta\equiv0$。
+
+静态最小支撑为二。写 $R=H^{-1}$、$B=R_{SS}$、$g=p^*Ru$、$a=B^{-1/2}(Rp)_S$、$b=B^{-1/2}(Ru)_S$。Schur 消元给出 $F_\Delta(0)=g-a^*Db$，其中有限半正定质量恰对应 $0\preceq D\prec I$，反演式为 $\Delta_S=B^{-1/2}[(I-D)^{-1}-I]B^{-1/2}$。在 $a,b$ 线性独立时，$a^*Db$ 的取值是焦点为 $0,a^*b$、长轴全长 $\|a\|\|b\|$ 的椭圆内部。沿任一复平面方向取支撑值，等于相应秩至多二的厄米矩阵的正本征值之和。区间证书判定在 $171$ 个二站支撑中，恰有含极点的 $18$ 个可行。只动极点时交换仅乘一个严格正的因子。任何其余单站都可纳入一组已排除的二站支撑。排除极点时，四站才够，且必须包含完整的源轨道 $\{0,3,4\}$。[椭圆判据、退化边界与矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259837043)
+
+全频情形的 $x^{-2}$ 系数为 $-p^*(H+\Delta)u$。由于 $p^*Hu=-3$，支撑必须同时命中极点和源轨道。令 $X=(H+xI)^{-1}$、$g_x=p^*Xu$，在 $g_x\ne0$ 的检验节点定义 $D_x=X_{SS}-(Xu)_S(p^*X)_S/g_x$。矩阵行列式引理给出
+
+$$
+\frac{F_\Delta(x)}{g_x}
+=\frac{\det(I+\Delta_S D_x)}{\det(I+\Delta_S X_{SS})}.
+$$
+
+$D_x$ 的极点行恒为零。对任一含极点的三站支撑，Cauchy–Binet 将分子展开为常数 $1$ 加上非零两行的子式的固定线性组合。在只含一个源站的 $45$ 组上，用 $x=0,\ldots,9$ 验出常数和九个子式的评价矩阵可逆。另三组含两个源站，三重轮换使它们等价，循环块把所需函数数目降到七，在 $x=0,\ldots,6$ 上仍验出可逆。故分子的常数项无法被同一份质量消去。小于三站的支撑包含于三站支撑中，同样被排除。四站 $\{14,0,3,4\}$ 的循环特征标基也给出八个线性独立的评价列，排除了这组支撑。[三站的子式检验](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259956776) · [四站的循环块检验](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260138148)
+
+七站构造取 $I=\{0,1,2,3,9,13\}$，另取极点 $14$，其余站记作 $T$。令 $\Lambda=\operatorname{diag}(13,17,49)$。找三列相互正交的 $V$，极点行取零，并令 $u^*V=0$，且
+
+$$
+(HV)_T=V_T\Lambda,\qquad V_T\mathbf1=(Hp)_T .
+$$
+
+第一式固定每列的外部延拓，第二式匹配极点原有的外部耦合。消去线性条件后，三个内积的实部和虚部给出六个实方程。区间压缩映射在给定有理中心附近证明真根存在。取 $X_I=V_I$、$K=(V\Lambda-HV)_I$、$Y=X_I^*K$。正交条件使 $Y$ 厄米，三个顺序主子式为正。令
+
+$$
+E=KY^{-1}K^*+I_6-X_I(X_I^*X_I)^{-1}X_I^*,\qquad
+r=(V\mathbf1-Hp)_I,\qquad
+\Delta_{I\cup\{14\}}=\begin{pmatrix}E&r\\r^*&1+r^*E^{-1}r\end{pmatrix}.
+$$
+
+$E X_I=K$，且 $E\succ0$，因为投影余项在 $\operatorname{ran}X_I$ 的正交补上为正，而 $K^*X_I=Y$ 可逆。最后的极点主元经 Schur 消元得到 $1$，故增量在七站上正定。于是 $(H+\Delta)p$ 落在 $\operatorname{span}(p,V)$，而 $(H+\Delta)V=V\Lambda+p(V\mathbf1)^*V$。该空间对厄米核不变且与 $u$ 正交，所以一份局部质量就能使全频交换恒为零。上述下界与构造把最小全频支撑限制在 $[4,7]$。[七站构造与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260138148) · [《OMEGA 数学》第 12.3 节的舒尔正性](https://github.com/the-omega-institute/trureturing-books/blob/caec051cd203c35c509501348c144ebdd8411b47/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#sec-ch12-lagrange-schur-positivity)
+
+若允许 $H$ 的全部独立厄米坐标各在原值两侧变化 $10^{-12}$，区间压缩映射仍在同一组七站上给出构造，质量可随 $H$ 变化。在这个全维盒的开稠密、满测度子集中，七站也是必要的。由无穷远展开，全频交换为零的扰动后核必须有一个含 $p$ 且正交于 $u$ 的约化子空间。设其维数为 $k$。选子空间和两个厄米块的实维数至多为 $2(k-1)(18-k)+k^2+(19-k)^2=19^2-36$。含极点的 $m$ 站质量至多再增加 $m^2-1$ 个自由度，因为极点的对角增量可以转入扰动后核而不改变约化子空间。不含极点的支撑则须满足 $p^*Hu=0$。因此 $m\le6$ 的原核合在一起仍处于正余维半代数集合，其闭包亦无内点。这一维数论证针对全维厄米扰动，原壳与只改变磁相位的族仍须分别判断。[全维邻域的书面推导与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260191169)
+
 ## 十九站四次作用的静态源标定 {#sec-ou-appa-quartic-static-exchange}
 
 在第 $11431$ 个正零点处取电荷为五的十九站磁拉普拉斯 $H$。用复标量场 $\phi_n\in\mathbb C^{19}$，取固定时间步长 $h=1/4$ 和周期 $\phi_N=\phi_0$。给每站加入相同强度的四次势，作用为
