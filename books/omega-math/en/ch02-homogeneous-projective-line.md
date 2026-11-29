@@ -80,6 +80,22 @@ under `Omega.IntRatio.Equivalent`.
 Since $k \neq 0$, its squared magnitude $K := \lvert k\rvert^2 \in \mathbb{N}$ is strictly nonzero. Signed squaring satisfies $(kq)^2 = q^2 \cdot K$ and $\operatorname{normSq}(kp, kq) = \operatorname{normSq}(p, q) \cdot K$. Both numerator and denominator are scaled by the strictly positive natural factor $K$: if $\operatorname{normSq}(p, q) = 0$, both sides remain `undefined`; otherwise cross-multiplication cancels $K$ identically, establishing `Omega.IntRatio.Equivalent`. The full proof is checked by the Lean kernel.
 :::
 
+**The closest reading lies to the left at even state horizons (hand derivation)**
+
+Let the state horizon $M\ge4$ be even and put $k=M-1$. Compare the two largest slopes strictly below $1$, namely $(k-1)/k$ and $k/(k+1)$, using fidelities against $[0:1]$ and $[1:1]$. Each reported coordinate is independently a reduced fraction in $[0,1]$ with denominator at most $N$. Both error intervals include their endpoints.
+
+Write $A=k^2+(k-1)^2$, $B=k^2+(k+1)^2$, $D=AB=4k^4+1$, $Q=2D$, $p=D+4k^3$ and $h=2k^2-1$. The first fidelities, $k^2/A$ and $(k+1)^2/B$, have midpoint $p/Q$ and half-gap $h/Q$. The larger first-coordinate error at a reading $r$ is $h/Q+|r-p/Q|$.
+
+Since $k$ is odd, $pk=(k+1)D-1\equiv-1\pmod Q$. Set $b_-=Q-k$ and $b_+=k$. Then $a_\pm=(pb_\pm\pm1)/Q$ are integers. The resulting fractions bracket the midpoint and satisfy $a_+b_--a_-b_+=1$. If $c/d$ lies strictly between them, the integers $b_-c-a_-d$ and $a_+d-b_+c$ are at least one, so
+
+$$
+d=b_+(b_-c-a_-d)+b_-(a_+d-b_+c)\ge b_-+b_+=Q.
+$$
+
+At $N=Q-1$ the endpoints are the nearest permitted readings on either side, at distances $1/(Qb_-)$ and $1/(Qb_+)$ from the midpoint. The left endpoint has the larger denominator and is therefore closer. The second reading can be $1-1/(2h)$, with denominator $2h\le N$. Since $A<h<B$, it lies between the two centers $1-1/(2A)$ and $1-1/(2B)$, and its error is at most $4k/Q<h/Q$.
+
+The first shared radius is therefore $h/Q+1/[Q(Q-k)]$. For instance, at $M=4$ and $N=649$, radius $17/650$ still distinguishes $2/3$ from $3/4$. At $220/8411$ the shared report $(431/647,33/34)$ first becomes possible.
+
 ## 2.2 Complementary Conservation, the Rational Cayley Circle, and the Three Causal Anchors {#sec-ch02-anchors-and-cayley}
 
 In classical trigonometry, the Pythagorean identity $\cos^2\theta + \sin^2\theta = 1$ sits downstream of $\pi$, radian measure, and infinite power series. On $\mathbb{QP}^1$, complementary conservation collapses to adding two integer squares over a shared positive denominator—zero angles, zero radicals, zero axioms:
