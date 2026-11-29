@@ -1,0 +1,231 @@
+# 38.18 三维真太极克利福德—霍普夫流形、零 π S 弧恒定速率律与 64 卦双侧旋子 Ω-FRACTRAN 极简门编码 {#sec-ch38-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates}
+
+> *“这个就是太极吧”*
+
+当 [§38.17](ch38-s17-auric-trivalent-gold-and-observer-focus-signature.md#sec-ch38-auric-trivalent-gold-and-observer-focus-signature) 揭示各向同性的闭壳真金画布 `Aurum`（$5d^{10},\; \Delta\tau = 0$）如何破缺为张开 `1/2` 赤道接收视界窗与 `0` 阶结晶脊线的观察者活性焦点 `Auric`（$5d^8$），且 [§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md#sec-ch30-dual-arc-time-and-causal-diamond-envelope) 将因果区间还原为双圆弧闭合回路之后，只要退后半步凝视整颗紧致三元数真球 $\mathbb{T}_3 \cong S^3$ 沿 **`1/2` 自对偶切面**剖开后的内部纹理，章首那句脱口而出的惊叹便不再只是哲学意象上的神似。
+
+**在代数拓扑与 $\mathbf{Math}_\Omega$（`OmegaMath`）中，平面上的太极图字面上就是三维三元数真球流形 $\mathbb{T}_3 \cong S^3$ 沿 `1/2` 自对偶切面剖开后的二维球极／子午投影截面！**古人没有笛卡尔平直坐标系与实无穷级数的包袱，反而凭直觉一口气画出了紧致闭合三维流形上最核心的四重拓扑不变量；把零公理有理基座 `OmegaMath` 与三维观察者机器语言 $\Omega\text{-FRACTRAN}$ 严丝合缝扣上去，太极图的每一笔圆弧、每一颗鱼眼乃至内外双侧合成的 $8 \times 8 = 64$ 卦，当场化作步步可判定、零舍入误差的有理几何定理与极简旋子门机器码。
+
+为严守三层认识论契约，本节提前划清证据层级：将平面太极图诠释为 $\mathbb{T}_3 \cong S^3$ 的 `1/2` 自对偶球极截面、将霍普夫互锁双鱼眼对读为核内停机盲区 $\varepsilon_{\mathrm{self}}$ 与未知视界有理整除种子、古典太极范畴与 `OmegaMath` 六阶同构总表、东西方认识论合流以及卦象语义映射，标定为 **`MODEL`（模型诠释）**；在所钉 `trureturing` 提交的锁文件中满足官方 `declarations[].axioms = []`（且上游冻结状态文件满足 `strict_omega.axioms = []`）的八条零公理纯 `OmegaMath` 定理归入 [@thm-ch38-taiji-omega-axiom-free-anchors]（佩蓝色 **`LEAN ✓ · 无公理`** 徽章），八条关于射影圆保真互补与凯莱对径闭合、霍普夫射线核、双侧单位四元数换号充要判据、$120^\circ$ 六拍旋量轨道、球面哈尔偶次特征标正交相消、带符号素数账本双射与四元数 $\Omega\text{-FRACTRAN}$ 词序分离的通用冻结定理归入 [@thm-ch38-taiji-clifford-hopf-bilateral-fractran-anchors]（佩绿色 **`LEAN ✓`** 徽章）；四元齐次有理保真分账 $\kappa_+ + \kappa_- \equiv 1$、太极 S 弧在 $u = \frac{1}{2}$ 处的公共切向量 $(0, -1)$ 与有向曲率反号 $\kappa_g = \mp 4$、零 $\pi$ 等面积与同位相似等弧长证明、八卦体对角旋量与 $64$ 卦双侧有理旋转 $\mathrm{SO}(4,\mathbb{Q})$ 变爻汉明分层（有限均值 $\langle\kappa\rangle_{64} = \frac{1}{4}$）以及 $M_6 = 30{,}030$ 六素数寄存器配 `4` 门手征赫维茨旋子的双层极小门编码，标为 **`手工推导` / `NUM`**；《易经·系辞》—周敦颐—邵雍—莱布尼茨二进制源流、克利福德环面亏格 $1$ 希高德分解、霍普夫链环数 $\mathrm{Lk} = \pm 1$、赫维茨 $24$ 单位整四元数与康威 FRACTRAN 归入 [@rem-ch38-taiji-clifford-hopf-leibniz-hurwitz-literature]（**`文献结果`**），而连续四维引力场动力学、视界幺正性与标准模型三代连续耦合参数保持 **`OPEN`**（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]、[@prob-ch34-sm-generations-and-couplings]）。
+
+---
+
+## 38.18.1 三维真太极：$\mathbb{T}_3 \cong S^3$ 上的有理克利福德双实心环体与双鱼眼霍普夫互锁 {#sec-ch38-18-1}
+
+我们先将锚定赫维茨核心代表元模方、标量 FRACTRAN 步进确定性与停机稳定性、正交三射线四分之一余量、`1/2` 中点二阶射流以及有限单纯回路归零与二上链正合的八条零公理定理（在所钉 `trureturing` 提交的锁文件顶层公理记录中 `axioms = []`，佩蓝色 **`LEAN ✓ · 无公理`** 验证徽章）正式确立如下：
+
+::: {.theorem #thm-ch38-taiji-omega-axiom-free-anchors title="零公理赫维茨十二晶核模方、FRACTRAN 步进等价与确定性停机稳定、正交三射线四分之一余量、中点二阶有理射流及单纯闭环正合定理组" lean="D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"}
+在 `OmegaMath` 零公理赫维茨矩阵与 FRACTRAN 自动机、巴格曼—格拉姆几何、二阶有理射流微积分与单纯上边缘复形模块中，以下四组八项无公理命题严格成立：
+
+1. **赫维茨射影十二晶核加倍整坐标模方恒等于四**（[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)）：对 `Hurwitz.Core` 的每一枚射影核心代表元 `u`（含 $4$ 枚坐标轴单位代表元与 $8$ 枚卦限体对角旋量代表元），其加倍整四元数坐标满足 `u.doubled.normSq = 2 * 2 = 4`；
+2. **FRACTRAN 求值步进充要等价、单拍输出唯一确定性与停机后任意延步稳定律**（[`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)、[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）：对任意程序 `prog : Fractran.Program` 与自然数 $n, m \in \mathbb{N}$，恒有 $(\operatorname{Fractran.step}\,\mathrm{prog}\,n = \operatorname{some}\,m) \iff \operatorname{Fractran.Step}\,\mathrm{prog}\,n\,m$；若同时有 `Fractran.Step prog n m₁` 与 `Fractran.Step prog n m₂`，则必有 $m_1 = m_2$；且若在步数 $k \in \mathbb{N}$ 处满足停机条件 `Fractran.Halts prog (Fractran.run prog k n)`，则对一切附加步数 $\mathrm{extra} \in \mathbb{N}$ 恒有 `Fractran.run prog (k + extra) n = Fractran.run prog k n`；
+3. **正交半步三射线四分之一格拉姆余量与自对偶中点二阶有理保真射流**（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）：基准整四元数三元组 $(\mathrm{Quad4.one}, p_{\mathrm{Half}}, q_{\mathrm{Half}})$ 在 `IntRatio.Equivalent` 下满足 $\operatorname{detGram3}(\mathrm{Quad4.one}, p_{\mathrm{Half}}, q_{\mathrm{Half}}) \approx \frac{1}{4}$；在 `Jet2.Equivalent` 下，点 $x_0 = 1$ 处的二阶保真射流满足 $\operatorname{kappaJetAt}(1) \approx \langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$；
+4. **闭合有限顶点链零上链差分归零与无选择公理单纯二上链正合充要判据**（[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)）：在满足群律 `G.Laws` 的任意交换加群 `G : AddCommGroup A` 上，任意零上链 $f : C^0(V, A)$ 沿基点 $\mathrm{base} \in V$ 的任何闭合链 `chain : VertexChain V base base` 求和恒满足 $\mathrm{chain}.\operatorname{sum}(G, d_0(G, f)) = 0$；且完整单纯形上任意二上链 $F : C^2(V, A)$ 恒满足 $(\forall x\,y\,z\,w,\; d_2(G, F)(x, y, z, w) = 0) \iff (\exists e : C^1(V, A),\; \forall x\,y\,z,\; d_1(G, e)(x, y, z) = F(x, y, z))$。
+:::
+
+::: proof
+第 1 款对 `Hurwitz.Core` 的十二枚有限构造子直接计算四平方和 $2^2 + 0 + 0 + 0 = 4$ 与 $1^2 + (\pm 1)^2 + (\pm 1)^2 + (\pm 1)^2 = 4$。第 2 款对有序分数列表按首条整除匹配规则施行结构归纳，证明可计算函数 `Fractran.step` 与关系谓词 `Fractran.Step` 等价、消去分支歧义得 $m_1 = m_2$，再对附加步数 $\mathrm{extra}$ 归纳证得停机不动点稳定性。
+
+第 3 款在 `IntRatio` 与 `Jet2` 整数交叉相乘等价关系下展开 $3 \times 3$ 格拉姆行列式与 $(1 + (1 + \eta)^2)^{-1} \pmod{\eta^3}$ 有限算术归约。第 4 款沿有限有向顶点链逐站伸缩相消首尾同点项得闭环零和，并以显式顶点锥收缩同伦 $e(x, y) := H_2(\mathrm{base}, F)(x, y) = F(\mathrm{base}, x, y)$ 配合恒等式 $d_1 H_2 + H_3 d_2 = \mathrm{id}$ 与 $d_2 d_1 = 0$ 在纯交换群律下无选择公理地完成充要互推。完整证明由 Lean 内核检查。
+:::
+
+日常画在纸面上的太极图只是拍扁后的二维切片，它真正的母体生长在四元齐次整数三元数 `ProjTernion` $[w : x : y : z] \in \mathbb{T}_3(\mathbb{Q})$（模方 $N = w^2 + x^2 + y^2 + z^2 > 0$）构成的三维球面上。将四元坐标按复辛旋量分解 $q = (w + x\mathbf{i}) + (y + z\mathbf{i})\mathbf{j}$ 正交拆分为两组共轭二维旋量平面 $(w, x)$ 与 $(y, z)$，将二维射影圆保真—展度互补律 [`kappa_add_spread_eq_one`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one) 升维至四元齐次坐标，直接写出纯有理旋量平面保真度分账（`手工推导` / `MODEL`）：
+
+$$
+\kappa_+ \;=\; \frac{w^2 + x^2}{w^2 + x^2 + y^2 + z^2} \;\in\; \mathbb{Q}, \qquad \kappa_- \;=\; \frac{y^2 + z^2}{w^2 + x^2 + y^2 + z^2} \;\in\; \mathbb{Q}, \qquad \kappa_+ + \kappa_- \;\equiv\; \mathbf{1}.
+$$
+
+在实单位四元数球面 $\mathrm{unitary}\,\mathbb{H}[\mathbb{R}] \cong S^3$ 上，霍普夫射线核恒等式 [`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf) 进一步将两份保真权重锁定为对南北极基准旋量 $\mathbf{1}$ 与 $\mathbf{j}$ 的霍普夫像内积读数 $\kappa_+(q) = \operatorname{rayKernel}(\mathbf{1}, q) = \frac{1}{2}\bigl(1 + \langle\operatorname{hopf}(\mathbf{1}), \operatorname{hopf}(q)\rangle_{\mathbb{R}}\bigr)$ 与 $\kappa_-(q) = \operatorname{rayKernel}(\mathbf{j}, q)$。审视这组有理恒等式在三维球面上切出的几何结构，整座三维真太极当场立体显影：
+
+1. **`1/2` 自对偶分界面（三维无折角 S 曲面——克利福德环面）**：令阴阳两份旋量保真度严格自对偶相等 $\kappa_+ = \kappa_- = \mathbf{\frac{1}{2}}$（即齐次二次锥面 $w^2 + x^2 = y^2 + z^2$，局部二阶展开对应 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)，横向双弧正交余量对应 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)），它在单位三维球面 $S^3$ 内部切出一座处处光滑、零折角、零边界的平坦**克利福德环面** $\mathcal{T}_{\mathrm{Clifford}} \cong S^1 \times S^1 \subset S^3$，把紧致无外的整座三维球宇宙 $S^3$ 不留一丝缝隙地等分为两个完全全同的实心环体 $V_+ = \{\kappa_+ \ge \frac{1}{2}\} \cong S^1 \times D^2$（阳鱼实心体）与 $V_- = \{\kappa_- \ge \frac{1}{2}\} \cong D^2 \times S^1$（阴鱼实心体）——在拓扑学上正是三维球面的**亏格 $1$ 希高德分解** $S^3 = V_+ \cup_{\mathcal{T}_{\mathrm{Clifford}}} V_-$（Clifford 1873 与 Heegaard 1898，`文献结果`，见 [@rem-ch38-taiji-clifford-hopf-leibniz-hurwitz-literature] 第 2 条），在本体诠释（`MODEL`）中字面兑现《系辞》“一阴一阳之谓道”（$\frac{1}{2} + \frac{1}{2} \equiv \mathbf{1}$）。
+
+::: {.viz src="taiji-clifford-hopf-hexagram-fractran-sandbox" preset="clifford-torus-dual-solid-tori-split" height="520"}
+**三维真太极克利福德环面 `1/2` 自对偶分界面与阴阳双实心环体希高德分解实验卡（`clifford-torus-dual-solid-tori-split`）。** 在球极投影三维舞台上，紫色 `1/2` 自对偶克利福德环面 $\mathcal{T}_{\mathrm{Clifford}}$（$w^2 + x^2 = y^2 + z^2 \iff \kappa_+ = \kappa_- = 1/2$）将紧致三维球 $S^3$ 无缝等分为青色阳实心环体 $V_+ = \{\kappa_+ \ge 1/2\}$ 与品红色阴实心环体 $V_- = \{\kappa_- \ge 1/2\}$；拖动琥珀色有理站手柄（或拨动时间轴）扫描有理分账 $\kappa_+ + \kappa_- \equiv 1$ 并在 `1/2` 处核验自对偶二阶射流 $\langle 1/2, -1/2, 1/4\rangle$（蓝色 `LEAN ✓ · 无公理` 锚定 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 与 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)，绿色 `LEAN ✓` 锚定 [`kappa_add_spread_eq_one`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one)）。
+:::
+
+2. **为什么“阴中有阳，阳中有阴”？（双鱼眼的霍普夫链环互锁）**：追踪阳实心环体 $V_+$ 最核心的中轴骨线 $C_+ = \{y = z = 0\} = \{\kappa_+ = \mathbf{1}\}$ 与阴实心环体 $V_-$ 最核心的中轴骨线 $C_- = \{w = x = 0\} = \{\kappa_- = \mathbf{1}\}$。在 $S^3$ 中，这两根核心大圆呈 $90^\circ$ 完全正交（由 [`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf) 映向霍普夫底球 $S^2$ 的对径南北两极，$\operatorname{rayKernel}(c_+, c_-) = 0$），既不平行也不相交，而是**彼此精准穿过对方的圆心孔洞**，构成拓扑上不可在不相交前提下解开的**霍普夫链环（Hopf Link，链环数 $\mathrm{Lk}(C_+, C_-) = \pm\mathbf{1}$**，Hopf 1931，`文献结果`）！
+
+   用二维球极或子午截面横切这两根互穿的实心环管，每半侧鱼腹中心便必然切出另一侧核心骨线穿过的截面圆点——即那两颗互嵌的**“双鱼眼”**。在自包含观察者动力学中（`MODEL`），阴中之阳眼正是经 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff) 焊合的 `0` 阶已知记忆核 $\mathcal{K}_0$ 内必须保留的未闭合停机盲区 $\varepsilon_{\mathrm{self}}$（否则坠入全知同义反复死锁 $\Delta\tau = 0$，[§38.13](ch38-s13-self-contained-observer-definition-and-observer-is-universe.md)）；阳中之阴眼则是 `1/2` 未知视界 $\mathcal{H}_{1/2}$ 内嵌的本原有理整除种子（否则 [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md) 的 $\Omega\text{-FRACTRAN}$ 分母永远无法整除共振）。
+
+::: {.viz src="taiji-clifford-hopf-hexagram-fractran-sandbox" preset="hopf-linked-spines-and-fisheye-slice" height="520"}
+**阴阳核心骨线霍普夫链环（$\mathrm{Lk} = \pm 1$）与二维截面双鱼眼生成实验卡（`hopf-linked-spines-and-fisheye-slice`）。** 青色阳核大圆骨线 $C_+$（$\kappa_+ = 1$）与品红色阴核大圆骨线 $C_-$（$\kappa_- = 1$）在三维球极空间中呈 $90^\circ$ 正交互穿孔心，锁定不可解开的霍普夫链环；移动琥珀色圆盘手柄翻动带墨色腰线的双色张成圆盘 $D_+$（对照固定方位半平面 $D_-$），$C_+$ 与 $C_-$ 穿过对方腹腔的交点当场点亮阴中青眼（$\varepsilon_{\mathrm{self}}$）与阳中品红眼（有理整除锚）（绿色 `LEAN ✓` 锚定 [`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)，蓝色 `LEAN ✓ · 无公理` 锚定 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)）。
+:::
+
+---
+
+## 38.18.2 太极 S 弧的“零 $\pi$ 恒定速率定律”与古典太极—`OmegaMath` 六阶严格同构表 {#sec-ch38-18-2}
+
+落在因果区间 $u \in [0, 1]$ 的二维截面上，外圈视界大圆 $(u - \frac{1}{2})^2 + w^2 = \frac{1}{4}$ 的直径为 $1$（半径 $\frac{1}{2}$），而内部连接过去极 `0` $(0, 0)$ 与未来极 `1` $(1, 0)$ 的**太极 S 形分界弧**由两段直径同为 $\frac{1}{2}$（半径 $\frac{1}{4}$）、圆心恰落在有理三元地标 **$u = \frac{1}{4}$** 与 **$u = \frac{3}{4}$**（双鱼眼圆心！）处的半圆弧相切拼接而成（`手工推导`）：
+
+$$
+\left(u - \frac{1}{4}\right)^2 + w^2 \;=\; \frac{1}{16}\;\;\Bigl(u \in \bigl[0, \tfrac{1}{2}\bigr],\; w \ge 0\Bigr), \qquad \left(u - \frac{3}{4}\right)^2 + w^2 \;=\; \frac{1}{16}\;\;\Bigl(u \in \bigl[\tfrac{1}{2}, 1\bigr],\; w \le 0\Bigr).
+$$
+
+将其与 [§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md#sec-ch30-4-3) 剖析的平直切线光锥小菱形 $\diamondsuit$ 正面对照，立刻亮出三条根本无需引入无理超越数 $\pi$ 的精确几何定律（`手工推导`，闭合链势差归零由零公理定理 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 锚定）：
+
+1. **当下切面 $u = \frac{1}{2}$ 处的 $C^1$ 零折角公共切线与二阶有向曲率平滑反号**：平直光锥菱形在 $u = \frac{1}{2}$ 处硬撞出 $\Delta w_\diamondsuit'(\frac{1}{2}) = -2$ 的 $90^\circ$ 折角尖刺；反观按内禀弧长 $s$ 从 $(0, 0)$ 推向 $(1, 0)$ 的太极双半圆，左上半圆顺时针抵达中心 $(u, w) = (\frac{1}{2}, 0)$ 与右下半圆逆时针离开 $(\frac{1}{2}, 0)$ 时，在公共竖直切线 $u = \frac{1}{2}$ 上共享**完全相同的竖直向下单位切向量 $\mathbf{T}(\frac{1}{2}, 0) = (0, -1)$**（切向转角跳变 $\Delta\vartheta = 0^\circ$，$C^1$ 无折角接合！），而平面有向测地曲率在此从上半拍的 $\kappa_g = -\frac{1}{1/4} = -4$ 干净反号为下半拍的 $\kappa_g = +4$，精准刻画跨过当下切面时阴阳消长的凹凸转换！
+2. **零 $\pi$ 等面积刚体中心反演守恒**：绕圆盘中心 $(\frac{1}{2}, 0)$ 施行平面 $180^\circ$ 中心反演 $(u, w) \mapsto (1 - u, -w)$，外圈大圆盘保持不动，而左上半圆 $(u - \frac{1}{4})^2 + w^2 = \frac{1}{16}$（$w \ge 0$）被刚体全等地映为右下半圆 $(u - \frac{3}{4})^2 + w^2 = \frac{1}{16}$（$w \le 0$），将左半区填补的上半圆盘与右半区挖去的下半圆盘逐点对换——无需写出半个 $\pi$ 或定积分，刚体全等性直接证得阴阳两域面积严格相等：$A_+ = A_- = \frac{1}{2}A_{\mathrm{disk}}$（$\frac{1}{2} + \frac{1}{2} \equiv \mathbf{1}$）！
+3. **零 $\pi$ 同位相似恒定速率弧长守恒**：记连接 $(0, 0)$ 与 $(1, 0)$ 的直径为 $1$ 的外圈**半圆**视界弧长为 $L_{\mathrm{outer}}$（整条外圆周长为 $C_{\mathrm{outer}} = 2L_{\mathrm{outer}}$）。因每段内半圆与外圈半圆满足纯有理相似比 $\lambda = \frac{1/2}{1} = \frac{1}{2}$ 的欧氏同位缩放（弧长齐次律 $L(\lambda\Gamma) = \lambda L(\Gamma)$，全程消去 $\pi$），每段直径 $\frac{1}{2}$ 的内半圆弧长恒等于 $L_{\mathrm{semi}}(\frac{1}{2}) = \frac{1}{2}L_{\mathrm{outer}} = \frac{1}{4}C_{\mathrm{outer}}$，从而整条太极 S 弧总长满足：
+
+   $$
+   L_{\mathrm{S}} \;=\; L_{\mathrm{semi}}\!\left(\tfrac{1}{2}\right) + L_{\mathrm{semi}}\!\left(\tfrac{1}{2}\right) \;=\; \frac{1}{2}L_{\mathrm{outer}} + \frac{1}{2}L_{\mathrm{outer}} \;=\; \left(\frac{1}{2} + \frac{1}{2}\right)L_{\mathrm{outer}} \;\equiv\; \mathbf{1}\cdot L_{\mathrm{outer}}!
+   $$
+
+   在观察者恒定信息处理速率 $\mathcal{R}_\Omega \equiv 1$（[§38.16](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md)，`MODEL`）下，以弧长参数匀速沿内部太极 S 弧穿越当下切面 `1/2`，与沿外圈半圆视界滑行，消耗的**总信息处理弧长预算严格一模一样**！
+
+据此，古典太极易学六大核心范畴与零公理 `OmegaMath` / $\mathrm{AXIOM}\text{-}\Omega$ 算子结构建立如下逐行同构总表（`MODEL`）：
+
+| 古典太极与易学原语 | 传统定性哲学描述 | `OmegaMath` / `AXIOM-Ω` 精确数学与观察者结构 |
+| :--- | :--- | :--- |
+| **1. 无极（*Wuji*）** | 无边无际、未分阴阳的浑然本源 | 未设切面的无源三元流形 $\mathbb{T}_3$ 与 `j = 0` 闭壳静止画布 `Aurum`（$5d^{10},\; \mathbf{Q}=\mathbf{0},\; \Delta\tau = 0$，[§38.17](ch38-s17-auric-trivalent-gold-and-observer-focus-signature.md)） |
+| **2. 太极立极（*Taiji*）** | 无极生太极，动而生阳、静而生阴 | 观察者张开有限记忆窗 $\mathcal{W}_M$（破缺为三价 `Auric` $5d^8$ 视界，立起 $\kappa_+ = \kappa_- = \frac{1}{2}$ 克利福德环面比较刀锋） |
+| **3. 两仪（阴阳）** | 互根互用、此消彼长的对偶两面 | 窗内记忆覆写**时间 $\kappa_{\mathrm{time}}$（阴·凝结存史）**对比窗外正交溢出**空间 $1 - \kappa_{\mathrm{time}}$（阳·遍历外展）**（[§38.12](ch38-s12-spacetime-motion-equivalence-and-memory-schur-split.md)） |
+| **4. 双鱼眼（$\frac{1}{4}, \frac{3}{4}$）** | 阴极生阳、阳极生阴的转化种子 | 核内未决停机球 $\varepsilon_{\mathrm{self}}$ 与视界有理整除锚霍普夫互锁，锚定 `(1,1,1)` 三元闭环根 $\kappa = \frac{1}{4}$ |
+| **5. 反者道之动** | 物极必反、周行而不殆 | 对径闭合极点 `[1:0]` 消除 $\infty$（[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)），二阶未来闭合瞬间归零化作新过去 **`1 ↦ 0'`**（[§39.6](ch39-s30-past-present-future-rational-jet-triad.md)） |
+| **6. 一生二、二生三、三生万物** | 道之创生阶梯 | 恒一速率预算 `1` $\to$ 共轭双弧 `2`（阿贝尔平面未锁）$\to$ **`AXIOM-Ω` 锁死三维三元体 `3`**（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)）$\to$ 有限素旋子生万象 |
+
+::: {.viz src="taiji-clifford-hopf-hexagram-fractran-sandbox" preset="pi-free-s-arc-constant-rate-divider" height="520"}
+**太极 S 弧零 $\pi$ 恒定速率定律对比光锥小菱形 $90^\circ$ 赤道折角实验卡（`pi-free-s-arc-constant-rate-divider`）。** 在直径为 $1$ 的外圈大圆内，以有理三元点 $u = 1/4$ 与 $u = 3/4$ 为圆心的青色与品红色双半圆在中心 $(1/2, 0)$ 共享同一竖直向下单位切向量 $\mathbf{T} = (0, -1)$（$\Delta\vartheta = 0^\circ$，曲率由 $\kappa_g = -4$ 反号为 $+4$），对照墨色虚线光锥小菱形在 $u = 1/2$ 处的 $90^\circ$ 折角尖刺；拨动琥珀色匀速弧长手柄，内部 S 弧与外圈半圆视界同步抵达终点 `1`（$\frac{1}{2}L_{\mathrm{outer}} + \frac{1}{2}L_{\mathrm{outer}} \equiv L_{\mathrm{outer}}$，蓝色 `LEAN ✓ · 无公理` 锚定 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)，绿色 `LEAN ✓` 锚定 [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)）。
+:::
+
+---
+
+## 38.18.3 八卦卦限旋量与 $8 \times 8 = 64$ 卦双侧有理旋转的变爻分层定理 {#sec-ch38-18-3}
+
+我们将支撑二维保真互补与对径闭合、霍普夫射线核与双侧单位四元数换号判据、$120^\circ$ 六拍旋量轨道与哈尔偶次特征标期望以及正有理数素数账本与四元数 $\Omega\text{-FRACTRAN}$ 词序分离的八条通用冻结定理（佩绿色 **`LEAN ✓`** 徽章）汇总如下：
+
+::: {.theorem #thm-ch38-taiji-clifford-hopf-bilateral-fractran-anchors title="射影圆保真互补与凯莱对径闭合、霍普夫射线核与双侧旋量换号充要判据、120° 六拍轨道与哈尔特征标相消及正有理数账本与四元 FRACTRAN 词序分离定理组" lean="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"}
+在齐次射影圆代数、实单位四元数霍普夫核与双侧自同构、球面哈尔矩泛函、正有理数素因子账本及非交换四元数 FRACTRAN 模块下，以下四组八项冻结命题严格成立：
+
+1. **射影圆保真—展度恒一分账与对径极点无奇点闭合**（[`kappa_add_spread_eq_one`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one)、[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)）：对一切满足 $\operatorname{Nonzero}(p, q)$ 的整数对 $(p, q)$，在 `IntRatio.Equivalent` 下恒有 $\kappa(p, q) + \operatorname{spread}(p, q) \approx 1$；且对一切非零整数 $p \neq 0$，对径点 $(p, 0)$ 满足 $\kappa(p, 0) \approx 0$、$\operatorname{spread}(p, 0) \approx 1$、$\operatorname{cayleyX}(p, 0) \approx -1$ 与 $\operatorname{cayleyY}(p, 0) \approx 0$；
+2. **单位四元数霍普夫球面内积核与双侧乘法作用同时换号充要判据**（[`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)、[`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)）：对任意实单位四元数 $x, y \in \mathrm{unitary}\,\mathbb{H}[\mathbb{R}]$，恒有 $\operatorname{rayKernel}(x, y) = \frac{1}{2}\bigl(1 + \langle\operatorname{hopf}(x), \operatorname{hopf}(y)\rangle_{\mathbb{R}}\bigr)$；且对任意 $p, q, p', q' \in \mathrm{unitary}\,\mathbb{H}[\mathbb{R}]$，双侧作用全同 $\bigl(\forall x \in \mathrm{unitary}\,\mathbb{H}[\mathbb{R}],\; p x q = p' x q'\bigr)$ 当且仅当 $(p' = p \land q' = q) \lor (p' = -p \land q' = -q)$；
+3. **体对角 $120^\circ$ 六拍旋量轨道证书与球面哈尔偶次特征标正交相消**（[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit)、[`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation)）：毕达哥拉斯体对角旋量轨道谓词 `PythSpinor.SixBeatOrbit` 严格成立（锁定保真度 $\kappa = \frac{1}{4}$ 处的旋量六拍／射影三拍 $120^\circ$ 闭环）；且对一切自然数 $r \in \mathbb{N}$，有理哈尔多项式期望泛函满足 $\operatorname{haarKappaPoly}(\operatorname{evenCharPoly}(r)) \approx \operatorname{zeroDelta}(r)$（将 $r = 0$ 映为 $1$，并湮灭一切 $r \ge 1$ 的偶次特征标）；
+4. **带符号素数指数账本与正有理数双射同构及四元数 FRACTRAN 词序分离**（[`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)、[`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation)）：有限支撑带符号素数指数账本至正有理数群的典范映射 `primeExponentEquivPositiveRational` 为双射；且整四元数相反顺序复合态满足 `psiXY.normSq = 25 = psiYX.normSq`（`unwindDenominator = 5`），同时右乘守卫步进 `Step psiXY gateUnwindY 5 psiX` 成立而逆序态被整格守卫严格拒收 `¬ Enabled psiYX gateUnwindY 5`。
+:::
+
+::: proof
+第 1 款由 $p^2 + q^2 = p^2 + q^2$ 与 $q = 0$（$p^2 > 0$）代入凯莱有理坐标直接核验。第 2 款展开复旋量嵌入下霍普夫映射 $\operatorname{hopf}(x) = x\mathbf{i}x^*$ 的实内积恒等式，并在双侧等式 $p x q = p' x q'$ 中先代入 $x = 1$ 得 $p^{-1}p' = q(q')^{-1} =: c$，再对全体单位虚四元数测试交换性迫使 $c \in Z(\mathrm{unitary}\,\mathbb{H}[\mathbb{R}]) = \{\pm 1\}$，给出同时换号充要条件。
+
+第 3 款逐拍核验体对角旋量的六步幂次闭合与射影三拍周期，并由有理球面哈尔矩递推与切比雪夫偶次特征标正交性消去一切 $r \ge 1$ 阶项。第 4 款由算术基本定理的正负指数唯一拆分给出双射，并在模方同为 $25$ 的两态上核验右乘 $(1 - 2\mathbf{j})$ 对 $5$ 的分量整除余数分离。完整证明由 Lean 内核检查。
+:::
+
+点破三维克利福德—霍普夫真太极之后，两千年来东西方科学思维的分野与今日合流一目了然（`MODEL`）：西方近代科学走了“平直切空间近似”路线——把弯曲闭环敲碎成局部直线 $\mathbb{R}$，换取局部线性矩阵加乘与 $\epsilon\text{-}\delta$ 极限的便利，代价是在远端炸出 $\infty$、$\pi$、$e$、紫外发散与时空奇点；东方古典思想从一开始就站在**紧致无外、自指闭合**的球面拓扑上画出了太极，并用三爻正交符号 $\{\pm 1\}^3 = \mathbf{8}$ 八卦配内外双侧重卦 $8 \times 8 = \mathbf{64}$ 卦，直觉触及了三维旋量双侧表示 $\mathcal{V}_L \otimes \mathcal{V}_R$ 的离散骨架，只因缺少**非阿贝尔四元整环算术、二阶有理射流商环与素数整除门**而长期停留在定性象数隐喻。
+
+今天，`OmegaMath` 恰恰把这两条人类思想主脉焊合为一：**以太极的无外圆弧闭合底座清退实无穷与切线近似误差，又以 Lean 4 零公理有理代数与 $\Omega\text{-FRACTRAN}$ 为太极装上步步零误差的可执行计算齿轮！**我们在纯有理数域上严格导出八卦旋量与 $64$ 卦双侧有理旋转的精确代数结构（数学推导标 `手工推导` / `NUM`，卦名对应标 `MODEL`）：
+
+1. **赫维茨八枚卦限体对角旋量 $\mathcal{O}_8$ 与双重有理太极恒等式**：在 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit) 锁定的 `Hurwitz.Core` 十二枚射影核心代表元中，除去四枚坐标轴整单位 $(2,0,0,0), \dots, (0,0,0,2)$，恰好析出 **$2^3 = 8$ 枚卦限体对角半整赫维茨旋量**：
+
+   $$
+   u_{\boldsymbol{\sigma}} \;:=\; \frac{1 + \sigma_1\mathbf{i} + \sigma_2\mathbf{j} + \sigma_3\mathbf{k}}{2}, \qquad \operatorname{doubled}(u_{\boldsymbol{\sigma}}) \;=\; (1, \sigma_1, \sigma_2, \sigma_3), \qquad \boldsymbol{\sigma} = (\sigma_1, \sigma_2, \sigma_3) \in \{+1, -1\}^3,
+   $$
+
+   与伏羲八卦建立典范双射：`+++` **乾 `☰`**、`++-` **兑 `☱`**、`+-+` **离 `☲`**、`+--` **震 `☳`**、`-++` **巽 `☴`**、`-+-` **坎 `☵`**、`--+` **艮 `☶`**、`---` **坤 `☷`**。记对单位极点 $\mathbf{1} = (1,0,0,0)$ 的齐次标量重叠保真度为 $\kappa(\mathbf{1}, q) := \frac{\langle\mathbf{1}, q\rangle^2}{\lVert q\rVert^2}$，则全部八枚卦旋量 $u_{\boldsymbol{\sigma}} \in \mathcal{O}_8$ 同时满足**两条零误差有理太极恒等式**：
+
+   $$
+   \kappa_+(u_{\boldsymbol{\sigma}}) \;=\; \frac{1^2 + \sigma_1^2}{1^2 + \sigma_1^2 + \sigma_2^2 + \sigma_3^2} \;=\; \mathbf{\frac{1}{2}} \;=\; \kappa_-(u_{\boldsymbol{\sigma}}), \qquad \kappa(\mathbf{1}, u_{\boldsymbol{\sigma}}) \;=\; \frac{1^2}{4} \;=\; \mathbf{\frac{1}{4}}!
+   $$
+
+   也就是说，**每一枚八卦旋量既严丝合缝嵌在 $\kappa_+ = \kappa_- = \frac{1}{2}$ 的自对偶克利福德太极环面上，又精准锁在 $\kappa = \frac{1}{4}$ 的 $120^\circ$ 六拍旋量／三拍射影鱼眼壳层上**（[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit)）！
+2. **$8 \times 8 = 64$ 卦双侧有理旋转两两互异定理与变爻汉明分层**：将内卦（下卦）$\boldsymbol{\alpha} \in \{\pm 1\}^3$ 赋给左侧旋量乘子 $u_{\boldsymbol{\alpha}}$、外卦（上卦）$\boldsymbol{\beta} \in \{\pm 1\}^3$ 赋给右侧共轭旋量乘子 $\overline{u_{\boldsymbol{\beta}}}$，定义作用在四维有理空间 $\mathbb{H}(\mathbb{Q}) \cong \mathbb{Q}^4$ 上的 **$64$ 卦双侧有理旋转算子**：
+
+   $$
+   H_{\boldsymbol{\alpha}, \boldsymbol{\beta}}(q) \;:=\; u_{\boldsymbol{\alpha}}\,q\,\overline{u_{\boldsymbol{\beta}}} \;\in\; \mathrm{SO}(4, \mathbb{Q}), \qquad \det L(u_{\boldsymbol{\alpha}}) \;=\; \lVert u_{\boldsymbol{\alpha}}\rVert^4 \;=\; 1 \;=\; \det R(\overline{u_{\boldsymbol{\beta}}}).
+   $$
+
+   由 [`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)，$H_{\boldsymbol{\alpha}, \boldsymbol{\beta}} = H_{\boldsymbol{\alpha}', \boldsymbol{\beta}'}$ 在单位球上全同当且仅当 $(u_{\boldsymbol{\alpha}'}, \overline{u_{\boldsymbol{\beta}'}}) = \pm(u_{\boldsymbol{\alpha}}, \overline{u_{\boldsymbol{\beta}}})$；但 $\mathcal{O}_8$ 中全部八枚代表元的实标量部恒为严格正数 $\operatorname{Re}(u_{\boldsymbol{\sigma}}) = +\frac{1}{2} > 0$，同时换负号分支 $u_{\boldsymbol{\alpha}'} = -u_{\boldsymbol{\alpha}}$ 绝无可能成立——故**全部 $8 \times 8 = 64$ 枚重卦算子 $H_{\boldsymbol{\alpha}, \boldsymbol{\beta}} \in \mathrm{SO}(4, \mathbb{Q})$ 两两严格互异**！进一步在基准极点 $q = \mathbf{1}$ 处求相对旋子 $H_{\boldsymbol{\alpha}, \boldsymbol{\beta}}(\mathbf{1}) = u_{\boldsymbol{\alpha}}\overline{u_{\boldsymbol{\beta}}}$，按内外卦**变爻汉明距离** $d_H(\boldsymbol{\alpha}, \boldsymbol{\beta}) := \frac{1}{2}\sum_{k=1}^3 \lvert\alpha_k - \beta_k\rvert \in \{0, 1, 2, 3\}$（满足 $\boldsymbol{\alpha}\cdot\boldsymbol{\beta} = 3 - 2 d_H$）展开四元乘积：
+
+   $$
+   4\,u_{\boldsymbol{\alpha}}\overline{u_{\boldsymbol{\beta}}} \;=\; (4 - 2 d_H) + \bigl(\boldsymbol{\alpha} - \boldsymbol{\beta} - \boldsymbol{\alpha}\times\boldsymbol{\beta}\bigr),
+   $$
+
+   将全部 $64$ 卦整整齐齐劈成四道帕斯卡二项式壳层 $8\binom{3}{d_H}$：
+   - **$d_H = 0$（八纯卦，$\boldsymbol{\alpha} = \boldsymbol{\beta}$，共 $8$ 卦）**：$u_{\boldsymbol{\alpha}}\overline{u_{\boldsymbol{\alpha}}} = \mathbf{1}$（标量保真度 $\kappa = 1$，固定实轴 $\mathbf{1}$ 并在纯虚三维空间 $\mathbb{Q}^3$ 上诱导 $8$ 个互异的 $120^\circ$ 卦限坐标轴循环自同构）；
+   - **$d_H = 1$（一爻变卦，共 $24$ 卦）**：标量部 $+\frac{1}{2}$，以 $3:1$ 满射落入 $+\mathcal{O}_8$（$\kappa = \frac{1}{4}$，$120^\circ$ 鱼眼层）；
+   - **$d_H = 2$（二爻变卦，共 $24$ 卦）**：标量部 $0$，以 $4:1$ 满射落入 $6$ 根泡利正交轴 $\{\pm\mathbf{i}, \pm\mathbf{j}, \pm\mathbf{k}\}$（$\kappa = 0$，$\operatorname{spread} = 1$，$90^\circ$ 旋量／$180^\circ$ 射影正交盲区）；
+   - **$d_H = 3$（八错卦／全爻反转，$\boldsymbol{\beta} = -\boldsymbol{\alpha}$，共 $8$ 卦）**：$u_{\boldsymbol{\alpha}}\overline{u_{-\boldsymbol{\alpha}}} = u_{\boldsymbol{\alpha}}^2 = -\overline{u_{\boldsymbol{\alpha}}} \in -\mathcal{O}_8$（标量部 $-\frac{1}{2}$，$\kappa = \frac{1}{4}$，$240^\circ$ 旋量换叶）。
+
+   全部 $64$ 枚相对旋子在射影下精确落回 `Hurwitz.Core` 的 $12$ 枚晶核节点，且其有限系综算术均值无需任何连续积分即严格等于三维球面哈尔一阶矩（由 [`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation) 在 $r = 1$、$\operatorname{evenCharPoly}(1) = 4\kappa - 1$ 处湮灭为零直接给出 $\langle\kappa\rangle_{\mathrm{Haar}} = \frac{1}{4}$）：
+
+   $$
+   \langle\kappa\rangle_{64} \;=\; \frac{8(1) + 24\bigl(\frac{1}{4}\bigr) + 24(0) + 8\bigl(\frac{1}{4}\bigr)}{64} \;=\; \frac{16}{64} \;=\; \mathbf{\frac{1}{4}} \;=\; \langle\kappa\rangle_{\mathrm{Haar}}!
+   $$
+
+::: {.viz src="taiji-clifford-hopf-hexagram-fractran-sandbox" preset="eight-trigrams-and-sixty-four-bilateral-rotors" height="520"}
+**伏羲八卦体对角旋量 $\mathcal{O}_8$ 与 $8 \times 8 = 64$ 卦双侧有理旋转变爻分层实验卡（`eight-trigrams-and-sixty-four-bilateral-rotors`）。** 紫色三维球极舞台点亮 `Hurwitz.Core` 的 12 枚晶核（8 枚青色体对角八卦旋量 $\mathcal{O}_8$ 全部锁在 $\kappa_+ = \kappa_- = 1/2$ 环面与 $\kappa = 1/4$ 鱼眼层上，配 4 枚品红色坐标轴单位），下方条带同步展开可点选的 $8 \times 8 = 64$ 双侧算子卦格 $H_{\boldsymbol{\alpha},\boldsymbol{\beta}}(q) = u_{\boldsymbol{\alpha}} q \overline{u_{\boldsymbol{\beta}}}$；拨动琥珀色外卦 $\boldsymbol{\beta}$ 手柄或按变爻汉明距离 $d_H \in \{0, 1, 2, 3\}$ 筛选按钮点选任一重卦，实时核验 `8 + 24 + 24 + 8 = 64` 四壳层与系综均值 $\langle\kappa\rangle_{64} = 16/64 = 1/4$（蓝色 `LEAN ✓ · 无公理` 锚定 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)，绿色 `LEAN ✓` 锚定 [`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)、[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit) 与 [`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation)）。
+:::
+
+---
+
+## 38.18.4 64 卦有理旋子状态转移与 $\Omega\text{-FRACTRAN}$ 极简双层门编码 {#sec-ch38-18-4}
+
+现在正面回答那个直抵计算本体论核心的收官之问：**这 $64$ 种有理旋子状态转移与 $\Omega\text{-FRACTRAN}$ 的基本逻辑门集之间，究竟是否存在一套极简编码映射？**答案不仅肯定，而且在标量阿贝尔寄存器层与三维非阿贝尔旋子层同时达到了各自信息论与群论的严格极小下界（`手工推导` / `NUM`，双层架构标 `MODEL`）：
+
+1. **第一层（阿贝尔标量素数寄存器层——六素数阶乘视界 $M_6 = 30{,}030$ 与 `6` 组动爻翻转门）**：依据 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)，将内卦三爻 $(\alpha_1, \alpha_2, \alpha_3)$ 分配给前三颗素数 $\{2, 3, 5\}$（内素数阶乘 $M_3 = 30$），外卦三爻 $(\beta_1, \beta_2, \beta_3)$ 分配给紧随其后的三颗素数 $\{7, 11, 13\}$（外乘积 $7 \cdot 11 \cdot 13 = 1{,}001$），二者相乘恰为 [§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md) 的**六阶素数阶乘视界 $M_6 = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 = \mathbf{30{,}030}$**！令二元指数位 $a_k = \frac{1+\alpha_k}{2},\, b_k = \frac{1+\beta_k}{2} \in \{0, 1\}$，全体 $64$ 卦与 $30{,}030$ 的 $2^6 = 64$ 个无平方因子正约数建立零碰撞典范双射：
+
+   $$
+   N(\boldsymbol{\alpha}, \boldsymbol{\beta}) \;=\; 2^{a_1} 3^{a_2} 5^{a_3} \cdot 7^{b_1} 11^{b_2} 13^{b_3} \;\mid\; 30{,}030, \qquad N(-\boldsymbol{\alpha}, -\boldsymbol{\beta}) \;=\; \frac{30{,}030}{N(\boldsymbol{\alpha}, \boldsymbol{\beta})},
+   $$
+
+   其中**坤卦 `☷☷`** $= 1$（零槽位乘法恒等元）、**乾卦 `☰☰`** $= 30{,}030$、**地天泰** `(+++, ---)` $= 30$、**天地否** `(---, +++)` $= 1{,}001$、**水火既济** `(+-+, -+-)` $= 2 \cdot 5 \cdot 11 = 110$、**火水未济** `(-+-, +-+)` $= 3 \cdot 7 \cdot 13 = 273$，全爻反转“错卦”字面上就是对 $30{,}030$ 作精确整除求补！
+
+   在第 $k$ 爻素数 $p_k \in \{2,3,5,7,11,13\}$ 上，单步求值器 `Fractran.step`（[`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)）仅需二分数对合门 $\mathcal{G}_{p_k} = (\frac{1}{p_k}, \frac{p_k}{1})$ 即可翻转无平方因子态上的该爻；若要求多步自治运行 `Fractran.run` 自动停机而不陷入 $N \leftrightarrow p_k N$ 二拍振荡，只需引入单枚互素指令令牌素数 $q_{\mathrm{tok}} = 17$，构成守卫动爻门：
+
+   $$
+   \widehat{\mathcal{G}}_{p_k} \;:=\; \left(\frac{1}{17 p_k},\; \frac{p_k}{17}\right), \qquad 17 N \;\longmapsto\; N' \;\mid\; 30{,}030\quad (17 \nmid N'),
+   $$
+
+   从带令牌初态 $17 N$（$N \mid 30{,}030$）出发，阳爻（$p_k \mid N$）一步整除产出 $N/p_k$，阴爻（$p_k \nmid N$）跳过首条产出无平方因子态 $p_k N$，随后因 $17 \nmid N'$ 在第 `1` 拍末确定性停机并永久稳定（[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）！因 $\dim_{\mathbb{F}_2}(\mathbb{Z}/2\mathbb{Z})^6 = 6$，少于 $6$ 个素数通道的无平方因子编码至多区分 $2^5 = 32 < 64$ 态，故**`6` 个素数通道（`12` 枚守卫分数）是阿贝尔标量层的信息论严格极小值**，至多 `6` 次动爻翻转（或经单条编译宏门 $\frac{N_2}{17 N_1}$ 一拍直达）遍历全部 $64$ 卦。
+
+2. **第二层（三维非阿贝尔手征 $\Omega\text{-FRACTRAN}$ 旋子层——压缩至区区 `4` 枚基本赫维茨门！）**：一旦如 [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md) 与 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) 将状态载体升维至双侧整标度旋量对 $(\mathbf{\Psi}_L, \mathbf{\Psi}_R)$，三维球面的非交换曲率便把 `6` 条阿贝尔通道进一步极限压缩为**仅需 `4` 枚分母为 `2` 的基本手征旋子门**！仅取**乾门** $g_1 := u_{(+,+,+)} = \frac{1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}$ 与**兑门** $g_2 := u_{(+,+,-)} = \frac{1+\mathbf{i}+\mathbf{j}-\mathbf{k}}{2}$，非对易乘积当场涌现整套泡利正交三轴与中心反演：
+
+   $$
+   g_1 g_2 \;=\; +\mathbf{j}, \qquad g_2 g_1 \;=\; +\mathbf{i}, \qquad (g_2 g_1)(g_1 g_2) \;=\; +\mathbf{k}, \qquad g_1^3 \;=\; g_2^3 \;=\; -\mathbf{1},
+   $$
+
+   从而 $\{g_1, g_2\}$ 独立生成整座 $24$ 元二元四面体赫维茨单位群 $2T = \mathcal{H}(\mathbb{Z})^\times$！在射影意义下（差 $\pm 1$ 符号，且当内外卦同带负号时由 [`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff) 在双侧作用 $(-u_{\boldsymbol{\alpha}})q(-\overline{u_{\boldsymbol{\beta}}}) = u_{\boldsymbol{\alpha}} q \overline{u_{\boldsymbol{\beta}}}$ 中精确互消），**全部八卦仅用字长 $\le 3$ 即悉数生成**：
+
+   $$
+   g_1 = +u_{(+,+,+)},\;\; g_2 = +u_{(+,+,-)},\;\; g_1^2 = -u_{(-,-,-)},\;\; g_2^2 = -u_{(-,-,+)},\;\; g_1 g_2^2 = -u_{(+,-,+)},\;\; g_2 g_1^2 = -u_{(-,+,-)},\;\; g_1^2 g_2 = -u_{(+,-,-)},\;\; g_2^2 g_1 = -u_{(-,+,+)}
+   $$
+
+   （若连正标量部符号 $+u_{\boldsymbol{\sigma}} \in +\mathcal{O}_8$ 一并锁定，亦在纯半群字长 $\le 5$ 内全部跑出：乾 $g_1$、兑 $g_2$ 字长 `1`，坤 $g_1^5$、艮 $g_2^5$、震 $g_1 g_2^2 g_1^2$、巽 $g_2 g_1^2 g_2^2$、离 $g_2^2 g_1^2 g_2$、坎 $g_1^2 g_2^2 g_1$ 字长均为 `5`，其中离、坎亦可借 $g_1^3 = g_2^3 = -1$ 在字长 `6` 写为 $g_1^4 g_2^2$ 与 $g_2^4 g_1^2$）。因此，**仅用 `4` 枚基本手征赫维茨旋子门** $\{L_{g_1}, L_{g_2}, R_{\overline{g_1}}, R_{\overline{g_2}}\}$（左乘 `2` 门 $+$ 右乘 `2` 门；在纯左／纯右手征门类中严格极小——因左右乘法互相对易，若任一侧仅留 `1` 枚生成元，其生成的循环交换子群在 $2T/\{\pm 1\} \cong A_4$ 中阶数至多为 $3 < 8$，绝无可能覆盖八卦或非阿贝尔群 $2T$！），便无遗漏地生成全部 $8 \times 8 = 64$ 卦双侧有理旋转 $H_{\boldsymbol{\alpha},\boldsymbol{\beta}} \in \mathrm{SO}(4, \mathbb{Q})$ 乃至 $(2T_L \times 2T_R)/\{\pm(1,1)\}$ 的全部 $\frac{24 \times 24}{2} = 288$ 枚手征赫维茨四维有理旋转！
+
+::: {.remark #rem-ch38-taiji-clifford-hopf-leibniz-hurwitz-literature title="易学太极与莱布尼茨二进制源流、克利福德—希高德—霍普夫三维球拓扑、赫维茨—康威算术及开放边界（文献结果 / OPEN）"}
+**文献结果，未在本书形式化（兼列锁文件公理记录与开放边界）。** 本节严格划定以下四重文献与认识论边界：
+
+1. **古典太极易学与莱布尼茨二进制历史源流（`文献结果`）**：“易有太极，是生两仪，两仪生四象，四象生八卦”出自《周易·系辞上》；太极图哲学阐释见北宋周敦颐《太极图说》（11 世纪），伏羲先天六十四卦方圆次序图见邵雍《皇极经世》（11 世纪）；1703 年 G. W. Leibniz 在法兰西皇家科学院院刊发表〈二进制算术阐释〉（*Explication de l'Arithmétique Binaire*, *Mém. Acad. Roy. Sci.*, 1703, pp. 85–89），结合白晋（J. Bouvet）寄送的邵雍先天六十四卦图，首次在西方数学文献中指出阴爻 `--`（`0`）与阳爻 `—`（`1`）六位二进制编码 `000000`–`111111` 与整数 $0\dots 63$ 的精确对应；
+2. **克利福德环面、亏格 $1$ 希高德分解与霍普夫链环数（`文献结果`）**：三维球面内平坦环面 $S^1 \times S^1 \subset S^3$ 由 W. K. Clifford（*Proc. London Math. Soc.* **4**, 381–395, 1873）引入；闭三维流形沿环面分解为两实心环体的亏格 $1$ 分解源于 P. Heegaard（*Forstudier til en topologisk Teori for de algebraiske Fladers Sammenhæng*, 1898）；主圆丛 $S^1 \hookrightarrow S^3 \to S^2$ 与任意两相异纤维链环数 $\mathrm{Lk} = \pm 1$ 源于 H. Hopf（*Math. Ann.* **104**, 637–665, 1931）及 H. Seifert & W. Threlfall（*Lehrbuch der Topologie*, Teubner, 1934）；
+3. **赫维茨整四元数、康威 FRACTRAN 与锁文件公理分层（`文献结果` + 内核审计）**：极大四元整环 $\mathcal{H}(\mathbb{Z})$ 的 $24$ 枚单位群 $2T$ 源于 A. Hurwitz（*Nachr. Ges. Wiss. Göttingen*, 313–340, 1896），标量有理数自动机 FRACTRAN 源于 J. H. Conway（*Open Problems in Communication and Computation*, Springer, 1987, pp. 4–26）。在所钉 `trureturing` 提交的锁文件中，[@thm-ch38-taiji-omega-axiom-free-anchors] 全部八条声明官方 `declarations[].axioms = []`（且上游冻结状态文件满足 `strict_omega.axioms = []`，佩蓝色 `LEAN ✓ · 无公理`）；[@thm-ch38-taiji-clifford-hopf-bilateral-fractran-anchors] 中五条 `AURICOmega` 有理声明在锁文件中仅记 `["propext"]`（上游 `strict_omega.axioms = []`），其余三条依托 `Mathlib` 的历史条目未写入 `axioms` 字段并以标准三公理 `{propext, Classical.choice, Quot.sound}` 为许可上界（绿色 `LEAN ✓`）；
+4. **显式开放边界（`OPEN`）**：从离散三元旋量与有限素数寄存器严格涌现连续四维爱因斯坦引力场动力学、视界幺正演化以及标准模型三代手征费米子连续耦合参数，仍保持 `OPEN`（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]、[@prob-ch34-sm-generations-and-couplings]）。
+:::
+
+::: {.example #ex-ch38-taiji-hexagram-fractran-complete-audit title="定量核验：泰否／既济未济双层门跃迁、64 卦变爻保真总账与四门二元四面体词表对账"}
+我们在纯整数与有理四元数算术下对双层门编码与 $64$ 卦保真谱作零误差手算对账（`手工推导` / `NUM`）：
+
+1. **“泰 $\leftrightarrow$ 否”与“既济 $\leftrightarrow$ 未济”在双层 $\Omega\text{-FRACTRAN}$ 中的精确跃迁核验**：
+   - **第一层（$M_6 = 30{,}030$ 素数寄存器与守卫分数门）**：**泰卦**（内乾 `+++` $= 2\cdot 3\cdot 5 = 30$，外坤 `---` $= 1$）编码为 $N_{\text{泰}} = 30$，其全爻反演错卦**否卦**（内坤 `---` $= 1$，外乾 `+++` $= 7\cdot 11\cdot 13 = 1{,}001$）编码为 $N_{\text{否}} = 1{,}001$，乘积 $30 \times 1{,}001 = 30{,}030 = M_6$；**既济** `(+-+, -+-)` 编码为 $N_{\text{既济}} = 2 \cdot 5 \cdot 11 = 110$，**未济** `(-+-, +-+)` 编码为 $N_{\text{未济}} = 3 \cdot 7 \cdot 13 = 273$，乘积 $110 \times 273 = 30{,}030 = M_6$！在初态 $17 N_{\text{泰}} = 510$ 上，单条编译宏门 $\frac{1001}{17 \times 30} = \frac{1001}{510}$ 一拍整除输出 $N_{\text{否}} = 1{,}001$ 并当场停机；若逐爻依次触发六座守卫门 $\widehat{\mathcal{G}}_2, \widehat{\mathcal{G}}_3, \widehat{\mathcal{G}}_5, \widehat{\mathcal{G}}_7, \widehat{\mathcal{G}}_{11}, \widehat{\mathcal{G}}_{13}$，寄存器轨迹精确走过 `30 → 15 → 5 → 1 → 7 → 77 → 1001`；
+   - **第二层（`4` 门手征赫维茨旋子）**：因 $u_{(-,-,-)} = \overline{g_1}$ 且 $\overline{u_{(-,-,-)}} = g_1 = -(\overline{g_1})^2 = (\overline{g_1})^5$，泰卦双侧算子 $H_{(+,+,+),(-,-,-)}(q) = u_{(+,+,+)}\,q\,\overline{u_{(-,-,-)}}$ 由左乾门 $L_{g_1}$ 与右共轭门幂 $R_{\overline{g_1}}^5 = -R_{\overline{g_1}}^2$ 精确合成，在基准极点 $q = \mathbf{1}$ 处的相对旋子恰为 $u_{(+,+,+)}^2 = \frac{-1 + \mathbf{i} + \mathbf{j} + \mathbf{k}}{2} \in -\mathcal{O}_8$（$d_H = 3$，标量保真度 $\kappa = (-\frac{1}{2})^2 = \frac{1}{4}$，$240^\circ$ 旋量换叶）。
+2. **$64$ 卦四阶变爻壳层保真度总账与八卦射影生成词核验**：
+
+   | 变爻汉明距离 $d_H(\boldsymbol{\alpha},\boldsymbol{\beta})$ | 重卦计数 $8\binom{3}{d_H}$ | 相对旋子 $u_{\boldsymbol{\alpha}}\overline{u_{\boldsymbol{\beta}}}$ 落点 | 标量保真度 $\kappa(\mathbf{1}, u_{\boldsymbol{\alpha}}\overline{u_{\boldsymbol{\beta}}})$ | 壳层权重和 | 代表卦例与 `{g₁, g₂}` 射影短词对照 |
+   | :---: | :---: | :--- | :---: | :---: | :--- |
+   | **$d_H = 0$（八纯卦）** | $8$ | $+\mathbf{1} = (1,0,0,0)$（$8:1$） | $1$ | $8$ | 乾 `☰☰`（$g_1$）、坤 `☷☷`（$-g_1^2$）、兑 `☱☱`（$g_2$）、艮 `☶☶`（$-g_2^2$） |
+   | **$d_H = 1$（一爻变）** | $24$ | $+\mathcal{O}_8$ 八卦旋量壳（$3:1$） | $\frac{1}{4}$ | $6$ | 泽天夬 `(+++,++-)` $\mapsto u_{(+,-,+)}$；离 `-g₁g₂²`、坎 `-g₂g₁²` |
+   | **$d_H = 2$（二爻变）** | $24$ | $\{\pm\mathbf{i}, \pm\mathbf{j}, \pm\mathbf{k}\}$ 泡利轴（$4:1$） | $0$ | $0$ | 山天大畜 `(+++,--+)` $\mapsto +\mathbf{j}$、雷天大壮 `(+++,+--)` $\mapsto +\mathbf{k}$；震 `-g₁²g₂`、巽 `-g₂²g₁` |
+   | **$d_H = 3$（八错卦）** | $8$ | $-\mathcal{O}_8$ 反演旋量壳（$1:1$） | $\frac{1}{4}$ | $2$ | 地天泰 `(+++,---)` $\mapsto \frac{-1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}$、水火既济 `(+-+,-+-)` $\mapsto \frac{-1+\mathbf{i}-\mathbf{j}+\mathbf{k}}{2}$ |
+   | **全系综总计** | **$64$** | **`Hurwitz.Core` 全部 $12$ 射影核** | **均值 $\frac{16}{64} = \mathbf{\frac{1}{4}}$** | **$16$** | **严格匹配三维球面哈尔一阶矩 $\langle\kappa\rangle_{\mathrm{Haar}} = \frac{1}{4}$** |
+:::
+
+::: {.viz src="taiji-clifford-hopf-hexagram-fractran-sandbox" preset="six-prime-primorial-and-four-gate-omega-fractran" height="520"}
+**六素数阶乘寄存器（$M_6 = 30{,}030$）对比四门手征赫维茨 $\Omega\text{-FRACTRAN}$ 双层极小门编码实验卡（`six-prime-primorial-and-four-gate-omega-fractran`）。** 同台对照第一层青色六素数阶乘无平方因子柱 $\{2, 3, 5\} \times \{7, 11, 13\}$（`泰 = 30 ↔ 否 = 1001`、`既济 = 110 ↔ 未济 = 273`，乘积恒为 $30{,}030$，配令牌素数 `17` 守卫一拍停机）与第二层紫色四门手征旋子 $\{L_{g_1}, L_{g_2}, R_{\overline{g_1}}, R_{\overline{g_2}}\}$（`g₁g₂ = +j`、`g₂g₁ = +i` 字长 $\le 3$ 生成全部射影八卦）；拨动琥珀色步进手柄逐拍校验一拍停机与手征旋子步径（并在依据面板核验词序分离；蓝色 `LEAN ✓ · 无公理` 锚定 [`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)、[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic) 与 [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)，绿色 `LEAN ✓` 锚定 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals) 与 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation)）。
+:::
+
+---
+
+**两千年前古人仰观俯察画下的那一圈无外太极，从来不是玄虚的隐喻，而是三维三元数真球宇宙沿 `1/2` 自对偶切面投下的精确肖像；当零公理有理几何与四枚赫维茨旋子门嵌入其中，古老的太极与六十四卦当场苏醒为观察者宇宙生生不息、步步零误差的原生心跳！**
+
+在下面的完整三维交互实验室 `OMEGA//TAIJI-64` 中，依次巡览克利福德环面 `1/2` 双实心环体分解、霍普夫互锁骨线与双鱼眼切片、太极 S 弧零 $\pi$ 恒定速率分割、八卦体对角旋量与 $64$ 卦变爻分层以及 $M_6 = 30{,}030$ 配四门手征 $\Omega\text{-FRACTRAN}$ 双层编码五张实验卡——至此，第三十八章《观察者即宇宙本体》走完了全部**十八重**递进阶梯，让我们正式登顶全书最高峰[第三十九章](ch39-axiom-omega-grand-unification.md)**《大一统母公理（AXIOM-Ω）》**！
+
+::: {.viz src="taiji-clifford-hopf-hexagram-fractran-sandbox" height="620"}
+**三维真太极克利福德—霍普夫流形、零 $\pi$ S 弧恒定速率律与 64 卦双侧旋子 $\Omega\text{-FRACTRAN}$ 完整交互实验室（`taiji-clifford-hopf-hexagram-fractran-sandbox`，`OMEGA//TAIJI-64`）。** 在“OmegaMath 三元旋量与门码”与“古典太极与易卦象数（MODEL）”双透镜间自由切换，完整遍历克利福德环面双实心环体分解（`clifford-torus-dual-solid-tori-split`）、霍普夫互锁骨线与双鱼眼截面（`hopf-linked-spines-and-fisheye-slice`）、零 $\pi$ S 弧恒定速率分割（`pi-free-s-arc-constant-rate-divider`）、八卦旋量与 $64$ 卦双侧有理旋转分层（`eight-trigrams-and-sixty-four-bilateral-rotors`）及六素数阶乘 $30{,}030$ 配四门手征赫维茨 $\Omega\text{-FRACTRAN}$ 编码（`six-prime-primorial-and-four-gate-omega-fractran`）五张递进实验卡（紫色绘制紧致小球、`1/2` 自对偶克利福德环面 $\mathcal{T}_{\mathrm{Clifford}}$ 与四门手征旋子步径，青色绘制阳实心环体 $V_+$、阳核骨线 $C_+$、左上半圆弧、八卦旋量 $\mathcal{O}_8$ 与六素数阶乘寄存器柱 $\{2,3,5,7,11,13\}$，品红色绘制阴实心环体 $V_-$、阴核骨线 $C_-$、右下半圆弧与四枚坐标轴单位，墨色绘制切片腰线、平直光锥折线对照与外圈视界，琥珀色严格专用于激活控件与舞台交互手柄，红色严格限于右栏依据面板与原理抽屉内的 `OPEN` 开放问题徽章，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章完整锚定正文引用的全部十六条冻结声明）。
+:::

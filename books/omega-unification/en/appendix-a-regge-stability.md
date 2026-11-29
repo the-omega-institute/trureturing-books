@@ -106,3 +106,25 @@ $$
 P(t,h)=H(hr^{-5},hr^{-t-2})\,H(hr^{-4},hr^{-t-1})^2.
 $$
 The projected check already excludes the other thirty-two pairs at $t=76$ with $h=r$. On $76\le t\le79$, $P$ decreases strictly with $t$ and increases strictly with $h$. Rational enclosures give $76.73<t_0<76.74$ for the root $P(t_0,1)=1/16$ and $78.42<t_1<78.43$ for $P(t_1,r)=1/16$. For $t_0<t<t_1$, take the unique $1<h(t)<r$ with $P(t,h(t))=1/16$ to obtain $R(t)\le r^{4t+5}/h(t)$. For $t\ge t_1$ this gives $R(t)\le r^{4t+4}$. At $t=77$ the divisor $h(77)$ exceeds $1.00155$. The first loss of attainment occurs between $393/8$ and $76.74$. Its location and the exact ratio after it remain open.
+
+## Conditional Edge-Ratio Probabilities at a Fatness Endpoint {#sec-ou-regge-conditional-endpoint}
+
+Use the [four-periodic Kuhn lattice and the even-start three-step edges of Chapter 10](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear). Label each edge by its starting vertex and axis mask, with masks $1,2,4,8$ denoting the four coordinate axes. Normalize the squared length of the anchor edge $((0,2,2,2),1)$ to $1$. Set the ratio on the retained edge $((1,0,0,0),1)$ to $r$ and let the ratio on $((1,0,0,0),7)$ be the free variable $s$. Another $512$ even-start three-step edges vary independently. All other ratios are $1$. The positive definite Gram matrix $G$ of each four-simplex must satisfy $\det G\ge Q^4/16$, where $Q$ is its largest squared-edge ratio.
+
+At zero curvature, let $a$ be the common squared-edge scale and $v=a^2V_0$ the physical total volume. Then $a^{3839}da=\tfrac12 v^{1919}V_0^{-1920}dv$. Integrating out any common normalizable volume weight gives a shape density proportional to $V_0^{-1920}$ on each fixed-ratio section. Let $a_r$ denote the admissible upper endpoint of $s$ and let $P_r(h)$ be the conditional probability that $s\in[a_r-h,a_r]$.
+
+Each simplex contains exactly one of the selected three-step edges. Near the endpoint, the simplices whose fatness constraints bind have $Q=s$. Denote the ratio of the selected edge in such a simplex by $t$. Scalar Schur square completion from Omega Math §12.3 gives
+
+$$
+\det G-\frac{s^4}{16}=M_r(s)-K(s)\bigl(t-\tau_r(s)\bigr)^2,
+\qquad K(s)=\frac{s(4-s)}{16}>0.
+$$
+
+Checking the full Gram constraints gives $a_r$ as a simple root of $M_r$, with $M'_r(a_r)<0$. On the positive definite cone, $\det(G)^{1/4}$ is concave and $Q/2$ convex. The admissible section is therefore convex, so the absence of feasible points just right of the root excludes every greater $s$. Enumeration gives six shrinking intervals for $r=1$ and one for $c=999/1000$. The other intervals retain positive width at the endpoint. Substitute $t=\tau_r(s)+\sqrt{a_r-s}\,z$. Each shrinking interval tends to a bounded interval of positive width in $z$ and contributes a Jacobian factor $\sqrt{a_r-s}$. The bound $64\le V_0\le256$ permits dominated convergence for the section integral. Integrating in $s$ gives $P_1(h)\sim C_1h^4$ and $P_c(h)\sim C_ch^{3/2}$ with positive coefficients. Rational enclosures give
+
+$$
+[25618164853321,73835181851020]\,10^{-23}\ \ni\
+\frac{C_c}{C_1}=\lim_{h\downarrow0}h^{5/2}\frac{P_c(h)}{P_1(h)} .
+$$
+
+Normalization here is within each fixed-ratio section. Original configurations drawn from the full-dimensional measure have probability zero of hitting those ratios exactly. For a screen of finite width, integrate its window mass over the screening region and normalize by the full mass. [Hand derivation, edge labels, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/3266#issuecomment-7261058225)
