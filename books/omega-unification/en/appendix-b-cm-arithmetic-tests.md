@@ -340,13 +340,13 @@ $$
 
 This extension controls the complete first arithmetic shift, while still covering only a restricted support class. It does not establish positivity for arbitrary support.
 
-Interior energy and an interval-mean estimate control the complete quadratic form on longer supports. The following remains a manual derivation (`ARGUED`): for any complex-valued $f\in C_c^\infty(\mathbb R)$ supported in an interval of length $0<\ell\le\log61$,
+Interior energy and an interval-mean estimate control the complete quadratic form on longer supports. The following remains a manual derivation (`ARGUED`): for any complex-valued $f\in C_c^\infty(\mathbb R)$ supported in an interval of length $0<\ell\le\log81$,
 
 $$
 \mathcal W_{\rho,5}(f)\ge
 \begin{cases}
  \|f\|_2^2/100,&0<\ell\le\log25,\\
- \|f\|_2^2/1000,&\log25<\ell\le\log61.
+ \|f\|_2^2/1000,&\log25<\ell\le\log81.
 \end{cases}
 $$
 
@@ -542,174 +542,170 @@ The constant satisfies $1159/3000=19/30-123/500-1/1000$. The function $D$ is pos
 
 These integers sum to $998567$. Hence $J-\beta|m|^2\ge(1-q)J\ge0$, proving the margin for the entire $\log31$ support class. Interior energy controls fluctuations; the logarithmic potential and weighted mean estimate absorb both arithmetic displacements, without assuming a sign for either autocorrelation or any zero real part. The stronger bounds $\delta_0$, $\delta_{19}$, and $1/100$ for shorter intervals remain valid; arbitrary-support positivity still requires the arithmetic input below.
 
-**Length $\log61$: a cell certificate retaining the shift signs.** Beyond $31$, replacing each autocorrelation by its worst endpoint-strip loss discards useful information. Decomposing the function into cell means and fluctuations retains the arithmetic signs in a finite matrix, while Gamma energy controls the fluctuations. This extends the stated $1/1000$ bound to $\log61$. The argument remains a manual derivation (`ARGUED`).
-
-Take $L=\log61$. The only prime powers below $61$ congruent to $1\pmod5$ are $11,16,31,41$. The cubic $x^3-x-1$ has no root in $\mathbb F_{31}$, so it is irreducible and $b_\rho(31,1)=-1$. One check uses $x^{31}\equiv6x^2+6x+27\pmod{x^3-x-1}$ and $\gcd(x^3-x-1,6x^2+5x+27)=1$. For $41$, the same cubic satisfies $x^{41}\equiv12x^2+2x-8\pmod{x^3-x-1}$. The identity
+**Length $\log81$: arithmetic endpoint cells and the fluctuation budget.** Decomposing a test function into cell means and fluctuations retains the arithmetic shift signs in a finite matrix. The partition should also resolve overlap endpoints and use the available interior-energy bound on fluctuations. The following manual derivation (`ARGUED`) proves that every complex $f\in C_c^\infty(\mathbb R)$ supported in an interval of length $0<\ell\le\log81$ satisfies
 
 $$
-(x-15)(x^3-x-1)+(17x^2-7x+12)(12x^2+x-8)\equiv1\pmod{41}
+\mathcal W_{\rho,5}(f)\ge\frac1{1000}\|f\|_2^2.
 $$
 
-shows that it has no root modulo $41$, so $b_\rho(41,1)=-1$. The autocorrelation at the endpoint $61$ vanishes; $\mathcal E_5$ retains $25$ with its next term at $625$, and $\mathcal E_{23}$ still contributes nothing. Thus the complete identity is
+Choose a containing interval $[0,L]$ with $L=\log81$. The only prime powers below $81$ congruent to $1\pmod5$ are $11,16,31,41,61,71$. The trace at $11$ is $0$ and the power trace at $16$ is $-1$. The cubic $q(x)=x^3-x-1$ has no root at $31$ or $41$, so both traces are $-1$; one can check this using $x^{31}\equiv6x^2+6x+27$ and $x^{41}\equiv12x^2+2x-8\pmod q$, followed by a greatest-common-divisor calculation with $q$. At the two new primes,
 
 $$
 \begin{aligned}
-\mathcal W_{\rho,5}(f)&=\mathcal A(f)+\sum_{j=1}^4 a_j\operatorname{Re}C(s_j),\\
-(s_1,s_2,s_3,s_4)&=(\log16,\log25,\log31,\log41),\\
-(a_1,a_2,a_3,a_4)&=\left(\frac{\log2}{2},-\frac{\log5}{5},
-                              \frac{2\log31}{\sqrt{31}},\frac{2\log41}{\sqrt{41}}\right).
+q(x)&\equiv(x+4)(x^2-4x+15)\pmod{61},\\
+17^{30}&\equiv-1\pmod{61},\\
+x^{71}&\equiv-7x^2+10x-19\pmod{(71,q)},\\
+(13-7x)q(x)+(-x^2+31x+3)(-7x^2+9x-19)
+ &\equiv1\pmod{71}.
 \end{aligned}
 $$
 
-Put $\varphi(x)=\sqrt L f(Lx)$, extended by zero outside $(0,1)$, and $d_j=s_j/L$. Define the self-adjoint shift operator
-
-$$
-(T\varphi)(x)=\frac12\sum_{j=1}^4a_j
-       \bigl(\varphi(x-d_j)+\varphi(x+d_j)\bigr),\qquad 0<x<1.
-$$
-
-Then $\langle T\varphi,\varphi\rangle=\sum_j a_j\operatorname{Re}C(s_j)$. Since $16^2>61$, every $d_j>1/2$. Each operator $\varphi(x-d_j)+\varphi(x+d_j)$ exchanges two disjoint endpoint strips isometrically and vanishes elsewhere, so its norm is $1$. Thus $\|T\|\le\tfrac12\sum_j|a_j|<31/20$. Take $n=32$, $I_i=(i/n,(i+1)/n)$ and $e_i=\sqrt n\,\mathbf1_{I_i}$ for $0\le i<n$. Let $P$ project onto the span of these orthonormal vectors, and write
-
-$$
-\varphi=p+r,\qquad p=\sum_i x_i e_i,\qquad Pr=0,
-\qquad \|\varphi\|_2^2=x^*x+\|r\|_2^2.
-$$
-
-The rational numbers in the following table satisfy
+The quadratic discriminant modulo $61$ is the nonsquare $17$, so there is exactly one root and Frobenius is a transposition: $b_\rho(61,1)=0$. The identity modulo $71$ rules out a root, giving $b_\rho(71,1)=-1$. The autocorrelation at the endpoint $3^4=81$ vanishes. The primitive local correction $\mathcal E_5$ retains $25$, with its next term at $625$; $\mathcal E_{23}$ still contributes nothing. Thus the complete identity is
 
 $$
 \begin{aligned}
-w_m&<\frac Ln K\!\left(\frac{(m+1)L}{n}\right)\quad(0\le m<n),\\
-v_i&<\inf_{x\in I_i}\bigl(a_0+h(Lx)+h(L(1-x))\bigr),\\
-\gamma_i&=\sum_{j=0}^{n-1}w_{|i-j|},\qquad
-x^*Gx=\sum_{i<j}w_{|i-j|}|x_i-x_j|^2.
+\mathcal W_{\rho,5}(f)&=\mathcal A(f)+\sum_{j=1}^5a_j\operatorname{Re}C(s_j),\\
+(s_1,s_2,s_3,s_4,s_5)&=(\log16,\log25,\log31,\log41,\log71),\\
+(a_1,a_2,a_3,a_4,a_5)&=\left(\frac{\log2}{2},-\frac{\log5}{5},
+ \frac{2\log31}{\sqrt{31}},\frac{2\log41}{\sqrt{41}},\frac{2\log71}{\sqrt{71}}\right).
 \end{aligned}
 $$
 
-Here $v_{31-i}=v_i$. The denominators of $w_m$ and $v_i$ are $10^5$ and $10^4$, respectively:
-
-| $i$ | $10^5w_i$ | $10^5w_{i+16}$ | $10^4v_i$ |
-| --- | --- | --- | --- |
-| $0$ | $99931$ | $4857$ | $16585$ |
-| $1$ | $49862$ | $4486$ | $9848$ |
-| $2$ | $33127$ | $4152$ | $6008$ |
-| $3$ | $24727$ | $3850$ | $3367$ |
-| $4$ | $19660$ | $3574$ | $1392$ |
-| $5$ | $16261$ | $3323$ | $-151$ |
-| $6$ | $13815$ | $3093$ | $-1389$ |
-| $7$ | $11966$ | $2881$ | $-2396$ |
-| $8$ | $10515$ | $2686$ | $-3219$ |
-| $9$ | $9344$ | $2507$ | $-3889$ |
-| $10$ | $8376$ | $2340$ | $-4429$ |
-| $11$ | $7561$ | $2186$ | $-4854$ |
-| $12$ | $6866$ | $2043$ | $-5174$ |
-| $13$ | $6263$ | $1910$ | $-5399$ |
-| $14$ | $5736$ | $1787$ | $-5531$ |
-| $15$ | $5271$ | $1672$ | $-5575$ |
-
-These strict enclosures use no floating-point computation. The previously proved $\gamma<5773/10000$, $\pi<22/7$ and positive logarithm series give $a_0>-411/200$. Convexity and monotonicity of $h$ place each cell's potential infimum at the endpoint closest to $1/2$, taking $1/2$ for the two central cells. To reproduce the remaining enclosures, put $z=(y-1)/(y+1)$ for $1\le y\le2$, and use
+Put $\varphi(x)=\sqrt Lf(Lx)$, extended by zero outside $(0,1)$, and set $d_j=s_j/L$. The self-adjoint operator
 
 $$
-\begin{aligned}
-0\le\log y-2\sum_{k=0}^{17}\frac{z^{2k+1}}{2k+1}
- &\le\frac{2z^{37}}{37(1-z^2)},\\
-E_{32}(t)=\sum_{k=0}^{32}\frac{t^k}{k!},\qquad
-0\le e^t-E_{32}(t)&\le\frac{t^{33}}{33!(1-t/34)}
- \quad(0\le t<3).
-\end{aligned}
+(T\varphi)(x)=\frac12\sum_{j=1}^5a_j
+ \bigl(\varphi(x-d_j)+\varphi(x+d_j)\bigr)
 $$
 
-Reduce a general positive rational argument by a power of $2$ and combine with the same enclosure for $\log2$. In $h(u)=\log((e^{u/2}+1)/(e^{u/2}-1))$, an upper bound for the exponential gives a lower bound for $h$, verifying the table entry by entry; treat $K$ in the same way. All enclosures may be rounded outward to denominator $10^{16}$ before continuing.
+has quadratic form equal to the five autocorrelations. Since $16^2>81$, every $d_j>1/2$; each two-way shift exchanges two disjoint endpoint strips isometrically and has norm $1$. Thus $\|T\|\le\tfrac12\sum_j|a_j|<41/20$. The following rational approximations each have error less than $\delta=10^{-12}$:
 
-Lowering the kernel on each cell pair and using the zero cell means of $r$ gives
-
-$$
-\begin{aligned}
-\frac L2\int_0^1\!\int_0^1 K(L|u-v|)
-             |\varphi(u)-\varphi(v)|^2\,du\,dv
- &\ge x^*Gx+\sum_i\gamma_i\|r\|_{L^2(I_i)}^2,\\
-\min_i(v_i+\gamma_i)-\frac{31}{20}-\frac1{1000}&>2.
-\end{aligned}
-$$
-
-Each same-cell term supplies $w_0\|r\|_{L^2(I_i)}^2$; each distinct-cell term supplies $w_{|i-j|}(|x_i-x_j|^2+\|r\|_{L^2(I_i)}^2+\|r\|_{L^2(I_j)}^2)$. This lowers the kernel for the original smooth function and does not assume finite Gamma energy for the piecewise constant function $p$ itself.
-
-Write $B=PTP$ and $C=PT^2P$ in the basis $e_i$. Completing the square controls the cross term between means and fluctuations:
-
-$$
-\begin{aligned}
-\mathcal W_{\rho,5}(f)-\frac{\|f\|_2^2}{1000}
- &\ge x^*\left(G+\operatorname{diag}(v)+B
-                     -\frac1{1000}I-\frac12(C-B^2)\right)x,\\
-2\|r\|_2^2+2\operatorname{Re}\langle Tp,r\rangle
- &\ge-\tfrac12\|(I-P)Tp\|_2^2,\\
-\|(I-P)Tp\|_2^2&=x^*(C-B^2)x.
-\end{aligned}
-$$
-
-It remains to check an explicit rational matrix certificate. The following table gives $\bar d_j,\bar a_j$ with denominator $10^9$, each differing from $d_j,a_j$ by strictly less than $\delta=10^{-9}$:
-
-| $j$ | $10^9\bar d_j$ | $10^9\bar a_j$ |
+| $j$ | $10^{12}\bar d_j$ | $10^{12}\bar a_j$ |
 | --- | --- | --- |
-| $1$ | $674452394$ | $346573590$ |
-| $2$ | $783014982$ | $-321887582$ |
-| $3$ | $835342391$ | $1233524618$ |
-| $4$ | $903353444$ | $1159925039$ |
+| $1$ | $630929753571$ | $346573590279$ |
+| $2$ | $732486760358$ | $-321887582487$ |
+| $3$ | $781437464314$ | $1233524618035$ |
+| $4$ | $845059741504$ | $1159925039403$ |
+| $5$ | $970014608658$ | $1011774058564$ |
 
-The logarithm enclosures above and $5567764362830/10^{12}<\sqrt{31}<5567764362831/10^{12}$ together with $6403124237432/10^{12}<\sqrt{41}<6403124237433/10^{12}$ verify all eight errors. Let $|J|$ denote interval length, and define
+Sort $\{i/54:0\le i\le54\}\cup\{\bar d_j,1-\bar d_j:1\le j\le5\}$ as $t_0<\cdots<t_{64}$. This gives $64$ cells refined at arithmetic endpoints, without requiring the true shifts to align exactly with cell boundaries. Write
 
 $$
 \begin{aligned}
-(B_0)_{ik}&=\frac n2\sum_{j=1}^4\sum_{\sigma=\pm1}
+I_i&=(t_i,t_{i+1}),\qquad h_i=t_{i+1}-t_i,\qquad D=\operatorname{diag}(h_i),\\
+\varphi&=p+r,\qquad p=\sum_{i=0}^{63}z_i\mathbf1_{I_i},\qquad
+ \int_{I_i}r=0,\\
+\|\varphi\|_2^2&=z^*Dz+\|r\|_2^2.
+\end{aligned}
+$$
+
+Using the unnormalized cell means $z_i$ keeps every matrix entry rational. The following finite recipe specifies the kernel and potential enclosures without listing $64^2$ entries. Let $\lfloor y\rfloor_q=\lfloor qy\rfloor/q$. Let $L_-<L<L_+$ be outward logarithmic bounds with denominator $10^{16}$, and let $\log_-$ and $E_+$ denote logarithmic lower and exponential upper bounds at the same precision. They are obtained from
+
+$$
+\begin{aligned}
+0\le\log y-2\sum_{k=0}^{17}\frac{w^{2k+1}}{2k+1}
+ &\le\frac{2w^{37}}{37(1-w^2)},\quad
+ w=\frac{y-1}{y+1},\quad1\le y\le2,\\
+E_{32}(u)&=\sum_{k=0}^{32}\frac{u^k}{k!},\\
+0\le e^u-E_{32}(u)&\le\frac{u^{33}}{33!(1-u/34)}\quad(0\le u<3).
+\end{aligned}
+$$
+
+Reduce general positive rationals by powers of $2$ and combine with the enclosure of $\log2$; square roots use integer square comparisons. The earlier bounds $\gamma<5773/10000$ and $\pi<22/7$ give $a_0>-411/200$. Set
+
+$$
+\begin{aligned}
+\Delta_{ik}&=\max(t_{i+1}-t_k,t_{k+1}-t_i),\qquad
+ E_{ik}=E_+(L_+\Delta_{ik}/2),\\
+k_{ik}&=\left\lfloor\frac{L_-}{E_{ik}-E_{ik}^{-1}}\right\rfloor_{10^6},\\
+x_i&=\max(t_i,\min(1/2,t_{i+1})),\qquad e(y)=E_+(L_+y/2),\\
+b(y)&=\log_-\frac{e(y)+1}{e(y)-1},\\
+v_i&=\left\lfloor-\frac{411}{200}+b(x_i)+b(1-x_i)\right\rfloor_{10^5},\\
+\gamma_i&=\sum_k h_k k_{ik},\qquad
+ z^*Gz=\sum_{i<k}h_i h_k k_{ik}|z_i-z_k|^2.
+\end{aligned}
+$$
+
+Then $k_{ik}<LK(L\Delta_{ik})$, and $v_i$ lies strictly below the minimum of $a_0+h(Lx)+h(L(1-x))$ on that cell; convexity places this minimum at the point $x_i$ nearest the center. Lowering the kernel on each cell pair and using the zero cell means to remove cross terms gives
+
+$$
+\begin{aligned}
+\frac L2\int_0^1\!\int_0^1 K(L|x-y|)|\varphi(x)-\varphi(y)|^2\,dx\,dy
+ &\ge z^*Gz+\sum_i\gamma_i\|r\|_{L^2(I_i)}^2,\\
+\min_i(v_i+\gamma_i)-\frac{41}{20}-\frac1{1000}
+ &>\beta=\frac{39}{10}.
+\end{aligned}
+$$
+
+The second line is a direct finite rational calculation from these enclosures. Using this fluctuation budget, rather than fixing it at $2$, reduces the square-completion loss. Only the original smooth function has its energy lowered; the step function $p$ need not itself have finite Gamma energy. Let $B_{ik}=\langle T\mathbf1_{I_k},\mathbf1_{I_i}\rangle$, $C_{ik}=\langle T\mathbf1_{I_k},T\mathbf1_{I_i}\rangle$, and let $P$ project orthogonally onto cell constants. Then
+
+$$
+\begin{aligned}
+\|(I-P)Tp\|_2^2&=z^*(C-BD^{-1}B)z,\\
+\beta\|r\|_2^2+2\operatorname{Re}\langle Tp,r\rangle
+ &\ge-\beta^{-1}\|(I-P)Tp\|_2^2,\\
+\mathcal W_{\rho,5}(f)-\frac{\|f\|_2^2}{1000}
+ &\ge z^*\left(G+\operatorname{diag}(h_i v_i)+B
+ -\frac{C-BD^{-1}B}{\beta}-\frac{D}{1000}\right)z.
+\end{aligned}
+$$
+
+Construct the rational shift matrices
+
+$$
+\begin{aligned}
+(B_0)_{ik}&=\frac12\sum_{j=1}^5\sum_{\sigma=\pm1}
  \bar a_j\,|I_i\cap(I_k+\sigma\bar d_j)|,\\
-(C_0)_{ik}&=\frac n4\sum_{j,l=1}^4\sum_{\sigma,\tau=\pm1}
+(C_0)_{ik}&=\frac14\sum_{j,l=1}^5\sum_{\sigma,\tau=\pm1}
  \bar a_j\bar a_l\,
  |(0,1)\cap(I_i+\sigma\bar d_j)\cap(I_k+\tau\bar d_l)|,\\
-H&=G+\operatorname{diag}(v)+B_0-\tfrac12(C_0-B_0^2)-\tfrac1{500}I.
+H&=G+\operatorname{diag}(h_i v_i)+B_0
+ -\beta^{-1}(C_0-B_0D^{-1}B_0)-\frac{D}{500}.
 \end{aligned}
 $$
 
-Intersection lengths are the positive parts $[\min(\text{right endpoints})-\max(\text{left endpoints})]_+$, so these entries require only finite rational operations on the given data. A single intersection length is $1$-Lipschitz in the shift; the error for two shifted intervals is at most $2\delta$. Put $k=4$ and $S=31/10$, so $\sum_j|a_j|,\sum_j|\bar a_j|<S$. Each intersection has length at most $1/n$, giving absolute row-sum error bounds $n(k+nS)\delta$ and $(2n^2S^2+2nkS)\delta+nk^2\delta^2$, respectively. Hence
+An intersection has length $[\min(\text{right endpoints})-\max(\text{left endpoints})]_+$. A single-shift overlap has error at most $\delta$, and a two-shift overlap at most $2\delta$. Put $n=64$, $S=41/10$, and $h_*=\min_i h_i>1/1000$. For the mass-normalized norm $\|M\|_D=\|D^{-1/2}MD^{-1/2}\|$, weighted row sums give
 
 $$
 \begin{aligned}
-\|B-B_0\|&\le3400\delta<4\cdot10^{-6},\\
-\|C-C_0\|&\le21000\delta+512\delta^2<\frac1{45000},\\
-\|B\|+\|B_0\|&<4.
+\|B-B_0\|_D&\le n(5+S/h_*)\delta=e_B<3\cdot10^{-7},\\
+\|C-C_0\|_D&\le(10nS+2nS^2/h_*)\delta=e_C<3\cdot10^{-6},\\
+\|B\|_D+\|B_0\|_D&<5,\\
+e_B+\beta^{-1}(e_C+5e_B)&<\frac1{1000}.
 \end{aligned}
 $$
 
-Thus replacing $B,C$ by $B_0,C_0$ costs less than $4\cdot10^{-6}+\tfrac12(1/45000+16\cdot10^{-6})<1/1000$, covered by the extra $1/1000$ subtracted in $H$.
+Specifically, entry errors are at most $5\delta\min(h_i,h_k)+S\delta$ and $10S\delta\min(h_i,h_k)+2S^2\delta$; summing after division by the row mass $h_i$ gives these bounds. Both the true and approximating coefficient sums are less than $S$. Thus the extra $D/1000$ in $H$ covers the entire matrix approximation error.
 
-Finally, factor $H$ in its given order as $LDL^{\mathsf T}$, denoting the unit lower triangular factor by $U$. Exact rational arithmetic in the recurrences
+Finally, apply an ordered $LDL^{\mathsf T}$ decomposition to this explicit rational matrix, with unit lower-triangular factor $U$:
 
 $$
 p_i=H_{ii}-\sum_{k<i}U_{ik}^2p_k,\qquad
-U_{ji}=\frac{H_{ji}-\sum_{k<i}U_{jk}U_{ik}p_k}{p_i}\quad(j>i)
+U_{ji}=\frac{H_{ji}-\sum_{k<i}U_{jk}U_{ik}p_k}{p_i}\quad(j>i).
 $$
 
-gives the following strict pivot bounds:
+Enclose each initial entry in a rational interval with denominator $10^{16}$, rounding outward after each multiplication, square, and division; accumulate sums in increasing index order. Squaring uses the exact range of the square function on the interval, and division is performed only when the denominator has a strictly positive lower endpoint. Interval induction therefore encloses every entry of the exact factorization. Every pivot interval has width less than $10^{-8}$, and its lower endpoint strictly exceeds the corresponding integer below divided by $10^6$:
 
-| $i$ | Strict lower bound for $1000p_i$ | Strict lower bound for $1000p_{i+16}$ |
-| --- | --- | --- |
-| $0$ | $4310$ | $3666$ |
-| $1$ | $4075$ | $3630$ |
-| $2$ | $3965$ | $3591$ |
-| $3$ | $3916$ | $3546$ |
-| $4$ | $3883$ | $3493$ |
-| $5$ | $3883$ | $3442$ |
-| $6$ | $3884$ | $3396$ |
-| $7$ | $3858$ | $3326$ |
-| $8$ | $3835$ | $3235$ |
-| $9$ | $3814$ | $3046$ |
-| $10$ | $3796$ | $2837$ |
-| $11$ | $3779$ | $2718$ |
-| $12$ | $3759$ | $2457$ |
-| $13$ | $3738$ | $2314$ |
-| $14$ | $3717$ | $1956$ |
-| $15$ | $3695$ | $1216$ |
+| $i$ | $10^6p_i$ | $10^6p_{i+16}$ | $10^6p_{i+32}$ | $10^6p_{i+48}$ |
+| --- | --- | --- | --- | --- |
+| $0$ | $99082$ | $89714$ | $84919$ | $76922$ |
+| $1$ | $65173$ | $47886$ | $84600$ | $22652$ |
+| $2$ | $42733$ | $56918$ | $84265$ | $66168$ |
+| $3$ | $92563$ | $88612$ | $83912$ | $74368$ |
+| $4$ | $90757$ | $87771$ | $83549$ | $73250$ |
+| $5$ | $89829$ | $87404$ | $83207$ | $54740$ |
+| $6$ | $89341$ | $87280$ | $83098$ | $36545$ |
+| $7$ | $89301$ | $82776$ | $8698$ | $70070$ |
+| $8$ | $89897$ | $8729$ | $78726$ | $68169$ |
+| $9$ | $40166$ | $86899$ | $82172$ | $65974$ |
+| $10$ | $63265$ | $86431$ | $81671$ | $63439$ |
+| $11$ | $89679$ | $86146$ | $81324$ | $59870$ |
+| $12$ | $89355$ | $85902$ | $81531$ | $54931$ |
+| $13$ | $76090$ | $85668$ | $54101$ | $32673$ |
+| $14$ | $23457$ | $85435$ | $45254$ | $39981$ |
+| $15$ | $89560$ | $85196$ | $78462$ | $30931$ |
 
-All pivots are strictly positive, so $H$ is positive definite. Combining the matrix enclosures with the completed-square estimate proves the $1/1000$ bound for the entire $\log61$ support class. This certificate retains the signs of all four arithmetic contributions and applies to complex, non-even tests. The stronger bounds for shorter supports remain valid; positivity for arbitrary support is still missing.
+All pivots are strictly positive, so $H$ is positive definite. Combining this with the full-space fluctuation estimate and matrix error bounds proves the margin for the entire $\log81$ support class. The unequal-cell mass matrix, all five arithmetic signs, and the primitive correction at $25$ are retained. This finite certificate covers every complex test function satisfying the support condition, with the fluctuation estimate controlling directions outside the projection space. Arbitrary-support positivity remains unproved.
 
 ### The Arithmetic Input Still Needed for Arbitrary Support
 
