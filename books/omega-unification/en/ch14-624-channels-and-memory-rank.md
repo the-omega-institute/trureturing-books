@@ -95,6 +95,11 @@ S_2(z)-S_1(z)=\frac{ah^2}{z(z^2-h^2)},\qquad
 $$
 
 The bound uses $\lvert z^2-h^2\rvert\ge\lvert z\rvert^2-h^2$, and equality holds at $z=1$. For any finite set of frequencies with $\lvert z\rvert\ge1$, take the midpoint of the two model responses at each frequency. These readings have pointwise error at most $ah^2/[2(1-h^2)]$ for either model. If the frequencies include $1$, the triangle inequality makes this the smallest common error tolerance. At $h=1/4$, the gap at $z=1$ is $1/240$ and the common tolerance is $1/480$. As the poles approach one another, the tolerance decreases quadratically in $h$ while each split pole retains residue $1/32$.
+
+Uncertainty in clock calibration can conceal the number of poles even with exact readings. Keep the two-pole response above, $S_2(x)=(1/16)x/(x^2-h^2)$, and move the single pole to $h^2$ with residue $1/16$. Calibrate only the frequency $1$ exactly. At nominal frequency $x\ge1$, the two-pole model uses actual frequency $x$, and the one-pole model uses actual frequency $c_h(x)=x+h^2(1-1/x)$. This calibration is strictly increasing, with $c_h(1)=1$ and $0\le c_h(x)-x<h^2$. Since $c_h(x)-h^2=(x^2-h^2)/x$, the readings agree at every nominal frequency. Each model has coupling norm $1/4$ and hidden block norm at most $1/2$, so both full matrices are strict contractions. Choosing a sufficiently small positive $h$ meets any positive calibration error budget.
+
+A second exactly calibrated frequency distinguishes the pair. For $h=1/2$, nominal frequency $2$ gives $1/30$ under either calibration. At actual frequency $2$, the two-pole and one-pole readings are $1/30$ and $1/28$, a gap of $1/420$.
+
 Two real samples above the pole interval have a separate ambiguity. Write $r_j=b_j^2$, fix $x,y\ge1$ with $x<y$, and use weights $u_j=r_j/((x-t_j)(y-t_j))$. With $U=\sum_j u_j$, the pole $c=\sum_j u_jt_j/U$ lies in $(-1,1)$ and has a positive fitted residue $m=U(x-c)(y-c)$. The one-pole response $S_1(z)=m/(z-c)$ agrees with $S$ at both $x$ and $y$. For every real $z\ge1$,
 $$
 S(z)-S_1(z)=\frac{(z-x)(z-y)}{(z-c)^2}
