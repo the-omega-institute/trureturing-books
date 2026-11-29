@@ -67,6 +67,34 @@ With eight copies, how low can the largest mass ratio be? Write the exposure at 
 
 At fixed $R$, the slope of $8e_R(t)$ is less than $8$, while the required exposure $109t-15(a_1-a_2)$ has slope $109$. A larger strong-coupling input raises $t_*$ and therefore requires a larger $R_*$. At $\alpha_s(M_Z)=0.117,\,0.118,\,0.119$, the minimum ratios are approximately $2.2408\times10^9$, $3.0251\times10^9$, and $4.1055\times10^9$, respectively. The upper endpoint sets the smallest cap that works across the interval when the masses can be chosen for each input. The smooth exposure per pair is strictly below $\log R/(2\pi)$, so the minimum ratio always exceeds the step-threshold value. At the central input the increase is about $5.24\%$. [Hand derivation and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/2487#issuecomment-7243337247)
 
+::: {.example #ex-ou-ch04-trace-eight-gap-penalty title="The exact spread penalty from lowering the common trace cap from nine to eight"}
+Use continuous one-loop step matching, with heavy matter restricted to the whole $L,R,H,C$ complex scalar and vectorlike Dirac blocks of Chapter Five. Require the three heavy thermal traces to agree at each mass and impose a floor $250\le M_{\min}/\mathrm{TeV}\le600$. At $M_Z=91.1876\,\mathrm{GeV}$, vary $(\alpha_{\mathrm{em}}^{-1},\sin^2\theta_W,\alpha_s)$ independently in $[127.90,127.96]\times[0.23125,0.23133]\times[0.117,0.119]$. At each comparison energy $Q$, choose one heavy spectrum for the entire input box and take the worst spread of the three inverse couplings. Subtracting the common color reading leaves two differences, hypercharge minus color and weak minus color. [Whole blocks and one-loop weights](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s03)
+
+Write $t=\log(Q/M_Z)/(2\pi)$, $f=\log(M_{\min}/M_Z)/(2\pi)$ and $h=t-f$. At common trace cap $9$, the two windows that attain the intrinsic spread $B=12353975533/139230000000$ face each other across a closed interval $[a,b]$. Its endpoints are $a=(w-U_0-f)/10$ and $b=2(V_0-2w+f)/69$, where $w=1137/156250$, $U_0=-13177527654743/278460000000$, and $V_0=5499638625023/34807500000$. On this interval the optimum worst-case spread at cap $9$ is $B+\min(E_1,E_2)$, where
+
+$$
+\begin{aligned}
+E_1&=\max\{5(t-a),\,8(t-a)-3S/5\},\\
+E_2&=(69/8)(b-t),\qquad S=9578509021/139230000000.
+\end{aligned}
+$$
+
+An $L/R$ threshold pair costs four trace units and an $H/C$ pair costs one. Let $k,j$ sum the absolute Dirac-count differences over all masses for the two families. The trace is at least $4k+j$, and the signed exposures obey $|u|\le kh$ and $|v|\le jh$. Let $d_p,d_q$ be the shifts of the two centered differences from the upper endpoint of the segment allowed at tolerance $B$. Extra tolerance $e$ requires $|d_p|\le e$, $d_q\le e$, and $d_q\le d_p+S+e$. The exposure identities are
+
+$$
+\begin{aligned}
+u&=h+10(t-a)+(5d_p-3d_q)/4,\\
+v&=h+4E_2-(5d_p+3d_q)/2.
+\end{aligned}
+$$
+
+For $k\le1$, the bound $u\le h$ gives $e\ge E_1$. At cap $8$, $k=2$ exhausts the budget and forces $v=0$, so $5d_p+3d_q\le8e$ gives $e\ge E_2+h/4$. Throughout the closed interval, $E_2+h/4>E_1$. The difference decreases strictly with $t$, and at $b$ it decreases strictly with $f$. A positive margin at the upper endpoint for $600\,\mathrm{TeV}$ therefore proves the inequality everywhere.
+
+The choice $(d_p,d_q)=(-E_1,\min(E_1,S))$ gives $u=h$ and $0<v\le2h$. Put one $L/R$ pair at the mass floor and two $H/C$ pairs at the same normalized log mass $t-v/2$. This spectrum attains $B+E_1$ with trace $6$. Rational checks at the vertices of the two affine regions certify the mass constraints and all input corners. A bound on the heavy slope keeps the three inverse couplings above $8$ throughout the flow.
+
+The exact cost of cutting the cap from $9$ to $8$ is $\max(0,E_1-E_2)$. It increases strictly after the two expressions become equal and reaches its unique maximum at $t=b$. The maximum increases strictly over the floor sweep from $250\,\mathrm{TeV}$ to $600\,\mathrm{TeV}$. The endpoint values lie respectively in $(0.044144806281,0.044144806282)$ and $(0.173131657244,0.173131657245)$ inverse-coupling units. [Derivation at trace cap nine](https://github.com/the-omega-institute/trureturing-books/issues/3909#issuecomment-7260798288) · [Derivation and rational replay at trace cap eight](https://github.com/the-omega-institute/trureturing-books/issues/3934#issuecomment-7261310058)
+:::
+
 How close can the three lines come if the new thresholds activate only colored matter? Add any finite collection of color Dirac fermions to the Standard Model, all weak singlets with zero hypercharge, and take a global gauge group admitting their representations. Allow arbitrary mass thresholds with continuous step matching and no new Yukawa couplings. Write $t=\log(\mu/M_Z)$ and $Y=\operatorname{tr}(Y_u^\dagger Y_u)$. The following written derivation uses the two-loop truncation and the central inputs above at $M_Z$. Fix any $t\in[0,40]$. If the solution is finite and obeys $g_1^2,g_2^2\le4$ and $Y\le9$ throughout $[0,t]$, then the spread $\max_i A_i-\min_i A_i$ at that time exceeds $2.23$. The observable is a sum of relative displacements, $H=-2\pi C=2\pi[(A_2-A_1)+2(A_2-A_3)]$. In the origin-free comparison of *OMEGA Mathematics* §4.1, a common translation of the three readings preserves both differences. A triple crossing would require $H=0$. [Origin-free comparison](https://github.com/the-omega-institute/trureturing-books/blob/6375a4a9d907a1a16ea0130e628c1f1e7c5bafb1/books/omega-math/en/ch04-heaps-and-lie-triple-curvature.md)
 
 Let $u,v$ be the active matter contributions to the one-loop color coefficient $b_3$ and the two-loop coefficient $B_{33}$. One representation $R$ contributes $u_R=4T(R)/3$ and $v_R=(4C_2(R)+20)T(R)$, giving $v\ge15u\ge0$ after summation. For the direct product gauge group, a color triplet gives $(2/3,38/3)$. For the $\mathbb Z_6$ quotient at the start of this section, a neutral weak singlet must have zero color triality, as the color octet does. Projecting the three gauge equations cancels the down-quark and charged-lepton Yukawa traces exactly and gives
