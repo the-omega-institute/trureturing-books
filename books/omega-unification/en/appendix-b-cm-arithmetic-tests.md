@@ -890,7 +890,54 @@ $$
 
 The strict inequalities use $\log((1+x)/(1-x))>2x$ for $0<x<1$ and $281<5^4$. Moreover, $D_g$ cannot be reduced as a uniform upper bound for the Gamma interaction alone: take a real $\phi\in C_c^\infty$ with $\|\phi\|_2=1$ and set $f_M(u)=M^{-1/2}\phi(u/M)$. Then $C_{f_M}(v)=C_\phi(v/M)\to1$, and dominated convergence gives $\Gamma_g(f_M)\to D_g$. With only the fixed margin $\varepsilon=1/1000$, closing the displayed absolute-value estimate already requires $L>4\log4000$, before accounting for arithmetic losses.
 
-This rules out combining the existing margin with that separate absolute-value estimate; it constructs no negative test for $\mathcal W_{\rho,5}$. Cancellation in the signed interaction, a stronger local lower bound, or another global estimate could still help. The missing arithmetic conclusion for arbitrary support remains
+This rules out combining the existing margin with that separate absolute-value estimate; it constructs no negative test for $\mathcal W_{\rho,5}$. Whether retaining signs suffices must be tested for a concrete window.
+
+**A signed test for the sine window.** Its explicit derivative energy makes the sine window a natural candidate for testing small-displacement losses; such control does not ensure a sufficiently small complete remainder. The following is again a manual derivation (`ARGUED`). Set $L=\log281$, $B=\log311$, and define
+
+$$
+\begin{aligned}
+h_T(u)&=\sqrt{\frac2T}\sin\frac{\pi u}{T}\quad(0<u<T),
+ \qquad h_T(u)=0\quad(u\notin(0,T)),\\
+k(x)&=(1-x)\cos(\pi x)+\frac{\sin(\pi x)}\pi\quad(0\le x\le1),
+ \qquad k(x)=0\quad(x\ge1),\\
+\kappa_{h_T}(v)&=k(|v|/T),\qquad \|h_T\|_2=1,
+ \qquad \|h_T'\|_2^2=\frac{\pi^2}{T^2}.
+\end{aligned}
+$$
+
+The autocorrelation formula follows by integrating the product of two sines over $0<u<T-|v|$. For $0<x<1$, $k'(x)=-\pi(1-x)\sin(\pi x)\le0$, so $0\le k\le1$. Take the window $g=h_L$ and test $f=h_B$. Among prime powers below $311$ congruent to $1$ modulo $5$, only $281$ is added to the preceding census. The cubic $q$ has exactly one root, $129$, modulo $281$, so Frobenius is a transposition and $b_\rho(281,1)=0$; the autocorrelation at the endpoint $311$ vanishes. Thus the nonzero arithmetic terms are precisely the same thirteen, including the primitive correction at $25$; $23^4$ remains outside the support. Write
+
+$$
+J=\sum_{j=1}^{13}a_j\bigl(1-k(s_j/L)\bigr)k(s_j/B).
+$$
+
+Then $\mathcal R_{h_L}(h_B)=\Gamma_{h_L}(h_B)-J$, retaining every sign. With $N=1024$, use the decrease of $K,k$ and increase of $1-k$ to minorize each cell of the integral under $v=Bx$:
+
+$$
+\begin{aligned}
+\Gamma_{h_L}(h_B)
+ &=2B\int_0^1K(Bx)\bigl(1-k(Bx/L)\bigr)k(x)\,dx\\
+ &\ge G_N:=\frac{2B}{N}\sum_{i=0}^{N-1}
+ K\!\left(\frac{B(i+1)}N\right)
+ \left(1-k\!\left(\frac{Bi}{NL}\right)\right)
+ k\!\left(\frac{i+1}N\right),\\
+G_{1024}&>\frac{5769}{10000},\qquad
+ \frac{3568}{10000}<J<\frac{3569}{10000},\\
+\mathcal R_{h_L}(h_B)&>\frac{22}{100}.
+\end{aligned}
+$$
+
+These rational inequalities have a finite interval certificate, independent of floating-point quadrature. It encloses logarithms using the tail of $\log y=2\sum_{j\ge0}z^{2j+1}/(2j+1)$, $z=(y-1)/(y+1)$, encloses $\pi$ by Machin's formula, and bounds trigonometric and exponential functions by Taylor polynomials with remainders. Each cell uses only the monotone minorant above; the $i=0$ term vanishes because $1-k(0)=0$, avoiding evaluation of the singular kernel at zero. [Exact rational verifier and bounds](https://github.com/the-omega-institute/trureturing-books/issues/3681)
+
+The endpoint regularity of the sines must still be reconciled with the original test class. Both $h_L\in H_0^1(0,L)$ and $h_B\in H_0^1(0,B)$ admit real $C_c^\infty$ approximations inside their respective open intervals, converging in $H^1$ and then normalized. Call the resulting windows and tests $g_n,f_n$. Their autocorrelations converge pointwise, their derivative norms are uniformly bounded, and
+
+$$
+1-\kappa_{g_n}(v)\le
+ \min\left\{2,\frac{v^2}2\|g_n'\|_2^2\right\},
+\qquad |C_{f_n}(v)|\le1.
+$$
+
+This bound cancels the singularity of $K(v)$ near zero and is integrable at infinity. Dominated convergence and the finite arithmetic sum give $\mathcal R_{g_n}(f_n)\to\mathcal R_{h_L}(h_B)$. Consequently, for sufficiently large $n$, $\mathcal R_{g_n}(f_n)>1/5$, with window and test support lengths still at most $L,B$. Even with all arithmetic signs retained, the sine window and these sufficiently close smooth windows therefore fail the uniform bound $\mathcal R_g(f)\le\|f\|_2^2/1000$ needed for the current margin. This excludes that window combined with the fixed margin; it does not refute positivity of the complete form or exclude other windows or estimates retaining more local energy. The missing arithmetic conclusion for arbitrary support remains
 
 $$
 \mathcal P_5(f*\widetilde f)+\mathcal E_5(f*\widetilde f)
