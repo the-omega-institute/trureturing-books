@@ -463,6 +463,52 @@ $$
 
 若 $\mathcal F_K=0$，初始检查已经成功。每个候选始终满足 $a^{\top}r_M=1$，停止时可在配平界中取 $\mathcal D_K=\mathcal U_M$。递减的是可核算的上界；没有断言实际误差单调或等于该上界。这个逐区间算法没有给出关于精度位数的多项式复杂度，后文的按周期求和构造另行处理该问题。更新与停止论证均为**手工推导，未另经 Lean 核验**。
 
+**保留锚点误差盒的方向。** 同一个逐项包络还包含被标量范数界丢弃的方向信息。固定上述 $\widehat q$ 及有理向量 $0\le\varepsilon\le\beta/P$，满足 $|q-\widehat q|\le\varepsilon$；原有包络允许直接取 $\varepsilon=\beta/P$。记 $D_\varepsilon=\operatorname{diag}(\varepsilon_2,\ldots,\varepsilon_K)$，定义
+
+$$
+\begin{aligned}
+\mathcal E_M^{\mathrm{box}}
+ &=\max_{\sigma\in\{-1,1\}^{K-1}}
+ (D_\varepsilon\sigma)^{\top}\mathsf J_M(D_\varepsilon\sigma)\\
+ &=\max_{|e|\le\varepsilon}e^{\top}\mathsf J_Me,\\
+0\le\mathcal E_M^{\mathrm{box}}
+ &\le\min\{g^{-1},\operatorname{tr}\mathsf J_M\}
+       \|\varepsilon\|_{\ell^2}^2
+ \le\frac{B}{gP^2}.
+\end{aligned}
+$$
+
+第二个等号来自二次型对每个坐标的凸性：固定其余坐标，把该坐标移到两个端点之一，总可使值不减；依次处理全部坐标便到达顶点。零宽坐标也适用。上界来自 $0\prec\mathsf J_M\preceq g^{-1}I$ 及正定矩阵的最大特征值不超过其迹。故有限个有理顶点值给出整个误差盒上的精确最大值；相反顶点同值，只需检查 $2^{K-2}$ 个符号选择。这个数量仍随维数指数增长。
+
+令 $\delta=q-\widehat q$。由 $A^{-1}\preceq\mathsf J_M$ 得 $\delta^{\top}A^{-1}\delta\le\mathcal E_M^{\mathrm{box}}$。在原逆能量论证中只替换锚点项，便得到
+
+$$
+\begin{aligned}
+\|Tr_M-w_*\|_2^2&\le\mathcal U_M^{\mathrm{box}},\\
+\mathcal U_M^{\mathrm{box}}
+ &=\frac{2\mathcal F_M\theta_M^2}{1+\theta_M}
+   +2\mathcal E_M^{\mathrm{box}}
+ \le\mathcal U_M,\\
+\mathcal E_{M+1}^{\mathrm{box}}&\le\mathcal E_M^{\mathrm{box}},&
+\mathcal U_{M+1}^{\mathrm{box}}&\le\mathcal U_M^{\mathrm{box}}.
+\end{aligned}
+$$
+
+这里仍用 $\theta_M=B/(gM)$。顶点、误差盒和锚点均固定时，$\mathsf J_{M+1}\preceq\mathsf J_M$ 使每个顶点值非增，故其最大值非增；再结合前面的 $\mathcal F_M$ 与截断因子单调性即得最后一式。又因 $A_M\to A$、逆矩阵一致有界，有限个顶点值的极限给出 $\mathcal E_M^{\mathrm{box}}\downarrow\max_{|e|\le\varepsilon}e^{\top}A^{-1}e$；于是 $\mathcal U_M^{\mathrm{box}}$ 收敛到这个最大值的两倍。精确性针对整个认证误差盒，实际锚点误差可以更小。
+
+有限停止也保留有理预算。若 $\Delta_{\mathrm{box}}=\eta^2-2\mathcal E_K^{\mathrm{box}}>0$，则
+
+$$
+M\ge K,\qquad
+M^2\ge\frac{2\mathcal F_KB^2}{g^2\Delta_{\mathrm{box}}}
+\quad\Longrightarrow\quad
+\mathcal U_M^{\mathrm{box}}\le\eta^2.
+$$
+
+确实，截断项至多 $2\mathcal F_KB^2/(g^2M^2)$，而锚点项至多 $2\mathcal E_K^{\mathrm{box}}$。原有 $c_P<\eta^2$ 已保证这个严格余量，也可直接检验更宽松的盒条件。$\mathcal F_K=0$ 时初始检查即可成功；所有候选仍精确满足 $a^{\top}r_M=1$。
+
+实际 $K=3,M=4$ 时，由留数阶梯矩阵可精确算得 $\mathsf J_4=\frac1{31}\begin{pmatrix}336&-216\\-216&378\end{pmatrix}$。取 $\varepsilon=(1/2,2/3)^{\top}/P$，最大值在相反符号处取得，给出 $\mathcal E_4^{\mathrm{box}}=396/(31P^2)$，严格小于标量界 $\min\{24,714/31\}B/P^2=2975/(186P^2)$。这里矩阵来自实际 Nyman 基；计算没有把未知的实际锚点误差当作有理数。这些盒上界与停止结论均为**手工推导，未另经 Lean 核验**。
+
 **按截断位置修正遗漏矩阵。** 固定一对指标 $k,l$，取周期 $p=\operatorname{lcm}(k,l)$，置 $f_j=v_{j,k}v_{j,l}$，令 $\mu$ 为其周期均值。从第一个遗漏单元 $j=M$ 起，定义
 
 $$
