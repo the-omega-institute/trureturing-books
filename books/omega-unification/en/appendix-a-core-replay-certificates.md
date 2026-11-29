@@ -332,6 +332,16 @@ $$
 $$
 Keep the rows with nonzero antidiagonal entries and their matching columns. Reversing those columns gives a triangular matrix with nonzero diagonal. If $k$ is nonsquare, its order is $k-1$. If $k\ge6$ is square, then $k\ge9$ and at most two indices are removed, leaving order at least $k-3$. Both cases force the rank of $H$ above four. The rank bound uses only the leading coefficient of $J$.
 
+**Six backgrounds for the parabolic arrangement.** In the same arrangement, for $k\ge8$, any six eligible backgrounds determine every Gram matrix of rank at most two. Write a nonzero readout difference as $\Delta F=J(X)R(z,X)$, where $J$ is the degree-six sample polynomial and $R$ has total degree at most $d=k-8$. The intersection congruence above still holds with $J(-s-t)R(-st,-s-t)$ in place of $J(-s-t)$.
+
+Give $z$ weight two and $X$ weight one. Let $w$ be the highest weighted degree of $R$ and $R_w$ its part of that degree. Up to a constant, the highest homogeneous part of the polynomial evaluated in the congruence is
+$$
+(s-t)^2(s+t)^6R_w(-st,-s-t).
+$$
+It has total degree $D=8+w$ and is nonzero because the image of $(st,s+t)$ contains an open set. If $w\ge d$, each monomial of $R_w$ is divisible by $z^{w-d}$, since $2a+b=w$ and $a+b\le d$ give $a\ge w-d$. Each exponent in the highest homogeneous part is therefore at least $D-k=w-d$ and at most $k$. If $w<d$, then $D<k$.
+
+Setting $t=1$ gives a nonzero polynomial with a root of multiplicity at least six at $s=-1$. Descartes' rule of signs applied after $s\mapsto-s$ gives at least seven nonzero coefficients. Taking remainders modulo $p$ in both variables lowers the total degree wherever an exponent is $k$. At total degree $D$, this removes at most the two endpoint terms, each with one exponent equal to $k$. The coefficient matrix therefore retains at least five nonzero entries on its highest antidiagonal. Keep the associated rows and columns and reverse those columns to obtain a nonsingular triangular minor. The evaluation matrix and $H$ both have rank at least five, which excludes an ambiguity between two physical Gram matrices.
+
 For general spectral lines, the intersection formula makes the minors rational functions of the parameters. These examples show that the numerator of at least one required minor is a nonzero polynomial. Its zero set has empty interior and measure zero. For a parabolic arrangement with $k\ge6$, the argument holds for every fixed set of distinct nonzero slopes. The samples can therefore be chosen in arbitrarily small positive intervals where the spectrum is positive, avoiding intersections of the group diagonals.
 
 **A two-background obstruction for five groups.** With five spectral lines and no triple intersection, every pair of eligible backgrounds admits two distinct Gram matrices of rank at most two with identical mass spectra at both backgrounds. The two candidates can share a strictly positive diagonal, realized with one intermediate per group. This obstructs a guarantee that applies to all edge moduli.
