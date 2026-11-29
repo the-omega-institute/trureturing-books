@@ -400,6 +400,14 @@ $$
 with $\lfloor25D\epsilon_N\rfloor$. The first passing $D$ values are $19$ and $63$. At the cubic threshold $D=19$, the passing vectors $V$ are $(-1,0,-6)$, $(1,6,0)$, $(-1,-6,0)$, and $(1,0,-6)$. At the quartic threshold $D=63$, only $(-10,0,5)$ passes.
 :::
 
+::: {.example #ex-ch08-eighth-order-equal-coordinate-errors title="Equal fidelity and equal coordinate errors at the eighth-order tolerance"}
+**Written reduction and exhaustive integer calculation (ARGUED / NUM).** Use the quaternion midpoint and ordered factorization $zw=P^2$ from [@ex-ch08-quaternion-truncation-denominator]. The eighth-order truncation gives the closed tolerance $\epsilon_8=2401/145800$. Requiring equal projective fidelity on the legs from $1$ to $w$ and from $w$ to $zw$ gives a least shared denominator of $108075$. Its unique ordered pair has maximum coordinate errors $1741/108075$ and $1763/108075$. Requiring those errors to agree raises the least shared denominator by $34475$ to $142550$. The unique ordered pair at this denominator is $z=(62711,102403,69853,31969)/142550$ and $w=(62711,101237,70667,33839)/142550$, with common error $2243/142550$.
+
+Right multiplication by the unit quaternion $\bar w$ preserves inner products, so the leg fidelities are the squared scalar coordinates of $w$ and $z$. Write the relative quaternion as $R=(D-s,V)/D$. The scalar numerators are $11(D-s)\pm b\cdot V$. The chord bound $s\le2D\epsilon_8^2<D$ makes equality of fidelities equivalent to $b\cdot V=0$, so $V=(x,y,-3x-2y)$.
+
+The relative quaternion $(D,s,V)=(6247,1,(-62,93,0))$ satisfies both equalities with common error $2412/156175$. Thus it suffices to search $D\le6247$, where the chord bound gives $1\le s\le3$. For each $s$, enumerate $|x|,|y|\le\lfloor\sqrt{s(12494-s)}\rfloor$ and put $D=(\|V\|_2^2+s^2)/(2s)$. Keep positive integer values $D\le6247$ satisfying the chord bound and $\gcd(D,s,V)=1$. Write $e_\pm=\max(11s,\|b\times V-sb\pm11V\|_\infty)$, so the two coordinate errors are $e_\pm/(25D)$. The test $5832\max(e_+,e_-)\le2401D$ leaves $499$ ordered pairs, and $e_+=e_-$ leaves $3$. Under the latter condition the smallest $D$ is $5702$, attained only at $(s,V)=(1,(53,-37,-85))$.
+:::
+
 ::: {.example #ex-ch08-midpoint-denominator-endpoint title="Least shared denominator at the quaternion midpoint within one thousandth"}
 Take the midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit]. Choose distinct rational unit quaternions $z,w$ with $zw=P^2$, and require each coordinate of either factor to differ from its counterpart in $P$ by at most $1/1000$. The least positive integer that clears all eight coordinates is $17428025$. Exactly one ordered pair attains it.
 
