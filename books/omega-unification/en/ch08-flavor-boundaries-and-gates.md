@@ -525,6 +525,14 @@ The gauge sector gives another test of the aligned vacuum. Take canonical gauge 
 
 This also locates the potentially dangerous light currents. The $Q,U^c$ source lists overlap only in ten $A$. The $Q,E^c$ lists overlap in $B_1,B_2$, and all $D^c,L$ antifundamental currents live at $B$. The color–weak vectors on the three sites carry distinct residual charges $7,1,4$ in the color-to-weak phase convention $a_i-b_i$, so a mass mixing between two such vectors on different sites is forbidden. At tree level the diquark current and the leptoquark currents consequently couple to distinct propagators in this example.
 
+Above the product-group breaking scale, the three site couplings have different one-loop slopes. Keep the nonsupersymmetric field content used in the construction, with canonical gauge fields, five positive and two conjugate tens, three antifundamental Weyl multiplets on $B$, and a complex fundamental Higgs on each of $A,B$. Every site meets four complex bifundamentals, two per edge. Each bifundamental has Dynkin index $5/2$ on that site. With fundamental index $1/2$, the Weyl-fermion index sums are $(3,6,3)$, and the complex-scalar sums are $(21/2,21/2,10)$. In the convention $d\alpha_i^{-1}/d\log\mu=b_i/(2\pi)$ this gives
+
+$$
+ (b_A,b_B,b_C)=(77/6,65/6,13).
+$$
+
+All three are positive. For example, choose equal couplings at the breaking scale with $\alpha_{\rm diag}^{-1}=36$ in tree matching. Each site then starts at $\alpha_i^{-1}=12$. Two decades above that scale, retaining the full field content throughout the interval gives inverse couplings $(21.406,19.940,21.528)$ at one loop. This example fixes a boundary condition to illustrate running. Predicting that boundary from the low-energy couplings requires heavy-threshold matching.
+
 If each family axis is fixed to an energy eigenline of the common graph, can the triples that fit the mass splittings also account for mixing? In this construction the orthogonal projector onto the two pulse sites lies within operator distance $0.000128$ of the projector onto energy levels $1,4$. In the energy basis the product of the two pulses is therefore close to a diagonal phase matrix. On any three energy levels, its compression lies within $0.000221$ of the corresponding diagonal unitary.
 
 For all $969$ triples, family assignments, rephasings and external row and column permutations, placing this compression on either side of $W$ leaves at least one lepton modulus more than $0.49072$ outside its interval. Taking the unitary polar factor of the compression still gives a strict lower bound of $0.49050$. These bounds include every triple passing the mass-splitting test. Connecting this spectrum to observed mixing therefore requires an explanation for the rotation of family axes relative to energy eigenlines, or additional propagation or interactions.
