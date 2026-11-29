@@ -138,6 +138,17 @@ python3 ch39-three-clock-minimal-memory.py
 lean +leanprover/lean4:v4.35.0 ShellProjection.lean
 ```
 
+**Halving the cutoff span in the reduced vacuum moment example.** Set the bare vacuum term to zero, with eight unit-weight states at reference squared masses $i/2$ for $1\le i\le8$. Fix the comparison spectrum's last squared mass to $4+10^{-8}$ and fit the other seven near the reference. Match the heat derivatives of orders zero through four at inverse cutoff $1$ and the moments $J_0,J_1$, where $J_p=\int_1^\infty H(u)u^{p-3}\,du$. Interval contraction gives an exact solution. In each closed band $[2.72485678499,2.74485678500]$ and $[5.53997751405,5.55997751406]$, take the common heat range and write the matching arc as $h(s)=g(t)$. For heat speeds $v_h=-h'(s)$ and $v_g=-g'(t)$, the absolute and fractional error radii for a common slope reading are $E=|v_h-v_g|/2$ and $R=2E/(v_h+v_g)$.
+
+For each full comparison cutoff span $[a,b]$, take its central half $[(3a+b)/4,(a+3b)/4]$. On each arc, $E$ increases strictly and $R$ is strictly increasing and strictly convex in $E$. Recompute the normalization from that arc's endpoint budgets $E_0,E_1,R_0,R_1$. The unique maximum $M$ of the normalized budget difference satisfies $dR/dE=(R_1-R_0)/(E_1-E_0)$, and the fractional midpoint $F$ satisfies $R=(R_0+R_1)/2$. Interval bisection encloses both roots, and $ds/dt=v_g/v_h>0$ transfers the brackets to the reference inverse cutoff. In either inverse-cutoff coordinate let $D$ be the coordinate of $M$ minus that of $F$.
+
+| Cutoff band | Full-arc $D$ | Half-width $D$ | Ratio of full to half-width $D$ |
+| --- | --- | --- | --- |
+| First | $(-2.55553,-2.55551)\times10^{-5}$ | $(-6.38932,-6.38931)\times10^{-6}$ | $(3.99967,3.99969)$ |
+| Second | $(5.65457,5.65460)\times10^{-7}$ | $(1.41424,1.41426)\times10^{-7}$ | $(3.99828,3.99831)$ |
+
+After halving, the maximum still precedes the fractional midpoint in the first band and follows it in the second. The nearly fourfold change applies to these two finite spans. The two spectra still differ by about $2.56591\times10^{-13}$ in $J_2$ at fixed lower integration limit $1$. [Chapter 11 reduced vacuum moments](ch11-induced-gravity-and-dark-energy.md#sec-ch11-four-layer-hits) · [Chapter 13 relative-action derivatives in winding phases](ch13-winding-ladder-and-joint-vacuum.md)
+
 ## A.5 Counting Edge Bundles at the Critical Chord Length {#sec-ou-appa-clock-bundle-count}
 
 Use the critical-chord model in §2.1 with $D=724$. Choose vertex phases to preserve as many original edge transports as possible. [Chapter 2](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-1)
