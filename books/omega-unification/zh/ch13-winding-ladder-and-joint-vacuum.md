@@ -45,6 +45,19 @@ $$
 
 因此即使相位域随高度移动，固定逆温度仍使每个固定阶读数趋于 $1$。在变温情形，维持正的读数亏损要求 $54D_*\beta_H+\log(1+\varepsilon\beta_H)\ge\log N_\Gamma(H)-O(1)$。这里 $54D_*<2.42\times10^{-7}$。这些质量界由球壳与积分规定给出，RH 用于将极限读数与全谱参考比较。
 
+**临界冷却系数（手工推导，ARGUED）。** 沿用上述移动三窗模型。固定的 $105$ 圈见证在每个原生高度都以 $t_*$ 取得全局最小值，因此 $m_\gamma=m_0-d_\gamma$，其中 $d_\gamma=\delta(\gamma)B(t_*)$。原生软化 $\delta(\gamma)=(23/25)2^{-20}/(\gamma^2+\kappa)$ 的偏移量 $\kappa$ 为正。完整作用量在 $t_*$ 的辐边贡献为 $29.05331<B(t_*)<29.05332$，按 $27$ 个受影响三角面逐项求和，包含对相位恒定的项。因此 $d_\gamma$ 随高度严格递减至零。设 $\gamma_*=\min\Gamma$，$d_*=d_{\gamma_*}$。按同一个二阶导数证书在各高度对 $m_\gamma$ 作局部比较，上一段的收缩窗给出
+
+$$
+\frac{\mu(P)e^{-\beta_H m_\gamma-1}}{1+\varepsilon\beta_H}
+\le Z_{\gamma,H}\le e^{-\beta_H m_\gamma}.
+$$
+
+若 $\limsup_{H\to\infty}\beta_H d_*/\log N_\Gamma(H)<1$，任一固定有界高度段的归一化质量至多为常数乘 $(1+\varepsilon\beta_H)e^{\beta_H d_*}/N_\Gamma(H)$，因而趋于零。这时 $F_H(j)\to1$。若 $\liminf_{H\to\infty}\beta_H d_*/\log N_\Gamma(H)>1$，将其余高度的质量与 $\gamma_*$ 处的质量相比。固定上界 $M>\gamma_*$ 内的其余高度只有有限个，各自与最低能级有正能隙。对 $\gamma>M$，先选 $M$ 足够大，使 $d_\gamma$ 小到 $N_\Gamma(H)e^{-\beta_H(d_*-d_\gamma)}$ 一致指数衰减。两部分的指数衰减都压过前因子 $1+\varepsilon\beta_H$，所以质量集中在 $\gamma_*$，而 $F_H(j)\to\gamma_*^2/(\gamma_*^2+j^2 A^2)$。最低高度有重数时，同一核值覆盖它的全部重数。
+
+若 $\Gamma$ 取全部正零点高度，最低能差的倒数满足 $d_*^{-1}\in(9.02967,9.02969)\times10^6$。在 $A=1$ 时，经典 RH 给出的参考 $T_j$ 严格介于上述两种极限之间。临界系数本身处的极限还需要控制更细的归一化质量。
+
+
+
 在离散球壳上，之所以三角面回路能够区分取向、锁定 $J$ 的符号并撑起非平凡的相位势垒，根源在于四元数旋转的三元合成既不可交换，又在正交旋转轴基准半步三元组上给出严格正的有理球面盈余。如果两条相继旋转的合成可交换，那么闭合三角面的和乐便退化为平庸的阿贝尔相加，手征取向与 $\mathrm{CP}$ 符号也将随之蒸发。这两块几何基石在 Lean 4 内核中直接以精确代数恒等式冻结（其中第二条的传递公理表为空集 `axioms: []`）：
 
 ::: {.theorem #thm-ou-ch13-noncommutative-witness title="射影三元非交换见证与正交旋转轴半步三元组四分之一格拉姆余量" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.phalf_qhalf_noncommutative D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"}
