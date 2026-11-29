@@ -83,3 +83,39 @@ $$
 At the selected nodes, $q_*(y_r)/D(y_r)=(-1)^{r-1}$. At the ten remaining settings, $|q_*(x_k)/D(x_k)|<997/1000$. To reproduce this bound, enclose $\pi$ using Machin's formula, the first $34$ terms of each arctangent series, and the first omitted terms. Bound $x_k$ with the first $30$ cosine terms, the first omitted term, and the $1$-Lipschitz bound for cosine. Evaluate the Lagrange expression with rational outward rounding on a grid of denominator $10^{34}$. The largest upper bound among the unselected settings occurs at $k=12$.
 
 Write the numerator as $p(x)=D(x)R_{\mathrm{tr}}(x)$. The two candidate numerators $p_0\pm\eta q_*$ can give the same noisy readings $p_0(x_k)/D(x_k)$ at all eighteen settings. Any estimate of the residue trace at the pole $-t$ therefore has a worst-case error of at least $\eta |q_*(-t)|/|D'(-t)|$. A baseline $p_0$ with sufficiently large positive residues keeps both candidates positive at the level of the residue traces. Since $-t$ lies to the left of every sampling node, the signs of $\ell_r(-t)$ alternate. The eight-setting interpolation attains the lower bound at all six poles with the same nodes.
+
+## Static Source Calibration in the Nineteen-Site Quartic Action {#sec-ou-appa-quartic-static-exchange}
+
+Take the charge-five nineteen-site magnetic Laplacian $H$ at the $11431$st positive zero. Use a complex scalar field $\phi_n\in\mathbb C^{19}$ with fixed time step $h=1/4$ and periodic condition $\phi_N=\phi_0$. Add the same quartic potential at each site to obtain the action
+$$
+S=h\sum_{n=0}^{N-1}\left[\left\|\frac{\phi_{n+1}-\phi_n}{h}\right\|^2
++\phi_n^*H\phi_n+\lambda\sum_j|\phi_{nj}|^4\right],\qquad \lambda\ge0.
+$$
+Set $\Phi_N=\sqrt{h/N}\sum_n\phi_n$. The pole source is $p=e_{14}$ and the uniform reference source is $u=e_0+e_3+e_4$. Write $C_{N,\lambda}=\mathbb E[(p^*\Phi_N)\overline{u^*\Phi_N}]$. The common phase symmetry makes both source means zero, so this is the connected exchange.
+
+The prescribed path source is $J(w)=we_0+(1-w)(qe_3+\bar q e_4)/2$, with real $w$ and $q=((-83+13i\sqrt3)/86)^5$. Its average under the threefold rotation is $(1-\operatorname{Re}q)(w-w_0)u/3$, where $w_0=-\operatorname{Re}q/(1-\operatorname{Re}q)=71672243/365689129$. Both the pole source and the action are invariant under rotation, so the static exchange after contact subtraction is this real coefficient times $C_{N,\lambda}$. [Fixed spatial kernel and path source](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7256686057)
+
+A direct derivation with interval calculations gives strict bounds for every integer $N\ge64$.
+$$
+\operatorname{Re}C_{N,\lambda}>
+\begin{cases}
+0.0026030,&0\le\lambda\le10,\\
+0.02822\,h/\lambda,&10\le\lambda\le20,\\
+0.01896\,h/\lambda,&\lambda\ge20.
+\end{cases}
+$$
+In the weak-coupling range, let $v_j^0$ be the single-layer free variance for $64$ layers. Convexity of the quartic potential and the Brascamp–Lieb bound put the interacting covariance below the free covariance. Integration by parts gives the lower estimate. The covariance between the full real field coordinates $X$ and the action gradient is the identity, and the covariance of the gradient is the mean Hessian. Taking the Schur complement of this joint Gram matrix and projecting onto the time zero mode gives
+$$
+L=\big(H+40\operatorname{diag}(v^0)\big)^{-1}
+\preceq\mathbb E[\Phi_N\Phi_N^*]\preceq H^{-1}=G .
+$$
+For $0\preceq E\preceq G-L$, write $E=(G-L)^{1/2}T(G-L)^{1/2}$ with $0\preceq T\preceq I$. The minimum of $\operatorname{Re}(p^*Eu)$ is attained on the negative eigenspace of the associated Hermitian outer product. This extracts a lower bound on the real cross term from the matrix order. [Gram matrices and Schur positivity in OMEGA MATH](https://github.com/the-omega-institute/trureturing-books/blob/caec051cd203c35c509501348c144ebdd8411b47/books/omega-math/en/ch12-algebraic-extensions-and-schur-positivity.md#sec-ch12-lagrange-schur-positivity) · [Weak-coupling calculation](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257162463)
+
+At intermediate and strong coupling, complex-field integration by parts gives a path sum with magnetic phases. A spacetime site visited several times contributes an iterated single-site tail integral, with the order of iteration set by the visit count. The lower bound keeps a collection of paths with positive real part and subtracts a uniform upper bound on the negative contributions. The time averages needed for the single-site variance bounds can be decomposed into scalar terms using the spatial spectrum. For $a>b>0$, set $\rho=b/(a+\sqrt{a^2-b^2})$. Then
+$$
+\frac1N\sum_{k=0}^{N-1}\frac{1}{a-b\cos(2\pi k/N)}
+=\frac{1+\rho^N}{(1-\rho^N)\sqrt{a^2-b^2}}.
+$$
+The right-hand side decreases with $N$, so the free variance and absolute path diagonal bounds for $64$ layers apply to longer periods. The retained finite time paths have the same visit counts for all $N\ge64$. The bound on negative contributions uses the time zero mode and is also independent of $N$. [Intermediate-coupling path counts](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257162463) · [Strong-coupling bound](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257111806) · [Bounds for longer periods](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257214427)
+
+For fixed $\lambda$, the one-step time transfer operator is the Gaussian heat kernel weighted on both sides by half a layer of potential. It is a positivity-improving, nonnegative trace-class operator with a simple, isolated largest eigenvalue. Split the normalized transfer powers in each thermal trace into the ground-state projection and the remainder. Terms with one ground-state projection sum geometrically, and the total contribution with excitations on both sides vanishes as $N$ grows. The static exchange therefore has a zero-temperature limit. Each certified numerical bound has a strict margin that passes to this limit. At fixed $h=1/4$, the three direct edges from the pole give $\lambda C_{N,\lambda}\to3h/\pi$ uniformly for $N\ge64$, hence also at zero temperature. The continuous-time model has a strong-coupling leading term proportional to $\lambda^{-4/3}$. Positivity over its full coupling range remains open. Deriving the prescribed insertion and direct contact from the physical partition function remains part of the third question. [Zero-temperature limit and uniform leading term](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257214427) · [Continuous-time scaling](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257275933)
