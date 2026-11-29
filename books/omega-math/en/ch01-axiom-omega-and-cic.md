@@ -264,6 +264,27 @@ Let $G$ be a symmetric rational four-by-four matrix indexed from zero, with diag
 
 In the transport space above, $A=1-t$ and $C=1-\kappa(z,w')$. Law II gives four-point Gram positivity and nonnegative readings, so $C\le1$ and hence $d^2\le1-t$. At $t=3/5$, the five-point endpoint has $(13/20)^2=169/400>2/5$ and cannot occur in the whole space. This test uses opposite weights within each pair. For a prescribed table, the remaining directions impose further constraints on extension.
 
+**The ceiling on a common reading (hand derivation).** Divide four points into two pairs with mutual readings $r,s$. Write the cross readings in row order as $u,v,w,z$. Fix their mean $m=(u+v+w+z)/4$ and signed contrast $d=u-v-w+z$. The individual cross readings may vary. Suppose these data come from a symmetric rational positive semidefinite table with unit diagonal and readings in $[0,1]$. Set
+
+$$
+a=1+r,\qquad b=1+s,\qquad c=2m,\qquad L=a+b-2c,\qquad D=ab-c^2.
+$$
+
+A fifth point can have the same rational reading $q\in[0,1]$ against all four points in such a table exactly when
+
+$$
+q^2\ \le\ \begin{cases}
+D/(2L) & L>0,\\
+a/2 & L=0.
+\end{cases}
+$$
+
+Equal weights within each pair give the four-point form $2(at^2+2cth+bh^2)$, so $D\ge0$ and $L\ge0$. Give the fifth point weight $-2q(t+h)$. Completing the square leaves twice a binary form with coefficients $a-2q^2,c-2q^2,b-2q^2$ and determinant $D-2q^2 L$. For $L>0$, the identities $aL-D=(a-c)^2$ and $bL-D=(b-c)^2$ show that the determinant bound also ensures both diagonal coefficients are nonnegative. For $L=0$, the inequality $D\ge0$ forces $a=b=c$, and the residual form requires only $2q^2\le a$.
+
+To realize any admissible reading, average the original four-point table with the table obtained by simultaneously exchanging the two members of each pair, then add the common reading $q$. Averaging preserves $r,s,m,d$ and keeps the readings in $[0,1]$. The weights whose signs reverse under the exchange give a nonnegative form independent of the fifth point. The weights fixed by the exchange give twice the binary form just computed plus the completed square. The mixed term between these two parts vanishes, so the new table is positive semidefinite.
+
+For example, $r=s=1/2,m=1/4,d=1$ gives cross readings $(1/2,0,0,1/2)$ and the bound $q^2\le1/2$. A reading of $707/1000$ is feasible, and $708/1000$ violates the bound. The supremum $1/\sqrt{2}$ is irrational. This calculation settles five-point feasibility. The next example tests what transport across the whole space can require.
+
 **Five-point feasibility and global extension (hand derivation).** Take $t=4/5$, $a=b=c=e=0$, and $r=7/25$. Then $G$ splits into two orthogonal Gram blocks. The first two points have vectors $(1,0),(4/5,3/5)$ and the last three have vectors $(1,0),(4/5,3/5),(4/5,-3/5)$, so $G$ is positive semidefinite.
 
 Suppose these data came from a global model satisfying Laws I and II. The map $T(u)=[x,y,u]$ has inverse $T^{-1}(u)=[y,x,u]$ and preserves the reading. Write $u_j$ for the Gram vectors at $T^jz$. The squared norm of $u_{-1}-2t u_0+u_1$ is $2(1+r-2t^2)=0$. Positive semidefiniteness makes this combination orthogonal to $u_2$, so
