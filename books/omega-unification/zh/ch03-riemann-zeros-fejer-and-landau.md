@@ -937,6 +937,10 @@ $$
 
 排除计算覆盖两个连续参数。取 $x=e^{-\beta(E_{11831}-E_{11431})}$，在每个矩形上分别包络附加指数 $\delta/(E_{11831}-E_{11431})$。味读数的符号检验以及最弱时钟方向的 Rayleigh 上界随后适用于整个矩形。因此，使至少一个温度能够通过的能量偏移的下确界落在 $0.0000504$ 和 $0.0000506$ 之间，单位取模型的时钟能量。在这个中心引入偏移是额外的模型输入。
 
+五个平均观测量能否来自同一个相干夸克混合矩阵？记按 $us,cb,ub,cd$ 排列的四个平均概率为 $x,y,z,t$，平均的带符号 Jarlskog 不变量为 $J$。取 $A=(1-x-z)t$、$B=x(1-t-y)$、$C=zy$。酉矩阵前两行的正交关系给出一个三边平方为 $A,B,C$ 的闭合三角形，其有向面积的绝对值为 $|J|/2$，所以单个矩阵须满足 $H=4AC-(B-A-C)^2-4J^2=0$。对 $a=10^{-5}$ 处六个候选泊松中心的任意混合，只要它满足 $0.001$ 的时钟均方振幅下限，固定壳层作用就给出 $H>3.18\times10^{-14}$。这项检验用到全部五个平均观测量，包括只读取相位时仍有自由度的干涉项模长。
+
+先对六个纯中心矩阵计算，以六个概率之和代替常数一，把 $H$ 写成关于概率的四次齐次式。每个纯四次项的系数都为零；在多项式展开的多项系数基底中，所有混合项的系数均超过 $1.6540\times10^{-12}$。在每个中心可取两个带相位时钟分量的归一化差，让该方向在此中心振幅为零，在另五个中心的振幅模方均小于 $0.117$。结合时钟下限，这就限制了最大的制备概率，全部混合项的贡献超过 $4.21\times10^{-14}$。恢复正的泊松宽度时，对每个中心及其两侧各 $32$ 个相邻标号计算固定作用，再用 RH 全谱分母和酉性包络其余正负高度的贡献。这导致的 $H$ 改变量小于 $1.03\times10^{-14}$。要用相干矩阵描述全部五个读数，还需要改变制备或作用。
+
 ### 3.4.2 第 $8236$ 枚与第 $8359$ 枚如何跨入三物理窗口筛选
 
 把单窗统计升级为[第二卷](ch04-gauge-crossings-and-monotone-barriers.md)–[第四卷](ch10-regge-gravity-and-spin2.md)共同使用的**三物理窗口筛选**——同时要求（i）五种规范荷各留恰好三个轻模、（ii）两圈尖阈值强耦合落入 $0.117 < \alpha_s(M_Z) < 0.119$、（iii）四层一圈曲率比相对目标误差低于 $0.2\%$——逐枚编号穷举揭示出另一幕极具戏剧性的图景（`CERT / MODEL`，复算脚本 [`ch39-first-three-mode-observables.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-first-three-mode-observables.py) 与 [`ch39-neutral-site-variance-gap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-neutral-site-variance-gap.py)）：
