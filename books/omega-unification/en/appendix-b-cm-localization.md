@@ -1,0 +1,315 @@
+# CM Weil Localization and Short-Window Obstructions
+
+Short-support coercivity controls local tests. Starting from the [complete CM Weil form and its Gamma energy](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-weil-tests), we derive the exact sliding-window interaction and test whether the local margin can absorb it. The analysis remains a manual derivation (`ARGUED`).
+
+## The Arithmetic Input Still Needed for Arbitrary Support
+
+Why does positivity on short intervals not immediately combine into positivity for arbitrary support? Sliding windows identify the exact interaction term. The following remains a manual derivation (`ARGUED`), without assuming the desired zero localization. Write the complete arithmetic part as
+
+$$
+\begin{aligned}
+\mathcal W_{\rho,5}(f)&=\mathcal A(f)
+ +\sum_{r\in\mathcal D}a_r\operatorname{Re}C(r),\\
+a_{m\log p}&=-\frac{2b_\rho(p,m)\log p}{p^{m/2}}
+ \quad(p\ne5,\ m\ge1,\ p^m\equiv1\pmod5),\\
+a_{2j\log5}&=-\frac{\log5}{5^j}\quad(j\ge1).
+\end{aligned}
+$$
+
+$\mathcal D$ is the set of positive displacements in these two coefficient formulas. The first includes the inertia-invariant contribution at $23$ exactly once; the second retains the primitive local correction at $5$. If $f$ is supported in an interval of length $R$, only $r<R$ can contribute.
+
+Take a real $g\in C_c^\infty(\mathbb R)$ supported in an interval of length $L$, with $\|g\|_2=1$. Put
+
+$$
+\begin{aligned}
+f_t(u)&=g(u-t)f(u),\\
+\kappa_g(v)&=\int_{\mathbb R}g(u+v)g(u)\,du,\\
+\int_{\mathbb R}\|f_t\|_2^2\,dt&=\|f\|_2^2,\qquad
+\int_{\mathbb R}C_{f_t}(v)\,dt=\kappa_g(v)C(v).
+\end{aligned}
+$$
+
+Change of variables and Fubini's theorem give the last two identities. The function $\kappa_g$ is real and even, with $|\kappa_g|\le1$, $\kappa_g(0)=1$, and $\kappa_g(v)=0$ for $|v|\ge L$. The [Gamma-energy representation of the complete form](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support) gives
+
+$$
+\begin{aligned}
+\Gamma_g(f)&=2\int_0^\infty K(v)
+ (1-\kappa_g(v))\operatorname{Re}C(v)\,dv,\\
+\mathcal R_g(f)&=\Gamma_g(f)
+ -\sum_{r\in\mathcal D}a_r(1-\kappa_g(r))
+                   \operatorname{Re}C(r),\\
+\mathcal W_{\rho,5}(f)
+ &=\int_{\mathbb R}\mathcal W_{\rho,5}(f_t)\,dt
+   -\mathcal R_g(f).
+\end{aligned}
+$$
+
+The sign of the Gamma term follows from $\int\mathcal A(f_t)\,dt-\mathcal A(f)=\Gamma_g(f)$; each arithmetic term multiplies $C(r)$ by $\kappa_g(r)$. Also, $1-\kappa_g(v)=\|g(\cdot+v)-g\|_2^2/2\le v^2\|g'\|_2^2/2$, cancelling the singularity of $K(v)$ at zero. At infinity $K$ decays exponentially, and every arithmetic sum is finite, justifying the exchanges and subtraction.
+
+If all tests supported in length $L$ satisfy $\mathcal W_{\rho,5}(h)\ge\varepsilon\|h\|_2^2$, integration yields
+
+$$
+\mathcal W_{\rho,5}(f)\ge\varepsilon\|f\|_2^2-\mathcal R_g(f).
+$$
+
+Thus an independent signed bound $\mathcal R_g(f)\le\varepsilon\|f\|_2^2$ for every $f$ would complete this localization route. It retains both partial overlaps within the window and every arithmetic displacement outside it, where $\kappa_g(r)=0$. But replacing each local form by a scalar lower bound discards energy. Retain the excess by setting
+
+$$
+\begin{aligned}
+E_g(f)&=\int_{\mathbb R}\left(\mathcal W_{\rho,5}(f_t)
+                    -\varepsilon\|f_t\|_2^2\right)dt,\\
+\mathcal W_{\rho,5}(f)-\varepsilon\|f\|_2^2
+ &=E_g(f)-\mathcal R_g(f).
+\end{aligned}
+$$
+
+Take $\varepsilon=1/1000$. By retaining excess Gamma energy, the [cell certificate for the complete form](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support) proves $E_g(f)\ge\mathcal R_g(f)$ for the entire test class of support length at most $\log331$, for every such normalized smooth window. This comparison follows from the complete-form certificate; the shorter-interval scalar margin alone does not imply it. The remainder obstructions below do not exclude this comparison.
+
+**The cost of taking absolute values term by term.** Set $D_g=2\int_0^\infty K(v)(1-\kappa_g(v))\,dv$. Cauchy–Schwarz gives
+
+$$
+\mathcal R_g(f)\le
+ \left(D_g+\sum_{\substack{r\in\mathcal D\\r<R}}
+ |a_r|(1-\kappa_g(r))\right)\|f\|_2^2.
+$$
+
+$D_g$ is precisely the Gamma energy of the normalized window $g$. Applying the [exterior-energy bound](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support) on both sides gives
+
+$$
+\begin{aligned}
+D_g&\ge2h(L/2)=2\log\coth(L/8)>4e^{-L/4},\\
+L=\log281\quad&\Longrightarrow\quad
+D_g>\frac4{281^{1/4}}>\frac45>\frac1{1000}.
+\end{aligned}
+$$
+
+The strict inequalities use $\log((1+x)/(1-x))>2x$ for $0<x<1$ and $281<5^4$. Moreover, $D_g$ cannot be reduced as a uniform upper bound for the Gamma interaction alone: take a real $\phi\in C_c^\infty$ with $\|\phi\|_2=1$ and set $f_M(u)=M^{-1/2}\phi(u/M)$. Then $C_{f_M}(v)=C_\phi(v/M)\to1$, and dominated convergence gives $\Gamma_g(f_M)\to D_g$. With only the fixed margin $\varepsilon=1/1000$, closing the displayed absolute-value estimate already requires $L>4\log4000$, before accounting for arithmetic losses.
+
+This rules out combining the existing margin with that separate absolute-value estimate; it constructs no negative test for $\mathcal W_{\rho,5}$. Whether retaining signs suffices must be tested for a concrete window.
+
+**From the sine window to every short window.** Sines have an explicit autocorrelation: test this candidate first, then ask whether another window can remove the loss. The following is still a manual derivation (`ARGUED`). Set $L=\log281$ and $B=\log311$, and define
+
+$$
+\begin{aligned}
+h_T(u)&=\sqrt{\frac2T}\sin\frac{\pi u}{T}\quad(0<u<T),
+ \qquad h_T(u)=0\quad(u\notin(0,T)),\\
+k(x)&=(1-x)\cos(\pi x)+\frac{\sin(\pi x)}\pi\quad(0\le x\le1),
+ \qquad k(x)=0\quad(x\ge1),\\
+\kappa_{h_T}(v)&=k(|v|/T),\qquad \|h_T\|_2=1,
+ \qquad \|h_T'\|_2^2=\frac{\pi^2}{T^2}.
+\end{aligned}
+$$
+
+Integrating the product of two sines gives the autocorrelation. Since $k'(x)=-\pi(1-x)\sin(\pi x)\le0$, we have $0\le k\le1$. Here $B=\log311$, so the term at $311$ in the [complete arithmetic census](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support) lies at the test-support endpoint. The interior candidate $281$ still has trace zero: $q$ has just one root, $129$, modulo $281$, so $b_\rho(281,1)=0$. The endpoint $311$ has zero autocorrelation. The nonzero arithmetic terms remain precisely the same thirteen, including the primitive correction at $25$, with $23^4$ outside the support. Take $g=h_L$, $f=h_B$, and write $J=\sum_ja_j(1-k(s_j/L))k(s_j/B)$. Divide the Gamma integral into $1024$ cells in $v/B$, taking right endpoints for decreasing $K,k$ and left endpoints for increasing $1-k$. This gives
+
+$$
+\Gamma_{h_L}(h_B)>\frac{5769}{10000},\qquad
+\frac{3568}{10000}<J<\frac{3569}{10000},\qquad
+\mathcal R_{h_L}(h_B)>\frac{22}{100}.
+$$
+
+The [exact rational certificate](https://github.com/the-omega-institute/trureturing-books/issues/3681) uses logarithmic series with tail bounds, Machin's formula, and Taylor remainders, independently of floating-point quadrature. Approximate $h_L,h_B$ in $H^1$ by normalized real $C_c^\infty$ functions inside their respective open intervals. Autocorrelation convergence and $1-\kappa_g(v)\le\min\{2,v^2\|g'\|_2^2/2\}$ permit dominated convergence, so sufficiently close smooth windows and tests still give $\mathcal R_g(f)>1/5$.
+
+For any real $g\in C_c^\infty(\mathbb R)$ with $\|g\|_2=1$ supported in an interval of length $L$, a stronger obstruction holds: $\mathcal R_g(h_B)>1/100$. Translate the support to $[0,L]$ and set $\varphi(x)=\sqrt Lg(Lx)$, zero outside $(0,1)$. Writing the loss $1-\kappa_g$ as a squared translation difference gives
+
+$$
+\begin{aligned}
+w(v)&=K(v)k(v/B),\qquad c_j=a_jk(s_j/B),\qquad S=\sum_jc_j,\\
+(T_c\varphi)(x)&=\frac12\sum_jc_j\bigl(\varphi(x-s_j/L)+\varphi(x+s_j/L)\bigr),\\
+V(x)&=\int_{Lx}^{B}w(v)\,dv+\int_{L(1-x)}^{B}w(v)\,dv,\\
+\mathcal R_g(h_B)&=\int_0^1(V(x)-S)|\varphi(x)|^2\,dx+\langle T_c\varphi,\varphi\rangle\\
+&\quad+\frac L2\int_0^1\!\int_0^1w(L|x-y|)|\varphi(x)-\varphi(y)|^2\,dx\,dy.
+\end{aligned}
+$$
+
+Choosing a window has become a fixed signed energy problem. Take $N=64$, $h=1/N$, $I_i=(ih,(i+1)h)$, and write $\varphi=p+r$, where $p|_{I_i}=z_i$ and $\int_{I_i}r=0$. Choose rational minorants $q_{ik}\le Lw(L(|i-k|+1)h)$ and $v_i\le\inf_{I_i}V$. Since $w$ is nonnegative and decreasing, the first bounds the kernel on each pair of cells. For the second, integrate from $L(i+1)h$ and $L(1-ih)$ to $B$, keeping the complete contained cells of a $4096$-step uniform mesh and using right rectangles. Then
+
+$$
+\begin{aligned}
+\gamma_i&=h\sum_kq_{ik},\qquad
+ z^*Gz=h^2\sum_{i<k}q_{ik}|z_i-z_k|^2,\\
+\Gamma_g(h_B)&\ge z^*(G+h\operatorname{diag}(v_i))z
+ +\sum_i(v_i+\gamma_i)\|r\|_{L^2(I_i)}^2,\\
+A&=\frac{71}{100},\quad S_+=\frac{438}{1000},\quad
+ \varepsilon=\frac1{100},\quad\beta=\frac{49}{10},\quad\eta=10^{-6},\\
+\|T_c\|&\le\sum_j|c_j|<A,\qquad \sum_j|\bar c_j|<A,\qquad S<S_+,\\
+ \min_i(v_i+\gamma_i-S_+-A-\varepsilon)>\beta.
+\end{aligned}
+$$
+
+The [complete rational generator](https://github.com/the-omega-institute/trureturing-books/issues/3693) verifies these bounds and the following matrices. It uses the [elementary-function enclosures](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support), taking lower endpoints for $q_{ik},v_i$, and rational approximations $\bar c_j,\bar d_j$ to $c_j,d_j=s_j/L$ with error strictly below $\delta=10^{-12}$. Put $B_{ik}=\langle T_c\mathbf1_{I_k},\mathbf1_{I_i}\rangle$, using the mass matrix $hI$ to normalize operator norms. Thus
+
+$$
+\begin{aligned}
+(B_0)_{ik}&=\frac12\sum_{j,\sigma=\pm1}\bar c_j
+ |I_i\cap(I_k+\sigma\bar d_j)|,\\
+\|B-B_0\|_{hI}&\le64^2\delta(A+13h)
+ =\frac{1461}{390625000000}<\eta,\\
+H&=G+h\operatorname{diag}\!\left(v_i-S_+-\varepsilon-\frac{A^2}{\beta}-\eta\right)+B_0,\\
+\mathcal R_g(h_B)-\varepsilon\|\varphi\|_2^2
+ &\ge z^*Hz+\beta\|r\|_2^2-2A\|p\|_2\|r\|_2
+       +\frac{A^2}{\beta}\|p\|_2^2\ge z^*Hz.
+\end{aligned}
+$$
+
+Overlap lengths in the first line are $1$-Lipschitz in displacement, giving the error bound in the second. The reserved $\eta$ absorbs that error; the last line uses $|\langle T_cp,r\rangle|\le A\|p\|_2\|r\|_2$ and completes a square. All $64$ outward-rounded rational LDL pivots exceed $1/1000$, so $H$ is positive definite. If $p\ne0$, then $z^*Hz>0$; if $p=0$, the term $\beta\|r\|_2^2>0$ remains. Hence every normalized window satisfies the strict bound $\mathcal R_g(h_B)>1/100$, including all fluctuations within cells.
+
+One smooth test can be chosen before the window. Set $t=10^{-8}$ and smooth $(h_B-t)_+$ by convolution with the nonnegative unit-integral kernel proportional to $\exp[-1/(1-(2x/t)^2)]$ on $|x|<t/2$ and zero elsewhere. Call the result $w$. Since $5<B<6$, the sine has Lipschitz constant below $2/5$, so $w$ is supported in $[t/2,B-t/2]$. Clipping costs at most $\sqrt B\,t$ in $L^2$. The clipped derivative has norm at most $\|h_B'\|_2<1$, so averaging translations costs at most another $t/2$. Thus $\|w-h_B\|_2<3t$. The normalized real smooth test $f=w/\|w\|_2$ satisfies $d=\|f-h_B\|_2<6t$ and $\|f'\|_2+\|h_B'\|_2<3$.
+
+Write $C_q$ for the autocorrelation of a real unit test $q$. Expressing $1-C_q(v)$ as half the squared translation increment and factoring the difference of squares gives $|C_f(v)-C_{h_B}(v)|\le3|v|d$. Expanding the inner products also gives the bound $2d$. Since $K(v)\le1/v$, $|1-\kappa_g|\le2$, and both correlations vanish for $v\ge B$, the Gamma error is at most $12Bd<72d$. Each of the twelve ordinary coefficients has magnitude below $4$ because $|b_\rho|\le2$ and $\log(p)/\sqrt{p^j}\le2/e$. The primitive correction has magnitude below $1$, so the arithmetic error is at most $4d(12\cdot4+1)=196d$. The sine bound above now gives $\mathcal R_g(f)>m=1/100-268\cdot6t=124799/12500000$ simultaneously for all single-interval windows of length at most $L$.
+
+Allow the real smooth unit window $g$ to occupy finitely many intervals of length at most $L$ separated by gaps of at least $L$. Each nonzero restriction extends smoothly by zero across the gaps. Write $p_i$ for its squared norm and $u_i$ for its unit normalization, so $\sum_i p_i=1$. For $0\le v\le L$, distinct intervals can meet after translation only at an endpoint, giving $\kappa_g(v)=\sum_i p_i\kappa_{u_i}(v)$. Beyond $L$ each diagonal correlation vanishes. Every active arithmetic shift is at most $\log271$, leaving only the Gamma tail in the cross term.
+
+$$
+\mathcal R_g(f)-\sum_i p_i\mathcal R_{u_i}(f)
+=-2\int_L^B K(v)C_f(v)\kappa_g(v)\,dv .
+$$
+
+Clipping and averaging preserve the sine's Lipschitz bound, and $\|w\|_2>1-3t>4/5$, so $f$ has Lipschitz constant below $1/2$. For $s=B-v$, the two endpoint bounds give $|C_f(B-s)|\le\int_0^s x(s-x)\,dx/4=s^3/24$. Since $K(L)=\sqrt{281}/280<17/280$ and $B-L<30/281<11/100$, the absolute cross term is below $17(11/100)^4/13440$. Thus $\mathcal R_g(f)>13418139583/1344000000000>1/200$ independently of the number and positions of the intervals. This bounds the signed remainder. Positivity of the complete form on arbitrary support still requires
+
+$$
+\mathcal P_5(f*\widetilde f)+\mathcal E_5(f*\widetilde f)
+ \le\mathcal A(f)\qquad\bigl(f\in C_c^\infty(\mathbb R)\bigr).
+$$
+
+If all four factors have their zeros on the central line, the spectral pairing is $\tfrac14\sum m_\lambda(\varrho)|F(\varrho)|^2\ge0$. The converse classical Weil separation criterion requires the whole test class; applied to the product of the four completions, zero multiplicities add without cancellation. Checking finitely many tests, controlling only the [short-support class](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support), or assuming the desired zero localization to prove positivity does not supply this input for arbitrary support. An off-line reflected pair $\varrho,1-\bar\varrho$ contributes $2m\operatorname{Re}(F(\varrho)\overline{F(1-\bar\varrho)})$, rather than a squared modulus. The class character's order-three arithmetic remains in the $S_3$ power traces inside $\mathcal P_5$; external Dirichlet GRH has not bounded this whole quadratic form. Nor has [the theta-lift norm identity](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) identified it with a nonnegative norm. Even positivity leaves multiplicities as positive weights: simplicity of zeros and an independent human-proof route still require their own arguments.
+
+## Why the Positive Margin Must Shrink {#sec-ou-appb-cm-vanishing-margin}
+
+The finite-support certificates give a positive margin for the complete form. Can a fixed margin such as $1/1000$ survive as the containing interval grows without bound? The answer is no, independently of whether the four CM factors satisfy GRH. The following manual argument (`ARGUED`) identifies the obstruction and the weaker estimate an exhaustion argument actually needs.
+
+Define the best lower margin at support length $R>0$ by
+
+$$
+c(R)=\inf_{\substack{f\in C_c^\infty((0,R);\mathbb C)\\\|f\|_2=1}}
+       \mathcal W_{\rho,5}(f).
+$$
+
+Translation leaves the complete form unchanged. The nonnegative Gamma energy and the finitely many arithmetic shifts below $R$ give $c(R)\ge a_0-\sum_{r<R}|a_r|> -\infty$, with $a_0$ from the [Gamma-energy formula](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support) and $a_r$ from the arithmetic formula above. The test classes are nested, so $c(R)$ is nonincreasing. Nevertheless,
+
+$$
+\lim_{R\to\infty}c(R)\le0.
+$$
+
+The limit may be $-\infty$. Equivalently, for every $\varepsilon>0$ some finite interval admits a complex smooth unit test with $\mathcal W_{\rho,5}(f)<\varepsilon$. This assertion does not specify an effective interval length or a negative test.
+
+To prove it, first suppose all four factors have their zeros on the critical line. Count each factor's multiplicities in the locally finite measure
+
+$$
+\mu=\frac14\sum_{\lambda\in\mathcal X_5}
+       \sum_{1/2+i\gamma\in\mathcal Z_\lambda}
+       m_\lambda(1/2+i\gamma)\,\delta_\gamma,
+\qquad
+\mathcal W_{\rho,5}(f)=\int_{\mathbb R}|\widehat f(t)|^2\,d\mu(t).
+$$
+
+The zeros form a discrete set and their count, including multiplicities with $|\gamma|\le T$, is $O(T\log(2+T))$. Choose $t_0$ outside this set and a small open interval about $t_0$ containing no zero height. Fix $h\in C_c^\infty((0,1);\mathbb C)$ with $\|h\|_2=1$, and set
+
+$$
+\begin{aligned}
+f_R(u)&=R^{-1/2}h(u/R)e^{-it_0u},\qquad \|f_R\|_2=1,\\
+\widehat h(v)&=\int_0^1h(x)e^{ivx}\,dx,\\
+\widehat f_R(t)&=\sqrt R\,\widehat h(R(t-t_0)).
+\end{aligned}
+$$
+
+These long packets concentrate their Fourier mass in the gap between zero heights. Integration by parts $N\ge1$ times has no boundary terms and gives $|\widehat h(v)|\le\|h^{(N)}\|_1|v|^{-N}$ for $v\ne0$. The gap removes the singularity in the next integral, while the zero count controls its tail:
+
+$$
+\begin{aligned}
+M_N&=\int_{\mathbb R}|t-t_0|^{-2N}\,d\mu(t)<\infty,\\
+0\le c(R)&\le\mathcal W_{\rho,5}(f_R)
+ \le\|h^{(N)}\|_1^2 M_N R^{1-2N}\qquad(R\ge1).
+\end{aligned}
+$$
+
+For example, dyadic shells of height $2^j$ contribute $O(j2^{(1-2N)j})$ to $M_N$, a summable sequence for every $N\ge1$. Thus, under the line hypothesis, $c(R)$ tends to zero faster than every inverse power, with constants depending on $h,t_0,N$ and the zero measure. No numerical value of these constants is asserted.
+
+Now suppose a fixed $\varepsilon>0$ were a lower bound for every support length. Every compact smooth test fits some interval, so the complete form would be nonnegative on the whole test class. The classical Weil separation criterion for the product of the four entire completions would then put all its zeros on the line; multiplicities add and cannot cancel. The packet bound just proved would contradict the fixed $\varepsilon$. This proves the unconditional obstruction. The line hypothesis was used inside the contradiction; it has not been proved for the CM factors.
+
+### An Explicit Low-Energy Packet of Length Nine {#sec-ou-appb-cm-low-packet}
+
+The arithmetic side exhibits the obstruction at a definite length: there exists $f\in C_c^\infty((0,9);\mathbb C)$ with $\|f\|_2=1$ such that
+
+$$
+0<\mathcal W_{\rho,5}(f)<\frac9{10000}<\frac1{1000},
+\qquad c(9)<\frac9{10000}.
+$$
+
+The following remains a manual derivation (`ARGUED`), without assuming any zero localization. It gives an upper bound for one test; the [certificate through length $\log331$](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support) gives a lower bound for an entire test class, over a different range.
+
+Start with a squared-sine envelope and complex modulation, extending by zero outside the interval:
+
+$$
+\begin{aligned}
+b(u)&=\sqrt{\frac8{27}}\sin^2\frac{\pi u}{9}\quad(0<u<9),
+\qquad g(u)=b(u)e^{-iu/3},\\
+k_2(x)&=\frac{(1-x)(2+\cos(2\pi x))}{3}
+       +\frac{\sin(2\pi x)}{2\pi}\quad(0\le x\le1),\\
+\|g\|_2&=1,\qquad
+\operatorname{Re}C_g(v)=k_2(v/9)\cos(v/3)\quad(0\le v\le9),\\
+\|g'\|_2^2&=d_0=\frac{4\pi^2}{243}+\frac19.
+\end{aligned}
+$$
+
+Set $k_2(x)=0$ for $x\ge1$. Integrating the product of the two squared sines gives the autocorrelation. Here $g\in H_0^1((0,9))$; the continuity estimate below extends the complete form to this function. Retaining all signed coefficients $a_r$ defined above, write
+
+$$
+\begin{aligned}
+D(g)&=2\int_0^\infty K(v)(1-\operatorname{Re}C_g(v))\,dv,\\
+\mathcal W_{\rho,5}(g)&=a_0+D(g)
+ +\sum_{r<9}a_r k_2(r/9)\cos(r/3).
+\end{aligned}
+$$
+
+Since $8103<e^9<8104$, enumerating all $p^m\le8103$ covers the entire arithmetic sum. At each relevant prime, count the roots of $q(x)=x^3-x-1$ modulo $p$ directly to determine the Frobenius type, then take the standard representation's power trace at every power satisfying $p^m\equiv1\pmod5$. There are $131$ nonzero ordinary coefficients and $135$ zero-trace displacements, together with the two primitive corrections at $25,625$. Since $23^4>e^9$, no inertia-invariant term is active here, and none is subtracted separately. The calculation retains all $133$ nonzero signed terms.
+
+A positive series encloses the Gamma integral without numerical quadrature. Put $\alpha_j=j+1/2$ and $J=512$. Then
+
+$$
+\begin{aligned}
+D_J&=2\sum_{j=0}^{J-1}\left(\frac1{\alpha_j}
+ -\int_0^9e^{-\alpha_jv}k_2(v/9)\cos(v/3)\,dv\right),\\
+0\le D(g)-D_J&\le
+ 2d_0\sum_{j\ge J}\alpha_j^{-3}
+ \le\frac{d_0}{(J-1/2)^2}<\frac{11}{10^7}.
+\end{aligned}
+$$
+
+The first line follows from $K(v)=\sum_{j\ge0}e^{-\alpha_jv}$; every term is nonnegative, so Tonelli's theorem applies. The tail bound uses $1-\operatorname{Re}C_g(v)\le d_0v^2/2$ and integral comparison for a decreasing function. The finite integrals require only cosine and sine integrals at frequencies $1/3,2\pi/9\pm1/3$. For $z=\alpha-i\beta$, these are combinations of the real and imaginary parts of
+
+$$
+\int_0^9(1-v/9)e^{-zv}\,dv
+ =\frac1z-\frac{1-e^{-9z}}{9z^2},\qquad
+\int_0^9e^{-zv}\,dv=\frac{1-e^{-9z}}z.
+$$
+
+The [complete rational interval certificate and generator](https://github.com/the-omega-institute/trureturing-books/issues/3765) enclose $a_0$, the finite integrals, and every arithmetic term using logarithmic series, Machin's formula, Taylor remainders, and an Euler–Maclaurin remainder bound at the $64$th harmonic number. Each interval operation rounds outwards. Including the series tail above gives
+
+$$
+\frac{86}{100000}<\mathcal W_{\rho,5}(g)<\frac{87}{100000}.
+$$
+
+Finally, smooth explicitly. Set $t=10^{-10}$ and convolve $(b-t)_+$ with the nonnegative unit-integral kernel proportional to $\exp[-1/(1-(2u/t)^2)]$ on $|u|<t/2$, zero elsewhere. Call the result $w$ and set $f(u)=e^{-iu/3}w(u)/\|w\|_2$. Since $b$ has Lipschitz constant below $1/4$, clipping leaves a distance greater than $4t$ from each endpoint, so the convolution remains compactly supported in $(0,9)$. Clipping costs at most $3t$ in $L^2$; since $\|b'\|_2<1/2$, convolution costs less than $t/4$. Thus $\|w-b\|_2<4t$, normalization gives $d=\|f-g\|_2<8t$, and $\|f'\|_2+\|g'\|_2<3$.
+
+For two unit tests, factoring the difference of squared translation increments gives $|\operatorname{Re}(C_f(v)-C_g(v))|\le3|v|d$; expanding inner products also gives $2d$. Both autocorrelations vanish for $v\ge9$, and $K(v)\le1/v$, so the Gamma-energy error is below $54d$. Since $|b_\rho|\le2$ and $\log p/\sqrt{p^m}\le2/e$, ordinary coefficients have magnitude below $4$; primitive corrections have magnitude below $1$. Thus the arithmetic error is below $2\cdot133\cdot4d=1064d$. Consequently,
+
+$$
+|\mathcal W_{\rho,5}(f)-\mathcal W_{\rho,5}(g)|
+ <1118d<8944t.
+$$
+
+This also justifies the fixed-support $H^1$ continuity used above, and proves the claimed strictly positive value and upper bound for the smooth test. Hence the complete coercivity margin $1/1000$ cannot extend from the certified short intervals through length $9$. This packet supplies no negative test and does not decide whether all length-$9$ tests are nonnegative.
+
+### A Suitable Target for Support Exhaustion
+
+It suffices to prove independently, for an unbounded sequence of lengths, that
+
+$$
+R_j\longrightarrow\infty,\qquad \eta_j\ge0,\qquad \eta_j\longrightarrow0,
+\qquad c(R_j)\ge-\eta_j.
+$$
+
+Indeed, after translation and normalization, each fixed nonzero compact smooth test belongs to all sufficiently large classes. Its lower bound tends to zero; homogeneity gives the assertion for the original test as well. This would establish full Weil positivity and hence the four-factor CM zero localization by the same criterion. It permits an error tending to zero; a fixed positive margin cannot persist. No such exhaustion estimate is established by the finite certificates above.
+
+This boundary complements the roughly $76\,000$-line [compact Dirichlet GRH proof](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md) and the [Brox and Rubinstein simplifications discussed in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge). It supplies a target for an independent positivity argument for these irreducible CM factors. General Dedekind, Hecke, and Artin GRH and simplicity of zeros retain their separate open status; positive multiplicities of any size are allowed throughout this argument.

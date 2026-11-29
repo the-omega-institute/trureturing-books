@@ -233,7 +233,7 @@ $$
           +\frac{\eta_N}{\gamma_N}\right)\sqrt{R(v)}.
 $$
 
-因此，对前述缩放误差下极限有限的试探，沿维数趋于无穷的序列认证 $\mathcal E_{N_j}\to0$ 就足够保留尖锐可达上界，不需要计算 $P_N\chi$。这里没有给出与维数无关的谱隙：$g,\ell,\sigma$ 可能缩小，Gram 包络误差还会被候选系数与换基放大，这些因素均须保留在精度预算中。Gram 认证阶段使用有理对数包络；配平后的试探误差证书才没有对数项。这些残差与包络公式仍是手工推导，未另经 Lean 核验。
+因此，对前述缩放误差下极限有限的试探，沿维数趋于无穷的序列认证 $\mathcal E_{N_j}\to0$ 就足够保留尖锐可达上界，不需要计算 $P_N\chi$。这里没有给出与维数无关的谱隙：$g,\ell,\sigma$ 可能缩小，Gram 包络误差还会被候选系数与换基放大，这些因素均须保留在精度预算中。上述 Gram 残差检验使用有理对数包络；下文对实际零尾基给出无对数的谱隙检验。这些残差与包络公式仍是手工推导，未另经 Lean 核验。
 
 **直接认证归一化尾方向（手工推导）。** 配平只使用 $u_K/\alpha_K$，所以也可直接认证这个方向，而不先逼近未归一化的 $u_K$。在 $1\le K\le N$ 内简记 $T=T_K$、$G=G_K$、$a=a_K$，并令内区间 Gram 矩阵为
 
@@ -318,7 +318,89 @@ $$
 
 例如，取抽象 Gram 数据 $a=(1,1/2)^{\top}$、$Z=(-1/2,1)^{\top}$、$H_0=ZZ^{\top}$。完整 $H_0$ 奇异，但 $A=25/16>0$；令 $r=e_1$，则 $s=1$、$h=-5/8$、$b_*=(4/5,2/5)^{\top}$，误差精确为 $1/4$，以 $E=0$、$g_Z=25/16$ 即可认证。这仅说明受限检验可覆盖完整谱隙检验无法覆盖的数据，不声称这些是实际 Nyman 基的内矩阵。以上受约束恒等式和包络界均为**手工推导，未另经 Lean 核验**。
 
-对原有理试探 $v\in V_N$，令 $\widehat Bv=v-S(v)\widehat w$，则其系数仍为有理数且尾矩精确为零。当 $\chi\in\mathcal V$ 时，由三角不等式与 $|S(v)|\le\sqrt{R(v)}$，
+**直接用加权残差认证实际 Nyman 合成。** 附录 N 的加权 Gram 下界给出 $\sum_{k=1}^K|d_k/k|^2\le 36H_K^2\|T_Kd\|_2^2$，其中 $H_K=\sum_{k=1}^K1/k$。用这条界可在原系数坐标中完成认证。见 [@rem-ch34-nbb-gram-spectral-and-pruning]。
+
+设 $d=r/s-b_*$，其中 $s=a^\top r\ne0$，并取任意有理数 $\tau$。由 $a^\top d=0$ 和 $b_*$ 的约束驻点方程得
+
+$$
+\|T_Kd\|_2^2=d^\top H_0d=\frac{d^\top(H_0r-\tau a)}s .
+$$
+
+令 $e=H_0r-\tau a$。加权柯西–施瓦茨给出 $|d^\top e|\le\|(d_k/k)_k\|_2\|(ke_k)_k\|_2$。代入 Gram 下界，在 $\|T_Kd\|_2>0$ 时约去一份合成范数后平方。合成范数为零时误差界直接成立。由逐项包络 $|H_0-\widehat H_0|\le E$，可取全有理预算
+
+$$
+\mathcal D_K^{\mathrm{wt}}=\frac{36H_K^2}{s^2}
+\sum_{k=1}^K k^2
+\bigl(|(\widehat H_0r)_k-\tau/k|+(E|r|)_k\bigr)^2,
+\qquad
+\left\|\frac{T_Kr}{s}-w_*\right\|_2^2\le\mathcal D_K^{\mathrm{wt}} .
+$$
+
+取 $\tau=K^{-1}\sum_k k(\widehat H_0r)_k$ 可最小化加权中点残差的平方和。这个手工推导适用于实际 Nyman 基，所需输入是矩阵逐项包络、有理候选及其非零尾矩。认证无需换基或另行分解矩阵求谱隙。
+
+**实际零尾基的有限阶梯证书。** 固定 $K\ge2$。对显式基 $Z_k=e_k-e_1/k$（$2\le k\le K$），其函数 $\psi_k=\rho_k-\rho_1/k$ 在倒数整数区间上恰为常数：
+
+$$
+\begin{aligned}
+I_j&=(1/(j+1),1/j),&
+v_{j,k}&=\frac jk-\left\lfloor\frac jk\right\rfloor
+         =\frac{j\bmod k}{k},\\
+\psi_k|_{I_j}&=v_{j,k},&
+A_M&=\sum_{j=1}^{M-1}\frac{v_jv_j^{\top}}{j(j+1)},\\
+A&=\sum_{j=1}^{\infty}\frac{v_jv_j^{\top}}{j(j+1)},&
+0\preceq A-A_M&\preceq\frac{\|\beta\|_{\ell^2}^2}{M}I,
+\qquad \beta_k=1-1/k.
+\end{aligned}
+$$
+
+这里 $j\ge1$、整数 $M\ge1$，$v_j,\beta$ 的指标均为 $2\le k\le K$；$A$ 正是 $Z^{\top}H_0Z$。将两个小数部分展开，$1/x$ 项消去，就得到阶梯值；$x>1$ 时所有 $\psi_k$ 为零。每个区间长度为 $1/[j(j+1)]$，且 $0\le v_{j,k}\le\beta_k$，故该级数绝对收敛。遗漏区间上的二次型非负，并由 Cauchy–Schwarz 和 $\sum_{j=M}^{\infty}1/[j(j+1)]=1/M$ 得到上界；同时逐项有 $|(A-A_M)_{kl}|\le\beta_k\beta_l/M$。
+
+谱隙认证甚至有确定的起点。令 $\mathsf V_K$ 的第 $j$ 行为 $v_j^{\top}$，$1\le j\le K-1$。按 $j=K-1,\ldots,2$ 的顺序将第 $j$ 行换成 $v_j^{\top}-v_{j-1}^{\top}-v_1^{\top}$，得到条目 $-\mathbf1_{k\mid j}$；这些行在列 $2,\ldots,K-1$ 上为对角线 $-1$ 的下三角阵，在第 $K$ 列为零。剩下的首行在第 $K$ 列为 $1/K$，所以 $\det\mathsf V_K=1/K$。因此 $A_K$ 已正定，且完全有理的下界为
+
+$$
+\begin{aligned}
+A_M&\succeq A_K\succeq g_K^{\mathrm{step}}I
+\quad(M\ge K),&
+g_K^{\mathrm{step}}
+ &=\frac{1}{K(K-1)\|\mathsf V_K^{-1}\|_{\mathrm F}^2}>0.
+\end{aligned}
+$$
+
+确实，$y^{\top}A_Ky\ge\|\mathsf V_Ky\|_{\ell^2}^2/[K(K-1)]$，再用 $\|y\|_{\ell^2}\le\|\mathsf V_K^{-1}\|_{\mathrm F}\|\mathsf V_Ky\|_{\ell^2}$ 即得。也可对某个 $M\ge K$ 直接以有理 $LDL^{\top}$ 分解认证更大的 $g>0$，只需 $A_M-gI\succeq0$；这里无需对数区间或谱隙的包络扣除。例如实际 $K=3$ 的数据为
+
+$$
+A_3=\begin{pmatrix}1/8&1/12\\1/12&7/54\end{pmatrix}.
+$$
+
+$A_3-I/24$ 的 $LDL^{\top}$ 枢轴恰为 $1/12,1/216$，所以 $g=1/24$ 是实际零尾基的有效谱隙下界。这些值并非抽象替代模型。
+
+无对数的是这个**受限谱隙检验**。驻点方程中的锚点交叉矩仍须包络：对 $q=Z^{\top}H_0e_1$，逐区间积分给出
+
+$$
+\begin{aligned}
+q&=\sum_{j=1}^{\infty}v_j
+ \left(\log\frac{j+1}{j}-\frac1{j+1}\right),\\
+0&\le q-\sum_{j=1}^{M-1}v_j
+ \left(\log\frac{j+1}{j}-\frac1{j+1}\right)
+ \le\frac\beta M.
+\end{aligned}
+$$
+
+第二行按逐项解释：遗漏积分为 $\int_0^{1/M}\psi_k\rho_1$，被 $\beta_k/M$ 控制。有限个对数的有理区间与此尾界给出有理中点 $\widehat q$ 和半宽 $\varepsilon$，满足 $|q-\widehat q|\le\varepsilon$。对候选 $r$ 的实际非零尾矩 $s$，写 $r/s=e_1+Zy$，即 $y_k=r_k/s$。取上述任一 $g$，定义
+
+$$
+\begin{aligned}
+\widehat z&=\widehat q+A_My,&
+d&=\varepsilon+\frac{\beta(\beta^{\top}|y|)}M,\\
+\mathcal D_K^{\mathrm{step}}
+ &=\frac1g\sum_{k=2}^K(|\widehat z_k|+d_k)^2,&
+\left\|\frac{Tr}s-w_*\right\|_2^2&\le\mathcal D_K^{\mathrm{step}}.
+\end{aligned}
+$$
+
+这是前述精确恒等式的直接应用：$h/s=q+Ay$，而 $|q+Ay-\widehat z|\le d$、$A^{-1}\preceq g^{-1}I$。因此可用实际阶梯值认证谱隙，仅对锚点矩使用对数包络；遗漏区间、候选系数及实际归一化分母仍进入误差预算。下文的受限系数预算也可取 $Q_0=1$、$g_Z=g$，并将 $\mathcal D_K^{\ker}$ 换成 $\mathcal D_K^{\mathrm{step}}$。这些有限矩阵与方向误差公式为**手工推导，未另经 Lean 核验**；没有给出随维数一致的谱隙或尖锐原试探。
+
+对原有理试探 $v\in V_N$，令 $\widehat Bv=v-S(v)\widehat w$，则其系数仍为有理数且尾矩精确为零。下式中的 $\mathcal D_K$ 可取上述任一适用的方向误差上界。当 $\chi\in\mathcal V$ 时，由三角不等式与 $|S(v)|\le\sqrt{R(v)}$，
 
 $$
 \sqrt{R(\widehat Bv)}
@@ -341,7 +423,15 @@ C_b^2&\le\mathcal Q_{N,m}.
 \end{aligned}
 $$
 
-这里 $\|C\|_{\mathrm F}^2=\sum_{i,k}C_{ik}^2$。为证系数界，令 $y=C^{-1}r$，则 $\|r\|_{\ell^1}^2\le m\|C\|_{\mathrm F}^2\|y\|_{\ell^2}^2$，而 $(1-\kappa)\|y\|_{\ell^2}^2\le\|T_mr\|_2^2\le(\sqrt{\alpha_m}+\eta)^2\le(1+\eta)^2$。再用 $C_b\le1+\|c\|_{\ell^1}+|S(c)|\|r\|_{\ell^1}/\gamma$ 及 $(x+y)^2\le2x^2+2y^2$ 即得预算。因此控制系数代价的是较小合成空间的条件数，不能仅看其维数。
+这里 $\|C\|_{\mathrm F}^2=\sum_{i,k}C_{ik}^2$。令 $y=C^{-1}r$，则 $\|r\|_{\ell^1}^2\le m\|C\|_{\mathrm F}^2\|y\|_{\ell^2}^2$，而 $(1-\kappa)\|y\|_{\ell^2}^2\le\|T_mr\|_2^2\le(\sqrt{\alpha_m}+\eta)^2\le(1+\eta)^2$。
+
+也可从加权 Gram 下界直接取得只依赖维数的系数预算。柯西–施瓦茨给出 $\|r\|_{\ell^1}^2\le(\sum_{k=1}^m k^2)\sum_{k=1}^m|r_k/k|^2$，故在 $\mathcal Q_{N,m}$ 中可取
+
+$$
+\mathcal A_m=36H_m^2\,\frac{m(m+1)(2m+1)}6.
+$$
+
+两种取法均给出 $\|r\|_{\ell^1}^2\le\mathcal A_m(1+\eta)^2$，可用较小者。这里仍使用已认证的方向误差 $\eta$。再用 $C_b\le1+\|c\|_{\ell^1}+|S(c)|\|r\|_{\ell^1}/\gamma$ 及 $(x+y)^2\le2x^2+2y^2$ 即得截断预算。
 
 归一化尾方向也有只用受限谱隙的系数预算。沿用零尾检验的 $K\ge2$、$Z$、$g_Z$、$r$ 与 $s=a^{\top}r\ne0$，定义
 
@@ -385,7 +475,20 @@ $$
 
 定义半正定的 $H_0$。此时 $A=1$，而 $r=b_*=e_1+\lambda Z$、$s=1$ 的归一化误差为零，仍有 $\|r\|_{\ell^1}\ge\lambda$。因此固定受限谱隙与零残差本身不能统一控制系数；这里增长的锚点能量恰为 $(H_0)_{11}=\lambda^2$。这不是实际 Nyman 内矩阵的例子；实际基的界 $(H_0)_{11}\le1$ 正是额外使用的信息。这些系数与截断预算同样为**手工推导，未另经 Lean 核验**。
 
-对任意正有理数 $\delta$，在全预条件情形取 $\mathcal Q=\mathcal Q_{N,m}$，在受限归一化情形取 $\mathcal Q=\mathcal Q_{N,K}^{\ker}$，再取整数 $M\ge\max\{1,\mathcal Q/\delta\}$。记 $A_j(b)=1+\sum_{k\le N}b_k\lfloor j/k\rfloor$，原断点证书给出
+对实际 Nyman 基，也可直接用加权残差给归一化方向估计系数。由约束正交性，
+$\|T_Kr/s\|_2^2=\|w_*\|_2^2+\|T_Kr/s-w_*\|_2^2\le2+\mathcal D_K^{\mathrm{wt}}$。
+这里 $e_1$ 的尾矩为 $1$，所以最小范数 $\|w_*\|_2^2\le\|T_Ke_1\|_2^2\le2$，因为内区间上的分数部不超过 $1$，且倒数尾的平方积分为 $1$。将加权系数界应用于 $r/s$，可取
+
+$$
+\mathcal B_K^{\mathrm{wt}}=36H_K^2\,\frac{K(K+1)(2K+1)}6
+   (2+\mathcal D_K^{\mathrm{wt}}),
+\qquad
+\left\|\frac r s\right\|_{\ell^1}^2\le\mathcal B_K^{\mathrm{wt}} .
+$$
+
+相应的截断预算为 $\mathcal Q_{N,K}^{\mathrm{wt}}=2(1+\|c\|_{\ell^1})^2+2S(c)^2\mathcal B_K^{\mathrm{wt}}$。只有实际尾矩 $s$ 非零时才使用这个归一化。
+
+对任意正有理数 $\delta$，在全预条件情形取 $\mathcal Q=\mathcal Q_{N,m}$，在归一化情形取适用的 $\mathcal Q_{N,K}^{\ker}$ 或 $\mathcal Q_{N,K}^{\mathrm{wt}}$，再取整数 $M\ge\max\{1,\mathcal Q/\delta\}$。记 $A_j(b)=1+\sum_{k\le N}b_k\lfloor j/k\rfloor$，原断点证书给出
 
 $$
 \begin{aligned}
@@ -400,6 +503,6 @@ $$
 
 因此，先将任意实系数原试探按前面的预算有理化，使平方误差开销为 $o(1/\log N_j)$，再取 $\varepsilon_{N_j}\to0$ 并精确归一化配平，最后选 $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$，就得到仅含有理运算的零尾证书 $U_j$，满足 $\liminf_jU_j\log N_j\le L$。最终证书不再需要对数区间，也没有额外的原试探尾矩假设；这里给出有限认证及近似存在性，尚无随维数变化的投影计算复杂度界，也未给出达到 $C_{\mathrm{Li}}$ 的原始试探构造。以上同样是**手工推导，未另经 Lean 核验**。
 
-对全预条件预算取 $m_j=K_j$；对受限归一化预算直接使用 $\mathcal Q_{N_j,K_j}^{\ker}$。任一情形令 $\delta_j=1/N_j$、$M_j\ge\max\{1,\mathcal Q_j/\delta_j\}$，就给出所需截断开销。各自的谱隙、换基代价、实际归一化分母与原试探尾矩均保留在显式预算中；这不提供随维数一致的谱隙或复杂度界。
+对全预条件预算取 $m_j=K_j$。归一化方案可直接用 $\mathcal Q_{N_j,K_j}^{\ker}$ 或 $\mathcal Q_{N_j,K_j}^{\mathrm{wt}}$。给定任一适用的上界 $\mathcal Q_j$，取 $\delta_j=1/N_j$、$M_j\ge\max\{1,\mathcal Q_j/\delta_j\}$ 即可控制截断开销。每个预算都使用实际归一化分母与原试探尾矩。投影方向随维数变化的求解复杂度仍未知。
 
 边界上，$N=0$ 时两个空间均为 $\{0\}$，所以 $d_0=\widetilde d_0=1$，不使用分母公式。$N=1$ 时尾矩条件迫使唯一系数为零，故 $W_1=\{0\}$、$\widetilde d_1^2=1$；这与修正式完全一致。

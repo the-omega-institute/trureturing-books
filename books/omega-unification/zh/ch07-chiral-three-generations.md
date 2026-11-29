@@ -271,7 +271,7 @@ $$
 
 回到两组基准钟角。若原来的三条星形边和它们的三条镜像边分别有亏额 $a,b$，反射会交换这两组亏额。$a=b$ 时，两种布局在每个增益上的最小读数都相等。若 $a,b$ 非负且不相等，且 $0<a+b\le10^{-10}$，整条非负增益轴上恰有一次交叉，交叉增益介于 $2.30$ 与 $2.40$ 之间。 [双星边全区间证书](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250518529)记零亏额极限为 $\eta_0$，则交叉增益等于 $\eta_0+\kappa(a+b)+O((a+b)^2)$，其中 $42.288587<\kappa<42.288589$。在上述范围内固定总亏额，比较两种均不平衡的分配，$|a-b|$ 越大，唯一交叉增益越低。 [总亏额的一阶位移](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250238141) · [分配效应的二阶符号](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250359664) · [整个亏额三角形上的排序证明](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250529528) 总亏额为 $10^{-10}$ 时，将三比一的分配改为全部亏额集中于第一组星边，交叉增益降低约 $2.662\times10^{-18}$。 [位移界与直接读数](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250577520)
 
-这些读数可以反推出两个亏额。在基准钟角与 $a,b\ge0$、$a+b\le10^{-10}$ 下，已知绝对尺度时，在增益 $2.30$ 分别记录布局 $A,B$ 的最小读数平方，就能辨明有序对。若这些平方读数共用未知正比例和零点，在 $2.30$ 测 $A,B$、再在 $2.00,2.40$ 测 $A$，这四项仍足以辨识。同一组数据还能检验平衡假设 $a=b$，并给出平衡模型中与给定误差限相容的总亏额范围。 [校准、最少读数与平衡拟合](appendix-a.md#sec-ou-appa-mirror-balance)
+这些读数可以反推出两个亏额。在基准钟角与 $a,b\ge0$、$a+b\le10^{-10}$ 下，已知绝对尺度时，在增益 $2.30$ 分别记录布局 $A,B$ 的最小读数平方，就能辨明有序对。若这些平方读数共用未知正比例和零点，在 $2.30$ 测 $A,B$、再在 $2.00,2.40$ 测 $A$，这四项仍足以辨识。同一组数据还能检验平衡假设 $a=b$，并给出平衡模型中与给定误差限相容的总亏额范围。 [校准、最少读数与平衡拟合](appendix-a-core-replay-certificates.md#sec-ou-appa-mirror-balance)
 
 极点增益也可能要由读数本身校准。先固定已知的钟角和共同亏额，写 $B$ 为普通站矩阵，$p$ 为未加权极点行，$A_g=(B;gp)$ 为候选增益 $g>0$ 下的读出矩阵。轻态 $x$ 的振幅和范数均未知。若 $B$ 可逆，普通站先确定 $x$，再由极点读数除以 $px$ 求出真增益 $\eta$，前提是 $px\ne0$。在普通站的盲点，取 $Bv=0$、$pv\ne0$，任何候选增益 $g$ 都可以把轻态改为 $x+(\eta/g-1)(px/pv)v$，逐站复现同一组读数。
 

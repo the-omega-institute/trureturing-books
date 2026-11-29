@@ -233,7 +233,7 @@ $$
           +\frac{\eta_N}{\gamma_N}\right)\sqrt{R(v)}.
 $$
 
-Thus, for the preceding trials with finite scaled-error lower limit, certifying $\mathcal E_{N_j}\to0$ along dimensions tending to infinity suffices to retain a sharp attainable upper bound without computing $P_N\chi$. No gap uniform in dimension is supplied: $g,\ell,\sigma$ may shrink, and candidate coefficients and changes of basis amplify the Gram enclosure error. All these factors must remain in the accuracy budget. The Gram certification stage uses rational logarithm enclosures; it is the balanced trial-error certificate that has no logarithmic terms. These residual and enclosure formulas remain manual derivations, not separately checked in Lean.
+Thus, for the preceding trials with finite scaled-error lower limit, certifying $\mathcal E_{N_j}\to0$ along dimensions tending to infinity suffices to retain a sharp attainable upper bound without computing $P_N\chi$. No gap uniform in dimension is supplied: $g,\ell,\sigma$ may shrink, and candidate coefficients and changes of basis amplify the Gram enclosure error. All these factors must remain in the accuracy budget. The Gram residual tests above use rational logarithm enclosures; below, the actual zero-tail basis admits a logarithm-free spectral-gap test. These residual and enclosure formulas remain manual derivations, not separately checked in Lean.
 
 **Certifying the normalized tail direction directly (manual derivation).** Balancing uses only $u_K/\alpha_K$, so we can certify that direction without first approximating the unnormalized $u_K$. For $1\le K\le N$, abbreviate $T=T_K$, $G=G_K$, $a=a_K$, and define the interior Gram matrix by
 
@@ -318,7 +318,89 @@ The proof uses only $|A-\widehat A|\le F_Z$, $|h-\widehat h|\le d_Z$, and $A^{-1
 
 For example, take the abstract Gram data $a=(1,1/2)^{\top}$, $Z=(-1/2,1)^{\top}$, and $H_0=ZZ^{\top}$. The full $H_0$ is singular, but $A=25/16>0$. With $r=e_1$ we have $s=1$, $h=-5/8$, $b_*=(4/5,2/5)^{\top}$, and exact error $1/4$, certified by $E=0$ and $g_Z=25/16$. This illustrates data covered by the restricted test but excluded by the full-gap test; it does not assert that these are interior Gram data of the actual Nyman basis. These constrained identities and enclosure bounds are **manual derivations, not separately checked in Lean**.
 
-For the original rational trial $v\in V_N$, set $\widehat Bv=v-S(v)\widehat w$. Its coefficients remain rational and its tail moment is exactly zero. When $\chi\in\mathcal V$, the triangle inequality and $|S(v)|\le\sqrt{R(v)}$ give
+**Certifying the actual Nyman synthesis from a weighted residual.** The weighted Gram bound in Appendix N gives $\sum_{k=1}^K|d_k/k|^2\le 36H_K^2\|T_Kd\|_2^2$, where $H_K=\sum_{k=1}^K1/k$. This bound lets us certify the direction in its original coefficient coordinates. See [@rem-ch34-nbb-gram-spectral-and-pruning].
+
+Set $d=r/s-b_*$ with $s=a^\top r\ne0$ and choose a rational $\tau$. The zero tail moment $a^\top d=0$ and the constrained stationarity equation for $b_*$ give
+
+$$
+\|T_Kd\|_2^2=d^\top H_0d=\frac{d^\top(H_0r-\tau a)}s .
+$$
+
+Write $e=H_0r-\tau a$. Weighted Cauchy–Schwarz gives $|d^\top e|\le\|(d_k/k)_k\|_2\|(ke_k)_k\|_2$. Apply the Gram bound and, if $\|T_Kd\|_2>0$, cancel one factor of the synthesis norm and square. The error bound also holds when the synthesis norm is zero. The entrywise enclosure $|H_0-\widehat H_0|\le E$ then gives the rational budget
+
+$$
+\mathcal D_K^{\mathrm{wt}}=\frac{36H_K^2}{s^2}
+\sum_{k=1}^K k^2
+\bigl(|(\widehat H_0r)_k-\tau/k|+(E|r|)_k\bigr)^2,
+\qquad
+\left\|\frac{T_Kr}{s}-w_*\right\|_2^2\le\mathcal D_K^{\mathrm{wt}} .
+$$
+
+Taking $\tau=K^{-1}\sum_k k(\widehat H_0r)_k$ minimizes the weighted sum of squared midpoint residuals. This derivation applies to the actual Nyman basis. The certificate uses the entrywise matrix enclosure, the rational candidate and its nonzero tail moment. It dispenses with a change of basis and a separate matrix factorization to certify a spectral gap.
+
+**Finite step certificates for the actual zero-tail basis.** Fix $K\ge2$. For the explicit basis $Z_k=e_k-e_1/k$ ($2\le k\le K$), the functions $\psi_k=\rho_k-\rho_1/k$ are exactly constant on reciprocal integer cells:
+
+$$
+\begin{aligned}
+I_j&=(1/(j+1),1/j),&
+v_{j,k}&=\frac jk-\left\lfloor\frac jk\right\rfloor
+         =\frac{j\bmod k}{k},\\
+\psi_k|_{I_j}&=v_{j,k},&
+A_M&=\sum_{j=1}^{M-1}\frac{v_jv_j^{\top}}{j(j+1)},\\
+A&=\sum_{j=1}^{\infty}\frac{v_jv_j^{\top}}{j(j+1)},&
+0\preceq A-A_M&\preceq\frac{\|\beta\|_{\ell^2}^2}{M}I,
+\qquad \beta_k=1-1/k.
+\end{aligned}
+$$
+
+Here $j\ge1$, $M\ge1$ is an integer, and $v_j,\beta$ are indexed by $2\le k\le K$; $A$ is exactly $Z^{\top}H_0Z$. Expanding the two fractional parts cancels the $1/x$ terms and gives the step values. All $\psi_k$ vanish for $x>1$. Each cell has length $1/[j(j+1)]$, and $0\le v_{j,k}\le\beta_k$, so the series converges absolutely. The omitted-cell quadratic form is nonnegative; Cauchy–Schwarz and $\sum_{j=M}^{\infty}1/[j(j+1)]=1/M$ give its upper bound. Entrywise, we also have $|(A-A_M)_{kl}|\le\beta_k\beta_l/M$.
+
+The spectral-gap certificate has a fixed starting cutoff. Let row $j$ of $\mathsf V_K$ be $v_j^{\top}$, for $1\le j\le K-1$. In descending order $j=K-1,\ldots,2$, replace row $j$ by $v_j^{\top}-v_{j-1}^{\top}-v_1^{\top}$. Its entries become $-\mathbf1_{k\mid j}$: these rows form a lower triangular matrix with diagonal $-1$ in columns $2,\ldots,K-1$, and vanish in column $K$. The remaining first row has entry $1/K$ in column $K$, so $\det\mathsf V_K=1/K$. Hence $A_K$ is already positive definite, with the entirely rational lower bound
+
+$$
+\begin{aligned}
+A_M&\succeq A_K\succeq g_K^{\mathrm{step}}I
+\quad(M\ge K),&
+g_K^{\mathrm{step}}
+ &=\frac{1}{K(K-1)\|\mathsf V_K^{-1}\|_{\mathrm F}^2}>0.
+\end{aligned}
+$$
+
+Indeed, $y^{\top}A_Ky\ge\|\mathsf V_Ky\|_{\ell^2}^2/[K(K-1)]$; now use $\|y\|_{\ell^2}\le\|\mathsf V_K^{-1}\|_{\mathrm F}\|\mathsf V_Ky\|_{\ell^2}$. Alternatively, certify a larger $g>0$ for some $M\ge K$ directly by rational $LDL^{\top}$ factorization, requiring only $A_M-gI\succeq0$. No logarithm intervals or enclosure deduction from the spectral margin is needed. For example, the actual data at $K=3$ are
+
+$$
+A_3=\begin{pmatrix}1/8&1/12\\1/12&7/54\end{pmatrix}.
+$$
+
+The $LDL^{\top}$ pivots of $A_3-I/24$ are exactly $1/12,1/216$, so $g=1/24$ is a valid spectral-gap lower bound for the actual zero-tail basis. These values do not come from an abstract replacement model.
+
+It is this **restricted spectral-gap test** that is logarithm-free. The anchor cross-moment in the stationarity equation still needs an enclosure: for $q=Z^{\top}H_0e_1$, cellwise integration gives
+
+$$
+\begin{aligned}
+q&=\sum_{j=1}^{\infty}v_j
+ \left(\log\frac{j+1}{j}-\frac1{j+1}\right),\\
+0&\le q-\sum_{j=1}^{M-1}v_j
+ \left(\log\frac{j+1}{j}-\frac1{j+1}\right)
+ \le\frac\beta M.
+\end{aligned}
+$$
+
+The second line is entrywise: the omitted integral is $\int_0^{1/M}\psi_k\rho_1$, bounded by $\beta_k/M$. Rational intervals for the finitely many logarithms, together with this tail bound, give a rational midpoint $\widehat q$ and half-width $\varepsilon$ satisfying $|q-\widehat q|\le\varepsilon$. For a candidate $r$ with actual nonzero tail moment $s$, write $r/s=e_1+Zy$, so $y_k=r_k/s$. With any $g$ certified above, define
+
+$$
+\begin{aligned}
+\widehat z&=\widehat q+A_My,&
+d&=\varepsilon+\frac{\beta(\beta^{\top}|y|)}M,\\
+\mathcal D_K^{\mathrm{step}}
+ &=\frac1g\sum_{k=2}^K(|\widehat z_k|+d_k)^2,&
+\left\|\frac{Tr}s-w_*\right\|_2^2&\le\mathcal D_K^{\mathrm{step}}.
+\end{aligned}
+$$
+
+This follows directly from the preceding exact identity: $h/s=q+Ay$, while $|q+Ay-\widehat z|\le d$ and $A^{-1}\preceq g^{-1}I$. The actual step values thus certify the spectral gap, leaving logarithm enclosures only for the anchor moment. Omitted cells, candidate coefficients, and the actual normalization denominator all remain in the error budget. The restricted coefficient budget below can also use $Q_0=1$, $g_Z=g$, and $\mathcal D_K^{\mathrm{step}}$ in place of $\mathcal D_K^{\ker}$. These finite-matrix and direction-error formulas are **manual derivations, not separately checked in Lean**; they supply no dimension-uniform spectral gap or sharp original trial.
+
+For the original rational trial $v\in V_N$, set $\widehat Bv=v-S(v)\widehat w$. Its coefficients remain rational and its tail moment is exactly zero. In the following estimate, $\mathcal D_K$ can be any applicable direction-error bound above. When $\chi\in\mathcal V$, the triangle inequality and $|S(v)|\le\sqrt{R(v)}$ give
 
 $$
 \sqrt{R(\widehat Bv)}
@@ -341,7 +423,15 @@ C_b^2&\le\mathcal Q_{N,m}.
 \end{aligned}
 $$
 
-Here $\|C\|_{\mathrm F}^2=\sum_{i,k}C_{ik}^2$. To prove the coefficient bound, put $y=C^{-1}r$. Then $\|r\|_{\ell^1}^2\le m\|C\|_{\mathrm F}^2\|y\|_{\ell^2}^2$, while $(1-\kappa)\|y\|_{\ell^2}^2\le\|T_mr\|_2^2\le(\sqrt{\alpha_m}+\eta)^2\le(1+\eta)^2$. Next use $C_b\le1+\|c\|_{\ell^1}+|S(c)|\|r\|_{\ell^1}/\gamma$ and $(x+y)^2\le2x^2+2y^2$. Thus conditioning of the smaller synthesis space, rather than its dimension alone, controls the coefficient cost.
+Here $\|C\|_{\mathrm F}^2=\sum_{i,k}C_{ik}^2$. Put $y=C^{-1}r$. Then $\|r\|_{\ell^1}^2\le m\|C\|_{\mathrm F}^2\|y\|_{\ell^2}^2$, while $(1-\kappa)\|y\|_{\ell^2}^2\le\|T_mr\|_2^2\le(\sqrt{\alpha_m}+\eta)^2\le(1+\eta)^2$.
+
+The weighted Gram bound also gives a coefficient budget depending only on dimension. Cauchy–Schwarz gives $\|r\|_{\ell^1}^2\le(\sum_{k=1}^m k^2)\sum_{k=1}^m|r_k/k|^2$, so $\mathcal Q_{N,m}$ can use
+
+$$
+\mathcal A_m=36H_m^2\,\frac{m(m+1)(2m+1)}6.
+$$
+
+Both choices give $\|r\|_{\ell^1}^2\le\mathcal A_m(1+\eta)^2$, so one can use the smaller value. This still uses the certified direction error $\eta$. Applying $C_b\le1+\|c\|_{\ell^1}+|S(c)|\|r\|_{\ell^1}/\gamma$ and $(x+y)^2\le2x^2+2y^2$ gives the cutoff budget.
 
 The normalized tail direction also admits a coefficient budget using only the restricted spectral gap. Retain $K\ge2$, $Z$, $g_Z$, $r$, and $s=a^{\top}r\ne0$ from the zero-tail test, and define
 
@@ -385,7 +475,20 @@ $$
 
 Then $A=1$, and $r=b_*=e_1+\lambda Z$, $s=1$ has zero normalized error, yet $\|r\|_{\ell^1}\ge\lambda$. Thus a fixed restricted spectral gap and zero residual alone cannot bound the coefficients uniformly; the growing anchor energy is exactly $(H_0)_{11}=\lambda^2$. These are not interior Gram data of the actual Nyman basis. Its bound $(H_0)_{11}\le1$ supplies the additional information used here. These coefficient and cutoff budgets are also **manual derivations, not separately checked in Lean**.
 
-For any positive rational $\delta$, take $\mathcal Q=\mathcal Q_{N,m}$ for full preconditioning or $\mathcal Q=\mathcal Q_{N,K}^{\ker}$ for restricted normalization, and choose an integer $M\ge\max\{1,\mathcal Q/\delta\}$. With $A_j(b)=1+\sum_{k\le N}b_k\lfloor j/k\rfloor$, the original breakpoint certificate gives
+For the actual Nyman basis, the weighted residual also gives a coefficient bound for the normalized direction. Constrained orthogonality gives
+$\|T_Kr/s\|_2^2=\|w_*\|_2^2+\|T_Kr/s-w_*\|_2^2\le2+\mathcal D_K^{\mathrm{wt}}$.
+The tail moment of $e_1$ is $1$, so the minimum satisfies $\|w_*\|_2^2\le\|T_Ke_1\|_2^2\le2$. The fractional part on the unit interval is bounded by $1$, and the squared reciprocal tail integrates to $1$. Applying the weighted coefficient bound to $r/s$ gives
+
+$$
+\mathcal B_K^{\mathrm{wt}}=36H_K^2\,\frac{K(K+1)(2K+1)}6
+   (2+\mathcal D_K^{\mathrm{wt}}),
+\qquad
+\left\|\frac r s\right\|_{\ell^1}^2\le\mathcal B_K^{\mathrm{wt}} .
+$$
+
+The resulting cutoff budget is $\mathcal Q_{N,K}^{\mathrm{wt}}=2(1+\|c\|_{\ell^1})^2+2S(c)^2\mathcal B_K^{\mathrm{wt}}$. This normalization uses the actual nonzero tail moment $s$.
+
+For any positive rational $\delta$, take $\mathcal Q=\mathcal Q_{N,m}$ for full preconditioning, or use whichever of $\mathcal Q_{N,K}^{\ker}$ and $\mathcal Q_{N,K}^{\mathrm{wt}}$ applies to the normalized direction. Choose an integer $M\ge\max\{1,\mathcal Q/\delta\}$. With $A_j(b)=1+\sum_{k\le N}b_k\lfloor j/k\rfloor$, the original breakpoint certificate gives
 
 $$
 \begin{aligned}
@@ -400,6 +503,6 @@ Rational directions of any prescribed positive accuracy still exist by density a
 
 Therefore, first rationalize any original real trial using the preceding budget with squared-error overhead $o(1/\log N_j)$, then choose $\varepsilon_{N_j}\to0$ and balance by exact normalization, and finally take $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$. This produces zero-tail certificates $U_j$ using only rational arithmetic, with $\liminf_jU_j\log N_j\le L$. The final certificates require no logarithm intervals or additional moment hypothesis on the original trials. The argument supplies finite sufficient checks and approximation existence, without a complexity bound for the projection as the dimension grows or the original trial construction attaining $C_{\mathrm{Li}}$. These are also **manual derivations, not separately Lean-checked**.
 
-For full preconditioning, set $m_j=K_j$; for restricted normalization, use $\mathcal Q_{N_j,K_j}^{\ker}$ directly. In either case, taking $\delta_j=1/N_j$ and $M_j\ge\max\{1,\mathcal Q_j/\delta_j\}$ supplies the required cutoff overhead. Each spectral margin, change-of-basis cost, actual normalization denominator, and original trial moment remains in the explicit budget. This gives no dimension-uniform spectral gap or complexity bound.
+For full preconditioning, set $m_j=K_j$. The normalized direction can use $\mathcal Q_{N_j,K_j}^{\ker}$ or $\mathcal Q_{N_j,K_j}^{\mathrm{wt}}$. Given any applicable bound $\mathcal Q_j$, taking $\delta_j=1/N_j$ and $M_j\ge\max\{1,\mathcal Q_j/\delta_j\}$ controls the cutoff overhead. Every budget uses the actual normalization denominator and the original trial moment. The complexity of computing the projection direction as dimension grows remains open.
 
 At the boundary $N=0$, both spans are $\{0\}$, so $d_0=\widetilde d_0=1$ and the denominator formula is not used. For $N=1$, the tail-moment constraint forces the sole coefficient to vanish, so $W_1=\{0\}$ and $\widetilde d_1^2=1$, in agreement with the correction formula.

@@ -1,6 +1,6 @@
 # Identification and Error Bounds for Finite-Temperature Transfer Spectra {#sec-ou-appa-transfer-spectrum}
 
-Starting from [the six-pole synthetic center of the common heavy-mass certificate](appendix-a.md#sec-ou-appa-common-heavy-masses), this section identifies the readings that recover spectral lines, transition endpoints, and relative energy levels for a fixed transfer matrix and two local sources.
+Starting from [the six-pole synthetic center of the common heavy-mass certificate](appendix-a-core-replay-certificates.md#sec-ou-appa-common-heavy-masses), this section identifies the readings that recover spectral lines, transition endpoints, and relative energy levels for a fixed transfer matrix and two local sources.
 
 **From time transfer to identifiable spectral lines (hand derivation).** Suppose a positive definite Hermitian transfer matrix $T$, a period of $N$ time layers, spacing $a>0$, and two local source operators $J_i$ are given. Set $Z=\operatorname{tr}T^N$ and $C_{ij}(n)=Z^{-1}\operatorname{tr}(T^{N-n}J_iT^nJ_j^\dagger)$. The reflection-even response is $R(k)=\sum_{n=0}^{N-1}\cos(2\pi kn/N)C(n)$, with $x_k=2[1-\cos(2\pi k/N)]/a^2$. In the transfer eigenbasis, define $p_l=\lambda_l^N/Z$ and $v_{lm}=((J_1)_{lm},(J_2)_{lm})^{\mathsf T}$. Each pair $\lambda_l>\lambda_m$ gives $z=\lambda_m/\lambda_l$ and
 
@@ -83,3 +83,63 @@ $$
 At the selected nodes, $q_*(y_r)/D(y_r)=(-1)^{r-1}$. At the ten remaining settings, $|q_*(x_k)/D(x_k)|<997/1000$. To reproduce this bound, enclose $\pi$ using Machin's formula, the first $34$ terms of each arctangent series, and the first omitted terms. Bound $x_k$ with the first $30$ cosine terms, the first omitted term, and the $1$-Lipschitz bound for cosine. Evaluate the Lagrange expression with rational outward rounding on a grid of denominator $10^{34}$. The largest upper bound among the unselected settings occurs at $k=12$.
 
 Write the numerator as $p(x)=D(x)R_{\mathrm{tr}}(x)$. The two candidate numerators $p_0\pm\eta q_*$ can give the same noisy readings $p_0(x_k)/D(x_k)$ at all eighteen settings. Any estimate of the residue trace at the pole $-t$ therefore has a worst-case error of at least $\eta |q_*(-t)|/|D'(-t)|$. A baseline $p_0$ with sufficiently large positive residues keeps both candidates positive at the level of the residue traces. Since $-t$ lies to the left of every sampling node, the signs of $\ell_r(-t)$ alternate. The eight-setting interpolation attains the lower bound at all six poles with the same nodes.
+
+**Common optimal sampling with individual error bounds (hand derivation).** Suppose at least eight distinct settings are available and their independent errors have bounds $\eta_k>0$. There is still a common set of eight settings that attains the minimum worst-case error for all six residue traces. Put $b_k=D(x_k)\eta_k$ and minimize $\max_k |p(x_k)|/b_k$ over monic polynomials of degree seven, taking the maximum over the retained settings. The minimum $M$ is attained and positive. Interpolation at any eight distinct nodes bounds all coefficients on a sublevel set, so each nonempty sublevel set is compact. A polynomial of degree seven has at most seven distinct roots, which gives $M>0$.
+
+Order the nodes that attain $M$. If their signs fall into at most seven consecutive blocks of constant sign, put a root between each pair of adjacent blocks. The resulting polynomial has degree at most six, and its overall sign can be chosen to agree with $p$ at every node attaining $M$. Subtracting a sufficiently small positive multiple of this polynomial preserves monicity and strictly decreases the errors at those nodes. The other finitely many nodes remain below $M$. This contradicts minimality, so there are at least eight alternating nodes. Select eight and divide $p$ by $M$ to obtain $q$, with $|q(x_k)|\le b_k$ on the entire retained grid and alternating equality on the selected nodes. For any $z$ to the left of the retained grid, the eight Lagrange basis values at $z$ also alternate in sign. The terms in the interpolant have the same sign, so the eight-setting error bound is exactly $|q(z)|$. The lower bound from the identical observations of $p_0\pm q$ holds on the entire retained grid. Setting $z=-t$ and dividing by $|D'(-t)|$ gives equality for all six residues on the same eight nodes.
+
+When setting $18$ has twice the error bound of every other setting, a common optimal choice is $1,2,3,4,6,8,12,17$. Construct $q$ from the alternating values $\pm D(x_k)\eta_k$ on these nodes. The same interval calculation gives $|q(x_k)|/b_k<0.975$ at all ten unselected nodes. The original eight settings include setting $18$. Their alternating interpolant with the new bounds has normalized value greater than $1.2$ at setting $12$. The new certificate is strictly below the bound at setting $18$, so interpolation on the original eight settings has a strictly larger worst-case error at each pole.
+
+Suppose all eighteen settings were measured, but the reading at a known index $h$ was lost. Which setting is most valuable to recover? Write $A$ for the optimal eight settings with equal error bounds. If $h$ lies outside $A$, the original estimator is available and the two candidates can still give identical data at every retained setting. All six sharp errors therefore equal their intact values. For $h$ in $A$, remove the missing setting and make the adjustments below to obtain an eight-setting support $S$.
+
+| Missing setting $h$ | Also remove | Add |
+|---|---|---|
+| 1, 2, 3 or 4 | 8 | 5, 9 |
+| 6 | None | 5 |
+| 8 | None | 9 |
+| 13 | None | 12 |
+| 18 | 13 | 12, 17 |
+
+Construct the alternating interpolant on $S$ and call it $q_S$. Interval evaluation gives $|q_S(x_k)/D(x_k)|<0.99$ at all nine retained settings outside each support. The same two-candidate argument thus gives the sharp error $\eta |q_S(-t)/D'(-t)|$. For $\eta>0$, losing setting 1 gives the largest error for every line, followed by losing setting 2. In pole-parameter order $t=2,3,8,9,21/2,14$, losing setting 1 multiplies the intact errors by approximately $12.437603,9.619112,5.330594,5.000937,4.614497,4.012235$. [Interval certificate for each deletion](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7257415003)
+
+Suppose all eighteen readings arrive, but one of them may have an arbitrarily large error and its index is unknown. Keep the six known poles, unrestricted real affine contact, and nonnegative scalar residues with no upper bound. Treat each setting in turn as suspect and impose the error bound $\eta$ at the other seventeen. For each residue, return the midpoint between its smallest and largest values over all feasible fits. Interpolation on eight reliable nodes bounds every numerator coefficient, so each nonempty fit set is compact and the endpoints are attained.
+
+Why does a pair of indices determine the worst error? For $\eta>0$, two explanations of the same report differ by $2\eta q/D$ with $\deg q\le7$. Their suspect indices occupy at most two settings. Enlarge this set to a pair if necessary. On the other sixteen settings, $|q(x_k)|\le D(x_k)$. For each pair, construct the alternating interpolant above on eight retained nodes and verify the inequalities at the other eight. The interpolation weights alternate at every pole, so this polynomial attains the bound on all six residue differences. Comparing the pairs gives the same unique worst pair for every residue, settings 1 and 2, with alternating support $S=(3,4,5,6,7,10,14,18)$. The sharp error of the midpoint estimate is $\eta |q_S(-t)/D'(-t)|$. In the pole order above, the factors over the intact grid are approximately $158.896,103.432,35.578,31.495,26.966,20.495$. [Rational interval certificate for all pairs](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7257861878)
+
+Choose a baseline response $B$ with each residue greater than $\eta |q_S(-t)/D'(-t)|$. Both responses $B\pm\eta q_S/D$ then have strictly positive residues. Report the plus response at setting 1, the minus response at setting 2, and $B$ elsewhere. Each explanation needs only one suspect setting, and the two values of every residue differ by twice the claimed error. At $\eta=0$, the two explanations agree on at least sixteen nodes, so their numerator difference of degree at most seven vanishes identically.
+
+## Static Source Calibration in the Nineteen-Site Quartic Action {#sec-ou-appa-quartic-static-exchange}
+
+Take the charge-five nineteen-site magnetic Laplacian $H$ at the $11431$st positive zero. Use a complex scalar field $\phi_n\in\mathbb C^{19}$ with fixed time step $h=1/4$ and periodic condition $\phi_N=\phi_0$. Add the same quartic potential at each site to obtain the action
+$$
+S=h\sum_{n=0}^{N-1}\left[\left\|\frac{\phi_{n+1}-\phi_n}{h}\right\|^2
++\phi_n^*H\phi_n+\lambda\sum_j|\phi_{nj}|^4\right],\qquad \lambda\ge0.
+$$
+Set $\Phi_N=\sqrt{h/N}\sum_n\phi_n$. The pole source is $p=e_{14}$ and the uniform reference source is $u=e_0+e_3+e_4$. Write $C_{N,\lambda}=\mathbb E[(p^*\Phi_N)\overline{u^*\Phi_N}]$. The common phase symmetry makes both source means zero, so this is the connected exchange.
+
+The prescribed path source is $J(w)=we_0+(1-w)(qe_3+\bar q e_4)/2$, with real $w$ and $q=((-83+13i\sqrt3)/86)^5$. Its average under the threefold rotation is $(1-\operatorname{Re}q)(w-w_0)u/3$, where $w_0=-\operatorname{Re}q/(1-\operatorname{Re}q)=71672243/365689129$. Both the pole source and the action are invariant under rotation, so the static exchange after contact subtraction is this real coefficient times $C_{N,\lambda}$. [Fixed spatial kernel and path source](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7256686057)
+
+A direct derivation with interval calculations gives strict bounds for every integer $N\ge64$.
+$$
+\operatorname{Re}C_{N,\lambda}>
+\begin{cases}
+0.0026030,&0\le\lambda\le10,\\
+0.02822\,h/\lambda,&10\le\lambda\le20,\\
+0.01896\,h/\lambda,&\lambda\ge20.
+\end{cases}
+$$
+In the weak-coupling range, let $v_j^0$ be the single-layer free variance for $64$ layers. Convexity of the quartic potential and the Brascamp–Lieb bound put the interacting covariance below the free covariance. Integration by parts gives the lower estimate. The covariance between the full real field coordinates $X$ and the action gradient is the identity, and the covariance of the gradient is the mean Hessian. Taking the Schur complement of this joint Gram matrix and projecting onto the time zero mode gives
+$$
+L=\big(H+40\operatorname{diag}(v^0)\big)^{-1}
+\preceq\mathbb E[\Phi_N\Phi_N^*]\preceq H^{-1}=G .
+$$
+For $0\preceq E\preceq G-L$, write $E=(G-L)^{1/2}T(G-L)^{1/2}$ with $0\preceq T\preceq I$. The minimum of $\operatorname{Re}(p^*Eu)$ is attained on the negative eigenspace of the associated Hermitian outer product. This extracts a lower bound on the real cross term from the matrix order. [Gram matrices and Schur positivity in OMEGA MATH](https://github.com/the-omega-institute/trureturing-books/blob/caec051cd203c35c509501348c144ebdd8411b47/books/omega-math/en/ch12-algebraic-extensions-and-schur-positivity.md#sec-ch12-lagrange-schur-positivity) · [Weak-coupling calculation](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257162463)
+
+At intermediate and strong coupling, complex-field integration by parts gives a path sum with magnetic phases. A spacetime site visited several times contributes an iterated single-site tail integral, with the order of iteration set by the visit count. The lower bound keeps a collection of paths with positive real part and subtracts a uniform upper bound on the negative contributions. The time averages needed for the single-site variance bounds can be decomposed into scalar terms using the spatial spectrum. For $a>b>0$, set $\rho=b/(a+\sqrt{a^2-b^2})$. Then
+$$
+\frac1N\sum_{k=0}^{N-1}\frac{1}{a-b\cos(2\pi k/N)}
+=\frac{1+\rho^N}{(1-\rho^N)\sqrt{a^2-b^2}}.
+$$
+The right-hand side decreases with $N$, so the free variance and absolute path diagonal bounds for $64$ layers apply to longer periods. The retained finite time paths have the same visit counts for all $N\ge64$. The bound on negative contributions uses the time zero mode and is also independent of $N$. [Intermediate-coupling path counts](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257162463) · [Strong-coupling bound](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257111806) · [Bounds for longer periods](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257214427)
+
+For fixed $\lambda$, the one-step time transfer operator is the Gaussian heat kernel weighted on both sides by half a layer of potential. It is a positivity-improving, nonnegative trace-class operator with a simple, isolated largest eigenvalue. Split the normalized transfer powers in each thermal trace into the ground-state projection and the remainder. Terms with one ground-state projection sum geometrically, and the total contribution with excitations on both sides vanishes as $N$ grows. The static exchange therefore has a zero-temperature limit. Each certified numerical bound has a strict margin that passes to this limit. At fixed $h=1/4$, the three direct edges from the pole give $\lambda C_{N,\lambda}\to3h/\pi$ uniformly for $N\ge64$, hence also at zero temperature. At zero temperature in continuous time, the strong-coupling leading term is proportional to $\lambda^{-4/3}$. Positivity over its full coupling range remains open. Deriving the prescribed insertion and direct contact from the physical partition function remains part of the third question. [Zero-temperature limit and uniform leading term](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257214427) · [Continuous-time scaling](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257275933)
