@@ -461,6 +461,19 @@ $$
 
 This benchmark uses the full spectrum. Under RH, the fixed Haar window has $b_H=4.65$ for every $H\ge1$, giving $a=4\pi^2 b_H=18.60\pi^2$ (PROVED / CERT). Its strict tail is at least one sixth of $cL_H/H$ when $L_H\ge2a=37.20\pi^2$, and one third when $L_H\ge3a=55.80\pi^2$. The absolute-error envelope is positive for $H>H_{\mathrm{env}}=2\pi\exp(55.80\pi^2-1)$, and $cm(T)>b_HT$ for $T>T_{\min}=2\pi\exp(18.60\pi^2+1)$. [Appendix C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums) · [Hasanalizade, Shen, and Wong, Corollary 1.2](https://doi.org/10.1016/j.jnt.2021.06.032) · [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013)
 
+**Cutoff certificate for the three-window inverse-square prior (manual derivation, ARGUED).** Give the fixed-cutoff-$9$ three-window candidates arithmetic weights proportional to $\gamma^{-2}$. The whole-spectrum count above gives $N(9900)>9\,000$, so candidate zero #8359 lies below height $10^4$. Keeping that zero gives an unnormalized retained mass greater than $10^{-8}$. [Comparison of the three-window candidates in Chapter 7](ch07-chiral-three-generations.md#ex-ou-ch07-cutoff-comparison)
+
+For $H\ge e$, partial summation with the counting bound above gives the following upper bound on the strict whole-spectrum tail.
+
+$$
+\sum_{\gamma>H}\gamma^{-2}
+\le \frac{1+\log(H/(2\pi))}{2\pi H}+\frac{3B(H)}{H^2}.
+$$
+
+The same upper bound applies to the inverse-square tail of any three-window subset. At $H=10^{12}$, the right-hand side is below $4.6\times10^{-12}$. For $0<A\le3\times10^9$, the factor in Section 12.1 satisfies $U_H<1.001$. After neutral-shell reweighting, the ratio of discarded to retained mass is therefore below $4.6\times10^{-4}\cdot1.001<1/2000$. Truncating by height and renormalizing changes every reading with $j\ge1$ by less than $1/2000$.
+
+The same comparison rules out matching the first reference reading with this prior at large scales. For $A\ge2.85\times10^9$, take $H=2A/3\ge1.9\times10^9$. The whole-spectrum tail bound is already below $2\times10^{-9}$ at height $1.9\times10^9$. Here $U_H=203/41<5$, so the discarded reweighted mass is below $10^{-8}$ and thus below the retained mass. The resolvent kernel on the retained part is at most $4/13$, and on the tail it is at most $1$. The first reweighted reading is therefore below $17/26$. Under classical RH, the whole-spectrum representation in Section 12.1 writes $T_1$ as a weighted average of $\gamma^2/(\gamma^2+1)$. Since $\gamma_1>2$, this gives $T_1>4/5$. The cutoff certificate and the upper bound on the weighted reading use the unconditional zero count and the prescribed weights. RH enters in the final comparison with the reference reading.
+
 **The windowed reading at $H=100$ (`CERT / ARGUED`).** Write $s=H/\gamma$. A uniform $s$ gives the unit-scale kernel $(1+s^2)^{-1}$ a mean of $\pi/4$. For the actual phase window of Chapter 2, interval arithmetic and the full-spectrum tail estimate give
 
 $$
