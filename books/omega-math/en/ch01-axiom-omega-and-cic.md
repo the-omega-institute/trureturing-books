@@ -274,6 +274,21 @@ $$
 
 This negative reading rules out an extension of the matrix. The five-point bound applies to every global model. Attaining a proposed contrast requires a kernel defined on the entire group.
 
+**Testing three probes jointly (hand derivation).** Take four reference points with Gram table $I_4$. Each of three new points has self-reading $1$ and gives the same column of readings $b=(1/2,1/2,1/2,0)^{\mathsf T}$ against the four reference points. Give every pair of new points the same mutual reading $t$. Assign weights $x$ to the reference points and $s_1,s_2,s_3$ to the new points, with $S=s_1+s_2+s_3$. Completing the square in the seven-point Gram form gives
+
+$$
+\begin{aligned}
+Q(x,s)
+&=\lVert x+bS\rVert^2+(1-t)\sum_{i=1}^3s_i^2+(t-3/4)S^2\\
+&=\lVert x+bS\rVert^2+\frac{1-t}{3}\sum_{i<j}(s_i-s_j)^2
+  +\frac{8t-5}{12}S^2.
+\end{aligned}
+$$
+
+Set $x=-bS$ to make the first term vanish. If $5/8\le t\le 1$, the remaining two terms are nonnegative, so the full table is positive semidefinite. The choices $s=(1,1,1)$ and $s=(1,-1,0)$ give $Q=6t-15/4$ and $Q=2(1-t)$, respectively, so both bounds are necessary.
+
+At $t=1/2$, retaining any two new points leaves the residual form $(s_i-s_j)^2/4$ after completing the square. All three two-probe tables are positive semidefinite. Assigning weight $1$ to each of the three probes and weights $(-3/2,-3/2,-3/2,0)$ to the reference points gives $Q=-3/4$. Increasing the common reading to $5/8$ makes the form vanish in this direction and puts the full table on the boundary of positive semidefiniteness.
+
 If we prescribe only the overlap $t$ of two points and the difference $d$ between their readings against one probe, we can construct a whole group. For example, take $t=3/4$ and $d=1/2$. With $i^2=-3/4$, the quaternions $y=1/2+i$ and $z=1/2-i$ both have norm one. The kernel $K(p,q)=(1+\operatorname{Re}(\bar p q))/2$ gives $K(1,y)=K(1,z)=3/4$ and $K(y,z)=1/4$, a reading difference of exactly $1/2$.
 
 ::: {.theorem #thm-ch01-rational-group-contrast title="Realizing a rational overlap and reading difference on an entire group" lean="D5/S3/Quantum/AURICOmega/RationalQuaternionReadingRealization.exists_rational_group_kernel_with_readings"}
