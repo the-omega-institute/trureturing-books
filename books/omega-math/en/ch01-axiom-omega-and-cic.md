@@ -140,6 +140,25 @@ Pause to notice how sparse these laws are. Not a single $\pi$, $e$, $\varphi$, r
 
   On three points $x,y,z$, let the mutual reading of $x,y$ be $1$ and their readings against $z$ both be $0$. Keep the diagonal readings at $1$. For any weights $u,v,w$, the Gram form is $(u+v)^2+w^2$. This kernel is positive semidefinite and reaches zero, while the distinct points $x,y$ have the same reading row.
 
+  Now prescribe only the cyclic readings $a,b,c,d\in\mathbb Q\cap[0,1)$ and leave the two chords free (hand derivation). The two paths from vertex $0$ to vertex $2$ give two intervals for the shared chord $u$.
+  $$
+  (u-ab)^2\le(1-a^2)(1-b^2),\qquad
+  (u-dc)^2\le(1-d^2)(1-c^2).
+  $$
+  Completing the square in each three-point form gives these constraints. If the intervals intersect, first try their rational centers $ab$ and $dc$. If both centers lie outside the intersection, the intersection lies between them. Subtract the right-hand side from each square. The difference of the two resulting expressions is affine and has opposite weak signs at the ends of the intersection. Its rational zero gives $u$, even when the intersection is a single point. This gives $0\le u\le\max(ab,dc)<1$.
+
+  Complete the square in the weights of vertices $0,2$. Setting the other chord to
+  $$
+  v=\frac{ad+bc-u(ac+bd)}{1-u^2},
+  $$
+  cancels the mixed term between the remaining weights. The two interval constraints make both remaining square coefficients nonnegative, so the completed table is positive semidefinite. If $ab\ge dc$, then $u\le a,b$ and the numerator is $d(a-ub)+c(b-ua)\ge0$. If $dc\ge ab$, use $u\le d,c$ to write it as $a(d-uc)+b(c-ud)\ge0$.
+
+  The two-point test gives $v\le1$. If $v=1$, the rows at vertices $1$ and $3$ agree, so $a=d$ and $b=c$. The centers coincide and the construction takes $u=ab$, which gives
+  $$
+  1-v=\frac{(1-a^2)(1-b^2)}{1-a^2b^2}>0.
+  $$
+  Thus intersecting intervals yield a nonnegative rational positive semidefinite completion with four distinct rows. If a prescribed edge has reading one, its endpoints share a row in every positive semidefinite completion.
+
   Drop symmetry and each cross term in the quadratic form contains only the sum of the two directed readings. Replacing those readings by their average leaves the form unchanged. If the mutual reading between $x$ and $y$ is $1$ in both directions, the three-point test forces their averaged readings against $z$ to agree at some $s$. With all readings in $[0,1]$, each of $\kappa(x,z)$ and $\kappa(y,z)$ can be chosen in $[\max(0,2s-1),\min(1,2s)]$, with the reverse reading chosen to make each sum $2s$. The resulting three-point form is $(u+v+sw)^2+(1-s^2)w^2$, nonnegative for every rational weight vector $(u,v,w)$. The largest absolute reading difference is therefore $2\min(s,1-s)$. At $s=1/2$, the choices $\kappa(x,z)=1$ and $\kappa(y,z)=0$ give a full unit of difference despite equal averaged readings.
 
   How far apart can two probe readings be? Fix the mutual reading of $x$ and $y$ at $3/5$, and let a third point $z$ read $4/5$ against $x$ and zero against $y$. For rational weights $u,v,w$ on the three points in that order, the Gram form is $(v+3u/5)^2+(w+4u/5)^2$. These readings are therefore attainable on three points. The identity $3^2+4^2=5^2$ suggests testing the mutual reading and the difference between the probe readings in a single sum of squares.
