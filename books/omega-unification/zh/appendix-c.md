@@ -1,12 +1,12 @@
 # 附录 C 固定哈尔窗计数的显式常数
 
-令 $W$ 为第二章固定的四相位接收区域。令 $A_W(T)$ 按重数统计截至高度 $T$ 落入窗内的正零点纵坐标。黎曼假设下，C.2 节的计算（`PROVED / CERT`，追踪 [#3378](https://github.com/the-omega-institute/trureturing-books/issues/3378#issuecomment-7252135566)）给出
+令 $W$ 为第二章固定的四相位接收区域。令 $A_W(T)$ 按重数统计截至高度 $T$ 落入窗内的正零点纵坐标。黎曼假设下，C.2 节的计算给出（PROVED / CERT）
 
 $$
-|A_W(T)-cm(T)|\le12T\qquad(T\ge1),
+|A_W(T)-cm(T)|<4.98T\qquad(T\ge1),
 $$
 
-其中 $c=1/(4\pi^2)$，$m(T)=T(\log(T/(2\pi))-1)$，进一步收紧了下方 C.2 节记录的早先 $49T$、$175T$、$674T$、$2730T$、$5400T$ 与 $22{,}000T$ 显式界，并给出沿相位方向的 Vaaler 上极限界 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T<0.19334$。
+其中 $c=1/(4\pi^2)$，$m(T)=T(\log(T/(2\pi))-1)$。沿相位方向的 Vaaler 上极限为 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T<0.087$。 [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
 
 对任何起始高度 $H\ge1$，这个界可用于[第 12 章的分部求和](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate)。常数的大小决定了读数误差估计开始起作用的高度。
 
@@ -167,6 +167,10 @@ $$
 利用 $0\le t\le1/8$ 上的 $\sin(\pi t)\ge3t$ 与三个基坐标的半周期，平方 Fejér 夹逼将归一化均值项、指标匹配项、修正匹配项、Landau 与未匹配误差以及主项替换误差分别界定为 $5.252+3.635+2.545+0.009+0.000001<11.45<12$（若改用 C.1 节重建的 $10^4$ 回退 Landau 界则总预算 $<11.64$）。对 $1\le T\le e^{92}$，显式零点计数给出误差 $<11.934T<12T$。
 
 在沿相位方向的 Vaaler 投影中，两个平方正弦导数因子的无权和最大值为 $3\sqrt3/4$，由此将三个基坐标的归一化图面斜率界定为 $\Omega=\sqrt{((3\sqrt3/4)a_2)^2+a_3^2}$。分别将光滑化后的接缝与图面夹逼投影到相位频率带，得到 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T\le(2a_4+2\pi\Omega)/(8\pi)<0.19334$（$\approx0.193339$），并将第十二章尾和门槛同步降至 $a=48\pi^2$、$L_H\ge96\pi^2$、$L_H\ge144\pi^2$、$H_{\mathrm{env}}=2\pi\exp(144\pi^2-1)$ 与 $T>2\pi\exp(48\pi^2+1)$。全局 $o(T)$ 余项仍属 `OPEN`。
+
+**黎曼假设下的全高度界与平均斜率界（PROVED / CERT / OPEN）。** 当 $y=\log T\ge40$ 时使用平方 Fejér 夹逼：在 $40\le y<45$ 取带宽 $44$，之后取 $K=2\lfloor5y/8\rfloor$。傅里叶衰减控制前因子取 $400$ 或 $10^4$ 的 Landau 误差。半径为 $63$ 的立方体内，匹配素数幂的权重平方和经定向验证低于 $0.014382$。外部使用 Cauchy–Schwarz 不等式和二进壳层变差估计。其余高度由显式零点计数和首个零点下界覆盖。于是每个 $T\ge1$ 均有 $|A_W(T)-cm(T)|<4.98T$。 [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
+
+对三个基坐标采用固定的光滑单位分解，并在每个支集上选取独立的竖向 Vaaler 次数。沿相位频带投影并细分后，图面项取决于 $\int_{\mathbb T^3}|a\cdot\nabla F|$，归一化上极限至多为 $a_4/(4\pi)+\frac14\sqrt{3(a_1^2+a_2^2)/32+9a_3^2/128}<0.087$。全局 $o(T)$ 余项仍为 OPEN。 [#3467](https://github.com/the-omega-institute/trureturing-books/issues/3467#issuecomment-7253195459)
 
 ## C.3 半径趋零的两钟相位窗 {#sec-ou-appc-shrinking-windows}
 
