@@ -613,6 +613,18 @@ The model still has only $O(\log T)$ zeros in each unit-height interval. Moreove
 
 At a fixed frequency, smooth weights can cancel phases that a sharp threshold retains. Write $D_\lambda(u,T)=\sum_{0<\gamma\le T,\ \beta>1/2+u}e^{i\lambda\gamma}$. The lattice above shows how resonance occurs. The sharp threshold can still retain a phase sum of order $T\log T$ even when $W_\lambda(T)$ and $S_\lambda(T)$ both follow the same smooth endpoint term to within $O_\lambda(1)$.
 
+**Phase gain at the least second-harmonic budget (finite synthetic spectrum, exact rational calculation).** Take the clock difference $\lambda=\theta_{804}-\theta_{724}$ and period $P=2\pi/\lambda$. Put equal numbers of reflected pairs $1/2\pm\delta_j+i\gamma$ at $2P$ and $3P/2$ in the window $(P,2P]$, with nine offsets $x_j=\cosh(\lambda\delta_j)=1+j/32768$ for $j=1,\ldots,9$. Each offset may occur at only one height. Let $w_j$ be its share of all pairs, and let $\sigma_j=1$ or $\sigma_j=-1$ mark the two heights, respectively. Their phases have opposite signs at odd harmonics, and both equal $1$ at the second harmonic. Require $\sum_j\sigma_jw_j(T_m(x_j)-1)=0$ at $m=1,3,5,7$, with $T_m$ the Chebyshev polynomial of the first kind. The second-harmonic correction is $c=\sum_j 2(x_j^2-1)w_j$. Let $F(b)$ be the maximum sharp-cut phase $|\sum_{j>4}\sigma_jw_j|$ under $c\le b$, initially allowing real masses.
+
+The least feasible budget is $b_0\approx0.0003596250504$. Orient the pair counts to give a positive phase sum. At that budget the supports at $2P$ and $3P/2$ are $\{1,3,7\}$ and $\{2,4,9\}$, respectively. Increasing the budget from $b_0$, the steepest feasible direction adds offset $6$ at $2P$. On the closed interval $b_0\le b\le b_1$,
+
+$$
+F(b)-F(b_0)
+=\frac{4371984552216165036851200}{1813936084904207696419}(b-b_0),
+\qquad b_1\approx0.000366224572264.
+$$
+
+At $b_1$, the mass at offset $7$ reaches zero and $F(b_1)\approx0.03713909102$. Just above $b_1$, offset $5$ enters at $2P$ and the slope drops to approximately $2363.62418562$. To reproduce the calculation, fix the height of each offset and allow zero masses. Enumerate vertices with two height-mass equations, four odd-cancellation equations and a budget equation with a slack variable. Each vertex phase is affine in $b$ over its feasible interval, so compare phases at the endpoints of its overlap with the budget interval under study. The two segments meet where the mass at offset $7$ vanishes. At rational budgets in the interval, clearing the mass denominators realizes the corresponding readings with integer pair counts.
+
 For any fixed $\lambda>0$, construct a second reflected spectrum (hand derivation, `ARGUED`). In each period of length $2\pi/\lambda$, distribute zeros in groups of four on an equally spaced grid, using the smooth Riemann–von Mangoldt main term to set the count. At each grid point with phase in $(0,\pi/2]$, assign one pair the offsets $\pm b$. At its opposite phase, assign two pairs the offsets $\pm a$. Choose $a,b$ so that $\cosh(\lambda b)-1=2(\cosh(\lambda a)-1)$. The two groups then cancel exactly in $C_\lambda$. Moving one critical-line zero slightly to the left of each period's right endpoint supplies the smooth endpoint increment for the unweighted sum. The counting error is $O_\lambda(1)$, the off-line count satisfies the same Selberg-type bound, and $C_\lambda(T)=O_\lambda(1/\log T)$.
 
 If $t_+$ denotes a period's right endpoint, take $b=6/(5\log t_+)$. Then $a<0.9/\log t_+$ in all sufficiently high periods. At $u=1/\log T$, the larger offsets enter the sum from every complete period, while the smaller offsets can enter only from periods with $t_+<T^{0.9}$. Summing the grid phases in the first quadrant gives
