@@ -313,6 +313,20 @@ $$
 Newton's identities for the cubic give integer power sums. Put $a=121/1600$, $b=441/1600$, and $g=(y-a)(y-b)$. Let $w$ run over the eight square-free products of $y$, $20-y$, and $g$. For each $w$, take the largest square matrix $L(wy^{i+j})$ with $\deg(wy^{i+j})\le53$. Every leading principal minor is positive by exact arithmetic (NUM). With the correction for the six roots omitted, the matrix for $(20-y)g$ has negative determinant.
 
 A polynomial nonnegative on $[0,a]\cup[b,20]$ is a sum of squares with these weights within the original degree bound. To see this, pair the odd-multiplicity roots in the gap and express each linear factor in a pair as a convex combination of $y-a$ and $y-b$. Exterior linear factors can be oriented as nonnegative linear combinations of $y$ and $20-y$. Even root multiplicities and positive quadratic factors supply squares. Strict positivity then places the normalized residual moment vector in the interior of the moment-curve hull, so finitely many nodes can be chosen in the two allowed interval interiors and reflected after taking square roots. The prescribed root in each window contributes exactly eight units of multiplicity. The remaining atoms still require algebraic integrality and integer multiplicities for an adjacency spectrum. Whether girth at least $108$ forces nine adjacency eigenvalues in the window remains open.
+
+The first two trace moments also quantify exclusion near a window endpoint. Set $r=11/40$ and take an integer adjacency matrix with $N\ge123$ real eigenvalues $x_i$, counted with multiplicity, and $\sum_i x_i=0$, $\sum_i x_i^2=6N$. A simple six-regular graph satisfies both trace identities. For the characteristic polynomial $P$, the integer $40^N P(r)$ is congruent to $11^N$ modulo $40$, so it is nonzero. The two moments give
+
+$$
+\sum_i(40x_i-11)^2=9721N.
+$$
+
+Fix an index $k$. The remaining squared factors have arithmetic mean at most $9721N/(N-1)<99^2$. The arithmetic–geometric mean inequality gives $\prod_{i\ne k}|40x_i-11|<99^{N-1}$. Since the absolute value of the full integer product is at least $1$, we obtain $|x_k-r|>1/(40\cdot99^{N-1})$. The same calculation applies at $-r$. In particular, if $|x_k|\le r$, then
+
+$$
+r^2-x_k^2>\frac{1089}{1600}\,99^{-N}.
+$$
+
+When an allowed interval in the squared positive-measure model ends at $r^2$, an integer adjacency spectrum must therefore leave an explicit gap below that endpoint.
 :::
 
 ::: {.example #ex-ch15-hecke-window-one-sided title="A One-Sided Tree Moment Certificate at Girth 167"}
