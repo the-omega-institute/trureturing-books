@@ -54,7 +54,18 @@ $$
 
 If $\limsup_{H\to\infty}\beta_H d_*/\log N_\Gamma(H)<1$, the normalized mass in any fixed bounded height range is at most a constant times $(1+\varepsilon\beta_H)e^{\beta_H d_*}/N_\Gamma(H)$, which tends to zero. Hence $F_H(j)\to1$. If $\liminf_{H\to\infty}\beta_H d_*/\log N_\Gamma(H)>1$, compare the mass at every other height with the mass at $\gamma_*$. For any fixed $M>\gamma_*$ there are finitely many remaining heights through $M$, each with a positive energy gap above the lowest level. For $\gamma>M$, first choose $M$ large enough that $d_\gamma$ is small enough to make $N_\Gamma(H)e^{-\beta_H(d_*-d_\gamma)}$ decay exponentially uniformly in height. The exponential decay on both parts dominates the prefactor $1+\varepsilon\beta_H$. Thus the mass concentrates at $\gamma_*$ and $F_H(j)\to\gamma_*^2/(\gamma_*^2+j^2 A^2)$. Repeated copies of the lowest height all have the same kernel value.
 
-For the collection of all positive zero ordinates, the reciprocal of the largest energy shift satisfies $d_*^{-1}\in(9.02967,9.02969)\times10^6$. At $A=1$, classical RH gives a reference reading $T_j$ strictly between the two limits. Determining the limit at the critical coefficient requires finer estimates of the normalized masses.
+For the collection of all positive zero ordinates, the reciprocal of the largest energy shift satisfies $d_*^{-1}\in(9.02967,9.02969)\times10^6$. At $A=1$, classical RH gives a reference reading $T_j$ strictly between the two limits.
+
+When $\beta_H d_*/\log N_\Gamma(H)\to1$, set $\tau_H=\beta_Hd_*-\log N_\Gamma(H)$. The normalization in this window is set by the single phase minimum at the lowest candidate height and the reflected pair of minima at unit spoke stiffness. Write $C_*$ and $C_0$ for their respective Laplace coefficients and $r_*$ for the multiplicity of the lowest height. Then
+
+$$
+F_H(j)=1-p_H\left(1-\frac{\gamma_*^2}{\gamma_*^2+j^2A^2}\right)+o(1),
+\qquad
+p_H=\frac{r_*\eta_{\gamma_*}C_*e^{\tau_H}}{C_0+r_*\eta_{\gamma_*}C_*e^{\tau_H}}.
+$$
+
+If $\tau_H\to\tau\in\mathbb R$, substituting $\tau$ gives the limiting mixture weight. For the collection of all positive zero ordinates, $C_*/C_0$ is approximately $0.4999999962$. At $A=1$, matching the $j$-th whole-spectrum reference requires the mixture weight $(1-T_j)/(1-\gamma_1^2/(\gamma_1^2+j^2))$. The whole-spectrum representation under classical RH makes this ratio strictly increasing in $j$, so any fixed critical mixture matches at most one positive integer reading. [Proof and replay of the critical phase integrals](appendix-a-core-replay-certificates.md#sec-ou-appa-wilson-critical-window)
+
 
 
 

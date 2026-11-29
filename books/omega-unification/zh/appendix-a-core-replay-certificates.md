@@ -51,6 +51,33 @@ $$
 
 在 $36276.75\le w\le37000$，可让七份与六份分别共用两个阈下质量，再取一层 $65536$ 重的阈上质量。交汇对数、总曝光的规范投影、六份的合计曝光及阈上平方质量组成四维参数盒。两条规范差与两条原始迹差各在对应的相对两面异号。阈值积分随开启时刻连续变化，庞加莱–米兰达定理于是给出共同零点。指数射流及有理马青链提供指数与规范分母的有理计算基础，区间积分和同谱交汇采用书面推导与数值证书。 [排除分支、四面对照与复算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7258752703)
 
+## Wilson 临界窗口的相位积分 {#sec-ou-appa-wilson-critical-window}
+
+[第 13.1 节](ch13-winding-ladder-and-joint-vacuum.md#def-ou-ch13-wilson-winding-action)的固定 $105$ 圈见证在单位辐边下有两个相位极小点 $\pm t_*$。钉住的相位覆盖逐格排除能量较高或梯度不为零的格子，余下格子落在这两个小方框内，两框中 Hessian 均正定。单位辐边下，反射对称性和权重方程给出两个驻点。原生软化为正时，负相位框中每一点的能量均严格高于其反射的能量，因此有限高度只有 $t_*$ 取得全局最小值。[全相位覆盖复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-reference-flavor-global-winding.py)
+
+两个极小点各有一个完全包含在全部原生三窗 $E_\gamma$ 内的邻域。正相位使用第 13.1 节的平行四边形 $P$。复算负相位时，将区间脚本中用于谱计算的中心和角度方框反射，仍取相同的软化区间和角度半宽。按电荷比较各谱，第三个两步能级的上界小于 $7.828$，第四个能级的下界大于 $10.572$，强耦合与曲率比分别在 $(0.11837,0.11839)$ 和 $(0.99998,1.00002)$ 内。[共同三窗的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-joint-zero-vacuum-flavor-density.py)
+
+**手工推导。** 以归一化 Haar 测度积分。在二维非退化极小点处，以 $\beta^{-1/2}$ 缩放两条相位坐标，二次型的高斯积分给出系数 $(2\pi\sqrt{\det\nabla^2 S})^{-1}$，乘上 $e^{-\beta m}/\beta$。正定 Hessian 控制近处的缩放积分，紧集上远离所有极小点的能隙使余项指数衰减。设 $D_*$ 为最低高度的 Hessian 行列式，$D_0$ 为任一单位辐边极小点的 Hessian 行列式。于是
+
+$$
+C_*=\frac{1}{2\pi\sqrt{D_*}},\qquad C_0=\frac{2}{2\pi\sqrt{D_0}}.
+$$
+
+取全部正零点时，代入钉住的 $105$ 圈权重，一区间复算给出 $4575468.3430<D_0<4575468.3431$，$4575468.4117<D_*<4575468.4118$。计算 $D_*$ 时使用 $\gamma_1$ 的原生软化量，两个行列式使用同一对原始钟角坐标。
+
+记 $N=N_\Gamma(H)$、$\beta=\beta_H$。在 $\beta d_*/\log N\to1$ 的范围内，$\beta\to\infty$ 且 $\beta=O(\log N)$。对每个 $\gamma>\beta$，作用量偏离单位辐边作用量至多为 $54\delta(\gamma)=O(\beta^{-2})$。单位辐边积分在两个共同邻域的并集与全环面上具有相同的主项。将 $E_\gamma$ 的积分夹在这两个积分之间，再乘逐点能量差给出的 $1+O(\beta^{-1})$ 因子，可得在 $\gamma>\beta$ 上一致的主项 $C_0 e^{-\beta m_0}/\beta$。第 12.1 节的壳响应满足 $\eta_\gamma-1\le18 A^2/(A^2+8\gamma^2)$，故此处一致趋于 $1$。全零点计数给出 $N_\Gamma(\beta)=O(\beta\log\beta)=o(N)$，所以高处的总质量为 $(1+o(1))NC_0e^{-\beta m_0}/\beta$，且固定阶核一致趋于 $1$。
+
+最低高度的总质量为 $(1+o(1))r_*\eta_{\gamma_*}C_*e^{-\beta(m_0-d_*)}/\beta$。其余 $\gamma\le\beta$ 的高度有统一正能隙 $g=d_*-d_{\mathrm{next}}$，其中 $d_{\mathrm{next}}$ 取第二个不同高度上的值。相对于最低高度的质量，这些中间高度的总质量为 $O(\beta^2\log\beta\,e^{-\beta g})$，因为各相位积分至多为 $e^{-\beta(m_0-d_{\mathrm{next}})}$，壳响应至多为 $19$。将两端主项相加归一化，就得到第 13.1 节的 $p_H$ 和读数公式。
+
+**两阶读数的比较。** 当 $A=1$ 且取全部正零点高度时，令 $a_n=\gamma_n^2$、$p_n=\gamma_n^{-2}/\sum_m\gamma_m^{-2}$。经典 RH 下使第 $j$ 阶混合读数匹配 $T_j$ 所需的最低高度质量为
+
+$$
+\frac{1-T_j}{1-a_1/(a_1+j^2)}
+=\sum_n p_n \frac{a_1+j^2}{a_n+j^2}.
+$$
+
+每个 $a_n>a_1$ 的项随 $j^2$ 严格增加，且这部分总质量为正。因此两个不同的正整数阶要求不同的混合比例。RH 用于这一步的全谱参考表示。
+
 ## 三次热迹读数的最优误差与低谱 {#sec-ou-appa-late-heat-inverse}
 
 沿用[第 5.2 节](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02)的中央十九顶点弧、$r=400$、第 $35$ 个正零点双钟角各 $\pm1/512$ 的闭窗及尖阈两圈规范方程。固定相位和原弧或允许的 $h\le0.01$ 保边集总细分。记 $\mathcal E(v,w,u)$ 为三次热迹的最大绝对差在所有允许有限谱和微扰规范交点上的下确界。十八个规定低左态的归一平方质量为 $y_j$，其热迹为 $B(u)=\sum_{j=1}^{18}e^{-uy_j}$。以下是书面推导与严格区间复算，范围为 $v\in[1/2,2]$、$w\in[12,13.60]$、$u\ge37000$。 [区间证书及重放](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)

@@ -51,6 +51,33 @@ where $p$ is a lower bound for the slope at the equal share, $k<p$ is an upper b
 
 For $36276.75\le w\le37000$, assign the groups of seven and six copies two common masses below threshold and add a mass above threshold with multiplicity $65536$. The logarithm of the crossing scale, the gauge projection for total exposure, the six copies' combined exposure, and the squared mass of the last group form a four-dimensional parameter box. Each gauge or trace residual has opposite signs on its corresponding pair of faces. The threshold integrals vary continuously with activation times, so the Poincaré–Miranda theorem gives a common zero. Rational exponential jets and Machin's rational chain provide the exponential and gauge-denominator enclosures. The interval integration and joint crossing use the written argument and numerical certificates. [Exclusion branches, face signs, and replay](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7258752703)
 
+## Phase integrals in the critical Wilson window {#sec-ou-appa-wilson-critical-window}
+
+The fixed $105$-winding witness of [Section 13.1](ch13-winding-ladder-and-joint-vacuum.md#def-ou-ch13-wilson-winding-action) has two phase minima $\pm t_*$ at unit spoke stiffness. The pinned phase cover discards cells with higher energy or nonzero gradient. The remaining cells lie in two small boxes with positive definite Hessian throughout. At unit stiffness, reflection symmetry and the equations defining the weights give two stationary points. At positive native softening, every point in the negative-phase box has strictly higher energy than its reflection, so only $t_*$ attains the global minimum at finite height. [Replay of the full phase cover](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-reference-flavor-global-winding.py)
+
+Each minimum lies in a neighborhood contained in every native three-window region $E_\gamma$. For the positive phase use the parallelogram $P$ of Section 13.1. To replay the negative phase, reflect the center and angle intervals used in the spectral calculation, with the same softening interval and angular half-widths. Across the five charges the third two-step level is below $7.828$ and the fourth is above $10.572$. The strong coupling and curvature ratio lie in $(0.11837,0.11839)$ and $(0.99998,1.00002)$, respectively. [Interval replay of the common three-window region](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-joint-zero-vacuum-flavor-density.py)
+
+**Manual derivation.** Use normalized Haar measure. Near a nondegenerate minimum in two dimensions, scaling both phase coordinates by $\beta^{-1/2}$ gives the Gaussian coefficient $(2\pi\sqrt{\det\nabla^2 S})^{-1}$ multiplying $e^{-\beta m}/\beta$. The positive definite Hessian controls the scaled local integral, and the energy gap on the compact set away from the minima makes the remainder exponentially small. Write $D_*$ for the Hessian determinant at the lowest height and $D_0$ for the determinant at either unit-spoke minimum. Then
+
+$$
+C_*=\frac{1}{2\pi\sqrt{D_*}},\qquad C_0=\frac{2}{2\pi\sqrt{D_0}}.
+$$
+
+For all positive zero ordinates, interval evaluation of the pinned $105$-winding weights gives $4575468.3430<D_0<4575468.3431$ and $4575468.4117<D_*<4575468.4118$. Evaluate $D_*$ at the native softening of $\gamma_1$ and use the same original clock-angle coordinates for both determinants.
+
+Write $N=N_\Gamma(H)$ and $\beta=\beta_H$. When $\beta d_*/\log N\to1$, we have $\beta\to\infty$ and $\beta=O(\log N)$. For every $\gamma>\beta$ the action differs from the unit-spoke action by at most $54\delta(\gamma)=O(\beta^{-2})$. The unit-spoke integrals over the union of the two common neighborhoods and over the full torus have the same leading term. They bound the integral over $E_\gamma$ up to a factor $1+O(\beta^{-1})$ from the pointwise energy comparison. Thus the leading term is $C_0e^{-\beta m_0}/\beta$, uniformly in $\gamma>\beta$. The shell response of Section 12.1 satisfies $\eta_\gamma-1\le18 A^2/(A^2+8\gamma^2)$ and tends uniformly to $1$ there. The whole-spectrum count gives $N_\Gamma(\beta)=O(\beta\log\beta)=o(N)$. The total mass at the high ordinates is therefore $(1+o(1))NC_0e^{-\beta m_0}/\beta$, and the fixed-order kernel tends uniformly to $1$ over those ordinates.
+
+The total mass at the lowest height is $(1+o(1))r_*\eta_{\gamma_*}C_*e^{-\beta(m_0-d_*)}/\beta$. Each remaining height with $\gamma\le\beta$ has an energy gap at least $g=d_*-d_{\mathrm{next}}>0$, where $d_{\mathrm{next}}$ is evaluated at the second distinct height. Their total mass relative to the lowest height is $O(\beta^2\log\beta\,e^{-\beta g})$, since their phase integrals are at most $e^{-\beta(m_0-d_{\mathrm{next}})}$ and the shell response is at most $19$. Normalizing the two leading masses gives $p_H$ and the reading formula of Section 13.1.
+
+**Comparison of two readings.** At $A=1$, using all positive zero ordinates, let $a_n=\gamma_n^2$ and $p_n=\gamma_n^{-2}/\sum_m\gamma_m^{-2}$. Under classical RH the lowest-height mass required to match $T_j$ is
+
+$$
+\frac{1-T_j}{1-a_1/(a_1+j^2)}
+=\sum_n p_n \frac{a_1+j^2}{a_n+j^2}.
+$$
+
+Every term with $a_n>a_1$ strictly increases with $j^2$, and these terms have positive total mass. Thus two distinct positive integer readings require different mixture weights. RH enters through the whole-spectrum reference representation in this comparison.
+
 ## Optimal error for three heat-trace readings and the light spectrum {#sec-ou-appa-late-heat-inverse}
 
 Use the central nineteen-vertex arc, $r=400$, the closed window of $\pm1/512$ for each clock angle about the $35$th positive zero, and the sharp-threshold two-loop equations of [§5.2](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02). Fix the phases and the original arcs or an admissible edge-preserving lumped-mass mesh with $h\le0.01$. Let $\mathcal E(v,w,u)$ be the infimum of the maximum absolute difference in the three readings over all admissible finite spectra and perturbative gauge crossings. The normalized squared masses of the eighteen prescribed light left modes are $y_j$, with heat trace $B(u)=\sum_{j=1}^{18}e^{-uy_j}$. The following derivation uses rigorous interval calculations for $v\in[1/2,2]$, $w\in[12,13.60]$, and $u\ge37000$. [Interval certificate and replay](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)

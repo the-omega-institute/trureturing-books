@@ -54,7 +54,18 @@ $$
 
 若 $\limsup_{H\to\infty}\beta_H d_*/\log N_\Gamma(H)<1$，任一固定有界高度段的归一化质量至多为常数乘 $(1+\varepsilon\beta_H)e^{\beta_H d_*}/N_\Gamma(H)$，因而趋于零。这时 $F_H(j)\to1$。若 $\liminf_{H\to\infty}\beta_H d_*/\log N_\Gamma(H)>1$，将其余高度的质量与 $\gamma_*$ 处的质量相比。固定上界 $M>\gamma_*$ 内的其余高度只有有限个，各自与最低能级有正能隙。对 $\gamma>M$，先选 $M$ 足够大，使 $d_\gamma$ 小到 $N_\Gamma(H)e^{-\beta_H(d_*-d_\gamma)}$ 一致指数衰减。两部分的指数衰减都压过前因子 $1+\varepsilon\beta_H$，所以质量集中在 $\gamma_*$，而 $F_H(j)\to\gamma_*^2/(\gamma_*^2+j^2 A^2)$。最低高度有重数时，同一核值覆盖它的全部重数。
 
-若 $\Gamma$ 取全部正零点高度，最低能差的倒数满足 $d_*^{-1}\in(9.02967,9.02969)\times10^6$。在 $A=1$ 时，经典 RH 给出的参考 $T_j$ 严格介于上述两种极限之间。临界系数本身处的极限还需要控制更细的归一化质量。
+若 $\Gamma$ 取全部正零点高度，最低能差的倒数满足 $d_*^{-1}\in(9.02967,9.02969)\times10^6$。在 $A=1$ 时，经典 RH 给出的参考 $T_j$ 严格介于上述两种极限之间。
+
+当 $\beta_H d_*/\log N_\Gamma(H)\to1$ 时，令 $\tau_H=\beta_Hd_*-\log N_\Gamma(H)$。临界窗口的归一化由最低候选高度的单个相位极小点和单位辐边作用量的一对反射极小点共同决定。记二者的拉普拉斯系数分别为 $C_*$ 与 $C_0$，最低高度重数为 $r_*$。则
+
+$$
+F_H(j)=1-p_H\left(1-\frac{\gamma_*^2}{\gamma_*^2+j^2A^2}\right)+o(1),
+\qquad
+p_H=\frac{r_*\eta_{\gamma_*}C_*e^{\tau_H}}{C_0+r_*\eta_{\gamma_*}C_*e^{\tau_H}}.
+$$
+
+若 $\tau_H\to\tau\in\mathbb R$，极限混合比例由上式取 $\tau_H=\tau$ 得到。取全部正零点高度时，$C_*/C_0$ 约为 $0.4999999962$。在 $A=1$ 下，要匹配第 $j$ 项全谱参考读数，混合比例必须等于 $(1-T_j)/(1-\gamma_1^2/(\gamma_1^2+j^2))$。经典 RH 的全谱表示表明这个比例随 $j$ 严格增加，因此任何固定临界混合都至多匹配一个正整数阶读数。[临界相位积分的复算与证明](appendix-a-core-replay-certificates.md#sec-ou-appa-wilson-critical-window)
+
 
 
 
