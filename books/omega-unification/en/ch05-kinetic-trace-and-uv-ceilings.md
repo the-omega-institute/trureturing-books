@@ -923,6 +923,19 @@ Along $B_6=3T((6-11a)/3)$ the rank-eleven contact minus the rank-six lift strict
 
 From $6.145$ through $6.165$, rank nine regains finite attainment when its contact with eight copies of $p$, one $q$, and eight copies of $a$ reaches $3+J_6$. The crossing is unique at each exponent and strictly increasing in $u$. At $u=1.405,1.4065,1.408$ the approximate shortfalls are $6.151422703862$, $6.153578150563$, and $6.155729741467$. Rank nine attains at the crossing and afterward in this window. Rank ten always has $J_{10}=1+J_9$ and only approaches its supremum with vanishing masses. Ranks seven and eight keep their lifts from six. The finite rank-eleven contact stays strictly ahead of both the rank-six and rank-nine lifts. It supplies every rank above it. The rank-twenty-six Jensen margin exceeds $0.01405026438$, and the shifted prefix increment is below $0.953$.
 
+From $6.165$ through $6.185$, rank eleven changes spectrum twice and still supplies every higher rank. Its thirteen-$p$ contact first ties fourteen equal hot weights with three copies of $a$ and one cold remainder. At this first crossing the two finite spectra are distinct. The equal-hot spectrum then reaches $B_{11}=14T((11-3a)/14)$, with its cold remainder equal to $a$. The outgoing spectrum has fourteen copies of $p$, one $q$, and three copies of $a$. At the common budget it has $q=a$.
+
+Rank five reaches $B_5=0$ at shortfall $5\tau_0(u)$. The spectrum there is fourteen copies of $a$ and a cold remainder $5-13a$. Rank five is infeasible past that shortfall. The rank-seven spectrum with four equal hot weights, eleven copies of $a$, and a cold remainder reaches $1+J_6$ strictly after the rank-five boundary, and attains from that tie onward in this window. Rank eight has $J_8=1+J_7$. Ranks nine and ten keep their values from the preceding window's rank-nine contact. The rank-eleven first crossing strictly precedes the rank-five boundary. The rank-eleven common budget coincides with the rank-five boundary at $u\approx1.406644846461$, and with the rank-seven return at $u\approx1.407146375224$. As $u$ increases across either critical exponent, the common spectrum moves from before the other event to after it.
+
+| Event | $u=1.405$ | $u=1.4065$ | $u=1.408$ |
+|---|---:|---:|---:|
+| Rank eleven first attains with fourteen equal hot weights | 6.168967668 | 6.172850094 | 6.176731670 |
+| Rank eleven reaches its common spectrum | 6.171804703 | 6.175653305 | 6.179501261 |
+| Rank-five budget reaches zero | 6.174106633 | 6.175855998 | 6.177605069 |
+| Rank seven ties its lift from six | 6.174471184 | 6.176456219 | 6.178441023 |
+
+The rank-twenty-six Jensen margin exceeds $0.00794334276$, and the shifted prefix increment is below $0.954$.
+
 For $1<u\le2$, the transfer endpoint still gives $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$ in the wider window $0<\varepsilon\le3/25$, with the same attainment conditions. If exactly two of the first $N$ weights fall below the cap, their combined exposure is at most $2\tau-\varepsilon$. Concavity tightens the prefix bound to $N-2+2W(\tau-\varepsilon/2)$. With three or more uncapped weights, the larger loss of unit weight gives the same prefix bound. Closed interval calculations show that $A_r>2W(\tau-\varepsilon/2)-1$ and that the power sum increases strictly along the transfer until the weight with zero exposure vanishes. The one-transfer comparison thus applies throughout this window. [Strengthened prefix bound and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
 Once the exponent reaches the critical value, the zero-transfer endpoint wins over a wider budget window (direct derivation, `ARGUED`). For $u_c\le u\le4$, $\tau=\tau_0(u)$, and $0<\varepsilon\le0.60$, the value is
