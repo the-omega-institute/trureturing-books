@@ -121,6 +121,28 @@ $$
 
 For $0<\varepsilon\le 10^{-4}$, rational interval bounds give exactly two positive-time crossings, both simple. Path A leads first, then path B, then path A again. The early crossing is asymptotic to $c_*\sqrt{\varepsilon}$, where $c_*\approx1.714001074$ is the unique positive root of the polynomial above. At $\varepsilon=10^{-4}$ it lies in $(0.017,0.018)$. The later crossing lies in $(2.9,3)$ throughout the weight range. [Rational certificate and replay](https://github.com/the-omega-institute/trureturing-books/issues/2654#issuecomment-7245353090)
 
+**Shifting both diffusion weights together (hand derivation and rational interval certificate, ARGUED / NUM).** Fix the equilateral geometry of path A and take the two disjoint dual edges joining $01256$ to $01259$ and $01247$ to $01248$. Each string lists the vertices of a four-simplex. Let $u,v$ be the corresponding differences of endpoint coordinate vectors. Set $B=uu^{\mathsf T}-vv^{\mathsf T}$, $C=uu^{\mathsf T}+vv^{\mathsf T}$, and $s=a^2$, and compare the heat traces of $L_\pm=L_A+\beta sC\pm aB$. The assignments swap the marked-edge weights $1+\beta s+a$ and $1+\beta s-a$, with all other weights equal to $1$. For $0<|a|\le1/50$ and $1/3\le\beta\le3/8$, all weights are positive and the assignments have equal total weight at each fixed $a,\beta$.
+
+Let $M=5I-L_A$ and write $g_{j,k}(t)$ for the coefficient in $\operatorname{tr}e^{t(M-aB-bC)}$ of $a^jb^k$. The normalized gap $G=e^{5t}(\operatorname{tr}e^{-tL_+}-\operatorname{tr}e^{-tL_-})/(2a)$ extends analytically in $s$ to $s=0$, where it equals $g_{1,0}(t)$. This function has a local simple zero $t_0$ in $(1.826915842876926,1.826915842876928)$. The local crossing satisfies $t_*(s,\beta)=t_0+c(\beta)s+O(s^2)$, where
+
+$$
+c(\beta)=-\frac{g_{3,0}(t_0)+\beta g_{1,1}(t_0)}{g_{1,0}'(t_0)}.
+$$
+
+Rational intervals give $-11<g_{1,1}(t_0)<-10$. The parameter $\beta_*=-g_{3,0}(t_0)/g_{1,1}(t_0)$ that cancels the quadratic shift lies in $(0.3487927609491,0.3487927609492)$.
+
+The crossing can also be held at $t_0$ at finite imbalance. Let $P_{n,j,k}$ be the coefficient in $(M-aB-bC)^n$ of $a^jb^k$. Start from $P_{0,0,0}=I$ and set other initial terms and negative-index terms to zero. The recurrence is
+
+$$
+P_{n+1,j,k}=MP_{n,j,k}-BP_{n,j-1,k}-CP_{n,j,k-1}.
+$$
+
+Retain $n\le72$ and $j+2k\le9$. The norms $\|M\|=5$ and $\|B\|=\|C\|=2$ bound the magnitude of each trace by $24\binom{n}{j+k}\binom{j+k}{j}5^{n-j-k}2^{j+k}$ for $n\ge j+k$. For $0\le t\le1.9$, twice the first omitted majorant bounds the tails of the time series and derivatives used here. Cancel the constant term using $g_{1,0}(t_0)=0$ before evaluating $G(t_0)/s$. For the weight series tail, put $r=1/2$ and bound the absolute series at $|a|=r$, $|b|=\beta r^2$ by $24e^{5t+2t(r+\beta r^2)}<24\cdot3^{12}$. Then use $j+2k\ge11$ to scale the bound down to $|a|\le1/50$. The same positive series bounds the time and $\beta$ derivatives.
+
+This gives $\partial_tG<-30$ on $[1.82689,1.82694]$ and $|G(t_0)/s|<1$ throughout the parameter range. The distance from either time endpoint to $t_0$ exceeds $s/30$, so this interval contains exactly one simple crossing. The quotient $G(t_0)/s$ decreases strictly with $\beta$, with a positive value at $\beta=1/3$ and a negative value at $\beta=3/8$. Thus these endpoint parameters place the crossing after and before $t_0$, respectively. For each $s>0$ in the stated range, there is a unique $\beta(s)\in(1/3,3/8)$ that puts the crossing exactly at $t_0$.
+
+At $a=1/50$ and $t=1.826915842877$, independently reconstruct dual adjacency by four-vertex intersections and clear denominators in the nonnegative matrices $6I-L_\pm$. Sum the series of integer matrix powers through order $72$, bound the original matrix-series tails by the row sum $6$, and divide by a rational interval for $e^{6t}$. The raw heat-trace differences at the two endpoint parameters lie in $(2.87578,2.87579)\cdot10^{-10}$ and $(-4.88326,-4.88325)\cdot10^{-10}$, respectively. An absolute error of $10^{-10}$ on each trace reading still distinguishes the opposite orderings.
+
 **Swapping diffusion weights on one triangulation.** To reconstruct path A, start from the $12$-simplex sphere above and subdivide $\{0,1,2,4,5\}$, $\{0,1,2,4,6\}$, and $\{0,1,2,5,7\}$ in that order, inserting vertices $7,8,9$ with one $1\to5$ move each. Take dual edge $u$ between $\{0,1,2,5,6\}$ and $\{0,1,2,5,9\}$ and edge $v$ between $\{0,1,2,4,7\}$ and $\{0,1,2,4,8\}$. Also write $u,v$ for the corresponding differences of endpoint basis vectors. Give $L_+$ weights $3/2,1/2$ on these two edges in that order, and swap those weights for $L_-$. All other edge weights equal $1$. The two assignments have the same multisets of edge weights and weighted vertex degrees.
 
 Start from $u,v$ and apply the unweighted operator $L_A$ successively. For $j=0,\ldots,4$, the edge forms $u^{\mathsf T}L_A^ju$ and $v^{\mathsf T}L_A^jv$ come out as $(2,12,80,550,3834)$ and $(2,12,80,550,3840)$, respectively. Reconstruct dual adjacency by testing for four shared vertices and take powers of the integer matrices $2L_\pm$. The moment difference $\operatorname{tr}(L_+^k-L_-^k)$ is zero for $k=1,\ldots,4$ and at $k=5$ it equals $-30$. The heat-trace gap $H(t)=\operatorname{tr}e^{-tL_+}-\operatorname{tr}e^{-tL_-}$ therefore begins with $t^5/4$. The first four heat-trace moments give identical readings for both assignments.
