@@ -212,15 +212,21 @@ $$
 ::: {.example #ex-ch02-finite-fidelity-radius title="有限法雷视界中的保真度读数歧义（NUM）"}
 以 $[0:1]$ 为参照，保真度为 $\kappa(t)=1/(1+t^2)$。按照[第一章的精度契约](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision)取视界 $M$，并把状态斜率 $t$ 和允许读数都限于 $[0,1]$ 内分母至多为 $M$ 的既约分数。在绝对误差半径 $E$ 下，若两个不同斜率的闭区间 $[\kappa(t)-E,\kappa(t)+E]$ 含有同一个允许读数，就出现歧义。记首次出现歧义的半径为 $\rho_M$。
 
-取 $z=2^{25}+7/16$，$M=\lceil z^4\rceil$。整数约束与精确穷举给出下界，两个斜率与一个共享读数给出上界。将误差平方后，两端都可用有理数表示。
+取 $z=2^{25}+7/16$ 和 $M=\lceil z^4\rceil$。若两个斜率在误差半径 $E$ 下共用一个读数，其保真度之差的绝对值至多为 $2E$。直接相减得
 
 $$
-\left(1+\frac{149}{100(z+1)}\right)^2
+\kappa(a/b)-\kappa(c/d)=\frac{(bc-ad)(bc+ad)}{(a^2+b^2)(c^2+d^2)}.
+$$
+
+在下式的下界处，差值公式把搜索限制到 $|ad-bc|=1$ 和形如 $1-1/q$、$q\le M$ 的读数。整数枚举在这一误差半径排除了所有候选斜率对。两个斜率与一个共享读数给出上界。
+
+$$
+\left(1+\frac{31}{20(z+1)}\right)^2
 < M^5\rho_M^2
 < \left(1+\frac{18197}{10000z}\right)^2.
 $$
 
-这个共享读数在小于精度契约 $1/M$ 的 $10^{-45}$ 倍的误差下就已出现。[共享读数见证](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [下界的整数穷举](https://github.com/the-omega-institute/trureturing-books/commit/bfa8f57caf62a875f12c90ebe307e801052bf8d4)
+这个共享读数在小于精度契约 $1/M$ 的 $10^{-45}$ 倍的误差下就已出现。[共享读数见证](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [下界的整数穷举](https://github.com/the-omega-institute/trureturing-books/commit/bfa8f57caf62a875f12c90ebe307e801052bf8d4) · [上述下界的整数排除](https://github.com/the-omega-institute/trureturing-books/commit/6e335378051abd66934a0759987f2e4b4da2e785) · [复算程序](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7254148622)
 :::
 
 ::: {.film src="the-line-that-closes"}

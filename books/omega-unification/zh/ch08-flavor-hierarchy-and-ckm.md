@@ -402,6 +402,28 @@ $$
 
 例如取 $\varepsilon=1/7$、$\tan(z/2)=1/5$，$q=i$ 给出 $J=-5184/105625$ 和 $\operatorname{Im}\operatorname{tr}(A^2B^2AB)=-186624/129390625$，$q=-i$ 给出相反的值。若倾角随开隙一起趋零，取 $\tan(z/2)=(\sqrt{389}/25)\varepsilon$，则六次迹的虚部首项为 $-(5184\sqrt{389}/1953125)\varepsilon^2\operatorname{Im}q$。两个小因子分别来自上型轻谱隙和倾角。[迹生成定理](https://doi.org/10.1016/0001-8708(76)90027-X) · [共轭相位算例与复算](https://github.com/the-omega-institute/trureturing-books/issues/1928)
 
+若两个轻谱隙同时闭合，最优对齐的相位也随开隙移动。沿用 $t,v,n,b,s$，改取 $a=\varepsilon/2+(29/48)\varepsilon^3$、$c=(v+an)/\sqrt{1+a^2}$、$A=P_t+\varepsilon P_c$ 和 $B_\pm=P_b+(\varepsilon/2)P_{Cs\pm iSn}$，其中 $C,S$ 是凯莱坐标 $\varepsilon/2$ 对应的余弦和正弦。此时两套质量平方阵在端点都为秩一。开隙后，九个 CKM 平方模仍相同，有向四元积的首项分别为 $\mp(18/125)\varepsilon^2$。
+
+在所有共同酉变换 $U$ 上，最小化 $F(U)=\|A-UAU^*\|_{\mathrm{HS}}^2+\|B_+-UB_-U^*\|_{\mathrm{HS}}^2$。去掉整体相位后，将取优点在端点稳定子附近写成 $U=\exp(K)\operatorname{diag}(1,1,\lambda)$，其中反厄米生成元 $K$ 与稳定子的李代数正交。于是对充分小的正 $\varepsilon$，取优法线相位和平方距离满足
+
+$$
+\begin{aligned}
+\lambda_*&=-i\exp\!\left(i\left[\frac{12199}{7680}\varepsilon^2-\frac{459}{640}\varepsilon^3+O(\varepsilon^4)\right]\right),\\
+\min_U F(U)&=2\varepsilon^4-\frac{175}{18}\varepsilon^6+\frac{90443}{1296}\varepsilon^8
+-\frac{3721}{384}\varepsilon^9+O(\varepsilon^{10}).
+\end{aligned}
+$$
+
+重谱隙把所有取优点限制到端点稳定子附近。各部门在稳定子上的残差与重投影的对易子正交，比较两者的平方成本即得 $K=O(\varepsilon^3)$。在缩放变量 $K/\varepsilon^3$ 中，六阶系数的横向二次型为正定，故驻点随相位和尺度解析变化。沿这条驻点曲线，首阶生成元只混合顶底平面与法线。七阶项中，两次平面与法线之间的混合产生块对角项，与领先残差正交；其余交叉项因同一部门的重线与轻线正交而消失。对八阶成本中的平面内修正配方后，在 $\lambda=-ie^{i\delta}$ 的 $\delta=0$ 处，八阶系数的角导数为 $-12199/1728$，六阶系数的角曲率为 $40/9$，由驻点方程得到上式中的二阶相移。用《OMEGA 数学》§5.1 的凯莱闭合式复算，在 $\varepsilon=1/64$ 时，按该相移构造的有理酉矩阵比零相移和反向相移的两个试探矩阵成本更低。
+
+九阶项只需用到横向生成元的前两项。一阶驻点方程消去了二阶横向修正的系数。按顶底平面与法线分块，九阶内积保留了重投影与两个横向项的混合二重对易子。写 $\lambda=x+iy$，单位圆上的九阶系数为
+
+$$
+\frac{23}{8}x-\frac{5}{16}xy-\frac{123}{128}y^2+\frac{205}{48}y-\frac{107}{24}.
+$$
+
+它在 $-i$ 的值为 $-3721/384$，对 $\delta$ 的导数为 $51/16$。将导数除以角向曲率并取负，便得到三阶相位偏移。以二阶预测为中心，比较附加角度以 $\pm\varepsilon^3$ 为首项的有理 Cayley 试探值。代价之差除以 $2\varepsilon^{12}$ 后，在 $\varepsilon=1/64$ 时落在 $[2.621,2.622)$，在 $\varepsilon=1/128$ 时落在 $[2.904,2.905)$，向导数 $51/16$ 靠近。
+
 **十阶距离的手工推导与精确有理运算（ARGUED / NUM）。** 让两个轻谱隙同时闭合。仍用上述 $t,v,n,b,s$，取 $a=\varepsilon/2+(29/48)\varepsilon^3$、$c=(v+an)/\sqrt{1+a^2}$、$A=P_t+\varepsilon P_c$、$B_\pm=P_b+(\varepsilon/2)P_{Cs\pm iSn}$，其中 $C,S$ 由凯莱坐标 $\varepsilon/2$ 给出。两组 CKM 模平方仍逐项相等，有向四元积的首项分别为 $\mp(18/125)\varepsilon^2$。记共同酉对齐的平方成本为 $F(U)=\|A-UAU^*\|_{\mathrm{HS}}^2+\|B_+-UB_-U^*\|_{\mathrm{HS}}^2$。
 
 对充分小的正 $\varepsilon$，最优法线相位及平方距离为

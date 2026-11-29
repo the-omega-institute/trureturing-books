@@ -32,6 +32,29 @@ $$
 where $W_X = S_X(u)$ denotes the total thermal weight of sector $X$ at that cutoff.
 :::
 
+**Growth of the heat trace as the mass cap recedes.** For positive real spectral weights fixed across cutoffs, write $S(u)=\int e^{-uy}\,\mathrm d\rho(y)$. Two balance readings give the common values $A=S(u_0)>0$ and $m=S(u_0+h)/A$. Weight the measure by $e^{-u_0 y}/A$ and set $x=e^{-hy}$, so that $m$ is the mean of $x$. A finite reading at a smaller inverse cutoff gives $R=S(u_0-ph)/A=E[x^{-p}]$. Take $0<p<r<u_0/h$, $0<m<1$, and $\Delta=R-m^{-p}>0$. A cap $y\le Y$ gives the lower endpoint $b=e^{-hY}$. Let $U_b$ be the largest target reading $S(u_0-rh)/A$ under these constraints. With the three calibration readings held fixed, as $b$ tends to zero,
+
+$$
+\begin{aligned}
+b^{r-p}U_b={}&\Delta+(p+1)m^{-p}\Delta b^p+m^{-r}b^{r-p}\\
+&+O\bigl(b^{2p}+b^{p+1}+b^r\bigr).
+\end{aligned}
+$$
+
+The first correction has power $\min(p,r-p)$. For $r<2p$ it comes from the lighter level's contribution. For $r>2p$ it comes from the change in the heavier level's weight. At $r=2p$ the two coefficients add.
+
+The expansion follows from the two-level spectrum that attains the upper bound. For sufficiently small $b$, choose a two-point probability on $\{b,t\}$ with mean $m$ and mean inverse power $R$. Strict convexity makes the chord of $x^{-p}$ from $b$ to $t$ strictly increasing at $m$ as $t$ increases. Its value crosses $R$ between $t=m$ and $t=1$, giving a unique $m<t<1$. Let $H$ be a linear combination of $1,x,x^{-p}$ that agrees with $x^{-r}$ at $b,t$ and matches its slope at $t$. The coefficient of the inverse power is the ratio of the two tangent errors at $b$, whose denominator is positive by strict convexity. Divide the second derivative of the error $x^{-r}-H$ by $(x^{-p})''$. The result is the strictly decreasing function $r(r+1)x^{p-r}/[p(p+1)]$ minus a constant. Rolle's theorem gives at most three zeros of the error, counted with multiplicity. Thus the only zeros are simple at $b$ and double at $t$. The error is positive near $x=0$, so it is nonpositive on $[b,1]$. The expectation of $H$ is fixed by $m,R$, and the two-level law attains the bound.
+
+Write $w$ for the tilted heat weight at $b$. The two moment conditions give
+
+$$
+\frac{w}{b^p}=\frac{R-t^{-p}}{1-b^pt^{-p}},\qquad t-m=w(t-b).
+$$
+
+First these yield $w=O(b^p)$ and $t=m+O(b^p)$. Substitution then gives $t-m=m\Delta b^p+O(b^{2p}+b^{p+1})$. Expanding $t^{-p}$ at $m$ gives the first two terms of $w/b^p$. The lighter level contributes $b^{r-p}(1-w)t^{-r}=b^{r-p}(m^{-r}+O(b^p))$. If $R=m^{-p}$, equality in Jensen's inequality for the strictly convex inverse power forces a single level at $x=m$, giving $U_b=m^{-r}$ at every feasible cap.
+
+For example, take $u_0=3h$, $p=1$, $r=2$, and fix $S(2h)=513$, $S(3h)=171$, and $S(4h)=171/2$. For $b=1/8$, a spectrum with multiplicities $18432,625$ at $x=1/8,3/5$ attains the sharp upper bound $S(h)=2679$. An independent reading above this value would rule out the combination of these calibration data, the mass cap, and the fixed-positive-weight model. With the same calibration and a receding cap, the sharp upper bound over positive real weights is asymptotic to $171e^{hY}$.
+
 How many zeta-zero heights can rule out the bare trace ratio $5/3:1:1$? On the nineteen-site shell, each of the five Weyl fields propagates with its own hypercharge, with all spectra in the same energy units. Give each field a nonnegative heat-time measure of freely chosen mass, fixed across the selected heights, and require the heat traces to be finite. For any choice of up to three distinct positive zero heights and any $\varepsilon>0$, one can choose measures for those heights that balance the traces, with each field carrying positive mass and all mass in $0<t<\varepsilon$. Now take the positive zeros numbered 1,500,028, 2,346,292, 2,346,312 and 4,000,011, chosen from the spectra. Simultaneous balance there is impossible if even one field has positive mass at positive heat times. A linear combination across the four heights cancels the spectral moments of orders zero through two, leaving every field’s positive-time contribution with the same strict sign. Four is therefore the minimum number of heights that can exclude balance in this class. Connecting these bare traces to physical couplings still requires a common action that fixes the spectral weights across heights. [Four-height interval certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/cc24e7dcb7f17143a7f7fdabf80d583505c22e39/experiments/ch39-omega-research/replay/ch39-four-height-field-trace-barrier.py)
 
 The same gauge traces can distinguish two mass spectra through the direction of their response to spacelike momentum. Take the heights of positive zeros numbered 2,346,292, 2,346,312 and 4,000,011. At each height, give the five fields $(Q,u^c,d^c,L,e^c)$ equal weight and use the one-loop Dirac vacuum polarization for a vector current. Write $p=Q_E^2$ and measure each squared mass $M$ in the same units as $p$. The change from zero momentum for one mode is $\Pi_M(p)=\int_0^1 z\log(1+pz/M)\,dx$, where $z=x(1-x)$. Sum the modes of each field, weight the fields by $(3,-1,1,-1,-2)$ and the heights by $(1,-1-\gamma,\gamma)$, and take the negative of the sum to define $P(p)$. The heavy Dirac squared-mass traces at the three heights fix $\gamma\approx0.0000256437$. Both mass prescriptions use these same coefficients.
@@ -71,6 +94,26 @@ For any finite rationals $a, b, c, x, y \in \mathrm{Omega.FiniteRatio}$, set $\m
 ::: {.proof}
 For the first statement, `c.num ≠ 0` supplies the rational inverse of $c$; expanding the right-hand side by commutative-ring laws cancels $\pm (b^2/c)x^2$ identically under `FiniteRatio.Equivalent`. For the second statement, $0 < c$ together with nonnegativity of squares in `Omega.FiniteRatio` guarantees $c(y + (b/c)x)^2 \ge 0$ for all $y$, giving the global lower bound, while substituting $y^* = -(b/c)x$ annihilates the squared remainder and attains $(a - b^2/c)x^2$. The full proof is checked by the Lean kernel.
 :::
+
+**Extrapolating to a smaller inverse cutoff with a third reading (hand derivation, ARGUED).** Fix the positive spectral weights and take $h>0$ and $0<p<r<u_0/h$. The two balance readings $S(u_0),S(u_0+h)$ fix the normalization $A=S(u_0)>0$ and the mean $m=S(u_0+h)/A$ of $x=e^{-hy}$ under the thermal weights. Fixing the finite reading $S(u_0-ph)$ fixes the negative-power moment $R=S(u_0-ph)/A$. The normalized prediction $S(u_0-rh)/A$ is the expectation of $f(x)=x^{-r}$. Write $g(x)=x^{-p}$ and let $T_{a,c}(k)$ be the expectation of $k$ under the two-point law at nodes $a,c$ with $a\le m\le c$ and $a<c$, using weights $(c-m)/(c-a)$ and $(m-a)/(c-a)$.
+
+A cap $Y>0$ on the squared mass ratio gives $x\in[b,1]$ with $b=e^{-hY}$. Jensen's inequality and the endpoint chord give $b\le m\le1$ and $g(m)\le R\le T_{b,1}(g)$. Equality at the lower bound concentrates the thermal weight at $m$. Equality at the upper bound confines it to $b,1$, with weights fixed by the mean. Between those bounds, strict convexity makes $T_{b,t}(g)$ strictly increasing in $t$ and $T_{s,1}(g)$ strictly decreasing in $s$. The equations $T_{b,t}(g)=T_{s,1}(g)=R$ determine unique $t\in(m,1)$ and $s\in(b,m)$ and give feasible spectra. The normalized reading at the smaller inverse cutoff ranges over exactly
+
+$$
+[\,T_{s,1}(f),\ T_{b,t}(f)\,].
+$$
+
+Choose $H(x)=\alpha+\beta x+\gamma g(x)$ to match $f$ at $a,c$ and the slope of $f$ at $c$. Subtracting the tangent at $c$ gives a unique $\gamma$ because the tangent error of $g$ at $a$ is positive by strict convexity. For the error $E=f-H$,
+
+$$
+\frac{E''(x)}{g''(x)}=\frac{r(r+1)}{p(p+1)}x^{p-r}-\gamma .
+$$
+
+The right side is strictly decreasing and has at most one zero, which is simple if it exists. By Rolle's theorem with multiplicities, $E$ has at most three zeros. The interpolation conditions account for all three, so $a$ is a simple root and $c$ is double. Since $x^r E(x)\to1$ as $x\downarrow0$, the error changes from positive to negative only at $a$. Taking $(a,c)=(1,s)$ gives the lower bound and taking $(a,c)=(b,t)$ gives the upper bound. Both integrals use only the fixed $1,m,R$. Equality confines each spectrum to its two contact nodes, and mixtures of the extremizing spectra give all intermediate readings.
+
+With the cap removed, if $0<m<1$ and $R>g(m)$, the node $s\in(0,m)$ still gives the same attained lower bound. Mix the mean-$m$ law on $\{a,1\}$ with the point at $m$, taking weight $\lambda_a=(R-g(m))/(T_{a,1}(g)-g(m))$ on the two-point law for sufficiently small $a>0$. The mean and negative-power moment stay exact. The heavy node $a$ contributes at least $(R-g(m))(1-m)a^{p-r}$ to the target, which diverges as $a\downarrow0$. Mixing spectra whose target moments reach at least $2^n$ with weights $2^{-n}$ for $n\ge1$ gives the same three finite readings and an infinite target. At $R=g(m)$ the spectrum always occupies just one level.
+
+For example, take $u_0=4h$, $p=2$, $r=3$ and $b=1/4$. Put multiplicities $(40625,512)$ at nodes $(2/5,1)$ in one tower and $(65536,6561)$ at nodes $(1/4,2/3)$ in the other. Both give $(S(2h),S(4h),S(5h))=(7012,1552,928)$ and attain the sharp endpoints $16762$ and $20758$ at $h$, respectively. An observed $S(h)$ outside this interval would rule out the fixed-positive-weight model with these three readings and the stated mass cap. With the cap removed, the same three readings still force the lower bound $16762$ and permit arbitrarily large values.
 
 Three sharp structural consequences follow immediately from [@def-ou-ch05-kinetic-trace]:
 
@@ -189,6 +232,18 @@ Three sharp structural consequences follow immediately from [@def-ou-ch05-kineti
 
    If the deficit lies a distance $d>0$ from the closed interval, then $|p_+-13/77|\ge d$. For the plus event indicator $J$, comparison on each side of the threshold gives $R(z)\ge[J(z)-(z-a)/(17-a)]^2$. Integrating and using Jensen's inequality gives $53981/64-E_+z^3\ge d^2$. Thus every feasible reading outside the interval falls at least $d^2/4913$ below the plateau in first-trace units.
 
+   **Two readings with balance tolerances (hand derivation, `ARGUED`).** Let both positive real-weight spectra satisfy $0\le y\le Y$, with $0<Y<\infty$. Each reading $A_\pm=S_\pm(u_0)$ or $B_\pm=S_\pm(u_1)$ lies in its own strictly positive closed interval, and each difference between the two towers obeys a specified absolute tolerance. To test an earlier reading, take $0<v<u_0<u_1$ and set $h=u_1-u_0$, $b=e^{-hY}$ and $p=(u_0-v)/h$. In the coordinate $x=e^{-hy}$, multiply the spectral weights by $e^{-u_0y}$. The readings $A,B,S(v)$ are then the total heat weight, the first moment and the $x^{-p}$ moment. Add $bA_\pm\le B_\pm\le A_\pm$ to the reading constraints to obtain a compact polytope $P$. Each reading pair in it is realized by weight $A$ at the single node $B/A$.
+
+   For fixed readings, convexity of $x^{-p}$ gives the lower bound $A(B/A)^{-p}$ and the endpoint chord gives the upper bound $(1+k)A-kB$, where $k=(b^{-p}-1)/(1-b)$. A single heat node attains the lower bound and a heat spectrum supported on $b,1$ attains the upper bound. The upper endpoint of $S_+(v)-S_-(v)$ is therefore
+
+   $$
+   \max_{P}\bigl[(1+k)A_+-kB_+-A_-(B_-/A_-)^{-p}\bigr].
+   $$
+
+   Exchange the towers and negate the result to get the lower endpoint. Mixing the two extremizing pairs of spectra realizes every intermediate value. To find the upper endpoint, fix the ratio $m=B_-/A_-$ at any maximizer. The objective becomes affine on the section $B_-=mA_-$ and attains its maximum at a vertex of that section. Every such vertex lies on a vertex or edge of $P$. In the relative interior of a face of dimension at least two, a point could move a short distance in both directions along the face while staying in the section. Thus the vertices and edges suffice for the sharp bound.
+
+   Take $(v,u_0,u_1)=(1,2,3)$ and $b=1/4$. Give $(A_+,B_+,A_-,B_-)$ the respective windows $[3,12],[3,4],[2,8],[1,2]$ and the two tolerances $(1,2)$. Since $A_+\le A_-+1$, $B_+\ge3$ and $B_-\le2$, the objective is at most $11/2-(A_--5)^2/2$. It reaches $11/2$ only at $(6,3,5,2)$, in the relative interior of an edge. The plus tower has heat weights $4,2$ at $1/4,1$ and the minus tower has weight $5$ at $2/5$. Their earlier readings are $18$ and $25/2$. A measured signed gap above $11/2$ rules out these reading windows, tolerances and mass cap jointly under the positive-spectrum assumption.
+
    **Third differences at nearby cutoffs (hand derivation, `ARGUED`).** Use the probability measure $\mu_b$ normalized at the first scale and the coordinate $x=e^{-hy}\in[b,1]$, with fixed mean $m\in(0,1)$. Set $L=|\log b|$, $0<p<r_0<u_0/h$, $a=r_0-p$, and let $D_q=x^{-q}-m^{-q}+qm^{-q-1}(x-m)$ be the tangent remainder. Suppose the earlier reading satisfies $C_b=b^{-a}\int D_p\,\mathrm d\mu_b\to c>0$. Push $b^{-a}D_p(x)e^{-az}\,\mathrm d\mu_b$ to the coordinate $z=\log(x/b)$ and call the resulting measure $\nu_b$. Write its moments of degrees zero through three as $\lambda_b,K_b,J_b,H_b$. The rescaled reading $F_b(\xi)=e^{-\xi}\int D_{r_0+\xi/L}\,\mathrm d\mu_b$ satisfies
 
    $$
@@ -225,6 +280,26 @@ Three sharp structural consequences follow immediately from [@def-ou-ch05-kineti
    $$
    4.9114 \times 10^{14} < Q/\mathrm{GeV} < 5.1633 \times 10^{14} \quad (Q \approx 5 \times 10^{14}\;\mathrm{GeV}), \qquad 33.1367 < \alpha_G^{-1} < 33.2625 \quad (\alpha_G^{-1} \approx 33.2).
    $$
+
+**Sharp later-trace bounds from any earlier inverse cutoff (hand derivation, `ARGUED`).** Fix the positive spectral weights. Suppose two towers balance at $u_0,u_0+h$ and share a finite reading at any earlier inverse cutoff $v=u_0-ph>0$, where $h,p>0$. Divide the thermal weights at $u_0$ by the common reading $A=S(u_0)>0$ to obtain a probability measure in the coordinate $x=e^{-hy}$. The balance readings fix $m=E[x]$, and the earlier reading fixes $R=E[x^{-p}]$. At any later inverse cutoff $u_0+qh$, with $q>1$, the normalized reading is $E[x^q]$.
+
+A cap $Y>0$ on the squared mass ratio gives $x\in[b,1]$, where $b=e^{-hY}$. For $a\le m\le c$ with $a<c$, let $T_{a,c}(k)$ be the mean of $k$ under the two-point law on $a,c$ with mean $m$ and weights $(c-m)/(c-a)$ and $(m-a)/(c-a)$. Put $g(x)=x^{-p}$ and $f(x)=x^q$. Jensen's inequality and the endpoint chord give the conditions $b\le m\le1$ and $g(m)\le R\le T_{b,1}(g)$. Equality at the lower bound concentrates the spectrum at $x=m$. Equality at the upper bound confines it to $b,1$. If $R$ lies strictly between the bounds, strict monotonicity of the chord slopes gives unique $s\in(b,m)$ and $t\in(m,1)$ such that $T_{b,t}(g)=T_{s,1}(g)=R$. This also shows that the conditions suffice. The exact range of the normalized later reading is then
+
+$$
+[\,T_{b,t}(f),\ T_{s,1}(f)\,].
+$$
+
+To verify both bounds, write $D_c k(x)=k(x)-k(c)-k'(c)(x-c)$. Since $f''(x)/g''(x)=q(q-1)x^{p+q}/[p(p+1)]$ strictly increases, the derivative ratio $(f'(x)-f'(c))/(g'(x)-g'(c))$ strictly increases as well. It is the weighted average of the curvature ratio over the segment with endpoints $x,c$, with weight $g''$. For fixed $c$, increasing $x$ removes smaller values on the left or adds larger values on the right. Averaging once more with weight $|g'(z)-g'(c)|$ gives the same monotonicity for $K_c(x)=D_c f(x)/D_c g(x)$. The function
+
+$$
+H_{a,c}(x)=f(c)+f'(c)(x-c)+K_c(a)D_c g(x)
+$$
+
+is a linear combination of $1,x,g(x)$, so the readings fix its integral. For $x\ne c$, the error is $D_c g(x)(K_c(x)-K_c(a))$ and has the sign of $x-a$. Taking $(a,c)=(b,t)$ gives the lower bound, and taking $(a,c)=(1,s)$ gives the upper bound. Equality confines the thermal weights to the two contacts, with weights fixed by the mean. Mixing the two spectra attains every reading between the bounds.
+
+Without a mass cap and with $0<m<1$, every finite $R\ge g(m)$ is feasible, since $T_{a,1}(g)$ increases from $g(m)$ to infinity as $a$ decreases from $m$ to zero. When $R>g(m)$, the two-point law on $s,1$ still attains the upper bound. The infimum is $f(m)$ and strict Jensen inequality excludes equality. As $a\downarrow0$, mix in the law on $a,1$ with weight $(R-g(m))/(T_{a,1}(g)-g(m))$ and put the remaining thermal weight at $m$. The mean and negative-power moment stay exact while the mixing weight tends to zero, so the later reading tends to $f(m)$. When $R=g(m)$, the spectrum has a single level. When $m=1$, all the weight is at the massless level and $R=1$.
+
+For example, take $u_0=3h$, $v=h$, and $b=1/4$. Put integer multiplicities $8192,2187$ at $x=1/4,2/3$ or $8125,256$ at $x=2/5,1$. Both spectra read $3506,776,464$ at $h,3h,4h$, respectively, and attain the sharp endpoints $296$ and $1696/5$ at $5h$. The two balance readings and the same cap alone allow the normalized interval $[3364/9409,193/388]$. The earlier reading narrows it to $[37/97,212/485]$. With the three readings and the cap specified, an observed heat trace at $5h$ outside the sharp bounds excludes this fixed positive-weight model.
 
 ## 5.2 Exact Left-Rank Floors, Higher-Moment Positivity Obstructions, and Two-Scale Irreconcilability {#sec-ou-ch05-s02}
 
@@ -831,6 +906,8 @@ where $L_{\mathrm{Dirac}}$ consists of a conjugate Weyl pair (canceling all gaug
   \left(\frac{1}{3} + \frac{4}{3}\right)L + 3 \cdot \frac{1}{3} R \;=\; \frac{5}{3}L + R \;=\; (2, 2, 2) \;+\; \frac{2}{3}L.
   $$
 
+Differential running springs back to life! Closing the coupling gap now requires only half the cumulative arc exposure of the pure-scalar model ($57.08588/2 \approx 28.543$).
+
 **Continuity of the heavy-mass ceiling (hand calculation).** Level-by-level trace equality also constrains the largest mass in a finite spectrum. Use the central inputs of §4.1 and continuous sharp one-loop matching. Allow whole $L,R,H,C$ blocks with masses at least $2\times10^8\,\mathrm{GeV}$ and require the three heavy thermal traces to agree at every cutoff. Subtract the color inverse coupling from the other two and write $t=\log(Q/M_Z)/(2\pi)$. The two differences determine the zeros $t_x,t_y$ of the required $L/R$ and $H/C$ exposures, respectively. Put $\delta=t_y-t_x$ and $z=(t-t_x)/\delta$, and let $f$ be the normalized log mass of the floor.
 
 Throughout $19/20\le z\le21/20$, two sets of one $L$ Dirac block and two $R$ scalars use $8$ common trace units. A single set supplies too little exposure. Giving both sets the same mass minimizes the heavier one, with normalized log mass $t-(11/2)z\delta$. A trace cap of $9$ leaves room for just one $H/C$ set. For $z\ne1$ its mass approaches the crossing scale as $z\to1$, and at $z=1$ the spectrum can omit it.
@@ -843,7 +920,7 @@ $$
 
 The ceiling is continuous at $z=1$. The interval where the $L/R$ mass sets the ceiling has endpoints in $(0.99032,0.99033)$ and $(1.00738,1.00739)$, respectively. If the spectrum may vary with the target, the least fixed mass ceiling that covers the entire window lies in $(1.55,1.57)\times10^{10}\,\mathrm{GeV}$. A ceiling of $10^{12}\,\mathrm{GeV}$ thus permits the full window at $10$ trace units. At $9$ trace units it permits only $z=1$. [Derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3374#issuecomment-7251131460)
 
-Differential running springs back to life! Closing the coupling gap now requires only half the cumulative arc exposure of the pure-scalar model ($57.08588/2 \approx 28.543$). Integrating the two-loop gauge and one-loop light Yukawa equations across $4096$ interval steps on the #35 zero window certifies a tight perturbative crossing:
+Returning to the original $L,R$ arc tower, integrating the two-loop gauge and one-loop light Yukawa equations across $4096$ interval steps on the #35 zero window certifies a tight perturbative crossing:
 
 $$
 Q \;\in\; (5.268,\; 5.390) \times 10^{14}\;\mathrm{GeV} \quad \bigl((5.26754, 5.39011)\times 10^{14}\bigr),
@@ -861,9 +938,36 @@ Even more remarkably, this $0.1\%$ window turns the choice of Riemann zero into 
 - **Switching to zero `#8` ($\gamma_8 \approx 43.3271$) and the five-step Wilson loop**: fixing exact $r = a$ while releasing the axis angle $\beta \in [\pi/3, 2\pi/3]$ yields a certified crossing; yet integrating the pure Gaussian axis potential $\Phi(c)$ over all 4D Euclidean momenta produces strictly positive slope and negative curvature, and every nonnegative fundamental Wilson loop of length $\le 4$ remains concave above its endpoint chord—making **length $5$** (e.g., $(0,7,4,6,8,0)$) the exact minimal Wilson-loop length capable of stabilizing the non-collinear crossing axis as a global energy minimum.
 - **Obstruction under full local $\mathrm{SU}(5)$ heavy-matter completion**: completing the heavy tower into full local $\mathrm{SU}(5)$ multiplets ($3(\mathbf{10} \oplus \overline{\mathbf{5}})$ scalars plus one $\mathbf{10} \oplus \overline{\mathbf{5}}$ Dirac set) in the flux background preserving the 12 Standard Model zero modes hits an arithmetic cancellation—the clock-free nine-vertex cycle $(0,2,8,3,1,6,4,5,7,0)$ annihilates the dual-clock word identically, excluding one-loop crossing across all zeros and all axes throughout $0 < Q/M < 445.964$ unless an additional triangle-loop mass shift $\kappa M^2[I - (U_\triangle + U_\triangle^*)/2]$ is introduced.
 
-### Trace budgets and crossing scales for independently variable masses
+### Isospectral Dirac Operators: Vertex-Support Floor ($k \ge 3$) and Block Cholesky Construction
+
+Implementing $L_{\mathrm{Dirac}}$ at the exact same masses as $L_{\mathrm{scalar}}$ asks for a first-order operator $D$ with $D^*D$ equal to the scalar mass-squared operator and no spurious massless partners. Here locality encounters a sharp algebraic floor:
+
+1. **Single-edge square decomposition is impossible**: no sum of single-vertex positive terms and two-flavor single-edge positive squares—no matter how many squares per edge—can equal the static stiffness $K$, for any clock angles. Testing $K$ against the Hermitian matrix $X$ with $a_i = 1$ on the nine low-potential vertices, $a_9 = 7/K_{99}$ on high-potential vertex $9$, and edge blocks $a_i a_j U_{ij}$ yields nonnegative pairing against every single-edge positive term yet $\operatorname{Tr}(KX)/2 = -49/K_{99} < -0.00005104 < 0$.
+2. **Vertex support $k \ge 3$ is exact and attainable**: four edge-disjoint clock-free triangles $(0,2,6), (1,3,7), (4,5,8), (6,7,8)$ admit a strictly positive block decomposition (spectral floors $> 0.00001556$ on the outer triangles and $> 0.43413$ on the inner triangle) after shifting low-high edge couplings into positive squares. Thus $k = 3$ is the exact minimal maximal vertex support when arbitrary output dimension is allowed (for a square $38 \times 38$ endpoint map without extra kernel modes, $38\binom{k}{2} \ge 2 \cdot 135$ forces $k \ge 5$).
+3. **Zero-extra-kernel block Cholesky Dirac operator**: taking a block Cholesky factorization $K = A^*A$ (at most $13$ vertices per row) on the endpoint space and mapping each arc's parallel interior remainder $v_e$ (after subtracting affine endpoint interpolation) to its derivative $v_e'$ in the zero-mean $L^2$ space on edge $e$ defines a bijective operator $D u := (A u_{\mathrm{vert}}, \{v_e'\}_e)$. Orthogonality of affine interpolation and zero-endpoint remainders ensures $\|Du\|^2$ matches the full scalar stiffness identically; taking the adjoint in the vertex-inertia mass inner product yields **$D^*D$ strictly isospectral to the scalar operator with zero extra massless modes** (with an identical finite-subdivision counterpart). Because $D$ still reads whole-edge endpoints and multi-vertex cliques, a purely infinitesimal local Dirac realization on the arcs remains open.
+
+### Trace and crossing scale for independently variable masses in a finite spectrum
 
 Now allow the heavy masses of a finite spectrum to vary independently. At each mass take nonnegative integer copies of whole complex-scalar and vectorlike Dirac blocks in the $L,R,H,C$ representations of [@def-ou-ch05-kinetic-trace]. Each complex scalar and each Weyl constituent counts once in the internal trace, so a Dirac field counts twice. Use the central inputs of §4.1, including $\alpha_s(M_Z)=0.118$, with continuous sharp one-loop matching and equal heavy thermal traces at every cutoff.
+
+In a finite spectrum, the spin content can balance at each mass while the masses vary independently. Use the central inputs of §4.1, including $\alpha_s(M_Z)=0.118$, and integer numbers of complex scalar or vectorlike Dirac copies of the whole blocks $L,R,H,C$ in [@def-ou-ch05-kinetic-trace]. Impose a $1\,\mathrm{TeV}$ mass floor, equal heavy thermal traces at every cutoff, and continuous sharp one-loop threshold matching. With the crossing scale free, the smallest common total trace at zero inverse cutoff that permits a three-way crossing is $4$.
+
+Subtract the color inverse coupling from the other two. Resolve the heavy contribution required for a crossing along the projected $L$ and $H$ directions, with signed exposures $x(T),y(T)$ at $T=\log(Q/M_Z)$. The thermal exponentials at distinct masses are linearly independent. At each mass, the scalar count plus twice the Dirac count must therefore agree within each of the pairs $L,R$ and $H,C$. If the two pairs can supply at most $k,j$ net Dirac copies, the total trace is at least $4k+j$. Above the floor, each copy contributes at most $c(T)=2[T-\log(1\,\mathrm{TeV}/M_Z)]/3$ to its signed exposure in absolute value. Through the mass floor, the heavy exposures are zero while the required $y$ is still positive.
+
+With a trace of at most $4$, the case $k=0$ forces a crossing at the zero of $x(T)$. Writing $a_i=A_i(M_Z)$ gives
+
+$$
+T_x=\frac{2\pi(5a_1-3a_2-2a_3)}{44},
+\qquad 3c(T_x)<y(T_x)<4c(T_x).
+$$
+
+Thus $j=4$ is necessary. The case $k=1$ forces $j=0$ and a crossing at the zero $T_y$ of $y(T)$, where $x(T_y)>c(T_y)$. Four $H$ Dirac doublets and eight $C$ complex scalar triplets at the common mass $Q_x\exp[-3y(T_x)/8]$ supply exactly $y(T_x)$. The threshold lies in $(17.44,17.45)\,\mathrm{TeV}$. The crossing energy $Q_x=M_Ze^{T_x}$ lies in $(5.014,5.015)\times10^{13}\,\mathrm{GeV}$ and the common inverse coupling lies between $33$ and $34$. [Derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3191#issuecomment-7248959691)
+
+Prescribing the crossing scale changes the minimum total trace. Use the low-energy electroweak inputs of §4.1 and take $\alpha_s(M_Z)\in[0.117,0.119]$. In the continuously matched one-loop step-threshold model, fix the crossing at $Q=M_Z e^{30}$. Allow integer numbers of complex scalar and vectorlike Dirac copies of the four whole blocks $L,R,H,C$ in [@def-ou-ch05-kinetic-trace], with every heavy mass at least $1\,\mathrm{TeV}$. If the three heavy thermal traces agree at every cutoff, their common total at zero inverse cutoff is at least **9**, and this minimum is attained.
+
+The exponentials for distinct masses are linearly independent. The two trace differences against color then force equal trace counts for $L,R$ and for $H,C$ at each mass. Multiply the Dirac count differences at each mass by $\frac23\max(0,\log(Q/m))$ and sum to obtain $x$ for $L$ minus $R$ and $y$ for $H$ minus $C$. The crossing equations in the two directions $(-3/5,1)$ and $(3/10,1/2)$ require $21<x<23$ and $-10<y<-6$. The mass floor caps the contribution of one net Dirac copy at less than $56/3$. The $L$ excess therefore needs capacity for at least two Dirac copies, and the $C$ excess for at least one. They occupy four and two trace copies respectively, costing at least $2\cdot4+\frac12\cdot2=9$ in each common trace.
+
+Put two $L$ Dirac sets and four $R$ complex scalar sets at mass $Qe^{-3x/4}$, and two $H$ complex scalars and one $C$ Dirac triplet at $Qe^{3y/2}$. Both masses exceed the floor and can be chosen for each strong input in the interval. The common inverse coupling lies in $(29,32)$. A single mass at the minimum trace would give $x=2|y|$, outside the required exposure range. The two adjustable thresholds show how equal traces at each mass can coexist with differential running. [Derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3165#issuecomment-7248497265)
 
 First impose a $1\,\mathrm{TeV}$ mass floor. The crossing at a trace budget of $4$ is near $5.014\times10^{13}\,\mathrm{GeV}$. The earliest crossing moves below that scale once the common trace budget reaches $8$ per gauge factor. Writing $a_i=A_i(M_Z)$ and $f=\log(1\,\mathrm{TeV}/M_Z)$, the earliest crossing at budget $8$ satisfies
 
@@ -874,7 +978,26 @@ $$
 
 After subtracting the color inverse coupling, an earlier crossing needs negative signed exposure from the $R$ side and positive exposure from the $H$ side. Trace equality at each mass means that one net $L/R$ Dirac copy costs at least $4$ trace units and one net $H/C$ copy costs at least $1$. A budget below $8$ therefore leaves room for at most $3$ copies of the second kind after paying for the first. Even placing all three at the floor gives too little exposure. At budget $8$, all four $H$ Dirac doublets must sit at $1\,\mathrm{TeV}$ alongside eight $C$ complex scalar triplets. One $R$ Dirac set and two $L$ complex scalar sets supply the other exposure at a common threshold in $(1.290,1.292)\times10^{12}\,\mathrm{GeV}$. This finite spectrum crosses at $Q_8$ with common inverse coupling in $(32,32.1)$. [Derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3207#issuecomment-7249129239)
 
-Keeping the trace budget at $8$ per gauge factor, how high can the common mass floor rise while still allowing a crossing? Set $t=\log(Q/M_Z)/(2\pi)$ and $f=\log(m/M_Z)/(2\pi)$, where $Q$ is the crossing scale and $m\ge M_Z$ is the mass floor. Equality of the finite thermal traces forces each pair to balance at each distinct mass. Subtract the color inverse coupling from each of the other two. The matching conditions then require net Dirac exposures
+Now raise the trace budget to nine while keeping the mass floor fixed. Use the central electroweak inputs of §4.1 and $\alpha_s(M_Z)=0.118$. Take integer numbers of complex scalar or vectorlike Dirac copies of the whole blocks $L,R,H,C$ in [@def-ou-ch05-kinetic-trace], with every heavy mass at least $1\,\mathrm{TeV}$. Require the three heavy thermal traces to agree at every cutoff and their common total at zero inverse cutoff to be at most $9$. In the continuously matched sharp one-loop model, write $a_i=A_i(M_Z)$ and $f=\log(1\,\mathrm{TeV}/M_Z)$. The earliest crossing has log scale
+
+$$
+T_* = \frac{2\pi(5a_1+3a_2-8a_3)+10f}{77},
+\qquad 26.0960<T_*<26.0961.
+$$
+
+Taking differences removes the common reading. Resolve the two differences against color along the $L$ minus $R$ and $H$ minus $C$ directions. The signed exposures $x(T),y(T)$ required for a crossing have slopes $22/3$ and $-67/3$ in $T=\log(Q/M_Z)$. At each mass, thermal equality balances the scalar-plus-twice-Dirac counts within each pair of blocks. If the pairs have capacity for $k,j$ net Dirac copies, the trace budget gives $4k+j\le9$. For $T\ge f$, each copy contributes at most $c=2(T-f)/3$. Below the mass floor all heavy exposure vanishes while the required $y$ is still positive. At $T_*$ the required values obey $-c<x<0$ and $y=5c$. At an earlier scale $x$ is still negative, which rules out $k=0$. The choices $k=1,2$ allow at most $j=5,1$, respectively, and both fail since $y>5c$.
+
+Place five $H$ Dirac doublets and ten $C$ complex scalar triplets at the mass floor. Place one $R$ Dirac set and two $L$ complex scalar sets at $Q_*e^{3x(T_*)/2}$. The thresholds supply exactly the required exposures and the total trace is $9$ per factor. The common inverse coupling lies in $(27,30)$ at $Q_*=M_Ze^{T_*}\in(1.96,1.97)\times10^{13}\,\mathrm{GeV}$. [Derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3176#issuecomment-7248666278)
+
+When the masses can vary independently, the mass floor controls whether extra trace can move the crossing to lower energy. Use the central inputs of §4.1 with $\alpha_s(M_Z)=0.118$, integer copies of the whole $L,R,H,C$ blocks in [@def-ou-ch05-kinetic-trace], equal heavy thermal traces at every cutoff, and continuous sharp one-loop matching. Let $m\ge M_Z$ be the floor. Take as reference the scale $Q_x\in(5.014,5.015)\times10^{13}\,\mathrm{GeV}$ where the required net $L/R$ exposure vanishes. With trace at most $8$ per gauge factor, a crossing strictly below $Q_x$ exists exactly when $m<m_\star$, where $m_\star\in(17444.94,17444.95)\,\mathrm{GeV}$. The earliest crossing $Q_8$ then satisfies
+
+$$
+\frac{Q_8}{Q_x}=\left(\frac{m}{m_\star}\right)^{8/75}.
+$$
+
+Subtracting the color inverse coupling removes the common contribution. Crossing below $Q_x$ requires net exposure from both the $R$ and the $H$ sides. Once $L/R$ uses at least $4$ trace units, $H/C$ can supply at most four net Dirac exposures, maximized when all four masses sit at the floor. The critical floor makes this maximum equal to the exposure required at $Q_x$. Below it, put four $H$ Dirac doublets and eight $C$ complex scalar triplets at the floor, then tune the shared mass of one $R$ Dirac set and two $L$ complex scalar sets to reach the earliest crossing. At the critical floor, that second mass reaches $Q_x$. The $H/C$ fields alone then give a crossing at $Q_x$ with trace $4$. At a floor of $10\,\mathrm{TeV}$, $Q_8\in(4.72,4.73)\times10^{13}\,\mathrm{GeV}$. [Derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3229#issuecomment-7249430140)
+
+At budget $8$ per gauge factor, how does the maximum mass floor depend on allowing any crossing or requiring a later crossing? Set $t=\log(Q/M_Z)/(2\pi)$ and $f=\log(m/M_Z)/(2\pi)$, where $Q$ is the crossing scale and $m\ge M_Z$ is the mass floor. Equality of the finite thermal traces forces each pair to balance at each distinct mass. Subtract the color inverse coupling from each of the other two. The matching conditions then require net Dirac exposures
 
 $$
 x=\frac{22}{3}(t-t_x),\qquad y=\frac{67}{3}(t_y-t),
@@ -901,14 +1024,6 @@ $$
 $$
 
 An interval is empty if its left endpoint exceeds its right endpoint. The two intervals first appear at $d=670/177$ and $d=201/52$. The first always ends at or below $3/5$, and the second always begins at or above $55/69$. The second at $d=9/2$ touches $z=1$ and then extends above it, where the $H/C$ pair switches from an $H$ Dirac block to a $C$ Dirac block. Every point of either interval is attained. Setting the normalized log masses of the two sets of pairs to $t-11|t-t_x|/k$ and $t-67|t-t_y|/(2j)$ gives exactly the exposures required, with all three inverse couplings above $8$ along the flow. For example, at a floor of $2\times10^8\,\mathrm{GeV}$ the two crossing intervals are approximately $[9.59\times10^{13},1.74\times10^{14}]\,\mathrm{GeV}$ and $[4.37\times10^{14},7.94\times10^{14}]\,\mathrm{GeV}$, alongside the isolated crossing at $z=0$. The largest floor for any crossing is about $3.13634\times10^9\,\mathrm{GeV}$. For a crossing strictly later than $z=0$ it is about $2.66178\times10^9\,\mathrm{GeV}$. In the fixed arc tower above, the two-loop inputs include the arc geometry. [Written derivation and rational interval checks](https://github.com/the-omega-institute/trureturing-books/issues/3307#issuecomment-7250365538)
-
-### Isospectral Dirac Operators: Vertex-Support Floor ($k \ge 3$) and Block Cholesky Construction
-
-Implementing $L_{\mathrm{Dirac}}$ at the exact same masses as $L_{\mathrm{scalar}}$ asks for a first-order operator $D$ with $D^*D$ equal to the scalar mass-squared operator and no spurious massless partners. Here locality encounters a sharp algebraic floor:
-
-1. **Single-edge square decomposition is impossible**: no sum of single-vertex positive terms and two-flavor single-edge positive squares—no matter how many squares per edge—can equal the static stiffness $K$, for any clock angles. Testing $K$ against the Hermitian matrix $X$ with $a_i = 1$ on the nine low-potential vertices, $a_9 = 7/K_{99}$ on high-potential vertex $9$, and edge blocks $a_i a_j U_{ij}$ yields nonnegative pairing against every single-edge positive term yet $\operatorname{Tr}(KX)/2 = -49/K_{99} < -0.00005104 < 0$.
-2. **Vertex support $k \ge 3$ is exact and attainable**: four edge-disjoint clock-free triangles $(0,2,6), (1,3,7), (4,5,8), (6,7,8)$ admit a strictly positive block decomposition (spectral floors $> 0.00001556$ on the outer triangles and $> 0.43413$ on the inner triangle) after shifting low-high edge couplings into positive squares. Thus $k = 3$ is the exact minimal maximal vertex support when arbitrary output dimension is allowed (for a square $38 \times 38$ endpoint map without extra kernel modes, $38\binom{k}{2} \ge 2 \cdot 135$ forces $k \ge 5$).
-3. **Zero-extra-kernel block Cholesky Dirac operator**: taking a block Cholesky factorization $K = A^*A$ (at most $13$ vertices per row) on the endpoint space and mapping each arc's parallel interior remainder $v_e$ (after subtracting affine endpoint interpolation) to its derivative $v_e'$ in the zero-mean $L^2$ space on edge $e$ defines a bijective operator $D u := (A u_{\mathrm{vert}}, \{v_e'\}_e)$. Orthogonality of affine interpolation and zero-endpoint remainders ensures $\|Du\|^2$ matches the full scalar stiffness identically; taking the adjoint in the vertex-inertia mass inner product yields **$D^*D$ strictly isospectral to the scalar operator with zero extra massless modes** (with an identical finite-subdivision counterpart). Because $D$ still reads whole-edge endpoints and multi-vertex cliques, a purely infinitesimal local Dirac realization on the arcs remains open.
 
 ## 5.4 Perturbative UV Ceilings and Simple-Group Embedding Barriers {#sec-ou-ch05-s04}
 
