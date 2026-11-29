@@ -293,6 +293,27 @@ In each pair the coordinate errors are $74/275$ and $77/275$. The first factor o
 
 :::
 
+::: {.example #ex-ch07-midpoint-equal-fidelity-denominator title="The denominator cost of equal projective fidelity"}
+Keep the closed coordinate tolerance $7/25$ from the quadratic Cayley polynomial and the ordered product $zw=P^2$ for distinct rational unit factors. Starting at $1$, apply $w$ and then $z$ by left multiplication. The two projective fidelities are $\operatorname{Re}(w)^2$ and $\operatorname{Re}(z)^2$, since right multiplication by $\bar w$ carries the second leg $(w,zw)$ to $(1,z)$ and preserves the inner product.
+
+Requiring these fidelities to agree raises the least shared denominator from $275$ to $350$. The unique ordered pair on this first grid is
+
+$$
+z=\frac{(143,179,263,29)}{350},\qquad
+w=\frac{(143,157,241,139)}{350}.
+$$
+
+The maximum coordinate error of each factor is $19/70$, and the common projective fidelity is $20449/122500$.
+
+For the finite calculation, put $Y=(D-s,x,y,u)$ in the relative quaternion $R=Y/D$ above. The scalar factor numerators are $11(D-s)\pm(18x+12y+6u)$. The chord bound gives $s/D\le98/625$, so $D-s>0$ and equality of the squared scalar numerators forces $u=-3x-2y$. The unit equation becomes
+
+$$
+10x^2+12xy+5y^2=2Ds-s^2.
+$$
+
+Up to the proposed denominator $350$, the chord bound restricts $D$ to $7\le D\le14$ and $s$ to $1\le s\le2$. The squared norm of $(x,y,u)$ is at most $52$. For $-7\le x,y\le7$, keep solutions of the unit equation in lowest terms and test whether both Hamilton numerator vectors $XY$ and $\bar Y X$ differ from $DX$ by at most $7D$ in each coordinate. Only $(D,s,x,y,u)=(14,1,1,1,-5)$ passes.
+:::
+
 ::: {.remark #rem-ch07-ito-stratonovich-boundary title="Rational midpoint conservation versus continuous stochastic calculus"}
 **Literature result and evidence boundary.** The $\alpha$-sampling norm-drift identity ([@thm-ch07-alpha-sampling-norm-drift]), strict unit-sphere conservation of the symmetric midpoint step ([@thm-ch07-midpoint-unit-norm]), and equal half-step projective fidelity of the midpoint triad ([@thm-ch07-midpoint-half-step-fidelity]) are all certified directly inside the zero-axiom kernel libraries `OmegaInit` and `OmegaMath`, requiring neither probability measures nor limits. In continuous stochastic analysis, left-endpoint non-anticipating sums yield the Itô integral with its extra second-order drift correction (K. Itô, 1944), whereas symmetric midpoint evaluation produces the coordinate-invariant Stratonovich integral obeying the classical chain rule (R. L. Stratonovich, 1966; smooth-path approximation convergence in E. Wong and M. Zakai, 1965; literature result). The rational mechanism here pinpoints the algebraic root of Itô derailment: the exact positive chord spill $(1 - 2\alpha)\lVert\Delta\mathbf{x}\rVert^2$ at $\alpha = 0$.
 :::
