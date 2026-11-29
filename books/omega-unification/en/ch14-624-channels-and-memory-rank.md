@@ -95,6 +95,19 @@ To calculate the difference, divide $(x-t)(y-t)$ by $z-t$. This gives $x+y-z-t+(
 
 For example, poles $\pm1/2$ each of residue $1/32$ give the same readings $S(1)=1/12$ and $S(2)=1/30$ as a pole at $1/3$ of residue $1/18$. With visible block zero, both full matrices are strict contractions. For each, the hidden block has norm at most $1/2$, and the coupling norm is the square root of the total residue, which is less than $1/2$. At $z=3$, the two-pole reading exceeds the one-pole reading by exactly $1/1680$.
 
+If the three readings include the visible offset, they can also bound that offset. Write $S(k)=A+\sum_i w_i/(k-t_i)$, with $w_i\ge0$, all poles in $[L,U]$, and three clocks $U<x<y<z$. Suppose the one-pole fit $A_*+r/(k-p)$ reproduces the three readings, with $r>0$ and $p<x$. Set $d(t)=(x-t)(y-t)(z-t)$, $c_i=w_i/d(t_i)$, and $W=r/d(p)$. At clock $x$, the reading after subtracting the offset is $\sum_i c_i(y-t_i)(z-t_i)$, with the clocks cycling in the other two expressions. Subtract each consecutive pair of readings and divide by the clock spacing to obtain $\sum_i c_i(z-t_i)$ and $\sum_i c_i(x-t_i)$. Compare with the fitted values and subtract again to get $\sum_i c_i=W$ and $\sum_i c_i t_i=Wp$.
+
+Comparing any one of the original readings now gives
+
+$$
+A_* - A=\sum_i c_i(t_i-p)^2
+=W(p-L)(U-p)-\sum_i c_i(t_i-L)(U-t_i).
+$$
+
+Both sums are nonnegative, so $A\in[A_*-W(p-L)(U-p),A_*]$. The fitted pole $p$ is the weighted mean and belongs to $[L,U]$. Concentrating the reweighted mass $W$ at $p$ gives the upper endpoint. Placing the mass at $L,U$ with mean $p$ gives the lower endpoint. Mixing the two distributions and multiplying by $d(t)$ to recover the residues realizes every offset in the interval. If $L=U$, the offset interval is a single point.
+
+For the example above, take $[L,U]=[-1/2,1/2]$ and $(x,y,z)=(1,2,3)$. The readings are $(1/12,1/30,3/140)$, and the one-pole fit has $(A_*,p,r)=(1/480,3/8,13/256)$, giving $W=2/105$. The possible visible offsets are exactly $[0,1/480]$. The original two-pole model realizes the lower endpoint. Across the family, the hidden block has norm at most $1/2$ and the total residue is at most $1/16$, so the full matrix has norm at most $1/480+1/2+1/4<1$. At the fourth clock $4$, subtracting the upper-endpoint model's reading from the lower-endpoint model's reading gives $-2/9135$.
+
 Even if the pole count is known, full rank does not locate the poles. Give $(0,1/2)$ the probability weights $(1/4,3/4)$ and $(1/4,3/4)$ the weights $(3/4,1/4)$. Both families have the first three moments $(1,3/8,3/16)$, yet their third-degree moments differ by $3/128$. For every $r\ge1$, two disjoint rational supports in $[0,1)$ can each have $r$ poles with strictly positive probability weights and agree on $m_0,\ldots,m_{2r-2}$. The next scalar moment $m_{2r-1}$ distinguishes the two families. [Moment collision for equal pole counts](lean:D5/S3/Analytic/GoldenTomography/FinitePronyMomentCollision.finite_prony_moment_collision)
 
 A sweep of the two diagonal port responses, followed by one full matrix reading, can leave the coupling between the ports undetermined. Take poles $-1<a<b<1$ and a real frequency $c>b$ for the full reading. Let $u=\lambda(c-a)$ and $v=\lambda(c-b)$ with $\lambda>0$. The first system has rank-one residues along $(1,1)$ and $(1,-1)$ with diagonal entries $u$ and $v$, respectively. The second has residues $uI_2$ and $vI_2$. Divide each residue by its corresponding $z-a$ or $z-b$ and sum. The diagonal responses agree at every frequency off the poles. At $c$ the first system's off-diagonal entry is $\lambda-\lambda=0$, so the full matrices agree. At any real $z>b$, the first response minus the second has off-diagonal entry
