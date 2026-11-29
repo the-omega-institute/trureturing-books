@@ -693,6 +693,9 @@ W(q)=\operatorname{Im}\operatorname{tr}(A^2B_q^2AB_q)
 $$
 因此，当 $h=\varepsilon/2$、$\tan(z/2)=\varepsilon/2$、$q=i$，迹读数之差 $W(q)-W(\bar q)=-(432/3125)\varepsilon^3+O(\varepsilon^4)$。这个三次项来自两个轻谱隙和一个倾角因子。在同一路径上，质量基中的 $J$ 为一阶小量。从 $W$ 恢复它需要除以趋零的谱隙乘积。[对易子恒等式](https://doi.org/10.1103/PhysRevLett.55.1039) · [有理 Cayley 坐标的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7244676070)
 
+**重开顶–粲谱隙（手工推导）。** 在上面的固定顶底夹角族中取 $h=2/5$，记 $B_{z,q}=P_b+hP_{\cos z\,s+q\sin z\,n}$，并令 $P=I-P_u=P_t+P_c$，其中 $u=(-3v+4n)/5$。若 $(P,B_{z,i})$ 与 $(P,B_{w,1})$ 由共同酉变换 $U_0$ 对齐，则在两侧取 $A_\delta=P-\delta P_c$，在所有共同酉变换中最小化两项 Frobenius 残差的平方和的平方根。令 $R=U_0P_cU_0^*$。本族中 $u$ 在三条下型本征线上的投影均非零，故对齐后的端点稳定子只含整体相位。于是 $d_{\mathrm{orb}}=\delta\|R-P_c\|_F+o(\delta)$。为得下界，取对齐后的试探酉矩阵 $V$，写 $E=P-VPV^*$、$F=VRV^*-P_c$。两个秩一投影的迹给出 $\langle E,F\rangle_F\ge-\|E\|_F^2$，故 $\|E+\delta F\|_F^2\ge(1-2\delta)\|E\|_F^2+\delta^2\|F\|_F^2$。紧致性与固定 $U_0$ 给出的上界迫使每个极小序列的聚点落在端点稳定子中，因而恢复同一个首阶系数。
+当 $(\cos z,\sin z)=(4/5,3/5)$，取满足 $(4/5)\sin w-(12/25)\cos w=12\sqrt{41}/125$ 的实相位匹配，得 $w\simeq1.259743165$。系数的平方为 $225/289+7875\sqrt{19721}/5699369$，系数约为 $0.986197428$。同一开隙下，混合迹 $\operatorname{tr}(A_\delta B)$ 从相位 $i$ 到实相位的差值恰为 $(18/125)\delta(\cos^2 z-\cos^2 w)$（前者减后者）。[固定夹角矩阵族与相位算例](https://github.com/the-omega-institute/trureturing-books/issues/1928)
+
 固定极限质量矩阵对时，带符号 $J$ 的歧义有精确区间。保留孤立的顶投影 $P$ 与简单下型谱的投影 $Q_d,Q_s,Q_b$，令 $p_j=\operatorname{tr}(PQ_j)$。若仅上型轻谱隙闭合，可达的极限值为
 $$
 -\frac{\sqrt{p_dp_sp_b}}2\le J\le\frac{\sqrt{p_dp_sp_b}}2.
