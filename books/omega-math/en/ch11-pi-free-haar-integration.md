@@ -368,6 +368,41 @@ Interpolation gives the five exact moments. After deleting a supplemental node, 
 For example, the prescribed quaternions $(1,1,1,5)/2$ and $(2,1,1,1)$ give $a=1,b=16$. Appending $17,33,49$ gives the weights $49217/92160,\ 19117/8415,\ -3815/2048,\ 2191/34816,\ -1207/202752$ in that order.
 :::
 
+::: {.example #ex-ch11-three-adic-mixed-integral-anchors title="Mixed integral anchors exclude two simultaneous zero weights"}
+**Hand derivation.** On the quaternion sphere of squared norm $7$, set $x=4w^2=28\kappa$ and extend the Haar moment functional $L$ to $\mathbb Q_3$. Let $R(u,v,z)$ be the Haar mean of $X(X-u)(X-v)(X-z)$ divided by that of $(X-u)(X-v)(X-z)$, defined when the denominator is nonzero. Take squares $a,b\in\mathbb Z_3$, one a unit and the other in $9\mathbb Z_3$. Consider the weight at $b$ on $\{R(a,a,b),a,b,c,d\}$ and the weight at $a$ on $\{R(a,a,c),a,b,c,d\}$. Each support must consist of five distinct scaled scalar squares. No supplements $c,d$ make both weights zero. The obstruction also applies to rational supports by the embedding $\mathbb Q\subset\mathbb Q_3$.
+
+Set $A=X-a$, $B=X-b$, and $C=X-c$. Use the moments $(1,7,98,1715,33614)$ to compute
+
+$$
+\begin{aligned}
+(E,N)&=(L(A^2B),L(XA^2B)),&
+(F,M)&=(L(A^2C),L(XA^2C)),\\
+(V,W)&=(L((EX-N)AC),L(X(EX-N)AC)),&
+(J,K)&=(L((FX-M)BC),L(X(FX-M)BC)).
+\end{aligned}
+$$
+
+For nonzero $E,F$ the forced nodes are $N/E,M/F$. Each Lagrange numerator is the Haar mean of the quartic formed by deleting the node whose weight is under test. Simultaneous vanishing gives $W-dV=K-dJ=0$, hence $P(c)=VK-JW=0$. This implication requires no division by $V$ or $J$.
+
+When $b\equiv0\pmod9$ and $a\equiv1,4,7\pmod9$, the pair $(E,N)$ reduces modulo nine to $(5,6),(8,6),(2,6)$, respectively. Thus $N/E$ has valuation one. When $(a,b)\equiv(0,1)\pmod9$, we have $(E,N)\equiv(6,3)\pmod9$, and $N/E$ is a unit with residue two modulo three. Both cases exclude a square node.
+
+The remaining classes are $(a,b)\equiv(0,4),(0,7)\pmod9$. If $E=0$ or $F=0$, the corresponding support is undefined. For all other cases, consider the valuation of $c$. The polynomials $J,K$ in $c$ have degree at most two and their quadratic coefficients reduce modulo three to two and one, respectively. If $v_3(c)<0$, then $J/c^2$ and $K/c^2$ are units with residues two and one. This forces $d=K/J$ to be a unit of residue two. For integral $c$, the coefficients of $P$ are divisible by three. The polynomial $P/3$ reduces modulo three to $2c^2+1$ or $2c^3+1$, according as $b$ is four or seven modulo nine. An integral square has residue zero or one, so $P(c)=0$ requires $c=1+3t$.
+
+In both classes, substitution of $c=1+3t$ gives
+
+$$
+(F,M,J,K)\equiv3(t+2,t+1,t,t+1)\pmod9.
+$$
+
+If $t\equiv0\pmod3$, then $M/F$ has residue two. If $t\equiv1\pmod3$, then $K/J$ has residue two. In the third case write $c=7+9h$. Expanding one digit further gives
+
+$$
+(F,J)\equiv(3,6)\pmod9,\qquad
+(M,K)\equiv9(h+1,h)\pmod{27}.
+$$
+
+Both $M/F$ and $K/J$ now belong to $3\mathbb Z_3$. Squares in this set, including zero, belong to $9\mathbb Z_3$. This would require both $h+1$ and $h$ to be divisible by three, which is impossible.
+:::
 
 ## 11.4 Interactive Laboratory and the Threshold of Algebraic Extensions {#sec-ch11-interactive-haar-lab}
 
