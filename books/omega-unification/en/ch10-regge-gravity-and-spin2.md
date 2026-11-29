@@ -674,6 +674,28 @@ P(t,h)=H(hr^{-5},hr^{-t-2})\,H(hr^{-4},hr^{-t-1})^2.
 $$
 The projected check already excludes the other thirty-two pairs at $t=76$ with $h=r$. On $76\le t\le79$, $P$ decreases strictly with $t$ and increases strictly with $h$. Rational enclosures give $76.73<t_0<76.74$ for the root $P(t_0,1)=1/16$ and $78.42<t_1<78.43$ for $P(t_1,r)=1/16$. For $t_0<t<t_1$, take the unique $1<h(t)<r$ with $P(t,h(t))=1/16$ to obtain $R(t)\le r^{4t+5}/h(t)$. For $t\ge t_1$ this gives $R(t)\le r^{4t+4}$. At $t=77$ the divisor $h(77)$ exceeds $1.00155$. The first loss of attainment occurs between $393/8$ and $76.74$. Its location and the exact ratio after it remain open.
 
+**Linear-time counting of rational shared lengths (hand derivation and exact count, `ARGUED / NUM`).** Use the 4-simplices $(0,1,2,4,5)$, $(0,2,3,6,7)$, and $(0,3,1,8,9)$. Each local squared edge reads $1$ except $\{0,2\}$ in the first simplex, which reads $r=101/100$. Normalize the shared squared lengths on $\{0,1\},\{0,2\},\{0,3\}$ to $1,x,y$. At tolerance $T=201/200$, the three forward comparison factors $r/x,x/y,y$ multiply to $r$. If each is at most $T$, each is at least $r/T^2>1/T$, so the reverse comparisons hold as well. The feasible condition is
+
+$$
+r/T^2\le y\le T,\qquad r/T\le x\le Ty.
+$$
+
+Give the remaining squared edges the values $1,y,1$ in the three simplices, respectively. This satisfies all local comparisons. The squared edges lie in $[r^{-1},r^2]$. After scaling the squared edges in each simplex so that the largest is $1$, the edge Gram matrix differs from the regular matrix $(I+J)/2$ by a perturbation with absolute row sums at most $4(1-r^{-3})$. The regular matrix has least eigenvalue $1/2$, so the normalized matrix is positive definite and $\chi_\sigma\ge(5/16)(1-8(1-r^{-3}))^4>1/16$.
+
+Write $x=A/D,y=B/D$ for positive integers $A,B,D$. Fix $D$ and put $L=\lceil40400D/40401\rceil$, $U=\lfloor201D/200\rfloor$, and $a=\lceil202D/201\rceil$. Each integer $B$ from $L$ to $U$ gives $\lfloor201B/200\rfloor-a+1$ possible numerators $A$. To sum these rows at once, let $S(n)$ be the sum of $\lfloor201B/200\rfloor$ for $0\le B<n$. Since $\lfloor201B/200\rfloor=B+\lfloor B/200\rfloor$, grouping the second term in blocks of $200$ gives
+
+$$
+S(n)=\frac{n(n-1)}2+100q(q-1)+qs,\qquad n=200q+s,\quad 0\le s<200.
+$$
+
+The count at this denominator is $S(U+1)-S(L)-(U-L+1)(a-1)$, which takes a fixed number of integer operations. Accumulating these counts through $H$ gives the number $C(H)$ of grid triples. Every rational pair has a unique representation with $\gcd(A,B,D)=1$ at its least common denominator. Möbius inversion over common divisors gives the number of distinct pairs
+
+$$
+P(H)=\sum_{m=1}^{H}\mu(m)\,C(\lfloor H/m\rfloor).
+$$
+
+A sieve that generates each composite through its smallest prime factor yields $\mu(1),\ldots,\mu(H)$, visiting each composite once. The sieve, accumulation of $C$, and inversion at one budget $H$ take $O(H)$ integer operations altogether. At $H=10^6$ there are $4{,}229{,}087{,}123{,}949$ grid triples and $3{,}518{,}203{,}399{,}217$ distinct pairs. The two counts can be checked independently by fixing $A$, counting the allowed $B$, and summing directly over common divisors. This count uses local squared-edge readings and a denominator budget. The vacuum calculation in Chapter 11 §11.1 uses a mass spectrum, polarization weights, and a proper-time cutoff.
+
 Even when the spatial curvature action is completely fixed, recovering a Lorentzian spin-2 propagator requires an independent test of **extrinsic shear** across time slices. On a spatial three-torus with unit lapse and zero shift, set $h = a(t)^2\bigl[dz^2 + H_{AB}(t, z)\,dx^A dx^B\bigr]$ where $H$ is symmetric positive definite with $\det H = 1$, $J_\mu = H^{-1}\partial_\mu H$, and $h_0 = \dot{a}/a$. The spatial scalar curvature and extrinsic curvature invariant take the exact closed forms ([4D deficit and shell spectral weights](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-%E5%9B%9B%E7%BB%B4%E8%A7%92%E4%BA%8F%E4%B8%8E%E7%90%83%E5%A3%B3%E8%B0%B1%E6%9D%83%E9%87%8D.md)):
 
 $$
