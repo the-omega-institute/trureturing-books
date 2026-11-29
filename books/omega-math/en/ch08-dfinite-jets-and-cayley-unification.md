@@ -374,6 +374,24 @@ Set $U=3i+2j+k$, so $U^2=-14$. Both factors commute with the nonreal quaternion 
 The value $R=1$ gives equal factors and $R=-1$ exceeds the tolerance. Parameterize the other rational points by $\lvert B\rvert/(D+A)=m/n$ with positive coprime integers $m,n$. Before reduction the scalar numerator, vector coefficient numerator and denominator are $n^2-14m^2$, $\pm2mn$ and $n^2+14m^2$. Their greatest common divisor divides $14$. Any common prime other than $2$ divides $m$ or $n$, so coprimality and the denominator force it to be $7$ and to occur to the first power. The prime $2$ can occur only when $n$ is even, with multiplicity one.
 
 The larger absolute error of the two scalar coordinates is $(308m^2+168mn)/(25(n^2+14m^2))$. The tolerance requires $49n^2-3024mn-4858m^2\ge0$. If $n\le63m$, the left side is at most $63mn-4858m^2\le-889m^2$, so $n>63m$. A shared denominator at most $8775$ gives $D\le351$ and $n^2+14m^2\le14\cdot351$. Thus $m=1$ and $64\le n\le70$. None of the first six integers is a multiple of $7$, so a reduction factor of at most $2$ cannot give $D\le351$. The value $n=70$ gives $A=349$, $B=\pm10$ and $D=351$. Substituting into $z,w$ gives the two displayed orders of the same pair.
+
+Now take the strict tolerance $\tau=1399/112350$, so every coordinate error must be less than $\tau$. This tolerance is attained in the ordered problem with the inclusive bound and lies below the ninth-order truncation error $16807/1312200$. With the condition $zw=P^2$ alone, the least shared denominator is $113625$. The unique minimizing ordered pair is $(48598,83214,53360,27875)/113625$ followed by $(51370,82290,53140,26005)/113625$. The $i$ coordinate of the reversed product differs from that of $P^2$ by $2497352/172141875$. Adding $wz=P^2$ raises the least shared denominator to $532375$, an increase of $418750$. Exactly one unordered pair attains it.
+
+$$
+\frac{(227671,385848,257232,128616)}{532375},\qquad
+\frac{(240775,380700,253800,126900)}{532375}.
+$$
+
+The respective maximum coordinate errors are $6574/532375$ and $1306/106475$. In the reduced representation above, put $s=D-A$. Unit norm gives $2s/D=\lVert z-P\rVert_2^2<4\tau^2$, and distinctness gives $s>0$. In the commuting case, $(D,s,B)=(21295,2,78)$ yields the displayed pair, so it suffices to check $D\le21295$ and $1\le s\le6$. Enumerate the integers satisfying $B\ne0$ and $14B^2\le42590s-s^2$, recovering $D$ from $2sD=s^2+14B^2$. Keep integral $D$ with $\gcd(D,s,B)=1$ and test
+
+$$
+4494\max\{11s+84|B|,\ 18s+33|B|\}<1399D.
+$$
+
+The two terms are the largest absolute error numerators among the scalar coordinates and among the vector coordinates, respectively, over $25D$. Only $(21295,2,\pm78)$ pass, giving the two orders of the same pair.
+
+For the ordered product alone, the displayed ordered pair limits the search to $D\le4545$, where the chord bound forces $s=1$. Enumerate signed integer vectors with $\lVert V\rVert_2^2=2D-1$ as in [@ex-ch08-quaternion-truncation-denominator] and test $4494C(V)<1399D$. The first passing denominator is $D=4545$, and $V=(42,10,85)$ is the only passing vector there.
+
 :::
 
 ::: {.example #ex-ch08-cayley-product-tolerance title="Coordinate tolerance and squared-norm defect for two Cayley steps"}
