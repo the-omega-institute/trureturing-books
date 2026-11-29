@@ -227,7 +227,83 @@ For example, dyadic shells of height $2^j$ contribute $O(j2^{(1-2N)j})$ to $M_N$
 
 Now suppose a fixed $\varepsilon>0$ were a lower bound for every support length. Every compact smooth test fits some interval, so the complete form would be nonnegative on the whole test class. The classical Weil separation criterion for the product of the four entire completions would then put all its zeros on the line; multiplicities add and cannot cancel. The packet bound just proved would contradict the fixed $\varepsilon$. This proves the unconditional obstruction. The line hypothesis was used inside the contradiction; it has not been proved for the CM factors.
 
-**A suitable target for support exhaustion.** It suffices to prove independently, for an unbounded sequence of lengths, that
+### An Explicit Low-Energy Packet of Length Nine {#sec-ou-appb-cm-low-packet}
+
+The arithmetic side exhibits the obstruction at a definite length: there exists $f\in C_c^\infty((0,9);\mathbb C)$ with $\|f\|_2=1$ such that
+
+$$
+0<\mathcal W_{\rho,5}(f)<\frac9{10000}<\frac1{1000},
+\qquad c(9)<\frac9{10000}.
+$$
+
+The following remains a manual derivation (`ARGUED`), without assuming any zero localization. It gives an upper bound for one test; the [certificate through length $\log331$](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support) gives a lower bound for an entire test class, over a different range.
+
+Start with a squared-sine envelope and complex modulation, extending by zero outside the interval:
+
+$$
+\begin{aligned}
+b(u)&=\sqrt{\frac8{27}}\sin^2\frac{\pi u}{9}\quad(0<u<9),
+\qquad g(u)=b(u)e^{-iu/3},\\
+k_2(x)&=\frac{(1-x)(2+\cos(2\pi x))}{3}
+       +\frac{\sin(2\pi x)}{2\pi}\quad(0\le x\le1),\\
+\|g\|_2&=1,\qquad
+\operatorname{Re}C_g(v)=k_2(v/9)\cos(v/3)\quad(0\le v\le9),\\
+\|g'\|_2^2&=d_0=\frac{4\pi^2}{243}+\frac19.
+\end{aligned}
+$$
+
+Set $k_2(x)=0$ for $x\ge1$. Integrating the product of the two squared sines gives the autocorrelation. Here $g\in H_0^1((0,9))$; the continuity estimate below extends the complete form to this function. Retaining all signed coefficients $a_r$ defined above, write
+
+$$
+\begin{aligned}
+D(g)&=2\int_0^\infty K(v)(1-\operatorname{Re}C_g(v))\,dv,\\
+\mathcal W_{\rho,5}(g)&=a_0+D(g)
+ +\sum_{r<9}a_r k_2(r/9)\cos(r/3).
+\end{aligned}
+$$
+
+Since $8103<e^9<8104$, enumerating all $p^m\le8103$ covers the entire arithmetic sum. At each relevant prime, count the roots of $q(x)=x^3-x-1$ modulo $p$ directly to determine the Frobenius type, then take the standard representation's power trace at every power satisfying $p^m\equiv1\pmod5$. There are $131$ nonzero ordinary coefficients and $135$ zero-trace displacements, together with the two primitive corrections at $25,625$. Since $23^4>e^9$, no inertia-invariant term is active here, and none is subtracted separately. The calculation retains all $133$ nonzero signed terms.
+
+A positive series encloses the Gamma integral without numerical quadrature. Put $\alpha_j=j+1/2$ and $J=512$. Then
+
+$$
+\begin{aligned}
+D_J&=2\sum_{j=0}^{J-1}\left(\frac1{\alpha_j}
+ -\int_0^9e^{-\alpha_jv}k_2(v/9)\cos(v/3)\,dv\right),\\
+0\le D(g)-D_J&\le
+ 2d_0\sum_{j\ge J}\alpha_j^{-3}
+ \le\frac{d_0}{(J-1/2)^2}<\frac{11}{10^7}.
+\end{aligned}
+$$
+
+The first line follows from $K(v)=\sum_{j\ge0}e^{-\alpha_jv}$; every term is nonnegative, so Tonelli's theorem applies. The tail bound uses $1-\operatorname{Re}C_g(v)\le d_0v^2/2$ and integral comparison for a decreasing function. The finite integrals require only cosine and sine integrals at frequencies $1/3,2\pi/9\pm1/3$. For $z=\alpha-i\beta$, these are combinations of the real and imaginary parts of
+
+$$
+\int_0^9(1-v/9)e^{-zv}\,dv
+ =\frac1z-\frac{1-e^{-9z}}{9z^2},\qquad
+\int_0^9e^{-zv}\,dv=\frac{1-e^{-9z}}z.
+$$
+
+The [complete rational interval certificate and generator](https://github.com/the-omega-institute/trureturing-books/issues/3765) enclose $a_0$, the finite integrals, and every arithmetic term using logarithmic series, Machin's formula, Taylor remainders, and an Euler–Maclaurin remainder bound at the $64$th harmonic number. Each interval operation rounds outwards. Including the series tail above gives
+
+$$
+\frac{86}{100000}<\mathcal W_{\rho,5}(g)<\frac{87}{100000}.
+$$
+
+Finally, smooth explicitly. Set $t=10^{-10}$ and convolve $(b-t)_+$ with the nonnegative unit-integral kernel proportional to $\exp[-1/(1-(2u/t)^2)]$ on $|u|<t/2$, zero elsewhere. Call the result $w$ and set $f(u)=e^{-iu/3}w(u)/\|w\|_2$. Since $b$ has Lipschitz constant below $1/4$, clipping leaves a distance greater than $4t$ from each endpoint, so the convolution remains compactly supported in $(0,9)$. Clipping costs at most $3t$ in $L^2$; since $\|b'\|_2<1/2$, convolution costs less than $t/4$. Thus $\|w-b\|_2<4t$, normalization gives $d=\|f-g\|_2<8t$, and $\|f'\|_2+\|g'\|_2<3$.
+
+For two unit tests, factoring the difference of squared translation increments gives $|\operatorname{Re}(C_f(v)-C_g(v))|\le3|v|d$; expanding inner products also gives $2d$. Both autocorrelations vanish for $v\ge9$, and $K(v)\le1/v$, so the Gamma-energy error is below $54d$. Since $|b_\rho|\le2$ and $\log p/\sqrt{p^m}\le2/e$, ordinary coefficients have magnitude below $4$; primitive corrections have magnitude below $1$. Thus the arithmetic error is below $2\cdot133\cdot4d=1064d$. Consequently,
+
+$$
+|\mathcal W_{\rho,5}(f)-\mathcal W_{\rho,5}(g)|
+ <1118d<8944t.
+$$
+
+This also justifies the fixed-support $H^1$ continuity used above, and proves the claimed strictly positive value and upper bound for the smooth test. Hence the complete coercivity margin $1/1000$ cannot extend from the certified short intervals through length $9$. This packet supplies no negative test and does not decide whether all length-$9$ tests are nonnegative.
+
+### A Suitable Target for Support Exhaustion
+
+It suffices to prove independently, for an unbounded sequence of lengths, that
 
 $$
 R_j\longrightarrow\infty,\qquad \eta_j\ge0,\qquad \eta_j\longrightarrow0,

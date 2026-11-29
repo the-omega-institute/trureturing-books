@@ -227,7 +227,83 @@ $$
 
 现在假设某个固定 $\varepsilon>0$ 是所有支撑长度的下界。每个紧支撑平滑测试都能装入某个区间，故完整形式将在整个测试类上非负。对四个整完成函数之积应用经典 Weil 分离判据，就会把它的所有零点放到临界线上；重数相加，不能抵消。刚证得的波包上界随即与固定 $\varepsilon$ 矛盾。这证明了不附加假设的障碍。临界线假设只在反证内部使用，并未由此证明这四个 CM 因子的 GRH。
 
-**适合支撑穷尽的目标。** 只需独立证明一列长度无界的估计：
+### 长度为九的显式低能波包 {#sec-ou-appb-cm-low-packet}
+
+上述障碍还能在一个确定长度处直接从算术侧看到：存在 $f\in C_c^\infty((0,9);\mathbb C)$、$\|f\|_2=1$，使
+
+$$
+0<\mathcal W_{\rho,5}(f)<\frac9{10000}<\frac1{1000},
+\qquad c(9)<\frac9{10000}.
+$$
+
+下面仍属手工推导（`ARGUED`），不假设任何零点定位。它给出一个测试的上界；[长度至 $\log331$ 的证书](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support)则给出整个测试类的下界，两者适用范围不同。
+
+先取平方正弦包络并作复调制，区间外延拓为零：
+
+$$
+\begin{aligned}
+b(u)&=\sqrt{\frac8{27}}\sin^2\frac{\pi u}{9}\quad(0<u<9),
+\qquad g(u)=b(u)e^{-iu/3},\\
+k_2(x)&=\frac{(1-x)(2+\cos(2\pi x))}{3}
+       +\frac{\sin(2\pi x)}{2\pi}\quad(0\le x\le1),\\
+\|g\|_2&=1,\qquad
+\operatorname{Re}C_g(v)=k_2(v/9)\cos(v/3)\quad(0\le v\le9),\\
+\|g'\|_2^2&=d_0=\frac{4\pi^2}{243}+\frac19.
+\end{aligned}
+$$
+
+令 $k_2(x)=0$（$x\ge1$）。把两个平方正弦相乘并积分，即得自相关公式。$g\in H_0^1((0,9))$，完整形式按下文的连续性估计延拓到该函数。保留上文定义的全部带符号系数 $a_r$，写成
+
+$$
+\begin{aligned}
+D(g)&=2\int_0^\infty K(v)(1-\operatorname{Re}C_g(v))\,dv,\\
+\mathcal W_{\rho,5}(g)&=a_0+D(g)
+ +\sum_{r<9}a_r k_2(r/9)\cos(r/3).
+\end{aligned}
+$$
+
+这里 $8103<e^9<8104$，故枚举所有 $p^m\le8103$ 即完整覆盖算术和。在每个相关素数处直接数 $q(x)=x^3-x-1$ 的模 $p$ 根，判定 Frobenius 类型，再对每个满足 $p^m\equiv1\pmod5$ 的幂取标准表示的幂迹。共有 $131$ 个非零普通系数及 $135$ 个零迹位移；另有 $25,625$ 处的两个本原修正。$23^4>e^9$，故此次没有活动的惯性不变量项，也不另行扣除它。计算保留全部 $133$ 个非零带符号项。
+
+Gamma 积分可用正项级数包围，无需数值求积。令 $\alpha_j=j+1/2$、$J=512$，则
+
+$$
+\begin{aligned}
+D_J&=2\sum_{j=0}^{J-1}\left(\frac1{\alpha_j}
+ -\int_0^9e^{-\alpha_jv}k_2(v/9)\cos(v/3)\,dv\right),\\
+0\le D(g)-D_J&\le
+ 2d_0\sum_{j\ge J}\alpha_j^{-3}
+ \le\frac{d_0}{(J-1/2)^2}<\frac{11}{10^7}.
+\end{aligned}
+$$
+
+第一行由 $K(v)=\sum_{j\ge0}e^{-\alpha_jv}$ 得到；每项非负，故可用 Tonelli 定理。尾界使用 $1-\operatorname{Re}C_g(v)\le d_0v^2/2$ 及下降函数的积分比较。各有限积分只需频率 $1/3,2\pi/9\pm1/3$ 处的余弦与正弦积分；对 $z=\alpha-i\beta$，它们由
+
+$$
+\int_0^9(1-v/9)e^{-zv}\,dv
+ =\frac1z-\frac{1-e^{-9z}}{9z^2},\qquad
+\int_0^9e^{-zv}\,dv=\frac{1-e^{-9z}}z
+$$
+
+的实部、虚部组合给出。[完整有理区间证书与生成程序](https://github.com/the-omega-institute/trureturing-books/issues/3765)使用对数级数、Machin 公式、Taylor 余项及 $64$ 阶调和数的 Euler–Maclaurin 余界包围 $a_0$、有限积分和全部算术项；每次区间运算向外取整。结合上述级数尾界，得到
+
+$$
+\frac{86}{100000}<\mathcal W_{\rho,5}(g)<\frac{87}{100000}.
+$$
+
+最后显式平滑化。取 $t=10^{-10}$，把 $(b-t)_+$ 与支撑在 $|u|<t/2$、正比于 $\exp[-1/(1-(2u/t)^2)]$ 的非负单位积分核卷积，记为 $w$，令 $f(u)=e^{-iu/3}w(u)/\|w\|_2$。因为 $b$ 的 Lipschitz 常数小于 $1/4$，截断留下的端点距离超过 $4t$，卷积后仍紧支撑于 $(0,9)$。截断的 $L^2$ 误差至多 $3t$；$\|b'\|_2<1/2$，故卷积误差小于 $t/4$。因此 $\|w-b\|_2<4t$，归一化后 $d=\|f-g\|_2<8t$，且 $\|f'\|_2+\|g'\|_2<3$。
+
+对两个单位测试，平移增量的平方差给出 $|\operatorname{Re}(C_f(v)-C_g(v))|\le3|v|d$，直接展开内积又给出 $2d$。两者自相关在 $v\ge9$ 时均为零，且 $K(v)\le1/v$，故 Gamma 能量误差小于 $54d$。由 $|b_\rho|\le2$ 及 $\log p/\sqrt{p^m}\le2/e$，普通系数的绝对值小于 $4$；本原修正的绝对值小于 $1$。故算术误差小于 $2\cdot133\cdot4d=1064d$。于是
+
+$$
+|\mathcal W_{\rho,5}(f)-\mathcal W_{\rho,5}(g)|
+ <1118d<8944t,
+$$
+
+这既说明固定支撑下所用的 $H^1$ 连续性，也给出所述平滑测试的严格正值与上界。因此，$1/1000$ 的完整强制性裕量不能从已证短区间一直延伸到长度 $9$。该波包没有给出负测试，也没有决定长度 $9$ 的所有测试是否非负。
+
+### 适合支撑穷尽的目标
+
+只需独立证明一列长度无界的估计：
 
 $$
 R_j\longrightarrow\infty,\qquad \eta_j\ge0,\qquad \eta_j\longrightarrow0,
