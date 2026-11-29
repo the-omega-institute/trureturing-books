@@ -897,6 +897,10 @@ $$
 
 为检验符号，在 $1278$ 个已编号高度上把正项与负项分别求和。每个剩余高度的裕量都不超过 $0.065^2+L^2\cdot0.03^2-L^2$。利用未归一化的泊松质量随宽度递增，在每个宽度区间的上端估计正项与剩余质量，在下端估计负项。端点上的剩余质量由 RH 对数导数给出。结合小宽度的时钟上界，在 $0\le a\le20$ 上可排除四个味读数与 $0.001$ 时钟下限同时符合的情形。这个结论使用了同一局域作用在整个正负谱上成立的假设。
 
+把全谱制备的宽度一直增大，还能检验另一项味约束。继续在正负谱上采用同一局域作用，固定中心 $u$。据[第 8 章](ch08-flavor-hierarchy-and-ckm.md)所引结果，正零点纵坐标上的两个壳层相位联合等分布。记环面上的连续函数 $|V_{ub}|^2$ 为 $h$，用 $N(T)$ 计数正高度，则 $h-\int h$ 在 $T$ 以内的未加权和为 $o(N(T))$。对递减核 $P_a(t)=a/(a^2+t^2)$ 分部积分，可将此估计转给 $a\to\infty$ 时的归一化泊松平均。任何固定起始区间的贡献为 $O(1/a)$，而正半轴归一化量渐近于 $(\log a)/4$。反射保持 Haar 均值，核平移至 $u$ 使每个权重变动的倍数处在 $e^{-|u|/a}$ 和 $e^{|u|/a}$ 之间。因此归一化的 RH 全谱制备收敛至 $\int h$。
+
+在 $64\times64$ 个相位网格单元上，积分下和给出 $\int h$ 超过 $2.468\times10^{-5}$，高于味窗口的平方上沿 $0.003787^2$。在每格内，利用内部线性方程组对 Schur 响应求导。酉指数的导数积分公式用厄米作用导数的范数控制跃迁振幅的变化。从网格中心的振幅模减去所得的平均变化上界，取正部再平方，就给出该格平均概率的下界。因而一切充分大的宽度都会越过这一个味窗口。此平均论证给出极限；要指出从哪个宽度开始越界，还需要有效的等分布误差界。
+
 ### 3.4.2 第 $8236$ 枚与第 $8359$ 枚如何跨入三物理窗口筛选
 
 把单窗统计升级为[第二卷](ch04-gauge-crossings-and-monotone-barriers.md)–[第四卷](ch10-regge-gravity-and-spin2.md)共同使用的**三物理窗口筛选**——同时要求（i）五种规范荷各留恰好三个轻模、（ii）两圈尖阈值强耦合落入 $0.117 < \alpha_s(M_Z) < 0.119$、（iii）四层一圈曲率比相对目标误差低于 $0.2\%$——逐枚编号穷举揭示出另一幕极具戏剧性的图景（`CERT / MODEL`，复算脚本 [`ch39-first-three-mode-observables.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-first-three-mode-observables.py) 与 [`ch39-neutral-site-variance-gap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-neutral-site-variance-gap.py)）：
