@@ -463,6 +463,28 @@ $$
 
 若 $\mathcal F_K=0$，初始检查已经成功。每个候选始终满足 $a^{\top}r_M=1$，停止时可在配平界中取 $\mathcal D_K=\mathcal U_M$。递减的是可核算的上界；没有断言实际误差单调或等于该上界。这个逐区间算法没有给出关于精度位数的多项式复杂度，后文的按周期求和构造另行处理该问题。更新与停止论证均为**手工推导，未另经 Lean 核验**。
 
+**按截断位置修正遗漏矩阵。** 固定一对指标 $k,l$，取周期 $p=\operatorname{lcm}(k,l)$，置 $f_j=v_{j,k}v_{j,l}$，令 $\mu$ 为其周期均值。从第一个遗漏单元 $j=M$ 起，定义
+
+$$
+\begin{aligned}
+S_m&=\sum_{i=0}^{m-1}(f_{M+i}-\mu),&
+D_M&=\frac1p\sum_{m=1}^p S_m,\\
+E_M&=\max_{0\le m\le p}\left|\sum_{r=1}^m(S_r-D_M)\right|,&
+(\widehat R_M)_{kl}&=\frac{\mu}{M}+\frac{D_M}{M(M+1)}.
+\end{aligned}
+$$
+
+对每个整数 $M\ge1$，[遗漏 Gram 尾项定理](lean:D5/S3/Observer/Hilbert/NymanGramTailPhase.actual_gram_tail_bound) 给出
+
+$$
+\left|(R_M)_{kl}-(\widehat R_M)_{kl}\right|
+\le e_{kl}:=\frac{2E_M}{M(M+1)(M+2)}.
+$$
+
+两次中心化使两个前缀和每隔 $p$ 步复位。对单元质量 $1/[j(j+1)]$ 两次分部求和，误差因子是首次差分的首项 $2/[M(M+1)(M+2)]$。每对指标只需一个周期的数据。
+
+令 $\eta=\max_k\sum_l e_{kl}$。对称误差矩阵的算子范数不超过最大绝对行和，因此 $R_M\preceq\widehat R_M+\eta I$。若有理验证给出 $\widehat R_M+\eta I\preceq\theta A_M$，上文的逆能量证书可用这个 $\theta$ 代入。这一步是书面推导。锚点交叉矩由下文另行包络。
+
 上述**受限谱隙检验**与固定锚点后的更新无须对数。驻点方程中的锚点交叉矩仍须包络：对 $q=Z^{\top}H_0e_1$，逐区间积分给出
 
 $$

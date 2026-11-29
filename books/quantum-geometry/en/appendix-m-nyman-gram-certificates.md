@@ -463,6 +463,28 @@ $$
 
 If $\mathcal F_K=0$, the initial check already succeeds. Every candidate retains $a^{\top}r_M=1$, and the balancing bound can use $\mathcal D_K=\mathcal U_M$ at termination. The computable upper bound decreases; no monotonicity of the actual error or equality with that bound is asserted. This cellwise algorithm supplies no polynomial complexity in the precision bit length; the periodic-summation construction below addresses that separately. The updates and stopping argument are **manual derivations, not separately checked in Lean**.
 
+**Correcting the omitted matrix at the cutoff.** For a pair of indices $k,l$, take period $p=\operatorname{lcm}(k,l)$ and write $f_j=v_{j,k}v_{j,l}$, with period mean $\mu$. Starting at the first omitted cell $j=M$, set
+
+$$
+\begin{aligned}
+S_m&=\sum_{i=0}^{m-1}(f_{M+i}-\mu),&
+D_M&=\frac1p\sum_{m=1}^p S_m,\\
+E_M&=\max_{0\le m\le p}\left|\sum_{r=1}^m(S_r-D_M)\right|,&
+(\widehat R_M)_{kl}&=\frac{\mu}{M}+\frac{D_M}{M(M+1)}.
+\end{aligned}
+$$
+
+For every integer $M\ge1$, the [omitted Gram tail theorem](lean:D5/S3/Observer/Hilbert/NymanGramTailPhase.actual_gram_tail_bound) gives
+
+$$
+\left|(R_M)_{kl}-(\widehat R_M)_{kl}\right|
+\le e_{kl}:=\frac{2E_M}{M(M+1)(M+2)}.
+$$
+
+The two centerings make both prefix sums return to zero every $p$ steps. Summing by parts twice against the cell masses $1/[j(j+1)]$ gives the first difference at the cutoff, $2/[M(M+1)(M+2)]$, as the error factor. Each entry uses data from a single period.
+
+Take $\eta=\max_k\sum_l e_{kl}$. The operator norm of the symmetric error matrix is at most its maximum absolute row sum, so $R_M\preceq\widehat R_M+\eta I$. If a rational check establishes $\widehat R_M+\eta I\preceq\theta A_M$, the inverse-energy certificate above can use this $\theta$. This matrix argument is a written derivation. The anchor cross-moment has its own enclosure below.
+
 The **restricted spectral-gap test** and the updates after fixing the anchor are logarithm-free. The anchor cross-moment in the stationarity equation still needs an enclosure: for $q=Z^{\top}H_0e_1$, cellwise integration gives
 
 $$
