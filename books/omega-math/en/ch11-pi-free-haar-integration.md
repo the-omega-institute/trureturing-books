@@ -369,6 +369,60 @@ For example, the prescribed quaternions $(1,1,1,5)/2$ and $(2,1,1,1)$ give $a=1,
 :::
 
 
+::: {.example #ex-ch11-pool-rational-eliminant-obstruction title="A rational obstruction to simultaneous deleted-node failures"}
+**Hand derivation.** On the quaternion sphere of squared norm seven over $\mathbb Q_2$, put $x=4w^2$ and use the moment functional $L(X^k)=7^kC_k$. Consider a fixed pool of four distinct values $a,b,c,d$ in $9+16\mathbb Z_2$, with the two forced even values below in $4+32\mathbb Z_2$. Write
+$$
+R(r,s,t)=\frac{L(X(X-r)(X-s)(X-t))}{L((X-r)(X-s)(X-t))}.
+$$
+For the prescribed triple $(a,b,e_1)$ with $e_1=R(a,a,b)$, a four-node support would force its fourth value to equal $a$. Indeed the support contraction is affine in the fourth root, with slope congruent to two modulo four, and the repeated-root support vanishes by the definition of $e_1$. After appending $c,d$, the five-node interpolatory weight at $b$ vanishes exactly when $L((X-e_1)(X-a)(X-c)(X-d))=0$. This equation forces $d=R(e_1,a,c)$. Likewise, prescribe $(a,c,e_2)$ with $e_2=R(a,a,c)$ and append $b,d$. If its weight at $a$ also vanishes, then
+$$
+L((X-e_2)(X-b)(X-c)(X-d))=0.
+$$
+Assume throughout that the indicated ratios are defined. Can all four pool values be rational while both deleted-node equations hold?
+
+Put $c=a+16z$ and use the three contractions of a quadratic product
+$$
+\begin{aligned}
+A(u,v)&=98-7(u+v)+uv,\\
+B(u,v)&=1715-98(u+v)+7uv,\\
+C(u,v)&=33614-1715(u+v)+98uv.
+\end{aligned}
+$$
+Define $E=B(a,a)-bA(a,a)$, $N=C(a,a)-bB(a,a)$, $T=B(a,a)-cA(a,a)$, $U=C(a,a)-cB(a,a)$, $V=EB(a,c)-NA(a,c)$, and $W=EC(a,c)-NB(a,c)$. Thus $e_1=N/E,\ e_2=U/T,\ d=W/V$. Multiplying the second deleted-node equation by $TV$ gives a polynomial in $z$ of degree at most three
+$$
+P(z)=TVC(b,c)-(UV+TW)B(b,c)+UWA(b,c).
+$$
+Its coefficients are integer polynomials in $a,b$.
+
+For rational parameters $a,b$ with denominators prime to five, the following six residue classes exclude every rational root. The coefficients are listed from constant to cubic term. The last column gives $P(0),\ldots,P(4)$ modulo five.
+
+| $(a,b)\bmod5$ | Coefficients of $P$ mod 5 | Five values mod 5 |
+|---|---|---|
+| $(0,4)$ | $4,0,3,1$ | $4,3,4,3,1$ |
+| $(1,4)$ | $4,0,2,3$ | $4,4,1,3,3$ |
+| $(2,3)$ | $1,4,0,4$ | $1,4,1,1,3$ |
+| $(4,0)$ | $2,2,2,3$ | $2,4,3,2,4$ |
+| $(4,1)$ | $4,1,2,1$ | $4,3,2,2,4$ |
+| $(4,2)$ | $1,1,0,2$ | $1,4,4,3,3$ |
+
+The leading coefficient in each row is a unit modulo five. If a reduced fraction $h/k$ were a root, multiply the equation by $k^3$. If $5\mid k$, then $h$ is a unit and the cubic term alone survives modulo five, a contradiction. If $5\nmid k$, then $h/k$ gives a root in the finite field, contrary to the nonzero values in the table.
+
+There is also a finite test. Take $a=9+32i,\ b=25+32j$ for $0\le i,j<8$. Divide the four integer coefficients of $P$ by their greatest common divisor to obtain a primitive cubic. In row $i$, column $j$ below, the given prime $p$ makes the leading coefficient and all values at $0,\ldots,p-1$ of that cubic nonzero modulo $p$. Each entry can be reproduced by expanding the formula above.
+
+| $i\backslash j$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 5 | 5 | 11 | 5 | 11 | 5 | 5 | 11 |
+| 1 | 13 | 23 | 5 | 17 | 19 | 17 | 83 | 5 |
+| 2 | 19 | 13 | 3 | 13 | 31 | 3 | 11 | 29 |
+| 3 | 29 | 11 | 5 | 11 | 19 | 11 | 71 | 5 |
+| 4 | 13 | 11 | 41 | 11 | 5 | 11 | 11 | 11 |
+| 5 | 5 | 5 | 3 | 5 | 13 | 3 | 5 | 19 |
+| 6 | 13 | 29 | 5 | 11 | 17 | 11 | 17 | 5 |
+| 7 | 17 | 17 | 17 | 19 | 11 | 17 | 13 | 19 |
+
+The same homogenization argument excludes a rational root in every cell. For all 64 parameter pairs, two rational supplements $c,d$ cannot realize the specified simultaneous failures. The remaining parameters and other combinations of deleted-node equations await classification.
+:::
+
 ## 11.4 Interactive Laboratory and the Threshold of Algebraic Extensions {#sec-ch11-interactive-haar-lab}
 
 In the interactive workbench card below, slide the amber fidelity level $\kappa$ on the purple three-sphere, and open the drawer controls to vary monomial exponents $(a, b, c, d)$ and character pairs $(\chi_i, \chi_j)$, checking the $\pi$-free factorial ratio $H(a, b, c, d)$, the Catalan recurrence $\mathbb{E}[\kappa^{k + 1}] = \frac{2k + 1}{2(k + 2)}\mathbb{E}[\kappa^k]$ of [@thm-ch11-haar-kappa-moment-succ], and the $3 \times 3$ identity Gram slice of [@thm-ch11-peter-weyl-chi012-orthonormal] and [@thm-ch11-all-degree-peter-weyl-orthonormal].
