@@ -169,6 +169,16 @@ For $d<0$, interchange the first two points and take $a=0,b=-d$. The full proof 
 
 The three-point criterion and the five-point criterion below both use Mathlib’s ordered rational numbers. Both Lean proofs depend on `propext`, `Classical.choice`, and `Quot.sound`. Law II also requires $r\ge0$.
 
+**Can four readings belong to the same Gram table? (Hand derivation.)** Label four points $0,1,2,3$ and set the readings around the cycle to $(24/25,24/25,24/25,0)$. Each specified two-point table is positive semidefinite. Let $u=\kappa(0,2)$ be the missing chord. Use weights $(1,-48/25,1)$ on $(0,1,2)$ and $(1,-2,48/25)$ on $(0,2,3)$. The two Gram forms give
+
+$$
+Q_{012}=2+2u-\frac{2304}{625},\qquad Q_{023}=1+\frac{196}{625}-4u .
+$$
+
+If $u\le1/2$, then $Q_{012}\le-429/625$. If $u\ge1/2$, then $Q_{023}\le-429/625$. Thus every choice of the two missing readings violates Gram positivity.
+
+Keep the first three readings and change the closing edge to $10296/15625$. Starting at $(1,0)$, apply the same rational rotation three times, with cosine $24/25$ and sine $7/25$. The Gram table of the four vectors gives the prescribed edges and both chords are $527/625$. The path $0,1,2$ requires $u\in[527/625,1]$ and the path $0,3,2$ requires $u\le527/625$. To obtain these bounds, complete the square in the weight of the middle point. The residual two-point form gives $(u-ab)^2\le(1-a^2)(1-b^2)$ for the two successive readings $a,b$. The paths pin the shared reading to the rational endpoint $527/625$.
+
 At $r=1$ the three-point criterion gives $d=0$. How closely must the two rows agree if the instrument accepts only integer weights of absolute value at most a positive integer $B$? Write $a,b$ for the readings of the first two points against the third, and put
 $$
 Q_1(p,q,h)=(p+q)^2+h^2+2h(pa+qb).
