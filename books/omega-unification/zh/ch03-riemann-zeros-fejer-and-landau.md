@@ -947,6 +947,10 @@ $$
 
 宽度 $a=0.001$ 时，全谱平均介于 $1.3900\times10^{-5}$ 与 $1.4201\times10^{-5}$ 之间。整个区间都落在模型的味概率窗口 $(0.003732\pm0.000055)^2$ 内。取 $a=0.5$ 时，仅十九个已计算标号的贡献就超过 $1.4931\times10^{-5}$，高于窗口上端。因此，把同一归一化算术制备展宽，可以排除这一味读数，结论对未计算标号的任意概率取值均成立。中心、局域夸克作用量及非相干取样都是这里显式采用的物理选择。
 
+收窄这种制备也会改变原生时钟的范数。令 $\omega_1=\theta_{724}-\theta_{244}$、$\omega_2=\theta_{804}-\theta_{244}$，并取 $v(t)=(1,e^{i\omega_1t},e^{i\omega_2t})^T$。构造 $G=\sum_j w_jv(\gamma_j-u)v(\gamma_j-u)^\dagger$。给定单位向量 $c$，可观测量 $c^\dagger Gc$ 是三个时钟分量合成的振幅平方的平均。以 RH 为输入，用同一泊松权重对全部正负高度求和。已计算的十九个高度贡献半正定矩阵 $G_W$；由于 $\|v(t)\|^2=3$，其余部分作为二次型介于零与 $3rI$ 之间。
+
+在 $a=0.001$ 处，$G$ 的最小本征值介于 $1.80\times10^{-8}$ 与 $9.18\times10^{-7}$ 之间；在 $a=0.5$ 处，它超过 $0.00208$。下界可通过检查 $G_W-\lambda I$ 的顺序主子式得到。上界取系数正比于 $(\omega_2-\omega_1,-\omega_2,\omega_1)$，使中心处的振幅及其一阶导数同时消失。可见，在这两个指定宽度上，前述味检验与“所有单位时钟组合的平方范数至少为 $10^{-3}$”这一条件给出相反的结果。这个范数下限是独立选取的示例要求。此处计算的是壳层时钟的格拉姆矩阵；若要把它与自守西塔提升相联系，还须给出韦伊核并满足拉利斯公式的适用条件。
+
 ### 3.4.2 第 $8236$ 枚与第 $8359$ 枚如何跨入三物理窗口筛选
 
 把单窗统计升级为[第二卷](ch04-gauge-crossings-and-monotone-barriers.md)–[第四卷](ch10-regge-gravity-and-spin2.md)共同使用的**三物理窗口筛选**——同时要求（i）五种规范荷各留恰好三个轻模、（ii）两圈尖阈值强耦合落入 $0.117 < \alpha_s(M_Z) < 0.119$、（iii）四层一圈曲率比相对目标误差低于 $0.2\%$——逐枚编号穷举揭示出另一幕极具戏剧性的图景（`CERT / MODEL`，复算脚本 [`ch39-first-three-mode-observables.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-first-three-mode-observables.py) 与 [`ch39-neutral-site-variance-gap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-neutral-site-variance-gap.py)）：
