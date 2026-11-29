@@ -197,6 +197,22 @@ $$
 
 On the closed rectangle $0\le h\le1/100$, $0\le y\le3/500$, collect like powers in each polynomial, bound each monomial using its endpoint values, and sum. This gives $3.999<A_0<4.03$, $1.999<D<2.02$, and $-2.03<E<-1.99$. These rational bounds give the stated error. The same method gives $\partial_y(N-\eta D)>3$. The gap equals $-2\eta$ at $y=0$ and exceeds $0.003$ at $y=3/500$, so the unique simple root in this interval gives the largest $x$. At $h=\eta=1/100$, direct determinant differences at the two ends of $(19993.7002,19993.8002)$ are positive and negative respectively, bracketing the crossing. [Rational resolvent, mass brackets and dyadic tolerance replay](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254774671)
 
+**Recovering both diffusion parameters from two squared masses (rational calculation).** Use the marked edges $u,v$ on path A. On $L_+$, give them weights $1+b+a,1+b-a$, respectively, and swap those weights on $L_-$. All other edges have weight $1$. On the closed rectangle $19/1000\le a\le21/1000$, $0\le b\le1/5000$, the two Gaussian log-weight ratios at squared masses $x_1=1/20$ and $x_2=1$ uniquely determine the imbalance $a$ and the common increment $b$. If each of the four log-weight readings has absolute error at most $10^{-13}$, retain every pair in the rectangle whose predicted log ratios each differ from the observed ratios by at most $2\cdot10^{-13}$. Each retained pair differs from the true parameters by $|\delta a|<4.636\cdot10^{-9}$ and $|\delta b|<3.001\cdot10^{-7}$.
+
+Write $D_\pm=\det(xI+L_\pm)$ and $G_x=\tfrac12\log(D_-/D_+)$. For respective edge increments $y,z$, the rank-one updates make the determinant affine in each of $y,z$, with form $A+B_u y+B_v z+Cyz$. Evaluate the determinant at $(0,0),(1,0),(0,1),(1,1)$ to recover the coefficients. Put $\rho=(B_u+B_v)/A$, $\sigma=C/A$, and $k=(B_v-B_u)/A$. Then $\tanh G_x=ak/[1+\rho b+\sigma(b^2-a^2)]$. Both masses give $k_i\ne0$. Set $Y_i=k_i/\tanh G_{x_i}$ and subtract the transformed equations at any two points $(a,b),(a',b')$ in the rectangle. This gives
+
+$$
+\begin{aligned}
+a'\delta Y_i&=-H_i\delta a+J_i\delta b,\\
+H_i&=Y_i+\sigma_i(a+a'),\\
+J_i&=\rho_i+\sigma_i(b+b').
+\end{aligned}
+$$
+
+Multiplying the coefficient determinant by $a$ gives $\rho_1-\rho_2+(\sigma_1-\sigma_2)(b+b')-(\sigma_1\rho_2-\sigma_2\rho_1)(aa'-bb')$. Rational evaluation of the coefficients and the rectangle endpoints gives a uniform lower bound greater than $0.32754$, so equal readings force the two points to coincide. Take $t_i=a_{\min}|k_i|/(1+\rho_i b_{\max}+\sigma_i b_{\max}^2)$ as a positive lower bound for $|\tanh G_{x_i}|$. Two feasible points have predicted log ratios differing by at most $4\cdot10^{-13}$, and the derivative of $\tanh$ has absolute value at most $1$. Subtracting the reciprocals gives $|\delta Y_i|\le 4\cdot10^{-13}|k_i|/t_i^2$. Cramer's rule gives the parameter error bounds.
+
+At $x=1$ alone, $(1/50,0)$ gives exactly the same log ratio as a point with $b'=1/5000$ and $0.020002<a'<0.020004$. Rebuild the weighted matrices from shared tetrahedra and use rational elimination to bracket the target determinant ratio at the two endpoints of that interval. At fixed $b'$, the log ratio at $x=1$ increases strictly with $a'$, giving a unique match. At $x=1/20$, the independently calculated determinant ratios give a log-ratio separation greater than $5.15\cdot10^{-10}$ between these same points, exceeding the combined error of the four readings.
+
 The same simplicial complexes also support discrete gauge variations. Their algebraic starting point is the nilpotency of simplicial coboundaries, the discrete prototype of both curl-of-gradient vanishing and the Bianchi identity. The next two identities have an empty axiom closure.
 
 ::: {.theorem #thm-ou-ch10-coboundary-zero title="Zero-Axiom Nilpotency of Simplicial Coboundary Operators" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"}
