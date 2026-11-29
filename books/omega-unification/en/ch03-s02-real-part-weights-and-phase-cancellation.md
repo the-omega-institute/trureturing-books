@@ -1,5 +1,7 @@
 # 3.2.1 Zero Real-Part Weights and Phase Cancellation
 
+Fix $X=e^\lambda>1$ and assume the von Mangoldt function satisfies $\Lambda(X)=0$, so $X$ is not a prime power. Write $\rho=\beta+i\gamma$ and $\delta_\rho=\beta-1/2$, and count zeros with multiplicity. The weighted sum $W_\lambda$, the unweighted sum $S_\lambda$, and their difference $C_\lambda=W_\lambda-S_\lambda$ are defined in [§3.2](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2).
+
 For the actual zeta zeros, retaining the real-part weights recovers the endpoint term on average over heights without using RH. Let $S(t)$ be the argument term in the Riemann–von Mangoldt formula. Away from zero ordinates, $N(t)=1+\vartheta(t)/\pi+S(t)$, with $\vartheta$ the Riemann–Siegel theta function. Subtract the smooth endpoint term from the weighted sum
 
 $$
@@ -19,7 +21,7 @@ Here the bandwidth is fixed at $B=1$. The unconditional Guinand–Weil formula s
 
 On the real axis, integration by parts against the zero-counting formula isolates the upper-endpoint term $e^{it\lambda}S(t)$. The remaining terms consist of bounded terms and a convolution of $S_1(t)=\int_0^t S(u)\,du$ against a finite measure. The measure has an atom at zero and a density that decays cubically. Selberg's mean-square bound for $S_1$ controls the convolution, and his second moment for $S$ supplies the asymptotic constant. Thus for fixed $\varepsilon>0$, the fraction of heights in $[U,2U]$ with error greater than $\varepsilon\log t$ is at most $O_X(\varepsilon^{-2}\log\log U/(\log U)^2)$. A bound at every height requires further control of the error at those exceptional heights.  [Selberg (1946), Theorems 6 and 7, as stated by Chirre and Quesada-Herrera in *The Second Moment of $S_n(t)$ on the Riemann Hypothesis* (2021), Eqs. (1.4)–(1.5)](https://arxiv.org/pdf/2006.08503v2#page=2)
 
-The same $S_1$ gives a horizontal integral for the error from dropping the real-part weights. Set $J(t)=\int_{1/2}^{\infty}\log|\zeta(\sigma+it)|\,d\sigma$. At the fixed nonresonant frequency above, a direct derivation (`ARGUED`) gives the following formula with the upper endpoint included.
+The same $S_1$ gives a horizontal integral for the error from dropping the real-part weights. Set $J(t)=\int_{1/2}^{\infty}\log|\zeta(\sigma+it)|\,d\sigma$. At the fixed nonresonant frequency, a direct derivation (`ARGUED`) gives the following formula with the upper endpoint included.
 
 $$
 \sum_{0<\gamma\le T}\bigl(e^{\lambda\delta_\rho}-1\bigr)e^{i\lambda\gamma}
@@ -68,4 +70,4 @@ $$
 
 For a finite spectrum with simultaneous cancellation at the first three odd harmonics, see [Appendix C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums).
 
-For the actual zeta spectrum, one can study the smooth bulk integral directly to bound the weight correction at a specified frequency. A sharp-threshold bound also needs control of how the phase depends on the size of the offset. The collision estimate in the next section requires control of ordinate sums across a frequency band that grows with height. [Reflected construction, endpoint derivation, and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240037839)
+For the actual zeta spectrum, one can study the smooth bulk integral directly to bound the weight correction at a specified frequency. A sharp-threshold bound also needs control of how the phase depends on the size of the offset. The collision estimate in [§3.3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-3) requires control of ordinate sums across a frequency band that grows with height. [Reflected construction, endpoint derivation, and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240037839)
