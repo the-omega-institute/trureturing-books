@@ -598,7 +598,7 @@ Put $t=\log_r u$ and let $R(t)$ be the largest transverse squared-edge ratio. Ex
 | $[2,3]$ | $6t$ |
 | $[3,t_*]$ | $6+4t$ |
 | $[t_*,t_*+1]$ | $6+3t+t_*$ |
-| $[t_*+1,193/4]$ | $5+4t$ |
+| $[t_*+1,393/8]$ | $5+4t$ |
 
 The enumeration retains path signatures $(m,n)$ that are undominated in total exponent and length. For each terminal edge, take the lower envelope of $m+nt$, then maximize over transverse terminals and the two classes of starting edge. A lexicographic shortest-path computation in $(m,n)$ certifies the truncation. Once the least total exponent for a terminal is attained at length $n_0$, a longer path cannot improve its distance at any $t\ge0$. The shortest-path length assignment from the two-axis start attains the first seven branches and the final branch through $t=39$. The regular-simplex comparison establishes geometric feasibility through $t=12$. Interval checks of Gram determinants for 1,057 local length profiles cover $12\le t\le39$.
 
@@ -622,6 +622,8 @@ The same terminal works on $[45,48]$. To lower a squared length, use a reverse s
 
 The same pair extends the exact optimum through $193/4$. The original updates pass 6,179 simplex interval checks on $[48,769/16]$. On $[769/16,193/4]$, six additional raising updates pass 6,295 closed interval checks with $\chi>0.062501796$ and positive definite Gram matrices. At $t=385/8$ the original assignment has two simplices strictly below the shape floor $1/16$, while the updated assignment still attains the global upper bound.
 
+The same source and terminal extend exact attainment through $393/8=49.125$. The clipped shortest-path construction extends the prior update sequence to 93 updates. It preserves the ratio on $[193/4,393/8]$ and gives $\chi>0.062500478$ in 8,104 accepted interval checks covering all 6,144 simplices. At $t=197/4$ the same assignment gives $\chi<0.062344$ in simplex 93. The global bound could still be attained there by a different assignment.
+
 The all-pair upper bound drops strictly below $r^{4t+5}$ for every $t\ge77$. The two transverse source classes produce one one-axis pair and thirty-one two-axis pairs with graph exponent $4t+5$, and two two-axis pairs with exponent $4t+6$. Every other pair has graph exponent at most $4t+4$. Normalize the squared starting length to one. If its ratio to a terminal $f$ is at least $r^{4t+5}/h$ with $h=10011/10000$, then every edge with reverse path exponent $nt+k$ to $f$ has squared length at most $hr^{(n-4)t+k-5}$.
 
 For a simplex containing the starting edge, the squared perpendicular length from its line to a third vertex is exactly
@@ -636,7 +638,7 @@ The two remaining terminal pairs give the same product. With $H(A,B)=(A+B)/2-1/4
 $$
 P(t,h)=H(hr^{-5},hr^{-t-2})\,H(hr^{-4},hr^{-t-1})^2.
 $$
-The projected check already excludes the other thirty-two pairs at $t=76$ with $h=r$. On $76\le t\le79$, $P$ decreases strictly with $t$ and increases strictly with $h$. Rational enclosures give $76.73<t_0<76.74$ for the root $P(t_0,1)=1/16$ and $78.42<t_1<78.43$ for $P(t_1,r)=1/16$. For $t_0<t<t_1$, take the unique $1<h(t)<r$ with $P(t,h(t))=1/16$ to obtain $R(t)\le r^{4t+5}/h(t)$. For $t\ge t_1$ this gives $R(t)\le r^{4t+4}$. At $t=77$ the divisor $h(77)$ exceeds $1.00155$. The first loss of attainment occurs between $193/4$ and $76.74$. Its location and the exact ratio after it remain open.
+The projected check already excludes the other thirty-two pairs at $t=76$ with $h=r$. On $76\le t\le79$, $P$ decreases strictly with $t$ and increases strictly with $h$. Rational enclosures give $76.73<t_0<76.74$ for the root $P(t_0,1)=1/16$ and $78.42<t_1<78.43$ for $P(t_1,r)=1/16$. For $t_0<t<t_1$, take the unique $1<h(t)<r$ with $P(t,h(t))=1/16$ to obtain $R(t)\le r^{4t+5}/h(t)$. For $t\ge t_1$ this gives $R(t)\le r^{4t+4}$. At $t=77$ the divisor $h(77)$ exceeds $1.00155$. The first loss of attainment occurs between $393/8$ and $76.74$. Its location and the exact ratio after it remain open.
 
 Even when the spatial curvature action is completely fixed, recovering a Lorentzian spin-2 propagator requires an independent test of **extrinsic shear** across time slices. On a spatial three-torus with unit lapse and zero shift, set $h = a(t)^2\bigl[dz^2 + H_{AB}(t, z)\,dx^A dx^B\bigr]$ where $H$ is symmetric positive definite with $\det H = 1$, $J_\mu = H^{-1}\partial_\mu H$, and $h_0 = \dot{a}/a$. The spatial scalar curvature and extrinsic curvature invariant take the exact closed forms ([4D deficit and shell spectral weights](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-%E5%9B%9B%E7%BB%B4%E8%A7%92%E4%BA%8F%E4%B8%8E%E7%90%83%E5%A3%B3%E8%B0%B1%E6%9D%83%E9%87%8D.md)):
 

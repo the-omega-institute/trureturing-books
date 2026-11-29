@@ -86,6 +86,15 @@ A single visible port illustrates the distinction between the smallest memory th
 
 Take poles $(-1/4,1/4)$ with weights $16w=(1/2,1/2)$. Independently, take poles $(-1/2,0,1/2)$ with weights $16w=(1/8,3/4,1/8)$. Both give $(m_0,m_1,m_2)=(1/16,0,1/256)$. Symmetry gives $\sum_j b_j^2=1/16$, so the full coupled matrix has operator norm at most $1/2+1/4=3/4$. One pole would require $m_0m_2=m_1^2$. Here $m_0m_2>0$ and $m_1=0$, so the minimum memory for these readings is exactly two. All three poles in the second system have positive residues and appear in its full response. At a fourth frequency, $z=-1$, the two values of $S(-1)$ are already distinct, $-257/3840$ and $-53/768$ respectively. More generally, for $r$ distinct poles of nonzero weight, the $r$-by-$r$ Hankel matrix formed from $m_0,\ldots,m_{2r-2}$ has rank $r$. [Finite-moment rank theorem](lean:D5/S3/Analytic/GoldenTomography/FinitePronyHankelReconstruction.prony_hankel_rank)
 
+
+The following pair has different exact readings at frequency $1$. With bounded reading error, distinguishing the two models depends on how far apart the split poles are. Fix the total residue at $a=1/16$. The first model has one pole at zero with residue $a$. The second has one pole at each of $\pm h$, each with residue $a/2$, where $0<h\le1/2$. These residues are the squared couplings $b_j^2$. Both models have zero visible block, hidden-block norm at most $h$, and coupling norm $\sqrt a=1/4$, so the full operator has norm at most $3/4$. Combining the response fractions gives
+
+$$
+S_2(z)-S_1(z)=\frac{ah^2}{z(z^2-h^2)},\qquad
+\lvert S_2(z)-S_1(z)\rvert\le\frac{ah^2}{1-h^2}\quad(\lvert z\rvert\ge1).
+$$
+
+The bound uses $\lvert z^2-h^2\rvert\ge\lvert z\rvert^2-h^2$, and equality holds at $z=1$. For any finite set of frequencies with $\lvert z\rvert\ge1$, take the midpoint of the two model responses at each frequency. These readings have pointwise error at most $ah^2/[2(1-h^2)]$ for either model. If the frequencies include $1$, the triangle inequality makes this the smallest common error tolerance. At $h=1/4$, the gap at $z=1$ is $1/240$ and the common tolerance is $1/480$. As the poles approach one another, the tolerance decreases quadratically in $h$ while each split pole retains residue $1/32$.
 Two real samples above the pole interval have a separate ambiguity. Write $r_j=b_j^2$, fix $x,y\ge1$ with $x<y$, and use weights $u_j=r_j/((x-t_j)(y-t_j))$. With $U=\sum_j u_j$, the pole $c=\sum_j u_jt_j/U$ lies in $(-1,1)$ and has a positive fitted residue $m=U(x-c)(y-c)$. The one-pole response $S_1(z)=m/(z-c)$ agrees with $S$ at both $x$ and $y$. For every real $z\ge1$,
 $$
 S(z)-S_1(z)=\frac{(z-x)(z-y)}{(z-c)^2}
@@ -94,6 +103,16 @@ $$
 To calculate the difference, divide $(x-t)(y-t)$ by $z-t$. This gives $x+y-z-t+(z-x)(z-y)/(z-t)$. The weighted linear terms agree when the poles are replaced by their mean. In the remaining reciprocals, subtract $1/(z-c)+(t-c)/(z-c)^2$ from $1/(z-t)$. The linear term again sums to zero, leaving the squared deviations above. If at least two distinct poles contribute, the weighted sum of squared deviations is strictly positive. Then $S(z)-S_1(z)$ is strictly negative on $(x,y)$, strictly positive on $[1,x)\cup(y,\infty)$, and zero at $z=x,y$. Any positive one-pole response has an affine reciprocal, so its two distinct samples already fix the fit.
 
 For example, poles $\pm1/2$ each of residue $1/32$ give the same readings $S(1)=1/12$ and $S(2)=1/30$ as a pole at $1/3$ of residue $1/18$. With visible block zero, both full matrices are strict contractions. For each, the hidden block has norm at most $1/2$, and the coupling norm is the square root of the total residue, which is less than $1/2$. At $z=3$, the two-pole reading exceeds the one-pole reading by exactly $1/1680$.
+
+Even with both poles of the preceding example fixed, two exact readings can leave the residues undetermined when the visible diagonal entry can vary. Write $F(z)=A+u/(z-p)+v/(z-q)$, so the visible inverse resolvent is $z-F(z)$. Suppose two models share distinct poles $p,q$ and agree on $F$ at distinct nonpole frequencies $s,t$. Let $c$ be the change in the visible diagonal entry and $\Delta(z)$ the difference in $F$. Multiplying $\Delta(z)$ by $(z-p)(z-q)$ gives a polynomial of degree at most two with quadratic coefficient $c$ and zeros $s,t$. This gives
+
+$$
+\Delta(z)=\frac{c(z-s)(z-t)}{(z-p)(z-q)}.
+$$
+
+Evaluating the numerator at $p$ and $q$ gives the unique residue shifts that compensate for $c$, namely $c(p-s)(p-t)/(p-q)$ and $c(q-s)(q-t)/(q-p)$. With the visible entry fixed, two readings determine both residues. With the entry adjustable, any third distinct nonpole reading detects a nonzero change.
+
+For the same poles $-1/2,1/2$, take $(A,u,v)=(0,1/32,1/32)$ and $(1/240,1/64,11/320)$. Both give $1/12,1/30$ at frequencies $1,2$. At frequency $3$ the second reading exceeds the first by $1/1050$. In each model the diagonal part has norm $1/2$ and the coupling part has norm $\sqrt{u+v}\le 1/4$, so the full matrix has norm at most $3/4$.
 
 When the visible block is unknown, divided differences eliminate its constant contribution. Let the scalar reading be $F(z)=a+\sum_j r_j/(z-t_j)$ with residues $r_j>0$ and poles in $(-1,1)$. Take four real clocks $1\le x_0<x_1<y_0<y_1$. The positively signed Loewner matrix has entries $L_{ik}=(F(x_i)-F(y_k))/(y_k-x_i)=\sum_j r_j/((x_i-t_j)(y_k-t_j))$. Put $v_j=r_j/\prod_{s\in\{x_0,x_1,y_0,y_1\}}(s-t_j)$ and $m_\ell=\sum_j v_jt_j^\ell$. Multiplying back the two unused denominator factors gives $L_{ik}=x_{1-i}y_{1-k}m_0-(x_{1-i}+y_{1-k})m_1+m_2$. Taking the determinant gives
 $$

@@ -45,6 +45,22 @@ The frozen Schur minimum applied to the Gram matrix of $(\sqrt{L_i}B_i)_i$ and $
 
 At the attained rank-seven heat trace for $u=1.4065$ and shortfall $4.59$, the squared-mass ratios are about $0.330488424483$ seven times, $0.696204889012$ once, and one five times. The coefficient of $M^2$ exceeds $0.00747635$ with the eight strictly subthreshold modes and $0.00216418$ with all thirteen. Thus each fixed inclusion rule excludes the reduced pair $(M,K)=(1,1/500)$ on this heat-trace maximizer. In the outgoing rank-seven contact at shortfall $5.253$, the coefficient exceeds $0.00532717$ using the eight subthreshold modes and lies between $0.00139511$ and $0.00142186$ when the six threshold modes are included. For the latter rule set $B_i=b=1/(32\sum_i g_i)$ and $K_0=32b^2\sum_iL_i$. Taking $F_i=b\sqrt{((1/500)/K_0-1)/3}$ gives $(1,1/500)$ with positive colored and uncolored slopes. The microscopic derivation of the shared operator, its positive heat representation, the threshold prescription, and the gauge matching conditions remains open.
 
+The fixed included space also permits a Hermitian leading portal $F$ that is not diagonal in the mass basis. Put $\ell(x,y)=\int_0^1-\log((1-t)x+ty)\,dt$. The reduced mass is unchanged for fixed $B$. The exact quartic is
+$$
+K=32\sum_i L_iB_i^2+96\sum_{i,j}\ell(y_i,y_j)|F_{ij}|^2.
+$$
+The ordered-pair coefficient follows by differentiating $\operatorname{tr}G(Y+sX)$ twice. Its quadratic form is the sum of $|X_{ij}|^2$ times the divided difference of $G'$ at $y_i,y_j$, with the ordinary derivative at coincidence. The mixed terms cancel between the twelve and four species. The fixed-$F$ lower bound adds the displayed $F$ term to the preceding bound, and a constant common portal attains it. On the included space every coefficient is nonnegative and vanishes only when both masses are exactly at threshold.
+
+At fixed $B$, requiring both species portals $B-F$ and $B+3F$ to be positive definite gives the sharp interval $[K_0,4K_0)$, where $K_0=32\sum_i L_iB_i^2$. Put $T=B^{-1/2}FB^{-1/2}$. Congruence gives $-I/3\prec T\prec I$. Convexity gives $2\ell(y_i,y_j)\le L_i+L_j$, and the positive heat representation orders $B_i$ and $L_iB_i$ in the same direction. Hence
+$$
+(L_i+L_j)B_iB_j\le L_iB_i^2+L_jB_j^2.
+$$
+Multiply this inequality by $|T_{ij}|^2$ and sum over ordered pairs. Every row and column has squared norm at most $\|T\|^2$, so $0\le K-K_0\le3K_0\|T\|^2<3K_0$. Taking $F=rB$ with $0\le r<1$ gives $K=(1+3r^2)K_0$ and realizes every value in the interval.
+
+For example, at shortfall $5.253$ use the fourteen-mode window, fix $M=1$ and the same constant common portal, and mix one light mode with a threshold mode. Take $F=b(rI+J)$, with only $J_{12}=i/8$ and $J_{21}=-i/8$ on that pair. Both species portals are positive definite for $0\le r\le1/2$. The interval replay gives $K<0.00142438$ at $r=0$ and $K>0.00248668$ at $r=1/2$, so the mixed portal still attains $K=1/500$. This variation fixes the fermion background and preserves its indices and center character. A microscopic action linking that background to the portal remains open.
+
+A prescription that follows a retained eigenvalue of the full pencil through mixing with an omitted mode has a different Hessian. For $Y=\operatorname{diag}(1/2,5/4)$, $B=I/4$, and $F_{12}=F_{21}=1/16$ with zero diagonal, follow only the branch starting at $1/2$. Both species portals are positive definite. If an off-diagonal entry in the slope is $z$, the retained eigenvalue has second derivative $2|z|^2/(1/2-5/4)$. Its contribution to the determinant includes the factor $G'(1/2)=-2g(1/2)$. The reduced mass is the same as at $F=0$, while the reduced $K$ decreases from the fixed-space floor by $(1+\log 2)/2$. Thus the rule for omitted modes affects the matching constraint even while the cutoff separates the two eigenvalues.
+
 How much could one recover by knowing the whole one-loop potential near $s=0$? Suppose the number of layers $N$ and their common positive squared mass $M^2>0$ are known. Both squared masses in each layer are affine in $s$, and all real components have the same known normalization. Take the scalar determinant kernel $G(x)=x^2[\log(x/\mu^2)-3/2]$, suppressing the common loop factor. Let $C_t,U_t$ count the layers whose colored or uncolored slope, respectively, takes the real value $t$, and put $w_t=3C_t+U_t$. Since $G'''(x)=2/x$,
 $$
 V_1(s)=4\sum_t w_t G(M^2+ts),\qquad
