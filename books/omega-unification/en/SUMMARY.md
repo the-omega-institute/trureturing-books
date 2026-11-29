@@ -62,3 +62,4 @@
 - [Appendix E The CKM Transition Near Orthogonal Mass Lines](appendix-e.md)
 - [Appendix F Finite-Spectrum Heat and Vacuum Ambiguities](appendix-f.md)
   - [F.4 Finite-Cap Corrections for Earlier Heat Traces](appendix-f-finite-cap-heat-traces.md)
+  - [Smooth Exposure and Mixed Vacuum and Newton Readings](appendix-f-smooth-exposure-and-mixed-readings.md)

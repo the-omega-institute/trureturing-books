@@ -336,29 +336,7 @@ All three weights are positive and reproduce the same four moments. At $T=2$ at 
 | $u = 36$ | $Q / 6$ | $127 \le r \le 450$ heat-kernel smooth one-loop crossings | $> 1.16146$ |
 | $u = a^2 \approx 72.85$ | $Q / a$ ($a = \theta_{804}/\theta_{12}$) | $127 \le r \le 450$ sharp two-loop / smooth one-loop | **$> 4.005$** ($4.00510$) / **$> 3.366$** ($3.36627$) |
 
-**Heat weight below the input scale with a smooth budget (hand derivation, `ARGUED`).** Given two exact heat traces, how much right-sector heat weight must lie below the input scale? In the proper-time one-loop scheme used in the table, let $A=(Q/\mu_0)^2>1$ and $c=e^{-1/A}$. Take a finite spectrum of positive-mass right-sector complex scalars with the same representation and spin and integer multiplicities. Each state contributes heat weight $w=e^{-m^2/Q^2}$ and exposure $\Phi(w)=\tfrac12\int_1^A w^v\,dv/v$. Fix $S_R(1)=n+2c$ and $S_R(u)=n+2c^u$ for a positive integer $n$ and $u>1$. Impose $\sum_w\Phi(w)\le B_0=n\Phi(1)+2\Phi(c)$ and a mass ceiling giving $0<\ell\le w<1$, with $\ell<c$. The heat weight strictly below $\mu_0$ is $W=\sum_{w>c}w$. With the group totals held fixed, the strictly convex power sum is maximized by concentrating weights at their respective single-state ceilings of $1$ and $c$. This gives $W>n+c$. Along any sequence approaching this bound, $n$ weights must tend to $1$, two must approach $c$ from opposite sides, and the remaining weights must tend to zero in total.
-
-Let $h(w)=w^u$ and $F=\Phi-\Phi''(c)h/h''(c)$. Take $u$ to be the unique exponent for which $F'(1)=F'(c)$, which lies between $1$ and $A$. Then $F''(c)=0$, and the fixed second trace lets us compute the exposure difference using $F$ in place of $\Phi$. With no additional small weight, write $L$ for the total shortfall of the weights near $1$ and $c+L/2\pm r$ for the two near-threshold weights. The second trace gives $L=q r^2+O(r^4)$, where $q=h''(c)/(h'(1)-h'(c))$. The paired shifts cancel the pure cubic term. The remaining cubic contribution contains $Lr^2$, which is fourth order. Since $F''(1)>0$, dividing the shortfall equally gives the smallest quartic coefficient,
-
-$$
-K_n=\frac{q^2F''(1)}{2n}+\frac{qF'''(c)}2+\frac{F^{(4)}(c)}{12}.
-$$
-
-The truncation and Cauchy product of *OMEGA Mathematics* §8.1 apply here to real Taylor jets in $\mathbb R[r]/(r^5)$. The shifts $L/2\pm r$ of the two near-threshold weights give the substitutions, and the coefficient of $r^4$ in the exposure difference gives $K_n$. The real-variable argument controls the analytic remainder, the implicit root, and feasibility with positive masses and the prescribed budget. [OMEGA Mathematics §8.1](https://github.com/the-omega-institute/trureturing-books/blob/50c32cb4df6402ff863d8cc0a7cbcad62e75164f/books/omega-math/en/ch08-dfinite-jets-and-cayley-unification.md#sec-ch08-dfinite-jet-ring)
-
-If $K_n<0$, equal division preserves both traces and the budget while $W$ tends to $n+c$ for any fixed $0<\ell<c$. If $K_n>0$, a spectrum near the original bound needs an additional small weight to stay within budget, so $W$ cannot approach $n+c$ for any fixed $\ell>0$. For fixed $A,n$ and sufficiently small $\ell$, the sharp infimum is $n+c+x_\ell$, where $x_\ell$ is the positive root near zero of $(c+x_\ell)^u+(c-x_\ell-\ell)^u+\ell^u=2c^u$ and $x_\ell\sim\sqrt{c\ell/(u-1)}$. This root comes from taking the additional weight down to $\ell$ and letting the $n$ largest weights tend to $1$. If $K_n=0$, then at fixed $\ell$ the exposure difference along the equal-division implicit solution decides whether the bound can be approached. It is a real analytic even function of $r$. The bound can be approached if the first nonzero coefficient is negative or the function vanishes identically, and it cannot be approached if the first nonzero coefficient is positive. The zero set and the classification of higher coefficients on it remain open. Whether an actual running-coupling crossing yields both prescribed traces and the budget also remains open. [Quartic test for two heat traces and proof of sharpness](https://github.com/the-omega-institute/trureturing-books/issues/1959#issuecomment-7250100659)
-
-At $A=2$, exact rational enclosures give $0.00051209<K_1<0.00051210$ and $-0.00058838<K_2<-0.00058837$ (`CERT`). To reproduce them, set $J_j=\int_0^1 t^j e^{-t/2}\,dt$ and $b=u-1$, and use $60$ steps of rational bisection starting from $[0,1]$ to solve $R(b)=(1-J_0)/J_1$, where $R(b)=\int_0^{1/2}e^{bs}\,ds$. Keep the first $24$ terms of the alternating exponential series for $J_0,\ldots,J_3$ and bound the remainder by the first omitted term. Also keep the first $24$ terms of the positive series for $R(b)$, $c^{-1}=e^{1/2}$, and $e^{b/2}$. Their arguments are in $[0,1/2]$, so each tail is bounded by twice its first omitted term. Substitute $q=1/(cR(b))$ and the following derivative enclosures into $K_n$.
-
-$$
-\begin{aligned}
-F''(1)&=\tfrac14-\tfrac12 J_1 e^{b/2},\\
-F'''(c)&=(J_2-bJ_1)/(2c^2),\\
-F^{(4)}(c)&=(J_3-3J_2+(3b-b^2)J_1)/(2c^3).
-\end{aligned}
-$$
-
-The opposite signs show how the integer multiplicity of the weights near $1$ can change the effect of the mass ceiling within the same smooth scheme.
+See [Appendix F](appendix-f-smooth-exposure-and-mixed-readings.md#sec-ou-appf-integer-smooth-budget) for the minimum smooth exposure matching two heat traces and the bound on heat weight below the input scale.
 
 **Heat weight below the input scale under smooth running (hand derivation, `ARGUED`).** Fix the input scale $0<\mu_0<Q$, running length $\tau=\log(Q/\mu_0)$, and second heat-trace exponent $u>1$. For a finite positive-mass right tower, first allow positive real spectral weights $g_i$. Write $y_i=m_i^2/Q^2$, $S=S_R(1)$, $\rho_i=g_i e^{-y_i}/S$, and $h=S_R(u)/S=\sum_i\rho_i e^{-(u-1)y_i}$. The exposure divided by the first heat weight is
 
