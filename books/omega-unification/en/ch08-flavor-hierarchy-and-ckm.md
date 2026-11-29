@@ -694,6 +694,33 @@ W(q)=\operatorname{Im}\operatorname{tr}(A^2B_q^2AB_q)
 $$
 Along $h=\varepsilon/2$, $\tan(z/2)=\varepsilon/2$ and $q=i$, the trace contrast is $W(q)-W(\bar q)=-(432/3125)\varepsilon^3+O(\varepsilon^4)$. The two light gaps and the tilt supply its three small factors. Along the same path $J$ is linear to leading order. Recovering it from $W$ requires division by the vanishing product of spectral gaps. [Commutator identity](https://doi.org/10.1103/PhysRevLett.55.1039) · [Exact replay with rational Cayley coordinates](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7244676070)
 
+**A tilt switch when resolving the two phases (hand derivation).** Keep the same mass lines. write $g=\varepsilon$ for the up-type gap and $h=2/5$ for the down-type gap, and denote the down-type matrix by $B_{u,p}$ to show both tilt and phase. At $g=0$, the common unitary fixing the top–bottom plane and multiplying the normal by $-i$ identifies phases $i$ and $1$ at equal tilt. Once the gap opens, fit a phase-$i$ reference at tilt $z$ with phase $1$ over $0\le w\le\pi/2$. Use the sum of squared residuals in $\operatorname{tr}(P_tB)$, $\operatorname{tr}(AB)$, and $\operatorname{Im}\operatorname{tr}(A^2B^2AB)$. Let $z_*(g)$ be the reference tilt at which zero and positive fitted tilts first tie for the global minimum. Throughout $0<g<1$, we have $0<g z_*'(g)<z_*(g)$. Thus the switch angle grows as the gap opens, while the angle per unit gap falls.
+
+Put $m=9h/25$, $a=1+31g/225$, and $d=32g/15$. The offsets of the first two readings from zero tilt are $-m\sin^2u$ and $m(d\sin u\cos u\,\operatorname{Re}p-a\sin^2u)$. The third reading always vanishes at the fitting phase. Set $r=a-d\cot w$, $x=a-r$, and $K=d^2/(d^2+x^2)$. For $w>0$, subtract the zero-tilt loss and divide by $m^2\sin^4w$ to obtain $1+r^2-2\sin^2z(1+ar)/K$. This difference is positive when $1+ar\le0$. On the rest of the interval the first tie is given by
+
+$$
+\sin^2 z_*=\min_{-1/a<r\le a} H_g(r),\qquad
+H_g(r)=\frac{K(1+r^2)}{2(1+ar)}.
+$$
+
+At the left endpoint $H_g$ tends to infinity. At the right endpoint it equals $1/2$ and has positive slope. Its minimum lies in the interior, with $0<z_*<\pi/4$. At the switch angle, multiplying the normalized loss difference by $d^2$ gives a nonnegative cubic polynomial. Each interior root has even multiplicity, so the cubic has exactly one interior root and it is double. The corresponding minimizer varies smoothly with $g$.
+
+At the minimum, $\partial_r\log H_g=2r/(1+r^2)-a/(1+ar)+2x/(d^2+x^2)=0$. For $r\le-1/3$, the last term is below $2/x$ and $2(1+ar)-ax=2-a^2+3ar\le2-a^2-a<0$, so the derivative is negative. For $r\ge1/2$, the first two terms have combined numerator $ar^2+2r-a\ge1-3a/4>0$, so the derivative is positive. Thus the minimizer satisfies $-1/3<r<1/2$.
+
+When differentiating the minimized value, stationarity cancels the derivative of $r$. The last equality uses the same stationarity condition.
+
+$$
+\begin{aligned}
+g z_*'\cot z_*
+&=\frac{x(1-r)}{d^2+x^2}-\frac{(a-1)r}{2(1+ar)}\\
+&=1-K-\frac{(a-1)x(1-r^2)}{2(1+ar)(1+r^2)} .
+\end{aligned}
+$$
+
+For $r\le0$ the first line is positive. For $r>0$ its first term exceeds $1/24$, because $x,1-r>1/2$ and $d^2+x^2<6$. The second term has magnitude below $31/900$. Also, $-1/3<r<1/2$ and $a<4/3$ give $1-r^2+2ar>0$, so $H_g(r)<K$. The second line and $\sin z_*\le z_*$ now give $g z_*'\cot z_*<1-K<\cos^2 z_*<z_*\cot z_*$.
+
+An exact Cayley calculation at $g=1/4$ gives $z_*\in(0.324813,0.324834)$ and $z_*/g\in(1.299255,1.299334)$. At $g=3/4$ it gives $z_*\in(0.604475,0.604495)$ and $z_*/g\in(0.805967,0.805993)$. Angles are in radians. These bounds use rational intervals for $\tan(z_*/2)$ and the alternating arctangent series. [Phase family and matrix readings](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7244676070)
+
 For a fixed limiting mass pair, the ambiguity in signed $J$ has an exact interval. Keep the isolated top projector $P$ and simple down-sector projectors $Q_d,Q_s,Q_b$, and put $p_j=\operatorname{tr}(PQ_j)$. If only the up light gap closes, the attainable limiting values are
 $$
 -\frac{\sqrt{p_dp_sp_b}}2\le J\le\frac{\sqrt{p_dp_sp_b}}2.
