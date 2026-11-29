@@ -28,7 +28,27 @@ Multiply by $e^{i\lambda t}$, integrate over $[0,T]$, and rescale by $x^\sigma/\
 
 The real parts of the two pole terms decrease for $t\ge0$, and the real part of the digamma term increases. In the identity $\Re\psi(u+iv)-\psi(u)=\sum_{m\ge0}v^2/((m+u)((m+u)^2+v^2))$, split the sum at $\lceil T\rceil$ for $1/2\le u\le1$ and $0\le v\le T/2$. The variation is at most $5+\log(2T)$ and $|\psi(u)|<3$. Integration by parts bounds the integral of these terms and the constant term by $30(\log(3x)+\log(2T))/\lambda$ before rescaling.
 
-Expanding $\Re(\zeta'/\zeta)$ gives $J_T(\lambda\pm\log n)$ with coefficient $-\Lambda(n)(x/n)^\sigma/(2\pi)$ for $n\ge2$. For the plus signs and for minus signs outside $[x/2,2x]$, use $|J_T(v)|\le2/|v|$ and $\sum_{n\ge2}\log n/n^\sigma\le(\sigma-1)^{-2}+(\log2)/(\sigma-1)$. The latter follows by integrating $\log(t+1)t^{-\sigma}$ on $[n-1,n]$. Retain $q$ in $[x/2,2x]$. Among the remaining prime powers, the $j$th closest lies at distance at least $j/2$. Here $|\log(x/n)|\ge|x-n|/(2x)$ and $(x/n)^\sigma\le4$, giving a total at most $32x\log(2x)(1+\log(2x+1))$. Finally, $|(x/q)^\sigma-1|\le8|\log(x/q)|$, so replacing the retained coefficient by $-\Lambda(q)/(2\pi)$ costs at most $16\log(2x)$. Combining these estimates with $x^\sigma\le ex$ gives the stated bound. [Uniform Landau formula](https://arxiv.org/abs/0805.2745)
+Expanding $\Re(\zeta'/\zeta)$ gives terms $J_T(\lambda\pm\log n)$ with coefficients $-\Lambda(n)(x/n)^\sigma/(2\pi)$. For all plus signs and for minus signs outside $[x/2,2x]$, use $|J_T(v)|\le2/|v|$ and sum with $\sum_{n\ge2}\log n/n^\sigma\le(\sigma-1)^{-2}+(\log2)/(\sigma-1)$. The latter bound follows by integrating $\log(t+1)t^{-\sigma}$ on $[n-1,n]$.
+
+Retain the nearest prime power $q$ in $[x/2,2x]$. The $j$th closest remaining prime power lies at least $j/2$ from $x$. Here $|\log(x/n)|\ge|x-n|/(2x)$ and $(x/n)^\sigma\le4$, for a total of at most $32x\log(2x)(1+\log(2x+1))$. Since $|(x/q)^\sigma-1|\le8|\log(x/q)|$, replacing the retained coefficient by $-\Lambda(q)/(2\pi)$ adds at most $16\log(2x)$ to the error. Combining the estimates with $x^\sigma\le ex$ gives the stated bound. [Uniform Landau formula](https://arxiv.org/abs/0805.2745)
+
+**An endpoint example with two bandwidths.** Assume classical RH and count positive zeros with their analytic multiplicities $m_\gamma$. Set $\ell=\log2$ and $B=\log K/20$. Fix either $\alpha=1/3$ or $\alpha=-1/3$, and draw one integer $k$ uniformly from $K,\ldots,2K$ for both endpoints and both bandwidths. Set $U=2\pi(k+\alpha)/\ell$, use the right-closed window $(T_1,T_2]=(U,2U+\tau]$, and write $d=2\pi/(T_2-T_1)$.
+
+Use the kernel $K_0(x)=3(\sin(x/4)/(x/4))^4/(8\pi)$, taking the sine ratio to be $1$ at the origin. The weighted cutoff corrections at bandwidths $B$ and $2B$ combine into $F(x)=x\int_x^{2x}K_0(y)\,dy$. The real endpoint readings are
+
+$$
+V_c=\sum_{\gamma>0}m_\gamma F\bigl(B(\gamma-T_c)\bigr)
+\int_1^2\cos\bigl((\ell+ud)(\gamma-T_c)\bigr)\,du,\qquad c=1,2.
+$$
+
+Write $W_c=V_c-\mathbb E_K V_c$. The explicit formula gives $(4\pi B/9)^3\mathbb E_K[W_1^2W_2]=C(\tau)+O(B^{-1})$, uniformly on $0\le\tau\le1$. The two lower-endpoint log frequencies balance the doubled frequency from the upper endpoint, leaving powers of a single odd prime. With $r_p=p^{-3/2}e^{i\tau\log p}$ this gives
+
+$$
+C(\tau)=6\ell^3-2-2\Re\sum_{p>2}(\log p)^3
+\sum_{m\ge1}\left(2m-1+\frac{2}{p-1}\right)r_p^m,
+$$
+
+where $p$ runs over odd primes. Interval arithmetic gives $C(0.292431)<0<C(0.292434)$. Slope and curvature bounds locate the first positive root $\tau_*$ between these shifts, with $91<C'(\tau)<92$ throughout the bracket. Since $F(0)=0$ and the zero sums converge locally uniformly, the readings stay continuous when the upper endpoint passes through a multiple zero. For sufficiently large $K$, some $\tau_K$ in the bracket makes the empirical mixed third moment exactly zero, with $|\tau_K-\tau_*|=O(1/\log K)$. [Derivation and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264162461)
 
 ## C.2 Bounds for the Brackets and Fourier Sums {#bounds-for-the-brackets-and-fourier-sums}
 

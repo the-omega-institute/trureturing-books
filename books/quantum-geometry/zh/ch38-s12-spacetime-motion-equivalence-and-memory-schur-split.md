@@ -25,6 +25,10 @@ $$
 \underbrace{\kappa_{\mathrm{mem}} := \lVert P_{\mathcal{W}_M}\psi\rVert^2}_{\substack{\text{投影入记忆窗 }\mathcal{W}_M\text{ 内}\\\textbf{被分类为「时间运动」}}} \;+\; \underbrace{\bigl(1 - \kappa_{\mathrm{mem}}\bigr) = \lVert P_{\mathcal{W}_M^\perp}\psi\rVert^2}_{\substack{\text{正交溢出记忆窗 }\mathcal{W}_M\text{ 外}\\\textbf{被分类为「空间运动」}}} \;\equiv\; \mathbf{1}.
 $$
 
+把窗内和窗外接到两盏相同的灯，读出亮度，再拿掉灯的标签。实平面上，记忆窗的轴向为 $\alpha$，输入的方位为 $\phi$，较暗的灯给出 $m_\alpha(\phi)=\min\{\cos^2(\phi-\alpha),\sin^2(\phi-\alpha)\}$。转动输入 $90^\circ$ 只会交换两灯。即使转动 $45^\circ$，也有两扇不同的窗在两次观察中都给出相同结果。例如轴向分别取 $-\pi/16$ 和 $\pi/16$，在 $\phi=0$ 和 $\phi=\pi/4$ 都无法辨别它们。改在 $\phi=\pi/8$ 复测，这对窗给出的较小份额分别为 $\sin^2(3\pi/16)$ 和 $\sin^2(\pi/16)$。
+
+这个 $22.5^\circ$ 间隔也使两次观察的最坏分辨能力达到最大。设两扇窗在允许交换正交补后相差 $h\in[0,\pi/4]$，以 $s=\sin h$ 衡量距离。只要两次输入的相对方位是 $\pi/8$，两次较暗读数中至少有一次相差 $s\sin(\pi/8)$ 或更多。取窗轴 $-\pi/16$ 与 $3\pi/16$ 就能达到等号。以经典 RH 为输入，若用第一个正零点纵坐标 $\gamma_1$ 的归一化相位驱动平面探针，$\phi=\gamma_1 t$，那么两次采样的最短最优对数时间间隔为 $\pi/(8\gamma_1)\approx0.02778257644$。这里的误差系数对应这个平面实验；把互补的读数命名为空间和时间仍属于本节的观察者模型。[最坏情形的推导和零点复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264050619)
+
 在 $\mathbf{Math}_\Omega$ 的有理射线载体 $\mathbb{Q}^d$ 上，若取 $\mathcal{W}_M$ 的一组两两正交有理基 $\{u_1, \dots, u_M\}$（$i \neq j \implies \langle u_i, u_j\rangle = 0$，$u_j \neq 0$），则窗内投影分量 $P_{\mathcal{W}_M}\psi = \sum_{j=1}^M \frac{\langle \psi, u_j\rangle}{\langle u_j, u_j\rangle} u_j$ 与归一化记忆份额
 
 $$

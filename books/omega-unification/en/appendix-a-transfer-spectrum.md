@@ -1,6 +1,21 @@
 # Identification and Error Bounds for Finite-Temperature Transfer Spectra {#sec-ou-appa-transfer-spectrum}
 
-Starting from [the six-pole synthetic center of the common heavy-mass certificate](appendix-a-core-replay-certificates.md#sec-ou-appa-common-heavy-masses), this section identifies the readings that recover spectral lines, transition endpoints, and relative energy levels for a fixed transfer matrix and two local sources.
+What spectral readings can identify depends on how their errors are measured. The single occupied interval in §3.2, compatible with restricted pair correlation under classical RH, gives a comparison between root-mean-square and maximum quantile errors. The six-pole synthetic center of the common heavy-mass certificate then illustrates which readings recover spectral lines, transition endpoints, and relative energy levels for a fixed transfer matrix and two local sources. [§3.2](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Six-pole synthetic center](appendix-a-core-replay-certificates.md#sec-ou-appa-common-heavy-masses)
+
+**Quantile errors in a zero-temperature density spectrum (worked model).** Fix the units with $\hbar=1$. Take a zero-temperature, single-band gas of spinless free fermions with occupied interval $I=[-a,a]$, $a=1/2$, and use the connected response of standard particle density. At momentum transfer $0<q\le1$, the unit-mass density spectrum is the law of the energy gain $\epsilon(p+q)-\epsilon(p)$ for uniform initial momentum $p\in[\max(-a,a-q),a]$. Positive curvature makes this gain strictly increasing in $p$, so matching spectral quantiles compares the same initial momentum in both gases. Their $W_2$ distance is the root-mean-square energy difference at matched quantiles, and $W_\infty$ is its maximum absolute value.
+
+Take $\delta=2^{-44}$, $r_j=2^{-j-1}$ for $1\le j\le19$, and $d(p)=\bigl\lvert |p|-a\bigr\rvert$. Set
+
+$$
+\begin{aligned}
+\epsilon_\pm(p)&=p^2\pm\frac{g(p)}2,\\
+g(p)&=\frac{\delta}{10}\sum_{j=1}^{19}\Phi(d(p)/r_j).
+\end{aligned}
+$$
+
+Here $\Phi(u)=10z^3-15z^4+6z^5$ with $z=\min(1,\max(0,2u-1))$. The transition intervals of the layers have disjoint interiors, and the first two derivatives vanish at their endpoints. The dispersions are even and $C^2$, with $1\le\epsilon_\pm''\le3$. The energy difference contributed by each layer is bounded by its height, and narrow layers affect few quantiles. Summing the layer bounds with the triangle inequality gives $W_2\le9\delta/10$ throughout $0<q\le1$.
+
+At $q=1/2$, exact piecewise polynomial integration gives $W_2^2<(11/250)\delta^2$, while the lowest energy quantile attains $W_\infty=19\delta/10$. The two models share the equal-time sine kernel. With each energy measured from its own Fermi edge $\epsilon_\pm(a)$, the occupied kernels at separation $x=0$ and time difference $t=1$ differ by more than $5\delta/3$. [Quantile integral, full transfer bound, and time-kernel estimate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263811410)
 
 **From time transfer to identifiable spectral lines (hand derivation).** Suppose a positive definite Hermitian transfer matrix $T$, a period of $N$ time layers, spacing $a>0$, and two local source operators $J_i$ are given. Set $Z=\operatorname{tr}T^N$ and $C_{ij}(n)=Z^{-1}\operatorname{tr}(T^{N-n}J_iT^nJ_j^\dagger)$. The reflection-even response is $R(k)=\sum_{n=0}^{N-1}\cos(2\pi kn/N)C(n)$, with $x_k=2[1-\cos(2\pi k/N)]/a^2$. In the transfer eigenbasis, define $p_l=\lambda_l^N/Z$ and $v_{lm}=((J_1)_{lm},(J_2)_{lm})^{\mathsf T}$. Each pair $\lambda_l>\lambda_m$ gives $z=\lambda_m/\lambda_l$ and
 

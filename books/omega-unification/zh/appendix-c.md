@@ -28,7 +28,27 @@ $$
 
 右边的两个极点项实部在 $t\ge0$ 单调递减。$\psi$ 项的实部单调递增。由 $\Re\psi(u+iv)-\psi(u)=\sum_{m\ge0}v^2/((m+u)((m+u)^2+v^2))$，在 $1/2\le u\le1$、$0\le v\le T/2$ 时，把和式在 $\lceil T\rceil$ 处分开，可把变差界在 $5+\log(2T)$ 内，且 $|\psi(u)|<3$。分部积分把这些项和常数项的积分界在 $30(\log(3x)+\log(2T))/\lambda$ 内。
 
-展开 $\Re(\zeta'/\zeta)$ 后，每个整数 $n\ge2$ 有两项 $J_T(\lambda\pm\log n)$，系数为 $-\Lambda(n)(x/n)^\sigma/(2\pi)$。加号项及 $n\notin[x/2,2x]$ 的减号项，用 $|J_T(v)|\le2/|v|$ 和 $\sum_{n\ge2}\log n/n^\sigma\le(\sigma-1)^{-2}+(\log2)/(\sigma-1)$ 控制。后一界可逐个区间 $[n-1,n]$ 积分 $\log(t+1)t^{-\sigma}$ 得到。区间 $[x/2,2x]$ 内保留最近的 $q$。其余素数幂按距离排序，第 $j$ 个距 $x$ 至少 $j/2$，且 $|\log(x/n)|\ge|x-n|/(2x)$、$(x/n)^\sigma\le4$。这些项合计至多 $32x\log(2x)(1+\log(2x+1))$。最后，$|(x/q)^\sigma-1|\le8|\log(x/q)|$，把保留项的系数替换为 $-\Lambda(q)/(2\pi)$ 的代价至多 $16\log(2x)$。用 $x^\sigma\le ex$ 合并上面的不等式即得所述界。[恒等式与均匀陆道公式](https://arxiv.org/abs/0805.2745)
+展开 $\Re(\zeta'/\zeta)$ 后，得到系数为 $-\Lambda(n)(x/n)^\sigma/(2\pi)$ 的 $J_T(\lambda\pm\log n)$。所有加号项及 $n\notin[x/2,2x]$ 的减号项用 $|J_T(v)|\le2/|v|$ 控制，再用 $\sum_{n\ge2}\log n/n^\sigma\le(\sigma-1)^{-2}+(\log2)/(\sigma-1)$ 求和。后一界可逐个区间 $[n-1,n]$ 积分 $\log(t+1)t^{-\sigma}$ 得到。
+
+在 $[x/2,2x]$ 内保留最近的素数幂 $q$。其余素数幂中，第 $j$ 近的距 $x$ 至少 $j/2$。由 $|\log(x/n)|\ge|x-n|/(2x)$ 和 $(x/n)^\sigma\le4$，这些项合计至多 $32x\log(2x)(1+\log(2x+1))$。由 $|(x/q)^\sigma-1|\le8|\log(x/q)|$，把保留项的系数替换为 $-\Lambda(q)/(2\pi)$ 至多再花费 $16\log(2x)$。最后用 $x^\sigma\le ex$ 合并各项即得所述界。[恒等式与均匀陆道公式](https://arxiv.org/abs/0805.2745)
+
+**双带宽端点算例。** 在经典 RH 下，按解析重数 $m_\gamma$ 计正零点。令 $\ell=\log2$、$B=\log K/20$，固定 $\alpha=1/3$ 或 $-1/3$，从整数 $K,\ldots,2K$ 均匀抽取同一个 $k$ 用于两个端点和两个带宽。设 $U=2\pi(k+\alpha)/\ell$，取右闭窗口 $(T_1,T_2]=(U,2U+\tau]$，并记 $d=2\pi/(T_2-T_1)$。
+
+用核 $K_0(x)=3(\sin(x/4)/(x/4))^4/(8\pi)$（正弦比在原点取 $1$）。带宽 $B$ 与 $2B$ 的加权截断差合成 $F(x)=x\int_x^{2x}K_0(y)\,dy$。两个端点的实读数取为
+
+$$
+V_c=\sum_{\gamma>0}m_\gamma F\bigl(B(\gamma-T_c)\bigr)
+\int_1^2\cos\bigl((\ell+ud)(\gamma-T_c)\bigr)\,du,\qquad c=1,2.
+$$
+
+写 $W_c=V_c-\mathbb E_K V_c$。显式公式将 $(4\pi B/9)^3\mathbb E_K[W_1^2W_2]$ 写成 $C(\tau)+O(B^{-1})$，在 $0\le\tau\le1$ 上一致。下端点的两个对数频率与上端点的两倍频率配平，留下同一奇素数的幂次。记 $r_p=p^{-3/2}e^{i\tau\log p}$，得到
+
+$$
+C(\tau)=6\ell^3-2-2\Re\sum_{p>2}(\log p)^3
+\sum_{m\ge1}\left(2m-1+\frac{2}{p-1}\right)r_p^m,
+$$
+
+其中 $p$ 遍历奇素数。区间计算给出 $C(0.292431)<0<C(0.292434)$，并以斜率和曲率界确认两者夹住第一个正根 $\tau_*$，且整个夹区上 $91<C'(\tau)<92$。$F(0)=0$，零点和局部一致收敛，所以上端点扫过重零点时读数仍连续。对充分大的 $K$，同一夹区内可取 $\tau_K$ 使经验混合三阶矩恰为零，且 $|\tau_K-\tau_*|=O(1/\log K)$。[推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264162461)
 
 ## C.2 带限夹逼和求和常数 {#带限夹逼和求和常数}
 
