@@ -196,6 +196,8 @@ $$
 
 因此，即使约束全部十二个码，间隙这一侧的质量仍可降到原钟在此处质量的约三分之一。新构造的两只钟采用同样的七个径向点，固定有理权重，并用端点求值覆盖其余五个接触点的整个包围区间。移动后的支撑点及最高点是否满足原 cut-9 筛选仍是开放问题。[原读数钟](https://github.com/the-omega-institute/trureturing-books/commit/43ba7f8fca3bb6b76ccad4993f3f7c5038b02923) · [精确权重与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7250928201)
 
+在相同尺度、六个 44 位输入格、已认证径向间隙及质量裕量 $0<p(B)-W<10^{-10}$ 下，再要求 $p(I)<1.5800\%$ 会把所需高度上限提高到仅要求六个较高码时的约 40 倍。若高度至多为 $3.4651\times10^{19}$，第 11 项取较高码即强迫 $p(I)>1.5800000128\%$。在 $3.4655\times10^{19}$ 的上限下，一只七点径向钟匹配全部十二个格，且 $p(I)\approx1.57999990\%$。因此，可行高度上限的下确界位于这两个数之间，包围区间宽 $4\times10^{15}$。下界由各允许区间上的有理多项式符号给出。上界以固定正权重对五个保留接触点的包围区间作端点求值。移动后的支撑点与最高点能否由原 cut-9 筛选接纳的零点实现，仍是开放问题。[接触点区间与三带质量证书](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7241561192)
+
 例如，取 $H=6.3\times10^{16}$，仅满足六项输入所需的质量裕量约为 $9.982498695\times10^{-11}$，而同时跨越六个时间子格的下确界约为 $1.993713519\times10^{-10}$。此前在高度接近该上限的同一组七枚合格零点上构造的两只钟，质量裕量均低于 $10^{-10}$，六项读数均落入较低子格。径向松弛允许把最高支撑点置于上限，再将第六项输入朝格内移动，从而用七点钟逼近联合门槛。实际 cut-9 零点上能否逼近该门槛仍未解决。[实际零点见证与高度门槛](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7244044435)
 
 同一组权重可以在一段最高点高度区间内同时取得六个较高的码。固定上述尺度，把六个已认证接触点按高度递减排列，再在首位加入高度为 $H$ 的点。下表各分子除以 $2^{100}$，得到总和为一的七个正权重。对闭区间 $[2\times10^{18}-5\times10^9,\,2\times10^{18}+5\times10^9]$ 中的每个 $H$，六项输入均留在各自的 44 位格内，第 7 至第 12 项均取较高的码。[接触点的高度区间](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7241561192) · [较高码与高度门槛](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7244044435)
