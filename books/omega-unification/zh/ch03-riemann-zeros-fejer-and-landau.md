@@ -368,7 +368,7 @@ $$
 \end{aligned}
 $$
 
-并且 $\operatorname{Var}_K(A_2-A_1)\to103/315$。[https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263074618 推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967)
+并且 $\operatorname{Var}_K(A_2-A_1)\to103/315$。[推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263074618)
 
 同一个端点项在无权和与带权和中的差别，可以从临界线反射直接读出。固定 $X=e^\lambda>1$ 且 $\Lambda(X)=0$，记 $\rho=\beta+i\gamma$，$\delta_\rho=\beta-1/2$，并将带权和记作 $W_\lambda(T)=\sum_{0<\gamma\le T}X^{\rho-1/2}$。按重数配对同高的 $\delta_\rho$ 与 $-\delta_\rho$，得到
 

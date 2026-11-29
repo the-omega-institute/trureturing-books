@@ -368,7 +368,7 @@ $$
 \end{aligned}
 $$
 
-and $\operatorname{Var}_K(A_2-A_1)\to103/315$. [https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263074618 Derivation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/3967)
+and $\operatorname{Var}_K(A_2-A_1)\to103/315$. [Derivation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263074618)
 
 Reflection across the critical line gives a direct way to compare the weighted and unweighted sums. Fix $X=e^\lambda>1$ with $\Lambda(X)=0$, write $\rho=\beta+i\gamma$ and $\delta_\rho=\beta-1/2$, and let $W_\lambda(T)=\sum_{0<\gamma\le T}X^{\rho-1/2}$. Pairing $\delta_\rho$ with $-\delta_\rho$ at the same ordinate, with multiplicity, gives
 
