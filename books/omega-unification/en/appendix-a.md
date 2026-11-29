@@ -138,6 +138,54 @@ python3 ch39-three-clock-minimal-memory.py
 lean +leanprover/lean4:v4.35.0 ShellProjection.lean
 ```
 
+::: {.remark #rem-ou-appa-heat-window-placement-loss title="Loss from a First-Order Center in a Nearly Full Heat-Trace Window"}
+Use the fixed positive spectral weights of [Chapter 5](ch05-kinetic-trace-and-uv-ceilings.md), with a common finite squared-mass-ratio cap $Y>0$. At inverse cutoffs $u_0,u_0+h$ with $h>0$, write $A=S(u_0)>0$, $b=e^{-hY}$ and $L=1-b$. In the thermal probability defined by the first trace, put $x=e^{-hy}$ and $z=(x-b)/L$. Two heat traces determine $A$ and $d=Ez$, and the third trace $S(u_0+2h)$ also determines $E[z(1-z)]$.
+
+For the fifth-degree probe $z^2(1-z)^3$, put $d=2/3+\varepsilon$, $0<\varepsilon<1/3$, $a=1-d$ and $B=1+a$. Use $s=(E[z(1-z)]-2a/3)/(a\varepsilon)$ as the calibration coordinate, restricted to $0\le s\le1$. Let $k\ge0$ solve $k(B+3k/2)=a\varepsilon s$. The difference between the attainable upper value of the probe and its expectation on the two-point spectrum $\{2/3+\varepsilon s,1\}$ is
+
+$$
+G(s)=\frac{a\varepsilon^3}{4}F(s),\qquad
+F(s)=s^2(1-s)N(s),\qquad
+N(s)=4(B+2k+\varepsilon s)\left(\frac{1+3k/2}{B+3k/2}\right)^2.
+$$
+
+To derive the contrast, write $w=2/3+k$ and take $Q(z)=z^2-(1+w)z+3w^2/2$. The calibration gives $EQ=0$. Since $Q(0)>0$, $Q(d)\le0$ and $Q(1)\ge0$, its roots lie in $[0,1]$ and bracket $d$. Adding $(z+2w-1)Q(z)^2$ to the probe gives a quadratic with expectation fixed by the calibration. The two-point spectrum on the roots therefore attains the upper bound. Writing $\ell=2/3+\varepsilon s$, the weights on $\{\ell,1\}$ are $a/(1-\ell)$ and $(d-\ell)/(1-\ell)$. Taking the expectation of the remainder at these points and using $EQ=0$ and the equation for $k$ gives $G(s)$.
+
+Let $W(v)$ be the minimum contrast in a window of center $v$ and width $1-q$, with $0<q\le1/32$. The positive factors $s$, $1-s$, $B+2k+\varepsilon s$ and $(1+3k/2)/(B+3k/2)$ of $F$ are concave. The last two use the concavity of $k$ and the fact that the ratio is concave and increasing in $k$. Thus $\log F$ is strictly concave, and the unique optimal center $c$ equalizes the endpoint contrasts. Write $N_0=N(0)$, $n=N/N_0$, $r=1/n(1)$, $D=n'(0)$ and $c=(1+q)/2-q^2R$. The first-order approximation is $\hat c=(1+q)/2-q^2\hat R$ with $\hat R=r[1+q(D-1-2r)]$. Using $\hat c$ incurs the sharp loss bound
+
+$$
+0\le W(c)-W(\hat c)\le9a\varepsilon^3q^4.
+$$
+
+Set $t=1-q^2R$ and $P=(1-qR)^2(1-q+q^2R)$. Dividing the endpoint equality by the common factors gives $Rt^2n(t)=Pn(q-q^2R)$. Write $n=UV^2$, where $U=(B+2k+\varepsilon s)/B$ and $V=(1+3k/2)/(1+3k/(2B))$. Substitution of $k'=a\varepsilon/(B+3k)$ and $k''=-3(k')^2/(B+3k)$, using $0\le k,k'\le1/36$ and $1<B<4/3$, gives
+
+$$
+1\le n\le3/2,\qquad
+\varepsilon/B\le n'\le\min\{1/2,2(n(1)-1)\},\qquad
+-1/4\le n''\le D.
+$$
+
+The left side of the divided equation minus the right side is negative at $R=0$ and positive at $R=r$. The latter follows from the lower bound $1-(5/2)q^2$ on the left and the upper bound $(1-q+q^2)(1+q/2)$ on the right. The right side is at least $(1-q)^3$, so $1/2<R\le r\le1$. Define $E_L=R[n(1)-t^2n(t)]$ and let $E_R$ be the remainder upon subtracting $1+q(D-1-2R)$ from $Pn(q-q^2R)$. Expanding $P$ and using the second derivative bounds gives
+
+$$
+\begin{aligned}
+0&\le E_L\le (4r-2r^2)q^2,\\
+0&\le E_R\le(3R+R^2)q^2.
+\end{aligned}
+$$
+
+The first line uses $n'\le2(n(1)-1)$. For the second line, the upper bound uses $n(q-q^2R)\le1+Dq+Dq^2/2$ and $P\le1-q/2$, while the lower bound follows from $E_R/q^2\ge(3/2)R+(1-3q)R^2-5/8>0$. Hence $r-R\le qr(1+2r-D)$. The endpoint equation also gives
+
+$$
+N(1)(R-\hat R)=N_0[E_L+E_R+2q(r-R)]
+\le N_0r(9+3r-2D)q^2\le36q^2.
+$$
+
+The last step uses $N_0r\le3$, which follows from $n(1)\ge1+\varepsilon/B$ and $B+\varepsilon=4/3$. Nonnegative remainders imply $\hat c\ge c$. Since $\hat R\ge r(1-3q)>0$, the shifted window is feasible. Strict log-concavity makes the right endpoint carry the minimum contrast after a shift to the right. The loss bound follows by multiplying $-F'(s)\le N(1)$, a consequence of $N'\ge0$, by the right endpoint displacement $q^2(R-\hat R)$.
+
+In the extension as $\varepsilon\downarrow0$, we have $N=3$ and $\hat R=1-3q$. The degree-two coefficient of the endpoint equation gives $R=1-3q+12q^2+O(q^3)$, and $-F'(1)=3$. The extended value of $4[W(c)-W(\hat c)]/(a\varepsilon^3q^4)$ thus tends to $36$ as $q\downarrow0$. The derivative of the endpoint equation in $R$ at the limit is nonzero, so the open parameter range can approach the constant arbitrarily closely. In raw readings, $(x-b)^2(1-x)^3$ is a linear combination of the first six equally spaced heat traces, and its contrast guarantee loses at most $9AL^5 a\varepsilon^3q^4$. The third heat trace has raw half-width $AL^2a\varepsilon(1-q)/2$.
+:::
+
 ## A.5 Counting Edge Bundles at the Critical Chord Length {#sec-ou-appa-clock-bundle-count}
 
 Use the critical-chord model in §2.1 with $D=724$. Choose vertex phases to preserve as many original edge transports as possible. [Chapter 2](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-1)

@@ -138,6 +138,54 @@ python3 ch39-three-clock-minimal-memory.py
 lean +leanprover/lean4:v4.35.0 ShellProjection.lean
 ```
 
+::: {.remark #rem-ou-appa-heat-window-placement-loss title="近满热迹校准窗的一阶定心损失"}
+沿用[第 5 章](ch05-kinetic-trace-and-uv-ceilings.md)的固定正谱权模型，并给平方质量比加上共同有限上限 $Y>0$。设两次逆截止为 $u_0,u_0+h$，其中 $h>0$，记 $A=S(u_0)>0$、$b=e^{-hY}$、$L=1-b$。在首读数的热权概率下，令 $x=e^{-hy}$、$z=(x-b)/L$。两次热迹确定 $A$ 和 $d=Ez$，第三次 $S(u_0+2h)$ 再确定 $E[z(1-z)]$。
+
+对五次探针 $z^2(1-z)^3$，令 $d=2/3+\varepsilon$、$0<\varepsilon<1/3$、$a=1-d$、$B=1+a$。用 $s=(E[z(1-z)]-2a/3)/(a\varepsilon)$ 表示校准位置，并限制 $0\le s\le1$。设 $k\ge0$ 满足 $k(B+3k/2)=a\varepsilon s$。探针可达上界与两点谱 $\{2/3+\varepsilon s,1\}$ 的期望之差为
+
+$$
+G(s)=\frac{a\varepsilon^3}{4}F(s),\qquad
+F(s)=s^2(1-s)N(s),\qquad
+N(s)=4(B+2k+\varepsilon s)\left(\frac{1+3k/2}{B+3k/2}\right)^2.
+$$
+
+为核对这一差值，写 $w=2/3+k$，取 $Q(z)=z^2-(1+w)z+3w^2/2$。校准关系给出 $EQ=0$。由 $Q(0)>0$、$Q(d)\le0$、$Q(1)\ge0$，根位于 $[0,1]$ 并夹住 $d$。加上 $(z+2w-1)Q(z)^2$ 后，探针化为校准已确定期望的二次式，故根上的两点谱达到上界。写 $\ell=2/3+\varepsilon s$，则 $\{\ell,1\}$ 上的权重为 $a/(1-\ell)$ 和 $(d-\ell)/(1-\ell)$。在这两个点求余项的期望，再使用 $EQ=0$ 与 $k$ 的定义，即得 $G(s)$。
+
+记 $W(v)$ 为中心 $v$、宽度 $1-q$ 的窗口内的最小差值，取 $0<q\le1/32$。$F$ 的正因子 $s$、$1-s$、$B+2k+\varepsilon s$ 与 $(1+3k/2)/(B+3k/2)$ 均为凹函数，后两项利用了 $k$ 的凹性以及比值关于 $k$ 的单调凹性。因此 $\log F$ 严格凹，两端读出的差值相等时得到唯一最优中心 $c$。记 $N_0=N(0)$、$n=N/N_0$、$r=1/n(1)$、$D=n'(0)$，写 $c=(1+q)/2-q^2R$。一阶近似取 $\hat c=(1+q)/2-q^2\hat R$，其中 $\hat R=r[1+q(D-1-2r)]$。实际采用近似中心时有锐界
+
+$$
+0\le W(c)-W(\hat c)\le9a\varepsilon^3q^4.
+$$
+
+令 $t=1-q^2R$、$P=(1-qR)^2(1-q+q^2R)$。端点等式除去公共因子后成为 $Rt^2n(t)=Pn(q-q^2R)$。为估计此式，可写 $n=UV^2$，其中 $U=(B+2k+\varepsilon s)/B$、$V=(1+3k/2)/(1+3k/(2B))$。代入 $k'=a\varepsilon/(B+3k)$ 和 $k''=-3(k')^2/(B+3k)$，利用 $0\le k,k'\le1/36$、$1<B<4/3$，得
+
+$$
+1\le n\le3/2,\qquad
+\varepsilon/B\le n'\le\min\{1/2,2(n(1)-1)\},\qquad
+-1/4\le n''\le D.
+$$
+
+等式的左端减右端在 $R=0$ 时为负，在 $R=r$ 时为正。后一个符号来自左端下界 $1-(5/2)q^2$ 与右端上界 $(1-q+q^2)(1+q/2)$。再以 $(1-q)^3$ 从下方估计右端，得 $1/2<R\le r\le1$。定义 $E_L=R[n(1)-t^2n(t)]$，并令 $E_R$ 是 $Pn(q-q^2R)$ 减去 $1+q(D-1-2R)$ 所得余项。展开 $P$ 并使用上述二阶导数界，得到
+
+$$
+\begin{aligned}
+0&\le E_L\le (4r-2r^2)q^2,\\
+0&\le E_R\le(3R+R^2)q^2.
+\end{aligned}
+$$
+
+第一行用 $n'\le2(n(1)-1)$。第二行的上界用 $n(q-q^2R)\le1+Dq+Dq^2/2$ 和 $P\le1-q/2$，下界由 $E_R/q^2\ge(3/2)R+(1-3q)R^2-5/8>0$ 给出。因而 $r-R\le qr(1+2r-D)$。端点等式又给出
+
+$$
+N(1)(R-\hat R)=N_0[E_L+E_R+2q(r-R)]
+\le N_0r(9+3r-2D)q^2\le36q^2.
+$$
+
+末步用 $N_0r\le3$，这由 $n(1)\ge1+\varepsilon/B$ 与 $B+\varepsilon=4/3$ 推出。右端余项非负，故 $\hat c\ge c$。又因 $\hat R\ge r(1-3q)>0$，$\hat c$ 仍给出可行窗口。窗口右移后，严格对数凹性使右端点成为最小差值所在。由 $N'\ge0$ 得 $-F'(s)\le N(1)$，乘以右端点位移 $q^2(R-\hat R)$ 即得损失界。
+
+在 $\varepsilon\downarrow0$ 的延拓中，$N=3$、$\hat R=1-3q$。端点等式的二阶系数给出 $R=1-3q+12q^2+O(q^3)$，而 $-F'(1)=3$。因此 $4[W(c)-W(\hat c)]/(a\varepsilon^3q^4)$ 的延拓值在 $q\downarrow0$ 时趋于 $36$。端点等式在该极限处关于 $R$ 的导数非零，所以开参数区间内也可任意逼近这一常数。原始读数中，$(x-b)^2(1-x)^3$ 对应前六次等间距热迹的线性组合，其保证差值至多损失 $9AL^5 a\varepsilon^3q^4$。第三次热迹的原始半宽等于 $AL^2a\varepsilon(1-q)/2$。
+:::
+
 ## A.5 临界弦长的边束计数 {#sec-ou-appa-clock-bundle-count}
 
 沿用第 2 章 §2.1 的临界弦长模型，取 $D=724$，用顶点重定相尽可能多地保留原边输运。[第 2 章](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-1)
