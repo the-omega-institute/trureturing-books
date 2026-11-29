@@ -952,6 +952,16 @@ From $6.216$ through $6.238$, rank nine first reaches the common spectrum at $B_
 
 From $6.238$ through $6.255$, rank nine itself ties the rank-seven lift $2+J_7$ once. At $u=1.405,1.4065,1.408$ the crossing shortfalls are approximately $6.245830794817$, $6.248438033022$, and $6.251048201912$. The rank-nine contact still attains at the tie. From this tie onward every rank above seven is lifted from seven over the rest of the window. Rank six retains three equal hot weights and rank seven retains four. The rank-twenty-five Jensen margins in these two windows exceed $0.04612532695$ and $0.04447723975$, respectively, and the shifted prefix increments are below $0.963$.
 
+From $6.255$ through $6.274$, rank seven reaches its four-equal-hot packing seam before rank twelve enters. Rank twelve then crosses $5+J_7$ exactly once with fifteen equal hot weights, three copies of $a$, and a cold remainder. The crossing remains inside the two packing seams throughout $1.405\le u\le1.408$.
+
+| Rank-seven and rank-twelve event | $u=1.405$ | $u=1.4065$ | $u=1.408$ |
+|---|---:|---:|---:|
+| Rank-seven four-hot packing seam | 6.258094451 | 6.260543562 | 6.262992261 |
+| Rank-twelve entry from $5+J_7$ | 6.261742749 | 6.265194328 | 6.268645548 |
+| Rank-twelve fifteen-hot packing seam | 6.263216790 | 6.267415265 | 6.271613035 |
+
+The rank-six one-hot family is separated from the retained witness by more than $0.0121059862$ on the full rectangle. The stationary-family cutoff leaves no rank-six, rank-seven, or rank-twelve family untested, and the rank-twenty-five Jensen margin exceeds $0.0449515304$ with shifted prefix increment below $0.963$. These are written interval certificates for the stated window. The remaining formalization and the continuation beyond $6.274$ stay open. [Issue #2657](https://github.com/the-omega-institute/trureturing-books/issues/2657)
+
 For $1<u\le2$, the transfer endpoint still gives $V_S(B_0-\varepsilon)=N-1+A_r^u+C_r^u$ in the wider window $0<\varepsilon\le3/25$, with the same attainment conditions. If exactly two of the first $N$ weights fall below the cap, their combined exposure is at most $2\tau-\varepsilon$. Concavity tightens the prefix bound to $N-2+2W(\tau-\varepsilon/2)$. With three or more uncapped weights, the larger loss of unit weight gives the same prefix bound. Closed interval calculations show that $A_r>2W(\tau-\varepsilon/2)-1$ and that the power sum increases strictly along the transfer until the weight with zero exposure vanishes. The one-transfer comparison thus applies throughout this window. [Strengthened prefix bound and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/2193#issuecomment-7240619070)
 
 Once the exponent reaches the critical value, the zero-transfer endpoint wins over a wider budget window (direct derivation, `ARGUED`). For $u_c\le u\le4$, $\tau=\tau_0(u)$, and $0<\varepsilon\le0.60$, the value is
