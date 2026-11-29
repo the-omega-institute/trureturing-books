@@ -56,7 +56,17 @@ Omitting an action can also change the length of the witness found by the search
 
 Even with three states, ambiguity can require visiting every pair of distinct states. Take another system with allowed starts 0 and 1 and reading zero on every legal step. Action a is legal only at 0 and 1 and sends them to 0 and 2, respectively. Action b is legal only at 0 and 2 and sends them to 1 and 2. Both actions cost zero. Action c is legal only at 1 and 2, leaves each state in place, and costs 0 and 1, respectively. From the two distinct starts, a common nonempty word has to begin with a. The only possible second action is b, and c becomes legal on both sides at the third step. The one- and two-step archives have equal costs from both starts, while the three-step archive gives totals 0 and 1.
 
-Once we allow estimation error, we also have to ask whether the cost difference can accumulate each time the same loop is traversed. A reachable loop that adds a fixed nonzero difference rules out any finite uniform error bound.
+For archives up to a given length, we can compare the total costs compatible with each archive.
+
+::: {.theorem #thm-om-ch17-archive-clock-finite-horizon title="Archive Clock Error Through a Given Length" lean="D5/S3/ObserverMemory/Algorithms/WeightedArchiveClockPrefix.has_visible_archive_decoder_through_iff"}
+Fix a deterministic system, a list of allowed initial states, and nonnegative integers $h$ and $r$. One integer-valued function of the archive estimates the total cost within $r$ on every legal execution from an allowed start of length at most $h$ if and only if, for any two such executions with the same archive, the first total cost minus the second is at most $2r$.
+:::
+
+::: {.proof}
+The same archive receives the same estimate, so the difference between the two totals is at most $2r$. Conversely, fix an archive that occurs. Take any compatible total and subtract $2r$ to get a lower bound for every compatible total. These totals are integers, so they have a least element. Adding $r$ to that minimum gives an estimate within $r$ of every compatible total. The full proof is checked by the Lean kernel.
+:::
+
+To cover archives of every length with one radius, we also have to ask whether the cost difference can accumulate each time the same loop is traversed. A reachable loop that adds a fixed nonzero difference rules out any finite uniform error bound.
 
 ::: {.theorem #thm-om-ch17-weighted-archive-clock-radius title="Uniform Error Criterion for Archive Clocks" lean="D5/S3/ObserverMemory/Algorithms/WeightedArchiveClock.visible_weighted_archive_radius_iff"}
 Use the same deterministic system. Give a list of allowed initial states and a list of length $n$ that includes every state. For a given nonnegative integer $r$, one integer-valued function of the archive estimates the total cost within $r$ on every legal execution from an allowed start if and only if both conditions hold.
