@@ -191,7 +191,7 @@ $$
 Expanding the two squares on the right produces $p_1^2 q_2^2 + q_1^2 p_2^2 + 2p_1 q_1 p_2 q_2$ and $q_1^2 q_2^2 + p_1^2 p_2^2 - 2p_1 q_1 p_2 q_2$. The cross terms $\pm 2p_1 q_1 p_2 q_2$ cancel identically, and the remaining four terms factor as $(p_1^2 + q_1^2)(p_2^2 + q_2^2)$; injectivity of the natural-to-integer embedding transfers the equality directly to `Omega.Nat`. In particular, whenever both input pairs are nonzero, both squared norms are at least $1$, so their product is at least $1$ and the composed pair never vanishes. The full proof is checked by the Lean kernel.
 :::
 
-This single identity turns transcendental angle addition into mental integer arithmetic. Let us verify three concrete cases by hand.
+This single identity turns transcendental angle addition into mental integer arithmetic. Let us verify four concrete cases by hand.
 
 ::: {.example #ex-ch02-hand-calculations title="Pi-Free Angle Addition, Antipodal Round Trips, and Finite Farey Horizons by Hand (NUM)"}
 1. **Euler's arctangent identity by two integer multiplications**: take $[1 : 2]$ ($\operatorname{normSq} = 5$, Cayley point $(3/5, 4/5)$) and $[1 : 3]$ ($\operatorname{normSq} = 10$, Cayley point $(4/5, 3/5)$). Homogeneous circle multiplication yields
@@ -211,6 +211,16 @@ This single identity turns transcendental angle addition into mental integer ari
    with squared norm $2 \times 2 = 4 = 2^2 + 0^2$: two $\frac{1}{2}$ half-steps land squarely on the Future pole $[1 : 0]$ ($\kappa = 0, s = 1$) without ever dividing by zero! Squaring $[1 : 0]$ once more gives $\operatorname{projectiveMul}(1, 0, 1, 0) = (0, -1) \sim [0 : 1]$, closing cleanly back onto Past.
 
 3. **Finite Farey horizon counts**: coupling $\mathbb{QP}^1$ with the precision contract $\varepsilon_{\mathrm{self}} = 1/M$ from [Chapter 1](ch01-axiom-omega-and-cic.md), the horizon $M = 1$ contains exactly the $4$ cardinal anchors $\{[0:1], [1:1], [1:0], [-1:1]\}$, while $M = 2$ contains exactly $8$ coprime points $\{[0:1], [1:2], [1:1], [2:1], [1:0], [-2:1], [-1:1], [-1:2]\}$. In general, writing $\Phi(M) = \sum_{j=1}^M \varphi(j)$ for the totient summatory function, $\mathbb{QP}^1_{\le M}$ contains exactly $4\Phi(M)$ rational points—exactly $184$ points at $M = 12$ (`ARGUED`).
+
+4. **The midpoint threshold with a common denominator.** Fix the state horizon $M=5$ and compare $[3:4]$ with $[4:5]$. The squared normalized dot products against $[0:1]$ and $[1:1]$ give the fidelity pairs $(16/25,49/50)$ and $(25/41,81/82)$. Both readings of a report $(a/d,b/d)$ lie in $[0,1]$ and use one integer denominator $1\le d\le N$. The same closed absolute-error radius bounds all four errors.
+
+   The larger first-coordinate error equals the half-gap $31/2050$ plus the distance to the midpoint $1281/2050$. The fractions $638/1021$ and $643/1029$ bracket that midpoint, with the right endpoint closer. Since $643\cdot1021-638\cdot1029=1$, every $a/d$ strictly between them satisfies
+
+   $$
+   d=1029(1021a-638d)+1021(643d-1029a)\ge2050.
+   $$
+
+   Both terms in parentheses are positive integers. For $1029\le N\le2049$, the best first reading is therefore $643/1029$. With the second reading $1012/1029$, the maximum of the four errors is $638/42189$. At $N=2050$, the mediant equals the first midpoint. The report $(1281/2050,2017/2050)$ gives both midpoints, and the second half-gap $4/1025$ is smaller than the first. At radius $31/2050$, every smaller report cap distinguishes these two states. Cap $2050$ first admits a shared report.
 :::
 
 ::: {.example #ex-ch02-finite-fidelity-radius title="Ambiguous Fidelity Readings in a Finite Farey Horizon (NUM)"}
