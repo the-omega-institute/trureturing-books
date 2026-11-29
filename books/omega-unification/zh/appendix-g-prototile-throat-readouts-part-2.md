@@ -146,3 +146,11 @@ $$\Theta\!\left(\frac{\log(1/\alpha)}{\epsilon^2r^2A^{450}}\right)=\Theta\!\left
 <a id="mirror-arc-qomega-unlabelled-clocks"></a>
 
 **模型 · 观察者只丢掉时钟与路径的对应关系，还能分辨什么？** 两条路径的延迟 $x,y$ 都已校准。每次读数独立重抽接线开关，以固定概率 $p$ 按原顺序接入两钟，否则对调。开关独立于本次制备的高度对、测量设置以及所有先前试验。两种相位分别为 $t(xX-yY)$ 与 $t(yX-xY)$，事后不记录接法。把前八对共轭零点的第二个带符号高度取反，记两端的联合概率表为 $P$，两端边缘均匀。交换时钟等价于转置这张表。因此所有读数都来自 $Q=(P+P^\top)/2+(2p-1)(P-P^\top)/2$。当 $p=1/2$ 时，即使延迟不同，所有 $105$ 个反对称方向都不可辨。在能分开全部有序频率的增益比下，仍能恢复 $120$ 个对称方向。若 $p$ 未校准，存在两张处处为正、边缘完全相同的表，对所有增益给出相同读数。在均匀表上取一个有向三角循环，正向三格各加 $h$、逆向三格各减 $h$。取 $0<h<1/512$，扰动 $h$ 配 $p=1$，与扰动 $2h$ 配 $p=3/4$，读数逐项相同。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427721483)
+
+<a id="mirror-arc-qomega-wiring-posterior-memory"></a>
+
+若观察者能保留本次[时钟接线顺序](#mirror-arc-qomega-unlabelled-clocks)的一条带噪记录，恢复两条路径的次序要付出多少采样成本？[§30.10.1](https://github.com/the-omega-institute/trureturing-books/blob/1c4c98e2703ddbce36dc907ad1c5d8f7c55f7d1a/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md#L13) 讨论观察者保留的路径信息，这里将它具体化为给同一次探测保留接线标签。每发独立、等概率地取接线符号 $O=\pm1$，记录与本发读数配对的标签 $Z$。每次从同一份未知有序联合分布独立抽取高度对。开关与高度对、测量设置及以往全部试验独立。给定开关时，标签只依赖独立的记录噪声，与高度对、增益、测量象限及探测器噪声条件独立。设已标定的 $m(Z)=\mathbb E[O\mid Z]$，并记 $k=\mathbb E[m(Z)^2]$。每次制备均计入成本。
+
+`ARGUED` 在固定测量设置下，以 $s,d$ 分别表示配对律对称、反对称部分的响应。二值读数 $Y$ 满足 $\mathbb E Y=s$ 与 $\mathbb E[m(Z)Y]=kd$。若 $k>0$，用 $m/k$ 对每次读数加权，便可无偏读出次序响应。在满足 $\mathbb E w=0$、$\mathbb E[wm]=1$ 的标签权重中，它的二阶矩最小，为 $1/k$。第一臂可分辨、$A=Hx\ge A_0>0$、$k>0$、$0<(x-y)/x$ 充分小、两端已知边缘在十六个带号高度上均匀，取 $0<\epsilon\le1/1024$、$0<\alpha\le1/4$。此时，以失败概率至多 $\alpha$ 将固定联合分布的全部配对概率同时估到最大绝对误差 $\epsilon$ 的最坏测量次数阶为 $\max(1,B^{-2})\log(1/\alpha)/(k\epsilon^2)$，其中 $B=H|x-y|$。按每发标签条件化，相对熵下界的检验对给出相同的成本阶。$k=0$ 时全部 $105$ 个反对称方向仍不可见。
+
+以自然对数计算互信息 $I=I(O;Z)$。令 $f(v)=[(1+v)\log(1+v)+(1-v)\log(1-v)]/2$，则 $I/\log2\le k\le[f^{-1}(I)]^2$，取 $f$ 在 $[0,1]$ 上的逆。函数 $f(\sqrt u)$ 严格凸，对它分别用端点连线和詹森不等式即得两界。固定互信息时，每次都记录一条可靠度相同的二值标签可使 $k$ 最大。以概率 $I/\log2$ 完整保留接线符号，其余记录擦除标记，则 $k$ 最小。例如半比特给出 $0.5\le k\le 0.6083\ldots$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7427816337)
