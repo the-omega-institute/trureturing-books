@@ -340,6 +340,24 @@ $$
 
 在 $z=1$，弧的整数权为 $1+k$，从两类横向起点到全部 $3840$ 条边的最大最短距离均为 $8$。路径因子随 $z$ 单调不减，因此两类最短路径度量在整个区间均满足 $a\le L_e\le1$，其中 $a=r^{-8}$。在每个四单纯形上，将平方距离矩阵与非对角元皆为 $(1+a)/2$ 的等边矩阵比较，差的绝对行和至多为 $2(1-a)$。将平方距离矩阵乘以 $-1/2$ 并限制到坐标和为零的子空间，所得 Gram 二次型最小特征值至少为 $(5a-3)/4>0$。四条顶点差基的 Gram 行列式还乘以 $5$，故 $\chi_\sigma\ge(5/16)((5a-3)/2)^4>1/16$。因此上述转折容差在形状受限的有限度量域内实际可达。
 
+**三枚四单纯形的有理读数计数（手工推导与精确枚举，`ARGUED / NUM`）。** 取四单纯形 $(0,1,2,4,5)$、$(0,2,3,6,7)$、$(0,3,1,8,9)$。除第一枚内的 $\{0,2\}$ 读作 $r=101/100$ 外，局部平方边长均读作 $1$。将三条共享边 $\{0,1\},\{0,2\},\{0,3\}$ 的平方边长依次定为 $1,x,y$。容差为 $r^{1/3}<T<r$ 时，前向比较因子 $r/x,x/y,y$ 的乘积为 $r$。若三因子均至多为 $T$，各自至少为 $r/T^2>1/T$，反向比较也成立。因此可行域为闭三角形
+
+$$
+r/T^2\le y\le T,\qquad r/T\le x\le Ty.
+$$
+
+将三枚四单纯形的非共享平方边长分别取为 $1,y,1$，即可满足各自的全部有序比较。补全后的平方边长均在 $[1/r,r^2]$ 内。逐单纯形将最大平方边长归一化为 $1$，其边 Gram 矩阵相对等边矩阵 $G_0=(I+J)/2$ 的扰动，绝对行和至多为 $4(1-r^{-3})$。因 $G_0$ 的最小特征值为 $1/2$，归一化 Gram 矩阵正定，且 $\chi_\sigma\ge(5/16)(1-8(1-r^{-3}))^4>1/16$。
+
+写 $x=A/D,y=B/D$。固定 $D$，对 $\lceil rD/T^2\rceil\le B\le\lfloor TD\rfloor$ 的每个整数 $B$ 累加 $\lfloor TB\rfloor-\lceil rD/T\rceil+1$。将所得计数累加到 $D=H$，得到网格三元组的总数 $C(H)$。每对有理数在最小公分母下恰有一个满足 $\gcd(A,B,D)=1$ 的表示，故不同共享边长对的数目为
+
+$$
+P(H)=\sum_{m=1}^{H}\mu(m)\,C(\lfloor H/m\rfloor).
+$$
+
+固定 $T$，每个分母层的计数与缩放三角形的面积相差 $O_T(D)$。每行的边界取整误差至多为 $1$，各行实数宽度单调递增，其求和与积分之差至多为最大行宽。三角形面积为 $(T^3-r)^2/(2T^3)$，故 $C(H)=(T^3-r)^2 H^3/(6T^3)+O_T(H^2)$。莫比乌斯反演中，$\sum_{m\ge1}m^{-2}$ 控制二次误差与分母取整，$\sum_{m>H}m^{-3}\le1/(2H^2)$ 控制尾项。于是 $P(H)=(T^3-r)^2 H^3/(6T^3\zeta(3))+O_T(H^2)$。
+
+在 $T=201/200$ 时，$D<200$ 强制 $B\le D$ 和 $A>D$，因而 $A\le TB<D+1$ 无法成立。在 $D=200$ 首次出现恰好 $3$ 对解。在预算 $H=4096$，$291{,}010$ 个网格三元组给出 $242{,}337$ 对不同的共享平方边长。这个计数以局部平方边长及公分母预算为输入。第 11 章 §11.1 从质量谱、极化权重和固有时截断计算真空量。[第 11 章](ch11-induced-gravity-and-dark-energy.md#sec-ch11-visible-spectrum-gap)
+
 从线性展开进入非微扰路径积分，两道欧氏障碍接踵而至。第一道是**共形模不稳定**：在 $4^4$ 周期格上采用平方边长勒贝格（Lebesgue）测度 $\prod_e dq_e$，只要固定任意总四体积 $V_0 > 0$ 与任一非零实雷吉系数 $\beta$，截断积分 $Z_R = \int_{\max q_e \le R}\delta(V - V_0)e^{\beta S}\prod dq_e$ 可借高瘦乘积底空间无界发散——即使限定在任意窄的局部等体积带并乘上六个零点的固定规范面权也无济于事（[固定体积发散证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-fixed-volume.py)）。在平直背景上，对 $4^4$ 盒的全部 $255$ 个非零动量逐一计算精确整数特征多项式，每个非零动量的海森矩阵惯性指数严格为 **一正、十负、四零**（零动量为五负、十零）：共形变分 $u_{xy} = q_{xy}(\phi_x + \phi_y)$ 在每个非零动量都给出唯一相反符号方向，这正是连续欧氏引力共形模发散的离散再现（[逐动量共形模证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-conformal-mode.py)）。
 
 第二道是**体积约束与反射正性的冲突**：加入逐单纯形无量纲形状约束 $\chi_\sigma = (24 V_\sigma)^2/Q_\sigma^4 \ge 1/16$（其中 $Q_\sigma$ 为单形最大平方边长）与正宇宙学系数 $\Lambda > 0$，可构造能归一、具时间反射正性且平均体积唯一可调的有限格测度。但若试图改为**精确锁定总体积** $V = V_0$，由于两半区体积涨落满足逐构型恒等式 $F(\Theta F) = -(V_+ - V_0/2)^2$，反射正性立即失效——在仅保留两条互为反射可变边、半区体积取 $v_0 < v_1$ 的四构型计数例中精确给出反射期望 **$-1$**，在软有理体积权 $w(V) = [1 + (V - v_0 - v_1)^2/(v_1 - v_0)^2]^{-1}$ 下仍给出 **$-1/3$**（[体积与反射证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-volume-reflection.py)）。由维德（Widder）双边拉普拉斯表示定理，连续总体积权 $w(V)$ 保持时间反射正性当且仅当它是正宇宙学系数的非负指数混合 $\int_{(0,\infty)} e^{-\lambda v}\,\nu(d\lambda)$，固定平均体积时单一指数给出最小方差（$\beta = 0$ 时相对方差 $\ge 1/1920$，见[体积涨落下界](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-volume-fluctuations.py)）。
