@@ -693,6 +693,16 @@ W(q)=\operatorname{Im}\operatorname{tr}(A^2B_q^2AB_q)
 $$
 因此，当 $h=\varepsilon/2$、$\tan(z/2)=\varepsilon/2$、$q=i$，迹读数之差 $W(q)-W(\bar q)=-(432/3125)\varepsilon^3+O(\varepsilon^4)$。这个三次项来自两个轻谱隙和一个倾角因子。在同一路径上，质量基中的 $J$ 为一阶小量。从 $W$ 恢复它需要除以趋零的谱隙乘积。[对易子恒等式](https://doi.org/10.1103/PhysRevLett.55.1039) · [有理 Cayley 坐标的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7244676070)
 
+固定极限质量矩阵对时，带符号 $J$ 的歧义有精确区间。保留孤立的顶投影 $P$ 与简单下型谱的投影 $Q_d,Q_s,Q_b$，令 $p_j=\operatorname{tr}(PQ_j)$。若仅上型轻谱隙闭合，可达的极限值为
+$$
+-\frac{\sqrt{p_dp_sp_b}}2\le J\le\frac{\sqrt{p_dp_sp_b}}2.
+$$
+调整下型基的相位，使顶行是实单位向量 $r=(\sqrt{p_d},\sqrt{p_s},\sqrt{p_b})$。将粲行写成 $x+iy$，其中 $x,y\in r^\perp$。于是 $x\times y=\kappa r$，Gram 恒等式与单位范数给出 $\kappa^2\le1/4$。通用四元组给 $J=-\kappa r_dr_sr_b$。取 $a\times b=r$ 的实正交单位对，再置 $x=\cos t\,a$、$y=\sin t\,b$。补全酉矩阵并沿该基打开轻谱隙，便实现整个区间。证明也容许顶行坐标为零。 [OmegaMath Gram 恒等式](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/QuantumBounds/LagrangeGramIdentity.lean#L17) · [通用四元组](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Quantum/Gauge/CKMFlavorJarlskog4D.lean#L359)
+
+两套轻谱隙都闭合时，固定顶、底投影并写 $c=\sqrt{\operatorname{tr}(PQ_b)}$。相容区间为 $[-c(1-c^2)/4,c(1-c^2)/4]$。转动下型轻质量基，在区间端点实现 $p_d=p_s=(1-c^2)/2$。只有 $c=0$ 或 $c=1$ 时极限唯一，值为零。若再给定全部九个相容的模，则粲行与顶行的三角形边长为 $|V_{cj}||V_{tj}|$，其两倍面积给 $|J|$。面积非零时两个取向给相反符号。
+
+同一界也可只用质量算子表示。取 $G_{ij}=\operatorname{tr}(PB^{i+j})$，$0\le i,j\le2$，谱 Vandermonde 分解给 $\det G=\Delta_B^2p_dp_sp_b$。对易子恒等式给 $|\det[A,B]|\le\Delta_A\sqrt{\det G}$，重根处仍成立。若 $B$ 为简单谱，$\det G=0$ 恰当顶线正交于某条下型本征线。 [OmegaMath 对易子恒等式](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Quantum/Gauge/KobayashiMaskawaJarlskogRigidity.lean#L549)
+
 沿这条路径，两对矩阵在秩一端点重合。记 $B_\pm=B_{\pm i}$。对 $0<\varepsilon\le1/4$，以两部门 Frobenius 范数的平方和开根计距离，并在所有共同酉共轭中取最小值 $d_{\mathrm{orb}}$。距端点越近，轨道距离的首项越精确地由下型轻平面决定。 $d_{\mathrm{orb}}=\sqrt2\,\varepsilon^2+O(\varepsilon^3)$.
 
 恒等对齐的代价为 $\sqrt2\,\varepsilon CS=\sqrt2\,\varepsilon^2+O(\varepsilon^4)$。紧致性保证最小值由某个酉矩阵 $U$ 取得。将残差右乘 $U$，再用 $B_+-B_-=O(\varepsilon^2)$，可得 $[U,A],[U,B_-]=O(\varepsilon^2)$。在各自的质量基中，连接重线和轻平面的矩阵元所乘的谱隙至少为 $1-\varepsilon$，因此 $[U,P_t],[U,P_b]=O(\varepsilon^2)$。前者控制与 $t$ 相连的非对角元，后者控制其余非对角元和对角差 $U_{vv}-U_{tt}$。由 $\varepsilon[U,P_c]=[U,A]-[U,P_t]$，再用 $25[U,P_c]_{nv}=7U_{nv}+12(U_{nn}-U_{vv})$，得 $U_{nn}-U_{vv}=O(\varepsilon)$。酉性允许除去一个整体相位，使 $U=I+O(\varepsilon)$，同时 $U_{sn},U_{ns}=O(\varepsilon^2)$。
