@@ -542,7 +542,7 @@ $P_B(z)=(1+4z)\prod_{p\notin B}(1+pz)\prod_{p\in B}(p+z).$
 
 <a id="mirror-arc-qomega-positive-zero-octant-rule"></a>
 
-**Which positive zeros first allow the observer to restore three orthogonal phase axes?** `MODEL` At base two let $u_i=\cos(\gamma_i\log2)$, ordered by increasing positive zero ordinate.
+**Which positive zeros first allow the observer to restore three orthogonal phase axes?** `MODEL` At base two let $u_i=\cos(\gamma_i\log2)$, ordered by increasing positive zero ordinate. For real-coefficient inputs define $z_i=2^{i\gamma_i}$ and use the real inner product $\langle f,g\rangle=\operatorname{Re}\sum_i w_i f(z_i)\overline{g(z_i)}$. Equivalently, sample $z_i$ and $\overline{z_i}$ with weight $w_i/2$ each in the complex Gram matrix. Its $(j,k)$ entry for the power channels is $\sum_i w_i\cos((j-k)\gamma_i\log 2)$.
 
 `ARGUED` For the channels $1,z,z^2$ to have Gram matrix exactly $I_3$, normalized nonnegative weights must satisfy $\sum_i w_i u_i=0$ and $\sum_i w_i u_i^2=1/2$. Choose ordinates $1,2,6$. On these three distinct nodes degree-two Lagrange interpolation gives $w_i=(1/2+u_ju_k)/[(u_i-u_j)(u_i-u_k)]$, where $j,k$ are the other two node indices.
 
@@ -554,7 +554,7 @@ $P_B(z)=(1+4z)\prod_{p\notin B}(1+pz)\prod_{p\in B}(p+z).$
 
 <a id="mirror-arc-qomega-positive-eight-phase-rule"></a>
 
-**Once eight coefficients can be identified, how soon can all their distances be recovered isometrically?** `MODEL` Fix base two, retain complex amplitude readings and use normalized nonnegative sampling weights.
+**Once eight coefficients can be identified, how soon can all their distances be recovered isometrically?** `MODEL` Fix base two, retain complex amplitude readings and use normalized nonnegative sampling weights. The coefficients are real. Compute their Gram matrix using the real part of the weighted inner product on the measured amplitudes, equivalently by assigning half of each weight to each member of the conjugate pair.
 
 `ARGUED` For the channels $1,z,\ldots,z^7$ to have Gram matrix $I_8$, their first seven cosine moments must vanish; these conditions also suffice.
 
@@ -564,7 +564,7 @@ $P_B(z)=(1+4z)\prod_{p\notin B}(1+pz)\prod_{p\in B}(p+z).$
 
 <a id="mirror-arc-qomega-positive-sixtyfour-rule"></a>
 
-**Increase the input to 64 independent real amplitudes.** `MODEL` Encode channel $j$ by $z^j$, $0\le j<64$, and read complex amplitudes at conjugate zero phases.
+**Increase the input to 64 independent real amplitudes.** `MODEL` Encode channel $j$ by $z^j$, $0\le j<64$, and read complex amplitudes at conjugate zero phases. Assign half of a positive ordinate’s weight to each conjugate phase. The resulting Gram entry for channels $j,k$ is the weighted cosine moment of order $|j-k|$.
 
 `CERT` At base two the first 32 positive ordinates identify every input. If one normalized nonnegative weight rule must preserve all input dot products exactly, the earliest available prefix ends at the 301st positive ordinate. For the upper bound, select 64 nodes in this prefix and solve for the cosine moments of orders zero through 63. An interval solve at the published ordinate errors certifies strictly positive weights. For the lower bound, the published integer coefficients give a cosine polynomial with zero constant term whose value exceeds 9985 on each of the first 300 nodes.
 
