@@ -387,6 +387,27 @@ $$
 with $\lfloor25D\epsilon_N\rfloor$. The first passing $D$ values are $19$ and $63$. At the cubic threshold $D=19$, the passing vectors $V$ are $(-1,0,-6)$, $(1,6,0)$, $(-1,-6,0)$, and $(1,0,-6)$. At the quartic threshold $D=63$, only $(-10,0,5)$ passes.
 :::
 
+::: {.example #ex-ch08-seventh-order-midpoint-fidelity title="Equal leg fidelities at the seventh-order midpoint tolerance"}
+**Written reduction and exhaustive integer calculation (ARGUED / NUM).** Use the midpoint $P$ and truncation polynomial $J_N$ of [@ex-ch08-quaternion-truncation-denominator]. The finite remainder gives the seventh-order tolerance $\epsilon_7=\lVert J_7-P\rVert_\infty=2401/72900$, attained at the scalar coordinate. Choose distinct rational unit quaternions $z,w$ with $zw=P^2$, keeping each coordinate of each factor within $\epsilon_7$ of the corresponding coordinate of $P$. The least positive integer clearing all eight coordinate denominators is $16125$. If the legs from $1$ to $w$ and from $w$ to $zw$ must also have equal projective fidelity, the least shared denominator rises to $26675$. Exactly one ordered pair attains each minimum.
+
+Write $X=25P=(11,b)$ with $b=(18,12,6)$ and let $R=\bar Pz=(D-s,V)/D$ be in lowest terms. The two factor numerators over the shared denominator $25D$ are $X(D-s,V)$ and $(D-s,-V)X$, respectively. The table gives the relative coordinates of the two minimizers and the maximum error of each factor.
+
+| Conditions | $D$ | $s$ | $V$ | Error of $z$ | Error of $w$ |
+| :--- | ---: | ---: | :--- | ---: | ---: |
+| Coordinate tolerance | $645$ | $1$ | $(16,3,32)$ | $527/16125$ | $7/215$ |
+| Also equal fidelity | $1067$ | $1$ | $(14,1,-44)$ | $35/1067$ | $853/26675$ |
+
+Right multiplication by a unit quaternion preserves inner products, so the two leg fidelities are the squares of the scalar coordinates of $w$ and $z$. Their scalar numerators over $25D$ are $11(D-s)\pm b\cdot V$. The tolerance implies $s\le 2D\epsilon_7^2<D$, so the squares agree exactly when $b\cdot V=0$. At the equal-fidelity minimum, both fidelities are $1136356/5880625$.
+
+To certify minimality, the second row gives a feasible bound $D\le1067$. For each $1\le D\le1067$ and $1\le s\le\lfloor 2D\epsilon_7^2\rfloor$, enumerate the integer vectors with $\lVert V\rVert_2^2=s(2D-s)$ and $\gcd(D,s,V_1,V_2,V_3)=1$. The largest coordinate error over both factors is $C_s(V)/(25D)$, where
+
+$$
+C_s(V)=\max\Bigl\{11s+\lvert b\cdot V\rvert,\ \max_{1\le j\le3}\bigl(\lvert(b\times V)_j-sb_j\rvert+11\lvert V_j\rvert\bigr)\Bigr\}.
+$$
+
+In increasing order of $D$, the first test of $2916C_s(V)\le2401D$ that succeeds has the single solution shown in the first row. With $b\cdot V=0$ added, the first success has the single solution shown in the second row.
+:::
+
 ::: {.example #ex-ch08-midpoint-denominator-endpoint title="Least shared denominator at the quaternion midpoint within one thousandth"}
 Take the midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit]. Choose distinct rational unit quaternions $z,w$ with $zw=P^2$, and require each coordinate of either factor to differ from its counterpart in $P$ by at most $1/1000$. The least positive integer that clears all eight coordinates is $17428025$. Exactly one ordered pair attains it.
 
