@@ -887,6 +887,8 @@ $$
 
 在 $0\le a\le0.05$ 上，前面的时钟试探向量给出最小本征值小于 $0.000535$，对条件化时钟和 RH 全谱时钟都成立。事实上，距离 $d>0$ 处的未归一化权重 $a^2/(a^2+d^2)$ 随宽度增加，中心权重为 $1$，每个未计入的时钟向量的范数平方为 $3$。因此没有宽度能同时满足**目录条件化的**四个味窗口与示例时钟下限 $0.001$。目录计算只用列出的零点纵坐标；把时钟界推广到全部正负高度时使用了 RH 归一化。将味测量限制在目录上是物理选择。
 
+若只取跃迁 $|V_{ub}|^2$，全谱制备在 $a=0.08$ 处可以同时通过两项检验。把固定的壳层局域作用延伸到从 $7335$ 到 $15527$ 号的全部 $8193$ 个正零点。在其余每个正负高度，容许任意保持单位径向量 $p=(1,5,29)^T/\sqrt{867}$ 不变的酉矩阵。将第一和第三坐标方向分别向 $p$ 及其正交平面投影，可得 $|V_{ub}|\le (29+\sqrt{866\cdot26})/867$。剩余泊松质量小于 $0.000004294$。即使把所有剩余跃迁都取到各自的径向上界，全谱平均仍落在 $1.40187\times10^{-5}$ 和 $1.42020\times10^{-5}$ 之间，处于味窗口的平方范围内。按 RH 全谱归一化后，已计算的时钟矩阵减去 $0.001I$ 的三个顺序主子式皆为正。每个未计入的时钟贡献也为正半定，故每个归一化时钟组合都超过同一下限。这个共同见证使用了单个味观测量、固定作用的扩展范围及其余高度上的径向保持条件。
+
 ### 3.4.2 第 $8236$ 枚与第 $8359$ 枚如何跨入三物理窗口筛选
 
 把单窗统计升级为[第二卷](ch04-gauge-crossings-and-monotone-barriers.md)–[第四卷](ch10-regge-gravity-and-spin2.md)共同使用的**三物理窗口筛选**——同时要求（i）五种规范荷各留恰好三个轻模、（ii）两圈尖阈值强耦合落入 $0.117 < \alpha_s(M_Z) < 0.119$、（iii）四层一圈曲率比相对目标误差低于 $0.2\%$——逐枚编号穷举揭示出另一幕极具戏剧性的图景（`CERT / MODEL`，复算脚本 [`ch39-first-three-mode-observables.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-first-three-mode-observables.py) 与 [`ch39-neutral-site-variance-gap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-neutral-site-variance-gap.py)）：
