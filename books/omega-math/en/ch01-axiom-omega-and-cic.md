@@ -244,6 +244,17 @@ $$
 Exchanging $x,y$ and $w,v$ simultaneously reverses the sign of $d$, so take $a\ge b$. First omit $v$. Split the four weights into their symmetric and antisymmetric parts under the simultaneous exchange of $x,z$ and $y,w$. This gives two binary quadratic forms whose determinant bounds yield the three cases. Conversely, in each case one can choose rational four-point readings with $c=0$ and $b<1$. To give the fifth point readings $a,t$ against $y,z$, take its projection onto their span with coefficients $(a-bt)/(1-b^2)$ and $(t-ba)/(1-b^2)$. The four-point form guarantees that the slack needed to bring the fifth diagonal entry up to $1$ is nonnegative. The full proof is checked by the Lean kernel.
 :::
 
+**Prescribing all four readings of a fifth point (hand derivation).** The projection above prescribes two readings. Suppose instead that the first four points have a fixed symmetric rational positive semidefinite table $G$ and all four readings $b\in(\mathbb Q\cap[0,1])^4$ of a fifth point are given. If $Gu=b$ has a rational solution, the five-point form at weights $(x,h)$ equals
+
+$$
+x^{\mathsf T}Gx+2h b^{\mathsf T}x+h^2
+=(x+hu)^{\mathsf T}G(x+hu)+(1-b^{\mathsf T}u)h^2.
+$$
+
+The extension exists exactly when $b^{\mathsf T}u\le 1$. Taking $x=-u$ and $h=1$ gives necessity. The difference $v$ of two solutions satisfies $Gv=0$, so symmetry gives $b^{\mathsf T}v=u^{\mathsf T}Gv=0$ and the bound is independent of the solution. If the system is inconsistent, rational row elimination gives a row combination $v^{\mathsf T}G=0$ with $b^{\mathsf T}v\ne0$. At weights $(v,-b^{\mathsf T}v)$ the five-point form is $-(b^{\mathsf T}v)^2<0$.
+
+Pair sums can conceal the constraint even when all mutual readings of the first four points are zero. Take $G=I_4$ and group consecutive points into pairs. The vectors $(1/2,1/2,1/2,1/2)^{\mathsf T}$ and $(1,0,1/2,1/2)^{\mathsf T}$ have both pair sums equal to $1$. Here $b^{\mathsf T}u=b^{\mathsf T}b$ is $1$ for the first vector and $3/2$ for the second, whose weights $(-b,1)$ give $-1/2$. If the first pair has mutual reading $1$, the null direction $(1,-1,0,0)^{\mathsf T}$ also requires equal fifth-point readings against that pair, even when their sum is fixed.
+
 Start with the two differences $p=e_0-e_1$ and $r=e_2-e_3$. For any four-point table $G$, assigning opposite weights within each pair gives the vector $up+vr$. Its quadratic form retains three coefficients, $a=p^{\mathsf T}Gp$, $b=p^{\mathsf T}Gr+r^{\mathsf T}Gp$ and $c=r^{\mathsf T}Gr$. Even for a nonsymmetric table, adding both mixed readings gives the coefficient of $uv$.
 
 ::: {.theorem #thm-ch01-binary-difference-discriminant title="A positive leading coefficient and a nonpositive discriminant" lean="D5/S3/Geometry/AlgebraicBoundary/TauCeti/Algebra/QuadraticDiscriminant.nonneg_of_discrim_le_zero"}

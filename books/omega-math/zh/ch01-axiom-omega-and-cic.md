@@ -244,6 +244,17 @@ $$
 同时交换 $x,y$ 和 $w,v$ 可将 $d$ 变号，故只需考虑 $a\ge b$。先删去 $v$。把前四点的权重按同时交换 $x,z$ 和 $y,w$ 分为对称与反对称两部分，得到两个二元二次型。它们的行列式约束给出分段上界。反过来，各段都可选取有理的四点读数，使 $c=0$、$b<1$。让第五点在 $y,z$ 上的投影分别给出所需读数 $a,t$。取投影系数 $(a-bt)/(1-b^2)$ 和 $(t-ba)/(1-b^2)$，四点二次型保证把第五个对角元补到 $1$ 所需的余量非负。完整证明由 Lean 内核检查。
 :::
 
+**给定第五点的四项读数（手工推导）。** 上面的投影计算只指定了两项读数。若前四点的对称有理半正定表 $G$ 已定，第五点对它们的读数 $b\in(\mathbb Q\cap[0,1])^4$ 也全部给定，就要检验整个向量。若 $Gu=b$ 有有理解，五点二次型在权重 $(x,h)$ 下等于
+
+$$
+x^{\mathsf T}Gx+2h b^{\mathsf T}x+h^2
+=(x+hu)^{\mathsf T}G(x+hu)+(1-b^{\mathsf T}u)h^2.
+$$
+
+因此恰在 $b^{\mathsf T}u\le 1$ 时可补出第五点。取 $x=-u$、$h=1$ 即可检验必要性。两个解的差 $v$ 满足 $Gv=0$，由对称性得 $b^{\mathsf T}v=u^{\mathsf T}Gv=0$，所以判据与选取哪个解无关。若方程无解，有理行消元会给出一个行组合 $v^{\mathsf T}G=0$，而 $b^{\mathsf T}v\ne0$。取权重 $(v,-b^{\mathsf T}v)$，五点二次型为 $-(b^{\mathsf T}v)^2<0$。
+
+即使前四点两两读数为零，仅保留每对读数之和也会漏掉约束。取 $G=I_4$，把前四点分成前后两对。向量 $(1/2,1/2,1/2,1/2)^{\mathsf T}$ 与 $(1,0,1/2,1/2)^{\mathsf T}$ 的两对读数和都是 $1$，但 $b^{\mathsf T}u=b^{\mathsf T}b$ 分别为 $1$ 和 $3/2$，后者在权重 $(-b,1)$ 下给出 $-1/2$。若第一对的互读为 $1$，零方向 $(1,-1,0,0)^{\mathsf T}$ 还要求第五点对这两点的读数相等，即使两项之和固定。
+
 先只看两对点的差分。设 $p=e_0-e_1$、$r=e_2-e_3$。对任意四点表 $G$，给两对点分配相反的权重，所得向量就是 $up+vr$。其二次型只保留三个系数：$a=p^{\mathsf T}Gp$、$b=p^{\mathsf T}Gr+r^{\mathsf T}Gp$、$c=r^{\mathsf T}Gr$。表若不对称，混合项仍须把两个方向的读数相加。
 
 ::: {.theorem #thm-ch01-binary-difference-discriminant title="正首项与非正判别式" lean="D5/S3/Geometry/AlgebraicBoundary/TauCeti/Algebra/QuadraticDiscriminant.nonneg_of_discrim_le_zero"}
