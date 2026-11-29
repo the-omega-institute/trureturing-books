@@ -886,6 +886,19 @@ $$
 
 任意满足 $\theta\in[3,4]\sqrt{D_0\varepsilon}$ 的纵坐标都保证两条路径各自的读数被接受，因为真终端亏损从 $(9/2)D_0\varepsilon+O_{D_0}(\varepsilon^2)$ 到 $8D_0\varepsilon+O_{D_0}(\varepsilon^2)$。该区间的概率为 $\asymp\log H_\varepsilon/H_\varepsilon$，由两个渐近于 $H_\varepsilon$ 不同正倍数的端点相减泊松尾数即得。一次抽样满足 $\theta>\pi/2$ 的概率为 $O(L^2\log(1/L))$。在 $O_\eta(H_\varepsilon/\log H_\varepsilon)$ 次抽样中，出现此事件的概率为 $o(1)$。当 $H_\varepsilon\le L^{-1}$ 时，乘积为 $O(L\log(1/L))$，而 $H_\varepsilon>L^{-1}$ 时为 $O(\sqrt{\varepsilon})$。取充分大的试验次数系数，至少出现一次保证接受的试验的概率不低于 $1-\eta/2$。使用第一次接受的读数，并把混叠计入余下的失败额度。上界的每次抽样只需两个记录时刻的读数。
 
+<a id="mirror-arc-qomega-spectrum-independent-curvature"></a>
+
+**模型 · 换一张零点高度表，还能辨认同一处曲率吗？** 对[六方向短程实验](#mirror-arc-qomega-octarcon-six-curvature-directions)，各方向沿用同一谱律和公共增益，在两条等长路径内共用同一带号纵坐标。记实测相位亏损为 $d_v(L)=\mathbb E[1-\cos(\kappa\gamma(C_2-C_3))]$，并令 $Q(v)=|dN_p(v)|^2$。取一参考方向 $w$。书中宽度 $1/2$ 的全谱泊松律在小时延 $s$ 下有亏损 $s\log(1/s)/(4Z)$ 的首项；任意固定、具有有限非零二阶矩的高度律则有首项 $s^2\mathbb E[\gamma^2]/2$，由 $1-\cos y\le y^2/2$ 和支配收敛得到。由于路径时延与 $L^4$ 成正比，把路径加长一倍，亏损比 $d_w(2L)/d_w(L)$ 分别趋于 $16$ 和 $256$。
+
+在这两种实验中，可取 $\alpha=\log(\lim d_w(2L)/d_w(L))/\log16$，再计算
+
+$$
+\frac{Q(v)}{Q(w)}=\frac{\beta_w}{\beta_v}
+\left(\lim_{L\to0}\frac{d_v(L)}{d_w(L)}\right)^{1/\alpha}.
+$$
+
+对六个方向的比值作极化，最小特征直线仍给出子午轴，最大、最小特征值之比仍等于 $K_t/2$。有限谱甚至可以只用一个未知的非零绝对高度。若高度单位也未知，同时将高度乘以 $c>0$、将增益除以 $c$ 保留所有读数，因而只凭这组观测能确定二者的乘积尺度。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426460758)
+
 ## 闭合误差转动标架所需的累计角长 {#ou-closed-error-exact-holonomy}
 
 `ARGUED` 考虑已输运门误差的连续旋转模型。以 $u(t)$ 表示实验室角扰动，$R'(t)=[u(t)]_\times R(t)$，$R(0)=I$。要求一阶抵消 $\int_0^1u(t)\,dt=0$，累计角长记为 $L=\int_0^1|u(t)|\,dt$。给定末端主转角 $0<\phi\le\pi$，最短累计角长为
@@ -928,3 +941,5 @@ $$
 两项的差为 $12\pi(\psi_L+\psi_R-2\pi)$。能恢复两侧射影旋转的报告允许各侧独立换号，因此分别用两主角 $\min(\psi_i,2\pi-\psi_i)$。在同一射影报告里，两个相反带符号动作的共同 Frobenius 预算至少是 $\pi\sqrt5$。可为一项动作选两角都至多为 $\pi$ 的提升，另一项则必有一角至少为 $\pi$。提升为 $(i,1)$ 与 $(-i,1)$ 的动作达到该界。对恒等射影报告，带符号动作 $-I$ 的代价为 $2\pi\sqrt3$。若指定双侧提升 $(-1,-1)$，代价为 $2\pi\sqrt6$，所得 $\mathrm{SO}(4)$ 动作回到 $I$。
 
 对算子范数，可以分别共轭两侧以对齐轴，此时两个正交平面的转速大小是 $||u|-|v||/2$ 与 $(|u|+|v|)/2$。给定带符号提升的最短代价为 $[\sqrt{f(\psi_L)}+\sqrt{f(\psi_R)}]/2$。相应的三项符号门槛是 $\pi\sqrt5/2$、$\pi\sqrt3$、$2\pi\sqrt3$。这些长度使用两侧独立控制的角误差与能同时恢复两侧射影旋转的读数。[迹恒等式、范数与符号复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299639771)
+
+## 由等输运路径读出曲率

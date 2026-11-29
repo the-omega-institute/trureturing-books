@@ -886,6 +886,19 @@ For sufficiency let $C_T$ be the common terminal clock and $r_i=C_i(sL)/C_T$ the
 
 Every ordinate with $\theta\in[3,4]\sqrt{D_0\varepsilon}$ guarantees acceptance for either path, since the true terminal deficit is between $(9/2)D_0\varepsilon+O_{D_0}(\varepsilon^2)$ and $8D_0\varepsilon+O_{D_0}(\varepsilon^2)$. Its probability is $\asymp\log H_\varepsilon/H_\varepsilon$ by subtracting Poisson tails at positive multiples of $H_\varepsilon$, whose normalized endpoints tend to distinct constants. A draw with $\theta>\pi/2$ has probability $O(L^2\log(1/L))$. Over $O_\eta(H_\varepsilon/\log H_\varepsilon)$ draws this latter probability is $o(1)$. Indeed for $H_\varepsilon\le L^{-1}$ the product is $O(L\log(1/L))$, and for $H_\varepsilon>L^{-1}$ it is $O(\sqrt\varepsilon)$. With a sufficiently large constant in the trial count, a guaranteed accepted draw occurs with probability at least $1-\eta/2$. Use the first accepted draw and charge aliased draws to the remaining failure allowance. The upper procedure needs two time-addressed readings per draw.
 
+<a id="mirror-arc-qomega-spectrum-independent-curvature"></a>
+
+**MODEL · Does a change of zero spectrum change the inferred curvature?** In the [six-direction experiment](#mirror-arc-qomega-octarcon-six-curvature-directions), use one fixed spectral law and gain across directions and the same signed ordinate in both equal-length routes. Write the measured deficit as $d_v(L)=\mathbb E[1-\cos(\kappa\gamma(C_2-C_3))]$ and put $Q(v)=|dN_p(v)|^2$. Fix a reference direction $w$. The book's full Poisson law at width $1/2$ gives a leading deficit $s\log(1/s)/(4Z)$ at small positive delay $s$. Any fixed height law with a finite, positive second moment gives the leading term $s^2\mathbb E[\gamma^2]/2$ by dominated convergence using $1-\cos y\le y^2/2$. Since the path delay scales as $L^4$, doubling the route length makes $d_w(2L)/d_w(L)$ tend to $16$ in the full Poisson experiment and $256$ in the finite-moment experiment.
+
+For these two designs set $\alpha=\log(\lim d_w(2L)/d_w(L))/\log16$. The directional ratios are
+
+$$
+\frac{Q(v)}{Q(w)}=\frac{\beta_w}{\beta_v}
+\left(\lim_{L\to0}\frac{d_v(L)}{d_w(L)}\right)^{1/\alpha}.
+$$
+
+Polarize the six ratios. The lowest eigenline still identifies the meridian and the ratio of the largest to the smallest eigenvalue still equals $K_t/2$. A finite spectrum can even consist of one unknown nonzero absolute height. When the ordinate scale is unknown, multiplying all heights by $c>0$ and dividing the gain by $c$ preserves every reading, leaving only their combined scale observable. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426460758)
+
 ## The length needed for a closed error to rotate the frame {#ou-closed-error-exact-holonomy}
 
 `ARGUED` Consider the continuous rotation model for transported gate errors. Let $u(t)$ be the laboratory angular perturbation and $R'(t)=[u(t)]_\times R(t)$, with $R(0)=I$. Impose first-order cancellation $\int_0^1 u(t)\,dt=0$. Write $L=\int_0^1|u(t)|\,dt$ for the accumulated angle. For any prescribed terminal principal angle $0<\phi\le\pi$, the least possible $L$ is
@@ -928,3 +941,5 @@ $$
 as the squared cost. The two entries differ by $12\pi(\psi_L+\psi_R-2\pi)$. A report recovering both projective factors allows independent sign changes and instead uses the two principal angles $\min(\psi_i,2\pi-\psi_i)$. For any such report, the two opposite signed actions have common Frobenius budget at least $\pi\sqrt5$. One action has a lift with both angles at most $\pi$, and the other must use an angle at least $\pi$ in one factor. The actions with lifts $(i,1)$ and $(-i,1)$ attain the bound. For the projective identity, reaching the signed action $-I$ costs $2\pi\sqrt3$. Prescribing the double lift $(-1,-1)$ costs $2\pi\sqrt6$ and returns to $I$ in $\mathrm{SO}(4)$.
 
 Using the operator norm, independent conjugations align the two axes. The two orthogonal planes then rotate at rates $||u|-|v||/2$ and $(|u|+|v|)/2$ in magnitude. The minimum cost of the signed lift is $[\sqrt{f(\psi_L)}+\sqrt{f(\psi_R)}]/2$. The corresponding three sign thresholds are $\pi\sqrt5/2$, $\pi\sqrt3$, and $2\pi\sqrt3$. These costs use independently controllable angular errors and the observation contract that recovers both projective factors. [Trace, norm, and sign checks](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299639771)
+
+## Curvature readings from matched paths
