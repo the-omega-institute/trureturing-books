@@ -224,6 +224,19 @@ The unique unordered optimal pair is $PC(1/q),PC(-1/q)$. The table gives three e
 For a direct derivation, $\varepsilon_N\le16/145<20/29$ puts both factors in the first quadrant. Unit norm and exact product let us order them as $PC(u),PC(-u)$, with reduced $u=p/k\in(0,1)$. Write $C(u)=(R+iS)/D$ as a primitive integer triple. Coprimality gives an odd $D=(k^2+p^2)/g$, where $g=2$ if both $p,k$ are odd and $g=1$ otherwise. The imaginary part of $P^2$ forces every shared denominator to be $29m$. Integrality of the coordinates of $29m(z+w)$ and $29m(z-w)$ gives $D\mid2mR$ and $D\mid2mS$, hence $D\mid m$. Thus this pair's least shared denominator is $29D$.
 
 The largest of the four coordinate errors is $E(u)=(40u^2+42u)/(29(1+u^2))$, which increases strictly for $0<u<1$. The displayed inequality gives $E(1/q)\le\varepsilon_N$, and $q\ge15$. The previous odd integer $q-2$ misses the tolerance, so every feasible parameter satisfies $p/k<1/(q-2)$. For $p\ge2$ this implies $D>2((q-2)^2+1)>(q^2+1)/2$. For $p=1$ and even $k$, we have $D\ge(q-1)^2+1>(q^2+1)/2$. For $p=1$ and odd $k$, we have $k\ge q$, with equality of denominators exactly at $k=q$.
+
+The truncation error also supplies a tolerance for quaternions. Take $\sigma=(1/2,1/3,1/6)$ from [@ex-ch07-midpoint-drift-audit] and put $r=\|\sigma\|_2^2=7/18$. Expand the Cayley formula along $t\sigma$ through degree fourteen, then evaluate at $t=1$. The scalar and vector parts are $1+2\sum_{k=1}^7(-r)^k$ and $2\sigma\sum_{k=0}^6(-r)^k$. Subtracting the exact midpoint $P=(11,18,12,6)/25$ gives the finite geometric remainder $(2r,-2\sigma)(-r)^7/(1+r)$, with largest coordinate error $\varepsilon=823543/850305600$.
+
+Choose a rational unit quaternion $R$ so that $(PR,\bar RP)$ and $(P\bar R,RP)$ each have two distinct factors and every factor differs from $P$ by at most $\varepsilon$ in each coordinate. Both ordered products equal $P^2$. Exact enumeration gives the least common clearing denominator $18609075$ for the four factors, attained only at $R=(744362,\pm(535,152,1086))/744363$, with one sign for the whole vector part. For the positive representative, the two pairs have maximum coordinate errors $18022/18609075$ and $18023/18609075$, respectively.
+
+To reproduce the endpoint, write $25P=X=(11,b)$ with $b=(18,12,6)$ and write $R=T/D=(D-s,V)/D$ in primitive form. Each pair has least common clearing denominator $25D$. If a prime $\ell\ne5$ divides $25D$ and every coordinate of the numerators $XT,\bar TX$, then $\bar X(XT)=625T$ forces $\ell$ to divide $D$ and every coordinate of $T$. The prime $5$ gives the same contradiction by $XT+\overline{\bar TX}=22T$ and $\|T\|_2^2=D^2$. Applying the argument to $\bar T$ handles the other pair.
+
+Distinct factors imply $s>0$. The distance identity $\|PR-P\|_2^2=2s/D\le4\varepsilon^2$ forces the integer $s$ to equal $1$ under the denominator cap $20000000$, with $533025\le D\le800000$. Scan integer vectors $V$ of odd squared norm, taking $D=(\|V\|_2^2+1)/2$ and keeping the representative of each $\{V,-V\}$ whose first nonzero coordinate is positive. Taking the maximum over both orientations adds the absolute values of the scalar dot product and the vector cross-product terms to the corresponding coordinate offsets. The two signs meet the tolerance exactly when
+$$
+M(V)=\max\left\{11+|b\cdot V|,\ \max_{1\le j\le3}\bigl(|(b\times V)_j|+|b_j|+11|V_j|\bigr)\right\}
+\le25D\varepsilon.
+$$
+The bound $M(V)\le19370$ restricts the integer interval for the last coordinate. Exact testing of the displayed inequality leaves $307983$ sign pairs, with only the displayed pair at the least denominator.
 :::
 
 ::: {.example #ex-ch08-cayley-primitive-shared-denominator title="Least shared denominator at a primitive rational circle point"}

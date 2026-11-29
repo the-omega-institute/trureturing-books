@@ -357,6 +357,20 @@ $$
 The $1091$ nontrivial squared singular values of $B$ all satisfy $\sigma_i^2<19$. The corresponding adjacency eigenvalues have magnitude less than $\sqrt{19}<2\sqrt5$.
 :::
 
+::: {.example #ex-ch15-hecke-window-order-176 title="Tree Moments Force an Eigenvalue Inside the Window"}
+Every finite six-regular bipartite graph of girth at least $178$ has an adjacency eigenvalue in $(11/40,111/250)$ and one in its reflection. Both intervals lie inside the radius-$1/8$ Hecke windows and avoid the six conjugate roots of [@ex-ch15-hecke-window-conjugates]. Indeed, the cubic $q(y)=y^3-5y^2+6y-1$ has opposite signs at the endpoints of $(12321/62500,441/1600)$, $(1,2)$, and $(3,4)$. These intervals account for all its roots.
+
+Let $t_j$ count the length-$2j$ root returns on the six-regular tree and put $L(y^j)=t_j$. On the squared variable $y=x^2$, use the weight $w(y)=(1600y-121)(62500y-12321)$. The first $43$ leading principal minors of $[L(wy^{i+j})]_{0\le i,j\le43}$ are positive and the $44$th is negative (exact integer computation, NUM). To reproduce the calculation, start at $t_0=1$ and decompose at the first return to obtain, for $k\ge1$,
+
+$$
+t_k=\sum_{j=1}^k \frac{6\cdot 5^{j-1}}{j}\binom{2j-2}{j-1}t_{k-j}.
+$$
+
+Between its first and last steps, a first-return walk follows a Dyck path of semilength $j-1$. The first outward step has $6$ choices and each later outward step has $5$. Fraction-free elimination gives the minor signs. The negative minor gives a polynomial $s$ of degree $43$ with $L(ws^2)<0$. Thus the degree-$176$ polynomial $w(x^2)s(x^2)^2$ has a negative tree expectation and is nonnegative outside the two reflected open intervals.
+
+Any graph walk of length at most $176$ that closes reduces to the empty walk by cancelling immediate reversals. A nonempty reduced closed walk would contain a cycle no longer than the walk. The lifts to the covering tree are therefore closed, and the normalized adjacency trace agrees with the tree moments to the required order. The negative expectation forces spectral mass in the union of the two intervals and bipartite symmetry gives an eigenvalue in each. The certificate uses only the matching moments and reflection symmetry.
+:::
+
 ::: {.example #ex-ch15-hecke-window-moment-lifting title="Finite Tree Moments and a Hecke Spectral Window"}
 The free group in Chapter 14 has three free generators. Its Cayley graph with these generators and their inverses as edge labels is a six-regular tree. Let $t_j$ count root return walks of length $2j$ on that tree. A six-regular bipartite graph of girth at least $108$ has the same normalized adjacency moments as the tree through order $106$. Consider the closed radius-$1/8$ window about the spherical shell eigenvalue $-2/5$. Those moments, together with the Ramanujan band and mass $1/N$ at each of $\pm6$, allow a window with mass only $8/N$.
 
