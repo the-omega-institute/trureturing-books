@@ -10864,6 +10864,122 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "taiji-clifford-hopf-hexagram-fractran-sandbox",
+      "code": "OMEGA//TAIJI-64",
+      "title": "OMEGA//TAIJI-64 · 三维真太极克利福德—霍普夫流形、零 π S 弧与 64 卦双侧旋子 Ω-FRACTRAN 沙盘",
+      "title_en": "OMEGA//TAIJI-64 · Three-Dimensional True Taiji on the Clifford–Hopf Manifold, the Pi-Free S-Arc & 64 Bilateral Hexagram Rotors in Ω-FRACTRAN Lab",
+      "summary": "在同一个 S³ 上看克利福德环面怎样分出双环体、霍普夫脊线怎样互锁，再比较 S 弧与外半圆的匀速跑者。用八卦核对 64 个双侧旋子的分层，再翻动六素数寄存器，追踪四个胡尔维茨旋子门。",
+      "summary_en": "See how the Clifford torus splits S³ into two solid tori and how the Hopf spines link, then compare steady runners on the S-arc and the outer semicircle. Use the eight trigrams to count the strata of the 64 bilateral rotors, then flip lines in the six-prime register and trace the four Hurwitz rotor gates.",
+      "path": "taiji-clifford-hopf-hexagram-fractran-sandbox/",
+      "thumbnail": "taiji-clifford-hopf-hexagram-fractran-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-11-30",
+      "chapter": "ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates",
+      "section": "38.18",
+      "presets": [
+        "clifford-torus-dual-solid-tori-split",
+        "hopf-linked-spines-and-fisheye-slice",
+        "pi-free-s-arc-constant-rate-divider",
+        "eight-trigrams-and-sixty-four-bilateral-rotors",
+        "six-prime-primorial-and-four-gate-omega-fractran"
+      ],
+      "preset_titles": {
+        "clifford-torus-dual-solid-tori-split": {
+          "zh": "1/2 克利福德环面把 S³ 分成两个实心环体",
+          "en": "The 1/2 Clifford torus splits S³ into two solid tori"
+        },
+        "hopf-linked-spines-and-fisheye-slice": {
+          "zh": "互锁的两根脊线与翻动的切片圆盘",
+          "en": "The linked spines and the turning slice disc"
+        },
+        "pi-free-s-arc-constant-rate-divider": {
+          "zh": "无 π 的 S 弧：两名匀速跑者同时到达",
+          "en": "The pi-free S-arc: two steady runners arrive together"
+        },
+        "eight-trigrams-and-sixty-four-bilateral-rotors": {
+          "zh": "八卦与 64 个双侧旋子",
+          "en": "Eight trigrams and 64 bilateral rotors"
+        },
+        "six-prime-primorial-and-four-gate-omega-fractran": {
+          "zh": "六素数寄存器与四门 Ω-FRACTRAN",
+          "en": "The six-prime register and four-gate Ω-FRACTRAN"
+        }
+      },
+      "tags": [
+        "克利福德环面",
+        "霍普夫互锁",
+        "无 π 的 S 弧",
+        "双侧旋子",
+        "Ω-FRACTRAN"
+      ],
+      "tags_en": [
+        "Clifford torus",
+        "Hopf link",
+        "Pi-free S-arc",
+        "Bilateral rotors",
+        "Ω-FRACTRAN"
+      ],
+      "theory": [
+        {
+          "label": "§38.18 · 三维真太极克利福德—霍普夫流形、零 π S 弧恒定速率律与 64 卦双侧旋子 Ω-FRACTRAN 极简门编码",
+          "label_en": "§38.18 · The Three-Dimensional True Taiji Clifford–Hopf Manifold, Pi-Free Constant-Rate S-Arc Law, and Minimal 64-Hexagram Bilateral Rotor Encoding in Ω-FRACTRAN",
+          "href": "../zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.html#sec-ch38-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates",
+          "href_en": "../en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.html#sec-ch38-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation"
+        },
+        {
+          "gid": "D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
