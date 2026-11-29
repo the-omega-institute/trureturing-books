@@ -957,11 +957,7 @@ Can the average readings of two clocks tell us which Riemann zeros produced them
 
 - **Finite precision.** For any finite order and positive error tolerance, one can choose nineteen distinct replacement zeros above any given height so that, with the original weights, all phase-pair readings agree within tolerance. With a single $\log 2$ clock, the first eighteen exact complex moments likewise allow all the mass to be moved arbitrarily high. Including the nineteenth fixes each phase and its total mass, and heights separated by whole periods of $2\pi/\log 2$ yield the same phase. [Single-clock argument and interval certificate](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262214746)
 
-  A height-dependent Cayley coordinate gives a quantitative example of estimating the mass in the whole window. Assume classical RH and index the positive zeros by analytic multiplicity. Take $W=\{\#11422,\ldots,\#11440\}$ and fix the calibration heights $(a,b,c,d)=(11081.085141983567,11081.812452040923,11097.331188462889,11098.140979749441)$. Set $\alpha=(b-a)/(c-a)$, $q=\alpha(d-c)/(d-b)$, $h=g-b$ and $k=\alpha(g-c)$. Use the real coordinate
-
-  $$
-  X(g)=\sqrt q\,\frac{qh^2+k^2-2hk}{qh^2+k^2-2qhk}.
-  $$
+  A height-dependent Cayley coordinate gives a quantitative example of estimating the mass in the whole window. Assume classical RH and index the positive zeros by analytic multiplicity. Take $W=\{\#11422,\ldots,\#11440\}$ and fix the calibration heights $(a,b,c,d)=(11081.085141983567,11081.812452040923,11097.331188462889,11098.140979749441)$. Set $\alpha=(b-a)/(c-a)$, $q=\alpha(d-c)/(d-b)$, $h=g-b$ and $k=\alpha(g-c)$. Use the real coordinate $X(g)=\sqrt q\,\frac{qh^2+k^2-2hk}{qh^2+k^2-2qhk}$.
 
   Read the averages of $X$, $2X^2-1$ and $4X^3-3X$ under the same arbitrary probability law on all positive zeros, with absolute tolerances $0.0058$, $\eta\ge0$ and $0.0058$, respectively. At $\eta=0$, two laws giving the same report can differ in window mass by up to about $0.8005282063$. The sharp gap grows linearly with $\eta$, reaching $0.8005634653$ at $\eta=0.0058$. From $\eta_c\approx0.02251415$ onward it stays at about $0.8006650730$, the gap from the first and third readings alone. Half the gap is the worst-case absolute error of the optimal estimate. [Attaining weights and interval certificate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264093929)
 
