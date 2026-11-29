@@ -1,6 +1,6 @@
 # CM 格 Schur 证书与逆界
 
-[七波包正交补的障碍](appendix-b-cm-localization.md#sec-ou-appb-cm-complement)要求保留能量与残差耦合的方向关系。本页从同一截断算子 $L=L_{2048}=sI+V-K$ 出发，先用格均值分离无限维余项，再比较标量、仿射和二阶逆界；最后用 Gram 型控制连续投影误差，先认证两个方向，再覆盖整个粗格空间。全部连续论证仍为手工推导（`ARGUED`）。
+[七波包正交补的障碍](appendix-b-cm-localization.md#sec-ou-appb-cm-complement)要求保留能量与残差耦合的方向关系。本页从同一截断算子 $L=L_{2048}=sI+V-K$ 出发，先用格均值分离无限维余项；固定截断在更长支撑上失效时，再用完整 Gamma 型的显式边界残差建立 Schur 归约。仿射和二阶逆界及 Gram 型则控制长度九的连续投影误差，先认证两个方向，再覆盖整个粗格空间。全部连续论证仍为手工推导（`ARGUED`）。
 
 ## 格均值归约与标量逆界
 
@@ -77,7 +77,7 @@ $$
 
 平移项来自两格的交长，核项来自两格上的精确二重积分。$E$ 的第一项也由有限积分确定：$Ve_k$ 是带符号的平移指示函数，$K_\alpha e_k$ 在格外为指数差，在格内为 $[2-e^{-\alpha(u-k\Delta)}-e^{-\alpha((k+1)\Delta-u)}]/(\alpha\sqrt\Delta)$。因此相交长度与指数积分足以组装 $M,E$，无需把残差换成独立的最坏方向常数。
 
-全部分块运算在 $L^2$ 上对有界算子 $L$ 进行；阶梯函数自身不必具有有限的完整 Gamma 尾能量。写 $p=\sum_kx_ke_k$、$f=p+h$、$P_Nh=0$。补空间下界给出
+这里的分块只使用 $L^2$ 上的有界截断算子 $L$；同一批阶梯函数对完整 Gamma 算子的定义域性质见下文。写 $p=\sum_kx_ke_k$、$f=p+h$、$P_Nh=0$。补空间下界给出
 
 $$
 \langle f,Lf\rangle\ge
@@ -193,6 +193,93 @@ $$
 第二行沿用第一行的任意有限维 $F$，并使用 $s_J\le s_{65536}$。对任意有限格均值投影 $P_N$，还可要求见证属于 $C_c^\infty((0,10);\mathbb C)$ 且 $P_Nh=0$：先在 $L^2$ 中光滑逼近，再在每格减去一个积分为 $1$ 的固定内部光滑凸起乘以该格的积分误差。修正范数趋零，严格负界由有界性保持。
 
 因此，单纯细化有限格划分不能恢复这些截断的正补空间界；在长度十上沿这条路线继续，必须保留更多 Gamma 能量或改变归约。完整 Weil 型仍包含舍去的整个正 Gamma 尾，本见证没有给出它的负测试，也没有解决一般 Hecke、Dedekind、Artin GRH 或零点单重性。
+
+## 完整 Gamma 型的边界残差与 Schur 归约 {#sec-ou-appb-cm-complete-schur}
+
+保留完整 Gamma 能量可以恢复补空间正性，但它也改变有限块与耦合块。下面的手工推导（`ARGUED`）同时保留这三个块，给出阶梯函数的完整算子像及有限截尾的方向误差界。
+
+在 $\mathcal H_R=L^2((0,R);\mathbb C)$ 上以零延拓定义 $K_\alpha$，令
+
+$$
+\begin{aligned}
+\mathcal G_J&=\sum_{j=0}^{J-1}(2\alpha_j^{-1}I-K_{\alpha_j}),
+ \qquad\alpha_j=j+\tfrac12,\\
+\mathfrak g(f)&=\sup_J\langle f,\mathcal G_Jf\rangle,
+ \qquad\mathcal Q=\{f\in\mathcal H_R:\mathfrak g(f)<\infty\},\\
+\mathfrak w(f)&=a_0\|f\|_2^2+\langle f,Vf\rangle+\mathfrak g(f),
+ \qquad\mathcal L=a_0I+V+\mathcal G.
+\end{aligned}
+$$
+
+各个 $2\alpha^{-1}I-K_\alpha$ 非负，故 $\mathfrak g$ 是递增连续二次型的上确界，是闭型；紧支撑光滑函数属于其定义域，因而定义域稠密。$\mathcal G$ 是相应的非负自伴算子。固定有限 $R$ 时，$V$ 只有有限个有号平移项且有界，故 $\mathfrak w$ 仍为下半有界闭型，并在光滑测试上等于完整 Weil 型。
+
+**阶梯函数的对数边界像。** 取 $\Delta=R/N$、$t_m=m\Delta$。若 $p$ 在第 $k$ 格取值 $z_k$，其零延拓的跳跃为 $d_0=z_0$、$d_m=z_m-z_{m-1}$（$1\le m<N$）、$d_N=-z_{N-1}$。则几乎处处有
+
+$$
+\begin{aligned}
+H(v)&=\sum_{j=0}^\infty\frac{e^{-\alpha_jv}}{\alpha_j}
+ =\log\coth(v/4)\quad(v>0),\\
+\Phi(t)&=\operatorname{sgn}(t)H(|t|),\\
+(\mathcal Gp)(u)&=\sum_{m=0}^Nd_m\Phi(u-t_m),\qquad 0<u<R.
+\end{aligned}
+$$
+
+在边界点可任意指定函数值。对单格指标函数 $\mathbf1_{(a,b)}$，直接积分给出：格内的 $(2\alpha^{-1}I-K_\alpha)\mathbf1_{(a,b)}$ 为 $(e^{-\alpha(u-a)}+e^{-\alpha(b-u)})/\alpha$，格外为两个带符号指数之差。相邻格相加后，内部边界只留下跳跃 $d_m$。半整数指数级数由 $2\operatorname{arctanh}(e^{-v/2})$ 求和得到 $H$。由于 $H(v)=\log(4/v)+O(v^2)$（$v\downarrow0$）且在无穷远指数衰减，$\Phi\in L^2(\mathbb R)$。支配收敛于是给出 $\mathcal G_Jp\to\sum_md_m\Phi(\cdot-t_m)$ 于 $L^2$。特别地 $\mathfrak g(p)<\infty$；对 $\mathcal Q$ 中任意向量极化并取极限，极限向量代表 $\mathfrak g(p,\cdot)$，所以每个这样的 $p$ 都属于 $\operatorname{Dom}\mathcal G$。
+
+**完整补空间与精确最小值。** 令 $P_N$ 投影到这些格常数，$Q_N=I-P_N$。Robin 变分式逐项给出
+
+$$
+\begin{aligned}
+\tau_0(c)&=\sum_{j=0}^\infty\frac{2c^2}{\alpha_j(\alpha_j^2+c^2)},
+ \qquad c=\pi/\Delta,\\
+\mathfrak w(h)&\ge\delta_N\|h\|_2^2
+ \quad(h\in Q_N\mathcal H_R\cap\mathcal Q),\\
+\delta_N&=a_0+\tau_0(\pi/\Delta)-\nu,\qquad\|V\|\le\nu.
+\end{aligned}
+$$
+
+证明只需把此前的 $\langle h,K_\alpha h\rangle\le2\alpha\|h\|_2^2/(\alpha^2+c^2)$ 从 $2\alpha^{-1}\|h\|_2^2$ 中减去，再单调求和；零格均值没有被当作傅里叶截断。[完整尾的有理常数核对](https://github.com/the-omega-institute/trureturing-books/issues/4024)在 $R=10$、$N=524288$ 给出 $a_0>-103/50$、$\tau_0(\pi/\Delta)>559/20$、$\nu<1269/50$，故可取严格的补空间下界 $51/100>1/2$。该输入仍只约束补空间。
+
+现在只假设 $\delta_N>0$。写 $\iota_Nx=\sum_kx_k\mathbf1_{(t_k,t_{k+1})}/\sqrt\Delta$，并令 $D_\infty$ 是 $\mathfrak w$ 限制到 $Q_N\mathcal H_R\cap\mathcal Q$ 后对应的自伴算子。阶梯函数的定义域结论保证 $P_N$ 保持 $\mathcal Q$；限制型闭且稠密，且 $D_\infty\succeq\delta_NI$。定义
+
+$$
+\begin{aligned}
+M_\infty&=\iota_N^*\mathcal L\iota_N,
+ &B_\infty&=Q_N\mathcal L\iota_N,\\
+S_\infty&=M_\infty-B_\infty^*D_\infty^{-1}B_\infty,\\
+\mathfrak w(\iota_Nx+h)
+ &=x^*S_\infty x
+ +\bigl\|D_\infty^{1/2}(h+D_\infty^{-1}B_\infty x)\bigr\|_2^2.
+\end{aligned}
+$$
+
+最后一式对全部 $h\in Q_N\mathcal H_R\cap\mathcal Q$ 成立，因为 $D_\infty^{-1}B_\infty x\in\operatorname{Dom}D_\infty$。取 $h=-D_\infty^{-1}B_\infty x$ 达到最小值。因此完整闭型非负恰好等价于有限矩阵 $S_\infty\succeq0$；这一步没有把无界算子当成有界矩阵，也没有假设其补块有有限上界。
+
+**截尾只用来包络耦合。** 完整的边界核可以直接积分，也可用有限指数和包络。对整数 $J\ge1$，令 $b=J-1/2$、$(\nabla_Nx)_0=x_0$、$(\nabla_Nx)_m=x_m-x_{m-1}$（$1\le m<N$）、$(\nabla_Nx)_N=-x_{N-1}$。则
+
+$$
+\begin{aligned}
+\kappa_{J,\Delta}&=\frac{4\log2}{b}+\frac4{b^2\Delta},\\
+\| (\mathcal G-\mathcal G_J)\iota_Nx\|_2^2
+ &\le\frac{\kappa_{J,\Delta}}\Delta\|\nabla_Nx\|_2^2,\\
+\|B_\infty-B_J\|^2
+ &\le\frac{16\log2}{b\Delta}+\frac{16}{(b\Delta)^2},
+ \qquad B_J=Q_N(a_0I+V+\mathcal G_J)\iota_N.
+\end{aligned}
+$$
+
+为核对常数，定义 $E_1(s)=\int_1^\infty e^{-sv}\,dv/v$。递减函数的积分比较给出 $0\le H(v)-\sum_{j<J}e^{-\alpha_jv}/\alpha_j\le E_1(bv)$。置 $g(u)=E_1(b|u|)$，则 $\|g\|_1=2/b$、$\|g\|_2^2=4\log2/b$；第二个恒等式来自分部积分 $\int_0^\infty E_1(s)^2ds=2\int_0^\infty e^{-s}E_1(s)ds=2\log2$。各平移残差的 Gram 元绝对值由 $(g*g)((m-n)\Delta)$ 控制。$g*g$ 偶对称且递减于正半轴，这可由把 $g$ 分层表示为中心区间指标函数来证明。因此每行之和不超过 $\|g\|_2^2+\|g\|_1^2/\Delta=\kappa_{J,\Delta}$。Schur 行和界及 $\|\nabla_Nx\|_2\le2\|x\|_2$ 证明所列估计。例如 $b\Delta\ge1024$ 时，用 $\log2<7/10$ 即得 $\|B_\infty-B_J\|<21/200$，不需求采样特征值。
+
+这还给出完全有限的充分条件。置 $M_J=\iota_N^*(a_0I+V+\mathcal G_J)\iota_N$。完整尾在有限块上非负，而上式控制耦合误差；对任意 $\theta>0$，
+
+$$
+M_J-\delta_N^{-1}\left[(1+\theta)B_J^*B_J
+ +(1+\theta^{-1})\frac{\kappa_{J,\Delta}}\Delta
+                 \nabla_N^*\nabla_N\right]\succeq0
+\quad\Longrightarrow\quad S_\infty\succeq0.
+$$
+
+这是由 $D_\infty^{-1}\preceq\delta_N^{-1}I$ 与向量版 Young 不等式得到的方向矩阵界；补空间始终使用完整型，不能换成已知有负方向的截断补块。$V$ 在全部矩阵中保留原符号，在长度十上包括全部 $322$ 项和 $25,625,15625$ 处的本原修正。尚未证明这里的有限矩阵非负，故长度十的全测试类正性仍未解决。它与下文长度九的证书、经典 RH 与 Dirichlet GRH 的现有证明，以及一般 Hecke、Dedekind、Artin GRH、单重性和独立人类证明的开放边界分别对待。[推导与精确常数核对](https://github.com/the-omega-institute/trureturing-books/issues/4034)
 
 ## 仿射逆界与未解析残差
 
