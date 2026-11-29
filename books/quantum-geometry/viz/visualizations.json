@@ -10748,6 +10748,122 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "dual-arc-spacetime-body-causal-diamond-sandbox",
+      "code": "OMEGA//DIAMOND-ARC",
+      "title": "时间双圆弧、极小圆弧时空体与光锥菱形",
+      "title_en": "Dual Temporal Arcs, the Minimal Circular-Arc Spindle, and the Causal Diamond",
+      "summary": "在有理射影圆上沿短弧与绕过对径的长弧到达同一点，转动共轭双弧得到圆弧纺锤。核对有理弦的凯莱对偶，比较两极的切线菱形与纺锤的腰部，再检验彭罗斯图的三个角点与三楔接缝。",
+      "summary_en": "Follow the short and antipodal arcs to the same point on the rational projective circle, then sweep the circular-arc spindle with the conjugate arcs. Check the Cayley pairs of rational chords, compare the spindle and its tangent diamond at the waist, and inspect the three Penrose corners and wedge seams.",
+      "path": "dual-arc-spacetime-body-causal-diamond-sandbox/",
+      "thumbnail": "dual-arc-spacetime-body-causal-diamond-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-11-30",
+      "chapter": 30,
+      "section": "30.4",
+      "presets": [
+        "meridian-short-and-antipodal-time-arcs",
+        "conjugate-double-arc-spindle-volume",
+        "rational-cayley-slope-and-self-dual-pairs",
+        "flat-tangent-patch-and-causal-diamond-ears",
+        "penrose-compactification-and-uv-seam-audit"
+      ],
+      "preset_titles": {
+        "meridian-short-and-antipodal-time-arcs": {
+          "zh": "子午环上的短弧与绕对径的长弧",
+          "en": "The short arc and the antipodal long arc on the meridian"
+        },
+        "conjugate-double-arc-spindle-volume": {
+          "zh": "共轭双弧转出纺锤 ℬΩ",
+          "en": "Conjugate arcs sweep the spindle ℬΩ"
+        },
+        "rational-cayley-slope-and-self-dual-pairs": {
+          "zh": "有理弦斜率与跨赤道的凯莱对偶点",
+          "en": "Rational chord slopes and Cayley pairs across the waist"
+        },
+        "flat-tangent-patch-and-causal-diamond-ears": {
+          "zh": "平直切线补丁：菱形的折角环与切线耳朵",
+          "en": "The flat tangent patch: the crease ring and the ears of ♢"
+        },
+        "penrose-compactification-and-uv-seam-audit": {
+          "zh": "彭罗斯角点与纺锤内部接缝的对消",
+          "en": "Penrose corners and the cancelling seams of ℬΩ"
+        }
+      },
+      "tags": [
+        "有理射影圆",
+        "共轭双弧",
+        "凯莱对偶",
+        "光锥菱形",
+        "彭罗斯紧化"
+      ],
+      "tags_en": [
+        "Rational projective circle",
+        "Conjugate arcs",
+        "Cayley duality",
+        "Causal diamond",
+        "Penrose compactification"
+      ],
+      "theory": [
+        {
+          "label": "§30.4 · 时间双圆弧闭合、原初极小圆弧时空体与光锥小菱形切线包络解构",
+          "label_en": "§30.4 · Dual-Arc Temporal Closure, the Primordial Minimal Circular-Arc Spacetime Body, and Flat-Tangent Deconstruction of the Causal Diamond",
+          "href": "../zh/ch30-s04-dual-arc-time-and-causal-diamond-envelope.html#sec-ch30-dual-arc-time-and-causal-diamond-envelope",
+          "href_en": "../en/ch30-s04-dual-arc-time-and-causal-diamond-envelope.html#sec-ch30-dual-arc-time-and-causal-diamond-envelope"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero"
+        },
+        {
+          "gid": "D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities"
+        },
+        {
+          "gid": "D5/S0/Certificates/MinkowskiNullConeRigidity.eq_smul_minkowski_of_null"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/PenroseCarterCausalCompactification4D.minkowski_image_iff"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/PenroseCarterCausalCompactification4D.minkowski_three_corners"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/CausalOrderWeylDeformation4D.alexandrov_diamond_flat_volume"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }

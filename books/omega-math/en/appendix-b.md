@@ -896,18 +896,18 @@ $$
 
 where the final difference is $(3\alpha-2\beta)^2\ge0$. Write $\chi=11$; if every depth is $1$ or every depth is $2$, respectively, the preceding bound allows $\chi=2$ or $\chi=10$. The latter recovers the conjugate double-zero family without weakening its constant. Using the signed difference kernel avoids a dimension loss from absolute inverse-gap row sums.
 
-Actual remainders still cover the whole family and the full half-line. Let $C_r=C_*(|\gamma_r|)$ and $D_r^{\rm tail}=D_*(|\gamma_r|)$ be the explicit kernel envelopes above, and put $\ell_r=1$ for $n_r=1$, $\ell_r=10$ for $n_r=2$. Thus $\ell_r|b_r|$ is the coefficient sum at node $r$. Define
+Actual remainders still cover the whole family and the full half-line. Let $C_r=C_*(|\gamma_r|)$ and $D_r^{\mathrm{tail}}=D_*(|\gamma_r|)$ be the explicit kernel envelopes above, and put $\ell_r=1$ for $n_r=1$, $\ell_r=10$ for $n_r=2$. Thus $\ell_r|b_r|$ is the coefficient sum at node $r$. Define
 
 $$
 \begin{aligned}
 S_0&=\sum_r\ell_rD_r^{-1/2},\quad S_C=\sum_r\ell_rC_rD_r^{-1/2},\quad
-S_D=\sum_r\ell_rD_r^{\rm tail}D_r^{-1/2},\\
+S_D=\sum_r\ell_rD_r^{\mathrm{tail}}D_r^{-1/2},\\
 \mathcal E&=\frac{4S_0S_C+S_C^2}{5}+65S_D^2,\qquad
 \mathcal T=C_0\left(\frac{14S_0}{25}+\frac{S_C}{5}\right).
 \end{aligned}
 $$
 
-For each used $k,l\in\{0,1\}$, the principal/remainder integrals are at most $2C_s/5$ and $2C_r/5$, the remainder product at most $C_rC_s/5$, and the full tail at most $65D_r^{\rm tail}D_s^{\rm tail}$; the normalization denominator is at least $L$. Weighting by the actual coefficients gives Gram error $\mathcal E/L$. Each target-cutoff error is at most $C_0[(2/5+4/(25L))e^{-5L/2}+C_re^{-5L}/5]$, giving total error at most $\mathcal T e^{-5L/2}$. The real principal target pairing is $K+(6/L)\sum_{n_r=2}A(\gamma_r)/D_r\ge K$. Consequently common annihilation and Cauchy–Schwarz give
+For each used $k,l\in\{0,1\}$, the principal/remainder integrals are at most $2C_s/5$ and $2C_r/5$, the remainder product at most $C_rC_s/5$, and the full tail at most $65D_r^{\mathrm{tail}}D_s^{\mathrm{tail}}$; the normalization denominator is at least $L$. Weighting by the actual coefficients gives Gram error $\mathcal E/L$. Each target-cutoff error is at most $C_0[(2/5+4/(25L))e^{-5L/2}+C_re^{-5L}/5]$, giving total error at most $\mathcal T e^{-5L/2}$. The real principal target pairing is $K+(6/L)\sum_{n_r=2}A(\gamma_r)/D_r\ge K$. Consequently common annihilation and Cauchy–Schwarz give
 
 $$
 \begin{aligned}

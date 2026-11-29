@@ -47,4 +47,33 @@ $$
 分圆多项式在 $\zeta_N$ 处的导数整除 $N$，二次扩张的不同理想由 $\sqrt{-d}$ 生成，其在合成域的整数环中整除 $d$。两个不同理想的像互素，从而 $\zeta_N$ 与 $(1+\sqrt{-d})/2$ 生成 $\mathcal O_E$。复共轭把 $\zeta_N$ 送到其逆元，奇数次 Frobenius 在二次生成元上按惯性条件给出共轭。两个环同态在生成元上一致，故在整个整数环上一致。完整证明由 Lean 内核检查。
 :::
 
-当 $d=839$、$p=11$、$N=1680\,3^{\lfloor\log_3 s\rfloor+5}2^s$ 且 $s\in\mathbb N$ 时，$N$ 的素因子都在 $\{2,3,5,7\}$ 中，故与 $839$ 和 $11$ 均互素。这里对数项在 $s=0$ 取 $0$。上面的同余适用于各层的特征 $11$ 商环。把同余用于紧框架求和并建立多变量 theta 因式分解，还须证明各行系数属于 11 进赋值环，并建立相应的求和恒等式。当 11 为惯性素数时，深度对的估计，以及标记素数算子保持格与满足指数上界的结论，仍需分别证明。
+### 从单个整数到紧框架的配对
+
+全环同余可以逐项用于紧框架。先用分圆导数清掉框架向量的分母，再把厄米 Gram 恒等式约化，就能确定哪些行在 Frobenius 之后配对。
+
+::: {.theorem #thm-ou-appb-inert-tight-frame title="紧框架行的整性与 Frobenius 配对" lean="D5/S3/Zeros/GRH/New/Curve/InertTightFrame.exists_rows_frobenius"}
+沿用上面的 $K,E,N,p$，固定一个 $p$ 进嵌入 $\iota_p$。取有限族 $w_i\in E$，设 $\alpha^{-1}w_i$ 是整有限阿代尔。其中 $\alpha^{-1}$ 在含有 $(1+\sqrt{-d})/2$ 的有限素位取分圆导数 $\Phi_N'(\zeta_N)$，其余分量取 $1$。设对每对延拓了 $K$ 的固定嵌入的复嵌入 $u,v$，加权 Gram 和 $\sum_i m_i u(w_i)\overline{v(w_i)}$ 在 $u=v$ 时等于 $M$，否则为零，其中 $m_i$ 与 $M$ 为自然数。
+
+对任意 $p$ 进赋值环元素 $\beta$，$z_{v,i}=\beta\iota_p(\overline{v(w_i)})$ 均属于该赋值环。对每个奇自然数 $e$，存在一个将 $\zeta_N$ 送到 $\zeta_N^{-p^e}$ 的 $K$-自同构 $\sigma$，使得对从赋值环到任意特征 $p$ 交换环的保幺同态 $g$ 均有
+
+$$
+\sum_i m_i g(z_{u,i})^{p^e}g(z_{v,i})=
+\begin{cases}
+g(\beta)^{p^e+1} M, & v=u\circ\sigma,\\
+0, & v\ne u\circ\sigma .
+\end{cases}
+$$
+
+:::
+
+::: proof
+在选中的有限素位，$N\alpha$ 取值 $N/\Phi_N'(\zeta_N)$，其余素位取 $N$。分圆导数整除 $N$，因此 $N\alpha$ 与 $\alpha^{-1}w_i$ 都整，乘积 $Nw_i$ 也整。$N$ 与 $p$ 互素，在赋值环中可逆，故 $z_{v,i}$ 整。对 $\overline{Nw_i}$ 应用全环同余，Frobenius 迭代将共轭行读数送到伙伴嵌入的读数。由于 $g(N)^{p^e}=g(N)$，可在目标环中消去清分母引入的因子。剩下的加权和正是 $u\circ\sigma,v$ 两个嵌入的 Gram 和。
+:::
+
+当 $d=839$、$p=11$ 且 $N=1680\,3^{\lfloor\log_3 s\rfloor+5}2^s$ 时，$N$ 的素因子都在 $\{2,3,5,7\}$ 中，故 $N$ 与 $839$ 及 $11$ 均互素。这里 $s\in\mathbb N$，对数项在 $s=0$ 取 $0$。配对恒等式适用于每个塔层。
+
+**PROVED / CERT.** 按 $v_p(p)=1$ 归一化赋值，从而 $v_p(\kappa)=-1+1/(p-1)$。对任意整数 $k\ge1$，若两个常数项为零的整指数 $\Psi$ 与 $P_k$ 模 $p^k$ 相等，经 $\kappa$ 缩放后，其指数级数之比的非恒定系数赋值至少为 $k-1+1/(p-1)$。若 $(\Psi-P_k)/p^k$ 的最低非零齐次项中存在单位系数，便达到此界。此高阶比较以给定的同余为前提，并适用于带有上述赋值的系数环。 [#3828](https://github.com/the-omega-institute/trureturing-books/issues/3828#issuecomment-7259925684)
+
+局部平移的加权乘积具有形式 $\exp(\kappa\Psi_0)\mathcal V$，其中 $\mathcal V$ 整。前两个配对次数为 $p+1$ 和 $p+p^2$，系数分别与 $u_1$ 和 $u_1+u_2$ 成正比。首个 $\sigma_3$ 伙伴出现于次数 $p^3+1$。一般而言，当一对深度的 Frobenius 指数为 $A=2a+1$ 和 $B=2b$ 时，伙伴映射为 $\sigma_1^{|A-B|}$，方向从较大幂指向较小幂。阶乘赋值允许将可被 $\pi$ 整除的指数余项吸收到整因子中。在局部整数代数上，Frobenius 是保格自同构，而在 $r$ 个变量的 $D$ 次截断喷射上乘以 $p$ 的格指标 $p$-adic 指数为 $2\varphi(N)\binom{D+r}{r}$（其中 $[E:\mathbb Q]=2\varphi(N)$）。识别整体标记素数算子还需要额外输入。 [#3721](https://github.com/the-omega-institute/trureturing-books/issues/3721#issuecomment-7258278118)
+
+**PROVED / CERT.** 在此塔上，由 $\sqrt{-839}\mapsto-\sqrt{-839}$ 与 $\zeta_{N_s}\mapsto\zeta_{N_s}^{11}$ 给定的整体自同构 $\tau_{\mathrm{glob}}$ 是所有 $192$ 个因子（共用剩余次数 $f_s$）上剩余域 Frobenius 的唯一整体提升，并置换标准分圆标架的生成元。对整数 $a\ge0$，逐系数的标量或半线性算子具有精确整体像理想 $\mathfrak P^a$（在其余所有有限素点处赋值为零），当且仅当 $[\mathfrak P]^a=1$。该素点的截断喷射指标指数为 $af_s\binom{D+r}{r}$，在所有因子上乘以 $11^a$ 则给出 $192af_s\binom{D+r}{r}$。这些像理想条件规定的是局部赋值。 [#3828](https://github.com/the-omega-institute/trureturing-books/issues/3828#issuecomment-7259925684)

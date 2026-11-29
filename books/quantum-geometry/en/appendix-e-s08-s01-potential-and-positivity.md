@@ -963,3 +963,7 @@ The global Hilbert reconstruction bound for arbitrary finite chordal graphs and 
 Word-core copying gives strict lower bounds for reconstruction in Hilbert, finite-dimensional Euclidean, and real $L_p$ targets. [Appendix E.8.1.11](appendix-e-s08-s01-s11-hilbert-euclid-lp-pinned-crossings.md#sec-appe-hilbert-euclid-lp-pinned-crossings)
 
 A rooted clique-tree height bound gives a uniform real Banach residual cap strictly below $4$. Weighted periodic bands give finite witnesses and a sharp constant for the family. [Appendix E.8.1.12](appendix-e-s08-s01-s12-banach-finite-height-sub4.md#sec-appe-banach-finite-height-sub4)
+
+For the regular octagon, the exact universal reconstruction coefficient equals the projection constant of the facet embedding. Each fixed finite chordal graph admits an explicit positive gap. [Appendix E.8.1.13](appendix-e-s08-s01-s13-exact-octagon-constant.md#sec-appe-exact-octagon-constant)
+
+The universal coefficient $\frac43$ is sharp across all two-dimensional real normed targets and finite chordal graphs. From dimension $3$ onward, the König–Lewis–Lin bound admits a positive improvement depending only on the dimension. [Appendix E.8.1.14](appendix-e-s08-s01-s14-all-dim-kll-chordal-gap.md#sec-appe-all-dim-kll-chordal-gap)

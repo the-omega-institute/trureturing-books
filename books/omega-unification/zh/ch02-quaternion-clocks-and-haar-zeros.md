@@ -66,6 +66,8 @@ $$
 
 五窗读数的物理解释还取决于仪器能否分辨夸克味（MODEL/NUM）。令每个味的场在结点严格连续，并在各站使用相同的归一化无耗散被动负载。若同一味在第 $11431$ 与 $11432$ 枚零点窗内都有传播模，两次命中的频率之间必有一个正权的负载极点。若仪器只记录各味传播谱的并集，每窗可以由不同味命中。对书中采用的 $1\,\mathrm{TeV}$ 汤川输入，两味共用结点质量、弹簧和希格斯增益 $g$，第 $j$ 味的接触权重为 $g^2y_j^2$，就能覆盖第 $11429$ 至 $11433$ 枚五窗，即使所有内部频率都取为 1。以粲、顶两味标定负载后，六味并谱在第 $11428$ 与 $11434$ 枚的两个邻窗均为空。这里的负载用目标零点窗校准。由物质作用独立给出这些零点高度与高能交汇尺度，仍待推导。 [两味并谱与六味邻窗](https://github.com/the-omega-institute/trureturing-experiments/blob/ce16e8d25e9c2c59073868baada497f5e957ab13/experiments/ch39-omega-research/replay/%E4%BD%8E%E5%86%85%E9%A2%91%E6%97%B6%E4%B8%A4%E4%B8%AA%E5%A4%B8%E5%85%8B%E5%91%B3%E7%9A%84%E5%B9%B6%E8%B0%B1%E5%8D%B3%E5%8F%AF%E8%A6%86%E7%9B%96%E4%BA%94%E4%B8%AA%E7%9B%B8%E9%82%BB%E9%9B%B6%E7%82%B9%E7%AA%97.md) · [希格斯顶角与各味接触权重](https://github.com/the-omega-institute/trureturing-experiments/blob/9c257eb5a02d1e71c647868c9cd98c53553091fe/experiments/ch39-omega-research/replay/%E5%90%8C%E4%B8%80%E5%B8%8C%E6%A0%BC%E6%96%AF%E6%B1%A4%E5%B7%9D%E9%A1%B6%E8%A7%92%E5%9C%A8%E4%BA%94%E4%B8%AA%E9%9B%B6%E7%82%B9%E7%AA%97%E6%9C%80%E5%A4%9A%E5%AE%B9%E7%BA%B3%E4%B8%80%E4%B8%AA%E5%A4%B8%E5%85%8B%E5%91%B3%E9%80%9A%E9%81%93.md)
 
+十八个圆中的每个圆，两条有向段的总传播时间为 $2\pi$。对任意固定酉散射，本征相位计数给出每单位高度 $18$ 的外尔斜率。带静态通道相位的对角直通散射可使五个目标纵坐标都精确落入谱中。对严格核定编号的零点纵坐标作区间检验，证实无附加相位的 Kirchhoff 结点漏掉中间三窗。在场值严格连续、具单一归一化公共通道 Foster 负载、固定反射差分通道且正内频位置不受限的模型中（区别于上文有界内频双响应模型），五窗跨度内的最少极点数，单味为一，双味并谱为零，而计及所有正内频时单味恰需两个极点。 [#3596](https://github.com/the-omega-institute/trureturing-books/issues/3596#issuecomment-7255416279)
+
 这个输入能否从其余弧钟读出？把截止外的站对也计入，十九站间三十种弧角的全部有理线性关系由 $\theta_{136}=\theta_{12}+\theta_{68}$ 生成。外部形式化声明 `riemannHypothesis` 给出每个正虚部非平凡零点的形式 $\rho=1/2+i\gamma$。将它代入朗道显式公式，再用韦伊判据，得到三十种弧钟沿按重数计的正零点在这条关系规定的二十九维环面上联合等分布。设固定的连续规则仅从 $724,804$ 以外的二十八种弧钟 $e^{i\gamma\theta_d}$ 预测 $r$，其中 $\gamma$ 为零点高度。对任意 $0\le\epsilon\le\pi$，角误差不超过 $\epsilon$ 的渐近比例恰为 $\epsilon/\pi$。由作用量选出这两种角差与零点高度的原理仍是开放问题。[二十八种弧钟的预测界](https://github.com/the-omega-institute/trureturing-experiments/blob/51c36e18488f3e53061d6b9ba91b111878368583/experiments/ch39-omega-research/replay/%E5%85%B6%E4%BD%99%E4%BA%8C%E5%8D%81%E5%85%AB%E7%A7%8D%E5%BC%A7%E9%92%9F%E4%B8%8D%E8%83%BD%E8%BF%9E%E7%BB%AD%E9%A2%84%E6%B5%8B%E4%B8%A4%E6%9D%A1%E5%8E%9F%E9%9B%B6%E7%82%B9%E9%92%9F.md) · [外部 RH 声明](https://github.com/the-omega-institute/riemann-hypothesis/blob/b14f2bd19e5e12a4ba6b1d207e3c5fbb06e49ed6/src/Main.lean) · [独立核验回执](https://math.mit.edu/~drew/grh/audit.log)
 
 细看交换子亏量 $E = 1 + 2xyz - x^2 - y^2 - z^2$：它并不是临时拼出的多项式，而是三个比较锚点 $(1, U, V)$ 所张成的 $3 \times 3$ 巴格曼—格拉姆行列式！只要把两对纯虚轴拉离共线，$E > 0$ 就化作三维球面 $S^3$ 上不可消去的非交换面积平方与恒常单位截面曲率 $K \equiv +1$。下面这条 Lean 4 冻结定理在纯整数与有理分数层面上把这两条几何铁律一起钉死：
@@ -185,6 +187,12 @@ $$
 
    而且这个密度已是该参数化下的**数学极值**：若任意子序列以相对密度 $r$ 收敛至双份哈尔测度，与非负连续测试函数比较立得 $r\,w \le 1$ 几乎处处成立，而 $\operatorname{ess\,sup} w = 2\pi$，故必有 $r \le 1/(2\pi)$！对未加偏置的零点表做直接复算，前 $128$ 枚正零点恰命中 $16$ 枚，前六枚编号依次为 **$8, 15, 28, 31, 38, 50$**（`CERT`）。
 
+   **门能连续关闭多久（手工推导）。** 把同一筛选规则作用在每个正实高度，门在整个 $[7980,7992]$ 上都关闭。这样的区间长度的上确界恰为第四相位的一周 $P=2\pi/\theta_{200}=12.95415029\ldots$。每当 $t=nP$（正整数 $n$），第四坐标归零，而三个正弦因子都非零，否则第一章的原弧角之间就有有理关系。因而每个长于 $P$ 的区间都含有开门点。
+
+   要让门经过几乎一周才重新打开，写 $t=(n+x)P$，$0\le x<1$，并记 $\Delta=P(\theta_{804}-\theta_{724})<3/4$、$\nu=P\theta_{12}<31/20$。给定 $0<\varepsilon<1$，若 $n\nu$ 到 $\pi\mathbb Z$ 的距离小于 $\varepsilon/8$，且 $(n+1/2)\Delta$ 到 $\pi/2+\pi\mathbb Z$ 的距离小于 $1/8$，则整个周期中 $q-p=(n+x)\Delta$ 到后一个集合的距离都小于 $1/8+\Delta/2<1/2$。积化和差给出 $|\sin p\sin q|\le(1+|\cos(q-p)|)/2<3/4$。当 $x\ge\varepsilon$ 时，$|\sin v|\le\varepsilon/8+\nu x$，故接受阈值至多为 $(603/640)x<x$。
+
+   两个周初相位以 $(\Delta,\nu)$ 为步长，按模 $\pi$ 旋转。整数关系 $h\Delta+k\nu=m\pi$ 会给出 $2h(\theta_{804}-\theta_{724})+2k\theta_{12}=m\theta_{200}$，故只有零关系。于是轨道在整个二维环面稠密。由[闭子群上整数幂的哈尔等分布](lean:D5/S3/Fourier/Asymptotics/TorusOrbitEquidistribution.result)，上述两个开区间的边界零测，满足条件的周期比例趋于 $\varepsilon/(16\pi^2)$。从任一起相都能到达这个开矩形，其逆向平移覆盖紧环面，取有限子覆盖即得每个固定 $\varepsilon$ 的等待周数有界。取 $n=616$、$\varepsilon=1/125$ 即得开头的实例。取 $\varepsilon=1/16$，有理数格点核验还保证每连续 $51{,}172$ 周都有一段长于 $12$ 的闭门区间。[有限覆盖与实高度区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7253350170)
+
    **短高度窗的两点律。** 让实起始高度 $t$ 在 $[X,2X]$ 上均匀取样。记 $D$ 为 $(t,t+h]$ 内全部非平凡正零点的纵坐标数，$A$ 为通过同一固定门的数，两者均按重数计。记 $Z=A/D$，空窗约定 $Z=0$。对充分大的 $X$ 和 $0<h\le1$，令 $m=h\log X/(2\pi)$。则有如下手工推导（`ARGUED`）。
 
    $$
@@ -220,7 +228,7 @@ $$
 \int_0^1 A_\tau(T)\,d\tau=\frac{N(T)}{2\pi}+o(T).
 $$
 
-手工推导用归一化平方 Fejér 核夹逼 $|\sin v|$。除以核的余弦均值后，卷积的偏差只来自跨过尖点的位移。用两条错开 $\pi/(2n)$ 的 Fejér 核控制这项偏差，夹逼的均值差为 $O(n^{-2})$，第 $k$ 项系数为 $O((1+k^2)^{-1})$。两个平方正弦各只有三个模态，所以频率落在九列 $2(ia+jb+k\theta_{12})$ 上，其中 $a=\theta_{724}-\theta_{244}$、$b=\theta_{804}-\theta_{244}$、$i,j\in\{-1,0,1\}$。取 $n\asymp(\log T)^{2/3}$，夹逼均值和零点密度转移的误差都是 $O(T/(\log T)^{1/3})$。兰道和中的素幂项在每个固定非零模态上除以 $T$ 后趋于零，各模态的归一化贡献则有指数可和上界。固定原点 $A_0(T)$ 的误差还取决于第四相位的非零模态。 [兰道和与密度估计](https://arxiv.org/pdf/math/0405459v2#page=7) · [@thm-ou-ch07-zeta-density-transfer] [平均计数的夹逼与求和证明](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7249161476)
+对 $|\sin v|$，以 $e^{2iv}$ 为基、次数不超过 $n$ 的最优单侧夹逼均值误差分别为 $\frac{2}{\pi}-\frac1m\cot\frac{\pi}{2m}$ 与 $\frac1m\csc\frac{\pi}{2m}-\frac{2}{\pi}$，其中 $m=n+1$。在均匀网格及其半步平移上作 Hermite 插值可得两侧夹逼，网格求积的精确性给出最优性。两个平方正弦各贡献三个模态，频率落在九列 $2(ia+jb+k\theta_{12})$ 上，其中 $a=\theta_{724}-\theta_{244}$、$b=\theta_{804}-\theta_{244}$、$i,j\in\{-1,0,1\}$。在零点计数中，作用于由 $i$ 与四个原生弧相位生成的 $32$ 次域上的自包含 Gelfond–Hermite–Vandermonde 下界控制这九列近素幂项各自的前 $O(\log\log T)$ 个模态，尾项由指数衰减控制。平方 Fejér 核夹逼的二阶导数集中在尖点附近。一致兰道估计控制刻画这种集中的非负三角多项式在零点上的总和，从而经 [@thm-ou-ch07-zeta-density-transfer] 可用同高反射整体转移夹逼和。取 $n\asymp\log T/\log\log T$ 且带宽常数足够小，相位平均的无条件误差为 $O(T(\log\log T)^2/\log T)$。固定相位原点的计数还涉及第四相位的非零模态。 [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
 
 在给定高度可以逐个检验窗条件，再用全谱计数控制未检验的尾部。第十二章用这一方法给出起始高度 $H=100$ 时逆平方加权的共同钟读数的上下界，并从窗口计数余项推出按对数高度平均的一阶偏差（[@rem-ou-ch12-windowed-rate]、[@prob-ou-ch12-windowed-haar-rate]）。
 
@@ -296,6 +304,10 @@ $$
    $$
 
    上界 $K \le \frac{3}{2}D$ 中的常数 $3/2$ 饱和**当且仅当** Lévy 测度 $\nu$ 在单位元外几乎处处支承在同模长、同相位对齐共轭类 $u = v$ 且 $h = uv$ 上（同时允许任意裸高斯扩散乃至无穷活动度对齐测度，而绝非仅限于基本迹为零的复合泊松跳跃：例如取 $\theta = 0$、$\cos\alpha = 1/2$、$\cos\beta = 1/4$ 与色提升 $\operatorname{diag}(1, e^{i\beta}, e^{-i\beta})$，弱、色基本迹分别为 $1$ 与 $3/2$ 均非零，轻子率为 $0$，却有 $C = 27/32, W = 1, K = 27/32, D = 9/16 = \frac{2}{3}K$）。在固定的 $1\,\mathrm{TeV}$ 比值（$\lambda_W = 1$）下，纯跳跃与统一裸扩散（$a \ge 0$）精确实现 $0 \le K \le 9/8$ 且严格满足 $D > \frac{2}{3}K$（取等会迫使 $C/W \le 3/2$；端点 $K = 9/8$ 迫使 $a = 0$，但下确界 $D \downarrow \frac{2}{3}K$ 依然锐紧；追踪议题 `#2646`）。
+
+将轻子衰减率 $e=\lambda_e$ 加入投影，只给此锥增加一个独立的高斯扩散坐标。对外张量积的关联亏量 $K_{eW}=\lambda_e+\lambda_W-\lambda_{eW}$ 和 $K_{eC}=\lambda_e+\lambda_C-\lambda_{eC}$，尖锐界为 $K_{eW}\le24D$ 和 $K_{eC}\le81D/4$。归一化关联量的尖锐联合界为 $(2/3)K+K_{eW}/24+4K_{eC}/81\le(4/3)D$。任一界取等时 Lévy 测度均为零。小跳跃在超荷与弱方向、超荷与归一化色方向、三个方向上的平方长度分别趋于相等，且其余方向可忽略时，依次逼近这三个常数。 [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
+
+把跑动耦合给出的归一化衰减率记为 $(r_C,1,r_e)$。统一裸扩散恰在 $0\le a\le5r_e/3$ 时可行。固定 $a$ 后，恰能实现满足 $0\le K\le9(1-2a)/8$ 和 $D>2K/3$ 的数对。若最小跳跃幅度为 $u_0$ 且测度可行，则有正下界 $D\ge u_0^2(r_C-3a)/27$。在每个可行的正跳跃间隙下，加入色弱混合跳跃可严格改进纯轴向跳跃的最优分配。端点 $u_0=2\sqrt6$ 与这些衰减率不相容。 [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
 
 ::: {.example #ex-ou-ch02-commutator-and-wilson title="八分量夸克张量分解中 D = 0 的手算核验"}
 直接把纯二次卡西米尔谱 $\lambda_{q,j;p,r}$ 代回跳跃亏量公式，检验为何三个独立系数 $(a_Y, a_2, a_3)$ 的贡献全部精确相消。对夸克双重态 $Q = (1, \frac{1}{2}; 1, 0)$，有 $\lambda_Q = a_Y + \frac{3}{4}a_2 + \frac{4}{3}a_3$，故 $2\lambda_Q = 2a_Y + \frac{3}{2}a_2 + \frac{8}{3}a_3$。另一方面，$Q \otimes Q$ 拆为 $(q = 2,\; \mathbf{1}\oplus\mathbf{3},\; \bar{\mathbf{3}}\oplus\mathbf{6})$（维数 $3 + 6 + 9 + 18 = 36$），$Q \otimes \bar{Q}$ 拆为 $(q = 0,\; \mathbf{1}\oplus\mathbf{3},\; \mathbf{1}\oplus\mathbf{8})$（维数 $1 + 8 + 3 + 24 = 36$），总维数恰为 $72$。逐扇区加权求平均：

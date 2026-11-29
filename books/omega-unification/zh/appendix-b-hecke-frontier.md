@@ -39,9 +39,43 @@ $$
 
 因此，把提升公式中带非零权重的角色直接换成有限阶 $\psi$，不能沿用原假设；若要经变权角色的特殊值逼近有限阶角色，还须另证极限、周期与分母控制。现有特殊值与体积机制服务于约 $76\,000$ 行紧凑证明的 Dirichlet GRH 终局，尚未给出一般 Hecke $L$ 函数的临界带零点控制，也不构造以黎曼零点为谱的自伴算子或单独构成独立的人类可读 RH 证明。一般 Dedekind、Hecke、Artin GRH 与零点单重性仍各需新的论证。
 
+## 固定尺度上的二次扭曲均方 {#sec-ou-appb-twist-mollified-moment}
+
+辅助素数的选择需要避开在目标区域内有零点的扭曲。固定一个本原 Dirichlet 特征后，可以先在每个二倍区间控制磨光后的 $L$ 值偏离 $1$ 的程度，再从这项均方估计得到有零点的素数个数。[辅助二次扭曲](appendix-b.md#sec-ou-appb-twist-noncancellation)
+
+::: {.theorem #thm-ou-appb-twist-mollified-moment title="二次扭曲的归一化均方界" lean="D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/MollifiedMoment.sum_sq_mollified_quadTwist_div_le"}
+设 $f\ge1$，$\psi$ 为模 $f$ 的本原复 Dirichlet 特征，$j\in\{0,1\}$ 满足 $\psi(-1)=-(-1)^j$。取 $0<a\le1/8$ 和紧集 $K\subseteq\{\operatorname{Re}s\ge 1/2+a\}$。对整数 $X\ge2$，记 $\mathcal D_X$ 为 $X<d\le 2X$、$d\equiv7\bmod8$ 且 $(d,f)=1$ 的素数集，并令 $\chi_d(n)=(n/d)$。磨光器取长度 $U=\lfloor X^{a/3}\rfloor$，
+
+$$
+M_d(s)=\sum_{m=1}^{U}\mu(m)(\psi\chi_d)(m)m^{-s}.
+$$
+
+存在 $C>0$，对每个这样的 $X$ 及每个 $s\in K$，都有
+
+$$
+\frac1X\sum_{d\in\mathcal D_X}
+  \lvert L(s,\psi\chi_d)M_d(s)-1\rvert^2
+  \le C X^{-a^2/2}.
+$$
+:::
+
+::: proof
+在 $1/\sqrt{2fX}$ 处分割 theta–Mellin 积分，将保留一侧的高斯级数截断到 $\lfloor X^{1/2+a/16}\rfloor$。与 $M_d$ 相乘后按指标乘积重新分组。低段使用 Möbius 消去，高段分别估计平方、二倍平方的共振项与其余项。合并下截点余项与高斯截断误差后，用高斯 Mellin 因子的模在 $K$ 上的统一正下界完成归一化。完整证明由 Lean 内核检查。
+:::
+
+**从逐点均方到圆盘上的坏素数个数（手工推导）。** 取 $\overline B(c,R)\subseteq\{\operatorname{Re}s\ge1/2+a\}$ 与 $0<r<R$，在外圆周上应用上述均方界。令 $F_d(s)=L(s,\psi\chi_d)M_d(s)-1$。这些扭曲均为非主特征，故 $F_d$ 在闭圆盘的邻域全纯。对每枚使内盘 $\overline B(c,r)$ 中出现 $L$ 零点的素数选一个零点 $w_d$。在 $w_d$ 处有 $F_d(w_d)^2=1$。把各项的柯西公式相加，并用外圆周上的 $\lvert z-w_d\rvert\ge R-r$，得到
+
+$$
+\#\{d\in\mathcal D_X : L(\cdot,\psi\chi_d)
+       \text{ 在 }\overline B(c,r)\text{ 中有零点}\}
+\le \frac{R}{R-r}\,C X^{1-a^2/2}.
+$$
+
+每枚素数至多计一次。常数可依赖固定的特征、圆盘与 $a$。将同一圆盘论证用于一般 Hecke 角色，还需为相应扭曲族建立均方界。[柯西公式推导](https://github.com/the-omega-institute/trureturing-requests/issues/764#issuecomment-7254549489)
+
 ## 三次域的二面体例子 {#sec-ou-appb-cubic-hecke}
 
-上述边界可以用一个具体数域检验。以下为手工推导（`ARGUED`），使用 Milne [Class Field Theory, VIII §10](https://www.jmilne.org/math/CourseNotes/CFT.pdf) 的 Artin $L$ 函数诱导性质。取 $f(x)=x^3-x-1$，$\alpha$ 为其实根，$F=\mathbb Q(\alpha)$。有理根只能为 $\pm1$，二者均非根；故 $f$ 不可约。三次多项式的判别式为
+一个具体数域可以检验范数下降的边界。以下为手工推导（`ARGUED`），使用 Milne [Class Field Theory, VIII §10](https://www.jmilne.org/math/CourseNotes/CFT.pdf) 的 Artin $L$ 函数诱导性质。取 $f(x)=x^3-x-1$，$\alpha$ 为其实根，$F=\mathbb Q(\alpha)$。有理根只能为 $\pm1$，二者均非根；故 $f$ 不可约。三次多项式的判别式为
 
 $$
 \operatorname{disc}(f)=-4(-1)^3-27(-1)^2=-23.
@@ -199,9 +233,13 @@ w_*&=\frac{\pi+i\operatorname{arcosh}(2e^{-1/4})}{4},\qquad
 \end{aligned}
 $$
 
-因 $1<2e^{-1/4}<2$，$w_*$ 是单零点且 $0<\operatorname{Im}w_*<1/2$。对任意固定 $M>0$，$G_0(u)e^{M|u|}$ 可积；$0<G_\varepsilon\le G_0$ 因此保证 $\widehat G_\varepsilon\to\widehat G_0$ 在复紧集上一致收敛。在完全位于 $0<\operatorname{Im}w<1/2$ 的充分小圆盘内孤立 $w_*$，Rouché 定理便保证：所有充分小的 $\varepsilon>0$ 都在该圆盘内保留一个零点。这是存在性论证，没有指定数值 $\varepsilon$。
+因 $1<2e^{-1/4}<2$，$w_*$ 是单零点且 $0<\operatorname{Im}w_*<1/2$。对任意固定 $M>0$，$G_0(u)e^{M|u|}$ 可积；$0<G_\varepsilon\le G_0$ 因此保证 $\widehat G_\varepsilon\to\widehat G_0$ 在复紧集上一致收敛。在完全位于 $0<\operatorname{Im}w<1/2$ 的充分小圆盘内孤立 $w_*$，Rouché 定理便保证：所有充分小的 $\varepsilon>0$ 都在该圆盘内保留一个零点。这一性质论证没有指定数值 $\varepsilon$（定量界见下文）。
 
-完成函数 $\Lambda_\varepsilon(s)=\widehat G_\varepsilon(-i(s-1/2))$ 仍为整函数、满足 $s\leftrightarrow1-s$ 的函数方程，且在实轴上严格为正。这个族说明，即使再加上严格对数凹性和双指数衰减，也不能仅凭这些核性质排除带内非实零点。比较族没有保留原 Hecke Euler 乘积；原因子的 GRH 仍须排除 $\Xi_g$ 在 $|\operatorname{Im}w|<1/2$ 中的非实零点。下文把同一缺口写成具体的素数和估计。
+完成函数 $\Lambda_\varepsilon(s)=\widehat G_\varepsilon(-i(s-1/2))$ 仍为整函数、满足 $s\leftrightarrow1-s$ 的函数方程，且在实轴上严格为正。这个族说明，即使再加上严格对数凹性和双指数衰减，也不能仅凭这些核性质排除带内非实零点。比较族没有保留原 Hecke Euler 乘积；原因子的 GRH 仍须排除 $\Xi_g$ 在 $|\operatorname{Im}w|<1/2$ 中的非实零点。
+
+比较族对所有 $\varepsilon\ge0$ 严格对数凹。由上式的 Gaussian 零点可知，首次出现偏离临界线的带内零点时 $\varepsilon_*=0$。定量 Rouché 界表明，对每个 $0\le\varepsilon\le10^{-22}$，以 $w_*$ 为圆心、半径为 $1/100$ 的圆盘中恰有一个零点。 [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
+
+当 $\varepsilon=10^{-12}$ 时，定向积分与线性 Rouché 界在以 $0.76367019695038678826+0.09600387633147200088i$ 为圆心、半径为 $10^{-10}$ 的圆盘内隔离出一个零点。这给出了具有双指数衰减的定量例子。 [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460) 下文把同一缺口写成具体的素数和估计。
 
 **新增解析输入具体是什么？** 仍按手工推导（`ARGUED`），令 $m\ge1$。对 $p\ne23$ 置 $b_\rho(p,m)=\operatorname{Tr}(\rho(\operatorname{Frob}_p)^m)$；在 $p=23$ 则使用上述不变线，置 $b_\rho(23,m)=1$。未分歧系数为
 
@@ -829,7 +867,19 @@ Z(X;\sigma,T)&\ll_{\sigma,T}X^{1-\kappa}
 \end{aligned}
 $$
 
-各长度与 $r$ 无关；$N$ 的选择保证尾项预算，且对足够大的 $X$ 满足全部长度约束。先取足够小的输入 $\varepsilon$ 吸收对数损失，即得最后一行。因此每个固定 $\sigma>1/2,T$ 都有同时无零点的四扭曲选择。作为比较，若坚持逐参数凸性界使积分趋零，则必须有 $b>1/\sigma$ 与 $b<1/[2(1-\sigma)]$，只能覆盖 $\sigma>2/3$；平均积分预算去掉了这项额外限制。结论不提供全高度一致性，亦未建立同一参数的素数误差界。
+各长度与 $r$ 无关；$N$ 的选择保证尾项预算，且对足够大的 $X$ 满足全部长度约束。先取足够小的输入 $\varepsilon$ 吸收对数损失，即得最后一行。因此每个固定 $\sigma>1/2,T$ 都有同时无零点的四扭曲选择。作为比较，上文的移位逐点围道证明已覆盖每个固定的 $1/2<\sigma<1$，而平均积分预算去掉了将积分一致压到 $1/8$ 以下的要求。结论不提供全高度一致性，亦未建立同一参数的素数误差界。
+
+对固定 $\sigma\in(1/2,1)$ 与 $T$ 下的平均估计（`ARGUED`），写 $D\asymp X^\beta$ 与 $y=X^\alpha$。三个幂指数 $1-\delta\beta$、$(1-\delta)\alpha$、$1+\beta-\delta\alpha$ 按权重 $1-\delta,\delta^2,\delta(1-\delta)$ 取平均，得 $1-\delta^2$。当 $\beta=\delta$、$\alpha=1+\delta$ 时三者相等。 [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
+
+取 $D=\lfloor X^\delta\rfloor$、$y=X^{1+\delta}$ 和 $N=\lceil2y\log(128\zeta(2)^4y^2)\rceil$。对固定的 $0<\delta<1$，有 $D=o(N)$ 与 $N=o(X^2)$。上文的尾项界至多为 $1/(8e^2)$。 [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
+
+因此对每个 $\eta>0$ 均有 $Z(X;\sigma,T)\ll_{\sigma,T,\eta}X^{1-\delta^2+\eta}$。此估计可得的节省指数上确界为 $\delta^2$，恰为 $\delta^2/4$ 的四倍。 [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
+
+记 $\delta=2\sigma-1$。取 $T=X^\theta$ 且 $0\le\theta<1$，在每个单位高度条带应用 Jensen 公式，再对各条带的探测器矩求和。Sobolev 积分区间的重叠次数有界。在 Mellin 余项中，近似函数方程在 $X^\varepsilon$ 损失内有效长度为 $XT$，按该尺度缩放后权重的总变差有界。取 $D\asymp X^\beta$ 与 $y=X^\alpha$，三个指数是 $1+\theta-\delta\beta$、$\theta+(1-\delta)\alpha$ 和 $1+2\theta+\beta-\delta\alpha$。最后一项来自逐高度二次特征大筛及其高度积分。 [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
+
+在 $Z(X;\sigma,T)\ll_{\sigma,\theta,\varepsilon}X^{1-\kappa+\varepsilon}$ 中，由这三个指数得到的最优节省在 $\theta\le\min(\delta/(1-\delta),(1-\delta)/\delta)$ 时为 $\kappa=\delta^2-(1+\delta-\delta^2)\theta$。当 $\theta>\delta/(1-\delta)$ 时为 $\kappa=\delta-(2-\delta)\theta$，当 $\theta>(1-\delta)/\delta$ 时为 $\kappa=[2\delta^2-(1+2\delta)\theta]/(1+\delta)$。后两段的最优点分别落在 $\beta=0$ 和极限长度 $\alpha=2$ 的边界上。 [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
+
+当 $0<\delta\le1/\sqrt2$ 且 $\theta<\delta^2/(1+\delta-\delta^2)$，或当 $1/\sqrt2\le\delta<1$ 且 $\theta<2\delta^2/(1+2\delta)$ 时，存在同一枚辅助素数使四个扭曲在 $\sigma\le\operatorname{Re}s<1$、$|\operatorname{Im}s|\le T=X^\theta$ 的矩形内同时无零点。另一个逐点围道条件的上限为 $\theta<\delta$。在所选素数处作留数比较仍需单独的素数误差估计（固定目标留数论断的量词仍如下文所述）。 [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
 
 量词是先固定半带与高度，再选 $X,r$。给定假想零点 $s_0=\beta+i\gamma$、$1/2<\beta<1$，取 $1/2<\sigma\le\beta$、$T\ge\max\{1,|\gamma|\}$；若上述选择条件成立，则 $M_r(s_0)=\sum_\lambda m_{r,\lambda}(s_0)=0$，而 $L(s_0,\rho)=0$ 给出 $M_0(s_0)\ge1$。同样的角色平均于是给出
 

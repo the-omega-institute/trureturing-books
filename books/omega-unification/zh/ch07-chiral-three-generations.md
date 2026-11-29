@@ -31,6 +31,8 @@ $$
 此外，空间三坐标的循环置换 $P : (x, y, z) \mapsto (y, z, x)$ 保持球壳顶点、边权与定向输运相位，从而与每个 $L_q$ 对易；记 $\omega := e^{2\pi i/3}$，每个十九维荷扇区随之正交分解为三条循环特征标子空间 $(1, \omega, \omega^2)$。
 :::
 
+为何只需检查单站点？取二分中较小的一侧，记其站点数为 $r$。[第一章](ch01-behrend-shell-and-frequencies.md)的球壳每个站点至少有十个邻点，其中至多 $r-1$ 个在同侧。因此当 $2\le r\le9$ 时，至少有 $r(11-r)\ge18$ 条边跨界。全壳只有三条软化辐边，所以跨界的单位权边至少有十五条。单站点的方差等于 $L_0$ 对应列的非对角元平方和，也就是单点割的平方权和。除极点和三个受软化的十度外点外，各站点的边权均为一。极点仍有十五条单位权边，三个外点各有九条单位权边及一条软化辐边，给出最小值 $9+(1-\delta)^2$。
+
 ### 7.1.1 全双钟环面的一致谱隙与特征标正交性
 
 这套分解的第一个惊人之处，是低端谱隙对时钟相位的彻底不敏感性。为何无论两只黎曼零点时钟转到环面上的哪个角落，五种荷的第三与第四本征值都绝不相撞？直觉上只需做一个“剪枝手术”：把两类钟边汇入的三处内站（编号 $6, 7, 8$）暂时删去，剩下的 $16 \times 16$ 主块 $D$ 完全不依赖两只钟的相位！经全域区间舒尔补认证（[`ch39-all-zero-three-mode-gap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-all-zero-three-mode-gap.py)），在 $\delta = 0$ 时五种荷的主块均满足 $\lambda_3(D) < 8.685 < 9.6001 < \lambda_4(D)$；由柯西特征值交错定理，完整 $19 \times 19$ 矩阵的第三特征值立刻被死死压在 $8.685$ 以下。
@@ -134,6 +136,27 @@ $$
 在有效钟角 $(\alpha,\beta)$ 下，写 $p=A+B e^{-i\alpha}+C e^{-i\beta}$。设 $H$ 是完整块，$\mu$ 是删点块最低能量，$e$ 是单位边界方向。补零态满足 $(H-\mu I)v=p e$。在盲点上，归一化投影给出 $u=v$。轻线简单且其余谱在 $\mu$ 上方，因此 $H-\mu I+P$ 在该点正定，其中 $P$ 投影到轻线。其逆 $R$ 在邻域内连续。以 $f=e^*u$ 表示实际振幅，则在盲点有 $df=-G\,dp$，其中 $G=e^*Re>0$。在有效钟角中的绝对实雅可比为 $G^2\big|\operatorname{Im}(\overline{B e^{-i\alpha}}\,C e^{-i\beta})\big|$，其中 $G^2$ 来自振幅导数的实二维缩放。 [边界振幅的导数与雅可比](lean:D5/S3/HilbertOperators/DeletedRowReadout.hasFDerivAt_readout_with_positive_det_factor)
 
 荷 $q$ 的角度变换使物理角中的绝对行列式乘上 $q^2$，每个有效盲点也恰有 $q^2$ 个物理原像。双钟频率界、谱隙和盲点枚举分别由前述算术和模型分析给出。 [模型系数的推导和复算](https://github.com/the-omega-institute/trureturing-experiments/blob/408bafb236c0918d30571356d15798d2cd21a511/experiments/ch39-omega-research/replay/ch39-ray-near-blind-density.md)
+
+**三相量合并零点的边界层。** 固定 $B,C>0$，令 $L=B+C$、$A=L+\varepsilon\theta$。对均匀有效角，$p=A+B e^{-i\alpha}+C e^{-i\beta}$ 的振幅在 $\theta=0$ 有合并零点。在任意固定有界的 $\theta$ 区间，
+
+$$
+\Pr\{|p|\le\varepsilon\}
+=\frac{\varepsilon^{3/2}}{2\pi^2}\sqrt{\frac{2}{LBC}}
+\int_{\mathbb R}\sqrt{[1-(\theta+v^2)^2]_+}\,dv
++O(\varepsilon^{5/2}).
+$$
+
+条件于相对角 $t=\alpha-\beta$，两转动相量的合长度为 $R=\sqrt{L^2-4BC\sin^2(t/2)}$，共同相位均匀。置 $v=\operatorname{sgn}(t)\sqrt{(L-R)/\varepsilon}$ 后，$A-R=\varepsilon(\theta+v^2)$，相对角的雅可比为 $\sqrt{2L\varepsilon/(BC)}(1+O(\varepsilon))$。允许共同相位的归一化长度为 $\varepsilon\sqrt{1-(\theta+v^2)^2}/(\pi L)$ 乘 $1+O(\varepsilon)$。在 $\theta=0$，积分为 $\mathrm B(1/4,3/2)/2$。在 $\theta\ge1$，集合的 Haar 测度为零。对 $0<\theta<1$，虽然振幅已无零点，低于阈值的集合仍有正测度。把边界层传给实际扇区的谱读数和算术采样需要相应的幅度与分布证据。
+
+若一个旋转幅度与阈值同阶，令 $C=c\varepsilon$、$B,c>0$ 固定，仍取 $A=B+C+\varepsilon\theta$。此时合长度为 $R(t)=B+c\varepsilon\cos t+O(\varepsilon^2)$，在相对角上一致。记 $H(z)=\sqrt{[1-z^2]_+}$，则
+
+$$
+\Pr\{|p|\le\varepsilon\}
+=\frac{\varepsilon}{2\pi^2 B}\int_{-\pi}^{\pi}
+H(\theta+c(1-\cos t))\,dt+O(\varepsilon^{3/2}).
+$$
+
+余项用 $H$ 的半阶 Hölder 连续性，在任一有界的 $\theta$ 区间一致。对足够小的 $\varepsilon$，合长度的准确范围是 $[B-C,B+C]$，因而正 Haar 测度恰要求 $-1-2c<\theta<1$。若 $C\to0$ 且 $\varepsilon/C\to0$，固定幅度公式的主项保留，相对误差为 $O(\varepsilon/C)$。例如 $C=c\varepsilon^\alpha$、$0<\alpha<1$ 时，主项的幂为 $(3-\alpha)/2$。若 $C/\varepsilon\to0$，概率除以 $\varepsilon$ 则趋向 $H(\theta)/(\pi B)$。能否在具体扇区实现这些缩放，取决于实际的相量幅度。
 
 固定荷与钟角，轻线随辐边软化能移动多远？写 $H_k(\delta)=H_k(0)-\delta K_k$。三条单位辐边构成一个星图。在极点与三叶均匀单位向量的基下，平凡特征标上的星图块为 $\left(\begin{smallmatrix}3&-\sqrt3\\-\sqrt3&1\end{smallmatrix}\right)$。两个非平凡叶模式在极点相消，各自的本征值为 $1$。其余方向上的星图作用为零，故 $K_k$ 的谱宽依次为 $w_k=4,1,1$。[软化权重的定义](https://github.com/the-omega-institute/trureturing-experiments/blob/cb58c8e64ecea67184e0c1d68a690be098a7a384/experiments/ch39-omega-research/replay/ch39-three-ray-chiral-boundary.py#L34)
 
@@ -271,7 +294,7 @@ $$
 
 回到两组基准钟角。若原来的三条星形边和它们的三条镜像边分别有亏额 $a,b$，反射会交换这两组亏额。$a=b$ 时，两种布局在每个增益上的最小读数都相等。若 $a,b$ 非负且不相等，且 $0<a+b\le10^{-10}$，整条非负增益轴上恰有一次交叉，交叉增益介于 $2.30$ 与 $2.40$ 之间。 [双星边全区间证书](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250518529)记零亏额极限为 $\eta_0$，则交叉增益等于 $\eta_0+\kappa(a+b)+O((a+b)^2)$，其中 $42.288587<\kappa<42.288589$。在上述范围内固定总亏额，比较两种均不平衡的分配，$|a-b|$ 越大，唯一交叉增益越低。 [总亏额的一阶位移](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250238141) · [分配效应的二阶符号](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250359664) · [整个亏额三角形上的排序证明](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250529528) 总亏额为 $10^{-10}$ 时，将三比一的分配改为全部亏额集中于第一组星边，交叉增益降低约 $2.662\times10^{-18}$。 [位移界与直接读数](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250577520)
 
-这些读数也能反推出两组亏额。沿用基准钟角和前述读数归一化，设 $a,b\ge 0$ 且 $a+b\le 10^{-10}$。在增益 $2.30$ 和 $2.40$ 各取布局 $B$ 与布局 $A$ 的最小读数平方之差 $m_B^2-m_A^2$。当 $a\ne b$ 时，这两个有符号差唯一确定有序对 $(a,b)$。平衡线上的差都为零。 [两增益的差分辨识](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250696822) 若在增益 $2.30$ 分别保留布局 $A$ 和 $B$ 在同一已知绝对尺度下的最小读数平方，就能在整个亏额三角形上恢复有序对，包括平衡线。两组参数之差的无穷范数至多是其预测平方读数之差的无穷范数的 $4.59\times10^{10}$ 倍。 [单增益绝对读数与误差界](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250724728) 若三项观测共用已知乘法刻度，每项最小读数的平方上再加同一未知实零点，则在增益 $2.30$ 测布局 $A,B$，再在 $2.40$ 测布局 $A$，便能在整个闭三角形上唯一确定有序亏额和零点，包括平衡线和边界。任取两个预先固定的连续标量读数，总有两组不同的亏额能借助各自的公共零点得到相同的数据。 [公共零点与最少读数](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250818033) 若读数的正比例和零点均为未知公共参数，还需在增益 $2.00$ 补测布局 $A$。布局 $A$ 在 $2.40$ 与 $2.30$ 的读数之差恒正，用它归一化另外两个差，就能在同一闭三角形上恢复两组亏额，再求比例和零点。任意三项预先固定的连续标量读数都不能在整个三角形上做到这一点。 [四项读数及其最小性](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7250948798) 精确辨识对观测精度的要求很高。在平衡线 $a=b$ 上，用第一组经过校准后在增益 $2.40$ 与 $2.00$ 的平方读数之差作单位。公共正比例和零点都可调整时，两组预测各自允许约 $8.68547\times10^{-14}$ 的逐项误差便达到端点 $a+b=0$ 与 $a+b=10^{-10}$ 的相容门槛。平衡线上其余参数对所需的误差均不超过这个门槛。 [平衡线的精确误差界](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7251164797) 固定零亏额模型的刻度与零点，在这一误差限下甚至有同一组四项观测，同时与整条平衡线相容，每个候选模型各用一对校准参数。 [共用观测的构造](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7251261994)
+这些读数可以反推出两个亏额。在基准钟角与 $a,b\ge0$、$a+b\le10^{-10}$ 下，已知绝对尺度时，在增益 $2.30$ 分别记录布局 $A,B$ 的最小读数平方，就能辨明有序对。若这些平方读数共用未知正比例和零点，在 $2.30$ 测 $A,B$、再在 $2.00,2.40$ 测 $A$，这四项仍足以辨识。同一组数据还能检验平衡假设 $a=b$，并给出平衡模型中与给定误差限相容的总亏额范围。 [校准、最少读数与平衡拟合](appendix-a-core-replay-certificates.md#sec-ou-appa-mirror-balance)
 
 极点增益也可能要由读数本身校准。先固定已知的钟角和共同亏额，写 $B$ 为普通站矩阵，$p$ 为未加权极点行，$A_g=(B;gp)$ 为候选增益 $g>0$ 下的读出矩阵。轻态 $x$ 的振幅和范数均未知。若 $B$ 可逆，普通站先确定 $x$，再由极点读数除以 $px$ 求出真增益 $\eta$，前提是 $px\ne0$。在普通站的盲点，取 $Bv=0$、$pv\ne0$，任何候选增益 $g$ 都可以把轻态改为 $x+(\eta/g-1)(px/pv)v$，逐站复现同一组读数。
 
@@ -501,6 +524,12 @@ $\Phi_\mu$ 的 Choi 矩阵是向量化矩阵 $W_\theta$ 的外积平均。若其
 
 总超荷为零时，单个站点仍可能带电。在这个只含物质、没有链路电通量的自由壳中，可以直接检验填满态与逐站超荷中性子空间的重叠。先考察超荷为奇数的两种多重态。要使每站中性，它们在各站合计的占据数都须为偶数。由三个轻模的占据投影算出，这一条件在四枚候选上的概率均小于 $1.42\times10^{-4}$。再固定这些奇数荷的站点占据，剩余偶数荷须在每一站精确抵消其超荷。把十九个站点的待抵消量作一次整数加权求和，仅要求和在模 $65521$ 意义下相等，已经把四枚候选的逐站中性概率上界都压到 $1.37\times10^{-8}$ 以下。带有动力学链路的格点理论还可用电通量的散度平衡物质荷。[填满态的轻带投影及其固定谱源](https://github.com/the-omega-institute/trureturing-books/issues/2863#issuecomment-7246104667)
 
+可用一个独立指定的有限制备比较，检验平均密度遗漏了什么；它不假定上述自由壳或吸引模型实际产生这些制备。取三个内站与三个外站，每站的十五个分量采用已给出的超荷与重数 $q=(1,-4,2,-3,6)$、$d=(6,3,3,2,1)$（[荷扇区输入](https://github.com/the-omega-institute/trureturing-books/issues/2855#issuecomment-7245901482)），将内外同分量轨道配成四十五对，其余轨道留空。制备甲以相等概率填满全部内轨道或全部外轨道；制备乙在每对中独立等概率占据一个轨道。每次制备都有四十五个粒子、零总超荷，且两者在这九十个轨道上的单粒子密度矩阵均为 $I_{90}/2$。然而，三个内站的总占据 $N_T$ 在甲中只取 $0,45$，在乙中服从 $\mathrm{Binomial}(45,1/2)$：两者均值同为 $45/2$，方差分别为 $2025/4$ 与 $45/4$，内站全满概率分别为 $1/2$ 与 $2^{-45}$。由于 $\sum d_q q=0$、$\sum d_q q^2=120$，内站总超荷 $Q_T$ 的均值也同为零，但 $\mathbb E[Q_T^2]$ 分别为 $0$ 与 $90$。因此，对这两种指定制备，占据方差与超荷二阶矩给出不同的测量预测，即使完整单粒子密度相同。这里没有指定链路态或非阿贝尔单态投影，不能据此判断局部高斯约束是否满足，也不能把这些数值当作四枚候选的基态预测或电通量代价。
+
+通量概率相同仍可有不同的相干读出。另行指定三维制备空间，按基底 $|-1\rangle,|0\rangle,|1\rangle$ 定义无量纲算符 $E=\operatorname{diag}(-1,0,1)$、$T=|0\rangle\langle-1|+|1\rangle\langle0|$、$X=T+T^\dagger$ 与 $Y=i(T-T^\dagger)$；这些是有限比较的假设，不是从上述壳模型导出的链路算符。比较纯态 $|\psi\rangle=(|-1\rangle+\sqrt{23}|0\rangle+|1\rangle)/5$ 与其完全去相干制备 $\rho_d=\operatorname{diag}(1,23,1)/25$。两者的完整 $E$ 测量分布都是 $(1,23,1)/25$。然而，在分别制备的样本上测量 $X$ 与 $Y$，直接矩阵计算给出纯态的二阶矩分别为 $2$ 与 $46/25$，去相干制备则均为 $48/25$，所以二阶矩之差分别为 $4/25$ 与零。完整读出也可复算：按本征值 $(-\sqrt2,0,\sqrt2)$ 排列，纯态的 $X$ 概率为 $(1/2-\sqrt{46}/25,0,1/2+\sqrt{46}/25)$，$Y$ 概率为 $(23/50,2/25,23/50)$；去相干制备的两种读出均为 $(12/25,1/25,12/25)$。这里的区别来自指定制备的相干项，而非通量占据概率；这项三维计算没有给出满足局部高斯约束的物质—链路实现，也没有预测上述四枚候选的动力学。
+
+还可使完整粒子数分布相同，而让超荷关联不同。沿用前述十五个分量的[荷扇区输入](https://github.com/the-omega-institute/trureturing-books/issues/2855#issuecomment-7245901482)，在一个站点另行指定两种对角占据混合：制备丙以各半概率占据三个荷为 $-4$ 的分量或其十二分量补集；制备丁先以各半概率选取粒子数 $N=3$ 或 $12$，再在相应大小的全部分量子集中均匀抽样。这些是有限制备假设，不是自由壳的动力学预测。两者的每个分量占据概率都为 $1/2$，完整粒子数分布完全相同，且平均超荷均为零。丙的 $(N,Q)$ 只取 $(3,-12)$ 与 $(12,12)$，故 $\mathbb E[NQ^2]=1080$；丁在两种粒子数下都有 $\mathbb E[Q^2\mid N]=144/7$，故 $\mathbb E[NQ^2]=1080/7$。两者相差 $6480/7$，因此即使测得完整粒子数分布和全部单分量平均占据，也不能在这两种指定制备之间作出选择；联合测量粒子数与超荷可以区分它们。两种制备均未指定补偿荷、链路态或非阿贝尔单态投影，平均中性不代表逐次测量满足局部高斯约束。
+
 补上链路以后，可以问平衡这些站点电荷需要多少电通量。在十九站点的 $135$ 条等权边上任选方向，把测得的整数超荷记为 $Q$，允许每个测量构型分别选取满足散度约束 $Bm=Q$ 的链路通量。以 $\sum_e m_e^2$ 计，允许实数通量时，四枚候选上的平均最小代价在 $21.330$ 与 $21.635$ 之间。只给平均电荷配通量，所得代价均小于 $0.00271$，可见主要贡献来自电荷的量子涨落。紧致 $U(1)$ 链路的电通量取整数时，四个平均最小代价都大于 $30.54$ 且小于 $41.024$。这些界对填满态的电荷测量分布取平均。若电哈密顿量为 $H_E=(\kappa/2)\sum_e m_e^2$，相应的平均电能界还须乘以 $\kappa/2$。[壳图的站点次序与边](https://github.com/the-omega-institute/trureturing-experiments/blob/0382ed8bb2cd901b85f322063845a616acca1b88/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
 
 实通量还能给出一个具体的物质哈密顿量。把每种站点荷构型所需的最小实流代价记为 $V(Q)$，在自由哈密顿量上加一个对角项 $\lambda V(Q)$。取共同化学势 $\mu=9.3$。若 $0\leq\lambda\leq0.01393$，四个背景上全局单态扇区的新基态与原填满态的重叠模方均超过 $99\%$。这个范围由自由壳能隙和填满态下 $V(Q)$ 的方差共同控制。若将对角势改为每个构型的最小整数通量代价，同一重叠界在 $0\leq\lambda\leq0.00533$ 仍成立。
@@ -556,29 +585,45 @@ $$
 在同一族制备中固定 $0<|t|<1/2$。给定迹一半正定源 $S$，记 $C_t(S)$ 为所有满足 $XX^*=S$ 的七词振幅中第七个系数 $c_7$ 模长的最小值。为求最费系数的源，把前述加权和写作 $\operatorname{tr}(HX)=tc_7/6$，其中 $H$ 是实对称矩阵，对角元为零，$(H_{23},H_{31},H_{12})=(-1,2,-1)/2$。词空间包含所有复转置对称矩阵：对角元已可任取，$d_t$ 与 $ud_t+d_tu$ 的非对角三元组分别正比于 $(1,1,1)$ 和 $(5,4,3)$，而 $d_t^2$ 的加权和非零，补足第三个方向。取谱分解 $S=\sum_j\lambda_j z_jz_j^*$，本征向量正交归一。任取三个符号 $\epsilon_j=\pm1$，对称振幅 $X=\sum_j\epsilon_j\sqrt{\lambda_j}\,z_jz_j^{\mathsf T}$ 都生成同一个 $S$。对八种符号组合取平均，$|\operatorname{tr}(HX)|^2$ 的交叉项相消，故
 
 $$
-\frac{t^2 C_t(S)^2}{36}\le\sum_j\lambda_j|z_j^{\mathsf T}Hz_j|^2
-\le\operatorname{tr}(H^2S).
+\frac{t^2 C_t(S)^2}{36}\le\sum_j\lambda_j|z_j^{\mathsf T}Hz_j|^2\le\operatorname{tr}(H^2S).
 $$
 
-秩一源的代价可以逐条射线算出。写 $P_x=xx^*$，其中 $\|x\|=1$，并记对易子的像平面为 $L=\{x:x_1-2x_2+x_3=0\}$。每个因子都形如 $xy^{\mathsf T}$，其中 $\|y\|=1$。若 $x,y$ 线性无关，因子的反对称部分就以二者张成的平面为像，故该平面必须是 $L$。反过来，若 $x,y\in L$，则 $xy^{\mathsf T}-yx^{\mathsf T}$ 必为对易子的倍数，因为一个二维平面内两向量的外积只张成一个方向。对称部分又总在词空间内。于是平面外的 $y$ 只能与 $x$ 相差一个相位，平面内则可统一取 $y=(1,1,1)^{\mathsf T}/\sqrt3$，此时 $Hy$ 垂直于 $L$。由迹配对得到
-
-$$
-C_t(P_x)=\frac{6}{|t|}
-\begin{cases}
-|2x_1x_3-x_2(x_1+x_3)|,&x\notin L,\\
-0,&x\in L.
-\end{cases}
-$$
+秩一源 $P_x=xx^*$ 的每个因子都形如 $xy^{\mathsf T}$，其中 $\|x\|=\|y\|=1$。记对易子的像平面为 $L=\{x:x_1-2x_2+x_3=0\}$。若 $x,y$ 线性无关，反对称部分的像就是二者张成的平面，故该平面必须是 $L$。反过来，$x,y\in L$ 时，它们的外积与对易子只差一个标量因子，而对称部分已在词空间中。因此平面内可取 $y=(1,1,1)^{\mathsf T}/\sqrt3$，此时 $Hy$ 垂直于 $L$，给出 $C_t(P_x)=0$。平面外的 $y$ 与 $x$ 只差一个相位，代入迹配对即得 $C_t(P_x)=6|2x_1x_3-x_2(x_1+x_3)|/|t|$。
 
 $H$ 的本征值为 $-1,(1\pm\sqrt3)/2$，所以对所有源所得的迹上界仅当 $S$ 为到 $w=(1,1-\sqrt3,1)^{\mathsf T}$ 所张直线的正交投影时才达到 $\|H\|_{\mathrm{op}}^2$。由于 $w\notin L$，代入其单位向量便得到最大代价 $3(1+\sqrt3)/|t|$，且极大源唯一。[最坏情形的推导与精确矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249361387)
 
 现在固定制备，只改变所测的源。若从平面外趋近 $L$ 内的一条射线，则在极限处代入 $x_2=(x_1+x_3)/2$，得到代价趋于 $3|x_1-x_3|^2/|t|$，而该射线本身的代价为零。平面内只有 $(1,1,1)^{\mathsf T}$ 所张射线处连续，最大跳幅 $6/|t|$ 只在 $(-1,0,1)^{\mathsf T}$ 所张射线处达到。在平面外，按 $X=xv^*$ 的记法，唯一的右因子射线由 $v=\bar x$ 给出。复共轭保持两射线投影之差的算子范数，因此在任意两条这样的射线之间，右因子的距离恰等于源的距离。[逐射线代价、测量误差与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7249482263)
 
-代价的跳变也会发生在正定源内部。取实正交归一基 $e=(1,1,1)^{\mathsf T}/\sqrt3$、$h=(-1,0,1)^{\mathsf T}/\sqrt2$、$n=(1,-2,1)^{\mathsf T}/\sqrt6$，其中 $n$ 垂直于对易子的像平面 $L$。设正定源 $S$ 满足 $Sn=\gamma n$，且 $\gamma$ 是 $S$ 的单重最大或单重最小本征值。记 $\beta=h^*Sh$，则手工推导给出 $C_t(S)=6\max(0,\sqrt\gamma-\sqrt\beta)/|t|$。
+法向上的源强度何时迫使我们使用第七个词？取实正交归一基 $e=(1,1,1)^{\mathsf T}/\sqrt3$、$h=(-1,0,1)^{\mathsf T}/\sqrt2$、$n=(1,-2,1)^{\mathsf T}/\sqrt6$，其中 $n$ 垂直于对易子的像平面 $L$。设迹一半正定源满足 $Sn=\gamma n$，记 $A=S|_L$、$\beta=h^*Ah$。手工推导给出一个判据。固定 $0<|t|<1/2$。若 $\gamma>\lambda_{\max}(A)$，则 $C_t(S)=6(\sqrt\gamma-\sqrt\beta)/|t|$。其余情形只用前六个词就能生成 $S$。在 $t=0$ 处，前六词张成的空间保持不变，第七词也落入其中，故这时 $S$ 可达当且仅当 $\gamma\le\lambda_{\max}(A)$。
 
-把振幅写成 $X=S^{1/2}U$，其中 $U$ 酉。由于反对称部分只作用在 $L$ 内，$X$ 沿 $n$ 的行与列互为转置，故 $\|Xn\|^2=\|X^*n\|^2=\gamma$。于是单位向量 $Un$ 的瑞利商取到单重极值，只能沿 $n$。所有因子因此都按 $L$ 与 $n$ 分块。法向块是模为 $\sqrt\gamma$ 的标量 $z$。平面块可取遍 $(S|_L)^{1/2}V$，其中 $V$ 是任意二维酉矩阵，因为每个这样的分块因子都满足词空间的反对称约束。在这组基下，迹配对化为 $tc_7/6=z-h^*Xh$。当 $Vh$ 取遍平面内的单位向量，$h^*Xh$ 取遍半径 $\sqrt\beta$ 的闭圆盘。$z$ 到圆盘的距离乘以 $6/|t|$，就是所求的最小系数模长。
+先看保持平面的因子。法向块可取模为 $\sqrt\gamma$ 的标量 $z$，平面块可取 $A^{1/2}V$，其中 $V$ 是任意平面酉矩阵。这些因子的反对称部分都只作用在 $L$ 内，故都属于七词空间。它们的迹配对为 $tc_7/6=z-h^*A^{1/2}Vh$，而第二项取遍半径 $\sqrt\beta$ 的闭圆盘。因此 $\beta\ge\gamma$ 时可取 $c_7=0$。若 $\gamma>\lambda_{\max}(A)$，把任意因子写成 $X=S^{1/2}U$，其中 $U$ 酉（奇异源也可延拓极分解中的等距映射）。沿 $n$ 的行与列互为转置，故 $\|Xn\|^2=\|X^*n\|^2=\gamma$。于是 $Un$ 的瑞利商取到单重最大值，$Un$ 只能沿 $n$。此时每个因子都保持平面，$z$ 到上述圆盘的距离即给出所述代价。
+
+剩下的是 $\beta<\gamma\le\lambda_{\max}(A)$。此时可将法向与平面内一个方向混合。取平面内的正交归一基 $r,r'$ 使 $r^*Ar=\gamma$，这是因为 $\lambda_{\min}(A)\le\beta$。令 $v=A^{1/2}r/\sqrt\gamma$、$b=A^{1/2}r'$，则 $v$ 为单位向量且 $A=\gamma vv^*+bb^*$。取平面内垂直于 $v$ 的单位向量 $w$，记 $F=[n\ v]$。对任意二阶对称酉矩阵 $V$ 和单位相位 $\zeta$，振幅 $X=\sqrt\gamma FVF^{\mathsf T}+\zeta b w^{\mathsf T}$ 都属于词空间，且因 $F^{\mathsf T}\bar w=0$ 而满足 $XX^*=S$。由于 $H$ 在 $L$ 上的压缩为 $-hh^*$，平面项的配对模为 $|w^{\mathsf T}Hb|\le|h^*b|\le\sqrt\beta$。记 $D=F^{\mathsf T}HF$，则 $D_{11}=1$。取 $V$ 的对角元为 $x\pm iy$、两个非对角元均为 $iz$，其中实参数 $(x,y,z)$ 满足 $x^2+y^2+z^2=1$。$\operatorname{tr}(DV)$ 是从 $\mathbb R^3$ 到 $\mathbb C$ 的实线性函数，核与球面相交。取 $z=0$ 时两项对齐相位，其模可达 $1+|D_{22}|$。由连通性可选 $V$ 使 $\sqrt\gamma|\operatorname{tr}(DV)|=|w^{\mathsf T}Hb|$，再选 $\zeta$ 使两项抵消。[混合因子的构造与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7252094363)
 
 例如在 $(e,h,n)$ 基中取 $S_\delta=\operatorname{diag}(3/7-\delta,1/7,3/7+\delta)$，其中 $0\le\delta<2/7$。在 $\delta=0$ 处，原坐标中的 $X_0=(\operatorname{diag}(1,-2,1)+J/3)/\sqrt7$ 平方即得 $S_0$，三个非对角元相等使加权和为零。只要 $\delta>0$，法向本征值就成为单重最大值。虽然 $\|S_\delta-S_0\|_{\mathrm{op}}=\delta$，最小本征值始终为 $1/7$，代价却从零跳到正的单侧极限 $6(\sqrt3-1)/(\sqrt7\,|t|)$。[极端本征值处的因子与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7251961314)
+
+当法向不再是本征向量时，即使固定源的谱，改变相位也可能迫使我们使用第七个词。取 $Sh=0$，记 $a=S_{ee}$、$\gamma=S_{nn}>0$、$b=S_{en}$。因 $S_{hh}=\|X^*h\|^2=0$，振幅的第二行为零。沿 $n$ 的行列互为转置，故三行依次为 $(p,q,r),(0,0,0),(r,0,z)$。迹配对为 $z+\sqrt2 r$，前六词的配对为零，即 $z=-\sqrt2 r$。计算行内积得 $\gamma=3|r|^2$、$b=p\bar r-\sqrt2|r|^2$、$a=|p|^2+|q|^2+|r|^2$。于是六词可达的条件是
+
+$$
+\left|b+\frac{\sqrt2\,\gamma}{3}\right|^2\le\frac{\gamma}{3}\left(a-\frac{\gamma}{3}\right).
+$$
+
+右端若为负，可达集合便为空。否则闭圆盘内每一点都给出因子。取 $r=\sqrt{\gamma/3}$、$p=b/r+\sqrt2 r$，余量 $a-|p|^2-|r|^2$ 就是可供 $|q|^2$ 取的非负数。例如，固定 $a=\gamma=1/2$、$b=e^{i\theta}/4$，源的本征值始终是 $3/4,1/4,0$。代入圆盘不等式，六词可达当且仅当 $\cos\theta\le-3/(4\sqrt2)$，两个边界相位都取到。圆盘外的源在 $t=0$ 处不可达，$t$ 趋近零时所需的最小第七系数模正比于 $1/|t|$，因为可选振幅构成固定的紧集，而每个振幅的配对都是 $tc_7/6$。[各相位的精确代价、任意秩二支撑上的判据与原矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7252241013)
+
+制备沿直线趋近失秩点时，第七个系数最快能增长到什么阶？固定一个有三个相异本征值的三阶实对称制备 $u$，令另一个实对称制备为 $d_t=d_0+tE$。假设 $u,d_0$ 无公共本征向量，七词在零点失秩，而在充分小的非零实数 $t$ 处线性无关。对给定直线，所有迹一半正定源的每个复七词因子都满足 $|c_7|=O(|t|^{-3})$。这个三次阶可由同一个秩一源取到（手工推导）。
+
+在 $u$ 的实正交本征基中，按循环次序 $(i,j,k)$ 记 $a_i=(d_t)_{jk}$、$b_i=(d_t)_{ii}$，令 $m_i$ 为 $u$ 的第 $j,k$ 个本征值之和。失秩点的三个 $a_i$ 均非零。事实上，无公共本征向量至少需要两条非零边；若恰有两条，则 $d_0$ 与 $ud_0+d_0u$ 在这两条边上已给出两个独立方向，而 $d_0^2$ 在缺边上取其余两边之积，七词便已独立。取非零实向量 $\lambda$ 同时垂直于 $(1,1,1)$ 和 $m$，对 $Y=(X+X^{\mathsf T})/2$ 计算 $\ell_t(X)=\sum_i\lambda_iY_{jk}/a_i$。前六词在该式中都为零，故 $\ell_t(X)=c_7 F(t)$，其中 $F(t)=\sum_i\lambda_i(-b_i+a_ja_k/a_i)$。写 $a_i=A_i(1+r_it)$、$h_i=(r_i-r_j)(r_i-r_k)$、$w_i=\lambda_i A_1A_2A_3/A_i^2$。多项式除法给出 $F(t)$ 的一次项与常数项之外的余项 $t^2\sum_i w_i h_i/(1+r_it)$。若三个斜率相异，四阶消失要求 $\sum_i w_i h_i=\sum_i r_i w_i h_i=0$，从而 $w_i h_i$ 正比于 $1/h_i$。但 $w_i$ 有正有负，$w_i h_i^2$ 无法全相等。若恰有两个斜率相同，二阶项仅剩一项且非零；若三者相同，$F$ 为仿射函数。七词在零点外独立保证 $F$ 不恒为零，而 $\|X\|_F=1$ 保证分子一致有界。
+
+仍取 $x=(1,1,0)^{\mathsf T}/\sqrt2$，改用 $u=\operatorname{diag}(1,4,9)/14$ 和正定迹一制备
+$$
+d_t=\frac{I+J+tE}{6},\qquad
+E=\begin{pmatrix}4&0&-1\\0&4&2\\-1&2&-8\end{pmatrix},\qquad |t|\le 1/16 .
+$$
+取 $\lambda=(5,-8,3)$ 得 $\ell_t(xx^{\mathsf T})=9$、$F(t)=-2t^3(7-t)/[(1-t)(1+2t)]$。当 $t\ne0$ 时，对称词已张成全部转置对称矩阵，故 $xx^{\mathsf T}$ 是因子。由于 $x$ 始终在对易子的像平面外，各因子只差整体相位，因而 $|c_7|\sim 9/(14|t|^3)$。即使允许任意迹一混合输出，只要求目标概率至少为 $0.99$，最小系数模仍为 $\Theta(|t|^{-3})$。零点处六词空间的最大目标概率约为 $0.986083$。前六词保持独立，使这一概率上界连续变化；达到 $0.99$ 的单位振幅因此必须与六词空间保持正距离。而 $d_t^2$ 到该空间的距离恰为 $|F(t)|/\|\ell_t\|$，其中 $\|\ell_t\|$ 是 Frobenius 对偶范数，在零点连续且非零。[三次阶的推导与精确投影复算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7255033488)
+
+若把要求的概率恰好定在失秩点的六词上限，沿这条直线的两个方向会给出不同的代价。记 $P_t$ 为到前六词空间的 Frobenius 正交投影，$\rho_t=\lambda_{\max}(TP_tT^*)$ 为其最大目标概率。在所有满足 $p(X)\ge\rho_0$ 的单位七词振幅中，记 $C(t)$ 为 $|c_7|$ 的最小值。对充分小的 $t>0$，前六词就能达到要求。沿 $t<0$ 逼近零点时，$|t|^2C(t)\to K$，其中 $6.55907<K<6.55908$（手工推导）。
+
+这一侧少了多少目标概率？对六词投影求导，得到 $\rho'_0\approx0.195985$，所以概率缺口是一阶的。取 $N_t$ 为与前六词正交且随 $t$ 连续变化的单位转置对称矩阵，$v$ 为 $TP_0T^*$ 最大本征值的单位本征向量。投影计算给出 $\beta=|v^*TN_0|\approx0.045135$。从六词空间移出距离 $r$ 时，沿 $N_t$ 的分量可以调相，而原分量只需缩短为 $\sqrt{1-r^2}$ 倍。最大本征值是单根，优化的输出射线趋于 $v$，故在 $(t,r)\to(0,0)$ 时，最大概率的平方根为 $\sqrt{\rho_t}+(\beta+o(1))r$。补足缺口所需的最小距离于是渐近于 $\rho'_0|t|/(2\sqrt{\rho_0}\,\beta)$。第七词自身到六词空间的距离却只有 $|t|^3/3+o(|t|^3)$。两距离相除，便得到 $K=3\rho'_0/(2\sqrt{\rho_0}\,\beta)$。[临界概率的推导与原矩阵的精确验算](https://github.com/the-omega-institute/trureturing-books/issues/2890#issuecomment-7255242651)
 
 **七个词的条件数（`ARGUED`）。** 从振幅反求七个系数时，误差会放大多少？先固定各词的尺度，令 $u=U/\operatorname{tr}U$、$d=D/\operatorname{tr}D$，以 $Wc$ 表示系数为 $c\in\mathbb C^7$、按 $I,u,d,u^2,ud,du,d^2$ 排列的振幅。系数取欧氏范数，振幅取 Frobenius 范数。在上型第 $2{,}345{,}666$ 个零点与下型第 $964{,}890$ 个零点的两个制备盒内，$W$ 的最小奇异值大于 $0.000155736$，最大与最小奇异值之比介于 $17092.48$ 与 $17092.53$ 之间。用区间包住七个词，再对舍入后的词计算Gram 矩阵，以精确的行列式符号即可核对这些界。因此，词空间中两个振幅的系数差满足 $\|\Delta c\|_2\le\|\Delta X\|_F/\sigma_{\min}(W)$。给定协方差后，每个容许因子 $X=Wc$ 都满足 $\|c\|_2\le\sqrt{\operatorname{tr}S}/\sigma_{\min}(W)$，因为 $\|X\|_F^2=\operatorname{tr}S$。协方差仍允许每个非零因子取任意整体相位。[条件数证书与推导](https://github.com/the-omega-institute/trureturing-books/issues/1771#issuecomment-7236486034)
 
@@ -626,159 +671,7 @@ $H$ 的本征值为 $-1,(1\pm\sqrt3)/2$，所以对所有源所得的迹上界�
 
 内部球壳上的三个正本征值绝不自动等同于四维手征外尔费米子。首先横着一条硬限制：如果正权磁拉普拉斯自身提供荷一零模，那么所有整数荷的平行输运都可以同时规范化为平坦，彻底丧失非平凡磁通。因此，必须区分**内部边界手征零模**与**四维格点重叠手征算子**两条显式升维路径。
 
-### 7.2.1 三射线单侧边界伙伴、钟边覆盖与零陈数
-
-在内部球壳侧，几何拓扑给出了清晰的低模读取结构：
-
-- **三射线单侧边界伙伴**：十九点壳上存在三条最小分母射线；对每类标准模型表示，在三条射线的首站缺去一侧手征伙伴后，精确留下**三个同手征内部零模**。
-- **唯一三站点覆盖与零陈数**：三条射线首站恰是球壳全部钟边的**唯一最小三站点顶点覆盖**；随着两只钟绕遍整个相位环面 $\mathbb{T}^2$，三条低模循环特征标线丛的第一陈数严格为 **$(0, 0, 0)$**，意味着低模纤维丛在钟环面上整体平凡、无拓扑缠绕障碍。
-- **外端三点轨道读出与内站盲相位**：每组三条时钟边的外端轨道均能在全相位域稳定独立地读出全部三个轻态，重构矩阵的逆放大因子严格小于 $4$；相反，三条内射线首站上存在使某一轻模完全不可见的“盲相位”。
-
-原壳上有四个站各与其余十八站相连。沿极小圆弧联络绕这四点组成的四个无钟三角面各走一圈，取荷一输运的实部。唯一读数最大的面恰以三条射线的首站为顶点，与其余三面的读数相差 $g=\sqrt{3267/3268}/817$。在这三个边界站取动能权为零，在极点取 $g$，其余站取 18 减去该站的邻站数。指定这些权的正支撑为右手空间，用权的平方根乘磁拉普拉斯的对应行，得到的内部质量块恰有三个左手零模。对所有高度和物质荷，第一个正平方质量至少为 $9g>0.01101422$。若也把这个质量块用于 Grassmann 色制备，给前十四枚正黎曼零点等权并固定平均裸平方迹 30，则对每个共同裸平方质量 $M>0$，按 $1:12$ 混合 $(-1,-1,2)$ 和 $(-4,0,4)$ 的平均对数行列式都严格高于第十一章边点模型的 $46:3$ 制备。在 $M=1$ 且各高度共用同一色型分布时，全整数色格上存在最优制备。任取一个最优制备，在两个钟的净绕数都为零的 433 个原壳三角面中，恰有 70 个面的色基本表示归一化 Wilson 迹实部的均值为负，而 $46:3$ 制备在这些面上均为正。上述选边界的四个面全在其中，符号对所有零点读出高度相同。 [三角面选择与质量隙](https://github.com/the-omega-institute/trureturing-experiments/blob/d8f67671e8a888a41463082cc4ad23f7809b122b/experiments/ch39-omega-research/replay/ch39-three-step-boundary-chirality.py) · [同一手征块的行列式比较](https://github.com/the-omega-institute/trureturing-experiments/blob/1c53807259c96a58443775c448511a5f3116b582/experiments/ch39-omega-research/replay/ch39-chiral-bare-mass-witness.py) · [第十一章的边点制备](ch11-induced-gravity-and-dark-energy.md#sec-ch11-visible-spectrum-gap) · [最优制备的存在性](https://github.com/the-omega-institute/trureturing-experiments/blob/085799ff95c07e64cc71c97e46c2640ef43d0866/experiments/ch39-omega-research/replay/ch39-chiral-color-attainment.py) · [三角面符号检验](https://github.com/the-omega-institute/trureturing-experiments/blob/58b0f0eafb84c67376492ecfcc59c89b9b73686a/experiments/ch39-omega-research/replay/ch39-chiral-color-triangle-signs.py)
-
-若允许色型随高度而变，仍取前十四枚零点等权、$M=1$，只要求十四枚合在一起的平均裸平方迹为 30，则联合制备在全整数色格上也达到最优值。对每个联合最优制备，第一枚零点的主导色型都是 $(0,0,0)$。同一组 70 个三角面上的归一化色 Wilson 迹实部的条件均值在第一枚为正，在第 2 至 14 枚均为负。其余 363 个面在十四枚上均为正。每个面的输运相位固定，符号变化来自给定高度下的色型概率。若先用零色背景下一整代费米子的行列式给前 36 枚零点赋权，再用同一手征块以裸平方质量 1 联合选色并保持全体平均裸平方迹 30，则对任意正的赋权裸平方质量，这 70 个面的读数恰在第 1、26、27、33 枚为正，其余 32 枚均为负。 [联合最优制备的存在性](https://github.com/the-omega-institute/trureturing-experiments/blob/d618e1565cc0c17682bc67c34b1c333d34d26aa9/experiments/ch39-omega-research/replay/ch39-joint-color-attainment.py) · [逐高度的三角面符号](https://github.com/the-omega-institute/trureturing-experiments/blob/d618e1565cc0c17682bc67c34b1c333d34d26aa9/experiments/ch39-omega-research/replay/ch39-chiral-color-triangle-signs.py) · [三十六枚零点的物质赋权与读数](https://github.com/the-omega-institute/trureturing-experiments/blob/ac3d4247a5f9eb810fba5adde7d45c39a80f58be/experiments/ch39-omega-research/replay/%E5%8D%81%E4%B8%89%E4%B8%8E%E5%8D%81%E5%9B%9B%E4%B8%AA%E7%AD%89%E6%9D%83%E9%9B%B6%E7%82%B9%E7%9A%84%E5%8E%9F%E7%89%A9%E8%B4%A8%E8%A1%8C%E5%88%97%E5%BC%8F%E9%80%89%E6%8B%A9.md#%E7%94%A8%E5%89%8D%E4%B8%89%E5%8D%81%E5%85%AD%E6%9E%9A%E7%9A%84%E7%89%A9%E8%B4%A8%E9%AB%98%E5%BA%A6%E6%9D%83%E6%A3%80%E9%AA%8C%E5%90%8C%E4%B8%80%E6%89%B9%E4%B8%89%E8%A7%92%E9%9D%A2)
-
-### 7.2.2 五步单纯形重叠核、十九点壳升维与有限程味匹配
-
-进入真正的四维欧氏格点时，常数通量共用的有理度量是 $g = I - J/5$（该度量将在[第十章](ch10-regge-gravity-and-spin2.md)同样充当四维单纯形雷吉引力的平直底座）。在这一度量上构造**五步单纯形威尔逊—重叠核**（[`ch39-simplex-overlap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-simplex-overlap.py)）：
-
-1. **三物种自由质量窗**：当威尔逊调节器质量 $m$ 落在区间
-
-   $$
-   \frac{25 - 5\sqrt{5}}{4} \;<\; m \;<\; \frac{7}{2}
-   $$
-
-   之内时，自由核恰好给出**三个同手征定向的外尔物种**，其重叠核的统一谱隙精确等于 $m$ 到最近窗口端点的距离（在格盒边长为 $30$ 的倍数时取到）。
-2. **光滑磁通的普法夫指数律**：对严格闭合的五步核（负对角步取四条坐标链的逆积），取 $m = 139/40$，只要有限周期盒上单位荷方格的主转数全都至多为 $2^{-29}$，手征指数便严格等于
-
-   $$
-   I = -3\operatorname{Pf}(C),
-   $$
-
-   其中 $C$ 为六个整数磁通组成的 $4 \times 4$ 反对称矩阵（[`ch39-smooth-flux-index.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-smooth-flux-index.py)）。例如两面单位磁通精确给出 $I_{\bar{\mathbf{5}}} = -6$、$I_{\mathbf{10}} = -18$，且所有满足同一光滑界的对角规范场中，各 Cartan 行列式荷统统精确抵消。
-
-3. **十九点壳升维为四维重叠核**：将十九点壳质量矩阵本身作为四维威尔逊质量项、令外部规范输运在十九分量间共用，小曲率规范场下**十九点壳的完整重叠指数恰为单份指数的三倍**，而其余十六个重层的手征指数全部为零。更进一步，零超荷磁通的小曲率弱扇区以及纯超荷的全部容许磁通扇区都拥有规范不变的三代外尔测度——甚至允许四维每个格点在零点 #11431 与 #133931 之间独立切换，仍保有同一测度与三倍指数！让两只钟分别沿不同空间轴各绕相位环面一周时，只要控制相邻格点的质量变化界，四维核在整个构型空间仍维持严格谱隙 **$> 0.008$**。这一升维核的局域性有显式常数：凡方格误差不超过 $1/200$，任一正零点常数壳的重叠核满足 $\|D(x, y)\| \le 1155\,e^{-0.001523793\,d(x, y)}$，测度构造中的加藤（Kato）输运项对两条相距 $d$ 的链的二阶变分，在一代十五个分量上合计不超过 $1.002 \times 10^{20}\,e^{-0.003047586\,d}$（变分范数取各表示中的最大值），常数与体积无关；四维各格在 #11431 与 #133931 之间任意切换时，率降到 $0.000850412$，前因子仍有限。这些界要到约 $2900$ 至 $25000$ 个格距之外才小于一，衡量的是谱隙仅约 $10^{-2}$ 时该估计方法的上界尺度，不是物理关联长度（[符号核与输运项的显式界](https://github.com/the-omega-institute/trureturing-experiments/blob/d2ca3fd9b24cc2591e2d49a308c04407fce60ee0/experiments/ch39-omega-research/replay/%E5%8D%81%E4%B9%9D%E7%82%B9%E5%A3%B3%E9%87%8D%E5%8F%A0%E6%A0%B8%E4%B8%8E%E6%B5%8B%E5%BA%A6%E8%BE%93%E8%BF%90%E9%A1%B9%E7%9A%84%E6%98%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%B1%80%E5%9F%9F%E6%80%A7.md) · [常数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/d2ca3fd9b24cc2591e2d49a308c04407fce60ee0/experiments/ch39-omega-research/replay/ch39-shell-overlap-kato-locality.py)）。
-
-   完整测度流还包含参考测度的连接。它对两条不同链的二阶变分可分为反对称的曲率部分与对称部分，两者的身份不同。曲率部分只由手征投影决定，与参考测度的具体构造无关；这是测度项的可积性条件（文献结果，未在本书形式化：M. Lüscher，*Abelian chiral gauge theories on the lattice with exact gauge invariance*（1999），第 3.4 节，[10.1016/S0550-3213(99)00115-7](https://doi.org/10.1016/S0550-3213%2899%2900115-7)）。由此，参考连接的曲率等于终点三个标准重叠块的贝里（Berry）曲率，完整测度的曲率等于十九点壳投影的贝里曲率，加藤输运项的曲率恰为两者之差。曲率部分也有与体积无关的显式常数：凡方格误差不超过 $1/200$，参考连接的曲率在一代十五个分量上合计不超过 $2.606 \times 10^6\,e^{-0.15069244\,d}$，任一正零点常数壳的完整测度曲率不超过 $1.184 \times 10^{16}\,e^{-0.003047586\,d}$。对称部分则不由手征投影与容许性条件决定：在不限定局域范围的容许参考测度类中，给参考测度乘以一个局域的规范不变相位，就能把对称部分放大到任意倍，并使其衰减慢于任一给定的率。因此对称部分须对所选的参考测度构造另行估计（[曲率部分的显式界与对称部分的任意性](https://github.com/the-omega-institute/trureturing-experiments/blob/c9b3a7d9d302879ba9a8d632ed831bdb31cb1dc3/experiments/ch39-omega-research/replay/%E5%A4%96%E5%B0%94%E6%B5%8B%E5%BA%A6%E6%B5%81%E7%9A%84%E6%9B%B2%E7%8E%87%E9%83%A8%E5%88%86%E6%98%BE%E5%BC%8F%E6%8C%87%E6%95%B0%E5%B1%80%E5%9F%9F%E8%80%8C%E5%AF%B9%E7%A7%B0%E9%83%A8%E5%88%86%E5%8F%AF%E9%9A%8F%E5%8F%82%E8%80%83%E9%80%89%E6%8B%A9%E4%BB%BB%E6%84%8F%E6%94%BE%E5%A4%A7%E4%B8%94%E8%A1%B0%E5%87%8F%E4%BB%BB%E6%84%8F%E5%8F%98%E6%85%A2.md) · [常数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/c9b3a7d9d302879ba9a8d632ed831bdb31cb1dc3/experiments/ch39-omega-research/replay/ch39-shell-measure-curvature-locality.py)）。对称部分里与相位选取无关的那一部分可以单独定出：它随相位的变动是相位泛函的海森矩阵，不随相位改变的是它的旋度，而旋度恒等于曲率的一阶导数；在凸的或单连通的场区域上，对称部分模去相位海森矩阵后的等价类由旋度完全决定，全局情形未判定。曲率导数同样有与体积无关的显式界：参考端点上，三条链的十五个分量合计不超过 $7.929 \times 10^7\,e^{-0.07534622\,P}$，$P$ 为三个基点的周长，对一切相位选取成立；若直接计算指数而不采用粗放界 $e^{6b} \le 1/(1-6b)$，并完整计入多维链图卡上的全部同链碰撞情形（$10$ 个六预解项加上三方向同落一链时至多 $4$ 个五预解混合导数项，给出 $80\rho^6 e^{6b} + 16\rho^5 e^{4b} < 88\rho^6 e^{6b}$，因参考端点与常数壳上 $80 + 16/(\rho e^{2b})$ 分别小于 $86.344$ 与 $80.138$，均严格小于 $88$），则可将相位无关旋度前因子在全图卡范围内收紧为参考端点 **$6.84 \times 10^7\,e^{-0.075346220\,P}$** 与常数壳 **$1.514 \times 10^{19}\,e^{-0.001523793\,P}$**（追踪议题 `#2840`）。在纯超荷切片上平凡场的一个凸邻域内，若取沿每条射线平行输运的定相，超荷方向的参考对称部分不超过 $2.434 \times 10^{12}\,e^{-0.11301933\,d}$；但这条定相规则规范不变当且仅当十五分量加权的手征密度在该邻域上恒为零，小格点上的数值迹象指向它不为零，尚未证明。所以这些界还不是任何容许参考测度的对称部分常数，对所选构造的显式常数仍待给出（[对称部分的相位无关部分与射线定相](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/%E5%87%B8%E7%89%87%E4%B8%8A%E5%A4%96%E5%B0%94%E6%B5%8B%E5%BA%A6%E6%B5%81%E5%AF%B9%E7%A7%B0%E9%83%A8%E5%88%86%E6%A8%A1%E7%9B%B8%E4%BD%8DHessian%E7%94%B1%E6%9B%B2%E7%8E%87%E5%AF%BC%E6%95%B0%E5%86%B3%E5%AE%9A%E4%B8%94%E7%BA%AF%E8%B6%85%E8%8D%B7%E5%87%B8%E7%89%87%E4%B8%8A%E7%9A%84%E5%B0%84%E7%BA%BF%E5%AE%9A%E7%9B%B8%E5%8F%82%E8%80%83%E9%83%A8%E5%88%86%E4%BB%A5%E7%8E%87%E9%9B%B6%E7%82%B9%E4%B8%80%E4%B8%80%E4%B8%89%E6%8C%87%E6%95%B0%E5%B1%80%E5%9F%9F.md) · [常数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/ch39-measure-symmetric-part-ray-gauge.py)）。
-
-**固定扇区计数下的指数。** 取一个对称排序的两步比较核，固定 $m=139/40$ 与 $1\le\lambda\le100$。取正整数 $B,M$，其中 $5$ 与 $M$ 互素。在四边长均为 $5M$ 的周期盒上，按 $12,13,14,23,24,34$ 的顺序取常曲率方格转数
-$$
-\frac{(1,Mx,My,Mz,Mw,0)}{M^2},
-\qquad x,y,z,w\in\mathbb Z,\quad \lvert x\rvert,\lvert y\rvert,\lvert z\rvert,\lvert w\rvert\le B.
-$$
-各平面总磁通均为整数。若 $44B/(7M)<10^{-12}$，整族共享一个正谱隙下界，且对应同一个有三个轻动量的自由核。模 $M^2$ 的交换签名由前两列生成，周期签名则由 $5M e_1,5M e_2$ 生成。因此每个背景都有 $625M^2$ 个磁平移中心扇区，每个扇区恰含一份不可约表示。比较核的普法夫指数律给出单扇区指数 $c(yz-xw)$，其中 $c$ 是该核的非零系数。 [扇区计数](https://github.com/the-omega-institute/trureturing-books/issues/950#issuecomment-7243864719) · [比较核的谱隙与指数律](https://github.com/the-omega-institute/trureturing-books/issues/950#issuecomment-7242660081)
-
-归一化指数的取值恰是两个有界整数积之差。最大的绝对值为 $2B^2$，次大值为 $2B^2-B$，因为最大的两个乘积为 $B^2$ 和 $B(B-1)$。例如，取 $M=2^{44}$、$B=2$，归一化指数遍历 $-6$ 到 $6$ 的每个整数，另有 $\pm8$。这族背景给出了绝对值 $6\lvert c\rvert$ 和 $8\lvert c\rvert$ 之间的缺口。总指数等于单扇区指数乘以扇区数。连续护隙路径保持负谱投影的秩，因此总指数不同的核位于不同的护隙连通分支。
-
-当 $B\ge2$ 时，每个绝对值至多为 $B^2+2B-2$ 的整数都能由两个有界整数积之差实现。除法带余数先覆盖 $0$ 至 $B^2+B$，随后用 $B^2+B+r=B(r+2)+(B-1)(B-r)$ 覆盖 $1\le r\le B-2$ 的余量。对奇数 $B\ge5$，连续覆盖延伸至绝对值 $B^2+3B-3$。例如，取 $M=2^{47}$、$B=16$，精确枚举得到全段 $[-394,394]$，而 $\pm395$ 缺席。总指数由单扇区指数乘扇区数，因此在同一有限盒上，这段指数区分出至少 $789$ 个保持谱隙的连通分支。 [推导及精确复算](https://github.com/the-omega-institute/trureturing-books/issues/950#issuecomment-7244634433)
-
-在零磁通下，四维单纯形格上的三个轻锥并不天然享有三阶对称。在裸动能层面，三个物种的平移特征只允许交换共轭一对，而不支持十九点壳上的三阶坐标轮换，并且裸动能从二、三阶余动量展开起就区分三个中心。能否靠有限程改进把三锥色散拉平？答案是一套清晰的有限步分级结构（[`ch39-finite-taste-jets.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-finite-taste-jets.py)）：
-
-- 仅用单步虚部的严格递增五次多项式，即可在整个三物种质量窗内配平三个轻锥的全部二、三阶色散并保留自由谱隙（五次最小；固定原威尔逊项时，四阶两个动量不变量留下不可消去的差）。
-- 若要三个轻中心的**完整重叠算子**在相同余动量下匹配到 $K\ge1$ 阶，至多用 $2\lceil K/3\rceil$ 步。另一构造至多用 $\max(2,K-1)$ 步。对 $K=4,5$，三步均已足够。步数指极分解前核中五种基本平移及其逆的最长字长。$K=1,2,3$ 时最少恰需两步。单步核若配平三个非退化锥的线性项，必会产生额外的轻动量点。
-
-记 $z_j=e^{i\theta_j}$、$u=\tfrac15\sum_j z_j$。两步动能向量 $Y_j=\operatorname{Im}(z_j\bar u)$ 在五个中心附近完全相同。可选择一个两步标量，使它在三个轻中心的展开到二阶均为零，在两个重中心取正值。取其 $n$ 次幂后，它在轻点附近只贡献 $O(|k|^{3n})$。记轻点处取负值的威尔逊标量为 $B$，归一化算子是 $Y/(-B)$ 的解析函数。由于 $Y=O(|k|)$，三个中心的完整算子匹配到 $3n$ 阶。在 $B$ 中加入中心移位不变的 $1-|u|^2$ 的适当倍数，可使其在其他动能零点均取正值。由自由环面的紧性可得统一正隙，将整个核乘以正整数即可达到原谱隙下界，且极分解所得的归一化算子相同。另用逐分量 Hermite 插值，奇数 $K$ 至多用 $3K$ 步、偶数 $K$ 至多用 $3K+1$ 步，即可在每个动量逐点控制核范数不低于原值。
-
-要配平到五阶，标量在轻中心可以有非零曲率，只需三个轻中心的曲率及其余四阶以内的展开系数相同。一个显式三步构造取 $N=\sum_j z_j^2/5$、$c=\cos(2\pi/5)$、$t=2(1+c)$ 和 $f=-(t+6c)/(6t+28c)$，令
-$$
- F=t-1+\Re\!\left(2tfu-t(1+f)u|u|^2-tfN\bar u-5fu^2+fN+(1+4f)u^3\right).
-$$
-$F$ 在三个轻中心取零，在两个重中心均取 $5(1+\sqrt5)/4$。傅里叶矩的精确复算给出轻中心共同的四阶展开。令 $B=-1+F+32(1-|u|^2)$，在 $Y$ 的线性项为 $k$ 的单位下，自由谱隙至少为 $1/200$，三个同定向轻锥的完整矩阵匹配到五阶。若动能向量在中心移位下不变，四阶与五阶的最短作用程都是三步，六阶恰需四步。此时四阶匹配强制标量的三阶展开相同，而这对两步标量已强制五个中心同值。六阶匹配对三步标量施加的相应约束秩为七，已强制取平均后的轻重中心同值。即使允许任意动能向量，只要三个轻中心的威尔逊质量相等，四阶与五阶匹配仍恰需三步。对两步核，三次傅里叶矩恒等式迫使两个标量梯度差的正加权平方和正比于四维余动量的欧氏二次型。平方和的秩至多为二，故两个梯度差均须为零。此时四阶匹配又强制重中心与轻中心同号。因此一般两步解必须具有不全相等的轻中心质量，且零号中心的动能展开满足秩亏条件。固定五个中心质量后，这类标量落在一个余维至少为四的代数集合内。写 $b=-B$，给它加上 $t(\sin\theta_1+\cos\theta_1-\sin\theta_2-\cos\theta_2)$，五个中心的质量均固定。即使每个 $t$ 都另选动能向量，也至多有十二个实数 $t$ 能配平四阶。理由是一个四十八次行列式在每个可行点至少要有四重零点，才能容纳四个独立速度方向。更一般地，取 $\sum_j v_j=0$，给同一标量加上 $\sum_j v_j(\sin\theta_j+\cos\theta_j)$。即使同时改变四个独立权重，每个这样的四维族也只有有限多个候选。例外点上是否有解仍待确定。[构造、谱隙与精确秩检验](https://github.com/the-omega-institute/trureturing-experiments/blob/fe602dba36bfa75bd1e664c4e570947104ce8685/experiments/ch39-omega-research/replay/ch39-three-step-fifth-jet.md)
-
-还可以单独检验一对轻中心。若威尔逊标量在这两点同值且梯度相同，动能三阶项之差就是二次型 $H$ 乘余动量 $x$。两步带电频率的三次幂张成十四维空间；四个分量同时满足这一限制，迫使 $H$ 正比于 $\sum_i x_i^2$。再比较置换平均后的四阶项，第三个轻中心也必须取相同质量，遂落入上述等质量障碍。因此，若恰有两个轻中心同质量，任何两步解都必须在这两点具有不同的标量梯度。[两中心的系数推导](https://github.com/the-omega-institute/trureturing-experiments/blob/6c8a495f532db3784728865920b7f1194566f057/experiments/ch39-omega-research/replay/ch39-three-step-fifth-jet.md#coinciding-scalar-first-jets-at-any-pair-of-light-centers)
-
-质量不全相等时，三个轻中心的对数梯度 $d\log(-B)$ 也不能全相同。若它们相同，把每个中心的动能除以该点的正质量后，三阶差便是余动量乘一个二次型。分别对三坐标作交错和、对两对互不相交的坐标作交换投影，两组检验在十维二次型空间中均有秩九，迫使这个二次型正比于欧氏平方范数。此时可以对动能作置换平均；四阶系数对相位的要求与三个轻质量均为正相矛盾。这个限制也适用于三个中心共有同一个非零对数梯度的情形。[对数梯度与轻质量的相位条件](https://github.com/the-omega-institute/trureturing-experiments/blob/b4d8ad6e50863b86bc90688571f46b235f77ad84/experiments/ch39-omega-research/replay/ch39-three-step-fifth-jet.md#common-logarithmic-gradients-at-three-positive-light-masses)
-
-还可以用两点的曲率检验质量。记 $m_s=-B_s(0)>0$，在各中心把标量除以自身的 $m_s$。若两个外侧中心的对数梯度相同，且归一化标量的二次项之差正比于 $\sum_i x_i^2$，则四阶配平要求 $m_0=(m_+^2+m_-^2)/(m_++m_-)$。例如两侧质量为 $1,2$ 时，中间质量必须为 $5/3$。对任意一对轻中心，若两点归一化标量的一阶、二阶项都相同，四阶配平会迫使三个质量全相等。[两点曲率的质量判据](https://github.com/the-omega-institute/trureturing-experiments/blob/51aa7b2469249f9640368fa776e45d9f771556bd/experiments/ch39-omega-research/replay/ch39-three-step-fifth-jet.md#a-mass-test-from-the-curvature-at-two-centers)
-
-质量与梯度还有一个联合限制。令 $g_s=d(-B_s)(0)$。任何两步解都要求三个点 $(m_s,g_s)$ 仿射无关。若质量不全相等而 $g_s=g_*+m_s v$，取一个同时消去常数和质量的中心线性组合，它也消去梯度。三、四阶比较将质量差限制到一个例外比值；在该比值处，两个带电傅里叶矩阵的秩分别为 $20,99$，迫使带电动能系数具有置换对称性。取平均便得到梯度全为零、轻质量仍为正且不全相等的三个标量振幅，已被共同对数梯度的障碍排除。仿射无关时的完整四阶匹配仍然开放。[质量与梯度的联合限制](https://github.com/the-omega-institute/trureturing-experiments/blob/50902f50eecc74bcd202cb3e300afa8ac3cf7c7a/experiments/ch39-omega-research/replay/ch39-three-step-fifth-jet.md#the-wilson-gradient-contrasts-cannot-be-affine-in-the-mass-contrasts)
-
-动量反演还给出一个锐的作用程界。若 $B(-\theta)=B(\theta)$，或动能向量满足 $Y(-\theta)=-Y(\theta)$，四阶配平的最短作用程都是三步。两种条件中的任意一个都会使外侧中心相对于中间中心的振幅比 $R_\pm(x)=B_\pm(x)/B_0(x)$ 满足 $R_+(x)$ 与 $R_-(-x)$ 的二阶展开相同，其中一阶项可以非零。取动能的反演奇部，二步频率在每个分量上只给出三十个正弦系数。三阶条件确定这些系数，剩下的两个四阶横向分量不能同时为零。上述三步构造同时具有两种反演性质。[反演条件与精确消元](https://github.com/the-omega-institute/trureturing-experiments/blob/7ec305604987e42d8047a24d57078f004be3da5d/experiments/ch39-omega-research/replay/ch39-three-step-fifth-jet.md#reflection-of-two-outer-amplitude-jets)
-
-仿射无关的轻中心数据已可在有隙二步模型中实现。令 $\alpha=2\pi/5$、$\epsilon=\lambda=10^{-3}$，一个显式核给出 $m_s=1+\epsilon\sin(2s\alpha)$ 与 $g_s=-\lambda\epsilon\cos(2s\alpha)(x_1-x_2)$。两端质量不同，梯度相同且与中间梯度不同，故三组数据仿射无关。自由谱隙至少为 $1/300$，恰有三个正定向轻中心。三个完整矩阵匹配至三阶，因此标量色散匹配至四阶。固定此标量，仅比较中间与任一外侧轻中心的完整四阶展开，再加上五个中心的动能零值，便在全部 $61$ 个二步频率上给出满列秩：重选动能也无法使这一对达到完整四阶匹配。[显式二步核、全环面谱隙与两点秩检验](https://github.com/the-omega-institute/trureturing-experiments/blob/95d40941c33bb2a8a930d4b0fdba3ba2e372885c/experiments/ch39-omega-research/replay/ch39-three-step-fifth-jet.md#a-gapped-example-with-affinely-independent-light-data)
-
-甚至在选取标量曲率之前，一般的一阶数据就已排除四阶配平。固定三个轻质量及两个相对振幅 $b_\pm/b_0$ 的梯度，把未知的二步动能系数、相对标量二次项和共同速度尺度代入三阶比较，得到 $300\times265$ 的矩阵。若其秩为 $263$，所有三阶解均由两个共轭复解生成。实动能必须同时使用二者，而四阶横向项的消去要求它们在两端的二次振幅均相等，这与三个正质量不全相等矛盾。故候选只可能出现在秩至多为 $262$ 处。在质量各异的情形，以及每一种恰有两质量相等的情形中，这都是一阶数据空间的真代数子集；其中是否有解仍开放。[三阶矩阵、四阶差项与精确子式](https://github.com/the-omega-institute/trureturing-experiments/blob/e6589f0e8cb29f58a4beb1fea1d439ad27e164be/experiments/ch39-omega-research/replay/ch39-three-step-fifth-jet.md#a-cubic-rank-test-using-only-light-masses-and-gradients)
-
-在各类不等轻质量的一个开集内，只看中间轻锥的二阶弯曲就有一个必要判据。一个四阶配平的二步核，至少要在十条成对方向中的一条上，于二阶偏离自身的速度直线。设在速度坐标中，动能向量的二次项 $S$ 在十条方向上都满足 $S(w)$ 平行于 $w$。上述两个参考解也有这一性质，因为 $P(w_i^2)_i=-w$。减去它们的线性组合并消去径向二次项后，原来 $35$ 个二次振幅仅余五个。三阶匹配给这五个振幅和八个相对梯度分量施加 $75$ 条双线性条件。分别乘以每个振幅，系数矩阵的秩为 $120$，恰等于两个振幅与一个梯度分量相乘所得的单项式数。在质量对 $(2,3),(2,2),(1,2),(2,1)$ 处均可核验这一点，并可推广到各自质量层中的非空 Zariski 开集。只要相对梯度非零，余项就必须消失，剩下的参考解张成空间无法通过实四阶比较。[成对方向与精确秩计算](https://github.com/the-omega-institute/trureturing-experiments/blob/0a4a7b9f2d07c70f6a6818b183c245251bed348f/experiments/ch39-omega-research/replay/ch39-three-step-fifth-jet.md#a-candidate-must-bend-transversely-in-its-central-quadratic)
-
-固定上述满秩区域内的轻质量，并指定两个相对梯度的共同方向。即使这个方向通过了射影检验，至多也只有 $35$ 个梯度大小可能给出参考解之外的三阶解。减去参考组合后，用 $q$ 表示中心动能二次项中 $35$ 个非径向系数。若梯度大小为 $t$，解一个可逆常系数子矩阵便将未知的动能和标量系数写成 $tAq$。从中读回二次项就得 $q=tKq$，其余方程再要求 $Pq=0$。因此 $t^{-1}$ 必须是 $K$ 的特征值，且有特征向量落在 $\ker P$ 中。多项式 $\det(I-tK)$ 的常数项为一，次数至多为 $35$。候选射影方向的维数至多为四，如今各方向只留下有限个大小，因此八维仿射梯度空间中剩下的候选集维数也至多为四。四阶比较与全环面条件仍待满足。[二次项回读与梯度大小的有限谱](https://github.com/the-omega-institute/trureturing-experiments/blob/7c4cd0833029ffa4090aa485de300ab17310b127/experiments/ch39-omega-research/replay/ch39-three-step-fifth-jet.md#finite-gradient-magnitudes-on-each-exceptional-direction)
-
-再加入两个重中心的动能零值，还能限制梯度的方向。两个相对梯度共有八个分量，约去共同的非零倍数后，其方向属于七维射影空间。对质量各异及三种恰有两质量相同的情形，各有一个非空的质量开集，使其中每组质量允许的候选梯度方向都落在维数至多为四的代数集合内。证明给出一个完全避开候选方向的射影平面：在平面的三个参数上，七次系数矩阵秩为 $1260$，故平面上每个方向的任意非零幅度都被排除。四个开集分别包含归一化外侧质量 $(2,3),(2,2),(1,2),(2,1)$。[射影平面与七次系数矩阵](https://github.com/the-omega-institute/trureturing-experiments/blob/f01fc9fbc239c1170b53d068ed4e6739b7291497/experiments/ch39-omega-research/replay/ch39-three-step-fifth-jet.md#projective-directions-of-the-relative-wilson-gradients)
-
-环面上有十条圆周经过全部五个中心，每条都给出只涉及标量核的检验。在 $(2,2,2,-3,-3)$ 的排列 $w$ 中选定两个 $-3$ 的位置，令 $k=tw$。二步动能分量在此圆周上的词频率从 $-6$ 到 $6$。取 $z=e^{it}$，五个中心零点给出分解 $z^{-6}(z^5-1)P(z)$，其中 $\deg P\le7$。中央速度可逆，故至少一个分量满足 $P(1)\ne0$。对 $s=\pm1$，记 $r_s(t)=b_s(tw)/b_0(tw)$、$\xi_s=\exp(6\pi i s/5)$。四阶匹配要求 $\xi_s^{-1}P(\xi_s e^{it})-r_s(t)P(e^{it})=O(t^4)$。所得八式作用于 $P$ 的八个系数，因此每条圆周上的行列式都须为零。
-
-只要某一条圆周上的 $r_+$、$r_-$ 到三阶都为常数，对应矩阵的元素便化为 $j^d(\xi_s^{j-1}-r_s(0))$，其中 $0\le d\le3$、$0\le j\le7$。对不全相等的三个正轻质量，行列式严格为正。将其乘以 $b_0(0)^4/90000$，再把从小到大排列的质量写成 $a,a+b,a+b+c$。对每种质量次序，所得四次式的十二个非零系数均为正，其中包括 $a^2b^2$ 和 $a^2c^2$ 的系数。故轻质量不全相等时，每条圆周上都须至少有一个相对振幅的方向三阶喷射含非常数项。被排除的标量轮廓仍允许任意横向梯度。其余标量轮廓能否与某个二步动能场完成匹配，仍待解决。[方向行列式与精确质量不等式](https://github.com/the-omega-institute/trureturing-experiments/blob/4772204deec723877aafdf9bf951eba50ec30bcf/experiments/ch39-omega-research/replay/ch39-two-step-directional-curves.md)
-
-各条圆周上的相对振幅离常数至少有多远？归一化 $b_0(0)=1$，记 $\delta=((m_+-1)^2+(m_--1)^2)^{1/2}$，令 $J$ 为 $r_+,r_-$ 在零处一至三阶导数绝对值的最大值。在任意紧致的正质量比范围内，存在常数 $c>0$，使十条圆周上逐条都有 $J\ge c\delta$。等质量时，$\sin(5t)$、$\cos(5t)-1$ 给出常数比矩阵 $M_0$ 的两个线性无关核向量，因此其伴随矩阵为 $O(\delta)$。行列式关于两个质量差的二次首项正定，在其余点严格为正。故在该紧集上，质量不全相等时有 $\|M_0^{-1}\|\le C/\delta$。完整矩阵与 $M_0$ 相差 $O(J)$ 且有非零核，由此即得下界。
-
-在任一条圆周上，这个线性阶可以达到。对预先给定的任意一对充分小的质量差，取 $G(t)=1+p(\cos t-1)+q\sin t$，使 $G(\pm6\pi/5)=m_\pm$ 且 $p,q=O(\delta)$。令 $Y=\sin(5t)G$，从 $G$ 减去 $\prod_{s=0,\pm1}(1-\cos(t-6\pi s/5))^2$ 的充分大正倍数得到 $b$。两轮廓的频率均可由二步词实现。其余七个动能零点的 $b<0$，圆周核有隙。三个轻中心的 $Y_s/b_s$ 匹配至四阶，且 $J=O(\delta)$。同时满足全部横向匹配仍待解决。[线性下界与圆周构造](https://github.com/the-omega-institute/trureturing-experiments/blob/58b7a54d7cab9b71156149c3644e8bd6ba487d79/experiments/ch39-omega-research/replay/ch39-two-step-directional-curves.md)
-
-十条圆周的读数能否决定横向项？设标量和四个动能分量都按同一标尺测量原始值。每条圆周上等距的十三次采样即可确定限制后的傅里叶多项式。将二步核的 $61$ 个频率 $f$ 按圆周上读到的 $f\cdot w$ 归类，所得线性限制的秩为 $55$。其六个不可见实模恰是沿三角形 $(1,i,j)$ 的有向正弦环流，其中 $2\le i<j\le5$。在只有两个坐标值的圆周上，三条边的非零差成反向对而相消。在四维中，这些环流从三阶开始，其三次项足以确定六个系数。各差多项式在沿 $\mathbf1$ 平移下不变，单项式 $k_i^2k_j$ 直接读出 $i,j\ne1$ 的边系数。
-
-为原始读数任选一个延拓，记其匹配残差为 $R_s=b_0Y_s-b_sY_0$。低阶项已确定质量 $m_s$、全部梯度，以及共同的定向轻速度 $V$ 是否存在。到四阶为止，其他延拓在各中心加入同一个不可见标量三次项 $h$ 和动能三次向量 $T$。若 $m_s\ne m_0$，要求 $[R_s]_3+(m_0-m_s)T$ 为零便唯一确定 $T$。接着四阶方程要求
-$$
- [R_s]_4+(db_0-db_s)T+(m_s-m_0)h\,Vk=0.
-$$
-在标量三次式上，乘以 $Vk$ 是单射。逐分量检查求得的 $T,h$ 是否属于六维环流空间，并检验两个外侧中心的方程。连同中心条件和至二阶的匹配，这就给出局部延拓的充要判据。质量不全相等时，给定的原始数据至多对应一个完成匹配的二步核，其全环面能隙及额外零点仍需核验。质量全相等时，轻中心方程对不可见标量环流的依赖消失，而重中心符号条件已排除二步匹配。[傅里叶限制及横向延拓](https://github.com/the-omega-institute/trureturing-experiments/blob/c395bcb72b60ded4d5037b8061271af98d199fb2/experiments/ch39-omega-research/replay/ch39-two-step-transverse-extension.md)
-
-两个重中心的速度也限制轻中心的标量曲率。在共同轻速度 $V$ 的坐标中写 $A_\pm=V^{-1}dY_{\pm2}$。若某条圆周的八阶 Hermite 矩阵秩为七，四个动能分量只能共用核中的同一条函数。因此沿整条圆周，动能向量都落在轻中心切向 $Vw$ 所张的直线上。到重中心求导可知，$A_+$ 和 $A_-$ 都保持方向线 $\mathbb Rw$。在十个方向中任取六个，保持这六条线的四维线性变换都只能是标量。任取五条线，这种变换的空间至多二维。只要一个重速度在上述坐标中不是标量，至少五条圆周的矩阵就必须降到秩六或更低。若两个重速度模掉标量矩阵后线性无关，至少六条圆周必须降秩。
-
-降秩还固定了哪些可测量量？取 $h=4\pi/5$，在一条圆上按位置 $sh$ 给两个外轻点编号，写 $R_s(t)=b((t+sh)w)/b(tw)$、$\lambda_s=R_s(0)$。从动能除去五个中心共用的因子 $\sin(5t/2)$，余下函数只有 $1/2,3/2,5/2,7/2$ 四个正频率及其负频率。秩至多六时，核中有一个函数 $q$ 在三个轻点都为零。若 $\lambda_++\lambda_-\ne\sqrt5-2$，可将它归一到 $q'(0)=1$。其余一阶、二阶匹配条件由质量和相对梯度唯一确定 $q$。三阶条件便给出两项曲率 $3R_s''(0)=q'''(sh)-\lambda_s q'''(0)-3R_s'(0)q''(0)$。十个方向的二次读数可以独立指定，二步实标量允许独立改变两个相对 Hessian。因此在上述质量平面以外固定质量与梯度后，两种重速度条件分别要求至少十个和十二个独立的曲率等式，具体方向可随解而变。一般二步核能否在全环面实现四阶匹配仍开放。 [方向线、质量例外与曲率约束的推导](https://github.com/the-omega-institute/trureturing-experiments/blob/a129d9b657111655f75daf90f2fb6a07e8375d75/experiments/ch39-omega-research/replay/ch39-two-step-heavy-velocities.md)
-
-恰在例外平面 $\lambda_++\lambda_-=\sqrt5-2$ 上，一阶读数受到约束。记 $c=\cos(h/2)$、$s=\sin(h/2)$、$C=(\lambda_+-\lambda_-)(4c^2-1)/(4sc)$。设 $L$ 为两个相对标量梯度之和。对每条降至秩六或更低的圆周，零值核函数在中心可有简单零点或二重零点。简单零点时，在 $\pm h$ 对匹配方程求二阶导数再相加，得到 $L(w)=3C$。二重零点时，二阶条件把函数固定到一条直线，再求三阶导数给出 $L(w)=2C$。
-
-只要一个重速度不是标量，至少五个方向须取这两个值。任意五个方向都张成四维空间。两外质量相等时，这迫使 $L=0$。两外质量不等时，选取四个独立方向，逐一指定 $L(w)/C$ 为 $2$ 或 $3$，再检验其余方向。合并重复项后，恰有 180 个协向量在五个方向命中，150 个在六个方向命中，没有能命中七个方向的协向量。若两个重速度模标量线性无关，便只剩后面 150 个一阶候选。逐项满足完整矩阵射流和全环面谱隙仍须另验。[两类零点推导与精确枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/d89cfca2771f93edde994bc74069074ab3ed9c95/experiments/ch39-omega-research/replay/ch39-two-step-heavy-velocities.md)
-
-若两个重速度在轻速度标架中都是标量，可直接看圆周动能偏离切线 $Vw$ 的部分。把动能投到模掉这条直线的商空间，投影在五个中心的值与导数都为零。二步的频率界为 $[-6,6]$，提取五个二重零点后只余一阶三角多项式。因此投影必为 $\sin^2(5t/2)G(t)u$，其中 $u$ 是常向量，$G(0)=1$、$G(\pm h)=\lambda_\pm$ 唯一确定 $G(t)=1+p(\cos t-1)+v\sin t$。只要 $u\ne0$，两项相对标量在这条圆周的二阶射流都必须等于 $G(t\pm h)/G(t)$ 的对应射流。
-
-质量不全相等时，两个数 $d_\pm=G'(\pm h)-\lambda_\pm G'(0)$ 至少有一个非零。如果动能在某个方向偏离了切线，两项梯度在该方向的取值便分别固定为 $d_+$、$d_-$。十个方向中最多六个能出现偏离。若至少五个方向出现偏离，两个相对梯度必须分别等于 $d_+$、$d_-$ 乘同一个协向量。这个协向量只有十五种选择，分别由五种单坐标和十种成对坐标的中心化指标给出，比例由单位读数固定。这些限制同样适用于例外质量平面。[横向分量的完整圆周形状与十五种梯度](https://github.com/the-omega-institute/trureturing-experiments/blob/e5a1ffa496d69042c7137252534dd2f424892c40/experiments/ch39-omega-research/replay/ch39-two-step-heavy-velocities.md)
-
-对给定的轻质量和相对梯度，还能直接缩小两个相对 Hessian 的候选范围。把 $m_0$ 归一到一。在双标量重速度情形，对每条圆周用一个在 $Vw$ 上取值为一的线性泛函读取动能，得到 $y_w(t)$。它在五个中心为零，一阶导数在三个轻中心分别为 $1,\lambda_+,\lambda_-$，在两个重中心则是十条圆周共用的两个数。设 $u_w=y_w''(0)$、$g_z=R_z'(0)$。匹配要求 $y_w''(zh)=\lambda_z u_w+2g_z$。五个值、五个一阶导数与三个二阶导数唯一确定六阶三角多项式，因为齐次方程按重数给出十三个零点，超过十二次多项式所能容纳的数目。
-
-于是 $3R_z''(0)=y_w'''(zh)-\lambda_z y_w'''(0)-3g_z u_w$ 是两个共同重速度和十个 $u_w$ 的仿射函数。二十个相对曲率读数至多占十二维。在质量比 $(2,3)$ 的一个算例中，允许各圆周独立插值时达到十二维。若 $\lambda_++\lambda_-\ne\sqrt5-2$，此前非标量重速度的结果至多留下十维。因此无论重速度怎样，给定质量与梯度后，四阶解允许的两个相对 Hessian 都落在若干个至多十二维的仿射子空间内。二步标量本身能提供二十个独立曲率读数，所以这个限制也能用于通过三阶秩检验的梯度。[十三项插值、曲率空间与秩十二的算例](https://github.com/the-omega-institute/trureturing-experiments/blob/0aaaeb86da55a5ecb8f6a59c191ad4e1df35ba5d/experiments/ch39-omega-research/replay/ch39-two-step-heavy-velocities.md)
-
-怎样判断十条圆周的原始读数能否来自同一个二步符号？每个中心的十个函数值须相同，十个切向导数须由一个线性映射给出。这两个条件也已足够。先按中心编号做五点 Fourier 插值，配出五个值与五个导数映射。每条圆周的余项都有五个二重零点，故为 $\sin^2(5t/2)(a_w+b_w\cos t+c_w\sin t)$。令 $Pz=z-\operatorname{mean}(z)\mathbf1$。在方向 $w$ 上，$Pz=-(e^{-3it}-e^{2it})w/5$。取 $Pz$ 的中性二次型与复二次型的实部、虚部，便得到上述三个谐波。二次型可在十个方向上独立取值，故三十个余项系数能够同时实现。每个实分量的五十五个可见参数就分成五个值、二十个导数分量与三十个余项系数。
-
-这个圆周几何还给出全环面的符号要求。轻质量不全相等且两个重速度都是标量时，至少四条圆周上的动能始终沿 $Vw$。每条这样的圆周有三个导数为正的轻零点。若两个重导数中有 $p$ 个严格为正，圆周至少有 $3+p$ 次向上穿零，两次相邻的向上穿零之间必有一次向下穿零。至多 $2-p$ 个中心能承担向下穿零，因此每条这样的圆周至少还有 $1+2p$ 个中心以外的动能零点。不同圆周在中心以外互不相交，故总共至少有 $4(1+2p)$ 个。若相对梯度不属于上述十五种共同形状，下界增至 $6(1+2p)$。有隙而仅保留三种轻物种时，这些点都必须取重号 $b<0$。[共同延拓构造与额外零点的计数](https://github.com/the-omega-institute/trureturing-experiments/blob/0b0e583604124a47f64566b0fa4d5d5d0e7797bc/experiments/ch39-omega-research/replay/ch39-two-step-transverse-extension.md)
-
-十条圆周即使各自有隙、四阶配平且共享同一个原始二步符号，横向四阶条件仍能检出反例。取 $a=\cos h$、$d=\cos(2h)$、$k=-(3+\sqrt5)/2$，令 $Q(x)=1+k(x-a)+10(x-a)^2$。在每条圆周使用同一动能形状 $Y(tw)=y(t)w$，其中 $y(t)=\sin t\,S(\cos t)$、$S(x)=(x-a)(x-d)Q(x)/[(1-a)(1-d)Q(1)]$。由于 $k^2<40$，$Q$ 恒正，五个中心之外只有 $t=\pi$ 一处动能零点。中间轻点的斜率为一，两外轻点均为 $m=(15\sqrt5-29)/426$。
-
-取 $b(t)=P(\cos t)$，用六次多项式配出轻质量 $1,m,m$、两个重质量读数 $b(\pm2h)=-2$、五个中心处的零导数，以及外轻点处使 $y/b$ 匹配到四阶所需的二阶和三阶导数。七条独立方程给出 $b(\pi)=(510363\sqrt5-1159885)/2573750<0$。逐圆因而恰有三个轻零点并有正谱隙。这些圆周的中心值和导数相容，存在一个共同的四维原始符号。然而任一延拓在两个外轻点的标量梯度都为零，且两点的质量相同。配对一阶射流的必要条件要求中间质量也相同，与 $m<1$ 矛盾。因此没有任何延拓能通过完整四维四阶检验。[精确圆周反例与七条插值方程](https://github.com/the-omega-institute/trureturing-experiments/blob/01b0ba01b30b5a6b7ba2b2f0f0e23dd75b84a812/experiments/ch39-omega-research/replay/ch39-two-step-transverse-extension.md)
-
-十条圆周的漏检还可经受独立扰动。中间质量保持为一，两外质量可在 $(m,m)$ 的邻域内任意选择，两个相对标量梯度也可在零附近的八维空间中任意选择。因此可取三个互异的轻质量与两个线性无关的梯度。每条圆周先规定 $y,b$ 的五个值和五个一阶导数。这给各函数留下三个系数，余项为 $1-\cos5t$ 乘 $1,\cos t,\sin t$ 的线性组合。两个外轻点的二、三、四阶匹配正给出六条方程。上述反例处的六阶 Jacobian 行列式模 $101$ 为 $42$、模 $181$ 为 $159$，故实隐函数定理给出附近的匹配圆周。六个动能根都是简单根，轻重符号和圆周谱隙随之保持。
-
-每组圆周数据仍有共同的原始二步延拓。若任意接近原反例的这些数据都含有趋近原点的一列完整四阶解，三阶方程给出的隐形动能环流会随数据收敛，因为中间质量与外质量有正间隔。四阶方程中乘以 $Vk$ 的映射也是单射，隐形标量环流同样收敛。极限就会完成原反例的横向匹配，产生矛盾。因此在一个更小的开邻域内，逐圆有隙且配平，完整横向匹配却始终受阻。[独立扰动与横向完成条件的闭性](https://github.com/the-omega-institute/trureturing-experiments/blob/ec97d6c544b165243afd4fd3958afafb532b9872/experiments/ch39-omega-research/replay/ch39-two-step-transverse-extension.md)
-
-对十条圆周的相容原始读数，还能判定是否存在全环面有隙的二步延拓。除十条成对方向外，再检验五条单坐标方向，其中一项以 $-4$ 转动，其余四项以 $1$ 转动。有隙延拓存在的充要条件是 $(b,Y)$ 在这十五条圆周上处处非零。原因是三角环流等于三个半角差正弦乘积的四倍，符号取决于定向。六个隐形环流共同为零，恰好意味着五个坐标至多取两个不同相位，也就是上述十五条圆周。所有原始延拓在那里完全一致。在其余点至少一个环流非零，可以独立调节五个分量。要产生一个零点，三十个环流系数中有五个必须由其余二十五个和四个环面坐标确定。所得二十九维光滑图投到三十维系数空间的测度为零；几乎所有选择都避开零点，再由紧致性获得正谱隙。
-
-对上面的对称反例，五条单坐标圆周上的标量为 $B_1(\cos t)$，动能为 $w\sin t\,S_1(\cos t)$。八次的 $B_1$ 与 $(1-x^2)S_1$ 在 $\mathbb Q(\sqrt5)$ 上互素，故原始数据确有全环面有隙延拓。但在 $[0.259,0.261]$ 与 $[0.354,0.356]$ 两段，$S_1$ 在端点换号而 $B_1$ 始终为正。每段在每条单坐标圆周给出两个非中心角，合计至少二十个额外的重叠算子零点，且所有原始延拓都保留它们。[十五圆周判据、互素检验与符号证书](https://github.com/the-omega-institute/trureturing-experiments/blob/1a3cb91c13e98dba293c02c6bba413df5a0b197f/experiments/ch39-omega-research/replay/ch39-two-step-transverse-extension.md)
-
-这二十个额外零点也给出了可检验的改进方向。把成对圆周动能中的乘子改为 $Q(x)=1+k(x-a)+3(x-a)^2-(x-a)^3$，七条标量插值方程中的重值取 $b(2h)=-3$。两外质量变为 $(14+10\sqrt5)/19$，十条成对圆周仍配平至四阶。对每一类圆周，从动能因子 $S(x)$ 除去已知的外轻根后，Sturm 检验分别给出一个与三个区间内部根。标量在这些根上的符号和分别为 $-1$ 与 $-3$，且 $b(\pi)<0$。因此十五条两值圆周都只含三个指定的轻零点，并存在全环面有隙的原始延拓。任何额外轻物种都只能位于这十五条圆周以外。两外一阶射流仍相同，中间质量不同，故完整横向四阶比较仍会失配。[新乘子、插值与逐根符号证书](https://github.com/the-omega-institute/trureturing-experiments/blob/3e95adaefe3d1219de951eb8d4f240908ca0f11b/experiments/ch39-omega-research/replay/ch39-two-step-transverse-extension.md)
-
-对第二个例子的置换等变延拓，可以把剩余环面也检完。记 $p=\sum_jz_j$，动能为 $P\operatorname{Im}(Az+Dz^2)$，其中 $A=a_0+Ep+F\bar p$。在动能零点，五个虚部相同，记为 $k$。每个坐标相位都是 $Dz^4+Az^3-2ikz^2-\bar A z-D=0$ 的根。若有四个不同相位，根积为 $-1$、五个坐标之积为一，所以重复的相位只能是 $-1$。根和方程又迫使其余三相为 $1,e^{it},e^{-it}$，而这里的精确系数给出 $\cos t>1$。若有三个不同相位，重数只能是 $(3,1,1)$ 或 $(2,2,1)$。以三重相位或两个二重相位之积记为 $e^{it}$，根和与根积把两种情形分别化为关于 $\cos t$ 的三次和二次方程。每种在 $(-1,1)$ 仅有一个实根；符号检验表明对应的两个单位相位之和的模大于二。端点也与根积或模界矛盾。
-
-因此全环面的动能零点全在已检的十五条圆周上。这个二步核全域有隙，恰有三个同定向非退化轻物种，十条成对圆周的矩阵射流均配平至四阶，完整四维射流却失配。对这个例子重做六变量插值，Jacobian 行列式模 $101,181$ 分别为 $77,136$。正谱隙与轻零点的非退化性在小扰动下保持，故上述结论也能同时容纳三个互异轻质量和两个线性无关的相对梯度。一般二步核能否配平完整四阶射流依然开放。[全环面相位分类、符号证书与稳定性](https://github.com/the-omega-institute/trureturing-experiments/blob/0cd4d9fbdd3dd638ac442d858b60fc9d5745deb1/experiments/ch39-omega-research/replay/ch39-two-step-transverse-extension.md)
-
-相同的精度也约束最短作用程。在五个中心连续三轻、其余两个重中心的标量色散均为四时，任一有隙的平移不变实标量与克利福德向量核，若配平完整算子，必须有 $12r\ge 2K+7$；只配平标量色散也须有 $24r\ge 2K+10$。沿零和方向 $(2,2,2,-3,-3)$ 绕环面一周会经过所有五个中心。长度 $r$ 限制了沿此方向所见的傅里叶频率，而三轻中心的匹配要求相邻读数的差在两处出现高重数零点，两者给出上述必要界。一般阶数的最短作用程仍待确定。[插值构造、谱隙与五中心下界](https://github.com/the-omega-institute/trureturing-experiments/blob/021220d28b25ffdc2bcbe07f1ad59675b464edcb/experiments/ch39-omega-research/replay/%CE%A9%E5%A4%8D%E7%AE%97%E8%AF%B4%E6%98%8E.md#%E4%B8%89%E4%B8%AA%E8%BD%BB%E9%94%A5%E9%85%8D%E5%B9%B3%E5%88%B0%E4%BB%BB%E6%84%8F%E6%8C%87%E5%AE%9A%E6%9C%89%E9%99%90%E9%98%B6%E9%9C%80%E8%A6%81%E5%A4%9A%E8%BF%9C%E7%9A%84%E4%BD%9C%E7%94%A8)
-
-轻锥数固定时，手征指数还能取多少个值？在对称排序的两链路重叠比较族中，取质量 $139/40$、固定动能尺度 $\lambda\in[1,100]$，以及边长 $5M$、$M=2^{47}$ 的周期格点。六个面的主转数依次为 $(1,Mx,My,Mz,Mw,0)/M^2$。四个整数系数的绝对值至多为 $B=13$ 时，自由核共有三个轻动量，磁平移共有 $625M^2$ 个扇区，每个扇区含一份不可约表示，谱隙有统一的正下界。扇区指数是 $n=yz-xw$ 的固定非零倍数。
-
-靠近最大值时，可把两个正贡献写成 $(B-i)(B-j)$ 与 $(B-k)(B-l)$。于是距最大值的差是 $B(i+j+k+l)-(ij+kl)$。在这同一个格点上，$234\le n\le241$ 的八个整数都能取到。$238$ 与 $240$ 的四项总和只能为 $8$，其余六个指数的总和可为 $8$ 或 $9$。例如 $n=234$ 时，系数 $(-6,12,13,13)$ 和 $(-10,12,12,9)$ 分别实现这两种总和。每个不同的指数对应不同的有隙连通分支，因为负谱投影的秩沿有隙路径恒定。[有限构造、谱隙前提与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/950#issuecomment-7245843254)
-
-下表将这四类从球壳通往四维手征三代的显式构造并列成一张清晰的对照账：
-
-| 构造路径 | 核心条件与质量窗 | 拓扑指数 / 读出常数 | 保留的结构局限 |
-| :--- | :--- | :--- | :--- |
-| 三射线单侧边界伙伴 | 最小分母三射线首站缺单侧伙伴 | $3$ 枚同手征内部零模；唯一 $3$ 站钟边覆盖；钟环面第一陈数 **$(0, 0, 0)$** | 内站存在盲相位；外端三点轨道读出逆放大 $< 4$ |
-| 五步单纯形重叠核 | 度量 $g = I - J/5$，$(25 - 5\sqrt{5})/4 < m < 7/2$ | 自由 $3$ 同手征物种；光滑（方格主转数 $\le 2^{-29}$）指数 **$-3\operatorname{Pf}(C)$** | 裸动能自二、三阶起区分三轻锥，不支持三阶轮换 |
-| 十九点壳四维重叠升维 | 壳矩阵作四维威尔逊质量，共用外部规范链 | 小曲率下全壳重叠指数 **$3 \times$ 单份指数**，十六重层指数恒零 | 逐格切换 #11431/#133931 保测度；双钟空间绕周保隙 $> 0.008$ |
-| 高阶味色散匹配核 | 改进动能与威尔逊标量至任意阶 $K$ | 自由环面至多 $2\lceil K/3\rceil$ 步即可配平完整算子，$K=1,2,3$ 时恰需两步，$K=4,5$ 时三步足够 | 引入光滑或粗糙规范背景须给出相应的规范协变延拓 |
-
-逐分量插值与原自由核之间存在保隙的连续形变。其规范协变延拓继承足够光滑单位磁通背景上的指数 $-3$。
-
-沿用本节固定扇区计数的对称排序两步比较核，取 $m=139/40$ 和固定的动能尺度 $1\le\lambda\le100$。取 $M=2^{47}$，周期盒的四条边长均为 $5M$。取秩一 $U(1)$ 背景，按 $12,13,14,23,24,34$ 的顺序取常方格主转数 $(1,Mx,My,Mz,Mw,0)/M^2$，其中 $B$ 为整数，$5\le B\le16$，且 $x,y,z,w\in[-B,B]\cap\mathbb Z$。此时 $44B/(7M)<10^{-12}$，满足已建立的谱隙与指数律的曲率条件。整族共享一个正谱隙下界，同一个自由核有三个轻动量，每个背景都有 $625M^2$ 个磁平移中心扇区，每个扇区含一份不可约磁平移表示。单扇区指数为 $cn$，其中 $c$ 是该核固定的非零系数，$n=yz-xw$ 是归一化扇区指数。[比较族、谱隙与扇区指数的前提](https://github.com/the-omega-institute/trureturing-books/issues/950#issuecomment-7244288095)
-
-当 $|n|>B^2$ 时，将两个正的乘积写为 $(B-i)(B-j)$ 和 $(B-k)(B-l)$。若四个亏量之和为 $s$，则指数绝对值距最大值的亏量为 $D=2B^2-|n|=Bs-ij-kl$。令 $t$ 为满足 $\lfloor t^2/4\rfloor\ge B$ 的最小非负整数，$L=Bt-\lfloor t^2/4\rfloor$。在首次重叠区间 $L\le D\le B(t-1)$ 内，每个整数亏量都可取总和 $t-1$。它还能取总和 $t$，当且仅当 $D-L$ 在 $t$ 为偶数时是平方数，在 $t$ 为奇数时是两个连续非负整数的乘积。例如 $B=13$ 时，归一化指数 $249$ 与 $250$ 均容许两种总和，$247$ 与 $248$ 只容许较小的总和。[推导与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/950#issuecomment-7245154697)
+三射线边界伙伴和五步单纯形重叠核的推导见[格点外尔构造与味匹配](ch07-s02-lattice-weyl-and-taste-matching.md)。
 
 ## 7.3 粗糙规范测度障碍、正交希格斯标架与纯弱十二费米子顶点 {#sec-ch07-rough-measure}
 
@@ -821,16 +714,17 @@ $$
 
 这个谱并有定量的有限盒逼近。令 $\mathcal S_L(m)$ 遍历边长 $L\ge3$ 的无扭周期盒里的全部基本链并收集本征值，则 $\mathcal S_L(m)$ 包含于上述谱并，Hausdorff 距离至多 $12\pi/(L-1)$。在有限支撑近似本征向量上乘边长 $L-2$ 的四维乘积正弦窗，按各截窗向量的范数平方加权，对全部窗中心平均相对残差的平方。轴向的归一窗差至多 $\pi/(L-1)$，对角方向至多 $2\pi/(L-1)$。核有八个轴移和两个对角移，各自系数的范数至多一。于是至少有一处截窗满足该残差界，且在周期化时有一层余地保留全部相关输运。这里的盒谱必须遍历链场。前面的 $2\pi/L$ 则是对特定重复背景的近零谱隙估计。[正弦截窗与闭合路径证书](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7249526146)
 
-在 $m=139/40$，三种表示选择共享一个闭区间 $[-R_-,R_+]$，且
-$$
-5.9657626<R_-<5.9657629,\qquad 5.9654400<R_+<5.9654402.
-$$
+在 $m=139/40$，三种表示选择共享一个闭区间 $[-R_-,R_+]$，且 $5.9657626<R_-<5.9657629,\qquad 5.9654400<R_+<5.9654402$。
 
 连通性可以从常值链看出。令前四步依次取两次反射 $A$、两次反射 $B$，第五步为单位。零动量的动能项抵消，Wilson 项在二维色块上化为 $(4-m)I-2(A+B)$。转动两个反射轴使 $A+B$ 的非负本征值扫过 $[0,2]$。将反射嵌为 $\operatorname{diag}(A,-1,1,1)$ 及 $\operatorname{diag}(B,-1,1,1)$，共轭基本表示保留这一实二维块，外平方则在该块与第四色轴的楔积上读到它。于是两种表示的允许谱均含 $[-m,m]$。每个周期盒中的链场可连续变到平凡场，平凡场的布洛赫动量又可连续走到零，令各有序本征值通向 $\pm m$。取有限盒谱并的闭包便得到一个区间。[二维反射构造与谱端证书](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7249605459)
 
-谱边的上下界来自同一个五环压缩。沿前四步把试探向量依次平行搬运，五份向量有相同的自旋 Gram 对角块。由此得到二十阶 Gram 半定规划。外界用对偶松弛矩阵的逐主元正定检验，内界用可嵌入两种表示的四维酉色块。互补松弛与对偶的第五小本征值证书把最优 Gram 秩压到至多四，因此在 $|m-139/40|\le10^{-5}$ 内两个精确谱端仍各自在实际常值链的零动量取得，并在两种表示间相同。这里辨认的是固定格距的谱支撑。态密度、传播、连续极限和带相位的手征测度仍需各自的论证。[五环 Gram 归约与秩证书](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7249642343)
+谱边的上下界来自同一个五环压缩。沿前四步把试探向量依次平行搬运，五份向量有相同的自旋 Gram 对角块。由此得到二十阶 Gram 半定规划。外界用对偶松弛矩阵的逐主元正定检验，内界用可嵌入两种表示的四维酉色块。互补松弛与对偶的第五小本征值证书把最优 Gram 秩压到至多四，因此在 $|m-139/40|\le10^{-5}$ 内两个精确谱端仍各自在实际常值链的零动量取得，并在两种表示间相同。固定格距的谱支撑还可用局部试探态补上一个体积归一的读数。在 $m=139/40$，对底律的单键条件 Haar 密度下界 $1/100$，即使乘上两表示的非负 Wilson 海因子，任意 $0<\varepsilon\le1/2$ 的近零开窗也有统一正的每格点期望谱重下界。这一下界允许两海调节量独立趋零或取零，并传到均匀抽取格点为根的局部弱极限。传播、连续极限与手征测度相位仍开放。[五环 Gram 归约与秩证书](https://github.com/the-omega-institute/trureturing-books/issues/3103#issuecomment-7249642343) · [近零窗的定量推导](appendix-a.md#sec-ou-appa-positive-wilson-window)
 
-第二道重击来自**电磁 Cartan 荷与二次指数律**：哪怕把目光缩回普通电磁方向，在 $5^4$ 盒上施加两面有限磁通使五阶中心荷恰好归零，弱同位旋生成元仍在左手行列式线上留下 **$-100$** 的巨额 Cartan 荷，且全部 $625$ 种有序对角磁通赋值中有 $460$ 种带有非平凡 Cartan 荷！对任意尚未发生模合并的有限阿贝尔链场，这条检验给出充要判据：所有对角赋值上的 Cartan 荷全消，**当且仅当指数函数满足精确的二次定律 $I(k) = c k^2$**（平行四边形恒等式）。光滑普法夫区自动服从二次律，粗糙区公然背叛它。
+**同一场律下的谱矩（手工推导与精确计算）。** 谱支撑的区间只记录哪些能量可以出现。要比较两种表示在区间内的谱权，可读同一场律中每格点、每内部态归一的矩 $M_k^{(R)}$。在边长 $L\ge16$ 的无扭周期盒内，$H_R^k$ 的迹沿 $k$ 步闭路求和。前三阶的自旋迹只保留恒等输运，第四阶开始读到围线的特征标。在原 RH 三角面权、$t=1/15$、$0\le\kappa\le1/8$ 下，若各面预先指定第 279 至 3200 个零点中的任一个，两个表示在任意共同探针质量下的第四矩严格分开，即 $M_4^{(\bar{\mathbf 5})}-M_4^{(\wedge^2\mathbf 5)}<-3\cdot10^{-18}$。在 $m=139/40$ 加入两个共同的正 Wilson 海因子，且两个调节量各至少 $300000$ 时，差仍小于 $-1.4\cdot10^{-18}$。这些界也传到均匀取根的局部弱极限。改用附录所定的三角基点，并让所有面共用归档第 $n$ 枚正非平凡零点的强度 $s_n$。固定第一种海的 $\mu_5^{-2}=s_n$，以 $\alpha_{10}=\mu_{10}^{-2}/s_n$ 调节第二种海。从第 $1733$ 枚起，每个允许的无扭周期盒和 $\kappa$ 值都有唯一的四阶等值根 $\alpha_{10}\in(1.513,1.518)$。在该根上，共轭基本表示与外平方表示首次于第五阶分开。从第 $1953$ 枚起，第五矩之差大于 $s_n^2/20000$。上述从第 $1733$ 枚起的等值根也各自有唯一的无限体积极限。几乎每一份链场的中心长方盒空间平均都给出相同的零至四阶矩，共轭基本表示的第五矩严格更大。归档第 $3200$ 枚处，差值大于 $3.5694\times10^{-19}$。两种表示因而在同一个谱区间上给出不同的积分态密度。带相位的外尔测度与物理连续极限仍开放。[闭路展开与海权复算](appendix-a.md#sec-ou-appa-wilson-representation-moments)
+
+同一面强度边际可以有不同的有限体积响应。取归档第 $3199$、$3200$ 枚零点，按附录固定的面序和起始相位构成两个交错布局 $P,Q$，分别把正 Wilson 双海调到第四矩等值。记 $G_L$ 为两布局的第五矩之差再作 $P-Q$。在 $m=139/40$ 和 $0\le\kappa\le1/8$ 下，对每个奇数 $L\ge17$，下一偶数盒的 $G_{L+1}$ 严格大于 $G_L$，且增量按 $1/L$ 缩小。这是由于奇数盒的交错图案在周期识别处留下一层接缝。带相位的外尔测度与物理连续极限仍开放。[奇偶盒的定量比较](appendix-a.md#sec-ou-appa-wilson-parity-seam)
+
+第二道重击来自**电磁 Cartan 荷与二次指数律**：哪怕把目光缩回普通电磁方向，在 $5^4$ 盒上施加两面有限磁通使五阶中心荷恰好归零，弱同位旋生成元仍在左手行列式线上留下 **$-100$** 的巨额 Cartan 荷，且全部 $625$ 种有序对角磁通赋值中有 $460$ 种带有非平凡 Cartan 荷！对任意尚未发生模合并的有限阿贝尔链场，这条检验给出充要判据：所有对角赋值上的 Cartan 荷全消，**当且仅当指数函数满足精确的二次定律 $I(k) = c k^2$**（平行四边形恒等式）。光滑普法夫区自动服从二次律，粗糙区公然背叛它。 在偶五周期磁通中，两次 Cartan 读数 $D_1,D_2$ 足以反演两个独立指数，单次读数不足。见[附录 A.9](appendix-a.md#sec-ou-appa-period-five-cartan-readings)。
 
 ### 7.3.2 正交希格斯标架的护隙相变与纯弱十二费米子瞬子顶点
 
@@ -840,7 +734,7 @@ $$
 把 $SU(5)$ 规范群逐个钉在有序正交的基本希格斯向量上，剩余未破缺子群依次为 $SU(4)$（$1$ 份）、$SU(3)$（$2$ 份）、$SU(2)$（$3$ 份）与平凡群 $\{1\}$（$4$ 份）。
 
 - **一至三份标架失守**：只要还留着一个非交换的 $SU(2)$ 子群，即便希格斯动能刚度 $\kappa$ 任意大、甚至取严格平行约化，在足够大的有限盒内总能塞进足够多彼此不交的小子盒，令 $\bar{\mathbf{5}}$ 与 $\mathbf{10}$ 两核以任意给定高置信度同时涌现近零模；在 $(2, 7)$ 粗糙背景的局部轨道上，三份基本场虽可由列行列式构造近最优等变相位，却挡不住大盒中的 $SU(2)$ 粗糙涨落。
-- **四份标架的对数护隙**：当正交基本希格斯标架增至**四份**，所有非平凡连续规范自由度被全部钉死！要在边长 $L$ 的大盒中以固定置信度维持共同核谱隙 $\delta \ge 1/100$，所需的有限动能刚度 $\kappa$ 随 $L$ 的增长阶**仅仅是对数级**。在四标架加一条对角边复读数的满概率开域上，还可构造与全部格点平移相容的光滑等变手征测度相位（额外缺陷集实余维至少为 $2$），且测度流满足体积无关的指数局域性界 $\le 2^{45}\delta^{-4}(1 + \delta^2/2^{18})^{-2D}$。
+- **四份标架的对数护隙**：当正交基本希格斯标架增至**四份**，所有非平凡连续规范自由度被全部钉死！要在边长 $L$ 的大盒中以固定置信度维持共同核谱隙 $\delta \ge 1/100$，所需的有限动能刚度 $\kappa$ 随 $L$ 的增长阶**仅仅是对数级**。在四标架加一条对角边复读数的满概率开域上，还可构造与全部格点平移相容的光滑等变手征测度相位（额外缺陷集实余维至少为 $2$），且测度流满足体积无关的指数局域性界 $\le 2^{45}\delta^{-4}(1 + \delta^2/2^{18})^{-2D}$。 四份标架在单条边上也给出锐界。若手征表示的算子范数位移为 $2\sin(\theta/2)$，其中 $0\le\theta\le\pi$，四个可见方向的平方误差之和最小为 $4k\sin^2(\theta/(2k))$，其中 $k=4$ 对应 $\bar{\mathbf5}$，$k=3$ 对应 $\mathbf{10}$。见[附录 A.8](appendix-a.md#sec-ou-appa-four-frame-link-error)。
 :::
 
 最后，检验一套三代格点手征模型是否真正活着的终极试金石，是它能否在非微扰规范积分后生出 ’t Hooft 预言的三代重子—轻子数破坏顶点 $\Delta B = \Delta L = 3$。在 $2^4$ 格上构造纯 $SU(2)$ 奇指数弱链时，三代共十二份弱双重态的实配对奇迹般地使 $(QQQL)^3$ 乘积的费米子积分在每个有隙构型上**处处同号**！于是完成全部弱规范链积分后不存在符号相消灾难：逐面代入六个校准黎曼零点高度的面权，三代十二费米子顶点的归一化期望严格满足

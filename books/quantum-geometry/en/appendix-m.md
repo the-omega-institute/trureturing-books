@@ -71,7 +71,7 @@ d_N^2&\le R(q)\le U_M^{\mathrm{bal}}(q),\\
 \end{aligned}
 $$
 
-The finite certificate contains only rational numbers and needs no logarithm intervals. For a sequence satisfying the tail-moment condition above, take $\eta_j=1/N_j$. This gives balanced rational certificates $U_j=U_{M_j}^{\mathrm{bal}}(q^{(j)})$ in the same dimensions, with $\liminf_jU_j\log N_j$ equal to the original trial sequence's scaled-error lower limit. This conditionally preserves a rate; it does not construct trials attaining $C_{\mathrm{Li}}$. The sharp trial sequence required by [@prob-appm-nyman-first-li-subsequence-rate] and control of its tail moment are still missing, and simplicity remains open.
+The finite certificate contains only rational numbers and needs no logarithm intervals. For a sequence satisfying the tail-moment condition above, take $\eta_j=1/N_j$. This gives balanced rational certificates $U_j=U_{M_j}^{\mathrm{bal}}(q^{(j)})$ in the same dimensions, with $\liminf_jU_j\log N_j$ equal to the original trial sequence's scaled-error lower limit. The extra moment condition here concerns balancing along $\rho_1$; [@rem-appm-nyman-balanced-rank-one] removes it by using the projected tail direction. The original sharp trial sequence required by [@prob-appm-nyman-first-li-subsequence-rate] is still missing, and simplicity remains open.
 :::
 
 ::: {.remark #rem-appm-nyman-breakpoint-certificate title="Nyman Trial-Error Certificates at Reciprocal Breakpoints (Manual derivation)"}
@@ -239,73 +239,7 @@ $$
 
 The last step integrates $0\le\rho_1<1$ on $(0,1)$ and $\rho_1=1/x$ on $(1,\infty)$; contractivity of projection also gives $\alpha_N\le1$. Therefore $p_N-(\mu_N/\alpha_N)u_N\in W_N$, with its difference from $p_N$ perpendicular to $W_N$, while $\chi-p_N$ is perpendicular to all of $V_N$. The two orthogonal decompositions give the stated projection and squared distance. $\square$
 
-This correction acts on the actual function space, independently of uniqueness of coefficient representations. It is also computable from the Gram matrix already introduced. Let $a_N=(1,1/2,\ldots,1/N)^{\top}$, $c_N=(\langle\rho_k,\chi\rangle)_{k\le N}$, and let $G_N^+$ be the Moore–Penrose inverse of the actual real Gram matrix. The projection formula in item 3 of [@prop-ch34-nyman-beurling-frozen-facts] gives $P_N=T_NG_N^+T_N^*$ for the finite synthesis operator $T_Nz=\sum_kz_k\rho_k$. Consequently
-
-$$
-\begin{aligned}
-\alpha_N&=a_N^{\top}G_N^+a_N,&
-\mu_N&=a_N^{\top}G_N^+c_N,\\
-\widetilde d_N^2
- &=1-c_N^{\top}G_N^+c_N
-   +\frac{|a_N^{\top}G_N^+c_N|^2}{a_N^{\top}G_N^+a_N},\\
-z_N^{\mathrm{bal}}
- &=G_N^+c_N-\frac{a_N^{\top}G_N^+c_N}{a_N^{\top}G_N^+a_N}G_N^+a_N,\\
-a_N^{\top}z_N^{\mathrm{bal}}&=0,&
-T_Nz_N^{\mathrm{bal}}&=P_{W_N}\chi.
-\end{aligned}
-$$
-
-Here $T_N^*t=a_N$ and $T_N^*\chi=c_N$; substituting into $\alpha_N=\langle t,P_Nt\rangle$ and $\mu_N=\langle t,P_N\chi\rangle$ gives the first two identities. No Gram invertibility is required; when available, $G_N^{-1}$ may replace $G_N^+$. This is a manual consequence of the frozen unconstrained projection formula.
-
-**Why optimal balancing preserves a sharp rate.** Orthogonal decomposition first gives
-
-$$
-\begin{aligned}
-\langle\chi-p_N,t-u_N\rangle&=-\mu_N,&
-\|t-u_N\|_2^2&=1-\alpha_N,\\
-|\mu_N|^2&\le d_N^2(1-\alpha_N),&
-d_N^2\le\widetilde d_N^2&\le\frac{d_N^2}{\alpha_N}\le2d_N^2.
-\end{aligned}
-$$
-
-Expand the inner product using $\chi\perp t$ and the two projection identities, then apply Cauchy–Schwarz. Thus balancing preserves convergence of the distances to zero. For $N_j\ge2$ with $N_j\to\infty$, the exact increment and denominator bounds further give
-
-$$
-\begin{aligned}
-(\widetilde d_{N_j}^2-d_{N_j}^2)\log N_j\longrightarrow0
-\quad\Longleftrightarrow\quad
-\sqrt{\log N_j}\,|a_{N_j}^{\top}G_{N_j}^+c_{N_j}|\longrightarrow0.
-\end{aligned}
-$$
-
-This condition suffices for the two scaled squared distances to have the same $\liminf$, including an infinite value. The equivalence concerns a vanishing difference along the same sequence; equality of lower limits alone is not claimed to require it. The key point is that preserving a finite sharp lower limit with optimal projections does not require this moment estimate as a separate analytic hypothesis.
-
-Indeed, let $\mathcal V=\overline{\bigcup_NV_N}$. Nestedness gives $\alpha_N\uparrow\alpha_\infty\in[1/2,1]$ and $\|u_m-u_n\|_2^2=\alpha_m-\alpha_n$ for $m\ge n$. Hence $u_N$ converges in $H$ to some $u_\infty\in\mathcal V$; the vector $t-u_\infty$ is perpendicular to every $V_N$, so $u_\infty=P_{\mathcal V}t$ and $\|u_\infty-u_N\|_2^2=\alpha_\infty-\alpha_N$.
-
-If $d_N\to0$, then $p_N\to\chi$, so $\chi\in\mathcal V$ and $\langle\chi,u_\infty\rangle=\langle\chi,t\rangle=0$. Since $u_\infty-u_N\perp V_N$, we obtain
-
-$$
-\begin{aligned}
-\mu_N&=-\langle\chi-p_N,u_\infty-u_N\rangle,\\
-|\mu_N|^2&\le d_N^2(\alpha_\infty-\alpha_N),\\
-d_N^2\le\widetilde d_N^2
- &\le\frac{\alpha_\infty}{\alpha_N}d_N^2,
-\qquad \frac{\alpha_\infty}{\alpha_N}\longrightarrow1.
-\end{aligned}
-$$
-
-No assumption $\alpha_\infty=1$ is needed. Thus, when the optimal distance tends to zero, the zero-tail constraint preserves its leading asymptotic term. For any $N_j\ge2$ with $N_j\to\infty$, we in fact have the unconditional extended-real identity
-
-$$
-\liminf_j\widetilde d_{N_j}^2\log N_j
-=\liminf_jd_{N_j}^2\log N_j.
-$$
-
-If the right side is infinite, use $\widetilde d_N\ge d_N$. If it is finite, first take a subsequence realizing that finite lower limit. Then $d_{N_j}\to0$, and monotonicity of $d_N$ forces $d_N\to0$ along the full sequence. The asymptotic factor above now bounds the two lower limits by the same value. This argument does not invoke external RH.
-
-Consequently, given any full-space trial sequence $v_j\in V_{N_j}$ with a finite scaled-error lower limit, first replacing it by $p_{N_j}$ and then by $P_{W_{N_j}}\chi$ gives a balanced trial rate no larger than the original lower limit. This does not assert that directly balancing the original trial function preserves its sharp constant. Zero-tail coefficients can also be approximated by rationals within the constraint: round the coefficients for $k\ge2$, then set $q_1=-\sum_{k=2}^Nq_k/k$. Continuity of finite synthesis makes the error overhead arbitrarily small. Choosing overhead $o(1/\log N_j)$ and then using the preceding breakpoint certificate with $S=0$ preserves this upper bound without logarithm intervals. No effective computational complexity bound is supplied, nor is the original sharp trial rate in [@prob-appm-nyman-first-li-subsequence-rate] constructed or simplicity of zeros proved. These asymptotic comparisons are also manual derivations, not separately checked in Lean.
-
-At the boundary $N=0$, both spans are $\{0\}$, so $d_0=\widetilde d_0=1$ and the denominator formula is not used. For $N=1$, the tail-moment constraint forces the sole coefficient to vanish, so $W_1=\{0\}$ and $\widetilde d_1^2=1$, in agreement with the correction formula.
+The [complete projection and certificate argument in §M.5](appendix-m-nyman-gram-certificates.md) develops the Gram representation, the limiting projection factor, and direct balancing of individual trials. It also bounds the balancing coefficients from certified preconditioned Gram data and converts that conditioning bound into an explicit rational breakpoint cutoff. The construction preserves the distinction between an available sharp original trial and a finite certificate for its balancing error.
 :::
 
 With or without the zero-tail constraint, the integral certificate supplies the $U$ needed by the rectangle criterion below: once the finite rational computation of $U_M(q)$ meets the relevant threshold, it excludes that region. The certificate alone does not guarantee that any specified $q,M$ meets the threshold.
@@ -814,3 +748,4 @@ The remaining window and spectral-perturbation proofs are organized by their ari
 - [M.2 Möbius truncation and zero-spectrum recovery](ch34-s28-s03-s02-mobius-and-spectra.md)
 - [M.3 Critical Mangoldt gaps and character windows](ch34-s28-s03-s03-mangoldt-and-characters.md)
 - [M.4 Late-window mass, cluster values, and spectral errors](ch34-s28-s03-s04-late-window-clusters.md)
+- [M.5 Nyman projection balancing and rational certificates](appendix-m-nyman-gram-certificates.md)

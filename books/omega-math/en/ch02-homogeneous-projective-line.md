@@ -36,6 +36,18 @@ For any natural or signed integer coordinate pair $(p, q)$, define its squared n
 3. **Nonzero condition**: call a signed integer pair $(p, q)$ nonzero (written $\operatorname{Nonzero}(p, q)$) when $p \neq 0 \lor q \neq 0$. The space of coprime homogeneous integer pairs modulo $(p, q) \sim (-p, -q)$ is written $\mathbb{QP}^1$, with point $[p : q]$.
 :::
 
+**Interval contact and shared readings (NUM)**
+
+Suppose the slopes and allowed readings are reduced fractions in $[0,1]$ with denominator at most $M$. With $[0:1]$ as the reference, an error radius $E$ permits slope $t$ to yield a reading in the closed interval $[\kappa(t)-E,\kappa(t)+E]$. At $M=2$, slopes $0$ and $1/2$ have fidelities $1$ and $4/5$. At radius $1/10$ the intervals touch at $9/10$. The allowed readings are $0$, $1/2$, and $1$. At radius $1/5$ the reading $1$ fits both slopes for the first time. [Observer rational precision contract](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision)
+
+At the larger finite horizon $M=\lceil z^4\rceil$ with $z=2^{25}+7/16$, exact integer enumeration gives a rational error budget that guarantees distinguishability.
+
+$$
+E=\frac{z^2+(8/5)z}{M^3}.
+$$
+
+At this error radius each allowed reading fits at most one slope. With an error budget of $10^{-45}/M$, two distinct slopes can already share an allowed reading. Multiplying this budget by $10^{45}$ gives the precision contract $1/M$. [Finite exclusion proof, integer census and common-reading witness](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254782242)
+
 For these readouts to belong intrinsically to the projective point $[p : q]$ rather than to an arbitrary representative, the first check is **scale invariance**: rescaling both coordinates by a common nonzero factor must leave the reading unchanged. We begin with positive natural rescaling—a zero-axiom theorem in `OmegaInit`/`OmegaMath` with empty axiom closure:
 
 ::: {.theorem #thm-ch02-nat-kappa-scale title="Positive Natural Scaling Preserves Projective Fidelity" lean="D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale"}
@@ -199,6 +211,26 @@ This single identity turns transcendental angle addition into mental integer ari
    with squared norm $2 \times 2 = 4 = 2^2 + 0^2$: two $\frac{1}{2}$ half-steps land squarely on the Future pole $[1 : 0]$ ($\kappa = 0, s = 1$) without ever dividing by zero! Squaring $[1 : 0]$ once more gives $\operatorname{projectiveMul}(1, 0, 1, 0) = (0, -1) \sim [0 : 1]$, closing cleanly back onto Past.
 
 3. **Finite Farey horizon counts**: coupling $\mathbb{QP}^1$ with the precision contract $\varepsilon_{\mathrm{self}} = 1/M$ from [Chapter 1](ch01-axiom-omega-and-cic.md), the horizon $M = 1$ contains exactly the $4$ cardinal anchors $\{[0:1], [1:1], [1:0], [-1:1]\}$, while $M = 2$ contains exactly $8$ coprime points $\{[0:1], [1:2], [1:1], [2:1], [1:0], [-2:1], [-1:1], [-1:2]\}$. In general, writing $\Phi(M) = \sum_{j=1}^M \varphi(j)$ for the totient summatory function, $\mathbb{QP}^1_{\le M}$ contains exactly $4\Phi(M)$ rational points—exactly $184$ points at $M = 12$ (`ARGUED`).
+:::
+
+::: {.example #ex-ch02-finite-fidelity-radius title="Ambiguous Fidelity Readings in a Finite Farey Horizon (NUM)"}
+Relative to $[0:1]$, a slope $t$ has fidelity $\kappa(t)=1/(1+t^2)$. Use horizon $M$ from the [Chapter 1 precision contract](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision), and restrict slopes and allowed readings to reduced fractions in $[0,1]$ with denominator at most $M$. At absolute error radius $E$, ambiguity occurs when the closed intervals $[\kappa(t)-E,\kappa(t)+E]$ for two distinct slopes contain the same allowed reading. Let $\rho_M$ be the first radius at which this occurs.
+
+Take $z=2^{25}+7/16$ and $M=\lceil z^4\rceil$. Sharing a reading at radius $E$ requires the fidelities of the two slopes to differ by at most $2E$. Subtraction gives
+
+$$
+\kappa(a/b)-\kappa(c/d)=\frac{(bc-ad)(bc+ad)}{(a^2+b^2)(c^2+d^2)}.
+$$
+
+At the lower endpoint below, the difference formula reduces the search to $|ad-bc|=1$ and readings $1-1/q$ with $q\le M$. The exact integer search excludes all candidate pairs at that radius. Two explicit slopes sharing a reading give the upper bound.
+
+$$
+\left(1+\frac{31}{20(z+1)}\right)^2
+< M^5\rho_M^2
+< \left(1+\frac{18197}{10000z}\right)^2.
+$$
+
+This shared reading occurs at an error radius less than $10^{-45}$ times the precision contract $1/M$. [Shared-reading witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [Exact integer exclusion for the lower bound](https://github.com/the-omega-institute/trureturing-books/commit/bfa8f57caf62a875f12c90ebe307e801052bf8d4) · [Integer exclusion at the stated bound](https://github.com/the-omega-institute/trureturing-books/commit/6e335378051abd66934a0759987f2e4b4da2e785) · [Reproduce the calculation](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7254148622)
 :::
 
 ::: {.film src="the-line-that-closes"}

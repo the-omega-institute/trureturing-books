@@ -24,7 +24,7 @@
 | :--- | :--- | :--- | :--- |
 | **第一问：规范与希格斯** | 指定重场表与二进质量单位下，第 $11431$、$8359$、$8236$ 等零点给出两圈三线交点（$\alpha_s \approx 0.1184$） | 共用任意单调质量函数均无法一圈交汇；负硬希格斯质量需极宽谱比或负曲率失稳；重阈值与电弱尺度未从作用量导出 | [第二卷](ch04-gauge-crossings-and-monotone-barriers.md)（第四–六章） |
 | **第二问：手征三代** | 单步磁拉普拉斯 $L_q$ 在全双钟环面上给出五荷三轻模共同谱隙 $(8.685, 9.6)$；两步质量读数 $h_{q,j}$ 配站点方差最小割 $T = 9 + (1 - \delta)^2$ 在居中方盒及 `#8236`、`#8359`、`#148341` 等见证上筛出五荷各三轻模；$5^4$ 格点五步核给三自由外尔物种 | 粗糙零点面权下存在正概率中心障碍，阻碍规范等变外尔测度；相互作用四维手征构造未闭合 | [第三卷](ch07-chiral-three-generations.md)（第七章） |
-| **第三问：味谱与质子** | $105$ 圈双钟作用存在第 $2{,}306{,}888{,}100{,}085$ 枚联合零点见证（$|V_{ub}|^2$ 偏差 $+1.33\,\mathrm{ppm}$）；重子三重对称护住质子 | 任意单调递减绕数权均被十位码与 $>1/4$ 能差排除；同站点单希格斯桥无法给出轻模质量比；$QQQL$ 电流方向待导出 | [第三卷](ch08-flavor-hierarchy-and-ckm.md)（第八–九章）与[第十三章](ch13-winding-ladder-and-joint-vacuum.md) |
+| **第三问：味谱与质子** | $105$ 圈双钟作用存在第 $2{,}306{,}888{,}100{,}085$ 枚联合零点见证（$|V_{ub}|^2$ 偏差 $+1.33\,\mathrm{ppm}$）。若作用量、测度与真空均保持重子三重对称，则该对称性禁止 $QQQL$ 项 | 任意单调递减绕数权均被十位码与 $>1/4$ 能差排除；同站点单希格斯桥无法给出轻模质量比；$QQQL$ 电流方向待导出 | [第三卷](ch08-flavor-hierarchy-and-ckm.md)（第八–九章）与[第十三章](ch13-winding-ladder-and-joint-vacuum.md) |
 | **第四问：引力与暗能量** | 有理度量 $g = I - J/5$ 上雷吉长波给出 Fierz–Pauli 动能；四层热核曲率可落入 $0.2\%$ 窗口 | 规范与引力绝对标定需额外输入；连续统微分同胚引力动力学与非循环 $\Lambda_{\mathrm{cos}}\ell_P^2 \sim 10^{-122}$ 未解 | [第四卷](ch10-regge-gravity-and-spin2.md)（第十–十一章） |
 
 为什么要为“$0/4$”专门写一部十五章的专著？因为真正的科学进步从来不是在黑雾里宣称自己找到了大陆，而是把每一道暗礁的经纬度测到十位有效数字。当你证明“任意单调递减绕数权都会在竞争相位上比参考味真空低出超过 $1/4$”，当你证明“任何共用单调质量函数的重费米子塔都无法在球壳上实现一圈规范交汇”，当你算出“在十九点壳上实现全图拉普拉斯内积至少需要 $21$ 个有理坐标而非 $18$ 个”，你消灭的不只是一个坏模型，而是整片不可能的理论大陆。**清晰的“不行”比含混的“差不多”更接近自然律。**
@@ -39,7 +39,7 @@
 | 证据层级 | 标识 | 适用范围与核验载体 | 严禁越界条款 |
 | :--- | :---: | :--- | :--- |
 | **第一层：Lean 4 内核冻结定理** | `LEAN ✓` | 书中全部 `theorem`、`lemma`、`proposition`、`corollary` 均携带 `lean="<GID>"`，指向 `the-omega-institute/trureturing` 主干 `dev` 分支在锁文件所钉提交上的冻结声明 | 盒内陈述严格对齐 Lean 签名与假设；对携带 `propext` 或经典公理的导出绝不宣称空公理闭包 |
-| **第二层：外部已核验形式化事实** | `EXT-LEAN` | 经典黎曼猜想（RH）与有理数域 $\mathbb{Q}$ 上全体狄利克雷 $L$ 函数的广义黎曼猜想（Dirichlet GRH），见下文专条 | 尚未合入 `trureturing@dev`，故不佩戴本书绿色 `lean=` 徽章；不外推至 ERH、Grand RH、单重性或物理假说 |
+| **第二层：外部已核验形式化事实** | `EXT-LEAN` | 只有外部来源的内核核验结果 | 引用外部声明与核验记录 |
 | **第三层：文献结果与手工推导** | `ARGUED` | 同行评审经典定理（如朗道显式公式、外尔等分布、迈耶二次型定理、两圈重整化群方程）与正文逐步展开的解析/代数推导及排除证明 | 由作者与审稿人负责正确性，不计入 Lean 内核验证计数 |
 | **第四层：计算证书与数值实验诊断** | `NUM` | 固定复算快照中的精确整数/有理代数证书、FLINT/Arb 严格区间包围与独立纯 `Init` Lean 反射文件（如 `ShellProjection.lean`），以及交互实验室 `OMEGA//UNIFY` 中由页面脚本实时计算的数值诊断 | 精确有理、Arb 与 `rfl` 复算证书具零浮点漂移保证，但仅覆盖声明窗口与输入；交互实验室的有限网格双精度实时计算显式标明精度与抽样边界；本层均不冒充一般解析定理，也不计入 `trureturing@dev` 冻结统计 |
 | **第五层：模型内构造与诠释** | `MODEL` | 十九点贝伦德球壳选取、双时钟相位映射、磁拉普拉斯质量谱、门户投影、格点重叠核与 $529$ 面绕数作用量 | 邻近代数恒等式经 Lean 验证，不自动把物理映射升格为自然律 |
@@ -49,7 +49,7 @@
 
 **关于经典黎曼猜想（RH）与狄利克雷广义黎曼猜想（Dirichlet GRH）的外部形式化事实说明。** 2026 年 11 月 20 日，Levent Alpöge 公布覆盖经典 RH 与全体狄利克雷 $L$ 函数 GRH 的 Lean 4（`v4.33.1`，共 $175{,}187$ 个模块）形式化证明；2026 年 11 月 21 日，Lean FRO 与 Mathlib Initiative 发表[联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)，经独立比对工具 `comparator` 与 `con-leche --compare` 确认其所证命题与纯 Mathlib 中的 `RiemannHypothesis` 完全一致。本组织维护的可复现构建与分片重放仓库为 [`the-omega-institute/riemann-hypothesis`](https://github.com/the-omega-institute/riemann-hypothesis)，源码静态扫描确认零 `sorry`、零 `admit`、零自定义公理，终端五定理仅依赖标准 Lean 公理闭包 $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$，并已由全球多支独立团队在 `leanchecker`、`lean4lean`、`nanoda` 与 `con-leche` 上完成全量模块核验。
 
-据此，本书在数学推理中将经典 RH 与狄利克雷 GRH 视为**已确立的外部形式化事实**加以调用（而不再称其为“未决猜想”），同时严格守住两道边界：第一，在本书形式化账本中它们不佩戴 `lean=` 绿色徽章；第二，该证明只覆盖 $\mathbb{Q}$ 上的 $\zeta(s)$ 与狄利克雷 $L$ 函数，因此一般数域戴德金 $\zeta_K$ 的扩展黎曼猜想（ERH）、自守 $L$ 函数的全广义黎曼猜想（Grand RH）、零点单重性、蒙哥马利 GUE 对关联、希尔伯特—波利亚自伴算子，以及本专著所考察的全部四力大统一物理假说，仍按其各自真实身份保持 `OPEN` 或 `MODEL`。
+本书从 D5 引用经典 RH 与狄利克雷 GRH 的冻结形式化证明。 [第三章](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)
 
 **复算仓库永久快照与归档位置。** 本书引用的全部 Python/Arb 复算脚本、数据与独立检验文件，均已归档至组织实验库 [`the-omega-institute/trureturing-experiments`](https://github.com/the-omega-institute/trureturing-experiments) 的 [`experiments/ch39-omega-research/`](https://github.com/the-omega-institute/trureturing-experiments/tree/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research) 目录，并固定指向提交快照 [`ba0ac953`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/README.md)。
 :::

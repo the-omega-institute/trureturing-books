@@ -18,13 +18,18 @@
 # Volume III Questions 2 & 3: Chiral Generations, Flavor Hierarchies, and Proton Stability
 
 - [Chapter 7 Universal Spectral Gaps, Site-Variance Cuts, and Three Chiral Generations on a 4D Lattice](ch07-chiral-three-generations.md)
+  - [7.2 Lattice Weyl Constructions and Taste Matching](ch07-s02-lattice-weyl-and-taste-matching.md)
 - [Chapter 8 Cyclic Symmetry Breaking, Yukawa Hierarchy Obstructions, and Quark Mixing Reconstructions](ch08-flavor-hierarchy-and-ckm.md)
   - [Flavor Boundaries, Covariant Selection, and Spectral Gates](ch08-flavor-boundaries-and-gates.md)
 - [Chapter 9 Dimension-Six Baryon Operators and Baryon Triality Selection Rules](ch09-proton-stability-and-baryon-triality.md)
+  - [9.2 Lepton Occupation and Operator Dimension at Fixed Baryon-Number Change](ch09-s02-lepton-occupation.md)
+  - [Shell-Triality Algebra and Discrete Anomaly Inflow](ch09-shell-algebra-and-inflow.md)
+  - [Spectral Grading and Auxiliary-Current Probes](ch09-spectral-grading-and-current-probes.md)
 
 # Volume IV Question 4: Discrete Regge Gravity, Induced Newton Constant, and Dark Energy
 
 - [Chapter 10 Four-Dimensional Simplicial Regge Action, Spin-2 Propagators, and Finite Hinge Loads](ch10-regge-gravity-and-spin2.md)
+  - [10.3 Arithmetic Obstructions of Finite Hinge Loads, Integer Ground States, and Cubic Curvature Tests](ch10-s03-finite-hinge-loads.md)
 - [Chapter 11 Induced Gravity, Four-Layer Heat-Kernel Cancellation, and Dark-Energy Sensitivity](ch11-induced-gravity-and-dark-energy.md)
   - [Newton Calibration and Vacuum Curvature for the SU(567) Parent Spectrum](ch11-parent-spectrum-calibration.md)
   - [11.4 Honest Balance Sheet for Question 4: Model-Internal Proofs vs. First-Principles Gaps](ch11-04-gravity-balance-sheet.md)
@@ -41,10 +46,14 @@
 
 - [Coda Why Honest Boundaries Outweigh Premature Unification](coda.md)
 - [Appendix A Replay Repository Architecture, Core Scripts, and Certificate Index](appendix-a.md)
+  - [A.3 Chapter-by-Chapter Index of Core Replay Scripts and Certificates](appendix-a-core-replay-certificates.md)
+  - [Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)
+  - [Identification and Error Bounds for Finite-Temperature Transfer Spectra](appendix-a-transfer-spectrum.md)
 - [Appendix B Controlled Glossary, Six-Tier Evidence Ledger, and Live Formalization Statistics](appendix-b.md)
   - [Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
   - [Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md)
   - [CM Prime Errors, Explicit Formulas, and Weil Positivity](appendix-b-cm-arithmetic-tests.md)
+  - [CM Weil Localization and Short-Window Obstructions](appendix-b-cm-localization.md)
 - [Appendix C An Explicit Constant for the Fixed Haar Window](appendix-c.md)
 - [Appendix D Support Differences and Rank Bounds for Fourier Bases](appendix-d.md)
 - [Appendix E The CKM Transition Near Orthogonal Mass Lines](appendix-e.md)

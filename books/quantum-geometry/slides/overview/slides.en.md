@@ -490,7 +490,7 @@ section: "Part VI · warrant"
 ---
 
 <div class="body">
-  <p class="kicker">Literature · external formal proof · open problems</p>
+  <p class="kicker">Literature · D5 formal proof · open problems</p>
   <h2 class="t">Gödel in the literature, <em>RH and Dirichlet GRH proved</em></h2>
   <div class="g2 mt-s">
     <div class="card violet">
@@ -499,8 +499,8 @@ section: "Part VI · warrant"
       <p>The book verifies an abstract diagonal escape; the hypotheses of the Cantor, Lawvere, Gödel and Tarski theorems are compared only as literature, not formalized here.</p>
     </div>
     <div>
-      <TheoremCard class="compact" label="Remark 22.36" title="The Riemann Hypothesis and Dirichlet GRH" status="argued" cite="conj-riemann-hypothesis">
-        <p>An external Lean 4 proof established both in 2026. Its declarations have yet to be frozen in the book's pinned trureturing commit.</p>
+      <TheoremCard class="compact" label="Theorem 22.36" title="The Riemann Hypothesis and Dirichlet GRH" gid="D5/S3/Zeros/GRH.riemannHypothesis" cite="conj-riemann-hypothesis">
+        <p>Trureturing includes Levent Alpöge’s Lean proof in D5.S3.Zeros.GRH.</p>
       </TheoremCard>
       <p class="lead mt-s"><span class="hl-warn">Schanuel's conjecture</span> (Ch. 24) and the <span class="hl-warn">Extended Riemann Hypothesis</span> (ERH) for Dedekind zeta functions remain open.</p>
     </div>

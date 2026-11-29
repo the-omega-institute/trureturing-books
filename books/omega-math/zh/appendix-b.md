@@ -896,18 +896,18 @@ $$
 
 最后一步的差为 $(3\alpha-2\beta)^2\ge0$。记 $\chi=11$；若所有深度均为 $1$ 或均为 $2$，上述估计分别允许取 $\chi=2$ 或 $\chi=10$。后者恢复共轭双零点族的结论而不弱化常数。带符号的差核避免了对逆间距取绝对行和所引入的维数损失。
 
-实际余项仍覆盖整个零点族与完整半直线。令 $C_r=C_*(|\gamma_r|)$、$D_r^{\rm tail}=D_*(|\gamma_r|)$ 为前述显式核包络，并在 $n_r=1$ 时取 $\ell_r=1$、$n_r=2$ 时取 $\ell_r=10$。于是节点 $r$ 的系数模长和为 $\ell_r|b_r|$。定义
+实际余项仍覆盖整个零点族与完整半直线。令 $C_r=C_*(|\gamma_r|)$、$D_r^{\mathrm{tail}}=D_*(|\gamma_r|)$ 为前述显式核包络，并在 $n_r=1$ 时取 $\ell_r=1$、$n_r=2$ 时取 $\ell_r=10$。于是节点 $r$ 的系数模长和为 $\ell_r|b_r|$。定义
 
 $$
 \begin{aligned}
 S_0&=\sum_r\ell_rD_r^{-1/2},\quad S_C=\sum_r\ell_rC_rD_r^{-1/2},\quad
-S_D=\sum_r\ell_rD_r^{\rm tail}D_r^{-1/2},\\
+S_D=\sum_r\ell_rD_r^{\mathrm{tail}}D_r^{-1/2},\\
 \mathcal E&=\frac{4S_0S_C+S_C^2}{5}+65S_D^2,\qquad
 \mathcal T=C_0\left(\frac{14S_0}{25}+\frac{S_C}{5}\right).
 \end{aligned}
 $$
 
-对每个用到的 $k,l\in\{0,1\}$，两个主项—余项积分分别至多为 $2C_s/5$、$2C_r/5$，余项乘积至多为 $C_rC_s/5$，完整尾部至多为 $65D_r^{\rm tail}D_s^{\rm tail}$；归一化分母至少为 $L$。按实际系数加权即得格拉姆误差 $\mathcal E/L$。逐坐标目标截断误差至多为 $C_0[(2/5+4/(25L))e^{-5L/2}+C_re^{-5L}/5]$，总误差至多为 $\mathcal T e^{-5L/2}$。目标主配对的实部为 $K+(6/L)\sum_{n_r=2}A(\gamma_r)/D_r\ge K$。因此共同消去关系与 Cauchy–Schwarz 给出
+对每个用到的 $k,l\in\{0,1\}$，两个主项—余项积分分别至多为 $2C_s/5$、$2C_r/5$，余项乘积至多为 $C_rC_s/5$，完整尾部至多为 $65D_r^{\mathrm{tail}}D_s^{\mathrm{tail}}$；归一化分母至少为 $L$。按实际系数加权即得格拉姆误差 $\mathcal E/L$。逐坐标目标截断误差至多为 $C_0[(2/5+4/(25L))e^{-5L/2}+C_re^{-5L}/5]$，总误差至多为 $\mathcal T e^{-5L/2}$。目标主配对的实部为 $K+(6/L)\sum_{n_r=2}A(\gamma_r)/D_r\ge K$。因此共同消去关系与 Cauchy–Schwarz 给出
 
 $$
 \begin{aligned}

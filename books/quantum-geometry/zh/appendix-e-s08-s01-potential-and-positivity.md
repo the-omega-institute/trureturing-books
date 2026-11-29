@@ -963,3 +963,7 @@ $$
 词核复制给出 Hilbert、有限维欧氏与实 $L_p$ 重构的严格下界，见[附录 E.8.1.11](appendix-e-s08-s01-s11-hilbert-euclid-lp-pinned-crossings.md#sec-appe-hilbert-euclid-lp-pinned-crossings)。
 
 限制有根团树高度后，实 Banach 重构的统一残差界严格低于 $4$。带权周期带给出有限见证，并在该族内达到尖锐的渐近常数。见[附录 E.8.1.12](appendix-e-s08-s01-s12-banach-finite-height-sub4.md#sec-appe-banach-finite-height-sub4)。
+
+对正八边形目标，精确通用重构系数等于面的读数嵌入的投影常数；固定有限弦图还可取得显式的正间隙。见[附录 E.8.1.13](appendix-e-s08-s01-s13-exact-octagon-constant.md#sec-appe-exact-octagon-constant)。
+
+对所有二维实赋范目标与有限弦图，通用系数 $\frac43$ 最优。从维数 $3$ 起，König–Lewis–Lin 界可统一扣除只依赖维数的正量。见[附录 E.8.1.14](appendix-e-s08-s01-s14-all-dim-kll-chordal-gap.md#sec-appe-all-dim-kll-chordal-gap)。

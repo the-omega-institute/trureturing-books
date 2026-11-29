@@ -36,6 +36,18 @@ $$
 3. **非零条件**：称有号整数对 $(p, q)$ 非零（记作 $\operatorname{Nonzero}(p, q)$），若 $p \neq 0 \lor q \neq 0$。互素规范射影对的集合记为 $\mathbb{QP}^1$，其中 $(p, q)$ 与 $(-p, -q)$ 表示同一射影点 $[p : q]$。
 :::
 
+**区间相交与共用读数（NUM）**
+
+设斜率和允许的读数均为 $[0,1]$ 内分母不超过 $M$ 的既约分数。以 $[0:1]$ 为参照，误差半径 $E$ 允许斜率 $t$ 取闭区间 $[\kappa(t)-E,\kappa(t)+E]$ 内的读数。取 $M=2$，斜率 $0$ 和 $1/2$ 的保真度分别为 $1$ 和 $4/5$。半径为 $1/10$ 时，两区间恰在 $9/10$ 相交，允许的读数只有 $0$、$1/2$、$1$。半径增至 $1/5$ 时，读数 $1$ 首次与两个斜率都相容。[观察者有理精度契约](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision)
+
+在更大的有限视界 $M=\lceil z^4\rceil$（$z=2^{25}+7/16$），精确整数枚举给出一个保证分辨的有理误差预算
+
+$$
+E=\frac{z^2+(8/5)z}{M^3}.
+$$
+
+在此误差下，每个允许的读数至多与一个斜率相容。取误差预算 $10^{-45}/M$，已有一对不同斜率可以共用一个允许的读数。将这个预算乘以 $10^{45}$，才得到精度契约 $1/M$。 [有限排除证明、完整整数枚举与共用读数见证](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254782242)
+
 要使上述读数真正成为射影点 $[p : q]$ 的内禀不变量，而不是依赖于具体代表元选取的坐标假象，第一道必须过的关口便是**缩放不变性**：给两个坐标同时乘以一个公共非零因子，读数必须保持不变。先看最朴素的正自然数量级缩放——下面的定理属于零公理 `OmegaInit` 与 `OmegaMath` 内核层（公理闭包为空集）：
 
 ::: {.theorem #thm-ch02-nat-kappa-scale title="正自然数缩放保持射影保真度" lean="D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale"}
@@ -195,6 +207,26 @@ $$
    平方范数 $2 \times 2 = 4 = 2^2 + 0^2$，两记 $\frac{1}{2}$ 半拍严丝合缝地落到未来对径极点 $[1 : 0]$（$\kappa = 0, s = 1$），全程没有半次除零！再把 $[1 : 0]$ 自乘一次，得到 $\operatorname{projectiveMul}(1, 0, 1, 0) = (0, -1) \sim [0 : 1]$，立刻折返过去锚点 $[0 : 1]$。
 
 3. **有限法雷视界计数**：结合[第一章](ch01-axiom-omega-and-cic.md)的精度契约 $\varepsilon_{\mathrm{self}} = 1/M$，在 $M = 1$ 时 $\mathbb{QP}^1_{\le 1}$ 恰含 $4$ 枚基本锚点 $\{[0:1], [1:1], [1:0], [-1:1]\}$；在 $M = 2$ 时恰含 $8$ 枚互素点 $\{[0:1], [1:2], [1:1], [2:1], [1:0], [-2:1], [-1:1], [-1:2]\}$；一般地，记欧拉函数求和 $\Phi(M) = \sum_{j=1}^M \varphi(j)$，有限射影圆 $\mathbb{QP}^1_{\le M}$ 精确包含 $4\Phi(M)$ 个有理点，在 $M = 12$ 时恰为 $184$ 个点（`ARGUED`）。
+:::
+
+::: {.example #ex-ch02-finite-fidelity-radius title="有限法雷视界中的保真度读数歧义（NUM）"}
+以 $[0:1]$ 为参照，保真度为 $\kappa(t)=1/(1+t^2)$。按照[第一章的精度契约](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision)取视界 $M$，并把状态斜率 $t$ 和允许读数都限于 $[0,1]$ 内分母至多为 $M$ 的既约分数。在绝对误差半径 $E$ 下，若两个不同斜率的闭区间 $[\kappa(t)-E,\kappa(t)+E]$ 含有同一个允许读数，就出现歧义。记首次出现歧义的半径为 $\rho_M$。
+
+取 $z=2^{25}+7/16$ 和 $M=\lceil z^4\rceil$。若两个斜率在误差半径 $E$ 下共用一个读数，其保真度之差的绝对值至多为 $2E$。直接相减得
+
+$$
+\kappa(a/b)-\kappa(c/d)=\frac{(bc-ad)(bc+ad)}{(a^2+b^2)(c^2+d^2)}.
+$$
+
+在下式的下界处，差值公式把搜索限制到 $|ad-bc|=1$ 和形如 $1-1/q$、$q\le M$ 的读数。整数枚举在这一误差半径排除了所有候选斜率对。两个斜率与一个共享读数给出上界。
+
+$$
+\left(1+\frac{31}{20(z+1)}\right)^2
+< M^5\rho_M^2
+< \left(1+\frac{18197}{10000z}\right)^2.
+$$
+
+这个共享读数在小于精度契约 $1/M$ 的 $10^{-45}$ 倍的误差下就已出现。[共享读数见证](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [下界的整数穷举](https://github.com/the-omega-institute/trureturing-books/commit/bfa8f57caf62a875f12c90ebe307e801052bf8d4) · [上述下界的整数排除](https://github.com/the-omega-institute/trureturing-books/commit/6e335378051abd66934a0759987f2e4b4da2e785) · [复算程序](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7254148622)
 :::
 
 ::: {.film src="the-line-that-closes"}

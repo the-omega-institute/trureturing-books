@@ -18,13 +18,18 @@
 # 第三卷 第二与第三问：手征三代、味谱层级与质子稳定性
 
 - [第七章 共同谱隙、站点方差分界与四维格点手征三代](ch07-chiral-three-generations.md)
+  - [7.2 格点外尔构造与味匹配](ch07-s02-lattice-weyl-and-taste-matching.md)
 - [第八章 轮换破缺、汤川层级障碍与夸克混合重构](ch08-flavor-hierarchy-and-ckm.md)
   - [味谱边界、协变选型与谱门控](ch08-flavor-boundaries-and-gates.md)
 - [第九章 六维重子算符与重子三重对称选择定则](ch09-proton-stability-and-baryon-triality.md)
+  - [9.2 固定重子数变化下的轻子占据与算符维数](ch09-s02-lepton-occupation.md)
+  - [壳三重代数与离散反常流入](ch09-shell-algebra-and-inflow.md)
+  - [谱分级与辅助流探针](ch09-spectral-grading-and-current-probes.md)
 
 # 第四卷 第四问：离散雷吉引力、诱导牛顿常数与暗能量
 
 - [第十章 四维单纯形雷吉作用、自旋二传播子与有限铰链负载](ch10-regge-gravity-and-spin2.md)
+  - [10.3 有限铰链负载的算术障碍、整数基态与三阶曲率检验](ch10-s03-finite-hinge-loads.md)
 - [第十一章 诱导引力、四层热核真空配平与暗能量敏感性](ch11-induced-gravity-and-dark-energy.md)
   - [SU(567) 母群谱的牛顿标定与真空曲率](ch11-parent-spectrum-calibration.md)
   - [11.4 第四问诚实总账：模型内已证与第一性原理缺口](ch11-04-gravity-balance-sheet.md)
@@ -41,10 +46,14 @@
 
 - [终章 为什么零圆满比假大统一更有力量](coda.md)
 - [附录 A 复算仓库结构、核心脚本与证书索引](appendix-a.md)
+  - [A.3 分章核心复算脚本与证书总索引](appendix-a-core-replay-certificates.md)
+  - [雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
+  - [有限温转移谱的辨识与误差](appendix-a-transfer-spectrum.md)
 - [附录 B 受控术语词典、六层证据总账与实时形式化统计](appendix-b.md)
   - [惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)
   - [Hecke 特殊值、范数下降与 GRH 边界](appendix-b-hecke-frontier.md)
   - [CM 素数误差、显式公式与 Weil 正性](appendix-b-cm-arithmetic-tests.md)
+  - [CM Weil 局部化与短窗障碍](appendix-b-cm-localization.md)
 - [附录 C 固定哈尔窗计数的显式常数](appendix-c.md)
 - [附录 D Fourier 双基的支撑差集与秩界](appendix-d.md)
 - [附录 E CKM 质量重线趋于正交时的过渡区](appendix-e.md)

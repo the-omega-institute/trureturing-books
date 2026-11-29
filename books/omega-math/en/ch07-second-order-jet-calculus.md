@@ -276,6 +276,21 @@ Take the unit base state $\mathbf{x}_0 = (1, 0, 0, 0)$ and the rational paramete
 | $1$ | $9/23$ | $0.391304$ | $-14/23$ | Implicit right-endpoint collapse toward center |
 
 Uniquely at $\alpha = \frac{1}{2}$ we obtain the exact rational unit ternion $\mathbf{x}_{1/2} = \bigl(\frac{11}{25}, \frac{18}{25}, \frac{12}{25}, \frac{6}{25}\bigr)$ ($\lVert\mathbf{x}_{1/2}\rVert^2 = 1$, instantiating [@thm-ch07-midpoint-unit-norm]) and full heap step $\mathbf{x}_1 = [\mathbf{x}_{1/2}, \mathbf{x}_0, \mathbf{x}_{1/2}] = \bigl(-\frac{383}{625}, \frac{396}{625}, \frac{264}{625}, \frac{132}{625}\bigr)$ ($\lVert\mathbf{x}_1\rVert^2 = 1$). Both half-steps conserve the exact projective fidelity $\frac{121}{625}$ (instantiating [@thm-ch07-midpoint-half-step-fidelity]) and identical signed spinor fidelity $\frac{18}{25} = \frac{1}{1 + 7/18}$, while the chord orthogonality $\langle \mathbf{x}_1 - \mathbf{x}_0, \mathbf{x}_0 + \mathbf{x}_1\rangle_{\mathbb{R}} = 0$ holds identically.
+
+The same midpoint gives a sharp denominator bound (manual calculation). Write $P=\mathbf{x}_{1/2}$. Evaluating the quadratic Cayley polynomial of [@def-ch07-arc-microstep] at the parameter $\boldsymbol{\sigma}$ gives $1+2\boldsymbol{\sigma}+2\boldsymbol{\sigma}^2=(2/9,1,2/3,1/3)$, whose largest coordinate error from $P$ is $7/25$. Among pairs of distinct rational unit quaternions whose ordered product is $P^2$ and whose two factors each meet this tolerance, the least shared denominator is $275$.
+
+To compute the bound, write the factors as $z=PR$ and $w=\bar R P$, where $R=Y/D$ is any rational unit quaternion in lowest terms. Put $X=25P=(11,18,12,6)$. The denominator $25D$ clears both factors. Any prime that cancels divides all coordinates of $XY$ and $\bar Y X$. Conjugating the latter and adding the former gives $22Y$. Since $X\bar X=625$ and $Y\bar Y=D^2$, reducing modulo the prime and using primitivity shows that it must divide both $25$ and $D$. But $5$ is coprime to $22$, and at least one coordinate of $Y$ is coprime to $5$. Thus the least shared denominator is $25D$.
+
+Write $Y=(A,V)$ with scalar part $A$ and vector part $V$. The inequality $2(1-A/D)=\lVert z-P\rVert^2\le 4(7/25)^2$ forces $D\ge 7$, since $A=D$ gives repeated factors. For $7\le D\le 11$, only $A=D-1$ is possible. Taking all signed permutations of the three-square decompositions of $\lVert V\rVert^2=2D-1$, the minimum of the maximum coordinate error across both factors, scaled by $25D$, is $65$, no candidate, $71$, $83$, and $77$, respectively. The allowed maximum is $7D$, so the first feasible value is $D=11$. Exactly two ordered numerator pairs occur, each with denominator $275$.
+
+$$
+\bigl((176,133,164,-8),(44,155,208,80)\bigr),
+\qquad
+\bigl((56,143,206,98),(164,121,118,142)\bigr).
+$$
+
+In each pair the coordinate errors are $74/275$ and $77/275$. The first factor of the first pair has a negative coordinate, so restricting to nonnegative coordinates would miss one of the pairs attaining the minimum denominator.
+
 :::
 
 ::: {.remark #rem-ch07-ito-stratonovich-boundary title="Rational midpoint conservation versus continuous stochastic calculus"}

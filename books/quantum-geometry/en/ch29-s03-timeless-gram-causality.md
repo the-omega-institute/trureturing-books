@@ -285,6 +285,26 @@ Fix a natural number $n$ and real numbers $t,J$. For any fixed type universe of 
 Condition 1 gives condition 3 by [@lem-ch29-coordinate-transfer]. Conversely, the unit step on the first dial has order exactly $n$ in $W_n$. The dials themselves therefore witness condition 2, transported along a group isomorphism into the chosen type universe if needed. Condition 2 implies condition 1. For $n=1$ the first step is the identity, leaving only $(1,0)$. For $n=0$ every $g$ satisfies $g^0=1$, so the two integer axes suffice to reproduce a pair of readings from any source group. The full proof is checked by the Lean kernel.
 :::
 
+On the two dials, start at $(0,0)$, advance the left dial by one step, then turn the right dial back by one step, and repeat. Relative to the starting point, the first site $(1,0)$ reads $t$ and the second site $(1,-1)$ reads $1-J$. These two readings can therefore occupy consecutive positions of a single sequence.
+
+::: {.theorem #thm-ch29-order-dihedral-transfer title="Two readings on a dihedral group" lean="D5/S3/Quantum/AURICOmega/DihedralKernelReduction.dihedral_profile_transfer"}
+Take a kernel $K$ as above on a group in any type universe, probes $g,h$, and a natural number $n$ with $g^n=1$. There is an even, nonnegative profile $F$ on $\mathbb Z/(2n)\mathbb Z$, interpreted as $\mathbb Z$ for $n=0$, with $F(0)=1$, $F(1)=t$, and $F(2)=1-J$. For every finite list of sites $k_i$ and all real coefficients $c_i$, its difference table satisfies $\sum_{i,j}c_i c_j F(k_j-k_i)\ge0$. In the dihedral group with rotation subgroup $\mathbb Z/(2n)\mathbb Z$, set $f(r^k)=F(k)$ and give every reflection value zero. Then $L(x,y)=f(x^{-1}y)$ is a kernel of the same kind. At the unit rotation and the reflection about zero it has overlap $t$, zero contrast and order discrepancy $J$. If $K$ has rational entries, this same $F$ and $L$ have rational values.
+:::
+
+::: proof
+At times $2k$ and $2k+1$ the path visits $(k,-k)$ and $(k+1,-k)$. The displacement between two sites agrees with that of a path of the same length starting at zero, up to interchange of the dials and simultaneous sign reversal. Both operations preserve the dial kernel, so each difference table is a Gram table. Extending by zero on reflections gives two diagonal Gram blocks and zero between them. Switching the order of the probes gives a relative rotation of two steps up to sign, hence the reading $F(2)$. All entries come from the dial kernel or are zero. The full proof is checked by the Lean kernel.
+:::
+
+For $n>0$ the dihedral carrier has $4n$ elements. Its unit rotation has order $2n$. For $n=0$ the hypothesis $g^0=1$ holds for every source probe, and the two readings lie on the integer line.
+
+::: {.theorem #thm-ch29-order-integer-profile title="The first two readings on the integer line" lean="D5/S3/Quantum/AURICOmega/DihedralKernelReduction.attainable_iff_profile"}
+Fix any type universe for the source groups, and let $t,J$ be real. Some group in that universe has a kernel as above realizing overlap $t$ and order discrepancy $J$ if and only if there is an even nonnegative profile $F$ on $\mathbb Z$ with $F(0)=1$, $F(1)=t$, $F(2)=1-J$, and positive semidefinite difference tables on every finite list, including repeated sites.
+:::
+
+::: proof
+Apply [@thm-ch29-order-dihedral-transfer] with $n=0$ to obtain the profile. Conversely, putting a given profile on the translations of the integer line and zero on its reflections gives a kernel on the infinite dihedral group. A copy of that group in the chosen type universe carries the same kernel and the same two readings. The full proof is checked by the Lean kernel.
+:::
+
 ::: {.remark #rem-ch29-local-windows-common-history title="Local memory windows and a common history: a conditional model and its literature boundary"}
 **Conditional model (`MODEL`) and the application boundary of the general theorem.** The pictures above start with actual vectors in one space and read their Gram entries; those data already have a common realization. A different question arises when only local memory tables are supplied, with no vectors given: can they be assembled into one history? Fix a finite horizon $N\ge0$ and memory width $M\ge0$, with indices $0,\ldots,N$. Let one real symmetric table $A$ have $A_{ii}=1$, retaining only entries with $|i-j|\le M$; more distant overlaps are free to be completed. For each $k=0,\ldots,N$, set
 

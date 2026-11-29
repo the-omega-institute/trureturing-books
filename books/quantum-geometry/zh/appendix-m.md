@@ -71,7 +71,7 @@ d_N^2&\le R(q)\le U_M^{\mathrm{bal}}(q),\\
 \end{aligned}
 $$
 
-有限证书只含有理数，不再需要任何对数区间。对满足上述尾矩条件的序列，取 $\eta_j=1/N_j$，便得到同维数的平衡有理证书 $U_j=U_{M_j}^{\mathrm{bal}}(q^{(j)})$，其 $\liminf_jU_j\log N_j$ 等于原试探序列的缩放误差极限下确界。这是带条件的速率保留，不是达到 $C_{\mathrm{Li}}$ 的构造；[@prob-appm-nyman-first-li-subsequence-rate] 所需的尖锐试探序列及其尾矩控制仍未给出，单零点问题仍开放。
+有限证书只含有理数，不再需要任何对数区间。对满足上述尾矩条件的序列，取 $\eta_j=1/N_j$，便得到同维数的平衡有理证书 $U_j=U_{M_j}^{\mathrm{bal}}(q^{(j)})$，其 $\liminf_jU_j\log N_j$ 等于原试探序列的缩放误差极限下确界。上述额外尾矩条件针对沿 $\rho_1$ 的配平；[@rem-appm-nyman-balanced-rank-one] 将用投影尾方向消除此条件。[@prob-appm-nyman-first-li-subsequence-rate] 所需的原始尖锐试探序列仍未构造，单零点问题仍开放。
 :::
 
 ::: {.remark #rem-appm-nyman-breakpoint-certificate title="倒数断点上的 Nyman 试探误差证书（手工推导）"}
@@ -239,73 +239,7 @@ $$
 
 最后一步分别用 $(0,1)$ 上 $0\le\rho_1<1$ 与 $(1,\infty)$ 上 $\rho_1=1/x$ 积分；投影为压缩映射又给出 $\alpha_N\le1$。所以 $p_N-(\mu_N/\alpha_N)u_N\in W_N$，且它与 $p_N$ 的差垂直于 $W_N$；$\chi-p_N$ 则垂直于整个 $V_N$。两次正交分解给出所述投影与平方距离。$\square$
 
-这条修正作用于实际函数空间，不依赖某组系数是否唯一。它也可直接用已出现的 Gram 矩阵计算。令 $a_N=(1,1/2,\ldots,1/N)^{\top}$，$c_N=(\langle\rho_k,\chi\rangle)_{k\le N}$，$G_N^+$ 为实际实 Gram 矩阵的 Moore–Penrose 逆。由 [@prop-ch34-nyman-beurling-frozen-facts] 第 3 款中的投影公式，有限合成算子 $T_Nz=\sum_kz_k\rho_k$ 满足 $P_N=T_NG_N^+T_N^*$。于是
-
-$$
-\begin{aligned}
-\alpha_N&=a_N^{\top}G_N^+a_N,&
-\mu_N&=a_N^{\top}G_N^+c_N,\\
-\widetilde d_N^2
- &=1-c_N^{\top}G_N^+c_N
-   +\frac{|a_N^{\top}G_N^+c_N|^2}{a_N^{\top}G_N^+a_N},\\
-z_N^{\mathrm{bal}}
- &=G_N^+c_N-\frac{a_N^{\top}G_N^+c_N}{a_N^{\top}G_N^+a_N}G_N^+a_N,\\
-a_N^{\top}z_N^{\mathrm{bal}}&=0,&
-T_Nz_N^{\mathrm{bal}}&=P_{W_N}\chi.
-\end{aligned}
-$$
-
-这里 $T_N^*t=a_N$、$T_N^*\chi=c_N$；用 $\alpha_N=\langle t,P_Nt\rangle$ 与 $\mu_N=\langle t,P_N\chi\rangle$ 即得前两式。公式不要求 Gram 可逆；若可逆，可将 $G_N^+$ 换成 $G_N^{-1}$。这是冻结无约束投影公式的手工后续推导。
-
-**最优配平为何保留尖锐速率。** 正交分解先给出
-
-$$
-\begin{aligned}
-\langle\chi-p_N,t-u_N\rangle&=-\mu_N,&
-\|t-u_N\|_2^2&=1-\alpha_N,\\
-|\mu_N|^2&\le d_N^2(1-\alpha_N),&
-d_N^2\le\widetilde d_N^2&\le\frac{d_N^2}{\alpha_N}\le2d_N^2.
-\end{aligned}
-$$
-
-前一内积等式由 $\chi\perp t$ 及两个投影恒等式展开，随后用 Cauchy–Schwarz。因而配平保留距离趋零。对 $N_j\ge2$、$N_j\to\infty$，精确增量与分母界进一步给出
-
-$$
-\begin{aligned}
-(\widetilde d_{N_j}^2-d_{N_j}^2)\log N_j\longrightarrow0
-\quad\Longleftrightarrow\quad
-\sqrt{\log N_j}\,|a_{N_j}^{\top}G_{N_j}^+c_{N_j}|\longrightarrow0.
-\end{aligned}
-$$
-
-这个条件充分保证两种缩放平方距离具有同一 $\liminf$，包括无穷情形；所述等价针对沿同一序列的差趋零，而非声称下极限相等就必须满足该条件。关键是：保留有限的尖锐下极限时，对最优投影无须将这个矩估计另列为解析假设。
-
-具体地，令 $\mathcal V=\overline{\bigcup_NV_N}$。嵌套性给出 $\alpha_N\uparrow\alpha_\infty\in[1/2,1]$，且当 $m\ge n$ 时 $\|u_m-u_n\|_2^2=\alpha_m-\alpha_n$。所以 $u_N$ 在 $H$ 中收敛到某个 $u_\infty\in\mathcal V$；$t-u_\infty$ 垂直于每个 $V_N$，故 $u_\infty=P_{\mathcal V}t$，并有 $\|u_\infty-u_N\|_2^2=\alpha_\infty-\alpha_N$。
-
-若 $d_N\to0$，则 $p_N\to\chi$，从而 $\chi\in\mathcal V$、$\langle\chi,u_\infty\rangle=\langle\chi,t\rangle=0$。又因 $u_\infty-u_N\perp V_N$，
-
-$$
-\begin{aligned}
-\mu_N&=-\langle\chi-p_N,u_\infty-u_N\rangle,\\
-|\mu_N|^2&\le d_N^2(\alpha_\infty-\alpha_N),\\
-d_N^2\le\widetilde d_N^2
- &\le\frac{\alpha_\infty}{\alpha_N}d_N^2,
-\qquad \frac{\alpha_\infty}{\alpha_N}\longrightarrow1.
-\end{aligned}
-$$
-
-这里不需要 $\alpha_\infty=1$。因而最优距离趋零时，零尾矩约束保留其渐近首项。对任意 $N_j\ge2$、$N_j\to\infty$，实际上无条件有扩展实数恒等式
-
-$$
-\liminf_j\widetilde d_{N_j}^2\log N_j
-=\liminf_jd_{N_j}^2\log N_j.
-$$
-
-若右侧无穷，由 $\widetilde d_N\ge d_N$ 即得；若右侧有限，先取实现有限下极限的子序列，则 $d_{N_j}\to0$，而 $d_N$ 的单调性使全序列 $d_N\to0$。再用上面的渐近因子夹逼，即得两侧下极限相等。这不以外部 RH 为前提。
-
-因此，假定任意全空间试探序列 $v_j\in V_{N_j}$ 已有有限的缩放误差下极限，可以先换成 $p_{N_j}$、再取 $P_{W_{N_j}}\chi$，得到不大于原下极限的平衡试探速率。它不声称直接配平原来的同一试探函数就保留尖锐常数。精确尾矩为零的系数也可在该约束内有理逼近：舍入 $k\ge2$ 的系数后令 $q_1=-\sum_{k=2}^Nq_k/k$，有限合成的连续性给出任意小的误差开销；取开销为 $o(1/\log N_j)$，再用前述 $S=0$ 的断点证书，就保留这个上界而不需对数区间。这里尚无有效的计算复杂度界，也未构造 [@prob-appm-nyman-first-li-subsequence-rate] 所需的原始尖锐试探速率或证明零点单重性。以上渐近比较同样是手工推导，未另经 Lean 核验。
-
-边界上，$N=0$ 时两个空间均为 $\{0\}$，所以 $d_0=\widetilde d_0=1$，不使用分母公式。$N=1$ 时尾矩条件迫使唯一系数为零，故 $W_1=\{0\}$、$\widetilde d_1^2=1$；这与修正式完全一致。
+[§M.5 的完整投影与证书论证](appendix-m-nyman-gram-certificates.md) 展开 Gram 表示、极限投影因子及给定试探的直接配平，并从认证的预条件 Gram 数据控制配平系数，再将条件数界转为显式有理断点截断。论证始终区分原始尖锐试探的存在与配平误差的有限证书。
 :::
 
 无论是否施加零尾矩约束，积分证书都可提供下面矩形判据所需的 $U$：一旦有限有理计算得到的 $U_M(q)$ 达到对应门槛，就可排除该区域。它本身不保证某个给定的 $q,M$ 达到门槛。
@@ -814,3 +748,4 @@ $$
 - [M.2 Möbius 截断与零点谱恢复](ch34-s28-s03-s02-mobius-and-spectra.md)
 - [M.3 Mangoldt 临界差额与特征窗口](ch34-s28-s03-s03-mangoldt-and-characters.md)
 - [M.4 晚期窗口质量、簇值与谱误差](ch34-s28-s03-s04-late-window-clusters.md)
+- [M.5 Nyman 投影配平与有理证书](appendix-m-nyman-gram-certificates.md)
