@@ -281,6 +281,102 @@ $$
 
 这是由 $D_\infty^{-1}\preceq\delta_N^{-1}I$ 与向量版 Young 不等式得到的方向矩阵界；补空间始终使用完整型，不能换成已知有负方向的截断补块。$V$ 在全部矩阵中保留原符号，在长度十上包括全部 $322$ 项和 $25,625,15625$ 处的本原修正。尚未证明这里的有限矩阵非负，故长度十的全测试类正性仍未解决。它与下文长度九的证书、经典 RH 与 Dirichlet GRH 的现有证明，以及一般 Hecke、Dedekind、Artin GRH、单重性和独立人类证明的开放边界分别对待。[推导与精确常数核对](https://github.com/the-omega-institute/trureturing-books/issues/4034)
 
+### 完整边界核的有限积分 {#sec-ou-appb-cm-complete-integrals}
+
+计算完整 Schur 约化的有限矩阵时，先积掉边界对数奇点，再给剩余光滑积分加有理误差界，可以保留完整 Gamma 能量。以下仍是手工推导（`ARGUED`）；有限算术核对只负责所列区间，不代替连续证明。
+
+先定义原函数 $A$，并记 $C=\iota_N^*\mathcal G\iota_N$。直接积分边界像得到
+
+$$
+\begin{aligned}
+A(v)&=\int_0^v H(s)\,ds
+ =\frac{\pi^2}{2}-\sum_{j=0}^\infty
+       \frac{e^{-(j+1/2)v}}{(j+1/2)^2}\quad(v>0),\qquad A(0)=0,\\
+C_{kk}&=\frac{2A(\Delta)}{\Delta},\\
+C_{kl}&=\frac{A((d+1)\Delta)-2A(d\Delta)+A((d-1)\Delta)}{\Delta}
+ \quad(d=|k-l|\ge1).
+\end{aligned}
+$$
+
+这里用了 $\sum_{j\ge0}(j+1/2)^{-2}=\pi^2/2$。$A$ 递增且凹，故非对角元为负；它们不是可任意取绝对值的误差项。对 $v>0$，截取 $J$ 项后，未求和的指数级数满足
+
+$$
+0\le\sum_{j=J}^\infty\frac{e^{-(j+1/2)v}}{(j+1/2)^2}
+\le\frac{e^{-(J+1/2)v}}{(J+1/2)^2(1-e^{-v})}.
+$$
+
+因此只需有限指数、$\pi$ 的有理包络和一次几何余项；这里截断的是原函数的求值级数，$C$ 仍然属于完整算子。
+
+**耦合 Gram 的积分分解。** 令 $\mathcal Fz=\sum_{m=0}^Nz_m\Phi(\cdot-t_m)$、$\Gamma_N=\nabla_N/\sqrt\Delta$，并置 $T=(a_0I+V)\iota_N$。则
+
+$$
+\begin{aligned}
+\mathsf K_{mn}&=\int_0^R\Phi(u-t_m)\Phi(u-t_n)\,du,
+ \qquad\mathsf K=\mathcal F^*\mathcal F,\\
+\mathcal L\iota_N&=T+\mathcal F\Gamma_N,\\
+Y&=T^*T+T^*\mathcal F\Gamma_N
+       +\Gamma_N^*\mathcal F^*T+\Gamma_N^*\mathsf K\Gamma_N,\\
+E_\infty=B_\infty^*B_\infty&=Y-M_\infty^*M_\infty.
+\end{aligned}
+$$
+
+$T$ 的各列是有限有号阶梯函数，故 $T^*T$ 只需区间交长。由于 $A(|u-t_m|)$ 的导数为 $\Phi(u-t_m)$，$T^*\mathcal F$ 只需在这些阶梯区间的端点取 $A$ 的差。因而唯一新增的积分类型就是 $\mathsf K_{mn}$。这个恒等式只要求格指标函数属于 $\operatorname{Dom}\mathcal L$，不要求它们属于 $\operatorname{Dom}\mathcal L^2$。长度十的 $V$ 在 $T$、交叉项与 $M_\infty$ 中始终保留全部 $322$ 项及三处本原修正。
+
+**先控制奇点，再作有限积分。** 对 $x>0$ 有
+
+$$
+\begin{aligned}
+0\le H(x)-\log(4/x)&\le\frac{x^2}{48},\\
+|H'(x)|&\le\frac1x,\qquad
+0<H''(x)\le\frac1{x^2}+\frac18.
+\end{aligned}
+$$
+
+第一行由 $1/z\le\coth z\le1/z+z/3$ 得到：令 $b(z)=(1+z^2/3)\sinh z-z\cosh z$，则 $b(0)=0$、$b'(z)=z(z\cosh z-\sinh z)/3\ge0$，再用 $\log(1+y)\le y$。其余界来自 $H'=-1/[2\sinh(x/2)]$、$\sinh y\ge y$ 及 $\cosh y\le1+\sinh^2y/2$。
+
+取 $0<\varepsilon<4$、$L_\varepsilon=\log(4/\varepsilon)$。把奇点单侧邻域的首项解析积分，可得
+
+$$
+\begin{aligned}
+0\le\int_0^\varepsilon H(x)\,dx
+ -\varepsilon(L_\varepsilon+1)&\le\frac{\varepsilon^3}{144},\\
+0\le\int_0^\varepsilon H(x)^2\,dx
+ -\varepsilon(L_\varepsilon^2+2L_\varepsilon+2)
+ &\le\frac{\varepsilon^3}{72}
+       \left(L_\varepsilon+\frac13\right)
+       +\frac{\varepsilon^5}{11520}.
+\end{aligned}
+$$
+
+这处理了 $m=n$ 的端点。若两个奇点相距 $D>2\varepsilon$，在任一奇点的邻域，另一因子的绝对值位于 $[H(D+\varepsilon),H(D-\varepsilon)]$；乘以上式的 $H$ 积分包络，并恢复该单侧区间上的符号，即得交叉积分包络。
+
+余下每个闭区间均避开奇点。设其长度为 $\ell$，到两奇点的最小距离为 $a,b>0$，并令 $U_a=\log(1+4/a)$、$U_b=\log(1+4/b)$。乘积的二阶导数绝对值至多
+
+$$
+\mathcal B=(a^{-2}+1/8)U_b+\frac2{ab}+U_a(b^{-2}+1/8).
+$$
+
+于是中点积分的误差至多 $\ell^3\mathcal B/24$。$H(x)\le\log(1+4/x)$ 来自 $e^{x/2}-1\ge x/2$。所有中点值、误差与奇点积分均可用指数 Taylor 余项和对数的反双曲正切级数作有理包络。先缩小奇点邻域，再细分其余紧区间并提高求值精度，就能把每个积分区间压到任意预定正有理宽度。
+
+**长度十的可复算实例。** 取 $N=256$、$\Delta=5/128$。对原函数取 $J=2048$，有理程序包络了 $C$ 的全部 $256$ 条 Toeplitz 系数，每个宽度小于 $10^{-28}$，并另行重算有号算术项。对边界 Gram 取 $\varepsilon=2^{-20}$，所列每个积分的内部接受宽度小于 $10^{-5}$；以下用稍宽的有理端点呈现。
+
+| 边界指标 $(m,n)$ | $\mathsf K_{mn}$ 的严格区间 |
+| --- | --- |
+| $(0,0)$ | $(8.41420,\ 8.41423)$ |
+| $(0,1)$ | $(6.49947,\ 6.49950)$ |
+| $(0,128)$ | $(-1.59155,\ -1.59153)$ |
+| $(128,128)$ | $(16.77476,\ 16.77478)$ |
+
+逐项积分精度还不是残差矩阵精度。若只让 $\mathsf K$ 的每个元有绝对误差至多 $\eta$，则
+
+$$
+\|\Gamma_N^*(\widehat{\mathsf K}-\mathsf K)\Gamma_N\|
+\le\frac{4(N+1)}{\Delta}\eta
+=\frac{131584}{5}\eta\qquad(N=256,\ R=10).
+$$
+
+证明是 $\|\nabla_N\|\le2$ 与矩阵行和界。因此 $10^{-5}$ 的逐元误差只能给出该项的 $0.263168$ 算子误差上界；$T$、$A$ 与 $M_\infty$ 的误差还须另计。这里没有装配整个 $E_\infty$，也没有把在 $N=524288$ 成立的补空间正界移用于 $N=256$。这些积分给出可验证的有限输入，尚未证明长度十的完整 Schur 矩阵非负。[完整有理程序、区间与误差推导](https://github.com/the-omega-institute/trureturing-books/issues/4044)
+
 ## 仿射逆界与未解析残差
 
 保留残差的能量，能否修复只用标量正交补界的损失？下面的手工推导（`ARGUED`）检验一个具体改进，并把细格计算与连续算子之间的误差纳入证明。固定 $L=L_{2048}=sI+W$，其中 $W=V-\sum_{j=0}^{2047}K_{j+1/2}$。令 $P_N$ 为区间 $(0,9)$ 上 $N=4096$ 个等长格的常数投影，$Q_N=I-P_N$。它与七包投影 $P$ 不同。定义各自作用在相应子空间上的块
