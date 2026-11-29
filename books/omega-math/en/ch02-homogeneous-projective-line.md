@@ -48,6 +48,12 @@ $$
 
 At this error radius each allowed reading fits at most one slope. With an error budget of $10^{-45}/M$, two distinct slopes can already share an allowed reading. Multiplying this budget by $10^{45}$ gives the precision contract $1/M$. [Finite exclusion proof, integer census and common-reading witness](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254782242)
 
+Keep the same denominator cap $M$ and add $[1:1]$ as a second reference. The fidelities of slope $t$ to the two references are $f(t)=1/(1+t^2)$ and $g(t)=(1+t)^2/[2(1+t^2)]$, the Cayley coordinates rescaled to $(1+X)/2$ and $(1+Y)/2$. Each reported coordinate must be a reduced fraction in $[0,1]$ with denominator at most $M$, and must lie in the closed error interval around the corresponding fidelity. A shared pair of readings requires both fidelity differences to be at most $2E$.
+
+For $0\le x<y\le1$, write $s=x+y$, $v=1-xy$, and $D=(1+x^2)(1+y^2)=s^2+v^2$. The two fidelity differences are $(y-x)s/D$ and $(y-x)v/D$. Since $s+v=2-(1-x)(1-y)\le2$, we have $D\le\max(s,v)(s+v)\le2\max(s,v)$. At least one fidelity difference is therefore at least $(y-x)/2$. Distinct slopes are at least $1/[M(M-1)]$ apart, so for $M\ge2$ and $E<1/[4M(M-1)]$, each allowed pair of readings fits at most one slope.
+
+At $M=12$, the first shared reading occurs at radius $6/2915$ with one reference and $1/442$ with both references. The slopes $10/11$ and $11/12$ attain both minima, with readings $6/11$ and $(6/11,1)$, respectively. To reproduce the minima with exact fractions, sort the slopes and check adjacent pairs. Each fidelity function is monotone, so a reading that fits two slopes also fits every slope between them. For center values $a,b$ in one coordinate, choose the allowed reading $r$ nearest to $(a+b)/2$. The required radius for that coordinate is $|a-b|/2+|r-(a+b)/2|$. With two references, use the larger of the two coordinate radii.
+
 For these readouts to belong intrinsically to the projective point $[p : q]$ rather than to an arbitrary representative, the first check is **scale invariance**: rescaling both coordinates by a common nonzero factor must leave the reading unchanged. We begin with positive natural rescaling—a zero-axiom theorem in `OmegaInit`/`OmegaMath` with empty axiom closure:
 
 ::: {.theorem #thm-ch02-nat-kappa-scale title="Positive Natural Scaling Preserves Projective Fidelity" lean="D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale"}
