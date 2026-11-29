@@ -629,7 +629,21 @@ q&=\sum_{j=1}^{\infty}v_j
 \end{aligned}
 $$
 
-第二行按逐项解释：遗漏积分为 $\int_0^{1/M}\psi_k\rho_1$，被 $\beta_k/M$ 控制。有限个对数的有理区间与此尾界给出有理中点 $\widehat q$ 和半宽 $\varepsilon$，满足 $|q-\widehat q|\le\varepsilon$。对候选 $r$ 的实际非零尾矩 $s$，写 $r/s=e_1+Zy$，即 $y_k=r_k/s$。取上述任一 $g$，定义
+第二行按逐项解释。记 $Q_{M,k}=\int_0^{1/M}\psi_k\rho_1$，$w_j=\int_0^1 t/(j+t)^2\,dt$。倒数单元 $j$ 上的锚点因子为 $t=\{1/x\}$，所以 $Q_{M,k}=\sum_{j\ge M}v_{j,k}w_j$。沿用上文 $\mu,S_m,D_M,E_M$ 的定义，此处取 $f_j=v_{j,k}$、周期 $p=k$。由 $w_j=\log((j+1)/j)-1/(j+1)$ 可得权重尾和 $H_M-\log M-\gamma$，其中 $H_M$ 为第 $M$ 个调和数，$\gamma$ 为欧拉常数。对整数 $M\ge1$ 和坐标 $2\le k\le K$，两次分部求和给出 Lean 已验证的[锚点余项界](lean:D5/S3/Observer/Hilbert/NymanAnchorTailPhase.actual_anchor_tail_bound)。
+
+$$
+\left|Q_{M,k}-\mu(H_M-\log M-\gamma)-D_Mw_M\right|
+ \le E_M(w_M-w_{M+1}).
+$$
+
+取 $c_M=(2M)^{-1}-(12M^2)^{-1}$ 与 $b_M=(2M^2)^{-1}-2/(3M^3)$ 可得有理区间。[双伽马函数展开及其余项](https://dlmf.nist.gov/5.11#ii.p1)给出 $c_M$ 的误差至多 $1/(120M^4)$。在 $z=t/M$ 时，将 $0\le(1+z)^{-2}-(1-2z)\le3z^2$ 乘以 $t/M^2$ 后积分，得到 $b_M$ 的误差至多 $3/(4M^4)$。由核函数的差得到 $0\le w_M-w_{M+1}\le M^{-3}$。相应的书面估计为
+
+$$
+\left|Q_{M,k}-(\mu c_M+D_Mb_M)\right|
+ \le \frac{E_M}{M^3}+\frac{\mu/120+3|D_M|/4}{M^4}.
+$$
+
+把这个区间与 $[0,\beta_k/M]$ 取交。固定 $k>1$ 时，该遗漏尾项区间的上端点与 $\beta_k/M$ 的比值趋于 $1/4$。有限误差界保留依赖截断位置的常数。将遗漏尾项区间与保留单元的有理区间相加，得到有理中点 $\widehat q$ 和半宽 $\varepsilon$，满足 $|q-\widehat q|\le\varepsilon$。当各半宽至多为 $\beta_k/P$ 时，可将它们用于上面的锚点误差盒，并在逐单元更新 Gram 矩阵时固定中点与误差盒。对候选 $r$ 的实际非零尾矩 $s$，写 $r/s=e_1+Zy$，即 $y_k=r_k/s$。取上述任一 $g$，定义
 
 $$
 \begin{aligned}

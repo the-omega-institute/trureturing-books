@@ -920,7 +920,7 @@ $$
 
 各站的非负势可独立变化，因而可以破坏轮换对称。对于这类逐站势，若 $x\ge0$，每个源站（$0$、$3$、$4$）到极点的传播振幅仍有严格正的实部。在同样的条件下，依次使用路径源的三种轮换，所得扣除接触的读数之和为零恰对应 $w=w_0$。若容许逐站势带符号，零动量的严格正定域内已有反例使均匀源对极点的交换恰为零。原圆弧场是否产生同样的物理重子流与直接接触仍须由主配分函数判定。 [逐站势的舒尔证书与正定反例](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7256986583)
 
-两个坐标端口的连通性可用二值对角移位来判别。长路径的精确查询次数、有限精度下的信号下界和覆盖阵列构造见[附录 A](appendix-a-core-replay-certificates.md#sec-ou-appa-binary-diagonal-probes)。
+两个坐标端口的连通性可用二值对角移位来判别。长路径的精确查询次数、有限精度下的信号下界、覆盖阵列构造和已知边模板的查询界见[附录 A](appendix-a-core-replay-certificates.md#sec-ou-appa-binary-diagonal-probes)。
 
 允许质量项在所选站之间有非对角耦合时，静态消去与全频消去需要不同大小的支撑。在这个正定高斯壳中，取零基编号的极点向量 $p=e_{14}$ 和均匀源 $u=e_0+e_3+e_4$。只在两个站上加有限的半正定质量就能使 $p^*(H+\Delta)^{-1}u$ 归零。若要求同一份质量使 $p^*(H+\Delta+xI)^{-1}u$ 在所有 $x\ge0$ 上恒为零，至多三个站都不够，七个站已经足够。后一构造使含极点的四维不变子空间与 $u$ 正交，所以每个有限正温的全部 Matsubara 模态都看不到这项交换。这个支撑界用于扣除接触后的辅助场交换。[局部质量的消去条件与构造](appendix-a-transfer-spectrum.md#sec-ou-appa-local-mass-exchange)
 
