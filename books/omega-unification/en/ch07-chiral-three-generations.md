@@ -450,6 +450,28 @@ The first two terms follow from the available amplitude and the coarsest period.
 
 A piecewise-linear response approaches the bound. First use a ramp to reach the cutoff margin. For a target same-sign separation $S\le Ld$, place the additional rise inside the common interval $[A,b_{N_0}]$. For $S>Ld$, set $s=S/L-d$ and use slope $L$ over $[A-s,b_{N_0}+s]$. This overlaps each same-period input interval for at least $d+s$ and uses total amplitude $2S-Ld$. Leave arbitrarily small strict slack in the margin and separation, then smooth the odd response with a narrow Gaussian. This gives a strictly increasing real-analytic response and preserves the amplitude and slope bounds. The analytic response class cannot realize the required margin if $m\ge La_{N_0}$ or $m\ge1/4$.
 
+**Scalar responses calibrated by a common heat mixture.** Take two probe energies $1\pm r\tanh(D/w)$, each read through the same positive heat mixture $H(e)=e^{-e}$. Normalize their oriented half-difference by a common constant to amplitude $1/4$. The response is
+
+$$
+f_w(D)=\frac{\sinh(r\tanh(D/w))}{4\sinh r}.
+$$
+
+Take $r=1/2$. For $x=2\pi/N^2$, write $s=\sin x/x$, $a=As^2$, and $b=2a\cos x$. The identity $-s'=\int_0^1 t\sin(tx)\,dt$ gives $\sin x/3\le -s'\le x/3$, hence
+
+$$
+2\cos x+3\cos^2x\le\frac{b'}{a'}=2\cos x+\frac{s\sin x}{-s'}\le 5.
+$$
+
+The derivative of the separation with respect to $x$ is $a'[(b'/a')f_w'(b)-f_w'(a)]$. Interval calculation proves that the bracket is negative throughout for $w=A$. The separation has infimum approximately $0.05317153461213823633$, approached in the refinement limit. For $w=2A$ the bracket is positive throughout, and the coarsest period $N=32768$ attains the minimum, approximately $0.07529668730295586167$. Both responses preserve the cutoff counts.
+
+For this single-time calibration, there is exactly one switch width among all $w>0$. The ratio $w_*/A$ is approximately $1.05858110521805621743$. For $w<w_*$ the infimum is approached under refinement. For $w\ge w_*$ the coarsest period attains it, with equality to the refinement limit when $w=w_*$.
+
+Put $y=x^2$, $\alpha=a/A$, $\beta=b/A$, $\lambda=A/w$, and $G(t)=\cosh(r\tanh t)/\cosh^2t$. For $r=1/2$, $q=(\log G)'$ is negative and strictly decreasing. The derivative comparison $R=(\beta'/\alpha')G(\lambda\beta)/G(\lambda\alpha)$ strictly decreases with $\lambda$. For $1/2\le\lambda\le1$, the alternating cosine series and $-q(t)\ge(2-r^2)\tanh t$ give $\partial_y\log R>0.18$, so an interior stationary value can only be a maximum. The strict signs at $w=A,2A$ extend to all widths outside that interval. Thus the two endpoints determine the minimum gap. With $Y=(2\pi/32768^2)^2$, the endpoint gaps agree exactly when the integrals of $G(\lambda t)$ over $[\alpha(Y),1]$ and $[\beta(Y),2]$ agree. The ratio of the upper-interval integral to the lower-interval integral strictly decreases with $\lambda$. Arb separates this equality point from the inverse width at which the derivative at the refinement endpoint changes sign.
+
+For a general finite positive heat mixture $H(e)=\int e^{-te}\,d\mu(t)$, take probes $e_0\pm r\tanh(D/w)$ with $e_0>r>0$ and calibrate the half-difference by a common positive gain $g$. If the heat times satisfy $rt\le\sqrt2$, the global maximum slope is attained at $D=0$ and equals $gr\int te^{-e_0t}\,d\mu(t)/w$. With $z=\tanh(D/w)$, the derivative shape at each heat time is $(1-z^2)\cosh(rt z)$. Its logarithmic derivative is negative for $0<z<1$ because $rt\tanh(rt z)\le (rt)^2z\le 2z$. For a single heat time with $rt>\sqrt2$, the shape has positive second derivative at the origin.
+
+A tilted second-moment condition does not give the same global bound. Take $e_0=2$, $r=1$, and let the normalized weights of $te^{-2t}d\mu$ at $t=1,12$ be $287/288,1/288$, respectively. The second moment $431/288<2$ makes the origin a strict local maximum, while the slope at $z=3/4$ exceeds its value at the origin by a factor greater than $6.719$. Selecting the probe width, baseline, and common gain from the microscopic action remains open.
+
 **Reflection and the sign of the orientation-dependent coupling.** Replace the coefficient $1/4$ by a real parameter $g$ and denote the squared-mass operator by $K_g$. On a periodic box admitting the exchange of axes $2,3$, let $R$ be that reflection and $W_R$ its site permutation. The permutation conjugates the Laplacian and reverses the sign of the oriented readout, giving
 $$
 K_g(RU)=W_R K_{-g}(U)W_R^{-1}.
