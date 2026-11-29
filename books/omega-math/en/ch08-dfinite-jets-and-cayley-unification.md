@@ -430,6 +430,29 @@ $$
 Sweep integer $x,y$ in $[-1180,1180]$. For each pair, intersect the four intervals in $u$ given by $C(V)\le17434$. Keep the integer points in the odd squared-norm range above that satisfy $40C(V)\le D$. The only survivors are $(518,146,1051)$ and $(517,144,1052)$, with largest errors $17428/17428025$ and $1162/1162275$, respectively. Each point enters the feasible set at equality with its error, giving the two intervals in the table. [Strict endpoint, exhaustive enumeration and unique ordered pair](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254786112)
 :::
 
+::: {.example #ex-ch08-sixth-order-midpoint-equal-errors title="Equal leg fidelities and equal coordinate errors at sixth order"}
+**Written reduction and exhaustive integer calculation (ARGUED / NUM).** Use the midpoint $P$ and truncation $J_N$ of [@ex-ch08-quaternion-truncation-denominator]. The finite remainder gives the sixth-order tolerance $\epsilon_6=\lVert J_6-P\rVert_\infty=343/8100$. Choose distinct rational unit quaternions $z,w$ with $zw=P^2$. Start at $1$ and left-multiply by $w$, then by $z$. Require equal projective fidelity across the two legs and $\lVert z-P\rVert_\infty=\lVert w-P\rVert_\infty\le\epsilon_6$. The least positive integer clearing all eight coordinate denominators is $27475$. Exactly two ordered pairs attain it.
+
+$$
+\begin{aligned}
+(z_1,w_1)&=\bigl((12078,19244,13449,7602),(12078,19816,12591,7602)\bigr)/27475,\\
+(z_2,w_2)&=\bigl((12078,20284,12903,5574),(12078,19712,13761,5574)\bigr)/27475.
+\end{aligned}
+$$
+
+The two pairs share the projective fidelity $145878084/754875625$. The two factors of the first pair have common error $144/3925$, and those of the second pair have common error $204/5495$. In both pairs the fourth coordinate attains the maximum deviation for each factor.
+
+Write $R=\bar Pz=(D-s,V)/D$ in lowest terms and set $b=(18,12,6)$. Then $z=PR$, $w=\bar RP$, and the least shared denominator is $25D$. The identity $2s/D=\lVert z-P\rVert_2^2\le4\epsilon_6^2$ gives $1\le s\le\lfloor117649D/32805000\rfloor$. Right multiplication by $\bar w$ sends the second leg's endpoints $(w,zw)$ to $(1,z)$, so the leg fidelities are the scalar squares of $w$ and $z$. Their scalar numerators are $11(D-s)\pm b\cdot V$. Since $D-s>0$, the squares agree exactly when $b\cdot V=0$, or $V=(x,y,-3x-2y)$.
+
+Set $C=b\times V-sb$. The two maximum coordinate errors have numerators $E_+$ and $E_-$ over $25D$.
+
+$$
+E_\pm=\max\bigl\{11s,\ \max_{1\le j\le3}|C_j\pm11V_j|\bigr\}.
+$$
+
+The displayed pairs give the cap $D\le1099$. It suffices to scan $1\le s\le3$ and $|x|,|y|\le81$ because $\lVert V\rVert_2^2=2Ds-s^2\le6585$. For each $(s,x,y)$, substitute $D=(10x^2+12xy+5y^2+s^2)/(2s)$. Keep integers $D$ that meet the range and chord bound, and test $\gcd(D,s,x,y,-3x-2y)=1$. This gives $688$, $228$, and $304$ primitive points for $s=1,2,3$, respectively. Of these, $187$ meet $324\max(E_+,E_-)\le343D$. Requiring $E_+=E_-$ leaves just $D=1099$, $s=1$, and $V=(-26,39,0)$ or $V=(26,-39,0)$, giving the displayed pairs.
+:::
+
 ## 8.3 Purely Rational Machin Tangent Chain and $\pi$-Free Alternating Brackets {#sec-ch08-machin-brackets}
 
 What if an external comparison or classical benchmark demands rational approximations to the radian constant $\pi$ at an arbitrary observer precision $\varepsilon_{\mathrm{self}}$? One still never needs to postulate a completed transcendental real number $\pi$. Rewriting homogeneous circle multiplication from [Chapter 2](ch02-homogeneous-projective-line.md) in affine tangent coordinates turns Machin's classical formula into a four-step finite rational chain and a strictly nested $\pi$-free rational bracket.
