@@ -385,6 +385,17 @@ C(V)=\max\Bigl\{11+\lvert b\cdot V\rvert,\ \max_{1\le j\le3}\bigl(\lvert(b\times
 $$
 
 with $\lfloor25D\epsilon_N\rfloor$. The first passing $D$ values are $19$ and $63$. At the cubic threshold $D=19$, the passing vectors $V$ are $(-1,0,-6)$, $(1,6,0)$, $(-1,-6,0)$, and $(1,0,-6)$. At the quartic threshold $D=63$, only $(-10,0,5)$ passes.
+
+**Eighth-order tolerance and the cost of equal leg fidelity (ARGUED / NUM).** With the same midpoint and ordered product requirement, the finite remainder gives $\epsilon_8=2401/145800$. Requiring equal projective fidelity on the legs from $1$ to $w$ and from $w$ to $zw$ raises the least shared denominator from $64625$ to $108075$, an increase of $43450$. Each condition has exactly one minimizing ordered pair. The table records the relative quaternion $(D-s,V)/D$ and the largest coordinate errors of the two factors.
+
+| Condition | $D$ | $s$ | $V$ | Error of $z$ | Error of $w$ |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Coordinate tolerance | $2585$ | $1$ | $(32,7,64)$ | $212/12925$ | $1049/64625$ |
+| Also equal fidelity | $4323$ | $1$ | $(30,-1,-88)$ | $1741/108075$ | $1763/108075$ |
+
+Right multiplication by a unit quaternion preserves inner products. The two leg fidelities are the squares of the scalar coordinates of $w$ and $z$, whose numerators over $25D$ are $11(D-s)\pm b\cdot V$. Since $s\le2D\epsilon_8^2<D$, the fidelities agree exactly when $b\cdot V=0$. At the second minimum in the table the common fidelity is $18679684/96530625$.
+
+The point $(D,s,V)=(4823,1,(34,-5,-92))$ meets both conditions with errors $1793/120575$ and $1903/120575$, so it suffices to check $D\le4823$. The chord bound gives $1\le s\le2$. For each $s$, enumerate integer vectors with $\|V\|_2^2\le s(9646-s)$ and put $D=(\|V\|_2^2+s^2)/(2s)$. Retain integral $D\le4823$ with $s\le2D\epsilon_8^2$ and $\gcd(D,s,V)=1$. Replace $11$ and $b_j$ in the formula for $C(V)$ above by $11s$ and $sb_j$, respectively, to obtain $C_s(V)$, and check $5832C_s(V)\le2401D$. For the extra fidelity condition substitute $V=(x,y,-3x-2y)$. The first passing $D$ values and all ties are those in the table.
 :::
 
 ::: {.example #ex-ch08-midpoint-denominator-endpoint title="Least shared denominator at the quaternion midpoint within one thousandth"}
