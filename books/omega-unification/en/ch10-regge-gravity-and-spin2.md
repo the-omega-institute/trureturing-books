@@ -222,6 +222,47 @@ $$
 For the first identity, expanding $(d^1(d^0 f))(x, y, z) = \bigl((f(z) - f(y)) + (f(y) - f(x))\bigr) - (f(z) - f(x))$ cancels the intermediate term $f(y)$ pairwise in the abelian group. For the second, expanding the four face terms in $(d^2(d^1 e))(x, y, z, w)$ and regrouping by associativity and commutativity reduces both the positive and negative halves identically to $\bigl(e(z, w) + e(y, z) + e(x, y)\bigr) - e(x, w)$, whose difference is zero. Both declarations carry an empty axiom closure (`axioms: []`) in the Lean 4 kernel. The full proof is checked by the Lean kernel.
 :::
 
+**Three Gaussian readings with a shared unknown offset (rational calculation).** Return to the diffusion readings on path A. Give the marked edges $u,v$ weights $1+b+a,1+b-a$ in $L_+$ and swap them in $L_-$. All other edges keep unit weight. Take $19/1000\le a\le21/1000$ and $0\le b\le1/5000$. Read both assignments at dimensionless squared mass $l=1/20$ and only the positive assignment at $h=1$. Each reading is a Gaussian log weight plus the same unknown constant and an error of magnitude at most $\epsilon=3\cdot10^{-10}$. With exact readings the triple uniquely determines $a,b$. At the stated tolerance, parameter points compatible with the same triple have coordinate diameters below $3.05\cdot10^{-6}$ and $5.20\cdot10^{-8}$ in $a$ and $b$, respectively. Reporting the midpoint of each feasible coordinate range bounds its worst-case error by half the corresponding diameter.
+
+Write $d_{x,\pm}=\det(xI+L_\pm)/\det(xI+L_A)$ and set $\ell_{x,\pm}=-\tfrac12\log d_{x,\pm}$. Subtract the known baseline log weight at each squared mass, then take the differences $G=\ell_{l,+}-\ell_{l,-}$ and $H=\ell_{h,+}-\ell_{l,+}$ to cancel the common offset. Each edge gives a rank-one update, so the determinant is affine in each edge increment separately. Rational elimination at the four increment pairs $(0,0),(1,0),(0,1),(1,1)$ gives
+
+$$
+d_{x,\pm}=q_x\mp k_x a,\qquad
+q_x=1+\rho_x b+\sigma_x(b^2-a^2).
+$$
+
+The coefficients at the two squared masses are normalized by their respective unweighted determinants.
+
+| $x$ | $1/20$ | $1$ |
+| --- | --- | --- |
+| $\rho_x$ | $88181691083025003760/85539370650028578987$ | $20697370/29430149$ |
+| $\sigma_x$ | $243253678591620800/961116524157624483$ | $3611400/29430149$ |
+| $k_x$ | $-92839379200000/235645649173632449$ | $3282/4204307$ |
+
+Differentiating the light-mass swap contrast gives
+
+$$
+\begin{aligned}
+G_a&=\frac{k_l(q_l+2\sigma_l a^2)}{d_{l,+}d_{l,-}},\\
+G_b&=\frac{-k_l a(\rho_l+2\sigma_l b)}{d_{l,+}d_{l,-}}.
+\end{aligned}
+$$
+
+For the cross-mass contrast $H$, use $\partial_i\log d=(\partial_i d)/d$ with $i=a,b$. Rational interval substitution on the parameter rectangle gives $-G_a>0.0003939$, $|G_b|<0.00000854$, $|H_a|<0.002397$, and $H_b>0.16369$. Average the derivatives along the line segment joining two parameter points. The same bounds hold for the averages. Two compatible points can differ by at most $4\epsilon$ in either contrast, so
+
+$$
+\begin{aligned}
+0.0003939|\Delta a|&\le4\epsilon+0.00000854|\Delta b|,\\
+0.16369|\Delta b|&\le4\epsilon+0.002397|\Delta a|.
+\end{aligned}
+$$
+
+The product of the coefficients on the left exceeds that of the cross terms on the right. Solving the inequalities together gives the stated diameter bounds. Setting $\epsilon=0$ gives uniqueness.
+
+For a finite-noise ambiguity, take $(0.020000,0.00010000)$ and $(0.020003,0.00010004)$. Assemble the three diffusion matrices from shared tetrahedra at each point and let $r_i$ be the rational determinant at the second point divided by the corresponding one at the first. The range of the three log-weight gaps is bounded by the largest pairwise value of $|r_i-r_j|/[2\min(r_i,r_j)]$. Direct elimination bounds it by $1.182\cdot10^{-9}<4\epsilon$. Shift one prediction triple so that the three gaps are centered around zero, then take the componentwise midpoint. The resulting readings fit both points. The worst-case errors in $a,b$ are therefore at least $1.5\cdot10^{-6}$ and $2\cdot10^{-8}$, respectively.
+
+If each squared mass has its own offset, that offset can shift the lone heavy-mass reading anywhere. The swap contrast at the light mass still constrains the fit. Use the light-mass ratio $d_{l,-}/d_{l,+}$ at $(0.02,0)$ as the target. At $b=1/5000$, the ratios at $a=0.02$ and $a=0.02001$ lie strictly above and below the target, respectively. Continuity gives an exact ratio collision, so the two parameter points can fit the same three noiseless readings. Reporting $b$ as the midpoint $1/10000$ attains the smallest possible worst-case absolute error, exactly $1/10000$.
+
 [@thm-ou-ch10-coboundary-zero] anchors simplicial exactness; to determine whether discrete geometry yields a physical graviton, however, we must confront propagators, reflection positivity, and extrinsic shear.
 
 ## 10.2 Long-Wave Spin-2 Propagator, Reflection Positivity, and Shear Constraints {#sec-ch10-spin2-reflection-shear}
