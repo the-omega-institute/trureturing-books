@@ -398,6 +398,16 @@ $$
 
 **秩一端点的共轭相位。** 在顶底平面取正交单位向量 $t,v$，令 $n$ 为单位法线。设 $b=(4t+3v)/5$、$s=(-3t+4v)/5$、$c=(4v+3n)/5$，并用 $P_x=xx^*$ 表示单位向量 $x$ 的投影。取 $A_\varepsilon=P_t+\varepsilon P_c$、$B_q=P_b+(2/5)P_{\cos z\,s+q\sin z\,n}$，其中 $|q|=1$。在 $\varepsilon=0$ 时，让法线乘以 $\bar q^2$ 的共同酉变换将 $B_q$ 送到 $B_{\bar q}$，并保持 $A_0$。当 $0<\varepsilon<1$ 时，两组 CKM 矩阵的平方模仍逐项相等，有向四元积 $J=\operatorname{Im}(V_{cs}V_{tb}\overline{V_{cb}V_{ts}})$ 则随共轭变号。
 
+**上型谱隙与倾角同阶时的迹拟合（手工推导）。** 沿用此例的向量，记上型谱隙为 $g=\varepsilon$，下型谱隙仍为 $h=2/5$，并用 $B_{z,q}$ 显式标记倾角。到 $g=0$ 时，固定平面并让法线乘以 $-i$ 的共同酉变换会把 $B_{z,i}$ 送到 $B_{z,1}$。开隙后，用相位 $1$ 和倾角 $w\in[0,\pi/2]$ 拟合相位 $i$、倾角 $z$ 的参考对。令 $L_g(w;z)$ 为三个迹读数 $\operatorname{tr}(P_tB)$、$\operatorname{tr}(AB)$、$\operatorname{Im}\operatorname{tr}(A^2B^2AB)$ 的平方欧氏误差，其中 $(1-g)P_t=A^2-gA$。
+
+设 $m=9h/25$、$\kappa=96h/125$、$a_g=1+31g/225$。由投影重叠，前两个迹在倾角 $u$、相位 $p$ 处相对零倾角的偏移为 $-m\sin^2u$ 和 $g\kappa\cos u\sin u\,\operatorname{Re}p-ma_g\sin^2u$。相位 $1$ 的六次迹虚部恒为零，故其误差项在拟合时为常数。于是 $\partial_w L_g(0;z)=2ma_g g\kappa\sin^2z>0$。当 $z=\lambda g$ 且 $\lambda>0$ 固定时，首项读数给出 $\sin^2w\le\sin^2z+\sqrt{L_g(0;z)}/m=O(g^2)$，使全部最优拟合的 $w/g$ 有界。令 $x=m w/(\kappa g)$、$\alpha=(m\lambda/\kappa)^2$。有界 $x$ 区间上，$m^2[L_g(w;z)-L_g(0;z)]/(\kappa^4g^4)$ 连同关于 $x$ 的一阶导数一致趋于以下四次式及其导数。
+
+$$
+Q_\alpha(x)=x[2x^3-2x^2+(1-4\alpha)x+2\alpha].
+$$
+
+在 $0<x\le1/2$ 上，$Q_\alpha$ 严格为正。对 $x>1/2$ 令 $y=2x-1$，其符号由 $(y^2+y+1+y^{-1})/8-\alpha$ 决定。第一项在 $2y_*^3+y_*^2=1$ 的唯一正根 $y_*$ 处取最小值。极限拟合首次并列取优的比值为 $\lambda_*=(\kappa/m)\sqrt{(y_*^2+y_*+1+y_*^{-1})/8}\in(1.43,1.44)$，此时两个最优点为 $x=0$ 和 $x=(1+y_*)/2$。对固定的 $\lambda<\lambda_*$，零点附近的正导数和其余区域的严格成本差使得充分小的 $g$ 下唯一最优倾角为零。对固定的 $\lambda>\lambda_*$，充分小的 $g$ 下存在优于端点的内点，尽管端点仍是严格局部极小点。用《OMEGA 数学》§5.1 的有理凯莱坐标复算，取 $g=1/1000$、$\tan(z/2)=g$、$\tan(w/2)=16g/15$，所得平方误差改善在 $0.30g^4$ 与 $0.35g^4$ 之间。
+
 能读出这个符号的共同酉不变量多项式，按两套厄米质量平方阵的实坐标计，最低总次数为六。由迹生成定理，逐次齐次的不变量是迹词乘积的线性组合。长度至多五的二字母词至少有一个字母出现至多两次，反读等于循环移位，故其迹为实数。长度六的 $A^2B^2AB$ 则可读出虚部。对三阶矩阵，展开对易子的三次幂并取迹，得到 $\operatorname{Im}\operatorname{tr}(A^2B^2AB)=\det[A,B]/(2i)$。对按递增顺序排列的简单谱，Jarlskog 恒等式给出 $\det[A,B]/(2i)=\Delta_A\Delta_B J$，其中 $\Delta_A,\Delta_B$ 分别为两套谱的三个正谱隙之积。
 
 例如取 $\varepsilon=1/7$、$\tan(z/2)=1/5$，$q=i$ 给出 $J=-5184/105625$ 和 $\operatorname{Im}\operatorname{tr}(A^2B^2AB)=-186624/129390625$，$q=-i$ 给出相反的值。若倾角随开隙一起趋零，取 $\tan(z/2)=(\sqrt{389}/25)\varepsilon$，则六次迹的虚部首项为 $-(5184\sqrt{389}/1953125)\varepsilon^2\operatorname{Im}q$。两个小因子分别来自上型轻谱隙和倾角。[迹生成定理](https://doi.org/10.1016/0001-8708(76)90027-X) · [共轭相位算例与复算](https://github.com/the-omega-institute/trureturing-books/issues/1928)
