@@ -374,7 +374,44 @@ $$
 
 $A_3-I/24$ 的 $LDL^{\top}$ 枢轴恰为 $1/12,1/216$，所以 $g=1/24$ 是实际零尾基的有效谱隙下界。这些值并非抽象替代模型。
 
-无对数的是这个**受限谱隙检验**。驻点方程中的锚点交叉矩仍须包络：对 $q=Z^{\top}H_0e_1$，逐区间积分给出
+**在逆能量中保留遗漏 Gram 正性。** 截断误差的平方无需先用欧氏范数控制。取整数 $M\ge K$、$P\ge1$，以及满足 $A_K\succeq gI$ 的正有理数 $g$。设 $q=Z^{\top}H_0e_1$，有理锚点近似满足逐项界 $|q-\widehat q|\le\beta/P$；下文的锚点级数提供这种包络。定义
+
+$$
+\begin{aligned}
+B&=\|\beta\|_{\ell^2}^2,& R_M&=A-A_M,&
+\theta_M&=\frac{B}{gM},\\
+y&=-A_M^{-1}\widehat q,& r&=e_1+Zy,& a^{\top}r&=1,\\
+\mathcal F_M&=y^{\top}A_My
+ =\widehat q^{\top}A_M^{-1}\widehat q.
+\end{aligned}
+$$
+
+有限方程与 $\mathcal F_M$ 都可精确用有理数计算。受约束误差恒等式给出更紧的有理证书
+
+$$
+\begin{aligned}
+\|Tr-w_*\|_2^2&\le\mathcal D_K^{\mathrm{pos}},\\
+\mathcal D_K^{\mathrm{pos}}
+ &=\frac{2\mathcal F_M\theta_M^2}{1+\theta_M}
+   +\frac{2B}{gP^2}.
+\end{aligned}
+$$
+
+为证明此式，令 $C_M=A_M^{-1/2}R_MA_M^{-1/2}$，则 $0\preceq C_M\preceq\theta_MI$。对 $u\ge0$，函数 $u^2/(1+u)$ 递增，因而有限维谱分解给出
+
+$$
+\begin{aligned}
+R_MA^{-1}R_M
+ &=A_M^{1/2}C_M(I+C_M)^{-1}C_MA_M^{1/2}\\
+ &\preceq\frac{\theta_M^2}{1+\theta_M}A_M.
+\end{aligned}
+$$
+
+这个合同变换不要求 $R_M$ 与 $A_M$ 交换。又有 $q+Ay=(q-\widehat q)+R_My$、$A^{-1}\preceq g^{-1}I$，在 $A^{-1}$ 内积中使用平方和界即可得到证书。锚点舍入项始终保留。
+
+因 $\theta_M^2/(1+\theta_M)\le\min\{\theta_M^2,\theta_M\}$，遗漏能量相对谱隙小时得到二次界，粗截断时则得到线性界。预算直接使用实际计算的 $\mathcal F_M$；若有理检验给出 $\mathcal F_M\le4$，截断项便至多 $8\theta_M^2/(1+\theta_M)$。比如在一维抽象模型 $A_M=g$、$R_M=g\theta_M$ 中，上述矩阵不等式取等号；这只说明该矩阵估计的锐性，并不声称实际 Nyman 数据取等。配平误差预算可直接取 $\mathcal D_K=\mathcal D_K^{\mathrm{pos}}$。这些仍是**手工推导，未另经 Lean 核验**。
+
+上述**受限谱隙检验**无须对数。驻点方程中的锚点交叉矩仍须包络：对 $q=Z^{\top}H_0e_1$，逐区间积分给出
 
 $$
 \begin{aligned}

@@ -374,7 +374,44 @@ $$
 
 The $LDL^{\top}$ pivots of $A_3-I/24$ are exactly $1/12,1/216$, so $g=1/24$ is a valid spectral-gap lower bound for the actual zero-tail basis. These values do not come from an abstract replacement model.
 
-It is this **restricted spectral-gap test** that is logarithm-free. The anchor cross-moment in the stationarity equation still needs an enclosure: for $q=Z^{\top}H_0e_1$, cellwise integration gives
+**Retaining positive omitted Gram energy in the inverse norm.** The squared truncation error can be bounded directly in the energy norm. Take integers $M\ge K$, $P\ge1$, and a positive rational $g$ satisfying $A_K\succeq gI$. Let $q=Z^{\top}H_0e_1$ and suppose a rational anchor approximation satisfies the componentwise bound $|q-\widehat q|\le\beta/P$; the anchor series below supplies such an enclosure. Define
+
+$$
+\begin{aligned}
+B&=\|\beta\|_{\ell^2}^2,& R_M&=A-A_M,&
+\theta_M&=\frac{B}{gM},\\
+y&=-A_M^{-1}\widehat q,& r&=e_1+Zy,& a^{\top}r&=1,\\
+\mathcal F_M&=y^{\top}A_My
+ =\widehat q^{\top}A_M^{-1}\widehat q.
+\end{aligned}
+$$
+
+The finite system and $\mathcal F_M$ are exactly computable in rational arithmetic. The constrained error identity gives the sharper rational certificate
+
+$$
+\begin{aligned}
+\|Tr-w_*\|_2^2&\le\mathcal D_K^{\mathrm{pos}},\\
+\mathcal D_K^{\mathrm{pos}}
+ &=\frac{2\mathcal F_M\theta_M^2}{1+\theta_M}
+   +\frac{2B}{gP^2}.
+\end{aligned}
+$$
+
+To prove it, put $C_M=A_M^{-1/2}R_MA_M^{-1/2}$, so $0\preceq C_M\preceq\theta_MI$. Since $u^2/(1+u)$ is increasing for $u\ge0$, finite-dimensional spectral decomposition gives
+
+$$
+\begin{aligned}
+R_MA^{-1}R_M
+ &=A_M^{1/2}C_M(I+C_M)^{-1}C_MA_M^{1/2}\\
+ &\preceq\frac{\theta_M^2}{1+\theta_M}A_M.
+\end{aligned}
+$$
+
+This congruence does not require $R_M$ and $A_M$ to commute. Now use $q+Ay=(q-\widehat q)+R_My$, $A^{-1}\preceq g^{-1}I$, and the squared-sum bound in the $A^{-1}$ inner product to obtain the certificate. The anchor rounding term remains explicit.
+
+Because $\theta_M^2/(1+\theta_M)\le\min\{\theta_M^2,\theta_M\}$, the bound is quadratic when the omitted energy is small relative to the spectral gap and linear for coarse cutoffs. The budget uses the computed value $\mathcal F_M$ directly; if a rational check gives $\mathcal F_M\le4$, the truncation term is at most $8\theta_M^2/(1+\theta_M)$. In the one-dimensional abstract model $A_M=g$, $R_M=g\theta_M$, the matrix inequality is an equality. This establishes sharpness of that matrix estimate without asserting equality for actual Nyman data. The balancing budget can take $\mathcal D_K=\mathcal D_K^{\mathrm{pos}}$ directly. These are still **manual derivations, not separately checked in Lean**.
+
+The **restricted spectral-gap test** above is logarithm-free. The anchor cross-moment in the stationarity equation still needs an enclosure: for $q=Z^{\top}H_0e_1$, cellwise integration gives
 
 $$
 \begin{aligned}
