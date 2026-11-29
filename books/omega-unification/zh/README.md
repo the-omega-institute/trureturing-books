@@ -39,7 +39,7 @@
 | 证据层级 | 标识 | 适用范围与核验载体 | 严禁越界条款 |
 | :--- | :---: | :--- | :--- |
 | **第一层：Lean 4 内核冻结定理** | `LEAN ✓` | 书中全部 `theorem`、`lemma`、`proposition`、`corollary` 均携带 `lean="<GID>"`，指向 `the-omega-institute/trureturing` 主干 `dev` 分支在锁文件所钉提交上的冻结声明 | 盒内陈述严格对齐 Lean 签名与假设；对携带 `propext` 或经典公理的导出绝不宣称空公理闭包 |
-| **第二层：外部已核验形式化事实** | `EXT-LEAN` | 经典黎曼猜想（RH）与有理数域 $\mathbb{Q}$ 上全体狄利克雷 $L$ 函数的广义黎曼猜想（Dirichlet GRH），见下文专条 | 尚未合入 `trureturing@dev`，故不佩戴本书绿色 `lean=` 徽章；不外推至 ERH、Grand RH、单重性或物理假说 |
+| **第二层：外部已核验形式化事实** | `EXT-LEAN` | 只有外部来源的内核核验结果 | 引用外部声明与核验记录 |
 | **第三层：文献结果与手工推导** | `ARGUED` | 同行评审经典定理（如朗道显式公式、外尔等分布、迈耶二次型定理、两圈重整化群方程）与正文逐步展开的解析/代数推导及排除证明 | 由作者与审稿人负责正确性，不计入 Lean 内核验证计数 |
 | **第四层：计算证书与数值实验诊断** | `NUM` | 固定复算快照中的精确整数/有理代数证书、FLINT/Arb 严格区间包围与独立纯 `Init` Lean 反射文件（如 `ShellProjection.lean`），以及交互实验室 `OMEGA//UNIFY` 中由页面脚本实时计算的数值诊断 | 精确有理、Arb 与 `rfl` 复算证书具零浮点漂移保证，但仅覆盖声明窗口与输入；交互实验室的有限网格双精度实时计算显式标明精度与抽样边界；本层均不冒充一般解析定理，也不计入 `trureturing@dev` 冻结统计 |
 | **第五层：模型内构造与诠释** | `MODEL` | 十九点贝伦德球壳选取、双时钟相位映射、磁拉普拉斯质量谱、门户投影、格点重叠核与 $529$ 面绕数作用量 | 邻近代数恒等式经 Lean 验证，不自动把物理映射升格为自然律 |
@@ -49,7 +49,7 @@
 
 **关于经典黎曼猜想（RH）与狄利克雷广义黎曼猜想（Dirichlet GRH）的外部形式化事实说明。** 2026 年 11 月 20 日，Levent Alpöge 公布覆盖经典 RH 与全体狄利克雷 $L$ 函数 GRH 的 Lean 4（`v4.33.1`，共 $175{,}187$ 个模块）形式化证明；2026 年 11 月 21 日，Lean FRO 与 Mathlib Initiative 发表[联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)，经独立比对工具 `comparator` 与 `con-leche --compare` 确认其所证命题与纯 Mathlib 中的 `RiemannHypothesis` 完全一致。本组织维护的可复现构建与分片重放仓库为 [`the-omega-institute/riemann-hypothesis`](https://github.com/the-omega-institute/riemann-hypothesis)，源码静态扫描确认零 `sorry`、零 `admit`、零自定义公理，终端五定理仅依赖标准 Lean 公理闭包 $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$，并已由全球多支独立团队在 `leanchecker`、`lean4lean`、`nanoda` 与 `con-leche` 上完成全量模块核验。
 
-据此，本书在数学推理中将经典 RH 与狄利克雷 GRH 视为**已确立的外部形式化事实**加以调用（而不再称其为“未决猜想”），同时严格守住两道边界：第一，在本书形式化账本中它们不佩戴 `lean=` 绿色徽章；第二，该证明只覆盖 $\mathbb{Q}$ 上的 $\zeta(s)$ 与狄利克雷 $L$ 函数，因此一般数域戴德金 $\zeta_K$ 的扩展黎曼猜想（ERH）、自守 $L$ 函数的全广义黎曼猜想（Grand RH）、零点单重性、蒙哥马利 GUE 对关联、希尔伯特—波利亚自伴算子，以及本专著所考察的全部四力大统一物理假说，仍按其各自真实身份保持 `OPEN` 或 `MODEL`。
+本书从 D5 引用经典 RH 与狄利克雷 GRH 的冻结形式化证明。 [第三章](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)
 
 **复算仓库永久快照与归档位置。** 本书引用的全部 Python/Arb 复算脚本、数据与独立检验文件，均已归档至组织实验库 [`the-omega-institute/trureturing-experiments`](https://github.com/the-omega-institute/trureturing-experiments) 的 [`experiments/ch39-omega-research/`](https://github.com/the-omega-institute/trureturing-experiments/tree/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research) 目录，并固定指向提交快照 [`ba0ac953`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/README.md)。
 :::

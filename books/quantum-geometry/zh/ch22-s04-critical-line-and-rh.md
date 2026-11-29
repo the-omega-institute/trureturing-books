@@ -83,10 +83,10 @@ $$
 :::
 
 ::: {.figure src="ch22-critical-line"}
-**沿临界线往上走，$\lvert\zeta\rvert$ 一次次落到零。** 墨色的曲线是 $\lvert\zeta(\frac{1}{2} + it)\rvert$，$0 \le t \le 50$；十个灰色的点是它落到零的地方，第一个在 $t \approx 14.13$，与上例中 $\xi$ 在 $t = 14$ 与 $t = 15$ 之间变号相符。曲线与零点位置是数值结果；图中红色标注指向 1859 年以来的经典黎曼问题（所有非平凡零点是否均在这条线上），该结论已于 2026 年由外部 Lean 4 形式化证明确立，但尚未冻结入本书所钉仓库（[@conj-riemann-hypothesis]）。
+**沿临界线往上走，$\lvert\zeta\rvert$ 一次次落到零。** 墨色的曲线是 $\lvert\zeta(\frac{1}{2} + it)\rvert$，$0 \le t \le 50$；十个灰色的点是它落到零的地方，第一个在 $t \approx 14.13$，与上例中 $\xi$ 在 $t = 14$ 与 $t = 15$ 之间变号相符。曲线与零点位置是数值结果；图中红色标注指向 1859 年以来的经典黎曼问题（所有非平凡零点是否均在这条线上），该结论已于 2026 年由外部 Lean 4 形式化证明确立，现由 D5 导出（[@conj-riemann-hypothesis]）。
 :::
 
-镜子的位置 $\operatorname{Re}(s) = \frac{1}{2}$ 已由 [@thm-xi-reading-entire-reflection] 的内核证明锁定；而所有非平凡零点均位于镜面这一经典断言，则已于 2026 年由外部 Lean 4 形式化工程确立（见本节末尾 [@conj-riemann-hypothesis]，但本书所钉仓库本身不冻结该证明）。
+[@thm-xi-reading-entire-reflection] 给出反射轴。D5 的 [@conj-riemann-hypothesis] 确立所有非平凡零点都在该线上。
 
 镜子的位置已经确定，但 [@thm-xi-reading-entire-reflection] 的反射 $s \mapsto 1 - s$ 只是绕点 $s = \frac{1}{2}$ 的半周旋转，它的不动点只有一个；要让整条直线 $\operatorname{Re}(s) = \frac{1}{2}$ 不动，还要再叠上复共轭。共轭这一半在所钉仓库的模块 `D5/S3/Zeros/Symmetry/ZetaConjugationCovariance` 中同样已经冻结。
 
@@ -339,7 +339,7 @@ $t = 0$（即 $s = \frac{1}{2}$）落在 $w = -1$；$t \to +\infty$ 时 $w \to 1
 | $4$ | $30.424876$ | $0.032865$ | $1.8830^\circ$ | $0.999460 + 0.032859\,i$ |
 | $5$ | $32.935062$ | $0.030360$ | $1.7395^\circ$ | $0.999539 + 0.030356\,i$ |
 
-上半平面里虚部最小的零点是 $t_1$，于是结合外部已验证的黎曼猜想（[@conj-riemann-hypothesis]）与 [@thm-cayley-critical-line-criterion]，上半平面的全部非平凡零点都挤在单位圆上辐角不超过 $4.06^\circ$（精确上界 $2\arctan\frac{1}{2t_1} \approx 4.0519^\circ$）的一小段弧里，并向 $w = 1$ 聚拢；下半平面的零点是它们的共轭。
+上半平面里虚部最小的零点是 $t_1$，于是结合 D5 的黎曼猜想证明（[@conj-riemann-hypothesis]）与 [@thm-cayley-critical-line-criterion]，上半平面的全部非平凡零点都挤在单位圆上辐角不超过 $4.06^\circ$（精确上界 $2\arctan\frac{1}{2t_1} \approx 4.0519^\circ$）的一小段弧里，并向 $w = 1$ 聚拢；下半平面的零点是它们的共轭。
 
 **几个参照点。** $s = 2 \mapsto w = \frac{1}{2}$（圆内），它的反射像 $s = -1 \mapsto w = 2$（圆外），两者互为倒数；$s = 1 \mapsto w = 0$；$s = \frac{1}{2} \mapsto w = -1$。
 
@@ -541,21 +541,17 @@ $$
 **文献结果，未在本书形式化。** **罗宾判据**（G. Robin, 1984）：黎曼猜想成立，当且仅当对一切 $n > 5040$ 有 $\sigma(n)/n < e^{\gamma}\ln\ln n$。其中“不等式蕴含黎曼猜想”的方向，在本书中可由 [@thm-off-line-zero-robin-violation] 与本节的对称性手工推出（见上文）；“黎曼猜想蕴含不等式”的方向没有以这一形式冻结在所钉仓库中，但结合外部已验证的 [@conj-riemann-hypothesis]，它立即给出全体 $n > 5040$ 上的无条件罗宾不等式（见 [@rem-rh-grh-direct-consequences]）。
 :::
 
-正如 [@thm-full-symmetry-not-localization] 所示，直觉的对称优美绝不能替代证明的严酷；任何真正封死临界带零点的证明都必须动用对称性之外的深层算术结构。2026 年 11 月 20 日，经典黎曼猜想与全部狄利克雷 $L$-函数的广义黎曼猜想由外部独立 Lean 4 形式化工程确立并经多重独立内核重放验证。遵循本书认识论契约——既不把已有独立内核验证的数学事实继续标记为 `OPEN`，也不把尚未冻结入本书所钉 `trureturing` 仓库的外部声明伪装成 `LEAN ✓`——我们将该已知事实登记为下方的正式注记（保留原有交叉引用锚点 `#conj-riemann-hypothesis` 且不附加 `lean` 属性），并在其后系统推导其直接数学推论与仍然开放的邻近前沿。
+[@thm-full-symmetry-not-localization] 说明，零点的对称性允许离线零点。Levent Alpöge 的算术证明已导入 D5。
 
-::: {.remark #conj-riemann-hypothesis title="黎曼猜想与狄利克雷广义黎曼猜想（已知外部形式化事实，未冻结于本书所钉仓库）"}
-**已知外部形式化事实（未冻结于本书所钉 `trureturing` 提交）。** 经解析延拓后的黎曼 $\zeta$ 函数 $\zeta(s)$ 的每一个非平凡零点（即位于临界带 $0 < \operatorname{Re}(s) < 1$ 内的零点 $\rho \in \mathbb{C}$）均位于临界线 $\operatorname{Re}(s) = \frac{1}{2}$ 上：
+::: {.theorem #conj-riemann-hypothesis title="黎曼猜想与狄利克雷广义黎曼猜想" lean="D5/S3/Zeros/GRH.riemannHypothesis D5/S3/Zeros/GRH.LFunction_eq_zero_re"}
+每个满足 $\zeta(\rho)=0$ 且 $\rho\notin\{1,-2,-4,\ldots\}$ 的复数 $\rho$，实部均为 $1/2$。对于每个正模数 $q$ 和模 $q$ 的狄利克雷特征 $\chi$，满足 $0<\operatorname{Re}\rho<1$ 的每个 $L(\rho,\chi)$ 零点，实部也为 $1/2$。
+:::
 
-$$
-\forall \rho \in \mathbb{C},\qquad \bigl(0 < \operatorname{Re}(\rho) < 1 \;\land\; \zeta(\rho) = 0\bigr) \;\Longrightarrow\; \operatorname{Re}(\rho) = \frac{1}{2}.
-$$
-
-同一外部形式化归档同步确立了全部模 $q \ge 1$ 狄利克雷特征 $\chi$ 的**狄利克雷广义黎曼猜想（Dirichlet GRH）**：对任一狄利克雷特征 $\chi \pmod q$ 及满足 $0 < \operatorname{Re}(\rho) < 1$ 的零点 $L(\rho, \chi) = 0$（对本原特征则等价于 $\operatorname{Re}(\rho) > 0$ 的全部零点），恒有 $\operatorname{Re}(\rho) = \frac{1}{2}$。
-
-经典黎曼猜想与狄利克雷广义黎曼猜想的 Lean 形式化主仓库由 Lean 社群维护。[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
+::: proof
+单侧素数余项界和 Landau 引理给出 $\operatorname{Re}s>1/2$ 时的不消失结论，主特征在 $s=1$ 的情形除外。函数方程排除临界带左侧的零点，模 $1$ 的特征给出经典结论。完整证明由 Lean 内核检查。
+:::
 
 **外部证明来源、组织仓库与全球多方独立重放凭据。** 该证明由 Levent Alpöge 于 2026 年 11 月 20 日发布（技术说明见 [`alpo.ge/remark.pdf`](https://alpo.ge/remark.pdf)，按紧致定正幺正群上的 $\theta$-提升链、Rallis 跷跷板内积对偶、Gan–Gross–Prasad 周期与 Bost 斜率正定不等式将有限域曲线的 Stepanov 重数法移植至 $\mathbb{Z}$ 情形），共 175,187 个 Lean 4（`v4.33.1` + 固定 `Mathlib`）模块；2026 年 11 月 21 日 Lean 与 Mathlib 联合声明核验并确认了经典 RH 规约 `Mathlib.RiemannHypothesis`（[联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)）。本组织仓库 [`the-omega-institute/riemann-hypothesis`](https://github.com/the-omega-institute/riemann-hypothesis/tree/b14f2bd19e5e12a4ba6b1d207e3c5fbb06e49ed6) 维护其可复现分片构建与公开重放清单（[`Statements.lean`](https://github.com/the-omega-institute/riemann-hypothesis/blob/b14f2bd19e5e12a4ba6b1d207e3c5fbb06e49ed6/src/Statements.lean) 定义所用命题，[`Main.lean`](https://github.com/the-omega-institute/riemann-hypothesis/blob/b14f2bd19e5e12a4ba6b1d207e3c5fbb06e49ed6/src/Main.lean#L4-L12) 导出五条顶层定理：`riemannHypothesis : RiemannHypothesis`、`riemannZeta_eq_zero_re : RiemannZetaZerosOnLine`、`LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf`、`LFunction_eq_zero_re : DirichletLZerosOnLine` 与 `LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine`；配套导读专著 *Symmetry on the Critical Line: How the Riemann Hypothesis Is Proved* 见 [英文线上版](https://rh.trureturing.org/riemann-hypothesis/en/) 与 [源码仓库](https://github.com/the-omega-institute/riemann-hypothesis-book)）。固定源码静态扫描（[`static-scan.txt`](https://github.com/the-omega-institute/riemann-hypothesis/blob/b14f2bd19e5e12a4ba6b1d207e3c5fbb06e49ed6/verification/static-scan.txt)）确认不含 `sorry`、`admit`、`opaque`、`native_decide` 或自定义 `axiom`，五条终端定理的公理审计（[公理审计](https://math.mit.edu/~drew/grh/audit.log)）确认仅依赖 Lean 标准三大公理 `{propext, Classical.choice, Quot.sound}`。全球多方独立重放凭据汇总如下：Andrew Sutherland（MIT）使用 `leanchecker` 与 `lean4lean` 零拒收重放全部 `175,187` 个模块，独立 Rust 内核 `nanoda` 与 `con-leche --verified` 接受完整导出产物，另行运行的 `con-leche` 对照纯 Mathlib 挑战确认全部五条定理成立（[`math.mit.edu/~drew/grh/`](https://math.mit.edu/~drew/grh/) · [公理审计](https://math.mit.edu/~drew/grh/audit.log) · [con-leche 比对](https://math.mit.edu/~drew/grh/con-leche-compare.log)）；`mrubinst/grh-lean-verification` 通过 Lean 4.33.1 `replayFromImports` 逐模块复核全部 `175,187` 个模块（[重放摘要](https://github.com/mrubinst/grh-lean-verification/blob/cd2dad86c884ab17f348189edae2e5c3248533a9/replay_summary.txt)）；Elliot Arledge 与 Luis Rivera 两套独立构建的五定理导出归档具有逐字节一致的 SHA-256（`4301ce4828d397c728e87f3e6a1251aa42abe5e12809bb9e0b73cc3d33072e7e`），各自 `nanoda` 零错误检验全部 `1,484,729` 条声明且 Rivera 同步完成纯 Mathlib 挑战 `con-leche` 比对（[Arledge 回执](https://github.com/Infatoshi/rh-verification-receipts/blob/ac99f18cef21952de094234fab95db342ed16638/VERIFICATION_RESULT.txt) · [Rivera 校验和](https://github.com/chubakueno/riemann-lean-verification/blob/975074872445beee5af4ea2d8e296b4b59f1d592/evidence/export/main.ndjson.sha256) · [Rivera nanoda](https://github.com/chubakueno/riemann-lean-verification/blob/975074872445beee5af4ea2d8e296b4b59f1d592/evidence/nanoda/nanoda-out.txt) · [Rivera con-leche](https://github.com/chubakueno/riemann-lean-verification/blob/975074872445beee5af4ea2d8e296b4b59f1d592/evidence/con-leche-compare/compare-out-windows.txt)）；LUMI 超算团队完成全部 `175,187` 个模块的全沙盒构建且最终零失败（含 718 次重试），产出 `Main.olean` 的 SHA-256（`9146dfb4148e24d2252e04c50742f3e49dd126dfcc5006d10bf5f873ddf796ad`）与 MIT 一致（[LUMI 记录](https://github.com/aapolipponen/rh-lean-check-lumi/blob/82d91dbbd04d71f2cb45c3f2898f421b91c1c9d7/results/build-summary.json)）。截至 2026 年 11 月 21 日 12:55 UTC，MIT 状态页仍将端到端 `lake comparator` 以及导出物的默认与 paranoid Lean 内核重放列为进行中；因该 175,187 模块工程未冻结入本书所钉 `trureturing` 仓库，本条目依规不附加 `lean` 属性，不计入本书绿标 `LEAN ✓` 统计。
-:::
 
 ::: {.remark #rem-rh-grh-direct-consequences title="黎曼猜想与狄利克雷广义黎曼猜想确立后的直接数学推论（手工推导与经典文献结果，未在本书形式化）"}
 **手工推导与经典解析数论文献结果（未在本书形式化），以 [@conj-riemann-hypothesis] 为前提。** 经典黎曼猜想与狄利克雷 GRH 一经确立，数论与算法中以下五组严格蕴含即无条件成立；同时须划清尚未被其覆盖的开放边界：
@@ -582,7 +578,7 @@ $$
    - **黎曼解析延拓与平凡零点（Riemann, 1859）**：负偶数 $s = -2, -4, -6, \dots$ 为平凡零点（[@rem-zeta-zero-free-region-literature]）。（$\zeta(s)$ 在 $\mathbb{C} \setminus \{1\}$ 上的解析性已不在这一层：所钉仓库冻结了 [`classical_zeta_unique_simple_pole_residue_one`](lean:D5/S3/Zeros/ZetaUpgrade.classical_zeta_unique_simple_pole_residue_one)。）（“临界带 $0 < \operatorname{Re}(s) < 1$ 之外没有其他零点”已不在这一层：它由 [@thm-right-half-strip-rh-forms] 的结论 3 与 [@prop-xi-zeros-strip-zeros] 之后的一行手工推导给出，实轴上的情形见 [@prop-zeta-real-axis-sign]。）（完备化函数 $\xi$ 的整函数性、反射对称 $\xi(s) = \xi(1 - s)$ 与共轭对称 $\xi(\overline{s}) = \overline{\xi(s)}$ 已不在这一层：它们由 [@thm-xi-reading-entire-reflection] 与 [@prop-zeta-conjugation-covariance] 借助 Mathlib 的完备 $\zeta$ 给出。）
    - **素数定理的 $\pi(x)$ 形式（Hadamard, de la Vallée Poussin, 1896）**：$\zeta(1 + it) \neq 0$（$t \neq 0$；$t = 0$ 即 $s = 1$ 处为一阶极点）已不在这一层，它由 [@prop-xi-zeros-strip-zeros] 经一行手工推导得到；切比雪夫函数形式的素数定理连同误差项也已不在这一层，见 [@thm-medium-pnt]。仍在这一层的是由 $\psi(x) \sim x$ 经分部求和得到 $\pi(x) \sim \frac{x}{\ln x}$ 的一步，以及 de la Vallée Poussin 的误差项 $O\bigl(x e^{-c\sqrt{\ln x}}\bigr)$；
    - **显式公式（von Mangoldt, Weil）**：将素数幂对数权重 $\Lambda(n)$ 的求和与 $\zeta(s)$ 非平凡零点 $\rho$ 的频谱求和通过对偶傅里叶变换联系起来。（它的一种积分形式已不在这一层：所钉仓库冻结了 [`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)，即对每个实数 $y > 0$，按重数遍历全体非平凡零点的和 $\sum_{\rho} e^{\rho y}/(\rho(1 - \rho))$ 等于 $U(e^y) - \ln(2\pi) + \sum_{n \ge 1} e^{-2ny}/(2n(2n + 1))$，其中 $U$ 见 [@def-divisor-ratio-mertens-error]；[@thm-off-line-zero-robin-violation] 的证明用到它。）
-3. **已知外部形式化事实与仍开放的邻近前沿（区别于本书所钉仓库与 `OPEN`）**：[@conj-riemann-hypothesis]（经典黎曼猜想与狄利克雷 GRH）已由外部 Lean 4 形式化工程确立并经 `nanoda` 与 `con-leche` 独立核验，其直接数论与算法推论汇编于 [@rem-rh-grh-direct-consequences]。与此同时，本章所钉的十九条冻结定理自身**并不证明黎曼猜想**：反射对称只说明零点关于 $s = \frac{1}{2}$ 成对出现，不说明它们落在临界线上；[@thm-cayley-critical-line-criterion] 只是把命题等价地改写到单位圆上；[@thm-right-half-strip-rh-forms] 只是把命题归约到右半带，并说明 Mathlib 的表述与临界带表述等价；[@thm-full-symmetry-not-localization] 则表明仅凭反射与共轭两种对称性不可能推出它；[@thm-off-line-zero-robin-violation] 只把一个离线零点变成罗宾不等式的反例，并不自行排除离线零点。另一方面，一般数域的扩展黎曼猜想（ERH）、自守 $L$-函数的大黎曼猜想（Grand RH）、单零点猜想、GUE 对关联以及 $M(x) = O(\sqrt{x})$ 等命题仍保持为**开放问题（`OPEN`）**。
+3. **黎曼猜想与邻近前沿。** D5 的 [@conj-riemann-hypothesis] 给出经典 RH 与狄利克雷 GRH。有关一般数域、一般自守 L 函数和零点统计的独立结论见 [@rem-rh-grh-direct-consequences] 后的说明。
 :::
 
 在全书第八部，我们将在观察者往返双投影与极小圆弧体内割弦隧穿的几何底座上重返这片临界带（`MODEL` + `LEAN ✓` + `OPEN`）：[第三十一章 §31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md#sec-ch34-riemann-path-integral-and-prime-arcs) 将欧拉—狄利克雷恒等式置于素数极小圆弧体 $\Delta\mathcal{T}_p$ 路径积分模型下，结合往返半密度双壳平衡与韦伊显式对偶重构素数幂阶梯；[§31.2](ch34-s29-arithmetic-pivots-and-resonant-tunneling.md#sec-ch34-arithmetic-pivots-and-resonant-tunneling) 则进一步引入自卷积乘性波前、分块舒尔补算术枢轴 $\widetilde{G}_{PP}^{(\ell)}$ 与跨 $s = 1$ 极点势垒的多级凯莱共振中继，并将跨枢轴子树移位卷积纠缠的面积律衰减定格为开放问题（[@prob-ch34-arithmetic-pivot-area-law]）。
