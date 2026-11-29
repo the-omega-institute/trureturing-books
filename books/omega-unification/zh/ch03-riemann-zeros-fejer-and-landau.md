@@ -923,6 +923,10 @@ $$
 
 对每一种支撑和正整数分配，先包络五个加权味观测量，再重建相位。已知时钟格拉姆贡献给出矩阵下界，加上三倍剩余质量乘以单位矩阵就给出矩阵上界。若该上界减去要求的阈值矩阵后行列式为负，便可检出一个未通过的方向。在至多 $35$ 条记录的全部 $130900$ 种分配中，只有上面的一种通过。这里的计数衡量的是六中心设计中的等权制备。
 
+混合权重能否只用一个逆温度设定？保留同一组六个候选中心及公共宽度 $a=10^{-5}$。对每个中心，以 $p_i$ 表示壳层前七个脉冲的正向转移振幅均值的模方。取裸传播时钟的能量 $E_i=2-2\cos(\arccos\sqrt{p_i}/8)$。在泊松展宽之前，给选定支撑中的每个中心分配与 $e^{-\beta E_i}$ 成正比的权重。这种制备假定先验占据相同，并且每个活跃中心只保留一个基态模式。
+
+在六个备选中心的支撑中，存在某个 $\beta\ge0$ 能同时满足四个味窗口和 $0.001$ 时钟均方振幅下限的只有两组。一组为 $11431,11432,11033,10889$，另一组在此基础上加入 $11433$。两组在整个 $44000\le\beta\le45000$ 上都通过，剩余谱尾的味矩阵可取任意酉矩阵。为检验其余支撑，将活跃能量排序，并用首个正能隙 $\Delta E$ 归一化各能隙。令 $x=e^{-\beta\Delta E}$，则各权重都正比于 $x$ 的非负实数次幂。在 $0\le x\le1$ 上按区间估计，或者得到一个落在窗口外的味读数，或者找到一个均方振幅过小的时钟方向。因此施加这条热分布规律后，最小支撑数从三个增至四个。选择活跃中心以及只占据其基态仍是制备假设。
+
 ### 3.4.2 第 $8236$ 枚与第 $8359$ 枚如何跨入三物理窗口筛选
 
 把单窗统计升级为[第二卷](ch04-gauge-crossings-and-monotone-barriers.md)–[第四卷](ch10-regge-gravity-and-spin2.md)共同使用的**三物理窗口筛选**——同时要求（i）五种规范荷各留恰好三个轻模、（ii）两圈尖阈值强耦合落入 $0.117 < \alpha_s(M_Z) < 0.119$、（iii）四层一圈曲率比相对目标误差低于 $0.2\%$——逐枚编号穷举揭示出另一幕极具戏剧性的图景（`CERT / MODEL`，复算脚本 [`ch39-first-three-mode-observables.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-first-three-mode-observables.py) 与 [`ch39-neutral-site-variance-gap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-neutral-site-variance-gap.py)）：
