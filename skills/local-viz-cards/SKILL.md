@@ -404,7 +404,7 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 15. `D5/S3/Observer/AgencyHolonomy/NamedTreePhaseTransport.selected_tree_transport`
 16. `D5/S3/Fourier/CharacterSelection/SimplexTwoCochainRepair.tetra_defects_incidence_repair_and_exactness`
 
-狄拉克一阶算符与凯勒—狄拉克及弯曲 S³(1) 李希内罗维茨公式（R = 6 给出 3/2）、伊藤对比斯特拉托诺维奇流形中点微积分、霍奇星对偶 ★ : Λ³ → Λ⁰、微分比安基恒等式、非退化奥斯特罗格拉茨基定理、球面月牙高斯—博内和乐及经典黎曼假设与狄利克雷广义黎曼假设的外部形式化说明标 `ARGUED`。
+狄拉克一阶算符与凯勒—狄拉克及弯曲 S³(1) 李希内罗维茨公式（R = 6 给出 3/2）、伊藤对比斯特拉托诺维奇流形中点微积分、霍奇星对偶 ★ : Λ³ → Λ⁰、微分比安基恒等式、非退化奥斯特罗格拉茨基定理、球面月牙高斯—博内和乐标 `ARGUED`。经典黎曼猜想与狄利克雷 GRH 的证明状态见冻结定理 `riemannHypothesis` 和 `LFunction_eq_zero_re`。
 
 σ = 1 时 α = 0, 1/2, 1 的 ‖x₁‖² = 2.0000, 1.0000, 0.5000、ξ(0) = ξ(1) = 0.5000 与 ξ(1/2) 四舍五入为 0.4971、τ = 1/2 时月牙面积与折射角分别四舍五入为 0.9273 和 65.55° 及四面体 256 个有序四元组 δF = 0.0000 实算标 `NUM`。
 
