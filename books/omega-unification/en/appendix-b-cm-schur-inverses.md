@@ -255,6 +255,25 @@ $$
 
 The last identity holds for every $h\in Q_N\mathcal H_R\cap\mathcal Q$, since $D_\infty^{-1}B_\infty x\in\operatorname{Dom}D_\infty$. Choosing $h=-D_\infty^{-1}B_\infty x$ attains the minimum. Thus nonnegativity of the complete closed form is equivalent to $S_\infty\succeq0$ for this finite matrix. This argument treats the unbounded operator through its form and requires no finite upper bound for the complement block.
 
+**A finite detail space excludes scalar inverse certificates.** At $R=10$, $N=256$, even a better positive complement bound cannot complete the scalar criterion. The following is a manual derivation (`ARGUED`). Let $e_j$ be the normalized indicators of the $512$ half-cells and define the isometry $\jmath y=\sum_{k=0}^{255}y_k(e_{2k}-e_{2k+1})/\sqrt2$; its image lies in $Q_{256}\mathcal H_{10}$. Put
+
+$$
+\begin{aligned}
+C&=\jmath^*\mathcal L\iota_{256},\qquad
+D_{\rm d}=\jmath^*\mathcal L\jmath,\qquad
+E_\infty=B_\infty^*B_\infty,\\
+m&=x^*M_\infty x>0,\qquad
+\|Cx\|_2^2>9m,\qquad
+y^*D_{\rm d}y<\frac{43}{5}\|y\|_2^2.
+\end{aligned}
+$$
+
+The [integer vectors $x,y$, complete rational program, and interval certificate](https://github.com/the-omega-institute/trureturing-books/issues/4086) establish the latter two strict inequalities. The program uses the [complete kernel's primitive](#sec-ou-appb-cm-complete-integrals) to enclose all $512$ Gamma coefficients to widths below $10^{-28}$; it takes $4096$ terms of the exponential series with a geometric remainder, retaining the operator's complete Gamma tail. All $322$ signed arithmetic terms and the primitive corrections at $25,625,15625$ remain. Acceptance compares rational intervals on fixed integer vectors, without using eigenvalues.
+
+Since $\jmath^*Q_{256}=\jmath^*$, orthogonal projection gives $\|B_\infty x\|_2^2\ge\|Cx\|_2^2$. If some $\delta>0$ satisfied both the complement form bound $\mathfrak w(h)\ge\delta\|h\|_2^2$ and $M_\infty-\delta^{-1}E_\infty\succeq0$, the latter evaluated on $x$ would force $\delta>9$, while the former evaluated on $\jmath y$ would force $\delta<43/5$, a contradiction. Thus no positive scalar bound meets both requirements for this partition; the projected residual lower bound already excludes it, without first integrating the full residual Gram.
+
+This excludes the sufficient criterion that replaces the complement inverse by a scalar. It gives no negative direction for the complete Weil form and does not decide positivity of the true $S_\infty$. Further work must retain the inverse operator's structure along the coupling directions. The argument assumes neither RH nor Dirichlet GRH and leaves the open boundaries of general Hecke, Dedekind and Artin GRH, simplicity, and an independent human proof unchanged. The singular template below provides a uniform enclosure for the complete coupling.
+
 **One singular template for every coupling column.** At $R=10$, $N=256$, and $\Delta=5/128$, retain each logarithmic singularity and approximate only their shared smooth remainder. This gives a uniform error budget for the entire residual Gram without requiring a positive complement bound at this partition. The following remains a manual derivation (`ARGUED`). Put
 
 $$

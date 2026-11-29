@@ -255,6 +255,25 @@ $$
 
 最后一式对全部 $h\in Q_N\mathcal H_R\cap\mathcal Q$ 成立，因为 $D_\infty^{-1}B_\infty x\in\operatorname{Dom}D_\infty$。取 $h=-D_\infty^{-1}B_\infty x$ 达到最小值。因此完整闭型非负恰好等价于有限矩阵 $S_\infty\succeq0$；这一步没有把无界算子当成有界矩阵，也没有假设其补块有有限上界。
 
+**有限细节空间排除标量逆证书。** 在 $R=10$、$N=256$ 上，即使找到更好的正补空间界，标量替换仍不能完成判据。以下是手工推导（`ARGUED`）。令 $e_j$ 为 $512$ 个半格的归一化指示函数，并定义等距映射 $\jmath y=\sum_{k=0}^{255}y_k(e_{2k}-e_{2k+1})/\sqrt2$；其像包含在 $Q_{256}\mathcal H_{10}$ 中。置
+
+$$
+\begin{aligned}
+C&=\jmath^*\mathcal L\iota_{256},\qquad
+D_{\rm d}=\jmath^*\mathcal L\jmath,\qquad
+E_\infty=B_\infty^*B_\infty,\\
+m&=x^*M_\infty x>0,\qquad
+\|Cx\|_2^2>9m,\qquad
+y^*D_{\rm d}y<\frac{43}{5}\|y\|_2^2.
+\end{aligned}
+$$
+
+[整数向量 $x,y$、完整有理程序及区间证书](https://github.com/the-omega-institute/trureturing-books/issues/4086)给出后两项严格不等式。程序使用[完整核的原函数](#sec-ou-appb-cm-complete-integrals)包络全部 $512$ 条 Gamma 系数，每条宽度小于 $10^{-28}$；指数和取 $4096$ 项并计入几何余项，没有截掉算子的 Gamma 尾部。所有 $322$ 个有号算术项及 $25,625,15625$ 处的本原修正均保留；验收只比较固定整数向量的有理区间，不使用特征值。
+
+由于 $\jmath^*Q_{256}=\jmath^*$，正交投影给出 $\|B_\infty x\|_2^2\ge\|Cx\|_2^2$。若某个 $\delta>0$ 同时满足补空间型界 $\mathfrak w(h)\ge\delta\|h\|_2^2$ 与 $M_\infty-\delta^{-1}E_\infty\succeq0$，后者在 $x$ 上强迫 $\delta>9$，前者在 $\jmath y$ 上却强迫 $\delta<43/5$，矛盾。因此，这个分割上不存在同时完成两项要求的正标量界；投影后的残差下界已足以排除它，无需先积分整个残差 Gram。
+
+这只排除把补空间逆替换成标量的充分判据，没有给出完整 Weil 型的负方向，也没有判定真实 $S_\infty$ 的正性。需要继续保留逆算子在耦合方向上的结构。论证不假设 RH 或 Dirichlet GRH，也不改变一般 Hecke、Dedekind、Artin GRH、零点单重性及独立人类证明的开放边界。下面的奇点模板则为完整耦合提供统一包络。
+
 **全部耦合列共用一个奇点模板。** 在 $R=10$、$N=256$、$\Delta=5/128$ 上，可以保留每个对数奇点，只近似同一个光滑余项。这给出整个残差 Gram 的统一误差预算，不要求这个分割已有正补空间界。以下仍是手工推导（`ARGUED`）。令
 
 $$
