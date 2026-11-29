@@ -441,6 +441,24 @@ The heavy gaps confine the minimizers near the endpoint stabilizer. After removi
 
 Write the transverse stationary point as $H_0+\varepsilon H_1+\varepsilon^2 Z+O(\varepsilon^3)$. The first two stationary equations eliminate higher corrections. The order-ten dependence on $Z$ is $Z^{\mathsf T}GZ+2g^{\mathsf T}Z$, with $2g=\nabla p_2(H_0)+D^2p_1(H_0)H_1$. At $-i$, retaining $H_0,H_1$ gives the tenth-order coefficient $-1723421/13824$. Completing the transverse square lowers it by $37699975/93312$. Completing the angular square then lowers it by $148815601/26542080$. Rational Cayley multiplication of the residuals through order eight recovers the tenth-order coefficient. At $\varepsilon=1/128$, the two finite cost decreases divided by $\varepsilon^{10}$ lie in $[402.904,402.905)$ and $[5.563,5.564)$, respectively. [Tenth-order coefficient and the two rational Cayley comparisons](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254775837)
 
+**Fitting the trace readings at a finite gap (hand derivation and exact rational arithmetic).** Return to the one-gap example at the rank-one up-type endpoint with $g=\varepsilon$ and $h=2/5$, and write $B_{u,p}$ for tilt and phase. At $g=0$ the common unitary that multiplies the normal by $-i$ sends $B_{u,i}$ to $B_{u,1}$. Fix both spectra and the top and bottom lines. Use the phase-$i$ readings at tilt $z$ as a reference and fit them with phase $1$ and $0\le w\le\pi/2$. The loss $L_g(w;z)$ is the sum of squared residuals in $\operatorname{tr}(P_tB)$, $\operatorname{tr}(AB)$, and $\operatorname{Im}\operatorname{tr}(A^2B^2AB)$, where $(1-g)P_t=A^2-gA$. The third reading vanishes at the real phase, so its squared residual is constant during the fit.
+
+Set $m=9h/25$, $a=1+31g/225$, $d=32g/15$, $M=1+a^2$, and $\sigma=\sin^2z$. The first two readings have offsets $-m\sin^2u$ and $m(d\sin u\cos u\operatorname{Re}p-a\sin^2u)$ from zero tilt. Write $T=\cot w$. For $w>0$, divide the loss difference $L_g(w;z)-L_g(0;z)$ by $m^2\sin^4w$ to obtain
+
+$$
+D(T;\sigma)=M-2adT+d^2T^2-2\sigma(M-adT)(1+T^2).
+$$
+
+For $T\ge M/(ad)$ the first quadratic is $1+(a-dT)^2>0$ and the term in $\sigma$ is nonnegative. At the remaining tilts, the reference value that ties with zero tilt is
+
+$$
+\sigma=H_g(T)=\frac{M-2adT+d^2T^2}{2(M-adT)(1+T^2)}.
+$$
+
+For $0<g<1$, we have $H_g(0)=1/2$ and $H_g'(0)=-ad/(2M)<0$, and $H_g(T)$ diverges to positive infinity as $T$ approaches $M/(ad)$. Its minimum $\sigma_*$ is attained in the interior and satisfies $0<\sigma_*<1/2$. At the threshold the cubic $D$ is nonnegative on $T\ge0$. Its interior root has multiplicity at least two, so there is exactly one such root. Below the threshold, zero tilt uniquely minimizes the loss. At the threshold, it ties with one interior tilt. Above it, that interior trial beats zero tilt. The one-sided slope at zero tilt remains $2m^2ad\sigma>0$ for $z>0$.
+
+The Cayley coordinates of *OMEGA Mathematics* §5.1 allow direct checks on the original matrices. At $g=1/4$ and $g=3/4$, the reference threshold in $\tan(z/2)$ lies in $(0.16385,0.16386)$ and $(0.31179,0.31180)$ respectively. At each lower bracket, clearing the positive denominator of the loss difference and removing the zero-tilt root gives a polynomial positive at zero with no roots on the fitting interval. At each upper bracket, a rational interior trial strictly improves on zero tilt.
+
 **Near the orthogonal endpoint with nearly equal up-type light diagonals (hand derivation).** Use the endpoint heavy lines $e_0,e_1$ and the normal $e_2$ to the top–bottom plane as an orthonormal basis. Rotate the down-type reference basis toward the up-type heavy line through $\mu\varepsilon$ in that plane, with $\mu>0$. After factoring out $\varepsilon$, write $C,S$ for the off-diagonal entries of the two rank-one light blocks, $p,p_2$ for the up-type diagonal entries, and denote the down-type diagonal entry on $e_0$ by $v$. Assume bounded light blocks with coupling moduli bounded away from zero. The squared cost is the sum of squared off-diagonal moduli divided by $\varepsilon^2$, counting each pair of indices once. Set $q=|C|^2$ and $\ell=(p-p_2)/\varepsilon^{3/2}$. Measure the slack in the down-type cost at the endpoint basis by
 
 $$
