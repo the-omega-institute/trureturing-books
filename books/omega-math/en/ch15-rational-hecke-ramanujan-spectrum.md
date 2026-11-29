@@ -299,6 +299,30 @@ Evaluating `S5.degreeFourAction` on the five constructors of `S5.DegreeFourLine`
 
 On $V_2$ the unnormalized spherical eigenvalues are $54/25$ twice and $-74/25$ three times. Their sum $-114/25=6(-19/25)$ checks the trace calculation. For $V_3,\dots,V_6$, expand the six unscaled matrices on degree-$d$ monomials with $d=2\ell$ and sum to obtain $H_d$. The symmetric-power inner product in this basis has matrix $W_d=\operatorname{diag}_{r=0}^d(1/\binom dr)$. The spherical sum operator is $5^{-d/2}H_d$. For $d=6,8,10,12$, all leading principal minors of $20\cdot 5^dW_d-H_d^{\mathsf T}W_dH_d$ are positive by exact rational computation (`NUM`). Sylvester's criterion gives the strict bound on all four shells.
 
+::: {.example #ex-ch15-hecke-window-variance title="Bounding the Window Endpoint with the Squared-Spectrum Variance"}
+Let a connected six-regular bipartite graph have $N=2m\ge2000$ vertices and normalized second and fourth adjacency moments $6$ and $66$. Suppose the squared eigenvalues outside the trivial pair $\pm6$ are at most $20$. Put $\alpha=121/1600$. Every squared eigenvalue $y_i$ in $[0,\alpha]$ satisfies
+$$
+\alpha-y_i>\frac{8464}{1600}\,92^{-N}.
+$$
+
+Bipartite symmetry gives the characteristic polynomial the form $P(x)=R(x^2)$, where $R$ is monic of degree $m$ with integer coefficients and roots $y_j$ counted with multiplicity. The integer $1600^mR(\alpha)$ is congruent to $121^m$ modulo $1600$, so its absolute value is at least $1$. Set $z_j=(1600y_j+121)/9721$. The two trace moments give $\sum_j(z_j-1)=0$ and $\sum_j(z_j-1)^2=m\cdot76800000/94497841$. Omit the trivial squared value $36$ and the target $y_i$. Their deviations are in $(1,5)$ and $(-1,0)$ respectively, so the remaining $k=m-2$ deviations sum to a negative number. Their squared sum exceeds $3k/4$, since $m\cdot76800000/94497841-26>3k/4$ for $m\ge1000$.
+
+Each retained $z=z_j$ satisfies $0<z\le32121/9721$. Write the logarithmic remainder as an integral and apply Cauchy–Schwarz with weight $t\,dt$ to obtain
+$$
+\begin{aligned}
+z-1-\log z
+&=(z-1)^2\int_0^1\frac{t\,dt}{1+(z-1)t}\\
+&\ge (z-1)^2\frac{1/4}{1/2+(z-1)/3}\\
+&\ge (z-1)^2\frac{29163}{147926}.
+\end{aligned}
+$$
+Put $r=9721/8464-1$. Integrating $1/(1+t)\le 1-t+t^2$ gives $\log(1+r)\le r-r^2/2+r^3/3$. Direct comparison of fractions gives
+$$
+\frac34\frac{29163}{147926}-\left(r-\frac{r^2}{2}+\frac{r^3}{3}\right)>\frac1{125}.
+$$
+Summing the logarithmic inequalities bounds the product of the retained factors $|1600y_j-121|\le9721z_j$ strictly below $8464^k\exp(-k/125)$. The trivial squared value contributes the factor $57479$, and $\exp(k/125)>1+k/125>57479/8464$. Thus the product of all factors other than the target is below $8464^{m-1}$. Dividing $|1600^mR(\alpha)|\ge1$ by that product gives the stated distance from the window endpoint.
+:::
+
 ::: {.example #ex-ch15-hecke-window-conjugates title="Algebraic-Integer Conjugates Across a Spectral Window"}
 An integer adjacency matrix has a monic integer characteristic polynomial. If one eigenvalue lies in the closed radius-$1/8$ window about $-2/5$, its algebraic conjugates must occur in the spectrum with the same multiplicity. The six roots of the reflected cubic factors $x^3-x^2-2x+1$ and $x^3+x^2-2x-1$ give an explicit test. With $y=x^2$, the three squared values $y_i$ are the roots of $y^3-5y^2+6y-1$. This cubic changes sign across each of $(19/100,1/5)$, $(3/2,8/5)$, and $(16/5,33/10)$. Only the first interval lies in the squared window $[121/1600,441/1600]$. The other two lie outside it in $[0,20]$.
 
