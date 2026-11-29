@@ -400,6 +400,27 @@ $$
 
 能读出这个符号的共同酉不变量多项式，按两套厄米质量平方阵的实坐标计，最低总次数为六。由迹生成定理，逐次齐次的不变量是迹词乘积的线性组合。长度至多五的二字母词至少有一个字母出现至多两次，反读等于循环移位，故其迹为实数。长度六的 $A^2B^2AB$ 则可读出虚部。对三阶矩阵，展开对易子的三次幂并取迹，得到 $\operatorname{Im}\operatorname{tr}(A^2B^2AB)=\det[A,B]/(2i)$。对按递增顺序排列的简单谱，Jarlskog 恒等式给出 $\det[A,B]/(2i)=\Delta_A\Delta_B J$，其中 $\Delta_A,\Delta_B$ 分别为两套谱的三个正谱隙之积。
 
+**拟合轻质量线倾角的相位阈值（手工推导）。** 沿用秩一算例中的 $t,v,n,b,s,c$，取 $A=P_t+gP_c$、$B_{z,q}=P_b+hP_{\cos z\,s+q\sin z\,n}$，固定 $0<g,h<1$。比较参考相位 $q=i$ 与 $p=e^{i\theta}$，其中 $0\le\theta\le\pi/2$。在 $w\in[0,\pi/2]$ 内拟合另一相位的倾角，令原始迹读数 $F=(\operatorname{tr}(P_tB),\operatorname{tr}(AB),\operatorname{Im}\operatorname{tr}(A^2B^2AB))$ 的欧氏距离平方 $L(w)$ 最小。重投影满足 $(1-g)P_t=A^2-gA$，所以三个读数都是共同酉不变量。
+
+记 $m=9h/25$、$a=1+31g/225$、$k=96gh/125$、$\ell=432g(1-g)h(1-h)/3125$。由投影内积和带符号的四元组，减去公共的零倾角读数后得到
+
+$$
+F(z,q)-F(0,q)=
+\left(-m\sin^2 z,\ k\cos z\sin z\,\operatorname{Re}q-ma\sin^2 z,\ -\ell\cos z\sin z\,\operatorname{Im}q\right).
+$$
+
+仅用第一个坐标与 $L(0)$ 比较，就得到任一取优点满足 $\sin^2 w\le\sin^2 z+\sqrt{L(0)}/m$。因而当 $z\to0$ 时，所有取优点都趋于零，且对 $\theta$ 一致。在 $z=w=0$ 处，曲率为 $2(k^2\cos^2\theta+\ell^2\sin^2\theta)$，有正下界。取充分小的 $z>0$，由零附近的严格凸性，端点导数决定取优点是否在内部。记 $K=mak/\ell^2$，则
+
+$$
+L'(0)=2\ell^2\cos z\sin z\left(K\tan z\cos\theta-\sin\theta\right),
+\qquad
+\theta_c(z)=\arctan(K\tan z).
+$$
+
+极小点唯一。等于或低于 $\theta_c(z)$ 时有 $w=0$，超过阈值时有 $w>0$。这里 $K=3125a/[216g(1-g)^2(1-h)^2]>1$。沿相切路径 $\theta=Kz$，$\theta_c(z)$ 的三阶项为 $-(K^3-K)z^3/3$。展开驻点方程得到 $w_*=\gamma z^4+O(z^6)$ 和 $L(0)-L(w_*)=k^2\gamma^2 z^8+O(z^{10})$，其中 $\gamma=\ell^2(K^3-K)/(3k^2)$。在这条路径上，$z\mapsto-z$ 同时翻转两个虚部读数，成本保持不变，因而展开式只有偶次项。
+
+取 $g=1/3$、$h=2/5$ 和有理凯莱坐标 $r=\tan(z/2)=1/100000$。有理相位坐标 $\tan(\theta/2)=Kr+(K^3-K)r^3/3$ 与相切路径在 $r$ 的三阶以内一致。有理导数和曲率界给出 $\tan(w_*/2)/\sin^4 z\in(19536,19931)$ 以及 $(L(0)-L(w_*))/\sin^8 z\in(16333446,16333448)$。在 $g=0$ 处，把公共法向量乘以 $p\bar q$，同一倾角下的读数完全相同。
+
 例如取 $\varepsilon=1/7$、$\tan(z/2)=1/5$，$q=i$ 给出 $J=-5184/105625$ 和 $\operatorname{Im}\operatorname{tr}(A^2B^2AB)=-186624/129390625$，$q=-i$ 给出相反的值。若倾角随开隙一起趋零，取 $\tan(z/2)=(\sqrt{389}/25)\varepsilon$，则六次迹的虚部首项为 $-(5184\sqrt{389}/1953125)\varepsilon^2\operatorname{Im}q$。两个小因子分别来自上型轻谱隙和倾角。[迹生成定理](https://doi.org/10.1016/0001-8708(76)90027-X) · [共轭相位算例与复算](https://github.com/the-omega-institute/trureturing-books/issues/1928)
 
 若两个轻谱隙同时闭合，最优对齐的相位也随开隙移动。沿用 $t,v,n,b,s$，改取 $a=\varepsilon/2+(29/48)\varepsilon^3$、$c=(v+an)/\sqrt{1+a^2}$、$A=P_t+\varepsilon P_c$ 和 $B_\pm=P_b+(\varepsilon/2)P_{Cs\pm iSn}$，其中 $C,S$ 是凯莱坐标 $\varepsilon/2$ 对应的余弦和正弦。此时两套质量平方阵在端点都为秩一。开隙后，九个 CKM 平方模仍相同，有向四元积的首项分别为 $\mp(18/125)\varepsilon^2$。

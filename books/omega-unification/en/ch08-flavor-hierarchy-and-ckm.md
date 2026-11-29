@@ -401,6 +401,27 @@ For a fixed pair of mass matrices with $0<\theta<\pi/2$, the minimum defect equa
 
 The least total degree of a common-unitary invariant polynomial that detects this sign is six, measured in the real coordinates of the Hermitian squared-mass matrices. The trace-generator theorem expresses a homogeneous invariant as a linear combination of products of traces of words. In every two-letter word of length at most five, one letter occurs at most twice. Reversing the word is then a cyclic shift, so its trace is real. At length six, $A^2B^2AB$ can have a nonzero imaginary trace. Expanding the cube of the commutator and taking its trace gives $\operatorname{Im}\operatorname{tr}(A^2B^2AB)=\det[A,B]/(2i)$ for three-by-three matrices. For simple spectra ordered increasingly, the Jarlskog identity gives $\det[A,B]/(2i)=\Delta_A\Delta_B J$, where $\Delta_A,\Delta_B$ are the products of the three positive gaps in the respective spectra.
 
+**Phase threshold for fitting the light-line tilt (hand derivation).** Keep $t,v,n,b,s,c$ from the rank-one example and take $A=P_t+gP_c$, $B_{z,q}=P_b+hP_{\cos z\,s+q\sin z\,n}$ with fixed $0<g,h<1$. Compare the reference $q=i$ with $p=e^{i\theta}$ for $0\le\theta\le\pi/2$. Fit the competing tilt $w\in[0,\pi/2]$ by minimizing the squared Euclidean distance $L(w)$ between the raw trace readings $F=(\operatorname{tr}(P_tB),\operatorname{tr}(AB),\operatorname{Im}\operatorname{tr}(A^2B^2AB))$. The heavy projection satisfies $(1-g)P_t=A^2-gA$, so all three readings are common-unitary invariants.
+
+Put $m=9h/25$, $a=1+31g/225$, $k=96gh/125$, and $\ell=432g(1-g)h(1-h)/3125$. The projector overlaps and the signed quartet give, after subtracting the common zero-tilt reading,
+
+$$
+F(z,q)-F(0,q)=
+\left(-m\sin^2 z,\ k\cos z\sin z\,\operatorname{Re}q-ma\sin^2 z,\ -\ell\cos z\sin z\,\operatorname{Im}q\right).
+$$
+
+Comparison with $L(0)$ in the first coordinate gives $\sin^2 w\le\sin^2 z+\sqrt{L(0)}/m$ at every minimum. Thus every minimizer approaches zero as $z\to0$, uniformly in $\theta$. At $z=w=0$, the curvature is $2(k^2\cos^2\theta+\ell^2\sin^2\theta)$, with a positive lower bound. For sufficiently small $z>0$, strict convexity near zero makes the endpoint derivative decisive. With $K=mak/\ell^2$,
+
+$$
+L'(0)=2\ell^2\cos z\sin z\left(K\tan z\cos\theta-\sin\theta\right),
+\qquad
+\theta_c(z)=\arctan(K\tan z).
+$$
+
+The minimum is unique, with $w=0$ at and below $\theta_c(z)$ and $w>0$ above it. Here $K=3125a/[216g(1-g)^2(1-h)^2]>1$. Along the tangent path $\theta=Kz$, the cubic term of $\theta_c(z)$ is $-(K^3-K)z^3/3$. Expanding the stationary equation gives $w_*=\gamma z^4+O(z^6)$ and $L(0)-L(w_*)=k^2\gamma^2 z^8+O(z^{10})$, where $\gamma=\ell^2(K^3-K)/(3k^2)$. The even powers follow from invariance of the cost under $z\mapsto-z$ along this path, which reverses both imaginary readings.
+
+For $g=1/3$, $h=2/5$, take the rational Cayley coordinate $r=\tan(z/2)=1/100000$. The rational phase coordinate $\tan(\theta/2)=Kr+(K^3-K)r^3/3$ agrees with the tangent path through cubic order in $r$. Rational derivative and curvature bounds give $\tan(w_*/2)/\sin^4 z\in(19536,19931)$ and $(L(0)-L(w_*))/\sin^8 z\in(16333446,16333448)$. At $g=0$, multiplying the common normal by $p\bar q$ gives exact equality of the readings at equal tilt.
+
 For example, take $\varepsilon=1/7$ and $\tan(z/2)=1/5$. The phase $q=i$ gives $J=-5184/105625$ and $\operatorname{Im}\operatorname{tr}(A^2B^2AB)=-186624/129390625$, and $q=-i$ gives their opposites. If the tilt shrinks with the gap along $\tan(z/2)=(\sqrt{389}/25)\varepsilon$, the leading term of the imaginary trace is $-(5184\sqrt{389}/1953125)\varepsilon^2\operatorname{Im}q$. One small factor comes from the light up-type gap and the other from the tilt. [Trace-generator theorem](https://doi.org/10.1016/0001-8708(76)90027-X) · [Conjugate-phase example and replay](https://github.com/the-omega-institute/trureturing-books/issues/1928)
 
 When both light gaps close, the phase of the optimal alignment also moves with the gap. Keep $t,v,n,b,s$ and now use $a=\varepsilon/2+(29/48)\varepsilon^3$, $c=(v+an)/\sqrt{1+a^2}$, $A=P_t+\varepsilon P_c$ and $B_\pm=P_b+(\varepsilon/2)P_{Cs\pm iSn}$, where $C,S$ are the cosine and sine with Cayley coordinate $\varepsilon/2$. Both squared-mass matrices now have rank one at the endpoint. Once the gaps open, all nine CKM squared moduli still agree and the signed quartets have leading terms $\mp(18/125)\varepsilon^2$.
