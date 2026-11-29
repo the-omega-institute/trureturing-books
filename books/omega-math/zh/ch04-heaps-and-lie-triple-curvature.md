@@ -66,6 +66,39 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
+把流群运算写成数字时，逐位计算与整字计算可能给出不同的第四点。取两位字 $(u,b)$，先写低位，按 $W(u,b)=u+2b$ 读数。令 $x=z=(1,0)$，$y=(0,0)$。逐位异或得到 $h=x\oplus y\oplus z=(0,0)$，而按整数读数，$W(x)+W(z)=2$ 与 $W(y)+W(h)=0$ 模 $4$ 不同余。把低位权改成 $2$，左边便成了 $4$，这个三元组随即通过检验。哪些改权能保留每个三元组的检验结果？
+
+设低位字 $u=(u_0,\ldots,u_{m-1})$ 有 $m\ge 0$ 位，$b$ 是最高位。选定开关 $f:\{0,1\}^m\to\{0,1\}$，当 $f(u)=1$ 时翻转最高位。给定整数偏移 $c$ 与整数 $a_i$，在模 $2^{m+1}$ 下读作
+
+$$
+W_{a,c,f}(u,b)=c+\sum_{i<m}2^i(2a_i+1)u_i+2^m\bigl(b\oplus f(u)\bigr).
+$$
+
+记 $W_0=W_{0,0,f}$。两种读数对同一个低位字施用同一个开关。
+
+::: {.theorem #thm-ch04-weighted-digit-heap-agreement title="奇数倍位权保留逐点流群一致性" lean="D5/S3/FiniteGroups/HeapDiscrepancy/WeightedDigitHeap.switch_agrees_iff"}
+对上述任意 $m,a,c,f$ 和任意三个字 $x,y,z$，令 $h=x\oplus y\oplus z$ 为逐位异或。以 $W=W_{a,c,f}$ 记读数，则下列两个模 $2^{m+1}$ 的同余式等价：
+
+$$
+\begin{aligned}
+W(x)+W(z)&\equiv W(y)+W(h),\\
+W_0(x)+W_0(z)&\equiv W_0(y)+W_0(h).
+\end{aligned}
+$$
+:::
+
+::: {.proof}
+偏移 $c$ 在两端相消。在低位 $i$，四个比特的差 $x_i+z_i-y_i-h_i$ 只可能是 $0$ 或 $\pm2$。若最先出现非零差的位置是 $i<m-1$，这一项恰含 $i+1$ 个因子 $2$，更高位连同开关项都被 $2^{i+2}$ 整除。两种读数因此都无法通过检验。若所有这些低位的差都为零，最后一个低位的贡献是 $0$ 或 $\pm 2^m(2a_{m-1}+1)$，模 $2^{m+1}$ 只取决于乘数的奇偶性。开关在两种读数中贡献相同。$m=0$ 时低位和为空，抵消偏移后只剩开关项。完整证明由 Lean 内核检查。
+:::
+
+::: {.corollary #cor-ch04-weighted-digit-heap-score title="有限样本中的一致次数" lean="D5/S3/FiniteGroups/HeapDiscrepancy/WeightedDigitHeap.switchScore_eq"}
+给定上述 $m,a,c,f$，在任意有序三元组的有限集合 $S$ 中，用 $W_{a,c,f}$ 通过流群一致性检验的三元组数等于用 $W_0$ 通过检验的三元组数。$S$ 可以是空集、单元素集或全部有序三元组的集合。
+:::
+
+::: {.proof}
+由 [@thm-ch04-weighted-digit-heap-agreement]，对 $S$ 中每个三元组，两次检验的结果都相同。筛选所留下的子集相同，因而基数也相同。完整证明由 Lean 内核检查。
+:::
+
 审视 [@thm-ch04-anchored-heap-and-reflection] 第 2 款的几何威力：递推式 $x_{n+1} = [x_n, x_{n-1}, x_n]$ 通篇未曾动用任何坐标、角度、求导或外部原点，仅靠相邻两步的局部点反射就把单步比较关系等步长地延拓成整条离散测地轨道 $b^0, b^1, b^2, \dots$。在单位四元数模型上，当 $\mathbf{a}, \mathbf{b}, \mathbf{c}$ 取自 `ProjTernion` 或有理单位四元数时，$[\mathbf{a}, \mathbf{b}, \mathbf{c}] = \mathbf{a}\bar{\mathbf{b}}\mathbf{c}$ 完全由整数加减乘构成，且由四平方模方乘性 $\lVert\mathbf{a}\bar{\mathbf{b}}\mathbf{c}\rVert^2 = \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2 \ge 1$ 永不退化为零元。值得注意的是，无原点平权绝不意味着交换性：取 $\mathbf{i} = (0, 1, 0, 0)$、$\mathbf{j} = (0, 0, 1, 0)$ 与 $\mathbf{1} = (1, 0, 0, 0)$，立见 $[\mathbf{i}, \mathbf{1}, \mathbf{j}] = +\mathbf{k} \neq -\mathbf{k} = [\mathbf{j}, \mathbf{1}, \mathbf{i}]$，非阿贝尔手性被完整封存在流群的次序里。
 
 ## 4.2 从一阶换位子到利雅三元系曲率括号
