@@ -1,6 +1,6 @@
 # Identification and Error Bounds for Finite-Temperature Transfer Spectra {#sec-ou-appa-transfer-spectrum}
 
-Starting from [the six-pole synthetic center of the common heavy-mass certificate](appendix-a.md#sec-ou-appa-common-heavy-masses), this section identifies the readings that recover spectral lines, transition endpoints, and relative energy levels for a fixed transfer matrix and two local sources.
+Starting from [the six-pole synthetic center of the common heavy-mass certificate](appendix-a-core-replay-certificates.md#sec-ou-appa-common-heavy-masses), this section identifies the readings that recover spectral lines, transition endpoints, and relative energy levels for a fixed transfer matrix and two local sources.
 
 **From time transfer to identifiable spectral lines (hand derivation).** Suppose a positive definite Hermitian transfer matrix $T$, a period of $N$ time layers, spacing $a>0$, and two local source operators $J_i$ are given. Set $Z=\operatorname{tr}T^N$ and $C_{ij}(n)=Z^{-1}\operatorname{tr}(T^{N-n}J_iT^nJ_j^\dagger)$. The reflection-even response is $R(k)=\sum_{n=0}^{N-1}\cos(2\pi kn/N)C(n)$, with $x_k=2[1-\cos(2\pi k/N)]/a^2$. In the transfer eigenbasis, define $p_l=\lambda_l^N/Z$ and $v_{lm}=((J_1)_{lm},(J_2)_{lm})^{\mathsf T}$. Each pair $\lambda_l>\lambda_m$ gives $z=\lambda_m/\lambda_l$ and
 
@@ -83,6 +83,18 @@ $$
 At the selected nodes, $q_*(y_r)/D(y_r)=(-1)^{r-1}$. At the ten remaining settings, $|q_*(x_k)/D(x_k)|<997/1000$. To reproduce this bound, enclose $\pi$ using Machin's formula, the first $34$ terms of each arctangent series, and the first omitted terms. Bound $x_k$ with the first $30$ cosine terms, the first omitted term, and the $1$-Lipschitz bound for cosine. Evaluate the Lagrange expression with rational outward rounding on a grid of denominator $10^{34}$. The largest upper bound among the unselected settings occurs at $k=12$.
 
 Write the numerator as $p(x)=D(x)R_{\mathrm{tr}}(x)$. The two candidate numerators $p_0\pm\eta q_*$ can give the same noisy readings $p_0(x_k)/D(x_k)$ at all eighteen settings. Any estimate of the residue trace at the pole $-t$ therefore has a worst-case error of at least $\eta |q_*(-t)|/|D'(-t)|$. A baseline $p_0$ with sufficiently large positive residues keeps both candidates positive at the level of the residue traces. Since $-t$ lies to the left of every sampling node, the signs of $\ell_r(-t)$ alternate. The eight-setting interpolation attains the lower bound at all six poles with the same nodes.
+
+Suppose all eighteen settings were measured, but the reading at a known index $h$ was lost. Which setting is most valuable to recover? Write $A$ for the eight settings above. If $h$ lies outside $A$, the original estimator is available and the two candidates can still give identical data at every retained setting. All six sharp errors therefore equal their intact values. For $h$ in $A$, remove the missing setting and make the adjustments below to obtain an eight-setting support $S$.
+
+| Missing setting $h$ | Also remove | Add |
+|---|---|---|
+| 1, 2, 3 or 4 | 8 | 5, 9 |
+| 6 | None | 5 |
+| 8 | None | 9 |
+| 13 | None | 12 |
+| 18 | 13 | 12, 17 |
+
+Construct the alternating interpolant on $S$ and call it $q_S$. Interval evaluation gives $|q_S(x_k)/D(x_k)|<0.99$ at all nine retained settings outside each support. The same two-candidate argument thus gives the sharp error $\eta |q_S(-t)/D'(-t)|$. For $\eta>0$, losing setting 1 gives the largest error for every line, followed by losing setting 2. In pole-parameter order $t=2,3,8,9,21/2,14$, losing setting 1 multiplies the intact errors by approximately $12.437603,9.619112,5.330594,5.000937,4.614497,4.012235$. [Interval certificate for each deletion](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7257415003)
 
 ## Static Source Calibration in the Nineteen-Site Quartic Action {#sec-ou-appa-quartic-static-exchange}
 
