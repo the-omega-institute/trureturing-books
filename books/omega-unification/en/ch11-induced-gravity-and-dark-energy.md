@@ -645,6 +645,14 @@ $$
 
 On $|h|\le r<m/4$, a polynomial times $e^{-(m-4r)t}$ dominates the integrand and its derivatives through order six. The expression is even in $h$. Expanding the two orthogonality conditions at powers $h^0,h^2,h^4$ therefore uses the same two-by-two moment matrix of $d\nu_0=e^{-mt}(t-1)^5t^{-2}\,dt$ at each order. Substituting the coefficients into the normalization formula reduces the calculation to the first nine moments of $d\nu_0$, which integration by parts and the alternating series for $E_1(m)$ bound. Interval arithmetic gives opposite signs of the quadratic coefficient at the endpoints of a narrower interval inside the displayed bounds and a strictly decreasing ratio of that coefficient to the leading term across the interval. This identifies a unique local zero $m_*$. Enclosing the quartic coefficient over that midpoint interval gives the bounds on $D_*$.
 
+**A finite proper-time gap at equal state counts (hand derivation and interval calculation).** Keep the bare vacuum term zero, set the inverse cutoff to $1$, and give each spectrum eight unit-weight states. Start from squared masses $z_i=i/2$ for $1\le i\le8$ and increase the heaviest squared mass by $10^{-8}$. The other seven squared masses can each move by at most $10^{-7}$ and preserve $H(1)$ through $H^{(4)}(1)$ and $J_0,J_1$ exactly. The comparison masses are still positive and distinct, and the increase in $J_2$ satisfies
+
+$$
+2.56590\times10^{-13}<\Delta J_2<2.56592\times10^{-13}.
+$$
+
+Multiply the Jacobian of the seven fixed readings on the left by an approximate inverse of its seven adjustable columns at the reference spectrum. Each column varies with a single mass. In its Taylor expansion, compute the transformed constant and linear coefficients before enclosing the displacement. The resulting fixed point map has contraction factor below $7\times10^{-5}$ and moves the center by less than $0.466$ times the box radius, so every intermediate displacement of the heaviest squared mass has an exact match. Integrating bounds for the derivative of $J_2$ along this curve gives the displayed interval. A $J_2$ measurement with absolute error at most $1.28\times10^{-13}$ distinguishes the two reduced spectra.
+
 **Vacuum and heat trace at different cutoffs (hand derivation, `ARGUED`).** Take two positive spectra with the same known positive total weight, zero bare vacuum term and squared masses in $[0,Z]$, where $0<Z<\infty$. Can a vacuum reading $F(u)$ at $u>0$ and a heat trace $H(v)$ at a different $v>0$ identify a single reference layer? Normalize the total weight to one and set $x=e^{-vz}$, $a=e^{-vZ}$ and $f(x)=B(u,-\log(x)/v)$. The heat trace gives the mean of $x$ and the vacuum reading gives the mean of $f(x)$. When $f$ is strictly convex, equality in Jensen's inequality identifies a single layer. The sharp condition for identifying **every** single layer is
 
 $$
