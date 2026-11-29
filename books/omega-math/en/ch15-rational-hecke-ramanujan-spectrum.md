@@ -392,6 +392,22 @@ The polynomial is nonnegative everywhere outside the two open windows and vanish
 
 Volume V moves from finite arithmetic to the six rational rotations represented by $S_5$, the three free generators of $F_3$ and their inverses. On the sphere these six spinors yield a rational test for spectral mixing. The frozen scalar and low-degree matrix identities, the higher finite-shell calculations, and the finite graph certificate each give exact information about a specific part of this picture.
 
+::: {.example #ex-ch15-hecke-residual-endpoint title="Smallest Residual Spectral Endpoint at Fixed Trivial Mass"}
+Take $N=8286670265890452908611798172618692794178993072583150688$ and put mass $1/N$ at each of $\pm6$. Require a symmetric probability measure to match the root adjacency moments of the six-regular tree through order $157$, with residual support avoiding $(11/40,89/200)$, $(223/500,21/40)$ and their reflections. Let $u_*$ be the smallest squared endpoint of the residual support compatible with these conditions. Exact rational arithmetic gives
+
+$$
+\frac{20938373}{1048576}<u_*<\frac{10469187}{524288}<20.
+$$
+
+At the upper bound, at most $160$ rational atoms with rational weights suffice for the entire measure. Thus these finite moments allow the windows to remain empty while the residual support contracts strictly inside the Ramanujan band. Realization by a graph adjacency spectrum remains open.
+
+Write $y=x^2$ and set $a=11/40$, $c=89/200$, $d=223/500$, and $b=21/40$. For a squared endpoint $u$, require the residual support to lie in $K_u=[0,a^2]\cup[c^2,d^2]\cup[b^2,u]$. After subtracting $\pm6$, the moments in units of $1/N$ are $M(y^j)=Nt_j-2\cdot36^j$, where $t_j$ counts root returns of length $2j$ and $0\le j\le78$. Set $g_1=(y-a^2)(y-c^2)$ and $g_2=(y-d^2)(y-b^2)$. Take the square-free products $w$ of $y$, $g_1$, $g_2$, and $u-y$. For each $w$, form the matrix $[M(wy^{i+j})]_{0\le i,j\le r}$ at the largest $r$ with $2r+\deg w\le78$.
+
+The eight matrices containing $u-y$ are affine in $u$. At the lower bound the weight $u-y$ gives a negative leading principal minor, which excludes that endpoint and every smaller one. At the upper bound all $612$ leading principal minors of the sixteen matrices are positive. Pairing the odd-multiplicity roots in each closed gap of $K_u$ and expressing exterior factors with $y$ and $u-y$ decomposes polynomials nonnegative on $K_u$ into squares with these weights and preserves the degree bound. Strict positive definiteness therefore places the normalized residual moments in the interior of the moment-curve hull. Dense rational-square nodes in the component interiors can represent the vector. Reduce to at most $79$ affinely independent nodes and solve for their positive rational weights. Taking both square roots and restoring $\pm6$ gives the stated atom bound.
+
+Positive definiteness at the upper bound persists for a small decrease in $u$, giving the strict upper inequality. Weak limits within a fixed compact interval preserve the moments and support restriction, so the smallest feasible endpoint is attained. The rational-weight construction uses strict positive definiteness and applies at the stated rational upper bound.
+:::
+
 ::: {.example #ex-ch15-hecke-window-root-multiplicities title="Common Multiplicities of Six Conjugate Roots at a Fixed Count"}
 Let $t_j$ count walks of length $2j$ from the root back to itself on Chapter 14's $6$-regular free tree. Fix $N=71644981210233326310635361499670402766$ and seek finite symmetric probability measures that match the root spectral moments through order $106$. Give $\pm6$ mass $1/N$ each and give each of the six roots of $x^6-5x^4+6x^2-1$ mass $m/N$. Put all remaining atoms in $[-2\sqrt5,2\sqrt5]$ outside the closed window $[-21/40,-11/40]$ and its reflection. Sign changes of the cubic $y^3-5y^2+6y-1$ bracket the three distinct squared roots in $(19/100,1/5)$, $(3/2,8/5)$, and $(16/5,33/10)$. Thus each window holds one prescribed root and has mass $m/N$.
 
