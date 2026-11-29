@@ -232,8 +232,8 @@ Now suppose a fixed $\varepsilon>0$ were a lower bound for every support length.
 The arithmetic side exhibits the obstruction at a definite length: there exists $f\in C_c^\infty((0,9);\mathbb C)$ with $\|f\|_2=1$ such that
 
 $$
-0<\mathcal W_{\rho,5}(f)<\frac9{10000}<\frac1{1000},
-\qquad c(9)<\frac9{10000}.
+0<\mathcal W_{\rho,5}(f)<\frac3{10000}<\frac1{2000}<\frac1{1000},
+\qquad c(9)<\frac3{10000}.
 $$
 
 The following remains a manual derivation (`ARGUED`), without assuming any zero localization. It gives an upper bound for one test; the [certificate through length $\log331$](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support) gives a lower bound for an entire test class, over a different range.
@@ -299,7 +299,67 @@ $$
  <1118d<8944t.
 $$
 
-This also justifies the fixed-support $H^1$ continuity used above, and proves the claimed strictly positive value and upper bound for the smooth test. Hence the complete coercivity margin $1/1000$ cannot extend from the certified short intervals through length $9$. This packet supplies no negative test and does not decide whether all length-$9$ tests are nonnegative.
+This also justifies the fixed-support $H^1$ continuity used above and gives the single smooth packet's upper bound $9/10000$. Signed cross terms between nearby frequencies reduce it further, below $3/10000$.
+
+**Interference between two modulations.** The following remains a manual derivation (`ARGUED`). Keep the same envelope $b$, center the phase at the interval midpoint, and put
+
+$$
+\begin{aligned}
+\nu_0&=\frac{2\pi}{9},\qquad \omega_j=\frac13+j\nu_0,\qquad
+p_j(u)=b(u)e^{-i\omega_j(u-9/2)}\quad(j=-1,0,1),\\
+\left\|\sum_jx_jp_j\right\|_2^2&=x^{\mathsf T}Bx,\qquad
+\mathcal W_{\rho,5}\!\left(\sum_jx_jp_j\right)=x^{\mathsf T}Gx
+\quad(x\in\mathbb R^3),\\
+B&=\begin{pmatrix}1&2/3&1/6\\2/3&1&2/3\\1/6&2/3&1\end{pmatrix}.
+\end{aligned}
+$$
+
+$G$ is the complete form's real symmetric Gram matrix on these packets. Its off-diagonal entries cannot be read from individual packet energies. To compute them directly, write $c_{-1}=c_1=1/4$, $c_0=1/2$, and let $R_{ij}(v)$ be the real symmetric part of the cross correlation. Expanding the two squared sines gives, for $0\le v\le9$,
+
+$$
+\begin{aligned}
+R_{ij}(v)&=\frac8{27}\sum_{\ell,m=-1}^{1}c_\ell c_m
+ L_{i+\ell-j-m}(v)
+ \cos\!\left(\frac{\omega_{i+\ell}+\omega_{j+m}}2v\right),\\
+L_0(v)&=9-v,\qquad
+L_k(v)=\frac{2(-1)^{k+1}}{k\nu_0}\sin\frac{k\nu_0v}{2}\quad(k\ne0),\\
+G_{ij}&=a_0B_{ij}+2\int_0^\infty K(v)(B_{ij}-R_{ij}(v))\,dv
+ +\sum_{r<9}a_rR_{ij}(r).
+\end{aligned}
+$$
+
+Set $R_{ij}(v)=0$ for $v\ge9$. In particular, $R_{ij}(0)=B_{ij}$ cancels the Gamma kernel's singularity at zero. All $133$ nonzero signed terms remain, including the primitive corrections at $25,625$.
+
+The [exact rational Gram certificate and complete generator](https://github.com/the-omega-institute/trureturing-books/issues/3779) give the strict intervals below. The matrix order is $-1,0,1$, and the displayed bounds enclose $10^6G_{ij}$.
+
+| $(i,j)$ | Lower bound | Upper bound |
+| --- | ---: | ---: |
+| $(-1,-1)$ | $1342$ | $1345$ |
+| $(-1,0)$ | $-600$ | $-596$ |
+| $(-1,1)$ | $216$ | $220$ |
+| $(0,0)$ | $862$ | $864$ |
+| $(0,1)$ | $1450$ | $1454$ |
+| $(1,1)$ | $764679$ | $764683$ |
+
+The certificate truncates the positive kernel series at $J=1024$ and denotes its remaining matrix by $T_J$. With $d_j=\|p_j'\|_2^2=4\pi^2/243+\omega_j^2$, we have $d_{-1},d_0<3/10$, $d_1<5/4$, and
+
+$$
+T_J\succeq0,\qquad
+|(T_J)_{ij}|\le\frac{d_i+d_j}{2(J-1/2)^2}.
+$$
+
+The first assertion follows from the nonnegativity of each remaining Gamma energy. Translation derivative bounds control the diagonal tails; Cauchy–Schwarz for a positive semidefinite matrix gives the second assertion. Cross terms therefore require two-sided tail bounds. The finite integrals follow directly from the two Laplace integrals above: product-to-sum identities leave only frequencies $1/3+n\nu_0$, with endpoint phase $3+2\pi n$. Every arithmetic displacement and constant uses outward-rounded rational intervals, without floating-point quadrature.
+
+Now take $h=\tfrac34p_{-1}+p_0$, whose squared norm is exactly $41/16$. Substitution into the certificate gives
+
+$$
+\frac{27}{100000}<\frac{\mathcal W_{\rho,5}(h)}{\|h\|_2^2}
+ <\frac{29}{100000}.
+$$
+
+Use the same clipped and smoothed envelope $w$ with $t=10^{-10}$ as above. Replace $b$ by $w$ in $h$ and normalize to obtain $f\in C_c^\infty((0,9);\mathbb C)$. Since $\|w-b\|_2<4t$, the sum of absolute coefficients is $7/4$, and $\|h\|_2>3/2$, we have $\|f-h/\|h\|_2\|_2<10t$. Also, $\|b'\|_2,\|w'\|_2<1/2$, $|\omega_{-1}|<2/5$, and $\omega_0=1/3$ bound the sum of the two normalized tests' derivative norms by $3$. The same continuity estimate therefore gives error below $11180t$, preserving strict positivity and proving $\mathcal W_{\rho,5}(f)<3/10000$.
+
+Thus a complete coercivity margin of $1/2000$ also fails for the entire length-$9$ test class. These calculations give positive values and upper bounds for particular tests; they supply no negative test and do not prove nonnegativity for the entire length-$9$ class.
 
 ### A Suitable Target for Support Exhaustion
 
