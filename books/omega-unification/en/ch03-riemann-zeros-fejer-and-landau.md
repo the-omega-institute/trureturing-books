@@ -934,6 +934,15 @@ $$
 Equality holds uniquely at $x = y \approx 0.280498$ and $z = 6^{1/4}x \approx 0.439003$, with the remaining sixteen weights zero. The closed-band indicator sets $q=1$ for $\Delta \le \eta < \Delta_2$. The largest share for the triangular kernel occurs at $\eta=\Delta_2$, where $q$ is largest and the second gap falls at the kernel's zero. With equal weights $x=y=z=1/19$, the closed-band excess is $4/19^4$ and the occupation diagonal is $703/19^4$, so the excess contributes $4/707$ of the total.
 :::
 
+**How much of the full zero spectrum can a positive kernel assign to the chosen shell?** Assume classical RH and write every nontrivial zero, with multiplicity, as $1/2+i\gamma$. For $a>0$ and a real center $u$, pair the zeros of the completed function $\xi$ at heights $\gamma$ and $-\gamma$. Logarithmic differentiation of the paired Hadamard product gives the exact normalization
+$$
+ Z_a(u)=\sum_\gamma \frac{a}{a^2+(u-\gamma)^2}
+       =\operatorname{Re}\frac{\xi'}{\xi}(1/2+a+iu).
+$$
+Take $u=\gamma_{11431}$. The central zero's fraction is $1/[aZ_a(u)]$. Its reciprocal is one plus the sum over the other zeros of $a^2/[a^2+(u-\gamma)^2]$, hence increases strictly with $a$. The two adjacent indexed zeros are separated from the center. Evaluating the logarithmic derivative by its zeta and gamma factors and bracketing the half-weight crossing gives $0.486195579875<a<0.486195579878$ at that crossing.
+
+At widths $0.1$, $0.5$ and $1$, respectively, the central fractions are approximately $0.94825$, $0.48888$ and $0.26080$. The nineteen positive ordinates from $11422$ to $11440$ together carry $0.99716$, $0.96348$ and $0.92237$. The denominator includes both signs of every zero, including all heights outside the finite window. Thus a Poisson weighting of the arithmetic shell can favor its central label strongly, with a quantitative resolution cost. The center and the map from each label to a physical observable remain model inputs.
+
 ### 3.4.2 How Zeros #8236 and #8359 Enter the Three-Window Physical Filter
 
 Passing from single-window statistics to the **three-window physical filter** shared across [Volume II](ch04-gauge-crossings-and-monotone-barriers.md)–[Volume IV](ch10-regge-gravity-and-spin2.md)—demanding simultaneously (i) three light modes in every one of the five Standard Model gauge charges, (ii) two-loop sharp-threshold strong coupling $0.117 < \alpha_s(M_Z) < 0.119$, and (iii) four-layer one-loop curvature within $0.2\%$ of target—an exhaustive index-by-index scan produces a crisp empirical ledger (`CERT / MODEL`; replay scripts [`ch39-first-three-mode-observables.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-first-three-mode-observables.py) and [`ch39-neutral-site-variance-gap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-neutral-site-variance-gap.py)):

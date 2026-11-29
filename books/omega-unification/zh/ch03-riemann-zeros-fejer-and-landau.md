@@ -934,6 +934,15 @@ $$
 等号恰在 $x = y \approx 0.280498$、$z = 6^{1/4}x \approx 0.439003$、其余十六项归零时取到。闭带指示核在 $\Delta \le \eta < \Delta_2$ 取 $q=1$。三角核下的最大份额在 $\eta=\Delta_2$ 取得，因为此时 $q$ 最大，而第二处间距恰落在核的零点上。若改用等权 $x=y=z=1/19$，闭带额外项为 $4/19^4$，占据对角为 $703/19^4$，所以额外项占总和的 $4/707$。
 :::
 
+**在完整零点谱上，正核能给选定壳层多大的权重？** 假设经典黎曼猜想成立，把每个非平凡零点按重数写成 $1/2+i\gamma$。取 $a>0$ 和实中心 $u$，将完备函数 $\xi$ 在高度 $\gamma$ 与 $-\gamma$ 处的零点配对。对配对后的阿达马乘积取对数导数，得到精确归一化
+$$
+ Z_a(u)=\sum_\gamma \frac{a}{a^2+(u-\gamma)^2}
+       =\operatorname{Re}\frac{\xi'}{\xi}(1/2+a+iu).
+$$
+取 $u=\gamma_{11431}$，中心零点的权重份额为 $1/[aZ_a(u)]$。其倒数等于一加上其余零点的 $a^2/[a^2+(u-\gamma)^2]$ 之和，因而随 $a$ 严格增加。按编号与中心相邻的两个零点都与它分离。用泽塔函数和伽马函数计算对数导数，再夹住中心权重恰为一半的宽度，得到该处 $0.486195579875<a<0.486195579878$。
+
+在宽度 $0.1$、$0.5$ 和 $1$ 下，中心份额依次约为 $0.94825$、$0.48888$、$0.26080$。从 $11422$ 到 $11440$ 的十九个正高度合计占 $0.99716$、$0.96348$、$0.92237$。分母计入所有零点的正负高度，包含有限窗口之外的全部高度。由此可见，泊松加权可以使算术壳层的中心标号获得较大权重，所需分辨宽度可定量计算。中心的位置以及从标号到物理可观测量的映射仍是模型输入。
+
 ### 3.4.2 第 $8236$ 枚与第 $8359$ 枚如何跨入三物理窗口筛选
 
 把单窗统计升级为[第二卷](ch04-gauge-crossings-and-monotone-barriers.md)–[第四卷](ch10-regge-gravity-and-spin2.md)共同使用的**三物理窗口筛选**——同时要求（i）五种规范荷各留恰好三个轻模、（ii）两圈尖阈值强耦合落入 $0.117 < \alpha_s(M_Z) < 0.119$、（iii）四层一圈曲率比相对目标误差低于 $0.2\%$——逐枚编号穷举揭示出另一幕极具戏剧性的图景（`CERT / MODEL`，复算脚本 [`ch39-first-three-mode-observables.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-first-three-mode-observables.py) 与 [`ch39-neutral-site-variance-gap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-neutral-site-variance-gap.py)）：
