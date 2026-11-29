@@ -273,7 +273,7 @@ $$
 Au=128u+b,\qquad Ab=\nu u+128b,\qquad \nu\simeq41.868.
 $$
 
-源只激发能量 $128\pm\sqrt{\nu}$ 的两个模式，二者都与 $p$ 正交，故 $T(x)=0$ 对每个 $x\ge0$ 成立。固定键强和质量，单独转动任一条非极点保留键的相位，除整圈外都会使静态交换非零。若协同转动多条键，保持极点和源两条射线的站点重相位取商后，标定附近的全频零集合仍有 $69$ 个实维数。[连通见证](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260882733) · [逐键相位检验](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260953300) · [局部满秩子式](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260991592)
+源只激发空间核 $A$ 的两个本征模式，对应本征值为 $128\pm\sqrt{\nu}$，二者都与 $p$ 正交，故 $T(x)=0$ 对每个 $x\ge0$ 成立。固定键强和质量，单独转动任一条非极点保留键的相位，除整圈外都会使静态交换非零。若协同转动多条键，保持极点和源两条射线的站点重相位取商后，标定附近的全频零集合仍有 $69$ 个实维数。[连通见证](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260882733) · [逐键相位检验](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260953300) · [局部满秩子式](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260991592)
 
 在这些固定键强和站势下，各相位背景的核都严格正定。最短源至极点路径有三条键，故 $p^*A^ku=0$ 对 $k=0,1,2$ 成立，进而 $T(x)=O(x^{-4})$。写 $T=N/D$，其中 $D=\det(A+xI)$ 为十九次，便有 $\deg N\le15$。任意十六个互异非负谱点的精确零读数足以判定全频消去。标定处 $N$ 的十六个复系数对相位的实微分满秩，故任给十五个谱点，可在标定附近使它们都读零，同时让任一另选档位读到非零。
 
