@@ -31428,6 +31428,45 @@
       "line": 17,
       "signature": "theorem xi_reading_endpoint_values : xiReading 0 = (1 / 2 : ℂ) ∧ xiReading 1 = (1 / 2 : ℂ)"
     },
+    "D5/S3/Zeros/GRH.LFunction_eq_zero_re": {
+      "module": "D5/S3/Zeros/GRH",
+      "name": "LFunction_eq_zero_re",
+      "kind": "theorem",
+      "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
+      "line": 24,
+      "signature": "theorem LFunction_eq_zero_re : DirichletLZerosOnLine",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH.LFunction_ne_zero_of_half_lt_re": {
+      "module": "D5/S3/Zeros/GRH",
+      "name": "LFunction_ne_zero_of_half_lt_re",
+      "kind": "theorem",
+      "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
+      "line": 22,
+      "signature": "theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH.riemannHypothesis": {
+      "module": "D5/S3/Zeros/GRH",
+      "name": "riemannHypothesis",
+      "kind": "theorem",
+      "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
+      "line": 18,
+      "signature": "theorem riemannHypothesis : RiemannHypothesis",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau": {
       "module": "D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau",
       "name": "IsPolar.landau",

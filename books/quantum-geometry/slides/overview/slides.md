@@ -490,7 +490,7 @@ section: "第六部 · 依据"
 ---
 
 <div class="body">
-  <p class="kicker">文献结果 · 外部形式化证明 · 开放问题</p>
+  <p class="kicker">文献结果 · D5 形式化证明 · 开放问题</p>
   <h2 class="t">哥德尔定理见文献，<em>RH 与狄利克雷 GRH 已证</em></h2>
   <div class="g2 mt-s">
     <div class="card violet">
@@ -499,8 +499,8 @@ section: "第六部 · 依据"
       <p>本书验证的是抽象的对角线逃逸；康托尔、Lawvere、哥德尔与塔斯基定理各自的前提边界只作文献对照，未在本书形式化。</p>
     </div>
     <div>
-      <TheoremCard class="compact" label="注22.36" title="黎曼猜想与狄利克雷广义黎曼猜想" status="argued" cite="conj-riemann-hypothesis">
-        <p>两者均于 2026 年由外部 Lean 4 形式化证明确立。相关声明尚未冻结于本书所钉的 trureturing 提交。</p>
+      <TheoremCard class="compact" label="定理22.36" title="黎曼猜想与狄利克雷广义黎曼猜想" gid="D5/S3/Zeros/GRH.riemannHypothesis" cite="conj-riemann-hypothesis">
+        <p>Trureturing 已导入 Levent Alpöge 的 Lean 证明，入口为 D5.S3.Zeros.GRH。</p>
       </TheoremCard>
       <p class="lead mt-s"><span class="hl-warn">沙努埃尔猜想</span>（第 24 章）与<span class="hl-warn">扩展黎曼猜想</span>（ERH，涉及戴德金 ζ 函数）仍未解决。</p>
     </div>
