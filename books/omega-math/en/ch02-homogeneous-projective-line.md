@@ -233,6 +233,21 @@ $$
 This shared reading occurs at an error radius less than $10^{-45}$ times the precision contract $1/M$. [Shared-reading witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [Exact integer exclusion for the lower bound](https://github.com/the-omega-institute/trureturing-books/commit/bfa8f57caf62a875f12c90ebe307e801052bf8d4) · [Integer exclusion at the stated bound](https://github.com/the-omega-institute/trureturing-books/commit/6e335378051abd66934a0759987f2e4b4da2e785) · [Reproduce the calculation](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7254148622)
 :::
 
+**Reading denominators at the minimum error radius (hand derivation)**
+
+The preceding example gives slopes and readings the same cap. Now fix a state cap $M\ge3$ and take the two largest slopes below $1$, namely $(k-1)/k$ and $k/(k+1)$ with $k=M-1$. Compute fidelity against each of the references $[0:1]$ and $[1:1]$ using the squared normalized inner product. Choose the two readings independently from reduced fractions in $[0,1]$ with denominator at most $N$. Each reading must be within absolute error $E$ of the corresponding fidelity.
+
+Write $A=k^2+(k-1)^2$ and $B=k^2+(k+1)^2$ for the two squared norms and put $D=AB=4k^4+1$. The first reference gives fidelities $k^2/A$ and $(k+1)^2/B$, and the second gives $1-1/(2A)$ and $1-1/(2B)$. A shared report requires $E$ to be at least half the gap in each coordinate. The first half-gap $E_*=(2k^2-1)/(2D)$ exceeds the second half-gap $k/D$, so the two midpoint readings attain the least radius $E_*$. At that radius, the first coordinate’s closed intervals meet only at their midpoint.
+
+$$
+r_0=\frac{D+4k^3}{2D},\qquad
+r_1=1-\frac{2k^2+1}{2D}.
+$$
+
+The numerator of $r_0$ is odd. Any common divisor of that numerator and $D$ also divides $4k^3$ and hence $D-4k^4=1$. The reduced denominator of $r_0$ is therefore exactly $2D$, and that of $r_1$ is at most $2D$. For this pair, a shared report at radius $E_*$ exists exactly when $N\ge 2D=8(M-1)^4+2$.
+
+At $M=5$ and radius $31/2050$, the slopes $3/4$ and $4/5$ remain distinguishable at reading cap $2049$. At cap $2050$ they can share $(1281/2050,2017/2050)$.
+
 ::: {.film src="the-line-that-closes"}
 **A slope ruler that breaks at $1/0$ closes into a rational circle with finite readings everywhere once directions are kept as homogeneous integer pairs $[P : Q]$ (2 min 49 s).** A white ray tilts toward upright while the amber slope readout climbs through $1/2$, $1$, $2$, $5$, $10$ and turns into a magenta $1/0$ at $Q = 0$; on the lattice, $2 : 4$, $3 : 6$ and $-1 : -2$ light up as the single point $[1 : 2]$, with $\kappa(2, 4) = 16/20 \equiv 4/5$ (computed on screen), and the green labels for scale invariance point to [@thm-ch02-nat-kappa-scale] and [@thm-ch02-int-kappa-scale]. Cyan and magenta cell bars split $[1 : 2]$ into $4/5 + 1/5$ and $[2 : 3]$ into $9/13 + 4/13$, with the green $\kappa + s \equiv 1$ resting on [@thm-ch02-kappa-add-spread]; points on the vertical line slide onto the Cayley circle, $[1 : 2] \mapsto (3/5, 4/5)$ and $[2 : 3] \mapsto (5/13, 12/13)$, with the green $X^2 + Y^2 \equiv 1$ resting on [@thm-ch02-cayley-unit]. The readings of the three anchors $[0 : 1]$, $[1 : 1]$, $[1 : 0]$ come from the table above, and the green label at the antipodal pole is [@thm-ch02-antipodal-closure]; a cyan and a magenta arc join to show $[1 : 2] \odot [1 : 3] = [1 : 1]$ and $5 \times 10 = 50 = 5^2 + 5^2$, with the green label for norm multiplicativity resting on [@thm-ch02-circle-mul-normsq], while the amber squaring walk $[1 : 1] \to [1 : 0] \to [0 : 1]$ is computed on screen (see [@ex-ch02-hand-calculations]). Finally the horizon counts $4$, $8$, $184$ at $M = 1, 2, 12$ are enumerated on screen, and the general count $4\Phi(M)$ and the commutativity limit ([@rem-ch02-abelian-limit]) are marked violet as argued.
 :::
