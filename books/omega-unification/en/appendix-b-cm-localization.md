@@ -173,3 +173,67 @@ $$
 $$
 
 If all four factors have their zeros on the central line, the spectral pairing is $\tfrac14\sum m_\lambda(\varrho)|F(\varrho)|^2\ge0$. The converse classical Weil separation criterion requires the whole test class; applied to the product of the four completions, zero multiplicities add without cancellation. Checking finitely many tests, controlling only the [short-support class](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support), or assuming the desired zero localization to prove positivity does not supply this input for arbitrary support. An off-line reflected pair $\varrho,1-\bar\varrho$ contributes $2m\operatorname{Re}(F(\varrho)\overline{F(1-\bar\varrho)})$, rather than a squared modulus. The class character's order-three arithmetic remains in the $S_3$ power traces inside $\mathcal P_5$; external Dirichlet GRH has not bounded this whole quadratic form. Nor has [the theta-lift norm identity](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) identified it with a nonnegative norm. Even positivity leaves multiplicities as positive weights: simplicity of zeros and an independent human-proof route still require their own arguments.
+
+## Why the Positive Margin Must Shrink {#sec-ou-appb-cm-vanishing-margin}
+
+The finite-support certificates give a positive margin for the complete form. Can a fixed margin such as $1/1000$ survive as the containing interval grows without bound? The answer is no, independently of whether the four CM factors satisfy GRH. The following manual argument (`ARGUED`) identifies the obstruction and the weaker estimate an exhaustion argument actually needs.
+
+Define the best lower margin at support length $R>0$ by
+
+$$
+c(R)=\inf_{\substack{f\in C_c^\infty((0,R);\mathbb C)\\\|f\|_2=1}}
+       \mathcal W_{\rho,5}(f).
+$$
+
+Translation leaves the complete form unchanged. The nonnegative Gamma energy and the finitely many arithmetic shifts below $R$ give $c(R)\ge a_0-\sum_{r<R}|a_r|> -\infty$, with $a_0$ from the [Gamma-energy formula](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support) and $a_r$ from the arithmetic formula above. The test classes are nested, so $c(R)$ is nonincreasing. Nevertheless,
+
+$$
+\lim_{R\to\infty}c(R)\le0.
+$$
+
+The limit may be $-\infty$. Equivalently, for every $\varepsilon>0$ some finite interval admits a complex smooth unit test with $\mathcal W_{\rho,5}(f)<\varepsilon$. This assertion does not specify an effective interval length or a negative test.
+
+To prove it, first suppose all four factors have their zeros on the critical line. Count each factor's multiplicities in the locally finite measure
+
+$$
+\mu=\frac14\sum_{\lambda\in\mathcal X_5}
+       \sum_{1/2+i\gamma\in\mathcal Z_\lambda}
+       m_\lambda(1/2+i\gamma)\,\delta_\gamma,
+\qquad
+\mathcal W_{\rho,5}(f)=\int_{\mathbb R}|\widehat f(t)|^2\,d\mu(t).
+$$
+
+The zeros form a discrete set and their count, including multiplicities with $|\gamma|\le T$, is $O(T\log(2+T))$. Choose $t_0$ outside this set and a small open interval about $t_0$ containing no zero height. Fix $h\in C_c^\infty((0,1);\mathbb C)$ with $\|h\|_2=1$, and set
+
+$$
+\begin{aligned}
+f_R(u)&=R^{-1/2}h(u/R)e^{-it_0u},\qquad \|f_R\|_2=1,\\
+\widehat h(v)&=\int_0^1h(x)e^{ivx}\,dx,\\
+\widehat f_R(t)&=\sqrt R\,\widehat h(R(t-t_0)).
+\end{aligned}
+$$
+
+These long packets concentrate their Fourier mass in the gap between zero heights. Integration by parts $N\ge1$ times has no boundary terms and gives $|\widehat h(v)|\le\|h^{(N)}\|_1|v|^{-N}$ for $v\ne0$. The gap removes the singularity in the next integral, while the zero count controls its tail:
+
+$$
+\begin{aligned}
+M_N&=\int_{\mathbb R}|t-t_0|^{-2N}\,d\mu(t)<\infty,\\
+0\le c(R)&\le\mathcal W_{\rho,5}(f_R)
+ \le\|h^{(N)}\|_1^2 M_N R^{1-2N}\qquad(R\ge1).
+\end{aligned}
+$$
+
+For example, dyadic shells of height $2^j$ contribute $O(j2^{(1-2N)j})$ to $M_N$, a summable sequence for every $N\ge1$. Thus, under the line hypothesis, $c(R)$ tends to zero faster than every inverse power, with constants depending on $h,t_0,N$ and the zero measure. No numerical value of these constants is asserted.
+
+Now suppose a fixed $\varepsilon>0$ were a lower bound for every support length. Every compact smooth test fits some interval, so the complete form would be nonnegative on the whole test class. The classical Weil separation criterion for the product of the four entire completions would then put all its zeros on the line; multiplicities add and cannot cancel. The packet bound just proved would contradict the fixed $\varepsilon$. This proves the unconditional obstruction. The line hypothesis was used inside the contradiction; it has not been proved for the CM factors.
+
+**A suitable target for support exhaustion.** It suffices to prove independently, for an unbounded sequence of lengths, that
+
+$$
+R_j\longrightarrow\infty,\qquad \eta_j\ge0,\qquad \eta_j\longrightarrow0,
+\qquad c(R_j)\ge-\eta_j.
+$$
+
+Indeed, after translation and normalization, each fixed nonzero compact smooth test belongs to all sufficiently large classes. Its lower bound tends to zero; homogeneity gives the assertion for the original test as well. This would establish full Weil positivity and hence the four-factor CM zero localization by the same criterion. It permits an error tending to zero; a fixed positive margin cannot persist. No such exhaustion estimate is established by the finite certificates above.
+
+This boundary complements the roughly $76\,000$-line [compact Dirichlet GRH proof](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md) and the [Brox and Rubinstein simplifications discussed in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge). It supplies a target for an independent positivity argument for these irreducible CM factors. General Dedekind, Hecke, and Artin GRH and simplicity of zeros retain their separate open status; positive multiplicities of any size are allowed throughout this argument.

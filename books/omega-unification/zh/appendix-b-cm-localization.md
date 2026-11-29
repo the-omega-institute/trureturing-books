@@ -173,3 +173,67 @@ $$
 $$
 
 若四个因子的零点都在中线上，则左侧谱配对为 $\tfrac14\sum m_\lambda(\varrho)|F(\varrho)|^2\ge0$。反向的经典 Weil 分离判据要求整个测试类；对四个完成函数的乘积应用它，零点重数为各因子重数之和，没有相互抵消。只验证有限几个测试、只控制[短支撑类](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support)，或把所求零点定位当作正性证明的前提，均未提供这项任意支撑输入。偏离临界线的反射对 $\varrho,1-\bar\varrho$ 的贡献是 $2m\operatorname{Re}(F(\varrho)\overline{F(1-\bar\varrho)})$，并非模平方。类角色的三阶算术信息仍保留在 $\mathcal P_5$ 中的 $S_3$ 幂迹内；外部 Dirichlet GRH 没有估计这整个二次型。[theta 提升的范数恒等式](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)也没有把它识别为一个非负范数。即使得到正性，重数仍只是正权重，零点单重性与独立的人类证明路线仍需各自的论证。
+
+## 正裕量为何必须收缩 {#sec-ou-appb-cm-vanishing-margin}
+
+有限支撑证书为完整形式给出了正裕量。包含区间的长度趋于无穷时，能否一直保留 $1/1000$ 这样的固定裕量？答案是否定的，与这四个 CM 因子是否满足 GRH 无关。下面的手工论证（`ARGUED`）说明障碍所在，并给出支撑穷尽论证真正需要的较弱估计。
+
+对支撑长度 $R>0$，定义最佳下裕量
+
+$$
+c(R)=\inf_{\substack{f\in C_c^\infty((0,R);\mathbb C)\\\|f\|_2=1}}
+       \mathcal W_{\rho,5}(f).
+$$
+
+平移不改变完整形式。Gamma 能量非负，且小于 $R$ 的算术位移只有有限个，故 $c(R)\ge a_0-\sum_{r<R}|a_r|> -\infty$，其中 $a_0$ 来自 [Gamma 能量公式](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support)，$a_r$ 来自上文的算术公式。测试类随 $R$ 增大而包含，故 $c(R)$ 单调不增。然而，
+
+$$
+\lim_{R\to\infty}c(R)\le0.
+$$
+
+极限可以是 $-\infty$。等价地，对每个 $\varepsilon>0$，总有某个有限区间容纳一个复值平滑单位测试，满足 $\mathcal W_{\rho,5}(f)<\varepsilon$。这一断言没有给出有效的区间长度或负测试。
+
+证明时，先假设四个因子的零点全在临界线上。把各因子的重数分别计入局部有限测度
+
+$$
+\mu=\frac14\sum_{\lambda\in\mathcal X_5}
+       \sum_{1/2+i\gamma\in\mathcal Z_\lambda}
+       m_\lambda(1/2+i\gamma)\,\delta_\gamma,
+\qquad
+\mathcal W_{\rho,5}(f)=\int_{\mathbb R}|\widehat f(t)|^2\,d\mu(t).
+$$
+
+零点构成离散集，计入重数后，$|\gamma|\le T$ 的计数为 $O(T\log(2+T))$。选取不属于该集的 $t_0$，以及以 $t_0$ 为中心、不含零点高度的一个小开区间。固定 $h\in C_c^\infty((0,1);\mathbb C)$、$\|h\|_2=1$，令
+
+$$
+\begin{aligned}
+f_R(u)&=R^{-1/2}h(u/R)e^{-it_0u},\qquad \|f_R\|_2=1,\\
+\widehat h(v)&=\int_0^1h(x)e^{ivx}\,dx,\\
+\widehat f_R(t)&=\sqrt R\,\widehat h(R(t-t_0)).
+\end{aligned}
+$$
+
+这些长波包把 Fourier 质量集中到零点高度之间的空隙。分部积分 $N\ge1$ 次没有边界项，给出 $|\widehat h(v)|\le\|h^{(N)}\|_1|v|^{-N}$（$v\ne0$）。空隙排除了下一个积分的奇点，零点计数则控制其尾部：
+
+$$
+\begin{aligned}
+M_N&=\int_{\mathbb R}|t-t_0|^{-2N}\,d\mu(t)<\infty,\\
+0\le c(R)&\le\mathcal W_{\rho,5}(f_R)
+ \le\|h^{(N)}\|_1^2 M_N R^{1-2N}\qquad(R\ge1).
+\end{aligned}
+$$
+
+例如，高度为 $2^j$ 的二进壳层对 $M_N$ 的贡献为 $O(j2^{(1-2N)j})$，对每个 $N\ge1$ 都可求和。因此，在临界线假设下，$c(R)$ 比任意负幂更快趋于零，常数依赖于 $h,t_0,N$ 和零点测度；这里没有声称这些常数的数值。
+
+现在假设某个固定 $\varepsilon>0$ 是所有支撑长度的下界。每个紧支撑平滑测试都能装入某个区间，故完整形式将在整个测试类上非负。对四个整完成函数之积应用经典 Weil 分离判据，就会把它的所有零点放到临界线上；重数相加，不能抵消。刚证得的波包上界随即与固定 $\varepsilon$ 矛盾。这证明了不附加假设的障碍。临界线假设只在反证内部使用，并未由此证明这四个 CM 因子的 GRH。
+
+**适合支撑穷尽的目标。** 只需独立证明一列长度无界的估计：
+
+$$
+R_j\longrightarrow\infty,\qquad \eta_j\ge0,\qquad \eta_j\longrightarrow0,
+\qquad c(R_j)\ge-\eta_j.
+$$
+
+事实上，每个固定非零紧支撑平滑测试经平移和归一化后，都属于所有充分大的测试类，其下界趋于零；由齐次性，原测试也满足所述结论。这将给出完整 Weil 正性，再由同一判据得到四因子的 CM 零点定位。它允许趋于零的误差；固定的正裕量则不能一直保留。上述有限证书尚未建立这样的穷尽估计。
+
+这一边界补充了约 $76\,000$ 行的[紧凑版 Dirichlet GRH 证明](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md)及[第 3 章讨论的 Brox 与 Rubinstein 简化](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)，为这些不可约 CM 因子的独立正性论证给出目标。一般 Dedekind、Hecke、Artin GRH 与零点单重性各自仍保持开放；整个论证允许任意大小的正重数。
