@@ -61,6 +61,33 @@ Keep the archival boundary clear: the file `ShellProjection.lean` lives in the u
 
 ## A.3 Chapter-by-Chapter Index of Core Replay Scripts and Certificates {#sec-ou-appa-script-index}
 
+::: {.remark #rem-ou-appa-heat-near-full-window title="Optimal Third-Reading Windows Near Full Coverage"}
+**Hand derivation (ARGUED).** In the positive spectral-weight model of Chapter 5, take squared mass ratios $y\in[0,Y]$ with $Y,h>0$. Put $A=S(u_0)>0$, $b=e^{-hY}$, and $L=1-b$. Normalize the thermal weights by $e^{-u_0y}/A$ and take $z=(e^{-hy}-b)/L$. The first two equally spaced heat readings give $A$ and $d=Ez$. Set $d=2/3+\varepsilon<1$, $\varepsilon>0$, $a=1-d$, and $B=1+a$. The third reading gives $E[z(1-z)]$. In the calibrated range $0\le s\le1$, write $t=2/3+\varepsilon s$ with $E[z(1-z)]=at$.
+
+Let $G(s)$ be the maximum expectation of $p(z)=z^2(1-z)^3$ minus its expectation on the spectrum of the same mean at $t,1$. Take the nonnegative root of $k(B+3k/2)=a\varepsilon s$ and put $w=2/3+k$ and $Q(z)=z^2-(1+w)z+3w^2/2$. Then $EQ=0$, $Q(0)>0$, $Q(d)\le0$, and $Q(1)\ge0$. The spectrum of mean $d$ on the roots of $Q$ preserves the three readings. Adding the nonnegative remainder $(z+2w-1)Q(z)^2$ to $p$ gives a quadratic, so the spectrum on the roots attains the maximum. Evaluating the remainder on the spectrum at $t,1$ gives
+
+$$
+\begin{aligned}
+G(s)&=\frac{a\varepsilon^3}{4}s^2(1-s)N(\varepsilon,s),\\
+N(\varepsilon,s)&=4(B+2k+\varepsilon s)
+  \left(\frac{1+3k/2}{B+3k/2}\right)^2.
+\end{aligned}
+$$
+
+Let $q$ be the uncovered fraction of the calibrated range and $c$ the center of a window of width $1-q$. The gain is strictly log-concave in the interior. Its positive factors $1-s$, $B+2k+\varepsilon s$, $k$, and $1+3k/2$ are concave, with strict log-concavity from $1-s$. The optimal center equalizes the endpoint gains and gives the largest worst-case gain $W$. Put $N_i=N(\varepsilon,i)$, $R_0=N_0/N_1$, and $H=\partial_sN(\varepsilon,0)-(1+2R_0)N_0$. As $q\downarrow0$,
+
+$$
+\begin{aligned}
+c&=(1+q)/2-q^2R_0-q^3H/N_1+O(q^4),\\
+\frac{4W}{a\varepsilon^3q^2}&=N_0+qH+O(q^2).
+\end{aligned}
+$$
+
+The remainders are uniform for $0<\varepsilon<1/3$. Write $c=(1+q)/2-q^2R$, so the endpoints are $q-q^2R$ and $1-q^2R$. Canceling $a\varepsilon^3q^2/4$ from the endpoint equality gives $RN_1=N_0$ at $q=0$. The derivative with respect to $R$ is $N_1$ there and stays positive throughout the closed parameter interval $0\le\varepsilon\le1/3$. The denominators and the discriminant of the root also stay positive, so the analytic implicit function theorem gives a common neighborhood for the expansion. Multiplying in the truncated Taylor ring through degree one gives the two sides $N_1R+O(q^2)$ and $N_0+qH+O(q^2)$, which yields the formulas above. In particular, $N_0=4/B$ and $\partial_sN(\varepsilon,0)=N_0\varepsilon[B^{-1}+a(2+3a)B^{-2}]$.
+
+The absolute error half-width in the raw third reading is $A L^2a\varepsilon(1-q)/2$. Expanding $(x-b)^2(1-x)^3$ in $x=e^{-hy}$ gives a linear combination of the first six equally spaced heat readings whose worst-case contrast is $A L^5W$. For $a=q=10^{-6}$, the guarantee is $W\approx3.70365864221\times10^{-20}$. [Chapter 5 heat-trace model](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s01)
+:::
+
 The table below selects 34 representative certificates from the 1,668 Python files in `replay/`, ordered across Volumes I–V. Every link points to a verified source file at commit `ba0ac9539cdb641744054bf3a0398494f4cba1c8` and pairs directly with the proof dossiers indexed in §A.1:
 
 | Chapters | Script Filename (Permanent Snapshot Link) | Engine | Core Mathematical Claim or Obstruction Certified |

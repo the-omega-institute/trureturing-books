@@ -61,6 +61,33 @@ $$
 
 ## A.3 分章核心复算脚本与证书总索引 {#sec-ou-appa-script-index}
 
+::: {.remark #rem-ou-appa-heat-near-full-window title="第三次热迹覆盖近全区间时的最优读数"}
+**手工推导（ARGUED）。** 在第 5 章的正实谱权模型中，设平方质量比 $y\in[0,Y]$，其中 $Y,h>0$。令 $A=S(u_0)>0$、$b=e^{-hY}$、$L=1-b$，以 $e^{-u_0y}/A$ 归一化热权，并取 $z=(e^{-hy}-b)/L$。前两次等距热迹给出 $A$ 与 $d=Ez$。设 $d=2/3+\varepsilon<1$、$\varepsilon>0$、$a=1-d$、$B=1+a$。第三次热迹给出 $E[z(1-z)]$。在校准区间 $0\le s\le1$ 内令 $t=2/3+\varepsilon s$，其中 $E[z(1-z)]=at$。
+
+记 $G(s)$ 为 $p(z)=z^2(1-z)^3$ 的最大期望与支撑在 $t,1$ 的同均值谱的期望之差。取 $k(B+3k/2)=a\varepsilon s$ 的非负根，令 $w=2/3+k$、$Q(z)=z^2-(1+w)z+3w^2/2$。有 $EQ=0$、$Q(0)>0$、$Q(d)\le0$、$Q(1)\ge0$。支撑在 $Q$ 两根、均值为 $d$ 的谱保留三次读数。把非负余项 $(z+2w-1)Q(z)^2$ 加到 $p$ 上得到二次式，故该谱取得最大值。在 $t,1$ 的谱上取余项的期望，得
+
+$$
+\begin{aligned}
+G(s)&=\frac{a\varepsilon^3}{4}s^2(1-s)N(\varepsilon,s),\\
+N(\varepsilon,s)&=4(B+2k+\varepsilon s)
+  \left(\frac{1+3k/2}{B+3k/2}\right)^2.
+\end{aligned}
+$$
+
+以 $q$ 表示未覆盖的校准区间比例，令 $c$ 为宽度 $1-q$ 的读数窗口的中心。增益在区间内部严格对数凹。其正因子 $1-s$、$B+2k+\varepsilon s$、$k$、$1+3k/2$ 均为凹函数，且 $1-s$ 给出严格性。最佳中心处两端增益相等，并给出最大的保底增益 $W$。令 $N_i=N(\varepsilon,i)$、$R_0=N_0/N_1$、$H=\partial_sN(\varepsilon,0)-(1+2R_0)N_0$。当 $q\downarrow0$ 时，
+
+$$
+\begin{aligned}
+c&=(1+q)/2-q^2R_0-q^3H/N_1+O(q^4),\\
+\frac{4W}{a\varepsilon^3q^2}&=N_0+qH+O(q^2).
+\end{aligned}
+$$
+
+余项对 $0<\varepsilon<1/3$ 一致。写 $c=(1+q)/2-q^2R$，两端分别为 $q-q^2R$ 与 $1-q^2R$。两端增益相等的式子除去共同因子 $a\varepsilon^3q^2/4$，在 $q=0$ 时成为 $RN_1=N_0$。此时对 $R$ 的导数 $N_1$ 在闭区间 $0\le\varepsilon\le1/3$ 上始终为正。分母与求根判别式也保持为正，故解析隐函数定理给出一致的展开邻域。按截断泰勒环的乘法保留一次项，左右端分别为 $N_1R+O(q^2)$ 和 $N_0+qH+O(q^2)$，从而得到上述公式。特别地，$N_0=4/B$，且 $\partial_sN(\varepsilon,0)=N_0\varepsilon[B^{-1}+a(2+3a)B^{-2}]$。
+
+原始第三次热迹的误差半宽为 $A L^2a\varepsilon(1-q)/2$。把 $(x-b)^2(1-x)^3$ 在 $x=e^{-hy}$ 中展开，便得到前六次等距热迹的一个线性组合，其保底差为 $A L^5W$。例如取 $a=q=10^{-6}$，有 $W\approx3.70365864221\times10^{-20}$。[第 5 章的热迹模型](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s01)
+:::
+
 下表从 `replay/` 的 1,668 支脚本中精选 34 支最具代表性的核心证书，按全书五卷十五章的逻辑顺序排列。每条链接均指向快照提交 `ba0ac9539cdb641744054bf3a0398494f4cba1c8` 下的真实源码，并与 §A.1 中对应专题档案的推导节一一锚定：
 
 | 对应章节 | 脚本文件（永久快照链接） | 计算引擎 | 核验的核心数学结论或边界证书 |
