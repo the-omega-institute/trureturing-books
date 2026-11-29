@@ -411,6 +411,33 @@ We audit quantitatively the dimension sieve of the manifold form (the mother axi
    - At $\epsilon = 90^\circ = \frac{\pi}{2}$, $f(90^\circ) = \frac{1}{2}$ and $f(180^\circ) = 0$ yield $\det\mathbf{G}_3(90^\circ) = (1 - 0)\times\frac{1}{2} = \mathbf{\frac{1}{2}} = \mathbf{0.50000000 > 0}$ ($v_\epsilon = \mathbf{1.00000000}$), strictly positive definite across $(0, \pi)$.
 :::
 
+::: {.remark #rem-ch39-axiom-omega-ternary-transport-comeager title="Continuity of Ternary Heap Transport on Comeager Domains"}
+**Manual derivation.** Let $K$ be a compact metrizable group with closed subgroup $H$. Write $M=K/H$ and $p(k)=kH$. Suppose a dense subgroup $G\le K$ acts sharply transitively on $M$, so exactly one element of $G$ carries any given point to any other given point. Write $s(x)$ for the unique element carrying $H$ to $x$. The heap operation is $T(x,y,z)=s(x)s(y)^{-1}z$. For example, a finite-rank normalized Gram reading that separates points and is invariant under left transport gives an orthogonal action of the left transport group on the real feature span. Reading completeness closes the feature orbit. It is then the orbit of the compact orthogonal closure $K$, with $H$ the stabilizer of the base point.
+
+Let $D\subseteq M^3$ be comeager, meaning its complement is meager. The closure of the graph of $T$ on $D$ is
+
+$$
+\overline{\{(x,y,z,T(x,y,z)):(x,y,z)\in D\}}
+=\{(p(a),p(b),z,ab^{-1}z):a,b\in K,\ z\in M\}.
+$$
+
+The right side is a continuous image of the compact space $K^2\times M$ and contains the graph. For the reverse inclusion, fix a nonempty open $U\subseteq K$. Density of $G$ makes the family $\{gU:g\in G\}$ cover $K$, and compactness gives a finite subcover. Since $s(gx)=gs(x)$, finitely many translates of $s^{-1}(U)$ cover $M$. Hence $s^{-1}(U)$ is nonmeager in the Baire space $M$.
+
+In any product neighborhood of a point $(p(a),p(b),z,ab^{-1}z)$ on the right, choose open neighborhoods $U,V,Z$ of $a,b,z$ such that $(p(u),p(v),z',uv^{-1}z')$ remains in the product neighborhood whenever $(u,v,z')\in U\times V\times Z$. By the Kuratowski–Ulam theorem, there is a comeager set $E\subseteq M^2$ of pairs $(x',y')$ whose third-coordinate sections $D_{x',y'}$ are comeager. Applying the theorem again gives a comeager set of first coordinates with comeager sections $E_{x'}$. Choose $x'\in s^{-1}(U)$ in this set, then $y'\in E_{x'}\cap s^{-1}(V)$, and finally $z'\in Z\cap D_{x',y'}$. This supplies a graph point in the given neighborhood and proves the closure formula.
+
+For a fixed input, the lifts $a$ and $b$ range over $s(x)H$ and $s(y)H$. The set of all possible limit outputs is therefore
+
+$$
+s(x)H s(y)^{-1}z
+=s(x)s(y)^{-1}(K_y z),
+\qquad K_y=s(y)Hs(y)^{-1}.
+$$
+
+Here $K_y$ is the stabilizer of $y$. The output set is a singleton exactly when every element of $K_y$ fixes $z$. A second limit output gives points of $D$ with inputs arbitrarily close to the given triple and outputs bounded away from its value. Conversely, discontinuity at a point of $D$ supplies a sequence of inputs approaching it with outputs outside a fixed open neighborhood of its value. Compactness gives a convergent subsequence of those outputs, yielding a second limit output. Thus $T|_D$ is continuous at $(x,y,z)\in D$ exactly when $K_y$ fixes $z$.
+
+In the projective rotation action of [@rem-ch39-axiom-omega-heap-rigidity], $J=\mathrm{SO}(3)$, $K=J\times J$ and $(a,b)z=azb^{-1}$. The elements of $K_y$ are $(yby^{-1},b)$, so $K_y$ fixes $z$ exactly when $y^{-1}z$ belongs to the center of $J$. The center is trivial. If a dense sharply transitive subgroup exists, the continuity points are therefore exactly the triples of $D$ with $y=z$. Existence of such a subgroup without regularity assumptions remains open.
+:::
+
 ---
 
 **From the Fourfold Fusion of $\mathrm{AXIOM}\text{-}\Omega$ to the Five-Tier Cascade, the Five Quantum Postulates, Exteriorless Ternion Ontology, and the Two-Order Relational Field Capstone.** Having seen why **unbiased comparison $\implies$ 3D ternions $\implies$ minimal circular arcs $\implies$ boundaryless fields** are four faces of one origin-free mother axiom $\mathrm{AXIOM}\text{-}\Omega$, we now ascend the final four peaks of our thirty-nine-chapter main text: marching across all five scientific tiers and apophatic ladder-erasure (`MODEL`) in [§39.2 The Five-Tier Deduction Cascade of AXIOM-Ω](ch39-s25-axiom-omega-five-tier-deduction-cascade.md), recovering all five Dirac–von Neumann textbook postulates as ternion slice-projection geometry under the explicit `T1–T4` bridges and `MODEL` projection synthesis in [§39.3 Deriving the Five Postulates of Quantum Mechanics from AXIOM-Ω](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md), establishing Point-$C$-free ontological exteriorlessness (`MODEL`) in [§39.4 The Self-Contained Ternion Topological Particle, Field–Wave–Particle Grade Identity, and Fourfold Proof of "No Exterior"](ch39-s27-self-contained-ternion-particle-and-no-exterior.md), and culminating in [§39.5 Dyad Plus Relation Equals Ternion Field and Two-Order Future Recurrence](ch39-s28-dyad-relation-future-and-second-order-field.md)!
