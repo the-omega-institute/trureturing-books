@@ -328,6 +328,37 @@ The concrete $3 \times 3$ identity Gram matrix of [@thm-ch11-peter-weyl-chi012-o
 **One four-dimensional Gaussian integral, computed two ways, carries exactly $\pi^2$ on both sides; strike it and a factorial ratio remains, which makes the integer-spin characters of every degree exactly orthonormal (2 min 51 s).** Under the violet ARGUED badge, the Cartesian route brings four factors $\sqrt{\pi}$ and the polar route gives $\frac{(m+1)!}{2}$ times the area $2\pi^2$; an amber stroke strikes $\pi^2$ from both sides. This is the classical derivation of §11.1 (a literature result), and the three-column comparison with the circle and the two-sphere is argued as well; the sphere pictures are schematic. Under the cyan computed badge, the ratio $H(a,b,c,d)$ becomes the definition: at $(1,0,0,0)$ the four step ratios give $\frac12+\frac16+\frac16+\frac16=1$, sixteen tiles give $4\times\frac18+12\times\frac1{24}=1$, and the moment ladder $1,\frac14,\frac18,\frac5{64},\frac7{128},\frac{21}{512}$ times $4^k$ gives the Catalan numbers $1,1,2,5,14,42$. The green LEAN ✓ badges rest on the step recurrence [@thm-ch11-haar-kappa-moment-succ], the $3\times 3$ identity Gram table [@thm-ch11-peter-weyl-chi012-orthonormal] (the ledger lines $5-8+4-1=0$ and $14-30+22-6+1=1$ are computed on screen), the vanishing averages of positive-degree even characters [@thm-ch11-haar-even-char-expectation], the product rule of Chapter 10, and [@thm-ch11-all-degree-peter-weyl-orthonormal]; the averaged runs for $(m,n)=(2,3)$ and $(3,3)$ are computed. The roots $\sqrt2$, $2\sqrt2$ and $\sqrt5$ that still force their way in at the end, and the pairs of fractions of Chapter 12, are argued.
 :::
 
+::: {.example #ex-ch11-three-adic-reciprocal-square-pairs title="A three-adic zero-weight criterion for negative valuations"}
+**Hand derivation.** On the quaternion sphere of squared norm seven, write $x=4w^2=28\kappa$ for the scaled square of the scalar coordinate. Extend the Haar moment functional $L$ to $\mathbb Q_3$ with moments $(1,7,98,1715,33614)$. Take distinct squares $a,b$ with $v_3(a),v_3(b)<0$. Let $R(u,v,z)$ be the ratio of $L(X(X-u)(X-v)(X-z))$ to $L((X-u)(X-v)(X-z))$. Check the Lagrange weight at $b$ on $\{R(a,a,b),a,b,c,d\}$ and the weight at $a$ on $\{R(a,a,c),a,b,c,d\}$. Require five distinct nodes in each support. Both weights can vanish over $\mathbb Q_3$ exactly when $v_3(a)=v_3(b)$. In that case $c,d$ are unique and every node in both supports is realized by a three-adic quaternion. Rational anchors with unequal negative three-adic valuations therefore exclude these simultaneous zeros.
+
+Put $s=1/a,\ t=1/b,\ A=sX-1,\ B=tX-1$. First set $C=X-c$ and define
+
+$$
+\begin{aligned}
+(E,N)&=(L(A^2B),L(XA^2B)),&
+(T,U)&=(L(A^2C),L(XA^2C)),\\
+(V,W)&=\bigl(L((EX-N)AC),L(X(EX-N)AC)\bigr),&
+(Y,Z)&=\bigl(L((TX-U)BC),L(X(TX-U)BC)\bigr).
+\end{aligned}
+$$
+
+The two ratios are $N/E$ and $U/T$. Each weight numerator is the Haar mean of the quartic obtained by deleting the node under test. Clearing the scale factors gives the equations $W-dV=Z-dY=0$, so $VZ-YW=0$. Since $s,t\in9\mathbb Z_3$, setting them to zero gives the coefficients of this cubic modulo nine. The specialization is $-2401(c^2-21c+49)$. Its constant coefficient is a three-adic unit, and the polynomial has no root modulo three. Thus $c$ has negative valuation.
+
+Now put $r=1/c$ and use the same definitions with $C=rX-1$. The new determinant $Q=VZ-YW$ is the old one multiplied by $r^3$. Modulo three it is $-r$, giving exactly one root in $3\mathbb Z_3$ by Hensel's lemma. There, $E,T$ are both $-1$ modulo three, while $W,Z$ are both $-49$ modulo three. The reciprocal of the fourth node is therefore determined by $q=V/W=Y/Z$.
+
+The linear terms in the integer polynomials $Q$ and $V-tW$ are $-2401(s-2t+r)$ and $49(r-s)$, respectively. Both vanish on the diagonal $s=t=r$, where $A=B=C$ and $L((EX-N)A^3)=0$. Take differences first from $r=t$ and then from $s=t$, factoring out each coordinate difference. Every higher-degree term contributes a divided difference in $9\mathbb Z_3$, since reduction of $Q$ modulo nine gives $r\equiv0\pmod9$ at the root. Writing $\Delta=s-t$, solve $Q=0$ for $r-t$ and use $q-t=(V-tW)/W$ to get
+
+$$
+r-t\equiv-\Delta\pmod{9\Delta},\qquad q-t\equiv2\Delta\pmod{9\Delta}.
+$$
+
+Put $m=\min(v_3(s),v_3(t))$. If the anchor valuations agree, $r/3^m$ and $q/3^m$ are both one modulo three. If the valuations differ, both are two modulo three. Since $m$ is even, $r,q$ and their inverses are squares exactly in the equal-valuation case. The four differences of $r,q$ from $s,t$ have valuation $v_3(\Delta)$, and $v_3(r-q)=v_3(\Delta)+1$. Thus the four corresponding nodes are distinct. The two ratios are both congruent to $7$ modulo three, so they are square units and differ from the nodes of negative valuation.
+
+For a node $x=4w^2$ of negative valuation, $7/w^2-2$ is a unit congruent to one modulo three. The quaternion $(w,w,w\sqrt{7/w^2-2},0)$ realizes the node. For the two ratios we have $w^2\equiv1\pmod3$, so $(w,1,1,\sqrt{5-w^2})$ realizes each of them. This gives exact local solutions in the equal-valuation case.
+:::
+
+---
+
 ::: {.example #ex-ch11-two-adic-cutoff title="Sharp two-adic quadrature with one prescribed node on the squared-norm-seven sphere"}
 Extend the coefficients of the rational Haar moment functional to $\mathbb Q_2$ and prescribe a quaternion on the sphere of squared norm $7$. Write $w$ for its scalar coordinate and set $x=4w^2=28\kappa$. Exactly four nodes are needed to reproduce the Gram matrix of [@thm-ch11-peter-weyl-chi012-orthonormal] when $v_2(w)=-1$ or $0$. When $v_2(w)=1$, exactly five are needed. The weights are nonzero elements of $\mathbb Q_2$ and nodes are counted by distinct $x$ values.
 
