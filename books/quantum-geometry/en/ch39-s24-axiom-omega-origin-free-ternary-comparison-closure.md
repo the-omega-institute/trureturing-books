@@ -337,6 +337,27 @@ Item 1 intersects induced partition neighborhoods and expands $\lVert u - v\rVer
 8. **Clauses that are no longer assumptions.** The finite-dimensional manifold, simple connectivity, $C^2$ regularity, nondegeneracy of the single-slot second-order Hessian, and continuity of the transfer appear neither among the hypotheses of [@thm-ch39-axiom-omega-rank-five-unit-quaternion-embedding] and [@thm-ch39-axiom-omega-complete-rank-five-isomorphism] nor in the mother axiom; under the mother axiom they are the consequences described in Item 7.
 :::
 
+::: {.remark #rem-ch39-axiom-omega-projective-transport-diameter title="Diameter of the Ternary Transport Outputs in the Projective Rotation Action"}
+**Manual derivation.** On $J=\mathrm{SO}(3)$ take the reading $\kappa(u,v)=(1+\operatorname{tr}(u^{-1}v))/4$ and set $d=\sqrt{1-\kappa}=d_\kappa/2$. Since $d(u,v)=\lVert u-v\rVert_{\mathrm F}/\sqrt{8}$, this distance gives the usual rotation matrix topology, and left and right multiplication by rotations are isometries. Let $K=J\times J$ act by $(p,q)\cdot w=pwq^{-1}$. Elements carrying the identity to $x$ and $y$ take the forms $(xb,b)$ and $(yc,c)$. Multiplying the first element by the inverse of the second and acting on $z$ gives $x b c^{-1}(y^{-1}z)c b^{-1}$. As $b,c$ range over $J$, the possible outputs are exactly the conjugacy class of $y^{-1}z$ left translated by $x$.
+
+Let $\theta\in[0,\pi]$ be the unsigned angle of $y^{-1}z$. All rotations in this class have this angle, and the axis can be any unit vector. For two axes $n,m$, take the unit quaternion lifts $(\cos(\theta/2),\sin(\theta/2)n)$ and $(\cos(\theta/2),\sin(\theta/2)m)$. The scalar part of the relative quaternion is the Euclidean inner product of the lifts. A unit quaternion with scalar part $r$ gives a rotation matrix of trace $4r^2-1$, so the reading between the two rotations is
+
+$$
+\bigl(a+(1-a)t\bigr)^2,\qquad a=\cos^2(\theta/2),\quad t=n\cdot m\in[-1,1].
+$$
+
+The term being squared fills $[2a-1,1]$. If $\theta\le\pi/2$, opposite axes with $t=-1$ minimize the reading. If $\theta>\pi/2$, axes with $t=-a/(1-a)$ give a zero reading. The diameter of the output set is therefore
+
+$$
+\operatorname{diam}_d=\sqrt{1-\max(0,2a-1)^2}
+=\sin\bigl(\min(\theta,\pi/2)\bigr).
+$$
+
+Suppose $K$ has a dense subgroup $G$ that acts sharply transitively, meaning there is exactly one element carrying any given point to any other. Let $s(w)\in G$ carry the identity to $w$, so $[x,y,z]=s(x)s(y)^{-1}\cdot z$. On any comeager input domain $D\subseteq J^3$, the closure of the transport graph consists of all the possible outputs calculated above. To see this, for any nonempty open $U\subset K$, density and compactness give a finite cover of $K$ by left translates $gU$ with $g\in G$. The identity $s(gw)=gs(w)$ yields a finite cover of the Baire space $J$ by translates of $s^{-1}(U)$, so that set is nonmeager. Apply Kuratowski–Ulam twice to $D$, choosing the first and second coordinates in $s^{-1}(U)$ and $s^{-1}(V)$ with comeager sections, then the third coordinate in any prescribed nonempty open set in $J$. The resulting lifted inputs from $D$ are dense in $K^2\times J$. The continuous map that records the projected inputs and transport output has compact image on that full product, giving the claimed graph closure.
+
+Shrink neighborhoods about any input triple and take the diameter of outputs from inputs in $D$ in each neighborhood. The result tends to the displayed formula. Each of the two outputs realizing the fiber diameter can be approached by outputs from the same neighborhood, giving the lower bound. If arbitrarily small neighborhoods still contained pairs exceeding that bound by a fixed positive amount, compactness would give a convergent subsequence of output pairs with both limits in the fiber, contradicting its diameter. The book's metric $d_\kappa$ doubles these diameters. The conjugacy class diameter holds unconditionally. The existence of a dense, sharply transitive subgroup here remains open.
+:::
+
 ::: {.remark #rem-ch39-axiom-omega-round-trip-closing-law title="A Single-Structure Form of Law (III): the Round-Trip Law and d'Alembert's Functional Equation"}
 **Round-trip law (`manual derivation`).** Write $s_x(w) := [x, w, x]$ for the reflection of $w$ in $x$. On $S^3(1)$ one has $s_x(w) = 2\langle x, w\rangle x - w$, hence $\langle w, s_x(w)\rangle = 2\langle x, w\rangle^2 - 1$, and the master kernel $\kappa_{S^3}$ satisfies
 
