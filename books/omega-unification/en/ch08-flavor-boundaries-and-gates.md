@@ -742,6 +742,14 @@ Matching the signed number of modes only tests the gauge identity. At the mass s
 
 A stronger requirement would cancel the character for every element of the unbroken group. With real scalar and Weyl additions in these same adjoint representations, character independence requires a second real scalar and one Weyl multiplet in each representation, so the net coefficient is $1+1-2=0$ separately for the octet and the triplet. The added fields then change the one-loop gauge slopes by $(0,5/3,5/2)$ in hypercharge, weak and color order. At the original spectator matching point their common mass ratio is $m/\mu\simeq1.37529$. The logarithmic threshold magnitudes in inverse-coupling units are about $(0,0.08453,0.12679)$. This alternative repair links the stronger spectral requirement to a gauge refit.
 
+The neutral scalar used to repair the $7v^2$ shell provides a different vacuum deformation. Start with every shell balanced at cutoff $x_0=Q_0^2/M_P^2$, and raise only this scalar mass $m$ by a fraction $\delta$. Put $z=m^2/Q_0^2$. At $\delta=0$ the vacuum energy vanishes for every cutoff, so the first-order change in the Newton-normalized curvature comes entirely from the mass shift. Using $E_3'=-E_2$ gives
+
+$$
+ \left.\frac{dC}{d\delta}\right|_0=\frac{x_0^2zE_2(z)}{2\pi}.
+$$
+
+For the benchmark this derivative is about $3.29693\times10^{-9}$. After recalibrating the Newton cutoff, the full kernels bracket $C=10^{-122}$ between relative mass increases of $3.03312\times10^{-114}$ and $3.03314\times10^{-114}$. The scalar mass must therefore be specified relative to its heavy shell partners to about $2.12\times10^{-98}\,\mathrm{GeV}$ in this deformation. The numerical bracket follows by integrating the positive kernel $E_2$ between the two squared-mass arguments, which avoids subtracting nearly equal vacuum terms.
+
 If each family axis is fixed to an energy eigenline of the common graph, can the triples that fit the mass splittings also account for mixing? In this construction the orthogonal projector onto the two pulse sites lies within operator distance $0.000128$ of the projector onto energy levels $1,4$. In the energy basis the product of the two pulses is therefore close to a diagonal phase matrix. On any three energy levels, its compression lies within $0.000221$ of the corresponding diagonal unitary.
 
 For all $969$ triples, family assignments, rephasings and external row and column permutations, placing this compression on either side of $W$ leaves at least one lepton modulus more than $0.49072$ outside its interval. Taking the unitary polar factor of the compression still gives a strict lower bound of $0.49050$. These bounds include every triple passing the mass-splitting test. Connecting this spectrum to observed mixing therefore requires an explanation for the rotation of family axes relative to energy eigenlines, or additional propagation or interactions.
