@@ -403,6 +403,25 @@ The least total degree of a common-unitary invariant polynomial that detects thi
 
 For example, take $\varepsilon=1/7$ and $\tan(z/2)=1/5$. The phase $q=i$ gives $J=-5184/105625$ and $\operatorname{Im}\operatorname{tr}(A^2B^2AB)=-186624/129390625$, and $q=-i$ gives their opposites. If the tilt shrinks with the gap along $\tan(z/2)=(\sqrt{389}/25)\varepsilon$, the leading term of the imaginary trace is $-(5184\sqrt{389}/1953125)\varepsilon^2\operatorname{Im}q$. One small factor comes from the light up-type gap and the other from the tilt. [Trace-generator theorem](https://doi.org/10.1016/0001-8708(76)90027-X) · [Conjugate-phase example and replay](https://github.com/the-omega-institute/trureturing-books/issues/1928)
 
+**Refitting the tilt when the leading phase directions are orthogonal (hand derivation).** Keep $t,v,n,b,s,c$ from the example above. Take $A=P_t+gP_c$ and $B_{z,q}=P_b+hP_{\cos z\,s+q\sin z\,n}$ with fixed $0<g,h<1$. Measure Euclidean distance between the raw readings of the common-unitary invariants $M=\operatorname{tr}(P_tB)$, $T=\operatorname{tr}(AB)$, and $W=\operatorname{Im}\operatorname{tr}(A^2B^2AB)$. Fix the reference phase $q=i$ and refit the tilt over $0\le w\le\pi/2$ for each real phase $p=\pm1$. Both real-phase curves have $W=0$, so that coordinate adds the same constant to each squared cost.
+
+Put $S=\sin z$, $m=9h/25$, $a=1+31g/225$, and $k=96gh/125$. The projector overlaps give $M=16/25+m\cos^2 z$ and $T=M+144g/625+gh|16\cos z/25+3q\sin z/5|^2$. With $d=\sin^2 w-S^2$, the sum of the first two squared residuals is
+
+$$
+L_p(w)=m^2d^2+\bigl(ma d-p k\cos w\sin w\bigr)^2.
+$$
+
+The reference phase moves to first order in the $W$ coordinate, and the real phases move to first order in the $T$ coordinate. Their inner product vanishes, so the quadratic drift gives the endpoint derivative $L'_p(0)=2p makS^2$. Comparing $L_p(w)$ with $L_p(0)$ in the first squared term puts every global minimizer in $\sin^2 w\le(1+\sqrt{1+a^2})S^2$. At $S=w=0$ the second derivative is $2k^2>0$, so for sufficiently small positive $z$ every minimizer lies in an interval of strict convexity.
+
+The unique optimal tilt for phase $+1$ is $w=0$. For phase $-1$, expanding the stationary equation at $S^2=0$ gives the unique optimal tilt $w_*$ and the decrease in the squared cost
+
+$$
+w_*=(ma/k)S^2+O(S^4),\qquad
+L_{-1}(0)-L_{-1}(w_*)=(ma)^2 S^4+O(S^6).
+$$
+
+For example, take $g=1/3$, $h=2/5$, and $\tan(z/2)=1/1000$, so $ma/k=353/240$. In the Cayley coordinate $u=\tan(w/2)$ every minimizer lies in $0\le u<1/100$. Bounding the nonconstant terms of each curvature numerator by their absolute values and checking derivative signs gives the optimal $u/S^2$ for the negative phase in $(0.73540,0.73544)$. Substitution into the squared cost bounds its decrease divided by $S^4$ in $(0.02267,0.02270)$. At the rank-one degeneracy $g=0$, the common unitary $\operatorname{diag}(1,1,p\bar q)$ sends $q$ to $p$ at equal tilt, giving identical readings.
+
 When both light gaps close, the phase of the optimal alignment also moves with the gap. Keep $t,v,n,b,s$ and now use $a=\varepsilon/2+(29/48)\varepsilon^3$, $c=(v+an)/\sqrt{1+a^2}$, $A=P_t+\varepsilon P_c$ and $B_\pm=P_b+(\varepsilon/2)P_{Cs\pm iSn}$, where $C,S$ are the cosine and sine with Cayley coordinate $\varepsilon/2$. Both squared-mass matrices now have rank one at the endpoint. Once the gaps open, all nine CKM squared moduli still agree and the signed quartets have leading terms $\mp(18/125)\varepsilon^2$.
 
 Minimize $F(U)=\|A-UAU^*\|_{\mathrm{HS}}^2+\|B_+-UB_-U^*\|_{\mathrm{HS}}^2$ over all common unitaries $U$. After removing the common scalar phase, write a minimizer near the endpoint stabilizer as $U=\exp(K)\operatorname{diag}(1,1,\lambda)$ with the skew-Hermitian generator $K$ orthogonal to the stabilizer Lie algebra. For sufficiently small positive $\varepsilon$, the optimal normal phase and squared distance satisfy
