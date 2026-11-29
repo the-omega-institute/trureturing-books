@@ -3035,14 +3035,14 @@ SCENES.b04_next = S => {
                    −2/5 · χ₁(q)) and heckeT5_ramanujan_margin (LEAN, zero axioms: 20 − (−2/5)² ≡ 496/25 > 0).
                    The constant: T̂₅1 = 6, 20 − 36 = −16 (computed). The full bound on every shell is a literature
                    result (Eichler, Deligne, Lubotzky–Phillips–Sarnak; argued). The coffee spoon is a picture.
-     b05_ask       the Riemann hypothesis, as PROJECT.md §14: proved by an external Lean project, not frozen in the
-                   pinned library (neither green nor red); the four steps of the act; SPINE.ask.
+     b05_ask       the frozen classical Riemann hypothesis (LEAN, official backend, PROJECT.md §14); the four steps of the act; SPINE.ask.
 
-   On load, FILM.init looks up each of this act's eight theorems with leanCite and re-derives every number on screen by an
+   On load, FILM.init looks up each of this act's nine theorems with leanCite and re-derives every number on screen by an
    independent route; any disagreement goes to window.FILM_ERRORS, which stops the render. */
 
 const B05 = (() => {
   const G = {
+    rh: 'D5/S3/Zeros/GRH.riemannHypothesis',
     escape: 'D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape',
     det: 'D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_determinant',
     coprime: 'D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_coprime',
@@ -3639,10 +3639,12 @@ SCENES.b05_ask = S => {
   const a = clamp(S.u / 0.5);
   /* line 0: the Riemann hypothesis, as PROJECT.md §14 says it */
   const ra = a * at(S, 0, 0.6) * (1 - 0.6 * at(S, 2, 0.8));
-  panel(240, 185, 1440, 175, ra, C.white, 'RIEMANN HYPOTHESIS · 黎曼猜想');
-  txt('proved in an external Lean project (L. Alpöge, 2026) · 外部 Lean 项目已证明', 280, 262, { size: 26, fam: F.zh, w: 700, c: C.white, a: ra });
-  txt('not frozen in this book\'s pinned library · 本书所钉的库没有冻结它 · the test above does not imply it · 上面的判据推不出它', 280, 312, { size: 20, fam: F.zh, w: 700, c: C.dim, a: ra });
-  B05.tag(1640, 220, '“cousin” is an analogy · “表亲”是类比', C.argued, ra * Q(S, 0, 'a cousin of this bound', 0.5), { size: 15, align: 'right' });
+  panel(240, 185, 1440, 175, ra, C.lean, 'RIEMANN HYPOTHESIS · 黎曼猜想');
+  const rhProof = ra * Q(S, 0, 'frozen Lean proof', 0.5);
+  B00.leanChip(280, 262, B05.G.rh, rhProof, 23);
+  txt('every nontrivial ζ zero lies on Re s = ½ · 每个 ζ 非平凡零点都在临界线上', 280, 309, { size: 24, fam: F.zh, w: 700, c: C.white, a: rhProof });
+  txt('official backend · 官方端 · Classical.choice, Quot.sound, propext', 280, 340, { size: 19, fam: F.zh, w: 700, c: C.dim, a: rhProof });
+  B05.tag(1640, 220, '“cousin” is an analogy · “表亲”是类比', C.argued, ra * Q(S, 0, 'A cousin of this bound', 0.5), { size: 15, align: 'right' });
   /* line 1: the four steps of the act */
   const items = [
     ['escape · 逃逸', '1 + ∏S', 'Primes escape'],

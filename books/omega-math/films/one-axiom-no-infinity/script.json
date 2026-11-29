@@ -1661,8 +1661,8 @@
    ],
    "lines": [
     [
-     "The Riemann hypothesis asks a cousin of this bound, for the zeros of zeta. An external Lean project proved it; this book has not frozen it.",
-     "黎曼猜想问的是这个界的“表亲”，对象是 ζ 的零点。它已由外部 Lean 项目证明；本书没有冻结它。"
+     "A cousin of this bound concerns the zeros of zeta. The frozen Lean proof of the Riemann hypothesis puts every nontrivial zero on the critical line.",
+     "这个界有个“表亲”，对象是 ζ 的零点。已冻结的 Lean 定理证明，ζ 的每个非平凡零点都在临界线上。"
     ],
     [
      "Primes escape, rulers balance, turns never loop, and the gap needs no square root.",

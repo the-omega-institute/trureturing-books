@@ -398,7 +398,7 @@ $$
 
 三个常数约为 $1/\varphi^2 \approx 0.382$、$1/(2\varphi^2) \approx 0.191$、$1/(2\varphi^3) \approx 0.118$。这里的亚纯与解析都按 Mathlib 的定义理解[^conv]。
 
-令 $u = \varphi^2 s$。因为 $\beta(1) = \varphi^2$，$E(s)$ 中 $v = 1$ 的项是 $p^{-\varphi^2 s} = p^{-u}$；条件 3 中的带变为 $1/(2\varphi) < \operatorname{Re} u < 1$，其中的直线变为 $\operatorname{Re} u = 1/2$（trureturing 的 Blueprint 页面 GoldenSpectralCoordinate 记录了这一换算）。在这个坐标下，直线的位置与 Riemann $\zeta$ 函数的临界线相同；这只是形式上的类比，trureturing 的 README 明确说明该仓库没有证明 Riemann 猜想。$E$ 与 $\lambda_-$ 也有联系：把乘积形式地展开（不讨论收敛），每个正整数 $n$ 恰好贡献一项 $\prod_{p \mid n} p^{-s\beta(v_p(n))}$；由 [@lem-two-faces]，$\beta(v) = \beta'(v) + \sqrt5\, v$，所以这一项等于 $n^{-\sqrt5 s} e^{-s\lambda_-(n)}$，形式上
+令 $u = \varphi^2 s$。因为 $\beta(1) = \varphi^2$，$E(s)$ 中 $v = 1$ 的项是 $p^{-\varphi^2 s} = p^{-u}$；条件 3 中的带变为 $1/(2\varphi) < \operatorname{Re} u < 1$，其中的直线变为 $\operatorname{Re} u = 1/2$（trureturing 的 Blueprint 页面 GoldenSpectralCoordinate 记录了这一换算）。在这个坐标下，直线的位置与 Riemann $\zeta$ 函数的临界线相同；这一坐标类比只确定了 $E$ 的候选直线。要定位 $E$ 的零点，还需要关于这个欧拉乘积的论证。$E$ 与 $\lambda_-$ 也有联系：把乘积形式地展开（不讨论收敛），每个正整数 $n$ 恰好贡献一项 $\prod_{p \mid n} p^{-s\beta(v_p(n))}$；由 [@lem-two-faces]，$\beta(v) = \beta'(v) + \sqrt5\, v$，所以这一项等于 $n^{-\sqrt5 s} e^{-s\lambda_-(n)}$，形式上
 
 $$
 E(s) = \sum_{n=1}^{\infty} n^{-\sqrt5 s} e^{-s\lambda_-(n)} .

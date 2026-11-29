@@ -499,9 +499,10 @@ section: "Part VI · warrant"
       <p>The book verifies an abstract diagonal escape; the hypotheses of the Cantor, Lawvere, Gödel and Tarski theorems are compared only as literature, not formalized here.</p>
     </div>
     <div>
-      <TheoremCard class="compact" label="Theorem 22.36" title="The Riemann Hypothesis and Dirichlet GRH" gid="D5/S3/Zeros/GRH.riemannHypothesis" cite="conj-riemann-hypothesis">
-        <p>Trureturing includes Levent Alpöge’s Lean proof in D5.S3.Zeros.GRH.</p>
+      <TheoremCard class="compact" label="Theorem 22.36" title="The classical Riemann Hypothesis" gid="D5/S3/Zeros/GRH.riemannHypothesis" cite="conj-riemann-hypothesis">
+        <p>Every nontrivial zero of the Riemann zeta function lies on the critical line.</p>
       </TheoremCard>
+      <p class="lead mt-s"><LeanBadge gid="D5/S3/Zeros/GRH.LFunction_eq_zero_re" /> Every zero of a Dirichlet L-function in the critical strip also lies on the critical line.</p>
       <p class="lead mt-s"><span class="hl-warn">Schanuel's conjecture</span> (Ch. 24) and the <span class="hl-warn">Extended Riemann Hypothesis</span> (ERH) for Dedekind zeta functions remain open.</p>
     </div>
   </div>

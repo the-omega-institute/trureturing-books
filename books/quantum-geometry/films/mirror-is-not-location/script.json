@@ -220,8 +220,8 @@
    ],
    "lines": [
     [
-     "The Riemann hypothesis itself has an external Lean proof, replayed independently, but not frozen in this book's repository.",
-     "黎曼猜想本身已有外部的 Lean 证明，经多方独立重放，但没有冻结进本书所钉的仓库。"
+     "The frozen Lean proof of the Riemann hypothesis puts every nontrivial zeta zero on the critical line.",
+     "黎曼猜想已有冻结的 Lean 证明，ζ 的每个非平凡零点都在临界线上。"
     ],
     [
      "The lamps and the mirror are pictures, not proofs.",

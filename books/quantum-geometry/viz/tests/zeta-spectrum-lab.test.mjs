@@ -162,9 +162,10 @@ for (const [f, src] of Object.entries(sources)) check(`source ${f}: no literal c
 check('source: no override of the lab grid', !/grid-template-columns/.test(sources['style.css']));
 check('source: the four cards in order', JSON.stringify([...sources['index.html'].matchAll(/data-preset="([^"]+)"/g)].map((m) => m[1])) === '["domain","partial","quartet","powers"]');
 check('source: only the shared runtime and the page script', JSON.stringify([...sources['index.html'].matchAll(/<script src="([^"]+)"/g)].map((m) => m[1])) === '["../assets/shell.js","../assets/kit.js","main.js"]');
-check('source: no green Lean box', !/class="lean"|class="lean frozen"|data-lean-gid/.test(sources['index.html']));
+const RH_GID = 'D5/S3/Zeros/GRH.riemannHypothesis';
+check('source: one frozen Riemann hypothesis link', JSON.stringify([...sources['index.html'].matchAll(/data-lean-gid="([^"]+)"/g)].map((m) => m[1])) === JSON.stringify([RH_GID]));
 const entry = JSON.parse(fs.readFileSync(path.join(DIR, '..', 'visualizations.json'), 'utf8')).visualizations.find((v) => v.id === ID) || {};
-check('registry: live entry, no Lean list, theory link to §22.4', entry.status === 'live' && Array.isArray(entry.lean) && entry.lean.length === 0 && entry.code === 'ZETA//SPECTRUM'
+check('registry: live entry, frozen Riemann hypothesis, theory link to §22.4', entry.status === 'live' && entry.lean.length === 1 && entry.lean[0].gid === RH_GID && entry.code === 'ZETA//SPECTRUM'
   && (entry.theory || []).some((t) => /ch22-s04-critical-line-and-rh\.html#sec-ch22-4-1$/.test(t.href)));
 
 /* ---------- opening and the cards ---------- */
@@ -178,10 +179,10 @@ check('DOMAIN: σ > 1, the two approximants differ at this finite N', s.phasor.e
 {
   // each source in its role: §25.2 representations, 27.4.E5 the Möbius series, §27.5 convolution, §25.16 only ψ's
   // definition and asymptotics, the full explicit formula in Davenport ch. 17 or §22.4.1; the series and product
-  // identities are not called unformalized (the book cites them frozen in §22.2); no green box; RH is not "unevidenced"
+  // identities are not called unformalized (the book cites them frozen in §22.2); the RH proof and the finite samples have separate evidence
   const ev = await page.evaluate(() => {
     const box = (sel) => { const el = document.querySelector(sel); return el ? { zh: el.querySelector('.zh').textContent, en: el.querySelector('.en').textContent, hrefs: [...el.querySelectorAll('a')].map((a) => a.getAttribute('href')) } : null; };
-    return { argued: box('#leanPanel .lean.argued'), open: box('#leanPanel .lean.open'), green: document.querySelectorAll('#leanPanel .lean:not(.argued):not(.num):not(.model):not(.open)').length };
+    return { argued: box('#leanPanel .lean.argued'), open: document.querySelectorAll('#leanPanel .lean.open').length, green: [...document.querySelectorAll('#leanPanel [class="lean"] [data-lean-gid]')].map((a) => a.dataset.leanGid) };
   });
   const a = ev.argued, litEn = a.en.split('Literature results, not formalized in this book')[1] || '', litZh = a.zh.split('以下是文献结果，未在本书形式化')[1] || '';
   check('ARGUED: DLMF §25.2, 27.4.E5, §27.5, §25.16, §25.10 linked, §22.2 and §22.4.1 linked in the book', ['https://dlmf.nist.gov/25.2', 'https://dlmf.nist.gov/27.4.E5', 'https://dlmf.nist.gov/27.5',
@@ -190,9 +191,7 @@ check('DOMAIN: σ > 1, the two approximants differ at this finite N', s.phasor.e
     && litEn.length > 0 && !/Euler product|Dirichlet series and/.test(litEn) && litZh.length > 0 && !/欧拉积/.test(litZh));
   check('ARGUED: §25.16 is credited with ψ only; the full explicit formula goes to Davenport ch. 17 or §22.4.1', /25\.16 gives only the definition and the asymptotics of ψ/.test(a.en)
     && /Davenport/.test(a.en) && /3rd ed\., Ch\. 17/.test(a.en) && /§22\.4\.1/.test(a.en) && /只给出 ψ\(x\) 的定义与渐近式/.test(a.zh) && /Davenport/.test(a.zh));
-  check('OPEN: a finite zero sample cannot prove RH, without calling numerical checks "no evidence"', /cannot prove it/.test(ev.open.en) && !/no evidence/.test(ev.open.en)
-    && /不能证明它/.test(ev.open.zh) && !/不是它的证据/.test(ev.open.zh));
-  check('no green Lean box on the page', ev.green === 0);
+  check('RH is cited in a green box alongside the finite numerical evidence', JSON.stringify(ev.green) === JSON.stringify([RH_GID]) && ev.open === 0);
 }
 check('DOMAIN: no readout calls a finite sum ζ(s)', !/ζ\(s\)\s*=/.test(await page.textContent('#readouts')) && !/ζ\(s\)\s*=/.test(await page.textContent('#hudSub')));
 check('DOMAIN: clicking the card plays the terms', await playsAfter(page, () => page.click('[data-preset="domain"]')));

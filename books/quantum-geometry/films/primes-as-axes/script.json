@@ -33,7 +33,7 @@
       ["Orthogonal is a picture. The theorem is about independence; no angle is measured here.", "“正交”是一幅图像；定理说的是线性无关，这里并没有量角度。"],
       ["As close as you like is not soon: the proof gives no timetable.", "要多近有多近，不等于很快就近：证明没有给出要等多久。"],
       ["The product needs the real part of s above one. At s equals one, the sum blows up.", "乘积公式要求 Re s > 1；到了 s = 1，级数就发散了。"],
-      ["Further left lie the zeros, and the Riemann hypothesis. An external Lean project proves it; this book has not frozen it.", "再往左是零点与黎曼猜想：外部 Lean 4 项目已经证明了它，本书所钉的仓库没有冻结它。"]
+      ["Further left lie the nontrivial zeros of zeta. The frozen Lean proof of the Riemann hypothesis puts them all on the critical line.", "再往左就是 ζ 的非平凡零点。黎曼猜想的冻结 Lean 证明把它们全都定位在临界线上。"]
     ]},
     {"id": "close", "name": "LEDGER", "lead": 0.5, "tail": 3.6, "music": [1.0, 0.6, 0.5, 0.3, 0.2], "lines": [
       ["Geometric Intuition of Quantum Computing, chapter twenty-two.", "《量子计算的几何直觉》· 第二十二章"]

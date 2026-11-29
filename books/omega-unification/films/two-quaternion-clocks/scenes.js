@@ -23,15 +23,14 @@
              domain, argued). The loop pictures are schematic.
      haar    the Haar selection rule u < sin²p sin²q |sin v| at the first 128 positive zeros (data/zeros.json,
              ordinates to 9 decimals); 16 kept, first six 8, 15, 28, 31, 38, 50 (computed here and re-derived on
-             load from Riemann–Siegel roots); density 1/(2π) and its optimality under classical RH (external Lean
-             proof, ARGUED).
+             load from Riemann–Siegel roots); density 1/(2π) and its optimality (ARGUED, using frozen classical RH).
      schur   the 22 shell frequencies split 4 + 2 + 16 (chapter 2.3, argued) ..... SchurOrthogonality.
              integral_dual_mul_dual_inv_eq_zero and integral_dual_mul_dual_inv_self (LEAN); ∫ χ_n([U, V]) = 1/(n + 1)
              (argued from Schur in the chapter), recomputed for n = 0…3 from exact Haar moments (computed).
              The closing remark that the zeros give a sampler, not the dynamics (couplings, the string tension and
              the 2D lattice action are inputs) is the chapter's MODEL boundary (2.4, 2.5), argued.
 
-   On load, FILM.init checks DATA.lean against the five theorems and re-derives every number shown on screen by an
+   On load, FILM.init checks DATA.lean against the six theorems and re-derives every number shown on screen by an
    independent route; any disagreement goes to window.FILM_ERRORS, which stops the render. */
 'use strict';
 
@@ -39,6 +38,7 @@
 /*                             exact quantities                             */
 /* ======================================================================= */
 const QC_LEAN = {
+  riemannHypothesis: ['D5/S3/Zeros/GRH.riemannHypothesis', 'riemannHypothesis'],
   detGram3_nonneg: ['D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg', 'detGram3_nonneg'],
   lieTriple_unit_sectional_curvature: ['D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.lieTriple_unit_sectional_curvature', 'lieTriple_unit_sectional_curvature'],
   reduced_words_adjoint_injective: ['D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.reduced_words_adjoint_injective', 'reduced_words_adjoint_injective'],
@@ -638,7 +638,7 @@ const hzX = i => HZ_X0 + (i + 0.5) * (HZ_X1 - HZ_X0) / 128;
 SCENES.haar = S => {
   const a = qcFade(S);
   if (a <= 0) return;
-  badgeQ(S, [[0, null, 'computed'], [4, 'Assuming classical R H', 'argued']]);
+  badgeQ(S, [[0, null, 'computed'], [4, 'Using frozen classical R H', 'argued']]);
   /* the rule */
   const ra = a * at(S, 1, 0.6);
   panel(120, 185, 1680, 165, a, C.cyan, 'HAAR ZERO SELECTION · 哈尔零点挑选');
@@ -687,11 +687,12 @@ SCENES.haar = S => {
     qcRich([['kept ', C.white], [`${kept}`, C.now], [` / ${Math.min(128, Math.ceil(sweep))}`, C.white], [done > 0.5 ? ' = 0.125' : '', C.white]], 1745, 414, { size: 30, align: 'right', a: na, fam: F.mono });
   }
   /* line 4: the limit density */
-  const da = ca * Q(S, 4, 'Assuming classical R H', 0.7);
+  const da = ca * Q(S, 4, 'Using frozen classical R H', 0.7);
   if (da > 0.003) {
-    panel(680, 450, 620, 120, da, C.argued, null, { fill: 'rgba(4,10,24,0.9)' });
+    panel(680, 450, 620, 153, da, C.argued, null, { fill: 'rgba(4,10,24,0.9)' });
     qcRich([['density → ', C.white], ['1/(2π) = 0.159155…', C.now]], 705, 502, { size: 28, a: da });
-    txt('under classical RH (external Lean proof) · optimal', 705, 546, { size: 19, fam: F.mono, w: 700, c: C.argued, a: da });
+    txt('optimal density · 书面推导', 705, 546, { size: 19, fam: F.zh, w: 700, c: C.argued, a: da });
+    qcLean(705, 579, 'riemannHypothesis', da, { size: 18 });
   }
 };
 
