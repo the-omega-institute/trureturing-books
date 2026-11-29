@@ -303,17 +303,17 @@ $$
 
 If the right side is infinite, use $\widetilde d_N\ge d_N$. If it is finite, first take a subsequence realizing that finite lower limit. Then $d_{N_j}\to0$, and monotonicity of $d_N$ forces $d_N\to0$ along the full sequence. The asymptotic factor above now bounds the two lower limits by the same value. This argument does not invoke external RH.
 
-**Balancing a given trial directly.** The optimal-distance comparison above can also be realized on each original trial without computing $p_N=P_N\chi$ for the correction. Retain $t,u_N,\alpha_N,\mu_N$. For $N\ge1$ and $v=\sum_{k\le N}c_k\rho_k\in V_N$, define
+**Balancing a given trial in a smaller space (Manual derivation).** The correction needs neither $p_N=P_N\chi$ nor all $N$ directions. For $1\le K\le N$ and $v=\sum_{k\le N}c_k\rho_k\in V_N$, define
 
 $$
 \begin{aligned}
 S(v)&=\langle v,t\rangle=\sum_{k\le N}\frac{c_k}{k},&
-B_Nv&=v-\frac{S(v)}{\alpha_N}u_N,\\
+B_{N,K}v&=v-\frac{S(v)}{\alpha_K}u_K,\\
 R(v)&=\|\chi-v\|_2^2.
 \end{aligned}
 $$
 
-Since $\langle v,u_N\rangle=S(v)$, the map $B_N$ on $V_N$ is the orthogonal projection onto $W_N$, so it cancels the tail moment exactly. Moreover, $\langle\chi,u_N\rangle=\mu_N$. Decomposing the residual into components parallel and perpendicular to $u_N$ therefore gives the exact identity
+Since $\langle u_K,t\rangle=\alpha_K\ge1/2$, we have $B_{N,K}v\in W_N$. For $K=N$, write $B_N=B_{N,N}$; this is the orthogonal projection from $V_N$ onto $W_N$, and the exact identity remains
 
 $$
 R(B_Nv)=R(v)
@@ -321,50 +321,52 @@ R(B_Nv)=R(v)
  +\frac{|\mu_N|^2}{\alpha_N}.
 $$
 
-Balancing changes the parallel component from $(\mu_N-S(v))u_N/\alpha_N$ to $\mu_Nu_N/\alpha_N$ and leaves the perpendicular component unchanged. The preceding coarse moment bound thus gives the unconditional estimate $R(B_Nv)\le R(v)/\alpha_N\le2R(v)$. If $d_N\to0$, the smaller remainder in the limiting space gives
-
-$$
-R(B_Nv)\le R(v)
- +\frac{\alpha_\infty-\alpha_N}{\alpha_N}d_N^2
- \le\frac{\alpha_\infty}{\alpha_N}R(v),
-\qquad \frac{\alpha_\infty}{\alpha_N}\longrightarrow1.
-$$
-
-This compares each given trial, and the correction itself uses only $P_Nt$. For $N_j\ge2$ with $N_j\to\infty$, if $L=\liminf_jR(v_j)\log N_j<\infty$, then $v_j\to\chi$ along a subsequence realizing the lower limit. Since $d_{N_j}^2\le R(v_j)$ and the distances decrease, the full sequence satisfies $d_N\to0$, without external RH. Consequently
-
-$$
-\liminf_jR(B_{N_j}v_j)\log N_j\le L.
-$$
-
-The comparison preserves attainable upper bounds. The identity $B_N(v+a u_N)=B_Nv$ shows that balancing removes a parallel error component from the original trial, so this estimate does not give a lower-limit identity for arbitrary trial sequences. If the original upper bound attains $C_{\mathrm{Li}}$, the Burnol lower bound below separately pins the balanced sequence's lower limit to that constant; the original sharp upper bound remains a hypothesis.
-
-**Approximate directions and exact rational balancing.** The exact $P_Nt$ can itself be approximated by a finite synthesis $\widehat u_N\in V_N$. Suppose $0\le\varepsilon_N<\sqrt{\alpha_N}$ and $\|\widehat u_N-u_N\|_2\le\varepsilon_N$, and define
+For general $K$, the projection is oblique. Put $e=\chi-v$, $z=e-\langle e,u_K\rangle u_K/\alpha_K$, and initially $w_K=t-u_K$. Since $z,w_K\perp u_K$ and $\langle e,t\rangle=-S(v)$,
 
 $$
 \begin{aligned}
-\gamma_N&=\langle\widehat u_N,t\rangle,&
-D_N&=\alpha_N-\sqrt{\alpha_N}\varepsilon_N>0,\\
-\widehat B_Nv&=v-\frac{S(v)}{\gamma_N}\widehat u_N.
+\chi-B_{N,K}v&=z-\frac{\langle z,w_K\rangle}{\alpha_K}u_K,\\
+R(B_{N,K}v)&=\|z\|_2^2+\frac{|\langle z,w_K\rangle|^2}{\alpha_K}
+ \le\left(1+\frac{\|w_K\|_2^2}{\alpha_K}\right)R(v).
 \end{aligned}
 $$
 
-Pairing with $t$ inside $V_N$ equals pairing with $u_N$, so $|\gamma_N-\alpha_N|\le\sqrt{\alpha_N}\varepsilon_N$, $\gamma_N\ge D_N$, and $S(\widehat B_Nv)=0$ holds exactly. Let $Q_N$ be the orthogonal projection in $H$ onto $u_N^\perp$. Then
+As $\|w_K\|_2^2=1-\alpha_K$, this always gives $R(B_{N,K}v)\le R(v)/\alpha_K\le2R(v)$. If $\chi\in\mathcal V$, then $e\in\mathcal V$, so pairing with $t$ can be replaced by pairing with $u_\infty=P_{\mathcal V}t$. Take $w_K=u_\infty-u_K$ instead; the same proof yields the stronger bound
+
+$$
+R(B_{N,K}v)\le\frac{\alpha_\infty}{\alpha_K}R(v),
+\qquad \frac{\alpha_\infty}{\alpha_K}\longrightarrow1\quad(K\to\infty).
+$$
+
+Let $N_j\ge2$, $v_j\in V_{N_j}$, $1\le K_j\le N_j$, and $K_j\to\infty$. If $L=\liminf_jR(v_j)\log N_j<\infty$, then $v_j\to\chi$ along a subsequence realizing that lower limit, hence $\chi\in\mathcal V$, without external RH. Thus $\liminf_jR(B_{N_j,K_j}v_j)\log N_j\le L$. Neither monotonicity of $K_j$ nor comparability of $\log K_j$ and $\log N_j$ is required; for example, $K_j=\max\{1,\lfloor\log\log N_j\rfloor\}$ suffices. This preserves attainable upper bounds, rather than an identity of arbitrary trial lower limits: $B_{N,K}(v+a u_K)=B_{N,K}v$. If the original upper bound attains $C_{\mathrm{Li}}$, the Burnol lower bound below separately pins the balanced sequence's scaled-error lower limit to that constant; the original sharp upper bound remains a hypothesis.
+
+**Approximate directions and exact rational balancing.** The smaller-space direction $u_K=P_Kt$ can also be approximated by $\widehat u_K\in V_K$. Suppose $0\le\varepsilon_K<\sqrt{\alpha_K}$ and $\|\widehat u_K-u_K\|_2\le\varepsilon_K$, and define
 
 $$
 \begin{aligned}
-\frac{\widehat u_N}{\gamma_N}-\frac{u_N}{\alpha_N}
- &=\frac{Q_N(\widehat u_N-u_N)}{\gamma_N},\\
-\|\widehat B_Nv-B_Nv\|_2
- &\le |S(v)|\frac{\varepsilon_N}{D_N}
- \le\sqrt{R(v)}\frac{\varepsilon_N}{D_N},\\
-\sqrt{R(\widehat B_Nv)}
- &\le\left(\sqrt{\frac{\alpha_\infty}{\alpha_N}}
-        +\frac{\varepsilon_N}{D_N}\right)\sqrt{R(v)}
+\gamma_K&=\langle\widehat u_K,t\rangle,&
+D_K&=\alpha_K-\sqrt{\alpha_K}\varepsilon_K>0,\\
+\widehat B_{N,K}v&=v-\frac{S(v)}{\gamma_K}\widehat u_K.
+\end{aligned}
+$$
+
+Pairing with $t$ inside $V_K$ equals pairing with $u_K$, so $|\gamma_K-\alpha_K|\le\sqrt{\alpha_K}\varepsilon_K$, $\gamma_K\ge D_K$, and $S(\widehat B_{N,K}v)=0$. Let $Q_K$ be the orthogonal projection onto $u_K^\perp$. Then
+
+$$
+\begin{aligned}
+\frac{\widehat u_K}{\gamma_K}-\frac{u_K}{\alpha_K}
+ &=\frac{Q_K(\widehat u_K-u_K)}{\gamma_K},\\
+\|\widehat B_{N,K}v-B_{N,K}v\|_2
+ &\le |S(v)|\frac{\varepsilon_K}{\gamma_K}
+ \le\sqrt{R(v)}\frac{\varepsilon_K}{\gamma_K},\\
+\sqrt{R(\widehat B_{N,K}v)}
+ &\le\left(\sqrt{\frac{\alpha_\infty}{\alpha_K}}
+        +\frac{\varepsilon_K}{\gamma_K}\right)\sqrt{R(v)}
  \qquad(\chi\in\mathcal V).
 \end{aligned}
 $$
 
-The second line retains the original trial's full error on $x>1$, namely $|S(v)|^2\le R(v)$; the third then uses the triangle inequality. Since $\alpha_N\ge1/2$, the factor in parentheses tends to $1$ whenever $\varepsilon_{N_j}\to0$. No extra condition $\sqrt{\log N_j}\varepsilon_{N_j}\to0$ is needed.
+The second line uses the full upper-tail error $|S(v)|^2\le R(v)$. Since $\alpha_K\ge1/2$, the conditions $K_j\to\infty$ and $\varepsilon_{K_j}\to0$ still give $\liminf_jR(\widehat B_{N_j,K_j}v_j)\log N_j\le L$; no condition $\sqrt{\log N_j}\varepsilon_{K_j}\to0$ is needed. The actual omitted energy satisfies $\|u_N-u_K\|_2^2=\alpha_N-\alpha_K\le\alpha_\infty-\alpha_K\to0$, but this qualitative convergence supplies neither an effective choice of $K$ nor a finite error certificate. The certificates below take $K=N$ (writing $\widehat B_N=\widehat B_{N,N}$); a smaller-space direction can be certified in dimension $K$ and normalized by its actual $\gamma_K$. All these comparisons are manual derivations, not separately checked in Lean.
 
 **Finite certification by a rational Gram residual.** The full-space norm assumption above can be checked from finite data without computing the target moment $c_N=T_N^*\chi$. Fix $N\ge1$ and write $G=G_N$, $a=a_N$. First construct a symmetric rational midpoint matrix $\widehat G$ and entrywise half-widths $E_{kl}=E_{lk}\ge0$ from the reciprocal breakpoints. For an integer $M\ge1$ and certified rational logarithm intervals $L_j,H_j$, put $p_{jk}=\lfloor j/k\rfloor$. Then
 

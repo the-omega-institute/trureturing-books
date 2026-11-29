@@ -303,17 +303,17 @@ $$
 
 若右侧无穷，由 $\widetilde d_N\ge d_N$ 即得；若右侧有限，先取实现有限下极限的子序列，则 $d_{N_j}\to0$，而 $d_N$ 的单调性使全序列 $d_N\to0$。再用上面的渐近因子夹逼，即得两侧下极限相等。这不以外部 RH 为前提。
 
-**直接配平给定试探。** 上述最优距离比较还能落实到每个原试探函数，而修正不必计算 $p_N=P_N\chi$。沿用 $t,u_N,\alpha_N,\mu_N$，对 $N\ge1$ 与 $v=\sum_{k\le N}c_k\rho_k\in V_N$，定义
+**用较小空间配平给定试探（手工推导）。** 修正不必计算 $p_N=P_N\chi$，也不必使用全部 $N$ 个方向。取 $1\le K\le N$ 与 $v=\sum_{k\le N}c_k\rho_k\in V_N$，定义
 
 $$
 \begin{aligned}
 S(v)&=\langle v,t\rangle=\sum_{k\le N}\frac{c_k}{k},&
-B_Nv&=v-\frac{S(v)}{\alpha_N}u_N,\\
+B_{N,K}v&=v-\frac{S(v)}{\alpha_K}u_K,\\
 R(v)&=\|\chi-v\|_2^2.
 \end{aligned}
 $$
 
-因为 $\langle v,u_N\rangle=S(v)$，$B_N$ 在 $V_N$ 上就是到 $W_N$ 的正交投影，故精确消去尾矩。又有 $\langle\chi,u_N\rangle=\mu_N$，所以将残差分成平行与垂直于 $u_N$ 的两部分，得到精确恒等式
+由 $\langle u_K,t\rangle=\alpha_K\ge1/2$，$B_{N,K}v\in W_N$。当 $K=N$ 时，记 $B_N=B_{N,N}$；它是 $V_N$ 到 $W_N$ 的正交投影，且仍有精确恒等式
 
 $$
 R(B_Nv)=R(v)
@@ -321,50 +321,52 @@ R(B_Nv)=R(v)
  +\frac{|\mu_N|^2}{\alpha_N}.
 $$
 
-配平将平行分量从 $(\mu_N-S(v))u_N/\alpha_N$ 换成 $\mu_Nu_N/\alpha_N$，垂直分量不变。前面的粗矩界因而给出恒成立的 $R(B_Nv)\le R(v)/\alpha_N\le2R(v)$。若 $d_N\to0$，更小的极限空间余项则给出
-
-$$
-R(B_Nv)\le R(v)
- +\frac{\alpha_\infty-\alpha_N}{\alpha_N}d_N^2
- \le\frac{\alpha_\infty}{\alpha_N}R(v),
-\qquad \frac{\alpha_\infty}{\alpha_N}\longrightarrow1.
-$$
-
-这是对每个给定试探的比较，实际修正只使用 $P_Nt$。对 $N_j\ge2$、$N_j\to\infty$，若 $L=\liminf_jR(v_j)\log N_j<\infty$，则沿实现下极限的子序列有 $v_j\to\chi$。由 $d_{N_j}^2\le R(v_j)$ 及距离单调性，全序列 $d_N\to0$，无须外部 RH。因此
-
-$$
-\liminf_jR(B_{N_j}v_j)\log N_j\le L.
-$$
-
-该比较保留的是可达上界。由 $B_N(v+a u_N)=B_Nv$ 可见，配平会删去原试探的平行误差分量，不能从此估计推出任意试探序列的下极限恒等式。若原上界达到 $C_{\mathrm{Li}}$，则下文的 Burnol 下界另行将平衡序列的下极限夹定为该常数；这仍以原始尖锐上界为条件。
-
-**近似方向与精确有理配平。** 精确的 $P_Nt$ 也可用有限合成 $\widehat u_N\in V_N$ 逼近。设 $0\le\varepsilon_N<\sqrt{\alpha_N}$ 且 $\|\widehat u_N-u_N\|_2\le\varepsilon_N$，定义
+一般 $K$ 对应斜投影。令 $e=\chi-v$、$z=e-\langle e,u_K\rangle u_K/\alpha_K$，先取 $w_K=t-u_K$。因为 $z,w_K\perp u_K$、$\langle e,t\rangle=-S(v)$，有
 
 $$
 \begin{aligned}
-\gamma_N&=\langle\widehat u_N,t\rangle,&
-D_N&=\alpha_N-\sqrt{\alpha_N}\varepsilon_N>0,\\
-\widehat B_Nv&=v-\frac{S(v)}{\gamma_N}\widehat u_N.
+\chi-B_{N,K}v&=z-\frac{\langle z,w_K\rangle}{\alpha_K}u_K,\\
+R(B_{N,K}v)&=\|z\|_2^2+\frac{|\langle z,w_K\rangle|^2}{\alpha_K}
+ \le\left(1+\frac{\|w_K\|_2^2}{\alpha_K}\right)R(v).
 \end{aligned}
 $$
 
-在 $V_N$ 内与 $t$ 配对等于与 $u_N$ 配对，故 $|\gamma_N-\alpha_N|\le\sqrt{\alpha_N}\varepsilon_N$、$\gamma_N\ge D_N$，且 $S(\widehat B_Nv)=0$ 恰好成立。令 $Q_N$ 为 $H$ 上到 $u_N^\perp$ 的正交投影，则
+由 $\|w_K\|_2^2=1-\alpha_K$，恒有 $R(B_{N,K}v)\le R(v)/\alpha_K\le2R(v)$。若 $\chi\in\mathcal V$，则 $e\in\mathcal V$，在配对中可将 $t$ 换成 $u_\infty=P_{\mathcal V}t$。此时取 $w_K=u_\infty-u_K$，同一证明给出更强的界
+
+$$
+R(B_{N,K}v)\le\frac{\alpha_\infty}{\alpha_K}R(v),
+\qquad \frac{\alpha_\infty}{\alpha_K}\longrightarrow1\quad(K\to\infty).
+$$
+
+设 $N_j\ge2$、$v_j\in V_{N_j}$、$1\le K_j\le N_j$ 且 $K_j\to\infty$。若 $L=\liminf_jR(v_j)\log N_j<\infty$，沿实现下极限的子序列有 $v_j\to\chi$，故 $\chi\in\mathcal V$，无须外部 RH。于是 $\liminf_jR(B_{N_j,K_j}v_j)\log N_j\le L$。不要求 $K_j$ 单调，也不要求 $\log K_j$ 与 $\log N_j$ 可比；例如 $K_j=\max\{1,\lfloor\log\log N_j\rfloor\}$ 即可。该比较保留可达上界，而非任意试探下极限的恒等式：$B_{N,K}(v+a u_K)=B_{N,K}v$。若原上界达到 $C_{\mathrm{Li}}$，下文的 Burnol 下界才另行将平衡序列的缩放误差下极限夹定在该常数；原始尖锐上界仍是条件。
+
+**近似方向与精确有理配平。** 较小空间中的 $u_K=P_Kt$ 也可用 $\widehat u_K\in V_K$ 逼近。设 $0\le\varepsilon_K<\sqrt{\alpha_K}$ 且 $\|\widehat u_K-u_K\|_2\le\varepsilon_K$，定义
 
 $$
 \begin{aligned}
-\frac{\widehat u_N}{\gamma_N}-\frac{u_N}{\alpha_N}
- &=\frac{Q_N(\widehat u_N-u_N)}{\gamma_N},\\
-\|\widehat B_Nv-B_Nv\|_2
- &\le |S(v)|\frac{\varepsilon_N}{D_N}
- \le\sqrt{R(v)}\frac{\varepsilon_N}{D_N},\\
-\sqrt{R(\widehat B_Nv)}
- &\le\left(\sqrt{\frac{\alpha_\infty}{\alpha_N}}
-        +\frac{\varepsilon_N}{D_N}\right)\sqrt{R(v)}
+\gamma_K&=\langle\widehat u_K,t\rangle,&
+D_K&=\alpha_K-\sqrt{\alpha_K}\varepsilon_K>0,\\
+\widehat B_{N,K}v&=v-\frac{S(v)}{\gamma_K}\widehat u_K.
+\end{aligned}
+$$
+
+在 $V_K$ 内与 $t$ 配对等于与 $u_K$ 配对，故 $|\gamma_K-\alpha_K|\le\sqrt{\alpha_K}\varepsilon_K$、$\gamma_K\ge D_K$，且 $S(\widehat B_{N,K}v)=0$。令 $Q_K$ 为到 $u_K^\perp$ 的正交投影，则
+
+$$
+\begin{aligned}
+\frac{\widehat u_K}{\gamma_K}-\frac{u_K}{\alpha_K}
+ &=\frac{Q_K(\widehat u_K-u_K)}{\gamma_K},\\
+\|\widehat B_{N,K}v-B_{N,K}v\|_2
+ &\le |S(v)|\frac{\varepsilon_K}{\gamma_K}
+ \le\sqrt{R(v)}\frac{\varepsilon_K}{\gamma_K},\\
+\sqrt{R(\widehat B_{N,K}v)}
+ &\le\left(\sqrt{\frac{\alpha_\infty}{\alpha_K}}
+        +\frac{\varepsilon_K}{\gamma_K}\right)\sqrt{R(v)}
  \qquad(\chi\in\mathcal V).
 \end{aligned}
 $$
 
-第二行保留了原试探在 $x>1$ 上的完整误差 $|S(v)|^2\le R(v)$，第三行再用三角不等式。由于 $\alpha_N\ge1/2$，只需 $\varepsilon_{N_j}\to0$，括号因子就趋于 $1$；不需要额外的 $\sqrt{\log N_j}\varepsilon_{N_j}\to0$ 条件。
+第二行使用完整上尾误差 $|S(v)|^2\le R(v)$。因 $\alpha_K\ge1/2$，只需 $K_j\to\infty$、$\varepsilon_{K_j}\to0$，就仍有 $\liminf_jR(\widehat B_{N_j,K_j}v_j)\log N_j\le L$；不需要 $\sqrt{\log N_j}\varepsilon_{K_j}\to0$。实际遗漏能量 $\|u_N-u_K\|_2^2=\alpha_N-\alpha_K\le\alpha_\infty-\alpha_K\to0$，但此定性收敛不给出有效的 $K$ 选择或有限误差证书。下述证书取 $K=N$（记 $\widehat B_N=\widehat B_{N,N}$）；较小空间的近似方向可在维数 $K$ 内认证，并用实际 $\gamma_K$ 精确归一化。所有这些比较均为手工推导，未另经 Lean 检查。
 
 **有理 Gram 残差的有限认证。** 上述全空间范数假设可以用有限数据检验，无须计算目标矩 $c_N=T_N^*\chi$。固定 $N\ge1$，简写 $G=G_N$、$a=a_N$。先由倒数断点构造对称有理中点矩阵 $\widehat G$ 及逐项半宽 $E_{kl}=E_{lk}\ge0$。取整数 $M\ge1$ 和已认证的有理对数区间 $L_j,H_j$，令 $p_{jk}=\lfloor j/k\rfloor$，则
 
