@@ -297,7 +297,24 @@ $$
 按整数四元数乘法直接展开得 $\operatorname{triad}(p_{\mathrm{Half}}, p_0, q_{\mathrm{Half}}) = (1, 1, 1, 1)$ 与 $\operatorname{triad}(q_{\mathrm{Half}}, p_0, p_{\mathrm{Half}}) = (1, 1, 1, -1)$。反设二者满足 `Ternion.RayEquiv`，则存在非零整数 $k, l \in \mathbb{Z} \setminus \{0\}$ 使 $k(1, 1, 1, 1) = l(1, 1, 1, -1)$。比较标量分量 $w$ 得 $k = l$，比较第四分量 $z$ 得 $k = -l$，从而推出 $l = -l$；在 `Omega.Int` 上该等式迫使 $l = 0$，与 $l \neq 0$ 矛盾。由此直接在不依赖任何经典公理的裸 CIC 内核中见证了 `AXIOM-Ω` 法则 III 在 $\mathbb{T}_3(\mathbb{Q})$ 上的严格非交换性。本声明仅依赖 `OmegaInit` 与 `OmegaMath`，传递公理闭包为空集。完整证明由 Lean 内核检查。
 :::
 
-**交换性判据（书面推导）。** 在单位射线 $[1]$ 处，取非零有理四元数代表元 $a=(s,u)$ 与 $b=(t,v)$，其中 $s,t$ 为标量部分，$u,v$ 为向量部分。反序乘积 $ab$ 与 $ba$ 有相同的非零平方范数，因此若共射线，二者只可能相等或互为相反数。由哈密顿乘法，$ab-ba=(0,2u\times v)$，$ab+ba=2(st-u\cdot v,\,sv+tu)$。若 $u\times v\ne0$，则 $sv+tu=0$ 蕴含 $s=t=0$。所以 $[ab]=[ba]$ 当且仅当 $u\times v=0$，或 $a,b$ 都是纯四元数且 $u\cdot v=0$。后一种情形可用 $\mathbf{i}\mathbf{j}=\mathbf{k}$ 与 $\mathbf{j}\mathbf{i}=-\mathbf{k}$ 验算，规范化后两种次序都给出 $(0,0,0,1)$。由 $ab-ba$ 的平方范数还可直接读出反序积的互保真度 $\kappa_{\mathrm{proj}}(ab,ba)=\bigl(1-2\lVert u\times v\rVert^2/(\lVert a\rVert^2\lVert b\rVert^2)\bigr)^2$。独立地以非零有理数缩放两个输入，两个原始乘积同乘一个非零因子，故规范坐标与这一读数均保持不变。
+**交换性判据（书面推导）。** 在单位射线 $[1]$ 处，取非零有理四元数代表元 $a=(s,u)$ 与 $b=(t,v)$，其中 $s,t$ 为标量部分，$u,v$ 为向量部分。反序乘积 $ab$ 与 $ba$ 有相同的非零平方范数，因此若共射线，二者只可能相等或互为相反数。由哈密顿乘法，$ab-ba=(0,2u\times v)$，$ab+ba=2(st-u\cdot v,\,sv+tu)$。若 $u\times v\ne0$，则 $sv+tu=0$ 蕴含 $s=t=0$。所以 $[ab]=[ba]$ 当且仅当 $u\times v=0$，或 $a,b$ 都是纯四元数且 $u\cdot v=0$。后一种情形可用 $\mathbf{i}\mathbf{j}=\mathbf{k}$ 与 $\mathbf{j}\mathbf{i}=-\mathbf{k}$ 验算，规范化后两种次序都给出 $(0,0,0,1)$。由 $ab-ba$ 的平方范数还可直接读出反序积的互保真度 $\kappa_{\mathrm{proj}}(ab,ba)=\bigl(1-2\lVert u\times v\rVert^2/(\lVert a\rVert^2\lVert b\rVert^2)\bigr)^2$。独立地以非零有理数缩放两个输入，两个原始乘积同乘一个非零因子，故规范坐标与这一读数均保持不变。 这一公式还可量化整数高度给两种次序划出的分辨尺度。
+
+**高度限制下的反序保真度缺口（书面推导）。** 固定外侧射线 $[1]$ 与 $[q]$，其中 $q=a+v$ 为整四元数，$a\ne0$ 且 $v\ne0$。中间射线的高度取其本原整代表元各坐标绝对值的最大值。清分母并约去公因数后，本原代表元只差一个整体符号，因此高度取决于射线。给定正整数 $H$，记高度不超过 $H$ 的中间射线中反序保真度低于一的最小正缺口为 $D_H$。设
+
+$$
+N=a^2+\lVert v\rVert^2,\qquad V=\max_i|v_i|,\qquad A=1+\frac{\lVert v\rVert^2}{V^2},\qquad
+m=\min_{\substack{u\in\mathbb Z^3\\u\times v\ne0}}\lVert u\times v\rVert^2.
+$$
+
+则 $H^2D_H=\frac{4m}{NA}+O(H^{-1})$，其中误差常数可依赖于 $q$。当 $H$ 足够大时，最优射线可取标量坐标为 $H$ 且叉积平方范数为 $m$ 的代表元。
+
+对中间代表元 $y=(s,u)$，令 $S=s^2+\lVert u\rVert^2$，$d=\lVert u\times v\rVert^2$，$r=d/(NS)$。取上式中的两个相乘因子为 $\bar y,q$，得缺口 $4r(1-r)$。可在整坐标立方体内计算，因为约去公因数保持 $r$，只会减小高度。又有 $r\le\lVert v\rVert^2/N$，故 $r\ge1/2$ 时缺口至少为 $2a^2/N$。
+
+取满足 $d=m$ 的整向量 $u_0$。设 $g$ 为 $v$ 三个坐标的最大公因数，沿 $u_0+\mathbb Z(v/g)$ 选取距离 $Hv/V$ 有界的立方体内整点。具体地，令 $b=\max_i|(u_0)_i|$，取 $u=u_0+\lfloor (H-b)g/V\rfloor(v/g)$。当 $H\ge b$ 时，各坐标绝对值不超过 $H$，且 $u=Hv/V+O(1)$。令 $s=H$，便得 $S=AH^2+O(H)$，于是 $D_H$ 趋于零，最优解最终都在缺口随 $r$ 严格增加的一支。这个构造中的 $y$ 已是本原的。若有非平凡的公因数，除掉它会给出比 $m$ 更小的正叉积平方范数。
+
+反过来，取 $|v_i|=V$ 的坐标，写成 $u=(u_i/v_i)v+e$。由于 $e_i=0$ 且 $\lVert e\rVert^2\le d/V^2$，展开 $S$ 得到 $S\le AH^2+O(H\sqrt d)+d/V^2$，其中常数与 $u$、$H$ 无关。对 $d\ge m+1$，这给出 $S/d\le AH^2/(m+1)+O(H)$。而上面的构造使 $S/d=AH^2/m+O(H)$，故 $H$ 足够大时，最优解必取 $d=m$。此时增大 $|s|$ 至 $H$ 可使 $r$ 最小，且最大可用平方范数为 $AH^2+O(H)$。代回 $4r(1-r)$ 即得所述系数和误差。
+
+例如 $q=1+\mathbf i$ 时，$d=u_2^2+u_3^2$、$S\le 2H^2+d$ 且 $r\le1/2$。因此最小正 $r$ 由 $y=(H,H,1,0)$ 取得，恰有 $D_H=(4H^2+1)/(2H^2+1)^2$。小高度时仍须考虑负重叠。取 $q=1+4(\mathbf i+\mathbf j+\mathbf k)$ 和 $y=\mathbf i-\mathbf j$，有 $1-2r=-47/49$，对应缺口 $192/2401$。高度及其系数均以此处固定的四元数坐标计量。
 
 ## 3.4 实连续统阴影的完备化边界：从秩五单射嵌入到单位四元数同构 {#sec-ch03-real-shadow-completion}
 
