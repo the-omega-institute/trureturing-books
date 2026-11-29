@@ -2,7 +2,7 @@
 
 本附录完整索引本书五卷十五章所依赖的上游研究与复算目录 [`experiments/ch39-omega-research/`](https://github.com/the-omega-institute/trureturing-experiments/tree/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research)（归档于组织实验库 [`the-omega-institute/trureturing-experiments`](https://github.com/the-omega-institute/trureturing-experiments)，本书固定快照提交 `ba0ac9539cdb641744054bf3a0398494f4cba1c8`）。
 
-以下五节依次给出：上游复算目录的顶层架构、数据支撑与十份核心专题档案；独立 Lean 4 整数压缩证书 `replay/ShellProjection.lean` 的代数结构与全部定理导读；按全书十五章归类的 34 支代表性 Python / `python-flint`（Arb）/ SymPy 复算脚本永久链接；本地复现依赖、标准运行命令与失败即中止的断言规程；以及临界弦长的边束计数。关于本仓库外接的 `trureturing@dev` 冻结声明与编译期实时统计，请参阅 [附录 B §B.4](appendix-b.md#sec-ou-appb-live-stats)。
+以下各节依次给出：上游复算目录的顶层架构、数据支撑与十份核心专题档案；独立 Lean 4 整数压缩证书 `replay/ShellProjection.lean` 的代数结构与全部定理导读；按全书十五章归类的 34 支代表性 Python / `python-flint`（Arb）/ SymPy 复算脚本永久链接；本地复现依赖、标准运行命令与失败即中止的断言规程；临界弦长的边束计数；以及顶–粲谱隙的相位灵敏度展开。关于本仓库外接的 `trureturing@dev` 冻结声明与编译期实时统计，请参阅 [附录 B §B.4](appendix-b.md#sec-ou-appb-live-stats)。
 
 ## A.1 上游研究与复算仓库全景结构 {#sec-ou-appa-repo-layout}
 
@@ -147,3 +147,54 @@ lean +leanprover/lean4:v4.35.0 ShellProjection.lean
 双半周点的标签只取 $0,\pi$。若十个单点分量的相位不全相同，它们之间的零标签完全图至少损失九条边。三对主分量之间各有六条平行边，两条标为 $0$，四条标为 $\pi$，故每组至少改两条，合计至少改六条，主分量通往单点分量的九组双零边束和十八组单零边束各至少改一条，所以总数至少为 $42$。若十个单点分量同相，可取其公共相位为零。每个主分量相位为 $0,\pi$ 或其他角时，通往单点分量的改边数分别为 $10,12,22$。任何其他角都会使总数至少为 $48$。若有 $r$ 个主分量取相位 $\pi$，总数为 $30+2r+12-2r(3-r)$，在 $r=1$ 时最少，恰为 $40$。
 
 上述复算产物与全书认识论证据分级、九幅静态图、交互实验室及 `trureturing@dev` 实时形式化统计的总对照，请继续参阅 [附录 B](appendix-b.md)。
+
+## A.6 顶–粲简并解除后的三次相位灵敏度 {#sec-ou-appa-upper-gap-cubic}
+
+第 8 章的共轭相位算例取实正交标架 $(t,v,n)$，令 $c=(4v+3n)/5$、$b=(4t+3v)/5$、$s=(-3t+4v)/5$。取相位 $i$、余弦 $4/5$ 和正弦 $3/5$，写 $w=(4s+3in)/5$、$P=tt^*+cc^*$、$B=bb^*+(2/5)ww^*$。顶、粲平方质量在 $P$ 处同为 $1$，下型谱保持 $(0,2/5,1)$。沿 $A_H=(1-\delta/2)P+\delta H$ 打开上型谱隙，其中 $H=PHP$ 为无迹厄米矩阵，$\|H\|_{\mathrm F}=1/\sqrt2$。于是上型谱为 $(0,1-\delta,1)$。以下是这一固定模型的手推展开。[第 8 章算例](ch08-flavor-hierarchy-and-ckm.md#ex-ou-ch08-commutator-floor)
+
+对不同的 $H,K$ 写 $H-K=\rho E$、$M=(H+K)/2$，其中 $\|E\|_{\mathrm F}=1$、$M\perp E$、$\|M\|_{\mathrm F}^2=1/2-\rho^2/4$。采用实 Frobenius 内积 $\langle X,Y\rangle=\operatorname{Re}\operatorname{tr}(X^*Y)$，令 $d$ 为质量对 $(A_H,B),(A_K,B)$ 在共同幺正共轭下最小的积 Frobenius 距离。展开交换子的立方，得到带符号六次迹 $W$ 及其差值
+
+$$
+\begin{aligned}
+W(A,B)&=\operatorname{Im}\operatorname{tr}(A^2B^2AB),\\
+G&=P[B,[P,B]^2]P/(2i),\\
+W(A_H,B)-W(A_K,B)&=\delta(1-\delta)\rho\langle G,E\rangle .
+\end{aligned}
+$$
+
+在无迹反厄米矩阵上用二次型 $\langle Y,LY\rangle=\|[Y,P]\|_{\mathrm F}^2+\|[Y,B]\|_{\mathrm F}^2$ 定义 $L$。由于孤立的上型质量线在下型基中三个分量均非零，$(P,B)$ 的共同交换子代数只有标量，故 $L$ 正定。设 $F=[E,M]$、$V=L^{-1}F$。单位阵试探给出 $d\le\delta\rho$。两个端点交换子的强制估计把最优幺正矩阵约束到距标量 $O(\delta\rho)$ 的范围内。除去标量相位后写 $U=(I+\rho Y/2)(I-\rho Y/2)^{-1}$，取 $Y$ 无迹。除以 $\rho^2$ 的平方代价在 $\rho=0$ 处解析延拓。
+
+该代价在 $Y=0$ 的梯度为 $-2\delta^2F$。其关于 $Y$ 的二次项的一次谱隙变分为
+
+$$
+\begin{aligned}
+&2\langle[Y,P],[Y,M-P/2-\rho E/2]\rangle
+ -\rho\langle E,[Y,[Y,P]]\rangle\\
+&\qquad=2\langle[Y,P],[Y,M-P/2]\rangle .
+\end{aligned}
+$$
+
+等式用到 $[Y,\cdot]$ 关于实 Frobenius 内积反自伴。正定 Hessian 使最优生成元为 $Y=\delta^2V+O(\delta^3)$，余项在弦长趋零时一致。代入并配方得到
+
+$$
+\begin{aligned}
+d^2/\rho^2
+ &=\delta^2-\delta^4\langle F,V\rangle
+ +2\delta^5\langle[V,P],[V,M-P/2]\rangle+O(\delta^6),\\
+Q(E,M)&=\langle F,V\rangle/2,\qquad
+C(E,M)=-\langle[V,P],[V,M-P/2]\rangle .
+\end{aligned}
+$$
+
+将绝对迹差除以 $d$，再除以 $(1-\delta)\|G\|_{\mathrm F}$。所得比值为 $|\langle E,E_0\rangle|(1+\delta^2Q+\delta^3C+O(\delta^4))$，其中 $E_0=G/\|G\|_{\mathrm F}$。弦方向 $E$ 偏离 $\pm E_0$ 时，首项损失是方向距离的平方量级。将中点一同正交转动可保持其长度，因而 $Q,C$ 的变化至多与方向距离成正比。配方表明优化弦方向只能在 $O(\delta^4)$ 内改变最大比值。固定 $E=E_0$ 后，$Q$ 在中点圆盘上为正二次型，最大特征值 $\kappa$ 为单根，恰在两个相反的边界中点 $\pm M_*$ 达到。$Q$ 的损失下界正比于中点到这两点的距离平方，故优化中点也只在 $O(\delta^4)$ 内改变由两点中较大者给出的三次值。边界值由弦长趋零逼近。
+
+为固定中点符号，用 $(tt^*-cc^*,tc^*+ct^*,i(tc^*-ct^*))$ 表示 $2M$。中点平面坐标基取 $p=(1,15/8,0)$、$q=(525/2312,-35/289,1)$。以 $\|M_*\|_{\mathrm F}=1/\sqrt2$ 归一化，并令 $p$ 的系数为正。用两个有理 Gram 方程计算 $Q$，广义特征方程的迹为 $8546931689/1277920800$、行列式为 $590693400421/92010297600$，较大根 $\kappa\approx5.52650491944$。在同一基中求其特征向量，再用有理区间代入 $C$，得到
+
+$$
+\begin{aligned}
+0.85125173477 &< C(E_0,M_*) < 0.85125173478,\\
+0.81158562297 &< C(E_0,-M_*) < 0.81158562298 .
+\end{aligned}
+$$
+
+因此相对灵敏度的上确界为 $1+\kappa\delta^2+C(E_0,M_*)\delta^3+O(\delta^4)$。重定相使孤立上型质量线在下型基中为实后，$M$ 为实而 $E_0$ 为纯虚。对每个正谱隙，沿 $E_0$ 的两端互为共轭，九个 CKM 模方逐项相等，带符号四元组互为相反数。恰在简并点，顶–粲简并子空间内可任取正交归一的质量基，上型质量矩阵保持不变，六次迹为零。三次项选出较灵敏的中点。单对共轭端点的 CKM 模方对应两种四元组符号。

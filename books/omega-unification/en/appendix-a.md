@@ -2,7 +2,7 @@
 
 This appendix indexes the upstream research and computational-replay archive [`experiments/ch39-omega-research/`](https://github.com/the-omega-institute/trureturing-experiments/tree/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research) inside [`the-omega-institute/trureturing-experiments`](https://github.com/the-omega-institute/trureturing-experiments) at the pinned monograph snapshot `ba0ac9539cdb641744054bf3a0398494f4cba1c8`.
 
-The five sections below document the top-level archive layout, supporting data artifacts, and ten core thematic dossiers; walk through the algebraic identities and theorems of the standalone Lean 4 integer-compression file `replay/ShellProjection.lean`; catalog 34 representative Python / `python-flint` (Arb) / SymPy replay scripts across Chapters 1–15 with permanent links; specify the local dependency stack, audit discipline, and exact verification commands; and derive the edge-bundle counts at the critical chord length. For live build-generated statistics of `trureturing@dev` frozen declarations cited in this monograph, see [Appendix B §B.4](appendix-b.md#sec-ou-appb-live-stats).
+The sections below document the top-level archive layout, supporting data artifacts, and ten core thematic dossiers; walk through the algebraic identities and theorems of the standalone Lean 4 integer-compression file `replay/ShellProjection.lean`; catalog 34 representative Python / `python-flint` (Arb) / SymPy replay scripts across Chapters 1–15 with permanent links; specify the local dependency stack, audit discipline, and exact verification commands; derive the edge-bundle counts at the critical chord length and expand phase sensitivity at the top–charm squared-mass tie. For live build-generated statistics of `trureturing@dev` frozen declarations cited in this monograph, see [Appendix B §B.4](appendix-b.md#sec-ou-appb-live-stats).
 
 ## A.1 Upstream Research and Replay Repository Architecture {#sec-ou-appa-repo-layout}
 
@@ -147,3 +147,54 @@ First absorb the long-edge clock shift $\beta$ at the three inner sites to make 
 At the double half turn, every label is $0$ or $\pi$. If the ten singleton components do not all share a phase, the complete graph of zero labels among them loses at least nine edges. Each of the three pairs of main components has six parallel edges, two labeled $0$ and four labeled $\pi$. The three bundles therefore require at least six changes in total, and each of the nine main-to-singleton bundles with two zero labels and the eighteen with one zero label costs at least one. The total is at least $42$. If the ten singletons agree, take their common phase as zero. A main component with phase $0$, $\pi$, or any other angle costs $10$, $12$, or $22$ changes to the singletons, respectively. Any other angle brings the total to at least $48$. If $r$ of the three main components have phase $\pi$, the total is $30+2r+12-2r(3-r)$, with minimum $40$ at $r=1$.
 
 For the controlled glossary, six-tier epistemic evidence stratification, full visual media map, and live build-generated `trureturing@dev` verification statistics, proceed to [Appendix B](appendix-b.md).
+
+## A.6 Cubic Phase Sensitivity After Opening the Top–Charm Gap {#sec-ou-appa-upper-gap-cubic}
+
+Use the real orthonormal frame $(t,v,n)$ from the Chapter 8 conjugate-phase example, with $c=(4v+3n)/5$, $b=(4t+3v)/5$ and $s=(-3t+4v)/5$. Take phase $i$, cosine $4/5$ and sine $3/5$. Set $w=(4s+3in)/5$, $P=tt^*+cc^*$ and $B=bb^*+(2/5)ww^*$. At $P$ the top and charm squared masses both equal $1$, with down spectrum $(0,2/5,1)$. Open the up gap along $A_H=(1-\delta/2)P+\delta H$, where $H=PHP$ is traceless Hermitian and $\|H\|_{\mathrm F}=1/\sqrt2$. This gives up spectrum $(0,1-\delta,1)$. The following expansion is a hand derivation for this fixed model. [Chapter 8 example](ch08-flavor-hierarchy-and-ckm.md#ex-ou-ch08-commutator-floor)
+
+For distinct $H,K$ write $H-K=\rho E$ and $M=(H+K)/2$, with $\|E\|_{\mathrm F}=1$, $M\perp E$ and $\|M\|_{\mathrm F}^2=1/2-\rho^2/4$. Use the real Frobenius pairing $\langle X,Y\rangle=\operatorname{Re}\operatorname{tr}(X^*Y)$. Let $d$ be the product Frobenius distance between $(A_H,B),(A_K,B)$ minimized over common unitary conjugations. Expanding the commutator cube gives the signed sextic trace $W$ and its contrast
+
+$$
+\begin{aligned}
+W(A,B)&=\operatorname{Im}\operatorname{tr}(A^2B^2AB),\\
+G&=P[B,[P,B]^2]P/(2i),\\
+W(A_H,B)-W(A_K,B)&=\delta(1-\delta)\rho\langle G,E\rangle .
+\end{aligned}
+$$
+
+On traceless skew-Hermitian matrices define $L$ by $\langle Y,LY\rangle=\|[Y,P]\|_{\mathrm F}^2+\|[Y,B]\|_{\mathrm F}^2$. The isolated up line has no zero component in the down basis, so the common commutant of $(P,B)$ consists of scalars and $L$ is positive definite. Set $F=[E,M]$ and $V=L^{-1}F$. The identity trial gives $d\le\delta\rho$. Coercivity of the two endpoint commutators confines every minimizing unitary to $O(\delta\rho)$ of the scalars. Remove its scalar phase and use $U=(I+\rho Y/2)(I-\rho Y/2)^{-1}$ with traceless $Y$. The squared alignment cost divided by $\rho^2$ extends analytically to $\rho=0$.
+
+Its gradient at $Y=0$ is $-2\delta^2F$. The first gap variation of its quadratic part in $Y$ is
+
+$$
+\begin{aligned}
+&2\langle[Y,P],[Y,M-P/2-\rho E/2]\rangle
+ -\rho\langle E,[Y,[Y,P]]\rangle\\
+&\qquad=2\langle[Y,P],[Y,M-P/2]\rangle .
+\end{aligned}
+$$
+
+The equality uses skew-adjointness of $[Y,\cdot]$ in the real Frobenius pairing. The positive Hessian gives a minimizing generator $Y=\delta^2V+O(\delta^3)$ uniformly as the chord shrinks. Substitution and square completion give
+
+$$
+\begin{aligned}
+d^2/\rho^2
+ &=\delta^2-\delta^4\langle F,V\rangle
+ +2\delta^5\langle[V,P],[V,M-P/2]\rangle+O(\delta^6),\\
+Q(E,M)&=\langle F,V\rangle/2,\qquad
+C(E,M)=-\langle[V,P],[V,M-P/2]\rangle .
+\end{aligned}
+$$
+
+Divide the absolute trace contrast by $d$ and then by $(1-\delta)\|G\|_{\mathrm F}$. The ratio is $|\langle E,E_0\rangle|(1+\delta^2Q+\delta^3C+O(\delta^4))$, with $E_0=G/\|G\|_{\mathrm F}$. The leading loss grows quadratically with the distance from $E$ to $\pm E_0$. Rotating the midpoint along with the direction preserves its length, so the change in $Q,C$ is at most proportional to this distance. Completing the square shows that optimizing the chord direction can change the maximal ratio only within $O(\delta^4)$. At $E=E_0$, $Q$ is a positive quadratic form on the midpoint disk with simple top eigenvalue $\kappa$, attained at the opposite boundary midpoints $\pm M_*$. The loss in $Q$ is bounded below by a positive constant times the squared distance to those points. The same square completion bounds the effect of optimizing the midpoint beyond the better of the two cubic values by $O(\delta^4)$. The boundary values are approached by shrinking the chord.
+
+To fix the midpoint sign, express $2M$ in the basis $(tt^*-cc^*,tc^*+ct^*,i(tc^*-ct^*))$. Use midpoint coordinate vectors $p=(1,15/8,0)$ and $q=(525/2312,-35/289,1)$. Normalize $\|M_*\|_{\mathrm F}=1/\sqrt2$ and take the coefficient of $p$ positive. Two rational Gram solves give $Q$. Its generalized eigenproblem has trace $8546931689/1277920800$, determinant $590693400421/92010297600$ and larger root $\kappa\approx5.52650491944$. Solving for its eigenvector in the same basis and evaluating $C$ by rational intervals gives
+
+$$
+\begin{aligned}
+0.85125173477 &< C(E_0,M_*) < 0.85125173478,\\
+0.81158562297 &< C(E_0,-M_*) < 0.81158562298 .
+\end{aligned}
+$$
+
+The supremum relative sensitivity is therefore $1+\kappa\delta^2+C(E_0,M_*)\delta^3+O(\delta^4)$. Rephasing the down basis to make the isolated up line real makes $M$ real and $E_0$ purely imaginary. At each positive gap the two ends of a chord along $E_0$ are conjugates. Their nine squared CKM moduli agree entry by entry, and the signed quartets are opposite. At the tie, any orthonormal eigenbasis in the top–charm plane yields the same up squared-mass matrix and the sextic trace vanishes. The cubic term selects the more sensitive midpoint. Within each conjugate pair, the same CKM moduli correspond to both quartet signs.
