@@ -409,6 +409,30 @@ $$
 
 The interior spectrum gives a value smaller by $1149911409888/18015003125$. With the first three readings exact, a contrast error smaller than $574955704944/18015003125$ permits a midpoint test of the two spectra.
 
+### Largest gain when both support points move {#sec-ou-appa-heat-peak-gain}
+
+**Hand derivation (ARGUED).** Fix the first two readings, which fix the first heat trace and the thermal mean $d$, and vary the third reading over $0\le\theta\le1$. The gain vanishes at both ends and is positive inside. Apart from the constant $\varepsilon/a$, it is the product of $1-\theta$, $B+2k+\theta\varepsilon$ and $[k(1+3k/2)]^2$. The equation $k(B+3k/2)=a\varepsilon\theta$ makes $k$ increasing and concave. Taking logarithms gives concave terms, including the strictly concave $\log(1-\theta)$. Thus each $0<\varepsilon<1/3$ has a unique maximizer $\theta_*$. The last two factors of the previous section's factorization are increasing, with the last strictly increasing, so $\theta_*>2/3$.
+
+As $\varepsilon$ tends to zero, $k=\theta\varepsilon/4+O(\varepsilon^2)$. Substitution in the factorization gives
+
+$$
+\frac{4G}{\varepsilon^3}
+=\theta^2(1-\theta)\left[1+\left(-\frac94+\frac{21\theta}{16}\right)\varepsilon
++O(\varepsilon^2)\right].
+$$
+
+The implicit equation for $k$ is analytic near $\varepsilon=0$, so the expansion can be differentiated in $\theta$. Set $f(\theta)=\theta^2(1-\theta)$, with $f'(2/3)=0$ and $f''(2/3)=-2$. The first correction from the stationary equation is $-f(2/3)(21/16)/f''(2/3)=7/72$. At $\theta=2/3$, after removing $\theta^2(1-\theta)\varepsilon^3/4$, the three factors have first-order coefficients $-9/4,1/8,3/4$ and second-order coefficients $-27/16,-155/256,-3/64$, respectively. Multiplication gives the second-order coefficient $-1079/256$. The shift of the stationary point adds $49/768$. Thus
+
+$$
+\begin{aligned}
+\theta_*&=\frac23+\frac7{72}\varepsilon+O(\varepsilon^2),\\
+G_*&=\frac{\varepsilon^3}{27}
+\left(1-\frac{11}{8}\varepsilon-\frac{797}{192}\varepsilon^2+O(\varepsilon^3)\right).
+\end{aligned}
+$$
+
+For example, at $\varepsilon=1/20$, rational bisection on the derivative gives $\theta_*\approx0.6711469695$ and $G_*\approx0.000004262126$. Set $b=1/2$ and $u_0=h$, and calibrate the third reading at this maximum. The optimal spectrum with both support points inside and the spectrum retaining the endpoint differ by $G_*/32\approx0.0000001331914$ in the previous section's heat-trace combination divided by $S(h)$. These values apply to the three stated calibrations and the fixed positive-weight spectral model.
+
 ### An exact case testable with seven heat readings
 
 Take $g=x^2$, $H_g=(x-b)(1-x)$, any positive affine $W$, and $f=-H_g^3/W^2$. Since $E_\nu W=W(m)$, the exact sharp upper bound is $-\delta^3/W(m)^2$ throughout $0\le\delta\le H_g(m)$. Take the law on the two roots of $H_g=\delta W/W(m)$ with weights determined by the mean to attain equality. The roots straddle $m$, with a coincident root giving the point law at $m$.

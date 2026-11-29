@@ -409,6 +409,30 @@ $$
 
 内部谱的组合值低 $1149911409888/18015003125$。前三次校准精确时，组合值的绝对误差小于 $574955704944/18015003125$ 即可用中点判别这两个谱。
 
+### 两个支撑点同时移动时的最大增益 {#sec-ou-appa-heat-peak-gain}
+
+**手算推导（ARGUED）。** 固定前两次读数，即固定第一热迹与热均值 $d$，让第三次读数在 $0\le\theta\le1$ 内变化。增益在两端均为零，在区间内部为正。除去常数 $\varepsilon/a$，它是 $1-\theta$、$B+2k+\theta\varepsilon$ 与 $[k(1+3k/2)]^2$ 的乘积。由 $k(B+3k/2)=a\varepsilon\theta$ 可知 $k$ 递增且凹。取对数后，各项均为凹函数，其中 $\log(1-\theta)$ 严格凹。因此对每个 $0<\varepsilon<1/3$ 都有唯一的最大点 $\theta_*$。上一节分解式的末两个因子递增，且最后一个严格递增，故 $\theta_*>2/3$。
+
+当 $\varepsilon$ 趋于零时，$k=\theta\varepsilon/4+O(\varepsilon^2)$。代入分解式得到
+
+$$
+\frac{4G}{\varepsilon^3}
+=\theta^2(1-\theta)\left[1+\left(-\frac94+\frac{21\theta}{16}\right)\varepsilon
++O(\varepsilon^2)\right].
+$$
+
+隐式方程给出的 $k$ 在 $\varepsilon=0$ 附近解析，展开式可对 $\theta$ 求导。令 $f(\theta)=\theta^2(1-\theta)$，则 $f'(2/3)=0$、$f''(2/3)=-2$。驻点方程的一阶修正为 $-f(2/3)(21/16)/f''(2/3)=7/72$。在 $\theta=2/3$ 处，分解式中去除 $\theta^2(1-\theta)\varepsilon^3/4$ 后的三个因子，其一次系数依次为 $-9/4,1/8,3/4$，二次系数依次为 $-27/16,-155/256,-3/64$。相乘得到二次系数 $-1079/256$，驻点的移动再加上 $49/768$。因此
+
+$$
+\begin{aligned}
+\theta_*&=\frac23+\frac7{72}\varepsilon+O(\varepsilon^2),\\
+G_*&=\frac{\varepsilon^3}{27}
+\left(1-\frac{11}{8}\varepsilon-\frac{797}{192}\varepsilon^2+O(\varepsilon^3)\right).
+\end{aligned}
+$$
+
+例如 $\varepsilon=1/20$ 时，用有理数二分法求导数的零点，得到 $\theta_*\approx0.6711469695$、$G_*\approx0.000004262126$。取 $b=1/2$、$u_0=h$，在此处校准第三次读数，两个支撑点均在内部的极值谱与保留端点的谱，其上节热迹组合除以 $S(h)$ 后相差 $G_*/32\approx0.0000001331914$。这些数值依赖三次校准与固定的正权谱模型。
+
 ### 可由七次热迹读数检验的精确情形
 
 取 $g=x^2$、$H_g=(x-b)(1-x)$，任取正仿射函数 $W$，令 $f=-H_g^3/W^2$。由于 $E_\nu W=W(m)$，对所有 $0\le\delta\le H_g(m)$，精确的锐上界为 $-\delta^3/W(m)^2$。取方程 $H_g=\delta W/W(m)$ 的两个根，并由均值确定权重，即可取等。根分居 $m$ 两侧，重根情形为位于 $m$ 的单点谱。
