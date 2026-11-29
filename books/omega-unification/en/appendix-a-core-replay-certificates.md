@@ -273,6 +273,23 @@ The mass spectrum at any nonzero background already determines $|C|^2$. For two 
 
 For four intermediates with unit edge moduli, take the two phase vectors $(1,-1,\mathrm i,-\mathrm i)$ and $(1,-1,(3+4\mathrm i)/5,-(3+4\mathrm i)/5)$. Both give $C=0$, so all mass and threshold spectra agree. The four cross-pair Gram entries vanish for the first vector and equal $\pm3/5$ for the second. No relabelling of the intermediate fields identifies the two Gram matrices.
 
+**Identifying multiple intermediate groups from mass spectra.** Divide the $n$ intermediate fields into $k$ groups with common bare squared mass and slope within each group. Let $m_i$ be the multiplicity of group $i$, write $q_i=z-d_i-Xs_i$, and set $C_i=\sum_{j\in i}w_j$. Suppose no three of the homogeneous lines $z-s_iX-d_it=0$ meet at a point. The mass spectra at any $\max(1,k-1)$ distinct nonzero backgrounds where the group diagonal values are distinct then determine the real Gram matrix $G_{ij}=\Re(C_i\bar C_j)$ of the group sums.
+
+Let $L_i$ be the hub coupling block for group $i$. The edge moduli give the diagonal entries $A_i,B_i$ of its row Gram matrix, and the off-diagonal entry is $C_i$. The Schur complement of all intermediate blocks gives
+$$
+\frac{\det(zI-M)}{\prod_i q_i^{m_i}}
+=\left(z_a-X^2\sum_i\frac{A_i}{q_i}\right)
+ \left(z_b-X^2\sum_i\frac{B_i}{q_i}\right)
+ -X^4\left(\sum_i\frac{C_i}{q_i}\right)\left(\sum_i\frac{\bar C_i}{q_i}\right).
+$$
+At any sampled background, subtract the normalized characteristic polynomial from the fixed part and divide by $X^4$. The coefficients of the double poles give $G_{ii}$. Remove those terms and multiply by $\prod_iq_i$ to get
+$$
+F(z,X)=2\sum_{i<j}G_{ij}\prod_{\ell\ne i,j}q_\ell .
+$$
+This bivariate polynomial has total degree at most $k-2$. For $k\ge2$, interpolate each coefficient from the $k-1$ background slices. Homogenize $F$ to degree $k-2$ and evaluate it at the intersection of homogeneous lines $i,j$. Every other summand contains a zero factor, and the product in the surviving summand is nonzero. The value therefore gives $G_{ij}$. The homogeneous intersection also covers a parallel pair of affine lines, provided no third line meets them at that point.
+
+A real Gram matrix determines the group sums up to common phase or complex conjugation. After applying the corresponding hub phases and possible conjugation, the row Gram matrices agree group by group. Unitary maps on the groups preserve the bare masses and slopes and simultaneously match $P$ and $M(X)$. The measured mass spectra thus determine the two-particle densities at all positive-definite backgrounds. Labelled Gram entries within a group can still have the degeneracy exhibited above.
+
 ## Four-point certificates for near-minimizing cutoff measures {#sec-ou-appa-cutoff-contact}
 
 The four-point certificate also constrains measures whose total variation approaches the infimum. **Hand derivation.** Keep the five moments fixed. Write $\mu_*$ for the closed-interval minimizer, $T_0$ for its total variation, $S$ for the four contact points, and $F_0$ for the dual function. Let $\varepsilon=\|\mu\|_{\mathrm{TV}}-T_0$ and $d(x)=\operatorname{dist}(x,S)$. If the interior contacts have nonzero quadratic curvature and the endpoint gaps grow linearly inward, Taylor expansion near the contacts and strict separation on the rest of the compact interval give $1-|F_0(x)|\ge\kappa d(x)^2$ for some $\kappa>0$. The two measures have the same five moments, so $\int F_0\,d\mu=T_0$ and
