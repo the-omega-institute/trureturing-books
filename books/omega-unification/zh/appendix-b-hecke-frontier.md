@@ -614,6 +614,52 @@ $$
 
 这给出带明确余项条件的逐零点检测，还没有给出按重数的零密度界。积分条件、最大部分和到积分矩的转换及多重零点的计数，都必须由后续分析证明；不能把一次点值下界当成每重零点各贡献一次的积分下界。
 
+**平方类能量怎样控制整个检测窗口？** 下面以手工推导（`ARGUED`）完成这些计数步骤，使用上面引用的 Heath–Brown 大筛。固定 $1/2<\sigma<1$、$T\ge1$ 与 $1\le D<N<X^2$。在壳层 $V<n\le\min\{2V,N\}$ 上置
+
+$$
+c_{\lambda,n}=h_D(n)\lambda^{\mathrm{prim}}(n)n^{-\sigma}e^{-n/y},\qquad
+|c_{\lambda,n}|\ll_\varepsilon V^{-\sigma+\varepsilon}.
+$$
+
+最后一界由 $|h_D(n)|\le\tau_4(n)\ll_\varepsilon n^\varepsilon$ 得到，与 $D,y,r$ 无关。对壳层内任一区间 $J$，把系数限制到 $J$，记相应平方类和为 $B_{\lambda,d,J}$。保留同一平方类内的全部交叉项，直接数平方因子给出
+
+$$
+\begin{aligned}
+|B_{\lambda,d,J}(t)|
+ &\le\sum_{\substack{dm^2\in J}}|c_{\lambda,dm^2}|
+ \ll_\varepsilon V^{-\sigma+\varepsilon}\sqrt{V/d},\\
+\sum_{\substack{d\le2V\text{ squarefree}\\(d,10)=1}}
+ |\widehat B_{\lambda,d,J}(t)|^2
+ &\le4\sum_{\substack{d\le2V\text{ squarefree}}}|B_{\lambda,d,J}(t)|^2
+ \ll_\varepsilon V^{1-2\sigma+\varepsilon}.
+\end{aligned}
+$$
+
+这里把约数界中的任意小指数重新命名，吸收了 $\sum_{d\le2V}1/d\ll\log(2V)$。将系数换成 $c_{\lambda,n}\log n$ 时只多出对数因子。更关键的是，对壳层的任一不交区间划分，第二行左边再对各区间求和仍有同样的界：每个 $dm^2$ 只属于一个区间，且各区间绝对值和的平方之和至多为全壳层绝对值和的平方。不能先给每个区间同一个上界，再乘以区间个数。
+
+这同时处理了两个最大值。二分壳层，任一前缀可写成每层至多一个区间之并；Cauchy 不等式只付出 $O(\log(2V))$。对每个区间的多项式 $F$，微积分基本定理与 Cauchy 不等式给出
+
+$$
+\sup_{|t|\le T}|F(t)|^2
+ \le2\int_{-T-1}^{T+1}\bigl(|F(t)|^2+|F'(t)|^2\bigr)\,dt.
+$$
+
+例如在 $[t,t+1]$ 上积分 $F(t)=F(s)-\int_t^s F'(v)\,dv$ 即得此式。对 $F$ 和 $F'$ 分别应用大筛，并用不交划分的能量界对每层求和，再将壳层 $V=D,2D,4D,\ldots<N$ 合并，只损失可吸收到 $\varepsilon$ 中的对数因子。因此
+
+$$
+\begin{aligned}
+\mathcal A_X(\sigma,T;D,N)
+ &:=\sum_{r\in\mathcal R_X}\sum_{\lambda\in\mathcal X_5}
+ \sup_{\substack{D\le v\le N\\|t|\le T}}|Q_{r,\lambda}(v,t)|^2\\
+ &\ll_{\sigma,T,\varepsilon}(XN)^\varepsilon
+ \sum_{V=D,2D,\ldots<N}(X+V)V^{1-2\sigma}\\
+ &\ll_{\sigma,T,\varepsilon}(XN)^\varepsilon
+ \bigl(XD^{1-2\sigma}+N^{2-2\sigma}\bigr).
+\end{aligned}
+$$
+
+最后一步分别对递减的 $V^{1-2\sigma}$ 与递增的 $V^{2-2\sigma}$ 求几何和；这就是不能把全部壳层都付成 $X+N$ 的原因。本估计控制有限高度上的最大检测值，不把单个零点下界按重数重复累加。
+
 **有限高度的选择需要什么计数界？** 固定 $1/2<\sigma<1$、$T\ge1$ 与 $X\ge2$，令
 
 $$
@@ -636,21 +682,40 @@ Z(X;\sigma,T)&=o_{\sigma,T}(X/\log X).
 \end{aligned}
 $$
 
-第一行保证至少有一枚 $r$ 同时使全部四个函数在指定区域无零点；第二行若获建立，则所有充分大 $X$ 都能如此选择。例如，对每个先固定的 $\sigma,T$，若有 $\delta(\sigma)>0$ 与 $C_{\sigma,T}$ 使 $Z\le C_{\sigma,T}X^{1-\delta(\sigma)}$，就足够；这里并未建立这样的二面体零密度估计。不能只说坏素数为 $o(X)$，因为候选素数本身也只有约 $X/\log X$ 枚。也不能混淆参数：在此族导子上限 $Y=2300X^2$ 下，形如 $O_{\sigma,T}(Y^\theta)$ 的界只有 $\theta<1/2$ 才自动给出所需节省；$\theta=1/2$ 还须另有足够的对数节省。
+第一行保证至少有一枚 $r$ 同时使全部四个函数在指定区域无零点；下面在 $\sigma>2/3$ 建立第二行。不能只说坏素数为 $o(X)$，因为候选素数本身也只有约 $X/\log X$ 枚。也不能混淆参数：在此族导子上限 $Y=2300X^2$ 下，形如 $O_{\sigma,T}(Y^\theta)$ 的界只有 $\theta<1/2$ 才自动给出所需节省；$\theta=1/2$ 还须另有足够的对数节省。
 
-上述大筛矩与这个计数之间还须有零点检测论证。具体地，若能构造有限组多项式 $P_{r,\lambda,j}$、非负权 $h_j$ 与非负误差 $E_{r,\lambda}$，系数可依赖 $X,\sigma,T$ 但不依赖 $r$，并证明
+从检测到计数仍是手工推导（`ARGUED`）。记 $B_X(\sigma,T)$ 为至少一个 $L_{r,\lambda}$ 在指定区域有零点的 $r$ 的个数。当积分与尾项的统一预算各不超过 $1/8$ 时，每个这样的 $r$ 对 $\mathcal A_X$ 至少贡献 $1/16$，所以 $B_X\le16\mathcal A_X$。重数可另用 Jensen 公式处理：以 $2$ 为圆心，取内半径 $R=T+3$、外半径 $2R$。Euler 乘积给出 $|L_{r,\lambda}(2)|\ge\zeta(2)^{-2}$；函数方程、凸性界及固定圆盘内的多项式增长给出外圆上 $\log|L_{r,\lambda}(s)|\ll_T\log X$。内圆包含所需矩形，Jensen 公式于是给出 $N_{r,\lambda}(\sigma,T)\ll_T\log X$，包括全部解析重数。因此
 
 $$
 \begin{aligned}
-N_{r,\lambda}(\sigma,T)
- &\le\sum_j h_j\int_{-U_j}^{U_j}|P_{r,\lambda,j}(t)|^2\,dt
-       +E_{r,\lambda},\\
-Z(X;\sigma,T)&\le\sum_j h_j\mathcal M_X(U_j;N_j)
-                       +\sum_{r,\lambda}E_{r,\lambda}.
+Z(X;\sigma,T)&\ll_T B_X(\sigma,T)\log X\\
+ &\ll_{\sigma,T,\varepsilon}(XN)^\varepsilon
+ \bigl(XD^{1-2\sigma}+N^{2-2\sigma}\bigr).
 \end{aligned}
 $$
 
-则把每个矩的大筛上界连同全部误差控制为 $o_{\sigma,T}(X/\log X)$ 即足以选择；使用前面的系数合并还须逐个满足 $N_j<X^2$。第一行必须覆盖计重数的全部指定零点，积分范围 $U_j$ 也须由检测论证确定。$|a_n|\le\tau(n)$ 与经典大筛本身并不构造这种检测器、控制截断误差或给出所需的小量；这些仍是二面体零密度路线的新解析输入。
+这里再次重新命名任意小的 $\varepsilon$ 以吸收 $\log X$。具体选择长度时，取 $D=\lfloor X^a\rfloor$、$y=X^b$ 与上述尾项预算所需的 $N\asymp X^b\log X$。沿 $\operatorname{Re}w=u-\beta$、$0<u\le1/2$ 的凸性估计为 $|I|\ll X^{(1-u)(1+a)-b(\sigma-u)+\varepsilon}\log X$：其中 $L(u+it)$ 贡献 $X^{1-u+\varepsilon}$，$M(u+it;D)$ 贡献 $D^{1-u}(1+\log D)$，Gamma 衰减在固定高度积分后给出有界常数。因此积分趋零与矩的严格幂节省要求
+
+$$
+0<a<b<2,\qquad
+(1-u)(1+a)<b(\sigma-u),\qquad
+b(2-2\sigma)<1.
+$$
+
+固定 $\sigma=2/3+\delta$、$0<\delta<1/3$，可同时满足这些要求的显式选择是
+
+$$
+\begin{aligned}
+u=a&=\delta/4,\qquad b=3/2,\\
+(1-u)(1+a)-b(\sigma-u)&=-9\delta/8-\delta^2/16<0,\\
+b(2-2\sigma)&=1-3\delta,\\
+\kappa&=\delta(2\sigma-1)/8>0,\\
+Z(X;\sigma,T)&\ll_{\sigma,T}X^{1-\kappa}
+ =o_{\sigma,T}(X/\log X).
+\end{aligned}
+$$
+
+先取足够小的 $\varepsilon$，再取足够大的 $X$，便同时保证积分、尾项预算和 $N<X^2$；第一项的幂节省为 $a(2\sigma-1)=2\kappa$，第二项的幂节省为 $3\delta>2\kappa$。故在每个固定 $\sigma>2/3$、$T$，全体四扭曲可同时避开该矩形的零点。反过来，本组估计的参数窗要求 $b>(1-u)/(\sigma-u)>1/\sigma$ 及 $b<1/[2(1-\sigma)]$，只能在 $\sigma>2/3$ 兼容。这个阈值限制的是这组估计；它不证明更靠近临界线时选择不可能，也不提供全高度一致性。$1/2<\sigma\le2/3$ 的选择以及同一参数的素数误差控制仍未补齐。
 
 量词是先固定半带与高度，再选 $X,r$。给定假想零点 $s_0=\beta+i\gamma$、$1/2<\beta<1$，取 $1/2<\sigma\le\beta$、$T\ge\max\{1,|\gamma|\}$；若上述选择条件成立，则 $M_r(s_0)=\sum_\lambda m_{r,\lambda}(s_0)=0$，而 $L(s_0,\rho)=0$ 给出 $M_0(s_0)\ge1$。同样的角色平均于是给出
 
@@ -661,6 +726,6 @@ $$
  =-\frac{M_0(s_0)}4\ne0.
 $$
 
-这说明怎样解除抵消，还没有排除零点：仍须对同一枚选中的 $r$ 建立使该差在 $\operatorname{Re}s>1/2$ 全纯的素数误差界，例如 $\Delta_r(x)=O_r(\sqrt{x}\log^2x)$，其中 $\Delta_r$ 由 $\Delta_7$ 的定义将 $\rho_7$ 换成 $\rho_r$ 得到。固定 $\sigma,T$ 的选择不要求一枚 $r$ 处理所有高度，也不给出 $\sigma\downarrow1/2$ 时的统一常数或有效最小 $r$。[@thm-ou-appb-twist-polar-bridge] 提供的是 Dirichlet 族的选择；将上述二面体计数与同一参数的算术误差控制补齐，才构成这里所需的推广。
+这说明怎样解除抵消，还没有排除零点：仍须对同一枚选中的 $r$ 建立使该差在 $\operatorname{Re}s>1/2$ 全纯的素数误差界，例如 $\Delta_r(x)=O_r(\sqrt{x}\log^2x)$，其中 $\Delta_r$ 由 $\Delta_7$ 的定义将 $\rho_7$ 换成 $\rho_r$ 得到。上述密度界已在 $\sigma>2/3$ 给出选择；$1/2<\sigma\le2/3$ 仍需更强估计。固定 $\sigma,T$ 的选择不要求一枚 $r$ 处理所有高度，也不给出 $\sigma\downarrow1/2$ 时的统一常数或有效最小 $r$。[@thm-ou-appb-twist-polar-bridge] 提供的是 Dirichlet 族的选择；这里的二面体推广仍缺完整半带的选择及同一参数的算术误差控制，不证明 Hecke、Dedekind 或 Artin GRH，也不证明零点单重性。
 
 这个例子在三次 Dedekind、虚二次 Hecke、二维二面体 Artin 与权一模形式四种语言中指向同一个尚需零点控制的因子。在开临界带内两因子均全纯，故 $\zeta_F$ 的零点重数等于 $\zeta$ 与 $L_K(s,\psi)$ 的重数之和；已有 Dirichlet GRH 只控制前者。模形式的构造与上述恒等式并未解决这个新因子的 GRH，也不解决一般 Hecke/Dedekind/Artin GRH、零点单重性或独立人类证明问题。

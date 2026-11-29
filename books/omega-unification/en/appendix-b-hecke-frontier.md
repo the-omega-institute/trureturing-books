@@ -614,6 +614,52 @@ Partial summation gives the identity; the nonnegative weights on the right total
 
 This supplies a pointwise zero detector with explicit remainder conditions, rather than a zero-density bound counting multiplicities. The integral condition, the conversion from maximal partial sums to integrated moments, and the counting of multiple zeros all require further analysis. A single pointwise lower bound cannot be counted as a separate integral contribution for every copy of a zero.
 
+**How does square-class energy control the entire detector window?** The following manual derivation (`ARGUED`) completes these counting steps, using the Heath–Brown large sieve cited above. Fix $1/2<\sigma<1$, $T\ge1$, and $1\le D<N<X^2$. On a shell $V<n\le\min\{2V,N\}$, put
+
+$$
+c_{\lambda,n}=h_D(n)\lambda^{\mathrm{prim}}(n)n^{-\sigma}e^{-n/y},\qquad
+|c_{\lambda,n}|\ll_\varepsilon V^{-\sigma+\varepsilon}.
+$$
+
+The last bound follows from $|h_D(n)|\le\tau_4(n)\ll_\varepsilon n^\varepsilon$, independently of $D,y,r$. For any interval $J$ within the shell, restrict the coefficients to $J$ and denote the resulting square-class sums by $B_{\lambda,d,J}$. Retaining all cross terms within each square class, simply count the square factors:
+
+$$
+\begin{aligned}
+|B_{\lambda,d,J}(t)|
+ &\le\sum_{\substack{dm^2\in J}}|c_{\lambda,dm^2}|
+ \ll_\varepsilon V^{-\sigma+\varepsilon}\sqrt{V/d},\\
+\sum_{\substack{d\le2V\text{ squarefree}\\(d,10)=1}}
+ |\widehat B_{\lambda,d,J}(t)|^2
+ &\le4\sum_{\substack{d\le2V\text{ squarefree}}}|B_{\lambda,d,J}(t)|^2
+ \ll_\varepsilon V^{1-2\sigma+\varepsilon}.
+\end{aligned}
+$$
+
+Here the arbitrarily small exponent in the divisor bound has been renamed to absorb $\sum_{d\le2V}1/d\ll\log(2V)$. Replacing the coefficients by $c_{\lambda,n}\log n$ costs only logarithmic factors. Crucially, summing the second line's left side over any disjoint interval partition of the shell preserves the same bound: each $dm^2$ belongs to one interval, and the sum of squared absolute-coefficient sums over the intervals is at most the square of the full shell's absolute-coefficient sum. Bounding each interval separately and then multiplying by their number would lose this property.
+
+This handles both maxima. Bisect the shell; any prefix is a union of at most one interval per level, so Cauchy's inequality costs only $O(\log(2V))$. For each interval polynomial $F$, the fundamental theorem of calculus and Cauchy's inequality give
+
+$$
+\sup_{|t|\le T}|F(t)|^2
+ \le2\int_{-T-1}^{T+1}\bigl(|F(t)|^2+|F'(t)|^2\bigr)\,dt.
+$$
+
+For example, integrate $F(t)=F(s)-\int_t^s F'(v)\,dv$ over $[t,t+1]$. Apply the large sieve separately to $F$ and $F'$, sum each level using the disjoint-partition energy bound, and combine the shells $V=D,2D,4D,\ldots<N$. All remaining logarithmic factors can be absorbed into $\varepsilon$. Thus
+
+$$
+\begin{aligned}
+\mathcal A_X(\sigma,T;D,N)
+ &:=\sum_{r\in\mathcal R_X}\sum_{\lambda\in\mathcal X_5}
+ \sup_{\substack{D\le v\le N\\|t|\le T}}|Q_{r,\lambda}(v,t)|^2\\
+ &\ll_{\sigma,T,\varepsilon}(XN)^\varepsilon
+ \sum_{V=D,2D,\ldots<N}(X+V)V^{1-2\sigma}\\
+ &\ll_{\sigma,T,\varepsilon}(XN)^\varepsilon
+ \bigl(XD^{1-2\sigma}+N^{2-2\sigma}\bigr).
+\end{aligned}
+$$
+
+The last step sums the decreasing powers $V^{1-2\sigma}$ and increasing powers $V^{2-2\sigma}$ separately; paying $X+N$ for every shell would discard that gain. This estimate controls maximal detector values at finite height; it does not count a pointwise lower bound repeatedly according to a zero's multiplicity.
+
 **Which count suffices for selection at finite height?** Fix $1/2<\sigma<1$, $T\ge1$, and $X\ge2$, and set
 
 $$
@@ -636,21 +682,40 @@ Z(X;\sigma,T)&=o_{\sigma,T}(X/\log X).
 \end{aligned}
 $$
 
-The first line ensures that at least one $r$ makes all four functions simultaneously nonzero throughout the specified region. If established, the second line would allow this selection for every sufficiently large $X$. For example, it would suffice to show, for each fixed $\sigma,T$, that $Z\le C_{\sigma,T}X^{1-\delta(\sigma)}$ with $\delta(\sigma)>0$; no such dihedral zero-density estimate is proved here. A bad-prime count of $o(X)$ alone does not suffice, since the candidate primes themselves number only about $X/\log X$. The parameter also matters: with conductor cap $Y=2300X^2$ for this family, a bound $O_{\sigma,T}(Y^\theta)$ automatically supplies the needed saving only for $\theta<1/2$; at $\theta=1/2$, a sufficient logarithmic saving is still required.
+The first line ensures that at least one $r$ makes all four functions simultaneously nonzero throughout the specified region; the second line is established below for $\sigma>2/3$. A bad-prime count of $o(X)$ alone does not suffice, since the candidate primes themselves number only about $X/\log X$. The parameter also matters: with conductor cap $Y=2300X^2$ for this family, a bound $O_{\sigma,T}(Y^\theta)$ automatically supplies the needed saving only for $\theta<1/2$; at $\theta=1/2$, a sufficient logarithmic saving is still required.
 
-A zero-detection argument must still connect the large-sieve moment to this count. Specifically, suppose one constructs finitely many polynomials $P_{r,\lambda,j}$, nonnegative weights $h_j$, and nonnegative errors $E_{r,\lambda}$, with coefficients allowed to depend on $X,\sigma,T$ but independent of $r$, and proves
+Passing from detection to counting remains a manual derivation (`ARGUED`). Let $B_X(\sigma,T)$ count the auxiliary primes $r$ for which at least one $L_{r,\lambda}$ has a zero in the specified region. Once the uniform integral and tail budgets are each at most $1/8$, every such $r$ contributes at least $1/16$ to $\mathcal A_X$, so $B_X\le16\mathcal A_X$. Handle multiplicities separately with Jensen's formula: center the disks at $2$, with inner radius $R=T+3$ and outer radius $2R$. The Euler product gives $|L_{r,\lambda}(2)|\ge\zeta(2)^{-2}$; the functional equation, convexity, and polynomial growth on a fixed disk give $\log|L_{r,\lambda}(s)|\ll_T\log X$ on the outer circle. The inner disk contains the required rectangle, so Jensen's formula gives $N_{r,\lambda}(\sigma,T)\ll_T\log X$, including all analytic multiplicities. Consequently,
 
 $$
 \begin{aligned}
-N_{r,\lambda}(\sigma,T)
- &\le\sum_j h_j\int_{-U_j}^{U_j}|P_{r,\lambda,j}(t)|^2\,dt
-       +E_{r,\lambda},\\
-Z(X;\sigma,T)&\le\sum_j h_j\mathcal M_X(U_j;N_j)
-                       +\sum_{r,\lambda}E_{r,\lambda}.
+Z(X;\sigma,T)&\ll_T B_X(\sigma,T)\log X\\
+ &\ll_{\sigma,T,\varepsilon}(XN)^\varepsilon
+ \bigl(XD^{1-2\sigma}+N^{2-2\sigma}\bigr).
 \end{aligned}
 $$
 
-Bounding the sum of the large-sieve upper bounds for these weighted moments and all errors by $o_{\sigma,T}(X/\log X)$ would then suffice for selection; using the coefficient grouping above also requires $N_j<X^2$ for every $j$. The first line must cover all specified zeros with multiplicities, and the detector argument must determine the integration ranges $U_j$. Neither $|a_n|\le\tau(n)$ nor the classical large sieve constructs these detectors, controls truncation errors, or supplies the required saving; these remain new analytic inputs for the dihedral zero-density route.
+The arbitrarily small $\varepsilon$ is again renamed to absorb $\log X$. To choose lengths, take $D=\lfloor X^a\rfloor$, $y=X^b$, and $N\asymp X^b\log X$ from the tail budget above. On $\operatorname{Re}w=u-\beta$, $0<u\le1/2$, convexity gives $|I|\ll X^{(1-u)(1+a)-b(\sigma-u)+\varepsilon}\log X$: $L(u+it)$ contributes $X^{1-u+\varepsilon}$, $M(u+it;D)$ contributes $D^{1-u}(1+\log D)$, and Gamma decay leaves a bounded constant after integration at fixed height. Thus decay of the integral and a strict power saving in the moment require
+
+$$
+0<a<b<2,\qquad
+(1-u)(1+a)<b(\sigma-u),\qquad
+b(2-2\sigma)<1.
+$$
+
+Fix $\sigma=2/3+\delta$, with $0<\delta<1/3$. One explicit simultaneous choice is
+
+$$
+\begin{aligned}
+u=a&=\delta/4,\qquad b=3/2,\\
+(1-u)(1+a)-b(\sigma-u)&=-9\delta/8-\delta^2/16<0,\\
+b(2-2\sigma)&=1-3\delta,\\
+\kappa&=\delta(2\sigma-1)/8>0,\\
+Z(X;\sigma,T)&\ll_{\sigma,T}X^{1-\kappa}
+ =o_{\sigma,T}(X/\log X).
+\end{aligned}
+$$
+
+First choose sufficiently small $\varepsilon$, then sufficiently large $X$, to meet the integral and tail budgets and $N<X^2$. The first moment term saves $a(2\sigma-1)=2\kappa$ in its exponent, and the second saves $3\delta>2\kappa$. Thus for each fixed $\sigma>2/3,T$, all four twists can simultaneously avoid zeros in the rectangle. Conversely, the parameter window for these estimates requires $b>(1-u)/(\sigma-u)>1/\sigma$ and $b<1/[2(1-\sigma)]$, compatible only when $\sigma>2/3$. This threshold limits these estimates; it proves no impossibility of selection closer to the critical line and supplies no uniformity over all heights. Selection for $1/2<\sigma\le2/3$ and prime-error control for the same parameter remain unproved here.
 
 The quantifiers fix the strip and height before choosing $X,r$. Given a hypothetical zero $s_0=\beta+i\gamma$ with $1/2<\beta<1$, choose $1/2<\sigma\le\beta$ and $T\ge\max\{1,|\gamma|\}$. If the selection condition holds, then $M_r(s_0)=\sum_\lambda m_{r,\lambda}(s_0)=0$, while $L(s_0,\rho)=0$ gives $M_0(s_0)\ge1$. The same character average consequently yields
 
@@ -661,6 +726,6 @@ $$
  =-\frac{M_0(s_0)}4\ne0.
 $$
 
-This explains how to prevent cancellation; it does not yet exclude the zero. For the same selected $r$, one must still prove a prime-error bound making the difference holomorphic in $\operatorname{Re}s>1/2$, such as $\Delta_r(x)=O_r(\sqrt{x}\log^2x)$, where $\Delta_r$ replaces $\rho_7$ by $\rho_r$ in the definition of $\Delta_7$. Selection for fixed $\sigma,T$ requires no single $r$ to handle all heights, and supplies neither uniform constants as $\sigma\downarrow1/2$ nor an effective least $r$. The selector in [@thm-ou-appb-twist-polar-bridge] concerns the Dirichlet family; the extension here needs the dihedral count and arithmetic error control for the same parameter.
+This explains how to prevent cancellation; it does not yet exclude the zero. For the same selected $r$, one must still prove a prime-error bound making the difference holomorphic in $\operatorname{Re}s>1/2$, such as $\Delta_r(x)=O_r(\sqrt{x}\log^2x)$, where $\Delta_r$ replaces $\rho_7$ by $\rho_r$ in the definition of $\Delta_7$. The density bound above supplies selection for $\sigma>2/3$; the range $1/2<\sigma\le2/3$ still needs stronger estimates. Selection for fixed $\sigma,T$ requires no single $r$ to handle all heights, and supplies neither uniform constants as $\sigma\downarrow1/2$ nor an effective least $r$. The selector in [@thm-ou-appb-twist-polar-bridge] concerns the Dirichlet family; the dihedral extension still lacks selection throughout the full half-strip and arithmetic error control for the same parameter. General Hecke, Dedekind, and Artin GRH and simplicity of zeros remain open.
 
 This example identifies the same factor requiring new zero control in four languages: cubic Dedekind, imaginary-quadratic Hecke, two-dimensional dihedral Artin, and weight-one modular forms. Both factors are holomorphic in the open critical strip, so zero multiplicities of $\zeta_F$ are the sum of those of $\zeta$ and $L_K(s,\psi)$; the established Dirichlet GRH controls the former. Constructing the modular form and proving these identities do not resolve GRH for the new factor, general Hecke/Dedekind/Artin GRH, simplicity of zeros, or the independent human-proof problem.
