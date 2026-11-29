@@ -369,6 +369,54 @@ For example, the prescribed quaternions $(1,1,1,5)/2$ and $(2,1,1,1)$ give $a=1,
 :::
 
 
+::: {.example #ex-ch11-three-adic-unit-square-pairs title="Unit anchors and the limits of finite three-adic precision"}
+**Hand derivation.** On the quaternion sphere of squared norm $7$, write $x=4w^2=28\kappa$ and extend the five Haar moments to $\mathbb Q_3$. For distinct square units $a,b$, let $R(u,v,z)$ be the ratio of $L(X(X-u)(X-v)(X-z))$ to $L((X-u)(X-v)(X-z))$. Check the weight at $b$ in $\{R(a,a,b),a,b,c,d\}$ and the weight at $a$ in $\{R(a,a,c),a,b,c,d\}$. Each support must have five distinct nodes. We can solve for the only square pair $c,d$ that could make both weights zero and determine when a repeated node leaves a weight undefined.
+
+Put $Y=X/7-1$ and write $\alpha,\beta,\gamma,\eta$ for the transformed $a,b,c,d$. Then $L(1),\ldots,L(Y^4)=(1,0,1,1,3)$, with $\alpha,\beta\in3\mathbb Z_3$. Set $A=Y-\alpha$, $B=Y-\beta$, and $C=Y-\gamma$, and put
+
+$$
+\begin{aligned}
+(E,N)&=(L(A^2B),L(YA^2B)),&
+(F,M)&=(L(A^2C),L(YA^2C)),\\
+(V,W)&=(L((EY-N)AC),L(Y(EY-N)AC)),&
+(J,K)&=(L((FY-M)BC),L(Y(FY-M)BC)).
+\end{aligned}
+$$
+
+The transformed forced nodes are $r=N/E$ and $s=M/F$. Each Lagrange numerator is the Haar mean of the quartic obtained by deleting the node under test. Clearing denominators gives $W-\eta V=K-\eta J=0$, so $P(\gamma)=VK-JW=0$. Setting $\alpha=\beta=0$ gives $P=-2\gamma(\gamma-2)(\gamma+1)$. The cubic therefore has a unit leading coefficient. Its roots are integral and can reduce only to $0$ or $-1$ modulo three.
+
+For $\gamma=-1+3h$, substituting the five moments gives $V\equiv2\pmod3$ and $W+V\equiv3(h-1)\pmod9$. Thus $c=7(1+\gamma)$ has valuation one if $h\not\equiv0\pmod3$, and $d=7(W+V)/V$ has valuation one if $h\not\equiv1\pmod3$. At least one of the two values is a nonsquare in $\mathbb Q_3$. In the other branch the root $\gamma\equiv0\pmod3$ is simple and Hensel's lemma lifts it uniquely. At this root $E,F,V,J$ are all one modulo three. Taking $\eta=W/V$ solves both equations. Since $\gamma,\eta,r,s$ all belong to $3\mathbb Z_3$, each original node $x$ is one modulo three. It has a quaternion realization $(w,1,1,\sqrt{5-w^2})$ with $w=\sqrt{x}/2$.
+
+Let $\delta=\beta-\alpha$, and write $\alpha=3u,\ \delta=3v$. Substituting $\gamma=\alpha+\delta T$ makes $P$ divisible by $\delta$ because $P(\alpha)$ vanishes when $\delta=0$. Expanding the moments gives $P/\delta\equiv T+1\pmod3$. Write the unique root as $T=2+3z$. Expanding one digit further gives
+
+$$
+P/\delta\equiv3(v+z),\qquad
+(W-\gamma V)/\delta\equiv3(v+z+2)\pmod9.
+$$
+
+Hence the four differences $\gamma-\alpha$, $\gamma-\beta$, $\eta-\alpha$, and $\eta-\beta$ have valuation $v_3(\delta)$, while $v_3(\eta-\gamma)=v_3(\delta)+1$. These four nodes are distinct.
+
+It remains to test the forced nodes. Evaluate the first deleted quartic at $\eta=s$ and subtract $L(A^2C(Y-s))=0$. This gives $\eta-s=(\alpha-r)L(AC(Y-s))/L((Y-r)AC)$. Both cubic means are units, so $s=\eta$ exactly when $r=\alpha$. Subtracting the two deleted quartic means gives $(\alpha-s)L(BC(Y-\eta))+(r-\beta)L(AC(Y-\eta))=0$, so $s=\alpha$ exactly when $r=\beta$. Finally, writing $\alpha=3u$ and $\beta=3b_0$ gives the residues modulo three
+
+$$
+\gamma/3\equiv\eta/3\equiv-u-b_0,\qquad
+r/3\equiv1+u-b_0,\qquad s/3\equiv1+2u+b_0.
+$$
+
+Both weights are defined and zero exactly when all equalities in the corresponding row fail. The symbol $\varnothing$ means the residues already exclude every coincidence.
+
+| $(u,b_0)\bmod3$ | Equalities still to exclude |
+| :--- | :--- |
+| $(0,0),(2,2)$ | $\varnothing$ |
+| $(0,1),(2,1)$ | $r=\alpha,\ s=\gamma$ |
+| $(0,2),(2,0)$ | $r=\beta$ |
+| $(1,0),(1,2)$ | $r=\gamma,\ r=\eta,\ s=\beta$ |
+| $(1,1)$ | $r=\alpha,\ r=\beta,\ r=\gamma,\ r=\eta,\ s=\beta,\ s=\gamma$ |
+
+No fixed three-adic precision can decide this for every pair of anchors. At $\alpha=0,\beta=3$, the value $r=(3-\beta)/(1-\beta)=0$ duplicates an anchor. Here $\gamma\equiv24$ and $s=\eta\equiv15\pmod{27}$. Replacing $\beta$ by $3+3^k$ for $k\ge3$ preserves the $\gamma$ and $s$ residues modulo twenty-seven by simple-root lifting, and gives $r\ne0$. The table then gives distinct supports with both weights zero. Taking $k$ arbitrarily large supplies pairs of three-adic anchors that agree to any specified precision and give different answers.
+:::
+
+
 ## 11.4 Interactive Laboratory and the Threshold of Algebraic Extensions {#sec-ch11-interactive-haar-lab}
 
 In the interactive workbench card below, slide the amber fidelity level $\kappa$ on the purple three-sphere, and open the drawer controls to vary monomial exponents $(a, b, c, d)$ and character pairs $(\chi_i, \chi_j)$, checking the $\pi$-free factorial ratio $H(a, b, c, d)$, the Catalan recurrence $\mathbb{E}[\kappa^{k + 1}] = \frac{2k + 1}{2(k + 2)}\mathbb{E}[\kappa^k]$ of [@thm-ch11-haar-kappa-moment-succ], and the $3 \times 3$ identity Gram slice of [@thm-ch11-peter-weyl-chi012-orthonormal] and [@thm-ch11-all-degree-peter-weyl-orthonormal].

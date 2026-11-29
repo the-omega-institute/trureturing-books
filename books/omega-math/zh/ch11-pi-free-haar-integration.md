@@ -369,6 +369,54 @@ $$
 :::
 
 
+::: {.example #ex-ch11-three-adic-unit-square-pairs title="三进单位处的零权重判据与有限同余的局限"}
+**手算推导。** 在平方范数为 $7$ 的四元数球面上取 $x=4w^2=28\kappa$。把这五个 Haar 矩延拓到 $\mathbb Q_3$。对互异的单位平方 $a,b$，记 $R(u,v,z)$ 为 $L(X(X-u)(X-v)(X-z))$ 除以 $L((X-u)(X-v)(X-z))$。考察节点集 $\{R(a,a,b),a,b,c,d\}$ 上 $b$ 的权重，以及 $\{R(a,a,c),a,b,c,d\}$ 上 $a$ 的权重。每组节点都须两两互异。下面求出唯一可能使两个权重同时为零的平方对 $c,d$，并判定何时强制节点使权重失去定义。
+
+令 $Y=X/7-1$，把 $a,b,c,d$ 依次换算为 $\alpha,\beta,\gamma,\eta$。此时 $L(1),\ldots,L(Y^4)=(1,0,1,1,3)$，且 $\alpha,\beta\in3\mathbb Z_3$。取 $A=Y-\alpha$、$B=Y-\beta$、$C=Y-\gamma$，并写
+
+$$
+\begin{aligned}
+(E,N)&=(L(A^2B),L(YA^2B)),&
+(F,M)&=(L(A^2C),L(YA^2C)),\\
+(V,W)&=(L((EY-N)AC),L(Y(EY-N)AC)),&
+(J,K)&=(L((FY-M)BC),L(Y(FY-M)BC)).
+\end{aligned}
+$$
+
+两个强制节点在新坐标下为 $r=N/E$、$s=M/F$。拉格朗日权重的分子由删点后的四次式给出。清分母可得 $W-\eta V=K-\eta J=0$，从而 $P(\gamma)=VK-JW=0$。把 $\alpha,\beta$ 置零，得 $P=-2\gamma(\gamma-2)(\gamma+1)$。所以这个三次式的首项系数是单位。根必为整数，模三只能为 $0$ 或 $-1$。
+
+若 $\gamma=-1+3h$，直接代入五个矩可得 $V\equiv2\pmod3$ 和 $W+V\equiv3(h-1)\pmod9$。于是 $c=7(1+\gamma)$ 在 $h\not\equiv0\pmod3$ 时的赋值为一，而 $d=7(W+V)/V$ 在 $h\not\equiv1\pmod3$ 时的赋值为一。两个值中至少有一个在 $\mathbb Q_3$ 中不是平方。另一分支的根 $\gamma\equiv0\pmod3$ 为单根，由亨泽尔引理唯一提升。在这个根处，$E,F,V,J$ 都模三等于一。取 $\eta=W/V$ 即满足两个方程。$\gamma,\eta,r,s$ 都在 $3\mathbb Z_3$ 中。因此原坐标中的每个值 $x$ 都模三等于一，且有四元数实现 $(w,1,1,\sqrt{5-w^2})$，其中 $w=\sqrt{x}/2$。
+
+设 $\delta=\beta-\alpha$，写 $\alpha=3u,\ \delta=3v$。由于 $P(\alpha)$ 在 $\delta=0$ 时为零，代入 $\gamma=\alpha+\delta T$ 后可把 $P$ 除以 $\delta$。矩展开给出 $P/\delta\equiv T+1\pmod3$。把唯一根写成 $T=2+3z$，再展开一位得
+
+$$
+P/\delta\equiv3(v+z),\qquad
+(W-\gamma V)/\delta\equiv3(v+z+2)\pmod9.
+$$
+
+因此 $\gamma-\alpha$、$\gamma-\beta$、$\eta-\alpha$、$\eta-\beta$ 的赋值都等于 $v_3(\delta)$，而 $v_3(\eta-\gamma)=v_3(\delta)+1$。这四个节点互异。
+
+剩下只需检查强制节点。第一个四次式在 $\eta=s$ 处的值与 $L(A^2C(Y-s))=0$ 相减，得到 $\eta-s=(\alpha-r)L(AC(Y-s))/L((Y-r)AC)$。两个三次式的均值都是单位，故 $s=\eta$ 当且仅当 $r=\alpha$。两个删点四次式相减，则有 $(\alpha-s)L(BC(Y-\eta))+(r-\beta)L(AC(Y-\eta))=0$，故 $s=\alpha$ 当且仅当 $r=\beta$。最后，若 $\alpha=3u$、$\beta=3b_0$，模三有
+
+$$
+\gamma/3\equiv\eta/3\equiv-u-b_0,\qquad
+r/3\equiv1+u-b_0,\qquad s/3\equiv1+2u+b_0.
+$$
+
+表中列出的等号必须全部不成立，才存在所求的两个零权重。$\varnothing$ 表示同余本身已经排除了每一种重合。
+
+| $(u,b_0)\bmod3$ | 仍须排除的等式 |
+| :--- | :--- |
+| $(0,0),(2,2)$ | $\varnothing$ |
+| $(0,1),(2,1)$ | $r=\alpha,\ s=\gamma$ |
+| $(0,2),(2,0)$ | $r=\beta$ |
+| $(1,0),(1,2)$ | $r=\gamma,\ r=\eta,\ s=\beta$ |
+| $(1,1)$ | $r=\alpha,\ r=\beta,\ r=\gamma,\ r=\eta,\ s=\beta,\ s=\gamma$ |
+
+任何固定的三进同余精度都不足以判定所有锚点。取 $\alpha=0,\beta=3$，则 $r=(3-\beta)/(1-\beta)=0$，节点重复。这里 $\gamma\equiv24$、$s=\eta\equiv15\pmod{27}$。把 $\beta$ 换成 $3+3^k$，其中 $k\ge3$，单根提升使 $\gamma$ 和 $s$ 的模二十七余数保持不变，而 $r\ne0$。查表可知两组节点此时均互异，两个权重同时为零。取任意大的 $k$，就得到在任意预设精度下同余、而答案不同的两对三进锚点。
+:::
+
+
 ## 11.4 交互实验台与迈向二次代数扩张的边界 {#sec-ch11-interactive-haar-lab}
 
 在下面这座交互实验卡中，读者可以在紫色三元球面上拖动琥珀色保真度层级 $\kappa$，并在抽屉控件中切换单项式指数 $(a, b, c, d)$ 与特征核对 $(\chi_i, \chi_j)$，实时核对无 $\pi$ 阶乘比 $H(a, b, c, d)$、[@thm-ch11-haar-kappa-moment-succ] 的卡塔兰矩递推律 $\mathbb{E}[\kappa^{k+1}] = \frac{2k+1}{2(k+2)}\mathbb{E}[\kappa^k]$，以及作为 [@thm-ch11-all-degree-peter-weyl-orthonormal] 低阶切片的 [@thm-ch11-peter-weyl-chi012-orthonormal] $3 \times 3$ 单位正交格拉姆表。
