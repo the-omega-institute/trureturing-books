@@ -755,94 +755,15 @@ Constant coefficients turn this distinction into a test on paths with common end
 
 - <a id="mirror-arc-all-bilateral-native-right-turn-reunions"></a> [Which of the 64 bilateral addresses can form a right-angle reunion on $S^3$ when the two trigrams may differ?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-all-bilateral-native-right-turn-reunions)
 
-<a id="mirror-arc-native-suffix-traces-compose"></a>
+- <a id="mirror-arc-native-suffix-traces-compose"></a> [How can two routes with the same endpoint and clock but different final frames be compared after attaching the same gate?](appendix-g-native-population-clock-calibration.md#population-clock-native-suffix-traces-compose)
 
-**How can two routes with the same endpoint and clock but different final frames be compared after attaching the same gate?** `MODEL` Use the final operators $P=T(-j,-j)$ and $Q=T(-i,-i)$ of the [four-tick reunion](#mirror-arc-native-gate-right-turn-clock-reunion), where $T(l,r)x=lx\bar r$. At the single prepared start $-k$, both routes end at $k$. Appending the same laboratory gate $S$ preserves that endpoint equality. A calibrated operator reading uses four preparations. Feed in $1,i,j,k$, measure each output's signed component along the corresponding input axis and sum the four results. This gives the four-dimensional real trace of $SP$ or $SQ$.
+- <a id="mirror-arc-four-tick-reunion-resolution-law"></a> [How many reunions does an instrument report when two endpoints within distance $\epsilon$ count as equal?](appendix-g-native-population-clock-calibration.md#population-clock-four-tick-reunion-resolution-law)
 
-`ARGUED` Quaternion multiplication gives $\operatorname{tr} T(l,r)=4\operatorname{Re}(l)\operatorname{Re}(r)$. Both original traces vanish. After $S=T(u_\sigma,u_\tau)$ the two traces are $\sigma_j\tau_j$ and $\sigma_i\tau_i$, with subscripts indicating the corresponding imaginary-coordinate signs. Among the 64 suffix gates, 32 give equal readings and 16 each give trace differences $+2$ and $-2$. For example, left signs $(+++)$ and right signs $(-++)$ give traces $+1,-1$ respectively. The original equality of conjugacy-class readings can thus be distinguished in a continuation experiment.
+- <a id="mirror-arc-native-reunion-preparation-measure"></a> [How does the frequency of four-tick right-angle reunion change with the preparation of the starting state?](appendix-g-native-population-clock-calibration.md#population-clock-native-reunion-preparation-measure)
 
-For any real linear transport $M$ in four dimensions, 16 such suffixes suffice to reconstruct the entire operator. On each side take the four trigrams $(+++),(+--),(-+-),(--+)$. Their unit quaternions form an orthonormal basis of $\mathbb R^4$. Let $\mathcal S$ comprise the 16 bilateral combinations. The trace formula gives $\operatorname{tr}(S^T S')=4\delta_{SS'}$. Hence
+- <a id="mirror-arc-rational-equal-speed-approach"></a> [When two routes already have identical clocks, can rational starts also equalize the speeds on their two axes?](appendix-g-native-population-clock-calibration.md#population-clock-rational-equal-speed-approach)
 
-$$
-\begin{aligned}
-M&=\tfrac14\sum_{S\in\mathcal S}\operatorname{tr}(SM)S^T,\\
-\sum_{S\in\mathcal S}\big|\operatorname{tr}(S(M-N))\big|^2&=4\|M-N\|_F^2 .
-\end{aligned}
-$$
-
-These readings give a finite calibrated test of interchangeability under all later gates. If the model class includes every four-dimensional real linear operator, it has dimension 16, and fewer than 16 fixed scalar trace readings cannot identify every operator. The exact norm identity gives the error gain of this linear readout in the specified norms.
-
-<a id="mirror-arc-four-tick-reunion-resolution-law"></a>
-
-**How many reunions does an instrument report when two endpoints within distance $\epsilon$ count as equal?** `MODEL` Draw the ordered addresses $A,B$ independently and uniformly in the [four-tick bilateral-gate experiment](#mirror-arc-all-bilateral-native-right-turn-reunions), and measure only the Euclidean chord $D$ between the two endpoints on the unit $S^3$. For each pair the two words begin at the same $q$. Draw a Haar start independently of $(A,B)$ in the continuous preparation and take any one fixed Hurwitz unit for the native preparation. This reading includes every word, including collinear turns and locally stationary legs. With the same relative factors $C_L,C_R$, invariance of quaternion norm under unit multiplication gives
-
-$$
-D=|C_L q-qC_R|=|C_L-qC_Rq^{-1}| .
-$$
-
-`ARGUED` Of the $64^2$ ordered pairs, 256 have both relative factors equal to $1$ and give $D=0$. Another 1536 have one factor $1$ and one unit imaginary factor, giving $D=\sqrt2$. In the remaining 2304 pairs both factors are signed coordinate axes. With a Haar start $q$, the direction $qC_Rq^{-1}$ is uniform on the unit sphere and its dot product $u$ with a fixed $C_L$ is uniform on $[-1,1]$. Thus $D^2=2-2u$ is uniform on $[0,4]$ in this class. The full cumulative distribution for $0\le\epsilon\le2$ is
-
-$$
-\mathbb P(D\le\epsilon)=\frac1{16}+\frac9{64}\epsilon^2+\frac38\,\mathbf1_{\{\epsilon\ge\sqrt2\}}.
-$$
-
-For any given Hurwitz unit $q$, in the third class $C_L$ and $qC_Rq^{-1}$ are independent uniform signed coordinate axes. Their probabilities of agreeing, being perpendicular and being opposite are $1/6,\,2/3,\,1/6$. Combining all three classes gives $D=0,\sqrt2,2$ with probabilities $5/32,\,3/4,\,3/32$.
-
-Both preparations give $\mathbb E D^2,\mathbb E D^4,\mathbb E D^6$ equal to $15/8,\,9/2,\,12$. The first differing integer moment of the squared chord is the fourth, namely $\mathbb E D^8$. It is $174/5$ for a Haar start and $36$ for a native start. The continuous component has squared-chord moment $4^j/(j+1)$ at order $j$, which gives the values by direct substitution. Calibration with the lower moments gives identical readings. The exact reunion frequency or a threshold scan distinguishes the two preparations.
-
-<a id="mirror-arc-native-reunion-preparation-measure"></a>
-
-**How does the frequency of four-tick right-angle reunion change with the preparation of the starting state?** `MODEL` In the [classification for all bilateral gates](#mirror-arc-all-bilateral-native-right-turn-reunions), draw the two ordered addresses independently and uniformly from the 64 addresses. Success requires a common endpoint and nonzero perpendicular tangents at each change of direction. Prepare the start independently of the addresses, either by normalized Haar measure on $S^3$ or at any one of the 24 signed Hurwitz units.
-
-`ARGUED` With a Haar start, the 576 pairs requiring a particular reunion great circle each succeed with probability zero. The 128 pairs with the same terminal map on the whole space and opposite flip parity exclude only $R_qr=\pm\ell$, two fibres of measure zero. Thus the success probability is $128/4096=1/32$. Equal instantaneous speeds on the two axes additionally require $\ell\cdot R_qr=0$, the inverse image of an equator under the Hopf projection, again of three-dimensional Haar measure zero. Unequal axial speeds still give equal total proper time on the two routes.
-
-For any Hurwitz start $q$, conjugation $r\mapsto qrq^{-1}$ permutes the eight trigrams. Relabeling all right factors this way reduces the count to $q=1$. Of the 128 whole-space pairs, two of the eight right sign vectors are parallel or antiparallel to each fixed left vector. This leaves 96 nondegenerate pairs. Unnormalized body-diagonal dot products take only the values $\pm1,\pm3$, so all 96 have unequal axial speeds. In the class with one flip on each side, the relative rotor $C$ of the 24 ordered pairs on each side takes each of the six signed coordinate axes four times, by transitivity of the proper cube rotations. Requiring $C_L=C_R$ leaves $6\cdot4^2=96$ pairs. A stationary start requires equal left and right axes for $A$. Equality of the axial speeds then forces equal left and right axes for $B$ as well. Thus the stationary cases are exactly the 24 identical left and right pairs. The remaining 72 reunite at equal speed.
-
-Every native start consequently has exactly 168 successful ordered gate pairs, a frequency of $21/512$, including $72/4096=9/512$ with equal speeds on every leg. Doubled integer quaternions give a direct check on all 24 starts. For each gate pair, test $C_Lq=qC_R$ and then accept the pair if both tangent norms are nonzero and their dot product vanishes. Among accepted pairs, compare the squared norms to count the equal-speed subset. The gate set and decision rule are the same for both preparations. The frequencies differ because their starting-state measures assign different mass to the exact reunion set.
-
-<a id="mirror-arc-rational-equal-speed-approach"></a>
-
-**When two routes already have identical clocks, can rational starts also equalize the speeds on their two axes?** `MODEL` Use the [four-tick bilateral experiment](#mirror-arc-all-bilateral-native-right-turn-reunions) with all signs reversed only on the right. Take $A$ with signs $(+++)$ on both sides, and $B$ with $(+++)$ on the left and $(---)$ on the right. Write $\ell=r=(1,1,1)$, $R_qr=qrq^{-1}$ and $\mu=\pi/(3\sqrt3D)$ for tick duration $D$. At start $q$ the axial speeds are $v_A=\mu|\ell-R_qr|$ and $v_B=\mu|\ell+R_qr|$. Each word spends two ticks on each axis, giving exactly equal total proper times when both speeds are subluminal. Another observable is $\left|v_B^2-v_A^2\right|=4\mu^2|\ell\cdot R_qr|$.
-
-`ARGUED` For a rational unit $q$ let $R_qr=(x,y,z)/d$ be in lowest common-denominator form. Its squared norm is three, so $x^2+y^2+z^2=3d^2$. If $d$ were even, reduction modulo four would force all three numerators to be even. Thus $d$ is odd and all three numerators are odd. Their sum is odd as well, precluding exact speed equality. If the least common denominator of $q$ is $H$, quaternion conjugation gives $d\mid H^2$, so the squared-speed gap is at least $4\mu^2/H^2$. For example $q=(-2-2i+k)/3$ has $\ell\cdot R_qr=-1/9$, attaining this bound.
-
-Rational preparations can still approach equal speeds arbitrarily closely. For positive integers $n$ write $Q+P\sqrt3=(2+\sqrt3)^n$, so $Q^2-3P^2=1$. Set
-
-$$
-H=Q^2+P^2,\qquad q=(Q^2-P^2+2PQk)/H .
-$$
-
-The integers $P,Q$ are coprime and of opposite parity, so the unit spinor has least common denominator $H$. Rotation about $k$ gives
-
-$$
-\ell\cdot R_qr=\frac{(3Q^2-P^2)(Q^2-3P^2)}{H^2}=\frac{2H+1}{H^2}.
-$$
-
-The squared-speed gap tends to zero as $n$ grows, with both tangents perpendicular and nonzero throughout the family. Endpoint and total clock equivalence hold exactly on every row. Equal local axial speeds are approached in the limit.
-
-<a id="mirror-arc-native-eighth-chord-prime-frequency"></a>
-
-**When every pair in a row starts from the same chosen spinor, which even moment of the four-tick chord first records that choice?** `MODEL` In the [endpoint-chord experiment](#mirror-arc-four-tick-reunion-resolution-law), fix a unit spinor $q$ and run all 4096 ordered gate pairs. Let $R$ be the rotation matrix of $w\mapsto qwq^{-1}$ in the $i,j,k$ frame, let $D$ be the chord between the two word endpoints and take $\mathbb E$ over the gate pairs alone.
-
-`ARGUED` In the class where both relative factors are imaginary units, of weight $9/16$, the dot product $u$ takes the values $\pm R_{ij}$ with equal weights on the coordinate pairs and signs. Consequently $\mathbb E[u^2\mid\text{this class}]=1/3$, because the three columns of $R$ each have unit length, and all odd moments vanish. Together with the two constant-chord classes this gives, for every $q$,
-
-$$
-\begin{aligned}
-(\mathbb E D^2,\mathbb E D^4,\mathbb E D^6)&=(15/8,9/2,12),\\
-\mathbb E D^8&=33+\sum_{i,j=1}^3 R_{ij}^4 .
-\end{aligned}
-$$
-
-For example $q=(3+4k)/5$ gives $\mathbb E D^8=13949604/390625$, also obtained by direct summation over the integer-coded gates. For an axial preparation $q=\exp(k\theta/2)$ the formula becomes $2\mathbb E D^8-71=\cos(4\theta)$. Each reading uses endpoint chords alone. Setting a continuously varying starting angle across rows requires external calibration.
-
-For a fixed integer $m\ge2$ prescribe $\theta=\gamma\log m$ on row $\gamma$, counting $0<\gamma\le X$ with analytic multiplicity. The [book's frozen classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [explicit formula of Appendix C.1](appendix-c.md) at $x=m^4$ yield
-
-$$
-\frac1X\sum_{0<\gamma\le X}(2\mathbb E_\gamma D^8-71)
-=-\frac{\Lambda(m)}{2\pi m^2}+O_m\!\left(\frac{\log^2 X}{X}\right).
-$$
-
-Using the 128 positive ordinates below height 284 in 128-bit ball arithmetic gives the height-normalized sums $-0.01192,-0.02951,-0.06245$ for $m=2,4,6$ respectively, rounded to five decimals. In the same four-tick experiment the second, fourth and sixth moments are constant for every choice of angle. The eighth moment carries the arithmetic readout.
+- <a id="mirror-arc-native-eighth-chord-prime-frequency"></a> [When every pair in a row starts from the same chosen spinor, which even moment of the four-tick chord first records that choice?](appendix-g-native-population-clock-calibration.md#population-clock-native-eighth-chord-prime-frequency)
 
 <a id="mirror-arc-eight-suffixes-distinguish-native-operators"></a>
 
@@ -860,19 +781,7 @@ Using the indices $5,12,19,30,32,42,49,63$ in this order gives $7,27,73,111,161,
 
 With Python 3.10 or later, run the following command from the repository root. Use `python3 books/omega-unification/replay/native-fixed-suffix-traces.py` to reconstruct the 288 integer trace rows. The program splits the six settings in addition to index zero into two triples and checks all 39,711 first triples for a partner that distinguishes every operator.
 
-<a id="mirror-arc-two-labelled-native-chords-determine-zero-phase"></a>
-
-**Can two labeled gate-pair chords recover the direction of a zero phase lost in the unlabeled statistics?** `MODEL` In the [four-tick experiment with axial start $q=\exp(k\theta/2)$](#mirror-arc-native-eighth-chord-prime-frequency), compare $AABB$ and $ABBA$ in each setting. Use signs $(+++)$ on both sides of $A$. In the first setting take both sides of $B$ to be $(+-+)$. In the second use $(++-)$ on the left and $(+-+)$ on the right. Measure the two endpoint chords $D_1,D_2$ and keep the setting labels.
-
-`ARGUED` For one side with $a=(+++)$ and $b=(+-+)$, the relative rotor $(ab^2a)^{-1}a^2b^2$ is $-i$. Changing $b$ to $(++-)$ gives $-j$. Thus the first setting compares $-i,-i$ on its two sides, and the second compares $-j,-i$. Rotation about $k$ sends $i$ to $i\cos\theta+j\sin\theta$, giving
-
-$$
-(D_1^2,D_2^2)=(2-2\cos\theta,\,2-2\sin\theta).
-$$
-
-The two readings determine $\theta\bmod 2\pi$. For any two input angles the Euclidean separation of the reading vectors is exactly $4|\sin((\theta-\phi)/2)|$. A single fixed continuous real reading cannot identify every angle on the circle, since there is no continuous injection of a circle into the real line. When $\theta=\gamma\log m$, using the conjugate ordinate $-\gamma$ preserves the first component and reflects the second about $2$. The second resolves the orientation whenever $\sin\theta\ne0$.
-
-If the experiment still uses all 4096 pairs but discards their labels, the active branch records only the equally weighted signed entries $\pm R_{ij}$. It retains the unordered magnitudes $|\cos\theta|,|\sin\theta|$ together with fixed entries. Two axial angles have identical full unlabeled chord distributions precisely when $\phi=\pm\theta+n\pi/2$ modulo $2\pi$. Necessity follows by recovering $\cos4\theta$ from the eighth moment. Conversely, sign changes and the interchange of the two magnitudes leave the distribution invariant. This characterizes observational equivalence for the same native experiment with and without the address labels.
+- <a id="mirror-arc-two-labelled-native-chords-determine-zero-phase"></a> [Can two labeled gate-pair chords recover the direction of a zero phase lost in the unlabeled statistics?](appendix-g-native-population-clock-calibration.md#population-clock-two-labelled-native-chords-determine-zero-phase)
 
 <a id="mirror-arc-rational-seeds-preserve-prime-frequency"></a>
 
