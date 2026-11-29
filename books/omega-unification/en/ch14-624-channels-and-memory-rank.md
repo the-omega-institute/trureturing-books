@@ -104,6 +104,16 @@ To calculate the difference, divide $(x-t)(y-t)$ by $z-t$. This gives $x+y-z-t+(
 
 For example, poles $\pm1/2$ each of residue $1/32$ give the same readings $S(1)=1/12$ and $S(2)=1/30$ as a pole at $1/3$ of residue $1/18$. With visible block zero, both full matrices are strict contractions. For each, the hidden block has norm at most $1/2$, and the coupling norm is the square root of the total residue, which is less than $1/2$. At $z=3$, the two-pole reading exceeds the one-pole reading by exactly $1/1680$.
 
+An instrument that reports whether a response reaches one fixed threshold can conceal a pole split even when the total residue is known. Set the visible block to zero and take $\tau=S(x)$ with $x\ge1$. Put $w_j=r_j/(x-t_j)$, $W=\sum_j w_j$, $c=\sum_j w_jt_j/W$, and $M=\sum_j r_j$. Since $W=\tau$ and $M=W(x-c)$, the one-pole response $G(z)=M/(z-c)$ preserves the total residue and reaches the same threshold at $x$. Both responses are strictly decreasing on $z\ge1$, so $S(z)\ge\tau$ and $G(z)\ge\tau$ are each equivalent to $z\le x$. The weighted mean cancels the linear term in the reciprocal expansion and gives the numerical difference.
+
+$$
+S(z)-G(z)=\frac{x-z}{(z-c)^2}\sum_j\frac{w_j(t_j-c)^2}{z-t_j}.
+$$
+
+To see this, write $S(z)-W$ as $(x-z)\sum_j w_j/(z-t_j)$ and factor $G(z)-W$ in the same way. With at least two distinct active poles, the sum of squared deviations is positive. The difference is therefore positive to the left of $x$ and negative to its right. Even the full binary sweep at one threshold reports the same crossing.
+
+Take the poles $\pm1/2$ again with residue $1/32$ each and choose $x=2$. The fitted pole is at $1/8$, its residue is the common total $1/16$, and both models reach the threshold $1/30$ at $2$. The full matrices have norm at most $1/2+1/4=3/4$. Their full responses have two and one poles with nonzero residue, respectively, so their minimum hidden dimensions are two and one. A numerical reading at $z=1$ puts the two-pole response higher by $1/84$. At $z=3$ it is lower by $1/3220$.
+
 Even with both poles of the preceding example fixed, two exact readings can leave the residues undetermined when the visible diagonal entry can vary. Write $F(z)=A+u/(z-p)+v/(z-q)$, so the visible inverse resolvent is $z-F(z)$. Suppose two models share distinct poles $p,q$ and agree on $F$ at distinct nonpole frequencies $s,t$. Let $c$ be the change in the visible diagonal entry and $\Delta(z)$ the difference in $F$. Multiplying $\Delta(z)$ by $(z-p)(z-q)$ gives a polynomial of degree at most two with quadratic coefficient $c$ and zeros $s,t$. This gives
 
 $$
