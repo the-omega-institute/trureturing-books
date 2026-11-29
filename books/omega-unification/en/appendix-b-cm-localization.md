@@ -579,6 +579,119 @@ $$
 
 Any such uniform scalar bounds must therefore satisfy $\delta<9/4<27/10<\beta$, so they cannot close the comparison. The two witnesses use different directions, so separate worst-case constants lose the relation between energy and coupling. It does not disprove the signed Schur inequality in each direction, supply a negative test for the complete Weil form, or prove positivity on the whole length-nine test class. Further estimates must preserve the directional relation between $\mathcal C$ and the seven residual readings.
 
+**Reducing the Infinite Complement to a Finite Cell Matrix.** The preceding obstruction concerns the seven-dimensional projection $P$. A larger cell space allows us to control its entire orthogonal complement first, while retaining directional information in the finite block. The following remains a manual derivation (`ARGUED`), with the same $J=2048$, $L=L_J$, and notation $K=\sum_{j<J}K_{\alpha_j}$, $s=s_J$. Take $N=4096$, $\Delta=9/N$, and $I_k=(k\Delta,(k+1)\Delta)$. Let $P_N$ be the orthogonal projection onto cell averages and $Q_N=I-P_N$; $P_N$ differs from the seven-packet projection $P$.
+
+The [rational weighted Schur certificate and complete generator](https://github.com/the-omega-institute/trureturing-books/issues/3857) give
+
+$$
+\|V\|<\frac{31}2,\qquad s>\frac{428}{25}.
+$$
+
+On $256$ equal cells, the certificate supplies a strictly positive rational step weight $w$. Replace the coefficients of $V$ by their absolute values to obtain $V_{\rm abs}$. Enclosing the target cells for both translation directions term by term gives $V_{\rm abs}w\le\nu w$, where $\nu=15466575581/10^9<31/2$. Apply $2|f(u)f(v)|\le|f(u)|^2w(v)/w(u)+|f(v)|^2w(u)/w(v)$ to each translated pair and integrate to obtain the operator norm bound. Absolute values serve only this complement estimate; $L$ and the finite matrices below retain the original signs of all $133$ arithmetic terms and the primitive corrections at $25,625$.
+
+The mean-zero Poincare inequality on each cell gives $\|Q_Ng\|_2\le(\Delta/\pi)\|g'\|_2$. To apply it to an integral operator, put $y=K_\alpha h$. Direct differentiation and evaluation at the endpoints give
+
+$$
+-y''+\alpha^2y=2\alpha h,\qquad
+y'(0)=\alpha y(0),\quad y'(9)=-\alpha y(9).
+$$
+
+The Robin boundary term is nonnegative. Integration by parts and completing the square give the exact variational formula
+
+$$
+\begin{aligned}
+\mathfrak a_\alpha(g)&=\|g'\|_2^2+\alpha^2\|g\|_2^2
+ +\alpha\bigl(|g(0)|^2+|g(9)|^2\bigr),\\
+\langle h,K_\alpha h\rangle
+ &=\sup_{g\in H^1((0,9);\mathbb C)}
+ \left(2\operatorname{Re}\langle h,g\rangle
+       -\frac{\mathfrak a_\alpha(g)}{2\alpha}\right).
+\end{aligned}
+$$
+
+If $P_Nh=0$, then $\langle h,g\rangle=\langle h,Q_Ng\rangle$ and $\mathfrak a_\alpha(g)\ge((\pi/\Delta)^2+\alpha^2)\|Q_Ng\|_2^2$. Enlarge the domain of the supremum and complete the square again to obtain
+
+$$
+\begin{aligned}
+0\le Q_NK_\alpha Q_N
+ &\le\frac{2\alpha}{\alpha^2+(\pi/\Delta)^2}Q_N,\\
+\kappa_N&=\sum_{j=0}^{2047}
+ \frac{2\alpha_j}{\alpha_j^2+(\pi N/9)^2}<\frac{28}{25},\\
+\langle h,Lh\rangle
+ &\ge(s-\|V\|-\kappa_N)\|h\|_2^2
+ >\frac12\|h\|_2^2\qquad(0\ne h\in Q_N\mathcal H).
+\end{aligned}
+$$
+
+Using a strict rational lower bound for $\pi$, the same rational certificate verifies the sum for $\kappa_N$ and checks $428/25-31/2-28/25=1/2$. This bound covers the entire infinite-dimensional cell complement. It assumes no strict Fourier frequency cutoff for functions with zero cell averages.
+
+Represent the cell space in the orthonormal basis $e_k=\mathbf1_{I_k}/\sqrt\Delta$, put $W=V-K$, and define two real symmetric matrices of order $N$:
+
+$$
+\begin{aligned}
+M_{kl}&=s\delta_{kl}+\langle e_k,We_l\rangle,\\
+E_{kl}&=\langle Q_NWe_k,Q_NWe_l\rangle\\
+ &=\langle We_k,We_l\rangle
+   -\sum_m\langle e_m,We_k\rangle\langle e_m,We_l\rangle.
+\end{aligned}
+$$
+
+$E$ is the full residual Gram matrix, retaining mixed terms between distinct arithmetic shifts and Gamma kernels. The entries of $M$ also have an explicit Toeplitz form. Write $d=|k-l|$ and $(x)_+=\max\{x,0\}$. Then
+
+$$
+\begin{aligned}
+M_{kl}&=s\delta_{kl}+v_d-\sum_{j=0}^{2047}k_{\alpha_j}(d),\\
+v_d&=\frac12\sum_{r<9}\sum_{\sigma=\pm1}
+ a_r(1-|d+\sigma r/\Delta|)_+,\\
+k_\alpha(0)&=\frac2\alpha
+ -\frac{2(1-e^{-\alpha\Delta})}{\alpha^2\Delta},\\
+k_\alpha(d)&=\frac{(1-e^{-\alpha\Delta})^2
+ e^{-\alpha(d-1)\Delta}}{\alpha^2\Delta}\qquad(d\ge1).
+\end{aligned}
+$$
+
+The translation entries are cell overlap lengths, and the kernel entries are exact double integrals over two cells. The first term of $E$ is also determined by finite integrals: $Ve_k$ is a signed sum of translated indicators, while $K_\alpha e_k$ is an exponential difference outside its cell and equals $[2-e^{-\alpha(u-k\Delta)}-e^{-\alpha((k+1)\Delta-u)}]/(\alpha\sqrt\Delta)$ inside it. Thus overlap lengths and exponential integrals suffice to assemble $M,E$, while retaining the relation between energy and residual coupling.
+
+All block operations take place on $L^2$ using the bounded operator $L$; the step functions themselves need not have finite complete Gamma tail energy. Write $p=\sum_kx_ke_k$, $f=p+h$, and $P_Nh=0$. The complement bound gives
+
+$$
+\langle f,Lf\rangle\ge
+ x^*(M-2E)x+\frac12\|h+2Q_NWp\|_2^2.
+$$
+
+Consequently, the finite matrix condition $M-2E\succeq0$ suffices to prove $L\succeq0$; adding back the whole positive Gamma tail then gives complete Weil nonnegativity for every $f\in C_c^\infty((0,9);\mathbb C)$. However, this particular condition fails: there is a real vector $x$ such that
+
+$$
+x^*(M-2E)x<-3x^*x.
+$$
+
+**A Rational Witness Requiring No Eigenvalue Computation.** Bisect each cell, and let $\eta_\ell$ be the normalized indicators of the $8192$ half-cells. The [integer inputs, exact rational certificate, and complete generator](https://github.com/the-omega-institute/trureturing-books/issues/3857) supply integers $X_k,Z_k$. Define
+
+$$
+\begin{aligned}
+p&=\sum_{k=0}^{4095}X_k(\eta_{2k}+\eta_{2k+1}),
+ &x_k&=\sqrt2X_k,\\
+z&=\sum_{k=0}^{4095}Z_k(\eta_{2k}-\eta_{2k+1}),
+ &P_Nz&=0,\qquad \|p\|_2^2=x^*x>0.
+\end{aligned}
+$$
+
+The generator uses exact integer correlations and the finite cell integrals above, enclosing all $2048$ kernel terms with rational Taylor remainder bounds and outward Horner arithmetic, and retaining all $133$ signed arithmetic terms. The candidate integers need not be trusted. Acceptance of the following intervals uses no floating-point eigenvalues or numerical quadrature:
+
+$$
+\begin{aligned}
+12&<\frac{\langle p,Lp\rangle}{\|p\|_2^2}<13,\\
+\frac{2\langle z,Wp\rangle-\|z\|_2^2}{\|p\|_2^2}
+ &>\frac{15}2,\\
+\frac{\langle p,Lp\rangle-4\langle z,Wp\rangle+2\|z\|_2^2}
+ {\|p\|_2^2}&<-3.
+\end{aligned}
+$$
+
+Since $\|Q_NWp-z\|_2^2\ge0$ and $P_Nz=0$, we have $x^*Ex\ge2\langle z,Wp\rangle-\|z\|_2^2$. The third line therefore strictly excludes $M-2E\succeq0$. Meanwhile, this $p$ has positive truncated energy. This witness excludes only the sufficient certificate obtained by replacing the complement inverse by a scalar bound; it supplies no negative test for $L$ or the complete Weil form.
+
+The exact necessary and sufficient condition remains $M-B_N^*D_N^{-1}B_N\succeq0$, where $B_Nx=Q_NWp$ and $D_N=Q_NLQ_N|_{Q_N\mathcal H}\succeq I/2$, hence $D_N^{-1}\preceq2I$. This exact comparison still requires proof. Nonnegativity on the whole length-nine test class remains open; positivity for arbitrary support and general Hecke, Dedekind, and Artin GRH require further arguments.
+
 Using the complete $G$ to increase only the finite block, while leaving the cross and complement blocks truncated, is invalid. An exact rational counterexample shows how it can falsely certify positivity:
 
 $$

@@ -579,6 +579,119 @@ $$
 
 任何上述统一标量界都必须满足 $\delta<9/4<27/10<\beta$，无法闭合。两个见证使用不同方向，分开取最坏常数会丢失能量与耦合的关联；它没有否定逐方向的有符号舒尔不等式，没有给出完整 Weil 型的负测试，也没有证明整个长度九测试类的正性。后续估计必须保留 $\mathcal C$ 与七个残差读数之间的方向关系。
 
+**用单元平均把无限维余项归约为有限矩阵。** 前述障碍针对七维投影 $P$。改用更大的单元空间，可以先控制它的整个正交补，再保留有限块中的方向信息。以下仍为手工推导（`ARGUED`），固定同一 $J=2048$、$L=L_J$，并记 $K=\sum_{j<J}K_{\alpha_j}$、$s=s_J$。取 $N=4096$、$\Delta=9/N$、$I_k=(k\Delta,(k+1)\Delta)$。令 $P_N$ 为单元平均正交投影，$Q_N=I-P_N$；$P_N$ 与七波包投影 $P$ 不同。
+
+[有理加权 Schur 证书及完整程序](https://github.com/the-omega-institute/trureturing-books/issues/3857)给出
+
+$$
+\|V\|<\frac{31}2,\qquad s>\frac{428}{25}.
+$$
+
+证书在 $256$ 个等宽单元上给出严格正的有理阶梯权重 $w$。把 $V$ 的系数换成绝对值得到 $V_{\rm abs}$，逐项包住两个平移方向的目标单元，得到 $V_{\rm abs}w\le\nu w$，其中 $\nu=15466575581/10^9<31/2$。对每对平移使用 $2|f(u)f(v)|\le|f(u)|^2w(v)/w(u)+|f(v)|^2w(u)/w(v)$，积分即得算子范数界。这里的绝对值只用于补空间估计；$L$ 和下面的有限矩阵保留全部 $133$ 个算术项的原符号及 $25,625$ 处的本原修正。
+
+每格的平均值零 Poincare 不等式给出 $\|Q_Ng\|_2\le(\Delta/\pi)\|g'\|_2$。要把它用于积分算子，令 $y=K_\alpha h$。直接微分并在两端取值，有
+
+$$
+-y''+\alpha^2y=2\alpha h,\qquad
+y'(0)=\alpha y(0),\quad y'(9)=-\alpha y(9).
+$$
+
+Robin 边界项是非负的。分部积分和配方给出准确的变分式
+
+$$
+\begin{aligned}
+\mathfrak a_\alpha(g)&=\|g'\|_2^2+\alpha^2\|g\|_2^2
+ +\alpha\bigl(|g(0)|^2+|g(9)|^2\bigr),\\
+\langle h,K_\alpha h\rangle
+ &=\sup_{g\in H^1((0,9);\mathbb C)}
+ \left(2\operatorname{Re}\langle h,g\rangle
+       -\frac{\mathfrak a_\alpha(g)}{2\alpha}\right).
+\end{aligned}
+$$
+
+若 $P_Nh=0$，则 $\langle h,g\rangle=\langle h,Q_Ng\rangle$，且 $\mathfrak a_\alpha(g)\ge((\pi/\Delta)^2+\alpha^2)\|Q_Ng\|_2^2$。扩大上确界的取值范围并再次配方，得到
+
+$$
+\begin{aligned}
+0\le Q_NK_\alpha Q_N
+ &\le\frac{2\alpha}{\alpha^2+(\pi/\Delta)^2}Q_N,\\
+\kappa_N&=\sum_{j=0}^{2047}
+ \frac{2\alpha_j}{\alpha_j^2+(\pi N/9)^2}<\frac{28}{25},\\
+\langle h,Lh\rangle
+ &\ge(s-\|V\|-\kappa_N)\|h\|_2^2
+ >\frac12\|h\|_2^2\qquad(0\ne h\in Q_N\mathcal H).
+\end{aligned}
+$$
+
+同一有理证书以 $\pi$ 的严格有理下界逐项求和验证 $\kappa_N$，并核对 $428/25-31/2-28/25=1/2$。这个下界覆盖整个无限维单元补空间；没有假定平均值零的函数具有严格的 Fourier 频率截止。
+
+现在用正交基 $e_k=\mathbf1_{I_k}/\sqrt\Delta$ 表示单元空间，置 $W=V-K$，定义两个 $N$ 阶实对称矩阵
+
+$$
+\begin{aligned}
+M_{kl}&=s\delta_{kl}+\langle e_k,We_l\rangle,\\
+E_{kl}&=\langle Q_NWe_k,Q_NWe_l\rangle\\
+ &=\langle We_k,We_l\rangle
+   -\sum_m\langle e_m,We_k\rangle\langle e_m,We_l\rangle.
+\end{aligned}
+$$
+
+$E$ 是完整残差 Gram 矩阵，保留不同算术移位与 Gamma 核之间的混合项。$M$ 的条目还有显式 Toeplitz 形式。记 $d=|k-l|$、$(x)_+=\max\{x,0\}$，则
+
+$$
+\begin{aligned}
+M_{kl}&=s\delta_{kl}+v_d-\sum_{j=0}^{2047}k_{\alpha_j}(d),\\
+v_d&=\frac12\sum_{r<9}\sum_{\sigma=\pm1}
+ a_r(1-|d+\sigma r/\Delta|)_+,\\
+k_\alpha(0)&=\frac2\alpha
+ -\frac{2(1-e^{-\alpha\Delta})}{\alpha^2\Delta},\\
+k_\alpha(d)&=\frac{(1-e^{-\alpha\Delta})^2
+ e^{-\alpha(d-1)\Delta}}{\alpha^2\Delta}\qquad(d\ge1).
+\end{aligned}
+$$
+
+平移项来自两格的交长，核项来自两格上的精确二重积分。$E$ 的第一项也由有限积分确定：$Ve_k$ 是带符号的平移指示函数，$K_\alpha e_k$ 在格外为指数差，在格内为 $[2-e^{-\alpha(u-k\Delta)}-e^{-\alpha((k+1)\Delta-u)}]/(\alpha\sqrt\Delta)$。因此相交长度与指数积分足以组装 $M,E$，无需把残差换成独立的最坏方向常数。
+
+全部分块运算在 $L^2$ 上对有界算子 $L$ 进行；阶梯函数自身不必具有有限的完整 Gamma 尾能量。写 $p=\sum_kx_ke_k$、$f=p+h$、$P_Nh=0$。补空间下界给出
+
+$$
+\langle f,Lf\rangle\ge
+ x^*(M-2E)x+\frac12\|h+2Q_NWp\|_2^2.
+$$
+
+因此，有限矩阵条件 $M-2E\succeq0$ 足以证明 $L\succeq0$，再由整块正 Gamma 尾项得到所有 $f\in C_c^\infty((0,9);\mathbb C)$ 的完整 Weil 非负性。但这个特定条件实际上失败：有实向量 $x$ 满足
+
+$$
+x^*(M-2E)x<-3x^*x.
+$$
+
+**一个不依赖特征值计算的有理见证。** 将每格再平分，令 $\eta_\ell$ 为 $8192$ 个半格的归一化指示函数。[整数输入、精确有理证书及完整程序](https://github.com/the-omega-institute/trureturing-books/issues/3857)给出整数 $X_k,Z_k$，定义
+
+$$
+\begin{aligned}
+p&=\sum_{k=0}^{4095}X_k(\eta_{2k}+\eta_{2k+1}),
+ &x_k&=\sqrt2X_k,\\
+z&=\sum_{k=0}^{4095}Z_k(\eta_{2k}-\eta_{2k+1}),
+ &P_Nz&=0,\qquad \|p\|_2^2=x^*x>0.
+\end{aligned}
+$$
+
+程序只用精确整数相关及上述有限格积分，以有理 Taylor 尾界和外向 Horner 运算包住全部 $2048$ 个核项，保留全部 $133$ 个有符号算术项。候选整数无需被信任；以下区间不使用浮点特征值或数值积分验收：
+
+$$
+\begin{aligned}
+12&<\frac{\langle p,Lp\rangle}{\|p\|_2^2}<13,\\
+\frac{2\langle z,Wp\rangle-\|z\|_2^2}{\|p\|_2^2}
+ &>\frac{15}2,\\
+\frac{\langle p,Lp\rangle-4\langle z,Wp\rangle+2\|z\|_2^2}
+ {\|p\|_2^2}&<-3.
+\end{aligned}
+$$
+
+因为 $\|Q_NWp-z\|_2^2\ge0$ 且 $P_Nz=0$，有 $x^*Ex\ge2\langle z,Wp\rangle-\|z\|_2^2$，故第三行严格否定 $M-2E\succeq0$。与此同时，这个 $p$ 的截断能量为正。这个见证只否定以标量上界代替补空间逆算子的充分证书，没有给出 $L$ 或完整 Weil 形式的负测试。
+
+精确的必要充分条件仍是 $M-B_N^*D_N^{-1}B_N\succeq0$，其中 $B_Nx=Q_NWp$、$D_N=Q_NLQ_N|_{Q_N\mathcal H}\succeq I/2$，故 $D_N^{-1}\preceq2I$。这一精确比较尚待证明。长度九的整个测试类非负性仍开放；任意支撑的正性及一般 Hecke、Dedekind、Artin GRH 还需进一步论证。
+
 不能只用完整 $G$ 增大有限块，却把跨块及正交补块留在截断值。一个精确有理反例说明这为何会伪造正性：
 
 $$
