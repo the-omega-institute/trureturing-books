@@ -491,6 +491,14 @@ $$
 
 For one family with the charges above, the left side is $2e_{-q}$ and the right side is $e_{-q}+e_{2q+\ell}$. The same discrepancy adds across identical families whenever $\Delta\ne0$. At $N=9$ the unequal bins are $8$ and $2$. Any number of symmetry-preserving massive ten pairs leaves this discrepancy intact. A unified implementation of these assignments thus needs a different source of light matter or a change in the assumed site content.
 
+A third $\mathrm{SU}(5)$ factor can remove the multiplicity discrepancy at the level of the spectrum. Keep the first two Higgs sites and give the third site diagonal gauge exponents $(7,3)$, so the three shifts $a_i-b_i$ are $7,1,4$ modulo $9$. Index the columns by the $Q$ charge $j=1,4,7$. One choice of net tens, with negative entries denoting conjugate tens at opposite charge, is
+
+$$
+ \begin{pmatrix}1&-1&0\\2&0&1\\0&1&-1\end{pmatrix}.
+$$
+
+The column sums leave three $Q$ at $1$. Shifting each row by $t_i$ for $U^c$ or by $-t_i$ for $E^c$ leaves three $U^c$ at $8$ and three $E^c$ at $0$. Put three antifundamentals of external charge $3$ on the middle site. Their $D^c,L$ charges are $8,0$. The signed ten counts per site are $0,3,0$, so the cubic gauge anomaly cancels separately on every site. For a unit site instanton the zero-mode indices of a ten and an antifundamental are $3,1$. Assigning each ten external charge $j-a_i-b_i$ gives mixed instanton charges $18,27,-9$, all zero modulo $9$. The net spectrum therefore passes both of these tests. Pairing each surplus component by an allowed unified interaction and producing realistic flavor remain separate dynamical requirements.
+
 If each family axis is fixed to an energy eigenline of the common graph, can the triples that fit the mass splittings also account for mixing? In this construction the orthogonal projector onto the two pulse sites lies within operator distance $0.000128$ of the projector onto energy levels $1,4$. In the energy basis the product of the two pulses is therefore close to a diagonal phase matrix. On any three energy levels, its compression lies within $0.000221$ of the corresponding diagonal unitary.
 
 For all $969$ triples, family assignments, rephasings and external row and column permutations, placing this compression on either side of $W$ leaves at least one lepton modulus more than $0.49072$ outside its interval. Taking the unitary polar factor of the compression still gives a strict lower bound of $0.49050$. These bounds include every triple passing the mass-splitting test. Connecting this spectrum to observed mixing therefore requires an explanation for the rotation of family axes relative to energy eigenlines, or additional propagation or interactions.
