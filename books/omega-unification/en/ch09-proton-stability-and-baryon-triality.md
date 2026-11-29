@@ -803,6 +803,17 @@ The table below consolidates all four proton-protection architectures analyzed i
 | Spectral heavy-shifted triality | $\omega^x[P + \omega(I - P)]$; protects light flavor, bans heavy Yukawa & $\Delta B = 1$ | $|P_{ij}| > 4.3\times 10^{-6}$; 19 site hypercharges blow closure to **$\mathfrak{su}(19)^5\oplus\mathfrak{u}(1)$** (**$\dim 1801$**); pointwise gauging hits $I(S)=16, J=32$ | Structural clash between spectral grading and site-local gauge connections |
 | Joint witness #2,306,888,100,085 | Two UV branches sharing exact 105-winding vacuum & tree spectrum | Orthogonal auxiliary currents hold $\Delta B \equiv 0 \pmod 3$; parallel currents activate $QQQL$ with Wilson factor **$\ge 0.03143984 \approx 0.03144$** | Primary partition function must fix current alignment and $c_6$ |
 
+**Finite precision for binary diagonal probes.** In the coordinate-port model, suppose the positive Gaussian kernel satisfies $mI\preceq K\preceq MI$. Choose a shortest nonzero hopping path $P$ between the ports $s,t$. It has $d$ edges with product of magnitudes $p$. The complement $Q$ has size $k=n-d-1$. Allow a shift of zero or $\lambda>0$ on each nonport diagonal. For $T\subseteq Q$, set $A_T=K+\lambda\sum_{j\in T}E_{jj}$. Then
+
+$$
+\max_{T\subseteq Q}|(A_T^{-1})_{st}|
+\ge\frac{p}{M^{d+1}}\left(\frac{\lambda}{2M+\lambda}\right)^k .
+$$
+
+The cofactor $\det(A_T)(A_T^{-1})_{st}$ is multiaffine in the shifts. Its mixed difference over $Q$ fixes every vertex outside the path by a diagonal factor. The marked determinant cycle then follows the chordless shortest path, so the mixed difference has magnitude $\lambda^k p$. At each setting, Hadamard’s bound gives $\det(A_T)\le M^{n-|T|}(M+\lambda)^{|T|}$. Summing over subsets gives the bound. Ports in different connected components give zero at every binary setting. The full cube contains the settings used in the bound, so its maximum magnitude distinguishes the two cases with absolute error below half a known signal bound, even when the path is unknown.
+
+With a known path, one can shift only $Q$. Write $A=K_{PP}$, $B=K_{PQ}$, and $C=K_{QQ}-B^*A^{-1}B$, so $C\succeq mI$. The inverse on the path block differs from the isolated chain by the positive semidefinite correction $E=A^{-1}B(C+\lambda I)^{-1}B^*A^{-1}$. The isolated chain has endpoint signal $p/\det A$. An off-diagonal entry of the correction is at most $\|E\|/2$ in magnitude, so this single reading is at least $p/\det A-\|A^{-1}B\|^2/[2(m+\lambda)]$ in magnitude. These bounds assume the Gaussian kernel and independent diagonal controls. Deriving the kernel and controls from the full action remains open.
+
 ### 9.4.3 Non-Liftable $G_6$ Triality Cancellation and the Exact Character Criterion for the $c = g_L^\dagger g_D$ Fork {#sec-ou-ch09-nonliftable-b3-and-character-fork}
 
 To sharpen the background assumptions behind Section 9.3–9.4's discrete anomaly tests and orthogonal-current branch (tracking issue `#2375`), independent verification establishes two exact structural theorems:
