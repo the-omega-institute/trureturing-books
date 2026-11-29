@@ -239,6 +239,23 @@ Count the ordered triples on which a choice preserves the sign of the ternary pr
 
 Nothing beats working out the integer arithmetic by hand. Using nothing beyond integer addition, multiplication, and GCD reduction, five elementary quadruples exhibit radical-free $90^\circ$ rotation, three-beat projective closure, and noncommutativity on the spot.
 
+**Finding the next residual record by a modular minimum (written derivation).** Take outer rays $[1]$ and $[q]$ with $q=1+p\mathbf i+b\mathbf j$, $1\le b<p$, and $\gcd(b,p)=1$. Let $r$ be the positive inverse of $b$ modulo $p$ and choose an integer $1\le H<\min(r,p-r)$. For planar middle representatives $m_j=(H,j,y_j,0)$, take $1\le j\le H$, $y_j=\lfloor bj/p+1/2\rfloor$, and $E_j=|bj-py_j|$. Any rational representative $(s,X,Y,0)$ of the same ray gives $j=HX/s$ and $E_j/H=|bX-pY|/|s|$, including representatives obtained by negative scaling. After reduction to primitive integer quadruples, the residual comparison still requires division by the absolute scalar coordinate of each representative.
+
+Write $N=1+p^2+b^2$ and $S_j=H^2+j^2+y_j^2$. The reversed products $\bar m_jq$ and $q\bar m_j$ have common squared norm $NS_j$ and squared difference $4E_j^2$. Their projective fidelity deficit is $4t_j(N-t_j)/N^2$, where $t_j=E_j^2/S_j$. Since $0<E_j<p/2$, we have $0<t_j<N/2$, where the deficit increases strictly with $t_j$. The denominator $S_j$ grows strictly with $j$, so a later index with residual at most $E_j$ rules out $j$. Descending from $H$, it suffices to retain strict residual records. If we also compare the ray $[\mathbf k]$, direct multiplication gives its corresponding ratio $1$.
+
+At the current index $x$, write $R=E_x$. An earlier index $j=x-d$ improves the record exactly when $bj$ is congruent modulo $p$ to an integer $z$ with $-R+1\le z\le R-1$. The admissible lags $d$ are therefore congruent to $x-rz$ modulo $p$. Each residue is nonzero because the current distance is exactly $R$. Take the least nonnegative residue $D$ among them. If $D<x$, the next record is at $x-D$. If $D\ge x$, the search ends.
+
+To compute $D$, take the following minimum with each residue in $[0,m-1]$.
+
+$$
+\min_{0\le i<n}\bigl((ai+c)\bmod m\bigr),
+\qquad (n,m,a,c)=(2R-1,p,-r,x+r(R-1)).
+$$
+
+Reduce $a,c$ to $[0,m-1]$. If $2a>m$, reverse the progression by replacing $a$ with $m-a$ and $c$ with $(a(n-1)+c)\bmod m$. If $a=0$, every residue is $c$. Otherwise the residues increase between successive crossings of multiples of $m$. The minimum occurs at the first term or at the first index crossing some $km$. Set $K=\lfloor(a(n-1)+c)/m\rfloor$. The residue at the crossing of $km$ is $(c-km)\bmod a$ for $1\le k\le K$. When $K>0$, compute the minimum of these residues recursively and compare it with $c$. Each recursive step at least halves the modulus.
+
+For $(p,b,H)=(11,9,2)$, at $x=2$ we have $bx\equiv-4\pmod{11}$ and $R=4$. Using $r=5$ gives the actual next lag $1$. Replacing $bx$ with the unsigned distance $4$ in the lag formula $r(bx-z)$ gives a minimum residue of $2$, ending the search early. With the ray $[\mathbf k]$ included, the erroneous minimum ratio is $1$, while index $1$ gives $2/3$.
+
 ::: {.example #ex-ch03-five-anchors-and-closure title="Five Integer Ternion Anchors, Three-Beat Closure, Adjoint Rotation, and Noncommutativity Witness (NUM)"}
 Consider the five canonical integer ternions
 
