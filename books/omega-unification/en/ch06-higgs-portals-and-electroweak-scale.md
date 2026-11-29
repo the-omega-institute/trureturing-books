@@ -337,6 +337,35 @@ Whenever at least one weight $x_{ij}$ is positive, the first occupied channel pr
 
 With the original grid alone, a strictly positive portal can vary with softening as $A(s)^{-1}A(s_0)x_0$ and locally preserve all 105 readings, where $A(s)$ is the grid evaluation matrix. Every fixed rescaling or linear combination preserves this exact degeneracy. If the weights have a finite upper bound and $\sum_{i\le j}x_{ij}\ge\alpha>0$, finitely many points in $1<P/M_*^2<3$ can be fixed in advance to give a uniformly Lipschitz inverse. In the linearized curve the lowest nonzero weight variation below the first occupied channel would produce a divergent momentum derivative at an earlier threshold, so all such variations vanish. Varying softening produces an inverse-square-root term at the first occupied threshold, where the ordinary kernels stay bounded. The softening variation therefore vanishes, and the full-rank grid then eliminates the remaining weight variations. The normalized secants and their derivative limits form a compact set. Choosing momenta that detect them and taking a finite subcover yields a preset sampling design. [Full-rank certificate for the fixed grid](https://github.com/the-omega-institute/trureturing-books/issues/1962#issuecomment-7241670953)
 
+**Command spacing and inversion error for three timelike readings (hand derivation and interval certificate).** Retain the mass table, unit, source and 105 Euclidean readings. Preset $1/4\le C_1<C_2<C_3\le3/8$, independently acquire the imaginary part of the bubble divided by $\pi$ as $B_i$ at each setting, and acquire $t=T(5/16)$ separately in the original squared-energy unit. The actual squared energy is $T(C)=kC+e$, with $|k-1|,|e|\le1/128$. Only the lightest diagonal channel opens throughout the energy window in either mass table. Fix a weight cap $M$ and a floor $x_{44}\ge\alpha>0$. [Mass, threshold and slope enclosures](https://github.com/the-omega-institute/trureturing-books/issues/1962#issuecomment-7251005961)
+
+Put $S_i=B_i^2$, $u_i=C_i+d$, $d=e/k$, $q=x_{44}^2$ and $p=4m_4(s)q/k$. Then $S_i=q-p/u_i$. With $D_{ij}=(S_j-S_i)/(C_j-C_i)$,
+
+$$
+D_{ij}=\frac{p}{u_i u_j},\qquad
+D_{12}u_1=D_{23}u_3,\qquad
+D_{12}-D_{23}=\frac{p(C_3-C_1)}{u_1u_2u_3}>3q(C_3-C_1).
+$$
+
+The middle identity determines $d$. Then $q=S_1+D_{13}u_3$ and $p=D_{13}u_1u_3$ recover the other two parameters. The independent readback gives $k=t/(5/16+d)$, so $e=kd$ and $m_4(s)=kp/(4q)$. The strict increase of the lightest squared mass determines the softening $s$. The Euclidean matrix then gives the remaining weights.
+
+Let each amplitude have absolute error at most $\eta$ and the energy readback have error at most $\zeta$. Subtract the divided-difference identities for two feasible fits. In the error bound the sum of the reciprocals of the adjacent gaps cancels the outer gap. If the squared readings differ by at most $\epsilon$, use the larger $q$ to obtain $|d-d'|\le R/3$, where $R=\epsilon/[q(C_2-C_1)(C_3-C_2)]$. Substituting into the formulas for $p,q,k$ gives $|m_4(s)-m_4(s')|\le3R/5+|t-t'|/4$. Since $B_i\le2\sqrt q/3$ and $dm_4/ds>1/25$, any fit within the error tolerances satisfies
+
+$$
+|\hat s-s|\le\frac{40\eta}{\alpha(C_2-C_1)(C_3-C_2)}+13\zeta.
+$$
+
+With absolute error at most $\delta$ per Euclidean reading, invert at the recovered softening and clip the weights to their prescribed intervals. The maximum weight error is at most $10^{176}(\delta+3100M|\hat s-s|)$. [Euclidean matrix bounds and the equally spaced case](https://github.com/the-omega-institute/trureturing-books/issues/1962#issuecomment-7257279214)
+
+The dependence on the product of the gaps is sharp on boxes with $0<\alpha\le10^{-29}M/4$. Construct an exact collision of positive portals at the two outer commands. The two portals share the Euclidean data, the outer amplitudes and $t=5/16$, with softenings separated by $2h$ for $0<h\le10^{-400}$. The gain for the lower softening is one and the other gain satisfies $0<1-k_+<12h$. Eliminating $q,p$ against the two outer squares gives
+
+$$
+S_2^- - S_2^+
+=D_{13}(C_2-C_1)(C_3-C_2)\frac{t(1-k_+)}{T_-(C_2)T_+(C_2)}.
+$$
+
+The difference is positive, and the gap between the middle amplitudes is less than $1400Mh(C_2-C_1)(C_3-C_2)$. When either adjacent gap vanishes, the pair agrees on every reading. Fixed rescalings or linear combinations of the shared Euclidean data preserve the collision. Independently acquiring the middle amplitude at a distinct setting gives a measurable difference. [Positive-portal construction at the two outer commands](https://github.com/the-omega-institute/trureturing-books/commit/0f6c325ad78cd83965b9c1f819deff376467960f)
+
 Counting sign changes in the spectral density gives a sufficient size for every grid. On the parameter domain above, any **14,046,270** distinct points in the same Euclidean window give a uniformly Lipschitz inverse. For detecting every nonzero parameter direction in the linearized readings alone, any **1,775,235** distinct points suffice. The new samples read the same bubble function at different momenta, each with its own kernel. The inverse constant depends on the chosen grid and the parameter domain.
 
 Write $p=P/M_*^2$ for normalized squared momentum. Dividing a bubble-curve difference or a parameter directional derivative by $p$ expresses it as the integral of a signed spectral density $\rho(t)$ against $1/[t(t+p)]$. Let $U_{ij}=(\sqrt{m_i}-\sqrt{m_j})^2$ and $q_{ij}(t)=(t-T_{ij})(t-U_{ij})$. In $t\rho(t)$, each open channel contributes a term $b(t)/\sqrt{q_{ij}(t)}$ with $b$ of degree at most two. For a secant, the numerator is a signed weight times $q_{ij}$. The softening derivative contributes a term involving $\partial_s q_{ij}$. The channel density vanishes at onset, so moving the threshold gives no atom and leaves an integrable inverse-square-root singularity. Combining terms from the same channel at equal softening and dropping zero terms leaves at most 210 terms for a secant and 105 for a directional derivative. The remaining opening thresholds are distinct by disjointness of the bands and strict monotonicity within each band.
