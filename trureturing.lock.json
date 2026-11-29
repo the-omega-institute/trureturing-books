@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9f8edfc664e49350d4f8f831e178c5aef6279a4e",
-  "pinned_at": "2026-11-29T16:24:55Z",
+  "commit": "aa6a2c6227ba0f670c03c7f8073c4e0d7fdc2770",
+  "pinned_at": "2026-11-29T16:55:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -6249,7 +6249,7 @@
       "name": "D5.S3.FiniteGroups.HeapDiscrepancy.BinaryTowerHeapAgreement.agreementCount_digits",
       "kind": "theorem",
       "statement_id": "sha256:f5580303488f0b8b09bdac5e3e8f42c7c89529b1f3fecf5af2729c626443ea9a",
-      "line": 723,
+      "line": 720,
       "signature": "theorem agreementCount_digits (m : ℕ) : agreementCount (id : BitVec (m + 1) → BitVec (m + 1)) = 8 * 6 ^ m",
       "axioms": [
         "Classical.choice",
@@ -6262,7 +6262,7 @@
       "name": "D5.S3.FiniteGroups.HeapDiscrepancy.BinaryTowerHeapAgreement.agreementCount_prefix_le",
       "kind": "theorem",
       "statement_id": "sha256:f5580303488f0b8b09bdac5e3e8f42c7c89529b1f3fecf5af2729c626443ea9a",
-      "line": 649,
+      "line": 646,
       "signature": "theorem agreementCount_prefix_le (m : ℕ) (q : (j : ℕ) → j ≤ m + 1 → BitVec j → BitVec j) (hbase : ∀ h : 2 ≤ m + 1, q 2 h 0 ≠ q 2 h 2 ∨ q 2 h 1 ≠ q 2 h 3) (hlifts : ∀ j (hj : j + 1 ≤ m + 1), 2 ≤ j → Compatible (q j (by omega)) (q (j + 1) hj) ∧ SeparatesFibers (q (j + 1) hj)) : agreementCount (q (m + 1) le_rfl) ≤ 8 * 6 ^ m",
       "axioms": [
         "Classical.choice",
@@ -6275,7 +6275,7 @@
       "name": "D5.S3.FiniteGroups.HeapDiscrepancy.BinaryTowerHeapAgreement.agreementCount_succ_bounds",
       "kind": "theorem",
       "statement_id": "sha256:f5580303488f0b8b09bdac5e3e8f42c7c89529b1f3fecf5af2729c626443ea9a",
-      "line": 488,
+      "line": 485,
       "signature": "theorem agreementCount_succ_bounds {m : ℕ} {q : BitVec m → BitVec m} {Q : BitVec (m + 1) → BitVec (m + 1)} {R : BitVec (m + 2) → BitVec (m + 2)} (h : Compatible q Q) (h' : Compatible Q R) (hQ : SeparatesFibers Q) (hR : SeparatesFibers R) : agreementCount R ∈ Set.Icc (2 * agreementCount Q + 32 * (2 * (2 ^ m) ^ 2 - 2 ^ m)) (6 * agreementCount Q)",
       "axioms": [
         "Classical.choice",
@@ -14256,6 +14256,19 @@
       "statement_id": "sha256:d482a2fc0f3f22eaf7bb8908e49ce75c11fe75eb2d0060168a44dd94d565d390",
       "line": 121,
       "signature": "theorem nyman_beurling_finite_gram_distance (N : ℕ) : (shell N).starProjection = (synthesis N).comp ((moorePenroseInverse (gramOperator N)).toContinuousLinearMap.comp (synthesis N).adjoint) ∧ (distance N ^ 2 : ℂ) = 1 - inner ℂ (correlations N) (moorePenroseInverse (gramOperator N) (correlations N)) ∧ ∀ G : EuclideanSpace ℂ (Fin N) ≃ₗ[ℂ] EuclideanSpace ℂ (Fin N), G.toLinearMap = gramOperator N → (distance N ^ 2 : ℂ) = 1 - inner ℂ (correlations N) (G.symm (correlations N))"
+    },
+    "D5/S3/Observer/Hilbert/NymanGramLower.synthesis_weighted_gram_lower": {
+      "module": "D5/S3/Observer/Hilbert/NymanGramLower",
+      "name": "D5.S3.Observer.Hilbert.NymanGramLower.synthesis_weighted_gram_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:faf11db2288be0568f9805ed9313220e74ecf8605e52d1a477a7a426cc167a47",
+      "line": 464,
+      "signature": "theorem synthesis_weighted_gram_lower (N : ℕ) (c : EuclideanSpace ℂ (Fin N)) : (∑ i : Fin N, ‖c i / ((i.val + 1 : ℕ) : ℂ)‖ ^ 2) ≤ (3 + Real.sqrt 2) ^ 2 * (harmonic N : ℝ) ^ 2 * ‖synthesis N c‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/Hilbert/NymanHalflineZeroSeparation.nyman_halfline_distance_bound": {
       "module": "D5/S3/Observer/Hilbert/NymanHalflineZeroSeparation",
