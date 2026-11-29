@@ -203,6 +203,42 @@ $$
 
 At $\alpha_s(M_Z)=0.118$, evaluating $8[W(\mu_*,M)-W(\mu_*,RM)]-r_*$ gives a negative value for $R=3025146700$ and a positive one for $R=3025146800$. At $\alpha_s(M_Z)=0.117$, the two signs occur at $R=2240800300$ and $2240800400$, respectively. The strict contact unitarity constraint therefore requires $G_0>8.2624\times10^{24}\,\mathrm{GeV}^2$ for step thresholds and $G_0>9.1515\times10^{24}\,\mathrm{GeV}^2$ for finite-momentum thresholds at the central input. Both thresholds increase with $\alpha_s(M_Z)$. Across $[0.117,0.119]$, the corresponding strict lower bounds are $4.7021\times10^{24}\,\mathrm{GeV}^2$ and $5.0211\times10^{24}\,\mathrm{GeV}^2$.
 
+## Recovering two-hub portal phases from threshold readings at finitely many backgrounds {#sec-ou-appa-portal-threshold-phases}
+
+[Chapter 6's five-field portal](ch06-higgs-portals-and-electroweak-scale.md) uses a high-frequency coefficient to complete the phase data. Resolving individual two-particle thresholds extends the reconstruction to $n\ge2$ intermediate fields. Let $m=n+2$, $M(X)=D+XP$, and $D=\operatorname{diag}(d_i)\succ0$. Fix $D$, the diagonal entries of $P$, and the moduli of its nonzero edges. The off-diagonal graph joins each intermediate field to both hubs $a,b$. Assume the bare mass sums $\sqrt{d_i}+\sqrt{d_j}$ for unordered pairs, including self-pairs, are distinct. For distinct intermediate fields $i,j$, require $d_i+d_j\ne2d_h$ for both $h=a,b$. The mass spectra and normalized one-loop two-particle threshold readings at any $2m-5$ distinct sufficiently small positive backgrounds recover every entry of the phase Gram matrix.
+
+Label the mass-squared eigenvalues $\lambda_i(X)$ by their limits $d_i$ at zero. Positivity and separation of the thresholds persist for small positive $X$. A pair with squared masses $u,v$ opens at $s_+=(\sqrt u+\sqrt v)^2$, with leading square-root coefficient $\sqrt{s_+-s_-}/s_+$, where $s_-=(\sqrt u-\sqrt v)^2$. Lower-threshold terms are smooth there, and higher-threshold terms have yet to open. Divide the right increment of the total density at $s_+$ by $\sqrt{s-s_+}$ and take the limit. Dividing by the known coefficient, and by two for off-diagonal pairs, gives $W_{ij}=|\widetilde P_{ij}|^2$.
+
+Each background gives the characteristic polynomial and the mixed moments
+
+$$
+T_{rs}(X)=\operatorname{tr}(M^r P M^s P)
+=\sum_{i,j}\lambda_i^r\lambda_j^s W_{ij}.
+$$
+
+The characteristic coefficients have degree at most $m$ in $X$, and $T_{rs}$ has degree at most $r+s$. Their values and first derivatives at zero follow from the fixed data. Only diagonal entries of $P$ contribute to the first characteristic derivative. Each term of $T_{rs}'(0)$ contains three $P$ factors in a closed walk. The two-hub graph has no triangle through distinct fields, so each such walk uses only diagonal entries and edge moduli. Since $m\le2m-4$, the two pieces of information at zero and the $2m-5$ positive samples interpolate the characteristic polynomial and all moments with $r+s\le2m-4$.
+
+In the moment matrix with $0\le r,s<m$, the remaining entries are $T_{m-1,m-2}=T_{m-2,m-1}$ and $T_{m-1,m-1}$. For $d=2m-3,\,2m-2$ in succession, use
+
+$$
+\frac{1}{d+2}\partial_X^2\operatorname{tr} M^{d+2}
+=\sum_{r+s=d}T_{rs}(X).
+$$
+
+The recovered characteristic polynomial determines the left-hand side. On the right, Cayley–Hamilton reduces each exponent of at least $m$ and lowers the total degree in the exponents. The entries left at degree $d$ are respectively $2T_{m-1,m-2}$ and $T_{m-1,m-1}$. The full moment matrix is now known. The Vandermonde matrix with entries $\lambda_i^r$ recovers $W$ at any sufficiently small $X>0$.
+
+Finally, expand the eigenvectors of two distinct intermediate fields $i,j$ at $X=0$. This gives
+
+$$
+\begin{aligned}
+\widetilde P_{ij}(X)
+&=X\sum_{h=a,b} B_h P_{ih}P_{hj}+O(X^2),\\
+B_h&=\frac1{d_i-d_h}+\frac1{d_j-d_h}.
+\end{aligned}
+$$
+
+Subtract the two known squared terms from $\lim_{X\downarrow0}W_{ij}/X^2$. The remainder is $2B_aB_b\Re(w_i\overline{w_j})$, where $w_i=P_{ai}\overline{P_{bi}}$ and both $B_h$ are nonzero. These entries and the known diagonal $|w_i|^2$ determine the real Gram matrix. Positive semidefiniteness and rank at most two characterize realizable complex phases. The configuration is determined up to a common rotation and complex conjugation. For a four-intermediate example, take bare masses $1,2,4,8,16,32$ and assign the two smallest to the hubs. The binary digits distinguish all unordered mass sums, and each sum of two distinct intermediate squared masses exceeds twice either hub squared mass. Seven positive backgrounds suffice here. If every edge has unit modulus and $|P_{ii}|le2$, the largest absolute row sum is at most six. At $X=k/10000$ for $1le kle7$, Weyl's inequality bounds the shift of each squared mass by $6X$ and the shift of each mass sum by $12X$. Distinct bare mass sums are at least one apart.
+
 ## Four-point certificates for near-minimizing cutoff measures {#sec-ou-appa-cutoff-contact}
 
 The four-point certificate also constrains measures whose total variation approaches the infimum. **Hand derivation.** Keep the five moments fixed. Write $\mu_*$ for the closed-interval minimizer, $T_0$ for its total variation, $S$ for the four contact points, and $F_0$ for the dual function. Let $\varepsilon=\|\mu\|_{\mathrm{TV}}-T_0$ and $d(x)=\operatorname{dist}(x,S)$. If the interior contacts have nonzero quadratic curvature and the endpoint gaps grow linearly inward, Taylor expansion near the contacts and strict separation on the rest of the compact interval give $1-|F_0(x)|\ge\kappa d(x)^2$ for some $\kappa>0$. The two measures have the same five moments, so $\int F_0\,d\mu=T_0$ and
