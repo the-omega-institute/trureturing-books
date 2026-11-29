@@ -136,6 +136,25 @@ $$
 
 At $q=10$ and $R=e$, interval arithmetic gives $1.00582<e^{x_q}\sqrt{60q}<1.00583$. [Tail derivation and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/2674#issuecomment-7245533330)
 
+::: {.example #ex-ou-ch04-gauge-floor-disconnection title="When a mass floor splits the energies of smallest spread"}
+Use the whole $L,R,H,C$ blocks of Chapter Five with equal heavy thermal traces at each mass, at most $9$ total trace units, and continuous one-loop step matching. Vary the common mass floor $M$ from $100$ to $250\,\mathrm{TeV}$. At each comparison energy $Q\ge M_Z$, hold one spectrum fixed across the independent inputs $(e,s,\alpha_s)\in[127.90,127.96]\times[0.23125,0.23133]\times[0.117,0.119]$. Here $e$ is the inverse electromagnetic coupling and $s$ is the squared sine of the weak mixing angle. Adding the same constant to all three inverse couplings preserves the spread. The hypercharge-minus-color reading varies over the widest interval in the box. Half that width, $B=12353975533/139230000000$, bounds the worst spread from below. [Whole-block model](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s03)
+
+Write $t=\log(Q/M_Z)/(2\pi)$, $f=\log(M/M_Z)/(2\pi)$, and $h=t-f$. Equality at $B$ requires the signed $L/R$ and $H/C$ exposures to lie on the segment $(u,v)=(U-z,V-2z)$, where $0\le z\le w=1137/156250$, $U=U_0+11t$, and $V=V_0-(67/2)t$. The intercepts are $U_0=-13177527654743/278460000000$ and $V_0=5499638625023/34807500000$. For $Q\ge M$, an allocation of $k$ $L/R$ pairs and $j$ $H/C$ pairs gives $|u|\le kh$ and $|v|\le jh$ and costs $4k+j$ trace units. Below the floor the heavy exposure vanishes and the central hypercharge-minus-color reading lies strictly above the value required for equality. [Equality segment and trace budget](https://github.com/the-omega-institute/trureturing-books/issues/3863#issuecomment-7259687081)
+
+Only the three maximal rectangles need to be checked. The energy window for $(0,9)$ stays inside the window for $(1,5)$. Intersecting the other two rectangles with the equality segment gives the right endpoint $t_1^+$ for $(1,5)$ and the left endpoint $t_2^-$ for $(2,1)$. These satisfy
+
+$$
+\begin{aligned}
+t_1^+ &= (w-U_0-f)/10,\\
+t_2^- &= (V_0-2w+f)/(69/2),\\
+t_2^- - t_1^+ &= \frac{89}{690}(f-f_*),
+\qquad f_*=\frac{324484556329}{272340000000}.
+\end{aligned}
+$$
+
+At $M_*=M_Z\exp(2\pi f_*)$, the windows meet at their shared closed endpoint, at about $3.54847\times10^{14}\,\mathrm{GeV}$. Here $z=w$ and $u=v=h$. One positive $L/R$ pair and one positive $H/C$ pair, both at the mass floor, attain this point at a cost of $5$ trace units. The critical mass satisfies $162614.374<M_*/\mathrm{GeV}<162614.375$. Within the stated sweep, the energies attaining $B$ form one closed interval for floors through $M_*$. Above $M_*$ they form exactly two closed intervals, and the ratio of the facing endpoints is $(M/M_*)^{89/690}$. At $M=250\,\mathrm{TeV}$, for instance, $3.50\times10^{14}\,\mathrm{GeV}$ lies between the windows and the worst spread is strictly greater than $B$. All three inverse couplings stay above $8$ along the attaining runs. [Written derivation and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/3897#issuecomment-7260340326)
+:::
+
 Before marching through the all-phase obstructions and conditional crossings, we anchor the chapter's two algebraic engines in Lean 4 kernel-verified theorems: the Lagrange–Gram sum-of-squares identity that turns every Cauchy–Schwarz defect and dual-projection bound into explicit nonnegativity, and the exact rational Ramanujan margin theorem on the norm-5 Lubotzky–Phillips–Sarnak (LPS) shell that certifies discrete spherical-sum spectral gaps without floating-point drift.
 
 ::: {.theorem #thm-ou-ch04-lagrange-gram title="Lagrange–Gram Sum-of-Squares Identity" lean="D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity"}
