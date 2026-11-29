@@ -313,6 +313,16 @@ Take $u=-1-\mathbf{i}-\mathbf{j}-\mathbf{k}$ and $v=1+\mathbf{i}$. List $a u^r v
 For any member of either of the first two orbits, the third orbit has $6,72,204,216,78$ members at distances $8,9,10,11,12$, respectively, and zero at every other distance. The generating operations preserve the distance and permute the target orbit, so the distribution is constant within each source orbit. If only a simultaneous flip of all $24$ signs is allowed, the counts at distance $8$ from masks $0$ and $43$ to the target orbit become $2$ and $6$, respectively.
 :::
 
+**The first improving interval for reversal residuals (hand derivation).** Fix the outer rays $[1]$ and $[q]$, with $q=1+p\mathbf i+b\mathbf j$, integers $1\le b<p$, and $\gcd(b,p)=1$. For integers $1\le x\le H<p/2$, display the middle ray as $m_x=(H,x,y_x,0)$ with $y_x$ nearest to $bx/p$. The products in the two orders differ by $\bar m_xq-q\bar m_x=-2e_x\mathbf k$, where $e_x=bx-py_x$. Any representative $(s,X,Y,0)$ gives the same signed residual through $e_x=H(bX-pY)/s$.
+
+Let $\delta$ be the centered residue of $b$ modulo $p$ and set $A=|\delta|$, $t=\operatorname{sgn}(\delta)e_x$, and $R=|e_x|$. At a backward lag $1\le d<x$, the phase $t-dA$ is congruent to $\operatorname{sgn}(\delta)e_{x-d}$ modulo $p$. A strict improvement $|e_{x-d}|<R$ occurs exactly when the phase lies in some interval $kp+[-R+1,R-1]$ with $k\in\mathbb Z$. If $x>1$ and the adjacent index fails to improve, then $t-A\le -R$ and all later phases stay below the interval centered at zero. The first interval they can hit is $[L,U]=[-p-R+1,-p+R-1]$. When $t-(x-1)A\le U$, the first lag that reaches or passes its upper endpoint is
+
+$$
+d_*=\left\lceil\frac{t-U}{A}\right\rceil .
+$$
+
+If $t-d_*A\ge L$, then $x-d_*$ is the next strict record, with centered signed residual $\operatorname{sgn}(\delta)(t-d_*A+p)$. A phase below $L$ leaves the lower intervals to check. For $(p,b,H)=(20,9,7)$ at $x=7$, the phase is $3-9d$. At lag $3$ it is $-24$, which skips $[-22,-18]$. Lag $5$ hits the next interval at its endpoint $-42$, giving $|e_2|=2<3$.
+
 ## 3.4 The Real-Shadow Completion Boundary: From Rank-Five Embedding to Unit-Quaternion Isomorphism {#sec-ch03-real-shadow-completion}
 
 On the classical side, `TernaryComparison` has a real-valued reading and assumes cancellation, associativity, symmetry, separation, nonnegativity, bilateral invariance, and finite Gram positivity for real coefficients. Consider noncommutative models on preconnected, locally compact carriers with continuous ternary transport and with $y\mapsto\kappa(x,y)$ continuous at $y=x$ for each $x$. Require a map into $\mathbb R^d$ that is continuous and injective on a neighborhood of a point, and a feature map into $\mathbb R^r$ whose inner product gives the reading. A model in this class exists exactly when $d\ge3$ and $r\ge5$. The signed real unit quaternions attain $(d,r)=(3,5)$ with reading $(1+\langle u,v\rangle)/2$ and imaginary coordinates on the positive-real-part hemisphere. See the frozen classical declaration [`exists_model_tfae`](lean:D5/S3/Quantum/AURICOmega/DimensionRankRealization.exists_model_tfae).
