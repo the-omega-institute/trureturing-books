@@ -198,6 +198,12 @@ $$
 
 Do not subtract $\mathcal E_{23}$ again. The completions are entire, so there is no pole main term. The trivial zeros of $L_\lambda$ at $0,-1,\ldots$ cancel the Gamma poles; the term $-W(0)$ in the preceding uncompleted formula is not added here. Root numbers are constant and have zero logarithmic derivative.
 
+### Which nodes can reproduce a Weil moment? {#sec-ou-appb-weil-model-nodes}
+
+The zeta case illustrates the restriction imposed by a finite choice of nodes. Under classical RH, the Guinand–Weil test $e^{-\tau u^2}(a+bu^2)^2$ with $\tau>0$ gives a weighted sum of squares on the squared ordinates $x=\gamma^2$. After grouping both signs of each ordinate, the node weight is the total analytic multiplicity times $e^{-\tau x}$. Reproducing the sum for all real $a,b$ requires matching mass and the first two moments.
+
+Take the positive integers as model nodes and assign probabilities $(3/4)(1/4)^{x-1}$. The three moments are $1,4/3,20/9$. The polynomials $x-2$ and $(x-1)(x-3)$ have averages $-2/3$ and $-1/9$, respectively. Each is negative at just one positive integer, so every exact positive rule must keep both $1$ and $2$. The polynomial $(x-1)(x-2)$ vanishes at both nodes and has average $2/9$, forcing a third node. Nodes $1,2,3$ with weights $7/9,1/9,1/9$ suffice. If nodes can lie anywhere on the nonnegative real axis, $1,8/3$ with weights $4/5,1/5$ give the same moments, and positive variance rules out a single node. [@thm-ou-ch03-imported-rh] · [Exact check and Gaussian-weight argument](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262192608)
+
 ### Direct Positivity in a Short Interval {#sec-ou-appb-cm-short-support}
 
 Positivity for arbitrary support remains open, but the complete quadratic form can be controlled directly in a concrete short interval. The following is a manual derivation (`ARGUED`), using neither RH, Dirichlet GRH, nor the desired CM zero localization. If $f\in C_c^\infty(\mathbb R)$ has support contained in an interval of length $0<L\le4\log2$, then

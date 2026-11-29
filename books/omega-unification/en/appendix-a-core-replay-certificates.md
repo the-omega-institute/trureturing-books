@@ -360,6 +360,8 @@ H'_{ij}=(i-j)^2\prod_{\nu=1}^{3}(i+j+\nu)\bigl(ij+b(i+j)+c\bigr).
 $$
 Symmetry leaves twenty-one minors of order five, one for each omitted row $i$ and column $j$ with $i\le j$. Their ideal in $\mathbb{Q}[b,c]$ has reduced Gröbner basis $\{1\}$. They have no common complex zero, so the three backgrounds give rank at least five for this design and hence in general position.
 
+The parabolic witnesses also give a constant background count in general position. Use four eligible backgrounds for $k=7$ and five for $k\ge8$. A nonzero complex matrix of rank at most four in the linear kernel would give a common zero of the minors of order five in the projective space of residual coefficients of $\Delta F=JR$. As in the six-group case, projective projection makes the exceptional design set closed algebraic. To extend the parabolic arguments to complex coefficients, replace the sign rule by the derivative equations. A polynomial with $N$ nonzero monomials has multiplicity below $N$ at a nonzero point, because its first $N$ derivative values, starting at order zero, give an invertible falling-factorial Vandermonde system. In the odd six-term case, the first- and third-derivative equations still have a complex kernel spanned by the same real vector. Scaling to that vector gives the same contradiction. The rank arguments then apply over the complex numbers. The witnesses rule out common zeros and give these background counts when bare squared masses, slopes and backgrounds are jointly in general position.
+
 **A two-background obstruction for five groups.** With five spectral lines and no triple intersection, every pair of eligible backgrounds admits two distinct Gram matrices of rank at most two with identical mass spectra at both backgrounds. The two candidates can share a strictly positive diagonal, realized with one intermediate per group. This obstructs a guarantee that applies to all edge moduli.
 
 Homogenize the polynomial. The kernel of the two sampled spectra consists exactly of $\Delta F=(X-X_1t)(X-X_2t)L(z,X,t)$ with $L$ a homogeneous linear form. Row $i$ of the corresponding kernel matrix $H$ vanishes precisely when $L$ vanishes at the four intersections on spectral line $i$. Neither sampled factor vanishes at those intersections. For a finite intersection this follows from the requirement that group diagonal values be distinct at each sample. At an intersection at infinity, $X\ne0$, since $X=t=0$ would also force $z=0$ on a spectral line. Thus row $i$ vanishes exactly when $L$ is proportional to the factor for line $i$.
@@ -585,14 +587,26 @@ $$
 L=c^2+c-1+\frac{3}{64}.
 $$
 
-If a failing law assigns mass $m>1/2$ to an excluded arc, mix it with the zero-deficit target law. The mixture remains failing while the failing component has weight approaching $1/(2m)$ from above. Its deficit approaches $\Delta/(2m)<\Delta$. Thus the infimum $F$ is itself a safe budget. Applied to the moved witness, this gives the current bracket
+If a failing law assigns mass $m>1/2$ to an excluded arc, mix it with the zero-deficit target law. The mixture remains failing while the failing component has weight approaching $1/(2m)$ from above. Its deficit approaches $\Delta/(2m)<\Delta$. Thus the infimum $F$ is itself a safe budget. Diluting the three-atom witness above gives $F\le(50/51)\Delta_m$.
+
+With $a=(-3+4i)/5$ fixed, how large can the real mean be at the prescribed fourth moment? Write $m_4=-3/4$. Removing mass $p\ge1/2$ at $a$ leaves a normalized remainder with fourth moment $w=u+iv=(m_4-pa^4)/(1-p)$. Since $a^4=(-527+336i)/625$, expanding $|m_4-pa^4|^2\le(1-p)^2$ cancels the quadratic terms and gives $p\le P=4375/7352$. Put $f(t)=\cos(\arccos(t)/4)$. The half-angle bound above gives the largest real mean
 
 $$
-L+\frac{9}{256}\le F\le\frac{50}{51}\Delta_m
+M(p)=-3p/5+(1-p)f(u).
+$$
+
+Indeed, $f$ is strictly concave. Equality forces the real fourth power of the remainder phases to equal $u$ almost surely and selects the roots $e^{\pm i\phi}$ of largest real part, with $\phi=\arccos(u)/4$. The imaginary moment uniquely fixes their proportions at $(1\pm v/\sqrt{1-u^2})/2$. Throughout $1/2\le p\le P$, we have $v<0$ and $|w|\le1$, so the weights exist and are nonnegative. At $P$ the positive-angle weight vanishes. This proves feasibility on the whole interval. Moving some mass from $a$ to $-ia$ preserves the fourth moment and gains $7/5$ in real mean per unit moved, so $M$ decreases strictly.
+
+The deficit for a strict majority at $a$ thus has infimum $D_a=c+3/10-f(-821/1250)/2$, attained only in the limit at half mass. There one can send $a$ to $z_+$ and both remainder atoms to $z_-$ along chords shorter than $R$. The diluted three-atom witness retains target phases whose fourth powers have real part $-3/4\ne-821/1250$, so uniqueness gives $D_a<(50/51)\Delta_m$.
+
+Changing the majority phase improves the bound strictly. Take $b=x+iy=(-1121+1560i)/1921$ with mass $p=501/1000$. Substitution of $b$ for $a$ in the remainder formula gives $|w|<1$. With $T(t)=8t^4-8t^2+1$, direct comparison gives $T(832/1000)<u$ and $T(841/1000)>-821/1250$. Monotonicity of $T$ on the principal-root interval puts the new real mean above $121/1000$ and $M(1/2)$ below it. Since $(1+x)/y<1/\sqrt3<\tan\theta$, the chord from $b$ to $z_-$ exceeds $R$, and capacity forces at least $1/1000$ of the mass across it. Hence
+
+$$
+L+\frac{9}{256}\le F<D_a<\frac{50}{51}\Delta_m
 <\Delta_m<c-\frac{307}{3000}<D_*.
 $$
 
-The exact value of $F$, its limiting laws, joint-law transport, and physical current matching remain open. [Calculation and transport plan](https://github.com/the-omega-institute/trureturing-books/issues/3346#issuecomment-7259752624)
+The exact value of $F$, its limiting laws, joint-law transport, and physical current matching remain open. [Calculation and transport plan](https://github.com/the-omega-institute/trureturing-books/issues/3346#issuecomment-7262784520)
 
 ## Lower bound on the cost of four preselected bubble readings {#sec-ou-appa-bubble-four-point}
 
@@ -807,6 +821,16 @@ $$
 A threshold can use half the smallest such bound over the possible $(q,d)$ pairs.
 
 The $2^k$ bound is sharp for known templates consisting of $k$ triangles in series, even for exact deterministic adaptive readings. Set the unshifted diagonal to six. In triangle $i$ take the two path hops through its private vertex to be one and choose its direct hop to be $1/(6+\lambda b_i)$ with $b_i\in\{0,1\}$. These examples satisfy $3I\preceq K\preceq9I$ and can use $\kappa=1/(6+\lambda)$. Eliminating the private vertex with shift bit $x_i$ gives effective hop $1/(6+\lambda b_i)-1/(6+\lambda x_i)$. The tridiagonal endpoint cofactor is nonzero exactly when every $x_i$ differs from $b_i$. The unknown vector $b$ can make any one pattern the sole successful pattern, so the zero transcript forces inspection of all $2^k$ patterns. The reduced chain satisfies the hypotheses of the OmegaMath tridiagonal endpoint lemma. [Pinned Lean statement](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Quantum/Matrix/JacobiEndpointResolvent.lean#L296)
+
+A simple, 2-connected template block of cycle rank two has three internally disjoint branches between two poles. At most three settings suffice for any pair of ports in the block. Use the baseline and two separate one-vertex shifts. If both ports lie on one branch and at least one is internal, mark a nonport pole and an internal vertex on either other branch that has one. Deleting the pole isolates an active direct port segment. If that segment is broken, at most two detours remain, and deleting the second mark isolates one when both survive. If the ports are internal to different branches, mark the two poles. A surviving path through just one pole becomes unique when the other is deleted. If neither one-pole path survives, the two paths through both poles cannot both survive, since together they would activate both one-pole paths. Each of these deletions gives the one-coordinate cofactor test above.
+
+If the ports are the poles, mark an internal vertex on each of two different branches. After eliminating branch interiors, the off-diagonal entry of the two-port Schur complement is the sum of the three branch contributions. An incomplete branch contributes zero. On an intact marked branch its contribution is a fixed nonzero hop product with sign divided by a positive interior determinant. Adding the shift strictly increases that determinant, so the effective hop changes. If both marked branches are incomplete, connectivity forces the unmarked branch to survive by itself.
+
+Three is sharp even for adaptive exact readings. Use the four-vertex template with edges $st,sa,at,sb,bt$, diagonal six, and $K_{sa}=K_{sb}=1$. For any two distinct bit settings $(x_0,y_0),(x_1,y_1)$ on $a,b$, set $p=K_{at}=y_1-y_0$, $q=K_{bt}=x_0-x_1$, and $K_{st}=p/(6+\lambda x_0)+q/(6+\lambda y_0)$. The connected kernel obeys $3I\preceq K\preceq9I$. Its effective hop at $(x,y)$ is
+$$
+\frac{\lambda}{6(6+\lambda)}\bigl[p(x-x_0)+q(y-y_0)\bigr],
+$$
+so both queried readings vanish. On the all-zero transcript, a two-query strategy cannot distinguish this kernel from $6I$.
 
 ## A wall-site source on the nineteen-site Gaussian shell {#sec-ou-appa-gaussian-wall-source}
 
