@@ -645,6 +645,23 @@ $$
 
 On $|h|\le r<m/4$, a polynomial times $e^{-(m-4r)t}$ dominates the integrand and its derivatives through order six. The expression is even in $h$. Expanding the two orthogonality conditions at powers $h^0,h^2,h^4$ therefore uses the same two-by-two moment matrix of $d\nu_0=e^{-mt}(t-1)^5t^{-2}\,dt$ at each order. Substituting the coefficients into the normalization formula reduces the calculation to the first nine moments of $d\nu_0$, which integration by parts and the alternating series for $E_1(m)$ bound. Interval arithmetic gives opposite signs of the quadratic coefficient at the endpoints of a narrower interval inside the displayed bounds and a strictly decreasing ratio of that coefficient to the leading term across the interval. This identifies a unique local zero $m_*$. Enclosing the quartic coefficient over that midpoint interval gives the bounds on $D_*$.
 
+**Cutoff width for unit-weight spectra at exact heat (hand derivation and interval arithmetic).** Set the bare vacuum term to zero. The eight reference states have unit weight and squared masses $i/2$ for $1\le i\le8$. Fix the eighth comparison mass squared at $4+10^{-8}$ and solve for the first seven within $10^{-7}$ of their reference values. Require the two spectra to agree in heat derivatives of orders zero through four at inverse cutoff $1$ and in $J_0,J_1$. An interval contraction gives these positive squared masses. Write $h,g$ for the two heat traces and impose $h(s)=g(t)$. Use $q=\max(s,t)$ for the larger inverse cutoff. If each slope reading has absolute error allowance $e$, the two spectra admit a common reading exactly when $E(q)=|g'(t)-h'(s)|/2\le e$. The feasible values of $q$ at exact heat have width $W(e)$.
+
+In each closed band below, the strictly decreasing traces give a continuous arc of exact heat matches. There is one simple crossing per band. The heat difference equals the inverse cutoff times the Laplace transform of the cumulative state-count difference. The count difference changes sign at most seven times, so repeated application of Rolle’s theorem gives at most seven zeros of the transform, counted with multiplicity. Inverse cutoff $1$ accounts for five, and the verified opposite endpoint signs force one simple zero in each band. On either side of the crossing the higher trace supplies the larger cutoff. Write $f$ for that trace, $v_f=-f'$, $k_f=f''/v_f$, and $K=\sigma(k_g(t)-k_h(s))$, with $\sigma$ the sign of $g'(t)-h'(s)$. Differentiating the exact match gives
+
+$$
+2E'=v_f K,\qquad 2E''=v_f(K'-k_fK),\qquad W''=-\frac{E''}{(E')^3}.
+$$
+
+The derivatives of $E,K$ use $q$, and those of $W$ use $e$. With weights $z e^{-uz}$, $k_f$ is the mean squared mass $z$, and its derivative in the inverse cutoff $u$ is minus the variance. Between first overlap and saturation, the feasible interval has a fixed left endpoint and right endpoint $E^{-1}(e)$. Pair the heat derivatives at a common cutoff with a cubic exponential jet and a bounded real remainder. The mean value theorem controls the shift to the exact match. On 32 cells per band, these bounds give $E'>0$, $E''<0$, and the conservative curvature bounds below. The initially higher trace falls faster at the crossing, so $v_f$ decreases at the switch while $K$ stays continuous and positive. The resulting upward jump in $W'$ gives strict convexity of $W$ from first slope overlap to saturation of the matching arc.
+
+| Inverse-cutoff band | Lower bound on $W''$ on both smooth portions |
+| --- | ---: |
+| $[2.72485678499,2.74485678500]$ | $9.0\times10^{23}$ |
+| $[5.53997751405,5.55997751406]$ | $1.09\times10^{26}$ |
+
+Every feasible cutoff pair uses the same two spectra, with comparison $J_2$ exceeding reference $J_2$ by about $2.56591154804\times10^{-13}$. These readings vary the proper-time cutoff and the corresponding heat-trace slope. The order-33 readings in Chapter 13 differentiate relative action in the winding phases.
+
 **Vacuum and heat trace at different cutoffs (hand derivation, `ARGUED`).** Take two positive spectra with the same known positive total weight, zero bare vacuum term and squared masses in $[0,Z]$, where $0<Z<\infty$. Can a vacuum reading $F(u)$ at $u>0$ and a heat trace $H(v)$ at a different $v>0$ identify a single reference layer? Normalize the total weight to one and set $x=e^{-vz}$, $a=e^{-vZ}$ and $f(x)=B(u,-\log(x)/v)$. The heat trace gives the mean of $x$ and the vacuum reading gives the mean of $f(x)$. When $f$ is strictly convex, equality in Jensen's inequality identifies a single layer. The sharp condition for identifying **every** single layer is
 
 $$
