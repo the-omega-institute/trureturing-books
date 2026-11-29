@@ -552,6 +552,13 @@ The exact enumeration uses $c=0,1,2$ and the four orthogonal orbits of $\ell$. T
 | Norm $1$ | 384 | 2,240 | 0 |
 | Norm $2$ | 384 | 0 | 2,240 |
 
+A construction with exactly $2+3j$ unshifted readings starts from 31 readings. The four digits give the coordinates in $\mathbb F_3^4$. Use two zero shifts, one copy of 0021, and one copy of both the vector and its negative for every entry below. Keep the repeated entries.
+
+    0100 0102 0110 1000 1002 1010 1100
+    1100 1112 1112 1121 1200 1211 1222
+
+For each nonzero field $x$, count the shifts $p$ with $x\cdot p\ne q(x)$ to obtain its Hamming distance from zero. Among the 80 fields, the distances 20 through 26 occur 17, 23, 14, 15, 3, 7, and 1 times, respectively. Adding $j$ balanced blocks increases every distance by $36j$, giving minimum distance $20+36j$. At 133 readings with eight unshifted, liftability can therefore be decided after any 45 reading errors. The field 0100 differs from zero in exactly 92 positions. Taking the reading of each field in 46 of those positions gives a corrupted word consistent with either field.
+
 Which controls give the best chance of guessing the full obstruction? Give the $3^r$ obstructions equal prior probabilities, where $r=\dim W$. A decoder can guess one obstruction correctly per distinct phase word, so its optimal success rate is the number of distinct words divided by $3^r$. Write $n=\dim U$, $R=K\cap U$, $\rho=\dim R$ and $m=\dim K-\rho$. Fixing the linear reading $\lambda=B(x,-)|_U$ leaves an affine coset of $K$. If $\lambda$ is nonzero on $R$, moving along the radical cycles the quadratic reading through all three values equally often. Otherwise, completing the square leaves a nondegenerate form of rank $m$, which takes $\min(3,1+m)$ values. Thus there are exactly $3(3^n-3^{n-\rho})+3^{n-\rho}\min(3,1+m)$ distinct words.
 
 With one independent direction missing, an anisotropic invisible line gives optimal full recovery probability $2/3$ and still permits the correct lift decision on every background. An isotropic invisible line raises the optimal full recovery probability to $7/9$, while a nonzero obstruction on that line is indistinguishable from zero. On the triple lens sum, the control planes $e_1^\perp$ and $(1,1,1)^\perp$ give respectively $18$ and $21$ distinct words for the $27$ obstructions. [Phase-word multiplicities and optimal guessing](https://github.com/the-omega-institute/trureturing-experiments/blob/7b344caa4acc3581fae8d93c2672d4245ccc80b7/experiments/ch39-omega-research/replay/ch39-triality-flat-lift.md#ambiguity-of-a-restricted-reading)
