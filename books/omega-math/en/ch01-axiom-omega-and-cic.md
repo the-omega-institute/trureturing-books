@@ -81,7 +81,7 @@ E_- = \frac{1}{2^{150}M}\left(1-\frac{24}{25N}\right),
 E_+ = \frac{1}{2^{150}M}\left(1-\frac{179}{200N}\right).
 $$
 
-At radius $E_-$, each allowed reading fits at most one slope. At radius $E_+$, two distinct slopes can share an allowed reading. Expressed in units of the precision contract $1/M$, the two radii differ by just $13/(200\cdot 2^{175})$. [Projective fidelity in Chapter 2](ch02-homogeneous-projective-line.md#def-ch02-qp1-kappa-spread)
+At radius $E_-$, each allowed reading fits at most one slope (see the [modular exclusion in the denominator windows and replay code](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7258161431)). At radius $E_+$, two distinct slopes can share an allowed reading. Expressed in units of the precision contract $1/M$, the two radii differ by just $13/(200\cdot 2^{175})$. [Projective fidelity in Chapter 2](ch02-homogeneous-projective-line.md#def-ch02-qp1-kappa-spread)
 
 From mathematical logic, finite horizons offer a second deep safeguard. Over the unbounded integer ring $(\mathbb{Z}, +, \times)$, arbitrary existentially quantified Diophantine equations are undecidable by the negative solution to Hilbert's tenth problem (Yu. Matiyasevich, 1970, `ARGUED`). Inside any bounded finite horizon $M$, every boundedly quantified arithmetic claim is constructively decidable in finitely many steps. The observer precision contract is simultaneously a statement of physical honesty and a natural boundary of algorithmic decidability.
 

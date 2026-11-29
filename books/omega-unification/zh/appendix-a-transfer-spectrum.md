@@ -162,7 +162,15 @@ L(\beta)=\left(2+\frac6m+\frac{4\sqrt2}{m^2}\right)
 $$
 零温由频率积分给出同式极限。在线段上积分 Hessian，键流差与原点 Hessian 作用在 $y-x$ 上的差距至多为 $10^{-5}L(\beta)\|y-x\|_2$。中温的 $32$ 个区间逐片扣除该余量，高温对 $\beta K_T$ 扣除相应缩放后的余量，低温用基态间隙扣除热误差和角度余量。三段合计得到完整键流割线下界 $2.2312\times10^{-5}\|y-x\|_2$。键流差也属 $S$，双缺边估计再乘 $1/\sqrt{19}$ 即给所示下界。该反演以给定温度和指定高斯核为条件。相互作用下的曲率控制仍待建立。[全温区原点间隙](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7258767240) · [有限角导数界和区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7258925234)
 
-逆温若也未知，原点的可逆曲率只保证局部存在一条以 $\beta$ 为参数的等键流曲线。对任一补测标量 $O$，沿曲线的导数是雅可比的舒尔补 $\partial_\beta O-(\nabla_\xi O)^TK_T^{-1}\partial_\beta j_T$，式中角与电流均用树规范坐标。区间计算在 $3.29736434284<\beta<3.29736434296$ 找到原背景上的临界点。总均方振幅在穿过该点的等流曲线上有严格局部极小值，因此相邻曲线点可同时给出相同的全部键流和振幅。热平均总能量在临界点沿曲线的一阶导数位于 $(-0.0610,-0.0609)$，故能量与键流的联合读数在该点附近可辨温度与通量。整个温区的联合辨识仍开放。[振幅极小值、能量斜率与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259004413)
+**温度与相互作用也未知时。** 沿用第 $11431$ 枚正零点的连续时间空间核，取动能算子 $-\Delta/4$，加入共同的逐站势 $\lambda\sum_j|\phi_j|^4$，其中 $\lambda\ge0$。记 $A=\sum_j\langle|\phi_j|^2\rangle$，$E=\partial_\beta(\beta F_\beta)$。在 $117$ 条独立树规范键流之外，只补测 $A$ 时，即使已知 $\lambda=0$，也会在逆温 $3.29736434284<\beta<3.29736434296$ 附近失去局部唯一性。当地的高斯等流曲线中，$A$ 有严格极小值。改测 $E$ 后，高斯模型在原角背景的每个有限 $\beta>0$ 都局部可辨。令 $a_i$ 为 $H$ 的特征值，$g_i=\coth(\beta\sqrt{a_i}/2)/(2\sqrt{a_i})$，$b_i=\partial_\beta g_i<0$，$U_{ei}=(\partial_{\xi_e}H)_{ii}$ 在 $H$ 的本征基中取值。消去角速度后，等流能量导数为
+$$
+E_{\beta|j}=\sum_i b_i\big[2a_i-(U^T K_T^{-1}U(g+\beta b))_i\big].
+$$
+括号内每个模态系数在整个有限温区均大于 $1.54625$，因此等流能量严格下降。[振幅极小值](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259004413) · [全温区等流能量证书](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259068525)
+
+若 $\lambda$ 也未知，则同时读 $A$ 和 $E$。在 $\lambda=0$，自由能的耦合右导数由复高斯四阶矩给出，$W_4=2\sum_i[g_\beta(H)_{ii}]^2$，其中对角元取在站点基下，$g_\beta(a)=\coth(\beta\sqrt a/2)/(2\sqrt a)$。耦合列的三块分别是 $\nabla_\xi W_4$、$\partial_h W_4$、$W_4+\beta\partial_\beta W_4$，其中 $h$ 是加到空间核上的统一对角源。把完整雅可比的角块 $K_T$ 消去，记剩余两行 $A,E$ 与两列 $\beta,\lambda$ 组成的舒尔补为 $J_2$。在第 $11431$ 枚背景，$\det J_2<0$ 对每个有限 $\beta>0$ 成立。区间证书在高温侧缩放行列后用 Matsubara 级数包围，在中温以 $126$ 个闭区间和 Taylor 余项验证预条件矩阵可逆，在低温从 $\beta=12$ 起用谱频率的指数尾界。因 $E_{\beta|j}<0$，固定键流与能量时剩余导数 $A_{\lambda|j,E}=-\det J_2/E_{\beta|j}$ 严格为负。有限逆温下，正定高斯环路的有限矩控制这些读数的导数，使它们连续延伸到 $\lambda=0$。在每个边界点附近，将读数差沿参数线段积分，可把非线性余量控制在该点雅可比最小奇异值以下。因此原角高斯边界的每一点都有一个相对邻域，联合读数在其中唯一确定通量、逆温和非负耦合。[全雅可比的书面推导与区间程序](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259329150)
+
+第 $45$ 枚正零点在同一图、动能和逐站势下出现秩降。原角高斯边界在 $2.82237672<\beta_c<2.82237697$ 内有唯一的临界点，联合雅可比的秩为 $118$，而 $K_T$ 仍可逆且等流能量斜率非零。故在当地可用 $(j,E,\lambda)$ 作坐标。记 $y_c=(j_c,E_c)$ 为临界读数。在固定 $y_c$ 后，$A$ 的耦合一阶右导数为零，二阶右导数在 $(12.84490,12.84491)$ 内。因此临界读数组本身在物理半邻域内只有高斯边界解。若取原角高斯背景上略小于 $\beta_c$ 的逆温来设定 $(j,E)$，则 $A_{\lambda|j,E}$ 在零耦合处为负，且在一个小的正耦合处穿过零。极小值上方的相近振幅读数有两个严格正的耦合解。这样，任意靠近临界背景都存在两组参数给出相同的全部 $119$ 个读数。第 $11431$ 枚背景的单射邻域随逆温而定。原生重子流与接触项仍需从主配分函数确定。[秩降证书](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259329150) · [固定键流与能量的二阶耦合响应](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259420207)
 
 ## 十九站四次作用的静态源标定 {#sec-ou-appa-quartic-static-exchange}
 

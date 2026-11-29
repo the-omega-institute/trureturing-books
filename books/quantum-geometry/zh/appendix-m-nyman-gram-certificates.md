@@ -318,7 +318,15 @@ $$
 
 例如，取抽象 Gram 数据 $a=(1,1/2)^{\top}$、$Z=(-1/2,1)^{\top}$、$H_0=ZZ^{\top}$。完整 $H_0$ 奇异，但 $A=25/16>0$；令 $r=e_1$，则 $s=1$、$h=-5/8$、$b_*=(4/5,2/5)^{\top}$，误差精确为 $1/4$，以 $E=0$、$g_Z=25/16$ 即可认证。这仅说明受限检验可覆盖完整谱隙检验无法覆盖的数据，不声称这些是实际 Nyman 基的内矩阵。以上受约束恒等式和包络界均为**手工推导，未另经 Lean 核验**。
 
-**直接用加权残差认证实际 Nyman 合成。** 附录 N 的加权 Gram 下界给出 $\sum_{k=1}^K|d_k/k|^2\le 36H_K^2\|T_Kd\|_2^2$，其中 $H_K=\sum_{k=1}^K1/k$。用这条界可在原系数坐标中完成认证。见 [@rem-ch34-nbb-gram-spectral-and-pruning]。
+**直接用加权残差认证实际 Nyman 合成。** 对任意自然数 $K$ 和复系数 $d\in\mathbb C^K$，[加权 Gram 下界](lean:D5/S3/Observer/Hilbert/NymanGramLower.synthesis_weighted_gram_lower) 给出
+
+$$
+\sum_{k=1}^K |d_k/k|^2
+\le (3+\sqrt{2})^2 H_K^2\|T_Kd\|_{L^2((0,\infty),dx)}^2,
+\qquad H_K=\sum_{k=1}^K\frac1k .
+$$
+
+合成算子为 $T_Kd(x)=\sum_{k=1}^K d_k\{1/(kx)\}$。下文将这条界用于实系数。由 $\sqrt{2}<3/2$ 得 $(3+\sqrt{2})^2=11+6\sqrt{2}<20$，可取有理常数 $20$。
 
 设 $d=r/s-b_*$，其中 $s=a^\top r\ne0$，并取任意有理数 $\tau$。由 $a^\top d=0$ 和 $b_*$ 的约束驻点方程得
 
@@ -329,7 +337,7 @@ $$
 令 $e=H_0r-\tau a$。加权柯西–施瓦茨给出 $|d^\top e|\le\|(d_k/k)_k\|_2\|(ke_k)_k\|_2$。代入 Gram 下界，在 $\|T_Kd\|_2>0$ 时约去一份合成范数后平方。合成范数为零时误差界直接成立。由逐项包络 $|H_0-\widehat H_0|\le E$，可取全有理预算
 
 $$
-\mathcal D_K^{\mathrm{wt}}=\frac{36H_K^2}{s^2}
+\mathcal D_K^{\mathrm{wt}}=\frac{20H_K^2}{s^2}
 \sum_{k=1}^K k^2
 \bigl(|(\widehat H_0r)_k-\tau/k|+(E|r|)_k\bigr)^2,
 \qquad
@@ -532,7 +540,7 @@ $$
 
 这是牛顿展开逐项求和所得，使用了 $\sum_{i=0}^{n-1}\binom{i}{m}=\binom{n}{m+1}$。只需 $D+1$ 个多项式值，二项式数的位长至多 $(D+1)(L+1)$。对每块的积分多项式，$(3\cdot2^s)^{D+2}(D+2)!$ 是公分母。乘入留数因子后额外分母至多 $K^2$。各块、留数类和条目的数目均为 $K,L$ 的多项式，位置和多项式值的分子分母位长也为多项式。
 
-令 $d=K-1$，沿用附录 N 中常数因子为 $36H_K^2$ 的加权 Gram 不等式，取 $g=(36K^4)^{-1}$。因为 $(Zy)_k=y_k$ 对 $k\ge2$ 成立且 $H_K\le K$，有 $A\succeq gI$。选 $L$ 使 $\varepsilon\le 2^{-p}g^2/(5d^2)$，只需 $L=p+O(\log K)$。逐项包络给出 $\|\widehat A-A\|_{\mathrm{op}}\le d\varepsilon\le g/2$ 及 $\|\widehat q-q\|_{\ell^2}\le\sqrt d\,\varepsilon$。于是 $\widehat A\succeq (g/2)I$ 且 $\|\widehat q\|_{\ell^2}\le2\sqrt d$。精确解 $y=-\widehat A^{-1}\widehat q$ 得 $\|y\|_{\ell^2}\le4\sqrt d/g$。对 $r=e_1+Zy$，尾矩仍恰为 $1$，驻点残差恒等式给出
+令 $d=K-1$，由上述加权 Gram 不等式，可取 $g=(20K^4)^{-1}$。因为 $(Zy)_k=y_k$ 对 $k\ge2$ 成立且 $H_K\le K$，有 $A\succeq gI$。选 $L$ 使 $\varepsilon\le 2^{-p}g^2/(5d^2)$，只需 $L=p+O(\log K)$。逐项包络给出 $\|\widehat A-A\|_{\mathrm{op}}\le d\varepsilon\le g/2$ 及 $\|\widehat q-q\|_{\ell^2}\le\sqrt d\,\varepsilon$。于是 $\widehat A\succeq (g/2)I$ 且 $\|\widehat q\|_{\ell^2}\le2\sqrt d$。精确解 $y=-\widehat A^{-1}\widehat q$ 得 $\|y\|_{\ell^2}\le4\sqrt d/g$。对 $r=e_1+Zy$，尾矩仍恰为 $1$，驻点残差恒等式给出
 
 $$
 \|Tr-w_*\|_2\le g^{-1/2}\|q+Ay\|_{\ell^2}
@@ -570,7 +578,7 @@ $$
 也可从加权 Gram 下界直接取得只依赖维数的系数预算。柯西–施瓦茨给出 $\|r\|_{\ell^1}^2\le(\sum_{k=1}^m k^2)\sum_{k=1}^m|r_k/k|^2$，故在 $\mathcal Q_{N,m}$ 中可取
 
 $$
-\mathcal A_m=36H_m^2\,\frac{m(m+1)(2m+1)}6.
+\mathcal A_m=20H_m^2\,\frac{m(m+1)(2m+1)}6.
 $$
 
 两种取法均给出 $\|r\|_{\ell^1}^2\le\mathcal A_m(1+\eta)^2$，可用较小者。这里仍使用已认证的方向误差 $\eta$。再用 $C_b\le1+\|c\|_{\ell^1}+|S(c)|\|r\|_{\ell^1}/\gamma$ 及 $(x+y)^2\le2x^2+2y^2$ 即得截断预算。
@@ -622,7 +630,7 @@ $\|T_Kr/s\|_2^2=\|w_*\|_2^2+\|T_Kr/s-w_*\|_2^2\le2+\mathcal D_K^{\mathrm{wt}}$�
 这里 $e_1$ 的尾矩为 $1$，所以最小范数 $\|w_*\|_2^2\le\|T_Ke_1\|_2^2\le2$，因为内区间上的分数部不超过 $1$，且倒数尾的平方积分为 $1$。将加权系数界应用于 $r/s$，可取
 
 $$
-\mathcal B_K^{\mathrm{wt}}=36H_K^2\,\frac{K(K+1)(2K+1)}6
+\mathcal B_K^{\mathrm{wt}}=20H_K^2\,\frac{K(K+1)(2K+1)}6
    (2+\mathcal D_K^{\mathrm{wt}}),
 \qquad
 \left\|\frac r s\right\|_{\ell^1}^2\le\mathcal B_K^{\mathrm{wt}} .

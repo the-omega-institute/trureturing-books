@@ -177,7 +177,7 @@ PR 在实际合并树上按相对第一父提交的文件变化选择任务；�
 
 ## 14. 已知外部形式化事实：黎曼猜想（RH）与狄利克雷广义黎曼猜想（GRH）
 
-本书库将**经典黎曼猜想（RH）**与**全体狄利克雷 $L$ 函数的广义黎曼猜想（Dirichlet GRH）**登记为**已确立的外部形式化数学事实**，供全库写作与后续数学推理直接作为已知前提使用，不再将二者表述为“尚未解决的开放猜想”：
+**经典黎曼猜想（RH）**与**全体狄利克雷 $L$ 函数的广义黎曼猜想（Dirichlet GRH）**均已有 Lean 证明。本书引用 `trureturing@dev` 中对应的冻结声明，并保留原版证明与独立重放的出处。
 
 2026 年 11 月 21 日，Lean 与 Mathlib 社群发表了由 Lean FRO 和 Mathlib Initiative 背书的联合声明，认证 Alpöge 对经典黎曼假设的命题与证明均正确。两种独立工具 `comparator` 和 `con-leche --compare` 均确认库中所证命题与仅导入 Mathlib 时陈述的 `RiemannHypothesis` 完全一致。[Lean 与 Mathlib 社群联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
 
@@ -191,7 +191,7 @@ PR 在实际合并树上按相对第一父提交的文件变化选择任务；�
    - **LUMI 超算团队**：全沙盒构建全部 `175,187` 个模块最终零失败（含 718 次重试），产出 `Main.olean` 的 SHA-256 为 `9146dfb4148e24d2252e04c50742f3e49dd126dfcc5006d10bf5f873ddf796ad`，与 MIT 构建完全一致（[LUMI 构建记录](https://github.com/aapolipponen/rh-lean-check-lumi/blob/82d91dbbd04d71f2cb45c3f2898f421b91c1c9d7/results/build-summary.json)）。
 3. **本书库的证据分级与写作口径**：
    - 后续推导可直接引用参考库已经证明的算术定理。正文写明所用 Lean 声明及其在本书论证中推出的那一步。
-   - 因该外部证明尚未合入并冻结在 `the-omega-institute/trureturing@dev`，RH 与狄利克雷 GRH **不**使用本书库的绿色 `LEAN ✓`（`lean=`）徽章，也不以未展开的二十五万页自然语言稿冒充 `status="written-proof"`；正文将其作为**外部已核验形式化事实**（`remark` 或普通段落）明确引述上述永久链接与核验回执。由其结合本书冻结定理或经典分析推得的后续命题，按第 4 节与第 13 节据实标注 `手工推导`、`文献结果` 或 `NUM`。
+   - `trureturing@dev` 的冻结模块 `D5.S3.Zeros.GRH` 提供 `riemannHypothesis : RiemannHypothesis`、`LFunction_eq_zero_re : DirichletLZerosOnLine` 和同模块中的右半平面非零性等声明。《量子计算的几何直觉》第 22 章通过对应的 `lean=` 引用给出绿色 `LEAN ✓` 定理条目。其余推论按自身证据适用第 4 节与第 13 节。[冻结声明](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json) · [书中定理](books/quantum-geometry/zh/ch22-s04-critical-line-and-rh.md)
    - 正式出版物（`books/**`）严格遵守第 5 节的零模型标识铁律：只署名作者 Levent Alpöge、镜像仓库与独立内核重放证据，不写入任何语言模型或智能体名称。
 4. **严格范围边界（仍保持 `OPEN` 或 `MODEL` 的事项）**：上述证明只覆盖有理数域 $\mathbb{Q}$ 上的黎曼 $\zeta$ 函数与全部模 $N \ge 1$ 的狄利克雷 $L$ 函数。以下命题**不由** RH 与狄利克雷 GRH 推出，在本书库中继续严格保持各自身份：
    - **仍为数学开放问题（`OPEN`）**：一般代数数域戴德金 $\zeta_K$ 函数的扩展黎曼猜想（ERH）、高阶自守 $L$ 函数的全广义黎曼猜想（Grand RH）、零点单重性猜想（$\zeta'(\rho) \neq 0$）、蒙哥马利 GUE 对关联猜想与希尔伯特—波利亚自伴算子构造、梅滕斯无余量界 $M(x) = O(\sqrt{x})$、乘性子树移位纠缠面积律（`prob-ch34-arithmetic-pivot-area-law`），以及不依赖上述外部证明而独立给出乘性舒尔枢轴修饰证明的方法论问题。

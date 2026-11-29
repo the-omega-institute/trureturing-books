@@ -318,7 +318,15 @@ The proof uses only $|A-\widehat A|\le F_Z$, $|h-\widehat h|\le d_Z$, and $A^{-1
 
 For example, take the abstract Gram data $a=(1,1/2)^{\top}$, $Z=(-1/2,1)^{\top}$, and $H_0=ZZ^{\top}$. The full $H_0$ is singular, but $A=25/16>0$. With $r=e_1$ we have $s=1$, $h=-5/8$, $b_*=(4/5,2/5)^{\top}$, and exact error $1/4$, certified by $E=0$ and $g_Z=25/16$. This illustrates data covered by the restricted test but excluded by the full-gap test; it does not assert that these are interior Gram data of the actual Nyman basis. These constrained identities and enclosure bounds are **manual derivations, not separately checked in Lean**.
 
-**Certifying the actual Nyman synthesis from a weighted residual.** The weighted Gram bound in Appendix N gives $\sum_{k=1}^K|d_k/k|^2\le 36H_K^2\|T_Kd\|_2^2$, where $H_K=\sum_{k=1}^K1/k$. This bound lets us certify the direction in its original coefficient coordinates. See [@rem-ch34-nbb-gram-spectral-and-pruning].
+**Certifying the actual Nyman synthesis from a weighted residual.** For every natural $K$ and complex coefficient vector $d\in\mathbb C^K$, the [weighted Gram bound](lean:D5/S3/Observer/Hilbert/NymanGramLower.synthesis_weighted_gram_lower) gives
+
+$$
+\sum_{k=1}^K |d_k/k|^2
+\le (3+\sqrt{2})^2 H_K^2\|T_Kd\|_{L^2((0,\infty),dx)}^2,
+\qquad H_K=\sum_{k=1}^K\frac1k .
+$$
+
+Here $T_Kd(x)=\sum_{k=1}^K d_k\{1/(kx)\}$. We apply the bound below to real coefficients. The inequality $\sqrt{2}<3/2$ gives $(3+\sqrt{2})^2=11+6\sqrt{2}<20$, so the budgets can use the rational constant $20$.
 
 Set $d=r/s-b_*$ with $s=a^\top r\ne0$ and choose a rational $\tau$. The zero tail moment $a^\top d=0$ and the constrained stationarity equation for $b_*$ give
 
@@ -329,7 +337,7 @@ $$
 Write $e=H_0r-\tau a$. Weighted Cauchy–Schwarz gives $|d^\top e|\le\|(d_k/k)_k\|_2\|(ke_k)_k\|_2$. Apply the Gram bound and, if $\|T_Kd\|_2>0$, cancel one factor of the synthesis norm and square. The error bound also holds when the synthesis norm is zero. The entrywise enclosure $|H_0-\widehat H_0|\le E$ then gives the rational budget
 
 $$
-\mathcal D_K^{\mathrm{wt}}=\frac{36H_K^2}{s^2}
+\mathcal D_K^{\mathrm{wt}}=\frac{20H_K^2}{s^2}
 \sum_{k=1}^K k^2
 \bigl(|(\widehat H_0r)_k-\tau/k|+(E|r|)_k\bigr)^2,
 \qquad
@@ -532,7 +540,7 @@ $$
 
 This follows by summing the Newton expansion using $\sum_{i=0}^{n-1}\binom{i}{m}=\binom{n}{m+1}$. It takes $D+1$ polynomial evaluations, and each binomial coefficient has at most $(D+1)(L+1)$ bits. The integrated polynomials in each block have common denominator $(3\cdot2^s)^{D+2}(D+2)!$. The residue factor contributes a denominator of at most $K^2$. The counts of blocks, residue classes, and entries are polynomial in $K,L$, as are the bit lengths of the positions, numerators, and denominators in these evaluations.
 
-Write $d=K-1$ and use the weighted Gram inequality from Appendix N with $36H_K^2$ to take $g=(36K^4)^{-1}$. Since $(Zy)_k=y_k$ for $k\ge2$ and $H_K\le K$, we have $A\succeq gI$. Choose $L$ so that $\varepsilon\le 2^{-p}g^2/(5d^2)$, which takes $L=p+O(\log K)$. The entry bounds give $\|\widehat A-A\|_{\mathrm{op}}\le d\varepsilon\le g/2$ and $\|\widehat q-q\|_{\ell^2}\le\sqrt d\,\varepsilon$. Hence $\widehat A\succeq (g/2)I$ and $\|\widehat q\|_{\ell^2}\le2\sqrt d$. Solving $y=-\widehat A^{-1}\widehat q$ exactly gives $\|y\|_{\ell^2}\le4\sqrt d/g$. For $r=e_1+Zy$, the tail moment is exactly $1$ and the stationary residual identity gives
+Write $d=K-1$ and use the weighted Gram inequality above to take $g=(20K^4)^{-1}$. Since $(Zy)_k=y_k$ for $k\ge2$ and $H_K\le K$, we have $A\succeq gI$. Choose $L$ so that $\varepsilon\le 2^{-p}g^2/(5d^2)$, which takes $L=p+O(\log K)$. The entry bounds give $\|\widehat A-A\|_{\mathrm{op}}\le d\varepsilon\le g/2$ and $\|\widehat q-q\|_{\ell^2}\le\sqrt d\,\varepsilon$. Hence $\widehat A\succeq (g/2)I$ and $\|\widehat q\|_{\ell^2}\le2\sqrt d$. Solving $y=-\widehat A^{-1}\widehat q$ exactly gives $\|y\|_{\ell^2}\le4\sqrt d/g$. For $r=e_1+Zy$, the tail moment is exactly $1$ and the stationary residual identity gives
 
 $$
 \|Tr-w_*\|_2\le g^{-1/2}\|q+Ay\|_{\ell^2}
@@ -570,7 +578,7 @@ Here $\|C\|_{\mathrm F}^2=\sum_{i,k}C_{ik}^2$. Put $y=C^{-1}r$. Then $\|r\|_{\el
 The weighted Gram bound also gives a coefficient budget depending only on dimension. Cauchy–Schwarz gives $\|r\|_{\ell^1}^2\le(\sum_{k=1}^m k^2)\sum_{k=1}^m|r_k/k|^2$, so $\mathcal Q_{N,m}$ can use
 
 $$
-\mathcal A_m=36H_m^2\,\frac{m(m+1)(2m+1)}6.
+\mathcal A_m=20H_m^2\,\frac{m(m+1)(2m+1)}6.
 $$
 
 Both choices give $\|r\|_{\ell^1}^2\le\mathcal A_m(1+\eta)^2$, so one can use the smaller value. This still uses the certified direction error $\eta$. Applying $C_b\le1+\|c\|_{\ell^1}+|S(c)|\|r\|_{\ell^1}/\gamma$ and $(x+y)^2\le2x^2+2y^2$ gives the cutoff budget.
@@ -622,7 +630,7 @@ $\|T_Kr/s\|_2^2=\|w_*\|_2^2+\|T_Kr/s-w_*\|_2^2\le2+\mathcal D_K^{\mathrm{wt}}$.
 The tail moment of $e_1$ is $1$, so the minimum satisfies $\|w_*\|_2^2\le\|T_Ke_1\|_2^2\le2$. The fractional part on the unit interval is bounded by $1$, and the squared reciprocal tail integrates to $1$. Applying the weighted coefficient bound to $r/s$ gives
 
 $$
-\mathcal B_K^{\mathrm{wt}}=36H_K^2\,\frac{K(K+1)(2K+1)}6
+\mathcal B_K^{\mathrm{wt}}=20H_K^2\,\frac{K(K+1)(2K+1)}6
    (2+\mathcal D_K^{\mathrm{wt}}),
 \qquad
 \left\|\frac r s\right\|_{\ell^1}^2\le\mathcal B_K^{\mathrm{wt}} .
