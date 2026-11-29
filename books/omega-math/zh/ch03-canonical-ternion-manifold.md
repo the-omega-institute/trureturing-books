@@ -188,6 +188,22 @@ $$
 第 1 款在八元整多项式环上直接展开两侧，四对角项 $a_i^2 b_i^2$ 彼此消去，其余十二项恰好配成六枚 $2 \times 2$ 行列式平方 $(a_i b_j - a_j b_i)^2$ 之和。第 2 款由每个整数平方非负立即推出 $\operatorname{minorSquares}(\mathbf{a}, \mathbf{b}) \ge 0$，代入第 1 款即得 $\langle\mathbf{a}, \mathbf{b}\rangle^2 \le \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2$；因 $\mathbf{a}, \mathbf{b}$ 非零，分母 $\lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2$ 严格为正，按 `IntRatio.Le` 定义直接证得 $\kappa(\mathbf{a}, \mathbf{b}) \le 1$。第 3 款令 $\mathbf{p} := \bar{\mathbf{u}}\mathbf{v}$；由 $\mathbf{u}, \mathbf{v}$ 非零知 $\mathbf{p}$ 非零且平方范数 $n := \lVert\mathbf{p}\rVert^2 > 0$。结合律给出 $\operatorname{triad}(\mathbf{a}, \mathbf{u}, \mathbf{v}) = \mathbf{a}\mathbf{p}$，而右乘 $\mathbf{p}$ 使内积满足 $\langle\mathbf{a}\mathbf{p}, \mathbf{b}\mathbf{p}\rangle = \langle\mathbf{a}, \mathbf{b}\rangle\,n$（平方放大 $n^2$ 倍），同时由 [@thm-ch03-quaternion-norm-and-heap-laws] 第 1 款使分母满足 $\lVert\mathbf{a}\mathbf{p}\rVert^2\lVert\mathbf{b}\mathbf{p}\rVert^2 = \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\,n^2$；分子与分母同乘正整数因子 $n^2$ 在 `IntRatio.Equivalent` 中精确消去（若 $\mathbf{a}$ 或 $\mathbf{b}$ 为零则两端同为 `undefined` 亦等价）。本声明仅依赖 `OmegaInit` 与 `OmegaMath`，传递公理闭包为空集。完整证明由 Lean 内核检查。
 :::
 
+**平面余差的符号（书面推导）。** 取两条外侧射线 $[1]$ 与 $[q]$，其中 $q=1+p\mathbf i+b\mathbf j$，$1\le b<p$ 且 $\gcd(b,p)=1$。固定整数 $1\le H<p/2$。对 $1\le j\le H$，取中间代表元 $m_j=(H,j,y_j,0)$，其中 $y_j$ 是最接近 $bj/p$ 的整数。居中余差 $e_j=bj-py_j$ 满足 $0<|e_j|<p/2$，因为余差为零或落在中点会分别推出 $p\mid j$ 或 $p\mid 2j$。对同一射线的任意有理代表元 $(s,X,Y,0)$，以标量坐标复原指标和带符号余差。
+
+$$
+j=\frac{HX}{s},\qquad e_j=\frac{H(bX-pY)}{s}.
+$$
+
+对调两条外侧射线，所得代表元 $\bar m_j q$ 与 $q\bar m_j$ 的差为 $-2e_j\mathbf k$。两者的共同平方范数为 $NS_j$，其中 $N=1+p^2+b^2$，$S_j=H^2+j^2+y_j^2$。因此射影保真度的亏量 $1-\kappa_{\mathrm{proj}}$ 为 $4t_j(N-t_j)/N^2$，其中 $t_j=e_j^2/S_j$。由 $0<t_j<p^2/4<N/2$ 可知，亏量在此区间内随 $t_j$ 严格递增。由于 $S_j$ 随 $j$ 严格增加，若后面的指标有更小或相等的余差绝对值，其亏量必更小。从 $H$ 倒扫，只须保留使余差绝对值严格下降的指标。
+
+将 $b$ 写为 $\delta+cp$，其中 $|\delta|<p/2$ 且 $c\in\{0,1\}$。在当前记录 $x$ 处，若 $e_x\delta>0$，则可一次求出连续留在零点同侧的记录数。
+
+$$
+L=\min\left(x-1,\left\lfloor\frac{|e_x|-1}{|\delta|}\right\rfloor\right).
+$$
+
+对 $1\le k\le L$，$e_x-k\delta$ 同余于 $b(x-k)$，留在居中区间内，且绝对值逐步严格减小。因此 $e_{x-k}=e_x-k\delta$，$y_{x-k}=y_x-kc$。若下一步越过零点，仍须继续比较绝对值。例如 $(p,b,H)=(17,5,5)$ 的前三个带符号余差为 $8,3,-2$，第三项仍是严格记录。若 $(p,b,H)=(17,4,3)$，则 $e_3=-5$，$\delta=4$。误将 $|e_3|=5$ 当作带符号余差，会在指标 $2$ 预报余差 $1$，此处的真实余差为 $8$。
+
 实际 Lean 载体 `Omega.Ternion.ProjTernion` 只要求代表元的平方范数为正。其三元积保留原始乘积，因此 $p_{\mathrm{Half}}\overline{p_{\mathrm{Half}}}\,p_0=2p_0=(2,0,0,0)$ 与 $p_0$ 共射线，代表元却不同。右消去 $p_0\overline{p_{\mathrm{Half}}}\,p_{\mathrm{Half}}$ 同样得到 $2p_0$。原始外结合律本身已有分量等式，见底层的 `triad_assoc_eq`。
 
 规范模型的桥接是另一步手工推导（`ARGUED`）。若两个互素四元组共射线，写成 $\mathbf{b}=(m/n)\mathbf{a}$，其中 $m,n$ 互素且 $n>0$。则 $n$ 整除 $\mathbf{a}$ 的每个分量，故 $n=1$，再由 $\mathbf{b}$ 互素得 $\lvert m\rvert=1$。首个非零分量取正便强制 $m=1$。三元积对每个槽位的非零缩放只会改变整体标量，因此中间是否约分都得到同一条射线。对最终代表元施以 $\operatorname{norm}$，射线消去律变成逐分量等式，原始外结合律也传到规范模型。
