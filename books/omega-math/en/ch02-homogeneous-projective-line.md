@@ -64,6 +64,22 @@ under `Omega.Ratio.Equivalent`, including the degenerate case $p = q = 0$ where 
 Multiplying $p$ and $q$ by the positive natural scale $s = k + 1$ multiplies the numerator by $s^2$ to $(qs)^2 = q^2 s^2$ and the denominator by $s^2$ to $(ps)^2 + (qs)^2 = (p^2 + q^2)s^2$. Split on whether $p^2 + q^2$ is zero: if it is zero, the scaled denominator $(p^2 + q^2)s^2$ is also zero, so both ratios evaluate to `undefined` and are equivalent by definition; if $p^2 + q^2 > 0$, then $s^2 = (k+1)^2 > 0$ keeps both ratios finite, and cross-multiplication yields $(q^2 s^2)(p^2 + q^2) = q^2\bigl((p^2 + q^2)s^2\bigr)$ by associativity and commutativity of natural multiplication. The full proof is checked by the Lean kernel.
 :::
 
+**Successive error decreases with a common denominator (hand derivation)**
+
+At state horizon $M=5$, compare $[3:4]$ and $[4:5]$ against the references $[0:1]$ and $[1:1]$. Require both readings $(a/d,b/d)$ in $[0,1]$ to use a common denominator $1\le d\le N$ and require the same closed absolute-error bound for both states and both references. From cap $517$ through cap $1029$, the least feasible radius strictly decreases at $517,525,\ldots,1021$ and then at $1029$.
+
+The first two fidelity centers, $16/25$ and $25/41$, have half-gap $31/2050$ and midpoint $5/8-1/(8\cdot1025)$. The larger error of a first reading $a/d$ is the half-gap plus its distance to this midpoint. With $n=5d-8a$ this error is
+
+$$
+\frac{31}{2050}+\frac{1}{8}\left|\frac{n}{d}-\frac{1}{1025}\right|.
+$$
+
+The second centers $49/50$ and $81/82$ have half-gap $4/1025$. At $d\ge517$, rounding their midpoint to the nearest multiple of $1/d$ gives second error at most $4/1025+1/(2d)<31/2050$. The first reading therefore sets the least error at each such denominator.
+
+The report $(25/40,39/40)$ has radius $5/328$. Beating it requires $0<n<2d/1025$. For $d\le1025$ this forces $n=1$ and $d>1025/2$. Since $5^2\equiv1\pmod{8}$, the possible denominators are $d\equiv5\pmod{8}$, starting at $517$ and ending at $1021$. Each step decreases $1/d-1/1025$. For $1025<d\le1029$, the value $n=2$ is possible, but $2/d-1/1025>1/2050$, while $1/1021-1/1025<1/2050$. The next denominator with $n=1$ is $1029$. There the distance is smaller because $1029$ and $1021$ lie equally far from $1025$ and $1029$ has the larger denominator.
+
+The least radius stays at $386/25525$ from cap $1021$ through $1028$ and drops to $638/42189$ at cap $1029$. At that smaller radius the two states remain distinguishable through cap $1028$. Cap $1029$ admits the report $(643/1029,1012/1029)$.
+
 Unsigned magnitudes alone cannot tell the upper semicircle $[1 : 1]$ apart from the lower semicircle $[-1 : 1]$. Moving to signed integers $p, q \in \mathbb{Z}$ allows arbitrary nonzero signed scales $k \in \mathbb{Z} \setminus \{0\}$—in particular, $k = -1$ confirms that $(-p, -q)$ and $(p, q)$ produce identical overlaps. This signed invariance is likewise proved with zero axioms in `OmegaMath`:
 
 ::: {.theorem #thm-ch02-int-kappa-scale title="Nonzero Signed Integer Scaling Preserves Projective Fidelity" lean="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_scale"}
