@@ -178,6 +178,16 @@ Apply the three-dimensional phase Gram maximum theorem to the real linear functi
 
 For $m>1$ there is no common state. At $m=1$, take any maximizing $u$. Every feasible $B$ satisfies $u^*Bu=0$, so positivity forces $Bu=0$ and fixes all three entries $x_j=-\bar u_j(Cu)_j$. For $m<1$, the completion $B_*+(1-m)I/3$ is positive definite. Small perturbations in both traceless diagonal directions preserve the entire record.
 
+Can a preparation give greater contrast than a pure reference at all three exposures? At any three calibrated phases distinct modulo $2\pi$, let $q_\psi(t)$ be the ordered readings of the pure reference and $e=(1,1,1)^T/3$ the uniform triple. Prescribe $e+s(q_\psi(t)-e)$ at each exposure. Negative $s$ reverses each channel's deviation from the mean. For example, if the reference has Fourier amplitudes $(4,1,1)^T/\sqrt{18}$, a common preparation exists exactly for $s\in[-1,9/7]$. Every increase in contrast from $1$ up to $9/7$ requires a mixed state.
+
+The minimum-trace test gives a hand calculation of this interval. Order the Fourier amplitude magnitudes as $a\ge b\ge c$, and set $S=a+b+c$ and $d=\max(0,a-b-c)$. Inverting the three exposures fixes the off-diagonal entries at $s\psi_i\bar\psi_j$. After removing the reference phases for the completion calculation, every vector with $|u_j|=1$ satisfies $u^*Bu=1+s(|a u_0+b u_1+c u_2|^2-1)$. The three lengths attain their maximum resultant $S$ when aligned. They close when the triangle inequalities hold. Otherwise, opposing the two shorter sides to the longest attains the minimum $d$. By the preceding test, nonnegativity of all these quadratic forms suffices for a completion. Thus for $b>0$ the exact range is
+
+$$
+-\frac{1}{S^2-1}\ \le s\le\ \frac{1}{1-d^2}.
+$$
+
+At either endpoint a phase vector gives zero expectation, so each endpoint identifies a unique state. For $c>0$ and $s\ne0$, a pure state's three cyclic coherences must have positive product. Here the product is $s^3a^2b^2c^2$. For $s>0$ their moduli force the pure-state populations to be $sa^2,sb^2,sc^2$, so trace one requires $s=1$. Thus only $s=0,1$ admit pure states, attained by a Fourier basis state and the reference, respectively. Every other feasible value has minimum rank two, since moving any full-rank completion in a nonzero traceless diagonal direction to the positivity boundary lowers its rank. With $b>0$ and $c=0$ the interval becomes $|s|\le1/(2ab)$. A pure state on the two coordinates realizes every point by choosing populations with $x(1-x)=s^2a^2b^2$ and the corresponding relative phase. With $b=0$ all multiples give uniform readings. [Endpoint matrices and exact replay from the mass projectors](https://github.com/the-omega-institute/trureturing-books/issues/1649#issuecomment-7256909735)
+
 When several preparations fit, how much can an unmeasured Fourier population vary? A hand derivation in the four-site model gives its exact range. Move the coordinate of interest to the first position, write $x=B_{00}$, and in this order set $(a,b,c)=(B_{01},B_{02},B_{12})$. The three distinct calibrated phases fix these complex numbers. For $0<x\le1$, a preparation with population $x$ exists exactly when
 
 $$
