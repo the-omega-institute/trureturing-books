@@ -104,6 +104,58 @@ The table below selects 34 representative certificates from the 1,668 Python fil
 
 Scripts fall into two dependency tiers: purely integer, rational, and combinatorial certificates require only the **Python 3 standard library**, whereas rigorous real/complex ball enclosures (Arb) and exact rational-matrix linear algebra (FLINT `fmpq_mat`) require **`python-flint 0.9.0`**. Selected polyhedral finite-element checks and trial-function fits additionally invoke **`NumPy 2.x`** (with final inequalities independently certified by `python-flint`), octahedral chiral operator matrices use **`SymPy 1.14`**, and `ShellProjection.lean` replays under **Lean `v4.35.0`**.
 
+::: {.remark #rem-ou-appa-heat-window-signed-error title="Explicit Signed Errors for Nearly Full Heat-Trace Calibration Windows"}
+**Hand derivation (ARGUED).** In the positive real-weight finite-mass-cap model of Chapter 5, the first heat trace is $A=S(u_0)>0$ and the normalized thermal probability is $e^{-u_0y}\,\mathrm d\rho/A$. Let $b=e^{-hY}$, $L=1-b$, and $z=(e^{-hy}-b)/L$, where $h,Y>0$. The first two readings determine $A$ and $d=Ez$. Set $d=2/3+\varepsilon$, $0<\varepsilon<1/3$, $a=1-d$, and $B=1+a$. The third reading determines $E[z(1-z)]=at$, with $t=2/3+\varepsilon s$, $0\le s\le1$, in the calibrated interval. For the probe $p(z)=z^2(1-z)^3$, compare its maximum expectation with that on the mean-preserving distribution supported on $\{t,1\}$.
+
+Take the nonnegative root $k(B+3k/2)=a\varepsilon s$, and let $w=2/3+k$ and $Q(z)=z^2-(1+w)z+3w^2/2$. The calibrated moments give $EQ=0$. From $Q(0)>0$, $Q(d)\le0$, and $Q(1)\ge0$, the two roots lie in $[0,1]$ and bracket $d$. Their mean-preserving distribution retains all three readings. Adding the nonnegative remainder $(z+2w-1)Q(z)^2$ to $p$ gives a quadratic polynomial, so the distribution on the roots attains the maximum. Evaluating the expected remainder on the $\{t,1\}$ distribution gives the contrast
+
+$$
+G(s)=\frac{a\varepsilon^3}{4}s^2(1-s)N(s),\qquad
+N(s)=4(B+2k+\varepsilon s)\left(\frac{1+3k/2}{B+3k/2}\right)^2.
+$$
+
+$G$ is strictly log-concave on the open interval because $1-s$, $B+2k+\varepsilon s$, $k$, and $1+3k/2$ are positive concave factors (use the root equation to express $s/(B+3k/2)$ as $k/(a\varepsilon)$). For a calibration window of width $1-q$, the unique optimal center $c$ equalizes the gains at its endpoints. Denote the worst-case gain by $W$. Let $N_i=N(i)$, $n=N/N_0$, $r=1/n(1)$, $D=n'(0)$, and $H=N_0(D-1-2r)$. Coefficient multiplication in the first-order truncated Taylor ring defines
+
+$$
+\hat c=(1+q)/2-q^2r-q^3H/N_1,\qquad \hat g=N_0+qH.
+$$
+
+For all $0<q\le1/32$ and $0<\varepsilon<1/3$, the following explicit uniform error bounds hold:
+
+$$
+-12q^4\le c-\hat c\le0,\qquad
+0\le\frac{4W}{a\varepsilon^3q^2}-\hat g\le30q^2.
+$$
+
+To prove the bounds, factor $n=UV^2$ with $U=(B+2k+\varepsilon s)/B$ and $V=(1+3k/2)/(1+3k/(2B))$. The root equation gives $0\le k,k'\le1/36$ and $-1/432\le k''\le0$. Since $a/B\le1/4$, we have $1\le U\le25/18$, $\varepsilon/B\le U'\le\min(7/18,3\varepsilon/(2B))$, $-1/216\le U''\le0$, and $1\le V\le97/96$, $0\le V'\le\min(1/96,\varepsilon/(8B))$, $-1/576\le V''\le0$. The product rule gives
+
+$$
+1\le n\le3/2,\quad 0\le n'\le\min(1/2,2(n(1)-1)),\quad -1/4\le n''\le D.
+$$
+
+Here $n'\ge\varepsilon/B$, $n'\le2\varepsilon/B$, and $n''\le n'/24\le D$. Write $c=(1+q)/2-q^2R$, let $s=q-q^2R$, $v=1-q^2R$, and $P=(1-qR)^2(1-q+q^2R)$. The equal-endpoint condition becomes $Rv^2n(v)=Pn(s)$. Left minus right is negative at $R=0$ and at least $1-(5/2)q^2-(1-q+q^2)(1+q/2)>0$ at $R=r$, so $0<R<r\le1$. Also $Rv^2n(v)=Pn(s)\ge(1-q)^3$ yields $R>1/2$.
+
+Let $E_L=R[n(1)-v^2n(v)]$ and $E_R=Pn(s)-[1+q(D-1-2R)]$. Then $0\le E_L\le(4n(1)-2)R^2q^2\le2q^2$. Expand
+
+$$
+P=1-q(1+2R)+q^2(3R+R^2)-3q^3R^2+q^4R^3.
+$$
+
+By $n''\le D$, we have $n(s)\le1+Dq+Dq^2/2$. Since $P\le1-q/2$, it follows that $E_R\le(3R+R^2)q^2$. Using $n''\ge-1/4$ instead gives $n(s)\ge1+Dq-DRq^2-q^2/8$, hence $E_R/q^2\ge(3/2)R+(1-3q)R^2-5/8>0$. The balanced equation now gives
+
+$$
+\begin{aligned}
+0&\le r-R\le qr(1+2r-D),\\
+R-r-qH/N_1&=r[E_L+E_R+2q(r-R)],\\
+\frac{4W}{a\varepsilon^3q^2}-\hat g&=N_0[E_R+2q(r-R)].
+\end{aligned}
+$$
+
+Using $r\le1$ gives the center bound. The gain error is at most $N_0r(5+5r-2D)q^2\le30q^2$ since $n(1)\ge1+\varepsilon/B$, $B+\varepsilon=4/3$, and $N_0=4/B$. Both constants are sharp uniformly. At the extended boundary $\varepsilon=0$, $N=3$, and successive coefficient matching in the balanced equation gives $R=1-3q+12q^2+O(q^3)$ and $4W/(a\varepsilon^3q^2)=3-9q+30q^2+O(q^3)$ (the latter is the normalized extension). The root equation and coefficients extend continuously to the closed parameter interval, and the derivative of the balanced equation with respect to $R$ is positive at $q=0$. Positive $\varepsilon$ and positive $q$ can therefore approach both error constants arbitrarily closely.
+
+The absolute half-width in the third heat trace is $AL^2a\varepsilon(1-q)/2$. For the linear combination of the first six equally spaced heat traces with coefficients given by $(x-b)^2(1-x)^3$, $x=e^{-hy}$, the guaranteed contrast is $AL^5W$. The first-order approximation gives a lower bound and underestimates this contrast by at most $(15/2)AL^5a\varepsilon^3q^4$. [Chapter 5](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s01)
+:::
+
 To guarantee drift-free cross-platform reproduction, every replay run follows five audit rules:
 
 1. **Snapshot or archive parity**: obtain identical scripts and JSON reference tables either from pinned commit `ba0ac9539cdb641744054bf3a0398494f4cba1c8` or from the bundled `ch39-omega-math-replay.zip` archive;

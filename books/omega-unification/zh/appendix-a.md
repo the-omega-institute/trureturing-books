@@ -104,6 +104,58 @@ $$
 
 仓库中全部脚本按依赖分为两档：纯整数、有理数与组合证书仅需 **Python 3 标准库**；使用严格实复球算术（Arb）或精确有理矩阵（FLINT `fmpq_mat`）的证书需要 **`python-flint 0.9.0`**。少数多面体有限元探索与连续试探拟合脚本另使用 **`NumPy 2.x`**（其最终不等式仍由 `python-flint` 独立外包认证），八面体手征精确矩阵运算另使用 **`SymPy 1.14`**；`ShellProjection.lean` 使用 **Lean `v4.35.0`** 核验。
 
+::: {.remark #rem-ou-appa-heat-window-signed-error title="近全宽热迹校准窗的显式有向误差"}
+**手推（ARGUED）。** 在第 5 章的正实权有限质量上限模型中，第一热迹为 $A=S(u_0)>0$，归一化热概率为 $e^{-u_0y}\,\mathrm d\rho/A$。令 $b=e^{-hY}$、$L=1-b$、$z=(e^{-hy}-b)/L$，其中 $h,Y>0$。前两读数确定 $A$ 与 $d=Ez$。取 $d=2/3+\varepsilon$、$0<\varepsilon<1/3$、$a=1-d$、$B=1+a$。第三读数确定 $E[z(1-z)]=at$，在校准区间取 $t=2/3+\varepsilon s$、$0\le s\le1$。对探针 $p(z)=z^2(1-z)^3$，比较其最大期望与支撑在 $\{t,1\}$ 的同均值分布的期望。
+
+取非负根 $k(B+3k/2)=a\varepsilon s$，记 $w=2/3+k$ 与 $Q(z)=z^2-(1+w)z+3w^2/2$。由校准矩得 $EQ=0$。$Q(0)>0$、$Q(d)\le0$、$Q(1)\ge0$，因此两根位于 $[0,1]$ 并夹住 $d$。相应同均值分布保留全部三次读数。将非负余项 $(z+2w-1)Q(z)^2$ 加到 $p$ 得到二次多项式，故两根分布达最大值。在 $\{t,1\}$ 分布上计算余项期望即得对比度
+
+$$
+G(s)=\frac{a\varepsilon^3}{4}s^2(1-s)N(s),\qquad
+N(s)=4(B+2k+\varepsilon s)\left(\frac{1+3k/2}{B+3k/2}\right)^2.
+$$
+
+$G$ 在开区间严格对数凹，因为 $1-s$、$B+2k+\varepsilon s$、$k$、$1+3k/2$ 均为正的凹因子（用根方程将 $s/(B+3k/2)$ 表示为 $k/(a\varepsilon)$）。校准窗口宽度为 $1-q$ 时，唯一最优中心 $c$ 使两端增益相等，最坏增益记为 $W$。记 $N_i=N(i)$、$n=N/N_0$、$r=1/n(1)$、$D=n'(0)$、$H=N_0(D-1-2r)$。按一阶截断 Taylor 环的系数乘法定义
+
+$$
+\hat c=(1+q)/2-q^2r-q^3H/N_1,\qquad \hat g=N_0+qH.
+$$
+
+对全部 $0<q\le1/32$ 与 $0<\varepsilon<1/3$，有显式一致误差界
+
+$$
+-12q^4\le c-\hat c\le0,\qquad
+0\le\frac{4W}{a\varepsilon^3q^2}-\hat g\le30q^2.
+$$
+
+为证此界，将 $n=UV^2$ 分解为 $U=(B+2k+\varepsilon s)/B$、$V=(1+3k/2)/(1+3k/(2B))$。根方程给出 $0\le k,k'\le1/36$、$-1/432\le k''\le0$。利用 $a/B\le1/4$ 得 $1\le U\le25/18$、$\varepsilon/B\le U'\le\min(7/18,3\varepsilon/(2B))$、$-1/216\le U''\le0$，以及 $1\le V\le97/96$、$0\le V'\le\min(1/96,\varepsilon/(8B))$、$-1/576\le V''\le0$。代入乘积微分公式，得到
+
+$$
+1\le n\le3/2,\quad 0\le n'\le\min(1/2,2(n(1)-1)),\quad -1/4\le n''\le D.
+$$
+
+这里 $n'\ge\varepsilon/B$、$n'\le2\varepsilon/B$ 且 $n''\le n'/24\le D$。写 $c=(1+q)/2-q^2R$，令 $s=q-q^2R$、$v=1-q^2R$、$P=(1-qR)^2(1-q+q^2R)$。两端相等条件化为 $Rv^2n(v)=Pn(s)$。左减右在 $R=0$ 时为负，在 $R=r$ 时至少为 $1-(5/2)q^2-(1-q+q^2)(1+q/2)>0$，故 $0<R<r\le1$。又由 $Rv^2n(v)=Pn(s)\ge(1-q)^3$ 得 $R>1/2$。
+
+记 $E_L=R[n(1)-v^2n(v)]$、$E_R=Pn(s)-[1+q(D-1-2R)]$，则 $0\le E_L\le(4n(1)-2)R^2q^2\le2q^2$。展开
+
+$$
+P=1-q(1+2R)+q^2(3R+R^2)-3q^3R^2+q^4R^3.
+$$
+
+由 $n''\le D$，有 $n(s)\le1+Dq+Dq^2/2$。而 $P\le1-q/2$，故 $E_R\le(3R+R^2)q^2$。反向使用 $n''\ge-1/4$ 得 $n(s)\ge1+Dq-DRq^2-q^2/8$，因此 $E_R/q^2\ge(3/2)R+(1-3q)R^2-5/8>0$。平衡方程遂给出
+
+$$
+\begin{aligned}
+0&\le r-R\le qr(1+2r-D),\\
+R-r-qH/N_1&=r[E_L+E_R+2q(r-R)],\\
+\frac{4W}{a\varepsilon^3q^2}-\hat g&=N_0[E_R+2q(r-R)].
+\end{aligned}
+$$
+
+由 $r\le1$ 得中心界。增益误差至多为 $N_0r(5+5r-2D)q^2\le30q^2$，因为 $n(1)\ge1+\varepsilon/B$、$B+\varepsilon=4/3$ 及 $N_0=4/B$。两个常数均为一致意义下的锐常数。在延拓边界 $\varepsilon=0$，$N=3$，代入平衡方程逐次比较系数得 $R=1-3q+12q^2+O(q^3)$、$4W/(a\varepsilon^3q^2)=3-9q+30q^2+O(q^3)$（后式取归一化延拓值）。除后者的归一化奇点，根方程及系数在闭参数区间连续，且平衡方程在 $q=0$ 的 $R$ 导数为正。故正 $\varepsilon$ 与正 $q$ 可任意逼近两个误差常数。
+
+实际第三热迹的绝对误差半宽为 $AL^2a\varepsilon(1-q)/2$。对由 $(x-b)^2(1-x)^3$、$x=e^{-hy}$ 的系数确定的前六次等距热迹线性组合，保底对比度为 $AL^5W$，上述一阶近似给出下界，绝对低估至多 $(15/2)AL^5a\varepsilon^3q^4$。[第 5 章](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s01)
+:::
+
 为确保跨平台复现无静默偏差，所有脚本遵循五条审计规程：
 
 1. **快照或离线包一致**：通过固定提交 `ba0ac9539cdb641744054bf3a0398494f4cba1c8` 或离线压缩包 `ch39-omega-math-replay.zip` 获取完全一致的脚本与 JSON 参考输入；
