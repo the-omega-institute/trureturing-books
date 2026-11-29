@@ -281,6 +281,102 @@ $$
 
 This directional matrix bound follows from $D_\infty^{-1}\preceq\delta_N^{-1}I$ and the vector Young inequality. The complement always uses the complete form; substituting a truncated complement with known negative directions would invalidate the argument. Every matrix retains the original signs in $V$, including all $322$ terms and the primitive corrections at $25,625,15625$ for length ten. Nonnegativity of the finite matrix here has not been proved, so positivity on the whole length-ten test class remains unresolved. This is separate from the length-nine certificate below, the existing classical RH and Dirichlet GRH proofs, and the open frontiers of general Hecke, Dedekind and Artin GRH, simplicity, and an independent human proof. [Derivation and exact constant checks](https://github.com/the-omega-institute/trureturing-books/issues/4034)
 
+### Finite Integrals for the Complete Boundary Kernel {#sec-ou-appb-cm-complete-integrals}
+
+To evaluate the finite matrices in the complete Schur reduction while retaining all Gamma energy, integrate the boundary logarithmic singularities first, then bound the remaining smooth integrals by rational intervals. The following remains a manual derivation (`ARGUED`); finite arithmetic checks establish only the stated intervals, not the continuous proof.
+
+Define a primitive $A$ and write $C=\iota_N^*\mathcal G\iota_N$. Integrating the boundary action directly gives
+
+$$
+\begin{aligned}
+A(v)&=\int_0^v H(s)\,ds
+ =\frac{\pi^2}{2}-\sum_{j=0}^\infty
+       \frac{e^{-(j+1/2)v}}{(j+1/2)^2}\quad(v>0),\qquad A(0)=0,\\
+C_{kk}&=\frac{2A(\Delta)}{\Delta},\\
+C_{kl}&=\frac{A((d+1)\Delta)-2A(d\Delta)+A((d-1)\Delta)}{\Delta}
+ \quad(d=|k-l|\ge1).
+\end{aligned}
+$$
+
+Here $\sum_{j\ge0}(j+1/2)^{-2}=\pi^2/2$. Since $A$ is increasing and concave, the off-diagonal entries are negative; they are not errors whose signs can be discarded. For $v>0$, the exponential series remaining after $J$ terms satisfies
+
+$$
+0\le\sum_{j=J}^\infty\frac{e^{-(j+1/2)v}}{(j+1/2)^2}
+\le\frac{e^{-(J+1/2)v}}{(J+1/2)^2(1-e^{-v})}.
+$$
+
+Thus finite exponentials, a rational enclosure of $\pi$, and one geometric remainder suffice. The series truncated here evaluates a primitive; $C$ still belongs to the complete operator.
+
+**Decomposing the Coupling Gram Integrals.** Put $\mathcal Fz=\sum_{m=0}^Nz_m\Phi(\cdot-t_m)$, $\Gamma_N=\nabla_N/\sqrt\Delta$, and $T=(a_0I+V)\iota_N$. Then
+
+$$
+\begin{aligned}
+\mathsf K_{mn}&=\int_0^R\Phi(u-t_m)\Phi(u-t_n)\,du,
+ \qquad\mathsf K=\mathcal F^*\mathcal F,\\
+\mathcal L\iota_N&=T+\mathcal F\Gamma_N,\\
+Y&=T^*T+T^*\mathcal F\Gamma_N
+       +\Gamma_N^*\mathcal F^*T+\Gamma_N^*\mathsf K\Gamma_N,\\
+E_\infty=B_\infty^*B_\infty&=Y-M_\infty^*M_\infty.
+\end{aligned}
+$$
+
+Each column of $T$ is a finite signed step function, so $T^*T$ requires only interval overlaps. The derivative of $A(|u-t_m|)$ is $\Phi(u-t_m)$, so $T^*\mathcal F$ requires only differences of $A$ at the step intervals' endpoints. The sole additional integral type is therefore $\mathsf K_{mn}$. This identity requires cell indicators to belong to $\operatorname{Dom}\mathcal L$, without requiring membership in $\operatorname{Dom}\mathcal L^2$. At length ten, $T$, the cross terms, and $M_\infty$ retain all $322$ signed arithmetic terms and all three primitive corrections.
+
+**Control Singularities Before Finite Integration.** For $x>0$,
+
+$$
+\begin{aligned}
+0\le H(x)-\log(4/x)&\le\frac{x^2}{48},\\
+|H'(x)|&\le\frac1x,\qquad
+0<H''(x)\le\frac1{x^2}+\frac18.
+\end{aligned}
+$$
+
+The first line follows from $1/z\le\coth z\le1/z+z/3$: put $b(z)=(1+z^2/3)\sinh z-z\cosh z$. Then $b(0)=0$ and $b'(z)=z(z\cosh z-\sinh z)/3\ge0$; apply $\log(1+y)\le y$. The remaining bounds follow from $H'=-1/[2\sinh(x/2)]$, $\sinh y\ge y$, and $\cosh y\le1+\sinh^2y/2$.
+
+Take $0<\varepsilon<4$ and $L_\varepsilon=\log(4/\varepsilon)$. Integrating the leading singular term on a one-sided neighborhood gives
+
+$$
+\begin{aligned}
+0\le\int_0^\varepsilon H(x)\,dx
+ -\varepsilon(L_\varepsilon+1)&\le\frac{\varepsilon^3}{144},\\
+0\le\int_0^\varepsilon H(x)^2\,dx
+ -\varepsilon(L_\varepsilon^2+2L_\varepsilon+2)
+ &\le\frac{\varepsilon^3}{72}
+       \left(L_\varepsilon+\frac13\right)
+       +\frac{\varepsilon^5}{11520}.
+\end{aligned}
+$$
+
+This handles the endpoints when $m=n$. If two singularities are separated by $D>2\varepsilon$, the other factor's absolute value near either singularity lies in $[H(D+\varepsilon),H(D-\varepsilon)]$. Multiply by the enclosure for the integral of $H$ above, restoring the sign on that one-sided interval, to enclose the cross integral.
+
+Each remaining closed interval avoids the singularities. Let its length be $\ell$, its minimum distances to the two singularities be $a,b>0$, and put $U_a=\log(1+4/a)$, $U_b=\log(1+4/b)$. The product's second derivative has absolute value at most
+
+$$
+\mathcal B=(a^{-2}+1/8)U_b+\frac2{ab}+U_a(b^{-2}+1/8).
+$$
+
+The midpoint integration error is therefore at most $\ell^3\mathcal B/24$. The bound $H(x)\le\log(1+4/x)$ follows from $e^{x/2}-1\ge x/2$. Rational enclosures for exponential Taylor remainders and the logarithm's inverse-hyperbolic-tangent series bound every midpoint value, error, and singular integral. Shrinking the singular neighborhoods first, then subdividing the remaining compact intervals and increasing evaluation precision, produces any prescribed positive rational width for each integral.
+
+**A Reproducible Length-Ten Example.** Take $N=256$ and $\Delta=5/128$. Using $J=2048$ for the primitive, the rational program encloses all $256$ Toeplitz coefficients of $C$, each to width less than $10^{-28}$, and separately regenerates the signed arithmetic terms. For the boundary Gram entries, take $\varepsilon=2^{-20}$. Each displayed integral has an internal acceptance width below $10^{-5}$; slightly wider rational endpoints are shown here.
+
+| Boundary indices $(m,n)$ | Strict interval for $\mathsf K_{mn}$ |
+| --- | --- |
+| $(0,0)$ | $(8.41420,\ 8.41423)$ |
+| $(0,1)$ | $(6.49947,\ 6.49950)$ |
+| $(0,128)$ | $(-1.59155,\ -1.59153)$ |
+| $(128,128)$ | $(16.77476,\ 16.77478)$ |
+
+Entrywise integration accuracy is not residual-matrix accuracy. If only the entries of $\mathsf K$ have absolute errors at most $\eta$, then
+
+$$
+\|\Gamma_N^*(\widehat{\mathsf K}-\mathsf K)\Gamma_N\|
+\le\frac{4(N+1)}{\Delta}\eta
+=\frac{131584}{5}\eta\qquad(N=256,\ R=10).
+$$
+
+This follows from $\|\nabla_N\|\le2$ and the matrix row-sum bound. Thus entrywise errors of $10^{-5}$ give only an operator error bound of $0.263168$ for this term; errors in $T$, $A$, and $M_\infty$ require separate budgets. The full $E_\infty$ has not been assembled here, and the positive complement bound established at $N=524288$ has not been transferred to $N=256$. These integrals supply verifiable finite inputs; they do not establish nonnegativity of the complete length-ten Schur matrix. [Complete rational program, intervals, and error derivation](https://github.com/the-omega-institute/trureturing-books/issues/4044)
+
 ## Affine Inverse Bounds and Unresolved Residuals
 
 Can retaining residual energy repair the loss from a scalar complement bound? This manual derivation (`ARGUED`) tests a specific improvement and includes the error between fine-cell calculations and the continuous operator. Fix $L=L_{2048}=sI+W$, where $W=V-\sum_{j=0}^{2047}K_{j+1/2}$. Let $P_N$ project onto cell constants in $(0,9)$ on $N=4096$ equal cells, and set $Q_N=I-P_N$. This differs from the seven-packet projection $P$. Define the blocks on their respective subspaces by
