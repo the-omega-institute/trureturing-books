@@ -801,3 +801,15 @@ $$
 两项的差为 $12\pi(\psi_L+\psi_R-2\pi)$。能恢复两侧射影旋转的报告允许各侧独立换号，因此分别用两主角 $\min(\psi_i,2\pi-\psi_i)$。在同一射影报告里，两个相反带符号动作的共同 Frobenius 预算至少是 $\pi\sqrt5$。可为一项动作选两角都至多为 $\pi$ 的提升，另一项则必有一角至少为 $\pi$。提升为 $(i,1)$ 与 $(-i,1)$ 的动作达到该界。对恒等射影报告，带符号动作 $-I$ 的代价为 $2\pi\sqrt3$。若指定双侧提升 $(-1,-1)$，代价为 $2\pi\sqrt6$，所得 $\mathrm{SO}(4)$ 动作回到 $I$。
 
 对算子范数，可以分别共轭两侧以对齐轴，此时两个正交平面的转速大小是 $||u|-|v||/2$ 与 $(|u|+|v|)/2$。给定带符号提升的最短代价为 $[\sqrt{f(\psi_L)}+\sqrt{f(\psi_R)}]/2$。相应的三项符号门槛是 $\pi\sqrt5/2$、$\pi\sqrt3$、$2\pi\sqrt3$。这些长度使用两侧独立控制的角误差与能同时恢复两侧射影旋转的读数。[迹恒等式、范数与符号复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299639771)
+
+## 由等输运路径读出曲率
+
+<a id="mirror-arc-qomega-octarcon-six-curvature-directions"></a>
+
+**模型 · 观察者能从等端点、等长、等旋量输运的路径对读出当地曲率吗？** 在[等输运路径对的几何构造](#ou-actual-geodesic-one-two-offwaist-equivalence)中，取弧体离腰部的正则点，沿单位方向 $v$ 安装一次和两次正交的[等输运短程路径对](https://github.com/the-omega-institute/trureturing-books/pull/7607)。设物理总长为 $L$，三段路径中最短一段占比为 $m$，且 $\beta_v=\lim m/L^2>0$。$L$、半径 $f$ 和曲率均按书中同一固定长度单位取数值。$C_2,C_3$ 分别是两段、三段路径上 $-\log(N_{\rm start}\cdot N_{\rm end})$ 的逐段累加，每到接点便重置参考法向。[谱实验](#ou-actual-geodesic-one-two-rh-phase)在两条完整路径上共用一次带号零点抽样，按解析重数给每个 $\gamma$ 配置以零为中心、宽度 $1/2$ 的权重 $1/[2Z(1/4+\gamma^2)]$，所有安装共用未知增益 $\kappa>0$。记 $D_v$ 为 $1-\mathbb E\cos(\kappa\gamma(C_2-C_3))$ 除以 $L^4\log(1/L)$ 后的极限。路径构造给出累计钟差 $C_2-C_3\sim 2\beta_v |dN_p(v)|^2L^4$。用书中[积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)，可将观测归一化为
+
+$$
+Y(v)=\frac{Z D_v}{2\beta_v}=\kappa\bigl[T-(T-2)(v\cdot U)^2\bigr],\qquad Z=(2+\gamma_{\rm E}-\log(4\pi))/2 .
+$$
+
+其中 $U$ 为单位子午方向，$T=K_t$ 为角向截面曲率。书中定标给出 $|dN_p(U)|^2=2$ 和 $T=(2+1/f)^2/2$。选一组正交轴 $v_i$ 及三个两轴和的平分方向，使六次安装均满足 $\beta_v>0$。对称矩阵的对角元为 $M_{ii}=Y(v_i)$，非对角元为 $M_{ij}=Y((v_i+v_j)/\sqrt2)-(M_{ii}+M_{jj})/2$。最小特征值给出 $2\kappa$，相应的特征直线给出子午轴。二重最大特征值给出 $\kappa T$，于是当地球面纤维半径为 $f=1/(\sqrt{2T}-2)$。每项归一化读数若误差至多为 $\epsilon$，则三个特征值各自的误差至多为 $5\epsilon$。令 $\eta=5\epsilon$、$g=\kappa(T-2)$。当 $\eta<\min(2\kappa,g/2)$ 时，以最小特征值的一半估计增益，以最大与最小特征值之比的两倍估计 $T$，两项绝对误差分别至多为 $\eta/2$ 和 $(T+2)\eta/(2\kappa-\eta)$。估计子午轴与真轴夹角的正弦至多为 $\eta/(g-\eta)$。原始数据若满足 $|\widehat D-D|\le d$、$|\widehat\beta-\beta|\le b<\beta$，则归一化误差至多为 $Z(d+|D|b/\beta)/[2(\beta-b)]$。 [推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7426414338)
