@@ -162,7 +162,27 @@ For $0<\varepsilon\le 10^{-4}$, rational interval bounds give exactly two positi
 
 **Swapping diffusion weights on one triangulation.** To reconstruct path A, start from the $12$-simplex sphere above and subdivide $\{0,1,2,4,5\}$, $\{0,1,2,4,6\}$, and $\{0,1,2,5,7\}$ in that order, inserting vertices $7,8,9$ with one $1\to5$ move each. Take dual edge $u$ between $\{0,1,2,5,6\}$ and $\{0,1,2,5,9\}$ and edge $v$ between $\{0,1,2,4,7\}$ and $\{0,1,2,4,8\}$. Also write $u,v$ for the corresponding differences of endpoint basis vectors. Give $L_+$ weights $3/2,1/2$ on these two edges in that order, and swap those weights for $L_-$. All other edge weights equal $1$. The two assignments have the same multisets of edge weights and weighted vertex degrees.
 
-Start from $u,v$ and apply the unweighted operator $L_A$ successively. For $j=0,\ldots,4$, the edge forms $u^{\mathsf T}L_A^ju$ and $v^{\mathsf T}L_A^jv$ come out as $(2,12,80,550,3834)$ and $(2,12,80,550,3840)$, respectively. Reconstruct dual adjacency by testing for four shared vertices and take powers of the integer matrices $2L_\pm$. The moment difference $\operatorname{tr}(L_+^k-L_-^k)$ is zero for $k=1,\ldots,4$ and at $k=5$ it equals $-30$. The heat-trace gap $H(t)=\operatorname{tr}e^{-tL_+}-\operatorname{tr}e^{-tL_-}$ therefore begins with $t^5/4$. The first four heat-trace moments give identical readings for both assignments.
+**Calibrating absolute Gaussian weights at one squared mass (rational calculation).** Use the marked edges $u,v$ on path A. For this calibration, set the edge weights on $L_+$ to $1+b+a,1+b-a$ and swap those weights on $L_-$. All other weights are $1$ in both assignments. Take $19/1000\le a\le21/1000$ and $0\le b\le1/5000$. At dimensionless squared mass $x=1$, read both absolute Gaussian log weights with the same known additive normalization and absolute error at most $\epsilon=3\cdot10^{-10}$ each. The smallest achievable worst-case absolute error in $a$ is at least $7.65\cdot10^{-7}$ and less than $7.70\cdot10^{-7}$. For $b$ it is at least $5.606\cdot10^{-9}$ and less than $5.65\cdot10^{-9}$.
+
+Let $d_\pm=\det(I+L_\pm)/\det(I+L_A)$, where $L_A$ is the unweighted Laplacian. Each change to an edge weight is a rank-one update, so the determinant is affine in each of the two increments separately. Rational elimination with increments $(0,0),(1,0),(0,1),(1,1)$ gives
+
+$$
+d_\pm=1+\rho b+\sigma(b^2-a^2)\mp ka,\qquad
+(\rho,\sigma,k)=\left(\frac{20697370}{29430149},\frac{3611400}{29430149},\frac{3282}{4204307}\right).
+$$
+
+The determinant difference gives $a$ and their mean gives the strictly increasing expression $\rho b+\sigma b^2$ after removing the known terms. Exact readings thus determine both parameters. If two parameter points fit the same noisy readings, then $|\Delta\log d_\pm|\le4\epsilon$. Throughout the box $0<d_\pm<1001/1000$, so $|\Delta d_\pm|\le E=4\epsilon(1001/1000)$. With $T=\sigma(a+a')/k>1$, the exact secants between the two points satisfy
+
+$$
+2k\,\Delta a=\Delta d_- - \Delta d_+,\qquad
+2[\rho+\sigma(b+b')]\Delta b=(1-T)\Delta d_+ +(1+T)\Delta d_-.
+$$
+
+The absolute values of the two coefficients on the right of the second equation sum to $2T$. The feasible coordinate diameters are therefore at most $E/k$ and $2\sigma(21/1000)E/(\rho k)$, respectively. Reporting the midpoint of each feasible coordinate range bounds its worst-case error by half the corresponding diameter.
+
+For the lower bounds use the parameter points $(0.02099847,0)$ and $(0.021,0.000000011212)$. Assemble the matrices for the two assignments independently from shared tetrahedra and apply rational elimination. For determinant values $d,d'$ of a single assignment at these points, the absolute log-weight gap is at most $|d'-d|/[2\min(d,d')]$. Both bounds are below $2\epsilon$. The componentwise midpoint of the two predicted log-weight pairs fits both points, so each parameter's worst-case error is at least half its coordinate separation.
+
+**Heat trace for the fixed-weight swap.** Start from $u,v$ and apply the unweighted operator $L_A$ successively. For $j=0,\ldots,4$, the edge forms $u^{\mathsf T}L_A^ju$ and $v^{\mathsf T}L_A^jv$ come out as $(2,12,80,550,3834)$ and $(2,12,80,550,3840)$, respectively. Reconstruct dual adjacency by testing for four shared vertices and take powers of the integer matrices $2L_\pm$. The moment difference $\operatorname{tr}(L_+^k-L_-^k)$ is zero for $k=1,\ldots,4$ and at $k=5$ it equals $-30$. The heat-trace gap $H(t)=\operatorname{tr}e^{-tL_+}-\operatorname{tr}e^{-tL_-}$ therefore begins with $t^5/4$. The first four heat-trace moments give identical readings for both assignments.
 
 The maximum weighted degree is $11/2$ in each assignment, so both spectra lie in $[0,11]$. Use powers of $11I-L_\pm$ to expand $e^{11t}H(t)$ through order $20$. After factoring out $t^5$, the smallest Bernstein coefficient on $[0,1/10]$ is $1/4$, and the absolute tail is below $8\cdot10^{-13}$. Hence $H(t)>0$ throughout $0<t\le 1/10$. A direct endpoint calculation using powers of $L_\pm$ and the spectral bound on the exponential Taylor remainder gives
 
