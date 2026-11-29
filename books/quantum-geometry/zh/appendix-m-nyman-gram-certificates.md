@@ -233,7 +233,7 @@ $$
           +\frac{\eta_N}{\gamma_N}\right)\sqrt{R(v)}.
 $$
 
-因此，对前述缩放误差下极限有限的试探，沿维数趋于无穷的序列认证 $\mathcal E_{N_j}\to0$ 就足够保留尖锐可达上界，不需要计算 $P_N\chi$。这里没有给出与维数无关的谱隙：$g,\ell,\sigma$ 可能缩小，Gram 包络误差还会被候选系数与换基放大，这些因素均须保留在精度预算中。Gram 认证阶段使用有理对数包络；配平后的试探误差证书才没有对数项。这些残差与包络公式仍是手工推导，未另经 Lean 核验。
+因此，对前述缩放误差下极限有限的试探，沿维数趋于无穷的序列认证 $\mathcal E_{N_j}\to0$ 就足够保留尖锐可达上界，不需要计算 $P_N\chi$。这里没有给出与维数无关的谱隙：$g,\ell,\sigma$ 可能缩小，Gram 包络误差还会被候选系数与换基放大，这些因素均须保留在精度预算中。上述 Gram 残差检验使用有理对数包络；下文对实际零尾基给出无对数的谱隙检验。这些残差与包络公式仍是手工推导，未另经 Lean 核验。
 
 **直接认证归一化尾方向（手工推导）。** 配平只使用 $u_K/\alpha_K$，所以也可直接认证这个方向，而不先逼近未归一化的 $u_K$。在 $1\le K\le N$ 内简记 $T=T_K$、$G=G_K$、$a=a_K$，并令内区间 Gram 矩阵为
 
@@ -318,7 +318,69 @@ $$
 
 例如，取抽象 Gram 数据 $a=(1,1/2)^{\top}$、$Z=(-1/2,1)^{\top}$、$H_0=ZZ^{\top}$。完整 $H_0$ 奇异，但 $A=25/16>0$；令 $r=e_1$，则 $s=1$、$h=-5/8$、$b_*=(4/5,2/5)^{\top}$，误差精确为 $1/4$，以 $E=0$、$g_Z=25/16$ 即可认证。这仅说明受限检验可覆盖完整谱隙检验无法覆盖的数据，不声称这些是实际 Nyman 基的内矩阵。以上受约束恒等式和包络界均为**手工推导，未另经 Lean 核验**。
 
-对原有理试探 $v\in V_N$，令 $\widehat Bv=v-S(v)\widehat w$，则其系数仍为有理数且尾矩精确为零。当 $\chi\in\mathcal V$ 时，由三角不等式与 $|S(v)|\le\sqrt{R(v)}$，
+**实际零尾基的有限阶梯证书。** 固定 $K\ge2$。对显式基 $Z_k=e_k-e_1/k$（$2\le k\le K$），其函数 $\psi_k=\rho_k-\rho_1/k$ 在倒数整数区间上恰为常数：
+
+$$
+\begin{aligned}
+I_j&=(1/(j+1),1/j),&
+v_{j,k}&=\frac jk-\left\lfloor\frac jk\right\rfloor
+         =\frac{j\bmod k}{k},\\
+\psi_k|_{I_j}&=v_{j,k},&
+A_M&=\sum_{j=1}^{M-1}\frac{v_jv_j^{\top}}{j(j+1)},\\
+A&=\sum_{j=1}^{\infty}\frac{v_jv_j^{\top}}{j(j+1)},&
+0\preceq A-A_M&\preceq\frac{\|\beta\|_{\ell^2}^2}{M}I,
+\qquad \beta_k=1-1/k.
+\end{aligned}
+$$
+
+这里 $j\ge1$、整数 $M\ge1$，$v_j,\beta$ 的指标均为 $2\le k\le K$；$A$ 正是 $Z^{\top}H_0Z$。将两个小数部分展开，$1/x$ 项消去，就得到阶梯值；$x>1$ 时所有 $\psi_k$ 为零。每个区间长度为 $1/[j(j+1)]$，且 $0\le v_{j,k}\le\beta_k$，故该级数绝对收敛。遗漏区间上的二次型非负，并由 Cauchy–Schwarz 和 $\sum_{j=M}^{\infty}1/[j(j+1)]=1/M$ 得到上界；同时逐项有 $|(A-A_M)_{kl}|\le\beta_k\beta_l/M$。
+
+谱隙认证甚至有确定的起点。令 $\mathsf V_K$ 的第 $j$ 行为 $v_j^{\top}$，$1\le j\le K-1$。按 $j=K-1,\ldots,2$ 的顺序将第 $j$ 行换成 $v_j^{\top}-v_{j-1}^{\top}-v_1^{\top}$，得到条目 $-\mathbf1_{k\mid j}$；这些行在列 $2,\ldots,K-1$ 上为对角线 $-1$ 的下三角阵，在第 $K$ 列为零。剩下的首行在第 $K$ 列为 $1/K$，所以 $\det\mathsf V_K=1/K$。因此 $A_K$ 已正定，且完全有理的下界为
+
+$$
+\begin{aligned}
+A_M&\succeq A_K\succeq g_K^{\mathrm{step}}I
+\quad(M\ge K),&
+g_K^{\mathrm{step}}
+ &=\frac{1}{K(K-1)\|\mathsf V_K^{-1}\|_{\mathrm F}^2}>0.
+\end{aligned}
+$$
+
+确实，$y^{\top}A_Ky\ge\|\mathsf V_Ky\|_{\ell^2}^2/[K(K-1)]$，再用 $\|y\|_{\ell^2}\le\|\mathsf V_K^{-1}\|_{\mathrm F}\|\mathsf V_Ky\|_{\ell^2}$ 即得。也可对某个 $M\ge K$ 直接以有理 $LDL^{\top}$ 分解认证更大的 $g>0$，只需 $A_M-gI\succeq0$；这里无需对数区间或谱隙的包络扣除。例如实际 $K=3$ 的数据为
+
+$$
+A_3=\begin{pmatrix}1/8&1/12\\1/12&7/54\end{pmatrix}.
+$$
+
+$A_3-I/24$ 的 $LDL^{\top}$ 枢轴恰为 $1/12,1/216$，所以 $g=1/24$ 是实际零尾基的有效谱隙下界。这些值并非抽象替代模型。
+
+无对数的是这个**受限谱隙检验**。驻点方程中的锚点交叉矩仍须包络：对 $q=Z^{\top}H_0e_1$，逐区间积分给出
+
+$$
+\begin{aligned}
+q&=\sum_{j=1}^{\infty}v_j
+ \left(\log\frac{j+1}{j}-\frac1{j+1}\right),\\
+0&\le q-\sum_{j=1}^{M-1}v_j
+ \left(\log\frac{j+1}{j}-\frac1{j+1}\right)
+ \le\frac\beta M.
+\end{aligned}
+$$
+
+第二行按逐项解释：遗漏积分为 $\int_0^{1/M}\psi_k\rho_1$，被 $\beta_k/M$ 控制。有限个对数的有理区间与此尾界给出有理中点 $\widehat q$ 和半宽 $\varepsilon$，满足 $|q-\widehat q|\le\varepsilon$。对候选 $r$ 的实际非零尾矩 $s$，写 $r/s=e_1+Zy$，即 $y_k=r_k/s$。取上述任一 $g$，定义
+
+$$
+\begin{aligned}
+\widehat z&=\widehat q+A_My,&
+d&=\varepsilon+\frac{\beta(\beta^{\top}|y|)}M,\\
+\mathcal D_K^{\mathrm{step}}
+ &=\frac1g\sum_{k=2}^K(|\widehat z_k|+d_k)^2,&
+\left\|\frac{Tr}s-w_*\right\|_2^2&\le\mathcal D_K^{\mathrm{step}}.
+\end{aligned}
+$$
+
+这是前述精确恒等式的直接应用：$h/s=q+Ay$，而 $|q+Ay-\widehat z|\le d$、$A^{-1}\preceq g^{-1}I$。因此可用实际阶梯值认证谱隙，仅对锚点矩使用对数包络；遗漏区间、候选系数及实际归一化分母仍进入误差预算。下文的受限系数预算也可取 $Q_0=1$、$g_Z=g$，并将 $\mathcal D_K^{\ker}$ 换成 $\mathcal D_K^{\mathrm{step}}$。这些有限矩阵与方向误差公式为**手工推导，未另经 Lean 核验**；没有给出随维数一致的谱隙或尖锐原试探。
+
+对原有理试探 $v\in V_N$，令 $\widehat Bv=v-S(v)\widehat w$，则其系数仍为有理数且尾矩精确为零。下式中的 $\mathcal D_K$ 可取上述任一适用的方向误差上界。当 $\chi\in\mathcal V$ 时，由三角不等式与 $|S(v)|\le\sqrt{R(v)}$，
 
 $$
 \sqrt{R(\widehat Bv)}
