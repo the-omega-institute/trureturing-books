@@ -426,7 +426,42 @@ $$
 
 取 $G=(\mathbb Z/2\mathbb Z)^3$、$H=\mathbb Z/8\mathbb Z$，二阶元素分别有七个和一个。四分之一界给出 $128$，数差界给出 $8^2\cdot6/2=192$。逐一比较 $8!=40320$ 个双射，实际最小值是 $224$，恰由 $2688$ 个双射达到。[八阶群的完整枚举](https://github.com/the-omega-institute/trureturing/issues/35659#issuecomment-7251111498)
 
-有限枚举还能找出全部达到下界的换标。与换标严格相容的左平移和右平移各有 $24$ 个，各自对应一个指数为二的子群。固定单位元的像后，对全部 $576$ 个与该左平移子群相容的候选换标逐项计算，恰有 $48$ 个取等。单位元有 $48$ 种像可选，因此全部 $48!$ 个双射中共有 $2304$ 个使差异最小。[取等条件与枚举](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7249590871)
+八个元素的三元运算表一共有 $8^3=512$ 项，最少 $224$ 处不同，便是最多 $288$ 处吻合。这个数也可以从二进制的进位直接读出。给四个点写上 $00,01,10,11$。对输入 $(1,0,1)$，循环运算 $x-y+z\bmod 4$ 得 $10$，逐位异或得 $00$。差别来自最低位的进位。同样，$(0,1,0)$ 产生借位。三个输入的最低位还有六种取法，都不产生进位或借位。三个输入的高位可以任选，因此普通标号的两张运算表有 $6\cdot8=48$ 个位置吻合。
+
+换一套标号，各有多少吻合？在位宽 $j$ 上记标号为 $q_j$，记 $A(q_j)$ 为满足 $q_j(x-y+z)=q_j(x)\oplus q_j(y)\oplus q_j(z)$ 的有序三元组数，左式在模 $2^j$ 的循环群里运算。删掉最高位以后标号仍相符，称为相邻标号相容。同一短字上方的两个字有不同标号，称这次提升分离纤维。
+
+::: {.theorem #thm-ch01-heap-two-lifts title="相邻两次提升的吻合数" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryTowerHeapAgreement.agreementCount_succ_bounds"}
+取位宽 $j,j+1,j+2$，记 $N=2^j$，中层、顶层的标号分别为 $Q,R$。若两次提升都相容且分离纤维，则
+$$2A(Q)+32(2N^2-N)\le A(R)\le6A(Q).$$
+:::
+
+::: {.proof #prf-ch01-heap-two-lifts}
+固定三个低位字。若中层吻合，传出进位的奇偶性与一个布尔仿射函数在八个中间位三元组中的两个、四个或六个上相等。每次相等都留下八种最新位选择。低位字满足 $x=y$ 或 $y=z$ 时，传入进位为零，中层八项全都吻合，传出检验恰有六项通过。这样的块有 $2N^2-N$ 个，每块比一般下界多出 $48-2\cdot8=32$。将各块相加即得。完整证明由 Lean 内核检查。
+:::
+
+从一整段有限位宽观察，只需在四字层辨出一对对跖字。设四个标号依次为 $a,b,c,d$。有 $32$ 项总是吻合，$a=c$ 和 $b=d$ 时各再加 $8$ 项，四个标号异或为零时再加 $16$ 项。因此两对对跖字只要有一对标号不同，吻合数便至多是 $48$。取 $(a,b,c,d)=(0,0,0,1)$，得到 $40$ 项。它的八字相容分离提升都有 $4\cdot40+96=256$ 项。[四字计数与八字算例](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7254050847)
+
+::: {.theorem #thm-ch01-heap-finite-tower title="有限位宽的吻合上界" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryTowerHeapAgreement.agreementCount_prefix_le"}
+设 $m\ge0$，标号给到位宽 $m+1$。若有两位字，要求 $q_2(0)\ne q_2(2)$ 或 $q_2(1)\ne q_2(3)$。从每个 $2\le j\le m$ 的位宽向上提升时，要求相容且分离纤维。则 $A(q_{m+1})\le8\cdot6^m$。
+:::
+
+::: {.proof #prf-ch01-heap-finite-tower}
+一位时只有八个三元组。四字计数给出两位上界 $48$。若 $Q$ 是四字标号，$R$ 是其八字相容分离提升，按四个字的位置 $x,y,z,x-y+z\bmod 4$ 中哪些出现奇数次来给三元组分组，可得 $A(R)=4A(Q)+96\le288$。从这里向上，每步应用相邻上界，吻合数至多乘六。完整证明由 Lean 内核检查。
+:::
+
+普通二进制标号给出了达到每个位宽上界的同一族运算表。
+
+::: {.theorem #thm-ch01-heap-digit-count title="普通二进制标号达到上界" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryTowerHeapAgreement.agreementCount_digits"}
+对每个 $m\ge0$，$m+1$ 位字上的恒等标号满足 $A(\mathrm{id})=8\cdot6^m$。
+:::
+
+::: {.proof #prf-ch01-heap-digit-count}
+每个低位要让下一位吻合，带符号进位必须为零，每一位恰有六种选择。最高位以外的进位被模运算丢弃，最高位有八种选择。逐位相乘即得。完整证明由 Lean 内核检查。
+:::
+
+三位时取普通标号，便得到 $8\cdot6^2=288$ 项，正好补齐前面枚举出的 $224$ 处差异。再往上，纤维内是否交换开始影响计数。在这八个三位字上各自决定是否交换两个提升，$2^8$ 种选择中有 $64$ 种给出 $1472$ 项、$128$ 种给出 $1600$ 项、$64$ 种给出 $1728$ 项。最后一档达到四位上界。[八个开关的逐项计数](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7254800504)
+
+回到前面两个四十八点的旋转覆盖。有限枚举还能找出它们之间全部达到差异下界的换标。与换标严格相容的左平移和右平移各有 $24$ 个，各自对应一个指数为二的子群。固定单位元的像后，对全部 $576$ 个与该左平移子群相容的候选换标逐项计算，恰有 $48$ 个取等。单位元有 $48$ 种像可选，因此全部 $48!$ 个双射中共有 $2304$ 个使差异最小。[取等条件与枚举](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7249590871)
 
 还可以问，离极小值最近的下一档有多远。限制换标把中央纤维送到中央纤维，并使 $S_4$ 上诱导的置换保持三元运算。这样的商置换有 $576$ 个，每个都有 $2^{24}$ 种提升。在这 $576\cdot2^{24}$ 个换标中，次小差异是 $35392$，恰有 $55296$ 个换标达到。从任一极小换标出发，交换一条中央纤维上两个点的像，就得到这样的换标。[中央纤维的逐项枚举](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7250274563)
 

@@ -426,7 +426,42 @@ Take the group with more involutions as the source. Equal counts give the bound 
 
 For $G=(\mathbb Z/2\mathbb Z)^3$ and $H=\mathbb Z/8\mathbb Z$, the counts are seven and one. The quarter bound gives $128$, while the count gap gives $8^2\cdot6/2=192$. Comparing all $8!=40320$ bijections gives the actual minimum of $224$, attained by exactly $2688$ maps. [Enumeration for the groups of order eight](https://github.com/the-omega-institute/trureturing/issues/35659#issuecomment-7251111498)
 
-Finite enumeration also identifies all the relabelings attaining the bound. Exactly $24$ left translations and $24$ right translations are carried to translations of the same kind, giving an index-two subgroup on each side. With the identity mapped to the identity, $576$ candidates intertwine the index-two left action, and exactly $48$ attain the bound. Allowing all $48$ images of the identity gives $2304$ minimizing bijections among the $48!$ possibilities. [Equality conditions and enumeration](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7249590871)
+The ternary operation table on eight words has $8^3=512$ entries. Its $224$ discrepancies leave $288$ agreements. Binary carries give a way to recover this count. Label four points $00,01,10,11$. On the input $(1,0,1)$, the cyclic operation $x-y+z\bmod 4$ gives $10$, while bitwise XOR gives $00$. The low bit sends a carry to the high bit. The triple $(0,1,0)$ sends a borrow. The other six low-bit triples send neither, and the three high bits are free. Under ordinary binary labels the two operation tables therefore agree at $6\cdot8=48$ entries.
+
+How does the count change if we relabel the words? For a labeling $q_j$ on words of width $j$, let $A(q_j)$ count the ordered triples satisfying $q_j(x-y+z)=q_j(x)\oplus q_j(y)\oplus q_j(z)$, with cyclic arithmetic modulo $2^j$ on the left. Two adjacent labelings are compatible when dropping the top bit commutes with relabeling. A lift separates its fibers when the two words over each shorter word receive distinct labels.
+
+::: {.theorem #thm-ch01-heap-two-lifts title="Agreement across two adjacent lifts" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryTowerHeapAgreement.agreementCount_succ_bounds"}
+Take widths $j,j+1,j+2$ and write $N=2^j$. Let $Q,R$ be the middle and top labelings. If both lifts are compatible and separate their fibers, then
+$$2A(Q)+32(2N^2-N)\le A(R)\le6A(Q).$$
+:::
+
+::: {.proof #prf-ch01-heap-two-lifts}
+Fix three low words. In an agreeing middle block, the outgoing carry parity matches an affine Boolean function on two, four or six of the eight middle-bit triples. Each match leaves eight choices for the newest bits. When the low words satisfy $x=y$ or $y=z$, the incoming carry is zero. All eight middle triples agree, and exactly six pass the outgoing test. There are $2N^2-N$ such blocks, each contributing $48-2\cdot8=32$ above the general lower estimate. Summing the blocks gives the bounds. The full proof is checked by the Lean kernel.
+:::
+
+For a finite sequence of widths, it suffices to distinguish one antipodal pair on four words. Write the four labels as $a,b,c,d$ in cyclic order. There are $32$ automatic agreements, eight more for each equality $a=c$ or $b=d$, and sixteen more if all four labels XOR to zero. The count is at most $48$ whenever either antipodal pair has distinct labels. The labels $(0,0,0,1)$ give $40$ agreements. Every compatible fiber-separating eight-word lift then gives $4\cdot40+96=256$. [Four-word counts and an eight-word example](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7254050847)
+
+::: {.theorem #thm-ch01-heap-finite-tower title="An agreement bound at finite width" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryTowerHeapAgreement.agreementCount_prefix_le"}
+Let $m\ge0$ and take labelings through width $m+1$. If the two-bit layer occurs, assume $q_2(0)\ne q_2(2)$ or $q_2(1)\ne q_2(3)$. Assume each lift from a width $2\le j\le m$ is compatible and separates its fibers. Then $A(q_{m+1})\le8\cdot6^m$.
+:::
+
+::: {.proof #prf-ch01-heap-finite-tower}
+At one bit there are only eight ordered triples. The four-word count gives the two-bit bound $48$. For a four-word labeling $Q$ and a compatible fiber-separating eight-word lift $R$, group the triples by which of the four word indices $x,y,z,x-y+z\bmod 4$ occur an odd number of times. This gives $A(R)=4A(Q)+96\le288$. The adjacent upper estimate supplies a factor of at most six at each subsequent lift. The full proof is checked by the Lean kernel.
+:::
+
+Ordinary binary labels give a single family of operation tables attaining the bound at every width.
+
+::: {.theorem #thm-ch01-heap-digit-count title="Ordinary binary labels attain the bound" lean="D5/S3/FiniteGroups/HeapDiscrepancy/BinaryTowerHeapAgreement.agreementCount_digits"}
+For every $m\ge0$, the identity labeling of words of width $m+1$ satisfies $A(\mathrm{id})=8\cdot6^m$.
+:::
+
+::: {.proof #prf-ch01-heap-digit-count}
+At each low bit the signed carry must vanish for the next bit to agree. Each such bit permits six choices. Modular arithmetic discards the carry beyond the highest bit, which therefore permits all eight choices. Multiplying the counts gives the result. The full proof is checked by the Lean kernel.
+:::
+
+On three bits the ordinary labels give $8\cdot6^2=288$ agreements, accounting for the $224$ discrepancies in the enumeration above. At the next width the choice of switches matters. Decide independently at each of the eight three-bit words whether to swap its two lifts. Of the $2^8$ choices, $64$ give $1472$ agreements, $128$ give $1600$, and $64$ give $1728$. The last group attains the four-bit bound. [Enumeration of the eight switches](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7254800504)
+
+Return to the two rotation covers of order $48$. Finite enumeration also identifies all the relabelings between them that attain the discrepancy bound. Exactly $24$ left translations and $24$ right translations are carried to translations of the same kind, giving an index-two subgroup on each side. With the identity mapped to the identity, $576$ candidates intertwine the index-two left action, and exactly $48$ attain the bound. Allowing all $48$ images of the identity gives $2304$ minimizing bijections among the $48!$ possibilities. [Equality conditions and enumeration](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7249590871)
 
 How far above the minimum is the next possible discrepancy? Restrict attention to relabelings that send central fibers to central fibers and induce a permutation of $S_4$ preserving its ternary operation. There are $576$ such quotient permutations, each with $2^{24}$ lifts. Among these $576\cdot2^{24}$ relabelings, the next distinct discrepancy is $35392$. Exactly $55296$ maps attain it, each obtained from a minimizer by exchanging the images of the two points in one central fiber. [Enumeration of central-fiber relabelings](https://github.com/the-omega-institute/trureturing-books/issues/1952#issuecomment-7250274563)
 
