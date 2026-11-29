@@ -60,7 +60,7 @@ $$
 
 若改把黎曼零点双时钟直接接入任意全实数域的有限电路来制备负载，则由双时钟等分布与上述全实数域障碍，**精确命中平直驻点 $A = \sqrt{3}B$ 的正 $\zeta$ 零点只占自然密度 $0$**。在 $724$-弦钟的互补双端口干涉读数 $p = (1 + \operatorname{Re} u)/2$ 下，遍历窗口第 $10855$ 至 $12092$ 枚全部 $1{,}238$ 枚真实零点，最接近平直平衡 $p_+ = 4 - 2\sqrt{3}$ 的唯一编号是 **#11366**（误差 $|p - p_+| \approx 8.655\times 10^{-5}$，窗口内无一精确命中；味分支常用零点 **#11431** 仅给 $p \approx 0.16936$，见[零点时钟驻点密度证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-hinge-zero-clock.py)）。
 
-这里的 `MODEL` 输入是铰链与味读数共享相位。下文的 `CERT` 界按各自的取值域覆盖指定零点目录或完整的双相位环面。 [铰链与味窗口复算](https://github.com/the-omega-institute/trureturing-books/pull/4025#issuecomment-7262927211)
+这里的 `MODEL` 输入是铰链与味读数共享相位。这些共相位检验的 `CERT` 界按各自的取值域覆盖指定零点目录或完整的双相位环面。 [铰链与味窗口复算](https://github.com/the-omega-institute/trureturing-books/pull/4025#issuecomment-7262927211)
 
 在同时通过夸克与时钟检验的制备上，铰链实验会读到什么？两个实验采用同一次抽取的纵坐标。对六个中心 $11431,11432,11831,11033,10889,11433$，中心读数 $p_4(t)=[1+\cos(t(\theta_{724}-\theta_{244}))]/2$ 的最大值小于 $0.173069$。宽度取 $a=10^{-5}$，各正负零点全谱泊松核分别归一化后，偏离各自中心的质量都小于 $10^{-9}$，且尾部满足 $0\le p_4\le1$。因此任意混合这些核，其铰链均值仍低于 $0.173069$。具体地，三中心等权记录分配 $20:14:1$ 给出的均值与 $0.13511704$ 之差小于 $10^{-8}$，[三中心 Gibbs 制备](ch14-624-channels-and-memory-rank.md)给出的均值与 $0.14023806$ 之差小于 $10^{-8}$。二者都低于平直目标 $4-2\sqrt3$。即使允许自由分配其他高度的概率，达到平直也要求超过 $43.87\%$ 的质量落在这六个高度之外。[泊松制备与时钟读数](ch03-s04-poisson-preparations-and-clock-readouts.md)
 
