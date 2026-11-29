@@ -83,3 +83,15 @@ $$
 At the selected nodes, $q_*(y_r)/D(y_r)=(-1)^{r-1}$. At the ten remaining settings, $|q_*(x_k)/D(x_k)|<997/1000$. To reproduce this bound, enclose $\pi$ using Machin's formula, the first $34$ terms of each arctangent series, and the first omitted terms. Bound $x_k$ with the first $30$ cosine terms, the first omitted term, and the $1$-Lipschitz bound for cosine. Evaluate the Lagrange expression with rational outward rounding on a grid of denominator $10^{34}$. The largest upper bound among the unselected settings occurs at $k=12$.
 
 Write the numerator as $p(x)=D(x)R_{\mathrm{tr}}(x)$. The two candidate numerators $p_0\pm\eta q_*$ can give the same noisy readings $p_0(x_k)/D(x_k)$ at all eighteen settings. Any estimate of the residue trace at the pole $-t$ therefore has a worst-case error of at least $\eta |q_*(-t)|/|D'(-t)|$. A baseline $p_0$ with sufficiently large positive residues keeps both candidates positive at the level of the residue traces. Since $-t$ lies to the left of every sampling node, the signs of $\ell_r(-t)$ alternate. The eight-setting interpolation attains the lower bound at all six poles with the same nodes.
+
+Suppose all eighteen settings were measured, but the reading at a known index $h$ was lost. Which setting is most valuable to recover? Write $A$ for the eight settings above. If $h$ lies outside $A$, the original estimator is available and the two candidates can still give identical data at every retained setting. All six sharp errors therefore equal their intact values. For $h$ in $A$, remove the missing setting and make the adjustments below to obtain an eight-setting support $S$.
+
+| Missing setting $h$ | Also remove | Add |
+|---|---|---|
+| 1, 2, 3 or 4 | 8 | 5, 9 |
+| 6 | None | 5 |
+| 8 | None | 9 |
+| 13 | None | 12 |
+| 18 | 13 | 12, 17 |
+
+Construct the alternating interpolant on $S$ and call it $q_S$. Interval evaluation gives $|q_S(x_k)/D(x_k)|<0.99$ at all nine retained settings outside each support. The same two-candidate argument thus gives the sharp error $\eta |q_S(-t)/D'(-t)|$. For $\eta>0$, losing setting 1 gives the largest error for every line, followed by losing setting 2. In pole-parameter order $t=2,3,8,9,21/2,14$, losing setting 1 multiplies the intact errors by approximately $12.437603,9.619112,5.330594,5.000937,4.614497,4.012235$. [Interval certificate for each deletion](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7257415003)
