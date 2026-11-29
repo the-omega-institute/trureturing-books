@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a8466f5366a9955e26d34cf911d55e9c644ce3c8",
-  "pinned_at": "2026-12-02T22:32:24Z",
+  "commit": "95c3805fc55a31b4d5cdb994d1612338de949c80",
+  "pinned_at": "2026-12-03T00:25:46Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14617,27 +14617,17 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder",
       "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDecoder.stable_pair",
       "kind": "theorem",
-      "statement_id": "sha256:b71d2045bdd18c283cd6d8aeca583081304186c72bb9f64dc4d783f811db7e97",
-      "line": 443,
-      "signature": "theorem stable_pair (p q : Fin 64 → ℝ) (hm : margins *ᵥ p = margins *ᵥ q) : ‖p - q‖ ≤ 600000 * ‖readings *ᵥ p - readings *ᵥ q‖",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:f0aabd36edc3ec9ac55db324ba37152765760b0ea5b8ccd150559c810b97ccce",
+      "line": 445,
+      "signature": "theorem stable_pair (p q : Fin 64 → ℝ) (hm : margins *ᵥ p = margins *ᵥ q) : ‖p - q‖ ≤ 600000 * ‖readings *ᵥ p - readings *ᵥ q‖"
     },
     "D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder.stable_reconstruction": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder",
       "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDecoder.stable_reconstruction",
       "kind": "theorem",
-      "statement_id": "sha256:b71d2045bdd18c283cd6d8aeca583081304186c72bb9f64dc4d783f811db7e97",
-      "line": 463,
-      "signature": "theorem stable_reconstruction (p : Fin 64 → ℝ) (y : Fin 54 → ℝ) (epsilon : ℝ) (hy : ‖y - readings *ᵥ p‖ ≤ epsilon) : ∃ q : Fin 64 → ℝ, margins *ᵥ q = margins *ᵥ p ∧ readings *ᵥ q = y ∧ ‖q - p‖ ≤ 600000 * epsilon ∧ ∀ r : Fin 64 → ℝ, margins *ᵥ r = margins *ᵥ p → readings *ᵥ r = y → r = q",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:f0aabd36edc3ec9ac55db324ba37152765760b0ea5b8ccd150559c810b97ccce",
+      "line": 465,
+      "signature": "theorem stable_reconstruction (p : Fin 64 → ℝ) (y : Fin 54 → ℝ) (epsilon : ℝ) (hy : ‖y - readings *ᵥ p‖ ≤ epsilon) : ∃ q : Fin 64 → ℝ, margins *ᵥ q = margins *ᵥ p ∧ readings *ᵥ q = y ∧ ‖q - p‖ ≤ 600000 * epsilon ∧ ∀ r : Fin 64 → ℝ, margins *ᵥ r = margins *ᵥ p → readings *ᵥ r = y → r = q"
     },
     "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation.adaptive_readings_not_injective": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation",
@@ -15887,6 +15877,19 @@
       "statement_id": "sha256:4d86c1b7ff7c99800f162ac7319bab51d82b516154ca2d39a9a6d4444ebf6a3e",
       "line": 36,
       "signature": "theorem finite_stage_expansion (S E : ℕ → ClosedSubmodule ℝ H) (hstep : ∀ k, (S (k + 1)).toSubmodule = (S k).toSubmodule ⊔ (E (k + 1)).toSubmodule) (hshell : ∀ k, (E (k + 1)).toSubmodule ≤ (S k).toSubmoduleᗮ) (n : ℕ) : (S n).toSubmodule = (S 0).toSubmodule ⊔ finiteShellSpan E n ∧ (⊤ : Submodule ℝ H) = (S 0).toSubmodule ⊔ finiteShellSpan E n ⊔ (S n).toSubmoduleᗮ ∧ (S n).toSubmoduleᗮ = (E (n + 1)).toSubmodule ⊔ (S (n + 1)).toSubmoduleᗮ"
+    },
+    "D5/S3/Observer/Tomography/OctantClockKernel.octant_clock_kernel_and_two_axis_recovery": {
+      "module": "D5/S3/Observer/Tomography/OctantClockKernel",
+      "name": "D5.S3.Observer.Tomography.OctantClockKernel.octant_clock_kernel_and_two_axis_recovery",
+      "kind": "theorem",
+      "statement_id": "sha256:e88ee83798171ca0cafca863ab8f111ec4523f36dc7734328d31cb29eca35cba",
+      "line": 47,
+      "signature": "theorem octant_clock_kernel_and_two_axis_recovery (c : Coefficients) (s : ℝ) (hs : s ≠ 0) : (octantDark c s ↔ traceFreeDiagonal c) ∧ (octantDark c s ∧ rate c s 0 0 = 0 ∧ rate c 0 s 0 = 0 ↔ traceFreeDiagonal c ∧ c.xx = 0 ∧ c.yy = 0 ∧ c.zz = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/WindowRegister.clockMatrix": {
       "module": "D5/S3/Observer/WindowRegister",
@@ -33253,7 +33256,7 @@
       "name": "D5.S3.Weil.ZetaBridge.RightHalfStripRiemannReduction.golden_right_half_strip_implies_rh",
       "kind": "theorem",
       "statement_id": "sha256:0c230a6759a124696a2512db419424da8cec03eefde3f5514acdc29e7f51bce3",
-      "line": 143,
+      "line": 124,
       "signature": "theorem golden_right_half_strip_implies_rh (hRight : forall rho : Complex, riemannZeta rho = 0 -> (1 : Real) / 2 < rho.re -> rho.re < 1 -> False) : RiemannHypothesis"
     },
     "D5/S3/Weil/ZetaExplicit/LandauLeftVertical.norm_left_vertical_integral": {
