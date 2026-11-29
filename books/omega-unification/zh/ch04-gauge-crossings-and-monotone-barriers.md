@@ -136,6 +136,12 @@ $$
 
 在 $q=10$、$R=e$ 时，区间算术给出 $1.00582<e^{x_q}\sqrt{60q}<1.00583$。[尾部推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2674#issuecomment-7245533330)
 
+**两个 $L/R$ 配对何时都落在质量下限？** 取 §5.3 的有限重谱，在每个截断上令三个重场热迹相等，共同总迹至多为 $9$。采用连续的阶跃匹配与一圈跑动，把比较能标固定在 $Q\approx2.75783\times10^{14}\,\mathrm{GeV}$。让 $\widehat{\alpha}^{-1}(M_Z)$、$\sin^2\widehat{\theta}_W(M_Z)$ 和 $\alpha_s(M_Z)$ 分别在 $[127.90,127.96]$、$[0.23125,0.23133]$ 和 $[0.117,0.119]$ 中独立变化。给定共同质量下限 $m$，先选定同一套重谱，再对整个输入盒取三支逆耦合的最大极差。[有限重谱模型](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s03) · [固定能标的定义](https://github.com/the-omega-institute/trureturing-books/issues/3743#issuecomment-7257103006)
+
+从 $8\times10^8$ 到 $3\times10^{10}\,\mathrm{GeV}$，最优谱可由两个 $L/R$ 配对和一个 $H/C$ 配对实现。每个配对分别取一个 $L$ 或 $H$ 狄拉克块与两个同质量的对方复标量块。令 $f=\log(m/M_Z)/(2\pi)$、$h=\log(Q/m)/(2\pi)$。两类配对的总暴露分别为 $u$ 与 $v$，上限为 $2h$ 与 $h$。先将 $H/C$ 配对放在下限，取两套 $L/R$ 配对的共同质量，使 $A_1-A_3$ 与 $A_2-A_3$ 各自在输入盒上的最大值相等。随下限升高，这个共同质量最终也落到下限，此时 $(u,v)=(2h,h)$。
+
+饱和质量位于 $(7037422575,7037422684)\,\mathrm{GeV}$，该处的最小最坏极差位于 $(0.859513,0.859514)$。饱和前，它随 $f$ 以斜率 $1/4$ 增长。饱和后，三个配对均放在下限，只有 $A_2-A_3$ 的最大值达到极差，斜率变为 $5/3$。这是因为该差的阈值修正为 $-2u/3-v/3$，同时用尽两类暴露才能使它最小。至多一个 $L/R$ 配对时，$5A_1-3A_2-2A_3$ 给出的下界在整个区间都严格高于这两段最优值。[手算推导与有理数复核](https://github.com/the-omega-institute/trureturing-books/issues/3753#issuecomment-7257269667)
+
 在我们展开全相位谱障碍与条件交汇的精细数值围剿之前，先用两条已在 Lean 4 内核中冻结验真的纯代数基石，钉牢全章反复调用的两件数学工具：其一是把一切柯西—施瓦茨亏量、谱方差与截面不等式化作显式平方和的拉格朗日—格拉姆恒等式；其二是在离散模方 $5$ 球面壳层上完全脱离浮点舍入误差、直接以精确有理数验证整数矩阵匹配与拉马努金正定谱裕度的赫克壳层定理。
 
 ::: {.theorem #thm-ou-ch04-lagrange-gram title="拉格朗日—格拉姆平方和恒等式" lean="D5/S3/QuantumBounds/LagrangeGramIdentity.lagrange_gram_identity"}
