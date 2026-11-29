@@ -449,6 +449,60 @@ $$
 
 有限停止同样有显式保证。给定正有理精度 $\eta$，先选整数 $P\ge1$ 使 $\Delta_{\mathrm{tr}}:=\eta^2-2Bu_K/P^2>0$，再固定一个满足锚点包络的有理 $\widehat q$。因为 $u_M\le u_K$、$\mathcal F_M\le\mathcal F_K$ 及 $x^2/(1+x)\le x^2$，任何满足 $M\ge K$、$M^2\ge2\mathcal F_KB^2u_K^2/\Delta_{\mathrm{tr}}$ 的整数截断都使 $\mathcal E_M^{\mathrm{tr}}\le\eta^2$。这保证逐区间检验必在有限步内停止，包括 $\mathcal F_K=0$ 时从起点就满足容差的情形。单调的是可计算的证书，实际方向误差不必单调；改变锚点时也须重新论证。此处仍为**手工推导，未另经 Lean 核验**。
 
+**用有理对角上界保留锚点误差盒。** 标量项仍会丢失各坐标的误差宽度。固定同一个 $\widehat q$ 和有理半宽向量 $0\le\varepsilon\le\beta/P$，满足 $|q-\widehat q|\le\varepsilon$。记 $n=K-1$、$D_\varepsilon=\operatorname{diag}(\varepsilon)$，并令
+
+$$
+\begin{aligned}
+S_M&=D_\varepsilon A_M^{-1}D_\varepsilon,\\
+d_{M,i}&=(S_M)_{ii}+\sum_{j\ne i}|(S_M)_{ij}|,&
+c_M&=\sum_i d_{M,i}.
+\end{aligned}
+$$
+
+这些量均为有理数。任意有理向量 $d$ 若满足 $\operatorname{diag}(d)\succeq S_M$，便给出整个误差盒上的上界 $\delta^{\top}A_M^{-1}\delta\le\sum_i d_i$（$|\delta|\le\varepsilon$）。确实，可写 $\delta=D_\varepsilon x$、$|x_i|\le1$；零半宽坐标取 $x_i=0$。半正定序保证 $d_i\ge(S_M)_{ii}\ge0$，于是 $x^{\top}S_Mx\le\sum_i d_ix_i^2\le\sum_i d_i$。上述行和构造总是可行，因为
+
+$$
+x^{\top}\bigl(\operatorname{diag}(d_M)-S_M\bigr)x
+=\sum_{i<j}|(S_M)_{ij}|
+ \bigl(x_i-\operatorname{sgn}((S_M)_{ij})x_j\bigr)^2\ge0.
+$$
+
+已知逆矩阵后，构造它只需 $O(n^2)$ 次有理运算，无须枚举 $2^n$ 个符号顶点。它是上界，不保证等于盒上最大值；其他经有理半正定检验的对角上界也可参与取最小值。
+
+必须同时保存早先的可行上界。虽然 $S_{M+1}\preceq S_M$，重新计算的 $c_M$ 未必不增：抽象三维例子 $S_0=I_3$、$S_1=I_3-\mathbf1\mathbf1^{\top}/9$ 满足 $0\preceq S_1\preceq S_0$，但行和总量从 $3$ 增至 $10/3$。这不是实际 Nyman 数据。对实际序列定义
+
+$$
+\begin{aligned}
+h_M&=\min\left\{u_M\|\varepsilon\|_{\ell^2}^2,
+                   \min_{K\le L\le M}c_L\right\},\\
+\mathcal E_M^{\mathrm{diag}}
+ &=\frac{2\mathcal F_M\vartheta_M^2}{1+\vartheta_M}+2h_M.
+\end{aligned}
+$$
+
+每个旧的 $\operatorname{diag}(d_L)$ 仍支配 $S_M$，因为 $S_M\preceq S_L$；标量矩阵 $u_MI$ 也支配 $A_M^{-1}$。因此 $\delta=q-\widehat q$ 满足 $\delta^{\top}A^{-1}\delta\le\delta^{\top}A_M^{-1}\delta\le h_M$。在原来的逆能量证明中仅替换锚点项，便得到
+
+$$
+\begin{aligned}
+\|Tr_M-w_*\|_2^2&\le\mathcal E_M^{\mathrm{diag}}
+ \le\mathcal E_M^{\mathrm{tr}},\\
+\mathcal E_{M+1}^{\mathrm{diag}}&\le\mathcal E_M^{\mathrm{diag}}.
+\end{aligned}
+$$
+
+这里 $r_M=e_1-ZA_M^{-1}\widehat q$，始终满足 $a^{\top}r_M=1$。第二行由 $h_M$、$\mathcal F_M$ 与 $\vartheta_M$ 都非负且不增得到；保存历史最小值只需逐步更新一个数。令 $h_\infty=\inf_{M\ge K}h_M$，证书趋于 $2h_\infty$，不声称该极限等于实际锚点能量。若 $\Delta_{\mathrm{diag}}:=\eta^2-2h_K>0$，则
+
+$$
+M\ge K,\qquad
+M^2\ge\frac{2\mathcal F_KB^2u_K^2}{\Delta_{\mathrm{diag}}}
+\quad\Longrightarrow\quad
+\mathcal E_M^{\mathrm{diag}}\le\eta^2.
+$$
+
+证明只用 $h_M\le h_K$ 与截断项至多 $2\mathcal F_KB^2u_K^2/M^2$。原先选择 $2Bu_K/P^2<\eta^2$ 已足以保证严格余量；$\mathcal F_K=0$ 时起点即通过。保证的是有限停止及每步构造上界的有理运算次数，不是整个算法关于精度位长的多项式复杂度。
+
+实际 $K=3,M=4$ 且 $\varepsilon=\beta/P$ 时，$S_4=(31P^2)^{-1}\begin{pmatrix}84&-72\\-72&168\end{pmatrix}$。上述构造给出 $d_4=(156,240)^{\top}/(31P^2)$，故 $c_4=396/(31P^2)<2975/(186P^2)=Bu_4/P^2$；这个二维例子在 $x=(1,-1)^{\top}$ 取等，一般维数未必如此。这些仍是**手工推导，未另经 Lean 核验**。
+
 因 $\theta_M^2/(1+\theta_M)\le\min\{\theta_M^2,\theta_M\}$，遗漏能量相对谱隙小时得到二次界，粗截断时则得到线性界。预算直接使用实际计算的 $\mathcal F_M$；若有理检验给出 $\mathcal F_M\le4$，截断项便至多 $8\theta_M^2/(1+\theta_M)$。比如在一维抽象模型 $A_M=g$、$R_M=g\theta_M$ 中，上述矩阵不等式取等号；这只说明该矩阵估计的锐性，并不声称实际 Nyman 数据取等。配平误差预算可直接取 $\mathcal D_K=\mathcal D_K^{\mathrm{pos}}$。这些仍是**手工推导，未另经 Lean 核验**。
 
 **逐区间更新与单调停止证书。** 这个正性预算允许根据已经算出的能量选择截断位置。固定 $K,g,P$ 及同一个满足上述包络的有理向量 $\widehat q$，随整数 $M\ge K$ 变化，将有限解与归一化系数写为 $y_M=-A_M^{-1}\widehat q$、$r_M=e_1+Zy_M$。每增加一个区间，只给 Gram 矩阵添上一项秩至多一的半正定矩阵。记

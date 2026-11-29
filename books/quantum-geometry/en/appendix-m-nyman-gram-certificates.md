@@ -449,6 +449,60 @@ $$
 
 Finite stopping has an explicit guarantee as well. Given a positive rational tolerance $\eta$, first choose an integer $P\ge1$ with $\Delta_{\mathrm{tr}}:=\eta^2-2Bu_K/P^2>0$, then fix a rational $\widehat q$ satisfying the anchor enclosure. Since $u_M\le u_K$, $\mathcal F_M\le\mathcal F_K$, and $x^2/(1+x)\le x^2$, every integer cutoff satisfying $M\ge K$, $M^2\ge2\mathcal F_KB^2u_K^2/\Delta_{\mathrm{tr}}$ has $\mathcal E_M^{\mathrm{tr}}\le\eta^2$. Thus cellwise checking terminates after finitely many steps, including immediate success when $\mathcal F_K=0$. Monotonicity concerns the computable certificate; the actual direction error need not decrease, and changing the anchor requires a new argument. This remains a **manual derivation, not separately checked in Lean**.
 
+**Retaining the anchor error box with rational diagonal bounds.** The scalar term still discards the separate coordinate widths. Fix the same $\widehat q$ and a rational half-width vector $0\le\varepsilon\le\beta/P$ satisfying $|q-\widehat q|\le\varepsilon$. Write $n=K-1$, $D_\varepsilon=\operatorname{diag}(\varepsilon)$, and put
+
+$$
+\begin{aligned}
+S_M&=D_\varepsilon A_M^{-1}D_\varepsilon,\\
+d_{M,i}&=(S_M)_{ii}+\sum_{j\ne i}|(S_M)_{ij}|,&
+c_M&=\sum_i d_{M,i}.
+\end{aligned}
+$$
+
+All these quantities are rational. Any rational vector $d$ satisfying $\operatorname{diag}(d)\succeq S_M$ bounds the entire error box by $\delta^{\top}A_M^{-1}\delta\le\sum_i d_i$ for $|\delta|\le\varepsilon$. Indeed, write $\delta=D_\varepsilon x$ with $|x_i|\le1$, taking $x_i=0$ at zero-width coordinates. The semidefinite order gives $d_i\ge(S_M)_{ii}\ge0$, whence $x^{\top}S_Mx\le\sum_i d_ix_i^2\le\sum_i d_i$. The row-sum construction above is always feasible because
+
+$$
+x^{\top}\bigl(\operatorname{diag}(d_M)-S_M\bigr)x
+=\sum_{i<j}|(S_M)_{ij}|
+ \bigl(x_i-\operatorname{sgn}((S_M)_{ij})x_j\bigr)^2\ge0.
+$$
+
+Once the inverse is known, this construction takes $O(n^2)$ rational operations and requires no enumeration of the $2^n$ sign vertices. It gives an upper bound, which need not equal the box maximum; other diagonal majorants certified by rational semidefinite checks may also enter the minimum.
+
+Earlier feasible bounds must be retained. Although $S_{M+1}\preceq S_M$, freshly computed $c_M$ need not decrease: the abstract three-dimensional example $S_0=I_3$, $S_1=I_3-\mathbf1\mathbf1^{\top}/9$ satisfies $0\preceq S_1\preceq S_0$, but the row-sum total rises from $3$ to $10/3$. These are not actual Nyman data. For the actual sequence define
+
+$$
+\begin{aligned}
+h_M&=\min\left\{u_M\|\varepsilon\|_{\ell^2}^2,
+                   \min_{K\le L\le M}c_L\right\},\\
+\mathcal E_M^{\mathrm{diag}}
+ &=\frac{2\mathcal F_M\vartheta_M^2}{1+\vartheta_M}+2h_M.
+\end{aligned}
+$$
+
+Each earlier $\operatorname{diag}(d_L)$ still dominates $S_M$, since $S_M\preceq S_L$; the scalar matrix $u_MI$ also dominates $A_M^{-1}$. Thus $\delta=q-\widehat q$ satisfies $\delta^{\top}A^{-1}\delta\le\delta^{\top}A_M^{-1}\delta\le h_M$. Replacing only the anchor term in the preceding inverse-energy proof gives
+
+$$
+\begin{aligned}
+\|Tr_M-w_*\|_2^2&\le\mathcal E_M^{\mathrm{diag}}
+ \le\mathcal E_M^{\mathrm{tr}},\\
+\mathcal E_{M+1}^{\mathrm{diag}}&\le\mathcal E_M^{\mathrm{diag}}.
+\end{aligned}
+$$
+
+Here $r_M=e_1-ZA_M^{-1}\widehat q$ always satisfies $a^{\top}r_M=1$. The second line follows because $h_M$, $\mathcal F_M$, and $\vartheta_M$ are nonnegative and nonincreasing; retaining the historical minimum requires updating just one number. With $h_\infty=\inf_{M\ge K}h_M$, the certificate tends to $2h_\infty$, without asserting equality to the actual anchor energy. If $\Delta_{\mathrm{diag}}:=\eta^2-2h_K>0$, then
+
+$$
+M\ge K,\qquad
+M^2\ge\frac{2\mathcal F_KB^2u_K^2}{\Delta_{\mathrm{diag}}}
+\quad\Longrightarrow\quad
+\mathcal E_M^{\mathrm{diag}}\le\eta^2.
+$$
+
+The proof uses only $h_M\le h_K$ and the truncation bound $2\mathcal F_KB^2u_K^2/M^2$. The original choice $2Bu_K/P^2<\eta^2$ already guarantees the strict margin; if $\mathcal F_K=0$, the initial check succeeds. This guarantees finite stopping and bounds the rational operation count for constructing each majorant, without giving polynomial complexity in the precision bit length for the whole algorithm.
+
+For the actual $K=3,M=4$ data with $\varepsilon=\beta/P$, we have $S_4=(31P^2)^{-1}\begin{pmatrix}84&-72\\-72&168\end{pmatrix}$. The construction gives $d_4=(156,240)^{\top}/(31P^2)$, hence $c_4=396/(31P^2)<2975/(186P^2)=Bu_4/P^2$. Equality is attained at $x=(1,-1)^{\top}$ in this two-dimensional example, but need not hold in general dimension. These remain **manual derivations, not separately checked in Lean**.
+
 Because $\theta_M^2/(1+\theta_M)\le\min\{\theta_M^2,\theta_M\}$, the bound is quadratic when the omitted energy is small relative to the spectral gap and linear for coarse cutoffs. The budget uses the computed value $\mathcal F_M$ directly; if a rational check gives $\mathcal F_M\le4$, the truncation term is at most $8\theta_M^2/(1+\theta_M)$. In the one-dimensional abstract model $A_M=g$, $R_M=g\theta_M$, the matrix inequality is an equality. This establishes sharpness of that matrix estimate without asserting equality for actual Nyman data. The balancing budget can take $\mathcal D_K=\mathcal D_K^{\mathrm{pos}}$ directly. These are still **manual derivations, not separately checked in Lean**.
 
 **Cellwise updates and a monotone stopping certificate.** The positive-energy budget allows the computed energy to determine the cutoff. Fix $K,g,P$ and the same rational vector $\widehat q$ satisfying the enclosure above. As the integer $M\ge K$ varies, write the finite solution and normalized coefficients as $y_M=-A_M^{-1}\widehat q$ and $r_M=e_1+Zy_M$. Each additional cell adds one positive semidefinite matrix of rank at most one to the Gram matrix. Put
