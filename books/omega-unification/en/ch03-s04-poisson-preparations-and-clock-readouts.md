@@ -183,6 +183,52 @@ The Taiji construction in §38.18 of *Quantum Geometry* gives a finite test of o
 
 The constant-rate S-arc in the same section supplies a different clock experiment. Its two semicircles have half the diameter of the reference semicircle. Each takes half its time at a common speed, giving equal total times. This ratio uses no numerical value for $\pi$. In the gate experiment $210$ and $143$ label two distinct instructions. The equality holds for the resulting rotation, while a clock that advances once per instruction reads $2$ or $1$. Exact enumeration of the $64^2$ ordered pairs gives $287$ distinct composite rotations. Exactly $640$ words equal a single hexagram gate, with $10$ words per gate. Of those words, $144$ carry the input $1$ through three pairwise perpendicular spinors. These counts concern the bilateral rotations and the specified starting spinor.
 
+Use the unit-quaternion model of AXIOM-Ω from §39.1. Its carrier is $S^3\subset\mathbb R^4$, its ternary comparison is $[x,y,z]=xy^{-1}z$, and its reading is $\kappa(x,y)=(1+\langle x,y\rangle)/2$, with the ambient Euclidean inner product. Endpoint transport from $x$ to $y$ acts on any state $w$ by $T_{xy}(w)=[y,x,w]$. Law I gives
+
+$$
+T_{xy}(x)=y,\qquad
+T_{yz}(T_{xy}(w))=[z,y,[y,x,w]]=[[z,y,y],x,w]=T_{xz}(w).
+$$
+
+Thus the direct route and the route through any intermediate point give the same endpoint transport map. Law II preserves readings under either side of heap transport. The rank-five selection in §39.1 uses the minimality clause of Law III together with reading completeness, chain connectivity, and zero-touching to identify this model.
+
+Let $b$ be the right-angle vertex, and take perpendicular unit tangents $u,v\in T_bS^3$. For $0<\epsilon\le\pi/2$, write $c=\cos\epsilon$, $s=\sin\epsilon$, $x=cb+su$, and $z=cb+sv$. Each leg of the broken route has length $\epsilon$. The direct short arc has length $d=\arccos(c^2)=2\arcsin(s/\sqrt{2})$, since $\langle x,z\rangle=c^2$. The routes share the endpoint reading $\kappa(x,z)=(1+c^2)/2$.
+
+Choose a fixed reference state $p\in S^3$ and accumulate its reading along spatial arclength, $J_p(\gamma)=\int_\gamma\kappa(p,q)\,ds$. The arclength metric is recovered from $d_{S^3}(x,y)=\arccos(2\kappa(x,y)-1)$. For a short arc of length $0<\alpha<\pi$ with endpoints $a,h$, integrating the unit-speed great-circle parametrization gives $\int_\gamma q\,ds=\tan(\alpha/2)(a+h)$, hence $J_p(\gamma)=(\alpha+\tan(\alpha/2)\langle p,a+h\rangle)/2$. Let $\Delta_p$ be the broken-route reading minus the direct-route reading and set $Q=\sqrt{1+c^2}$. Applying the arc formula gives
+
+$$
+\begin{aligned}
+L&=2\epsilon-d,\\
+A&=2s(1-c/Q),\qquad B=(1-c)-s^2/Q,\\
+D&=A b+B(u+v),\qquad
+\Delta_p=\frac{L+\langle p,D\rangle}{2}.
+\end{aligned}
+$$
+
+Here $D$ is the difference of the vector arclength integrals, using $\tan(d/2)=s/Q$. With $p=b$ and $\epsilon=\pi/2$, the exact difference is $\Delta_b=1+\pi/4$. Hold the triangle's tangent frame and the probe fixed. Expanding $L=(2-\sqrt{2})\epsilon+\sqrt{2}\epsilon^3/12+O(\epsilon^5)$ and using $A=sL'$ gives
+
+$$
+\begin{aligned}
+\Delta_p
+&=\frac{2-\sqrt{2}}{2}(1+\langle p,b\rangle)\epsilon+O(\epsilon^2),\\
+\Delta_{-b}
+&=-\frac{\sqrt{2}-1}{6}\epsilon^3+O(\epsilon^5).
+\end{aligned}
+$$
+
+The vertex probe therefore distinguishes arbitrarily small triangles of this kind. The antipodal probe first registers a difference at cubic order. The complete blind set is given by $\langle p,D\rangle=-L$. This affine hyperplane cuts $S^3$ in a two-sphere because $0<L<A\le\lVert D\rVert$. Indeed, $L'=2(1-c/Q)>0$ and $A=sL'$. Differentiating gives
+
+$$
+(A-L)'=\frac{2(1-c)}{Q^3}\left(1+c-\frac{Q^2}{Q+c}\right)>0
+\qquad (0<\epsilon<\pi/2),
+$$
+
+since $Q^2\le 1+c\le Q+c$. The difference starts at zero at $\epsilon=0$, and continuity includes $\epsilon=\pi/2$. In the octant example the blind condition reduces to $\langle p,b\rangle=-\pi/4$.
+
+A reading-preserving change of frame $g$ preserves arclength, so transforming the entire path and reference state together gives $J_{gp}(g\gamma)=J_p(\gamma)$ and carries the blind set with them. For example, the unit-quaternion map $g(q)=rqt^{-1}$ also preserves the heap and satisfies $T_{gx,gy}(gw)=gT_{xy}(w)$. Choosing a different physical probe can change the difference. With the same probe throughout, the arc integral is additive on concatenation, so a common prefix and suffix cancel exactly in the difference.
+
+The arc integral is a chosen observable constructed from the model reading. Using it as a detector readout requires an accumulation rule, and interpreting the arcs as physical trajectories also requires a spacetime metric, admissible motion, and clock coupling. The static-product octant example in this section with equal arrival and proper times retains the difference above because waiting contributes zero spatial arclength. For smaller triangles take the parameter $T(a)=-\log\cos a$ used in this section, so $T(d)=2T(\epsilon)$. In the projection onto zeta-zero ordinates conditional on classical RH, the routes then accumulate equal spectral phases when they share the same sampled ordinate. The geometric calculation is independent of the zero spectrum and applies to the chosen readout and the right-angle arc pair studied here.
+
 Can an observer who retains only the Hopf direction predict the next hexagram reading? Fix $h(q)=qi\bar q$. The spinors $q$ and $q e^{i\theta}$ give the same direction. A bilateral rotation $q\mapsto aq\bar b$ acts on this quotient precisely when $\bar b i b=\pm i$. Indeed, erasing the input phase is consistent exactly when $e^{i\theta}$ fixes $\bar b i b$ by conjugation for every $\theta$. The only unit imaginary vectors it fixes throughout are $\pm i$. In those cases the induced map on the observed sphere is $v\mapsto\pm av\bar a$.
 
 For every elementary right trigram, $\bar b i b$ is one of $\pm j,\pm k$. A single hexagram therefore needs information about the hidden input phase. For the doubled Qian gate $H_{+++,+++}$ the inputs $1,i$ both read $i$ initially, and their outputs read $i,-i$. Among $64^2=4096$ ordered double instructions, exactly $1024$ have right product fixing $i$, and $1024$ send it to $-i$. The remaining $2048$ retain the phase dependence. These counts follow by multiplying the $8^2$ right pairs and allowing $64$ choices for the left pair. Thus a deterministic evolution of the full spinor can admit a closed equation for the Hopf observation after a selected pair of steps.
