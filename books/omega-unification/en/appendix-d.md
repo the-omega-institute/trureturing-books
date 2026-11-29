@@ -30,6 +30,37 @@ For a first readout uniform on its $k$ sites this gives $R_r=\sqrt{(1/r-1/k)/d}$
 
 If the first probabilities can vary by total variation distance $\delta$ while remaining supported in $S$, form $p^\star$ by moving up to $\delta$ probability from the smallest entries to the largest one, stopping when it reaches one. The exact radius becomes $R_r(p^\star)$, taken as zero when at most $r$ entries survive. This is the minimum if zero entries are allowed and the infimum if all $k$ entries must stay positive. If a fraction $t<1$ of the diagonal probability instead lies outside $S$ and its conditional distribution on $S$ is $p$, a sufficient exclusion test is $\|y-u\|_2+\epsilon+\sqrt{2t}<R_r(p)$. Projecting onto $S$ and normalizing gives a state of at most the original rank. Its trace distance from $\rho$ is at most $\sqrt t$ by projecting a purification. Measurement then changes the probability vector by at most $\sqrt{2t}$ in Euclidean norm. [Proof, diagonal uncertainty and exact examples](https://github.com/the-omega-institute/trureturing-experiments/blob/77503f687e48ad1db010979488f5e93eb7f671be/experiments/ch39-omega-research/replay/ch08-fourier-rank-radius.md)
 
+**The largest edge harmonic on a pentagon (hand derivation).** Distinct differences also let us measure coherences one edge at a time. Put probability $1/5$ at each of the sites $(0,1,4,14,16)$ modulo $21$, joining them in the listed order. The circular edge distances are $1,3,10,2,5$, leaving distances $4,6,7,8,9$ for the chords. Suppose all chord harmonics vanish. On the support, $G=5\rho$ has unit diagonal and zero chord entries. The unnormalized Fourier transform of the second readout gives one fifth of the corresponding edge entry at each edge frequency. If the state has rank at most three, at least one edge harmonic has modulus at least $(\sqrt5-1)/10$.
+
+To see the bound, let $M$ be the largest edge modulus in $G$. Four consecutive vertices form a path. If its edge moduli are $a,b,c$ in order, the rank constraint makes its principal determinant zero. Expanding gives $b^2=(1-a^2)(1-c^2)$. Positivity gives $M\le1$, so $M\ge b\ge1-M^2$ and hence $M\ge t=(\sqrt5-1)/2$. For the cycle adjacency matrix $A$, the five Fourier eigenvalues of $I+tA$ are $1+2t\cos(2\pi j/5)$. Two vanish and the other three are positive, so dividing this matrix by five attains the bound. At equality each edge can serve as the middle edge of the path, forcing all five moduli to equal $t$. Let $z$ be the product of their unit phases oriented around the cycle. Only the two five-cycles in the determinant expansion depend on $z$, giving a change of $2t^5(\operatorname{Re}z-1)$ from the determinant of $I+tA$. Positivity forces $z=1$, in which case rephasing the vertices recovers the displayed witness.
+
+How much edge coherence must survive if each chord harmonic is merely small? Let $L(\eta)$ be the minimum, over feasible matrices $G$ of rank at most three with chord moduli at most $\eta$, of the largest edge modulus. For $0<\eta\le1/20$,
+
+$$
+\frac{\sqrt{5-2\eta-3\eta^2}-1-\eta}{2}<L(\eta)\le t-t^2\eta .
+$$
+
+Delete one vertex and order the remaining four along the path. In a nonzero kernel vector of this singular principal block, let $u$ be the largest component modulus at the two ends and $v$ the largest at the two inner vertices. If $M$ is the largest edge modulus, the row equations give $(1-\eta)u\le(M+\eta)v$ and $(1-M)v\le(M+\eta)u$. For $M<1$ both maxima are positive. Multiplication gives $(1-\eta)(1-M)\le(M+\eta)^2$, whose positive root gives the displayed lower bound. For $M=1$ the bound already holds strictly.
+
+Equality would force equality in the triangle inequality in each maximizing row of every deleted block. All weight caps are positive, so every neighbor of such a row attains its component maximum, forcing equality in every row. Rephasing by the kernel vector then makes every off-diagonal entry of the block negative real with saturated modulus. Each triangle belongs to such a block, so its oriented product is negative real. Rephase the four entries incident to one vertex to be negative real. The triangle products now force every remaining entry off the diagonal to be negative real. The constant vector would have eigenvalue $1-2(M+\eta)<0$ (the lower-bound equality gives $M+\eta>1/2$), contradicting positivity. Compactness of the nonempty feasible set makes the lower bound strict at the minimum.
+
+Let $B$ be the chord adjacency matrix and put $m=t-t^2\eta$. The eigenvalues of $I+mA-\eta B$ on the constant mode and the frequency pairs $\pm1,\pm2$ are respectively $1+2m-2\eta>0$, $1+tm+\eta/t>0$ and $1-m/t-t\eta=0$. This realizes edge modulus $m$ at rank three. In the probability readout, a chord harmonic cap of $\eta/5$ thus gives a minimum largest edge harmonic modulus of $L(\eta)/5$. Whether a general complex Gram matrix can improve on the circulant witness at positive leakage remains open.
+
+How far must the two zero modes of the circulant move to reduce the largest edge modulus? Fix $h=\eta=1/20$ and suppose a feasible $G$ has edge cap $M=m-\delta$ with $\delta>0$. Put $F=5+10(M^2+h^2)$. Summing squared entries gives $\operatorname{tr}(G^2)\le F<25/2$ since $M<t<5/8$. A matrix of rank at most two and trace five would have $\operatorname{tr}(G^2)\ge25/2$, so the kernel is exactly two-dimensional. For any diagonal unitary $D$ of vertex phases, set $H=D^*GD$. Let $P$ project onto the pentagon Fourier modes $\pm2$, and let $\theta$ be the larger principal angle between that plane and $\ker H$.
+
+The entries of $P$ are $2\cos(4\pi(i-j)/5)/5$, giving $2/5,-1/(5t),t/5$ on the diagonal, edges and chords, respectively. Counting both orientations of the five edges and five chords gives $\operatorname{tr}(PH)\ge2(1-M/t-th)=2\delta/t$. Equality would force every edge to equal $M$ and every chord to equal $-h$. The resulting circulant has eigenvalues $1+2M-2h$, $1+tM+h/t$ and $\delta/t$ on the three Fourier mode groups above. All are positive, contradicting rank three.
+
+Write $a=\sin^2\theta\ge b$ for the two squared principal sines. Let $R$ project onto the range of $H$ and let $W$ be the restriction of $RPR$ to that range. On the Fourier plane, $PRP$ has eigenvalues $a,b$ because the complementary compression $P(I-R)P$ has the squared principal cosines as eigenvalues there. Thus $W$ has spectrum $(a,b,0)$. Put $c=\sqrt{6F-50}$, where trace five and rank three give $F\ge25/3$. Then
+
+$$
+\frac{2\delta}{t}<\operatorname{tr}(PH)\le
+\frac{5(a+b)+c\sqrt{a^2-ab+b^2}}{3}.
+$$
+
+For the upper bound, subtract the mean eigenvalue from each of $H$ and $W$ on the three-dimensional range. Their squared Hilbert–Schmidt norms are at most $F-25/3$ for the first and exactly $2(a^2-ab+b^2)/3$ for the second. Cauchy–Schwarz gives the displayed bound. Under the trace and squared-trace constraints alone this upper bound is attained. Put $Z=W-(a+b)I/3$. For $Z\ne0$, take $H=5I/3+\sqrt{F-25/3}\,Z/\|Z\|_{\mathrm{HS}}$ on the range. This operator is positive definite because a nonpositive eigenvalue in dimension three and trace five would force the other two eigenvalues to have squared sum at least $25/2>F$. For $Z=0$ the overlap vanishes identically.
+
+For fixed $a$, the right side is largest at $b=a$ since $a^2-ab+b^2\le a^2$, giving $a>6\delta/[t(10+c)]$. If the kernel shares a line with the Fourier plane, then $b=0$ and $a>6\delta/[t(5+c)]$. For example, $\delta=1/1000$ corresponds to a decrease of $1/5000$ in the largest edge harmonic. Using $t<15451/25000$ gives $M<299/500$ and $c<127/100$. Hence $a>43/50000$ at every vertex rephasing, and $a>3/2000$ if a direction is shared. The existence of an improving preparation and the optimal angle bound under all edge and chord caps remain open.
+
 ## D.2 Bounds from Subsets (Hand Derivation) {#sec-ou-appd-subsets}
 
 A subset with more collisions can tighten the bound. For nonempty $T\subseteq S$, let $m(T)$ count its distinct nonzero directed differences. Take an extreme point of the feasible set of rank $r$. Its range intersects the coordinate space on $T$ in dimension at least $r-(k-|T|)$. A nonzero invisible Hermitian perturbation on the intersection would violate extremality. Thus the same extreme point satisfies
@@ -83,6 +114,44 @@ $$
 Divide each factor by $\sqrt{m_j}$ and multiply the second by $-i$ to recover the successive phase ratios. Invert the sums and differences to obtain the $x_j$.
 
 When $abcd>0$, denote $g_j/\sqrt{m_j}$ in order by $r,w,t,s$. Regard the complex vectors as real vectors. Along $B,A,C$, the two known normalized inner products put the normalized $B,C$ inner product in the interval with center $rs$ and half-width $\sqrt{(1-r^2)(1-s^2)}$. Along the other path, the normalized $B,-iD$ inner product is $w$, so the normalized $B,D$ inner product can range over $[-T,T]$, where $T=\sqrt{1-w^2}$. Combining this with the known $C,D$ inner product $t$ gives the $B,C$ interval $[-M,M]$, with $M=1$ if $|t|\le T$ and $M=T|t|+|w|\sqrt{1-t^2}$ otherwise. The endpoint is the maximum of $ht+\sqrt{(1-h^2)(1-t^2)}$ over $|h|\le T$. If the intervals intersect, one can place $B,D$ in real dimension four, then place $C$ and $A$ in that space. This gives a witness in complex dimension two. The minimum rank is one if some $a$ passes the pure-state test, using the edge inequalities for a zero norm and the phase product for positive norms. Every other feasible pair has minimum rank two. If no $a$ passes a feasibility test, the pair is infeasible. [Interval endpoints and reconstruction](https://github.com/the-omega-institute/trureturing-books/issues/1667)
+
+### D.2.2 Rank Bound When the Constraint Count Is a Square {#sec-ou-appd-square-constraint-rank}
+
+Let the coordinate support have $k$ sites and $m$ distinct nonzero directed differences. If $k+m=r^2$ and $r<k$, every feasible readout admits a realization of rank at most $r-1$. The bound in Chapter 8 gives a realization of rank at most $r$. If its rank is $r$, choose an $(r+1)$-dimensional space $V$ containing its image and a coordinate vector $e_j$ with positive population. The set $\mathcal F$ of realizations supported in $V$ is compact because the populations fix the trace.
+
+Suppose $\mathcal F$ contains no matrix of rank below $r$. The unit vectors $w\in V$ that lie in the kernel of some matrix in $\mathcal F$ form a nonempty closed set. Each such $w$ comes from a rank-$r$ matrix supported on $V\cap w^\perp$. Any nonzero Hermitian perturbation on this $r$-dimensional space that preserves the measurements would reach a lower rank at the positive semidefinite boundary. The measurement map on this space is therefore injective. Its domain has $r^2$ real dimensions, matching the number of measurements, so it is invertible. For nearby $w$, choose orthonormal bases of $V\cap w^\perp$ continuously. The maps stay invertible, and their solutions for the same readouts vary continuously and stay positive definite on their supports. The set of kernel directions is therefore open. The unit sphere of $V$ is connected, yet the set excludes $e_j$ because its population is positive. This gives the contradiction.
+
+Suppose $s$ sites within a $k$-site support have distinct nonzero directed differences. One can force rank at least $s$ while assigning positive weight to every site. Give the $s$ sites weight $1$, all others weight $\epsilon\in(0,1]$, and require a uniform Fourier readout. The diagonal matrix gives a realization. Every off-diagonal entry in the $s$-site block is its lag's sole contribution from inside the block. The remaining entries at that lag must cancel it. There are at most $k-1$ of them, each with at least one endpoint of weight $\epsilon$, so Cauchy–Schwarz bounds the modulus of the entry by $(k-1)\sqrt\epsilon$. At $\epsilon=[1+(s-1)(k-1)]^{-2}$, the block has positive diagonal and is strictly diagonally dominant, hence positive definite.
+
+The lower rank bound also holds for some nonuniform readouts. With the same unnormalized weights, if the nonzero lag coefficients have modulus at most $\eta$, each off-diagonal bound in the block increases by $\eta$. The rank stays at least $s$ whenever $(s-1)((k-1)\sqrt\epsilon+\eta)<1$. For $k\ge2$, any conjugate-compatible set of coefficients at lags present in the support is feasible when their moduli are below $\epsilon/(k-1)$. Choose one coordinate pair per pair of opposite lags and assign the coefficient and its conjugate to the two corresponding entries. At a self-inverse lag assign half its real coefficient to each direction. Every off-diagonal absolute row sum is below $\epsilon$, so the constructed matrix is positive definite.
+
+Six consecutive coordinates give at most ten nonzero directed differences. When $m<10$, the bound in Chapter 8 gives rank at most three. When $m=10$, the square case above gives the same bound. For any $d\ge7$, take weights $(1,1,\epsilon,1,\epsilon,\epsilon)$ with $\epsilon=1/49$ and use the block on $\{0,1,3\}$. At each lag $\ell=1,2,3$, the ordinary difference $\ell$ and the wrapped difference $\ell-d$ together contribute at most three pairs with one weight $\epsilon$ and one pair with two such weights, besides the sole pair in the block. Each off-diagonal modulus in the block is at most $3\sqrt\epsilon+\epsilon$, so the row sums are at most $6\sqrt\epsilon+2\epsilon=44/49$. The uniform Fourier readout therefore forces minimum rank three.
+
+When the Fourier probabilities satisfy $q_\ell=q_{-\ell}$, average a realization with its complex conjugate to work first with a real symmetric matrix. The populations and real lag coefficients give at most $k+\lfloor d/2\rfloor$ constraints. The real symmetric perturbations on a support of rank $r$ have $r(r+1)/2$ free entries. If that number exceeds the constraint count, a perturbation preserving the readouts lowers rank. The kernel-direction argument also applies at equality when $r<k$. In the real $(r+1)$-dimensional space containing the image and a coordinate vector with positive population, the restricted maps again have equal domain and target dimensions. The set of kernel directions is open and closed on a connected sphere, yet it excludes that coordinate vector.
+
+If the remaining real matrix has rank $r$, write it as $YY^{\mathsf T}$ with $r$ independent real columns. For a Hermitian perturbation $iYKY^{\mathsf T}$, a real skew-symmetric $K$ has $r(r-1)/2$ free entries. It preserves the populations and real lag coefficients. Only the imaginary parts of at most $\lfloor(d-1)/2\rfloor$ lag coefficients constrain it, because a self-inverse lag has no imaginary part. A nonzero perturbation lowers rank once more when the number of free entries exceeds this count.
+
+In $d=6$, at most nine real constraints give rank at most three in the real step. At rank three, the three skew-symmetric entries face only two conditions from lags one and two, so the rank drops to at most two. Exchanging the two bases changes the inverse Fourier transform to a Fourier transform with reflected indices, so the six-dimensional rank-two bound also applies when the coordinate probabilities have reflection symmetry.
+
+Even a uniform readout can require rank two in dimension six. Take weights $(1,1,\epsilon,\epsilon,\epsilon,\epsilon)$ with $\epsilon=1/16$. Besides $M_{01}$, lag one contains two pairs with one weight $\epsilon$ and three pairs with two such weights. Uniformity therefore implies $|M_{01}|\le2\sqrt\epsilon+3\epsilon=11/16$. The two diagonal entries are both $1$, so this principal block is positive definite and every realization has rank at least two. Put $z=(-1+i\sqrt{63})/8$. Assign amplitudes $(1,z/4,z/4)$ on the even sites along one direction and on the odd sites along an orthogonal direction. Each group's contribution at lag two is $(z+\bar z)/4+1/16=0$, and all odd lags have zero contribution.
+
+**Symmetric readouts on arbitrary coordinate supports (hand derivation).** Let $L$ be the space of real skew-symmetric matrices satisfying the imaginary lag constraints above. A nonzero $K\in L$ has skew-symmetric blocks on mutually orthogonal two-planes, with one positive rotation frequency per block. Let $\|K\|$ be its operator norm, the largest frequency. The matrix $Y(I+iK/\|K\|)Y^{\mathsf T}$ is positive semidefinite and preserves both readouts. Each plane attaining the largest frequency contributes one zero eigenvalue to the middle factor. Two such planes lower the rank by at least two.
+
+Assume $\dim L\ge r\ge4$ and put $n=\dim L-1$. If every nonzero $K$ has just one plane of largest frequency, it varies continuously as the isolated top eigenspace of $-K^2$. The planes form a real bundle $E$ of rank two over $\mathbb{RP}^n$. The unit representatives $K$ and $-K$ give opposite orientations, so the orientation double cover is $S^n\to\mathbb{RP}^n$ and the first Stiefel–Whitney class is the generator $a$.
+
+The pullback of $E$ to $S^n$ admits a global oriented orthonormal frame. An oriented plane bundle over the sphere is described by a gluing map $S^{n-1}\to SO(2)$ between the hemispheres. Since $n\ge3$, this map to the circle $SO(2)$ is homotopic to a constant. In this frame the deck transformation from $x$ to $-x$ acts by a reflection $A(x)$. Applying the transformation twice is the identity, so $A(-x)=A(x)^{-1}=A(x)$. Its two eigenlines therefore descend to line subbundles of $E$. Their first Stiefel–Whitney classes belong to $\{0,a\}$ and sum to $a$, so their product vanishes. Hence $w(E)=1+a$. The trivial sum $E\oplus E^\perp$ gives $w(E^\perp)=(1+a)^{-1}$, and in degree $r-1\le n$ this means $w_{r-1}(E^\perp)=a^{r-1}\ne0$. This contradicts the complementary rank $r-2$, so some perturbation lowers the rank by at least two. [Vector bundles and Stiefel–Whitney classes](https://pi.math.cornell.edu/~hatcher/VBKT/VBpage.html)
+
+For $7\le d\le12$, at most $18$ real constraints give real rank at most five. At rank five, $\dim L\ge10-5=5$ gives a drop to rank three. At rank four, $\dim L\ge6-5=1$ allows a single drop. For $13\le d\le19$, there are at most $28$ real constraints. Only full support at $d=19$ can reach $28=7\cdot8/2$, where the real equality argument still gives rank at most six. At rank six, $\dim L\ge15-9=6$ gives a drop to rank four. At rank five, $\dim L\ge10-9=1$ allows a single drop.
+
+For $20\le d\le24$, there are at most $36$ real constraints. Only full support at $d=24$ can reach $36=8\cdot9/2$, where the real equality argument still gives rank at most seven. At rank seven, $\dim L\ge21-11=10$ gives a drop to rank five. At rank six, $\dim L\ge15-11=4$ allows a single drop. At $d=20$ with $k\le18$, there are at most $28$ real constraints, with equality only at $k=18$. The real rank is then at most six and the nine imaginary constraints again allow rank four. Exchanging the two bases gives these same bounds when the coordinate probabilities have reflection symmetry.
+
+A uniform Fourier readout can force rank three in dimensions $7$ through $12$ with large weights on $\{0,1,3\}$, and rank four in dimensions $13$ through $19$ with large weights on $\{0,1,4,6\}$. In dimensions $21$, $23$, and $24$, the cores $\{0,1,4,14,16\}$, $\{0,1,3,8,14\}$, and $\{0,1,3,9,20\}$, respectively, force rank five because each core has twenty distinct nonzero directed differences. The principal-block argument permits sufficiently small positive weights on any additional sites. For seven, eight, or nine consecutive coordinates, the largest minimum rank that a uniform readout can force rises from three to four at dimension thirteen. For those three consecutive supports with $d\ge13$, $k+m$ is at most $19$, $22$, and $25$, respectively. The rank bound with the square case at $25$ keeps the largest minimum rank at four.
+
+**A rank-five witness in dimension twenty-two (hand derivation).** On $S=\{0,1,2,6,9,11\}$ take populations $(1,1,1,1,1,4)/9$ in that order. Let the first five rows of $Y$ be the five orthonormal coordinate vectors and let the sixth row be $-2$ times the first. The state $YY^{\mathsf T}/9$ has just one nonzero off-diagonal pair, joining $0$ to $11$ and giving the lag-eleven coefficient $-4/9$. Its Fourier probabilities $q_\ell=(1-4(-1)^\ell/9)/22$ are strictly positive and reflection symmetric.
+
+In every realization, only the pair $0,11$ contributes to lag eleven. The real part of its entry must be $-2/9$, reaching the Cauchy–Schwarz bound on its modulus. Thus in any Gram decomposition the row for site eleven is $-2$ times the row for site zero. Write the realization as $YHY^{\mathsf T}$ with $H$ indexed by $0,1,2,6,9$ and diagonal entries $1/9$. Lags three, four, six, seven, eight, and ten force $H_{96},H_{62},H_{60},H_{92},H_{91},H_{01}$, respectively, to vanish. Lag one then gives $H_{21}=0$, and lag five gives $H_{61}=0$. Lags two and nine give $H_{20}-2H_{09}=0$ and $H_{90}-2H_{02}=0$, respectively. Hermitian symmetry gives $H_{02}=H_{90}=0$. Thus $H=I_5/9$, and the unique realization has rank five.
+
+Reflection-symmetric readouts therefore force minimum rank five in each dimension from $21$ through $24$. Over arbitrary supports the largest minimum rank is between four and five for reflection-symmetric readouts in dimension $20$ and for uniform readouts in dimension $22$.
 
 ## D.3 Pure-State Radius on Three Sites and Minimum Rank on Four Consecutive Sites {#sec-ou-appd-three-site-radius}
 
@@ -193,6 +262,17 @@ $$
 
 Apply D.3.2 where $|\gamma|<AD$ and D.3.1 where $|\gamma|=AD$. The minimum over the feasible candidates gives the minimum rank for the six-dimensional readout. This follows from Fourier inversion because all other nonzero lags retain distinct indices.
 
+The rank-one test for arbitrary populations has finitely many phase candidates. Take $\gamma=\delta\pm i\sqrt{A^2D^2-\delta^2}$ and rotate it to $AD$ by a phase ramp. Use $\alpha',\beta'$ for the rotated coefficients. Rank one in D.3.1 requires $|u|^2=b$, $|\beta'-Du|^2=A^2c$, and $h=0$. When $\beta'\ne0$, write $u=(\beta'/|\beta'|)(x+iy)$ to obtain
+
+$$
+x=\frac{|\beta'|^2+D^2 b-A^2c}{2D|\beta'|},
+\qquad y^2=b-x^2.
+$$
+
+Check $h=0$ for the at most two real values of $y$. When $\beta'=0$, first require $A^2c=D^2b$. If $b>0$, check the roots of $D u^3+A\alpha' u+(D^2-A^2)b=0$ on the circle of radius $\sqrt b$. This is $h=0$ multiplied by $Au$. If $b=0$, check $\alpha'=0$ directly.
+
+When all four sites are populated, $k=4$ and $m=5$, so the rank bound for nine measurements is two. With a zero population, at most three population constraints and five lag constraints give the same bound. Hence for feasible readouts, failure of the finite phase test gives minimum rank two. [Rank bound in D.2.2](#sec-ou-appd-square-constraint-rank)
+
 When $c=0$ and $b>0$, the zero population forces row and column $2$ to vanish. Then $\alpha=M_{01}$ and $\beta=M_{13}$. Take the Schur complement at the pivot $b$ of coordinate $1$. The endpoint diagonals become $U=A^2-|\alpha|^2/b$ and $V=D^2-|\beta|^2/b$. The off-diagonal entry becomes $z=M_{03}-\alpha\beta/b$. A common state exists exactly when
 
 $$
@@ -200,6 +280,151 @@ U,V\ge0,\qquad \bigl(\delta-\operatorname{Re}(\alpha\beta/b)\bigr)^2\le UV.
 $$
 
 The readout fixes the real part of $z$. Its imaginary part can be chosen so that $|z|^2=UV$, giving a complement of rank at most one. Including the pivot $b$ gives rank at most two, with rank one attainable exactly when $U=V=0$. For example, with $A=D=b=1$ and $\alpha=\beta=\delta=0$, the choice $M_{03}=i$ gives a rank-two state with a uniform readout. In $d\ge7$, a uniform readout on the same three-site support also forces $M_{03}$ to vanish, giving minimum rank three. In dimension six, the choice $\alpha=\beta=1$ and $\delta=0$ is infeasible even though all Fourier probabilities $(7,3,1,3,1,3)/18$ are positive. These criteria and witnesses are hand derivations for the finite model.
+
+For mirror-symmetric populations $(a,b,b,a)$ with $a>0$ and $b\ge0$, the first two lag coefficients can be arbitrary complex numbers. Let $R$ reflect the coordinates by $j\mapsto3-j$. The operation $M\mapsto R\bar M R$ both reverses the directed lags and conjugates them, preserving the measured lags and the mirror-symmetric populations. Averaging a common state with its image gives a real symmetric matrix in the basis
+
+$$
+\frac{e_0+e_3}{\sqrt2},\quad\frac{e_1+e_2}{\sqrt2},\quad
+\frac{i(e_0-e_3)}{\sqrt2},\quad\frac{i(e_1-e_2)}{\sqrt2}.
+$$
+
+In the original coordinates, write $x=M_{01}=M_{23}$, $y=M_{02}=M_{13}=\beta/2$, $z=M_{12}=\alpha-2x$, and $\tau=\operatorname{Im}M_{03}$. A common state exists exactly when some complex $x$ and real $\tau$ make the following matrix positive semidefinite.
+
+$$
+\begin{pmatrix}
+a+\delta & \operatorname{Re}(x+y)& \tau & -\operatorname{Im}(x-y)\\
+\operatorname{Re}(x+y)&b+\operatorname{Re}z&\operatorname{Im}(x+y)&\operatorname{Im}z\\
+\tau&\operatorname{Im}(x+y)&a-\delta&\operatorname{Re}(x-y)\\
+-\operatorname{Im}(x-y)&\operatorname{Im}z&\operatorname{Re}(x-y)&b-\operatorname{Re}z
+\end{pmatrix}\succeq0 .
+$$
+
+To test rank one, use the at most two endpoint phases with $|v|=1$ and $\operatorname{Re}v=\delta/a$. For $\beta=0$, the test is $|\alpha|=b$. For $\beta\ne0$, it requires $|\beta|\le2\sqrt{ab}$ and at least one candidate with
+
+$$
+\alpha v-\bar\beta v^2=b\,\beta/\bar\beta .
+$$
+
+The equal-modulus condition of D.3.1 gives this test. With $\lambda^3=v$, the sum of the middle amplitudes in that condition is $\beta\bar\lambda^2/\sqrt a$. Their product is $b$ times the ratio of that sum to its conjugate. Substituting the product into the lag-one equation yields the identity. For $a=b=1$, $\delta=0$, $\alpha=1+i$, and $\beta=i$, the phase $v=i$ passes. With $\omega=e^{2\pi i/3}$, the scalar rows $(1,-\omega,i\omega,-i)$ give a pure-state witness. Changing $\alpha$ to zero excludes both candidate phases, and the Gram rows $(1,0),(0,-i\omega),(i\omega,0),(0,1)$ give a rank-two witness.
+
+If $\alpha,\beta$ are real, a further average with ordinary conjugation permits real $x,y,z$ and $\tau=0$. The two blocks then have diagonals $(a\pm\delta,b\pm z)$ and off-diagonal $x\pm y$. A common state exists exactly when these three intervals intersect. A negative squared radius denotes an empty interval.
+
+$$
+\begin{aligned}
+&[(\alpha-b)/2,(\alpha+b)/2],\\
+&-y-(a+\delta)\ \pm\sqrt{(a+\delta)(a+\delta+b+\alpha+2y)},\\
+&y+(a-\delta)\ \pm\sqrt{(a-\delta)(a-\delta+b-\alpha+2y)}.
+\end{aligned}
+$$
+
+The first interval enforces $|z|\le b$. The other two follow by completing the square in the two determinant inequalities. At $|\delta|=a$, the first interval still enforces both diagonal bounds and the zero-radius interval fixes the corresponding off-diagonal.
+
+Rank one requires endpoint coherence $\gamma=a v$ with $|v|=1$ and $\operatorname{Re}v=\delta/a$. Choose $\lambda^3=v$ and use the phase ramp to rotate $\gamma$ to $a$. The rank-one condition of D.3.1 requires two complex numbers $u,\zeta$ of modulus $\sqrt b$ with
+
+$$
+u+\zeta=\beta\bar\lambda^2/\sqrt a,\qquad
+u\zeta=\alpha\bar\lambda-\beta\lambda^2.
+$$
+
+For $\beta=0$ this gives $|\alpha|=b$. For $\beta\ne0$, two numbers of equal modulus $\sqrt b$ and nonzero sum $s$ have product $bs/\bar s$, and such a sum is possible exactly when $|s|\le2\sqrt b$. Substituting and multiplying by $\lambda^4$ gives $\alpha v-\beta v^2=b$. Thus rank one requires and is attained by $|\beta|\le2\sqrt{ab}$, $\alpha=(\beta+b)\delta/a$, and either $\beta=b$ or $|\delta|=a$. The remaining feasible readouts have minimum rank two.
+
+When $\beta=0$, the feasible range of $\alpha$ simplifies to $[-H(-\delta),H(\delta)]$, where
+
+$$
+H(\delta)=
+\begin{cases}
+b+a-\delta, & b(a+\delta)\ge a(a-\delta),\\
+-b\delta/a+2\sqrt{b(a^2-\delta^2)/a}, & b(a+\delta)<a(a-\delta).
+\end{cases}
+$$
+
+The determinants require $x^2\le\min((a+\delta)(b+z),(a-\delta)(b-z))$. To maximize $\alpha=2x+z$, increase $z$ up to the crossing $z_0=-b\delta/a$ on its left, then maximize $z+2\sqrt{(a-\delta)(b-z)}$ on its right. The maximizer is $z=\max(z_0,b-a+\delta)$, giving $H(\delta)$. Multiplying row $j$ by $(-1)^j$ flips both $\alpha$ and $\delta$, yielding the other endpoint. Convexity fills the interval. For example, with populations $(1,3,3,1)$ and $\delta=0$, the Gram rows $(1,0),(1+i,i),(i,1+i),(0,1)$ attain the upper endpoint $\alpha=4$.
+
+When only lag three remains, any $A,D>0$ and $b,c\ge0$ admit exactly the range $|\delta|\le AD$. The endpoint principal minor excludes larger $|\delta|$. In the feasible range, choose $\gamma=\delta+i\sqrt{A^2D^2-\delta^2}$. Multiplying Gram row $j$ by the $j$th power of a unit phase rotates $\gamma$ to $AD$ and preserves the two zero lags. In the disk criterion of D.3.1, $u=0$ gives residual diagonals $b,c$ and zero off-diagonal entry, giving a realization.
+
+A pure state must have $|\gamma|=AD$. After rotating to $\gamma=AD$, rank one requires $|u|^2=b$, $c=D^2b/A^2$, and $(D^2-A^2)\bar u+D u^2=0$. Thus a pure state exists exactly when $b=c=0$, or when $b,c>0$ and
+
+$$
+A^2c=D^2b,\qquad D\sqrt b=|D^2-A^2|.
+$$
+
+In the second case the real choice $u=(A^2-D^2)/D$ satisfies the phase equation. All other populations require rank two. For example, $(4,9,9/4,1)$ admits the scalar rows $(2,3,-3/2,1)$ at $\delta=2$. Multiplying row $j$ by $i^j$ then gives the uniform readout $\delta=0$. For $(1,2,2,1)$, the real rows $(1,0),(1,1),(-1,1),(1,0)$ give rank-two witnesses under the same two phase choices. These are hand derivations for the finite model.
+
+### D.3.4 Lag-Two Aliasing and the Rank-Two Bound in Dimension Five {#sec-ou-appd-five-dimensional-fourier}
+
+In $\mathbb Z_5$, lag minus three contributes to lag two. For four consecutive coordinates, the independent nonzero-lag coefficients are $\alpha=M_{01}+M_{12}+M_{23}$ and $\beta=M_{02}+M_{13}+\bar M_{03}$. Conjugation determines the other two. These coefficients and the four diagonal populations give at most eight real constraints. The rank bound in Chapter 8 therefore gives a realization of rank at most two for every feasible readout.
+
+When $c=0$ and $b>0$, put $a=A^2$. Then $\alpha=M_{01}$ and $\beta=M_{13}+\bar M_{03}$. Let $P$ be the Gram principal block on coordinates $0,1$, with diagonal $a,b$ and upper off-diagonal $\alpha$. A positive semidefinite extension requires $P\succeq0$ and an endpoint column $v=(M_{03},M_{13})^{\mathsf T}$ of the form $P^{1/2}u$ with $\|u\|\le D$. Set $\eta=(\operatorname{Re}\beta,\operatorname{Im}\beta)^{\mathsf T}$. A common state exists exactly when $P\succeq0$ and
+
+$$
+K=\begin{pmatrix}
+a+b+2\operatorname{Re}\alpha&-2\operatorname{Im}\alpha\\
+-2\operatorname{Im}\alpha&a+b-2\operatorname{Re}\alpha
+\end{pmatrix},\qquad
+\begin{pmatrix}K&\eta\\ \eta^{\mathsf T}&D^2\end{pmatrix}\succeq0 .
+$$
+
+Here $K=LL^{\mathsf T}$, where $L$ is the real matrix of the map from $u$ to $v_2+\bar v_1$. The positive semidefinite test requires $\eta$ to be in the image of $L$ and its shortest preimage to have norm at most $D$, including when $K$ is singular. If $P$ has full rank, the minimum rank is two. If $P=ss^*$ has rank one, take $s=(A,\bar\alpha/A)^{\mathsf T}$. Rank one occurs exactly when $s_2 z+A\bar z=\beta$ has a solution of modulus $D$. All other feasible readouts have minimum rank two.
+
+For instance, with $A=D=b=1$, $\alpha=0$, and $\beta=7/5$, take $M_{03}=4/5$ and $M_{13}=3/5$ for a rank-two realization. All five Fourier probabilities are positive because the inverse Fourier numerator is bounded below by $3-2|\beta|=1/5$. In dimension six, the same populations and lag-two coefficient would require $M_{13}=7/5$, exceeding the Cauchy–Schwarz bound of $1$. These are hand derivations for the finite model.
+
+For a uniform readout in dimension five, suppose $a=A^2,b,c,d_0=D^2$ are all positive. A pure state exists exactly when $\sqrt{ab},\sqrt{bc},\sqrt{cd_0}$ form a possibly degenerate triangle and
+
+$$
+ac+bd_0+bc=ab+cd_0+ad_0.
+$$
+
+The three edge phases of a pure state along the coordinate path $0,1,2,3$ are independent. Write $L_1=\sqrt{ab}$, $L_2=\sqrt{bc}$, and $L_3=\sqrt{cd_0}$. Lag one vanishes exactly when these three lengths can close. Remove a common phase and take unit phases $e_1=1,e_2,e_3$ with $L_1+L_2e_2+L_3e_3=0$. Restoring the common phase $\lambda$ gives lag two as
+
+$$
+\lambda^2 U+\bar\lambda^3 V,\qquad
+U=e_2(\sqrt{ac}+\sqrt{bd_0}\,e_3),\quad
+V=\sqrt{ad_0}\,\overline{e_2e_3}.
+$$
+
+This vanishes exactly when $|U|=|V|$, in which case choose $\lambda^5=-V/U$. Since $|L_1+L_3e_3|=L_2$ and $\sqrt{ac}\sqrt{bd_0}=L_1L_3$, we have $|U|^2=ac+bd_0+bc-ab-cd_0$. Two positive populations give a single pair whose contribution cannot cancel. For three positive populations, each of the two undirected lag classes forms a five-cycle. The three pairs cannot all belong to one class, so one class contains a single contribution, again ruling out a pure state. A single populated site gives a pure state. The diagonal matrix always gives a uniform readout, so the rank bound above makes two the minimum in all other cases.
+
+For example, $(a,b,c,d_0)=(1,t,1/t,1)$ satisfies the equality for every $t>0$. The triangle condition gives the pure-state interval $[(3-\sqrt5)/2,(3+\sqrt5)/2]$. At $t=1$, with $\omega=e^{2\pi i/3}$, the scalar rows $(1,\omega,\omega,1)$ make both lags vanish directly. These are hand derivations for the finite model.
+
+### D.3.5 Feasibility and the Pure-State Bound in Dimension Four {#sec-ou-appd-four-dimensional-fourier}
+
+In $\mathbb Z_4$, take populations $(a,b,c,d_0)$ and keep the unnormalized Gram matrix $M$. Put $u=M_{02}$ and $v=M_{13}$. The measured lags are $\alpha=M_{01}+M_{12}+M_{23}+M_{30}$ and $\beta=2\operatorname{Re}(u+v)$. Group the even and odd coordinates into pairs and take normalized sums and differences within each pair. Denote the transformed even and odd principal blocks by $P,Q$ and the even-to-odd block by $X$. With $x=\operatorname{Re}\alpha/2$ and $y=\operatorname{Im}\alpha/2$, we have $x=\operatorname{Re}X_{11}$ and $y=\operatorname{Im}X_{22}$, using block indices starting at $1$.
+
+A common state exists exactly when some $u,v$ satisfy $|u|^2\le ac$, $|v|^2\le bd_0$, $2\operatorname{Re}(u+v)=\beta$, and the three real inequalities
+
+$$
+\begin{aligned}
+m&=P_{11}Q_{11}-x^2\ge0,\\
+n&=P_{22}Q_{22}-y^2\ge0,\\
+\bigl|xy+\operatorname{Im}(P_{12}\bar Q_{12})\bigr|
+ &\le \sqrt{\det P\,\det Q}+\sqrt{mn}.
+\end{aligned}
+$$
+
+With $P,Q$ fixed, positivity is equivalent to $X=P^{1/2}KQ^{1/2}$ for a contraction $K$, including singular principal blocks. For real $\xi,\eta$, the support function in direction $(\xi,\eta)$ is the trace norm of $P^{1/2}\operatorname{diag}(\xi,i\eta)Q^{1/2}$. The linear image of the contraction ball is compact, convex, and centrally symmetric, so the support inequalities can be squared. The squared trace norm of a two-by-two matrix is the sum of its squared singular values plus twice the modulus of its determinant. Expanding for the two signs of $\xi\eta$ gives two conditions of the form $m r^2+2h rs+n s^2\ge0$ for $r,s\ge0$. Together they yield the displayed inequalities.
+
+The two imaginary parts can be eliminated, leaving a search over the real number $r=\operatorname{Re}u$ with $s=\operatorname{Re}v=\beta/2-r$. Impose $|r|\le\sqrt{ac}$ and $|s|\le\sqrt{bd_0}$ and put
+
+$$
+R=\sqrt{ac-r^2},\quad T=\sqrt{bd_0-s^2},\quad
+f=(a-c)/2,\quad g=(b-d_0)/2.
+$$
+
+The first two quantities $m,n$ depend only on $r,s$. When $m,n\ge0$, the third inequality holds for some allowed imaginary parts exactly when $|xy|\le\sqrt{mn}+\Phi$, where
+
+$$
+\Phi=
+\begin{cases}
+\sqrt{(R^2+f^2)(T^2+g^2)}, & |fg|\le RT,\\
+|f|T+|g|R, & |fg|>RT.
+\end{cases}
+$$
+
+For imaginary parts $u_1,v_1$, the third inequality permits $xy$ in an interval centered at $g u_1-f v_1$ with radius $\sqrt{mn}+\sqrt{(R^2-u_1^2)(T^2-v_1^2)}$. The centers fill an interval, and each permitted interval contains its center, so their union is an interval. Symmetry determines one endpoint from the other. At fixed $|u_1|=t$, Cauchy–Schwarz reduces the maximum defining $\Phi$ to maximizing $|g|t+T\sqrt{R^2+f^2-t^2}$ for $0\le t\le R$. Its unconstrained maximizer lies in this interval when $|fg|\le RT$. In the other case the maximum occurs at $t=R$. The formulas also hold when a radius or coefficient vanishes.
+
+The four populations and three real Fourier constraints give a realization of rank at most two whenever feasible. To test rank one, use the same real search interval with both $P,Q$ of rank at most one. This restricts the imaginary parts to $\pm R$ and $\pm T$. If both blocks are nonzero, write $P=pp^*$ and $Q=qq^*$ and check whether $X=zpq^*$ for some $|z|=1$ gives the prescribed $x,y$. If one block vanishes, the test requires $x=y=0$ and rank one for the other block.
+
+For strictly positive populations and a uniform Fourier readout, a pure state exists exactly when $|(a-c)(b-d_0)|\le4\sqrt{abcd_0}$. Here $x=y=\beta=0$. When both blocks have rank one, the real-linear map from $z$ to $(\operatorname{Re}X_{11},\operatorname{Im}X_{22})$ has a unit vector in its kernel exactly when $\operatorname{Re}(P_{12}\bar Q_{12})=0$. This real part is $(a-c)(b-d_0)/4+\operatorname{Im}u\,\operatorname{Im}v$. Let $r=\operatorname{Re}u=-\operatorname{Re}v$. As $r$ increases from $0$ to $\min(\sqrt{ac},\sqrt{bd_0})$, the absolute product of the imaginary parts decreases continuously from $\sqrt{abcd_0}$ to zero, with either sign available. For example, $(9,9,1,1)$ exceeds the pure-state bound. Taking $u=v=3i$ and a zero even-to-odd block gives a rank-two witness with uniform readout. These are hand derivations for the finite model.
 
 ## D.4 Fourteen- and Fifteen-Site Supports {#sec-ou-appd-fourteen-fifteen}
 

@@ -12,18 +12,23 @@
 
 - [Chapter 4 Magnetic Shell Mass Operators, Gauge Crossing Thresholds, and Monotone Mass Obstructions](ch04-gauge-crossings-and-monotone-barriers.md)
 - [Chapter 5 Gauge Kinetic Traces, Two-Scale Balancing, and Perturbative UV Ceilings](ch05-kinetic-trace-and-uv-ceilings.md)
+  - [5.4 Perturbative UV Ceilings and Simple-Group Embedding Barriers](ch05-04-perturbative-uv-ceilings.md)
 - [Chapter 6 Higgs Mass Matching, the Rank-Five Neutral Portal Floor, and Low-Energy Experimental Bounds](ch06-higgs-portals-and-electroweak-scale.md)
 
 # Volume III Questions 2 & 3: Chiral Generations, Flavor Hierarchies, and Proton Stability
 
 - [Chapter 7 Universal Spectral Gaps, Site-Variance Cuts, and Three Chiral Generations on a 4D Lattice](ch07-chiral-three-generations.md)
 - [Chapter 8 Cyclic Symmetry Breaking, Yukawa Hierarchy Obstructions, and Quark Mixing Reconstructions](ch08-flavor-hierarchy-and-ckm.md)
+  - [Flavor Boundaries, Covariant Selection, and Spectral Gates](ch08-flavor-boundaries-and-gates.md)
 - [Chapter 9 Dimension-Six Baryon Operators and Baryon Triality Selection Rules](ch09-proton-stability-and-baryon-triality.md)
 
 # Volume IV Question 4: Discrete Regge Gravity, Induced Newton Constant, and Dark Energy
 
 - [Chapter 10 Four-Dimensional Simplicial Regge Action, Spin-2 Propagators, and Finite Hinge Loads](ch10-regge-gravity-and-spin2.md)
 - [Chapter 11 Induced Gravity, Four-Layer Heat-Kernel Cancellation, and Dark-Energy Sensitivity](ch11-induced-gravity-and-dark-energy.md)
+  - [Newton Calibration and Vacuum Curvature for the SU(567) Parent Spectrum](ch11-parent-spectrum-calibration.md)
+  - [11.4 Honest Balance Sheet for Question 4: Model-Internal Proofs vs. First-Principles Gaps](ch11-04-gravity-balance-sheet.md)
+  - [Species-Scale, Nonminimal, and Chebyshev Vacuum Boundaries](ch11-species-nonminimal-and-chebyshev-boundaries.md)
 
 # Volume V Cross-Question Coupling, Weight Selection, and Unified Verdict
 
@@ -37,5 +42,10 @@
 - [Coda Why Honest Boundaries Outweigh Premature Unification](coda.md)
 - [Appendix A Replay Repository Architecture, Core Scripts, and Certificate Index](appendix-a.md)
 - [Appendix B Controlled Glossary, Six-Tier Evidence Ledger, and Live Formalization Statistics](appendix-b.md)
+  - [Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
+  - [Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md)
+  - [CM Prime Errors, Explicit Formulas, and Weil Positivity](appendix-b-cm-arithmetic-tests.md)
 - [Appendix C An Explicit Constant for the Fixed Haar Window](appendix-c.md)
 - [Appendix D Support Differences and Rank Bounds for Fourier Bases](appendix-d.md)
+- [Appendix E The CKM Transition Near Orthogonal Mass Lines](appendix-e.md)
+- [Appendix F Finite-Spectrum Heat and Vacuum Ambiguities](appendix-f.md)

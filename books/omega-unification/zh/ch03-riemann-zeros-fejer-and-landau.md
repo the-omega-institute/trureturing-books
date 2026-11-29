@@ -160,11 +160,11 @@ $$
 =\left(\frac{8}{11}\right)=-1,
 $$
 
-因为模 $11$ 的非零平方为 $1,3,4,5,9$。这不是原定理的反例，而是删去因子 $11$ 后保留其结论的反例。紧凑版的 [`thetaProducts_normal_form`](lean:D5/S3/Zeros/GRH/New/Curve/ThetaProducts.thetaProducts_normal_form)、[`Data.exists_isFrobPacking`](lean:D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_isFrobPacking) 与 [`IsMarked.hasType_markOperator`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/MarkedPrimeType.lean#L22) 实际调用了这条 $13$ 下界；前两条链接本库冻结声明，最后一条为外部源码依据（`EXT-LEAN`）。
+因为模 $11$ 的非零平方为 $1,3,4,5,9$。这不是原定理的反例，而是删去因子 $11$ 后保留其结论的反例。紧凑版的 [`thetaProducts_normal_form`](lean:D5/S3/Zeros/GRH/New/Curve/ThetaProducts.thetaProducts_normal_form)、[`Data.exists_isFrobPacking`](lean:D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_isFrobPacking) 与 [`IsMarked.hasType_markOperator`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/MarkedPrimeType.lean#L22) 实际调用了这条 $13$ 下界；前两条链接本库冻结声明，最后一条为外部源码依据（`EXT-LEAN`）。 在这一惯性情形，[附录 B 的局部系数界](appendix-b-inert-theta-coefficients.md#thm-ou-ch03-inert-theta-coefficients)在所列导数整性、稀疏性和缩放假设下涵盖 $p=11$ 的指数 $e=2$ 系数估计。对满足所列条件的 CM 数据，[同一附录的紧凑正规形](appendix-b-inert-theta-coefficients.md#thm-ou-appb-inert-normal-form)给出共同形式参数及首个保留系数的单位性。深度对和标记素数算子仍需各自的下界。
 
 一种排除该反例的充分选择，是把几何模数与选择 $d$ 的模数分开：保留 $N_0=1680$，另要求 $d\equiv9239\pmod{18480}$。手工同余计算给出 $d\equiv839\pmod{1680}$ 与 $d\equiv-1\pmod{11}$，因此 $11$ 在 $K$ 中分裂。[附录 B.2.3](appendix-b.md#sec-ou-appb-twist-noncancellation)将无零扭曲选择定理用于这个单位类，并核对 $11$ 处的 Euler 因子：同一枚辅助素数兼顾分裂修补，以及指定半条带上全部模 $1680$ 特征的不抵消。这一手工组合仍需在新参数下保留或重证 [@thm-ou-appb-frobenius-depth] 的六份系数下界及其十二份射流消费者，以及所需余项模数上的单侧上界；仅由 $\varphi(18480)=3840$ 与 $\varphi(1680)=384$，推不出十倍代码缩减或已经验证的替代证明。
 
-在紧凑证明的实际用法中，[`Data.auxLift_injective_and_hasSum_inner`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean)把这一机制用于辅助伴随提升，保留无扭曲依赖的常数、显式等级因子与 Hecke 和。[`New/Main.lean` 的证明骨架](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean)说明，后续以提升链的体积、扭曲比值及高度的乘积公式建立“整形式必须长”的余体积下界，再与短且足够多的形式给出的上界比较，最后进入素数余项和 Dirichlet GRH 的解析归约。这些是外部源码中的用途说明（`EXT-LEAN`），不是上方定理盒另行证明的结论。[附录 B 的三角链公式](appendix-b.md#sec-ou-appb-theta-chain-volume)给出首步 Gram 恒等式到整条链行列式的接口；将整体体积控制转为最弱方向的统一下界，还需算子范数与维数的定量控制。
+在紧凑证明的实际用法中，[`Data.auxLift_injective_and_hasSum_inner`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean)把 Rallis 内积公式 [@thm-ou-ch03-rallis-sharp-control] 用于辅助伴随提升，保留无扭曲依赖的常数、显式等级因子与 Hecke 和。[`New/Main.lean` 的证明骨架](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean)说明，后续以提升链的体积、扭曲比值及高度的乘积公式建立“整形式必须长”的余体积下界，再与短且足够多的形式给出的上界比较，最后进入素数余项和 Dirichlet GRH 的解析归约。紧凑版源码记录了 Rallis 内积公式的这些下游用法（`EXT-LEAN`）。[附录 B 的三角链公式](appendix-b.md#sec-ou-appb-theta-chain-volume)给出首步 Gram 恒等式到整条链行列式的接口；将整体体积控制转为最弱方向的统一下界，还需算子范数与维数的定量控制。
 
 上述体积下界的算术输入可由一条短链明确。[附录 B 的行列式高度界](appendix-b.md#thm-ou-appb-volume-height)把所有复共轭下的 Gram 界与各素数处的整性接成高度界，再与反向体积比的高度界相乘，对恒等族 $1$ 使用乘积公式，得到 Theorem C。其中 jet 的同一个归一化因子先于所有素数与局部嵌入选定，再经逆 Hecke 值比与比较形式进入高度界；它所承担的 $F(p)$、阶乘与分母代价，不随目标特征取平凡而消失。这也区分了两种简化任务：Brox（2026 年 11 月 26 日）的固定模数素数定理归约与 Rubinstein v1.5（11 月 27 日）的纲要为解析终局提供简化方向；上述约 $76\,000$ 行紧凑版的算术高度输入仍须逐项保留或另证可替代。
 
@@ -190,26 +190,7 @@ $$
 
 上述 `CharacterLiftNorm.lean` 中的 `LValueData.inner_trivialLift_self_eq_L` 在规定的特征与偶数目标秩下，把来自 $U(1)$ 的提升范数平方写为整数点 $k>1$ 处的 CM 域 Hecke $L$-值及显式因子；这类特殊值恒等式没有给出一般 Hecke $L$-函数的全部零点位置。因此，theta 提升的 Gram 正性与算术体积控制已有明确机制，但仍不构造以黎曼零点为谱的自伴算子，也不单独构成独立的人类可读 RH 证明。一般 Dedekind、Hecke、Artin GRH 与零点单重性仍各需新的论证。
 
-**Hecke 特殊值与 Hecke GRH 的边界。** [@thm-ou-ch03-rallis-bridge] 提供提升内积的机制；同一紧凑版模块中的 [`LValueData.inner_trivialLift_self_eq_L`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean#L191) 将其用于来自 $U(1)$ 的提升。以下是该外部源码的具体接口（`EXT-LEAN`），不另沿用定理盒的徽章。目标秩为 $2k$、$k>1$；[数据定义](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean#L91)要求 $\mu$ 在每个无穷处 $\tau$ 的权重为 $-(a_\tau+k)$，其中 $a_\tau=\operatorname{jetDeg}(\tau)\ge0$，有限处的分歧限于指定处集。令 $\Xi$ 为库中按等级指数归一化的提升，$h_X$ 为钩长因子，$d_X$ 为权表示维数，$M_X,Q_X$ 为数据中选定处与扭曲处的指标集，则
-
-$$
-\begin{aligned}
-\langle\Xi,\Xi\rangle&=C_X A_Xh_Xd_X L^S(k,\mu^{-1})B_X^{2k-1},\\
-A_X&=\prod_{i\in M_X}(Nw_i-1),\\
-B_X&=\prod_{i\in Q_X}Nw_i,\qquad C_X\ne0.
-\end{aligned}
-$$
-
-$C_X$ 保留源码中的商体积与 Euler 乘积归一化；$L^S$ 删除指定处及其共轭处的 Euler 因子，底层 Hecke 角色为 $x\mapsto\mu(x/\bar x)^{-1}$。整数 $k$ 使用库的酉归一化。特别地，源形式为常值 $1$ 并不使核中的 $\mu$ 平凡；有限阶辅助扭曲也不改变其非零无穷权重。
-
-有限阶角色本身呈现另一种边界。以下为手工推导（`ARGUED`）：设 $E$ 为次数 $2g$ 的 CM 域，$\psi$ 为任意有限阶 Hecke 角色。每个复无穷处的 $\mathbb C^\times$ 连通，其连续有限像只能为 $1$，故
-
-$$
-L_\infty(s,\psi)=\Gamma_{\mathbb C}(s)^g,\qquad
-\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s).
-$$
-
-Deligne 意义下的临界整数 $j$ 要求 $L_\infty(s,\psi)$ 在 $s=j$ 及对偶因子 $L_\infty(1-s,\psi^{-1})$ 在 $s=j$ 都无极点。$\Gamma$ 恰在非正整数有极点，因此两项条件分别为 $j\ge1$ 与 $j\le0$，不可能同时成立。有限阶 CM Hecke 角色没有临界整数；增加有限导子、乘有限阶角色或删除有限个 Euler 因子，都不改变这项无穷处障碍。这并不妨碍 $L(j,\psi)$ 在整数 $j>1$ 由绝对收敛 Euler 乘积非零，也不否定其 GRH。因此，把提升公式中带非零权重的角色直接换成有限阶 $\psi$，不能沿用原假设；若要经变权角色的特殊值逼近有限阶角色，还须另证极限、周期与分母控制。现有特殊值与体积机制服务于约 $76\,000$ 行紧凑证明的 Dirichlet GRH 终局，尚未给出一般 Hecke $L$ 函数的临界带零点控制，也不构造以黎曼零点为谱的自伴算子或单独构成独立的人类可读 RH 证明。一般 Dedekind、Hecke、Artin GRH 与零点单重性仍各需新的论证。
+**Hecke 特殊值与 Hecke GRH 的边界。** 提升范数公式使用权重为 $-(a_\tau+k)$、$a_\tau\ge0$、$k>1$ 的角色，不能直接换成无穷处平凡的有限阶角色。虚二次域上经范数拉回的角色可分解为两个本原 Dirichlet 因子，因此包括二次 $\zeta_K$ 在内的这些特例由 Dirichlet GRH 覆盖；非共轭不变角色则给出不可约的二面体型表示。[附录 B 的完整推导](appendix-b-hecke-frontier.md)保留范数公式的归一化、分歧 Euler 因子与下降条件，说明为何一般 Hecke/Dedekind/Artin GRH 和零点单重性仍需新的论证。
 
 ### 3.1.2 经典 $\zeta$ 特化仍保留二次素数权重 {#sec-ou-3-1-2-prime-error}
 
@@ -919,13 +900,26 @@ $$
 
    在各自的初始半径上，两种读数都随带宽严格递增，并各在条带内一次达到阈值。左侧的中点读数降至阈值时，或右侧的完整读数降至阈值时，另一读数的过阈余量大于上面对应的差界。带宽导数小于 $0.031$，由中值定理，两处临界带宽在 $\lambda<\lambda_e$ 一侧相差大于 $7.2\times10^{-10}$，在 $\lambda\ge\lambda_e$ 一侧相差大于 $8.1\times10^{-9}$。整线孤立配对在整个条带内保持相同。 [次序反转的区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7242089738)
 
-   在这两类权重之间插值，取 $p_j(\lambda)=(1-\lambda)/19+\lambda q_j$，其中 $q_j$ 为上述局部调和权，阈值取对应的占据对角 $B(\lambda)$。在 $0.526\le\lambda\le0.540$ 内，中点读数从带宽 $0.001$ 下的半径 $111531$ 起步。到 $\lambda_{f,1}\in(0.53540606039,0.53540606046)$，完整读数 $I_{0.001}(111524)$ 降至 $B(\lambda_{f,1})$，首个严格过阈的整数半径从这一参数起升为 $111525$。在 $0.000999990\le\eta\le0.001$ 内，中点读数在自身起点半径上的值，比完整读数在其相应起点半径上的值高出至少 $2.52\times10^{-10}$（跳变前）或 $2.01\times10^{-10}$（跳变时及之后）。所以缩窄带宽时，完整读数在这整个参数区间始终先切换。[跳变两侧的区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7242272636)
+   沿用同一十九零点窗、混合权重与阈值 $B(\lambda)$，继续比较 $0.526\le\lambda\le0.925$（区间证书，`CERT`）。对每个 $\lambda$，两种读数的起始半径各自在 $\eta_0=0.001$ 处取首次严格超过 $B(\lambda)$ 的整数半径。固定这两个半径并缩窄带宽，先降至 $B(\lambda)$ 的读数先切换。表中前三行把带宽降至 $0.000999990$，其余各行降至 $0.000999988$，各行均包含两次切换。
 
-   实际的首过半径随权重逐级跳变。将等权与局部调和权线性混合，令 $\lambda$ 为调和权的比例，并用混合权重的占据对角 $B(\lambda)$ 判断严格过阈。在 $0.540\le\lambda\le0.566$ 内，中点读数在带宽 $0.001$ 下的首过半径为 $111531$。完整读数原先在 $111525$ 首过阈，到 $\lambda_*\in(0.55593372523,0.55593372536)$ 时，该半径上的读数正好等于阈值，首过半径从这一参数起升为 $111526$。对每个固定的 $\lambda$，把两个半径分别固定在带宽 $0.001$ 时相应读数首次过阈的位置。在整个带宽区间 $[0.000999990,0.001]$ 内，跳变前中点读数比完整读数至少高 $2.01\times10^{-10}$。从跳变点起，完整读数反过来至少高 $6.25\times10^{-11}$。因此缩窄带宽时，跳变前完整读数先切换，从跳变点起中点读数先切换。整线积分仍只有上述中点碰撞。[区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7242667431)
+   记 $\lambda_{I,T}$ 为该行满足 $I_{\eta_0}(T)=B(\lambda)$ 的唯一参数，$\lambda_{J,T}$ 同理。下标 $T$ 是跳变前的半径。每行箭头左侧适用于 $\lambda$ 严格小于该行阈值，右侧适用于 $\lambda$ 等于或大于阈值。等号成立时，旧半径已达不到严格过阈的要求。
 
-   中点读数的首过半径也会改变切换次序。在 $0.566\le\lambda\le0.642$ 内，带宽为 $0.001$ 时，完整读数在 $111526$ 首过阈。中点读数原先在 $111531$ 首过阈，到 $\lambda_m\in(0.63911641335,0.63911641345)$ 时，该半径上的读数恰好等于 $B(\lambda_m)$，首过半径从这一参数起升为 $111532$。将带宽从 $0.001$ 降至 $0.000999990$，跳变前中点读数先切换，从跳变点起完整读数先切换。[区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7242959720)
+   | 参数范围 | 跳变参数 | 起始半径 $(I,J)$ | 先切换 | 依据 |
+   | :--- | :--- | :--- | :---: | :--- |
+   | $[0.526,0.540]$ | $\lambda_{I,111524}\in(0.53540606039,0.53540606046)$ | $(111524,111531)\to(111525,111531)$ | $I\to I$ | [区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7242272636) |
+   | $[0.540,0.566]$ | $\lambda_{I,111525}\in(0.55593372523,0.55593372536)$ | $(111525,111531)\to(111526,111531)$ | $I\to J$ | [区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7242667431) |
+   | $[0.566,0.642]$ | $\lambda_{J,111531}\in(0.63911641335,0.63911641345)$ | $(111526,111531)\to(111526,111532)$ | $J\to I$ | [区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7242959720) |
+   | $[0.642,0.670]$ | $\lambda_{I,111526}\in(0.66508179867,0.66508179874)$ | $(111526,111532)\to(111527,111532)$ | $I\to J$ | [区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7243098112) |
+   | $[0.670,0.780]$ | $\lambda_{J,111532}\in(0.75220692664,0.75220692680)$ | $(111527,111532)\to(111527,111533)$ | $J\to I$ | [区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7243264090) |
+   | $[0.780,0.825]$ | $\lambda_{I,111527}\in(0.80358518791,0.80358518798)$ | $(111527,111533)\to(111528,111533)$ | $I\to I$ | [区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7243430726) |
+   | $[0.825,0.860]$ | $\lambda_{I,111528}\in(0.84153749826,0.84153749836)$ | $(111528,111533)\to(111529,111533)$ | $I\to J$ | [区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7243925260) |
+   | $[0.860,0.86515]$ | $\lambda_{J,111533}\in(0.865044324317,0.865044324320)$ | $(111529,111533)\to(111529,111534)$ | $J\to I$ | [区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7244515556) |
+   | $[0.86515,0.8655]$ | $\lambda_{I,111529}\in(0.865286675900,0.865286675901)$ | $(111529,111534)\to(111530,111534)$ | $I\to I$ | [区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7244856825) |
+   | $[0.8655,0.925]$ | $\lambda_{I,111530}\in(0.9216034387834,0.9216034387836)$ | $(111530,111534)\to(111531,111534)$ | $I\to J$ | [区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7245365706) |
 
-   在 $0.642\le\lambda\le0.825$ 内，两个读数的起始半径先后跳变，其中两次跳变引起切换次序反转。起始带宽取 $0.001$。完整读数在 $\lambda_{f,2}\in(0.66508179867,0.66508179874)$ 时恰在原半径达到阈值，因此首过半径从 $111526$ 升至 $111527$。中点读数的首过半径在 $\lambda_{m,2}\in(0.75220692664,0.75220692680)$ 处以同样的方式从 $111532$ 升至 $111533$。把带宽降至 $0.000999988$，在 $\lambda<\lambda_{f,2}$ 时完整读数先切换，在 $\lambda_{f,2}\le\lambda<\lambda_{m,2}$ 时中点读数先切换，在 $\lambda\ge\lambda_{m,2}$ 时又由完整读数先切换。完整读数接下来在 $\lambda_g\in(0.80358518791,0.80358518798)$ 处从 $111527$ 升至 $111528$，而中点读数在 $0.780\le\lambda\le0.825$ 内仍从 $111533$ 起步。在这段参数区间与同一带宽区间内，跳变前后中点读数在各自起始半径处始终比完整读数至少高 $5.59\times10^{-11}$，所以完整读数持续先切换。整个区间的整线积分仍只有同一中点碰撞。在 $\lambda_{f,2}\le\lambda\le0.670$ 时，若带宽只降至 $0.000999990$，完整读数仍高于阈值。[完整读数跳变的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7243098112) · [中点读数跳变的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7243264090) · [完整读数次序保持的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7243430726)
+   在各自起始半径上，$0.526\le\lambda<\lambda_{I,111524}$ 时，中点读数比完整读数高出至少 $2.52\times10^{-10}$。在 $\lambda_{I,111524}\le\lambda<\lambda_{I,111525}$ 时，这一差值至少为 $2.01\times10^{-10}$。在 $\lambda_{I,111525}\le\lambda\le0.566$ 时，完整读数比中点读数高出至少 $6.25\times10^{-11}$。在 $[0.780,0.825]$ 的跳变两侧，中点读数均比完整读数高出至少 $5.59\times10^{-11}$。这些差界在相应的整个带宽区间内成立，整线积分中始终只有同一组孤立中点碰撞。
+
+   当 $\lambda_{I,111526}\le\lambda\le0.670$ 时，若带宽只降至 $0.000999990$，完整读数在起始半径 $111527$ 处始终严格高于 $B(\lambda)$。
 
 ::: {.example #ex-ou-ch03-fejer-11431 title="孤立碰撞带 23.670% 锐上限的三行初等推导"}
 在 $\Delta < \eta \le \Delta_2$ 的孤立分辨率带内，记 $\#11427, \#11436, \#11431$ 三个零点的概率权重依次为 $x, y, z \ge 0$，令 $q := 1 - \Delta/\eta \in (0, 1]$。额外配对贡献恰为 $4q x y z^2$，而占据对角为 $D = \sum_i p_i^4 + 4\sum_{i < j} p_i^2 p_j^2$；其余十六个权重只能增大分母。对 $x, y > 0$ 设 $t := z^2 / (xy)$，由 $x^2 + y^2 \ge 2xy$ 立得
@@ -969,7 +963,14 @@ $$
    c_- = \ell_1\ell_2 - r(\ell_1 + \ell_2) - 3r^2,
    $$
 
-   其中 $A^\pm$ 具有显式有理 $L^1$ 系数界。反过来，使精确傅里叶模式消零（$\epsilon_H = 0$）迫使 $\nu(W) > 0$ 的最小带宽 $H_{\min}(I_1 \times I_2)$ 夹在 $L = \lfloor 1/\min(\ell_1, \ell_2)\rfloor$ 与首个使 $c_- > 0$ 的整数之间。在 $H = 1$ 处，记 $A = \cos(\pi\ell_1)$、$B = \cos(\pi\ell_2)$，零命中且零模式的概率测度存在**当且仅当** $2A + 2B - 3AB \ge 1$（例如 $A = B = 1/3$ 时，位于 $(A,1), (1,B), (0,0)$ 的权重 $(3/8, 3/8, 1/4)$ 精确消去全部 $H=1$ 模式且零命中；而 $\ell_1 = \ell_2 = 2/3$ 时下包络 $XY - (X + Y)/5$ 迫使 $\nu(W) \ge 1/20$）。对匹配[第十三章](ch13-winding-ladder-and-joint-vacuum.md)两条密度上界（$A = 0.000229124$ 与 $0.00012050834$）的等面积对照矩形 $(1/64, 64A)$，$H_{\min}$ 分别被夹在 $[68, 198]$ 与 $[129, 281]$。
+   其中 $A^\pm$ 具有显式有理 $L^1$ 系数界。反过来，使精确傅里叶模式消零（$\epsilon_H = 0$）迫使 $\nu(W) > 0$ 的最小带宽 $H_{\min}(I_1 \times I_2)$ 夹在 $L = \lfloor 1/\min(\ell_1, \ell_2)\rfloor$ 与首个使 $c_- > 0$ 的整数之间。在 $H=1$ 时，令 $A=\cos(\pi\ell_1)$、$B=\cos(\pi\ell_2)$、$r_A=(1+A)/(1-A)$、$r_B=(1+B)/(1-B)$、$R=r_A+r_B$。在八个模式均满足 $\epsilon_1=\delta$ 所给误差界的概率测度中，$\nu(W)$ 的锐下界为
+
+   $$
+   \frac{\max(0,1-R-(3+R)\delta)}4.
+   $$
+
+   在 $\delta=0$ 时，恰在 $1+A+B-3AB\ge0$ 才存在零命中测度。边长为 $2/3$ 的正方形在零误差时的最小命中质量为 $1/12$，误差增至 $\delta=1/11$ 时首次降为零。对匹配[第十三章](ch13-winding-ladder-and-joint-vacuum.md)两条密度上界 $\mathcal A=0.000229124$ 与 $0.00012050834$ 的等面积对照矩形 $(1/64,64\mathcal A)$，$H_{\min}$ 分别被夹在 $[68, 198]$ 与 $[129, 281]$。 锐性的推导见[附录 C.4](appendix-c.md#sec-ou-appc-first-band-rectangle)。 [等权样本的精确界](appendix-c.md#sec-ou-appc-first-band-samples)。
+
 2. **稀疏替换障碍（`ARGUED`）**：在任意有限加权系综中保持权重不变、仅替换总权重为 $\eta$ 的指标子集，对一切有界复检验 $|f| \le 1$——从而同时对一切带宽上的全部傅里叶模式——改变量不超过 $2\eta$（对 $0 \le f \le 1$ 不超过 $\eta$），对一切有界 $r$ 样本核（含费耶尔配对与四阶碰撞核）改变量不超过 $2[1 - (1 - \eta)^r]$。因此，只要 $H \ge H_{\min}$ 且 $\epsilon_H$ 足够小，全局无权傅里叶界即可认证指定几何窗口的聚合密度，但绝无法分辨总权 $\eta \ll 1$ 的稀疏单点替换。
 3. **奥德利兹科（Odlyzko）傅里叶包络、二进外覆盖与高段三窗见证 $\#10^{12}+4576$（`CERT / MODEL`）**：在奥德利兹科前 $10{,}000$ 枚零点与 $10^{12}$ 之后的 $10{,}000$ 枚零点区块上，独立区间算术给出 $\epsilon_4 \in (0.0023347, 0.0023348)$、$\epsilon_8 \in (0.0498350, 0.0498352)$（低段）以及 $\epsilon_4 \in (0.0099501, 0.0099504)$、$\epsilon_8 \in (0.0148891, 0.0148895)$（高段）。将第十三章已发布的角孔径条件与一致区间惯性结合，给出面积为 $13{,}681/134{,}217{,}728 < 0.000101932$（常数分界 $9$，孔径 $0.215915$）与 $63{,}347/536{,}870{,}912 < 0.000117993$（站点方差最小割，孔径 $0.256255$）的二进外覆盖（注意二者面积仅排序两套外包络，大小差由较窄的常数分界孔径主导）。将该覆盖与高段区块求交，唯一锁出一枚**新的高段三窗见证**——奥德利兹科编号 **$\#10^{12}+4576$**（$\gamma \approx 267{,}653{,}396{,}823.5718604654$，已由哈代 $Z$ 函数在两处源端点独立验证变号）：
 

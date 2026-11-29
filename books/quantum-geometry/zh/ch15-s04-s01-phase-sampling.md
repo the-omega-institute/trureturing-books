@@ -289,6 +289,12 @@ $$
 
 工作输出 $1,2,4$ 的概率依次为 $1/2,1/4,1/4$；把各自的条件分布按这些权重平均才得到实际边缘分布。这里 $3\nmid4$ 且 $Q<r^2$，仍满足上述公式；这个算例不承担连分数恢复或分解整数的结论。
 
+如果计数寄存器只报告 $k$ 的奇偶性，工作读数 $1$ 对应的条件计数态是 $(|0\rangle+|3\rangle)/\sqrt{2}$。它经逆傅里叶变换后在 $k=0,1,2,3$ 的概率依次为 $1/2,1/4,0,1/4$。偶数两项相加为 $1/2$，奇数两项也是 $1/2$。工作读数 $2,4$ 各对应一个计数基态，四个傅里叶结果等概率，合并后也各有一半。因而在这个算例中，奇偶读数与工作读数独立。
+
+仍用模 7 的底数 2，把计数空间扩大到 8 个位置，并只保留计数读数除以 4 的余数。余数为零时，原计数读数为 0 或 4。工作读数为 1 时，条件计数态在指数 0、3、6 上等幅叠加。在傅里叶位置 0，三个相位同号。在位置 4，三个相位的符号依次为正、负、正。相位和的模平方分别为 9 和 1，除以归一化因子 8×3 后，两项概率合计为 5/12。工作读数为 4 时，条件计数态只含指数 2、5。此时两个模平方为 4 和 0，除以 8×2 后合计为 1/4。余数为零这一事件在两个条件分布下的概率相差 1/6。
+
+每个余数都将相隔 4 的两个傅里叶位置配对。指数差为奇数时，交叉项在两个位置的符号相反，求和时抵消。指数 2、5 只留下对角项，四个余数各得 1/4。指数 0、3、6 还留下 0 与 6 的交叉项，使四个余数的概率分别改变 1/6、0、−1/6、0。任意余数集合的事件概率差，就是所含各余数的概率差之和。只有余数 0 的差为正，因此仅观察是否为零便达到两种条件分布的总变差距离 1/6。
+
 冻结的数学来源是合入后的 trureturing 提交 `0ee6636c21a9d8fb2bafd11c91a8fb6247154a25` 中的 [`D5/S3/Quantum/ShorCountingMarginal.lean`](https://github.com/the-omega-institute/trureturing/blob/0ee6636c21a9d8fb2bafd11c91a8fb6247154a25/D5/S3/Quantum/ShorCountingMarginal.lean)：上面的 `Parameters.shor_qpe_probability_mixture`、`shor_distribution_normalized`、`shor_mixture_peak_lower_bound`，以及提供单相位估计的 `QuantumPhaseEstimationGeneral.qpe_arbitrary_phase_lower_bound`。源码参数 `modulus, base, width, dimension, period` 分别对应 $N,a,w,D,r$；`runQPE` 使用 $\mathcal F_-$，`normSquared` 对整个工作寄存器的坐标平方模求和。移植保留 Lean 源文件中的 Apache 2.0 许可与来源注记。周边算法讨论的文献依据是 R. Cleve、A. Ekert、C. Macchiavello 与 M. Mosca，*Quantum Algorithms Revisited*，[arXiv:quant-ph/9708016](https://arxiv.org/abs/quant-ph/9708016)，§§5–6，式 (5.2)–(5.4)、(6.1)–(6.4)。
 
 上述推导给出实际输入的边缘分布、归一化和最近格点的逐点下界。下文增加 $N^2\le Q$，先处理条件候选成员资格，再通过各相位分量上的同一事件求和，得到单次列表成员概率下界，并在显式独立重置前提下推导恰好两次观察的全配对最小公倍数列表事件下界；逐次精确选阶认证、整数分解、任意相关重复与完整门复杂度仍保留 [@rem-grover-qft-shor-literature] 的边界。这里也没有给出任意非二幂 $Q$、每一条条件后验梳子或硬件实现的保证。

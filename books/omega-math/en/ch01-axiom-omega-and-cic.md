@@ -61,6 +61,18 @@ Whenever algebraic composition exceeds height $M$, the contract raises the bound
 Take resolution $M = 12$, corresponding to the precision contract $\varepsilon_{\mathrm{self}} = \frac{1}{12}$. Any two distinct reduced fractions $a/b \neq c/d$ with denominators $b, d \le 12$ are separated by at least $\lvert ad - bc\rvert / (bd) \ge \frac{1}{12 \times 11} = \frac{1}{132}$: the entire horizon has a strictly positive rational gap, with zero ambiguity about arbitrarily close distinct states. Now compose two rational circle points lying inside the tiny horizon $M = 3$: $[1 : 2]$ (squared norm $1^2 + 2^2 = 5$) and $[1 : 3]$ (squared norm $1^2 + 3^2 = 10$). Their unreduced product momentarily reaches height $5$, yet cancelling the common factor $5$ drops it right back to the height-$1$ anchor $[1 : 1]$. Composing $[1 : 2]$ with $[2 : 5]$ (squared norms $5$ and $29$) yields $[9 : 8]$, raising the active horizon on demand to $M' = 9$. Every single transition moves purely among finite integers.
 :::
 
+::: {.example #ex-ch01-capped-fidelity-ambiguity title="Ambiguity in Fidelity Readings at Small Error (NUM)"}
+Consider fidelity readings relative to $[0:1]$. State slopes and allowed readings are reduced fractions in $[0,1]$ with denominator at most $M$. By [@def-ch02-qp1-kappa-spread], a slope $t$ has fidelity $\kappa(t)=1/(1+t^2)$. At absolute error radius $E$, ambiguity occurs when the closed intervals $[\kappa(t)-E,\kappa(t)+E]$ for two distinct slopes contain the same allowed reading.
+
+Take $M=\lceil(2^{25}+7/16)^4\rceil$ and let $\rho_M$ be the first radius at which ambiguity occurs. Integer constraints and exhaustive exact search give the lower bound. Two explicit slopes and a shared reading give the upper bound.
+
+$$
+\frac{29}{20} < M^{1/4}\bigl(M^{5/2}\rho_M-1\bigr) < 1.8197.
+$$
+
+At this finite horizon, ambiguity can occur at an error radius far below the precision contract $1/M$. [Finite calculation and witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778)
+:::
+
 From mathematical logic, finite horizons offer a second deep safeguard. Over the unbounded integer ring $(\mathbb{Z}, +, \times)$, arbitrary existentially quantified Diophantine equations are undecidable by the negative solution to Hilbert's tenth problem (Yu. Matiyasevich, 1970, `ARGUED`). Inside any bounded finite horizon $M$, every boundedly quantified arithmetic claim is constructively decidable in finitely many steps. The observer precision contract is simultaneously a statement of physical honesty and a natural boundary of algorithmic decidability.
 
 ## 1.3 The Three Mother Laws of AXIOM-Ω {#sec-ch01-mother-laws}
@@ -172,7 +184,57 @@ $$
 Exchanging $x,y$ and $w,v$ simultaneously reverses the sign of $d$, so take $a\ge b$. First omit $v$. Split the four weights into their symmetric and antisymmetric parts under the simultaneous exchange of $x,z$ and $y,w$. This gives two binary quadratic forms whose determinant bounds yield the three cases. Conversely, in each case one can choose rational four-point readings with $c=0$ and $b<1$. To give the fifth point readings $a,t$ against $y,z$, take its projection onto their span with coefficients $(a-bt)/(1-b^2)$ and $(t-ba)/(1-b^2)$. The four-point form guarantees that the slack needed to bring the fifth diagonal entry up to $1$ is nonnegative. The full proof is checked by the Lean kernel.
 :::
 
-These matrices describe compatible readings on five labels. Which such data extend to a kernel invariant under both translations on an entire heap remains a separate existence question.
+Start with the two differences $p=e_0-e_1$ and $r=e_2-e_3$. For any four-point table $G$, assigning opposite weights within each pair gives the vector $up+vr$. Its quadratic form retains three coefficients, $a=p^{\mathsf T}Gp$, $b=p^{\mathsf T}Gr+r^{\mathsf T}Gp$ and $c=r^{\mathsf T}Gr$. Even for a nonsymmetric table, adding both mixed readings gives the coefficient of $uv$.
+
+::: {.theorem #thm-ch01-binary-difference-discriminant title="A positive leading coefficient and a nonpositive discriminant" lean="D5/S3/Geometry/AlgebraicBoundary/TauCeti/Algebra/QuadraticDiscriminant.nonneg_of_discrim_le_zero"}
+Let $R$ be a linearly ordered commutative ring and $a,b,c\in R$. If $a>0$ and $b^2-4ac\le0$, then $q(u,v)=au^2+buv+cv^2\ge0$ for every $u,v\in R$.
+:::
+
+::: {.proof}
+Completing the square gives $4a q(u,v)=(2au+bv)^2+(4ac-b^2)v^2$. Both terms on the right are nonnegative. Since $4a>0$, it follows that $q(u,v)\ge0$. The full proof is checked by the Lean kernel.
+:::
+
+**The rational criterion (hand derivation).** Testing the axes shows that $a,c\ge0$ are necessary. For $a>0$, the choice $(u,v)=(-b,2a)$ gives $a(4ac-b^2)\ge0$. For $a=0$, any $b\ne0$ would give $q=-1$ at $v=1$, $u=-(c+1)/b$. Thus $b^2\le4ac$ is necessary as well. Conversely, these three inequalities imply nonnegativity everywhere by the theorem when $a>0$. When $a=0$ they force $b=0$, leaving $cv^2\ge0$.
+
+The five-point table allows $d=13/20$ at $t=3/5$. If the readings come from a common transport space, take the reflected point $w'=[x,z,y]$. Left translation by $[x,z,\cdot]$ sends $(z,y)$ to $(x,w')$, and right translation by $[\cdot,z,y]$ sends $(z,x)$ to $(y,w')$. By cancellation in Law I, invariance in Law II and symmetry of the readings, $\kappa(x,w')=\kappa(y,z)$ and $\kappa(y,w')=\kappa(x,z)$. In the order $(x,y,z,w')$, the reflection identities express the three coefficients in terms of differences of readings.
+
+::: {.remark #rem-ch01-reflected-four-point-contrast title="Two differences in a reflected four-point table (hand derivation)"}
+Let $G$ be a symmetric rational four-by-four matrix indexed from zero, with diagonal entries one, $G_{03}=G_{12}$ and $G_{13}=G_{02}$. Write $A=1-G_{01}$, $C=1-G_{23}$ and $d=G_{02}-G_{12}$. At the weight vector $(u,-u,v,-v)^{\mathsf T}$ the quadratic form expands to $2Au^2+4duv+2Cv^2$. The rational discriminant criterion shows that it is nonnegative for every $u,v\in\mathbb Q$ exactly when $A,C\ge0$ and $d^2\le AC$.
+:::
+
+In the transport space above, $A=1-t$ and $C=1-\kappa(z,w')$. Law II gives four-point Gram positivity and nonnegative readings, so $C\le1$ and hence $d^2\le1-t$. At $t=3/5$, the five-point endpoint has $(13/20)^2=169/400>2/5$ and cannot occur in the whole space. This test uses opposite weights within each pair. For a prescribed table, the remaining directions impose further constraints on extension.
+
+**Five-point feasibility and global extension (hand derivation).** Take $t=4/5$, $a=b=c=e=0$, and $r=7/25$. Then $G$ splits into two orthogonal Gram blocks. The first two points have vectors $(1,0),(4/5,3/5)$ and the last three have vectors $(1,0),(4/5,3/5),(4/5,-3/5)$, so $G$ is positive semidefinite.
+
+Suppose these data came from a global model satisfying Laws I and II. The map $T(u)=[x,y,u]$ has inverse $T^{-1}(u)=[y,x,u]$ and preserves the reading. Write $u_j$ for the Gram vectors at $T^jz$. The squared norm of $u_{-1}-2t u_0+u_1$ is $2(1+r-2t^2)=0$. Positive semidefiniteness makes this combination orthogonal to $u_2$, so
+
+$$
+\kappa(z,T^3z)=2tr-t=-\frac{44}{125}.
+$$
+
+This negative reading rules out an extension of the matrix. The five-point bound applies to every global model. Attaining a proposed contrast requires a kernel defined on the entire group.
+
+If we prescribe only the overlap $t$ of two points and the difference $d$ between their readings against one probe, we can construct a whole group. For example, take $t=3/4$ and $d=1/2$. With $i^2=-3/4$, the quaternions $y=1/2+i$ and $z=1/2-i$ both have norm one. The kernel $K(p,q)=(1+\operatorname{Re}(\bar p q))/2$ gives $K(1,y)=K(1,z)=3/4$ and $K(y,z)=1/4$, a reading difference of exactly $1/2$.
+
+::: {.theorem #thm-ch01-rational-group-contrast title="Realizing a rational overlap and reading difference on an entire group" lean="D5/S3/Quantum/AURICOmega/RationalQuaternionReadingRealization.exists_rational_group_kernel_with_readings"}
+Let $t,d\in\mathbb Q$ satisfy $0\le t$ and $d^2\le1-t$. There exist a nonabelian group $G$, a symmetric kernel $K:G\times G\to\mathbb Q$, and $y,z\in G$ such that $K(1,y)=t$, $K(1,z)=(1+d)/2$, and $K(y,z)=(1-d)/2$. The probe readings sum to one and differ by $d$. The kernel takes values in $[0,1]$, equals $1$ exactly on the diagonal, and satisfies $K(1,p)=0$ for some $p\in G$. Simultaneous left or right multiplication of both arguments by any group element preserves the reading. For every linearly ordered field $F$ and every finite sample $x_1,\ldots,x_n\in G$, viewing the kernel values in $F$ gives $\sum_{i,j}w_iK(x_i,x_j)w_j\ge0$ for all $w_i\in F$.
+:::
+
+The construction lets the quaternion algebra depend on the data. For positive rational weights $A,B$, take $i^2=-A$, $j^2=-B$, and $ij=-ji$. The multiplicative norm $N$ has coordinate weights $1,A,B,AB$. On the group with $N(p)=1$ we have $K(p,q)=N(p+q)/4$ and $1-K(p,q)=N(p-q)/4$, so both left and right translation preserve the reading. The example also explains the choice of weights. For $t<1$, a probe giving difference $d$ must spend $d^2/(1-t)$ of its squared norm on its projection along $1-y$. When the remainder is positive, we can use it as the weight $B$ of the second imaginary axis and add a rational coordinate of $1$ along that axis. When the remainder vanishes, the projection itself is already a unit probe. The real coordinate of the probe is $d$, giving $K(1,z)=(1+d)/2$. At $t=1$ the hypothesis forces $d=0$. In the ordinary rational quaternion algebra, $y=1$ and $z=j$ then give two readings of $1/2$.
+
+How much of the quaternion boundary survives when the group must be finite? Write $t=K(1,g)$ and $d=K(1,h)-K(g,h)$. On the cyclic group of order six, take $K(a,b)=f(b-a)$ with $f=(1,3/4,1/4,0,1/4,3/4)$ in residue order. At $(g,h)=(1,5)$ the contrast is $3/4-1/4=1/2$, giving $d^2=1-t$.
+
+::: {.theorem #thm-ch01-finite-group-contrast-boundary title="The five boundary readings on finite groups" lean="D5/S3/Quantum/AURICOmega/FiniteGroupContrastBoundary.finite_group_contrast_boundary_iff"}
+For rational $t,d$, the pair lies in $\{(0,-1),(0,1),(3/4,-1/2),(3/4,1/2),(1,0)\}$ if and only if $d^2=1-t$ and there is a finite group $G$ with elements $g,h$ and a real positive semidefinite kernel $K$ realizing the readings above. The kernel must have unit diagonal, be invariant under both left and right translation, take nonnegative rational values, satisfy $K(a,b)<1$ at distinct points and attain zero.
+:::
+
+::: {.proof #pf-ch01-finite-group-contrast-boundary}
+On a finite group $G$, put $w=h^{-1}g$. Take a real positive semidefinite kernel with unit diagonal and both translation invariances, and suppose the rational contrast lies on the equality boundary. If $K(h,w)\ge0$ whenever $d\ne0$, the five listed pairs exhaust the possibilities, and $K(h,w)=0$ whenever $d\ne0$. Thus on finite groups the same five pairs exhaust the boundary even when the kernel takes arbitrary nonnegative real values. Conversely, the six-cycle kernel is $K(a,b)=(1+\cos(\pi(b-a)/3))/2$. Its constant, cosine and sine coordinates give a Gram representation. The kernel gives all five listed pairs at $(g,h)=(3,3),(3,0),(1,2),(1,5),(0,3)$, respectively. [Reflected overlap and signed boundary](lean:D5/S3/Quantum/AURICOmega/FiniteGroupContrastNecessity.signed_boundary_iff_of_psd)
+
+The full proof is checked by the Lean kernel.
+:::
+
+Group translations explain the discrete coefficients. Let $U,V$ be finite-order linear operators on a complex vector space with $U\ne I$ and $(V-dI)U=V-dV^2$. A rational coefficient has absolute value $1/2$, $1$ or $2$. On every nonzero complex vector space all six signed values occur with $U^6=V^6=I$. For a primitive sixth root $\zeta$, scalar multiplication by the pairs $(\zeta,\zeta^{-1}),(-1,1),(-1,\zeta)$ gives the three positive values in order. Negating $V$ gives the negative values. On the zero space every operator is the identity. [Finite-order coefficient bound](lean:D5/S3/Quantum/AURICOmega/FiniteOrderContrast.abs_rational_coefficient_of_endomorphisms) · [Sixth-power realizability](lean:D5/S3/Quantum/AURICOmega/FiniteOrderContrastRealization.sixth_power_realizable_iff)
 
 - **Any point serves temporarily as an origin, recovering a group in three lines**: pick any temporary reference point $o \in \mathcal{M}$, and define a binary product $x \star_o z := [x, o, z]$ and local inverse $x^{-1_o} := [o, x, o]$. Associativity follows straight from Law I: $(x \star_o y) \star_o z = [[x, o, y], o, z] = [x, o, [y, o, z]] = x \star_o (y \star_o z)$. Left and right identity are $[o, o, z] = z$ and $[x, o, o] = x$, and the left and right inverses take two rewrites each:
 

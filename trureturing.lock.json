@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ce171e22819357e13c1915c401bde5d35bef972b",
-  "pinned_at": "2026-11-29T00:19:58Z",
+  "commit": "6b5dd674e035d570f4250bc0f80be1fc2601d6aa",
+  "pinned_at": "2026-11-29T04:28:14Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -983,6 +983,14 @@
       "line": 199,
       "signature": "theorem completed_zeta_mellin_reconstruction : let theta : ℝ → ℂ"
     },
+    "D5/S3/Analytic/ExponentialSum/DescartesRule.exact_sign": {
+      "module": "D5/S3/Analytic/ExponentialSum/DescartesRule",
+      "name": "D5.S3.Analytic.ExponentialSum.DescartesRule.exact_sign",
+      "kind": "theorem",
+      "statement_id": "sha256:e44b59bbf668d138e0346f714453db557953d8d141bfe82c2d55abc936a8154e",
+      "line": 541,
+      "signature": "theorem exact_sign {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (hlead : ∃ i, 0 < a i ∧ ∀ j, j < i → a j = 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) (hcard : Z.card = (List.ofFn a).signVariations) (t : ℝ) : SignType.sign (exponentialSum a μ t) = SignType.sign (∏ z ∈ Z, (t-z))"
+    },
     "D5/S3/Analytic/ExponentialSum/DescartesRule.zero_bound": {
       "module": "D5/S3/Analytic/ExponentialSum/DescartesRule",
       "name": "D5.S3.Analytic.ExponentialSum.DescartesRule.zero_bound",
@@ -1023,6 +1031,19 @@
       "line": 141,
       "signature": "theorem cauchy_feature_right_inverse {n : ℕ} {support : Fin n → ℂ} {center : ℂ} (hSupport : Function.Injective support) (hCenter : ∀ a, support a ≠ center) : cauchyJetFeatureMatrix support center * cauchyJetFeatureRightInverse support center = 1 ∧ cauchyJetFeatureRightInverse support center * cauchyJetFeatureMatrix support center = 1 ∧ Function.Injective (cauchyJetFeatureMatrix support center).mulVec"
     },
+    "D5/S3/Analytic/GoldenTomography/FinitePronyFourthMomentRange.finite_prony_fourth_moment_range": {
+      "module": "D5/S3/Analytic/GoldenTomography/FinitePronyFourthMomentRange",
+      "name": "D5.S3.Analytic.GoldenTomography.FinitePronyFourthMomentRange.finite_prony_fourth_moment_range",
+      "kind": "theorem",
+      "statement_id": "sha256:48fb9ea7ea3759f754d9a58614397a7240ad1041e1c12e08b4c4293b9e7269ee",
+      "line": 493,
+      "signature": "theorem finite_prony_fourth_moment_range {A B v c d : ℝ} (hA : 0 < A) (hB : 0 < B) (hc₁ : v * (v / A - A) < c) (hc₂ : c < v * (B - v / B)) : let L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/GoldenTomography/FinitePronyHankelReconstruction.prony_hankel_rank": {
       "module": "D5/S3/Analytic/GoldenTomography/FinitePronyHankelReconstruction",
       "name": "D5.S3.Analytic.GoldenTomography.FinitePronyHankelReconstruction.prony_hankel_rank",
@@ -1038,6 +1059,19 @@
       "statement_id": "sha256:71132bd1fe992addf603f5bcdd286880f8dd3e2b485bfd9c8662c56077e2f8ff",
       "line": 82,
       "signature": "theorem prony_moment_linear_recurrence {m : ℕ} (nodes weights : Fin m → K) (n : ℕ) : ∑ k ∈ (pronyAnnihilator nodes).support, (pronyAnnihilator nodes).coeff k * pronyMoment nodes weights (n + k) = 0"
+    },
+    "D5/S3/Analytic/GoldenTomography/FinitePronyMomentCollision.finite_prony_moment_collision": {
+      "module": "D5/S3/Analytic/GoldenTomography/FinitePronyMomentCollision",
+      "name": "D5.S3.Analytic.GoldenTomography.FinitePronyMomentCollision.finite_prony_moment_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:0612ee5187bfbe30c079ea92dff1f7ebb27da31fe9239f3c7a282d24168d4a75",
+      "line": 43,
+      "signature": "theorem finite_prony_moment_collision (m : ℕ) {h : ℚ} (hh : 0 < h) (hcap : (↑(2 * m + 1 : ℕ) : ℚ) * h < 1) : ∃ x y u v : Fin (m + 1) → ℚ, Function.Injective x ∧ Function.Injective y ∧ (∀ i j, x i ≠ y j) ∧ (∀ i, x i ∈ Set.Ico (0 : ℚ) 1 ∧ y i ∈ Set.Ico (0 : ℚ) 1) ∧ (∀ i, 0 < u i ∧ 0 < v i) ∧ pronyMoment x u 0 = 1 ∧ pronyMoment y v 0 = 1 ∧ (∀ k < 2 * m + 1, pronyMoment x u k = pronyMoment y v k) ∧ pronyMoment y v (2 * m + 1) - pronyMoment x u (2 * m + 1) = (↑(2 * m + 1).factorial : ℚ) * h ^ (2 * m + 1) / 2 ^ (2 * m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/GoldenTomography/FiniteVandermondeTomography.finite_moment_readout_injective": {
       "module": "D5/S3/Analytic/GoldenTomography/FiniteVandermondeTomography",
@@ -1698,14 +1732,9 @@
       "module": "D5/S3/Combinatorics/Graph/Chordal/ChordalBanachSharpFour",
       "name": "SimpleGraph.exists_chordal_banach_gain_lower_four",
       "kind": "theorem",
-      "statement_id": "sha256:f90e975bc1f06e6de7003fc93e9ae2e81640b8ab2dc4e8a28b25904e2951fc32",
-      "line": 797,
-      "signature": "theorem exists_chordal_banach_gain_lower_four (ε : ℝ) (hε : 0 < ε) : ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V), G.IsChordal ∧ G.Connected ∧ ∃ (E : Type) (N : NormedAddCommGroup E) (S : @NormedSpace ℝ E _ N.toSeminormedAddCommGroup), letI",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:50b42f48509819883d63e8e090b8dec9a3b66ff4511e85ac1126c1bdecbf9137",
+      "line": 816,
+      "signature": "theorem exists_chordal_banach_gain_lower_four (ε : ℝ) (hε : 0 < ε) : ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V), G.IsChordal ∧ G.Connected ∧ ∃ (E : Type) (N : NormedAddCommGroup E) (S : @NormedSpace ℝ E _ N.toSeminormedAddCommGroup), letI"
     },
     "D5/S3/Combinatorics/Graph/Chordal/ChordalUniversalLowerBound.not_subtwo_universal_chordal": {
       "module": "D5/S3/Combinatorics/Graph/Chordal/ChordalUniversalLowerBound",
@@ -1893,6 +1922,136 @@
       "statement_id": "sha256:c3543c37c6aa790f2c7b888a0c3f498ce73a440b2004abdeb346259504806d7c",
       "line": 557,
       "signature": "theorem exists_universal_core_simplicial_banach_potential {V : Type u} [Finite V] (G : SimpleGraph V) (H U : Set V) (_hUH : U ⊆ H) (hU : U.Nonempty) (huniv : ∀ u ∈ U, ∀ h ∈ H, u ≠ h → G.Adj u h) (hind : G.IsIndepSet Hᶜ) (m : ℕ) (hm : 1 ≤ m) (hattach : ∀ o ∉ H, {a : V | G.Adj o a} ⊆ H ∧ G.IsClique {a : V | G.Adj o a} ∧ {a : V | G.Adj o a}.ncard ≤ m) {E : Type v} [SeminormedAddCommGroup E] [NormedSpace ℝ E] (g : V → V → E) (ε : ℝ) (hε : 0 ≤ ε) (hrev : ∀ i j, g j i = -g i j) (htri : ∀ i j l, G.Adj i j → G.Adj j l → G.Adj i l → ‖g i j + g j l - g i l‖ ≤ ε) : ∃ φ : V → E, ∀ u v, G.Adj u v → ‖g u v ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_finite_height_coefficient_le": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.banach_finite_height_coefficient_le",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 174,
+      "signature": "theorem banach_finite_height_coefficient_le (h : ℕ) : banachFiniteHeightCoefficient h ≤ 4 - max (1 / (4 * (3 / 2 : ℝ) ^ h - 3)) (1 / (6 * (3 : ℝ) ^ ((h : ℝ) / 3) - 5))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_finite_height_gap_eventually_lt": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.banach_finite_height_gap_eventually_lt",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 221,
+      "signature": "theorem banach_finite_height_gap_eventually_lt (ε : ℝ) (hε : 0 < ε) : ∃ H : ℕ, ∀ h ≥ H, Real.sqrt (h : ℝ) * (4 - banachFiniteHeightCoefficient h) < 2 * Real.sqrt 2 + ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_finite_height_gap_le_two_sqrt_two": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.banach_finite_height_gap_le_two_sqrt_two",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 210,
+      "signature": "theorem banach_finite_height_gap_le_two_sqrt_two {h : ℕ} (hh : 8 ≤ h) : let w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_finite_height_le_sub_four_cube_root_three": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.banach_finite_height_le_sub_four_cube_root_three",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 80,
+      "signature": "theorem banach_finite_height_le_sub_four_cube_root_three (hG : G.IsChordal) (hK : IsCliqueTree T G K) (r : I) {h : ℕ} (hh : ∀ b, T.dist r b ≤ h) (g : V → V → E) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) : ∃ u : V → E, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ 4 - 1 / (6 * (3 : ℝ) ^ ((h : ℝ) / 3) - 5)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_finite_height_le_sub_four_three_halves": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.banach_finite_height_le_sub_four_three_halves",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 65,
+      "signature": "theorem banach_finite_height_le_sub_four_three_halves (hG : G.IsChordal) (hK : IsCliqueTree T G K) (r : I) {h : ℕ} (hh : ∀ b, T.dist r b ≤ h) (g : V → V → E) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) : ∃ u : V → E, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ 4 - 1 / (4 * (3 / 2 : ℝ) ^ h - 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_finite_height_periodic_band_ge_dwt": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.banach_finite_height_periodic_band_ge_dwt",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 180,
+      "signature": "theorem banach_finite_height_periodic_band_ge_dwt {w q h : ℕ} (hw : 1 ≤ w) (hq : 1 ≤ q) (hh : w * (q + 1) ≤ h) {θ : ℝ} (hθ : θ < weightedPeriodicBandRatio w q) : BanachHeightObstruction h θ true",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_finite_height_strict_lt_four": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.banach_finite_height_strict_lt_four",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 95,
+      "signature": "theorem banach_finite_height_strict_lt_four (hG : G.IsChordal) (hK : IsCliqueTree T G K) (r : I) {h : ℕ} (hh : ∀ b, T.dist r b ≤ h) (g : V → V → E) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_single_cohort_retention_le_two": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.banach_single_cohort_retention_le_two",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 115,
+      "signature": "theorem banach_single_cohort_retention_le_two (hK : IsCliqueTree T G K) (r : I) (hcohort : ∀ b x y, x ∈ K b → y ∈ K b → FiniteHeight.birthBag hK r x ≠ b → FiniteHeight.birthBag hK r y ≠ b → FiniteHeight.birthBag hK r x = FiniteHeight.birthBag hK r y) (g : V → V → E) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) : ∃ u : V → E, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.weighted_periodic_band_asymptotic_sharp": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.weighted_periodic_band_asymptotic_sharp",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 233,
+      "signature": "theorem weighted_periodic_band_asymptotic_sharp (ε : ℝ) (hε : 0 < ε) : ∃ H : ℕ, ∀ h ≥ H, (∀ w q : ℕ, 0 < w → 0 < q → w * (q + 1) ≤ h → 2 * Real.sqrt 2 - ε < Real.sqrt (h : ℝ) * (4 - weightedPeriodicBandRatio w q)) ∧ ∃ w q : ℕ, 0 < w ∧ 0 < q ∧ w * (q + 1) ≤ h ∧ Real.sqrt (h : ℝ) * (4 - weightedPeriodicBandRatio w q) < 2 * Real.sqrt 2 + ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.weighted_periodic_band_ratio_le_banach_coefficient": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
+      "name": "SimpleGraph.weighted_periodic_band_ratio_le_banach_coefficient",
+      "kind": "theorem",
+      "statement_id": "sha256:a57117da941504e844e553a19573b25ff026224933360bcd97c72740f1e06160",
+      "line": 197,
+      "signature": "theorem weighted_periodic_band_ratio_le_banach_coefficient {w q h : ℕ} (hw : 1 ≤ w) (hq : 1 ≤ q) (hh : w * (q + 1) ≤ h) : weightedPeriodicBandRatio w q ≤ banachFiniteHeightCoefficient h",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2556,6 +2715,32 @@
       "statement_id": "sha256:bf3aab6df7ead4c13a15cba7252f08e531d72ca256af879335a5405485c492f5",
       "line": 515,
       "signature": "theorem sharpGain_exact_defect {L : ℕ} (hL : 0 < L) : TriangleBound (powerPath (2 * L + 2) 2) (sharpGain L) (sharpEpsilon L) ∧ ∃ i j l : Fin (2 * L + 2), (powerPath (2 * L + 2) 2).Adj i j ∧ (powerPath (2 * L + 2) 2).Adj j l ∧ (powerPath (2 * L + 2) 2).Adj i l ∧ roundDist (sharpGain L i j * sharpGain L j l) (sharpGain L i l) = sharpEpsilon L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/FiniteHeight/CohortPathCount.SimpleGraph.cohort_path_count_le_cube_root_three": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/FiniteHeight/CohortPathCount",
+      "name": "SimpleGraph.cohort_path_count_le_cube_root_three",
+      "kind": "theorem",
+      "statement_id": "sha256:09a3af9e5945e95c609975bafee460767e9ee70bd7f02bc656fe3eabf7ff1c1a",
+      "line": 92,
+      "signature": "theorem cohort_path_count_le_cube_root_three (ns : List ℕ) {h : ℕ} (hs : ns.sum ≤ h) : (cohortPathCount ns : ℝ) ≤ 3 * ((3 : ℝ) ^ ((h : ℝ) / 3) - 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/FiniteHeight/CohortPathCount.SimpleGraph.cohort_path_count_le_three_halves": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/FiniteHeight/CohortPathCount",
+      "name": "SimpleGraph.cohort_path_count_le_three_halves",
+      "kind": "theorem",
+      "statement_id": "sha256:09a3af9e5945e95c609975bafee460767e9ee70bd7f02bc656fe3eabf7ff1c1a",
+      "line": 84,
+      "signature": "theorem cohort_path_count_le_three_halves (ns : List ℕ) {h : ℕ} (hs : ns.sum ≤ h) : (cohortPathCount ns : ℝ) ≤ 2 * ((3 / 2 : ℝ) ^ h - 1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -5733,6 +5918,19 @@
       "line": 173,
       "signature": "theorem finrank_span_sum_character_kernel (ρ : ∀ i, Representation k G (W i)) [∀ i, (ρ i).IsIrreducible] (hne : ∀ i j, i ≠ j → IsEmpty ((ρ i).Equiv (ρ j))) (c : ι → k) (hc : ∀ i, c i ≠ 0) : Module.finrank k (Submodule.span k (Set.range fun y : G => fun x : G => ∑ i, c i * (ρ i).character (x * y⁻¹))) = ∑ i, Module.finrank k (W i) ^ 2"
     },
+    "D5/S3/FiniteGroups/GroupAlgebra/DihedralPlateau.exists_groupKernel_plateau_iff": {
+      "module": "D5/S3/FiniteGroups/GroupAlgebra/DihedralPlateau",
+      "name": "D5.S3.FiniteGroups.GroupAlgebra.DihedralPlateau.exists_groupKernel_plateau_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:ccc256c6b4785e74e00ad782b9125d5510325ed83b671207a2187c86d0921689",
+      "line": 185,
+      "signature": "theorem exists_groupKernel_plateau_iff (t : ℝ) : (∃ (G : Type) (_ : Group G) (K : Matrix G G ℝ) (g h : G), K.PosSemidef ∧ K 1 1 = 1 ∧ (∀ x y, 0 ≤ K x y) ∧ (∀ z x y, K (z * x) (z * y) = K x y) ∧ (∀ z x y, K (x * z) (y * z) = K x y) ∧ K 1 g = t ∧ K 1 h = K g h ∧ K (g * h) (h * g) = 0) ↔ 0 ≤ t ∧ t ≤ -Real.goldenConj",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/FiniteGroups/GroupAlgebra/PositiveDefiniteClassFunction.exists_sum_character_of_finiteDimensional": {
       "module": "D5/S3/FiniteGroups/GroupAlgebra/PositiveDefiniteClassFunction",
       "name": "D5.S3.FiniteGroups.GroupAlgebra.PositiveDefiniteClassFunction.exists_sum_character_of_finiteDimensional",
@@ -7375,6 +7573,14 @@
       "statement_id": "sha256:a536cd0232cb48f9596402ea290cd6f3ca8761fcc113f3fd0a982fc935e4667e",
       "line": 202,
       "signature": "theorem weighted_phase_deficit_bounds {J A : Type*} [Fintype J] [Fintype A] [DecidableEq J] [DecidableEq A] (γ w : J → ℝ) (K : Matrix A J ℤ) (hw : ∀ j, 0 < w j) (hW : 0 < ∑ j, w j) (hK : ∀ k : J → ℤ, k ∈ Submodule.span ℤ (range K.row) ↔ (∑ j, (k j : ℝ) * γ j) = 0) (hind : LinearIndependent ℝ (K.map (Int.cast : ℤ → ℝ)).row) : let W"
+    },
+    "D5/S3/Geometry/AlgebraicBoundary/TauCeti/Algebra/QuadraticDiscriminant.nonneg_of_discrim_le_zero": {
+      "module": "D5/S3/Geometry/AlgebraicBoundary/TauCeti/Algebra/QuadraticDiscriminant",
+      "name": "nonneg_of_discrim_le_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:cf4c19ba9b063f062753e431f5eeb15c7ca30aca6d97afe2bb98d4a84bc5cfe2",
+      "line": 82,
+      "signature": "theorem nonneg_of_discrim_le_zero {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R} (ha : 0 < a) (hd : discrim a b c ≤ 0) (x y : R) : 0 ≤ a * x ^ 2 + b * x * y + c * y ^ 2"
     },
     "D5/S3/Geometry/BooleanRotationCodebook.finite_codebook_lower_bound": {
       "module": "D5/S3/Geometry/BooleanRotationCodebook",
@@ -14063,6 +14269,32 @@
       "line": 394,
       "signature": "theorem exists_quaternion_coordinates {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (𝒰 𝒱 : Set (E ≃ₗᵢ[ℝ] E)) (hdim : Module.finrank ℝ E ≤ 4) (hirr : ∀ X : Submodule ℝ E, (∀ T ∈ 𝒰, ∀ x ∈ X, T x ∈ X) → X = ⊥ ∨ X = ⊤) (hcomm : ∀ S ∈ 𝒰, ∀ T ∈ 𝒱, S * T = T * S) (hnc : ∃ S ∈ 𝒱, ∃ T ∈ 𝒱, S * T ≠ T * S) : Module.finrank ℝ E = 4 ∧ ∀ e : E, ‖e‖ = 1 → ∃ Φ : E ≃ₗᵢ[ℝ] ℍ, Φ e = 1 ∧ (∀ T ∈ 𝒱, ∃ q : ℍ, ‖q‖ = 1 ∧ ∀ v : E, Φ (T v) = q * Φ v) ∧ (∀ S ∈ 𝒰, ∃ p : ℍ, ‖p‖ = 1 ∧ ∀ v : E, Φ (S v) = Φ v * p)"
     },
+    "D5/S3/Quantum/AURICOmega/CoordinateInterchangeKernel.attainable_cyclic_tfae": {
+      "module": "D5/S3/Quantum/AURICOmega/CoordinateInterchangeKernel",
+      "name": "D5.S3.Quantum.AURICOmega.CoordinateInterchangeKernel.attainable_cyclic_tfae",
+      "kind": "theorem",
+      "statement_id": "sha256:efd7226449114fbbdc2175dabe4ade16cce0451485bf77fb3207d9873f8bd97b",
+      "line": 461,
+      "signature": "theorem attainable_cyclic_tfae (n : ℕ) (t J : ℝ) : List.TFAE [ ∃ (G : Type u) (_ : Group G) (K : G → G → ℝ) (g h : G), IsKernel K ∧ g ^ n = 1 ∧ overlap K g = t ∧ discrepancy K g h = J, ∃ (G : Type u) (_ : Group G) (K : G → G → ℝ) (g h : G), IsKernel K ∧ orderOf g = n ∧ overlap K g = t ∧ discrepancy K g h = J, ∃ L : Wn n → Wn n → ℝ, IsKernel L ∧ overlap L (first (Multiplicative.ofAdd (1 : ZMod n))) = t ∧ contrast L (first (Multiplicative.ofAdd (1 : ZMod n))) flip = 0 ∧ discrepancy L (first (Multiplicative.ofAdd (1 : ZMod n))) flip = J]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/CoordinateInterchangeKernel.fixed_cyclic_reduction": {
+      "module": "D5/S3/Quantum/AURICOmega/CoordinateInterchangeKernel",
+      "name": "D5.S3.Quantum.AURICOmega.CoordinateInterchangeKernel.fixed_cyclic_reduction",
+      "kind": "theorem",
+      "statement_id": "sha256:efd7226449114fbbdc2175dabe4ade16cce0451485bf77fb3207d9873f8bd97b",
+      "line": 395,
+      "signature": "theorem fixed_cyclic_reduction {G : Type*} [Group G] {K : G → G → ℝ} (hk : IsKernel K) (g h : G) (n : ℕ) (hn : g ^ n = 1) : ∃ L : Wn n → Wn n → ℝ, IsKernel L ∧ (RationalEntries K → RationalEntries L) ∧ overlap L (first (Multiplicative.ofAdd (1 : ZMod n))) = overlap K g ∧ contrast L (first (Multiplicative.ofAdd (1 : ZMod n))) flip = 0 ∧ discrepancy L (first (Multiplicative.ofAdd (1 : ZMod n))) flip = discrepancy K g h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/DimensionRankRealization.continuous_tri_quaternionModel": {
       "module": "D5/S3/Quantum/AURICOmega/DimensionRankRealization",
       "name": "D5.S3.Quantum.AURICOmega.DimensionRankRealization.continuous_tri_quaternionModel",
@@ -14086,6 +14318,58 @@
       "statement_id": "sha256:ed9cf4c0f2fd62952935003a750376c336a3422011859f46d63099331ff465f8",
       "line": 45,
       "signature": "theorem exp_remainder_le {B : Type*} [NormedRing B] [NormedAlgebra ℝ B] [CompleteSpace B] [NormOneClass B] (x : B) (r : ℝ) (n : ℕ) (hr : 0 ≤ r) (hx : ‖x‖ ≤ r) (hn : r < n + 1) : ‖exp x - ∑ k ∈ Finset.range n, ((k.factorial : ℝ)⁻¹) • x ^ k‖ ≤ (r ^ n / (n.factorial : ℝ)) / (1 - r / (n + 1))"
+    },
+    "D5/S3/Quantum/AURICOmega/FiniteGroupContrastBoundary.finite_group_contrast_boundary_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/FiniteGroupContrastBoundary",
+      "name": "D5.S3.Quantum.AURICOmega.FiniteGroupContrastBoundary.finite_group_contrast_boundary_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:fdbcc97420d1d353026163740480b7e46c0f4007d8aa53ecf77e64670e1b0502",
+      "line": 131,
+      "signature": "theorem finite_group_contrast_boundary_iff (t d : ℚ) : (d ^ 2 = 1 - t ∧ Realizable t d) ↔ (t = 0 ∧ (d = -1 ∨ d = 1)) ∨ (t = 3 / 4 ∧ (d = -1 / 2 ∨ d = 1 / 2)) ∨ (t = 1 ∧ d = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/FiniteGroupContrastNecessity.signed_boundary_iff_of_psd": {
+      "module": "D5/S3/Quantum/AURICOmega/FiniteGroupContrastNecessity",
+      "name": "D5.S3.Quantum.AURICOmega.FiniteGroupContrastNecessity.signed_boundary_iff_of_psd",
+      "kind": "theorem",
+      "statement_id": "sha256:bfb4b696af9b01ec6552a083cee6acad98475bebeedf82be7ae1e970e4d48646",
+      "line": 290,
+      "signature": "theorem signed_boundary_iff_of_psd {G : Type*} [Group G] [Finite G] (K : Matrix G G ℝ) (hPSD : K.PosSemidef) (hdiag : ∀ a, K a a = 1) (hl : ∀ c a b, K (c * a) (c * b) = K a b) (hr : ∀ c a b, K (a * c) (b * c) = K a b) {g h : G} {d : ℚ} (hd_def : (d : ℝ) = K 1 h - K g h) (heq : (d : ℝ) ^ 2 = 1 - K 1 g) : (d ≠ 0 → 0 ≤ K h (h⁻¹ * g)) ↔ (((K 1 g = 0 ∧ (d = -1 ∨ d = 1)) ∨ (K 1 g = 3 / 4 ∧ (d = -1 / 2 ∨ d = 1 / 2)) ∨ (K 1 g = 1 ∧ d = 0))) ∧ (d ≠ 0 → K h (h⁻¹ * g) = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/FiniteOrderContrast.abs_rational_coefficient_of_endomorphisms": {
+      "module": "D5/S3/Quantum/AURICOmega/FiniteOrderContrast",
+      "name": "D5.S3.Quantum.AURICOmega.FiniteOrderContrast.abs_rational_coefficient_of_endomorphisms",
+      "kind": "theorem",
+      "statement_id": "sha256:1570a7fb3ee342ae34516e86a07b720a1a41071b09899c9c940ab0e811df17fb",
+      "line": 273,
+      "signature": "theorem abs_rational_coefficient_of_endomorphisms {E : Type*} [AddCommGroup E] [Module ℂ E] {U V : End ℂ E} {m n : ℕ} {d : ℚ} (hm : m ≠ 0) (hn : n ≠ 0) (hU : U ^ m = 1) (hV : V ^ n = 1) (hne : U ≠ 1) (hrel : ∀ x, V (U x) - (d : ℂ) • U x = V x - (d : ℂ) • V (V x)) : |d| = 1 ∨ |d| = 1 / 2 ∨ |d| = 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/FiniteOrderContrastRealization.sixth_power_realizable_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/FiniteOrderContrastRealization",
+      "name": "D5.S3.Quantum.AURICOmega.FiniteOrderContrastRealization.sixth_power_realizable_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8207c4a7d029ffc2e333592b9bacfaf7071db982aa15b56b50a71ce478a2364f",
+      "line": 86,
+      "signature": "theorem sixth_power_realizable_iff (d : ℚ) : SixthPowerRealizable E d ↔ Nontrivial E ∧ (|d| = 1 ∨ |d| = 1 / 2 ∨ |d| = 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/FiniteRankDimensionBound.chainConnected_of_connected": {
       "module": "D5/S3/Quantum/AURICOmega/FiniteRankDimensionBound",
@@ -15927,6 +16211,19 @@
       "statement_id": "sha256:4f9c3487d537ac519dfeba9a0d99ac5a712f0bf781b227fe3961f2b664c1a157",
       "line": 226,
       "signature": "theorem realizable_iff (n : ℕ) : (∃ a b c d : Fin n → ℚ, hasUnitGram a b c d) ↔ 7 ≤ n"
+    },
+    "D5/S3/Quantum/AURICOmega/RationalQuaternionReadingRealization.exists_rational_group_kernel_with_readings": {
+      "module": "D5/S3/Quantum/AURICOmega/RationalQuaternionReadingRealization",
+      "name": "D5.S3.Quantum.AURICOmega.RationalQuaternionReadingRealization.exists_rational_group_kernel_with_readings",
+      "kind": "theorem",
+      "statement_id": "sha256:2f8d547dffd372711291da95afa9b702a4bbbcc9a2f92e0325210cb0efc2c88a",
+      "line": 26,
+      "signature": "theorem exists_rational_group_kernel_with_readings (t d : ℚ) (ht₀ : 0 ≤ t) (hd : d ^ 2 ≤ 1 - t) : ∃ (G : Type) (_ : Group G) (K : G → G → ℚ), IsSeparatedBiInvariantKernel K ∧ (∃ p : G, K 1 p = 0) ∧ (∃ u v : G, u * v ≠ v * u) ∧ (∃ y z : G, K 1 y = t ∧ K 1 z = (1 + d) / 2 ∧ K y z = (1 - d) / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/RationalUnitTripleGram.rationalFiveCoordinateUnitTriple": {
       "module": "D5/S3/Quantum/AURICOmega/RationalUnitTripleGram",
@@ -27162,6 +27459,14 @@
       "line": 750,
       "signature": "theorem bargmann_path_product (n : ℕ) (Ψ : Fin (n+1) → Fin 2 → ℂ) : bargmann Ψ = (∏ j : Fin n, star (Ψ j.castSucc) ⬝ᵥ Ψ j.succ) * (star (Ψ (Fin.last n)) ⬝ᵥ Ψ 0)"
     },
+    "D5/S3/Quantum/Information/ComplementaryCorrelations/Certificate/CovarianceWeylMatrix.trace_word": {
+      "module": "D5/S3/Quantum/Information/ComplementaryCorrelations/Certificate/CovarianceWeylMatrix",
+      "name": "QianACC.CovarianceWeylMatrix.trace_word",
+      "kind": "theorem",
+      "statement_id": "sha256:950f311211de617a83d2948e038ef40179174b56c7eea78c6c36bcf7b881d91e",
+      "line": 172,
+      "signature": "theorem trace_word (word : List Weight) : ((word.map weyl).prod).trace = toComplex (weylTrace word)"
+    },
     "D5/S3/Quantum/Information/CorrelatedGibbsEnergyIdentity.gibbs_relative_entropy_energy_difference": {
       "module": "D5/S3/Quantum/Information/CorrelatedGibbsEnergyIdentity",
       "name": "D5.S3.Quantum.Information.CorrelatedGibbsEnergyIdentity.gibbs_relative_entropy_energy_difference",
@@ -28511,7 +28816,7 @@
       "name": "D5.S3.Quantum.TensorNetworks.BridgeGraph.QuantumMaxFlowBound.QMaxFlow_attained",
       "kind": "theorem",
       "statement_id": "sha256:06b305ef00d70bec3cf0f07510dc024d6d39db5dfc8aec9d8456823c6e2eda29",
-      "line": 93,
+      "line": 99,
       "signature": "theorem QMaxFlow_attained (a b c d : ℕ) : ∃ (M : Fin 3 → Matrix (Fin a) (Fin b) ℂ) (N : Fin 3 → Matrix (Fin d) (Fin c) ℂ), (flow M N).rank = QMaxFlow a b c d"
     },
     "D5/S3/Quantum/TensorNetworks/BridgeGraph/QuantumMaxFlowBound.QMaxFlow_le_QMinCut": {
@@ -28519,7 +28824,7 @@
       "name": "D5.S3.Quantum.TensorNetworks.BridgeGraph.QuantumMaxFlowBound.QMaxFlow_le_QMinCut",
       "kind": "theorem",
       "statement_id": "sha256:06b305ef00d70bec3cf0f07510dc024d6d39db5dfc8aec9d8456823c6e2eda29",
-      "line": 140,
+      "line": 146,
       "signature": "theorem QMaxFlow_le_QMinCut (a b c d : ℕ) : QMaxFlow a b c d ≤ QMinCut a b c d"
     },
     "D5/S3/Quantum/TensorNetworks/BridgeGraph/QuantumMaxFlowBound.cone_QMinCut": {
@@ -28527,7 +28832,7 @@
       "name": "D5.S3.Quantum.TensorNetworks.BridgeGraph.QuantumMaxFlowBound.cone_QMinCut",
       "kind": "theorem",
       "statement_id": "sha256:06b305ef00d70bec3cf0f07510dc024d6d39db5dfc8aec9d8456823c6e2eda29",
-      "line": 158,
+      "line": 164,
       "signature": "theorem cone_QMinCut {a b c d : ℕ} (ha : 0 < a) (hc : 0 < c) (hab : a * a + b * b ≤ 3 * a * b) (hcd : c * c + d * d ≤ 3 * c * d) : QMinCut a b c d = min (a * d) (b * c)"
     },
     "D5/S3/Quantum/TensorNetworks/BridgeGraph/QuantumMaxFlowMinCut.result": {
@@ -30526,6 +30831,14 @@
         "propext"
       ]
     },
+    "D5/S3/Weil/ZeroData/ExplicitLargeHeightZeroCount.zetaZeroConfig_large_count_explicit": {
+      "module": "D5/S3/Weil/ZeroData/ExplicitLargeHeightZeroCount",
+      "name": "D5.S3.Weil.ZeroData.ExplicitLargeHeightZeroCount.zetaZeroConfig_large_count_explicit",
+      "kind": "theorem",
+      "statement_id": "sha256:a60b16a51a5acbf306995a7b311652b686b8d5a6b6605e9558493928f122dcea",
+      "line": 226,
+      "signature": "theorem zetaZeroConfig_large_count_explicit (t : ℝ) (ht : 4 ≤ |t|) : (zetaZeroConfig.N t (t + 1) : ℝ) ≤ 128 * Real.log (|t| + 3)"
+    },
     "D5/S3/Weil/ZeroData/UnconditionalCanonicalZeroData.zetaZeroData_representation_iff": {
       "module": "D5/S3/Weil/ZeroData/UnconditionalCanonicalZeroData",
       "name": "D5.S3.Weil.ZeroData.UnconditionalCanonicalZeroData.zetaZeroData_representation_iff",
@@ -30862,6 +31175,19 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/Lib/CM/Genus/QuadraticZeta.QuadField.eulerProd_one_eq_zeta_mul": {
+      "module": "D5/S3/Zeros/GRH/Lib/CM/Genus/QuadraticZeta",
+      "name": "QuadField.eulerProd_one_eq_zeta_mul",
+      "kind": "theorem",
+      "statement_id": "sha256:a9493f4f7b29e395b93fea83ca6b5bbdbb253a6b488eed90b26712d4d5331d57",
+      "line": 77,
+      "signature": "lemma eulerProd_one_eq_zeta_mul {s} (h : 1 < s) : eulerProd (K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/Lib/ClassField/HeckeCharacter/LevelModulus.IsTameFor.inv": {
       "module": "D5/S3/Zeros/GRH/Lib/ClassField/HeckeCharacter/LevelModulus",
       "name": "IsTameFor.inv",
@@ -30940,6 +31266,32 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/New/Curve/FormalParameterInertCoefficient.norm_coeff_le_of_deriv_inert_coefficient": {
+      "module": "D5/S3/Zeros/GRH/New/Curve/FormalParameterInertCoefficient",
+      "name": "norm_coeff_le_of_deriv_inert_coefficient",
+      "kind": "theorem",
+      "statement_id": "sha256:e9a48f7c5d7103475fb60981d26b203673208ff6ab95b4dfe7e20137bc2c1428",
+      "line": 137,
+      "signature": "theorem norm_coeff_le_of_deriv_inert_coefficient {p Q : ℕ} [Fact (Nat.Prime p)] (hp : 5 ≤ p) (hQ : Q + 1 = p ^ 2) {ϖ : ℂ_[p]} (hπ : ‖ϖ ^ Q‖ ^ 2 = (p : ℝ)⁻¹ ^ 2) {m n Z μ : ℂ_[p]⟦X⟧} (hn : d⁄dX n ∈ seriesToCp.range) (hw : d⁄dX Z ∈ seriesToCp.range) (hZ : ∀ j, ¬ Q ∣ j → coeff (j + 1) Z = 0) (hm : d⁄dX m = n * d⁄dX Z) (hμ : μ = (ϖ ^ (p + 1) / p)⁻¹ • rescale ϖ (congruencePart Q (p + 1) m)) : ‖coeff (p + 1) μ‖ ≤ 1 ∧ ‖coeff (p + p ^ 2) μ‖ ≤ 1 ∧ (ϖ ^ Q)⁻¹ • (μ - coeff (p + 1) μ • X ^ (p + 1) - coeff (p + p ^ 2) μ • X ^ (p + p ^ 2)) ∈ seriesToCp.range",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Curve/FormalParameterInertNormalForm.exists_formal_parameter_inert": {
+      "module": "D5/S3/Zeros/GRH/New/Curve/FormalParameterInertNormalForm",
+      "name": "CMLattice.exists_formal_parameter_inert",
+      "kind": "theorem",
+      "statement_id": "sha256:7429bf5466d507aa3a1049eafef09a2146e683c90bb6196e1f47395aec184c4e",
+      "line": 169,
+      "signature": "lemma CMLattice.exists_formal_parameter_inert {d} [PrimeSevenModEight d] (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p] (hp : 5 ≤ p) (hinert : chiK d p = -1) : ∃ e ϖ, ∃ (π : valRingCp p) (S E : (valRingCp p)⟦X⟧), (e ≠ 0 ∧ ‖ϖ‖ = p ^ (-nonsplitWeight d p) ∧ (↑p)⁻¹ ≤ ‖π.1‖ ∧ ‖π.1‖ < 1 ∧ (seriesToCp S).constantCoeff = 0 ∧ S - S ^ p ^ e = X + π • E ∧ ∃ T ∈ C.phiSeriesRing, rescale ϖ T = ϖ • seriesToCp S) ∧ (∃ u₀ u₁ u₂ : valRingCp p, ∃ R ψ, ‖π.1‖ = p ^ ((chiK d p - 1) / 2 : ℝ) ∧ (e = 2 ∧ u₀ = 0 ∧ ‖u₁.1‖ = 1) ∧ ψ = seriesToCp (u₀ • X ^ 2 + u₁ • S ^ (p + 1) + u₂ • S ^ (p + p ^ e) + π • R) ∧ ψ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/New/Curve/ThetaProducts.thetaProducts_normal_form": {
       "module": "D5/S3/Zeros/GRH/New/Curve/ThetaProducts",
       "name": "Parameters.thetaProducts_normal_form",
@@ -30973,6 +31325,19 @@
       "statement_id": "sha256:c8807958f7403af148fc4394916b4da85c921d875e01f546ab9d65776ffc8cea",
       "line": 74,
       "signature": "lemma thirteen_le_of_chiK_ne_one (hp : p.Prime) : chiK P.d p ≠ 1 → 13 ≤ p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Data/InertCyclotomicFrobenius.exists_partner_frobenius": {
+      "module": "D5/S3/Zeros/GRH/New/Data/InertCyclotomicFrobenius",
+      "name": "InertCyclotomicFrobenius.exists_partner_frobenius",
+      "kind": "theorem",
+      "statement_id": "sha256:0fccd95142a23cd3bb730865b8f50945bad05801d3d2b2751ffa9a5632392c77",
+      "line": 112,
+      "signature": "theorem exists_partner_frobenius (hNd : N.Coprime d) {p e : ℕ} [Fact p.Prime] (hpN : p.Coprime N) (hp2 : p ≠ 2) (hinert : chiK d p = -1) (he : Odd e) : ∃ σ : E ≃ₐ[QuadField d] E, σ (zeta N (QuadField d) (E)) = (zeta N (QuadField d) (E)) ^ (-(p : ℤ) ^ e) ∧ ∀ (R : Type u) [CommRing R] [CharP R p] (f : 𝓞 (E) →+* R) (a : 𝓞 (E)), f (RingOfIntegers.mapRingHom σ.toRingHom (conjugation a)) = f a ^ p ^ e",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

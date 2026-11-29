@@ -4,6 +4,76 @@
 
 有限逼近误差还给出另一种窗口：它限制假想零点可以出现的矩形区域。[§31.3 的环带证书](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md#rem-ch34-nyman-beurling-remainder)在 Cayley 圆盘中最直观。这里先把一个试探函数的积分变成有限有理证书，再将误差门槛换回零点的实部与高度，分清矩形内的端点与开边界上的极限。
 
+::: {.remark #rem-appm-nyman-zero-tail-rate title="零尾部配平与首个 Li 速率的保留（手工推导）"}
+上尾部可以精确消去，但须分别核对趋零与尖锐速率。沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的记号，对 $N\ge1$ 与实系数 $c=(c_1,\ldots,c_N)$，令
+
+$$
+\begin{aligned}
+v_c&=\sum_{k=1}^Nc_k\rho_k,& R(c)&=\|\chi-v_c\|_{L^2(0,\infty)}^2,\\
+S(c)&=\sum_{k=1}^N\frac{c_k}{k},&
+b_1&=c_1-S(c),\qquad b_k=c_k\quad(2\le k\le N).
+\end{aligned}
+$$
+
+于是 $\sum_kb_k/k=0$，且 $v_b=v_c-S(c)\rho_1$ 仍在同一个 $V_N$ 中。记 $r_1=\rho_1|_{(0,1)}$、$a=\|r_1\|_2\le1$ 及 $u=(\chi-v_c)|_{(0,1)}$。由于 $x>1$ 上 $v_c(x)=S(c)/x$，有精确分解与配平估计
+
+$$
+\begin{aligned}
+R(c)&=\|u\|_2^2+|S(c)|^2,\\
+R(b)&=\|u+S(c)r_1\|_2^2
+\le(1+a^2)R(c)\le2R(c),\\
+\left|\sqrt{R(b)}-\sqrt{R(c)}\right|
+&\le\sqrt{1+a^2}\,|S(c)|\le\sqrt2\,|S(c)|.
+\end{aligned}
+$$
+
+第一式来自 $\int_1^\infty x^{-2}dx=1$；第二式先用三角不等式，再对 $(\|u\|_2,|S(c)|)$ 与 $(1,a)$ 用柯西不等式；第三式在全半轴上用反三角不等式与 $\|\rho_1\|_2^2=1+a^2$。这些是**手工推导，未另经 Lean 核验**。同一配平机制在上游 [NymanTailCentering](https://github.com/the-omega-institute/trureturing/blob/01dfcc3a5664a780272215e8d52097c685ecbb0b/D5/S3/Observer/Hilbert/NymanTailCentering.lean) 的 `finite_error_split` 与 `centered_approximation` 中已有实现；这里不以该源码链接代替本书冻结声明。若 $N=0$，两向量均取空和，$S=0$、$R=1$，上述估计仍成立。
+
+因此任意趋零的全空间试探误差都可配平后仍趋零。要保留首个 Li 常数，还可要求同一实系数试探序列满足
+
+$$
+N_j\ge2,\qquad N_j\longrightarrow\infty,\qquad
+\sqrt{\log N_j}\,|S(c^{(j)})|\longrightarrow0.
+$$
+
+乘以上式中的 $\sqrt{\log N_j}$，两个非负缩放误差平方根之差趋零，故其平方的极限下确界也相同（包括 $+\infty$）：
+
+$$
+\liminf_j R(b^{(j)})\log N_j
+=\liminf_j R(c^{(j)})\log N_j.
+$$
+
+这里只要求尾矩条件，不要求整列缩放误差有界。分解本身仅给出 $|S(c)|^2\le R(c)$；即使缩放误差有界，也只能据此得到 $|S(c)|\sqrt{\log N}=O(1)$，不能从这个估计读出所需的趋零。
+
+**精确配平的有理舍入。** 配平后仍可用有理系数逼近，并保持尾矩严格为零。给定任意平衡实向量 $b$ 与正有理精度 $\eta$，取有理数 $B\ge\max\{1,\sqrt{R(b)}\}$，令 $\tau=\min\{1,\eta/[2(2B+1)]\}$。当 $N\ge2$ 时，只舍入自由坐标 $k\ge2$，然后定义
+
+$$
+\sum_{k=2}^N|q_k-b_k|\le\frac\tau2,\qquad
+q_1=-\sum_{k=2}^N\frac{q_k}{k}.
+$$
+
+有理数稠密性保证这样的 $q$ 存在。差向量合成为 $\sum_{k=2}^N(q_k-b_k)(\rho_k-\rho_1/k)$，其上尾部为零；在 $(0,1)$ 上，每个基函数的范数至多 $1$，所以
+
+$$
+\|v_q-v_b\|_2\le\frac32\sum_{k=2}^N|q_k-b_k|\le\tau,
+\qquad |R(q)-R(b)|\le2B\tau+\tau^2\le\frac\eta2.
+$$
+
+当 $N=1$ 时，平衡强制 $b_1=0$，直接取 $q_1=0$；$N=0$ 时取空向量。再按 [@rem-appm-nyman-breakpoint-certificate] 的定义计算这个 $q$ 的 $C,A_j$，选整数 $M\ge\max\{1,2C^2/\eta\}$。因为 $S(q)=0$，该断点证书恰化为
+
+$$
+\begin{aligned}
+U_M^{\mathrm{bal}}(q)&=\frac{C^2}{M}
+ +\sum_{j=1}^{M-1}\frac{A_j^2}{j(j+1)},\\
+d_N^2&\le R(q)\le U_M^{\mathrm{bal}}(q),\\
+0&\le U_M^{\mathrm{bal}}(q)-R(q)\le\frac{C^2}{M},\qquad
+|U_M^{\mathrm{bal}}(q)-R(b)|\le\eta.
+\end{aligned}
+$$
+
+有限证书只含有理数，不再需要任何对数区间。对满足上述尾矩条件的序列，取 $\eta_j=1/N_j$，便得到同维数的平衡有理证书 $U_j=U_{M_j}^{\mathrm{bal}}(q^{(j)})$，其 $\liminf_jU_j\log N_j$ 等于原试探序列的缩放误差极限下确界。这是带条件的速率保留，不是达到 $C_{\mathrm{Li}}$ 的构造；[@prob-appm-nyman-first-li-subsequence-rate] 所需的尖锐试探序列及其尾矩控制仍未给出，单零点问题仍开放。
+:::
+
 ::: {.remark #rem-appm-nyman-breakpoint-certificate title="倒数断点上的 Nyman 试探误差证书（手工推导）"}
 沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的 $\chi,\rho_k,V_N,d_N$。固定整数 $N\ge0$、有理系数 $q_1,\dots,q_N$ 与截断整数 $M\ge1$，记
 
@@ -68,9 +138,177 @@ H_{j,p}&=L_{j,p}+\frac{2r_j^{2p+1}}{(2p+1)(1-r_j^2)}.
 $$
 
 积分几何级数得 $\log\frac{j+1}{j}=2\sum_{n\ge0}r_j^{2n+1}/(2n+1)$；尾项全为正，将分母换成 $2p+1$ 并求几何和，即得上述上下界。这里 $0<r_j\le1/3$，区间宽度随 $p\to\infty$ 趋零。作为边界核对，$q=0$ 时 $S=0$、$C=A_j=1$，裂项和给出 $U_M=1/M+\sum_{j<M}1/(j(j+1))=1=R(0)$，包括 $N=0$ 或 $M=1$ 的情形。
+
+**有理证书保留解析试探速率（手工推导）。** 固定有理向量后的精度还不足以处理随 $N$ 改变的试探函数；系数舍入也须纳入同一个平方误差预算。将 $R(c)$ 按上式定义到实系数 $c\in\mathbb R^N$。对任意 $N\ge1$、这样的 $c$ 与有理精度 $\eta>0$，存在有理向量 $q$ 及有限整数 $M,p$，使采用上述 $L_{j,p},H_{j,p}$ 的证书满足
+
+$$
+d_N^2\le R(q)\le U_M(q),\qquad
+|U_M(q)-R(c)|\le\eta.
+$$
+
+先控制全半轴上的舍入误差。换元 $u=kx$，再分别用 $(0,1)$ 上的 $\rho_1<1$ 与 $(1,\infty)$ 上的 $\rho_1=1/x$，得到
+
+$$
+\|\rho_k\|_2^2=\frac{\|\rho_1\|_2^2}{k}\le\frac2k,
+\qquad
+\left\|\sum_{k=1}^N(q_k-c_k)\rho_k\right\|_2
+\le\sum_{k=1}^N|q_k-c_k|\sqrt{\frac2k}
+\le2\sum_{k=1}^N|q_k-c_k|.
+$$
+
+选有理数 $B\ge\max\{1,\sqrt{R(c)}\}$，令
+
+$$
+\tau=\min\left\{1,\frac{\eta}{2(2B+1)}\right\},
+\qquad |q_k-c_k|\le\frac{\tau}{2N}.
+$$
+
+有理数稠密性保证这样的 $q$ 存在。两个残差的差范数至多 $\tau$，展开平方范数即得
+
+$$
+|R(q)-R(c)|\le2B\tau+\tau^2
+\le(2B+1)\tau\le\frac\eta2.
+$$
+
+再用这个 $q$ 计算 $C,S,A_j$，选整数 $M\ge\max\{1,4C^2/\eta\}$。记 $T_M=\sum_{j=1}^{M-1}|A_jS|$，选整数 $p\ge0$ 满足 $9^p\ge6(1+T_M)/\eta$。因为 $r_j\le1/3$，每个对数区间宽度满足
+
+$$
+H_{j,p}-L_{j,p}
+\le\frac{3}{4(2p+1)9^p}\le\frac{3}{4\cdot9^p}.
+$$
+
+因而先前的积分余项估计给出
+
+$$
+0\le U_M(q)-R(q)
+\le\frac{C^2}{M}+\frac{3T_M}{2\cdot9^p}
+\le\frac\eta2.
+$$
+
+合并两项便有 $-\eta/2\le U_M(q)-R(c)\le\eta$，证明所述逼近；高端尾项 $S^2$ 始终保留。若原试探系数为复数，取实部只会减小误差：由于目标与基函数均为实值，$R(c)=R(\operatorname{Re}c)+\|\sum_k\operatorname{Im}(c_k)\rho_k\|_2^2$。故研究上界时，限制为实系数不损失任何可达速率。
+
+特别地，对 $N_j\to\infty$、$N_j\ge2$ 的任意实系数试探序列，选择正有理数 $\eta_j$ 使 $\eta_j\log N_j\to0$（例如 $\eta_j=1/N_j$），上述构造给出同维数的有限有理证书 $U_j$，且
+
+$$
+\liminf_{j\to\infty}U_j\log N_j
+=\liminf_{j\to\infty}R(c^{(j)})\log N_j.
+$$
+
+固定 $N$ 时，对全部有理 $q$ 和有限 $M,p$ 取下确界同样得到 $\inf U_M(q)=d_N^2$：一侧来自证书上界，另一侧先取逼近距离的实系数试探，再令 $\eta\downarrow0$。这说明有理认证不会损失所假定的尖锐速率；[@prob-appm-nyman-first-li-subsequence-rate] 所需的首个 Li 质量试探序列仍未构造，其计算复杂度也未得到控制。
 :::
 
-这个积分证书直接提供下面矩形判据所需的 $U$：一旦有限有理计算得到的 $U_M(q)$ 达到对应门槛，就可排除该区域。它本身不保证某个给定的 $q,M$ 达到门槛。
+尾矩 $S=0$ 时，这个积分证书中的高端尾项与全部对数项同时消失。要判断这一约束是否损失首个 Li 质量所要求的尖锐速率，需要计算最优逼近的真实代价。
+
+::: {.remark #rem-appm-nyman-balanced-rank-one title="零尾矩 Nyman 距离的精确秩一修正（手工推导）"}
+沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的函数与距离，全段不以 RH 或单重性为前提。下面在实空间 $H=L^2((0,\infty),\mathbb R)$ 中计算；实值目标与基函数保证复系数的虚部只增加平方误差，故实线性张成空间与原复空间的距离相同。定义单位尾向量
+
+$$
+t(x)=\begin{cases}0,&0<x<1,\\x^{-1},&x>1.\end{cases}
+\qquad \|t\|_2^2=1,\qquad \langle\chi,t\rangle=0.
+$$
+
+端点取值不影响 $L^2$ 类。记 $P_N$ 为到实 Nyman 空间的正交投影，并令
+
+$$
+\begin{aligned}
+p_N&=P_N\chi,&u_N&=P_Nt,\\
+\alpha_N&=\|u_N\|_2^2,&\mu_N&=\langle p_N,t\rangle,\\
+W_N&=\{v\in V_N:\langle v,t\rangle=0\},&
+\widetilde d_N&=\operatorname{dist}(\chi,W_N).
+\end{aligned}
+$$
+
+这里 $V_N$ 表示对应的实张成空间。因为 $x>1$ 上 $\rho_k(x)=1/(kx)$，任意 $v=\sum_{k\le N}c_k\rho_k$ 满足 $\langle v,t\rangle=\sum_{k\le N}c_k/k$；所以 $W_N$ 恰由尾部恒为零的试探函数组成。对每个 $N\ge1$，有精确公式
+
+$$
+\begin{aligned}
+P_{W_N}\chi&=p_N-\frac{\mu_N}{\alpha_N}u_N,\\
+\widetilde d_N^2&=d_N^2+\frac{|\mu_N|^2}{\alpha_N},
+\qquad \frac12\le\alpha_N\le1.
+\end{aligned}
+$$
+
+这些是**手工推导，未另经 Lean 核验**；现有冻结投影公式并不为这条约束修正自动赋予 Lean 证据。
+
+**证明。** 对 $v\in V_N$，投影性质给出 $\langle v,t\rangle=\langle v,u_N\rangle$。因此 $W_N$ 是 $V_N$ 内垂直于 $u_N$ 的超平面，而 $\langle p_N,u_N\rangle=\mu_N$。为排除零分母，使用 $\rho_1\in V_N$、$\langle\rho_1,t\rangle=1$，以及
+
+$$
+1=|\langle\rho_1,u_N\rangle|^2
+\le\|\rho_1\|_2^2\alpha_N\le2\alpha_N.
+$$
+
+最后一步分别用 $(0,1)$ 上 $0\le\rho_1<1$ 与 $(1,\infty)$ 上 $\rho_1=1/x$ 积分；投影为压缩映射又给出 $\alpha_N\le1$。所以 $p_N-(\mu_N/\alpha_N)u_N\in W_N$，且它与 $p_N$ 的差垂直于 $W_N$；$\chi-p_N$ 则垂直于整个 $V_N$。两次正交分解给出所述投影与平方距离。$\square$
+
+这条修正作用于实际函数空间，不依赖某组系数是否唯一。它也可直接用已出现的 Gram 矩阵计算。令 $a_N=(1,1/2,\ldots,1/N)^{\top}$，$c_N=(\langle\rho_k,\chi\rangle)_{k\le N}$，$G_N^+$ 为实际实 Gram 矩阵的 Moore–Penrose 逆。由 [@prop-ch34-nyman-beurling-frozen-facts] 第 3 款中的投影公式，有限合成算子 $T_Nz=\sum_kz_k\rho_k$ 满足 $P_N=T_NG_N^+T_N^*$。于是
+
+$$
+\begin{aligned}
+\alpha_N&=a_N^{\top}G_N^+a_N,&
+\mu_N&=a_N^{\top}G_N^+c_N,\\
+\widetilde d_N^2
+ &=1-c_N^{\top}G_N^+c_N
+   +\frac{|a_N^{\top}G_N^+c_N|^2}{a_N^{\top}G_N^+a_N},\\
+z_N^{\mathrm{bal}}
+ &=G_N^+c_N-\frac{a_N^{\top}G_N^+c_N}{a_N^{\top}G_N^+a_N}G_N^+a_N,\\
+a_N^{\top}z_N^{\mathrm{bal}}&=0,&
+T_Nz_N^{\mathrm{bal}}&=P_{W_N}\chi.
+\end{aligned}
+$$
+
+这里 $T_N^*t=a_N$、$T_N^*\chi=c_N$；用 $\alpha_N=\langle t,P_Nt\rangle$ 与 $\mu_N=\langle t,P_N\chi\rangle$ 即得前两式。公式不要求 Gram 可逆；若可逆，可将 $G_N^+$ 换成 $G_N^{-1}$。这是冻结无约束投影公式的手工后续推导。
+
+**最优配平为何保留尖锐速率。** 正交分解先给出
+
+$$
+\begin{aligned}
+\langle\chi-p_N,t-u_N\rangle&=-\mu_N,&
+\|t-u_N\|_2^2&=1-\alpha_N,\\
+|\mu_N|^2&\le d_N^2(1-\alpha_N),&
+d_N^2\le\widetilde d_N^2&\le\frac{d_N^2}{\alpha_N}\le2d_N^2.
+\end{aligned}
+$$
+
+前一内积等式由 $\chi\perp t$ 及两个投影恒等式展开，随后用 Cauchy–Schwarz。因而配平保留距离趋零。对 $N_j\ge2$、$N_j\to\infty$，精确增量与分母界进一步给出
+
+$$
+\begin{aligned}
+(\widetilde d_{N_j}^2-d_{N_j}^2)\log N_j\longrightarrow0
+\quad\Longleftrightarrow\quad
+\sqrt{\log N_j}\,|a_{N_j}^{\top}G_{N_j}^+c_{N_j}|\longrightarrow0.
+\end{aligned}
+$$
+
+这个条件充分保证两种缩放平方距离具有同一 $\liminf$，包括无穷情形；所述等价针对沿同一序列的差趋零，而非声称下极限相等就必须满足该条件。关键是：保留有限的尖锐下极限时，对最优投影无须将这个矩估计另列为解析假设。
+
+具体地，令 $\mathcal V=\overline{\bigcup_NV_N}$。嵌套性给出 $\alpha_N\uparrow\alpha_\infty\in[1/2,1]$，且当 $m\ge n$ 时 $\|u_m-u_n\|_2^2=\alpha_m-\alpha_n$。所以 $u_N$ 在 $H$ 中收敛到某个 $u_\infty\in\mathcal V$；$t-u_\infty$ 垂直于每个 $V_N$，故 $u_\infty=P_{\mathcal V}t$，并有 $\|u_\infty-u_N\|_2^2=\alpha_\infty-\alpha_N$。
+
+若 $d_N\to0$，则 $p_N\to\chi$，从而 $\chi\in\mathcal V$、$\langle\chi,u_\infty\rangle=\langle\chi,t\rangle=0$。又因 $u_\infty-u_N\perp V_N$，
+
+$$
+\begin{aligned}
+\mu_N&=-\langle\chi-p_N,u_\infty-u_N\rangle,\\
+|\mu_N|^2&\le d_N^2(\alpha_\infty-\alpha_N),\\
+d_N^2\le\widetilde d_N^2
+ &\le\frac{\alpha_\infty}{\alpha_N}d_N^2,
+\qquad \frac{\alpha_\infty}{\alpha_N}\longrightarrow1.
+\end{aligned}
+$$
+
+这里不需要 $\alpha_\infty=1$。因而最优距离趋零时，零尾矩约束保留其渐近首项。对任意 $N_j\ge2$、$N_j\to\infty$，实际上无条件有扩展实数恒等式
+
+$$
+\liminf_j\widetilde d_{N_j}^2\log N_j
+=\liminf_jd_{N_j}^2\log N_j.
+$$
+
+若右侧无穷，由 $\widetilde d_N\ge d_N$ 即得；若右侧有限，先取实现有限下极限的子序列，则 $d_{N_j}\to0$，而 $d_N$ 的单调性使全序列 $d_N\to0$。再用上面的渐近因子夹逼，即得两侧下极限相等。这不以外部 RH 为前提。
+
+因此，假定任意全空间试探序列 $v_j\in V_{N_j}$ 已有有限的缩放误差下极限，可以先换成 $p_{N_j}$、再取 $P_{W_{N_j}}\chi$，得到不大于原下极限的平衡试探速率。它不声称直接配平原来的同一试探函数就保留尖锐常数。精确尾矩为零的系数也可在该约束内有理逼近：舍入 $k\ge2$ 的系数后令 $q_1=-\sum_{k=2}^Nq_k/k$，有限合成的连续性给出任意小的误差开销；取开销为 $o(1/\log N_j)$，再用前述 $S=0$ 的断点证书，就保留这个上界而不需对数区间。这里尚无有效的计算复杂度界，也未构造 [@prob-appm-nyman-first-li-subsequence-rate] 所需的原始尖锐试探速率或证明零点单重性。以上渐近比较同样是手工推导，未另经 Lean 核验。
+
+边界上，$N=0$ 时两个空间均为 $\{0\}$，所以 $d_0=\widetilde d_0=1$，不使用分母公式。$N=1$ 时尾矩条件迫使唯一系数为零，故 $W_1=\{0\}$、$\widetilde d_1^2=1$；这与修正式完全一致。
+:::
+
+无论是否施加零尾矩约束，积分证书都可提供下面矩形判据所需的 $U$：一旦有限有理计算得到的 $U_M(q)$ 达到对应门槛，就可排除该区域。它本身不保证某个给定的 $q,M$ 达到门槛。
 
 ::: {.remark #rem-appm-nyman-rectangle-infimum title="任意正下限高度的 Nyman 矩形门槛（手工推导）"}
 记 $b=\tfrac12+\delta$，其中 $0<\delta<\tfrac12$，并设 $0<h\le T$。在几何区域
@@ -191,14 +429,76 @@ $$
 
 有限误差证书限制零点的位置；当尺寸趋于无穷时，误差下降的首项还会限制同一位置能容纳的重数。这把 Nyman 逼近与 Li 质量接到了 RH 之后仍开放的单零点问题上。
 
+要将有限零点族与总质量比较，先给出一个不依赖 RH、且保留解析重数的计数界。
+
+::: {.proposition #prop-appm-explicit-unit-zero-count title="单位虚部窗口的显式零点计数" lean="D5/S3/Weil/ZeroData/ExplicitLargeHeightZeroCount.zetaZeroConfig_large_count_explicit"}
+记 $N_\zeta(a,b)$ 为所有满足 $a<\operatorname{Im}\rho\le b$ 的非平凡 $\zeta$ 零点的解析重数之和。对每个实数 $t$，若 $4\le|t|$，则
+
+$$
+N_\zeta(t,t+1)\le128\log(|t|+3).
+$$
+:::
+
+::: proof
+Jensen 圆盘估计先将同一窗口中 $\operatorname{Re}\rho\ge1/2$ 的重数之和界为 $64\log(|t|+3)$，再用保持虚部与重数的反射 $\rho\mapsto1-\bar\rho$ 覆盖整个临界带。窗口左开右闭，系数 $128$ 不要求单重性。完整证明由 Lean 内核检查。
+:::
+
 ::: {.remark #rem-appm-burnol-li-multiplicity-penalty title="Burnol–Li 重零点惩罚与子序列速率（文献结果与手工推导）"}
-沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的全空间距离 $d_N$。以下使用外部已核验的 RH（[@conj-riemann-hypothesis]）；记 $\mathcal Z$ 为互异非平凡零点的集合，包含正、负两种虚部，$m_\rho\ge1$ 为解析重数。由 [@prop-ch34-li-sagitta-frozen] 第 2、3 款的冻结质量恒等式，再用 $\rho(1-\rho)=|\rho|^2$，手工得到
+沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的全空间距离 $d_N$。先用外部已核验的 RH（[@conj-riemann-hypothesis]）；记 $\mathcal Z$ 为互异非平凡零点的集合，包含正、负两种虚部，$m_\rho\ge1$ 为解析重数。由 [@prop-ch34-li-sagitta-frozen] 第 2、3 款的冻结质量恒等式，再用 $\rho(1-\rho)=|\rho|^2$，手工得到
 
 $$
 C_{\mathrm{Li}}:=2\lambda_1
 =2+\gamma_{\mathrm{EM}}-\log(4\pi)
 =\sum_{\rho\in\mathcal Z}\frac{m_\rho}{|\rho|^2}.
 $$
+
+**从单位窗口得到数值 Li 尾界（手工推导）。** 对任意实数 $H\ge4$，定义
+
+$$
+\mathcal R(H):=\sum_{|\operatorname{Im}\rho|>H}\frac{m_\rho}{|\rho|^2}.
+$$
+
+正虚部窗口 $(H+j,H+j+1]$（$j=0,1,\ldots$）无遗漏、无重叠地覆盖 $(H,\infty)$。由 [@prop-appm-explicit-unit-zero-count]，每个窗口中的重数之和至多为 $128\log(H+j+3)$。窗口中 $|\rho|^2\ge(\operatorname{Im}\rho)^2>(H+j)^2$，共轭配对再给出因子 $2$，故
+
+$$
+\mathcal R(H)\le256\sum_{j=0}^\infty
+ \frac{\log(H+j+3)}{(H+j)^2}.
+$$
+
+令 $f(x)=\log(x+3)/x^2$。对 $x\ge4$，有 $f(x)>0$ 且 $f'(x)=[x/(x+3)-2\log(x+3)]/x^3<0$。因而该级数不超过 $f(H)+\int_H^\infty f(x)\,dx$；分部积分给出
+
+$$
+\begin{aligned}
+\int_H^\infty f(x)\,dx
+ &=\frac{\log(H+3)}H+\frac13\log\left(1+\frac3H\right),\\
+\mathcal R(H)\le V_H
+ &:=256\left[\frac{(H+1)\log(H+3)}{H^2}
+       +\frac13\log\left(1+\frac3H\right)\right]\\
+ &\le\frac{256}H\left[\left(1+\frac1H\right)\log(H+3)+1\right].
+\end{aligned}
+$$
+
+最后一步使用 $\log(1+u)\le u$。这里保留了 $j=0$ 的完整窗口；恰好位于 $H$ 的零点属于有限部分，位于 $H+j+1$ 的零点只在该窗口中计入一次。$V_H$ 只需 $H$，不需未知的低高度计数常数。尾界本身也不需 RH；RH 用于上面将总质量识别为 $C_{\mathrm{Li}}$ 的等式。
+
+还可完全避开小数对数计算。若 $H=2^k$、整数 $k\ge2$，则 $H+3<2^{k+1}$、$\log2<1$，从而
+
+$$
+\mathcal R(2^k)<256\left(\frac{k+2}{2^k}
+                              +\frac{k+1}{2^{2k}}\right).
+$$
+
+例如，$H=2^{27}=134217728$ 时，右侧是 $7424/H+7168/H^2<7425/H<1/10001$；最后一个严格比较等价于整数不等式 $7425\cdot10001=74257425<134217728$。这是一项保守的数值尾证书。在前述临界线定位下，任意高度 $0<\tau\le100$、重数至少为 $2$ 的共轭零点对在下文的 $E$ 中贡献至少 $4/(1/4+\tau^2)>4/10001$，所以该高零点尾小于这一额外代价的四分之一。若 $F_H$ 为所有满足 $|\operatorname{Im}\rho|\le H$ 的互异非平凡零点，且含有这样的一对，则
+
+$$
+\begin{aligned}
+\sum_{\rho\in F_H}\frac{m_\rho^2}{|\rho|^2}
+ &=C_{\mathrm{Li}}-\mathcal R(H)
+ +\sum_{\rho\in F_H}\frac{m_\rho(m_\rho-1)}{|\rho|^2}\\
+ &>C_{\mathrm{Li}}+\frac3{10001}.
+\end{aligned}
+$$
+
+这里的完整有限集不等于已经认证完整的零点表；实际证书遗漏的低零点或被截断的解析重数仍须另计。所列尾界只估计线性重数质量；平方重数尾在下文另行控制，匹配的算术逼近上界仍未给出。上述积分与数值比较均为手工推导，未另经 Lean 核验。
 
 **所用文献下界。** J.-F. Burnol，*A lower bound in an approximation problem involving the zeros of the Riemann zeta function*，*Adv. Math.* **170**(1), 56–70, 2002，定理 1.3（[固定工作稿 math/0103058v2](https://arxiv.org/abs/math/0103058v2)，DOI [10.1006/aima.2001.2066](https://doi.org/10.1006/aima.2001.2066)）处理的是连续伸缩空间 $\mathcal B_a=\operatorname{span}_{\mathbb C}\{x\mapsto\{\theta/x\}:a\le\theta\le1\}$ 与距离 $D(a)=\operatorname{dist}(\chi,\mathcal B_a)$。因 $V_N\subseteq\mathcal B_{1/N}$，有 $d_N\ge D(1/N)$；将其非负下界平方并沿 $a=1/N$ 取极限下确界，得到
 
@@ -225,19 +525,222 @@ $$
 
 先令 $G$ 穷尽零点，第一项趋于有限数 $C_{\mathrm{Li}}$；再对 $F$ 取上确界，即得结论。各项非负且分母严格为正，所以 $E=0$ 恰好迫使所有 $m_\rho=1$。
 
-**试探序列与有限高度单重性（手工推论）。** 设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，且 $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。若某个实数 $\varepsilon\ge0$ 满足
+**平方重数尾与总缺陷的有限截断（手工推导）。** 同一重数约定还给出可计算的收敛速度。由 [@prop-appm-explicit-unit-zero-count]，对 $x\ge4$，窗口 $(x,x+1]$ 内的解析重数之和至多为 $128\log(x+3)$，无需 RH 或单重性。对任意实数 $H\ge4$，记
 
 $$
-\liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon,
+\begin{aligned}
+\mathcal E(H)&:=\sum_{|\operatorname{Im}\rho|>H}
+ \frac{m_\rho(m_\rho-1)}{|\rho|^2},\\
+\mathcal S_2(H)&:=\sum_{|\operatorname{Im}\rho|>H}
+ \frac{m_\rho^2}{|\rho|^2},\qquad \ell_H:=\log(H+3).
+\end{aligned}
 $$
 
-则 $C_{\mathrm{Li}}+E\le L\le\liminf_jU_j\log N_j$，从而 $E\le\varepsilon$。一枚重数为 $m$、高度为 $\tau>0$ 的零点与其不同的共轭零点具有相同重数，故
+在每个正虚部窗口 $(H+j,H+j+1]$ 内，令 $M_j$ 为重数之和。因重数非负，$\sum m_\rho^2\le M_j^2\le128^2\log^2(H+j+3)$；又有 $|\rho|^2>(H+j)^2$，共轭配对因而给出
 
 $$
-E\ge\frac{2m(m-1)}{1/4+\tau^2}.
+0\le\mathcal E(H)\le\mathcal S_2(H)
+\le32768\sum_{j=0}^\infty
+ \frac{\log^2(H+j+3)}{(H+j)^2}.
 $$
 
-因此，对 $T>0$，若 $\varepsilon<4/(1/4+T^2)$，则 $|\operatorname{Im}\rho|\le T$ 内每个非平凡零点都单重；若 $\varepsilon=0$，则所有非平凡零点都单重。常数 $4$ 包含一对共轭二重零点的两份贡献。此处需要一个无界尺寸序列的渐近控制，单个有限 $U_j$ 或任何有限张证书都不提供上述前提。反过来，零点全为单重只使 $E=0$，Burnol 下界本身不提供达到 $C_{\mathrm{Li}}$ 的上界。
+函数 $f_2(x)=\log^2(x+3)/x^2$ 在 $x\ge4$ 时为正且递减，因为
+$f_2'(x)=2\log(x+3)[x/(x+3)-\log(x+3)]/x^3<0$。对 $x\ge H$，还有 $\log(x+3)\le\ell_H+\log(x/H)$。用 $x=Hu$ 及 $\int_1^\infty u^{-2}(\log u)^r\,du=r!$（$r=0,1,2$；逐次分部积分），得到
+
+$$
+\begin{aligned}
+\int_H^\infty f_2(x)\,dx
+ &\le\frac{\ell_H^2+2\ell_H+2}{H},\\
+\mathcal S_2(H)\le W_H
+ &:=32768\left[\frac{\ell_H^2}{H^2}
+       +\frac{\ell_H^2+2\ell_H+2}{H}\right].
+\end{aligned}
+$$
+
+这里级数比较保留了 $f_2(H)$，所以首个完整窗口仍计入；恰好位于 $H$ 的零点只属于有限部分。$W_H=O(\log^2 H/H)\to0$，且这一尾界不依赖临界线定位。有限高度内只有有限多个互异零点，故总平方重数和与 $E$ 都是有限实数。在前述 RH 定位下，可据此将 Burnol–Li 分解写成收敛级数的等式 $\sum_{\rho\in\mathcal Z}m_\rho^2/|\rho|^2=C_{\mathrm{Li}}+E$。
+
+若 $E_H:=\sum_{|\operatorname{Im}\rho|\le H}m_\rho(m_\rho-1)/|\rho|^2$，则 $E_H\le E\le E_H+W_H$。例如，对整数 $k\ge2$，由 $\ell_{2^k}<k+1$ 得
+
+$$
+W_{2^k}<32768\left[
+ \frac{(k+1)^2}{2^{2k}}+\frac{(k+2)^2+1}{2^k}\right].
+$$
+
+取 $H=2^{40}$，右侧为 $1765/2^{25}+1681/2^{65}<1766/2^{25}<1/10001$；最后一步是整数比较 $1766\cdot10001=17661766<33554432$。这给出总缺陷的显式截断误差，但计算 $E_H$ 仍须认证有限高度内零点表的完整性与实际解析重数；遗漏低零点或少计重数的损失不能归入 $W_H$。即使该有限表全为单重，也只推出 $E\le W_H$，不排除更高处的重零点。上述尾界及收敛论证均为手工推导，未另经 Lean 核验；达到 $C_{\mathrm{Li}}$ 的距离上界仍是下面的开放条件。
+
+**不预设 RH 的定位—重数分解（手工推导）。** 现在暂不使用临界线定位，仍令 $\mathcal Z$ 包含整个临界带的互异非平凡零点及其实际解析重数。记两个收敛的正质量为
+
+$$
+S_1:=\sum_{\rho\in\mathcal Z}\frac{m_\rho}{|\rho|^2},
+\qquad
+S_2:=\sum_{\rho\in\mathcal Z}\frac{m_\rho^2}{|\rho|^2}.
+$$
+
+它们的收敛性由上面的无条件尾界保证，且 $E=S_2-S_1$。首个 Li 质量的无条件公式则是 [@prop-ch34-li-sagitta-frozen] 第 2、3 款给出的
+$C_{\mathrm{Li}}=\sum_\rho m_\rho/[\rho(1-\rho)]$；不能在未定位前逐项把 $\rho(1-\rho)$ 换成 $|\rho|^2$。反射后，两种线性质量的差恰好为非负的定位缺陷：
+
+$$
+\begin{aligned}
+D_{\mathrm{off}}
+ &:=\frac12\sum_{\rho\in\mathcal Z}
+ \frac{m_\rho(1-2\operatorname{Re}\rho)^2}
+ {|\rho|^2|1-\rho|^2},\\
+S_1-C_{\mathrm{Li}}&=D_{\mathrm{off}},\qquad
+S_2-C_{\mathrm{Li}}=E+D_{\mathrm{off}}\ge0.
+\end{aligned}
+$$
+
+**证明。** 写 $\rho=\beta+i\gamma$、$A=|\rho|^2$ 与 $B=|1-\rho|^2$。直接通分得到
+
+$$
+\begin{aligned}
+\operatorname{Re}\frac1{\rho(1-\rho)}
+ &=\frac{\beta(1-\beta)+\gamma^2}{AB}>0,\\
+\frac12\left(\frac1A+\frac1B\right)
+ -\operatorname{Re}\frac1{\rho(1-\rho)}
+ &=\frac{(1-2\beta)^2}{2AB}.
+\end{aligned}
+$$
+
+保持重数的反射 $\rho\mapsto1-\bar\rho$ 交换 $A,B$，因此 $\sum_\rho m_\rho/B=S_1$。Li 公式中的复级数由其冻结的 `HasSum` 绝对收敛；右侧非负级数又被 $\frac12\sum_\rho m_\rho(A^{-1}+B^{-1})=S_1$ 控制。故可求和取实部，得到 $S_1-C_{\mathrm{Li}}=D_{\mathrm{off}}$；再加上 $S_2-S_1=E$ 即得第二式。$\square$
+
+因此 $D_{\mathrm{off}}=0$ 当且仅当所有非平凡零点均在临界线上，而 $E=0$ 当且仅当它们均单重。精确取等 $S_2=C_{\mathrm{Li}}$ 当且仅当这两个条件同时成立；在正文已知的 RH 下，剩余差恰为 $E$。这分清了独立定位机制与定位之后的单重性问题，没有证明取等。
+
+该分解也保留有限证书。对任意 $H\ge4$，取包含全部 $|\operatorname{Im}\rho|\le H$ 零点、使用实际重数的完整有限集 $F_H$，令 $E_H,D_{\mathrm{off},H}$ 为相应截断。它及其补集均在反射下闭合，且上述 Li 实部核为正，故
+
+$$
+\begin{aligned}
+0&\le (S_2-C_{\mathrm{Li}})-(E_H+D_{\mathrm{off},H})\\
+ &=\sum_{\rho\notin F_H}\frac{m_\rho^2}{|\rho|^2}
+ -\sum_{\rho\notin F_H}m_\rho\operatorname{Re}\frac1{\rho(1-\rho)}
+ \le W_H.
+\end{aligned}
+$$
+
+所以同一 $W_H$ 无条件控制总缺陷，而不能只用有限表内没有重根或离线点就断言总缺陷为零。这里的代数、反射求和与截断比较均为手工推导，未另经 Lean 核验；也没有给出匹配的距离上界。
+
+**定位缺陷的更快尾界（手工推导）。** 总缺陷的两个分量不必使用同一截断精度。仍不预设 RH 或单重性，令
+
+$$
+\mathcal D_{\mathrm{off}}(H):=D_{\mathrm{off}}-D_{\mathrm{off},H}
+=\frac12\sum_{|\operatorname{Im}\rho|>H}
+ \frac{m_\rho(1-2\operatorname{Re}\rho)^2}
+ {|\rho|^2|1-\rho|^2}.
+$$
+
+对 $\rho=\beta+i\gamma$，临界带条件 $0<\beta<1$ 给出 $(1-2\beta)^2\le1$ 及 $|\rho|^2|1-\rho|^2\ge\gamma^4$。共轭配对的因子 $2$ 抵消定义中的 $1/2$，故由 [@prop-appm-explicit-unit-zero-count]，
+
+$$
+0\le\mathcal D_{\mathrm{off}}(H)
+\le128\sum_{j=0}^\infty
+ \frac{\log(H+j+3)}{(H+j)^4}\qquad(H\ge4).
+$$
+
+这里仍按解析重数线性求和，无须将每个窗口的总重数平方。函数 $f_4(x)=\log(x+3)/x^4$ 在 $x\ge4$ 为正且递减，因为 $f_4'(x)=[x/(x+3)-4\log(x+3)]/x^5<0$。沿用 $\ell_H=\log(H+3)$ 及 $\log(x+3)\le\ell_H+\log(x/H)$（$x\ge H$），保留首个窗口并积分得
+
+$$
+\begin{aligned}
+\int_H^\infty f_4(x)\,dx
+ &\le\frac1{H^3}\int_1^\infty
+       \frac{\ell_H+\log u}{u^4}\,du
+ =\frac{\ell_H/3+1/9}{H^3},\\
+\mathcal D_{\mathrm{off}}(H)\le Z_H
+ &:=128\left[\frac{\ell_H}{H^4}
+              +\frac{\ell_H/3+1/9}{H^3}\right]
+ =O\!\left(\frac{\log H}{H^3}\right).
+\end{aligned}
+$$
+
+所用积分 $\int_1^\infty u^{-4}\,du=1/3$ 与 $\int_1^\infty u^{-4}\log u\,du=1/9$ 分别由直接积分和一次分部积分得到。窗口仍为左开右闭的 $(H+j,H+j+1]$；高度恰为 $H$ 的零点只计入有限部分。取 $H=256=2^8$，由 $\ell_{256}<9$ 得到完全有理的证书
+
+$$
+\mathcal D_{\mathrm{off}}(256)\le Z_{256}
+<128\left[\frac9{2^{32}}+\frac{28}{9\cdot2^{24}}\right]
+=\frac{7249}{301989888}<\frac1{40000}.
+$$
+
+最后一步等价于整数比较 $7249\cdot40000=289960000<301989888$。因此 $D_{\mathrm{off},H}\le D_{\mathrm{off}}\le D_{\mathrm{off},H}+Z_H$，而重数分量仍由 $E_H\le E\le E_H+W_H$ 控制；后者的保守包络只按 $O(\log^2 H/H)$ 衰减。定位尾界较快，是因为缺陷核有两个平方模分母，并不说明单重性也得到同样的误差率。计算有限部分仍须认证零点表完整且重数准确；即使表内定位缺陷为零，也只能据此把总定位缺陷界为 $Z_H$。这项不预设 RH 的尾估计及有理比较均为手工推导，未另经 Lean 核验，不构成独立定位证明。
+
+**从总缺陷预算到有限高度约束（手工推导）。** 精确取等之外，一个小的正缺陷也有几何意义。仍不预设 RH，假设已独立认证全体零点的上界
+
+$$
+0\le\Delta:=S_2-C_{\mathrm{Li}}=E+D_{\mathrm{off}}
+\le\varepsilon,\qquad \varepsilon\ge0.
+$$
+
+固定 $T>0$。非平凡 ζ 零点不为实数：对 $0<s<1$，交错级数 $\eta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}>0$（将相邻奇偶项配对），而 $\eta(s)=(1-2^{1-s})\zeta(s)$。对任意 $|\operatorname{Im}\rho|\le T$ 的零点，可在它与保持高度、重数的反射 $1-\bar\rho$ 之间选取实部不超过 $1/2$ 的一个，再保留它的不同共轭点。这两项的平方模均至多为 $T^2+1/4$，故其重数 $m$ 满足
+
+$$
+\begin{aligned}
+\Delta&\ge E\ge\frac{2m(m-1)}{T^2+1/4},\\
+m&\le\frac{1+\sqrt{1+2\varepsilon(T^2+1/4)}}2.
+\end{aligned}
+$$
+
+因此 $\varepsilon<4/(T^2+1/4)$ 排除该高度内的所有重零点。这个阈值无需先把零点放上临界线；反射用来选择较小的分母，共轭用来保证两枚不同零点，不能把二者的作用混为一谈。
+
+定位预算则要保留完整四点轨道。设 $\rho=\beta+i\gamma$ 离开临界线，重数为 $m$，并写 $x=\beta-1/2$、$u=\gamma^2>0$、$A=|\rho|^2$、$B=|1-\rho|^2$。四个不同零点 $\rho,\bar\rho,1-\rho,1-\bar\rho$ 的总贡献给出
+
+$$
+\begin{aligned}
+\Delta&\ge2m(m-1)\left(\frac1A+\frac1B\right)
+       +\frac{8mx^2}{AB},\\
+AB&=P(u,x^2),\\
+P(u,y)&:=(u+1/4+y)^2-y>0
+ \quad(0\le y<1/4).
+\end{aligned}
+$$
+
+这里 $D_{\mathrm{off}}$ 定义中的 $1/2$ 已经计入；丢掉非负的重数项仍保留定位代价。分母为正也可直接由 $P(u,y)=(u+1/4-y)^2+4uy>0$ 看出。对 $0\le z\le y<1/4$ 与 $0<u\le v$，通分所需的两个恒等式是
+
+$$
+\begin{aligned}
+yP(u,z)-zP(u,y)
+ &=(y-z)\bigl[(u+1/4)^2-yz\bigr]\ge0,\\
+P(v,z)-P(u,z)&=(v-u)(v+u+1/2+2z)\ge0.
+\end{aligned}
+$$
+
+因而 $y/P(u,y)$ 随 $y$ 递增、随 $u$ 递减。给定 $0<\delta<1/2$，一枚满足 $|x|\ge\delta$、$|\gamma|\le T$ 的零点必有
+
+$$
+\begin{aligned}
+\Delta&\ge m Q(\delta,T)\ge Q(\delta,T),\\
+Q(\delta,T)&:=\frac{8\delta^2}
+ {(T^2+1/4+\delta^2)^2-\delta^2}.
+\end{aligned}
+$$
+
+故 $\varepsilon<Q(\delta,T)$ 保证该高度内所有零点均满足 $|\operatorname{Re}\rho-1/2|<\delta$。上述严格阈值保留了边界：在抽象的带重数对称点组中，高度 $T$ 处的一对临界线二重点达到单重性阈值，高度 $T$、偏移 $\delta$ 的一个单重四点轨道达到定位阈值；这不是关于 ζ 实际存在这些零点的断言。因此仅凭这个预算不能允许预算在阈值处取等。固定 $\delta$ 时，两个阈值分别渐近于 $4/T^2$ 与 $8\delta^2/T^4$。同一总缺陷精度能检测重数，却可能还不足以给出所需的定位精度。
+
+这些均是上述分解的手工推论，未另经 Lean 核验。它们没有提供 $\Delta\le\varepsilon$；计算有限部分时仍须使用完整零点表、实际解析重数和覆盖余下零点的尾界。任意截取而不在反射与共轭下闭合的点组，不能冒充这里的完整轨道。
+
+**试探序列先定位，再限制重数（手工推论）。** 本段不以外部 RH 为前提。设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，且 $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。若某个实数 $\varepsilon\ge0$ 满足
+
+$$
+A:=\liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon<\infty,
+$$
+
+则所有非平凡零点均在临界线上，且 $E\le\varepsilon$。两步使用同一试探序列，但读取的信息不同。
+
+先只用 $A<\infty$。若有右半带零点 $\rho$，[@prop-ch34-nyman-beurling-frozen-facts] 第 4 款给出与 $N$ 无关的正数 $\kappa_\rho=r_\rho^2(1-r_\rho^2)>0$，其中 $r_\rho=|1-1/\rho|$，使
+
+$$
+U_j\log N_j\ge d_{N_j}^2\log N_j
+\ge\kappa_\rho\log N_j\longrightarrow+\infty.
+$$
+
+这与有限的极限下确界矛盾；左半带零点又会经 $\rho\mapsto1-\bar\rho$ 产生右半带零点，故得到 RH 定位。这里没有把有限 $\liminf$ 换成整列有界，也不要求所有 $U_j$ 都趋零。随后才用 Burnol 文献下界：定位使其临界线零点和包含全体零点，因此
+
+$$
+C_{\mathrm{Li}}+E\le L
+\le\liminf_{j\to\infty}d_{N_j}^2\log N_j
+\le A\le C_{\mathrm{Li}}+\varepsilon.
+$$
+
+$L$ 不超过所选尺寸上的极限下确界，因为 $N_j\to\infty$；不要求这些整数严格递增。定位后 $\Delta=E\le\varepsilon$，所以上面的重数预算适用。
+
+因此，对 $T>0$，若 $\varepsilon<4/(1/4+T^2)$，则 $|\operatorname{Im}\rho|\le T$ 内每个非平凡零点都单重；若 $\varepsilon=0$，则同时得到 RH 与全局单重性。常数 $4$ 包含一对共轭二重零点的两份贡献。若 $v_j=\sum_{k\le N_j}a_{j,k}\rho_k$，则 $x>1$ 上的误差 $|\sum_{k\le N_j}a_{j,k}/k|^2$ 必须计入 $U_j$，复系数也一样。此处需要尺寸趋于无穷时的渐近控制，单个有限 $U_j$ 或任何有限张证书都不提供上述前提。反过来，RH 与单重性只使 $S_2=C_{\mathrm{Li}}$，Burnol 下界本身不提供达到该值的试探上界。上述组合仍是手工推论，未另经 Lean 核验；[@prob-appm-nyman-first-li-subsequence-rate] 中的构造仍未给出。
 :::
 
 ::: {.remark #rem-appm-li-tail-surplus title="遗漏 Li 尾项与有限尺度射流盈余（手工推导）"}
@@ -302,7 +805,7 @@ $$
 :::
 
 ::: {.problem #prob-appm-nyman-first-li-subsequence-rate title="达到第一 Li 质量的试探子序列"}
-在不预设 $\zeta'(\rho)\ne0$ 或以此为前提的负导数矩估计的条件下，构造 $N_j\to\infty$、$v_j\in V_{N_j}$ 及全空间误差上界 $U_j$，使 $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$。这已足以由 [@rem-appm-burnol-li-multiplicity-penalty] 推出单零点猜想，却弱于证明全部尺寸上的精确渐近律 $d_N^2\sim C_{\mathrm{Li}}/\log N$；本书没有给出这一构造。
+在不调用外部 RH、也不预设 $\zeta'(\rho)\ne0$ 或以此为前提的负导数矩估计的条件下，构造 $N_j\to\infty$、$v_j\in V_{N_j}$ 及全空间误差上界 $U_j$，使 $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$。这已足以由 [@rem-appm-burnol-li-multiplicity-penalty] 同时推出 RH 定位与单零点猜想，却弱于证明全部尺寸上的精确渐近律 $d_N^2\sim C_{\mathrm{Li}}/\log N$；本书没有给出这一构造。
 :::
 
 其余窗口与谱扰动的技术证明按所处理的算术对象组织：

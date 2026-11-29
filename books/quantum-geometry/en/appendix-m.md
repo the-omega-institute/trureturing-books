@@ -4,6 +4,76 @@ In [Section 31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md), we traced t
 
 Finite approximation errors provide another kind of window: they restrict the rectangles in which hypothetical zeros could lie. The [annulus certificate in §31.3](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md#rem-ch34-nyman-beurling-remainder) is most transparent in the Cayley disk. We first turn a trial function's integral into a finite rational certificate, then translate the error threshold back to real part and height, distinguishing endpoints inside the rectangle from limits on its open boundary.
 
+::: {.remark #rem-appm-nyman-zero-tail-rate title="Zero-Tail Balancing and Preservation of the First-Li Rate (Manual derivation)"}
+The upper tail can be removed exactly, but convergence to zero and a sharp rate require separate checks. Use the notation of [@prop-ch34-nyman-beurling-frozen-facts]. For $N\ge1$ and real coefficients $c=(c_1,\ldots,c_N)$, put
+
+$$
+\begin{aligned}
+v_c&=\sum_{k=1}^Nc_k\rho_k,& R(c)&=\|\chi-v_c\|_{L^2(0,\infty)}^2,\\
+S(c)&=\sum_{k=1}^N\frac{c_k}{k},&
+b_1&=c_1-S(c),\qquad b_k=c_k\quad(2\le k\le N).
+\end{aligned}
+$$
+
+Then $\sum_kb_k/k=0$, and $v_b=v_c-S(c)\rho_1$ remains in the same $V_N$. Write $r_1=\rho_1|_{(0,1)}$, $a=\|r_1\|_2\le1$ and $u=(\chi-v_c)|_{(0,1)}$. Since $v_c(x)=S(c)/x$ for $x>1$, the exact splitting and balancing estimates are
+
+$$
+\begin{aligned}
+R(c)&=\|u\|_2^2+|S(c)|^2,\\
+R(b)&=\|u+S(c)r_1\|_2^2
+\le(1+a^2)R(c)\le2R(c),\\
+\left|\sqrt{R(b)}-\sqrt{R(c)}\right|
+&\le\sqrt{1+a^2}\,|S(c)|\le\sqrt2\,|S(c)|.
+\end{aligned}
+$$
+
+The first identity uses $\int_1^\infty x^{-2}dx=1$. For the second, apply the triangle inequality and then Cauchy–Schwarz to $(\|u\|_2,|S(c)|)$ and $(1,a)$. The third uses the reverse triangle inequality on the full half-line and $\|\rho_1\|_2^2=1+a^2$. These are **manual derivations, not separately checked in Lean**. The same balancing mechanism is implemented upstream as `finite_error_split` and `centered_approximation` in [NymanTailCentering](https://github.com/the-omega-institute/trureturing/blob/01dfcc3a5664a780272215e8d52097c685ecbb0b/D5/S3/Observer/Hilbert/NymanTailCentering.lean); that source link does not replace a frozen declaration in this book. For $N=0$, take both vectors as empty sums: $S=0$, $R=1$, and the estimates still hold.
+
+Thus any full-space trial errors tending to zero still tend to zero after balancing. To preserve the first Li constant, a sufficient additional condition on the same real trial sequence is
+
+$$
+N_j\ge2,\qquad N_j\longrightarrow\infty,\qquad
+\sqrt{\log N_j}\,|S(c^{(j)})|\longrightarrow0.
+$$
+
+Multiply the preceding square-root estimate by $\sqrt{\log N_j}$. The two nonnegative scaled error roots differ by a quantity tending to zero, so their squares have the same lower limit, including $+\infty$:
+
+$$
+\liminf_j R(b^{(j)})\log N_j
+=\liminf_j R(c^{(j)})\log N_j.
+$$
+
+This needs the tail-moment condition, without requiring the entire scaled-error sequence to be bounded. The splitting alone gives only $|S(c)|^2\le R(c)$; even bounded scaled errors yield only $|S(c)|\sqrt{\log N}=O(1)$ from this estimate, rather than the required convergence to zero.
+
+**Rational rounding with exact balance.** Balanced real coefficients can still be approximated by rational coefficients while keeping the tail moment exactly zero. Given a balanced real vector $b$ and positive rational tolerance $\eta$, choose rational $B\ge\max\{1,\sqrt{R(b)}\}$ and set $\tau=\min\{1,\eta/[2(2B+1)]\}$. For $N\ge2$, round only the free coordinates $k\ge2$, then define
+
+$$
+\sum_{k=2}^N|q_k-b_k|\le\frac\tau2,\qquad
+q_1=-\sum_{k=2}^N\frac{q_k}{k}.
+$$
+
+Density of the rationals supplies such a $q$. The synthesized difference is $\sum_{k=2}^N(q_k-b_k)(\rho_k-\rho_1/k)$ and has zero upper tail. Each basis function has norm at most $1$ on $(0,1)$, so
+
+$$
+\|v_q-v_b\|_2\le\frac32\sum_{k=2}^N|q_k-b_k|\le\tau,
+\qquad |R(q)-R(b)|\le2B\tau+\tau^2\le\frac\eta2.
+$$
+
+For $N=1$, balance forces $b_1=0$, so take $q_1=0$; for $N=0$, take the empty vector. Now compute $C,A_j$ for this $q$ as in [@rem-appm-nyman-breakpoint-certificate], and choose an integer $M\ge\max\{1,2C^2/\eta\}$. Since $S(q)=0$, that breakpoint certificate reduces exactly to
+
+$$
+\begin{aligned}
+U_M^{\mathrm{bal}}(q)&=\frac{C^2}{M}
+ +\sum_{j=1}^{M-1}\frac{A_j^2}{j(j+1)},\\
+d_N^2&\le R(q)\le U_M^{\mathrm{bal}}(q),\\
+0&\le U_M^{\mathrm{bal}}(q)-R(q)\le\frac{C^2}{M},\qquad
+|U_M^{\mathrm{bal}}(q)-R(b)|\le\eta.
+\end{aligned}
+$$
+
+The finite certificate contains only rational numbers and needs no logarithm intervals. For a sequence satisfying the tail-moment condition above, take $\eta_j=1/N_j$. This gives balanced rational certificates $U_j=U_{M_j}^{\mathrm{bal}}(q^{(j)})$ in the same dimensions, with $\liminf_jU_j\log N_j$ equal to the original trial sequence's scaled-error lower limit. This conditionally preserves a rate; it does not construct trials attaining $C_{\mathrm{Li}}$. The sharp trial sequence required by [@prob-appm-nyman-first-li-subsequence-rate] and control of its tail moment are still missing, and simplicity remains open.
+:::
+
 ::: {.remark #rem-appm-nyman-breakpoint-certificate title="Nyman Trial-Error Certificates at Reciprocal Breakpoints (Manual derivation)"}
 Use $\chi,\rho_k,V_N,d_N$ from [@prop-ch34-nyman-beurling-frozen-facts]. Fix an integer $N\ge0$, rational coefficients $q_1,\dots,q_N$ and a cutoff integer $M\ge1$, and put
 
@@ -68,9 +138,177 @@ H_{j,p}&=L_{j,p}+\frac{2r_j^{2p+1}}{(2p+1)(1-r_j^2)}.
 $$
 
 Integrating the geometric series gives $\log\frac{j+1}{j}=2\sum_{n\ge0}r_j^{2n+1}/(2n+1)$. Its tail is positive; replacing the denominators by $2p+1$ and summing the resulting geometric series gives the bounds above. Here $0<r_j\le1/3$, so the interval width tends to zero as $p\to\infty$. As a boundary check, $q=0$ gives $S=0$, $C=A_j=1$, and telescoping gives $U_M=1/M+\sum_{j<M}1/(j(j+1))=1=R(0)$, including the cases $N=0$ or $M=1$.
+
+**Rational certificates preserve analytic trial rates (manual derivation).** Accuracy for a fixed rational vector does not yet handle trials that change with $N$: coefficient rounding must share the same squared-error budget. Extend the definition of $R(c)$ above to real coefficients $c\in\mathbb R^N$. For every $N\ge1$, such $c$, and positive rational tolerance $\eta$, there are a rational vector $q$ and finite integers $M,p$ such that the certificate using the above $L_{j,p},H_{j,p}$ satisfies
+
+$$
+d_N^2\le R(q)\le U_M(q),\qquad
+|U_M(q)-R(c)|\le\eta.
+$$
+
+First control rounding on the full half-line. Substitute $u=kx$, then use $\rho_1<1$ on $(0,1)$ and $\rho_1=1/x$ on $(1,\infty)$ to obtain
+
+$$
+\|\rho_k\|_2^2=\frac{\|\rho_1\|_2^2}{k}\le\frac2k,
+\qquad
+\left\|\sum_{k=1}^N(q_k-c_k)\rho_k\right\|_2
+\le\sum_{k=1}^N|q_k-c_k|\sqrt{\frac2k}
+\le2\sum_{k=1}^N|q_k-c_k|.
+$$
+
+Choose a rational $B\ge\max\{1,\sqrt{R(c)}\}$ and put
+
+$$
+\tau=\min\left\{1,\frac{\eta}{2(2B+1)}\right\},
+\qquad |q_k-c_k|\le\frac{\tau}{2N}.
+$$
+
+Density of the rationals supplies such a $q$. The norm of the residual difference is at most $\tau$, so expanding their squared norms gives
+
+$$
+|R(q)-R(c)|\le2B\tau+\tau^2
+\le(2B+1)\tau\le\frac\eta2.
+$$
+
+Now compute $C,S,A_j$ from this $q$ and choose an integer $M\ge\max\{1,4C^2/\eta\}$. Set $T_M=\sum_{j=1}^{M-1}|A_jS|$ and choose an integer $p\ge0$ with $9^p\ge6(1+T_M)/\eta$. Since $r_j\le1/3$, every logarithm interval has width
+
+$$
+H_{j,p}-L_{j,p}
+\le\frac{3}{4(2p+1)9^p}\le\frac{3}{4\cdot9^p}.
+$$
+
+The preceding integral remainder estimate therefore gives
+
+$$
+0\le U_M(q)-R(q)
+\le\frac{C^2}{M}+\frac{3T_M}{2\cdot9^p}
+\le\frac\eta2.
+$$
+
+Combining the two estimates yields $-\eta/2\le U_M(q)-R(c)\le\eta$, proving the claimed approximation; the upper-tail term $S^2$ is retained throughout. If the original coefficients are complex, taking real parts can only reduce the error: the target and basis functions are real, so $R(c)=R(\operatorname{Re}c)+\|\sum_k\operatorname{Im}(c_k)\rho_k\|_2^2$. Thus restricting to real coefficients loses no attainable upper-bound rate.
+
+In particular, for any real trial sequence with $N_j\to\infty$ and $N_j\ge2$, choose positive rational $\eta_j$ with $\eta_j\log N_j\to0$ (for example, $\eta_j=1/N_j$). The construction gives finite rational certificates $U_j$ in the same dimensions, with
+
+$$
+\liminf_{j\to\infty}U_j\log N_j
+=\liminf_{j\to\infty}R(c^{(j)})\log N_j.
+$$
+
+For fixed $N$, taking the infimum over all rational $q$ and finite $M,p$ likewise gives $\inf U_M(q)=d_N^2$: one direction follows from the certificate bound; for the other, first choose a real trial approaching the distance and then let $\eta\downarrow0$. Rational certification therefore preserves an assumed sharp rate. The trial sequence attaining the first Li mass required by [@prob-appm-nyman-first-li-subsequence-rate] and control of its computational cost remain to be established.
 :::
 
-This integral certificate supplies the $U$ needed by the rectangle criterion below: once the finite rational computation of $U_M(q)$ meets the relevant threshold, it excludes that region. The certificate alone does not guarantee that any specified $q,M$ meets the threshold.
+When the tail moment $S=0$, the upper-tail term and every logarithmic term in this integral certificate vanish together. To decide whether this constraint preserves the sharp rate required by the first Li mass, we need the actual cost at the optimal approximant.
+
+::: {.remark #rem-appm-nyman-balanced-rank-one title="The Exact Rank-One Correction for Zero-Tail Nyman Distance (Manual derivation)"}
+Use the functions and distances of [@prop-ch34-nyman-beurling-frozen-facts], assuming neither RH nor simplicity throughout this calculation. Work below in the real space $H=L^2((0,\infty),\mathbb R)$: the target and basis functions are real, so imaginary coefficients only increase the squared error, and the real span has the same distance as the original complex span. Define the unit tail vector
+
+$$
+t(x)=\begin{cases}0,&0<x<1,\\x^{-1},&x>1.\end{cases}
+\qquad \|t\|_2^2=1,\qquad \langle\chi,t\rangle=0.
+$$
+
+Endpoint values do not affect the $L^2$ classes. Let $P_N$ be the orthogonal projection onto the real Nyman span, and put
+
+$$
+\begin{aligned}
+p_N&=P_N\chi,&u_N&=P_Nt,\\
+\alpha_N&=\|u_N\|_2^2,&\mu_N&=\langle p_N,t\rangle,\\
+W_N&=\{v\in V_N:\langle v,t\rangle=0\},&
+\widetilde d_N&=\operatorname{dist}(\chi,W_N).
+\end{aligned}
+$$
+
+Here $V_N$ denotes the corresponding real span. Since $\rho_k(x)=1/(kx)$ for $x>1$, every $v=\sum_{k\le N}c_k\rho_k$ satisfies $\langle v,t\rangle=\sum_{k\le N}c_k/k$; thus $W_N$ consists exactly of trials with identically zero upper tail. For every $N\ge1$, the exact formulas are
+
+$$
+\begin{aligned}
+P_{W_N}\chi&=p_N-\frac{\mu_N}{\alpha_N}u_N,\\
+\widetilde d_N^2&=d_N^2+\frac{|\mu_N|^2}{\alpha_N},
+\qquad \frac12\le\alpha_N\le1.
+\end{aligned}
+$$
+
+These are **manual derivations, not separately checked in Lean**; the existing frozen projection formula does not automatically give this constrained correction Lean evidence.
+
+**Proof.** For $v\in V_N$, the projection property gives $\langle v,t\rangle=\langle v,u_N\rangle$. Hence $W_N$ is the hyperplane inside $V_N$ perpendicular to $u_N$, and $\langle p_N,u_N\rangle=\mu_N$. To exclude a zero denominator, use $\rho_1\in V_N$, $\langle\rho_1,t\rangle=1$, and
+
+$$
+1=|\langle\rho_1,u_N\rangle|^2
+\le\|\rho_1\|_2^2\alpha_N\le2\alpha_N.
+$$
+
+The last step integrates $0\le\rho_1<1$ on $(0,1)$ and $\rho_1=1/x$ on $(1,\infty)$; contractivity of projection also gives $\alpha_N\le1$. Therefore $p_N-(\mu_N/\alpha_N)u_N\in W_N$, with its difference from $p_N$ perpendicular to $W_N$, while $\chi-p_N$ is perpendicular to all of $V_N$. The two orthogonal decompositions give the stated projection and squared distance. $\square$
+
+This correction acts on the actual function space, independently of uniqueness of coefficient representations. It is also computable from the Gram matrix already introduced. Let $a_N=(1,1/2,\ldots,1/N)^{\top}$, $c_N=(\langle\rho_k,\chi\rangle)_{k\le N}$, and let $G_N^+$ be the Moore–Penrose inverse of the actual real Gram matrix. The projection formula in item 3 of [@prop-ch34-nyman-beurling-frozen-facts] gives $P_N=T_NG_N^+T_N^*$ for the finite synthesis operator $T_Nz=\sum_kz_k\rho_k$. Consequently
+
+$$
+\begin{aligned}
+\alpha_N&=a_N^{\top}G_N^+a_N,&
+\mu_N&=a_N^{\top}G_N^+c_N,\\
+\widetilde d_N^2
+ &=1-c_N^{\top}G_N^+c_N
+   +\frac{|a_N^{\top}G_N^+c_N|^2}{a_N^{\top}G_N^+a_N},\\
+z_N^{\mathrm{bal}}
+ &=G_N^+c_N-\frac{a_N^{\top}G_N^+c_N}{a_N^{\top}G_N^+a_N}G_N^+a_N,\\
+a_N^{\top}z_N^{\mathrm{bal}}&=0,&
+T_Nz_N^{\mathrm{bal}}&=P_{W_N}\chi.
+\end{aligned}
+$$
+
+Here $T_N^*t=a_N$ and $T_N^*\chi=c_N$; substituting into $\alpha_N=\langle t,P_Nt\rangle$ and $\mu_N=\langle t,P_N\chi\rangle$ gives the first two identities. No Gram invertibility is required; when available, $G_N^{-1}$ may replace $G_N^+$. This is a manual consequence of the frozen unconstrained projection formula.
+
+**Why optimal balancing preserves a sharp rate.** Orthogonal decomposition first gives
+
+$$
+\begin{aligned}
+\langle\chi-p_N,t-u_N\rangle&=-\mu_N,&
+\|t-u_N\|_2^2&=1-\alpha_N,\\
+|\mu_N|^2&\le d_N^2(1-\alpha_N),&
+d_N^2\le\widetilde d_N^2&\le\frac{d_N^2}{\alpha_N}\le2d_N^2.
+\end{aligned}
+$$
+
+Expand the inner product using $\chi\perp t$ and the two projection identities, then apply Cauchy–Schwarz. Thus balancing preserves convergence of the distances to zero. For $N_j\ge2$ with $N_j\to\infty$, the exact increment and denominator bounds further give
+
+$$
+\begin{aligned}
+(\widetilde d_{N_j}^2-d_{N_j}^2)\log N_j\longrightarrow0
+\quad\Longleftrightarrow\quad
+\sqrt{\log N_j}\,|a_{N_j}^{\top}G_{N_j}^+c_{N_j}|\longrightarrow0.
+\end{aligned}
+$$
+
+This condition suffices for the two scaled squared distances to have the same $\liminf$, including an infinite value. The equivalence concerns a vanishing difference along the same sequence; equality of lower limits alone is not claimed to require it. The key point is that preserving a finite sharp lower limit with optimal projections does not require this moment estimate as a separate analytic hypothesis.
+
+Indeed, let $\mathcal V=\overline{\bigcup_NV_N}$. Nestedness gives $\alpha_N\uparrow\alpha_\infty\in[1/2,1]$ and $\|u_m-u_n\|_2^2=\alpha_m-\alpha_n$ for $m\ge n$. Hence $u_N$ converges in $H$ to some $u_\infty\in\mathcal V$; the vector $t-u_\infty$ is perpendicular to every $V_N$, so $u_\infty=P_{\mathcal V}t$ and $\|u_\infty-u_N\|_2^2=\alpha_\infty-\alpha_N$.
+
+If $d_N\to0$, then $p_N\to\chi$, so $\chi\in\mathcal V$ and $\langle\chi,u_\infty\rangle=\langle\chi,t\rangle=0$. Since $u_\infty-u_N\perp V_N$, we obtain
+
+$$
+\begin{aligned}
+\mu_N&=-\langle\chi-p_N,u_\infty-u_N\rangle,\\
+|\mu_N|^2&\le d_N^2(\alpha_\infty-\alpha_N),\\
+d_N^2\le\widetilde d_N^2
+ &\le\frac{\alpha_\infty}{\alpha_N}d_N^2,
+\qquad \frac{\alpha_\infty}{\alpha_N}\longrightarrow1.
+\end{aligned}
+$$
+
+No assumption $\alpha_\infty=1$ is needed. Thus, when the optimal distance tends to zero, the zero-tail constraint preserves its leading asymptotic term. For any $N_j\ge2$ with $N_j\to\infty$, we in fact have the unconditional extended-real identity
+
+$$
+\liminf_j\widetilde d_{N_j}^2\log N_j
+=\liminf_jd_{N_j}^2\log N_j.
+$$
+
+If the right side is infinite, use $\widetilde d_N\ge d_N$. If it is finite, first take a subsequence realizing that finite lower limit. Then $d_{N_j}\to0$, and monotonicity of $d_N$ forces $d_N\to0$ along the full sequence. The asymptotic factor above now bounds the two lower limits by the same value. This argument does not invoke external RH.
+
+Consequently, given any full-space trial sequence $v_j\in V_{N_j}$ with a finite scaled-error lower limit, first replacing it by $p_{N_j}$ and then by $P_{W_{N_j}}\chi$ gives a balanced trial rate no larger than the original lower limit. This does not assert that directly balancing the original trial function preserves its sharp constant. Zero-tail coefficients can also be approximated by rationals within the constraint: round the coefficients for $k\ge2$, then set $q_1=-\sum_{k=2}^Nq_k/k$. Continuity of finite synthesis makes the error overhead arbitrarily small. Choosing overhead $o(1/\log N_j)$ and then using the preceding breakpoint certificate with $S=0$ preserves this upper bound without logarithm intervals. No effective computational complexity bound is supplied, nor is the original sharp trial rate in [@prob-appm-nyman-first-li-subsequence-rate] constructed or simplicity of zeros proved. These asymptotic comparisons are also manual derivations, not separately checked in Lean.
+
+At the boundary $N=0$, both spans are $\{0\}$, so $d_0=\widetilde d_0=1$ and the denominator formula is not used. For $N=1$, the tail-moment constraint forces the sole coefficient to vanish, so $W_1=\{0\}$ and $\widetilde d_1^2=1$, in agreement with the correction formula.
+:::
+
+With or without the zero-tail constraint, the integral certificate supplies the $U$ needed by the rectangle criterion below: once the finite rational computation of $U_M(q)$ meets the relevant threshold, it excludes that region. The certificate alone does not guarantee that any specified $q,M$ meets the threshold.
 
 ::: {.remark #rem-appm-nyman-rectangle-infimum title="Nyman Rectangle Thresholds for Any Positive Lower Height (Manual derivation)"}
 Put $b=\tfrac12+\delta$, where $0<\delta<\tfrac12$, and let $0<h\le T$. On the geometric region
@@ -191,14 +429,76 @@ Item 4 of [@prop-ch34-nyman-beurling-frozen-facts] therefore excludes zeros with
 
 Finite error certificates constrain the locations of zeros. As the dimension tends to infinity, the leading error rate also constrains the multiplicity at each location. This connects Nyman approximation and Li mass to the simplicity problem that remains open after RH.
 
+To compare a finite zero family with the total mass, first record a counting bound that retains analytic multiplicities and requires no RH assumption.
+
+::: {.proposition #prop-appm-explicit-unit-zero-count title="An Explicit Zero Count in a Unit Ordinate Window" lean="D5/S3/Weil/ZeroData/ExplicitLargeHeightZeroCount.zetaZeroConfig_large_count_explicit"}
+Let $N_\zeta(a,b)$ be the sum of analytic multiplicities of all nontrivial $\zeta$ zeros with $a<\operatorname{Im}\rho\le b$. For every real $t$ with $4\le|t|$,
+
+$$
+N_\zeta(t,t+1)\le128\log(|t|+3).
+$$
+:::
+
+::: proof
+A Jensen disk estimate first bounds the multiplicity sum in the same window with $\operatorname{Re}\rho\ge1/2$ by $64\log(|t|+3)$. The reflection $\rho\mapsto1-\bar\rho$, preserving ordinate and multiplicity, then covers the whole critical strip. The window is open on the left and closed on the right; the coefficient $128$ requires no simplicity assumption. The full proof is checked by the Lean kernel.
+:::
+
 ::: {.remark #rem-appm-burnol-li-multiplicity-penalty title="The Burnol–Li Multiple-Zero Penalty and Subsequence Rates (Literature and manual derivation)"}
-Use the full-space distance $d_N$ from [@prop-ch34-nyman-beurling-frozen-facts]. We use the externally verified RH ([@conj-riemann-hypothesis]). Let $\mathcal Z$ be the set of distinct nontrivial zeros, including both signs of the imaginary part, and let $m_\rho\ge1$ be the analytic multiplicity. The frozen mass identity in items 2–3 of [@prop-ch34-li-sagitta-frozen], together with $\rho(1-\rho)=|\rho|^2$, gives the manual consequence
+Use the full-space distance $d_N$ from [@prop-ch34-nyman-beurling-frozen-facts]. First use the externally verified RH ([@conj-riemann-hypothesis]). Let $\mathcal Z$ be the set of distinct nontrivial zeros, including both signs of the imaginary part, and let $m_\rho\ge1$ be the analytic multiplicity. The frozen mass identity in items 2–3 of [@prop-ch34-li-sagitta-frozen], together with $\rho(1-\rho)=|\rho|^2$, gives the manual consequence
 
 $$
 C_{\mathrm{Li}}:=2\lambda_1
 =2+\gamma_{\mathrm{EM}}-\log(4\pi)
 =\sum_{\rho\in\mathcal Z}\frac{m_\rho}{|\rho|^2}.
 $$
+
+**A numerical Li tail from unit windows (manual derivation).** For any real $H\ge4$, define
+
+$$
+\mathcal R(H):=\sum_{|\operatorname{Im}\rho|>H}\frac{m_\rho}{|\rho|^2}.
+$$
+
+The positive-ordinate windows $(H+j,H+j+1]$, $j=0,1,\ldots$, partition $(H,\infty)$ without omissions or overlaps. By [@prop-appm-explicit-unit-zero-count], each contains total multiplicity at most $128\log(H+j+3)$. In that window $|\rho|^2\ge(\operatorname{Im}\rho)^2>(H+j)^2$, and conjugate pairing supplies a further factor $2$, so
+
+$$
+\mathcal R(H)\le256\sum_{j=0}^\infty
+ \frac{\log(H+j+3)}{(H+j)^2}.
+$$
+
+Set $f(x)=\log(x+3)/x^2$. For $x\ge4$, we have $f(x)>0$ and $f'(x)=[x/(x+3)-2\log(x+3)]/x^3<0$. Hence the series is at most $f(H)+\int_H^\infty f(x)\,dx$. Integration by parts gives
+
+$$
+\begin{aligned}
+\int_H^\infty f(x)\,dx
+ &=\frac{\log(H+3)}H+\frac13\log\left(1+\frac3H\right),\\
+\mathcal R(H)\le V_H
+ &:=256\left[\frac{(H+1)\log(H+3)}{H^2}
+       +\frac13\log\left(1+\frac3H\right)\right]\\
+ &\le\frac{256}H\left[\left(1+\frac1H\right)\log(H+3)+1\right].
+\end{aligned}
+$$
+
+The last step uses $\log(1+u)\le u$. The entire $j=0$ window is retained: zeros exactly at $H$ belong to the finite part, and zeros at $H+j+1$ occur in that window only. The bound $V_H$ needs only $H$, with no unknown low-height counting constant. The tail bound itself also requires no RH assumption; RH enters the identification of the total mass with $C_{\mathrm{Li}}$ above.
+
+Decimal logarithm calculations can also be avoided. If $H=2^k$ for an integer $k\ge2$, then $H+3<2^{k+1}$ and $\log2<1$, whence
+
+$$
+\mathcal R(2^k)<256\left(\frac{k+2}{2^k}
+                              +\frac{k+1}{2^{2k}}\right).
+$$
+
+For example, at $H=2^{27}=134217728$ the right-hand side is $7424/H+7168/H^2<7425/H<1/10001$. The final strict comparison is the integer inequality $7425\cdot10001=74257425<134217728$. This is a conservative numerical tail certificate. Under the critical-line localization used above, a conjugate pair of zeros of multiplicity at least $2$ at any height $0<\tau\le100$ contributes at least $4/(1/4+\tau^2)>4/10001$ to $E$ below, so the high-zero tail is smaller than one quarter of that extra cost. If $F_H$ denotes all distinct nontrivial zeros with $|\operatorname{Im}\rho|\le H$ and contains such a pair, then
+
+$$
+\begin{aligned}
+\sum_{\rho\in F_H}\frac{m_\rho^2}{|\rho|^2}
+ &=C_{\mathrm{Li}}-\mathcal R(H)
+ +\sum_{\rho\in F_H}\frac{m_\rho(m_\rho-1)}{|\rho|^2}\\
+ &>C_{\mathrm{Li}}+\frac3{10001}.
+\end{aligned}
+$$
+
+This complete mathematical finite set is not a certified complete zero table: omitted low zeros or truncated analytic multiplicities in an actual certificate must still be charged separately. The displayed tail bound estimates linear-multiplicity mass; the squared-multiplicity tail is controlled separately below, while a matching arithmetic approximation upper bound remains unavailable here. The integral and numerical comparisons above are manual derivations, not separately checked in Lean.
 
 **The literature input.** J.-F. Burnol, *A lower bound in an approximation problem involving the zeros of the Riemann zeta function*, *Adv. Math.* **170**(1), 56–70, 2002, Theorem 1.3 ([fixed preprint math/0103058v2](https://arxiv.org/abs/math/0103058v2), DOI [10.1006/aima.2001.2066](https://doi.org/10.1006/aima.2001.2066)), treats the continuous-dilation space $\mathcal B_a=\operatorname{span}_{\mathbb C}\{x\mapsto\{\theta/x\}:a\le\theta\le1\}$ and distance $D(a)=\operatorname{dist}(\chi,\mathcal B_a)$. Since $V_N\subseteq\mathcal B_{1/N}$, we have $d_N\ge D(1/N)$. Squaring his nonnegative lower bound and taking the lower limit along $a=1/N$ gives
 
@@ -225,19 +525,222 @@ $$
 
 First let $G$ exhaust the zeros, so the first term tends to the finite number $C_{\mathrm{Li}}$, then take the supremum over $F$. All summands are nonnegative and their denominators are strictly positive; hence $E=0$ forces precisely $m_\rho=1$ for every zero.
 
-**Trial sequences and simplicity up to finite height (manual consequence).** Let integers $N_j\ge2$ tend to infinity, let $v_j\in V_{N_j}$, and suppose $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. If a real $\varepsilon\ge0$ satisfies
+**Squared-multiplicity tails and finite truncation of the total defect (manual derivation).** The same multiplicity convention also gives a computable convergence rate. By [@prop-appm-explicit-unit-zero-count], for $x\ge4$, the total analytic multiplicity in $(x,x+1]$ is at most $128\log(x+3)$, without RH or simplicity. For any real $H\ge4$, put
 
 $$
-\liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon,
+\begin{aligned}
+\mathcal E(H)&:=\sum_{|\operatorname{Im}\rho|>H}
+ \frac{m_\rho(m_\rho-1)}{|\rho|^2},\\
+\mathcal S_2(H)&:=\sum_{|\operatorname{Im}\rho|>H}
+ \frac{m_\rho^2}{|\rho|^2},\qquad \ell_H:=\log(H+3).
+\end{aligned}
 $$
 
-then $C_{\mathrm{Li}}+E\le L\le\liminf_jU_j\log N_j$, so $E\le\varepsilon$. A zero of multiplicity $m$ at height $\tau>0$ and its distinct conjugate have the same multiplicity, whence
+In each positive-ordinate window $(H+j,H+j+1]$, let $M_j$ be the total multiplicity. Nonnegativity gives $\sum m_\rho^2\le M_j^2\le128^2\log^2(H+j+3)$. Also $|\rho|^2>(H+j)^2$, so conjugate pairing yields
 
 $$
-E\ge\frac{2m(m-1)}{1/4+\tau^2}.
+0\le\mathcal E(H)\le\mathcal S_2(H)
+\le32768\sum_{j=0}^\infty
+ \frac{\log^2(H+j+3)}{(H+j)^2}.
 $$
 
-Thus, for $T>0$, if $\varepsilon<4/(1/4+T^2)$, every nontrivial zero with $|\operatorname{Im}\rho|\le T$ is simple; if $\varepsilon=0$, all nontrivial zeros are simple. The constant $4$ includes both contributions of a conjugate pair of double zeros. This requires asymptotic control of a sequence of unbounded dimensions: one finite $U_j$, or any finite collection of certificates, does not supply the hypothesis. Conversely, simplicity only makes $E=0$; Burnol's lower bound itself supplies no upper bound attaining $C_{\mathrm{Li}}$.
+The function $f_2(x)=\log^2(x+3)/x^2$ is positive and decreasing for $x\ge4$, since
+$f_2'(x)=2\log(x+3)[x/(x+3)-\log(x+3)]/x^3<0$. For $x\ge H$, we also have $\log(x+3)\le\ell_H+\log(x/H)$. Substitute $x=Hu$ and use $\int_1^\infty u^{-2}(\log u)^r\,du=r!$ for $r=0,1,2$, by successive integrations by parts, to obtain
+
+$$
+\begin{aligned}
+\int_H^\infty f_2(x)\,dx
+ &\le\frac{\ell_H^2+2\ell_H+2}{H},\\
+\mathcal S_2(H)\le W_H
+ &:=32768\left[\frac{\ell_H^2}{H^2}
+       +\frac{\ell_H^2+2\ell_H+2}{H}\right].
+\end{aligned}
+$$
+
+The series comparison retains $f_2(H)$ and hence the entire first window; zeros exactly at $H$ belong only to the finite part. We have $W_H=O(\log^2 H/H)\to0$, and this tail bound requires no critical-line localization. There are only finitely many distinct zeros at bounded height, so both the total squared-multiplicity sum and $E$ are finite real numbers. Under the RH localization used above, the Burnol–Li decomposition therefore becomes an equality of convergent series, $\sum_{\rho\in\mathcal Z}m_\rho^2/|\rho|^2=C_{\mathrm{Li}}+E$.
+
+If $E_H:=\sum_{|\operatorname{Im}\rho|\le H}m_\rho(m_\rho-1)/|\rho|^2$, then $E_H\le E\le E_H+W_H$. For example, for integers $k\ge2$, the inequality $\ell_{2^k}<k+1$ gives
+
+$$
+W_{2^k}<32768\left[
+ \frac{(k+1)^2}{2^{2k}}+\frac{(k+2)^2+1}{2^k}\right].
+$$
+
+At $H=2^{40}$, the right side is $1765/2^{25}+1681/2^{65}<1766/2^{25}<1/10001$; the last step is the integer comparison $1766\cdot10001=17661766<33554432$. This gives an explicit truncation error for the total defect. Computing $E_H$ still requires certification of the finite zero table's completeness and actual analytic multiplicities; omitted low zeros or understated multiplicities cannot be charged to $W_H$. Even if that complete finite table contains only simple zeros, it yields only $E\le W_H$ and does not exclude multiple zeros higher up. These tail and convergence arguments are manual derivations, not separately checked in Lean; the distance upper bound attaining $C_{\mathrm{Li}}$ remains the open condition below.
+
+**Separating localization and multiplicity without RH (manual derivation).** For this spectral calculation, drop critical-line localization and let $\mathcal Z$ contain the distinct nontrivial zeros throughout the critical strip, with their actual analytic multiplicities. Write the two convergent positive masses as
+
+$$
+S_1:=\sum_{\rho\in\mathcal Z}\frac{m_\rho}{|\rho|^2},
+\qquad
+S_2:=\sum_{\rho\in\mathcal Z}\frac{m_\rho^2}{|\rho|^2}.
+$$
+
+Their convergence follows from the unconditional tails above, and $E=S_2-S_1$. The unconditional first Li mass formula is instead
+$C_{\mathrm{Li}}=\sum_\rho m_\rho/[\rho(1-\rho)]$, from items 2–3 of [@prop-ch34-li-sagitta-frozen]; replacing $\rho(1-\rho)$ termwise by $|\rho|^2$ requires localization. After reflection, the difference between the two linear masses is exactly a nonnegative localization defect:
+
+$$
+\begin{aligned}
+D_{\mathrm{off}}
+ &:=\frac12\sum_{\rho\in\mathcal Z}
+ \frac{m_\rho(1-2\operatorname{Re}\rho)^2}
+ {|\rho|^2|1-\rho|^2},\\
+S_1-C_{\mathrm{Li}}&=D_{\mathrm{off}},\qquad
+S_2-C_{\mathrm{Li}}=E+D_{\mathrm{off}}\ge0.
+\end{aligned}
+$$
+
+**Proof.** Write $\rho=\beta+i\gamma$, $A=|\rho|^2$ and $B=|1-\rho|^2$. A common denominator gives
+
+$$
+\begin{aligned}
+\operatorname{Re}\frac1{\rho(1-\rho)}
+ &=\frac{\beta(1-\beta)+\gamma^2}{AB}>0,\\
+\frac12\left(\frac1A+\frac1B\right)
+ -\operatorname{Re}\frac1{\rho(1-\rho)}
+ &=\frac{(1-2\beta)^2}{2AB}.
+\end{aligned}
+$$
+
+The multiplicity-preserving reflection $\rho\mapsto1-\bar\rho$ exchanges $A,B$, so $\sum_\rho m_\rho/B=S_1$. The frozen `HasSum` makes the complex Li series absolutely convergent; the nonnegative series on the right is also dominated by $\frac12\sum_\rho m_\rho(A^{-1}+B^{-1})=S_1$. Summing and taking real parts gives $S_1-C_{\mathrm{Li}}=D_{\mathrm{off}}$; adding $S_2-S_1=E$ gives the second identity. $\square$
+
+Thus $D_{\mathrm{off}}=0$ exactly when every nontrivial zero is on the critical line, whereas $E=0$ exactly when every zero is simple. Equality $S_2=C_{\mathrm{Li}}$ holds if and only if both conditions hold; under the RH already used in the text, the remaining gap is precisely $E$. This separates an independent localization mechanism from the subsequent simplicity problem, without proving equality.
+
+The decomposition also retains finite certificates. For any $H\ge4$, let $F_H$ be the complete finite set of all zeros with $|\operatorname{Im}\rho|\le H$, with their actual multiplicities, and let $E_H,D_{\mathrm{off},H}$ be the corresponding truncations. Both $F_H$ and its complement are reflection invariant, and the real Li kernel above is positive, so
+
+$$
+\begin{aligned}
+0&\le (S_2-C_{\mathrm{Li}})-(E_H+D_{\mathrm{off},H})\\
+ &=\sum_{\rho\notin F_H}\frac{m_\rho^2}{|\rho|^2}
+ -\sum_{\rho\notin F_H}m_\rho\operatorname{Re}\frac1{\rho(1-\rho)}
+ \le W_H.
+\end{aligned}
+$$
+
+The same $W_H$ therefore controls the total defect unconditionally; a finite table containing no multiple or off-line zeros does not make the total defect vanish. The algebra, reflected summation and truncation comparison are manual derivations, not separately checked in Lean; no matching distance upper bound is supplied.
+
+**A faster tail for the localization defect (manual derivation).** The two components of the total defect need not share the same truncation budget. Still assuming neither RH nor simplicity, put
+
+$$
+\mathcal D_{\mathrm{off}}(H):=D_{\mathrm{off}}-D_{\mathrm{off},H}
+=\frac12\sum_{|\operatorname{Im}\rho|>H}
+ \frac{m_\rho(1-2\operatorname{Re}\rho)^2}
+ {|\rho|^2|1-\rho|^2}.
+$$
+
+For $\rho=\beta+i\gamma$, the strip condition $0<\beta<1$ gives $(1-2\beta)^2\le1$ and $|\rho|^2|1-\rho|^2\ge\gamma^4$. The factor $2$ from conjugate pairing cancels the defining $1/2$, so [@prop-appm-explicit-unit-zero-count] yields
+
+$$
+0\le\mathcal D_{\mathrm{off}}(H)
+\le128\sum_{j=0}^\infty
+ \frac{\log(H+j+3)}{(H+j)^4}\qquad(H\ge4).
+$$
+
+Analytic multiplicities still enter linearly; each window's total multiplicity need not be squared. The function $f_4(x)=\log(x+3)/x^4$ is positive and decreasing for $x\ge4$, since $f_4'(x)=[x/(x+3)-4\log(x+3)]/x^5<0$. Retaining $\ell_H=\log(H+3)$ and $\log(x+3)\le\ell_H+\log(x/H)$ for $x\ge H$, keep the first window and integrate:
+
+$$
+\begin{aligned}
+\int_H^\infty f_4(x)\,dx
+ &\le\frac1{H^3}\int_1^\infty
+       \frac{\ell_H+\log u}{u^4}\,du
+ =\frac{\ell_H/3+1/9}{H^3},\\
+\mathcal D_{\mathrm{off}}(H)\le Z_H
+ &:=128\left[\frac{\ell_H}{H^4}
+              +\frac{\ell_H/3+1/9}{H^3}\right]
+ =O\!\left(\frac{\log H}{H^3}\right).
+\end{aligned}
+$$
+
+The integrals $\int_1^\infty u^{-4}\,du=1/3$ and $\int_1^\infty u^{-4}\log u\,du=1/9$ follow by direct integration and one integration by parts. The windows remain left-open and right-closed, $(H+j,H+j+1]$; zeros exactly at height $H$ belong only to the finite part. At $H=256=2^8$, the inequality $\ell_{256}<9$ gives a fully rational certificate:
+
+$$
+\mathcal D_{\mathrm{off}}(256)\le Z_{256}
+<128\left[\frac9{2^{32}}+\frac{28}{9\cdot2^{24}}\right]
+=\frac{7249}{301989888}<\frac1{40000}.
+$$
+
+The last step is the integer comparison $7249\cdot40000=289960000<301989888$. Thus $D_{\mathrm{off},H}\le D_{\mathrm{off}}\le D_{\mathrm{off},H}+Z_H$, while the multiplicity component retains $E_H\le E\le E_H+W_H$; its conservative envelope decays only as $O(\log^2 H/H)$. The faster localization tail comes from the defect kernel's two squared-modulus denominators and supplies no corresponding error rate for simplicity. Computing the finite parts still requires a certified complete zero table and accurate multiplicities; a vanishing localization defect in that table bounds the total localization defect by $Z_H$. This tail estimate requiring no RH assumption and the rational comparison are manual derivations, not separately checked in Lean, and do not constitute an independent localization proof.
+
+**From a total defect budget to finite-height constraints (manual derivation).** A small positive defect also has geometric content. Still without assuming RH, suppose the following upper bound for all zeros has been independently certified:
+
+$$
+0\le\Delta:=S_2-C_{\mathrm{Li}}=E+D_{\mathrm{off}}
+\le\varepsilon,\qquad \varepsilon\ge0.
+$$
+
+Fix $T>0$. Nontrivial zeta zeros are nonreal: for $0<s<1$, the alternating series $\eta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}>0$, by pairing adjacent odd and even terms, while $\eta(s)=(1-2^{1-s})\zeta(s)$. Given a zero with $|\operatorname{Im}\rho|\le T$, choose between it and its height- and multiplicity-preserving reflection $1-\bar\rho$ so that the real part is at most $1/2$, then retain its distinct conjugate. Both squared moduli are at most $T^2+1/4$, so its multiplicity $m$ satisfies
+
+$$
+\begin{aligned}
+\Delta&\ge E\ge\frac{2m(m-1)}{T^2+1/4},\\
+m&\le\frac{1+\sqrt{1+2\varepsilon(T^2+1/4)}}2.
+\end{aligned}
+$$
+
+Thus $\varepsilon<4/(T^2+1/4)$ excludes all multiple zeros up to that height. This threshold does not require prior critical-line localization: reflection selects the smaller denominator, while conjugation supplies two distinct zeros. Their roles must be kept separate.
+
+The localization budget retains the complete four-point orbit. Let $\rho=\beta+i\gamma$ be off the critical line, with multiplicity $m$, and write $x=\beta-1/2$, $u=\gamma^2>0$, $A=|\rho|^2$ and $B=|1-\rho|^2$. The contributions of the four distinct zeros $\rho,\bar\rho,1-\rho,1-\bar\rho$ give
+
+$$
+\begin{aligned}
+\Delta&\ge2m(m-1)\left(\frac1A+\frac1B\right)
+       +\frac{8mx^2}{AB},\\
+AB&=P(u,x^2),\\
+P(u,y)&:=(u+1/4+y)^2-y>0
+ \quad(0\le y<1/4).
+\end{aligned}
+$$
+
+The factor $1/2$ in the definition of $D_{\mathrm{off}}$ is already included; discarding the nonnegative multiplicity term retains the localization cost. Positivity of the denominator also follows directly from $P(u,y)=(u+1/4-y)^2+4uy>0$. For $0\le z\le y<1/4$ and $0<u\le v$, the two common-denominator identities are
+
+$$
+\begin{aligned}
+yP(u,z)-zP(u,y)
+ &=(y-z)\bigl[(u+1/4)^2-yz\bigr]\ge0,\\
+P(v,z)-P(u,z)&=(v-u)(v+u+1/2+2z)\ge0.
+\end{aligned}
+$$
+
+Consequently $y/P(u,y)$ increases with $y$ and decreases with $u$. For any $0<\delta<1/2$, a zero with $|x|\ge\delta$ and $|\gamma|\le T$ must satisfy
+
+$$
+\begin{aligned}
+\Delta&\ge m Q(\delta,T)\ge Q(\delta,T),\\
+Q(\delta,T)&:=\frac{8\delta^2}
+ {(T^2+1/4+\delta^2)^2-\delta^2}.
+\end{aligned}
+$$
+
+Hence $\varepsilon<Q(\delta,T)$ confines every zero up to that height to $|\operatorname{Re}\rho-1/2|<\delta$. The strict thresholds account for the boundary: among abstract symmetric point sets with multiplicities, a critical-line conjugate pair of double points at height $T$ attains the simplicity threshold, and a simple four-point orbit at height $T$ and offset $\delta$ attains the localization threshold. This asserts no such zeros of zeta. The budget alone therefore does not justify including equality in the upper-budget thresholds. For fixed $\delta$, the thresholds are asymptotic to $4/T^2$ and $8\delta^2/T^4$, respectively. A total defect precision sufficient to detect multiplicity can still fall short of the requested localization precision.
+
+These are manual consequences of the decomposition above, not separately checked in Lean. They do not supply $\Delta\le\varepsilon$; evaluating a finite part still requires a complete zero table, actual analytic multiplicities and a tail bound covering the remaining zeros. An arbitrary sublist that is not closed under reflection and conjugation cannot stand in for these complete orbits.
+
+**Trial sequences first localize zeros, then constrain multiplicity (manual consequence).** This paragraph does not assume external RH. Let integers $N_j\ge2$ tend to infinity, let $v_j\in V_{N_j}$, and suppose $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. If a real $\varepsilon\ge0$ satisfies
+
+$$
+A:=\liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon<\infty,
+$$
+
+then every nontrivial zero lies on the critical line and $E\le\varepsilon$. The two steps use the same trial sequence but extract different information.
+
+First use only $A<\infty$. If a zero $\rho$ lies in the right half-strip, item 4 of [@prop-ch34-nyman-beurling-frozen-facts] supplies a positive constant $\kappa_\rho=r_\rho^2(1-r_\rho^2)>0$, independent of $N$, where $r_\rho=|1-1/\rho|$, such that
+
+$$
+U_j\log N_j\ge d_{N_j}^2\log N_j
+\ge\kappa_\rho\log N_j\longrightarrow+\infty.
+$$
+
+This contradicts the finite lower limit. A left-half-strip zero would yield a right-half-strip zero under $\rho\mapsto1-\bar\rho$, so RH localization follows. A finite $\liminf$ has not been replaced by boundedness of the entire sequence, nor must all $U_j$ tend to zero. Only then apply Burnol's literature lower bound: localization makes its critical-line zero sum include every zero, giving
+
+$$
+C_{\mathrm{Li}}+E\le L
+\le\liminf_{j\to\infty}d_{N_j}^2\log N_j
+\le A\le C_{\mathrm{Li}}+\varepsilon.
+$$
+
+$L$ is at most the lower limit along the selected dimensions because $N_j\to\infty$; the integers need not be strictly increasing. After localization, $\Delta=E\le\varepsilon$, so the multiplicity budget above applies.
+
+Thus, for $T>0$, if $\varepsilon<4/(1/4+T^2)$, every nontrivial zero with $|\operatorname{Im}\rho|\le T$ is simple; if $\varepsilon=0$, both RH and global simplicity follow. The constant $4$ includes both contributions of a conjugate pair of double zeros. If $v_j=\sum_{k\le N_j}a_{j,k}\rho_k$, the error $|\sum_{k\le N_j}a_{j,k}/k|^2$ on $x>1$ must be included in $U_j$, also for complex coefficients. This requires asymptotic control as the dimensions tend to infinity: one finite $U_j$, or any finite collection of certificates, does not supply the hypothesis. Conversely, RH and simplicity only give $S_2=C_{\mathrm{Li}}$; Burnol's lower bound itself supplies no trial upper bound attaining that value. This combination remains a manual consequence, not separately checked in Lean; the construction in [@prob-appm-nyman-first-li-subsequence-rate] is still missing.
 :::
 
 ::: {.remark #rem-appm-li-tail-surplus title="Omitted Li Tails and Finite-Scale Jet Surplus (Manual Derivation)"}
@@ -302,7 +805,7 @@ Each finite-scale loss is at most $\sigma/4$, and this form also covers $\mathca
 :::
 
 ::: {.problem #prob-appm-nyman-first-li-subsequence-rate title="A Trial Subsequence Attaining the First Li Mass"}
-Without assuming $\zeta'(\rho)\ne0$ or a negative derivative-moment estimate that presupposes it, construct $N_j\to\infty$, $v_j\in V_{N_j}$ and full-space error bounds $U_j$ such that $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$. By [@rem-appm-burnol-li-multiplicity-penalty], this already implies Simple Zeros, while requiring less than the full asymptotic $d_N^2\sim C_{\mathrm{Li}}/\log N$ at every dimension. This book supplies no such construction.
+Without invoking external RH or assuming $\zeta'(\rho)\ne0$ or a negative derivative-moment estimate that presupposes it, construct $N_j\to\infty$, $v_j\in V_{N_j}$ and full-space error bounds $U_j$ such that $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$. By [@rem-appm-burnol-li-multiplicity-penalty], this already implies both RH localization and Simple Zeros, while requiring less than the full asymptotic $d_N^2\sim C_{\mathrm{Li}}/\log N$ at every dimension. This book supplies no such construction.
 :::
 
 The remaining window and spectral-perturbation proofs are organized by their arithmetic objects:

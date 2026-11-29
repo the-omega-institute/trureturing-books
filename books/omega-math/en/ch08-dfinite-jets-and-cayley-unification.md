@@ -182,6 +182,28 @@ If the factors may differ but a single positive integer $d\le28$ must clear all 
 Over the least joint denominator $d$, write the factors as $(a+bi)/d$ and $(c+ei)/d$, so $\gcd(a,b,c,e,d)=1$. The numerators $a,c$ and $b,e$ range over the real and imaginary intervals given above, respectively. Set $X=ac-be$ and $Y=ae+bc$. Clearing denominators, the error is at most $5158/613089$ exactly when both $729|841X-41d^2|$ and $729|841Y-840d^2|$ are at most $5158d^2$. Among the $133$ unordered pairs, the imaginary inequality leaves $20$. Of those, only the displayed pair meets the real inequality, and its absolute imaginary error attains the tolerance. [Exact arithmetic replay](https://github.com/the-omega-institute/trureturing-books/issues/1964#issuecomment-7243647573)
 :::
 
+::: {.example #ex-ch08-cayley-jet-denominator title="The least shared denominator at the jet's truncation accuracy"}
+The finite geometric remainder can set an accuracy target for norm-preserving computation. Take $t=2/5$ and write $C(u)=(1-u^2+2iu)/(1+u^2)$, so the exact step is $P=C(t)=(21+20i)/29$. Multiplying the finite sums by $1+t^2$ and subtracting gives the signed polynomial-minus-target errors. They are $(-1)^m\varepsilon_N(t,-1)$ for $N=2m$ and $(-1)^m\varepsilon_N(1,t)$ for $N=2m+1$, where $\varepsilon_N=2t^{N+1}/(1+t^2)$. This is the maximum absolute coordinate error for each $N\ge2$.
+
+As with the midpoint step in Chapter 7, require each rational factor $z,w$ to have unit norm. Also require $z\ne w$ and $zw=P^2$. When all four coordinate deviations from $P$ are at most $\varepsilon_N$ in absolute value, the least shared denominator is $d_N=29(q^2+1)/2$, where $q$ is the smallest positive odd integer satisfying the inequality below.
+
+$$
+29\varepsilon_N(q^2+1)\ge40+42q.
+$$
+
+The unique unordered optimal pair is $PC(1/q),PC(-1/q)$. The table gives three exact cases.
+
+| Degree $N$ | Tolerance $\varepsilon_N$ | $q$ | Least shared denominator $d_N$ |
+| :---: | :---: | :---: | :---: |
+| $2$ | $16/145$ | $15$ | $3\,277$ |
+| $4$ | $64/3625$ | $83$ | $99\,905$ |
+| $12$ | $16384/1416015625$ | $125\,171$ | $227\,182\,799\,009$ |
+
+For a direct derivation, $\varepsilon_N\le16/145<20/29$ puts both factors in the first quadrant. Unit norm and exact product let us order them as $PC(u),PC(-u)$, with reduced $u=p/k\in(0,1)$. Write $C(u)=(R+iS)/D$ as a primitive integer triple. Coprimality gives an odd $D=(k^2+p^2)/g$, where $g=2$ if both $p,k$ are odd and $g=1$ otherwise. The imaginary part of $P^2$ forces every shared denominator to be $29m$. Integrality of the coordinates of $29m(z+w)$ and $29m(z-w)$ gives $D\mid2mR$ and $D\mid2mS$, hence $D\mid m$. Thus this pair's least shared denominator is $29D$.
+
+The largest of the four coordinate errors is $E(u)=(40u^2+42u)/(29(1+u^2))$, which increases strictly for $0<u<1$. The displayed inequality gives $E(1/q)\le\varepsilon_N$, and $q\ge15$. The previous odd integer $q-2$ misses the tolerance, so every feasible parameter satisfies $p/k<1/(q-2)$. For $p\ge2$ this implies $D>2((q-2)^2+1)>(q^2+1)/2$. For $p=1$ and even $k$, we have $D\ge(q-1)^2+1>(q^2+1)/2$. For $p=1$ and odd $k$, we have $k\ge q$, with equality of denominators exactly at $k=q$.
+:::
+
 ::: {.example #ex-ch08-cayley-half-truncation title="Truncation error table at $\eta = 1/2$ mapping to $(3/5, 4/5)$"}
 At $\eta = \frac{1}{2}$, the untruncated zero-axiom rational Cayley map ([@thm-ch08-cayley-circle-unit], $p = 1, q = 2$) lands directly on the exact Pythagorean rational point $\bigl(\frac{3}{5}, \frac{4}{5}\bigr)$ with zero error. Evaluating instead the canonical degree-$\le N$ polynomial representatives $U_N(\eta)$ and $V_N(\eta)$ of the $J_N(\mathbb{Q})$ congruence at the nonzero point $\eta = \frac{1}{2}$ (evaluation at a nonzero point does not factor through the quotient ideal) produces alternating geometric rational errors across $N = 2, 4, 6, 8, 12$ (manual derivation):
 
@@ -198,6 +220,40 @@ Increasing $N$ by $2$ multiplies each truncation error by $-\frac{1}{4}$. If one
 The truncation error can also serve as a tolerance for choosing a rational approximation at each step. At $t=2/5$, the exact step is $P=(21+20i)/29$ and the largest coordinate error of the degree-3 polynomial evaluation is $32/725$. Require each of two steps to meet this tolerance and to have a positive common clearing denominator at most $28$. The bound applies to the two factors, and their product may have a larger denominator.
 
 Both $z_1=(5+5i)/7$ and $z_2=(7+7i)/10$ meet these per-step conditions, with maximum coordinate errors of $5/203$ and $7/290$, respectively. Their squared norms are $50/49$ and $49/50$, which multiply to $1$, and $z_1z_2=i$. The real coordinate of the exact two-step value $P^2=(41+840i)/841$ differs from the product by $41/841$, exceeding the per-step tolerance $32/725$. The product can preserve unit norm exactly while exceeding the coordinate tolerance.
+:::
+
+::: {.example #ex-ch08-cayley-first-exact-grid title="First shared denominator for two distinct exact-product factors"}
+At $t=2/5$, the exact Cayley step is $P=(21+20i)/29$. The cubic truncation $(1-2t^2)+i(2t-2t^3)$ has maximum coordinate error $32/725$. Allow two distinct rational complex factors $z,w$ whose coordinate errors from $P$ are each at most $32/725$. The least positive integer $d$ that can clear all four coordinates while $zw=P^2$ is $1160$. The unique unordered pair is $(800+800i)/1160$ and $(881+799i)/1160$. Their signed coordinate errors are $(-40,0)/1160$ and $(41,-1)/1160$. The individual squared norms are $800/841$ and $841/800$, and their product is the exact unit-norm step $P^2=(41+840i)/841$.
+
+To check minimality, write $z=(a+bi)/d$ and $w=(c+ei)/d$. The reduced denominator $841$ of $\operatorname{Im}(P^2)$ must divide $d^2$, so $d=29m$. For each $1\le m\le40$, take the integer pairs $(a,b)$ in $493m\le25a\le557m$ and $468m\le25b\le532m$. Solving $(a+bi)(c+ei)=(41+840i)m^2$ gives the only possible partner.
+
+$$
+(c,e)=\frac{m^2}{a^2+b^2}(41a+840b,\ 840a-41b).
+$$
+
+Retain integer $(c,e)$ in the same box with $(a,b)<(c,e)$ in lexicographic order, which counts each distinct unordered pair once. The $145200$ trials give an empty list for $m<40$ and only the displayed pair at $m=40$.
+
+If each step must preserve unit norm, as the midpoint step does in Chapter 7, keep the same closed error box and the requirement that the two factors differ. The minimum shared denominator rises to $17777=29\cdot613$. The unique unordered pair comes from two opposite Cayley rotations of $P$.
+
+$$
+z=P\frac{612+35i}{613}=\frac{12152+12975i}{17777},\qquad
+w=P\frac{612-35i}{613}=\frac{13552+11505i}{17777}.
+$$
+
+Since $612^2+35^2=613^2$, both factors have unit norm and $zw=P^2$. Their largest coordinate error is $755/17777<32/725$.
+
+The unit-norm condition reduces the grid search to integer square tests. For each $1\le m\le613$ and each integer $a$ in the box, keep $(a,b)$ if $d^2-a^2$ is a perfect square whose positive square root $b$ lies in the box. Then $a^2+b^2=d^2$ and the prefactor in the partner formula reduces to $1/841$. Apply the same integrality, error and lexicographic tests. The $481793$ square tests give no pair for $m<613$ and only the displayed pair at $m=613$.
+
+A shared denominator budget of $17776$ forces the smallest attainable maximum coordinate error up to $713/15805>32/725$ when the factors must remain distinct, have unit norm and multiply to $P^2$. The unique unordered pair comes from opposite Cayley rotations with parameters $\pm1/33$.
+
+$$
+\begin{aligned}
+z&=P\frac{544+33i}{545}=\frac{10764+11573i}{15805},\\
+w&=P\frac{544-33i}{545}=\frac{12084+10187i}{15805}.
+\end{aligned}
+$$
+
+The largest deviation occurs in the imaginary coordinate of $w$. Using the attained error $713/15805$ as the radius of the closed box, apply the integer square test above for $1\le m\le612$. The $490804$ square tests yield only this pair inside the box, so every smaller tolerance fails.
 :::
 
 This exact link between rational formal power series and classical real analysis also governs the transcendental self-referential fixed point $\cos\theta = \theta$ (the Dottie number $\theta^* \approx 0.739085$). In the classical analytic shadow layer, a frozen Lean theorem certifies that even this transcendental fixed point arises from evaluating the purely rational formal compositional inverse of a rational power series in $\mathbb{Q}[[X]]$ at $\pi$:

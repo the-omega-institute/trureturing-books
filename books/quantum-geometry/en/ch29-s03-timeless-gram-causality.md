@@ -180,6 +180,111 @@ In $\mathbb R^3$ the perpendicular components lie on one line. Pointing in the s
 Suppose the instrument reports $s=19/20$. All four three-point tables are positive definite. Two determinants equal $11/16$, two equal $9/400$, and every two-by-two principal minor is positive. Order the points as $(x,y,z,w)$ and use the weights $(-1,1,4,-4)$. The full table gives $-2/5$ for the squared norm $\|-x+y+4z-4w\|^2$. A test of every triple would accept this reading. The joint four-point test rules it out.
 :::
 
+::: {.example #ex-ch29-global-commutator-check title="Can a reading from five points pass a second check on four?"}
+Let $g,h$ be two operations in the same group, with identity $1$. Suppose a real Gram kernel $K$ on the whole group satisfies $K(x,x)=1$ and $K(x,y)\ge0$. A reading stays the same when both arguments are multiplied on the left by a common element, or both on the right. Write
+
+$$
+\begin{aligned}
+t&=K(1,g), & d&=K(1,h)-K(g,h),\\
+k&=K(gh,hg), & J&=1-k .
+\end{aligned}
+$$
+
+In the five-point window ordered as $(h,h^2,g,hg,gh)$, the table below gives $t=3/4$, $d=0$, and $k=1/8$, so the order discrepancy is $J=7/8$.
+
+$$
+M=\begin{pmatrix}
+1&0&0&3/4&3/4\\
+0&1&0&0&0\\
+0&0&1&0&0\\
+3/4&0&0&1&1/8\\
+3/4&0&0&1/8&1
+\end{pmatrix}.
+$$
+
+Take an orthonormal basis $e_1,\ldots,e_7$ and set $u=(2e_4+e_5+e_6+e_7)/4$. Within this window the five points can be represented by $e_1,e_2,e_3,\tfrac34e_1+u,\tfrac34e_1-u$. The last two vectors each have squared norm $9/16+7/16=1$, and their inner product is $9/16-7/16=1/8$. Thus the local table is positive semidefinite.
+
+If the readings come from a single kernel on the group, set $q=h^{-1}gh$. Left multiplication by $h$ shows $K(q,g)=k$. Also $K(1,q)=K(h,gh)=t$ by left multiplication by $h$ and right cancellation of $h$. On $(g,g^2,q,qg)$, left translation gives $K(g,g^2)=K(q,qg)=t$. Cancelling a trailing $g$ from both arguments gives $K(g,qg)=t$ and $K(g^2,qg)=k$. One new reading remains, $m=K(q,g^2)\ge0$.
+
+$$
+A=\begin{pmatrix}
+1&t&k&t\\
+t&1&m&k\\
+k&m&1&t\\
+t&k&t&1
+\end{pmatrix}.
+$$
+
+Use the weights $w=(2,-1,1,-2)^{\mathsf T}$. The diagonal contributes $10$, the three pairs with reading $t$ contribute $-16t$, the two with reading $k$ contribute $8k$, and the pair with reading $m$ contributes $-2m$. Substituting the five-point readings gives
+
+$$
+\begin{aligned}
+w^{\mathsf T}Aw &= 10-16t+8k-2m\\
+&=10-16\cdot\tfrac34+8\cdot\tfrac18-2m=-1-2m.
+\end{aligned}
+$$
+
+Since $m\ge0$, the proposed squared norm is at most $-1$. With $t=3/4$ fixed, the four-point expression can be nonnegative only if $k\ge1/4$.
+
+For comparison, take the twelve-element dihedral group of a regular hexagon. Let $g$ be the $60^\circ$ rotation of order $6$, let $h$ be a reflection of order $2$, and let $\rho(x)$ be the orthogonal matrix for the symmetry $x$ in the plane. A constant coordinate $1/\sqrt2$ and the entries of $\rho(x)/2$ give Gram vectors for the trace kernel
+
+$$
+K(x,y)=\frac12+\frac14\operatorname{tr}\bigl(\rho(x)^{\mathsf T}\rho(y)\bigr).
+$$
+
+Common left or right multiplication by an orthogonal matrix preserves the matrix inner product. A relative rotation by $\theta$ gives $K(x,y)=(1+\cos\theta)/2$. A reflection has trace zero and gives $1/2$. The kernel is therefore normalized and entrywise nonnegative. Both $K(1,h)$ and $K(g,h)$ read a reflection, so $d=0$. The relation $h^{-1}gh=g^{-1}$ gives $k=K(g^{-1},g)=K(1,g^2)=1/4$, since $g^2$ turns through $120^\circ$. Here $t=3/4$ and $m=K(1,g^3)=0$, so the four-point expression is zero and the actual order discrepancy is $J=3/4$.
+:::
+
+At $t=3/4$ the hexagon attains an order discrepancy of $3/4$. As the starting overlap varies, when can the two orders become completely distinguishable?
+
+::: {.theorem #thm-ch29-global-order-discrepancy title="Overlap range for completely distinguishable orders" lean="D5/S3/FiniteGroups/GroupAlgebra/DihedralPlateau.exists_groupKernel_plateau_iff"}
+For a given real $t$, there exist a group $G$, elements $g,h\in G$, and a positive semidefinite real kernel $K$ with nonnegative entries and $K(1,1)=1$, invariant under common left and common right translation, satisfying
+
+$$
+K(1,g)=t,\qquad K(1,h)=K(g,h),\qquad K(gh,hg)=0
+$$
+
+if and only if $0\le t\le(\sqrt5-1)/2$.
+:::
+
+::: proof
+The four-point matrix in the example already gives the upper bound. Write $q=h^{-1}gh$ and $m=K(q,g^2)$. Evaluate its quadratic form on $(x,-y,y,-x)$. The discriminant bound gives $(t-k)^2\le(1-t)(1-m)$, where $k=K(gh,hg)$. Positive semidefiniteness gives $t\le1$, and $m\ge0$. Setting $k=0$ yields $t^2+t\le1$.
+
+The ten symmetries of a regular pentagon realize the entire closed interval. Take $g$ to be the one-step rotation and $h$ a reflection. Order each coset of the rotation subgroup by rotation power. In each five-point block put one on the diagonal, $t$ between neighbors and zero elsewhere. Put zero between the blocks. Common left and right translations permute the cosets and preserve pentagon adjacency. The smallest eigenvalue of each block is $1-(1+\sqrt5)t/2$, so positive semidefiniteness holds at the upper endpoint as well. Both probe readings vanish, and $gh$ and $hg$ lie two steps apart on one pentagon, giving $k=0$. The full proof is checked by the Lean kernel.
+:::
+
+The pentagon realizes the readings for which the two orders are completely distinguishable. If we let the discrepancy $J=1-K(gh,hg)$ vary as well, must we change groups and probes to find all possible pairs of overlap $t=K(1,g)$ and discrepancy $J$? For $n>0$, picture two dials with $n$ positions each. One operation $a$ advances the left dial by a single step. Another operation $s$ interchanges the dials. For $n\ge2$, starting at zero, advancing and then interchanging leaves the step on a different dial from interchanging and then advancing.
+
+Write $A_n=\mathbb Z/n\mathbb Z$ for $n>0$ and set $A_0=\mathbb Z$. The group of these operations is $W_n=(A_n\times A_n)\rtimes C_2$, where the nonidentity element of $C_2$ interchanges the coordinates. A group element records two dial positions and the parity of the number of interchanges. Throughout, a kernel is real, symmetric, entrywise nonnegative, one on the diagonal, invariant under common left and common right translation, and positive semidefinite on every finite list of points.
+
+::: {.lemma #lem-ch29-coordinate-transfer title="Preserving the readings on two dials" lean="D5/S3/Quantum/AURICOmega/CoordinateInterchangeKernel.fixed_cyclic_reduction"}
+Let $n\ge0$ be an integer. Suppose $K$ is such a kernel on any group $G$ and $g,h\in G$ satisfy $g^n=1$. There exists a kernel $L$ of the same kind on $W_n$ whose fixed probes $a,s$ satisfy
+
+$$
+L(1,a)=K(1,g),\qquad L(1,s)-L(a,s)=0,\qquad L(as,sa)=K(gh,hg).
+$$
+
+If every entry of $K$ is rational, this same $L$ can be chosen with rational entries.
+:::
+
+::: proof
+Put $q=h^{-1}gh$ and write $P(i,j)=K(1,g^i q^j)$ at lattice site $(i,j)$. By left and right invariance the difference reading $P(i'-i,j'-j)$ is the original kernel entry between $g^i q^j$ and $g^{i'}q^{j'}$. Thus each finite table on the lattice is a Gram table. Average the tables before and after interchanging the axes, then put zero between elements of opposite interchange parity. The new table splits into two positive semidefinite blocks. Both $L(1,s)$ and $L(a,s)$ cross between them, while the reading between $(1,0)$ and $(0,1)$ retains $K(gh,hg)$. Averaging and filling with zeros preserve rational entries. The full proof is checked by the Lean kernel.
+:::
+
+For $n=6$, the rotation of the regular hexagon above satisfies $g^6=1$, so two six-position dials can also give $(t,J)=(3/4,3/4)$. Conversely, given a pair of dial readings, can we require the first source probe to return to its starting point for the first time after exactly $n$ steps?
+
+::: {.theorem #thm-ch29-coordinate-order-readings title="A period and an exact order give the same range of readings" lean="D5/S3/Quantum/AURICOmega/CoordinateInterchangeKernel.attainable_cyclic_tfae"}
+Fix a natural number $n$ and real numbers $t,J$. For any fixed type universe of source groups, the following three conditions are equivalent.
+
+1. Some group has a kernel as above and probes $g,h$ with $g^n=1$, $K(1,g)=t$ and $1-K(gh,hg)=J$.
+2. Some group realizes the same pair of readings with a first probe of order exactly $n$. Here order zero denotes infinite order.
+3. There is such a kernel $L$ on $W_n$ whose fixed probes $a,s$ satisfy $L(1,a)=t$, $L(1,s)=L(a,s)$ and $1-L(as,sa)=J$.
+:::
+
+::: proof
+Condition 1 gives condition 3 by [@lem-ch29-coordinate-transfer]. Conversely, the unit step on the first dial has order exactly $n$ in $W_n$. The dials themselves therefore witness condition 2, transported along a group isomorphism into the chosen type universe if needed. Condition 2 implies condition 1. For $n=1$ the first step is the identity, leaving only $(1,0)$. For $n=0$ every $g$ satisfies $g^0=1$, so the two integer axes suffice to reproduce a pair of readings from any source group. The full proof is checked by the Lean kernel.
+:::
+
 ::: {.remark #rem-ch29-local-windows-common-history title="Local memory windows and a common history: a conditional model and its literature boundary"}
 **Conditional model (`MODEL`) and the application boundary of the general theorem.** The pictures above start with actual vectors in one space and read their Gram entries; those data already have a common realization. A different question arises when only local memory tables are supplied, with no vectors given: can they be assembled into one history? Fix a finite horizon $N\ge0$ and memory width $M\ge0$, with indices $0,\ldots,N$. Let one real symmetric table $A$ have $A_{ii}=1$, retaining only entries with $|i-j|\le M$; more distant overlaps are free to be completed. For each $k=0,\ldots,N$, set
 

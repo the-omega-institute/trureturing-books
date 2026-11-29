@@ -961,3 +961,5 @@ $$
 对任意有限弦图成立的全局 Hilbert 重构界及有限团数改进见[附录 E.8.1.10](appendix-e-s08-s01-s10-hilbert-global-sub-jung.md#sec-appe-hilbert-global-sub-jung)。
 
 词核复制给出 Hilbert、有限维欧氏与实 $L_p$ 重构的严格下界，见[附录 E.8.1.11](appendix-e-s08-s01-s11-hilbert-euclid-lp-pinned-crossings.md#sec-appe-hilbert-euclid-lp-pinned-crossings)。
+
+限制有根团树高度后，实 Banach 重构的统一残差界严格低于 $4$。带权周期带给出有限见证，并在该族内达到尖锐的渐近常数。见[附录 E.8.1.12](appendix-e-s08-s01-s12-banach-finite-height-sub4.md#sec-appe-banach-finite-height-sub4)。

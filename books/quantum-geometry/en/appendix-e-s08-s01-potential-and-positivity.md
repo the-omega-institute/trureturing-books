@@ -961,3 +961,5 @@ For the reversal of the inner-product and real $L_1$ coefficients, the circle co
 The global Hilbert reconstruction bound for arbitrary finite chordal graphs and its finite-clique improvements are in [Appendix E.8.1.10](appendix-e-s08-s01-s10-hilbert-global-sub-jung.md#sec-appe-hilbert-global-sub-jung).
 
 Word-core copying gives strict lower bounds for reconstruction in Hilbert, finite-dimensional Euclidean, and real $L_p$ targets. [Appendix E.8.1.11](appendix-e-s08-s01-s11-hilbert-euclid-lp-pinned-crossings.md#sec-appe-hilbert-euclid-lp-pinned-crossings)
+
+A rooted clique-tree height bound gives a uniform real Banach residual cap strictly below $4$. Weighted periodic bands give finite witnesses and a sharp constant for the family. [Appendix E.8.1.12](appendix-e-s08-s01-s12-banach-finite-height-sub4.md#sec-appe-banach-finite-height-sub4)

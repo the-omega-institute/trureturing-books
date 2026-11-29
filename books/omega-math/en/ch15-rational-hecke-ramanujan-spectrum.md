@@ -130,6 +130,23 @@ They also identify additional inputs a spectral route to simplicity would need: 
 
 Approximation theory supplies another reading of multiplicity: retaining the derivative constraints at a zero together can raise the cost from $m$ to $m^2$. [Appendix B §B.2.1](appendix-b.md#sec-om-appb-hilbert-multiplicity) derives this factor from a rational Hilbert matrix, converts Gram and target-correlation errors into a finite-scale distance lower bound, and derives jet Gram and target-correlation budgets from Burnol's unitary representation on the full half-line. An invertible triangular change of basis gives an exact oscillatory principal matrix while changing target correlations into derivatives of the product of the multiplier and target function. An explicit digamma remainder then determines the first target moment's sign at heights at least $14$; retaining it strengthens the numerator of the two-jet witness's distance lower bound. For conjugate double zeros, the cutoff kernel also supplies explicit height constants, making the complete distance lower bound evaluable from height and scale alone; an explicit sufficient logarithmic cutoff retains at least half of the pair's limiting cost. Multiplier derivatives, frequency separation and actual annihilation relations determine whether the certificate applies to arithmetic approximation; block orthogonality in the model limit alone does not settle simplicity.
 
+The two obstructions also share an identity requiring no RH assumption. For the distinct nontrivial zeros throughout the critical strip, with their actual analytic multiplicities $m_\rho$, the companion volume's [reflected decomposition](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/appendix-m.md#rem-appm-burnol-li-multiplicity-penalty) gives the convergent identity by manual derivation:
+
+$$
+\begin{aligned}
+\sum_\rho\frac{m_\rho^2}{|\rho|^2}-2\lambda_1
+ &=\sum_\rho\frac{m_\rho(m_\rho-1)}{|\rho|^2}\\
+ &\quad+\frac12\sum_\rho
+ \frac{m_\rho(1-2\operatorname{Re}\rho)^2}{|\rho|^2|1-\rho|^2}.
+\end{aligned}
+$$
+
+The first term on the right measures multiplicity alone; the second measures departure from the critical line. Both are nonnegative. Reflection averaging and the unconditional Li zero sum give the identity; its full derivation and finite-height tail bounds belong to the appendix. This combination is not separately checked in Lean. Unit-window counts also give distinct tail budgets: the second term's tail over $|\operatorname{Im}\rho|>H$ is $O(\log H/H^3)$ and is smaller than $1/40000$ at $H=256$, while a conservative envelope for the first is $O(\log^2 H/H)$. These manual bounds control the two readings' truncation errors; a finite table cannot thereby exclude defects at every greater height. Once localization removes the second term, equality with the Li mass still requires eliminating the first, so simplicity needs an additional input.
+
+More quantitatively, for $T>0$, an independently certified upper bound $\varepsilon<4/(T^2+1/4)$ on the total defect on the left excludes multiple zeros through height $T$ without assuming RH: reflection selects a representative with real part at most $1/2$, and conjugation supplies the cost of two distinct zeros. An off-line four-point orbit also yields a localization threshold; at fixed offset it decays as $T^{-4}$, whereas the simplicity threshold decays as $T^{-2}$. The appendix retains the complete orbits, strict boundaries and proof; obtaining the total defect upper bound remains a separate input.
+
+The same sequence of full-space trial errors connects localization and simplicity through two rate thresholds (manual consequence). Let integers $N_j\ge2$ tend to infinity, with $v_j\in V_{N_j}$ and $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. The condition $\liminf_jU_j\log N_j<\infty$ alone already forces RH localization: any right-half-strip zero would impose a fixed positive lower bound on every $d_N^2$, making this product tend to infinity; reflection then excludes the left half-strip. The stronger bound $\liminf_jU_j\log N_j\le2\lambda_1$ also eliminates the multiplicity cost and forces every zero to be simple. The [same companion appendix](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/appendix-m.md#rem-appm-burnol-li-multiplicity-penalty) gives the full lower-limit argument. It does not invoke external RH; constructing trial upper bounds that retain the error on the entire half-line remains necessary.
+
 ::: {.problem #prob-ch15-post-grh-simplicity title="After Critical-Line Localization: Are All Nontrivial Zeros Simple?"}
 For every $\rho$ with $0<\operatorname{Re}\rho<1$ and $\zeta(\rho)=0$, prove $\zeta'(\rho)\ne0$, or $m(\rho)=1$. Classical RH and Dirichlet GRH locate zeros without resolving this problem. The positivity and self-adjointness examples above show that these abstract properties alone do not exclude multiplicity.
 :::
@@ -351,6 +368,22 @@ Evaluating `S5.degreeFourAction` on the five constructors of `S5.DegreeFourLine`
 
 On $V_2$ the unnormalized spherical eigenvalues are $54/25$ twice and $-74/25$ three times. Their sum $-114/25=6(-19/25)$ checks the trace calculation. For $V_3,\dots,V_6$, expand the six unscaled matrices on degree-$d$ monomials with $d=2\ell$ and sum to obtain $H_d$. The symmetric-power inner product in this basis has matrix $W_d=\operatorname{diag}_{r=0}^d(1/\binom dr)$. The spherical sum operator is $5^{-d/2}H_d$. For $d=6,8,10,12$, all leading principal minors of $20\cdot 5^dW_d-H_d^{\mathsf T}W_dH_d$ are positive by exact rational computation (`NUM`). Sylvester's criterion gives the strict bound on all four shells.
 
+::: {.example #ex-ch15-hecke-window-conjugates title="Algebraic-Integer Conjugates Across a Spectral Window"}
+An integer adjacency matrix has a monic integer characteristic polynomial. If one eigenvalue lies in the closed radius-$1/8$ window about $-2/5$, its algebraic conjugates must occur in the spectrum with the same multiplicity. The six roots of the reflected cubic factors $x^3-x^2-2x+1$ and $x^3+x^2-2x-1$ give an explicit test. With $y=x^2$, the three squared values $y_i$ are the roots of $y^3-5y^2+6y-1$. This cubic changes sign across each of $(19/100,1/5)$, $(3/2,8/5)$, and $(16/5,33/10)$. Only the first interval lies in the squared window $[121/1600,441/1600]$. The other two lie outside it in $[0,20]$.
+
+Take $N=71644981210233326310635361499670402766$. Assign mass $1/N$ at each of $\pm6$ and mass $8/N$ at each of the six conjugate roots. The remaining mass can be placed at finitely many symmetric nodes in the Ramanujan band strictly outside both reflected closed windows, with the full measure matching the six-regular tree's root return moments through order $106$. At the same $N$, requiring both windows to be empty makes the moment conditions infeasible.
+
+Write $t_j$ for the number of root return walks of length $2j$ on the tree. On the squared variable, subtract the prescribed atoms from the pushforward measure of total mass $N$. The residual moment functional is
+
+$$
+L(y^j)=Nt_j-2\cdot36^j-16\sum_{i=1}^3 y_i^j,\qquad 0\le j\le53.
+$$
+
+Newton's identities for the cubic give integer power sums. Put $a=121/1600$, $b=441/1600$, and $g=(y-a)(y-b)$. Let $w$ run over the eight square-free products of $y$, $20-y$, and $g$. For each $w$, take the largest square matrix $L(wy^{i+j})$ with $\deg(wy^{i+j})\le53$. Every leading principal minor is positive by exact arithmetic (NUM). With the correction for the six roots omitted, the matrix for $(20-y)g$ has negative determinant.
+
+A polynomial nonnegative on $[0,a]\cup[b,20]$ is a sum of squares with these weights within the original degree bound. To see this, pair the odd-multiplicity roots in the gap and express each linear factor in a pair as a convex combination of $y-a$ and $y-b$. Exterior linear factors can be oriented as nonnegative linear combinations of $y$ and $20-y$. Even root multiplicities and positive quadratic factors supply squares. Strict positivity then places the normalized residual moment vector in the interior of the moment-curve hull, so finitely many nodes can be chosen in the two allowed interval interiors and reflected after taking square roots. The prescribed root in each window contributes exactly eight units of multiplicity. The remaining atoms still require algebraic integrality and integer multiplicities for an adjacency spectrum. Whether girth forces nine adjacency eigenvalues in the window remains open.
+:::
+
 The same six generators also give a finite test. Reduce $S_5$ modulo $13$ and use the projective matrix action to obtain the **$2184$-vertex bipartite Cayley graph $X^{5,13}$**.
 
 ::: {.example #ex-ch15-x513-certificate title="The 2184-Vertex Bipartite Ramanujan Cayley Graph $X^{5,13}$: Girth 8 and Exact Rational PSD Shift Certificate"}
@@ -391,6 +424,22 @@ M = 20 I_{1092} - B^\top B + \frac{17}{1092} J_{1092} \;\succeq\; I_{1092}
 $$
 
 The $1091$ nontrivial squared singular values of $B$ all satisfy $\sigma_i^2<19$. The corresponding adjacency eigenvalues have magnitude less than $\sqrt{19}<2\sqrt5$.
+:::
+
+::: {.example #ex-ch15-hecke-window-moment-lifting title="Finite Tree Moments and a Hecke Spectral Window"}
+The free group in Chapter 14 has three free generators. Its Cayley graph with these generators and their inverses as edge labels is a six-regular tree. Let $t_j$ count root return walks of length $2j$ on that tree. A six-regular bipartite graph of girth at least $108$ has the same normalized adjacency moments as the tree through order $106$. Consider the closed radius-$1/8$ window about the spherical shell eigenvalue $-2/5$. Those moments, together with the Ramanujan band and mass $1/N$ at each of $\pm6$, allow a window with mass only $8/N$.
+
+Let $N_0=71644981210233326310635361499670402764$. For each of the first $6025$ even values of $N$ above $N_0$, a finite symmetric rational spectral measure has these properties. The two reflected windows carry exactly $8/N$ at each of $\pm2/5$. With those atoms fixed, the greatest compatible even count is $N_0+12050$. If both windows must be empty, the moments are compatible at $N_0$ and incompatible from $N_0+2$ onward.
+
+To perform the exact check, take $z=25x^2$. Remove the trivial and window atoms from the pushforward measure of total mass $N$. The remaining moment functional is
+
+$$
+L_N(z^j)=N25^jt_j-2\cdot900^j-16\cdot4^j,\qquad 0\le j\le53.
+$$
+
+Put $g=(64z-121)(64z-441)$. For each of the eight square-free products $w$ of $z$, $500-z$, and $g$, take the largest square moment matrix $L_N(wz^{i+j})$ with degrees at most $53$. All eight matrices are positive definite at $N_0+2$ and $N_0+12050$. Pairing the odd-multiplicity real roots in the closed gap and absorbing square factors expresses polynomials nonnegative on $[0,121/64]\cup[441/64,500]$ as weighted sums of squares within the original degree bound. Strict positivity places the moment vector in the interior of the moment-curve hull. This permits a representation by rational square nodes in the two interval interiors and rational weights. The matrices are affine in $N$, which gives feasibility between the checked endpoints. At the next even count the matrix for $(500-z)g$ has negative determinant, and its quadratic form in a negative direction stays negative for all greater $N$.
+
+This example concerns the moment constraints. A graph adjacency spectrum also requires algebraic-integer eigenvalues with integer multiplicities. The centers $\pm2/5$ are nonintegral rationals. Whether the girth condition forces nine graph eigenvalues into this window remains open.
 :::
 
 ## 15.5 Volume V Synthesis and Interactive Workbench Exploration
