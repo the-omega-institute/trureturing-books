@@ -100,6 +100,33 @@ The table below selects 34 representative certificates from the 1,668 Python fil
 | [Ch 14](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-nine-cycle.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-nine-cycle.py) | `stdlib` / Arb | Explicit quadratic-algebraic nine-cycle construction achieving the minimal 24-state symmetric rank at $D = 392$ |
 | [Ch 14](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-minimal-memory.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-minimal-memory.py) | `python-flint` (`fmpq_mat`) | Exact rational-matrix realizations of the 38-state frozen-block and 19-state rank-19-modified minimal memory bounds |
 
+### A.3.1 Phase Alignment After Reopening the Top–Charm Gap {#sec-ou-appa-upper-gap}
+
+Use the fixed-angle frame $(t,v,n)$ of Section 8.1 and take $b=(4t+3v)/5$, $s=(-3t+4v)/5$, $c=(4v+3n)/5$ and $u=(-3v+4n)/5$, with $P_x=xx^*$. Let $P=I-P_u$ and $B_{z,q}=P_b+(2/5)P_{\cos z\,s+q\sin z\,n}$. At phase $i$ and $(\cos z,\sin z)=(4/5,3/5)$, the matching real-phase tilt $w\in(0,\pi/2)$ satisfies $(4/5)\sin w-(12/25)\cos w=12\sqrt{41}/125$. The weights of $u$ on the ordered down eigenlines are $81/625,5904/15625,7696/15625$ for both tilts. Rephase the two eigenbases so that the coordinates of $u$ agree. The unitary $U_0$ sending the first basis to the second aligns the two mass pairs at top–charm degeneracy. The down spectrum is simple and the three weights are nonzero, so the common stabilizer consists of scalar phases. [Chapter 8 fixed-angle example](ch08-flavor-hierarchy-and-ckm.md#ex-ou-ch08-commutator-floor)
+
+Reopen the up-type gap $\delta>0$ on both sides by using $P-\delta P_c$. After aligning the endpoints, write $B=B_{w,1}$, $Q=P_c$, $R=U_0QU_0^*$, $D=R-Q$ and $\alpha=\|D\|_F$. The squared cost is
+
+$$
+f_\delta(V)=\|P-\delta Q-V(P-\delta R)V^*\|_F^2+\|B-VBV^*\|_F^2.
+$$
+
+Write $d_{\mathrm{orb}}^2$ for its minimum over unitaries. Since $f_\delta(I)=\alpha^2\delta^2$, compactness and the scalar stabilizer place every minimizer near the scalar class of $I$. In a real basis $K_j$ of trace-zero skew-Hermitian matrices write $V=\exp(\sum_j x_j K_j)$. Let $G$ be the real Frobenius Gram matrix of $([K_j,P],[K_j,B])$ and set $g_j=\langle D,[K_j,R]\rangle_F$. The common stabilizer gives $G>0$. Since $D=PDP$, the gradient at zero is exactly $2\delta^2g$, and the endpoint Hessian is $2G$. The analytic implicit function theorem gives a minimizing generator $\delta^2K_*+\delta^3L+O(\delta^4)$, where $x_*=-G^{-1}g$ and $K_*=\sum_j(x_*)_jK_j$.
+
+Write $\beta=g^{\mathsf T}G^{-1}g$. The coefficient of $L$ in the fifth-order squared cost is proportional to $Gx_*+g$ and therefore vanishes. The fourth-order generator term also drops out, since $D$ is orthogonal to every $[K_j,P]$. The commutator $[K_*,\cdot]$ is skew-adjoint for the Frobenius inner product, so the fifth-order coefficient is $-2\langle[K_*,P],[K_*,R]\rangle_F-\langle D,[K_*,[K_*,P]]\rangle_F=-\eta$, where
+
+$$
+\begin{aligned}
+\frac{\alpha^2\delta^2-d_{\mathrm{orb}}^2}{\delta^4}
+   &=\beta+\eta\delta+O(\delta^2),\\
+\eta&=\langle[K_*,P],[K_*,Q+R]\rangle_F\\
+    &=2\langle PK_*u,(Q+R)PK_*u\rangle.
+\end{aligned}
+$$
+
+The last identity follows by splitting off the line of $u$ and shows that the slope is nonnegative. Divide the down-eigenbasis coordinates by the corresponding coordinates of $u$ so the metric has the three weights above on its diagonal. The linear system can then be solved over $\mathbb Q(\sqrt{19721})$. It gives $0.20407362560<\eta<0.20407362580$, so the normalized gain approaches $\beta\simeq3.88846342417$ from above.
+
+Using the Cayley closure identity of *Omega Mathematics* Section 5.1, form the trial unitary $(I-\delta^2K_*/2)^{-1}(I+\delta^2K_*/2)$. At $\delta=1/128$ and $\delta=1/256$, its normalized gains are approximately $3.8902664935520$ and $3.8893128812836$, respectively, each within $4\delta^2$ of $\beta+\eta\delta$. These finite values give lower bounds on the gain over all unitaries. [Fixed-angle phase question](https://github.com/the-omega-institute/trureturing-books/issues/1928)
+
 ## A.4 Local Reproduction Environment, Audit Discipline, and Verification Commands {#sec-ou-appa-reproducibility}
 
 Scripts fall into two dependency tiers: purely integer, rational, and combinatorial certificates require only the **Python 3 standard library**, whereas rigorous real/complex ball enclosures (Arb) and exact rational-matrix linear algebra (FLINT `fmpq_mat`) require **`python-flint 0.9.0`**. Selected polyhedral finite-element checks and trial-function fits additionally invoke **`NumPy 2.x`** (with final inequalities independently certified by `python-flint`), octahedral chiral operator matrices use **`SymPy 1.14`**, and `ShellProjection.lean` replays under **Lean `v4.35.0`**.

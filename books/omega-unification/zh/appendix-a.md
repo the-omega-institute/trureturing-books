@@ -100,6 +100,33 @@ $$
 | [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-nine-cycle.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-nine-cycle.py) | `stdlib` / Arb | $D = 392$ 处用九环二次代数解显式达成 24 态极小辅助维数的对称构造证书 |
 | [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-minimal-memory.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-minimal-memory.py) | `python-flint` (`fmpq_mat`) | 固定旧块需 38 态与秩十九正定修正需 19 态的精确有理矩阵双极小构造 |
 
+### A.3.1 顶粲谱隙重开后的相位对齐 {#sec-ou-appa-upper-gap}
+
+沿用第 8.1 节的固定角标架 $(t,v,n)$，取 $b=(4t+3v)/5$、$s=(-3t+4v)/5$、$c=(4v+3n)/5$、$u=(-3v+4n)/5$，并记 $P_x=xx^*$。令 $P=I-P_u$，$B_{z,q}=P_b+(2/5)P_{\cos z\,s+q\sin z\,n}$。当相位为 $i$、$(\cos z,\sin z)=(4/5,3/5)$ 时，与之对齐的实相位倾角 $w\in(0,\pi/2)$ 满足 $(4/5)\sin w-(12/25)\cos w=12\sqrt{41}/125$。两组下型本征线上的 $u$ 权重依次是 $81/625,5904/15625,7696/15625$。调相使两组本征基中的 $u$ 坐标相同，将第一组本征基送到第二组的酉矩阵 $U_0$ 就对齐了顶粲简并的两对质量矩阵。下型谱简单且三个权重均非零，因此共同稳定子只有标量相位。 [第 8 章固定角算例](ch08-flavor-hierarchy-and-ckm.md#ex-ou-ch08-commutator-floor)
+
+在上型两边同时重开谱隙 $\delta>0$，使上型矩阵变为 $P-\delta P_c$。对齐端点后，记 $B=B_{w,1}$、$Q=P_c$、$R=U_0QU_0^*$、$D=R-Q$、$\alpha=\|D\|_F$，定义平方代价
+
+$$
+f_\delta(V)=\|P-\delta Q-V(P-\delta R)V^*\|_F^2+\|B-VBV^*\|_F^2.
+$$
+
+记其全酉最小值为 $d_{\mathrm{orb}}^2$。由于 $f_\delta(I)=\alpha^2\delta^2$，紧致性与标量稳定子把所有极小点限制在 $I$ 的标量相位类附近。取无迹斜厄米实基 $K_j$，写 $V=\exp(\sum_j x_j K_j)$。用实 Frobenius 内积，令 $G$ 为 $([K_j,P],[K_j,B])$ 的 Gram 矩阵，$g_j=\langle D,[K_j,R]\rangle_F$。共同稳定子给出 $G>0$。因 $D=PDP$，零坐标的梯度恰为 $2\delta^2g$，而端点 Hessian 为 $2G$。解析隐函数定理于是给出极小点的生成元 $\delta^2K_*+\delta^3L+O(\delta^4)$，其中 $x_*=-G^{-1}g$ 且 $K_*=\sum_j(x_*)_jK_j$。
+
+写 $\beta=g^{\mathsf T}G^{-1}g$。平方代价的五次项中，$L$ 的系数正比于 $Gx_*+g$，故消去。生成元的四次项也消去，因为 $D$ 正交于每个 $[K_j,P]$。Frobenius 内积下，$[K_*,\cdot]$ 为斜伴随，故五次项系数为 $-2\langle[K_*,P],[K_*,R]\rangle_F-\langle D,[K_*,[K_*,P]]\rangle_F=-\eta$，其中
+
+$$
+\begin{aligned}
+\frac{\alpha^2\delta^2-d_{\mathrm{orb}}^2}{\delta^4}
+   &=\beta+\eta\delta+O(\delta^2),\\
+\eta&=\langle[K_*,P],[K_*,Q+R]\rangle_F\\
+    &=2\langle PK_*u,(Q+R)PK_*u\rangle.
+\end{aligned}
+$$
+
+最后一式来自 $u$ 与其正交平面的分块，说明斜率非负。将下型本征基坐标除以 $u$ 的相应坐标，内积的对角权重就是上述三个数。由此可在 $\mathbb Q(\sqrt{19721})$ 中解线性系统，得到 $0.20407362560<\eta<0.20407362580$，故归一收益从上方趋于 $\beta\simeq3.88846342417$。
+
+用《OMEGA 数学》第 5.1 节的凯莱闭合恒等式从斜厄米生成元构造试探酉矩阵 $(I-\delta^2K_*/2)^{-1}(I+\delta^2K_*/2)$。在 $\delta=1/128$ 与 $\delta=1/256$ 处，试探矩阵给出的归一收益分别约为 $3.8902664935520$ 与 $3.8893128812836$，各自与 $\beta+\eta\delta$ 相差小于 $4\delta^2$。这两个有限值给出全酉优化收益的下界。 [固定角相位问题](https://github.com/the-omega-institute/trureturing-books/issues/1928)
+
 ## A.4 本地复现环境、断言规程与标准核验命令 {#sec-ou-appa-reproducibility}
 
 仓库中全部脚本按依赖分为两档：纯整数、有理数与组合证书仅需 **Python 3 标准库**；使用严格实复球算术（Arb）或精确有理矩阵（FLINT `fmpq_mat`）的证书需要 **`python-flint 0.9.0`**。少数多面体有限元探索与连续试探拟合脚本另使用 **`NumPy 2.x`**（其最终不等式仍由 `python-flint` 独立外包认证），八面体手征精确矩阵运算另使用 **`SymPy 1.14`**；`ShellProjection.lean` 使用 **Lean `v4.35.0`** 核验。
