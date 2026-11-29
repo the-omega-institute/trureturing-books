@@ -933,6 +933,10 @@ $$
 
 从六个备选中心中选取子集，恰有两组能在至少一个逆温度 $\beta\ge0$ 下同时满足四个味窗口和 $0.001$ 时钟均方振幅下限。一组为 $11431,11432,11033,10889$，另一组在此基础上加入 $11433$。两组在整个 $44000\le\beta\le45000$ 上都通过，剩余谱尾的味矩阵可取任意酉矩阵。为检验其余支撑，将活跃能量排序，并用首个正能隙 $\Delta E$ 归一化各能隙。令 $x=e^{-\beta\Delta E}$，则各权重都正比于 $x$ 的非负实数次幂。在 $0\le x\le1$ 上按区间估计，或者得到一个落在窗口外的味读数，或者找到一个均方振幅过小的时钟方向。因此施加这条热分布规律后，最小支撑数从三个增至四个。选择活跃中心以及只占据其基态仍是制备假设。
 
+若给七脉冲制备的一个中心增加少量能量，六个中心可以全部保持活跃。只给 $11831$ 号中心的基态能量加上 $\delta\ge0$。在 $0\le\delta\le0.0000504$ 上，每个 $\beta\ge0$ 仍至少有一个条件未通过。在 $\delta=0.0000506$、$\beta=55300$ 处，六个 Gibbs 权重都严格为正，联合检验通过。第一个混合角正弦介于 $0.22495508$ 和 $0.22495509$ 之间，略高于窗口下沿。另两个正弦和相位也都落在各自窗口内，仅六个指定高度的时钟格拉姆贡献就满足 $0.001$ 的均方振幅下限。
+
+排除计算覆盖两个连续参数。取 $x=e^{-\beta(E_{11831}-E_{11431})}$，在每个矩形上分别包络附加指数 $\delta/(E_{11831}-E_{11431})$。味读数的符号检验以及最弱时钟方向的 Rayleigh 上界随后适用于整个矩形。因此，使至少一个温度能够通过的能量偏移的下确界落在 $0.0000504$ 和 $0.0000506$ 之间，单位取模型的时钟能量。在这个中心引入偏移是额外的模型输入。
+
 ### 3.4.2 第 $8236$ 枚与第 $8359$ 枚如何跨入三物理窗口筛选
 
 把单窗统计升级为[第二卷](ch04-gauge-crossings-and-monotone-barriers.md)–[第四卷](ch10-regge-gravity-and-spin2.md)共同使用的**三物理窗口筛选**——同时要求（i）五种规范荷各留恰好三个轻模、（ii）两圈尖阈值强耦合落入 $0.117 < \alpha_s(M_Z) < 0.119$、（iii）四层一圈曲率比相对目标误差低于 $0.2\%$——逐枚编号穷举揭示出另一幕极具戏剧性的图景（`CERT / MODEL`，复算脚本 [`ch39-first-three-mode-observables.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-first-three-mode-observables.py) 与 [`ch39-neutral-site-variance-gap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-neutral-site-variance-gap.py)）：
