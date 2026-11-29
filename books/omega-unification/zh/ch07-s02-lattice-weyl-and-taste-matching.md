@@ -54,7 +54,7 @@ $$
 
 取质量 $-1$ 的一份标准 Wilson 参考块，规范群为 $G=S(U(3)\times U(2))$，物质表示为 $W=E\oplus(\Lambda^2 E)^*$，各分量共用周期或反周期自旋边界。在各边长至少为二的矩形格上，将坐标属于 $\{0,1\}$ 的站点按二进制编号，第 $0$ 轴是最低位。只在四条链 $S=\{(2,2),(5,3),(8,0),(1,1)\}$ 上取任意非交换小场，括号内依次为起点和方向。写 $H_e=-i\log U_e$、$\rho=\max_e\|H_e\|$。当 $\rho<1/256$ 时，Wilson 核八个跳跃项的总扰动至多为 $8(e^{2\rho}-1)<1$，因此自由谱隙 $1$ 保证可用固定围道定义解析的正谱投影 $P$。 [四链配置与树关联复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d2ca3fd9b24cc2591e2d49a308c04407fce60ee0/experiments/ch39-omega-research/replay/ch39-shell-overlap-kato-locality.py)
 
-令 $A$ 为从真空作径向 Kato 输运所得截面 $s_{\rm rad}$ 的连接。记 $V_\omega$ 为 $U_{xy}\mapsto e^{it\omega_x}U_{xy}e^{-it\omega_y}$ 的切向量，$\mu_\omega=\operatorname{Tr}(P\widehat\omega)$，其中 $\widehat\omega$ 是物质空间上的无穷小作用。删去 $S$ 后取一棵以 $o=0$ 为根的生成树。四条链互不共端、方向各异，所以每条删边都可用一个面的其余三边绕过。令 $\sigma_x(H)$ 为从 $x$ 到 $o$ 的树路上链对数的带符号和，$h$ 为 $H$ 在 $S$ 上的限制并在其余链上补零。定义
+设 $s_{\rm rad}$ 是从真空作径向 Kato 输运所得的单位截面，取实联络 $A=-i\langle s_{\rm rad},ds_{\rm rad}\rangle$。记 $V_\omega$ 为 $U_{xy}\mapsto e^{it\omega_x}U_{xy}e^{-it\omega_y}$ 的切向量，$\mu_\omega=\operatorname{Tr}(P\widehat\omega)$，其中 $\widehat\omega$ 是物质空间上的自伴生成元。删去 $S$ 后取一棵以 $o=0$ 为根的生成树。四条链互不共端、方向各异，所以每条删边都可用一个面的其余三边绕过。令 $\sigma_x(H)$ 为从 $x$ 到 $o$ 的树路上链对数的带符号和，$h$ 为 $H$ 在 $S$ 上的限制并在其余链上补零。定义
 $$
 r_x(h;\xi)=\mu_{\xi\mathbf1_x}(h)-A_h(V_{\xi\mathbf1_x}),\qquad
 \Theta(H)=\sum_x r_x(h;\sigma_x(H)).
@@ -63,7 +63,7 @@ $$
 $$
 d\Theta(V_\omega)=\sum_x r_x(h;\omega_x-\omega_o)=\mu_\omega-A(V_\omega).
 $$
-因此在半径 $1/256$ 内，$s_{\rm rad}e^\Theta$ 在这些四链场上精确满足每一站的 Ward 方程，包括离开四链支撑的规范方向。全维真空邻域上的体积一致局域等变测度仍待构造。
+乘以单位相位 $e^{i\Theta}$ 将实联络变为 $A+d\Theta$。因此在半径 $1/256$ 内，$s_{\rm rad}e^{i\Theta}$ 在这些四链场上精确满足每一站的 Ward 方程，包括离开四链支撑的规范方向。全维真空邻域上的体积一致局域等变测度仍待构造。
 
 **反射对的标量阈值（有限盒推导）。** 取偶数周期 $N\ge32768$，嵌入 $u\mapsto\operatorname{diag}(u,u^{-1},1,1,1)$，在 $12,34$ 平面各施一份单位磁通。交换相邻轴 $2,3$ 后磁通落在 $13,24$ 平面。原来的 $T_2,T_3$ 作用在不同磁通因子，彼此对易，故交换保持第五链的逆积闭合。固定坐标取向时，普法夫律与权重平方和给出两组指标 $(-6,-18)$ 与 $(6,18)$。两组的中心特征标均平凡，Wilson 作用量相同。标量规范拉普拉斯算子 $L=\sum_{j=1}^4(T_j-I)^*(T_j-I)$ 由站点置换给出酉等价，共享其全谱及由 $L$ 的实函数给出的标量门户读数。 [OmegaMath 方格规范协变性](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/src/OmegaMath/LatticeGauge/Basic.lean#L122)
 
