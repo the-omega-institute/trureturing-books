@@ -172,6 +172,18 @@ $$
 
 At $t=1/10$, an absolute error of up to $7.5\cdot10^{-7}$ on each trace reading still distinguishes which assignment has the higher trace.
 
+**Recovering the common edge-weight shift from a Gaussian ratio (rational calculation).** Use the two marked edges above. On $L_+$, give edges $u,v$ the respective weights $1+b+a,1+b-a$, and swap them for $L_-$, with $a>0$ and both weights positive. At squared mass $x>0$, write $D_\pm=\det(xI+L_\pm)$ and $Z_\pm=D_\pm^{-1/2}$. With respective edge increments $y,z$, the determinant is affine in each increment because each update has rank one. It therefore has the form $A+B_u y+B_v z+Cyz$, with all four coefficients depending only on $x$. The increment product is $b^2-a^2$ in both assignments, so $D_+-D_-=2a(B_u-B_v)$. The squared masses where the Gaussian weights coincide are independent of $b$. Rational elimination yields positive and negative signs at $x=0.107343806$ and $x=0.107343807$, respectively, bracketing a crossing.
+
+Fix $x=1$ and $a=1/50$ and use the log-weight ratio $G(b)=\log(Z_+/Z_-)$ as the reading. At this mass, $\Delta=D_--D_+>0$, and both determinants have the same derivative with respect to $b$, namely $D'=B_u+B_v+2Cb$. Thus
+
+$$
+-G'(b)=\frac{\Delta D'}{2D_+D_-}.
+$$
+
+Evaluate the determinant at $(y,z)=(0,0),(1,0),(0,1),(1,1)$ to obtain the four coefficients. Both determinants and $D'$ are positive and increasing. Bounding the numerator and denominator separately at the interval endpoints gives $1.097\cdot10^{-5}<-G'(b)<1.099\cdot10^{-5}$ for $0\le b\le1/5000$. Clip the measured log-weight ratio to the range of $G$ before inverting it. If each of the two log-weight readings has absolute error at most $3\cdot10^{-10}$, the mean-value theorem bounds the absolute error in $b$ strictly below $5.5\cdot10^{-5}$.
+
+Build both weighted matrices directly from the tetrahedra shared by pairs of four-simplices and use rational elimination at $b=0$ and $b=1/5000$. The resulting determinant ratios enclose $G(0)-G(1/5000)$ between $2.195\cdot10^{-9}$ and $2.197\cdot10^{-9}$. Even with absolute error $3\cdot10^{-10}$ in each of the four log-weight readings, the measured difference exceeds $9.95\cdot10^{-10}$.
+
 **The high squared-mass crossing at weak bias (rational calculation).** Use the equal-valence pair in the table. Subdivide $\{0,1,2,4,5\}$ in $T_2$ by inserting vertex $7$ to obtain the common parent. Paths A and B subdivide $\{0,1,2,4,6\}$ and $\{0,1,2,4,7\}$ respectively by inserting vertex $8$, then each subdivides $\{0,1,2,5,7\}$ by inserting vertex $9$. Label each child of the final subdivision by the old vertex it omits. In path A, set the weight of the dual edge joining children $7$ and $5$ to $1+h^2+\eta h^5$, and that of the edge joining $2$ and $1$ to $1-h^2$. All other edges have weight $1$. For $0<h,\eta\le 1/100$, the largest squared mass $x$ at which the Gaussian weights of a single scalar coincide satisfies
 
 $$
