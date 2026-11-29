@@ -242,6 +242,26 @@ where $e_j$ is elementary symmetric in the four $y_i$. Given $y_0$, take $y_1\eq
 The three supplemental $y_i$ have nonzero square residues modulo $7$, so they have square roots in $\mathbb Z_7$. The quaternion $(7\sqrt{y_i},6,4,\sqrt{-24-49y_i})/2$ realizes each supplemental node, with the last radicand congruent to $4$ modulo $7$. Taking Haar means of the four Lagrange basis polynomials makes the rule exact through degree three. Division by the support quartic extends this to degree four since $F=0$. As $L(y^k)=C_k/7^k$, the leading term of any monic cubic with roots in $\mathbb Z_7$ contributes $5/7^3$ to its Haar mean at the unique lowest valuation. Consequently all four weights are nonzero, and three nodes cannot suffice. For rational quaternions this gives a necessary condition for four-node exactness.
 :::
 
+::: {.example #ex-ch11-three-adic-sharp-cutoff title="Sharp four-node quadrature cutoff over the three-adics"}
+**Hand derivation.** On the quaternion sphere of squared norm $7$, write $w$ for the scalar coordinate and set $x=4w^2=28\kappa$. Extend this chapter's rational Haar moment functional $L$ linearly to $\mathbb Q_3$. With no prescribed node and weights in $\mathbb Q_3$, the minimum number of distinct $x$ values reproducing the spin-$0,1,2$ Gram matrix is exactly four. The five character products $\chi_0^2,\chi_0\chi_1,\chi_0\chi_2,\chi_1\chi_2,\chi_2^2$ have consecutive degrees zero through four, so Gram exactness amounts to matching the moments $(1,7,98,1715,33614)$.
+
+A rule on at most three nodes would give $L(S)=L(XS)=0$ for its monic support cubic $S$, padded with zero roots if necessary, since both polynomials vanish at every node. For each nonintegral square $a=x_i$, multiply its factor $X-a$ by $1/a$. As every nonzero square has even valuation, $1/a\in9\mathbb Z_3$, so the normalized factor is $-1$ modulo nine. The integral square residues modulo nine are $0,1,4,7$. Up to an overall sign modulo nine, the remaining product has degree $m$ and $r$ unit roots. Modulo three it reduces to $X^{m-r}(X-1)^r$.
+
+For $m=0$, the contraction $L(1)=1$ excludes the case. For $m=1$, the two contractions modulo three are $1-r$ and $2-r$, which cannot vanish together. For $m=2$, the first contraction at $r=0,1,2$ is respectively $2,1,1$ modulo three. For $m=3$, the first contraction gives $2,0,2,1$ respectively, leaving just one unit square $u$ and two squares divisible by nine. Modulo nine the two contractions then become $5-8u$ and $8-5u$. The first requires $u\equiv4$ and the second requires $u\equiv7$, a contradiction. This excludes all rules on at most three nodes, including zero and nonintegral nodes.
+
+To attain the bound, put $T=X(X-9)(X-36)$. Direct substitution gives $L(T)=-427$ and $L(XT)=-11809$. Set $d=L(XT)/L(T)=1687/61$. The support quartic on the four distinct values $x_i=0,9,36,d$ has zero Haar mean. For the first three values take $w=0,3/2,3$ and use the quaternion $(w,\sqrt{7-w^2},0,0)$, where the radicand is a unit congruent to one modulo three. Since $d\equiv1\pmod3$, the fourth quaternion is $(\sqrt{d}/2,1,1,\sqrt{5-d/4})$, with both radicands also units congruent to one modulo three. Hensel's lemma supplies the roots in $\mathbb Q_3$, and each squared norm is $7$.
+
+Taking the Haar means of the cubic Lagrange basis polynomials in node order gives the weights
+
+$$
+(\lambda_0,\lambda_1,\lambda_2,\lambda_3)=
+\left(\frac{2459}{6507},\frac{49735}{92178},
+-\frac{686}{41229},\frac{13845841}{139597322}\right).
+$$
+
+All four weights are nonzero. Interpolation gives exactness through degree three. Division by the support quartic extends exactness through degree four since its Haar mean is zero. The argument uses the three-adic linear extension of the rational Haar moments, and supplies an unconditional four-node lower bound for rational rules as well.
+:::
+
 ::: {.example #ex-ch11-two-adic-five-node-completion title="Five rational nodes forced by a modulo-eight obstruction"}
 Fix a rational quaternion of squared norm $7$ whose scalar coordinate $w$ is twice a fraction with odd numerator and odd denominator. Put $x=4w^2=28\kappa$. Any signed rational rule containing that quaternion needs at least five nodes to reproduce the Gram matrix of $\chi_0,\chi_1,\chi_2$. The same four supplemental quaternions work for every such prescription.
 
