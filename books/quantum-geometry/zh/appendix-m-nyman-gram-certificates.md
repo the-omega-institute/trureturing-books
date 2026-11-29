@@ -364,7 +364,7 @@ $$
 \le 5(1+1/p)^2\|T_Kc\|_{L^2((0,\infty),dx)}^2.
 $$
 
-最后一步使用 [Balazard 的对偶向量构造](https://arxiv.org/html/1812.04309v1#Thmprop2)所得的完整跳跃能量界。系数控制常数只取决于 $p$。例如 $p=2$ 时可用 $45/4$。若要将此常数用于上面的加权残差证书，实际误差向量 $d=r/s-b_*$ 也必须满足相同的支撑条件。
+Lean 验证了从带权系数平方和到半直线合成范数的[单素数幂支撑下界](lean:D5/S3/Observer/Hilbert/NymanPrimePowerGram.prime_power_weighted_gram_lower)。证明使用 [Balazard 的对偶向量构造](https://arxiv.org/html/1812.04309v1#Thmprop2)所得的完整跳跃能量界。系数控制常数只取决于 $p$。例如 $p=2$ 时可用 $45/4$。若要将此常数用于上面的加权残差证书，实际误差向量 $d=r/s-b_*$ 也必须满足相同的支撑条件。
 
 **实际零尾基的有限阶梯证书。** 固定 $K\ge2$。对显式基 $Z_k=e_k-e_1/k$（$2\le k\le K$），其函数 $\psi_k=\rho_k-\rho_1/k$ 在倒数整数区间上恰为常数：
 

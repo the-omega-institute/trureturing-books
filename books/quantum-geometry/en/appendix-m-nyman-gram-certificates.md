@@ -364,7 +364,7 @@ $$
 \le 5(1+1/p)^2\|T_Kc\|_{L^2((0,\infty),dx)}^2.
 $$
 
-The last inequality uses the complete jump-energy estimate from [Balazard's dual vectors](https://arxiv.org/html/1812.04309v1#Thmprop2). The coefficient-control constant depends only on $p$. For $p=2$ it is $45/4$. To use this constant in the weighted residual certificate above, the actual error vector $d=r/s-b_*$ must also have the indicated support.
+Lean verifies the [single-prime support bound](lean:D5/S3/Observer/Hilbert/NymanPrimePowerGram.prime_power_weighted_gram_lower) from the weighted coefficient sum to the half-line synthesis norm. The proof uses the complete jump-energy estimate from [Balazard's dual vectors](https://arxiv.org/html/1812.04309v1#Thmprop2). The coefficient-control constant depends only on $p$. For $p=2$ it is $45/4$. To use this constant in the weighted residual certificate above, the actual error vector $d=r/s-b_*$ must also have the indicated support.
 
 **Finite step certificates for the actual zero-tail basis.** Fix $K\ge2$. For the explicit basis $Z_k=e_k-e_1/k$ ($2\le k\le K$), the functions $\psi_k=\rho_k-\rho_1/k$ are exactly constant on reciprocal integer cells:
 
