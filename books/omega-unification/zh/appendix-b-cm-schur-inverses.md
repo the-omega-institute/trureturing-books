@@ -126,6 +126,74 @@ $$
 
 只把 $T_{11}$ 加入 $M$ 得到正定矩阵，其行列式为 $2$；实际 $M+T$ 的行列式却为 $-1$，在 $(-3/2,1)$ 上的值为 $-1/2$。因此舍去整个正尾是合法的单侧估计，选择性保留有限块的尾则不是。[精确有理核对与推导依据](https://github.com/the-omega-institute/trureturing-books/issues/3829)支持上述常数与反例；连续算子论证仍为手工推导。七包证书本身不能证明所显示的正交补不等式；下文的全格论证在更大空间中完整保留耦合。
 
+## 固定 Gamma 截断的支撑边界 {#sec-ou-appb-cm-truncation-boundary}
+
+补空间正性必须在优化逆界之前成立。长度九的估计不能只靠增加格数搬到长度十：对后者，固定 Gamma 截断本身已有负方向。下面是保留全部算术符号的手工推导（`ARGUED`），没有使用 CM 零点定位或 Dirichlet GRH。
+
+在 $\mathcal H_{10}=L^2((0,10);\mathbb C)$ 上仍以零延拓定义平移，置
+
+$$
+L_J^{(10)}=s_JI+V^{(10)}-K_J,\qquad
+s_J=a_0+2\sum_{j=0}^{J-1}\frac1{j+1/2},\qquad
+K_J=\sum_{j=0}^{J-1}K_{j+1/2}.
+$$
+
+$a_0$ 与算术系数沿用[完整 CM Weil 形式](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support)。由 $22026<e^{10}<22027$，对所有相关素数直接计算 $X^3-X-1$ 的根数，并枚举全部 $p^m\le22026$，恰得 $322$ 个非零算术项：$319$ 个普通项，以及 $25,625,15625$ 处的三个本原修正。另有 $316$ 个满足模 $5$ 筛选的候选幂迹为零。$23^4>e^{10}$，故仍没有活跃的 $23$ 惯性项。特别地，长度九的 $133$ 项清单不能直接复用。
+
+**一个相位相容的有理见证。** 取 $\delta=10/256$，用[完整整数输入与精确有理程序](https://github.com/the-omega-institute/trureturing-books/issues/4007#issuecomment-7262658974)给出的正整数 $w_0,\ldots,w_{255}$ 定义
+
+$$
+\begin{aligned}
+R_d&=\sum_{i=0}^{255-d}w_iw_{i+d}\quad(0\le d<256),\qquad R_{256}=0,\\
+g(u)&=\frac{w_i}{\sqrt{\delta R_0}}\quad(i\delta<u<(i+1)\delta),\qquad \|g\|_2=1,\\
+C_g(r)&=\frac{(1-t)R_d+tR_{d+1}}{R_0},
+\qquad r/\delta=d+t,\quad0\le t<1.
+\end{aligned}
+$$
+
+对 $p\ne5$，令 $e_p$ 为 $p$ 在模 $5$ 单位群中的阶。如果 $p\ne5,23$ 且上述三次多项式模 $p$ 无根，取 $\theta_p=\pi/e_p$；其余素数取 $\theta_p=0$。所有普通项都有 $e_p\mid m$，故各项的 $\sigma_{p,m}=\cos(m\theta_p)$ 都为 $\pm1$。同一素数的各幂使用同一个相位，不能独立翻转它们的符号。
+
+用带有理尾界的对数、平方根包络及上述整数相关式，逐项保留所有 $322$ 项，得到
+
+$$
+\begin{aligned}
+q&=\sum_{p^m<e^{10}}a_{m\log p}\sigma_{p,m}C_g(m\log p)
+ <-\frac{24127}{1000},\\
+s_{2048}&<\frac{10702}{625},\qquad s_{2048}+q<-7,\\
+s_{65536}&<s_{2048}+2\log32<\frac{4811}{200},\qquad
+s_{65536}+q<-\frac7{100}.
+\end{aligned}
+$$
+
+求和包括三个本原修正；整数向量只是待验输入，不以浮点特征值验收。最后一行不需组装更大的核：$1/x$ 的凸性给出 $1/(j+1/2)<\int_j^{j+1}dx/x$，对 $2048\le j<65536$ 求和即可。程序只用精确有理运算核对所列常数；以下连续结论仍由手工证明承担。
+
+**为何任何有限维投影都不能消除这个障碍？** 有限个不同素数的对数在 $\mathbb Q$ 上线性无关，否则清分母、取指数会违反唯一分解。Kronecker 稠密性因此给出 $t_n\to\infty$，使每个相关素数同时满足 $e^{it_n\log p}\to e^{i\theta_p}$。令 $f_n(u)=e^{it_nu}g(u)$。自相关在位移 $m\log p$ 上被乘以 $e^{it_nm\log p}$，从而
+
+$$
+\begin{aligned}
+\langle f_n,V^{(10)}f_n\rangle&\longrightarrow q,\qquad f_n\rightharpoonup0,\\
+\langle f_n,K_Jf_n\rangle&\longrightarrow0,\qquad
+\langle f_n,L_J^{(10)}f_n\rangle\longrightarrow s_J+q.
+\end{aligned}
+$$
+
+弱收敛由 Riemann–Lebesgue 引理给出：$g\overline h\in L^1$ 对每个 $h\in\mathcal H_{10}$ 成立。每个固定有限 $J$ 的 $K_J$ 有连续核，因而是紧算子，这证明第二行的核极限。若 $F\subset\mathcal H_{10}$ 为任意有限维子空间，其正交投影 $P_Ff_n\to0$。$L_J^{(10)}$ 有界，故 $h_n=(I-P_F)f_n$ 的范数趋于 $1$，能量仍趋于 $s_J+q$。于是
+
+$$
+\begin{aligned}
+\forall F\ (\dim F<\infty),\quad
+&\exists\,0\ne h\in F^\perp:
+\quad\langle h,L_{2048}^{(10)}h\rangle<-7\|h\|_2^2,\\
+1\le J\le65536\quad\Longrightarrow\quad
+&\exists\,0\ne h\in F^\perp:
+\quad\langle h,L_J^{(10)}h\rangle<-\frac7{100}\|h\|_2^2.
+\end{aligned}
+$$
+
+第二行沿用第一行的任意有限维 $F$，并使用 $s_J\le s_{65536}$。对任意有限格均值投影 $P_N$，还可要求见证属于 $C_c^\infty((0,10);\mathbb C)$ 且 $P_Nh=0$：先在 $L^2$ 中光滑逼近，再在每格减去一个积分为 $1$ 的固定内部光滑凸起乘以该格的积分误差。修正范数趋零，严格负界由有界性保持。
+
+因此，单纯细化有限格划分不能恢复这些截断的正补空间界；在长度十上沿这条路线继续，必须保留更多 Gamma 能量或改变归约。完整 Weil 型仍包含舍去的整个正 Gamma 尾，本见证没有给出它的负测试，也没有解决一般 Hecke、Dedekind、Artin GRH 或零点单重性。
+
 ## 仿射逆界与未解析残差
 
 保留残差的能量，能否修复只用标量正交补界的损失？下面的手工推导（`ARGUED`）检验一个具体改进，并把细格计算与连续算子之间的误差纳入证明。固定 $L=L_{2048}=sI+W$，其中 $W=V-\sum_{j=0}^{2047}K_{j+1/2}$。令 $P_N$ 为区间 $(0,9)$ 上 $N=4096$ 个等长格的常数投影，$Q_N=I-P_N$。它与七包投影 $P$ 不同。定义各自作用在相应子空间上的块
