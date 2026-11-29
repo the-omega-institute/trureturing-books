@@ -299,6 +299,30 @@ Direct integer quaternion multiplication evaluates $\operatorname{triad}(p_{\mat
 
 **When do the two orders agree? (Written derivation.)** At the identity ray $[1]$, take nonzero rational quaternion representatives $a=(s,u)$ and $b=(t,v)$ with scalar parts $s,t$ and vector parts $u,v$. The reversed products $ab$ and $ba$ have the same nonzero squared norm, so they lie on the same ray only if they are equal or negatives of each other. Hamilton multiplication gives $ab-ba=(0,2u\times v)$ and $ab+ba=2(st-u\cdot v,\,sv+tu)$. If $u\times v\ne0$, the equation $sv+tu=0$ forces $s=t=0$. Thus $[ab]=[ba]$ exactly when $u\times v=0$ or both quaternions are pure and $u\cdot v=0$. The second case includes $\mathbf{i}\mathbf{j}=\mathbf{k}$ and $\mathbf{j}\mathbf{i}=-\mathbf{k}$, which both normalize to $(0,0,0,1)$. The squared norm of $ab-ba$ also gives the fidelity $\kappa_{\mathrm{proj}}(ab,ba)=\bigl(1-2\lVert u\times v\rVert^2/(\lVert a\rVert^2\lVert b\rVert^2)\bigr)^2$. Independently rescaling the inputs by nonzero rationals multiplies both raw products by a common nonzero factor and preserves the canonical coordinates and fidelity.
 
+**Dense arithmetic gaps in reversal fidelity (written derivation).** Fix two distinct outer rays. Multiply all three representatives on the left by the inverse of the first outer representative to put the outer rays in the form $[1]$ and $[q]$. Common left multiplication by any nonzero $g$ sends each raw ternary product to the original product left-multiplied by $\lVert g\rVert^2g$, preserving the normalized inner product. Write $q=a+v$ with scalar part $a$ and nonzero pure part $v$, and set $n=\lVert v\rVert^2$. The raw reversed products $F=\bar yq$ and $G=q\bar y$ have the same nonzero squared norm. Their signed overlap $c=\langle F,G\rangle/\lVert F\rVert^2$ is determined by the three input rays because independent rescalings of the inputs multiply both products by the same factor. The fidelity is $c^2$, so excluding a target $s^2$ requires ruling out $c=s$ and $c=-s$.
+
+Choose a nonzero rational pure quaternion $p$ perpendicular to $v$ and set $P=\lVert p\rVert^2$. In the orthogonal basis $(1,v,p,vp)$ write $\bar y=A+Bp$, with $A,B\in\mathbb Q(v)$, and set $N(x+zv)=x^2+nz^2$. Since $pv=-vp$, the products are $F=Aq+B\bar q p$ and $G=Aq+Bqp$. Taking the inner product in the two orthogonal planes gives
+
+$$
+c=\frac{N(A)+c_0 P N(B)}{N(A)+P N(B)},\qquad
+c_0=\frac{a^2-n}{a^2+n}.
+$$
+
+Over the reals the fidelities fill $[\max(0,c_0)^2,1]$. Indeed, take $\bar y=t+p$. As $t$ increases from $0$, the signed overlap increases from $c_0$ and tends to $1$. The choice $\bar y=1$ attains $1$. Restricting $t$ to rational values gives a dense set of fidelities in the same real interval. For $c_0<c<1$, rational attainment requires $P(c-c_0)/(1-c)=N(A/B)$.
+
+Let $\ell$ be an odd prime at which $n$ is a unit and $-n$ is a nonsquare modulo $\ell$. Every nonzero norm $x^2+nz^2$ has even $\ell$-adic valuation. After factoring $\ell^{\min(v_\ell(x),v_\ell(z))}$ from $x,z$, at least one remaining coordinate is a unit and the weighted sum of squares is nonzero modulo $\ell$. Primes with this property can avoid any finite set of primes. Write $n$ as a positive integer $d$ times a rational square. Take $m=8dE-1$, with the positive integer $E$ divisible by all primes to be avoided, including the prime divisors of the numerator and denominator of $n$. Quadratic reciprocity gives the Jacobi symbol $\left(\frac{-d}{m}\right)=-1$ because $m\equiv-1\pmod{8d}$. Thus $-d$ is a nonsquare modulo at least one prime dividing $m$, and that prime avoids the listed primes.
+
+Choose two such distinct primes $\ell_+,\ell_-$ that also avoid the primes at which $P$ or $1-c_0$ is a nonunit or the denominator of $c_0$ vanishes. Require the rational root $s$ to satisfy
+
+$$
+s\equiv c_0+\ell_+\pmod{\ell_+^2},\qquad
+-s\equiv c_0+\ell_-\pmod{\ell_-^2}.
+$$
+
+The respective numerators $s-c_0$ and $-s-c_0$ have valuation $1$, and the denominators $1-s$ and $1+s$ are units at the respective primes. Each branch inside the real feasible range therefore fails the norm condition. The congruences exclude $c=c_0$, and with $\max(0,c_0)<s<1$ neither branch equals $1$. Let $H=\ell_+^2\ell_-^2$. For every denominator $D\equiv1\pmod H$, the Chinese remainder theorem gives a fixed residue class for the numerator of $s=M/D$. Consecutive permitted numerators differ by $H$, so every open root interval $(u,w)$ contains such an $s$ whenever $D>H/(w-u)$. Squaring gives an unattainable rational-square target in every open subinterval of the real fidelity range. When the outer rays coincide, the fidelity is constantly $1$.
+
+For example, take $q=1+2\mathbf i$ and $p=\mathbf j$. The candidate fidelity $1/16$ has branches $c=\pm1/4$, which require $x^2+4z^2$ to equal $17/15$ and $7/25$, respectively. The first has valuation $-1$ at $3$ and the second has valuation $1$ at $7$, excluding both branches. The middle representative $y=1-\mathbf j$ gives fidelity $1/25$.
+
 ## 3.4 The Real-Shadow Completion Boundary: From Rank-Five Embedding to Unit-Quaternion Isomorphism {#sec-ch03-real-shadow-completion}
 
 On the classical side, `TernaryComparison` has a real-valued reading and assumes cancellation, associativity, symmetry, separation, nonnegativity, bilateral invariance, and finite Gram positivity for real coefficients. Consider noncommutative models on preconnected, locally compact carriers with continuous ternary transport and with $y\mapsto\kappa(x,y)$ continuous at $y=x$ for each $x$. Require a map into $\mathbb R^d$ that is continuous and injective on a neighborhood of a point, and a feature map into $\mathbb R^r$ whose inner product gives the reading. A model in this class exists exactly when $d\ge3$ and $r\ge5$. The signed real unit quaternions attain $(d,r)=(3,5)$ with reading $(1+\langle u,v\rangle)/2$ and imaginary coordinates on the positive-real-part hemisphere. See the frozen classical declaration [`exists_model_tfae`](lean:D5/S3/Quantum/AURICOmega/DimensionRankRealization.exists_model_tfae).
