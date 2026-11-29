@@ -387,6 +387,43 @@ Add the four fixed quaternions $(r,6,4,\sqrt{-24-r^2})/2$ for $r=7,14,21,28$. Th
 For the prescribed node, the weight's numerator is the Haar mean of the monic quartic on the four supplemental nodes. After division by $7^5$ its residue is $2-5(1+4+9+16)\equiv6$ modulo $7$, so the numerator has valuation $5$. Its denominator is the product of four differences of valuation $s$. At each supplemental node, the deleted quartic has only one root of nonpositive valuation, giving a numerator of valuation $s+3$. The denominator includes one difference with $x_0$ and three supplemental differences. Among the supplemental differences only the pair $9,16$ contributes another factor of $7$ after removing $49$. Thus the weight valuations, in order, are $(5-4s,-3,-3,-4,-4)$, and every weight is nonzero. The four-node obstruction also applies to rational rules on this sphere.
 :::
 
+::: {.example #ex-ch11-rational-anchor-pairs title="Sixty-four rational anchor pairs exclude two simultaneous weight failures"}
+**Exact calculation.** On the quaternion sphere of squared norm seven, set $x=4w^2$ and use the Haar moments $L(X^k)=7^k C_k$ for $0\le k\le4$. On five distinct nodes, a Lagrange weight vanishes exactly when the quartic formed by deleting that node has Haar mean zero. For candidate values $a,b,c,d$, consider two five-node rules. Append $c,d$ to $(a,b,e_1)$ in the first and $b,d$ to $(a,c,e_2)$ in the second. Here $e_1=R(a,a,b)$, $e_2=R(a,a,c)$, and
+$$
+R(r,s,t)=\frac{L(X(X-r)(X-s)(X-t))}{L((X-r)(X-s)(X-t))}.
+$$
+Assume the denominators are nonzero. If the first rule has weight zero at $b$, it forces $d=R(e_1,a,c)$. If the second rule also has weight zero at $a$, then $L((X-e_2)(X-b)(X-c)(X-d))=0$.
+
+Take $a=(3+32/q)^2$ and $b=(5-32/r)^2$, with $q,r$ each chosen from $\{15,17,19,21,23,25,27,35\}$. Both values lie in $(0,28)$ and their residues modulo $32$ are $9$ and $25$, respectively. Both come from rational quaternions. For $q=r=15$, the points are $(77,1,3,19)/30$ and $(43,1,15,65)/30$. In general, take $(n,m)$ to be $(3q+32,q)$ or $(5r-32,r)$. The positive integer $28m^2-n^2$ is three modulo eight. By the three-square theorem, it equals a sum $i^2+j^2+k^2$ of integer squares, so $(n,i,j,k)/(2m)$ has squared norm seven.
+
+Write $c=a+16z$. For $j=0,1,2$, set $A_j(u,v)=L(X^j(X-u)(X-v))$. Define
+$$
+\begin{aligned}
+E&=A_1(a,a)-b A_0(a,a), & N&=A_2(a,a)-b A_1(a,a),\\
+T&=A_1(a,a)-c A_0(a,a), & U&=A_2(a,a)-c A_1(a,a),\\
+V&=E A_1(a,c)-N A_0(a,c), & W&=E A_2(a,c)-N A_1(a,c).
+\end{aligned}
+$$
+The three ratios are $e_1=N/E$, $e_2=U/T$, and $d=W/V$. Thus the second zero weight requires
+$$
+P(z)=L\bigl((TX-U)(VX-W)(X-b)(X-c)\bigr)=0.
+$$
+The first two factors and the last factor each have degree at most one in $z$, so $P$ has degree at most three. For each $(q,r)$, clear the coefficient denominators and divide by the positive greatest common divisor of the integer coefficients. At the prime $p$ in the corresponding cell, the resulting cubic has nonzero leading coefficient and takes nonzero values at every residue $0,\ldots,p-1$.
+
+| $q\backslash r$ | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 35 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 15 | 11 | 41 | 19 | 23 | 23 | 11 | 11 | 13 |
+| 17 | 3 | 13 | 5 | 3 | 13 | 11 | 3 | 31 |
+| 19 | 3 | 17 | 5 | 3 | 17 | 11 | 3 | 11 |
+| 21 | 11 | 19 | 5 | 5 | 23 | 11 | 11 | 11 |
+| 23 | 3 | 5 | 29 | 3 | 5 | 13 | 3 | 17 |
+| 25 | 3 | 31 | 13 | 3 | 23 | 11 | 3 | 13 |
+| 27 | 11 | 23 | 5 | 5 | 43 | 13 | 11 | 11 |
+| 35 | 3 | 11 | 11 | 3 | 13 | 31 | 3 | 17 |
+
+For $(q,r)=(15,15)$, the primitive cubic reduces to $4z^3+8z^2+10z+7$ modulo eleven. Its values on the eleven residues are $7,7,3,8,2,9,9,4,7,9,1$. If a reduced fraction $h/k$ were a rational root and $p$ divided $k$, multiplying the equation by $k^3$ and reducing modulo $p$ would force $p$ to divide the leading coefficient. If $p$ did not divide $k$, then $h/k$ would give a root modulo $p$. The tests in the table exclude both possibilities. Thus none of the sixty-four anchor pairs admits a rational solution to the two specified zero-weight equations. The case of arbitrary rational anchors remains open.
+:::
+
 Taking stock of the last two chapters, it may seem as if every irrational and transcendental has already been banished: $E_n(\kappa)$ eliminated $\sqrt{\kappa}$ from every integer spin shell and closed all-degree character fusion with zero axioms ([@thm-ch10-even-char-product-sum]), $H(a, b, c, d)$ eliminated $\pi$ and Riemann limits from spherical integration and verifies orthonormality of the integer-spin characters at every degree on the strict backend with zero axioms ([@thm-ch11-all-degree-peter-weyl-orthonormal]), and even the condensed-matter $5d^8$ quadrupole tensor turned out to be fractions over $7$. Yet an honest mathematician must confront one sharper boundary: **when a physical observable genuinely encounters a quadratic irrational—unit-normalizing the equatorial state `pHalf = (1, 1, 0, 0)` along its ray (requiring $\sqrt{2}$), saturating the CHSH Tsirelson ceiling $2\sqrt{2}$, or closing pentagonal golden Chebyshev cycles (requiring $\varphi = \frac{1 + \sqrt{5}}{2}$)—must we surrender and retreat to the classical continuum $\mathbb{R}$ and the axiom of choice?**
 
 [Chapter 12](ch12-algebraic-extensions-and-schur-positivity.md) delivers an emphatic no: building zero-axiom quadratic extensions directly as ordered pairs over `QRat`, and combining them with exact rational Lagrange–Gram and Schur complement positivity, lets us capture every such algebraic extremum and positivity certificate without importing a single continuum axiom.
