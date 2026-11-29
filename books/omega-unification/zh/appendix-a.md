@@ -100,6 +100,16 @@ $$
 | [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-nine-cycle.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-nine-cycle.py) | `stdlib` / Arb | $D = 392$ 处用九环二次代数解显式达成 24 态极小辅助维数的对称构造证书 |
 | [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-minimal-memory.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-minimal-memory.py) | `python-flint` (`fmpq_mat`) | 固定旧块需 38 态与秩十九正定修正需 19 态的精确有理矩阵双极小构造 |
 
+**第 11 章的真空矩复算：绝对与相对斜率容差的最大偏离。** 取两组各含八个单位权重态的正质量谱，裸真空项取零。参考谱的平方质量为 $i/2$（$1\le i\le8$）。比较谱的末项固定为 $4+10^{-8}$，其余七项在参考值的 $10^{-7}$ 邻域内拟合，使两谱在逆截断 $1$ 的热迹导数（从 $0$ 到 $4$ 阶）以及 $J_0,J_1$ 相同，其中 $J_p=\int_1^\infty H(u)u^{p-3}\,du$。区间压缩给出该拟合的精确解。在 $[2.72485678499,2.74485678500]$ 和 $[5.53997751405,5.55997751406]$ 两个区间内，分别为两谱选择逆截断 $s,t$，令热迹 $h(s)=g(t)$ 精确相等。可行曲线的两端由两谱热迹值域的交集确定。
+
+记 $v_h=-h'(s)>0$、$v_g=-g'(t)>0$。每个斜率读数的最小绝对容差为 $E=|v_h-v_g|/2$，最小相对容差为 $R=2E/(v_h+v_g)$。用起点与终点的读数将两者各自归一化为 $x=(E-E_0)/(E_1-E_0)$ 和 $y=(R-R_0)/(R_1-R_0)$。设 $q=2/(v_h+v_g)$，撇号表示沿 $t$ 求导。逐段区间运算给出 $E,E',q',q''>0$ 和 $E''<0$，因而
+
+$$
+\frac{d^2R}{dE^2}=\frac{2q'}{E'}+\frac{E(q''E'-q'E'')}{(E')^3}>0.
+$$
+
+因此 $x-y$ 严格凹，且在两端均为零。对 $dR/dE=(R_1-R_0)/(E_1-E_0)$ 作区间二分，可定位唯一的最大值。两个区间内，最大偏离分别约为 $0.004242$ 和 $0.006744$，发生在 $x$ 约为 $0.502964$ 和 $0.506772$ 的位置，均越过绝对容差的中点。两谱在固定积分下限 $1$ 仍有约 $2.56591\times10^{-13}$ 的 $J_2$ 差值。这里比较的是 [第 11 章的约化固有时矩](ch11-induced-gravity-and-dark-energy.md#sec-ch11-four-layer-hits)。[第 13 章](ch13-winding-ladder-and-joint-vacuum.md) 的总阶数 $33$ 读数取相对作用量对绕行相位的导数。
+
 ## A.4 本地复现环境、断言规程与标准核验命令 {#sec-ou-appa-reproducibility}
 
 仓库中全部脚本按依赖分为两档：纯整数、有理数与组合证书仅需 **Python 3 标准库**；使用严格实复球算术（Arb）或精确有理矩阵（FLINT `fmpq_mat`）的证书需要 **`python-flint 0.9.0`**。少数多面体有限元探索与连续试探拟合脚本另使用 **`NumPy 2.x`**（其最终不等式仍由 `python-flint` 独立外包认证），八面体手征精确矩阵运算另使用 **`SymPy 1.14`**；`ShellProjection.lean` 使用 **Lean `v4.35.0`** 核验。
