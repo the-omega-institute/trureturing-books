@@ -289,6 +289,20 @@ Compute every observable directly in integers:
 
 These anchors generate the cube rotation group of $24$ rays, with two cosets distinguished by whether the rotation preserves one fixed regular tetrahedron on alternating cube vertices. Modulo positive rational scaling, each ray has two signed lifts. Choose one per ray and count the ordered ternary products whose signed output agrees with the chosen lift on its ray. Record the counts with all three inputs in the first coset, all in the second, and across both cosets, in that order. Exact enumeration with integer quaternions (NUM) identifies choices that differ by an overall sign in either coset. Among these normalized choices, those attaining $(1080,1080,5616)$ split into three orbits of sizes $192$, $192$, and $64$ under left and right translation and inversion. The choices attaining $(1000,1000,5888)$ form one orbit of size $576$. Translations preserve the ternary product, and inversion exchanges the two outer inputs in the corresponding inverted product. A symmetry can also exchange the two same-coset counts. [Integer census, normalized masks and orbit replay](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254774806)
 
+**Counting candidates for reversed products (written derivation).** Take outer rays $[1]$ and $[q]$, where $q=1+p\mathbf i+b\mathbf j$, $1\le b<p$, and $\gcd(p,b)=1$. For an integer $1\le H<p/2$, consider planar representatives $m_j=(H,j,y_j,0)$ of candidate middle rays, where $1\le j\le H$ and $y_j=\lfloor bj/p+1/2\rfloor$. Write $E_j=|bj-py_j|$. For any other representative $(s,X,Y,0)$ of the same ray, $E_j/H=|bX-pY|/|s|$. We can therefore compare residuals using the common scalar coordinate $H$. Write $N=1+p^2+b^2$ and $S_j=H^2+j^2+y_j^2$. The products $\bar m_jq$ and $q\bar m_j$ have common squared norm $NS_j$ and squared difference $4E_j^2$. With $u_j=E_j^2/S_j$, their fidelity deficit is $4u_j(N-u_j)/N^2$, strictly increasing for $0<u_j<N/2$. The residual bound $E_j<p/2$ puts each $u_j$ in this range. Since $y_j$ is nondecreasing, the denominator increases strictly with $j$. The residuals are positive, so a larger index with residual at most $E_j$ rules out $j$ as a minimizer. It suffices to consider strict residual records as the indices descend from $H$.
+
+Suppose the current index is $x$ and its record residual is $R=E_x$. For an integer interval $1\le L\le U<x$, the number of indices with $E_j<R$ is
+
+$$
+C_R(L,U)=\sum_{j=L}^U
+\left(\left\lfloor\frac{bj+R-1}{p}\right\rfloor-
+      \left\lfloor\frac{bj-R}{p}\right\rfloor\right).
+$$
+
+The difference in parentheses counts the integer multiples of $p$ strictly between $bj-R$ and $bj+R$. There is at most one because $0<2R<p$. If $x=1$ or $C_R(1,x-1)=0$, the record sequence is complete. Otherwise, binary search for the largest left endpoint $L$ with $C_R(L,x-1)>0$ locates the next record directly. A Euclidean recurrence evaluates the two floor sums.
+
+For $(p,b,H)=(10000003,400,25000)$, the last index has residual $3$. Every earlier $bj$ is at distance at least $400$ from both $0$ and $p$. One interval count certifies that the last index is the only record. At $(p,b,H)=(101,2,24)$, the residual is $E_j=2j$, and every descending index sets a new record.
+
 Item 4 above is not merely a hand check (`NUM`): without GCD reduction or `Quot.sound`, the next zero-axiom theorem frozen in `OmegaInit` and `OmegaMath` certifies noncommutativity directly on the projective ray equivalence `Ternion.RayEquiv`:
 
 ::: {.theorem #thm-ch03-phalf-qhalf-noncommutative title="Projective Ternary Noncommutativity Witness for Quarter-Turns about Perpendicular Axes" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.phalf_qhalf_noncommutative"}
