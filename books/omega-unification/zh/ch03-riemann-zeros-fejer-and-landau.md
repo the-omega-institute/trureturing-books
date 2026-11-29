@@ -22,7 +22,7 @@
 
 在一个四根模型中，取 $F(z)=(z^2-1)(z^2-4)$，则 $K(x,y)=\sum_{r\in\{-2,-1,1,2\}}1/((x-r)(y-r))$。行探针 $(-5/6,-2/3,-1/2)$ 位于 $(-1,1)$，列探针 $(3/2,5/3,11/6)$ 位于 $(1,2)$。九个元素的最小值为 $16/35$，九个二阶子式的最小值为 $11727/30800$，三阶行列式却为 $-212232312/24631289375$。根 $1$ 对这块矩阵的贡献逐项为负，单独改变其权重只产生秩一改动。权重取 $1650/38041$ 时三阶行列式恰好为零。若行列用同一组探针，得到的 Gram 矩阵半正定，其主子式均非负。[精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262563115)
 
-下列冻结定理将经典 RH 等价地改写为两道判据。一侧是积分曼戈尔特（Mangoldt）余项 $U(x)$ 相对第一李质量包络 $M\sqrt{x}$ 的**最终对数平方费耶尔差额**，另一侧是凯莱变换把临界线 $\operatorname{Re}s=1/2$ 卷成去掉 $1$ 的单位圆时的**零径向亏量**。凯莱算子恒等式以完整零点数据及覆盖条件为输入。独立的希尔伯特—波利亚路线仍须从不预设零点位置的算术或几何构造出发，建立相应的谱识别与酉性。
+下列冻结定理将经典 RH 等价地改写为两道判据。一侧是积分曼戈尔特（Mangoldt）余项 $U(x)$ 相对第一李质量包络 $M\sqrt{x}$ 的**最终对数平方费耶尔差额**，另一侧要求**每个非平凡 $\zeta$ 零点的对数径向亏量都为零**。其几何依据是凯莱变换把临界线 $\operatorname{Re}s=1/2$ 映到去掉 $1$ 的单位圆。凯莱算子恒等式以完整零点数据及覆盖条件为输入。独立的希尔伯特—波利亚路线仍须从不预设零点位置的算术或几何构造出发，建立相应的谱识别与酉性。
 
 ::: {.theorem #thm-ou-ch03-fejer-gap title="曼戈尔特费耶尔临界差额与凯莱单位圆临界线判据" lean="D5/S3/Weil/Mertens/IntegratedExplicit/MangoldtFejerGap.rh_iff_eventually_fejer_gap D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion D5/S3/Midline/Cayley/ZeroHilbertCayleyUnitarity.cayley_unitarity_defect_formula_on_zero_hilbert_space"}
 1. **费耶尔临界差额充要判据**（[`rh_iff_eventually_fejer_gap`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/MangoldtFejerGap.rh_iff_eventually_fejer_gap)）：记第一李质量 $M := \mathrm{firstLiMass} = 2 + \gamma_{\mathrm{EM}} - \ln(4\pi)$，记 $U(x)$ 为完整积分曼戈尔特余项。经典黎曼假设（`RiemannHypothesis`）成立，当且仅当对每个实数 $c < \frac{1}{48}$，存在充分大的门槛使所有充分大的实数 $x$ 均满足
