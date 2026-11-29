@@ -299,6 +299,31 @@ Evaluating `S5.degreeFourAction` on the five constructors of `S5.DegreeFourLine`
 
 On $V_2$ the unnormalized spherical eigenvalues are $54/25$ twice and $-74/25$ three times. Their sum $-114/25=6(-19/25)$ checks the trace calculation. For $V_3,\dots,V_6$, expand the six unscaled matrices on degree-$d$ monomials with $d=2\ell$ and sum to obtain $H_d$. The symmetric-power inner product in this basis has matrix $W_d=\operatorname{diag}_{r=0}^d(1/\binom dr)$. The spherical sum operator is $5^{-d/2}H_d$. For $d=6,8,10,12$, all leading principal minors of $20\cdot 5^dW_d-H_d^{\mathsf T}W_dH_d$ are positive by exact rational computation (`NUM`). Sylvester's criterion gives the strict bound on all four shells.
 
+::: {.example #ex-ch15-hecke-window-girth-163 title="Detecting a Hecke Window from 162 Tree Moments"}
+Put $I=(11/40,89/200)$. In every finite six-regular graph of girth at least $163$, each of $I$ and its reflection $-I$ contains at least $N/20000$ adjacency eigenvalues counted with multiplicity, where $N$ is the number of vertices. Both intervals avoid the six conjugate roots in [@ex-ch15-hecke-window-conjugates]. The cubic $y^3-5y^2+6y-1$ changes sign across each of $((89/200)^2,(223/500)^2)$, $(1,2)$, and $(3,4)$, placing the three squared values in these intervals.
+
+Let $L$ be the root moment functional of the six-regular tree. The odd moments vanish, and the even moments $t_k=L(x^{2k})$ satisfy $t_0=1$ and
+
+$$
+t_k=\sum_{j=1}^k \frac{6\cdot5^{j-1}}{j}\binom{2j-2}{j-1}t_{k-j}.
+$$
+
+Between its first and last steps, a first-return walk follows the radial profile of a Dyck path of semilength $j-1$. The first outward step has $6$ choices and each later outward step has $5$.
+
+Take $w(x)=(40x-11)(200x-89)$. Set $p_0=1$, $p_1=x$, $p_2=x^2-6$, and for $j\ge2$ set $p_{j+1}=xp_j-5p_{j-1}$. Of the leading principal minors of $G=(L(wp_i p_j))_{0\le i,j\le80}$, the first $80$ are positive and the last is negative by exact arithmetic (NUM). Let $H$ be the leading square block of order $80$ and let $h$ be the first $80$ entries of the last column. With $v=(-H^{-1}h,1)$ and $s=\sum_i v_i p_i$, the polynomial $F=ws^2$ has degree $162$ and $L(F)=-E<0$. It is nonnegative outside $I$.
+
+On $I$, completing the square gives $-w\le2000(89/200-11/40)^2$. Put $u=x/(2\sqrt5)$. For $j\ge2$, the Chebyshev polynomials of the second kind give $p_j=5^{j/2}(U_j(u)-U_{j-2}(u)/5)$ and $|U_j(u)|\le (1-u^2)^{-1/2}\le21/20$. Together with $p_0$, $p_1$, and $\sqrt5<9/4$, this gives $-F\le M$, where
+
+$$
+B=\sum_i |v_i|5^{\lfloor i/2\rfloor}(9/4)^{i\bmod 2},
+\qquad M=2000(89/200-11/40)^2(63B/50)^2.
+$$
+
+Exact rational arithmetic gives $E/M>1/20000$ (NUM).
+
+At this girth, the closed-walk counts at each vertex agree with those at the tree root through order $162$. A nonempty closed walk left after cancelling immediate reversals would contain a cycle shorter than the girth. Thus the adjacency spectral measure at each vertex has mass at least $E/M$ in $I$. The vanishing odd tree moments give the same bound on $-I$ using $F(-x)$. Taking the trace of each spectral projection counts the eigenvalues. Whether girth $108$ forces nine adjacency eigenvalues in the original window remains open.
+:::
+
 ::: {.example #ex-ch15-hecke-window-conjugates title="Algebraic-Integer Conjugates Across a Spectral Window"}
 An integer adjacency matrix has a monic integer characteristic polynomial. If one eigenvalue lies in the closed radius-$1/8$ window about $-2/5$, its algebraic conjugates must occur in the spectrum with the same multiplicity. The six roots of the reflected cubic factors $x^3-x^2-2x+1$ and $x^3+x^2-2x-1$ give an explicit test. With $y=x^2$, the three squared values $y_i$ are the roots of $y^3-5y^2+6y-1$. This cubic changes sign across each of $(19/100,1/5)$, $(3/2,8/5)$, and $(16/5,33/10)$. Only the first interval lies in the squared window $[121/1600,441/1600]$. The other two lie outside it in $[0,20]$.
 
