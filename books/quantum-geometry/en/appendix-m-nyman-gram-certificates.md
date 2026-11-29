@@ -589,7 +589,7 @@ $$
  \le \frac{E_M}{M^3}+\frac{\mu/120+3|D_M|/4}{M^4}.
 $$
 
-Intersect this interval with $[0,\beta_k/M]$ and add rational intervals for the retained cells. For fixed $k>1$, the new upper endpoint divided by $\beta_k/M$ tends to $1/4$. The explicit finite bound retains its phase-dependent constants. The combined interval gives a rational midpoint $\widehat q$ and half-width $\varepsilon$ satisfying $|q-\widehat q|\le\varepsilon$. When each half-width is at most $\beta_k/P$, use these widths in the anchor error box above and keep the midpoint and box fixed during the cellwise Gram updates. For a candidate $r$ with actual nonzero tail moment $s$, write $r/s=e_1+Zy$, so $y_k=r_k/s$. With any $g$ certified above, define
+Intersect this interval with $[0,\beta_k/M]$. For fixed $k>1$, the upper endpoint of this omitted-tail interval divided by $\beta_k/M$ tends to $1/4$. The explicit finite bound retains its phase-dependent constants. Adding rational intervals for the retained cells then gives a rational midpoint $\widehat q$ and half-width $\varepsilon$ satisfying $|q-\widehat q|\le\varepsilon$. When each half-width is at most $\beta_k/P$, use these widths in the anchor error box above and keep the midpoint and box fixed during the cellwise Gram updates. For a candidate $r$ with actual nonzero tail moment $s$, write $r/s=e_1+Zy$, so $y_k=r_k/s$. With any $g$ certified above, define
 
 $$
 \begin{aligned}
