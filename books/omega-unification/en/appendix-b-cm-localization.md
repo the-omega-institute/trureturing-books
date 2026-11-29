@@ -692,6 +692,108 @@ Since $\|Q_NWp-z\|_2^2\ge0$ and $P_Nz=0$, we have $x^*Ex\ge2\langle z,Wp\rangle-
 
 The exact necessary and sufficient condition remains $M-B_N^*D_N^{-1}B_N\succeq0$, where $B_Nx=Q_NWp$ and $D_N=Q_NLQ_N|_{Q_N\mathcal H}\succeq I/2$, hence $D_N^{-1}\preceq2I$. This exact comparison still requires proof. Nonnegativity on the whole length-nine test class remains open; positivity for arbitrary support and general Hecke, Dedekind, and Artin GRH require further arguments.
 
+**Quadratic Inverse Bounds and Continuous Projection Errors.** A scalar inverse bound discards the residual's direction; retaining its first and second energy moments systematically tightens the sufficient condition. The following remains a manual derivation (ARGUED). Identify the cell coefficient space isometrically with $\operatorname{ran}P_N$, and abbreviate $B=B_N$, $D=D_N$. The rational certificate above also gives $s<35/2$. Since the Gamma operator is nonnegative, $I/2\preceq D\preceq33I$. For $m\ge0$, define
+
+$$
+\begin{aligned}
+A_m(D)&=\frac1{33}\sum_{k=0}^{m-1}(I-D/33)^k
+                     +2(I-D/33)^m,\\
+A_m(t)-t^{-1}&=(2-t^{-1})(1-t/33)^m\ge0
+                    \qquad(1/2\le t\le33).
+\end{aligned}
+$$
+
+The empty sum is zero. Spectral calculus gives $A_0(D)=2I$ and monotone decrease of $A_m(D)$ to $D^{-1}$, with uniform error at most $2(65/66)^m$. In particular,
+
+$$
+\begin{aligned}
+A_2(D)&=\frac{68}{33}I-\frac{133}{1089}D+\frac2{1089}D^2,\\
+H_2&=M-\frac{68}{33}B^*B
+       +\frac{133}{1089}B^*DB-\frac2{1089}B^*D^2B.
+\end{aligned}
+$$
+
+Thus $H_2\succeq0$ suffices for $L\succeq0$. Here $B^*D^2B=(DB)^*(DB)$ is the true continuous operator moment; the square of a fine-cell compression cannot simply replace it. The quadratic inverse bound also has a sharp worst-case error:
+
+$$
+0\le A_2(t)-t^{-1}\le\frac{500}{363},\qquad
+\frac{500}{363}-(A_2(t)-t^{-1})
+ =\frac{(t-3)^2(121-2t)}{1089t}.
+$$
+
+Equality in the upper bound holds at $t=3$. Increasing the order tightens the inverse bound, but second order alone does not guarantee the whole Schur condition.
+
+The continuous error can be retained explicitly. Subdivide each coarse cell into $32$ cells and let $R$ project onto fine-cell constants, $T=I-R$, and $\Pi=R-P_N$. For $p\in\operatorname{ran}P_N$, write
+
+$$
+\begin{aligned}
+Bp&=z+e,&z&=\Pi Wp,&e&=TWp,\\
+D_R&=\Pi D\Pi,&C&=TD\Pi,&D_T&=TDT,\\
+h_{2,R}(p)&=\langle p,Lp\rangle-\frac{68}{33}\|z\|_2^2
+ +\frac{133}{1089}\langle z,D_Rz\rangle
+ -\frac2{1089}\|D_Rz\|_2^2.
+\end{aligned}
+$$
+
+Here $Cz=TWz$, while $\|Dz\|_2^2=\|D_Rz\|_2^2+\|Cz\|_2^2$. Centering $D$ at $67I/4$ gives $\|C\|\le65/4$. Put $\beta=133/1089$, $\gamma=2/1089$. Then
+
+$$
+\begin{aligned}
+TA_2(D)z&=-\beta Cz+\gamma(CD_Rz+D_TCz),\\
+\|TA_2(D)z\|_2
+ &\le(\beta+33\gamma)\|Cz\|_2
+                  +\frac{65\gamma}{4}\|D_Rz\|_2.
+\end{aligned}
+$$
+
+The polynomial $A_2(t)$ decreases on this spectral interval, with endpoint values $2$ and $1/33$. Expand $\langle z+e,A_2(D)(z+e)\rangle$ and bound the pure $e$ term using $A_2(D)\preceq2I$. This gives
+
+$$
+\begin{aligned}
+\langle p,H_2p\rangle\ge h_{2,R}(p)
+ &-\gamma\|Cz\|_2^2-2\|e\|_2^2\\
+ &-2\|e\|_2\left((\beta+33\gamma)\|Cz\|_2
+                  +\frac{65\gamma}{4}\|D_Rz\|_2\right).
+\end{aligned}
+$$
+
+This retains both the second moment omitted by compression and the cross-block action in the error. The [integer input and complete rational certificate](https://github.com/the-omega-institute/trureturing-books/issues/3857) supply a nonzero real cell-constant function $p$, checking strictly on $131072$ fine cells that
+
+$$
+\begin{aligned}
+12&<\frac{\langle p,Lp\rangle}{\|p\|_2^2}<13,&
+\frac{h_{2,R}(p)}{\|p\|_2^2}&>\frac{107}{25},\\
+\frac{\|e\|_2}{\|p\|_2}&<\frac35,&
+\frac{\|Cz\|_2}{\|p\|_2}&<3,&
+\frac{\|D_Rz\|_2}{\|p\|_2}&<60.
+\end{aligned}
+$$
+
+The certificate retains all $133$ signed arithmetic terms and the primitive corrections at $25,625$. Exact integer convolution and rational Taylor remainders enclose the fine-cell kernel, with operator rounding error below $10^{-20}$. Let $z_0$ be the residual obtained from the rational kernel; then $\|z-z_0\|_2<10^{-20}\|p\|_2$, and the certificate checks $\|z_0\|_2<(15/4)\|p\|_2$. For zero-extended cell values $u_i$, put $d_i=u_i-u_{i-1}$ and write translations as $S_au(x)=u(x-a)$. The within-cell error pairing of translations $a/h=k+t$, $b/h=\ell+v$ equals $h(\min(t,v)-tv)\sum_i\overline{d_{i-k}}d_{i-\ell}$. This follows by directly integrating two step functions after subtracting their means. Summing with every sign retained gives the whole-line arithmetic error; restriction to $(0,9)$ yields
+
+$$
+\frac{\|TVp\|_2^2}{\|p\|_2^2}<\frac3{10},\qquad
+\frac{\|TVz_0\|_2^2}{\|p\|_2^2}<\frac{67}{10}.
+$$
+
+For the Gamma part, a derivative estimate is more direct than separate squared bounds. Extend $K=\sum_{j=0}^{2047}K_{j+1/2}$ to whole-line convolution. Each derivative multiplier has absolute value $2\alpha|t|/(\alpha^2+t^2)\le1$. Plancherel and the fine-cell Poincare inequality therefore give
+
+$$
+\|TKf\|_2\le\frac{2048h}{\pi}\|f\|_2,\qquad
+h=\frac9{131072},\qquad \frac{2048h}{\pi}<\frac9{200}.
+$$
+
+This applies to every $L^2$ input without a within-cell frequency cutoff. Combining $\sqrt{3/10}<11/20$, $\sqrt{67/10}<259/100$, and $\|W\|<100$ gives the displayed continuous residual bounds. Finally,
+
+$$
+\frac{\langle p,H_2p\rangle}{\|p\|_2^2}
+ >\frac{107}{25}-\frac{18}{1089}
+ -\frac65\left(\frac{597}{1089}+\frac{1950}{1089}\right)
+ -\frac{18}{25}>\frac7{10}.
+$$
+
+This is a continuous certificate for one specified direction: rational arithmetic checks the constants, while the projection and spectral-calculus steps are the manual proof above. It proves neither $H_2\succeq0$ nor complete Weil positivity on the whole length-nine test class or arbitrary supports. Passing from positive numerical eigenvalues of a fine-cell compression to the whole continuous Schur condition still requires uniform error control over all coarse-cell directions.
+
 Using the complete $G$ to increase only the finite block, while leaving the cross and complement blocks truncated, is invalid. An exact rational counterexample shows how it can falsely certify positivity:
 
 $$

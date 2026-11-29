@@ -692,6 +692,108 @@ $$
 
 精确的必要充分条件仍是 $M-B_N^*D_N^{-1}B_N\succeq0$，其中 $B_Nx=Q_NWp$、$D_N=Q_NLQ_N|_{Q_N\mathcal H}\succeq I/2$，故 $D_N^{-1}\preceq2I$。这一精确比较尚待证明。长度九的整个测试类非负性仍开放；任意支撑的正性及一般 Hecke、Dedekind、Artin GRH 还需进一步论证。
 
+**二阶逆界与连续投影误差。** 标量逆界舍去了残差的方向；保留其一阶、二阶能量矩，可以系统地收紧充分条件。下面仍为手工推导（ARGUED）。把格系数空间与 $\operatorname{ran}P_N$ 等距识别，简记 $B=B_N$、$D=D_N$。上述有理证书还给出 $s<35/2$。由于 Gamma 算子非负，$I/2\preceq D\preceq33I$。对 $m\ge0$ 定义
+
+$$
+\begin{aligned}
+A_m(D)&=\frac1{33}\sum_{k=0}^{m-1}(I-D/33)^k
+                     +2(I-D/33)^m,\\
+A_m(t)-t^{-1}&=(2-t^{-1})(1-t/33)^m\ge0
+                    \qquad(1/2\le t\le33).
+\end{aligned}
+$$
+
+空和取零。谱演算给出 $A_0(D)=2I$，且 $A_m(D)$ 单调下降到 $D^{-1}$；一致误差至多为 $2(65/66)^m$。特别地，
+
+$$
+\begin{aligned}
+A_2(D)&=\frac{68}{33}I-\frac{133}{1089}D+\frac2{1089}D^2,\\
+H_2&=M-\frac{68}{33}B^*B
+       +\frac{133}{1089}B^*DB-\frac2{1089}B^*D^2B.
+\end{aligned}
+$$
+
+因此 $H_2\succeq0$ 足以推出 $L\succeq0$。其中 $B^*D^2B=(DB)^*(DB)$ 是连续算子的真实矩，不能直接用一个细格压缩的平方代替。二阶逆界的最坏误差还有精确常数：
+
+$$
+0\le A_2(t)-t^{-1}\le\frac{500}{363},\qquad
+\frac{500}{363}-(A_2(t)-t^{-1})
+ =\frac{(t-3)^2(121-2t)}{1089t}.
+$$
+
+上界在 $t=3$ 取到。这说明提高阶数会收紧逆界，但二阶本身并不保证整个舒尔条件。
+
+连续误差可以显式保留。把每个粗格再均分为 $32$ 格，令 $R$ 为细格常数投影，$T=I-R$，$\Pi=R-P_N$。对 $p\in\operatorname{ran}P_N$，写
+
+$$
+\begin{aligned}
+Bp&=z+e,&z&=\Pi Wp,&e&=TWp,\\
+D_R&=\Pi D\Pi,&C&=TD\Pi,&D_T&=TDT,\\
+h_{2,R}(p)&=\langle p,Lp\rangle-\frac{68}{33}\|z\|_2^2
+ +\frac{133}{1089}\langle z,D_Rz\rangle
+ -\frac2{1089}\|D_Rz\|_2^2.
+\end{aligned}
+$$
+
+这里 $Cz=TWz$，而 $\|Dz\|_2^2=\|D_Rz\|_2^2+\|Cz\|_2^2$。将 $D$ 在 $67I/4$ 处中心化，得到 $\|C\|\le65/4$。置 $\beta=133/1089$、$\gamma=2/1089$，则
+
+$$
+\begin{aligned}
+TA_2(D)z&=-\beta Cz+\gamma(CD_Rz+D_TCz),\\
+\|TA_2(D)z\|_2
+ &\le(\beta+33\gamma)\|Cz\|_2
+                  +\frac{65\gamma}{4}\|D_Rz\|_2.
+\end{aligned}
+$$
+
+多项式 $A_2(t)$ 在该谱区间单调下降，端点值为 $2$ 与 $1/33$。展开 $\langle z+e,A_2(D)(z+e)\rangle$，用 $A_2(D)\preceq2I$ 控制纯 $e$ 项，即得
+
+$$
+\begin{aligned}
+\langle p,H_2p\rangle\ge h_{2,R}(p)
+ &-\gamma\|Cz\|_2^2-2\|e\|_2^2\\
+ &-2\|e\|_2\left((\beta+33\gamma)\|Cz\|_2
+                  +\frac{65\gamma}{4}\|D_Rz\|_2\right).
+\end{aligned}
+$$
+
+这一步把压缩遗漏的二阶矩和跨块作用都保留在误差中。[整数输入与完整有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3857)给出一个非零实格常数函数 $p$，在 $131072$ 个细格上严格核对
+
+$$
+\begin{aligned}
+12&<\frac{\langle p,Lp\rangle}{\|p\|_2^2}<13,&
+\frac{h_{2,R}(p)}{\|p\|_2^2}&>\frac{107}{25},\\
+\frac{\|e\|_2}{\|p\|_2}&<\frac35,&
+\frac{\|Cz\|_2}{\|p\|_2}&<3,&
+\frac{\|D_Rz\|_2}{\|p\|_2}&<60.
+\end{aligned}
+$$
+
+证书保留全部 $133$ 个有符号算术项以及 $25,625$ 处的本原修正。它用精确整数卷积和有理 Taylor 余项包围细格核，算子舍入误差小于 $10^{-20}$。记有理核给出的残差为 $z_0$，则 $\|z-z_0\|_2<10^{-20}\|p\|_2$，并核对 $\|z_0\|_2<(15/4)\|p\|_2$。对零延拓后的格值 $u_i$，记 $d_i=u_i-u_{i-1}$，平移写作 $S_au(x)=u(x-a)$；两次平移 $a/h=k+t$、$b/h=\ell+v$ 的格内误差配对为 $h(\min(t,v)-tv)\sum_i\overline{d_{i-k}}d_{i-\ell}$。这是减去均值后的两个阶跃函数的直接积分。保留所有符号求和，得到全实线算术误差，再限制到 $(0,9)$，给出
+
+$$
+\frac{\|TVp\|_2^2}{\|p\|_2^2}<\frac3{10},\qquad
+\frac{\|TVz_0\|_2^2}{\|p\|_2^2}<\frac{67}{10}.
+$$
+
+Gamma 部分可用比逐项平方界更直接的导数估计。将 $K=\sum_{j=0}^{2047}K_{j+1/2}$ 延拓为全实线卷积；每项导数的 Fourier 乘子绝对值为 $2\alpha|t|/(\alpha^2+t^2)\le1$。Plancherel 与细格 Poincaré 不等式于是给出
+
+$$
+\|TKf\|_2\le\frac{2048h}{\pi}\|f\|_2,\qquad
+h=\frac9{131072},\qquad \frac{2048h}{\pi}<\frac9{200}.
+$$
+
+这适用于所有 $L^2$ 输入，无需假设格内频率截断。结合 $\sqrt{3/10}<11/20$、$\sqrt{67/10}<259/100$ 与 $\|W\|<100$，即得显示的连续残差界。最终
+
+$$
+\frac{\langle p,H_2p\rangle}{\|p\|_2^2}
+ >\frac{107}{25}-\frac{18}{1089}
+ -\frac65\left(\frac{597}{1089}+\frac{1950}{1089}\right)
+ -\frac{18}{25}>\frac7{10}.
+$$
+
+这是一个指定方向的连续证书；有理运算核对常数，投影与谱演算的论证由上述手工证明承担。它没有证明 $H_2\succeq0$，也没有证明整个长度九测试类或任意支撑的完整 Weil 正性。由细格压缩的正数值特征值走到整个连续舒尔条件，仍须对所有粗格方向统一控制误差。
+
 不能只用完整 $G$ 增大有限块，却把跨块及正交补块留在截断值。一个精确有理反例说明这为何会伪造正性：
 
 $$
