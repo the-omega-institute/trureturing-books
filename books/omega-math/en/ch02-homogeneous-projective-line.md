@@ -112,6 +112,16 @@ under `Omega.IntRatio.Equivalent`.
 Expanding the numerator sum of squares yields the pure integer identity $(q^2 - p^2)^2 + (2pq)^2 = q^4 - 2p^2 q^2 + p^4 + 4p^2 q^2 = (p^2 + q^2)^2$ (proved inside `OmegaMath` by squaring $(p, q)$ under homogeneous circle multiplication and applying the norm-multiplicativity identity of the next section). Since $\operatorname{Nonzero}(p, q)$ forces $d = p^2 + q^2 > 0$, the common denominator $d^2$ is strictly positive and equals the numerator, giving equivalence to $1$ in `Omega.IntRatio.Equivalent`. The full proof is checked by the Lean kernel.
 :::
 
+**Distinguishability with a common reporting denominator (hand derivation)**
+
+At state horizon $M=5$, take slopes $3/4$ and $4/5$. For each state, square the normalized inner product with each of $[0:1]$ and $[1:1]$ to obtain two fidelities. Fix the error radius at $E=5/328$ and allow both absolute errors to reach that radius. A cap $N$ can bound the two reduced denominators separately. It can also require a report of the form $(a/d,b/d)$ with $1\le d\le N$, leaving each coordinate free to reduce.
+
+The first fidelity centers are $16/25$ and $25/41$. Their closed intervals intersect in $[5123/8200,5/8]$, of width $1/4100$. If $a/d$ differs from $5/8$, cross multiplication gives $|a/d-5/8|\ge 1/(8d)$. For $d\le40$ this distance is at least $1/320>1/4100$, so the first reading must be $5/8$.
+
+The second centers are $49/50$ and $81/82$. Writing the reading as $1-z$, the two intervals require $39/8200\le z\le9/328$. A positive $z$ with denominator $d$ satisfies $z\ge1/d$, so $d\ge\lceil328/9\rceil=37$. The choice $z=1/37$ satisfies both bounds, so with separate denominator caps the first shared report is $(5/8,36/37)$ at $N=37$.
+
+With one common denominator, the first reading also requires $8\mid d$. The least multiple of eight satisfying $d\ge37$ is $40$, and $z=1/40$ still lies in the required interval. Common-denominator reports therefore distinguish the pair at $N=37,38,39$. The first shared report is $(25/40,39/40)$ at $N=40$.
+
 Three points on this rational circle stand out as the **three causal anchors**—carrying the exact rational cadence $\{1,\, \frac{1}{2},\, 0\}$ in fidelity $\kappa$ (equivalently $\{0,\, \frac{1}{2},\, 1\}$ in spread $s = 1 - \kappa$):
 
 1. **Past anchor $[0 : 1]$**: evaluating at $(p, q) = (0, 1)$ gives $\operatorname{normSq} = 1$, $\kappa = 1$, $s = 0$, and $C([0 : 1]) = (1, 0)$. The state coincides exactly with the reference, recording zero spread.
