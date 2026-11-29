@@ -9,7 +9,7 @@ Every complex zero $s$ of $\zeta$ outside $\{1,-2,-4,\ldots\}$ has $\operatornam
 :::
 
 ::: proof
-The arithmetic argument bounds the covolume of the same lattice of theta lifts from both sides. `Data.exists_family_covolumeSq_le` gives the upper bound using short forms and a dimension estimate. `integral_forms_long` gives the lower bound using integrality, the lattice index, and the height product formula. The common main height cancels in `star_inequality`, leaving $mR\le(\log b)^2\mathcal B$. Here $m$ counts lifts and $R$ combines weighted prime remainders at two scales, $x$ and $x_1$.
+The arithmetic argument bounds the squared covolume of the same family of theta lifts above and gives a logarithmic lower bound with a lattice index correction. `Data.exists_family_covolumeSq_le` gives the upper bound using short forms and a dimension estimate. `integral_forms_long` gives the lower bound using integrality, the lattice index, and the height product formula. The common main height cancels in `star_inequality`, leaving $mR\le(\log b)^2\mathcal B$. Here $m$ counts lifts and $R$ combines weighted prime remainders at two scales, $x$ and $x_1$.
 
 `IsPolar.exists_window_sub_mul_le` chooses $x_1$ with $\log x_1\in[t,t^2]$ to control the second-scale combination. With $m\asymp\sqrt{x}$ and $\log b=x^\varepsilon$, `eventually_primeError_le_rpow` obtains the one-sided estimate $R_{N_0}(x)\le x^{8\varepsilon-1/2}$ for sufficiently large $x$. In `entireL_ne_zero_of_primeError_le`, a quadratic twist nonzero at the putative zero prevents cancellation of the logarithmic-derivative pole. Landau’s lemma rules out that pole.
 

@@ -9,7 +9,7 @@
 :::
 
 ::: proof
-算术部分对同一族 theta 提升的格给出协体积上下界。`Data.exists_family_covolumeSq_le` 由短形式和维数估计给出上界。`integral_forms_long` 由整性、格指数和高度乘积公式给出下界。比较两侧时共同的主高度消去，`star_inequality` 得到 $mR\le(\log b)^2\mathcal B$，其中 $m$ 是提升数，$R$ 含有两个尺度 $x$ 与 $x_1$ 的加权素数余项。
+算术部分给出同一族 theta 提升的平方协体积上界，以及带格指数修正的对数下界。`Data.exists_family_covolumeSq_le` 由短形式和维数估计给出上界。`integral_forms_long` 由整性、格指数和高度乘积公式给出下界。比较两侧时共同的主高度消去，`star_inequality` 得到 $mR\le(\log b)^2\mathcal B$，其中 $m$ 是提升数，$R$ 含有两个尺度 $x$ 与 $x_1$ 的加权素数余项。
 
 `IsPolar.exists_window_sub_mul_le` 选取对数 $\log x_1\in[t,t^2]$ 的第二尺度 $x_1$，控制第二尺度的余项组合。用 $m\asymp\sqrt{x}$ 和 $\log b=x^\varepsilon$ 比较剩余误差，`eventually_primeError_le_rpow` 得到充分大 $x$ 上的单侧界 $R_{N_0}(x)\le x^{8\varepsilon-1/2}$。`entireL_ne_zero_of_primeError_le` 选取在假定零点处不消失的二次扭曲，防止对数导数极点抵消，再用 Landau 引理排除该极点。
 
