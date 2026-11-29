@@ -398,6 +398,20 @@ In particular, integral rational axes give optimal depth $d=1/2$. Allowing one f
 Let $T$ be the torsion subgroup of $A$ and $B=A/T$. The natural map from this quotient to $B/2B$ has kernel $T/(2T+T[2^r])$, since $T\cap2A=2T$. Odd-order torsion is divisible by two. If the circle contains elements of unbounded power-of-two order in $T$, then $T$ contains every dyadic rotation and doubling is onto on that part. Otherwise its $2$-primary part is cyclic of order $2^s$. Torsion therefore contributes one dimension precisely in the finite case with $s>r$. If $A$ contains all dyadic rotations, the lift requires two independent directions in $B/2B$, so $B$ has rational rank at least two. If $A$ is the whole circle, doubling is onto and such a lift is impossible. At $r=1$ with $Q=A$, dimension at least two is also sufficient. Choose a linear surjection from the quotient to $V$. It sends domain half-turns to the identity, and every other nonidentity element has order different from that of its image, so the graph action is free. The one-sided transport question for general complete heaps of feature rank at most six remains open.
 :::
 
+::: {.remark #rem-ch39-projective-transport-output-distance title="Projective Transport Output Sets"}
+Manual derivation. On $J=\mathrm{SO}(3)$, let $J\times J$ act by $(p,q)\cdot v=pvq^{-1}$. The elements sending the identity to $x$ and $y$ have the forms $(xp,p)$ and $(yq,q)$. Multiplying the first by the inverse of the second and applying the product to $z$ gives $xpq^{-1}(y^{-1}z)qp^{-1}$. The ambient output set for $(x,y,z)$ is therefore $xC_{2a}$, where $C_{2a}$ is the conjugacy class of unsigned rotation angle $2a$ and $2a$ is the unsigned angle of $y^{-1}z$.
+
+Let $F=xC_{2a}$ and $F'=x'C_{2b}$ be two output sets, and let $2c$ be the unsigned angle of $x^{-1}x'$. In the normalized metric $d=\sqrt{1-\kappa'}=d_\kappa/2$, write $D(F,F')=\max_{w\in F}\min_{v\in F'}d(w,v)$. Then
+$$
+D(F,F')=\sin\!\left(\max\bigl\{\bigl||a-c|-b\bigr|,\bigl|\min(a+c,\pi/2)-b\bigr|\bigr\}\right).
+$$
+Exchanging $a,b$ gives the reverse distance. The larger of the two is the Hausdorff distance.
+
+If $x'^{-1}w$ has half-angle $t$, it has a unit quaternion lift $(\cos t,\sin t\,m)$. Lifts of $C_{2b}$ are $(\cos b,\sin b\,n)$ with $n$ ranging over the unit sphere. The largest absolute inner product is $\cos t\cos b+\sin t\sin b=\cos(t-b)$, attained at $n=m$. The reading is the square of the inner product, so the nearest distance from $w$ to $F'$ is $\sin|t-b|$.
+
+As $w$ ranges over $F$, left-multiply by $x^{-1}$ and choose lifts of $x^{-1}w$ and $x^{-1}x'$ with nonnegative scalar parts. Their signed inner products fill $[\cos(a+c),\cos(a-c)]$. The endpoints sum to $2\cos a\cos c\ge 0$, so the largest absolute inner product is $\cos(a-c)$ and the smallest is $\max(0,\cos(a+c))$. This absolute inner product is $\cos t$, so the attained half-angles fill $[|a-c|,\min(a+c,\pi/2)]$. The largest $|t-b|$ occurs at an endpoint, giving the formula. For instance, with $a=0$ and $0<b=c\le\pi/4$, the singleton $F$ lies in $F'$. Then $D(F,F')=0$ and $D(F',F)=\sin(2b)$.
+:::
+
 ::: {.example #ex-ch39-axiom-omega-dimension-sieve-and-gram-audit title="Candidate-Dimension Sieve (d = 1 → 2 → 3 → 4/6/8) and Exact Rational Three-Anchor Gram Determinant Audit"}
 We audit quantitatively the dimension sieve of the manifold form (the mother axiom itself compares feature rank only and does not pass through it; see §39.1.2) and the three-point geodesic Gram determinant (`manual derivation` / `NUM`):
 
