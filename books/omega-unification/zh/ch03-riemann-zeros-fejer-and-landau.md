@@ -901,6 +901,8 @@ $$
 
 在 $64\times64$ 个相位网格单元上，积分下和给出 $\int h$ 超过 $2.468\times10^{-5}$，高于味窗口的平方上沿 $0.003787^2$。在每格内，利用内部线性方程组对 Schur 响应求导。酉指数的导数积分公式用厄米作用导数的范数控制跃迁振幅的变化。从网格中心的振幅模减去所得的平均变化上界，取正部再平方，就给出该格平均概率的下界。因而一切充分大的宽度都会越过这一个味窗口。此平均论证给出极限；要指出从哪个宽度开始越界，还需要有效的等分布误差界。
 
+把纵坐标 $t$ 与 $-t$ 配对，逐点估计其响应便可给出有限宽度界。记固定壳层作用的响应为 $h(\theta)=|V_{ub}(\theta)|^2$，这两个纵坐标的响应分别为 $h(\theta)$ 和 $h(-\theta)$。对内两泊松权重之差除以其和，得到 $\delta=2ut/(a^2+t^2+u^2)$，满足 $|\delta|\le |u|/\sqrt{a^2+u^2}$。当 $|\delta|\le39/50$ 时，每对的均值位于两种端点混合之间，两端点恰好交换 $89/100$ 和 $11/100$ 的权重。从 $64\times64$ 环面网格出发，自适应区间计算逐格给出两种混合的下界。先用 Schur 响应与酉指数的导数界乘以格子半宽，从每个中心振幅的模中扣除此量，再取正部并平方。两个端点混合在整个环面上都超过 $0.000014342>0.003787^2$。归一化的全谱均值是各对均值的凸组合。取 $u=\gamma_{11431}$，所有 $a\ge |u|\sqrt{979}/39$ 对应的均值均超过窗口上沿。这一充分宽度约为 $8897.08961$。
+
 ### 3.4.2 第 $8236$ 枚与第 $8359$ 枚如何跨入三物理窗口筛选
 
 把单窗统计升级为[第二卷](ch04-gauge-crossings-and-monotone-barriers.md)–[第四卷](ch10-regge-gravity-and-spin2.md)共同使用的**三物理窗口筛选**——同时要求（i）五种规范荷各留恰好三个轻模、（ii）两圈尖阈值强耦合落入 $0.117 < \alpha_s(M_Z) < 0.119$、（iii）四层一圈曲率比相对目标误差低于 $0.2\%$——逐枚编号穷举揭示出另一幕极具戏剧性的图景（`CERT / MODEL`，复算脚本 [`ch39-first-three-mode-observables.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-first-three-mode-observables.py) 与 [`ch39-neutral-site-variance-gap.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-neutral-site-variance-gap.py)）：
