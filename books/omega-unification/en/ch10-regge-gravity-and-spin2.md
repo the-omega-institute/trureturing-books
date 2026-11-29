@@ -296,6 +296,40 @@ For $u^{12}\le 1000/999$, choose a starting edge $s$ with an edge at distance $1
 
 Each squared length differs from $1$ by at most $1/1000$, so the preceding Gram and shape estimates apply to this whole family. The starting edge $s$ and an edge at distance $12$ attain the ratio $u^{12}$. Thus the largest squared-length ratio on $C$ in this tolerance interval is exactly $(F/r)^{12}$. In particular, all edges in $C$ have equal squared lengths at $F=r$.
 
+**The denominator correction for finite shape readings (hand derivation and exact count, `ARGUED / NUM`).** Take the 4-simplices $(0,1,2,4,5)$, $(0,2,3,6,7)$, and $(0,3,1,8,9)$. Each local squared edge reads $1$ except $\{0,2\}$ in the first simplex, which reads $r=101/100$. Normalize the shared squared lengths on $\{0,1\}$, $\{0,2\}$, and $\{0,3\}$ to $1,x,y$. The three forward comparison factors $r/x,x/y,y$ multiply to $r$. At $T=201/200$, if each is at most $T$, each is also at least $r/T^2>1/T$, so the reverse comparisons hold. The realizable region is exactly
+
+$$
+r/T^2\le y\le T,\qquad r/T\le x\le Ty.
+$$
+
+Set the remaining squared lengths in the three simplices to $1,y,1$, respectively, to satisfy all local comparisons. These squared lengths lie in $[r^{-1},r^2]$. After normalizing the largest squared length in each simplex to $1$, the perturbation from the regular Gram matrix $G_0=(I+J)/2$ has absolute row sums at most $4(1-r^{-3})$. Since $G_0\ge I/2$, the normalized Gram is positive definite with $\chi_\sigma\ge(5/16)(1-8(1-r^{-3}))^4>1/16$.
+
+Write $x=A/D,y=B/D$ for positive integers $A,B,D$. Let $q=T-r/T^2$ and $a=Tq^2/2$, and let $C(H)$ count all grid triples with $D\le H$. At fixed $D$, take the rows $\lceil rD/T^2\rceil\le B\le\lfloor TD\rfloor$. Row $B$ contains $\lfloor TB\rfloor-\lceil rD/T\rceil+1$ integer values of $A$. Write $\tau=\{TD\}$, $\ell=\lceil rD/T^2\rceil-rD/T^2$, and $e=\lceil rD/T\rceil-rD/T$. There are $qD+1-\tau-\ell$ rows, each of width $T(B-rD/T^2)+1-e-\{B/200\}$. Sum the arithmetic progression and subtract the mean $199/400$ from the fractional part to obtain
+
+$$
+C(D)-C(D-1)=aD^2+qD\bigl(T/2-T\tau+1-e-199/400\bigr)+R_D.
+$$
+
+Over any interval of consecutive integers the centered $\{B/200\}$ sums to a value of absolute size at most $25$. Complete periods cancel, and the positive terms in one period sum to $25$. The other part of the remainder is $(1-\tau-\ell)\bigl(T(\ell-\tau)/2+1-e-199/400\bigr)$, of absolute size at most $T/2+201/400$. Hence $\lvert R_D\rvert\le T/2+201/400+25$.
+
+The periods of $\tau,e$ are $200,201$, with means $199/400,100/201$, respectively. Each consists of equally spaced residues with denominator equal to its period $p$. After subtracting the mean, the positive terms in one period sum to at most $p/8$, which bounds the absolute value of every prefix sum. Summation by parts bounds its $D$-weighted sum by $pH/4$ in absolute value. Set $b=q(T/400+201/400-100/201)$. Summing the row counts gives the quadratic correction at every positive integer budget
+
+$$
+\left|C(H)-c_3H^3-c_2H^2\right|\le27H,\qquad
+c_3=\frac a3,\qquad c_2=\frac{a+b}{2}=\frac{16281001}{646416000000}.
+$$
+
+The coefficient of the linear error bound can be taken to be $T/2+201/400+25+q(200T+201)/4+\lvert a/6+b/2\rvert<27$.
+
+Each distinct rational pair counts once at its least common denominator, where $\gcd(A,B,D)=1$. Write $P(H)$ for this count and apply Möbius inversion over common divisors with the Möbius function $\mu$. Keeping $h_d=\lfloor H/d\rfloor$, the preceding bound gives
+
+$$
+\left|P(H)-\sum_{d=1}^{H}\mu(d)(c_3h_d^3+c_2h_d^2)\right|
+\le27\sum_{d=1}^{H}h_d\le27H(1+\log H).
+$$
+
+At $H=10^6$, exact integer counting gives $4{,}229{,}087{,}123{,}949$ grid triples and $3{,}518{,}203{,}399{,}217$ distinct rational pairs. The two approximations have absolute errors below $52{,}100$ and $6{,}269$, respectively. These counts use local squared-edge ratios and a denominator budget. The vacuum calculation uses a mass spectrum, polarization weights, and a proper-time cutoff. [Chapter 11 §11.1](ch11-induced-gravity-and-dark-energy.md#sec-ch11-visible-spectrum-gap)
+
 **Scale consistency on the periodic lattice (hand derivation, `ARGUED`).** Suppose the finite reading in each 4-simplex $\sigma$ gives labeled squared-edge ratios, and choose a representative $q^\sigma$. If the six squared edges of a shared tetrahedron are proportional on its two sides, any shared edge $e$ gives the same transition ratio $t_{\sigma\tau}=q^\sigma_e/q^\tau_e$. A single periodic squared-edge metric requires positive scales $s_\sigma$ with $s_\tau/s_\sigma=t_{\sigma\tau}$. The transition ratios must therefore multiply to $1$ along every closed dual path. Conversely, if every loop has product $1$, choose a scale in one simplex and propagate it along paths. The result is independent of the path. The simplices incident to an edge are connected through facets containing that edge, so the scaled squared length of each edge is uniquely defined once the initial scale is fixed.
 
 Around a triangular hinge, use the same hinge edge in every ratio. All factors cancel. On the $4^4$ periodic lattice, four additional checks come from the coordinate windings. The dual two-cells are bounded by the hinge loops, so unit products on those loops make the product a multiplicative homomorphism on first homology. The four coordinate windings generate this group, and unit products on all four suffice.
