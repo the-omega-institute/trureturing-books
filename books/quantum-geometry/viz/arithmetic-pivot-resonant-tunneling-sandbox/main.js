@@ -7,7 +7,7 @@
                 first M with zeros in Re s > 1). Its 19 vectors n^{−s*}, computed from stored phases t* ln p mod 2π, close
                 to 0 on the screen behind it.
      mollifier  f = ζ, front t = 0 with the pole peak; one hop dives (90°) below the peak from σ = 1/2 + 1.6θ to σ = 1/2;
-                a wall stands at θ = 4/7. The proportion κ(θ) of the Levinson–Conrey bound is optimized here over cubic P, Q.
+                a wall stands at θ = 4/7. The Levinson–Conrey proportion bound κ(θ) is optimized here over cubic P, Q.
      schur      the window {1, 2, 3, 6} = {2^a 3^b}, kernel min(m, n)/max(m, n): interior I = {1, 2} is eliminated onto the
                 pivots P = {3, 6} (G̃_PP = G_PP − G_PI G_II⁻¹ G_IP), then 3 onto the apex 6; exact rationals.
      relay      f = ζ, front t = γ₁ with the pit of the first zero on the critical line; four pivot wells relay the head
@@ -775,7 +775,7 @@
     const s = M.schur, R = M.relay;
     const keys = {
       cutoff: [L('M 与 Re s &gt; 1 的零点', 'M and zeros in Re s &gt; 1'), `M = ${S.M} · ${M.zeroFree ? L('无零点', 'zero-free') : S.M === 19 ? L('有零点（第一个）', 'zeros (the first)') : L('有零点', 'zeros')}`, ` · C/ln M = ${M.nbb == null ? '—' : fix(M.nbb, 5)}`],
-      mollifier: [L('临界线零点比例 κ(θ)', 'Proportion κ(θ) on the line'), `${pct(M.mol.kappa)}${M.mol.proved ? '' : L('（未证）', ' (unproved)')}`, ` · θ = ${fix(S.theta, 3)}`],
+      mollifier: [L('磨光器的比例下界 κ(θ)', 'Mollifier proportion bound κ(θ)'), `${pct(M.mol.kappa)}${M.mol.proved ? '' : L('（未证）', ' (unproved)')}`, ` · θ = ${fix(S.theta, 3)}`],
       schur: [L('det G = det G<sub>II</sub> · det G̃<sub>PP</sub>', 'det G = det G<sub>II</sub> · det G̃<sub>PP</sub>'), `${qt(s.detG)} = ${qt(s.detII)} · ${qt(s.detS)}`, ''],
       relay: [L('|w|<sup>2<sup>ℓ</sup></sup> 在第 ℓ 层', '|w|<sup>2<sup>ℓ</sup></sup> at layer ℓ'), sciPow10(R.log10, 3), ` · ℓ = ${fix(M.ell, 2)}`]
     }[S.scene];
@@ -798,7 +798,7 @@
   /* ---------- strip plot ---------- */
   const PLOTS = {
     cutoff: ['哪些截断 M 让 Re s &gt; 1 没有零点（Platt–Trudgian）', 'Which cutoffs M keep Re s &gt; 1 free of zeros (Platt–Trudgian)'],
-    mollifier: ['单级磨光器的比例 κ(θ)：4/7 以内已证，墙外只是公式', 'Proportion κ(θ) of one mollifier: proved up to 4/7, only a formula past the wall'],
+    mollifier: ['单级磨光器的比例下界 κ(θ)：4/7 以内已证，墙外只是公式', 'Proportion bound κ(θ) of one mollifier: proved up to 4/7, only a formula past the wall'],
     schur: ['空着的 G(1, 6) = x：det 在哪段 x 上不为负', 'The open entry G(1, 6) = x: where the determinant stays non-negative'],
     relay: ['逐层平方：log₁₀ |w|<sup>2<sup>ℓ</sup></sup> 对层数 ℓ', 'Squared layer by layer: log₁₀ |w|<sup>2<sup>ℓ</sup></sup> against the layer ℓ']
   };
@@ -966,14 +966,14 @@
   };
   const NOTES = {
     'turan-zeno-hard-cutoff': ['时间轴把闸门 M 从 1 推到 40。M = 19：截断和 ζ₁₉ 把 s = 1 的山峰削平成 H₁₉ = 3.548，左边翘起品红的墙；后面的放大窗在 t ≈ 1.554×10¹⁴，坑落在青色虚线 σ = 1 的右边，σ = 1.006988；屏上 19 个青色向量首尾相接回到原点。下面的条带：只有 M ≤ 18 与 20、21、28 保住 Re s &gt; 1。', 'The rail pushes the gate M from 1 to 40. At M = 19 the truncation ζ₁₉ planes the peak at s = 1 down to H₁₉ = 3.548 and raises a magenta wall on the left; the magnifier at the back sits at t ≈ 1.554×10¹⁴, with its pit to the right of the dashed cyan line σ = 1, at σ = 1.006988; on the screen the 19 cyan vectors close back at the origin. The strip below: only M ≤ 18 and 20, 21, 28 keep Re s &gt; 1.'],
-    'mollifier-four-sevenths-wall': ['正面是实轴 t = 0 的剖面，品红山峰是 s = 1 的极点。θ = 0.700：读头从高原 σ = 1.62 竖直潜下（90°），在山峰下面横穿，回到 σ = 1/2。4/7 处的品红墙以外，隧道变成抖动的品红虚线：公式给 47.52%，但只有 4/7 以内的 40.86% 是已证的。', 'The front is the section t = 0 of the real axis, and the magenta peak is the pole at s = 1. At θ = 0.700 the head dives straight down (90°) from the plateau at σ = 1.62, runs beneath the peak and comes up at σ = 1/2. Past the magenta wall at 4/7 the hop turns into a jittering magenta dash: the formula gives 47.52%, but only the 40.86% up to 4/7 is proved.'],
+    'mollifier-four-sevenths-wall': ['正面是实轴 t = 0 的剖面，品红山峰是 s = 1 的极点。θ = 0.700：读头从高原 σ = 1.62 竖直潜下（90°），在山峰下面横穿，回到 σ = 1/2。4/7 处的品红墙以外，隧道变成抖动的品红虚线：公式给 47.52%，但已证范围内，该方法给出的下界是 40.86%。', 'The front is the section t = 0 of the real axis, and the magenta peak is the pole at s = 1. At θ = 0.700 the head dives straight down (90°) from the plateau at σ = 1.62, runs beneath the peak and comes up at σ = 1/2. Past the magenta wall at 4/7 the hop turns into a jittering magenta dash: the extrapolated formula gives 47.52%. The method gives a 40.86% lower bound within the proved range.'],
     'block-schur-pivot-mera': ['紫色底板上是窗口 {1, 2, 3, 6} = 2<sup>a</sup>3<sup>b</sup>，青线粗细是核 min/max。时间轴前半把青色的内部叶 1、2 消去，紫色枢轴 3、6 升到第一层：G̃<sub>PP</sub> = [5/9, 5/18; 5/18, 8/9]，两颗珠子缩成残差的大小，它们之间的青色内割弦是 5/18；后半再消去 3，顶点 6 剩 3/4。det G = 3/4 · 5/12 = 5/16。', 'The violet plate carries the window {1, 2, 3, 6} = 2<sup>a</sup>3<sup>b</sup>, with cyan threads as thick as the kernel min/max. The first half of the rail eliminates the cyan interior leaves 1 and 2 and lifts the violet pivots 3 and 6 to the first level: G̃<sub>PP</sub> = [5/9, 5/18; 5/18, 8/9], the beads shrink to their residuals and the cyan interior chord between them is 5/18; the second half eliminates 3 and the apex 6 keeps 3/4. det G = 3/4 · 5/12 = 5/16.'],
     'fabry-perot-rogue-explosion': ['正面是 t = γ₁ 的剖面，白环是 σ = 1/2 上真正的零点。读头沿青色路径穿过四口紫色枢轴阱（当前一口是琥珀色），落在假想点 1/2 + 0.05 + iγ₁（品红环）。每层把 |w| = 1.000250 平方一次：ℓ = 16 时品红柱升到 1.30×10⁷。拖到 δ = 0，柱子消失，青环锁在 |w| = 1。', 'The front is the section t = γ₁, and the white ring is the true zero on σ = 1/2. The head follows the cyan path through four violet pivot wells (the current one amber) and lands at the hypothetical point 1/2 + 0.05 + iγ₁ (magenta ring). Each layer squares |w| = 1.000250: at ℓ = 16 the magenta column reaches 1.30×10⁷. Drag to δ = 0 and the column is gone, the cyan ring locked at |w| = 1.']
   };
   // A cited figure has a fixed frame: one short sentence per card, no sub- or superscripts.
   const FIGURE_NOTES = {
     'turan-zeno-hard-cutoff': ['M = 19：放大窗的坑落在 σ = 1 右边，σ = 1.006988；19 个向量首尾闭合。', 'M = 19: the pit of the magnifier lies right of σ = 1, at 1.006988; 19 vectors close.'],
-    'mollifier-four-sevenths-wall': ['单跳从高原潜到极点下面；4/7 墙外是品红虚线，只有 40.86% 已证。', 'One hop dives below the pole; past the 4/7 wall it is a magenta dash, only 40.86% proved.'],
+    'mollifier-four-sevenths-wall': ['单跳从高原潜到极点下面；4/7 墙外是品红虚线，已证范围内的下界是 40.86%。', 'One hop dives below the pole; past the 4/7 wall it is a magenta dash. The proved range gives a 40.86% lower bound.'],
     'block-schur-pivot-mera': ['消去青色的 1、2，紫色枢轴 3、6 升起：残差 5/9、8/9，内割弦 5/18。', 'Eliminating cyan 1 and 2 lifts violet pivots 3 and 6: residuals 5/9, 8/9, chord 5/18.'],
     'fabry-perot-rogue-explosion': ['假想 δ = 0.05：每层平方一次，ℓ = 16 时品红柱升到 1.30×10⁷。', 'Hypothetical δ = 0.05: squared once a layer, the magenta column reaches 1.30×10⁷ at ℓ = 16.']
   };

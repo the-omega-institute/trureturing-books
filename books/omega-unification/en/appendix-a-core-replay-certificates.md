@@ -110,6 +110,16 @@ A fixed record also gives a direct test of balance. Write $K,M,H$ for the square
 | Seven-zero shared-coefficient quark witnesses & gate hierarchy | Tier A (unbroken shell, multi-character $h$ + quadratic/pole filters + spectral gate $G_n$) vs. Tier B ($2$-/$3$-spoke asymmetric seed) | Two-step quadratic RMS `0.01493` (all $10$ observables $<5.3\%$, $J\in(2.925,3.238)\times 10^{-5}$); raw quadratic RMS `0.02422` ($<9\%$); exact projection zeroes $HH=LH=HL=0$, the mixed-block norm $\lVert Q_LYP_R\rVert_{\mathrm{op}}$ is about $12.316$ for $n=1$, and about $4.412$ and $314.532$ for the quadratic and pole filters at $n=4$. The verified bounds for all three heavy-touching blocks are $4.14\times10^{-5}$ at $n=45$ and $2.394\times10^{-8}$ at $n=64$ | ARGUED / NUM / OPEN |
 | Shared-Higgs charged leptons & seesaw PMNS | Exact same raw quark $h$ + shared quartic $Y_e$ + constant neutral-frame sterile $B$ (or exact $B(\gamma)=N^{-1}S_*N^{-T}$) | Charged leptons $<4\%$ vs. pole ratios ($<7.74\%$ vs. $1\,\mathrm{TeV}$ centers); constant $B$ ($M_R$ masses $1.61\times 10^{10}, 8.95\times 10^{11}, 9.38\times 10^{13}\,\mathrm{GeV}$, $\|Y_\nu\|_{\mathrm{op}}\approx 0.231$, bare sterile trace $1.85\times 10^{27}\,\mathrm{GeV}^2$) hits all $7$ independent active neutrino observables $<15\%$ ($J_{\mathrm{PMNS}}\in(-0.03404,-0.03152)$) across all $7$ zeros | ARGUED / NUM / OPEN |
 
+On the fixed nineteen-site graph, complete all sixteen charge-triplet layers to softly split charged quintets. Choose $116$ zeros at which each of the five charges has three light layers, using the minimum chord distance in the two clock phases to the zeros already selected. At each common cutoff $0.0315030\le Q^2/(1.22089\times10^{19}\,\mathrm{GeV})^2\le0.0315032$, write the finite Higgs targets as $T$ and the portal prediction as $Aw$. The columns of $A$ describe $193$ ordered pairs within the tower that remain stable at every selected zero and $16$ independent partners. The nonnegative squared couplings $w$ are shared across all zeros.
+
+For each of the two models, the interval certificate gives an integer vector $z$ with $z^{\mathsf T}A_j\le0$ for every column throughout the cutoff window and $z^{\mathsf T}T>0$. Since $w\ge0$,
+
+$$
+0<z^{\mathsf T}T\le z^{\mathsf T}(T-Aw)\le\lVert z\rVert_1\lVert T-Aw\rVert_\infty.
+$$
+
+The frozen-gauge model fits the first $100$ zeros exactly at the center of the window. With all $116$ zeros, every common fit in that window has a maximum absolute error greater than $2.8433\times10^{17}\,\mathrm{GeV}^2$. With the leading gauge logarithm included, the first $100$ zeros already force an error greater than $2.2611\times10^{18}\,\mathrm{GeV}^2$, and taking the maximum over all $116$ zeros preserves this bound. Applying these bounds to a physical model still requires deriving the spectrum, portal responses, and Higgs targets from its dynamics and accounting for any additional contributions. [Common-fit construction and interval replay](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-chiral-gauge-portal-mass.py)
+
 1. **Single-Site Gauge-Covariant Phase Anchor, Exact Signed CP Criterion, and Takagi Splitting Dichotomy (ARGUED / NUM).** On the unbroken $\mathbb{Z}_3$-symmetric shell ($P_q = W_q P W_q^\dagger$), anchoring one simple light eigenline $E_{q,j}$ per character at $x_0 = (1,5,29)$ by
 
 $$
@@ -348,7 +358,19 @@ Let $f(u)$ be that part evaluated at $t=1$. The bivariate expression is symmetri
 
 The factor $(s-t)^2$ gives $g(-1)=0$. In each pair the exponents sum to an odd number and the coefficients are opposite, so this equality requires one of $U,V,W$ to equal the sum of the other two. The displayed ratios give $V>W$ and $U+W-V=((b-a)U-(c-b)W)/b>0$, since $(b-a)U/((c-b)W)=c(c+b)/(a(a+b))>1$. The remaining possibility $U=V+W$ gives $c(c-b)=a(a+b)$, hence $c=a+b$. This contradicts the oddness of the three distances. Thus there are at least eight terms in the odd case. In both cases, taking remainders retains at least five entries on the highest antidiagonal, so the same inertia condition applies.
 
+For exactly seven groups, any four eligible backgrounds suffice. Here $\Delta F/J$ has total degree at most one, so its highest weighted part is proportional to $1$, $X$, or $z$. Up to a constant, the three highest homogeneous parts of the evaluation polynomial are $(s-t)^2(s+t)^4$, $(s-t)^2(s+t)^5$, and $st(s-t)^2(s+t)^4$. The first has seven coefficients $1,2,-1,-4,-1,2,1$, and the second has eight coefficients $1,3,1,-5,-5,1,3,1$. The first polynomial has degree six and retains all seven entries after taking remainders. The second loses two endpoint terms and retains six. The third shifts the exponents of the first and also loses two endpoint terms, retaining five. Each case therefore gives a nonsingular minor of order at least five.
+
 For general spectral lines, the intersection formula makes the minors rational functions of the parameters. These examples show that the numerator of at least one required minor is a nonzero polynomial. Its zero set has empty interior and measure zero. For a parabolic arrangement with $k\ge6$, the argument holds for every fixed set of distinct nonzero slopes. The samples can therefore be chosen in arbitrarily small positive intervals where the spectrum is positive, avoiding intersections of the group diagonals.
+
+**Three backgrounds in general position for six groups.** With six groups, three backgrounds suffice for joint parameters in general position. It is enough to exhibit one design for which every nonzero complex matrix in the linear kernel has rank at least five. The readout difference is the product of the cubic sample polynomial $J$ and a homogeneous linear form. The homogeneous minors of order five define the rank-drop incidence in the projective space of its three coefficients. Projective projection is closed, so one design without a common zero makes the exceptional designs a proper closed algebraic subset of the admissible parameter space.
+
+Take $s_i=i$, $d_i=i^2$ for $1\le i\le6$, and sample at $1,2,3$. If the coefficient of $z$ vanishes in the residual linear form, its highest weighted part is proportional to $1$ or $X$. Taking remainders in the first case retains all six antidiagonal entries of $(s-t)^2(s+t)^3$. The second case retains the five interior antidiagonal entries of $(s-t)^2(s+t)^4$. For a nonzero $z$ coefficient, normalize it and write the two free parameters as $b,c$. The congruent kernel matrix is
+$$
+H'_{ij}=(i-j)^2\prod_{\nu=1}^{3}(i+j+\nu)\bigl(ij+b(i+j)+c\bigr).
+$$
+Symmetry leaves twenty-one minors of order five, one for each omitted row $i$ and column $j$ with $i\le j$. Their ideal in $\mathbb{Q}[b,c]$ has reduced Gröbner basis $\{1\}$. They have no common complex zero, so the three backgrounds give rank at least five for this design and hence in general position.
+
+The parabolic witnesses also give a constant background count in general position. Use four eligible backgrounds for $k=7$ and five for $k\ge8$. A nonzero complex matrix of rank at most four in the linear kernel would give a common zero of the minors of order five in the projective space of residual coefficients of $\Delta F=JR$. As in the six-group case, projective projection makes the exceptional design set closed algebraic. To extend the parabolic arguments to complex coefficients, replace the sign rule by the derivative equations. A polynomial with $N$ nonzero monomials has multiplicity below $N$ at a nonzero point, because its first $N$ derivative values, starting at order zero, give an invertible falling-factorial Vandermonde system. In the odd six-term case, the first- and third-derivative equations still have a complex kernel spanned by the same real vector. Scaling to that vector gives the same contradiction. The rank arguments then apply over the complex numbers. The witnesses rule out common zeros and give these background counts when bare squared masses, slopes and backgrounds are jointly in general position.
 
 **A two-background obstruction for five groups.** With five spectral lines and no triple intersection, every pair of eligible backgrounds admits two distinct Gram matrices of rank at most two with identical mass spectra at both backgrounds. The two candidates can share a strictly positive diagonal, realized with one intermediate per group. This obstructs a guarantee that applies to all edge moduli.
 
@@ -575,14 +597,26 @@ $$
 L=c^2+c-1+\frac{3}{64}.
 $$
 
-If a failing law assigns mass $m>1/2$ to an excluded arc, mix it with the zero-deficit target law. The mixture remains failing while the failing component has weight approaching $1/(2m)$ from above. Its deficit approaches $\Delta/(2m)<\Delta$. Thus the infimum $F$ is itself a safe budget. Applied to the moved witness, this gives the current bracket
+If a failing law assigns mass $m>1/2$ to an excluded arc, mix it with the zero-deficit target law. The mixture remains failing while the failing component has weight approaching $1/(2m)$ from above. Its deficit approaches $\Delta/(2m)<\Delta$. Thus the infimum $F$ is itself a safe budget. Diluting the three-atom witness above gives $F\le(50/51)\Delta_m$.
+
+With $a=(-3+4i)/5$ fixed, how large can the real mean be at the prescribed fourth moment? Write $m_4=-3/4$. Removing mass $p\ge1/2$ at $a$ leaves a normalized remainder with fourth moment $w=u+iv=(m_4-pa^4)/(1-p)$. Since $a^4=(-527+336i)/625$, expanding $|m_4-pa^4|^2\le(1-p)^2$ cancels the quadratic terms and gives $p\le P=4375/7352$. Put $f(t)=\cos(\arccos(t)/4)$. The half-angle bound above gives the largest real mean
 
 $$
-L+\frac{9}{256}\le F\le\frac{50}{51}\Delta_m
+M(p)=-3p/5+(1-p)f(u).
+$$
+
+Indeed, $f$ is strictly concave. Equality forces the real fourth power of the remainder phases to equal $u$ almost surely and selects the roots $e^{\pm i\phi}$ of largest real part, with $\phi=\arccos(u)/4$. The imaginary moment uniquely fixes their proportions at $(1\pm v/\sqrt{1-u^2})/2$. Throughout $1/2\le p\le P$, we have $v<0$ and $|w|\le1$, so the weights exist and are nonnegative. At $P$ the positive-angle weight vanishes. This proves feasibility on the whole interval. Moving some mass from $a$ to $-ia$ preserves the fourth moment and gains $7/5$ in real mean per unit moved, so $M$ decreases strictly.
+
+The deficit for a strict majority at $a$ thus has infimum $D_a=c+3/10-f(-821/1250)/2$, attained only in the limit at half mass. There one can send $a$ to $z_+$ and both remainder atoms to $z_-$ along chords shorter than $R$. The diluted three-atom witness retains target phases whose fourth powers have real part $-3/4\ne-821/1250$, so uniqueness gives $D_a<(50/51)\Delta_m$.
+
+Changing the majority phase improves the bound strictly. Take $b=x+iy=(-1121+1560i)/1921$ with mass $p=501/1000$. Substitution of $b$ for $a$ in the remainder formula gives $|w|<1$. With $T(t)=8t^4-8t^2+1$, direct comparison gives $T(832/1000)<u$ and $T(841/1000)>-821/1250$. Monotonicity of $T$ on the principal-root interval puts the new real mean above $121/1000$ and $M(1/2)$ below it. Since $(1+x)/y<1/\sqrt3<\tan\theta$, the chord from $b$ to $z_-$ exceeds $R$, and capacity forces at least $1/1000$ of the mass across it. Hence
+
+$$
+L+\frac{9}{256}\le F<D_a<\frac{50}{51}\Delta_m
 <\Delta_m<c-\frac{307}{3000}<D_*.
 $$
 
-The exact value of $F$, its limiting laws, joint-law transport, and physical current matching remain open. [Calculation and transport plan](https://github.com/the-omega-institute/trureturing-books/issues/3346#issuecomment-7259752624)
+The exact value of $F$, its limiting laws, joint-law transport, and physical current matching remain open. [Calculation and transport plan](https://github.com/the-omega-institute/trureturing-books/issues/3346#issuecomment-7262784520)
 
 ## Lower bound on the cost of four preselected bubble readings {#sec-ou-appa-bubble-four-point}
 
@@ -797,6 +831,16 @@ $$
 A threshold can use half the smallest such bound over the possible $(q,d)$ pairs.
 
 The $2^k$ bound is sharp for known templates consisting of $k$ triangles in series, even for exact deterministic adaptive readings. Set the unshifted diagonal to six. In triangle $i$ take the two path hops through its private vertex to be one and choose its direct hop to be $1/(6+\lambda b_i)$ with $b_i\in\{0,1\}$. These examples satisfy $3I\preceq K\preceq9I$ and can use $\kappa=1/(6+\lambda)$. Eliminating the private vertex with shift bit $x_i$ gives effective hop $1/(6+\lambda b_i)-1/(6+\lambda x_i)$. The tridiagonal endpoint cofactor is nonzero exactly when every $x_i$ differs from $b_i$. The unknown vector $b$ can make any one pattern the sole successful pattern, so the zero transcript forces inspection of all $2^k$ patterns. The reduced chain satisfies the hypotheses of the OmegaMath tridiagonal endpoint lemma. [Pinned Lean statement](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Quantum/Matrix/JacobiEndpointResolvent.lean#L296)
+
+A simple, 2-connected template block of cycle rank two has three internally disjoint branches between two poles. At most three settings suffice for any pair of ports in the block. Use the baseline and two separate one-vertex shifts. If both ports lie on one branch and at least one is internal, mark a nonport pole and an internal vertex on either other branch that has one. Deleting the pole isolates an active direct port segment. If that segment is broken, at most two detours remain, and deleting the second mark isolates one when both survive. If the ports are internal to different branches, mark the two poles. A surviving path through just one pole becomes unique when the other is deleted. If neither one-pole path survives, the two paths through both poles cannot both survive, since together they would activate both one-pole paths. Each of these deletions gives the one-coordinate cofactor test above.
+
+If the ports are the poles, mark an internal vertex on each of two different branches. After eliminating branch interiors, the off-diagonal entry of the two-port Schur complement is the sum of the three branch contributions. An incomplete branch contributes zero. On an intact marked branch its contribution is a fixed nonzero hop product with sign divided by a positive interior determinant. Adding the shift strictly increases that determinant, so the effective hop changes. If both marked branches are incomplete, connectivity forces the unmarked branch to survive by itself.
+
+Three is sharp even for adaptive exact readings. Use the four-vertex template with edges $st,sa,at,sb,bt$, diagonal six, and $K_{sa}=K_{sb}=1$. For any two distinct bit settings $(x_0,y_0),(x_1,y_1)$ on $a,b$, set $p=K_{at}=y_1-y_0$, $q=K_{bt}=x_0-x_1$, and $K_{st}=p/(6+\lambda x_0)+q/(6+\lambda y_0)$. The connected kernel obeys $3I\preceq K\preceq9I$. Its effective hop at $(x,y)$ is
+$$
+\frac{\lambda}{6(6+\lambda)}\bigl[p(x-x_0)+q(y-y_0)\bigr],
+$$
+so both queried readings vanish. On the all-zero transcript, a two-query strategy cannot distinguish this kernel from $6I$.
 
 ## A wall-site source on the nineteen-site Gaussian shell {#sec-ou-appa-gaussian-wall-source}
 

@@ -28,7 +28,8 @@ const GIDS = [
   'D5/S3/QuadraticForms/ChordalPsdCompletion.exists_posSemidef_completion',
   'D5/S3/QuadraticForms/RankBoundedChordalPsdCompletion.exists_posSemidef_completion_rank_le',
   'D5/S3/QuantumBounds/GramRealizability.gram_realizability',
-  'D5/S3/Arith/Robin/OffLinePeak/OriginalLocalA.original_zero_robin5040_localA'
+  'D5/S3/Arith/Robin/OffLinePeak/OriginalLocalA.original_zero_robin5040_localA',
+  'D5/S3/Zeros/GRH.riemannHypothesis'
 ];
 const THEORY = ['zh', 'en'].map((lang) => `../../${lang}/ch34-s29-arithmetic-pivots-and-resonant-tunneling.html#sec-ch34-arithmetic-pivots-and-resonant-tunneling`);
 const RH_LINKS = ['zh', 'en'].map((lang) => `../../${lang}/ch22-s04-critical-line-and-rh.html#conj-riemann-hypothesis`);
@@ -237,7 +238,7 @@ check('source: the four public presets stay in order', same([...sources['index.h
 check('source: no green tick outside the evidence boxes in the script', !/okmark/.test(sources['main.js']));
 check('source: no possessive ’s in the page text', !/’s\b/.test(sources['index.html'] + sources['main.js']));
 const entry = JSON.parse(fs.readFileSync(path.join(DIR, '..', 'visualizations.json'), 'utf8')).visualizations.find((v) => v.id === ID);
-check('registry: live §31.2 entry with four bilingual cards and the nine theorems', !!entry && entry.status === 'live' && entry.chapter === 31 && entry.section === '31.2'
+check('registry: live §31.2 entry with four bilingual cards and the ten theorems', !!entry && entry.status === 'live' && entry.chapter === 31 && entry.section === '31.2'
   && entry.code === 'ARITH//PIVOT' && same(entry.presets, Object.keys(CARDS)) && entry.presets.every((c) => entry.preset_titles[c].zh && entry.preset_titles[c].en)
   && same(entry.lean.map((x) => x.gid).sort(), [...GIDS].sort()) && entry.theory.some((t) => t.href === THEORY[0].replace('../../', '../') && t.href_en === THEORY[1].replace('../../', '../')));
 
@@ -264,9 +265,9 @@ async function pick(card, p = page) {
 async function checkLinks(p, tag) {
   check(`${tag}: exact Lean evidence links in green boxes`, same(await p.$$eval('[data-lean-gid]', (els) => els.map((e) => e.dataset.leanGid).sort()), [...GIDS].sort())
     && await p.$$eval('[data-lean-gid]', (els) => els.every((e) => e.closest('.col.side #evidence .lean') && e.closest('.lean').querySelector('.ok')?.textContent.trim() === 'LEAN ✓')));
-  check(`${tag}: one ARGUED, one MODEL, one NUM and two red OPEN boxes`, same(await p.$$eval('#evidence .lean:not([class="lean"])', (els) => els.map((e) => e.className).sort()), ['lean argued', 'lean model', 'lean num', 'lean open', 'lean open']));
-  check(`${tag}: the OPEN boxes name the Riemann hypothesis and the area-law problem`, await p.$$eval('#evidence .lean.open', (els) => els.length === 2 && /conj-riemann-hypothesis/.test(els[0].textContent) && /prob-ch34-arithmetic-pivot-area-law/.test(els[1].textContent))
-    && same(await p.$$eval('#evidence .lean.open a', (els) => els.map((e) => e.getAttribute('href')).sort()), [...RH_LINKS].sort()));
+  check(`${tag}: one ARGUED, one MODEL, one NUM and one red OPEN box`, same(await p.$$eval('#evidence .lean:not([class="lean"])', (els) => els.map((e) => e.className).sort()), ['lean argued', 'lean model', 'lean num', 'lean open']));
+  check(`${tag}: the area law remains OPEN and RH cites the frozen theorem`, await p.$$eval('#evidence .lean.open', (els) => els.length === 1 && /prob-ch34-arithmetic-pivot-area-law/.test(els[0].textContent))
+    && same(await p.$$eval('#evidence [class="lean"]:has([data-lean-gid$=".riemannHypothesis"]) a[href^="../../"]', (els) => els.map((e) => e.getAttribute('href')).sort()), [...RH_LINKS].sort()));
   check(`${tag}: exact bilingual theory link`, same(await p.$$eval('#drawer a[href^="../../"]', (els) => els.map((e) => e.getAttribute('href')).sort()), [...THEORY].sort()));
 }
 

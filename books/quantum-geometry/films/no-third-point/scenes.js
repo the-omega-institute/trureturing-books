@@ -3300,9 +3300,7 @@ SCENES.a05_ask = S => {
      a06_primes    the lattice 2^a 3^b (NUM); 2^19 = 524288, 3^12 = 531441 (NUM) ..... LEAN
                    PrimeLogIndependence.prime_log_indep (an integer combination of logs of distinct primes vanishes
                    only with every coefficient 0). 1..30: the numbers reached by 2, 3, 5; the first one off is 7 (NUM).
-                   Euclid: literature (ARGUED). The Riemann hypothesis: proved by an external Lean 4 project and
-                   replayed by independent kernels, not frozen in the pinned library (PROJECT.md §14): neither green
-                   nor red.
+                   Euclid: literature (ARGUED). The Riemann hypothesis: frozen Lean proof at the pinned commit.
      a06_fixed     θ_{k+1} = cos θ_k from θ_0 = 0 (NUM) ..... LEAN DottieInverseSeries.rational_inverse_endpoint (there
                    is exactly one θ > 0 with cos θ = θ, and 0 < θ < 1; the series parts are not said on screen).
                    "No finite press lands on θ*": hand derivation (cos is one-to-one on [0, 1], θ_0 = 0 ≠ θ*; ARGUED).
@@ -3314,6 +3312,7 @@ SCENES.a05_ask = S => {
 
 const A06 = (() => {
   const GID = {
+    rh: 'D5/S3/Zeros/GRH.riemannHypothesis',
     diag: 'D5/S3/ConceptDynamics/DefinitionEscape/RelativeSemanticDiagonal.relative_semantic_diagonal_ne_listed_decode',
     logs: 'D5/S3/Factorization/PrimeLogIndependence.prime_log_indep',
     dottie: 'D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint',
@@ -3357,7 +3356,7 @@ const A06 = (() => {
   /* an evidence tag drawn beside the sentence it supports: a filled head (LEAN ✓, NUM, ARGUED, EXTERNAL) and a short text */
   const KIND = {
     lean: () => ['LEAN ✓', C.lean], num: () => ['NUM', C.cyan], argued: () => ['ARGUED', C.argued],
-    ext: () => ['EXTERNAL', C.white], open: () => ['OPEN', C.open]
+    open: () => ['OPEN', C.open]
   };
   function tag(x, y, kind, s, a, o = {}) {
     if (a <= 0.003) return 0;
@@ -3599,14 +3598,13 @@ SCENES.a06_primes = S => {
   txt('Σ kₚ · log p = 0  (kₚ ∈ ℤ)  ⇒  every kₚ = 0', px + 36, 376, { size: 26, fam: F.math, w: 700, c: C.white, a: ll });
   A06.tag(px + 36, 414, 'lean', 'prime logs are independent over the integers', ll, { size: 17 });
   A06.leanName(px + 36 + 4, 446, A06.GID.logs, ll);
-  /* line 4: the Riemann hypothesis — external, neither green nor red */
+  /* line 4: the frozen Riemann hypothesis */
   const l4 = at(S, 4, 0.6);
-  panel(px, 470, pw, 214, l4, C.white, 'THE RIEMANN HYPOTHESIS · 黎曼猜想');
+  panel(px, 470, pw, 214, l4, C.lean, 'THE RIEMANN HYPOTHESIS · 黎曼猜想');
   A06.tag(px + 30, 522, 'argued', 'primes ↔ zeros: the explicit formula · literature', l4, { size: 14 });
   txt('every nontrivial zero of ζ lies on Re s = 1/2', px + 30, 566, { size: 23, fam: F.math, w: 700, c: C.white, a: l4 });
-  A06.tag(px + 30, 604, 'ext', 'proved in an external Lean 4 formalization (2026)', l4, { size: 15 });
-  txt('replayed by independent kernels · not frozen in this book’s pinned library', px + 30, 643, { size: 15, fam: F.mono, c: C.white, a: l4 * 0.75 });
-  txt('外部已核验 · 本书所钉的库中未冻结', px + 30, 668, { size: 16, fam: F.zh, c: C.white, a: l4 * 0.75 });
+  A06.tag(px + 30, 604, 'lean', 'frozen at the pinned commit · 所钉提交已冻结', l4, { size: 15 });
+  A06.leanName(px + 34, 648, A06.GID.rh, l4);
   /* line 3: 1 … 30 — reached by 2, 3, 5 or not */
   const l3 = at(S, 3, 0.6), sx = 210, sw = 50;
   txt('1 … 30 · cyan: reached by 2, 3, 5 · magenta: off the map', sx, 722, { size: 18, fam: F.mono, w: 700, c: C.cyan, a: l3 });
@@ -4133,8 +4131,7 @@ SCENES.a07_axiom = S => {
                   accumulated_sagitta_phases (LEAN).
      a08_primes   Σ n^(−s) = Π_p (1 − p^(−s))^(−1) for Re s > 1 ..... ZetaUpgrade.riemann_zeta_dirichlet_sum_eq_euler_product
                   (LEAN); at s = 2 the primes 2, 3 alone give 4/3 · 9/8 = 3/2 (computed); p^(−it) turns at speed
-                  ln p (computed). RH: external Lean proof, independently replayed, not frozen in this book's
-                  repository (PROJECT.md §14: neither green nor red).
+                  ln p (computed). RH: frozen Lean proof at the pinned commit (see a06_primes).
      a08_ternion  a = (1, 2, 2), b = (0, 3, 4): a × b = (2, −4, 3), |a × b|² = 29, a·b = 14, 196 + 29 = 225 = 15²
                   (computed) ..... LagrangeGramIdentity.lagrange_gram_identity (LEAN); as quaternions
                   a b = (−14; 2, −4, 3), |a b| = 15 (computed; Hamilton's product is literature).
@@ -4584,7 +4581,7 @@ SCENES.a08_primes = S => {
   });
   txt('p^(−it) = e^(−it · ln p)', 1400, 218, { size: 26, fam: F.math, w: 700, align: 'center', c: C.white, a: ka });
   A08.tag(1180, 540, 'CLOCK', '比方：每个素数一只钟', C.argued, ka * 0.9, 18);
-  /* the critical strip and the line Re s = 1/2 (external fact: neither green nor red) */
+  /* the critical strip and the line Re s = 1/2 */
   const ra = a * at(S, 3, 0.6);
   if (ra > 0.003) {
     const x0 = 220, x1 = 620, y0 = 580, y1 = 830;
@@ -4599,11 +4596,11 @@ SCENES.a08_primes = S => {
     A08.tag(x0, y0 - 14, 'SKETCH', '示意：零点高度不按比例', C.dim, ra * 0.9, 16);
   }
   const xa = a * at(S, 4, 0.6);
-  panel(760, 600, 1040, 230, Math.max(ra, xa) * 0.999, C.white, 'RIEMANN HYPOTHESIS · 黎曼猜想');
+  panel(760, 600, 1040, 230, Math.max(ra, xa) * 0.999, C.lean, 'RIEMANN HYPOTHESIS · 黎曼猜想');
   txt('every nontrivial zero: Re s = ½', 790, 680, { size: 30, fam: F.math, w: 700, c: C.white, a: ra });
   txt('每个非平凡零点都在实部 ½ 的线上', 790, 720, { size: 24, fam: F.zh, w: 700, c: C.white, a: ra * 0.9 });
-  A08.tag(790, 780, 'EXTERNAL LEAN PROOF · REPLAYED', '外部形式化事实', C.white, xa, 18);
-  txt('not frozen in this book\'s library · 未在本书库冻结', 790, 812, { size: 18, fam: F.zh, w: 700, c: C.dim, a: xa });
+  A08.tag(790, 775, 'LEAN ✓', '所钉提交已冻结', C.lean, xa, 18);
+  A06.leanName(790, 813, A06.GID.rh, xa);
 };
 
 /* ======================================================================= */

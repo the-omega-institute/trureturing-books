@@ -41,7 +41,9 @@ const GIDS = [
   'D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals',
   'D5/S0/Computability/CodeFixedPoint.code_fixed_point',
   'D5/S3/ConceptDynamics/Interpretation/InterpretationFixedPoint.objective_claim_requires_invariant_common_factor',
-  'D5/S3/Analytic/CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction'
+  'D5/S3/Analytic/CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction',
+  'D5/S3/Zeros/GRH.riemannHypothesis',
+  'D5/S3/Zeros/GRH.LFunction_eq_zero_re'
 ];
 
 const T = await session();
@@ -102,17 +104,17 @@ for (const lang of ['zh', 'en']) {
   }
 }
 
-/* ---------- evidence: sixteen green boxes in the order of the brief, and the other layers ---------- */
+/* ---------- evidence: the green boxes and their order, and the other layers ---------- */
 const ev = await page.evaluate(() => ({
   green: [...document.querySelectorAll('#basis > .lean')].filter((b) => b.classList.length === 1).map((b) => b.querySelector('a[data-lean-gid]')?.dataset.leanGid),
   kinds: [...document.querySelectorAll('#basis > .lean')].map((b) => [...b.classList].filter((c) => c !== 'lean').join('') || 'lean'),
   openLinks: [...document.querySelectorAll('#basis .lean.open a')].map((a) => a.getAttribute('href')),
-  drawer: document.querySelectorAll('#drawerEvidence .lean').length
+  drawer: [...document.querySelectorAll('#drawerEvidence .lean')].map((b) => b.querySelector('a[data-lean-gid]')?.dataset.leanGid || b.classList[1])
 }));
-check('sixteen LEAN ✓ boxes in the order of the brief', JSON.stringify(ev.green) === JSON.stringify(GIDS), JSON.stringify(ev.green));
-check('then ARGUED, MODEL, OPEN and NUM', JSON.stringify(ev.kinds.slice(16)) === JSON.stringify(['argued', 'model', 'open', 'num']), JSON.stringify(ev.kinds));
+check('eighteen LEAN ✓ boxes in registry order', JSON.stringify(ev.green) === JSON.stringify(GIDS), JSON.stringify(ev.green));
+check('then ARGUED, MODEL, OPEN and NUM', JSON.stringify(ev.kinds.slice(GIDS.length)) === JSON.stringify(['argued', 'model', 'open', 'num']), JSON.stringify(ev.kinds));
 check('OPEN links are relative', ev.openLinks.length > 0 && ev.openLinks.every((h) => h.startsWith('../')), JSON.stringify(ev.openLinks));
-check('the drawer repeats all twenty boxes', ev.drawer === 20, String(ev.drawer));
+check('the drawer repeats every frozen theorem and evidence category in order', JSON.stringify(ev.drawer) === JSON.stringify([...GIDS, 'argued', 'model', 'open', 'num']), JSON.stringify(ev.drawer));
 
 /* ---------- independent mathematics ---------- */
 const gcd = (a, b) => (b ? gcd(b, a % b) : a < 0n ? -a : a);

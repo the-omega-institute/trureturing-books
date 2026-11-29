@@ -1,6 +1,6 @@
 # CM 格 Schur 证书与逆界
 
-[七波包正交补的障碍](appendix-b-cm-localization.md#sec-ou-appb-cm-complement)要求保留能量与残差耦合的方向关系。本页从同一截断算子 $L=L_{2048}=sI+V-K$ 出发，先用格均值分离无限维余项，再比较标量、仿射和二阶逆界；最后把连续投影误差写成可逐方向认证的 Gram 型。全部连续论证仍为手工推导（`ARGUED`）。
+[七波包正交补的障碍](appendix-b-cm-localization.md#sec-ou-appb-cm-complement)要求保留能量与残差耦合的方向关系。本页从同一截断算子 $L=L_{2048}=sI+V-K$ 出发，先用格均值分离无限维余项，再比较标量、仿射和二阶逆界；最后用 Gram 型控制连续投影误差，先认证两个方向，再覆盖整个粗格空间。全部连续论证仍为手工推导（`ARGUED`）。
 
 ## 格均值归约与标量逆界
 
@@ -115,7 +115,7 @@ $$
 
 因为 $\|Q_NWp-z\|_2^2\ge0$ 且 $P_Nz=0$，有 $x^*Ex\ge2\langle z,Wp\rangle-\|z\|_2^2$，故第三行严格否定 $M-2E\succeq0$。与此同时，这个 $p$ 的截断能量为正。这个见证只否定以标量上界代替补空间逆算子的充分证书，没有给出 $L$ 或完整 Weil 形式的负测试。
 
-精确的必要充分条件仍是 $M-B_N^*D_N^{-1}B_N\succeq0$，其中 $B_Nx=Q_NWp$、$D_N=Q_NLQ_N|_{Q_N\mathcal H}\succeq I/2$，故 $D_N^{-1}\preceq2I$。这一精确比较尚待证明。长度九的整个测试类非负性仍开放；任意支撑的正性及一般 Hecke、Dedekind、Artin GRH 还需进一步论证。
+精确的必要充分条件仍是 $M-B_N^*D_N^{-1}B_N\succeq0$，其中 $B_Nx=Q_NWp$、$D_N=Q_NLQ_N|_{Q_N\mathcal H}\succeq I/2$，故 $D_N^{-1}\preceq2I$。下文的全格证书在长度九区间上证明这一比较。任意支撑的正性及一般 Hecke、Dedekind、Artin GRH 还需进一步论证。
 
 不能只用完整 $G$ 增大有限块，却把跨块及正交补块留在截断值。一个精确有理反例说明这为何会伪造正性：
 
@@ -124,7 +124,75 @@ M=\begin{pmatrix}1&2\\2&3\end{pmatrix},\qquad
 T=\begin{pmatrix}1&1\\1&1\end{pmatrix}\succeq0.
 $$
 
-只把 $T_{11}$ 加入 $M$ 得到正定矩阵，其行列式为 $2$；实际 $M+T$ 的行列式却为 $-1$，在 $(-3/2,1)$ 上的值为 $-1/2$。因此舍去整个正尾是合法的单侧估计，选择性保留有限块的尾则不是。[精确有理核对与推导依据](https://github.com/the-omega-institute/trureturing-books/issues/3829)支持上述常数与反例；连续算子论证仍为手工推导。七包证书尚未证明所显示的正交补不等式，整个长度九测试类的正性仍未得到结论。
+只把 $T_{11}$ 加入 $M$ 得到正定矩阵，其行列式为 $2$；实际 $M+T$ 的行列式却为 $-1$，在 $(-3/2,1)$ 上的值为 $-1/2$。因此舍去整个正尾是合法的单侧估计，选择性保留有限块的尾则不是。[精确有理核对与推导依据](https://github.com/the-omega-institute/trureturing-books/issues/3829)支持上述常数与反例；连续算子论证仍为手工推导。七包证书本身不能证明所显示的正交补不等式；下文的全格论证在更大空间中完整保留耦合。
+
+## 固定 Gamma 截断的支撑边界 {#sec-ou-appb-cm-truncation-boundary}
+
+补空间正性必须在优化逆界之前成立。长度九的估计不能只靠增加格数搬到长度十：对后者，固定 Gamma 截断本身已有负方向。下面是保留全部算术符号的手工推导（`ARGUED`），没有使用 CM 零点定位或 Dirichlet GRH。
+
+在 $\mathcal H_{10}=L^2((0,10);\mathbb C)$ 上仍以零延拓定义平移，置
+
+$$
+L_J^{(10)}=s_JI+V^{(10)}-K_J,\qquad
+s_J=a_0+2\sum_{j=0}^{J-1}\frac1{j+1/2},\qquad
+K_J=\sum_{j=0}^{J-1}K_{j+1/2}.
+$$
+
+$a_0$ 与算术系数沿用[完整 CM Weil 形式](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support)。由 $22026<e^{10}<22027$，对所有相关素数直接计算 $X^3-X-1$ 的根数，并枚举全部 $p^m\le22026$，恰得 $322$ 个非零算术项：$319$ 个普通项，以及 $25,625,15625$ 处的三个本原修正。另有 $316$ 个满足模 $5$ 筛选的候选幂迹为零。$23^4>e^{10}$，故仍没有活跃的 $23$ 惯性项。特别地，长度九的 $133$ 项清单不能直接复用。
+
+**一个相位相容的有理见证。** 取 $\delta=10/256$，用[完整整数输入与精确有理程序](https://github.com/the-omega-institute/trureturing-books/issues/4007#issuecomment-7262658974)给出的正整数 $w_0,\ldots,w_{255}$ 定义
+
+$$
+\begin{aligned}
+R_d&=\sum_{i=0}^{255-d}w_iw_{i+d}\quad(0\le d<256),\qquad R_{256}=0,\\
+g(u)&=\frac{w_i}{\sqrt{\delta R_0}}\quad(i\delta<u<(i+1)\delta),\qquad \|g\|_2=1,\\
+C_g(r)&=\frac{(1-t)R_d+tR_{d+1}}{R_0},
+\qquad r/\delta=d+t,\quad0\le t<1.
+\end{aligned}
+$$
+
+对 $p\ne5$，令 $e_p$ 为 $p$ 在模 $5$ 单位群中的阶。如果 $p\ne5,23$ 且上述三次多项式模 $p$ 无根，取 $\theta_p=\pi/e_p$；其余素数取 $\theta_p=0$。所有普通项都有 $e_p\mid m$，故各项的 $\sigma_{p,m}=\cos(m\theta_p)$ 都为 $\pm1$。同一素数的各幂使用同一个相位，不能独立翻转它们的符号。
+
+用带有理尾界的对数、平方根包络及上述整数相关式，逐项保留所有 $322$ 项，得到
+
+$$
+\begin{aligned}
+q&=\sum_{p^m<e^{10}}a_{m\log p}\sigma_{p,m}C_g(m\log p)
+ <-\frac{24127}{1000},\\
+s_{2048}&<\frac{10702}{625},\qquad s_{2048}+q<-7,\\
+s_{65536}&<s_{2048}+2\log32<\frac{4811}{200},\qquad
+s_{65536}+q<-\frac7{100}.
+\end{aligned}
+$$
+
+求和包括三个本原修正；整数向量只是待验输入，不以浮点特征值验收。最后一行不需组装更大的核：$1/x$ 的凸性给出 $1/(j+1/2)<\int_j^{j+1}dx/x$，对 $2048\le j<65536$ 求和即可。程序只用精确有理运算核对所列常数；以下连续结论仍由手工证明承担。
+
+**为何任何有限维投影都不能消除这个障碍？** 有限个不同素数的对数在 $\mathbb Q$ 上线性无关，否则清分母、取指数会违反唯一分解。Kronecker 稠密性因此给出 $t_n\to\infty$，使每个相关素数同时满足 $e^{it_n\log p}\to e^{i\theta_p}$。令 $f_n(u)=e^{it_nu}g(u)$。自相关在位移 $m\log p$ 上被乘以 $e^{it_nm\log p}$，从而
+
+$$
+\begin{aligned}
+\langle f_n,V^{(10)}f_n\rangle&\longrightarrow q,\qquad f_n\rightharpoonup0,\\
+\langle f_n,K_Jf_n\rangle&\longrightarrow0,\qquad
+\langle f_n,L_J^{(10)}f_n\rangle\longrightarrow s_J+q.
+\end{aligned}
+$$
+
+弱收敛由 Riemann–Lebesgue 引理给出：$g\overline h\in L^1$ 对每个 $h\in\mathcal H_{10}$ 成立。每个固定有限 $J$ 的 $K_J$ 有连续核，因而是紧算子，这证明第二行的核极限。若 $F\subset\mathcal H_{10}$ 为任意有限维子空间，其正交投影 $P_Ff_n\to0$。$L_J^{(10)}$ 有界，故 $h_n=(I-P_F)f_n$ 的范数趋于 $1$，能量仍趋于 $s_J+q$。于是
+
+$$
+\begin{aligned}
+\forall F\ (\dim F<\infty),\quad
+&\exists\,0\ne h\in F^\perp:
+\quad\langle h,L_{2048}^{(10)}h\rangle<-7\|h\|_2^2,\\
+1\le J\le65536\quad\Longrightarrow\quad
+&\exists\,0\ne h\in F^\perp:
+\quad\langle h,L_J^{(10)}h\rangle<-\frac7{100}\|h\|_2^2.
+\end{aligned}
+$$
+
+第二行沿用第一行的任意有限维 $F$，并使用 $s_J\le s_{65536}$。对任意有限格均值投影 $P_N$，还可要求见证属于 $C_c^\infty((0,10);\mathbb C)$ 且 $P_Nh=0$：先在 $L^2$ 中光滑逼近，再在每格减去一个积分为 $1$ 的固定内部光滑凸起乘以该格的积分误差。修正范数趋零，严格负界由有界性保持。
+
+因此，单纯细化有限格划分不能恢复这些截断的正补空间界；在长度十上沿这条路线继续，必须保留更多 Gamma 能量或改变归约。完整 Weil 型仍包含舍去的整个正 Gamma 尾，本见证没有给出它的负测试，也没有解决一般 Hecke、Dedekind、Artin GRH 或零点单重性。
 
 ## 仿射逆界与未解析残差
 
@@ -409,4 +477,99 @@ $$
 \end{aligned}
 $$
 
-对满足同一粗格均值条件的紧支撑光滑 $f$，加回整个正 Gamma 尾，完整 CM Weil 型也保持此下界。该条件只允许粗格均值落在指定二维空间；它没有认证其余 $4094$ 个粗格方向，也没有解决整个长度九测试类、任意支撑的正性或一般 Hecke、Dedekind、Artin GRH。零点单重性与独立人工证明仍各需自己的论证。
+对满足同一粗格均值条件的紧支撑光滑 $f$，加回整个正 Gamma 尾，完整 CM Weil 型也保持此下界。这一条件只允许粗格均值落在指定二维空间，单凭该证书不能覆盖其余 $4094$ 个粗格方向。下面的比较将它们与全部耦合一并控制。任意支撑、一般 Hecke、Dedekind、Artin GRH、零点单重性与独立人工证明仍各需自己的论证。
+
+### 整个粗格空间的证书 {#sec-ou-appb-cm-full-cell}
+
+二维证书的误差界对整个粗格空间仍有效，但它给出的充分下界不能处处为正。对交替粗格系数 $X_k=(-1)^k$，同一有符号协方差公式给出该充分下界矩阵的商小于 $-9/20$。这排除了误差比较，完整 Weil 型本身未受否定。全空间比较必须截住重建损失，并保留实际残差的算术协方差。以下是附有计算证书的手工推导（`ARGUED`），不假设 RH 或 CM 零点定位。
+
+在整个 $4096$ 维粗格空间取 $U=I$，保持上述 $R,T,\Pi,D_R,C$ 及 $Z=\Pi WP_N$。以 $\mathcal A_P$ 表示粗格输入的全实线算术投影误差 Gram 矩阵，以 $\mathcal A_F$ 表示所有细格输入的相应矩阵。两者均用有符号平移协方差公式，零延拓后位于 $(0,9)$ 外的平移也保留。令
+
+$$
+g=\frac1{2000},\qquad k=\frac9{200},\qquad
+\mathcal G=2k^2g^2Y(k^2I+g^2Y)^{-1}.
+$$
+
+对 $F=TK|_{\operatorname{ran}P_N}$，前面的两种 Gamma 估计给出 $F^*F\preceq g^2Y$ 及 $F^*F\preceq k^2I$。将 $p=u+v$ 分解并用平方三角不等式：
+
+$$
+\begin{aligned}
+\|Fp\|_2^2
+ &\le2g^2\langle u,Yu\rangle+2k^2\|v\|_2^2,\\
+\min_{u+v=p}\left(2g^2\langle u,Yu\rangle+2k^2\|v\|_2^2\right)
+ &=\langle p,\mathcal Gp\rangle.
+\end{aligned}
+$$
+
+最小值在 $u=k^2(k^2I+g^2Y)^{-1}p$ 取得。这证明一个统一 Gram 界，满足 $\mathcal G\preceq2g^2Y$ 及 $\mathcal G\preceq2k^2I$。定义
+
+$$
+\begin{aligned}
+\mathcal E_{\rm new}&=2\mathcal A_P+2\mathcal G,\\
+\mathcal C_{\rm new}&=2Z^*\mathcal A_FZ+2k^2Z^*Z,\\
+K_{\rm new}&=\mathcal H_R-3\mathcal E_{\rm new}
+ -(\gamma+2a_*^2)\mathcal C_{\rm new}-2b_*^2Y_R.
+\end{aligned}
+$$
+
+平方三角不等式给出 $\|TWp\|_2^2\le\langle p,\mathcal E_{\rm new}p\rangle$ 及 $\|CZp\|_2^2\le\langle p,\mathcal C_{\rm new}p\rangle$。特别地，第二个界使用 $Zp$ 自身的有符号算术协方差。在准确的二阶误差展开中，对两项交叉积分别使用 Young 参数 $1/2,1/2$。$\|TWp\|^2$ 的系数变为 $2+1/2+1/2=3$，遗漏的二阶矩则保留在 $\mathcal C_{\rm new}$ 中。因此
+
+$$
+H_2\succeq K_{\rm new}.
+$$
+
+**有限验收。** [完整生成程序、舍入界及终态证书](https://github.com/the-omega-institute/trureturing-books/issues/3857#issuecomment-7262420935)在两个完整反射空间上认证
+
+$$
+K_{\rm new}\succeq\frac1{50000}I
+$$
+
+每个空间的维数为 $2048$。全部列都参与核对，低方向与其正交补的耦合完整保留。精确有理核包围重新计算全部 $2048$ 个 Gamma 项与全部 $133$ 个有符号算术项，包括 $25,625$ 处的本原修正；不减去不活跃的 $23$ 处惯性项。验收输入不含数值特征值或求积结果。
+
+有限验收的论证如下。二进制双精度运算在 IEEE 就近舍入假设下使用明确的有理前向误差预算。单位根由有理区间包围的二进制变换提供卷积界，另给标量误差预算覆盖继承的 Euler 常数包围。$\mathcal G$ 中的逆通过有理三对角矩阵 $T_0=k^2I+g^2Y$ 的残差核对。因为 $T_0$ 的非对角元非正、每行和至少为 $k^2$，$\|T_0^{-1}\|_\infty\le k^{-2}$ 给出逆误差界。
+
+对每个奇偶空间，以 $A$ 近似 $K_{\rm new}-I/50000$ 的限制，算子误差至多为 $e$。候选三角因子 $L_0$ 及候选逆 $Q_0$ 只有在核对以下各界后才被接受：
+
+$$
+\begin{aligned}
+\|A-L_0L_0^*\|_2&\le\varepsilon,\\
+\|I-L_0Q_0\|_2&\le\delta<1,\\
+\|Q_0\|_F^2&\le M_0,\\
+\frac{(1-\delta)^2}{M_0}-\varepsilon-e&>0.
+\end{aligned}
+$$
+
+两个块均满足以下简短有理界：
+
+$$
+\frac{(1-\delta)^2}{M_0}>\frac3{10^6},\qquad
+\varepsilon<\frac6{10^{10}},\qquad e<\frac{19}{10^7}.
+$$
+
+确实，$L_0^{-1}=Q_0(I-(I-L_0Q_0))^{-1}$，故 $L_0L_0^*\succeq(1-\delta)^2I/M_0$。最后一个严格有理比较证明目标矩阵正定。证书核对矩阵残差与完整舍入预算；仅有 Cholesky 调用成功不足以建立结论。这仍是附有连续手工证明的计算证书，不声称 Lean 验证。
+
+**恢复固定支撑下的整个光滑测试类。** 对任意 $f=p+h_0$，其中 $p=P_Nf$，准确的舒尔配方现在给出
+
+$$
+\begin{aligned}
+\langle f,Lf\rangle&\ge E,\\
+E&=\frac{\|p\|_2^2}{50000}+\frac12\|u\|_2^2,\\
+u&=h_0+D_N^{-1}B_Np,\\
+\|B_N\|&<\frac{31}2+\frac{2048\Delta}{\pi}<\frac{847}{50},\\
+\|D_N^{-1}B_N\|&<\frac{847}{25}=:b_0,\\
+\|f\|_2^2&\le\|p\|_2^2+(b_0\|p\|_2+\|u\|_2)^2\\
+ &\le\bigl[50000(1+b_0^2)+2\bigr]E=57442722E.
+\end{aligned}
+$$
+
+全局耦合界由粗格 Poincare 与 $\|K'\|\le2048$ 给出 $\|Q_NK\|\le2048\Delta/\pi$，再结合 $\|V\|<31/2$、$\pi>25/8$ 及 $D_N^{-1}\preceq2I$。最后一个不等式是加权 Cauchy--Schwarz；前面的更强常数 $1/100080$ 仍适用于其指定二维类。加回整个正 Gamma 尾并平移区间，便得到
+
+$$
+\begin{aligned}
+\mathcal W_{\rho,5}(f)&\ge\frac1{57442722}\|f\|_2^2,\\
+f&\in C_c^\infty(\mathbb R;\mathbb C),\qquad
+\operatorname{supp}f\subset[a,a+9].
+\end{aligned}
+$$
+
+这对四个 CM 扭曲认证了固定支撑下的强制性。任意支撑仍需进一步估计，故 Weil 分离判据尚未给出它们的零点定位。一般 Hecke、Dedekind、Artin GRH、零点单重性及独立人工证明，仍是第三章所述已认证 Dirichlet GRH 之外各自独立的前沿。

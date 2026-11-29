@@ -551,7 +551,7 @@ $$
 \end{aligned}
 $$
 
-The same $W_H$ therefore controls the total defect unconditionally; a finite table containing no multiple or off-line zeros does not make the total defect vanish. The algebra, reflected summation and truncation comparison are manual derivations, not separately checked in Lean; no matching distance upper bound is supplied.
+The same $W_H$ therefore controls the total defect unconditionally. By [@conj-riemann-hypothesis], the off-line contribution vanishes for the actual zeros. A finite table can check multiplicity only for the zeros it lists. The algebra, reflected summation and truncation comparison are manual derivations, not separately checked in Lean; no matching distance upper bound is supplied.
 
 **A faster tail for the localization defect (manual derivation).** The two components of the total defect need not share the same truncation budget. Still assuming neither RH nor simplicity, put
 

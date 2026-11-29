@@ -615,6 +615,50 @@ $$
 
 实际 $K=3,M=4$ 时，由留数阶梯矩阵可精确算得 $\mathsf J_4=\frac1{31}\begin{pmatrix}336&-216\\-216&378\end{pmatrix}$。取 $\varepsilon=(1/2,2/3)^{\top}/P$，最大值在相反符号处取得，给出 $\mathcal E_4^{\mathrm{box}}=396/(31P^2)$，严格小于标量界 $\min\{24,714/31\}B/P^2=2975/(186P^2)$。这里矩阵来自实际 Nyman 基；计算没有把未知的实际锚点误差当作有理数。这些盒上界与停止结论均为**手工推导，未另经 Lean 核验**。
 
+**消去固定误差盒的二倍放大。** 上述极限中的因子 $2$ 来自把两个残差直接作平方和估计。保留 $A=A_M+R_M$ 的分解，可以将锚点误差与遗漏能量分开而不放大。令 $\delta=q-\widehat q$、$z=A^{-1}(\delta+R_My_M)$。直接展开两个非负平方，得
+
+$$
+\begin{aligned}
+&\delta^{\top}\mathsf J_M\delta+y_M^{\top}R_My_M
+ -(\delta+R_My_M)^{\top}A^{-1}(\delta+R_My_M)\\
+&\quad=(\delta-A_Mz)^{\top}\mathsf J_M(\delta-A_Mz)
+ +(y_M-z)^{\top}R_M(y_M-z)\ge0.
+\end{aligned}
+$$
+
+这里 $R_M$ 可以奇异，也不要求它与 $A_M$ 交换。受约束误差恒等式与 $q+Ay_M=\delta+R_My_M$ 给出左侧第三项就是实际方向误差。又由 $\mathsf J_M\preceq u_MI$ 及 $R_M\preceq(B/M)I$ 得 $R_M\preceq\vartheta_M A_M$，故
+
+$$
+\begin{aligned}
+\mathcal S_M^{\mathrm{box}}
+ &=\mathcal E_M^{\mathrm{box}}+\vartheta_M\mathcal F_M,&
+\mathcal V_M^{\mathrm{box}}
+ &=\min\{\mathcal U_M^{\mathrm{box}},\mathcal S_M^{\mathrm{box}}\},\\
+\|Tr_M-w_*\|_2^2
+ &\le\mathcal V_M^{\mathrm{box}}\le\mathcal U_M^{\mathrm{box}},&
+\mathcal V_{M+1}^{\mathrm{box}}&\le\mathcal V_M^{\mathrm{box}},\\
+\lim_{M\to\infty}\mathcal V_M^{\mathrm{box}}
+ &=\mathcal E_\infty^{\mathrm{box}}
+ :=\max_{|e|\le\varepsilon}e^{\top}A^{-1}e.
+\end{aligned}
+$$
+
+单调性来自 $\mathcal E_M^{\mathrm{box}}$、$\vartheta_M$ 与 $\mathcal F_M$ 均非负且非增。因 $\vartheta_M\to0$、$\mathcal F_M\le\mathcal F_K$，新分支收敛到 $\mathcal E_\infty^{\mathrm{box}}$；与原分支取最小值保留其截断项的二次界，包括零宽误差盒。实际误差则收敛到 $\delta^{\top}A^{-1}\delta$：$y_M\to-A^{-1}\widehat q$，在精确误差恒等式中取极限即可。因此 $\mathcal E_\infty^{\mathrm{box}}$ 是固定盒内允许扰动的精确最坏极限，不是实际锚点误差的下界。
+
+有限停止所需的锚点余量也随之放宽。对任意已算出的 $M_0\ge K$，若有理容差 $\eta>0$ 满足 $\Delta_0:=\eta^2-\mathcal E_{M_0}^{\mathrm{box}}>0$，则
+
+$$
+\begin{aligned}
+M\ge M_0,\qquad
+M&\ge\frac{Bu_{M_0}\mathcal F_{M_0}}{\Delta_0}
+\quad\Longrightarrow\quad\mathcal V_M^{\mathrm{box}}\le\eta^2.
+\end{aligned}
+$$
+
+确实，$\mathcal S_M^{\mathrm{box}}\le\mathcal E_{M_0}^{\mathrm{box}}+Bu_{M_0}\mathcal F_{M_0}/M$。若 $\mathcal F_{M_0}=0$，起点已经成功。只要 $\eta^2>\mathcal E_\infty^{\mathrm{box}}$，总有这样的有限 $M_0$，所以逐区间检验必停止；从 $M_0=K$ 出发的充分精度条件只需 $B/(gP^2)<\eta^2$。锚点与误差盒须全程固定，且每个候选仍精确满足 $a^{\top}r_M=1$。
+
+实际 $K=3$ 的例子可取 $P=16$、$\widehat q=(1/7,1/7)^{\top}$ 与 $\varepsilon=\beta/16$；下文的对数包络取 $J=32,m=3$，用有理数即可验证该锚点包络。上述 $M_0=4$ 的矩阵给出 $\mathcal F_4=282/1519$、$\mathcal E_4^{\mathrm{box}}=99/1984$。取 $\eta=1/4$，新余量为 $25/1984>0$，旧条件 $\eta^2>2\mathcal E_4^{\mathrm{box}}$ 则不成立。新预算为 $M\ge51136/217$，故整数 $M\ge236$ 已保证达到容差；这不是最早停止位置的断言。以上分解、极限与停止结论均为**手工推导，未另经 Lean 核验**。
+
 **按截断位置修正遗漏矩阵。** 固定一对指标 $k,l$，取周期 $p=\operatorname{lcm}(k,l)$，置 $f_j=v_{j,k}v_{j,l}$，令 $\mu$ 为其周期均值。从第一个遗漏单元 $j=M$ 起，定义
 
 $$
