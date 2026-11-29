@@ -264,6 +264,22 @@ $$
 
 This negative reading rules out an extension of the matrix. The five-point bound applies to every global model. Attaining a proposed contrast requires a kernel defined on the entire group.
 
+**A common fifth reading (hand derivation).** A five-point table also answers a local feasibility question. Divide the first four points into two pairs with fixed mutual readings $r,s$. Prescribe the fifth point's reading against each of those four points to be $q$. Write the four cross readings between the pairs as $a,b,c,e$ in row order. Fix their mean $m=(a+b+c+e)/4$ and contrast $d=a-b-c+e$. For $r,s,q\in[0,1]\cap\mathbb Q$, a symmetric rational positive semidefinite table with these data, unit diagonal, and all readings in $[0,1]$ exists exactly when
+
+$$
+\begin{aligned}
+|d| &\le 4m,\\
+d^2 &\le 4(1-r)(1-s),\\
+A=1+r-2q^2 &\ge 0,\\
+B=1+s-2q^2 &\ge 0,\\
+C=2m-2q^2,\qquad C^2 &\le AB.
+\end{aligned}
+$$
+
+The first bound follows because $a+e=2m+d/2$ and $b+c=2m-d/2$ are nonnegative. The weights $(t,-t,u,-u,0)$ give the contrast form $2(1-r)t^2+2dtu+2(1-s)u^2$. At weights $(t,t,u,u,h)$, completing the square gives $(h+2q(t+u))^2+2At^2+4Ctu+2Bu^2$. Set $h=-2q(t+u)$ to test the residual form. Applying the rational discriminant criterion to both forms gives the remaining bounds.
+
+Conversely, take $(a,b,c,e)=(m+d/4,m-d/4,m-d/4,m+d/4)$. The first bound makes these readings nonnegative. The arithmetic mean inequality gives $C\le |C|\le(A+B)/2$, hence $4m\le 2+r+s$. The contrast bound gives $|d|\le 2-r-s$, so every reading is at most one. The table is invariant under swapping both pairs simultaneously. Decompose any weight vector into the part fixed by the swap and the part whose sign it reverses. Their cross term vanishes. The two nonnegative forms above give their respective Gram values, with the fifth weight $h$ in the fixed part. For $r=s=1/2,q=3/4,d=1$, the attainable means are exactly the rationals in $[3/8,3/4]$. At $q=1$, the conditions force $r=s=m=1$ and $d=0$, so every reading is one.
+
 If we prescribe only the overlap $t$ of two points and the difference $d$ between their readings against one probe, we can construct a whole group. For example, take $t=3/4$ and $d=1/2$. With $i^2=-3/4$, the quaternions $y=1/2+i$ and $z=1/2-i$ both have norm one. The kernel $K(p,q)=(1+\operatorname{Re}(\bar p q))/2$ gives $K(1,y)=K(1,z)=3/4$ and $K(y,z)=1/4$, a reading difference of exactly $1/2$.
 
 ::: {.theorem #thm-ch01-rational-group-contrast title="Realizing a rational overlap and reading difference on an entire group" lean="D5/S3/Quantum/AURICOmega/RationalQuaternionReadingRealization.exists_rational_group_kernel_with_readings"}
