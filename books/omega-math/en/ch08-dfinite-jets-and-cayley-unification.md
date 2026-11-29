@@ -384,6 +384,21 @@ The least squared-norm defect $\bigl\lvert\lvert zw\rvert^2-1\bigr\rvert$ is $1/
 The calculation uses integers. Write a factor as $(a+bi)/d$ with $1\le d\le28$ and $\gcd(a,b,d)=1$. The numerator ranges are $493d\le725a\le557d$ and $468d\le725b\le532d$. For factors $(a+bi)/d$ and $(c+ei)/f$, the defect has numerator $\lvert(a^2+b^2)(c^2+e^2)-(df)^2\rvert$ and denominator $(df)^2$. A positive defect at most $1/648^2$ requires $648\le df\le784$, so that integer must equal $1$. The eleven unordered denominator pairs in this range yield just the factor pair above with numerator $1$. Of the seven unordered pairs with squared norm exactly $1$, six give $i$ and one gives $(36+323i)/325$. These products have largest coordinate errors $41/841$ and $16951/273325$, respectively. Thus with the same factor bounds, $41/841$ is the first output tolerance that allows exact unit norm. [Exact arithmetic replay](https://github.com/the-omega-institute/trureturing-books/issues/1964#issuecomment-7243061281)
 :::
 
+::: {.example #ex-ch08-midpoint-attained-coordinate-bound title="How a strict bound changes the denominator at an attained midpoint error"}
+Use the midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit]. The ninth-order polynomial defined in [@ex-ch08-quaternion-truncation-denominator] has maximum coordinate error $16807/1312200$. Take the slightly smaller tolerance $\tau=1399/112350$ and require distinct rational unit quaternions $z,w$ with ordered product $zw=P^2$. Allowing each absolute coordinate error to equal $\tau$ gives a least shared denominator of $112350$. Requiring each error to be strictly less than $\tau$ raises it to $113625$, an increase of $1275$. Each bound has a unique minimizing ordered pair. The table lists numerators in the basis $1,i,j,k$ over the shared denominator in each row.
+
+| Coordinate error bound | Least shared denominator | Numerator of $z$ | Numerator of $w$ |
+| --- | ---: | --- | --- |
+| $\le\tau$ | $112350$ | $(48067,82291,52731,27563)$ | $(50779,81389,52533,25693)$ |
+| $<\tau$ | $113625$ | $(48598,83214,53360,27875)$ | $(51370,82290,53140,26005)$ |
+
+The maximum coordinate errors of the two factors, in product order, are $(1399/112350,93/7490)$ and $(156/12625,56/4545)$ in the two rows. The $i$ coordinate of $z$ reaches the tolerance in the first row.
+
+Use the relative quaternion $R=(D-s,V)/D$ from [@ex-ch08-quaternion-truncation-denominator], for which the least shared denominator is $25D$. At $D=4621$, $s=1$ and $V=(42,9,86)$ the largest error is $1422/115525<\tau$, so $D\le4621$ suffices for both bounds. The four coordinate bounds give $2s/D\le4\tau^2$, and distinctness gives $s\ge1$. Thus $s=1$ and $3225\le D\le4621$.
+
+For each $D$, enumerate integer $x,y$ and all integer square roots $u$ of $2D-1-x^2-y^2$. Substitute $V=(x,y,u)$ into the maximum error numerator $C(V)$ from [@ex-ch08-quaternion-truncation-denominator] and test $4494C(V)\le1399D$. The test admits $17$ ordered pairs, exactly one at equality. The first vector admitted by the inclusive test is $(41,9,85)$ at $D=4494$. With the strict comparison $4494C(V)<1399D$, the first is $(42,10,85)$ at $D=4545$.
+:::
+
 ::: {.example #ex-ch08-quaternion-truncation-denominator title="Cubic and quartic truncation tolerances at the quaternion midpoint"}
 Return to the midpoint $P=X/25$ in [@ex-ch07-midpoint-drift-audit], with $X=(11,18,12,6)$ and pure imaginary Cayley parameter $\sigma=i/2+j/3+k/6$. Set $J_N=1+2\sum_{k=1}^N\sigma^k$. The finite geometric sum and $\sigma^2=-7/18$ give $J_N-P=-2\sigma^{N+1}(1+\sigma)/(1+7/18)$, so the maximum coordinate error $\epsilon_N=\lVert J_N-P\rVert_\infty$ is $49/225$ for the cubic and $49/450$ for the quartic.
 
