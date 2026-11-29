@@ -371,14 +371,69 @@ $$
 
 Both choices give $\|r\|_{\ell^1}^2\le\mathcal A_m(1+\eta)^2$, so one can use the smaller value. This still uses the certified direction error $\eta$. Applying $C_b\le1+\|c\|_{\ell^1}+|S(c)|\|r\|_{\ell^1}/\gamma$ and $(x+y)^2\le2x^2+2y^2$ gives the cutoff budget.
 
-For any positive rational $\delta$, choose an integer $M\ge\max\{1,\mathcal Q_{N,m}/\delta\}$. With $A_j(b)=1+\sum_{k\le N}b_k\lfloor j/k\rfloor$, the original breakpoint certificate gives
+The normalized tail direction also admits a coefficient budget using only the restricted spectral gap. Retain $K\ge2$, $Z$, $g_Z$, $r$, and $s=a^{\top}r\ne0$ from the zero-tail test, and define
+
+$$
+\begin{aligned}
+Q_0&=\min\{1,(\widehat H_0)_{11}+E_{11}\},\\
+\mathcal Z_1&=\sum_{j=1}^{K-1}\left(\sum_{i=1}^K|Z_{ij}|\right)^2,\\
+\mathcal B_K&=2+\frac{4\mathcal Z_1}{g_Z}
+                 (Q_0+\mathcal D_K^{\ker}),&
+\left\|\frac r s\right\|_{\ell^1}^2&\le\mathcal B_K.
+\end{aligned}
+$$
+
+Here $0\le(H_0)_{11}\le Q_0$: the breakpoint enclosure gives the second upper bound, while $0\le\rho_1(x)<1$ gives $(H_0)_{11}\le1$. Thus the rational coarse bound $Q_0=1$ is also available without additional logarithm enclosures. To prove the coefficient bound, put $y_*=-A^{-1}q$ and write $r/s=b_*+Zy=e_1+Z(y_*+y)$. Interior orthogonality and the restricted spectral gap give
+
+$$
+\begin{aligned}
+g_Z\|y_*\|_{\ell^2}^2
+ &\le y_*^{\top}Ay_*=(H_0)_{11}-b_*^{\top}H_0b_*\le Q_0,\\
+g_Z\|y\|_{\ell^2}^2
+ &\le y^{\top}Ay
+ =\left\|\frac{Tr}{s}-w_*\right\|_2^2\le\mathcal D_K^{\ker}.
+\end{aligned}
+$$
+
+For any real vector $z$, the columnwise triangle inequality and Cauchy–Schwarz give $\|Zz\|_{\ell^1}^2\le\mathcal Z_1\|z\|_{\ell^2}^2$. Apply $\|r/s\|_{\ell^1}^2\le2+2\|Z(y_*+y)\|_{\ell^1}^2$ and the squared-sum bound. For the explicit basis $Z_j=e_j-a_je_1$, we have $\mathcal Z_1=\sum_{j=2}^K(1+1/j)^2$, avoiding the coarser $K\|Z\|_{\mathrm F}^2$. Zero-pad $r/s$ and put $b=c-S(c)r/s$. Then $S(b)=0$ holds exactly, with the rational bound
+
+$$
+C_b^2\le\mathcal Q_{N,K}^{\ker}
+ :=2(1+\|c\|_{\ell^1})^2+2S(c)^2\mathcal B_K.
+$$
+
+For $K=1$, use $r/s=e_1$ and $\mathcal B_1=1$ directly, without a spectral gap for an empty matrix. This budget permits a singular full interior matrix and normalizes by the actual $s$, which need not be positive.
+
+Anchor energy cannot be omitted in an abstract Gram model. For example, fix $a=(1,1/2)^{\top}$, $Z=(-1/2,1)^{\top}$, and $F_0=(e_1,Z)$. For any rational $\lambda>0$, define the positive semidefinite $H_0$ by
+
+$$
+F_0^{\top}H_0F_0=
+\begin{pmatrix}\lambda^2&-\lambda\\-\lambda&1\end{pmatrix}
+$$
+
+Then $A=1$, and $r=b_*=e_1+\lambda Z$, $s=1$ has zero normalized error, yet $\|r\|_{\ell^1}\ge\lambda$. Thus a fixed restricted spectral gap and zero residual alone cannot bound the coefficients uniformly; the growing anchor energy is exactly $(H_0)_{11}=\lambda^2$. These are not interior Gram data of the actual Nyman basis. Its bound $(H_0)_{11}\le1$ supplies the additional information used here. These coefficient and cutoff budgets are also **manual derivations, not separately checked in Lean**.
+
+For the actual Nyman basis, the weighted residual also gives a coefficient bound for the normalized direction. Constrained orthogonality gives
+$\|T_Kr/s\|_2^2=\|w_*\|_2^2+\|T_Kr/s-w_*\|_2^2\le2+\mathcal D_K^{\mathrm{wt}}$.
+The tail moment of $e_1$ is $1$, so the minimum satisfies $\|w_*\|_2^2\le\|T_Ke_1\|_2^2\le2$. The fractional part on the unit interval is bounded by $1$, and the squared reciprocal tail integrates to $1$. Applying the weighted coefficient bound to $r/s$ gives
+
+$$
+\mathcal B_K^{\mathrm{wt}}=36H_K^2\,\frac{K(K+1)(2K+1)}6
+   (2+\mathcal D_K^{\mathrm{wt}}),
+\qquad
+\left\|\frac r s\right\|_{\ell^1}^2\le\mathcal B_K^{\mathrm{wt}} .
+$$
+
+The resulting cutoff budget is $\mathcal Q_{N,K}^{\mathrm{wt}}=2(1+\|c\|_{\ell^1})^2+2S(c)^2\mathcal B_K^{\mathrm{wt}}$. This normalization uses the actual nonzero tail moment $s$.
+
+For any positive rational $\delta$, take $\mathcal Q=\mathcal Q_{N,m}$ for full preconditioning, or use whichever of $\mathcal Q_{N,K}^{\ker}$ and $\mathcal Q_{N,K}^{\mathrm{wt}}$ applies to the normalized direction. Choose an integer $M\ge\max\{1,\mathcal Q/\delta\}$. With $A_j(b)=1+\sum_{k\le N}b_k\lfloor j/k\rfloor$, the original breakpoint certificate gives
 
 $$
 \begin{aligned}
 U_M^{\mathrm{bal}}(b)&=\frac{C_b^2}{M}
        +\sum_{j=1}^{M-1}\frac{A_j(b)^2}{j(j+1)},\\
 d_N^2&\le R(b)\le U_M^{\mathrm{bal}}(b),&
-0&\le U_M^{\mathrm{bal}}(b)-R(b)\le\frac{\mathcal Q_{N,m}}M\le\delta.
+0&\le U_M^{\mathrm{bal}}(b)-R(b)\le\frac{\mathcal Q}M\le\delta.
 \end{aligned}
 $$
 
@@ -386,6 +441,6 @@ Rational directions of any prescribed positive accuracy still exist by density a
 
 Therefore, first rationalize any original real trial using the preceding budget with squared-error overhead $o(1/\log N_j)$, then choose $\varepsilon_{N_j}\to0$ and balance by exact normalization, and finally take $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$. This produces zero-tail certificates $U_j$ using only rational arithmetic, with $\liminf_jU_j\log N_j\le L$. The final certificates require no logarithm intervals or additional moment hypothesis on the original trials. The argument supplies finite sufficient checks and approximation existence, without a complexity bound for the projection as the dimension grows or the original trial construction attaining $C_{\mathrm{Li}}$. These are also **manual derivations, not separately Lean-checked**.
 
-Set $m_j=K_j$. Taking $\delta_j=1/N_j$ and $M_j\ge\max\{1,\mathcal Q_{N_j,m_j}/\delta_j\}$ supplies this cutoff overhead. Both coefficient budgets retain the actual $\gamma$ and the original trial moment.
+For full preconditioning, set $m_j=K_j$. The normalized direction can use $\mathcal Q_{N_j,K_j}^{\ker}$ or $\mathcal Q_{N_j,K_j}^{\mathrm{wt}}$. Given any applicable bound $\mathcal Q_j$, taking $\delta_j=1/N_j$ and $M_j\ge\max\{1,\mathcal Q_j/\delta_j\}$ controls the cutoff overhead. Every budget uses the actual normalization denominator and the original trial moment. The complexity of computing the projection direction as dimension grows remains open.
 
 At the boundary $N=0$, both spans are $\{0\}$, so $d_0=\widetilde d_0=1$ and the denominator formula is not used. For $N=1$, the tail-moment constraint forces the sole coefficient to vanish, so $W_1=\{0\}$ and $\widetilde d_1^2=1$, in agreement with the correction formula.

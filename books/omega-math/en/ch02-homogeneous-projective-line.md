@@ -216,15 +216,21 @@ This single identity turns transcendental angle addition into mental integer ari
 ::: {.example #ex-ch02-finite-fidelity-radius title="Ambiguous Fidelity Readings in a Finite Farey Horizon (NUM)"}
 Relative to $[0:1]$, a slope $t$ has fidelity $\kappa(t)=1/(1+t^2)$. Use horizon $M$ from the [Chapter 1 precision contract](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision), and restrict slopes and allowed readings to reduced fractions in $[0,1]$ with denominator at most $M$. At absolute error radius $E$, ambiguity occurs when the closed intervals $[\kappa(t)-E,\kappa(t)+E]$ for two distinct slopes contain the same allowed reading. Let $\rho_M$ be the first radius at which this occurs.
 
-Take $z=2^{25}+7/16$ and $M=\lceil z^4\rceil$. Integer constraints and exhaustive exact search give the lower bound. Two slopes and a shared reading give the upper bound. Squaring the error gives bounds expressed entirely in rational numbers.
+Take $z=2^{25}+7/16$ and $M=\lceil z^4\rceil$. Sharing a reading at radius $E$ requires the fidelities of the two slopes to differ by at most $2E$. Subtraction gives
 
 $$
-\left(1+\frac{149}{100(z+1)}\right)^2
+\kappa(a/b)-\kappa(c/d)=\frac{(bc-ad)(bc+ad)}{(a^2+b^2)(c^2+d^2)}.
+$$
+
+At the lower endpoint below, the difference formula reduces the search to $|ad-bc|=1$ and readings $1-1/q$ with $q\le M$. The exact integer search excludes all candidate pairs at that radius. Two explicit slopes sharing a reading give the upper bound.
+
+$$
+\left(1+\frac{31}{20(z+1)}\right)^2
 < M^5\rho_M^2
 < \left(1+\frac{18197}{10000z}\right)^2.
 $$
 
-This shared reading occurs at an error radius less than $10^{-45}$ times the precision contract $1/M$. [Shared-reading witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [Exact integer exclusion for the lower bound](https://github.com/the-omega-institute/trureturing-books/commit/bfa8f57caf62a875f12c90ebe307e801052bf8d4)
+This shared reading occurs at an error radius less than $10^{-45}$ times the precision contract $1/M$. [Shared-reading witness](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7246675778) · [Exact integer exclusion for the lower bound](https://github.com/the-omega-institute/trureturing-books/commit/bfa8f57caf62a875f12c90ebe307e801052bf8d4) · [Integer exclusion at the stated bound](https://github.com/the-omega-institute/trureturing-books/commit/6e335378051abd66934a0759987f2e4b4da2e785) · [Reproduce the calculation](https://github.com/the-omega-institute/trureturing-books/issues/1986#issuecomment-7254148622)
 :::
 
 ::: {.film src="the-line-that-closes"}
