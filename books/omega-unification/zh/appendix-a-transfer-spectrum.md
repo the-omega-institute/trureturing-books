@@ -15,7 +15,7 @@ $$
 
 这里 $\Phi(u)=10z^3-15z^4+6z^5$，$z=\min(1,\max(0,2u-1))$。各层的过渡区间内部互不重叠，且端点处一、二阶导数都为零。所得色散为偶的 $C^2$ 函数，满足 $1\le\epsilon_\pm''\le3$。每层的分位能差至多为该层的高度，较窄层的偏差只占少量分位。用三角不等式逐层相加，得到整个 $0<q\le1$ 上的 $W_2\le9\delta/10$。
 
-在 $q=1/2$ 处，分段多项式的精确积分给出 $W_2^2<(11/250)\delta^2$，而最低能量分位已达到 $W_\infty=19\delta/10$。两个模型有同一个等时正弦核。各自以 $\epsilon_\pm(a)$ 为能量零点后，位置差 $x=0$、时间差 $t=1$ 处的占据态核相差超过 $5\delta/3$。[分位积分、全转移界与时间核估计](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263811410)
+在 $q=1/2$ 处，分段多项式的精确积分给出 $W_2^2<(11/250)\delta^2$，而最低能量分位已达到 $W_\infty=19\delta/10$。两个模型有同一个等时正弦核。在占据区间 $I$ 取单位密度 $dp$，定义 $K_\pm(x,t)=\int_I \exp(2\pi i p x-it(\epsilon_\pm(p)-\epsilon_\pm(a)))\,dp$。各自以 $\epsilon_\pm(a)$ 为能量零点后，位置差 $x=0$、时间差 $t=1$ 处的占据态核相差超过 $5\delta/3$。[分位积分、全转移界与时间核估计](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263811410)
 
 **从时间转移到可辨识的谱线（手工推导）。** 若已给定正定厄米转移矩阵 $T$、周期 $N$ 个时间层、格距 $a>0$ 及两局域源算符 $J_i$，记 $Z=\operatorname{tr}T^N$、$C_{ij}(n)=Z^{-1}\operatorname{tr}(T^{N-n}J_iT^nJ_j^\dagger)$。反射偶部取 $R(k)=\sum_{n=0}^{N-1}\cos(2\pi kn/N)C(n)$，对应 $x_k=2[1-\cos(2\pi k/N)]/a^2$。在转移本征基中，设 $p_l=\lambda_l^N/Z$，$v_{lm}=((J_1)_{lm},(J_2)_{lm})^{\mathsf T}$。每对 $\lambda_l>\lambda_m$ 给出 $z=\lambda_m/\lambda_l$ 及
 

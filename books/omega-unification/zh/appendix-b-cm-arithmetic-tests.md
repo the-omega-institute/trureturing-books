@@ -146,7 +146,7 @@ $$
 
 这个算例使用经典 RH [@thm-ou-ch03-imported-rh]、Artin–Hecke 分解以及首个所用极点的有限数值证书。取 $s_k=1/4+ik\gamma/2$、$d_k=s_k(s_k+1)$，其中 $\gamma\in(14.1347251417346,14.1347251417348)$ 是一枚单零点的纵坐标。平方项在 $s_1$ 给出素数 Dirichlet 级数的留数 $1/2$。在 $s_2$，Möbius 反演中只有尺度 $1,2,3$ 的项可能有极点，留数因而落在 $\frac16\mathbb Z$，允许其他 $L$ 函数的零点有任意重数。
 
-若 $\epsilon E(X)\le AX^{1/4}$ 最终成立，$\epsilon=\pm1$，则非负差 $AX^{1/4}-\epsilon E(X)$ 的 Mellin 变换由兰道定理在 $\operatorname{Re}s>1/4$ 收敛。以 $hX^{-1/4-h-1}\,dX$ 加权并投到圆周 $\exp(-i\gamma\log X/2)$ 上，令 $h\downarrow0$，前三个矩趋于 $A$、$z_1=-\epsilon/(2d_1)$、$z_2=j/(6d_2)$，其中 $j$ 为整数。对次数至多为二的多项式取模平方并积分，所得矩阵必须半正定。消去中间的对角元 $A>0$ 后得到
+扣除平方与立方项后，$E$ 的 Mellin 变换在实轴 $[1/4,\infty)$ 的各点都正则，包括端点。导子 $87$ 的符号表示与标准表示所对应的 Artin 因子在所需实区间均非零，可分别由特征标部分和与正的 theta 函数 Mellin 积分核验。若 $\epsilon E(X)\le AX^{1/4}$ 最终成立，$\epsilon=\pm1$，则非负差 $AX^{1/4}-\epsilon E(X)$ 的 Mellin 变换由兰道定理在 $\operatorname{Re}s>1/4$ 收敛。以 $hX^{-1/4-h-1}\,dX$ 加权并投到圆周 $\exp(-i\gamma\log X/2)$ 上，令 $h\downarrow0$，前三个矩趋于 $A$、$z_1=-\epsilon/(2d_1)$、$z_2=j/(6d_2)$，其中 $j$ 为整数。对次数至多为二的多项式取模平方并积分，所得矩阵必须半正定。消去中间的对角元 $A>0$ 后得到
 
 $$
 A^2\ge |z_1|^2,\qquad |A z_2-z_1^2|\le A^2-|z_1|^2.
