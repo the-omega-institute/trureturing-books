@@ -264,6 +264,15 @@ The spectral projector denominators now have zeros at $X=0$. Within each group, 
 
 For example, take hub squared masses $2,11$, intermediate squared masses $5,5,8$, and slopes $-1,2$ on the first two intermediate fields. Use unit edge moduli and $w=(1,\mathrm i,(3+4\mathrm i)/5)$. The three normalized weight limits are $5/36,1/5,1/10$ in pair order $(1,2),(1,3),(2,3)$. The two branches starting at $5$ separate at positive background because their slopes differ.
 
+**A common mass and slope for all intermediates.** Suppose all $n\ge2$ intermediates share a bare squared mass $d$ and slope $s$. With fixed edge moduli, the phase information in the mass spectra and two-particle densities reduces to $|\sum_i w_i|$. Let $L$ be the $2\times n$ hub-to-intermediate coupling block and write $A=\sum_i|P_{ai}|^2$, $B=\sum_i|P_{bi}|^2$, and $C=\sum_i w_i$. Set $z_0=z-d-Xs$ and $z_h=z-d_h-XP_{hh}$. The Schur complement of the intermediate block gives
+$$
+\det(zI-M)=z_0^{n-2}
+\left[(z_0z_a-X^2A)(z_0z_b-X^2B)-X^4|C|^2\right].
+$$
+The mass spectrum at any nonzero background already determines $|C|^2$. For two candidates with the same $|C|$, rephase the hubs until their row Gram matrices $LL^\ast$ agree. The isometry sending the two rows of one block to the corresponding rows of the other extends to a unitary on the intermediate space. It preserves the common bare mass and slope and, together with the hub phases, simultaneously conjugates $M(X)$ and $P$. Hence the two-particle densities agree at all positive-definite backgrounds. This includes repeated eigenvalues because the weight summed over any fixed pair of masses is a trace with their spectral projectors.
+
+For four intermediates with unit edge moduli, take the two phase vectors $(1,-1,\mathrm i,-\mathrm i)$ and $(1,-1,(3+4\mathrm i)/5,-(3+4\mathrm i)/5)$. Both give $C=0$, so all mass and threshold spectra agree. The four cross-pair Gram entries vanish for the first vector and equal $\pm3/5$ for the second. No relabelling of the intermediate fields identifies the two Gram matrices.
+
 ## Four-point certificates for near-minimizing cutoff measures {#sec-ou-appa-cutoff-contact}
 
 The four-point certificate also constrains measures whose total variation approaches the infimum. **Hand derivation.** Keep the five moments fixed. Write $\mu_*$ for the closed-interval minimizer, $T_0$ for its total variation, $S$ for the four contact points, and $F_0$ for the dual function. Let $\varepsilon=\|\mu\|_{\mathrm{TV}}-T_0$ and $d(x)=\operatorname{dist}(x,S)$. If the interior contacts have nonzero quadratic curvature and the endpoint gaps grow linearly inward, Taylor expansion near the contacts and strict separation on the rest of the compact interval give $1-|F_0(x)|\ge\kappa d(x)^2$ for some $\kappa>0$. The two measures have the same five moments, so $\int F_0\,d\mu=T_0$ and
