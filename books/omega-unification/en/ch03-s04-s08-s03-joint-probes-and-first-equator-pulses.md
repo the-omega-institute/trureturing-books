@@ -635,3 +635,152 @@ $$
 The first two frequencies are prime powers and the third has two distinct prime factors. The error holds entrywise. Thus $G_{13}=O_{p,q}(\log T/T)$, while the independent-leg product has leading term $ABh_T^2$. Since $h_T\log T\to1$, we get $(\log T)^2(G_{13}-G_{12}G_{23})\to-AB$. The same positive semidefinite matrix supplies a combination insensitive to the first-order shift: use weights $B,-A$ on labels $1,pq$ and zero on the middle label. The matrix multiplying $h_T$ annihilates this combination. The other two eigenvalue shifts are $\pm h_T\sqrt{A^2+B^2}+O_{p,q}(\log T/T)$.
 
 For $p=2,q=3,T=284$, interval enclosures of the 128 positive ordinates give $G_{13}\in(0.00779,0.00780)$ and $G_{12}G_{23}\in(0.01427,0.01428)$. Both observations use the same primes and zero catalogue. Keeping the same row and sign across the join changes the measured contrast.
+
+## Zero sampling, gate readouts and station clocks {#joint-probe-zero-shutters-gate-readouts-and-station-clocks}
+
+<a id="joint-probe-arc-zero-index-at-shutter-threshold"></a>
+
+**How accurate must the shutters be to guarantee at least 100 detour detections in the first 128 zeros?** `MODEL` Use the [two prime-clock shutters](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-proper-time-prime-snapshot-probability) with time measured in runs. Write $b=5/9$ and $u_{n,p}=\{\gamma_n\log p/(2\pi)\}$ for $p=2,3$. Timing errors of size up to $e$ are allowed independently at each shutter on each row. A hit requires a reading in the open transit interval. The better shutter on row $n$ has signed clearance
+
+$$
+m_n(s)=\max_{p=2,3}\min\{u_{n,p}-s,\ s+b-u_{n,p}\}.
+$$
+
+Write $m_{(k)}(s)$ for the $k$-th largest value. Every start retains at least $k$ rows under all allowed errors exactly when $e<e_k$, where $e_k=\min_{0\le s\le1-b}m_{(k)}(s)$. A shutter that reaches the boundary can miss the interior, which explains the strict inequality.
+
+`ARGUED` For the first 128 actual zeros both limiting rows occur at $s=0$. The threshold for retaining 101 rows is $e_{101}=b-u_{108,2}$, about $2.313516\%$ of a run. For 100 rows it is $e_{100}=b-u_{25,3}$, about $2.732009\%$. At the latter threshold the prime-three shutter for zero 25 can fire just as the detour ends. Its prime-two shutter is already outside the window.
+
+The following finite comparisons certify the result. Each $m_n$ and each order statistic is piecewise one of the lines $u_i-s$ and $s+b-u_j$, where $i,j$ span the 256 phases. A minimum occurs at a domain endpoint or at a crossing $s=(u_i+u_j-b)/2$ in the domain. Lines with the same slope have no isolated crossing. Enclose the positive zeros with 128-bit interval arithmetic, certify $h_i=\lfloor10^{10}u_i\rfloor$ separately for each phase, and use $(h_i+1/2)/10^{10}$ as its midpoint. In units of $1/(36\cdot10^{10})$, each phase and each candidate start has midpoint error at most 18. The order statistic at a candidate has error at most 36 because minimum, maximum and order statistics are all 1-Lipschitz under uniform perturbations. Keep every candidate within 18 units of the domain. For both $k=101$ and $k=100$, all candidate midpoint readings other than that at the fixed start zero exceed its reading by at least $37354544$ units. The two midpoint readings at zero are $8328656522$ and $9835232690$ units respectively. Both are separated from their neighboring ranks by over $32000000$ units. Comparing the two shutters and the two boundaries on each limiting row yields the zero indices and right-boundary formulas above. [Zero enclosure routine](https://python-flint.readthedocs.io/en/latest/acb.html#flint.acb.zeta_zeros)
+
+<a id="joint-probe-arc-two-native-address-negative-lift-bit-cost"></a>
+
+**If two native ticks close projectively with a negative spinor sign, how many address bits must the second tick change?** `MODEL` Start at $q=1$, apply $(L,R)$, then $(A,B)$. Each trigram is $(1+u)/2$, where the three imaginary coordinates of $u$ are $\pm1$. Let $x$ count the differing bits of $A$ and $L$, and $y$ those of $B$ and $R$. The endpoint is $AL(BR)^{-1}$. To interpret the record as a continuous spin path, specify the short great-circle arc from $1$ to each unit trigram. During a tick apply the left and right arcs simultaneously through the bilateral action and begin the next tick at the previous endpoint.
+
+`ARGUED` For two trigrams differing in $x$ bits, the real part of their product is $(1-(3-2x))/4=(x-1)/2$. A signed endpoint of $-1$ requires $AL=-BR$, hence $x+y=2$. An endpoint of $+1$ requires $AL=BR$, hence $x=y$. Both close in a projective readout. Two changed bits can realize the negative sign. For example, listing imaginary signs in $i,j,k$ order, choose $L=(---),R=(--+),A=(+--),B=(-++)$. Direct multiplication gives $AL=-BR$.
+
+The multiplicities can be checked by enumerating eight choices for each of the four trigrams. When $AL=-BR$, counting by $(x,y)$ gives $24,96,24$ in classes $(0,2),(1,1),(2,0)$ respectively. For $AL=BR$ the classes $(0,0),(1,1),(2,2),(3,3)$ give $8,96,72,64$. Thus among uniformly weighted projectively closed records with $x=y=1$ the two signs are equally frequent. Under the specified continuous lift a word ending at $-1$ traces a nontrivial loop in $SO(3)$. Applying the word once more takes $-1$ back to $+1$ because the bilateral action commutes with an overall minus sign. This gives a six-bit address test for the spin closure discussed in the [projective throat experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-klein-spin-periodic-unfolding-control).
+
+<a id="joint-probe-arc-depth-four-missing-prime-exact-gap"></a>
+
+**Without the norm-thirteen arc, how close can four norm-five rotors bring the Hopf direction to its target?** `MODEL` In the [missing-arc generation experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-klein-throat-prime-denominator-gap) the target is $T=(3,4,12)/13=H(t)$ with $t=(2,2,-1,2)$ and $H(v)=vi\bar v/\|v\|^2$. Start at $1$ and use exactly $d$ native norm-five left multiplications. The prescribed throat gates and signed coordinate permutations may be inserted along the way and at the end. The integer quaternion $v$ still has squared norm $5^d$. Measure chordal distance from $H(v)$ to the target on the unit two-sphere.
+
+`ARGUED` Write $\bar t v=(a,b,c,e)$ and $k=c^2+e^2$. Apply the inverse rotation of $t/\sqrt{13}$ to both directions, sending the target to $i$. The Hopf formula gives $1-2k/(13\cdot5^d)$ for the other direction’s $i$ component. The squared chordal distance is therefore exactly $4k/(13\cdot5^d)$, with $13\cdot5^d-k=a^2+b^2$. Reaching the target would require $13\mid5^d$, so $k>0$. For $d\equiv0,4\pmod6$, the residue of $13\cdot5^d-1$ modulo nine is three or six, respectively. If three divides a sum of two squares, it divides both bases and hence nine divides their squared sum. These depths exclude $k=1$.
+
+At depth four we can find the exact minimum. Here $13\cdot5^4=8125$. The positive sums of two squares below eight are $1,2,4,5$. Subtracting $1$ or $4$ leaves $8124,8121$, each divisible by three exactly once. Subtracting $2$ leaves $8123\equiv3\pmod4$. Subtracting $5$ leaves $8120=7\cdot1160$ with $7\nmid1160$. Since $-1$ is not a square modulo seven, seven dividing a sum of two squares forces both bases to be multiples of seven. None of the four remainders can equal $a^2+b^2$. To attain eight, left multiply twice by $1-2i$, then twice by $1-2j$, reaching $(9,12,12,-16)$. An allowed signed coordinate permutation gives $v=(-12,16,12,9)$, for which $\bar t v=(14,89,-2,2)$ and $k=8$. The shortest depth-four chord is thus $4\sqrt{2}/(25\sqrt{13})$. This gives the finite-depth gap left by the missing generator on the same observation sphere.
+
+<a id="joint-probe-arc-zero-catalogue-dephasing-invisible-total"></a>
+
+**Can a fully dephased finite zero catalogue give exactly the same total click rate as its coherent preparation?** `MODEL` Use the [signed two-tick path sum](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-swapped-gates-dark-port) with the first 128 positive ordinates as equal-amplitude row labels. Assign each path the product of its six trigram signs. After preparation dephase only the address register: retain the state with probability $\eta$ and completely remove off-diagonal terms between different rows with probability $1-\eta$, where $0\le\eta\le1$. Project the address onto its uniform state. Record the success flag and optionally the spinor label on success.
+
+`ARGUED` If $n_q$ rows reach an endpoint and their signs sum to $b_q$, the probability of both clicking and reading $q$ is $[(1-\eta)n_q+\eta b_q^2]/128^2$. In the fixed order $(1,+i,-i,+j,-j,+k,-k)$ the actual counts are $n=(24,16,25,21,18,9,15)$ and the squared sign sums are $b^2=(4,36,1,1,4,1,81)$. Both lists sum to 128. Recording only the success flag on this finite catalogue gives exactly the same click probability $1/128$ for every $\eta$.
+
+A single endpoint bit on successful trials recovers the parameter from its probability. Light the bit when the spinor label lies in $\{+i,-k\}$. Its conditional probability is $(31+86\eta)/128$. These two labels are precisely the positive entries of $b_q^2-n_q$, so the difference $43/64$ between full dephasing and full coherence attains the total variation of the complete conditional endpoint distributions. With all trials in the denominator, the event of both success and a lit bit gives a difference of $43/8192$. Visibility here depends on which endpoint bit is retained and how successful trials are normalized. The equality of the total click rates is an exact arithmetic property of these 128 rows.
+
+<a id="joint-probe-arc-smooth-gate-prime-square-bias"></a>
+
+**Can the explicit formula predict a bias in spinor returns when the trigram signs are sampled smoothly?** `MODEL` Apply addresses $(L,R)$ and $(R,L)$ in that order. At ordinate $\gamma$, draw a sign $\pm1$ for prime $p$ with conditional mean $c_p=\cos(\gamma\log p)$, so its probability of a plus sign is $(1+c_p)/2$. This specifies a tunable randomized readout. Let $d_1,d_2,d_3$ be the three products of corresponding left and right signs. The endpoint returns to $+1$ exactly when all three products agree, since the imaginary vectors of the two rotors must be parallel. Its indicator is $(1+d_1d_2+d_1d_3+d_2d_3)/4$. The cosine readout is equal at conjugate ordinates. Write $N(T)$ for the count of positive ordinates through height $T$ with analytic multiplicity. Average the conditional return probabilities with equal weight per row.
+
+`ARGUED` First assign $2,3,5$ to the left signs and $7,11,13$ to the right signs, making the six draws independent conditional on $\gamma$. Each nonconstant expectation term is a product of cosines at four distinct primes. Its exponential expansion uses frequencies $\lambda=\sum_{j=1}^4\pm\log p_j$. By unique factorization $\lambda\ne0$ and $x=\exp|\lambda|$ is not a prime power. Apply the [frozen classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis) to divide the [Landau sum of Appendix C.1](appendix-c.md) by $\sqrt x$. At each fixed nonresonant $x$ the nearest prime power gives a bounded oscillatory integral and the remainder is $O_x(\log^2 T)$. Since $N(T)\sim T\log T/(2\pi)$, the mean return probability with six distinct primes is $1/4+O(\log T/T)$.
+
+Changing the sign draws can expose a prime-square contribution. Let the first pair share its actual sign, giving $d_1=1$. For the second pair make two independent draws from the same prime phase with $p=2$. For the third use distinct primes $q=3,r=5$. These draws are independent conditional on $\gamma$. The conditional return probability becomes $(1+c_p^2)(1+c_qc_r)/4$. As $c_p^2=(1+\cos(2\gamma\log p))/2$, the only nonconstant prime-power resonance is $x=p^2$, with coefficient $1/8$. The average return probability in the second preparation is therefore
+
+$$
+\frac38-\frac{\log p}{16\pi p}\frac{T}{N(T)}
+   +O\!\left(\frac{\log T}{T}\right).
+$$
+
+For $p=2$, 128-bit interval arithmetic on the first 128 positive ordinates puts the two mean conditional return probabilities in $(0.246910,0.246912)$ and $(0.368944,0.368946)$ respectively. The sample size counts zero rows. Randomness in the sign draws has already been averaged within each row.
+
+<a id="joint-probe-arc-swapped-prime-conjugate-optimal-probe"></a>
+
+**After the two addresses swap sides, which probe best resolves the directional difference between conjugate zeros?** `MODEL` In the [two-tick swapped-address experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-prime-clocks-reused-trigram-returns), use the first six primes at one positive zero to encode $L,R$. Prepare separate runs with this zero and its conjugate. Suppose none of the values $\gamma\log(p)/\pi$ is integral. Replacing $\gamma$ by $-\gamma$ then flips every bit, conjugating each trigram rotor. Fix a signed quaternion frame. To distinguish a known pair of candidate outputs use just one real reading $\langle a,\operatorname{Im}q\rangle$, with the same unit direction $a$ for every address.
+
+`ARGUED` The candidates are $C=RLR^{-1}L^{-1}$ and $C'=R^{-1}L^{-1}RL$. They are $(RL)(R^{-1}L^{-1})$ and the reversed product, hence conjugate, with equal real parts. Of the 64 ordered pairs $(L,R)$, 16 give identical outputs, 24 give opposite purely imaginary outputs, and 24 give distinct coordinate axes. To reproduce these counts, run the integer quaternion product above over the two independent choices of a sign triple. The nonzero imaginary differences are exactly $\pm2e_i$ and $\pm e_i\pm e_j$ ($i<j$). Each signed axial difference occurs four times and each signed two-axis difference twice. For the first 128 positive ordinates, interval arithmetic places all six prime phases strictly off their bit boundaries on every row. The three counts in this sample are $24,53,51$ respectively.
+
+Sort the absolute coordinates of $a$ as $0\le x\le y\le z$. A gap of at least $d$ for every distinct pair requires $2x\ge d,\ y-x\ge d,\ z-y\ge d$. The complete difference list also makes these conditions sufficient. They imply $1\ge(1^2+3^2+5^2)d^2/4$. Taking $a=(1,3,5)/\sqrt{35}$ attains the optimum $d=2/\sqrt{35}$. An absolute error strictly less than $1/\sqrt{35}$ in a single scalar reading therefore distinguishes the sign for every distinct candidate pair. At the threshold the midpoint of a closest pair is ambiguous. This decoding uses the known candidate addresses and a signed reference.
+
+<a id="joint-probe-arc-dark-port-best-memory-bit"></a>
+
+**Which one bit of path memory makes the dark port of the 64 gates brightest?** `MODEL` In the [equal-duration two-tick dark-port experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-swapped-gates-dark-port), prepare 64 equal-amplitude addresses and give each row the phase $w_j$ equal to the product of its six trigram signs. Endpoint $q$ has $n_q$ rows, half of each phase sign. Copy a deterministic address bit $m_j\in\{+1,-1\}$ to two orthogonal memory states, retaining all trials. With the memory unread, perform the original uniform projection on the address register. The copying operation adds no phase.
+
+`ARGUED` Each endpoint originally has zero signed row sum. Put $t_q=\sum_{j\to q} w_jm_j$. The signed sums in the two memory branches are $t_q/2,-t_q/2$, giving total click probability
+
+$$
+P(m)=\frac{1}{2\cdot64^2}\sum_q t_q^2
+ \ \le\ \frac{1}{2\cdot64^2}\sum_q n_q^2=\frac5{64}.
+$$
+
+Equality holds exactly when for each endpoint some sign $s_q$ gives $m_j=s_qw_j$ on all its rows. One bit can therefore attain the maximum. Copying the full six-bit address gives every row a distinct memory label and a total click probability of $1/64$. The two memory resolutions preserve different interference terms.
+
+If the instrument can read the parity of a nonempty subset of address bits, there are 63 choices up to flipping the whole readout. Substituting the sign products in $t_q$, the probabilities $0,1/256,1/128,1/64,3/128,5/128,5/64$ occur $20,24,6,6,3,3,1$ times respectively. To reproduce the count, enumerate both triples of signs, group by the commutator $q=RLR^{-1}L^{-1}$, and add $w_jm_j$ for each mask. Recording any one of the six original bits keeps the port dark. The parity of all six is the unique maximizing parity readout.
+
+<a id="joint-probe-arc-common-endpoint-clock-reconstruction"></a>
+
+**Can terminal clocks recover when a direction slowed down along the way?** `MODEL` In the fixed laboratory frame of the [octant clock experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-eight-octant-clock-metric), take a spatially uniform time-dependent metric with $A=1,b=0,C(t)=\operatorname{diag}(1+d(t),1-d(t),1)$. Assume $d$ is continuous and $T$-periodic with $|d|<1$, and take $0<s<1/\sqrt3$. In each run of duration $T$, travel at $s e_1$ during a movable half-period window and at $s e_2$ outside it. Start the window at $c$ on the time circle modulo $T$. A window crossing zero splits the first-axis travel between the beginning and end of that same run. All paths start at the origin and reach the same event $(T,sT/2,sT/2,0)$. Denote their elapsed proper time by $R(c)$. The experiment requires a repeatable metric history and calibrated laboratory switching times.
+
+`ARGUED` Let $a=1-s^2$. The axial clock rates are $f_1(t)=\sqrt{a-s^2d(t)}$ and $f_2(t)=\sqrt{a+s^2d(t)}$, and put $r=f_1-f_2$. Then
+
+$$
+R(c)=\int_0^T f_2(t)\,dt+\int_c^{c+T/2}r(t)\,dt,\qquad
+R'(c)=r(c+T/2)-r(c).
+$$
+
+If anisotropy reverses sign every half-period, $d(t+T/2)=-d(t)$, then $r(c)=-R'(c)/2$. The identities $f_1^2+f_2^2=2a$ and $f_1^2-f_2^2=-2s^2d$ give the explicit inverse
+
+$$
+d(c)=\frac{R'(c)}{2s^2}\sqrt{a-\frac{R'(c)^2}{16}}.
+$$
+
+The complete set of exact terminal readings $R(c)$ therefore recovers this sign-reversing history pointwise. Meanwhile all eight octant directions $s\epsilon$ have instantaneous squared rate $1-3s^2$ throughout, independent of $d$.
+
+The half-period sign reversal matters. For any $0<d_0<1$, the two histories $d(t)=\pm d_0\sin(4\pi t/T)$ have period $T/2$. Every moving window covers a whole period of $r$, and the two histories differ only by a translation within that period. Thus they produce the same constant $R(c)$ for every start. Together the two cases specify which interior rates these common-endpoint clock comparisons can resolve.
+
+<a id="joint-probe-arc-octant-clock-optimal-diagonal-recovery"></a>
+
+**Which two extra clock directions minimize the error in the diagonal metric components?** `MODEL` In the [octant clock calibration](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-eight-octant-clock-metric), take the rest clock and eight original squared clock rates as exact. The remaining parameter is a perturbation $h=(h_1,h_2,h_3)$ of the spatial diagonal with $h_1+h_2+h_3=0$. Both additional velocities have fixed laboratory magnitude $s>0$. Allow every direction and take $s$ small enough that all are timelike. The vector of the two additional squared rates has Euclidean error at most $\epsilon$. Measure the reconstruction error in $h$ in Euclidean norm.
+
+`ARGUED` For one unit direction $u$ put $\alpha_i=u_i^2$. The other gives $\beta_i$, so both rows are probability vectors. The reading perturbations are $-s^2(\alpha\cdot h,\beta\cdot h)$. The minimum gain on unit vectors in the traceless plane is at most $s^2/\sqrt3$. Each probability vector has at most one coordinate strictly greater than $2/3$, leaving an index $j$ for which both entries are at most $2/3$. For the unit traceless vector $h=(3e_j-\mathbf1)/\sqrt6$, each inner product has magnitude at most $1/\sqrt6$. Two distinct coordinate axes attain the bound. For example, for axes one and two the basis $(1,-1,0)/\sqrt2,(1,1,-2)/\sqrt6$ gives singular values $1,1/\sqrt3$ after removing the factor $s^2$.
+
+Thus the best inverse error factor over all two-direction designs is $\sqrt3/s^2$. Using the axes and inverting guarantees error at most $\sqrt3\,\epsilon/s^2$. Two sufficiently small opposite metric perturbations along the least singular direction have error balls meeting at their reading midpoint, making the local bound sharp. Tilted optima also exist. Choose squared coordinates $(0,t,1-t)$ and $(0,1-t,t)$ with $0\le t\le1$. Their singular values on the traceless plane, in units of $s^2$, are $1/\sqrt3,|2t-1|$. They attain the same optimal accuracy whenever $|2t-1|\ge1/\sqrt3$.
+
+<a id="joint-probe-arc-prime-clock-octant-design-frequency"></a>
+
+**Do conjugate zeros and orthogonal directions supply the same information in a two-clock metric calibration?** `MODEL` In the [two extra directions for the octant clocks](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-clock-optimal-diagonal-recovery), take the rest and eight original readings as exact and fix the magnitude $s$ of the two added velocities. Only the traceless part of the spatial diagonal remains unknown. For a positive nontrivial zero ordinate $\gamma$ and prime $p$ put $\theta=\gamma\log p$ and use the unit direction $u(\theta)=(0,\cos\theta,\sin\theta)$. Pairing it with $u(-\theta)$ from the conjugate ordinate leaves the squared coordinates identical, yielding at most one independent additional equation. Pairing it with the orthogonal direction $u(\theta+\pi/2)$ in the same plane interchanges the two squared coordinates.
+
+`ARGUED` The orthogonal pair has singular values $s^2/\sqrt3$ and $s^2|\cos(2\theta)|$. It attains the best possible two-direction inverse error factor $\sqrt3/s^2$ exactly when $\cos^2(2\gamma\log p)\ge1/3$. Count positive ordinates with analytic multiplicity. The [book’s classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis) and [fixed-frequency prime-clock equidistribution](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-proper-time-prime-snapshot-probability) give limiting optimal fraction $P=2\arccos(1/\sqrt3)/\pi$ for one fixed prime. Two distinct prime phases are jointly uniform and the angular boundary has zero measure. Choosing the better pair for primes two and three from the known ordinate before taking the readings still takes only two additional readings per row. Its limiting optimal fraction is $1-(1-P)^2$, about $0.84647$.
+
+`CERT` At 128-bit working precision in python-flint, `acb.zeta_zeros(1, 129)` places exactly the first 128 positive ordinates below height 284. On those 128 rows and for $p=2,3$, enclose $\cos^2(2\gamma\log p)-1/3$. All 256 intervals are separated from zero by more than $0.00247$. Both primes give optimal pairs on 44 rows, only prime two on 32, only prime three on 36, and neither on 16. Thus 112 rows permit an optimal pair. The zero phase selects the directions while the local metric supplies the clock rates.
+
+<a id="joint-probe-arc-all-half-route-clock-equivalence"></a>
+
+**If the first-axis half of the run may be split into many pieces, what can all common-endpoint routes still miss?** `MODEL` Use the metric, velocities and endpoints of the [movable-window clock experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-common-endpoint-clock-reconstruction), allowing any continuous $T$-periodic history with $|d(t)|<1$. Choose a finite union of intervals $S\subset[0,T]$ of total length $T/2$ for first-axis travel, and use the second axis on its complement. Write $r=f_1-f_2$ for the rate difference and $H=\int_0^T(f_1+f_2)\,dt$ for the integral of the rate sum. Each route has a complementary route $S^c$.
+
+`ARGUED` For every such concatenation the exact terminal reading is
+
+$$
+R(S)=\frac H2+\int_0^T\left(\mathbf1_S(t)-\frac12\right)r(t)\,dt .
+$$
+
+Two histories agree on every such route exactly when their values of $H$ agree and their functions $r$ differ by a constant. Adding complementary readings recovers $H$. To compare times $t,u$, take small intervals $I,J$ of equal length at the two times. Choose a common finite union $E$ outside both so that $E\cup I$ and $E\cup J$ each has length $T/2$. Subtract the readings, divide by the small interval length and let it tend to zero. This gives $r(t)-r(u)$, with one-sided limits at endpoints by continuity. Conversely the weight in the integral has mean zero, proving sufficiency.
+
+Even without an imposed half-period reversal, at most two complete metric histories remain possible. Fix $t_0$ and recover $r_0(t)=r(t)-r(t_0)$ by the interval exchanges. With $a=1-s^2$, an admissible constant $c$ must satisfy
+
+$$
+H=\int_0^T\sqrt{4a-(r_0(t)+c)^2}\,dt .
+$$
+
+Indeed $f_1^2+f_2^2=2a$ gives the displayed positive rate sum. Feasible values of $c$ lie in an interval on which the right side is strictly concave, so a given height has at most two solutions. Each solution gives a unique $d=-r\sqrt{a-r^2/4}/s^2$. Two possibilities can occur: constant histories $d=\delta$ and $d=-\delta$, for $0<\delta<1$, agree on every one of these terminal readings. One instantaneous first-axis clock rate at $t_0$ fixes $d(t_0)$ and hence $c$, recovering the entire history.
+
+<a id="joint-probe-arc-clifford-common-endpoint-clock-carrier"></a>
+
+**Can two-axis clock routes run on a Clifford torus and return to the same Hopf fibre?** `MODEL` On the unit sphere $S^3\subset\mathbb C^2$, take $q=(e^{i\alpha},e^{i\beta})/\sqrt2$ starting at $q_0=(1,1)/\sqrt2$. Fix $0<s<1/\sqrt3$. On the intervals $S\subset[0,T]$ use $(\dot\alpha,\dot\beta)=(\sqrt2s,0)$, and on the complement use $(0,\sqrt2s)$, each occupying half the run. Each leg is an arc of a coordinate circle of the torus. Take spacetime metric $-dt^2+h_t$, with $h_t$ the restriction of $(1+d(t))|dz_1|^2+(1-d(t))|dz_2|^2$ to the tangent space of the sphere, where $d$ is continuous and $|d|<1$. [Clifford and Hopf geometry in §38.18](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+`ARGUED` Put $\theta=sT/\sqrt2$. Both phase angles increase by $\theta$ on every route, giving the identical spinor endpoint $e^{i\theta}q_0$. Under $H(q)=(2\Re(z_1\bar z_2),2\Im(z_1\bar z_2),|z_1|^2-|z_2|^2)$ the projection lies on the equator. Its phase $\alpha-\beta$ has zero net increment, so it closes with winding zero. The round Hopf connection $A_0=\Im(\bar z_1dz_1+\bar z_2dz_2)$ restricts to $(d\alpha+d\beta)/2$ on the torus. Thus $A_0(\dot q)=s/\sqrt2$ on every moving segment and its integral is $\theta$. The two circle directions have respective proper-time rates $\sqrt{1-s^2-s^2d(t)}$ and $\sqrt{1-s^2+s^2d(t)}$. Integrating on their assigned intervals gives the [clock records at a common endpoint](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-common-endpoint-clock-reconstruction).
+
+The metric $h_t$ also specifies a different horizontal transport. For the fibre generator $V=(iz_1,iz_2)$ set $A_d=h_t(V,\cdot)/h_t(V,V)$ on spatial directions and prescribe $A_d(\partial_t)=0$ on laboratory time. On the torus $h_t(V,V)=1$, so along each route
+
+$$
+\int A_d=\theta+\frac{s}{\sqrt2}\int_0^T(2\mathbf1_S(t)-1)d(t)\,dt .
+$$
+
+The horizontal lift starting at $q_0$ over the same projected path ends at $e^{-i\int A_d}q(T)$. The model thus compares the spinor endpoint, projected winding, horizontal phase of the chosen connection and elapsed proper time on one surface. An experimental phase readout also requires a calibrated phase reference and a procedure for comparison with it.
