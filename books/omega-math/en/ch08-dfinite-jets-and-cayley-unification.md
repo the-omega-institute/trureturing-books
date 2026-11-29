@@ -376,6 +376,25 @@ The value $R=1$ gives equal factors and $R=-1$ exceeds the tolerance. Parameteri
 The larger absolute error of the two scalar coordinates is $(308m^2+168mn)/(25(n^2+14m^2))$. The tolerance requires $49n^2-3024mn-4858m^2\ge0$. If $n\le63m$, the left side is at most $63mn-4858m^2\le-889m^2$, so $n>63m$. A shared denominator at most $8775$ gives $D\le351$ and $n^2+14m^2\le14\cdot351$. Thus $m=1$ and $64\le n\le70$. None of the first six integers is a multiple of $7$, so a reduction factor of at most $2$ cannot give $D\le351$. The value $n=70$ gives $A=349$, $B=\pm10$ and $D=351$. Substituting into $z,w$ gives the two displayed orders of the same pair.
 :::
 
+::: {.example #ex-ch08-equal-coordinate-errors-midpoint title="Least shared denominator with equal coordinate errors"}
+Use the midpoint $P=(11,18,12,6)/25$ from [@ex-ch08-quaternion-truncation-denominator]. Choose distinct rational unit quaternions $z,w$ with $zw=P^2$ and equal maximum coordinate errors from $P$, each strictly below $2833/226850$. This rational threshold is slightly below the ninth-order truncation error $16807/1312200$.
+
+The least shared denominator is $114875$, attained by exactly one ordered pair.
+
+$$
+\begin{aligned}
+z&=(49400,84135,53706,28158)/114875,\\
+w&=(51668,83409,53706,26178)/114875.
+\end{aligned}
+$$
+
+The $j$ coordinate attains the maximum error $1434/114875$ for both factors. The projective fidelities of $(1,w)$ and $(w,zw)$ are the squared scalar parts of $w$ and $z$, respectively, so these two legs have different fidelities.
+
+For the calculation, put $X=25P$ and $R=\bar Pz=T/D$, where $T=(D-s,x,y,u)$ and $\gcd(D,s,x,y,u)=1$. By [@ex-ch08-quaternion-truncation-denominator], the factor numerators are $XT$ and $\bar TX$ and their least shared denominator is $25D$. The displayed pair has $D=4595$, $s=1$ and $(x,y,u)=(33,0,90)$. The chord bound $2s/D\le4(2833/226850)^2$ and $s\ge1$ limit the search to $3206\le D\le4595$ and $s=1$.
+
+For each $D$, take the integers $x,y$ with $x^2+y^2\le 2D-1$. When $2D-1-x^2-y^2$ is a perfect square, take each signed square root as $u$, counting zero once. Subtract $DX$ from each of $XT$ and $\bar TX$ to get the two error numerator vectors. Require their maximum absolute coordinates to equal the same $e$ and test $9074e<2833D$. This finite enumeration retains only $D=4595$, $(x,y,u)=(33,0,90)$ and $e=1434$.
+:::
+
 ::: {.example #ex-ch08-cayley-product-tolerance title="Coordinate tolerance and squared-norm defect for two Cayley steps"}
 At $t=2/5$, the exact Cayley step is $P=(21+20i)/29$, and the largest coordinate error of the cubic truncation is $\epsilon=32/725$. Choose two rational complex factors $z,w$, each with least common denominator at most $28$ and both coordinates within $\epsilon$ of $P$. Require both coordinates of the product to lie within $\epsilon$ of $P^2=(41+840i)/841$ as well.
 
