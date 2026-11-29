@@ -398,6 +398,20 @@ C(V)=\max\Bigl\{11+\lvert b\cdot V\rvert,\ \max_{1\le j\le3}\bigl(\lvert(b\times
 $$
 
 with $\lfloor25D\epsilon_N\rfloor$. The first passing $D$ values are $19$ and $63$. At the cubic threshold $D=19$, the passing vectors $V$ are $(-1,0,-6)$, $(1,6,0)$, $(-1,-6,0)$, and $(1,0,-6)$. At the quartic threshold $D=63$, only $(-10,0,5)$ passes.
+
+**Coordinatewise tolerance for the reverse product.** Set $\tau=1399/112350$ and require the maximum coordinate error of each factor to be strictly below $\tau$. The ninth-order remainder is $P-J_9=-(7/18)^5(1+P)$. With $\epsilon=16807/1312200$, its four absolute coordinates are $\epsilon(1,1/2,1/3,1/6)$. Bounding every coordinate of $wz-P^2$ by $\epsilon$ gives a least shared denominator of $139525$. The only ordered pair there exceeds the corresponding remainder bound in all three imaginary coordinates. Using the four coordinatewise bounds raises the least shared denominator to $245025$, attained by exactly one ordered pair.
+
+$$
+\begin{aligned}
+z&=(104764,177102,119155,59150)/245025,\\
+w&=(110836,174726,117197,59062)/245025.
+\end{aligned}
+$$
+
+The maximum coordinate errors of the factors in product order are $277/22275$ and $1/81$. The signed reverse defect is $(0,-210660120,249910848,127306872)/245025^2$.
+
+Use the same relative quaternion $R=(D-s,V)/D$. The displayed pair gives the cap $D\le9801$. The bound $2s/D<4\tau^2$ gives $3225\le D\le9801$ and $s\le3$. For each $D$ and positive integer $s$, enumerate the integer solutions of $\lVert V\rVert_2^2=s(2D-s)$. Replace $11$ and $-b_j$ in $C(V)$ by $11s$ and $-sb_j$, respectively, and require $4494C_s(V)<1399D$ and a reduced relative quaternion. With $c=(D-s)b+b\times V$, the reverse defect is $(0,44(c\times V))/(25D)^2$. The factor test leaves $1221848$ ordered pairs with $D<9801$, each exceeding at least one coordinatewise bound. Of the $1699$ pairs left at $D=9801$, only $s=1$ and $V=(108,89,4)$ meet all four bounds.
+
 :::
 
 ::: {.example #ex-ch08-midpoint-denominator-endpoint title="Least shared denominator at the quaternion midpoint within one thousandth"}
