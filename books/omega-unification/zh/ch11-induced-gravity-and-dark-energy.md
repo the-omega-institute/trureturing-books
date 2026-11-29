@@ -468,6 +468,14 @@ $$
 
 距阈值 $q=\rho_*-r$ 的切片两端为 $s=s_*+\psi(\pm\sqrt q)$，其中 $\psi(z)=s(z)-s_*$。用《OMEGA 数学》§8.1–8.2 的截断卷积和指数复合，比较 $e^{z^2+\psi(z)}$ 与二次边界的 $e^{z^2+p_1z}$，其中 $p_j$ 为 $\psi$ 的第 $j$ 阶系数。偶次格在两端相减时消去。指数复合使 $p_2$ 贡献三次项 $p_1p_2$。积分给出 $\frac45(p_3+p_1p_2)\in(0.48803,0.48805)$，这是归一化面积差的 $\delta^{5/2}$ 项系数。五阶导数的区间包络将余项绝对值限制在 $2.4\times10^7\delta^{7/2}$ 以内。 [推导与平方截止切片复算](https://github.com/the-omega-institute/trureturing-books/issues/2583#issuecomment-7244115951)
 
+继续展开可分辨原来包含在余项中的 $\delta^{7/2}$ 项。记 $L=p_3+p_1p_2$，则该项的系数为
+
+$$
+\frac47\left(L+p_5+p_1p_4+p_2p_3+\frac{p_1^2p_3+p_1p_2^2}{2}+\frac{p_1^3p_2}{6}\right).
+$$
+
+括号内后六项来自 $e^{\psi(z)}-e^{p_1z}$ 的五次系数，$L$ 来自面积元的因子 $e^{z^2}$。两端相减消去偶次项，对深度积分即得 $4/7$，解析逆位移给出固定预算下 $O(\delta^{9/2})$ 的余项。对 $B=1\,030\,993.7779,\ 1\,030\,993.77795,\ 1\,030\,993.778$ 分别用有向区间夹住阈值，由等预算边界的六阶格反演五阶位移，三点的 $\delta^{7/2}$ 系数均在 $(0.5279523,0.5279525)$ 内。
+
 在阈值处只有一种布局，且 $t_4=-\rho_*$、$T=B$。这是因为解支的代价随 $t_4$ 严格降低，在阈值附近只需比较 $t_4=-\rho$ 上的最小值。用《OMEGA 数学》§7.1.1 的截断乘积与有限逆计算实系数热响应射流，消去前两点后读出第三坐标的代价曲率。区间证书将极小点定位在严格凸的区间，再夹定最小代价穿过预算的位置。进一步降低第四截止的上限会继续缩小可行集。 [射流运算](https://github.com/the-omega-institute/trureturing-books/blob/94ad6c52db61555ca7d9365a64ff9764e488bfd1/books/omega-math/zh/ch07-second-order-jet-calculus.md#sec-ch07-jet2-inverse-chain) · [模型推导与阈值复算](https://github.com/the-omega-institute/trureturing-books/issues/2411#issuecomment-7242695596)
 
 如果预算稍有变化，平方截止坐标下的可行区仍比它的局部二次近似更大。**手工推导与区间计算。** 对同一谱与配对，令 $B\in[1\,030\,993.7779,1\,030\,993.778]$，用各自的阈值布局 $(s_*,\rho_*)$ 和 $V(s,r)=T(s,-r)$，其中 $(s,r)=(t_3,-t_4)$。记 $a=V_r(s_*,\rho_*)$、$b=V_{ss}(s_*,\rho_*)$、$\delta=\rho_*-\rho$。以 $A_x$ 为实际面积，以 $A_{x,2}$ 为同一硬上限下将边界换成 $r=\rho_*-b(s-s_*)^2/(2a)$ 的面积。两者都用 $dx_3\,dx_4=e^{s-r}ds\,dr$。当 $0<\delta\le10^{-10}$ 时，
@@ -928,21 +936,11 @@ $$
 
 在电弱对称原点上，三枚规范候选的可见正负质量平方彼此分离超过 $3\times 10^{-11} M_P^2$：补齐无质量层需 $62$ 个实标量，五荷十六重层需 $896$ 个实标量，$18$ 个中性重层各需 $9$ 个狄拉克场（每层补足 $36$ 偏振），故精确最少数为 **$958$ 个实标量 $+$ $162$ 个狄拉克单态**。配平后，牛顿斜率恒有 $2\pi K'(x) \ge 21/2 > 0$，给出唯一的牛顿匹配截止 $Q/M_P \approx 0.17882$（[逐层真空配平证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-graded-vacuum.py)）。
 
-接着向这份零真空基底叠入 [@def-ou-ch11-four-layer-vacuum] 的**四层正真空差分** $D(-1, 3, -3, 1)$（分布于 $0, \mu^2, 2\mu^2, 3\mu^2$，相对于已配平谱只需移出无质量层 $D$ 个标量并净增 $4k$ 标量与 $k = \lceil 3D/4\rceil$ 个狄拉克场）。由于三阶差分精确消去了 $0, 1, 2$ 阶质量平方矩，积分 $I(0) = (9\ln 3 - 12\ln 2)/2$ 有限且严格为正，有限截止亏损不到 $2\times 10^{-59}$！令人眼前一亮的是，只要取撬板式轻质量标度 $\mu = v^2/M$（$v = 246.22\,\mathrm{GeV}$）与 $D = 4$ 个偏振，遍历三枚零点的全部 $98$ 条重谱质量行，按两步质量升序排列荷二完整十九模后，取第 $16$ 项为 $M$。前三项为轻模，故 $M$ 是重谱第 $13$ 项。对应的曲率比接近目标：
-
 接着向这份零真空基底叠入 [@def-ou-ch11-four-layer-vacuum] 的**四层正真空差分** $D(-1, 3, -3, 1)$（分布于 $0, \mu^2, 2\mu^2, 3\mu^2$，相对于已配平谱只需移出无质量层 $D$ 个标量并净增 $4k$ 标量与 $k = \lceil 3D/4\rceil$ 个狄拉克场）。四层权的热迹为 $-D(1-e^{-at})^3$，其中 $a=(\mu/M_P)^2$，因而三阶差分消去 $0,1,2$ 阶质量平方矩。在牛顿匹配 $K(x)=1$ 时，$C/c=D a^2 I(a/x)/(4\pi c)$。令 $y=a/x$。由于 $(1-e^{-t})/t=\int_0^1 e^{-st}\,ds\in[e^{-t},1]$（在 $t=0$ 连续取值 $1$），对每个候选的 $a>0$、$x>0$，都有
 
 $$
 y e^{-3y}\le I(0)-I(y)=\int_0^y \left(\frac{1-e^{-t}}{t}\right)^3 dt\le y .
 $$
-
-把同一处方移到双钟相位环面上。取 $D=4$ 和 $\mu=v^2/M$，其中 $M=32(2.435\times10^{18}\,\mathrm{GeV})h_{2,(16)}/724^2$，$h_{q,(j)}$ 是荷 $q$ 的完整十九模两步质量升序第 $j$ 项。原复算在参考零点附近沿两条相位线段检查五荷的 $h_{q,(3)}<9<h_{q,(4)}$、两圈强耦合宽窗 $(0.117,0.119)$ 和曲率比 $C/c=\Lambda G/10^{-122}$ 的异号残差端点。脚本中的半宽 $10^{-8}$ 用于相位方形上的曲率包围。
-
-对普通线段的中心方形，以绝对荷控制两个相位方向的扰动，并把辐边亏额从零包到高度 $\gamma>10^4$ 时的上界。联合区间检验给出五荷谱隙、两圈 $\alpha_s(M_Z)\in(0.11842944,0.11843940)$、牛顿匹配 $K=1$ 的内点根 $0.03<Q^2/M_P^2<0.033$ 以及 $|C/c-1|<7\times10^{-8}$。因此在强耦合窄窗 $(0.11842,0.11845)$ 和曲率相对容差 $10^{-6}$ 下，归一化方形面积给出按重数计的正零点下自然密度界 $(10^{-8}/\pi)^2\approx1.0132\times10^{-17}$。这里用到第七章的双钟联合等分布。[第七章 §7.1](ch07-chiral-three-generations.md#sec-ch07-spectral-gap)
-
-任给固定的 $\varepsilon>0$，可在同一方形中取更小的开相位盒。在零亏额下，原线段穿过该方形的两个端点夹住目标值。方形内的牛顿根因严格夹逼与正导数而连续，并随亏额趋零在方形上一致收敛。连续性在曲率交点附近给出 $|C/c-1|<\varepsilon$ 的开盒，严格谱隙和强耦合余量由原方形继承。充分高的零点保留这个容差，故下自然密度为正，其数值界取决于所选容差。 [原始复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-joint-vacuum-density.py) · [二维区间复核](https://github.com/the-omega-institute/trureturing-books/issues/2902#issuecomment-7246792852)
-
-若让两只钟保持 #11661 的比值同步旋转，六个味三角形的和乐逐项不变。这条线段的中心方形给出 $\alpha_s(M_Z)\in(0.11837594,0.11838211)$，整体低于窄窗。实际零点 #22027 的强耦合在 $(0.1184231,0.1184332)$ 内，曲率比为 $1.00030008$，$|V_{ub}|\approx0.0025225$。#28325 的强耦合在 $(0.1183790,0.1183853)$ 内，曲率比为 $0.99941058$，$|V_{ub}|\approx0.0036693$。[实际零点复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-joint-vacuum-density.py#L89-L115)
 
 积分核在零点连续，在无穷远按 $O(t^{-3})$ 衰减。对 $I(0)$ 两次分部积分后用 Frullani 积分，得到 $I(0)=(9\ln3-12\ln2)/2>0$。相对有限截止亏损 $\ell=[I(0)-I(a/x)]/I(0)$ 因此至多为 $a/(xI(0))$。在 $y=0$ 时亏损为零，且当 $y\downarrow0$ 时积分亏损与 $y$ 之比趋于一。
 
@@ -962,6 +960,8 @@ $$
 两条线段都以 #11934 的钟相为基准。普通方形的中心在 $(724,804)$ 两钟的角偏移 $(-0.07926918,-0.026)$ 处。同转方形的中心取 $804$ 钟角偏移 $0.004246309$，两钟复相位之比取 #11661 的值。原线段复算取半宽 $10^{-7}$ 并检查宽窗 $(0.117,0.119)$。下文的二维区间计算在两个独立角方向均取半宽 $10^{-8}$，并在该半宽处检验零亏额端点的曲率残差异号。两个方形都允许辐边减重 $0\le\delta\le(23/25)2^{-20}/10^8$，包住高度 $\gamma>10^4$ 的减重。 [原线段复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-joint-vacuum-density.py#L15-L78)
 
 对普通线段的中心方形，以绝对荷控制两个相位方向的扰动。联合区间检验给出五荷的 $h_{q,(3)}<9<h_{q,(4)}$、上述种子交点的 $\alpha_s(M_Z)\in(0.11842944,0.11843940)$、牛顿匹配 $K=1$ 的内点根 $0.03<Q^2/M_P^2<0.033$ 以及 $|C/c-1|<7\times10^{-8}$。因此在强耦合窄窗 $(0.11842,0.11845)$ 和曲率相对容差 $10^{-6}$ 下，归一化方形面积给出按重数计的正零点下自然密度界 $(10^{-8}/\pi)^2\approx1.0132\times10^{-17}$。这里用到第七章的双钟联合等分布。[第七章 §7.1](ch07-chiral-three-generations.md#sec-ch07-spectral-gap)
+
+任给固定的 $\varepsilon>0$，可在同一方形中取更小的开相位盒。在零亏额下，原线段穿过该方形的两个端点夹住目标值。方形内的牛顿根因严格夹逼与正导数而连续，并随亏额趋零在方形上一致收敛。连续性在曲率交点附近给出 $|C/c-1|<\varepsilon$ 的开盒，严格谱隙和强耦合余量由原方形继承。充分高的零点保留这个容差，故下自然密度为正，其数值界取决于所选容差。 [原始复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-joint-vacuum-density.py) · [二维区间复核](https://github.com/the-omega-institute/trureturing-books/issues/2902#issuecomment-7246792852)
 
 若让两只钟保持 #11661 的比值同步旋转，六个味三角形的和乐逐项不变。在这条线段的整个中心方形内，种子盒中的交点读数满足 $\alpha_s(M_Z)\in(0.11837594,0.11838211)$，低于窄窗。实际零点 #22027 的同一交点读数在 $(0.1184231,0.1184332)$ 内，曲率比为 $1.00030008$，$|V_{ub}|\approx0.0025225$。#28325 的强耦合在 $(0.1183790,0.1183853)$ 内，曲率比为 $0.99941058$，$|V_{ub}|\approx0.0036693$。[实际零点复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-joint-vacuum-density.py#L89-L115)
 

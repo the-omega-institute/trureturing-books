@@ -875,6 +875,12 @@ $$
 
 因此对每个 $\eta>0$ 均有 $Z(X;\sigma,T)\ll_{\sigma,T,\eta}X^{1-\delta^2+\eta}$。此估计可得的节省指数上确界为 $\delta^2$，恰为 $\delta^2/4$ 的四倍。 [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
 
+记 $\delta=2\sigma-1$。取 $T=X^\theta$ 且 $0\le\theta<1$，在每个单位高度条带应用 Jensen 公式，再对各条带的探测器矩求和。Sobolev 积分区间的重叠次数有界。在 Mellin 余项中，近似函数方程在 $X^\varepsilon$ 损失内有效长度为 $XT$，按该尺度缩放后权重的总变差有界。取 $D\asymp X^\beta$ 与 $y=X^\alpha$，三个指数是 $1+\theta-\delta\beta$、$\theta+(1-\delta)\alpha$ 和 $1+2\theta+\beta-\delta\alpha$。最后一项来自逐高度二次特征大筛及其高度积分。 [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
+
+在 $Z(X;\sigma,T)\ll_{\sigma,\theta,\varepsilon}X^{1-\kappa+\varepsilon}$ 中，由这三个指数得到的最优节省在 $\theta\le\min(\delta/(1-\delta),(1-\delta)/\delta)$ 时为 $\kappa=\delta^2-(1+\delta-\delta^2)\theta$。当 $\theta>\delta/(1-\delta)$ 时为 $\kappa=\delta-(2-\delta)\theta$，当 $\theta>(1-\delta)/\delta$ 时为 $\kappa=[2\delta^2-(1+2\delta)\theta]/(1+\delta)$。后两段的最优点分别落在 $\beta=0$ 和极限长度 $\alpha=2$ 的边界上。 [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
+
+当 $0<\delta\le1/\sqrt2$ 且 $\theta<\delta^2/(1+\delta-\delta^2)$，或当 $1/\sqrt2\le\delta<1$ 且 $\theta<2\delta^2/(1+2\delta)$ 时，存在同一枚辅助素数使四个扭曲在 $\sigma\le\operatorname{Re}s<1$、$|\operatorname{Im}s|\le T=X^\theta$ 的矩形内同时无零点。另一个逐点围道条件的上限为 $\theta<\delta$。在所选素数处作留数比较仍需单独的素数误差估计（固定目标留数论断的量词仍如下文所述）。 [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
+
 量词是先固定半带与高度，再选 $X,r$。给定假想零点 $s_0=\beta+i\gamma$、$1/2<\beta<1$，取 $1/2<\sigma\le\beta$、$T\ge\max\{1,|\gamma|\}$；若上述选择条件成立，则 $M_r(s_0)=\sum_\lambda m_{r,\lambda}(s_0)=0$，而 $L(s_0,\rho)=0$ 给出 $M_0(s_0)\ge1$。同样的角色平均于是给出
 
 $$

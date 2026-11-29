@@ -170,6 +170,12 @@ $$
 
 **显式陆道和估计与有限高度界（PROVED / CERT）。** 第 C.1 节的误差在 $x>1$、$T\ge2$ 时小于 $216x\log^2(3xT)+180\log(2T)/\log x$。总零点估计与稀疏频带上界在 RH 下给出 $1\le T\le\exp(51)$ 上的 $|A_W(T)-cm(T)|<2.5T$，傅里叶区间采用陆道和估计的备用系数 $10^4$ 时亦成立。衔接有限高度与渐近区间的显式估计仍为 OPEN。 [#3645](https://github.com/the-omega-institute/trureturing-books/issues/3645#issuecomment-7256352925)
 
+同时消去前三个奇次谐波的带权差项，仍可留下超过四分之一的锐阈值读数（有限合成谱，`CERT`）。取双钟差 $\lambda=\theta_{804}-\theta_{724}$，令 $P=2\pi/\lambda$。在右闭窗 $(P,2P]$ 内，只在高度 $2P$ 和 $3P/2$ 放置镜像对。每对的实部为 $1/2\pm\delta_j$，其中 $\cosh(\lambda\delta_j)=x_j=1+j/32768$，$1\le j\le9$。由 $\cos\theta_{804}>1/2$ 可知两角之间 $\sin\theta<7/8$，所以 $\lambda>(80/1734)(8/7)$。这个下界给出 $\cosh(\lambda/2)\ge 1+\lambda^2/8>x_9$，九个偏移均在 $(0,1/2)$ 内。
+
+令 $n_j$ 为两高度在偏移 $\delta_j$ 处的镜像对数之差，高处计正，低处计负。两高度的总对数相等，两处在每个奇次谐波上的相位分别为 $+1$ 和 $-1$。《OMEGA 数学》§5.4 的切比雪夫递推给出 $\cosh(m\lambda\delta_j)=T_m(x_j)$，故窗内在 $\lambda,3\lambda,5\lambda$ 的带权差项抵消与总对数相等，合起来恰是次数 $0,1,3,5$ 的有符号矩都为零。[切比雪夫递推](https://github.com/the-omega-institute/trureturing-books/blob/c443a6569b412f043587ae69ac5ba629723496d4/books/omega-math/zh/ch05-rational-cayley-rotations.md#thm-ch05-chebyshev-heap-recurrence)
+
+在非空窗内用严格阈值 $\delta>\delta_4$，将右侧零点的 $e^{i\lambda\gamma}$ 之和的绝对值除以镜像对总数，所得最大值为 $10741514625/37594727653$，严格介于 $0.2857186444$ 与 $0.2857186445$ 之间。令 $f_j=\mathbf{1}_{j>4}$。证书在 $1,x,x^3,x^5$ 的张成空间中给出一个多项式 $p$，使九点上的 $|f_j-p(x_j)|$ 均不超过该分数。零矩条件允许在分子 $\left|\sum_j n_j f_j\right|$ 内减去 $\sum_j n_j p(x_j)$，而对数之和至少为 $\sum_j|n_j|$，即得上界。取支撑在 $j=2,4,5,7,9$ 的整数配置，使各占用点的误差恰好取界且符号与 $n_j$ 相同，便达到上界。这个分数刻画固定九点网格和两高度上的有限模型。[整数配置、对偶系数与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7252159013)
+
 ## C.3 半径趋零的两钟相位窗 {#sec-ou-appc-shrinking-windows}
 
 **手工推导（ARGUED）。** 设 $D$ 是归一化两钟环面上一个圆盘、正方形或菱形，由固定形状缩放 $r$ 倍再平移得到。令 $L=\log T$、$n=\lfloor\kappa L\rfloor$，其中 $\kappa>0$ 固定且充分小。对充分小的 $r$ 且 $r\ge 1/n$，有
@@ -247,6 +253,8 @@ $$
 这个取等族有定量稳定性。仍要求十一点恰命中一次，令 $\delta$ 为八个归一傅里叶系数的最大模，$D$ 为样本到取等族的角坐标瓶颈距离，匹配保留重数。对充分小的 $\delta$，四边附近各有两点。记 $g$ 为同边自由角半间距的最大值，则 $D=O(\sqrt\delta/(g+\delta^{1/4}))$。全族的指数 $1/4$ 是锐的。轨道分离时可取指数 $1/2$，其常数随轨道间距缩小按间距的倒数增长。
 
 多项式亏损控制三个固定点的平方位移和八个边点的法向位移。投影到边上后，四组复数和相差 $O(\sqrt\delta)$。把其中一个投到线段 $3/2+i[-\sqrt7/2,\sqrt7/2]$ 后用余弦反解半间距，得到上述界。在轨道重合处，把相邻两边的半间距增加 $t$，再移动原点和一个角点以抵消一阶傅里叶误差，可得到误差 $\Theta(t^4)$。每个精确取等样本在四边的半间距相同，故 $D\ge t/2$。
+
+**全部样本量与稳定性。** 第一频带误差为零的样本恰在 $N\ge4$ 时存在。允许重复时，最少命中数为 $\lceil N/12\rceil$，要求两两不同时则为 $\lceil N/12\rceil+\mathbf1_{N\bmod12\in\{0,11\}}$。特别地，到 $N=22$ 为止仍可用两次命中，到 $N=23$ 则至少需三次。在 $N=12k-1$ 且第一频带误差为零时，若恰命中 $k$ 次，三个角点不等式迫使角点重复。有理区间证书给出余下的两次命中种子，利用其可逆的 Fourier 雅可比子矩阵，可将取等块的重复点任意小幅分离并补偿误差。当 $N=12k$ 且恰命中 $k$ 次时，若归一化第一频带误差至多为 $\delta$，到唯一取等多重集的角坐标瓶颈距离为 $O_N(\sqrt\delta)$。沿相反方向分离两个角点副本，说明指数 $1/2$ 为锐值。 [#3747](https://github.com/the-omega-institute/trureturing-books/issues/3747#issuecomment-7258450369)
 
 ## C.5 局部调和权下的带宽切换与阈值 {#sec-ou-appc-harmonic-switches}
 

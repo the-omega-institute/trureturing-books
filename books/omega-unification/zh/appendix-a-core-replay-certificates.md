@@ -39,6 +39,18 @@
 | [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-nine-cycle.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-nine-cycle.py) | `stdlib` / Arb | $D = 392$ 处用九环二次代数解显式达成 24 态极小辅助维数的对称构造证书 |
 | [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-minimal-memory.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-minimal-memory.py) | `python-flint` (`fmpq_mat`) | 固定旧块需 38 态与秩十九正定修正需 19 态的精确有理矩阵双极小构造 |
 
+**两次读数的晚时过渡。** <span id="sec-ou-appa-two-heat-reentry"></span> 沿用第 5.2 节的尖阈两圈模型，固定第 $35$ 枚正零点的双钟中心、连续原弧及恰好十八个规定低左态。写 $H(u)$ 为原始热迹左减右，取 $v=1$。在 $w\in[a,a+1]$，用 $H(w)-e^{-0.9(a-1)}H(1)$ 消去右侧大质量的影响。每个 $y\ge0.9$ 的右态在这一组合中的热权非正。其余右态用各自的阈下曝光估价。闭格比较在 $35900\le w\le36268$ 给出正余量。
+
+向更晚的闭格推进时，双迹小误差只留下七份大曝光的分支。写 $W$ 为总右曝光、$C$ 为它的上界，$E$ 为其余曝光的总和。$f_w(c)=e^{-we^{-2c}}$ 在大曝光窗上严格凹。相对于在 $C/7$ 均分的上界，亏损至少为
+
+$$
+p(C-W)+(p-k)E+b\sum_{i=1}^7(c_i-C/7)^2 ,
+$$
+
+其中 $p$ 是均分处斜率下界，$k<p$ 是弱曝光的单位价格上界，$2b>0$ 是大曝光窗上 $-f_w''$ 的下界。把由此得到的总量与方差窗用于逐步累计阈值开启长度，并沿同一谱重积分两条规范差。两种区间重放将排除窗推进到 $w=36274$，在 $[36271,36274]$ 上给出 $\max(\lvert H(1)\rvert,\lvert H(w)\rvert)>10^{-8}$。
+
+在 $36276.75\le w\le37000$，可让七份与六份分别共用两个阈下质量，再取一层 $65536$ 重的阈上质量。交汇对数、总曝光的规范投影、六份的合计曝光及阈上平方质量组成四维参数盒。两条规范差与两条原始迹差各在对应的相对两面异号。阈值积分随开启时刻连续变化，庞加莱–米兰达定理于是给出共同零点。指数射流及有理马青链提供指数与规范分母的有理计算基础，区间积分和同谱交汇采用书面推导与数值证书。 [排除分支、四面对照与复算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7258752703)
+
 ## 三次热迹读数的最优误差与低谱 {#sec-ou-appa-late-heat-inverse}
 
 沿用[第 5.2 节](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02)的中央十九顶点弧、$r=400$、第 $35$ 个正零点双钟角各 $\pm1/512$ 的闭窗及尖阈两圈规范方程。固定相位和原弧或允许的 $h\le0.01$ 保边集总细分。记 $\mathcal E(v,w,u)$ 为三次热迹的最大绝对差在所有允许有限谱和微扰规范交点上的下确界。十八个规定低左态的归一平方质量为 $y_j$，其热迹为 $B(u)=\sum_{j=1}^{18}e^{-uy_j}$。以下是书面推导与严格区间复算，范围为 $v\in[1/2,2]$、$w\in[12,13.60]$、$u\ge37000$。 [区间证书及重放](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
@@ -303,6 +315,17 @@ $$
 p e^{ia}+(1-p)e^{ib}=x.
 $$
 在 $(h,a,b)=(0,\phi,-\phi)$ 处，左端实部、虚部对 $(a,b)$ 的雅可比行列式为 $-\sin(2\phi)/4\ne0$。由隐函数定理，零点两侧都有光滑角度 $a(h),b(h)$ 满足该方程。取相位 $e^{ia(h)/4},e^{ib(h)/4}$，所得律的缺额光滑非负且在零点消失，故 $\Delta=O(h^2)$。每个目标原子只能接收一半质量，至少有 $|h|$ 的质量须运向对侧，其弦长趋于 $2s>0$。因此充分靠近零点时 $W_2^2\ge s^2|h|$，任何大于 $1/4$ 的距离指数都会失效。
+
+若只关心必须跨过的最长弦，一个质量再小的原子也能决定答案。令 $W_\infty$ 为所有耦合中弦长本质上确界的最小值，记 $z_\pm=e^{\pm i\theta}$、$R=\sqrt{2+2c}$。在每个指定的正缺额 $0<\Delta\le L=c^2+c-1+3/64$ 处，$W_\infty(\mu,\mu_0)$ 的最大值都是 $R$。零缺额处只有端点律，距离为零。
+
+以两根为中心的闭弦球取半径 $R$。两球各自遗漏的开弧分别为 $(\pi,\pi+2\theta)$ 与 $(\pi-2\theta,\pi)$，故每个相位至少能到达一根。要给每根恰送去一半质量，还须控制两段开弧各自的质量。令 $a=\operatorname{Re}U$，取
+$$
+g=1-a-(1-\operatorname{Re}(U^4))/16
+  =(1-a)^2((a+1)^2+1)/2.
+$$
+处处有 $g\ge0$，而在两段开弧上 $a<-\cos(2\theta)$，故 $g>2c^2-1/8$。若任一弧的质量超过一半，就有 $E[g]>c^2-1/16$。由四阶矩算得 $E[g]=1-c+\Delta-7/64$，这将推出 $\Delta>L$。因此在给定范围内，可将每段开弧的质量送到唯一可达的根，再按两根的剩余容量分配交集中的质量，即使交集中只有一个原子也可拆分。
+
+要在指定缺额处达到这个半径，取 $\nu$ 在 $-1$ 处的质量为 $1/8$，在 $e^{\pm3\pi i/4}$ 处各为 $7/16$。其四阶矩为 $1/8-7/8=-3/4$，缺额为 $D=c+(2+7\sqrt2)/16>L$。将 $\nu$ 按权重 $\Delta/D$ 混入端点律，便精确得到缺额 $\Delta$。每个耦合都须把 $-1$ 处的正质量沿长度为 $R$ 的弦送走。[极值计算](https://github.com/the-omega-institute/trureturing-books/issues/3346#issuecomment-7258678362)
 
 ## 双层泡预选四点的代价下界 {#sec-ou-appa-bubble-four-point}
 

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "28e90e93ca2fe48b5953e2a2c82e90c103489720",
-  "pinned_at": "2026-11-29T13:37:44Z",
+  "commit": "1fc03ebeef86c53278412b8696e9eb395b4c70e4",
+  "pinned_at": "2026-11-29T15:57:32Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1966,6 +1966,123 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap.kll_chordal_dim_two_le": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap",
+      "name": "KLLChordalGap.kll_chordal_dim_two_le",
+      "kind": "theorem",
+      "statement_id": "sha256:ee685e0c0dedff706b93b90d4d306cd436b0491f1cbd494da50fd046a835b8dd",
+      "line": 103,
+      "signature": "theorem kll_chordal_dim_two_le (hdX : Module.finrank ℝ X = 2) {G : SimpleGraph V} (hG : G.IsChordal) (g : V → V → X) (hrev : ∀ x y, G.Adj x y → g y x = -g x y) (htri : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z → ‖g x y + g y z + g z x‖ ≤ 1) : ∃ p : V → X, ∀ x y, G.Adj x y → ‖g x y + p x - p y‖ ≤ 4 / 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap.kll_chordal_gap_dim_seven": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap",
+      "name": "KLLChordalGap.kll_chordal_gap_dim_seven",
+      "kind": "theorem",
+      "statement_id": "sha256:ee685e0c0dedff706b93b90d4d306cd436b0491f1cbd494da50fd046a835b8dd",
+      "line": 184,
+      "signature": "theorem kll_chordal_gap_dim_seven (hdX : Module.finrank ℝ X = 7) {G : SimpleGraph V} (hG : G.IsChordal) (g : V → V → X) (hrev : ∀ x y, G.Adj x y → g y x = -g x y) (htri : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z → ‖g x y + g y z + g z x‖ ≤ 1) : ∃ p : V → X, ∀ x y, G.Adj x y → ‖g x y + p x - p y‖ ≤ 5/2 - 1/(4800 : ℝ)^2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap.kll_chordal_gap_dim_three": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap",
+      "name": "KLLChordalGap.kll_chordal_gap_dim_three",
+      "kind": "theorem",
+      "statement_id": "sha256:ee685e0c0dedff706b93b90d4d306cd436b0491f1cbd494da50fd046a835b8dd",
+      "line": 245,
+      "signature": "theorem kll_chordal_gap_dim_three (hdX : Module.finrank ℝ X = 3) {G : SimpleGraph V} (hG : G.IsChordal) (g : V → V → X) (hrev : ∀ x y, G.Adj x y → g y x = -g x y) (htri : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z → ‖g x y + g y z + g z x‖ ≤ 1) : ∃ p : V → X, ∀ x y, G.Adj x y → ‖g x y + p x - p y‖ ≤ (1 + Real.sqrt 5)/2 - 1/(10 : ℝ)^75",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap.kll_chordal_gap_nonsquare_or_even_square": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap",
+      "name": "KLLChordalGap.kll_chordal_gap_nonsquare_or_even_square",
+      "kind": "theorem",
+      "statement_id": "sha256:ee685e0c0dedff706b93b90d4d306cd436b0491f1cbd494da50fd046a835b8dd",
+      "line": 117,
+      "signature": "theorem kll_chordal_gap_nonsquare_or_even_square {d : ℕ} (hd : 4 ≤ d) (b : Bool) (hnonsq : b = false → ¬ IsSquare (d + 2)) (heven : b = true → ∃ q : ℕ, Even q ∧ q ^ 2 = d + 2) (hdX : Module.finrank ℝ X = d) {G : SimpleGraph V} (hG : G.IsChordal) (g : V → V → X) (hrev : ∀ x y, G.Adj x y → g y x = -g x y) (htri : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z → ‖g x y + g y z + g z x‖ ≤ 1) : 0 < seidelGap d b ∧ ∃ p : V → X, ∀ x y, G.Adj x y → ‖g x y + p x - p y‖ ≤ kllBound d - seidelGap d b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap.kll_chordal_gap_of_four_le_ne_seven": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap",
+      "name": "KLLChordalGap.kll_chordal_gap_of_four_le_ne_seven",
+      "kind": "theorem",
+      "statement_id": "sha256:ee685e0c0dedff706b93b90d4d306cd436b0491f1cbd494da50fd046a835b8dd",
+      "line": 136,
+      "signature": "theorem kll_chordal_gap_of_four_le_ne_seven {d : ℕ} (hd : 4 ≤ d) (hseven : d ≠ 7) (hdX : Module.finrank ℝ X = d) {G : SimpleGraph V} (hG : G.IsChordal) (g : V → V → X) (hrev : ∀ x y, G.Adj x y → g y x = -g x y) (htri : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z → ‖g x y + g y z + g z x‖ ≤ 1) : ∃ p : V → X, ∀ x y, G.Adj x y → ‖g x y + p x - p y‖ ≤ kllBound d - 1 / ((2 : ℝ) ^ 100 * (Real.sqrt ((d : ℝ) + 2)) ^ 7)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap.kll_chordal_gap_omega_d_neg_seven_halves": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap",
+      "name": "KLLChordalGap.kll_chordal_gap_omega_d_neg_seven_halves",
+      "kind": "theorem",
+      "statement_id": "sha256:ee685e0c0dedff706b93b90d4d306cd436b0491f1cbd494da50fd046a835b8dd",
+      "line": 287,
+      "signature": "theorem kll_chordal_gap_omega_d_neg_seven_halves {d : ℕ} (h3 : 3 ≤ d) (hd : Module.finrank ℝ X = d) {G : SimpleGraph V} (hG : G.IsChordal) (g : V → V → X) (hrev : ∀ x y, G.Adj x y → g y x = -g x y) (htri : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z → ‖g x y + g y z + g z x‖ ≤ 1) : ∃ p : V → X, ∀ x y, G.Adj x y → ‖g x y + p x - p y‖ ≤ kllBound d - (1 / (10 : ℝ)^75) / (Real.sqrt ((d : ℝ)+2))^7",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap.kll_chordal_reconstruction_le": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap",
+      "name": "KLLChordalGap.kll_chordal_reconstruction_le",
+      "kind": "theorem",
+      "statement_id": "sha256:ee685e0c0dedff706b93b90d4d306cd436b0491f1cbd494da50fd046a835b8dd",
+      "line": 92,
+      "signature": "theorem kll_chordal_reconstruction_le {d : ℕ} (hd : 2 ≤ d) (hdX : Module.finrank ℝ X = d) {G : SimpleGraph V} (hG : G.IsChordal) (g : V → V → X) (hrev : ∀ x y, G.Adj x y → g y x = -g x y) (htri : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z → ‖g x y + g y z + g z x‖ ≤ 1) : ∃ p : V → X, ∀ x y, G.Adj x y → ‖g x y + p x - p y‖ ≤ kllBound d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap.kll_chordal_strict_gap_all_dim_ge_three": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap",
+      "name": "KLLChordalGap.kll_chordal_strict_gap_all_dim_ge_three",
+      "kind": "theorem",
+      "statement_id": "sha256:ee685e0c0dedff706b93b90d4d306cd436b0491f1cbd494da50fd046a835b8dd",
+      "line": 326,
+      "signature": "theorem kll_chordal_strict_gap_all_dim_ge_three {d : ℕ} (hd : 3 ≤ d) : ∃ δ : ℝ, 0 < δ ∧ ∀ {X : Type u} {V : Type v} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] [Finite V], Module.finrank ℝ X = d → ∀ {G : SimpleGraph V}, G.IsChordal → ∀ g : V → V → X, (∀ x y, G.Adj x y → g y x = -g x y) → (∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z → ‖g x y + g y z + g z x‖ ≤ 1) → ∃ p : V → X, ∀ x y, G.Adj x y → ‖g x y + p x - p y‖ ≤ kllBound d - δ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap.reconstruction_le_of_spherical_bound": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/AllDimKLLChordalGap",
+      "name": "KLLChordalGap.reconstruction_le_of_spherical_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:ee685e0c0dedff706b93b90d4d306cd436b0491f1cbd494da50fd046a835b8dd",
+      "line": 38,
+      "signature": "theorem reconstruction_le_of_spherical_bound {d : ℕ} (hd : 2 ≤ d) (hdX : Module.finrank ℝ X = d) {G : SimpleGraph V} (hG : G.IsChordal) (g : V → V → X) (hrev : ∀ x y, G.Adj x y → g y x = -g x y) (htri : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z → ‖g x y + g y z + g z x‖ ≤ 1) (C : ℝ) (hbound : ∀ (I : Type v) [Fintype I] (u : I → Fin d → ℝ) (ν : I → ℝ), (∀ i, 0 ≤ ν i) → (∀ i, dot (u i) (u i) = 1) → (∑ i, ν i)^2 ≤ (d : ℝ) → (∑ i, ∑ j, ν i * ν j * (dot (u i) (u j))^2) ≤ 1 → (∑ i, ∑ j, ν i * ν j * |dot (u i) (u j)|) ≤ C) : ∃ p : V → X, ∀ x y, G.Adj x y → ‖g x y + p x - p y‖ ≤ C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour.SimpleGraph.banach_finite_height_coefficient_le": {
       "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/BanachFiniteHeightStrictSubFour",
       "name": "SimpleGraph.banach_finite_height_coefficient_le",
@@ -3208,6 +3325,32 @@
       "statement_id": "sha256:a0b448f9fa2a44ee51c61df72dbdd7f1eb54044043093c7eab7b59beac53f27c",
       "line": 888,
       "signature": "theorem IsChordal.exists_hilbert_gain_potential_sub_jung (hG : G.IsChordal) (g : V → V → E) (D : ℝ) (hD : 0 ≤ D) (hg : Skew g) (ht : ∀ i j k, Triangle G i j k → ‖holonomy g i j k‖ ≤ D) : (∃ p : V → E, ∀ i j, G.Adj i j → ‖g i j + p i - p j‖ ≤ (241361 / 100000) * D) ∧ ((241361 / 100000 : ℝ) < 2414 / 1000 ∧ (2414 / 1000 : ℝ) < 1 + Real.sqrt 2 ∧ (3 / 5000 : ℝ) < 1 + Real.sqrt 2 - 241361 / 100000)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/KLLGap/Hexagon.finrank_pathHexagon": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/KLLGap/Hexagon",
+      "name": "KLLChordalGap.finrank_pathHexagon",
+      "kind": "theorem",
+      "statement_id": "sha256:d8aa36b335e7b9cd5d7262269ca9d3ebeb2e6219c5d7ad883e5f261d14d59868",
+      "line": 47,
+      "signature": "theorem finrank_pathHexagon : Module.finrank ℝ pathHexagon = 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/KLLGap/Hexagon.kll_chordal_dim_two_tight": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/KLLGap/Hexagon",
+      "name": "KLLChordalGap.kll_chordal_dim_two_tight",
+      "kind": "theorem",
+      "statement_id": "sha256:d8aa36b335e7b9cd5d7262269ca9d3ebeb2e6219c5d7ad883e5f261d14d59868",
+      "line": 53,
+      "signature": "theorem kll_chordal_dim_two_tight {ε : ℝ} (hε : 0 < ε) : Module.finrank ℝ pathHexagon = 2 ∧ ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (g : Fin n → Fin n → pathHexagon), G.IsChordal ∧ (∀ i j, g j i = -g i j) ∧ (∀ i j k, G.Adj i j → G.Adj j k → G.Adj i k → ‖g i j + g j k + g k i‖ ≤ 1) ∧ ∀ u : Fin n → pathHexagon, ∃ x y, G.Adj x y ∧ (4 / 3 : ℝ) - ε < ‖g x y + u x - u y‖",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

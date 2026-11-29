@@ -39,6 +39,18 @@ The table below selects 34 representative certificates from the 1,668 Python fil
 | [Ch 14](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-nine-cycle.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-nine-cycle.py) | `stdlib` / Arb | Explicit quadratic-algebraic nine-cycle construction achieving the minimal 24-state symmetric rank at $D = 392$ |
 | [Ch 14](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-minimal-memory.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-minimal-memory.py) | `python-flint` (`fmpq_mat`) | Exact rational-matrix realizations of the 38-state frozen-block and 19-state rank-19-modified minimal memory bounds |
 
+**The late-time transition for two readings.** <span id="sec-ou-appa-two-heat-reentry"></span> Use the sharp-threshold two-loop model in §5.2, fix the central clock phases of the $35$th positive zero on the original continuous arcs, and keep exactly the eighteen prescribed light left modes. Let $H(u)$ be the raw heat trace on the left minus that on the right, and use $v=1$. For $w\in[a,a+1]$, form $H(w)-e^{-0.9(a-1)}H(1)$ to control the heavy right modes. Every right copy with $y\ge0.9$ has nonpositive heat weight in this combination. Bound the remaining right copies by their individual exposures below threshold. The closed-cell comparison gives a positive margin for $35900\le w\le36268$.
+
+In the next cells, a small error in both readings leaves only the branch with seven large exposures. Write $W$ for the total right exposure, $C$ for its upper bound, and $E$ for the sum of the other exposures. The function $f_w(c)=e^{-we^{-2c}}$ is strictly concave on the large-exposure interval. The deficit from the bound for equal shares at $C/7$ is at least
+
+$$
+p(C-W)+(p-k)E+b\sum_{i=1}^7(c_i-C/7)^2 ,
+$$
+
+where $p$ is a lower bound for the slope at the equal share, $k<p$ is an upper bound for the contribution per unit of weak exposure, and $2b>0$ is a lower bound for $-f_w''$ on the large-exposure interval. The resulting bounds on exposure and variance control the cumulative time above the thresholds. Integrating the two gauge residuals again with that same spectrum extends exclusion to $w=36274$. Two interval replays give $\max(\lvert H(1)\rvert,\lvert H(w)\rvert)>10^{-8}$ on $[36271,36274]$.
+
+For $36276.75\le w\le37000$, assign the groups of seven and six copies two common masses below threshold and add a mass above threshold with multiplicity $65536$. The logarithm of the crossing scale, the gauge projection for total exposure, the six copies' combined exposure, and the squared mass of the last group form a four-dimensional parameter box. Each gauge or trace residual has opposite signs on its corresponding pair of faces. The threshold integrals vary continuously with activation times, so the Poincaré–Miranda theorem gives a common zero. Rational exponential jets and Machin's rational chain provide the exponential and gauge-denominator enclosures. The interval integration and joint crossing use the written argument and numerical certificates. [Exclusion branches, face signs, and replay](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7258752703)
+
 ## Optimal error for three heat-trace readings and the light spectrum {#sec-ou-appa-late-heat-inverse}
 
 Use the central nineteen-vertex arc, $r=400$, the closed window of $\pm1/512$ for each clock angle about the $35$th positive zero, and the sharp-threshold two-loop equations of [§5.2](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02). Fix the phases and the original arcs or an admissible edge-preserving lumped-mass mesh with $h\le0.01$. Let $\mathcal E(v,w,u)$ be the infimum of the maximum absolute difference in the three readings over all admissible finite spectra and perturbative gauge crossings. The normalized squared masses of the eighteen prescribed light left modes are $y_j$, with heat trace $B(u)=\sum_{j=1}^{18}e^{-uy_j}$. The following derivation uses rigorous interval calculations for $v\in[1/2,2]$, $w\in[12,13.60]$, and $u\ge37000$. [Interval certificate and replay](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
@@ -303,6 +315,17 @@ $$
 p e^{ia}+(1-p)e^{ib}=x.
 $$
 At $(h,a,b)=(0,\phi,-\phi)$ the real and imaginary parts on the left have Jacobian determinant $-\sin(2\phi)/4\ne0$ with respect to $(a,b)$. The implicit function theorem gives smooth angles $a(h),b(h)$ solving this equation on both sides of zero. With phases $e^{ia(h)/4},e^{ib(h)/4}$ the deficit is smooth, nonnegative, and zero at the origin, so $\Delta=O(h^2)$. Each target atom can receive only half the mass. At least $|h|$ must travel to the opposite target along a chord whose length tends to $2s>0$. Thus $W_2^2\ge s^2|h|$ near zero, ruling out every distance exponent above $1/4$.
+
+If the cost records the longest chord used, an atom of arbitrarily small mass can determine the answer. Let $W_\infty$ be the minimum over couplings of the essential supremum of the chord length. Write $z_\pm=e^{\pm i\theta}$ and $R=\sqrt{2+2c}$. At each prescribed deficit $0<\Delta\le L=c^2+c-1+3/64$, the maximum of $W_\infty(\mu,\mu_0)$ is $R$. At zero deficit the unique endpoint law gives distance zero.
+
+The closed chord balls of radius $R$ about the two roots exclude the open arcs $(\pi,\pi+2\theta)$ and $(\pi-2\theta,\pi)$, respectively. Every phase can therefore reach at least one root. To send exactly half the mass to each root, we must also bound the mass of each excluded arc. Put $a=\operatorname{Re}U$ and take
+$$
+g=1-a-(1-\operatorname{Re}(U^4))/16
+  =(1-a)^2((a+1)^2+1)/2.
+$$
+Everywhere $g\ge0$. On either open arc, $a<-\cos(2\theta)$ gives $g>2c^2-1/8$. If either arc carried more than half the mass, we would have $E[g]>c^2-1/16$. The fourth moment gives $E[g]=1-c+\Delta-7/64$, which would force $\Delta>L$. Throughout the stated range, send each excluded arc to its only available root and divide the overlap according to the remaining capacities. This coupling can split even a single atom in the overlap.
+
+To attain the radius at a prescribed deficit, give $\nu$ mass $1/8$ at $-1$ and mass $7/16$ at each of $e^{\pm3\pi i/4}$. Its fourth moment is $1/8-7/8=-3/4$ and its deficit is $D=c+(2+7\sqrt2)/16>L$. Mixing $\nu$ into the endpoint law with weight $\Delta/D$ gives exactly the required deficit. Every coupling must move the positive mass at $-1$ along a chord of length $R$. [Extremal calculation](https://github.com/the-omega-institute/trureturing-books/issues/3346#issuecomment-7258678362)
 
 ## Lower bound on the cost of four preselected bubble readings {#sec-ou-appa-bubble-four-point}
 

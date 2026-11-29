@@ -371,6 +371,28 @@ $$
 
    **两站联络的标量匹配（PROVED / CERT / OPEN）。** 对径向系数 $\alpha_e$ 为正的独立联络范数，树级提升为 $\Delta\lambda_H=\sum_e\kappa_e^2/(4\alpha_e)$。当 $\lambda_{C2,e}>0$ 且联络的奇异值相等时，色联络的系数为 $\alpha_e=\lambda_{C1,e}+\lambda_{C2,e}/3$。取低能侧输入 $\lambda_H(M^-)=-0.05864$，实弱联络的 $Q1$ 和 $Q2$ 例子均有在每个非零场方向上严格为正的初始四次势，且标量接触算符范数低于 $2$。一圈中 Higgs 势对场分量的 Hessian 产生联络之间的范数四次项，其贝塔函数乘以 $16\pi^2$ 后的系数为 $4\kappa_e\kappa_f$。一直延伸到规范微扰护栏的完整耦合两圈稳定区间仍待确定。 [#3663](https://github.com/the-omega-institute/trureturing-books/issues/3663#issuecomment-7256995468)
 
+   在希格斯匹配中，常背景同谱的标量块仍可能给出不同的含动量核。取四维同一规范表示、标准动能的两个三维标量味块，在各自参考本征基中将质量平方矩阵写为 $M_0+hV$ 与 $M_0+h\widetilde V$，其中 $M_0=\operatorname{diag}(a,b,c)$，$0<a<b<c$，两个插入矩阵均为厄米矩阵。假设在 $h=0$ 的邻域内始终同谱。比较特征多项式的 $h$ 一次项可知对角插入相同，二次项则给出 $\sum_{u<v}\delta_{uv}(\lambda-k)=0$，其中 $\delta_{uv}=|V_{uv}|^2-|\widetilde V_{uv}|^2$，$k$ 为余下的平方质量。因此 $(\delta_{ab},\delta_{ac},\delta_{bc})=\beta(b-a,-(c-a),c-b)$。略去公共回路因子，零动量相减后的一圈双插入核差为
+
+   $$
+   D(z)=\sum_{u<v}\delta_{uv}\int_0^1\log\!\left(1+\frac{zx(1-x)}{(1-x)u+xv}\right)dx,\qquad z=p_E^2.
+   $$
+
+   在三个混合阈值以上，由对数真数为负的区间长度得到
+
+   $$
+   \frac{\operatorname{Im}D(-s+i0)}{\pi}=\sum_{u<v}\delta_{uv}\frac{\sqrt{(s-u-v)^2-4uv}}{s}=-\frac{2\beta(b-a)(c-a)(c-b)}{s^2}+O(s^{-3}).
+   $$
+
+   例如取 $(a,b,c)=(16,25,41)$，实对称插入矩阵的上三角非零元分别仅为 $V_{12}=3,V_{23}=4$ 及 $\widetilde V_{13}=5$。两者的特征多项式均为 $(\lambda-25)[(\lambda-16)(\lambda-41)-25h^2]$，在 $|h|\le1$ 时均正定。此时 $\beta=1$，吸收部除以 $\pi$ 后的首项为 $-7200/s^2$。
+
+   对具有特征值 $\kappa_\ell$ 的固定实对称矩阵 $A\succeq0$，利用 $S^3$ 的四坐标哈尔矩公式，二阶倒数响应中 $(-z)^n$ 的系数为 $\sum_{\sum r_\ell=n}\prod_\ell\binom{2r_\ell}{r_\ell}(\kappa_\ell/4)^{r_\ell}$。求和得到
+
+   $$
+   G_A(z)=\mathbb E[(1+zq^\top A q)^{-2}]=\det(I+zA)^{-1/2}.
+   $$
+
+   在充分大的 $s$ 处，偶数秩响应在 $-s+i0$ 取实值，奇数秩响应的虚部只含 $s$ 的半整数幂。以实有理动量系数作有限线性组合仍保持这一限制，实局域多项式的吸收部为零。因此当 $\beta\ne0$ 时，这类有限哈尔响应无法重建 $D(z)$。要在十九站点壳上使用这一判据，还须从主作用导出希格斯插入和含动量二点函数，并完成极点匹配。[《Omega Math》§11.2 四坐标阶乘矩](https://github.com/the-omega-institute/trureturing-books/blob/11eabac7a044416938656cd59b60601a2918c5ef/books/omega-math/zh/ch11-pi-free-haar-integration.md#L71)
+
 2. **普罗卡–施蒂克尔贝格化简下的森时钟与 FRG 固定点计数（ARGUED / NUM）**：对每个有质量普罗卡矢量应用自由施蒂克尔贝格（Stückelberg）费曼规范恒等式 $\tfrac12[\operatorname{Tr}\log(\Delta_1 + M^2) - \operatorname{Tr}\log(\Delta_0 + M^2)]$，其无质量局域热迹等效于将 $(s, f, v)$ 替换为 $(\tilde s, f, \tilde v) = (s + m, f, v + m)$（牛顿曲率权 $-3/6$、偏振数 $3$）。据此，四套有限贝伦德重壳基准（$16$/$19$ 双重态、加或不加第十一章的 $311$ 枚实单态）虽在无质量 CPR+DEP 泛函重整化群方程中各自恰好拥有 **$1$ 个**正则引力固定点，但在森（Sen）黑洞对数时钟中全部落在 $p < 0$ 禁区（$p = -6017/360$ 至 $-105/8$；至少须额外补入 **$1{,}505$ 或 $1{,}493$ 枚实单态**才首次触及 $p = 1/120 > 0$）。与之对照，第十一章对称原点与电弱破缺的四层配平谱（$(1038, 855, 12, 216)$ 与 $(1067, 871, 9, 219)$）虽满足 $p > 0$，却在 CPR+DEP 方程中拥有 **$0$ 个**正则固定点；而本章自旋配平弧塔 $(4+64n, 45+16n, 12, 0)$ 在 $n = 18, 172$ 时同时拥有 $p > 0$ 与 $1$ 个正则固定点，却同样在纯诱导正测度下违背物种标度（$Q/Q_{\mathrm{sp}} \ge 6.15$）。
 
 下面的短片把本章从热迹账本到紫外封顶的主线串成一条可看的链。

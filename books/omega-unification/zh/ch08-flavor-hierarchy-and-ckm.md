@@ -776,6 +776,8 @@ $$
 
 沿这条路径，两对矩阵在秩一端点重合。记 $B_\pm=B_{\pm i}$。对 $0<\varepsilon\le1/4$，以两部门 Frobenius 范数的平方和开根计距离，并在所有共同酉共轭中取最小值 $d_{\mathrm{orb}}$。距端点越近，轨道距离的首项越精确地由下型轻平面决定。 $d_{\mathrm{orb}}=\sqrt2\,\varepsilon^2+O(\varepsilon^3)$.
 
+在整个区间 $0<\varepsilon\le1/4$ 上还有显式界 $\varepsilon^2/270\le d_{\mathrm{orb}}\le\sqrt2\,\varepsilon^2$。恒等对齐给出上界。为求下界，先注意秩一端点处 $DW=0$。六次迹函数的二阶导数界给出，沿最优对齐后两对矩阵的连线有 $\|DW\|\le45\varepsilon/2$，而端点的带符号迹值相差至少 $\varepsilon^3/12$。沿线段积分便得下界。[全区间的轨道距离界与有理计算](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7245078055)
+
 恒等对齐的代价为 $\sqrt2\,\varepsilon CS=\sqrt2\,\varepsilon^2+O(\varepsilon^4)$。紧致性保证最小值由某个酉矩阵 $U$ 取得。将残差右乘 $U$，再用 $B_+-B_-=O(\varepsilon^2)$，可得 $[U,A],[U,B_-]=O(\varepsilon^2)$。在各自的质量基中，连接重线和轻平面的矩阵元所乘的谱隙至少为 $1-\varepsilon$，因此 $[U,P_t],[U,P_b]=O(\varepsilon^2)$。前者控制与 $t$ 相连的非对角元，后者控制其余非对角元和对角差 $U_{vv}-U_{tt}$。由 $\varepsilon[U,P_c]=[U,A]-[U,P_t]$，再用 $25[U,P_c]_{nv}=7U_{nv}+12(U_{nn}-U_{vv})$，得 $U_{nn}-U_{vv}=O(\varepsilon)$。酉性允许除去一个整体相位，使 $U=I+O(\varepsilon)$，同时 $U_{sn},U_{ns}=O(\varepsilon^2)$。
 
 将 $B_+U-UB_-$ 压缩到下型轻平面 $(s,n)$，两项重投影都消失。压缩块的 $sn$ 元为 $h(C^2-S^2)U_{sn}-ihCS(U_{ss}+U_{nn})$，$ns$ 元为 $-h(C^2-S^2)U_{ns}+ihCS(U_{ss}+U_{nn})$。由 $2hCS=\varepsilon^2+O(\varepsilon^4)$，两项的首阶分别为 $-i\varepsilon^2$、$i\varepsilon^2$，余项均为 $O(\varepsilon^3)$。把两项的平方模相加再开根，便得到与恒等对齐首项一致的 Frobenius 下界。[尖锐系数的手工推导](https://github.com/the-omega-institute/trureturing-books/commit/e74cb11cd44b9b861a037806cf2a087890ad6479)
@@ -967,32 +969,24 @@ $$
 
 这张刚性表把所有侥幸心理一扫而空：只要物理规律跨越多枚候选零点保持轻重分离，任何静态矩阵都会迅速坍缩为平凡标量或循环多项式；真正能携带夸克混合而不泄入重空间的统一法则，必然是随背景联络协变演化的算子（例如联络协变谱算子）。
 
-把第 $11661$、$11934$、$22027$ 个正零点的编号差作为拍数。设三窗的上、下型夸克质量平方块在同一标定味基中精确给定，且首窗两块的交换子可逆。先核对是否存在 $A,B\in\mathrm{SO}(3,\mathbb Q)$，能将首窗两块同时共轭到第二、第三窗。若存在，每条输运都唯一。两个候选的相对旋转与首窗两块都对易。若该相对旋转非恒等，它的复固定空间是一条线，两块都保持这条线，交换子便在其上为零。
-
-记 $m=273$、$n=10366$。两段输运能共用一个单拍，当且仅当
-$$
-AB=BA,\qquad A^n=B^m.
-$$
-同一旋转的幂满足这两式。反过来，取 $T=A^{-1291}B^{34}$，并利用 $-1291m+34n=1$。交换性和幂相等给出 $T^m=A^{-1291m+34n}=A$、$T^n=B^{-1291m+34n}=B$。任何共用单拍也都由同一公式恢复，故 $T$ 唯一。
-
-若另要求单拍有有理单位四元数提升，则 $A,B$ 都须有这种提升 $P,Q$。这项附加条件也足够，因为由 $\operatorname{Ad}(pq)=\operatorname{Ad}(p)\operatorname{Ad}(q)$，$P^{-1291}Q^{34}$ 就是 $T$ 的提升。符号翻转保持旋转，即 $\operatorname{Ad}(-p)=\operatorname{Ad}(p)$。[《Omega 数学》§5.3](https://github.com/the-omega-institute/trureturing-books/blob/896373b4c25652831a8bc78dee74bdc75696b823/books/omega-math/zh/ch05-rational-cayley-rotations.md#L189)
-
-构造一组数据，取首窗两块为
-$$
-X_u=\operatorname{diag}(1,4,9),\qquad X_d=\begin{pmatrix}
-5&1&-2\mathrm i\\
-1&5&2\\
-2\mathrm i&2&5
-\end{pmatrix}.
-$$
-记 $d_i=(X_u)_{ii}$。由 $[X_u,X_d]_{ij}=(d_i-d_j)(X_d)_{ij}$，行列式的两项三循环乘积各为 $480\mathrm i$。取 $P=\mathbf i$、$Q=(1+\mathbf i+\mathbf j+\mathbf k)/2$，用 $A=\operatorname{Ad}(P)$ 和 $B=\operatorname{Ad}(Q)$ 分别同时共轭两块，得到第二、第三窗。
-
-第二窗到第三窗的旋转提升为 $S=QP^{-1}=(1-\mathbf i-\mathbf j+\mathbf k)/2$。有 $P^2=-1$。对 $r=Q,S$，由 $r+\bar r=1$ 和 $r\bar r=1$ 得 $r^2=r-1$，再乘一次得 $r^3=-1$。因此 $A^2=B^3=(BA^{-1})^3=I$。三个间隔 $273,10366,10093$ 分别模 $2,3,3$ 余一，所以每对窗口的输运旋转本身就是该对的单拍。此时还有 $A^n=B^m=I$。然而用 $pvp^{-1}$ 直接算得 $Ae_1=e_1$、$Ae_2=-e_2$、$Be_1=e_2$，故 $ABe_1=-e_2$ 而 $BAe_1=e_2$。三窗无法共用一拍。
-
-把这一判据用于实际零点，还须在共同标定的味基中取得六个精确块，并从壳动力学导出拍数及每拍共用的旋转。
-
 ::: {.film src="folding-the-mixing-matrix"}
 **轮换锁死混合、证书筑起禁行墙，有理凯莱旋转与格拉姆幺正扩张给出精确的折叠工具，而共同的味作用律仍然开放（2 分 42 秒）。** 青色的十九个整点沿 $(1, 1, 1)$ 轴俯视，在坐标轮换下绕琥珀色极点 $(17, 17, 17)$ 转过三分之一圈、分成六条三点轨道（屏幕计算）；若 $H_u, H_d$ 都与 $T$ 对易，$|V_{\mathrm{CKM}}|$ 的方格只剩置换图样（紫色，书面论证）。三个单位立方根之间的弦长 $\sqrt{3}$ 与 $0.035 \times 0.98 = 0.0343$ 在屏幕上算出，品红的近对称区被 $0.0414$ 的下界排除（[@ex-ou-ch08-commutator-floor]，手算论证）。同一把对数标尺上，青色可达区与品红缺口对照 8.2 节区间证书给出的禁行界（`NUM`）。取 $s = (1/3, 2/3, 2/3)$，凯莱旋转是一张九分之几的矩阵，每行长度为一；绿色标签对应 [@thm-ou-ch08-cayley-orthogonal] 的正交性与四元数伴随同态律。两组列向量共用格拉姆矩阵 $\begin{pmatrix} 4 & 2 \\ 2 & 5 \end{pmatrix}$，紫色弧 $U$ 把一组转到另一组，绿色标签对应 [@thm-ou-ch08-gram-unitary]；折叠维数下界、二十八圈镜像三角、在 #28325 上校准（琥珀色）的 $(I + T^{16})^{-1}$ 与两枚、五枚、七枚零点的刚性阶梯均为复算证书（[@rem-ou-ch08-rigidity-ladder]）；红色的结尾对应开放问题 [@prob-ou-ch08-common-flavor-law]。
 :::
+
+把第 $11661$、$11934$、$22027$ 个正零点的编号差作为拍数。设在同一标定味基中，每拍都用同一个有理单位四元数的伴随旋转，同时共轭上下型的精确有理厄米质量平方块。写 $X_s=S_s+\mathrm i[a_s]_\times$，其中 $[a]_\times v=a\times v$。若首窗的两块交换子可逆，则 $a_u,a_d,S_sa_t$（$s,t\in\{u,d\}$）中必有两个不共线向量。若两个 $a_s$ 都为零，交换子是奇阶实反对称阵。若这些向量张成一条直线，两个 $S_s$ 都保持该线，两个叉乘项在其上都为零，故两块有共同本征线。
+
+逐窗沿用同样的两个公式取 $v_j,w_j$，令 $F_j=(v_j,w_j,v_j\times w_j)$。旋转把这些标架一并带到下一窗，因此 $R_j=F_jF_0^{-1}$ 是从首窗到第 $j$ 窗唯一可能的旋转。对 $j=1,2$，须验证 $R_j\in SO(3)$ 且确实以 $X\mapsto R_jXR_j^\top$ 输运两块，再确认 $R_1,R_2$ 分别有有理单位四元数提升 $P,Q$。伴随作用保乘法，同一旋转的两个单位提升相差一个符号。共用一拍因此要求
+$$
+PQ=QP,\qquad P^{10366}=\pm Q^{273}.
+$$
+反过来，$273$ 为奇数，可选 $Q$ 的符号使幂相等。由 $34\cdot10366-1291\cdot273=1$ 和交换性，取 $q=P^{-1291}Q^{34}$ 即有 $q^{273}=P$、$q^{10366}=Q$。同一整数恒等式也迫使任一单拍旋转等于 $R_1^{-1291}R_2^{34}$。[《Omega 数学》§5.3 的伴随作用](https://github.com/the-omega-institute/trureturing-books/blob/896373b4c25652831a8bc78dee74bdc75696b823/books/omega-math/zh/ch05-rational-cayley-rotations.md#L189)
+
+例如，首窗取 $X_u=\operatorname{diag}(1,4,9)$ 和
+$$
+X_d=\begin{pmatrix}5&1&-2\mathrm i\\1&5&2\\2\mathrm i&2&5\end{pmatrix}.
+$$
+交换子的对角元为零，行列式的两个循环乘积各为 $480\mathrm i$。后两窗分别用 $\operatorname{Ad}(P)$、$\operatorname{Ad}(Q)$ 同时共轭两块，取 $P=\mathbf i$、$Q=(1+\mathbf i+\mathbf j+\mathbf k)/2$，则第二窗到第三窗的提升为 $S=QP^{-1}=(1-\mathbf i-\mathbf j+\mathbf k)/2$。单位四元数满足 $p+p^{-1}=2\operatorname{Re}p$，故 $P^2=-1$，而 $p=Q,S$ 时有 $p^2=p-1$，从而 $Q^3=S^3=-1$。三段拍差 $273,10366,10093$ 分别模 $2,3,3$ 余一，所以三对各有自己的单拍旋转。这里甚至有 $P^{10366}=Q^{273}=-1$。四元数乘积之差 $PQ-QP=\mathbf k-\mathbf j$ 非零，排除了共用一拍。
+
+把此检验用于三零点拟合，仍须在同一标定下取得精确矩阵，并从壳动力学导出拍数。物理模型还须在同一动力学下满足重块微扰界。
 
 关于轻子–中微子见证、协变泛函演算障碍、多特征标希格斯谱门控以及动力学 $\mathbb{Z}_3$ 破缺球壳四次势的补充边界核验（第 8.4.3–8.4.6 节），收录于[味谱边界、协变选型与谱门控](ch08-flavor-boundaries-and-gates.md)。

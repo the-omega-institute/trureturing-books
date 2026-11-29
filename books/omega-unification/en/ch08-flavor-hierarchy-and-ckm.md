@@ -777,6 +777,8 @@ The same bound can be expressed using mass operators alone. For $G_{ij}=\operato
 
 Along this path the two pairs coincide at the rank-one endpoint. Write $B_\pm=B_{\pm i}$. For $0<\varepsilon\le1/4$, measure distance by the square root of the sum of the two squared Frobenius residuals and let $d_{\mathrm{orb}}$ be its minimum over common unitary conjugations. The down-type light plane determines the leading term of this distance. $d_{\mathrm{orb}}=\sqrt2\,\varepsilon^2+O(\varepsilon^3)$.
 
+The whole interval $0<\varepsilon\le1/4$ also admits explicit bounds, $\varepsilon^2/270\le d_{\mathrm{orb}}\le\sqrt2\,\varepsilon^2$. The upper bound uses the identity alignment. For the lower bound observe that $DW=0$ at the rank-one endpoint. The Hessian bound for the sextic trace gives $\|DW\|\le45\varepsilon/2$ along the segment between the optimally aligned pairs, while their signed trace values differ by at least $\varepsilon^3/12$. Integrating along that segment gives the lower bound. [Uniform distance bounds and exact rational values](https://github.com/the-omega-institute/trureturing-books/issues/1928#issuecomment-7245078055)
+
 The identity alignment costs $\sqrt2\,\varepsilon CS=\sqrt2\,\varepsilon^2+O(\varepsilon^4)$. Compactness gives a minimizing unitary $U$. Right multiplying the residuals by $U$ and using $B_+-B_-=O(\varepsilon^2)$ yields $[U,A],[U,B_-]=O(\varepsilon^2)$. In each mass basis, entries connecting the heavy line to the light plane carry gaps of at least $1-\varepsilon$, so $[U,P_t],[U,P_b]=O(\varepsilon^2)$. The first commutator controls the off-diagonal entries touching $t$. The second controls the remaining off-diagonal entries and the diagonal difference $U_{vv}-U_{tt}$. From $\varepsilon[U,P_c]=[U,A]-[U,P_t]$, the identity $25[U,P_c]_{nv}=7U_{nv}+12(U_{nn}-U_{vv})$ gives $U_{nn}-U_{vv}=O(\varepsilon)$. Unitarity lets us remove an overall phase so that $U=I+O(\varepsilon)$, with $U_{sn},U_{ns}=O(\varepsilon^2)$.
 
 Compress $B_+U-UB_-$ to the down-type light plane $(s,n)$, where both heavy projection terms vanish. The $sn$ entry is $h(C^2-S^2)U_{sn}-ihCS(U_{ss}+U_{nn})$ and the $ns$ entry is $-h(C^2-S^2)U_{ns}+ihCS(U_{ss}+U_{nn})$. Since $2hCS=\varepsilon^2+O(\varepsilon^4)$, the two entries are $-i\varepsilon^2$ and $i\varepsilon^2$ to leading order, each with error $O(\varepsilon^3)$. The square root of the sum of their squared moduli is a Frobenius lower bound with the same leading term as the identity alignment. [Hand derivation of the sharp coefficient](https://github.com/the-omega-institute/trureturing-books/commit/e74cb11cd44b9b861a037806cf2a087890ad6479)
@@ -968,32 +970,24 @@ Why did the seven-zero protocol above *have* to be written as a zero-covariant s
 
 This rigidity table eliminates every shortcut: any zero-independent matrix that respects the light-heavy split across a handful of zeros collapses into trivial scalars or cyclic polynomials. A universal mixing law across Riemann-zero backgrounds *must* be connection-covariant (for example, a connection-covariant spectral operator).
 
-Treat the index gaps between positive zeta zeros $11661$, $11934$ and $22027$ as tick counts. Suppose the exact up- and down-type quark mass-squared blocks are given in one calibrated flavor basis and their commutator is invertible in the first window. First check that rotations $A,B\in\mathrm{SO}(3,\mathbb Q)$ carry both blocks from the first window to the second and third, respectively, by simultaneous conjugation. Each transport is unique if it exists. The relative rotation of two candidates would commute with both initial blocks. If it were nonidentity, its complex fixed space would be a line preserved by both blocks, and their commutator would vanish on that line.
-
-Write $m=273$ and $n=10366$. A common one-tick rotation exists exactly when
-$$
-AB=BA,\qquad A^n=B^m.
-$$
-Both conditions follow if $A$ and $B$ are powers of the same tick. Conversely, set $T=A^{-1291}B^{34}$ and use $-1291m+34n=1$. Commutativity and the power equality give $T^m=A^{-1291m+34n}=A$ and $T^n=B^{-1291m+34n}=B$. The same formula recovers $T$ from any common tick, so it is unique.
-
-If the tick must have a rational unit-quaternion lift, then $A$ and $B$ must also have such lifts $P,Q$. This additional condition suffices because $P^{-1291}Q^{34}$ lifts $T$ by $\operatorname{Ad}(pq)=\operatorname{Ad}(p)\operatorname{Ad}(q)$. Changing a lift's sign preserves the rotation, since $\operatorname{Ad}(-p)=\operatorname{Ad}(p)$. [*Omega Mathematics* §5.3](https://github.com/the-omega-institute/trureturing-books/blob/896373b4c25652831a8bc78dee74bdc75696b823/books/omega-math/zh/ch05-rational-cayley-rotations.md#L189)
-
-For a constructed example, take the initial blocks
-$$
-X_u=\operatorname{diag}(1,4,9),\qquad X_d=\begin{pmatrix}
-5&1&-2\mathrm i\\
-1&5&2\\
-2\mathrm i&2&5
-\end{pmatrix}.
-$$
-Writing $d_i=(X_u)_{ii}$ gives $[X_u,X_d]_{ij}=(d_i-d_j)(X_d)_{ij}$, so the two cyclic terms in the determinant each contribute $480\mathrm i$. Generate the second and third windows by simultaneously conjugating both blocks by $A=\operatorname{Ad}(P)$ and $B=\operatorname{Ad}(Q)$, with $P=\mathbf i$ and $Q=(1+\mathbf i+\mathbf j+\mathbf k)/2$.
-
-The second-to-third rotation lifts to $S=QP^{-1}=(1-\mathbf i-\mathbf j+\mathbf k)/2$. We have $P^2=-1$. For $r=Q,S$, the equations $r+\bar r=1$ and $r\bar r=1$ give $r^2=r-1$ and hence $r^3=-1$. Thus $A^2=B^3=(BA^{-1})^3=I$. The three intervals $273,10366,10093$ each leave remainder one modulo $2,3,3$, respectively, so each pair's transport already serves as its own one-tick rotation. Also $A^n=B^m=I$. Yet applying $pvp^{-1}$ to the coordinate vectors gives $Ae_1=e_1$, $Ae_2=-e_2$ and $Be_1=e_2$, so $ABe_1=-e_2$ and $BAe_1=e_2$. The three windows have no common tick.
-
-Applying the test to the actual zeros requires six exact blocks in one calibrated flavor basis and a derivation from shell dynamics of both the tick counts and the rotation used at every tick.
-
 ::: {.film src="folding-the-mixing-matrix"}
 **The cycle locks mixing out, certificates raise the walls, rational Cayley rotations and Gram unitary extension supply exact folding tools, and a common flavor law stays open (2 min 42 s).** Seen down the $(1, 1, 1)$ axis, the nineteen cyan integer points turn a third of a turn about the amber pole $(17, 17, 17)$ under the coordinate cycle and fall into six orbits of three (computed on screen); if $H_u$ and $H_d$ both commute with $T$, the $|V_{\mathrm{CKM}}|$ grid keeps only a permutation pattern (violet, written argument). The chord $\sqrt{3}$ between cube roots of unity and $0.035 \times 0.98 = 0.0343$ are computed on screen, and the magenta near-symmetric zone is excluded by the $0.0414$ floor ([@ex-ou-ch08-commutator-floor], hand derivation). On one shared log ruler, cyan reachable ranges and magenta gaps show the ceilings certified in Section 8.2 (`NUM`). For $s = (1/3, 2/3, 2/3)$ the Cayley rotation is a matrix of ninths whose rows have length one; the green tags refer to the orthogonality and quaternion adjoint homomorphism of [@thm-ou-ch08-cayley-orthogonal]. Two column pairs share the Gram matrix $\begin{pmatrix} 4 & 2 \\ 2 & 5 \end{pmatrix}$, the violet arc $U$ turns one onto the other, and the green tag refers to [@thm-ou-ch08-gram-unitary]; the folding dimension floors, the 28-winding mirror triangle, the response $(I + T^{16})^{-1}$ calibrated on #28325 (amber), and the two-, five- and seven-zero rigidity ladder are replay certificates ([@rem-ou-ch08-rigidity-ladder]); the red closing panel is the open problem [@prob-ou-ch08-common-flavor-law].
 :::
+
+Suppose the differences between positive-zero indices $11661$, $11934$ and $22027$ count ticks. In one calibrated flavor basis, assume that every tick conjugates both exact rational Hermitian quark mass-squared matrices by the same real rotation induced by a rational unit quaternion. Write $X_s=S_s+\mathrm i[a_s]_\times$, where $[a]_\times v=a\times v$. If the first pair has an invertible commutator, the vectors $a_u,a_d,S_sa_t$ for $s,t\in\{u,d\}$ include two nonparallel vectors. If both $a_s$ vanish, the commutator is a real skew-symmetric matrix of odd order. If the vectors span one line, both $S_s$ preserve that line and both cross-product terms vanish on it, giving a common eigenline.
+
+Use the same two vector formulas at each window to obtain $v_j,w_j$ and set $F_j=(v_j,w_j,v_j\times w_j)$. A rotation carries these frames to one another, so $R_j=F_jF_0^{-1}$ is the only possible rotation from the first window to window $j$. For $j=1,2$, check that $R_j\in SO(3)$ carries both matrices by $X\mapsto R_jXR_j^\top$, and that $R_1,R_2$ have rational unit quaternion lifts $P,Q$. The adjoint action preserves multiplication and identifies the two signs of each unit lift. A common tick therefore requires
+$$
+PQ=QP,\qquad P^{10366}=\pm Q^{273}.
+$$
+Conversely, $273$ is odd, so choose the sign of $Q$ to make the powers equal. With $34\cdot10366-1291\cdot273=1$, commutation gives $q^{273}=P$ and $q^{10366}=Q$ for $q=P^{-1291}Q^{34}$. The same integer identity forces any one-tick rotation to equal $R_1^{-1291}R_2^{34}$. [*OMEGA Mathematics* §5.3, adjoint action](https://github.com/the-omega-institute/trureturing-books/blob/896373b4c25652831a8bc78dee74bdc75696b823/books/omega-math/zh/ch05-rational-cayley-rotations.md#L189)
+
+For example, start with $X_u=\operatorname{diag}(1,4,9)$ and
+$$
+X_d=\begin{pmatrix}5&1&-2\mathrm i\\1&5&2\\2\mathrm i&2&5\end{pmatrix}.
+$$
+The diagonal of the commutator vanishes, and each of the two cyclic products contributes $480\mathrm i$ to its determinant. Form the next two windows by conjugating both matrices with $\operatorname{Ad}(P)$ and $\operatorname{Ad}(Q)$, respectively, where $P=\mathbf i$ and $Q=(1+\mathbf i+\mathbf j+\mathbf k)/2$. The second-to-third lift is $S=QP^{-1}=(1-\mathbf i-\mathbf j+\mathbf k)/2$. For a unit quaternion, $p+p^{-1}=2\operatorname{Re}p$ gives $P^2=-1$ and $p^2=p-1$ for $p=Q,S$, so $Q^3=S^3=-1$. The three gaps $273,10366,10093$ each leave remainder one modulo $2,3,3$, respectively. Each pair thus has a one-tick rotation of its own. Even the power equality holds, with $P^{10366}=Q^{273}=-1$. The nonzero difference $PQ-QP=\mathbf k-\mathbf j$ rules out a shared tick.
+
+Applying this test to the three-zero fit requires exact matrices in a common calibration and a derivation of the tick counts from shell dynamics. A physical model must also satisfy the heavy-block perturbativity bounds under the same dynamics.
 
 Supplementary boundary audits covering lepton–neutrino witnesses, covariant functional-calculus obstructions, multi-character Higgs gates, and dynamical $\mathbb{Z}_3$-breaking shell quartics (Sections 8.4.3–8.4.6) are collected in [Flavor Boundaries, Covariant Selection, and Spectral Gates](ch08-flavor-boundaries-and-gates.md).

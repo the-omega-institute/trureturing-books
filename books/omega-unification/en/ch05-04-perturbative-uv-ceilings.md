@@ -371,6 +371,28 @@ Placing this chapter's continuous-arc ceilings alongside the finite Behrend-shel
 
    **Pair-link scalar matching (PROVED / CERT / OPEN).** For independent link norms with positive radial coefficients $\alpha_e$, the tree uplift is $\Delta\lambda_H=\sum_e\kappa_e^2/(4\alpha_e)$. The color coefficient is $\alpha_e=\lambda_{C1,e}+\lambda_{C2,e}/3$ when $\lambda_{C2,e}>0$ and the link has equal singular values. The real-weak $Q1$ and $Q2$ examples admit strictly positive initial quartics on every nonzero field ray and scalar contact norm below $2$ at the low-side input $\lambda_H(M^-)=-0.05864$. The one-loop Hessian of the Higgs potential generates an interlink norm quartic with coefficient $4\kappa_e\kappa_f$ in units of $16\pi^2$ times the beta function. The full coupled two-loop stability interval up to the gauge guard remains open. [#3663](https://github.com/the-omega-institute/trureturing-books/issues/3663#issuecomment-7256995468)
 
+   In Higgs matching, isospectral constant-background scalar blocks can give different momentum-dependent kernels. Consider two three-dimensional scalar flavor blocks in four dimensions, in the same gauge representation and with canonical kinetic terms. In their respective reference eigenbases, write the squared-mass matrices as $M_0+hV$ and $M_0+h\widetilde V$, where $M_0=\operatorname{diag}(a,b,c)$, $0<a<b<c$, and both insertions are Hermitian. Assume isospectrality throughout a neighborhood of $h=0$. Comparing the coefficients linear in $h$ in their characteristic polynomials fixes identical diagonal insertions. The quadratic coefficients then give $\sum_{u<v}\delta_{uv}(\lambda-k)=0$, where $\delta_{uv}=|V_{uv}|^2-|\widetilde V_{uv}|^2$ and $k$ denotes the remaining squared mass. Consequently $(\delta_{ab},\delta_{ac},\delta_{bc})=\beta(b-a,-(c-a),c-b)$. Up to a common loop factor, the zero-momentum-subtracted difference of the two-insertion kernels is
+
+   $$
+   D(z)=\sum_{u<v}\delta_{uv}\int_0^1\log\!\left(1+\frac{zx(1-x)}{(1-x)u+xv}\right)dx,\qquad z=p_E^2.
+   $$
+
+   Above all three mixed thresholds, the interval on which the logarithm has a negative argument gives
+
+   $$
+   \frac{\operatorname{Im}D(-s+i0)}{\pi}=\sum_{u<v}\delta_{uv}\frac{\sqrt{(s-u-v)^2-4uv}}{s}=-\frac{2\beta(b-a)(c-a)(c-b)}{s^2}+O(s^{-3}).
+   $$
+
+   For example, take $(a,b,c)=(16,25,41)$ and real symmetric insertions whose only nonzero entries above the diagonal are $V_{12}=3,V_{23}=4$ and $\widetilde V_{13}=5$, respectively. Both characteristic polynomials equal $(\lambda-25)[(\lambda-16)(\lambda-41)-25h^2]$. Both pencils are positive definite for $|h|\le1$, and $\beta=1$ gives an absorptive tail of $-7200/s^2$ after division by $\pi$.
+
+   For a fixed real symmetric matrix $A\succeq0$ with eigenvalues $\kappa_\ell$, the four-coordinate Haar moment formula on $S^3$ gives the coefficient of $(-z)^n$ in the inverse-square response as $\sum_{\sum r_\ell=n}\prod_\ell\binom{2r_\ell}{r_\ell}(\kappa_\ell/4)^{r_\ell}$. Summing the binomial series yields
+
+   $$
+   G_A(z)=\mathbb E[(1+zq^\top A q)^{-2}]=\det(I+zA)^{-1/2}.
+   $$
+
+   At sufficiently large $s$, even-rank responses are real at $-s+i0$, while odd-rank responses have imaginary parts with half-integer powers of $s$. Finite linear combinations with real rational momentum coefficients preserve this restriction. Real local polynomials contribute no absorptive part. Thus for $\beta\ne0$, these finite Haar responses cannot reconstruct $D(z)$. Applying this criterion to the nineteen-site shell requires deriving its Higgs insertions and momentum-dependent two-point function from the underlying action and completing pole matching. [Four-coordinate factorial moments, *Omega Math*, §11.2](https://github.com/the-omega-institute/trureturing-books/blob/11eabac7a044416938656cd59b60601a2918c5ef/books/omega-math/zh/ch11-pi-free-haar-integration.md#L71)
+
 2. **Proca–Stückelberg Sen Clock and FRG Root Census (ARGUED / NUM).** Applying the free Stückelberg Feynman-gauge determinant identity $\tfrac12[\operatorname{Tr}\log(\Delta_1 + M^2) - \operatorname{Tr}\log(\Delta_0 + M^2)]$ replaces $(s, f, v)$ by $(\tilde s, f, \tilde v) = (s + m, f, v + m)$ in the local massless trace (Newton curvature weight $-3/6$, $3$ polarizations per Proca mode). All four finite shell benchmarks ($16$ or $19$ doublets, with or without Chapter 11's $311$ hidden real singlets) then admit exactly **$1$** regular massless-projection CPR+DEP gravitational fixed point, yet every one fails the Sen logarithmic clock ($p = -6017/360$ to $-105/8$; at least **$1{,}505$ or $1{,}493$ additional real singlets** are required to reach $p = 1/120 > 0$). Conversely, Chapter 11's symmetric-origin and EWSB four-layer graded spectra ($(1038, 855, 12, 216)$ and $(1067, 871, 9, 219)$) satisfy $p > 0$ but admit **$0$** regular CPR+DEP fixed points; and this chapter's spin-balanced arc tower $(4+64n, 45+16n, 12, 0)$ achieves both $p > 0$ and $1$ regular fixed point at $n = 18, 172$ while still violating the pure-induced positive-cutoff species bound ($Q/Q_{\mathrm{sp}} \ge 6.15$).
 
 The short film below walks the chapter's thread from the heat-trace ledger to the ultraviolet ceiling.

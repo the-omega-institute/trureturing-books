@@ -232,8 +232,8 @@ Now suppose a fixed $\varepsilon>0$ were a lower bound for every support length.
 The arithmetic side exhibits the obstruction at a definite length: there exists $f\in C_c^\infty((0,9);\mathbb C)$ with $\|f\|_2=1$ such that
 
 $$
-0<\mathcal W_{\rho,5}(f)<\frac3{10000}<\frac1{2000}<\frac1{1000},
-\qquad c(9)<\frac3{10000}.
+0<\mathcal W_{\rho,5}(f)<\frac{13}{100000}<\frac1{5000}<\frac1{1000},
+\qquad c(9)<\frac{13}{100000}.
 $$
 
 The following remains a manual derivation (`ARGUED`), without assuming any zero localization. It gives an upper bound for one test; the [certificate through length $\log331$](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support) gives a lower bound for an entire test class, over a different range.
@@ -299,18 +299,18 @@ $$
  <1118d<8944t.
 $$
 
-This also justifies the fixed-support $H^1$ continuity used above and gives the single smooth packet's upper bound $9/10000$. Signed cross terms between nearby frequencies reduce it further, below $3/10000$.
+This also justifies the fixed-support $H^1$ continuity used above and gives the single smooth packet's upper bound $9/10000$. Signed cross terms between nearby frequencies reduce it further, below $13/100000$, while the same finite modulation space retains a strictly positive lower bound.
 
-**Interference between two modulations.** The following remains a manual derivation (`ARGUED`). Keep the same envelope $b$, center the phase at the interval midpoint, and put
+**Upper and Lower Energy Bounds on a Finite Modulation Space.** The following remains a manual derivation (`ARGUED`). Keep the same envelope $b$, center the phase at the interval midpoint, and put
 
 $$
 \begin{aligned}
 \nu_0&=\frac{2\pi}{9},\qquad \omega_j=\frac13+j\nu_0,\qquad
-p_j(u)=b(u)e^{-i\omega_j(u-9/2)}\quad(j=-1,0,1),\\
+p_j(u)=b(u)e^{-i\omega_j(u-9/2)}\quad(j=-2,-1,0,1,2),\\
 \left\|\sum_jx_jp_j\right\|_2^2&=x^{\mathsf T}Bx,\qquad
 \mathcal W_{\rho,5}\!\left(\sum_jx_jp_j\right)=x^{\mathsf T}Gx
-\quad(x\in\mathbb R^3),\\
-B&=\begin{pmatrix}1&2/3&1/6\\2/3&1&2/3\\1/6&2/3&1\end{pmatrix}.
+\quad(x\in\mathbb R^5),\\
+B_{ij}&=\begin{cases}1&i=j,\\2/3&|i-j|=1,\\1/6&|i-j|=2,\\0&|i-j|>2.\end{cases}
 \end{aligned}
 $$
 
@@ -330,18 +330,27 @@ $$
 
 Set $R_{ij}(v)=0$ for $v\ge9$. In particular, $R_{ij}(0)=B_{ij}$ cancels the Gamma kernel's singularity at zero. All $133$ nonzero signed terms remain, including the primitive corrections at $25,625$.
 
-The [exact rational Gram certificate and complete generator](https://github.com/the-omega-institute/trureturing-books/issues/3779) give the strict intervals below. The matrix order is $-1,0,1$, and the displayed bounds enclose $10^6G_{ij}$.
+The [exact rational five-packet Gram certificate and complete generator](https://github.com/the-omega-institute/trureturing-books/issues/3793) give the strict intervals below, extending the [three-packet certificate](https://github.com/the-omega-institute/trureturing-books/issues/3779). The matrix order is $-2,-1,0,1,2$, and the displayed bounds enclose $10^6G_{ij}$.
 
 | $(i,j)$ | Lower bound | Upper bound |
 | --- | ---: | ---: |
-| $(-1,-1)$ | $1342$ | $1345$ |
-| $(-1,0)$ | $-600$ | $-596$ |
-| $(-1,1)$ | $216$ | $220$ |
-| $(0,0)$ | $862$ | $864$ |
-| $(0,1)$ | $1450$ | $1454$ |
-| $(1,1)$ | $764679$ | $764683$ |
+| $(-2,-2)$ | $873729$ | $873731$ |
+| $(-2,-1)$ | $14181$ | $14184$ |
+| $(-2,0)$ | $-2726$ | $-2723$ |
+| $(-2,1)$ | $881$ | $885$ |
+| $(-2,2)$ | $-3068$ | $-3062$ |
+| $(-1,-1)$ | $1343$ | $1344$ |
+| $(-1,0)$ | $-599$ | $-597$ |
+| $(-1,1)$ | $217$ | $219$ |
+| $(-1,2)$ | $5245$ | $5249$ |
+| $(0,0)$ | $862$ | $863$ |
+| $(0,1)$ | $1450$ | $1452$ |
+| $(0,2)$ | $-12612$ | $-12607$ |
+| $(1,1)$ | $764679$ | $764682$ |
+| $(1,2)$ | $1578343$ | $1578348$ |
+| $(2,2)$ | $3760850$ | $3760854$ |
 
-The certificate truncates the positive kernel series at $J=1024$ and denotes its remaining matrix by $T_J$. With $d_j=\|p_j'\|_2^2=4\pi^2/243+\omega_j^2$, we have $d_{-1},d_0<3/10$, $d_1<5/4$, and
+The certificate truncates the positive kernel series at $J=1024$ and denotes its remaining matrix by $T_J$. In the stated order, $d_j=\|p_j'\|_2^2=4\pi^2/243+\omega_j^2$ is strictly below $13/10,3/10,3/10,5/4,16/5$, respectively, and
 
 $$
 T_J\succeq0,\qquad
@@ -350,16 +359,163 @@ $$
 
 The first assertion follows from the nonnegativity of each remaining Gamma energy. Translation derivative bounds control the diagonal tails; Cauchy–Schwarz for a positive semidefinite matrix gives the second assertion. Cross terms therefore require two-sided tail bounds. The finite integrals follow directly from the two Laplace integrals above: product-to-sum identities leave only frequencies $1/3+n\nu_0$, with endpoint phase $3+2\pi n$. Every arithmetic displacement and constant uses outward-rounded rational intervals, without floating-point quadrature.
 
-Now take $h=\tfrac34p_{-1}+p_0$, whose squared norm is exactly $41/16$. Substitution into the certificate gives
+The table also gives a lower bound on the entire space of real coefficient combinations. Denote its integer endpoints by $\ell_{ij},u_{ij}$ and put
 
 $$
-\frac{27}{100000}<\frac{\mathcal W_{\rho,5}(h)}{\|h\|_2^2}
- <\frac{29}{100000}.
+\begin{aligned}
+M_{ij}&=\frac{\ell_{ij}+u_{ij}}{2\cdot10^6},\qquad
+\eta=\max_i\sum_j\frac{u_{ij}-\ell_{ij}}{2\cdot10^6}
+ =\frac3{250000},\\
+H&=M-\eta I-\frac1{10000}B.
+\end{aligned}
 $$
 
-Use the same clipped and smoothed envelope $w$ with $t=10^{-10}$ as above. Replace $b$ by $w$ in $h$ and normalize to obtain $f\in C_c^\infty((0,9);\mathbb C)$. Since $\|w-b\|_2<4t$, the sum of absolute coefficients is $7/4$, and $\|h\|_2>3/2$, we have $\|f-h/\|h\|_2\|_2<10t$. Also, $\|b'\|_2,\|w'\|_2<1/2$, $|\omega_{-1}|<2/5$, and $\omega_0=1/3$ bound the sum of the two normalized tests' derivative norms by $3$. The same continuity estimate therefore gives error below $11180t$, preserving strict positivity and proving $\mathcal W_{\rho,5}(f)<3/10000$.
+The symmetric error matrix has operator norm at most its maximum absolute row sum, so $G\succeq M-\eta I$. The exact rational LDL pivots of $B$ are $1,5/9,5/12,7/20,14/45$; those of $H$ are strictly above $87/100,1/1000,7/20000,3/4,1/25$, respectively. Both matrices are positive definite, hence
 
-Thus a complete coercivity margin of $1/2000$ also fails for the entire length-$9$ test class. These calculations give positive values and upper bounds for particular tests; they supply no negative test and do not prove nonnegativity for the entire length-$9$ class.
+$$
+\mathcal W_{\rho,5}\!\left(\sum_jx_jp_j\right)
+ >\frac1{10000}\left\|\sum_jx_jp_j\right\|_2^2
+ \qquad(0\ne x\in\mathbb R^5).
+$$
+
+Normalization must retain $B$: the relevant comparison is $G-\lambda B$, rather than the ordinary eigenvalues of $G$. For an explicit upper bound, take
+
+$$
+\begin{aligned}
+h&=\frac{-p_{-2}+103p_{-1}+200p_0-11p_1+5p_2}{200},\\
+\|h\|_2^2&=\frac{224903}{120000},\qquad
+\frac{124}{10^6}<\frac{\mathcal W_{\rho,5}(h)}{\|h\|_2^2}
+ <\frac{128}{10^6}.
+\end{aligned}
+$$
+
+Rational arithmetic on the displayed table endpoints alone verifies these bounds. Use the same clipped and smoothed envelope $w$ with $t=10^{-10}$ as above. Replace $b$ by $w$ in $h$ and normalize to obtain $f\in C_c^\infty((0,9);\mathbb C)$. Since $\|w-b\|_2<4t$, the sum of absolute coefficients is $8/5$, and $\|h\|_2>4/3$, we have $\|f-h/\|h\|_2\|_2<10t$. The frequency magnitudes are at most $11/10,2/5,1/3,21/20,7/4$, respectively; the sum of $1/2+|\omega_j|$ weighted by the absolute coefficients is below $3/2$. Together with $\|b'\|_2,\|w'\|_2<1/2$, this bounds the sum of the two normalized tests' derivative norms by $3$. The same continuity estimate gives error below $11180t$; since $128/10^6+11180t<13/100000$, it preserves strict positivity and yields the stated smooth-test upper bound.
+
+Thus a complete coercivity margin of $1/5000$ also fails for the entire length-$9$ test class, while every nonzero direction in this five-packet space of real coefficient combinations retains a positive lower bound of $1/10000$. That lower bound depends on the candidate space: adding the two outer modulations allows signed cross terms to bring the quotient below this threshold.
+
+### Seven Packets Cross the Energy Threshold {#sec-ou-appb-cm-seven-packets}
+
+The following remains a manual derivation (`ARGUED`). Extend the same envelope and centered phase to $j=-3,\ldots,3$, keeping the formula for $B_{ij}$ above. Conjugate reflection $\mathcal J h(u)=\overline{h(9-u)}$ fixes every $p_j$. The complete quadratic form is invariant under this conjugate-linear isometry, so its Hermitian polarization is real between these packets. The same real symmetric $G$ therefore controls arbitrary complex coefficients:
+
+$$
+\left\|\sum_jx_jp_j\right\|_2^2=x^*Bx,\qquad
+\mathcal W_{\rho,5}\!\left(\sum_jx_jp_j\right)=x^*Gx
+\quad(x\in\mathbb C^7).
+$$
+
+For a lower bound, retain the positivity of the Gamma tail matrix instead of bounding its entries separately in absolute value. Let $F_J$ retain the complete constant term, all $133$ signed arithmetic terms, and the first $J=2048$ Gamma terms. Then $G=F_J+T_J$ with $T_J\succeq0$. The [seven-packet rational certificate and complete generator](https://github.com/the-omega-institute/trureturing-books/issues/3809) enclose the entries of $F_J$ by rational intervals rounded outwards in units of $10^{-9}$. Denote their midpoint matrix by $M_J$ and maximum absolute row radius by $\eta_J$. Then
+
+$$
+\begin{aligned}
+\eta_J&=\frac7{2\cdot10^9},\qquad
+G\succeq F_J\succeq M_J-\eta_J I,\\
+H_J&=M_J-\eta_J I-\frac9{100000}B.
+\end{aligned}
+$$
+
+Eliminate in the order $-2,-1,0,1,2,-3,3$. The first five exact rational LDL pivots exceed $87/100,1/1000,39/100000,3/4,7/100$, respectively. Write $S$ for the remaining two-dimensional Schur complement; the table gives strict bounds on $10^6S_{ab}$.
+
+| Entry | Lower bound | Upper bound |
+| --- | ---: | ---: |
+| $S_{11}$ | $12023$ | $12024$ |
+| $S_{12}$ | $29326$ | $29327$ |
+| $S_{22}$ | $871993$ | $871994$ |
+
+Since $12023\cdot871993>29327^2$, $S$ is positive definite, hence so is $H_J$. This proves a quotient strictly greater than $9/100000$ throughout the seven-packet space with complex coefficients. The primitive corrections at $25,625$ remain present. Trigonometric arguments are first reduced by whole periods and then enclosed by rational Taylor remainder bounds, without floating-point acceptance.
+
+For the upper bound, take the following fixed rational combination. Using two-sided tail bounds for the complete $G$, the certificate gives
+
+$$
+\begin{aligned}
+h&=\frac{21p_{-3}-52p_{-2}+895p_{-1}+1000p_0-48p_1+23p_2-p_3}{1000},\\
+\|h\|_2^2&=\frac{8560859}{3000000},\qquad
+\frac{90}{10^6}<\frac{\mathcal W_{\rho,5}(h)}{\|h\|_2^2}<\frac{94}{10^6}.
+\end{aligned}
+$$
+
+One common smoothed envelope also controls all complex coefficients uniformly. An exact rational LDL factorization of $B-I/100$ gives $B>I/100$, so the sum of absolute coefficients is less than $27\|h\|_2$. Use the clipping and convolution above with $t=10^{-12}$, replacing $b$ in every packet by the same $w$. For any normalized original combination, the error before renormalization is below $108t$, and its distance after renormalization satisfies $d<216t$. Since $|\omega_j|<5/2$, the sum of the two unit tests' derivative norms is below $81+81/(1-108t)<163$. Thus the complete energy error satisfies
+
+$$
+|\Delta\mathcal W_{\rho,5}|<(18\cdot163+1064)d
+ =3998d<3998\cdot216t<\frac1{10^6}.
+$$
+
+Every nonzero smoothed seven-packet combination therefore has normalized energy greater than $89/10^6$, while the displayed rational combination gives $f\in C_c^\infty((0,9);\mathbb C)$ with $\|f\|_2=1$ and $0<\mathcal W_{\rho,5}(f)<95/10^6<1/10000$. This excludes a coercivity margin of $1/10000$ for the entire length-nine test class while retaining strict positivity on this seven-dimensional candidate family. The finite-subspace lower bound still does not control directions outside it or prove nonnegativity for the entire length-nine test class.
+
+### Gamma Truncation and the Missing Complement Estimate {#sec-ou-appb-cm-complement}
+
+The seven-packet certificate bounds a finite subspace. How can the remaining directions be expressed as a precise operator problem while retaining the arithmetic signs? The following manual derivation (`ARGUED`) first identifies an obstruction: at any fixed truncation order, the Gamma tail is unbounded on the unit sphere of the seven-packet complement. The repair is to discard the positive tail from the whole quadratic form before eliminating blocks of the same truncated operator.
+
+Take $\mathcal H=L^2((0,9);\mathbb C)$, with the inner product conjugate linear in its first argument and functions extended by zero. Put $T_rf(u)=f(u+r)$ and retain all $133$ nonzero signed coefficients above, defining
+
+$$
+\begin{aligned}
+V&=\frac12\sum_{r<9}a_r(T_r+T_r^*),\qquad
+\alpha_j=j+\frac12,\\
+(K_\alpha f)(u)&=\int_0^9e^{-\alpha|u-v|}f(v)\,dv,\\
+s_J&=a_0+2\sum_{j=0}^{J-1}\alpha_j^{-1},\qquad
+L_J=s_JI-\sum_{j=0}^{J-1}K_{\alpha_j}+V.
+\end{aligned}
+$$
+
+Each $K_\alpha$ is a bounded self-adjoint integral operator. For $f\in H_0^1((0,9);\mathbb C)$, integrating the first $J$ terms of the positive Gamma kernel series gives
+
+$$
+\begin{aligned}
+\mathcal W_{\rho,5}(f)&=\langle f,L_Jf\rangle+\mathcal T_J(f),\\
+\mathcal T_J(f)&=\frac1{2\pi}\int_{\mathbb R}
+ |\widehat f(t)|^2\tau_J(t)\,dt\ge0,\\
+\tau_J(t)&=2\sum_{j=J}^{\infty}
+ \frac{t^2}{\alpha_j(\alpha_j^2+t^2)}.
+\end{aligned}
+$$
+
+Here the Fourier transform of $e^{-\alpha|u|}$ is $2\alpha/(\alpha^2+t^2)$. Each multiplier is nonnegative, permitting Tonelli's theorem, and the $H^1$ derivative bound makes the tail integral finite. $V$ retains the primitive corrections at $25,625$, without replacing shift coefficients by absolute values or adding the inertia term at $23$ twice.
+
+**No Uniform Small Tail on the Whole Complement.** Extend the definition of $p_j$ above to every integer index and put $\mathcal S=\operatorname{span}\{p_{-3},\ldots,p_3\}$. Since the period-nine Fourier coefficients of $b^2$ have indices only $0,\pm1,\pm2$, every $N\ge6$ satisfies $p_N\perp\mathcal S$ and $\|p_N\|_2=1$. For any integers $J,k\ge1$, take
+
+$$
+N=3\cdot2^kJ,\qquad
+\mathcal T_J(p_N)>\frac{23k}{48}.
+$$
+
+The proof retains the Fourier normalization: $\|b'\|_2^2=4\pi^2/243<1/6$ and $\omega_N=1/3+2\pi N/9>2N/3$. Plancherel's theorem and the second-moment bound place strictly more than $1-3/(2N^2)\ge23/24$ of the Fourier mass of $p_N$ in $|t-\omega_N|<\omega_N/2$. On this band, $J\le j<2^kJ$ implies $\alpha_j<N/3<|t|$, so that term contributes more than $1/\alpha_j$ to $\tau_J(t)$. Divide the indices into $k$ doubling blocks; each reciprocal sum exceeds $1/2$, proving the bound. In particular, $J=2048,N=49152$ gives tail energy greater than $23/16$. Thus the fixed seven-packet derivative tail bounds do not extend uniformly to its whole unit complement. This obstruction supplies no negative direction for the complete Weil form.
+
+**The Exact Schur Remainder of One Truncated Operator.** Let $Ux=\sum_{j=-3}^3x_jp_j$, so $U^*U=B$ and the orthogonal projection is $P=UB^{-1}U^*$. For $0\le\lambda\le9/100000$, take $J=2048$ and define
+
+$$
+A_{J,\lambda}=U^*L_JU-\lambda B=F_J-\lambda B.
+$$
+
+The rational lower certificate for the finite part $F_J$ above already proves $A_{J,\lambda}>0$; the complete $G$ is not needed here. Every $f\in H_0^1$ decomposes uniquely as $f=Ux+h$ with $h\perp\mathcal S$. Put $r_J(h)=U^*L_Jh$. Since $U^*h=0$, completing the square gives
+
+$$
+\begin{aligned}
+\langle f,(L_J-\lambda I)f\rangle
+&=(x+A_{J,\lambda}^{-1}r_J(h))^*
+ A_{J,\lambda}(x+A_{J,\lambda}^{-1}r_J(h))\\
+&\quad+\langle h,(L_J-\lambda I)h\rangle
+ -r_J(h)^*A_{J,\lambda}^{-1}r_J(h).
+\end{aligned}
+$$
+
+Consequently, $L_J\ge\lambda I$ is equivalent to proving, for every $h\in\mathcal S^\perp\cap H_0^1$,
+
+$$
+\langle h,(L_J-\lambda I)h\rangle
+ \ge r_J(h)^*A_{J,\lambda}^{-1}r_J(h).
+$$
+
+This is sufficient for the complete-form bound $\mathcal W_{\rho,5}(f)\ge\lambda\|f\|_2^2$, retaining signed shifts and cross-block readings. Necessity of the condition follows by choosing $x=-A_{J,\lambda}^{-1}r_J(h)$; boundedness and density extend the truncated-operator conclusion to $\mathcal H$. The readings in $r_J$ also come from seven explicit functions: $r_J(h)_j=\langle(I-P)L_Jp_j,h\rangle$. These functions consist of exponential-kernel integrals and finitely many shifts.
+
+Using the complete $G$ to increase only the finite block, while leaving the cross and complement blocks truncated, is invalid. An exact rational counterexample shows how it can falsely certify positivity:
+
+$$
+M=\begin{pmatrix}1&2\\2&3\end{pmatrix},\qquad
+T=\begin{pmatrix}1&1\\1&1\end{pmatrix}\succeq0.
+$$
+
+Adding only $T_{11}$ to $M$ gives a positive definite matrix with determinant $2$. The actual $M+T$ has determinant $-1$ and value $-1/2$ on $(-3/2,1)$. Discarding the whole positive tail is therefore a valid lower bound; selectively retaining its finite block is not. [Exact rational checks and derivation evidence](https://github.com/the-omega-institute/trureturing-books/issues/3829) support the constants and counterexample above; the continuous operator argument remains a manual derivation. The seven-packet certificate has not proved the displayed complement inequality, and positivity on the whole length-nine test class remains unresolved.
 
 ### A Suitable Target for Support Exhaustion
 
