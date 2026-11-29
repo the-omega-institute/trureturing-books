@@ -443,6 +443,27 @@ $$
 Sweep integer $x,y$ in $[-1180,1180]$. For each pair, intersect the four intervals in $u$ given by $C(V)\le17434$. Keep the integer points in the odd squared-norm range above that satisfy $40C(V)\le D$. The only survivors are $(518,146,1051)$ and $(517,144,1052)$, with largest errors $17428/17428025$ and $1162/1162275$, respectively. Each point enters the feasible set at equality with its error, giving the two intervals in the table. [Strict endpoint, exhaustive enumeration and unique ordered pair](https://github.com/the-omega-institute/trureturing-books/pull/3607#issuecomment-7254786112)
 :::
 
+::: {.example #ex-ch08-ninth-order-reverse-product title="Minimum shared denominator for the ninth-order reverse-product tolerance"}
+**Written derivation and exhaustive integer calculation.** Use the midpoint $P=(11,18,12,6)/25$ from [@ex-ch07-midpoint-drift-audit]. Set $N=9$ in the finite remainder formula of [@ex-ch08-quaternion-truncation-denominator]. Since $\sigma^{10}=-(7/18)^5$, the largest absolute coordinate of the remainder is the scalar coordinate, $\epsilon_9=16807/1312200$. Choose two distinct rational unit quaternions $z,w$ with $zw=P^2$ and require the largest coordinate error of each factor from $P$ to be strictly less than $\tau=1399/112350$. Use the ninth-order truncation error to constrain the reverse product by $\|wz-P^2\|_\infty\le\epsilon_9$.
+
+The least shared denominator meeting both error conditions is $139525$. Exactly one ordered pair attains it.
+
+$$
+\begin{aligned}
+z&=(63102,98721,67986,33428)/139525,\\
+w&=(59658,100239,67986,35188)/139525.
+\end{aligned}
+$$
+
+The two factor errors are $1737/139525$ and $1733/139525$, in product order. The signed coordinates of $wz-P^2$ have numerators $(0,-239310720,246010512,206405496)$ over $139525^2$. Its largest absolute coordinate is $246010512/19467225625<\epsilon_9$.
+
+Put $X=25P=(11,b)$ with $b=(18,12,6)$. As in [@ex-ch08-quaternion-truncation-denominator], write the relative quaternion in lowest terms as $R=\bar Pz=(D-s,V)/D$. Then $z=PR$, $w=\bar RP$, and the least shared denominator is $25D$. Distinct factors imply $s\ge1$. The displayed pair supplies the cap $D\le5581$. The bound $2s/D=\|z-P\|_2^2<4\tau^2$ gives $s=1$ and $3225\le D\le5581$.
+
+For each $D$, enumerate all signed integer vectors $V=(x,y,u)$ with $x^2+y^2+u^2=2D-1$. With $C(V)$ the maximum factor error numerator from the earlier example, the strict factor tolerance is equivalent to $4494C(V)<1399D$. Set $c=(D-1)b+b\times V$. The vector parts of the two factor numerators are $c+11V$ and $c-11V$. The reverse difference $wz-zw$ has scalar part zero and vector numerator $44(c\times V)$ over $(25D)^2$.
+
+For $D<5581$, the $10299$ ordered pairs that satisfy the strict factor tolerance have minimum reverse error $17165632/1279278375>\epsilon_9$. At $D=5581$, $54$ ordered pairs satisfy the factor tolerance, and only $V=(-69,0,-80)$ also satisfies the reverse tolerance.
+:::
+
 ## 8.3 Purely Rational Machin Tangent Chain and $\pi$-Free Alternating Brackets {#sec-ch08-machin-brackets}
 
 What if an external comparison or classical benchmark demands rational approximations to the radian constant $\pi$ at an arbitrary observer precision $\varepsilon_{\mathrm{self}}$? One still never needs to postulate a completed transcendental real number $\pi$. Rewriting homogeneous circle multiplication from [Chapter 2](ch02-homogeneous-projective-line.md) in affine tangent coordinates turns Machin's classical formula into a four-step finite rational chain and a strictly nested $\pi$-free rational bracket.
