@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "83a9b7d1a7fa6d503879bab66d2510a635938ff9",
-  "pinned_at": "2026-11-29T17:57:14Z",
+  "commit": "120d4e86c0093edf4d4b2aa7bddc730183d80e31",
+  "pinned_at": "2026-11-29T19:10:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14290,6 +14290,19 @@
       "statement_id": "sha256:faf11db2288be0568f9805ed9313220e74ecf8605e52d1a477a7a426cc167a47",
       "line": 464,
       "signature": "theorem synthesis_weighted_gram_lower (N : ℕ) (c : EuclideanSpace ℂ (Fin N)) : (∑ i : Fin N, ‖c i / ((i.val + 1 : ℕ) : ℂ)‖ ^ 2) ≤ (3 + Real.sqrt 2) ^ 2 * (harmonic N : ℝ) ^ 2 * ‖synthesis N c‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Hilbert/NymanGramTailPhase.actual_gram_tail_bound": {
+      "module": "D5/S3/Observer/Hilbert/NymanGramTailPhase",
+      "name": "D5.S3.Observer.Hilbert.NymanGramTailPhase.actual_gram_tail_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:040ea95d9d3852f62d5b30db0ae17c68a0fa0fadcc09f5192c4d88220adbe097",
+      "line": 413,
+      "signature": "theorem actual_gram_tail_bound (M k l : ℕ) (hM : 0 < M) (hk : 0 < k) (hl : 0 < l) : |omittedGram M k l - (phaseEstimate M k l).1| ≤ (phaseEstimate M k l).2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

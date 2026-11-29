@@ -430,7 +430,7 @@ E_M&=\max_{0\le m\le p}\left|\sum_{r=1}^m(S_r-D_M)\right|,&
 \end{aligned}
 $$
 
-对每个整数 $M\ge1$，[遗漏 Gram 尾项的书面证明](https://github.com/the-omega-institute/trureturing/issues/36029#issuecomment-7259897710) 给出
+对每个整数 $M\ge1$，[遗漏 Gram 尾项定理](lean:D5/S3/Observer/Hilbert/NymanGramTailPhase.actual_gram_tail_bound) 给出
 
 $$
 \left|(R_M)_{kl}-(\widehat R_M)_{kl}\right|

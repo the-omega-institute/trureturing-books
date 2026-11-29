@@ -430,7 +430,7 @@ E_M&=\max_{0\le m\le p}\left|\sum_{r=1}^m(S_r-D_M)\right|,&
 \end{aligned}
 $$
 
-For every integer $M\ge1$, the [written proof of the omitted Gram tail bound](https://github.com/the-omega-institute/trureturing/issues/36029#issuecomment-7259897710) gives
+For every integer $M\ge1$, the [omitted Gram tail theorem](lean:D5/S3/Observer/Hilbert/NymanGramTailPhase.actual_gram_tail_bound) gives
 
 $$
 \left|(R_M)_{kl}-(\widehat R_M)_{kl}\right|
