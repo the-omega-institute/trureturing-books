@@ -36,6 +36,20 @@ For any natural or signed integer coordinate pair $(p, q)$, define its squared n
 3. **Nonzero condition**: call a signed integer pair $(p, q)$ nonzero (written $\operatorname{Nonzero}(p, q)$) when $p \neq 0 \lor q \neq 0$. The space of coprime homogeneous integer pairs modulo $(p, q) \sim (-p, -q)$ is written $\mathbb{QP}^1$, with point $[p : q]$.
 :::
 
+**An error plateau for two readings with a common denominator (hand derivation)**
+
+At state horizon $M=5$, compare the fidelities of $[3:4]$ and $[4:5]$ against $[0:1]$ and $[1:1]$. Give the report its own cap $N$ and require its two readings to have the form $(a/d,b/d)$ with $1\le d\le N$. A single closed error radius must cover all four absolute errors. The homogeneous dot products give centers $(16/25,25/41)$ for the first reading and $(49/50,81/82)$ for the second. At $N=40$, the report $(25/40,39/40)$ has maximum error $5/328$.
+
+A strict decrease in error requires the first reading to lie in the open interval $(5123/8200,5/8)$. The integer $5d-8a$ must therefore satisfy
+
+$$
+0<5d-8a<\frac{2d}{1025}.
+$$
+
+For $d\le517$, the only possible integer is $1$, which requires $d>1025/2$ and $d\equiv5\pmod{8}$. The first such denominator is $517$, forcing the first reading to be $323/517$. Taking $505/517$ as the second reading gives maximum error $197/12925$, the distance from the first reading to $16/25$.
+
+The least shared error radius therefore stays at $5/328$ for $40\le N\le516$ and drops to $197/12925$ at $N=517$. At the fixed error radius $197/12925$, cap $516$ distinguishes the states and cap $517$ permits a shared report.
+
 **Interval contact and shared readings (NUM)**
 
 Suppose the slopes and allowed readings are reduced fractions in $[0,1]$ with denominator at most $M$. With $[0:1]$ as the reference, an error radius $E$ permits slope $t$ to yield a reading in the closed interval $[\kappa(t)-E,\kappa(t)+E]$. At $M=2$, slopes $0$ and $1/2$ have fidelities $1$ and $4/5$. At radius $1/10$ the intervals touch at $9/10$. The allowed readings are $0$, $1/2$, and $1$. At radius $1/5$ the reading $1$ fits both slopes for the first time. [Observer rational precision contract](ch01-axiom-omega-and-cic.md#def-ch01-observer-precision)
