@@ -1,6 +1,6 @@
 # CM 格 Schur 证书与逆界
 
-[七波包正交补的障碍](appendix-b-cm-localization.md#sec-ou-appb-cm-complement)要求保留能量与残差耦合的方向关系。本页从同一截断算子 $L=L_{2048}=sI+V-K$ 出发，先用格均值分离无限维余项，再比较标量、仿射和二阶逆界；最后用 Gram 型控制连续投影误差，先认证两个方向，再覆盖整个粗格空间。全部连续论证仍为手工推导（`ARGUED`）。
+[七波包正交补的障碍](appendix-b-cm-localization.md#sec-ou-appb-cm-complement)要求保留能量与残差耦合的方向关系。本页从同一截断算子 $L=L_{2048}=sI+V-K$ 出发，先用格均值分离无限维余项；固定截断在更长支撑上失效时，再用完整 Gamma 型的显式边界残差建立 Schur 归约。仿射和二阶逆界及 Gram 型则控制长度九的连续投影误差，先认证两个方向，再覆盖整个粗格空间。全部连续论证仍为手工推导（`ARGUED`）。
 
 ## 格均值归约与标量逆界
 
@@ -77,7 +77,7 @@ $$
 
 平移项来自两格的交长，核项来自两格上的精确二重积分。$E$ 的第一项也由有限积分确定：$Ve_k$ 是带符号的平移指示函数，$K_\alpha e_k$ 在格外为指数差，在格内为 $[2-e^{-\alpha(u-k\Delta)}-e^{-\alpha((k+1)\Delta-u)}]/(\alpha\sqrt\Delta)$。因此相交长度与指数积分足以组装 $M,E$，无需把残差换成独立的最坏方向常数。
 
-全部分块运算在 $L^2$ 上对有界算子 $L$ 进行；阶梯函数自身不必具有有限的完整 Gamma 尾能量。写 $p=\sum_kx_ke_k$、$f=p+h$、$P_Nh=0$。补空间下界给出
+这里的分块只使用 $L^2$ 上的有界截断算子 $L$；同一批阶梯函数对完整 Gamma 算子的定义域性质见下文。写 $p=\sum_kx_ke_k$、$f=p+h$、$P_Nh=0$。补空间下界给出
 
 $$
 \langle f,Lf\rangle\ge
@@ -193,6 +193,254 @@ $$
 第二行沿用第一行的任意有限维 $F$，并使用 $s_J\le s_{65536}$。对任意有限格均值投影 $P_N$，还可要求见证属于 $C_c^\infty((0,10);\mathbb C)$ 且 $P_Nh=0$：先在 $L^2$ 中光滑逼近，再在每格减去一个积分为 $1$ 的固定内部光滑凸起乘以该格的积分误差。修正范数趋零，严格负界由有界性保持。
 
 因此，单纯细化有限格划分不能恢复这些截断的正补空间界；在长度十上沿这条路线继续，必须保留更多 Gamma 能量或改变归约。完整 Weil 型仍包含舍去的整个正 Gamma 尾，本见证没有给出它的负测试，也没有解决一般 Hecke、Dedekind、Artin GRH 或零点单重性。
+
+## 完整 Gamma 型的边界残差与 Schur 归约 {#sec-ou-appb-cm-complete-schur}
+
+保留完整 Gamma 能量可以恢复补空间正性，但它也改变有限块与耦合块。下面的手工推导（`ARGUED`）同时保留这三个块，给出阶梯函数的完整算子像及有限截尾的方向误差界。
+
+在 $\mathcal H_R=L^2((0,R);\mathbb C)$ 上以零延拓定义 $K_\alpha$，令
+
+$$
+\begin{aligned}
+\mathcal G_J&=\sum_{j=0}^{J-1}(2\alpha_j^{-1}I-K_{\alpha_j}),
+ \qquad\alpha_j=j+\tfrac12,\\
+\mathfrak g(f)&=\sup_J\langle f,\mathcal G_Jf\rangle,
+ \qquad\mathcal Q=\{f\in\mathcal H_R:\mathfrak g(f)<\infty\},\\
+\mathfrak w(f)&=a_0\|f\|_2^2+\langle f,Vf\rangle+\mathfrak g(f),
+ \qquad\mathcal L=a_0I+V+\mathcal G.
+\end{aligned}
+$$
+
+各个 $2\alpha^{-1}I-K_\alpha$ 非负，故 $\mathfrak g$ 是递增连续二次型的上确界，是闭型；紧支撑光滑函数属于其定义域，因而定义域稠密。$\mathcal G$ 是相应的非负自伴算子。固定有限 $R$ 时，$V$ 只有有限个有号平移项且有界，故 $\mathfrak w$ 仍为下半有界闭型，并在光滑测试上等于完整 Weil 型。
+
+**阶梯函数的对数边界像。** 取 $\Delta=R/N$、$t_m=m\Delta$。若 $p$ 在第 $k$ 格取值 $z_k$，其零延拓的跳跃为 $d_0=z_0$、$d_m=z_m-z_{m-1}$（$1\le m<N$）、$d_N=-z_{N-1}$。则几乎处处有
+
+$$
+\begin{aligned}
+H(v)&=\sum_{j=0}^\infty\frac{e^{-\alpha_jv}}{\alpha_j}
+ =\log\coth(v/4)\quad(v>0),\\
+\Phi(t)&=\operatorname{sgn}(t)H(|t|),\\
+(\mathcal Gp)(u)&=\sum_{m=0}^Nd_m\Phi(u-t_m),\qquad 0<u<R.
+\end{aligned}
+$$
+
+在边界点可任意指定函数值。对单格指标函数 $\mathbf1_{(a,b)}$，直接积分给出：格内的 $(2\alpha^{-1}I-K_\alpha)\mathbf1_{(a,b)}$ 为 $(e^{-\alpha(u-a)}+e^{-\alpha(b-u)})/\alpha$，格外为两个带符号指数之差。相邻格相加后，内部边界只留下跳跃 $d_m$。半整数指数级数由 $2\operatorname{arctanh}(e^{-v/2})$ 求和得到 $H$。由于 $H(v)=\log(4/v)+O(v^2)$（$v\downarrow0$）且在无穷远指数衰减，$\Phi\in L^2(\mathbb R)$。支配收敛于是给出 $\mathcal G_Jp\to\sum_md_m\Phi(\cdot-t_m)$ 于 $L^2$。特别地 $\mathfrak g(p)<\infty$；对 $\mathcal Q$ 中任意向量极化并取极限，极限向量代表 $\mathfrak g(p,\cdot)$，所以每个这样的 $p$ 都属于 $\operatorname{Dom}\mathcal G$。
+
+**完整补空间与精确最小值。** 令 $P_N$ 投影到这些格常数，$Q_N=I-P_N$。Robin 变分式逐项给出
+
+$$
+\begin{aligned}
+\tau_0(c)&=\sum_{j=0}^\infty\frac{2c^2}{\alpha_j(\alpha_j^2+c^2)},
+ \qquad c=\pi/\Delta,\\
+\mathfrak w(h)&\ge\delta_N\|h\|_2^2
+ \quad(h\in Q_N\mathcal H_R\cap\mathcal Q),\\
+\delta_N&=a_0+\tau_0(\pi/\Delta)-\nu,\qquad\|V\|\le\nu.
+\end{aligned}
+$$
+
+证明只需把此前的 $\langle h,K_\alpha h\rangle\le2\alpha\|h\|_2^2/(\alpha^2+c^2)$ 从 $2\alpha^{-1}\|h\|_2^2$ 中减去，再单调求和；零格均值没有被当作傅里叶截断。[完整尾的有理常数核对](https://github.com/the-omega-institute/trureturing-books/issues/4024)在 $R=10$、$N=524288$ 给出 $a_0>-103/50$、$\tau_0(\pi/\Delta)>559/20$、$\nu<1269/50$，故可取严格的补空间下界 $51/100>1/2$。该输入仍只约束补空间。
+
+现在只假设 $\delta_N>0$。写 $\iota_Nx=\sum_kx_k\mathbf1_{(t_k,t_{k+1})}/\sqrt\Delta$，并令 $D_\infty$ 是 $\mathfrak w$ 限制到 $Q_N\mathcal H_R\cap\mathcal Q$ 后对应的自伴算子。阶梯函数的定义域结论保证 $P_N$ 保持 $\mathcal Q$；限制型闭且稠密，且 $D_\infty\succeq\delta_NI$。定义
+
+$$
+\begin{aligned}
+M_\infty&=\iota_N^*\mathcal L\iota_N,
+ &B_\infty&=Q_N\mathcal L\iota_N,\\
+S_\infty&=M_\infty-B_\infty^*D_\infty^{-1}B_\infty,\\
+\mathfrak w(\iota_Nx+h)
+ &=x^*S_\infty x
+ +\bigl\|D_\infty^{1/2}(h+D_\infty^{-1}B_\infty x)\bigr\|_2^2.
+\end{aligned}
+$$
+
+最后一式对全部 $h\in Q_N\mathcal H_R\cap\mathcal Q$ 成立，因为 $D_\infty^{-1}B_\infty x\in\operatorname{Dom}D_\infty$。取 $h=-D_\infty^{-1}B_\infty x$ 达到最小值。因此完整闭型非负恰好等价于有限矩阵 $S_\infty\succeq0$；这一步没有把无界算子当成有界矩阵，也没有假设其补块有有限上界。
+
+**全部耦合列共用一个奇点模板。** 在 $R=10$、$N=256$、$\Delta=5/128$ 上，可以保留每个对数奇点，只近似同一个光滑余项。这给出整个残差 Gram 的统一误差预算，不要求这个分割已有正补空间界。以下仍是手工推导（`ARGUED`）。令
+
+$$
+\begin{aligned}
+r(v)&=H(v)-\log(4/v)\quad(v>0),\qquad r(0)=0,\\
+r(v)&=\sum_{n=1}^\infty\left[
+ \log\left(1+\frac{v^2}{[2\pi(2n-1)]^2}\right)
+ -\log\left(1+\frac{v^2}{(4\pi n)^2}\right)\right],\\
+|r^{(16)}(v)|&\le\frac{2\cdot15!\,\zeta(16)}{(2\pi)^{16}}
+ \qquad(v\in\mathbb R).
+\end{aligned}
+$$
+
+第二式来自 $\cosh(v/4)$ 与 $\sinh(v/4)/(v/4)$ 的 Euler 乘积，也给出 $r$ 的光滑偶延拓。对 $\log(1+v^2/a^2)$ 求 $16$ 阶导数，其绝对值至多 $2\cdot15!/a^{16}$，因为实轴到两个根 $\pm ia$ 的距离均不小于 $a$。对奇数和偶数两组根求和即得第三式，级数可逐项求导。
+
+把 $[0,10]$ 分成十个单位区间。在区间 $[\ell,\ell+1]$ 的节点 $v_{\ell j}=\ell+j/15$（$0\le j\le15$），取分母为 $10^{32}$ 的有理数 $q_{\ell j}$，使 $|q_{\ell j}-r(v_{\ell j})|<10^{-30}$，并令 $P_\ell$ 为这些数的 $15$ 次以内插值多项式。[有理节点数据与完整程序](https://github.com/the-omega-institute/trureturing-books/issues/4061)核对全部 $160$ 个节点条目，其中相邻区间共用端点，共有 $151$ 个不同节点。节点包络用指数 Taylor 余项与对数的反双曲正切级数；$v=0$ 直接用 $r(0)=0$，不在奇点采样。
+
+单位区间内插值余项的节点距离乘积至多 $1$。各 Lagrange 基函数的绝对值之和至多 $30^{15}/15!$：第 $j$ 个分母的绝对值为 $j!(15-j)!/15^{15}$，分子每个因子的绝对值至多 $1$。用 $\pi>3$、$\zeta(16)<2$ 得到
+
+$$
+\begin{aligned}
+\sup_{\ell\le v\le\ell+1}|r(v)-P_\ell(v)|
+ &\le\frac4{16\cdot6^{16}}+\frac{30^{15}}{15!\,10^{30}}
+ <\varepsilon,\qquad\varepsilon=10^{-13},\\
+\widehat\Phi(t)&=\operatorname{sgn}(t)
+ \left[\log\frac4{|t|}+P_\ell(|t|)\right]
+ \quad(\ell\le|t|\le\ell+1,\ t\ne0).
+\end{aligned}
+$$
+
+奇点值仍可任意指定；对 $0<|t|\le10$，核误差严格小于 $\varepsilon$。这里保留的是完整 Gamma 核的解析奇点，没有丢弃高频尾。
+
+令 $\nabla_Nx=(x_0,x_1-x_0,\ldots,x_{N-1}-x_{N-2},-x_{N-1})$，$\Gamma_N=\nabla_N/\sqrt\Delta$。定义 $\mathcal Fz=\sum_{m=0}^Nz_m\Phi(\cdot-t_m)$，以 $\widehat\Phi$ 替换核得到 $\widehat{\mathcal F}$，并置
+
+$$
+\begin{aligned}
+\mathcal G\iota_N&=\mathcal F\Gamma_N,\\
+\widehat B&=Q_N\left[(a_0I+V)\iota_N
+                         +\widehat{\mathcal F}\Gamma_N\right],\\
+\|B_\infty-\widehat B\|^2
+ &\le\frac{4R(N+1)}\Delta\varepsilon^2
+ =263168\varepsilon^2<(514\varepsilon)^2.
+\end{aligned}
+$$
+
+这是逐列 $L^2$ 误差的 Hilbert–Schmidt 界，再用 $\|\nabla_N\|\le2$ 和 $Q_N$ 的压缩性得到的算子界。它同时控制全部列及其任意复系数组合。
+
+Gram 误差还需要耦合本身的范数。对 $0<v\le1$ 有 $H(v)\le\log(5/v)$；对 $v\ge1$，由几何级数和 $e>2$ 得 $H(v)<4e^{-v/2}$。用 $\log5<2$ 积分可得 $\|\Phi\|_{L^2(\mathbb R)}^2<2(10+8)=36$。因此
+
+$$
+\begin{aligned}
+\|\mathcal G\iota_N\|^2
+ &<\frac{4(N+1)\cdot36}\Delta<1000^2,\\
+\|B_\infty\|&\le|a_0|+\|V\|+\|\mathcal G\iota_N\|<1030,\\
+E_\infty&=B_\infty^*B_\infty,\qquad
+ \widehat E=\widehat B^*\widehat B,\\
+\|E_\infty-\widehat E\|
+ &<(2060+514\varepsilon)514\varepsilon<\frac1{5000000}.
+\end{aligned}
+$$
+
+这里使用既有长度十界 $|a_0|<3$、$\|V\|<1269/50<26$。$V$ 在 $\widehat B$ 中保持原样，故全部 $322$ 个有号算术项、$25,625,15625$ 处的本原修正及其与 Gamma 核的交叉项均保留；绝对值只用于范数预算。
+
+这把精度任务分成两个明确步骤：共享核模板已控制解析近似误差；还须把含精确对数与有理分段多项式的 $\widehat E$ 积分并包络。若有理矩阵 $E_{\rm rat}$ 满足 $\|E_{\rm rat}-\widehat E\|\le1/20000$，三角不等式就给出 $\|E_{\rm rat}-E_\infty\|<1/10000$。尚未计算这样的全矩阵，也未在 $256$ 格上取得正补空间界；这里没有证明长度十 Schur 正性，也不假设 RH 或 Dirichlet GRH。
+
+**截尾只用来包络耦合。** 完整的边界核可以直接积分，也可用有限指数和包络。对整数 $J\ge1$，令 $b=J-1/2$、$(\nabla_Nx)_0=x_0$、$(\nabla_Nx)_m=x_m-x_{m-1}$（$1\le m<N$）、$(\nabla_Nx)_N=-x_{N-1}$。则
+
+$$
+\begin{aligned}
+\kappa_{J,\Delta}&=\frac{4\log2}{b}+\frac4{b^2\Delta},\\
+\| (\mathcal G-\mathcal G_J)\iota_Nx\|_2^2
+ &\le\frac{\kappa_{J,\Delta}}\Delta\|\nabla_Nx\|_2^2,\\
+\|B_\infty-B_J\|^2
+ &\le\frac{16\log2}{b\Delta}+\frac{16}{(b\Delta)^2},
+ \qquad B_J=Q_N(a_0I+V+\mathcal G_J)\iota_N.
+\end{aligned}
+$$
+
+为核对常数，定义 $E_1(s)=\int_1^\infty e^{-sv}\,dv/v$。递减函数的积分比较给出 $0\le H(v)-\sum_{j<J}e^{-\alpha_jv}/\alpha_j\le E_1(bv)$。置 $g(u)=E_1(b|u|)$，则 $\|g\|_1=2/b$、$\|g\|_2^2=4\log2/b$；第二个恒等式来自分部积分 $\int_0^\infty E_1(s)^2ds=2\int_0^\infty e^{-s}E_1(s)ds=2\log2$。各平移残差的 Gram 元绝对值由 $(g*g)((m-n)\Delta)$ 控制。$g*g$ 偶对称且递减于正半轴，这可由把 $g$ 分层表示为中心区间指标函数来证明。因此每行之和不超过 $\|g\|_2^2+\|g\|_1^2/\Delta=\kappa_{J,\Delta}$。Schur 行和界及 $\|\nabla_Nx\|_2\le2\|x\|_2$ 证明所列估计。例如 $b\Delta\ge1024$ 时，用 $\log2<7/10$ 即得 $\|B_\infty-B_J\|<21/200$，不需求采样特征值。
+
+这还给出完全有限的充分条件。置 $M_J=\iota_N^*(a_0I+V+\mathcal G_J)\iota_N$。完整尾在有限块上非负，而上式控制耦合误差；对任意 $\theta>0$，
+
+$$
+M_J-\delta_N^{-1}\left[(1+\theta)B_J^*B_J
+ +(1+\theta^{-1})\frac{\kappa_{J,\Delta}}\Delta
+                 \nabla_N^*\nabla_N\right]\succeq0
+\quad\Longrightarrow\quad S_\infty\succeq0.
+$$
+
+这是由 $D_\infty^{-1}\preceq\delta_N^{-1}I$ 与向量版 Young 不等式得到的方向矩阵界；补空间始终使用完整型，不能换成已知有负方向的截断补块。$V$ 在全部矩阵中保留原符号，在长度十上包括全部 $322$ 项和 $25,625,15625$ 处的本原修正。尚未证明这里的有限矩阵非负，故长度十的全测试类正性仍未解决。它与下文长度九的证书、经典 RH 与 Dirichlet GRH 的现有证明，以及一般 Hecke、Dedekind、Artin GRH、单重性和独立人类证明的开放边界分别对待。[推导与精确常数核对](https://github.com/the-omega-institute/trureturing-books/issues/4034)
+
+### 完整边界核的有限积分 {#sec-ou-appb-cm-complete-integrals}
+
+计算完整 Schur 约化的有限矩阵时，先积掉边界对数奇点，再给剩余光滑积分加有理误差界，可以保留完整 Gamma 能量。以下仍是手工推导（`ARGUED`）；有限算术核对只负责所列区间，不代替连续证明。
+
+先定义原函数 $A$，并记 $C=\iota_N^*\mathcal G\iota_N$。直接积分边界像得到
+
+$$
+\begin{aligned}
+A(v)&=\int_0^v H(s)\,ds
+ =\frac{\pi^2}{2}-\sum_{j=0}^\infty
+       \frac{e^{-(j+1/2)v}}{(j+1/2)^2}\quad(v>0),\qquad A(0)=0,\\
+C_{kk}&=\frac{2A(\Delta)}{\Delta},\\
+C_{kl}&=\frac{A((d+1)\Delta)-2A(d\Delta)+A((d-1)\Delta)}{\Delta}
+ \quad(d=|k-l|\ge1).
+\end{aligned}
+$$
+
+这里用了 $\sum_{j\ge0}(j+1/2)^{-2}=\pi^2/2$。$A$ 递增且凹，故非对角元为负；它们不是可任意取绝对值的误差项。对 $v>0$，截取 $J$ 项后，未求和的指数级数满足
+
+$$
+0\le\sum_{j=J}^\infty\frac{e^{-(j+1/2)v}}{(j+1/2)^2}
+\le\frac{e^{-(J+1/2)v}}{(J+1/2)^2(1-e^{-v})}.
+$$
+
+因此只需有限指数、$\pi$ 的有理包络和一次几何余项；这里截断的是原函数的求值级数，$C$ 仍然属于完整算子。
+
+**耦合 Gram 的积分分解。** 令 $\mathcal Fz=\sum_{m=0}^Nz_m\Phi(\cdot-t_m)$、$\Gamma_N=\nabla_N/\sqrt\Delta$，并置 $T=(a_0I+V)\iota_N$。则
+
+$$
+\begin{aligned}
+\mathsf K_{mn}&=\int_0^R\Phi(u-t_m)\Phi(u-t_n)\,du,
+ \qquad\mathsf K=\mathcal F^*\mathcal F,\\
+\mathcal L\iota_N&=T+\mathcal F\Gamma_N,\\
+Y&=T^*T+T^*\mathcal F\Gamma_N
+       +\Gamma_N^*\mathcal F^*T+\Gamma_N^*\mathsf K\Gamma_N,\\
+E_\infty=B_\infty^*B_\infty&=Y-M_\infty^*M_\infty.
+\end{aligned}
+$$
+
+$T$ 的各列是有限有号阶梯函数，故 $T^*T$ 只需区间交长。由于 $A(|u-t_m|)$ 的导数为 $\Phi(u-t_m)$，$T^*\mathcal F$ 只需在这些阶梯区间的端点取 $A$ 的差。因而唯一新增的积分类型就是 $\mathsf K_{mn}$。这个恒等式只要求格指标函数属于 $\operatorname{Dom}\mathcal L$，不要求它们属于 $\operatorname{Dom}\mathcal L^2$。长度十的 $V$ 在 $T$、交叉项与 $M_\infty$ 中始终保留全部 $322$ 项及三处本原修正。
+
+**先控制奇点，再作有限积分。** 对 $x>0$ 有
+
+$$
+\begin{aligned}
+0\le H(x)-\log(4/x)&\le\frac{x^2}{48},\\
+|H'(x)|&\le\frac1x,\qquad
+0<H''(x)\le\frac1{x^2}+\frac18.
+\end{aligned}
+$$
+
+第一行由 $1/z\le\coth z\le1/z+z/3$ 得到：令 $b(z)=(1+z^2/3)\sinh z-z\cosh z$，则 $b(0)=0$、$b'(z)=z(z\cosh z-\sinh z)/3\ge0$，再用 $\log(1+y)\le y$。其余界来自 $H'=-1/[2\sinh(x/2)]$、$\sinh y\ge y$ 及 $\cosh y\le1+\sinh^2y/2$。
+
+取 $0<\varepsilon<4$、$L_\varepsilon=\log(4/\varepsilon)$。把奇点单侧邻域的首项解析积分，可得
+
+$$
+\begin{aligned}
+0\le\int_0^\varepsilon H(x)\,dx
+ -\varepsilon(L_\varepsilon+1)&\le\frac{\varepsilon^3}{144},\\
+0\le\int_0^\varepsilon H(x)^2\,dx
+ -\varepsilon(L_\varepsilon^2+2L_\varepsilon+2)
+ &\le\frac{\varepsilon^3}{72}
+       \left(L_\varepsilon+\frac13\right)
+       +\frac{\varepsilon^5}{11520}.
+\end{aligned}
+$$
+
+这处理了 $m=n$ 的端点。若两个奇点相距 $D>2\varepsilon$，在任一奇点的邻域，另一因子的绝对值位于 $[H(D+\varepsilon),H(D-\varepsilon)]$；乘以上式的 $H$ 积分包络，并恢复该单侧区间上的符号，即得交叉积分包络。
+
+余下每个闭区间均避开奇点。设其长度为 $\ell$，到两奇点的最小距离为 $a,b>0$，并令 $U_a=\log(1+4/a)$、$U_b=\log(1+4/b)$。乘积的二阶导数绝对值至多
+
+$$
+\mathcal B=(a^{-2}+1/8)U_b+\frac2{ab}+U_a(b^{-2}+1/8).
+$$
+
+于是中点积分的误差至多 $\ell^3\mathcal B/24$。$H(x)\le\log(1+4/x)$ 来自 $e^{x/2}-1\ge x/2$。所有中点值、误差与奇点积分均可用指数 Taylor 余项和对数的反双曲正切级数作有理包络。先缩小奇点邻域，再细分其余紧区间并提高求值精度，就能把每个积分区间压到任意预定正有理宽度。
+
+**长度十的可复算实例。** 取 $N=256$、$\Delta=5/128$。对原函数取 $J=2048$，有理程序包络了 $C$ 的全部 $256$ 条 Toeplitz 系数，每个宽度小于 $10^{-28}$，并另行重算有号算术项。对边界 Gram 取 $\varepsilon=2^{-20}$，所列每个积分的内部接受宽度小于 $10^{-5}$；以下用稍宽的有理端点呈现。
+
+| 边界指标 $(m,n)$ | $\mathsf K_{mn}$ 的严格区间 |
+| --- | --- |
+| $(0,0)$ | $(8.41420,\ 8.41423)$ |
+| $(0,1)$ | $(6.49947,\ 6.49950)$ |
+| $(0,128)$ | $(-1.59155,\ -1.59153)$ |
+| $(128,128)$ | $(16.77476,\ 16.77478)$ |
+
+逐项积分精度还不是残差矩阵精度。若只让 $\mathsf K$ 的每个元有绝对误差至多 $\eta$，则
+
+$$
+\|\Gamma_N^*(\widehat{\mathsf K}-\mathsf K)\Gamma_N\|
+\le\frac{4(N+1)}{\Delta}\eta
+=\frac{131584}{5}\eta\qquad(N=256,\ R=10).
+$$
+
+证明是 $\|\nabla_N\|\le2$ 与矩阵行和界。因此 $10^{-5}$ 的逐元误差只能给出该项的 $0.263168$ 算子误差上界；$T$、$A$ 与 $M_\infty$ 的误差还须另计。这里没有装配整个 $E_\infty$，也没有把在 $N=524288$ 成立的补空间正界移用于 $N=256$。这些积分给出可验证的有限输入，尚未证明长度十的完整 Schur 矩阵非负。[完整有理程序、区间与误差推导](https://github.com/the-omega-institute/trureturing-books/issues/4044)
 
 ## 仿射逆界与未解析残差
 

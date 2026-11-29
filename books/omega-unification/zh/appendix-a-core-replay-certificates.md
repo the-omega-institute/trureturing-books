@@ -875,6 +875,14 @@ $$
 $$
 两个查询读数均为零。在全零记录上，两次查询的策略无法将该核与 $6I$ 区分。
 
+**二值探针的作用量条件。** 设固定背景下的欧氏源积分有一个有限维复高斯辅助扇区，保留场 $x$ 与待消去场 $y$ 的正定联合二次核为
+$$
+\begin{pmatrix}A+\operatorname{diag}u&B\\ B^*&C\end{pmatrix}.
+$$
+源项取 $-2\operatorname{Re}(x^*j)$，其中 $j=j_s e_s+j_t e_t$。先积分其余场，并把所得二次修正计入这些矩阵块。设剩下的乘因子有限、非零，且与 $x,y,j$ 无关。非端口的固定坐标必须允许各自平方范数的独立形变，覆盖全部 $u_i\in\{0,\lambda\}$ 设置，并保持 $u_s=u_t=0$。先配 $y$ 的平方得 $K=A-BC^{-1}B^*\succ0$，再配 $x$ 的平方得 $\log[Z_u(j)/Z_u(0)]=j^*(K+\operatorname{diag}u)^{-1}j$。若另有直接混合接触项，扣除后混合源系数就是所需二值移位的逆元。Schur 极小值和有限维高斯积分分别已有形式核验。 [Schur 极小值](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Quantum/Matrix/SchurMinimum.lean#L44) · [高斯积分](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Fourier/MatrixGaussian.lean#L117)
+
+共享控制会使完整的两端口生成函数也无法区分连通性。在坐标顺序 $(s,t,a,b)$ 下，取 $K_H=\left(\begin{smallmatrix}10I&H\\H^\mathsf T&10I\end{smallmatrix}\right)$。当 $H=\left(\begin{smallmatrix}3&4\\4&-3\end{smallmatrix}\right)$ 时端口连通，当 $H=5I$ 时端口分离。两者均有 $HH^\mathsf T=25I$ 和谱 $(5,5,15,15)$。给坐标 $a,b$ 同加 $v\ge0$，两种核具有相同的两端口 Schur 精度 $(10-25/(10+v))I$ 和相同的全行列式。仅给 $a$ 加 $\lambda>0$ 时，连通例的 Schur 非对角元为非零的 $12\lambda/[10(10+\lambda)]$。因此独立二次控制是可辨识性的实质假设。目标相互作用的作用量能否提供这些控制仍待证明。
+
 ## 十九站高斯壳的壁点源 {#sec-ou-appa-gaussian-wall-source}
 
 **源的可见性（手工推导与区间证书）。** 取第 $2\,306\,888\,100\,085$ 个正零点、空间谱参数零处的十九站标量高斯矩阵 $H$。在周期时间上给每片放同一个壳，加入最近邻时间项 $\|\phi_{n+1}-\phi_n\|^2/a^2$，取 $a=1/4$。时间傅里叶变换使动能贡献 $x_k=2[1-\cos(2\pi k/N)]/a^2$。零起算壁点 $6$ 的单位源 $u=e_6$ 的响应为 $u^*(H+x_k I)^{-1}u$。区间计算给出十九个互异的正本征值 $t_j$，其单位本征向量 $w_j$ 的壁点权 $b_j=|w_j^*u|^2$ 均大于 $1.5\times10^{-21}$。因此 $u,Hu,\ldots,H^{18}u$ 张成全空间。对应无量纲跃迁间隔 $2\operatorname{arsinh}(\sqrt{t_j}/8)$ 的所有 $2^{19}$ 个子集和互异，最小间距大于 $1.4144\times10^{-9}$。依上文的能级回路判据，完整有理自响应 $u^*(H+xI)^{-1}u$ 的十九条谱线要求至少二十个不同转移能级，星形构造达到此数。[固定空间矩阵](https://github.com/the-omega-institute/trureturing-experiments/blob/1ad2ee4727738daf4e1cafec1d2e97beecc0554b/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py) · [壳谱和能隙复算](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7255940315)
