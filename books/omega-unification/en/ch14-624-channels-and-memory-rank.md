@@ -157,6 +157,16 @@ where $J$ is the $3\times3$ all-ones matrix. Both residues have diagonal $1/8$, 
 
 The all-ones direction has eigenvalue $3$ for $J$ and its orthogonal complement has eigenvalue zero. The spectra of $R_+$ and $R_-$ are therefore $(1/4,1/16,1/16)$ and $(0,3/16,3/16)$. A Gram factorization $R=B^*B$ realizes the two responses with three and two hidden states, respectively. The full block norms are the coupling norms $\|B\|$, namely $1/2$ and $\sqrt{3}/4$, so both systems are strict contractions. In any realization the rank of $S(1)=B^*(I-H)^{-1}B$ is at most the hidden dimension, so these dimensions are minimal for the two full responses. One coherent reading at $z=1$ distinguishes the pair. Using $(e_1+e_2)/\sqrt{2}$ as both input and readout gives $3/16$ and $1/16$, a gap of $1/8$.
 
+Even the two measurements together can leave the rank of the full response undetermined. Take four visible ports, keep $A=H=0$, and set
+$$
+C_+=\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad
+C_-=\begin{pmatrix}1&-1\\1&1\end{pmatrix},\qquad
+G_\pm=\frac{1}{16}\begin{pmatrix}2I_2&iC_\pm\\-iC_\pm^{\mathsf T}&2I_2\end{pmatrix}.
+$$
+For every real vector $v$, the skew-symmetric imaginary terms cancel in $v^{\mathsf T}G_\pm v$, giving $\|v\|^2/8$ in both systems. Corresponding entries of the two residues also have equal magnitudes. The responses $S_\pm(x)=G_\pm/x$ therefore agree on both measurements at every real frequency $x\ne0$.
+
+A block-diagonal unitary conjugation removes the phases in the off-diagonal blocks of $16G_\pm$. Eliminating the upper-left block $2I_2$ gives the Schur complement $(4I_2-C_\pm^{\mathsf T}C_\pm)/2$. Both complements are positive semidefinite, with ranks one and two, so the residues have ranks three and four. Each absolute row sum is $1/4$, giving $\|G_\pm\|\le1/4$. A Gram factorization with as many hidden states as the residue rank gives a full block norm equal to the coupling norm, at most $1/2$. At $x=1$, the unit probe $(e_1+i e_4)/\sqrt{2}$ gives readings $1/16$ and $3/16$, respectively.
+
 An instrument that reports only the unordered eigenvalues at each frequency loses the correspondence between ports across frequencies. Set $A=0$ and fix the known poles $-1/2,1/2$. Denote the residues at these poles by $R_-,R_+$. Both responses have diagonal residues, with the entries for the two ports listed below.
 
 | Response | $R_-$ | $R_+$ |
