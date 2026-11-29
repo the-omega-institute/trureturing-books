@@ -274,6 +274,60 @@ Since $\jmath^*Q_{256}=\jmath^*$, orthogonal projection gives $\|B_\infty x\|_2^
 
 This excludes the sufficient criterion that replaces the complement inverse by a scalar. It gives no negative direction for the complete Weil form and does not decide positivity of the true $S_\infty$. Further work must retain the inverse operator's structure along the coupling directions. The argument assumes neither RH nor Dirichlet GRH and leaves the open boundaries of general Hecke, Dedekind and Artin GRH, simplicity, and an independent human proof unchanged. The singular template below provides a uniform enclosure for the complete coupling.
 
+**Retaining the whole detail inverse.** Failure of the scalar replacement does not exclude the finite detail block itself. Fix $N=256$, put $M=M_\infty$, and retain $C,D_{\rm d},\jmath$ above. The complete $512$-cell compression and its detail Schur matrix satisfy
+
+$$
+\begin{aligned}
+\mathsf T&=\iota_{512}^*\mathcal L\iota_{512}
+ \simeq\begin{pmatrix}M&C^*\\C&D_{\rm d}\end{pmatrix}
+ \succeq\eta I,\qquad\eta=\frac1{20000},\\
+D_{\rm d}&\succeq\eta I,\qquad
+S_{\rm d}=M-C^*D_{\rm d}^{-1}C\succeq\eta I.
+\end{aligned}
+$$
+
+This is a finite rational certificate with a manual derivation (`ARGUED`), independent of a positive continuous complement bound. The unitary change of cell basis takes the sum and difference of each half-cell pair. For fixed $x$, choose $y=-D_{\rm d}^{-1}Cx$ in the finite quadratic form to obtain $x^*S_{\rm d}x\ge\eta(\|x\|^2+\|y\|^2)$, proving the second line.
+
+The [complete program, input generation and rational acceptance results](https://github.com/the-omega-institute/trureturing-books/issues/4093) recompute all $512$ Toeplitz coefficients, retaining all $322$ signed arithmetic terms and the primitive corrections at $25,625,15625$. The Gamma primitive uses $4096$ terms and the complete geometric remainder; no operator tail is discarded. Reflection splits $\mathsf T-\eta I$ into two real symmetric blocks $A_\pm$ of order $256$. Numerical factorization only chooses candidate matrices $L_0,Z_0$ with denominator $2^{40}$; acceptance uses integer dot products and rational intervals to verify every entry of
+
+$$
+\begin{aligned}
+\|A_\pm-L_0L_0^*\|_2&\le\varepsilon<10^{-8},\\
+\|I-L_0Z_0\|_2&\le\rho<10^{-6},\\
+\frac{(1-\rho)^2}{\|Z_0\|_F^2}&>10^{-5}.
+\end{aligned}
+$$
+
+Use absolute row sums for the symmetric residual in the first line, and both absolute row and column sums for the second. All products use arbitrary-precision integers. Since $\rho<1$, we have $L_0^{-1}=Z_0(L_0Z_0)^{-1}$, giving $L_0L_0^*\succeq(1-\rho)^2I/\|Z_0\|_F^2\succ\varepsilon I$. This certifies the entire block without numerical eigenvalues as acceptance inputs.
+
+On the same integer vector $X$ used for the scalar obstruction above, the true finite cost retaining the detail inverse satisfies
+
+$$
+\frac35<\frac{(CX)^*D_{\rm d}^{-1}(CX)}{X^*MX}<\frac45.
+$$
+
+Acceptance needs no exact inverse. For a rational candidate $z$, put $r=CX-D_{\rm d}z$. The cost equals $2\operatorname{Re}((CX)^*z)-z^*D_{\rm d}z+r^*D_{\rm d}^{-1}r$; the last term lies between $0$ and $\eta^{-1}\|r\|^2$. Exact intervals therefore give the displayed two-sided bound. The direction with $\|CX\|^2/(X^*MX)>9$ above does not defeat the finite detail criterion.
+
+**The continuous residual still to control.** The finite inverse cannot directly replace the true complement inverse. Now additionally assume $D_\infty\succeq\delta I$ with $\delta>0$, fixing $N=256$ in this paragraph. Define
+
+$$
+\begin{aligned}
+Z_{\rm d}&=D_{\rm d}^{-1}C,\\
+\mathcal R_{\rm d}
+ &=Q_{512}\mathcal L(\iota_{256}-\jmath Z_{\rm d})
+ =B_\infty-D_\infty\jmath Z_{\rm d},\\
+B_\infty^*D_\infty^{-1}B_\infty
+ &=C^*D_{\rm d}^{-1}C
+   +\mathcal R_{\rm d}^*D_\infty^{-1}\mathcal R_{\rm d},\\
+S_{\rm d}-\delta^{-1}\mathcal R_{\rm d}^*\mathcal R_{\rm d}
+ &\preceq S_\infty\preceq S_{\rm d}.
+\end{aligned}
+$$
+
+Cell steps belong to $\operatorname{Dom}\mathcal L$, so the actions on the second line are defined. Their coarse projection vanishes, and their detail projection is $C-D_{\rm d}Z_{\rm d}=0$, placing the residual in $Q_{512}\mathcal H_{10}$. Expand $\|D_\infty^{-1/2}B_\infty x-D_\infty^{1/2}\jmath Z_{\rm d}x\|^2$ and use $\jmath^*B_\infty=C$ to obtain the third line; $0\preceq D_\infty^{-1}\preceq\delta^{-1}I$ gives the last line. This step remains a manual proof for the continuous form.
+
+Positivity on all $512$ cells thus passes the necessary finite test, while neither $D_\infty\succeq\delta I$ nor nonnegativity of the corrected lower bound has been certified. Complete Weil positivity at length ten remains unresolved; general Hecke, Dedekind and Artin GRH, zero simplicity and an independent human proof still require their own arguments. These are separate from the existing RH and Dirichlet GRH verification cited in [@thm-ou-ch03-imported-rh]. The singular template below can enclose the complete boundary action in $\mathcal R_{\rm d}$.
+
 **One singular template for every coupling column.** At $R=10$, $N=256$, and $\Delta=5/128$, retain each logarithmic singularity and approximate only their shared smooth remainder. This gives a uniform error budget for the entire residual Gram without requiring a positive complement bound at this partition. The following remains a manual derivation (`ARGUED`). Put
 
 $$
