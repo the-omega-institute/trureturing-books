@@ -46,6 +46,28 @@ $$
 
 这里 $\Delta W(0)=\lim_{u\downarrow0}\Delta W(u)$，且 $\int_0^\infty(e^{-ty}-e^{-t})\,dt/t=-\int_1^y dr/r$。系数 $-3/10$ 来自在 $s=2$ 处对矩等式求导并使用 $M_2(\Delta D)=0$。要预测物理的总宇宙学常数，仍须从底层动力学导出实际物质谱、裸真空项与希格斯树势。[四场构造及其有限真空差的复算](https://github.com/the-omega-institute/trureturing-books/issues/3410#issuecomment-7252667611)
 
+固定共同无量纲固有时处方中的三个正平方质量 $y_i$、带符号重数 $\nu_i$ 与局部真空反项。把各层下限从 $u$ 移到 $\lambda_i u$，其中 $\lambda_i>0$ 为常数。记 $v_i=\lambda_i y_i$、$b_i=\nu_i y_i^2$。在各层的差积分 $-\nu_i\int_u^{\lambda_i u}e^{-ty_i}t^{-3}\,dt$ 中换元 $z=y_i t/u$，得到
+
+$$
+\begin{aligned}
+\Delta W(u)&=-u^{-2}F(u), & F(u)&=\int_0^\infty e^{-uz}z^{-3}G(z)\,dz,\\
+G(z)&=\sum_i b_i\,\operatorname{sgn}(v_i-y_i)\,\mathbf 1_{[\min(y_i,v_i),\max(y_i,v_i)]}(z).
+\end{aligned}
+$$
+
+$G$ 的支集有界且远离零。由 $\partial_u e^{-uz}=-ze^{-uz}$ 与常数项 $1$，按形式导数系数式 $(Df)_j=(j+1)f_{j+1}$ 递推，得到第 $j$ 阶系数 $(-z)^j/j!$。记 $m_j=\int_0^\infty z^{j-3}G(z)\,dz$，逐项积分得 $\Delta W(u)=-m_0/u^2+m_1/u-m_2/2+O(u)$。对数发散系数自动保持，其余紫外系数和去截止有限项相同恰好给出 $m_0=m_1=m_2=0$。[《Omega Math》第 8.1 节的形式导数系数式](https://github.com/the-omega-institute/trureturing-books/blob/fb3ce7a6ca55c2571ee83d24c52cfb83c6b33133/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#L7)
+
+六个端点使 $G$ 至多变号四次。在相邻异号非零段之间取一点 $c$，变换 $F\mapsto e^{-cu}(e^{cu}F)'$ 将积分密度乘以 $c-z$，消去一次变号。若密度有非零段，反复消去后，积分在实轴上严格同号。由 Rolle 定理按重数逐步反推，$F$ 至多有四个实零点。前三个消失的矩已使原点至少是三重零点。两个不同的正截止读数若也匹配，就会超过上限，故 $G=0$ 几乎处处，物质真空差在所有正截止处消失。
+
+移动区间重叠时，一次读数可能漏掉这项差异。取 $(y_i,v_i,\nu_i)=(1,4,128),(2,16/5,-64),(16/15,4/3,-225)$，此时 $b_i$ 依次为 $128,-256,-256$。按 $m_j=\sum_i b_i\int_{y_i}^{v_i}z^{j-3}\,dz$ 积分，得到 $(m_0,m_1,m_2,m_3)=(0,0,0,128/15)$，故 $F(u)=-64u^3/45+O(u^4)$ 在充分小的正 $u$ 处为负。$z^{-3}G(z)$ 在 $[1,31/30]$ 上的正积分为 $3904/961$，在两个负段 $(16/15,4/3)$ 与 $(2,16/5)$ 上的绝对积分合计为 $30$。因此
+
+$$
+F(u)\ge \frac{3904}{961}e^{-31u/30}-30e^{-16u/15}>0
+\qquad\text{当 }u\text{ 充分大时}.
+$$
+
+由连续性和零点上界，$F$ 恰有一个简单正零点。要预测总真空能，仍须从共同离散配分函数导出重壳阈值及其截止倍率，并计入裸真空项与希格斯树势。
+
 但在**第一性原理的无循环推导**一侧，真正的核心问题依然完整地立在原地：
 
 ::: {.problem #prob-ou-ch11-noncircular-gravity title="从单一主联络无循环导出协变洛伦兹引力、牛顿常数与暗能量"}
