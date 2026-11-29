@@ -814,6 +814,24 @@ The cofactor $\det(A_T)(A_T^{-1})_{st}$ is multiaffine in the shifts. Its mixed 
 
 With a known path, one can shift only $Q$. Write $A=K_{PP}$, $B=K_{PQ}$, and $C=K_{QQ}-B^*A^{-1}B$, so $C\succeq mI$. The inverse on the path block differs from the isolated chain by the positive semidefinite correction $E=A^{-1}B(C+\lambda I)^{-1}B^*A^{-1}$. The isolated chain has endpoint signal $p/\det A$. An off-diagonal entry of the correction is at most $\|E\|/2$ in magnitude, so this single reading is at least $p/\det A-\|A^{-1}B\|^2/[2(m+\lambda)]$ in magnitude. These bounds assume the Gaussian kernel and independent diagonal controls. Deriving the kernel and controls from the full action remains open.
 
+**Exact probe count for long paths.** Suppose $n\ge4$ and any connection between the coordinate ports has graph distance at least $n-2$. For a fixed shift $\lambda>0$, the worst-case deterministic query count, including adaptive queries, is $1+\lceil\log_2(n-1)\rceil$ in the class of positive definite kernels. Use the unshifted setting and, for each bit, shift the nonports whose distinct nonzero binary labels have that bit set. If the distance is $n-2$, the cofactor is affine in the shift bits. A shortest path omits one vertex, and after deleting it the retained path is chordless, so the corresponding coefficient is a single hop product multiplied by $\lambda$. Relative to a fixed shortest path, the omitted vertex can replace only the vertex in its own distance layer. At most two coefficients are nonzero, so some tested bit isolates one coefficient. At distance $n-1$ the unshifted cofactor already gives the whole path product. If all nonzero hops have magnitude at least $\kappa$, let $h$ be the largest number of coordinates shifted by one bit setting. The largest true reading is at least
+
+$$
+L=\min\left\{\frac{\lambda\kappa^{n-2}}{M^n+M^{n-h}(M+\lambda)^h},
+\frac{\kappa^{n-1}}{M^n}\right\}.
+$$
+
+This follows by bounding both determinants in the coefficient difference by their diagonal products. The largest observed magnitude distinguishes connection from disconnection at threshold $L/2$ when each reading has absolute error below $L/2$.
+
+For the lower bound, follow the transcript where every reading is zero. Each nonport has a binary history, which must be nonconstant and distinct from all other histories up to complement. To see this, take two intermediate vertices $i,j$ between $s$ and a vertex $z$, then a chain of unit hops from $z$ through the remaining vertices to $t$. For $n=4$ take $z=t$. Put $D=20+4\lambda$ on the diagonal. Let $U=(U_i,U_j)$ and $V=(V_i,V_j)$ be the two rows of hops to $s$ and $z$, and let $e$ be the hop between $i,j$. Eliminating $i,j$ gives an effective $s,z$ hop whose vanishing is equivalent to the numerator identity
+
+$$
+U_i V_i(D+\lambda x_j)+U_j V_j(D+\lambda x_i)
+-e(U_i V_j+U_j V_i)=0.
+$$
+
+Identical histories give this identity with $U=(1,-1)$, $V=(1,1)$ and $e=0$. Complementary histories give it with $U=(1,2)$, $V=(1,1/2)$ and $e=(2D+\lambda)/(5/2)$. A constant $x_j=c$ gives it with $U=(1,2)$, $V=(1,0)$ and $e=(D+\lambda c)/2$. Each kernel satisfies $I\preceq K\preceq2DI$ by row-sum bounds, has a path of length $n-2$, and yields the same zero transcript as $DI$. Thus $q$ readings allow at most $2^{q-1}-1$ usable histories. The derivation concerns the coordinate model with independently controlled diagonal shifts.
+
 ### 9.4.3 Non-Liftable $G_6$ Triality Cancellation and the Exact Character Criterion for the $c = g_L^\dagger g_D$ Fork {#sec-ou-ch09-nonliftable-b3-and-character-fork}
 
 To sharpen the background assumptions behind Section 9.3–9.4's discrete anomaly tests and orthogonal-current branch (tracking issue `#2375`), independent verification establishes two exact structural theorems:
