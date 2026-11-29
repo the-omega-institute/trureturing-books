@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cacae62da673ba6f7050c0b416a73ada2e7f4afd",
-  "pinned_at": "2026-11-29T07:18:41Z",
+  "commit": "4f1cd7be6e27dd56107965e3ead82857aed129a2",
+  "pinned_at": "2026-11-29T07:44:19Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2721,6 +2721,71 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/ExactOctagonReconstructionConstant.octagon_chordal_reconstruction_gt_sub_eps": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/ExactOctagonReconstructionConstant",
+      "name": "OctagonReconstruction.octagon_chordal_reconstruction_gt_sub_eps",
+      "kind": "theorem",
+      "statement_id": "sha256:308c4a1db5b4f2dfdc1eb5cb71104286a564818da6fc0e060fa5564bb8fff345",
+      "line": 75,
+      "signature": "theorem octagon_chordal_reconstruction_gt_sub_eps {ε : ℝ} (hε : 0 < ε) : OctagonObstruction (lambda - ε)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/ExactOctagonReconstructionConstant.octagon_chordal_reconstruction_le_lambda": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/ExactOctagonReconstructionConstant",
+      "name": "OctagonReconstruction.octagon_chordal_reconstruction_le_lambda",
+      "kind": "theorem",
+      "statement_id": "sha256:308c4a1db5b4f2dfdc1eb5cb71104286a564818da6fc0e060fa5564bb8fff345",
+      "line": 26,
+      "signature": "theorem octagon_chordal_reconstruction_le_lambda {V : Type*} [Finite V] {G : SimpleGraph V} (hG : G.IsChordal) (g : V → V → OctagonPlane) (hg : Skew g) (ht : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z → ‖holonomy g x y z‖ ≤ 1) : ∃ u : V → OctagonPlane, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ lambda",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/ExactOctagonReconstructionConstant.octagon_chordal_reconstruction_sup_eq_lambda": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/ExactOctagonReconstructionConstant",
+      "name": "OctagonReconstruction.octagon_chordal_reconstruction_sup_eq_lambda",
+      "kind": "theorem",
+      "statement_id": "sha256:308c4a1db5b4f2dfdc1eb5cb71104286a564818da6fc0e060fa5564bb8fff345",
+      "line": 85,
+      "signature": "theorem octagon_chordal_reconstruction_sup_eq_lambda : octagonReconstructionCoefficient = lambda",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/ExactOctagonReconstructionConstant.octagon_finite_chordal_strict_lt_lambda": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/ExactOctagonReconstructionConstant",
+      "name": "OctagonReconstruction.octagon_finite_chordal_strict_lt_lambda",
+      "kind": "theorem",
+      "statement_id": "sha256:308c4a1db5b4f2dfdc1eb5cb71104286a564818da6fc0e060fa5564bb8fff345",
+      "line": 122,
+      "signature": "theorem octagon_finite_chordal_strict_lt_lambda {V : Type*} [Fintype V] (G : SimpleGraph V) (hG : G.IsChordal) : let η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/ExactOctagonReconstructionConstant.octagon_pinned_flow_ratio_le_sub_gap": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/ExactOctagonReconstructionConstant",
+      "name": "OctagonReconstruction.octagon_pinned_flow_ratio_le_sub_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:308c4a1db5b4f2dfdc1eb5cb71104286a564818da6fc0e060fa5564bb8fff345",
+      "line": 107,
+      "signature": "theorem octagon_pinned_flow_ratio_le_sub_gap {V : Type*} [Fintype V] (G : SimpleGraph V) (hG : G.IsChordal) (S : Finset V) (hS : G.IsClique (S : Set V)) (g : V → V → OctagonPlane) (hg : Skew g) (ht : ∀ u v z, G.Adj u v → G.Adj v z → G.Adj u z → ‖holonomy g u v z‖ ≤ 1) (hold : ∀ u ∈ S, ∀ v ∈ S, G.Adj u v → ‖g u v‖ ≤ 1) (φ : V → V → PinnedFlow.Dual OctagonPlane) (hφrev : Skew φ) (hφsupp : PinnedFlow.Supported G φ) (hφbal : ∀ v ∉ S, PinnedFlow.divergence φ v = 0) (hφmass : 0 < PinnedFlow.mass φ) : PinnedFlow.pairing φ g / PinnedFlow.mass φ ≤ lambda - incidenceGap (2 * (Fintype.card V - S.card))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/FiniteHeight/CohortPathCount.SimpleGraph.cohort_path_count_le_cube_root_three": {
       "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/FiniteHeight/CohortPathCount",
       "name": "SimpleGraph.cohort_path_count_le_cube_root_three",
@@ -3105,6 +3170,19 @@
       "statement_id": "sha256:a0b448f9fa2a44ee51c61df72dbdd7f1eb54044043093c7eab7b59beac53f27c",
       "line": 888,
       "signature": "theorem IsChordal.exists_hilbert_gain_potential_sub_jung (hG : G.IsChordal) (g : V → V → E) (D : ℝ) (hD : 0 ≤ D) (hg : Skew g) (ht : ∀ i j k, Triangle G i j k → ‖holonomy g i j k‖ ≤ D) : (∃ p : V → E, ∀ i j, G.Adj i j → ‖g i j + p i - p j‖ ≤ (241361 / 100000) * D) ∧ ((241361 / 100000 : ℝ) < 2414 / 1000 ∧ (2414 / 1000 : ℝ) < 1 + Real.sqrt 2 ∧ (3 / 5000 : ℝ) < 1 + Real.sqrt 2 - 241361 / 100000)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/Octagon/Projection.octagon_projection_constant": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/Octagon/Projection",
+      "name": "OctagonReconstruction.octagon_projection_constant",
+      "kind": "theorem",
+      "statement_id": "sha256:b0d40369377e243cb17dc410bd5f3c7131dabe9259c8f0d83b84b63a58cd383e",
+      "line": 118,
+      "signature": "theorem octagon_projection_constant : IsLeast {c : ℝ | ∃ P : (Fin 4 → ℝ) →L[ℝ] OctagonPlane, (∀ v : OctagonPlane, P (fun j => facet j v) = v) ∧ ‖P‖ = c} lambda",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
