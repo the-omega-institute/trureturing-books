@@ -62,6 +62,8 @@
 第三款先用 $\zeta$ 在 $0$ 附近的连续性与非零性给出全部 $|\rho_n|$ 的一致正下界，从而使凯莱系数有界；逐坐标取共轭得到伴随与缺陷公式。当全部 $|c_n|=1$ 时，共轭系数还给出双侧逆，因此这里的等距条件确实推出酉性。反向在每个零点的任一重数坐标上测试范数，并用额外的完整覆盖假设回到 RH 的全部量化域。完整证明由 Lean 内核检查。
 :::
 
+在经典 RH 前提下，每个零点的凯莱相位都在单位圆上。一个归一化观测态 $v$ 若同时采到几个相位，一步读数 $m_1=\langle v,C_Zv\rangle$ 仍可落在圆内。取内积对第二个变量线性，再读一步 $m_2=\langle v,C_Z^2v\rangle$。三个态 $v,C_Zv,C_Z^2v$ 的 Gram 行列式为 $D=(1-|m_1|^2)^2-|m_2-m_1^2|^2$。在一个临界线模型中，选两个人工纵坐标 $\gamma=\pm1$ 并赋等权。相位是 $(3\pm4i)/5$，读得 $(m_1,m_2,D)=(3/5,-7/25,0)$。再加入 $\gamma=\pm1/2$，四点等权时，读数变成 $(3/10,-16/25,369/1250)$。第一组里三个态只占二维空间。第二组里 $1,z,z^2$ 在四个相异相位上的取值列线性无关，因而有正的行列式。这个计算展示了观测态能分开的相位数。将它与某个物理通道相配，还需要说明该通道怎样选取观测态及其权重。 [有理算例与行列式复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7261950631)
+
 ### 3.1.1 Theta 提升：从算术核到谱内积 {#sec-ou-3-1-1-rallis-bridge}
 
 费耶尔与凯莱判据刻画零点应满足的条件；算术证明还需要把可构造的形式同可估计的范数连接起来。Theta 提升提供一种具体机制：用 Weil 表示的 theta 核对源空间上的自守形式积分，得到目标空间上的形式。Rallis 倍增公式把两个提升的内积还原为源群上的矩阵系数积分。这里的 Weil 表示与显式公式中的 Weil 二次型是不同对象，不能仅凭同名互换正性结论。
@@ -345,7 +347,7 @@ $$
 
 事实上，$\operatorname{Re}P_a(u-i\delta)/P_a(u)\le 1+\delta^2/(a^2-1/4)$，而 $\cosh(\lambda\delta)\ge1+\lambda^2\delta^2/2$。两和之差为 $o_X(\log T)$ 就迫使半径为 $1$ 的窗内平方质量同样为 $o(\log T)$。[Titchmarsh，第二版，式 (2.12.5)](https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf) · [NIST DLMF，式 5.11.2](https://dlmf.nist.gov/5.11.E2)
 
-上面的 RH 估计还给出了定量余项。
+对有限零点窗，平方范数还能给出一个带误差的读数。取一组非平凡零点，赋予总和为一的正权 $w_\rho$，并使 $\rho$ 与 $1-\bar\rho$ 的总权相等。记 $d_\rho=\operatorname{Re}\rho-1/2$。在非零对数尺度 $u$ 上，归一化模态 $e^{(\rho-1/2)u}$ 的平均平方模为 $E(u)=\sum_\rho w_\rho\cosh(2u d_\rho)$，因为一对反射模态贡献互为倒数的平方模。经典 RH 给出 $E(u)=1$。反过来，若测得 $E(u)\le1+\eta$，则 $|d_\rho|\ge a>0$ 处的总权至多为 $\min\{1,\eta/(\cosh(2|u|a)-1)\}$，因为每单位这样的权至少贡献分母所示的能量增量。以 $u=\log16$ 为例，在比较模型中把 $2/3$ 的权放在中线上，其余均分到偏移 $\pm1/4$，就得到 $E=11/8$，恰好达到总权 $1/3$ 的界。这一有限窗读数用于朗道能级模型时，还须把模型的平方振幅读数与这里的正权平均对应起来。[推导与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7261954724)
 
 把窗口 $(0,T]$ 的指标函数同非负、积分为 $1$ 的核 $K_B(u)=\frac{3B}{8\pi}\bigl(\frac{\sin(Bu/4)}{Bu/4}\bigr)^4$ 卷积，再乘 $e^{i\lambda u}$。在核对应的角频带 $[-B,B]$ 内，Guinand–Weil 显式公式的素幂项采样的是离 $\lambda$ 至多 $B$ 的有符号对数频率 $\pm\log n$。每项包含 $\int_0^T e^{i(\lambda\mp\log n)v}\,dv$，因固定频率与所有素幂频率有正距离，该积分关于 $T$ 一致有界。因此素幂项合计为 $O_\lambda((1+B)e^{B/2})$。测试函数在 $\pm i/2$ 的极点项由核在这两条水平线上的衰减界为 $O_\lambda(e^{B/2})$。[Carneiro、Chandee 与 Milinovich，引理 5](https://arxiv.org/pdf/1309.1526#page=6)
 
