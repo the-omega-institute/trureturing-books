@@ -465,6 +465,22 @@ The first coordinate records two carries, one from the rotation index and one fr
 
 Every representative of a transposition has square indexed by $\alpha$ in the identity class. The cube of a representative $(k,1,0)$ of the cycle $(123)$ has index $\beta+3k$, so its residue modulo $3$ is always $\beta\bmod 3$. If $\alpha\ne0$ or $\beta\bmod3\ne0$, some required power cannot be the identity for any choice of representative. When $\alpha=\beta=0$, the choice $(i,j)\mapsto(0,i,j)$ preserves multiplication and hence ternary transport. Choosing $\alpha$ and $\beta$ independently gives all four patterns of vanishing and nonvanishing obstructions.
 
+**Worked example. Two square returns and a commutation test can distinguish three-point transport.** Take $U=\mathbb F_2^2$, let $C(a,b)=(b,a+b)$, and put $\tau(A)=(\operatorname{tr}(A),\operatorname{tr}(CA))$. A state is $(x,A,z,s)$ with $x,z,s\in U$ and a matrix $A$ satisfying $\tau(A)=\epsilon s$ for $\epsilon=0,1$. Multiplication adds the coordinates and adds $Ay$ to the central coordinate, where $y$ is the right factor's first coordinate. This bilinear term gives associativity. The reading compares only $s$, relaxing extensional separation. Both models have the same quotient group and class sizes.
+
+In the $\epsilon=0$ model, setting $s=0$ retracts onto the identity class. In the $\epsilon=1$ model, a representative commuting with every $(y,0,0,0)$ in the identity class satisfies $Ay=0$ for all $y$, so $A=0$ and $s=0$. A retraction would give a commuting representative in every class by multiplying any representative on the left by the inverse of its image under the retraction. Thus the second model has no such retraction, and the quotient acts faithfully in the outer automorphism group of the identity class.
+
+Choose any anchor $o$ and second point $g$, and translate $o$ to the identity. Every heap term using only these two labels becomes a power of $g$. Equality of powers depends only on the order of $g$, and comparison of their readings depends only on $s$. Over $\mathbb F_2$, the central coordinate of $g^2$ is $Ax$ and all its other coordinates are zero. If $x\ne0$, the trace map $\tau$ is a bijection on the matrices satisfying $Ax=0$. To see this, choose the nonzero linear functional $\lambda$ killing $x$. Those matrices have the form $v\lambda$, and $\lambda$ and $\lambda C$ are independent because $C$ and $I+C$ are both invertible. If $x=0$, each trace fiber has $4$ matrices. Each reading class therefore has $28$ points of order dividing $2$ and $36$ of order $4$, with exactly one identity in the identity class. These counts determine every two-point quantifier-free heap and reading pattern.
+
+Now vary all three labels $o,g,h$. Require $g,h$ to share a reading class different from the anchor's and impose the following three heap equalities.
+
+$$
+[g,o,g]=o,\qquad [h,o,h]=o,\qquad [g,o,h]=[h,o,g].
+$$
+
+At the zero anchor, with first coordinates $x,y$ and matrices $A,B$ for $g,h$, the equations become $Ax=By=0$ and $Ay=Bx=v$. When $x,y$ form a basis, $A+B=v(\lambda_x+\lambda_y)$, where $\lambda_x,\lambda_y$ are the dual basis. Equal readings require $\tau(A+B)=0$, so the independence just proved forces $v=0$ and hence $A=B=0$. This matrix pair is available in the retracting model and corresponds only to the zero reading in the other model.
+
+Fix a common nonzero reading. If $x=y=0$, each model gives $16$ matrix pairs. There are $9$ ordered coordinate pairs for which $x,y$ span a line. Both matrices must kill that line, and each has a unique choice. The other $6$ ordered coordinate pairs are bases, each yielding one matrix pair in the retracting model only. Multiply by the $16$ central choices for the two points, the $3$ nonzero readings and the $256$ anchors. The two models give $380928$ and $307200$ ordered triples, respectively. Conditional on the reading constraints, the two probabilities differ by $3/128$.
+
 ## 1.4 Why a Computable Typeclass class OmegaSpace Rather Than an Unchecked axiom {#sec-ch01-typeclass-not-axiom}
 
 When formalizing `AXIOM-Ω` in a proof assistant, the most tempting shortcut is also the deadliest: typing `axiom M : Type`, `axiom triad : M → M → M → M`, and `axiom kappa_refl : ∀ x, kappa x x = 1`. **This monograph bans unchecked `axiom` declarations from the very first line.**
