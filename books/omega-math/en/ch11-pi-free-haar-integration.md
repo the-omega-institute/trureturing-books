@@ -344,6 +344,18 @@ Since $(E,D,H)\equiv(3,5,7)\pmod8$, we have $D^2-EH\equiv4\pmod8$. Thus $C$ is a
 Use the $L$ values of the four cubic Lagrange basis polynomials as weights. Omitting the even node leaves a monic cubic whose $L$ value is one modulo four. Omitting any odd node gives an $L$ value of two modulo four. All four weights are therefore nonzero. Polynomial division by $P$ extends exactness from cubics through quartics because $L(P)=0$.
 
 When $v_2(w)=1$, take the five nodes $x,1,4,9,25$. The last four come from $(1,5,1,1)/2$, $(1,2,1,1)$, $(3,3,3,1)/2$, and $(5,1,1,1)/2$, respectively. The quartic Lagrange basis polynomials give exact weights. Their numerators in node order are $-2096$ followed by values with residues $2,4,2,2$ modulo eight, so every weight is nonzero.
+
+**Three prescribed nodes from a fixed pool.** For the same Gram table, suppose a pool of four admissible values can always supply two unused values to a prescribed triple whose minimum is five. Then every member of the pool is nine modulo sixteen.
+
+For three odd roots $r_i=1+8h_i$ and one root $e\equiv4\pmod{32}$, write $F(r_1,r_2,r_3,e)=L\bigl((X-e)\prod_i(X-r_i)\bigr)$. Expanding at $(1,1,1,4)$ gives $F\equiv16(1+h_1+h_2+h_3)\pmod{32}$. The constant is $22992$ and the linear contributions come from $L((X-4)(X-1)^2)=1186$. For fixed odd roots, the slope in the fourth root is odd. The fourth root therefore lies in $4+32\mathbb Z_2$ exactly when an odd number of the three odd roots are nine modulo sixteen. Every value $d$ in $4+32\mathbb Z_2$ is realized by $(\sqrt{d/4},2,1,\sqrt{2-d/4})$.
+
+A triple drawn from the pool leaves just one unused value. Such a triple requires five nodes if it contains a value of residue zero modulo eight, has at least two even values, or consists of odd values with an even number of residue-nine entries modulo sixteen. For a pool of four odd values, comparing the parity of the four triples thus forces every member to be nine modulo sixteen.
+
+The remaining pool has three odd values $a,b,c$ with an odd number of residue-nine entries, and one even value $e\equiv4\pmod{32}$. Let $d$ be the forced fourth value for $a,b,c$. If $d\ne e$, prescribe $a,e,d$. Two even values exclude four-node exactness, and adjoining the only available pair $b,c$ gives zero weight at $e$, since its deleted quartic is the one with roots $a,b,c,d$. If $d=e$, prescribe $a,b,16$. Now adjoining $c,e$ gives zero weight at $16$, and $16\equiv0\pmod8$ excludes four nodes.
+
+Each of these prescriptions has exact minimum five. Add two fresh odd values and integrate the quartic Lagrange basis. With three odd prescribed values or a sole even value of residue zero, the deleted quartics avoid the only vanishing profile $(1,1,1,4)$. With two even and one odd prescribed value, choose fresh odd values of residue one and of the same residue as the prescribed odd value modulo sixteen. The three odd values then have even residue-nine parity, so the modulo-$32$ test excludes zero weights. With three even prescribed values, there are only two odd values in the support.
+
+For example, the pool $\{4,9,25,41\}$ cannot complete the prescription $9,4,924/3527$. The pair $25,41$ gives zero weight at $4$, and the pair $1,57$ gives five nonzero weights.
 :::
 
 ---
