@@ -100,6 +100,20 @@ $$
 | [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-nine-cycle.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-nine-cycle.py) | `stdlib` / Arb | $D = 392$ 处用九环二次代数解显式达成 24 态极小辅助维数的对称构造证书 |
 | [第 14 章](ch14-624-channels-and-memory-rank.md) | [`ch39-three-clock-minimal-memory.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-three-clock-minimal-memory.py) | `python-flint` (`fmpq_mat`) | 固定旧块需 38 态与秩十九正定修正需 19 态的精确有理矩阵双极小构造 |
 
+**第 11 章的真空矩复算：两种容差特征点的次序。** 裸真空项取零，参考谱含八个单位权重态，平方质量为 $i/2$（$1\le i\le8$）。比较谱的末项固定为 $4+10^{-8}$，其余七项在参考值的 $10^{-7}$ 邻域内拟合，使两谱在逆截断 $1$ 的热迹导数（从 $0$ 到 $4$ 阶）以及 $J_0,J_1$ 相同，其中 $J_p=\int_1^\infty H(u)u^{p-3}\,du$。在牛顿拟合值附近作区间压缩，可认证精确解。在 $[2.72485678499,2.74485678500]$ 和 $[5.53997751405,5.55997751406]$ 两个闭区间内，令 $h(s)=g(t)$ 为参考谱与比较谱的精确等热迹曲线。两谱热迹值域的交集确定可行曲线的端点。
+
+设 $v_h=-h'(s)$、$v_g=-g'(t)$、$E=|v_h-v_g|/2$、$R=2E/(v_h+v_g)$。前两者为正的热迹下降速率，后两者为同一斜率读数的绝对和相对误差半径。记 $q=2/(v_h+v_g)$。沿各曲线，区间界给出 $E,E',q',q''>0$ 及 $E''<0$，撇号表示对 $t$ 求导。因此 $R=Eq$ 严格递增，作为 $E$ 的函数严格凸。$(E-E_0)/(E_1-E_0)-(R-R_0)/(R_1-R_0)$ 在满足 $dR/dE=(R_1-R_0)/(E_1-E_0)$ 的唯一点对 $M$ 达到最大值。相对容差中点 $F$ 满足 $R=(R_0+R_1)/2$。
+
+固定 $t$，反解热迹以包络 $s$。记 $k_h=h''(s)/v_h$、$k_g=g''(t)/v_g$、$\sigma=\operatorname{sign}(v_h-v_g)$，则
+
+$$
+E'=\sigma v_g(k_g-k_h)/2,\qquad
+q'=2v_g(k_h+k_g)/(v_h+v_g)^2,\qquad
+\frac{dR}{dE}=q+\frac{Eq'}{E'}.
+$$
+
+在各包络区间的两端，对两项目标方程分别作外向舍入的区间运算。由 $ds/dt=v_g/v_h>0$ 可知，反解热迹也能包络各特征点的参考谱逆截断。第一个区间中，$M,F$ 的比较谱逆截断分别落在 $(2.73485782042,2.73485782044)$ 与 $(2.73488337561,2.73488337564)$，从 $F$ 到 $M$ 的两个逆截断差值均属于 $(-2.556,-2.555)\times10^{-5}$。第二个区间中，两包络区间为 $(5.54995856368,5.54995856370)$ 与 $(5.54995799822,5.54995799824)$，两个差值均属于 $(5.65,5.66)\times10^{-7}$。最大偏离在第一个区间中先于相对容差中点，在第二个区间中后于中点。两谱在固定积分下限 $1$ 仍有约 $2.56591\times10^{-13}$ 的 $J_2$ 差值。这里的读数涉及 [第 11 章约化真空矩](ch11-induced-gravity-and-dark-energy.md#sec-ch11-four-layer-hits)。[第 13 章](ch13-winding-ladder-and-joint-vacuum.md) 使用相对作用量对绕行相位直至总阶数 $33$ 的导数。
+
 ## A.4 本地复现环境、断言规程与标准核验命令 {#sec-ou-appa-reproducibility}
 
 仓库中全部脚本按依赖分为两档：纯整数、有理数与组合证书仅需 **Python 3 标准库**；使用严格实复球算术（Arb）或精确有理矩阵（FLINT `fmpq_mat`）的证书需要 **`python-flint 0.9.0`**。少数多面体有限元探索与连续试探拟合脚本另使用 **`NumPy 2.x`**（其最终不等式仍由 `python-flint` 独立外包认证），八面体手征精确矩阵运算另使用 **`SymPy 1.14`**；`ShellProjection.lean` 使用 **Lean `v4.35.0`** 核验。
