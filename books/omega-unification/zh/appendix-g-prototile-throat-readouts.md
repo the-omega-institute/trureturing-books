@@ -174,7 +174,7 @@ $$
 
 分母的 $2$ 来自 $\zeta(2s)$ 的求导。用 $160$ 位球区间算术包围首零点，并在该区间计算 $\zeta'$，导数实部落在 $(0.7832,0.7834)$ 内。用四个赫尔维茨 $\zeta$ 值计算 $L(s_1,\chi_5)=5^{-s_1}\sum_{j=1}^4\chi_5(j)\zeta(s_1,j/5)$，得到 $1.58461199198\times10^{-5}<|R|<1.58461199200\times10^{-5}$。[完整区间与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7396126747)
 
-取 $A>0$。若 $E(X)\le AX^\sigma$ 最终成立，函数 $AX^\sigma-E(X)$ 的梅林变换 $F$ 在每个实部大于 $\sigma$ 的点收敛。事实上它的被积函数最终非负，[角胞狄利克雷级数的延拓](#mirror-arc-qomega-corner-landau-zero-poles)在实轴 $s>\sigma$ 上解析，兰道定理排除了位于该区间的收敛横坐标。取实数 $t\downarrow0$，有 $tF(\sigma+t)\to A$，$tF(\sigma+t+i\omega)\to-R$。截去固定的有限初段只改变 $O(t)$；其余积分非负，乘以 $X^{-i\omega}$ 后模长最多等于实轴积分。由此 $A\ge |R|$。对相反符号同理，得到
+取 $A>0$。若 $E(X)\le AX^\sigma$ 最终成立，函数 $AX^\sigma-E(X)$ 的梅林变换 $F$ 在每个实部大于 $\sigma$ 的点收敛。事实上，令 $H_E(s)=\Gamma(s)D(s)-c/(s-1)-\int_0^1 S(X)X^{-s-1}\,dX$。[角胞计数的梅林变换](#mirror-arc-qomega-corner-landau-zero-poles)给出 $E$ 在 $[1,\infty)$ 上的变换延拓。减去主项消去了 $s=1$ 的极点，故 $H_E$ 在每个实点 $s>\sigma$ 解析，$F(s)=A/(s-\sigma)-H_E(s)$ 亦然。被积函数最终非负，兰道定理遂排除该区间内的收敛横坐标。取实数 $t\downarrow0$，有 $tF(\sigma+t)\to A$，$tF(\sigma+t+i\omega)\to-R$。截去固定的有限初段只改变 $O(t)$；其余积分非负，乘以 $X^{-i\omega}$ 后模长最多等于实轴积分。由此 $A\ge |R|$。对相反符号同理，得到
 
 $$
 \limsup_{X\to\infty}\frac{E(X)}{X^{1/4}}\ge |R|,\qquad
