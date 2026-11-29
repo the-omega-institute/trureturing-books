@@ -51,6 +51,12 @@ $$
 
 在 $36276.75\le w\le37000$，可让七份与六份分别共用两个阈下质量，再取一层 $65536$ 重的阈上质量。交汇对数、总曝光的规范投影、六份的合计曝光及阈上平方质量组成四维参数盒。两条规范差与两条原始迹差各在对应的相对两面异号。阈值积分随开启时刻连续变化，庞加莱–米兰达定理于是给出共同零点。指数射流及有理马青链提供指数与规范分母的有理计算基础，区间积分和同谱交汇采用书面推导与数值证书。 [排除分支、四面对照与复算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7258752703)
 
+## 倒高度时刻的三个相位读数 {#sec-ou-appa-reciprocal-three-times}
+
+假设经典 RH。沿用[第 3.2 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)的调和权 $w_\gamma$ 与相位和 $Z_T(t)=\sum_{0<\gamma\le T}w_\gamma e^{i\gamma t}$；权重包含解析重数，总和为一。在时刻 $0,1/T,2/T$ 读数，Gram 矩阵为 $G_T=(Z_T((j-k)/T))_{0\le j,k\le2}$。两个时刻时，较小特征值恰是 $1-|Z_T(1/T)|$。
+
+三个时刻都趋于零，主项矩阵的每个条目都趋于一。把黎曼—冯·曼戈尔特计数式代入调和权的分部求和，乘以 $\log T$ 后，两个小特征值的极限就是 $c_0+c_1+c_2=0$ 上二次型 $2\int_0^1|\sum_{j=0}^2\overline{c_j}e^{ijx}|^2\,dx/x$ 的特征值。取正交归一基 $(1,0,-1)/\sqrt2$、$(1,-2,1)/\sqrt6$。约去共同相位 $e^{ix}$ 后，两个相位和分别正比于 $\sin x$ 与 $1-\cos x$，混合项是非零纯虚数。两个系数的有理包围分别为 $(0.009519,0.009520)$ 与 $(1.759820,1.759821)$。较小系数给出 $G_T$ 到奇异矩阵的算子范数距离的首项。 [三时刻推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262321956)
+
 ## 三次热迹读数的最优误差与低谱 {#sec-ou-appa-late-heat-inverse}
 
 沿用[第 5.2 节](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02)的中央十九顶点弧、$r=400$、第 $35$ 个正零点双钟角各 $\pm1/512$ 的闭窗及尖阈两圈规范方程。固定相位和原弧或允许的 $h\le0.01$ 保边集总细分。记 $\mathcal E(v,w,u)$ 为三次热迹的最大绝对差在所有允许有限谱和微扰规范交点上的下确界。十八个规定低左态的归一平方质量为 $y_j$，其热迹为 $B(u)=\sum_{j=1}^{18}e^{-uy_j}$。以下是书面推导与严格区间复算，范围为 $v\in[1/2,2]$、$w\in[12,13.60]$、$u\ge37000$。 [区间证书及重放](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)

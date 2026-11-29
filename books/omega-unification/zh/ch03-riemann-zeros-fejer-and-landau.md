@@ -132,7 +132,7 @@ $$
 \qquad(y\in W),\qquad\lambda_{\min}(G)>0.
 $$
 
-这只给出固定 $W$ 上的正下界，并未给出随等级、秩或扭曲变化的一致常数。[附录 B 的紧 Schur 算例](appendix-b.md#ex-ou-appb-schur-norm-budget)已经说明，有限能量本身不控制所需响应的范数；这里同样不能从逐个单射直接跳到像上的一致逆范数界。
+这个下界依赖所选窗口；随等级、秩或扭曲变化时，控制逆范数还需要一致的估计。凯莱时钟给出另一个可直接计算的区别。在经典 RH 下，各坐标的相位 $c_j=(\rho_j-1)/\rho_j$ 都有单位模，但混合内积 $G_{12}$ 会乘以 $\overline{c_1}c_2$。取由紧群 $U(1)^2\rtimes S_2$ 的 Haar 投影得到的模型提升 $L(y_1,y_2)=(y_1+y_2,y_1,y_2)/\sqrt2$。两列的范数均为 $1$，内积为 $1/2$。模型纵坐标 $\pm1/2$ 给出时钟 $\operatorname{diag}(-i,i)$，将 $e_1+e_2$ 的提升范数平方由 $3$ 改为 $1$。用实际 theta 提升检验这一现象，需要计算该窗口的混合内积。 [紧 Schur 范数算例](appendix-b.md#ex-ou-appb-schur-norm-budget) · [紧群实现与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262337533)
 
 从范数估计走到零点排除，还要保证目标零点不会被辅助扭曲抵消。[附录 B.2.3](appendix-b.md#sec-ou-appb-twist-noncancellation)给出素数余项的极点重数公式、无零扭曲的选择与单侧 Landau 引理，并解释为何经典 $\zeta$ 的余项模数取 $1$ 时，选择辅助素数仍可使用模 $8$ 的同余类。坏素数计数中的严格幂次节省保证合格辅助素数不会耗尽；选择先固定离临界线的距离与高度，未给出有效的最小辅助素数界。
 
@@ -241,17 +241,21 @@ $$
 +tR_{d,1}(x_1)\right].
 $$
 
-体积上下界控制的正是这个组合。采用 Brox 的[固定模数素数定理终局](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L91)时，对固定 $d,N_0$ 的误差控制仍须覆盖这两个带扭曲的余项；把目标特征取平凡并不把它们变成无扭曲的素数计数。解析简化与辅助算术的删减必须分别核对。接下来转回本书使用的零点相位和：其定量抵消仍需各自的解析估计。
+体积上下界控制的正是这个组合。采用 Brox 的[固定模数素数定理终局](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L91)时，对固定 $d,N_0$ 的误差控制仍须覆盖这两个带扭曲的余项；把目标特征取平凡并不把它们变成无扭曲的素数计数。
+
+用一个独立的模 $5$ 算例看素数幂怎样进入二次扭曲（`ARGUED`）。取 $X=100$，把偶次素数幂 $p^{2m}\le X$ 按模 $5$ 的余数 $a=1,4$ 分入加权和 $E_a(X)$，每项权重为 $(\log p)(1-p^{2m}/X)$。只计素数平方时，余数 $1$ 类为空。四次幂 $16,81$ 给余数 $1$ 类增加 $\tfrac{21}{25}\log 2+\tfrac{19}{100}\log 3$，六次幂 $64$ 给余数 $4$ 类增加 $\tfrac{9}{25}\log 2$。在差 $E_1-E_4$ 中，平方根 $n=p^m$ 的二次特征 $\chi_5(n)=(n/5)$ 决定符号。因此 $4,16,64$ 的贡献依次取负、正、负，合计 $-\tfrac{12}{25}\log 2$。任意与 $5$ 互素的四次幂都落在余数 $1$ 类，底素数的截断为 $p\le X^{1/4}$。[单侧判据的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262446582)
 
 ## 3.2 调和权配对矩比、倒高度亏损与兰道围道竖边界 {#sec-ou-3-2}
 
-把目光从实轴素数余项转向零点纵坐标自身：若要量化零点相位和 $Z_T(t) = \sum_{0 < \gamma \le T} w_\gamma e^{i\gamma t}$ 在多大时间窗口内绝不会重新同步回峰（即 $1 - |Z_T(t)|$ 保持严格正下界），最自然的全局权选法是**临界线调和权**。对所有满足 $0 < \gamma \le T$ 的正零点纵坐标，按解析重数 $m_\gamma$ 赋权
+把纵坐标差乘以 $\log T/(2\pi)$，就把平均零点间距渐近地归一为 $1$。在经典 RH 下（见 [@thm-ou-ch03-imported-rh]），蒙哥马利加权配对统计的傅里叶分布极限在频带 $|h|<1$ 上由原点的狄拉克质量与密度 $|h|$ 组成。在强度为 $1$ 的平稳标量行列式点过程模型中，取长度为 $1$ 的完全占据动量集 $E$，令核为 $k(r)=\int_E e^{2\pi i p r}\,dp$。由二点行列式得到相应的结构因子 $S(h)=1-|E\cap(E+h)|$。比较 $[0,1]$ 与 $[0,7/8]\cup[1,9/8]$。当 $1/4\le |h|\le 7/8$ 时，双区间的段内重叠长 $7/8-|h|$，跨段重叠长 $1/8$，两种占据都给出 $S(h)=|h|$。当 $0<|h|<1/8$ 时，每段各失去 $|h|$ 的重叠，间隙隔开了两段，故单区间与双区间分别给出 $|h|$ 与 $2|h|$。用局部配对统计检验这两种模型时，靠近原点的斜率能分辨它们。[H. L. Montgomery，*The Pair Correlation of Zeros of the Zeta Function*（1973），主定理](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262450733)
+
+接下来用全局权重考察相位抵消。若要量化零点相位和 $Z_T(t) = \sum_{0 < \gamma \le T} w_\gamma e^{i\gamma t}$ 在多大时间窗口内绝不会重新同步回峰（即 $1 - |Z_T(t)|$ 保持严格正下界），最自然的全局权选法是**临界线调和权**。对所有满足 $0 < \gamma \le T$ 的正零点纵坐标，按解析重数 $m_\gamma$ 赋权
 
 $$
 a_\gamma := \frac{m_\gamma \gamma}{\frac{1}{4} + \gamma^2}, \qquad W(T) := \sum_{0 < \gamma \le T} a_\gamma, \qquad w_\gamma := \frac{a_\gamma}{W(T)},
 $$
 
-并定义第 $k$ 阶频率差配对矩 $P_k(T) := \sum_{\gamma, \gamma'} w_\gamma w_{\gamma'} (\gamma - \gamma')^k$。以下冻结定理在 RH 前提下先锁定四阶与二阶配对矩的比值上界，并立即推导出短非中心时间区间的定量相位亏损：
+并定义第 $k$ 阶频率差配对矩 $P_k(T) := \sum_{\gamma, \gamma'} w_\gamma w_{\gamma'} (\gamma - \gamma')^k$。在时刻 $0,1/T,2/T$ 读取同一组相位，可以用三个读数的 Gram 矩阵检验小扰动是否会使它奇异。 [附录 A 给出两个小特征值的复算](appendix-a-core-replay-certificates.md#sec-ou-appa-reciprocal-three-times)。 以下冻结定理在 RH 前提下先锁定四阶与二阶配对矩的比值上界，并立即推导出短非中心时间区间的定量相位亏损：
 
 ::: {.theorem #thm-ou-ch03-harmonic-pair-ratio title="调和加权零点配对矩比与倒高度时间相位亏损界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHHarmonicPairMoment.harmonic_pair_ratio D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHHarmonicPairMoment.harmonic_reciprocal_time_deficit"}
 假设经典黎曼假设（`RiemannHypothesis`）成立，沿用上述截至高度 $T$ 的归一化调和权重 $w_\gamma$、配对矩 $P_2(T), P_4(T)$ 与复相位得分 $Z_T(t) := \sum_{0 < \gamma \le T} w_\gamma e^{i\gamma t}$。则以下两条结论成立：
