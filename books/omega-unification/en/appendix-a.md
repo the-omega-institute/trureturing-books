@@ -112,6 +112,35 @@ To guarantee drift-free cross-platform reproduction, every replay run follows fi
 4. **Explicit axiom printing**: replaying `ShellProjection.lean` prints three `#print axioms` diagnostics confirming zero classical axioms beyond Lean `Init`;
 5. **Immutable archival baseline**: commit `ba0ac9539cdb641744054bf3a0398494f4cba1c8` in `the-omega-institute/trureturing-experiments` serves as the immutable baseline for all first-edition `NUM` certificates, tracked separately from `trureturing@dev` frozen declarations.
 
+**Finite-gap phase sensitivity in the top–charm plane (hand derivation).** In the Chapter 8 phase-$i$ model, use the real orthonormal frame $(t,v,n)$. Put $u=(-3v+4n)/5$, $b=(4t+3v)/5$, $s=(-3t+4v)/5$, $P=I-uu^*$ and $B=bb^*+(2/5)ww^*$ with $w=(4s+3in)/5$. At the exact tie the normalized up squared masses are $(0,1,1)$ and the down spectrum is $(0,2/5,1)$. Use the product Frobenius distance $d$ minimized over common unitary conjugations of two mass pairs. For $A_H=(1-\delta/2)P+\delta H$, the splitting $H=PHP$ is traceless Hermitian with $\|H\|_{\mathrm F}=1/\sqrt2$. Its squared masses are $(0,1-\delta,1)$. Expanding the commutator cube gives the signed trace formula below. The squared norm of $G$ is $66247414272/95367431640625$. [Chapter 8 example](ch08-flavor-hierarchy-and-ckm.md#ex-ou-ch08-commutator-floor)
+
+$$
+\begin{aligned}
+W(A_H,B)&=\operatorname{Im}\operatorname{tr}(A_H^2B^2A_HB)
+=\delta(1-\delta)\operatorname{tr}(GH),\\
+G&=P[B,[P,B]^2]P/(2i).
+\end{aligned}
+$$
+
+For two distinct splittings write $H-K=\rho E$ and $M=(H+K)/2$, so $\|E\|_{\mathrm F}=1$, $\langle M,E\rangle=0$ and $\|M\|_{\mathrm F}^2=1/2-\rho^2/4$. Use the real Frobenius pairing $\langle X,Y\rangle=\operatorname{Re}\operatorname{tr}(X^*Y)$. On traceless skew-Hermitian matrices define $L$ by its quadratic form $\langle X,LX\rangle=\|[X,P]\|_{\mathrm F}^2+\|[X,B]\|_{\mathrm F}^2$. In the down basis a matrix commuting with $B$ is diagonal, and commuting with $P$ forces the diagonal entries to agree because $u$ has three nonzero coordinates. Thus $L$ is positive definite. For the two mass pairs the distance obeys
+$$
+\begin{aligned}
+F&=[E,M],\\
+\frac{d^2}{\rho^2}&=\delta^2-\delta^4\langle F,L^{-1}F\rangle+O(\delta^5).
+\end{aligned}
+$$
+
+The remainder is uniform as $\rho$ tends to zero. The identity alignment gives $d\le\delta\rho$. It bounds the commutators of a minimizing unitary with $A_K$ and $B$ by $O(\delta\rho)$. Coercivity at $(P,B)$ persists for small $\delta$ and bounds the traceless part of that unitary by $O(\delta\rho)$. Remove its scalar phase and write it in the Cayley chart $U=(I+X/2)(I-X/2)^{-1}$ with $X=\rho Y$. The cost divided by $\rho^2$ extends smoothly to $\rho=0$ in this chart. Its gradient at $Y=0$ is $-2\delta^2 F$ because $E$ is orthogonal to $[Y,P]$ and $\langle E,[Y,K]\rangle=\langle F,Y\rangle$. Its Hessian there is $2L+O(\delta)$. Stationarity gives $Y=\delta^2L^{-1}F+O(\delta^3)$ uniformly, and substitution yields the displayed expansion.
+
+The signed trace contrast divided by distance has leading factor $(1-\delta)|\langle G,E\rangle|$. To maximize it, take $E$ tending to $\pm G/\|G\|_{\mathrm F}$. By Cauchy–Schwarz and the uniform distance expansion, directions whose ratios are within $o(\delta^2)$ of the supremum tend to this pair of directions. Their leading factor is bounded above by $(1-\delta)\|G\|_{\mathrm F}$, so continuity of the quadratic form bounds the second-order increase from above. Fixing $E=G/\|G\|_{\mathrm F}$ and letting the chord shrink gives the reverse bound. The largest relative second-order coefficient is the maximum of $\langle F,L^{-1}F\rangle/2$ there, over $\|M\|_{\mathrm F}\le1/\sqrt2$ with $M\perp G$. For this quadratic form the radius contributes a factor $1-\rho^2/2$. Thus the coefficient is approached by coalescing splittings. The antipodal choice has $M=0$ and gives zero correction at this order.
+
+For a rational evaluation, put $c=(4v+3n)/5$ and express $2M$ in the basis $(tt^*-cc^*,tc^*+ct^*,i(tc^*-ct^*))$. Use the two coordinate vectors $p=(1,15/8,0)$ and $q=(525/2312,-35/289,1)$ for $M\perp G$. Solving the two Gram systems with right sides $F$ in these directions gives the trace and determinant of the quadratic form relative to the squared length $\|xp+yq\|^2$ on the coordinates $(x,y)$,
+$$
+T=\frac{8546931689}{1277920800},\qquad
+D=\frac{590693400421}{92010297600}.
+$$
+The larger root $\kappa$ of $x^2-Tx+D$ lies in $(5.5265049193,5.5265049197)$ by rational sign tests. Consequently the supremum absolute trace contrast per orbit distance equals $(1-\delta)\|G\|_{\mathrm F}(1+\kappa\delta^2+o(\delta^2))$. Rephasing the down eigenvectors to make $u$ real makes $G$ imaginary and every perpendicular midpoint real. For $E$ parallel to $G$, the two mass pairs are then complex conjugates. Their nine squared CKM moduli agree at positive gap, while the signed quartets have opposite signs.
+
 To check out the pinned snapshot locally and execute representative certificates:
 
 ```sh

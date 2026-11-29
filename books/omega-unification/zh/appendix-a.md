@@ -112,6 +112,35 @@ $$
 4. **公理表显式打印**：重放 `ShellProjection.lean` 时，终端末尾的三条 `#print axioms` 输出须确认除 `Init` 内置定义外不引入任何经典公理；
 5. **跨库分账留痕**：组织实验库 `the-omega-institute/trureturing-experiments` 的提交 `ba0ac9539cdb641744054bf3a0398494f4cba1c8` 作为本书第一版全部 `NUM` 证书的不可变基准，与 `trureturing@dev` 冻结声明独立核算。
 
+**顶粲平面开隙后的相位灵敏度（手算推导）。** 沿用第 8 章相位取 $i$ 的模型，在实正交单位标架 $(t,v,n)$ 中取 $u=(-3v+4n)/5$、$b=(4t+3v)/5$、$s=(-3t+4v)/5$、$P=I-uu^*$，并令 $B=bb^*+(2/5)ww^*$，其中 $w=(4s+3in)/5$。简并时归一化的上型质量平方谱为 $(0,1,1)$，下型谱为 $(0,2/5,1)$。用两对质量矩阵在共同幺正共轭下的最小乘积 Frobenius 距离 $d$ 衡量差别。取 $A_H=(1-\delta/2)P+\delta H$，其中分裂方向 $H=PHP$ 为无迹厄米矩阵，且 $\|H\|_{\mathrm F}=1/\sqrt2$。其质量平方谱为 $(0,1-\delta,1)$。展开交换子的立方得到下式。$G$ 的 Frobenius 范数平方为 $66247414272/95367431640625$。[第 8 章算例](ch08-flavor-hierarchy-and-ckm.md#ex-ou-ch08-commutator-floor)
+
+$$
+\begin{aligned}
+W(A_H,B)&=\operatorname{Im}\operatorname{tr}(A_H^2B^2A_HB)
+=\delta(1-\delta)\operatorname{tr}(GH),\\
+G&=P[B,[P,B]^2]P/(2i).
+\end{aligned}
+$$
+
+对于两个不同的分裂方向，写成 $H-K=\rho E$ 与 $M=(H+K)/2$，于是 $\|E\|_{\mathrm F}=1$、$\langle M,E\rangle=0$、$\|M\|_{\mathrm F}^2=1/2-\rho^2/4$。使用实 Frobenius 内积 $\langle X,Y\rangle=\operatorname{Re}\operatorname{tr}(X^*Y)$。在无迹反厄米矩阵上用二次型 $\langle X,LX\rangle=\|[X,P]\|_{\mathrm F}^2+\|[X,B]\|_{\mathrm F}^2$ 定义 $L$。在下型质量基中，与 $B$ 对易的矩阵为对角阵。由于 $u$ 的三个坐标均非零，再与 $P$ 对易便强制三个对角元相等，所以 $L$ 正定。两对质量矩阵的距离满足
+$$
+\begin{aligned}
+F&=[E,M],\\
+\frac{d^2}{\rho^2}&=\delta^2-\delta^4\langle F,L^{-1}F\rangle+O(\delta^5).
+\end{aligned}
+$$
+
+当 $\rho$ 趋于零时，余项仍一致有界。恒等对齐给出 $d\le\delta\rho$，因而使距离最小的幺正矩阵与 $A_K$ 及 $B$ 的交换子均为 $O(\delta\rho)$。$(P,B)$ 处的强制性估计在小 $\delta$ 下仍成立，并将该幺正矩阵的无迹部分限制在 $O(\delta\rho)$。去掉标量相位后，在凯莱坐标中写成 $U=(I+X/2)(I-X/2)^{-1}$，取 $X=\rho Y$。距离平方除以 $\rho^2$ 后在此坐标中可光滑延拓到 $\rho=0$。由于 $E$ 与 $[Y,P]$ 正交且 $\langle E,[Y,K]\rangle=\langle F,Y\rangle$，该代价在 $Y=0$ 处的梯度为 $-2\delta^2 F$，Hessian 为 $2L+O(\delta)$。由驻点方程一致地得到 $Y=\delta^2L^{-1}F+O(\delta^3)$，回代即得显示的展开式。
+
+带符号迹差除以距离的首项为 $(1-\delta)|\langle G,E\rangle|$。取 $E$ 趋近 $\pm G/\|G\|_{\mathrm F}$。由柯西–施瓦茨不等式和一致距离展开，与上确界相差 $o(\delta^2)$ 的方向趋近这两支。首项因子至多为 $(1-\delta)\|G\|_{\mathrm F}$，故二次型的连续性给出二阶增量上界。固定 $E=G/\|G\|_{\mathrm F}$ 并让弦缩短，得到反向界。最大相对二阶系数是在该方向固定时对 $\|M\|_{\mathrm F}\le1/\sqrt2$ 且 $M\perp G$ 求 $\langle F,L^{-1}F\rangle/2$ 的最大值。此二次型的半径因子为 $1-\rho^2/2$，所以令两条分裂方向逐渐合拢即可逼近这个系数。反向的一对满足 $M=0$，这一阶的修正为零。
+
+为作有理数复算，令 $c=(4v+3n)/5$，在基 $(tt^*-cc^*,tc^*+ct^*,i(tc^*-ct^*))$ 中表示 $2M$。用 $p=(1,15/8,0)$ 与 $q=(525/2312,-35/289,1)$ 张成 $M\perp G$ 的坐标平面。以这两个方向各自的 $F$ 为右端求解格拉姆方程，得到此二次型相对于坐标 $(x,y)$ 的平方长度 $\|xp+yq\|^2$的迹与行列式
+$$
+T=\frac{8546931689}{1277920800},\qquad
+D=\frac{590693400421}{92010297600}.
+$$
+对 $x^2-Tx+D$ 作有理数符号检验，得到较大根 $\kappa$ 落在 $(5.5265049193,5.5265049197)$ 内。故迹差绝对值除以轨道距离的上确界为 $(1-\delta)\|G\|_{\mathrm F}(1+\kappa\delta^2+o(\delta^2))$。调整下型质量本征向量的相位使 $u$ 为实向量后，$G$ 为纯虚矩阵，每个垂直于它的中点均为实矩阵。对平行于 $G$ 的 $E$，两对质量矩阵互为复共轭。在正谱隙处，九项 CKM 模平方逐项相同，带符号四元组的符号相反。
+
 可在本地通过以下命令检出固定快照并运行代表性核验：
 
 ```sh
