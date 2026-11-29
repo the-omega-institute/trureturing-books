@@ -33890,6 +33890,19 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH.LFunction_eq_zero_re_of_isPrimitive": {
+      "module": "D5/S3/Zeros/GRH",
+      "name": "LFunction_eq_zero_re_of_isPrimitive",
+      "kind": "theorem",
+      "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
+      "line": 26,
+      "signature": "theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH.LFunction_ne_zero_of_half_lt_re": {
       "module": "D5/S3/Zeros/GRH",
       "name": "LFunction_ne_zero_of_half_lt_re",
