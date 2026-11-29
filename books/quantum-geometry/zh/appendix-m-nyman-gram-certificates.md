@@ -318,7 +318,27 @@ $$
 
 例如，取抽象 Gram 数据 $a=(1,1/2)^{\top}$、$Z=(-1/2,1)^{\top}$、$H_0=ZZ^{\top}$。完整 $H_0$ 奇异，但 $A=25/16>0$；令 $r=e_1$，则 $s=1$、$h=-5/8$、$b_*=(4/5,2/5)^{\top}$，误差精确为 $1/4$，以 $E=0$、$g_Z=25/16$ 即可认证。这仅说明受限检验可覆盖完整谱隙检验无法覆盖的数据，不声称这些是实际 Nyman 基的内矩阵。以上受约束恒等式和包络界均为**手工推导，未另经 Lean 核验**。
 
-对原有理试探 $v\in V_N$，令 $\widehat Bv=v-S(v)\widehat w$，则其系数仍为有理数且尾矩精确为零。当 $\chi\in\mathcal V$ 时，由三角不等式与 $|S(v)|\le\sqrt{R(v)}$，
+**直接用加权残差认证实际 Nyman 合成。** 附录 N 的加权 Gram 下界给出 $\sum_{k=1}^K|d_k/k|^2\le 36H_K^2\|T_Kd\|_2^2$，其中 $H_K=\sum_{k=1}^K1/k$。用这条界可在原系数坐标中完成认证。见 [@rem-ch34-nbb-gram-spectral-and-pruning]。
+
+设 $d=r/s-b_*$，其中 $s=a^\top r\ne0$，并取任意有理数 $\tau$。由 $a^\top d=0$ 和 $b_*$ 的约束驻点方程得
+
+$$
+\|T_Kd\|_2^2=d^\top H_0d=\frac{d^\top(H_0r-\tau a)}s .
+$$
+
+令 $e=H_0r-\tau a$。加权柯西–施瓦茨给出 $|d^\top e|\le\|(d_k/k)_k\|_2\|(ke_k)_k\|_2$。代入 Gram 下界，在 $\|T_Kd\|_2>0$ 时约去一份合成范数后平方。合成范数为零时误差界直接成立。由逐项包络 $|H_0-\widehat H_0|\le E$，可取全有理预算
+
+$$
+\mathcal D_K^{\mathrm{wt}}=\frac{36H_K^2}{s^2}
+\sum_{k=1}^K k^2
+\bigl(|(\widehat H_0r)_k-\tau/k|+(E|r|)_k\bigr)^2,
+\qquad
+\left\|\frac{T_Kr}{s}-w_*\right\|_2^2\le\mathcal D_K^{\mathrm{wt}} .
+$$
+
+取 $\tau=K^{-1}\sum_k k(\widehat H_0r)_k$ 可最小化加权中点残差的平方和。这个手工推导适用于实际 Nyman 基，所需输入是矩阵逐项包络、有理候选及其非零尾矩。认证无需换基或另行分解矩阵求谱隙。
+
+对原有理试探 $v\in V_N$，令 $\widehat Bv=v-S(v)\widehat w$，则其系数仍为有理数且尾矩精确为零。下式中的 $\mathcal D_K$ 可取上述任一适用的误差上界。当 $\chi\in\mathcal V$ 时，由三角不等式与 $|S(v)|\le\sqrt{R(v)}$，
 
 $$
 \sqrt{R(\widehat Bv)}
@@ -341,7 +361,15 @@ C_b^2&\le\mathcal Q_{N,m}.
 \end{aligned}
 $$
 
-这里 $\|C\|_{\mathrm F}^2=\sum_{i,k}C_{ik}^2$。为证系数界，令 $y=C^{-1}r$，则 $\|r\|_{\ell^1}^2\le m\|C\|_{\mathrm F}^2\|y\|_{\ell^2}^2$，而 $(1-\kappa)\|y\|_{\ell^2}^2\le\|T_mr\|_2^2\le(\sqrt{\alpha_m}+\eta)^2\le(1+\eta)^2$。再用 $C_b\le1+\|c\|_{\ell^1}+|S(c)|\|r\|_{\ell^1}/\gamma$ 及 $(x+y)^2\le2x^2+2y^2$ 即得预算。因此控制系数代价的是较小合成空间的条件数，不能仅看其维数。
+这里 $\|C\|_{\mathrm F}^2=\sum_{i,k}C_{ik}^2$。令 $y=C^{-1}r$，则 $\|r\|_{\ell^1}^2\le m\|C\|_{\mathrm F}^2\|y\|_{\ell^2}^2$，而 $(1-\kappa)\|y\|_{\ell^2}^2\le\|T_mr\|_2^2\le(\sqrt{\alpha_m}+\eta)^2\le(1+\eta)^2$。
+
+也可从加权 Gram 下界直接取得只依赖维数的系数预算。柯西–施瓦茨给出 $\|r\|_{\ell^1}^2\le(\sum_{k=1}^m k^2)\sum_{k=1}^m|r_k/k|^2$，故在 $\mathcal Q_{N,m}$ 中可取
+
+$$
+\mathcal A_m=36H_m^2\,\frac{m(m+1)(2m+1)}6.
+$$
+
+两种取法均给出 $\|r\|_{\ell^1}^2\le\mathcal A_m(1+\eta)^2$，可用较小者。这里仍使用已认证的方向误差 $\eta$。再用 $C_b\le1+\|c\|_{\ell^1}+|S(c)|\|r\|_{\ell^1}/\gamma$ 及 $(x+y)^2\le2x^2+2y^2$ 即得截断预算。
 
 对任意正有理数 $\delta$，取整数 $M\ge\max\{1,\mathcal Q_{N,m}/\delta\}$。记 $A_j(b)=1+\sum_{k\le N}b_k\lfloor j/k\rfloor$，原断点证书给出
 
@@ -358,6 +386,6 @@ $$
 
 因此，先将任意实系数原试探按前面的预算有理化，使平方误差开销为 $o(1/\log N_j)$，再取 $\varepsilon_{N_j}\to0$ 并精确归一化配平，最后选 $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$，就得到仅含有理运算的零尾证书 $U_j$，满足 $\liminf_jU_j\log N_j\le L$。最终证书不再需要对数区间，也没有额外的原试探尾矩假设；这里给出有限认证及近似存在性，尚无随维数变化的投影计算复杂度界，也未给出达到 $C_{\mathrm{Li}}$ 的原始试探构造。以上同样是**手工推导，未另经 Lean 核验**。
 
-对上述全预条件预算，令 $m_j=K_j$。取 $\delta_j=1/N_j$ 及 $M_j\ge\max\{1,\mathcal Q_{N_j,m_j}/\delta_j\}$，就落实了所需的截断误差开销。显式预算仍保留换基范数、$1-\kappa$、实际 $\gamma$ 及原试探尾矩。
+令 $m_j=K_j$，取 $\delta_j=1/N_j$ 及 $M_j\ge\max\{1,\mathcal Q_{N_j,m_j}/\delta_j\}$，就落实了所需的截断误差开销。两种系数预算都保留实际 $\gamma$ 及原试探尾矩。
 
 边界上，$N=0$ 时两个空间均为 $\{0\}$，所以 $d_0=\widetilde d_0=1$，不使用分母公式。$N=1$ 时尾矩条件迫使唯一系数为零，故 $W_1=\{0\}$、$\widetilde d_1^2=1$；这与修正式完全一致。

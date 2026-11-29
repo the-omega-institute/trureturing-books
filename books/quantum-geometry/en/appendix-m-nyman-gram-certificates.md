@@ -318,7 +318,27 @@ The proof uses only $|A-\widehat A|\le F_Z$, $|h-\widehat h|\le d_Z$, and $A^{-1
 
 For example, take the abstract Gram data $a=(1,1/2)^{\top}$, $Z=(-1/2,1)^{\top}$, and $H_0=ZZ^{\top}$. The full $H_0$ is singular, but $A=25/16>0$. With $r=e_1$ we have $s=1$, $h=-5/8$, $b_*=(4/5,2/5)^{\top}$, and exact error $1/4$, certified by $E=0$ and $g_Z=25/16$. This illustrates data covered by the restricted test but excluded by the full-gap test; it does not assert that these are interior Gram data of the actual Nyman basis. These constrained identities and enclosure bounds are **manual derivations, not separately checked in Lean**.
 
-For the original rational trial $v\in V_N$, set $\widehat Bv=v-S(v)\widehat w$. Its coefficients remain rational and its tail moment is exactly zero. When $\chi\in\mathcal V$, the triangle inequality and $|S(v)|\le\sqrt{R(v)}$ give
+**Certifying the actual Nyman synthesis from a weighted residual.** The weighted Gram bound in Appendix N gives $\sum_{k=1}^K|d_k/k|^2\le 36H_K^2\|T_Kd\|_2^2$, where $H_K=\sum_{k=1}^K1/k$. This bound lets us certify the direction in its original coefficient coordinates. See [@rem-ch34-nbb-gram-spectral-and-pruning].
+
+Set $d=r/s-b_*$ with $s=a^\top r\ne0$ and choose a rational $\tau$. The zero tail moment $a^\top d=0$ and the constrained stationarity equation for $b_*$ give
+
+$$
+\|T_Kd\|_2^2=d^\top H_0d=\frac{d^\top(H_0r-\tau a)}s .
+$$
+
+Write $e=H_0r-\tau a$. Weighted Cauchy–Schwarz gives $|d^\top e|\le\|(d_k/k)_k\|_2\|(ke_k)_k\|_2$. Apply the Gram bound and, if $\|T_Kd\|_2>0$, cancel one factor of the synthesis norm and square. The error bound also holds when the synthesis norm is zero. The entrywise enclosure $|H_0-\widehat H_0|\le E$ then gives the rational budget
+
+$$
+\mathcal D_K^{\mathrm{wt}}=\frac{36H_K^2}{s^2}
+\sum_{k=1}^K k^2
+\bigl(|(\widehat H_0r)_k-\tau/k|+(E|r|)_k\bigr)^2,
+\qquad
+\left\|\frac{T_Kr}{s}-w_*\right\|_2^2\le\mathcal D_K^{\mathrm{wt}} .
+$$
+
+Taking $\tau=K^{-1}\sum_k k(\widehat H_0r)_k$ minimizes the weighted sum of squared midpoint residuals. This derivation applies to the actual Nyman basis. The certificate uses the entrywise matrix enclosure, the rational candidate and its nonzero tail moment. It dispenses with a change of basis and a separate matrix factorization to certify a spectral gap.
+
+For the original rational trial $v\in V_N$, set $\widehat Bv=v-S(v)\widehat w$. Its coefficients remain rational and its tail moment is exactly zero. In the estimate below, $\mathcal D_K$ can be any of the applicable error bounds above. When $\chi\in\mathcal V$, the triangle inequality and $|S(v)|\le\sqrt{R(v)}$ give
 
 $$
 \sqrt{R(\widehat Bv)}
@@ -341,7 +361,15 @@ C_b^2&\le\mathcal Q_{N,m}.
 \end{aligned}
 $$
 
-Here $\|C\|_{\mathrm F}^2=\sum_{i,k}C_{ik}^2$. To prove the coefficient bound, put $y=C^{-1}r$. Then $\|r\|_{\ell^1}^2\le m\|C\|_{\mathrm F}^2\|y\|_{\ell^2}^2$, while $(1-\kappa)\|y\|_{\ell^2}^2\le\|T_mr\|_2^2\le(\sqrt{\alpha_m}+\eta)^2\le(1+\eta)^2$. Next use $C_b\le1+\|c\|_{\ell^1}+|S(c)|\|r\|_{\ell^1}/\gamma$ and $(x+y)^2\le2x^2+2y^2$. Thus conditioning of the smaller synthesis space, rather than its dimension alone, controls the coefficient cost.
+Here $\|C\|_{\mathrm F}^2=\sum_{i,k}C_{ik}^2$. Put $y=C^{-1}r$. Then $\|r\|_{\ell^1}^2\le m\|C\|_{\mathrm F}^2\|y\|_{\ell^2}^2$, while $(1-\kappa)\|y\|_{\ell^2}^2\le\|T_mr\|_2^2\le(\sqrt{\alpha_m}+\eta)^2\le(1+\eta)^2$.
+
+The weighted Gram bound also gives a coefficient budget depending only on dimension. Cauchy–Schwarz gives $\|r\|_{\ell^1}^2\le(\sum_{k=1}^m k^2)\sum_{k=1}^m|r_k/k|^2$, so $\mathcal Q_{N,m}$ can use
+
+$$
+\mathcal A_m=36H_m^2\,\frac{m(m+1)(2m+1)}6.
+$$
+
+Both choices give $\|r\|_{\ell^1}^2\le\mathcal A_m(1+\eta)^2$, so one can use the smaller value. This still uses the certified direction error $\eta$. Applying $C_b\le1+\|c\|_{\ell^1}+|S(c)|\|r\|_{\ell^1}/\gamma$ and $(x+y)^2\le2x^2+2y^2$ gives the cutoff budget.
 
 For any positive rational $\delta$, choose an integer $M\ge\max\{1,\mathcal Q_{N,m}/\delta\}$. With $A_j(b)=1+\sum_{k\le N}b_k\lfloor j/k\rfloor$, the original breakpoint certificate gives
 
@@ -358,6 +386,6 @@ Rational directions of any prescribed positive accuracy still exist by density a
 
 Therefore, first rationalize any original real trial using the preceding budget with squared-error overhead $o(1/\log N_j)$, then choose $\varepsilon_{N_j}\to0$ and balance by exact normalization, and finally take $C_{b^{(j)}}^2/M_j=o(1/\log N_j)$. This produces zero-tail certificates $U_j$ using only rational arithmetic, with $\liminf_jU_j\log N_j\le L$. The final certificates require no logarithm intervals or additional moment hypothesis on the original trials. The argument supplies finite sufficient checks and approximation existence, without a complexity bound for the projection as the dimension grows or the original trial construction attaining $C_{\mathrm{Li}}$. These are also **manual derivations, not separately Lean-checked**.
 
-For the full-preconditioning budget above, set $m_j=K_j$. Taking $\delta_j=1/N_j$ and $M_j\ge\max\{1,\mathcal Q_{N_j,m_j}/\delta_j\}$ supplies this required cutoff overhead. The preconditioner norm, $1-\kappa$, the actual $\gamma$, and the original trial moment all remain in the explicit budget.
+Set $m_j=K_j$. Taking $\delta_j=1/N_j$ and $M_j\ge\max\{1,\mathcal Q_{N_j,m_j}/\delta_j\}$ supplies this cutoff overhead. Both coefficient budgets retain the actual $\gamma$ and the original trial moment.
 
 At the boundary $N=0$, both spans are $\{0\}$, so $d_0=\widetilde d_0=1$ and the denominator formula is not used. For $N=1$, the tail-moment constraint forces the sole coefficient to vanish, so $W_1=\{0\}$ and $\widetilde d_1^2=1$, in agreement with the correction formula.
