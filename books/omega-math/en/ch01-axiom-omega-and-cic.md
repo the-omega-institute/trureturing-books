@@ -264,6 +264,18 @@ Let $G$ be a symmetric rational four-by-four matrix indexed from zero, with diag
 
 In the transport space above, $A=1-t$ and $C=1-\kappa(z,w')$. Law II gives four-point Gram positivity and nonnegative readings, so $C\le1$ and hence $d^2\le1-t$. At $t=3/5$, the five-point endpoint has $(13/20)^2=169/400>2/5$ and cannot occur in the whole space. This test uses opposite weights within each pair. For a prescribed table, the remaining directions impose further constraints on extension.
 
+**Prescribing the readings of two probes (hand derivation).** Let $G$ be a fixed symmetric rational positive semidefinite table with diagonal $1$. Two new points have reading columns $b,c$ against the original points, mutual reading $t$, and diagonal readings $1$. If $Gu=b$ is inconsistent, rational row elimination gives $n^{\mathsf T}G=0$ and $b^{\mathsf T}n\ne0$. Weights $n$ on the original points and $-b^{\mathsf T}n,0$ on the new points give the negative Gram value $-(b^{\mathsf T}n)^2$. An inconsistent system $Gv=c$ rules out completion by the same argument.
+
+If both systems have solutions, write $A=1-b^{\mathsf T}u$, $C=1-c^{\mathsf T}v$ and $D=t-b^{\mathsf T}v$. Changes of solution lie in the null space of $G$ and are orthogonal to both $b$ and $c$, so all three coefficients are independent of the solutions. For rational weights $(x,s,h)$ the full quadratic form is
+
+$$
+(x+su+hv)^{\mathsf T}G(x+su+hv)+As^2+2Dsh+Ch^2.
+$$
+
+Choosing $x=-su-hv$ isolates the last three terms. The discriminant criterion above gives exactly $A,C\ge0$ and $D^2\le AC$ for a positive semidefinite completion. If either $A$ or $C$ vanishes, the only possible mutual reading is $b^{\mathsf T}v$. A requirement that all readings belong to $[0,1]$ also constrains the prescribed entries themselves.
+
+For four original points with table $I_4$, take $b=(1/2,1/2,1/2,0)^{\mathsf T}$ and $c=(0,1/2,1/2,1/2)^{\mathsf T}$. Then $A=C=1/4$ and $b^{\mathsf T}v=1/2$, so the rational mutual readings admitting completion are exactly those in $[1/4,3/4]$, including both endpoints. At $t=7/8$ each new point still extends the original table on its own, but $(s,h)=(-3/8,1/4)$ and $x=-su-hv$ give the six-point Gram value $-5/256$.
+
 **Five-point feasibility and global extension (hand derivation).** Take $t=4/5$, $a=b=c=e=0$, and $r=7/25$. Then $G$ splits into two orthogonal Gram blocks. The first two points have vectors $(1,0),(4/5,3/5)$ and the last three have vectors $(1,0),(4/5,3/5),(4/5,-3/5)$, so $G$ is positive semidefinite.
 
 Suppose these data came from a global model satisfying Laws I and II. The map $T(u)=[x,y,u]$ has inverse $T^{-1}(u)=[y,x,u]$ and preserves the reading. Write $u_j$ for the Gram vectors at $T^jz$. The squared norm of $u_{-1}-2t u_0+u_1$ is $2(1+r-2t^2)=0$. Positive semidefiniteness makes this combination orthogonal to $u_2$, so
