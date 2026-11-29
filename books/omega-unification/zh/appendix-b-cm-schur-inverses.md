@@ -255,6 +255,71 @@ $$
 
 最后一式对全部 $h\in Q_N\mathcal H_R\cap\mathcal Q$ 成立，因为 $D_\infty^{-1}B_\infty x\in\operatorname{Dom}D_\infty$。取 $h=-D_\infty^{-1}B_\infty x$ 达到最小值。因此完整闭型非负恰好等价于有限矩阵 $S_\infty\succeq0$；这一步没有把无界算子当成有界矩阵，也没有假设其补块有有限上界。
 
+**全部耦合列共用一个奇点模板。** 在 $R=10$、$N=256$、$\Delta=5/128$ 上，可以保留每个对数奇点，只近似同一个光滑余项。这给出整个残差 Gram 的统一误差预算，不要求这个分割已有正补空间界。以下仍是手工推导（`ARGUED`）。令
+
+$$
+\begin{aligned}
+r(v)&=H(v)-\log(4/v)\quad(v>0),\qquad r(0)=0,\\
+r(v)&=\sum_{n=1}^\infty\left[
+ \log\left(1+\frac{v^2}{[2\pi(2n-1)]^2}\right)
+ -\log\left(1+\frac{v^2}{(4\pi n)^2}\right)\right],\\
+|r^{(16)}(v)|&\le\frac{2\cdot15!\,\zeta(16)}{(2\pi)^{16}}
+ \qquad(v\in\mathbb R).
+\end{aligned}
+$$
+
+第二式来自 $\cosh(v/4)$ 与 $\sinh(v/4)/(v/4)$ 的 Euler 乘积，也给出 $r$ 的光滑偶延拓。对 $\log(1+v^2/a^2)$ 求 $16$ 阶导数，其绝对值至多 $2\cdot15!/a^{16}$，因为实轴到两个根 $\pm ia$ 的距离均不小于 $a$。对奇数和偶数两组根求和即得第三式，级数可逐项求导。
+
+把 $[0,10]$ 分成十个单位区间。在区间 $[\ell,\ell+1]$ 的节点 $v_{\ell j}=\ell+j/15$（$0\le j\le15$），取分母为 $10^{32}$ 的有理数 $q_{\ell j}$，使 $|q_{\ell j}-r(v_{\ell j})|<10^{-30}$，并令 $P_\ell$ 为这些数的 $15$ 次以内插值多项式。[有理节点数据与完整程序](https://github.com/the-omega-institute/trureturing-books/issues/4061)核对全部 $160$ 个节点条目，其中相邻区间共用端点，共有 $151$ 个不同节点。节点包络用指数 Taylor 余项与对数的反双曲正切级数；$v=0$ 直接用 $r(0)=0$，不在奇点采样。
+
+单位区间内插值余项的节点距离乘积至多 $1$。各 Lagrange 基函数的绝对值之和至多 $30^{15}/15!$：第 $j$ 个分母的绝对值为 $j!(15-j)!/15^{15}$，分子每个因子的绝对值至多 $1$。用 $\pi>3$、$\zeta(16)<2$ 得到
+
+$$
+\begin{aligned}
+\sup_{\ell\le v\le\ell+1}|r(v)-P_\ell(v)|
+ &\le\frac4{16\cdot6^{16}}+\frac{30^{15}}{15!\,10^{30}}
+ <\varepsilon,\qquad\varepsilon=10^{-13},\\
+\widehat\Phi(t)&=\operatorname{sgn}(t)
+ \left[\log\frac4{|t|}+P_\ell(|t|)\right]
+ \quad(\ell\le|t|\le\ell+1,\ t\ne0).
+\end{aligned}
+$$
+
+奇点值仍可任意指定；对 $0<|t|\le10$，核误差严格小于 $\varepsilon$。这里保留的是完整 Gamma 核的解析奇点，没有丢弃高频尾。
+
+令 $\nabla_Nx=(x_0,x_1-x_0,\ldots,x_{N-1}-x_{N-2},-x_{N-1})$，$\Gamma_N=\nabla_N/\sqrt\Delta$。定义 $\mathcal Fz=\sum_{m=0}^Nz_m\Phi(\cdot-t_m)$，以 $\widehat\Phi$ 替换核得到 $\widehat{\mathcal F}$，并置
+
+$$
+\begin{aligned}
+\mathcal G\iota_N&=\mathcal F\Gamma_N,\\
+\widehat B&=Q_N\left[(a_0I+V)\iota_N
+                         +\widehat{\mathcal F}\Gamma_N\right],\\
+\|B_\infty-\widehat B\|^2
+ &\le\frac{4R(N+1)}\Delta\varepsilon^2
+ =263168\varepsilon^2<(514\varepsilon)^2.
+\end{aligned}
+$$
+
+这是逐列 $L^2$ 误差的 Hilbert–Schmidt 界，再用 $\|\nabla_N\|\le2$ 和 $Q_N$ 的压缩性得到的算子界。它同时控制全部列及其任意复系数组合。
+
+Gram 误差还需要耦合本身的范数。对 $0<v\le1$ 有 $H(v)\le\log(5/v)$；对 $v\ge1$，由几何级数和 $e>2$ 得 $H(v)<4e^{-v/2}$。用 $\log5<2$ 积分可得 $\|\Phi\|_{L^2(\mathbb R)}^2<2(10+8)=36$。因此
+
+$$
+\begin{aligned}
+\|\mathcal G\iota_N\|^2
+ &<\frac{4(N+1)\cdot36}\Delta<1000^2,\\
+\|B_\infty\|&\le|a_0|+\|V\|+\|\mathcal G\iota_N\|<1030,\\
+E_\infty&=B_\infty^*B_\infty,\qquad
+ \widehat E=\widehat B^*\widehat B,\\
+\|E_\infty-\widehat E\|
+ &<(2060+514\varepsilon)514\varepsilon<\frac1{5000000}.
+\end{aligned}
+$$
+
+这里使用既有长度十界 $|a_0|<3$、$\|V\|<1269/50<26$。$V$ 在 $\widehat B$ 中保持原样，故全部 $322$ 个有号算术项、$25,625,15625$ 处的本原修正及其与 Gamma 核的交叉项均保留；绝对值只用于范数预算。
+
+这把精度任务分成两个明确步骤：共享核模板已控制解析近似误差；还须把含精确对数与有理分段多项式的 $\widehat E$ 积分并包络。若有理矩阵 $E_{\rm rat}$ 满足 $\|E_{\rm rat}-\widehat E\|\le1/20000$，三角不等式就给出 $\|E_{\rm rat}-E_\infty\|<1/10000$。尚未计算这样的全矩阵，也未在 $256$ 格上取得正补空间界；这里没有证明长度十 Schur 正性，也不假设 RH 或 Dirichlet GRH。
+
 **截尾只用来包络耦合。** 完整的边界核可以直接积分，也可用有限指数和包络。对整数 $J\ge1$，令 $b=J-1/2$、$(\nabla_Nx)_0=x_0$、$(\nabla_Nx)_m=x_m-x_{m-1}$（$1\le m<N$）、$(\nabla_Nx)_N=-x_{N-1}$。则
 
 $$

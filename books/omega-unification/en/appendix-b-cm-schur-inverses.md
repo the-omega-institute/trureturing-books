@@ -255,6 +255,71 @@ $$
 
 The last identity holds for every $h\in Q_N\mathcal H_R\cap\mathcal Q$, since $D_\infty^{-1}B_\infty x\in\operatorname{Dom}D_\infty$. Choosing $h=-D_\infty^{-1}B_\infty x$ attains the minimum. Thus nonnegativity of the complete closed form is equivalent to $S_\infty\succeq0$ for this finite matrix. This argument treats the unbounded operator through its form and requires no finite upper bound for the complement block.
 
+**One singular template for every coupling column.** At $R=10$, $N=256$, and $\Delta=5/128$, retain each logarithmic singularity and approximate only their shared smooth remainder. This gives a uniform error budget for the entire residual Gram without requiring a positive complement bound at this partition. The following remains a manual derivation (`ARGUED`). Put
+
+$$
+\begin{aligned}
+r(v)&=H(v)-\log(4/v)\quad(v>0),\qquad r(0)=0,\\
+r(v)&=\sum_{n=1}^\infty\left[
+ \log\left(1+\frac{v^2}{[2\pi(2n-1)]^2}\right)
+ -\log\left(1+\frac{v^2}{(4\pi n)^2}\right)\right],\\
+|r^{(16)}(v)|&\le\frac{2\cdot15!\,\zeta(16)}{(2\pi)^{16}}
+ \qquad(v\in\mathbb R).
+\end{aligned}
+$$
+
+The second identity follows from Euler's products for $\cosh(v/4)$ and $\sinh(v/4)/(v/4)$ and gives a smooth even extension of $r$. The absolute value of the $16$th derivative of $\log(1+v^2/a^2)$ is at most $2\cdot15!/a^{16}$, since both roots $\pm ia$ have distance at least $a$ from the real axis. Summing over the odd and even roots gives the third line; termwise differentiation is valid.
+
+Divide $[0,10]$ into ten unit intervals. At the nodes $v_{\ell j}=\ell+j/15$ ($0\le j\le15$) in $[\ell,\ell+1]$, choose rational numbers $q_{\ell j}$ with denominator $10^{32}$ and $|q_{\ell j}-r(v_{\ell j})|<10^{-30}$, and let $P_\ell$ interpolate these numbers with degree at most $15$. The [rational node data and complete program](https://github.com/the-omega-institute/trureturing-books/issues/4061) check all $160$ node entries; adjacent intervals share endpoints, giving $151$ distinct nodes. Node enclosures use exponential Taylor remainders and the logarithm's inverse-hyperbolic-tangent series. At $v=0$, use $r(0)=0$ directly without sampling the singularity.
+
+The product of node distances in the interpolation remainder is at most $1$ on a unit interval. The sum of absolute Lagrange basis values is at most $30^{15}/15!$: the $j$th denominator has absolute value $j!(15-j)!/15^{15}$, and every numerator factor has absolute value at most $1$. Using $\pi>3$ and $\zeta(16)<2$ gives
+
+$$
+\begin{aligned}
+\sup_{\ell\le v\le\ell+1}|r(v)-P_\ell(v)|
+ &\le\frac4{16\cdot6^{16}}+\frac{30^{15}}{15!\,10^{30}}
+ <\varepsilon,\qquad\varepsilon=10^{-13},\\
+\widehat\Phi(t)&=\operatorname{sgn}(t)
+ \left[\log\frac4{|t|}+P_\ell(|t|)\right]
+ \quad(\ell\le|t|\le\ell+1,\ t\ne0).
+\end{aligned}
+$$
+
+Values at singularities can still be assigned arbitrarily; the kernel error is strictly below $\varepsilon$ for $0<|t|\le10$. This retains the complete Gamma kernel's analytic singularities and discards no high-frequency tail.
+
+Put $\nabla_Nx=(x_0,x_1-x_0,\ldots,x_{N-1}-x_{N-2},-x_{N-1})$ and $\Gamma_N=\nabla_N/\sqrt\Delta$. Define $\mathcal Fz=\sum_{m=0}^Nz_m\Phi(\cdot-t_m)$, obtain $\widehat{\mathcal F}$ by replacing the kernel with $\widehat\Phi$, and set
+
+$$
+\begin{aligned}
+\mathcal G\iota_N&=\mathcal F\Gamma_N,\\
+\widehat B&=Q_N\left[(a_0I+V)\iota_N
+                         +\widehat{\mathcal F}\Gamma_N\right],\\
+\|B_\infty-\widehat B\|^2
+ &\le\frac{4R(N+1)}\Delta\varepsilon^2
+ =263168\varepsilon^2<(514\varepsilon)^2.
+\end{aligned}
+$$
+
+The Hilbert–Schmidt bound sums the squared $L^2$ errors of the columns; $\|\nabla_N\|\le2$ and contractivity of $Q_N$ then give the operator bound. It controls all columns and their arbitrary complex linear combinations simultaneously.
+
+The Gram error also requires a bound for the coupling itself. For $0<v\le1$, $H(v)\le\log(5/v)$; for $v\ge1$, the geometric series and $e>2$ give $H(v)<4e^{-v/2}$. Integrating with $\log5<2$ yields $\|\Phi\|_{L^2(\mathbb R)}^2<2(10+8)=36$. Consequently,
+
+$$
+\begin{aligned}
+\|\mathcal G\iota_N\|^2
+ &<\frac{4(N+1)\cdot36}\Delta<1000^2,\\
+\|B_\infty\|&\le|a_0|+\|V\|+\|\mathcal G\iota_N\|<1030,\\
+E_\infty&=B_\infty^*B_\infty,\qquad
+ \widehat E=\widehat B^*\widehat B,\\
+\|E_\infty-\widehat E\|
+ &<(2060+514\varepsilon)514\varepsilon<\frac1{5000000}.
+\end{aligned}
+$$
+
+Here we use the existing length-ten bounds $|a_0|<3$ and $\|V\|<1269/50<26$. The operator $V$ is retained unchanged in $\widehat B$, preserving all $322$ signed arithmetic terms, the primitive corrections at $25,625,15625$, and their cross terms with the Gamma kernel. Absolute values serve only the norm budget.
+
+This separates two precise tasks: the shared kernel template controls the analytic approximation error; $\widehat E$, containing exact logarithms and rational piecewise polynomials, still requires integration and enclosure. If a rational matrix $E_{\rm rat}$ satisfies $\|E_{\rm rat}-\widehat E\|\le1/20000$, the triangle inequality gives $\|E_{\rm rat}-E_\infty\|<1/10000$. No such full matrix has been computed here, and no positive complement bound has been obtained at $256$ cells. This proves no length-ten Schur positivity and assumes neither RH nor Dirichlet GRH.
+
 **Using truncation to enclose the coupling.** The complete boundary kernel can be integrated directly or enclosed by finite exponential sums. For an integer $J\ge1$, put $b=J-1/2$, $(\nabla_Nx)_0=x_0$, $(\nabla_Nx)_m=x_m-x_{m-1}$ ($1\le m<N$), and $(\nabla_Nx)_N=-x_{N-1}$. Then
 
 $$
