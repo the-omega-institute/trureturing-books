@@ -96,6 +96,30 @@ $$
 Because $(p, q)$ is nonzero, $d := \operatorname{normSq}(p, q) = p^2 + q^2$ is a strictly positive natural number. Adding the two same-denominator fractions produces numerator $q^2 + p^2 = d$ over denominator $d$; since $d \neq 0$, cross-multiplication equates $d/d$ to `IntRatio.ofInt 1`. The full proof is checked by the Lean kernel.
 :::
 
+**A Signed Reference Changes Fidelity Resolution (NUM)**
+
+Take the states $x=(3,4)$ and $y=(4,5)$ within the height horizon $M=5$. For any nonzero reference $r=(p,q)$, apply the fidelity formula to the relative homogeneous pair $(aq-bp,ap+bq)$ to obtain the reading of state $(a,b)$
+
+$$
+F_{(a,b)}(r)=\frac{(ap+bq)^2}{(a^2+b^2)(p^2+q^2)}.
+$$
+
+The orthogonal reference $(q,-p)$ gives the complementary reading $1-F_{(a,b)}(r)$, preserving the absolute gap between the two states. Each orthogonal pair can be compared in the chart $q>0$, $|p|\le q$. Set $t=p/q$ and expand to get
+
+$$
+1025(F_x(r)-F_y(r))=\frac{31(1-t^2)-16t}{1+t^2}.
+$$
+
+For $0\le t\le1$, the right-hand side lies between $-8$ and $31$. Set $t=-u$ with $0<u\le1$. The right-hand side is positive and exceeds $31$ exactly when $u<8/31$. With denominator at most $5$, the only positive reduced fractions satisfying this strict inequality are $1/4$ and $1/5$. Substitution gives the larger gap at $1/5$. Thus $[-1:5]$ and its orthogonal point $[5:1]$ tie for the largest gap over the full signed horizon. The closed error intervals for references $[0:1]$ and $[-1:5]$ first touch at radii $31/2050$ and $206/13325$, respectively.
+
+Allow reduced rational readings in $[0,1]$ with denominator at most $N$. At error radius $E=1/65$, the intervals for reference $[-1:5]$ are separated by $2/13325$, so every $N$ distinguishes the two states. With reference $[0:1]$, the readings are $16/25$ and $25/41$. Their error intervals overlap at $5/8$, and the whole intersection lies inside $(3/5,2/3)$. For any $a/b$ in this open interval, both parenthesized terms are positive integers, so
+
+$$
+b=3(5a-3b)+5(2b-3a)\ge8.
+$$
+
+With $[0:1]$ as the reference, raising the report denominator cap from $7$ to $8$ therefore creates the first ambiguity.
+
 Now feed any nonzero homogeneous pair $(p, q)$ into the rational Cayley map $C(p, q) = \bigl(\operatorname{cayleyX}(p, q),\, \operatorname{cayleyY}(p, q)\bigr)$. It bends the entire projective line $\mathbb{QP}^1$ seamlessly onto the **rational unit circle $S^1(\mathbb{Q})$**. Without a single square root, sine, or cosine, every nonzero integer pair lands squarely on the unit circle:
 
 ::: {.theorem #thm-ch02-cayley-unit title="The Rational Cayley Image Lies on the Unit Circle" lean="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"}
