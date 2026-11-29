@@ -51,11 +51,21 @@ $$
 
 在 $36276.75\le w\le37000$，可让七份与六份分别共用两个阈下质量，再取一层 $65536$ 重的阈上质量。交汇对数、总曝光的规范投影、六份的合计曝光及阈上平方质量组成四维参数盒。两条规范差与两条原始迹差各在对应的相对两面异号。阈值积分随开启时刻连续变化，庞加莱–米兰达定理于是给出共同零点。指数射流及有理马青链提供指数与规范分母的有理计算基础，区间积分和同谱交汇采用书面推导与数值证书。 [排除分支、四面对照与复算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7258752703)
 
-## 倒高度时刻的三个相位读数 {#sec-ou-appa-reciprocal-three-times}
+## 倒高度时标上的相位 Gram 矩阵 {#sec-ou-appa-reciprocal-three-times}
 
 假设经典 RH。沿用[第 3.2 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)的调和权 $w_\gamma$ 与相位和 $Z_T(t)=\sum_{0<\gamma\le T}w_\gamma e^{i\gamma t}$；权重包含解析重数，总和为一。在时刻 $0,1/T,2/T$ 读数，Gram 矩阵为 $G_T=(Z_T((j-k)/T))_{0\le j,k\le2}$。两个时刻时，较小特征值恰是 $1-|Z_T(1/T)|$。
 
-固定 $d=j-k$。由 $|e^{ix}-1|\le|x|$ 和 $\gamma^2/(1/4+\gamma^2)\le1$，有 $|Z_T(d/T)-1|\le |d|N(T)/(T W(T))$。黎曼—冯·曼戈尔特计数给出 $N(T)=O(T\log T)$，分部求和给出 $W(T)\sim(\log T)^2/(4\pi)$，因而每个条目都以 $O(1/\log T)$ 的误差趋于一。把黎曼—冯·曼戈尔特计数式代入调和权的分部求和，乘以 $\log T$ 后，两个小特征值的极限就是 $c_0+c_1+c_2=0$ 上二次型 $2\int_0^1|\sum_{j=0}^2\overline{c_j}e^{ijx}|^2\,dx/x$ 的特征值。取正交归一基 $(1,0,-1)/\sqrt2$、$(1,-2,1)/\sqrt6$。约去共同相位 $e^{ix}$ 后，两个相位和分别正比于 $\sin x$ 与 $1-\cos x$，混合项是非零纯虚数。两个系数的有理包围分别为 $(0.009519,0.009520)$ 与 $(1.759820,1.759821)$。较小系数给出 $G_T$ 到奇异矩阵的算子范数距离的首项。 [三时刻推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262321956)
+由 $|e^{ix}-1|\le |x|$，固定滞后 $d=j-k$ 的条目与 $1$ 之差至多为 $|d|N(T)/(TW(T))$。黎曼—冯·曼戈尔特计数给出 $N(T)=O(T\log T)$，分部求和给出 $W(T)\sim(\log T)^2/(4\pi)$。两个小特征值乘以 $\log T$ 后，趋于 $c_0+c_1+c_2=0$ 上二次型 $2\int_0^1|\sum_{j=0}^2\overline{c_j}e^{ijx}|^2\,dx/x$ 的特征值。在正交归一基 $(1,0,-1)/\sqrt2$、$(1,-2,1)/\sqrt6$ 中，约去共同相位后，两项分别正比于 $\sin x$ 与 $1-\cos x$，混合项非零且为纯虚数。两个极限的有理包围分别为 $(0.009519,0.009520)$ 与 $(1.759820,1.759821)$。较小者给出 Gram 矩阵到奇异矩阵的算子范数距离的首项。 [三时刻推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262321956)
+
+把读数排成三对，就可以用组内差分作为共同参照。记 $L=\log T$、$s=\log L$，把上面的调和权乘以 $1-(\gamma/T)^2$ 后重新归一化。每次试验独立抽取一个纵坐标 $\Gamma$，用 $x=\Gamma/T$ 生成六个相位 $Y_{g,j}=e^{-i(q_g+j)x}$，其中 $q=(0,a,L^2)$、$j=0,1$。令 $b=2\int_0^1(1-x^2)\sin x\,dx/x$、$c^2=2(8(1-\cos 1)-2)/b^2$ 且 $c>0$，取满足 $a=c\sqrt L=(2n+1)\pi$ 的截断高度。
+
+令 $d(x)=1-\cos x$，总体差额为 $\Delta=\lambda_3(\mathbb E YY^*)-\mathbb E d(x)$，其中 $\lambda_3$ 是第三小特征值。用同一批 $N$ 次试验平均 $YY^*$ 和 $d(x)$，得到差额估计 $\widehat\Delta$。第三小特征值的单位特征向量可选得趋于 $z_0=(1,-1,1,-1,1,-1)/\sqrt6$。从 $|z_0^*Y|^2$ 减去同次试验的 $d(x)$，组内平方项恰好抵消，余下
+
+$$
+\frac23 d(x)\bigl[\cos(ax)+\cos(L^2x)+\cos((L^2-a)x)\bigr].
+$$
+
+平方后，三个余弦平方中的常数项给出 $L$ 倍单次方差的极限 $\sigma_2^2\approx 0.0255640732$。取 $N\sim100L^5/s^2$，书面推导给出 $\Delta\sim C_2s/L^3$，其中 $C_2\approx 0.0266452084$，而 $\sqrt{NL}(\widehat\Delta-\Delta)$ 趋于方差为 $\sigma_2^2$ 的中心正态分布。正确读出正号的概率因此趋于 $\Phi(10C_2/\sigma_2)$，落在 $95.21\%$ 与 $95.23\%$ 之间。 [六时刻推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263635428)
 
 ## 三次热迹读数的最优误差与低谱 {#sec-ou-appa-late-heat-inverse}
 

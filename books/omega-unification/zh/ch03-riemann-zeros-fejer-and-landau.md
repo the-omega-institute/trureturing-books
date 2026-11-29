@@ -118,21 +118,13 @@ $$
 把尖锐数据的有限处矩阵系数代入倍增公式，得到陪集和。若提升为零，该公式先迫使实处矩阵系数与源形式的卷积为零；边条件使此卷积在指定类型上具有非零标量，因而源形式也为零。完整证明由 Lean 内核检查。
 :::
 
-**这提供哪一种范数控制？** 以下为手工推导（`ARGUED`），$y$ 仍是上述 $J$ 不变源形式。写 $g_\eta=\operatorname{cosetRep}(\eta)$、$\rho_\eta=\operatorname{vacuumCoeff}(|m|,b,g_\eta)$；陪集项是 $\rho_\eta\langle y',R(g_\eta)y\rangle_S$。若额外知道 $B_\rho=\sum_\eta|\rho_\eta|<\infty$，右平移的酉性与 Cauchy–Schwarz 不等式给出
-
-$$
-\|Ly\|_T^2\le |Ac|B_\rho\,\|y\|_S^2.
-$$
-
-这里保留了额外的绝对可求和条件；不能只凭上述某个矩阵系数和收敛就省略它。另一方面，固定全部数据，并取非零有限维子空间 $W\subset\{y:\operatorname{HasLevel}(y,J)\}$。在其正交归一基 $u_1,\ldots,u_d$ 下，Gram 矩阵 $G_{ij}=\langle Lu_i,Lu_j\rangle_T$ 正定：对非零 $z$，$z^*Gz=\|L\sum_i z_i u_i\|_T^2>0$，严格不等式来自单射性。因此
-
-$$
-\lambda_{\min}(G)\|y\|_S^2
-\le\|Ly\|_T^2\le\lambda_{\max}(G)\|y\|_S^2
-\qquad(y\in W),\qquad\lambda_{\min}(G)>0.
-$$
+**这提供哪一种范数控制？** 以下为手工推导（`ARGUED`），$y$ 仍是上述 $J$ 不变源形式。记 $\rho_\eta=\operatorname{vacuumCoeff}(|m|,b,\operatorname{cosetRep}(\eta))$。若额外知道 $B_\rho=\sum_\eta|\rho_\eta|<\infty$，右平移的酉性与 Cauchy–Schwarz 不等式给出 $\|Ly\|_T^2\le |Ac|B_\rho\|y\|_S^2$。在固定的非零有限维 $J$ 不变源窗口 $W$ 上，单射性给出 $G=L^*L>0$，而 $G$ 的最小与最大特征值分别给出 $\|Ly\|_T^2/\|y\|_S^2$ 的下界和上界。
 
 这个下界依赖所选窗口；随等级、秩或扭曲变化时，控制逆范数还需要一致的估计。凯莱时钟给出另一个可直接计算的区别。在经典 RH 下，各坐标的相位 $c_j=(\rho_j-1)/\rho_j$ 都有单位模，但混合内积 $G_{12}$ 会乘以 $\overline{c_1}c_2$。取由紧群 $U(1)^2\rtimes S_2$ 的 Haar 投影得到的模型提升 $L(y_1,y_2)=(y_1+y_2,y_1,y_2)/\sqrt2$。两列的范数均为 $1$，内积为 $1/2$。模型纵坐标 $\pm1/2$ 给出时钟 $\operatorname{diag}(-i,i)$，将 $e_1+e_2$ 的提升范数平方由 $3$ 改为 $1$。用实际 theta 提升检验这一现象，需要计算该窗口的混合内积。 [紧 Schur 范数算例](appendix-b.md#ex-ou-appb-schur-norm-budget) · [紧群实现与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262337533)
+
+同样的配对还可以约束提升窗口与其反酉像的重叠。考虑一个有限模型，用 $G^{-1/2}$ 归一化两支提升，并假设其轨道由 $\mathrm{SU}(2)\times\mathrm{SU}(2)$ 的两个定义表示与一个重数空间张成。在经典 RH 下，选两个相异的正零点纵坐标 $a<b$，用 $-b,-a,a,b$ 的凯莱相位依次标记积基 $00,01,10,11$。相对扇区的相位互为倒数。令归一化两态为 $x=(3\lvert00\rangle\otimes m_0+4\lvert01\rangle\otimes m_1)/5$ 与 $y=(12\lvert11\rangle\otimes v+5\lvert10\rangle\otimes w)/13$，其中 $m_j$ 是正交归一的重数向量。取反酉 $C=(J_2\otimes J_2\otimes B)K$，其中 $K$ 是坐标复共轭，$J_2$ 把第一个基向量送到第二个，把第二个送到第一个的负向量，$B$ 为斜对称酉矩阵。于是 $C$ 与积作用对易且 $C^2=-I$。
+
+重数为二时，取 $(v,w)=(m_1,m_0)$。此时 $B$ 必为 $J_2$ 的相位倍数，故交叉重叠 $|\langle x,Cy\rangle|$ 恒为 $56/65$。重数为四时，先取 $(v,w)=(m_2,m_3)$，固定实矩阵 $B$，取 $Bm_2=m_0$、$Bm_3=-m_1$，由 $B^2=-I$ 确定另外两列。把 $(v,w)$ 在 $m_2,m_3$ 平面内旋转 $\theta$，两项交叉配对都乘以 $\cos\theta$，故重叠为 $(56/65)|\cos\theta|$。旋转由只作用于重数空间的共同酉变换实现，故对于每个积旋转 $R(g)$，两态之间的全部四个普通配对读数都相同。若要对具体的尖锐 theta 提升使用此读数，仍须实现该积作用及反酉，并给出相容的 theta 核表达。 [有限维算例与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263693615)
 
 从范数估计走到零点排除，还要保证目标零点不会被辅助扭曲抵消。[附录 B.2.3](appendix-b.md#sec-ou-appb-twist-noncancellation)给出素数余项的极点重数公式、无零扭曲的选择与单侧 Landau 引理，并解释为何经典 $\zeta$ 的余项模数取 $1$ 时，选择辅助素数仍可使用模 $8$ 的同余类。坏素数计数中的严格幂次节省保证合格辅助素数不会耗尽；选择先固定离临界线的距离与高度，未给出有效的最小辅助素数界。
 
@@ -357,7 +349,17 @@ $$
 
 窗口平移 $u$ 只影响两个端点各 $|u|$ 以内的零点。对 $|u|\le T/2$，RH 下的零点计数余项将这些零点的总数界为 $O(|u|\log T+\log T/\log\log T)$，并允许端点计入。对更大的 $|u|$，全局计数给出 $O(|u|\log(2+|u|))$。用 $K_B$ 平均，凭其 $O(1/B)$ 的一阶绝对矩及四次衰减，恢复硬截断的代价为 $O(\log T/B+\log T/\log\log T)$。[Carneiro、Chandee 与 Milinovich，第 1 节及定理 1](https://arxiv.org/pdf/1503.00955)
 
-对显式公式中的伽马密度 $\bigl(\operatorname{Re}(\Gamma^\prime/\Gamma)(1/4+it/2)-\log\pi\bigr)/(2\pi)$ 同样恢复硬截断，误差为 $O(\log T/B)$。在 $t\ge 1$ 时该密度为 $\log(t/(2\pi))/(2\pi)+O(t^{-2})$。分部积分给出上式中的端点项及 $O_\lambda(1)$。剩余的振荡积分 $\int_1^T e^{i\lambda t}\,dt/t$ 一致有界。取 $B=\log\log T$，各项误差合并即得所示余项。因此固定模态的 $|S_\lambda(T)|/\log T$ 收敛到 $1/(2\pi|\lambda|)$。[NIST DLMF，式 5.11.2](https://dlmf.nist.gov/5.11.E2)
+伽马密度 $\bigl(\operatorname{Re}(\Gamma^\prime/\Gamma)(1/4+it/2)-\log\pi\bigr)/(2\pi)$ 的积分也可恢复为硬截断，误差为 $O(\log T/B)$。在 $t\ge 1$ 时该密度为 $\log(t/(2\pi))/(2\pi)+O(t^{-2})$。分部积分给出上式中的端点项，剩余的振荡积分 $\int_1^T e^{i\lambda t}\,dt/t$ 一致有界。取 $B=\log\log T$ 并合并误差，得到所示余项和极限 $|S_\lambda(T)|/\log T\to 1/(2\pi|\lambda|)$。[NIST DLMF，式 5.11.2](https://dlmf.nist.gov/5.11.E2)
+
+把频带移到 $\log4$ 附近，就可以读出单个素幂。假设经典 RH 成立，按重数给正负零点纵坐标赋予同一窗的非负谱权 $w(\gamma)$，保留 $|\gamma|\le8192$。令 $M_T=\sum_\gamma w(\gamma)$、$Y_T(c)=\sum_\gamma w(\gamma)\cos(c\gamma)$。在对数伸缩 $c$ 处，两个理想端口给出 $P_\pm=(M_T\pm Y_T(c))/2$。保持零点制备和伸缩不变，把参考相位增加 $\pi$，两端口的理想读数就会互换。若每次曝光有各自的共同倍率，而每个端口在两次曝光中保持固定效率，则两行曝光、两列端口的实测表 $Z$ 给出
+
+$$
+\widehat r=\frac{\sqrt{Z_{00}Z_{11}}-\sqrt{Z_{01}Z_{10}}}{\sqrt{Z_{00}Z_{11}}+\sqrt{Z_{01}Z_{10}}}.
+$$
+
+两项几何平均带有相同的倍率，所以在无加性误差时 $\widehat r=Y_T(c)/M_T$。例如总量为 $16/5$，两次曝光倍率为 $9/10,11/10$，两端口效率为 $11/10,9/10$。若按行读出的四格乘以 $625$ 为 $891,891,1331,891$，两项几何平均之比便是 $9/11$，故归一化带符号读数为 $-1/10$。在这个总量及该读数附近，若两个曝光倍率和两个端口效率都在 $[9/10,11/10]$ 内，各格加性误差至多为 $2\times10^{-8}$，则 $1/64800000$ 是这个读数的最坏误差半径。
+
+取 $w(\gamma)=|\int b(u)e^{iu\gamma}\,du|^2/\int b(u)^2\,du$，其中 $b(u)=\cos^3(\pi u/B)$ 在 $|u|\le B/2$ 上定义，区间外取零，$B=1/64$。在 $c=\log4+\delta+(1+\sigma)s$ 的三处取数，$s=0,\pm h$，$h=2\log(361/360)$。若 $|\delta|\le1/8192$、$|\sigma|\le1/64$，且三处共十二格均满足上述增益和误差界，则以零伸缩处的显式公式归一化，拟合区间 $[1/3,7/20]$ 内的素幂系数，可将 $\Lambda(4)/2$ 的误差压在 $10^{-6}$ 以内。两侧读数定位谱峰的偏移与伸缩，中心读数约束峰高。[条件、误差推导与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263302299)
 
 同一个端点项在无权和与带权和中的差别，可以从临界线反射直接读出。固定 $X=e^\lambda>1$ 且 $\Lambda(X)=0$，记 $\rho=\beta+i\gamma$，$\delta_\rho=\beta-1/2$，并将带权和记作 $W_\lambda(T)=\sum_{0<\gamma\le T}X^{\rho-1/2}$。按重数配对同高的 $\delta_\rho$ 与 $-\delta_\rho$，得到
 
