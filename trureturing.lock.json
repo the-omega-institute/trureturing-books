@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "64592e98803f0b5f02132d0342ff2a54d3bfc7b0",
-  "pinned_at": "2026-12-03T09:24:43Z",
+  "pinned_at": "2026-12-03T09:50:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -33918,6 +33918,19 @@
       "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
       "line": 24,
       "signature": "theorem LFunction_eq_zero_re : DirichletLZerosOnLine",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH.LFunction_eq_zero_re_of_isPrimitive": {
+      "module": "D5/S3/Zeros/GRH",
+      "name": "LFunction_eq_zero_re_of_isPrimitive",
+      "kind": "theorem",
+      "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
+      "line": 26,
+      "signature": "theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
