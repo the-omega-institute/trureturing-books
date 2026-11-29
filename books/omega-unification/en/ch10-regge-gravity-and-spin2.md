@@ -249,6 +249,28 @@ For $u^{12}\le 1000/999$, choose a starting edge $s$ with an edge at distance $1
 
 Each squared length differs from $1$ by at most $1/1000$, so the preceding Gram and shape estimates apply to this whole family. The starting edge $s$ and an edge at distance $12$ attain the ratio $u^{12}$. Thus the largest squared-length ratio on $C$ in this tolerance interval is exactly $(F/r)^{12}$. In particular, all edges in $C$ have equal squared lengths at $F=r$.
 
+**Sharp shape bound from the local squared-edge spread (hand derivation and exact enumeration, `ARGUED / NUM`).** Divide each squared edge of a simplex by its largest squared edge $Q_\sigma$. Write $d_{ij}$ for the normalized squared lengths and let $a\le d_{ij}\le1$ for $i\ne j$. For $7/12<a\le2/3$, the smallest possible $\chi_\sigma$ is
+
+$$
+\min \chi_\sigma=\frac{12a-7}{16}.
+$$
+
+The minimum is attained when the longest edges form a disjoint edge and triangle, with all other edges of squared length $a$. At $a=2/3$, two disjoint longest edges with all remaining squared lengths equal to $a$ also attain the minimum. At $a=7/12$ the first pattern gives a rank-three boundary configuration with zero four-volume.
+
+To see why the box is Euclidean up to that boundary, take $D=(d_{ij})$ with zero diagonal and $\sum_i x_i=0$. If the positive coordinates have sum $s$, the negative coordinates have absolute sum $s$ as well. With $p$ positive and $q$ negative coordinates, Cauchy–Schwarz gives $s^2\le pq\|x\|^2/(p+q)\le6\|x\|^2/5$. Thus the centered Gram form satisfies $-x^{\mathsf T}Dx/2\ge\|x\|^2/2-(1-a)s^2\ge(12a-7)\|x\|^2/10$. At $a=7/12$, equality for nonzero $x$ requires groups of two and three with squared length $1$ inside each group and $a$ across the groups. For this pattern the nullspace is the line of vectors constant on each group with total sum zero.
+
+In normalized units the edge Gram matrix based at vertex $0$ is $G_{ij}=(d_{0i}+d_{0j}-d_{ij})/2$ for $1\le i,j\le4$, and $\chi_\sigma=\det G$. It is affine in the ten squared edges, and each list lies on a face with a longest edge fixed at $1$. Strict concavity of $\log\det G$ on positive-definite matrices reduces the minimum on that face to its corners. It also excludes equality at a mixture of distinct corners because the edge-to-Gram map is injective.
+
+For the corner calculation, let the nonempty set of longest edges run over the $1023$ subsets of the ten edges. Substitute $a=(7+8t)/(12(1+t))$. Let $A$ and $B$ be $24G$ at $a=7/12$ and $a=2/3$ respectively, for the same longest-edge set. The coefficients of
+
+$$
+\det(A+tB)-12^4t(1+t)^3
+$$
+
+give an integer check of the entire interval because $A+tB=24(1+t)G$ and $12a-7=t/(1+t)$. For degree $k$, sum the determinants made by taking $k$ columns from $B$ and the other columns from $A$, and subtract the degree-$k$ coefficient of $12^4t(1+t)^3$. In degrees $0$ through $4$ the zero counts are $(10,10,10,10,25)$ and the smallest positive coefficients are $(6720,19536,19728,6912,768)$, with every coefficient nonnegative. The ten identically zero polynomials have the edge-and-triangle pattern. The fifteen additional zeros in degree $4$ have two disjoint longest edges. The constant and leading coefficients give the endpoint checks.
+
+Consequently, a bound $R$ on the largest-to-smallest squared-edge ratio guarantees any prescribed floor $c$ with $0<c\le1/16$ exactly when $R\le12/(7+16c)$. The edge-and-triangle example proves sharpness by taking a slightly larger spread. For the periodic reading above, the ordered comparisons give $R\le Fr$ in every simplex. Hence $Fr\le12/(7+16c)$ certifies the floor for any shared positive squared-edge assignment that passes the comparisons.
+
 **Scale consistency on the periodic lattice (hand derivation, `ARGUED`).** Suppose the finite reading in each 4-simplex $\sigma$ gives labeled squared-edge ratios, and choose a representative $q^\sigma$. If the six squared edges of a shared tetrahedron are proportional on its two sides, any shared edge $e$ gives the same transition ratio $t_{\sigma\tau}=q^\sigma_e/q^\tau_e$. A single periodic squared-edge metric requires positive scales $s_\sigma$ with $s_\tau/s_\sigma=t_{\sigma\tau}$. The transition ratios must therefore multiply to $1$ along every closed dual path. Conversely, if every loop has product $1$, choose a scale in one simplex and propagate it along paths. The result is independent of the path. The simplices incident to an edge are connected through facets containing that edge, so the scaled squared length of each edge is uniquely defined once the initial scale is fixed.
 
 Around a triangular hinge, use the same hinge edge in every ratio. All factors cancel. On the $4^4$ periodic lattice, four additional checks come from the coordinate windings. The dual two-cells are bounded by the hinge loops, so unit products on those loops make the product a multiplicative homomorphism on first homology. The four coordinate windings generate this group, and unit products on all four suffice.
