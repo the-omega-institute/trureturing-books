@@ -218,18 +218,6 @@ First fix $q(\sigma)=m+\delta$. Normalizing the thermal weights at the first sca
 
 At the central reading, $0\le q''(u)\le Y^2$. Replacing each curve by its tangent therefore shifts the upper and lower reading extrema by remainders between $0$ and $Y^2t^2/2$. Their difference has absolute value at most $Y^2t^2/2$. The tangent readings span exactly $\Delta|t|$. If $\Delta>0$, then at $|t|=2\varepsilon/\Delta$ the reading tolerance and the cutoff displacement make equal first-order contributions to the width.
 
-**Extrapolation with uncertainty in the common readings (hand derivation).** Take two spectra with positive real weights and squared mass ratios $0\le y\le Y$ that balance exactly at $u_0<u_1$. The common readings are known only to lie in positive intervals $A=S(u_0)\in[a_0,a_1]$ and $B=S(u_1)\in[c_0,c_1]$. Test an extra reading at $0<v<u_0$. Set $h=u_1-u_0$, $p=(u_0-v)/h$, $b=e^{-hY}$ and $m=B/A$. If $Y=0$, both spectra are massless and the gap is zero whenever the readings are feasible. If $Y>0$, the feasible means form the interval $I=[\max(b,c_0/a_1),\min(1,c_1/a_0)]$. An empty $I$ rules out exact balance under the mass cap for the given reading intervals.
-
-In the coordinate $x=e^{-hy}$, dividing the thermal weights by the first reading gives a probability distribution of mean $m$. Jensen’s inequality and the secant of the convex function $x^{-p}$ on $[b,1]$ give the largest absolute gap at $v$ as $A g(m)$, where $k=(b^{-p}-1)/(1-b)$ and $g(m)=1+k(1-m)-m^{-p}$. The single node $m$ and the distribution on $b,1$ with the same mean attain the lower and upper readings. At fixed $m$, the largest available first reading is $\min(a_1,c_1/m)$, so it suffices to maximize $\min(a_1,c_1/m)g(m)$.
-
-Let $r=c_1/a_1$. The objective is proportional to $g$ to the left of $r$ and to $g/m$ to the right. Differentiation gives their peaks at $t=(p/k)^{1/(p+1)}$ and $s=((p+1)/(1+k))^{1/p}$, respectively, with $b<s<t<1$. Indeed $g$ vanishes at $b,1$ and is positive between them, and the derivative of $g/m$ at $t$ is $-g(t)/t^2<0$. Clip $r$ to $[s,t]$ and then to $I$ to obtain the maximizing mean $m_*$. The sharp gap is
-
-$$
-D_*=\min(a_1,c_1/m_*)\,g(m_*).
-$$
-
-Swapping the towers reverses the sign of the difference. Mixing the two endpoint distributions at the same maximizing $(A,B)$ realizes every signed difference in $[-D_*,D_*]$. For example, take $(v,u_0,u_1)=(1,2,3)$, $b=1/4$, $A\in[1,12]$ and $B\in[2,3]$. The rectangle’s only feasible corner $(12,3)$ gives zero gap. At the maximizing readings $(15/2,3)$, the two towers give $75/4$ and $51/2$ at $v$, a gap of $27/4$.
-
 **Six readings and sharp bounds on the cubic heat-trace coefficient (hand derivation, `ARGUED`).** As the mass cap recedes, write $\mu_b$ for the normalized thermal probability on $x\in[b,1]$. Take $m\in(0,1)$ and $0<p<r_0<u_0/h$, and set $a=r_0-p$, $L=|\log b|$, and $z=\log(x/b)$. Let $D_q(x)=x^{-q}-m^{-q}+qm^{-q-1}(x-m)$ and suppose the earlier reading gives $C_b=b^{-a}\int D_p\,\mathrm d\mu_b\to c>0$. Push $b^{-a}D_p(x)e^{-az}\,\mathrm d\mu_b$ to the $z$ coordinate and call the resulting measure $\nu_b$. Its exponential moment is $C_b$. If its moments of degrees zero through two tend to $(\lambda,k,J)$ with $k>0$, the third moment $H_b=\int z^3\,\mathrm d\nu_b$ has limiting lower bound $J^2/k$, by integrating $z(z-J/k)^2\ge0$.
 
 Put $u=k/\lambda$ and $v=J/\lambda-u^2$. If $v=0$, the limiting measure concentrates at $u$ and $H_b\to\lambda u^3$. If $v>0$, consider the two-point measures with $0<d\le u$ and
@@ -471,7 +459,7 @@ An absolute error bound $\tau$ in $S(u_0+2h)$ gives $\delta=\tau/[S(u_0)L^2a\var
 
 Take $g=x^2$, $H_g=(x-b)(1-x)$, any positive affine $W$, and $f=-H_g^3/W^2$. Since $E_\nu W=W(m)$, the exact sharp upper bound is $-\delta^3/W(m)^2$ throughout $0\le\delta\le H_g(m)$. Take the law on the two roots of $H_g=\delta W/W(m)$ with weights determined by the mean to attain equality. The roots straddle $m$, with a coincident root giving the point law at $m$.
 
-Take $b=1/4$, $m=1/2$, $W=1$, $u_0=h$, and $\delta=5/64$. The two integer spectra of the preceding section have multiplicities $3458,494$ at $x=3/8,7/8$ and $3584,273$ at $x=13/32,1$, respectively. Both readings at $h,2h,3h$ are $1729,1729/2,32851/64$. Expanding $-H_g^3$, the terms of degrees zero through two are fixed by the three readings, leaving the observable combination
+Take $b=1/4$, $m=1/2$, $W=1$, $u_0=h$, and $\delta=5/64$. The two integer spectra in [A.6.3](#sec-ou-appa-heat-tied-endpoints) have multiplicities $3458,494$ at $x=3/8,7/8$ and $3584,273$ at $x=13/32,1$, respectively. Both readings at $h,2h,3h$ are $1729,1729/2,32851/64$. Expanding $-H_g^3$, the terms of degrees zero through two are fixed by the three readings, leaving the observable combination
 
 $$
 -\frac{245}{64}S(4h)+\frac{87}{16}S(5h)-\frac{15}{4}S(6h)+S(7h).
