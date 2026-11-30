@@ -366,6 +366,15 @@ $$
 
 Lean verifies the [single-prime support bound](lean:D5/S3/Observer/Hilbert/NymanPrimePowerGram.prime_power_weighted_gram_lower) from the weighted coefficient sum to the half-line synthesis norm. The proof uses the complete jump-energy estimate from [Balazard's dual vectors](https://arxiv.org/html/1812.04309v1#Thmprop2). The coefficient-control constant depends only on $p$. For $p=2$ it is $45/4$. To use this constant in the weighted residual certificate above, the actual error vector $d=r/s-b_*$ must also have the indicated support.
 
+**The sharp jump bound for finitely many primes.** Fix a finite set of primes $S$. Suppose every nonzero $c_i$ has all prime factors of $i$ in $S$, so $i=1$ is allowed even for $S=\varnothing$. The [greatest lower constant for the complete jump energy](lean:D5/S3/Observer/Hilbert/NymanSmoothJumpSharpness.smooth_jump_lower_optimal) is
+
+$$
+\sum_{m\ge1}|J_m(c)|^2\ge C(S)\sum_{i=1}^K|c_i/i|^2,
+\qquad C(S)=\frac{\pi^2}{6}\prod_{p\in S}\frac{p-1}{p+1}.
+$$
+
+The entry $G_{ij}$ factors into $p^{-|v_p(i)-v_p(j)|}$ over $p\in S$. The one-prime geometric lower bounds multiply, and restriction to the actual indices preserves the matrix inequality. To approach equality, use every index $i=\prod_{p\in S}p^{a_p}$ with $0\le a_p\le L$, set $b_i=(-1)^{\sum_{p\in S}a_p}$ there, and set all other entries to zero. The ratio $b^*Gb/\sum_i|b_i|^2$ then factors into one term per prime, and each term tends to $(p-1)/(p+1)$ as $L$ increases. For empty $S$ the product is $1$, and the vector at index $1$ attains equality. The jump comparison gives $\|T_Kc\|_2^2\ge (C(S)/5)\sum_i|c_i/i|^2$. The optimal constant for that synthesis inequality remains open here.
+
 **Finite step certificates for the actual zero-tail basis.** Fix $K\ge2$. For the explicit basis $Z_k=e_k-e_1/k$ ($2\le k\le K$), the functions $\psi_k=\rho_k-\rho_1/k$ are exactly constant on reciprocal integer cells:
 
 $$
