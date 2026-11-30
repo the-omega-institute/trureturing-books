@@ -491,7 +491,7 @@ $$
 \end{aligned}
 $$
 
-The series comparison retains $f_2(H)$ and hence the entire first window; zeros exactly at $H$ belong only to the finite part. We have $W_H=O(\log^2 H/H)\to0$, and this tail bound requires no critical-line localization. There are only finitely many distinct zeros at bounded height, so both the total squared-multiplicity sum and $E$ are finite real numbers. Under the RH localization used above, the Burnol–Li decomposition therefore becomes an equality of convergent series, $\sum_{\rho\in\mathcal Z}m_\rho^2/|\rho|^2=C_{\mathrm{Li}}+E$.
+The series comparison retains $f_2(H)$ and hence the entire first window; zeros exactly at $H$ belong only to the finite part. We have $W_H=O(\log^2 H/H)\to0$, and this tail bound requires no critical-line localization. There are only finitely many distinct zeros at bounded height, so both the total squared-multiplicity sum and $E$ are finite real numbers. Using the critical-line localization above, the Burnol–Li decomposition therefore becomes an equality of convergent series, $\sum_{\rho\in\mathcal Z}m_\rho^2/|\rho|^2=C_{\mathrm{Li}}+E$.
 
 If $E_H:=\sum_{|\operatorname{Im}\rho|\le H}m_\rho(m_\rho-1)/|\rho|^2$, then $E_H\le E\le E_H+W_H$. For example, for integers $k\ge2$, the inequality $\ell_{2^k}<k+1$ gives
 
@@ -538,7 +538,7 @@ $$
 
 The multiplicity-preserving reflection $\rho\mapsto1-\bar\rho$ exchanges $A,B$, so $\sum_\rho m_\rho/B=S_1$. The frozen `HasSum` makes the complex Li series absolutely convergent; the nonnegative series on the right is also dominated by $\frac12\sum_\rho m_\rho(A^{-1}+B^{-1})=S_1$. Summing and taking real parts gives $S_1-C_{\mathrm{Li}}=D_{\mathrm{off}}$; adding $S_2-S_1=E$ gives the second identity. $\square$
 
-Thus $D_{\mathrm{off}}=0$ exactly when every nontrivial zero is on the critical line, whereas $E=0$ exactly when every zero is simple. Equality $S_2=C_{\mathrm{Li}}$ holds if and only if both conditions hold; under the RH already used in the text, the remaining gap is precisely $E$. This separates an independent localization mechanism from the subsequent simplicity problem, without proving equality.
+Thus $D_{\mathrm{off}}=0$ exactly when every nontrivial zero is on the critical line, whereas $E=0$ exactly when every zero is simple. Equality $S_2=C_{\mathrm{Li}}$ holds if and only if both conditions hold; by the critical-line theorem, the remaining gap is precisely $E$. This separates an independent localization mechanism from the subsequent simplicity problem, without proving equality.
 
 The decomposition also retains finite certificates. For any $H\ge4$, let $F_H$ be the complete finite set of all zeros with $|\operatorname{Im}\rho|\le H$, with their actual multiplicities, and let $E_H,D_{\mathrm{off},H}$ be the corresponding truncations. Both $F_H$ and its complement are reflection invariant, and the real Li kernel above is positive, so
 

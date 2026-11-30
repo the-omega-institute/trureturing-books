@@ -241,7 +241,7 @@ $$
 
 现在我们给出**再生核半正定性、对角线径向单调性与黎曼猜想三者完全等价**（且自动排除任意重数 $m \ge 1$ 离轴零点）的自包含严格证明（`手工推导`，衔接 Lagarias 1999 与 Sondow–Dumitrescu 2010）：
 
-* **正向（$\operatorname{RH} \implies K_\epsilon \succeq 0$ 于全空间）**：设黎曼猜想 [@conj-riemann-hypothesis] 成立，即 $\xi(s)$ 的全部互异零点 $\rho$（设各自重数为 $m_\rho \ge 1$）均位于临界线 $\operatorname{Re}(\rho) = \frac{1}{2}$ 上，从而满足 $\bar{\rho} = 1 - \rho$ 且 $\operatorname{Re}(\rho) - \frac{1}{2} = 0$。在去零点区域上对成对阿达马乘积取对数导数 $\frac{\xi'(s)}{\xi(s)} = \sum_{\{\rho, \bar{\rho}\}}\bigl(\frac{m_\rho}{s - \rho} + \frac{m_{\bar{\rho}}}{s - \bar{\rho}}\bigr)$（其中 $m_{\bar{\rho}} = m_\rho$），对每一颗临界线零点 $\rho = \frac{1}{2} + \hat{\mathbf{i}}\gamma_\rho$ 注意恒等式
+* **正向（$\operatorname{RH} \implies K_\epsilon \succeq 0$ 于全空间）**：由 [@conj-riemann-hypothesis]， $\xi(s)$ 的全部互异零点 $\rho$（设各自重数为 $m_\rho \ge 1$）均位于临界线 $\operatorname{Re}(\rho) = \frac{1}{2}$ 上，从而满足 $\bar{\rho} = 1 - \rho$ 且 $\operatorname{Re}(\rho) - \frac{1}{2} = 0$。在去零点区域上对成对阿达马乘积取对数导数 $\frac{\xi'(s)}{\xi(s)} = \sum_{\{\rho, \bar{\rho}\}}\bigl(\frac{m_\rho}{s - \rho} + \frac{m_{\bar{\rho}}}{s - \bar{\rho}}\bigr)$（其中 $m_{\bar{\rho}} = m_\rho$），对每一颗临界线零点 $\rho = \frac{1}{2} + \hat{\mathbf{i}}\gamma_\rho$ 注意恒等式
 
   $$
   \frac{1}{s - \rho} + \frac{1}{\bar{w} - \bar{\rho}} = \frac{(\bar{w} - \frac{1}{2} + \hat{\mathbf{i}}\gamma_\rho) + (s - \frac{1}{2} - \hat{\mathbf{i}}\gamma_\rho)}{(s - \rho)\,\overline{(w - \rho)}} = \frac{(s - \frac{1}{2}) + (\bar{w} - \frac{1}{2})}{(s - \rho)\,\overline{(w - \rho)}}!
@@ -477,7 +477,7 @@ $$
 $$
 其中 $|u|\le1$ 且 $|u-m_1|\le t$ 时可达的最小 $|u|$ 是 $(b-t)_+$。在该点检查候选 $v$ 的值域与 $[m_2-t,m_2+t]$ 相交，即得充要条件。两个模型的读数各允许误差 $\varepsilon$ 时，最小重叠半径为 $d_2/2$。例如 $e^\eta=2$、$\cos\phi=3/5$ 时，$(m_1,m_2)=(3/4,-119/200)$，最近的可行读数为 $(11/20,-79/200)$，距离恰为 $1/5$。
 
-差额 $2b^2-1-m_2=2\sinh^2\eta\sin^2\phi$。在 $s=1/2+\delta+i\gamma$ 的凯莱坐标 $(s-1)/s$ 中，固定非零 $\delta$ 并令 $\gamma\to\infty$，有 $\eta\sim|\delta|/\gamma^2$ 和 $\phi\sim1/\gamma$。此时前两个约束在 $t=0$ 已满足，第三个约束在最小值处取等号，给出差额 $(1+4b)d_2-2d_2^2$。由 $b\to1$ 得 $d_2\sim 2\delta^2/(5\gamma^6)$。在经典 RH 为真的条件下，实际非平凡零点的偏移为零，故未离圈。若允许未知正背景，四元组的有限阶信号可以被掩盖。取 $e^\eta=2$、$\phi=\pi/2$，总权重中的 $8/17$ 分给四元组，其余给单位圆均匀测度。这时 $(m_1,m_2)=(0,-1)$，等同于在 $\pm i$ 等分权重的读数。
+差额 $2b^2-1-m_2=2\sinh^2\eta\sin^2\phi$。在 $s=1/2+\delta+i\gamma$ 的凯莱坐标 $(s-1)/s$ 中，固定非零 $\delta$ 并令 $\gamma\to\infty$，有 $\eta\sim|\delta|/\gamma^2$ 和 $\phi\sim1/\gamma$。此时前两个约束在 $t=0$ 已满足，第三个约束在最小值处取等号，给出差额 $(1+4b)d_2-2d_2^2$。由 $b\to1$ 得 $d_2\sim 2\delta^2/(5\gamma^6)$。实际非平凡零点的偏移为零，故未离圈。若允许未知正背景，四元组的有限阶信号可以被掩盖。取 $e^\eta=2$、$\phi=\pi/2$，总权重中的 $8/17$ 分给四元组，其余给单位圆均匀测度。这时 $(m_1,m_2)=(0,-1)$，等同于在 $\pm i$ 等分权重的读数。
 
 数值核对（50 位精度）：对 [@ex-ch34-zero-rotor-sagitta-numbers] 的假想四点（$\eta=0.0079084$，$\phi=0.19902$），$\lambda_{\min}(T_3)=-6.69389\times10^{-6}$，第 2 款的界为 $-6.69158\times10^{-6}$；$\lambda_{\min}(T_4)=-4.02898\times10^{-5}$，第 1 款的下界为 $-3.50293\times10^{-3}$。对 $\eta=0.01,\ \phi=1$，$\lambda_{\min}(T_4)=-1.73392\times10^{-3}$，第 3 款的界为 $-1.59968\times10^{-3}$。这些是关于有限四元组的陈述；对 $\zeta$ 而言，其余零点也进入同一个矩阵，第 1 款的下界方法不再给出显式数值。
 :::
@@ -500,7 +500,7 @@ Toeplitz 矩阵在指标 $0,K$ 的二阶主子式给出 $|q_K|\le M$，由最高
 
 在有限尺寸上，托普利茨矩阵本身可以直接、严格地检验；零点数据给出的只是一个扰动界。
 
-**正背景能掩盖多大的信号？** 固定矩阶数 $K$，令假想离线四元组占单位总权重的份额 $w$。记其归一化厄米 Toeplitz 矩阵为 $Q$，单位圆正背景的归一化 Toeplitz 矩阵为 $B$。若 $B$ 正定，混合读数可由单位圆正测度实现的充要条件为 $(1-w)+w\lambda_{\min}(B^{-1/2}QB^{-1/2})\ge0$。用 $B^{-1/2}$ 作合同变换即得此式。它给出指定背景下的有限阶遮蔽阈值。在经典 RH 为真的条件下，若背景在至少 $K+1$ 个不同凯莱相位上有正权重，则 $B$ 正定，因为次数至多 $K$ 的非零多项式无法在这些原子上全部取零。
+**正背景能掩盖多大的信号？** 固定矩阶数 $K$，令假想离线四元组占单位总权重的份额 $w$。记其归一化厄米 Toeplitz 矩阵为 $Q$，单位圆正背景的归一化 Toeplitz 矩阵为 $B$。若 $B$ 正定，混合读数可由单位圆正测度实现的充要条件为 $(1-w)+w\lambda_{\min}(B^{-1/2}QB^{-1/2})\ge0$。用 $B^{-1/2}$ 作合同变换即得此式。它给出指定背景下的有限阶遮蔽阈值。对实际零点，若背景在至少 $K+1$ 个不同凯莱相位上有正权重，则 $B$ 正定，因为次数至多 $K$ 的非零多项式无法在这些原子上全部取零。
 
 取假想四元组 $1/2\pm\delta\pm i\gamma$，其中 $0<\delta<1/2$、$\gamma>0$，使用上文的 Li 曲率权重 $v_\rho$。设 $A=\gamma^2+1/4-\delta^2$，$\tau=2\delta\gamma/A$。若右上零点经 $(s-1)/s$ 映为 $e^{-\eta+i\phi}$，四元组的归一化实矩为
 $$

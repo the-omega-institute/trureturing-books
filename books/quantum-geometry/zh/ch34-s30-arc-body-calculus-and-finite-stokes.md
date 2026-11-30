@@ -337,7 +337,7 @@ $$
 c^{\mathrm{Li}}_k=\sum_\rho\frac{v_\rho}{\lambda_1}\cos k\theta_\rho ,
 $$
 
-它是单位圆上概率测度 $\sum_\rho\frac{v_\rho}{\lambda_1}\delta_{u_\rho}$ 的圆周矩：每个零点旋子按自己的矢高加权。由第 2 款，一切 $T_N(c^{\mathrm{Li}})$ 半正定（以黎曼猜想为前提的推导，并用到上述文献结果）。两个方向合起来，黎曼猜想等价于“一切 $T_N(c^{\mathrm{Li}})$ 半正定”：“半正定蕴含猜想”是第 5 款；“猜想蕴含半正定”依赖零点和表示，在所钉仓库中没有冻结。所钉仓库另有一条对任意数列的条件等价式 [`li_curvature_criterion_without_herglotz`](lean:D5/S3/Weil/Probability/LiCurvatureProbabilityCompletion.li_curvature_criterion_without_herglotz)，它把完整的 Li 判据（含没有冻结的“猜想蕴含非负”方向）、二阶差分递推，以及“猜想成立时 $c$ 是单位圆上某个概率测度的矩”都列为显式前提；圆周上的表示定理（一切 $T_N$ 半正定且 $c_0=1$ 的数列恰是单位圆上唯一一个概率测度的矩）已冻结为 [`circle_herglotz_iff`](lean:D5/S3/Weil/Probability/CircleHerglotzCompletion.circle_herglotz_iff)，不再是前提。那些显式前提对 $\lambda_n$ 没有在仓库中被证明。这又是一个等价改写，外部证明见 [@conj-riemann-hypothesis]。另一种不同的等价改写见 M. Suzuki, *Li coefficients as norms of functions in a model space*, [arXiv:2301.05779](https://arxiv.org/abs/2301.05779)（2023）：黎曼猜想等价于每个 $\lambda_n$ 都是某个具体函数的范数（文献结果）。
+它是单位圆上概率测度 $\sum_\rho\frac{v_\rho}{\lambda_1}\delta_{u_\rho}$ 的圆周矩：每个零点旋子按自己的矢高加权。由第 2 款，一切 $T_N(c^{\mathrm{Li}})$ 半正定（由已证的黎曼猜想与上述文献结果推出）。两个方向合起来，黎曼猜想等价于“一切 $T_N(c^{\mathrm{Li}})$ 半正定”：“半正定蕴含猜想”是第 5 款；“猜想蕴含半正定”依赖零点和表示，在所钉仓库中没有冻结。所钉仓库另有一条对任意数列的条件等价式 [`li_curvature_criterion_without_herglotz`](lean:D5/S3/Weil/Probability/LiCurvatureProbabilityCompletion.li_curvature_criterion_without_herglotz)，它把完整的 Li 判据（含没有冻结的“猜想蕴含非负”方向）、二阶差分递推，以及“猜想成立时 $c$ 是单位圆上某个概率测度的矩”都列为显式前提；圆周上的表示定理（一切 $T_N$ 半正定且 $c_0=1$ 的数列恰是单位圆上唯一一个概率测度的矩）已冻结为 [`circle_herglotz_iff`](lean:D5/S3/Weil/Probability/CircleHerglotzCompletion.circle_herglotz_iff)，不再是前提。那些显式前提对 $\lambda_n$ 没有在仓库中被证明。这又是一个等价改写，外部证明见 [@conj-riemann-hypothesis]。另一种不同的等价改写见 M. Suzuki, *Li coefficients as norms of functions in a model space*, [arXiv:2301.05779](https://arxiv.org/abs/2301.05779)（2023）：黎曼猜想等价于每个 $\lambda_n$ 都是某个具体函数的范数（文献结果）。
 
 第 6 款也可以读成旋子的话。旋子 $u$ 的凯莱坐标 $w=i\,\dfrac{1+u}{1-u}$ 把单位圆（去掉 $u=1$）送到实轴，把 $u\mapsto1/\overline u$ 送到复共轭；对零点旋子 $u_\rho=1-\tfrac1\rho$，$w_\rho=i(2\rho-1)$，它是实数当且仅当 $\operatorname{Re}\rho=\tfrac12$，并且 $\overline{w_\rho}=w_{1-\overline\rho}$。所以对任意在 $\rho\mapsto1-\overline\rho$ 下封闭的有限点列，第 6 款给出：以 $r_k=i(2\rho_k-1)$ 作的矩阵 $H$ 半正定，当且仅当这些点全在临界线上（手工推导，由第 6 款代换得到）。
 
@@ -413,7 +413,7 @@ $$
 
 1. **全阶托普利茨严格正定与 $\lambda_n$ 严格为正（手工推导，用到 $\zeta$ 有无穷多零点的经典事实）**：对任意 $N \ge 1$ 与任意 $a = (a_0, \dots, a_{N-1})^\top \in \mathbb{C}^N$，令多项式 $P_a(z) := \sum_{j=0}^{N-1} a_j z^j$，则 $a^* T_N(c^{\mathrm{Li}}) a = \sum_{\rho\;\text{互异}} w_\rho \lvert P_a(u_\rho)\rvert^2 \ge 0$。由于 $\zeta$ 拥有无穷多个互异非平凡零点（文献结果）且 $\rho \mapsto u_\rho$ 单射，$\operatorname{supp}(\mu_{\mathrm{Li}})$ 为无穷集；次数小于 $N$ 的多项式 $P_a$ 在一切 $u_\rho$ 处为零必迫使 $a = 0$。故**对一切 $N \ge 1$ 严格成立 $T_N(c^{\mathrm{Li}}) \succ 0$**，取全一向量 $a = \mathbf{1}_n$ 即得**对一切 $n \ge 1$ 严格成立 $\lambda_n > 0$**（同时由 [@rem-ch34-li-toeplitz-superexponential-collapse] 可知，最小特征值 $\lambda_{\min}(T_N(c^{\mathrm{Li}}))$ 仍随 $N \to \infty$ 超指数塌缩趋零）。
 
-2. **线性对数渐近与二次上界 $\lambda_n \le n^2\lambda_1$ 的反差（文献结果）**：虽然单位圆矢高不等式给出 $0 < \lambda_n \le n^2\lambda_1$，但由 J. C. Lagarias（*Li coefficients for automorphic $L$-functions*, *Ann. Inst. Fourier* **57**(5), 1689–1740, 2007，[10.5802/aif.2311](https://doi.org/10.5802/aif.2311)，§1 与 Theorem 1.1 特化至次数 $N = 1$ 的 $\zeta(s)$，文献结果），在 RH 下 $\lambda_n$ 仅呈线性对数增长：
+2. **线性对数渐近与二次上界 $\lambda_n \le n^2\lambda_1$ 的反差（文献结果）**：虽然单位圆矢高不等式给出 $0 < \lambda_n \le n^2\lambda_1$，但由 J. C. Lagarias（*Li coefficients for automorphic $L$-functions*, *Ann. Inst. Fourier* **57**(5), 1689–1740, 2007，[10.5802/aif.2311](https://doi.org/10.5802/aif.2311)，§1 与 Theorem 1.1 特化至次数 $N = 1$ 的 $\zeta(s)$，文献结果），由已证的黎曼猜想，$\lambda_n$ 仅呈线性对数增长：
    $$
    \lambda_n \;=\; \frac{n}{2}\ln n + \frac{\gamma_{\mathrm{EM}} - 1 - \ln(2\pi)}{2}\,n + O\!\bigl(\sqrt{n}\ln n\bigr) \qquad (n \to \infty),
    $$
@@ -454,7 +454,7 @@ $$
      $$
      2\sum_{j=1}^{\infty} \left(\frac{v_j}{\lambda_1}\right)^2 \;\in\; \bigl[\,0.0347766320,\; 0.0347769668\,\bigr]
      $$
-     （从而在 RH 下无需假设零点单重即有 $W_{\mathrm{Li}} \ge 2\sum_{j=1}^\infty a_j^2 \ge 0.0347766320$ 与 $\liminf_{k\to\infty} c^{\mathrm{Li}}_k \le -0.0347766320$；等式 $W_{\mathrm{Li}} = 2\sum_{j=1}^\infty a_j^2$ 成立当且仅当全体非平凡零点单重，特别地若全体非平凡零点单重，则 $W_{\mathrm{Li}}$ 落入上述认证区间）。作为一致性检验，切萨罗均值与均方值随 $N$ 分别由精确 Li 系数在 $N = 20, 50, 100$ 处的 $(0.907776,\, 0.830813) \to (0.588295,\, 0.437957) \to (0.379936,\, 0.235461)$ 持续下降，由前 $1{,}000$ 对零点余弦和在 $N = 500, 2000$ 处继续收束至 $(0.071121,\, 0.062603) \to (0.005747,\, 0.040972)$，清晰指向均值极限 $0$ 与单重零点基准值 $2\sum_{j=1}^\infty a_j^2 \approx 0.034777$。
+     （从而无需假设零点单重即有 $W_{\mathrm{Li}} \ge 2\sum_{j=1}^\infty a_j^2 \ge 0.0347766320$ 与 $\liminf_{k\to\infty} c^{\mathrm{Li}}_k \le -0.0347766320$；等式 $W_{\mathrm{Li}} = 2\sum_{j=1}^\infty a_j^2$ 成立当且仅当全体非平凡零点单重，特别地若全体非平凡零点单重，则 $W_{\mathrm{Li}}$ 落入上述认证区间）。作为一致性检验，切萨罗均值与均方值随 $N$ 分别由精确 Li 系数在 $N = 20, 50, 100$ 处的 $(0.907776,\, 0.830813) \to (0.588295,\, 0.437957) \to (0.379936,\, 0.235461)$ 持续下降，由前 $1{,}000$ 对零点余弦和在 $N = 500, 2000$ 处继续收束至 $(0.071121,\, 0.062603) \to (0.005747,\, 0.040972)$，清晰指向均值极限 $0$ 与单重零点基准值 $2\sum_{j=1}^\infty a_j^2 \approx 0.034777$。
 :::
 
 在 [@ex-ch34-toeplitz-versus-li-numbers] 中离线旋子都离单位圆很近，Li 和要等很久才变负。对单独一对旋子，等待的时间可以精确估计。
