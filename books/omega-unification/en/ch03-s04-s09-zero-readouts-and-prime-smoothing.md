@@ -74,6 +74,42 @@ Apply $R_Q$ to each contrast. The expected score vectors of the two routes at an
 
 With the same calibrated axes, the zero $\pi$ S arc and the outer semicircle have equal travel time at the prescribed constant speed. At $R=1$ the horizontal spinor endpoints differ by right multiplication by $-i$, so their contrast is $(-1,0)$ and the two expected score vectors differ by at least $2c$. The sine coordinate alone has the same value for both candidates. Classical RH makes $R=|(\rho-1)/\rho|$ equal to one when the chart is calibrated by the Cayley modulus of an actual nontrivial zero. [Equal-clock S arc and horizontal phase](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L105)
 
+**Two orientations of a right fold.** `MODEL` Fix ordered unit endpoint directions $A,C$ with $w=A\cdot C\in(0,1)$ in the equal-log-clock spherical model. The direct short arc and both equal-leg right folds reach the same endpoint at the same log time. In fact $A\cdot B=B\cdot C=\sqrt w$ for a short equal-leg right fold, since the tangent inner product at $B$ vanishes. The only two possibilities are
+
+$$
+B_\pm=\frac{\sqrt w(A+C)\pm A\times C}{1+w}.
+$$
+
+Their projection onto $\operatorname{span}(A,C)$ fixes both inner products, and the unit-norm condition determines the two opposite normal components. The right triangle identity $\cos c=\cos^2 a=w$ for the direct angle $c$ and leg angle $a$ gives equality for the clock $T(a)=-K\log\cos a$, $K>0$.
+
+`ARGUED` Label the bends by the signed phase in the registered frame. The two folded spinor endpoints, relative to the direct lift from a common start, have phases $\pm\theta$, where the oriented spherical excess formula gives
+
+$$
+\tan\theta=\frac{1-w}{1+2\sqrt w+w}=\frac{1-\sqrt w}{1+\sqrt w}.
+$$
+
+Thus the native contrast plane already constructed above contains $(1,0)$ and $(\cos2\theta,\pm\sin2\theta)$. The registered sine alone separates all three. Its minimum gap is $B_0=\sin2\theta=(1-w)/(1+w)$, giving the strict deterministic scalar error threshold $B_0/2$. Indeed, of the three points the two adjacent sine readings are $B_0$ apart and their midpoint makes equality at the threshold ambiguous.
+
+Among unit linear combinations of the two contrasts this threshold is optimal. By reflection and output sign reversal, take projection coefficients $(\cos\phi,\sin\phi)$ for $0\le\phi\le\pi/2$. Subtract the common term $\cos2\theta\cos\phi$ from its three scores. They become $u,v,-v$ with $u=(1-\cos2\theta)\cos\phi$ and $v=B_0\sin\phi$. For $v\ge u$ the least gap is $v-u\le B_0$. For $v\le u$ the least gap is $\min(u-v,2v)\le2(1-\cos2\theta)/3<B_0$. The sine achieves $B_0$. Transporting these scalar scores into the fixed RH Fejér readout above preserves each adjacent gap by at least the factor $c$ for $Q\ge4096$. Hence the certified score error radius is strictly below $c B_0/2$. Expressed in terms of the common clock time $T$, the raw scalar radius is $\tfrac12\tanh(T/(2K))$. This conclusion uses the registered reference vectors and calibrated lag control of the preceding experiment.
+
+**One reporting direction across the two arc models.** In the separately calibrated constant-speed S-arc experiment at Cayley radius one, the S arc has relative contrast $(-1,0)$ against its outer semicircle reference. A common classical scalar receiver for both experiments can therefore be chosen by optimizing the four relative contrast points $(\pm1,0),(C,\pm S)$ with $C=\cos2\theta$, $S=\sin2\theta$. This is a common calibration of the relative phase classes across the two experiments. Their reference routes both report $(1,0)$.
+
+For known $\theta\in(0,\pi/4]$, the largest possible minimum separation among unit projections is
+
+$$
+\Delta_* = \max\left\{\frac{CS}{\sqrt{1+S^2}},\frac{2S}{\sqrt{10+6C}}\right\}.
+$$
+
+For the proof take coefficients $(a,b)$ with $a^2+b^2=1$ and $a,b\ge0$ by symmetry. The choice $a=0$ gives a collision. Otherwise set $r=Sb/a$, $d_0=1-C$, $e_0=1+C$. The four scores are $-a,a,Ca+Sb,Ca-Sb$, so their minimum separation is
+
+$$
+\frac{S}{\sqrt{S^2+r^2}}\min\{2,2r,|r-d_0|,|r-e_0|\}.
+$$
+
+On the three intervals $[0,d_0]$, $[d_0,e_0]$ and $[e_0,\infty)$, the minimum inside braces is respectively $\min(2r,d_0-r)$, $\min(r-d_0,e_0-r)$ and $\min(2,r-e_0)$. After multiplication by the prefactor each rising branch remains increasing and each falling branch remains decreasing. The maxima occur at $r=d_0/3$, $r=1$ and $r=3+C$, with gaps $2d_0S/\sqrt{9S^2+d_0^2}$ and the two terms in the displayed maximum. The first is no larger than the third, as $(1-C)/(10+8C)\le1/(10+6C)$. The second exceeds the third precisely for $C>2/3$, by the factorization $6C^3+14C^2-8=2(C+1)(3C-2)(C+2)$. The strict deterministic scalar error radius is $\Delta_*/2$. The fixed Fejér readout retains at least $c\Delta_*$ spacing when the same registered lag conversion is used. The mixed receiver is the dot product of the tested native direction with $aH_j(q_D)+bH_k(q_D)$, a classical combination of the two calibrated reference vectors.
+
+A single fixed setting can cover a known finite height band in the right-corner calibration above. For $h\le H$, use $b/a=12H^2$ and $a=(1+144H^4)^{-1/2}$. Then $r\ge3(1+C)$ since $S/(1+C)=\tan\theta=1/(4h^2)$. The two folded classes report at least $3a$ and at most $-3a$, while the reference and S-arc classes give $a$ and $-a$. The worst pairwise gap between classes, even with different heights for the folded candidates, is exactly $2a$. As $H$ increases this has order $H^{-2}$, which is also the best possible order by the optimum at height $H$. With no upper height bound, the folded contrasts approach $(1,0)$ and every unit projection has zero infimum spacing.
+
 Use [the transverse Cayley calibration in the Poisson preparation section](ch03-s04-poisson-preparations-and-clock-readouts.md). Let the detector receive $z=1/2+u+ih$, with known $h>0$ and real-coordinate offset $u$. Put $A=h^2+1/4$, $a=\sqrt A$, and $m=a/2$. Substituting the angular offset from that calibration into the two Hopf contrasts gives the complex record
 
 $$
