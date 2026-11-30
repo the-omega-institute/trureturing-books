@@ -365,7 +365,23 @@ $$
 
 在这个失谐处，尖截断公式的主项正比于 $\int_1^{1+a}e^{2\pi iv}\,dv$。单位宽度的积分为零，宽度为 $\sqrt2$ 的积分模为 $\lvert\sin(\pi\sqrt2)\rvert/\pi>1/4$。将尖截断误差换为 $B_a$ 的尺度时，两项误差之和还要乘 $2\pi/(Y\sqrt{x})$，其中 $x=e^\omega$。由 $3/2<x<5/2$，附录 C.1 给出的误差界为 $14\cdot10^6[(5/2)\log^2(32Y)+4\log(8Y)]/Y<1/512$，所以 $|B_1|<1/512$ 而 $|B_{\sqrt2}|>1/10$。 [附录 C.1](appendix-c.md#尖截断的陆道和) · [冻结的窗积分模长公式](lean:D5/S3/Fourier/WindowDiffraction.window_fourier_amplitude)
 
-取得两路最高复系数后，取 $\sum_a D_{a,3}\overline{D_{a,2}}$ 的单位复相位。每个窗内的乘积等于 $|B_a|^2 e^{i\phi}$，即使两路同乘一个单位复数也一样。先从 $\mathbf e_3$ 转到 $\mathbf e_1$，再绕 $\mathbf e_3$ 转到 $\mathbf e_2$，两次端点读数分别为 $1$ 和 $i$。若以端点为单位状态，已知记忆窗为 $\mathbf e_1$ 张成的直线，则两个端点的投影平方分别为 $1$ 和 $0$。 [双窗推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266951999)
+取得两路最高复系数后，取 $\sum_a D_{a,3}\overline{D_{a,2}}$ 的单位复相位。各窗的乘积为 $|B_a|^2 e^{i\phi}$，对两路共用的单位复因子不变。从 $\mathbf e_3$ 转到 $\mathbf e_1$，再绕 $\mathbf e_3$ 转到 $\mathbf e_2$，端点读数分别为 $1$ 和 $i$。若已知记忆窗为 $\mathbf e_1$ 张成的直线，两个单位端点的投影平方分别为 $1$ 和 $0$。 [双窗推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266951999)
+
+**单窗中的方位与失谐（手工算例）。** 两种窗宽在给定失谐下为方位读数保留了信号。失谐未知时，可以用同一批已知权重的零点，把方位和失谐分到两个傅里叶通道。仍以经典 RH（[@thm-ou-ch03-imported-rh]）为输入。令 $K$ 为单位质量化的 $\operatorname{sinc}^{12}(x/12)$，其中 $\operatorname{sinc}(x)=\sin(x)/x$，$\operatorname{sinc}(0)=1$。取 $W_H=\mathbf 1_{[H,2H]}*K_{\sqrt H}$，其中 $K_L(x)=K(x/L)/L$。对 $H/2<\gamma\le 3H$ 内的正零点按解析重数赋权 $W_H(\gamma)$，已知总权重记为 $M_H$。
+
+设 $\theta=(\log 2+\eta/H)\gamma/6$，在五个有标签的原点 $\tau_j=2\pi j/5$（$0\le j<5$）分别报告 $g_2(3\theta-\pi/8+\tau_j+\phi)g_3(2\theta+\tau_j+\phi)$ 的加权均值 $R_j$。这里 $g_2,g_3$ 是上面两种平滑门，所有原点共用制备和相位标定。取 $Z_\ell=\frac15\sum_j R_j e^{-i\ell\tau_j}$（$\ell=1,2$），两项都消去读数的共同加性偏移。写 $z=e^{i\phi}$、$t_H=H\log 2/(2\pi M_H)$ 与 $F_H(y)=\widehat K(y/\sqrt H)\int_1^2 e^{iyv}\,dv$，其中 $\widehat K$ 用角频率。用[第 3.2 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)的显式公式法，在 $\eta$ 的任意固定有界区间上，两项读数满足
+
+$$
+\begin{aligned}
+Z_1 &= \frac{\sqrt3}{144\pi^2}e^{i\pi/4}z+O(H^{-11/2}),\\
+Z_2 &=-Bt_H\bigl(\sqrt3e^{-i\pi/4}z^2 F_H(\eta)+z^{-3}\overline{F_H(\eta)}\bigr)\\
+    &\quad +O(H^{-11/2}),\qquad B=\frac{1}{72\pi\sqrt2}.
+\end{aligned}
+$$
+
+第一项来自两门时钟频率和为零的乘积项，因此先给出方位。第二项来自频率 $\pm\log 2$ 附近的两项。把第二项除以 $-Bt_H$ 后，在固定方位下，其主项至少保留 $F_H$ 输入距离的 $\sqrt3-1$ 倍。取 $\eta\in[-\pi/2,\pi/2]$，由极限剖面 $e^{3i\eta/2}\operatorname{sinc}(\eta/2)$ 的振幅与相位弦长可知，重标后第二项的极限读数之差至少为失谐差绝对值的 $4(\sqrt3-1)/\pi^2$ 倍，约为 $0.296689$。
+
+把比较移到 $\eta=\pm2\pi/3$，原始均值里的两个素幂剖面在两种符号下分别相同。去掉渐消因子后，其值依次为 $-3\sqrt3/(2\pi)$ 和 $3\sqrt3/(4\pi)$，都非零。渐消因子为偶函数，所以两个符号的原始读数之差只剩 $O(H^{-11/2})$，而失谐信号的尺度 $t_H$ 与 $1/\log H$ 同阶。 [单窗推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7275293092)
 
 **未知权重下的三设置读数（ARGUED）。** 若共同谱权未知，提取最高复系数也需要付出设置代价。另以 [@thm-ou-ch03-imported-rh] 中的经典 RH 为输入，在 $(Y,2Y]$ 内按重数计入正零点纵坐标，令 $z_\gamma=e^{i\gamma\log 2/6}$。两路以 $(\log 2)\gamma/d+t+\phi$ 入同一个宽为 $\pi/3$ 的中心门，仍用二阶与三阶费耶尔核平滑。记 $M_k=\langle w z_\gamma^k\rangle$，其中未知正权 $w$ 的均值为一，每次准备后在两路及所有设置中保持固定。令 $Q_d$ 为归一化计数，$U=Q_2-1/6$、$V=\sqrt3(Q_3-1/6)$，并记 $a_0=\alpha_2/9600$。
 
