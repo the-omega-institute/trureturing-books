@@ -200,7 +200,7 @@ $$
 
 If $r=1$, then $4R(x+y-z)=xy$, so $3\cdot17^2$ divides $xy$. The only retained squared chords divisible by $17$ are $68,136,544$. Each contains a single factor of $17$ and none is divisible by $3$. Each chord would therefore have to supply one factor of $17$, leaving the product without a factor of $3$. The same divisibility obstruction rules out a right angle at $B$ on the spherical shell triangle, whose condition is $2R(x+y-z)=xy$.
 
-`ARGUED` Exact comparison gives the size of the gap. Enumerate all triples of shell vertices and retain the $529$ whose three edges satisfy the chord bound. Taking each vertex as the middle site gives $1587$ comparisons. The least value of $\max(r,1/r)$ for the rational numbers above is $868/867$, attained in $6$ cases. The least absolute clock discrepancy is therefore $(K/2)\log(868/867)$. One witness is $A=(1,5,29), B=(13,13,23), C=(17,7,23)$ with $(x,y,z)=(244,52,296)$. This quantifies the restriction imposed by the fixed discrete shell, shortest lifts and the chosen timing law.
+`CERT` Exact comparison gives the size of the gap. Enumerate all triples of shell vertices and retain the $529$ whose three edges satisfy the chord bound. Taking each vertex as the middle site gives $1587$ comparisons. The least value of $\max(r,1/r)$ for the rational numbers above is $868/867$, attained in $6$ cases. The least absolute clock discrepancy is therefore $(K/2)\log(868/867)$. One witness is $A=(1,5,29), B=(13,13,23), C=(17,7,23)$ with $(x,y,z)=(244,52,296)$. This quantifies the restriction imposed by the fixed discrete shell, shortest lifts and the chosen timing law.
 
 ### When do orthogonal axes give a right angle on the spinor sphere? {#ou-native-halfturn-spinor-corner}
 
