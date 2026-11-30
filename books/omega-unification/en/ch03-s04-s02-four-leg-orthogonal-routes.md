@@ -692,6 +692,151 @@ Sweep the triangulated grid one row at a time, replacing one or two sides of a c
 
 Choose $m$ so large that $(m+7)F(C/m)<T$, possible because $F(h)=O(h^2)$. At each grid change the current retracing of cost $T$ minus the current path cost covers the required local addition. Move it to the junction, split off precisely that addition, carry out the pure right equivalence, and merge the remaining delay. The new retracing automatically has cost $T$ minus the new path cost. At the final row reorient its retracing and reverse the boundary-subdivision construction of the target path. All grids and replacements used for this fixed pair are finite. Thus the delay used in the proof is drawn from the original clock budget. This classifies continuous-preparation paths for this specified clock and move rule. The native gate restriction and a physical transport law impose their own conditions.
 
+## Physical arc length at fixed clock time {#ou-physical-speed-at-fixed-time}
+
+`ARGUED` If the same route also obeys a physical arc-speed limit, how quickly can a prescribed clock reading be attained? Specify starting and terminal spinor lifts at spherical distance $d\in[0,\pi]$, a log-clock cost $T>0$ and scale $K>0$. Allow any finite number of continuously selectable acute legs. Write $t=T/K$ and $f(x)=-\log\cos x$. The minimum total lifted arc length is
+
+$$
+L_{\min}=
+\begin{cases}
+d,&d\geq\pi/2,\\
+d,&0<d<\pi/2,\quad t\leq f(d),\\
+\arccos(2e^{-t}-\cos d),&0\leq d<\pi/2,\quad t>f(d).
+\end{cases}
+$$
+
+In the first two cases take a length-$d$ geodesic and subdivide it. Sufficiently many equal parts make its cost arbitrarily small. Redistributing length continuously towards one part makes the cost tend to $Kf(d)$ for acute $d$, or diverge as that part approaches $\pi/2$ for $d\geq\pi/2$. One unsplit leg realizes the finite upper endpoint when $d$ is acute.
+
+For the last case consider a proposed total length $L\geq d$ with $L<\pi-d$. Every leg length is at most $a=(L+d)/2$, since the other legs and the shortest segment between the endpoints supply another route between that leg's endpoints. Put $b=(L-d)/2$. Convexity and $f(0)=0$ imply that concentrating a fixed total $L$ into $a,b$ gives the largest sum of leg costs under this cap. Thus $t\leq f(a)+f(b)=-\log[(\cos L+\cos d)/2]$. The equality path follows a great circle past the target for length $a$, then returns for length $b$. As $L$ increases to $\pi-d$ the attainable upper cost tends to infinity. This gives the displayed minimum.
+
+In particular for a closed projective route with positive lift, $L_{\min}=2\arccos(e^{-T/(2K)})$ and an out-and-back realizes it. A negative lift has $L_{\min}=\pi$ at every positive log cost. A separately postulated speed limit $v$ therefore implies an elapsed physical time of at least $L_{\min}/v$, attained when the motion can follow the minimizing path at constant speed $v$ with instantaneous changes at the prescribed junctions.
+
+A finite instruction budget also imposes an upper limit on arc length at fixed clock time. Take $N\geq2$, allow zero-length waits, and prescribe $t=T/K>0$ and lifted endpoint distance $d$. Feasibility requires $d<N\pi/2$ and $t\geq N f(d/N)$ as above. When these conditions hold the complete interval of physical arc lengths is
+
+$$
+L_{\min}\ \leq L\leq N\arccos(e^{-t/N}),
+$$
+
+with the same $L_{\min}$ as in the unrestricted formula. Indeed, in a length-minimizing geodesic construction, one can start from exactly $N$ equal parts and redistribute length towards one part as above. In the overshoot case two legs suffice, with the other slots available for waits. Thus even the least feasible number of instructions attains the shortest possible physical time at constant speed.
+
+For leg lengths $\theta_j<\pi/2$ of sum $L$, the achievable lifted endpoint distances form precisely the interval from $\max(0,2\max_j\theta_j-L)$ to $\min(\pi,L)$. To prove this, add one leg of length $b$ to a route currently at distance $s$. Rotating its direction gives the whole interval from $|s-b|$ to $\min(s+b,2\pi-s-b)$. The union over a connected interval of $s$ is connected. Its lower endpoint is the distance from $b$ to that interval. For its upper endpoint choose $s$ as close as possible to $\pi-b$, which is above the old lower endpoint since every leg is acute. This gives the stated formula by induction, starting at distance zero.
+
+The inverse cost function $g(x)=\arccos(e^{-x})$ is increasing and concave. Any vector of leg costs summing to $t$ therefore has total length at most $N g(t/N)$. Interpolate the cost vector of a shortest route linearly towards equal costs. Concavity and the fixed total imply that the sum of lengths increases monotonically, while the largest leg length decreases. The interval of achievable endpoint distances can only expand, so the prescribed $d$ remains attainable throughout. At the equal-cost endpoint the upper length bound is realized. This gives all intermediate lengths with the same time and budget.
+
+## Linear readouts of open and closed paths {#ou-linear-right-observers}
+
+`ARGUED` What can a finite-dimensional linear detector preserve under every right replacement? Fix a base axis and consider **closed** routes in the continuous-preparation model. Assume the detector returns a matrix on a fixed complex inner-product space, is invariant under each allowed right replacement, multiplies matrices under concatenation, and returns the identity on a zero-time wait. Assume also that its readings on positive-lift loops tend to the identity as their cost decreases to zero. By the preceding classification its reading depends only on the total cost $t$ and the lift bit $b\in\{0,1\}$. Both bits occur at every $t>0$ by the endpoint reach construction, which allows arbitrarily many legs. The detector has exactly the form
+
+$$
+M_b(t)=e^{tA}J^b,\qquad J^2=I,\qquad AJ=JA .
+$$
+
+Indeed $S(t)=M_0(t)$ is a continuous matrix semigroup with $S(0)=I$. For completeness, integration of $S(t+s)=S(t)S(s)$ over $0\leq s\leq h$ shows that $S(t)\int_0^h S(s)\,ds$ is differentiable in $t$. The integral is invertible for small $h$ since it is $hI+o(h)$. Thus $S'(t)=S(t)A$ with $A=S'(0)$, giving the exponential. Appending a positive-lift loop shows that $M_1(t)e^{-tA}$ is independent of positive $t$. Putting two negative-lift loops together yields $J^2=I$. Interchanging their order with positive-lift loops gives commutation. Conversely every such pair of matrices defines a multiplicative right-invariant loop detector.
+
+If every reading is a contraction in the apparatus norm, the additional conditions are exactly $A+A^*\leq0$ and $J^*J=I$. Differentiating $\|e^{tA}v\|^2$ at zero gives necessity for $A$, and differentiating along the entire orbit gives sufficiency. The limit $J=\lim_{t\downarrow0}M_1(t)$ is a contraction whose inverse is itself, so it preserves norms. In particular the linear matrix law permits attenuation, norm preservation and amplification under distinct apparatus choices. Even if all eigenvalues of $A$ have negative real parts, a nonnormal generator can amplify some input temporarily when $A+A^*$ has a positive direction.
+
+For an open route the detector may use a different frame at each endpoint. Assign a finite-dimensional fiber to every projective axis. Assume that route maps compose, are unchanged by right replacements, and positive-lift loop maps tend to the identity as their log cost tends to zero at each axis. For a fixed endpoint pair and a choice $\ell$ of terminal lift relative to an initial lift, write $M_\ell(t)$ for the map of a route of cost $t>0$. All such costs are attainable and the map is well defined by path classification. At the terminal axis $y$ the positive-lift loop semigroup is $S_y(s)=e^{sA_y}$. Appending these loops gives $M_\ell(t+s)=e^{sA_y}M_\ell(t)$. Consequently $U_\ell=e^{-tA_y}M_\ell(t)$ is independent of $t$. Its limit interpretation at zero refers to a sequence of routes that can require increasing numbers of legs.
+
+Prepending loops at the initial axis $x$ gives $A_yU_\ell=U_\ell A_x$. Concatenation gives $U_{\ell_2\ell_1}=U_{\ell_2}U_{\ell_1}$ and reversal gives an inverse, since a route followed by its reverse has positive lift at its start. Choose a reference axis and, for each axis $x$, a reference lift path from it to $x$ with zero-time map $G_x$. If $b$ is the lift bit obtained by closing an open path with these reference paths, its full detector map is
+
+$$
+G_y e^{tA}J^bG_x^{-1}.
+$$
+
+Here $A,J$ are the loop data at the reference axis. Changing the reference paths changes the endpoint frames and the bit consistently. This formula describes open-route readings without requiring a globally continuous choice of lift representatives. If every route map is a contraction in the chosen fiber norms, every zero-time map $U_\ell$ and its inverse are contractions and hence isometries. With these isometric frames the dissipativity and unitary involution conditions from the closed-route test are also sufficient for every open route to be nonexpanding.
+
+What changes if the detector stores a density matrix? In a fixed finite-dimensional quantum memory assume closed routes act by completely positive trace-preserving maps, compose under concatenation and satisfy the same right invariance and positive-lift continuity at zero. Apply the linear classification to the space of matrices. Then $\Phi_b(t)=e^{t\mathcal L}\mathcal J^b$, where $e^{t\mathcal L}$ is a continuous semigroup of quantum channels and $\mathcal J$ is a commuting channel with $\mathcal J^2=I$. Complete positivity and trace preservation pass to its zero-time limit from negative-lift routes. In fact $\mathcal J(\rho)=V\rho V^*$ for a unitary $V$ that can be chosen with $V^2=I$. To see this, write $A_i$ and $B_j$ for Kraus operators of $\mathcal J$ and its inverse channel. Their products $B_jA_i$ form Kraus operators of the identity channel. Its Choi matrix has rank one, so every product is a scalar multiple of the identity. At least one is nonzero, making the corresponding $B_j$ invertible. All the $A_i$ are then proportional to a single matrix and trace preservation gives a unitary conjugation. Squaring the conjugation makes $V^2$ scalar, removable by a phase choice.
+
+This specifies a physical condition for reading the opposite lifts of the gate $2$ and gate $30$ circuits at $q=1$. In a density matrix, conjugation by $-I$ acts trivially. To detect parity in this channel model there must be two eigenspaces of $V$ with relative sign. At a fixed positive time the finite-dimensional exponential is invertible as a linear map, so the output states of the two lift bits differ exactly when $V\rho V^*\ne\rho$. A measurement can distinguish their statistics precisely if it detects the resulting difference. For example $V=\operatorname{diag}(1,-1)$ leaves diagonal states fixed. For the coherent state $(1,1)/\sqrt2$ it gives the orthogonal vector $(1,-1)/\sqrt2$. With identity positive-lift evolution, projection onto the original coherent state distinguishes the two circuits perfectly. Thus the signed phase of a lifted spinor and statistical distinguishability by a quantum detector require a specified relative-phase preparation.
+
+How well can a single normalized quantum memory distinguish the gate $2$ and gate $30$ circuits if the two are equally likely? In the channel model let $\sigma_t=e^{t\mathcal L}(\rho)$ be the positive-lift output, and let $P_\pm=(I\pm V)/2$. Covariance makes the negative-lift output $V\sigma_t V^*$. The best success probability over all two-outcome measurements is
+
+$$
+p_{\rm succ}(t)=\tfrac12+\|P_+\sigma_t P_-\|_1 .
+$$
+
+Indeed for two equal-prior states the best effect projects onto the positive spectrum of their Hermitian difference. Its gain above random guessing is one quarter of the trace norm of that difference. Here the difference has zero diagonal blocks and off-diagonal blocks $2C$ and $2C^*$ with $C=P_+\sigma_tP_-$. Its singular values therefore sum to $4\|C\|_1$. The unitary lift sign becomes measurable through coherence between its two sectors. [Binary state discrimination, Theorem 3.4](https://cs.uwaterloo.ca/~watrous/TQI.3.pdf)
+
+Writing $p_\pm=\operatorname{tr}(P_\pm\sigma_t)$ gives $\|C\|_1\leq\sqrt{p_+p_-}$. To see this, factor through $\sqrt{\sigma_t}$ and apply the Hilbert–Schmidt product bound. For a pure output the bound is an equality. The success probability is nonincreasing along the channel semigroup: composing any measurement with an additional channel gives a valid measurement on the earlier states. In particular at a fixed scalar time, changing the prepared coherence or its evolution under the apparatus can change the probability of reading the sign.
+
+A spectrally prepared phase reference gives an explicit quantum comparison of one leg and two. Take a two-level memory in the equal coherent superposition of the $+1$ and $-1$ eigenspaces of $V=\operatorname{diag}(1,-1)$. Prepare an independent environment with one signed ordinate $\Gamma$ drawn from the conditional RH Poisson law. In a single trial multiply the first component by $e^{it\Gamma}$ at accumulated clock time $t$, and use the same ordinate throughout the route. The joint memory retains the ordinate and composes phases on adjoining legs exactly. After forgetting the environment, the cross-sector coherence is $F(t)/2$, up to the lift sign. At a given total time the probability of distinguishing two equiprobable lift bits optimally is therefore $(1+|F(t)|)/2$. This formula concerns comparison of two routes of opposite lift.
+
+Now compare a direct leg of clock cost $2t$ with two right legs each of cost $t$, with the same terminal lift. Under the shared-ordinate rule their complete reduced density matrices agree. If a fresh independent ordinate is drawn on each leg, the two-leg coherence is instead $F(t)^2/2$, while the direct-leg coherence remains $F(2t)/2$. Equality at **every** positive $t$ is impossible for the full signed arithmetic spectrum. Indeed $|F(2t)|=|F(t)|^2$ for all $t>0$ would imply $|F(2^kt)|=|F(t)|^{2^k}$. Choose a small fixed $s>0$ with $|F(s)|>0$ and put $t=s/2^k$. The paired-ordinate cusp gives $1-|F(t)|\sim(A/2)t\log(1/t)$, forcing the right side to tend to zero, a contradiction. The shared and redrawn rules thus make distinct route predictions even though both use the same one-draw spectral probabilities. The arithmetic reference supplies an environmental memory assumption in this model.
+
+At fixed total log time $S>0$, a direct acute leg can be refined by exact right replacements into $m$ legs each of cost $S/m$. More generally any positive split $s+u$ is possible: choose two perpendicular directions at a common middle vertex, with leg overlaps $e^{-s/K}$ and $e^{-u/K}$. Their outer overlap is $e^{-(s+u)/K}$. A rotation carries the constructed outer pair onto the prescribed endpoint lifts. Iteration realizes the equal split for any finite $m$.
+
+Keep the balanced two-level readout and let the environment retain one ordinate for each of $k$ equal-time blocks, redrawing independently between blocks. Equal blocks can consist of several consecutive legs. The remaining coherence has magnitude $|F(S/k)|^k/2$. Under the conditional full Poisson spectrum,
+
+$$
+\lim_{k\to\infty}\frac{\log\bigl(|F(S/k)|^k\bigr)}{\log k}=-\frac{AS}{2}.
+$$
+
+Indeed $\log|F(x)|\sim-(A/2)x\log(1/x)$ as $x\downarrow0$. Thus the excess optimal lift discrimination over chance is $k^{-AS/2+o(1)}/2$ when the number of independent blocks grows. Retaining one ordinate for the whole route instead preserves the exact response $F(S)$ through every refinement. For a fixed finite spectral approximation of mean $\mu$ and finite variance, independent redrawing gives $F(S/k)^k\to e^{i\mu S}$ by the expansion at zero. Refinement and spectral approximation can consequently give different limiting visibility depending on the order in which the two limits are taken.
+
+## Detector dimension for the arithmetic spectrum {#ou-zero-spectrum-clock-memory}
+
+`ARGUED` How much spectral detail can a finite-dimensional norm-preserving clock retain? On positive-lift loops the matrix law reduces to a continuous unitary group for such a detector, since the generator is skew-adjoint. A normalized state $\psi$ therefore has response $\langle\psi,e^{tA}\psi\rangle=\sum_{j=1}^m v_j e^{it\omega_j}$ with $v_j\geq0$ and $\sum_jv_j=1$, where $m$ is at most the detector dimension. Conversely each such finite spectral measure is realized by a diagonal unitary clock.
+
+Under RH take the complete signed Poisson preparation $F(t)=\sum_\gamma w_\gamma e^{it\gamma}$, with positive masses combined at coincident ordinates. It is realized on the Hilbert space of square-summable sequences by diagonal unitary evolution and the state with components $\sqrt{w_\gamma}$. For positive-lift loops with unrestricted positive costs, the exact minimum over normalized detectors of dimension $m$ of the long-time mean squared complex response error is
+
+$$
+\inf_G\lim_{H\to\infty}\frac1H\int_0^H|F(t)-G(t)|^2\,dt
+=\sum_{j>m}w_j^2+\frac1m\left(\sum_{j>m}w_j\right)^2 ,
+$$
+
+where the masses are in nonincreasing order. Different exponential frequencies are orthogonal under the long-time mean. Truncating the absolutely summable series justifies passage to the limit. Thus the error is the sum of squared mass differences on the union of the two supports. For fixed $m$ chosen frequencies, normalization forces the sum of the weight increments on them to equal the omitted mass. Equal increments minimize the squared error and keep the weights nonnegative. Selecting the $m$ largest masses minimizes both the omitted sum and the omitted sum of squares, even when frequencies outside the original support are allowed. The bound is attained by redistributing the omitted mass equally among these $m$ modes. Infinitely many distinct positive-mass ordinates make the bound strictly positive at each finite $m$. This identifies the memory cost for this specified long-time readout and norm.
+
+Does reading the clock only at multiples of a fixed interval $\tau>0$ make a finite detector exact? Combine all masses for which $z=e^{i\tau\gamma}$ is the same, and call the resulting masses $\widetilde w_z$. The measured sequence is $F(n\tau)=\sum_z\widetilde w_z z^n$. The long-time approximation formula above still holds for the discrete mean over $n$, after replacing $w_j$ by the sorted combined masses. Indeed the Cesàro mean of $(z\bar z')^n$ vanishes for distinct phases on the circle. The same equal redistribution of omitted mass yields the optimum. Every choice of finitely many phases on the circle can be realized by a finite unitary clock at this interval.
+
+For the full RH Poisson spectrum the number of occupied phase classes is infinite for **every** $\tau>0$. Otherwise the supported positive ordinates would lie in a finite union of shifted lattices of spacing $2\pi/\tau$. Such a union contains only $O_\tau(H)$ points of height at most $H$, whereas the count of distinct supported positive simple ordinates grows superlinearly. Thus the uniform-time sampling can combine particular ordinates but leaves strictly positive mean squared error at every finite detector dimension. This conclusion assumes all integer samples are available. Any prescribed finite set of readings is a different observation protocol.
+
+## Finite clock records and measurement precision {#ou-finite-clock-resolution}
+
+`ARGUED` For a finite observation window there is an exact dimension test. Let $N\geq1$, $c_k=F(k\tau)$ for $0\leq k\leq N$, and $c_{-k}=\bar c_k$. Form the Hermitian Toeplitz matrix $G=(c_{k-j})_{j,k=0}^N$. In a normalized unitary clock these entries are the inner products of $\psi,U\psi,\ldots,U^N\psi$, so every exact realization has dimension at least $\operatorname{rank}G$. This bound is attained for every positive semidefinite $G$ of this form with $c_0=1$. Take Gram vectors $v_0,\ldots,v_N$ spanning a space of dimension $\operatorname{rank}G$. The shift $v_j\mapsto v_{j+1}$ on the span of the first $N$ vectors preserves all inner products by the Toeplitz rule. It is a well-defined isometry onto the span of the last $N$ vectors and extends to a unitary on the whole span by matching the two orthogonal complements. Its powers give the desired samples on $v_0$. Diagonalizing the unitary supplies real frequencies at the prescribed $\tau$.
+
+For the full conditional RH law this minimum dimension is exactly $N+1$ for every fixed $\tau>0$. Indeed the quadratic form of $G$ at coefficients $a_j$ equals $\sum_z\widetilde w_z|\sum_{j=0}^N a_j z^j|^2$. A nonzero polynomial cannot vanish at all the infinitely many occupied phases. The rank test is quantitative for noisy data. If a normalized clock of dimension at most $N$ approximates each of the $N$ positive-lag samples to complex error at most $\epsilon$, its Gram matrix differs from $G$ by operator norm at most $N\epsilon$, by the absolute row-sum bound. Testing on a unit vector in the kernel of its Gram matrix gives $\epsilon\geq\lambda_{\min}(G)/N$. This separates exact finite-window reproducibility from the measurement precision required to rule out a smaller detector.
+
+The paired-ordinate cusp fixes the precision scale of the rank test. Keep $N\geq1$ fixed, put $n=N+1$, and decrease the sampling interval $\tau$ towards zero. For the full Poisson preparation conditional on RH,
+
+$$
+\lambda_{\min}(G)\ \sim\
+\frac{A}{2[1+\cos(\pi/n)]}\,\tau\log(1/\tau).
+$$
+
+To derive the coefficient write $D_{jk}=|j-k|$. The short-delay real cusp and the $O(t)$ imaginary part give $G=\mathbf1\mathbf1^*-\alpha D+o(\alpha)$ in operator norm, where $\alpha=(A/2)\tau\log(1/\tau)$. On the subspace $\sum_j a_j=0$, the quadratic form of $-D$ is $2\sum_{r=1}^{n-1}|s_r|^2$, with $s_r=\sum_{j=0}^{r-1}a_j$. This follows by writing $|j-k|$ as the sum of indicators that a cut between consecutive indices separates $j$ and $k$. The norm $\sum_j|a_j|^2$ equals $\sum_{r=0}^{n-1}|s_{r+1}-s_r|^2$ with $s_0=s_n=0$. The largest Dirichlet difference eigenvalue is $2+2\cos(\pi/n)$, obtained from the sine mode of index $n-1$. The least quotient on the zero-sum space is therefore $1/[1+\cos(\pi/n)]$. The constant direction has unperturbed eigenvalue $n$. In an orthonormal splitting along that direction, the off-diagonal blocks have size $O(\alpha)$, so their Schur-complement contribution to the small eigenvalues is $O(\alpha^2)$. This proves the stated asymptotic. It quantifies how increasingly close clock samples can hide dimension in the presence of measurement error.
+
+There is an exact resolution threshold for removing one clock dimension. Measure the error by the largest absolute change of the $N$ complex positive-lag readings, holding $c_0=1$ fixed. Suppose their Gram matrix $G$ is positive definite. For a column $a=(a_0,\ldots,a_N)$ define $r_k(a)=\sum_{j=0}^{N-k}\bar a_j a_{j+k}$. Then the smallest error at which a normalized detector of dimension at most $N$ can reproduce the changed data is
+
+$$
+\epsilon_*=\min_{a\ne0}\frac{a^*Ga}{2\sum_{k=1}^N|r_k(a)|},
+$$
+
+omitting columns with a zero denominator. Indeed perturbing lag $k$ by $\delta_k$ changes the quadratic form by $2\Re\sum_{k=1}^N\delta_k r_k(a)$. Each lag can be varied independently within its complex error disk. At radius $\epsilon$ the greatest possible decrease for this column is therefore $2\epsilon\sum_k|r_k(a)|$. Below the displayed radius every admissible matrix is positive definite. The minimum is attained since the columns may be normalized and $G$ is positive definite. For a minimizing column choose the error phase of each lag to attain the maximum decrease. At the threshold every quadratic form remains nonnegative and the chosen one vanishes. The resulting singular Toeplitz matrix is realized by the lower-dimensional unitary detector constructed above.
+
+For instance $N=1$ gives $\epsilon_*=1-|c_1|$. At any $N$, if all positive-lag readings vanish then $G=I$ and $\epsilon_*=1/N$. The lower bound is the row-sum estimate. Changing every positive lag to $-1/N$ produces the singular matrix with the constant vector in its kernel and eigenvalue $1+1/N$ on the orthogonal complement. The threshold is expressed in the measured phase readings and includes the constraint that the competing clock remain physically realizable in the normalized unitary model.
+
+For fixed $N$ the exact rank-loss radius has an explicit short-delay coefficient. Let $H_N$ be the real symmetric $N$ by $N$ matrix whose diagonal entries are $2$, whose two adjacent diagonals have entries $3$, and whose remaining entries are $4$. In the full RH Poisson model,
+
+$$
+\epsilon_*\ \sim\ \frac{A}{\lambda_{\max}(H_N)}\,\tau\log(1/\tau).
+$$
+
+In particular the coefficient multiplying $(A/2)\tau\log(1/\tau)$ is $1$ for $N=1$ and $2/5$ for $N=2$. The complex errors in the positive-lag samples are allowed to vary independently.
+
+To see where this matrix comes from, write $\alpha=(A/2)\tau\log(1/\tau)$. Divide the variational formula for $\epsilon_*$ by $\alpha$. Any sequence of minimizing unit columns approaches the zero-sum subspace, since the unperturbed quadratic form is $|\sum_j a_j|^2$ and a zero-sum trial column gives an $O(\alpha)$ radius. On unit zero-sum columns the denominator is positive: the first and last nonzero coordinates give a nonzero correlation at their separation. Compactness and the nonnegative constant-direction term therefore give the limiting quotient with numerator $2\sum_{r=1}^N |s_r|^2$, using the prefix sums from the Gram calculation. Any zero-sum column can itself serve as a trial column, giving the reverse inequality.
+
+Put $u_r=|s_r|$ with $u_0=u_{N+1}=0$. Each $|a_j|$ is bounded by $b_j=u_{j+1}+u_j$. The denominator $2\sum_{k=1}^N |r_k(a)|$ is at most $(\sum_j b_j)^2-\sum_j b_j^2=u^\mathsf{T}H_Nu$. Equality holds for every nonnegative $u$ when the prefixes have alternating signs, since then the differences alternate and all terms within each lag have the same sign. The largest Rayleigh quotient of $H_N$ is attained on a nonnegative vector by entrywise positivity. This proves the coefficient and supplies an extremizing short-delay direction. Thus the measurement precision needed to detect a missing oscillator mode can be computed from the number of recorded lags and the paired-ordinate cusp constant.
+
+Can two clock traces, one for each lift sign, come from the same normalized state and the same unitary detector? Write $c_k$ for positive-lift and $g_k$ for negative-lift responses at time $k\tau$, including $g_0$ as a zero-time limit. Use the complex conjugate entries at negative lags and take $c_0=1$. For $0\leq j,k\leq N$ form
+
+$$
+G^\pm_{jk}=\tfrac12(c_{k-j}\pm g_{k-j}).
+$$
+
+An exact realization of these finite data exists if and only if both matrices are Hermitian positive semidefinite. Its least dimension is $\operatorname{rank}G^++\operatorname{rank}G^-$. Indeed the commuting unitary involution $J$ has two orthogonal eigenspaces. Projecting the initial state onto them gives precisely these two Gram matrices, with masses $(1\pm g_0)/2$. Conversely apply the finite Gram-shift construction within each nonzero sector, with the appropriate state norm, and take the orthogonal direct sum with $J$ equal to $+I$ and $-I$ on the respective sectors. Equal evolution frequencies may occur in both sectors and then count separately towards dimension.
+
+On the full conditional RH distribution, the same argument gives a test for a proposed lift-sensitive long-time response. At each occupied sampled phase $z$ with mass $\widetilde w_z$, the signed spectral coefficient $v_z$ must be real and satisfy $|v_z|\leq\widetilde w_z$. The signed response must have the form $\sum_z v_z z^k$, with no spectral mass elsewhere. These conditions suffice: put masses $(\widetilde w_z+v_z)/2$ and $(\widetilde w_z-v_z)/2$ at that phase in the respective sectors. Necessity follows from the spectral measures of the two orthogonal state components, whose sum is fixed by the positive-lift trace. Thus measuring the negative-lift route tests how the apparatus assigns lift parity to arithmetic modes, a choice additional to RH.
+
 ## Phase transport at a right junction {#ou-right-phase-transport}
 
 `ARGUED` Which phase transports preserve every local right replacement? Take smooth unitary parallel transport in a complex line bundle over the projective spinor space, using the unique short geodesic on each leg. The transport from start to finish composes at intermediate vertices, and geometric subdivision and immediate retracing already hold for parallel transport. Agreement of the two-leg transport with the direct transport on every sufficiently small right triangle is equivalent to zero curvature. In a local unitary frame the holonomy around the triangle is the exponential of the integral of the imaginary-valued curvature over a filling disk. If all these holonomies are the identity, the integrals vanish for sufficiently small triangles by continuity. Divide by their areas and shrink right triangles in each tangent two-plane to recover every curvature component. Conversely zero curvature gives trivial holonomy on contractible triangles, so every acute right replacement within a common lifted hemisphere preserves the transport.
