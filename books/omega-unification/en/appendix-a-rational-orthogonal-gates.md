@@ -54,6 +54,16 @@ $$
 
 The full-spectrum click probability per record is asymptotic to $16A\log H/H^4$. In a fixed band the quadratic cosine term gives $Vd_H^2/4$. For single-record probability $p$, the chance of missing every click in $M$ records is $(1-p)^M$. Resolving these routes depends on the spectrum the observer can prepare and the number of independent records.
 
+`ARGUED` These small arcs can be concatenated repeatedly on the same input. Compare the closed words $(30030,14,33)$ and $(910,33)$, where $33$ is the inverse of $910$. Both arms return exactly to the initial spinor each cycle with positive overlap on every leg. Write $s=S/N,\ g=(S^2+16)/N^2$. The slower arm takes normalized time $c_H=-2\log s-\log g\sim16/H$ per cycle. Give each arm a fixed normalized time budget $T>0$. The maximum number of complete cycles is $m=\lfloor T/c_H\rfloor$, so
+
+$$
+m\sim TH/16,\qquad m d_H\sim T/H^3 .
+$$
+
+This is the largest accumulated clock difference within this family of closed words at the stated budget. The calculation uses the common inverse gate and the expansions $1-s\sim4/H,\ 1-g\sim8/H$.
+
+`MODEL` For the symmetric full-spectrum preparation above, first share one ordinate across the entire path and make one click measurement after phase accumulation. Its probability is $[1-F(md_H)]/2\sim(3AT/4)\log H/H^3$. Drawing a fresh independent ordinate on each cycle and sharing it across both arms of that cycle gives $[1-F(d_H)^m]/2\sim AT\log H/H^3$ for the same measurement, since $m[1-F(d_H)]\to0$. In a symmetric fixed frequency band the corresponding leading terms are $V(md_H)^2/4$ and $Vm d_H^2/4$. Comparing the two concatenation experiments requires specifying how long the clock reference is held fixed within a record.
+
 ## Unequal legs
 
 `CERT` Unequal legs allow an integer input to give an exact right turn. Normalize the homogeneous vector $(-109,25,63,-13)$ and apply gates $30030,14$ in order. Let $a,b$ be the angular lengths of the two short legs and $c$ that of the direct arc. The three inner products give $\cos a=54/73$, $\cos b=50/57$ and $\cos c=(54/73)(50/57)$. The spherical cosine law gives a right angle at the turn. The direct gate $910$ reaches the same spinor.
