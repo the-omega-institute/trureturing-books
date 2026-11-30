@@ -595,7 +595,9 @@ For leg lengths $\theta_j<\pi/2$ of sum $L$, the achievable lifted endpoint dist
 
 The inverse cost function $g(x)=\arccos(e^{-x})$ is increasing and concave. Any vector of leg costs summing to $t$ therefore has total length at most $N g(t/N)$. Interpolate the cost vector of a shortest route linearly towards equal costs. Concavity and the fixed total imply that the sum of lengths increases monotonically, while the largest leg length decreases. The interval of achievable endpoint distances can only expand, so the prescribed $d$ remains attainable throughout. At the equal-cost endpoint the upper length bound is realized. This gives all intermediate lengths with the same time and budget.
 
-What does a constant-speed detector learn about a single exact right replacement? Fix the initial and terminal spinor lifts $p,r$ at acute distance $c>0$. Let a right route through $q$ have nonzero leg lengths $a,b$ and total length $L$. If both routes move at the same known speed $v>0$ without waiting, their arrival-time difference is $(L-c)/v$. Their logarithmic costs agree. In the continuous spinor model the complete timing window and the inverse formula are
+## Locating the right junction from timing and orientation {#ou-timed-right-junction-location}
+
+`ARGUED` What does a constant-speed detector learn about a single exact right replacement? Fix the initial and terminal spinor lifts $p,r$ at acute distance $c>0$. Let a right route through $q$ have nonzero leg lengths $a,b$ and total length $L$. If both routes move at the same known speed $v>0$ without waiting, their arrival-time difference is $(L-c)/v$. Their logarithmic costs agree. In the continuous spinor model the complete timing window and the inverse formula are
 
 $$
 c<L\leq L_* =2\arccos\sqrt{\cos c},\qquad
@@ -716,7 +718,9 @@ $$
 
 Indeed $\log|F(x)|\sim-(A_{\rm P}/2)x\log(1/x)$ as $x\downarrow0$. Thus the excess optimal lift discrimination over chance is $k^{-A_{\rm P}S/2+o(1)}/2$ when the number of independent blocks grows. Retaining one ordinate for the whole route instead preserves the exact response $F(S)$ through every refinement. For a fixed finite spectral approximation of mean $\mu$ and finite variance, independent redrawing gives $F(S/k)^k\to e^{i\mu S}$ by the expansion at zero. Refinement and spectral approximation can consequently give different limiting visibility depending on the order in which the two limits are taken.
 
-The two limiting clock experiments can be joined by letting the spectral cutoff grow with the number of independently redrawn blocks. Use the centered RH Poisson law of width $a>0$ and normalize its restriction to $|\gamma|\leq H$ to total mass one. Denote its characteristic function by $F_H$ and write $A_{\rm P}=a/Z_a$. Fix the accumulated phase time $S>0$. If $H=H(k)\to\infty$ and $H/k\to0$, the remaining visibility after $k$ equal-time blocks satisfies
+## Spectral cutoff and subdivision of the route {#ou-spectrum-cutoff-refinement}
+
+`ARGUED` The two limiting clock experiments can be joined by letting the spectral cutoff grow with the number of independently redrawn blocks. Use the centered RH Poisson law of width $a>0$ and normalize its restriction to $|\gamma|\leq H$ to total mass one. Denote its characteristic function by $F_H$ and write $A_{\rm P}=a/Z_a$. Fix the accumulated phase time $S>0$. If $H=H(k)\to\infty$ and $H/k\to0$, the remaining visibility after $k$ equal-time blocks satisfies
 
 $$
 -\log |F_H(S/k)|^k

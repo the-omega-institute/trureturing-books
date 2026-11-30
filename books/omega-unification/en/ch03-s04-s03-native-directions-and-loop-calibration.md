@@ -39,7 +39,9 @@ The dot product of the two right axes differs from that of the left axes by less
 
 `CERT` Recording the gates inside a word can reveal an intermediate vertex far from the limiting center. In the native right-corner preparation tending to $1$, insert three copies of gate $30$ before the first leg. With $L=(1+i+j+k)/2$, this gate acts by $q\mapsto LqL$. Since $L^3=-1$, the three insertions compose to the identity on every input. After the first insertion the spinor tends to $L^2$, at chord distance $\sqrt3$ from $1$, and its fixed-axis Hopf direction tends to $k$ from an initial limiting direction $i$. Computing transport gate by gate therefore requires the internal instructions and their arcs.
 
-How small can an exact right corner be when a rational projective preparation is specified by primitive integer coordinates? Let $A,B,C\in\mathbb Z^4$ represent its successive vertices, choose acute lifts and bound their coordinate magnitudes by $H$. Both legs must have positive length. With leg angles $a,b$, the right relation gives
+## How small is a rational right corner? {#ou-right-corner-coordinate-height}
+
+`ARGUED` How small can an exact right corner be when a rational projective preparation is specified by primitive integer coordinates? Let $A,B,C\in\mathbb Z^4$ represent its successive vertices, choose acute lifts and bound their coordinate magnitudes by $H$. Both legs must have positive length. With leg angles $a,b$, the right relation gives
 
 $$
 \tan a\tan b=\frac{\|B\|\,\|A\wedge B\wedge C\|}{(A\cdot B)(B\cdot C)}
@@ -57,7 +59,7 @@ $$
 
 Each vector is primitive since two of its coordinates differ by one. At $H=m^2+1$ their adjacent overlaps are positive and $(A\cdot B)(B\cdot C)=\|B\|^2(A\cdot C)$. Expansion gives $\tan^2a=1/[m^4(2m^2+1)]$ and $\tan^2b=1/[(m^2+1)(2m^2-2m+1)^2]$, so $H^3T/K\to3/8$. Successive witness heights have ratio tending to one, which also gives an order $H^{-3}$ upper bound for every sufficiently large height budget.
 
-Native words enforce a stronger restriction. Choose the primitive middle representative $B$, put $N=\|B\|^2$, and take $P,R$ equal to twice the backward and forward native images of $B$ with the acute lift signs. Hurwitz multiplication keeps each image in the Hurwitz order. Thus $P,R$ are integral with uniform parity within each vector, and $P\cdot R$ is even. Write $u=2N-P\cdot B$ and $v=2N-B\cdot R$, both positive integers. The right relation implies $N\mid uv$. If $N$ is odd, each left or right image has norm squared $N$, so $P,R$ may each have even or odd coordinates. If $P$ has even coordinates then $u$ is even, and similarly for $R,v$. If both are odd-coordinate vectors then $P\cdot B$ and $B\cdot R$ are odd, which would make their product odd while $N(P\cdot R)$ is even. Hence $2N\mid uv$ for odd $N$. For even $N$ the same divisibility follows directly by expanding $(P\cdot B)(B\cdot R)=N(P\cdot R)$ and using $P\cdot R$ even. Therefore
+Native words enforce a stronger restriction. Choose the primitive middle representative $B$, put $N=\|B\|^2$, and take $P,R$ equal to twice the backward and forward native images of $B$ with the acute lift signs. Hurwitz multiplication keeps each image in the Hurwitz order. Thus $P,R$ are integral with uniform parity within each vector, and $P\cdot R$ is even. Write $u=2N-P\cdot B$ and $v=2N-B\cdot R$, both positive integers. Expanding the right relation gives $uv=N[P\cdot R-4N+2(u+v)]$. The bracket is even, so $uv\geq2N$. Applying $-\log(1-x)\geq x$ to each leg and then the arithmetic–geometric mean inequality yields
 
 $$
 T/K\geq(u+v)/(2N)\geq\sqrt{2/N}\geq1/(\sqrt2 H).
