@@ -328,6 +328,21 @@ Then $D(0)=D'(0)=D(s)=D'(s)=0$. Nonnegativity of $D$ on the real line would give
 
 `CERT` Evaluating with enclosures of the first two zeros gives $5<A<6$, $B<0$ and $9/4<s<11/4$. By evenness it suffices to check the nonnegative half-line. For $u\ge4$, one has $D(u)\ge u^2-2A>0$. Divide $[0,4]$ into $4096$ closed intervals of width $1/1024$ and evaluate the formulas on each whole interval using interval arithmetic. In $[0,1/2]$ and $[9/4,11/4]$, the second derivative $D''(u)=2-A\cos u-Br^2\cos(ru)$ has the uniform lower bound $0.49$. On the remaining intervals, $D(u)$ has the uniform lower bound $0.077$. Strict convexity on the two contact neighborhoods leaves $0,\pm s$ as the only zeros of $D$. Attainment forces the entire law onto these sites. Its mean and the null condition then fix the three probabilities above. [Zero data](https://www.lmfdb.org/zeros/zeta/)
 
+`ARGUED` Measurements of finite precision can be checked with the same $D$. Again take the first two positive zero ordinates. Suppose the full route's actual characteristic-function moduli at $\gamma,\lambda$ are at most $\eta_1,\eta_2$, respectively. A measured modulus plus its error radius gives a valid upper bound. Put
+
+$$
+E=\gamma^2 V/n-C+A\eta_1^{1/n}+|B|\eta_2^{1/n}.
+$$
+
+Necessarily $E\ge0$. For every $h>0$, a centered increment $U$ scaled by $\gamma$ also satisfies
+
+$$
+\Pr\{\operatorname{dist}(U,\{0,-s,s\})\ge h\}
+\le \frac{E}{\min(0.077,\,0.245h^2)}.
+$$
+
+Independent, identically distributed composition makes each increment modulus the $n$th root of the full-route modulus. Bounding the two absolute real parts by these roots gives $0\le\mathbb E D(U)\le E$. On the two contact neighborhoods the interval certificate gives $D''\ge0.49$. Integrating twice from the nearest contact gives $D(u)\ge0.245\,\operatorname{dist}(u,\{0,-s,s\})^2$. Everywhere else the lower bound is $0.077$, including the analytically controlled tail. Taking expectations on the event outside the support neighborhoods gives the probability bound. For instance, for $n=2$, full-route amplitude bounds at most $0.01831$ at both frequencies still force a per-increment variance strictly above the minimum required for an exact null at the first frequency alone. This follows by substituting $(C-(\pi/2)^2)/(A+|B|)>0.13535$.
+
 ## 3.4.1.1.9.6 Signed zero readings under frame rotation {#readout-calibration-ou-right-spectral-orientations}
 
 `MODEL` A controlled change in the orientation distribution recovers signed arithmetic information that a uniform right-corner scan erases. Use the reference connection and its real loop integral $J$ for the ordered right-angle comparison, retaining a rotation label $U=J/L$. Under uniform orientations $U$ is uniform on $[-1,1]$. Draw the complete RH Poisson ordinate independently of the frame and put $z=\lambda L>0$. With a tunable calibration $\lambda$ record the complex mean of $e^{izU\Gamma}$. In a second scan reweight the frame by $1+\eta U$ for fixed $0<|\eta|\leq1$, which is nonnegative and has uniform-frame mean one. Denote the uniform and tilted means by $G_0(z)$ and $G_\eta(z)$. Writing $F(t)=\mathbb E e^{it\Gamma}$ gives
