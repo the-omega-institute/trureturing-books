@@ -325,6 +325,22 @@ $$
 
 The phase is reduced modulo $2\pi$ in each coordinate. The count includes multiplicities and the implied constant is uniform in the center, orientation and admissible semiaxes. The bracket means cost $O(N(T)rh)$ and the return to the real axis costs $O(TLrh+TL^{-2})$. The resulting relative error is $O(1/(sL))$, which gives a bounded relative error at a fixed multiple $s=C/L$.
 
+### Recovering the clock-rate distribution from a cutoff scan {#sec-ou-cutoff-rate-inversion}
+
+Use the [short-delay Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). In the scaling $H|t|\to\lambda>0$ of height cutoff and delay, let $K(x)=(2/\pi)\int_0^x(1-\cos y)y^{-2}\,dy$. The bounded positive rate $U$ has mean one and is independent of the sampled zero ordinate.
+
+`ARGUED` Can a scan of the frequency cutoff recover the distribution of clock rates? Write $C(\lambda)=\mathbb E[UK(\lambda U)]$ for the normalized leading coefficient above. Differentiating the integral at its upper endpoint gives
+
+$$
+\mathbb E\cos(\lambda U)=1-\frac{\pi}{2}\lambda^2 C'(\lambda).
+$$
+
+Exact knowledge of the coefficient curve on any open interval therefore determines the law of the bounded positive rate. Boundedness makes the cosine transform entire. Its derivatives at the origin give all even moments. The moments determine the law of $U^2$ on its compact support, and its positive square root recovers $U$. This argument uses exact values of the limiting coefficient curve.
+
+For any $m$ specified positive cutoff parameters there are two different positive rate laws of mean $1$ that give the same coefficient at all of them. Choose $m+3$ distinct, equally spaced positive rates $v_j$ symmetrically about $1$ and begin with uniform weights. The matrix with rows $1,v_j$ and each $v_jK(\lambda_i v_j)$ has rank at most $m+2$. Adding or subtracting a sufficiently small multiple of any nonzero null vector from the weights preserves positivity and every specified reading.
+
+`CERT` For example take $v=(1/2,3/4,5/4,3/2)$ and calibrate at $\lambda=\pi/2$. In the three-row matrix just described, number columns from $0$ and let $w_j$ be $(-1)^j$ times the determinant after deleting column $j$. Use the two sets of weights $1/4\pm w_j/(4\sum_k|w_k|)$. At $\lambda=\pi$ the coefficient for the plus sign exceeds that for the minus sign by between $0.00465$ and $0.00466$.
+
 ## C.4 Sharpness of the first-band rectangle bound {#sec-ou-appc-first-band-rectangle}
 
 The rectangle, the mode tolerance $\delta$ and the constants $A$, $B$, $r_A$, $r_B$, and $R$ are defined in [Section 3.4.3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4-3).
