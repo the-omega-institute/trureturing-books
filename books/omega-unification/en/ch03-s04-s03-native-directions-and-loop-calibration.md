@@ -383,6 +383,23 @@ Here $K(2\theta)$ denotes the value on the rotation through that angle, using it
 
 There is an exact finite-angle test as well. At $\theta=\pi$ the three unoriented coordinate half-turns are equiprobable. Within a fixed spin $\ell$, put $v=(-1)^\ell/(2\ell+1)=u_\ell(\pi)$. The native mean is $1/3+2v/3$ and the uniform spatial mean is $v^2$. Their difference is $(1-v)(1+3v)/3$. It vanishes at $\ell=0,1$ and is positive at every $\ell\geq2$. In particular the spin-two readings are $7/15$ and $1/25$. For the full rounded zero law positive mass occurs at spins at least two, so this half-turn test separates the two randomized-frame procedures.
 
+`ARGUED` The native and continuous frame distributions agree in a different refinement experiment. Draw the spin $\ell$ once for the whole run, apply $m$ forward and inverse pairs with fresh independent frame conjugations on every leg, and read the normalized trace at the very end. For the six native signed axes a single averaged action in this sector is
+
+$$
+T_\ell(\theta)=\tfrac13\sum_{j=1}^3\cos(\theta J_j)
+=I-\tfrac16\ell(\ell+1)\theta^2 I+O_\ell(\theta^4),
+$$
+
+where the Hermitian spin generators obey $\sum_j J_j^2=\ell(\ell+1)I$. The inverse action has the same average. Independence gives $T_\ell(\theta)^{2m}$ for the mean product. Uniform spatial conjugation gives the scalar operator $u_\ell(\theta)^{2m}I$ with the same second-order coefficient per leg. If $m\theta^2\to\lambda>0$ as $\theta\to0$, both procedures give the same limiting mean return
+
+$$
+\mathbb E\exp[-\lambda L(L+1)/3].
+$$
+
+The sectorwise error constant may grow with $\ell$. Bounded convergence applies after taking each fixed-sector limit because the averaged unitary matrices are contractions.
+
+If a new spin is drawn for every pair and the independent scalar pair returns are multiplied, the two visibilities are instead $B_{\rm T}(\theta)^m$ and $B(\theta)^m$. On the scale $m|\theta|\log(1/|\theta|)\to\lambda$ these tend to $\exp[-\lambda A_{\rm P}\kappa(1+2\sqrt2)/12]$ and $\exp[-\lambda A_{\rm P}\kappa/3]$. Keeping one spin for the full run gives limit one on this finer scale because $m\theta^2\to0$. The comparison specifies both the distribution of frame orientations and the point at which the arithmetic sector is refreshed.
+
 ## Transported frames at fixed log time and fixed speed {#ou-native-right-loop-frame-budget}
 
 `MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.
