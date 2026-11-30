@@ -334,10 +334,10 @@ $$
 \|T_Kd\|_2^2=d^\top H_0d=\frac{d^\top(H_0r-\tau a)}s .
 $$
 
-Write $e=H_0r-\tau a$. Weighted Cauchy–Schwarz gives $|d^\top e|\le\|(d_k/k)_k\|_2\|(ke_k)_k\|_2$. Apply the Gram bound and, if $\|T_Kd\|_2>0$, cancel one factor of the synthesis norm and square. The error bound also holds when the synthesis norm is zero. The entrywise enclosure $|H_0-\widehat H_0|\le E$ then gives the rational budget
+Write $e=H_0r-\tau a$. Both $r/s$ and $b_*$ have tail moment $1$, so the [zero-tail Gram bound](lean:D5/S3/Observer/Hilbert/NymanZeroTailJump.zero_tail_weighted_gram_lower) gives $4$ in place of $(3+\sqrt{2})^2$ for the real difference $d$. Weighted Cauchy–Schwarz gives $|d^\top e|\le\|(d_k/k)_k\|_2\|(ke_k)_k\|_2$. Apply this sharper bound and, if $\|T_Kd\|_2>0$, cancel one factor of the synthesis norm and square. The error bound also holds when the synthesis norm is zero. The entrywise enclosure $|H_0-\widehat H_0|\le E$ then gives the rational budget
 
 $$
-\mathcal D_K^{\mathrm{wt}}=\frac{20H_K^2}{s^2}
+\mathcal D_K^{\mathrm{wt}}=\frac{4H_K^2}{s^2}
 \sum_{k=1}^K k^2
 \bigl(|(\widehat H_0r)_k-\tau/k|+(E|r|)_k\bigr)^2,
 \qquad
@@ -354,7 +354,7 @@ $$
   \frac{\Re(\overline{c_i}c_j)}{\operatorname{lcm}(i,j)^2}.
 $$
 
-In the expansion of the squared jump, the pair $(i,j)$ contributes exactly when both indices divide $m$. Writing $m=\operatorname{lcm}(i,j)u$ gives a convergent inverse-square sum of $\pi^2/(6\operatorname{lcm}(i,j)^2)$ for each pair. For example, with $c=(1,-1)$ the even jumps cancel and the odd jumps equal $1/m$, giving energy $\pi^2/8$. Set $b_i=c_i/i$ and let $G_{ij}=\gcd(i,j)^2/(ij)$ be the entries of the normalized Gram matrix. The complete jump energy is $(\pi^2/6)b^*Gb$. A spectral lower bound for the half-line synthesis also requires a lower eigenvalue bound for $G$ and an upper bound on the jump energy in terms of the squared synthesis norm.
+In the expansion of the squared jump, the pair $(i,j)$ contributes exactly when both indices divide $m$. Writing $m=\operatorname{lcm}(i,j)u$ gives a convergent inverse-square sum of $\pi^2/(6\operatorname{lcm}(i,j)^2)$ for each pair. For example, with $c=(1,-1)$ the even jumps cancel and the odd jumps equal $1/m$, giving energy $\pi^2/8$. Set $b_i=c_i/i$ and let $G_{ij}=\gcd(i,j)^2/(ij)$ be the entries of the normalized Gram matrix. The complete jump energy is $(\pi^2/6)b^*Gb$. For coefficients of zero tail moment, the [complete jump-energy bound](lean:D5/S3/Observer/Hilbert/NymanZeroTailJump.zero_tail_jump_energy) gives $\sum_{m\ge1}|J_m(c)|^2\le4\|T_Kc\|_2^2$. The optimal uniform factor for the actual Nyman synthesis family remains open. A lower bound for the smallest eigenvalue of $G$ then gives a spectral lower bound for half-line synthesis.
 
 **A lower bound on powers of one prime.** Fix a prime $p$ and suppose that every nonzero $c_i$ is indexed by a power of $p$. Set $y_a=J_{p^a}(c)$ and $y_{-1}=0$. Subtracting the adjacent divisor masks gives $c_{p^a}/p^a=y_a-y_{a-1}/p$. Take a finite sample through the last exponent in the support. Shifting that sample by one place and padding with zero gives a vector of at most the original norm. Thus
 
