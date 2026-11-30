@@ -37,6 +37,23 @@ To see the restriction, write $d=4k$ in the preceding calculation. Then $D=16k^2
 
 Conversely put $\beta=(3+\sqrt5)/2$. The form is the norm of $X-\beta Y$ in the ring of integers of $\mathbb Q(\sqrt5)$. This ring is norm Euclidean: rounding both coefficients in the basis $1,(1+\sqrt5)/2$ leaves absolute norm at most $3/4$. For each prime of $l$ choose one of its two conjugate prime factors, and use that factor to twice its exponent in $l$. Their product has norm $l^2$ and no rational prime divisor in the ring. Multiplication by $\beta^{-n}$ yields positive coprime $X,Y$ with $X^2-3XY+Y^2=l^2$ as large as desired. The inputs $(8XY+l^2,4lX,4lY,0)$ are primitive because $XY$ is a unit at every prime dividing $l$. They give the predicted limit. For $l=11$ one may start at $(X,Y)=(16,3)$ and iterate $(3X-Y,X)$.
 
+`ARGUED` On the Pell family above, the single gate $910$ and the ordered pair $30030,14$ always reach the same signed spinor. Accumulating logarithmic clock time along each route gives a difference that depends explicitly on preparation height. Let $H=8t+1$ be the largest absolute coordinate of the primitive input, $N=64t^2+64t+17$ its squared norm, and $S=(H+1)^2-3$. Both overlaps along the broken route equal $S/N$, and the direct overlap is $(S^2+16)/N^2$. The broken time minus the direct time, in clock units $K$, is therefore
+
+$$
+d_H=\log(1+16/S^2)\sim16/H^4 .
+$$
+
+These identities follow by taking the endpoint inner products for the three gate actions and using $x^2-3xy+y^2=1$. The difference is positive at every finite height in this family.
+
+`MODEL` Use the [full Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) under classical RH. Share one zero ordinate $\Gamma$ between the two arms of a record, prepare independent records, and take $(1-\cos(\Gamma d_H))/2$ as the conditional click probability. An exactly equal-time control has zero click probability. Write $A$ for the full-spectrum coefficient in $1-\Re F(d)\sim(A/2)|d|\log(1/|d|)$. For a fixed frequency band, renormalize the retained law and let $V$ be its positive second moment. To obtain at least one click with miss probability at most a fixed $0<\alpha<1$, the minimum independent record counts for the two preparations satisfy
+
+$$
+M_{\rm full}\sim\frac{H^4\log(1/\alpha)}{16A\log H},
+\qquad M_{\rm band}\sim\frac{H^8\log(1/\alpha)}{64V}.
+$$
+
+The full-spectrum click probability per record is asymptotic to $16A\log H/H^4$. In a fixed band the quadratic cosine term gives $Vd_H^2/4$. For single-record probability $p$, the chance of missing every click in $M$ records is $(1-p)^M$. Resolving these routes depends on the spectrum the observer can prepare and the number of independent records.
+
 ## Unequal legs
 
 `CERT` Unequal legs allow an integer input to give an exact right turn. Normalize the homogeneous vector $(-109,25,63,-13)$ and apply gates $30030,14$ in order. Let $a,b$ be the angular lengths of the two short legs and $c$ that of the direct arc. The three inner products give $\cos a=54/73$, $\cos b=50/57$ and $\cos c=(54/73)(50/57)$. The spherical cosine law gives a right angle at the turn. The direct gate $910$ reaches the same spinor.
