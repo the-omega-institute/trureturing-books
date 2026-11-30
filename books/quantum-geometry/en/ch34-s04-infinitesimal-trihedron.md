@@ -48,6 +48,19 @@ Why did "one direct step" and "two right-angle steps" look like rival routes in 
 **Walking two steps along perpendicular walls: a right-angle turn at $B$ generates the transverse bivector.** Stepping along the first wall by $U_{12}(\epsilon)$ and turning $90^\circ$ into the second wall by $U_{23}(\epsilon)$ multiplies two violet wall rotors to produce the extra $-\sin^2(\epsilon/2)\,e_1e_3$ component (the rotor product is a hand computation; green `LEAN ✓` `two_axis_finite_word` and `covariant_commutator_formula` guarantee only the related general lemmas).
 :::
 
+Send one traveler along the direct arc and another along the two wall arcs. Their watches measure travel between the same departure and arrival events (`MODEL`). Work in flat spacetime with light speed $1$ and give the sphere radius $\ell$. In a common inertial frame, the travelers move forward along the arcs at speeds up to $3/5$ with total spatial acceleration of magnitude at most $g>0$. Both travelers start and finish at rest, and the traveler taking the two legs stops at the right-angle pivot. The direct arc has length $s=2\ell\arcsin(\sin\epsilon/\sqrt2)$, and each leg of the turn has length $l=\ell\epsilon$. At speed $w$, the normal acceleration is $w^2/\ell$, leaving $\sqrt{g^2-w^4/\ell^2}$ for tangential acceleration or braking.
+
+Equal readings at the same event require equal accumulated clock deficits $\int (1-\sqrt{1-w^2})\,dt$. On a short direct arc, speeding up and braking as fast as possible attains the maximum deficit, asymptotic to $\sqrt{g}\,s^{3/2}/3$. Given a total time for the two-leg route, convexity of the deficit integrand gives its minimum when the two legs take equal time and their speed profiles follow the envelope from the resting endpoints up to a common cruising speed. The time when the two bounds meet gives the infimum for an equal-clock arrival. The direct traveler finishes moving first and waits at the endpoint. Continuous acceleration profiles can approach the piecewise schedules, with the cruising speed on the two-leg route adjusted to keep the deficits equal.
+
+For an actual zero $\rho=1/2+i\gamma$, the frozen classical RH result and the Cayley criterion give $|z|=1$ for $z=(\rho-1)/\rho$. Use its angular magnitude $\epsilon=2\arctan(1/(2|\gamma|))$ to set the size of the cell. Fix $g,\ell$ and let $T_\gamma$ be the infimum of coordinate times for simultaneous arrival with equal readings. For sufficiently small arcs, the ratio of the cruising speed on the two-leg route to $\sqrt{gl}$ tends to the unique root $x$ of $3x-x^3=2^{3/4}$ in $(0,1)$. The cubic term comes from accelerating from rest and braking back to rest on each leg. The coordinate time satisfies
+
+$$
+T_\gamma\sqrt{\frac{g|\gamma|}{\ell}}\;\longrightarrow\;
+2(x+x^{-1})\;=\;4.366853868\ldots .
+$$
+
+At $g=\ell=1$, interval calculations give scaled times of about $4.34595$ and $4.36682$ at the $1$st and $10000$th positive zeros. The clock comparison on the same spherical cell still depends on the chosen metric and acceleration budget. [@conj-riemann-hypothesis] · [@thm-cayley-critical-line-criterion] · [Extremal schedules and interval checks at actual zeros](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7265689636)
+
 ## 29.5.2 Fair Squaring Bulges the Magenta Spherical Cap: Girard Excess and the Seed of Curvature {#sec-ch34-4-2}
 
 Why must the cap bulge outward as a curved **magenta spherical triangle $\triangle_{\mathrm{sph}} ABC$** instead of lying flat? Because unit-norm fairness $\|\mathbf{x}\|^2 = 1$ ([Chapters 27](ch31-quantum-fairness.md) and [28](ch32-unified-field-and-meta-unification.md)) forbids cutting corners through the interior of the ball!

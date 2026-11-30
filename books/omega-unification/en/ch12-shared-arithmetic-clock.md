@@ -45,11 +45,7 @@ A probability mass of about $\varepsilon$ at radii near $\varepsilon^{-1/2}$ pro
 
 The same resolvent kernel also gives the average part of a two-time overlap discarded by projection.
 
-Take synthetic heights $1,2,3$ at scale $A=1$, with $H=\operatorname{diag}(1,2,3)$ and $U(t)=e^{itH}$. Compare the unit sources $u=e_2$ and $u=(e_1+\sqrt{3}\,e_3)/2$. Project both evolved states onto the source line. The difference between the full and projected overlaps is
-
-$$
-u^*U(s)^*(I-P)U(t)u,\qquad P=uu^*.
-$$
+Take synthetic heights $1,2,3$ at scale $A=1$, with $H=\operatorname{diag}(1,2,3)$ and $U(t)=e^{itH}$. Compare the unit sources $u=e_2$ and $u=(e_1+\sqrt{3}\,e_3)/2$. Project both evolved states onto the source line $P=uu^*$ and write $Q=I-P$. The difference between the full and projected overlaps is $D(s,t)=u^*U(s)^*QU(t)u$.
 
 Draw $s,t$ independently from centered Laplace laws of rates $1,2$, respectively. The density at rate $j$ is $j e^{-j|t|}/2$. Averaging the phase at height $h$ gives $1-r_j(h)$, where $r_j(h)=h^2/(h^2+j^2)$ is the clock kernel. Expanding $I-P$ makes the averaged defect the covariance of $r_1,r_2$ under the source weights. Since $3r_1r_2=4r_2-r_1$, the two readings give the average directly as
 
@@ -58,6 +54,12 @@ $$
 $$
 
 Both sources give $F(1)=4/5$. Their readings $F(2)$ are $1/2$ and $37/65$, giving averaged defects of $0$ and $12/325$, respectively. [Derivation and exact calculation for the two-time overlap](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262675842)
+
+With signed heights, two sources can agree at every radial tick. Take the synthetic spectrum $H=\operatorname{diag}(-1,1,3)$ and the sources $u_-=(e_1+e_3)/\sqrt{2}$ and $u_+=(e_2+e_3)/\sqrt{2}$. Both give the axial reading $|e_3^*u_\pm|^2=1/2$. The radial kernel depends only on the squared height, so every $F(j)$ also agrees.
+
+Now draw $s,t$ independently, each equal to $0$ or $\tau=\pi/6$ with probability $1/2$. Since $Qu=0$, the three terms involving time zero vanish. The four-term average reduces to $B_\tau=\tfrac14 D(\tau,\tau)=\tfrac14(1-|u^*U(\tau)u|^2)$. The relative phases advance by $4\tau$ and $2\tau$, giving $B_\tau=3/16$ and $1/16$, respectively. With repeatable coherent preparation and a measurement of each source's $I-P$ after the same fixed delay, the leakage probabilities distinguish the preparations.
+
+Under classical RH, the three spectral lines of this signed model can be set to $(-a,a,b)$, where $0<a<b$ come from two distinct positive zero ordinates at a common scale. For $0<\tau\le\pi/(2b)$, the relative phases obey $0<(b-a)\tau<(b+a)\tau<\pi$, and the leakage probabilities differ by $\sin(a\tau)\sin(b\tau)$. In this range the gap is largest at $\tau=\pi/(2b)$, where it equals $\sin(\pi a/(2b))$. [Signed example and reproduction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264929435)
 
 Can this full-spectrum source produce the nineteen-point readings of Chapter 3? Take the zeros numbered $11422$ through $11440$, with either equal or local harmonic weights, and read $j=5740$ and $k=21424$ at $A=1$. Even after the full inverse-square source chooses its best common scale, at least one reading differs from its target by more than $0.11619907$. The difference of the two radial kernels has a unique maximum at $\gamma/A=\sqrt{jk}$, and the difference of the nineteen-point readings lies close to this peak. If both errors are at most $4.18\times10^{-9}$, the candidate spectrum must place more than $0.99999481$ of its mass in $[A\sqrt{jk}/1.218,\,1.218A\sqrt{jk}]$. The full source assigns any band of this relative width at most the probability of its first zero, about $0.21663$. Reweighting it by a positive efficiency and normalizing therefore requires a ratio of maximum to minimum efficiency greater than $697859$. A single neutral-shell response has a ratio of at most $19$ (manual derivation and interval certificate, ARGUED / CERT). [Observation conditions in §3.5](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-5) · [All-scale error and band-mass certificate](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262982658)
 
