@@ -187,6 +187,16 @@ $$
 
 对于等距奇偶谱，计数概率在 $u_k,u_{k+1}$ 之间的累计差绝对值为 $2^{1-n}\binom{n-1}{k}$。两边 $\nu$ 各自除以质量 $3A/2$ 后，相应累计差绝对值为 $\tfrac23\,2^{1-n}[\binom{n-1}{k}+\binom{n-2}{k-1}]$，以零补负指标。两式由交替二项和得到，各自关于 $k$ 的和为一。一维 $W_1$ 是累计差绝对值的积分，两种概率谱因此都有 $W_1=A/n$。全窗宽误差按 $8^{-n}$ 乘以 $n$ 的幂衰减，所以在允许谱规模增长的这些归一化谱上，不存在常数与谱规模无关的正指数 Hölder 界。 [取样下界与输运复核](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293207509)
 
+**固定窗宽区间的对数模连续。** 设两归一化谱测度支撑于 $[0,R]$，在一个固定正 $x$ 区间上的 $T$ 读数一致差为 $\delta$。取其中的闭子区间 $x=x_0+ht$，$-1\le t\le1$，缩小 $h$ 使 $r=hR/(1+x_0R)<1/3$。令 $v=hu/(1+x_0u)$，将两测度之差先乘 $(1+x_0u)^{-1}$，再推前到 $[0,r]$，记为 $\eta$。读数差为 $\sum_{j\ge0}(-t)^jm_j$，其中 $m_j=\int v^j\,d\eta$。截到 $M$ 次的几何尾为 $O(r^M)$。在 $[-1,1]$ 上取 Chebyshev 展开，各系数至多为多项式一致范数的两倍。由 Chebyshev 递推，第 $j$ 个基多项式的幂系数绝对和至多 $3^j$，因此
+
+$$
+\max_{0\le j\le M}|m_j|\le C3^M(\delta+r^M).
+$$
+
+取任意一阶 Lipschitz 测试函数 $f$，由等质量可设 $f(0)=0$。变换后的 $g(v)=(1+x_0u(v))f(u(v))$ 有一致的幅度和 Lipschitz 界，因为 $u(v)=v/(h-x_0v)$ 在 $[0,r]$ 上的分母有正下界。[Jackson 逼近](https://doi.org/10.1090/S0002-9947-1912-1500930-2)给出次数至多 $N$、误差 $O(1/N)$ 的多项式。它可由 $g(r(1+\cos\theta)/2)$ 与归一化的 $\bigl(\sin(m\theta/2)/\sin(\theta/2)\bigr)^4$ 卷积得到。核的归一化前质量为 $\Theta(m^3)$，一阶绝对矩为 $O(m^2)$，所得偶三角多项式的次数为 $2m-2$。重标度 $t=2v/r-1$ 后，Chebyshev 估计使该逼近的幂系数绝对和至多为 $CL^N$，其中 $L=3(1+2/r)$。
+
+把多项式对 $\eta$ 的积分用上述矩界控制，再加上逼近误差，得到 $C/N+CL^N3^M(\delta+r^M)$。取 $M=kN$ 且 $L(3r)^k<1$，再取 $N=\lfloor\log(1/\delta)/(2\log(L3^k))\rfloor$。两项附加误差分别被 $\sqrt\delta$ 和一个关于 $N$ 的指数衰减量控制。[Kantorovich–Rubinstein 对偶](https://doi.org/10.1090/gsm/058)给出 $W_1\le C/\log(1/\delta)$。当 $\delta=0$，由解析唯一性两谱相等。奇偶整数谱在全部窗宽上已实现指数小的读数差，因而同样给出任意固定正窗口上的对数阶下界。上下界适用于归一化后、规模可增长的谱类。 [对数模连续的推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293339333)
+
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="零尾部配平与首个 Li 速率的保留（手工推导）"}
 上尾部可以精确消去，但须分别核对趋零与尖锐速率。沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的记号，对 $N\ge1$ 与实系数 $c=(c_1,\ldots,c_N)$，令
 
