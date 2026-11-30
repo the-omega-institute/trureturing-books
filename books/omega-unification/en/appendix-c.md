@@ -328,6 +328,18 @@ $$
 
 To attain the bound, start from the integer configuration for $M$, with $A$ pairs and threshold numerator $G$, so $G/A=M$. Add $(4G-A)/2$ pairs at offset $\delta_1$ at each height, doubling the initial multiplicities first if needed. The added cells satisfy $q(x_1)=f_1=0$, and the original occupied cells also attain the pointwise bound. The additions preserve the odd cancellations and the threshold numerator while giving $N=4G$, so $F=1/4$ and the bound is attained. The two half-mass equations, four zero moments, and threshold equality fix the normalized masses on the seven equality cells. Thus every attaining integer configuration is a positive integer multiple of one primitive configuration, up to exchanging the heights. This minimum lies strictly between $0.0004995446$ and $0.0004995447$, above the per-point budget of $1/2048$. [Integer multiplicities, dual coefficients, and cellwise slacks](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7273618573)
 
+How much error in the four odd corrections can the second-harmonic budget absorb before a quarter-strength reading becomes possible? Write $g_m=C_m/(2N)$ and $I=\{1,3,5,7\}$. With $g_2\le1/2048$, the least $\max_{m\in I}|g_m|$ compatible with $|F|\ge1/4$ is
+
+$$
+\varepsilon_*=
+\frac{46580240175149133005104050651}{9233546547509178490576878545832347974725591040}
+\approx 5.04467\times10^{-18}.
+$$
+
+Write the same $q$ as $\sum_{m\in I}a_m(T_m(x)-T_m(x_1))$ and put $L=\sum_{m\in I}|a_m|$. Sum the same eighteen cell inequalities with their weights and exchange the heights if needed so that $F\ge0$. This gives $g_2\ge r_1+wF+\sum_{m\in I}a_mg_m\ge r_1+wF-L\max_{m\in I}|g_m|$. The required tolerance is therefore at least $(r_1+w/4-1/2048)/L$, the value above.
+
+For equality, set all four readings to $g_m=-\varepsilon_*\operatorname{sgn}(a_m)$. On the seven cells $(-,1),(+,1),(+,2),(-,4),(+,5),(-,7),(+,9)$, solve the two half-mass equations, the four reading equations, and $F=1/4$. In that order the column for cell $(\sigma,j)$ is $(\mathbf 1_{\sigma=-1},\mathbf 1_{\sigma=+1},(\sigma(T_m(x_j)-1))_{m\in I},\sigma f_j)^\mathsf{T}$. Rational elimination gives seven strictly positive shares, the smallest in $(0.00653,0.00654)$. Clearing the denominators produces integer pair counts. All seven cells attain equality in the cell inequalities, so $g_2=1/2048$. This threshold concerns the even budget and the signed threshold reading of this synthetic spectrum on the specified grid.
+
 ## C.3 Shrinking Windows for the Two Clocks {#sec-ou-appc-shrinking-windows}
 
 **Hand derivation (ARGUED).** Let $D$ be a disc, square, or diamond in the normalized two-clock torus, obtained by scaling a fixed shape by $r$ and translating it. Put $L=\log T$ and $n=\lfloor\kappa L\rfloor$ for a sufficiently small fixed $\kappa>0$. For sufficiently small $r$ with $r\ge1/n$,

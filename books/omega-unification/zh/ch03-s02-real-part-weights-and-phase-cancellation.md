@@ -21,6 +21,16 @@ $$
 
 实轴上的截断修正可用零点计数公式分部积分。上端点留下 $e^{it\lambda}S(t)$，其余为有界项和 $S_1(t)=\int_0^t S(u)\,du$ 与一个有限测度的卷积。该测度在原点有一个原子，其余部分的密度呈立方衰减。Selberg 对 $S_1$ 的均方界控制后一项，对 $S$ 的二阶矩给出上式的渐近常数。因此，对任意固定 $\varepsilon>0$，误差超过 $\varepsilon\log t$ 的高度在 $[U,2U]$ 中所占比例至多为 $O_X(\varepsilon^{-2}\log\log U/(\log U)^2)$。逐高度界仍需控制这些例外处的误差。[Selberg（1946），定理 6、7，见 Chirre 与 Quesada-Herrera 的 *The Second Moment of $S_n(t)$ on the Riemann Hypothesis*（2021），式 (1.4)–(1.5)](https://arxiv.org/pdf/2006.08503v2#page=2)
 
+在经典 RH 下，实部权重恒为一。此时可在每个充分大的实数高度分离同一个辐角项（手工推导，`ARGUED`）。记 $S(T+)$ 为右极限，使它与右闭窗口采用相同的计重方式。对于固定的非共振频率 $\lambda=\log X$，有
+
+$$
+e^{-i\lambda T}R_X(T)=S(T+)+O_X\left(\frac{\log T}{(\log\log T)^2}\right).
+$$
+
+沿用带宽为一、积分为一的偶核 $K(u)=\frac{3}{8\pi}(\sin(u/4)/(u/4))^4$。设 $q(u)=\mathbf1_{u>0}-\int_{-\infty}^uK(v)\,dv$。高度窗与其平滑版之差为 $q(x)-q(x-T)$。Guinand–Weil 公式的素幂侧只保留 $|\pm\log n-\lambda|\le1$ 的项，各项的时间积分至多为 $2/|\lambda\mp\log n|$。因 $\Lambda(X)=0$，素幂侧与极点项合计为 $O_X(1)$。恢复硬窗时，对计数公式分部积分，移动端点贡献 $S(T+)$，其余移动项是辐角奇延拓与 $L(u)=e^{i\lambda u}(i\lambda q(u)-K(u))$ 的积分。再分部积分，便由 $S_1(T+u)$ 在正轴上的值及其偶延拓对有限测度 $-dL(u)$ 积分。该测度在原点有原子 $-i\lambda\delta_0$，连续部分按 $(1+|u|)^{-3}$ 衰减。对 $|u|\le T/2$ 用 RH 下的 $S_1$ 点态界，外侧积分只贡献 $O_X(T^{-2}\log T)$。在每个零点高度，旋回后的硬和与 $S(T+)$ 同时跳过该高度的全部重数。[第 3.1 节的 RH 输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Carneiro、Chandee 与 Milinovich，定理 1](https://arxiv.org/pdf/1309.1526#page=2)
+
+因此用同一个截止高度读取两条固定非共振频率，再各自旋回并相减，辐角项会消去。两路各有绝对误差至多 $\eta$ 时，差值的额外误差至多为 $2\eta$。这个比较需要共同的截止和重数记账。
+
 当每枚零点只保留纵坐标时，实部权重的差可以用同一个 $S_1$ 的横向积分表示。令 $J(t)=\int_{1/2}^{\infty}\log|\zeta(\sigma+it)|\,d\sigma$。在此固定的非共振频率下，对右闭截断有以下手工推导（`ARGUED`）。
 
 $$
