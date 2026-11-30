@@ -34,6 +34,10 @@ $$
 
 用绝对误差至多为 $\eta$ 的径向读数反推 $Z$，误差至多为 $\eta/(\sin a\sin b)$；在允许的读数区间内部该因子可以达到。两段边长都等于小角 $\epsilon$ 时，要把转角余弦分辨到固定精度，径向读数的绝对误差须按 $\epsilon^2$ 缩小。这给出精确的误差放大来源：同一个正向读数对转角的灵敏度随弧长缩小，逆推时才出现相应的大因子。
 
+若张角由时钟选择，记下零点高度也能改变两种制备的可分辨性。以 RH 为条件，在前两个正零点高度 $\gamma_1,\gamma_2$ 中等概率选一个，与制备独立；续弧张角为 $t\gamma_i$。把参照向量在入射切向上的分量取零，于是它的位置分量 $l$ 和正交平面内的两个分量构成单位二球。考虑两种制备，相对于均匀面积的密度分别为 $1\pm\epsilon(3l^2-1)/2$，其中 $0<\epsilon\le1$。二者在纵向聚集的程度不同。记 $w_i=\cos^2(t\gamma_i)$，$u$ 为续弧终点与参照向量的内积。在给定 $u$ 的纬圆上，$l^2$ 的均值是 $w_i u^2+(1-w_i)(1-u^2)/2$。所以相对于 $[-1,1]$ 上的均匀概率，$u$ 的密度为 $1\pm\epsilon(3w_i-1)(3u^2-1)/4$。
+
+取 $t\approx0.05512084$，精确定义为区间 $(0.05,0.06)$ 内使 $(w_1+w_2)/2=1/3$ 的唯一延时。擦去高度后，两种制备的 $u$ 都均匀分布。从同一高度、同一实现的终点制备任意多对读数态，每对独立均匀选取霍普夫坐标轴作单态测量，条件点击率均为 $(1-u^2)/3$。因此整组点击次数的分布完全相同。若保留高度，仅看第一个高度的样本，正号制备减去负号制备的单次点击率就是 $-2\epsilon(3w_1-1)/45\approx-0.02306\epsilon$。[两高度的区间计算与读数推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272810541)
+
 ## 两个方位下的平行输运比较 {#ou-right-route-variance}
 
 两路端点相同、钟读数相等时，输运是否还会有差别？在单位二球面上从 $e_1$ 朝 $e_2$ 走张角 $a$，再朝 $e_3$ 正交转弯，走张角 $b$，其中 $0<a,b\le\pi/2$。折行与最短直达弧的共同端点为 $v=(\cos a\cos b,\sin a\cos b,\sin b)$。输运标架包含端点法向，将两路旋转 $D,B$ 作为四元数制备，读取[相容卦门的条件方差](ch03-s04-poisson-preparations-and-clock-readouts.md)。相对旋转 $D^{-1}B$ 绕 $e_1$ 正向转动球面盈量 $\phi$，满足 $\tan(\phi/2)=\tan(a/2)\tan(b/2)$。两段均为锐角时，[对数时钟](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)在直达与折行两路给出相同读数。
@@ -184,6 +188,10 @@ $$
 两种精确最坏误差取 $q=\sin h_*$。令 $H>\max(A_1,c_0+A_2)$ 满足 $A_1^2/H^2+A_2^2/(H-c_0)^2=1$，令 $J$ 为函数 $F(x)=\arcsin(A_1/x)+\arcsin(A_2/(x-c_0))$ 在 $H$ 处的负导数。两种误差的展开均为 $r\kappa H+r\kappa^2|\mu_0|/J+O(r\kappa^3)$。已知漂移中间角时，将第二根轴转到与第一根轴成 $\pi/2+\kappa\mu_0$ 的角度，即可消去二阶项。对 $r>0$，这也是模 $\pi$ 唯一最优方向。上面的实际零点差频模型可取 $\kappa=1/L$，此时展开对有界族 $S_0$ 一致，首阶项使用实际漂移直径，角度校准使用实际中间角。 [端点误差与最优探测角](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7274274453)
 
 最优角的标定误差可和两种估计域的误差直接比较。若第二根轴在最优角附近偏离 $\varepsilon$，两种最坏误差相对最优值均增加 $r\kappa|\varepsilon|/J+O(r\kappa|\varepsilon|(|\varepsilon|+\kappa^2))$。对 $r>0$，将增量控制在 $O(r\kappa^3)$ 恰需角误差为 $O(\kappa^2)$。在精确居中时，欧氏误差 $E_{\rm A}\le r\kappa H$，且 $r,c_0>0$ 时为严格不等式。这来自 $\sin h_*-\sin(h_*-\kappa c_0)<\kappa c_0$。单位球面弦距 $E_{\rm S}$ 与它的差为 $(r\kappa H)^3/8+O(r^3\kappa^5)$。因而只有在三阶才出现两种估计域间的差别，角标定会同时影响两种误差。 [最优角附近的容差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7274473983) · [居中后的三阶项](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7274576136)
+
+在前述实际零点差频模型中，若共有及差分速率误差在所有标签与工作测量间固定，一条霍普夫参考读数便能标定第二根轴。取 $\kappa=1/\log T$，设目录给出名义相位 $f_i=\lambda(d_i-b)$ 及其中间角 $m_0$，其中 $d_i$ 是零点纵坐标之差。设 $H_i$ 为两纵坐标之和，则实际漂移为 $\delta_i=f_i+\lambda(cd_i+eH_i)$，其中 $|c|=O(\kappa)$、$|e|=O(\kappa/T)$。任选已知标签 $*$，用固定零相位参考态沿定向横轴读取 $\sin\delta_*$。归一化读数误差至多为 $\eta$ 时，在小角区间裁剪并反演，得到 $v=\delta_*+O(\eta)$。将第二根轴置于 $\pi/2+\widehat m$，其中 $\widehat m=m_0+v-f_*$。目录内 $d_i$ 和 $H_i$ 的宽度分别为 $O(\kappa)$ 和 $O(T\kappa^2)$。因此共同偏移 $v-f_*$ 以 $O(\eta+\kappa^2)$ 的误差逐标签逼近 $\delta_i-f_i$。取极大值和极小值均保留这个上界，故它也界定中间角误差。
+
+若差分误差预算允许两种相反的 $\kappa/T$ 阶偏差，则无参考读数时，中间角的最坏绝对误差下界为 $\kappa$ 阶。一条参考读数带噪时，取共享读数的两种相反速率误差，可得同一误差的下界 $\Omega(\min\{\eta,\kappa\})$。在这一模型中最少需要一条参考读数，其误差达到 $O(\kappa^2)$ 是保留两种输出的三阶误差控制的充要条件。RH 提供前述带标签的零点窗。目录系数与可重复参考态仍是模型输入。 [一条参考读数的误差界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7275160370)
 
 在一个张成 $\mathbb R^3$ 的单轴子载体上，假设候选三元输运满足《OMEGA MATH》§1.3 的 AXIOM-Ω 第一条的消去律和三元结合律。固定基点 $e$，用 $x*z=[x,e,z]$ 得到一个群。若保真度 $(1+u\cdot v)/2$ 再满足第二条的双侧不变性，群的左右平移便成为彼此交换的正交作用。非半转旋转的正交中心化子为交换群。若保向右平移的非恒等元全是半转，任意两个不同半转的轴垂直，其共同中心化子也交换。保向子群至多有两个元素时，整个群至多四阶。三种情形下群均交换，因而无法实现第三条的外槽非交换性。这些几何推导独立于 RH。 [单轴误差与双轴纤维](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271107481) · [双侧保真的限制](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271232412)
 

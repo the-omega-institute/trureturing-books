@@ -31,33 +31,7 @@ Within `replay/`, sixty Markdown files—the master replay record (18,051 lines,
 
 ## A.2 ShellProjection.lean: Exact Integer Compression on the Squared-Radius-17 Nine-Point Shell {#sec-ou-appa-shell-projection}
 
-Alongside the Python and Arb suite, the repository includes a standalone Lean 4 verification file [`replay/ShellProjection.lean`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ShellProjection.lean) (59 lines, importing only Lean `Init`, with `maxRecDepth 80000` and `maxHeartbeats 4000000`). Using neither `Mathlib` nor any real-number or classical axioms, every construction operates in pure integer arithmetic on the quaternion structure `H := (w, x, y, z : Int)`.
-
-Fixing the pure-imaginary reference axis $b = \mathrm{axis} = (0, 0, 1, 4)$ (with $b^2 = -17$), each rank-2 orthogonal projector $P_p = \frac{1}{2}(I + \frac{1}{17} L_p R_b)$ at a radius-$\sqrt{17}$ shell site $p$ clears all denominators upon multiplication by $34$, yielding the integer operator
-
-$$
-P_p^{\mathbb{Z}}(v) = 17 v + (p v) b, \qquad v \in \mathbb{Z}^4.
-$$
-
-The file enumerates all nine pure-imaginary integer sites of `shell`—the six coordinate permutations of $(0, 1, 4)$ plus the three permutations of $(2, 2, 3)$—and checks three exact integer identities exhaustively over the four standard basis vectors `basis` via `checkAll`:
-
-$$
-P_p^{\mathbb{Z}}\!\left(P_q^{\mathbb{Z}}\!\left(P_p^{\mathbb{Z}}(v)\right)\right) = 34(17 + p \cdot q)\,P_p^{\mathbb{Z}}(v),
-$$
-
-$$
-P_p^{\mathbb{Z}}\!\left(P_q^{\mathbb{Z}}\!\left(P_r^{\mathbb{Z}}(z)\right)\right) = 34(1105 z + 7 z b), \qquad \sum_{\mathrm{cyc}} u_p u_q u_r(x) - \sum_{\mathrm{cyc}} u_p u_r u_q(x) = 714\,x b,
-$$
-
-where $p = (0,3,2,2)$, $q = (0,2,3,2)$, $r = (0,2,2,3)$, $z = P_p^{\mathbb{Z}}(v)$, and $u_a(x) = a x b$. All three theorems close in one step by kernel reduction `rfl`, audited by `#print axioms` for zero classical axiom dependence:
-
-| Theorem & Source Line | Proof Kernel | Exact Integer Algebraic Statement |
-| :--- | :---: | :--- |
-| [`shell_compressions`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ShellProjection.lean#L42) | `rfl` (`Init` only) | Across all $9 \times 9 = 81$ shell pairs $(p, q)$ and all four basis vectors $v$, verifies the exact three-step compression identity $P_p^{\mathbb{Z}} P_q^{\mathbb{Z}} P_p^{\mathbb{Z}}(v) = 34(17 + p \cdot q)\,P_p^{\mathbb{Z}}(v)$ |
-| [`inner_oriented_triangle`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ShellProjection.lean#L43) | `rfl` (`Init` only) | On the inner triple $p, q, r$ with $z = P_p^{\mathbb{Z}}(v)$, verifies that the oriented cycle equals $34(1105 z + 7 z b)$, isolating the exact oriented area factor $7 b$ without rounding |
-| [`oriented_axis_from_shell`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ShellProjection.lean#L58) | `rfl` (`Init` only) | Verifies that the forward minus reverse cyclic triple composition on $(p, q, r)$ equals $714\,x b$ on every basis vector, recovering the oriented axis directly from shell commutators |
-
-Keep the archival boundary clear: the file `ShellProjection.lean` lives in the upstream replay repository as a standalone Tier-4 (`NUM`) certificate (see [Appendix B §B.2](appendix-b.md#sec-ou-appb-epistemic-ledger)), and the file itself is not counted in the live `trureturing@dev` totals of §B.4. Its first two identities are the instance $s = 17$, $N(p) = N(b) = 17$ of [@thm-ou-ch01-shell-compression-triangle]; that theorem holds for every integer $s$ and all pure imaginary integer quaternions with $s^2 = N(p)\,N(b)$, is frozen in the D5 library of `the-omega-institute/trureturing`, and is counted in §B.4. The third item, `oriented_axis_from_shell`, is the instance $N(b) = 17$, $p \cdot (q r) = 7$ of [@thm-ou-ch01-oriented-axis]; that theorem holds for all pure imaginary integer quaternions with no norm condition, and it is likewise frozen and counted in §B.4.
+[Read the nine-site integer projection certificate](appendix-a-shell-projection.md).
 
 ## A.3 Chapter-by-Chapter Index of Core Replay Scripts and Certificates {#sec-ou-appa-script-index}
 
@@ -871,11 +845,19 @@ On this offset domain the full reading switches zero to three times, and the mid
 
 For two more switches, the widest common interval is $[H_J(111534),H_I(111531))$, with half-width in $[2.602645,2.602646]\times10^{-11}$. For two fewer, the common interval is $[H_I(111537),L_I(111538))$, with half-width in $[1.377048,1.377049]\times10^{-11}$. With an error of up to $5\times10^{-11}$ in each offset, no common nominal offset $c$ can guarantee either signed difference. [Interval certificate and replay](https://github.com/the-omega-institute/trureturing-books/issues/3408#issuecomment-7251555039)
 
-### Recovering three zero weights from coherent power {#sec-ou-appa-three-coherent-powers}
+### Coherent power inversion and the two-level half-cycle threshold {#sec-ou-appa-three-coherent-powers}
 
-Take the first three positive zero ordinates $\gamma_1,\gamma_2,\gamma_3$ under RH and put unknown positive weights $p_i$ of total mass $1$ at those known locations. Each reading gives the coherent power $C(t)=|\sum_i p_i e^{it\gamma_i}|^2$ of the same preparation. In this finite-spectrum calculation (`ARGUED`), readings at $t=1/4,1/2,3/4$ recover the individual weights. Expanding $(1-C(t))/2$ gives a contribution $p_i p_j[1-\cos(t(\gamma_j-\gamma_i))]$ from each pair of ordinates. The three times give three linear equations. From the three products one obtains, for example, $p_1=\sqrt{(p_1p_2)(p_1p_3)/(p_2p_3)}$.
+When the levels are known, the inverse problem is to find their weights. Take the first three positive zero ordinates $\gamma_1,\gamma_2,\gamma_3$ under RH and put unknown positive weights $p_i$ of total mass $1$ at those known locations. Each reading gives the coherent power $C(t)=|\sum_i p_i e^{it\gamma_i}|^2$ of the same preparation. In this finite-spectrum calculation (`ARGUED`), readings at $t=1/4,1/2,3/4$ recover the individual weights. Expanding $(1-C(t))/2$ gives a contribution $p_i p_j[1-\cos(t(\gamma_j-\gamma_i))]$ from each pair of ordinates. The three times give three linear equations. From the three products one obtains, for example, $p_1=\sqrt{(p_1p_2)(p_1p_3)/(p_2p_3)}$.
 
 The choice of times also controls the error. **CERT.** If each power reading has error at most $\epsilon>0$, the linear inverse gives each product with error below $0.56\epsilon$. Halving all three times raises the worst product error to about $79.43\epsilon$. **ARGUED.** With only two readings, distinct positive preparations can give exactly the same data even when the first power determines the choice of the second time. Fix the first power, which also fixes the second sampling time. If the three initial phases differ, a first power just below one defines a level arc near each vertex of the weight triangle. On each edge, the two arc endpoints exchange weights and hence give the same second power. If the three edge values differ, the arc joining the lowest and highest values overlaps in its interior readings with the arc joining the lowest and middle values. If an arc has equal endpoint values, its continuous second reading cannot be injective on the interior. With two equal initial phases, assigning the third phase mass $1/4$ or $3/4$ gives two segments with matching endpoint values and the same argument applies. With all three phases equal, the second reading agrees at some pair of antipodal points on a small circle inside the triangle. [Two-reading lower bound, three-reading inverse and interval computation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7269086042)
+
+**Two levels with an unknown gap (`ARGUED`).** In a synthetic preparation, translate the two frequencies to $0,d$ with $0<d\le W$, and give the upper level probability $p$. Expanding the power $P=|(1-p)+pe^{i\tau d}|^2$ at lag $\tau$ gives $1-P=4p(1-p)\sin^2(\tau d/2)$. [Finite autocorrelation identity](lean:D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq)
+
+Reweight the base probabilities by $e^{-aX}$ and normalize, with $X$ the calibrated frequency and $p$ evaluated at the operating filter rate $a$. Then $\partial_a p=-dp(1-p)$ and the signed reading $Q=-\partial_aP/W$ is $(2p-1)(d/W)(1-P)$. At $d=W,\ \tau W=\pi/2$, both $p=1/4$ and $p=3/4$ give $P=5/8$, while their responses are $-3/16$ and $3/16$, respectively.
+
+Now balance the weights so that $Q$ vanishes at the operating rate. Reduce the gap from $W$ to $W(1-h)$ and write $b=\tau W$. For $0<b<\pi$ the linear term in the power increase is $(b\sin b)h/2$. At $b=\pi$ the increase is $\sin^2(\pi h/2)$, while the centered amplitude at half the lag changes from $\cos(\pi/4)$ to $\cos(\pi(1-h)/4)$, a change of first order in $h$.
+
+Increase the lag to $\tau=2\pi/W$. The balanced gaps $W/4$ and $3W/4$ both give $P=1/2,\ Q=0$. The cosines of their gap phases also agree at every positive integer multiple of the lag, so both the powers and filter responses coincide. At half the lag their centered amplitudes are $\cos(\pi/8)$ and $\cos(3\pi/8)$, a difference greater than $1/2$. [Two-level half-cycle threshold and independent computation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272926088)
 
 ### A signed finite-window readout near zero dilation {#sec-ou-appa-finite-sine-mask}
 
