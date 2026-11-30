@@ -198,6 +198,23 @@ For any finite list of prescribed rectifiable paths in the disk, even the absolu
 
 The real analytic densities $w_n=1\pm(b_n-Pb_n)/\sqrt n$ converge uniformly to $1$, are eventually positive everywhere, and give identical absolute readings on every chosen path. Since $b_n'(0)=-n$ and $(Pb_n)'(0)$ stays bounded, the center curvature $-4w_n'(0)$ tends to positive and negative infinity in the respective families. Primes here denote derivatives in $x$. This includes finite arc experiments using the Riemann-zero Cayley calibration $R=1$. The fixed-radius reconstruction above uses a continuous scan of centers with oriented readings.
 
+`ARGUED` An independent bound on how curvature varies across the disk makes a single radius informative about its center. Write $u(r)=\log(w(r)/w(0))$, now using radial distance $r$ as the argument. Assume a positive radial $C^2$ density and let $k=-\Delta u$ be the curvature flux density, with $|k(r)-k(0)|\le Lr$ for $0\le r\le R$. The center Gaussian curvature is $k(0)/w(0)^2$. Suppose $\widehat H$ reports the ratio of the combined inner times to the outer time at the symmetric split, with $|\log\widehat H-\log H|\le\delta$. Define
+
+$$
+F_\pm(z)=\frac{2}{\pi}\int_0^{\pi/2}
+\exp\!\left[\frac{zR^2}{4}\cos^2t\ \pm\frac{LR^3}{9}(1-\sin^3t)\right]dt.
+$$
+
+The center flux densities compatible with this reading form exactly the interval
+
+$$
+F_+^{-1}(\widehat H e^{-\delta})\le k(0)\le F_-^{-1}(\widehat H e^\delta).
+$$
+
+Twice integrating $(ru')'=-rk$ with regularity at the center gives $|u(r)-u(R)-k(0)(R^2-r^2)/4|\le L(R^3-r^3)/9$. Put $r=R\sin t$ on the inner arc and take its length average to obtain $F_-(k(0))\le H\le F_+(k(0))$. Both functions increase strictly onto $(0,\infty)$. The profiles $w(r)=w(0)\exp[-zr^2/4-sLr^3/9]$ have $k(r)=z+sLr$. Varying $s$ over $[-1,1]$ and allowing the stated reporting error attains every value in the interval.
+
+For the sphere clock $w(r)=1/(1+r^2)$, at the classical RH Cayley calibration $R=1$ the symmetric split gives $H=\sqrt2$, and the true center flux density is $4$. Imposing constant flux density in a fit, by putting $L=0$ in $F_\pm$, instead returns a value in $(2.56784,2.56785)$ from the very same exact reading. Expanding the exponential under the integral and using the even-power averages above brackets this value term by term. A timing ratio at a finite radius samples the whole radial profile. The precision at the center depends on the supplied bound on spatial variation.
+
 `ARGUED` Four orientations can test the common metric even when the clock's harmonic factor is unknown. Fix $0<p<1$ and replay the experiment in four successive quarter-turn orientations about one center. Let $\overline D_R$ be the mean of the four outer-minus-inner durations. For a four-times continuously differentiable clock density $w$,
 
 $$
