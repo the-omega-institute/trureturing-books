@@ -109,6 +109,16 @@ Now require the two legs realizing $910$ to be exactly equal and meet at a right
 
 Retaining points within $1/75$ plus the corresponding covering radius of $q$ gives $1837$ and $13$ candidates. A common arc reading would put the direct chord lengths of the two grid points within $0.019$ of each other. For every such pair, conjugating the nominal analyzer by the two endpoint spinors gives a separation exceeding $0.0407$ in chord distance. A common direction reading would require separation below $0.029$, since the change in the rotated analyzer is at most twice the input spinor chord error. This discrimination depends on independently confirming the equal legs and the right angle at the intermediate corner.
 
+`CERT` If both preparation and analyzer can be chosen, how many single gates can one final direction distinguish? Use the unit spinor $q=(0,1,3,3)/\sqrt{19}$ and the analyzer $n=(i+2k)/\sqrt5$. Record the full final direction $(Hq)n\overline{Hq}$ for each native gate $H$. This single setting gives $64$ distinct directions. The closest chord has length $12/(19\sqrt5)$. For example, gates $7$ and $110$ give $(-20,37,6)/(19\sqrt5)$ and $(-20,37,-6)/(19\sqrt5)$, respectively. The calculation uses integer vectors. Insert each unnormalized endpoint $v=H(0,1,3,3)$ into $v(i+2k)\bar v$. Each resulting vector has squared length $1805$. Among the $2016$ unordered pairs the smallest squared difference is $144$, attained by $16$ pairs.
+
+`ARGUED` Suppose the preparation, analyzer and final direction have angular errors bounded by $\alpha$, $\beta$ and $\eta$, respectively, with arbitrary directions allowed within their caps. A single reading guarantees unique decoding of all $64$ addresses precisely when
+
+$$
+2\alpha+\beta+\eta<\arcsin\frac{6}{19\sqrt5}\simeq0.141699 .
+$$
+
+Every native gate is an isometry of the spinor sphere, so the preparation cap reaches an endpoint cap of radius $\alpha$. Rotating the endpoint about an axis perpendicular to the needle can turn the needle by $2\alpha$ along any chosen great circle for a spinor displacement of $\alpha$ within the range up to the antipode. Varying the displacement fills the cap. Analyzer and readout errors can extend it along the same great circle. The possible records for each gate thus fill the cap of radius $\min(\pi,2\alpha+\beta+\eta)$ around its nominal direction. At the stated threshold the great-circle midpoint of a closest pair is attainable for both. This decoding experiment assumes an input action from the specified single-gate dictionary. The intermediate path and its timing require their own observations even after the address has been identified.
+
 ## Identifying a gate action from four scalar readings {#sec-ou-four-projective-gate-readings}
 
 **How many continued scalar readings distinguish a gate action?** On fresh copies of the same input, apply an unknown bilateral action $g(q)=Aq\bar B$, then a known continuation, and read the fixed memory fraction $\kappa_i=(1+i\cdot R_q i)/2$. The continuation selects a left and right axis pair $(x,y)$. Its imbalance $2\kappa_i-1$ is $(R_A^{-1}x)\cdot R_q(R_B^{-1}y)$. Equality of these functions on all unit spinors identifies the two pulled-back axes up to a simultaneous sign. Their quadratic form is a bilateral involution, whose factors are determined up to a common central sign.
