@@ -260,7 +260,7 @@ $$
 
 ## 3.2 调和权配对矩比、倒高度亏损与兰道围道竖边界 {#sec-ou-3-2}
 
-把纵坐标差乘以 $\log T/(2\pi)$，就把平均零点间距渐近地归一为 $1$。在经典 RH 下（见 [@thm-ou-ch03-imported-rh]），蒙哥马利加权配对统计的傅里叶分布极限在频带 $|h|<1$ 上由原点的狄拉克质量与密度 $|h|$ 组成。在强度为 $1$ 的平稳标量行列式点过程模型中，取长度为 $1$ 的完全占据动量集 $E$，令核为 $k(r)=\int_E e^{2\pi i p r}\,dp$。由二点行列式得到相应的结构因子 $S(h)=1-|E\cap(E+h)|$。比较 $[0,1]$ 与 $[0,7/8]\cup[1,9/8]$。当 $1/4\le |h|\le 7/8$ 时，双区间的段内重叠长 $7/8-|h|$，跨段重叠长 $1/8$，两种占据都给出 $S(h)=|h|$。当 $0<|h|<1/8$ 时，每段各失去 $|h|$ 的重叠，间隙隔开了两段，故单区间与双区间分别给出 $|h|$ 与 $2|h|$。用局部配对统计检验这两种模型时，靠近原点的斜率能分辨它们。[H. L. Montgomery，*The Pair Correlation of Zeros of the Zeta Function*（1973），主定理](https://doi.org/10.1090/pspum/024/9944) · [动量集的重叠计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262450733)
+把纵坐标差乘以 $\log T/(2\pi)$，就把平均零点间距渐近地归一为 $1$。在经典 RH 下（见 [@thm-ou-ch03-imported-rh]），蒙哥马利加权配对统计的傅里叶分布极限在频带 $|h|<1$ 上由原点的狄拉克质量与密度 $|h|$ 组成。在强度为 $1$ 的平稳标量行列式点过程模型中，取长度为 $1$ 的完全占据动量集 $E$，令核为 $k(r)=\int_E e^{2\pi i p r}\,dp$。由二点行列式得到相应的结构因子 $S(h)=1-|E\cap(E+h)|$。比较 $[0,1]$ 与 $[0,7/8]\cup[1,9/8]$。当 $1/4\le |h|\le 7/8$ 时，双区间的段内重叠长 $7/8-|h|$，跨段重叠长 $1/8$，两种占据都给出 $S(h)=|h|$。当 $0<|h|<1/8$ 时，每段各失去 $|h|$ 的重叠，间隙隔开了两段，故单区间与双区间分别给出 $|h|$ 与 $2|h|$。用局部配对统计检验这两种模型时，靠近原点的斜率能分辨它们。[H. L. Montgomery，*The Pair Correlation of Zeros of the Zeta Function*（1973），主定理](https://doi.org/10.1090/pspum/024/9944) · [动量集的重叠计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262450733) 若前三个正零点的位置已知而三个权重未知，三个选定时刻的相干功率就能还原正权重，任意确定性策略仅作两次读数总会留下歧义。 [三次反演与精度](appendix-a.md#sec-ou-appa-three-coherent-powers)
 
 接下来用全局权重考察相位抵消。若要量化零点相位和 $Z_T(t) = \sum_{0 < \gamma \le T} w_\gamma e^{i\gamma t}$ 在多大时间窗口内绝不会重新同步回峰（即 $1 - |Z_T(t)|$ 保持严格正下界），最自然的全局权选法是**临界线调和权**。对所有满足 $0 < \gamma \le T$ 的正零点纵坐标，按解析重数 $m_\gamma$ 赋权
 

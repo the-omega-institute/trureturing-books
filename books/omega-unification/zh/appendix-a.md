@@ -622,6 +622,12 @@ $$
 
 多切换两次时，最宽的共同区间是 $[H_J(111534),H_I(111531))$，半宽在 $[2.602645,2.602646]\times10^{-11}$ 内。少切换两次时，共同区间是 $[H_I(111537),L_I(111538))$，半宽在 $[1.377048,1.377049]\times10^{-11}$ 内。无论如何选择共同的标称偏移 $c$，两种偏移若各可能有 $5\times10^{-11}$ 的误差，就无法保证任一方向的两次切换差。[区间证书与复算](https://github.com/the-omega-institute/trureturing-books/issues/3408#issuecomment-7251555039)
 
+### 三次相干功率读数辨认零点权重 {#sec-ou-appa-three-coherent-powers}
+
+取 RH 下前三个正零点纵坐标 $\gamma_1,\gamma_2,\gamma_3$，在这三个已知位置分别放上未知正权 $p_i$，总和为 $1$。每次只读同一制备的相干功率 $C(t)=|\sum_i p_i e^{it\gamma_i}|^2$。在 $t=1/4,1/2,3/4$ 各读一次，就能还原三个权重（手工推导，`ARGUED`）。将 $(1-C(t))/2$ 展开，每一对零点给出一项 $p_i p_j[1-\cos(t(\gamma_j-\gamma_i))]$。三个时刻给出三个线性方程。求出三个乘积后，例如 $p_1=\sqrt{(p_1p_2)(p_1p_3)/(p_2p_3)}$。
+
+读数的时刻也决定了误差的大小。逐项功率误差至多为 $\epsilon$ 时，上述线性反演使每个乘积的误差小于 $0.56\epsilon$（$\epsilon>0$）。若将三个时刻一并减半，最坏乘积误差可达约 $79.43\epsilon$。若只取两次读数，即使依第一次功率来选第二个时刻，仍有两种不同的正权制备给出完全相同的读数。原因在于，只有两个位置带权时，交换这两个权重会保留全部功率，而这一对称性也迫使某些三权制备在两次读数下重合。[两次读数的下界、三次反演与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7269086042)
+
 ### 正权采样下的中点配对消去 {#sec-ou-appa-midpoint-cancellation}
 
 沿用 [§3.4](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4) 的第 $11427$、$11431$、$11436$ 枚正零点和频差 $\Delta$。由第三章的 [@thm-ou-ch03-imported-rh] 得到单位相位表示。以下书面推导只需 $\Delta>0$。设 $\mu$ 是支撑于 $[-T,T]$ 的非负概率测度，采样时刻可取实数。响应 $K(x)=\int e^{itx}\,d\mu(t)$ 满足 $K(0)=1$ 与 $K(-x)=\overline{K(x)}$，故只需考察正频差。对整数 $m\ge1$，要求 $K^{(k)}(\Delta)=0$（$0\le k<m$）。最小半径和达到它的唯一测度为
