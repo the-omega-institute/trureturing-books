@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "500a0cc7d876f109459fd7405328dacec8d55d99",
-  "pinned_at": "2026-11-30T10:22:41Z",
+  "commit": "a93ac745c3afb58d6ec61d9a0a8ba002948f43b7",
+  "pinned_at": "2026-11-30T20:58:55Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -980,7 +980,7 @@
       "name": "D5.S3.Analytic.CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction",
       "kind": "theorem",
       "statement_id": "sha256:010b6b3186f9db57c7929223015281762789626acc803a805c2e3bc2aabcc7e9",
-      "line": 199,
+      "line": 206,
       "signature": "theorem completed_zeta_mellin_reconstruction : let theta : ℝ → ℂ"
     },
     "D5/S3/Analytic/ExponentialSum/DescartesRule.exact_sign": {
@@ -14304,6 +14304,19 @@
       "line": 42,
       "signature": "theorem zeckendorf_real_thread_injective : Function.Injective zeckendorfRealThread"
     },
+    "D5/S3/Observer/Hilbert/NymanAllBasePhase.power_synthesis_sharp_at_pi_all_bases": {
+      "module": "D5/S3/Observer/Hilbert/NymanAllBasePhase",
+      "name": "D5.S3.Observer.Hilbert.NymanAllBasePhase.power_synthesis_sharp_at_pi_all_bases",
+      "kind": "theorem",
+      "statement_id": "sha256:27e66c47e02bd1d4de10a9bfcd857e51f507a01311eb9680fc114c20bd05d6aa",
+      "line": 450,
+      "signature": "theorem power_synthesis_sharp_at_pi_all_bases (p : ℕ) (hp : 2 ≤ p) : (∀ θ ∈ Icc (0 : ℝ) (2 * π), θ ≠ π → symbol p π < symbol p θ) ∧ IsGreatest {m : ℝ | ∀ N (c : EuclideanSpace ℂ (Fin N)), SupportsPower p N c → m * (∑ i : Fin N, ‖c i‖ ^ 2 / ((i.val + 1 : ℕ) : ℝ)) ≤ ‖D5.S3.Observer.Hilbert.NymanBeurlingFiniteGramDistance.synthesis N c‖ ^ 2} (symbol p π)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Observer/Hilbert/NymanAnchorTailPhase.actual_anchor_tail_bound": {
       "module": "D5/S3/Observer/Hilbert/NymanAnchorTailPhase",
       "name": "D5.S3.Observer.Hilbert.NymanAnchorTailPhase.actual_anchor_tail_bound",
@@ -14317,12 +14330,25 @@
         "propext"
       ]
     },
+    "D5/S3/Observer/Hilbert/NymanAutocorrelationCorrection.autocorrelation_integer_correction": {
+      "module": "D5/S3/Observer/Hilbert/NymanAutocorrelationCorrection",
+      "name": "D5.S3.Observer.Hilbert.NymanAutocorrelationCorrection.autocorrelation_integer_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:4dcf78b6304a9b6138e335715c1cb63a13f4f397a765877abf287b8dffcd3348",
+      "line": 513,
+      "signature": "theorem autocorrelation_integer_correction (q : ℕ) (hq : 1 ≤ q) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Observer/Hilbert/NymanAutocorrelationEnclosure.autocorrelation_integer_enclosure": {
       "module": "D5/S3/Observer/Hilbert/NymanAutocorrelationEnclosure",
       "name": "D5.S3.Observer.Hilbert.NymanAutocorrelationEnclosure.autocorrelation_integer_enclosure",
       "kind": "theorem",
-      "statement_id": "sha256:f4034f407f123f55dc2570976efa23661d6aec06eab201978cf9a983d5aa8f11",
-      "line": 474,
+      "statement_id": "sha256:841b9a4f2674d81f27c8f9497b3aaa99686bedc6665745f4639582159380a33a",
+      "line": 477,
       "signature": "theorem autocorrelation_integer_enclosure (q : ℕ) (hq : 1 ≤ q) : let C"
     },
     "D5/S3/Observer/Hilbert/NymanBeurlingFiniteGramDistance.nyman_beurling_finite_gram_distance": {
@@ -14350,7 +14376,7 @@
       "module": "D5/S3/Observer/Hilbert/NymanGramLower",
       "name": "D5.S3.Observer.Hilbert.NymanGramLower.synthesis_weighted_gram_lower",
       "kind": "theorem",
-      "statement_id": "sha256:de7e312fc0f9223381dd757602666f8a25507e597484f7affd4cae80dbbeeb10",
+      "statement_id": "sha256:c225ffc31e620089df074dc7cb6caf93dcd79d1ef0a189ec510ca8a845785fef",
       "line": 464,
       "signature": "theorem synthesis_weighted_gram_lower (N : ℕ) (c : EuclideanSpace ℂ (Fin N)) : (∑ i : Fin N, ‖c i / ((i.val + 1 : ℕ) : ℂ)‖ ^ 2) ≤ (3 + Real.sqrt 2) ^ 2 * (harmonic N : ℝ) ^ 2 * ‖synthesis N c‖ ^ 2"
     },
@@ -14399,14 +14425,6 @@
       "line": 377,
       "signature": "theorem power_synthesis_lower {N p : ℕ} (hp : 2 ≤ p) (c : EuclideanSpace ℂ (Fin N)) (support : ∀ i, c i ≠ 0 → ∃ a : ℕ, i.val + 1 = p ^ a) : (1 / 182 : ℝ) * (∑ i : Fin N, ‖c i‖ ^ 2 / ((i.val + 1 : ℕ) : ℝ)) ≤ ‖synthesis N c‖ ^ 2"
     },
-    "D5/S3/Observer/Hilbert/NymanPowerPhase.power_synthesis_sharp_at_pi": {
-      "module": "D5/S3/Observer/Hilbert/NymanPowerPhase",
-      "name": "D5.S3.Observer.Hilbert.NymanPowerPhase.power_synthesis_sharp_at_pi",
-      "kind": "theorem",
-      "statement_id": "sha256:33468ff88cd9e07e841c545256a09c7b967db9b1434d5de9c9dfd9b4a6943c0f",
-      "line": 377,
-      "signature": "theorem power_synthesis_sharp_at_pi (p : ℕ) (hp : 289 ≤ p) : (∀ θ ∈ Icc (0 : ℝ) (2 * Real.pi), θ ≠ Real.pi → symbol p Real.pi < symbol p θ) ∧ IsGreatest {m : ℝ | ∀ N (c : EuclideanSpace ℂ (Fin N)), SupportsPower p N c → m * (∑ i : Fin N, ‖c i‖ ^ 2 / ((i.val + 1 : ℕ) : ℝ)) ≤ ‖synthesis N c‖ ^ 2} (symbol p Real.pi)"
-    },
     "D5/S3/Observer/Hilbert/NymanPowerSymbol.power_synthesis_sharp": {
       "module": "D5/S3/Observer/Hilbert/NymanPowerSymbol",
       "name": "D5.S3.Observer.Hilbert.NymanPowerSymbol.power_synthesis_sharp",
@@ -14440,6 +14458,45 @@
       "statement_id": "sha256:8db89b5d7e5fad9e813036c49da2ae5c2e2544237a19c6465ffb631b6406a6dd",
       "line": 915,
       "signature": "theorem smooth_jump_lower_optimal (primes : Finset ℕ) (hprime : ∀ p ∈ primes, Nat.Prime p) : IsGreatest { a : ℝ | ∀ N (c : EuclideanSpace ℂ (Fin N)), (∀ i, c i ≠ 0 → (i.val + 1).primeFactors ⊆ primes) → a * (∑ i : Fin N, ‖c i / ((i.val + 1 : ℕ) : ℂ)‖^2) ≤ ∑' m : ℕ, ‖jumpReadout N c (m + 1)‖^2 } ((Real.pi^2 / 6) * (∏ p ∈ primes, (1 - (1 : ℝ) / p) / (1 + (1 : ℝ) / p)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Hilbert/NymanZeroTailJump.zero_tail_jump_energy": {
+      "module": "D5/S3/Observer/Hilbert/NymanZeroTailJump",
+      "name": "D5.S3.Observer.Hilbert.NymanZeroTailJump.zero_tail_jump_energy",
+      "kind": "theorem",
+      "statement_id": "sha256:bfccb3ae212957e0724ba2f4cbe97cea72990c55095aabf32610ec40a547976a",
+      "line": 195,
+      "signature": "theorem zero_tail_jump_energy (N : ℕ) (c : EuclideanSpace ℂ (Fin N)) (hzero : tailMoment N c = 0) : Summable (divisorJumpEnergy N c) ∧ (∑' j, divisorJumpEnergy N c j) ≤ 4 * ‖synthesis N c‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Hilbert/NymanZeroTailJump.zero_tail_weighted_gram_lower": {
+      "module": "D5/S3/Observer/Hilbert/NymanZeroTailJump",
+      "name": "D5.S3.Observer.Hilbert.NymanZeroTailJump.zero_tail_weighted_gram_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:bfccb3ae212957e0724ba2f4cbe97cea72990c55095aabf32610ec40a547976a",
+      "line": 211,
+      "signature": "theorem zero_tail_weighted_gram_lower (N : ℕ) (c : EuclideanSpace ℂ (Fin N)) (hzero : tailMoment N c = 0) : (∑ i : Fin N, ‖c i / ((i.val + 1 : ℕ) : ℂ)‖ ^ 2) ≤ 4 * (harmonic N : ℝ) ^ 2 * ‖synthesis N c‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Hilbert/NymanZeroTailJumpSharpness.zero_tail_jump_energy_optimal": {
+      "module": "D5/S3/Observer/Hilbert/NymanZeroTailJumpSharpness",
+      "name": "D5.S3.Observer.Hilbert.NymanZeroTailJumpSharpness.zero_tail_jump_energy_optimal",
+      "kind": "theorem",
+      "statement_id": "sha256:3de29cb6b9bf0b881dd2c00876fd83e7319ee558afdd894b00ef0100fa721b01",
+      "line": 621,
+      "signature": "theorem zero_tail_jump_energy_optimal (C : ℝ) (hC : C < 4) (h : C ≤ 2 ∨ target ∈ NymanBeurlingConeResidual.M) : ∃ (N : ℕ) (c : EuclideanSpace ℂ (Fin N)), tailMoment N c = 0 ∧ C * ‖synthesis N c‖ ^ 2 < ∑' j, divisorJumpEnergy N c j",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -30283,6 +30340,32 @@
       "statement_id": "sha256:6bf07124e9b609fb715e2bc717ac79c4525a423b07fee29631bf6814c46d89b6",
       "line": 258,
       "signature": "theorem pinsker_inequality {ι : Type*} [Fintype ι] (p q : ι → ℝ) (hp : (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1) (hq : (∀ i, 0 ≤ q i) ∧ ∑ i, q i = 1) (hac : ∀ i, q i = 0 → p i = 0) : 2 * (totalVariation p q) ^ 2 ≤ klDivergence p q"
+    },
+    "D5/S3/Weil/Analytic/NymanMellinL2.mellin_critical_norm_sq": {
+      "module": "D5/S3/Weil/Analytic/NymanMellinL2",
+      "name": "D5.S3.Weil.Analytic.NymanMellinL2.mellin_critical_norm_sq",
+      "kind": "theorem",
+      "statement_id": "sha256:4822d11e1ddf10ade64c7fdb7bb2115fb18e50a84b90d102a52b3086f2a6cf09",
+      "line": 179,
+      "signature": "theorem mellin_critical_norm_sq (f : Carrier) (hf : MellinConvergent (f : ℝ → ℂ) (1 / 2 : ℂ)) : (∫ ξ : ℝ, ‖mellin (f : ℝ → ℂ) ((1 / 2 : ℂ) - ((2 * π * ξ : ℝ) : ℂ) * Complex.I)‖ ^ 2) = ‖f‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Analytic/NymanZetaReflectionBound.zeta_reflection_norm_le": {
+      "module": "D5/S3/Weil/Analytic/NymanZetaReflectionBound",
+      "name": "D5.S3.Weil.Analytic.NymanZetaReflectionBound.zeta_reflection_norm_le",
+      "kind": "theorem",
+      "statement_id": "sha256:d6b3bd687dc6f953cb55136209426ffe82260c68cda3d72ba719514ddca8878f",
+      "line": 139,
+      "signature": "theorem zeta_reflection_norm_le : ∃ K : ℝ, 0 < K ∧ ∀ e t : ℝ, 0 ≤ e → e ≤ 1 / 4 → ‖riemannZeta (((1 / 2 - e : ℝ) : ℂ) + (t : ℂ) * I)‖ ≤ K * (1 + |t|) ^ e * ‖riemannZeta (((1 / 2 + e : ℝ) : ℂ) + (t : ℂ) * I)‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget.rationalBurnol_support_and_margin": {
       "module": "D5/S3/Weil/BurnolGram/BurnolRationalDepthBudget",

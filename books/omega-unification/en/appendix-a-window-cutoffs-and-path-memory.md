@@ -1,0 +1,310 @@
+# Spectral Cutoffs and Three-Time Path Memory {#ou-app-window-derivations}
+
+The [smoothing-window experiments](ch03-s04-s11-composable-smoothing-windows.md#window-composable-prime-windows) compare a gate word and its reversal. This appendix derives the error from a finite spectral cutoff and the number of independent records needed to distinguish two label clocks at a path junction.
+
+## The truncated zero spectrum near critical bandwidth {#ou-app-window-tail}
+
+On the signed Poisson zero spectrum with center $u$ and half-width $a$, the three-gate reversal contrast is $\sum_{k=0}^{6} b_k\mathbb E\cos(kt\gamma)$ with $16(b_0,\ldots,b_6)=(3,-9,9,-4,3,-3,1)$. The full-spectrum small-gain result in the chapter gives leading term $At(3/32)\log(65536/28125)$. We now track the mass lost at the cutoff.
+
+`ARGUED` How much zero bandwidth does an instrument need to read the positive full-spectrum signal at small phase gain? Put $t=\pi h/3>0$ and $L=\log(1/t)$. Accept the labels $|\gamma|\le H$ and renormalize, writing $\Delta_{u,H}(h)$ for the resulting contrast. Keep the center $u$ and width $a$ fixed. If $tH/L\to c\in(0,\infty)$, then
+
+$$
+\lim_{t\downarrow0}\frac{\Delta_{u,H}(h)}{At}
+=\frac{3}{32}\log(65536/28125)-\frac{3}{16\pi c},
+\qquad A=a/Z_a(u).
+$$
+
+Hence for $c>2/(\pi\log(65536/28125))$ the truncated spectrum eventually gives a positive contrast, and for $0<c<2/(\pi\log(65536/28125))$ it gives a negative one. The phase bandwidth $tH$ grows logarithmically on this discrimination scale.
+
+Pair the signed ordinates in the rejected tail. Their normalized weight at a positive height is $2A/\gamma^2+O(\gamma^{-4})$. The positive zero count $N(x)=x(\log(x/(2\pi))-1)/(2\pi)+O(\log x)$ gives a nonoscillatory tail mass of $A(\log(H/(2\pi))+1)/(\pi H)$ to leading order, with error $O(\log H/H^2)$. Multiplying by the gate contrast's constant harmonic $b_0=3/16$ produces the second term of the limit. For each $1\le k\le6$, integrating $\cos(ktx)$ against the smooth weighted density by parts gives $O(\log H/(tH^2))$. Stieltjes integration by parts against the counting error bounds its boundary and derivative terms by $O(\log H/H^2+t\log H/H)$. Both contributions are $o(t)$ at the specified scale. The kernel remainder contributes only $O(\log H/H^3)$. Subtract this tail from the full contrast above. The accepted mass tends to one, so its renormalization preserves the limit. At the critical constant this limit is zero and the leading term alone gives no sign.
+
+`ARGUED` How much further must the zero bandwidth extend at its critical scale? Keep $L=\log(1/t)$ and put $b_0=3/16$, $C=(3/32)\log(65536/28125)$ and $c_*=b_0/(\pi C)$. Set the phase cutoff $T=tH=c_*(L+\eta\log L+s)$ for fixed $\eta,s$. Write $W(T)=\sum_{k=1}^6 b_k\sin(kT)/k$. Then
+
+$$
+\frac{L\Delta_{u,H}(h)}{At}
+=C[(\eta-1)\log L+s-1-\log(c_*/(2\pi))]
++\frac{W(T)}{\pi c_*^2}+o(1).
+$$
+
+Thus at $T=c_*L$ the truncated reading is eventually negative, while $\eta>1$ gives an eventually positive reading. On the finer scale $\eta=1$, $s=1+\log(c_*/(2\pi))$, the sign depends on the phase at the band edge. In fact $W(\pi/2)=-31/60$ and $W(3\pi/2)=31/60$. Since $T$ increases continuously and without bound for sufficiently large $L$, two sequences of gains decreasing to zero can retain the respective signs.
+
+To see the edge term, integrate the smooth tail of each nonconstant harmonic by parts once more. Write $f(x)=\log(x/(2\pi))/x^2$. The leading term of $\int_H^\infty f(x)\cos(ktx)\,dx$ is $-f(H)\sin(kT)/(kt)$. Its remainder is bounded by a constant times $\log H/(t^2H^3)$ because $f'$ is eventually monotone and tends to zero. After division by $t$ the remainder is $O(L^{-2})$. The previous zero-counting error and the full-spectrum small-phase remainder are both $o(1/L)$ after this normalization. The unnormalized accepted reading divided by $At$ thus equals
+
+$$
+C-\frac{b_0}{\pi}\frac{L+\log T-\log(2\pi)+1}{T}
++\frac{L+\log T-\log(2\pi)}{\pi T^2}W(T)+o(1/L).
+$$
+
+Here the unnormalized reading uses the original spectrum's unit total mass. The rejected mass is $O(t)$, so restoring the conditional normalization changes only the higher-order remainder. Substitution of $T$ gives the stated expansion.
+
+## Zero Heights for Individual Native Words {#ou-s3-native-single-word-zero-height-proof}
+
+`ARGUED` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Draw one positive zero ordinate $0<\gamma\le T$ with equal weight per analytic multiplicity and use it for the entire route. The unrounded rational pair and the fixed rounded pair use the same first-prime phase $x=\gamma\log 2/(2\pi)\bmod 1$. Write $\nu_T$ for its law. At step $j$, starting with $j=0$, select $g$ when $\cos(2\pi 2^j x)\ge0$ and $h$ when it is negative. [Binary selection of the same-clock loops](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)
+
+Fold the circle onto $[0,1]$ by $u=2\operatorname{dist}(x,\mathbb Z)$. Doubling on the circle then induces the tent map $u\mapsto 2\min(u,1-u)$. Its first letter is $g$ for $u\le1/2$ and $h$ for $u>1/2$. Starting with $[0,1]$, read the prescribed word backwards and take the inverse branch for each letter. For $g$ use $v\mapsto v/2$ with $0\le v\le1$. For $h$ use $v\mapsto1-v/2$ with $0\le v<1$, since the zero cosine at $u=1/2$ selects $g$. Each step halves the interval length and the branch domains settle endpoint membership. Thus each depth-$d$ word $w$, $d\ge1$, occupies one folded interval $I_w$ of length $2^{-d}$. Its preimage $A_w$ on the circle consists of at most two arcs. The two lifts $x=u/2$ and $x=1-u/2\bmod1$ each halve length, giving total circle length $2^{-d}$.
+
+Take the prime-$2$ marginal in the six-prime smoothing argument, with the same normalized squared Fejér kernel $K_m$ of bandwidth $H\asymp\log T$. On this coordinate the explicit formula gives $\sum_{1\le |k|\le H}|\widehat\nu_T(k)|=O(1/\log T)$. Thus $\nu_T*K_m$ has density $1+O(1/\log T)$ uniformly relative to uniform circle measure. An independent shift $Z$ drawn from $K_m$, with circle distance $\|Z\|$ from zero, satisfies $\Pr(\|Z\|\le H^{-1})\ge c_0>0$ and $\mathbb E\|Z\|=O(H^{-1})$. [Six-prime explicit formula and smoothing estimates](ch03-s04-poisson-preparations-and-clock-readouts.md)
+
+Let $B_r$ be the closed $r$-neighborhood of the at most four endpoints of $A_w$. Its circle length is at most $8r$. From $B_r$ a shift of length at most $H^{-1}$ lands in $B_{r+H^{-1}}$, so $c_0\nu_T(B_r)\le(\nu_T*K_m)(B_{r+H^{-1}})=O(r+H^{-1})$. For a fixed shift $z$, membership in $A_w$ can change only from a starting point in $B_{\|z\|}$, including ties. Averaging over shifts and integrating the smoothed density over $A_w$ gives
+
+$$
+\left|\nu_T(A_w)-2^{-d}\right|=O(1/\log T).
+$$
+
+The constant is independent of $w$ and $d$. Hence $\log T\ge C2^d$ gives every prescribed word mass at least $2^{-d-1}$ and covers all depths $1\le d\le\lfloor\log_2(\log T/C)\rfloor$ at the same height. For arbitrary events of depth $d$ over the $64$ gates, the six-prime law gives a total variation bound of $O((2^d+1)/\log T)$. Such an event can involve every cut at every step.
+
+To allow for readout error, restrict $I_w$ to its middle half. Its circle preimage has length $2^{-d-1}$ and still has at most four endpoints. The same estimate, with a larger $C$, gives this set mass at least $2^{-d-2}$. The middle half is at distance at least $2^{-d-2}$ from either end of $I_w$. Since folding is $2$-Lipschitz, an error of less than $2^{-d-3}$ in the initial circle phase preserves the entire word. For an ordinate estimate it suffices that $|\widehat\gamma-\gamma|<(2\pi/\log 2)2^{-d-3}$.
+
+The Riemann–von Mangoldt count gives $N(T)\asymp T\log T$. Subtracting the counting formula with its $O(\log t)$ remainder at $\gamma+1$ and $\gamma-1$ bounds the analytic multiplicity by $m_\gamma\le N(\gamma+1)-N(\gamma-1)=O(\log(T+2))$. Under the height condition above, divide the zero count in the middle half by this multiplicity bound. Each word then has at least $cT2^{-d}$ distinct ordinates with the stated phase margin. Let $R$ be the largest number of occurrences of any complete word in the equal-weight list. The additional condition $T\ge C'R2^d$ supplies a different ordinate for each occurrence of that word. Distinct complete words have disjoint phase sets, so all ordinates selected for the list are distinct. [Riemann–von Mangoldt count in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+## Rational rotational steps under the full signed zero spectrum {#ou-app-pade-arc-error}
+
+The [Euler and Cayley comparison](ch03-s04-poisson-preparations-and-clock-readouts.md) uses the unwrapped angle $\phi=\omega\Gamma$ for a draw from the full signed Poisson zero law, with fixed $\omega\ne0$. For a fixed finite mixture of centers, assign each signed zero occurrence its usual probability $W(\gamma)$ and put $A=\sum_j p_j a/Z_a(u_j)>0$. The paired positive-ordinate weight is $W(\gamma)+W(-\gamma)=2A/\gamma^2+O(\gamma^{-4})$. Classical RH supplies the real signed ordinates in this preparation. The positive zero count is $N_+(T)=T\log T/(2\pi)+O(T)$.
+
+`ARGUED` Let $B\to\infty$ and suppose a family of test functions $F_B(x)$ converges uniformly on compact subintervals of $(0,\infty)$ to a continuous function $F(x)$, with $|F_B(x)|\le C\min(x^p,1)$ for some fixed $p>1$. Then
+
+$$
+\frac{B}{\log B}\mathbb E F_B(|\Gamma|/B)\longrightarrow
+\frac A\pi\int_0^\infty F(x)\frac{dx}{x^2}.
+$$
+
+On each compact interval away from zero, the counting measure of positive ordinates $\gamma/B$, divided by $B\log B$, converges to $dx/(2\pi)$ by the count at interval endpoints. Their paired weights on this interval are uniformly $2A/(B^2x^2)+O(B^{-4})$. The compact-interval limit follows by Riemann sums. Splitting the remaining sums into dyadic blocks gives an upper bound $O(\delta^{p-1})+o(1)$ after normalization for $x\le\delta$, and upper limiting bound $O(1/M)$ for $x\ge M$. These estimates use the paired weight bound $C/(1+\gamma^2)$ and $N_+(T)=O(T\log(e+T))$. Let $\delta\downarrow0$ and $M\uparrow\infty$.
+
+`MODEL` Perform $N$ identical norm-preserving rational rotation steps with real increment $y=\phi/N$. Suppose their continuous unwrapped odd phase function $f(y)$ has $y-f(y)=\kappa y^m+o(y^m)$ at zero, with an odd integer $m\ge3$ and $\kappa>0$. Take $B=N^{(m-1)/m}/|\omega|$. The squared endpoint chord is $4\sin^2(N(y-f(y))/2)$. In terms of $x=|\Gamma|/B$ it converges on compact intervals to $4\sin^2(\kappa x^m/2)$, and is bounded by $C\min(x^{2m},1)$ from the local defect and the global chord bound. Therefore its exact leading expectation is
+
+$$
+\mathbb E\,|e^{iN f(\phi/N)}-e^{i\phi}|^2
+\sim\frac A\pi\frac{\log B}{B}\,
+2\kappa^{1/m}\Gamma(1-1/m)\cos\frac{\pi}{2m}.
+$$
+
+Here the Gamma integral follows on setting $t=\kappa x^m$ and integrating $(1-\cos t)t^{-1-1/m}$ by parts, which gives $m\int_0^\infty t^{-1/m}\sin t\,dt$. Introducing an exponential damping factor and passing to its zero-damping limit by the Dirichlet tail bound gives the stated constant. Uniform chord convergence for growing phase bands $|\phi|\le P_N$ holds exactly when $P_N=o(N^{(m-1)/m})$. At a nonzero fixed fraction of that critical phase scale the local defect tends to a nonzero constant, with a nonzero chord for a sufficiently small fraction.
+
+**The complete family of diagonal rational steps.** For a positive integer $r$, define the exponential Padé polynomial and the associated rotation
+
+$$
+P_r(z)=\sum_{k=0}^r\frac{(2r-k)!r!}{(2r)!(r-k)!k!}z^k,\qquad R_r(y)=\frac{P_r(iy)}{P_r(-iy)}.
+$$
+
+The ratio is well-defined for every real $y$ and has unit modulus. Its continuous phase $f_r$, with $f_r(0)=0$, obeys
+
+$$
+1-f_r'(y)=\frac{[r!/(2r)!]^2 y^{2r}}{|P_r(iy)|^2}.
+$$
+
+`ARGUED` Write $h(t)=t^r(1-t)^r$. Finite integration by parts, terminating because $h$ is a polynomial of degree $2r$, gives
+
+$$
+e^zP_r(-z)-P_r(z)=\frac{(-1)^r z^{2r+1}}{(2r)!}\int_0^1 e^{tz}t^r(1-t)^r\,dt.
+$$
+
+Indeed the boundary derivatives below order $r$ vanish, while $h^{(r+k)}(0)=(r+k)!(-1)^k\binom rk$ and $h^{(r+k)}(1)=(-1)^{r+k}h^{(r+k)}(0)$. Reindexing the boundary sum by $r-k$ gives the displayed identity. It implies that the logarithmic derivative of $P_r(z)/P_r(-z)$ is $1+O(z^{2r})$ near zero. Thus the polynomial
+
+$$
+P_r(z)P_r(-z)-P_r'(z)P_r(-z)-P_r(z)P_r'(-z)
+$$
+
+vanishes through degree $2r-1$. Its degree is at most $2r$, and its leading coefficient is $(-1)^r[r!/(2r)!]^2$. Substituting $z=iy$ proves the derivative identity. If $P_r(iy)$ vanished, that polynomial identity would force $y=0$, contrary to $P_r(0)=1$. Its real coefficients give conjugate numerator and denominator, so the step preserves the norm exactly. For rational $y$ its Cartesian coordinates are rational.
+
+Its local phase defect is $[r!/(2r)!]^2y^{2r+1}/(2r+1)+o(y^{2r+1})$. Hence the full-law RMS error has order $N^{-r/(2r+1)}\sqrt{\log N}$, with the exact constant above. In particular the ordinary Cayley step has $(m,\kappa)=(3,1/12)$, and the fourth-order ratio $(1+iy/2-y^2/12)/(1-iy/2-y^2/12)$ has $(m,\kappa)=(5,1/720)$. These are errors of repeated rational approximations to an unwrapped continuous rotation. The exact arc rotation composes with zero integration error. Both rational steps preserve the norm at every increment, so the residual error here measures phase rather than norm drift.
+
+**The best rate at fixed total rational degree.** Keep the same signed zero law. Allow any fixed rational response $U$ of reduced denominator degree at most $K$, with complex coefficients, no real poles, and $|U(x)|=1$ on the real line. Over this class both the optimal RMS chord error and the square root of the mean projective fidelity deficit, for the original unwrapped input $\phi$, have order $\sqrt{\log K/K}$. This includes compositions of predetermined rational rotational steps whose total degree is at most $K$. A single Padé step of order $K$ attains both orders.
+
+`ARGUED` For the uniform estimates, use the positive norm polynomial. The coefficient ratio in $P_r$ gives $zP_r''-(2r+z)P_r'+rP_r=0$. With $f=P_r(z)$, $g=P_r(-z)$, set $H=fg$, $J=f'g-fg'$ and $S=f'g'$, differentiating with respect to $z$. The two polynomial equations imply $H''=(2r/z)H'+J+2S$, $J'=(2r/z)J+H'-(2r/z)H$ and $S'=(4r/z)S+(r/z)J$. Elimination gives
+
+$$
+z^2H'''-6rzH''+(2r+8r^2-z^2)H'+2rzH=0.
+$$
+
+Write $H(z)=\sum_{k=0}^r(-1)^k a_k z^{2k}$. With $a_0=1$, comparison of the coefficient of $z^{n-1}$ for $n=2k$ gives
+
+$$
+\frac{a_k}{a_{k-1}}=\frac{2r-n+2}{n(n-2r-1)(n-4r-2)}>0\quad (1\le k\le r).
+$$
+
+Therefore $|P_r(iy)|^2\ge1$. The phase derivative identity bounds $|y-f_r(y)|\le\kappa_r|y|^{2r+1}$ globally, with $\kappa_r=[r!/(2r)!]^2/(2r+1)$. For $r=K,N=1$, use $K!/(2K)!\le(K+1)^{-K}$, so $\kappa_K K^{2K+1}\le1/2$. The squared chord error is bounded by $4\min((|\phi|/K)^2,1)$. Counting the zeros below $K/|\omega|$ and summing the remaining Poisson tail gives an upper expectation of order $\log K/K$.
+
+For the lower bound let $U^*(z)=\overline{U(\bar z)}$. The rational identity $UU^*=1$ pairs every pole $z_j=a_j+ib_j$ with its conjugate zero, counting multiplicity. Their numerator and denominator degrees agree because $|U|=1$ on the real line. In reduced form
+
+$$
+U(x)=c\prod_{j=1}^m\frac{x-\bar z_j}{x-z_j},\qquad |c|=1,\quad m\le K.
+$$
+
+For a continuous phase lift $F$ the derivative is $F'(x)=-\sum_j2b_j/[(x-a_j)^2+b_j^2]$. Each summand has absolute integral $2\pi$ over the real line, so the total variation of $F$ is at most $2\pi K$. If $\omega<0$, replace $U(x)$ on the positive ray by $\overline{U(-x)}$; both losses and the variation bound are retained.
+
+Partition $[192\pi K,384\pi K]$ into $48K$ cells of length $4\pi$. At most $24K$ cells have phase variation greater than $\pi/12$. In each other cell $[a,a+4\pi]$, the phase $x-F(a)$ crosses a whole translate of $[5\pi/12,7\pi/12]$ by a multiple of $2\pi$. Retain this interval of $x$ of length $\pi/6$. Since $|F(x)-F(a)|\le\pi/12$, the actual defect $D=x-F(x)$ stays in $[\pi/3,2\pi/3]$ modulo $2\pi$. The chord square is at least one and the real projective fidelity deficit $\sin^2D$ is at least $3/4$ there.
+
+Here RH also contributes its local zero-count control. The counting remainder $O(\log T/\log\log T)$ used in Chapter 3 implies that each retained ordinate interval, of common positive length $\pi/(6|\omega|)$ at height comparable to $K$, contains order $\log K$ zeros uniformly in its position. Their Poisson weights per occurrence are bounded below by a fixed multiple of $K^{-2}$. Summing over at least $24K$ disjoint retained intervals gives both expected losses a lower bound proportional to $\log K/K$ uniformly in the fixed response. The chord upper bound already obtained applies to the projective deficit by $\sin^2D\le4\sin^2(D/2)$. [RH zero-count bound](https://arxiv.org/pdf/1503.00955)
+
+This comparison fixes a polynomial degree cost and the original Poisson probability law. Rational coefficient construction, bit complexity, and the physical preparation of the unwrapped phase are additional implementation questions.
+
+**The second coefficient at fixed approximation order.** Keep the fixed Padé order $r$, write $m=2r+1$, $\kappa=[r!/(2r)!]^2/m$, $B=N^{(m-1)/m}/|\omega|$ and $\eta=2/[(m-1)(m+2)]$. Let $E_N$ be the mean squared oriented chord of the two original unwrapped endpoints. Let $J=2\kappa^{1/m}\Gamma(1-1/m)\cos(\pi/(2m))$ and $\psi$ be the Euler Gamma function's logarithmic derivative. Its next coefficient is
+
+$$
+E_N=\frac{AJ}{\pi B}(\log B+C_r)+O(B^{-1-\eta}\log B),\qquad
+C_r=1-\log(2\pi)+\frac{\psi(1-1/m)-\log\kappa+(\pi/2)\tan(\pi/(2m))}{m}.
+$$
+
+`ARGUED` Write $g(x)=2(1-\cos(\kappa x^m))$ and $\epsilon=N^{-1/m}$. The Padé phase identity and its even norm polynomial give $y-f_r(y)=\kappa y^m+O(y^{m+2})$ near zero. On $x\le B^\eta$ the squared-chord difference between the actual $N$-step phase and $g(x)$ is therefore $O(\epsilon^2 x^{m+2})$. Summing against the paired weights on ordinates up to $B^{1+\eta}$ costs $O(\epsilon^2 B^{\eta(m+1)}\log B/B)$, using the zero-count bound. Above that height boundedness of the chord gives a tail $O(B^{-1-\eta}\log B)$. The chosen $\eta$ balances the two errors.
+
+Replacing the paired weight by $2A/\gamma^2$ costs $O(B^{-3}\log B)$ since $g(x)=O(\min(x^{2m},1))$. Write the positive count as its Riemann–von Mangoldt main term plus an $O(\log t)$ remainder. Integrating the latter by parts for $g(t/B)/t^2$, truncated at $B^{1+\eta}$, costs $O(B^{-2}\log B[1+B^{\eta(m-2)}])$. Indeed the rescaled derivative is $O(x^{2m-3})$ near zero and $O(x^{m-3}+x^{-3})$ at infinity. The counting error is within the claimed remainder because $\eta(m-1)<1$. Extending the main integral to infinity then gives
+
+$$
+\frac{A}{\pi B}\int_0^\infty g(x)\big[\log B+\log(x/(2\pi))\big]\frac{dx}{x^2}.
+$$
+
+For $s$ near one the same damped Gamma integral used above yields
+
+$$
+M(s)=\int_0^\infty g(x)x^{-1-s}dx
+=\frac{2\kappa^{s/m}}{s}\Gamma(1-s/m)\cos\frac{\pi s}{2m}.
+$$
+
+Boundedness at infinity and the order $x^{2m}$ at zero justify differentiation with the additional logarithm. The coefficient of the constant term in the bracket is $-M'(1)-\log(2\pi)M(1)=JC_r$, proving the formula.
+
+For the real projective fidelity of the same unit spinors, the loss is $1-\kappa_{\rm proj}=\sin^2D$, where $D$ is the unwrapped phase defect. Since $4\sin^2D$ is the oriented chord square for doubled endpoints, its expectation is exactly one quarter of $E_{2N}$ evaluated at frequency $2\omega$. The step argument is unchanged, while the new scale is $2^{-1/m}B$. Hence
+
+$$
+\mathbb E[1-\kappa_{\rm proj}]=\frac{2^{1/m}AJ}{4\pi B}\big[\log B+C_r-\tfrac1m\log2\big]+O(B^{-1-\eta}\log B).
+$$
+
+The two losses have different exact coefficients and both depend on the same original full-spectrum law. The proof of this fixed-order expansion uses the ordinary global zero-count remainder after the real signed ordinate law is specified by RH.
+
+## The exact rational phase budget on separate spectral bands {#ou-app-rational-band-coefficient}
+
+`ARGUED` A finite rational degree allocates a total phase variation across disjoint bands. Keep the preceding signed Poisson law and let $S$ be a fixed finite union of bounded intervals of positive length, with overlapping or touching components merged. For $K\to\infty$, choose one rational $U$ before the draw, with reduced denominator degree at most $K$, no real poles and $|U(x)|=1$ for real $x$. Write $F$ for a continuous phase lift and $D(x)=x-F(x)$. For either $\ell(d)=2-2\cos d$ or $\ell(d)=\sin^2d$, let $b$ be its periodic mean ($2$ or $1/2$ respectively). Define the best unnormalized band loss by
+
+$$
+R_{K,\ell}(S)=\inf_U\mathbb E[\mathbf 1_{\{\phi\in KS\}}\ell(D(\phi))].
+$$
+
+If $|S|<2\pi$ then $R_{K,\ell}(S)=o(\log K/K)$. For $|S|\ge2\pi$, choose the least $\rho$ with $|S\cap[-\rho,\rho]|=2\pi$. Then
+
+$$
+\lim_{K\to\infty}\frac{K}{\log K}R_{K,\ell}(S)
+=\frac{A|\omega|b}{2\pi}\int_{S\cap\{|s|>\rho\}}\frac{ds}{s^2}.
+$$
+
+The critical total length is $2\pi K$ across all bands and both signs. At equality the coefficient vanishes. Above it the optimal loss retains the stated positive weighted contribution. The infimum uses a single function of the unwrapped input on all bands.
+
+**Uniform spectral transfer.** For a fixed finite union $C$ separated from zero, the signed occurrence weight satisfies $W(\gamma)=A/\gamma^2+O(|\gamma|^{-3})$. The RH bound for the argument term in the Riemann–von Mangoldt formula gives $O(\log K/\log\log K)$ discrepancy from its smooth density over subintervals of $KC$ after rescaling to $x=\omega\gamma$. The identity $U(z)\overline{U(\bar z)}=1$ yields a unit constant times at most $K$ factors $(x-\bar z_j)/(x-z_j)$, with nonreal poles $z_j$ counted with multiplicity. Consequently $\int_{\mathbb R}|F'|\le2\pi K$. The bounded test $s^{-2}\ell(D(Ks))$ on $C$ has variation $O(K)$ uniformly in the response, since $\ell$ is Lipschitz. Stieltjes integration by parts against the counting discrepancy, and replacement of the smooth density by $\log K/(2\pi|\omega|)$, give
+
+$$
+\frac K{\log K}\mathbb E[\mathbf 1_{\{\phi\in KC\}}\ell(D(\phi))]
+=\frac{A|\omega|}{2\pi K}\int_{KC}\frac{\ell(D(x))}{(x/K)^2}\,dx+o(1).
+$$
+
+The error is uniform under the total degree bound. At a nonzero scaled boundary the same counting discrepancy makes a single endpoint contribution $o(\log K/K)$, even with multiplicity.
+
+**Lower bound.** Write a primitive of $\ell$ as $bd+P(d)$ with $P$ bounded and periodic. Since $D'=1-F'$,
+
+$$
+\ell(D)=b+(\ell(D)-b)F'+(P(D))'.
+$$
+
+For a bounded nonnegative weight $q(s)$ of bounded variation on $C$, the last term integrated against $q(x/K)$ contributes $O(1)$ by parts. As $|\ell-b|\le b$, one obtains the bound $K^{-1}\int_{KC}q(x/K)\ell(D(x))dx\ge b(\int_C q(s)ds-2\pi\|q\|_\infty)-O(K^{-1})$. Use $C=S\cap\{|s|\ge\varepsilon\}$ and the capped weight $q(s)=\min(s^{-2},\rho^{-2})$ for $|S|\ge2\pi$. Apply the spectral transfer, let $\varepsilon\downarrow0$ and use the central length $2\pi$. This gives the claimed coefficient from below.
+
+**Construction inside a strict phase budget.** Take any fixed target union $T$ of $r$ intervals with $|T|<2\pi$. Choose $\eta>0$ such that $|T|+2r\eta<2\pi$. Put $h=3\log(K+2)$, $\delta=h^{-3}$ and $M=h^2$. The factors $(x-c-ih)/(x-c+ih)$ have derivative $p_h(x-c)$ in their phase, where $p_h(u)=2h/(u^2+h^2)$. The $2\pi$-lattice sum of $p_h$ has Fourier coefficients $e^{-h|j|}$, so it equals $1+O(e^{-h})$ uniformly. Keep the factors with centers within $\eta K$ of $KT$. Their count is at most $(|T|+2r\eta)K/(2\pi)+O(r)$. Partition $[-MK,MK]$ into blocks of length at most $\delta K$. In each block replace its $v$ remaining lattice centers by one factor centered at one of them and of width $vh$. Discard centers outside that large interval. For $x\in KT$, the original and replacement block sums both equal $2vh/(x-c)^2$ with relative error $O_\eta(\delta+(h\delta+h/K)^2)$. The sum over all remote centers is $O_\eta(h/K)$ and the discarded tail is $O(h/(MK))$. The resulting product $Q$ has a phase lift $H$ satisfying $\sup_{KT}|H'-1|=o(K^{-1})$ and consumes only the kept factors plus $O(h^5)=o(K)$ replacements.
+
+Calibrate the constant phase on each component without losing this bound. Choose $x_j\in KT_j$, taking $x_j=0$ for a component containing zero, and choose $\theta_j\in[-\pi,\pi]$ so that $e^{i\theta_j}=e^{ix_j}/Q(x_j)$. Choose real $C^1$ functions $g_j$ on a bounded interval containing $T$ and zero, equal to $1$ on $T_j$ and $0$ on other components. Approximate each derivative by real polynomials of degree at most $\lfloor\sqrt K\rfloor-1$ with uniform error $o(1)$. Integrate from zero with the exact initial value to get polynomials $P_j$ converging in $C^1$. Put $P_K=\sum_j\tan(\theta_j/4)P_j$ and multiply $Q(x)$ by
+
+$$
+\left(\frac{1+iP_K(x/K)}{1-iP_K(x/K)}\right)^2.
+$$
+
+This adds at most $2\lfloor\sqrt K\rfloor$ to the denominator degree. On each band its phase tends uniformly to the required constant and its derivative is $o(K^{-1})$. The resulting single rational response therefore has uniform chord error $o(1)$ on $KT$. If a component contains zero, the calibration is exact there, so its loss is bounded by $o(1)x^2/K^2$. The actual truncated second moment is $O(K\log K)$, since $\gamma^2W(\gamma)$ is bounded and the zero count is $O(K\log K)$. All components separated from zero have mass $O(\log K/K)$. This proves the strict subcritical estimate.
+
+**Matching the weighted coefficient.** When $|S|\ge2\pi$, use the construction for $T=S\cap[-r_0,r_0]$ with $0<r_0<\rho$ close to $\rho$. The phase variation spent there is at least $K|T|-o(1)$, leaving at most $K(2\pi-|T|)+o(1)$ for the exterior. On $C=S\cap\{|s|>r_0\}$ apply the same primitive identity with weight $s^{-2}$, now bounding the derivative term above by $b r_0^{-2}$ times the remaining variation. The spectral transfer gives
+
+$$
+\limsup_{K\to\infty}\frac K{\log K}R_{K,\ell}(S)
+\le\frac{A|\omega|b}{2\pi}\left[\int_C\frac{ds}{s^2}+r_0^{-2}(2\pi-|T|)\right].
+$$
+
+As $r_0\uparrow\rho$, the second term vanishes. Together with the lower bound this proves the limit, including the equality case. For example, $S=[-2\pi,-\pi]\cup[\pi,3\pi]$ has $\rho=2\pi$ and coefficient $A|\omega|b/(12\pi^2)$. The rate at the critical total length beyond this vanishing leading coefficient remains open here.
+
+## Three-time memory and independent record counts {#ou-app-window-memory}
+
+Prepare uniform labels $i$ from the first three zero pairs. Conditional on that label, the two phase gains have reversal contrasts $v_1(i)=D(\gamma_i)$ and $v_2(i)=D(\gamma_i/2)$. Together with the constant they span all functions of the three labels, so independent phase readouts can measure the real and imaginary parts of the character used below.
+
+`ARGUED` Consider two stationary preparations of the first three zero labels. Index the three selected zero labels by $\mathbb Z/3$. The first clock assigns independent uniform labels to every site of a doubly infinite sequence. The second draws independent uniform $U,V$ for each block of three sites and writes $U,V,-U-V$ in that order. Different blocks are independent. Choose an independent uniform offset among the three possible block alignments to make the sequence stationary under shifts. Both clocks advance one site at Poisson times of rate $\lambda$, independently of the sequence, and read the current site.
+
+Every two distinct sites of the second clock are independent and uniform. Within one block any two sites determine the third, but their own joint law is uniform. Consequently both clocks give the same two-time transition matrices $P_\tau=e^{-\lambda\tau}I+(1-e^{-\lambda\tau})\Pi$, where every entry of $\Pi$ is $1/3$. These matrices compose exactly at all splits.
+
+A three-time experiment distinguishes the clocks. Write $\chi(j)=e^{2\pi i j/3}$. A linear combination of the two preceding gains and the constant reads this character in conditional expectation, measuring its real and imaginary parts separately. Use independent measurement noise at the three times and take the mean product of the characters. For successive durations $s,t>0$ put $u=\lambda s,v=\lambda t$. The first clock gives mean $e^{-(u+v)}$. The second adds
+
+$$
+\frac{uv}{3}e^{-(u+v)} .
+$$
+
+With no jumps in either leg all labels coincide and the product equals one. With exactly two distinct sites the character product has mean zero. For three distinct sites of the second clock a nonzero mean requires them to form an entire block, in which case the product is always one. This requires one jump in each leg and the first site at the start of a block, giving the extra term above. Its maximum at $u=v=1$ is $e^{-2}/3$. Thus a three-time reading across two orthogonal legs can reveal path memory even when the endpoint transition matrices compose exactly.
+
+`ARGUED` The three-time test can be placed at the pivot of a small orthogonal arc pair. Take a right spherical triangle on the unit $S^3$, with legs $a,b\in(0,\pi/2)$ and direct angle $d$, so $\cos d=\cos a\cos b$. Calibrate duration by $T(x)=-K\log\cos x$ with $K>0$. Then $T(d)=T(a)+T(b)$. Use the two clock preparations above and sample at the start, pivot and endpoint. Put $w=\lambda T(d)$ and fix $d$ and the label jump rate $\lambda$. Over all such right-triangle splits the block clock's excess over the independent mark clock has a unique maximum in the leg lengths,
+
+$$
+\frac{w^2 e^{-w}}{12},\qquad
+\cos a=\cos b=\sqrt{\cos d}.
+$$
+
+Indeed the dimensionless leg durations have fixed sum $w$, and their product is maximal only when both equal $w/2$. At this optimal pivot, fixing $\lambda$ and taking $d\downarrow0$ gives excess $\lambda^2K^2d^4/48+O(d^6)$. If the label clock can be retuned at each $d$, choosing $\lambda=2/T(d)$ maintains the excess at $e^{-2}/3$, at the cost of a jump rate asymptotic to $4/(Kd^2)$.
+
+`ARGUED` If the physical clock times each short arc by its length at constant speed, take speed $v>0$ in the same equal-leg right triangle. Each leg lasts $a/v$. The same three-time experiment then has excess $(\lambda a/v)^2e^{-2\lambda a/v}/3=\lambda^2d^2/(6v^2)+O(d^3)$, since $a/d\to1/\sqrt2$ and $a=d/\sqrt2+O(d^3)$. The two-leg duration divided by the direct duration tends to $\sqrt2$. Thus when angles are calibrated independently and the physical jump rate is fixed, quadratic or quartic decay of the measured three-time excess tests the proposed timing law for these orthogonal arcs.
+
+`ARGUED` The cost of detecting the three-time excess on a small arc depends on how much of each label can be read. First suppose an independent record resolves the three actual labels without error. For the two clocks in the equal-leg experiment, put $u=v=m$, $\alpha=m^2e^{-2m}/3$ and $d_0=1-e^{-m}$. Write $P$ for the independent mark clock's triple distribution and $Q$ for the block clock's. For each ordered triple $x,y,z\in\mathbb Z/3$,
+
+$$
+Q(x,y,z)-P(x,y,z)=\frac{\alpha}{27}\big(3\mathbf1_{x+y+z=0}-1\big).
+$$
+
+The only differing component has one jump per leg and the first site at a block boundary. Its weight is $\alpha$. Within that component the block clock is uniform on the nine triples of sum zero, while the independent clock is uniform on all $27$. In particular, three distinct labels always sum to zero. This event has probability $2d_0^2/9$ under the independent clock and $2d_0^2/9+4\alpha/9$ under the block clock. Threshold its observed frequency midway between these predictions. The single-record indicator variance is itself $O(m^2)$, so $O(m^{-2})$ independent records suffice for any fixed positive error tolerance.
+
+This order is necessary even with the full label triple. The independent clock has kernel $K=(1-d_0)I+d_0\Pi$, giving $P(x,y,z)=K_{xy}K_{yz}/3$. In the $12$ cells with $x\ne y,\ y\ne z$, this probability is $d_0^2/27$. Of these, $6$ have all labels distinct and the other $6$ return to the starting label. Together they contribute $30\alpha^2/(27d_0^2)$ to $\chi^2(Q\Vert P)=\sum(Q-P)^2/P$. The remaining cells have probability at least a constant times $m$ for sufficiently small $m$ and contribute only $O(m^3)$. Hence
+
+$$
+\chi^2(Q\Vert P)\sim 10m^2/81 .
+$$
+
+For $n$ independent records total variation is at most $\tfrac12\sqrt{(1+\chi^2(Q\Vert P))^n-1}$. Keeping both testing errors at most $1/4$ requires $n=\Omega(m^{-2})$. At fixed jump rate with ideal label readings, the required record count as a function of direct angle $d$ is therefore $\Theta(d^{-4})$ for the logarithmic clock and $\Theta(d^{-2})$ for the constant-speed clock. Attaining these costs from noisy phase readings depends on their record distributions.
+
+`ARGUED` Suppose each observation returns just one phase sign. Choose either of the two gains $k$ with equal probability and record the choice. Select window $B$ or $F$ with equal probability, reverse the binary phase reading in $F$, then replace the result by an independent fair sign with probability one half. Conditional on a retained zero label $i$, the sign has mean $v_k(i)/4$. A single output $y=(k,\sigma)$ has conditional probability $G_{iy}=(1+\sigma v_k(i)/4)/4$. The instrument noises at the three times of a record are independent given its labels.
+
+Put $U_{ij\ell}=(3\mathbf1_{i+j+\ell=0}-1)/27$, with index sums taken modulo $3$. For each output triple $(a,b,c)$ define
+
+$$
+L_{abc}=\sum_{ij\ell}U_{ij\ell}G_{ia}G_{jb}G_{\ell c},\qquad
+p^*_{abc}=\tfrac13\sum_i G_{ia}G_{ib}G_{ic}.
+$$
+
+The two clocks' output probabilities differ by exactly $\alpha L_{abc}$. As $m\downarrow0$ both clocks keep the initial label with probability tending to one. The independent mark clock's output probability tends to $p^*_{abc}>0$. Writing $P_G,Q_G$ for the output laws and dividing cell by cell gives $\chi^2(Q_G\Vert P_G)/\alpha^2\to C=\sum_{abc}L_{abc}^2/p^*_{abc}$.
+
+`CERT` On the first three zero pairs, evaluating all $64$ output cells gives $0.000014948<C<0.000014949$. At least one cell therefore has a probability gap equal to a fixed nonzero multiple of $\alpha$. Thresholding its frequency in independent records and applying the preceding product-law lower bound yields a sharp cost of $\Theta(m^{-4})$ records for both error probabilities at most $1/4$. At fixed jump rate with this readout, the logarithmic clock requires $\Theta(d^{-8})$ records and the constant-speed clock requires $\Theta(d^{-4})$. These costs describe the specified instrument's ability to detect three-time memory.
+
+`ARGUED` If the instrument can hold the label at one observation time, how many repeated phase readings recover the ideal record count? Fix a depth of $r$ unit-gain readings per observation time. Retain the fair-sign replacement and use independent noise conditional on the label. Label $i$ gives a positive sign with probability $p_i=(1+v_1(i)/4)/2$.
+
+`CERT` On the first three zero pairs $0.03385<\delta<0.03386$, where $\delta=\min_{i\ne j}|p_i-p_j|$. Assign the observed positive-sign frequency to its nearest $p_i$. Hoeffding's bound gives probability at most $6\exp(-r\delta^2/2)$ that any label in a record is misclassified. A sufficiently large constant times $\log(1/m)$ repetitions makes this bound smaller than $\alpha/18$. Under either clock the probability assigned to three distinct labels then changes by at most that amount, preserving a fixed fraction of the original gap $4\alpha/9$, with event probability still $O(m^2)$. Hence $O(m^{-2})$ records suffice to distinguish the clocks.
+
+`ARGUED` Logarithmic depth is also necessary for this bounded, conditionally independent phase readout. For a fixed sign transcript, its likelihood under any label triple is at most $3^{3r}$ times its likelihood under any other triple, since either sign has conditional probability in $[1/4,3/4]$. Write $P_r,Q_r$ for the observed laws. Using $\sum|U_{ij\ell}|=4/3$ and the fact that the output probability is a convex combination of the conditional likelihoods gives $|Q_r-P_r|/P_r\le(4/3)\alpha\,3^{3r}$ in each cell. Squaring and averaging under $P_r$ bounds the single-record chi-square divergence. If $r=o(\log(1/m))$, the total variation distance for $O(m^{-2})$ independent records still tends to zero. Thus the minimum fixed depth per observation time for both errors at most $1/4$ with the ideal record count has order $\Theta(\log(1/m))$. This protocol assumes the same label survives throughout its repeated readings.
+
+## The local testing constant for fixed-lag height recovery {#ou-app-fixed-lag-local-testing}
+
+In the [fixed arithmetic-lag experiment](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock), fix the spectral cutoff and the conditional record laws $K_0,K_1$ of the two comparator outcomes. A click probability $p$ gives record law $P_p=(1-p)K_0+pK_1$. The records are independent across repetitions. They may retain a separately drawn spectral label with a sampling and acceptance rule common to both candidate heights.
+
+`ARGUED` Write $\mu=K_0+K_1$ and $k_i=dK_i/d\mu$. The record's Fisher information for $p$ is
+
+$$
+I(p)=\int\frac{(k_1-k_0)^2}{(1-p)k_0+pk_1}\,d\mu .
+$$
+
+This is the coefficient of $(p-q)^2$ in $\chi^2(P_p\Vert P_q)$ when evaluated at $q$. The bounded score with conditional mean separation $D_Q>0$ gives $D_Q^2\le I(1/4)\le16/3$.
+
+For the positive fold, $p(h)=1/4+h^{-2}/[8(1+h^{-4}/16)]$. Take two heights $h_0=U+o(b_U)$ and $h_1=U+t b_U+o(b_U)$, with fixed $t\ne0$, $0<b_U=o(U)$ and $U\to\infty$. For $N_U$ repetitions with $N_U b_U^2/U^6\to\kappa\in(0,\infty)$, the least possible larger of the two testing errors tends to
+
+$$
+\Phi\!\left(-\frac{|t|\sqrt{\kappa I(1/4)}}8\right),
+$$
+
+where $\Phi$ is the standard normal distribution function.
+
+The click gap is $\Delta p\sim-tb_U/(4U^3)$. Under the first record law the ratio for one record is $1+\Delta p\,g$, with score $g=(k_1-k_0)/[(1-p(h_0))k_0+p(h_0)k_1]$. The score has mean zero, is uniformly bounded, and has second moment tending to $I(1/4)$. Expanding the log ratio, the sum of cubic remainders is $O(N_U|\Delta p|^3)=o(1)$. The central limit theorem for the linear term and concentration of the quadratic term give a normal limit of mean $-v/2$ and variance $v=\kappa t^2 I(1/4)/16$. Interchanging the two laws gives mean $v/2$ and the same variance for the original log ratio under the second law. The likelihood-ratio test at threshold one attains the displayed limit. The minimum average error with equal priors lower bounds the larger error.
+
+The critical-line theorem [@thm-ou-ch03-imported-rh] supplies the zero-location input to Littlewood's bound on the argument term. The zero counting formula then gives an actual zero ordinate within $O(1/\log\log U)$ of each target. When $b_U\log\log U\to\infty$, the two actual ordinates are distinct and satisfy the same local scaling. [Derivation and zero pair](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290679063)

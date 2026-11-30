@@ -4,6 +4,19 @@
 
 有限逼近误差还给出另一种窗口：它限制假想零点可以出现的矩形区域。[§31.3 的环带证书](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md#rem-ch34-nyman-beurling-remainder)在 Cayley 圆盘中最直观。这里先把一个试探函数的积分变成有限有理证书，再将误差门槛换回零点的实部与高度，分清矩形内的端点与开边界上的极限。[M.5.1 的二维多边形构造](appendix-m-nyman-planar-certificates.md)进一步保留共享锚误差的方向，用实际留数的四种方向计算最坏逆能量。
 
+**从临界线估计到 Nyman 范数。** 自然伸缩逼近的目标是让有限合成在正半轴 $L^2(dx)$ 中收敛。设 $f$ 是该空间中的复函数，且 $\int_0^\infty |f(x)|x^{-1/2}\,dx<\infty$。记 $\mathcal M f(s)=\int_0^\infty x^{s-1}f(x)\,dx$。[临界线 Mellin–Plancherel 恒等式](lean:D5/S3/Weil/Analytic/NymanMellinL2.mellin_critical_norm_sq)给出
+
+$$
+\|f\|_2^2=\int_{\mathbb R}|\mathcal M f(1/2-2\pi i\xi)|^2\,d\xi
+=\frac{1}{2\pi}\int_{\mathbb R}|\mathcal M f(1/2+it)|^2\,dt.
+$$
+
+换元 $x=e^u$ 后，$e^{u/2}f(e^u)$ 在对数坐标中保留原来的 $L^2$ 范数。加权绝对收敛使该半密度也属于 $L^1(du)$，因此可用普通 Fourier 积分表示临界线读数。这让频率积分中的误差界可以直接用于半轴误差。
+
+令 $s_\pm=1/2\pm\epsilon+it$。[统一 ζ 反射估计](lean:D5/S3/Weil/Analytic/NymanZetaReflectionBound.zeta_reflection_norm_le)给出一个 $K>0$，使得对所有 $t\in\mathbb R$ 和 $0\le\epsilon\le1/4$ 都有 $|\zeta(s_-)|\le K(1+|t|)^\epsilon|\zeta(s_+)|$。完备 ζ 函数的反射关系把这一步归结为 Gamma 因子的比值。乘积形式在共同零点处也成立，在 $\zeta(s_+)\ne0$ 时可以除以右侧的 ζ 模值。
+
+Báez–Duarte 对 $f_{2\epsilon,N}=\sum_{a\le N}\mu(a)a^{-2\epsilon}\rho_a$ 先乘 $x^{-\epsilon}$，再在临界线上做 Mellin 变换。式 (2.7) 将它写成 $-\zeta(s_-)/s_-$ 乘以有限和 $\sum_{a\le N}\mu(a)a^{-s_+}$。由临界线定理 [@conj-riemann-hypothesis] 及莫比乌斯狄利克雷级数在该半平面内的收敛判据，有限和趋于 $1/\zeta(s_+)$，反射界控制极限中的 ζ 比值。对每个固定的 $0<\epsilon<1/4$，要把有限合成本身的收敛传回 $L^2$，还须获得对截断 $N$ 一致的平方可积控制。原文由引理 2.1 和 Lindelöf 型增长界得到大小为 $O_\epsilon((1+|t|)^{-1+2\epsilon})$ 的控制函数，这一步仍待形式化。反射界包含 $\epsilon=1/4$，而上述控制函数在该端点的平方积分发散。[Báez–Duarte，§2，式 (2.6)–(2.8)](https://arxiv.org/abs/math/0202141v2)
+
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="零尾部配平与首个 Li 速率的保留（手工推导）"}
 上尾部可以精确消去，但须分别核对趋零与尖锐速率。沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的记号，对 $N\ge1$ 与实系数 $c=(c_1,\ldots,c_N)$，令
 
