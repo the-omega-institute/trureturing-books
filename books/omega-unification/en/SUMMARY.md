@@ -18,6 +18,9 @@
     - [3.4.1.1.7 Clocked Rectangles and Observer Readouts](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
     - [3.4.1.1.8 Ray Catalogues and Mirror Contrast](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
     - [3.4.1.1.9 Zero-Spectrum Readouts and Prime Smoothing](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
+    - [3.4.1.1.10 Spinor Clocks and Native Gate Readouts](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
+    - [3.4.1.1.11 Composable Smoothing Windows](ch03-s04-s11-composable-smoothing-windows.md)
+    - [Frequencies of Individual 64-Gate Words](ch03-s04-s16-individual-gate-word-frequencies.md)
 
 # Volume II Question 1: Gauge Crossing, Kinetic Traces, and Higgs Portals
 
@@ -61,6 +64,10 @@
   - [A.3 Chapter-by-Chapter Index of Core Replay Scripts and Certificates](appendix-a-core-replay-certificates.md)
   - [A wall-site source on the nineteen-site Gaussian shell](appendix-a-gaussian-wall-source.md)
   - [Rational Inputs and Exact Right Turns of Native Gates](appendix-a-rational-orthogonal-gates.md)
+  - [Timing the Hopf fiber with native gates](appendix-a-hopf-fiber-clocks.md)
+  - [Tangent-plane clocks from two right triangles](appendix-a-two-shape-tangent-clocks.md)
+  - [Spectral Cutoffs and Three-Time Path Memory](appendix-a-window-cutoffs-and-path-memory.md)
+  - [Minimum mutual information for finite Cayley labels](appendix-a-cayley-label-information.md)
   - [Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)
   - [Identification and Error Bounds for Finite-Temperature Transfer Spectra](appendix-a-transfer-spectrum.md)
 - [Appendix B Controlled Glossary, Six-Tier Evidence Ledger, and Live Formalization Statistics](appendix-b.md)
