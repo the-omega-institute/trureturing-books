@@ -302,6 +302,30 @@ The shared last geodesic also allows the observation point to move into its inte
 
 Freeness makes the two relative rotations in the two-step comparison infinite order and noncommuting. Their rotation circles generate a dense subgroup of $SO(3)$. The relative matrices are algebraic, so the same symmetric spectral-gap argument gives $\|P^2\|_{L^2_0}<1$ for the fixed physical parameters. The small-ball estimate then applies at exact common proper times. Under classical RH the earlier total-variation bound transfers when a single ordinate's gate word chooses the loops. This construction realizes the equal-length constant-speed principle in a round static product. A specified planar S-arc needs a map relating its routes and transport to that product. [Two-step covering at fixed clock readings](#ou-s3-native-holonomy-mixing)
 
+### One Fixed Analyzer Separates Rounded Loop Words {#ou-s3-rounded-single-analyzer}
+
+`ARGUED` Take the two free rounded loops for $m=2$, whose rotation matrices are defined over the totally real field $F'=\mathbb Q(\sqrt3,\sqrt{14},\sqrt{1+s^2})$, where $s=\sin\delta$. In the same calibrated tangent frame, initialize the gyroscope along a unit vector $a$ and, on returning to the basepoint, measure $M(W)=a^{\mathsf T}Wa$ along that direction, where $W$ is the rounded transport rotation. By Rodrigues' formula, the symmetric part of a nonidentity rotation determines its principal angle and unoriented axis line, leaving the possibilities $W$ and $W^{-1}$. Freeness makes distinct positive words distinct rotations and excludes the inverse of a nonempty positive word from the positive words. It also excludes half-turns for nonempty positive words, so their symmetric parts have spectrum $(1,c,c)$ with $c>-1$. Negating such a matrix removes the eigenvalue $1$, so two positive-word symmetric parts cannot be negatives of one another.
+
+Take $t=2^{1/7}$, $b=(1,t,t^3)^{\mathsf T}$, $A_t=1+t^2+t^6$ and $a=b/\sqrt{A_t}$. Over $F'$, the quadratic form of any nonzero symmetric matrix evaluated on $(1,X,X^3)^{\mathsf T}$ is a nonzero polynomial, with its six independent coefficients at degrees $0,1,2,3,4,6$. Since $X^7-2$ satisfies Eisenstein's criterion and $[F':\mathbb Q]=8$, the compositum $F'(t)$ has degree $56$, so $t$ has degree $7$ over $F'$. Applying this to the difference and the sum of the two symmetric parts shows that both $M(W)$ and the squared intensity $M(W)^2$ distinguish any two positive words.
+
+For two distinct words of length $n$ and $k=1,2$, form the nonzero algebraic integer $D^{kn}[(b^{\mathsf T}Wb)^k-(b^{\mathsf T}W'b)^k]$, where $D=5^4\cdot2251879892501^8$. Under each embedding, $W,W'$ remain real orthogonal matrices, and every conjugate of $t$ has modulus $t$, so $\|\sigma(b)\|^2=A_t$. By Cauchy–Schwarz, each conjugate of the algebraic integer has modulus at most $2D^{kn}A_t^k$. Its norm is a nonzero integer, giving
+
+$$
+|M(W)^k-M(W')^k|\ge 2^{-55}D^{-56kn}A_t^{-56k}.
+$$
+
+At the same clock reading, nearest-reading decoding uniquely identifies the positive word if absolute error in the $k$th readout is strictly less than $2^{-56}D^{-56kn}A_t^{-56k}$. For squared intensity, this gives the threshold $2^{-56}D^{-112n}A_t^{-112}$.
+
+`ARGUED` Fix a single Bernoulli measurement channel. Hold the unknown word fixed among the $N=2^n$ positive words of length $n$, and repeat it independently on each copy, with success probability $p_w$. If decoding has error at most $\epsilon\in(0,1/2)$ for every word, the copy distributions of any two words have total variation distance at least $1-2\epsilon$. Words with the same probability are indistinguishable. For distinct probabilities, sorting $\chi_w=\arcsin\sqrt{p_w}$ gives a pair at distance $d\le\pi/[2(N-1)]$. The Hellinger affinity for this pair on $m$ copies is $\cos^m d$, so their total variation distance is at most $\sqrt{1-\cos^{2m}d}$. For $N\ge3$, the bound $-\log\cos d\le d^2$ gives
+
+$$
+m\ge \frac{2(N-1)^2}{\pi^2}\log\frac{1}{4\epsilon(1-\epsilon)}.
+$$
+
+When the probabilities can be designed freely, space the angles $\chi_w$ uniformly in $[0,\pi/2]$ at spacing $h=\pi/[2(N-1)]$. In maximum-likelihood decoding, a candidate at distance $jh$ can match or exceed the true word's likelihood with probability at most $\cos^m(jh)\le e^{-mj^2h^2/2}$. This follows by applying Markov's inequality to the square root of the likelihood ratio on the support of the true distribution. Summing over competitors bounds the error for every word by $2e^{-mh^2/2}/(1-e^{-mh^2/2})$. Thus $m\ge (2/h^2)\log(1+2/\epsilon)$ suffices. With freely designed probabilities, the worst-case copy count at fixed error is $\Theta_\epsilon(4^n)$. The algebraic analyzer above has squared-intensity probability separation at least $\tau_n=2^{-55}A_t^{-112}D^{-112n}$, so nearest-probability decoding from the empirical mean succeeds with $m\ge 2\tau_n^{-2}\log(2/\epsilon)$.
+
+Under classical RH, sample one positive zero ordinate through height $T$ with equal weight per analytic multiplicity. Use it to generate the six-prime word and select the route by the first bit of each hexagram. Every positive word has positive probability if the total variation distance of the bit law from the fair-bit law is strictly below $2^{-n}$. The whole-word bound makes $4^n=o(\log T)$ sufficient. The copy counts apply to repeated measurements of the same word after selection.
+
 ## Full Spinor Endpoints and Turn Moments {#ou-isotropic-full-endpoints}
 
 `MODEL` How much information about a turn survives when the observer sees only the final position after many pairs of arcs? Start at a fixed spinor on the unit $S^3$. Reset the frame isotropically and independently before each of $N$ pairs. Choose equal legs with $\cos^2 a=s=\exp(-t/N)$, so their total logarithmic clock reading is $t>0$ in units $K=1$. Draw the turn cosine $Z$ independently with the same law in each pair, using the tangent toward the start of the pair as reference. Its endpoint has inner product $s+(1-s)Z$ with that start. Compare this with one isotropic direct leg of cosine $s$ per pair.
