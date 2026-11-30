@@ -353,4 +353,17 @@ $$
 
 Use each of the first four gates with probability $1/8$ and the last with probability $1/2$. Number the gates from $1$ to $5$ in the displayed order. None of the $25$ ordered pairs multiplies to the identity. Among the $125$ ordered triples, precisely $(j,j,j)$ with $1\le j\le4$ return. To check, multiply the listed integer quaternions and compare the products to $(4,0,0,0)$ for pairs and $(8,0,0,0)$ for triples. Hence $C_2=0$ and $C_3=4(1/8)^3(2\pi/3)^2/2=\pi^2/576$. The example preserves the scalar prime displacement clock with equal mass on the two principal angles.
 
+`CERT` A returning three-gate word and its reversal can have exactly the same scalar displacement and different transport endpoints. Use the half-integer Hurwitz gates and keep each displacement sign attached to its gate. A returning pair consists of a gate and its inverse, so the reversed pair also returns. Three gates suffice. Take the doubled coordinates $2P=(1,1,1,1)$, $2Q=(-1,1,-1,1)$ and $2R=(-1,-1,1,1)$. Quaternion multiplication gives $PQR=1$ and $RQP=i$, with AXIOM-Ω endpoint reading $1/2$. The three real displacements have the same sum in either order on every replay. Reversal permutes the gates while applying each in its original direction.
+
+Draw the three gates independently and uniformly from the $16$ half-integer units and retain the records with $PQR=1$. Exactly $128$ of all $4096$ triples are retained. Write $B$ for records returning in both orders and $F$ for records returning only in the forward order. There are $32$ records in $B$ and $96$ in $F$. In $F$ each of the six reverse endpoints $\pm i,\pm j,\pm k$ occurs $16$ times. Count the gates of principal angle $2\pi/3$ in each record. In $B$, $24$ triples contain one and $8$ contain three. In $F$, $24$ contain none and $72$ contain two. The count compares the integer triple product with $(8,0,0,0)$ and then sorts by the reverse product and the three real-part signs.
+
+Draw independent fair displacement signs for the gates, let $S$ be their sum of signed principal angles, and write $u=\cos(\xi\pi/3)$ and $v=\cos(2\xi\pi/3)$. The conditional characteristic functions differ by
+
+$$
+\mathbb E[\cos(\xi S)\mid B]-\mathbb E[\cos(\xi S)\mid F]
+=(3u^2v+v^3-u^3-3uv^2)/4=(v-u)^3/4 .
+$$
+
+Both second moments are $5\pi^2/6$ and the fourth moments also agree. Since $v-u=-\pi^2\xi^2/6+O(\xi^4)$, the first difference occurs at the sixth moment, where $B$ exceeds $F$ by $5\pi^6/6$. At unit frequency the difference of the calibrated conditional displacement readings is $-1/4$. In the frozen Fejér bound the two quadratic corrections agree, while the exponential moment factors differ by $(\cosh(\pi/3)-\cosh(\pi/6))^3/4$. The conditional readings select records using the forward and reverse endpoints of the same gate triple.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
