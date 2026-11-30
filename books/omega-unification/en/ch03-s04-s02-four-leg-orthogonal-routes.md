@@ -400,6 +400,16 @@ How much less than all unequal right triangles suffices once the clock has been 
 
 With only the equal split, $f(x)=x[1+0.01\sin(2\pi\log_2x)]$ passes every test and is positive and strictly increasing, yet $f(3)\ne f(1)+f(2)$. This example also shows why arbitrary precision at a single ratio cannot replace a second independent ratio. The result concerns the isotropic scalar endpoint clock. The preceding unrestricted right-triangle result required no initial isotropy or continuity.
 
+The same scalar result applies to a vector-valued spacetime observation if physical positivity is specified. Let every directed endpoint reading $D(p,q)$ lie in a fixed finite-dimensional real vector space with a closed convex cone $C$, and assume the same zero diagonal and exact vector addition on all acute right triangles. For every dual functional $\ell$ that is nonnegative on $C$, the scalar reading $\ell(D(p,q))$ is nonnegative and obeys the scalar law, provided $D(p,q)\in C$ on every ordered pair. Fix a reference pair with logarithmic length $1$ and denote its reading by $V$. Applying scalar uniqueness to each $\ell$ gives
+
+$$
+D(p,q)-[-\log(p\cdot q)]V\ \in\ C\cap(-C).
+$$
+
+Indeed the common nullspace of the dual cone is exactly $C\cap(-C)$ by finite-dimensional separation. If the cone is pointed, meaning this intersection is just $\{0\}$, then every spacetime reading is a nonnegative multiple of the same vector $V$.
+
+For example a common future causal cone in flat spacetime is pointed. If each reading must be future causal in that common frame, universal right-corner addition leaves one future-directed ray, including the possibility of the zero clock. If only the scalar time component must be nonnegative, the allowed half-space contains the full spatial plane in its intersection with its negative. Then adding an arbitrary spatial endpoint difference $B(p)-B(q)$ to the reading preserves every right-corner equation. This example identifies precisely which positivity assumption the observer uses. Observations in varying tangent spaces need an explicit transport into a common space before applying this vector addition rule.
+
 The unique continuation has a finite angular tolerance. Fix the neighbor overlap $s$ on the twelve-direction orbit, and write $\psi$ for the interior angle of a candidate continuation. If the first and third imaginary directions have dot product $d$, then $\cos\psi=r^2(d+AB)/(1-s^2)$. Put $D=A^2-B^2>0$. Each edge has the three possibilities $d=1,AB,-AB$, plus one of $-D,+D$. For $p=(A,B,0)$ followed by $u=(0,A,B)$ the fourth value is $-D$. Enumerating the neighbors of each vertex gives $24$ directed edges with each sign. The choice $d=-AB$ is the unique right turn on every edge. Over all edges, the least absolute cosine of an incorrect choice is
 
 $$
