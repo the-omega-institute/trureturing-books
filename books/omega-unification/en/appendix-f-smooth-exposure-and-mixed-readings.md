@@ -78,6 +78,40 @@ $$
 
 The signs of the endpoint derivatives locate the unique minimizer on the closed box, with bisection of $B_A'(e)=0$ for an interior minimum. If the positive-mass slice is nonempty, the closed-box minimum is its infimum. A budget equal to that value requires the minimizing spectrum itself to lie in the positive-mass slice. If exposure is within $\varepsilon$ of the infimum, integrating the curvature bound gives $|e-e_*|\le\sqrt{2\varepsilon/\kappa_A}$, where $e_*$ is the closed-box minimizer. The third heat trace $S_R(3)=S^3-3SE_2+3e$ differs by at most three times that bound. At an interior minimum the leading exposure difference is $\tfrac12 B_A''(e_*)(e-e_*)^2$, so the square-root order is sharp.
 
+**Copy-count transitions with two mass levels (hand derivation, `ARGUED`).** Spectra with different numbers of copies can match the same two heat traces. A joint mass ceiling and exposure budget can cause the minimum copy count to skip an integer. Fix $u=2$ and $(S,H)=(189/250,11667/62500)$. Two four-copy spectra with these traces are
+
+$$
+T_3=(32,156,284,284)/1000,\qquad
+T_4=(2879/82750,6234/41375,71/250,23711/82750).
+$$
+
+Write $B_A(T)=\sum_{w\in T}\Phi(w)$, using $\Phi$ for the window $[1,A]$. First use $B_6(T_3)$ and $B_{27/5}(T_4)$ as separate fixed budgets. Since $S^2>3H$, at least four copies are required. Since $H>S^2/4$, a single mass level is impossible. If $k$ of the $N$ copies have the lower heat weight, eliminating the larger weight from the two trace equations gives
+
+$$
+x_{N,k}=\frac{S-\sqrt{(NH-S^2)(N-k)/k}}{N},\qquad
+y_{N,k}=\frac{S-kx_{N,k}}{N-k}.
+$$
+
+Denote this spectrum by $T_{N,k}$ and set $d_5=x_{5,3}\approx0.052972509$ and $d_7=x_{7,6}\approx0.057994286$. For fixed $N$, $x_{N,k}$ strictly increases with $k$. The largest possible lower weight $x_{N,N-1}$ strictly decreases for $N\ge4$, because its numerator is positive and the radicand $H-(S^2-H)/(N-1)$ increases. The radicals give $x_{4,1},x_{5,2},x_{6,4},x_{7,5},x_{8,7}<d_5<d_7$, and $x_{4,2},x_{4,3},x_{5,4},x_{6,5}>d_7$. The table thus suffices for $\ell\ge d_5$. It also includes all three four-copy multiplicity pairs to determine the minimum count for $\ell<d_5$. An integer $j$ in the table means the exposure difference lies in $10^{-12}[j,j+1]$.
+
+| $(N,k)$ | $B_6(T_{N,k})-B_6(T_3)$ | $B_{27/5}(T_{N,k})-B_{27/5}(T_4)$ |
+| --- | ---: | ---: |
+| $(4,1)$ | 80242820 | 107506257 |
+| $(4,2)$ | 13518027 | 125496 |
+| $(4,3)$ | 1122427033 | 1021635538 |
+| $(5,3)$ | -611431202 | -634627672 |
+| $(5,4)$ | 1018773892 | 848538969 |
+| $(6,5)$ | 642209460 | 431862637 |
+| $(7,6)$ | 199801391 | -36661747 |
+
+The $B_6(T_3)$ budget admits two mass levels exactly for $0<\ell\le d_5$, with a minimum of five copies. For $B_{27/5}(T_4)$, the feasible range is $0<\ell\le d_7$. The minimum is five copies for $\ell\le d_5$ and seven for $d_5<\ell\le d_7$. The tightest mass ceilings are $Q\sqrt{-\log d_5}$ and $Q\sqrt{-\log d_7}$, both attained by positive-mass spectra.
+
+Now fix $d_5<\ell\le d_7$ and use the same reference spectrum $T_4$ to set the budget $B_A(T_4)$ at each window. As $A$ increases, the minimum jumps from four copies to seven before feasibility is lost. Let $A_4$ and $A_7$ be the unique roots above $2$ of $B_A(T_{4,2})=B_A(T_4)$ and $B_A(T_{7,6})=B_A(T_4)$, respectively. Four copies suffice for $1<A\le A_4$ and seven are required for $A_4<A\le A_7$. The roots lie in $(5.396161,5.396163)$ and $(5.473420,5.473422)$, respectively.
+
+The two trace equations force the zeros that govern the transition. For each of the five admissible candidates, $x$ lies between the two smallest weights of $T_4$, and $y$ exceeds all weights of $T_4$. The trace difference $D(v)=\sum_{w\in T_{N,k}}w^v-\sum_{w\in T_4}w^v$ then has three coefficient sign changes when ordered by increasing weight. An exponential sum has at most as many real zeros, counted with multiplicity, as coefficient sign changes. To see this, choose $\tau$ between the log weights at the first sign change, multiply by $e^{-\tau v}$, and differentiate. This flips the first block of equal signs and removes one sign change. Rolle's theorem gives the bound by induction, since equal signs give no roots. The two traces give roots at $v=1,2$. With four copies there is also a root at $v=0$. With more copies, $D(0)>0$ and the smallest weight makes $D(v)$ negative for sufficiently negative $v$, so there is a negative root. All three roots are simple. The largest weight makes $D(v)$ positive for large $v$, so $D(v)<0$ on $(1,2)$ and $D(v)>0$ on $(2,\infty)$. The exposure difference starts at zero at $A=1$, then decreases and increases. The pairs $(4,3),(5,4),(6,5)$ already have positive exposure differences at $A=4,4.4,5.2$, respectively. They become infeasible before $A_4$. The two later roots therefore determine the minimum counts and their endpoint conventions.
+
+Rational jets suffice to recompute the table signs and bracket the two roots. Bracket each radical between adjacent grid points with denominator $10^{26}$. For $L=-\log w$, choose an integer $b\ge0$ such that $r=2^bw\in[1/2,1]$ and set $z=(1-r)/(1+r)$. A lower bound for $-\log r$ is $2\sum_{j=0}^{41}z^{2j+1}/(2j+1)$. Adding $2z^{85}/(85(1-z^2))$ gives an upper bound. Bracket $b\log 2$ by the same rule, add the intervals, and round outward to the $10^{-26}$ grid. Use $w=1/A$ for $\log A$. The jet of the exponential has terms $(-L)^jv^j/j!$. Integrate termwise against $1/(2v)$ on $[1,A]$. Use degree 127 at the upper endpoint of $L$ for the lower bound and degree 128 at the lower endpoint of $L$ for the upper bound, using the corresponding bounds on $\tfrac12\log A$ for the constant term. The signs of the remainders follow from Taylor's formula for the real exponential. In units of $10^{-12}$, the exposure differences at the two brackets have intervals $[-23,-22],[42,43]$ and $[-481,-480],[484,485]$, respectively. This applies the exponential coefficient rule of *OMEGA Mathematics* §8.1 to one-loop exposures of integer right-handed towers built from a single package type. [OMEGA Mathematics §8.1](https://github.com/the-omega-institute/trureturing-books/blob/f12fe303877cff8367aedadadeb672694720c8d8/books/omega-math/en/ch08-dfinite-jets-and-cayley-unification.md#sec-ch08-dfinite-jet-ring)
+
 Now fix $S_R(1)=n+2c$ and $S_R(u)=n+2c^u$ for a positive integer $n$ and $u>1$, and turn to the heat weight below the input scale. Impose $\sum_w\Phi(w)\le B_0=n\Phi(1)+2\Phi(c)$ and take $\ell<c$. The heat weight strictly below $\mu_0$ is $W=\sum_{w>c}w$. With the group totals held fixed, the strictly convex power sum is maximized by concentrating weights at their respective single-state ceilings of $1$ and $c$. This gives $W>n+c$. Along any sequence approaching this bound, $n$ weights must tend to $1$, two must approach $c$ from opposite sides, and the remaining weights must tend to zero in total.
 
 Let $h(w)=w^u$ and $F=\Phi-\Phi''(c)h/h''(c)$. Take $u$ to be the unique exponent for which $F'(1)=F'(c)$, which lies between $1$ and $A$. Then $F''(c)=0$, and the fixed second trace lets us compute the exposure difference using $F$ in place of $\Phi$. With no additional small weight, write $L$ for the total shortfall of the weights near $1$ and $c+L/2\pm r$ for the two near-threshold weights. The second trace gives $L=q r^2+O(r^4)$, where $q=h''(c)/(h'(1)-h'(c))$. The paired shifts cancel the pure cubic term. The remaining cubic contribution contains $Lr^2$, which is fourth order. Since $F''(1)>0$, dividing the shortfall equally gives the smallest quartic coefficient,
