@@ -649,4 +649,15 @@ Under concatenation the matrices multiply in order, and the flags for restrictio
 
 Among even-sum probes that individually identify every endpoint matrix, $x$ has the least possible squared norm, $18$. A probe and all its images lie on the same integer shell, which must contain at least $288$ points to distinguish all matrices. Enumerating the integer quadruples at squared norms $2,4,6,8,10,12,14,16$ gives shell sizes $24,24,96,24,144,96,192,24$ respectively, all too small. The shell at squared norm $18$ has $312$ points and the probe above has the required orbit. The least Euclidean distance between different orbit points is $\sqrt2$. By invariance of distance under the group it suffices to compute distances to the other images from $x$. On the unit sphere the separation is $1/3$, so nearest-point decoding still identifies the matrix uniquely with Euclidean output error strictly below $1/6$.
 
+`ARGUED` Return to the three-time memory experiment with a budget of $O(m^{-2})$ records. The actual phase readings on the first three zero pairs give an explicit lower bound on the repeat depth. Write $p_i$ for the unit-gain positive-sign probability after fair-sign replacement. For each label $i$ and candidate constant label $j$ define
+
+$$
+B_{ij}=\frac{p_i^2}{p_j}+\frac{(1-p_i)^2}{1-p_j},\qquad
+B=\max_{x,y,z}\min_j B_{xj}B_{yj}B_{zj}.
+$$
+
+The matrix entry is the second moment of the single-sign likelihood ratio for label $i$ relative to label $j$. Let $G_X$ be the transcript law for a fixed triple $X=(x,y,z)$ with $r$ readings per time. The independent mark clock includes the component starting at $j$ with no jumps on either leg, so its observed law satisfies $P_r\ge e^{-2m}G_{(j,j,j)}/3$ cell by cell for each $j$. Taking a minimizing $j$ and using conditional independence gives $\sum G_X^2/P_r\le3e^{2m}B^r$. Combine these laws with coefficients $\alpha U_X$. The triangle inequality for the weighted square norm and $\sum|U_X|=4/3$ give $\chi^2(Q_r\Vert P_r)\le3e^{2m}(4\alpha/3)^2B^r$.
+
+`CERT` Evaluating all $27$ label triples against every constant candidate gives $1.422567<B<1.422568$. With both testing errors at most $1/4$, total variation between the independent product laws is at least $1/2$. Combining the single-record divergence bound, $\alpha=m^2e^{-2m}/3$ and the record budget gives the necessary depth $r\ge[2/\log B]\log(1/m)-O(1)$ with $5.6743<2/\log B<5.6744$. This coefficient bounds the required depth from below for the specified unit-gain protocol. The classification protocol above gives a separate sufficient depth.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
