@@ -826,3 +826,14 @@ P_0=\tfrac12\sum_{\gamma>0}p_\gamma^2
 $$
 
 The last step uses only $\lambda_1<0.024$ and $\gamma_1<14.2$, giving the first pair total probability $p_{\gamma_1}>1/5$. Retaining the same label and sign on both half-steps gives total angle $\Theta$, whose zero-angle probability is zero. Thus the two total-phase laws have total variation distance at least $P_0$. An instrument with finite angular resolution can compare frequencies in $[-h,h]$. As $h\downarrow0$ the difference between the two ideal window probabilities tends to $P_0$. Assigning that difference to a particular finite width requires controlling the weight of the high zeros inside the window.
+
+`ARGUED` Can one common phase offset on the second Cayley increment make it orthogonal to the first at every zero? For a positive ordinate write $\theta_\gamma=2\arctan(1/(2\gamma))$. With offset $\beta$ the normalized real overlap seen by label $\gamma$ is $\cos(\theta_\gamma+\beta)$. Let $\theta_1$ be the Cayley angle of the first positive ordinate. All positive angles lie in $(0,\theta_1]$ and accumulate at zero, so
+
+$$
+\inf_\beta\sup_{\gamma>0}|\cos(\theta_\gamma+\beta)|
+=\sin(\theta_1/2)=\frac{1}{\sqrt{1+4\gamma_1^2}}.
+$$
+
+On the angle circle modulo $\pi$, the set where the absolute cosine is at most $b$ is an interval of total width $2\arcsin b$. Containing the first and limiting angles, separated by $\theta_1<\pi/2$, gives the lower bound. Centering the interval with $\beta=\pi/2-\theta_1/2$ attains it. The residual is about $0.03535$. If the first zero alone is used to set its overlap to zero, the second zero gives score $(1+\cos(\theta_2+\beta))/2$ of about $0.51158$, whereas the single-label right-angle score is $1/2$.
+
+`CERT` Native gates give a signed control for the experiment. Addresses $(1,330)$ in order implement $q\mapsto qi$ and $(91,30030)$ implement $q\mapsto-qi$. At $q=j$ the routes end at $-k$ and $k$. They have the same standard Hopf direction and a sign-sensitive spinor comparison distinguishes them. To reproduce the same oriented quarter turn on every zero increment one can use the label-dependent offset $\pi/2-\theta_\gamma$. Putting the spectral labels and the native spinor experiment on a common phase reference is an additional physical calibration.
