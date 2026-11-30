@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "500a0cc7d876f109459fd7405328dacec8d55d99",
-  "pinned_at": "2026-11-30T10:22:41Z",
+  "commit": "d70dc5b9fd7d224ebfee30caccf650aeb847790e",
+  "pinned_at": "2026-11-30T13:41:59Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14304,6 +14304,19 @@
       "line": 42,
       "signature": "theorem zeckendorf_real_thread_injective : Function.Injective zeckendorfRealThread"
     },
+    "D5/S3/Observer/Hilbert/NymanAllBasePhase.power_synthesis_sharp_at_pi_all_bases": {
+      "module": "D5/S3/Observer/Hilbert/NymanAllBasePhase",
+      "name": "D5.S3.Observer.Hilbert.NymanAllBasePhase.power_synthesis_sharp_at_pi_all_bases",
+      "kind": "theorem",
+      "statement_id": "sha256:27e66c47e02bd1d4de10a9bfcd857e51f507a01311eb9680fc114c20bd05d6aa",
+      "line": 450,
+      "signature": "theorem power_synthesis_sharp_at_pi_all_bases (p : ℕ) (hp : 2 ≤ p) : (∀ θ ∈ Icc (0 : ℝ) (2 * π), θ ≠ π → symbol p π < symbol p θ) ∧ IsGreatest {m : ℝ | ∀ N (c : EuclideanSpace ℂ (Fin N)), SupportsPower p N c → m * (∑ i : Fin N, ‖c i‖ ^ 2 / ((i.val + 1 : ℕ) : ℝ)) ≤ ‖D5.S3.Observer.Hilbert.NymanBeurlingFiniteGramDistance.synthesis N c‖ ^ 2} (symbol p π)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Observer/Hilbert/NymanAnchorTailPhase.actual_anchor_tail_bound": {
       "module": "D5/S3/Observer/Hilbert/NymanAnchorTailPhase",
       "name": "D5.S3.Observer.Hilbert.NymanAnchorTailPhase.actual_anchor_tail_bound",
@@ -14321,8 +14334,8 @@
       "module": "D5/S3/Observer/Hilbert/NymanAutocorrelationEnclosure",
       "name": "D5.S3.Observer.Hilbert.NymanAutocorrelationEnclosure.autocorrelation_integer_enclosure",
       "kind": "theorem",
-      "statement_id": "sha256:f4034f407f123f55dc2570976efa23661d6aec06eab201978cf9a983d5aa8f11",
-      "line": 474,
+      "statement_id": "sha256:841b9a4f2674d81f27c8f9497b3aaa99686bedc6665745f4639582159380a33a",
+      "line": 477,
       "signature": "theorem autocorrelation_integer_enclosure (q : ℕ) (hq : 1 ≤ q) : let C"
     },
     "D5/S3/Observer/Hilbert/NymanBeurlingFiniteGramDistance.nyman_beurling_finite_gram_distance": {
@@ -14398,14 +14411,6 @@
       "statement_id": "sha256:40d40488f964988a357e9baaff50e0cc4beb1238e8b0d94e5e3d84ff4107d1de",
       "line": 377,
       "signature": "theorem power_synthesis_lower {N p : ℕ} (hp : 2 ≤ p) (c : EuclideanSpace ℂ (Fin N)) (support : ∀ i, c i ≠ 0 → ∃ a : ℕ, i.val + 1 = p ^ a) : (1 / 182 : ℝ) * (∑ i : Fin N, ‖c i‖ ^ 2 / ((i.val + 1 : ℕ) : ℝ)) ≤ ‖synthesis N c‖ ^ 2"
-    },
-    "D5/S3/Observer/Hilbert/NymanPowerPhase.power_synthesis_sharp_at_pi": {
-      "module": "D5/S3/Observer/Hilbert/NymanPowerPhase",
-      "name": "D5.S3.Observer.Hilbert.NymanPowerPhase.power_synthesis_sharp_at_pi",
-      "kind": "theorem",
-      "statement_id": "sha256:33468ff88cd9e07e841c545256a09c7b967db9b1434d5de9c9dfd9b4a6943c0f",
-      "line": 377,
-      "signature": "theorem power_synthesis_sharp_at_pi (p : ℕ) (hp : 289 ≤ p) : (∀ θ ∈ Icc (0 : ℝ) (2 * Real.pi), θ ≠ Real.pi → symbol p Real.pi < symbol p θ) ∧ IsGreatest {m : ℝ | ∀ N (c : EuclideanSpace ℂ (Fin N)), SupportsPower p N c → m * (∑ i : Fin N, ‖c i‖ ^ 2 / ((i.val + 1 : ℕ) : ℝ)) ≤ ‖synthesis N c‖ ^ 2} (symbol p Real.pi)"
     },
     "D5/S3/Observer/Hilbert/NymanPowerSymbol.power_synthesis_sharp": {
       "module": "D5/S3/Observer/Hilbert/NymanPowerSymbol",
