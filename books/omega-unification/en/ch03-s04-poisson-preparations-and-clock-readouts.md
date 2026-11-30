@@ -296,6 +296,16 @@ This follows by expanding $\log(h/s^2)$ using the given $\eta$. The pairwise tim
 
 `CERT` Take $(x,y)=(377,144)$ and $K=1$. For each adjacent pair the direct clock minus the leg sum lies between $-4.498\times10^{-22}$ and $-4.496\times10^{-22}$. Over the four legs the corresponding difference lies between $-0.000018421$ and $-0.000018420$. On this same integer preparation the shared signed-ordinate clock gives a mean sine between $-0.2037454610$ and $-0.2037454598$ for the four-leg difference, conditional on classical RH and the four-center Poisson law. The first two quantities use only the native gate arithmetic and the specified logarithmic clock.
 
+What memory lets a route clock retain the elapsed reading after the spinor returns? Follow the four native gates by their inverses in reverse order, with addresses $1,462,2145,1$. The resulting eight instructions restore every input. On the equal-leg preparation each repetition accumulates $\tau=-8K\log s>0$ for $K>0$. For any sequence with positive leg overlaps, one positive register $u$ initialized to one and updated by $u\gets u\,s_k$ stores the cumulative reading $-K\log u$. The directed reading between recorded cuts $i\le j$ is $-K\log(u_j/u_i)$. This construction requires a register capable of retaining the accumulated value.
+
+`ARGUED` A deterministic device with a finite set of internal states, no external clock and the same update on each complete loop has an exact memory cost. Require absolute error at most $\epsilon\ge0$ at every loop boundary from $0$ through $N$. Each state reports one real reading. The minimum number of states is
+
+$$
+\max\{1,N+1-\lfloor 2\epsilon/\tau\rfloor\}.
+$$
+
+If the device has $M\le N$ states, its first repetition occurs at some $j=p+d\le M$, after which its states repeat with period $d$. The state at $p$ recurs at $p+d\lfloor(N-p)/d\rfloor$. These visits differ by at least $N-M+1$ loops, so their true times must fit in an interval of width $2\epsilon$. For attainment, count loops exactly until only $\min(N,\lfloor2\epsilon/\tau\rfloor)$ loops remain. Keep the final state fixed and report the midpoint of the remaining time interval. Thus exact global timing on unbounded repetitions requires arbitrarily many distinguishable states, even though every repetition restores the same spinor and gate action.
+
 `MODEL` Can the full parallel transport around a triangle certify that its corner is right? Fix two acute leg angles $a,b$ in an oriented great two-sphere of the unit spinor sphere. Use round Levi-Civita transport along each leg and return by the direct short arc. Write $Z$ for the cosine of the interior angle, $\Phi$ for the spherical area and $k=\tan(a/2)\tan(b/2)$. For a positive orientation and a nondegenerate turn the tangent plane rotates by $\Phi$ and the normal to the two-sphere is fixed. The spherical triangle formula gives
 
 $$
