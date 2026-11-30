@@ -87,6 +87,14 @@ $$
 $$
 Choosing $b\sim\pi\delta/(4\log t)$ puts the two growing terms in opposition at the target lag. At $xt^2$ lags earlier their combined signal is at most $O(xe^{-\delta x/2})+o(1)$, so a sufficiently early prefix can all be repaired within budget. Conversely, searching two short windows separated by order $t^2$ yields a carrier peak that retains at least order $1/\log t$ of the growing amplitude. If $b$ has a fixed positive lower bound, the retained fraction is bounded below by a positive constant, and the additional $\log\log t$ term drops out. [Uniform two-quartet bounds and numerical checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7276761775)
 
+For equally spaced heights, encode the multiplicities by a fixed nonzero polynomial $P(z)=\sum_j c_jz^j$, with $c_j$ quartets at height $t+jb$. **Hand derivation.** With the same displacement, error budget and background mass bound, allow $0\le b\le B$ for fixed $B>0$. The worst-case first unrepairable lag is
+$$
+\frac{t^2}{\delta}\left(4\log t+m\log\log t\right)+O(t^2),
+$$
+where $m$ is the largest multiplicity of a root of $P$ on the unit circle. Set $m=0$ if there are no such roots. The remainder is uniform in the allowed spacings and backgrounds.
+
+Let $\Delta$ be the change in the phase of the outer Cayley factor from height $t$ to $t+b$. At the critical scale the growing contribution has a complex amplitude with factor $P(e^{in\Delta})$. For $m>0$, tuning $b$ to hit a root of multiplicity $m$ at the target lag brings the residual within budget throughout a sufficiently early prefix. For $m=0$, boundedness of $P$ on the unit circle suffices for the prefix. If the zero-lag mass must be preserved exactly, replace the cluster by uniform circle measure of the same mass. For the upper bound, very small phase steps keep the amplitude near $P(1)>0$. For the other spacings, one of two short windows separated by order $t^2$ yields a carrier peak away from all the roots and retains at least order $(\log t)^{-m}$ of the amplitude. Thus $1+z+z^2$ has the same single $\log\log t$ term as the two-quartet example, while $(1+z+z^2)^2$ has twice that term. These off-line clusters quantify the cost of finite-lag detection. The positive circle measure and uniform tail bound for the actual spectrum still use classical RH. [Proof of the root-multiplicity formula, prefix repair and uniform upper bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7277184702)
+
 The Euclidean chord on a fixed section measures the sensitivity of this readout. Write $D(t)=t^2+1/4$. Putting the two reciprocal terms in the difference of the phases over a common denominator gives
 
 $$
