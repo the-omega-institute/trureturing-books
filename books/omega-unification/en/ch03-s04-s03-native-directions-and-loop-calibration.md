@@ -404,6 +404,27 @@ Flat transport places the reading at $t=\omega$, whose Fourier window contains n
 
 On accepted records use the real statistic $T=(\cos(t\Gamma)-\sqrt3\sin(t\Gamma))/2$, bounded in magnitude by one. The existing certificate gives $|\mathbb E T|<1.09\cdot10^{-8}$ in the flat case and $\mathbb E T\geq(0.01069+\sqrt3\cdot0.01853)/2$ in the round case. The gap exceeds $0.02139$. Thresholding at the midpoint of the conservative bounds, Hoeffding's inequality gives $\lceil8\log(1/\alpha)/0.02139^2\rceil$ independent accepted readings as sufficient to make the error under either candidate at most $\alpha$. The raw preparation count needed to collect these accepted samples is random, with expectation equal to the accepted count divided by the acceptance probability of about $3.853\cdot10^{-11}$. The sample bound is independent of arc length, with the cost appearing in the required gain and the acceptance rate.
 
+### What phase resolution survives as the arc shrinks? {#ou-native-frame-phase-gram}
+
+`ARGUED` Use the transport angle of this rational right triangle with fixed gain $g>0$ and the centered symmetric signed zero spectrum. Record $m\geq2$ phases $e^{ijt\Gamma}$ of the same ordinate $\Gamma$, where $0\leq j<m$ and $t=g\Phi$. Their Gram matrix has entries $G_{jk}=F_\eta((j-k)t)$. Flat transport gives the all-ones matrix. For $t>0$ every zero has positive mass under the full-band law assuming classical RH, and the ordinate phases are dense on the circle. Every nonzero finite phase polynomial therefore has positive mean square, making $G$ positive definite.
+
+For fixed $m$, its smallest eigenvalue as $t\downarrow0$ satisfies
+
+$$
+\lambda_{\min}(G)\sim
+\frac{c_\eta\,t\log(1/t)}{1+\cos(\pi/m)} .
+$$
+
+Subtract $c_\eta t\log(1/t)$ times the distance matrix $D_{jk}=|j-k|$ from the all-ones matrix. The remaining error is $o(t\log(1/t))$. The constant vector has eigenvalue $m$ at zero lag, separated by a positive gap, so the first-order terms for the other eigenvalues come from compressing $-D$ to the zero-sum subspace. For $z$ in that subspace let $u_r=\sum_{j<r}z_j$ with $u_0=u_m=0$. Cutting between consecutive indices gives $-z^*Dz=2\sum_r|u_r|^2$, while $\|z\|^2=\sum_{r=1}^m|u_r-u_{r-1}|^2$. The largest eigenvalue of the discrete Dirichlet operator in the latter form is $2+2\cos(\pi/m)$, giving the stated coefficient.
+
+A bandwidth cutoff changes the scale of the weakest phase combination. Take $m=3$ and let $\mu_2,\mu_4$ be the even moments of a fixed symmetric finite-band law. The odd vector $(1,0,-1)$ has eigenvalue $1-F_B(2t)\sim2\mu_2t^2$. In the even subspace the two eigenvalues have product $1+F_B(2t)-2F_B(t)^2=2\operatorname{Var}(\cos(t\Gamma))$, and the larger tends to three. If at least two distinct absolute ordinates have positive mass, then
+
+$$
+\lambda_{\min}(G_B)\sim \frac{\mu_4-\mu_2^2}{6}\,t^4 .
+$$
+
+For a single absolute ordinate the three-phase Gram matrix is singular at every lag. For round transport, $t=2g\arctan(n^{-2})$; the three-channel minimum eigenvalue has order $\Theta(n^{-2}\log n)$ for the full spectrum and $\Theta(n^{-8})$ for the nondegenerate fixed band above. These comparisons concern the specified readings and assume an instrument with fixed gain and coherent phase records.
+
 ### Does origin-free ternary comparison determine the fourth corner? {#ou-native-ternary-rectangle}
 
 `ARGUED` In the quaternion representation of AXIOM-Ω in §39.1 of *Quantum Geometry*, the ternary operation is $[X,Y,Z]=X\bar YZ$ and the reading is $\kappa_\Omega(X,Y)=(1+\langle X,Y\rangle)/2$. Label the rectangle $Q=q_\pm,A=C_iQ,B=C_jQ,C=C_kQ$. Reflecting the $k$ coordinate carries all four vertices for one input to their counterparts for the other, so every pairwise reading agrees. Complete the three known vertices $A,Q,B$ in both orders and compare the predictions with the measured corner $C$. Then
