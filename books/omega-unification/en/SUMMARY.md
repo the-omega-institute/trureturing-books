@@ -9,6 +9,7 @@
 - [Chapter 3 The Riemann Zero Spectrum: Fejér Collisions, Landau Contours, and Candidate Zero Windows](ch03-riemann-zeros-fejer-and-landau.md)
   - [3.2.1 Zero Real-Part Weights and Phase Cancellation](ch03-s02-real-part-weights-and-phase-cancellation.md)
   - [3.4.1.1 Poisson Preparations and Clock Readouts](ch03-s04-poisson-preparations-and-clock-readouts.md)
+    - [3.4.1.1.1 Endpoints and Hopf Observations of Isotropic Arc Pairs](ch03-s04-s01-isotropic-arc-pair-observations.md)
 
 # Volume II Question 1: Gauge Crossing, Kinetic Traces, and Higgs Portals
 
