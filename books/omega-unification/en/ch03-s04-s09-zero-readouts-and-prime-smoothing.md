@@ -307,6 +307,27 @@ Center one increment and scale it by $\gamma$ to get $U$, so $\mathbb E\cos U=\m
 
 The Lipschitz bound for cosine gives $|\cos(ar)|\le r\,\mathbb E||U|-a|\le r\sqrt{\mathbb E(|U|-a)^2}$. Substitute this into $\gamma^2 V/n-a^2=\mathbb E h(U)$ to obtain the result. At the first two positive zero ordinates, interval evaluation from their indices gives a single-frequency lower bound of about $0.01234994$ and a two-frequency lower bound above $0.01264672$, improving the necessary variance by over $2.40\%$ relative to the single-frequency bound. The extra term vanishes exactly at odd integer ratios $r$, where the symmetric two-point law attaining the single-frequency bound also nulls the second frequency.
 
+### Which increments minimize variance at the first two positive zero ordinates? {#ou-two-ordinate-null-optimum}
+
+`ARGUED` At the first two positive zero ordinates $\gamma,\lambda$, one can determine the minimum variance. Set $r=\lambda/\gamma$, $s=2\pi/(1+r)$ and $C=s^2/(1-\cos s)$. In the independent, identically distributed subdivision model above, the least per-increment variance compatible with both nulls is
+
+$$
+\min\frac Vn=\frac{C}{\gamma^2}=0.0175834007574\ldots .
+$$
+
+This is about $42.37635\%$ above the minimum for a null at $\gamma$ alone. Up to translation, the minimizing increment has three possible displacements. Its total probability away from zero is $w=1/(1-\cos s)$, placing mass $w/2$ at each of $\pm s/\gamma$, with the remaining mass at zero. Since $rs=2\pi-s$, the cosines at the two frequencies agree on this support and both have weighted mean zero.
+
+`ARGUED` For the centered, scaled displacement $u$, form a single cost function by setting
+
+$$
+B=\frac{C-2s/\sin s}{1+r},\qquad A=C-B,\qquad
+D(u)=u^2-A(1-\cos u)-B(1-\cos(ru)).
+$$
+
+Then $D(0)=D'(0)=D(s)=D'(s)=0$. Nonnegativity of $D$ on the real line would give $\mathbb E u^2\ge A+B=C$ under the two null conditions. The interval verification below also determines the equality support.
+
+`CERT` Evaluating with enclosures of the first two zeros gives $5<A<6$, $B<0$ and $9/4<s<11/4$. By evenness it suffices to check the nonnegative half-line. For $u\ge4$, one has $D(u)\ge u^2-2A>0$. Divide $[0,4]$ into $4096$ closed intervals of width $1/1024$ and evaluate the formulas on each whole interval using interval arithmetic. In $[0,1/2]$ and $[9/4,11/4]$, the second derivative $D''(u)=2-A\cos u-Br^2\cos(ru)$ has the uniform lower bound $0.49$. On the remaining intervals, $D(u)$ has the uniform lower bound $0.077$. Strict convexity on the two contact neighborhoods leaves $0,\pm s$ as the only zeros of $D$. Attainment forces the entire law onto these sites. Its mean and the null condition then fix the three probabilities above. [Zero data](https://www.lmfdb.org/zeros/zeta/)
+
 ## 3.4.1.1.9.6 Signed zero readings under frame rotation {#readout-calibration-ou-right-spectral-orientations}
 
 `MODEL` A controlled change in the orientation distribution recovers signed arithmetic information that a uniform right-corner scan erases. Use the reference connection and its real loop integral $J$ for the ordered right-angle comparison, retaining a rotation label $U=J/L$. Under uniform orientations $U$ is uniform on $[-1,1]$. Draw the complete RH Poisson ordinate independently of the frame and put $z=\lambda L>0$. With a tunable calibration $\lambda$ record the complex mean of $e^{izU\Gamma}$. In a second scan reweight the frame by $1+\eta U$ for fixed $0<|\eta|\leq1$, which is nonnegative and has uniform-frame mean one. Denote the uniform and tilted means by $G_0(z)$ and $G_\eta(z)$. Writing $F(t)=\mathbb E e^{it\Gamma}$ gives
