@@ -100,6 +100,28 @@ A half-integral midpoint makes the numerator odd. Thus an exact right angle with
 
 The two-to-one identities test each component separately. [Calibration and clocks for native gate paths](appendix-a-native-gate-calibration-and-clocks.md) uses words that mix the components to test the frame and compare elapsed times.
 
+## The projective gate quotient has no multiplicative signed lift {#ou-native-signed-extension}
+
+`ARGUED` Keep the signed group of $288$ native bilateral gate actions and its quotient of $144$ actions that agree in all future Hopf readings. The quotient map identifies exactly the overall signs of an action. It has no group-homomorphic section, even on the four-element subgroup exhibited below. Thus recovering a projective representative with every future Hopf experiment still leaves a sign that cannot be chosen coherently with multiplication.
+
+Write $u=(1+i+j+k)/2$ and $T(a,b)(q)=aq\bar b$. The native address $30030$ is $U=T(u,u)$, which fixes $1$ and cycles $i,j,k$. Hamilton multiplication gives $i\bar u=(1+i+j-k)/2$ and $j\bar u=(1-i+j+k)/2$. Therefore address $6$ is $L_i U^{-1}$ and address $15$ is $L_j U^{-1}$, where $L_i(q)=iq$ and $L_j(q)=jq$. In execution order the words $A=(30030,6)$ and $B=(30030,15)$ are exactly the signed left actions $L_i,L_j$. All prefix actions of these words are signed coordinate permutations. They meet the bilateral integer-prefix condition on every integer input.
+
+The projective classes $\pi(A),\pi(B)$ are distinct commuting involutions, since $A^2=B^2=-I$ and $AB=-BA$. They generate a Klein four subgroup. Its signed inverse image consists of
+
+$$
+\{\pm I,\pm L_i,\pm L_j,\pm L_k\}\simeq Q_8.
+$$
+
+A multiplicative section would send the order-two element $\pi(A)$ to an element squaring to $I$. Both of its lifts $\pm A$ square to $-I$. This rules out the section. Explicitly, index the four projective elements by $(a,b)\in\{0,1\}^2$ and take the signed representatives $S(a,b)=L_{i^a j^b}$. Their sign defect is
+
+$$
+S(a,b)S(a',b')=(-1)^{aa'+bb'+ba'}S(a\mathbin{\oplus}a',b\mathbin{\oplus}b').
+$$
+
+The first two terms record the squares of axial quaternions, and the third records their anticommutation. In particular every sign convention retains the square obstruction. Executing block $A$ before block $B$ sends $1$ to $-k$, while reversing the blocks sends it to $k$. The two words have the same address multiset and the same projective action. Their signed comparison to $k$, given by $(1+\langle q,k\rangle)/2$, is respectively $0$ and $1$. The exact signed distinction thus requires ordered lift information in addition to the commutative prime-register ledger and the all-continuation quotient.
+
+A shortest literal reversal already realizes this obstruction with three addresses. In execution order take $W=(6,30030,15)$ and $V=(15,30030,6)$. From the two axial factorizations, $V$ is address $10$ and $W$ is its negative. All prefixes act by signed coordinate permutations. No two-letter reversal can give opposite signed operators: equality of bilateral actions up to sign would force one pair of octant units $u=(1+s)/2$, $v=(1+t)/2$ to anticommute. For imaginary sign triples $s,t$, $2(uv+vu)=1-s\cdot t+s+t$. A vanished imaginary part forces $t=-s$, for which the scalar part is $4$. Zero- and one-letter reversals are identical. Thus three letters are minimal. With any nonzero common input, use the normalized output of address $10$ as the signed reference $r$. The two scores are $0,1$. If the reference may have Euclidean chord error at most $e\in[0,\sqrt2]$ and the additive score error is at most $\eta$, their closed possible score intervals are disjoint exactly for $2\eta+e^2/2<1$, by $r\cdot r'=1-\lVert r-r'\rVert^2/2$.
+
 ## Coincidence at one initial state {#sec-ou-gate-coincidences}
 
 **Can a single initial state identify the direct gate?** `CERT` Fix native gates $F,G,H$ and follow the path from $q$ through $Fq$ to $GFq$. If only $Hq=GFq$ is required, a distinct map $H\ne GF$ can reach the same full spinor. Among the $64^3$ ordered triples, the real dimension of $\ker(GF-H)$ is $0,2,4$ in $173952,87552,640$ cases, respectively. The coincidences in the middle class lie on a great circle. Require nondegenerate legs of equal length that meet at a right angle. On those circles the cosine of their common angular length $a$ can then take only $0,1/2$ or the two real roots of the following equation. All four values occur.
