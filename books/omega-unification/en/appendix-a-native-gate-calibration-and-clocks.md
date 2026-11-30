@@ -160,6 +160,21 @@ Evaluating the $64$ recalibrated gates at $q$ gives only the signed overlaps $1,
 
 For example, take $\delta=0.01$, $T_{\rm imp}=0.3K$ and $T_{\rm ref}=2K$. The word $(154,1,154)$ is admissible for every such preparation. Its implemented step chords are at most $2\delta$, so its total implemented time is at most $-3K\log(1-2\delta^2)<0.00061K$. Its reference overlaps are at least $5/6-2\delta,2/3-2\delta,1/2-2\delta$, respectively, and its reference time is below $2K$. This word gives endpoint discrepancy at least $0.98$, while every word satisfying both budgets gives discrepancy at most $1.02$.
 
+### Relative composition error between subdivision scales {#ou-clock-relative-subdivision}
+
+`ARGUED` Use the logarithmic angle coordinate $x=-\log\cos a$, which adds across the two legs of a spherical right triangle. Let $f(0)=0$ and suppose the tolerated defect satisfies $|f(x+y)-f(x)-f(y)|\le\varepsilon(x+y)$ for $x+y\le L$. For a positive integer $n$, put $k=\lfloor\log_2 n\rfloor$. The sharp bound on the difference of calibrated slopes is
+
+$$
+\left|\frac{f(L)}L-\frac{f(L/n)}{L/n}\right|
+\le\varepsilon\left(k+2-\frac{2^{k+1}}n\right).
+$$
+
+Combine the $n$ subarcs of coordinate $L/n$ by a binary tree. Each merger costs at most $\varepsilon$ times the total coordinate below that node. The total is bounded by $\varepsilon L$ times the mean leaf depth. Starting with $2^k$ leaves at depth $k$ and expanding $n-2^k$ of them gives $2^{k+1}-n$ leaves at depth $k$ and the others at depth $k+1$, yielding the displayed bound.
+
+For sharpness write $d=L/n$ and $f(x)=\varepsilon dG(x/d)$. Take $G=0$ on $[0,1]$ and $G(z)=(j+2)z-2^{j+1}$ on $[2^j,2^{j+1}]$ for integers $j\ge0$. Convexity gives $0\le G(x+y)-G(x)-G(y)\le G(x+y)-2G((x+y)/2)$. The last expression is at most $x+y$, with equality whenever $x+y\ge2$. This gives an admissible continuous nondecreasing clock attaining the slope difference.
+
+For $\varepsilon>0$, the continuous increasing reading $f(x)=\varepsilon x\log_2(eL/x)$ for $0<x\le L$ has the same defect bound. Its defect divided by $\varepsilon(x+y)$ is the binary entropy of $x/(x+y)$, at most one. Its slope $f(x)/x$ grows unboundedly as $x$ tends to zero. [Subdivision bound and attaining readings](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291740351)
+
 ## Clock comparisons on closed routes
 
 `CERT` Can the words that stand still on one side test equal timing for a direct step and two orthogonal steps? Return to the exact preparation $q$ and the critical frame above. From any of the $17$ reachable reference states take two consecutive positive-overlap native steps $x\to y\to z$ of nonzero length, requiring the implemented state to stay at $q$. Let $h=x\cdot y,\ k=y\cdot z,\ g=x\cdot z$. At $y$ the unit tangents toward $x$ and $z$ make an angle $\phi$ satisfying

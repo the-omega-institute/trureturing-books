@@ -160,6 +160,21 @@ $$
 
 例如，取 $\delta=0.01$、$T_{\rm imp}=0.3K$、$T_{\rm ref}=2K$。门词 $(154,1,154)$ 对每个这样的制备都可执行。实际侧每步的移动弦长至多 $2\delta$，所以总钟时至多为 $-3K\log(1-2\delta^2)<0.00061K$。参考侧三个重叠分别至少为 $5/6-2\delta,2/3-2\delta,1/2-2\delta$，总钟时小于 $2K$。这个词的末态差至少为 $0.98$，而所有符合两侧期限的词都至多为 $1.02$。
 
+### 相对拼接误差下的细分标定 {#ou-clock-relative-subdivision}
+
+`ARGUED` 取对数角坐标 $x=-\log\cos a$，球面直角三角形的两条腿在该坐标上相加。设 $f(0)=0$，且 $x+y\le L$ 时有 $|f(x+y)-f(x)-f(y)|\le\varepsilon(x+y)$。对正整数 $n$ 令 $k=\lfloor\log_2 n\rfloor$。两个尺度的标定斜率之差有如下锐界。
+
+$$
+\left|\frac{f(L)}L-\frac{f(L/n)}{L/n}\right|
+\le\varepsilon\left(k+2-\frac{2^{k+1}}n\right).
+$$
+
+用二叉树拼接 $n$ 段坐标为 $L/n$ 的子弧。每次拼接的误差至多为该节点下的总坐标乘 $\varepsilon$。所以总误差至多为 $\varepsilon L$ 乘以叶深均值。先取深度 $k$ 的 $2^k$ 个叶，再展开其中 $n-2^k$ 个，则深度 $k$ 的叶有 $2^{k+1}-n$ 个，其余在深度 $k+1$。由此得到上界。
+
+取等时，令 $d=L/n$、$f(x)=\varepsilon dG(x/d)$。取 $G=0$ 于 $[0,1]$，并对整数 $j\ge0$ 在 $[2^j,2^{j+1}]$ 上取 $G(z)=(j+2)z-2^{j+1}$。凸性给出 $0\le G(x+y)-G(x)-G(y)\le G(x+y)-2G((x+y)/2)$。右端至多为 $x+y$，且 $x+y\ge2$ 时取等。这样便构造出满足误差界且达到斜率差上界的连续非降时钟。
+
+对 $\varepsilon>0$，在 $0<x\le L$ 上取连续递增读数 $f(x)=\varepsilon x\log_2(eL/x)$，并令 $f(0)=0$，也满足同一误差界。其缺陷除以 $\varepsilon(x+y)$ 就是 $x/(x+y)$ 的二元熵，至多为一。当 $x$ 趋于零，斜率 $f(x)/x$ 无界增长。 [细分锐界与取等读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291740351)
+
 ## 闭合路径的时钟比较
 
 `CERT` 这些在一侧停驻的门词能否检验一次直达与两段正交拼接的等时性？回到精确制备 $q$ 与上述临界标架。对参考侧可达的 $17$ 个状态，取连续两次正重叠、非零长度的原生步 $x\to y\to z$，要求实际侧仍停在 $q$。令 $h=x\cdot y,\ k=y\cdot z,\ g=x\cdot z$。在 $y$ 处，向 $x$ 和 $z$ 的两根单位切向量的夹角 $\phi$ 满足
