@@ -208,6 +208,20 @@ At $\delta=0$ the second term is zero. For a small degree budget use $W_1\le R$.
 
 For any $d$ preassigned distinct positive rational squared scales, put $d+3$ equally spaced $u_j$ in $[A,2A]\subset[0,R]$. The partial-fraction construction gives two integer-multiplicity spectra that agree at all observations. After dividing by their common reciprocal-square mass, every transport between the two supports moves through at least one grid spacing $A/(d+2)$. Together with the logarithmic noise lower bound over all widths, this gives the sharp order for fixed sampling designs. [Finite-sampling derivation and review](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293443137)
 
+**Sharp exponents with a fixed support bound.** Suppose two probability spectra are supported on a fixed $[A,R]\subset(0,\infty)$, each with at most $m\ge2$ positive ordinates and the same count invariant $\int u^{-1}\,d\nu$. Let $\delta$ be the maximum reading difference at $d=2m-2$ distinct positive squared scales. For sufficiently small differences and within-spectrum separation $\sigma$, the worst possible $W_1$ error has order
+
+$$
+\min\{\delta^{1/(2m-1)},\,\delta\sigma^{-(2m-2)}\}.
+$$
+
+The $q\le2m$ active nodes give a common denominator $Q(x)=\prod_j(1+xu_j)$. The equal count bounds the numerator degree by $q-2$, and equal mass supplies its value at zero. Interpolating with that value and the $d$ fixed readings bounds all numerator coefficients by $O(\delta)$. Since $Q(0)=1$ and all $u_j\le R$, the first $2m$ Taylor coefficients of the reading difference are also $O(\delta)$. These give the moment errors from degrees zero through $2m-1$.
+
+Smooth each 1-Lipschitz test function at scale $\eta$ by convolution. The error is $O(\eta)$ and its $j$th derivative is $O_j(\eta^{1-j})$. Newton interpolation at the active nodes and the divided-difference mean value theorem bound the resulting polynomial's monomial coefficient sum by $O(\eta^{-(q-2)})$. Hence $W_1\le C[\eta+\delta\eta^{-(2m-2)}]$. Take $\eta=\delta^{1/(2m-1)}$. With separation, at least two of any three active nodes have the same sign of the mass difference, so the span is at least $\sigma$. First divided differences are bounded by one, and each higher order in the recurrence costs at most $2/\sigma$. Interpolating the original test function gives $W_1\le C\delta\sigma^{-(2m-2)}$ even with arbitrarily small positive weights.
+
+For $n=2m-1$, put the binomial parity spectra at $u_j=U+(j-n/2)h$. Both have raw count $2^{n-1}$ and reciprocal-square mass $2^{n-1}U$. The finite difference formula gives $\Theta(h^n)$ at each fixed positive scale, and the cumulative mass formula gives $W_1=h$. This family attains the collision exponent.
+
+For joint control, put interleaved pairs $U+jS$ and $U+jS+\tau$ inside $[A,R]$ for $0\le j<m$. Choose $S$ of order $\max(\sigma,\delta^{1/n})$ with $S\ge\sigma$, and let $\tau$ be a sufficiently small constant times $\delta S^{-(n-1)}$. Use the partial fractions with numerator $x\prod_{i=1}^{d-1}(x-x_i)$. Each coefficient denominator contains one difference of order $\tau$ and all other differences are of order $S$. After normalization the last reading differs by $O(\tau S^{n-1})$ and the first $d-1$ readings agree. Every transport across the two supports moves at least $\tau$, giving the matching lower bound. Rational nodes and rational squared scales allow the weights to be cleared to integer multiplicities, with common count and mass within each pair. These error bounds are manual derivations. [Finite-spectrum stability and review](https://github.com/the-omega-institute/trureturing-books/issues/4698#issuecomment-7293706305)
+
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="Zero-Tail Balancing and Preservation of the First-Li Rate (Manual derivation)"}
 The upper tail can be removed exactly, but convergence to zero and a sharp rate require separate checks. Use the notation of [@prop-ch34-nyman-beurling-frozen-facts]. For $N\ge1$ and real coefficients $c=(c_1,\ldots,c_N)$, put
 
