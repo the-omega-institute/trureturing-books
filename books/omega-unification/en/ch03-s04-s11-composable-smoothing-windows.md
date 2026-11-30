@@ -614,4 +614,15 @@ $$
 
 The fused gate has address $1365$. It accepts this input, while sequential execution encounters half-integers at an intermediate step. For the enumeration, form $2M$ for each prefix matrix $M$ and check entrywise that its entries are either all even or all odd. The first case preserves integrality on the whole integer lattice. The second requires the four initial coordinates to have even sum. The sequential domain is the intersection of these prefix conditions. Comparing that intersection with the domain of the final matrix reproduces the counts. Equal endpoint matrices agree on every real input. Extending this equivalence to intermediate readings requires specifying which states the observer admits.
 
+`ARGUED` Can durations agree exactly when a two-gate route has integral endpoints and a pivot with four strictly half-integral coordinates? Let $x,y,z$ be the start, pivot and endpoint and let $N$ be their common integer squared norm. Require both legs and the direct arc to be positive and acute and use the logarithmic clock at unit scale. Write $m=\|x-y\|^2,n=\|y-z\|^2,d=\|x-z\|^2$ for the squared chords. The first two are odd since each summand has the form $(j+1/2)^2=j(j+1)+1/4$. The last is positive and even because $x,z$ are integral with equal norm. The sum of leg durations minus the direct duration is $\delta=\log(Q/P)$ with
+
+$$
+P=(2N-m)(2N-n),\qquad Q=2N(2N-d),\qquad
+|\delta|\ge-\log\!\left(1-\frac1{(2N-1)^2}\right).
+$$
+
+Put $D=(2N-1)^2$. The denominator $P\le D$ is positive and odd, while $Q$ is positive and even. For $Q<P$ we have $Q/P\le1-1/D$. For $Q>P$ we must have $P<D$, since $P=D$ would give $m=n=1$ and $d\ge2$ would imply $Q\le D-1$. It follows that $Q/P\ge1+1/(D-1)$ when $Q>P$, giving the same lower bound.
+
+`CERT` Addresses $165,3$ send $x=(j+1,j,0,0)$ through $y=(j+1/2,j+1/2,1/2,1/2)$ to $z=(j,j+1,0,0)$. For every integer $j\ge1$, $N=2j^2+2j+1$ and $(m,n,d)=(1,1,2)$, so $\delta=\log(1-1/(2N-1)^2)$ attains the bound. The unit tangent directions from the pivot to the two endpoints have inner product $-1/(4N-1)$, by the spherical cosine law with leg cosine $1-1/(2N)$ and direct cosine $1-1/N$. These shrinking arcs thus approach an actual right junction. At a fixed prime and isolating window, the symmetric resonance contrast on this family satisfies $E_{t_0}\sim[H']_{t_0}/(4N^2)$. This calculation connects the intermediate integrality test, the timing error and the prime reading on explicit inputs.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
