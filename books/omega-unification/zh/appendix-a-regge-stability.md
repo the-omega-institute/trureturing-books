@@ -46,6 +46,25 @@ $$
 
    原作用量在移位极点上的振幅保留其规范补差异。对 $g_*$ 处仅含度规的补全，完整三次微分同胚 Ward 恒等式通过领先零锥上的 Killing 助推强制四阶 TT 极点移位为零。精确保叶项 $-\gamma_0 N\sqrt{\det\gamma}\,\mathcal R_{ij}\mathcal R^{ij}/2$ 给出截至四导数的色散 $\Omega^2=q^2+\gamma_0q^4$。在给定的守恒等模 TT 散射点及所述度规归一化下，de Donder、坐标轴向与倾斜规范补给出同一四阶系数 $7\gamma_0$。空间动量模不等时，lapse 缩并可以非零。 [#3503](https://github.com/the-omega-institute/trureturing-books/issues/3503#issuecomment-7254540556)
 
+在有限平直欧氏 Regge 格上，取对角时间 $n=y_1-y_2$，时间周期 $N$ 为无扭偶周期，逐层固定空间平均为零，反射 $\theta$ 交换轴 1、2。记 $h$ 为实平方边长扰动，$v$ 为物理商删去的列，$G_{m,j}=(z^{s_m}-1)(s_m)_j$ 为顶点位移矩阵，其中 $s_m$ 是掩码 $m$ 的边步。设物理商上的自由高斯律 $\nu_0$ 在闭半圆 $0\le n\le N/2$ 的代数 $\mathcal A_+$ 上满足反射正性。该代数由允许读数的有界可测函数构成，允许读数的行同时消去 $G$ 和 $v$。
+
+对不交掩码 $a,b$，记 $U=z^{s_a}$、$W=z^{s_b}$，以 $u_m$ 取第 $m$ 个边坐标。构造
+
+$$
+K_{a,b}=(U-1)(W-1)u_{a+b}-(UW-1)\bigl[(W-1)u_a+(U-1)u_b\bigr].
+$$
+
+代入 $G$ 后，公因子为 $(U-1)(W-1)(UW-1)$，余下的向量为 $s_{a+b}-s_a-s_b=0$。取 $K_1=K_{8,4}$、$K_2=K_{11,4}$，其中 $s_4=e_3$、$s_8=e_4$、$s_{11}=e_1+e_2+e_4$。若 $c_i=K_i v$ 都是由 $e_1+e_2,e_3,e_4$ 的空间平移生成的实有限卷积，则 $R=c_1K_2-c_2K_1$ 满足 $RG=0$、$Rv=c_1c_2-c_2c_1=0$。它的平移和边端点都留在同一层，因此 $Rh$ 是该层的实值允许读数。
+
+记 $V_n$ 为 $P((Rh)_y)$ 在第 $n$ 层的总和，其中 $P(t)=\lambda t^3/6+\mu t^4$，$\lambda\in\mathbb R$、$\mu>0$。反射固定 $R$ 所用的掩码与空间平移，并重新排列层和中的格点，故 $\theta V_n=V_{-n}$。令 $V=\sum_n V_n$、$V_+=\sum_{n=1}^{N/2-1}V_n+(V_0+V_{N/2})/2$，便有 $V=V_++\theta V_+$。由 $P$ 有下界，$0<Z=\mathbb E_0[e^{-V}]<\infty$，且 $e^{-V_+}$ 是 $\mathcal A_+$ 中的有界乘子。于是对每个 $F\in\mathcal A_+$，乘积 $M=e^{-V_+}F$ 仍在同一代数中，且
+
+$$
+\mathbb E_{\nu}[\overline{\theta F}F]=Z^{-1}\mathbb E_0[\overline{\theta M}M]\ge0,
+\qquad d\nu=Z^{-1}e^{-V}d\nu_0.
+$$
+
+由 $P''(0)=0$，作用量在所选平直背景处保留原二次核。要把此构造用于具体 Regge 物理商，须核验实际删除列给出的层内卷积与非零读数，以及自由律在这一对角时间代数上的反射正性。相互作用的张量谱权和无限体积极限仍待确定。
+
 在平直四维欧氏 Regge 格上，取背景度量 $g=I-\mathbf1\mathbf1^{\mathsf T}/5$、法向时间 $y_1-y_2$ 和二次核 $H=20K$，令源与平方边长线性耦合。取静态相位 $z=(1,1,e^{ik},1)$，其中 $0<|k|\ll1$，物理动量为 $p=kg^{-1/2}e_3$。记 $u_m$ 为掩码 $m$ 的单位边源，掩码 $1,2,4,8$ 对应四个坐标轴。取 $D=u_1+u_2-u_3/2$ 与 $L=5u_8/4$。所用边步 $s_m$ 的第三分量均为零，故 Ward 因子 $z^{s_m}-1$ 逐项为零。写 $\ell_m=g^{1/2}s_m$，两源在正交标架中的应力分别为 $(\ell_1-\ell_2)(\ell_1-\ell_2)^{\mathsf T}/2$ 和 $5\ell_8\ell_8^{\mathsf T}/4$。它们是沿正交方向的单位秩一投影，分别代表静止尘埃与横向压力。
 
 在包含时间方向的三维横截面 $p^\perp$ 上，裸核的领先二次型为 $|p|^2[h:h-(\operatorname{tr}h)^2]$。固定 Weyl 迹翻转给协方差增加 $2ww^*/(-w^*Hw)$，沿所取相位有 $Dw=Lw=2$，且 $-w^*Hw=24|p|^2+O(|p|^4)$。[四维单胞与静态交换复算](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-flat-cell.py)

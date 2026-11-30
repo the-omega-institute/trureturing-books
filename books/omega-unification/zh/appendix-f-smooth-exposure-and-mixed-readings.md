@@ -58,7 +58,22 @@ $$
 
 ## 真空与牛顿旋钮的取样布置 {#sec-ou-appf-mixed-reading-layout}
 
-**合用真空与牛顿读数（手工推导）。** 若总谱权和裸真空常数都未知，同一正标量谱的牛顿项也能提供一条独立约束。取平方质量 $z\in[0,Z]$，设参考谱为 $M_*\delta_s$，其中 $M_*>0$、$0<s<Z$。观察 $w_0=u<w_1<w_2=u+L$ 处的三个真空读数 $b+\int B(w_i,z)\,d\mu(z)$，再读取 $w_2$ 处的归一化牛顿项 $\int A(w_2,z)\,d\mu(z)$，其中 $A(w,z)=w^{-1}E_2(wz)$。对最小耦合实标量，这一读数等于该谱对 $K$ 的贡献乘 $12\pi$。这里 $b$ 不随截止变化，牛顿项已扣除已知背景。令 $h_i=w_i-w_{i-1}$，四项各允许绝对误差 $\varepsilon$。固定 $u,Z$、参考谱及其裸项。候选 $(\mu,b)$ 遍历 $[0,Z]$ 上的有限非零正 Borel 测度与实裸项，各项读数距相应参考读数均至多 $\varepsilon$。 [候选谱类与联合误差界](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7251597737) 沿 $L\downarrow0$，归一化正谱能一致恢复恰当 $\Delta=4\varepsilon/(h_1h_2)\to0$。在 $\Delta>0$ 且趋于零时，平方质量输运的最坏距离满足
+**只用三次真空读数辨认无质量层（手工推导，`ARGUED`）。** 沿用上节的无质量参考谱 $M_*\delta_0$ 和有界质量带 $[0,Z]$。固定外部 $M_P$，令 $w=M_P^2/Q^2$，取 $0<w_0<w_1<w_2$。只读 $Y(w_i)$，对照谱的总权和截止无关的裸项均可自由取值。每项允许绝对误差 $\varepsilon\ge0$。记 $J_i=B(w_i,\cdot)-B(w_{i+1},\cdot)$（$i=0,1$）、$T=J_0+J_1$、$p=T(Z)/T(0)$、$q=J_1(0)J_0/J_0(0)-J_1$。将谱归一为概率后，平方质量坐标中的最坏输运和它的饱和门槛为
+
+$$
+\begin{aligned}
+\sup W_1 &= Z\min\!\left\{1,\frac{\varepsilon}{p\varepsilon_{\rm sat}+(1-p)\varepsilon}\right\},\\
+\varepsilon_{\rm sat} &= \frac{M_*J_0(0)q(Z)}{2T(Z)}.
+\end{aligned}
+$$
+
+给定归一谱 $\nu$，令 $P_i=\int J_i\,d\nu$。取总权 $M_*T(0)/(P_0+P_1)$ 使首末误差相等，再用裸项使三个误差等幅交替。以 $(P_1,-P_0-P_1,P_0)$ 加权三个误差可以消去总权和裸项，证明最小误差恰为 $M_*J_0(0)\int q\,d\nu/(2\int T\,d\nu)$。由前后两窗的固有时顺序，$q(z)/z$ 等于 $J_1(0)$ 乘上 $\int_{t_0}^{t_1}e^{-zt}dt$ 的平均，其中 $t_i$ 按第 $i$ 窗的 $t^{-3}$ 权抽取。这一商在 $z>0$ 时严格递减。$T$ 是凸函数。因此，若 $\nu$ 的平均平方质量为 $Z\theta$，则 $\int q\,d\nu\ge\theta q(Z)$ 且 $\int T\,d\nu\le (1-\theta)T(0)+\theta T(Z)$，两端点谱同时取等。可行性条件为 $\int(q-2\varepsilon T/(M_*J_0(0)))\,d\nu\le0$，解出 $\theta$ 即得上式。三次精确读数也确定总权和裸项。只取前两次时，可用任一正质量单层配平首窗，再用裸项配平首读数。
+
+固定两端逆截止，$p$ 保持固定，故最大化 $\varepsilon_{\rm sat}$ 可把所有正预算下的最坏输运同时压低到最低。把门槛写成 $\tfrac{M_*}{2}(J_0(Z)/p-J_0(0))$，其关于 $w_1$ 的导数为 $\tfrac{M_*}{2}w_1^{-3}(e^{-Zw_1}/p-1)$。它先正后负，最优内点为 $w_\star=-\log(p)/Z$。当预算严格介于零和此处的饱和门槛之间，$w_\star$ 是唯一最优点。零误差下所有布置都精确恢复，预算达到或超过最大饱和门槛时所有布置的最坏输运都是 $Z$。$p$ 是全窗按 $t^{-3}$ 取权的 $e^{-Zt}$ 平均值。严格 Jensen 不等式使 $w_\star$ 小于该窗的加权平均固有时，后者也小于算术中点。例如 $w_0=0.8$、$w_2=1.6$、$M_*=1.7$、$Z=2.5$ 时，最优点约为 $1.01779$。预算 $\varepsilon=0.05$ 下，最坏输运约为 $2.33643$，算术中点给出 $2.41045$。
+
+若固定 $w_0=u>0$，令 $h=w_1-w_0$ 和 $k=w_2-w_1$ 都趋零，则 $p\to e^{-uZ}$，且 $\varepsilon_{\rm sat}/(hk)\to M_*Z/(4u^3)$，余项控制与间距之比无关。归一谱一致恢复恰需 $\varepsilon/(hk)\to0$。在此条件下对正预算，最坏输运的首项为 $4u^3e^{uZ}\varepsilon/(M_*hk)$，固定总跨度下这项由等距布置最小化。有限跨度的最优点左移量在短窗 $L=w_2-w_0$ 中为 $(1/(4u)+Z/24)L^2+O(L^3)$。 [有限跨度最优点及其小跨度展开](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7268967377)
+
+**合用真空与牛顿读数（手工推导）。** 若参考层位于质量带内点，而总谱权和裸真空常数都未知，同一正标量谱的牛顿项也能提供一条独立约束。取平方质量 $z\in[0,Z]$，设参考谱为 $M_*\delta_s$，其中 $M_*>0$、$0<s<Z$。观察 $w_0=u<w_1<w_2=u+L$ 处的三个真空读数 $b+\int B(w_i,z)\,d\mu(z)$，再读取 $w_2$ 处的归一化牛顿项 $\int A(w_2,z)\,d\mu(z)$，其中 $A(w,z)=w^{-1}E_2(wz)$。对最小耦合实标量，这一读数等于该谱对 $K$ 的贡献乘 $12\pi$。这里 $b$ 不随截止变化，牛顿项已扣除已知背景。令 $h_i=w_i-w_{i-1}$，四项各允许绝对误差 $\varepsilon$。固定 $u,Z$、参考谱及其裸项。候选 $(\mu,b)$ 遍历 $[0,Z]$ 上的有限非零正 Borel 测度与实裸项，各项读数距相应参考读数均至多 $\varepsilon$。 [候选谱类与联合误差界](https://github.com/the-omega-institute/trureturing-books/issues/1689#issuecomment-7251597737) 沿 $L\downarrow0$，归一化正谱能一致恢复恰当 $\Delta=4\varepsilon/(h_1h_2)\to0$。在 $\Delta>0$ 且趋于零时，平方质量输运的最坏距离满足
 
 $$
 \sup W_1(\mu/\mu([0,Z]),\delta_s)

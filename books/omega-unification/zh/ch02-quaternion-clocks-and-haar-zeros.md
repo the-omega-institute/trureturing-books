@@ -127,6 +127,8 @@ $
 
 这个输入能否从其余弧钟读出？把截止外的站对也计入，十九站间三十种弧角的全部有理线性关系由 $\theta_{136}=\theta_{12}+\theta_{68}$ 生成。外部形式化声明 `riemannHypothesis` 给出每个正虚部非平凡零点的形式 $\rho=1/2+i\gamma$。将它代入朗道显式公式，再用韦伊判据，得到三十种弧钟沿按重数计的正零点在这条关系规定的二十九维环面上联合等分布。设固定的连续规则仅从 $724,804$ 以外的二十八种弧钟 $e^{i\gamma\theta_d}$ 预测 $r$，其中 $\gamma$ 为零点高度。对任意 $0\le\epsilon\le\pi$，角误差不超过 $\epsilon$ 的渐近比例恰为 $\epsilon/\pi$。由作用量选出这两种角差与零点高度的原理仍是开放问题。[二十八种弧钟的预测界](https://github.com/the-omega-institute/trureturing-experiments/blob/51c36e18488f3e53061d6b9ba91b111878368583/experiments/ch39-omega-research/replay/%E5%85%B6%E4%BD%99%E4%BA%8C%E5%8D%81%E5%85%AB%E7%A7%8D%E5%BC%A7%E9%92%9F%E4%B8%8D%E8%83%BD%E8%BF%9E%E7%BB%AD%E9%A2%84%E6%B5%8B%E4%B8%A4%E6%9D%A1%E5%8E%9F%E9%9B%B6%E7%82%B9%E9%92%9F.md) · [外部 RH 声明](https://github.com/the-omega-institute/riemann-hypothesis/blob/b14f2bd19e5e12a4ba6b1d207e3c5fbb06e49ed6/src/Main.lean) · [独立核验回执](https://math.mit.edu/~drew/grh/audit.log)
 
+如果高度未知，能否从壳自身的响应反推两只钟？在十九站静态模型中消去十个重站，余下九站的矩阵记作 $S$。测量它的行列式，再测量只向第零站施加单位源时该站的响应。两项读数在第 38 枚正零点附近可反推出两个小角位移，但整张相位环面上恰有四组相位给出完全相同的读数。把单位源移到第一站，四种响应便两两分开。第 36 至 43 枚各自都能用这三个静态数选定相位。若允许相位在整个环面上取值，即使行列式和九个同站响应完全相同，两组相位在同一纯规范两圈模型中的匹配能标仍可相差超过 21 819 GeV。在第零站加源、第一站接收，就能分开这对输入。把行列式与三个轨道代表（第零、第一和第六站）的同站响应，以及六对固定站之间的零频传输强度 $|(S^{-1})_{ij}|^2$ 合起来，便能在整张环面上唯一确定两只钟的相位，最少需要几对站仍未知。由主联络选出物质作用和绝对能标仍是统一问题的一部分。[八个零点的全环面区间检验](https://github.com/the-omega-institute/trureturing-experiments/blob/71cbf72168491d76316de111b6136c79e0597755/experiments/ch39-omega-research/replay/ch39-global-schur-two-reading-fibers.py) · [同站响应相等的能标反例](https://github.com/the-omega-institute/trureturing-experiments/blob/71cbf72168491d76316de111b6136c79e0597755/experiments/ch39-omega-research/replay/ch39-three-reading-schur-collision.py) · [六对站的全环面辨认](https://github.com/the-omega-institute/trureturing-experiments/blob/f64f46efdeba522ff2816a5efacbcc928306a3a9/experiments/ch39-omega-research/replay/ch39-global-port-intensity-inverse.py)
+
 细看交换子亏量 $E = 1 + 2xyz - x^2 - y^2 - z^2$：它并不是临时拼出的多项式，而是三个比较锚点 $(1, U, V)$ 所张成的 $3 \times 3$ 巴格曼—格拉姆行列式！只要把两对纯虚轴拉离共线，$E > 0$ 就化作三维球面 $S^3$ 上不可消去的非交换面积平方与恒常单位截面曲率 $K \equiv +1$。下面这条 Lean 4 冻结定理在纯整数与有理分数层面上把这两条几何铁律一起钉死：
 
 ::: {.theorem #thm-ou-ch02-bargmann-gram title="三锚巴格曼—格拉姆行列式非负性与利雅三元恒常单位截面曲率" lean="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.lieTriple_unit_sectional_curvature"}
@@ -351,7 +353,28 @@ $$
 
 在这个失谐处，尖截断公式的主项正比于 $\int_1^{1+a}e^{2\pi iv}\,dv$。单位宽度的积分为零，宽度为 $\sqrt2$ 的积分模为 $\lvert\sin(\pi\sqrt2)\rvert/\pi>1/4$。将尖截断误差换为 $B_a$ 的尺度时，两项误差之和还要乘 $2\pi/(Y\sqrt{x})$，其中 $x=e^\omega$。由 $3/2<x<5/2$，附录 C.1 给出的误差界为 $14\cdot10^6[(5/2)\log^2(32Y)+4\log(8Y)]/Y<1/512$，所以 $|B_1|<1/512$ 而 $|B_{\sqrt2}|>1/10$。 [附录 C.1](appendix-c.md#尖截断的陆道和) · [冻结的窗积分模长公式](lean:D5/S3/Fourier/WindowDiffraction.window_fourier_amplitude)
 
-取 $\sum_a D_{a,3}\overline{D_{a,2}}$ 的单位复相位。每个窗内的乘积等于 $|B_a|^2 e^{i\phi}$，即使两路同乘一个单位复数也一样。先从 $\mathbf e_3$ 转到 $\mathbf e_1$，再绕 $\mathbf e_3$ 转到 $\mathbf e_2$，两次端点读数分别为 $1$ 和 $i$。若以端点为单位状态，已知记忆窗为 $\mathbf e_1$ 张成的直线，则两个端点的投影平方分别为 $1$ 和 $0$。 [双窗推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266951999)
+取得两路最高复系数后，取 $\sum_a D_{a,3}\overline{D_{a,2}}$ 的单位复相位。每个窗内的乘积等于 $|B_a|^2 e^{i\phi}$，即使两路同乘一个单位复数也一样。先从 $\mathbf e_3$ 转到 $\mathbf e_1$，再绕 $\mathbf e_3$ 转到 $\mathbf e_2$，两次端点读数分别为 $1$ 和 $i$。若以端点为单位状态，已知记忆窗为 $\mathbf e_1$ 张成的直线，则两个端点的投影平方分别为 $1$ 和 $0$。 [双窗推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266951999)
+
+**未知权重下的三设置读数（ARGUED）。** 若共同谱权未知，提取最高复系数也需要付出设置代价。另以 [@thm-ou-ch03-imported-rh] 中的经典 RH 为输入，在 $(Y,2Y]$ 内按重数计入正零点纵坐标，令 $z_\gamma=e^{i\gamma\log 2/6}$。两路以 $(\log 2)\gamma/d+t+\phi$ 入同一个宽为 $\pi/3$ 的中心门，仍用二阶与三阶费耶尔核平滑。记 $M_k=\langle w z_\gamma^k\rangle$，其中未知正权 $w$ 的均值为一，每次准备后在两路及所有设置中保持固定。令 $Q_d$ 为归一化计数，$U=Q_2-1/6$、$V=\sqrt3(Q_3-1/6)$，并记 $a_0=\alpha_2/9600$。
+
+对方位 $\phi=0$，取 $M_6=i/9600$、$M_2=M_3=M_4=0$。对方位 $\phi=\pi/2$，另取 $M_6=-i/9600$、$M_2=-(1+i)/43200$、$M_3=M_4=0$。这些小矩可在充分高的同一真实零点窗上实现。具体地，令 $X$ 收集 $z_\gamma^k$ 的实部与虚部（$k=2,3,4,6$），均值与协方差分别为 $\mu$ 和 $S$。由附录 C.1，$\mu\to0$、$S\to I/2$。以 $m$ 表示所需实矩向量，取 $w=1+(X-\mu)^{\mathsf T}S^{-1}(m-\mu)$ 即可实现所需矩，且充分高时 $1/2\le w\le3/2$。
+
+写 $z=e^{it}$，两种准备均有 $U=2a_0\operatorname{Re}(iz^2)$，而三阶读数分别为 $V_0=2a_0\operatorname{Re}(iz^3)$、$V_{\pi/2}=2a_0\operatorname{Re}(-z^3+(1-i)z)$。在 $t=0,\pi,\pi/2$ 三个设置下，两个方位的有序读数均为 $(0,0),(0,0),(0,2a_0)$。
+
+改用接近等边三点的设置 $t_j=\Theta+2\pi j/3+s h_j$，其中 $\Theta$ 在准备完成后均匀抽取并记录，$s>0$。取 $h_0=0$，并令
+
+$$
+h_1=\frac29\cos\Theta-\frac{2}{3\sqrt3}\sin\Theta,\qquad
+h_2=-\frac29\cos\Theta-\frac{2}{3\sqrt3}\sin\Theta.
+$$
+
+按循环下标令 $\lambda_j=\sin(t_{j+2}-t_{j+1})$，则 $\sum_j\lambda_j e^{it_j}=0$。组合读数
+
+$$
+R_s=\frac16\sum_j V(t_j)-\frac1{2s}\sum_j\lambda_j U(t_j)
+$$
+
+在上述两组准备中分别趋于 $0$ 与 $a_0(\sin3\Theta-\cos3\Theta)$。数值复算（NUM）取 $\Theta=0$、$s=0.01$ 时，两个残差除以 $a_0$ 后约为 $0$ 与 $-1.001267$。若每个原始归一化计数有至多 $\epsilon$ 的误差，残差中由此产生的误差至多为 $(3/(2s)+\sqrt3/2)\epsilon$。接近等边的几何布局可以压低截断偏差，同时会放大计数误差。[三设置的随机判决界、不可达到性证明与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268655064)
 
 **带宽内最高三个谐波的偏移读数。** 取均匀的相位原点 $\tau$，独立地以已知概率 $p_i$ 选取并记录标签 $i$。从相应的非负归一化三角多项式密度 $J_i$ 抽取一个偏移 $h$，对所有零点共用这个偏移。密度的次数至多为 $K$。给定原点和标签的 $A_{\tau+h}(T)$ 条件均值，把 $A_\tau(T)$ 的第 $k$ 个 Fourier 系数乘以 $\widehat J_i(-k)$。保留标签时，第 $k$ 个模态的平方增益为 $\sum_i p_i|\widehat J_i(k)|^2$。
 

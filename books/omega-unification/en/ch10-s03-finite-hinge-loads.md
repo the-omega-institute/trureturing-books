@@ -276,6 +276,22 @@ $$
 
 Equality is attained by concentrating the measure on a maximizing eigenvector. The ten independently checked lattice mirrors include the transpositions $(12)$ and $(13)$, with normal covectors $e_1-e_2$ and $e_1-e_3$ ([lattice mirror replay](https://github.com/the-omega-institute/trureturing-experiments/issues/259#issuecomment-7254207842)). Since $g^{-1}=I+J$ for the metric $g=I-J/5$, their unit normals have inner product $1/2$. For nonzero momentum tangent to both mirrors, the bound is therefore $a/u$. Along the time frequency $s_j=p\cdot j$ of each slice, $0\le C_j\le 2ak_j^4/(s_j^2+k_j^2)$. After compactly supported smooth smearing in nonzero spatial momentum, a pure time contact term has a polynomial Fourier transform, whereas this bound forces decay as $O(s_j^{-2})$. Such a polynomial must vanish. Two nonparallel reference slices thus cannot both have vanishing separated-time scalar-curvature covariance, since their summed lower bound is positive outside the plane they span. The interacting Regge continuum limit must still establish the curvature covariance, reflection positivity and compatibility with the two vacuum helicities.
 
+In the four-dimensional flat Euclidean free limit, take a translation-invariant curvature covariance with a locally integrable, tempered Fourier density. Impose the linearized Bianchi identity at both insertions and retain the full Einstein–Hilbert Weyl covariance with normalization $a>0$. Suppose the Hamiltonian observable $G_{nn}$ along a fixed unit axis $n$ has zero mixed covariance with the Weyl tensor, as it does under the exact constraint $G_{nn}=0$. Write the transverse metric as $h=H+\phi P$ as above, with $H$ traceless, and set $s=u-(p\cdot n)^2$ and $S=\operatorname{Scal}=3u\phi$. The Einstein contraction is $G_{nn}=uH_{nn}/2-sS/(3u)$.
+
+For any reflection axis $t$ nonparallel to $n$, choose orthonormal vectors $v,w$ perpendicular to both axes. Let $W=W_{vwvw}$, which is even under this reflection, let $\mathcal W_p$ be its linear readout on the metric, and set $L=-\Delta W$. On the input $nn^{\mathsf T}$, the $vwvw$ Riemann component vanishes, the two relevant Ricci components are $p_v^2/2$ and $p_w^2/2$, and the scalar curvature is $s$, where $p_v=p\cdot v$ and $p_w=p\cdot w$. The Weyl subtraction thus gives $\mathcal W_p[nn^{\mathsf T}]=s/6-(p_v^2+p_w^2)/4$. Since the traceless covariance is $a/u$ times the transverse traceless projector, $\widehat C_{H_{nn},W}=(a/u)\mathcal W_p[nn^{\mathsf T}]$. Setting $\widehat C_{G_{nn},W}=0$ and multiplying the resulting $S$–$W$ covariance by $u$ gives
+
+$$
+\widehat C_{S,L}=\frac{au^2}{4}-\frac{3au^2(p_v^2+p_w^2)}{8s}.
+$$
+
+The Weyl readout annihilates trace and longitudinal perturbations, so $\widehat C_{L,L}=au\|\mathcal W_p\|^2$ is polynomial in $p$. Its inverse transform is supported at coincidence, giving every positive-time smear of $L$ zero reflection norm. For the mixed kernel, write $u=s+(p\cdot n)^2$ and $x=\xi n+y$ with $y\perp n$. Up to terms supported at coincidence, the inverse transform is
+
+$$
+-\frac{3a}{8}\,\delta^{(4)}(\xi)(-\partial_v^2-\partial_w^2)\frac{1}{4\pi|y|}.
+$$
+
+Here $\delta^{(4)}$ is the fourth derivative of the one-dimensional delta distribution. At $y=t-(t\cdot n)n$, the spatial derivative factor is $1/(2\pi|y|^3)$ and $t\cdot y=|y|^2>0$. Smearing the two observables on the positive side of the mirror, with their reflected separation near this displacement, therefore yields a nonzero mixed pairing. Reflection positivity would require every zero-norm smear to have zero pairing with all other smears. Changing the scalar autocovariance alone cannot remove this obstruction. The Regge–shell measure still has to yield the actual mixed curvature kernel, whose reflection positivity must be checked, and an interacting Lorentzian continuum limit must be established.
+
 The full-zone tests determine the Euclidean conformal inertia and the zero-shift stability band, and give exclusion conditions on the shifted background. [Appendix A’s full-zone stability tests](appendix-a-regge-stability.md#regge-global-stability) also gives the leading on-shell four-graviton identity and its finite-spacing corrections.
 
 | Audit Axis | Benchmark (#11366 vs #11431 or Window Extremum) | Established Model-Internal Result or Bound | Remaining First-Principles Gap |
