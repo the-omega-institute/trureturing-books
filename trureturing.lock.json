@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6b3acec2150001d91ed36e04f75c408f9be43a7b",
-  "pinned_at": "2026-11-30T05:05:44Z",
+  "commit": "3b498b9733b761b960c3c665a4032dd513cd15ae",
+  "pinned_at": "2026-11-30T06:57:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14378,11 +14378,24 @@
       "line": 377,
       "signature": "theorem power_synthesis_lower {N p : ℕ} (hp : 2 ≤ p) (c : EuclideanSpace ℂ (Fin N)) (support : ∀ i, c i ≠ 0 → ∃ a : ℕ, i.val + 1 = p ^ a) : (1 / 182 : ℝ) * (∑ i : Fin N, ‖c i‖ ^ 2 / ((i.val + 1 : ℕ) : ℝ)) ≤ ‖synthesis N c‖ ^ 2"
     },
+    "D5/S3/Observer/Hilbert/NymanPowerPhase.power_synthesis_sharp_at_pi": {
+      "module": "D5/S3/Observer/Hilbert/NymanPowerPhase",
+      "name": "D5.S3.Observer.Hilbert.NymanPowerPhase.power_synthesis_sharp_at_pi",
+      "kind": "theorem",
+      "statement_id": "sha256:c8e384fcf98f668381102223feafed56fff374f4bec178e7e529494b6ffac1be",
+      "line": 377,
+      "signature": "theorem power_synthesis_sharp_at_pi (p : ℕ) (hp : 289 ≤ p) : (∀ θ ∈ Icc (0 : ℝ) (2 * Real.pi), θ ≠ Real.pi → symbol p Real.pi < symbol p θ) ∧ IsGreatest {m : ℝ | ∀ N (c : EuclideanSpace ℂ (Fin N)), SupportsPower p N c → m * (∑ i : Fin N, ‖c i‖ ^ 2 / ((i.val + 1 : ℕ) : ℝ)) ≤ ‖synthesis N c‖ ^ 2} (symbol p Real.pi)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Observer/Hilbert/NymanPowerSymbol.power_synthesis_sharp": {
       "module": "D5/S3/Observer/Hilbert/NymanPowerSymbol",
       "name": "D5.S3.Observer.Hilbert.NymanPowerSymbol.power_synthesis_sharp",
       "kind": "theorem",
-      "statement_id": "sha256:d11bf9839c8431976c60311bae4f7f65b7a52c33ba30ec0589308aef25b4a47e",
+      "statement_id": "sha256:f6dcd13856e71bfcad8756c1905b9fd15edca8463b54d90e8ef0637a9dbd59c5",
       "line": 879,
       "signature": "theorem power_synthesis_sharp (p : ℕ) (hp : 2 ≤ p) : (∀ θ : ℝ, Summable (fun k : ℕ => ‖powerCoeff p (k + 1) * Real.cos ((k + 1 : ℕ) * θ)‖)) ∧ TendstoUniformly (fun N θ => ∑ k ∈ Finset.range N, powerCoeff p (k + 1) * Real.cos ((k + 1 : ℕ) * θ)) (fun θ => ∑' k : ℕ, powerCoeff p (k + 1) * Real.cos ((k + 1 : ℕ) * θ)) atTop ∧ ∃ θ ∈ Icc 0 (2 * Real.pi), IsMinOn (symbol p) (Icc 0 (2 * Real.pi)) θ ∧ IsGreatest {m : ℝ | ∀ N (c : EuclideanSpace ℂ (Fin N)), SupportsPower p N c → m * (∑ i : Fin N, ‖c i‖ ^ 2 / ((i.val + 1 : ℕ) : ℝ)) ≤ ‖synthesis N c‖ ^ 2} (symbol p θ)",
       "axioms": [
@@ -31836,8 +31849,8 @@
       "module": "D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/MollifiedMoment",
       "name": "QuadraticTwist.sum_sq_mollified_quadTwist_div_le",
       "kind": "theorem",
-      "statement_id": "sha256:e9958c2964298c049693d4e26921b54cc58451adf3ba2b98234c5e6d58946e7c",
-      "line": 666,
+      "statement_id": "sha256:9ad957e2970bee8a1ac9aa8f671befaf1b26e8051de4175446c0ef448ef3f23c",
+      "line": 671,
       "signature": "theorem sum_sq_mollified_quadTwist_div_le {f : ℕ} [NeZero f] (ψ : DirichletCharacter ℂ f) (hψ : ψ.IsPrimitive) (j : Fin 2) (hpar : ψ (-1) = -(-1) ^ j.1) {a : ℝ} (ha : 0 < a) (ha' : a ≤ 1 / 8) {K : Set ℂ} (hK : IsCompact K) (hstrip : ∀ s ∈ K, 1 / 2 + a ≤ s.re) : ∃ C > (0 : ℝ), ∀ X : ℕ, 2 ≤ X → ∀ s ∈ K, let U",
       "axioms": [
         "Classical.choice",
