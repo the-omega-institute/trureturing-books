@@ -186,6 +186,18 @@ Subtract a known constant background and suppose the density perturbation is squ
 
 For a perturbation supported in $|\xi|\le B$ in frequency space, the optimal $L^2$ error amplification in inversion is exactly $1/D(rB)$. The identity $J_1'=J_0-J_1/s$ gives $(D^2)'=-2J_1^2/s$, so the weakest response occurs at the band edge. Concentrating a perturbation's spectrum near the edge approaches this constant. At large $rB$ the amplification is asymptotic to $\sqrt{\pi rB/2}$. This calculation uses absolute semicircle durations with their centers and orientations retained. The ratio of mirrored durations alone loses the overall scale. [Large-argument expansion](https://dlmf.nist.gov/10.17.E3)
 
+`ARGUED` Can timings at finitely many chosen positions determine the center curvature? Take a radial timing density $w=w(x)$ on the unit disk, with $x=r^2$. At the symmetric split of §38.18 the outer semicircle time divided by its Euclidean length gives $w(R^2)$. The corresponding average on either inner semicircle is $\frac{2}{\pi}\int_0^{\pi/2}w(R^2\sin^2 t)\,dt$. Consider
+
+$$
+w(x)=1+\epsilon x(1-4x)(1-x)(1-1300x/129+1504x^2/129).
+$$
+
+At $R=1/2,1$ the absolute time on each inner and outer arc agrees exactly with that of the constant density $1$. The perturbation vanishes on the outer arcs. The inner average of the $k$th power is $R^{2k}\binom{2k}{k}/4^k$, and substitution gives zero average perturbation at both radii. The density takes the value $1$ at the center and is positive throughout the disk for sufficiently small $|\epsilon|$. Its conformal metric $w^2|dz|^2$ has center Gaussian curvature $-4\epsilon$.
+
+For any finite list of prescribed rectifiable paths in the disk, even the absolute time of each path together with the center density leaves center curvature unbounded in both directions. For a radial polynomial $p(x)$ collect the path integrals $\int p(r^2)\,ds$ and the center value $p(0)$ into a vector $L(p)$. Choose fixed polynomials whose measurement vectors form a basis of the image of $L$. Use the coordinates of $L(p)$ in this basis as coefficients of a polynomial $Pp$ in the chosen polynomials. Then $L(Pp)=L(p)$. Take $b_n(x)=(1-x)^n$, so $0\le b_n\le1$. Each measurement is bounded by its path length or the bound on the center value. Consequently the coefficients of $Pb_n$ stay uniformly bounded.
+
+The real analytic densities $w_n=1\pm(b_n-Pb_n)/\sqrt n$ converge uniformly to $1$, are eventually positive everywhere, and give identical absolute readings on every chosen path. Since $b_n'(0)=-n$ and $(Pb_n)'(0)$ stays bounded, the center curvature $-4w_n'(0)$ tends to positive and negative infinity in the respective families. Primes here denote derivatives in $x$. This includes finite arc experiments using the Riemann-zero Cayley calibration $R=1$. The fixed-radius reconstruction above uses a continuous scan of centers with oriented readings.
+
 `ARGUED` Four orientations can test the common metric even when the clock's harmonic factor is unknown. Fix $0<p<1$ and replay the experiment in four successive quarter-turn orientations about one center. Let $\overline D_R$ be the mean of the four outer-minus-inner durations. For a four-times continuously differentiable clock density $w$,
 
 $$
