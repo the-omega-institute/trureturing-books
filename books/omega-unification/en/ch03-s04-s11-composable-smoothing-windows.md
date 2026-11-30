@@ -231,7 +231,7 @@ $$
 \|PQ-QP\|^2=4\|\operatorname{Im}P\times\operatorname{Im}Q\|^2 .
 $$
 
-Both imaginary parts have length $\sqrt3/2$, and the absolute cosine between different body diagonals is $1/3$. Thus distinct axes give squared chord distance $2$. If the draws share an axis distribution $(p_j)_{j=1}^4$, then $2(1-\mathbb E\kappa_\Omega)=1-\sum_jp_j^2$. This vanishes exactly for a common axis and reaches its maximum $3/4$ for uniformly distributed axes. The swap requires replay of the same pair. With fresh draws the two orders have identical unconditional endpoint distributions.
+Both imaginary parts have length $\sqrt3/2$, and the absolute cosine between different body diagonals is $1/3$. Thus distinct axes give squared chord distance $2$. If the draws share an axis distribution $(p_j)_{j=1}^4$, then $2(1-\mathbb E\kappa_\Omega)=1-\sum_jp_j^2$. This vanishes exactly for a common axis and reaches its maximum $3/4$ for uniformly distributed axes. The swap requires replay of the same pair. If both gates are independently redrawn from the same full spinor distribution, the pair is exchangeable and the two orders have identical unconditional endpoint distributions.
 
 The same quantity can be read in the short-time limit when only whole segments can be exchanged. Take unit total jump rate and two durations $u,v>0$, with independent Poisson increments and independent, identically distributed jump marks. Let $P,Q$ be the products within the two segments, keeping the original order inside each, and put $D=1-\sum_jp_j^2$. The probability of exactly one jump in each is $uv e^{-(u+v)}$. A segment with no jumps gives zero swap deficit. Since $0\le1-\kappa_\Omega\le1$,
 
