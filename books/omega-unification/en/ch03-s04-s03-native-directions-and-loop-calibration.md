@@ -213,6 +213,17 @@ $$
 
 The matrix $\mathbb E[\operatorname{sign}(\ell\cdot r)\ell r^\mathsf{T}]$ is scalar by coordinate sign and permutation symmetry. Its trace is $\mathbb E|\ell\cdot r|=3/2$, proving the formula. The radius is sharp for an identity uniform in the rotation axis. Rotate a pair with normalized overlap $1/3$ along the shortest arc to orthogonality and continue slightly farther. Its absolute value now strictly exceeds its original signed linear continuation, while every other term is at least its own continuation. Hence the trace formula fails just beyond that radius on this path. In the interior the leading spectral coefficient gives the angle and is identical for all axes at that angle.
 
+`ARGUED` The full delay trace determines the entire unlabeled histogram in this model. For $0<s<1$ define
+
+$$
+I_s(G)=\frac{\int_0^\infty[1-G(t)]\,dt/t^{1+s}}
+{\int_0^\infty(1-\cos u)\,du/u^{1+s}}.
+$$
+
+The denominator is finite and positive. Nonnegative integration followed by the substitution $u=t|\Gamma Z|$ gives $I_s(G_q)=\mathbb E|\Gamma|^s\,\mathbb E|Z|^s$ by independence, including records with $Z=0$. The arithmetic factor is known from the ordinate preparation. It is positive and finite for $s<1$ by the $O(T\log T)$ zero count and the Poisson weight of order $|\gamma|^{-2}$ in the tail.
+
+Use $s=k/17$ for $k=1,\ldots,16$. The tetrahedral grid gives sixteen equally weighted magnitudes including repetitions. Hence $16 I_{k/17}(G_q)/\mathbb E|\Gamma|^{k/17}$ is the $k$th power sum of the sixteen numbers $|M_{ij}|^{1/17}$. The Newton identities determine their monic polynomial from these sixteen sums, starting with leading coefficient one. Its roots, including multiplicities and zero, recover the magnitudes after taking seventeenth powers. Thus equality of full arithmetic delay traces is equivalent to equality of the unlabeled gate histograms, even at exceptional orientations. The sixteen inputs to the inversion are integrals of the full trace. A finite observation window supplies truncated integrals with a separate error.
+
 ## 3.4.1.1.3.2 Closed gate words at fixed elapsed time {#calibration-ou-native-clock-loops}
 
 `ARGUED` Reading the intermediate instructions can change a Hopf phase even when a whole word acts as the identity. Use gate $30$, with left rotor $L=(1+i+j+k)/2$ and right rotor $\bar L$, so it sends $q$ to $LqL$. Three repetitions restore every input since $L^3=-1$. At input $q=1$ put $u=(i+j+k)/\sqrt3$. The gate visits $1,L^2,L^4,1$ in order, advancing each time through the short arc of angle $2\pi/3$ on the oriented great circle $e^{tu}$. Along that circle the reference Hopf connection reads $\langle u,i\rangle\,dt=dt/\sqrt3$. One full word has
