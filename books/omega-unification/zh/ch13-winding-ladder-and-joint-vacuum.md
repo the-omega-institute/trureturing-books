@@ -672,6 +672,20 @@ $$
 $$
 写 $H_{ijk}=g_{ij}g_{jk}g_{ki}$，并取 $(A,B,C)=(H_{123},H_{134},H_{142})$。消去逆边得 $ABC=g_{12}H_{234}g_{21}$。单位四元数的射影核 $\kappa_{\rm proj}(p,q)=\langle p,q\rangle^2$ 给出闭路 $1,A,AB,ABC,1$ 的边角 $\theta_i=\arccos|\operatorname{Re}H_i|$，且 $\cos(2\theta_i)=2(\operatorname{Re}H_i)^2-1=\operatorname{Re}(H_i^2)$。固定面 $i$。由射影角距的三角不等式，逐壳可将单位半圆上长为 $2\theta_i$ 的弧顺次分成三段，每段至多为对应的 $2\theta_j$。把四个端点视为按壳加权的 $L^2$ 单位向量，首尾内积等于 $1-2D_i$，相邻内积至少为对应的 $1-2D_j$。球面三角不等式即给出上式。反过来，上式保证两段对角线长度区间 $[|\alpha_1-\alpha_2|,\alpha_1+\alpha_2]$ 与 $[|\alpha_3-\alpha_4|,\alpha_3+\alpha_4]$ 相交。沿共同对角线拼合两个单位四元数球面三角形。比较边可自由赋值时，将连到顶点 $1$ 的三条边设为单位元，以闭路前三步的相对四元数作为 $g_{23},g_{34},g_{42}$，即可在单壳实现四个读数。将此检验用于旗舰真空，仍须从其局部壳导出比较边与共同壳权，并核对所需的有号一圈迹。 [《OMEGA 数学》§4.3.1 的射影核](https://github.com/the-omega-institute/trureturing-books/blob/7763a5e6d175d84075aac7d8c360d269a43ee488/books/omega-math/zh/ch04-heaps-and-lie-triple-curvature.md#L216)
 
+若四个四元数观测共享平稳可逆动力学，设 $F$ 为零时滞正交归一后的等距观测嵌入，$T=T^*$ 为一个时滞的转移算子。记 $\Gamma_j=F^*T^jF$，共同动力学要求 $B=\Gamma_2-\Gamma_1^2=F^*T(I-FF^*)TF\succeq0$。若 $B$ 的对角严格为正，以对角合同将其化为单位对角矩阵 $R$，写 $R_{ij}=x_{ij}g_{ij}$，其中 $x_{ij}\ge0$，$g_{ji}=\bar g_{ij}$ 为单位四元数。记 $E=\sum_{i<j}x_{ij}^2$，$M$ 为三个不交边配对的 $x_{ij}^2x_{k\ell}^2$ 之和，$C_j$ 为无向简单 $j$ 圈和乐实部按沿圈边幅值乘积加权的和。
+
+令 $A=R-I$、$p_k=\operatorname{Re}\operatorname{tr}(A^k)$。按闭路计数得 $p_2=2E$、$p_3=6C_3$、$p_4=2\sum_e x_e^4+4\sum_{\{e,f\}:e\cap f\ne\varnothing}x_e^2x_f^2+8C_4$，其中第二项取不同边的无序对。由 Newton 恒等式，$R$ 的四个实特征值的乘积为
+
+$$
+D(R)=1-\frac{p_2}{2}+\frac{p_3}{3}+\frac{p_2^2}{8}-\frac{p_4}{4}=1-E+2C_3+M-2C_4.
+$$
+
+若每个三扇区主块均半正定，两个负特征方向将产生一个某坐标为零的负向量。一个负特征方向与一个零特征方向也可消去零特征向量的非零坐标，同时保持二次型为负。因此在上述条件下，$R\succeq0$ 等价于 $D(R)\ge0$。
+
+取有理算例 $g_{12}=g_{13}=g_{14}=1$，两组 $(g_{23},g_{24},g_{34})$ 分别为 $P=(\mathbf i,\mathbf i,\mathbf j)$ 与 $N=(\mathbf j,\mathbf i,\mathbf i)$。共用幅值 $x_{12}=x_{13}=x_{24}=x_{34}=1/2$、$x_{14}=x_{23}=1/8$。用纯虚四元数的乘积恒等式 $uv=-\langle u,v\rangle+u\times v$，算得四个三角和乐的实部均为零。按 $12341,12431,13241$ 排列，四圈和乐实部分别为 $(0,0,1)$ 与 $(0,1,0)$。各三阶块的特征值乘积均为 $31/64$，一、二阶顺序主子式也为正。此时 $E=33/32$、$M=513/4096$，两组 $C_4$ 分别为 $1/256$、$1/16$，从而 $D(R_P)=353/4096$、$D(R_N)=-127/4096$。对于任意非负顶点权重 $w_i$，两组单位增益和乐矩阵 $H_{ij}=\sqrt{w_iw_j}g_{ij}$（$g_{ii}=1$）却同谱，因为每个四圈都共用权因子 $w_1w_2w_3w_4$，且较短闭路的贡献相同，故前四个实迹幂一致。[《OMEGA 数学》§4.2 的四元数乘积](https://github.com/the-omega-institute/trureturing-books/blob/9afa5bbae7766f146e7821f4d89f9f34774c36f8/books/omega-math/zh/ch04-heaps-and-lie-triple-curvature.md#L104)
+
+取时滞标定 $\Gamma_0=I$、$\Gamma_1=I/2$、$\Gamma_2=I/4+R/64$。对 $R_P$ 及两组的任一三阶主块，由行绝对值和界，特征值 $\lambda$ 均在 $[0,17/8]$。每个特征方向取两条独立的平稳对称连续时间二态链，跳率分别为 $-\log(1/2\pm\sqrt\lambda/8)/2$。两条符号观测之和除以 $\sqrt2$，方差为一，第一、第二时滞相关分别为 $1/2$ 与 $1/4+\lambda/64$。各特征方向使用独立链，再以四元数酉变换旋回原观测基，即实现指定矩阵。$R_N$ 的负四圈判定则排除了其三个时滞矩阵的共同可逆实现。将此检验用于旗舰零点，仍须从同一 $105$ 圈作用导出四种观测及其联合时滞相关。
+
 设有限共壳链平稳可逆，壳标签 $a$ 可读，状态 $(a,\epsilon)$ 的平衡概率为 $p_a/16$，其中 $\epsilon\in\{\pm1\}^4$。在相邻两片同时施加任意相同的逐坐标符号翻转，转移 $T$ 保持不变。记 $\chi_S(\epsilon)=\prod_{i\in S}\epsilon_i$，$K^S_{ab}=\sum_\eta T((a,\mathbf1),(b,\eta))\chi_S(\eta)$。假定每个壳上的单片可见函数恰由一组符号特征张成。对链路反射 $\theta:t\mapsto1-t$，将正侧读数函数 $F$ 条件化到切口处的状态 $X_1$，得 $h=\mathbb E[F\mid X_1]$。可逆性与给定切口两端后的条件独立给出 $\mathbb E[\overline{F\circ\theta}F]=\langle h,Th\rangle_{p/16}$。每延长一片，新的条件函数空间由 $gTh$ 张成，其中 $g$ 是单片可见函数。用可见的 $\mathbf1_a\chi_L$ 乘 $T(\mathbf1_b\chi_S)$，即得 $K^S_{ab}\mathbf1_a\chi_{S\triangle L}$，其中 $\mathbf1_a$ 指示壳 $a$。因此，从各壳的常数特征出发，在壳内乘可见特征，沿非零转移系数跨片，所得基向量恰好张成切口处的条件函数空间。由特征的正交性，每侧读 $d+1$ 片时，只需逐个检验 $(p_aK^S_{ab})$ 在至多跨 $d$ 步可达的特征 $S$ 所在壳上的主子矩阵是否半正定。
 
 取壳路径 $0,\ldots,m$，$m\ge1$。每片的四条传输 $q_i=\epsilon_i u_i(a)$ 共用起点和终点，读数为有号比较半迹 $b_{ij}=\operatorname{Re}(\bar q_iq_j)=\epsilon_i\epsilon_j\langle u_i,u_j\rangle$。《OMEGA 数学》§4.4 的二次桥给出 $\kappa_{\rm proj}=(2\kappa_{\rm spin}-1)^2=b_{ij}^2$。对 $a<m$，取 $u(a)=(1,r_a+s_a\mathbf i,\mathbf i,\mathbf j)$，其中 $(r_a,s_a)=(1-x_a^2,2x_a)/(1+x_a^2)$、$x_a=1/(a+2)$。末壳取 $u(m)=(\mathbf i,\mathbf j,1,1)$。平方半迹 $b_{01}^2$ 在前 $m$ 个壳严格递增，在末壳为零，因而能区分壳。前 $m$ 个壳的非零有号半迹读出 $\chi_{01},\chi_{12}$，末壳读出 $\chi_{23}$。特征下标列出参与乘积的坐标。 [《OMEGA 数学》§4.4 的二次桥](https://github.com/the-omega-institute/trureturing-books/blob/a9bfc1483093b84165e1e7090f79167541a8b0a2/books/omega-math/zh/ch04-heaps-and-lie-triple-curvature.md#L379)
