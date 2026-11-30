@@ -205,6 +205,24 @@ The enumeration can be reproduced entirely with rational quaternions. Every impl
 
 The closure contains $17$ reference states. Their dots with $q$ are $1$ for $1$ state, $5/6$ for $6$, $2/3$ for $6$, and $1/2$ for $4$. The greatest squared chord $2(1-q\cdot x)$ is therefore $1$. The word $(154,1,154)$ attains the maximum, with successive reference overlaps $5/6,2/3,1/2$. The implemented state stays at $q$, while the reference clock accumulates $K\log(18/5)$. This compares the paths and readings obtained by executing the same instructions under the two calibrations.
 
+`MODEL` If the signed endpoints agree exactly in both calibrations, can the zero-spectrum clock distinguish their elapsed times? Use the same critical input and frame. In each block choose one of the following four-step programs with equal probabilities: $(30030,30030,30030,30030)$, $(195,154,30030,30030)$, or $(195,1,30030,154)$. Every block returns to $q$ in both calibrations with positive overlap at every step. Its implemented time is zero. In the reference calibration the three times in units of $K$ are $0,A,A+B$, where
+
+$$
+A=2\log(6/5),\qquad B=2\log(3/2).
+$$
+
+The nontrivial overlaps in the last two programs are $5/6,5/6$ and $5/6,2/3,2/3,5/6$, respectively. Set the phase gain in these time units and couple the difference of the accumulated reference and implemented times to the spectral readout.
+
+Under classical RH, draw one signed ordinate $\Gamma$ per preparation from the full centered Poisson spectrum of width $1/2$. Share it across all $n$ blocks within the preparation. The block choices are independent of each other and of the ordinate. Conditional on $\Gamma=\gamma$ the mean phase factor is $m(\gamma)^n$, where
+
+$$
+m(\gamma)=[1+e^{i\gamma A}+e^{i\gamma(A+B)}]/3 .
+$$
+
+`ARGUED` Every nonzero real $\gamma$ satisfies $|m(\gamma)|<1$. Otherwise both $\gamma A$ and $\gamma B$ would be integer multiples of $2\pi$. This requires rational $A/B$, yet $(6/5)^u=(3/2)^v$ is impossible for positive integers $u,v$ since the prime factor $5$ appears only on the left. Dominated convergence gives $\mathbb E[m(\Gamma)^n]\to0$. Coupling only the implemented zero time to the same phase gives a reading of $1$ throughout. The chosen clocks therefore have distinguishable spectral responses even on paths with identical endpoints.
+
+`CERT` Already at $n=100$ one has $|\mathbb E[m(\Gamma)^{100}]|<0.0081$. To reproduce the bound, enclose each of the first $100000$ positive tabulated ordinates $g$ in $g\pm0.000000003$ and use the lower conjugate-pair mass $w_g=[0.023096(1/4+(g+0.000000003)^2)]^{-1}$. Apply interval cosines to $|m(\gamma)|^2=[3+2\cos(\gamma A)+2\cos(\gamma B)+2\cos(\gamma(A+B))]/9$, and let $U_g$ be its upper bound capped at $1$. Then $1-\sum_g w_g(1-U_g^{50})<0.0081$, assigning modulus $1$ to all unallocated mass. This bounds the expectation in the ideal preparation. [Tabulated heights and accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
 `ARGUED` Which preparations can test the bilateral frame if the detector compares only real spinor rays $[q]=\{q,-q\}$? Use three independently calibrated states
 
 $$
