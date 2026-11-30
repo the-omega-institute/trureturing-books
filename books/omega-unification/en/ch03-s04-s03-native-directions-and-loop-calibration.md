@@ -475,13 +475,13 @@ At fixed total time $t$, choose $a_n=\arccos(e^{-t/(4Kn)})$ and use either orien
 
 ### Stability when each frame selects three suffixes {#ou-native-adaptive-suffix-stability}
 
-`ARGUED` Fix two native loops $g,h$ with the same clock reading and use their four two-letter suffixes $gg,gh,hg,hh$. Let $F\in V_L$ be a real readout, $L\ge1$, with $F_0=F-\int F$. At each frame $X_i$ choose any three suffixes and compare them along two connecting edges. Let $Q_i$ be the sum of the squared differences. If positive normalized weights $w_i$ satisfy the lower Gram bound $\sum_i w_iU(X_i)^2\ge a\|U\|_2^2$ on $V_{2L}$ for $a>0$, then
+`ARGUED` Take the two rational native loops $g,h$ with the same clock reading and use their four two-letter suffixes $gg,gh,hg,hh$. Let $F\in V_L$ be a real readout, $L\ge1$, with $F_0=F-\int F$. At each frame $X_i$ choose any three suffixes and compare them along two connecting edges. Let $Q_i$ be the sum of the squared differences. If positive normalized weights $w_i$ satisfy the lower Gram bound $\sum_i w_iU(X_i)^2\ge a\|U\|_2^2$ on $V_{2L}$ for $a>0$, then
 
-$
+$$
 \|F_0\|_2\le\frac{\sqrt{96(d_L-1)/a}}{\tau_L}\left(\sum_i w_iQ_i\right)^{1/2},
 \qquad
 \tau_L=\frac{4(1-s_2^2)}{(3+\sqrt5)(192\mathrm e)^{4L}}.
-$
+$$
 
 Here $d_L=\dim V_L$ and $s_2<1$ is the norm of the fair two-step average on the Haar mean-zero space. If each raw reading has error at most $\eta$, add $2\sqrt2\,\eta$ to the measured weighted root-mean-square difference. [Two-step spectral gap and band-limited cubature](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)
 
