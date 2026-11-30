@@ -744,6 +744,25 @@ $$
 
 For four conditionally independent signed binary readings $Y_1,\ldots,Y_4$ of a shared endpoint, the conditional mean of the product of the first $k$ outcomes is $x^k$. Substitute these products in the expanded polynomial and average over independently prepared records to estimate the point mass $\Pr(q=e)$ without bias. If two clocks differ by at most $\eta$ in each product mean at every reference, each point mass differs by at most $5\eta/3$ and their total variation distance is at most $20\eta$. This propagates errors deterministically. Finite samples also require statistical error bounds on the product means. The preceding pair of native jump clocks shows that reconstructing every signed endpoint law requires four readings of a shared endpoint in the worst case.
 
+`ARGUED` How are the displacement $X$ and the native spinor $Q$ coupled in the same trial? For each signed reference $e$, the target is the measure $\nu_e(A)=\Pr(X\in A,Q=e)$, or the difference of two such measures when comparing routes. Smooth the displacement with a centered Gaussian density $G$ of variance $g>0$ and write $m(\xi)=e^{-g\xi^2/2}$. Given $(X,Q)$, take conditionally independent binary readings with conditional mean $\langle Q,e\rangle$. With the two calibrated prime weights $\beta\in\{a,b\}$ above, measure the complex amplitudes at every real frequency,
+
+$$
+H_{\beta,k}(\xi)=P_\beta(\xi)m(\xi)\,\mathbb E\!\left[e^{i\xi X}\prod_{j=1}^kY_j\right],
+\qquad 0\le k\le4 .
+$$
+
+Order zero uses the empty product. The displacement phase and the binary readings come from one record, with an independent prime probe. Let $(c_1,c_2,c_3,c_4)=(-1/6,-1/6,2/3,2/3)$ be the coefficients of the preceding point indicator. After conditional averaging, the polynomial retains the displacement phase exactly on records with $Q=e$. Hence
+
+$$
+\widehat{G*\nu_e}(\xi)=
+\frac{\sum_{k=1}^4c_k(2H_{b,k}(\xi)-H_{a,k}(\xi))}
+     {2P_b(\xi)-P_a(\xi)} .
+$$
+
+Fourier inversion gives each of the $24$ smoothed components. The formula also applies to differences between route readings. For a fixed $e$, suppose the sum of the squared $L^2(d\xi/(2\pi))$ norms of the errors in $H_{\beta,k}$ is at most $E^2$. Then the $L^2(dx)$ error in $G*\nu_e$ is at most $\sqrt{85/18}\,E/0.02629$ by Plancherel, the two-prime response bound and $5\sum_k c_k^2=85/18$.
+
+For example, let $N_t$ count Poisson jumps of rate $\lambda>0$ and let $X_t$ be the sum of independent fair $\pm1$ displacements at those jumps. One clock uses $Q_t=(-1)^{N_t}$. The other uses $Q_t=(-1)^{N'_t}$, where $N'_t$ is a Poisson count of the same rate independent of the entire displacement process. Each clock has stationary independent joint increments across arbitrary splits. Their displacement marginals agree at every duration, as do their spinor marginals. At $\xi=\pi$ and $e=1$, however, $e^{i\pi X_t}=(-1)^{N_t}$. The mixed moment $\mathbb E[e^{i\pi X_t}Y_1]$ is $1$ for the first clock and $e^{-4\lambda t}$ for the second because the mean Poisson parity sign is $e^{-2\lambda t}$. The joint readings therefore distinguish these couplings for every $t>0$.
+
 `ARGUED` If binary Hopf direction measurements are available as well, the required depth on one endpoint drops to two. Fix a signed reference $e$ and retain $x=\langle q,e\rangle$. Choose a body axis $u$ uniformly from $i,j,k$. Analyze $q u\bar q$ along the reference output $e u\bar e$ with a binary reading $Y$ whose conditional mean is the dot product of the two directions. [Three native settings](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-four-native-hopf-gain) implement these body axes using input axis $i$, the empty instruction and $30030,462$, with the known left rotation undone. Averaging over the chosen axis gives one third of the trace of the relative rotation,
 
 $$
