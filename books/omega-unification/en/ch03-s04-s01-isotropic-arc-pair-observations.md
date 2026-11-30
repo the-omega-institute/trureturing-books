@@ -285,6 +285,21 @@ Every nonzero linear readout $f(y)=v\cdot y$ attains equality. The optimal const
 
 With the classical RH zero sampling above, we have $E_{2,r}=E_{2,T}$ and the marginal for the leftmost written factor satisfies $|r-1/2|\le\Delta$. For $\Delta<1/2$ the denominator can therefore be bounded below by $\sqrt{(1-4\Delta^2)(1-t)}$. On this space the sampling bias enters the squared difference only through the probability that the leftmost factors differ, so the relative loss is quadratic in the bias. The value of $t$ comes from the tangent transport of the equal-clock loops.
 
+For approximate one-choice agreement, let $Q=P_uF$ be the average over right rotations fixing $u$ and put $\varepsilon_1=\|F-Q\|_2$. Let $E_2(F)$ denote the root-mean-square difference for two independent draws from the same two-step word law at a shared Haar frame. The word law is independent of the frame. Unitarity of right translation and independence of the two draws give every square-integrable readout $H$ the identity
+
+$$
+E_2(H)^2=2\left(\|H\|_2^2-\left\|\sum_w p_wR_wH\right\|_2^2\right),
+$$
+
+where $p_w$ is the mass of word $w$. Thus $E_2(Q)\le E_2(F)+\sqrt2\,\varepsilon_1$. The circle average is an orthogonal projection preserving the Haar mean. Applying the sharp bound to $Q$ gives, for $0<r<1$,
+
+$$
+\left\|F-\int F\right\|_2^2\le \varepsilon_1^2+
+\frac{(E_2(F)+\sqrt2\,\varepsilon_1)^2}{4r(1-r)(1-t)}.
+$$
+
+The two factors within a word may be correlated. Under classical RH, if the actual word law is within total variation $\Delta<1/2$ of the fair law, the denominator is at least $(1-4\Delta^2)(1-t)$. [Orthogonal projection and variance calculation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7278943619)
+
 ### Two Pairwise Comparisons Suffice at the Second Choice {#ou-s3-two-choice-minimal-comparisons}
 
 `ARGUED` In the equal-clock right-multiplication model, each comparison fixes a pair of two-letter words and tests equality for every common initial frame $X$. Comparing $gg$ with $gh$ and $gg$ with $hg$ makes the continuous readout $F$ invariant under right multiplication by $d=g^{-1}h$ and $e=g^{-1}dg$, respectively. The two relative rotations generate a dense subgroup, so $F$ is constant. For a single pair whose relative rotation $r$ has unit axis $u_r$, the nonconstant readout $F(Y)=v^{\mathsf T}Yu_r$ passes the comparison for any fixed unit vector $v$. If the relative rotation is the identity, every readout passes. Thus two comparisons using three positive words are minimal.
