@@ -58,6 +58,44 @@ $$
 
 若每次残差的绝对值至多为 $\eta$，同样可给出可达到的误差界。保留角圆上每段弧的代价 $L$ 乘以弧长，另将每对受比较节点用代价 $\eta$ 的双向边相连。记由最短路径给出的距离为 $d$。每个容许读数都满足 $|h(u)-h(v)|\le d(u,v)$。反过来，从直径一端 $u_*$ 出发的函数 $h(v)=C+d(u_*,v)$ 满足全部速率与比较约束，取 $C>0$ 即为正。因此最坏的最佳常数误差为此距离直径的一半。这个结论需要独立测得的 $L$。
 
+## 在有限范围内拟合对数钟 {#ou-clock-free-finite-calibration}
+
+`ARGUED` 对球面直角三角形，取坐标 $x=-\log\cos a$，直达路线的坐标就是两条腿的坐标和。设 $[0,L]$ 上的非负读数 $f$ 满足 $f(0)=0$，并且所有 $x+y\le L$ 的腿对都满足拼接误差界 $|f(x+y)-f(x)-f(y)|\le\varepsilon$。若斜率 $K\ge0$ 可用全范围拟合，则最小的一致误差为
+
+$$
+E_*=\sup_{0<x,y\le L}\frac{|yf(x)-xf(y)|}{x+y}\le\varepsilon.
+$$
+
+容许误差 $E$ 时，每个 $x>0$ 都将斜率限制在 $[(f(x)-E)/x,(f(x)+E)/x]$ 内。这些区间有公共点，当且仅当每个下端点都至多等于每个上端点，由此得上述公式。各上端点非负，所以可取非负的公共斜率。
+
+对 $0<x\le y\le L$，若 $y/x$ 为有理数，记共同尺度的最大值为 $g$，否则取 $g=0$。两读数的锐界为 $|yf(x)-xf(y)|\le\varepsilon(x+y-2g)$。写 $y=qx+r$。若 $r>0$，重复加法的误差至多为 $q\varepsilon$，若 $r=0$，则至多为 $(q-1)\varepsilon$。把坐标对换成 $(r,x)$ 时，每步的加权代价是 $qx\varepsilon=(y-r)\varepsilon$，最后一步再省去 $x\varepsilon$。这些代价逐项消去。比值无理时，余数趋于零，而 $0\le f\le f(L)+\varepsilon$，所以残项趋于零。
+
+当 $x=mg$、$y=ng$ 且 $m<n$ 互素时，取 $\alpha g=j/n$ 并使 $mj\equiv-1\bmod n$。在 $z>0$ 上令 $f(z)=\varepsilon(1+2\lfloor\alpha z\rfloor)$，此钟满足拼接误差界并在这两个读数上取等。比值无理时，可使 $\alpha y$ 为整数且 $\alpha x$ 的小数部分任意接近一，两读数误差遂逼近锐界。即使要求读数连续非降，自由拟合的一致误差常数 $\varepsilon$ 也是锐的。取 $0<\delta<L$ 及 $f(z)=\varepsilon\min(z/\delta,1)$，用 $\delta$ 与 $L$ 两处的读数即得最佳一致误差 $\varepsilon(L-\delta)/(L+\delta)$。 [证明及取等的时钟](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290914353)
+
+### 只用有限分拆标定 {#ou-clock-discrete-splits}
+
+`ARGUED` 在网格 $kd$ 上记时钟读数为 $F_k$，其中 $0\le k\le M$ 且 $d=L/M$。若所有 $i+j\le M$ 的分拆误差均至多为 $\varepsilon$，网格最佳一致拟合的锐界为 $\varepsilon(1-2/(2M-1))$。两读数的界按 $\gcd(i,j)$ 个网格步长修正。两个不同的正指标满足 $i+j\le2M-1$，所以允许的最大界出现在 $(M-1,M)$。取 $F_0=0$、$F_k=\varepsilon$（$0<k<M$）及 $F_M=3\varepsilon$ 即可达到该界。
+
+若各受测分拆都使用一条单位腿，写 $e_k=F_{k+1}-F_k-F_1$。于是 $jF_i-iF_j=(j-i)\sum_{k<i}e_k-i\sum_{i\le k<j}e_k$。在两个指标段上取相反的极端符号，可以使任意一对取等。取 $F_1=\varepsilon$ 时读数非降。此时网格最佳拟合的最坏误差为
+
+$$
+\varepsilon\max_{1\le i<M}\frac{(M-i)(2i-1)}{M+i}.
+$$
+
+较大指标在 $j=M$ 处取得最大值。剩余的最优指标由 $\sqrt{2M^2+M}-M$ 两侧的可用整数给出。误差除以 $\varepsilon M$ 后趋于 $6-4\sqrt2$。 [锐网格拟合与插值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291363765)
+
+### 有限范围内的常速钟 {#ou-clock-constant-speed-band}
+
+`ARGUED` 若角速率为常数 $v>0$，对数坐标下的用时是 $f(x)=\arccos(e^{-x})/v$。由严格凹性，$x+y\le L$ 上的一致拼接缺陷恰为 $\varepsilon_L=2f(L/2)-f(L)$。这类凹读数的两点拟合目标随较大坐标 $y$ 递增，故在 $y=L$ 处取最大值。最优斜率为 $K=f'(x_*)$，其中 $x_*$ 是 $(L+x_*)f'(x_*)=f(x_*)+f(L)$ 的唯一解。残差在 $x_*$ 和 $L$ 取得符号相反的两个极值。
+
+令 $s=\sqrt2-1$。当 $L\downarrow0$，最优坐标满足 $x_*/L\to s^2$，一致误差为
+
+$$
+E_L=\frac{\sqrt{2L}}v\left[\frac{s}{2}+\frac{s^2}{12}L+O(L^2)\right].
+$$
+
+代入 $x=tL$ 并展开 $\arccos(e^{-x})$，首项目标是 $(\sqrt t-t)/(1+t)$，在 $t=s^2$ 取得非退化最大值。该处的第一修正项系数为 $s^2/12$。又因 $\varepsilon_L\sim s\sqrt{2L}/v$，故 $E_L/\varepsilon_L$ 趋于二分之一。 [取等斜率与渐近系数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291074910)
+
 ## 允许带符号读数时的完整分类 {#ou-clock-signed-shapes}
 
 `ARGUED` 用带方向的投影作读数时，$F(x,y)=x$ 在两种直角构型及其镜像上都精确可加。给定任意 $R>0$，设实值 $F$ 在 $0<r<R$ 的穿孔圆盘上连续。每个方位、每个使三个位移均在盘内的尺度上，要求等腰直角与两种镜像的 $2:1$ 直角都满足上述拼接关系。则全部可能的读数为
