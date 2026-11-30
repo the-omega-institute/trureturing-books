@@ -112,6 +112,22 @@ $$
 
 As $\varepsilon\downarrow0$, this fraction is asymptotic to $(2\varepsilon/(n-2))^6/6!$. For a fixed finite height window under classical RH, write $\xi$ for the uniform agreement error bound. When $\xi<\varepsilon$ and $\varepsilon+\xi\le1/4$, the density of offsets with observed agreement at least $1-\varepsilon$ lies between $D_n(\varepsilon-\xi)$ and $D_n(\varepsilon+\xi)$. The finite list of sampled zeros gives a piecewise-constant observed agreement on the six-dimensional phase space. Its boundaries lie in finitely many coordinate hyperplanes. The observed threshold event therefore also has a long-interval density.
 
+### Testing Stability with Symmetric Readings {#ou-poisson-word-symmetric-stability}
+
+`ARGUED` Compare the three words at $\gamma-h$, $\gamma$, and $\gamma+h$. For a single phase displacement $s$, set $r=\operatorname{dist}(s,\mathbb Z)$. Their Haar agreement probability is
+
+$$
+F_n(s)=2(2/n-2r)_+ +(n-4)(1/n-2r)_+ .
+$$
+
+In the principal interval $|s|\le1/2$, a displacement of at least $1/n$ moves both endpoint readings out of the source cell. To keep its label, both would have to land on the same reflected cell. Their two shifts can coincide modulo $n$ only at the even shift $n/2$, whereas reflecting a cell requires an odd shift. At smaller displacements, just one neighboring cell can share the source label, and it lies across a folding seam. Away from cut points, the three readings therefore agree exactly when the entire displacement interval stays in a single label arc. Trimming the two arcs of length $2/n$ and the $n-4$ arcs of length $1/n$ gives the formula.
+
+The six-coordinate probability is $\prod_p F_n(\lambda_p h)$. If $|h|\max_p\lambda_p\le1/2$, triple agreement certifies stability throughout the shared height variation. The two endpoint readings alone have agreement probability $\prod_p C_n(2\lambda_p h)$. Since $C_n(2s)=F_n(s)$ for $|s|\le1/n$, two readings suffice up to $h_*=1/(n\max_p\lambda_p)$, apart from cut points. Immediately above $h_*$, the largest prime contributes a positive endpoint agreement factor while its triple factor vanishes. The other factors are still positive, so this first threshold is sharp.
+
+Over unrestricted offsets, simultaneous approximation of the prime phases produces arbitrarily large returns with triple agreement probability close to one. At those offsets the full displacement interval already covers the phase circle of at least one prime. Under classical RH in the same finite height and bandwidth regime, the empirical triple agreement probability differs from its Haar value by $O(2^d/H+1/\log T)$ uniformly in $h$. For each source word a coordinate intersection still has a bounded number of intervals, so the same strip and broad-kernel bounds apply. [Proof and sharp endpoint threshold](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7290433807)
+
+The long-offset mean of the endpoint agreement probability is $(2/n)^6$. The corresponding mean for three readings is $((n+4)/(2n^2))^6$. The prime offset flow is equidistributed as above. The single-coordinate endpoint factor averages to $2/n$ by equal label masses. A label arc of length $\ell$ contributes $\ell^2/2$ to the mean of $F_n$, by integrating its trimmed length over the two directions of the offset. Summing the contributions of all arcs and taking the six-coordinate product yields the three-reading mean. [Long-offset means](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7290515096)
+
 ### Gate Words and Harmonic Readings at the Same Zero {#ou-poisson-word-phase-harmonic}
 
 `ARGUED` Assume classical RH. Sample one zero in the finite height interval $I$, with equal weight per analytic occurrence, and use the same ordinate $\gamma$ to determine a complete gate word $E$ and a harmonic reading. For a prime $p$ in the alphabet and a position $0\le j<d$, let $f(x)=\cos(2\pi\,2^j x_p)$, where $x_p=\gamma\log p/(2\pi)\bmod 1$. If the folded coordinate for $p$ is in bin $[n/2^d,(n+1)/2^d]$, the conditional mean on $E$ is
