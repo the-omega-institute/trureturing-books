@@ -65,6 +65,35 @@ $$
 
 沿用同一对标定方向。零 $\pi$ S 弧与外半圆按给定恒速走完的时间相等。取 $R=1$，水平搬运后的两旋子相差右乘 $-i$，所以对比值为 $(-1,0)$，两组期望读数至少相差 $2c$。单独读取正弦坐标时，两路都给零。在用实际非平凡零点的凯莱模 $R=|(\rho-1)/\rho|$ 标定位置图时，经典 RH 给出 $R=1$。[等钟 S 弧与水平相位](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
 
+沿用[泊松制备一节的横向凯莱标定](ch03-s04-poisson-preparations-and-clock-readouts.md)。令仪器输入为 $z=1/2+u+ih$，其中 $h>0$ 已知，$u$ 表示实部的读数偏移。记 $A=h^2+1/4$、$a=\sqrt A$、$m=a/2$。把该节已算出的角偏差代入两项霍普夫对比，可写成复数
+
+$$
+X_h(u)=-e^{i\beta(u)},\qquad \beta(u)=\frac{\pi u}{A+u^2}.
+$$
+
+实际零点由经典 RH 给出 $u=0$。下文的非零 $u$ 用来刻画读数误差。由于 $\beta$ 的值域长为 $\pi/a<2\pi$，两份理想对比相等当且仅当 $\beta(u)=\beta(v)$。交叉相乘得到 $(u-v)(A-uv)=0$。因此在 $[-a,a]$ 内可唯一恢复 $u$。越过这一分支后，$u$ 与 $A/u$ 给出相同的两项对比。
+
+`ARGUED` 在区间 $[-m,m]$ 内，$\beta'(u)=\pi(A-u^2)/(A+u^2)^2$ 介于 $12\pi/(25A)$ 与 $\pi/A$。令 $\operatorname{sinc}(t)=\sin t/t$，在 $t=0$ 取值 $1$。两读数之间的最大半角为 $2\pi/(5a)<\pi$。该范围中 $\operatorname{sinc}$ 递减，所以
+
+$$
+\frac{12\pi}{25A}\operatorname{sinc}\!\left(\frac{2\pi}{5a}\right)|u-v|
+\le |X_h(u)-X_h(v)|
+\le \frac{\pi}{A}|u-v|.
+$$
+
+在 $u=0$ 取导数可知上界系数最佳，局部反演增益为 $A/\pi$。将上一段的 $R_Q$ 分别施加于实部和虚部，读数差的下界乘 $c$，上界乘 $3c$。给定同一绝对精度，恢复实部偏移的误差尺度随高度按 $h^2$ 增长。
+
+还可精确求出原始两项霍普夫读数的最坏反演误差。固定输入间距 $\ell\in[0,2m]$。$\beta'$ 为偶函数，并随 $|u|$ 增大而递减。因此长度为 $\ell$ 的区间上，它的积分在区间贴住 $[-m,m]$ 的任一端时最小，居中时最大。相应的最小弦距为
+
+$$
+D(\ell)=2\min\!\left\{
+ \sin\frac{\beta(m)-\beta(m-\ell)}2,\;
+ \sin\beta(\ell/2)
+\right\}.
+$$
+
+这里取两端的最小值，是因为弦距随夹角增至 $\pi$ 后递减。若两坐标合用欧氏误差界 $e$，两种输入能产生同一报告当且仅当它们的弦距至多为 $2e$。用报告所容许输入的最小覆盖区间中点估计，精确最坏误差为 $\frac12\max\{\ell\in[0,2m]:D(\ell)\le2e\}$。当 $a\ge4/5$ 时最大夹角不超过 $\pi$，$D$ 只需保留第一项。
+
 ## 3.4.1.1.9.2 缩短弧时，零点相位比较还剩多少分辨率？ {#readout-ou-native-frame-phase-gram}
 
 `ARGUED` 取这个有理直角三角形的输运角，使用固定增益 $g>0$ 和中心对称的带符号零点谱。记录同一纵标 $\Gamma$ 的 $m\geq2$ 个相位 $e^{ijt\Gamma}$，其中 $0\leq j<m$，$t=g\Phi$。相位的 Gram 矩阵为 $G_{jk}=F_\eta((j-k)t)$。平坦输运给出全一矩阵。若 $t>0$，经典 RH 下全带宽谱的每个零点都有正质量，且其纵标相位在圆周稠密。因此任一非零的有限相位多项式均有正的平均模方，$G$ 严格正定。

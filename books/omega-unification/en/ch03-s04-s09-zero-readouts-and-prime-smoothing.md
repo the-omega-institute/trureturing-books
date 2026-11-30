@@ -65,6 +65,35 @@ Apply $R_Q$ to each contrast. The expected score vectors of the two routes at an
 
 With the same calibrated axes, the zero $\pi$ S arc and the outer semicircle have equal travel time at the prescribed constant speed. At $R=1$ the horizontal spinor endpoints differ by right multiplication by $-i$, so their contrast is $(-1,0)$ and the two expected score vectors differ by at least $2c$. The sine coordinate alone has the same value for both candidates. Classical RH makes $R=|(\rho-1)/\rho|$ equal to one when the chart is calibrated by the Cayley modulus of an actual nontrivial zero. [Equal-clock S arc and horizontal phase](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
 
+Use [the transverse Cayley calibration in the Poisson preparation section](ch03-s04-poisson-preparations-and-clock-readouts.md). Let the detector receive $z=1/2+u+ih$, with known $h>0$ and real-coordinate offset $u$. Put $A=h^2+1/4$, $a=\sqrt A$, and $m=a/2$. Substituting the angular offset from that calibration into the two Hopf contrasts gives the complex record
+
+$$
+X_h(u)=-e^{i\beta(u)},\qquad \beta(u)=\frac{\pi u}{A+u^2}.
+$$
+
+Classical RH gives $u=0$ for an actual zero. Nonzero $u$ describes a detector error. The range of $\beta$ has length $\pi/a<2\pi$, so two ideal records agree exactly when $\beta(u)=\beta(v)$. Cross-multiplication gives $(u-v)(A-uv)=0$. The record therefore identifies $u$ uniquely on $[-a,a]$. Beyond that branch, $u$ and $A/u$ give identical records.
+
+`ARGUED` On $[-m,m]$, the derivative $\beta'(u)=\pi(A-u^2)/(A+u^2)^2$ lies between $12\pi/(25A)$ and $\pi/A$. Write $\operatorname{sinc}(t)=\sin t/t$, with value $1$ at zero. The largest half-angle between two records is $2\pi/(5a)<\pi$. Since $\operatorname{sinc}$ decreases on this range,
+
+$$
+\frac{12\pi}{25A}\operatorname{sinc}\!\left(\frac{2\pi}{5a}\right)|u-v|
+\le |X_h(u)-X_h(v)|
+\le \frac{\pi}{A}|u-v|.
+$$
+
+Differentiation at $u=0$ shows that the upper constant is sharp and the local inverse gain is $A/\pi$. Applying the preceding $R_Q$ to the real and imaginary parts multiplies the lower bound by $c$ and the upper bound by $3c$. At fixed absolute precision, the error scale for recovering the real-coordinate offset grows as $h^2$.
+
+We can also determine the exact worst-case inverse error for the raw Hopf pair. Fix an input separation $\ell\in[0,2m]$. The derivative $\beta'$ is even and decreases with $|u|$. Its integral over an interval of length $\ell$ is minimized when the interval touches either end of $[-m,m]$ and maximized at the center. The smallest chord distance is
+
+$$
+D(\ell)=2\min\!\left\{
+ \sin\frac{\beta(m)-\beta(m-\ell)}2,\;
+ \sin\beta(\ell/2)
+\right\}.
+$$
+
+The minimum uses both endpoints because chord distance increases up to angle $\pi$ and then decreases. With a joint Euclidean error bound $e$, two inputs can give the same report exactly when their chord distance is at most $2e$. The midpoint of the smallest interval containing all inputs compatible with a report attains exact worst-case error $\frac12\max\{\ell\in[0,2m]:D(\ell)\le2e\}$. For $a\ge4/5$ the largest angle is at most $\pi$, so the first term suffices in $D$.
+
 ## 3.4.1.1.9.2 What phase resolution survives as the arc shrinks? {#readout-ou-native-frame-phase-gram}
 
 `ARGUED` Use the transport angle of this rational right triangle with fixed gain $g>0$ and the centered symmetric signed zero spectrum. Record $m\geq2$ phases $e^{ijt\Gamma}$ of the same ordinate $\Gamma$, where $0\leq j<m$ and $t=g\Phi$. Their Gram matrix has entries $G_{jk}=F_\eta((j-k)t)$. Flat transport gives the all-ones matrix. For $t>0$ every zero has positive mass under the full-band law assuming classical RH, and the ordinate phases are dense on the circle. Every nonzero finite phase polynomial therefore has positive mean square, making $G$ positive definite.
