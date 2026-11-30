@@ -256,6 +256,16 @@ $$
 
 The trace of the frame rotation $H_\pm$ is therefore $4(1-2s_\pm^2)^2-1$. An observer retaining a full frame finds equal transports exactly when $s_\pm^2\in\{0,1\}$. For $0<\lambda<1$ and $0<a,b<\pi/2$, both preparations give a detectable frame difference. In this range at most one of the two gate orders can agree with the direct route on endpoint, logarithmic time and tangent frame together.
 
+Can finitely many squares detect flatness over the entire real parameter family? Set $a=b=h$ with $0<h<\pi/2$. Identity transport around the square reduces to
+
+$$
+\lambda h\in\pi\mathbb Z\quad\text{or}\quad(1-\lambda)h\in\pi\mathbb Z .
+$$
+
+Indeed, if both sines had unit magnitude, their phases would sum to an integer multiple of $\pi$, contrary to the allowed range of $h$. A single scale always misses infinitely many curved connections. For example, $\lambda=m\pi/h$ passes for every integer $m$.
+
+Measure the same connection at $h_1=\pi/(3\sqrt2)$ and $h_2=\pi/(3\sqrt3)$. Both squares return the frame exactly when $\lambda=0$ or $\lambda=1$. If $\lambda h_i$ is an integer multiple of $\pi$ at both scales, their irrational ratio forces $\lambda=0$. Choosing $(1-\lambda)h_i$ twice forces $\lambda=1$. A mixed choice gives $1=3m\sqrt2+3n\sqrt3$ for integers $m,n$, contradicting rational linear independence of $1,\sqrt2,\sqrt3$. Both remaining connections have zero curvature and give equal transport along any two paths with common endpoints on the spinor sphere. Dividing the two lengths $h_i$ by any common positive integer preserves the argument. Thus the two-scale criterion works in arbitrarily small angular neighborhoods with exact frame readings.
+
 ### Does origin-free ternary comparison determine the fourth corner? {#ou-native-ternary-rectangle}
 
 `ARGUED` In the quaternion representation of AXIOM-Ω in §39.1 of *Quantum Geometry*, the ternary operation is $[X,Y,Z]=X\bar YZ$ and the reading is $\kappa_\Omega(X,Y)=(1+\langle X,Y\rangle)/2$. Label the rectangle $Q=q_\pm,A=C_iQ,B=C_jQ,C=C_kQ$. Reflecting the $k$ coordinate carries all four vertices for one input to their counterparts for the other, so every pairwise reading agrees. Complete the three known vertices $A,Q,B$ in both orders and compare the predictions with the measured corner $C$. Then
