@@ -446,7 +446,7 @@ $$
 
 若 $P$ 也带误差，同一个波动会传入两个归一读数。考虑固定正谱矩系数下的临界情形 $J_6'(t_0)=0$、$M\ne0$。设 $\alpha=a+b$、$R_0=ab/\alpha$、$K=e t_0^2=c(1-t_0)^2$，取 $\lambda=3K/R_0$。直接展开得 $J_6-\lambda R=-2K+M(t-t_0)^3$。两候选份额 $t_\pm=m\pm\ell/2$ 的精确割线差为 $M\ell[3(m-t_0)^2+\ell^2/4]$。
 
-固定两候选的平均二阶矩 $S>0$，记有序差 $(p,q,w)=(\Delta P,\Delta Q,\Delta W)$，差限为 $\epsilon(r_P,r_Q,r_W)$，三系数非负且至少一项为正。这里取所有共同报告中的最坏间距，每个候选相对同一报告的容差是差限的一半。令 $\eta=\epsilon^{1/3}$、$(p,q,w)=\eta^3(\pi,\theta,\nu)$、$B=(\theta-2R_0S\pi)/(2\alpha)$。以 $z_\pm=P_\pm(t_\pm-t_0)$ 表示偏移，写 $z_+-z_-=\eta H$。用四阶矩差解出两偏移的中点 $\eta^2 B/H$，再代入 $W=KP^3+\lambda\alpha Pz^2+Mz^3$，便得
+固定两候选的平均二阶矩 $S>0$，记有序差 $(p,q,w)=(\Delta P,\Delta Q,\Delta W)$，差限为 $\epsilon(r_P,r_Q,r_W)$，三系数非负且至少一项为正。这里取所有共同报告中的最坏间距，每个候选相对同一报告的容差是差限的一半。令 $\eta=\epsilon^{1/3}$、$(p,q,w)=\eta^3(\pi,\theta,\nu)$、$B=(\theta-2R_0S\pi)/(2\alpha)$。以 $z_\pm=P_\pm(t_\pm-t_0)$ 表示偏移，写 $z_+-z_-=\eta H$。记两偏移的中点为 $j$。四阶矩给出 $q-2R_0Sp=2\alpha j\eta H$。若 $H=0$，则 $S\ell=-p(m-t_0)$，所以 $\ell\le |p|/S=O(\epsilon)$。下述顶点构造的间距有正的 $\epsilon^{1/3}$ 首项，故误差充分小时它超过零偏移差分支。在 $H\ne0$ 的分支上才有 $j=\eta^2 B/H$。将它代入 $W=KP^3+\lambda\alpha Pz^2+Mz^3$，便得下列[根方程](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7270252659)
 
 $$
 \begin{aligned}
