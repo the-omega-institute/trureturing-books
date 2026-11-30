@@ -261,6 +261,10 @@ $$
 
    若只读取终点坐标，两道门已经足够。按执行顺序，$1\to1001$ 给出 $W_k$，$30030\to30$ 给出 $W_j$，两者均与相位无关。每个门序列的右旋子互逆，左旋转把原 $H_i$ 向量的一项坐标送到实验室 $i$ 轴。考虑 $[31,62]$ 的十零点字典，要求高度差至少为 $48/5$，最佳固定坐标为 $W_k$，制备尺度约为 $\lambda=103.30204$。其最小间距为 $0.199161841928\ldots$。若允许选取任意投影轴，最佳间距可严格增大至约 $0.199161842088$。 [固定坐标的比较与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287114759) · [两门消相位](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287187477)
 
+   若每次曝光都从一份带有相同未知右相位的新制备出发，并且只用一道门，校准已知符号后，地址 $1,30,1001,30030$ 给出外积 $(\cos(2\alpha),\sin(2\alpha))^{\mathsf T}(W_k,W_j)$ 的四项。若指定待区分点对中没有两个不同高度的乘积等于 $(\lambda/2)^2$，固定曝光两次即可。$W_j$ 的两路相位报告的欧氏范数等于 $W_j$，而两个不同高度的正 $W_j$ 值相同恰当且仅当高度乘积为 $(\lambda/2)^2$。一次曝光在某个相位下会使所有高度报告同时归零。
+
+   若有指定点对的高度乘积等于 $(\lambda/2)^2$，精确区分需要且只需四次固定曝光。缺少任一项时，可取相位使仅缺项所在行非零。余下一项若读 $W_j$，两个高度的值相同。若读 $W_k$，两个高度的值符号相反，可用反向候选相位向量得到同一报告。四项齐全时，因 $W_j>0$，$W_j$ 列给出相位方向，另一列给出带符号的 $W_k$。若可根据报告选门，三次曝光已足够。先读 $\cos(2\alpha) W_j$，若非零则补读 $\cos(2\alpha) W_k$，否则读取正弦行的两项。只有两次自适应曝光时，两个高度可让第一报告同时为零，第二道门的选择相同，歧义仍可发生。 [固定曝光证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288044348) · [自适应曝光证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288093235)
+
    若已知相位带在内部高度 $t_0$ 跨过排序边界，排序会把两侧折叠起来。取边界 $0$ 且相位带在 $[-\pi/4,\pi/4]$ 内，或取边界 $\pi/4$ 且相位带在 $[0,\pi/2]$ 内。沿用连续高度模型及四种最短素数查询方案之一。记 $\theta(t)=2\arctan(1/(2t))$、$\theta_0=\theta(t_0)$，两侧偏离上限为 $A=\theta(T)-\theta_0$、$B=\theta_0-\theta(2T)$，相应高度为 $L(u)=\theta^{-1}(\theta_0+u)$、$R(v)=\theta^{-1}(\theta_0-v)$，其中 $0\le u\le A$、$0\le v\le B$。设 $\delta=2\arcsin(\min(1,\eta))$，最优最坏绝对高度误差为
    $$
    \frac12\max\bigl\{R(\min(B,A+\delta))-L(\min(A,B+\delta)),\
