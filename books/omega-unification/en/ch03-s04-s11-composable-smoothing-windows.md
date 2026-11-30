@@ -634,4 +634,15 @@ $$
 
 Multiplying the sum by $16/z$ gives $-9(1-z)-z^2(4-3z)-z^4(3-z)$, which is negative for $0<z<1$. Now take $t=(\log p)/6$. Unique factorization makes $p^{k/6}$ nonintegral for $1\le k<6$. The same $w$ can be decreased to exclude prime powers from all these windows. Only harmonic $6$ then retains $p$, giving prime term $-AW(0)(\log p)/(16\sqrt p)<0$. The same native gates have prime contributions of opposite signs at the two phase gains. Identifying that sign from the total instrument reading requires accounting for the corresponding pole and gamma backgrounds.
 
+`ARGUED` A delay scan can expose the prime term in the slope of the **total reading**. With the same fixed narrow window and unconditioned mean, denote the total by $H(t)$ and its right derivative minus its left derivative by $[H']_{t_0}$. Near either resonance the windows of all nonconstant harmonics are separated from frequency zero. The pole term is smooth. Here the gamma background is a smooth density convolved with the compact window, so differentiation may act on the smooth density. The constant harmonic has zero delay derivative. These backgrounds therefore make equal contributions to the two one-sided slopes.
+
+A prime power centered at $kt_0=\log n$ contributes a slope jump of $2A\cosh(aw)\,k b_k\Lambda(n)/\sqrt n$, since the central slope of $W$ changes from $+\cosh(aw)$ to $-\cosh(aw)$. With the windows strictly narrowed there are no coincident edge hits. Putting $z=p^{-1/2}$ gives
+
+$$
+[H']_{\log p}=2A\cosh(aw)\log p\sum_{k=1}^{6}k b_k z^k<0,\qquad
+[H']_{(\log p)/6}=\tfrac34 A\cosh(aw)(\log p)z>0 .
+$$
+
+The first sign follows from $16\sum k b_k z^k/z=(1-z)^2(6z^3-3z^2-9)$. At either delay the jump is the limit $\lim_{\epsilon\downarrow0}[H(t_0+\epsilon)-2H(t_0)+H(t_0-\epsilon)]/\epsilon$. The same gate reading can therefore distinguish the response at a single prime from its entire family of powers. At finite resolution the smooth background still contributes to the difference.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
