@@ -50,6 +50,19 @@ $$
 
 按 $H$ 的不可约型分解 $X_1=\bigoplus_\sigma V_\sigma\otimes M_\sigma$，Schur 引理给出 $G_1=\bigoplus_\sigma I_{V_\sigma}\otimes B_\sigma$，其中 $B_\sigma>0$。不同型之间的混合项为零，同一型内，只有 $B_\sigma$ 非标量才可能在源端正交的两支之间出现非零混合项。该型重数为一时，这些混合项全为零。整块只有一个型时，$v_1=0$ 正好检验 $B_\sigma$ 是否为标量。若有多个型，其中两个型上的标量不同就能使 $v_1>0$。标签刚性限定每个所选处至多出现一个本原标签，重数仍须另求。[辅助侧标签刚性](lean:D5/S3/Zeros/GRH/New/Trace/LabelRigidity.Data.hasRigidLabels_spaceW)
 
+**怎样用有限个 Hecke 读数确认一个本征系？** 回到 $W_j$ 的整个好形式空间，先固定一组好标签 $c$，用中心投影 $E_c$ 选出它的等型空间 $\tau_c\otimes M_c$，并记 $\operatorname{tr}_c(X)=\operatorname{tr}(E_cX)/\dim\tau_c$。给有限个等级外球面算子 $T_x$ 指定本征值 $\alpha_x$。偏差的平方和 $B_F=\sum_x(T_x-\alpha_x I)^*(T_x-\alpha_x I)$ 是半正定算子。一个向量在它的核中，恰好表示它通过了每一项读数检验。因为伴随由共轭处给出，$B_F$ 仍由有限支撑的 Hecke 元素表示。
+
+取实多项式 $R$，使 $R(0)=1$。只须核对两个精确的迹
+$$
+\begin{aligned}
+\operatorname{tr}_c((B_F R(B_F))^*B_F R(B_F))&=0,\\
+\operatorname{tr}_c(R(B_F))&=1.
+\end{aligned}
+$$
+第一式使 $B_F R(B_F)$ 在该型上为零，故 $P=E_cR(B_F)$ 是到 $\ker B_F\cap\operatorname{im}E_c$ 的正交投影。第二式表明核中恰有一份 $\tau_c$。其余球面算子与 $B_F$ 及等级群作用对易，在这唯一一份不可约型上各自为标量。因此这组有限读数已在所选型内确定完整的本征系，其余本征值为 $\operatorname{tr}_c(PT_y)$。Gram 压缩在这份型上也是标量，$\operatorname{tr}_c(PL_1^*L_1)$ 给出辅助提升的绝对范数增益平方。
+
+若第一式成立且 $\operatorname{tr}_c(P)>1$，还须证明其余算子在选中窗口内均为标量，或证明某一完整本征系的重数下界等于窗口重数。例如，取两个重数方向，已测的球面算子都为标量，而 Gram 为 $\operatorname{diag}(1,3)$。所测窗口的前两个 Gram 幂迹为 $4,10$。将一个未测算子及其共轭处的伴随均取为 $\operatorname{diag}(0,1)$ 会把窗口分成两个本征系，同一批读数却仍成立。要给出算术实例，须在明确的等级和好标签上核对上述两条迹恒等式，再用对应的提升核计算一个 Gram 迹。
+
 若 $s\ge2$，设 $0<\alpha\le\beta$ 是整块 Gram 的两端本征值。两侧的条件数 $\beta/\alpha$ 相同。把 Gram 压到任一源端正交归一对，得矩阵 $M$，其本征值满足 $\alpha\le\mu\le\nu\le\beta$。由 $M_{11}M_{22}\le(\mu+\nu)^2/4$ 以及 $h^2=1-\mu\nu/(M_{11}M_{22})$，得 $h\le(\nu-\mu)/(\nu+\mu)\le(\beta-\alpha)/(\beta+\alpha)$。取两端正交单位本征向量的归一化和与差便达等号。固定相位弦长 $\delta=|c_1-c_2|$，上文的参数在所有这些制备上的最大值遂为 $t_{\max}=\delta(\beta-\alpha)/(2\sqrt{\alpha\beta})$。若制备只许取某个至少二维的等型分量，公式用该分量自身的谱端点。
 
 一个有限矩阵算例可同时看清压缩与制备。在两份三维空间中取 $e=\operatorname{diag}(1,1,0)$，令 $p$ 的对角为 $(4,1,2)$，另有 $p_{13}=p_{31}=1$，其余项为零。$p$ 将第一坐标向量映到块外，$epe$ 在块内的矩阵为 $\operatorname{diag}(4,1)$。两侧分别乘 $2,3$，归一化谱均为 $\{1/5,4/5\}$，$v_i=9/25$。坐标轴这一对给出 $h=0$，改取它们的归一化和与差则有 $h=3/5$。给算例指定一对相反的单位相位，便有 $\delta=2$、$t_{\max}=3/2$，最大范数比为 $2$。
