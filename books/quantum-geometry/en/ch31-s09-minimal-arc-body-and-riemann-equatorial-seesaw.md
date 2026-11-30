@@ -46,6 +46,34 @@ $$
 \end{aligned}
 $$
 
+On the geometric side, take the filled meridional section $|w|\le h(u)$, where $h(u)=\sqrt{1/2-(u-1/2)^2}-1/2$. The axial readout $(u,w)\mapsto u$ collapses the transverse interval $[-h(u),h(u)]$ to one point. An estimate of $w$ from $u$ alone has worst-case error at least $h(u)$, since the two endpoints are $2h(u)$ apart. The estimate $0$ attains that bound. The projection is nonexpansive in the Euclidean norm. The transverse reconstruction error reaches its maximum $(\sqrt2-1)/2$ at the equator.
+
+On the arithmetic side the axial readout is $\rho\mapsto\operatorname{Re}\rho$. For $s=1/2+\delta+it\ne0$, the signed deviation of the squared Cayley modulus from the unit circle is
+
+$$
+\left|\frac{s-1}{s}\right|^2-1
+=-\frac{2\delta}{(1/2+\delta)^2+t^2}.
+$$
+
+At fixed nonzero $\delta$, the magnitude decays as $|t|^{-2}$ as $|t|$ grows. Taking classical RH as an input constrains this axial reading of the zeros to $\delta=0$. The three anchors compare the axial intervals and their reflections. To record the zero heights as well, choose a coordinate chart on the outer circle of each transverse section of the revolved body. For $0<u<1$ and $t\in\mathbb R$, set
+
+$$
+q(t)=1-\frac{1}{1/2+it},
+\qquad
+E(u,t)=(u,h(u)q(t)).
+$$
+
+The phase $q(t)$ runs through the unit circle with $1$ removed. Given $E(u,t)=(u,w)$, take $q=w/h(u)$ and recover the height from $t=\operatorname{Im}(1/(1-q))$. Transporting each zero through this chart preserves its multiplicity. The reflection $u+it\mapsto1-u+it$ keeps $q$ and takes the axial position to $1-u$. Classical RH thus places the transported points on the equator $u=1/2$, where the normalized azimuth $q$ equals the Cayley image of the zero. An off-axis point can also be recovered from $(u,w)$. Retaining only $q$ discards $u$.
+
+The Euclidean chord on a fixed section measures the sensitivity of this readout. Write $D(t)=t^2+1/4$. Putting the two reciprocal terms in the difference of the phases over a common denominator gives
+
+$$
+\bigl\lVert E(u,t)-E(u,t')\bigr\rVert
+=\frac{h(u)|t-t'|}{\sqrt{D(t)D(t')}}.
+$$
+
+For $|t|,|t'|\le T$ and $T>0$, the ratio of chord length to height difference lies between $h(u)/(T^2+1/4)$ and $4h(u)$. The two bounds are approached as the heights coalesce near $T$ and near $0$, respectively. Reconstruction becomes more sensitive near the tips or as the height range grows. This chart gives one way to transport a given set of zeros. Selecting the spectral points from observables on the arc body itself still requires a dynamical or measurement definition.
+
 Across the **`0 · 1/2 · 1` three-anchor symmetry spine**, causal cavity geometry and critical-strip spectral theory align along three exact structural correspondences:
 
 1. **Two-Pole Symmetric Closure (`0` and `1`)**: In $\mathcal{B}_\Omega$, $u = 0$ is the past launch pole where conjugate arcs $(\Gamma_+, \Gamma_-)$ part with orthogonal Gram excess $\frac{1}{4}$ ([`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)), and $u = 1$ is the future re-closure pole where the loop cancels identically ([`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)); in the completed Riemann spectrum, $s = 0$ and $s = 1$ are the left and right boundary poles of the critical strip $0 \le \operatorname{Re}(s) \le 1$, where the pole-cleared reading [`xi_reading_eq_completed_zeta`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta) locks symmetrically to $\operatorname{xiReading}(0) = \operatorname{xiReading}(1) = \frac{1}{2}$ ([`xi_reading_endpoint_values`](lean:D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values) in Clause 1 of [@thm-ch31-arc-rh-critical-adelic-explicit-anchors]).

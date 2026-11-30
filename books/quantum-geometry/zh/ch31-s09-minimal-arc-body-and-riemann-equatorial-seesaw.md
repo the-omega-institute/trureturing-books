@@ -46,6 +46,34 @@ $$
 \end{aligned}
 $$
 
+几何侧取填满的子午截面 $|w|\le h(u)$，其中 $h(u)=\sqrt{1/2-(u-1/2)^2}-1/2$。轴向读出 $(u,w)\mapsto u$ 将横向区间 $[-h(u),h(u)]$ 压到同一点。只凭 $u$ 估计 $w$ 时，区间两端相距 $2h(u)$，所以最坏误差至少为 $h(u)$，取估计值 $0$ 恰好达到这一界。投影本身在欧氏范数下不放大误差，横向重建误差却在赤道达到最大值 $(\sqrt2-1)/2$。
+
+算术侧的轴向读出为 $\rho\mapsto\operatorname{Re}\rho$。对 $s=1/2+\delta+it\ne0$，凯莱模方相对于单位圆的有符号偏差恰为
+
+$$
+\left|\frac{s-1}{s}\right|^2-1
+=-\frac{2\delta}{(1/2+\delta)^2+t^2}.
+$$
+
+对固定的非零 $\delta$，偏差幅度随 $|t|$ 增大按 $|t|^{-2}$ 衰减。以经典 RH 为输入只约束零点的这个轴向读出，将 $\delta$ 固定为零。三锚对应比较两个轴向区间及其反射。要同时记下谱高，可在旋转体的每个横截面外圆上选取一个坐标图。对 $0<u<1$、$t\in\mathbb R$，设
+
+$$
+q(t)=1-\frac{1}{1/2+it},
+\qquad
+E(u,t)=(u,h(u)q(t)).
+$$
+
+$q(t)$ 在单位圆上遍历除 $1$ 外的各点。从 $E(u,t)=(u,w)$ 先取 $q=w/h(u)$，再由 $t=\operatorname{Im}(1/(1-q))$ 恢复谱高。在这个坐标图上搬运零点时，每个点保留原来的重数。反射 $u+it\mapsto 1-u+it$ 保持 $q$，只把轴向位置换成 $1-u$。因此经典 RH 将这些点放到赤道 $u=1/2$，并使归一化方位 $q$ 等于零点的凯莱像。一般的离轴点仍可从 $(u,w)$ 恢复 $u+it$，只保留 $q$ 则会丢失 $u$。
+
+同一截面上的欧氏弦长可以直接衡量这次读出的精度。令 $D(t)=t^2+1/4$。将两个 $q$ 的倒数项通分，得到
+
+$$
+\bigl\lVert E(u,t)-E(u,t')\bigr\rVert
+=\frac{h(u)|t-t'|}{\sqrt{D(t)D(t')}}.
+$$
+
+在 $|t|,|t'|\le T$（$T>0$）时，弦长与谱高差之比介于 $h(u)/(T^2+1/4)$ 和 $4h(u)$ 之间。让两个谱高分别在 $T$ 附近或在 $0$ 附近趋于重合，就能逼近两端。靠近两极或增大谱高范围都会放大逆向重建误差。上述坐标图给出了搬运既有零点的一种方式。圆弧体本身的可观测量如何选出这些谱点，仍需要动力学或测量上的定义。
+
 两座看似相隔千里的几何与算术结构，沿着 **`0 · 1/2 · 1` 三锚对称骨架**呈现出分毫不差的三重对应：
 
 1. **两极对称闭合（`0` 与 `1`）**：在 $\mathcal{B}_\Omega$ 中，$u = 0$ 是正反共轭圆弧 $(\Gamma_+, \Gamma_-)$ 以正交余量 $\frac{1}{4}$（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）分岔出发的“过去极点”，$u = 1$ 是双弧凭链回路守恒（[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)）重新聚拢收口的“未来极点”；在完备黎曼谱中，$s = 0$ 与 $s = 1$ 恰是临界带 $0 \le \operatorname{Re}(s) \le 1$ 的左右边界极点，去极点完备读数 [`xi_reading_eq_completed_zeta`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta) 在两端对称锁定精确有理值 $\operatorname{xiReading}(0) = \operatorname{xiReading}(1) = \frac{1}{2}$（下文 [@thm-ch31-arc-rh-critical-adelic-explicit-anchors] 第 1 款 [`xi_reading_endpoint_values`](lean:D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values)）。
