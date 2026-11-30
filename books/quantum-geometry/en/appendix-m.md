@@ -378,7 +378,7 @@ A Jensen disk estimate first bounds the multiplicity sum in the same window with
 :::
 
 ::: {.remark #rem-appm-burnol-li-multiplicity-penalty title="The Burnol–Li Multiple-Zero Penalty and Subsequence Rates (Literature and manual derivation)"}
-Use the full-space distance $d_N$ from [@prop-ch34-nyman-beurling-frozen-facts]. First use the externally verified RH ([@conj-riemann-hypothesis]). Let $\mathcal Z$ be the set of distinct nontrivial zeros, including both signs of the imaginary part, and let $m_\rho\ge1$ be the analytic multiplicity. The frozen mass identity in items 2–3 of [@prop-ch34-li-sagitta-frozen], together with $\rho(1-\rho)=|\rho|^2$, gives the manual consequence
+Use the full-space distance $d_N$ from [@prop-ch34-nyman-beurling-frozen-facts]. Apply the frozen theorem [@conj-riemann-hypothesis]. Let $\mathcal Z$ be the set of distinct nontrivial zeros, including both signs of the imaginary part, and let $m_\rho\ge1$ be the analytic multiplicity. The frozen mass identity in items 2–3 of [@prop-ch34-li-sagitta-frozen], together with $\rho(1-\rho)=|\rho|^2$, gives the manual consequence
 
 $$
 C_{\mathrm{Li}}:=2\lambda_1
@@ -649,7 +649,7 @@ Hence $\varepsilon<Q(\delta,T)$ confines every zero up to that height to $|\oper
 
 These are manual consequences of the decomposition above, not separately checked in Lean. They do not supply $\Delta\le\varepsilon$; evaluating a finite part still requires a complete zero table, actual analytic multiplicities and a tail bound covering the remaining zeros. An arbitrary sublist that is not closed under reflection and conjugation cannot stand in for these complete orbits.
 
-**Trial sequences first localize zeros, then constrain multiplicity (manual consequence).** This paragraph does not assume external RH. Let integers $N_j\ge2$ tend to infinity, let $v_j\in V_{N_j}$, and suppose $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. If a real $\varepsilon\ge0$ satisfies
+**Trial sequences first localize zeros, then constrain multiplicity (manual consequence).** This argument derives zero localization independently. Let integers $N_j\ge2$ tend to infinity, let $v_j\in V_{N_j}$, and suppose $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. If a real $\varepsilon\ge0$ satisfies
 
 $$
 A:=\liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon<\infty,
@@ -739,7 +739,7 @@ Each finite-scale loss is at most $\sigma/4$, and this form also covers $\mathca
 :::
 
 ::: {.problem #prob-appm-nyman-first-li-subsequence-rate title="A Trial Subsequence Attaining the First Li Mass"}
-Without invoking external RH or assuming $\zeta'(\rho)\ne0$ or a negative derivative-moment estimate that presupposes it, construct $N_j\to\infty$, $v_j\in V_{N_j}$ and full-space error bounds $U_j$ such that $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$. By [@rem-appm-burnol-li-multiplicity-penalty], this already implies both RH localization and Simple Zeros, while requiring less than the full asymptotic $d_N^2\sim C_{\mathrm{Li}}/\log N$ at every dimension. This book supplies no such construction.
+Without invoking the frozen theorem [@conj-riemann-hypothesis] or assuming $\zeta'(\rho)\ne0$ or a negative derivative-moment estimate that presupposes it, construct $N_j\to\infty$, $v_j\in V_{N_j}$ and full-space error bounds $U_j$ such that $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$. By [@rem-appm-burnol-li-multiplicity-penalty], this already implies both RH localization and Simple Zeros, while requiring less than the full asymptotic $d_N^2\sim C_{\mathrm{Li}}/\log N$ at every dimension. This book supplies no such construction.
 :::
 
 The remaining window and spectral-perturbation proofs are organized by their arithmetic objects:

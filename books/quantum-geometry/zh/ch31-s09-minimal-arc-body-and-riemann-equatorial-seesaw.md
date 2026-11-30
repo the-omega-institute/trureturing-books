@@ -213,7 +213,7 @@ $$
 
 ## 31.9.3 极小圆弧体与黎曼临界线的四重对偶总表及离轴破缺定量审计 {#sec-ch31-9-3}
 
-我们将极小圆弧体与黎曼临界线赤道谱守恒及 $m$ 步拉锯平衡模型、四重对偶总表、外部形式化与经典文献边界及精确有理对账算例正式汇总如下：
+我们将极小圆弧体与黎曼临界线赤道谱守恒及 $m$ 步拉锯平衡模型、四重对偶总表、冻结定理与经典文献边界及精确有理对账算例正式汇总如下：
 
 ::: {.definition #def-ch31-arc-body-riemann-seesaw-duality title="极小圆弧体与黎曼临界线赤道自对偶谱守恒及 m 步拉锯平衡模型（MODEL）"}
 在三元流形 $\mathbb{T}_3 \cong S^3(1)$ 与原初极小圆弧时空体 $\mathcal{B}_\Omega$ 上，定义**赤道自对偶谱守恒与拉锯平衡综合模型**（`MODEL`）$\mathfrak{S}_{\mathrm{ARC\text{-}RH}} = \bigl(\mathcal{B}_\Omega,\; \{0, \frac{1}{2}, 1\},\; k_{\mathrm{ramp}},\; \det\mathbf{G},\; \mathcal{E}_{\mathrm{total}}(m; x)\bigr)$：
@@ -234,8 +234,8 @@ $$
 | **3. 最优步数与 `1/2` 起源** | 琴森凸性使 $m$ 段圆弧链在对称等分步角处最小化累积正矢 | $m$ 步 $\theta$-提升拉锯对偶：入口残差 $\frac{x}{m}$ 加分母税 $m$ 在 $m_* \asymp x^{1/2}$ 锁死 $2x^{1/2}$ | 边界切向误差发散（$m \ll \sqrt{x}$）或中间素分母复杂度雪崩（$m \gg \sqrt{x}$） |
 | **4. 各向同性谱磨光** | 赫维茨／LPS 素旋子（`hurwitz_core_unit`、`lps_hecke_traces`）编织无折角圆弧纺锤 | 狄利克雷 GRH 保证全部模 $q$ 互素同余类 $\pi(X; q, a)/X$ 一致 $O(X^{-1/2}\ln(qX))$ 平方根相消 | 素数分布出现方向性偏聚褶皱，流形退化出 $90^\circ$ 光锥小菱形折角尖刺 |
 
-::: {.remark #rem-ch31-alpoge-landau-seesaw-literature title="外部形式化证明凭据、经典数论与自守提升文献及未决开放前沿边界（文献结果 / OPEN）"}
-为严守本书认识论分层契约，我们将外部形式化事实、经典数学文献与未决开放边界明确区分如下：
+::: {.remark #rem-ch31-alpoge-landau-seesaw-literature title="冻结的 RH 与狄利克雷 GRH、经典数论与自守提升文献及未决开放前沿边界（文献结果 / OPEN）"}
+为严守本书认识论分层契约，我们将冻结定理、经典数学文献与未决开放边界明确区分如下：
 
 1. **经典解析数论、行列式与自守拉锯对偶文献（`文献结果`，超出 [@thm-ch31-arc-rh-omega-axiom-free-anchors]–[@thm-ch31-arc-rh-critical-adelic-explicit-anchors] 的部分未在本书锁文件形式化）**：完备 $\xi(s)$ 函数方程与临界线猜想源于 B. Riemann（1859）；非负系数狄利克雷级数在收敛横坐标实轴点必有奇点的单侧正性引理源于 E. Landau（*Math. Ann.* **61**, 527–550, 1905）；正定格拉姆行列式对角积上界源于 J. Hadamard（*Bull. Sci. Math.* **17**, 240–246, 1893）；正交—辛／酉群对偶约化对的 $\theta$-提升拉锯恒等式（seesaw dual reductive pairs）源于 S. S. Kudla（*Progr. Math.* **46**, 244–268, 1984）；紧致四元数拉马努金素旋子图源于 A. Lubotzky, R. Phillips & P. Sarnak（*Combinatorica* **8**, 261–277, 1988）。
 

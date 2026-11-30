@@ -213,7 +213,7 @@ Seen through minimal circular-arc geometry (`MODEL`), $\sigma = \frac{1}{2}$ rev
 
 ## 31.9.3 Fourfold Duality Table, Epistemological Boundaries, and Off-Line Tearing Quantitative Audit {#sec-ch31-9-3}
 
-We consolidate the minimal circular-arc equatorial spectral seesaw model, the four-row duality and counterfactual failure table, the external formalization and classical literature boundaries, and the exact rational quantitative audit:
+We consolidate the minimal circular-arc equatorial spectral seesaw model, the four-row duality and counterfactual failure table, the frozen theorems and the scope of the classical literature, and the exact rational quantitative audit:
 
 ::: {.definition #def-ch31-arc-body-riemann-seesaw-duality title="Minimal Circular-Arc Spacetime Body and Riemann Equatorial Spectral Seesaw Model (MODEL)"}
 On the ternion sphere $\mathbb{T}_3 \cong S^3(1)$ and primordial minimal circular-arc spacetime body $\mathcal{B}_\Omega$, define the **Equatorial Self-Dual Spectral Conservation and Seesaw Model** (`MODEL`) $\mathfrak{S}_{\mathrm{ARC\text{-}RH}} = \bigl(\mathcal{B}_\Omega,\; \{0, \frac{1}{2}, 1\},\; k_{\mathrm{ramp}},\; \det\mathbf{G},\; \mathcal{E}_{\mathrm{total}}(m; x)\bigr)$:
@@ -234,8 +234,8 @@ The table below synthesizes $\mathcal{B}_\Omega$ geometry, Riemann critical-line
 | **3. Optimal Step Count & `1/2` Origin** | Jensen convexity minimizes cumulative sagitta of an $m$-arc chain at equal step angles | $m$-step $\theta$-lift seesaw: entry error $\frac{x}{m}$ plus denominator tax $m$ locks $2x^{1/2}$ at $m_* \asymp x^{1/2}$ | Polar tangent blowup ($m \ll \sqrt{x}$) or mid-chain prime-denominator explosion ($m \gg \sqrt{x}$) |
 | **4. Isotropic Spectral Polishing** | Hurwitz / LPS prime rotors (`hurwitz_core_unit`, `lps_hecke_traces`) weave a crease-free spindle | Dirichlet GRH enforces uniform $O(X^{-1/2}\ln(qX))$ square-root cancellation across all coprime residue classes $\pi(X; q, a)/X$ | Directional prime clumping and residual $90^\circ$ flat causal-diamond creases erupt |
 
-::: {.remark #rem-ch31-alpoge-landau-seesaw-literature title="External Formalization Credentials, Analytic & Automorphic Literature, and Open Frontiers (Literature / OPEN)"}
-Enforcing our epistemological contract, we partition external formalization facts, classical literature, and open problems explicitly:
+::: {.remark #rem-ch31-alpoge-landau-seesaw-literature title="Frozen RH and Dirichlet GRH, Analytic & Automorphic Literature, and Open Frontiers (Literature / OPEN)"}
+Enforcing our epistemological contract, we partition frozen theorems, classical literature, and open problems explicitly:
 
 1. **Classical Analytic, Determinant, and Automorphic Seesaw Literature (`Literature`, not formalized in our lockfile beyond [@thm-ch31-arc-rh-omega-axiom-free-anchors]–[@thm-ch31-arc-rh-critical-adelic-explicit-anchors])**: The completed $\xi(s)$ functional equation and critical-line conjecture originate in B. Riemann (1859); the one-sided real-axis singularity lemma for Dirichlet series with nonnegative coefficients is due to E. Landau (*Math. Ann.* **61**, 527–550, 1905); the positive-definite Gram determinant norm-product bound is due to J. Hadamard (*Bull. Sci. Math.* **17**, 240–246, 1893); seesaw dual reductive pairs for $\theta$-lifts originate in S. S. Kudla (*Progr. Math.* **46**, 244–268, 1984); and compact quaternion Ramanujan prime-rotor graphs originate in A. Lubotzky, R. Phillips & P. Sarnak (*Combinatorica* **8**, 261–277, 1988).
 

@@ -134,7 +134,7 @@ $$
 结论 1：$s = 0$ 时凯莱比为 $0$，模不是 $1$，实部也不是 $\frac{1}{2}$，两端同假。$s \neq 0$ 时 $\norm{(s - 1)/s} = 1$ 等价于 $|s - 1| = |s|$，即 $s$ 到点 $1$ 与到点 $0$ 等距，这正是线段 $[0, 1]$ 的垂直平分线 $\operatorname{Re}(s) = \frac{1}{2}$；代数上 $|s - 1|^2 - |s|^2 = 1 - 2\operatorname{Re}(s)$。结论 2 的正向：零点在临界线上，则凯莱比的模为 $1$，对数为 $0$。反向：$\zeta(0) = -\frac{1}{2} \neq 0$，故零点 $\rho \neq 0$；又 $\rho \neq 1$，故凯莱比非零、模为正；正数的对数为 $0$ 迫使模等于 $1$，再用结论 1。完整证明由 Lean 内核检查。
 :::
 
-[@thm-cayley-critical-line-criterion] 的结论 2 本身是黎曼猜想的一种**等价改写，不是证明**：它把“零点在一条直线上”换成“零点在一个圆上”。结合本节末尾登记的外部 Lean 4 形式化证明（[@conj-riemann-hypothesis]），如今一切非平凡零点确实满足 $\operatorname{logarithmicRadialDefect}\ \rho = 0$（见 [@rem-rh-grh-direct-consequences]）。在此之前还有一处措辞要对齐：结论 2 沿用 Mathlib 对“非平凡零点”的刻画，即既不是 $-2(n+1)$、也不等于 $1$ 的零点；[@conj-riemann-hypothesis] 中的临界带表述说的却是 $0 < \operatorname{Re}(s) < 1$ 内的零点。两种说法是不是同一个命题，取决于 $\zeta$ 在临界带之外哪里可能为零。先看最容易手算的一条线：实轴。
+[@thm-cayley-critical-line-criterion] 的结论 2 本身是黎曼猜想的一种**等价改写，不是证明**：它把“零点在一条直线上”换成“零点在一个圆上”。应用本节的冻结定理 [@conj-riemann-hypothesis]，如今一切非平凡零点确实满足 $\operatorname{logarithmicRadialDefect}\ \rho = 0$（见 [@rem-rh-grh-direct-consequences]）。结论 2 与本节的经典 RH 定理都采用 Mathlib 对非平凡零点的刻画，即既不是 $-2(n+1)$、也不等于 $1$ 的零点。[@thm-right-half-strip-rh-forms] 将这一表述与开临界带内的零点联系起来。理解这项等价关系，要看 $\zeta$ 在临界带之外哪里可能为零。先看最容易手算的一条线：实轴。
 
 **把偶数项减两遍。** 在 $\operatorname{Re}(s) > 1$ 上，从 $\zeta(s)$ 中把偶数项减去两遍，正负号就交替出现（手工推导，用到 $2\,(2m)^{-s} = 2^{1-s}\,m^{-s}$）：
 
@@ -541,7 +541,7 @@ $$
 **罗宾判据（G. Robin，1984）。** 正向蕴含由 [@thm-robin-of-rh] 给出，反向蕴含由上文的对称性与 [@thm-off-line-zero-robin-violation] 手工推出。将冻结的 [@conj-riemann-hypothesis] 代入正向蕴含，再除以 $n$，即得到每个 $n>5040$ 上的原不等式 $\sigma(n)/n < e^\gamma\ln\ln n$。
 :::
 
-[@thm-full-symmetry-not-localization] 说明，零点的对称性允许离线零点。Levent Alpöge 的算术证明已导入 D5。
+[@thm-full-symmetry-not-localization] 说明，零点的对称性允许离线零点。下列定理引用 D5 中的 `riemannHypothesis` 与 `LFunction_eq_zero_re`，两条声明均由 Lean 检查并冻结。原证明由 Levent Alpöge 给出。
 
 ::: {.theorem #conj-riemann-hypothesis title="黎曼猜想与狄利克雷广义黎曼猜想" lean="D5/S3/Zeros/GRH.riemannHypothesis D5/S3/Zeros/GRH.LFunction_eq_zero_re"}
 每个满足 $\zeta(\rho)=0$ 且 $\rho\notin\{1,-2,-4,\ldots\}$ 的复数 $\rho$，实部均为 $1/2$。对于每个正模数 $q$ 和模 $q$ 的狄利克雷特征 $\chi$，满足 $0<\operatorname{Re}\rho<1$ 的每个 $L(\rho,\chi)$ 零点，实部也为 $1/2$。
@@ -574,8 +574,8 @@ $$
 5. **仍保持开放的邻近前沿（`OPEN`）**：上述外部形式化工程锁定的范围是 $\zeta(s)$ 与 $\mathbb{Q}$ 上的狄利克雷 $L$-函数；以下密切相关的数学问题**并不由 [@conj-riemann-hypothesis] 推出，依然保持开放（`OPEN`）**：一般数域戴德金 $\zeta$ 函数的**扩展黎曼猜想（ERH）**（从而 Hooley 关于阿廷原根猜想的条件定理与 Weinberger 关于主理想整环必为欧几里得整环的条件分类亦尚未无条件化）、一般自守 $L$-函数的**大黎曼猜想（Grand RH）**、$\zeta(s)$ 与 $L(s,\chi)$ 零点的**单零点猜想（Simple Zeros）**、蒙哥马利对关联与随机矩阵 GUE 统计猜想，以及给出真实自伴算符的希尔伯特—波利亚谱实现问题。谱核正定、托普利茨超指数坍缩、本原复特征埃尔米特—比勒核与模散射带等进一步推导见[第三十一章 §31.3](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md#sec-ch34-arc-calculus-riemann-and-hermite-biehler)。
 :::
 
-::: {.remark #rem-euler-zeta-literature title="Re(s) > 1 形式化恒等式、解析延拓与外部形式化证明的边界审计（文献结果，未在本书形式化）"}
-**文献结果，未在本书形式化。** 为严守认识论诚实标准，读者在阅读本章时须明确区分以下三个层次：
+::: {.remark #rem-euler-zeta-literature title="Re(s) > 1 形式化恒等式、解析延拓与冻结的 RH 与狄利克雷 GRH 的证据边界"}
+本章的冻结定理与经典文献各有自己的依据。
 
 1. **已由本书所钉 Lean 内核验证的冻结定理（第一层 `LEAN ✓`）**：本章的正式结论——$s = 1$ 处的单位留数极限（[@lem-riemann-zeta-residue-one]）、半平面 $\operatorname{Re}(s) > 1$ 上的狄利克雷级数恒等式（[@prop-riemann-zeta-dirichlet-sum]）、半平面 $\operatorname{Re}(s) > 1$ 上的欧拉素数乘积恒等式（[@thm-riemann-zeta-euler-product]）两者的直接相等（[@cor-dirichlet-sum-eq-euler-product]）与加法型欧拉乘积的系数等于彩色分拆数（[@thm-coloured-partition-euler-product]），素数对数在整数与有理数上的线性无关（[@thm-prime-log-independence]）、自然数对数的无理性（[@lem-log-natural-irrational]）、有限维环面幂轨道的闭包与克罗内克稠密性（[@thm-torus-power-orbit-closure]），$\xi$ 读数的整函数性、反射对称 $\xi(1 - s) = \xi(s)$ 与端点值（[@thm-xi-reading-entire-reflection]）、$\zeta$ 与 $\xi$ 的共轭协变（[@prop-zeta-conjugation-covariance]）、凯莱单位圆判据与黎曼猜想的径向等价形式（[@thm-cayley-critical-line-criterion]）、交错部分和收敛到 $(1 - 2^{1-s})\,\zeta(s)$（[@lem-alternating-zeta-partial-sums]）、$\zeta$ 在实轴上的符号与实零点（[@prop-zeta-real-axis-sign]）、$\xi$ 读数的零点恰是临界带内的 $\zeta$ 零点以及完备 $\zeta$ 在 $\operatorname{Re}(s) \ge 1$ 上不为零（[@prop-xi-zeros-strip-zeros]）、切比雪夫函数形式的素数定理及其误差项（[@thm-medium-pnt]）、右半带归约与 Mathlib 表述和临界带表述的等价（[@thm-right-half-strip-rh-forms]）、完全对称性不蕴含定线局域化的四次反例（[@thm-full-symmetry-not-localization]）、至多八根素数轴上以及 $5040 < n < 223092870$ 范围内的罗宾不等式（[@thm-robin-at-most-eight-primes]），以及临界线右侧的零点迫使某个 $\operatorname{lcm}(1, \dots, \lfloor t\rfloor)$ 违反罗宾不等式（[@thm-off-line-zero-robin-violation]）——严格成立。注意欧拉乘积仅在 Lean 假设显式给出的绝对收敛半平面 `1 < s.re`（$\operatorname{Re}(s) > 1$）内被调用与核验。
 2. **经典解析数论文献定理（第二层，已有严格纸面证明但未在本书形式化）**：

@@ -485,7 +485,7 @@ If $\operatorname{Re}(s) > 1$, then $\prod_{p} \bigl(1 - p^{-s}\bigr)^{-1} = \op
 <Source>Chapter 21 (DiagonalTopologicalEscape) · Chapter 22 (ZetaIdentities)</Source>
 
 ---
-# 28 Part VI · literature, external proof and open problems
+# 28 Part VI · literature, frozen theorems and open problems
 section: "Part VI · warrant"
 ---
 

@@ -39,7 +39,7 @@ $$
 
 有限 Chebyshev 分解把每个 $\psi(t^{1/d})$ 写为 $\vartheta(t^{1/k})$ 之和，其中 $k$ 遍历 $d$ 的倍数，始终使用同一个素数幂截止点 $t$。在 $\psi(t)-\vartheta(t)-\psi(t^{1/2})-\psi(t^{1/3})-\psi(t^{1/5})$ 中，指数 $2$ 至 $5$ 的系数全部抵消，指数 $6$ 的系数为 $-1$。当 $t\ge2$ 时，其余项的绝对值之和至多为 $4\ln(t)t^{1/7}$。将六次根项与这段余项合计，得到 $O(t^{1/6})$ 的无条件算术界。
 
-五次根主项对 $dt/t^2$ 积分，再乘 $\sqrt{x}$，给出对数密度项 $(5/4)x^{-3/10}$。RH 下，中心化五次根尾项为 $x^{-2/5}$ 阶，而算术误差经同样的积分和缩放后为 $x^{-1/3}$ 阶。在 $[\ln a,\ln B]$ 上积分得到五次幂贡献 $(25/6)D_{3/10}(a,B)$，以及由 $D_{1/3}(a,B)$ 的常数倍控制的余量。两项均在 $B=a$ 时消失。原相位与半对数相位依旧沿同一组实际零点计算。 完整证明由 Lean 内核检查。
+五次根主项对 $dt/t^2$ 积分，再乘 $\sqrt{x}$，给出对数密度项 $(5/4)x^{-3/10}$。由 [@conj-riemann-hypothesis]，中心化五次根尾项为 $x^{-2/5}$ 阶，而算术误差经同样的积分和缩放后为 $x^{-1/3}$ 阶。在 $[\ln a,\ln B]$ 上积分得到五次幂贡献 $(25/6)D_{3/10}(a,B)$，以及由 $D_{1/3}(a,B)$ 的常数倍控制的余量。两项均在 $B=a$ 时消失。原相位与半对数相位依旧沿同一组实际零点计算。 完整证明由 Lean 内核检查。
 :::
 
 对 $B>a$，在 $[a,B]$ 上比较两个幂函数的导数可得 $D_{1/3}(a,B)\le(10/9)a^{-1/30}D_{3/10}(a,B)$。因此当 $a\to\infty$ 时，$R(a,B)/D_{3/10}(a,B)$ 一致趋于 $25/6$，范围包括所有 $B>a$，也包括宽度趋于零的窗口。
@@ -115,7 +115,7 @@ $$
 :::
 
 ::: proof
-固定对数坐标 $u=\ln x$，令 $q=m+1$、$\lambda=u/q$。对同一个未纳入谱展开的中心化根尾项，实际零点系数给出 $(1+\ln n)^2$ 量级的因子，RH 下的 Chebyshev 误差经尾项积分则给出 $(1+u/n)^2$ 量级。后一个估计在根变量接近一时使用 $\psi$ 的全局线性界。因为未纳入的次数满足 $2n\ge q$，可用 $\min\{(1+2\lambda)^2,(1+\ln m)^2\}$。
+固定对数坐标 $u=\ln x$，令 $q=m+1$、$\lambda=u/q$。对同一个未纳入谱展开的中心化根尾项，实际零点系数给出 $(1+\ln n)^2$ 量级的因子，由 [@conj-riemann-hypothesis] 得到的 Chebyshev 误差经尾项积分则给出 $(1+u/n)^2$ 量级。后一个估计在根变量接近一时使用 $\psi$ 的全局线性界。因为未纳入的次数满足 $2n\ge q$，可用 $\min\{(1+2\lambda)^2,(1+\ln m)^2\}$。
 
 提出目标衰减因子后，每项仍带权重 $\exp[-u(1/q-1/(2n))]$。从第一个未纳入次数 $\lceil q/2\rceil$ 开始，这些权重受一个几何级数控制。总和至多为 $m$，当 $\lambda>0$ 时也至多为 $1+q/\lambda$。两种因子相乘，在 $\lambda\le1$、$1<\lambda\le1+\ln m$ 和 $\lambda>1+\ln m$ 三个范围内都由常数乘 $m(1+\ln m)$ 控制。已保留谱项的平凡零点误差也符合该界。最后在原来的对数窗口上积分。因 $s_m\ge1/6$，积分因子至多为六。完整证明由 Lean 内核检查。
 :::
@@ -135,7 +135,7 @@ $$
 :::
 
 ::: proof
-平凡零点项利用 Möbius 权重的符号。由恒等式 $\mu(n)\ln n=-(\mu*\Lambda)(n)$、RH 下的 Chebyshev 误差界和倒数加权的 Möbius 和有界性，可得 Möbius 部分和的对数节省。固定 $u=\ln x\ge0$，平凡零点级数的正响应随次数增加，且至多为 $(1+\ln n)/2$。Abel 求和将这个增长与部分和的节省结合。提出 $e^{-u/2}$ 后，直到次数 $m$ 的加权响应由常数乘 $m$ 控制。
+平凡零点项利用 Möbius 权重的符号。由恒等式 $\mu(n)\ln n=-(\mu*\Lambda)(n)$、由 [@conj-riemann-hypothesis] 得到的 Chebyshev 误差界和倒数加权的 Möbius 和有界性，可得 Möbius 部分和的对数节省。固定 $u=\ln x\ge0$，平凡零点级数的正响应随次数增加，且至多为 $(1+\ln n)/2$。Abel 求和将这个增长与部分和的节省结合。提出 $e^{-u/2}$ 后，直到次数 $m$ 的加权响应由常数乘 $m$ 控制。
 
 令 $q=m+1$。若 $u\le q$，未纳入谱的根项满足 $u/n\le2$，逐项使用中心化 Chebyshev 估计即可保持目标衰减。若 $u\ge q$，对数根坐标 $u/n$ 的间距至少为 $1/q$。按 $2u/q-u/n$ 的单位带分组。在每个带内对有限零点和及其对数坐标导数使用局部高斯均方界。有符号的单位窗零点计数保留解析重数，使频率箱质量的平方可和。相邻次数之差控制系数变化。每个带在乘权重 $\exp[-(2u/q-u/n)/2]$ 前的贡献至多为常数乘 $q$。几何求和包含权重可能等于一的首带。各采样点上的值级数绝对收敛，完整级数继承该界。
 
@@ -264,7 +264,7 @@ $$
 取 $H=\lfloor\sqrt q\rfloor$，三项都由 $O(q^{3/4+2\eta})$ 控制。近区和算术修正使用逐点 Möbius 前缀界。取足够小的 $\eta>0$，在 $\ln a$ 和 $\ln B$ 之间积分得到原端点差。$a=B$ 时两边均为零。完整证明由 Lean 内核检查。
 :::
 
-这一结论给出 RH 下的统一上界。原带符号余项的最优阶仍有待确定。
+将 [@conj-riemann-hypothesis] 代入便得到统一上界。原带符号余项的最优阶仍有待确定。
 
 
 ::: {.theorem #thm-ch31-prime-window-eight-ninths title="有符号素数窗的九分之八阶界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusEightNinths.prime_window_mobius_eight_ninths_of_rh"}
@@ -898,7 +898,7 @@ $$
 给尾段各坐标独立加上初相位 $0$ 或 $\pi$，各以概率 $1/2$ 选取。每个网格点 $kh$ 的尾段得分是独立中心化变量的和，第 $j$ 项的绝对值至多为 $w_j$。Hoeffding 不等式将得分达到 $\delta$ 的概率控制在 $\exp(-\delta^2/(2V))$ 以下。对所有网格点取并集上界，就能选出一组在每个网格点都合格的相位。若 $V=0$，尾段恒为零。由 $|\sin x-\sin y|\le |x-y|$，从左侧网格点出发可将尾段界延伸到整个 $[0,R]$。首段得分至多等于其总权重。有理线性无关使有限相位轨道在任意起点之后仍稠密。用单位圆上的弦距离逼近所选相位。时间演化只给每条弦乘以单位复数，所以平移后的整个区间共用同一误差界。取误差小于 $(B-M)/(1+\sum_j w_j)$ 即可。
 :::
 
-对 RH 下的实际 ζ 零点，假设**互异的正纵坐标**在 $\mathbb Q$ 上线性无关。固定 $r>0$、$0<\beta<1$ 与 $0<\varepsilon<1-\beta^2$。沿用按解析重数计权和包含端点的截断。当 $T$ 充分大时，任意晚仍会出现长度为 $\exp(T^\beta)$ 的区间，在整个区间内都有 $1-S(T,u/r)/W(T)>\varepsilon$。
+对由 [@conj-riemann-hypothesis] 定位的实际 ζ 零点，假设**互异的正纵坐标**在 $\mathbb Q$ 上线性无关。固定 $r>0$、$0<\beta<1$ 与 $0<\varepsilon<1-\beta^2$。沿用按解析重数计权和包含端点的截断。当 $T$ 充分大时，任意晚仍会出现长度为 $\exp(T^\beta)$ 的区间，在整个区间内都有 $1-S(T,u/r)/W(T)>\varepsilon$。
 
 取 $\beta<\kappa<\alpha<\sqrt{1-\varepsilon}$，以 $X=T^\alpha$ 截取首段，并取 $c>0$ 使 $\alpha^2<1-\varepsilon-3c$。由 $W(X)/W(T)\to\alpha^2$，首段质量最终至多为 $(1-\varepsilon-3c)W(T)$。对 $(\gamma-1,\gamma]$ 的局部零点计数给出 $m_\gamma=O(\log(\gamma+2))$。因此存在 $C>0$，使每个尾段权重至多为 $CT^{-\kappa}$，从而 $V\le CT^{-\kappa}W(T)$。取 $\delta=cW(T)$ 与 $h=cr/T$，则网格点数最终至多为 $\exp(2T^\beta)$。若 $V>0$，因为 $\kappa>\beta$ 且最终 $W(T)\ge1$，Hoeffding 指数 $\delta^2/(2V)$ 最终超过 $2T^\beta$。网格点之间的误差至多为 $h(T/r)W(T)=cW(T)$。所以 $M<(1-\varepsilon)W(T)$，可取 $B=(1-\varepsilon)W(T)$ 应用有限定理。 [调和质量极限](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHRootWeightedSine.lean) · [局部计数](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Weil/ZeroData/ZetaSpectrumLocalCount.lean) · [相关有限集中估计，定理 3.1](https://doi.org/10.1007/s13398-022-01369-4)
 
