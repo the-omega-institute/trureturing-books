@@ -192,6 +192,17 @@ $$
 
 For interior splits at $R>0$ one has $H>1$ and $|\xi|<1$, so the inverse is unique. Conversely every pair in this range gives an admissible radius and split. The flux ratio removes a common phase gain and the duration ratio removes $c$. An absolute outer duration then calibrates $c$ through its formula. At the degenerate endpoints, $H=1$ and $|\xi|=1$, and these two ratios lose the radius information.
 
+`ARGUED` In the chapter's Cayley calibration $R=|(\rho-1)/\rho|$, the two observable ratios obey an elimination identity. Write $\rho=\beta+i\gamma$, exclude $\rho=0,1$, and use an interior split and the preceding spherical clock in the same native experiment. For every such spectral parameter,
+
+$$
+H^2+\xi^2-2=(R^2-1)(1-\xi^2)
+=\frac{1-2\beta}{|\rho|^2}(1-\xi^2).
+$$
+
+The first equality follows from the radius inversion formula and the second from the difference of the two squared complex moduli. Classical RH therefore places the readings for every nontrivial zero on the arc $H^2+\xi^2=2$, $H>1$, for every interior split. Within the calibrated model, agreement with the circle at even one interior split for a given parameter implies $\beta=1/2$. This single-point criterion tests consistency of the selected parameter and observed ratios. The constant-speed planar clock gives $H=1$ and changes the test.
+
+Write $\mathcal E=H^2+\xi^2-2$. At fixed $R$ the magnitude $|\mathcal E|$ is maximized by the symmetric split $p=1/2$, where $\xi=0$. For $R=1$ every split gives zero. If both ratios have absolute measurement error at most $\epsilon$, then $|\widehat{\mathcal E}-\mathcal E|\le 2\epsilon(H+|\xi|)+2\epsilon^2$. On the RH arc one has $H+|\xi|\le2$. For an artificially displaced off-line parameter the residual is suppressed by $|\rho|^{-2}$, so greater precision is needed at higher spectral frequencies to resolve the same horizontal displacement.
+
 ### What is preserved after repeated S-arcs? {#ou-s-arc-repeated-observations}
 
 `ARGUED` Which equal-arrival S-arcs have the same labeled frame returns as the outer semicircle? Use the same endpoint calibration for both and compare their relative fiber multiplier $e^{-i\Phi_R(p)}$ with the identity. The complete labeled return data have root-mean-square difference $|\sin\Phi_R(p)|/\sqrt8$. In one traversal with $0<p<1$ the difference can vanish only at $\Phi_R=\pi$, since $0<\Phi_R<F_R<2\pi$. This occurs for exactly one fraction if $a=R^2>1$, namely
