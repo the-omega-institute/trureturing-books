@@ -366,6 +366,8 @@ $$
 
 Lean verifies the [single-prime support bound](lean:D5/S3/Observer/Hilbert/NymanPrimePowerGram.prime_power_weighted_gram_lower) from the weighted coefficient sum to the half-line synthesis norm. The proof uses the complete jump-energy estimate from [Balazard's dual vectors](https://arxiv.org/html/1812.04309v1#Thmprop2). The coefficient-control constant depends only on $p$. For $p=2$ it is $45/4$. To use this constant in the weighted residual certificate above, the actual error vector $d=r/s-b_*$ must also have the indicated support.
 
+**Power support and half-line synthesis.** For any integer $p\ge2$, if $c_n$ vanishes away from the powers of $p$, the [Lean lower bound](lean:D5/S3/Observer/Hilbert/NymanPowerHalfline.power_synthesis_lower) gives $\|T_Kc\|_2^2\ge\frac{1}{182}\sum_{n=1}^K |c_n|^2/n$. In reciprocal coordinates $t=1/x$, take $q=\lfloor p/2\rfloor p^a$. The difference between the synthesis at $t\in(q/2,q)$ and at $t+q$ cancels the exponents through $a$. Its squared modulus measures the higher-power tail. Each window family is disjoint, and consecutive tail differences recover the weighted coefficients. If the actual residual $d=r/s-b_*$ meets this support condition, weighted Cauchy–Schwarz uses the dual weight $n$. The proof gives the uniform constant $1/182$ and leaves sharpness undetermined.
+
 **The sharp jump bound for finitely many primes.** Fix a finite set of primes $S$. Suppose every nonzero $c_i$ has all prime factors of $i$ in $S$, so $i=1$ is allowed even for $S=\varnothing$. The [greatest lower constant for the complete jump energy](lean:D5/S3/Observer/Hilbert/NymanSmoothJumpSharpness.smooth_jump_lower_optimal) is
 
 $$
