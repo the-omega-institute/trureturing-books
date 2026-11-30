@@ -17,6 +17,26 @@ Equality requires $t=-3$ and $h^2=7$, impossible for rational $h$. If $x=0$ only
 
 `CERT` Integer inputs still give a controlled approximation. Starting from $(x,y)=(3,1)$ iterate $(x,y)\mapsto(3x-y,x)$, preserving $x^2-3xy+y^2=1$. Put $t=xy$ and take the primitive input $(8t+1,4x,4y,0)$. The legs remain exactly equal and the two-gate and single-gate actions still coincide. With $a$ the common angular length, $a\sim t^{-1/2}$ and the exact corner cosine is $1/[2(2t+1)(8t+3)^2]\sim a^6/256$. The first input is $(25,12,4,0)$ and its corner cosine is $1/10206$. The angular lower bound and the integer approximation are both independent of the Riemann hypothesis.
 
+`ARGUED` For the fixed gates $30030,14$ the integer approximation also has a sharp height cost. Let $H$ be the largest absolute coordinate of a primitive integer input. Take equal legs of angular length $a\to0$ and denote the interior corner cosine by $\eta$. If $|\eta|=O(a^6)$, then $\liminf Ha^2\ge8$. More precisely, every finite accumulation value of $Ha^2$ is a positive multiple of $8$. On a subsequence with bounded $Ha^2$ one necessarily has $\eta/a^6\to1/256$. The displayed Pell family realizes the minimum $8$.
+
+For the derivation, on $y=-x$ put $N=\|q\|^2$, $\tau=3x^2+z^2=N(1-\cos a)$. The corner numerator in the formula for $\eta$ is $N(5x^2+2xz+z^2)-\tau^2$, with denominator $\tau(2N-\tau)$. The quadratic in parentheses is at least $2\tau/3$, so this plane cannot give the required limit. On $z=0$ put $M=xy$, $D=x^2-3xy+y^2$, $\tau=D+2M$ and $K=D(w^2-M)-4M^2$. Here $\eta=K/[\tau(2N-\tau)]$. Bounded $Ha^2$ gives $H=|w|$ eventually, $\tau=O(H)$ and $M=O(H)$. The error hypothesis makes $K$ bounded, and its defining identity bounds $D$. Passing to fixed integers $D,K$ gives $D>0$, $M/H\to\sqrt D/2$ and $Ha^2\to2\sqrt D$.
+
+It remains to restrict $D$. Put $u=x-y$. Then $Dw^2=4u^4-7Du^2+3D^2+K$. The integral points with $Z=4Du^2$, $W=4D^2uw$ lie on the cubic
+
+$$
+W^2=Z^3-7D^2Z^2+4D^2(3D^2+K)Z .
+$$
+
+As $u$ grows in magnitude, Siegel's theorem on integral points forces this cubic to be singular. Its discriminant vanishes only at $16K=D^2$ or $K=-3D^2$. The first case gives $16Dw^2=(8M+D)^2$, hence $D$ is a square. In the second, $Dw^2=u^2(4u^2-7D)$ and $(x+y)^2=5u^2-4D$. If an odd prime has odd valuation in $D$, compare that valuation with its valuation in $u^2$. A smaller valuation for $u^2$ gives opposite parities on the two sides of the first identity, and a larger one makes the second square have odd valuation. The exponent of $2$ in $D$ is even because the form $x^2-3xy+y^2$ is odd after removing common powers of $2$. Thus $D=d^2$ in both cases. [Siegel on integral points](https://doi.org/10.1007/978-88-7642-520-2)
+
+Finally, $(4d|w|)^2-(8M+D)^2=16K-D^2$ is fixed. The sum of the two positive bases diverges, forcing their integer difference to vanish. Hence $4d|w|=8M+d^2$ and $4\mid d$ (an odd $d$ already fails modulo $4$, and $d\equiv2\bmod4$ fails modulo $8$). Substitution gives $K=d^4/16$, $\tau/H\to d$ and the stated sixth-order limit.
+
+`ARGUED` Primitivity determines exactly which finite height limits occur in this estimate. They are $8l^2$, where $l$ is a positive odd integer all of whose prime factors are congruent to $\pm1\bmod5$. In particular the first two possible limits are $8$ and $968$.
+
+To see the restriction, write $d=4k$ in the preceding calculation. Then $D=16k^2$ and $2k|w|=xy+2k^2$. Removing common powers of $2$ from $x,y$ leaves an odd value of the quadratic form, so the common exponent of $2$ in $x,y$ is $2+v_2(k)$. An even $k$ would make $w,x,y$ all even. For an odd prime $p\mid k$ put $s=v_p(k)$ and $m=\min(v_p(x),v_p(y))$. The identities force $1\le m\le s$. If $m=s$, the three coordinates share $p$. For $m<s$ both reduced coordinates $X=x/p^m,Y=y/p^m$ are units modulo $p$, since their form vanishes modulo $p$. Integrality of $w$ and primitivity now require $2m=s$. Thus $k=l^2$. The identity $4(X^2-3XY+Y^2)=(2X-3Y)^2-5Y^2$ shows that $p=5$ gives valuation exactly $1$, whereas this branch requires $s\ge2$. For every remaining prime, $5$ must be a quadratic residue, equivalently $p\equiv\pm1\bmod5$.
+
+Conversely put $\beta=(3+\sqrt5)/2$. The form is the norm of $X-\beta Y$ in the ring of integers of $\mathbb Q(\sqrt5)$. This ring is norm Euclidean: rounding both coefficients in the basis $1,(1+\sqrt5)/2$ leaves absolute norm at most $3/4$. For each prime of $l$ choose one of its two conjugate prime factors, and use that factor to twice its exponent in $l$. Their product has norm $l^2$ and no rational prime divisor in the ring. Multiplication by $\beta^{-n}$ yields positive coprime $X,Y$ with $X^2-3XY+Y^2=l^2$ as large as desired. The inputs $(8XY+l^2,4lX,4lY,0)$ are primitive because $XY$ is a unit at every prime dividing $l$. They give the predicted limit. For $l=11$ one may start at $(X,Y)=(16,3)$ and iterate $(3X-Y,X)$.
+
 ## Unequal legs
 
 `CERT` Unequal legs allow an integer input to give an exact right turn. Normalize the homogeneous vector $(-109,25,63,-13)$ and apply gates $30030,14$ in order. Let $a,b$ be the angular lengths of the two short legs and $c$ that of the direct arc. The three inner products give $\cos a=54/73$, $\cos b=50/57$ and $\cos c=(54/73)(50/57)$. The spherical cosine law gives a right angle at the turn. The direct gate $910$ reaches the same spinor.
@@ -30,6 +50,14 @@ $$
 Its rational point $P=(56,168)$ doubles to $2P=(200,-2616)$, which gives the integer example above. The curve has good reduction at $5,11$, with respective point counts $7,13$. Torsion of order prime to a good reduction prime injects into the reduced group. These two counts exclude every rational point of prime order, so $P$ has infinite order. [Torsion under good reduction](https://public.websites.umich.edu/~asnowden/teaching/2013/679/L08.html)
 
 The real projective elliptic curve is a compact group. Take a convergent subsequence of distinct multiples of $P$. Differences of consecutive terms are nonzero rational multiples tending to the identity. As these approach the point at infinity, $X\to+\infty$, so $t\to4/3$ and $|w|\to\infty$. Clearing denominators gives integer representatives. The formulas $N(1-\cos a)=3t^2$ and $N(1-\cos b)=t^2-2t+4$ show that both legs shrink to zero with $a/b\to\sqrt{12/7}$. Every sufficiently late member of this sequence gives a nondegenerate exact right turn.
+
+`ARGUED` At a fixed integer scale the turn can certify whether the intermediate native step was legal on the lattice. Let $x,y,z$ be successive states of squared norm $N$, with $x,z$ integral. A native matrix has half-integer entries and orthonormal rows. A row with a nonintegral entry must have four entries of magnitude $1/2$; orthogonality then excludes any integral row. If $y$ is nonintegral, all coordinates of $2y$ are odd and $N$ is odd. Set $m=\|x-y\|^2$, $n=\|y-z\|^2$, $d=\|x-z\|^2$. Then $m,n$ are odd and $d$ is even. For the normalized arc endpoints, the cosine of the nondegenerate interior angle $\phi$ is
+
+$$
+\cos\phi=\frac{2N(m+n-d)-mn}{\sqrt{mn(4N-m)(4N-n)}} .
+$$
+
+A half-integral midpoint makes the numerator odd. Thus an exact right angle with integral endpoints forces $y$ to be integral at that same scale. When $mn\le2N$, the first numerator term is a multiple of $4N$ and its distance to $mn$ is at least $mn$. A half-integral midpoint therefore gives $|\cos\phi|\ge\tan(a/2)\tan(b/2)$ for leg angles $a,b$. `CERT` The bound is sharp. Apply $105$ then $5$ to $x=(0,-j-1,-j,-2)$ with positive integer $j$. Here $2y=(1,-2j-3,1-2j,-3)$, $z=(2,-j,-j-1,0)$, $N=2j^2+2j+5$, and $(m,n,d)=(1,9,10)$. The two legs shrink with $b/a\to3$ while the angle attains the bound in every case.
 
 ## Ordered pairs agreeing on every spinor
 
@@ -62,31 +90,3 @@ The constant is sharp. To compute it, a sequence with bounded $e/a$ has a subseq
 The same limiting margin survives imperfect turns. It suffices that the second leg length $b$ satisfy $b/a\to1$ and that the interior angle tend to $\pi/2$. Equal chord lengths and perpendicular tangents in the limiting calculation then follow by dividing by the first chord length. More explicitly, for three consecutive unit points $x,y,z$, put $P=x\cdot y$, $R=y\cdot z$, $D=x\cdot z$. The chord product is $(y-x)\cdot(z-y)=-(D-PR)-(1-P)(1-R)$. The first term divided by $a^2$ tends to zero by the angle condition, the second by the shrinking lengths. Thus the same finite list of limiting directions and the same sharp bound apply. The integer approximation above approaches the attaining direction with $y/x\to(3-\sqrt5)/2$. This makes the limiting constant attainable by rational projective inputs when angular errors may tend to zero.
 
 `MODEL` Suppose the initial spinor is calibrated and the measured full endpoint lies within $\delta a$ of each of two predictions, one for the two-gate path and one for a wrong single gate. For all sufficiently short turns as above this double fit is impossible if $\delta<(\sqrt5-1)/4$. The triangle inequality gives the factor $2$ in the error budget. The midpoint of the two predictions on the attaining family, normalized to the unit sphere, asymptotically attains the half-margin.
-
-`ARGUED` At a fixed integer scale the turn can certify whether the intermediate native step was legal on the lattice. Let $x,y,z$ be successive states of squared norm $N$, with $x,z$ integral. A native matrix has half-integer entries and orthonormal rows. A row with a nonintegral entry must have four entries of magnitude $1/2$; orthogonality then excludes any integral row. If $y$ is nonintegral, all coordinates of $2y$ are odd and $N$ is odd. Set $m=\|x-y\|^2$, $n=\|y-z\|^2$, $d=\|x-z\|^2$. Then $m,n$ are odd and $d$ is even. For the normalized arc endpoints, the cosine of the nondegenerate interior angle $\phi$ is
-
-$$
-\cos\phi=\frac{2N(m+n-d)-mn}{\sqrt{mn(4N-m)(4N-n)}} .
-$$
-
-A half-integral midpoint makes the numerator odd. Thus an exact right angle with integral endpoints forces $y$ to be integral at that same scale. When $mn\le2N$, the first numerator term is a multiple of $4N$ and its distance to $mn$ is at least $mn$. A half-integral midpoint therefore gives $|\cos\phi|\ge\tan(a/2)\tan(b/2)$ for leg angles $a,b$. `CERT` The bound is sharp. Apply $105$ then $5$ to $x=(0,-j-1,-j,-2)$ with positive integer $j$. Here $2y=(1,-2j-3,1-2j,-3)$, $z=(2,-j,-j-1,0)$, $N=2j^2+2j+5$, and $(m,n,d)=(1,9,10)$. The two legs shrink with $b/a\to3$ while the angle attains the bound in every case.
-
-`ARGUED` For the fixed gates $30030,14$ the integer approximation also has a sharp height cost. Let $H$ be the largest absolute coordinate of a primitive integer input. Take equal legs of angular length $a\to0$ and denote the interior corner cosine by $\eta$. If $|\eta|=O(a^6)$, then $\liminf Ha^2\ge8$. More precisely, every finite accumulation value of $Ha^2$ is a positive multiple of $8$. On a subsequence with bounded $Ha^2$ one necessarily has $\eta/a^6\to1/256$. The displayed Pell family realizes the minimum $8$.
-
-For the derivation, on $y=-x$ put $N=\|q\|^2$, $\tau=3x^2+z^2=N(1-\cos a)$. The corner numerator in the formula for $\eta$ is $N(5x^2+2xz+z^2)-\tau^2$, with denominator $\tau(2N-\tau)$. The quadratic in parentheses is at least $2\tau/3$, so this plane cannot give the required limit. On $z=0$ put $M=xy$, $D=x^2-3xy+y^2$, $\tau=D+2M$ and $K=D(w^2-M)-4M^2$. Here $\eta=K/[\tau(2N-\tau)]$. Bounded $Ha^2$ gives $H=|w|$ eventually, $\tau=O(H)$ and $M=O(H)$. The error hypothesis makes $K$ bounded, and its defining identity bounds $D$. Passing to fixed integers $D,K$ gives $D>0$, $M/H\to\sqrt D/2$ and $Ha^2\to2\sqrt D$.
-
-It remains to restrict $D$. Put $u=x-y$. Then $Dw^2=4u^4-7Du^2+3D^2+K$. The integral points with $Z=4Du^2$, $W=4D^2uw$ lie on the cubic
-
-$$
-W^2=Z^3-7D^2Z^2+4D^2(3D^2+K)Z .
-$$
-
-As $u$ grows in magnitude, Siegel's theorem on integral points forces this cubic to be singular. Its discriminant vanishes only at $16K=D^2$ or $K=-3D^2$. The first case gives $16Dw^2=(8M+D)^2$, hence $D$ is a square. In the second, $Dw^2=u^2(4u^2-7D)$ and $(x+y)^2=5u^2-4D$. If an odd prime has odd valuation in $D$, compare that valuation with its valuation in $u^2$. A smaller valuation for $u^2$ gives opposite parities on the two sides of the first identity, and a larger one makes the second square have odd valuation. The exponent of $2$ in $D$ is even because the form $x^2-3xy+y^2$ is odd after removing common powers of $2$. Thus $D=d^2$ in both cases. [Siegel on integral points](https://doi.org/10.1007/978-88-7642-520-2)
-
-Finally, $(4d|w|)^2-(8M+D)^2=16K-D^2$ is fixed. The sum of the two positive bases diverges, forcing their integer difference to vanish. Hence $4d|w|=8M+d^2$ and $4\mid d$ (an odd $d$ already fails modulo $4$, and $d\equiv2\bmod4$ fails modulo $8$). Substitution gives $K=d^4/16$, $\tau/H\to d$ and the stated sixth-order limit.
-
-`ARGUED` Primitivity determines exactly which finite height limits occur in this estimate. They are $8l^2$, where $l$ is a positive odd integer all of whose prime factors are congruent to $\pm1\bmod5$. In particular the first two possible limits are $8$ and $968$.
-
-To see the restriction, write $d=4k$ in the preceding calculation. Then $D=16k^2$ and $2k|w|=xy+2k^2$. Removing common powers of $2$ from $x,y$ leaves an odd value of the quadratic form, so the common exponent of $2$ in $x,y$ is $2+v_2(k)$. An even $k$ would make $w,x,y$ all even. For an odd prime $p\mid k$ put $s=v_p(k)$ and $m=\min(v_p(x),v_p(y))$. The identities force $1\le m\le s$. If $m=s$, the three coordinates share $p$. For $m<s$ both reduced coordinates $X=x/p^m,Y=y/p^m$ are units modulo $p$, since their form vanishes modulo $p$. Integrality of $w$ and primitivity now require $2m=s$. Thus $k=l^2$. The identity $4(X^2-3XY+Y^2)=(2X-3Y)^2-5Y^2$ shows that $p=5$ gives valuation exactly $1$, whereas this branch requires $s\ge2$. For every remaining prime, $5$ must be a quadratic residue, equivalently $p\equiv\pm1\bmod5$.
-
-Conversely put $\beta=(3+\sqrt5)/2$. The form is the norm of $X-\beta Y$ in the ring of integers of $\mathbb Q(\sqrt5)$. This ring is norm Euclidean: rounding both coefficients in the basis $1,(1+\sqrt5)/2$ leaves absolute norm at most $3/4$. For each prime of $l$ choose one of its two conjugate prime factors, and use that factor to twice its exponent in $l$. Their product has norm $l^2$ and no rational prime divisor in the ring. Multiplication by $\beta^{-n}$ yields positive coprime $X,Y$ with $X^2-3XY+Y^2=l^2$ as large as desired. The inputs $(8XY+l^2,4lX,4lY,0)$ are primitive because $XY$ is a unit at every prime dividing $l$. They give the predicted limit. For $l=11$ one may start at $(X,Y)=(16,3)$ and iterate $(3X-Y,X)$.
