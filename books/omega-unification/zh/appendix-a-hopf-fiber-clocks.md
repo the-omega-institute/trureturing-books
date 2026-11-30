@@ -244,7 +244,7 @@ $$
 
 ## 四项读数能多精确地恢复高度？ {#ou-four-exposure-box-height}
 
-`ARGUED` 取临界线坐标 $W(h)=((h^2-p)/(h^2+p),2h\sqrt p/(h^2+p))$，其中 $p=(\lambda/2)^2>0$。在地址 $1,30,1001,30030$ 各作一次单门曝光，四项读数共享未知右相位。校准已知符号后，记录为 $uW(h)^{\mathsf T}$，其中 $u$ 是单位相位向量。每项报告的绝对误差至多为 $\epsilon$。制备取实际零点时，由 [@thm-ou-ch03-imported-rh] 得到上述临界线坐标。 [临界线高度读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+`ARGUED` 取临界线坐标 $W(h)=((h^2-p)/(h^2+p),2h\sqrt p/(h^2+p))$，其中 $p=(\lambda/2)^2>0$。在地址 $1,30,1001,30030$ 各作一次单门曝光，四项读数共享未知右相位。校准已知符号后，记录为 $uW(h)^{\mathsf T}$，其中 $u$ 是单位相位向量。每项报告的绝对误差至多为 $\epsilon$。制备取实际零点时，冻结定理 [@thm-ou-ch03-imported-rh] 给出 $\rho=1/2+ih$。代入已标定的霍普夫读数即得 $W(h)$。 [临界线高度读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
 
 对候选高度 $x,y$，设 $D=W(y)-W(x)$、$S=W(y)+W(x)$、$A=\|D\|_2$、$B=\|S\|_2$。高度 $y$ 的相位向量 $u$ 和高度 $x$ 的相位向量 $v$ 可以不同。写成 $u=ce+sf$、$v=ce-sf$，其中 $e,f$ 为正交单位向量，$c,s\ge0$ 且 $c^2+s^2=1$。记录之差可写为 $ceD^{\mathsf T}+sfS^{\mathsf T}$。每列的最大绝对坐标至少为其欧氏范数除以 $\sqrt2$。令 $t=c^2$，则最大的列范数平方是两个仿射函数 $tD_i^2+(1-t)S_i^2$ 的最大值。其最小值在端点或平衡点 $t=B^2/4$ 取得。由于 $D,S$ 正交且 $A^2+B^2=4$，平衡点的两列正交且等长，长度为 $AB/2$。在端点，各非零列同向或反向。两种情况下，旋转 $e,f$ 使各列沿对角线，即可实现逐项下界。若 $A$ 或 $B$ 为零，取相同或相反的相位即可得到相同记录。因此最小盒距离为
 
