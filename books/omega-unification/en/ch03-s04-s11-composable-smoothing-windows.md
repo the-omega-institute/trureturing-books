@@ -605,4 +605,17 @@ $$
 
 For $n$ independent records total variation is at most $\tfrac12\sqrt{(1+\chi^2(Q\Vert P))^n-1}$. Keeping both testing errors at most $1/4$ requires $n=\Omega(m^{-2})$. At fixed jump rate with ideal label readings, the required record count as a function of direct angle $d$ is therefore $\Theta(d^{-4})$ for the logarithmic clock and $\Theta(d^{-2})$ for the constant-speed clock. Attaining these costs from noisy phase readings depends on their record distributions.
 
+`ARGUED` Suppose each observation returns just one phase sign. Choose either of the two gains $k$ with equal probability and record the choice. Select window $B$ or $F$ with equal probability, reverse the binary phase reading in $F$, then replace the result by an independent fair sign with probability one half. Conditional on a retained zero label $i$, the sign has mean $v_k(i)/4$. A single output $y=(k,\sigma)$ has conditional probability $G_{iy}=(1+\sigma v_k(i)/4)/4$. The instrument noises at the three times of a record are independent given its labels.
+
+Put $U_{ij\ell}=(3\mathbf1_{i+j+\ell=0}-1)/27$, with index sums taken modulo $3$. For each output triple $(a,b,c)$ define
+
+$$
+L_{abc}=\sum_{ij\ell}U_{ij\ell}G_{ia}G_{jb}G_{\ell c},\qquad
+p^*_{abc}=\tfrac13\sum_i G_{ia}G_{ib}G_{ic}.
+$$
+
+The two clocks' output probabilities differ by exactly $\alpha L_{abc}$. As $m\downarrow0$ both clocks keep the initial label with probability tending to one. The independent mark clock's output probability tends to $p^*_{abc}>0$. Writing $P_G,Q_G$ for the output laws and dividing cell by cell gives $\chi^2(Q_G\Vert P_G)/\alpha^2\to C=\sum_{abc}L_{abc}^2/p^*_{abc}$.
+
+`CERT` On the first three zero pairs, evaluating all $64$ output cells gives $0.000014948<C<0.000014949$. At least one cell therefore has a probability gap equal to a fixed nonzero multiple of $\alpha$. Thresholding its frequency in independent records and applying the preceding product-law lower bound yields a sharp cost of $\Theta(m^{-4})$ records for both error probabilities at most $1/4$. At fixed jump rate with this readout, the logarithmic clock requires $\Theta(d^{-8})$ records and the constant-speed clock requires $\Theta(d^{-4})$. These costs describe the specified instrument's ability to detect three-time memory.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
