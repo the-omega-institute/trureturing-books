@@ -584,7 +584,7 @@ Normalize the Gram matrix of the fixed-depth prefixes, then repeatedly partition
 
 `ARGUED` At bandwidth $L\ge2$, an exact mean squared difference for every readout in a single same-clock comparison determines the Haar moments of $V_{2L}$. For the rational and fixed rounded pairs considered here, the sum of the two mean squared differences also determines all moments of $V_{2L}$. At bandwidth one, nine externally specified equal-weight frames reproduce both comparison energies and retain a nonzero first moment.
 
-For rational native loops at one word length, congruences modulo $4$ and modulo $3$ give $\log N\ge(2+2\log24-o(1))L$, where $N$ counts equal-weight preparations with repetition. For these rational loops the finite divisibility condition applies with $J=L$ when only the summed energy is recorded. The classical Riemann hypothesis supplies a finite-height condition for realizing prescribed gate words from zero ordinates. [Exact energies, Haar moments, and the same-clock preparation count](appendix-a-rational-orthogonal-gates.md#ou-s3-native-exact-energy-moments)
+Put $B=2L$ and count all $N$ equal-weight prefixes with repetition. Binomial moments give $\log N\ge B\log B-O(B)$ for the rational loops and $\log N\ge\tfrac{1}{8} B\log B-O_{K,D}(B)$ for the fixed $m=2$ rounded loops. Rational prefixes of one word length also satisfy stronger divisibility conditions at $2$ and $3$. [Binomial moments and preparation counts](appendix-a-rational-orthogonal-gates.md#ou-s3-native-padic-binomial) · [Fixed-depth congruences](appendix-a-rational-orthogonal-gates.md#ou-s3-native-fixed-depth-preparation-obstruction)
 
 ### Regularity and Approximate One-Choice Equivalence {#ou-s3-one-choice-regularity}
 
