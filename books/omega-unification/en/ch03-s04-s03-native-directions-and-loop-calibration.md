@@ -400,6 +400,27 @@ The sectorwise error constant may grow with $\ell$. Bounded convergence applies 
 
 If a new spin is drawn for every pair and the independent scalar pair returns are multiplied, the two visibilities are instead $B_{\rm T}(\theta)^m$ and $B(\theta)^m$. On the scale $m|\theta|\log(1/|\theta|)\to\lambda$ these tend to $\exp[-\lambda A_{\rm P}\kappa(1+2\sqrt2)/12]$ and $\exp[-\lambda A_{\rm P}\kappa/3]$. Keeping one spin for the full run gives limit one on this finer scale because $m\theta^2\to0$. The comparison specifies both the distribution of frame orientations and the point at which the arithmetic sector is refreshed.
 
+### Which choice of axes gives the largest loss on an inverse pair?
+
+`MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the preceding cusp gives
+
+$$
+D(\mu)=\mathbb E|X-Y|,\qquad
+\lim_{\theta\to0}\frac{1-B_\mu(\theta)}{|\theta|\log(1/|\theta|)}
+=\frac{A_{\rm P}\kappa}{4}D(\mu).
+$$
+
+Pairs with $X=Y$ contribute zero. For the other chords, $\Theta/|\theta|$ converges uniformly to $|X-Y|$. Boundedness of $r|\log r|$ on $0<r\leq2$ allows passage to the limit under the expectation.
+
+`ARGUED` Among all independent choices from a common law, the uniform surface probability $\sigma$ uniquely attains $D=4/3$. Put $F_{\mu,u}(t)=\Pr(u\cdot X\leq t)$. The spherical cap identity of Stolarsky takes the form
+
+$$
+\frac43-D(\mu)=4\int_{S^2}\int_{-1}^1
+  \left[F_{\mu,u}(t)-\frac{t+1}{2}\right]^2\,dt\,d\sigma(u).
+$$
+
+Indeed, $\int|u\cdot v|\,d\sigma(u)=|v|/2$. Write the distance between projections as the integral of the indicator that they fall on opposite sides of a threshold. Expanding for the signed measure $\mu-\sigma$ of total mass zero gives the displayed square. Each uniform projection is uniform on $[-1,1]$, and the mean chord distance from any fixed point is $4/3$. Equality forces almost every directional projection to agree with the uniform sphere's projection. Continuity of the characteristic function in the direction gives agreement for every projection, hence $\mu=\sigma$. This uniqueness concerns the loss measured with two independently chosen axes. [Bilyk, Dai & Matzke](https://arxiv.org/abs/1611.04420)
+
 ## Transported frames at fixed log time and fixed speed {#ou-native-right-loop-frame-budget}
 
 `MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.

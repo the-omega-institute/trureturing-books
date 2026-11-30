@@ -400,6 +400,27 @@ $$
 
 若每对操作都重新抽取自旋，并将独立的标量双腿回返读数相乘，则两种可见度分别为 $B_{\rm T}(\theta)^m$ 和 $B(\theta)^m$。在 $m|\theta|\log(1/|\theta|)\to\lambda$ 的尺度上，它们分别趋于 $\exp[-\lambda A_{\rm P}\kappa(1+2\sqrt2)/12]$ 和 $\exp[-\lambda A_{\rm P}\kappa/3]$。若整次运行共用一个自旋，在该更细尺度上有 $m\theta^2\to0$，故极限为一。比较中既指定了标架取向的分布，也指定了算术自旋层的重抽位置。
 
+### 两条腿各自选轴时，什么分布给出最大损失？
+
+`MODEL` 把两根有向单位轴的起点放在一起。两根轴越接近，各自执行等角正转和逆转后的合成越接近恒等。设 $X,Y$ 在球面上按同一分布 $\mu$ 独立抽取，整对操作共用一次抽取的算术自旋，$B_\mu$ 是终点的平均迹读数。小角处，相对旋转角精确为 $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$。把上一节的尖点代入可得
+
+$$
+D(\mu)=\mathbb E|X-Y|,\qquad
+\lim_{\theta\to0}\frac{1-B_\mu(\theta)}{|\theta|\log(1/|\theta|)}
+=\frac{A_{\rm P}\kappa}{4}D(\mu).
+$$
+
+当 $X=Y$ 时该对贡献为零。对其余弦长，$\Theta/|\theta|$ 一致趋近于 $|X-Y|$，而 $r|\log r|$ 在 $0<r\leq2$ 有界，故可在期望下取极限。
+
+`ARGUED` 在所有独立同分布的选轴方案中，球面均匀分布 $\sigma$ 唯一达到 $D=4/3$。令 $F_{\mu,u}(t)=\Pr(u\cdot X\leq t)$。Stolarsky 球冠恒等式在这里成为
+
+$$
+\frac43-D(\mu)=4\int_{S^2}\int_{-1}^1
+  \left[F_{\mu,u}(t)-\frac{t+1}{2}\right]^2\,dt\,d\sigma(u).
+$$
+
+确实，$\int|u\cdot v|\,d\sigma(u)=|v|/2$。把投影距离写成两点落在阈值不同侧的指标积分，对质量为零的有符号测度 $\mu-\sigma$ 展开平方，即得上式。在均匀分布下，任一投影均匀分布于 $[-1,1]$，从任一定点到随机点的平均弦长均为 $4/3$。取等迫使几乎所有方向的投影分布与均匀球投影一致。特征函数对方向连续，故所有方向均一致，从而 $\mu=\sigma$。这个唯一性描述两次独立选轴的误差读数。[Bilyk, Dai & Matzke](https://arxiv.org/abs/1611.04420)
+
 ## 固定对数钟时与固定速率下的标架输运 {#ou-native-right-loop-frame-budget}
 
 `MODEL` 在单位圆度量的旋子三维球面上，以 Levi-Civita 联络输运一个定向切标架。取腿角为 $a,b$ 的正锐角直角路线，与连接其首末顶点的直达短弧比较。在同一校准仪器中，把终端标架作为投影旋子读出。由[球面超量公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)，两标架绕三角形法向的相对转角大小为 $\Phi$，其中 $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$。原生门带标签回返读数差的均方根恰为 $k/\sqrt{8(1+k^2)}$，在两腿收缩时渐近等于 $ab/(4\sqrt8)$。由此，即使一腿和两腿的对数钟时相同，仍可测出标架差异。
