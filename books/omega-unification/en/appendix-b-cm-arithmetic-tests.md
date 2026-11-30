@@ -256,7 +256,19 @@ The zeta case illustrates the restriction imposed by a finite choice of nodes. U
 
 Take the positive integers as model nodes with probabilities $(3/4)(1/4)^{x-1}$ and moments $1,4/3,20/9$. The averages of $x-2$ and $(x-1)(x-3)$ are $-2/3,-1/9$. Each polynomial is negative at just one positive integer, forcing any exact positive rule to retain both $1$ and $2$. The average of $(x-1)(x-2)$ is $2/9$, forcing a third node. Nodes $1,2,3$ with weights $7/9,1/9,1/9$ suffice. On the nonnegative real axis, nodes $1,8/3$ with weights $4/5,1/5$ give the same moments, and positive variance rules out a single node. [@thm-ou-ch03-imported-rh] · [Exact check and Gaussian-weight argument](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262192608)
 
-**MODEL.** Exact moment matching can force a rule to keep particular nodes. When approximation is allowed, a fourth-moment cap can also change which nodes give the best fit. Use nonnegative integers $y$ as model nodes, omit $1$ from the fit, choose nonnegative weights $w_y$, impose the normalization $\sum_y w_y=1$, and impose $\sum_y w_y y^4\le B$. Set $C(y)=(8y(3-y),27y(y-2))$ and read $x=\sum_y w_y C(y)$. Reference weights $13/36,1/8,1/4,19/72$ at $0,1,2,3$ give the reading $(6,18)$. Measure squared error by $(x_1-6)^2+(x_2-18)^2/4$.
+**MODEL.** To see what happens when the first and third ordinate moments are also preserved, consider five model ordinates $y=1,\ldots,5$. Put $q=e^{-t}$ and give the reference measure $\sigma$ weight $q^{y^2}$ at $y$. For sufficiently small $q>0$, a quadrature rule $\nu$ with three freely placed positive nodes and positive weights matches the moments of degrees $0,1,2,3,4,6$. This preserves the square readings for all linear polynomials in $y^2$.
+
+Put $R(y)=(y-1)^2(y-2)^2(y-3)^2/12$. The fifth-degree term cancels in $R+y^5$, leaving only matched powers, so the fifth-moment excess is $\sigma(R)-\nu(R)$. Only ordinates $4$ and $5$ contribute to $\sigma(R)$. Linearizing the six matching equations puts the third quadrature node $(39/4)q^7+O(q^{14})$ above $3$, with weight $q^9+O(q^{16})$. To read off the displacement coefficient, use $D(y)=((y-3)(y-1)^2(y-2)^2+R(y))/4$. It uses only matched powers and vanishes at the first three ordinates, with derivative $1$ at $3$ and zero at the other two. The leading displacement coefficient is therefore $D(4)=39/4$.
+
+The quadratic term of $R$ at $3$ is $(y-3)^2/3$, and the other two quadrature nodes contribute $O(q^{28})$ to $\nu(R)$. Combining the reference contributions with the node displacement gives
+
+$$
+\nu(y^5)-\sigma(y^5)=3q^{16}-\frac{507}{16}q^{23}+48q^{25}+O(q^{28}).
+$$
+
+The first omitted ordinate, $4$, supplies the leading term. The movement of the third node gives a negative correction that decays more slowly than the positive contribution of the second omitted ordinate, $5$. [Derivation and exact calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7270085359)
+
+**MODEL.** If the moments need only be matched approximately, a fourth-moment cap can also change which nodes give the best fit. Use nonnegative integers $y$ as model nodes, omit $1$ from the fit, choose nonnegative weights $w_y$, impose the normalization $\sum_y w_y=1$, and impose $\sum_y w_y y^4\le B$. Set $C(y)=(8y(3-y),27y(y-2))$ and read $x=\sum_y w_y C(y)$. Reference weights $13/36,1/8,1/4,19/72$ at $0,1,2,3$ give the reading $(6,18)$. Measure squared error by $(x_1-6)^2+(x_2-18)^2/4$.
 
 **ARGUED.** For $3\le B\le5$, a rule with at most two nodes must keep $0$. Using this node alone gives a larger error. With $2$ or $3$ as the second node, the best readings are $(B,0)$ and $(0,B)$, respectively. Their squared errors differ by $3B(B-4)/4$ in that order. A second node $y\ge4$ gives $x_1\le0$ and $x_2\le27B/32$, so its error exceeds that of the fit using $3$. The best second node therefore switches from $2$ to $3$ at $B=4$.
 

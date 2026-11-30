@@ -58,6 +58,7 @@
 - [附录 B 受控术语词典、六层证据总账与实时形式化统计](appendix-b.md)
   - [惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)
   - [Hecke 特殊值、范数下降与 GRH 边界](appendix-b-hecke-frontier.md)
+    - [所选级别的中心特征与 Hecke 投影](appendix-b-hecke-central-characters.md)
   - [CM 素数误差、显式公式与 Weil 正性](appendix-b-cm-arithmetic-tests.md)
   - [CM Weil 局部化与短窗障碍](appendix-b-cm-localization.md)
   - [CM 格 Schur 证书与逆界](appendix-b-cm-schur-inverses.md)
