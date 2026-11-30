@@ -895,7 +895,7 @@ $$
 
 Since $c_*\le Y\le1$, the difference satisfies $I-S\ge vc_* /(1+c_*)>0$. This comparison assumes direction symmetry, the same principal half-angle law for both stages, and a calibrated cosine readout. Substituting the preceding numerical value of $\lambda_2/\lambda_1$ and using $c_*>28/\sqrt{785}$ from $\gamma_1>14$ gives a mean difference of about $0.000402$. This harmonic measurement requires no choice of a narrow window around zero angle. Its mean resolution is set by the size of the contrast.
 
-`ARGUED` Once the marginal reading on each stage has been calibrated to the same principal half-angle law, one total-phase cosine reading can test arbitrary dependence between stages. Let $X,Y$ be the signed principal half-angles, with $|X|,|Y|\le\theta_1/2$. Write $\Delta=\mathbb E\cos(X+Y)-S$, where $S=\mathbb E\cos(2X)=\mathbb E\cos(2Y)$ is the reading with a shared label and sign. The sum identity for two cosines gives
+`ARGUED` Once the marginal reading on each stage has been calibrated to the same principal half-angle law, one total-phase cosine reading tests whether the stages retain the same signed label almost surely, for any joint law with those marginals. Let $X,Y$ be the signed principal half-angles, with $|X|,|Y|\le\theta_1/2$. Write $\Delta=\mathbb E\cos(X+Y)-S$, where $S=\mathbb E\cos(2X)=\mathbb E\cos(2Y)$ is the reading with a shared label and sign. The sum identity for two cosines gives
 
 $$
 \Delta=\mathbb E[\cos(X+Y)(1-\cos(X-Y))]
@@ -910,7 +910,7 @@ $$
 
 In a finite preparation with labels separated by at least $d$, this controls the probability of different labels. For the full spectrum the half-angles of high zeros approach one another, and the bound controls mismatches of angular size at least $d$. Applying it to an apparatus requires separate checks of both marginal laws and the total-phase readout.
 
-With two conjugate pairs, one bit of the measured sum reveals whether the labels match. The conditional Li weights then determine the exact minimum mutual information for each allowed mismatch probability. [Finite-label derivation](appendix-a-cayley-label-information.md#ou-cayley-four-label-information)
+Condition on the principal half-angles of the first two conjugate pairs. If the absolute error in the measured sum is strictly below half the smallest gap between a matched and a mismatched sum, one bit reveals whether the labels match. The conditional Li weights then determine the exact minimum mutual information for each allowed mismatch probability. [Finite-label derivation](appendix-a-cayley-label-information.md#ou-cayley-four-label-information)
 
 `ARGUED` Can one common phase offset on the second Cayley increment make it orthogonal to the first at every zero? For a positive ordinate write $\theta_\gamma=2\arctan(1/(2\gamma))$. With offset $\beta$ the normalized real overlap seen by label $\gamma$ is $\cos(\theta_\gamma+\beta)$. Let $\theta_1$ be the Cayley angle of the first positive ordinate. All positive angles lie in $(0,\theta_1]$ and accumulate at zero, so
 
