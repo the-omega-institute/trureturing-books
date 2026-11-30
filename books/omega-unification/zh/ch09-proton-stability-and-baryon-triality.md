@@ -859,10 +859,12 @@ $$
 这一提升条件也限制五维背景可读到的相位（手工推导）。取闭自旋五流形 $Y$ 上的普通 $G_6\times\mu_3$ 背景，平坦角色 $a\in H^1(Y;\mathbb F_3)$ 的关联线为 $L_a$。记 $u=c_1(L_a)$、$D=\det W$，上横线表示模三约化。比较两个杯积指数 $P=\langle a\smile\bar u^2,[Y]\rangle$ 和 $M=\langle a\smile\bar u\smile\overline{c_1(D)},[Y]\rangle$。若有平坦荷 $9$ 提升，则 $\bar u=0$，两个指数都为零。
 
 若电弱 Higgs 处处非零，$W\otimes L_a$ 分出一条平凡线，故 $W\simeq L_a^{-1}\oplus(D\otimes L_a)$。带剩余荷 $2$ 的 $e^c$ 所在线为 $\mathcal E=D\otimes L_a^2$。由于 $3u=0$，有
+
 $$
 M-P=\langle a\smile\bar u\smile\overline{c_1(\mathcal E)},[Y]\rangle.
 $$
-因此，只须电子线的陈类模三为零，就有 $M=P$。平坦性本身仍允许该模三陈类非零。在自旋透镜空间 $Y=S^5/\mu_3$ 上，取生成角色 $a$。把 $Y$ 写成 $\mathbb{CP}^2$ 上 Euler 类为 $3h$ 的圆丛，取正向圆纤维上 $a$ 的值为 $1$。沿纤维积分给出 $P=\langle\bar h^2,[\mathbb{CP}^2]\rangle=1$。用上述分裂的 $W$ 和 $E=D^{-1}\oplus\mathbf 1^{\oplus2}$，分别取 $D=\mathbf 1,L_a$，便得到两个平坦背景，其 $(P,M)$ 分别为 $(1,0)$、$(1,1)$。两者合测可分辨 $rP+sM$ 的九组系数 $(r,s)\in\mathbb F_3^2$。加上电子线的陈类模三为零的条件，恰剩三个可分辨读数，由 $r+s$ 决定。这个计数只涉及所列两个杯积相位。
+
+因此，只须电子线的陈类模三为零，就有 $M=P$。平坦性本身仍允许该模三陈类非零。在自旋透镜空间 $Y=S^5/\mu_3$ 上，取生成角色 $a$。把 $Y$ 写成 $\mathbb{CP}^2$ 上 Euler 类为 $3h$ 的圆丛，取正向圆纤维上 $a$ 的值为 $1$。沿纤维积分给出 $P=\langle\bar h^2,[\mathbb{CP}^2]\rangle=1$。用上述分裂的 $W$ 和 $E=D^{-1}\oplus\mathbf 1^{\oplus2}$，分别取 $D=\mathbf 1,L_a$，便得到两个平坦背景，其 $(P,M)$ 分别为 $(1,0)$、$(1,1)$。两者合测可分辨 $rP+sM$ 的九组系数 $(r,s)\in\mathbb F_3^2$。加上电子线的陈类模三为零的条件，恰剩三个可分辨读数，由 $r+s$ 决定。这个计数只涉及所列两个杯积相位。 [杯积计算与透镜空间见证](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7266652811)
 
 对这些平坦背景求和后，两个提升可以由 Wilson 线区分。固定推前的 $G_6$ 背景，只对剩余平坦有限扇区求和，并假定荷 $9$ 一侧的扇区权重由荷 $3$ 一侧拉回，因此同一提升纤维内各扇区等权。用加法写 $u:A\to\mathbb Z/9$ 和 $a=-u\bmod3$，记 $\zeta_j=\exp(2\pi i/j)$。对 $G_6$ 平凡、总带荷循环为 $\beta\in A$ 的线积，沿固定 $a$ 的非空提升纤维平均 $\zeta_9^{u(\beta)}$。提升之间相差 $3k$，其中 $k$ 遍历 $A/3A$ 的全体三元特征标。归一化角色平均消去 $\beta\notin3A$ 的线积。若 $\beta=3\delta$，平均为 $\zeta_3^{-a(\delta)}$。任意两个 $\delta$ 的选择相差 $A[3]$ 中的元素，可提升的 $a$ 在这些元素上平凡。对所有 $a$ 求和时，可用 $\lvert A[3]\rvert^{-1}\sum_{\eta\in A[3]}\zeta_3^{a(\eta)}$ 投影到可提升扇区。这两次投影用到《OMEGA 数学》§10.4.1 的归一化 Haar 平均在有限群上的形式。此处在提升核与 $A[3]$ 上分别作等权平均，由平移不变性抽取评价角色的平凡分量。循环因子的角色和可用下列冻结声明，丛提升、群胚计权与 Wilson 线读数则由手工推导给出。 [《OMEGA 数学》§10.4.1](https://github.com/the-omega-institute/trureturing-books/blob/50c32cb4df6402ff863d8cc0a7cbcad62e75164f/books/omega-math/zh/ch10-peter-weyl-rational-spin-shells.md#sec-ch10-ternary-convolution) · [循环角色和](lean:D5/S3/Fourier/FinitePoisson.sum_annihilator_character)
 
