@@ -103,6 +103,40 @@ $$
 
 The unwrapped phase half-difference lies in $[0,\pi)$, where its sine peaks at $\pi/2$. Thus the minimum comes from one of the two endpoint values of the half-difference. With a joint Euclidean error bound $e$, two inputs can give the same report exactly when their chord distance is at most $2e$. The midpoint of the smallest interval containing all inputs compatible with a report attains exact worst-case error $\frac12\max\{\ell\in[0,2m]:D(\ell)\le2e\}$. For $a\ge4/5$ the unwrapped phase half-difference is at most $\pi/2$, so the first term suffices in $D$. The worst-case error is at most $m=a/2$ and reaches that bound once $e\ge\sin\beta(m)$. Since $\beta(m)=2\pi/(5a)$, the error saturates at this bound for any fixed positive noise bound $e$ at sufficiently large heights.
 
+**Recovering offset and height with a second calibration.** `MODEL` The height is now unknown. Suppose the observer can make two reproducible preparations from the same complex proxy $z=1/2+u+ih$, using Cayley radii $|(z-1)/z|$ and $|(z-\tau-1)/(z-\tau)|$ for a registered real shift $\tau\ne0$. Within each setting the two paths still start from a common spinor.
+
+`ARGUED` Unwrap the first contrast pair as $X=-\exp(i\pi x)$ and the second in the same way to obtain
+
+$$
+x=\frac{u}{A+u^2},\qquad y=\frac{u-\tau}{A+(u-\tau)^2}, \qquad A=h^2+\frac14.
+$$
+
+Since $h>0$, both phase offsets lie strictly between $-\pi$ and $\pi$. With $T=A+u^2$, the identities $xT=u$ and $y(T-2\tau u+\tau^2)=u-\tau$ give
+
+$$
+D=y-x-2\tau xy,\qquad DT=-\tau(1+\tau y).
+$$
+
+If $D\ne0$, recover $T=-\tau(1+\tau y)/D$, then $u=xT$ and $h=\sqrt{T-u^2-1/4}$. If $D=0$, the report is $(1/\tau,-1/\tau)$ and its full fibre is $h^2=\tau u-u^2-1/4>0$. Recovery is globally unique exactly when $0<|\tau|\le1$. If $|\tau|>1$, the exceptional fibre contains an interval of distinct inputs near $u=\tau/2$. An instrument that chooses each operation using only the unshifted radius and its earlier readings starts from the same value $R=1$ at every height on $u=0$, so the whole observation sequence has the same law. The shifted reading $y=-\tau/(h^2+1/4+\tau^2)$ is strictly monotone in height on that line. Preparing it requires applying the known shift to the same proxy before passing its radius to the arc comparison.
+
+If the prior range is $|u|\le H$ and $H\le h\le2H$ for $H\ge1$, take $\tau=H$. Write $(v,k)$ for a second input, $B=k^2+1/4$, and $(x',y')$ for its readings. Set
+
+$$
+p_0=(x-x')(A+u^2)(B+v^2),\qquad
+p_1=(y-y')[A+(u-\tau)^2][B+(v-\tau)^2].
+$$
+
+Clearing denominators gives two linear equations for $u-v$ and $A-B$. Their determinant is $\Delta=\tau(B+v^2-\tau v)\ge3H^3/4$. Solving gives
+
+$$
+\begin{aligned}
+\Delta(u-v)&=(\tau-v)p_0+vp_1,\\
+\Delta(A-B)&=(B-uv)p_1-[B-(u-\tau)(v-\tau)]p_0.
+\end{aligned}
+$$
+
+The unshifted and shifted denominators are at most $21H^2/4$ and $33H^2/4$ respectively, and $h+k\ge2H$. Put $\delta=\max(|x-x'|,|y-y'|)$ and $s=\max(|u-v|,|h-k|)$. The two identities give $s\le390H^2\delta$. Each scalar reading has both partial derivatives bounded by $1/H^2$ in magnitude, giving $\delta\le2s/H^2$. Together the bounds give inverse error amplification of order $H^2$. Each pair of phase coordinates has chord distance between $2$ and $\pi$ times the corresponding absolute scalar difference. Apply the earlier fixed-window $R_Q$ at $Q\ge4096$ to each of the four Hopf coordinates, using the independently prepared signed zero spectrum. The same secant bounds transfer this order to the four expected scores.
+
 ## 3.4.1.1.9.2 What phase resolution survives as the arc shrinks? {#readout-ou-native-frame-phase-gram}
 
 `ARGUED` Use the transport angle of this rational right triangle with fixed gain $g>0$ and the centered symmetric signed zero spectrum. Record $m\geq2$ phases $e^{ijt\Gamma}$ of the same ordinate $\Gamma$, where $0\leq j<m$ and $t=g\Phi$. Their Gram matrix has entries $G_{jk}=F_\eta((j-k)t)$. Flat transport gives the all-ones matrix. For $t>0$ every zero has positive mass under the full-band law assuming classical RH, and the ordinate phases are dense on the circle. Every nonzero finite phase polynomial therefore has positive mean square, making $G$ positive definite.
@@ -156,6 +190,12 @@ I_e(b)=\frac23\int_0^b\frac{(1-\cos u)^2}{u^2}\,du .
 $$
 
 Then $\sigma(B,t)\sim(A_{\rm P}/\pi)t\log(1/t)\min(I_o(b),I_e(b))$. These integrals average the squared magnitudes of the two normalized phase polynomials in the variable $u=t|\Gamma|$. The zero counting law gives the limiting density on compact intervals away from zero. The integrands are bounded near zero, with high-frequency tails controlled by $O(u^{-2})$. The constant direction has a fixed eigenvalue gap, so its coupling to the even direction affects only higher orders. Both integrals are positive for every $b>0$. As $b\downarrow0$, $I_e(b)\sim b^3/18$. At the other end, $I_o(\infty)=\pi$ and $I_e(\infty)=\pi/3$. For triangles with $t=2g\arctan(n^{-2})$, bandwidth of order $n^2$ already recovers the full-spectrum decay order of the weakest channel.
+
+A high frequency can make two nearby points appear bright and dark. What resolution is needed if the sampling position can drift within each interval? Center two adjacent windows at $0$ and $h$, and allow a positioning error of $Eh$ on either side of each center, with $0<E<1/2$. Let a positive zero ordinate $\gamma$ drive a coherent probe with adjustable phase $\phi$ and bright-port probability $(1+\cos(\gamma t+\phi))/2$. The nearest ends of the two intervals are $d=(1-2E)h$ apart. Choosing the phase at their midpoint makes the two probabilities symmetric about $1/2$, with maximum difference $|\sin(\gamma d/2)|$. For $h=2\log(1025/1024)$ and $E=7/16$, none of the first 9,184 positive zeros can raise one end to at least $95\%$ while lowering the other to at most $5\%$. The 9,185th zero gives probabilities of approximately $0.9500133$ and $0.0499867$.
+
+Now sweep each sampling position uniformly across its interval and compare the mean brightnesses. With $x=\gamma h$, the largest difference a single probe can give after adjusting its phase is $|\sin(Ex)\sin(x/2)/(Ex)|$. At the width above, its supremum over all real frequencies is approximately $0.770839$. Every probability mixture of such probes therefore has a uniform error of at least $(1-0.770839\ldots)/2$, about $11.46\%$, across the bright and dark intervals. To obtain a difference in means of at least $0.9$ with a signed combination, the sum of the absolute coefficients must be at least $1.167558\ldots$. When each input error can independently reach either end of its allowed range, this sum is the worst-case linear error gain. [Adjacent zeros, the interval averages and the error bound](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7280331256)
+
+How far can independent measurements at the same position reduce the error across both intervals? Fix one zero and one phase, record a bright or dark vote from each measurement, and take the majority of an odd number of votes. With the midpoint phase set to $\pi/2$, the worst single-vote success probability over both intervals attains its continuous-frequency maximum $(1+\cos(7\pi/16))/2$ at $x=\pi$. Of the two actual ordinates bracketing $\pi/h$, the 1,165th zero performs better, with worst-case success probability about $0.597519$. With 71 conditionally independent votes the worst-case success probability rises to $0.952068$. Even at the best continuous frequency, 69 votes reach only $0.949731$, so 71 is the least odd count that attains $95\%$ in this majority protocol. Recording the same vote 71 times reproduces the original measurement. [Optimal frequency, independence and the binomial tail](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7280467576)
 
 ### 3.4.1.1.9.2.1 How can the RH proof's two-sided comparison test the same readouts? {#readout-ou-index-covolume-route-comparison}
 
