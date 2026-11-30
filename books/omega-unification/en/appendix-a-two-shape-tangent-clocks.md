@@ -124,3 +124,19 @@ The constant is attained. In particular, equality of mean times in almost every 
 On spherical harmonics of degree $\ell$, averaging over the circle of directions with dot product $c$ against $u$ has multiplier $P_\ell(c)$. This follows by rotational symmetry and evaluation of a zonal harmonic at its pole. The direct direction for equal legs has dot product $1/\sqrt2$ against $u$, and the squared displacement before normalization is $2$. Hence the multiplier for $g$ is $m_\ell=2P_\ell(1/\sqrt2)-1-P_\ell(0)$. It vanishes at degrees $0,2$, which together span $\mathcal Q$. Over even degrees $4\le\ell\le126$, rational evaluation of the Legendre coefficients gives minimum $|m_\ell|=2145/4096$ at $\ell=10$.
 
 For the infinite tail, average $(\cos\theta+i\sin\theta\cos\phi)^\ell$ over $\phi$ to obtain $P_\ell(\cos\theta)$ for $0<\theta<\pi$. Taking absolute values, applying $1-y\le e^{-y}$ and using $\sin\phi\ge2\phi/\pi$ on $0\le\phi\le\pi/2$ bounds $|P_\ell(\cos\theta)|$ by $\sqrt{\pi/2}/(\sqrt{\ell}\sin\theta)$. Thus for $\ell\ge128$ one has $|m_\ell|\ge1-(2\sqrt\pi+\sqrt{\pi/2})/\sqrt{\ell}>2145/4096$. Orthogonality across degrees gives the stability bound, with equality for any nonzero harmonic of degree ten. The mean test identifies the quadratic class. Distinguishing directional clock rates within that class requires directional readings.
+
+`ARGUED` Keeping the timing difference on each equal-leg orthogonal path also tests anisotropy within the quadratic class. Sample the ordered orthonormal frame $(u,v)$ uniformly and put $D=2f((u+v)/\sqrt2)-f(u)-f(v)$. Let $\bar f$ be the angular mean. In the even-function model above the following bound is attained:
+
+$$
+\|f-\bar f\|_2\le\sqrt{\mathbb E D^2/3}.
+$$
+
+Vanishing mean square of the individual residuals forces the rate to be uniform in almost every direction. A nonconstant quadratic form passes the preceding conditional-mean test and has a strictly positive mean square here. For example, $f(n)=1+c(n_3^2-1/3)$ with sufficiently small nonzero $c$ stays positive and attains equality.
+
+Put $w=(u+v)/\sqrt2$. All three unit vectors have uniform marginal distributions, with $u\cdot v=0$ and $u\cdot w=v\cdot w=1/\sqrt2$. Expand $D^2$ and average over frames. The coefficient on the squared norm in spherical harmonic degree $\ell$ is
+
+$$
+h_\ell=6+2P_\ell(0)-8P_\ell(1/\sqrt2).
+$$
+
+The constant term has $h_0=0$. Rational evaluation over even degrees $2\le\ell\le126$ gives the minimum $h_2=3$. For $\ell\ge128$ the preceding circle-integral estimate yields $h_\ell\ge6-(2\sqrt{\pi/2}+8\sqrt\pi)/\sqrt{\ell}>3$. Summation over degrees proves the inequality, and the degree-two harmonic attains the constant. If the root mean square error in the reported timing residuals is at most $\delta$, their reported root mean square plus $\delta$ bounds the true root mean square.
