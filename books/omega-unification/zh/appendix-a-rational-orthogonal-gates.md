@@ -382,6 +382,24 @@ $$
 
 若任一共同转角是半转，则 $a=0$，单独反转该对的一根轴会交换两个候选分数，最佳距离不受影响。当 $\theta=\theta'=\pi$ 时，最佳距离化为 $\min\{|\alpha-\alpha'|,|\alpha+\alpha'-\pi|\}$。所以有序半转对的共同共轭类只保留无向轴之间的较小夹角。
 
+### 同时读取正向与相对乘积 {#ou-s3-native-two-product-traces}
+
+`ARGUED` 令 $u=\sin^2(\theta/2)$、$x=\cos\alpha$、$h=ux$。相对与正向的乘积迹分别为 $T_\pm=4(1-u\pm h)^2-1$。若 $0<u_-\le u\le u_+<1/2$，两个乘积迹各有绝对误差 $\varepsilon$，则估计 $x$ 的精确极小极大误差为
+
+$$
+\min\!\left\{1,\frac{\varepsilon}{8u_-(1-u_-)}\right\}.
+$$
+
+以两模型参数的中点配对迹差，可将两项误差加权成 $\Delta h-(\bar h/\bar u)\Delta u$ 的界。回到比值 $h/u$ 时，分母包含两角参数的调和平均。它乘上 $1-\bar u$ 后至少为 $u_-(1-u_-)$，给出上述全局界。在 $u=u_-$ 取反号轴点积，两项乘积迹可共用同一带噪报告，且单旋转迹精确相同。因而额外的角标定即使完全准确，仍有同样的最坏误差。在经典 RH 下，将 $u(\gamma)$ 标在窗 $[H,rH]$ 内的实际零点并取 $\varepsilon=B_0/H^2$，误差趋于 $\min(1,B_0r^2/2)$。取等构造只需窗内最大实际零点的同一个标定角。 [同角取等与实际零点极限](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288125390)
+
+对一般的 $0<\theta<\pi$，改记 $a=\cos^2(\theta/2)\in[A,B]\subset(0,1)$。两项精确乘积迹给出 $ah$ 和 $a^2+h^2$。它们确定 $h$ 的符号及无序对 $\{a,|h|\}$。若 $a$ 和 $p=|h|$ 都在允许区间且 $a+p\le1$，交换两者给出另一候选，轴点积的绝对值从 $p/(1-a)$ 变为 $a/(1-p)$。单旋转迹若有误差上限 $\varepsilon_s$，两候选还须满足 $|p-a|\le\varepsilon_s/2$ 才能同报。无单旋转读数时取 $\varepsilon_s=+\infty$。当 $A\ge1/2$ 时误差为零。当 $A<1/2$ 时，最大歧义由 $a=A$ 和
+
+$$
+p_*=\min\!\left(B,A+\varepsilon_s/2,1-\sqrt{A(1-A)}\right)
+$$
+
+达到，精确极小极大误差为 $\tfrac12[p_* /(1-A)-A/(1-p_*)]$。固定差 $p-a$ 后，轴点积差随 $a$ 递减。取 $a=A$ 后，只需在允许区间内比较单变量驻点及端点。 [交换歧义及中点见证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288254371)
+
 ### 同一个开集覆盖全部整数带宽 {#ou-s3-native-all-bandwidth-open-set}
 
 `ARGUED` 用 $S_L(d,e)$ 表示极化总能量 $Q(f,g)$ 的实线性张成，其中 $f,g\in V_L$。对固定的旋转对，$S_{L-1}(d,e)\subseteq S_L(d,e)$。以下有限条件足以让 $S_L(d,e)=V_{2L}$ 对所有整数 $L\ge2$ 同时成立。

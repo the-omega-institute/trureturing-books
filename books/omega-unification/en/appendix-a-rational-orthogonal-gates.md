@@ -382,6 +382,24 @@ For example, take $2\arccos(1/5)$ as the common angle in both pairs, with axis s
 
 If either common angle is a half-turn, $a=0$. Reversing either axis in that pair exchanges the two scores and preserves the optimal distance. When $\theta=\theta'=\pi$, the distance reduces to $\min\{|\alpha-\alpha'|,|\alpha+\alpha'-\pi|\}$. The common conjugacy class of an ordered pair of half-turns therefore retains only the smaller angle between the unoriented axes.
 
+### Reading both product traces {#ou-s3-native-two-product-traces}
+
+`ARGUED` Put $u=\sin^2(\theta/2)$, $x=\cos\alpha$ and $h=ux$. The relative and forward product traces are $T_\pm=4(1-u\pm h)^2-1$. If $0<u_-\le u\le u_+<1/2$ and each product trace has absolute error $\varepsilon$, the exact minimax error for $x$ is
+
+$$
+\min\!\left\{1,\frac{\varepsilon}{8u_-(1-u_-)}\right\}.
+$$
+
+Factoring the trace differences at the midpoints of two model states gives a weighted bound for $\Delta h-(\bar h/\bar u)\Delta u$. Recovering the ratio $h/u$ introduces the harmonic mean of the two angle parameters in the denominator. Its product with $1-\bar u$ is at least $u_-(1-u_-)$, yielding the global bound. At $u=u_-$, opposite axis overlaps can share the midpoint of both product traces, and their single-rotation traces agree exactly. This gives the same worst-case error with an exact angle calibration. Under classical RH, calibrate $u(\gamma)$ to the actual zeros in $[H,rH]$ and set $\varepsilon=B_0/H^2$. The error tends to $\min(1,B_0r^2/2)$. The attaining pair uses just the common calibrated angle of the largest actual ordinate in the window. [Matching pair and actual-zero limit](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288125390)
+
+For general $0<\theta<\pi$, write $a=\cos^2(\theta/2)\in[A,B]\subset(0,1)$. The two exact product traces give $ah$ and $a^2+h^2$. They determine the sign of $h$ and the unordered pair $\{a,|h|\}$. If $a$ and $p=|h|$ both belong to the allowed interval and $a+p\le1$, interchanging them gives a second candidate, with absolute axis overlap changing from $p/(1-a)$ to $a/(1-p)$. If a single-rotation trace has error bound $\varepsilon_s$, the two candidates can share a report only if $|p-a|\le\varepsilon_s/2$. Use $\varepsilon_s=+\infty$ when only the product traces are read. When $A\ge1/2$ the error is zero. When $A<1/2$, the largest ambiguity occurs at $a=A$ and
+
+$$
+p_*=\min\!\left(B,A+\varepsilon_s/2,1-\sqrt{A(1-A)}\right),
+$$
+
+giving exact minimax error $\tfrac12[p_* /(1-A)-A/(1-p_*)]$. Holding $p-a$ fixed makes the overlap gap decrease with $a$. At $a=A$, a one-variable stationary point and the interval endpoints determine the largest gap. [Interchange ambiguity and midpoint witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288254371)
+
 ### One Open Set Works at Every Integer Bandwidth {#ou-s3-native-all-bandwidth-open-set}
 
 `ARGUED` Write $S_L(d,e)$ for the real span of the polarized sum $Q(f,g)$ with $f,g\in V_L$. For a fixed pair, $S_{L-1}(d,e)\subseteq S_L(d,e)$. The following finite conditions imply $S_L(d,e)=V_{2L}$ simultaneously for every integer $L\ge2$.
