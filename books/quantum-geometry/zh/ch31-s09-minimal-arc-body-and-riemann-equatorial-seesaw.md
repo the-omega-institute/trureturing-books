@@ -65,6 +65,14 @@ $$
 
 $q(t)$ 在单位圆上遍历除 $1$ 外的各点。从 $E(u,t)=(u,w)$ 先取 $q=w/h(u)$，再由 $t=\operatorname{Im}(1/(1-q))$ 恢复谱高。在这个坐标图上搬运零点时，每个点保留原来的重数。反射 $u+it\mapsto 1-u+it$ 保持 $q$，只把轴向位置换成 $1-u$。因此经典 RH 将这些点放到赤道 $u=1/2$，并使归一化方位 $q$ 等于零点的凯莱像。一般的离轴点仍可从 $(u,w)$ 恢复 $u+it$，只保留 $q$ 则会丢失 $u$。
 
+**四阶凯莱矩与两点判据（手工推导）。** 谱高相位 $q(t)$ 按定义落在单位圆上。若要检验径向偏差，必须保留实际零点的凯莱值 $z_\rho=1-1/\rho$。对所有非平凡零点按重数求和，取四阶权得到
+$$
+m_n=\sum_\rho\frac{z_\rho^n}{\rho^2(1-\rho)^2},\qquad n\in\mathbb Z.
+$$
+权的绝对值随谱高按 $|t|^{-4}$ 衰减。对固定滞后，零点计数使这项和绝对收敛。利用 $\rho\mapsto1-\rho$ 及复共轭，得到 $m_{-n}=m_n\in\mathbb R$。对 $n\ge2$，逐零点展开五项差分，得 $m_n=-(\lambda_{n+2}-4\lambda_{n+1}+6\lambda_n-4\lambda_{n-1}+\lambda_{n-2})$，其中 $\lambda_j$ 采用导数定义，并由零点实部和 $\sum_\rho(1-\operatorname{Re}z_\rho^j)$ 给出，$\lambda_0=0$。有限零点和按共同的对称截止 $|\operatorname{Im}\rho|\le T$ 取极限，两侧都保留重数和端点。 [李系数零点和](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZeroData/CanonicalLiZeroSum.lean#L472)
+
+以经典 RH 为输入，四阶权为 $(t^2+1/4)^{-2}$，于是各 $m_n$ 是正单位圆测度的矩，$|m_n|\le m_0$，所有滞后的绝对截断尾界统一为 $O(\log T/T^3)$。具体地，$T\ge5$ 时用 $|\rho^2(1-\rho)^2|^{-1}\le |t|^{-4}$，在参数 $A=128$、$L=\log(T+4)$ 下应用两侧逆四次幂尾界。不预设 RH 时，正负滞后都可给同一尾界乘上 $(1+1/T)^{|n|}$，因为 $z_\rho$ 和 $z_\rho^{-1}$ 的模均不超过 $1+1/T$。 [逆四次幂尾界](https://github.com/the-omega-institute/trureturing/blob/de12310548effea808b5e987554faf4e90747a1c/D5/S3/Weil/BurnolGram/ExplicitWeilFourthMomentTail.lean#L199)反向可从有界性检验径向信息。若有离线零点，反射给出最大凯莱模 $R>1$。由于 $z_\rho\to1$，外层只有有限个互异相位，并与其余模之间有严格间隔。把 $m_n$ 除以 $R^n$。同一外层相位对应唯一零点，先以解析重数乘上该点的权。所得有限相位和的平方模作算术平均，趋于合并后权模方的正和，其余项趋零。因此 $\limsup |m_n|^{1/n}=R$，并有任意大的滞后使两点托普利茨主子式 $m_0^2-|m_n|^2$ 为负。由此，所有两点主子式非负与 RH 等价。改用 $q(t)$ 会把同一检验的径向输入固定在单位圆上。
+
 同一截面上的欧氏弦长可以直接衡量这次读出的精度。令 $D(t)=t^2+1/4$。将两个 $q$ 的倒数项通分，得到
 
 $$

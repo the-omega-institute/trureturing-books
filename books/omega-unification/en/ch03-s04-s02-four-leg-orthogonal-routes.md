@@ -440,6 +440,18 @@ How does the spherical clock change when readings can be negative or right-corne
 
 The same midpoint comparison therefore gives a common radial function, and its continuous addition law gives $W(p,q)=-K\log(p\cdot q)$ for a real $K$. A negative $K$ is compatible with the small-leg lower bound; nonnegative elapsed time selects $K\geq0$. At a lower bound of order $-d$ the conclusion already fails: add $B(p)-B(q)$ for any nonconstant smooth real $B$ to a nonnegative logarithmic clock. Compactness makes $B$ Lipschitz, so the perturbed clock has that lower bound and still obeys every ordered right-corner equation by exact telescoping. Its signed difference between the two directions on the same arc can be nonzero. Thus sublinear-in-length negative deviations suffice under the stated continuity, and a linear negative allowance permits directional endpoint information.
 
+What is the entire ambiguity once nonnegativity is removed but the clock is smooth? Let $W$ be a real $C^2$ function on ordered acute pairs of unit spinors, including the diagonal, with $W(p,p)=0$. Suppose that it adds on every ordered acute right corner at every start and orientation. Then there are a real constant $K$ and a real potential $B$ such that
+
+$$
+W(p,q)=-K\log(p\cdot q)+B(q)-B(p).
+$$
+
+All such clocks satisfy the relation. The potential is unique up to an additive constant and the scale is unique. On the projective spinor space the same conclusion holds with $|p\cdot q|$ in the logarithm and a potential on that space.
+
+To derive the potential, define a one-form $\alpha_q(v)=D_2W(q,q)[v]$. Fix distinct acute $p,q$. A tangent $v$ at $q$ perpendicular to the direction towards $p$ stays tangent to the sphere of constant distance from $p$. Appending a geodesic at $q$ with initial velocity $v$ gives a right corner. Differentiation at zero gives $D_2W(p,q)[v]=\alpha_q(v)$. Prepending the reversed leg similarly gives $D_1W(q,p)[v]=-\alpha_q(v)$, since the derivative along the diagonal vanishes. On each such distance sphere the restriction of $\alpha$ is therefore the differential of $W(p,\cdot)$. Its exterior derivative vanishes on every tangent plane to that sphere. Every tangent two-plane at $q$ occurs in this way: choose a nearby center in the normal direction. Thus $d\alpha=0$. On the spinor sphere every closed real one-form has a potential. On projective spinor space the same follows since twice every loop is contractible and hence all real periods vanish.
+
+Subtract $B(q)-B(p)$ with $dB=\alpha$. The remaining clock is constant on each connected distance sphere in either endpoint separately. For any fixed acute distance $d>0$, nearby starting points share a terminal point at distance $d$ from both. Constancy on the distance sphere around this common terminal point makes the radial reading at $d$ independent of the start, by connectedness. The remaining continuous function of $-\log\cos d$ is additive on nonnegative arguments by the spherical right-corner law and hence linear. Its derivative at the diagonal vanishes in every tangent direction, so the diagonal derivative already fixes $dB$ uniquely. The scale is then determined by any one nonzero distance. In particular all closed smooth scalar readings in this class depend only on accumulated log cost, even when their open-path readings are directed.
+
 How stable is the unique positive endpoint clock under experimental error? There is a square-root obstruction even when every right triangle is tested. Fix $K>0$, let $d=d(p,q)<\pi/2$, take $B(q)$ to be the $i$ coordinate of the spinor, and put $\lambda=\sqrt{2K\epsilon}$. Use the nonnegative reading
 
 $$
@@ -608,6 +620,99 @@ $$
 The coefficient is minus the inner product of the projections of $p,r$ into the tangent space at $q$. Thus for nonzero acute legs the two linear operators are equal exactly when the two geodesic tangents at the junction are orthogonal. In particular an exact right replacement can be made inside any longer ordered product without changing that product. Signs of the chosen representatives have no effect.
 
 If the two leg angles at the endpoints of the junction are $a,b$ and their tangent angle there is $\theta$, the operator norm of the discrepancy is $\sin a\,\sin b\,|\cos\theta|$. It is at most $ab|\cos\theta|$. Multiplying by any preceding or following sequence of orthogonal projectors can only reduce or preserve this norm. If several junction replacements have respective local discrepancies bounded by $\epsilon_j$ at the steps where they are made, telescoping gives total operator error at most $\sum_j\epsilon_j$. This specifies a linear readout for which an individual error cannot be amplified by continuing the route. Inferring a physical identification of the two histories still requires specifying a detector that implements this ordered product.
+
+## Right replacements on native orbits {#ou-native-right-moves}
+
+`ARGUED` Do the endpoints, clock time and lift sign also classify paths if every intermediate preparation must come from a native word and the only allowed moves are exact nondegenerate right replacements? On an open dense set of input spinors there is no such move anywhere in the orbit. This can be certified at the input proportional to $x=(1,3,8,23)$. Translate the middle vertex to $[x]$ by a native rotation. Each neighbor is now $[Ux]$ for one of the $144$ projective bilateral actions. Omit the identity and six skew-symmetric actions, since a skew action gives zero overlap with the middle vertex for every input. For two distinct remaining actions the right-corner condition is the vanishing of the homogeneous polynomial
+
+$$
+(x^\mathsf{T}Ux)(x^\mathsf{T}Vx)-(x^\mathsf{T}x)(Ux)^\mathsf{T}Vx .
+$$
+
+Changing either action's representative changes at most its sign.
+
+`CERT` At the displayed preparation the $144$ vertices are distinct. Among all $9316$ unordered pairs of the $137$ candidates, the smallest absolute polynomial value after division by $(x^\mathsf{T}x)^2$ is $64/363609$. [Exact native enumeration and gap](https://github.com/the-omega-institute/trureturing-books/pull/4258#issuecomment-7269932970)
+
+Thus each polynomial is nonzero somewhere. The complement of the union of their zero sets is open and dense, with spherical measure one. Repeated outer vertices cannot form a nondegenerate acute right corner either.
+
+For example take $L=(1+i+j+k)/2$ and $J=(1-i+j+k)/2$. Left-multiply the displayed input three times by $L$, or three times by $J$, treating each left multiplication as a native word with one endpoint leg. Both routes end at the negative input spinor. All consecutive lift overlaps are $1/2$ and both clock costs are $3K\log 2$. Their intermediate projective vertices differ. There is no native right move available to start transforming one route into the other. This gives a concrete limit on the classification by scalar time and lift parity when the available preparations are restricted. Allowing arbitrary continuous spinor preparations leads to a separate equivalence question.
+
+## Continuous preparations and retracing excursions {#ou-continuous-right-retracing}
+
+`ARGUED` With continuously selectable spinors, which clock totals and endpoint lifts can the observer actually prepare? Prescribe a start $p$, a terminal lift $r$ of the final projective axis and $K>0$. Write $d=\arccos(p\cdot r)\in[0,\pi]$. Count $N\geq2$ acute legs and allow a wait of zero length. A finite cost $T$ is attainable exactly when
+
+$$
+d<N\pi/2,\qquad T\geq-KN\log\cos(d/N).
+$$
+
+Indeed the sum of the lifted lengths is at least $d$ and each is less than $\pi/2$. Convexity of $-\log\cos$ gives the cost bound. For sufficiency start with the $N$ equal parts of a shortest lifted geodesic. Hold all vertices fixed except the midpoint of two consecutive parts. If the two outside vertices are distinct, write them as $c\,m\pm s\,v$ with orthonormal $m,v$, $c=\cos(d/N)$ and $s=\sin(d/N)$. A middle vertex $z\,m+\sqrt{1-z^2}\,w$, with $w$ unit and perpendicular to both $m,v$, gives overlap $zc$ on both legs. As $z$ decreases from $1$ towards zero their combined clock cost increases continuously without bound. For $d=0$ choose $m=p$ and any perpendicular $v$ in the same construction. This also handles equal target and initial lifts.
+
+For a single leg the unique permitted cost is $-K\log\cos d$ when $d<\pi/2$. In the regime of arbitrarily small positive $T$ at fixed $d>0$, the least number of legs grows as $Kd^2/(2T)$, since $-N\log\cos(d/N)\sim d^2/(2N)$. Thus a finite instruction budget can rule out proposed lift signs or elapsed times even before any identification of two paths by local replacements is attempted.
+
+Changing the direction of a retracing excursion gives a sharp instruction-budget test of right replacement alone. Fix a lifted start $p$ and an acute length $0<a<\pi/2$. All two-leg paths $p,q,p$ with $p\cdot q=\cos a$ have the same endpoint, positive lift sign and clock cost. With continuously selectable spinors, any two such excursions can be transformed into one another by finite exact right replacements, keeping at most **four** legs at every stage. Three legs never suffice to change $q$. Indeed the original retracing cannot be collapsed at its middle. Splitting the first leg at $x$ and then removing the old middle would require $(p\cdot x)(x\cdot q)=p\cdot q$ and $(x\cdot q)(q\cdot p)=x\cdot p$. Their product relation forces $(x\cdot q)^2=1$. Splitting the return leg gives the same obstruction.
+
+To construct a four-leg switch, write $p=\cos a\,q+\sin a\,u$. In the tangent space at $q$ choose an orthonormal basis $v,w,n$ with $u=(v+w+n)/\sqrt3$. Set $\tan b=\tan a/\sqrt3$, $x=\cos b\,q+\sin b\,v$ and $y=\cos b\,q+\sin b\,w$. The triples $(p,x,q)$ and $(q,y,p)$ have right middles by the cosine product. The triple $(x,q,y)$ has a right middle since $v\perp w$. Reflect $q$ across the span of $p,x,y$ to obtain $r$. Replacing through the successive vertex lists
+
+$$
+(p,q,p),\ (p,x,q,p),\ (p,x,q,y,p),\ (p,x,y,p),\ (p,x,r,y,p),\ (p,r,y,p),\ (p,r,p)
+$$
+
+uses only right moves, including the reflected copies of the original ones. The four vectors $q,x,y,p$ are independent because $p$ has a nonzero $n$ component. Hence $r\ne q$. The two directions as seen from $p$ are also not antipodal. Such an antipodal reflection would have normal $q-(p\cdot q)p$, whose inner product with $x$ equals $(\cos^2 b-\cos^2 a)/\cos b>0$, although the actual normal is perpendicular to $x$.
+
+The switch therefore changes the direction on the unit tangent sphere at $p$ by some angle $\beta\in(0,\pi)$. Rotating the construction while fixing $p,q$ permits every outgoing direction at that same angle. Two moves of angular size $\beta$ on the direction sphere can reach any separation from zero through $2\min(\beta,\pi-\beta)$, by varying their included angle. Subdivide a great-circle path of directions into sufficiently short parts and apply these pairs of switches successively. This gives the finite construction even for opposite excursion directions. The argument requires access to continuous intermediate preparations. The absence of native right moves for a generic input supplies the contrasting gate restriction above.
+
+A retracing excursion of any prescribed acute length can also be moved across any acute leg using only right replacements. For a leg $p\to x$ of length $b$, choose orthonormal coordinates in $\mathbb R^4=\mathbb R^2\otimes\mathbb R^2$ with $p=u_0\otimes v_0$ and $x=u_1\otimes v_0$, where all four tensor factors below are unit vectors. Choose $u_0\cdot u_1=\cos b$ and $v_0\cdot v_1=\cos c$, with $c$ the one-way excursion length. Put $z=u_0\otimes v_1$ and $r=u_1\otimes v_1$. Both diagonals of the resulting quadrilateral have overlap $\cos b\cos c$. The consecutive corners along either two-leg route between opposite vertices are therefore right. At $x$ first rotate the excursion to $x,r,x$ by the four-leg construction. Then use
+
+$$
+(p,x,r,x)\ \longleftrightarrow\ (p,r,x)\ \longleftrightarrow\ (p,z,r,x)\
+\longleftrightarrow\ (p,z,x)\ \longleftrightarrow\ (p,z,p,x).
+$$
+
+The resulting excursion at $p$ has length $c$ each way. It can be reoriented there, so the construction works for arbitrary initial and final excursion directions. Iterating moves an excursion along an entire route.
+
+This gives an exact classification for concatenations of retracing excursions at a fixed point. Write $L_b$ for any such out-and-back of one-way length $b$. If $\cos d=\cos b\cos c$, then $L_d$ is equivalent to $L_c L_b$. Indeed orient $L_d$ to $p,r,p$ in the same quadrilateral, split both legs through $x$, and move the inner excursion at $x$ back to $p$. Repetition shows that a list of excursions is equivalent to one excursion with cosine equal to the product of the individual cosines. Two nonempty lists are equivalent exactly when their clock costs agree, for $K>0$. More generally, any nonempty positive-leg route followed by its reversal is equivalent to the single excursion with one-way cost equal to the full outward route cost. This follows by moving the innermost excursion to the start and inducting on the number of legs. No free deletion of a positive-time retracing is used in these transformations.
+
+An arbitrary small triangle need not be right. What replaces the missing right-angle relation when retracings remain chargeable? First place $A,H,C$ on a shortest geodesic in that order with $H$ interior and $c=d(A,C)<\pi/2$. Choose a unit spinor $B_*=kH+\sqrt{1-k^2}\,w$, with $w$ orthogonal to the plane of $A,C$, where
+
+$$
+k^2=\frac{\cos c}{(A\cdot H)(H\cdot C)} .
+$$
+
+The cosine addition formula gives $0<k<1$. Hence $A,B_*,C$ is right at $B_*$ and the two triangles with middle $H$ are right there. The direct path from $A$ to $C$ is equivalent by right replacements to $A,H,B_*,H,C$. It is therefore the collinear subdivision through $H$ with a single movable retracing of total cost $-2K\log k$. This is an explicit realization of the time lost on simply subdividing a geodesic.
+
+Now lift a sufficiently small nondegenerate triangle $A,B,C$, label its longest side $AC$ and drop the perpendicular from $B$ to its interior foot $H$. The broken path $A,B,C$ expands in the same manner to $A,H,B,H,C$. Both paths thus share the same collinear route $A,H,C$, with retracing costs $-2K\log(B\cdot H)$ and $-2K\log k$, respectively. Since retracings can be moved to a common start and merged, the more expensive path is equivalent to the cheaper one with an extra retracing of exactly their cost difference. For equality of costs the two paths are directly equivalent. Degenerate collinear triangles are covered by the first construction and by splitting off any overshoot as a retracing.
+
+One consequence is a classification **after adding the same delay to both paths**. Take two short-leg projective paths with the same endpoints, final lift sign and clock cost. They are homotopic with endpoints fixed. Use the finite small-triangle mesh from the sign argument, which ordinarily uses triangle changes, geodesic subdivisions and retracings. Work formally with clock costs of retracings as movable additions of nonnegative real numbers. Two paths are called related here if some possibly different such additions make them equivalent by pure right replacements. This relation is compatible with concatenation by the sliding rule and is transitive by adding the intermediate delays on both sides. Reverses are inverses for this relation since an edge followed by its reverse is a retracing. The longest-side triangle comparison therefore supplies the mesh relation in every orientation. Collinear subdivisions also follow from the first construction. Thus some delays make the two paths equivalent by pure right replacements. Conservation of the clock and equality of their original costs force those two delays to be equal. Conversely adding an equal delay cannot remove a difference in lift sign or clock cost. The next construction removes the common delay using a sufficiently fine mesh.
+
+The common additional delay can in fact be removed for finite paths with continuously selectable intermediate spinors and no bound on the number of legs. Two paths of short nonzero projective geodesic legs are equivalent under finite exact right replacements if and only if they have the same endpoints, the same terminal lift from a chosen starting lift, and the same accumulated logarithmic cost $T$, with $K>0$. Zero-length waits are treated as repetitions of the same vertex. Necessity follows from the ordered projector identity. When $T=0$ every path consists only of waits.
+
+For sufficiency suppose $T>0$. Lift the two paths to the unit sphere. Choose a point outside both polygonal traces and use stereographic projection from that point. Straight interpolation between their parametrized images and then inverse projection give an endpoint-fixed Lipschitz homotopy. Parametrize each path with rational break times, and choose an arbitrarily fine square grid of side $1/m$ containing all breaks. Replace parameter edges and cell diagonals by the short geodesics between their endpoint images. For some fixed $C$ every such edge has length at most $h=C/m$. Subdivide each original boundary leg according to this grid. Repeated use of the collinear construction expresses the original path, by right moves alone, as that fine boundary row with a single movable retracing whose cost is $T$ minus the row cost.
+
+Sweep the triangulated grid one row at a time, replacing one or two sides of a cell triangle by the complementary sides. During the sweep the current path comprises pieces of two neighboring rows and at most two connecting edges. It has at most $m+2$ legs and its cost is at most $(m+2)F(h)$, where $F(h)=-K\log\cos h$. For each triangle there is a pure right equivalence after appending to its two alternative routes delays of at most $5F(h)$ each. For the longest-side comparison, adjoin the difference of the two excursion costs to the cheaper side and merge its excursions. Both sides then have the same retracing on the same base route. This leaves only their cost difference, at most $2F(h)$. To compare across either other side, prepend or append the reverse of a leg to this established equivalence. The resulting immediate retracing contributes at most another $2F(h)$ and can slide to the common start. Reversal supplies the other orientations. Collinear or repeated vertices use the collinear construction or a single retracing with the same bounds.
+
+Choose $m$ so large that $(m+7)F(C/m)<T$, possible because $F(h)=O(h^2)$. At each grid change the current retracing of cost $T$ minus the current path cost covers the required local addition. Move it to the junction, split off precisely that addition, carry out the pure right equivalence, and merge the remaining delay. The new retracing automatically has cost $T$ minus the new path cost. At the final row reorient its retracing and reverse the boundary-subdivision construction of the target path. All grids and replacements used for this fixed pair are finite. Thus the delay used in the proof is drawn from the original clock budget. This classifies continuous-preparation paths for this specified clock and move rule. The native gate restriction and a physical transport law impose their own conditions.
+
+## Phase transport at a right junction {#ou-right-phase-transport}
+
+`ARGUED` Which phase transports preserve every local right replacement? Take smooth unitary parallel transport in a complex line bundle over the projective spinor space, using the unique short geodesic on each leg. The transport from start to finish composes at intermediate vertices, and geometric subdivision and immediate retracing already hold for parallel transport. Agreement of the two-leg transport with the direct transport on every sufficiently small right triangle is equivalent to zero curvature. In a local unitary frame the holonomy around the triangle is the exponential of the integral of the imaginary-valued curvature over a filling disk. If all these holonomies are the identity, the integrals vanish for sufficiently small triangles by continuity. Divide by their areas and shrink right triangles in each tangent two-plane to recover every curvature component. Conversely zero curvature gives trivial holonomy on contractible triangles, so every acute right replacement within a common lifted hemisphere preserves the transport.
+
+For such a flat clock phase the holonomy of a closed route is therefore a character of the two based homotopy classes. Its value on the negative lift is a number $h$ of absolute value one satisfying $h^2=1$, so it is $+1$ or $-1$. Both occur. Take the product connection over the covering spinor sphere and identify $(q,z)$ with $(-q,hz)$. It descends to the desired flat line bundle. At input $q=1$, when $h=-1$, the closed route repeating gate $2$ three times has holonomy $+1$ and the route repeating gate $30$ three times has holonomy $-1$. The two routes built from $L$ and $J$ at the rational preparation above both lift to the antipode, so both have holonomy $h$. On a globally trivial line bundle a flat connection has a global closed connection form. Twice a generator is contractible, so twice the period of this form is zero as a real or imaginary number. Its period vanishes, and only $h=+1$ is then possible. The sign detector thus requires an observer sensitive to the global identification of the phase fiber.
+
+Now compare the two-leg route through a local junction with the direct leg, using an ordinate drawn from the zero spectrum. Choose lifts so that the two leg overlaps adjacent to $q$ are positive. Let their lengths be $a,b>0$, let $e$ be the cosine between the directions from $q$ to its two neighbors, and assume the direct overlap is also positive. The two-leg clock time is $t=-K\log(\cos a\cos b)$ and the direct clock time is $t-\delta$ with
+
+$$
+\delta=K\log(1+\tan a\tan b\,e).
+$$
+
+Here $K>0$. Prepare a signed ordinate $\Gamma$ from the full Poisson distribution conditional on RH and write $F(s)=\mathbb E e^{is\Gamma}$. If one trial compares the two route phases using the **same** $\Gamma$, its mean cosine loss is $1-\Re F(\delta)$. The comparison cancels exactly at a right junction, even before averaging. For fixed $a,b$ and $e\to0$, the short-delay cusp from the paired zeros gives
+
+$$
+1-\Re F(\delta)\sim \tfrac A2 K\tan a\tan b\,|e|\log(1/|e|).
+$$
+
+The factor $\tan a\tan b$ ties the arithmetic sensitivity to the actual geometry of the two legs.
+
+If the apparatus independently redraws the ordinate for the direct route, at the same right junction its loss is $1-|F(t)|^2$, strictly positive for $t>0$. Indeed $|F(t)|=1$ would put all positive-mass ordinates on one shifted lattice of spacing $2\pi/t$, contradicting the superlinear count of distinct positive ordinates. For shrinking positive right legs $1-|F(t)|^2\sim A t\log(1/t)$, since $\Im F(t)=O(t)$ in this preparation. The two protocols have identical marginal ordinate distributions. Their different right-junction baselines determine whether the measurement can be interpreted as the loss of a geometric equivalence. A finite ordinate approximation with finite variance instead has shuffled loss $\operatorname{Var}(\Gamma)t^2+o(t^2)$.
 
 ## Which ordinate do the two legs share? {#ou-right-spectral-coupling}
 
