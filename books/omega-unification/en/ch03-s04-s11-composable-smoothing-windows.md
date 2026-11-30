@@ -281,4 +281,20 @@ $$
 
 Thus at most three signed linear spinor measurements per endpoint suffice in this design. Two can fail even with exact data at every duration. Conditional on $a=1$, use the two laws $(1+\eta s_1s_2s_3)/8$ and $(1-\eta s_1s_2s_3)/8$, with $0<\eta<1$. Use the same gate law on the other real-part level. The two conditional laws agree on every sign monomial of degree at most two. Given the jump count, the principal angles and the scalar signs, the ordered spinor product is linear in each jump gate separately. For any specified history of at most two signed linear measurements on the same endpoint, its conditional probability has degree at most two in each gate. Choosing the next reference from preceding outcomes preserves the degree bound. Integrating over the independent gates in turn gives the same joint law of scalar displacement and signed outcomes for both models. Recovery with three uses the short-time slopes, signed endpoints and a common record for the spinor and prime channels.
 
+`ARGUED` A single observation duration also suffices to recover the full gate law without estimating a short-time slope. Keep the independently signed principal-angle displacement and at most three signed linear measurements sharing each endpoint. Let $L_q$ denote the real matrix for left multiplication by $q$. Take $V_d(q)=L_q^{\otimes d}$ for $0\le d\le3$, with $V_0=1$. Every entry is a signed coordinate monomial of degree $d$ in the endpoint, so its mean is available from products of coordinate-reference measurements. At two calibrated prime frequencies measure
+
+$$
+B_{k,d}(h)=\mathbb E[\cos(kS_h)V_d(Q_h)],\qquad k=1,2 .
+$$
+
+Write $C_{k,d}=\mathbb E[\cos(k\theta)V_d(q)]$ for the single-jump matrix. Conditional on the gates, the independent displacement signs make the mean complex phase a product of single-jump cosines. The tensor representation respects gate multiplication in order. Averaging the independent products over the jump count gives $B_{k,d}(h)=\exp[h(C_{k,d}-I)]$. At the first frequency the two principal angles have weights $1/2,-1/2$. At the second both have weight $-1/2$. With $N_{b,d}=\mathbb E[\mathbf1_{a=b}V_d(q)]$, these equations give
+
+$$
+N_{+,d}=C_{1,d}-C_{2,d},\qquad N_{-,d}=-C_{1,d}-C_{2,d}.
+$$
+
+For $0<h<4\pi/\sqrt3$ the principal matrix logarithm gives each $C_{k,d}=I+\log B_{k,d}(h)/h$. To check the range, the eigenvalues of $L_q$ are $e^{\pm i\theta}$. Thus $V_d(q)$ is orthogonal with eigenphases $(d-2j)\theta$, $0\le j\le d$. For the native angles the absolute sine of each phase is at most $\sqrt3/2$. The single-jump weights at both frequencies have absolute value $1/2$, so the skew part of $C_{k,d}$ has norm at most $\sqrt3/4$. After multiplication by $h$ the eigenvalue imaginary parts lie in the open strip of the principal logarithm. Finally, applying $N_{b,d}$ to $1^{\otimes d}$ gives the coordinates of $q^{\otimes d}$ weighted by the real-part level. These include every sign moment used in the preceding inversion. The stated duration range is sufficient for exact data.
+
+There is a simple limit on how small the single-jump weights can be. For an arbitrary real frequency $\xi$, put $z=\cos(\xi\pi/3)$. The other weight is $2z^2-1$. If $|z|<1/2$, then $|2z^2-1|>1/2$. Hence the larger of the two absolute weights at any frequency is at least $1/2$. Both selected frequencies attain this minimum while supplying linearly independent pairs of weights.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
