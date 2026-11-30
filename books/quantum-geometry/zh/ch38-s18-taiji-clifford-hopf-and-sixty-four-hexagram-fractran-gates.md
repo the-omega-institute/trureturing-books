@@ -292,6 +292,12 @@ $$
    $$
    在该时刻，墙路读数是带符号坐标轴，直路与其最接近的坐标分量决定距离。两分支分别由采用同一门的配对和相差一个带符号三轴循环的配对达到。这些配对沿整段路线的距离都不超过 $D$。锐噪声半径为 $D/2$。用 [§31.9.1](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-1) 的 RH 临界线 Cayley 角标定时，高谱首项为 $1/(4h_0)$，其中 $h_0$ 是实际零点的高度。 [全程距离界与独立四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270721108)
 
+   若枢点曝光带有时刻误差，直路读数可以在中点两侧各偏离角度 $h$，墙路读数可以在枢点两侧各偏离角度 $w$。两候选的偏移独立。记直弧半角为 $k=\arcsin(\sin\epsilon/\sqrt2)$，取 $0\le h\le k$、$0\le w\le\epsilon$。对直弧上距中点带符号角 $s$ 的位置，把最短子午线提升后有效探针 $e_1$ 的三个绝对坐标从大到小记为 $m_1(s),m_2(s),m_3(s)$。墙路在两个腿上提供互补循环次序的坐标轴对。相对左门补齐所有有序带符号轴对，因此令 $b(s)=\min\{w,\arctan(m_2(s)/m_1(s))\}$，两份单轴读数的最近距离平方为
+   $$
+   D_{\mathrm{piv}}^2=2-2\max_{|s|\le h}\{m_1(s)\cos b(s)+m_2(s)\sin b(s)\}.
+   $$
+   直弧内部三个坐标均非零，墙路读数始终落在坐标平面内。两种读数恰在 $h=k$ 时出现重合，此时窗口含有能匹配墙路枢点读数的直弧端点。对小弧，$D_{\mathrm{piv}}=[\epsilon/2-h/\sqrt2-w]_++O(\epsilon^2)$，误差在上述截断窗口内一致。若给定的是随行钟的时刻误差，须对两路分别反解钟史，再沿各自路线积分速度得到角窗口。报告后加欧氏噪声时，单次曝光的锐半径是 $D_{\mathrm{piv}}/2$。 [有限窗口的证明与四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7276563238)
+
    也可按高度取样生成这些标签（模型与手工推导）。对每枚正零点 $\rho=1/2+i\gamma$，令 $\theta_p=\gamma\log p$，以 $\operatorname{sgn}\cos(2^j\theta_p)$ 给寄存器素数 $p$ 指定第 $j$ 步的爻，遇零取正。六个素数的对数在有理数上线性无关，故每个非零整数模态的频率 $t=\sum_p k_p\log p$ 均非零。取 $X=e^{|t|}$，经典 RH 把 $X^\rho$ 写成共同因子 $\sqrt X$ 与相位 $e^{i\gamma\log X}$ 的乘积。负频率取共轭。由 [@thm-ch34-landau-inclusive-cutoff]，固定 $t$ 的相位和为 $O_t(T)$，其中 $0<\gamma\le T$ 且按解析重数计。除以黎曼–冯·曼戈尔特公式给出的计数 $N(T)\sim T\log T/(2\pi)$，再用韦伊判据，六个初始相位等分布于六维环面。
 
    对固定字长，取整边界是零测集。离开边界时，平移半周翻转首爻，倍增后的各爻保持原值。倍增保持均匀测度，按字长归纳，每个长度 $d$ 的门字占正零点的比例趋于 $64^{-d}$。因此，对 $0<\gamma\le T$ 的正零点按重数各取一个双门字，其中保持同纤维等价关系的比例趋于 $1/2$。逐步倍增属于给定的编码规则。[六爻取样推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264642771)
