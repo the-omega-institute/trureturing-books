@@ -189,6 +189,16 @@ In each left axis pair exactly one axis rotates, so its included angle changes b
 
 At $s=\Delta$ the two included angles agree and the same junction spinor is fixed by each gate. Arbitrarily many alternating applications of these two gates have zero total measured clock time and can contain arbitrarily many negative runs. This gives the critical total frame angle for a positive uniform switch cost. For the preceding four-loop root mean square test put $t_*=1-2\sqrt2/3$ and $e_*=\sqrt{3t_*-4t_*^2/3}$. If the true signed root mean square is bounded by $e<e_*$, the angle inversion above gives $B<\Delta/2$. Independent return calibration can thus test the condition required to bound the run count with measured clock time.
 
+`CERT` At the critical frame angle, how far can zero-time alternating gates carry the signed endpoint from its ideal transport? Start at $q=(3-i-j-k)/\sqrt{12}$ and apply gates $30030,195$ in order, repeating the pair six times. The positive gate $30030$ fixes $q$ under both calibrations. For the negative gate $195$, the reference left and right unit axes are $p=(-1,1,1)/\sqrt3$ and $m=(-1,-1,1)/\sqrt3$. Direct conjugation gives
+
+$$
+R_qm=p'=(-5,1,1)/(3\sqrt3),\qquad p\cdot p'=7/9=\cos\Delta .
+$$
+
+On the negative component use the left frame rotation taking $p$ to $p'$ along the shorter great-circle arc, and keep the right frame fixed. Its angle is exactly $\Delta$. The new left axis is the image of the right axis under $q$, so this gate fixes $q$ as well. Every implemented overlap is $1$, giving zero total logarithmic clock time over all twelve steps.
+
+In the reference calibration one application of the pair has left and right factors $L=A_{195}A_{30030}$ and $R=B_{195}B_{30030}$, where $A_j,B_j$ are the left and right trigrams of address $j$. Their real parts are $0,1/2$ respectively, so $L^6=-1,\ R^6=1$. The ideal program acts as the negative identity on every signed input, while the implemented program stays at the specified $q$. The final chord is $2$. A detector of real rays sees the original ray after twelve steps. Measuring after the sixth step instead gives inner product $0$ between the reference state $L^3q\overline{R^3}$ and the implemented state $q$, so the two rays are already orthogonal. This example uses a preparable input, a common left frame drift, and the positive-overlap logarithmic clock.
+
 `ARGUED` Which preparations can test the bilateral frame if the detector compares only real spinor rays $[q]=\{q,-q\}$? Use three independently calibrated states
 
 $$
