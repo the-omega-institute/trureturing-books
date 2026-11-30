@@ -222,6 +222,39 @@ Give the unit needles positive weights $a_n>0$ summing to $1$, and put $D=\sum_n
 
 Now fix the reference preparation $p=1$, observe every needle's dot product continuously, and calibrate the positive sign of $w$ at the start. On $-1<t<1$ put $b(t)=e^{-1/t^2}$, with $b(0)=0$. Use $q=w+\sqrt{1-w^2}\,i$ for both paths. The first has $w=b(t)$ throughout. The second takes $b(t)$ for $t\le0$ and $-b(t)$ for $t>0$. Both paths are smooth and give identical dot products on every needle at every time, yet their signed scores $(1+w)/2$ differ for $t>0$. If $w$ is additionally real analytic on a connected time interval and its sign is calibrated at a nonzero reading, the identity theorem gives a unique continuation of the sign along the path. Applying that restriction to an instrument requires independent evidence.
 
+## Error and compatible heights in native-gate reports {#ou-fiber-clock-inversion}
+
+Use a fixed preparation scale $s=\lambda/2$. The four single-gate settings read the entries of $uW(h)^{\mathsf T}$, where $u$ is a unit right-phase vector. Allow at most $r$ preparation resets, with constant phase within each segment. For reciprocal heights $xy=s^2$, the magnitudes of the coordinates of $W$ are $k,j>0$, and the first coordinate changes sign. For actual zeros, assume classical RH. [Four common-phase readings](#ou-four-exposure-box-height)
+
+### How does the closed error budget change the exposure count with logged resets? {#ou-fiber-reset-adaptive-noise}
+
+For a known reciprocal pair, let $a=\max(k,j)$, $b=\min(k,j)$, and $\rho=b/a$. In one common-phase segment, the sharp error radii for three adaptive exposures and four fixed exposures are
+
+$$
+E_3=\frac{b}{\sqrt{\max\{1+4\rho+5\rho^2,\ 2+8\rho^2\}}},
+\qquad E_4=\frac{ab}{\sqrt2}.
+$$
+
+The three-exposure strategy begins with the smaller column. If the first report is far enough from zero, read the larger column in the same row. Otherwise, use the first report to choose a column in the other row. Two reference readings restrict the unit phase to the intersection of a box and the circle. If all admissible phases in a row exceed its error threshold after sign correction, the remaining setting on that row separates the candidates' error boxes. At the critical radius, each choice in the other row can yield a second report that defeats both remaining choices. [Optimal three-exposure strategy and boundary witnesses](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291978803)
+
+Suppose each of at most $r$ resets is visible before choosing the next setting. For $\epsilon<E_3$, the minimum worst-case count is $2r+3$. Each interrupted segment uses at most two exposures, and the final segment uses the three-exposure strategy. For $E_3\le\epsilon<E_4$, the count rises to $3r+4$. A shorter sequence can be split into segments of at most three exposures and an ambiguous transcript constructed in each segment. A cyclic sequence of $3r+4$ exposures always leaves a segment that reads all four settings. For $\epsilon\ge E_4$, the candidates can share a report for every setting while holding their phases fixed. Repeating a setting can repeat its shared report. [Exposure counts across the closed error budgets](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292195179)
+
+### Which heights are compatible with the reports? {#ou-fiber-reset-height-inversion}
+
+Fix a candidate height $h$. Each reading $Y$ restricts one row of the unit phase to a closed interval, obtained from $W_\ell(h)u_i\in[Y-\epsilon,Y+\epsilon]$, where the subscript $\ell$ denotes the selected column. If the column value vanishes, check whether the report lies within the error budget of zero. A segment intersects the intervals in each row to get $I_1,I_2$. When both are nonempty, test
+
+$$
+\min_{v\in I_1}v^2+\min_{v\in I_2}v^2
+\le1\le
+\max_{v\in I_1}v^2+\max_{v\in I_2}v^2 .
+$$
+
+This tests whether the rectangle meets the unit circle. With hidden resets, taking the longest feasible prefix and restarting gives the fewest segments. Any subsegment of a feasible segment remains feasible, so extending the first segment leaves a suffix that needs at most one fewer segment than the original sequence. Each height requires a single scan. For rational or real algebraic inputs, partition the height band where any candidate interval endpoints coincide, where their squared sum equals one, or where a column vanishes. The equations have degree at most eight. Feasibility is constant on each open interval, and the endpoints are checked separately. When the compatible set is nonempty, the midpoint of its extreme heights minimizes the worst absolute height error. [Inversion with hidden resets and compatible sets](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292195752)
+
+Suppose angular calibration bounds the geodesic change of the doubled phase angle between consecutive exposures by $\delta_i$. Each report then allows at most two closed arcs at a candidate height. Expand the phases reachable at the previous step by $\delta_i$, then intersect with the arcs allowed by the current report. If the previous report was reachable with a reset still available, using that reset makes every phase allowed by the current report reachable. Track these arcs for each reset budget to test the height. In a shared four-exposure window without a reset, let $\Delta$ be the sum of the three displacement bounds. Replacing each phase by the midpoint of its path changes each clean reading by at most $2a\sin(\min\{\Delta/4,\pi/2\})$. The reciprocal heights therefore have box distance at least $\max\{0,\sqrt2\,kj-4a\sin(\min\{\Delta/4,\pi/2\})\}$. [Arc inversion and error with bounded angular motion](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292223210)
+
+At zero error, four readings recover each positive height. At every positive error, any two heights in a continuous band can be connected by a chain of sufficiently short steps whose neighbors each share a report. Sharing a single report across the whole chain imposes a further distance bound. For an exterior preparation scale with alternating second-column readings, the shortest chain between $x$ and $y$ has $\lceil|W_j(x)-W_j(y)|/(2\sqrt2\,\epsilon)\rceil$ steps. All heights in the chain can share one report exactly when their largest and smallest $W_j$ values differ by at most $2\sqrt2\,\epsilon$. [Chains of shared reports and transitive closure](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292223827)
+
 ## How accurately do four readings recover height? {#ou-four-exposure-box-height}
 
 `ARGUED` Use the critical-line coordinates $W(h)=((h^2-p)/(h^2+p),2h\sqrt p/(h^2+p))$ with $p=(\lambda/2)^2>0$. The four single-gate readings at addresses $1,30,1001,30030$ share one unknown right phase. After correcting the known signs, the record is $uW(h)^{\mathsf T}$ with a unit phase vector $u$. Each reported entry has absolute error at most $\epsilon$. The comparison uses the critical line under classical RH when the preparations are actual zeros. [Critical-line height readouts](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
