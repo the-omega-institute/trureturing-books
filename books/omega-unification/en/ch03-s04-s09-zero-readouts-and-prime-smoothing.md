@@ -354,6 +354,16 @@ Set $g(u)=\cos u-1+u^2/2\ge0$. In the absolute-moment Fourier formula write $\ph
 
 For fixed $R$ the coefficient is sharp to first order at the Gaussian law. Use equiprobable jumps $\pm R$ with Poisson rate $\epsilon$ and independent Gaussian variance $v-\epsilon R^2$. The tail variance is exactly $\epsilon R^2$. Taking the limit of $(e^{\epsilon g(tR)}-1)/\epsilon$ in the Fourier integral yields $\delta/\epsilon\to J_v(R)$. For $\epsilon R^2\le v/2$ the bound $g(tR)\le t^2R^2/2$ gives integrable Gaussian domination. Since $J_v(x)$ vanishes to fourth order at zero, this measurement is most sensitive to jumps of a specified positive size. The threshold $R$ makes the choice of clock resolution explicit.
 
+`ARGUED` Lowering the threshold to zero has a cost. Fix terminal variance $v>0$ and use jumps of size $\pm h$ at total rate $v/h^2$ with no Brownian part. All the variance of the terminal law $K_h$ comes from jumps. Its characteristic function $\phi_h(t)=\exp[(v/h^2)(\cos(ht)-1)]$ converges pointwise to the Gaussian characteristic function of variance $v$. Thus $K_h$ converges weakly to $G_v=N(0,v)$, and the absolute first moment converges by the uniform second-moment bound. The window slope approaches the Gaussian upper bound while the total jump variance stays equal to $v$.
+
+These clocks also quantify the precision of a finite-resolution prime reading. Add an independent Gaussian displacement kernel of variance $g>0$, writing $G_g$ also for its density. Then in $L^2$,
+
+$$
+\frac{G_g*(K_h-G_v)}{h^2}\ \longrightarrow\ \frac{v}{24}G_{g+v}^{(4)} .
+$$
+
+The cosine remainder gives $0\le\log\phi_h(t)+vt^2/2\le vh^2t^4/24$. The exponential has derivative at most one on the negative half-line, so the characteristic-function difference divided by $h^2$ is bounded by $vt^4/24$. Its pointwise limit is $(vt^4/24)e^{-vt^2/2}$. After multiplication by $e^{-gt^2/2}$, dominated convergence and Plancherel give the displayed limit. Convolution with any of the preceding prime-power measures $\mu_\beta$ changes the right side to $(v/24)\mu_\beta*G_{g+v}^{(4)}$. This is nonzero because $\widehat\mu_\beta$ is nonzero near the origin. The prime-reading distance between this pure jump clock and the Brownian clock therefore has exact order $h^2$ at fixed resolution. Their unsmoothed endpoint laws are mutually singular, one being supported on a lattice and the other continuous, so their total variation distance is one.
+
 ### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
 
 At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
