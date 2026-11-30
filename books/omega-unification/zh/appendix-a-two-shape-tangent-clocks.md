@@ -174,3 +174,20 @@ $$
 $$
 
 的确，对指数增益积分以后，以 $z=\tau|\Gamma D|$ 表示的条件点击率满足 $z^2/[2(1+z^2)]\le z^s/2$。把两次实验的随机选取共用到首次点击，平坦时钟始终不点击。即使扫描可以自适应地改变尺度，完整记录出现分歧的概率也由至多 $N$ 个上述上界之和控制。这里记录包括所选尺度、点击与可选的标架标签，增益与纵标在每次制备中独立重抽。取 $\epsilon$ 足够小，就使两种记录的距离任意接近零。两个时钟先验等概率时，任何判别的平均误判率因而可任意接近或高于 $1/2$。指定有限样本数与最大增益后，要一致地判定严格等时比例，还需要约束可接受的非零残差或改为指定一个时间容差。
+
+`ARGUED` 对上述二次时钟，完整零点谱还给出一个可比较的样本数尺度。取固定有效尺度 $\tau>0$，写 $t=\tau\epsilon$，并用无量纲相位单位。记 $F(z)=\mathbb E\cos(z\Gamma)$，令 $c=\lim_{z\to0}(1-F(z))/(|z|\log(1/|z|))>0$ 为[居中泊松制备的尖点系数](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)。单次点击概率满足
+
+$$
+q_\epsilon\sim\frac{2c}{3\pi}\,t\log(1/t)\qquad(t\downarrow0).
+$$
+
+令 $B=2|u_3v_3|$，则 $q_\epsilon=\mathbb E[1-F(tYB)]/2$。均匀标架的第三行是均匀球面点，故可以写成 $u_3=\sin\theta\cos\phi,\ v_3=\sin\theta\sin\phi$。因此 $\mathbb E B=\mathbb E\sin^2\theta\,\mathbb E|\sin(2\phi)|=4/(3\pi)$，又有 $\mathbb E Y=1$。在 $Y\le t^{-1/2}$ 上，尖点展开的相对误差随 $t$ 一致趋于零，且 $\mathbb E[YB|\log(YB)|]$ 有限，零处的被积函数按连续延拓取值。余下的指数尾对点击率的贡献至多 $e^{-t^{-1/2}}$。对尖点取平均即得上式。
+
+对 $0<\alpha<1$，在已指定的两个简单假设之间，以首次点击判为各向异性。使漏检率不超过 $\alpha$ 的最少独立制备数满足
+
+$$
+N_\alpha=\left\lceil\frac{\log\alpha}{\log(1-q_\epsilon)}\right\rceil
+\sim\frac{3\pi\log(1/\alpha)}{2c\,t\log(1/t)}.
+$$
+
+这里假定平坦时钟没有暗计数，且每次保持同一固定尺度。该尺度的对数因子来自完整零点谱，而球面常数来自正交标架的取样。
