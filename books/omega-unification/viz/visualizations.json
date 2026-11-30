@@ -80,6 +80,88 @@
           "gid": "D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_formula"
         }
       ]
+    },
+    {
+      "id": "omega-unification-taiji-hexagram-rh-bridge-lab",
+      "code": "OMEGA//UNIFY-BRIDGE",
+      "title": "跨账本投影桥、正交时空律、64 卦模 4 整除门与三大未闭合红线",
+      "title_en": "Cross-Ledger Projection Bridge, Orthogonal Spacetime Law, Mod-4 Hexagram Gates, and Three Open Red Lines",
+      "summary": "五张实验卡现场用整数和有理数计算投影放大率、拉锯最小值与三元格拉姆行列式、流群倍弧与平移、太极八卦旋子的三拍回归，以及 64 卦双侧门的模 4 分层、镜像复合和罗宾比值。切比雪夫阶梯残差用浮点数实时求值。球面、切轴与螺线等画法标为 MODEL，引用的文献结果与手工推导标为 ARGUED。三大红线标为 OPEN：不经 ζ 函数的零公理算术桥、离散有理圆弧的反射正定性，以及零拟合的物理耦合。",
+      "summary_en": "Five experiments use live integer and rational arithmetic to compute projection magnifications, the seesaw minimum and Gram determinant, heap doubling and transport, the three-beat return of Taiji trigram rotors, and the mod-4 strata, mirror compositions, and Robin ratio on the hexagram card. The Chebyshev staircase residual is evaluated live in floating point. MODEL labels drawing conventions such as the sphere, tangent scale, and spiral. ARGUED labels literature results and hand derivations. OPEN marks three unresolved problems: a zeta-free, zero-axiom arithmetic bridge, reflection positivity for discrete rational circular arcs, and zero-fit physical couplings.",
+      "path": "omega-unification-taiji-hexagram-rh-bridge-lab/",
+      "thumbnail": "omega-unification-taiji-hexagram-rh-bridge-lab/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-01",
+      "tags": [
+        "跨账本投影",
+        "切比雪夫阶梯",
+        "格拉姆行列式",
+        "流群",
+        "太极",
+        "64 卦模 4 整除门",
+        "罗宾比值"
+      ],
+      "tags_en": [
+        "cross-ledger projection",
+        "Chebyshev staircase",
+        "Gram determinant",
+        "quaternion heap",
+        "Taiji",
+        "mod-4 hexagram gates",
+        "Robin ratio"
+      ],
+      "theory": [
+        {
+          "label": "第 15.5 节 · 跨账本投影桥、正交时空律、64 卦模 4 整除门与三大未闭合红线",
+          "label_en": "Section 15.5 · Cross-Ledger Projection Bridge, Orthogonal Spacetime Law, Mod-4 Divisibility Gates for the 64 Hexagrams, and Three Unclosed Red Lines",
+          "href": "../zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.html",
+          "href_en": "../en/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_kappa"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH/Lib/SiegelWeil/RallisInner/SharpData.inner_product_formula"
+        },
+        {
+          "gid": "D5/S3/Arith/Robin/FewDistinctPrimes.robin_of_card_primeFactors_le_eight"
+        },
+        {
+          "gid": "D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_reflection_positivity"
+        }
+      ]
     }
   ]
 }
