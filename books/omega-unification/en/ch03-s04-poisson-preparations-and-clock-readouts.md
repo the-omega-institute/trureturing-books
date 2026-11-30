@@ -501,7 +501,7 @@ $$
 
 Then $\Phi_R(p)=J(0,R)-J((1-p)R,pR)+J(pR,(1-p)R)$. As $p$ increases, the first inner disk grows and the second shrinks. Since $dA=2\,dx\,dy/(1+|z|^2)^2$ is positive, the phase angle decreases strictly from $2\pi R^2/(1+R^2)$ to zero.
 
-`ARGUED` With the outer endpoint frame calibrated, a signed fiber-phase measurement therefore determines the split at every finite $R$. A single transverse Hopf direction rotates through twice the phase angle and reads $\Phi_R(p)$ modulo $\pi$. It identifies every interior split exactly when $R\le1$. For $R>1$ the range contains two angles differing by $\pi$, from distinct equal-time splits with identical transverse readings. At $R=1$ the formula becomes
+`ARGUED` With the outer endpoint frame calibrated, a signed fiber-phase measurement therefore determines the split at every finite $R$. In that frame choose $j$ as the transverse reference and take the turn from $j$ toward $-k$ as positive. Writing $\Phi=\Phi_R(p)$, the fiber multiplier gives $e^{-i\Phi}j e^{i\Phi}=j\cos(2\Phi)-k\sin(2\Phi)$. Thus one transverse direction reads $\Phi_R(p)$ modulo $\pi$. It identifies every interior split exactly when $R\le1$. For $R>1$ the range contains two angles differing by $\pi$, from distinct equal-time splits with identical transverse readings. At $R=1$ the formula becomes
 
 $$
 \Phi_1(p)=\frac{\pi}{2}\left[1+\frac{1-2p}{\sqrt{p^2+(1-p)^2}}\right].
