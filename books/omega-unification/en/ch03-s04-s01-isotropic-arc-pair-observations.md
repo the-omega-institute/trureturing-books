@@ -252,6 +252,24 @@ $$
 \|F_0\|_2\le\frac{E_{2,T}}{\sqrt{2\kappa(1-q^2)}}.
 $$
 
+### Two Pairwise Comparisons Suffice at the Second Choice {#ou-s3-two-choice-minimal-comparisons}
+
+`ARGUED` In the equal-clock right-multiplication model, each comparison fixes a pair of two-letter words and tests equality for every common initial frame $X$. Comparing $gg$ with $gh$ and $gg$ with $hg$ makes the continuous readout $F$ invariant under right multiplication by $d=g^{-1}h$ and $e=g^{-1}dg$, respectively. The two relative rotations generate a dense subgroup, so $F$ is constant. For a single pair whose relative rotation $r$ has unit axis $u_r$, the nonconstant readout $F(Y)=v^{\mathsf T}Yu_r$ passes the comparison for any fixed unit vector $v$. If the relative rotation is the identity, every readout passes. Thus two comparisons using three positive words are minimal.
+
+Put $A=\|F-R_dF\|_2$, $B=\|F-R_eF\|_2$ and $F_0=F-\int F$. The algebraic support of the symmetric average $S=(R_d+R_{d^{-1}}+R_e+R_{e^{-1}})/4$ generates a dense subgroup, so the Benoist–de Saxcé theorem gives norm $\lambda<1$ on the mean-zero space. Its Dirichlet form is exactly $\langle(I-S)F,F\rangle=(A^2+B^2)/4$, giving
+
+$$
+\|F_0\|_2\le\frac{\sqrt{A^2+B^2}}{2\sqrt{1-\lambda}}.
+$$
+
+One can also use the fair two-step bound $q=\|P^2\|_{L^2_0}$ with $P=(R_g+R_h)/2$. Factoring out the common $R_{gg}$ leaves $I,R_d,R_e,R_eR_d$. Conditioning on whether $R_e$ is applied gives conditional variance $A^2/4$. With $m=(F+R_dF)/2$, the conditional means are $m,R_e m$, whose difference has norm at most $A+B$. Total variance therefore gives
+
+$$
+(1-q^2)\|F_0\|_2^2\le\frac{A^2+(A+B)^2}{4}.
+$$
+
+Under classical RH, if the depth-two bit law has total variation distance less than $1/4$ from fair, each specified word occurs at some zero ordinate through height $T$. Choosing ordinates for the specified words supplies both comparisons at a common frame. The norms in the quantitative bounds use Haar measure over initial frames.
+
 ### Regularity and Approximate One-Choice Equivalence {#ou-s3-one-choice-regularity}
 
 `ARGUED` For the rational loop pair, let $\alpha$ be the angle of the relative rotation $d=g^{-1}h$ and put $z=e^{i\alpha}$. Its quaternion lift has real component $a/625=562/625$. With $b=625^2$ and $j=b-a^2$, a choice of orientation gives $bz=2a^2-b+2a\sqrt{-j}$, an algebraic integer in an imaginary quadratic field. Since $2\cos\alpha=482126/390625$ is rational and nonintegral, $z$ has infinite order. A root of unity plus its inverse is an algebraic integer. For $k\ne0$, the field norm of the nonzero algebraic integer $b^{|k|}(z^{|k|}-1)$ equals the square of its complex modulus. Thus $|1-z^k|\ge b^{-|k|}$.
@@ -283,6 +301,20 @@ $$
 The comparison constants are independent of the rotation. Indeed, $\|q_jx\|_{\mathbb R/\mathbb Z}$ lies between $1/(q_j+q_{j+1})$ and $1/q_{j+1}$, and $4t\le 2\sin(\pi t)\le2\pi t$ for $0\le t\le1/2$.
 
 For $0<\gamma<1$, the power bound $M_s(\eta)=O(\eta^\gamma)$ as $\eta\downarrow0$ holds exactly when $q_{j+1}=O(q_j^{s(1-\gamma)/\gamma})$. For necessity, test the term at the $j$th denominator with $\eta=q_j^{-s}|1-z^{q_j}|$. For sufficiency, use $\min(A,B)\le A^{1-\gamma}B^\gamma$ in the displayed comparison. At the endpoint $\gamma=s/(s+1)$, the condition becomes $q_{j+1}=O(q_j)$. By the recurrence $q_{j+1}=a_{j+1}q_j+q_{j-1}$, this holds exactly when the partial quotients $a_{j+1}$ are bounded.
+
+### An Effective Power Bound for One-Choice Small Divisors {#ou-s3-one-choice-polynomial-small-divisor}
+
+`ARGUED` For the rational loop pair let $z=e^{i\alpha}$ be the relative phase, with $0<\alpha<\pi$. The primitive polynomial of $z$ is $390625Z^2-482126Z+390625$. Both roots have modulus $1$, so its absolute logarithmic Weil height is $\log625$. For an integer $k\ge1$, take $m$ nearest to $k\alpha/(2\pi)$ and fix $\log z=i\alpha$ and $\log(-1)=i\pi$. The nonzero logarithmic form $\Lambda=k\log z-2m\log(-1)$ satisfies $|\Lambda|\le\pi$. With the Baker–Wüstholz normalization the modified heights of the two bases are $\log625$ and $\pi/2$, and the modified height of the integer coefficients is at most $\log(2k)$. Thus one can take
+
+$$
+\nu=18\cdot3!\cdot2^3\cdot64^4\log 8\cdot\log625\cdot\frac{\pi}{2},
+\qquad
+|1-z^k|\ge\frac{2}{\pi}|\Lambda|>\frac{2}{\pi}(2k)^{-\nu}.
+$$
+
+[Original theorem, pp. 19–22](https://gdz.sub.uni-goettingen.de/dms/resolveppn/?PPN=GDZPPN002210908) · [Frequency separation in Appendix C](appendix-c.md)
+
+Substituting into the axis-circle modulus gives distance $O(B_s^{\nu/(s+\nu)}\eta^{s/(s+\nu)})$ from the spherical-quotient readouts at regularity budget $B_s$ and one-choice defect $\eta$. The exponent and constant are effective. The endpoint exponent $s/(s+1)$ still depends on whether the continued-fraction partial quotients of $\alpha/(2\pi)$ are bounded. The fixed algebraic rounded pair also has an infinite-order relative rotation with an algebraic eigenvalue of modulus $1$, so the same argument gives an effective power bound for that pair with its own constants. The small-divisor estimate is deterministic. Classical RH enters the separate sampling of route choices.
 
 ### Readouts with Both Left and Right One-Choice Equivalence {#ou-s3-bilateral-one-choice-quotient}
 
