@@ -254,4 +254,4 @@ $$
 
 点击概率差为 $\Delta p\sim-tb_U/(4U^3)$。在第一条记录律下，单条记录的似然比为 $1+\Delta p\,g$，其中得分函数 $g=(k_1-k_0)/[(1-p(h_0))k_0+p(h_0)k_1]$ 零均值、一致有界，二阶矩趋于 $I(1/4)$。展开对数似然比后，三阶余项之和为 $O(N_U|\Delta p|^3)=o(1)$。线性项的中心极限定理和二次项的集中给出均值 $-v/2$、方差 $v=\kappa t^2 I(1/4)/16$ 的正态极限。交换两条记录律可知，在第二条记录律下，原对数似然比的极限均值为 $v/2$，方差相同。以一为阈值的似然比检验达到上述极限。等先验下的最小平均误判率给出较大误判率的下界。
 
-在经典 RH 下，零点计数公式中的 Littlewood 辐角项界保证每个目标附近 $O(1/\log\log U)$ 内存在实际零点。若 $b_U\log\log U\to\infty$，可以取两个不同的实际纵坐标，仍满足同一局部尺度。 [推导及实际零点对](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290679063)
+把临界线定理 [@thm-ou-ch03-imported-rh] 用于 Littlewood 的辐角项估计，由零点计数公式可知，每个目标附近 $O(1/\log\log U)$ 内存在实际零点。若 $b_U\log\log U\to\infty$，可以取两个不同的实际纵坐标，仍满足同一局部尺度。 [推导及实际零点对](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290679063)
