@@ -227,6 +227,59 @@ To find a pair of actual zeros, it suffices to find two nonempty windows. Set $\
 
 Consequently, in the complete zero catalogue $d_\delta$ is at most a constant multiple of $\max(\delta,1/\log H)$. If $\liminf_{H\to\infty}\delta\log H>0$ and $\delta\le H/10$, this bound and $d_\delta>2\delta$ give matching sample orders. Finer accuracy can be quantified using the actual $d_\delta$ of the catalogue. The unconditional second moment gives the two-window witness. The frozen critical-line theorem supplies the Cayley coordinates for the corresponding actual-zero preparations.
 
+## When do two coordinates lose endpoint resolution? {#ou-fiber-cap-tangency-box}
+
+An endpoint Hopf direction lies in a cap around its nominal direction. A closed per-coordinate error strictly less than half the clean box distance is necessary and sufficient to guarantee distinction. The two coordinates come from a common spherical report. The third coordinate can distinguish candidates whose planar reports agree within their error budgets. Caps near tangency let us calculate the order and size of this difference.
+
+### Unequal radii near tangency {#ou-fiber-cap-unequal-tangency}
+
+Fix the midpoint direction $m$ and tangent $u$ of a short arc. Take nominal directions $m\cos\alpha_1-u\sin\alpha_1$ and $m\cos\alpha_2+u\sin\alpha_2$ with $\alpha_i>0$ and $\alpha_1+\alpha_2<\pi$. Give the caps radii $\alpha_i-\nu/2$ and write $k_i=\cot\alpha_i$. For sufficiently small positive $\nu$, the planar box distance is
+
+$$
+D_{\rm p}(\nu)=\frac{2\sin(\nu/2)}
+{\min_{\lambda\in[-k_1,k_2]}\|u+\lambda m\|_1}.
+$$
+
+At tangency, $[-k_1,k_2]$ is the range of slopes supporting both caps in the forward direction along $u$. Near tangency each direction in this interval still supports both short-arc endpoints. The planar dual maximum can be computed from the two coordinate axes and the two cap-center axes. The oriented candidates outside the interval have negative support gaps at tangency and remain negative nearby. The denominator is piecewise linear, so it attains its minimum at an endpoint or an interior breakpoint. [Planar support and tangency calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295259872)
+
+Suppose $u$ has a unique largest absolute coordinate. Choose the sign of its axis $e$ so that $c=e\cdot u>0$. Put $s=e\cdot m$, $U=ck_1+s$, and $V=ck_2-s$. The full three-coordinate box distance is
+
+$$
+D_3(\nu)=c\nu+\frac{c^2}{2}\min\!\left(0,\frac{UV}{U+V}\right)\nu^2+O(\nu^3).
+$$
+
+If the axis slope $s/c$ is in the interval, the short-arc endpoints attain both the planar and full distances. For slopes outside the interval, the planar linear coefficient is strictly smaller than $c$. For the full quadratic term, let $z_1,z_2$ be the normal coordinates of an optimal pair. The quadratic term in the active planar displacement is $(Uz_1^2+Vz_2^2)/2$. Completing the square at fixed normal difference with $U+V>0$ gives $z_i=O(\nu)$. When $UV<0$, taking the magnitude of the normal difference within order $\nu^2$ of $c\nu$ attains the displayed coefficient. In the diagonal direction, the quadratic term is obtained from the maximum of the two active-coordinate terms. [Full quadratic term and diagonal case](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295259872)
+
+### Lift threshold near a diagonal frame {#ou-fiber-cap-diagonal-lift}
+
+Write $u=(c_1,c_2)$ and $m=(c_2,-c_1)$ with $c_1\ge c_2>0$. Put $d=c_1-c_2$, $t=\nu/2$, and $k=k_2\in(-1,1)$. Near the diagonal, the planar dual direction $u+km$ has two positive coordinates. A closest planar pair therefore differs by $D_{\rm p}$ in both coordinates. The first report is on the unit circle and the second is on the projected chord. Requiring the lifted second report to have an absolute normal coordinate at most $D_{\rm p}$ gives the exact equality criterion
+
+$$
+\frac{d(\sqrt{2-d^2}-kd)}{1+(1+k^2)d^2}
+\le \frac{\sin t}{\cos t-k\sin t}.
+$$
+
+The derivative of the left side at $d=0$ is $\sqrt2$. The planar and full distances are thus equal locally exactly for $0\le d\le d_*(\nu)$, with $d_*(\nu)=\nu/(2\sqrt2)+3k\nu^2/(8\sqrt2)+O(\nu^3)$. Exchange the two radii on the other side of the diagonal. If $k_1\ge1$ on that side, the second coordinate axis supports both short-arc endpoints and equality holds throughout the local branch. [Exact lift near the diagonal](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295354220)
+
+### Nominal directions close to antipodal {#ou-fiber-cap-antipodal-limit}
+
+Let $n,l$ be orthogonal planar unit vectors and fix $\alpha\in(0,\pi)$, with $s=\sin\alpha$ and $c=\cos\alpha$. The second nominal direction makes angle $\rho\nu$ with $-n$ toward $l$. Use radii $\alpha-\nu/2$ and $\pi-\alpha-(\rho+1/2)\nu$, leaving an angular gap of $\nu$. On the limiting contact circle $C=\{p_0\in S^2:n\cdot p_0=c\}$ put $H(p_0)=\max\{n\cdot w:p_0\cdot w=0,\ \|w\|_\infty\le1\}$. Then
+
+$$
+\begin{aligned}
+\lim_{\nu\downarrow0}\frac{D_3(\nu)}{\nu}
+&=\min_{p_0\in C}\frac{s+\rho(s-l\cdot p_0)}{H(p_0)},\\
+\lim_{\nu\downarrow0}\frac{D_{\rm p}(\nu)}{\nu}
+&=\frac{s}{\|n\|_1}.
+\end{aligned}
+$$
+
+The cap height constraints impose the first-order gap $s+\rho(s-l\cdot p_0)$ along $n$. Unit length constrains the report difference to the tangent plane at the chosen contact point. In an optimal tangent direction, invert height along the great circle to find two points on the cap boundaries and attain the full coefficient. With planar coordinates one can start inside the contact chord, using the omitted normal coordinate to satisfy unit length. [Joint limiting argument](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295421244)
+
+For $n=e_1,l=e_2$ and $0<s<|c|/\sqrt2$, the full coefficient is $|c|(\sqrt{\rho^2+4\rho+2}-\rho)/2$. It increases continuously from $|c|/\sqrt2$ at exact antipodality to $|c|$, while the planar coefficient stays at $s$. At exact antipodality, the planar box distance equals the full distance for sufficiently small positive $\nu$ exactly when $s\ge\|n\|_1/\sqrt3$. One can check the feasible spherical midpoint heights for a displacement at a corner of the three-coordinate box. Taking $\nu$ to zero first and then $s$ to zero, the ratio of full to planar linear coefficients can be arbitrarily large. [Antipodal coefficients and exact equality threshold](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295354220)
+
+`MODEL` Use classical RH as the critical-line input. Fix one positive zero ordinate $x$ and let another positive zero ordinate $y$ go to infinity. For each pair choose the preparation scale $\lambda/2=\sqrt{xy}$. The nominal Hopf angle is $\pi-4\arctan\sqrt{x/y}$. For fixed $\rho>0$, take $\nu=4\arctan\sqrt{x/y}/\rho$ and apply the two cap budgets above to obtain the joint limit. [Calibration from zero ordinate to Hopf angle](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294142701)
+
 ## Which fiber timings survive a change of horizontal connection? {#ou-fiber-clock-connection-alias}
 
 `CERT` Start at $x=(-109,25,63,-13)/\sqrt{16644}$, apply gates $30030,14$ to obtain $y,z$, and use gate $910$ to reach $z$ directly from $x$. The short round great-circle arcs form an exact right triangle. Also prepare the three conjugate vertices for a mirror experiment. [Integer calculation of the right angle](appendix-a-rational-orthogonal-gates.md). At $H(x)$ the unnormalized horizontal body coordinates of the first and direct tangents are $(5548,-9728)$ and $(5256,-8436)$, with determinant $4327440$. The other four projected arcs miss $H(x)$ because each real plane spanned by its endpoints intersects $\operatorname{span}_{\mathbb R}(x,xi)$ only at zero. Local base coordinates $(s,t)$ can thus put the two projected arcs on the coordinate axes, parametrized by their original round arc lengths.
