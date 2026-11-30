@@ -14136,6 +14136,14 @@
       "line": 277,
       "signature": "theorem cayley_unitarity_defect_formula_on_zero_hilbert_space (Z : ZeroData) (hExhaustive : ∀ rho : Complex, riemannZeta rho = 0 → (¬ ∃ n : Nat, rho = -2 * (n + 1)) → rho ≠ 1 → ∃ n, Z.zero n = rho) : (∀ v : ZeroCoordinate Z, let delta : Real"
     },
+    "D5/S3/Midline/Cayley/ZeroHilbertCayleyUnitarity.zeroCayleyOperator_apply": {
+      "module": "D5/S3/Midline/Cayley/ZeroHilbertCayleyUnitarity",
+      "name": "D5.S3.Midline.Cayley.ZeroHilbertCayleyUnitarity.zeroCayleyOperator_apply",
+      "kind": "theorem",
+      "statement_id": "sha256:f52829eeb7dc42047cebbf41382919cccd0128a5552f4c03f732a0dcf62da8fc",
+      "line": 82,
+      "signature": "@[simp] theorem zeroCayleyOperator_apply (Z : ZeroData) (psi : ObserverHilbertSpace (ZeroCoordinate Z)) (v : ZeroCoordinate Z) : zeroCayleyOperator Z psi v = cayleyCoefficient (Z.zero v.1) * psi v"
+    },
     "D5/S3/Midline/CayleyCriticalLine.cayleyRatio": {
       "module": "D5/S3/Midline/CayleyCriticalLine",
       "name": "D5.S3.Midline.CayleyCriticalLine.cayleyRatio",
@@ -31878,6 +31886,19 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/Lib/Weil/Unramified/SphericalHecke.heckePolyEval": {
+      "module": "D5/S3/Zeros/GRH/Lib/Weil/Unramified/SphericalHecke",
+      "name": "heckePolyEval",
+      "kind": "def",
+      "statement_id": "sha256:a28fae1a7465ad158eb56a05dda4ce71cd8272f68bd60cac51bbbc922e631674",
+      "line": 176,
+      "signature": "noncomputable def heckePolyEval",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_hasLargeSplit_of_pairs": {
       "module": "D5/S3/Zeros/GRH/New/Curve/DepthPairs",
       "name": "exists_hasLargeSplit_of_pairs",
@@ -32034,6 +32055,32 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/New/Exchange/CharacterLiftNorm.Data.auxLift_injective_and_hasSum_inner": {
+      "module": "D5/S3/Zeros/GRH/New/Exchange/CharacterLiftNorm",
+      "name": "Data.auxLift_injective_and_hasSum_inner",
+      "kind": "theorem",
+      "statement_id": "sha256:a0ae64dadb9b69c95c0b0948db02fd0d12579293431a615835caaf6c63ae62ae",
+      "line": 127,
+      "signature": "lemma Data.auxLift_injective_and_hasSum_inner : ∃ A ≠ 0, ∀ ϑ, Injective (D.auxLift ϑ j) ∧ ∀ x y, HasSum (A * (D.auxPair ϑ j).gramFactor * D.rallisTerm ϑ j _ x y ·) (inner ℂ (D.auxLift ϑ j x) (D.auxLift ϑ j y))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Exchange/CharacterLiftNorm.Data.lifts_auxLift": {
+      "module": "D5/S3/Zeros/GRH/New/Exchange/CharacterLiftNorm",
+      "name": "Data.lifts_auxLift",
+      "kind": "theorem",
+      "statement_id": "sha256:a0ae64dadb9b69c95c0b0948db02fd0d12579293431a615835caaf6c63ae62ae",
+      "line": 151,
+      "signature": "lemma Data.lifts_auxLift {p y} (hy : y ∈ D.eigenPart _ p) : (D.auxPair ϑ j).Lifts (D.auxLift ϑ j y) (p ⟨·, ·⟩)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.eq_zero_of_weightedChain": {
       "module": "D5/S3/Zeros/GRH/New/Exchange/TriangleNorms",
       "name": "IsTriangle.eq_zero_of_weightedChain",
@@ -32119,6 +32166,110 @@
       "statement_id": "sha256:07c2ab4f4872012293f6f9f46d0a685120d4831da0a998d7cb3fc7e4d8ede076",
       "line": 143,
       "signature": "lemma one_determinant {θ : _ → Θ} {H : Θ → Type} [∀ ϑ, NormedAddCommGroup (H ϑ)] [∀ ϑ, InnerProductSpace ℂ (H ϑ)] (u : ∀ ϑ, W →ₗ[ℂ] H ϑ) {o} (hu : (⇑(u o)).Injective) [Fintype S] {x : S → W} (i : LinearIndependent ℂ x) (hk : finrank ℂ W = card S) {α δ g} (hα : ∀ σ : ℂ ≃+* ℂ, ‖σ (gram ℂ (u o ∘ x)).det‖ ≤ Real.exp α) {γ : _ → ℂ} (γ0 : ∀ ι, γ ι ≠ 0) (hγ : HeightLe g fun ι ↦ (‖γ ι‖ ^ 2 :)⁻¹) {e : ℕ → ℝ} (he : ∀ U, ∑ l ∈ U, e l ≤ δ) (Λ : ∀ ι : PrimePadicIso, (ℂ →+* ℂ_[ι.1]) → Set (H (θ ι))) (k : ℕ) (w : ∀ ι j, ∀ x ∈ Λ ι (j.comp (starRingEnd ℂ)), ∀ y ∈ Λ ι j, ‖j ⟪x, y⟫_ℂ‖ ≤ 1) (l : ∀ ι j, ∃ m, Real.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Rows/RowVolume.Data.volume_iota_eq_prod_liftVolume": {
+      "module": "D5/S3/Zeros/GRH/New/Rows/RowVolume",
+      "name": "Data.volume_iota_eq_prod_liftVolume",
+      "kind": "theorem",
+      "statement_id": "sha256:d2d4cd682505bab92d922cffca673caf7860df79cd21e1af2819828b167018ec",
+      "line": 51,
+      "signature": "lemma Data.volume_iota_eq_prod_liftVolume : ∃ c, D.CostsSquares (D.m * D.m) c ∧ ∀ ϑ, D.𝔷 ϑ ≠ 0 ∧ D.𝔷 ϑ = ‖c ϑ‖ ^ D.rowDim * ∏ j ∈ Icc 1 D.m, D.liftVolume ϑ j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Rows/StackedDeterminants.AuxPair.Lifts": {
+      "module": "D5/S3/Zeros/GRH/New/Rows/StackedDeterminants",
+      "name": "AuxPair.Lifts",
+      "kind": "def",
+      "statement_id": "sha256:37bb984b10deb6e42623b45e0307231d7cb87049986b694b934110a1c4cb93e3",
+      "line": 200,
+      "signature": "def Lifts (y : O.FormV) (z : _ → _)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Rows/StackedDeterminants.AuxPair.heckePolyOnForms_eq_smul": {
+      "module": "D5/S3/Zeros/GRH/New/Rows/StackedDeterminants",
+      "name": "AuxPair.heckePolyOnForms_eq_smul",
+      "kind": "theorem",
+      "statement_id": "sha256:37bb984b10deb6e42623b45e0307231d7cb87049986b694b934110a1c4cb93e3",
+      "line": 187,
+      "signature": "lemma heckePolyOnForms_eq_smul {y p} (h : IsSphericalWith (rightRegular ..) hw p y.1.1) X : O.heckePolyOnForms hw hS X y = p X • y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Selmer/FitTwists.AuxPair.heckePolyOnForms_comm": {
+      "module": "D5/S3/Zeros/GRH/New/Selmer/FitTwists",
+      "name": "AuxPair.heckePolyOnForms_comm",
+      "kind": "theorem",
+      "statement_id": "sha256:a04e0911a23ee54daf58ade3d6afa002d62f9b79f07a0b9e06e4acb55e0b823a",
+      "line": 92,
+      "signature": "lemma AuxPair.heckePolyOnForms_comm {u} (h : star u ≠ u) s X Y y : O.heckePolyOnForms hw hS X (O.heckePolyOnForms h s Y y) = O.heckePolyOnForms h s Y (O.heckePolyOnForms hw hS X y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Selmer/FitTwists.Data.auxLift": {
+      "module": "D5/S3/Zeros/GRH/New/Selmer/FitTwists",
+      "name": "Data.auxLift",
+      "kind": "def",
+      "statement_id": "sha256:a04e0911a23ee54daf58ade3d6afa002d62f9b79f07a0b9e06e4acb55e0b823a",
+      "line": 240,
+      "signature": "noncomputable def Data.auxLift : D.principalForms (D.spaceW j) →ₗ[ℂ] (D.auxPair ϑ j).FormV",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Selmer/FitTwists.Data.isSphericalWith_of_mem_eigenPart": {
+      "module": "D5/S3/Zeros/GRH/New/Selmer/FitTwists",
+      "name": "Data.isSphericalWith_of_mem_eigenPart",
+      "kind": "theorem",
+      "statement_id": "sha256:a04e0911a23ee54daf58ade3d6afa002d62f9b79f07a0b9e06e4acb55e0b823a",
+      "line": 159,
+      "signature": "lemma Data.isSphericalWith_of_mem_eigenPart (hy : y ∈ D.eigenPart V p) (h : D.IsSplitOffLevel w) : IsSphericalWith (V.formRep _) h.1 (heckePolyEval D.RowIndex w (p ⟨w, ·⟩)) y.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Selmer/FitTwists.LevelPlaces.LevelForm.innerAt_heckePolyOnForms": {
+      "module": "D5/S3/Zeros/GRH/New/Selmer/FitTwists",
+      "name": "LevelPlaces.LevelForm.innerAt_heckePolyOnForms",
+      "kind": "theorem",
+      "statement_id": "sha256:a04e0911a23ee54daf58ade3d6afa002d62f9b79f07a0b9e06e4acb55e0b823a",
+      "line": 33,
+      "signature": "lemma LevelPlaces.LevelForm.innerAt_heckePolyOnForms {E r n} [Field E] [CMType E] [WeilData E] [Fintype r] [Fintype n] {O : AuxPair E r n} σ φ φ' {w} (hw : _ ≠ w) hS hS' X : innerAt σ (O.heckePolyOnForms hw hS X φ) φ' = innerAt σ φ (O.heckePolyOnForms (star_injective.ne hw) hS' (σ.symm (star (σ X))) φ')",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Trace/GoodFormTransfer.Data.exists_common_hecke_rallis": {
+      "module": "D5/S3/Zeros/GRH/New/Trace/GoodFormTransfer",
+      "name": "Data.exists_common_hecke_rallis",
+      "kind": "theorem",
+      "statement_id": "sha256:5e987f01dd19f36726c9f4de0401966c0987477731f931800cc902d271ad88ad",
+      "line": 41,
+      "signature": "lemma exists_common_hecke_rallis ϑ j {a a'} {B B' : _ → _ → ℂ} (h : ∀ z y, HasSum (a * D.rallisTerm ϑ j V z y ·) (B z y)) (h' : ∀ z y, HasSum (a' * D.rallisTerm ϑ j _ z y ·) (B' z y)) : ∃ p : D.heckeAlgebra, (∀ z y, B z y = a * inner ℂ z (p.1 V y)) ∧ ∀ z y, B' z y = a' * inner ℂ z (p.1 V' y)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
