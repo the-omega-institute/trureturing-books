@@ -100,7 +100,6 @@ For the rational calibration $\cos a=3/5$, the holonomy has cosine $15/17$ and s
 
 `MODEL` On a static product with spatial radius $R$, traverse all legs using a common positive subluminal speed. The spatial length for $k$ loops is $kR(2a+c)$, and the elapsed time and proper time are the same for every attainable rotation. Identical speed profiles on corresponding legs also give matching times. A separately prescribed additive logarithmic clock with leg reading $-K\log\cos a$ assigns each loop $-4K\log\cos a$, since $\cos c=\cos^2a$. This comparison gives different tangent transports at one common clock reading. In the AXIOM-Ω endpoint-map construction described above, each of these closed routes gives the identity. Applying the zero-$\pi$ S-arc speed law to these paths would require a specified longitudinal calibration.
 
-
 ### Fixed-length realizations with every join right {#ou-s3-all-right-loop-holonomy}
 
 `ARGUED` To impose right angles at the other vertices and at the joins between loops, use the short-arc rectangle with quaternion vertices $1,b,bd,d$, where $b=\exp(ia)$, $d=\exp(j\ell)$ and $0<a,\ell<\pi/2$. This is the [tensor-product rectangle](ch03-s04-s02-four-leg-orthogonal-routes.md) with adjacent overlaps alternating between $p=\cos a$ and $q=\cos\ell$. Both opposite overlaps are $pq$. The inner product of the two incident geodesic tangents at any vertex is zero because the opposite overlap equals the product of its two adjacent overlaps.
@@ -124,7 +123,6 @@ Use two blocks of $m=\lceil\pi/(2\phi)\rceil$ identical copies per block. Orient
 
 For the exact example $p=q=3/5$, the lift is $(23,-4,-4,8)/25$ and $\cos\phi=433/625$. Since $1/2<433/625<1/\sqrt2$, one has $\pi/4<\phi<\pi/3$. Four rectangles are sufficient and necessary for this template. Each realization has total spatial length $4mR(a+\ell)$ at spatial radius $R$. The same subluminal speed on corresponding legs therefore gives the same elapsed time and proper time in the static product model. The orthogonality holds at all corners of the spatial route.
 
-
 ### Tangent holonomy on the native integer square {#ou-s3-native-tangent-square}
 
 `ARGUED` The [native integer square](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-integer-square-observers) gives an exact acute instance. Its spinors are $e^{iv}e^{ju}$ with initial angles $u=v=\theta=\arctan(y/x)$, where $x=n+1$, $y=n$ and $M=x^2+y^2$. Left multiplication by $e^{-i\theta}$ and right multiplication by $e^{-j\theta}$ carry its four endpoints to the rectangle above, with $\cos a=\cos\ell=1-1/M$. The two orders of the native swap words therefore give opposite orientations of a loop whose tangent holonomy angle has magnitude $4\arcsin(1/(2M))$. Its endpoint-additive logarithmic clock cost is $-4K\log(1-1/M)$. The ratio of angle to clock cost is strictly less than $1/(2K)$ and converges to that value as $M$ grows. For $z=1/M$, this follows by comparing the derivatives of $\arcsin(z/2)$ and $-\tfrac12\log(1-z)$, since $\sqrt{1-z^2/4}>1-z$.
@@ -132,7 +130,6 @@ For the exact example $p=q=3/5$, the lift is $(23,-4,-4,8)/25$ and $\cos\phi=433
 Repeating one orientation $\lfloor t/[-4K\log(1-1/M)]\rfloor$ times makes the accumulated signed tangent angle tend to $t/(2K)$ in magnitude at the prescribed log time $t>0$. At fixed physical time and fixed positive spatial speed the number of loops grows only as $\sqrt M$, so the accumulated tangent angle tends to zero. These statements use the short endpoint arc of each native word. The Hopf integral on the same square is the separate connection reading $2a\sin a$.
 
 There is a precise restriction on realizing the continuous reorientation by native actions. Write $q_0=e^{i\theta}e^{j\theta}$. If a bilateral Hurwitz action $q\mapsto lq r^{-1}$ fixes $q_0$, then $l=q_0 r q_0^{-1}$. Put $C=\cos(2\theta)$ and $S=\sin(2\theta)$, both positive. The adjoint action of $q_0$ has columns $(C,S^2,-CS)$, $(0,C,S)$ and $(S,-CS,C^2)$. None is a signed coordinate axis. For a body diagonal with coordinates $\pm1$, the first image coordinate has absolute value $C+S$ or $|C-S|$. The first exceeds one and the second is below one, so it cannot be another body diagonal. Nonreal Hurwitz units have exactly these two possible axis types, and conjugation preserves their real parts. Therefore only the real pair of units remains, giving the identity action. At this base preparation the native actions fixing the base cannot reorient the square.
-
 
 ### Exact reachability at a fixed logarithmic time {#ou-s3-all-right-exact-clock}
 
@@ -145,7 +142,6 @@ For attainability take $n=2m$ equal-sided rectangles with common adjacent overla
 For $t>2\pi K$ choose a number strictly between $\pi/2$ and $\min(\pi,t/(4K))$. The same departure line allows either sign of a fixed axis because the range of relative axis dot products contains $-1$. In each block use the same signed count, with the parity of $m$, whose effective angle approaches the chosen number as $n$ grows. Such counts are available because their spacing in angle is $2\phi_n$, which tends to zero, and the available maximum $m\phi_n$ tends to $t/(4K)$. For large finite $n$ the two effective angles lie strictly between $\pi/2$ and $\pi$. The quaternion scalar range contains $[0,1]$, so the two blocks give every principal angle from zero to $\pi$. Each arrival stays perpendicular to the shared departure line, including at closure.
 
 For comparison at fixed spatial length in the same model, let $s<2\pi$ be the total angular perimeter of a nonempty route. Balancing the two adjacent angles maximizes the holonomy of one rectangle and gives $H(s)=4\arcsin(\sin^2(s/8))$. Since $H'(s)=\sin(s/8)/\sqrt{1+\sin^2(s/8)}$ is increasing and $H(0)=0$, $H$ is superadditive when the sum is below $2\pi$. The angular-distance bound gives at most $H(s)$ over all such concatenations, attained by a single equal-sided rectangle. At fixed perimeter with every leg shrinking, the angle tends to zero because each rectangle's angle is bounded by a constant times the product of its two leg angles. These optimizations use the prescribed freely reoriented templates and their two respective clocks.
-
 
 ### Exact native clock comparisons and repeated tangent transport {#ou-s3-native-rational-tangent}
 
@@ -582,35 +578,13 @@ To select each complete route by ordinate, use a catalogue of the depth-$n+2$ wo
 
 `ARGUED` Let $d=d_L$ be the dimension of the real readout space of spin at most $L$, and take $0<\varepsilon<1$. For either the rational native loop pair or the fixed algebraic rounded pair, one can select $O(d/\varepsilon^2)$ distinct prefixes at one depth whose equal-weight average approximates the squared Haar norm of every band-limited readout within relative error $\varepsilon$. Positive words for these two pairs are free, so the selected prefixes also reach distinct frames.
 
-Let the initial prefix set $S_0$ have $M$ elements. Write the values of a real Haar-orthonormal basis at frame $i$ as a column vector $v_i$, with squared norm $d$. Set $K_j=M/2^j$ and write $B_j=K_j^{-1}\sum_{i\in S_j}v_iv_i^{\mathsf T}$ for the retained set $S_j$ at step $j$. Use the operator norm for matrices and require $\|B_0-I\|\le\varepsilon/16$. If $\|B_j-I\|\le1/2$, the vectors $u_i=B_j^{-1/2}v_i/\sqrt{K_j}$ have matrix sum $I$ and satisfy $\|u_i\|^2\le\delta_j=2d/K_j$.
+Normalize the Gram matrix of the fixed-depth prefixes, then repeatedly partition the frames into two parts. The evaluation vectors have equal norm, so the trace recovers the normalization for the equal-weight average. Under classical RH the selection can be made among prefixes that admit all three prescribed suffixes. [Deterministic partitioning and the finite-height condition](appendix-a-rational-orthogonal-gates.md#ou-s3-native-deterministic-calibration-proof)
 
-Marcus–Spielman–Srivastava Corollary 1.5 states that if $\sum_i u_i u_i^*=I$ and $\|u_i\|^2\le\delta$, then for every positive integer $r$ there is a partition into $r$ parts such that the matrix sum on each part has norm at most $(r^{-1/2}+\sqrt\delta)^2$. With $r=2$, the upper bound for either part gives the lower bound for its complement. Keep either part and halve the nominal node count to obtain
+### How many preparations does exact equal-weight calibration require? {#ou-s3-native-exact-equal-weight-cost}
 
-$$
-\|B_{j+1}-B_j\|
-\le \tfrac32(2\sqrt{2\delta_j}+2\delta_j)
-=6\sqrt{d/K_j}+6d/K_j.
-$$
+`ARGUED` At bandwidth $L\ge2$, an exact mean squared difference for every readout in a single same-clock comparison determines the Haar moments of $V_{2L}$. For the rational and fixed rounded pairs considered here, the sum of the two mean squared differences also determines all moments of $V_{2L}$. At bandwidth one, nine externally specified equal-weight frames reproduce both comparison energies and retain a nonzero first moment.
 
-[Marcus–Spielman–Srivastava, Corollary 1.5](https://arxiv.org/abs/1306.3969)
-
-Set $K_*=4096d/\varepsilon^2$. If $M<K_*$, use all prefixes. Otherwise split until $K_*\le K_t<2K_*$. Summing the step bounds gives error at most $\varepsilon/16+15\sqrt{d/K_t}+6d/K_t\le\varepsilon/3$ at every step, verifying the intermediate condition $\|B_j-I\|\le1/2$. Finally, set $a=|S_t|/K_t$. The identity $\|v_i\|^2=d$ gives $a=\operatorname{tr}(B_t)/d$, so $|a-1|\le\varepsilon/3$. The actual equal-weight Gram matrix is $B_t/a$, with error
-
-$$
-\left\|B_t/a-I\right\|
-\le\frac{2(\varepsilon/3)}{1-\varepsilon/3}
-\le\varepsilon .
-$$
-
-Consequently $|S_t|\le(1+\varepsilon/3)2K_*$. At each step one can enumerate splits in a fixed order and take the first that meets the matrix bounds. This gives a finite deterministic search.
-
-When words can be chosen directly, use all fair prefixes of exact length $n$ as the initial set. Their Gram error is at most $s_n\sqrt{(d_{2L}-1)d}$, with $s_n=O(e^{-\beta n})$. Under the classical Riemann hypothesis, to choose each complete route by ordinate, use the depth-$n+2$ word support catalogue of height at most $T$. Keep the prefixes for which all three prescribed suffixes have representative ordinates. Choose one missing suffix for every unusable prefix. The resulting extensions have total fair probability one quarter of the excluded prefix mass, and have finite-height probability zero. Hence the excluded fair mass is at most $4\Delta_{n+2,T}$, where $\Delta_{n+2,T}$ is the total variation distance for the complete word law. The uniform measure on the retained prefixes has initial Gram error
-
-$$
-\|B_0-I\|\le s_n\sqrt{(d_{2L}-1)d}+4\Delta_{n+2,T}d.
-$$
-
-The bound $\Delta_{n+2,T}=O((2^{n+2}+1)/\log T)$ shows that choosing $n=\beta^{-1}\log(d/\varepsilon)+O(1)$ and $\log T$ at least a sufficiently large constant times $(d/\varepsilon)^{1+\log 2/\beta}$ makes both terms at most $\varepsilon/32$. The selected prefixes still have exact length $n$. At each frame the three complete words can use separate ordinates from the catalogue and share the same prefix. [Fixed-depth band-limited Gram bound and finite-height word law](#ou-s3-native-random-prefix-calibration)
+Put $B=2L$ and count all $N$ equal-weight prefixes with repetition. Binomial moments give $\log N\ge B\log B-O(B)$ for the rational loops and $\log N\ge\tfrac{1}{8} B\log B-O_{K,D}(B)$ for the fixed $m=2$ rounded loops. Rational prefixes of one word length also satisfy stronger divisibility conditions at $2$ and $3$. [Binomial moments and preparation counts](appendix-a-rational-orthogonal-gates.md#ou-s3-native-padic-binomial) · [Fixed-depth congruences](appendix-a-rational-orthogonal-gates.md#ou-s3-native-fixed-depth-preparation-obstruction)
 
 ### Regularity and Approximate One-Choice Equivalence {#ou-s3-one-choice-regularity}
 
@@ -890,6 +864,16 @@ The third reading falls beyond both seams. Along unit directions on those four l
 
 With a fresh copy of the same spinor at every setting, two calibrated gate instructions turn a signed Hopf reading into a coordinate of the rotation matrix. Five adaptively chosen coordinates determine the rotation matrix of an individual input and hence its spinor up to the overall sign $q\sim -q$. [Spinor readout with labeled gates, including coordinate selection, error bounds, and a four-reading counterexample](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-labeled-gate-spinor-readout)
 
+### Aperture threshold for unoriented Hopf readouts {#ou-unoriented-hopf-layer}
+
+`ARGUED` Fix two nonparallel unit imaginary axes $n,m$. The endpoint spinor lies on the known polar layer $q=\cos c+u\sin c$, where $0<c<\pi/2$ and $\lVert u\rVert=1$. The instrument reports the unoriented lines spanned by $qn\bar q$ and $qm\bar q$, with both axis labels retained. The readout is injective on the entire layer exactly when $c<\pi/4$.
+
+If $q,r$ give the same reports, conjugation by $\bar q r$ preserves both input lines. A nonidentity spatial rotation with angle other than $\pi$ has only one real invariant line, so distinct endpoints can differ only by a half-turn. A half-turn fixes vectors on its axis and reverses vectors in the perpendicular plane. For nonorthogonal $n,m$, its axis must lie along $n\times m$. For orthogonal $n,m$, its axis can lie along $n$, $m$, or $n\times m$. The identity rotation has spinor lifts $\pm1$, and the fixed positive real part excludes $r=-q$.
+
+For any allowed unit half-turn axis $w$, we have $r=\pm qw$. Since $\operatorname{Re}(qw)=-\sin c\,(u\cdot w)$, a choice of sign puts $r$ on the same layer exactly when $|u\cdot w|=\cot c$. There is no solution for $c<\pi/4$. At equality take $u=w$, and for $c>\pi/4$ take $u$ on a cone satisfying the equation. Both cases give distinct endpoints on the same layer with identical reports. For two equal orthogonal arc legs with $\cos c=\cos^2 a$, the first ambiguous leg angle is $a=\arccos(2^{-1/4})$.
+
+A third labeled unoriented axis can remove all these ambiguities. For example, take $n=(1,0,0)$, $m=(1,1,0)/\sqrt2$, and third axis $(1,1,1)/\sqrt3$. The half-turn about the common normal to the first two axes sends the third axis to a different line. With three mutually orthogonal axes, a half-turn about any coordinate axis still preserves all three lines. [Half-turn classification and aperture derivation for unoriented readouts](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285708663)
+
 ## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence}
 
 With an unknown preparation phase, whether a known gate preserves the clock equivalence depends on where it acts. The two placements use the setup for [clock readouts on Poisson preparations](ch03-s04-poisson-preparations-and-clock-readouts.md).
@@ -956,6 +940,14 @@ The full intermediate $i$-Hopf direction resolves the hidden phase. Let $x$ be t
 If the instrument supplies one noiseless fixed linear projection at axis angle $\alpha$, a common reading has phases $\alpha\pm s$. Taking the midpoint of their clock values gives a worst error of $K\max_{0\le s\le\pi}|\log(p(\alpha+s)/p(\alpha-s))|/2$, with $p$ written as a function of phase. A rational semicircle grid checks the clock differences of matching reads, and the slope bound covers the intervals between grid points. Over all axes, the best worst error lies strictly between $0.149K$ and $0.152K$. The lower bound uses a pair of witnesses at each grid axis, and the upper bound uses the axis angle $2\arctan(129/500)$. [Single-scalar worst error and exact comparisons](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7279646654)
 
 Give the full intermediate direction a Euclidean error radius $\eta$. Two phases can share a report exactly when their shorter angular distance is at most $\delta=2\arcsin(\min\{1,\eta\})$, by the unit-circle chord and the intersection of the two error balls. For each feasible report take the midpoint of its compatible clock values. The worst absolute error is exactly $\tfrac12\max_{d(\phi,\psi)\le\delta}|G(\phi)-G(\psi)|$, where $d$ is shorter angular distance. For small $\eta$ this is $K L\eta+O(K\eta^3)$, with $L=\max_\phi|G'(\phi)|/K\approx1.639168059$. Integrating the derivative along the short arc gives the upper bound. Phases on either side of a maximum-slope point share a report and give the lower bound to the same order. [Intermediate readout and noise gain](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7279420292)
+
+Two scalar readings with separate error bounds let us compare axis choices in the same clock loss. Write $x(\phi)=(\cos\phi,\sin\phi)$ in the circle plane and use two nonparallel unit axes $d_1,d_2$. Each reading has absolute error at most $\eta$. Put $\tau(\mu)=\max_j|d_j\cdot x'(\mu)|$. The endpoints $\mu\pm h$ of a short arc can share a report exactly when $\sin h\,\tau(\mu)\le\eta$, since the two scalar differences are $2\sin h\,d_j\cdot x'(\mu)$. The midpoint of the extreme compatible clock values attains the exact worst error
+
+$$
+E(\eta)=\frac12\max_{\mu,\ 0\le h\le\arcsin(\min\{1,\eta/\tau(\mu)\})}|G(\mu+h)-G(\mu-h)|.
+$$
+
+For fixed axes, symmetric expansion gives $E(\eta)=KS\eta+O(K\eta^3)$, where $S=\max_\mu |G'(\mu)|/(K\tau(\mu))$. Since unit axes give $\tau\le1$, we have $S\ge L$. Take the tangent at the maximum-slope phase as the first axis. The second can be perpendicular or can make an angle with cosine $5/13$ and sine $12/13$ with the first. Both attain $S=L$ for this clock. The rational interval replay checks that at least one axis provides the required slope bound on every part of the phase circle. [Two-scalar error and axis certificates](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7280819156)
 
 On a single-axis carrier spanning $\mathbb R^3$, suppose a candidate ternary transport satisfies cancellation and ternary associativity in the first law of AXIOM-Ω in OMEGA MATH §1.3. Fixing an origin $e$ gives the group law $x*z=[x,e,z]$. If the fidelity $(1+u\cdot v)/2$ also satisfies bilateral invariance in the second law, the group's left and right translations become commuting orthogonal actions. The orthogonal centralizer of a rotation other than the identity or a half-turn is abelian. If every nonidentity orientation-preserving right translation is a half-turn, any two distinct half-turns have perpendicular axes and their common centralizer is again abelian. When the orientation-preserving subgroup has at most two elements, the entire group has order at most four. All three cases force the group to be abelian, which rules out the third law's outer-slot noncommutativity. These geometric arguments are independent of RH. [Single-axis error and two-axis fibers](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271107481) · [Obstruction for bilateral fidelity](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271232412)
 

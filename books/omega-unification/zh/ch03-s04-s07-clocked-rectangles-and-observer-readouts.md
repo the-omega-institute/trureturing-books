@@ -88,6 +88,68 @@ $$
 
 例如保持前面 $0.15$ 的抽样容差，再将系统偏差限在 $0.006$，两者的总和小于素数二窗口的精确阈值。对单向偏移，$1-F_\eta(x)\leq0.000018$ 即足够；对等概率的正负偏移，$1-F_\eta(x)\leq0.006$ 即足够。两个条件都在原点附近测量同一归一化读数，可直接与仪器的偏移校准对应。
 
+`ARGUED` 在同一校准网格 $s_j=s_0+jd$（$j=0,\ldots,5$，$0<s_0<s_5<L_N$）上，分别以谱宽 $k=\eta,2\eta$ 取得六个读数 $Y_j=g_kF_k(s_j)+b_k$。每组各有未知的正增益和常偏置。设两组都满足上面的局部泊松公式，背景 $B$ 已知，且共享支撑在 $[s_2,s_3]$ 内的有限非零正源 $\mu$。以 $s_i$ 为中心取谱宽为 $k$、半宽为 $d$ 的帽 $W_i$，记 $I_i=\int W_iB$、$r_i=\int W_i\,d\mu$。$F_k$ 的三点对比等于 $(k/Z_k)(r_i-I_i)$。[三点帽积分与背景扣除](https://github.com/the-omega-institute/trureturing-books/blob/90a828d62e23e2b53cf6f4f97ab65919e39688f1/books/omega-unification/zh/ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
+
+令 $c_k=2\cosh(kd)$、$y_i=Y_{i-1}-c_kY_i+Y_{i+1}$，则 $y_i=(2-c_k)b_k+\lambda_k(r_i-I_i)$，其中有效增益为 $\lambda_k=g_kk/Z_k$。两外帽在中央格上为零，包括两个端点。背景递增，故 $J=I_4-I_1>0$。记 $\tau_i=(I_i-I_1)/J$，便可用外侧对比校准各组增益并消去偏置。
+
+$$
+\lambda_k=\frac{y_1-y_4}{J},\qquad
+r_i=\frac{y_i-(1-\tau_i)y_1-\tau_i y_4}{\lambda_k}\quad(i=2,3),\qquad
+M(\pm k)=\frac{k(r_2+e^{\pm kd}r_3)}{\sinh(kd)}.
+$$
+
+在中央格内展开两内帽，得 $W_2(s)+e^{\pm kd}W_3(s)=\sinh(kd)e^{\pm k(s-s_2)}/k$，故 $M(\pm k)=\int e^{\pm k(s-s_2)}d\mu(s)$。令 $P_k=M(k)M(-k)$、$D=P_{2\eta}-P_\eta$、$A=\eta d$，并记总质量为 $m$。交换乘积积分的变量后取平均，得 $P_k=\iint\cosh(k(s-t))\,d\mu(s)d\mu(t)$，因此 $D$ 是 $h(\eta(s-t))$ 的双重积分，其中 $h(u)=\cosh(2u)-\cosh u$。由偶次幂系数为正，$|u|\le A$ 时有 $3u^2/2\le h(u)\le h(A)u^2/A^2$。记 $V$ 为 $\mu/m$ 下的滞后方差，代入 $\iint(s-t)^2d\mu(s)d\mu(t)=2m^2V$ 和 $m^2\le P_\eta\le m^2\cosh A$，得到
+
+$$
+\frac{d^2D}{2h(A)P_\eta}\le V\le\frac{\cosh(A)D}{3\eta^2P_\eta}.
+$$
+
+所以 $D=0$ 当且仅当源集中于一点。
+
+**共同泊松源的质量范围。** `ARGUED` 令 $x=e^{\eta(s-s_2)}\in[1,R]$，其中 $R=e^{\eta d}$，把源测度移到 $x$ 坐标，并令 $d\nu=x^{-2}d\mu$。四个读数给出矩 $m_j=\int x^j\,d\nu=M((j-2)\eta)$，其中 $j=0,1,3,4$。未知的 $m_2=z$ 就是源总质量。可行质量恰为使以下两矩阵半正定的 $z$，构成一个闭区间。
+
+$$
+\begin{pmatrix}m_0&m_1&z\\m_1&z&m_3\\z&m_3&m_4\end{pmatrix},
+\qquad
+\begin{pmatrix}
+(R+1)m_1-Rm_0-z & (R+1)z-Rm_1-m_3\\
+(R+1)z-Rm_1-m_3 & (R+1)m_3-Rz-m_4
+\end{pmatrix}.
+$$
+
+第一矩阵检验二次多项式的平方，第二矩阵检验一次多项式的平方乘以 $(x-1)(R-x)$。区间上非负的四次多项式可由这两类平方和表示，故这两个条件也足够。区间下端的唯一源至多有两个支撑点。上端的唯一源支撑于格的两端及至多一个内点。两端可以不同，即使四个读数完全相同。若已知真实源至多有两个支撑点，这四个矩可以唯一恢复它。 [质量区间、端点极值与五点反例](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7284519604)
+
+还可直接检验真实源是否只在格的两端。量 $-M(2\eta)+R M(\eta)+M(-\eta)-R M(-2\eta)$ 是非负多项式 $(x-1)(R-x)(x^2+x+1)$ 对 $\nu$ 的积分，恰在源只用两端时为零。此时两个独立矩方程即可恢复各端的质量。
+
+对等距谱宽 $\eta,\ldots,n\eta$，令 $d\nu=x^{-n}d\mu$。现在只有中间矩 $m_n=z$ 未知。把上面两种检验分别扩大为 $(m_{i+j})_{0\le i,j\le n}$ 和 $((R+1)m_{i+j+1}-Rm_{i+j}-m_{i+j+2})_{0\le i,j<n}$，其共同半正定区间仍给出精确的相容质量。两端各有唯一极值源。一种至多占 $n$ 个点，另一种只用格的两端与至多 $n-1$ 个内点。$n$ 为偶数时前一种取最小质量，$n$ 为奇数时取最大质量。
+
+还可对所有可能的读数给出统一锐界。设 $U=\cosh(\eta d/2)$，$T_n(\cos\theta)=\cos(n\theta)$。若两个正源给出完全相同的 $2n$ 个矩，其质量 $m_+\ge m_->0$ 满足
+
+$$
+\frac{m_+-m_-}{m_++m_-}\le \frac1{C_n(U)},\qquad
+C_n(U)=\frac1\pi\int_0^\pi T_n\!\left(\frac{U+1-2\cos\theta}{U-1}\right)d\theta.
+$$
+
+在中心化坐标 $u=\cosh(\eta(s-s_2)-\eta d/2)\in[1,U]$，把式中的多项式记为 $P(u)=T_n((U+1-2u)/(U-1))$。它在格上的绝对值至多为一。$1-P/C_n$ 的切比雪夫展开没有常数项，因而可由正负矩的中心化和计算其积分，对任一正源得到相对误差至多 $1/C_n$ 的质量估计。对 $P$ 交替取 $\pm1$ 的极值点做拉格朗日插值，并按中心反射把权重分回原格，得到共用 $2n$ 个读数的两个正源，恰好达到此界。总共 $2n+1$ 个位置也是构造此类歧义所需的最少位置。例如 $e^{\eta d}=4$ 时，$n=1,2,3$ 的最大质量比分别为 $5/4,113/112,3173/3172$。 [矩区间、极值源与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7286178387)
+
+上述质量估计器对矩误差的放大取决于校准坐标。设 $h=(U+3)/(U-1)$，每个矩的独立绝对误差上限同为 $\varepsilon$。对上述线性估计器，中心化读数引起的最大附加误差为 $\varepsilon[T_n(h)/C_n-1]$，在原始未中心化矩上施加同一误差盒则为 $\varepsilon[T_n(h+2)/C_n-1]$。这两式分别由 $1-P/C_n$ 的切比雪夫系数交错符号及其在 $-1$、$-U$ 的值给出。固定格宽时，前一放大倍数按 $\sqrt n$ 增长，后一按指数增长。 [噪声放大与渐近证明](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7286232889)
+
+`MODEL` 在经典 RH 下的归一化全谱泊松模型中，上面的显式公式给出两种谱宽共有的素数幂质量 $\Lambda(n)/\sqrt n$。取 $s_2=\log127$、$s_3=\log128$、$d=\log(128/127)$、$\eta d=\log2$。指数化后，扫描两端分别落在 $(125,126)$ 和 $(130,131)$。其间只有 $127$ 和 $128=2^7$ 是素数幂，质量 $a=\log127/\sqrt{127}$ 和 $b=\log2/\sqrt{128}$ 正好落在中央格两端。$D$ 只含两项交叉贡献，故 $D=2ab\,h(\log2)=7ab/4$。取级数 $\log2=2\sum_{n\ge0}3^{-2n-1}/(2n+1)$ 的前三项并用几何级数控制余项，得 $0.693<\log2<0.694$。结合 $1/128<d<1/127$ 和 $\log127=7\log2-d$，得 $0.0458<D<0.0465$ 及 $a+b<1/2$。
+
+若两组有效增益分别为 $3/2$、$7/5$，每个原始读数的绝对误差均至多为 $10^{-12}$，则由 $c_k\le17/4$，每个对比误差至多为 $E=(25/4)10^{-12}$。扫描内 $B'>\sinh(s/2)>5$。外帽相距 $3d$，面积各至少为 $d^2$，故 $J>15d^3$。重建增益的误差至多为 $2E/J<2\cdot10^{-6}$，重建值仍大于一。每个内侧分子是内对比减去两外对比的凸组合，故其误差至多为 $2E$。利用 $k/\sinh(kd)<128$、$e^{\pm kd}\le4$、$M(k)<2$ 和 $M(-k)<1/2$，每个重建矩的误差小于 $2E\cdot128\cdot5+4\cdot10^{-6}<5\cdot10^{-6}$。展开两组乘积得 $|\widehat D-D|<3\cdot10^{-5}$，所以 $0.0457<\widehat D<0.0466$。实际观测仍需制备两种谱、实现六个指定滞后，并核验共同源、外帽空缺、仿射响应与误差预算。
+
+**零宽谱的六点质量读数。** `ARGUED` 在经典 RH 下，令 $S_j=\sum_\gamma|\gamma|^{-j}$，含正负纵坐标和重数。$S_2,S_4$ 有限。归一化谱中 $k/Z_k$ 趋于 $1/S_2$，故零宽谱有概率权重 $|\gamma|^{-2}/S_2$。宽度 $k$ 的谱与它的概率权重绝对差之和至多为 $2k^2S_4/S_2$，由 $|\gamma|^{-2}-(k^2+\gamma^2)^{-1}\le k^2|\gamma|^{-4}$ 及归一化得到。于是 $F_k$ 一致收敛，局部显式公式可取零宽极限。
+
+在同一固定六点网格上，零宽对比为 $y_i=Y_{i-1}-2Y_i+Y_{i+1}$，帽取三角形 $W_i(s)=(d-|s-s_i|)_+$。沿用 $I_i,J,\tau_i$ 的定义。在中央格上，两内帽之和为 $d$，两外帽为零。记 $D_0=y_1-y_4$，$A_0=y_2+y_3-(2-\tau_2-\tau_3)y_1-(\tau_2+\tau_3)y_4$。若零宽探测器的正增益为 $g_0$，则 $D_0=\lambda_0J$、$A_0=\lambda_0dm$，其中 $\lambda_0=g_0/S_2$，$m$ 为中央格源总质量。因此只用一个谱就能从未知增益与偏置的读数中求出 $m=JA_0/(dD_0)$。
+
+若每个原始读数的绝对误差至多为 $\varepsilon$，则 $D_0,A_0$ 分别变动至多 $8\varepsilon,12\varepsilon$。在 $8\varepsilon<\lambda_0J$ 时，质量误差至多为
+
+$$
+\frac{(12J/d+8m)\varepsilon}{\lambda_0J-8\varepsilon}.
+$$
+
+若仪器只提供正谱宽，在很小的 $k$ 下可平均两个中心化矩。其相对质量偏差至多为 $\cosh(kd/2)-1$，而固定网格上有效增益有正下界时，六点校准的误差系数在 $k\to0$ 时有界。因此取 $k=O(\sqrt\varepsilon)$ 即可保留 $O(\varepsilon)$ 的质量精度。 [零宽推导与误差复算](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7286378072)
+
 ## 3.4.1.1.7.3 何时重新抽取零点纵坐标？ {#clock-ou-native-rectangle-spectral-memory}
 
 `MODEL` 在同一套矩形程序中改变算术抽样的时间。令 $s_j$ 为第 $j$ 块累计的带符号滞后。若全程共用同一条零点纵坐标，则终点读数为 $F_\eta(\sum_j s_j)$。如果块内共用、块间独立重抽，则读数为 $\prod_jF_\eta(s_j)$，因为在给定纵坐标后每块只积累一个相位。两种读数都使用同一个归一化正谱。
