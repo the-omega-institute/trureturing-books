@@ -151,7 +151,25 @@ $$
  =W(s)\mathcal P_{\rho,5}(s)\qquad(\operatorname{Re}s>1),
 $$
 
-and its left side is holomorphic on $\operatorname{Re}s>1/2$; the sum vanishes at small scales. For any hypothetical right-half-strip zero $s_0$, a sufficiently narrow nonnegative smooth bump inside $(1,2)$ makes $W(s_0)\ne0$. The same-sign multiplicity residue found above then survives the weight, contradicting holomorphy. Controlling just one weight that might satisfy $W(s_0)=0$, or only one selected scale with a weight changing with $x$, does not complete this step. Quadratic averaging and external Dirichlet GRH have not supplied the required arithmetic bound for fixed weights at all scales; this is the zero-control input still needed for the four irreducible CM factors. Replacing the test weight by a convolution square expresses the same obstruction as the following quadratic positivity target.
+and its left side is holomorphic on $\operatorname{Re}s>1/2$; the sum vanishes at small scales. For any hypothetical right-half-strip zero $s_0$, a sufficiently narrow nonnegative smooth bump inside $(1,2)$ makes $W(s_0)\ne0$. The same-sign multiplicity residue found above then survives the weight, contradicting holomorphy. Controlling just one weight that might satisfy $W(s_0)=0$, or only one selected scale with a weight changing with $x$, does not complete this step. Quadratic averaging and external Dirichlet GRH have not supplied the required arithmetic bound for fixed weights at all scales; this is the zero-control input still needed for the four irreducible CM factors.
+
+**A prime-sum example at discriminant $-87$ (manual derivation).** A smoothed transform can also turn known poles into lower bounds for oscillation. For the splitting field of $T^3-T^2+2T+1$, let $b(p)$ be the standard Frobenius trace at an unramified prime $p$. Apply the first Riesz weight and remove the square and cube main terms to obtain
+
+$$
+E(X)=\sum_{p\nmid87} b(p)\log p\,(1-p/X)_+ + \frac23X^{1/2}+\frac34X^{1/3}.
+$$
+
+The example uses classical RH [@thm-ou-ch03-imported-rh], Artin–Hecke factorization, and finite certificates for the first pole used. Set $s_k=1/4+ik\gamma/2$ and $d_k=s_k(s_k+1)$, where $\gamma\in(14.1347251417346,14.1347251417348)$ is the ordinate of a simple zeta zero. The square term gives residue $1/2$ at $s_1$ in the prime Dirichlet series. At $s_2$ only the terms with scales $1,2,3$ in Möbius inversion can have poles, so the residue lies in $\frac16\mathbb Z$ even when the other $L$-function zeros have arbitrary multiplicities.
+
+After subtracting the square and cube contributions, the Mellin transform of $E$ is regular at every real point of $[1/4,\infty)$, including the endpoint. The conductor-$87$ sign and standard Artin factors are nonzero on the required real intervals, as follows from character partial sums and a positive theta Mellin integral, respectively. If $\epsilon E(X)\le AX^{1/4}$ eventually for $\epsilon=\pm1$, Landau’s theorem gives convergence of the Mellin transform of the nonnegative difference $AX^{1/4}-\epsilon E(X)$ on $\operatorname{Re}s>1/4$. Weight the difference by $hX^{-1/4-h-1}\,dX$ on that tail and map it to the circle by $\exp(-i\gamma\log X/2)$. As $h\downarrow0$ the first three moments tend to $A$, $z_1=-\epsilon/(2d_1)$, and $z_2=j/(6d_2)$ for an integer $j$. Integrating squared moduli of polynomials of degree at most two makes the moment matrix positive semidefinite. Eliminating its middle diagonal entry $A>0$ gives
+
+$$
+A^2\ge |z_1|^2,\qquad |A z_2-z_1^2|\le A^2-|z_1|^2.
+$$
+
+At $A=0.01127580$, the condition $|z_2|\le A$ allows only $|j|\le13$, and all 27 candidates fail the disk inequality. There are therefore arbitrarily large scales with $E(X)/X^{1/4}>0.01127580$ and arbitrarily large scales with $E(X)/X^{1/4}<-0.01127580$. This improves the bound $1/(2|d_1|)$ from $s_1$ alone by more than $14\%$. At $A=0.01127582$, only $j=-10$ passes the matrix test. [Derivation and interval verification](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263763672)
+
+Returning to the four fixed twists, replacing the test weight by a convolution square expresses the same zero-control obstruction as the following quadratic positivity target.
 
 ## Weil Quadratic Tests for the Four Fixed Twists {#sec-ou-appb-cm-weil-tests}
 

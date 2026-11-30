@@ -109,6 +109,17 @@ $$
 
    共同方向只近似固定时，令 $R=\min_{\|q\|=1}\sqrt{\|Xq-q\|^2+\|Yq-q\|^2}$。在两矩阵的乘积弗罗贝尼乌斯范数下，到具有共同不动单位向量的保向算子对集合的距离恰为 $\sqrt2 R$。固定 $q$ 后，相对修正必须把 $Xq$ 送回 $q$。实保向旋转的非零弦差奇异值成对出现，故矩阵改动至少为 $\sqrt2\|Xq-q\|$，而只在 $Xq$ 与 $q$ 所张的平面内旋转就能达到。若 $Xq=q$，取恒等修正。若两向量反向，可选任意包含这条直线的二维平面。同样修正 $Y$，把两项平方相加，再对同一个 $q$ 取最小值。修正后选择相对空间旋转的单位不动轴作为初始球冠轴，就得到相同的输出球冠。这个构造在校准的四元数模型内独立于 RH 与 AXIOM-Ω。给定路径的初始轴和实际钟速度行仍须满足前述标定条件。[距离公式与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7266480150)
 
+   当时间方向须从标定矩阵中反推时，小步长会使这个方向难以辨认。取 $0<\epsilon\le\pi/4$，把本节的 $D,W$ 嵌入共同固定时间方向的四维旋转 $X,Y$。将 $X-I$ 与 $Y-I$ 纵向叠成矩阵 $H$，其最小非零奇异值为 $\Gamma$。设 $c=\cos\epsilon$、$s=\sin\epsilon$、$p=\cos(\epsilon/2)$、$b=\sin(\epsilon/2)$。直接轴沿 $\mathbf A\times\mathbf C$，正比于 $(c,-s,c)$。两步轴由半角旋子乘积给出，正比于 $(p,-b,p)$。两未归一化轴的叉积是 $(-b,0,b)$。若单位轴为 $u,v$，置 $r=u\cdot v$、$\alpha=8p^2b^2$、$\beta=4b^2(1+p^2)$。叉积的平方模给出 $1-r^2=2b^2/((1+c^2)(1+p^2))$。在共同空间图里，$H^{\mathsf T}H$ 等于 $\alpha(I-uu^{\mathsf T})+\beta(I-vv^{\mathsf T})$。轴张成的二平面上，其迹为 $\alpha+\beta$，行列式为 $\alpha\beta(1-r^2)$。平面法向的本征值为 $\alpha+\beta$，故
+
+   $$
+   \Gamma^2=\frac{2\alpha\beta(1-r^2)}
+   {\alpha+\beta+\sqrt{(\alpha-\beta)^2+4\alpha\beta r^2}},
+   \qquad
+   \lim_{\epsilon\to0^+}\frac{\Gamma}{\epsilon^2}=\frac{1}{2\sqrt2}.
+   $$
+
+   若两枚矩阵的联合弗罗贝尼乌斯噪声至多为 $\eta\le\Gamma/4$，最小化实测残差得到的单位向量在真矩阵下残差至多为 $2\eta$。因此时间线的射影角误差至多为 $\pi\eta/\Gamma$。匹配的下界把时间线向最小非零奇异值对应的空间方向转动，并同时共轭两枚算子。共轭路径的联合弗罗贝尼乌斯速度为 $\sqrt2\,\Gamma$。转角取 $\sqrt2\,\eta/\Gamma$ 时，两端矩阵对的中点读数同时满足噪声预算，至少对一个真时间线有 $\eta/(\sqrt2\,\Gamma)$ 的角误差。由此，在允许时间线随共同共轭变化的模型中，误差放大系数是 $\epsilon^{-2}$ 阶，适用的噪声范围也随 $\epsilon^2$ 收紧。推导独立于 RH 与 AXIOM-Ω。[奇异值推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7266740162)
+
 2. **坐标墙两步旋子横项与闭环半角超的二阶吻合及四阶分离**：与此同时，仅走两面固定坐标墙而不补第三段回程测地弧的未闭合旋子乘积 $U_{23}(\epsilon)U_{12}(\epsilon)$，其横向交叉项系数为 $-\sin^2\frac{\epsilon}{2} = -\frac{\epsilon^2}{4} + \frac{\epsilon^4}{48} + O(\epsilon^6)$；而三段测地边闭合后的旋量半角超为 $-\frac{1}{2}\Omega(\epsilon) = -\frac{\epsilon^2}{4} - \frac{\epsilon^4}{24} + O(\epsilon^6)$。两者在无穷小极限 $\epsilon \to 0^+$ 下的**二阶主项 $O(\epsilon^2)$ 在模上精确吻合**（放到同一基片 $\mathbf{e}_1\mathbf{e}_3$ 上二者符号相反），但在有限步长 $\epsilon$ 下于四阶项 $O(\epsilon^4)$ 发生分离——例如在宏观八分球面端点 $\epsilon = \frac{\pi}{2}$ 处，未闭合双墙乘积的横向分量为 $-\sin^2\frac{\pi}{4} = -\frac{1}{2}$，唯有左乘第三段闭合测地边旋子 $U_{CA}(\frac{\pi}{2})$ 构成完整回路 $U_{CA}(\frac{\pi}{2})\,U_{23}(\frac{\pi}{2})\,U_{12}(\frac{\pi}{2})$，才能精确恢复八分球面积 $\Omega(\frac{\pi}{2}) = \frac{\pi}{2}$ 对应的完整旋量贝里相位 $-\frac{1}{2}\Omega(\frac{\pi}{2}) = -\frac{\pi}{4} \approx -0.7854$（与第二节 [@ex-ch34-spherical-addressing-and-octant-rotors] 完全衔接）！
 
 这枚夹在“两次正交”与“一次正交”之间的二维面缺陷二上链，正是现代物理学四大曲率与非对易结构的共同几何胚胎（文献背景与本书 `MODEL` 综合）：放到量子自旋态上，它是李代数换位子 $[\hat{J}_{12}, \hat{J}_{23}] = i\hbar\hat{J}_{31}$ 与贝里几何相位 $-\frac{1}{2}\Omega$；放到局域相位丛上，它是杨—米尔斯规范场强 $F_{\mu\nu} = [D_\mu, D_\nu]$；放到切丛平行移动上，它就是黎曼曲率张量 $R^\rho_{\ \sigma\mu\nu}$！
