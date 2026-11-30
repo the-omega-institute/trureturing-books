@@ -886,6 +886,15 @@ $$
 
 第一个界已将全部剩余零点算作可能命中，第二个界只使用已知的抵消事件。两个不等式对满足误差界的系统性偏移同样有效。[Odlyzko 零点表与精度说明](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+`ARGUED` 这两种半步制备还可以只用总相位的余弦来区分。令 $\Theta$ 服从按李系数归一化的对称凯莱分布，$Y=\cos(\Theta/2)$，$c_*=\cos(\theta_1/2)>0$。共用标签、共用符号时，余弦均值为 $S=\mathbb E\cos\Theta=\lambda_2/(2\lambda_1)-1$。独立重抽时，由对称性与余弦加法公式，均值为 $I=(\mathbb EY)^2$。令 $v=1-S$，$u=1-\mathbb EY$，则
+
+$$
+v=2\mathbb E[(1-Y)(1+Y)],\qquad
+\frac v4\le u\le\frac{v}{2(1+c_*)},\qquad I-S=v-2u+u^2 .
+$$
+
+因为 $c_*\le Y\le1$，有 $I-S\ge vc_* /(1+c_*)>0$。这项判别只需方向对称、两段采用相同主值半角分布及已校准的余弦读数。代入前述 $\lambda_2/\lambda_1$ 的数值，并用 $\gamma_1>14$ 给出的 $c_*>28/\sqrt{785}$，得到的均值差约为 $0.000402$。这个谐波测量无需选定近零角窗口，所需均值分辨率则由这个差值给出。
+
 `ARGUED` 可以给第二个凯莱增量加一个公共相位，让它在每个零点上都与第一个增量成直角吗？对正纵坐标写 $\theta_\gamma=2\arctan(1/(2\gamma))$。在偏置 $\beta$ 下，第 $\gamma$ 个标签看到的归一化实内积为 $\cos(\theta_\gamma+\beta)$。令 $\theta_1$ 为首个正纵坐标的凯莱角。所有正角都在 $(0,\theta_1]$ 且向零聚集，因此
 
 $$

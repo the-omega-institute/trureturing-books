@@ -886,6 +886,15 @@ $$
 
 The first bound allows every remaining zero to hit, and the second uses only known cancellation events. Both inequalities also cover systematic shifts within the stated error budget. [Odlyzko's zero table and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+`ARGUED` A single cosine reading of the total phase can also distinguish the two half-step preparations. Let $\Theta$ have the symmetric Cayley law normalized by the Li coefficient, and set $Y=\cos(\Theta/2)$ and $c_*=\cos(\theta_1/2)>0$. With the same label and sign on both halves, the mean cosine is $S=\mathbb E\cos\Theta=\lambda_2/(2\lambda_1)-1$. For independent redraws symmetry and the cosine addition formula give mean $I=(\mathbb EY)^2$. With $v=1-S$ and $u=1-\mathbb EY$,
+
+$$
+v=2\mathbb E[(1-Y)(1+Y)],\qquad
+\frac v4\le u\le\frac{v}{2(1+c_*)},\qquad I-S=v-2u+u^2 .
+$$
+
+Since $c_*\le Y\le1$, the difference satisfies $I-S\ge vc_* /(1+c_*)>0$. This comparison assumes direction symmetry, the same principal half-angle law for both stages, and a calibrated cosine readout. Substituting the preceding numerical value of $\lambda_2/\lambda_1$ and using $c_*>28/\sqrt{785}$ from $\gamma_1>14$ gives a mean difference of about $0.000402$. This harmonic measurement requires no choice of a narrow window around zero angle. Its mean resolution is set by the size of the contrast.
+
 `ARGUED` Can one common phase offset on the second Cayley increment make it orthogonal to the first at every zero? For a positive ordinate write $\theta_\gamma=2\arctan(1/(2\gamma))$. With offset $\beta$ the normalized real overlap seen by label $\gamma$ is $\cos(\theta_\gamma+\beta)$. Let $\theta_1$ be the Cayley angle of the first positive ordinate. All positive angles lie in $(0,\theta_1]$ and accumulate at zero, so
 
 $$
