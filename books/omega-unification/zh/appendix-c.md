@@ -37,7 +37,7 @@ $$
 **重叠频窗的两读数误差（手工推导）。** [局部素数幂恢复](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery)中的两个设置采用半宽 $B=\log(9/8)$。令 $p_m(v)$ 是 $m$ 个独立均匀 $[-1,1]$ 变量的算术平均密度，$m=4,6$。用角频率变换 $\widehat h(u)=\int h(t)e^{-iut}\,dt$，卷积与反演给出
 $F_m(v)=p_m(v)/p_m(0)$ 和 $K_m(t)=B\operatorname{sinc}^m(Bt/m)/(2\pi p_m(0))$，其中 $\operatorname{sinc}(x)=\sin(x)/x$，在零处取一。$K_m$ 的积分为一，其变换为 $F_m(u/B)$。对 $c=c_L=\log8+B/4$ 或 $c=c_R=\log9-B/4$，取偶检验 $h_c=2K_m\cos(ct)$。它在正频率的变换为 $F_m((u-c)/B)$，在负频率取偶扩展。两个正频窗的并集为 $[\log8-3B/4,\log9+3B/4]$。由 $8^7>7^4\,9^3$ 和 $10^4\,8^3>9^7$，其端点分别介于 $\log7,\log8$ 和 $\log9,\log10$ 之间。
 
-在[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) 下，按重数对正负纵坐标求和。记 $A(h)=h(i/2)+h(-i/2)+(2\pi)^{-1}\int_{\mathbb R}h(t)[\Re(\Gamma'/\Gamma)(1/4+it/2)-\log\pi]\,dt$。两个读数 $Y_c=\pi[A(h_c)-\sum_\gamma h_c(\gamma)]$ 由显式公式等于 $\sum_{n\ge2}\Lambda(n)n^{-1/2}F_m((\log n-c)/B)$。检验整且在每条固定水平带中以 $O((1+|\Re t|)^{-m})$ 衰减。[Guinand–Weil 显式公式，命题 5](https://doi.org/10.1007/s00209-021-02820-9)
+由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个非平凡零点可写成 $1/2+i\gamma$。按重数对正负纵坐标求和。记 $A(h)=h(i/2)+h(-i/2)+(2\pi)^{-1}\int_{\mathbb R}h(t)[\Re(\Gamma'/\Gamma)(1/4+it/2)-\log\pi]\,dt$。两个读数 $Y_c=\pi[A(h_c)-\sum_\gamma h_c(\gamma)]$ 由显式公式等于 $\sum_{n\ge2}\Lambda(n)n^{-1/2}F_m((\log n-c)/B)$。检验整且在每条固定水平带中以 $O((1+|\Re t|)^{-m})$ 衰减。[Guinand–Weil 显式公式，命题 5](https://doi.org/10.1007/s00209-021-02820-9)
 
 对 $[0,1]^m$ 内 $\sum_jx_j\le m(1+v)/2$ 的单纯形体积作容斥并微分，得到
 $p_m(v)=\frac{m}{2(m-1)!}\sum_{k=0}^m(-1)^k\binom mk[m(1+v)/2-k]_+^{m-1}$。于是 $p_4(0)=4/3$、$p_6(0)=33/20$。令 $a=F_m(1/4)$、$b=F_m(3/4)$。四次和六次核分别给出 $(a,b)=(23/32,1/32)$ 和 $(6719/11264,81/22528)$。带标签读数矩阵的两行为 $(a,b)$、$(b,a)$，在最大范数下的正向与逆向范数分别为 $a+b$ 和 $G_m=1/(a-b)$。反相误差达到逆向界。
