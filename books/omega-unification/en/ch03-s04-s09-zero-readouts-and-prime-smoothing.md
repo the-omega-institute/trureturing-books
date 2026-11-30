@@ -500,6 +500,8 @@ $$
 
 Here $G_v$ is the Gaussian density of variance $v$. Differentiating $e^{-v\xi^2/2}$ and applying Plancherel gives the expression. The mesh bound controls the observed law of the real displacement.
 
+#### 3.4.1.1.9.5.10.1 Gaussian tail bound for a finite bandwidth {#ou-prime-band-gaussian-tail}
+
 `ARGUED` An instrument reading only $|\xi|\le B$ can bound the unobserved band separately. Let $\Pi_B$ denote Fourier projection onto this band and let $G$ have variance $g>0$. Retain centering, independent legs and the variance bound $Dt$. On a triangle of total duration $h=s+t$, the two candidate displacement laws each have variance at most $Dh$. Write $R_h(\xi)$ for the difference of their characteristic functions and $f=G*(K_h-K_s*K_t)$. The inequality $|e^{iy}-1-iy|\le y^2/2$ gives $|R_h(\xi)|\le Dh\xi^2$. Set $N_B^2=\|\Pi_B(\mu_a*f)\|_2^2+\|\Pi_B(\mu_b*f)\|_2^2$ for the two calibrated weights $a,b$ with a stable joint response. Then
 
 $$
@@ -515,6 +517,8 @@ B(h)=\sqrt{\frac{2(q-1+\delta)}g\log(T/h)}
 $$
 
 at sufficiently small $h$ yields the full smoothed error bound $\|f\|_2=O(h^q)$. Here $T>0$ is a fixed reference duration, and the extra factor $h^\delta$ absorbs the logarithmic term. Every duration uses a finite bandwidth that grows as the geometric time shrinks.
+
+#### 3.4.1.1.9.5.10.2 Interpolation and aliasing on a finite frequency grid {#ou-prime-frequency-grid}
 
 `ARGUED` How can an instrument check the in-band error from complex amplitudes at finitely many frequencies? Use a grid on $[-B,B]$ containing both endpoints, with maximum spacing $\Delta$. Retain the two calibrated weights above and put $m(\xi)=e^{-g\xi^2/2}$. At each node $x$, suppose the measured complex pair $(y_a,y_b)$ lies within Euclidean distance $\varepsilon$ of $(P_a(x),P_b(x))m(x)R_h(x)$. All frequencies and both channels use the same Fourier phase convention. Compute
 
@@ -533,6 +537,8 @@ $$
 If the instrument measures $P_aR_h,P_bR_h$ before Gaussian smoothing, the same node noise budget gives a last term of $\sqrt5\,\varepsilon\|G\|_2/0.02629$. For readings taken after smoothing, use the preceding $B(h)$ and a uniform mesh with $\Delta\asymp h^{(q-1)/2}$. Each probe needs $O(Bh^{-(q-1)/2})$ frequencies. If $\varepsilon=O(h^q/\sqrt B)$, then $B\Delta\to0$ and the reconstruction error is $O(h^q)$. If the computed $\|f_{\rm rec}\|_2$ is also $O(h^q)$, the Gaussian tail bound certifies full-band error $O(h^q)$.
 
 `ARGUED` For a single triangle under only the second-moment constraint, this order of spacing is necessary on a uniform grid. Take the grid $k\Delta$ through the origin and both short displacements identically zero. Give the direct displacement probability $w/2$ at each of $\pm 2\pi/\Delta$ and the remaining mass at zero, where $w=Dh\Delta^2/(4\pi^2)\le1$. Its variance is exactly $Dh$. Every sampled reading agrees with the model whose direct displacement is also zero. The modulus of the difference between the characteristic functions is $w[1-\cos(2\pi\xi/\Delta)]$. For fixed $0<L\le B$ and $\Delta\le L/2$, retain the whole periods on either side of the origin in $[-L,L]$. The mean square of the bracket over each period is $3/2$ and $m^2\ge e^{-gL^2}$. The in-band $L^2$ distance between the two smoothed defects is therefore at least $w\sqrt{3L e^{-gL^2}/(4\pi)}$. Any estimate from the common data incurs at least half that distance on one model. Thus with $D,g,L$ fixed and $D>0$, uniform accuracy $O(h^q)$ requires $\Delta=O(h^{(q-1)/2})$ even for exact readings.
+
+#### 3.4.1.1.9.5.10.3 Precision and trial counts for paired samples {#ou-prime-paired-trials}
 
 `ARGUED` A concrete sampling protocol can control the complex amplitude error on the grid. Let $X,Y$ be the centered direct and broken displacements of one triangle, each of variance at most $Dh$. For each weight $\beta\in\{a,b\}$ write $M_\beta=\mu_\beta(\mathbb R)$. Draw a log prime-power displacement $U$ from $\mu_\beta/M_\beta$ independently of the route pair and use that same draw for both routes. One trial records, at every grid point $\xi$,
 
@@ -559,6 +565,8 @@ $$
 
 This follows by summing the contributions at zero and the two nonzero displacements. All other draws have identical conditional laws. Across $n$ independent trials the divergence is $(1+d_h)^n-1$. If $n=o(h^{1-2q})$ this tends to zero, and Cauchy–Schwarz forces total variation to zero as well. Every test based on these trials then has average error tending to $1/2$ under equal prior probabilities. For the independent route sampling allowed here, the shared-probe protocol therefore attains the worst-case trial exponent for recognizing this defect at fixed nodes.
 
+#### 3.4.1.1.9.5.10.4 Undetectable discrepancies at fixed and subcritical bandwidths {#ou-prime-band-invisibility}
+
 `ARGUED` For any fixed bandwidth $B>0$, exact agreement of the two routes at every frequency in the band on every triangle can leave the full refinement limit ambiguous. Take the even probability density $p(x)$ proportional to $(\sin x/x)^4$, using the continuous value at zero. It has finite variance $v$. Since $\sin x/x$ is the characteristic function of the uniform law on $[-1,1]$, the Fourier transform of its fourth power is supported on $[-4,4]$. Choose $\ell>B+4$, $0<\eta<1$ and reference duration $T>0$. For $0<t\le T$ define a jump density by
 
 $$
@@ -574,6 +582,8 @@ At frequency $\ell$, however, $\widehat p_t(\ell)=\eta\cos(\pi\log_2(t/T))/2$. U
 Replace the carrier in the preceding construction by $\ell(t)=B(t)+5$, retaining the coefficient $\eta\cos(\pi\log_2(t/T))$. For $h=s+t$, the inequality $B(s),B(t)\ge B(h)$ places all three modulation terms outside $[-B(h),B(h)]$, so the two prime probes agree across the whole observed band. Now take $h=T/2^j$ and compare it with two legs of duration $h/2$. Adjacent carriers approach one another while the modulation signs are opposite. Since $\widehat p(0)=1$ and $\widehat p$ is continuous, choose a fixed $\rho>0$ such that on $|\xi-\ell(h)|\le\rho$, for all sufficiently large $j$, both positive-carrier copies $\widehat p(\xi-\ell(h))$ and $\widehat p(\xi-\ell(h/2))$ are at least $1/2$. The negative-carrier copies vanish there. The two real compound Poisson exponents differ by at least $\eta h/2$ in absolute value and both lie in $[-2h,0]$. The absolute difference of the unsmoothed multipliers is therefore at least $e^{-2h}\eta h/2$.
 
 Plancherel on this fixed-width interval bounds the smoothed error below by a constant times $h\exp[-g(B(h)+5+\rho)^2/2]$. Along the dyadic sequence as $h\downarrow0$, the ratio of this lower bound to $h^q$ diverges because $1+g\kappa^2/2<q$. Together with the sufficient bandwidth bound, a leading coefficient above $\sqrt{2(q-1)/g}$ suffices to transfer the error order, while a smaller one cannot guarantee it uniformly. The equality case can depend on lower-order terms.
+
+#### 3.4.1.1.9.5.10.5 Critical bandwidth and the sharp band-edge error rate {#ou-prime-critical-band-edge}
 
 `ARGUED` For the pure square-root logarithmic bandwidth, the critical coefficient itself suffices. Using the observed inner edge of the band and the second moments gives the stronger bound, for $B\ge1$,
 
