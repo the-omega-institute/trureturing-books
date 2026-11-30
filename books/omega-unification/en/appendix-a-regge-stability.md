@@ -96,6 +96,83 @@ $$
 
 In the long-wavelength limit, the ratio of dust–pressure exchange to dust self-exchange is $-1$ for the bare kernel and $-1/5$ after the fixed-trace flip. Relating this Euclidean ratio to a gravitational measurement still requires Lorentzian dynamics and a physical matter coupling.
 
+## Signed period transport and the critical Regge–Higgs volume {#ou-regge-central-period-signs}
+
+`ARGUED` Fix the eight-layer lattice and the affine Higgs action from [Chapter 11](ch11-induced-gravity-and-dark-energy.md#ou-critical-regge-volume-sectors). Consider flat connections whose link matrices lie in the center $\{\pm I_2\}$ of $SU(2)$. At $\Gamma=\Gamma_c$ and $\beta=\xi v_*^2$, the partition function and every nonnegative volume moment are finite exactly when at least one of the four fundamental loop signs is negative. Four signed comparisons of common-endpoint transports suffice to decide this, and four are necessary in the worst case, even when the choice of paths is adaptive.
+
+The periodic cover has the period basis $8e_0,4(e_0+e_1),4e_2,4e_3$. In the vertex reduction the height is $(x_0-x_1)\bmod 8$, and the correction $4\lfloor(x_0-x_1)/8\rfloor$ to $x_1\bmod4$ vanishes modulo four. The products of the link signs on contractible loops all equal one. On the simply connected cover a product along a path from a fixed vertex defines a sign at its endpoint, independent of the path. Under a period translation these vertex signs change by a constant factor. The four factors specify a character $\chi$ of the period lattice into $\{\pm1\}$. Conversely, extending a choice of signs at representative vertices by $\chi$ gives link signs with those products. Changing the representative signs acts by a vertex gauge transformation. Thus there are sixteen sectors and their projective link actions coincide. [Pinned lattice and antiperiodic certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/576a58c3a236509e6a9ff4134e2508b2a5e0efa1/experiments/ch39-omega-research/replay/ch39-regge-higgs-antiperiodic-gap.py#L9)
+
+In parallel frames on the cover write $X$ for the Higgs field in units of its vacuum norm. For an admissible normalized shape $s$, set $T(s,X)=V(s)^{-1}\int (|X|^2-1)^2\,dV_s$. The shape domain has compact nondegenerate closure. The fourth-power integral of the affine field controls the fourth powers of the vertex norms uniformly, by norm equivalence on a reference simplex and the uniform positive relative simplex volumes. Hence $T(s,X)\ge c\sum_v|X_v|^4-C$ with $c>0$. If $T=0$, the affine field has unit norm throughout each simplex. The squared norm of an affine segment is constant only when its endpoint vectors agree, so the field is constant in parallel frames. A negative period sign makes a nonzero constant field impossible. Coercivity in $X$ and compactness of the shape closure then give a uniform $\inf T>0$ in each nontrivial sector.
+
+Write the squared edge lengths as $a s$ with $a>0$. Then $V(a s)=a^2V(s)$. At $\Gamma_c$, completing the square in the Higgs potential gives the scale term $-a^2V(s)\Gamma_c T$. The remaining exponent is bounded above by $Ca(1+\sum_v|X_v|^2)$. Using a small positive fraction of the quartic estimate together with $\inf T>0$, then substituting $Y_v=\sqrt a\,X_v$, bounds the integrand by a product of an integrable quartic field weight and $a^{6655+2k}\exp(-c_0a^2+C_0a)$ for the $k$-th volume moment, $k\ge0$. The power is $7680-2\cdot512-1+2k$. In the trivial sector, take the radius-$1/a$ field tube around a constant unit vacuum. At curvature matching the curvature and condensate terms cancel on that vacuum, and the residual exponent is uniformly bounded on this tube for $a\ge1$. Its contribution is bounded below by a positive multiple of $\int_1^\infty a^{7680-4\cdot512-1}\,da$, which diverges.
+
+For each comparison, take two paths with the same endpoints, transport one initial unit doublet along them, and compare their signed outputs in one frame. If $v$ is the period difference between their lifted endpoints, the outputs differ by $\chi(v)$. Their signed inner product is this bit. Four winding classes spanning the period lattice modulo twice itself determine $\chi$. On the all-positive transcript of any procedure using fewer than four such comparisons, a nontrivial character annihilates every queried class. It gives that same transcript and a finite partition function, whereas the trivial sector gives divergence. In particular the height comparison alone decides the question when the three other signs are known positive. A negative height sign suffices for finiteness with the others unknown.
+
+`MODEL` The comparisons use actual fundamental transport and a signed reference. The projective Hopf record is identical on antipodal spinors. If the signed bit can enter the [fixed-window Fejér calibration](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock) with its independently prepared signed zero spectrum, then the two expected scores differ by at least $2c$ for $Q\ge4096$, where $c$ is the established lower slope bound. The fixed model still requires a measure on the sectors to make an unconditional volume prediction.
+
+## The critical scale near trivial flat holonomy {#ou-regge-flat-holonomy-critical-scale}
+
+`MODEL` Keep the same fundamental doublet and affine action, and allow an arbitrary fixed flat $SU(2)$ connection on the eight-layer lattice. Its four period matrices commute. Let $r$ be their largest principal eigenangle in $[0,\pi]$ and let $\epsilon=\Gamma-\Gamma_c\ge0$. Keep $\beta=\xi v_*^2$. For the unnormalized $k$-th volume integral $Z_k$, with $k\ge0$ fixed, the uniform two-sided order as $\epsilon+r^4\downarrow0$ is
+
+$$
+Z_k\asymp(\epsilon+r^4)^{-(12803/4+k)}.
+$$
+
+Thus the normalized moment has order $(\epsilon+r^4)^{-k}$ whenever this fixed-sector law is defined. The identity sector at $r=0$ has the sharper Gamma limit obtained by fixing the connection first. [Identity-sector Gamma limit](https://github.com/the-omega-institute/trureturing-experiments/blob/b9f21753ddf70dd0648a367f304ef380bd898d38/experiments/ch39-omega-research/replay/%E6%9B%B2%E7%8E%87%E4%B8%8E%E5%87%9D%E8%81%9A%E7%B2%BE%E7%A1%AE%E6%8A%B5%E6%B6%88%E6%97%B6%E4%B8%B4%E7%95%8C%E5%87%80%E4%BD%93%E7%A7%AF%E6%9C%8D%E4%BB%8EGamma%E6%9E%81%E9%99%90.md)
+
+The four lattice periods are $8e_0,4(e_0+e_1),4e_2,4e_3$. Each simplex occupies a uniformly positive fraction of the total volume on the normalized shape closure. Write $X$ for the Higgs field in units of $v_*$ and interpolate it affinely in parallel frames. Squared edge lengths $a s$ give total volume $a^2V(s)$. The integral $Z_k$ uses the Boltzmann factor times $(a^2V(s))^k$, with measure $d\mu(s)\,a^{7680-1}da\,dX$ up to the constant vacuum-magnitude conversion. The original edge measure induces a finite shape measure $d\mu$ with positive density in the admissible interior.
+
+Set $P=|X|^2-1$ and $T=V(s)^{-1}\int P^2\,dV_s$. Completing the square gives the volume term $-a^2V(s)(\epsilon+\Gamma_c T)$ in the exponent, together with a nonpositive gradient term and the residual hinge term at matching. The hinge term is linear in $P$, with coefficients from the normalized hinge deficits and the coupling, and scales as $a$.
+
+`ARGUED` For the quartic lower bound on $T$, choose a period with eigenangle $r$. Its cycle uses eight steps for $e_0$, or four for $e_0+e_1$, $e_2$ or $e_3$. The shifted Fourier modes on a cycle of length $L$ have least squared difference $4\sin^2(r/(2L))$, bounded below by a positive constant times $r^2$. The steps occur as simplex edges. For the diagonal step use the twelve coordinate orders in which $0,1$ are consecutive. For a single coordinate use all twenty-four orders. In each case translation gives equal counts of each starting vertex. With $P=|X|^2-1$, the squared endpoint difference is $2P(p)+2P(q)-4P(m)$ at the edge midpoint $m$. Norm equivalence on quadratic polynomials pulls the cycle bound back to the simplex integral. If the vertex average of $|X_v|^2$ is at least $1/2$, the mean squared edge difference is bounded below by a constant times $r^2$, so $T\ge c r^4$. Otherwise the vertex $P$ averages below $-1/2$ and the same evaluation bound gives a positive constant. All constants are uniform over the nondegenerate shape closure.
+
+For the size of the field integral, $T\le t$ at small $t$ confines each vertex norm to within $C\sqrt t$ of one. The midpoint identity makes every edge length between the transported endpoint fields at most $C t^{1/4}$. Trivialize a spanning tree by rotations of the vertex frames. In those frames the unit directions of all other vertices are within $C t^{1/4}$ of the root direction. The field sublevel volume is thus bounded by $C t^{b/2}$, where $b=N+3(N-1)/2$ and $N=512$. Uniform quartic coercivity bounds the growth of the remaining sublevels.
+
+Write the squared edge lengths as $a s$. Curvature matching leaves a hinge term bounded in magnitude by $C a\sqrt T$, since restriction of a quadratic polynomial from a normalized simplex to a hinge is bounded. The gradient term has nonpositive sign in the exponential. Absorbing the hinge term into a portion of the potential gives an upper bound by a constant times $\exp[-c a^2(T+\epsilon)]$. For $a\ge1$, reserve part of the decay for $T\ge c' r^4$ and integrate the rest by sublevel volume. This gives a field factor at most $C a^{-b}\exp[-c''a^2(\epsilon+r^4)]$. The uniform quartic bound also controls the small-$a$ integral by the usual field rescaling.
+
+For the lower bound, choose a fundamental-domain frame in which the finitely many edge transports differ from identity by $O(r)$. Let the root unit direction range over the full sphere. Allow radial widths proportional to $a^{-1}$ at every vertex and relative angular widths proportional to $a^{-1/2}$ at all other vertices. For $1\le a\le(\epsilon+r^4)^{-1/2}$, the transported directions in each simplex remain within $O(a^{-1/2})$ of each other. The squared norm of a barycentric average equals the average of the squared norms minus the weighted sum of squared pair differences. It differs from one by $O(a^{-1})$. The scaled potential, gradient, and matched hinge terms then stay bounded. This tube has field volume of order $a^{-b}$, and one may restrict the shape integral to a fixed interior set of positive measure. Multiplying either field bound by the radial factor $a^{7680-1}$ and volume factor of order $a^{2k}$ gives the stated power because $(7680-b)/2=12803/4$.
+
+At $\epsilon=0$, averaging the unnormalized moment over a finite measure on flat connections is finite exactly when $r^{-(12803+4k)}$ is integrable near zero, assigning infinite weight to the integrand at the identity sector. For example, a continuous positive density in four common-axis angles gives a divergent averaged partition function. Each fixed nontrivial sector has a finite integral. The measure on connections therefore affects the critical prediction even within the flat family.
+
+### The limiting volume law along a flat-connection direction
+
+`ARGUED` The critical scale above also has an exact limiting distribution. Keep the same affine action, square-length measure and normalized nondegenerate shape closure. Write $M=7680$, $N=512$, $b=N+3(N-1)/2$ and $d=(M-b)/2=12803/4$. By simultaneous conjugation choose a common imaginary fundamental generator $J$ with $J^2=-I$ and $J^{\mathsf T}=-J$, and write the four small signed period angles as $\theta_i$. Put $r=\|\theta\|_\infty$, $h=\epsilon+r^4$, and suppose $h\downarrow0$, $\epsilon/h\to\alpha$, $\theta/h^{1/4}\to\nu$. Then $\alpha+\|\nu\|_\infty^4=1$.
+
+To describe the density, fix the normalized shape $s$. For each simplex $\sigma$, fix lifted representatives of its vertices. Let $m_{\sigma v}\in\mathbb Z^4$ be the period displacement of the lift of vertex $v$ relative to its fixed site representative. Let $p$ be a unit root direction in $\mathbb R^4$, $z_v\in\mathbb R$ a radial coordinate and $y_v\in p^\perp$ a tangent coordinate with $y_0=0$ at the root. For a four-vector $\tau$ set
+
+$$
+Y_{\sigma v}=y_v+(m_{\sigma v}\cdot\tau)Jp,\qquad
+W_\sigma=2\sum_v l_v z_v-\sum_{v<w}l_vl_w|Y_{\sigma v}-Y_{\sigma w}|^2,
+$$
+
+where $l_v$ are the local barycentric coordinates. Flatness makes the restrictions to each hinge compatible. Adding a common tangent translation to the $Y_{\sigma v}$ of any simplex preserves its gradient and $W_\sigma$. Denote the original affine gradient quadratic form by $K_s$. Define $L_s(\tau)$ as the integral over $p,z,y$ of
+
+$$
+\exp\left[-\Gamma_c\int W^2dV_s-v_*^2K_s(Y)-\xi v_*^2\sum_f\delta_f(s)\int_f WdA_{f,s}\right],
+$$
+
+with the ordinary area measure on the root unit three-sphere and Lebesgue measures on the indicated radial and tangent spaces. The scaled unnormalized moments of the original field have the limit
+
+$$
+h^{d+k}Z_k\longrightarrow F_k(\alpha,\nu)=v_*^{4N}\int d\mu(s)\,V(s)^k\int_0^\infty t^{M-b-1+2k}e^{-\alpha t^2V(s)}L_s(\sqrt t\,\nu)\,dt.
+$$
+
+Each $F_k$ is positive and finite. The normalized variable $hV$ converges in distribution to the image of the integrand at $k=0$, normalized to unit integral, under $x=t^2V(s)$. In particular $h^k\mathbb E[V^k]\to F_k/F_0$. The sign of the common generator is immaterial under simultaneous conjugation.
+
+For the proof, write actual squared lengths $as$ and field $H=v_*X$, with $P=|X|^2-1$. Completing the square and applying the exact matching of the curvature and vacuum hinge term gives the exponent
+
+$$
+-\epsilon a^2V(s)-\Gamma_c a^2\int P^2dV_s-a v_*^2K_s(X)-a\xi v_*^2\sum_f\delta_f(s)\int_f P\,dA_{f,s}.
+$$
+
+When $T=V(s)^{-1}\int P^2dV_s$ is small and $r$ is small, use the vertex and tree estimates above to write each normalized field in the root hemisphere as $X_v=R_v[p\sqrt{1-|y_v|^2/a}+y_v/\sqrt a]$, $R_v=1+z_v/a$. The root has $y_0=0$. The polar Lebesgue measure is $a^{-b}\prod_vR_v^3\prod_{v\ne0}(1-|y_v|^2/a)^{-1/2}$ times $dz\,dy\,dA(p)$. The factor after $a^{-b}$ is uniformly bounded in the small-$T$ chart and tends to one. This follows from the graph area element of the hemisphere and the conditional use of polar coordinates at the root.
+
+Set $a=t/\sqrt h$. At fixed $t,p,z,y,s$, the transported tangent vertex limit is $Y_{\sigma v}$ with $\tau=\sqrt t\,\nu$, by first-order expansion of each registered period matrix. The affine squared-norm identity gives $aP\to W$, uniformly on each simplex and its faces. The constant root vector has zero gradient, so $aK_s(X)\to K_s(Y)$. The three remaining terms in the displayed exponent then converge to those defining $L_s(\tau)$.
+
+To justify integration, choose the small-$T$ chart so that $1/2\le R_v\le3/2$ and $|y_v|^2/a\le1/4$. The polynomial evaluation and spanning-tree estimates give $|z|^2+|y|^4\le C a^2(T+r^4)$. Completing the square in the hinge term bounds the exponent after removing $-\epsilon a^2V(s)$ by $C-ca^2T$. At fixed $t$, $a^2r^4\le t^2$ gives an integrable majorant proportional to $e^{-c'(|z|^2+|y|^4)}$. The complementary field region $T>T_0$ contributes at most $Ca^b e^{-c a^2T_0/2}$ to the scaled field integral by quartic coercivity. This tends to zero. The bound $Ca^{-b}e^{-c a^2h}$ from the field-sublevel estimate above supplies the radial majorant $Ct^{M-b-1+2k}e^{-ct^2}$ after scaling, integrable at both endpoints. At $a<1$ quartic coercivity and field rescaling give a uniformly finite contribution, eliminated by the positive power of $h$. Dominated convergence proves the formula, and the same proof with a bounded continuous function of $t^2V(s)$ inserted proves the normalized distributional limit.
+
+At $\nu=0$, $\alpha=1$ and $L_s(0)$ is independent of $t$. Substitution $x=t^2V(s)$ in the $k=0$ integral gives the density proportional to $x^{d-1}e^{-x}$, so the limit is exactly Gamma$(d,1)$ in the identity-sector scaling. For a nonidentity direction the integral $L_s(\sqrt t\,\nu)$ retains the tangent field cost. This is the conditional volume prediction of the fixed flat fundamental model with its actual period angles specified.
+
 ## Sharp on-shell trace bounds with readout error {#sec-ou-regge-trace-readout-tolerance}
 
 Use Chapter 10's pole benchmark at fixed broadening $\gamma=3/10$. The filtered spectrum has support in $x>-b$, where $b=10/3$. Allow the final readout error $|e^*I_2e+2/5|\le\varepsilon$ and write $W=e^*\rho(\{0\})e$. Define a positive measure and its moments

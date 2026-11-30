@@ -56,6 +56,104 @@ On integration by parts the jumps of the window slope at $-d,0,d$ are $1,-2\cosh
 
 Suppose each real sample has absolute error at most $\delta$, with calibrated gain, $Z$, and background integral. The statistic's error is bounded by $(2Z/\eta)[1+\cosh(\eta d)]\delta$. The error intervals for an empty window and a centered single atom are strictly separated when $\delta<\Lambda(m)\tanh(\eta d/2)/(4Z\sqrt m)$. This is the threshold for this statistic when the three errors may independently take either sign. A finite experiment also requires realizing the prescribed lags for the three samples.
 
+`ARGUED` Could a continuous scan of the entire window tolerate more noise? Translate the suspected position $\log m$ to $0$ and scan $[-a,b]$ with $a,b>0$. Assume the analytic background on the window is known and treat the two homogeneous coefficients left by data outside the window as free. Compare an empty window with a single known slope jump $J=(\eta/Z)\Lambda(m)/\sqrt m>0$ at $0$. The smallest uniform distance between the two classes of local curves is
+
+$$
+E=\frac{J}{\eta\bigl[\coth(\eta a/2)+\coth(\eta b/2)\bigr]} .
+$$
+
+To construct an extremal difference $f$, assign the values $E,-E,E$ at $-a,0,b$ and solve $f''=\eta^2 f$ on each side. In the outward coordinate $x$ on a side of length $\ell$, the solution is $E\sinh(\eta(x-\ell/2))/\sinh(\eta\ell/2)$. It is monotone and stays within absolute value $E$. Its two pieces give exactly the prescribed derivative jump $J$ at the center. Subtracting this extremizer from any other difference with the same jump gives a homogeneous solution across the center. Reducing the absolute error below $E$ at all three sample positions would force two sign changes in this solution, whereas a nonzero $\alpha e^{\eta x}+\beta e^{-\eta x}$ has at most one zero. The three readings therefore already attain the lower bound for uniform distance.
+
+With independently bounded absolute error $\delta$ per reading, guaranteed discrimination holds precisely for $\delta<E/2$. At equality the midpoint of the two extremal curves is consistent with both models throughout the window. For fixed total width, strict convexity of $\coth$ on the positive half-line gives the greatest noise tolerance at $a=b$. For $a=b=d$ the threshold is $J\tanh(\eta d/2)/(4\eta)$, agreeing with the three-point statistic above. This observation model calibrates the local background. Additional global spectral information can constrain the two free coefficients.
+
+`MODEL` Can the first prime power reveal which stages of a four-leg route reuse a draw of a zero ordinate? Suppose each preparation chooses a random partition $\Pi$ of the four positions. Each block independently draws a signed zero ordinate from the same centered Poisson-weighted law above, with all positions in that block reusing its draw. For a nonempty subset $S$, apply an equal delay $s/|S|$ at its positions and read the mean total-phase cosine $R_S(s)$. Conditional on $\Pi$, the characteristic function is $\prod_C F_\eta(|C\cap S|s/|S|)$ over blocks meeting $S$. Sign symmetry makes the reading real. If $S$ is contained in one block, its derivative jumps at $s=\log 2$ by $J=(\eta/Z)\log(2)/\sqrt2$. Otherwise every factor has argument strictly between $0$ and $\log 2$ at the scan point and is smooth nearby. Dividing the slope jump of the mixed reading by $J$ therefore gives the probability that $S$ lies in one block. This uses the explicit formula above. Independent draws in separate blocks are an instrument assumption. Two draws that happen to return the same ordinate still count as separate draws.
+
+`ARGUED` Scanning every subset separately can miss dependence. One preparation chooses the partitions $12|34$ or $1|2|3|4$ with equal probability. Another chooses $12|3|4$ or $1|2|34$ with equal probability. Every subset has the same probability of lying in one block, yet the probabilities that each of the two indicated pairs shares a block internally are $1/2$ and $0$ for the simultaneous event.
+
+An instrument that can redraw zeros independently under the same $\Pi$ and read one subset on each trial can also measure the expected product of the two cosines. It must retain the partition and refresh the draws between trials. For two disjoint pairs of positions, take the first-derivative jump in each delay variable at $\log 2$. Conditional on $\Pi$ the expected product factors, so the two jumps multiply. Dividing by $J^2$ gives the joint probability that each pair shares a block internally. Doing this for the $3$ pairings of four positions recovers the probabilities of all $15$ partitions. For each target partition $\pi$, let $z_\pi$ be the probability that each of its blocks is contained in a block of $\Pi$. Normalization, the single-subset experiments and the two-subset experiments above give all these values. Starting with the coarsest partition, recover the probability of exactly $\pi$ by $p_\pi=z_\pi-\sum_{\tau\text{ strictly coarser than }\pi}p_\tau$.
+
+`MODEL` The two preparations above agree on every subset's slope jump at the first prime power. If each stage admits phase reversal, set the four delays to $(t,-t,t,-t)$ and record one cosine of the total phase per preparation. Put $f=F_\eta(t)$. A pair sharing a draw cancels its two opposite delays. Independent draws on the pair give cosine mean $f^2$. For the equal mixture of $12|34$ and $1|2|3|4$ the mean total reading is $(1+f^4)/2$. For the equal mixture of $12|3|4$ and $1|2|34$ it is $f^2$. Their difference is $(1-f^2)^2/2$. Each record uses one preparation, with repetition needed to estimate its expectation.
+
+`CERT` Take centered Poisson width $\eta=1/2$ and $t=1/16$. The combined mass of positive ordinate $j$ and its negative is $[\lambda_1(1/4+\gamma_j^2)]^{-1}$. The tabulated $\widehat\gamma_j$ has absolute error at most $3\times10^{-9}$, and $\lambda_1=1+\gamma_{\rm E}/2-\log(4\pi)/2<0.023096$, with $\gamma_{\rm E}$ Euler's constant. For the combined mass of both signs use the lower bound $w_j=10^{-12}\lfloor10^{12}/[0.023096(1/4+(\widehat\gamma_j+3\times10^{-9})^2)]\rfloor$, rounding down to a multiple of $10^{-12}$. For the first $1500$ entries compute $\sum_j w_j\cos(t\widehat\gamma_j)$, add and subtract the unallocated mass $1-\sum_j w_j$, and include the angular uncertainty of the tabulated ordinates. This gives $|f|<0.032$. The first mean is therefore at least $1/2$, and the second is below $0.001024$. Compare the mean cosine of $160$ independent preparations to the threshold $1/4$, selecting the first model above the threshold. Ideal readings lie in $[-1,1]$. The probability of either kind of misclassification is below $0.01$ because the one-sided Hoeffding bound is at most $\exp[-160(1/4-0.001024)^2/2]$. This sample size assumes calibrated signed delays and ideal cosine readings. [Zero table and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+`ARGUED` Recording a single cosine of the total phase per preparation can recover the full distribution of random partitions of four positions. Allow the four leg delays to follow calibrated ratios $c=(1,s,s^2,s^3)$, with $s>0$ and adjustable common scale $t\ge0$. Preparations are independent, the partition probability vector $p$ is fixed, and each block draws independently from the same known, sign-symmetric discrete zero spectrum. Conditional on the partition $\pi$, the mean of one reading is
+
+$$
+G_\pi(t)=\prod_{C\in\pi}F_\eta\!\left(t\sum_{j\in C}c_j\right).
+$$
+
+Separate preparations at each delay estimate $\sum_\pi p_\pi G_\pi(t)$. There are delay ratios and $14$ nonzero scales for which these scalar means and the normalization $\sum_\pi p_\pi=1$ uniquely determine all $15$ weights.
+
+Consider the four ordinates actually drawn. Group positions with equal values into an observed partition $\rho$. It can only equal or coarsen the preparation partition $\pi$. Ordering by refinement makes the matrix of conditional probabilities triangular. A diagonal entry is the probability that $|\pi|$ independent draws have distinct values. It is positive whenever the spectrum contains at least four distinct atoms of positive mass. Accidental equality between independent block draws contributes only off the diagonal. Thus the $15$ conditional laws of the four ordinates are linearly independent.
+
+Let $S$ be the countable set of atoms. Two distinct tuples $x,y\in S^4$ project to the same total frequency only if $s$ is a root of the nonzero polynomial $(x-y)\cdot(1,s,s^2,s^3)$. Excluding these at most countably many positive roots makes a single projection injective on all tuples. Their projected laws remain linearly independent. Each projected law is sign-symmetric, so its cosine transform is its characteristic function at every real argument. Uniqueness of characteristic functions makes the functions $G_\pi$ linearly independent on $t\ge0$. Their evaluation rows span the full $15$-dimensional space. Starting with the row of ones at $t=0$, one can select another $14$ rows to obtain an invertible matrix $M$. For fixed settings each scalar mean supplies one linear constraint, so identifying arbitrary weights in the simplex requires at least these $14$ constraints.
+
+If the preparation conditions on a finite height cutoff and retains four distinct atoms, the functions $G_\pi$ are finite cosine sums and hence real analytic. Their evaluation rows span the full space on any open delay interval, from which one can select the required nonzero scales. For the complete countable spectrum the argument on the full ray gives existence of a finite set of settings. Once the matrix is calibrated, absolute errors at most $\delta$ in the means give coordinate errors at most $\|M^{-1}\|_\infty\delta$ under direct linear inversion. The scan range and conditioning must be assessed for the chosen spectrum and instrument.
+
+`CERT` Can all delays be specified in advance, with an error bound for the recovered partition probabilities? Keep the centered Poisson width $\eta=1/2$, allow independent control of delay signs, and set $t=1/16$. Assign one integer row $d^\pi$ to each partition $\pi$ of the four positions, ordering positions within a block from smallest to largest. Give singleton blocks the value $0$. If there is just one nonsingleton block, assign its $m$ positions the values $(1,\ldots,1,1-m)$. For two pairs, assign $(1,-1)$ to the block containing the smallest position and $(2,-2)$ to the other. The delays are $t d^\pi$. The all-zero row gives normalization $1$. Each of the other $14$ rows measures one total-phase cosine mean.
+
+For the actual partition $\tau$, sum the integer gains within each block $C$. Put $f_k=F_{1/2}(kt)$. The readout matrix is $M_{\pi\tau}=\prod_{C\in\tau} f_{|\sum_{j\in C}d^\pi_j|}$ and the largest index is $3$. If $p$ is the true partition probability vector, the means form $Mp$. On the full zero spectrum these fixed settings satisfy $\|M^{-1}\|_\infty<180$. With an exactly calibrated $M$, absolute errors at most $\epsilon$ in each mean therefore give absolute errors at most $180\epsilon$ in each recovered probability.
+
+To reproduce the bound, use $f_0=1$ and enclose $f_1,f_2,f_3$ in closed intervals of half-width $0.0236$ around $0.0077,-0.1946,-0.1918$, respectively. Sum the certified lower masses of the first $1500$ ordinates times their phase cosines, allowing the full unallocated mass as error. Let $A$ be the matrix computed at the interval centers. For factors with centers $c_j$ and radii $r_j$ set $\Delta_{\pi\tau}=\prod_j(|c_j|+r_j)-\prod_j|c_j|$, using radius $0$ at index zero. Rational elimination gives $\|A^{-1}\|_\infty<26.72$ and $\||A^{-1}|\Delta\|_\infty<0.8513$, with entrywise absolute values on matrices. The geometric series yields $\|M^{-1}\|_\infty\le\|A^{-1}\|_\infty/(1-\||A^{-1}|\Delta\|_\infty)<180$. These enclosures certify invertibility for the full-spectrum matrix. If the matrix itself is calibrated from measurements, its calibration error must also enter the inversion.
+
+`CERT` If a clock can accumulate phase only in the forward direction, $14$ nonzero settings still recover the $15$ probabilities. Keep the centered Poisson width $\eta=1/2$ and the independent draws across blocks. Each four-digit string below lists the four delay coefficients in stage order, in units of $2/5$. The first six settings place the same delay on each of the six possible pairs of positions.
+
+$$
+0022,\ 0202,\ 0220,\ 2002,\ 2020,\ 2200,\quad
+2110,\ 2101,\ 0112,\ 1021,\quad
+3331,\ 1111,\ 1331,\ 3311 .
+$$
+
+Add the normalization row $0000$ and construct the matrix by the block products above. The largest sum of coefficients within a block is $10$. On the full zero spectrum its inverse satisfies $\|M^{-1}\|_\infty<67$. With an exactly calibrated matrix, absolute error at most $\epsilon$ in each mean cosine therefore gives absolute error at most $67\epsilon$ in each recovered partition probability.
+
+For $k=1,\ldots,10$ the values $F_{1/2}(2k/5)$ lie in intervals of half-width $0.000970$ around the following centers in order:
+
+$$
+0.111272,\ 0.085979,\ 0.057252,\ -0.389590,\ -0.154115,\ -0.343811,\ -0.127128,\ 0.044310,\ 0.129199,\ 0.239373.
+$$
+
+For the first $100000$ tabulated ordinates, multiply each lower mass bound by an enclosure for its phase cosine. The unallocated mass under the same normalization is less than $0.000968$ and is included in the interval bounds. Rational elimination as above gives $\|A^{-1}\|_\infty<52.32$ and $\||A^{-1}|\Delta\|_\infty<0.217$, yielding the stated error factor. The settings use only forward or zero delay, with maximum individual delay $6/5$. [Zero data and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+`CERT` The ten published interval centers also give an estimator that can be used directly. Let $A$ be the matrix at those centers, $M$ the exact full-spectrum matrix and $p$ the partition probability vector. Collect $N$ independent preparations at each nonzero setting, recording ideal total-phase cosines in $[-1,1]$. Let $\widehat m$ contain the empirical means and set the normalization row exactly to $1$. The estimator $\widehat p=A^{-1}\widehat m$ uses only the listed centers and the observations. With probability at least $0.99$, all $15$ coordinates simultaneously satisfy
+
+$$
+|\widehat p_i-p_i|\le0.01775+\sqrt{2(298.38)\log(3000)/N}.
+$$
+
+For example, $710000$ independent preparations per setting give simultaneous absolute errors below $0.10$. With $4600000$ per setting the bound falls below $0.05$. These are sufficient counts under the specified ideal readout model.
+
+The first term comes from the finite widths of the spectral enclosures. Expand each entry of $A^{-1}M-I$ in the ten errors $h_k$ about the stated centers. Collect like monomials before summing their absolute bounds with $|h_k|\le0.000970$. Every resulting entry is bounded in absolute value by $0.01775$. Occurrences of the same $h_k$ across the matrix refer to the same spectral calibration error. Because $p$ is nonnegative with sum $1$, the entrywise bound controls the bias on every probability vector. The second term covers sampling. In each row of $A^{-1}$, sum the squared coefficients outside the normalization column. The largest such sum is below $298.38$. The weighted Hoeffding inequality for the independent bounded cosines, followed by a union bound for both tails of the $15$ coordinates, gives the displayed guarantee.
+
+`MODEL` If the four-leg delay experiment has an unknown common phase gain $g$, can its partition probabilities and gain both be inferred from the same data? First take the full centered spectrum above. The readout matrix $M(1)$ is invertible at $g=1$, and its entries are continuous in $g$. For any interior probability vector $p$, the exact data $M(1)p$ also equal $M(g)p(g)$ at every gain sufficiently close to $1$, where $p(g)=M(g)^{-1}M(1)p$ stays strictly positive. The normalization row keeps its sum at $1$. Thus these settings alone leave an interval of indistinguishable gains even with exact means.
+
+`CERT` Conditioning on the first four conjugate pairs and renormalizing also gives an explicit change in the partition probabilities. Take positive ordinates $14.134725142,21.022039639,25.010857580,30.424876126$ with error half-width $0.000000003$ each and pair masses proportional to $(1/4+\gamma^2)^{-1}$. Use the same nonnegative delays on this finite preparation. Give each partition probability $1/15$ in $p$. The exact readings at gain $1.00001$ are reproduced at gain $1$ by $p'=M(1)^{-1}M(1.00001)p$. Interval elimination gives $0.06656<p'_j<0.06673$. On row $0022$, changing the gain at fixed $p$ increases the mean cosine by a quantity in $(0.000023,0.000025)$, so $p'\ne p$. [Tabulated ordinates](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+For that same finite preparation, add a reference experiment in which all stages are known to share one ordinate. Write $F(t)=\mathbb E\cos(t\Gamma)$ and suppose its click probability is $q_t=b+h[1-F(gt)]/2$, with $h>0$ and $b,h,g$ constant across reference settings and giving valid probabilities. Use the three delays $t=0,2/5,4/5$. The difference ratio
+
+$$
+\frac{q_{4/5}-q_0}{q_{2/5}-q_0}
+=\frac{1-F(4g/5)}{1-F(2g/5)}
+$$
+
+cancels the dark-count offset and contrast. On $0.999\le g\le1.001$ the denominator $1-F(2g/5)>0.746$, and the derivative of the right side with respect to $g$ lies in $(-8.37,-8.28)$. To reproduce the bounds, divide the gain interval into $1000$ equal parts and apply interval arithmetic to the weighted cosine sum and its derivative on each. Exact reference means identify the gain on this interval. The zero delay and one nonzero delay then give $b,h$ respectively. This calibration requires a reference preparation with known block structure.
+
+`CERT` How accurately can the four-pair preparation be calibrated when both the references and the four-leg readings have errors? Keep the finite preparation and fixed detector above, assume $0<h_0\le h\le1$, and take the unknown gain in $I=[0.999,1.001]$. Suppose every reference and partition-experiment click probability has absolute error at most $\epsilon$. Put $d_*=0.373h_0$ and require $2\epsilon<d_*$. Project the observed difference ratio onto the range of the theoretical ratio over $I$, then invert the monotone function above to obtain $\widehat g$. Then
+
+$$
+|\widehat g-g|\le Z=\frac{2\epsilon(1+1.087)}{8.28(d_*-2\epsilon)} .
+$$
+
+The reference denominator $q_{2/5}-q_0$ is at least $d_*$. The numerator and denominator each have error at most $2\epsilon$, and the true ratio is below $1.087$. These bounds and the lower bound on the slope magnitude give the result. Set $\widehat b=\widehat q_0$ and project $2(\widehat q_{2/5}-\widehat q_0)/[1-F(2\widehat g/5)]$ onto $[h_0,1]$ to get $\widehat h$. Since $1-F(2g/5)>0.746$ and its gain derivative has magnitude below $1.5$, we have $|\widehat h-h|\le H=(4\epsilon+1.5Z)/0.746$.
+
+For each reported partition-experiment probability $\widehat q_j$, estimate the mean cosine by $1-2(\widehat q_j-\widehat b)/\widehat h$. Keep the normalization row fixed at $1$. Inverting with $M(\widehat g)$ yields
+
+$$
+\|\widehat p-p\|_\infty
+\le 28.63\left[(4\epsilon+2H)/h_0+15.43Z\right].
+$$
+
+On $I$ one has $\|M(g)^{-1}\|_\infty<28.63$ and every entry has gain derivative of magnitude below $15.43$. To reproduce these bounds, split $I$ into $100$ equal subintervals, invert the matrices over each using the preceding ordinate enclosures, and differentiate the block products. Since the true probabilities sum to $1$, matrix drift changes each predicted mean by at most $15.43Z$. The other terms come from removing the dark-count offset and contrast. For example, $h_0=0.8$ and $\epsilon=0.0001$ give gain error below $0.000170$ and error below $0.16$ in every partition probability. If $\epsilon$ is statistical, the conclusion holds on the event that all input errors simultaneously meet the bound.
+
 `MODEL` A finite example fixes the parameters of the prime-power scan. Take one lap, $q_+$, $n=k$, and unit gain. Set the budget so that $\cos a\cos b=9/25$. The rectangle can vary continuously from a vanishing edge to $a=b=2\arctan(1/2)$. The accessible lag includes all positive values up to $2a\sin a=(16/5)\arctan(1/2)>1.48$. At spectral width $\eta=1/2$, classical RH gives
 
 $$
@@ -88,6 +186,76 @@ The first inequality applies Cauchy–Schwarz to the expectation of $e^{is\Gamma
 
 For example, retain the preceding statistical tolerance of $0.15$ and bound systematic bias by $0.006$. Their sum is below the exact threshold for the prime two window. For a one-sided offset it suffices that $1-F_\eta(x)\leq0.000018$. For equiprobable opposite offsets it suffices that $1-F_\eta(x)\leq0.006$. Both conditions measure the same normalized response near the origin and can be checked against the instrument's offset calibration.
 
+**Locating two clock shifts by feedback (model, hand derivation).** If the clock can take two shifts on individual preparations, can population readings recover both shifts and their weights? Let the law of $T$ have at most two atoms on a known interval $[L,L+H]$, with $0<H<d$ and $\eta>0$. At every setting assume the window isolates the same known prime power. Correct the background on each preparation and divide by its known prime-power mass. The instrument reports the exact population reading $O(c)=\mathbb E W_d(T-c)$ of the same law and can select the next center from earlier readings.
+
+First read the left endpoint $L$. Since $f(t)=W_d(t-L)$ decreases strictly on the known interval, $c=f^{-1}(O(L))$ is unique. Read $O(c)$ and put $D=W_d(0)-O(c)$. If $D=0$, all the mass is at $c$. Otherwise the two atoms satisfy $x<c<y$. Let $p$ be the mass at $x$ and $K=\cosh(\eta d)$. The bounds $1\le|f'|\le K$ and the identity $p(f(x)-f(c))=(1-p)(f(c)-f(y))$ place the ratio of $p(c-x)$ and $(1-p)(y-c)$ between $1/K$ and $K$. Hence $D\le K(K+1)\min(c-x,y-c)$. The third center $c'=c+D/[2K(K+1)]$ also lies strictly between the atoms.
+
+Why do these three readings suffice? Put $X=e^{\eta(x-L)},Y=e^{\eta(y-L)},E=e^{\eta d}$ and $U=pX,V=p/X,J=(1-p)Y,Z=(1-p)/Y$. At each of the two interior centers, set $k=e^{\eta(c-L)}$ or $e^{\eta(c'-L)}$. The corresponding $2\eta O$ has the form $Ak+B/k$, where $A=EZ-V/E$ and $B=EU-J/E$. The distinct centers determine $A,B$. The endpoint reading now gives $V-U=(2\eta O(L)-A-B)/(E+1/E)$. As functions of $V$, all of $U,J,Z$ are affine with positive slope. Where all four are positive, the left side of $\sqrt{UV}+\sqrt{JZ}=1$ increases strictly, and the input model guarantees a root. Thus $p=\sqrt{UV},X=\sqrt{U/V},Y=\sqrt{J/Z}$ recover positions and weights.
+
+Two adaptive centers cannot identify every two-atom law. Fix a first reading and choose two disjoint open intervals of possible atom positions whose point responses straddle that reading. The weights can vary continuously to keep the first reading fixed, so the second center is fixed too. Its response is a continuous function of the position pair. On a small circle of such pairs, the difference between responses at opposite ends of a diameter changes sign after half a turn. Somewhere two distinct pairs therefore give the same second reading. If the first point response is constant, take equal weights. This minimum number of readings concerns deterministic feedback from exact population means. [Reconstruction, the two-reading lower bound and noisy center selection](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286493397)
+
+`ARGUED` Take six readings $Y_j=g_kF_k(s_j)+b_k$ at each bandwidth $k=\eta,2\eta$ on the same calibrated grid $s_j=s_0+jd$ ($j=0,\ldots,5$, $0<s_0<s_5<L_N$). Each set has its own unknown positive gain and constant offset. Suppose both satisfy the local Poisson identity with known background $B$ and the same finite nonzero positive source $\mu$ on $[s_2,s_3]$. Center the hat $W_i$ of half-width $d$ at $s_i$, using bandwidth $k$, and put $I_i=\int W_iB$ and $r_i=\int W_i\,d\mu$. The three-point contrast of $F_k$ is $(k/Z_k)(r_i-I_i)$. [Three-point hat integral and background correction](https://github.com/the-omega-institute/trureturing-books/blob/90a828d62e23e2b53cf6f4f97ab65919e39688f1/books/omega-unification/zh/ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
+
+Write $c_k=2\cosh(kd)$ and $y_i=Y_{i-1}-c_kY_i+Y_{i+1}$. Then $y_i=(2-c_k)b_k+\lambda_k(r_i-I_i)$, with effective gain $\lambda_k=g_kk/Z_k$. The two outer hats vanish on the central cell, including its endpoints. Since $B$ increases, $J=I_4-I_1>0$. With $\tau_i=(I_i-I_1)/J$, the outer contrasts calibrate each set and cancel its offset:
+
+$$
+\lambda_k=\frac{y_1-y_4}{J},\qquad
+r_i=\frac{y_i-(1-\tau_i)y_1-\tau_i y_4}{\lambda_k}\quad(i=2,3),\qquad
+M(\pm k)=\frac{k(r_2+e^{\pm kd}r_3)}{\sinh(kd)}.
+$$
+
+Expanding the two inner hats gives $W_2(s)+e^{\pm kd}W_3(s)=\sinh(kd)e^{\pm k(s-s_2)}/k$ throughout the central cell, so $M(\pm k)=\int e^{\pm k(s-s_2)}d\mu(s)$. Put $P_k=M(k)M(-k)$, $D=P_{2\eta}-P_\eta$, $A=\eta d$ and $m=\mu([s_2,s_3])$. Averaging the product integral with its variables exchanged gives $P_k=\iint\cosh(k(s-t))\,d\mu(s)d\mu(t)$. Thus $D$ integrates $h(\eta(s-t))$, where $h(u)=\cosh(2u)-\cosh u$. The positive even-power coefficients give $3u^2/2\le h(u)\le h(A)u^2/A^2$ for $|u|\le A$. Using $\iint(s-t)^2d\mu(s)d\mu(t)=2m^2V$ for the lag variance $V$ under $\mu/m$, and $m^2\le P_\eta\le m^2\cosh A$, gives
+
+$$
+\frac{d^2D}{2h(A)P_\eta}\le V\le\frac{\cosh(A)D}{3\eta^2P_\eta}.
+$$
+
+In particular, $D=0$ exactly when the source is concentrated at one point.
+
+**The mass range of the common Poisson source.** `ARGUED` Put $x=e^{\eta(s-s_2)}\in[1,R]$ with $R=e^{\eta d}$, move the source measure to the $x$ coordinate, and set $d\nu=x^{-2}d\mu$. The four readings give moments $m_j=\int x^j\,d\nu=M((j-2)\eta)$ for $j=0,1,3,4$. The missing moment $m_2=z$ is the total source mass. The feasible masses form a closed interval consisting of the values of $z$ for which both matrices are positive semidefinite.
+
+$$
+\begin{pmatrix}m_0&m_1&z\\m_1&z&m_3\\z&m_3&m_4\end{pmatrix},
+\qquad
+\begin{pmatrix}
+(R+1)m_1-Rm_0-z & (R+1)z-Rm_1-m_3\\
+(R+1)z-Rm_1-m_3 & (R+1)m_3-Rz-m_4
+\end{pmatrix}.
+$$
+
+The first matrix tests squares of quadratics. The second tests squares of linear polynomials multiplied by $(x-1)(R-x)$. These tests suffice because every nonnegative polynomial of degree at most four on the interval has such a sum-of-squares representation. The unique source at the lower endpoint uses at most two support points. The unique source at the upper endpoint is supported on the cell endpoints and at most one interior point. The endpoints can differ even with exact readouts. If the source is known to have at most two support points, the four moments identify it uniquely. [Proof of the mass range, extremizers, and a five-point witness](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7284519604)
+
+The readings also test whether the actual source uses only cell endpoints. The quantity $-M(2\eta)+R M(\eta)+M(-\eta)-R M(-2\eta)$ is the integral of the nonnegative polynomial $(x-1)(R-x)(x^2+x+1)$ against $\nu$. It vanishes exactly for endpoint sources, whose weights follow from two independent moment equations.
+
+For equally spaced bandwidths $\eta,\ldots,n\eta$, set $d\nu=x^{-n}d\mu$. Only the middle moment $m_n=z$ is unknown. The two positivity tests extend to $(m_{i+j})_{0\le i,j\le n}$ and $((R+1)m_{i+j+1}-Rm_{i+j}-m_{i+j+2})_{0\le i,j<n}$. Their simultaneous positive semidefiniteness still gives the exact interval of compatible masses. Each endpoint has a unique source. One uses at most $n$ points, and the other uses only the cell endpoints and at most $n-1$ interior points. The former minimizes the mass for even $n$ and maximizes it for odd $n$.
+
+There is also a sharp bound across all possible readings. Set $U=\cosh(\eta d/2)$ and $T_n(\cos\theta)=\cos(n\theta)$. If two positive sources give the same $2n$ moments, their masses $m_+\ge m_->0$ satisfy
+
+$$
+\frac{m_+-m_-}{m_++m_-}\le \frac1{C_n(U)},\qquad
+C_n(U)=\frac1\pi\int_0^\pi T_n\!\left(\frac{U+1-2\cos\theta}{U-1}\right)d\theta.
+$$
+
+In the centered coordinate $u=\cosh(\eta(s-s_2)-\eta d/2)\in[1,U]$, put $P(u)=T_n((U+1-2u)/(U-1))$. Its absolute value is at most one on this interval. Because $1-P/C_n$ has zero constant Chebyshev coefficient, its integral is computable from the centered sums of positive and negative moments. It estimates the mass of any positive source to relative error at most $1/C_n$. Lagrange interpolation at the alternating extrema $P=\pm1$, followed by reflection about the cell center, gives two positive sources with the same $2n$ readings that attain the bound. Their $2n+1$ distinct locations are also the minimum needed for such an ambiguity. For example, at $e^{\eta d}=4$ the largest mass ratios for $n=1,2,3$ are $5/4,113/112,3173/3172$. [Moment interval, extremizers, and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7286178387)
+
+The calibration coordinates determine how this mass estimator amplifies moment errors. Let $h=(U+3)/(U-1)$ and bound the independent absolute error of each moment by $\varepsilon$. For this linear estimator the maximum additional error is $\varepsilon[T_n(h)/C_n-1]$ for centered moments and $\varepsilon[T_n(h+2)/C_n-1]$ when the same error box applies to the original uncentered moments. The alternating Chebyshev coefficient signs of $1-P/C_n$ give these factors by evaluation at $-1$ and $-U$, respectively. For fixed cell width, the first amplification grows as $\sqrt n$ and the second grows exponentially. [Noise amplification and asymptotic proof](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7286232889)
+
+`MODEL` For the normalized full Poisson spectra under classical RH, the explicit formula above supplies the same prime-power masses $\Lambda(n)/\sqrt n$ at both bandwidths. Take $s_2=\log127$, $s_3=\log128$, $d=\log(128/127)$ and $\eta d=\log2$. After exponentiation, the scan endpoints lie in $(125,126)$ and $(130,131)$, respectively. Of the intervening integers, only $127$ and $128=2^7$ are prime powers. Their masses $a=\log127/\sqrt{127}$ and $b=\log2/\sqrt{128}$ lie at the central endpoints. Only the two cross terms contribute to $D$, giving $2ab\,h(\log2)=7ab/4$. The first three terms of $\log2=2\sum_{n\ge0}3^{-2n-1}/(2n+1)$ and a geometric tail bound give $0.693<\log2<0.694$. With $1/128<d<1/127$ and $\log127=7\log2-d$, this gives $0.0458<D<0.0465$ and $a+b<1/2$.
+
+For effective gains $3/2$ and $7/5$, allow absolute errors of at most $10^{-12}$ in each raw reading. Each contrast error is at most $E=(25/4)10^{-12}$ because $c_k\le17/4$. On this scan $B'>\sinh(s/2)>5$. The outer hats are shifted by $3d$ and each has area at least $d^2$, so $J>15d^3$. The fitted gain therefore changes by at most $2E/J<2\cdot10^{-6}$ and stays above one. Each inner numerator is an interior contrast minus a convex combination of the outer contrasts, so its error is at most $2E$. Since $k/\sinh(kd)<128$, $e^{\pm kd}\le4$, $M(k)<2$ and $M(-k)<1/2$, each recovered moment changes by less than $2E\cdot128\cdot5+4\cdot10^{-6}<5\cdot10^{-6}$. Expanding both products gives $|\widehat D-D|<3\cdot10^{-5}$, so $0.0457<\widehat D<0.0466$. A physical implementation still has to prepare both spectra, reach the six lags, and verify the common source, empty outer hats, affine response and error budget.
+
+**Six-lag mass readout at zero width.** `ARGUED` Assume classical RH and let $S_j=\sum_\gamma|\gamma|^{-j}$ count both signs and multiplicity. Both $S_2$ and $S_4$ are finite. The normalized spectrum has $k/Z_k\to1/S_2$, so its zero-width law has probability weights $|\gamma|^{-2}/S_2$. The sum of absolute probability differences from this law at width $k$ is at most $2k^2S_4/S_2$, by $|\gamma|^{-2}-(k^2+\gamma^2)^{-1}\le k^2|\gamma|^{-4}$ and normalization. Thus $F_k$ converges uniformly, and the local explicit formula passes to zero width.
+
+On the same fixed six-lag grid, the zero-width contrast is $y_i=Y_{i-1}-2Y_i+Y_{i+1}$ and the hats are triangles $W_i(s)=(d-|s-s_i|)_+$. Keep the definitions of $I_i,J,\tau_i$. The two inner hats sum to $d$ on the central cell, where the outer hats vanish. Write $D_0=y_1-y_4$ and $A_0=y_2+y_3-(2-\tau_2-\tau_3)y_1-(\tau_2+\tau_3)y_4$. With positive zero-width detector gain $g_0$, the two statistics are $D_0=\lambda_0J$ and $A_0=\lambda_0dm$, where $\lambda_0=g_0/S_2$ and $m$ is the mass of the central source. Hence a single spectrum recovers $m=JA_0/(dD_0)$ from readings with unknown gain and offset.
+
+If each raw reading has absolute error at most $\varepsilon$, then $D_0,A_0$ change by at most $8\varepsilon,12\varepsilon$, respectively. For $8\varepsilon<\lambda_0J$, the mass error is at most
+
+$$
+\frac{(12J/d+8m)\varepsilon}{\lambda_0J-8\varepsilon}.
+$$
+
+If the instrument provides positive widths, averaging the two centered moments at small $k$ incurs relative mass bias at most $\cosh(kd/2)-1$. On a fixed grid with the effective gain bounded below, the six-lag calibration keeps a bounded error coefficient as $k\to0$. Taking $k=O(\sqrt\varepsilon)$ thus keeps the mass error at $O(\varepsilon)$. [Zero-width proof and error replay](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7286378072)
+
 ## 3.4.1.1.7.3 When is a spectral ordinate drawn again? {#clock-ou-native-rectangle-spectral-memory}
 
 `MODEL` Vary when the arithmetic draw is made in the same rectangle program. Let $s_j$ be the signed lag accumulated over block $j$. A single zero ordinate retained throughout gives the terminal reading $F_\eta(\sum_j s_j)$. One draw shared within each block and refreshed independently between blocks gives $\prod_jF_\eta(s_j)$, since each block accumulates one phase conditional on its ordinate. Both readings use the same normalized positive spectrum.
@@ -103,6 +271,12 @@ $$
 Indeed, the factors are positive near one, and $-\log F_\eta(x)\sim c_\eta|x|\log(1/|x|)$ has a uniform relative error bound on a shrinking window. Also $\sum_j|s_j|\log(1/|s_j|)=V[H(\omega)-\log V]$ and $H(\omega)\geq\log(1/\max_j\omega_j)\to\infty$. These relations give the limit.
 
 For example, at fixed aspect ratio and fixed total logarithmic time take each of the $N$ laps as an independent block. When the total absolute lag tends to $V_*>0$, the reading is $N^{-c_\eta V_*+o(1)}$. Reversing every other lap in an even-length sequence gives exactly one for a single ordinate retained throughout, while refreshing at each lap still gives this decay. With fixed total time on the constant-speed clock, a fixed aspect ratio gives per-lap lag $O(N^{-2})$. The total logarithmic loss with refresh is then $O(\log N/N)$ and tends to zero. The arithmetic distinction depends on both the clock and the timing of spectral sampling.
+
+Gate labels can also carry memory from one draw to the next. Remove a hidden subset of the 64 hexagram gates, shuffle the $R$ remaining gates uniformly and use each once. At each gate prepare a fresh unbiased spin, measure along $i$, transport by the right trigram, and measure along $j$. The sign product $U$ is always positive on 16 gates, always negative on 16 and fair on 32. If the three remaining counts $P,N,Z$ are fixed, then $\mathbb E U_1=(P-N)/R$ for $R>0$, and $\mathbb E[U_1U_2]=((P-N)^2-P-N)/(R(R-1))$ for $R\ge2$. For known $R\ge2$ these two readings recover all three counts. If the counts themselves are drawn from a hidden distribution, the total number $L$ of positive products has probability generating polynomial $G(z)=\mathbb E[z^P((1+z)/2)^Z]$. Given $L$, every ordered word with $L$ positive products is equally likely. Two preparations therefore agree on every future record exactly when they have the same $G$. For example, the fixed counts $(15,15,30)$ have the same future law as an equal mixture of $(16,15,29)$ and $(15,16,29)$. [Fixed counts, hidden mixtures and ordered records](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7281578204)
+
+When both legs have length $h$, equal signs contribute a fair $\pm2h$ and opposite signs contribute zero. After all remaining gates have been used, the transform of the total clock at ordinate $\gamma$ is $G(\cos(2\gamma h))$. An arbitrary hidden mixture requires exactly $d=\min(R,32,2(64-R))$ suitably chosen scalar expectations. Each $G$ contains the factor $F=z^{(R-48)_+}((1+z)/2)^{(R-32)_+}$, and the quotients span the affine space of polynomials of degree at most $d$ that equal one at $1$. Values at $d$ distinct nodes away from $1$ and the zeros of $F$ determine the quotient by interpolation. Fewer readings leave ambiguity among feasible mixtures. At $h=1/256$, for example, the first 32 positive zeta ordinates supply enough nodes for every $R$. If $m=64-R$ lies between 1 and 16, fixing $2m$ distinct positive ordinates gives worst-case inverse error gain $\Theta(h^{-4m})$ for the quotient coefficients in powers of $1-z$, in the maximum norm on both input and output. [Sample count and short-arc gain](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7281799750)
+
+Once a trial ends with signed time $2hK$, what else must be kept? Since $K$ and $L$ have the same parity, saving $\lfloor(L-(R-48)_+)/2\rfloor$ as well preserves the discrimination power of the full record. For $1\le R\le63$ the smallest possible additional alphabet has $\lceil(R-2(R-48)_++1)/2\rceil$ values. It peaks at 25 when 48 gates remain, so five extra bits suffice throughout. Although the full endpoint distribution determines $G$, a single endpoint loses discrimination power. When one gate has been removed, for example, two feasible preparations have total variation distance about $0.01516$ in the full record and only $0.00005577$ at the endpoint. [Dimension and minimal additional records for all inventories](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282237203) · [Preparations attaining the total variation bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282134274)
 
 ## 3.4.1.1.7.4 Which Hopf direction best separates the paths at instruction boundaries? {#clock-ou-native-padding-hopf-ticks}
 
