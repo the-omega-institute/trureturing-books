@@ -56,6 +56,16 @@ On integration by parts the jumps of the window slope at $-d,0,d$ are $1,-2\cosh
 
 Suppose each real sample has absolute error at most $\delta$, with calibrated gain, $Z$, and background integral. The statistic's error is bounded by $(2Z/\eta)[1+\cosh(\eta d)]\delta$. The error intervals for an empty window and a centered single atom are strictly separated when $\delta<\Lambda(m)\tanh(\eta d/2)/(4Z\sqrt m)$. This is the threshold for this statistic when the three errors may independently take either sign. A finite experiment also requires realizing the prescribed lags for the three samples.
 
+`ARGUED` Could a continuous scan of the entire window tolerate more noise? Translate the suspected position $\log m$ to $0$ and scan $[-a,b]$ with $a,b>0$. Assume the analytic background on the window is known and treat the two homogeneous coefficients left by data outside the window as free. Compare an empty window with a single known slope jump $J=(\eta/Z)\Lambda(m)/\sqrt m>0$ at $0$. The smallest uniform distance between the two classes of local curves is
+
+$$
+E=\frac{J}{\eta\bigl[\coth(\eta a/2)+\coth(\eta b/2)\bigr]} .
+$$
+
+To construct an extremal difference $f$, assign the values $E,-E,E$ at $-a,0,b$ and solve $f''=\eta^2 f$ on each side. In the outward coordinate $x$ on a side of length $\ell$, the solution is $E\sinh(\eta(x-\ell/2))/\sinh(\eta\ell/2)$. It is monotone and stays within absolute value $E$. Its two pieces give exactly the prescribed derivative jump $J$ at the center. Subtracting this extremizer from any other difference with the same jump gives a homogeneous solution across the center. Reducing the absolute error below $E$ at all three sample positions would force two sign changes in this solution, whereas a nonzero $\alpha e^{\eta x}+\beta e^{-\eta x}$ has at most one zero. The three readings therefore already attain the lower bound for uniform distance.
+
+With independently bounded absolute error $\delta$ per reading, guaranteed discrimination holds precisely for $\delta<E/2$. At equality the midpoint of the two extremal curves is consistent with both models throughout the window. For fixed total width, strict convexity of $\coth$ on the positive half-line gives the greatest noise tolerance at $a=b$. For $a=b=d$ the threshold is $J\tanh(\eta d/2)/(4\eta)$, agreeing with the three-point statistic above. This observation model calibrates the local background. Additional global spectral information can constrain the two free coefficients.
+
 `MODEL` A finite example fixes the parameters of the prime-power scan. Take one lap, $q_+$, $n=k$, and unit gain. Set the budget so that $\cos a\cos b=9/25$. The rectangle can vary continuously from a vanishing edge to $a=b=2\arctan(1/2)$. The accessible lag includes all positive values up to $2a\sin a=(16/5)\arctan(1/2)>1.48$. At spectral width $\eta=1/2$, classical RH gives
 
 $$
@@ -137,6 +147,18 @@ The calibration coordinates determine how this mass estimator amplifies moment e
 `MODEL` For the normalized full Poisson spectra under classical RH, the explicit formula above supplies the same prime-power masses $\Lambda(n)/\sqrt n$ at both bandwidths. Take $s_2=\log127$, $s_3=\log128$, $d=\log(128/127)$ and $\eta d=\log2$. After exponentiation, the scan endpoints lie in $(125,126)$ and $(130,131)$, respectively. Of the intervening integers, only $127$ and $128=2^7$ are prime powers. Their masses $a=\log127/\sqrt{127}$ and $b=\log2/\sqrt{128}$ lie at the central endpoints. Only the two cross terms contribute to $D$, giving $2ab\,h(\log2)=7ab/4$. The first three terms of $\log2=2\sum_{n\ge0}3^{-2n-1}/(2n+1)$ and a geometric tail bound give $0.693<\log2<0.694$. With $1/128<d<1/127$ and $\log127=7\log2-d$, this gives $0.0458<D<0.0465$ and $a+b<1/2$.
 
 For effective gains $3/2$ and $7/5$, allow absolute errors of at most $10^{-12}$ in each raw reading. Each contrast error is at most $E=(25/4)10^{-12}$ because $c_k\le17/4$. On this scan $B'>\sinh(s/2)>5$. The outer hats are shifted by $3d$ and each has area at least $d^2$, so $J>15d^3$. The fitted gain therefore changes by at most $2E/J<2\cdot10^{-6}$ and stays above one. Each inner numerator is an interior contrast minus a convex combination of the outer contrasts, so its error is at most $2E$. Since $k/\sinh(kd)<128$, $e^{\pm kd}\le4$, $M(k)<2$ and $M(-k)<1/2$, each recovered moment changes by less than $2E\cdot128\cdot5+4\cdot10^{-6}<5\cdot10^{-6}$. Expanding both products gives $|\widehat D-D|<3\cdot10^{-5}$, so $0.0457<\widehat D<0.0466$. A physical implementation still has to prepare both spectra, reach the six lags, and verify the common source, empty outer hats, affine response and error budget.
+
+**Six-lag mass readout at zero width.** `ARGUED` Assume classical RH and let $S_j=\sum_\gamma|\gamma|^{-j}$ count both signs and multiplicity. Both $S_2$ and $S_4$ are finite. The normalized spectrum has $k/Z_k\to1/S_2$, so its zero-width law has probability weights $|\gamma|^{-2}/S_2$. The sum of absolute probability differences from this law at width $k$ is at most $2k^2S_4/S_2$, by $|\gamma|^{-2}-(k^2+\gamma^2)^{-1}\le k^2|\gamma|^{-4}$ and normalization. Thus $F_k$ converges uniformly, and the local explicit formula passes to zero width.
+
+On the same fixed six-lag grid, the zero-width contrast is $y_i=Y_{i-1}-2Y_i+Y_{i+1}$ and the hats are triangles $W_i(s)=(d-|s-s_i|)_+$. Keep the definitions of $I_i,J,\tau_i$. The two inner hats sum to $d$ on the central cell, where the outer hats vanish. Write $D_0=y_1-y_4$ and $A_0=y_2+y_3-(2-\tau_2-\tau_3)y_1-(\tau_2+\tau_3)y_4$. With positive zero-width detector gain $g_0$, the two statistics are $D_0=\lambda_0J$ and $A_0=\lambda_0dm$, where $\lambda_0=g_0/S_2$ and $m$ is the mass of the central source. Hence a single spectrum recovers $m=JA_0/(dD_0)$ from readings with unknown gain and offset.
+
+If each raw reading has absolute error at most $\varepsilon$, then $D_0,A_0$ change by at most $8\varepsilon,12\varepsilon$, respectively. For $8\varepsilon<\lambda_0J$, the mass error is at most
+
+$$
+\frac{(12J/d+8m)\varepsilon}{\lambda_0J-8\varepsilon}.
+$$
+
+If the instrument provides positive widths, averaging the two centered moments at small $k$ incurs relative mass bias at most $\cosh(kd/2)-1$. On a fixed grid with the effective gain bounded below, the six-lag calibration keeps a bounded error coefficient as $k\to0$. Taking $k=O(\sqrt\varepsilon)$ thus keeps the mass error at $O(\varepsilon)$. [Zero-width proof and error replay](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7286378072)
 
 ## 3.4.1.1.7.3 When is a spectral ordinate drawn again? {#clock-ou-native-rectangle-spectral-memory}
 

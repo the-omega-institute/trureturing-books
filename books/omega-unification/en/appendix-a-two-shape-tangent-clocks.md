@@ -1,0 +1,98 @@
+# Tangent-plane clocks from two right triangles
+
+In a Euclidean tangent plane, measure the displacements along two perpendicular legs and add their readings. Compare the sum with the reading of the direct displacement. The tests require equality as the two legs rotate together or change scale together. [The two-shape experiment in Chapter 3](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-two-shape-clock-readings)
+
+## Angular readings of a homogeneous clock {#ou-clock-homogeneous-shapes}
+
+`ARGUED` If only a few right-triangle shapes can be prepared, which ones identify this clock? Work first in a single tangent plane. Assume a positive continuous reading away from the origin, homogeneous of unknown degree $p$, and allow every orientation. In polar coordinates write $T(r,\theta)=r^p h(\theta)$. Equal clock readings for the direct displacement and two orthogonal legs of equal length give
+
+$$
+2^{p/2}h(\theta+\pi/4)=h(\theta)+h(\theta+\pi/2).
+$$
+
+Integration over a full turn forces $p=2$ since the angular mean is positive. Along eight directions separated by $\pi/4$ the successive differences of $h$ are then equal. Going around the circle forces that difference to vanish. The equal-leg test therefore allows precisely the positive $\pi/4$-periodic angular functions, including $h=1+\epsilon\cos(8\theta)$ for $0<\epsilon<1$.
+
+Add one right-triangle shape with first and second leg lengths in the ratio $2:1$. The equal-leg test has already made $h$ equal on the two leg directions. The new comparison gives $h(\theta+\delta)=h(\theta)$ with $\delta=\arctan(1/2)$. If $\delta/\pi$ were rational, $e^{2i\delta}$ would be a root of unity and $2\cos(2\delta)=6/5$ would be a rational algebraic integer, a contradiction. Integer iterates of this rotation are therefore dense. Continuity makes $h$ constant. Under these assumptions two shapes tested in all orientations determine the quadratic clock up to one positive scale. Homogeneity needs independent calibration. For instance, $T(r)=r^2[1+\epsilon\cos(2\pi\log r/\log\sqrt2)]$, extended by zero at the origin, passes every equal-leg test at every scale.
+
+## Testing both mirror orientations on a disk {#ou-clock-local-mirrors}
+
+`ARGUED` Measuring both mirror orientations lets the readings determine homogeneity as well. Let $F(r,\theta)$ be a continuous nonnegative displacement reading on a disk in the tangent plane, with $F(0)=0$. In every direction and at every scale at which all three displacements stay in the disk, require equal direct and accumulated readings for the isosceles right triangle and both mirrored $2:1$ right triangles. Put $f(r,\theta)=F(r,\theta)/r^2$. The equal-leg comparison gives
+
+$$
+f(r,\theta)=\bigl[f(r/\sqrt2,\theta-\pi/4)+f(r/\sqrt2,\theta+\pi/4)\bigr]/2.
+$$
+
+Collect eight directions spaced by $\pi/4$ in a vector. The operator $P$ averaging the two neighbors in this formula preserves their sum. After $m$ inward iterations that sum still equals its initial value. Nonnegativity thus bounds all eight entries uniformly at every smaller radius in this sequence. On discrete Fourier mode $\ell$ the eigenvalue of $P$ is $\cos(\ell\pi/4)$. Applying $P^m$ to the innermost vector recovers the initial readings. As $m\to\infty$ only constant and alternating modes can survive. Hence $f(r,\theta+\pi/2)=f(r,\theta)$, and applying the equal-leg scaling twice gives $f(2r,\theta)=f(r,\theta)$.
+
+For the two mirror orientations take $\delta=\arctan(1/2)$. The normalized readings on the two legs now agree, giving $f(\sqrt5r,\theta\pm\delta)=f(r,\theta)$. Thus the angular reading at each radius has period $2\delta$. The preceding irrational-angle calculation and continuity give isotropy. The radial function now has multiplicative periods $\sqrt2,\sqrt5$. Their logarithms have irrational ratio since otherwise positive integer powers of $2$ and $5$ would agree. Local data suffice. In logarithmic radius first extend the function from the half-line to the whole line by its period $\log\sqrt2$. Translating any pair of arguments back into the original half-line shows that $\log\sqrt5$ remains a period. Dense periods force constancy, so $F(r,\theta)=cr^2$ on the disk, with $c\ge0$. The experiment requires access to arbitrarily small scales. Signed directed readings can retain a linear term, since every real linear functional satisfies all these composition relations exactly.
+
+## Resolving anisotropy at finite precision {#ou-clock-precision-harmonics}
+
+`ARGUED` How sensitive is exact two-shape uniqueness to timing error? Fix $0<\varepsilon<1$, take a positive integer $k$, and set
+
+$$
+F_k(r,\theta)=r^2[1+\varepsilon\cos(8k\theta)].
+$$
+
+Every clock passes the equal-leg test exactly at every radius and orientation. For the $2:1$ test and its mirror, divide the composition residual by the squared direct displacement $5r^2$. Its maximum absolute value over all orientations is $2\varepsilon|\sin(4k\delta)|$ in both cases, with $\delta=\arctan(1/2)$. Yet on the unit circle the maximum deviation from the best constant is exactly $\varepsilon$. For any integer $Q\ge1$, place the fractional parts of the multiples of $4\delta/\pi$ by $0,1,\ldots,Q$ into $Q$ equal bins. Two share a bin, giving $1\le k\le Q$ for which the normalized residual is at most $2\pi\varepsilon/Q$. Even testing all orientations, small residuals for these two shapes alone give no small uniform bound on clock anisotropy.
+
+An independently calibrated angular bandwidth gives a quantitative bound. Suppose the angular profile $h$ of the normalized reading passes the equal-leg test exactly and contains only modes $e^{i8k\theta}$, $|k|\le b$, for an integer $b\ge1$. Use the normalized root mean square norm on the circle and suppose the $2:1$ residual satisfies $\|h(\cdot+\delta)-h\|_2\le\eta$. Parseval's identity gives
+
+$$
+\|h-\bar h\|_2\le\frac{\eta}{\min_{1\le k\le b}2|\sin(4k\delta)|}.
+$$
+
+The denominator is positive at each known finite bandwidth. A single weakest harmonic attains the bound.
+
+`ARGUED` Once equal-leg symmetry and an angular bandwidth $b$ have been calibrated independently, how many signed $2:1$ residual readings suffice to test isotropy? Write $x=8\theta$ and express $h(\theta+\delta)-h(\theta)$ as $R(x)$. This is a real trigonometric polynomial of degree at most $b$ with zero constant term. Its values on the nodes $x_j=2\pi j/(2b+1)$ sum to zero. Measure any $2b$ of these signed values. The remaining value is the negative of their sum. Discrete Fourier inversion recovers all of $R$, and the preceding translation operator then recovers $h-\bar h$. Fewer than $2b$ predetermined scalar comparisons cannot test all such clocks. The residual space has real dimension $2b$, and each reading supplies one linear equation. Translation minus the identity is invertible on these modes, and an additive constant makes the corresponding angular clock positive.
+
+If each of the $2b$ measured residuals has absolute value at most $\eta$, the normalized root mean square residual around the entire circle satisfies $\|R\|_2\le\sqrt{2b}\,\eta$. The discrete mean of $|R|^2$ on these nodes equals its circle mean exactly. The omitted residual is at most $2b\eta$ in magnitude, giving the bound. Prescribe $\eta$ at every measured point and $-2b\eta$ at the omitted one. The unique trigonometric interpolant attains the bound. This count is for signed readings and assumes a rotatable preparation frame and a calibrated angular bandwidth.
+
+`ARGUED` Some instruments can calibrate a maximum rate $L$ of change of their angular reading. Retain equal-leg symmetry and degree-two homogeneity, so $h$ is an $L$-Lipschitz function on an angle circle of circumference $P=\pi/4$. Put $\delta=\arctan(1/2)$ and make $N\ge1$ successive $2:1$ comparisons starting at $j\delta$, where $0\le j<N$. If each residual vanishes, all $N+1$ nodes modulo $P$ share a reading. Put the nodes in circular order and let $g_1,g_2$ be the two largest gaps. Over all positive readings consistent with these data, the worst error from the best constant is exactly
+
+$$
+\sup_h\inf_c\|h-c\|_\infty=\frac L4(g_1+g_2).
+$$
+
+Identify all nodes to a single point. Each gap becomes a circle with its endpoints joined. For points on different circles, their readings differ by at most $L$ times the sum of their shorter arc lengths to the common point. On one circle the difference is at most $L$ times half its circumference. Put a positive triangular profile of slope magnitude $L$ in the largest gap, a negative one in the second largest, and a constant elsewhere. Shifting all readings up to make them positive attains the full oscillation. The best constant lies midway between the extrema. For example, at $N=16$ the worst best-constant error is about $0.03299L$.
+
+If the absolute residual of each comparison is at most $\eta$, the sharp bound still has a geometric description. Give each circular arc cost $L$ times its length and join each compared pair of nodes by a bidirectional edge of cost $\eta$. Write $d$ for shortest-path distance with these costs. Every admissible reading satisfies $|h(u)-h(v)|\le d(u,v)$. Conversely, choose an endpoint $u_*$ of a diameter. The function $h(v)=C+d(u_*,v)$ satisfies every rate and comparison constraint and is positive for $C>0$. Hence half the diameter in this distance is the worst error from the best constant. This conclusion requires an independent calibration of $L$.
+
+## Classifying signed readings {#ou-clock-signed-shapes}
+
+`ARGUED` A directed projection such as $F(x,y)=x$ is exactly additive for both right triangles and their mirror orientations. Fix any $R>0$ and let $F$ be real and continuous on the punctured disk $0<r<R$. Impose the composition tests for the isosceles triangle and both mirrored $2:1$ triangles in every orientation and at every scale for which all three displacements lie in the disk. The possible readings are exactly
+
+$$
+F(x,y)=c(x^2+y^2)+u x+v y,\qquad c,u,v\in\mathbb R.
+$$
+
+To see which directional components survive, take the angular Fourier coefficient $A_m(r)=(2\pi)^{-1}\int_0^{2\pi}F(r,\theta)e^{-im\theta}\,d\theta$ for each integer $m$. The equal-leg comparison gives $A_m(\sqrt2 r)=2\cos(m\pi/4)A_m(r)$. Applying it twice gives $A_m(2r)=d_m A_m(r)$ with $d_m=4\cos^2(m\pi/4)$. Place the leg of length $2r$ along $\theta$ and the leg of length $r$ along $\theta\pm\pi/2$ in the two mirror orientations. The Fourier coefficients of the two composition identities satisfy
+
+$$
+e^{\pm im\delta} A_m(\sqrt5 r)
+=(d_m+e^{\pm im\pi/2})A_m(r),\qquad \delta=\arctan(1/2).
+$$
+
+For even $m$ the factor in parentheses has the same value for both signs, either $5$ or $-1$. A nonzero coefficient requires $e^{2im\delta}=1$. Since $\delta/\pi$ is irrational, $m=0$. For odd $m$ one has $d_m=2$. Write $s=\sin(m\pi/2)=\pm1$. The ratio of the two factors is $(2+is)/(2-is)=e^{2is\delta}$. A nonzero coefficient therefore requires $(m-s)\delta$ to be an integer multiple of $\pi$, forcing $m=s=\pm1$. For any target radius $0<\rho<R$, apply the comparison at $r=\rho/\sqrt5$ to eliminate all other modes at $\rho$.
+
+For $m=0$ the normalized coefficient $A_0(r)/r^2$ is invariant under scaling by $\sqrt2$ and $\sqrt5$. For $m=\pm1$ the two equations multiply the coefficient by $\sqrt2$ and $\sqrt5$, respectively, so $A_{\pm1}(r)/r$ is invariant under both scalings. The two logarithmic periods have irrational ratio. The extension in logarithmic radius above makes each normalized coefficient constant. A continuous function on each circle is determined by its Fourier coefficients. Combining the two conjugate first harmonics gives the real linear term $ux+vy$. Conversely, a linear functional adds for all displacements, and squared length adds for orthogonal displacements, so every reading in the formula passes the tests.
+
+Each solution extends continuously to zero at the origin. Taking half the difference $[F(x,y)-F(-x,-y)]/2$ extracts $ux+vy$. If all readings in a punctured neighborhood of the origin are nonnegative, a nonzero linear term would dominate the squared length for small displacements in the opposite direction. Thus $u=v=0$ and $c\ge0$.
+
+## How do native words prepare the two shapes? {#ou-two-shape-native-preparation}
+
+`CERT` Start from a rational homogeneous spinor $q=(1,t,\sigma s,\sigma ts)$, normalize for observation, and choose $\sigma=\pm1$. Apply the $i$ and $j$ half-turns in order using conjugating gate words $(1,33)$ and $(1,65)$. The $k$ half-turn word $(1,14)$ gives the direct endpoint. Prescribe a short round great-circle arc between consecutive half-turn endpoints. The normalized endpoint inner products of the three arcs are
+
+$$
+A=\frac{1-s^2}{1+s^2},\qquad B=\frac{1-t^2}{1+t^2},\qquad C=AB .
+$$
+
+Thus the middle spherical angle is exactly right, with leg lengths $2\arctan s$ and $2\arctan t$. Take rational $0<t<1/4$. Choosing $s=t$ gives equal legs, while $s=2t/(1-t^2)$ gives the exact angular length ratio $2:1$ since $\arctan s=2\arctan t$. Sending $t$ to zero produces arbitrarily small native preparations of both shapes near the identity spinor. Flipping $\sigma$ reflects the $j,k$ coordinates and reverses the relative orientation of the two legs in the limiting tangent plane. This family alone supplies one set of directions in a calibrated plane. Applying the preceding classification to a direction-sensitive clock further requires rotating the preparation frame relative to the clock and comparing across all orientations. The observed duration here belongs to a prescribed arc between endpoints. Individual instruction durations are a separate observable. [Native half-turn calculation](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner).
+
+## Which plane sections determine a clock in three dimensions? {#ou-two-shape-meridian-clock}
+
+`ARGUED` Fix an axis $e$ in a small ball of the three-dimensional tangent space. Suppose that every plane through this axis passes the exact two-shape composition test with both mirrors. The continuous nonnegative reading on each section must be $c_P|v|^2$. All sections contain a common segment of the axis. At any allowed $r>0$, the reading $F(re)/r^2$ gives the common value of all $c_P$. These meridian sections therefore force one quadratic clock throughout the ball. This experiment requires rotations of the tested shapes within each probe plane.
+
+For signed readings, meridian testing leaves additional freedom. Use Cartesian coordinates with common axis $z$. Put $F(x,y,z)=x^3/(x^2+y^2)$ where $x^2+y^2>0$, and set it to zero on the axis. This continuous function is linear on each meridian plane because at azimuth $\phi$ it equals the signed transverse coordinate times $\cos^3\phi$. On the equatorial plane the composition residual for displacements $2e_x,e_y$ is $-2/5$ and remains nonzero when both legs are scaled down together. If the full equatorial plane also passes the test, the common quadratic coefficient and the axial linear term on each meridian are fixed along the axis. The equatorial readings fix the remaining transverse linear term. Thus the complete signed reading has the form $c|v|^2+\ell(v)$ with $\ell$ a real linear functional in three dimensions.
+
+Suppose only $M\ge1$ equally spaced meridian planes can be measured. At a fixed radius assume the normalized reading $H(u)=F(ru)/r^2$ has Lipschitz constant at most $L$ in unit-sphere distance and equals $c$ on these planes. Every direction lies within spherical distance $\pi/(2M)$ of the closest measured great circle, with equality halfway between two planes on the equator. Hence $\|H-c\|_\infty\le L\pi/(2M)$. Taking $H(u)=c+L\,\mathrm{dist}(u,S)$ for the union $S$ of the measured great circles attains the bound.

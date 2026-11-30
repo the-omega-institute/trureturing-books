@@ -135,6 +135,51 @@ In the Hopf chart of §38.18, $k(z)=2/(1+|z|^2)^2$. A compatible clock is $w_*(z
 
 For the radial solution $w_*$, compare an outer semicircle of radius $R$ centered at the origin with the inner pair. Fix $0<p<1$ and set $r=pR,s=(1-p)R$. The arclength integral of $|z|^2$ is $\pi R^3$ on the outer arc and $\pi R(r^2+s^2)$ on the inner pair. Integrating $w_*=1-|z|^2/2+O(|z|^4)$ gives outer time minus inner time equal to $-\pi p(1-p)R^3+O(R^5)$. This timing reading distinguishes the radial common metric from constant planar speed.
 
+`ARGUED` Multiplying the local clock density by the exponential of a harmonic function preserves the curvature flux density $-\Delta\log w$. Can timing determine the phase gain without knowing this factor? Suppose $w>0$ is $C^3$ on a neighborhood of the closed disk $|z|\le\rho$ and satisfies $-\Delta\log w=2g/(1+|z|^2)^2$. At each boundary center $x$ take the outward unit normal $n$. Time the outward and inward semicircles of radius $r$ with the same scalar clock $w\,ds$, obtaining $T^+,T^-$. Both diameters run parallel to the boundary tangent there. Set
+
+$$
+G_r(x)=\frac{\pi(T^--T^+)}{2r(T^-+T^+)},\qquad
+\lim_{r\downarrow0}\frac{1}{2\pi\rho}\int_{|x|=\rho}G_r(x)\,ds
+=\frac{g\rho}{1+\rho^2}.
+$$
+
+Expand the density at paired points. Even powers cancel in the numerator, giving $(T^--T^+)/(4r^2)=-\partial_n w+O(r^2)$. The sum satisfies $(T^-+T^+)/(2\pi r)=w+O(r^2)$. Compactness and a positive lower bound make $G_r=-\partial_n\log w+O(r^2)$ uniform on the boundary. By the divergence theorem the integral of this limiting outward-normal reading is the phase curvature flux through the disk. Integrating the specified radial curvature density gives the displayed identity. A harmonic factor leaves this mean unchanged. For $g>0$ at least one boundary point $x$ therefore satisfies $\lim_{r\downarrow0}G_r(x)>0$. The unnormalized time difference itself tends to zero as $O(r^2)$. Whether a single physical clock obeys both the curvature equation and this arc-length timing rule requires experimental calibration.
+
+`ARGUED` The complete circle of mirrored readings also determines the harmonic part of the clock in the disk. Put $G(\theta)=\lim_{r\downarrow0}G_r(\rho e^{i\theta})$ and write $\langle f\rangle$ for uniform angular average in $\theta$. Measure the absolute clock density $w(0)$ at the center. The boundary mean gives $g=(1+\rho^2)\langle G\rangle/\rho$. At radius $0<s<\rho$ and azimuth $\phi$,
+
+$$
+\log\frac{w(se^{i\phi})}{w(0)}
+=-\frac g2\log(1+s^2)-2\rho\sum_{m\ge1}
+\frac{(s/\rho)^m}{m}\,\langle G(\theta)\cos m(\theta-\phi)\rangle .
+$$
+
+The function $\log w+(g/2)\log(1+|z|^2)$ is harmonic. Its outward normal derivative on the boundary is $\langle G\rangle-G$. In the angular Fourier expansion, multiplying each nonconstant mode $m$ of this derivative by $(\rho/m)(s/\rho)^m$ gives the corresponding mode of the interior harmonic function. The center reading supplies the constant term.
+
+Suppose the normalized root mean square error in $G$ is at most $\epsilon$ and the center calibration is exact. The largest pointwise error in the displayed log ratio is then $\epsilon$ times
+
+$$
+\sqrt{\left[\frac{1+\rho^2}{2\rho}\log(1+s^2)\right]^2+
+2\rho^2\sum_{m\ge1}\frac{(s/\rho)^{2m}}{m^2}}.
+$$
+
+This is the norm of the linear functional taking boundary data to that point, by orthogonality of the constant and cosine modes. An error proportional to its integral kernel attains the bound. When only boundary differences are measured, an independent absolute reading supplies the overall timing scale.
+
+What can one boundary circle determine when the curvature profile is unknown? Choose a smooth $\psi$ supported in a small patch in the interior, away from the center. Changing the density from $w$ to $we^\psi$ preserves the center calibration, an entire boundary collar and all sufficiently small mirrored semicircle readings there. The curvature flux density of the common metric changes from $k$ to $k-\Delta\psi$. If the original $k$ has a strictly positive lower bound on the patch, a small perturbation also preserves positivity.
+
+`ARGUED` The same instrument can scan a family of concentric circles. Let $G(s,\theta)$ be the limiting normalized reading of a radially outward and inward pair of semicircles centered at $se^{i\theta}$ as their radius tends to zero. For every smooth positive scalar clock density, integrating $G=-\partial_s\log w$ along one ray gives
+
+$$
+\log\frac{w(re^{i\theta})}{w(0)}=-\int_0^rG(s,\theta)\,ds .
+$$
+
+If every reading has error at most $\epsilon$, the error in the log ratio at this point is at most $r\epsilon$. This bound is attained along the positive real axis by adding $\epsilon x$ to $\log w$. If transport additionally obeys the common metric law $k=-\Delta\log w$, the angular average of its curvature flux density at radius $r>0$ is
+
+$$
+\langle k(r,\cdot)\rangle=\frac1r\frac{d}{dr}\bigl(r\langle G(r,\cdot)\rangle\bigr).
+$$
+
+This follows by applying the divergence theorem and differentiating the disk flux with respect to its radius. Recovery of curvature is more sensitive to measurement error. Add the smooth radial perturbation $u_N(r)=\epsilon(1-\cos(Nr))/N$ to the log density, with $N$ a positive integer. Every limiting mirror reading changes by at most $\epsilon$, while the curvature flux density at the center changes by $-2\epsilon N$. Inferring precise local phase curvature from clock measurements therefore requires additional spatial resolution or regularity information.
+
 `ARGUED` Four orientations can test the common metric even when the clock's harmonic factor is unknown. Fix $0<p<1$ and replay the experiment in four successive quarter-turn orientations about one center. Let $\overline D_R$ be the mean of the four outer-minus-inner durations. For a four-times continuously differentiable clock density $w$,
 
 $$
