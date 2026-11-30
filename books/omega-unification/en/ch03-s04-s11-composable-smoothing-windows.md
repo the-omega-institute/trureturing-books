@@ -589,4 +589,20 @@ Indeed the dimensionless leg durations have fixed sum $w$, and their product is 
 
 `ARGUED` If the physical clock times each short arc by its length at constant speed, take speed $v>0$ in the same equal-leg right triangle. Each leg lasts $a/v$. The same three-time experiment then has excess $(\lambda a/v)^2e^{-2\lambda a/v}/3=\lambda^2d^2/(6v^2)+O(d^3)$, since $a/d\to1/\sqrt2$ and $a=d/\sqrt2+O(d^3)$. The two-leg duration divided by the direct duration tends to $\sqrt2$. Thus when angles are calibrated independently and the physical jump rate is fixed, quadratic or quartic decay of the measured three-time excess tests the proposed timing law for these orthogonal arcs.
 
+`ARGUED` The cost of detecting the three-time excess on a small arc depends on how much of each label can be read. First suppose an independent record resolves the three actual labels without error. For the two clocks in the equal-leg experiment, put $u=v=m$, $\alpha=m^2e^{-2m}/3$ and $d_0=1-e^{-m}$. Write $P$ for the independent mark clock's triple distribution and $Q$ for the block clock's. For each ordered triple $x,y,z\in\mathbb Z/3$,
+
+$$
+Q(x,y,z)-P(x,y,z)=\frac{\alpha}{27}\big(3\mathbf1_{x+y+z=0}-1\big).
+$$
+
+The only differing component has one jump per leg and the first site at a block boundary. Its weight is $\alpha$. Within that component the block clock is uniform on the nine triples of sum zero, while the independent clock is uniform on all $27$. In particular, three distinct labels always sum to zero. This event has probability $2d_0^2/9$ under the independent clock and $2d_0^2/9+4\alpha/9$ under the block clock. Threshold its observed frequency midway between these predictions. The single-record indicator variance is itself $O(m^2)$, so $O(m^{-2})$ independent records suffice for any fixed positive error tolerance.
+
+This order is necessary even with the full label triple. The independent clock has kernel $K=(1-d_0)I+d_0\Pi$, giving $P(x,y,z)=K_{xy}K_{yz}/3$. In the $12$ cells with $x\ne y,\ y\ne z$, this probability is $d_0^2/27$. Of these, $6$ have all labels distinct and the other $6$ return to the starting label. Together they contribute $30\alpha^2/(27d_0^2)$ to $\chi^2(Q\Vert P)=\sum(Q-P)^2/P$. The remaining cells have probability at least a constant times $m$ for sufficiently small $m$ and contribute only $O(m^3)$. Hence
+
+$$
+\chi^2(Q\Vert P)\sim 10m^2/81 .
+$$
+
+For $n$ independent records total variation is at most $\tfrac12\sqrt{(1+\chi^2(Q\Vert P))^n-1}$. Keeping both testing errors at most $1/4$ requires $n=\Omega(m^{-2})$. At fixed jump rate with ideal label readings, the required record count as a function of direct angle $d$ is therefore $\Theta(d^{-4})$ for the logarithmic clock and $\Theta(d^{-2})$ for the constant-speed clock. Attaining these costs from noisy phase readings depends on their record distributions.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
