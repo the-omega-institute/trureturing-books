@@ -20,6 +20,7 @@
     - [3.4.1.1.9 Zero-Spectrum Readouts and Prime Smoothing](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
     - [3.4.1.1.10 Spinor Clocks and Native Gate Readouts](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
     - [3.4.1.1.11 Composable Smoothing Windows](ch03-s04-s11-composable-smoothing-windows.md)
+    - [Frequencies of Individual 64-Gate Words](ch03-s04-s16-individual-gate-word-frequencies.md)
 
 # Volume II Question 1: Gauge Crossing, Kinetic Traces, and Higgs Portals
 
