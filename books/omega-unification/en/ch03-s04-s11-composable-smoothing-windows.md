@@ -395,4 +395,18 @@ Four inputs are also the minimum for identifying $p$ from the separate single-bi
 
 Set $H=\sum_k w_k z_kz_k^{\mathsf T}$, viewing spinors as real four-dimensional columns. The conditions on the weights are equivalent to $H=I/4$. Indeed $\operatorname{tr}H=1$, and the vanishing means of the three rotation diagonals give equal coordinate-square means of $1/4$. Sums and differences of the paired off-diagonal entries give zero means for all six spinor-coordinate cross products. The rank of $H$ thus requires at least four inputs even for signed weights. With exactly four inputs the column matrix $Z$ is invertible, and $Z\operatorname{diag}(w)Z^{\mathsf T}=I/4$ forces each weight to be positive. Scaling each column by $2\sqrt{w_k}$ yields an orthogonal matrix. The unit inputs were therefore mutually orthogonal with weights $1/4$. This result assumes one binary measurement per trial and a common gate law across the settings.
 
+`ARGUED` The three-instruction experiment's observer dependence persists for long words. Draw $n$ independent uniform native bilateral instructions and condition on the forward action being the identity on every input. As $n\to\infty$, the conditional probabilities of a global return, a signed endpoint return on input $1$, and a return of its Hopf direction under reversal tend, respectively, to
+
+$$
+1/32,\qquad 1/8,\qquad 1/2 .
+$$
+
+In each nonempty selection the scalar displacements from independent fair signs on the left trigrams still have exact characteristic function $\cos^n(\xi\pi/3)$.
+
+It suffices to track two spinors on one side. At step $n$ write $F_n=u_n\cdots u_1$ for the forward product and $R_n=u_1\cdots u_n$ for the reverse product. The pair $(F_n,R_n^{-1})$ is updated by left multiplication by $(u,u^{-1})$. Let $H$ be the Hurwitz unit group and $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$. In the abelian quotient $H/Q_8$ the two coordinates lie in inverse cosets, confining the states to a subgroup of at most $24\cdot8=192$ pairs.
+
+`CERT` Start at the identity pair. At each step extend each state by the eight possible updates and add their path counts. The $8^4$ paths of exactly four steps reach all $192$ pairs, with at least $15$ paths to each. The four-step law consequently contains the uniform subgroup law with weight $192\cdot15/8^4=45/64$. Further left multiplication preserves the uniform law, so the total variation distance to it after $n$ steps is at most $(19/64)^{\lfloor n/4\rfloor}$.
+
+In the limit the one-sided forward product is uniform on $H$. Conditional on either specified central sign for this product, the reverse product is uniform on $Q_8$. Independence of the two sides makes the forward global return probability tend to $2/24^2=1/288$, so conditioning on this event preserves convergence. The two reverse factors are then independent uniform elements of $Q_8$. They equal the same central sign with probability $2/8^2$, and they coincide with probability $1/8$. Their quotient is uniform on $Q_8$, four elements of which fix direction $i$. These facts give the three limits above.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
