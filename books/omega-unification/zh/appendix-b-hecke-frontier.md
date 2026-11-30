@@ -50,6 +50,12 @@ $$
 
 按 $H$ 的不可约型分解 $X_1=\bigoplus_\sigma V_\sigma\otimes M_\sigma$，Schur 引理给出 $G_1=\bigoplus_\sigma I_{V_\sigma}\otimes B_\sigma$，其中 $B_\sigma>0$。不同型之间的混合项为零，同一型内，只有 $B_\sigma$ 非标量才可能在源端正交的两支之间出现非零混合项。该型重数为一时，这些混合项全为零。整块只有一个型时，$v_1=0$ 正好检验 $B_\sigma$ 是否为标量。若有多个型，其中两个型上的标量不同就能使 $v_1>0$。标签刚性限定每个所选处至多出现一个本原标签，重数仍须另求。[辅助侧标签刚性](lean:D5/S3/Zeros/GRH/New/Trace/LabelRigidity.Data.hasRigidLabels_spaceW)
 
+**归一化 Gram 谱能否下沉到一个指定的好型？** 固定好标签组 $c$，令 $E_c$ 为它的中心投影。每个局部标签的 Green 特征标不可约，故 $E_c$ 在所选等级群上截出一个不可约型的全部副本。等级外元素 $e,p$ 都与 $E_c$ 对易。正交投影 $Q=eE_c$ 在两侧各截取本征系 $\xi$ 和好型 $c$ 的共同窗口。以下把好形式迹公式中的支撑论证用于这个窗口。[Green 不可约性](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/Lib/LocalGL/Shintani/LabelCharacters.lean#L475-L481)
+
+固定 $c$ 的一个本原坐标 $w$。两侧 $\xi$ 块在 $w$ 处各至多出现一个本原标签。用在两侧都未出现的本原标签替换 $c_w$，并使新旧局部投影在可约特征多项式上的系数相同。新标签组 $c'$ 的投影在两侧的 $e$ 块上都为零。对 $h=e$ 或 $h=(epe)^n$（$n\ge1$），$hE_c$ 的迹等于 $h(E_c-E_{c'})$ 的迹，因为 $h=he$。差的非零系数只出现在 $w$ 处有不可约剩余特征多项式的代表上。等级外 Hecke 代表在 $w$ 处平凡，主等级余类又固定该剩余矩阵。首一多项式的不可约约化于是满足原迹比较对整个余类的支撑条件。逐项比较，得到两侧 $hE_c$ 的迹相等。[替换标签及迹比较](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/New/Trace/GoodFormTransfer.lean#L65-L103) · [局部替换](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/New/Trace/BadShare.lean#L67-L82)
+
+取 $h=e$ 给出两侧相同的窗口维数，除以共同的型维数即得相同重数。对 $n\ge1$，$(epe)^nE_c$ 的迹就是 $(Qp|_{\operatorname{im}Q})^n$ 的迹。在非零窗口，除以正的 Gram 迹可消去各自的 Rallis 标量，两侧归一化谱相同。在 $j=m$ 时，这比较 $Y_0$ 上第 $m-1$ 行和 $W_m$ 上用 $\theta^m$ 扭曲的辅助提升。对每个正重数好型分别应用，定端点上出现的 $(\xi,c)$ 在相配行侧以相同重数出现。要计算实际增益，仍须给出这两个对应窗口中某一窗的幂迹或提升读数。
+
 **怎样用有限个 Hecke 读数确认一个本征系？** 回到 $W_j$ 的整个好形式空间，先固定一组好标签 $c$，用中心投影 $E_c$ 选出它的等型空间 $\tau_c\otimes M_c$，并记 $\operatorname{tr}_c(X)=\operatorname{tr}(E_cX)/\dim\tau_c$。给有限个等级外球面算子 $T_x$ 指定本征值 $\alpha_x$。偏差的平方和 $B_F=\sum_x(T_x-\alpha_x I)^*(T_x-\alpha_x I)$ 是半正定算子。一个向量在它的核中，恰好表示它通过了每一项读数检验。因为伴随由共轭处给出，$B_F$ 仍由有限支撑的 Hecke 元素表示。
 
 取实多项式 $R$，使 $R(0)=1$。只须核对两个精确的迹
@@ -63,13 +69,28 @@ $$
 
 若第一式成立且 $\operatorname{tr}_c(P)>1$，还须证明其余算子在选中窗口内均为标量，或证明某一完整本征系的重数下界等于窗口重数。例如，取两个重数方向，已测的球面算子都为标量，而 Gram 为 $\operatorname{diag}(1,3)$。所测窗口的前两个 Gram 幂迹为 $4,10$。将一个未测算子及其共轭处的伴随均取为 $\operatorname{diag}(0,1)$ 会把窗口分成两个本征系，同一批读数却仍成立。要给出算术实例，须在明确的等级和好标签上核对上述两条迹恒等式，再用对应的提升核计算一个 Gram 迹。
 
+**定端点的恒等类中实际出现哪些等级型？** 固定一份可容许数据，在定端点 $W_m$ 取标准 Hermitian 格。设偶数 $N=N_1$，$r$ 为秩，$W$ 为无穷处的完整系数表示，$d>3$ 为与 $N$ 互素的奇素数，二次底域是 $\mathbb Q(\sqrt{-d})$。该 CM 域的单位根恰为 $\mu_N$。若还有阶含 $d$ 的单位根，连同原有的 $\zeta_N$ 就会生成阶 $Nd$ 的原始单位根。其次数超过 $[E:\mathbb Q]=2\varphi(N)$，而圆分域嵌入已把可能的阶限制在 $Nd$ 的因子。整数酉矩阵的每个非零元素在各复嵌入下的模都至多为一，范数又是非零整数，所以各模都等于一。每列因此只有一个单位根元素。最大整等级 $K_0$ 上恒等类的有理稳定子是 $S=\mu_N^r\rtimes S_r$。在主等级纤维 $S\backslash H$ 中，$H=K_0/K$ 对恒等点的稳定子是 $S$ 的忠实剩余像，因为所选处的剩余域阶 $q=g_i\equiv1\pmod N$。该轨道的系数表示由 $W|_S$ 诱导到所选等级群。[圆分域与所选等级](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/New/Data/Different.lean#L192-L195) · [类函数模型](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/Lib/Adelic/CuspForms/AlgebraicForms.lean#L103-L114)
+
+好标签 $c$ 至少在一个所选处具有秩 $r$ 的本原标签。Green 特征标在该处非零时，特征多项式是一个不可约多项式的幂；尺度条件保证 $q>r$，稳定子的每个置换循环因此给出一个可分因子 $X^\ell-z$，其中 $z\in\mu_N$。于是各循环长度相同并整除 $r$，而 $r$ 是三的幂。所选剩余域满足 $3N\mid q-1$。若 $\ell>1$，则 $z$ 是立方，所给因子可约。故稳定子特征标与系数特征标的内积只须对标量求和。系数表示在 $z I$ 的标量指数是各无穷处行权之和，模 $N$ 为同一常数。各所选嵌入中的 $z$ 之积为一，故 $W$ 的总标量作用平凡。[可容许数据](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/New/Data/AdmissibleData.lean#L39-L59) · [Green 支撑](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/Lib/LocalGL/Green/CuspidalSupport.lean#L37-L42) · [行权](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/New/Seesaw/IndexTypes.lean#L286-L299)
+
+若 $\tau_c$ 在对角 $\mu_N I$ 上的标量作用平凡，Frobenius 互反给出恒等轨道贡献的准确重数
+$$
+\operatorname{mult}_{\rm id}(\tau_c)
+=\frac{\dim W\,\dim\tau_c}{N^{r-1}r!}.
+$$
+其余标量特征标的和为零。可在 $g_0$ 上方各处选本原标签，使其在 $\zeta_N I$ 上取 $e^{2\pi i/N}$，在 $g_1$ 上方各处取其倒数。两个素数族处数相同，故总标量作用平凡。本原标签的选择用固定的 Green 忠实特征标。先规定模 $N$ 的单位幂，再利用中国剩余定理选取与 $q^r-1$ 互素的指数。把每个固定处的指定单位根取倒数，得到第二组正重数标签。由同时分解，每一种等级型至少出现于一个完整球面本征系。标签刚性排除同一个本征系同时含有这两组标签。给出某一个本征系的具体名称及增益，仍须计算对应的 Hecke 读数和提升迹。[Green 参数](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/Lib/LocalGL/Green/FrobeniusOrbits.lean#L37-L77) · [两族所选处](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/New/Data/ChosenPlaceLevels.lean#L31-L38) · [标签刚性](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/New/Trace/LabelRigidity.lean#L41-L52) · [同时分解](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/New/Selmer/FitTwists.lean#L174-L211)
+
 若 $s\ge2$，设 $0<\alpha\le\beta$ 是整块 Gram 的两端本征值。两侧的条件数 $\beta/\alpha$ 相同。把 Gram 压到任一源端正交归一对，得矩阵 $M$，其本征值满足 $\alpha\le\mu\le\nu\le\beta$。由 $M_{11}M_{22}\le(\mu+\nu)^2/4$ 以及 $h^2=1-\mu\nu/(M_{11}M_{22})$，得 $h\le(\nu-\mu)/(\nu+\mu)\le(\beta-\alpha)/(\beta+\alpha)$。取两端正交单位本征向量的归一化和与差便达等号。固定相位弦长 $\delta=|c_1-c_2|$，上文的参数在所有这些制备上的最大值遂为 $t_{\max}=\delta(\beta-\alpha)/(2\sqrt{\alpha\beta})$。若制备只许取某个至少二维的等型分量，公式用该分量自身的谱端点。
 
 一个有限矩阵算例可同时看清压缩与制备。在两份三维空间中取 $e=\operatorname{diag}(1,1,0)$，令 $p$ 的对角为 $(4,1,2)$，另有 $p_{13}=p_{31}=1$，其余项为零。$p$ 将第一坐标向量映到块外，$epe$ 在块内的矩阵为 $\operatorname{diag}(4,1)$。两侧分别乘 $2,3$，归一化谱均为 $\{1/5,4/5\}$，$v_i=9/25$。坐标轴这一对给出 $h=0$，改取它们的归一化和与差则有 $h=3/5$。给算例指定一对相反的单位相位，便有 $\delta=2$、$t_{\max}=3/2$，最大范数比为 $2$。
 
 算术上要检验整块的谱，须确定实际出现的 $\xi$，并算出行侧相应的幂迹。若将制备限制在某型，还须确定该型是否出现及其重数。对经典 RH 下指定的一对零点，给出零点到形式的等距制备后，可直接用这两支形式的 Gram 项求得实际增益。高度论证用到行体积，单侧 Landau 论证仍需素数余项上界及能显露目标极点的扭曲。[极点与符号条件](appendix-b.md#sec-ou-appb-twist-noncancellation)
 
-把读数移到极小圆弧体上，还须给出从提升态到弧状态的映射与实际使用的观测。若 $\pi$ 只记录端点或 Hopf 方向，经过输运 $U$ 的读数 $f(Ux)$ 恰在它沿 $\pi$ 的每条纤维恒定时才能由 $\pi(x)$ 决定。正交一次与两次可有相同端点，沿固定方向读取输运标架仍可把两路分开。若在提升端指定正交记忆投影 $P$，其归一化读数是 $z^*Kz/(z^*Gz)$，其中 $K_{ik}=\langle Le_i,PLe_k\rangle$。在 $C^*GC=G$ 时，对所有非零输入保持这一读数，当且仅当 $C^*KC=K$。[同一探针在两条正交路径上的读数](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
+在圆弧模型里，读数能否由端点决定，取决于怎样把提升态制备为弧状态、怎样观测。若 $\pi$ 只记录端点或 Hopf 方向，经过输运 $U$ 的读数 $f(Ux)$ 恰在它沿 $\pi$ 的每条纤维恒定时才能由 $\pi(x)$ 决定。正交一次与两次可有相同端点，沿固定方向读取输运标架仍可把两路分开。对提升端的正交记忆投影 $P$，归一化读数是 $z^*Kz/(z^*Gz)$，其中 $K_{ik}=\langle Le_i,PLe_k\rangle$。在 $C^*GC=G$ 时，对所有非零输入保持这一读数，当且仅当 $C^*KC=K$。 [同一探针在两条正交路径上的读数](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
+
+在二进高斯格 $\mathbb Z_2[i]^3$ 上可算出一项有最短步数约束的端点读数（`MODEL`）。令 $\varpi=1+i$，免费使用整酉标架，只计把前两坐标送到 $(z_1+z_2,z_1-z_2)/\varpi$ 且固定第三坐标的门 $A$。记 $T$ 为后两坐标的交换。$g=ATATATA$ 的 $(1,1)$ 元为 $(-3-2i)/4$，须乘 $\varpi^4$ 才成为整元，因此至少用四次 $A$。同样写了四次 $A$ 的 $A^4=\operatorname{diag}(-1,-1,1)$ 只需整标架。左乘整酉标架只改变代表元，以下按这种等价关系计数。模 $\varpi^2$ 的行检验给出六个第一层选择。从第一、第二或第三层出发，每类有四个升层邻点，且每个升层结果都有唯一的降层邻点。因此第四层共有 $6\cdot4^3=384$ 类，每类恰需四步。
+
+采用参考格回拉分裂和加性特征 $r\mapsto e^{2\pi i r}$（$r$ 为二进有理数）。令 $s_+,s_-$ 分别为格模型中归一化的两陪集等权叠加，第三坐标固定为 $(1+i)/2$，前两坐标取 $(1/2,i/2),(i/2,1/2)$ 或 $(1/2,1/2),(i/2,i/2)$。在经典 RH 下另假定两态分别标记一对实际共轭零点中正、负纵坐标的凯莱相位。固定源形式和实处数据，在这些格点态经计数门 $A$ 与整酉标架生成的线性空间上，假设提升对这些作用协变、相应目标作用为酉。另假设这些叠加及其坐标置换所张成空间的 Gram 形式为 $N$ 倍标准内积（$N>0$）。把记忆投影到 $p=(s_++s_-)/\sqrt2$ 的提升线上，格陪集配对给出 $g$ 对两态的归一化强度 $1/8,0$。用固定标架把 Bloch 球与端点方向对齐，其中 $X$ 为两态权重之差，$Z$ 为沿 $p$ 及其正交态的权重之差。固定记忆和施加 $g$ 后的读数分别为 $(1+Z)/2$ 和 $(1+X)/16$。赤道上从 $(1,0,0)$ 转到 $(0,\pm1,0)$ 时，固定记忆读数都是 $1/2$，施加 $g$ 后的读数从 $1/8$ 降至 $1/16$，两种方位转向给出相同读数。将此模型用于 [@thm-ou-ch03-rallis-bridge] 仍需构造相容的自守数据。 [格陪集计数与读数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266847894)
 
 **Hecke 特殊值与 Hecke GRH 的边界。** [@thm-ou-ch03-rallis-bridge] 提供提升内积的机制；同一紧凑版模块中的 [`LValueData.inner_trivialLift_self_eq_L`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean#L191) 将其用于来自 $U(1)$ 的提升。以下是该外部源码的具体接口（`EXT-LEAN`），不另沿用定理盒的徽章。目标秩为 $2k$、$k>1$；[数据定义](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean#L91)要求 $\mu$ 在每个无穷处 $\tau$ 的权重为 $-(a_\tau+k)$，其中 $a_\tau=\operatorname{jetDeg}(\tau)\ge0$，有限处的分歧限于指定处集。令 $\Xi$ 为库中按等级指数归一化的提升，$h_X$ 为钩长因子，$d_X$ 为权表示维数，$M_X,Q_X$ 为数据中选定处与扭曲处的指标集，则
 

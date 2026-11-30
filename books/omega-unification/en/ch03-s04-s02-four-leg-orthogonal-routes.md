@@ -1,0 +1,353 @@
+# 3.4.1.1.2 Geometry and Timing of Four-Leg Orthogonal Routes
+
+On the unit three-sphere, follow two arcs that meet at a right angle. The inner product of the first and last spinors equals the product of the cosines of the two arc lengths. After two more legs, one can compare the time accumulated along the route with the time inferred from its endpoints. The arithmetic clock uses the [short-delay readings of the Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp).
+
+## The cosine product and the dimension bound {#ou-four-leg-gram}
+
+`ARGUED` Can the two-leg cosine product hold on **every contiguous subpath** as a route grows? On the unit round spinor sphere $S^3\subset\mathbb R^4$, let $q_0,\ldots,q_m$ be successive vertices and let $s_k=q_{k-1}\cdot q_k=\cos a_k$ with $0<a_k<\pi/2$. Require $q_i\cdot q_j=\prod_{k=i+1}^j s_k$ for every $i<j$. The Gram matrix then has determinant $\prod_{k=1}^m(1-s_k^2)>0$. Indeed, the successive residuals $q_k-s_k q_{k-1}$ are perpendicular to all earlier vertices and have squared length $1-s_k^2$. This requires $m+1$ independent ambient directions. Three legs can meet all the conditions on $S^3$ by choosing one new perpendicular direction at each step. Four legs cannot.
+
+Suppose four legs satisfy the rule on every proper contiguous subpath. Both end residuals $q_0-s_1q_1$ and $q_4-s_4q_3$ are perpendicular to the three independent middle vertices $q_1,q_2,q_3$. Their common orthogonal complement is a line, giving exactly two possible endpoint readings,
+
+$$
+q_0\cdot q_4=s_1s_2s_3s_4\ \pm\ \sin a_1\sin a_4 .
+$$
+
+Both values are attained by reflecting the final vertex across the span of the middle three. In particular, when all legs have angle $a$, every two-leg corner can be exactly right and every three-leg reading exact. Yet the whole-route cosine differs from $\cos^4 a$ by exactly $\sin^2 a$. For sufficiently small $a$, use the specified logarithmic clock $T(x)=-K\log\cos x$. The absolute discrepancy between the endpoint reading and the sum of four leg readings, divided by that sum, tends to $1/2$ as $a\to0$. Thus absolute agreement in the shrinking limit can coexist with a leading-order relative discrepancy. This obstruction concerns a spinor recorded in $S^3$ and the demand that all contiguous readings factor. A clock that stores the individual legs retains additional path information.
+
+If only the adjacent corners must be exactly right, how small can the worst remaining discrepancy be? Take four equal legs of angle $a$ on $S^3$ and put $s=\cos a\in(0,1)$. Among all such routes minimize the largest absolute difference between an observed endpoint cosine and $s^k$ over the two three-leg subpaths and the four-leg route. The minimum is attained and equals
+
+$$
+\epsilon_*=\frac{2(1-s^2)}{1+2s+\sqrt{(1+2s)^2+4}} .
+$$
+
+In particular, $\epsilon_*/a^2\to(\sqrt{13}-3)/2$ as $a\to0$. Allowing the three-leg readings to vary reduces the coefficient of the discrepancy, while the optimal error still has quadratic order.
+
+`ARGUED` Number the vertices from $0$ through $4$. Write $K_{ij}=s^{|i-j|}$ for the desired Gram matrix and $M_{ij}=1$ for $|i-j|>2$, zero otherwise. The Gram matrix $K+E$ of any admissible route is singular, and the entrywise bound is $|E|\le\epsilon M$. Taking a null vector gives $|v|\le\epsilon |K^{-1}|M|v|$, so $\epsilon$ is at least the reciprocal of the spectral radius of $|K^{-1}|M$. This bound is attained. The tridiagonal $K^{-1}$ has negative off-diagonal entries, so $D=\operatorname{diag}(1,-1,1,-1,1)$ satisfies $DK^{-1}D=|K^{-1}|$. For the reciprocal radius $\epsilon$, the matrix $K-\epsilon DMD$ is positive semidefinite and singular: the largest eigenvalue of $K^{-1/2}DMDK^{-1/2}$ equals that radius. Its Gram vectors therefore fit in $\mathbb R^4$ and have the prescribed leg lengths and right turns. To evaluate the radius multiply by $1-s^2$ and use reflection about the middle vertex. A nonnegative leading eigenvector can be chosen reflection-symmetric. On this subspace the scaled matrix has characteristic polynomial $t[t^2-(1+2s)t-1]$, giving the value above.
+
+## Clock readings for reflected routes {#ou-four-leg-reflection-clock}
+
+`ARGUED` For four equal legs with every proper subpath exact, can the arithmetic clock still see the discrepancy when the two reflected configurations are equally likely? Use the logarithmic clock with $K=1$ and put $x=\sin^2 a/\cos^4 a$. For sufficiently small $a$ the two differences between the endpoint and accumulated clocks are $t_\pm=-\log(1\pm x)$. Use the same signed ordinate on the two clocks in each record, drawn from the four-center Poisson law independently of the reflection. Write $I(t)=\Im F(t)$, $\mu=I'(0)$, and $D(t)=1-\Re F(t)$. Under classical RH the signed mean over the two configurations satisfies
+
+$$
+\frac{I(t_-)+I(t_+)}2\sim\frac{\mu}{2}a^4 .
+$$
+
+The function $I$ is odd. Its [derivative series over paired ordinates](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-paired-ordinate-sine-derivative) converges uniformly, so $I'$ is continuous near zero. Also $t_-+t_+=-\log(1-x^2)\sim a^4$. Individually the two readings are asymptotic to $\mp\mu a^2$. In the cosine measurement the two losses have the same sign. The full-spectrum cusp $D(t)\sim(A/2)|t|\log(1/|t|)$ gives a mean loss asymptotic to $A a^2\log(1/a)$.
+
+`CERT` At $\tan(a/2)=1/256$ the sine readings lie in $(-0.628706,-0.628705)$ and $(0.628737,0.628738)$ for $t_+$ and $t_-$ respectively. The equal-weight sine mean lies between $0.0000161346$ and $0.0000161358$, while the mean cosine loss lies between $0.2224098894$ and $0.2224098906$. At each center the logarithmic derivative of $\xi$ gives its normalization. Keeping the central atom of each component leaves total mass below $5.49\times10^{-10}$. These observables depend on the stipulated clock, common sampled ordinate and equal reflection weights.
+
+## Native gates and integer preparations {#ou-four-leg-native-gates}
+
+Can the native hexagram gates prepare either four-leg configuration in that clock experiment? If all five vertices must lie in one orbit of the 288 bilateral Hurwitz rotations, four equal legs with $0<a<1/8$ radians cannot satisfy the cosine product on every proper contiguous subpath. This applies even when each instruction may be a word in the 64 gates. It includes the continuous-spinor example at $\tan(a/2)=1/256$.
+
+`ARGUED` Take $p=q_2$ as reference and write $q_i=L_i p R_i^{-1}$ with Hurwitz units on both sides and $L_2=R_2=1$. For every pair, the distance between $L_i^{-1}L_j$ and $pR_i^{-1}R_jp^{-1}$ equals the chord between $q_i$ and $q_j$. It is less than $4a<1/2$. Their real parts lie on the half-integer grid, so the two tables of real parts agree. Using the identity at the middle vertex shows that the left and right imaginary vectors also have equal Gram matrices. They are related by a proper rotation: conjugation by $p$ brings each right vector within $2a<1/4$ of its left partner. The error in any oriented triple product is then less than $3/4$, whereas opposite nonzero Hurwitz triple products of equal magnitude differ by at least $1$. If the vectors span a proper subspace, their isometry can be extended with either orientation. The resulting rotation lifts to a unit quaternion $w$ with $L_i w=wR_i$ for all $i$.
+
+Thus $q_i=w(b+r n_i)$, where $b$ is real, $r^2=1-b^2$, and the unit imaginary vectors $n_i$ lie in a single orbit of the tetrahedral rotation group. Write $s=\cos a$. The first four vertices have nonsingular Gram matrix $K_{ij}=s^{|i-j|}$, so $b\ne0$ and $b^2=1/(\mathbf1^T K^{-1}\mathbf1)=(1+s)/(4-2s)$. The one-dimensional end-residual relation above, projected onto $w$, selects $n_4-n_0=s(n_3-n_1)$. The inner products one and three legs apart on this smaller sphere are
+
+$$
+c_1=(2s-1)/3,\qquad c_3=-1+2(1-s)^2(1+s)/3<-1/2 .
+$$
+
+The rotations taking $n_0$ to $n_3$ and $n_1$ to $n_4$ must be half-turns since the other tetrahedral rotations have angle at most $2\pi/3$. Let $u,v$ be the projections of $n_0,n_1$ on the respective half-turn axes. Both squared lengths equal $(1+c_3)/2$. The residual relation becomes $(1-s)(n_0+n_1)=2(v-su)$. Its squared norm would require $1=1+s^2$ for orthogonal axes or $1=(1\pm s)^2$ for coincident axes. The three tetrahedral half-turn axes are mutually perpendicular and $0<s<1$, exhausting the possibilities. The bound $1/8$ is sufficient for the exclusion.
+
+A native gate experiment can nevertheless make every local turn exactly right at arbitrarily small scale. For any $0<s=\cos a<1$, apply the four single instructions $30030,14,65,30030$ in that order. Choose $A,B>0$ with $A^2+B^2=1$ and $AB=s/(2+s)$. Put $r^2=(1-s)(2+s)/2$ and start at the unit quaternion $q_0=\sqrt{1-r^2}+r(Ai+Bj)$. Each gate acts by conjugation. The five successive imaginary directions in the $(i,j,k)$ frame are
+
+$$
+(A,B,0),\ (0,A,B),\ (-B,0,A),\ (-A,-B,0),\ (0,-A,-B).
+$$
+
+For separations of one, two, three and four legs, the corresponding spinor inner products are $s,\ s^2,\ s^2+s-1,\ s^2$. Hence the four legs have the same prescribed length and all three turns are exactly right. Both three-leg readings miss $s^3$ by $-(1+s)(1-s)^2$, of order $a^4$. The entire route ends at overlap $s^2$, so its direct logarithmic clock reads **exactly half** the four-leg sum for every $0<s<1$. Each two-leg observer sees the calibrated equality throughout the sequence. An observer comparing the whole path to its direct arc sees the factor of two. The construction uses real initial spinors and the stated logarithmic reading.
+
+The same endpoints admit a direct experimental comparison of one, two and four instructions. Gate $33$, the sequence $462,2145$, and the sequence $30030,14,65,30030$ implement the same operation on **every input spinor**. The first two have the same conjugating unit $(1-i+j-k)/2$ and the four-gate product is its negative, which induces the same conjugation. On the equal-leg input above, the two-gate route passes through imaginary direction $(B,0,-A)$ and reaches $(0,-A,-B)$, also the four-gate endpoint. Each of its legs has angular length $a$, and their corner is right. The direct one-gate arc has endpoint cosine $s^2$.
+
+For any isotropic clock assigning a real reading $T(a)$ to each leg, the accumulated readings along the two broken routes are $2T(a)$ and $4T(a)$. Equality of these times would force $T(a)=0$ at every allowed angle, without any regularity assumption on $T$. For $T(a)=-K\log\cos a$ the one-gate and two-gate times agree exactly, and the four-gate time is twice their common value. Thus equality of the gate action coexists with distinct elapsed readings on identical endpoint spinors throughout this family. Positive timing of both routes requires retaining a path-dependent observable if they are to be distinguished.
+
+`ARGUED` There is also a distinction in the continuous **gate motion**. For each of these same-trigram instructions choose the shortest unit-quaternion arc from $1$ to the code's rotor $u$ of real part $1/2$. Apply its conjugation continuously and compose in execution order. This specifies a rotation path on all imaginary vectors. Compare the two- or four-gate motion to the one-gate motion by following it with the reversal of the one-gate path. Under the double cover $S^3\to SO(3)$ by quaternion conjugation, the lift of the resulting loop starts at $1$. It ends at $1$ after two gates and the reversal, and at $-1$ after four gates and the reversal. Since $S^3$ is simply connected, the two-gate motion is homotopic to the one-gate motion with endpoints fixed, and the four-gate motion represents the other relative homotopy class. The lift records a property of the entire rotation path. A single spinor trajectory takes values in $S^3$, where every closed trajectory can contract. The code interpolation here specifies the gate motion independently of the short arcs used for the carried clock.
+
+For every sufficiently small positive arc angle $a$ in the real equal-leg family above, one calibrated tangent probe distinguishes the one-, two- and four-gate routes even when the one- and two-gate logarithmic clocks agree. At the common start transport $k$ along the short great-circle arcs by the round Levi-Civita connection. At the common endpoint read its component along $i$. Both reference vectors are tangent at their respective vertices. On the real equal-leg family above, the three readings divided by $a^2$ tend respectively to $1/8,\ 3/8,\ -5/8$ as $a\to0$.
+
+For unit vertices $x,y$ the transported tangent is $v-(v\cdot y)(x+y)/(1+x\cdot y)$. Write the vertices as $(\sqrt{1-r^2},r n_j)$. In each step the change in the $i$ component to leading order is $-r^2(n_{j+1,z}-n_{j,z})(n_{j,x}+n_{j+1,x})/2$. The signed sums before the factor $-r^2/2$ are $-AB,-1,1+2AB$ on the three routes. Now $r^2/a^2\to3/4$ and $AB\to1/3$, giving the claimed limits. `CERT` On the integer preparation $(377,144)$, exact rational transport puts the same three readings in $(2.3025,2.3026)\times10^{-6}$, $(6.9075,6.9076)\times10^{-6}$ and $(-11.513,-11.512)\times10^{-6}$. This comparison uses a specified connection and a common oriented tangent reference at each end.
+
+`MODEL` The three native routes can reach the same spacetime event with the same proper time under an explicit speed schedule. Use the [static product and speed cap](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport), permit waiting and instantaneous speed changes, and put $b_1=R\arccos(s^2)/c,\ b_2=2Ra/c,\ b_4=4Ra/c$. These are the light travel times along the three spatial routes. For a cap $\beta c$ with $0<\beta<1$, set $k=\beta/(1+\sqrt{1-\beta^2})$ and $h=k b_1$. The earliest common arrival time is $T_*=(b_4^2+h^2)/(2h)$ and all three clocks can read $\tau_*=T_*-h$ there. On route $j$, wait at the start and then travel at constant speed, using
+
+$$
+W_j=\frac{b_4^2-b_j^2}{2h},\qquad \frac{v_j}{c}=\frac{2h b_j}{b_j^2+h^2}.
+$$
+
+Indeed $W_j+b_j/(v_j/c)=T_*$ and $W_j+(T_*-W_j)\sqrt{1-(v_j/c)^2}=\tau_*$. The shortest route reaches the cap and the longest has no wait. The earliest-time bound for those two routes gives necessity for the triple. At this schedule the ratio of the two positive waits, $W_2/W_1=(b_4^2-b_2^2)/(b_4^2-b_1^2)$, tends to $6/7$ as $a\to0$, independently of the chosen cap. A clock phase driven by the common proper time now agrees record by record. Waiting in this product metric preserves the transported spatial tangent. The probe therefore still distinguishes all three routes in the short-arc regime above and on the integer preparation $(377,144)$.
+
+How much of this effect survives integer preparation? Run the same four instructions on the normalized [Pell inputs](appendix-a-rational-orthogonal-gates.md), with integer representative $(8t+1,4x,4y,0)$, $t=xy$ and $x^2-3xy+y^2=1$ on the stated sequence. Let $s=\cos a$ be the common adjacent overlap and put $N=64t^2+64t+17$. Both the two-leg and four-leg endpoint overlaps equal $h=s^2+16/N^2$. Every local corner has turning cosine $\eta=(h-s^2)/(1-s^2)\sim a^6/256$. As the legs shrink, the whole-route direct logarithmic clock divided by the four-leg sum satisfies
+
+$$
+\frac{\log h}{4\log s}=\frac12-\frac{a^6}{512}+o(a^6).
+$$
+
+This follows by expanding $\log(h/s^2)$ using the given $\eta$. The pairwise timing errors are of order $a^8$ and the four-leg ratio stays near one half.
+
+`CERT` Take $(x,y)=(377,144)$ and $K=1$. For each adjacent pair the direct clock minus the leg sum lies between $-4.498\times10^{-22}$ and $-4.496\times10^{-22}$. Over the four legs the corresponding difference lies between $-0.000018421$ and $-0.000018420$. On this same integer preparation the shared signed-ordinate clock gives a mean sine between $-0.2037454610$ and $-0.2037454598$ for the four-leg difference, conditional on classical RH and the four-center Poisson law. The first two quantities use only the native gate arithmetic and the specified logarithmic clock.
+
+## Clock memory on a closed route {#ou-four-leg-loop-memory}
+
+What memory lets a route clock retain the elapsed reading after the spinor returns? Follow the four native gates by their inverses in reverse order, with addresses $1,462,2145,1$. The resulting eight instructions restore every input. On the equal-leg preparation each repetition accumulates $\tau=-8K\log s>0$ for $K>0$. For any sequence with positive leg overlaps, one positive register $u$ initialized to one and updated by $u\gets u\,s_k$ stores the cumulative reading $-K\log u$. The directed reading between recorded cuts $i\le j$ is $-K\log(u_j/u_i)$. This construction requires a register capable of retaining the accumulated value.
+
+`ARGUED` A deterministic device with a finite set of internal states, no external clock and the same update on each complete loop has an exact memory cost. Require absolute error at most $\epsilon\ge0$ at every loop boundary from $0$ through $N$. Each state reports one real reading. The minimum number of states is
+
+$$
+\max\{1,N+1-\lfloor 2\epsilon/\tau\rfloor\}.
+$$
+
+If the device has $M\le N$ states, its first repetition occurs at some $j=p+d\le M$, after which its states repeat with period $d$. The state at $p$ recurs at $p+d\lfloor(N-p)/d\rfloor$. These visits differ by at least $N-M+1$ loops, so their true times must fit in an interval of width $2\epsilon$. For attainment, count loops exactly until only $\min(N,\lfloor2\epsilon/\tau\rfloor)$ loops remain. Keep the final state fixed and report the midpoint of the remaining time interval. Thus exact global timing on unbounded repetitions requires arbitrarily many distinguishable states, even though every repetition restores the same spinor and gate action.
+
+`ARGUED` Could a bounded phase reading remove the memory cost on an indefinitely repeated native loop? After $n$ loops of duration $\tau=-8K\log s$, use the complex ensemble reading $F(n\tau)=\mathbb E\exp(i n\tau\Gamma)$ for the signed four-center clock. A deterministic finite-state device with the same update on each loop eventually reports a periodic sequence. For all positive $\tau$ outside a countable set, its smallest achievable uniform complex error over all $n$ equals the radius of the smallest closed disk containing the full curve $F(\mathbb R)$. A device reporting the disk center attains this value.
+
+To see the lower bound, take any finite list of ordinates. Exclude durations for which a nonzero integer linear combination of the ordinates times $\tau/(2\pi)$ is a nonzero rational number. In every residue class of loop counts modulo any period, the sampled phases are then dense in the closure of the same continuous torus orbit. Indeed, every integer character constant on the sampled orbit differences is also constant on the continuous orbit differences. Taking longer finite lists exhausts the spectral mass, so in each residue class the closure of the complex readings contains $F(\mathbb R)$. Each recurring output must therefore cover the full curve within its error disk.
+
+`CERT` Under classical RH this radius exceeds $0.9996361$ for the specified preparation. Evaluate half the chord between $F(0)=1$ and $F(\pi/\gamma_{11431})$ using the four central atoms and a bound for the omitted mass. Even for the explicit choice $\tau=2\pi\sqrt2/\gamma_{11431}$ one obtains a uniform-error lower bound of $0.84615384$. Multiply the error sequence by $e^{-in\tau\gamma_{11431}}$ and average over $n$. The average of any eventually periodic output with this modulation is zero. The true reading retains the total nonnegative weight at the sampled frequency, including the first component's central atom. This argument applies to the complex mean phase on an unbounded time horizon, with exact repeated timing and the common sampled ordinate retained throughout a record.
+
+For the explicit loop duration $\tau=2\pi\sqrt2/\gamma_{11431}$, how long can $M$ deterministic states keep the complex error at most $1/2$? The longest such horizon grows on the order of $M^2$. Let $w$ be the mass contributed by the first component at its own central atom. Two counts $d$ steps apart have central phases differing by $2\pi d\sqrt2$ modulo $2\pi$. If the device revisits a state with period $d\le M$, take $\delta$ as the distance from $d\sqrt2$ to the nearest integer $m$. The integer $2d^2-m^2$ is nonzero, so $\delta\ge1/(2\sqrt2\,d+1/2)$. After $k=\lceil1/(3\delta)\rceil$ periods the two central phases have chord at least $\sqrt3$. The other atoms can subtract at most $2(1-w)$ from that chord's weighted contribution. At least one error thus exceeds $0.578$, whereas both device readings coincide. With a transient of length at most $M-d$, this failure occurs by count $M+(2\sqrt2\,M^2+M/2)/3$.
+
+For a construction, choose positive Pell integers $m,d$ with $m^2-2d^2=1$. Use a cycle of $d$ states reporting $w e^{2\pi i nm/d}$ at count $n$. The discarded mass is $1-w$ and the central phase error is at most $2\pi w n/[d(m+\sqrt2\,d)]$. Through $n\le9d^2/50$ the total error is below $0.493$. The positive Pell denominators starting at $2$ grow by a factor at most $6$. Hence for every $M\ge2$ one can use at most $M$ states and meet the target through $\lfloor M^2/200\rfloor$ loops. The numerical margins use the full RH Poisson normalization. The two bounds establish the exponent for this chosen duration and tolerance.
+
+`MODEL` The distribution of timing errors can change how much memory the phase observer needs. Put $h=\pi/\gamma_{11431}$, retain $\tau=2\sqrt2\,h$, and allow each loop to take time $\tau+X$, independently between loops and independently of the common ordinate. Compare equiprobable offsets $X=\pm h$ with a uniform offset on $[-\sqrt3\,h,\sqrt3\,h]$. Both have mean zero and variance $h^2$, and all durations are positive. Writing $\phi(g)=\mathbb E e^{igX}$, the mean phase at count $n$ becomes $\mathbb E[(e^{i\tau\Gamma}\phi(\Gamma))^n]$.
+
+With the two-point offsets, $\phi(g)=\cos(hg)$, so the first component's central atom retains unit amplitude and acquires the sign $-1$ per loop. Its sampled frequency still has an irrational rotation angle in turns. The modulated-average argument gives uniform error greater than $0.84615384$ for every deterministic finite-state predictor. With uniform offsets, $\phi(g)=\sin(\sqrt3\,hg)/(\sqrt3\,hg)$. Its modulus is strictly below one at every signed zero ordinate, so the mean tends to zero. A two-state predictor reporting one initially and zero after the first loop already has uniform error below $0.133331$. This `CERT` bound sums the four central masses times their respective $|\phi|$ and allows the entire omitted mass at unit amplitude. Thus at equal loop-time variance the choice of timing law changes the performance of the phase readout. These bounds compare predictions of the ensemble mean under the specified independent timing fluctuations.
+
+## Clock subdivision and arithmetic phase scans {#ou-four-leg-clock-refinement}
+
+`MODEL` Under RH a scan of the arithmetic phase can test a stronger form of the one-step versus two-step clock hypothesis. For nominal time $t$ let the positive clock reading $D_t$ have mean $t$ and satisfy $|D_t-t|\leq\eta t$ with a fixed $0<\eta<1$. Conditional on each sampled ordinate $g$, the full reading has the same law as $D_t$, and the two half readings are independent, each with the fixed law of $D_{t/2}$. Impose this conditional sampling rule at every split below. Write $\phi_t(g)=\mathbb E e^{igD_t}$ and compare one full reading with the sum of the two half readings. Scan a common extra delay $b$ in both arms. If the complex mean phases agree for every real $b$ under a discrete preparation giving positive mass to every distinct signed ordinate, then $\phi_t(g)=\phi_{t/2}(g)^2$ at every such $g$. Averaging the difference against $e^{-ibg}$ over $[-L,L]$ and taking $L\to\infty$ isolates the mass at $g$ times the component difference. Absolute summability of the masses permits this limit.
+
+`ARGUED` The bounded clock readings make $H(z)=\phi_t(z)-\phi_{t/2}(z)^2$ entire, with $|H(z)|\leq2e^{(1+\eta)t|\operatorname{Im}z|}$. If $H$ is nonzero, Jensen's formula about a point where $H$ does not vanish bounds its number of zeros in $|z|\leq R$ by $O(R)$, using a surrounding disk of twice the radius. Under RH the positive simple zeta ordinates alone number $\gg R\log R$ up to $R$, by the simple-zero proportion of Bui and Heath-Brown and the Riemann–von Mangoldt count. Thus $H$ vanishes identically and the two clock laws agree by uniqueness of characteristic functions. [Bui and Heath-Brown](https://doi.org/10.1112/blms/bdt026)
+
+If this exact scan agrees at every dyadic subdivision of $t$, independence gives $\operatorname{Var}D_t=2^k\operatorname{Var}D_{t/2^k}\leq\eta^2t^2/2^k$. The clock therefore reads $t$ almost surely. A different physical coupling preserves fluctuating times under every subdivision. Draw one common rate $U=1\pm\eta$ with equal probabilities for the entire run and set $D_v=Uv$ for each nominal duration $v$. The two half readings now add to the whole reading on each run. At a single ordinate with $gt=2\pi$ and $\eta=1/2$, the binary whole clock and the sum of independently sampled halves have complex mean phases $-1$ and $0$, respectively. This `MODEL` comparison specifies how repeated orthogonal steps share a clock and which delays an observer can scan. The geometric gates alone supply neither assumption.
+
+`ARGUED` A finite list of zero ordinates admits an exact ambiguity even if an observer measures both phase quadratures without error. Choose $m$ positive ordinates $g_j$. For a time grid of spacing $\delta$, put $m+2$ equally weighted consecutive points symmetrically about $t/2$ for the half clock. Choose $\delta>0$ small enough to fit its relative error band and to have $0<g_j\delta<2\pi$ for every $j$. Summing two independent half clocks gives positive probabilities $b_k$ at $t+(k-m-1)\delta$, $0\leq k\leq2m+2$. Form the real polynomial
+
+$$
+P(z)=(z-1)^2\prod_{j=1}^m\bigl(z^2-2\cos(g_j\delta)z+1\bigr)=\sum_k c_k z^k.
+$$
+
+Use $b_k+\lambda c_k$ as the whole-clock probabilities, with $\lambda>0$ small enough to keep them positive. The double root at $1$ preserves mass and mean. The other roots give exact agreement of both quadratures at every chosen ordinate. Yet the variance of the whole clock exceeds that of the summed halves by $\lambda\delta^2P''(1)=2\lambda\delta^2\prod_j(2-2\cos(g_j\delta))>0$.
+
+For a single ordinate $g$ set $g\delta=\pi/2$ and allow a band containing all five grid points. In increasing time order the independent sum has weights $(1,2,3,2,1)/9$. The whole clock with $\lambda=1/18$ has weights $(3,2,8,2,3)/18$. Their variance difference is $2\delta^2/9$. Their complex phase means coincide at $g$ and differ in modulus of the difference by $4/9$ at $2g$. The extra frequency in this check is a selectable clock probe. Membership of $2g$ in the zeta spectrum is unnecessary.
+
+`ARGUED` The degree of correlation needed for indefinite refinement can also be quantified. Let a bounded positive clock be additive on each dyadic split of a fixed interval, and assume the distribution of the average rate on a subinterval depends only on its duration $v$. Write $V(v)$ for its variance and $\rho(v)$ for the correlation between the two half-interval rates whenever their variance is positive. With mean rate one and deviation bounded by $\eta$, the identity for the variance of an average gives
+
+$$
+V(v)=\frac{1+\rho(v)}2 V(v/2).
+$$
+
+If $V(t)>0$, iteration and $V(t/2^k)\leq\eta^2$ imply $\sum_{j\geq0}(1-\rho(t/2^j))\leq2\log(\eta^2/V(t))$, using $-\log x\geq1-x$. Decorrelation by a fixed amount at infinitely many levels is incompatible with a fluctuating whole-clock rate. If the rate variance is the same positive number at all dyadic levels, each sibling pair has correlation one. Equal means and variances then give identical rates almost surely on each pair. Additivity and the countable set of dyadic intervals give one common random rate throughout the dyadic grid.
+
+Dropping scale-independent variance allows a positive clock with a changing instantaneous rate. Let $\Theta$ be uniform on $[0,2\pi]$ and integrate the rate $1+\eta\cos(\omega u+\Theta)$, with $0<\eta<1$ and $\omega>0$. Elapsed times add on every path. With $\operatorname{sinc}(x)=\sin(x)/x$, the average-rate variance is $V(v)=\eta^2\operatorname{sinc}^2(\omega v/2)/2$, and the sibling correlation is $\cos(\omega v/2)$ when defined. At $\omega t=\pi$ the first two half rates have zero correlation while $V(t)=2\eta^2/\pi^2>0$. They share the phase $\Theta$. This gives a fluctuating clock that preserves timing equivalence through every subdivision and whose rate changes within a run.
+
+## Spatial clocks on native routes {#ou-four-leg-spatial-clocks}
+
+`MODEL` Can a fixed spatial clock distinguish the one- and two-gate routes even under the same nominal logarithmic timing? Distribute each leg's nominal time $T(L)=-K\log\cos L$, $K>0$, uniformly in arc length along its short great circle. Multiply the instantaneous reading by the same positive scalar field $f(q)=1+\epsilon q_j$, $0<\epsilon<1$, where $q_j$ is the $j$ component of the spinor in the fixed frame above. For endpoints $x,y$ of an arc of length $L$, its mean position is $h(L)(x+y)$ with $h(L)=\tan(L/2)/L$, by integrating the great-circle interpolation. Choose $A>B$ in the native preparation, put $d=\arccos(s^2)$, and subtract the one-gate reading from the two-gate reading. The $j$ components at start, corner and finish are $rB,0,-rA$. Consequently the clock difference is
+
+$$
+2\epsilon T(a)\sqrt{(1-s)(2-s)/2}\,[h(d)-h(a)/2]\ \sim\ \epsilon K a^3/8.
+$$
+
+It is positive for every $0<a<\pi/2$ since $d>a$ and $h$ is positive and increasing there. The same smooth field works at all scales. A scalar field on spinor space is an additional physical choice of clock.
+
+`ARGUED` In the continuous round geometry this test also gives a converse. Assume the same arc-length calibration and any positive $C^1$ spatial multiplier $f$. Place the right corner at $p$ and take endpoints $\cos(a)p+\sin(a)u$ and $\cos(a)p+\sin(a)v$ for orthogonal unit tangents $u,v$. To first order about $p$, the direct-arc average displacement in the tangent space is $a(u+v)/2$, and the two-leg time average is $a(u+v)/4$. Taylor expansion shows that the broken reading minus the direct reading is $-K a^3\,df_p(u+v)/4+o(a^3)$. Every tangent direction is parallel to some $u+v$. Equality on all such shrinking triangles at every $p$ therefore forces $df=0$ and $f$ constant on the connected sphere. This conclusion assumes access to all orientations. The native gate family above provides one fixed-frame witness.
+
+`ARGUED` Even the finite hexagram alphabet can recover the full local spatial gradient at the identity spinor under this clock model. Keep the clock field fixed and conjugate the preparation and each programmed rotor by $1,i,j,k$ in turn. On imaginary components these changes of frame have sign triples $R=(+++),(+--),(-+-),(--+)$. They permute the eight trigram rotors. In the same order the address triples (direct gate, first leg, second leg) are $(33,462,2145)$, $(65,910,1)$, $(30030,2145,462)$ and $(14,1,910)$.
+
+For each setting let $Y_R$ be the limit of the two-gate minus one-gate time divided by $Ka^3$ as $a\to0$. Write $G$ for the three tangent components of $df$ at the identity. On the $A>B$ branch, $rA/a\to(\sqrt5+1)/4$ and $rB/a\to(\sqrt5-1)/4$. In fixed coordinates the first-order difference of route averages divided by $a$ is $d=(\sqrt5-3,2,-\sqrt5-3)/16$. Indeed the leading displacement is twice the corner minus the start and finish, divided by four. Thus $Y_R=\sum_\ell R_\ell d_\ell G_\ell$. The first three sign rows have determinant $4$, and every $d_\ell$ is nonzero. Three limiting readings determine $G$. With all four there is a check $\sum_R Y_R=0$ and a symmetric reconstruction $G_\ell=\sum_R R_\ell Y_R/(4d_\ell)$. This determines the local derivative at one spinor using these calibrated arc paths. A constant offset in the rate cancels from their time differences.
+
+For an affine clock $f(q)=f_0+G\cdot\operatorname{Im}q$ with $f_0>|G|$, the same four settings give an exact finite-angle measurement. Write $D$ for the difference of the two route-average imaginary positions, and put $H=h(d)-h(a)/2$. In the reference frame,
+
+$$
+D=r\bigl(h(a)B-HA,\ H(A-B),\ -h(a)A+HB\bigr).
+$$
+
+Its components have signs $(-,+,-)$ throughout $0<a<\pi/2$. Indeed $B/A\leq(3-\sqrt5)/2<1/2$, while $1/2<H/h(a)<4/\pi-1/2<1$ since $d>a$ and $1/2<h(a)<h(d)<2/\pi$. Each measured time difference equals $2T(a)\sum_\ell R_\ell D_\ell G_\ell$. If an unknown additive error of modulus at most $\delta$ enters each difference, four-sign inversion gives component error at most $\delta/(2T(a)|D_\ell|)$. Errors proportional to the corresponding sign column attain this bound. For fixed $K$ the amplification grows as $a^{-3}$ on shrinking arcs.
+
+For a positive $C^3$ clock the nonlinear spatial bias can also be controlled. Pair each preparation with its quaternion conjugate, keeping its programmed same-trigram gates and the clock fixed. Conjugation by each gate commutes with quaternion inversion on the unit sphere, and reflection preserves the short-arc interpolation. Take half the difference of the original and reflected time contrasts. In the local chart $\operatorname{Im}q$ about the identity, the even Taylor terms of the clock cancel. The remaining error in its route-average contrast is $O(a^3)$ beyond the linear term. Dividing by the calibrated $D_\ell$ yields gradient bias $O(a^2)$. With per-contrast time errors bounded by $\delta$, the reconstructed gradient has error $O(a^2+\delta/a^3)$ for fixed calibration and bounded third derivatives. Choosing $a$ proportional to $\delta^{1/5}$ in fixed time units gives error $O(\delta^{2/5})$. This scale dependence comes from inverting a small clock difference.
+
+## Second derivatives of a spatial clock {#ou-four-leg-clock-hessian}
+
+`ARGUED` Averaging the two time contrasts from conjugate preparations measures the second spatial derivatives of the clock at the identity spinor. Use the local chart $x=\operatorname{Im}q$ and let $H$ be the Hessian at the origin of a positive $C^2$ clock field. For a clock with $f(q)=f(\bar q)$ the two contrasts already agree. Let $Z_R$ be the limit of their average divided by $Ka^4$ as $a\to0$ after the change of axes $R$. On the $A>B$ branch above, $2Z_R=\operatorname{tr}(HRQR^{\mathsf T})$, where
+
+$$
+96Q=
+\begin{pmatrix}
+10-6\sqrt5 & 3+\sqrt5 & -10\\
+3+\sqrt5 & -4 & 3-\sqrt5\\
+-10 & 3-\sqrt5 & 10+6\sqrt5
+\end{pmatrix}.
+$$
+
+After dividing the imaginary positions by $a$, each short great-circle arc tends to the straight segment joining its limiting endpoints. On the segment from $u$ to $v$ the second position moment is $(uu^{\mathsf T}+vv^{\mathsf T})/3+(uv^{\mathsf T}+vu^{\mathsf T})/6$. Averaging the moments of the two legs and subtracting the moment of the direct arc gives $Q$. The conjugate average cancels the gradient, and $2T(a)/(Ka^2)\to1$.
+
+`CERT` The four sign settings give all three mixed second derivatives and one diagonal combination. For example $H=\operatorname{diag}(1,5,1)$ has the same four limiting readings as a constant clock but has trace $7$. Two additional settings recover the full $H$. Apply the cycle $i\mapsto j\mapsto k\mapsto i$ and its inverse to the preparation and gates, giving address triples $(65,2145,910)$ and $(14,910,462)$. After subtracting the known mixed contributions, the three diagonal equations have cyclic permutations of $\operatorname{diag}Q$ as their rows, with determinant of absolute value $23/1728$. Averaging all $12$ values of $Z_R$ over the four sign settings and the three cyclic orientations gives $\operatorname{tr}H/36$.
+
+A radial clock also gives a finite-angle check. Take $f(q)=1+\kappa|\operatorname{Im}q|^2$ with $\kappa>0$, and denote the common real part of the three native vertices by $b$. Set $G(L)=(1+\sin(L)/L)/(1+\cos L)$. The arclength mean of the squared real part on the great-circle interpolation is $b^2G(L)$, giving a two-leg minus direct time of $2\kappa T(a)b^2[G(d)-G(a)]$. At fractional arclength $0<u<1$ the ratio of the real part to $b$ is $\cos((u-1/2)L)/\cos(L/2)$, strictly increasing for $0<L<\pi/2$. Hence the contrast is positive for every $0<a<\pi/2$ and its leading short-arc term is $\kappa Ka^4/6$.
+
+## Clock readings on the Hopf sphere {#ou-four-leg-hopf-observer}
+
+`ARGUED` What information can the clock carry if its spatial rate depends only on the Hopf direction $n(q)=qi\bar q$? Write $f(q)=F(n(q))$ and use the imaginary coordinates $(x,y,z)$ near the identity, with real part $w=\sqrt{1-x^2-y^2-z^2}$. A fiber move $q\mapsto q e^{i\theta}$ has tangent $(w,z,-y)$ in these coordinates. Hence $w f_x+z f_y-y f_z=0$. With $G,H$ the coordinate gradient and Hessian at the identity, differentiation gives four local tests
+
+$$
+G_x=0,\qquad H_{xx}=0,\qquad H_{xy}=G_z,\qquad H_{xz}=-G_y.
+$$
+
+In particular the limiting clock contrasts for sign rows $(+++)$ and $(-+-)$ are $d_yG_y+d_zG_z$ and $d_yG_y-d_zG_z$. They recover both horizontal derivatives. In coordinates $(n_y,n_z)$ on the base sphere, $F_{n_y}=G_z/2$ and $F_{n_z}=-G_y/2$ there.
+
+These four identities also characterize which derivatives through order two can arise from a Hopf-direction clock at this point. Indeed $n_y=2xy+2wz$ and $n_z=2xz-2wy$. Substitution of an arbitrary quadratic polynomial in $(n_y,n_z)$ prescribes $G_y,G_z,H_{yy},H_{yz},H_{zz}$ independently and gives the displayed mixed entries. The value of the rate can be chosen positive on a neighborhood. A nonzero residual in any one test detects dependence on the spinor fiber within this calibrated smooth-clock model. Passing the four local tests leaves dependence of higher order or at other points open.
+
+How much of a phase scan can be replayed with one native instruction for each original gate? Write $Q_\theta=e^{i\theta}$ and right translate the entire spinor path by $Q_\theta$. For a gate $q\mapsto LqR^{-1}$ the translated step uses $L$ and $R'=Q_\theta^{-1}RQ_\theta$. Right translation is an isometry, so the shorter geodesic interpolations translate with their endpoints. The native right trigram has real part $1/2$ and imaginary components $(\pm1,\pm1,\pm1)/2$. Its last two coordinates form the corners of a square. Rotation about $i$ by $-2\theta$ takes these corners into the square's vertex set exactly for $\theta\in(\pi/4)\mathbb Z$. The other possible bilateral representation uses $-L,-R'$ and has negative real parts. Hence these eight phase shifts modulo $2\pi$ are exactly the translations that replay each instruction as a single native gate on every spinor. This is a restriction on gate-by-gate replay. The initial translated spinor must still be available as a preparation.
+
+For a clock satisfying $f(-q)=f(q)$, only four translated preparations are distinct in the readout. Average the route contrasts at $\theta=0,\pi/4,\pi/2,3\pi/4$. On a fiber Fourier term $e^{im\theta}$ the average kills all even $m$ outside $8\mathbb Z$. Thus it gives the continuous fiber average exactly for any even clock whose fiber frequencies have $|m|<8$. A positive even clock can also hide fiber dependence from all these comparisons. For $q=w+xi+yj+zk$ take $f(q)=2+\Re(w+ix)^8$. Along the identity fiber its values are $2+\cos(8\theta)$. All eight native translations preserve the field everywhere because $w+ix$ picks up the factor $e^{i\theta}$. Continuous fiber invariance therefore needs additional information beyond these translated-gate comparisons.
+
+## Horizontal transport and curvature {#ou-four-leg-hopf-phase}
+
+`ARGUED` A path-sensitive Hopf observer can distinguish all three native routes even with a spatially uniform clock. Specify the circle connection $\alpha_q(v)=\langle v,qi\rangle$ on $q\mapsto qi\bar q$. Follow a broken route and return along the reverse direct arc, forming a closed spinor polygon. Put $J=\oint\alpha$. The horizontal lift of its projected loop, with the same initial spinor, ends at the initial spinor multiplied on the right by $e^{-iJ}$. Indeed multiplying the reference lift by $e^{i\theta}$ adds $d\theta$ to its connection reading. Thus the exponential is fixed by the oriented projected path and is independent of the reference fiber coordinates along that path.
+
+For an oriented short arc from $x$ to $y$ of length $L$, the connection integral equals $L\,(\operatorname{Im}(\bar x y))_i/\sin L$. This follows from the constant body velocity along the chosen great circle. In the native preparation take $A>B$. Denote by $J_2,J_4$ the loop integrals for two and four gates relative to the direct one. As $a\to0$,
+
+$$
+J_2/a^2\longrightarrow(1+\sqrt5)/4,\qquad J_4/a^2\longrightarrow(\sqrt5-7)/4.
+$$
+
+To see the coefficient, write each vertex as $w+v$ with common real part $w$ and imaginary part $v$. Before multiplying by $L/\sin L$ the segment contributes $[w(v_{\rm end}-v_{\rm start})-v_{\rm start}\times v_{\rm end}]_i$. The linear terms telescope around the polygon and their length-factor correction is $O(a^3)$. Summing the cross products of the listed vertices gives the two limits. The direct return has zero relative phase. For sufficiently short positive legs the two broken routes have small nonzero relative phases of opposite signs. This separates the three paths with the specified connection and continuous path readout, including the pair whose endpoints and logarithmic times agree.
+
+Which part of this phase separation survives a change of connection? Allow a smooth principal circle connection $\alpha'=\alpha+n^*\beta$, where $\beta$ is a real one-form on the base sphere. Orient its area form $\omega$ at $i$ by the ordered pair $(j,k)$. The reference connection has base curvature $-\omega/2$. Indeed on tangent vectors $j,k$ at the identity its exterior derivative is $-2$, while the Hopf differential sends $j,k$ to $-2k,2j$, spanning oriented area $4$. Left quaternion rotations extend the computation over the sphere. Write the base curvature of $\alpha'$ as $-\kappa(n)\omega/2$.
+
+A shrinking native loop near the identity bounds a projected disk with signed area of order $a^2$. Stokes' formula and smoothness give $J'_m=\kappa(i)J_m+O(a^3)$ for the integrals with $m=2,4$. In particular one signed two-gate loop measures $\kappa(i)$ to leading order. Repeating it with cyclically permuted gate axes gives three different leading areas; their three readouts all measure this same scalar for a fixed Hopf axis and basepoint. As a check, choose $\beta=\lambda n_j\,dn_k$. At $i$ this makes $\kappa(i)=1-2\lambda$. Setting $\lambda=1/2$ removes the quadratic term of both native phases there while retaining a smooth connection on the Hopf bundle. Globally $\int_{S^2}d\beta=0$, so the curvature integral stays $-2\pi$. Local phase equality through quadratic order neither fixes the global curvature nor determines its physical connection.
+
+How many base directions can these shrinking experiments reach by changes of frame that preserve the entire single-instruction alphabet? Allow fixed left and right frame translations $q\mapsto S q T^{-1}$ and require a single native instruction for each original instruction on every input. Then $S$ and $T$ must separately conjugate the trigram set to itself. Its imaginary points are the eight vertices of a cube, so the induced rotations are precisely the $24$ proper signed coordinate permutations. Their quaternion lifts form a group. The reference family shrinks to $1$, hence its translated family shrinks to $S T^{-1}$, whose Hopf image is one of the six signed coordinate axes on the base sphere. All six occur. This count concerns the indicated global frame translations of this family.
+
+For this finite set of centers, smoothness and the global curvature integral allow a connection that loses the phase test in every available frame. For example the curvature multiplier
+
+$$
+\kappa(n)=\tfrac52\bigl(1-n_i^4-n_j^4-n_k^4\bigr)
+$$
+
+has spherical mean one since each coordinate fourth moment is $1/5$. It vanishes quadratically at every signed axis and is positive away from them. Its difference from the reference curvature has integral zero, so it is an exact two-form on $S^2$. Adding a base potential for that difference gives a smooth principal connection. Every translated native loop above now has $J'_m=O(a^4)$ as $a\to0$. One can obtain exact equality for sufficiently small loops by choosing instead a smooth nonnegative multiplier supported outside neighborhoods of the six axes and normalizing its spherical mean to one. The curvature then vanishes on the projected spanning disks. These connections illustrate how restricting preparations to this collection of frames limits what can be inferred from local phase equality, even though the total Hopf curvature is fixed.
+
+## Zero-spectrum clocks on the circle {#ou-four-leg-hopf-zero-phase}
+
+`ARGUED` A Hopf holonomy measurement returns $e^{-iJ}$, while the RH Poisson phase $F(t)=\mathbb E e^{it\Gamma}$ uses a real delay. Can a fixed linear calibration $t=\lambda J$, $\lambda>0$, define a readout on the whole circle? Periodicity would require $F(2\pi\lambda)=1$. The real part of each unit phase is at most one, so every positive-mass ordinate would then satisfy $\lambda\Gamma\in\mathbb Z$. The distinct positive ordinates under RH grow in number faster than linearly in height, as in the simple-zero count used above, whereas a fixed lattice has only linearly many sites. A full-support Poisson preparation therefore requires a choice of real lift for that linear calibration. Small loops around a fixed preparation have a continuous branch through zero. A winding measurement would extend it to larger experiments.
+
+There is also a choice that the circle-valued phase alone can support. For an orientation-insensitive clock use
+
+$$
+C(J)=1-\Re F\bigl(2\lambda\sin(J/2)\bigr).
+$$
+
+This is $2\pi$-periodic since $\Re F$ is even. For this scalar readout the short-delay cusp on the full signed spectrum yields, for $m=2,4$ and $c_m=\lim J_m/a^2$ given above,
+
+$$
+\frac{C(J_m)}{a^2\log(1/a)}\longrightarrow A\lambda |c_m|.
+$$
+
+The two broken routes give different positive coefficients and the direct return gives zero. This arithmetic readout presupposes the stated coupling between a measured geometric phase and a clock delay.
+
+If the circle readout must also be a positive-definite correlation, a random reference direction gives an explicit choice. For each sampled ordinate use the phase function $v_\Gamma(\theta)=e^{i\lambda\Gamma\cos\theta}$. Average its circular autocorrelation over the full Poisson law. With $\Theta$ independent and uniform on $[0,2\pi]$ this gives
+
+$$
+K_\lambda(J)=\mathbb E\,J_0\bigl(2\lambda\Gamma\sin(J/2)\bigr)=\mathbb E_\Theta\Re F\bigl(2\lambda\sin(J/2)\cos\Theta\bigr),
+$$
+
+where $J_0$ is the Bessel function. The integer Fourier weights of this correlation are $\mathbb E|J_n(\lambda\Gamma)|^2$ for $n\in\mathbb Z$. They are nonnegative and sum to one by Parseval applied to the unit-modulus phase function. This gives a positive operator for any finite set of measured angles and an orientation-insensitive circle clock.
+
+Put $u=2\lambda|\sin(J/2)|$ and use the short-delay constants $A,B$ of the full RH mixture. Averaging the paired-zero cusp gives
+
+$$
+1-K_\lambda(J)=\frac A\pi u\,[\log(1/u)+B+1-\log2]+O\bigl(u^2\log^2(1/u)\bigr).
+$$
+
+Indeed $|\cos\Theta|$ has mean $2/\pi$ and logarithmic moment $\mathbb E(|\cos\Theta|\log|\cos\Theta|)=(2/\pi)(\log2-1)$. Its squared logarithmic moment is integrable, which controls the averaged remainder. The native two- and four-gate loops retain their distinct leading coefficients, now multiplied by $2/\pi$ relative to the preceding chordal loss. Positivity here follows from the reference-direction autocorrelation chosen for this measurement.
+
+## Which directions can the native gates test? {#ou-four-leg-native-axes}
+
+`ARGUED` There is a sharp angular bandwidth for this six-direction blind spot. At each signed axis $p$ choose a native left frame translation carrying $i$ to $p$, translating the same two-gate comparison. Divide its measured limiting coefficient by the reference value $(1+\sqrt5)/4$. Left translation preserves the reference connection, so the resulting reading is $\kappa(p)$. If the curvature multiplier on the sphere is the restriction of a polynomial of degree at most three, then the mean of these six readings is exactly one. Indeed inversion symmetry kills each monomial of odd total degree both on the sphere and at the six points. The mixed quadratic moments vanish and each coordinate square has mean $1/3$ for both averages. The global curvature integral fixes the spherical mean. At least one normalized reading is therefore at least one. Degree four is the first polynomial degree at which all six can vanish, as realized by the multiplier above.
+
+With continuously adjustable left frame rotations one can sample uniformly over the entire sphere, at the cost of expanding the allowed frame controls. For any smooth multiplier the mean normalized signed reading then equals one and its mean square equals $1+\operatorname{Var}(\kappa)$. Thus the reference constant-curvature value gives the least possible mean-square phase coefficient. Equality forces $\kappa=1$ everywhere by continuity. On the simply connected base sphere two circle connections with the same curvature differ by the pullback of an exact one-form, so all their closed-path phases agree. These conclusions refer to the connection and this family of relative path readings.
+
+One native gate also gives a closed-path test without distinguishing a direct and a broken route. Start at $q=w+ri$ with $0<r<1$ and $w=\sqrt{1-r^2}$. Repeat gate $30030$ three times. Its conjugation sends $i$ to $j$, $j$ to $k$ and $k$ to $i$. Join successive preparations by short great-circle arcs as before. The three leg angles are the same $a=\arccos(1-r^2)$. On closing the loop the terms linear in the imaginary positions telescope with the same $a/\sin a$ factor. Of the three oriented cross products, only that for $j$ followed by $k$ contributes to the $i$ component. Hence the reference connection integral is exactly
+
+$$
+J=-r^2a/\sin a=-a\tan(a/2).
+$$
+
+The reverse circuit, obtained by repeating gate $1$, gives $-J$. Each circuit restores every initial spinor as a gate action. Their elapsed logarithmic time on this preparation is the same $3T(a)$, while their relative horizontal phases differ whenever $0<a<\pi/2$. Selecting either orientation with equal probability cancels the mean signed sine and keeps the cosine loss $1-\cos J>0$. The readout uses the specified short arcs, the reference Hopf connection and the retained orientation or the stated random mixture.
+
+The six Hopf directions actually contain the limiting centers of **every** shrinking right corner built from two single native instructions, including unequal legs and arbitrary real input spinors. Let $q_1=g_1q$, $q_2=g_2q_1$ with $g_j(q)=L_jqR_j^{-1}$. Denote the two positive chord lengths by $\delta_1,\delta_2$, and suppose the short geodesic legs meet at a right angle. If $3\delta_1+\delta_2<1/\sqrt3$, there is a lift $q_*$ of a proper cube rotation, fixing the input under both programmed gates in the sense $g_1q_*=g_2q_*=q_*$, for which
+
+$$
+\operatorname{dist}_{S^3}(q,q_*)\leq\arcsin(2\delta_1+\delta_2).
+$$
+
+To see this, take the unit imaginary axes of each right and left trigram. Conjugation by $q$ takes the first right axis within $2\delta_1/\sqrt3$ of its left partner. For the second pair use $|g_2q-q|\leq2\delta_1+\delta_2$ and the same conversion factor $2/\sqrt3$. The left and right axis dot products then differ by less than $2/3$, so they coincide on the grid $\{-1,-1/3,1/3,1\}$. Parallel pairs would make the second gate identical to the first or its inverse. Repeating a native gate of order dividing three gives equal leg and endpoint overlaps $s$, incompatible with $s=s^2$ for a short positive right corner. Its inverse returns to the start, also incompatible with a short positive right corner. For either nonparallel dot product the $24$ proper cube rotations act freely and transitively on the $24$ ordered axis pairs with that dot product. The unique matching rotation has a lift fixing both instructions.
+
+For the relative rotation of angle $\theta\in[0,\pi]$ between $q$ and this cube frame, at least one of the two right axes has sine of its angle to the rotation axis at least $1/\sqrt3$. Indeed the largest eigenvalue of the sum of the two axis projectors is $1+1/3$. The larger displacement of the axes is therefore at least $2\sin(\theta/2)/\sqrt3$. The preceding error bounds give $\sin(\theta/2)\leq2\delta_1+\delta_2$. Choose the closer of the two lifts to obtain the stated distance. Its Hopf image is a signed coordinate axis, and all six directions occur by native frame translation. A smooth connection flat near these six directions thus makes the relative Hopf phase exactly trivial for every sufficiently small native right corner against its direct short arc. The conclusion here covers arbitrary preparations of two single gates and uses the specified geodesic interpolation.
+
+`ARGUED` Suppose each leg may execute a native word of arbitrary length, and join the initial and final spinors of each word by the shorter great-circle arc. The limiting Hopf directions of shrinking right corners are still precisely the six signed coordinate directions above. Let $\delta_1,\delta_2$ be the positive Euclidean chord lengths and $q_1$ the common corner. If $\delta_1+\delta_2<1/2$, some lift $q_*$ of a proper cube rotation is fixed by both words and satisfies
+
+$$
+\operatorname{dist}_{S^3}(q_1,q_*)\le
+\arcsin\!\left(\sqrt{1+1/\sqrt3}\,\max(\delta_1,\delta_2)\right).
+$$
+
+Write each word as $LqR^{-1}$ with Hurwitz units $L,R$. The two words displace the common corner by exactly $\delta_1,\delta_2$, respectively, since the first word acts isometrically. Hence $|q_1R_j\bar q_1-L_j|=\delta_j$. Their half-integral real parts differ by less than $1/2$ and so agree. Choose simultaneous signs to make the real part nonnegative. Positive legs exclude the identity. The remaining unit imaginary axes are signed coordinate axes or body diagonals, with imaginary parts of length $1$ or $\sqrt3/2$, respectively. The misalignment of each matched pair of unit axes is at most $2\delta_j/\sqrt3$.
+
+The dot product of the two right axes differs from that of the left axes by less than $1/\sqrt3$. At fixed ordered axis types the possible dot products are spaced at least $2/3$ apart, so they agree. Parallel axes have the same type and give repeated or inverse actions. Inverse actions and repeated half-turns return to the start. Repeating an order-three action gives the same overlap $s$ on all three edges, while a right corner requires $s=s^2$, impossible for short positive legs. For each remaining ordered type and dot product the oriented axis pairs form one orbit of size $24$ under the proper cube rotations. One rotation therefore matches both pairs exactly. Take its nearer lift $q_*$. For nonparallel axes the absolute dot product is at most $1/\sqrt3$. The sine of the angle from the relative rotation axis to at least one of them is at least $\sqrt{(1-1/\sqrt3)/2}$. The axis displacement formula gives the stated bound. The single-gate preparations already attain all six directions.
+
+`CERT` Recording the gates inside a word can reveal an intermediate vertex far from the limiting center. In the native right-corner preparation tending to $1$, insert three copies of gate $30$ before the first leg. With $L=(1+i+j+k)/2$, this gate acts by $q\mapsto LqL$. Since $L^3=-1$, the three insertions compose to the identity on every input. After the first insertion the spinor tends to $L^2$, at chord distance $\sqrt3$ from $1$, and its fixed-axis Hopf direction tends to $k$ from an initial limiting direction $i$. Computing transport gate by gate therefore requires the internal instructions and their arcs.
+
+## Closed gate words at fixed elapsed time {#ou-native-clock-loops}
+
+`ARGUED` Reading the intermediate instructions can change a Hopf phase even when a whole word acts as the identity. Use gate $30$, with left rotor $L=(1+i+j+k)/2$ and right rotor $\bar L$, so it sends $q$ to $LqL$. Three repetitions restore every input since $L^3=-1$. At input $q=1$ put $u=(i+j+k)/\sqrt3$. The gate visits $1,L^2,L^4,1$ in order, advancing each time through the short arc of angle $2\pi/3$ on the oriented great circle $e^{tu}$. Along that circle the reference Hopf connection reads $\langle u,i\rangle\,dt=dt/\sqrt3$. One full word has
+
+$$
+J=2\pi/\sqrt3.
+$$
+
+Inserting any number $n$ of these identity words at this same preparation leaves the implemented gate action fixed. When the intermediate short arcs are recorded, their horizontal phases $e^{-2\pi i n/\sqrt3}$ are dense on the circle because $1/\sqrt3$ is irrational. These instruction-level arcs have endpoint overlap $-1/2$, outside the positive-overlap domain of the previous logarithmic clock. The horizontal transport remains well-defined on them. Endpoint-action equivalence alone therefore permits an entire dense set of phases in this specified transport model.
+
+Positive-overlap gates already allow an ambiguity that grows under concatenation at fixed elapsed time. Use the threefold $30030$ cycle and its inverse $1$ cycle at the same $q=w+ri$ described above. Write $b=a\tan(a/2)>0$. Choose either cycle on each of $n$ repetitions. All histories restore the spinor and take exactly $3nT(a)$ with the positive logarithmic clock. With $k$ forward choices their relative phase against the all-reverse history runs through $\{e^{2ikb}:0\leq k\leq n\}$, since the forward connection integral is $-b$ and the reverse integral is $b$.
+
+If $b/\pi=p/d$ in lowest terms, the number of distinct equal-time phases is $\min(n+1,d)$. If $b/\pi$ is irrational there are exactly $n+1$, and for every angular tolerance the relative phases eventually cover the whole circle within that tolerance. The latter follows from density of irrational rotations and compactness. Since $b$ increases strictly from $0$ to $\pi/2$ as $a$ runs from $0$ to $\pi/2$, the resonant angles are countable and dense. There are irrational choices at arbitrarily small positive arc lengths. For example choose $b/\pi=\sqrt2/N$ for integers $N\geq3$. The projected paths and horizontal connection are measured throughout each history. Holding the total positive elapsed time and the endpoint action fixed at each count still allows the indicated growing phase set.
+
+Can phases still spread when the total physical clock reading is kept at one prescribed value as the arcs shrink? Fix $t>0$ and $K>0$, put $H=t/(3K)$, and for each repetition count $n$ prepare the common arc angle $a_n=\arccos(e^{-H/n})$. Every history of $n$ forward or reverse triples then takes exactly $t$ and returns to its own initial spinor, which tends to $1$ as $n$ grows. Let $b_n=a_n\tan(a_n/2)$. The lifted connection readings form the equally spaced set $\{(2k-n)b_n:0\leq k\leq n\}$. Since $x=-\log\cos a$ gives $a\tan(a/2)=x-x^2/6+O(x^3)$, the endpoints approach $\pm H$ with $nb_n=H-H^2/(6n)+O(n^{-2})$. The spacing $2b_n$ tends to zero. The complete set of real limiting readings is therefore $[-t/(3K),t/(3K)]$. On reducing modulo $2\pi$ it covers the entire phase circle exactly when $t\geq3\pi K$.
+
+For every finite positive arc the strict inequality $a\tan(a/2)<-\log\cos a$ holds. The derivative of the difference is $\int_{a/2}^a\sec^2 v\,dv-(a/2)\sec^2(a/2)>0$. Thus finite histories stay inside the limiting endpoints. The choice of orientations matters: with independent equally probable orientations the lifted reading has mean zero and variance $nb_n^2\leq H^2/n$, so it converges to zero in mean square. Controlled histories and unbiased random histories can therefore have different limiting phase observations at the very same positive elapsed time. This threshold uses the native triple family, the specified logarithmic clock and this connection.
+
+The time required to fill the phase circle depends on the allowed native cycles. There is a four-gate identity with a lower threshold. Start at $q=w+rj$ and apply the addresses $14,910,14,910$. The product of the four conjugating rotors is $-1$, giving the identity action on every spinor. The imaginary directions of this preparation visit $j,k,-j,-k,j$ at common radius $r$. Every neighboring overlap is $s=1-r^2=\cos a>0$. Each directed cross product contributes $r^2$ in the $i$ direction, and the linear terms telescope. The exact reference integral and elapsed time are $-4a\tan(a/2)$ and $4T(a)$ respectively. Reversing the four steps switches the integral's sign. The three-dimensional geodesic turns are near-right: their exact interior cosine is $-(1-s)/(1+s)$.
+
+At fixed total time $t$, choose $a_n=\arccos(e^{-t/(4Kn)})$ and use either orientation for each of $n$ circuits. The complete set of lifted limiting readings is $[-t/K,t/K]$, by the same shrinking-mesh argument. Consequently the full circle is attainable in the limit at every $t\geq\pi K$, including times below the threshold for the three-gate cycles. The factor comes from the four signed area contributions of this polygon. These are explicit attainable sets for the two specified circuit families; optimizing over all admissible paths would require a separate bound.
+
+## Right-angle continuity at the joins {#ou-native-right-junctions}
+
+`ARGUED` An exact right turn at **every** junction imposes a different concatenation rule. Return to the $A>B$ preparation and let $p=(A,B,0)$, $u=(0,A,B)$, $v=(-B,0,A)$. Repeating the three gates $30030,14,65$ twice visits the imaginary directions $p,u,v,-p,-u,-v,p$ at common radius $r$. The six-gate action is the identity. Every neighbor overlap is $s$ and every overlap two steps apart is $s^2$, including across the join when the circuit is repeated. Thus all corners are right. The oriented cross products of these directions sum to $2(1+AB)(1,-1,1)$. Using $r^2(1+AB)=1-s^2$, the reference Hopf connection integral is exactly $J=-2a\sin a$, and the positive clock time per circuit is $6T(a)$.
+
+On the twelve-direction tetrahedral orbit of this preparation, an ordered first edge forces the entire equal-leg right path. A neighbor must have imaginary-direction dot product $AB$ and the vertex two steps away must give $-AB$. Apart from $\pm AB$ the possible dot products are $\pm1$ and $\pm(A^2-B^2)$, distinct throughout $0<AB<1/3$. For example, after $p,u$ the neighbors of $u$ with dot $AB$ are $(\pm A,B,0)$ and $(\pm B,0,A)$. Only $v$ also has dot $-AB$ with $p$. Cyclic coordinate permutations and sign changes give the same unique continuation for all $48$ directed edges; direct enumeration partitions them into eight oriented six-cycles. Their signed $i$-area sums all have the same absolute value. On this orbit, reversing a completed circuit while insisting on the same positive edge length violates the right-turn condition at the join.
+
+For fixed elapsed time $t$, take $a_n=\arccos(e^{-t/(6Kn)})$ and concatenate $n$ circuits without a reset. The possible limiting lifted integrals for paths keeping every corner right are precisely $\pm2t/(3K)$, since each full circuit keeps its orientation and $a_n\sin a_n\sim t/(3Kn)$. If the clock procedure explicitly permits a reset of the entering direction between circuits, each circuit independently admits either orientation as a control choice. The limiting readings then fill $[-2t/(3K),2t/(3K)]$. The two experimental rules share the same vertices, clock, within-circuit right angles and total elapsed time. Their distinction is the constraint imposed at the joins.
+
+The unique continuation has a finite angular tolerance. Fix the neighbor overlap $s$ on the twelve-direction orbit, and write $\psi$ for the interior angle of a candidate continuation. If the first and third imaginary directions have dot product $d$, then $\cos\psi=r^2(d+AB)/(1-s^2)$. Put $D=A^2-B^2>0$. Each edge has the three possibilities $d=1,AB,-AB$, plus one of $-D,+D$. For $p=(A,B,0)$ followed by $u=(0,A,B)$ the fourth value is $-D$. Enumerating the neighbors of each vertex gives $24$ directed edges with each sign. The choice $d=-AB$ is the unique right turn on every edge. Over all edges, the least absolute cosine of an incorrect choice is
+
+$$
+g(s)=\min\left\{\frac{s}{1+s},\frac{\sqrt{4+4s-3s^2}-s}{2(1+s)}\right\}.
+$$
+
+The first branch comes from $d=AB$ and is minimal up to $s=(1+\sqrt{13})/6$. The second comes from $d=-D$ and is minimal from that value onward. For example $g(1/2)=1/3$. As $a\to0$, the worst-case margin $g(\cos a)$ tends to $(\sqrt5-1)/4=\sin(\pi/10)$, so the closest incorrect continuation anywhere on this orbit misses the right angle by $18$ degrees in the limit.
+
+In raw endpoint overlap the minimum separation over all edges is $(1-s^2)g(s)\sim a^2\sin(\pi/10)$. If each candidate's overlap is observed with absolute error at most $\delta$ and $s$ is calibrated exactly, a threshold on its deviation from $s^2$ distinguishes every correct continuation whenever $2\delta<(1-s^2)g(s)$. At an edge attaining the minimum, the correct and nearest incorrect choices have an observation in common as soon as their two error intervals overlap.
+
+`ARGUED` How close to right must **every** join remain for the two limiting phases to persist? One direction reset already realizes every limiting reading in $[-2t/(3K),2t/(3K)]$ if its location may depend on the desired phase. For $n$ six-gate circuits, take the first $k$ in one orientation and the remaining $n-k$ in the other. There is at most one faulty join, and the resulting signed circuit count is $2k-n$. At the reversal the first new edge retraces the preceding edge. The interior angle there is zero, giving $|\cos\psi|=1$; all other tested interior cosines vanish. Thus for any finite $p>0$ the mean $p$-th power of the corner residual over $6n-1$ interior joins is at most $1/(6n-1)$, tending to zero. Yet with the same total time the limiting signed readings fill the full interval. Uniform control below the gap and control of a path average have different consequences for this experiment.
+
+For a statistical alternative, let a path have $M=6n-1$ interior joins and let the probability of an incorrect continuation be at most $p_n$ at each join, conditional on correct continuation so far. Then the probability of any error is at most $Mp_n$, without an independence assumption. Since $a_n^2\sim t/(3Kn)$ at fixed clock time, $p_n=o(a_n^2)$ suffices for the path to follow one strict orientation with probability tending to one. With independent error flags of common rate $p_n$ the exact no-error probability is $(1-p_n)^M$, tending to $e^{-c}$ when $Mp_n\to c$. This last probability concerns uninterrupted right continuation. The phase recorded after a fault also depends on the subsequent instructions.
+
+## Resolving a small phase in repeated trials {#ou-native-phase-trials}
+
+`MODEL` To distinguish a shrinking nonzero Hopf phase from the direct return, the number of experimental records depends on when the ordinate is drawn. For an individually prepared route phase $J$, put $\tau=2\lambda|\sin(J/2)|$ and let a binary detector click with conditional probability $p_g(\tau)=\sin^2(g\tau/2)$ at ordinate $g$. The direct return has zero click probability. Under the alternative, declare a detection on the first click and fix a target miss probability $0<\varepsilon<1$.
+
+If each record draws an independent full-Poisson ordinate and makes an independent detector trial, its mean click probability is $[1-\Re F(\tau)]/2\sim(A/4)\tau\log(1/\tau)$ under RH. The least number of records for the target satisfies $N_\varepsilon\sim4\log(1/\varepsilon)/(A\tau\log(1/\tau))$. If instead one ordinate $\Gamma$ is retained for the whole run, make the detector trials independent **conditional on that ordinate**. At $N\tau^2\to c>0$ the miss probability $\mathbb E(1-p_\Gamma(\tau))^N$ tends to $\mathbb E e^{-c\Gamma^2/4}$ by bounded convergence. This last function decreases continuously and strictly from one to zero since the signed zeta ordinates have no mass at zero. Thus $N_\varepsilon\sim c_\varepsilon/\tau^2$, where $c_\varepsilon$ is the unique solution of $\mathbb E e^{-c_\varepsilon\Gamma^2/4}=\varepsilon$.
+
+For the two-gate phase with $\tau\sim\lambda(1+\sqrt5)a^2/4$, these two record counts have orders $1/[a^2\log(1/a)]$ and $a^{-4}$ respectively. They refer to the stated ideal binary detector with no background clicks and the same one-record spectral law. Either protocol uses the geometric phase as an extra clock input.
+
+[Return to the constant-speed timing and parallel transport experiment.](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
