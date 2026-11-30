@@ -356,6 +356,37 @@ $$
 
 浮点计算在两组闭路的 $2\le L\le8$ 上都将最小特征值定位在自旋 $2L$。在 $L=2,6,8$ 时，Frobenius 误差乘数 $1/\sqrt{\lambda_*}$ 分别约为 $0.98233,0.33870,0.55945$。去掉常值矩后，条件数在 $L=2$ 时约为 $11.255$，在 $L=8$ 时约为 $69.93$。分块积分将两个相位分别等距采样，并对均匀径向变量作 Gauss–Legendre 积分。被积函数的四元数总次数至多为 $8L$，相位零模的径向次数至多为 $4L$。两组网格的结果一致。带宽一、二还用正交化后的齐次多项式直接复算全谱，两种方法所得特征值的最大绝对差小于 $4.3\times10^{-13}$。
 
+### 旋转改变时的逐自旋误差界 {#ou-s3-native-energy-rotation-perturbation}
+
+`ARGUED` 同一项矩误差还会遇到另一种变化。把有理闭路换成圆角闭路时，改变的是差分所用的旋转。将两对相对旋转逐项配成 $r,r'$，并以 $A'$ 表示新的极化映射。记 $\operatorname{ang}(r)\in[0,\pi]$ 为旋转角，$\delta_r=\operatorname{ang}(r^{-1}r')$ 为两旋转的角距离。对单位四元数提升 $q,q'$，有 $\delta_r=2\arccos|\langle q,q'\rangle|$，因此提升的整体符号无关紧要。在 $V_L$ 上，绕任意轴转过 $\theta$ 的右平移有权相位 $e^{im\theta}$，其中 $-L\le m\le L$。所以
+
+$$
+\rho_L(\theta)=2\max_{1\le m\le L}|\sin(m\theta/2)|,\qquad
+\|I-R_r\|=\rho_L(\operatorname{ang}r),\qquad
+\|R_r-R_{r'}\|=\rho_L(\delta_r).
+$$
+
+让 $N_L(f\otimes g)=fg$，并用 $P_j$ 投影到自旋 $j$ 的全部矩阵系数。正交基下，张量的希尔伯特范数正是矩阵的 Frobenius 范数。由再生公式，$N_LN_L^*$ 的核为 $K_L(x^{-1}y)^2$。特征标乘积 $\chi_a\chi_b=\sum_{j=|a-b|}^{a+b}\chi_j$，而卷积核 $\chi_j$ 在自旋 $j$ 上乘以 $1/(2j+1)$。因此
+
+$$
+c_j^2=\|P_jN_L\|^2
+=\frac{\sum_{a,b=0}^{L}(2a+1)(2b+1)\,\mathbf 1_{\{|a-b|\le j\le a+b\}}}{2j+1}.
+$$
+
+最高自旋只从 $a=b=L$ 得到，故 $c_{2L}=(2L+1)/\sqrt{4L+1}$。写 $A=N_L\sum_r\Delta_r\otimes\Delta_r$，并设 $\Delta_{r'}=I-R_{r'}$。每项张量差可展开为 $(\Delta_r-\Delta_{r'})\otimes\Delta_r+\Delta_{r'}\otimes(\Delta_r-\Delta_{r'})$。由此每个自旋上的算子差满足 $\|P_j(A-A')\|\le c_j S$，其中
+
+$$
+S=\sum_r[\rho_L(\operatorname{ang}r)+\rho_L(\operatorname{ang}r')]\rho_L(\delta_r).
+$$
+
+这两个映射都与左平移交换，所以不同自旋在伴随读数中的贡献正交。记 $\sigma_j=\sqrt{\lambda_{\min}(B_j)}$。在每个自旋上应用反三角不等式，得到新映射的最小非常值奇异值至少为
+
+$$
+\beta=\max\!\left(0,\min_{1\le j\le2L}(\sigma_j-c_j S)\right).
+$$
+
+当 $\beta>0$，新旋转仍可辨识全部非常值矩。以新旋转的 Haar 能量为基线，用 $(A')^*$ 的伪逆反演，Frobenius 读数噪声至多放大 $1/\beta$ 倍。若用原旋转算子反演以新旋转为基线的读数，误差还包含算子失配 $(A'-A)^*h$。两组原生旋转的角距离数值约为 $5.48506\times10^{-6}$ 与 $1.11612\times10^{-5}$ 弧度。用有理闭路作基准，代入 $L=2,6,8$ 的浮点谱，算得 $1/\beta$ 约为 $0.98250,0.33881,0.55993$。
+
 ## 九个等权标架复现带宽一的比较能量 {#ou-s3-native-combined-spin-one-obstruction}
 
 `ARGUED` 设 $m$ 为 $SO(3)$ 上的 Haar 概率，$u,v$ 为相对旋转 $d,e$ 的单位轴向量。取垂直于两轴的单位向量 $\nu$，以及任意单位向量 $a$，记 $H(X)=a^{\mathsf T}X\nu$。对带宽一的实读数 $F(X)=a_0+\operatorname{tr}(M^{\mathsf T}X)$，在同一参考标架 $X$ 上求两项差的平方和
