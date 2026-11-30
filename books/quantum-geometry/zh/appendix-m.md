@@ -144,6 +144,45 @@ $$
 
 在 $x=1/2$，左边趋近 $2/\sqrt e$。故全曲线的一致差渐近于 $8\sqrt{\pi/e}\,2^{-n}n^{-5/2}$。这两组抽象权重表明，即使总质量和一阶矩已知，一般重数权重的反演在一阶矩加权距离下也缺乏统一连续性。 [书面推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4677#issuecomment-7292936519)
 
+**可变 Poisson 窗恢复纵标。** 前面的 Mellin 范数固定 $a=1/2$。若能读取不同窗宽的边界系数 $C_a(0)$，则 $C_a(0)/(8a)=T(a^2)$，其中
+
+$$
+u_\gamma=\gamma^{-2},\qquad
+\nu=\sum_{\gamma>0}m_\gamma u_\gamma\delta_{u_\gamma},
+\qquad T(x)=\int\frac{d\nu(u)}{1+xu}.
+$$
+
+因正负纵标配对，上式只对正纵标求和。正纵标与零相隔且 $\sum_{\gamma>0}m_\gamma u_\gamma<\infty$，故 $\nu$ 是支撑在 $[0,R]$ 的有限测度，$R=\sup_\gamma u_\gamma$。积分在 $\mathbb C\setminus(-\infty,-1/R]$ 上解析。任意正窗宽开区间的精确读数由恒等定理决定 $T$，再由零处的 Taylor 系数 $(-1)^j\int u^j\,d\nu$ 决定测度。最后一步用多项式在 $[0,R]$ 上逼近连续函数。每个非零原子给出纵标 $u^{-1/2}$ 与重数 $\nu(\{u\})/u$。
+
+有限窗宽也有精确的重合。给定 $d$ 个不同的正有理平方窗宽 $x_i$，取 $d+3$ 个不同的正有理 $u_j$，作有理函数
+
+$$
+D(x)=\frac{x\prod_{i=1}^{d}(x-x_i)}{\prod_{j=1}^{d+3}(1+xu_j)}
+=\sum_{j=1}^{d+3}\frac{c_j}{1+xu_j}.
+$$
+
+在 $-1/u_j$ 处计算部分分式系数，得到非零有理数 $c_j$，按节点顺序交替取号。由 $D(0)=0$ 及 $xD(x)\to0$ 得 $\sum_jc_j=0$ 和 $\sum_jc_j/u_j=0$。将 $|c_j|/u_j$ 同乘一个公分母，可在两种符号组的不同纵标上赋予整数重数。所得两谱的总计数与 $\nu$ 质量相等，全部指定读数均相等。这个节点数是锐的。若两有限谱在 $q$ 个节点有非零差值，通分后由等总计数得分子次数至多 $q-2$，又由等质量和 $d$ 个正窗宽得到 $d+1$ 个不同根，所以 $q\ge d+3$。
+
+**全窗宽读数的稳定性。** 对 $A>0$ 取等距节点 $u_j=A(1+j/n)$。用 $\binom nj$ 作整数重数，按 $j$ 的奇偶分出两谱，再将读数除以共有的正纵标计数 $2^{n-1}$。两谱的归一化 $\nu$ 质量都是 $3A/2$，因支撑互斥，测度差的总变差范数为 $3A$。置 $h=A/n$。由 $1/(1+xu)$ 的 $n$ 阶有限差分恒等式及 $u/(1+xu)=(1-1/(1+xu))/x$，得到
+
+$$
+|\Delta T(x)|=\frac{2^{1-n}n!h^n x^{n-1}}{\prod_{j=0}^n(1+xu_j)}
+\qquad (x>0).
+$$
+
+当 $n\ge2$，$x=0$ 的差为零。令 $t=Ax$、$v=t/n$、$c_j=1+j/n$。从分母提出 $t^{n+1}\prod_j c_j$，余下因子的倒数为 $\prod_j(1+(nv c_j)^{-1})^{-1}$，其在 $v>0$ 的紧集上一致趋于 $e^{-(\log2)/v}$。这里用对数展开和 $n^{-1}\sum_j c_j^{-1}\to\log2$。原式提出的系数为 $2^{1-n}A/\binom{2n}{n}$，还带有 $t^{-2}$。乘 $8\sqrt{x}$ 后得到每个正纵标的 Poisson 能量差。两种极值分别来自 $v^{-p}e^{-(\log2)/v}$，其中 $p=2$ 或 $p=3/2$。大 $v$ 的尾部由 $v^{-p}$ 控制。小 $v$ 处用 $c_j\le2$ 及分母展开的三次项把读数限制在 $O(v^{3-p})$。于是可以在全区间取极限极值，它在 $v=\log2/p$ 达到，给出
+
+$$
+\begin{aligned}
+\sup_{x\ge0}|\Delta T(x)|
+&\sim\frac{8A\sqrt\pi}{e^2(\log2)^2}\,8^{-n}n^{-3/2},\\
+\sup_{a>0}|\Delta C_a(0)|
+&\sim16\sqrt{\pi A}\left(\frac{3}{2e\log2}\right)^{3/2}8^{-n}n^{-1}.
+\end{aligned}
+$$
+
+这里的两谱给出边界读数在总变差距离下的反演误差。纵标与重数的恢复和两条渐近式为书面推导。 [推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293075249)
+
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="零尾部配平与首个 Li 速率的保留（手工推导）"}
 上尾部可以精确消去，但须分别核对趋零与尖锐速率。沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的记号，对 $N\ge1$ 与实系数 $c=(c_1,\ldots,c_N)$，令
 

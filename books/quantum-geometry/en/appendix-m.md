@@ -145,6 +145,45 @@ $$
 
 At $x=1/2$ the left side tends to $2/\sqrt e$. Thus the uniform distance of the curves is asymptotic to $8\sqrt{\pi/e}\,2^{-n}n^{-5/2}$. These two abstract weights show that the inverse for general multiplicity weights lacks uniform continuity in the first-moment weighted distance even with total mass and first moment fixed. [Manual derivation and review](https://github.com/the-omega-institute/trureturing-books/issues/4677#issuecomment-7292936519)
 
+**Recovering ordinates by varying the Poisson scale.** The Mellin norm above uses $a=1/2$. If the boundary coefficient $C_a(0)$ is available at varying scales, then $C_a(0)/(8a)=T(a^2)$, where
+
+$$
+u_\gamma=\gamma^{-2},\qquad
+\nu=\sum_{\gamma>0}m_\gamma u_\gamma\delta_{u_\gamma},
+\qquad T(x)=\int\frac{d\nu(u)}{1+xu}.
+$$
+
+Pairing signed ordinates leaves the sum over positive ordinates. They are bounded away from zero, and $\sum_{\gamma>0}m_\gamma u_\gamma<\infty$, so $\nu$ is a finite measure supported on $[0,R]$ for $R=\sup_\gamma u_\gamma$. The integral is analytic on $\mathbb C\setminus(-\infty,-1/R]$. Exact readings on any open interval of positive scales determine $T$ by the identity theorem. The Taylor coefficients at zero, $(-1)^j\int u^j\,d\nu$, determine the measure by polynomial approximation of continuous functions on $[0,R]$. Each nonzero atom gives the ordinate $u^{-1/2}$ and multiplicity $\nu(\{u\})/u$.
+
+Finite readings can agree exactly. For $d$ distinct positive rational squared scales $x_i$, take $d+3$ distinct positive rational nodes $u_j$ and form
+
+$$
+D(x)=\frac{x\prod_{i=1}^{d}(x-x_i)}{\prod_{j=1}^{d+3}(1+xu_j)}
+=\sum_{j=1}^{d+3}\frac{c_j}{1+xu_j}.
+$$
+
+Evaluating the partial fraction coefficients at $-1/u_j$ gives nonzero rational $c_j$ whose signs alternate with the ordered nodes. Since $D(0)=0$ and $xD(x)\to0$, we have $\sum_jc_j=0$ and $\sum_jc_j/u_j=0$. Multiply $|c_j|/u_j$ by a common denominator to get integer multiplicities on the distinct ordinates in the two sign groups. The spectra agree in total count, in the mass of $\nu$, and at all specified readings. The node count is sharp. With nonzero differences at $q$ nodes, equality of counts gives a common numerator of degree at most $q-2$. Equal mass and the $d$ positive scales give $d+1$ distinct roots, so $q\ge d+3$.
+
+**Stability across all Poisson scales.** For $A>0$ use equally spaced nodes $u_j=A(1+j/n)$. Assign integer multiplicities $\binom nj$, separate the even and odd $j$, and divide both spectra's readings by their common positive count $2^{n-1}$. Each normalized $\nu$ has mass $3A/2$. Their supports are disjoint, so the difference has total variation norm $3A$. Put $h=A/n$. The $n$th finite difference of $1/(1+xu)$ and the identity $u/(1+xu)=(1-1/(1+xu))/x$ give
+
+$$
+|\Delta T(x)|=\frac{2^{1-n}n!h^n x^{n-1}}{\prod_{j=0}^n(1+xu_j)}
+\qquad (x>0).
+$$
+
+The difference at $x=0$ is zero for $n\ge2$. Put $t=Ax$, $v=t/n$, and $c_j=1+j/n$. Extract $t^{n+1}\prod_jc_j$ from the denominator. The reciprocal of the remaining factor is $\prod_j(1+(nv c_j)^{-1})^{-1}$, which tends to $e^{-(\log2)/v}$ locally uniformly for $v>0$ by the logarithmic expansion and $n^{-1}\sum_j c_j^{-1}\to\log2$. The extracted coefficient in the transfer difference is $2^{1-n}A/\binom{2n}{n}$ times $t^{-2}$. Multiplication by $8\sqrt{x}$ gives the Poisson energy difference per positive ordinate counted with multiplicity. The two maxima arise from $v^{-p}e^{-(\log2)/v}$ with $p=2$ and $p=3/2$. The large-$v$ tail is bounded by $v^{-p}$. For small $v$, use $c_j\le2$ and the degree-three binomial term in the denominator to bound the profile by $O(v^{3-p})$. The maxima therefore converge to the corresponding values at $v=\log2/p$, giving
+
+$$
+\begin{aligned}
+\sup_{x\ge0}|\Delta T(x)|
+&\sim\frac{8A\sqrt\pi}{e^2(\log2)^2}\,8^{-n}n^{-3/2},\\
+\sup_{a>0}|\Delta C_a(0)|
+&\sim16\sqrt{\pi A}\left(\frac{3}{2e\log2}\right)^{3/2}8^{-n}n^{-1}.
+\end{aligned}
+$$
+
+The two finite spectra measure inverse error in total variation for the boundary observation law. The reconstruction and asymptotics are manual derivations. [Derivation and review](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293075249)
+
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="Zero-Tail Balancing and Preservation of the First-Li Rate (Manual derivation)"}
 The upper tail can be removed exactly, but convergence to zero and a sharp rate require separate checks. Use the notation of [@prop-ch34-nyman-beurling-frozen-facts]. For $N\ge1$ and real coefficients $c=(c_1,\ldots,c_N)$, put
 
