@@ -447,6 +447,12 @@ $$
 
 若读点只能定位到相邻档距的某个比例，仍可保持四档同样清晰。设各读点实际在 $\log p+(i+b_i)h$，两种制备共用这些位置，且每个 $|b_i|\le E<1/2$。把窗口中央 $|u|\le E$ 做成高度为一的平顶，让它在 $|u|\ge1-E$ 处消失。只要 $h\le\min(\Delta_-/4,\Delta_+/9)$，窗口仍然只读到中心素数。第 $i$ 档正好落在平顶内，任何其他档离平顶中心都至少有 $1-E$，因此四个读数依旧逐项等于 $d_i$。半个档距是四个独立定位读点的锐界。允许偏移依次取半格、负半格、半格、负半格时，前两次测量落在同一点，后两次也落在同一点。四个方向量此时最多只有两个独立读数。即使额外知道首符号无偏，一般仍有不同的方向分布给出相同数据。[平顶窗、半格同读的有理算例与频带代价](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7280129512)
 
+窗宽固定而档距缩小时，方向差会在合报中相互抵消。取 $0<h\le1/1024$，在三个时长档的镜像点 $\pm jh$（$j=1,2,3$）各放质量 $1/6$。另一制备在这些点各加 $\pm d_j$，其中 $d=(5,-4,1)/60$。两制备有相同的时长分布、零均值和二阶矩。一维输运距离为 $W_1=h/5$，由有向质量差的累积分布在五段上的绝对积分得到。单独保留各档时，钟时长确定，方向质量仍可改变。
+
+`ARGUED / CERT` 用上面的双侧素数幂测度 $\mu$，取固定半宽 $w=1/16$、峰高为一的核 $K(u)=(1-u^2/w^2)_+^6$。设 $M=\sum_\gamma(1/4+\gamma^2)^{-1}$，按带号零点纵标和重数求和。把两制备各自的位移律与 $\mu$、$K$ 卷积，再除以 $M$，得到完整合报。写 $zf(s)=f(s-h)$，有向质量差对应的移位算子为 $z^{-3}(z+1)(z-1)^5/60$。因此在 $s\in[1/2,17/8]$，合报的最大绝对差至多为 $78336(h/w)^5/M$。在 $s=\log 2+w/2$ 只有素数二有贡献，核的五阶导数非零，故该差确为五阶。逐档报告则在同一点保留非零的一阶差。对这一缩小档距的制备族，从合报反求位移律的 Lipschitz 常数至少按 $h^{-4}$ 增长。
+
+按斯捷潘诺夫方法构造高重零的步骤，先使低阶矩消失，再验首个非零项。冻结的经典 RH 用于[正时延显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)的实频表示。对两制备取差后，截到 $|\gamma|\le T$（$T\ge2$）的零点尾在乘 $M$ 的单位下为 $O_w(h^5\log(2+T)/T)$，因核的频谱按 $|\gamma|^{-7}$ 衰减，移位因子至多为 $h^5|\gamma|^5/30$。将实际正交路径的有向钟偏移识别为这两个制备律，需要独立标定。[斯捷潘诺夫的构造](https://github.com/the-omega-institute/riemann-hypothesis-book/blob/7fe3e8cd6906a12c5dc4158d5c8e7842cc2cda0c/books/riemann-hypothesis/zh/ch03-differentiating-integers.md#sec-ch03-stepanov) · [精确差分、首项与复算](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7289641772)
+
 ### 3.4.1.1.9.5.3 素数幂跳跃钟 {#ou-prime-power-jump-clock}
 
 同样的正交拼接允许另一种误差行为。取几何钟 $t=-\log\cos a$ 和 $\beta>1$。对每个素数 $p$ 和整数 $k\ge1$，以速率 $p^{-k\beta}/k$ 独立发生泊松跳跃，各次以相同概率取位移 $+k\log p$ 或 $-k\log p$。所有速率之和是 $\log\zeta(\beta)<\infty$，故有限时间中的总跳数几乎必然有限。记时间 $t$ 的总位移分布为 $K_t$。该钟给出
