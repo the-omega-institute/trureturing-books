@@ -252,6 +252,74 @@ $$
 \|F_0\|_2\le\frac{E_{2,T}}{\sqrt{2\kappa(1-q^2)}}.
 $$
 
+### Two Pairwise Comparisons Suffice at the Second Choice {#ou-s3-two-choice-minimal-comparisons}
+
+`ARGUED` In the equal-clock right-multiplication model, each comparison fixes a pair of two-letter words and tests equality for every common initial frame $X$. Comparing $gg$ with $gh$ and $gg$ with $hg$ makes the continuous readout $F$ invariant under right multiplication by $d=g^{-1}h$ and $e=g^{-1}dg$, respectively. The two relative rotations generate a dense subgroup, so $F$ is constant. For a single pair whose relative rotation $r$ has unit axis $u_r$, the nonconstant readout $F(Y)=v^{\mathsf T}Yu_r$ passes the comparison for any fixed unit vector $v$. If the relative rotation is the identity, every readout passes. Thus two comparisons using three positive words are minimal.
+
+Put $A=\|F-R_dF\|_2$, $B=\|F-R_eF\|_2$ and $F_0=F-\int F$. The algebraic support of the symmetric average $S=(R_d+R_{d^{-1}}+R_e+R_{e^{-1}})/4$ generates a dense subgroup, so the Benoist–de Saxcé theorem gives norm $\lambda<1$ on the mean-zero space. Its Dirichlet form is exactly $\langle(I-S)F,F\rangle=(A^2+B^2)/4$, giving
+
+$$
+\|F_0\|_2\le\frac{\sqrt{A^2+B^2}}{2\sqrt{1-\lambda}}.
+$$
+
+One can also use the fair two-step bound $q=\|P^2\|_{L^2_0}$ with $P=(R_g+R_h)/2$. Factoring out the common $R_{gg}$ leaves $I,R_d,R_e,R_eR_d$. Conditioning on whether $R_e$ is applied gives conditional variance $A^2/4$. With $m=(F+R_dF)/2$, the conditional means are $m,R_e m$, whose difference has norm at most $A+B$. Total variance therefore gives
+
+$$
+(1-q^2)\|F_0\|_2^2\le\frac{A^2+(A+B)^2}{4}.
+$$
+
+Under classical RH, if the depth-two bit law has total variation distance less than $1/4$ from fair, each specified word occurs at some zero ordinate through height $T$. Choosing ordinates for the specified words supplies both comparisons at a common frame. The norms in the quantitative bounds use Haar measure over initial frames.
+
+### A Finite Common-Frame Test for Band-Limited Readouts {#ou-s3-native-finite-common-frame}
+
+`ARGUED` In the equal-clock right-multiplication model, suppose the real-valued readout $F$ is a linear combination of $SO(3)$ matrix coefficients of integer spins $0\le\ell\le L$, where $L$ is a nonnegative integer. Measuring $gg,gh,hg$ at each of $(L+1)(2L+1)^2$ predetermined common initial frames gives the exact Haar root-mean-square difference for both word pairs. All integrals and $L^2$ norms below use normalized Haar measure $\mu$.
+
+The spin-$\ell$ representation acts on symmetric trace-free tensors of rank $\ell$, so its matrix coefficients are polynomials of degree at most $\ell$ in the rotation entries. Right multiplication by a fixed rotation substitutes linear combinations for those entries. The squared readout difference for each word pair is therefore a polynomial of degree at most $2L$ in the rotation entries.
+
+Write $X=R_z(\phi)R_y(\theta)R_z(\psi)$ and set $t=\cos\theta$. For Haar measure, the outer angles are independently uniform on $[0,2\pi)$ and $t$ is uniform on $[-1,1]$, independent of both angles. Each rotation entry has Fourier frequencies of absolute value at most one in each angle, so any polynomial of degree at most $2L$ in the entries has frequencies bounded by $2L$ in each angle. Averaging each outer angle over $2L+1$ equally spaced points gives the exact continuous average. That average is even in $\theta$ because $R_y(-\theta)=R_z(\pi)R_y(\theta)R_z(-\pi)$ and the outer-angle integrals absorb both shifts. The averaged expression is thus a linear combination of $\cos(k\theta)$ for $0\le k\le 2L$, hence a polynomial in $t$ of degree at most $2L$.
+
+Use the Gauss–Legendre rule for $dt/2$ with $L+1$ nodes. It is exact through degree $2L+1$, with positive weights summing to one. Set $\theta_j=\arccos t_j$ for each node $t_j$ and combine these angles with both outer-angle grids to obtain $(L+1)(2L+1)^2$ frames. Each frame receives the corresponding Gauss–Legendre weight divided by $(2L+1)^2$.
+
+Put $A=\|F-R_dF\|_2$ and $B=\|F-R_eF\|_2$, where $d=g^{-1}h$ and $e=g^{-1}dg$. By right invariance of Haar measure, $A$ and $B$ are the Haar root-mean-square readout differences for $gg$ versus $gh$ and $gg$ versus $hg$, respectively. The quadrature integrates both squared differences exactly. If the absolute error in each raw reading is at most $\epsilon$, each difference has error at most $2\epsilon$. Let $\widehat A,\widehat B$ be the weighted root-mean-square differences computed from the measurements. The triangle inequality and the normalized weights give $A\le\widehat A+2\epsilon$ and $B\le\widehat B+2\epsilon$. With $\lambda<1$ the norm of the symmetric right-translation average $(R_d+R_{d^{-1}}+R_e+R_{e^{-1}})/4$ on the mean-zero space, the Dirichlet form estimate gives
+
+$$
+\left\|F-\int F\,d\mu\right\|_2
+\le\frac{\sqrt{(\widehat A+2\epsilon)^2+(\widehat B+2\epsilon)^2}}
+{2\sqrt{1-\lambda}}.
+$$
+
+If exact readings give zero for both differences at every frame, $F$ is constant. Under the classical Riemann hypothesis, if the depth-two word law induced by zeros up to height $T$ has total variation distance $\Delta<1/4$ from the fair law, each of the three words has a representative ordinate. The same ordinates can be used at every common initial frame.
+
+The real band-limited readout space has dimension
+
+$$
+d_L=\sum_{\ell=0}^L(2\ell+1)^2=\frac{(L+1)(4L^2+8L+3)}{3}.
+$$
+
+To recover the squared Haar norm of every band-limited readout from $N$ fixed frames, evaluation at the frames must be injective, so $N\ge d_L$. If the goal is only to rule out every nonconstant readout when both differences vanish everywhere on the list, the $2N$ scalar differences must give an injective map on the quotient by constant functions, so $2N\ge d_L-1$. Both bounds grow cubically with $L$.
+
+For $L=1$, the Hurwitz unit quaternions modulo sign give twelve rotations whose equally weighted average is exact. The group contains the coordinate-axis half-turns and a rotation that cycles the three axes, so its only common fixed vector is zero. A matrix that commutes with all three half-turns is diagonal, and commuting with the cycle makes all three diagonal entries equal. The group average $\operatorname{avg}_X(Xe_j e_k^{\mathsf T}X^{\mathsf T})$ is therefore a scalar matrix, and its trace determines it as $(\delta_{jk}/3)I$. The first and second moments match Haar measure, which suffices to integrate the squared readouts and squared pair differences for $L=1$. The test uses externally set common initial frames. Preparing these frames by native loops at a prescribed base point requires a separate reachability argument.
+
+### Rational Frames and Positive Rational Weights {#ou-s3-native-rational-common-frame}
+
+`ARGUED` If common initial frames can be chosen freely from unit quaternions with rational coordinates, at most $d_{2L}=\sum_{\ell=0}^{2L}(2\ell+1)^2$ frames with positive rational weights suffice to integrate both squared pair differences exactly. The same error bound then applies.
+
+Let $V_{2L}$ be the space of restrictions to $SO(3)$ of polynomials of degree at most $2L$ in the rotation entries. A degree-$k$ monomial is a matrix coefficient of the $k$-fold tensor power of the spin-one representation, in which the largest spin is $k$. Symmetric trace-free tensors realize the matrix coefficients of every $\ell\le 2L$. Thus $V_{2L}$ is precisely the space with spin bandwidth $2L$, of real dimension $d_{2L}$. Choose a basis of monomials that includes the constant $1$. Let $\Phi(X)\in\mathbb R^{d_{2L}-1}$ list the remaining basis values at frame $X$, and put $b=\int\Phi\,d\mu$.
+
+Every coordinate of $b$ is rational. Lifting to unit quaternions expresses the rotation entries as quadratic polynomials with rational coefficients. For normalized sphere measure $\sigma$ on $S^3$, any coordinate monomial with an odd exponent integrates to zero, and the even moments are
+
+$$
+\int_{S^3}q_0^{2a_0}\cdots q_3^{2a_3}\,d\sigma(q)
+=\frac{\prod_{i=0}^3(2a_i-1)!!}{\prod_{j=1}^{|a|}(2j+2)},
+\qquad |a|=\sum_{i=0}^3a_i .
+$$
+
+Here $(-1)!!=1$ and the empty product is one. The formula divides the even moments of independent standard Gaussian coordinates by the corresponding moment of the radius, since the Gaussian direction is independent of the radius and uniform on $S^3$.
+
+The convex hull of the evaluation vectors has nonempty interior in $\mathbb R^{d_{2L}-1}$ by linear independence of the basis functions, including the constant. If $b$ were on its boundary, a supporting hyperplane through $b$ would give a continuous function on $SO(3)$ of one sign and with zero Haar integral. Haar measure has full support, so the function would vanish everywhere, contradicting the same linear independence. Rational unit quaternions are dense in $S^3$ by stereographic projection. Place a small simplex around $b$ in the full convex hull and approximate its vertices by convex combinations of rational-frame evaluations, keeping $b$ in the interior of the simplex. Thus $b$ belongs to the convex hull of the rational-frame evaluations.
+
+Carathéodory's theorem gives at most $d_{2L}$ evaluation vectors. A minimal subset whose convex hull still contains $b$ is affinely independent and has positive weights. The weights are the unique solution of linear equations with rational coefficients and right-hand side, so they are rational. One can enumerate rational unit quaternions and use rational linear feasibility to find a finite convex hull containing $b$. The argument guarantees termination. This rule assumes externally set rational frames. Preparing them by native loops at the same prescribed base point requires a separate reachability argument.
+
 ### Regularity and Approximate One-Choice Equivalence {#ou-s3-one-choice-regularity}
 
 `ARGUED` For the rational loop pair, let $\alpha$ be the angle of the relative rotation $d=g^{-1}h$ and put $z=e^{i\alpha}$. Its quaternion lift has real component $a/625=562/625$. With $b=625^2$ and $j=b-a^2$, a choice of orientation gives $bz=2a^2-b+2a\sqrt{-j}$, an algebraic integer in an imaginary quadratic field. Since $2\cos\alpha=482126/390625$ is rational and nonintegral, $z$ has infinite order. A root of unity plus its inverse is an algebraic integer. For $k\ne0$, the field norm of the nonzero algebraic integer $b^{|k|}(z^{|k|}-1)$ equals the square of its complex modulus. Thus $|1-z^k|\ge b^{-|k|}$.
@@ -283,6 +351,20 @@ $$
 The comparison constants are independent of the rotation. Indeed, $\|q_jx\|_{\mathbb R/\mathbb Z}$ lies between $1/(q_j+q_{j+1})$ and $1/q_{j+1}$, and $4t\le 2\sin(\pi t)\le2\pi t$ for $0\le t\le1/2$.
 
 For $0<\gamma<1$, the power bound $M_s(\eta)=O(\eta^\gamma)$ as $\eta\downarrow0$ holds exactly when $q_{j+1}=O(q_j^{s(1-\gamma)/\gamma})$. For necessity, test the term at the $j$th denominator with $\eta=q_j^{-s}|1-z^{q_j}|$. For sufficiency, use $\min(A,B)\le A^{1-\gamma}B^\gamma$ in the displayed comparison. At the endpoint $\gamma=s/(s+1)$, the condition becomes $q_{j+1}=O(q_j)$. By the recurrence $q_{j+1}=a_{j+1}q_j+q_{j-1}$, this holds exactly when the partial quotients $a_{j+1}$ are bounded.
+
+### An Effective Power Bound for One-Choice Small Divisors {#ou-s3-one-choice-polynomial-small-divisor}
+
+`ARGUED` For the rational loop pair let $z=e^{i\alpha}$ be the relative phase, with $0<\alpha<\pi$. The primitive polynomial of $z$ is $390625Z^2-482126Z+390625$. Both roots have modulus $1$, so its absolute logarithmic Weil height is $\log625$. For an integer $k\ge1$, take $m$ nearest to $k\alpha/(2\pi)$ and fix $\log z=i\alpha$ and $\log(-1)=i\pi$. The nonzero logarithmic form $\Lambda=k\log z-2m\log(-1)$ satisfies $|\Lambda|\le\pi$. With the Baker–Wüstholz normalization the modified heights of the two bases are $\log625$ and $\pi/2$, and the modified height of the integer coefficients is at most $\log(2k)$. Thus one can take
+
+$$
+\nu=18\cdot3!\cdot2^3\cdot64^4\log 8\cdot\log625\cdot\frac{\pi}{2},
+\qquad
+|1-z^k|\ge\frac{2}{\pi}|\Lambda|>\frac{2}{\pi}(2k)^{-\nu}.
+$$
+
+[Original theorem, pp. 19–22](https://gdz.sub.uni-goettingen.de/dms/resolveppn/?PPN=GDZPPN002210908) · [Frequency separation in Appendix C](appendix-c.md)
+
+Substituting into the axis-circle modulus gives distance $O(B_s^{\nu/(s+\nu)}\eta^{s/(s+\nu)})$ from the spherical-quotient readouts at regularity budget $B_s$ and one-choice defect $\eta$. The exponent and constant are effective. The endpoint exponent $s/(s+1)$ still depends on whether the continued-fraction partial quotients of $\alpha/(2\pi)$ are bounded. The fixed algebraic rounded pair also has an infinite-order relative rotation with an algebraic eigenvalue of modulus $1$, so the same argument gives an effective power bound for that pair with its own constants. The small-divisor estimate is deterministic. Classical RH enters the separate sampling of route choices.
 
 ### Readouts with Both Left and Right One-Choice Equivalence {#ou-s3-bilateral-one-choice-quotient}
 
