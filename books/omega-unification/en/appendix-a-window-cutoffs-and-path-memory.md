@@ -37,6 +37,57 @@ $$
 
 Here the unnormalized reading uses the original spectrum's unit total mass. The rejected mass is $O(t)$, so restoring the conditional normalization changes only the higher-order remainder. Substitution of $T$ gives the stated expansion.
 
+## Rational rotational steps under the full signed zero spectrum {#ou-app-pade-arc-error}
+
+The [Euler and Cayley comparison](ch03-s04-poisson-preparations-and-clock-readouts.md) uses the unwrapped angle $\phi=\omega\Gamma$ for a draw from the full signed Poisson zero law, with fixed $\omega\ne0$. For a fixed finite mixture of centers, assign each signed zero occurrence its usual probability $W(\gamma)$ and put $A=\sum_j p_j a/Z_a(u_j)>0$. The paired positive-ordinate weight is $W(\gamma)+W(-\gamma)=2A/\gamma^2+O(\gamma^{-4})$. Classical RH supplies the real signed ordinates in this preparation. The positive zero count is $N_+(T)=T\log T/(2\pi)+O(T)$.
+
+`ARGUED` Let $B\to\infty$ and suppose a family of test functions $F_B(x)$ converges uniformly on compact subintervals of $(0,\infty)$ to a continuous function $F(x)$, with $|F_B(x)|\le C\min(x^p,1)$ for some fixed $p>1$. Then
+
+$$
+\frac{B}{\log B}\mathbb E F_B(|\Gamma|/B)\longrightarrow
+\frac A\pi\int_0^\infty F(x)\frac{dx}{x^2}.
+$$
+
+On each compact interval away from zero, the counting measure of positive ordinates $\gamma/B$, divided by $B\log B$, converges to $dx/(2\pi)$ by the count at interval endpoints. Their paired weights on this interval are uniformly $2A/(B^2x^2)+O(B^{-4})$. The compact-interval limit follows by Riemann sums. Splitting the remaining sums into dyadic blocks gives an upper bound $O(\delta^{p-1})+o(1)$ after normalization for $x\le\delta$, and upper limiting bound $O(1/M)$ for $x\ge M$. These estimates use the paired weight bound $C/(1+\gamma^2)$ and $N_+(T)=O(T\log(e+T))$. Let $\delta\downarrow0$ and $M\uparrow\infty$.
+
+`MODEL` Perform $N$ identical norm-preserving rational rotation steps with real increment $y=\phi/N$. Suppose their continuous unwrapped odd phase function $f(y)$ has $y-f(y)=\kappa y^m+o(y^m)$ at zero, with an odd integer $m\ge3$ and $\kappa>0$. Take $B=N^{(m-1)/m}/|\omega|$. The squared endpoint chord is $4\sin^2(N(y-f(y))/2)$. In terms of $x=|\Gamma|/B$ it converges on compact intervals to $4\sin^2(\kappa x^m/2)$, and is bounded by $C\min(x^{2m},1)$ from the local defect and the global chord bound. Therefore its exact leading expectation is
+
+$$
+\mathbb E\,|e^{iN f(\phi/N)}-e^{i\phi}|^2
+\sim\frac A\pi\frac{\log B}{B}\,
+2\kappa^{1/m}\Gamma(1-1/m)\cos\frac{\pi}{2m}.
+$$
+
+Here the Gamma integral follows on setting $t=\kappa x^m$ and integrating $(1-\cos t)t^{-1-1/m}$ by parts, which gives $m\int_0^\infty t^{-1/m}\sin t\,dt$. Introducing an exponential damping factor and passing to its zero-damping limit by the Dirichlet tail bound gives the stated constant. Uniform chord convergence for growing phase bands $|\phi|\le P_N$ holds exactly when $P_N=o(N^{(m-1)/m})$. At a nonzero fixed fraction of that critical phase scale the local defect tends to a nonzero constant, with a nonzero chord for a sufficiently small fraction.
+
+**The complete family of diagonal rational steps.** For a positive integer $r$, define the exponential Padé polynomial and the associated rotation
+
+$$
+P_r(z)=\sum_{k=0}^r\frac{(2r-k)!r!}{(2r)!(r-k)!k!}z^k,\qquad R_r(y)=\frac{P_r(iy)}{P_r(-iy)}.
+$$
+
+The ratio is well-defined for every real $y$ and has unit modulus. Its continuous phase $f_r$, with $f_r(0)=0$, obeys
+
+$$
+1-f_r'(y)=\frac{[r!/(2r)!]^2 y^{2r}}{|P_r(iy)|^2}.
+$$
+
+`ARGUED` Write $h(t)=t^r(1-t)^r$. Finite integration by parts, terminating because $h$ is a polynomial of degree $2r$, gives
+
+$$
+e^zP_r(-z)-P_r(z)=\frac{(-1)^r z^{2r+1}}{(2r)!}\int_0^1 e^{tz}t^r(1-t)^r\,dt.
+$$
+
+Indeed the boundary derivatives below order $r$ vanish, while $h^{(r+k)}(0)=(r+k)!(-1)^k\binom rk$ and $h^{(r+k)}(1)=(-1)^{r+k}h^{(r+k)}(0)$. Reindexing the boundary sum by $r-k$ gives the displayed identity. It implies that the logarithmic derivative of $P_r(z)/P_r(-z)$ is $1+O(z^{2r})$ near zero. Thus the polynomial
+
+$$
+P_r(z)P_r(-z)-P_r'(z)P_r(-z)-P_r(z)P_r'(-z)
+$$
+
+vanishes through degree $2r-1$. Its degree is at most $2r$, and its leading coefficient is $(-1)^r[r!/(2r)!]^2$. Substituting $z=iy$ proves the derivative identity. If $P_r(iy)$ vanished, that polynomial identity would force $y=0$, contrary to $P_r(0)=1$. Its real coefficients give conjugate numerator and denominator, so the step preserves the norm exactly. For rational $y$ its Cartesian coordinates are rational.
+
+Its local phase defect is $[r!/(2r)!]^2y^{2r+1}/(2r+1)+o(y^{2r+1})$. Hence the full-law RMS error has order $N^{-r/(2r+1)}\sqrt{\log N}$, with the exact constant above. In particular the ordinary Cayley step has $(m,\kappa)=(3,1/12)$, and the fourth-order ratio $(1+iy/2-y^2/12)/(1-iy/2-y^2/12)$ has $(m,\kappa)=(5,1/720)$. These are errors of repeated rational approximations to an unwrapped continuous rotation. The exact arc rotation composes with zero integration error. Both rational steps preserve the norm at every increment, so the residual error here measures phase rather than norm drift.
+
 ## Three-time memory and independent record counts {#ou-app-window-memory}
 
 Prepare uniform labels $i$ from the first three zero pairs. Conditional on that label, the two phase gains have reversal contrasts $v_1(i)=D(\gamma_i)$ and $v_2(i)=D(\gamma_i/2)$. Together with the constant they span all functions of the three labels, so independent phase readouts can measure the real and imaginary parts of the character used below.
