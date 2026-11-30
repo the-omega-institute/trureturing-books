@@ -303,15 +303,16 @@ Such a real input always exists because $(x+y)^2=(1-s)(2+3s)/2$ and $(x-y)^2=(1-
 
 On the great sphere through the three points, the magnitude of the Levi-Civita transport angle around the triangle is its spherical excess $2\arctan((1-s)/(1+s))$, with leading term $a^2/2$. This follows from the Gram determinant $(1-s^2)^2$ and the spherical solid-angle formula. `MODEL` To match the arrival event and proper time as well, use the static product above with $\ell=R\arccos(s^2)/c$, $h=2Ra/c$, and the waiting and motion schedules for a common speed limit. The gate action, geometric turn, two elapsed times and loop transport then all admit readings on the same family of initial states.
 
-`ARGUED` With the same two gates and a rational projective spinor input, exact equal-leg right turns cannot shrink arbitrarily far. Take homogeneous coordinates $(w,x,y,z)$ and write $N$ for the squared norm. The numerators of the two leg cosines differ by $2z(x+y)$, so equal legs require $z=0$ or $y=-x$. On $z=0$ the right-angle equation is $w^2(x^2+y^2-3xy)=xy(x^2+xy+y^2)$. For $y\ne0$ put $u=x/y$ and $Y=(w/y)(u^2-3u+1)$ to obtain
+`ARGUED` Requiring rational projective inputs for these same two gates gives an explicit lower bound on angular length. Take homogeneous coordinates $(w,x,y,z)$. The leg cosine numerators differ by $2z(x+y)$, so equal legs require $z=0$ or $y=-x$. On $z=0$ the right-angle equation is $w^2(x^2+y^2-3xy)=xy(x^2+xy+y^2)$. If $xy\ne0$, write $x=gm,y=gn$ with coprime integers $m,n$. Put $M=mn$, $D=m^2-3mn+n^2$, $C=D+4M$. Then $(w/g)^2=MC/D$. Since $C>0$, a rational solution requires $M,D>0$. The denominator $D$ is odd and satisfies $\gcd(D,M)=1$, making it coprime to $MC$. A reduced rational square has square denominator, so $D$ is a square. Thus $X=m/n>0$ would give a rational point on $Y^2=X^3+X^2+X$. This elliptic curve has rational rank $0$ and its only finite rational point is $(0,0)$, excluding that case. When $xy=0$ only fixed points or quarter arcs occur. [Equation and rational point group of elliptic curve 48.a5](https://www.lmfdb.org/EllipticCurve/Q/48.a5)
+
+On the plane $y=-x$, if $x\ne0$, put $t=z/x,h=w/x$. The right-angle condition reduces to $h^2(t^2+2t+5)=-(2t^3+t^2+4t+1)$. Eliminating $h^2$ gives the common leg cosine
 
 $$
-Y^2=u(u^2+u+1)(u^2-3u+1).
+s=-\frac{2(t+1)}{t^2+3},\qquad
+\frac13-s=\frac{(t+3)^2}{3(t^2+3)} .
 $$
 
-The quintic is squarefree and its smooth projective model has genus $2$. Faltings's theorem gives finiteness of its rational points. Thus rational exact solutions in this plane give only finitely many nondegenerate angular lengths. The case $y=0$ contributes only fixed points or quarter arcs. [Faltings on finiteness of rational points](https://doi.org/10.1007/BF01388432)
-
-On the other plane $y=-x$, put $d=2x^2+z^2>0$. The common leg cosine is $s=(w^2-x^2)/(w^2+d)$. Multiplying the numerator of the projected tangent inner product by $N^2$ gives $w^2(5x^2+2xz+z^2)+(x^2+2xz)d-x^4$. This is at least $w^2d/2-2d^2$, since the first parenthesis is at least $d/2$, with $2|xz|\le d$ and $x^2\le d/2$. For $s>4/5$ one has $w^2>4d$ and the numerator is strictly positive. Both planes therefore exclude rational exact equal-leg right turns along a sequence shrinking to zero for these two specified gates.
+Equality requires $t=-3$ and $h^2=7$, impossible for rational $h$. If $x=0$ only fixed points or quarter arcs remain. Together the two cases show that every nondegenerate exact equal-leg right turn from rational inputs for these specified gates has angular leg length strictly greater than $\arccos(1/3)$. The real-input construction reaches arbitrarily small scales.
 
 `CERT` Integer inputs still give a controlled approximation. Starting from $(x,y)=(3,1)$ iterate $(x,y)\mapsto(3x-y,x)$, preserving $x^2-3xy+y^2=1$. Put $t=xy$ and take the primitive input $(8t+1,4x,4y,0)$. The legs remain exactly equal and the two-gate and single-gate actions still coincide. With $a$ the common angular length, $a\sim t^{-1/2}$ and the exact corner cosine is $1/[2(2t+1)(8t+3)^2]\sim a^6/256$. The first input is $(25,12,4,0)$ and its corner cosine is $1/10206$. Both the finiteness argument and the approximation apply independently of the Riemann hypothesis.
 
