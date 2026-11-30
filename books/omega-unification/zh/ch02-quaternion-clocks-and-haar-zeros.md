@@ -80,10 +80,10 @@ $$
 
 同样的读法可用于《量子几何》§38.18 的双侧算子 $H_{a,b}(q)=a q\bar b$。对有序算子对 $X=H_{U_L,U_R}$、$Y=H_{V_L,V_R}$，分别读取左、右两侧的四个伴随旋转迹。单独把 $X$ 或 $Y$ 取负不改变这八个读数。要判断两组有序算子对是否能通过同一个保向框架变换对齐，还须比较这些中心符号。令 $(x_s,y_s,z_s)$ 为侧 $s$ 的三个带符号半迹，并取普通复数
 
-$
+$$
 C_s=(x_s+i y_s z_s,\ y_s+i x_s z_s,\ z_s+i x_s y_s),
 \qquad Z_j=C_{L,j}\overline{C_{R,j}}\quad(j=1,2,3).
-$
+$$
 
 更换 $X,Y$ 的提升符号 $(\epsilon,\delta)$ 时，两侧对应的三项都分别乘以 $\epsilon,\delta,\epsilon\delta$，故 $Z_j$ 保持。若改变的是算子本身的中心符号，可只换一侧提升，三项 $Z_j$ 就分别带出这三个符号。
 
@@ -353,7 +353,28 @@ $$
 
 在这个失谐处，尖截断公式的主项正比于 $\int_1^{1+a}e^{2\pi iv}\,dv$。单位宽度的积分为零，宽度为 $\sqrt2$ 的积分模为 $\lvert\sin(\pi\sqrt2)\rvert/\pi>1/4$。将尖截断误差换为 $B_a$ 的尺度时，两项误差之和还要乘 $2\pi/(Y\sqrt{x})$，其中 $x=e^\omega$。由 $3/2<x<5/2$，附录 C.1 给出的误差界为 $14\cdot10^6[(5/2)\log^2(32Y)+4\log(8Y)]/Y<1/512$，所以 $|B_1|<1/512$ 而 $|B_{\sqrt2}|>1/10$。 [附录 C.1](appendix-c.md#尖截断的陆道和) · [冻结的窗积分模长公式](lean:D5/S3/Fourier/WindowDiffraction.window_fourier_amplitude)
 
-取 $\sum_a D_{a,3}\overline{D_{a,2}}$ 的单位复相位。每个窗内的乘积等于 $|B_a|^2 e^{i\phi}$，即使两路同乘一个单位复数也一样。先从 $\mathbf e_3$ 转到 $\mathbf e_1$，再绕 $\mathbf e_3$ 转到 $\mathbf e_2$，两次端点读数分别为 $1$ 和 $i$。若以端点为单位状态，已知记忆窗为 $\mathbf e_1$ 张成的直线，则两个端点的投影平方分别为 $1$ 和 $0$。 [双窗推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266951999)
+取得两路最高复系数后，取 $\sum_a D_{a,3}\overline{D_{a,2}}$ 的单位复相位。每个窗内的乘积等于 $|B_a|^2 e^{i\phi}$，即使两路同乘一个单位复数也一样。先从 $\mathbf e_3$ 转到 $\mathbf e_1$，再绕 $\mathbf e_3$ 转到 $\mathbf e_2$，两次端点读数分别为 $1$ 和 $i$。若以端点为单位状态，已知记忆窗为 $\mathbf e_1$ 张成的直线，则两个端点的投影平方分别为 $1$ 和 $0$。 [双窗推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266951999)
+
+**未知权重下的三设置读数（ARGUED）。** 若共同谱权未知，提取最高复系数也需要付出设置代价。另以 [@thm-ou-ch03-imported-rh] 中的经典 RH 为输入，在 $(Y,2Y]$ 内按重数计入正零点纵坐标，令 $z_\gamma=e^{i\gamma\log 2/6}$。两路以 $(\log 2)\gamma/d+t+\phi$ 入同一个宽为 $\pi/3$ 的中心门，仍用二阶与三阶费耶尔核平滑。记 $M_k=\langle w z_\gamma^k\rangle$，其中未知正权 $w$ 的均值为一，每次准备后在两路及所有设置中保持固定。令 $Q_d$ 为归一化计数，$U=Q_2-1/6$、$V=\sqrt3(Q_3-1/6)$，并记 $a_0=\alpha_2/9600$。
+
+对方位 $\phi=0$，取 $M_6=i/9600$、$M_2=M_3=M_4=0$。对方位 $\phi=\pi/2$，另取 $M_6=-i/9600$、$M_2=-(1+i)/43200$、$M_3=M_4=0$。这些小矩可在充分高的同一真实零点窗上实现。具体地，令 $X$ 收集 $z_\gamma^k$ 的实部与虚部（$k=2,3,4,6$），均值与协方差分别为 $\mu$ 和 $S$。由附录 C.1，$\mu\to0$、$S\to I/2$。以 $m$ 表示所需实矩向量，取 $w=1+(X-\mu)^{\mathsf T}S^{-1}(m-\mu)$ 即可实现所需矩，且充分高时 $1/2\le w\le3/2$。
+
+写 $z=e^{it}$，两种准备均有 $U=2a_0\operatorname{Re}(iz^2)$，而三阶读数分别为 $V_0=2a_0\operatorname{Re}(iz^3)$、$V_{\pi/2}=2a_0\operatorname{Re}(-z^3+(1-i)z)$。在 $t=0,\pi,\pi/2$ 三个设置下，两个方位的有序读数均为 $(0,0),(0,0),(0,2a_0)$。
+
+改用接近等边三点的设置 $t_j=\Theta+2\pi j/3+s h_j$，其中 $\Theta$ 在准备完成后均匀抽取并记录，$s>0$。取 $h_0=0$，并令
+
+$$
+h_1=\frac29\cos\Theta-\frac{2}{3\sqrt3}\sin\Theta,\qquad
+h_2=-\frac29\cos\Theta-\frac{2}{3\sqrt3}\sin\Theta.
+$$
+
+按循环下标令 $\lambda_j=\sin(t_{j+2}-t_{j+1})$，则 $\sum_j\lambda_j e^{it_j}=0$。组合读数
+
+$$
+R_s=\frac16\sum_j V(t_j)-\frac1{2s}\sum_j\lambda_j U(t_j)
+$$
+
+在上述两组准备中分别趋于 $0$ 与 $a_0(\sin3\Theta-\cos3\Theta)$。数值复算（NUM）取 $\Theta=0$、$s=0.01$ 时，两个残差除以 $a_0$ 后约为 $0$ 与 $-1.001267$。若每个原始归一化计数有至多 $\epsilon$ 的误差，残差中由此产生的误差至多为 $(3/(2s)+\sqrt3/2)\epsilon$。接近等边的几何布局可以压低截断偏差，同时会放大计数误差。[三设置的随机判决界、不可达到性证明与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268655064)
 
 **带宽内最高三个谐波的偏移读数。** 取均匀的相位原点 $\tau$，独立地以已知概率 $p_i$ 选取并记录标签 $i$。从相应的非负归一化三角多项式密度 $J_i$ 抽取一个偏移 $h$，对所有零点共用这个偏移。密度的次数至多为 $K$。给定原点和标签的 $A_{\tau+h}(T)$ 条件均值，把 $A_\tau(T)$ 的第 $k$ 个 Fourier 系数乘以 $\widehat J_i(-k)$。保留标签时，第 $k$ 个模态的平方增益为 $\sum_i p_i|\widehat J_i(k)|^2$。
 
