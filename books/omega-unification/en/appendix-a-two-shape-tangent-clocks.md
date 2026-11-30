@@ -44,6 +44,10 @@ $$
 
 The denominator is positive at each known finite bandwidth. A single weakest harmonic attains the bound.
 
+`ARGUED` Once equal-leg symmetry and an angular bandwidth $b$ have been calibrated independently, how many signed $2:1$ residual readings suffice to test isotropy? Write $x=8\theta$ and express $h(\theta+\delta)-h(\theta)$ as $R(x)$. This is a real trigonometric polynomial of degree at most $b$ with zero constant term. Its values on the nodes $x_j=2\pi j/(2b+1)$ sum to zero. Measure any $2b$ of these signed values. The remaining value is the negative of their sum. Discrete Fourier inversion recovers all of $R$, and the preceding translation operator then recovers $h-\bar h$. Fewer than $2b$ predetermined scalar comparisons cannot test all such clocks. The residual space has real dimension $2b$, and each reading supplies one linear equation. Translation minus the identity is invertible on these modes, and an additive constant makes the corresponding angular clock positive.
+
+If each of the $2b$ measured residuals has absolute value at most $\eta$, the normalized root mean square residual around the entire circle satisfies $\|R\|_2\le\sqrt{2b}\,\eta$. The discrete mean of $|R|^2$ on these nodes equals its circle mean exactly. The omitted residual is at most $2b\eta$ in magnitude, giving the bound. Prescribe $\eta$ at every measured point and $-2b\eta$ at the omitted one. The unique trigonometric interpolant attains the bound. This count is for signed readings and assumes a rotatable preparation frame and a calibrated angular bandwidth.
+
 ## Classifying signed readings {#ou-clock-signed-shapes}
 
 `ARGUED` A directed projection such as $F(x,y)=x$ is exactly additive for both right triangles and their mirror orientations. Fix any $R>0$ and let $F$ be real and continuous on the punctured disk $0<r<R$. Impose the composition tests for the isosceles triangle and both mirrored $2:1$ triangles in every orientation and at every scale for which all three displacements lie in the disk. The possible readings are exactly
