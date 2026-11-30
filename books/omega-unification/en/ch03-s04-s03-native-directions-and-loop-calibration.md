@@ -157,6 +157,25 @@ This gain is attainable. With $w(z)=c/(1+|z|^2)$ for $c>0$, one has $-\Delta\log
 
 In this sphere model the tangent rotation has angle magnitude $2\Phi_R(p)$. Native addresses $30030,6006$ in this section already give the cosine and sine of this doubled angle, so the rotation modulo $2\pi$ can be read from two return probabilities. For the horizontal lift convention $e^{-i\Phi_R(p)}$ the corresponding oriented conjugation rotation is $-2\Phi_R(p)$, with direction fixed by frame convention. Identifying tangent rotation with physical timing or spacetime transport requires an additional physical calibration.
 
+`ARGUED` Which readings agree for direct and orthogonally broken geodesics in the metric selected by global phase compatibility? The density $c/(1+|z|^2)$ gives the round sphere of radius $s=c/2$. Take an isosceles right spherical triangle with physical leg length $\ell$, and write $\alpha=\ell/s<\pi/2$. The direct side has length $d=s\arccos(\cos^2\alpha)$. Measuring time by $T(L)=-K\log\cos(L/s)$ with $K>0$ gives $T(d)=2T(\ell)$. At the same time, the angle magnitude through which the tangent frame rotates around the triangle is its spherical excess
+
+$$
+E=2\arctan\!\left(\tan^2(\alpha/2)\right)
+=\frac{\ell^2}{2s^2}+O((\ell/s)^4).
+$$
+
+The formula follows from the spherical half-area formula or by taking the scalar triple product of the three unit vertex vectors divided by one plus their three pairwise inner products. This gives $\tan(E/2)=\sin^2\alpha/(1+\cos\alpha)^2$. Even when the logarithmic times agree exactly, the relative Hopf phase has magnitude $E/2$. At a common constant speed $v>0$, the sum of the leg times minus the direct time is $\delta=(2\ell-d)/v=(2-\sqrt2)\ell/v+O(\ell^3/(vs^2))$. Both comparisons use shortest geodesic arcs on the same sphere.
+
+Feed this time difference, in fixed common units, to the chapter's full symmetric Poisson zero spectrum under classical RH, retaining the same zero on both routes. With the short-delay expansion $1-\Re F(t)\sim(A/2)|t|\log(1/|t|)$ and fixed $s,v$, the constant-speed mean cosine loss obeys
+
+$$
+\lim_{\ell\downarrow0}
+\frac{1-\Re F(\delta)}{\ell\log(s/\ell)}
+=\frac{A(2-\sqrt2)}{2v}.
+$$
+
+The same instrument gives zero loss with the logarithmic timing above. Thus constant-speed timing and geometric frame phase have different observable scales as these arcs shrink. Identifying the readouts with one physical time requires an additional conversion law.
+
 ### What is preserved after repeated S-arcs? {#ou-s-arc-repeated-observations}
 
 `ARGUED` Which equal-arrival S-arcs have the same labeled frame returns as the outer semicircle? Use the same endpoint calibration for both and compare their relative fiber multiplier $e^{-i\Phi_R(p)}$ with the identity. The complete labeled return data have root-mean-square difference $|\sin\Phi_R(p)|/\sqrt8$. In one traversal with $0<p<1$ the difference can vanish only at $\Phi_R=\pi$, since $0<\Phi_R<F_R<2\pi$. This occurs for exactly one fraction if $a=R^2>1$, namely
