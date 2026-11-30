@@ -13916,6 +13916,19 @@
       "line": 120,
       "signature": "theorem unit_perpendicular_pair (a b : Space) : ∃ n : Space, ‖n‖ = 1 ∧ ⟪a, n⟫_ℝ = 0 ∧ ⟪b, n⟫_ℝ = 0"
     },
+    "D5/S3/Geometry/UnitQuaternions/HurwitzEndpointMoment.native_coincidence_iff": {
+      "module": "D5/S3/Geometry/UnitQuaternions/HurwitzEndpointMoment",
+      "name": "D5.S3.Geometry.UnitQuaternions.HurwitzEndpointMoment.native_coincidence_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:543186071db0cc0eef579cbd4969a4847cf4e44ff72fca5e2b0079c21d4973b2",
+      "line": 155,
+      "signature": "theorem native_coincidence_iff (length : Option ℕ) (a : ℝ) (ha : 0<a) (hb : a<Real.pi/4) : coincides length (Real.tan a) ↔ a=Real.pi/8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/HilbertOperators/DavisKahanProjector.opNorm_le_div_of_comp_sub_comp_eq": {
       "module": "D5/S3/HilbertOperators/DavisKahanProjector",
       "name": "TauCeti.ContinuousLinearMap.opNorm_le_div_of_comp_sub_comp_eq",

@@ -62,6 +62,18 @@ Indeed, write $z=(a\cdot v)^2$. In each set of lines the mean of $z$ is $1/3$. T
 
 Can repetitions of the same relative rotation $Q$ distinguish all rotation angles? Write $L_n=L(\cos n\beta)$ for the seven-ray mean on $Q^n$. If two different principal angles with cosines $c,d$ give equal $L_1$, factoring the difference of the two quadratic values yields $c+d=-1/2$. Their double-angle cosines $2c^2-1$ and $2d^2-1$ are distinct, since $c^2=d^2$ would force $c=-d$. If $L_2$ also agrees, the double-angle cosines must likewise sum to $-1/2$. Thus $c^2+d^2=3/4$ and $cd=-1/4$, giving $c,d=(-1\pm\sqrt5)/4$, the cosines of $2\pi/5$ and $4\pi/5$. Conversely, for both angles $L_n=0$ when $5\mid n$. For every other $n$ the cosine stays in the same two-element set and $L_n=2/3$. The first two means therefore distinguish all remaining principal angles, while the pair of order-five angles has the same sequence of means at every positive power.
 
+`ARGUED` Higher moments from a single transport distinguish the two order-five angles. Draw a unit input $v$ uniformly on the sphere and put $U=a\cdot v$ and $C=v\cdot Qv=c+(1-c)U^2$. Unoriented outputs give $|C|$, so every even moment $M_{2j}=\mathbb E[C^{2j}]$ is observable. The variable $U$ is uniform on $[-1,1]$. Since the integrand is even, the integral for $M_r$ reduces to $u\in[0,1]$. Integrating the derivative of $u[c+(1-c)u^2]^r$ gives $(2r+1)M_r=1+2rcM_{r-1}$ with $M_0=1$. Substituting $c_\pm=(-1\pm\sqrt5)/4$ into the recurrence yields
+$$
+M_2=\frac13,\qquad M_4=\frac{11}{63},\qquad M_6(c_\pm)=\frac{111}{1001}\pm\frac{8\sqrt5}{3003}.
+$$
+Six is therefore the lowest positive even order that distinguishes the two angles. This measurement uses uniform spherical preparation or quadrature exact through degree twelve in the input coordinates. The seven-ray formula above uses exactness through degree four.
+
+`ARGUED` An individual unoriented reading can distinguish these two rotations with a one-sided threshold. Write $a=c_+$, $b=c_-$ and $Y=|v\cdot Qv|$. Suppose each reported value $X$ satisfies $|X-Y|\le\delta$, with $0\le\delta<a/2$. Record a hit when $X<a-\delta$. At cosine $a$ we have $Y\ge a$, so a hit is impossible. At cosine $b$, every $Y<t=a-2\delta$ guarantees a hit. Reporting $X=Y+\delta$ attains this worst case. Since $U^2$ has distribution function $z\mapsto\sqrt z$ on $[0,1]$, the single-trial worst-case hit probability is
+$$
+p(t)=\sqrt{\frac{t-b}{1-b}}-\sqrt{\frac{-t-b}{1-b}}.
+$$
+For independent uniform input directions the worst-case probability of missing all $N$ times is $(1-p(t))^N$, even when the measurement errors are dependent. The least $N$ making that probability less than $1\%$ is $16,17,19,25$ for $\delta=0,1/100,1/40,1/20$, respectively. For instance, at $\delta=1/20$ the miss probabilities at $24$ and $25$ trials are about $0.010098$ and $0.008338$. With exact readings, using the fixed cutoff $1/4$ in place of $a$ gives $p(1/4)\approx0.209228$ and requires $20$ trials. These counts use a fresh uniform input for every trial.
+
 `ARGUED` In the model that recalibrates the negative component by one left multiplication, adding the fourth body diagonal gives an error bound at arbitrary rotation angles. Add the word $(78,462,385,65)$ to the three four-gate circuits above. For each word measure the return chord $d_j$ on any known signed unit spinor, and put $E^2=\sum_{j=1}^4 d_j^2/4$. Write $0\le\beta\le\pi$ for the spatial rotation angle of the frame and $t=1-\cos\beta$. Then
 
 $$
@@ -171,6 +183,21 @@ then the endpoint chord of every word admissible under both clocks and budgets i
 Evaluating the $64$ recalibrated gates at $q$ gives only the signed overlaps $1,2/3,0,-1/3$. Exactly four gates fix $q$. While those gates are used, the implemented state stays within $\delta$ of $q$. For any linear isometry $H$ the overlap function $x\mapsto x\cdot Hx$ changes by at most $2\|x-x'\|$ on the unit sphere. Hence the first gate that does not fix $q$ would have overlap at most $2/3+2\delta$ and would exceed the implemented budget on that step alone. Now execute the same reference word from both $q$ and $y$. Their pointwise distance stays at $\|y-q\|$. Each accepted reference overlap from the prepared state is at least $e^{-T_{\rm ref}/K}$, so the reference path from $q$ has strictly positive overlaps throughout. Its endpoint belongs to the preceding list of $17$ states and lies within chord $1$ of $q$. Two triangle inequalities give the stated bound, regardless of word length.
 
 For example, take $\delta=0.01$, $T_{\rm imp}=0.3K$ and $T_{\rm ref}=2K$. The word $(154,1,154)$ is admissible for every such preparation. Its implemented step chords are at most $2\delta$, so its total implemented time is at most $-3K\log(1-2\delta^2)<0.00061K$. Its reference overlaps are at least $5/6-2\delta,2/3-2\delta,1/2-2\delta$, respectively, and its reference time is below $2K$. This word gives endpoint discrepancy at least $0.98$, while every word satisfying both budgets gives discrepancy at most $1.02$.
+
+### Relative composition error between subdivision scales {#ou-clock-relative-subdivision}
+
+`ARGUED` Use the logarithmic angle coordinate $x=-\log\cos a$, which adds across the two legs of a spherical right triangle. Let $f(0)=0$ and suppose the tolerated defect satisfies $|f(x+y)-f(x)-f(y)|\le\varepsilon(x+y)$ for $x+y\le L$. For a positive integer $n$, put $k=\lfloor\log_2 n\rfloor$. The sharp bound on the difference of calibrated slopes is
+
+$$
+\left|\frac{f(L)}L-\frac{f(L/n)}{L/n}\right|
+\le\varepsilon\left(k+2-\frac{2^{k+1}}n\right).
+$$
+
+Combine the $n$ subarcs of coordinate $L/n$ by a binary tree. Each merger costs at most $\varepsilon$ times the total coordinate below that node. The total is bounded by $\varepsilon L$ times the mean leaf depth. Starting with $2^k$ leaves at depth $k$ and expanding $n-2^k$ of them gives $2^{k+1}-n$ leaves at depth $k$ and the others at depth $k+1$, yielding the displayed bound.
+
+For sharpness write $d=L/n$ and $f(x)=\varepsilon dG(x/d)$. Take $G=0$ on $[0,1]$ and $G(z)=(j+2)z-2^{j+1}$ on $[2^j,2^{j+1}]$ for integers $j\ge0$. Convexity gives $0\le G(x+y)-G(x)-G(y)\le G(x+y)-2G((x+y)/2)$. The last expression is at most $x+y$, with equality whenever $x+y\ge2$. This gives an admissible continuous nondecreasing clock attaining the slope difference.
+
+For $\varepsilon>0$, the continuous increasing reading $f(x)=\varepsilon x\log_2(eL/x)$ for $0<x\le L$ has the same defect bound. Its defect divided by $\varepsilon(x+y)$ is the binary entropy of $x/(x+y)$, at most one. Its slope $f(x)/x$ grows unboundedly as $x$ tends to zero. [Subdivision bound and attaining readings](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291740351)
 
 ## Clock comparisons on closed routes
 
@@ -318,7 +345,7 @@ The worst local amplification factor $4$ is the smallest possible under these co
 
 ## Rational cubature at one native clock time {#ou-app-exact-native-prefix-cubature}
 
-The prefixes, loop clock and frame distribution come from [equal-clock native prefix calibration](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-prefix-calibration).
+The prefixes, loop clock and frame distribution come from [equal-clock native prefix calibration](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-prefix-calibration). [Two-step mixing](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing) specifies the rational loop pair $g,h$, their averaging operator $P$, the two-step norm $q$, and the covering exponent $\beta$. The [finite common-frame test](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-common-frame) gives the moment conditions for the band-limited space.
 
 `ARGUED` For $L\ge1$, sufficiently dense prefix coverage lets us choose new weights so that native frames of exact word length $n$ integrate $V_{2L}$ exactly. Here $V_{2L}$ is the real space of spin at most $2L$, of dimension $d=d_{2L}=\sum_{\ell=0}^{2L}(2\ell+1)^2$. Start with Euler-angle cubature of bandwidth $2L$, which integrates the square of every readout in this space. Write $X_i,p_i$ for its nodes and positive normalized weights. Replace each node by a reachable frame $X_i'$ at distance at most $r$. The weighted derivative estimate gives
 

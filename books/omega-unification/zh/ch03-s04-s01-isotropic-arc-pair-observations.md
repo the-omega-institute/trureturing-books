@@ -53,7 +53,7 @@ $$
 =|K|\sqrt{\frac{5+35(t\cdot s)^2}{8}}.
 $$
 
-正交入射线达到最小增益 $|K|\sqrt{5/8}$，两线相合的极限给出上确界 $|K|\sqrt5$。反演的最坏割线增益是最小正向增益的倒数。这里的唯一性以入射线为单位，反向 $t$ 与 $-t$ 给出同一读数。在[可调速的静态时空模型](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)中，两条路线可以有相同的抵达事件和固有时（`MODEL`）。从共同终点作各向同性续接，并在同一探测标架中比较，四阶读数仍能分辨不同的入射线。若用经典 RH 下实际零点的凯莱角 $d=2\arctan(1/(2\gamma))$ 标定第一段，原始投影的四阶正向增益随高度按 $\gamma^{-4}$ 衰减。若改用归一化方向 $X/r_*$，增益中的 $r_*^4$ 随之消去。
+正交入射线达到最小增益 $|K|\sqrt{5/8}$，两线相合的极限给出上确界 $|K|\sqrt5$。反演的最坏割线增益是最小正向增益的倒数。这里的唯一性以入射线为单位，反向 $t$ 与 $-t$ 给出同一读数。在[可调速的静态时空模型](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)中，两条路线可以有相同的抵达事件和固有时（`MODEL`）。从共同终点作各向同性续接，并在同一探测标架中比较，四阶读数仍能分辨不同的入射线。由 [@thm-ou-ch03-imported-rh] 将实际非平凡零点写成 $\rho=1/2+i\gamma$。若用它的凯莱角 $d=2\arctan(1/(2\gamma))$ 标定第一段，原始投影的四阶正向增益随高度按 $\gamma^{-4}$ 衰减。若改用归一化方向 $X/r_*$，增益中的 $r_*^4$ 随之消去。
 
 若能在同一条已实现轨迹上独立制备两对读数态，第一对续弧的终点也能区分两条路线。每对各自均匀选择一根坐标霍普夫轴，把原起点和终点的读数态作单态测量。取 $a=b=d=\varepsilon$。对充分小的正 $\varepsilon$，折行路线减去直达路线的两次都点击概率差为 $3\varepsilon^8/16+O(\varepsilon^{10})$。这一系数会随选向装置改变。例如在折行路线取体轴 $i,j$，在直达路线取 $j$，两条路线各将整套标架均匀旋转以配平初始终点分布。用 §38.18 的八个右卦等概率共轭入射体轴，从四个带符号正交方向中选取下一段的轴。该装置保留上段的二阶矩递推，而两次都点击的概率差变为 $-\varepsilon^8/6+O(\varepsilon^{10})$。两种装置在偶数步给出相同的单次点击概率，同一轨迹的两份读数保留了选向方式的区别。[64 个有序右卦对的四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272171155)
 
@@ -513,7 +513,7 @@ $$
 
 ### 同一原生钟时上的精确求积 {#ou-s3-native-exact-prefix-cubature}
 
-`ARGUED` 同一固定深度的原生闭路可实现精确求积。带宽为 $L$ 时，若所有长度为 $n$ 的前缀对旋转标架覆盖得足够密，重选至多 $d_{2L}$ 个标架并赋予正有理权，就能积分 $V_{2L}$ 中的每个读数。也可以直接用两步混合控制矩。例如 $L=1$ 时，四个自旋的有理证书给出可用深度 $354$。若从实际零点取词，则在经典 RH 下，总变差误差小于 $1/136$ 也足够。[覆盖半径、矩判据与有限自旋证书](appendix-a-native-gate-calibration-and-clocks.md#ou-app-exact-native-prefix-cubature)
+`ARGUED` 若长度为 $n$ 的前缀对旋转标架覆盖得足够密，可在至多 $d_{2L}$ 个标架上取正权，精确积分 $V_{2L}$ 的每个读数。旋转矩阵元为有理数时，权重也可取有理数。对两步混合所用的那对有理闭路，$L=1$ 时四个自旋的证书给出可用深度 $354$。以 [@thm-ou-ch03-imported-rh] 为临界线输入，从实际零点取词时，总变差误差小于 $1/136$ 也足够。在固定的物理圆角闭路上，覆盖论证给出旋转矩阵元所在数域内的正权。[八个实嵌入的构造](#ou-s3-rounded-positive-rational-cubature)在共同长度 $N=8n$ 上给出正有理权，支撑至多 $1+8(d_{2L}-1)$ 个词。[覆盖半径、矩判据与有限自旋证书](appendix-a-native-gate-calibration-and-clocks.md#ou-app-exact-native-prefix-cubature)
 
 ### 带宽尺度上的原生标架精确求积 {#ou-s3-native-bandwidth-cubature}
 
