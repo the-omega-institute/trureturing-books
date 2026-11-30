@@ -508,6 +508,33 @@ The comparison constants are independent of the rotation. Indeed, $\|q_jx\|_{\ma
 
 For $0<\gamma<1$, the power bound $M_s(\eta)=O(\eta^\gamma)$ as $\eta\downarrow0$ holds exactly when $q_{j+1}=O(q_j^{s(1-\gamma)/\gamma})$. For necessity, test the term at the $j$th denominator with $\eta=q_j^{-s}|1-z^{q_j}|$. For sufficiency, use $\min(A,B)\le A^{1-\gamma}B^\gamma$ in the displayed comparison. At the endpoint $\gamma=s/(s+1)$, the condition becomes $q_{j+1}=O(q_j)$. By the recurrence $q_{j+1}=a_{j+1}q_j+q_{j-1}$, this holds exactly when the partial quotients $a_{j+1}$ are bounded.
 
+### The Sharp Bandwidth Constant for One Comparison {#ou-s3-native-one-choice-sharp-bandwidth}
+
+`ARGUED` Let $F\in V_L$ be a real-valued readout with $L\ge1$, and let $\Pi F$ be its right average over the axis circle of the relative rotation $d=g^{-1}h$. By translation invariance of Haar measure, the one-comparison defect is $\eta=\|R_gF-R_hF\|_2=\|F-R_dF\|_2$. For the original rational loop pair, the angle $\alpha$ satisfies $c=\cos\alpha=241063/390625$.
+
+Decompose the readout orthogonally by axis-circle frequency. The average $\Pi$ retains frequency zero. On the real component of frequency $k$, the operator $I-R_d$ multiplies the squared norm by $|1-e^{ik\alpha}|^2=2(1-T_k(c))$, where $T_k$ is the Chebyshev polynomial. The smallest constant for which $\|F-\Pi F\|_2\le C_L\eta$ holds is therefore
+
+$$
+C_L=\left[2\min_{1\le k\le L}(1-T_k(c))\right]^{-1/2}.
+$$
+
+For a minimizing frequency $k$, a real spin-$k$ matrix coefficient can be chosen entirely in that frequency, attaining equality. If $e^{i\alpha}$ were a root of unity, then $2c=e^{i\alpha}+e^{-i\alpha}$ would be an algebraic integer. Here $2c$ is rational and nonintegral, so every positive-frequency defect coefficient is strictly positive.
+
+Set $a=241063$ and $b=390625$ and compare the frequencies using the integers $P_k=b^kT_k(c)$. The Chebyshev recurrence becomes
+
+$$
+P_0=1,\qquad P_1=a,\qquad P_{k+1}=2aP_k-b^2P_{k-1}.
+$$
+
+Exact comparisons through $k=104$ give successive record frequencies $1,6,7,104$ for the smallest defect. Each open interval follows by squaring its rational endpoints, multiplying by the corresponding $2(1-P_k/b^k)$, and comparing with $1$.
+
+| Record frequency $k$ | Interval for the sharp constant $C_k$ |
+| --- | --- |
+| $1$ | $(1.14275,1.14277)$ |
+| $6$ | $(1.21414,1.21416)$ |
+| $7$ | $(17.59680,17.59682)$ |
+| $104$ | $(18.80791,18.80794)$ |
+
 ### An Effective Power Bound for One-Choice Small Divisors {#ou-s3-one-choice-polynomial-small-divisor}
 
 `ARGUED` For the rational loop pair let $z=e^{i\alpha}$ be the relative phase, with $0<\alpha<\pi$. The primitive polynomial of $z$ is $390625Z^2-482126Z+390625$. Both roots have modulus $1$, so its absolute logarithmic Weil height is $\log625$. For an integer $k\ge1$, take $m$ nearest to $k\alpha/(2\pi)$ and fix $\log z=i\alpha$ and $\log(-1)=i\pi$. The nonzero logarithmic form $\Lambda=k\log z-2m\log(-1)$ satisfies $|\Lambda|\le\pi$. With the Baker–Wüstholz normalization the modified heights of the two bases are $\log625$ and $\pi/2$, and the modified height of the integer coefficients is at most $\log(2k)$. Thus one can take
