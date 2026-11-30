@@ -403,7 +403,7 @@ $$
 
 用同一根自旋轴 $(i+j)/\sqrt2$ 看一个短弧算例。令 $A,B$ 各自均匀，比较 $B=A$ 与两者独立这两种抽卦方法。若左右钟的自旋角是 $atX,btY$，其中 $a,b>0$，沿用本节的归一化，将两种脉冲次序之差的 Frobenius 范数平方除以 $4$ 再平均。独立抽卦比 $B=A$ 多出的读数恰为 $\tfrac12\,\mathbb E[\sin^2(atX)\sin^2(btY)]$。`ARGUED` 固定两个正高度时，该差为 $t^4$ 阶。若每路都采用本节四中心 RH 制备的绝对纵坐标分布，并使高度独立于卦象，共用同一高度给出 $t\log(1/t)$ 阶，各自独立抽高度则给出 $t^2\log^2(1/t)$ 阶。两种接线可用同样的单钟标定。[三种双钟制备的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7269590952)
 
-在同一制备下，令两条从同一旋子出发且方向正交的大圆共享绝对高度 $X$，自旋角都取 $tX$。取单位纯四元数 $n$ 为两路共用的纤维轴。对每一次抽样所得的两个旋子 $q_1,q_2$，分别取霍普夫像 $H_n(q_j)=q_jn\bar q_j$。所测的量是两个像之间的平均弦长平方 $\mathbb E\|H_n(q_1)-H_n(q_2)\|_2^2$。对每个时延先在固定 $n$ 下取平均，再对 $n$ 取最小值，读数在 $t\downarrow0$ 时渐近于 $\bigl(3-\sqrt{1+32(\log 2)^2/\pi^2}\bigr)d(t)$，其中 $d(t)=1-\mathbb E\cos(tX)$。若先将两路各自平均，每个时刻都存在使两路均值相等的轴。 [共用高度的轴向误差推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7270198179)
+在同一制备下，令两条从同一旋子出发且方向正交的大圆共享绝对高度 $X$，自旋角都取 $tX$。取单位纯四元数 $n$ 为两路共用的纤维轴。对每一次抽样所得的两个旋子 $q_1,q_2$，分别取霍普夫像 $H_n(q_j)=q_jn\bar q_j$。所测的量是两个像之间的平均弦长平方 $\mathbb E\|H_n(q_1)-H_n(q_2)\|_2^2$。对每个时延先在固定 $n$ 下取平均，再对 $n$ 取最小值，读数在 $t\downarrow0$ 时渐近于 $\bigl(3-\sqrt{1+32(\log 2)^2/\pi^2}\bigr)d(t)$，其中 $d(t)=1-\mathbb E\cos(tX)$。若先将两路各自平均，对于每个时延，都存在一根使两路均值相等的轴，它可以随时延而变。 [共用高度的轴向误差推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7270198179)
 
 `ARGUED` 即使事先允许非线性脉冲，若要求保存所有有符号的 AXIOM-Ω 比量 $\kappa(q,r)=(1+q\cdot r)/2$，上述限制依然成立。四个坐标单位向量的像须为一组标准正交基。任意 $q$ 的像与新基的四个内积正是 $q$ 的原坐标，于是整个脉冲由同一个正交矩阵给出。这个推导只用了可观测的两两比量。
 
