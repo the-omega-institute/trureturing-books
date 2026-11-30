@@ -364,7 +364,23 @@ Keep the common scale and certified gaps. Move the smaller-$y$ contact from the 
 
 In the same radial support domain, fix the common scale, the six half-open 44-bit input cells, and $0\le p(B)-W<10^{-10}$, and allow arbitrarily large heights. Every positive probability clock whose reading 11 falls in its higher 52-bit cell satisfies $p(I)>1.57928684\%$. Another seven-point radial clock attains all six higher codes with $p(I)<1.57929094\%$. The two bounds bracket the infimum of $p(I)$ under all six higher codes. [Rational lower bound and seven-point weights](https://github.com/the-omega-institute/trureturing-books/commit/f971257d25a293d548208ceafda14b43461f0e70)
 
-The pointwise lower certificate $q\le\mathbf{1}_I$ combines a constant, the kernels for readings 1 through 5 and 11, and $-\beta\mathbf{1}_B$ with $\beta>0$. After clearing the positive denominator, check the Bernstein coefficients on each allowed interval and use the indicator values of the closed bands and the open interval $I$ at their endpoints. Integrating against $p$ uses the upper, lower, upper, lower and upper endpoints of the first five input cells, the included lower endpoint of reading 11's higher cell, and the upper bound on three-band mass. The pointwise certificate also applies to measures on eligible cut-9 zeros in the same support domain under the same reading and mass constraints. [Rational certificate and replay](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7271402096)
+The pointwise lower certificate $q\le\mathbf{1}_I$ combines a constant, the kernels for readings 1 through 5 and 11, and $-\beta\mathbf{1}_B$ with $\beta>0$. After clearing the positive denominator, check the Bernstein coefficients on each allowed interval and use the indicator values of the closed bands and the open interval $I$ at their endpoints. Integrating against $p$ uses the upper, lower, upper, lower and upper endpoints of the first five input cells, the included lower endpoint of reading 11's higher cell, and the upper bound on three-band mass. This gives $\int q\,dp\ge L_*>0.0157928684$. The same certificate applies to measures on eligible cut-9 zeros in the same support domain under the same reading and mass constraints. [Rational certificate and replay](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7271402096)
+
+As the side mass $s=p(I)$ approaches $L_*$, the mass within $I$ must concentrate near the point of tangency $m\in(0.00121267222073122,0.00121267222073123)$. The certified gap confines the allowed support within $I$ to $(0.0010,a_-]$. On this segment the numerator of $1-q$ has a squared factor $(y-m)^2$. The remaining polynomial has positive Bernstein coefficients. Dividing the smallest coefficient by the denominator evaluated at $a_-$ gives $1-q(y)\ge C(y-m)^2$, with $C>9.2374\times10^{17}$. The slack $\mathbf{1}_I-q$ is also nonnegative outside $I$, so
+
+$$
+\int_I (y-m)^2\,dp(y)\le\frac{s-L_*}{C}.
+$$
+
+Divide by $s$ and use the exact rational values of $L_*$ and $C$ from the certificate. When $s\le0.01579291$, the conditional root mean square distance from $m$ is less than $1.688\times10^{-12}$. Markov's inequality for the squared distance gives $p(|y-m|\ge10^{-10}\mid I)<0.000285$. The seven-point radial clock used above to bound the infimum meets this side-mass cap with all six higher codes. [Conditional second moment and exact bounds](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7271403167)
+
+In height coordinates $\gamma(y)=A\sqrt{(1-y)/y}$, the common scale $A=2{,}903{,}600{,}000$ gives $83330038977<\gamma(m)<83330038978$ for the center. Under the same conditional measure $p(\cdot\mid I)$, the root mean square height difference from $\gamma(m)$ is less than $78$ height units, and
+
+$$
+p\bigl(|\gamma(y)-\gamma(m)|\ge3440\mid I\bigr)<0.000285.
+$$
+
+Here $|\gamma'(y)|^2=A^2/[4y^3(1-y)]$ decreases across the side interval. The derivative magnitude at $y=0.0010$ bounds the change across the whole side and gives the root mean square bound. For $|y-m|\le10^{-10}$, the derivative magnitude at $m-10^{-10}$ bounds the height difference strictly below $3440$, so the radial tail bound also controls the height tail. [Height conversion and rational comparisons](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7271410080)
 
 A seven-point radial clock with the same input cells, gaps and three-band allowance puts about $0.430207\%$ of its mass in $I$. Reading 11 takes its adjacent lower code, while readings 7 through 10 and 12 keep their higher codes. The lower bound above rules out all six higher codes together whenever $p(I)<0.5\%$. [Lower-code witness and endpoint checks](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7251077016)
 
