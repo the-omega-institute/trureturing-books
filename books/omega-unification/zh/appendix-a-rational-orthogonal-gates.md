@@ -351,6 +351,22 @@ $$
 
 特别地，若共同转角相同而轴夹角固定且不同，配准后的角距离与 $\theta$ 同阶，乘积迹之差则与 $\theta^2$ 同阶。由此可在同一对闭路上分别量出几何变化和迹投影造成的衰减。
 
+若共同转角只知位于 $0<\theta_-\le\theta\le\theta_+<\pi/2$ 的区间，令 $u=\sin^2(\theta/2)\in[u_-,u_+]$，$v=1-\cos\alpha\in[0,2]$。单旋转迹为 $3-4u$，相对乘积迹为 $4(1-uv)^2-1$，原始读数误差上限分别为 $\varepsilon_s,\varepsilon_r$。设 $\eta=\varepsilon_s/2$、$\kappa=\varepsilon_r/2$、$F(z)=(1-\sqrt{(1-z)^2+\kappa})_+$、$M(u)=\min(u+\eta,u_+)$，以及 $u_0=\max(u_-,u_+-\eta)$。轴点积的精确最坏估计误差为
+
+$$
+1-\frac12\min\left\{\frac{F(2u_-)}{M(u_-)},\,\frac{F(2u_0)}{u_+}\right\}.
+$$
+
+两个模型若能共用同一报告，其 $u$ 差至多为 $\eta$，而相对旋转四元数的标量平方差至多为 $\kappa$。固定较大的 $v$ 与其角参数 $u$ 时，另一个模型的最小可行 $v'$ 是 $F(uv)/M(u)$。由 $F$ 的单调和 Lipschitz 性，差值最大可取 $v=2$。剩余比值在分母为仿射函数的区间上取端点最小值，在分母恒定的区间上单调。这两个端点给出上式。取所有相容轴点积极值的中点达到误差界。同报的两模型给出下界。非平行轴可以逼近同一个上确界。
+
+在经典 RH 下，取高度窗 $[H,rH]$、$r>1$，用 Cayley 标定 $u(\gamma)=1/(4\gamma^2+1)$。令 $\varepsilon_s=A/H^2$、$\varepsilon_r=B/H^2$。随 $H$ 增大，上式趋于
+
+$$
+1-\frac{(1/(2r^2)-B/4)_+}{2\min(1/(4r^2)+A/2,\,1/4)}.
+$$
+
+当高度限于窗内实际零点、旋转轴仍可连续制备时，极限相同。零点计数保证缩放后的高度网格间隙趋零。把两个高度从可行侧逼近后，用它们的实际标定值重算较小的轴差，两个迹的误差盒依然满足。 [精确区间、同报见证与零点窗极限](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7287992745)
+
 ### 接近半转时的最佳共同配准 {#ou-s3-native-full-angle-registration}
 
 `ARGUED` 当 $\theta+\theta'$ 超过 $\pi$，对应旋转的两个四元数提升可能有负内积。此时需按旋转距离使用内积的绝对值。设两对有序旋转仍分别共用角 $\theta,\theta'\in(0,\pi]$，各对的有向轴夹角仍为 $\alpha,\alpha'\in(0,\pi)$。半转的轴可任取一个方向。令 $a=\cos(\theta/2)\cos(\theta'/2)$、$b=\sin(\theta/2)\sin(\theta'/2)$、$\gamma=|\alpha+\alpha'-\pi|$。最佳共同配准的最大旋转距离为 $2\arccos(\max(m_{\mathrm{same}},m_{\mathrm{mixed}}))$，其中
