@@ -14,6 +14,7 @@
     - [3.4.1.1.3 Native Directions and Loop Calibration](ch03-s04-s03-native-directions-and-loop-calibration.md)
     - [3.4.1.1.4 Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md)
     - [3.4.1.1.5 Integer Squares and Spinor Reconstruction](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
+    - [3.4.1.1.6 Periodic Probes and Rotation Axes](ch03-s04-s06-periodic-probes-and-rotation-axes.md)
 
 # Volume II Question 1: Gauge Crossing, Kinetic Traces, and Higgs Portals
 
