@@ -352,7 +352,28 @@ $$
 
 At this detuning the leading sharp-cutoff term is proportional to $\int_1^{1+a}e^{2\pi iv}\,dv$. The unit-width integral vanishes, while the integral for width $\sqrt2$ has modulus $\lvert\sin(\pi\sqrt2)\rvert/\pi>1/4$. Converting the sharp-cutoff errors to the scale of $B_a$ multiplies their sum by $2\pi/(Y\sqrt{x})$, with $x=e^\omega$. Since $3/2<x<5/2$, Appendix C.1 bounds the resulting error by $14\cdot10^6[(5/2)\log^2(32Y)+4\log(8Y)]/Y<1/512$, so $|B_1|<1/512$ and $|B_{\sqrt2}|>1/10$. [Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Frozen formula for the window integral modulus](lean:D5/S3/Fourier/WindowDiffraction.window_fourier_amplitude)
 
-Take the unit complex phase of $\sum_a D_{a,3}\overline{D_{a,2}}$. In each window the product is $|B_a|^2e^{i\phi}$, even if both readings are multiplied by the same unit complex number. Turn first from $\mathbf e_3$ to $\mathbf e_1$, then turn about $\mathbf e_3$ to $\mathbf e_2$. The two endpoint readings are $1$ and $i$. If the endpoints represent unit states and the known memory window is the line spanned by $\mathbf e_1$, the squared projection norms are $1$ and $0$. [Two-window derivation and independent check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266951999)
+Once the top coefficients of both channels have been extracted, take the unit complex phase of $\sum_a D_{a,3}\overline{D_{a,2}}$. In each window the product is $|B_a|^2e^{i\phi}$, even if both readings are multiplied by the same unit complex number. Turn first from $\mathbf e_3$ to $\mathbf e_1$, then turn about $\mathbf e_3$ to $\mathbf e_2$. The two endpoint readings are $1$ and $i$. If the endpoints represent unit states and the known memory window is the line spanned by $\mathbf e_1$, the squared projection norms are $1$ and $0$. [Two-window derivation and independent check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266951999)
+
+**Three-setting readings with unknown weights (ARGUED).** Extracting the top complex coefficients also costs settings when the common spectral weight is unknown. Assume classical RH as in [@thm-ou-ch03-imported-rh] and count the positive zero ordinates in $(Y,2Y]$ with multiplicity. Put $z_\gamma=e^{i\gamma\log 2/6}$. The two channels send $(\log 2)\gamma/d+t+\phi$ through the same centered gate of width $\pi/3$, again smoothed with Fejér kernels of degrees two and three. Write $M_k=\langle w z_\gamma^k\rangle$ for an unknown positive mean-one weight $w$, fixed across both channels and all settings after each preparation. Let $Q_d$ be the normalized count, $U=Q_2-1/6$, $V=\sqrt3(Q_3-1/6)$, and $a_0=\alpha_2/9600$.
+
+At azimuth $\phi=0$, take $M_6=i/9600$ and $M_2=M_3=M_4=0$. At $\phi=\pi/2$, take $M_6=-i/9600$, $M_2=-(1+i)/43200$, and $M_3=M_4=0$. These small moments can be realized on the same genuine zero window at sufficiently large height. Let $X$ collect the real and imaginary parts of $z_\gamma^k$ for $k=2,3,4,6$, with mean $\mu$ and covariance $S$. Appendix C.1 gives $\mu\to0$ and $S\to I/2$. For the desired real moment vector $m$, the weight $w=1+(X-\mu)^{\mathsf T}S^{-1}(m-\mu)$ realizes the moments and satisfies $1/2\le w\le3/2$ at sufficiently large height.
+
+Writing $z=e^{it}$, both preparations have $U=2a_0\operatorname{Re}(iz^2)$, while the degree-three readings are $V_0=2a_0\operatorname{Re}(iz^3)$ and $V_{\pi/2}=2a_0\operatorname{Re}(-z^3+(1-i)z)$. At the three settings $t=0,\pi,\pi/2$, the ordered readings at both azimuths are $(0,0),(0,0),(0,2a_0)$.
+
+Now use settings near an equilateral triple, $t_j=\Theta+2\pi j/3+s h_j$, where $\Theta$ is drawn uniformly and recorded after preparation and $s>0$. Take $h_0=0$ and
+
+$$
+h_1=\frac29\cos\Theta-\frac{2}{3\sqrt3}\sin\Theta,\qquad
+h_2=-\frac29\cos\Theta-\frac{2}{3\sqrt3}\sin\Theta.
+$$
+
+With cyclic indices, let $\lambda_j=\sin(t_{j+2}-t_{j+1})$, so $\sum_j\lambda_j e^{it_j}=0$. The combined reading
+
+$$
+R_s=\frac16\sum_j V(t_j)-\frac1{2s}\sum_j\lambda_j U(t_j)
+$$
+
+tends to $0$ and $a_0(\sin3\Theta-\cos3\Theta)$ for the two preparations, respectively. For a numerical check (NUM), at $\Theta=0$ and $s=0.01$, the two residuals divided by $a_0$ are approximately $0$ and $-1.001267$. If each original normalized count has error at most $\epsilon$, the resulting residual error is at most $(3/(2s)+\sqrt3/2)\epsilon$. Moving toward the equilateral geometry reduces the truncation bias while amplifying count errors. [Three-setting randomized decision bound, nonattainment proof, and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268655064)
 
 **Offset readings for the three highest harmonics.** Choose the phase origin $\tau$ uniformly and independently draw a recorded label $i$ with known probability $p_i$. Draw one offset $h$ from the associated nonnegative normalized trigonometric density $J_i$ of degree at most $K$ and use it for every zero. The conditional mean of $A_{\tau+h}(T)$ given the origin and label multiplies the $k$th Fourier coefficient of $A_\tau(T)$ by $\widehat J_i(-k)$. With the label retained, the squared gain in mode $k$ is $\sum_i p_i|\widehat J_i(k)|^2$.
 
