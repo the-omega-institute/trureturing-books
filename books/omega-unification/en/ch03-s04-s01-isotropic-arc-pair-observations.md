@@ -125,6 +125,32 @@ Repeating one orientation $\lfloor t/[-4K\log(1-1/M)]\rfloor$ times makes the ac
 
 There is a precise restriction on realizing the continuous reorientation by native actions. Write $q_0=e^{i\theta}e^{j\theta}$. If a bilateral Hurwitz action $q\mapsto lq r^{-1}$ fixes $q_0$, then $l=q_0 r q_0^{-1}$. Put $C=\cos(2\theta)$ and $S=\sin(2\theta)$, both positive. The adjoint action of $q_0$ has columns $(C,S^2,-CS)$, $(0,C,S)$ and $(S,-CS,C^2)$. None is a signed coordinate axis. For a body diagonal with coordinates $\pm1$, the first image coordinate has absolute value $C+S$ or $|C-S|$. The first exceeds one and the second is below one, so it cannot be another body diagonal. Nonreal Hurwitz units have exactly these two possible axis types, and conjugation preserves their real parts. Therefore only the real pair of units remains, giving the identity action. At this base preparation the native actions fixing the base cannot reorient the square.
 
+
+### Exact reachability at a fixed logarithmic time {#ou-s3-all-right-exact-clock}
+
+`ARGUED` Keep the freedom to orient the all-right rectangles and assign each leg of angle $a$ the logarithmic reading $-K\log\cos a$, with $K>0$. At total time $t>0$, the finite routes with every join right realize exactly the principal angles strictly below $t/(2K)$ if $t\leq2\pi K$. For $t>2\pi K$ they realize all proper tangent rotations. The strict boundary at $t=2\pi K$ excludes a half-turn.
+
+For one rectangle with adjacent overlaps $p,q$, set $z=\sqrt{(1-p)(1-q)}$. One has $pq\leq(1-z)^2$ by arithmetic–geometric mean. Its log time $L=-2K\log(pq)$ therefore obeys $L\geq-4K\log(1-z)$. The holonomy angle $4\arcsin(z/2)$ is strictly below $-2\log(1-z)$ as in the native square calculation. The rotation-distance triangle inequality proves the strict angular budget for every nonempty finite concatenation.
+
+For attainability take $n=2m$ equal-sided rectangles with common adjacent overlap $p_n=\exp[-t/(4Kn)]$. Their total time is exactly $t$. The one-loop angle is $\phi_n=4\arcsin[(1-p_n)/2]$ and $n\phi_n\to t/(2K)$. When $t\leq2\pi K$, the two $m$-copy blocks have angle $m\phi_n<\pi/2$. The shared departure-line construction makes their relative axis dot product arbitrary. Their product then gives every angle up to $n\phi_n$. By increasing $n$, this gives every angle below the strict boundary at finite length.
+
+For $t>2\pi K$ choose a number strictly between $\pi/2$ and $\min(\pi,t/(4K))$. The same departure line allows either sign of a fixed axis because the range of relative axis dot products contains $-1$. In each block use the same signed count, with the parity of $m$, whose effective angle approaches the chosen number as $n$ grows. Such counts are available because their spacing in angle is $2\phi_n$, which tends to zero, and the available maximum $m\phi_n$ tends to $t/(4K)$. For large finite $n$ the two effective angles lie strictly between $\pi/2$ and $\pi$. The quaternion scalar range contains $[0,1]$, so the two blocks give every principal angle from zero to $\pi$. Each arrival stays perpendicular to the shared departure line, including at closure.
+
+For comparison at fixed spatial length in the same model, let $s<2\pi$ be the total angular perimeter of a nonempty route. Balancing the two adjacent angles maximizes the holonomy of one rectangle and gives $H(s)=4\arcsin(\sin^2(s/8))$. Since $H'(s)=\sin(s/8)/\sqrt{1+\sin^2(s/8)}$ is increasing and $H(0)=0$, $H$ is superadditive when the sum is below $2\pi$. The angular-distance bound gives at most $H(s)$ over all such concatenations, attained by a single equal-sided rectangle. At fixed perimeter with every leg shrinking, the angle tends to zero because each rectangle's angle is bounded by a constant times the product of its two leg angles. These optimizations use the prescribed freely reoriented templates and their two respective clocks.
+
+
+### Exact native clock comparisons and repeated tangent transport {#ou-s3-native-rational-tangent}
+
+`ARGUED` Choose acute lifts of native endpoint preparations $q_j=Q_j/\sqrt{N}$ so the rational quaternions $Q_j$ have common squared norm $N$. For the $j$th short arc set $r_j=\overline{Q_{j-1}}Q_j/N$. Its positive overlap is $p_j=\Re r_j$. The parallel transport lift along the leg is $(1+\overline{r_j})/\sqrt{2(1+p_j)}$. Thus the rational quaternion
+$$
+P=(1+\overline{r_m})\cdots(1+\overline{r_1})
+$$
+gives the tangent action $v\mapsto Pv\overline P/|P|^2$ exactly. All positive normalization factors cancel. With fixed $K>0$, two routes have equal leg-additive log readings exactly when their rational products of overlaps agree. Comparing endpoint transport and clock therefore uses only rational computations in the stated common frames.
+
+For the integer square the cosine of its principal holonomy angle is $1-2/M^2+1/(2M^4)$. Here $M\geq5$, so twice this cosine lies strictly between one and two. If $\phi_M/\pi$ were rational, $2\cos\phi_M$ would be a rational sum of roots of unity and hence an integer. This excludes rational multiples of $\pi$. Its powers are therefore dense in the circle of rotations about the square's own tangent axis. At each common positive repeat count the forward and reverse routes have the same log time, while their tangent rotations differ. Equality would require an even positive power of the one-loop holonomy to be the identity.
+
+The density concerns unbounded repeat counts. On a fixed finite native orbit, all positive acute endpoint arc costs have a positive minimum. With bounded log time, removing identity steps leaves finitely many routes and hence finitely many tangent transports. The projective endpoint alone can coincide for all repetitions, while the ordered transport can take infinitely many values as the available log time grows.
+
 ## Full Spinor Endpoints and Turn Moments {#ou-isotropic-full-endpoints}
 
 `MODEL` How much information about a turn survives when the observer sees only the final position after many pairs of arcs? Start at a fixed spinor on the unit $S^3$. Reset the frame isotropically and independently before each of $N$ pairs. Choose equal legs with $\cos^2 a=s=\exp(-t/N)$, so their total logarithmic clock reading is $t>0$ in units $K=1$. Draw the turn cosine $Z$ independently with the same law in each pair, using the tangent toward the start of the pair as reference. Its endpoint has inner product $s+(1-s)Z$ with that start. Compare this with one isotropic direct leg of cosine $s$ per pair.
