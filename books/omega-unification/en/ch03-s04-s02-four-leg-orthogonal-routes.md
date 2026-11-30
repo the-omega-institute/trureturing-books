@@ -711,6 +711,18 @@ For the last case consider a proposed total length $L\geq d$ with $L<\pi-d$. Eve
 
 In particular for a closed projective route with positive lift, $L_{\min}=2\arccos(e^{-T/(2K)})$ and an out-and-back realizes it. A negative lift has $L_{\min}=\pi$ at every positive log cost. A separately postulated speed limit $v$ therefore implies an elapsed physical time of at least $L_{\min}/v$, attained when the motion can follow the minimizing path at constant speed $v$ with instantaneous changes at the prescribed junctions.
 
+A finite instruction budget also imposes an upper limit on arc length at fixed clock time. Take $N\geq2$, allow zero-length waits, and prescribe $t=T/K>0$ and lifted endpoint distance $d$. Feasibility requires $d<N\pi/2$ and $t\geq N f(d/N)$ as above. When these conditions hold the complete interval of physical arc lengths is
+
+$$
+L_{\min}\ \leq L\leq N\arccos(e^{-t/N}),
+$$
+
+with the same $L_{\min}$ as in the unrestricted formula. Indeed, in a length-minimizing geodesic construction, one can start from exactly $N$ equal parts and redistribute length towards one part as above. In the overshoot case two legs suffice, with the other slots available for waits. Thus even the least feasible number of instructions attains the shortest possible physical time at constant speed.
+
+For leg lengths $\theta_j<\pi/2$ of sum $L$, the achievable lifted endpoint distances form precisely the interval from $\max(0,2\max_j\theta_j-L)$ to $\min(\pi,L)$. To prove this, add one leg of length $b$ to a route currently at distance $s$. Rotating its direction gives the whole interval from $|s-b|$ to $\min(s+b,2\pi-s-b)$. The union over a connected interval of $s$ is connected. Its lower endpoint is the distance from $b$ to that interval. For its upper endpoint choose $s$ as close as possible to $\pi-b$, which is above the old lower endpoint since every leg is acute. This gives the stated formula by induction, starting at distance zero.
+
+The inverse cost function $g(x)=\arccos(e^{-x})$ is increasing and concave. Any vector of leg costs summing to $t$ therefore has total length at most $N g(t/N)$. Interpolate the cost vector of a shortest route linearly towards equal costs. Concavity and the fixed total imply that the sum of lengths increases monotonically, while the largest leg length decreases. The interval of achievable endpoint distances can only expand, so the prescribed $d$ remains attainable throughout. At the equal-cost endpoint the upper length bound is realized. This gives all intermediate lengths with the same time and budget.
+
 ## Linear readouts of open and closed paths {#ou-linear-right-observers}
 
 `ARGUED` What can a finite-dimensional linear detector preserve under every right replacement? Fix a base axis and consider **closed** routes in the continuous-preparation model. Assume the detector returns a matrix on a fixed complex inner-product space, is invariant under each allowed right replacement, multiplies matrices under concatenation, and returns the identity on a zero-time wait. Assume also that its readings on positive-lift loops tend to the identity as their cost decreases to zero. By the preceding classification its reading depends only on the total cost $t$ and the lift bit $b\in\{0,1\}$. Both bits occur at every $t>0$ by the endpoint reach construction, which allows arbitrarily many legs. The detector has exactly the form
