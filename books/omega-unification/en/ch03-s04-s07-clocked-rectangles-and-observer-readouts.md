@@ -296,9 +296,11 @@ $$
 0.06F(s-t)\sum_i[\cos(sg_i-tg_{i+1})-\cos(sg_{i+1}-tg_i)] .
 $$
 
-The reverse cycle changes its sign. The contribution of every diagonal mass cancels in the subtraction.
+The reverse cycle changes its sign. Every diagonal mass contributes equally to the two cosine means and cancels in their difference.
 
 `CERT` For the specified full spectrum and precision, $F(600d_H)>0.43$ and the bracketed terms sum to more than $1.97$. Hence the ideal click probabilities of the settings differ by more than $0.025$. The first bound uses the same table of $100000$ pairs and the entire unallocated mass. The second uses only the first three pairs. Take $7500$ independent records per setting and classify the direction by the sign of the difference of the two click rates. Hoeffding's inequality for the independent bounded readings gives error at most $\exp[-7500(0.025)^2]<0.01$. The two candidate transition directions are specified by construction. An independently refreshed third block is a separately calibratable observation assumption.
+
+For $a,b$ independent records in the two settings, count a tie as an error. In either direction the one-sided Hoeffding bound on the error probability is $\exp[-2(0.025)^2ab/(a+b)]$. With $N=a+b$ fixed, the product $ab$ is largest when the counts differ by at most one. At $N=14736$ the best bound is about $0.01000170$. At $N=14737$ a split of $7368$ and $7369$ gives about $0.00999858$. Thus $14737$ is the smallest total that certifies an error probability below one percent using this inequality and the established lower bound $0.025$ on the probability gap.
 
 `ARGUED` If the viewing axis may turn between two observations of one route, how far must it turn to hide both displacements within tolerance? Use the [native right turn](appendix-a-rational-orthogonal-gates.md) and the [notation for a common Hopf axis](appendix-a-native-gate-calibration-and-clocks.md#ou-native-gate-common-hopf-axis), with initial spinor $q$, junction $y$, and endpoint $z$. Put $v=\operatorname{Im}(\bar q y),\ w=\operatorname{Im}(\bar q z)$, and let $\theta$ be the acute angle between their unoriented real axes. In each reading use the same axis for the initial-state control and the relevant vertex, allowing a projected chord of at most $\epsilon$. If the projective angle between the viewing axes is at most $\delta$, a choice hiding both displacements exists exactly when
 
