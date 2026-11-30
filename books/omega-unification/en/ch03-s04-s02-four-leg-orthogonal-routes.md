@@ -749,6 +749,16 @@ What changes if the detector stores a density matrix? In a fixed finite-dimensio
 
 This specifies a physical condition for reading the opposite lifts of the gate $2$ and gate $30$ circuits at $q=1$. In a density matrix, conjugation by $-I$ acts trivially. To detect parity in this channel model there must be two eigenspaces of $V$ with relative sign. At a fixed positive time the finite-dimensional exponential is invertible as a linear map, so the output states of the two lift bits differ exactly when $V\rho V^*\ne\rho$. A measurement can distinguish their statistics precisely if it detects the resulting difference. For example $V=\operatorname{diag}(1,-1)$ leaves diagonal states fixed. For the coherent state $(1,1)/\sqrt2$ it gives the orthogonal vector $(1,-1)/\sqrt2$. With identity positive-lift evolution, projection onto the original coherent state distinguishes the two circuits perfectly. Thus the signed phase of a lifted spinor and statistical distinguishability by a quantum detector require a specified relative-phase preparation.
 
+How well can a single normalized quantum memory distinguish the gate $2$ and gate $30$ circuits if the two are equally likely? In the channel model let $\sigma_t=e^{t\mathcal L}(\rho)$ be the positive-lift output, and let $P_\pm=(I\pm V)/2$. Covariance makes the negative-lift output $V\sigma_t V^*$. The best success probability over all two-outcome measurements is
+
+$$
+p_{\rm succ}(t)=\tfrac12+\|P_+\sigma_t P_-\|_1 .
+$$
+
+Indeed for two equal-prior states the best effect projects onto the positive spectrum of their Hermitian difference. Its gain above random guessing is one quarter of the trace norm of that difference. Here the difference has zero diagonal blocks and off-diagonal blocks $2C$ and $2C^*$ with $C=P_+\sigma_tP_-$. Its singular values therefore sum to $4\|C\|_1$. The unitary lift sign becomes measurable through coherence between its two sectors. [Binary state discrimination, Theorem 3.4](https://cs.uwaterloo.ca/~watrous/TQI.3.pdf)
+
+Writing $p_\pm=\operatorname{tr}(P_\pm\sigma_t)$ gives $\|C\|_1\leq\sqrt{p_+p_-}$. To see this, factor through $\sqrt{\sigma_t}$ and apply the Hilbert–Schmidt product bound. For a pure output the bound is an equality. The success probability is nonincreasing along the channel semigroup: composing any measurement with an additional channel gives a valid measurement on the earlier states. In particular at a fixed scalar time, changing the prepared coherence or its evolution under the apparatus can change the probability of reading the sign.
+
 ## Detector dimension for the arithmetic spectrum {#ou-zero-spectrum-clock-memory}
 
 `ARGUED` How much spectral detail can a finite-dimensional norm-preserving clock retain? On positive-lift loops the matrix law reduces to a continuous unitary group for such a detector, since the generator is skew-adjoint. A normalized state $\psi$ therefore has response $\langle\psi,e^{tA}\psi\rangle=\sum_{j=1}^m v_j e^{it\omega_j}$ with $v_j\geq0$ and $\sum_jv_j=1$, where $m$ is at most the detector dimension. Conversely each such finite spectral measure is realized by a diagonal unitary clock.
