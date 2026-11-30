@@ -751,4 +751,19 @@ Let $g_v$ denote the centered normal density of variance $v$. In the variance ra
 
 The same leading term survives convolution with the prime law. Convolution contracts total variation, giving the kernel distance as an upper bound. For a lower bound select finitely many distinct prime-power logarithms with total mass above $1-\eta$ and take disjoint fixed neighborhoods of them. The absolute mass of the kernel difference outside a neighborhood of its center is lower order than the kernel distance. Indeed on rescaling by $\sqrt{Dt_N}$ the difference density divided by the variance-ratio offset converges in $L^1$ to the integrable derivative above. The finite mixture therefore attains its selected mass times the kernel distance to leading order. The remaining mass can reduce that value by at most $\eta$ times the kernel distance. Letting $\eta\downarrow0$ proves the claim. The coefficient describes the full smoothed distribution. At any fixed frequency $\xi$, the absolute characteristic-function difference is only $D\xi^2|\widehat\nu(\xi)|/(8N^2)+o(N^{-2})$.
 
+`ARGUED` The same prime law, logarithmic clock and variance calibration permit a different small-arc response. Use the [prime-power jump clock](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-prime-power-jump-clock) with $\beta>1$. Its finite jump measure $J$ assigns mass $p^{-k\beta}/(2k)$ to each of $\pm k\log p$, with total mass $\lambda=\log\zeta(\beta)$. Set $D=\int u^2\,dJ(u)$ so that this clock and the preceding Gaussian clock have variance $Dt$ at every time. Write $P_N^J,Q_N^J$ for the jump-clock readings on the same input $\nu$. Along the sharp family of addresses $165,3$,
+
+$$
+\|P_N^J-Q_N^J\|_{\mathrm{TV}}
+\sim \frac{\|\nu*J-\lambda\nu\|_{\mathrm{TV}}}{4N^2}.
+$$
+
+For zero-mass signed measures use half the total variation mass. The convolution generator $L=J-\lambda\delta_0$ is finite, so its convolution exponential $\exp_*(tL)$ is differentiable in total variation with derivative $L*\exp_*(tL)$. Integrating between the two shrinking times shows that the difference of the readings divided by their time difference tends to $\nu*L$. This signed measure is nonzero. The input $\nu$ has no atom at zero, while $\nu*J$ assigns zero the exact mass
+
+$$
+\sum_{p,k\ge1}\nu(\{k\log p\})\,\frac{p^{-k\beta}}{2k}>0 ,
+$$
+
+with outer sum over primes $p$ and inner sum over positive integers $k$. This gives a directly checkable positive lower bound on the numerator of the coefficient. Substituting $|s_N-t_N|\sim1/(4N^2)$ gives the formula. With the same clock and variance, the total variation response of the entire prime distribution has order $N^{-1}$ under Gaussian smoothing and $N^{-2}$ under finite-rate prime-power smoothing. Distinguishing the two predictions requires calibrating the observer's smoothing kernel.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
