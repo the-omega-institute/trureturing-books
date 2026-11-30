@@ -266,6 +266,18 @@ Indeed $I$ is odd with continuous derivative near zero and $t_-+t_+=-\log(1-x^2)
 
 `CERT` At $\tan(a/2)=1/256$ the sine readings lie in $(-0.628706,-0.628705)$ and $(0.628737,0.628738)$ for $t_+$ and $t_-$ respectively. The equal-weight sine mean lies between $0.0000161346$ and $0.0000161358$, while the mean cosine loss lies between $0.2224098894$ and $0.2224098906$. At each center the logarithmic derivative of $\xi$ gives its normalization. Keeping the central atom of each component leaves total mass below $5.49\times10^{-10}$. These observables depend on the stipulated clock, common sampled ordinate and equal reflection weights.
 
+Can the native hexagram gates prepare either four-leg configuration in that clock experiment? If all five vertices must lie in one orbit of the 288 bilateral Hurwitz rotations, four equal legs with $0<a<1/8$ radians cannot satisfy the cosine product on every proper contiguous subpath. This applies even when each instruction may be a word in the 64 gates. It includes the continuous-spinor example at $\tan(a/2)=1/256$.
+
+`ARGUED` Take $p=q_2$ as reference and write $q_i=L_i p R_i^{-1}$ with Hurwitz units on both sides and $L_2=R_2=1$. For every pair, the distance between $L_i^{-1}L_j$ and $pR_i^{-1}R_jp^{-1}$ equals the chord between $q_i$ and $q_j$. It is less than $4a<1/2$. Their real parts lie on the half-integer grid, so the two tables of real parts agree. Using the identity at the middle vertex shows that the left and right imaginary vectors also have equal Gram matrices. They are related by a proper rotation: conjugation by $p$ brings each right vector within $2a<1/4$ of its left partner. The error in any oriented triple product is then less than $3/4$, whereas opposite nonzero Hurwitz triple products of equal magnitude differ by at least $1$. If the vectors span a proper subspace, their isometry can be extended with either orientation. The resulting rotation lifts to a unit quaternion $w$ with $L_i w=wR_i$ for all $i$.
+
+Thus $q_i=w(b+r n_i)$, where $b$ is real, $r^2=1-b^2$, and the unit imaginary vectors $n_i$ lie in a single orbit of the tetrahedral rotation group. Write $s=\cos a$. The first four vertices have nonsingular Gram matrix $K_{ij}=s^{|i-j|}$, so $b\ne0$ and $b^2=1/(\mathbf1^T K^{-1}\mathbf1)=(1+s)/(4-2s)$. The one-dimensional end-residual relation above, projected onto $w$, selects $n_4-n_0=s(n_3-n_1)$. The inner products one and three legs apart on this smaller sphere are
+
+$$
+c_1=(2s-1)/3,\qquad c_3=-1+2(1-s)^2(1+s)/3<-1/2 .
+$$
+
+The rotations taking $n_0$ to $n_3$ and $n_1$ to $n_4$ must be half-turns since the other tetrahedral rotations have angle at most $2\pi/3$. Let $u,v$ be the projections of $n_0,n_1$ on the respective half-turn axes. Both squared lengths equal $(1+c_3)/2$. The residual relation becomes $(1-s)(n_0+n_1)=2(v-su)$. Its squared norm would require $1=1+s^2$ for orthogonal axes or $1=(1\pm s)^2$ for coincident axes. The three tetrahedral half-turn axes are mutually perpendicular and $0<s<1$, exhausting the possibilities. The bound $1/8$ is sufficient for the exclusion.
+
 `MODEL` Can the full parallel transport around a triangle certify that its corner is right? Fix two acute leg angles $a,b$ in an oriented great two-sphere of the unit spinor sphere. Use round Levi-Civita transport along each leg and return by the direct short arc. Write $Z$ for the cosine of the interior angle, $\Phi$ for the spherical area and $k=\tan(a/2)\tan(b/2)$. For a positive orientation and a nondegenerate turn the tangent plane rotates by $\Phi$ and the normal to the two-sphere is fixed. The spherical triangle formula gives
 
 $$
