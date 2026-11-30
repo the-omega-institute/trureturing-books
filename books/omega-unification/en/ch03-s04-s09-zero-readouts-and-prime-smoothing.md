@@ -550,6 +550,25 @@ Replace the carrier in the preceding construction by $\ell(t)=B(t)+5$, retaining
 
 Plancherel on this fixed-width interval bounds the smoothed error below by a constant times $h\exp[-g(B(h)+5+\rho)^2/2]$. Along the dyadic sequence as $h\downarrow0$, the ratio of this lower bound to $h^q$ diverges because $1+g\kappa^2/2<q$. Together with the sufficient bandwidth bound, a leading coefficient above $\sqrt{2(q-1)/g}$ suffices to transfer the error order, while a smaller one cannot guarantee it uniformly. The equality case can depend on lower-order terms.
 
+`ARGUED` For the pure square-root logarithmic bandwidth, the critical coefficient itself suffices. Using the observed inner edge of the band and the second moments gives the stronger bound, for $B\ge1$,
+
+$$
+\|f\|_2\le C_g\left(\frac{\sqrt5}{0.02629}N_B
++Dh\,B^{-5/2}e^{-gB^2/2}\right).
+$$
+
+Here $C_g$ depends only on the fixed resolution. Each candidate law has second moment at most $Dh$, so $|R_h''|\le2Dh$. At the positive edge set $y=B(\xi-B)$ and $F(y)=R_h(B+y/B)$. Write $F(y)=P(y)+E(y)$, where $P$ is the affine Taylor polynomial at $y=0$ and $|E(y)|\le Dh\,y^2/B^2$. The measurements on the interval corresponding to $[-1,0]$ give
+
+$$
+\|P\|_{L^2[-1,0]}\le
+\left(Be^{gB^2}\int_{B-1/B}^{B}e^{-g\xi^2}|R_h(\xi)|^2\,d\xi\right)^{1/2}
++Dh/B^2.
+$$
+
+This norm controls both coefficients of an affine polynomial because the Gram determinant of the basis $1,y$ on $[-1,0]$ is $1/12$. Thus $|P(y)|\le C(1+y)\|P\|_{L^2[-1,0]}$ for $y\ge0$. On the outer band the squared Gaussian weight is at most $e^{-gB^2-2gy}$, with Jacobian $1/B$. Integrating the polynomial and quadratic remainder separately, applying the same estimate at the negative edge and using Plancherel gives the stated bound.
+
+In particular put $H=\log(T/h)$. When $N_B=O(h^q)$ the choice $gB^2/2=(q-1)H$ already gives a full-frequency error of $O(h^q)$. Even subtracting $(5/4)\log H$ from the right side for sufficiently large $H$ is allowed, since $B^{-5/2}=O(H^{-5/4})$ absorbs this correction. This improvement uses readings on an interval at the band edge in addition to the variance information on the unobserved frequencies.
+
 ### 3.4.1.1.9.5.11 Can one clock-only spinor fit both orders of the legs? {#ou-order-erased-spinor-gap}
 
 `ARGUED` In the [continuous calibration of native orthogonal directions](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock), make turns about the coordinate axes $i,j$ with positive acute spinor angles $a,b$. From the identity the two orders give $Q_\pm=e^{ia}e^{jb},e^{jb}e^{ia}$. Both have real part $C=\cos a\cos b$ and hence both direct arcs from the identity have clock time $h=-\log C$. Now ask for one order-independent direct prediction fitting both **signed endpoints**, with real part also equal to $C$. The least possible maximum chord error is
