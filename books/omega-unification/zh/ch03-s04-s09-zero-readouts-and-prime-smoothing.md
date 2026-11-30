@@ -20,6 +20,15 @@ $$
 
 另一种仪器先把标架比较写成一个经典比特。在三个正交单位切向量 $v$ 中等概率选一个，以 $(1-v\cdot Hv)/2$ 为点击概率，平均恰为 $E/6$。再将这个比特送入[固定增益的算术通道](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-rh-binary-transport)，其条件传输概率为 $r(g)=(1-F_\eta(g))/2$。每次使用新制备的独立试次时，圆球相对平坦的最终点击概率为 $2r(g)/[3(n^4+1)]$，漏检预算要求的次数渐近于 $3n^4\log(1/\alpha)/(2r(g))$。直接读取输运角与只能读取已测比特，对应不同的物理接口。
 
+若要用算术读出恢复门序 $91\to5005$ 的两段钟量差，可沿用该模型的两条固定单位投影轴，并检验标定相位的覆盖。令 $E_D(r)$ 为[全相位圆上的双标量钟量误差](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-hopf-clock-equivalence)，每条标量的误差限为 $r$。设圆上每个相位与某个经标定的源相位相距至多 $\delta\in[0,\pi]$，实际读出与对应的理想读出逐坐标相差至多 $\epsilon$，实际钟值与标定钟 $G$ 相差至多 $\beta$，其中 $\epsilon,\beta\ge0$。记 $j_\delta=2\sin(\delta/2)$、$KL=\max|G'|$。每条读数的实际有界噪声限为 $\eta\ge\epsilon+j_\delta$ 时，同一绝对钟量损失的极小极大误差 $Q$ 满足
+
+$$
+\max\{0,E_D(\eta-\epsilon-j_\delta)-\beta-KL\delta\}
+\ \le Q\le E_D(\eta+\epsilon)+\beta.
+$$
+
+上界取扩张后的理想兼容钟量范围的中点。下界把理想同报告的两端移到可用相位。把覆盖弦距与读出偏差计入误差预算后，实际两端仍可共享报告。在经典 RH 下，正高度 $\gamma$ 的原始 Cayley 相位为 $2\arctan(1/(2\gamma))$。高度窗 $[A,A+W]$（$A>0$）内的相位落在长度 $\ell\le W/(A^2+1/4)$ 且 $\ell<\pi$ 的弧内。加上统一的相位偏移后，覆盖半径仍至少为 $\pi-\ell/2>\pi/2$。因此用该相位恢复全圆钟量，仍须另行建立覆盖与标定。 [零窗相位覆盖与钟量误差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7281519807)
+
 怎样让这一极小标架角在显式公式中选中一个确定的素数？改用[四中心的素数频率过滤](ch03-s04-s04-prime-frequency-clock-filters.md)，沿用其频率 $\omega$、半宽 $h=\omega/2$ 与有标签的接受规则。`MODEL` 设接受后的相位读出使用已知载频与标架角的和 $t=\omega+g_n\Phi$。给每个三角形取
 
 $$
