@@ -326,6 +326,35 @@ When the probabilities can be designed freely, space the angles $\chi_w$ uniform
 
 Under classical RH, sample one positive zero ordinate through height $T$ with equal weight per analytic multiplicity. Use it to generate the six-prime word and select the route by the first bit of each hexagram. Every positive word has positive probability if the total variation distance of the bit law from the fair-bit law is strictly below $2^{-n}$. The whole-word bound makes $4^n=o(\log T)$ sufficient. The copy counts apply to repeated measurements of the same word after selection.
 
+### Fixed Analyzers with Error Bounds at Every Word Length {#ou-s3-rounded-stable-axis}
+
+`ARGUED` Take the two free rounded loops at $m=2$. Their rotation matrices lie in a totally real degree-eight field and have common algebraic-integer denominator $D=5^4\cdot2251879892501^8$. For distinct $n$-letter positive words, write $W,V$ for their rotations and set $Q_\pm=\operatorname{Sym}(W\pm V)$. Freeness rules out equal and inverse rotations, so $Q_-\ne0$. Multiplication by $2D^n$ makes the entries of $Q_-$ algebraic integers, and each entry before scaling has conjugates of magnitude at most $2$. Taking the field norm of a nonzero entry gives $\|Q_-\|_{\mathrm{op}}\ge 2^{-15}D^{-8n}$.
+
+Rodrigues' formula gives $Q_+=cI+H$, where $c=\cos\theta_W+\cos\theta_V$ and $H$ is positive semidefinite with rank at most $2$ and trace $2-c$. Thus $c$ is an eigenvalue and the largest eigenvalue is at least $1+c/2$, giving $\|Q_+\|_{\mathrm{op}}\ge\max(|c|,1+c/2)\ge2/3$. Rotations about two orthogonal axes with both angle cosines equal to $-1/3$ attain this bound in $SO(3)$.
+
+For any nonzero real symmetric matrix $Q$, a uniform axis $a$ on $S^2$ satisfies $\Pr(|a^{\mathsf T}Qa|\le\epsilon\|Q\|_{\mathrm{op}})\le C\sqrt{\epsilon}$, where $C=4\sqrt{6/\pi}$. Write $a$ as the normalized direction of a standard three-dimensional Gaussian $G$. Its radius and direction are independent, and $\Pr(\|G\|^2\le6)\ge1/2$. The intersection of the small quadratic form event with this radius event implies $|G^{\mathsf T}QG|\le6\epsilon\|Q\|_{\mathrm{op}}$. In an eigenbasis, fix the other two coordinates. The square of the Gaussian coordinate for an eigenvalue of largest magnitude must lie in an interval of length at most $12\epsilon$. The allowed coordinate values have total length at most $2\sqrt{12\epsilon}$. Bound their probability by the maximum standard Gaussian density times this length and divide by the probability of the radius event.
+
+At depth $n$ there are at most $4^n$ quadratic forms. Put $c_0=1/(4C)$ and $\epsilon_n=c_0^2 2^{-4n}n^{-4}$. The total probability of the excluded events is at most $C c_0\sum_{n\ge1}n^{-2}<1/2$. Fix any axis outside those events, and write $M(W)=a^{\mathsf T}Wa$. At every positive depth the gaps satisfy
+
+$$
+\begin{aligned}
+|M(W)-M(V)| &> 2^{-15}c_0^2D^{-8n}2^{-4n}n^{-4},\\
+|M(W)^2-M(V)^2| &> \frac{2}{3}\,2^{-15}c_0^4D^{-8n}2^{-8n}n^{-8}.
+\end{aligned}
+$$
+
+The second gap is the product of the readouts of $Q_-$ and $Q_+$. Both gaps strictly exceed their displayed bounds, so nearest-reading decoding identifies the word uniquely with absolute error up to and including half the corresponding right-hand side.
+
+### Tangent-Frame Projection Laws at Exact Clock Times {#ou-s3-rounded-projected-law}
+
+`ARGUED` For either equal-clock pair with a two-step spectral gap, let $P$ be its fair right-translation average and write $\|P^n\|_{L^2_0(SO(3))}\le s_n=q^{\lfloor n/2\rfloor}$ with $0<q<1$. Fix an initial unit direction $a$. Lifting a sphere function $f$ to $F(W)=f(Wa)$ is isometric, since a Haar rotation sends $a$ to a uniform direction on the sphere. Under this lift the sphere transition $Uf(x)=[f(gx)+f(hx)]/2$ becomes the left-translation average. Group inversion conjugates that average to $P^*$, so $\|U^n\|_{L^2_0(S^2)}\le s_n$.
+
+Smooth the initial direction uniformly over the spherical cap centered at $a$ of angular radius $0<r\le1$, then use the same gate word. Rotations preserve distance, so the final directions are at angular distance at most $r$. The cap has uniform spherical probability $V_2(r)=(1-\cos r)/2$. The smoothed density evolves by $(U^*)^n$, so its terminal distribution is within $\tfrac12 s_n\sqrt{1/V_2(r)-1}=\tfrac12 s_n\cot(r/2)\le s_n/r$ of uniform in total variation.
+
+For any unit analyzer $b$, the Haar signed projection $X=b^{\mathsf T}Wa$ is uniform on $[-1,1]$. The Haar squared intensity $Y=X^2$ has cumulative distribution function $\sqrt y$ for $0\le y\le1$. Both threshold events can be handled in the signed coordinate. Squared intensity uses the interval $[-\sqrt y,\sqrt y]$. The coupling changes the signed coordinate by at most $r$. Expanding or contracting an interval by $r$ changes its Haar probability by at most $r$, including when the contracted interval is empty. Thus both cumulative distribution functions have uniform error at most $r+s_n/r$. Taking $r=\sqrt{s_n}$ gives $2\sqrt{s_n}$ uniformly in the initial direction and the analyzer.
+
+Under classical RH, sample a positive zero ordinate through height $T$ with equal weight per analytic multiplicity, use it for the whole six-prime gate word, and select the route by the first bit of each gate. Total variation cannot increase under deterministic readout, so the error in each distribution increases by at most $C_{\mathrm{RH}}(2^n+1)/\log T$. [Whole-word error bound](ch03-s04-poisson-preparations-and-clock-readouts.md) Let $\beta=-\tfrac12\log q$. Taking an integer depth $n=(\log\log T)/(\beta/2+\log 2)+O(1)$ gives uniform error $O((\log T)^{-\beta/(\beta+2\log 2)})$ for both cumulative distribution functions.
+
 ## Full Spinor Endpoints and Turn Moments {#ou-isotropic-full-endpoints}
 
 `MODEL` How much information about a turn survives when the observer sees only the final position after many pairs of arcs? Start at a fixed spinor on the unit $S^3$. Reset the frame isotropically and independently before each of $N$ pairs. Choose equal legs with $\cos^2 a=s=\exp(-t/N)$, so their total logarithmic clock reading is $t>0$ in units $K=1$. Draw the turn cosine $Z$ independently with the same law in each pair, using the tangent toward the start of the pair as reference. Its endpoint has inner product $s+(1-s)Z$ with that start. Compare this with one isotropic direct leg of cosine $s$ per pair.
