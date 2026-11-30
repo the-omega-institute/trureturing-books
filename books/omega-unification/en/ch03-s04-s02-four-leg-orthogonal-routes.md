@@ -110,6 +110,16 @@ Suppose the endpoints are known and the corner plane can rotate continuously aro
 
 Two orthogonal readings already give a second-order threshold with the corner plane hidden. Use input $u$ and read its transport in the plane $u^\perp$. The projected difference is $\sin H(\omega\times u)$ for the hidden directed axis $\omega$, and its norm is always $\sin H$. For any fixed input and readout plane, choose a pair of opposite axes perpendicular to both $u$ and the readout-plane normal. At least one gives a projected gap at most $\sin H$. The sharp threshold under joint Euclidean report error is therefore $\sin H/2\sim a^2/4$. At equality the routes can share a midpoint report. [Proof of optimality for two axes](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7285230200)
 
+Suppose the instrument reports along two nonparallel transverse unit axes with inner product $c$, and the report errors on either route may take any point of the closed box $[-\eta_1,\eta_1]\times[-\eta_2,\eta_2]$, with $\eta_1,\eta_2\ge0$. Keep input $u$ and write $B=\sin H$. Pull the error box back to the transverse plane. The farthest vertex has distance
+
+$$
+R=\sqrt{\frac{\eta_1^2+\eta_2^2+2|c|\eta_1\eta_2}{1-c^2}}.
+$$
+
+Certain discrimination for every hidden corner plane is possible exactly when $2R<B$. The ideal transverse vector of the broken route ranges over the circle of radius $B$, and it can share a report with the direct route precisely when it lies in twice the pulled-back box. At equality, taking the longest diagonal direction already gives a common midpoint report. Orthogonal transverse axes minimize $R$. With equal coordinate bounds $\eta$, the sharp condition is $\eta<B/(2\sqrt{2})$.
+
+If the route is known to be broken and $B$ is known, use a deterministic estimate on the circle of directed axes and measure error by shortest circular angle. When $R<B$, the candidates for each report lie in an open semicircle. The longest compatible chord across all reports has length $2R$. For each report, use the midpoint of a shortest containing arc to attain the exact worst-case angular error $\arcsin(R/B)$. With orthogonal axes and $R\ge B$, the exact error is $\pi-\arccos(\min\{1,\eta_1/B,\eta_2/B\})$. The zero report gives the worst case by making the largest excluded arc as short as possible. For example, with coordinate bounds $3B/5,4B/5$, the zero report allows four directions. At $R=B$ the angular error jumps from the left limit $\pi/2$ to $\pi-\arccos(3/5)$. [Discrimination and axis recovery under coordinatewise error](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7287105984)
+
 How much of this effect survives integer preparation? Run the same four instructions on the normalized [Pell inputs](appendix-a-rational-orthogonal-gates.md), with integer representative $(8t+1,4x,4y,0)$, $t=xy$ and $x^2-3xy+y^2=1$ on the stated sequence. Let $s=\cos a$ be the common adjacent overlap and put $N=64t^2+64t+17$. Both the two-leg and four-leg endpoint overlaps equal $h=s^2+16/N^2$. Every local corner has turning cosine $\eta=(h-s^2)/(1-s^2)\sim a^6/256$. As the legs shrink, the whole-route direct logarithmic clock divided by the four-leg sum satisfies
 
 $$
