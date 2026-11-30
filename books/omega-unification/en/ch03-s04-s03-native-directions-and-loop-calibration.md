@@ -320,6 +320,233 @@ The difference can thus be tested on a closed out-and-back path with phase incre
 
 `ARGUED` Repeat this path $m$ times. Keep the ordinate through the experiment and refresh only the rounding on every leg. If $x\to0$ and $mx^2\to\lambda>0$, the mean visibility tends to $\mathbb E e^{-\lambda r(1-r)}$ by bounded convergence. If instead the ordinate and rounding are both redrawn independently on every leg, the visibility is $|H(x)|^{2m}$. Its single-pair loss is asymptotic to $A_{\rm P}\kappa |x|\log(1/|x|)$ for the centered RH preparation. Thus on the preceding quadratic scale it tends to zero. On the finer scale $m|x|\log(1/|x|)\to\lambda$ the latter visibility tends to $e^{-A_{\rm P}\kappa\lambda}$, while the protocol refreshing only the rounding tends to one. The geometric path closes exactly in each case. These different readouts test which random choice persists through the junction.
 
+### From a single phase axis to arbitrary frame rotations {#ou-periodic-so3-extension}
+
+For the comparison of one turn with two, start with the [native words and constant-speed clock](#ou-native-orthogonal-turn-clock), then apply the [spinor-sphere right-angle criterion](#ou-native-halfturn-spinor-corner) to a particular input. When the two legs have different observers, the [cost of coupling their axis laws](#ou-axis-law-transport) quantifies the residual loss.
+
+`ARGUED` Let an axis probe have response $H(\theta)=\sum_{j\in\mathbb Z}p_j e^{ij\theta}$ with nonnegative weights summing to one. When can these same readings describe rotations about every axis through a continuous, conjugation-invariant positive-definite function $K$ on $SO(3)$? Positive definiteness requires the matrix with entries $K(A_i^{-1}A_j)$ to be positive semidefinite for every finite list of frame rotations. The extension exists exactly when
+
+$$
+p_{-j}=p_j,\qquad p_j\geq p_{j+1}\quad(j\geq0).
+$$
+
+When it exists it is unique, since every rotation is conjugate to one on the calibrated axis.
+
+Indeed a normalized central positive-definite function on a compact group is a probability mixture of normalized irreducible characters. The integer-spin $\ell$ character of $SO(3)$ restricted to one axis is $\chi_\ell(\theta)=\sum_{j=-\ell}^{\ell}e^{ij\theta}$. These are the compact-group character expansion and the rotation character formula, respectively. [Compact-group expansion, Proposition 4.1](https://www.jstage.jst.go.jp/article/jmath/60/4/60_4_1187/_pdf) · [Rotation characters, equation (1.2.1)](https://math.berkeley.edu/~fengt/249C_2017.pdf)
+
+If $w_\ell$ is the mixture weight of $\chi_\ell/(2\ell+1)$, the axis weights are $p_j=\sum_{\ell\geq|j|}w_\ell/(2\ell+1)$. Conversely set $w_\ell=(2\ell+1)(p_\ell-p_{\ell+1})$. Under the displayed conditions these are nonnegative, the axis sum telescopes back to each $p_j$, and summing over $j$ gives total mixture weight one. For the rounded paired-zero law of the preceding experiment, let $\gamma_1$ be the least positive ordinate. Whenever $\kappa\gamma_1\geq1$, the sampled integer has $p_0=0$ and some nonzero mode has positive weight. This axis calibration consequently has no central positive-definite extension at that gain. An apparatus retaining an oriented reference axis can still implement its circle response.
+
+`MODEL` An isotropic preparation can instead use the rounded harmonic to select a whole angular momentum multiplet. Sample the signed ordinate, perform the preceding unbiased rounding of $Y=\kappa\Gamma$ to $N$, and set $L=|N|$. Give the $2L+1$ magnetic modes equal weights. A frame rotation of principal angle $\theta$ then has response
+
+$$
+K(\theta)=\mathbb E\!\left[\frac{1}{2L+1}\sum_{j=-L}^{L}\cos(j\theta)\right].
+$$
+
+This is central and positive definite by its character mixture. With $c=\mathbb E[\mathbf1_{\{L\geq1\}}/(2L+1)]>0$, the terms $j=\pm1$ alone give $1-K(\theta)\geq2c(1-\cos\theta)$. The relative return of two arbitrary frame transports therefore gives unit response precisely when the transported rotations agree.
+
+`ARGUED` The isotropic coupling changes the short-angle coefficient of the paired-zero projection. Put $\operatorname{sinc}(x)=\sin(x)/x$, with value one at zero. The normalized character is $\operatorname{sinc}((L+1/2)\theta)/\operatorname{sinc}(\theta/2)$. Since $|L+1/2-|Y||\leq3/2$ and $\operatorname{sinc}(x)=\int_0^1\cos(ux)\,du$ is Lipschitz, the numerator after averaging differs from $\int_0^1\Re F(\kappa u\theta)\,du$ by $O(|\theta|)$. The denominator is $1+O(\theta^2)$. Integrating the paired-zero cusp gives
+
+$$
+1-K(\theta)\sim \frac{A_{\rm P}\kappa}{4}\,|\theta|\log(1/|\theta|).
+$$
+
+Indeed $\int_0^1u\,du=1/2$ and $u\log(1/u)$ is integrable. Compared at the same gain, the equiweighted multiplet gives half the axial coefficient. Doubling $\kappa$ in this multiplet preparation matches the axial leading coefficient. The complete rotation response still depends on which preparation is used.
+
+`ARGUED` Which observation can distinguish doing two frame transports in opposite orders? Let $A,B$ be rotations through principal angles $a,b$ about axes with angle $\beta$. The two products $AB$ and $BA$ are conjugate, so every central spectrometer gives $K(AB)=K(BA)$ when each arm is read on its own. Comparing the arms in a common frame instead samples $K((BA)^{-1}AB)$. Put
+
+$$
+h=\sin(a/2)\sin(b/2)|\sin\beta|,\qquad
+\Theta=2\arccos|1-2h^2|.
+$$
+
+Then $\Theta$ is the principal angle of the relative rotation. Indeed the real part of the commutator of the unit quaternion lifts is $1-2|\operatorname{Im}q_A\times\operatorname{Im}q_B|^2$. One way to see this is that $q_Aq_B-q_Bq_A$ has imaginary part twice this cross product and scalar part zero. Its squared norm is twice one minus the scalar product of the two unit outputs. Passing to the projective rotation takes the absolute value of that scalar product.
+
+The isotropic multiplet has $K(\Theta)=1$ exactly when $h=0$ or $h=1$. The first case is a trivial leg or parallel axes. The second requires two half-turns about orthogonal axes. Their projective transports commute, while the signed lifts in opposite orders differ by sign, as $ij=k$ and $ji=-k$ illustrate. At a fixed nonparallel axis angle and with both leg angles shrinking, $\Theta\sim ab|\sin\beta|$. The measured loss is then asymptotic to $(A_{\rm P}\kappa/4)\,ab|\sin\beta|\log[1/(ab|\sin\beta|)]$. This calculation uses an arm comparison before taking the central readout and the specified paired-zero isotropic preparation.
+
+`MODEL` Compare applying a rotation and its inverse with two ways of changing the frame. With one fixed conjugating frame both actions cancel exactly. Now conjugate the two specified rotations independently by uniform rotations of space, keeping the same sampled integer spin $L$. The two applied rotations then have independently randomized axes. Write $u_\ell=\chi_\ell/(2\ell+1)$. Averaging the matrix of the conjugated first action in spin $\ell$ gives $u_\ell(\theta)I$, since it commutes with every rotation and has the trace of the original action. Independence and the same calculation for the inverse give mean return $B(\theta)=\mathbb E[u_L(\theta)^2]$. A third protocol multiplies two scalar one-leg readouts with independently drawn sectors, giving $K(\theta)^2$.
+
+`ARGUED` The two randomized protocols have distinct cusp coefficients. In the shared sector the squared normalized character differs by $O(|\theta|)$, uniformly in the ordinate and rounding, from $\operatorname{sinc}(|Y|\theta)^2$. Let $U,V$ be independent uniform variables on $[-1,1]$. Then $\operatorname{sinc}(x)^2=\mathbb E\cos((U+V)x)$. Their sum has density $(2-|w|)/4$ on $[-2,2]$ and $\mathbb E|U+V|=2/3$. Integration of the axial cusp gives
+
+$$
+1-B(\theta)\sim \frac{A_{\rm P}\kappa}{3}|\theta|\log(1/|\theta|),\qquad
+1-K(\theta)^2\sim \frac{A_{\rm P}\kappa}{2}|\theta|\log(1/|\theta|).
+$$
+
+The coefficient is zero for the original common-frame cancellation. Thus the three coefficients distinguish the specified protocols within this full-spectrum RH model. Independent frame conjugations generally change the product of the applied rotations, whereas independent sector sampling changes the averaging rule for the observations.
+
+`MODEL` Replace the uniform spatial conjugations by uniform native tetrahedral frame changes, implemented as words of bilateral Hurwitz gates. Start with an axis along $i$ and conjugate the forward and inverse rotations independently. Each oriented axis is uniform on the six signed coordinate axes. For a common sampled spin sector the resulting average is
+
+$$
+B_{\rm T}(\theta)=\tfrac16+\tfrac16K(2\theta)+\tfrac23K(\psi),\qquad
+\psi=2\arccos(\cos^2(\theta/2)).
+$$
+
+Here $K(2\theta)$ denotes the value on the rotation through that angle, using its periodic extension. Of the axis pairs, probability $1/6$ gives the same direction and exact cancellation, $1/6$ gives opposite directions, and $2/3$ gives orthogonal directions. In the last case the quaternion product has scalar part $\cos^2(\theta/2)$. Since $\psi\sim\sqrt2|\theta|$, the cusp coefficient of $1-B_{\rm T}$ is $A_{\rm P}\kappa(1+2\sqrt2)/12$. This differs from the coefficient $A_{\rm P}\kappa/3$ for uniform spatial conjugations, even though both axis distributions have second moment $I/3$.
+
+There is an exact finite-angle test as well. At $\theta=\pi$ the three unoriented coordinate half-turns are equiprobable. Within a fixed spin $\ell$, put $v=(-1)^\ell/(2\ell+1)=u_\ell(\pi)$. The native mean is $1/3+2v/3$ and the uniform spatial mean is $v^2$. Their difference is $(1-v)(1+3v)/3$. It vanishes at $\ell=0,1$ and is positive at every $\ell\geq2$. In particular the spin-two readings are $7/15$ and $1/25$. For the full rounded zero law positive mass occurs at spins at least two, so this half-turn test separates the two randomized-frame procedures.
+
+`ARGUED` The native and continuous frame distributions agree in a different refinement experiment. Draw the spin $\ell$ once for the whole run, apply $m$ forward and inverse pairs with fresh independent frame conjugations on every leg, and read the normalized trace at the very end. For the six native signed axes a single averaged action in this sector is
+
+$$
+T_\ell(\theta)=\tfrac13\sum_{j=1}^3\cos(\theta J_j)
+=I-\tfrac16\ell(\ell+1)\theta^2 I+O_\ell(\theta^4),
+$$
+
+where the Hermitian spin generators obey $\sum_j J_j^2=\ell(\ell+1)I$. The inverse action has the same average. Independence gives $T_\ell(\theta)^{2m}$ for the mean product. Uniform spatial conjugation gives the scalar operator $u_\ell(\theta)^{2m}I$ with the same second-order coefficient per leg. If $m\theta^2\to\lambda>0$ as $\theta\to0$, both procedures give the same limiting mean return
+
+$$
+\mathbb E\exp[-\lambda L(L+1)/3].
+$$
+
+The sectorwise error constant may grow with $\ell$. Bounded convergence applies after taking each fixed-sector limit because the averaged unitary matrices are contractions.
+
+If a new spin is drawn for every pair and the independent scalar pair returns are multiplied, the two visibilities are instead $B_{\rm T}(\theta)^m$ and $B(\theta)^m$. On the scale $m|\theta|\log(1/|\theta|)\to\lambda$ these tend to $\exp[-\lambda A_{\rm P}\kappa(1+2\sqrt2)/12]$ and $\exp[-\lambda A_{\rm P}\kappa/3]$. Keeping one spin for the full run gives limit one on this finer scale because $m\theta^2\to0$. The comparison specifies both the distribution of frame orientations and the point at which the arithmetic sector is refreshed.
+
+### Which choice of axes gives the largest loss on an inverse pair? {#ou-axis-cusp-maximum}
+
+`MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the preceding cusp gives
+
+$$
+D(\mu)=\mathbb E|X-Y|,\qquad
+\lim_{\theta\to0}\frac{1-B_\mu(\theta)}{|\theta|\log(1/|\theta|)}
+=\frac{A_{\rm P}\kappa}{4}D(\mu).
+$$
+
+Pairs with $X=Y$ contribute zero. For the other chords, $\Theta/|\theta|$ converges uniformly to $|X-Y|$. Boundedness of $r|\log r|$ on $0<r\leq2$ allows passage to the limit under the expectation.
+
+`ARGUED` Among all independent choices from a common law, the uniform surface probability $\sigma$ uniquely attains $D=4/3$. Put $F_{\mu,u}(t)=\Pr(u\cdot X\leq t)$. The spherical cap identity of Stolarsky takes the form
+
+$$
+\frac43-D(\mu)=4\int_{S^2}\int_{-1}^1
+  \left[F_{\mu,u}(t)-\frac{t+1}{2}\right]^2\,dt\,d\sigma(u).
+$$
+
+Indeed, $\int|u\cdot v|\,d\sigma(u)=|v|/2$. Write the distance between projections as the integral of the indicator that they fall on opposite sides of a threshold. Expanding for the signed measure $\mu-\sigma$ of total mass zero gives the displayed square. Each uniform projection is uniform on $[-1,1]$, and the mean chord distance from any fixed point is $4/3$. Equality forces almost every directional projection to agree with the uniform sphere's projection. Continuity of the characteristic function in the direction gives agreement for every projection, hence $\mu=\sigma$. This uniqueness concerns the loss measured with two independently chosen axes. [Bilyk, Dai & Matzke](https://arxiv.org/abs/1611.04420)
+
+### Which native frames give the smallest loss? {#ou-native-axis-cusp-minimum}
+
+`ARGUED` Suppose the axis law has zero mean and isotropic second moment, so $\mathbb EX=0$ and $\mathbb E[XX^\top]=I/3$. Take four alternating corners of a cube centered at the origin and normalize them. Equal mass on these four directions gives the regular tetrahedron as a reference law. For any independent axes $X,Y$ obeying the moment conditions, write $t=X\cdot Y$. Then $\mathbb Et=0$ and $\mathbb Et^2=1/3$, the latter from $\mathrm{tr}[(I/3)^2]$. The following remainder is nonnegative,
+
+$$
+\sqrt{2-2t}-\sqrt{\tfrac83}\,(3v^2-v^4)/2
+=\sqrt{\tfrac83}\,v(v-1)^2(v+2)/2,\qquad
+v=\sqrt{3(1-t)/4}.
+$$
+
+and $\mathbb Ev^2=\mathbb Ev^4=3/4$, giving $D(\mu)\geq\sqrt{3/2}$. Equality requires each pair of support points to coincide or have dot product $-1/3$. The almost-sure conclusion extends to the whole support by continuity and nonnegativity of the remainder. At any support point $x$, integrating $\int x\cdot y\,d\mu(y)=0$ gives $\mu(\{x\})=1/4$. Thus there are exactly four equal masses and the regular tetrahedron is the unique shape attaining the bound, up to rotation.
+
+If the law also gives equal weight to every set and its antipodal image, then $t$ and $-t$ have the same distribution. The right side below is the chord joining the endpoints of the strictly concave function $s\mapsto\sqrt{1+\sqrt{1-s}}$ on $[0,1]$. Hence
+
+$$
+\frac{\sqrt{2-2t}+\sqrt{2+2t}}2
+=\sqrt{1+\sqrt{1-t^2}}\ \geq\ (1-t^2)\sqrt2+t^2 .
+$$
+
+Averaging gives $D(\mu)\geq(1+2\sqrt2)/3$. Equality requires $t^2\in\{0,1\}$, so the support consists of mutually orthogonal lines. Isotropy requires exactly three lines of mass $1/3$ each, and antipodal symmetry assigns mass $1/6$ to each direction. Both configurations are native tetrahedral rotation orbits, starting at a body diagonal or a coordinate axis, respectively. Their second moments agree. Each orbit minimizes the leading inverse-pair loss in its specified class of axis laws.
+
+### Can two observers recover the inverse pair by sharing their random frames? {#ou-axis-law-transport}
+
+`MODEL` Allow the two legs to share randomness, with axis laws $\mu,\nu$. Let $\pi$ be the joint distribution of their axis choices and $\Pi(\mu,\nu)$ the set of couplings with these marginals. Keep one spin for the pair and read at its endpoint. The relative-angle formula holds for each pair, so the small-angle loss satisfies
+
+$$
+\lim_{\theta\to0}\frac{1-B_\pi(\theta)}{|\theta|\log(1/|\theta|)}
+=\frac{A_{\rm P}\kappa}{4}\int |x-y|\,d\pi(x,y),\qquad
+\min_{\pi\in\Pi(\mu,\nu)}\int |x-y|\,d\pi(x,y)=W_1(\mu,\nu).
+$$
+
+Here $W_1$ uses the Euclidean chord between tips on the sphere as transport cost. Compactness of the sphere and continuity of the cost give attainment. The minimum vanishes exactly when $\mu=\nu$, in which case each draw can use $Y=X$. For a specified coupling, the loss coefficient vanishes exactly when $Y=X$ almost surely. To realize cancellation the observers must coordinate individual choices of axis as well as their frequency tables.
+
+`ARGUED` The cost can be computed directly for two native orbits in §38.18. Use the four equally likely regular tetrahedral directions $(\pm1,\pm1,\pm1)/\sqrt3$ with positive sign product on the forward leg, and the six equally likely signed coordinate axes on the reverse leg, in aligned coordinate frames. Every dot product is $\pm1/\sqrt3$, giving exactly two possible chord lengths,
+
+$$
+d_-=\sqrt{2-2/\sqrt3},\qquad d_+=\sqrt{2+2/\sqrt3}.
+$$
+
+Given a tetrahedral vertex, choose one of the three coordinate directions whose sign matches that vertex, uniformly. The cost is always $d_-$. Each coordinate direction matches exactly two vertices, so the reverse leg has the required uniform marginal. Choosing the opposite signs instead always costs $d_+$. The minimum, independent, and maximum loss factors are therefore $d_-$, $(d_-+d_+)/2$, and $d_+$. Even optimal coordination leaves a positive leading coefficient for these distinct orbits.
+
+### One clock for two rotations about orthogonal axes {#ou-native-orthogonal-turn-clock}
+
+`MODEL` Give the one-step and two-step comparison an explicit frame calibration. The single leg turns through $0<\theta\leq\pi$ in time $T$ at constant angular speed about a freely chosen axis. The other path uses the same speed and total time, turning for half the time about each of the perpendicular coordinate axes $i,j$. Start both at the same frame and measure the relative rotation of their endpoints. Orthogonality here refers to the two oriented rotation axes. The discrete gates of §38.18 supply reference directions and the angle along each leg is continuously adjustable.
+
+`ARGUED` The real part of the quaternion for the two legs is $\cos^2(\theta/4)$, giving principal angle $\beta$. Choosing the composite axis for the single leg attains the minimum relative angle $\delta_{\min}$. The reverse triangle inequality for rotation distance supplies the lower bound for every axis. Explicitly,
+
+$$
+\beta(\theta)=2\arccos(\cos^2(\theta/4)),\qquad
+\delta_{\min}=\theta-\beta(\theta)
+\sim (1-1/\sqrt2)\theta .
+$$
+
+Since $\cos^2(\theta/4)=(1+\cos(\theta/2))/2>\cos(\theta/2)$, a positive gap remains at every positive angle. With this clock, the arithmetic loss at the best aligned axis, $1-K(\delta_{\min})$, divided by $\theta\log(1/\theta)$ tends to $(A_{\rm P}\kappa/4)(1-1/\sqrt2)$. The geometric gap is determined before a Riemann zero is sampled.
+
+For matching endpoints alone, assign angle $\alpha$ to each orthogonal leg and use the composite axis for the single turn. Then
+
+$$
+\alpha=2\arccos\sqrt{\cos(\theta/2)},\qquad
+q_j(\alpha)q_i(\alpha)=c^2+sc(i+j)-s^2 k,\quad
+c=\cos(\alpha/2),\ s=\sin(\alpha/2).
+$$
+
+Now $2\alpha/\theta\to\sqrt2$. At fixed angular speed the total duration of the two legs divided by the duration of the single leg also tends to $\sqrt2$. Within $0<\alpha<\pi$, the composite axis is a body diagonal exactly at $\alpha=\pi/2$, when $\theta=2\pi/3$. At $\alpha=\pi$ it is the coordinate axis $-k$. Matching these directions is a geometric check. Implementing a particular intermediate angle with a single native discrete gate requires a separate gate-word check.
+
+`ARGUED` At the endpoint $\alpha=\pi$ the equivalence can be tested with the addresses of §38.18 itself. Write $C_u(q)=u q u^{-1}$ and use native gates with equal left and right rotors. Execute each address pair from left to right,
+
+$$
+W_i=(1,33),\qquad W_j=(1,65),\qquad W_k=(1,14).
+$$
+
+giving $-i,-j,-k$ in both rotor factors, respectively. Executing $W_i$ and then $W_j$ gives $(-j)(-i)=-k$ on each side, exactly as for $W_k$. Reversing the order gives $(-i)(-j)=k$. Both orders act as the same $C_k(q)$ on every input quaternion, while an observer who can track one rotor factor's sign can distinguish them. Enumeration of the eight diagonal addresses gives eight two-instruction realizations of each coordinate half-turn conjugation within this set. Every elementary gate has order three, so the order-two coordinate half-turn needs at least two instructions.
+
+`MODEL` If every address takes a common duration $\tau>0$, the direct program $W_k$ takes $2\tau$ on the instruction clock and the two-leg program takes $4\tau$. These words witness endpoint gate equivalence for a single turn and a pair about orthogonal axes. Measuring a single-sided lift, instruction time, or an intermediate vertex adds an observable absent from the endpoint action.
+
+`ARGUED` The same gates test whether the endpoint and the instruction clock can be matched together. Flipping every sign in the six lines inverts both rotor factors. Address $n$ thus has inverse address $30030/n$. Compare the following two four-instruction programs,
+
+$$
+(1,33,1,65),\qquad(1,14,30030,1).
+$$
+
+The first turns about $i$ and then about $j$, through a half-turn each. The second turns through a half-turn about $k$ and applies a gate followed by its inverse. Both have the signed rotor pair $(-k,-k)$ and finish at $4\tau$ for a common instruction duration $\tau$. Any address followed by its inverse can fill the last two slots of the second program, giving $64$ ordered paddings with the same endpoint and duration.
+
+For the rational input $q=(3+4i)/5$, the first route returns to $q$ at $2\tau$, while the second reaches $(3-4i)/5$. Their real inner product is $-7/25$, so even after identifying overall signs the projective midpoint distance is $\arccos(7/25)>0$. An observer retaining the terminal state and total instruction time identifies the programs. A midpoint reading distinguishes them. Padding inserts an observable excursion and its return into the route. The unpadded single constant-speed arc has its own duration.
+
+### When do orthogonal axes give a right angle on the spinor sphere? {#ou-native-halfturn-spinor-corner}
+
+`ARGUED` Execute $C_i$ followed by $C_j$ and join the endpoints of each leg by its short great-circle arc. For a unit spinor $q=w+xi+yj+zk$, the successive vertices are $q,C_iq,C_kq$. Write $a,b$ for successive real inner products and $c$ for the first-to-last inner product. When $0<a,b<1$, the tangents at the middle vertex are perpendicular exactly when $c=ab$. Projecting the first and last points to that vertex's tangent plane gives inner product $c-ab$. In coordinates,
+
+$$
+a=1-2(y^2+z^2),\quad b=1-2(x^2+z^2),\quad c=1-2(x^2+y^2),\qquad
+c-ab=4(w^2z^2-x^2y^2).
+$$
+
+Thus within this range the orthogonal-axis program produces a right angle on the spinor sphere precisely when $|wz|=|xy|$. An explicit family is
+
+$$
+q_t=\frac{1+ti+tj+t^2 k}{1+t^2},\qquad
+a=b=\frac{1-t^2}{1+t^2},\qquad c=a^2,\qquad 0<t<1.
+$$
+
+Each leg has length $\ell=2\arctan t$ and the direct arc has length $d=\arccos(a^2)$. As positive rational $t$ decreases to zero, the quaternion coordinates stay rational and the corner remains exactly right. The two-leg and direct times agree exactly for the logarithmic clock $-K\log(\text{overlap})$. At common constant speed their time ratio $2\ell/d$ tends to $\sqrt2$. Taking $t=1/2$ gives $q=(4+2i+2j+k)/5$, $a=b=3/5$ and $c=9/25$, a hand check with three distinct vertices. This tests both gate-axis and state-path orthogonality with an explicit choice of clock on each observed arc.
+
+`ARGUED` The same endpoint and logarithmic time can be supplemented by a measurement of relative Hopf transport. Traverse the two short arcs forward and the direct arc backward. Fix the connection $\langle q^{-1}dq,i\rangle$ and orient the circuit as $q_t,C_iq_t,C_kq_t,q_t$. The integral along a short arc of length $h$ from $p$ to $r$ is $h\,\operatorname{Im}_i(\bar p r)/\sin h$. In the preceding coordinates the three imaginary numerators are $0,-\sin\ell\cos\ell,\sin\ell$. Summing gives
+
+$$
+J=-\ell\cos\ell+\frac{d}{\sqrt{1+\cos^2\ell}}
+=\frac{2}{3}\ell^3+O(\ell^5),\qquad d=\arccos(\cos^2\ell).
+$$
+
+Expanding $\cos d=\cos^2\ell$ gives $d=\sqrt2\,\ell(1-\ell^2/12+O(\ell^4))$. Substitution shows cancellation at first order. The relative horizontal phase is $e^{-iJ}$, so an observer resolving this phase distinguishes the paths for every sufficiently small positive $\ell$. The cubic term uses the specified fiber direction and transport along the three short arcs.
+
+### When does linearization amplify an error? {#ou-native-word-error-transport}
+
+`ARGUED` On two inputs to the same native word, multiplication by the left and right unit rotors preserves the real inner product exactly. Both spherical distance and projective distance after sign identification are therefore preserved. If a new error enters each diagonal instruction in the preceding experiment, the outcome depends on correlations. Let $G_j$ be the intended spatial rotation and execute $\exp(\epsilon[Z_j]_\times)G_j$, where $[z]_\times v=z\times v$. Write $P=G_m\cdots G_1$ for the intended product and $\widehat P$ for the realized product. For fixed word length and bounded perturbations, transport each error direction to the terminal frame by the rest of the program to obtain
+
+$$
+\widehat P P^{-1}
+=I+\epsilon\left[\sum_{j=1}^m H_jZ_j\right]_\times+O(\epsilon^2),
+\qquad H_j=G_m\cdots G_{j+1},\qquad H_m=I.
+$$
+
+For independent centered local errors with $\mathbb E|Z_j|^2=1$, the expected squared norm of the vector inside the brackets is $m$. Thus the first-order root-mean-square angular errors are $\sqrt2|\epsilon|$ for the direct two-instruction program and $2|\epsilon|$ for a four-instruction program. For perturbations bounded by one at each step, choosing all $H_jZ_j$ along one common unit vector gives the worst first-order error $m|\epsilon|$. For an even number of steps, opposite pairs of transported directions cancel the entire first-order term. All use the same linearization. Amplification, preservation and cancellation depend on where error enters and how the errors are correlated.
+
 ## Transported frames at fixed log time and fixed speed {#ou-native-right-loop-frame-budget}
 
 `MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.
@@ -581,3 +808,13 @@ Let $p,q$ lift two preparations with equal tables. The [one-frame bilateral sign
 For table error $h$ over all three frames, the one-frame inverse gives signed choices with $\|U(b_j)-a_j\|\leq\epsilon=8h^{1/3}$. Here the distance between two unit spinors modulo sign is at most half their rotation matrices' Frobenius distance. Pairwise absolute inner products change by at most $2\epsilon$. As long as $2\epsilon<4/855$, the intervals above separate the three types and force the same types on both sides. A real match gives distance at most $\epsilon$. In the all-imaginary case the dot product of $U(1)$ with each $a_j$ is at most $\epsilon$ in absolute value. The inverse of the matrix with rows $a_j$ has Frobenius norm at most $\sqrt3/(4/171)$ by the cofactor formula. Hence $\|\operatorname{Im} U(1)\|\leq3\epsilon/(4/171)$. The distance of $p$ from $\{q,-q\}$ is at most $\sqrt2$ times this norm. The spinor diameter modulo sign covers larger $h$. The bound therefore holds uniformly, including zero entries and half-turns.
 
 The [double-return gate experiment](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-right-route-variance) reads these tables by preparing $f_j^{-1}qf_j$ for each known frame lift $f_j$. When the two recorded cyclic shifts are zero, every retained word gives the corresponding squared entry as four times the square of the memory share's difference from $1/2$. If the measured and exact shares lie in $[0,1]$ and differ by at most $\eta$, the squared-entry error is at most $4\eta$. The ideal retention probability is at least $1/16$ at depth $d\geq2$. Under classical RH, the absolute difference between this ideal probability and the actual retained mass for zeros through height $T$ is $O((2^d+1)/\log T)$. The record identity is exact conditional on retention. This experiment assumes a fixed preparation at each known calibration and recorded gate shifts. An interpretation for general minimal circular arcs also requires a calibrated transport and clock.
+
+### Error amplification near the identity {#ou-three-common-frames-near-identity}
+
+`ARGUED` In the same three frames, let $h$ be the maximum squared-entry discrepancy. Write the positive-scalar lifts as $q=(w,v)$ and $p=(t,z)$, and put $r=\max(\|v\|,\|z\|)$. For $0<r\leq1/2$, their distance modulo sign is at most $C h/r^2$. When $h < c r^3$ for a fixed $c>0$, it is at most $C' h/r$. Both constants are uniform over the preparations.
+
+Every rotation diagonal in this range is at least $1/2$, so corresponding diagonal entries differ by at most $h$. In an orthonormal frame a squared spinor component is one quarter of one plus its matching rotation diagonal minus the other two diagonals. For each frame axis $a$ it follows that $|(a\cdot(v-z))(a\cdot(v+z))|\leq 3h/4$. Every triple chosen from the six axes of frames zero and one has absolute determinant at least $2/15$. The mixed triples use one of the inter-frame dot products above. By the cofactor bound, at most two of the six absolute projections of a unit direction can be less than $2/45$. Hence some axis has both projections of the two normalized vectors $v-z$ and $v+z$ at least $2/45$. Since the larger of those two vector norms is at least $r$, the smaller is at most $Kh/r$, where $K=6075/16$. A zero vector already satisfies this bound.
+
+Suppose the smaller vector is $v+z$ and take $\|v\|=r$. In each frame take the axis with smallest absolute $v$ projection. The three chosen axes have determinant magnitude at least $4/171$, so the cofactor bound gives a frame where all three projections of $v$ have magnitude at least $\rho r$, with $\rho=4/513$. If $\|v+z\|\geq\rho r/2$, the bound just proved gives $h\geq(\rho/(2K))r^3$. Otherwise each component of $z$ has opposite sign from its counterpart in $v$. In that frame the oriented entry-square difference $R_{21}^2-R_{12}^2=16w v_1v_2v_3$ then has opposite signs for the two lifts. Since $w\geq\sqrt3/2$, this gives $h\geq4\sqrt3\rho^3r^3$. Thus below the smaller cubic threshold the close pair is $v,z$ in their actual orientation. Passing from imaginary coordinates to positive lifts costs at most a factor $2/\sqrt3$, by differentiating $\sqrt{1-\|v\|^2}$. If the opposite orientation occurs, the lift distance is at most $4r/\sqrt3$, giving the uniform $h/r^2$ estimate.
+
+The weight $r^{-2}$ is sharp as $r$ tends to zero. Opposite vectors $z=-v$ have lift distance $2r$ and squared-entry gap of order $r^3$, with a lower bound from the selected frame and an upper bound from the cubic entry formula. If one endpoint is held at the identity, the gap instead satisfies $2r^2\leq h\leq4r^2$. For the lower bound choose a diagonal axis having $|a\cdot v|^2\leq r^2/3$ and use the factor $1+R_{ii}\geq3/2$. For the upper bound, the diagonal deficits satisfy $1-R_{ii}^2\leq4r^2$ and each off-diagonal square is at most its row's diagonal deficit. Thus the sharp fixed-identity inverse exponent is $1/2$.
