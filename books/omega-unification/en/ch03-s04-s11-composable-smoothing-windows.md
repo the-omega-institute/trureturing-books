@@ -660,4 +660,16 @@ The matrix entry is the second moment of the single-sign likelihood ratio for la
 
 `CERT` Evaluating all $27$ label triples against every constant candidate gives $1.422567<B<1.422568$. With both testing errors at most $1/4$, total variation between the independent product laws is at least $1/2$. Combining the single-record divergence bound, $\alpha=m^2e^{-2m}/3$ and the record budget gives the necessary depth $r\ge[2/\log B]\log(1/m)-O(1)$ with $5.6743<2/\log B<5.6744$. This coefficient bounds the required depth from below for the specified unit-gain protocol. The classification protocol above gives a separate sufficient depth.
 
+`ARGUED` On the short-arc family of addresses $165,3$, feed the timing error into the prime-smoothing window from the start of this section. Normalize $\mu_\beta$ to a probability law $\nu$ for $\beta>1$. Each route convolves $\nu$ with a centered Gaussian of variance $Dt$, with fixed $D>0$ and logarithmic route duration $t$. This assumes both routes can run on rational spinors and the instrument reads the final smoothed prime law. Write $t_N=-\log(1-1/N)$ for the direct time and $s_N=t_N+\log(1-1/(2N-1)^2)$ for the sum of leg times. If $P_N,Q_N$ are the corresponding readings, their total variation distance satisfies
+
+$$
+\|P_N-Q_N\|_{\mathrm{TV}}\sim\frac{\phi(1)}{4N},
+\qquad
+\phi(1)=\frac{e^{-1/2}}{\sqrt{2\pi}} .
+$$
+
+Let $g_v$ denote the centered normal density of variance $v$. In the variance ratio $\rho$, the derivative $\partial_\rho g_\rho|_{\rho=1}=(x^2-1)\phi(x)/2$ uses the standard normal density $\phi$. Half its absolute integral is $\phi(1)$, giving total variation asymptotic to $\phi(1)|s_N/t_N-1|$ for the two kernels. Here $t_N\sim1/N$ and $t_N-s_N\sim1/(4N^2)$.
+
+The same leading term survives convolution with the prime law. Convolution contracts total variation, giving the kernel distance as an upper bound. For a lower bound select finitely many distinct prime-power logarithms with total mass above $1-\eta$ and take disjoint fixed neighborhoods of them. The absolute mass of the kernel difference outside a neighborhood of its center is lower order than the kernel distance. Indeed on rescaling by $\sqrt{Dt_N}$ the difference density divided by the variance-ratio offset converges in $L^1$ to the integrable derivative above. The finite mixture therefore attains its selected mass times the kernel distance to leading order. The remaining mass can reduce that value by at most $\eta$ times the kernel distance. Letting $\eta\downarrow0$ proves the claim. The coefficient describes the full smoothed distribution. At any fixed frequency $\xi$, the absolute characteristic-function difference is only $D\xi^2|\widehat\nu(\xi)|/(8N^2)+o(N^{-2})$.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
