@@ -535,6 +535,21 @@ This yields an explicit threshold for the Toeplitz test (manual derivation). By 
 
 At finite size the Toeplitz matrix itself can be tested directly and rigorously; zero data give only a perturbation bound.
 
+**How much can a positive background hide?** Fix a moment order $K$ and give a hypothetical off-critical quartet a fraction $w$ of unit total mass. Write $Q$ for its normalized Hermitian Toeplitz matrix and $B$ for the normalized Toeplitz matrix of a positive circle background. If $B$ is positive definite, a positive circle measure represents the mixture exactly when $(1-w)+w\lambda_{\min}(B^{-1/2}QB^{-1/2})\ge0$. Congruence by $B^{-1/2}$ gives the test. It expresses the finite-order masking threshold in terms of the specified background. Under classical RH a background with positive mass at at least $K+1$ distinct Cayley phases is positive definite, by evaluating polynomials of degree at most $K$ at its atoms.
+
+For the hypothetical quartet at $1/2\pm\delta\pm i\gamma$, take $0<\delta<1/2$, $\gamma>0$ and the Li curvature weights $v_\rho$ used above. Put $A=\gamma^2+1/4-\delta^2$ and $\tau=2\delta\gamma/A$. If the upper right zero maps to $e^{-\eta+i\phi}$ under $(s-1)/s$, the normalized real moments of the quartet are
+$$
+m_k=\cosh(k\eta)\cos(k\phi)+\tau\sinh(k\eta)\sin(k\phi).
+$$
+Indeed, the two upper weights are conjugates with ratio of imaginary to real part $\tau$ at the right zero. Adding the lower conjugates gives the formula. The first two moments satisfy
+$$
+2m_1^2-1-m_2=2(1+\tau^2)\sinh^2\eta\sin^2\phi
+=\frac{2\delta^2\gamma^2}{A^2(A^2+4\delta^2\gamma^2)}.
+$$
+The mixed terms cancel on expanding the squares. Since $\sinh\eta=\delta/\sqrt{A^2+4\delta^2\gamma^2}$ and $\sin\phi=\gamma/\sqrt{A^2+4\delta^2\gamma^2}$, the expression is rational in $\delta,\gamma$.
+
+For a uniform circle background and $K=2$, $B=I_3$. At large $\gamma$ with $\delta$ fixed, the negative eigenvalue of $Q$ is $1+m_2/2-\sqrt{m_2^2+8m_1^2}/2$. It is asymptotic to $-(2m_1^2-1-m_2)/3$ because $m_1,m_2\to1$ and $m_2<1$ for sufficiently large $\gamma$. The smallest uniform background fraction that masks the two moments is therefore asymptotic to $2\delta^2/(3\gamma^6)$. At fixed $\delta,\gamma$ and any $w>0$, sufficiently high moments expose the quartet for every positive circle background of the remaining mass. In any two consecutive orders $k,k+1$, at least one of the absolute values of $\cos(k\phi-\arctan\tau)$ and $\cos((k+1)\phi-\arctan\tau)$ is at least $\sqrt{(1-|\cos\phi|)/2}>0$. The growing exponential in that moment eventually gives $w|m_k|-(1-w)>1$, exceeding the unit-mass bound even after adding the background.
+
 ::: {.remark #rem-ch34-li-toeplitz-finite-certificate title="Li-Curvature Toeplitz Positivity at Finite Size: A Computer-Assisted Certificate for N ≤ 100 and a Perturbation Bound from High Zeros (Literature result, computer-assisted verification and manual derivation)"}
 **Literature result, not formalized in this book.** F. Johansson (*Numer. Algorithms* **69**, 253–270, 2015, DOI [10.1007/s11075-014-9893-1](https://doi.org/10.1007/s11075-014-9893-1)) computed the Keiper–Li coefficients up to $n=100000$ in ball arithmetic with rigorous error bounds and determined their signs, with results consistent with the Riemann hypothesis; he uses the normalization of J. B. Keiper (*Math. Comp.* **58**, 765–773, 1992), which differs from the $\lambda_n$ here by the factor $n$. Results connecting finitely many $\lambda_n\ge0$ with explicit zero-free regions are recalled in [@rem-ch34-effective-li-toeplitz-detection]. For Toeplitz positivity against all test vectors, this book found no published finite-size result.
 
