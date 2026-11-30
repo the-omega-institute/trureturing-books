@@ -87,7 +87,7 @@ Placed back on the positive-definite rational ledger of $\mathrm{AXIOM}\text{-}\
 **Transposing the Positive Pythagorean Budget into the Minkowski Minus Sign (`minkowski-minus-from-pythagorean-budget`).** Contrasts the positive-definite sphere budget $\Delta\tau^2 + \Delta x^2 = \Delta t^2$ with the transposed Minkowski hyperbola $\cosh^2 r - \sinh^2 r = 1$ (at rational $u = 1/2$, exact fractions $\gamma = 5/3$ and $\gamma v = 4/3$ satisfy $(5/3)^2 - (4/3)^2 = 9/9 = 1$) alongside the $\eta_{\mathrm{load}} = 1/2$ watershed and $\eta_{\mathrm{load}} \to 1$ $90^\circ$ archive flip (`eq_smul_minkowski_of_null` and `bogoliubov_norm_conservation` carry green `LEAN ✓` badges).
 :::
 
-**Recovering spatial speed from a clock history (hand derivation).** In a common coordinate time, let two dimensionless speeds satisfy $p\le u_i\le q<1$ and $|u_i'|\le A$. The two speeds agree at the start and agree at the finish. Write $h=\|u_1-u_0\|_\infty$, $m=p+h/2$, and $F(u)=1-\sqrt{1-u^2}$ for the clock deficit rate. The maximum absolute difference of the accumulated proper times is at least
+**Recovering spatial speed from a clock history (hand derivation).** In a common coordinate time, let two dimensionless speed curves take values in $[p,q]$ with $0\le p\le q<1$. The curves agree at the start and agree at the finish. Assume they are $A$-Lipschitz for $A>0$, equivalently absolutely continuous with $|u_i'|\le A$ almost everywhere. When $A=0$, the common initial speed forces the two curves to coincide. Write $h=\|u_1-u_0\|_\infty$, $m=p+h/2$, and $F(u)=1-\sqrt{1-u^2}$ for the clock deficit rate. The maximum absolute difference of the accumulated proper times is at least
 $$
 C_p(h)=\frac{1}{2A}\int_0^h [F(m+r/2)-F(m-r/2)]\,dr.
 $$
