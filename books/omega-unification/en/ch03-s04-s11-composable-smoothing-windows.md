@@ -528,4 +528,14 @@ $$
 
 Sharing the label retains a first-order term with a logarithm, whereas separately drawn labels give the square of the mean contrast. Relating label memory to a one-step and two-step orthogonal experiment requires specifying whether its two stages share the spectral preparation.
 
+`ARGUED` If the zero label retains only partial memory between comparisons, can the observer tell whether a single relaxation rate accounts for its reading? Assume the label is stationary under the chosen Poisson law $\mu$ and evolves by a strongly continuous reversible continuous-time Markov semigroup $P_t$. Gate words and phase outcomes for the two comparisons are prepared independently conditional on their respective labels. Fix the gain and center and put $f(\gamma)=D(h\gamma)-\Delta_u(h)$ and $V=\mathbb E_\mu f^2>0$. Comparisons separated by time $t$ give normalized covariance $R(t)=\langle f,P_tf\rangle_\mu/V$. At unit gain at the cancellation center above, $V>0.45$.
+
+Comparing a delay with twice that delay measures the error of a proportional-decay prediction for the observed quantity. Reversibility gives $P_t^*=P_t$, hence
+
+$$
+R(2t)-R(t)^2=\frac{\|P_tf-R(t)f\|_{L^2(\mu)}^2}{V}\ge0 .
+$$
+
+For example, a difference at most $\epsilon^2$ bounds the relative root-mean-square error after one delay of the prediction $R(t)f$ by $\epsilon$. Equality at a single $t>0$ implies that some $\lambda\ge0$ satisfies $P_sf=e^{-\lambda s}f$ for every $s\ge0$. Indeed the spectral representation writes the reversible semigroup as $e^{-sL}$ for a nonnegative generator. The squared discrepancy is the variance of $e^{-t\lambda}$ under the normalized spectral measure of $f$. The exponential is strictly monotone on $[0,\infty)$, so zero variance concentrates that measure at one rate. Conversely a single rate gives equality at every delay. The test determines the decay of the gate contrast. Other observables of the same label process can have different rates.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
