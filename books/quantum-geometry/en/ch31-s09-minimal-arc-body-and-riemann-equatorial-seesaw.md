@@ -55,7 +55,24 @@ $$
 =-\frac{2\delta}{(1/2+\delta)^2+t^2}.
 $$
 
-At fixed nonzero $\delta$, the magnitude decays as $|t|^{-2}$ as $|t|$ grows. Taking classical RH as an input constrains this axial reading of the zeros to $\delta=0$. The three anchors compare the axial intervals and their reflections. Interpreting the zeros as a spectrum on the arc body requires an additional correspondence that accounts for their heights and multiplicities.
+At fixed nonzero $\delta$, the magnitude decays as $|t|^{-2}$ as $|t|$ grows. Taking classical RH as an input constrains this axial reading of the zeros to $\delta=0$. The three anchors compare the axial intervals and their reflections. To record the zero heights as well, choose a coordinate chart on the outer circle of each transverse section of the revolved body. For $0<u<1$ and $t\in\mathbb R$, set
+
+$$
+q(t)=1-\frac{1}{1/2+it},
+\qquad
+E(u,t)=(u,h(u)q(t)).
+$$
+
+The phase $q(t)$ runs through the unit circle with $1$ removed. Given $E(u,t)=(u,w)$, take $q=w/h(u)$ and recover the height from $t=\operatorname{Im}(1/(1-q))$. Transporting each zero through this chart preserves its multiplicity. The reflection $u+it\mapsto1-u+it$ keeps $q$ and takes the axial position to $1-u$. Classical RH thus places the transported points on the equator $u=1/2$, where the normalized azimuth $q$ equals the Cayley image of the zero. An off-axis point can also be recovered from $(u,w)$. Retaining only $q$ discards $u$.
+
+The Euclidean chord on a fixed section measures the sensitivity of this readout. Write $D(t)=t^2+1/4$. Putting the two reciprocal terms in the difference of the phases over a common denominator gives
+
+$$
+\bigl\lVert E(u,t)-E(u,t')\bigr\rVert
+=\frac{h(u)|t-t'|}{\sqrt{D(t)D(t')}}.
+$$
+
+For $|t|,|t'|\le T$ and $T>0$, the ratio of chord length to height difference lies between $h(u)/(T^2+1/4)$ and $4h(u)$. The two bounds are approached as the heights coalesce near $T$ and near $0$, respectively. Reconstruction becomes more sensitive near the tips or as the height range grows. This chart gives one way to transport a given set of zeros. Selecting the spectral points from observables on the arc body itself still requires a dynamical or measurement definition.
 
 Across the **`0 · 1/2 · 1` three-anchor symmetry spine**, causal cavity geometry and critical-strip spectral theory align along three exact structural correspondences:
 

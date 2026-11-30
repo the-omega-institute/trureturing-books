@@ -97,7 +97,22 @@ E_{23,w}(x)&=\log23\sum_{j\ge1}w(23^{4j}/x).
 \end{aligned}
 $$
 
-$W$ is entire and decays faster than any power of the imaginary part in each bounded vertical strip. The removed local term $E_{5,w}$ corresponds to $C_5/4$: only trivial $\lambda$ retains a factor at $5$, with trace $2$ on even powers. In contrast, $E_{23,w}$ is already included in $\Psi_w$ and must not be subtracted again; averaging the four primitive factors at $23$ retains precisely $4\mid m$. Since the weight is supported in $(1,2)$, each local sum has at most one term and is $O_w(1)$. Inserting the same weight $w(p^m/x)$ into $U$ changes $\Psi_w$ only by the even-power contribution already bounded by $O_w(\sqrt{x}\log x)$.
+$W$ is entire and decays faster than any power of the imaginary part in each bounded vertical strip. The removed local term $E_{5,w}$ corresponds to $C_5/4$. Only trivial $\lambda$ retains a factor at $5$, with trace $2$ on even powers. Averaging the four primitive factors at $23$ retains precisely $4\mid m$, and the resulting $E_{23,w}$ is already included in $\Psi_w$. Since the weight is supported in $(1,2)$, each local sum has at most one term and is $O_w(1)$. Inserting the same weight $w(p^m/x)$ into $U$ changes $\Psi_w$ only by the even-power contribution already bounded by $O_w(\sqrt{x}\log x)$.
+
+At sufficiently large log scales, the two local sums have periods $P=2\log 5$ and $Q=4\log 23$. For a scale reading $A(x)$, set $a=1/4$, take a signed average of the normalized delayed readings $(xe^d)^{-a}A(xe^d)$, and multiply the result by $x^a$. For a delay measure $\mu$, this operation multiplies the scale Mellin reading by $\Phi(s-a)$, where $\Phi(r)=\int e^{rd}\,d\mu(d)$. Write $\delta_y$ for a point mass at $y$ and $\ast$ for convolution. Use
+
+$$
+\begin{aligned}
+C_L&=\cosh(aL),&
+K_L&=\frac{\delta_{-L}+\delta_L-2C_L\delta_0}{2(1+C_L)},\\
+h_P(d)&=\frac{\sinh(a(P-|d|))}{a}\mathbf1_{\{|d|\le P\}},&
+\nu&=\frac{h_P(d)\,dd}{2(1+C_P)}\ast K_Q.
+\end{aligned}
+$$
+
+The measure $K_P\ast K_Q$ uses nine point readings and has total variation $1$. Since $Q>2P$, the three translated densities in $\nu$ have disjoint interiors, giving total variation $\tau=(C_P-1)/(a^2(1+C_P))$. Thus $\mu=(K_P\ast K_Q+\delta\nu)/(1+\tau\delta)$ also has total variation $1$ for $\delta\ge0$. The atomic multiplier is $B(r)=\prod_{L=P,Q}(\cosh(Lr)-C_L)/(1+C_L)$. The derivative jumps of $h_P$ give the density multiplier $B(r)/(r^2-a^2)$. The double zeros of $B$ at $r=\pm a$ leave a zero after division, so both parts cancel every Fourier mode of each period.
+
+Set $b=\gamma/40$, using as calibration input the ordinate $\gamma$ of a classical $\zeta$ zero in $(14.1347251417346,14.1347251417348)$. On $b\le\operatorname{Re}r\le 2b$, $|\operatorname{Im}r|\le85b$, the minimum modulus of the nine-point multiplier lies in $(0.39367617,0.39367618)$. Adding the continuous component with $\delta=0.00044824485$ raises the minimum to $(0.39609105,0.39609107)$ with all delays still in $[-(P+Q),P+Q]$. Total variation stays at $1$, so a uniform error bound for the normalized inputs also bounds the error in their average. [Derivation and numerical verification of the delay filter](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264702189)
 
 Use the fixed functions $L_\lambda=L(s,\rho\otimes\lambda)$ and their negative logarithmic derivatives $D_\lambda=-L'_\lambda/L_\lambda$ from [the preceding section](appendix-b-hecke-frontier.md). Their completion retains the full Gamma factor: $\Lambda_\lambda(s)=Q_\lambda^{s/2}\Gamma_{\mathbb C}(s)L_\lambda(s)$, where $Q_\lambda=23\cdot5^{2\mathbf1_{\lambda\ne1}}$. For these nontrivial primitive finite-order Hecke functions, classical continuation, the functional equation, and nonvanishing on $\operatorname{Re}s=1$ make $\Lambda_\lambda$ entire and nonzero at $0$. Thus each $L_\lambda$ has exactly a simple zero at $0$; the next pole of $\Gamma_{\mathbb C}$ is at $-1$. Mellin inversion and absolute convergence give
 
@@ -220,7 +235,17 @@ Do not subtract $\mathcal E_{23}$ again. The completions are entire, so there is
 
 The zeta case illustrates the restriction imposed by a finite choice of nodes. Under classical RH, the Guinand–Weil test $e^{-\tau u^2}(a+bu^2)^2$ with $\tau>0$ gives a weighted sum of squares on the squared ordinates $x=\gamma^2$. After grouping both signs of each ordinate, the node weight is the total analytic multiplicity times $e^{-\tau x}$. Reproducing the sum for all real $a,b$ requires matching mass and the first two moments.
 
-Take the positive integers as model nodes and assign probabilities $(3/4)(1/4)^{x-1}$. The three moments are $1,4/3,20/9$. The polynomials $x-2$ and $(x-1)(x-3)$ have averages $-2/3$ and $-1/9$, respectively. Each is negative at just one positive integer, so every exact positive rule must keep both $1$ and $2$. The polynomial $(x-1)(x-2)$ vanishes at both nodes and has average $2/9$, forcing a third node. Nodes $1,2,3$ with weights $7/9,1/9,1/9$ suffice. If nodes can lie anywhere on the nonnegative real axis, $1,8/3$ with weights $4/5,1/5$ give the same moments, and positive variance rules out a single node. [@thm-ou-ch03-imported-rh] · [Exact check and Gaussian-weight argument](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262192608)
+Take the positive integers as model nodes with probabilities $(3/4)(1/4)^{x-1}$ and moments $1,4/3,20/9$. The averages of $x-2$ and $(x-1)(x-3)$ are $-2/3,-1/9$. Each polynomial is negative at just one positive integer, forcing any exact positive rule to retain both $1$ and $2$. The average of $(x-1)(x-2)$ is $2/9$, forcing a third node. Nodes $1,2,3$ with weights $7/9,1/9,1/9$ suffice. On the nonnegative real axis, nodes $1,8/3$ with weights $4/5,1/5$ give the same moments, and positive variance rules out a single node. [@thm-ou-ch03-imported-rh] · [Exact check and Gaussian-weight argument](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262192608)
+
+When the three moments are read at several Gaussian scales, the correlations between calibration errors also matter. Shift the synthetic spectrum to $y=x-1$ and take unnormalized mass $Z(s)=2/(1-e^{-s})$, with $e^{-t}=1/32$ and $e^{-d}=31/32$. At $s=t,t+d,t+2d$, fit the value and first two derivatives of the same perturbed function $Z(s)+\delta+\beta(s-t)$. Use the nine-node supports $\{0,\ldots,8\}$ and $\{0,\ldots,7,9\}$, writing the fitted masses as $R_9,R_{10}$.
+
+Compare each fitted mean $-R_k'/R_k$ with the ideal mean $-Z'/Z$. Denote the two central crossings near $(s-t)/d=1\pm1/\sqrt3$ by $c_{k,0},c_{k,1}$. In the $(\delta,\beta)$ plane, the two local tie boundaries are straight lines. Their intersection satisfies
+
+$$
+5.6137\times10^{-27}<\delta_*<5.6138\times10^{-27},\qquad -1.7480\times10^{-28}<\beta_*<-1.7479\times10^{-28}.
+$$
+
+Taking $(\delta,\beta)=\lambda(5.61375\times10^{-27},-1.74795\times10^{-28})$ preserves both orders $c_{9,i}<c_{10,i}$ at $\lambda=1/2$ and reverses both at $\lambda=3/2$. Both rules retain strictly positive weights in each case. With $u=e^{-(s-t)}$, the crossings are polynomial roots of $[(1-u/32)R_k(u)]'=0$, where the derivative is with respect to $u$. A rational interval calculation separates the two roots in each gap. The joint intercept and slope thus control the crossing orders even with positive quadrature weights. [Calibration calculation and interval check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263478763)
 
 ### Direct Positivity in a Short Interval {#sec-ou-appb-cm-short-support}
 

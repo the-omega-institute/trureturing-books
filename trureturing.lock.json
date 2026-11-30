@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4edfdff650cb32bb36a7d73a42fbb12da9daea54",
-  "pinned_at": "2026-11-29T20:25:04Z",
+  "commit": "6a90383f81f8fa7a9a09d6c3346723be40d3436c",
+  "pinned_at": "2026-11-29T22:47:33Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14358,6 +14358,19 @@
       "statement_id": "sha256:48e058023dd6cc53407bb097a5ce8a7a5dd6f1e5007d2a18de9117d56681f2cb",
       "line": 155,
       "signature": "theorem nyman_halfline_radius_chain (rho : ℂ) (hz : Zeta23.IsNontrivialZero rho) (hb : 1 / 2 < rho.re) : 1 / (‖rho‖ ^ 2 * (1 / (2 * rho.re - 1) + 1 / ‖rho - 1‖ ^ 2)) = (2 * rho.re - 1) * ‖rho - 1‖ ^ 2 / ‖rho‖ ^ 4 ∧ (2 * rho.re - 1) * ‖rho - 1‖ ^ 2 / ‖rho‖ ^ 4 = ‖(1 : ℂ) - 1 / rho‖ ^ 2 * (1 - ‖(1 : ℂ) - 1 / rho‖ ^ 2) ∧ 0 < ‖(1 : ℂ) - 1 / rho‖ ^ 2 * (1 - ‖(1 : ℂ) - 1 / rho‖ ^ 2)"
+    },
+    "D5/S3/Observer/Hilbert/NymanPrimePowerGram.prime_power_weighted_gram_lower": {
+      "module": "D5/S3/Observer/Hilbert/NymanPrimePowerGram",
+      "name": "D5.S3.Observer.Hilbert.NymanPrimePowerGram.prime_power_weighted_gram_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:c31dda0ae724b536f6fe40e6fa9b7d0cd6acbd46a566f85fa33296d79837fc3f",
+      "line": 215,
+      "signature": "theorem prime_power_weighted_gram_lower {N p : ℕ} (hp : Nat.Prime p) (c : EuclideanSpace ℂ (Fin N)) (support : ∀ i, c i ≠ 0 → ∃ a : ℕ, i.val + 1 = p ^ a) : (∑ i : Fin N, ‖c i / ((i.val + 1 : ℕ) : ℂ)‖ ^ 2) ≤ (5 * (1 + 1 / (p : ℝ)) ^ 2) * ‖synthesis N c‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/Linear/ExactTaylorObservationRemainder.exp_tail_le": {
       "module": "D5/S3/Observer/Linear/ExactTaylorObservationRemainder",

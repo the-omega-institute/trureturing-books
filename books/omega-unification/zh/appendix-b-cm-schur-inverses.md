@@ -255,6 +255,103 @@ $$
 
 最后一式对全部 $h\in Q_N\mathcal H_R\cap\mathcal Q$ 成立，因为 $D_\infty^{-1}B_\infty x\in\operatorname{Dom}D_\infty$。取 $h=-D_\infty^{-1}B_\infty x$ 达到最小值。因此完整闭型非负恰好等价于有限矩阵 $S_\infty\succeq0$；这一步没有把无界算子当成有界矩阵，也没有假设其补块有有限上界。
 
+**有限细节空间排除标量逆证书。** 在 $R=10$、$N=256$ 上，即使找到更好的正补空间界，标量替换仍不能完成判据。以下是手工推导（`ARGUED`）。令 $e_j$ 为 $512$ 个半格的归一化指示函数，并定义等距映射 $\jmath y=\sum_{k=0}^{255}y_k(e_{2k}-e_{2k+1})/\sqrt2$；其像包含在 $Q_{256}\mathcal H_{10}$ 中。置
+
+$$
+\begin{aligned}
+C&=\jmath^*\mathcal L\iota_{256},\qquad
+D_{\rm d}=\jmath^*\mathcal L\jmath,\qquad
+E_\infty=B_\infty^*B_\infty,\\
+m&=x^*M_\infty x>0,\qquad
+\|Cx\|_2^2>9m,\qquad
+y^*D_{\rm d}y<\frac{43}{5}\|y\|_2^2.
+\end{aligned}
+$$
+
+[整数向量 $x,y$、完整有理程序及区间证书](https://github.com/the-omega-institute/trureturing-books/issues/4086)给出后两项严格不等式。程序使用[完整核的原函数](#sec-ou-appb-cm-complete-integrals)包络全部 $512$ 条 Gamma 系数，每条宽度小于 $10^{-28}$；指数和取 $4096$ 项并计入几何余项，没有截掉算子的 Gamma 尾部。所有 $322$ 个有号算术项及 $25,625,15625$ 处的本原修正均保留；验收只比较固定整数向量的有理区间，不使用特征值。
+
+由于 $\jmath^*Q_{256}=\jmath^*$，正交投影给出 $\|B_\infty x\|_2^2\ge\|Cx\|_2^2$。若某个 $\delta>0$ 同时满足补空间型界 $\mathfrak w(h)\ge\delta\|h\|_2^2$ 与 $M_\infty-\delta^{-1}E_\infty\succeq0$，后者在 $x$ 上强迫 $\delta>9$，前者在 $\jmath y$ 上却强迫 $\delta<43/5$，矛盾。因此，这个分割上不存在同时完成两项要求的正标量界；投影后的残差下界已足以排除它，无需先积分整个残差 Gram。
+
+这只排除把补空间逆替换成标量的充分判据，没有给出完整 Weil 型的负方向，也没有判定真实 $S_\infty$ 的正性。需要继续保留逆算子在耦合方向上的结构。论证不假设 RH 或 Dirichlet GRH，也不改变一般 Hecke、Dedekind、Artin GRH、零点单重性及独立人类证明的开放边界。下面的奇点模板则为完整耦合提供统一包络。
+
+**保留整个细节块的逆。** 标量替换的失败并不排除有限细节块本身。固定 $N=256$，记 $M=M_\infty$，沿用上述 $C,D_{\rm d},\jmath$。完整 $512$ 格压缩及其细节 Schur 矩阵满足
+
+$$
+\begin{aligned}
+\mathsf T&=\iota_{512}^*\mathcal L\iota_{512}
+ \simeq\begin{pmatrix}M&C^*\\C&D_{\rm d}\end{pmatrix}
+ \succeq\eta I,\qquad\eta=\frac1{20000},\\
+D_{\rm d}&\succeq\eta I,\qquad
+S_{\rm d}=M-C^*D_{\rm d}^{-1}C\succeq\eta I.
+\end{aligned}
+$$
+
+这是有限有理证书及手工推导（`ARGUED`），不依赖正的连续补空间界。两个格基之间的酉变换是每对半格的和与差。固定 $x$，在有限二次型中取 $y=-D_{\rm d}^{-1}Cx$，得到 $x^*S_{\rm d}x\ge\eta(\|x\|^2+\|y\|^2)$，即第二行。
+
+[完整程序、输入生成方式与有理验收结果](https://github.com/the-omega-institute/trureturing-books/issues/4093)重新计算全部 $512$ 个 Toeplitz 系数，保留全部 $322$ 个有号算术项和 $25,625,15625$ 的原始修正。Gamma 原函数用 $4096$ 项及完整几何余项包络；没有舍弃算子尾部。反射将 $\mathsf T-\eta I$ 分成两个 $256$ 阶实对称块 $A_\pm$。数值分解只选择分母为 $2^{40}$ 的候选矩阵 $L_0,Z_0$；验收用整数点积和有理区间逐项验证
+
+$$
+\begin{aligned}
+\|A_\pm-L_0L_0^*\|_2&\le\varepsilon<10^{-8},\\
+\|I-L_0Z_0\|_2&\le\rho<10^{-6},\\
+\frac{(1-\rho)^2}{\|Z_0\|_F^2}&>10^{-5}.
+\end{aligned}
+$$
+
+对第一行的对称残差取绝对行和；对第二行同时取绝对行和与列和。所有乘积均用任意精度整数计算。由 $\rho<1$ 得 $L_0^{-1}=Z_0(L_0Z_0)^{-1}$，故 $L_0L_0^*\succeq(1-\rho)^2I/\|Z_0\|_F^2\succ\varepsilon I$。这认证整个块，未把数值特征值作为验收依据。
+
+在前述标量障碍的同一整数向量 $X$ 上，保留细节逆后的真实有限代价满足
+
+$$
+\frac35<\frac{(CX)^*D_{\rm d}^{-1}(CX)}{X^*MX}<\frac45.
+$$
+
+验收不需要精确求逆。对有理候选 $z$，令 $r=CX-D_{\rm d}z$，则代价等于 $2\operatorname{Re}((CX)^*z)-z^*D_{\rm d}z+r^*D_{\rm d}^{-1}r$；最后一项介于 $0$ 与 $\eta^{-1}\|r\|^2$ 之间。精确区间因此给出所示双侧界。前面 $\|CX\|^2/(X^*MX)>9$ 的方向并未破坏有限细节判据。
+
+**尚需控制的连续残差。** 有限逆不能直接替代真实补空间逆。现在额外假设 $D_\infty\succeq\delta I$，其中 $\delta>0$，并固定本段的 $N=256$。定义
+
+$$
+\begin{aligned}
+Z_{\rm d}&=D_{\rm d}^{-1}C,\\
+\mathcal R_{\rm d}
+ &=Q_{512}\mathcal L(\iota_{256}-\jmath Z_{\rm d})
+ =B_\infty-D_\infty\jmath Z_{\rm d},\\
+B_\infty^*D_\infty^{-1}B_\infty
+ &=C^*D_{\rm d}^{-1}C
+   +\mathcal R_{\rm d}^*D_\infty^{-1}\mathcal R_{\rm d},\\
+S_{\rm d}-\delta^{-1}\mathcal R_{\rm d}^*\mathcal R_{\rm d}
+ &\preceq S_\infty\preceq S_{\rm d}.
+\end{aligned}
+$$
+
+格阶梯属于 $\operatorname{Dom}\mathcal L$，所以第二行的作用有定义。右端两项都在 $Q_{256}\mathcal H_{10}$ 中，其差的细节投影为 $C-D_{\rm d}Z_{\rm d}=0$，因而残差确实落在 $Q_{512}\mathcal H_{10}$。展开 $\|D_\infty^{-1/2}B_\infty x-D_\infty^{1/2}\jmath Z_{\rm d}x\|^2$，并用 $\jmath^*B_\infty=C$，得到第三行；$0\preceq D_\infty^{-1}\preceq\delta^{-1}I$ 再给出最后一行。这一步仍是连续型的手工证明。
+
+**修正后的标量界仍然失败。** 保留细节逆后，再对剩余逆代价使用同一个补空间隙，仍会丢失必要的方向信息。以下是手工推导（`ARGUED`）。令 $\jmath_2y=\sum_{k=0}^{511}y_k(e'_{2k}-e'_{2k+1})/\sqrt2$，其中 $e'_j$ 为 $1024$ 格的归一化指标函数。对整数向量 $x$ 和有理候选 $z$，置
+
+$$
+\begin{aligned}
+g_z&=\iota_{256}x-\jmath z,&r_z&=Cx-D_{\rm d}z,\\
+s_z&=\mathfrak w(g_z),&v_z&=\jmath_2^*\mathcal Lg_z,\\
+\epsilon_z&=\eta^{-1}\|r_z\|_2,&
+\|Z_{\rm d}x-z\|_2&\le\epsilon_z,\\
+x^*S_{\rm d}x&=s_z-r_z^*D_{\rm d}^{-1}r_z\le s_z,\\
+\|\jmath_2^*\mathcal R_{\rm d}x-v_z\|_2&\le128\epsilon_z.
+\end{aligned}
+$$
+
+最后一行只用完整 $1024$ 格压缩的范数小于 $128$；证书以有理系数的绝对行和核对此界，没有对无界的 $\mathcal L$ 作统一范数假设。[固定整数输入、完整程序与有理验收](https://github.com/the-omega-institute/trureturing-books/issues/4109)取 $z$ 的分母为 $10^{12}$，重新包络全部 $1024$ 个系数；Gamma 原函数使用 $8192$ 项及完整余项，全部 $322$ 个有号算术项与 $25,625,15625$ 的本原修正均保留。正交投影与 Young 不等式给出并由有理运算严格核对
+
+$$
+\|\mathcal R_{\rm d}x\|_2^2
+ \ge\frac{999}{1000}\|v_z\|_2^2
+       -999\cdot128^2\epsilon_z^2
+ >9s_z>0.
+$$
+
+因此，若 $S_{\rm d}-\delta^{-1}\mathcal R_{\rm d}^*\mathcal R_{\rm d}\succeq0$，则必有 $\delta>9$；而 $D_\infty\succeq\delta I$ 在前述固定细节方向上仍要求 $\delta<43/5$。两项要求不可能同时成立。这个障碍已计入有限求解误差，排除的是保留整个细节逆之后的标量修正证书；它没有给出完整 Weil 型的负方向，也没有否定精确的 $S_\infty$。
+
+完整 $512$ 格的正性仍然成立；长度十的完整 Weil 正性，以及一般 Hecke、Dedekind、Artin GRH、零点单重性和独立人类证明仍需各自论证，与 [@thm-ou-ch03-imported-rh] 的既有 RH 和 Dirichlet GRH 验证范围严格区分。下面的奇点模板仍可用于保留 $\mathcal R_{\rm d}$ 与补空间逆之间的方向关系。
+
 **全部耦合列共用一个奇点模板。** 在 $R=10$、$N=256$、$\Delta=5/128$ 上，可以保留每个对数奇点，只近似同一个光滑余项。这给出整个残差 Gram 的统一误差预算，不要求这个分割已有正补空间界。以下仍是手工推导（`ARGUED`）。令
 
 $$
@@ -318,7 +415,73 @@ $$
 
 这里使用既有长度十界 $|a_0|<3$、$\|V\|<1269/50<26$。$V$ 在 $\widehat B$ 中保持原样，故全部 $322$ 个有号算术项、$25,625,15625$ 处的本原修正及其与 Gamma 核的交叉项均保留；绝对值只用于范数预算。
 
-这把精度任务分成两个明确步骤：共享核模板已控制解析近似误差；还须把含精确对数与有理分段多项式的 $\widehat E$ 积分并包络。若有理矩阵 $E_{\rm rat}$ 满足 $\|E_{\rm rat}-\widehat E\|\le1/20000$，三角不等式就给出 $\|E_{\rm rat}-E_\infty\|<1/10000$。尚未计算这样的全矩阵，也未在 $256$ 格上取得正补空间界；这里没有证明长度十 Schur 正性，也不假设 RH 或 Dirichlet GRH。
+**正交矩给出完整有号 Gram 包络。** 奇点模板可在正交多项式基中积分，得到一个 $256\times256$ 有理矩阵 $E_{\rm rat}$，其相对于完整 $E_\infty$ 的算子误差小于 $1/80000$。以下仍是手工推导（`ARGUED`）；有限整数与有理区间程序核对积分数据及误差预算，不构成 Lean 证明。
+
+把 $(0,10)$ 分成 $1280$ 个宽 $h=1/128=\Delta/5$ 的细区间，取 $D=32$。令 $\mathsf P_j$ 为 $[0,1]$ 上的平移 Legendre 多项式。Rodrigues 公式与分部积分给出 $\int_0^1(-\log s)\mathsf P_j(s)\,ds=(-1)^j/[j(j+1)]$（$j\ge1$）。由于 $\int_0^1(-\log s)^2ds=2$，再用 $\sum_{j=1}^D(2j+1)/[j^2(j+1)^2]=1-1/(D+1)^2$，得到
+
+$$
+\begin{aligned}
+\int_0^1\mathsf P_j(s)\mathsf P_k(s)\,ds
+ &=\frac{\delta_{jk}}{2j+1},\\
+c_0&=1,\qquad
+c_j=\frac{(-1)^j(2j+1)}{j(j+1)}\quad(j\ge1),\\
+\ell_D(s)&=-\log s-\sum_{j=0}^Dc_j\mathsf P_j(s),\\
+\int_0^1\ell_D(s)\mathsf P_j(s)\,ds&=0\quad(0\le j\le D),\qquad
+\int_0^1\ell_D(s)^2\,ds=\frac1{(D+1)^2}.
+\end{aligned}
+$$
+
+右端点的奇点使用 $\ell_D(1-s)$。这些是完整奇点的精确余项；不把它们当作可丢弃的高频尾部。
+
+每个 $t_m=5mh$ 都是细区间端点，每个细区间至多接触一个这样的奇点；原来的单位区间多项式边界也在此网格上。在 $[ih,(i+1)h]$（$i\ge1$）的中点展开光滑的 $\log(4/v)$ 至次数 $32$，展开变量的绝对值至多 $1/(2i+1)\le1/3$，故余项至多 $1/(22\cdot3^{32})$。在首个区间精确保留 $\log(4/h)-\log s$。加上 $P_\ell$ 的误差与对数常数的有理包络误差，核误差仍小于 $\varepsilon$，因为
+
+$$
+\frac4{16\cdot6^{16}}+\frac{30^{15}}{15!\,10^{30}}
+ +\frac1{22\cdot3^{32}}+10^{-35}<10^{-13}.
+$$
+
+令 $\mathsf A_q$ 为局部归一化 Legendre 基中的系数矩阵，共 $42240$ 行、$257$ 列；每个系数舍入到 $q^{-1}$ 的整数倍，其中 $q=2^{52}$，误差小于 $q^{-1}$。在接触奇点的区间，把精确的 $\ell_{32}$ 或其带符号反射补回。由正交性，所定义边界核的 Gram 与匹配的 Gamma 单元压缩满足
+
+$$
+\begin{aligned}
+\mathsf K_q&=\mathsf A_q^*\mathsf A_q
+ +\frac{h}{33^2}\operatorname{diag}(1,2,\ldots,2,1),\\
+\mathsf S_{km}&=\sum_{i=5k}^{5k+4}(\mathsf A_q)_{(i,0),m},\\
+C_{\gamma,q}&=\frac{\sqrt h}{\Delta}\mathsf S\nabla_N,\\
+C_{\gamma,q}^*C_{\gamma,q}
+ &=\frac{128}{25}\nabla_N^*\mathsf S^*\mathsf S\nabla_N.
+\end{aligned}
+$$
+
+内点的对角余项为 $1/69696$；两端各为其一半。所有 Gram 数据均为有理数。压缩使用同一组零次系数，因而没有把一个近似核的平方与另一个核的单元均值混用。系数舍入的 Hilbert–Schmidt 误差小于 $3300/q$，经过跳跃映射后的耦合误差小于 $36300/q$。
+
+算术部分同样保留全部有号项。先在其全部断点上积分阶梯函数乘积，再计算它与多项式投影、端点对数余项的交叉项。阶梯函数与 $\ell_D$ 的积分只需要
+
+$$
+J_D(z)=z(1-\log z)-\sum_{j=0}^Dc_j\int_0^z\mathsf P_j(s)\,ds,
+\qquad J_D(0)=J_D(1)=0.
+$$
+
+其带符号的右端点反射处理其余积分；整段常数与余项正交。位移的有理误差小于 $10^{-34}$，每个平移振幅 $a_r/2$ 的误差小于 $q^{-1}$。零延拓阶梯函数满足 $\|T_r\iota_N-T_s\iota_N\|\le2\sqrt{|r-s|/\Delta}$，而 $\sum_r|a_r|<1288$，故这些输入的算子误差小于 $2576\cdot10^{-16}+644/q$。绝对值仅用于此误差界；积分矩阵保留 $322$ 项的原符号，以及 $25,625,15625$ 的本原修正。标量项 $a_0I$ 在施加 $Q_N$ 后消失。
+
+完整装配使用 $20342$ 个平移区间和 $20343$ 个积分分段。整数系数拆成幅值为 $13$ 位的数位，符号单独保留；所有点积的绝对部分和小于 $2^{53}$，故 $64$ 位整数计算不会溢出；随后用整数重组。平方作用与单元均值的包络始终针对同一近似作用，各自的舍入误差分别计入预算。以 $e_t,e_p,e_u$ 分别界定阶梯积分因子、多项式算术投影、端点对数交叉积分的误差，可得
+
+$$
+\begin{aligned}
+e_t&=4000/q,\qquad e_p=3300\cdot644/q,\qquad
+ e_u=257\cdot644/2^{60},\\
+\eta_{\rm int}
+ &=\frac{(12+e_t)e_t+402e_p+4e_u}{\Delta}
+   +(2060+6e_p)6e_p<\frac1{90000},\\
+\eta_B&=514\varepsilon+36300/q+2576\cdot10^{-16}+644/q,\\
+\|E_{\rm rat}-E_\infty\|
+ &\le\eta_{\rm int}+(2060+\eta_B)\eta_B<\frac1{80000}.
+\end{aligned}
+$$
+
+这里，未除以 $\sqrt\Delta$ 的算术作用范数小于 $6$，Gamma 多项式投影范数小于 $201$；均值压缩的范数仍小于 $1030$。这分别给出阶梯 Gram、多项式交叉项、对数交叉项和均值平方的四项积分损失。程序逐项核对有理预算、全部矩阵数据与同一压缩，且不以数值特征值作为验收条件。[完整生成程序、输入出处与有理预算](https://github.com/the-omega-institute/trureturing-books/issues/4070)
+
+这个包络控制完整残差 Gram 的每个方向，包括算术平移之间及其与 Gamma 核的交叉耦合。在 $256$ 格上仍未取得正的补空间隙，也未证明 Schur 矩阵非负。因此长度十的完整 Weil 正性仍待证明；本计算不预设 RH 或狄利克雷 GRH。
 
 **截尾只用来包络耦合。** 完整的边界核可以直接积分，也可用有限指数和包络。对整数 $J\ge1$，令 $b=J-1/2$、$(\nabla_Nx)_0=x_0$、$(\nabla_Nx)_m=x_m-x_{m-1}$（$1\le m<N$）、$(\nabla_Nx)_N=-x_{N-1}$。则
 
@@ -440,7 +603,7 @@ $$
 =\frac{131584}{5}\eta\qquad(N=256,\ R=10).
 $$
 
-证明是 $\|\nabla_N\|\le2$ 与矩阵行和界。因此 $10^{-5}$ 的逐元误差只能给出该项的 $0.263168$ 算子误差上界；$T$、$A$ 与 $M_\infty$ 的误差还须另计。这里没有装配整个 $E_\infty$，也没有把在 $N=524288$ 成立的补空间正界移用于 $N=256$。这些积分给出可验证的有限输入，尚未证明长度十的完整 Schur 矩阵非负。[完整有理程序、区间与误差推导](https://github.com/the-omega-institute/trureturing-books/issues/4044)
+证明是 $\|\nabla_N\|\le2$ 与矩阵行和界。因此 $10^{-5}$ 的逐元误差只能给出该项的 $0.263168$ 算子误差上界；$T$、$A$ 与 $M_\infty$ 的误差还须另计。上面的正交矩包络控制完整的 $E_\infty$，但在 $N=524288$ 成立的补空间正界仍未转移到 $N=256$。这些积分给出可验证的有限输入，尚未证明长度十的完整 Schur 矩阵非负。[完整有理程序、区间与误差推导](https://github.com/the-omega-institute/trureturing-books/issues/4044)
 
 ## 仿射逆界与未解析残差
 
