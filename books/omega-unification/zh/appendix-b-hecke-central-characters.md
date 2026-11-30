@@ -25,7 +25,7 @@ $$
 $$
 \pm\operatorname{Im}c_\gamma=\pm\frac{\gamma}{\gamma^2+1/4}.
 $$
-给定正纵坐标时，读数的符号区分两种类型。若类型和纵坐标的符号都未知，同时反转二者会保持读数。分子是所示带符号读数乘以 $\|Lx\|^2$，分母是 $\|Lx\|^2$，故读数无需极化 Gram 矩阵的交叉项。实验需要指定的乘积制备，并能对非零提升态作上述测量。对[位于 $[14,44]$ 的八个已获证书的正零点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)，任一类型的绝对读数至少为 $176/7745$，因为 $\gamma/(\gamma^2+1/4)$ 在 $\gamma>1/2$ 时单调递减。对任意实际零点，临界线条件由经典 RH 提供。所选处之外的具体分离 Hecke 系数和物理圆弧实现仍需另行解决。
+给定正纵坐标时，读数的符号区分两种类型。若类型和纵坐标的符号都未知，同时反转二者会保持读数。分子是所示带符号读数乘以 $\|Lx\|^2$，分母是 $\|Lx\|^2$，故读数无需极化 Gram 矩阵的交叉项。实验需要指定的乘积制备，并能对非零提升态作上述测量。对[位于 $[14,44]$ 的八个已获证书的正零点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)，任一类型的绝对读数至少为 $176/7745$，因为 $\gamma/(\gamma^2+1/4)$ 在 $\gamma>1/2$ 时单调递减。对任意非平凡黎曼 $\zeta$ 零点，[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) 保证上述临界线条件。所选处之外的具体分离 Hecke 系数和物理圆弧实现仍需另行解决。
 
 `MODEL` 第二种实验只选定一个剩余共轭类。取 $g\in H$，并从 $H$ 均匀抽取 $a$。在同一 Cayley 标记的 $|1\rangle$ 支上，把 $V_{aga^{-1}}$ 作用于提升态。令 $X$ 交换两个标记态，在重复制备上测量正交的两项读数 $X,Y$。记纯类型 $\tau$ 的维数为 $d_\tau=\dim\tau$，则归一化并平均后的复读数为
 $$
