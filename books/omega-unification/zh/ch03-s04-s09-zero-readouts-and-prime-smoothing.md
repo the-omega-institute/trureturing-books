@@ -139,6 +139,10 @@ $$
 
 若仪器可制备完整的复凯莱射影态，[霍普夫向量的三项读数](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-full-cayley-hopf-preparation) 还给出精确弦距和联合反演。
 
+**临界线的分辨阈值。** `ARGUED` 在高度盒 $|u|\le H,\ H\le h\le2H$ 内比较 $u=0$ 和 $|u|\ge\delta$，其中 $0<\delta\le H$。经典 RH 把实际非平凡零点置于第一类。第二类使用复坐标代理。设仪器使用已知尺度 $\lambda>0$，记 $A=4H^2+\lambda^2/4$。完整霍普夫报告的最短跨类弦由顶边的 $(0,2H)$ 与 $(\pm\delta,2H)$ 达到。理由是两态弦距的分子至少为 $\lambda|u|$，固定 $u$ 时两分母因子在共同顶高处最大。报告误差的欧氏范数小于半弦长时，两类可确定区分。等号处两态可共用中点报告。
+
+只保留第三坐标和前两坐标沿 $(\lambda/2,-2H)/\sqrt A$ 的单位轴，仍达到完整报告的阈值 $\lambda\delta/[2\sqrt{A(A+\delta^2)}]$。优化尺度得到 $\lambda=2[4H^2(4H^2+\delta^2)]^{1/4}$，阈值为 $\delta/(2H+\sqrt{4H^2+\delta^2})$。单轴时最优方向是第三坐标，优化尺度后阈值为 $\delta/(2\sqrt{4H^2+\delta^2})$。单轴最优性来自顶边上符号相反的两枚离线见证。若仅使用有限组实测高度，锐阈值由该组的最近跨类点对给出。 [两轴保距、单轴极值和最近临界线高度的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7284699543)
+
 ## 3.4.1.1.9.2 缩短弧时，零点相位比较还剩多少分辨率？ {#readout-ou-native-frame-phase-gram}
 
 `ARGUED` 取这个有理直角三角形的输运角，使用固定增益 $g>0$ 和中心对称的带符号零点谱。记录同一纵标 $\Gamma$ 的 $m\geq2$ 个相位 $e^{ijt\Gamma}$，其中 $0\leq j<m$，$t=g\Phi$。相位的 Gram 矩阵为 $G_{jk}=F_\eta((j-k)t)$。平坦输运给出全一矩阵。若 $t>0$，经典 RH 下全带宽谱的每个零点都有正质量，且其纵标相位在圆周稠密。因此任一非零的有限相位多项式均有正的平均模方，$G$ 严格正定。
