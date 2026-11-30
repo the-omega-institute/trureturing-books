@@ -565,6 +565,18 @@ $$
 
 With $\epsilon=0.15$ and $M=631$ the right side is below $0.01$. Thus with exact background and spectral normalization, no lag bias, and the stated independent sampling, a total of $3786$ records suffices for all six means to fall within tolerance with probability at least $0.99$. This is a sufficient design bound. Systematic error in preparation or clock calibration would consume part of the same error budget.
 
+`ARGUED` The same spectral reading can calibrate a clock offset. For nominal lag $s$ and actual lag $s+x$, the full signed Poisson spectrum gives
+
+$$
+|F_\eta(s+x)-F_\eta(s)|\leq\sqrt{2(1-F_\eta(x))},\qquad
+\left|\frac{F_\eta(s+x)+F_\eta(s-x)}{2}-F_\eta(s)\right|
+\leq 1-F_\eta(x).
+$$
+
+The first inequality applies Cauchy–Schwarz to the expectation of $e^{is\Gamma}(e^{ix\Gamma}-1)$. The second uses the real cosine response of the paired zeros. Its error is $\mathbb E[\cos(s\Gamma)(\cos(x\Gamma)-1)]$, whose modulus is at most $\mathbb E[1-\cos(x\Gamma)]$. If offsets $+x$ and $-x$ can be imposed with equal probability independently of the ordinate, the symmetrized reading still admits one bounded outcome per draw.
+
+For example, retain the preceding statistical tolerance of $0.15$ and bound systematic bias by $0.006$. Their sum is below the exact threshold for the prime two window. For a one-sided offset it suffices that $1-F_\eta(x)\leq0.000018$. For equiprobable opposite offsets it suffices that $1-F_\eta(x)\leq0.006$. Both conditions measure the same normalized response near the origin and can be checked against the instrument's offset calibration.
+
 ### When is a spectral ordinate drawn again? {#ou-native-rectangle-spectral-memory}
 
 `MODEL` Vary when the arithmetic draw is made in the same rectangle program. Let $s_j$ be the signed lag accumulated over block $j$. A single zero ordinate retained throughout gives the terminal reading $F_\eta(\sum_j s_j)$. One draw shared within each block and refreshed independently between blocks gives $\prod_jF_\eta(s_j)$, since each block accumulates one phase conditional on its ordinate. Both readings use the same normalized positive spectrum.
