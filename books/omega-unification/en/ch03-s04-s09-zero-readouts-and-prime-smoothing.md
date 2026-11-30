@@ -346,6 +346,24 @@ Choose $c<c'<1/48$ and write $y_+=\max(y,0)$. The frozen gap beyond its threshol
 
 For narrow windows $\rho(a)\to1$. When $\sqrt v/L\to\infty$, the fraction tends to $1/2$. This last coefficient is also the limit of what follows from the pointwise gap and boundedness below the threshold alone. The comparison function $F(y)=M e^{y/2}-(y_+)^2/48$ satisfies those same pointwise assumptions and its Gaussian average contains exactly the displayed $\rho(a)$. This identifies the fraction retained by this averaging argument for very broad windows. Additional information about the arithmetic function could strengthen the bound.
 
+`ARGUED` How much of the gap follows from a calibration of symmetry and variance alone? Take a shift $S$ symmetric about zero, with variance $v$ and $L\ge0$. Assume $\mathbb E[e^{L+S}(1+(L+S)^2)]<\infty$ so that the arithmetic reading is integrable. Pairing signs at fixed $|S|$ gives $\mathbb E[(L+S)_+^2]=\mathbb E f_L(S^2)$, where
+
+$$
+f_L(u)=
+\begin{cases}
+L^2+u,&u\le L^2,\\
+(L+\sqrt u)^2/2,&u>L^2 .
+\end{cases}
+$$
+
+This function is concave and satisfies $f_L(u)\ge L^2+u/2$ pointwise. Consequently the squared positive-part moment has sharp lower and upper bounds $L^2+v/2$ and $f_L(v)$. The equiprobable shifts $\pm\sqrt v$ attain the upper bound. To approach the lower bound, assign mass $v/(2R^2)$ to each of $\pm R$ and the rest to zero, with $R>\max(L,\sqrt v)$. The squared positive-part moment is $L^2+v/2+Lv/R-vL^2/(2R^2)$, which tends to the stated infimum as $R\to\infty$. The global envelope above now gives, for each $0<c<1/48$ and all sufficiently large $L$, the uniform estimate
+
+$$
+\mathbb E\,U(e^{L+S})\le M e^{L/2}\mathbb E e^{S/2}-c(L^2+v/2).
+$$
+
+Each clock retains its own exponential moment. The sharp infimum concerns the quadratic term in the envelope. If the instrument calibrates only zero mean and permits skewness, the sharp infimum drops to the Jensen bound $L^2$. Indeed, give $S$ the value $-R$ with probability $v/(R^2+v)$ and $v/R$ otherwise. It retains mean zero and variance $v$, while the squared positive-part moment tends to $L^2$. At fixed variance, a calibration of sign symmetry thus strengthens the smoothing estimate obtained from the pointwise RH bound.
+
 ### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
 
 At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
