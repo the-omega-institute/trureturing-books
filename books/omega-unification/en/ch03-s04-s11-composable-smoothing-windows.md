@@ -458,4 +458,14 @@ The enclosures include all unlisted zeros. Set $K(y)=a/(a^2+y^2)$ and $Z(u)=\ope
 
 The contrast $D$ is bounded. For centers in any compact interval the Poisson kernel is dominated by a constant times $1/(1+\gamma^2)$, so $\Delta$ is continuous. At least one center in $21<u<25$ therefore gives identical pooled readings for the two conditional windows. Keeping the spectral labels at that center permits the positive first-pair contrast of the preceding passage to distinguish them. The spectral center varies while the gate selections and native jump angles stay fixed.
 
+`CERT` One of these cancellation centers can be calibrated in isolation. Keep $a=1/2$ and put $H(u)=Z(u)\Delta(u)$. Throughout $24\le u\le24+1/8$,
+
+$$
+-0.276<H'(u)<-0.228 .
+$$
+
+Moreover $H(24.08)>0$ and $H(24.11)<0$. Hence exactly one center $u_*$ in the stated interval gives $\Delta(u_*)=0$, with $24.08<u_*<24.11$. Since $Z(u_*)>0$, this is also a simple zero of the normalized reading. For any center in that interval, if a measured unnormalized contrast $\widehat H$ satisfies $|\widehat H-H(u)|\le\epsilon$, then $|u-u_*|\le(|\widehat H|+\epsilon)/0.228$.
+
+The derivative check includes every omitted zero. Beyond the first $128$ pairs we have $|\gamma|>283$, so $|u-\gamma|>258$ at the selected centers and $|\partial_u K(u-\gamma)|\le2K(u-\gamma)/258$. Subtracting the listed mass from the full normalizer at the left endpoint bounds the unnormalized omitted mass there by $0.00272$. Integrating the logarithmic slope bound keeps that mass below $0.00272\exp[(2/258)/8]<0.00273$ throughout the interval. Since $|D|\le2$, the total omitted contribution to $H'$ has magnitude less than $0.000043$. These estimates also give a summable uniform bound for termwise differentiation. Divide the interval into $32$ equal parts and sum the interval derivatives of the listed kernels on each. All these sums lie in $(-0.2751,-0.2288)$. Adding the omitted derivative gives the stated slope enclosure. The two signs that bracket the root follow from the full-spectrum remainder calculation above.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
