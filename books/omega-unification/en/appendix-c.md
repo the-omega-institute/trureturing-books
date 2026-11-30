@@ -261,6 +261,30 @@ Let $n_j$ be the difference in the pair counts at offset $\delta_j$, with the hi
 
 At the strict threshold $\delta>\delta_4$, sum $e^{i\lambda\gamma}$ over the selected zeros to the right of the critical line. Divide its absolute value by the total number of reflected pairs, assuming at least one pair in the window. The maximum is $10741514625/37594727653$, strictly between $0.2857186444$ and $0.2857186445$. Set $f_j=\mathbf{1}_{j>4}$. The certificate gives a polynomial $p$ in the span of $1,x,x^3,x^5$ for which $|f_j-p(x_j)|$ at all nine nodes is at most this fraction. The zero moments let us subtract $\sum_j n_j p(x_j)$ inside the numerator $\left|\sum_j n_j f_j\right|$. The pair count is at least $\sum_j|n_j|$, which gives the upper bound. An integer configuration supported at $j=2,4,5,7,9$ attains the bound because the error at each occupied node has the required magnitude and the sign of $n_j$. The fraction applies to this finite model on the prescribed grid and two heights. [Integer configuration, dual coefficients, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7252159013)
 
+**Four odd harmonics and a second-harmonic budget (finite synthetic spectrum, `CERT`).** In the same right-closed window, let $C_m$ be the weighted phase sum minus the unweighted phase sum at frequency $m\lambda$, both counted over individual points with multiplicity. Label the height $2P$ by $\sigma=+1$ and $3P/2$ by $\sigma=-1$. Each pair contributes $2\sigma^m(T_m(x_j)-1)$ to $C_m$. Requiring $C_7=0$ as well extends the zero-moment conditions to degrees $0,1,3,5,7$.
+
+Let $N>0$ be the total number of reflected pairs and $F=\sum_j n_j f_j/N$ the signed threshold reading. When all four odd corrections vanish, the sharp maximum of $|F|$ is
+
+$$
+M=\frac{285296915941807632656375}{1102694809221591940413222}
+\in(0.2587269964,\,0.2587269965).
+$$
+
+In the polynomial certificate above, add $x^7$ to the span for $p$ and set the residuals $f_j-p(x_j)$ at nodes $1,2,4,5,7,9$ to $(-M,M,-M,M,-M,M)$, respectively. All nine residuals have absolute value at most $M$. Solving the five zero-moment equations on those six nodes and clearing denominators gives an integer vector that can be taken with the same signs. Assigning each nonzero difference to just the height indicated by its sign attains $F=M>1/4$. [Four-odd-harmonic certificate and integer configuration](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7252737667)
+
+At the second harmonic, both heights have phase $+1$. Let $u_j^\sigma$ be the fraction of the $N$ pairs in cell $(\sigma,j)$, so $\sum_j u_j^\sigma=1/2$ at each height. From $T_2(x)=2x^2-1$, the correction per point is $C_2/(2N)=\sum_{\sigma,j}r_j u_j^\sigma$, where $r_j=2(x_j^2-1)$. Exchanging the multiplicities at the two heights reverses $F$ and preserves $C_2$, so the quarter-strength requirement can be written as $F\ge1/4$.
+
+Take $q$ in the span of $x^d-x_1^d$ for $d=1,3,5,7$. On the five support nodes other than node $1$, use the corresponding sign $\sigma_j$ to solve $q(x_j)+wf_j=\sigma_j(r_j-r_1)$. Exact rational substitution gives $w>0$ and $r_j\ge r_1+\sigma(q(x_j)+wf_j)$ in all eighteen cells. Weighting by $u_j^\sigma$ and summing cancels $q$ by the zero moments, giving
+
+$$
+\begin{aligned}
+\frac{C_2}{2N}&\ge r_1+wF\ge r_1+w/4\\
+&=\frac{76514068813210299055261806913}{153167615452465602672789028864000}.
+\end{aligned}
+$$
+
+To attain the bound, start from the integer configuration for $M$, with $A$ pairs and threshold numerator $G$, so $G/A=M$. Add $(4G-A)/2$ pairs at offset $\delta_1$ at each height, doubling the initial multiplicities first if needed. The added cells satisfy $q(x_1)=f_1=0$, and the original occupied cells also attain the pointwise bound. The additions preserve the odd cancellations and the threshold numerator while giving $N=4G$, so $F=1/4$ and the bound is attained. The two half-mass equations, four zero moments, and threshold equality fix the normalized masses on the seven equality cells. Thus every attaining integer configuration is a positive integer multiple of one primitive configuration, up to exchanging the heights. This minimum lies strictly between $0.0004995446$ and $0.0004995447$, above the per-point budget of $1/2048$. [Integer multiplicities, dual coefficients, and cellwise slacks](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7273618573)
+
 ## C.3 Shrinking Windows for the Two Clocks {#sec-ou-appc-shrinking-windows}
 
 **Hand derivation (ARGUED).** Let $D$ be a disc, square, or diamond in the normalized two-clock torus, obtained by scaling a fixed shape by $r$ and translating it. Put $L=\log T$ and $n=\lfloor\kappa L\rfloor$ for a sufficiently small fixed $\kappa>0$. For sufficiently small $r$ with $r\ge1/n$,
@@ -336,6 +360,22 @@ $$
 $$
 
 The phase is reduced modulo $2\pi$ in each coordinate. The count includes multiplicities and the implied constant is uniform in the center, orientation and admissible semiaxes. The bracket means cost $O(N(T)rh)$ and the return to the real axis costs $O(TLrh+TL^{-2})$. The resulting relative error is $O(1/(sL))$, which gives a bounded relative error at a fixed multiple $s=C/L$.
+
+### Recovering the clock-rate distribution from a cutoff scan {#sec-ou-cutoff-rate-inversion}
+
+Use the [short-delay Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). In the scaling $H|t|\to\lambda>0$ of height cutoff and delay, let $K(x)=(2/\pi)\int_0^x(1-\cos y)y^{-2}\,dy$. The bounded positive rate $U$ has mean one and is independent of the sampled zero ordinate.
+
+`ARGUED` Can a scan of the frequency cutoff recover the distribution of clock rates? Write $C(\lambda)=\mathbb E[UK(\lambda U)]$ for the normalized leading coefficient above. Differentiating the integral at its upper endpoint gives
+
+$$
+\mathbb E\cos(\lambda U)=1-\frac{\pi}{2}\lambda^2 C'(\lambda).
+$$
+
+Exact knowledge of the coefficient curve on any open interval therefore determines the law of the bounded positive rate. Boundedness makes the cosine transform entire. Its derivatives at the origin give all even moments. The moments determine the law of $U^2$ on its compact support, and its positive square root recovers $U$. This argument uses exact values of the limiting coefficient curve.
+
+For any $m$ specified positive cutoff parameters there are two different positive rate laws of mean $1$ that give the same coefficient at all of them. Choose $m+3$ distinct, equally spaced positive rates $v_j$ symmetrically about $1$ and begin with uniform weights. The matrix with rows $1,v_j$ and each $v_jK(\lambda_i v_j)$ has rank at most $m+2$. Adding or subtracting a sufficiently small multiple of any nonzero null vector from the weights preserves positivity and every specified reading.
+
+`CERT` For example take $v=(1/2,3/4,5/4,3/2)$ and calibrate at $\lambda=\pi/2$. In the three-row matrix just described, number columns from $0$ and let $w_j$ be $(-1)^j$ times the determinant after deleting column $j$. Use the two sets of weights $1/4\pm w_j/(4\sum_k|w_k|)$. At $\lambda=\pi$ the coefficient for the plus sign exceeds that for the minus sign by between $0.00465$ and $0.00466$.
 
 ## C.4 Sharpness of the first-band rectangle bound {#sec-ou-appc-first-band-rectangle}
 
