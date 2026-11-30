@@ -736,6 +736,14 @@ $$
 
 This gap is positive at every $t>0$. If the endpoint is independently redrawn before each binary measurement, the joint law of the four outcomes is again determined by the individual means. Thus four readings of the same random endpoint are minimal for distinguishing these two exactly composable clocks in the stated readout model.
 
+`ARGUED` The same depth of four readings also recovers an arbitrary random endpoint law on the native orbit. Use each of the $24$ signed Hurwitz units as a reference $e$. For every possible endpoint $q$, the score coordinate $x=\langle q,e\rangle$ takes only the values $-1,-1/2,0,1/2,1$, with $x=1$ exactly at $q=e$. On these five values the point indicator is the polynomial
+
+$$
+{\bf1}_{q=e}=\frac23(x+1)x(x^2-1/4).
+$$
+
+For four conditionally independent signed binary readings $Y_1,\ldots,Y_4$ of a shared endpoint, the conditional mean of the product of the first $k$ outcomes is $x^k$. Substitute these products in the expanded polynomial and average over independently prepared records to estimate the point mass $\Pr(q=e)$ without bias. If two clocks differ by at most $\eta$ in each product mean at every reference, each point mass differs by at most $5\eta/3$ and their total variation distance is at most $20\eta$. This propagates errors deterministically. Finite samples also require statistical error bounds on the product means. The preceding pair of native jump clocks shows that reconstructing every signed endpoint law requires four readings of a shared endpoint in the worst case.
+
 `ARGUED` On small arcs the required instrument precision can be compared directly for scores and directions. Fix a known reference $P$ and use measurements to choose between candidate endpoints $P,Q$. Suppose their inner product is nonnegative and their signed chord difference is $d\in(0,\sqrt2]$. An AXIOM-Ω score against the reference alone predicts $1$ and $1-d^2/4$. With arbitrary additive scalar errors, the two intervals of radius $\epsilon$ are disjoint exactly when $\epsilon<d^2/8$.
 
 For the four Hopf vector settings above, allow each measured vector to lie in a three-dimensional Euclidean error ball. At least one setting separates the predicted vectors by $2d\sqrt{1-d^2/4}/\sqrt3$ or more, since $\sin\theta=d\sqrt{1-d^2/4}$. A per-setting error radius below $d\sqrt{1-d^2/4}/\sqrt3$ therefore distinguishes the candidates for every choice of axes. The attaining axes for the four settings make the worst-case threshold exact. Once all corresponding error balls meet, the midpoints of the predicted vector pairs give a record compatible with both candidates. To resolve an endpoint difference $d\asymp h^q$, the admissible error of a score alone scales as $h^{2q}$, while the four vector error radii on a known hemisphere scale as $h^q$.
