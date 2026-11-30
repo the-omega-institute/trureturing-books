@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3b498b9733b761b960c3c665a4032dd513cd15ae",
-  "pinned_at": "2026-11-30T06:57:17Z",
+  "commit": "279766ad962aaaebf8d4954083be60ac825d402d",
+  "pinned_at": "2026-11-30T08:44:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -5813,7 +5813,7 @@
       "module": "D5/S3/Constants/InnerProducts/FractionalReciprocalInnerProduct",
       "name": "D5.S3.Constants.InnerProducts.FractionalReciprocalInnerProduct.fractional_reciprocal_inner_product",
       "kind": "theorem",
-      "statement_id": "sha256:836f94f48f6f12385dd9d441540fc152c1a805d053e730ecf3c71eff65490252",
+      "statement_id": "sha256:0dca5f7526bee1b17eb7e1bab243ad61bb7d91433ac57e8cf6f06b4985389880",
       "line": 299,
       "signature": "theorem fractional_reciprocal_inner_product (a : ℤ) (ha : 1 ≤ a) : @inner ℝ (Lp ℝ 2 positiveMeasure) _ unitIntervalIndicator (integerFractionalReciprocal a ha) = (Real.log (a : ℝ) + 1 - Real.eulerMascheroniConstant) / (a : ℝ)"
     },
@@ -14317,6 +14317,19 @@
         "propext"
       ]
     },
+    "D5/S3/Observer/Hilbert/NymanAutocorrelationEnclosure.autocorrelation_integer_enclosure": {
+      "module": "D5/S3/Observer/Hilbert/NymanAutocorrelationEnclosure",
+      "name": "D5.S3.Observer.Hilbert.NymanAutocorrelationEnclosure.autocorrelation_integer_enclosure",
+      "kind": "theorem",
+      "statement_id": "sha256:42ad4542abb6247f9c611d91aa8b924db63ae560f4c4cb0e5bbb2e5e8cfc0904",
+      "line": 474,
+      "signature": "theorem autocorrelation_integer_enclosure (q : ℕ) (hq : 1 ≤ q) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Observer/Hilbert/NymanBeurlingFiniteGramDistance.nyman_beurling_finite_gram_distance": {
       "module": "D5/S3/Observer/Hilbert/NymanBeurlingFiniteGramDistance",
       "name": "D5.S3.Observer.Hilbert.NymanBeurlingFiniteGramDistance.nyman_beurling_finite_gram_distance",
@@ -14382,14 +14395,9 @@
       "module": "D5/S3/Observer/Hilbert/NymanPowerPhase",
       "name": "D5.S3.Observer.Hilbert.NymanPowerPhase.power_synthesis_sharp_at_pi",
       "kind": "theorem",
-      "statement_id": "sha256:c8e384fcf98f668381102223feafed56fff374f4bec178e7e529494b6ffac1be",
+      "statement_id": "sha256:33468ff88cd9e07e841c545256a09c7b967db9b1434d5de9c9dfd9b4a6943c0f",
       "line": 377,
-      "signature": "theorem power_synthesis_sharp_at_pi (p : ℕ) (hp : 289 ≤ p) : (∀ θ ∈ Icc (0 : ℝ) (2 * Real.pi), θ ≠ Real.pi → symbol p Real.pi < symbol p θ) ∧ IsGreatest {m : ℝ | ∀ N (c : EuclideanSpace ℂ (Fin N)), SupportsPower p N c → m * (∑ i : Fin N, ‖c i‖ ^ 2 / ((i.val + 1 : ℕ) : ℝ)) ≤ ‖synthesis N c‖ ^ 2} (symbol p Real.pi)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem power_synthesis_sharp_at_pi (p : ℕ) (hp : 289 ≤ p) : (∀ θ ∈ Icc (0 : ℝ) (2 * Real.pi), θ ≠ Real.pi → symbol p Real.pi < symbol p θ) ∧ IsGreatest {m : ℝ | ∀ N (c : EuclideanSpace ℂ (Fin N)), SupportsPower p N c → m * (∑ i : Fin N, ‖c i‖ ^ 2 / ((i.val + 1 : ℕ) : ℝ)) ≤ ‖synthesis N c‖ ^ 2} (symbol p Real.pi)"
     },
     "D5/S3/Observer/Hilbert/NymanPowerSymbol.power_synthesis_sharp": {
       "module": "D5/S3/Observer/Hilbert/NymanPowerSymbol",

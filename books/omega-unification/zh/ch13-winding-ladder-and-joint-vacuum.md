@@ -672,6 +672,26 @@ $$
 $$
 写 $H_{ijk}=g_{ij}g_{jk}g_{ki}$，并取 $(A,B,C)=(H_{123},H_{134},H_{142})$。消去逆边得 $ABC=g_{12}H_{234}g_{21}$。单位四元数的射影核 $\kappa_{\rm proj}(p,q)=\langle p,q\rangle^2$ 给出闭路 $1,A,AB,ABC,1$ 的边角 $\theta_i=\arccos|\operatorname{Re}H_i|$，且 $\cos(2\theta_i)=2(\operatorname{Re}H_i)^2-1=\operatorname{Re}(H_i^2)$。固定面 $i$。由射影角距的三角不等式，逐壳可将单位半圆上长为 $2\theta_i$ 的弧顺次分成三段，每段至多为对应的 $2\theta_j$。把四个端点视为按壳加权的 $L^2$ 单位向量，首尾内积等于 $1-2D_i$，相邻内积至少为对应的 $1-2D_j$。球面三角不等式即给出上式。反过来，上式保证两段对角线长度区间 $[|\alpha_1-\alpha_2|,\alpha_1+\alpha_2]$ 与 $[|\alpha_3-\alpha_4|,\alpha_3+\alpha_4]$ 相交。沿共同对角线拼合两个单位四元数球面三角形。比较边可自由赋值时，将连到顶点 $1$ 的三条边设为单位元，以闭路前三步的相对四元数作为 $g_{23},g_{34},g_{42}$，即可在单壳实现四个读数。将此检验用于旗舰真空，仍须从其局部壳导出比较边与共同壳权，并核对所需的有号一圈迹。 [《OMEGA 数学》§4.3.1 的射影核](https://github.com/the-omega-institute/trureturing-books/blob/7763a5e6d175d84075aac7d8c360d269a43ee488/books/omega-math/zh/ch04-heaps-and-lie-triple-curvature.md#L216)
 
+取三条锚闭路，每对另配一条辅助闭路，六条闭路共用基点。以 $p_a,q_a$ 表示荷一、荷二的单位四元数和乐，输运保持路径拼接，两荷共用同一壳概率律。记 $x_{ab}=\operatorname{Re}(\bar p_a p_b)=\langle p_a,p_b\rangle$。假设在三对锚闭路上，荷二相对闭路的平均半迹等于荷一沿该相对闭路绕行两次的平均半迹。单位四元数满足 $g^2+1=2(\operatorname{Re}g)g$，故此假设给出 $\mathbb E\langle q_i,q_j\rangle=\mathbb E(2x_{ij}^2-1)$。
+
+对每对锚闭路 $i<j$，将辅助闭路标为 $(ij)$，令 $v_{ij}=(3p_i+4p_j)/5$、$d_{ij}=\mathbb E\|p_{(ij)}-v_{ij}\|^2$、$D=\sum_{i<j}d_{ij}$。展开平方得
+
+$$
+d_{ij}=2+\frac{24}{25}\mathbb E x_{ij}-\frac65\mathbb E x_{i,(ij)}-\frac85\mathbb E x_{j,(ij)}.
+$$
+
+由 $\|v_{ij}\|\le7/5$ 得 $(24/25)|x_{ij}|=|\|v_{ij}\|^2-1|\le(12/5)\|v_{ij}-p_{(ij)}\|$，故 $d_{ij}\ge(4/25)\mathbb E x_{ij}^2$。将 $p_i$ 视为实列向量，记 $P_i=p_i p_i^{\mathsf T}$，射影核恒等式给出 $x_{ij}^2=\operatorname{Tr}(P_iP_j)$。用平均匹配关系展开三个荷二锚和乐的和的模方，得到
+
+$$
+0\le\mathbb E\|q_1+q_2+q_3\|^2
+=2\mathbb E\operatorname{Tr}\bigl[(P_1+P_2+P_3)^2\bigr]-9
+=-3+4\sum_{i<j}\mathbb E x_{ij}^2\le-3+25D.
+$$
+
+因此九项一圈平均半迹算出的 $D$ 必须满足 $D\ge3/25$。 [《OMEGA 数学》§4.3.1 的射影核](https://github.com/the-omega-institute/trureturing-books/blob/2a046377932b23d429a90117b6bab61dd3636e27/books/omega-math/zh/ch04-heaps-and-lie-triple-curvature.md#L216)
+
+例如取 $(p_1,p_2,p_3)=(1,\mathbf i,\mathbf j)$ 和 $p_{(ij)}=v_{ij}$。锚和乐两两正交，故辅助和乐均为单位四元数，每对锚及其辅助给出的三个半迹为 $(0,3/5,4/5)$，于是 $D=0$。若用三次迹读数，取对角元为 $1$ 的三站点矩阵 $H$，令 $H_{01}=H_{20}=1$、$H_{12}=\bar p_a p_b$，反向元取逆。在 $\operatorname{Re}\operatorname{Tr}(H^3)$ 的 27 项中，21 项经过重复站点，各贡献 $1$，其余六项各贡献 $x_{ab}$，故平均三次迹为 $21+6\mathbb E x_{ab}$。若九项平均三次迹与此算例的对应值各相差至多 $\eta$，由 $D$ 的仿射公式得 $D\le(47/25)\eta$，所以 $\eta<3/47$ 时仍可排除共同实现。将此检验用于旗舰真空，仍须从其局部壳确定六条闭路和共同权重，认证九项有号读数，并推导荷二输运的平均匹配关系。
+
 若四个四元数观测共享平稳可逆动力学，设 $F$ 为零时滞正交归一后的等距观测嵌入，$T=T^*$ 为一个时滞的转移算子。记 $\Gamma_j=F^*T^jF$，共同动力学要求 $B=\Gamma_2-\Gamma_1^2=F^*T(I-FF^*)TF\succeq0$。若 $B$ 的对角严格为正，以对角合同将其化为单位对角矩阵 $R$，写 $R_{ij}=x_{ij}g_{ij}$，其中 $x_{ij}\ge0$，$g_{ji}=\bar g_{ij}$ 为单位四元数。记 $E=\sum_{i<j}x_{ij}^2$，$M$ 为三个不交边配对的 $x_{ij}^2x_{k\ell}^2$ 之和，$C_j$ 为无向简单 $j$ 圈和乐实部按沿圈边幅值乘积加权的和。
 
 令 $A=R-I$、$p_k=\operatorname{Re}\operatorname{tr}(A^k)$。按闭路计数得 $p_2=2E$、$p_3=6C_3$、$p_4=2\sum_e x_e^4+4\sum_{\{e,f\}:e\cap f\ne\varnothing}x_e^2x_f^2+8C_4$，其中第二项取不同边的无序对。由 Newton 恒等式，$R$ 的四个实特征值的乘积为
