@@ -228,6 +228,16 @@ For $w_2$, however, the center flux density $-\Delta\log w_2(0)$ is $3/(2\rho^2)
 
 For any fixed probe radius $h\rho$, with $h>0$, use $y=(|z|^2/\rho^2-1-h^2)/(2h)$ and $y_0=-(1+h^2)/(2h)$. Write $T_j(\cos\theta)=\cos(j\theta)$. The perturbation $P(y)=T_4(y)-T_4(y_0)T_2(y)/T_2(y_0)$ vanishes at the disk center and averages to zero along each probe semicircle. Since $T_2(y_0)\ge1$ and $P'(y_0)=4y_0[2T_2(y_0)+1/T_2(y_0)]\ne0$, its amplitude changes the center curvature. A sufficiently small amplitude preserves positivity across the compact scanned region.
 
+`ARGUED` Adding a second probe radius at the same boundary center removes the preceding ambiguity within radial polynomial clocks. Fix the center $z=\rho>0$, assume the density is $w(z)=p(|z|^2)$, and take known positive probe radii $a_1\ne a_2$. Measure the absolute semicircle time at every orientation. If $P$ is the difference polynomial of two candidate densities, put $A=\rho^2+a^2,\ B=2\rho a$ on the circle of probe radius $a$. After dividing out the known length factor $a$, the timing difference is
+
+$$
+S_a(\phi)=\int_\phi^{\phi+\pi}P(A+B\cos\theta)\,d\theta.
+$$
+
+If all times agree, differentiation in the starting angle gives $P(A-B\cos\phi)=P(A+B\cos\phi)$. Equality on an interval extends as a polynomial identity, so $P$ is invariant under reflection about $A$. The two radii give different reflection centers. Composing these reflections gives a nonzero period $2(a_2^2-a_1^2)\ne0$. A polynomial with a nonzero real period is constant, and agreement of any absolute timing forces that constant to vanish. This uses radial polynomial densities of arbitrary finite degree.
+
+If the degree of $p$ is independently bounded by $m$, then $2m+1$ equally spaced starting angles at each probe radius suffice for exact identification. Indeed $P(A+B\cos\theta)$ is a trigonometric polynomial of degree at most $m$, and its moving semicircle integral obeys the same degree bound. The samples thus determine $S_a$. The precision with noisy data still depends on the probe radii. When the radii coincide, the preceding single-radius example again gives identical readings.
+
 `ARGUED` Four orientations can test the common metric even when the clock's harmonic factor is unknown. Fix $0<p<1$ and replay the experiment in four successive quarter-turn orientations about one center. Let $\overline D_R$ be the mean of the four outer-minus-inner durations. For a four-times continuously differentiable clock density $w$,
 
 $$
