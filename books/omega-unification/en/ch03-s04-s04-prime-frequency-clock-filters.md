@@ -232,4 +232,18 @@ For independent offsets, divide $[-1/80,1/80]$ into $256$ equal cells. At each g
 
 The $\log8$ window behaves differently. At $t=\log8+1/80$, the preceding integral enclosures give $-0.041764<S(t)<-0.041747$. Substituting the sixth positive ordinate $\gamma_6\approx 37.586178159$, tabulated to within $3\times10^{-9}$, gives $-0.07354<C_6(t)<-0.07353$. Both terms are negative. The reading vanishes at a loss fraction $p_*=S(t)/C_6(t)$ with $0.567<p_*<0.569$ and becomes positive for larger losses. Removing the entire pair gives $0.0317<S(t)-C_6(t)<0.0319$. Truncating the high end of the spectrum and missing a low pair thus have distinguishable effects on this mistimed reading. [Odlyzko’s zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+`MODEL` Allow losses on any number of zero pairs. Write $0\le p_j\le1$ for the fraction lost from pair $j$ and $P=\sum_j p_j\le1$, so losing one entire pair uses one unit. The three clocks still allow independent offsets $|\Delta_m|\le d=1/80$. `ARGUED` The sharp budget for preserving all three signs is still set by the sixth pair alone. Write
+$$
+P_*=\frac{S_8(d)}{C_6(\log8+d)},\qquad 0.5677<P_*<0.5680 .
+$$
+For $P<P_*$ every allocation of losses preserves all three signs. At $P=P_*$ the third reading vanishes only when its clock is at $\log8+d$ and the entire loss is assigned to pair six. A larger budget permits sign reversal. The budget here sums the fractional losses of the individual pairs.
+
+First reduce the timing check to two settings. Each pair satisfies $|C_j'(t)|\le\min(0.1\gamma_j,160/\gamma_j)\le4$. Thus the loss term $\sum p_jC_j$ has slope bounded in magnitude by $4P$, with uniform convergence of the derivative series by the summable bounds $4p_j$. At the third clock the prime term has slope $+k$ on the positive-offset side and $-k$ on the negative side, where $k=20\log2/\sqrt8>4.89$. The background satisfies $0<B'(t)<0.08$. Indeed $t<2.1$, $t-\eta>2$ and $-A'(x)=A(x)(1/2+2/(e^{2x}-1))$, giving
+$$
+B'(t)\le\eta\cosh(\eta/2)\sinh(2.1/2)+\eta|A'(2)|<0.08 .
+$$
+After subtracting the losses the reading decreases strictly on the negative half and increases strictly on the positive half, so it suffices to test the two endpoints. For the other two clocks even $P=1$ can change the reading by at most $0.1$, less than their sign margins.
+
+At both endpoints, substitution of the first eight tabulated ordinates gives $-C_j<0.068$ except for pair six at the positive endpoint. The ninth positive ordinate exceeds $48$, so every later pair including the ninth satisfies $|C_j|\le160/48^2<0.070$. At the negative endpoint the full reading is at most $S_8(d)$ and any admissible allocation can raise it by at most $0.070P$. At the positive endpoint the unique largest coefficient is $-C_6>0.07353$, so the largest increase is exactly $-P C_6$. Outward rounding of the preceding integral and ordinate enclosures in the numerator and denominator gives the displayed interval. [Odlyzko’s zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
 Continue with [orthogonal arcs and the transported frame](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes).
