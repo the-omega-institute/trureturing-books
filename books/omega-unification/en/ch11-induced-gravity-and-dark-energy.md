@@ -891,7 +891,7 @@ Let $h_{R,j}$ be the difference in atom weights at these sites and put $H_R(x)=\
 
 Applying this criterion to a physical heavy sector still requires deriving its paired spectrum and couplings from the matter action and isolating its properly normalized response.
 
-See [Appendix F](appendix-f-smooth-exposure-and-mixed-readings.md#sec-ou-appf-mixed-reading-layout) for the stability derivation.
+In the positive spectral model for a single minimally coupled real scalar species, vacuum and Newton readings can also identify a single layer together. With an unknown cutoff-independent background in each channel, three fixed vacuum readings and two fixed Newton readings suffice for any single layer on a known squared-mass band. Every fixed four-reading layout that uses both channels leaves some interior reference ambiguous. See [Appendix F](appendix-f-smooth-exposure-and-mixed-readings.md#sec-ou-appf-mixed-reading-layout) for the secant proof and the cubic error threshold.
 
 **Local stability with a mass bound (`ARGUED`).** Fix an integer reference spectrum and require the squared masses of both spectra to lie in $[0,Z]$ for some $Z>0$. At the $r+1$ inverse cutoffs needed for exact identification, let $\delta$ be the largest error in the normalized readings. For sufficiently small $\delta$, the spectra have the same total number of states, which can be matched in order of mass. If a reference level with $0<z<Z$ has at least two states, the sum of the squared-mass displacements in absolute value is at most $C\sqrt\delta$. In all other cases it is at most $C\delta$. Constants can depend on the reference, the mass bound, and the sample locations.
 

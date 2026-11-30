@@ -41,6 +41,11 @@ $$
    线性代数的平直向量加法 $\mathbf{x}_1 + \mathbf{x}_2$ 同时犯下两桩截断近似——粗暴抹去分子上的非对易正交叉乘曲率项 $\mathbf{x}_1 \times \mathbf{x}_2$，并强令分母 $1 - \mathbf{x}_1\cdot\mathbf{x}_2 \approx 1$！在微小的切点邻域（$\lVert\mathbf{x}_a\rVert \ll 1$）内误差尚属高阶小量；一旦步幅稍远，近似当场崩塌：
    - **共轴两步正交角**（$\mathbf{x}_1 = \mathbf{x}_2 = \hat{\mathbf{u}}$，$\theta_1 = \theta_2 = 90^\circ$，$x_1 = x_2 = 1$）：真实分母 $1 - \mathbf{x}_1\cdot\mathbf{x}_2 = 1 - 1 = 0$，球面精确抵达对径闭合点 $\theta_{\mathrm{true}} = \mathbf{180^\circ}$（$\kappa = 0$）；平直加法却算出 $1 + 1 = 2$，折回球面仅对应 $\theta_{\mathrm{lin}} = 2\arctan(2) \approx \mathbf{126.86989765^\circ}$，角度偏差高达 $180^\circ - 2\arctan(2) = \arccos\!\bigl(\frac{3}{5}\bigr) > 53^\circ$（值 $\approx \mathbf{53.13010235^\circ}$）！
    - **异轴两步正交角**（$\mathbf{x}_1 = \mathbf{e}_1,\; \mathbf{x}_2 = \mathbf{e}_2$）：真实弯曲乘积 $\mathbf{e}_1 + \mathbf{e}_2 + \mathbf{e}_3$ 被叉乘项抬升至三维体对角轴完成 $\mathbf{120^\circ}$ 闭合旋转，平直和 $\mathbf{e}_1 + \mathbf{e}_2$ 则死锁在原平面内，转轴偏斜达 $\arccos\sqrt{\frac{2}{3}} \approx \mathbf{35.26438968^\circ}$！
+
+   即使精确合成两个异轴旋转，从终态反求两段路各有多长，也可能放大误差。在平直时空中，让一位旅行者带着自由陀螺走两个整圆。第一圈在水平面内绕 $+z$ 方向转弯，第二圈在竖直面内绕 $+x$ 方向转弯，两圈都从原点沿 $+y$ 方向出发，又以同一切向回到原点。两圈分别长 $pL$ 和 $(1-p)L$，其中 $0<p<1$。以总路程的完成比例 $u$ 安排速率 $w$，取光速为 $1$。无论两圈半径怎样分配，只要 $w(u)$ 相同，回到原点的事件和表上的读数就相同。
+
+   先取恒速，使洛伦兹因子满足 $\Gamma-1=h=1/100$。自由陀螺每绕一圈反向转过 $2\pi h$，终态也读不出 $p$。由 [@conj-riemann-hypothesis]，选取的非平凡零点可写作 $\rho=1/2+i\gamma$（$\gamma>0$）。取谱标尺 $\lambda=|2\rho-1|^{-2}=1/(4\gamma^2)$。下面手工推导的反演公式对任意正标尺都成立。让 $\Gamma-1=h e^{-\lambda u}$。记两圈陀螺转角的正幅值为 $A,B$。在实验室轴约定的无旋提升标架中，总旋转是 $R_x(-B)R_z(-A)$，第一行的前两项就是 $\cos A,\sin A$。第一圈转完一周，故 $A=2\pi h\int_0^1 e^{-\lambda ps}\,ds$。这个读数随 $p$ 严格下降。谱高增加时，斜率绝对值与 $\pi h\lambda$ 之比趋于 $1$。于是用弧度读数反求弧长比例时，微小误差的放大因子渐近为 $4\gamma^2/(\pi h)$。高处的速率近乎恒定，大小相差悬殊的两圈也能留下极相近的终态转角。[转角导数、全标架距离与五枚零点的复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7266452742)
+
 3. **线性标量乘法把“有界测地缠绕”拉裂成“径向无穷爆炸”**：
    在紧致流形 $\mathbb{T}_3$ 上，将同一生成步 $x_1$ 连续迭代 $n$ 次，本质是沿闭合大圆测地圈缠绕 $n$ 拍，由切比雪夫递推定理 [`normSq_and_chebyshev`](lean:D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev)（`LEAN ✓`），状态模方恒守 $\lVert x_n\rVert^2 \equiv 1$、内积读数有界振荡于 $\langle x_0, x_n\rangle = T_n(c_1) \in [-1, 1]$；而线性标量乘法 $n \cdot \mathbf{x}$ 却顺着平直切线将模长径向拉大 $n$ 倍直奔 $\infty$——场论中的平直动量紫外发散与深度神经网络中的未归一化梯度爆炸，几何病根皆系于此（`MODEL`）。
 

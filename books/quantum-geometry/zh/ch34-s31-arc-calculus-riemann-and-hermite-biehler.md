@@ -468,8 +468,27 @@ $$
 
 **证明。** 由 [@rem-ch34-finite-toeplitz-inertia] 的分解，$T_N=\sum_{\text{对}}\bigl(a_ia_{\tau(i)}^{*}+a_{\tau(i)}a_i^{*}\bigr)$，并且 $xy^{*}+yx^{*}=\tfrac12(x+y)(x+y)^{*}-\tfrac12(x-y)(x-y)^{*}$，所以 $T_N\succeq-\tfrac12\sum_{\text{对}}(a_i-a_{\tau(i)})(a_i-a_{\tau(i)})^{*}$。右端的范数不超过其迹 $\tfrac12\sum_{\text{对}}\lvert a_i-a_{\tau(i)}\rvert^2$。对 $u=e^{\eta+i\phi}$ 与 $1/\overline u=e^{-\eta+i\phi}$，有 $\lvert a_u-a_{1/\overline u}\rvert^2=\sum_{k<N}\bigl(e^{k\eta}-e^{-k\eta}\bigr)^2=4\sum_{k<N}\sinh^2(k\eta)$；两对相同，这给出第 1 款。对实系数向量 $x$ 与多项式 $g(z)=\sum_kx_kz^k$，记 $u'=1/\overline u$，有 $x^{\mathsf T}T_Nx=4\operatorname{Re}\bigl[g(u)\overline{g(u')}\bigr]$。取 $g(z)=(z-e^{i\phi})(z-e^{-i\phi})$，即 $x=(1,-2\cos\phi,1,0,\dots)$，$\lvert x\rvert^2=2+4\cos^2\phi$。直接展开，$\overline{g(u)}\,g(u')=(e^\eta-1)(e^{-\eta}-1)\bigl(2-e^{\eta-2i\phi}-e^{-\eta+2i\phi}\bigr)$，其实部为 $-4\sinh^2(\eta/2)\cdot2(1-\cosh\eta\cos2\phi)$；瑞利商即给出第 2 款。第 3 款的二次型值为 $4\operatorname{Re}[1\cdot(-1)]=-4$。$\square$
 
+**共轭四元组的两阶检测精度（手工推导）。** 将四个等权点 $e^{\pm\eta\pm i\phi}$ 的总权重归一为 $1$，写 $c=\cosh\eta$、$x=\cos\phi$。前两阶矩为 $m_1=cx$ 和 $m_2=(2c^2-1)(2x^2-1)$。要求候选单位圆正测度的总权重也为 $1$，误差用两个复矩之差的最大模度量。由共轭对称化可将候选矩取实数，且误差不会增加。记其一阶和二阶矩为 $u,v$，它们恰好满足 $|u|\le1$ 及 $2u^2-1\le v\le1$。这是因为 $u=\mathbb E[\cos\theta]$、$v=2\mathbb E[\cos^2\theta]-1$。固定 $u$ 时，余弦恒等于 $u$ 取到下界，余弦只取 $\pm1$ 且均值为 $u$ 取到上界，两种测度的混合取到中间每一点。
+
+令 $b=|m_1|$。到这些单位圆矩的距离 $d_2$ 是满足以下三式的最小 $t\ge0$。
+$$
+(b-t)_+\le1,\qquad m_2-t\le1,\qquad 2(b-t)_+^2-1\le m_2+t,
+\qquad y_+=\max(y,0).
+$$
+其中 $|u|\le1$ 且 $|u-m_1|\le t$ 时可达的最小 $|u|$ 是 $(b-t)_+$。在该点检查候选 $v$ 的值域与 $[m_2-t,m_2+t]$ 相交，即得充要条件。两个模型的读数各允许误差 $\varepsilon$ 时，最小重叠半径为 $d_2/2$。例如 $e^\eta=2$、$\cos\phi=3/5$ 时，$(m_1,m_2)=(3/4,-119/200)$，最近的可行读数为 $(11/20,-79/200)$，距离恰为 $1/5$。
+
+差额 $2b^2-1-m_2=2\sinh^2\eta\sin^2\phi$。在 $s=1/2+\delta+i\gamma$ 的凯莱坐标 $(s-1)/s$ 中，固定非零 $\delta$ 并令 $\gamma\to\infty$，有 $\eta\sim|\delta|/\gamma^2$ 和 $\phi\sim1/\gamma$。此时前两个约束在 $t=0$ 已满足，第三个约束在最小值处取等号，给出差额 $(1+4b)d_2-2d_2^2$。由 $b\to1$ 得 $d_2\sim 2\delta^2/(5\gamma^6)$。在经典 RH 为真的条件下，实际非平凡零点的偏移为零，故未离圈。若允许未知正背景，四元组的有限阶信号可以被掩盖。取 $e^\eta=2$、$\phi=\pi/2$，总权重中的 $8/17$ 分给四元组，其余给单位圆均匀测度。这时 $(m_1,m_2)=(0,-1)$，等同于在 $\pm i$ 等分权重的读数。
+
 数值核对（50 位精度）：对 [@ex-ch34-zero-rotor-sagitta-numbers] 的假想四点（$\eta=0.0079084$，$\phi=0.19902$），$\lambda_{\min}(T_3)=-6.69389\times10^{-6}$，第 2 款的界为 $-6.69158\times10^{-6}$；$\lambda_{\min}(T_4)=-4.02898\times10^{-5}$，第 1 款的下界为 $-3.50293\times10^{-3}$。对 $\eta=0.01,\ \phi=1$，$\lambda_{\min}(T_4)=-1.73392\times10^{-3}$，第 3 款的界为 $-1.59968\times10^{-3}$。这些是关于有限四元组的陈述；对 $\zeta$ 而言，其余零点也进入同一个矩阵，第 1 款的下界方法不再给出显式数值。
 :::
+
+**已知总权重时的单对检测阈值（手工推导）。** 单独读取等权镜像对 $u_\pm=e^{\pm\eta+i\phi}$，其中 $\eta\ge0$。固定已知总权重 $M>0$，取 $K=N-1\ge1$，保留矩 $p_k=M e^{ik\phi}\cosh(k\eta)$（$0\le k\le K$）。在范数 $\max_{1\le k\le K}|p_k-q_k|$ 下，到同权重单位圆正测度的截断矩集合的距离恰为
+$$
+d=M\bigl[\cosh(K\eta)-1\bigr].
+$$
+Toeplitz 矩阵在指标 $0,K$ 的二阶主子式给出 $|q_K|\le M$，由最高阶矩得到距离下界。将权重 $M$ 集中在共同相位 $e^{i\phi}$，每阶误差为 $M[\cosh(k\eta)-1]$，取到下界。若两类读数都允许误差 $\varepsilon$，当 $\varepsilon<d/2$ 时读数集合分离。当 $\varepsilon=d/2$ 时，取这两组矩的中点即可产生相同观测。
+
+给定最高阶观测 $\widehat p_K$，取 $\widehat\eta=K^{-1}\operatorname{arcosh}(\max\{1,|\widehat p_K|/M\})$。若 $|\widehat p_K-p_K|\le\varepsilon$，则 $|\widehat\eta-\eta|\le K^{-1}\sqrt{2\varepsilon/M}$，因为对 $b\ge a\ge0$ 有 $\cosh b-\cosh a\ge(b-a)^2/2$。在 $\eta=0$ 附近，$d/M\sim K^2\eta^2/2$ 给出这个平方根指数的锐性。对 $\rho=\tfrac12+\delta+i\gamma$ 与其同高镜像，令 $C(s)=(s-1)/s$，则 $\eta=|\log|C(\rho)||=\operatorname{arctanh}(|\delta|/(\gamma^2+\tfrac14+\delta^2))$。固定 $K$ 和非零 $\delta$ 时，$d/M\sim K^2\delta^2/(2\gamma^4)$。经典 RH 输入给出实际非平凡零点的 $\eta=0$。这项阈值适用于单独读取的镜像对。加入共轭项或其他零点后，不同相位的矩贡献可相消。 [有理复算与推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7267093575)
 
 [@rem-ch34-li-toeplitz-negative-index] 说明了“有没有负方向”，但没有说“要看到多大的 $N$”。对后一件事，文献中关于 Li 系数的显式无零点区域结果已经给出一个界。
 
@@ -480,6 +499,21 @@ $$
 :::
 
 在有限尺寸上，托普利茨矩阵本身可以直接、严格地检验；零点数据给出的只是一个扰动界。
+
+**正背景能掩盖多大的信号？** 固定矩阶数 $K$，令假想离线四元组占单位总权重的份额 $w$。记其归一化厄米 Toeplitz 矩阵为 $Q$，单位圆正背景的归一化 Toeplitz 矩阵为 $B$。若 $B$ 正定，混合读数可由单位圆正测度实现的充要条件为 $(1-w)+w\lambda_{\min}(B^{-1/2}QB^{-1/2})\ge0$。用 $B^{-1/2}$ 作合同变换即得此式。它给出指定背景下的有限阶遮蔽阈值。在经典 RH 为真的条件下，若背景在至少 $K+1$ 个不同凯莱相位上有正权重，则 $B$ 正定，因为次数至多 $K$ 的非零多项式无法在这些原子上全部取零。
+
+取假想四元组 $1/2\pm\delta\pm i\gamma$，其中 $0<\delta<1/2$、$\gamma>0$，使用上文的 Li 曲率权重 $v_\rho$。设 $A=\gamma^2+1/4-\delta^2$，$\tau=2\delta\gamma/A$。若右上零点经 $(s-1)/s$ 映为 $e^{-\eta+i\phi}$，四元组的归一化实矩为
+$$
+m_k=\cosh(k\eta)\cos(k\phi)+\tau\sinh(k\eta)\sin(k\phi).
+$$
+上半平面的两个权重互为共轭，右侧权重的虚部和实部之比为 $\tau$。加上下半平面的共轭项即得此式。前两阶矩满足
+$$
+2m_1^2-1-m_2=2(1+\tau^2)\sinh^2\eta\sin^2\phi
+=\frac{2\delta^2\gamma^2}{A^2(A^2+4\delta^2\gamma^2)}.
+$$
+展开平方时混合项相消。代入 $\sinh\eta=\delta/\sqrt{A^2+4\delta^2\gamma^2}$ 与 $\sin\phi=\gamma/\sqrt{A^2+4\delta^2\gamma^2}$，即得关于 $\delta,\gamma$ 的有理式。
+
+取均匀单位圆为背景且 $K=2$，则 $B=I_3$。固定 $\delta$ 且 $\gamma$ 足够大时，$Q$ 的负本征值为 $1+m_2/2-\sqrt{m_2^2+8m_1^2}/2$。由于 $m_1,m_2\to1$ 且 $\gamma$ 足够大时 $m_2<1$，它渐近于 $-(2m_1^2-1-m_2)/3$。因此，完全遮蔽两阶矩所需的最小均匀背景份额渐近于 $2\delta^2/(3\gamma^6)$。固定 $\delta,\gamma$ 及任意 $w>0$，充分高阶的矩可以分辨四元组，余下权重可取任意单位圆正背景。在相邻两阶 $k,k+1$ 中，$\cos(k\phi-\arctan\tau)$ 与 $\cos((k+1)\phi-\arctan\tau)$ 的绝对值至少有一个不小于 $\sqrt{(1-|\cos\phi|)/2}>0$。该阶矩的增长指数项最终足以使 $w|m_k|-(1-w)>1$，加上背景后仍超过单位总权重的矩上界。
 
 ::: {.remark #rem-ch34-li-toeplitz-finite-certificate title="有限尺寸的 Li 曲率托普利茨正性：N ≤ 100 的计算机辅助证书与高处零点的扰动界（文献结果、计算机辅助验证与手工推导）"}
 **文献结果，未在本书形式化。** F. Johansson（*Numer. Algorithms* **69**, 253–270, 2015，DOI [10.1007/s11075-014-9893-1](https://doi.org/10.1007/s11075-014-9893-1)）用带严格误差界的球算术算出 Keiper–Li 系数直到 $n=100000$，确定了它们的符号，结果与黎曼猜想相容；他采用 J. B. Keiper（*Math. Comp.* **58**, 765–773, 1992）的归一化，与这里的 $\lambda_n$ 相差因子 $n$。把有限多个 $\lambda_n\ge0$ 与显式无零点区域联系起来的结果见 [@rem-ch34-effective-li-toeplitz-detection]。对一切检验向量的托普利茨正性，本书没有找到有限尺寸的已发表结果。

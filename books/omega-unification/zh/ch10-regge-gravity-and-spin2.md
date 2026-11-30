@@ -306,6 +306,26 @@ $$
 
 即使正质量谱在零处累积，积分也由支配收敛趋于零。因此完整曲率协方差的普通正性要求 $b\ge a/6$。仍须从格点缩放导出满足 Bianchi 恒等式的曲率协方差，并检验分离点外尔协方差的时间反射正性。
 
+在平直手征–雷吉原胞中，取两个同一时间片内的铰链曲率读数。令 $e_i$ 为坐标基，$h=e_1+e_2$，$x=vh-ue_3$，$y=wh-ue_4$，$g_0=I-\mathbf1\mathbf1^{\mathsf T}/5$。计算取三条有限支撑亏角行 $R_i$ 的主符号 $P_3=xx^{\mathsf T}$、$P_4=yy^{\mathsf T}$、$P_{34}=(x+y)(x+y)^{\mathsf T}$ 为输入，并取它们与几何删除列 $v_0$ 配对的首项为 $20\operatorname{tr}(P_i g_0)$。令 $J=3(R_3+R_4)-4R_{34}$。标量 Laurent 符号可交换，所以 $L_3=(R_3v_0)J-(Jv_0)R_3$ 和 $K=(R_3v_0)R_4-(R_4v_0)R_3$ 都消去 $v_0$。记 $\alpha=x^{\mathsf T}g_0x$、$\beta=x^{\mathsf T}g_0y$、$\gamma=y^{\mathsf T}g_0y$、$\Delta=\alpha\gamma-\beta^2$，并令 $U=xy^{\mathsf T}+yx^{\mathsf T}$。$J$ 的主符号为 $-P_3-P_4-4U$，代入即得 $L_3,K$ 的主应力 $S,T$：
+
+$$
+T/20=\alpha P_4-\gamma P_3,\qquad (S+T)/20=-4\alpha U+8\beta P_3.
+$$
+
+用张量内积 $(M,N)=\operatorname{tr}(Mg_0Ng_0)$，两个秩一项的配对为 $(ab^{\mathsf T},cd^{\mathsf T})=(b^{\mathsf T}g_0c)(d^{\mathsf T}g_0a)$。逐项展开得到 $S,T$ 的 Gram 矩阵：
+
+$$
+G=800\alpha\Delta\begin{pmatrix}\gamma+16\alpha+8\beta&-\gamma-4\beta\\-\gamma-4\beta&\gamma\end{pmatrix}.
+$$
+
+括号内矩阵的行列式为 $16\Delta$。展开三个向量内积得 $\Delta=4u^2F/5$，其中 $F=\tfrac12[u^2/2+v^2+w^2+(u+v+w)^2]$ 对非零动量 $\xi=(u,v,w)$ 为正。因此 $u\ne0$ 时 $G$ 的秩为二。在载波轴 $v=w=0$ 上，代入 $(\alpha,\beta,\gamma)=u^2(4,-1,4)/5$，得到 $G=u^8\operatorname{diag}(4608,1536/5)$。两条轴向读数正交，点动量谱强度之比为 $15:1$。[原胞的秩与轴向强度复算](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-flat-cell.py)
+
+当 $u\ne0$ 时，由第三、四分量可见 $x,y$ 线性无关，又都湮灭协向量 $(1,-1,0,0)$ 和 $(u/2,u/2,v,w)$，故张成这两个约束切出的二维屏面。$S,T$ 的 $g_0$ 迹均为零，结合 Gram 秩可知，它们张成屏面上的对称无迹张量空间。在有向正交标架 $q_1,q_2$ 中，圆偏振向量 $q_1\pm i q_2$ 的旋转相位经张量平方给出自旋权 $\pm2$。
+
+设零温缩放先取大盒，再以固定 $p>0$ 令 $r=pa\to0$，并假定两读数的联合极点为 $fG/[2(s^2+F)]$，其中共同平方包络 $f$ 几乎处处为正，并使两包方差有限。$e^{-\sqrt F|z|}$ 的傅里叶变换为 $2\sqrt F/(s^2+F)$，故用相位 $e^{ispt}$ 和测度 $ds/(2\pi)$ 作逆变换，得到时间核 $e^{-E|t|}/(4\sqrt F)$，其中 $E=p\sqrt F$。裸谱 $G/(4\sqrt F)$ 按 $O(|\xi|^7)$ 连续趋于零。固定宽度包的两种强度分别由 $fG_{ii}/(4\sqrt F)$ 对动量积分给出。
+
+从该极点重建的一粒子内积，是屏面张量内积对 $d\mu=f\,d^3\xi/(4\sqrt F)$ 的积分。空间平移在动量中乘以傅里叶相位。若某向量与 $S,T$ 的所有平移正交，则它与 $S,T$ 的逐点配对乘上 $d\mu$ 给出两个有限测度，有限性由柯西–施瓦茨不等式保证。两测度的傅里叶变换都为零，故两种配对几乎处处为零。逐点张成性迫使该向量为零，因此无质量壳 $E=p\sqrt F$ 上的动量重数几乎处处为二。仍须从完整手征–雷吉积分导出这个联合极点，验证完整曲率协方差的 Bianchi 恒等式与分离点外尔协方差的时间反射正性，并计算含物源插入的混合关联以确定普适耦合。
+
 然而，在欧氏格点上构造正定希尔伯特空间还需要**时间反射正性**。在 $g = I - J/5$ 的四维单纯形格上，若要求每个四单纯形只跨越相邻两层时间片，忽略正负号后恰有 **$10$ 种**无向原始时间切片 $h(x) = g(v_i - v_j, x)$（$1 \le i < j \le 5$，其中 $v_1,\dots,v_4$ 为坐标基，$v_5 = -\sum_{m=1}^4 v_m$）。对任何保持该层反射对称的非负玻色局域权重，两层法向平移的转移算子精确分解为 $T = AA^\dagger \ge 0$，包含紧支撑及分数次零点面权（[十种时间切片与反射正性](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-simplex-reflection-slices.py)）。反观交叉引力偏振在一维投影动量 $(t+s, t+s, t-s, t-s)$ 下的精确动能 $K = (12 - 2T^2 - TV)/20$（$T = 2\cos t,\; V = 2\cos s$）：它给出正负两支传递根 $a = (-V + \sqrt{V^2+96})/4 > 2$ 与 $b = (-V - \sqrt{V^2+96})/4 < -2$，两点函数 $C_n = c x^{|n|} + d y^{|n|}$（$x > 0,\; y < 0$）在双步偶数片上传递为正且恢复无质量连续传播 $\ell C_n \to (\sqrt{5}/|p|)\exp(-|p|\tau/\sqrt{5})$，但单步半片反射在 $s = \pi/2$ 的八片周期格上显式给出有理负二次型 **$-5/3$**（[交叉偏振传递证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-cross-transfer.py)）。同时，未放大的单份零点规范面权在反射时间切片上具有巨大转移能隙 $a\Delta E > 20.39$，缺乏趋近零能量的传播态。
 
 反射正性也可以直接用格上的一组尺子检验。取时间 $n=y_1-y_2$，在每一片对步长 $(1,1,0,0)$ 的边平方长度扰动求和，再取相邻三片的二阶差分。对每个铰链放一个伯努利标记，并把共轭二次作用的两支负逆等权平均。在三十周期格上，用十二个连续的正侧差分作源，反射矩阵在每个 $0<\eta\le1/250$ 都有六个正方向和六个负方向，其中 $\eta$ 是角亏方差项的系数。原系数约为 0.0036932，落在这个区间内。即使只看这些守恒边源，这一具体传播核也无法给所选时间切片定义正的反射内积。直接读一个同片三角铰链的角亏，在十六周期格也得到严格的负反射量。格上的五个生成向量可任意置换，因而十种相邻层原始时间切片都能读到相应负方向。[有限格的反射矩阵与惯性复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b84ff28160734a6bfe71fa378b9d1808cfd3d9fa/experiments/ch39-omega-research/replay/ch39-regge-reflection-inertia.py) · [角亏复算](https://github.com/the-omega-institute/trureturing-experiments/blob/127310b717a4a17ad14b7f998c28743b83d38d55/experiments/ch39-omega-research/replay/ch39-regge-hinge-time-reflection.py) · [十种切片的整数等距](https://github.com/the-omega-institute/trureturing-experiments/blob/35748ba7e5b2ae9157bebc8ce8c3ff90c0b2dd3c/experiments/ch39-omega-research/replay/ch39-regge-ten-reflection-sources.py)
@@ -622,6 +642,10 @@ $$
 
 对上面已证形状律不对称的周期 $4^4$ 格，一般点组因此确定带符号的 $\beta$、所有互异速率及对应的合并归一化裸权重。对非退化的对称形状律，曲率只可识别到 $|\beta|$。形状变量恒为零时，均值读数与 $\beta$ 无关。
 
+**速率与形状相关时的有限读数（手工推导，`ARGUED`）。** 在三速率模型中固定两点形状边缘 $P(T=-1)=2/3$、$P(T=2)=1/3$，允许每个候选各自选择速率和形状的联合律。取 $k=1$、补偿速率 $x_i\in[15/8,5]$、$|\beta|\le10^{-3}$。完整均值曲线仍确定提出体积幂后的密度因子 $H(w)=\sum_{i,t}p_{i,t}e^{-(x_i+\beta^2)w^2+\beta tw}$，其中 $p_{i,t}$ 是配分倾斜前的联合质量，$w=\sqrt V$，$t\in\{-1,2\}$。密度因子的尺度由 $H(0)=1$ 固定。不同指数对线性无关。先提出最小二次衰减率中的最大线性指数，再令 $w\to+\infty$，就能逐项分离系数。两个形状边缘均为正，所以当 $\beta\ne0$ 时，出现的线性指数恰为 $-\beta,2\beta$，两者之和读出带号耦合。$\beta=0$ 时只出现零指数，体积曲线只能确定速率边缘。
+
+三枚速率、两列各两个自由质量和一枚耦合共八个参数。沿用上面的零点重数论证，碰撞点组来自维数至多十六的模型对。在任一紧平移区间 $J\subset(-15/8,\infty)$ 上，碰撞条件由解析等式和不等式给出，半解析分层使入射集的闭包也至多十六维。因此，$J$ 的内部中选取十七个互异平移，有开稠密且满测度的点组可从精确读数辨识 $\beta$，其中包含有理点组。对任一这样的点组，在参数闭盒上应用 Łojasiewicz 不等式还得到 $|\beta-\beta'|\le C\|m-m'\|_\infty^\alpha$，其中 $C,\alpha>0$ 依赖布点。此处给出存在性，最少读点、可用的误差常数与实际周期格的相关形状律仍待确定。 [半解析分层与误差界](https://doi.org/10.1007/BF02699126)
+
 单速率时，任意两个预先固定的正平移 $b_1<b_2$ 都会漏掉曲率符号。设已知有界形状律在两个方向的端点 $a_\sigma=\operatorname{ess\,sup}(\sigma T)$ 均为正，其中 $\sigma=\pm1$。令 $X=m_{b_1}$，$\rho=m_{b_2}/X$。在 $((b_1/b_2)^2,1)$ 内任选一个闭区间。只要 $X$ 充分大，区间内每个 $\rho$ 都使同一对精确读数 $(X,\rho X)$ 同时容许正、负耦合。
 
 原因在于，大耦合时控制体积的是对应方向的形状端点。对上面的单位速率 Gamma 变量 $G$，令 $L_\sigma(z)=\log\mathbb E e^{z\sigma T\sqrt G}$，$G$ 与 $T$ 独立。将 $\sqrt G$ 换成 $zx$，指数中的二次式为 $z^2(-x^2+\sigma T x)$。其上界由 $a_\sigma$ 给出；限制到 $\sigma T>a_\sigma-\epsilon$ 并在 $x=(a_\sigma-\epsilon)/2$ 的小邻域积分，即得相应下界。因此 $L_\sigma(z)/z^2\to a_\sigma^2/4$。凸性给出的左右割线界又推出 $L_\sigma'(z)/z\to a_\sigma^2/2$。由分部积分，单位速率均值 $f_\sigma(z)=k+zL_\sigma'(z)/2$ 满足 $f_\sigma(z)\sim a_\sigma^2z^2/4$。由于 $L_\sigma''\ge0$ 且最终 $L_\sigma'>0$，此均值在尾部严格递增。
@@ -782,9 +806,24 @@ $$
 
 若一组模型的参照耦合为零，另一组满足 $0\le\beta\le10^{-3}$，两组各至多三个原子的支撑仍可独立选取。单侧论证给出的六点误差常数为 $47\,000\,000$。零耦合参照下的 Wronskian 可直接用速率差的平方项控制曲率交叉项，再用辅助 Newton 列及各读数的余子式给出常数。[单侧界的完整推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7239468603)
 
-物理耦合满足 $\lvert\beta-\beta'\rvert^3\le 4\lvert u-u'\rvert$。若每个读数的误差至多为 $\varepsilon$，任何误差预算内的拟合与真实模型的读数相距至多 $2\varepsilon$。因此 $u$ 与 $\beta$ 的最坏误差分别为 $O(\varepsilon)$ 与 $O(\varepsilon^{1/3})$，且两阶都是锐的。固定一个容许的补偿速率，比较 $\beta=\pm h$。读数差按 $h^3$ 缩小，而带号立方坐标与物理耦合的差分别为 $2h^3$ 与 $2h$，故允许达到读数差一半的噪声时，两组都能给出相同的观测。[有限差商推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1906#issuecomment-7238707033)
+在速率与形状独立的模型中，物理耦合满足 $\lvert\beta-\beta'\rvert^3\le 4\lvert u-u'\rvert$。若每个读数的误差至多为 $\varepsilon$，任何误差预算内的拟合与真实模型的读数相距至多 $2\varepsilon$。因此 $u$ 与 $\beta$ 的最坏误差分别为 $O(\varepsilon)$ 与 $O(\varepsilon^{1/3})$，且两阶都是锐的。固定一个容许的补偿速率，比较 $\beta=\pm h$。读数差按 $h^3$ 缩小，而带号立方坐标与物理耦合的差分别为 $2h^3$ 与 $2h$，故允许达到读数差一半的噪声时，两组都能给出相同的观测。[有限差商推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1906#issuecomment-7238707033)
 
-若首项为偶次 $j$，而首个奇次 $m>j$，固定 $2r-1$ 个读数以消去混合参数后，一个剩余读数在零点折返。再加一个一般读数就能分开两支，因为未归一化权重的两个对数变分方向 $v^{j/2}$ 与 $v^{m/2}$ 在混合切向空间和常数之外仍线性独立。因此一般的 $2r+1$ 个读数足够。对刚得到的格点形状律，某个有限阶的奇次系数必非零。其首现阶数与形状均值决定适用哪一种局部情形。[高阶分支推导](https://github.com/the-omega-institute/trureturing-books/issues/1611#issuecomment-7230292091) · [精确三点算例](https://github.com/the-omega-institute/trureturing-books/issues/1611#issuecomment-7230342324)
+**速率与形状相关时的辨号误差（手工推导，`ARGUED`）。** 固定形状边缘仍容许更小的辨号信号。取 $k=1$、$\beta=\pm h$，两支共用补偿速率 $7/2+h^2S$ 和同一联合律。令 $S=-1/2,1$、$T=-1,2$，按这两个顺序排列联合质量
+
+$$
+\frac1{27}\begin{pmatrix}14&4\\4&5\end{pmatrix}.
+$$
+两个边缘均为 $(2/3,1/3)$，$0<h\le10^{-3}$ 时两枚速率都在原区间内。写 $t=b+7/2$、$H(z)=\mathbb E[e^{Tz-(1+S)z^2}]$。展开两个指数，$H$ 的一次项为零，三次项为 $1/3-\mathbb E[TS]=0$。再由 $T^3=3T+2$、$\mathbb ES=0$、$\mathbb E[TS^2]=1/6$ 得五次项为零，七次项为 $1/120-11/360+1/8-1/24=11/180$。
+
+以 $y=tv$ 换元，配分函数为 $t^{-1}Q(\pm h/\sqrt t)$，其中 $Q(z)=\int_0^\infty e^{-y}H(z\sqrt y)\,dy$。在 $|z|\le1/2$ 上，被积函数由 $e^{-y/2+\sqrt y}$ 支配，逐阶积分将第 $n$ 项乘以 $\Gamma(1+n/2)$。$Q(0)=1$，所以对数保留首个非零奇次项。对 $b$ 取负导数得到
+
+$$
+m_+(b)-m_-(b)=\frac{77}{180}\Gamma(9/2)\,h^7t^{-9/2}
++O(h^9t^{-11/2}).
+$$
+余项在 $b\ge-7/4$ 上一致。立方曲率之差是 $2h^3$，即使观察整条半直线上的均值，相关混合的统一误差界也无法取大于 $3/7$ 的 Hölder 指数。把联合律换成相同边缘的乘积，三次项恢复为 $1/3$。实际周期格能否实现这种随 $h^2$ 合流的相关速率仍待确定。 [有限体积读数的适用条件](https://github.com/the-omega-institute/trureturing-books/issues/2020)
+
+回到速率与形状独立、各速率分量共用同一形状律的模型。若首项为偶次 $j$，而首个奇次 $m>j$，固定 $2r-1$ 个读数以消去混合参数后，一个剩余读数在零点折返。再加一个一般读数就能分开两支，因为未归一化权重的两个对数变分方向 $v^{j/2}$ 与 $v^{m/2}$ 在混合切向空间和常数之外仍线性独立。因此一般的 $2r+1$ 个读数足够。对刚得到的格点形状律，某个有限阶的奇次系数必非零。其首现阶数与形状均值决定适用哪一种局部情形。[高阶分支推导](https://github.com/the-omega-institute/trureturing-books/issues/1611#issuecomment-7230292091) · [精确三点算例](https://github.com/the-omega-institute/trureturing-books/issues/1611#issuecomment-7230342324)
 
 **偶次首项下的锐下界（`ARGUED`）。** 任意固定的 $d=2r$ 个正平移都无法在零耦合参数的开邻域内给出单射。令 $\theta$ 记录 $d-1$ 个独立混合参数，取 $p=j/2>1$。在零耦合处把混合导数与偶次方向并为行函数 $F_\theta(b)=(\partial_\theta\mu_\theta(b),\operatorname{Cov}_{\theta,b}(V,V^p))$，其中 $\mu_\theta$ 是平均体积。其分量解析且线性无关。恒为零的读数变分经拉普拉斯唯一性给出常数对数变分。$v^p$ 比混合变分增长更快，故其系数为零。再按速率从慢到快消去混合变分，最后由权重归一化消去常数方向。
 

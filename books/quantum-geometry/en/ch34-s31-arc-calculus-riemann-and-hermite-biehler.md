@@ -496,6 +496,17 @@ For fixed $\phi$ and $N\ge3$, as $\eta\to0$ item 1 behaves like $-\frac23(N-1)N(
 - *Item 2.* For a real coefficient vector $x$ and $g(z)=\sum_kx_kz^k$, with $u'=1/\overline u$, one has $x^{\mathsf T}T_Nx=4\operatorname{Re}\bigl[g(u)\overline{g(u')}\bigr]$. Take $g(z)=(z-e^{i\phi})(z-e^{-i\phi})$, that is $x=(1,-2\cos\phi,1,0,\dots)$ with $\lvert x\rvert^2=2+4\cos^2\phi$. Expanding, $\overline{g(u)}\,g(u')=(e^\eta-1)(e^{-\eta}-1)\bigl(2-e^{\eta-2i\phi}-e^{-\eta+2i\phi}\bigr)$, whose real part is $-4\sinh^2(\eta/2)\cdot2(1-\cosh\eta\cos2\phi)$. The Rayleigh quotient gives item 2.
 - *Item 3.* The quadratic form there equals $4\operatorname{Re}[1\cdot(-1)]=-4$. $\square$
 
+**Two-moment detection of a conjugate quartet (manual derivation).** Normalize the total weight of the four equally weighted points $e^{\pm\eta\pm i\phi}$ to $1$, and write $c=\cosh\eta$ and $x=\cos\phi$. The first two moments are $m_1=cx$ and $m_2=(2c^2-1)(2x^2-1)$. Compare them with moments of a positive measure on the unit circle of total weight $1$, using the maximum modulus of the two moment differences. Averaging the candidate measure with its reflection by complex conjugation makes the candidate moments real without increasing the error. Its first two moments $u,v$ satisfy exactly $|u|\le1$ and $2u^2-1\le v\le1$. Indeed, $u=\mathbb E[\cos\theta]$ and $v=2\mathbb E[\cos^2\theta]-1$. At fixed $u$, the lower boundary comes from $\cos\theta=u$ everywhere, and the upper boundary comes from $\cos\theta\in\{-1,1\}$ with mean $u$. Mixtures attain every intermediate value.
+
+Put $b=|m_1|$. The distance $d_2$ to the unit-circle moments is the least $t\ge0$ satisfying
+$$
+(b-t)_+\le1,\qquad m_2-t\le1,\qquad 2(b-t)_+^2-1\le m_2+t,
+\qquad y_+=\max(y,0).
+$$
+Among candidate values with $|u|\le1$ and $|u-m_1|\le t$, the smallest possible $|u|$ is $(b-t)_+$. At that value, the last two inequalities express whether the available interval for $v$ intersects $[m_2-t,m_2+t]$. If each model's readings admit error $\varepsilon$, their possible readings first overlap at $\varepsilon=d_2/2$. For example, $e^\eta=2$ and $\cos\phi=3/5$ give $(m_1,m_2)=(3/4,-119/200)$. The nearest feasible readings are $(11/20,-79/200)$, at distance $1/5$.
+
+The deficit $2b^2-1-m_2$ equals $2\sinh^2\eta\sin^2\phi$. For $s=1/2+\delta+i\gamma$ in the Cayley chart $(s-1)/s$, fix a nonzero $\delta$ and let $\gamma\to\infty$. Then $\eta\sim|\delta|/\gamma^2$ and $\phi\sim1/\gamma$. The first two inequalities already hold at $t=0$. Equality in the third at the minimum expresses the deficit as $(1+4b)d_2-2d_2^2$. Since $b\to1$, this gives $d_2\sim 2\delta^2/(5\gamma^6)$. Under classical RH the displacement of actual nontrivial zeros is zero and their Cayley images lie on the circle. An unknown positive background can mask the quartet in these two moments. For $e^\eta=2$ and $\phi=\pi/2$, put $8/17$ of the total weight on the quartet and the rest on the uniform circle measure. The resulting pair $(0,-1)$ is also obtained by splitting the weight equally between $i$ and $-i$.
+
 Numerical check (50 digits):
 
 - For the hypothetical quartet of [@ex-ch34-zero-rotor-sagitta-numbers] ($\eta=0.0079084$, $\phi=0.19902$):
@@ -506,6 +517,14 @@ Numerical check (50 digits):
 These are statements about a finite quartet. For $\zeta$ all the other zeros enter the same matrix, and the method of item 1 no longer gives explicit numbers.
 :::
 
+**Detection threshold for an isolated pair of known total weight (manual derivation).** Read one equally weighted mirror pair $u_\pm=e^{\pm\eta+i\phi}$ with $\eta\ge0$. Fix its known total weight $M>0$, take $K=N-1\ge1$, and retain $p_k=M e^{ik\phi}\cosh(k\eta)$ for $0\le k\le K$. In the norm $\max_{1\le k\le K}|p_k-q_k|$, the distance to the truncated moments of positive measures on the unit circle of total weight $M$ is exactly
+$$
+d=M\bigl[\cosh(K\eta)-1\bigr].
+$$
+The Toeplitz principal minor at indices $0,K$ gives $|q_K|\le M$, so the highest moment provides the lower bound. Putting weight $M$ at the common phase $e^{i\phi}$ incurs error $M[\cosh(k\eta)-1]$ at each order and attains the bound. With error budget $\varepsilon$ on both kinds of readings, the sets of possible readings are disjoint when $\varepsilon<d/2$. At $\varepsilon=d/2$ the midpoint of the two moment vectors belongs to both sets.
+
+Given the highest observed moment $\widehat p_K$, use $\widehat\eta=K^{-1}\operatorname{arcosh}(\max\{1,|\widehat p_K|/M\})$. If $|\widehat p_K-p_K|\le\varepsilon$, then $|\widehat\eta-\eta|\le K^{-1}\sqrt{2\varepsilon/M}$, since $\cosh b-\cosh a\ge(b-a)^2/2$ for $b\ge a\ge0$. The asymptotic $d/M\sim K^2\eta^2/2$ at $\eta=0$ makes the square-root exponent sharp. For $\rho=\tfrac12+\delta+i\gamma$ and its same-height mirror, put $C(s)=(s-1)/s$. Then $\eta=|\log|C(\rho)||=\operatorname{arctanh}(|\delta|/(\gamma^2+\tfrac14+\delta^2))$. At fixed $K$ and nonzero $\delta$, $d/M\sim K^2\delta^2/(2\gamma^4)$. Classical RH as input gives $\eta=0$ for actual nontrivial zeros. The threshold applies to the isolated pair. Adding conjugates or other zeros permits cancellation between moment contributions at different phases. [Exact arithmetic check and derivation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7267093575)
+
 [@rem-ch34-li-toeplitz-negative-index] settles whether negative directions exist, but not how large $N$ must be to see them. For the latter, explicit zero-free-region results for Li coefficients in the literature already give a bound.
 
 ::: {.remark #rem-ch34-effective-li-toeplitz-detection title="An Explicit Detection Threshold for the Li-Curvature Toeplitz Test (Literature result and manual derivation)"}
@@ -515,6 +534,21 @@ This yields an explicit threshold for the Toeplitz test (manual derivation). By 
 :::
 
 At finite size the Toeplitz matrix itself can be tested directly and rigorously; zero data give only a perturbation bound.
+
+**How much can a positive background hide?** Fix a moment order $K$ and give a hypothetical off-critical quartet a fraction $w$ of unit total mass. Write $Q$ for its normalized Hermitian Toeplitz matrix and $B$ for the normalized Toeplitz matrix of a positive circle background. If $B$ is positive definite, a positive circle measure represents the mixture exactly when $(1-w)+w\lambda_{\min}(B^{-1/2}QB^{-1/2})\ge0$. Congruence by $B^{-1/2}$ gives the test. It expresses the finite-order masking threshold in terms of the specified background. Under classical RH a background with positive mass at at least $K+1$ distinct Cayley phases is positive definite, by evaluating polynomials of degree at most $K$ at its atoms.
+
+For the hypothetical quartet at $1/2\pm\delta\pm i\gamma$, take $0<\delta<1/2$, $\gamma>0$ and the Li curvature weights $v_\rho$ used above. Put $A=\gamma^2+1/4-\delta^2$ and $\tau=2\delta\gamma/A$. If the upper right zero maps to $e^{-\eta+i\phi}$ under $(s-1)/s$, the normalized real moments of the quartet are
+$$
+m_k=\cosh(k\eta)\cos(k\phi)+\tau\sinh(k\eta)\sin(k\phi).
+$$
+Indeed, the two upper weights are conjugates with ratio of imaginary to real part $\tau$ at the right zero. Adding the lower conjugates gives the formula. The first two moments satisfy
+$$
+2m_1^2-1-m_2=2(1+\tau^2)\sinh^2\eta\sin^2\phi
+=\frac{2\delta^2\gamma^2}{A^2(A^2+4\delta^2\gamma^2)}.
+$$
+The mixed terms cancel on expanding the squares. Since $\sinh\eta=\delta/\sqrt{A^2+4\delta^2\gamma^2}$ and $\sin\phi=\gamma/\sqrt{A^2+4\delta^2\gamma^2}$, the expression is rational in $\delta,\gamma$.
+
+For a uniform circle background and $K=2$, $B=I_3$. At large $\gamma$ with $\delta$ fixed, the negative eigenvalue of $Q$ is $1+m_2/2-\sqrt{m_2^2+8m_1^2}/2$. It is asymptotic to $-(2m_1^2-1-m_2)/3$ because $m_1,m_2\to1$ and $m_2<1$ for sufficiently large $\gamma$. The smallest uniform background fraction that masks the two moments is therefore asymptotic to $2\delta^2/(3\gamma^6)$. At fixed $\delta,\gamma$ and any $w>0$, sufficiently high moments expose the quartet for every positive circle background of the remaining mass. In any two consecutive orders $k,k+1$, at least one of the absolute values of $\cos(k\phi-\arctan\tau)$ and $\cos((k+1)\phi-\arctan\tau)$ is at least $\sqrt{(1-|\cos\phi|)/2}>0$. The growing exponential in that moment eventually gives $w|m_k|-(1-w)>1$, exceeding the unit-mass bound even after adding the background.
 
 ::: {.remark #rem-ch34-li-toeplitz-finite-certificate title="Li-Curvature Toeplitz Positivity at Finite Size: A Computer-Assisted Certificate for N ≤ 100 and a Perturbation Bound from High Zeros (Literature result, computer-assisted verification and manual derivation)"}
 **Literature result, not formalized in this book.** F. Johansson (*Numer. Algorithms* **69**, 253–270, 2015, DOI [10.1007/s11075-014-9893-1](https://doi.org/10.1007/s11075-014-9893-1)) computed the Keiper–Li coefficients up to $n=100000$ in ball arithmetic with rigorous error bounds and determined their signs, with results consistent with the Riemann hypothesis; he uses the normalization of J. B. Keiper (*Math. Comp.* **58**, 765–773, 1992), which differs from the $\lambda_n$ here by the factor $n$. Results connecting finitely many $\lambda_n\ge0$ with explicit zero-free regions are recalled in [@rem-ch34-effective-li-toeplitz-detection]. For Toeplitz positivity against all test vectors, this book found no published finite-size result.
