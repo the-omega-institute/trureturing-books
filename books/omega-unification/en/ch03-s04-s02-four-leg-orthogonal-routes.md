@@ -166,4 +166,21 @@ Its components have signs $(-,+,-)$ throughout $0<a<\pi/2$. Indeed $B/A\leq(3-\s
 
 For a positive $C^3$ clock the nonlinear spatial bias can also be controlled. Pair each preparation with its quaternion conjugate, keeping its programmed same-trigram gates and the clock fixed. Conjugation by each gate commutes with quaternion inversion on the unit sphere, and reflection preserves the short-arc interpolation. Take half the difference of the original and reflected time contrasts. In the local chart $\operatorname{Im}q$ about the identity, the even Taylor terms of the clock cancel. The remaining error in its route-average contrast is $O(a^3)$ beyond the linear term. Dividing by the calibrated $D_\ell$ yields gradient bias $O(a^2)$. With per-contrast time errors bounded by $\delta$, the reconstructed gradient has error $O(a^2+\delta/a^3)$ for fixed calibration and bounded third derivatives. Choosing $a$ proportional to $\delta^{1/5}$ in fixed time units gives error $O(\delta^{2/5})$. This scale dependence comes from inverting a small clock difference.
 
+`ARGUED` Averaging the two time contrasts from conjugate preparations measures the second spatial derivatives of the clock at the identity spinor. Use the local chart $x=\operatorname{Im}q$ and let $H$ be the Hessian at the origin of a positive $C^2$ clock field. For a clock with $f(q)=f(\bar q)$ the two contrasts already agree. Let $Z_R$ be the limit of their average divided by $Ka^4$ as $a\to0$ after the change of axes $R$. On the $A>B$ branch above, $2Z_R=\operatorname{tr}(HRQR^{\mathsf T})$, where
+
+$$
+96Q=
+\begin{pmatrix}
+10-6\sqrt5 & 3+\sqrt5 & -10\\
+3+\sqrt5 & -4 & 3-\sqrt5\\
+-10 & 3-\sqrt5 & 10+6\sqrt5
+\end{pmatrix}.
+$$
+
+After dividing the imaginary positions by $a$, each short great-circle arc tends to the straight segment joining its limiting endpoints. On the segment from $u$ to $v$ the second position moment is $(uu^{\mathsf T}+vv^{\mathsf T})/3+(uv^{\mathsf T}+vu^{\mathsf T})/6$. Averaging the moments of the two legs and subtracting the moment of the direct arc gives $Q$. The conjugate average cancels the gradient, and $2T(a)/(Ka^2)\to1$.
+
+`CERT` The four sign settings give all three mixed second derivatives and one diagonal combination. For example $H=\operatorname{diag}(1,5,1)$ has the same four limiting readings as a constant clock but has trace $7$. Two additional settings recover the full $H$. Apply the cycle $i\mapsto j\mapsto k\mapsto i$ and its inverse to the preparation and gates, giving address triples $(65,2145,910)$ and $(14,910,462)$. After subtracting the known mixed contributions, the three diagonal equations have cyclic permutations of $\operatorname{diag}Q$ as their rows, with determinant of absolute value $23/1728$. Averaging all $12$ values of $Z_R$ over the four sign settings and the three cyclic orientations gives $\operatorname{tr}H/36$.
+
+A radial clock also gives a finite-angle check. Take $f(q)=1+\kappa|\operatorname{Im}q|^2$ with $\kappa>0$, and denote the common real part of the three native vertices by $b$. Set $G(L)=(1+\sin(L)/L)/(1+\cos L)$. The arclength mean of the squared real part on the great-circle interpolation is $b^2G(L)$, giving a two-leg minus direct time of $2\kappa T(a)b^2[G(d)-G(a)]$. At fractional arclength $0<u<1$ the ratio of the real part to $b$ is $\cos((u-1/2)L)/\cos(L/2)$, strictly increasing for $0<L<\pi/2$. Hence the contrast is positive for every $0<a<\pi/2$ and its leading short-arc term is $\kappa Ka^4/6$.
+
 [Return to the constant-speed timing and parallel transport experiment.](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
