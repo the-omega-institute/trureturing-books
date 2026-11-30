@@ -557,6 +557,24 @@ If the frames missed a ball of radius $r=A/K<\pi$ around $x$, then $F(R)=(\cos d
 
 Taking $M=2L$ gives the exact Haar root-mean-square values of the two pair differences at bandwidth $L$. Let $\beta>0$ be the exponential contraction rate for fair prefixes of the chosen equal-clock loop pair. Reachable prefixes at depth $n=(3/\beta)\log L+O(1)$ give the required coverage. Under the classical Riemann hypothesis, taking $\log T$ to be at least a sufficiently large constant times $L^{3(1+\log 2/\beta)}$ makes the fair prefix hit probability exceed $4\Delta_{n+2,T}$ in each target ball, where $\Delta_{n+2,T}$ is the total variation distance between the depth-$n+2$ word law through height $T$ and the fair law. Coverage therefore holds using prefixes for which all three specified extensions have representative ordinates. The selected frames are reached at the same prefix length, and all three extensions use the same prefix at each frame.
 
+### Exact cubature with positive rational weights for the fixed rounded loops {#ou-s3-rounded-positive-rational-cubature}
+
+`ARGUED` Fix the two rounded loops with $m=2$. For every integer $L\ge1$, forward words of a common length $N=O(\log(L+1))$ admit positive rational weights that integrate the bandwidth-$2L$ space $V_{2L}$ exactly. At most $1+8(d_{2L}-1)$ distinct words suffice, where $d_{2L}=\sum_{\ell=0}^{2L}(2\ell+1)^2$. The routes share the basepoint, speed, proper time, and coordinate time. [Fixed rounded loops and their clocks](#ou-s3-rounded-gyroscope-words)
+
+Write $g,h$ for the two rotations. Their entries lie in the totally real multiquadratic field $F'=\mathbb Q(\sqrt3,\sqrt{14},\sqrt{1+s^2})$ of degree eight. Each real embedding maps the matrices into $SO(3)$, and injectivity preserves freeness. Thus $a=g^{-1}h$ and $g^{-1}ag$ have infinite order and do not commute in any embedding. Their axis circles generate a dense subgroup, so the two-step spectral-gap argument applies in each embedding. All eight covering radii decay exponentially with word length. At a common depth $n=O(\log(L+1))$, they are each below the radius $c/L$ required for bandwidth-scale cubature. In each embedding the Haar moment vector is then interior to the convex hull of the evaluation vectors of the depth-$n$ words. [Two-step spectral gap](#ou-s3-native-holonomy-mixing) · [Exact cubature at the bandwidth scale](#ou-s3-native-bandwidth-cubature)
+
+Use a basis of monomials in the rotation entries that includes $1$. Write the cubature equations as $Ap=b$, with one column per depth-$n$ word. The entries of $A$ belong to $F'$, and the Haar moments in $b$ are rational. For each embedding $\sigma$, the real system $\sigma(A)p=b$ admits a strictly positive solution on all words. Indeed, interiority permits assigning a small positive weight to every column and expressing the adjusted target with the remaining weight. Choose one solution of $Ap=b$ and a basis of its homogeneous kernel over $F'$. Their images under each embedding parametrize all real solutions in that embedding. The matrix of the eight embeddings on a rational basis of $F'$ is invertible, so the diagonal image of $F'$ is dense in $\mathbb R^8$. Simultaneously approximating the parameters for the eight positive solutions gives a solution $p$ over $F'$ whose conjugates $\sigma(p)$ are all strictly positive.
+
+Let $\mu$ be the probability on depth-$n$ words with weights $p$. For each of the three independent sign changes $\sigma$ of the square roots, apply the following replacement. Here $\sigma$ acts on weights and convolution concatenates forward words.
+
+$$
+\mu \longleftarrow \tfrac12\bigl(\mu*(\sigma\mu)+(\sigma\mu)*\mu\bigr).
+$$
+
+Each replacement doubles the depth and makes the weights invariant under the current sign change. The three sign changes commute, so earlier invariances persist. In both convolutions one factor integrates $V_{2L}$ exactly in the physical embedding. Its Fourier matrix vanishes at every spin $1\le\ell\le2L$, so the product has the same vanishing. After three replacements, all words at depth $N=8n$ have strictly positive weights fixed by the Galois group, hence rational.
+
+To reduce the support, omit the evaluation coordinate for $1$ and expand each remaining $F'$ value into eight rational components. The target also has rational coordinates, so the cubature condition is a convex combination in $\mathbb Q^{8(d_{2L}-1)}$. A support of more than $1+8(d_{2L}-1)$ words gives a rational affine dependence. Move the weights along that dependence until at least one reaches zero. This preserves normalization and every moment. Repeating the step gives the stated support bound.
+
 ### Random Prefix Calibration at One Clock Time {#ou-s3-native-random-prefix-calibration}
 
 `ARGUED` For the rational native loop pair or the fixed physical rounded loop pair, execute prefixes of exact depth $n$ from the same reference orientation. Let $V_L$ be the real space of spin at most $L$, with $d_L=\dim V_L=\sum_{\ell=0}^L(2\ell+1)^2$. Let $P$ be the fair prefix averaging operator, with $\|P^n\|_{L^2_0}\le s_n=O(e^{-\beta n})$. All function norms use normalized Haar measure.
@@ -584,6 +602,40 @@ The matrix interval uses the positive semidefinite order. Hence $m\ge100d_L\log(
 Replay each selected prefix three times from the same reference orientation with controlled suffixes $gg,gh,hg$. On the same successful event, the empirical root-mean-square differences control the Haar norms of both pair differences. If the absolute error of each endpoint reading is at most $\eta$ and the measured RMS differences are $\widehat A,\widehat B$, the true norms are at most $\sqrt2(\widehat A+2\eta)$ and $\sqrt2(\widehat B+2\eta)$, respectively. Substituting these estimates into the two-comparison Dirichlet form bound gives the band-limited readout stability estimate.
 
 To select each complete route by ordinate, use a catalogue of the depth-$n+2$ word support through height $T$ with a representative ordinate for each word. Let $U$ be the set of prefixes whose three chosen extensions are all in the catalogue, and write $\delta=\Delta_{n+2,T}$. For each prefix in $U^c$, choose one absent extension. These extensions together have fair probability $\mu_n(U^c)/4$ and arithmetic probability zero, so the fair prefix law satisfies $\mu_n(U^c)\le4\delta$. The arithmetic prefix marginal $p_n$ is within $\delta$ of fair, giving a rejection probability $p_n(U^c)\le5\delta$. For $\delta<1/5$, draw independently and retain only prefixes in $U$. The retained marginal is within $6\delta$ of fair because conditioning changes the marginal by exactly the rejection probability in total variation. Replace the prefix total variation error in the Gram bound by $6\delta$. The same order of height suffices. The three complete routes have a common prefix and can use separate ordinates from the catalogue.
+
+### Deterministic Equal-Weight Calibration at One Clock Time {#ou-s3-native-deterministic-calibration}
+
+`ARGUED` Let $d=d_L$ be the dimension of the real readout space of spin at most $L$, and take $0<\varepsilon<1$. For either the rational native loop pair or the fixed algebraic rounded pair, one can select $O(d/\varepsilon^2)$ distinct prefixes at one depth whose equal-weight average approximates the squared Haar norm of every band-limited readout within relative error $\varepsilon$. Positive words for these two pairs are free, so the selected prefixes also reach distinct frames.
+
+Let the initial prefix set $S_0$ have $M$ elements. Write the values of a real Haar-orthonormal basis at frame $i$ as a column vector $v_i$, with squared norm $d$. Set $K_j=M/2^j$ and write $B_j=K_j^{-1}\sum_{i\in S_j}v_iv_i^{\mathsf T}$ for the retained set $S_j$ at step $j$. Use the operator norm for matrices and require $\|B_0-I\|\le\varepsilon/16$. If $\|B_j-I\|\le1/2$, the vectors $u_i=B_j^{-1/2}v_i/\sqrt{K_j}$ have matrix sum $I$ and satisfy $\|u_i\|^2\le\delta_j=2d/K_j$.
+
+Marcus–Spielman–Srivastava Corollary 1.5 states that if $\sum_i u_i u_i^*=I$ and $\|u_i\|^2\le\delta$, then for every positive integer $r$ there is a partition into $r$ parts such that the matrix sum on each part has norm at most $(r^{-1/2}+\sqrt\delta)^2$. With $r=2$, the upper bound for either part gives the lower bound for its complement. Keep either part and halve the nominal node count to obtain
+
+$$
+\|B_{j+1}-B_j\|
+\le \tfrac32(2\sqrt{2\delta_j}+2\delta_j)
+=6\sqrt{d/K_j}+6d/K_j.
+$$
+
+[Marcus–Spielman–Srivastava, Corollary 1.5](https://arxiv.org/abs/1306.3969)
+
+Set $K_*=4096d/\varepsilon^2$. If $M<K_*$, use all prefixes. Otherwise split until $K_*\le K_t<2K_*$. Summing the step bounds gives error at most $\varepsilon/16+15\sqrt{d/K_t}+6d/K_t\le\varepsilon/3$ at every step, verifying the intermediate condition $\|B_j-I\|\le1/2$. Finally, set $a=|S_t|/K_t$. The identity $\|v_i\|^2=d$ gives $a=\operatorname{tr}(B_t)/d$, so $|a-1|\le\varepsilon/3$. The actual equal-weight Gram matrix is $B_t/a$, with error
+
+$$
+\left\|B_t/a-I\right\|
+\le\frac{2(\varepsilon/3)}{1-\varepsilon/3}
+\le\varepsilon .
+$$
+
+Consequently $|S_t|\le(1+\varepsilon/3)2K_*$. At each step one can enumerate splits in a fixed order and take the first that meets the matrix bounds. This gives a finite deterministic search.
+
+When words can be chosen directly, use all fair prefixes of exact length $n$ as the initial set. Their Gram error is at most $s_n\sqrt{(d_{2L}-1)d}$, with $s_n=O(e^{-\beta n})$. Under the classical Riemann hypothesis, to choose each complete route by ordinate, use the depth-$n+2$ word support catalogue of height at most $T$. Keep the prefixes for which all three prescribed suffixes have representative ordinates. Choose one missing suffix for every unusable prefix. The resulting extensions have total fair probability one quarter of the excluded prefix mass, and have finite-height probability zero. Hence the excluded fair mass is at most $4\Delta_{n+2,T}$, where $\Delta_{n+2,T}$ is the total variation distance for the complete word law. The uniform measure on the retained prefixes has initial Gram error
+
+$$
+\|B_0-I\|\le s_n\sqrt{(d_{2L}-1)d}+4\Delta_{n+2,T}d.
+$$
+
+The bound $\Delta_{n+2,T}=O((2^{n+2}+1)/\log T)$ shows that choosing $n=\beta^{-1}\log(d/\varepsilon)+O(1)$ and $\log T$ at least a sufficiently large constant times $(d/\varepsilon)^{1+\log 2/\beta}$ makes both terms at most $\varepsilon/32$. The selected prefixes still have exact length $n$. At each frame the three complete words can use separate ordinates from the catalogue and share the same prefix. [Fixed-depth band-limited Gram bound and finite-height word law](#ou-s3-native-random-prefix-calibration)
 
 ### Regularity and Approximate One-Choice Equivalence {#ou-s3-one-choice-regularity}
 
