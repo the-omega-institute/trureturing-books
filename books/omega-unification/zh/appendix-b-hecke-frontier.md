@@ -50,6 +50,12 @@ $$
 
 按 $H$ 的不可约型分解 $X_1=\bigoplus_\sigma V_\sigma\otimes M_\sigma$，Schur 引理给出 $G_1=\bigoplus_\sigma I_{V_\sigma}\otimes B_\sigma$，其中 $B_\sigma>0$。不同型之间的混合项为零，同一型内，只有 $B_\sigma$ 非标量才可能在源端正交的两支之间出现非零混合项。该型重数为一时，这些混合项全为零。整块只有一个型时，$v_1=0$ 正好检验 $B_\sigma$ 是否为标量。若有多个型，其中两个型上的标量不同就能使 $v_1>0$。标签刚性限定每个所选处至多出现一个本原标签，重数仍须另求。[辅助侧标签刚性](lean:D5/S3/Zeros/GRH/New/Trace/LabelRigidity.Data.hasRigidLabels_spaceW)
 
+**归一化 Gram 谱能否下沉到一个指定的好型？** 固定好标签组 $c$，令 $E_c$ 为它的中心投影。每个局部标签的 Green 特征标不可约，故 $E_c$ 在所选等级群上截出一个不可约型的全部副本。等级外元素 $e,p$ 都与 $E_c$ 对易。正交投影 $Q=eE_c$ 在两侧各截取本征系 $\xi$ 和好型 $c$ 的共同窗口。以下把好形式迹公式中的支撑论证用于这个窗口。[Green 不可约性](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/Lib/LocalGL/Shintani/LabelCharacters.lean#L475-L481)
+
+固定 $c$ 的一个本原坐标 $w$。两侧 $\xi$ 块在 $w$ 处各至多出现一个本原标签。用在两侧都未出现的本原标签替换 $c_w$，并使新旧局部投影在可约特征多项式上的系数相同。新标签组 $c'$ 的投影在两侧的 $e$ 块上都为零。对 $h=e$ 或 $h=(epe)^n$（$n\ge1$），$hE_c$ 的迹等于 $h(E_c-E_{c'})$ 的迹，因为 $h=he$。差的非零系数只出现在 $w$ 处有不可约剩余特征多项式的代表上。等级外 Hecke 代表在 $w$ 处平凡，主等级余类又固定该剩余矩阵。首一多项式的不可约约化于是满足原迹比较对整个余类的支撑条件。逐项比较，得到两侧 $hE_c$ 的迹相等。[替换标签及迹比较](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/New/Trace/GoodFormTransfer.lean#L65-L103) · [局部替换](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/New/Trace/BadShare.lean#L67-L82)
+
+取 $h=e$ 给出两侧相同的窗口维数，除以共同的型维数即得相同重数。对 $n\ge1$，$(epe)^nE_c$ 的迹就是 $(Qp|_{\operatorname{im}Q})^n$ 的迹。在非零窗口，除以正的 Gram 迹可消去各自的 Rallis 标量，两侧归一化谱相同。在 $j=m$ 时，这比较 $Y_0$ 上第 $m-1$ 行和 $W_m$ 上用 $\theta^m$ 扭曲的辅助提升。对每个正重数好型分别应用，定端点上出现的 $(\xi,c)$ 在相配行侧以相同重数出现。要计算实际增益，仍须给出这两个对应窗口中某一窗的幂迹或提升读数。
+
 **怎样用有限个 Hecke 读数确认一个本征系？** 回到 $W_j$ 的整个好形式空间，先固定一组好标签 $c$，用中心投影 $E_c$ 选出它的等型空间 $\tau_c\otimes M_c$，并记 $\operatorname{tr}_c(X)=\operatorname{tr}(E_cX)/\dim\tau_c$。给有限个等级外球面算子 $T_x$ 指定本征值 $\alpha_x$。偏差的平方和 $B_F=\sum_x(T_x-\alpha_x I)^*(T_x-\alpha_x I)$ 是半正定算子。一个向量在它的核中，恰好表示它通过了每一项读数检验。因为伴随由共轭处给出，$B_F$ 仍由有限支撑的 Hecke 元素表示。
 
 取实多项式 $R$，使 $R(0)=1$。只须核对两个精确的迹
