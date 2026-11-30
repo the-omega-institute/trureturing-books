@@ -184,6 +184,10 @@ $$
 
 The two finite spectra measure inverse error in total variation for the boundary observation law. The reconstruction and asymptotics are manual derivations. [Derivation and review](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293075249)
 
+**Minimal finite sampling and transport distance.** With total count and reciprocal-square mass known, $2m-2$ distinct positive real scales suffice to identify spectra with at most $m$ distinct positive ordinates each. A difference has at most $2m$ active nodes, while a nonzero numerator with the required roots needs $2m+1$. For $m\ge2$, at any $2m-3$ distinct positive rational squared scales the alternating construction gives two spectra of exactly $m$ nodes each. For $m=1$, a nonempty spectrum has a single $u$ equal to mass divided by count.
+
+For the even and odd grid spectra, the absolute cumulative difference of the count probabilities between $u_k$ and $u_{k+1}$ is $2^{1-n}\binom{n-1}{k}$. For the two $\nu$ measures divided by their mass $3A/2$, the corresponding difference is $\tfrac23\,2^{1-n}[\binom{n-1}{k}+\binom{n-2}{k-1}]$, with negative lower indices giving zero. Both follow from alternating binomial sums, and each sums to one over $k$. In one dimension $W_1$ is the integral of the absolute cumulative difference, so both pairs of probability measures have $W_1=A/n$. The error over all scales decreases as $8^{-n}$ times a power of $n$. Thus on these normalized spectra with growing size, no positive-exponent Hölder bound can hold with a constant independent of size. [Sampling threshold and transport verification](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293207509)
+
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="Zero-Tail Balancing and Preservation of the First-Li Rate (Manual derivation)"}
 The upper tail can be removed exactly, but convergence to zero and a sharp rate require separate checks. Use the notation of [@prop-ch34-nyman-beurling-frozen-facts]. For $N\ge1$ and real coefficients $c=(c_1,\ldots,c_N)$, put
 
