@@ -278,6 +278,24 @@ $$
 
 For $0<\xi^2\le15M_4/M_6$, the inequality $e^u-1\ge u$ gives a forward readout gap $J_t(\xi)-G_t(\xi)\ge G_t(\xi)tM_4\xi^4/48$. With the same known prime-power input $\mu_\beta$, the absolute difference of the output Fourier readings has the additional factor $|\widehat\mu_\beta(\xi)|$, positive near the origin. If the error radius of one complex reading is less than half the resulting separation, the error disks of the two models are disjoint. This test operates directly on the observations.
 
+### Can a critical-line zero be a null of an independently subdivisible clock? {#ou-rh-null-independent-clock}
+
+`ARGUED` Choose an actual nontrivial zero $1/2+i\gamma$ with $\gamma>0$. Verified RH places all nontrivial zeros on this line. Interpreting the zero as complete extinction of a geometric clock at frequency $\gamma$ adds a prediction that independent composition can test. Let $\phi(\xi)=\mathbb E e^{i\xi X}$ be the characteristic function of the full route's real displacement, of variance $V<\infty$. Suppose the route admits a subdivision into $n$ independent, identically distributed, finite-variance increments for every positive integer $n$. Then at every real frequency,
+
+$$
+|\phi(\xi)|\ge \exp(-V\xi^2/2).
+$$
+
+Each increment has variance $V/n$. Centering an increment changes only the phase of its characteristic function. From $\cos u\ge1-u^2/2$, the modulus of the increment's characteristic function is at least $1-V\xi^2/(2n)$. Take the $n$th power for sufficiently large $n$ that this lower bound is positive, then let $n$ tend to infinity. A Gaussian clock attains equality at every frequency. For a measured amplitude upper bound $0<\eta<1$, the model requires $V\ge2\log(1/\eta)/\gamma^2$. Complete extinction excludes arbitrary independent subdivision at finite variance.
+
+`ARGUED` If only a specified subdivision into $n$ increments is required, complete extinction has a sharper cost. When $\phi(\gamma)=0$, the characteristic function of each increment also vanishes at that frequency. For every real $u$, $\cos u\ge\pi/4-u^2/\pi$. The difference is even. It decreases on $[0,\pi/2]$ by $\sin u\ge2u/\pi$ and increases on $[\pi/2,\infty)$, with minimum zero. Apply this inequality to each centered increment and take expectations to get
+
+$$
+n\le\frac{4V\gamma^2}{\pi^2}.
+$$
+
+Independent increments taking $\pm\pi/(2\gamma)$ with equal probabilities attain equality. Calibrating a frequency with an RH zero and requiring a detector null at that frequency thus have different experimental consequences.
+
 ## 3.4.1.1.9.6 Signed zero readings under frame rotation {#readout-calibration-ou-right-spectral-orientations}
 
 `MODEL` A controlled change in the orientation distribution recovers signed arithmetic information that a uniform right-corner scan erases. Use the reference connection and its real loop integral $J$ for the ordered right-angle comparison, retaining a rotation label $U=J/L$. Under uniform orientations $U$ is uniform on $[-1,1]$. Draw the complete RH Poisson ordinate independently of the frame and put $z=\lambda L>0$. With a tunable calibration $\lambda$ record the complex mean of $e^{izU\Gamma}$. In a second scan reweight the frame by $1+\eta U$ for fixed $0<|\eta|\leq1$, which is nonnegative and has uniform-frame mean one. Denote the uniform and tilted means by $G_0(z)$ and $G_\eta(z)$. Writing $F(t)=\mathbb E e^{it\Gamma}$ gives
