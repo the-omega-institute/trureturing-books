@@ -128,6 +128,24 @@ $$
 
 Each reference requires the mean of just one product taking values in $[-1,1]$. The two jump clocks above give identical outcome probabilities for any single signed score or binary direction measurement, since these depend on the spinor coordinates through polynomials of degree at most one or two respectively. Thus two readings of a shared endpoint are necessary and sufficient for recovering arbitrary native endpoint laws in this enlarged readout model.
 
+`ARGUED` The preceding experiment recovers sampling information from spinor endpoints. If the instrument can also record a label derived from the random gate, how many bits suffice to distinguish two measurement routes of equal duration? Compare one unread Lüders weak measurement along $i$ with two in succession along $i,j$. Each measurement retains a fraction $0\le\lambda\le1$ of the transverse Bloch components. Both routes then use the same sampling rule, choosing uniformly among the eight native right rotors $q_s=(1+s_1 i+s_2 j+s_3 k)/2$ and applying $R_s:w\mapsto q_s w\bar q_s$ to the spin. The left trigram is also sampled independently and uniformly. The classical label is a fixed function of the gate identifier, independent of the spin input. With at most $b$ retained bits, the maximum unhalved diamond distance between the joint output channels is
+
+$$
+D_0=0,\qquad D_1=\frac{1-\lambda}{\sqrt2},\qquad D_2=1-\lambda.
+$$
+
+Before the random gate, the first route minus the second annihilates the identity and has Bloch matrix $(1-\lambda)M$, where $M=\operatorname{diag}(1,0,\lambda)$. The eight rotations form two groups that cycle the three coordinate axes in opposite directions. Within each group, the four sign patterns come from composing the same cycle with the four orientation-preserving coordinate sign changes, so each group has mean zero. For $w=(x,0,z)$ the off-diagonal products also cancel within each group. The two group averages have diagonals $(z^2,x^2,0)$ and $(0,z^2,x^2)$, giving
+
+$$
+\mathbb E_s[(R_sw)(R_sw)^{\mathsf T}]=\tfrac12\operatorname{diag}(z^2,x^2+z^2,x^2).
+$$
+
+With zero bits the average difference vanishes. Write a one-bit label as $f\in\{-1,1\}$, allowing it to depend on both trigrams. Since the unlabelled average vanishes, the two classical output blocks have Bloch matrices $\pm(1-\lambda)A/2$, where $A=\mathbb E[f R_s M]$ and the expectation is over both trigrams. For any unit input direction $v$ and unit analyzer $n$, apply Cauchy–Schwarz and the displayed identity with $w=Mv$ to obtain $|n\cdot Av|\le\lVert w\rVert/\sqrt2\le1/\sqrt2$.
+
+This matrix bound also controls discrimination with an ancillary system. A real Bloch matrix of rank at most two can be brought to $\operatorname{diag}(a,c,0)$ by input and output rotations, with $a\ge|c|$. For a difference map that annihilates the identity, this diagonal map is a signed sum of the identity and the three Pauli conjugations with respective coefficients $(a+c,a-c,-a+c,-a-c)/4$. Their absolute values sum to $a$, and a pure state along the first axis attains $a$. Thus the diamond norm equals the largest singular value. The trace norms of the two classical output blocks add, yielding the one-bit upper bound $(1-\lambda)/\sqrt2$. The same argument gives the pre-gate difference norm $1-\lambda$. Drawing the gate and attaching its label is shared channel postprocessing, so this bounds every label budget.
+
+For input polarized along $i$, the direction $R_s i$ takes the values $\pm j,\pm k$ with equal probabilities. One bit records the sign of its projection on $(j+k)/\sqrt2$. Measuring along that axis and correcting the outcome by the recorded sign gives a polarization difference of $(1-\lambda)/\sqrt2$. Two bits record the signed direction itself, and measuring along it gives $1-\lambda$. With equal priors, the optimal single-trial success probability is therefore $1/2+D_b/4$. [Hand derivation for random right gates and classical labels](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7289078969)
+
 ## 3.4.1.1.10.2 Which native or rational inputs identify a random bilateral gate? {#spinor-ou-bilateral-gate-shared-inputs}
 
 `ARGUED` To test the bilateral action of §38.18, draw a gate $g:z\mapsto Lz\bar R$ and reuse it on two known inputs. Write $H$ for the $24$ Hurwitz units. The group $\mathcal G=(H\times H)/\{\pm(1,1)\}$ has $288$ distinct actions. Read signed endpoints. Simultaneously reversing $L,R$ gives the same action. In each record use an input pair $(1,a)$ with $a=i,j,k$ and redraw the gate between records. Write $C_a:z\mapsto az\bar a$. An action fixing $1$ must be a conjugation. Fixing $a$ as well forces the conjugating factor into $\{\pm1,\pm a\}$. Thus a specified output pair in the orbit has precisely two possible gates. If $p(g)$ is a gate mass, the probability of observing the output pair predicted by $g$ is $S_a(g)=p(g)+p(gC_a)$.
