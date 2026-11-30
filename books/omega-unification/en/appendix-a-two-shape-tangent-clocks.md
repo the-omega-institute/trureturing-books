@@ -58,6 +58,20 @@ Identify all nodes to a single point. Each gap becomes a circle with its endpoin
 
 If the absolute residual of each comparison is at most $\eta$, the sharp bound still has a geometric description. Give each circular arc cost $L$ times its length and join each compared pair of nodes by a bidirectional edge of cost $\eta$. Write $d$ for shortest-path distance with these costs. Every admissible reading satisfies $|h(u)-h(v)|\le d(u,v)$. Conversely, choose an endpoint $u_*$ of a diameter. The function $h(v)=C+d(u_*,v)$ satisfies every rate and comparison constraint and is positive for $C>0$. Hence half the diameter in this distance is the worst error from the best constant. This conclusion requires an independent calibration of $L$.
 
+## Fitting the logarithmic clock on a finite band {#ou-clock-free-finite-calibration}
+
+`ARGUED` For spherical right triangles, use $x=-\log\cos a$ so that the direct coordinate is the sum of the two leg coordinates. Suppose the nonnegative reading $f$ on $[0,L]$ has $f(0)=0$ and every pair with $x+y\le L$ obeys the composition defect bound $|f(x+y)-f(x)-f(y)|\le\varepsilon$. When the scale $K\ge0$ can be fitted from the whole band, its best uniform fitting error is
+
+$$
+E_*=\sup_{0<x,y\le L}\frac{|yf(x)-xf(y)|}{x+y}\le\varepsilon.
+$$
+
+The error budget $E$ permits a slope in $[(f(x)-E)/x,(f(x)+E)/x]$ at each $x>0$. All these intervals meet exactly when each lower endpoint is at most every upper endpoint. This gives the displayed formula, with a nonnegative slope because all the upper endpoints are nonnegative.
+
+For any two coordinates $0<x\le y\le L$, let $g$ be their greatest common scale if $y/x$ is rational, and set $g=0$ otherwise. The sharp two-reading bound is $|yf(x)-xf(y)|\le\varepsilon(x+y-2g)$. Write $y=qx+r$. Repeated addition costs at most $q\varepsilon$ for $r>0$, and $(q-1)\varepsilon$ for $r=0$. Replacing the pair by $(r,x)$ gives a weighted cost of $qx\varepsilon=(y-r)\varepsilon$ at each step, with one extra $x\varepsilon$ saved in the terminal step. These costs telescope. In the irrational case the residual tends to zero since the remainders shrink and $0\le f\le f(L)+\varepsilon$.
+
+For $x=mg$, $y=ng$ with coprime $m<n$, take $\alpha g=j/n$ with $mj\equiv-1\bmod n$. The clock $f(z)=\varepsilon(1+2\lfloor\alpha z\rfloor)$ for $z>0$ has the required defect and attains the pair bound. For an irrational ratio, choose $\alpha y$ integral and the fractional part of $\alpha x$ arbitrarily close to one. The resulting pair error approaches its bound. The free-fit constant $\varepsilon$ is also sharp for continuous nondecreasing readings. For $f(z)=\varepsilon\min(z/\delta,1)$ with $0<\delta<L$, the best uniform error is $\varepsilon(L-\delta)/(L+\delta)$, using the readings at $\delta$ and $L$. [Proof and attaining clocks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290914353)
+
 ## Classifying signed readings {#ou-clock-signed-shapes}
 
 `ARGUED` A directed projection such as $F(x,y)=x$ is exactly additive for both right triangles and their mirror orientations. Fix any $R>0$ and let $F$ be real and continuous on the punctured disk $0<r<R$. Impose the composition tests for the isosceles triangle and both mirrored $2:1$ triangles in every orientation and at every scale for which all three displacements lie in the disk. The possible readings are exactly

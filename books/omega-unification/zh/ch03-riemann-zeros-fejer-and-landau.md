@@ -351,14 +351,14 @@ $$
 
 [§2.3](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3) 已由原弧的代数相位推出本书任一非零整数模态都满足 $\Lambda(e^{|\lambda|})=0$。
 
-保留每枚零点的实部权重，取固定 $X=e^\lambda>1$ 且 $\Lambda(X)=0$。以下手工推导（`ARGUED`）刻画端点渐近式沿全部实数高度成立的条件。
+保留每枚零点的实部权重，取固定 $X=e^\lambda>1$ 且 $\Lambda(X)=0$。记 $A(T)=\sum_{0<\gamma\le T}X^{\rho-1/2}$、$D(T)=\log(T/(2\pi))/(2\pi)$，并将原相位旋回截止点，写成 $U(T)+iV(T)=e^{-i\lambda T}A(T)+iD(T)/\lambda$。以下手工推导（`ARGUED`）表明，沿全部实数高度，只读旋回后余项的虚部就足以检验原判据。
 
 $$
-\sum_{0<\gamma\le T}X^{\rho-1/2}
-=\frac{e^{i\lambda T}}{2\pi i\lambda}\log\frac{T}{2\pi}+o_X(\log T)
-\quad\Longleftrightarrow\quad
-\text{Lindelöf 猜想成立}.
+\text{Lindelöf 猜想成立}\quad\Longleftrightarrow\quad U(T)+iV(T)=o_X(\log T)\quad\Longleftrightarrow\quad V(T)=o_X(\log T).
 $$
+
+截止扫过高度 $\gamma$ 时，旋回后的跳量是正实数 $\sum_{\rho:\operatorname{Im}\rho=\gamma}X^{\operatorname{Re}\rho-1/2}$。因此 $V$ 连续，且 $V'=-\lambda U+D'/\lambda$ 几乎处处成立。另一方面，$U$ 只有向上的跳跃，两次跳跃之间满足 $U'=\lambda V-D$。
+令 $M=\sup_{[T-1,T+1]}|V|$、$K=\sup_{[T-1,T+1]}|D|+\lambda M$。若 $U(T)$ 为正，用其右侧长度 $h$ 的积分估计，若为负，则用左侧同样长度的积分。由于每单位高度最多下降 $K$，且该积分由两端的 $V$ 之差及 $D$ 的变化给出，便有 $|U(T)|\le 2M/(\lambda h)+Kh/2+O_\lambda(T^{-1})$，其中 $0<h\le1$。若 $V=o_X(\log T)$，先固定 $h$ 令 $T$ 增长，再令 $h$ 趋零，即得 $U=o_X(\log T)$。复余项与 Lindelöf 猜想的对应如下。
 
 这里按解析重数计且纳入上端点。令 $\delta_\rho=\operatorname{Re}\rho-1/2$。Backlund 的局部零点计数判据等价于 $\sum_{|\gamma-T|\le1}\delta_\rho^2=o(\log T)$。临界线反射把两侧配对，且半径为 $1$ 的高度窗共有 $O(\log T)$ 枚零点，因此可以先固定距临界线的阈值，再让阈值趋零。Lindelöf 猜想还给出计数公式的辐角余项 $S(T)=o(\log T)$。[Titchmarsh，第二版，定理 13.5 与 13.6(A)](https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf)
 

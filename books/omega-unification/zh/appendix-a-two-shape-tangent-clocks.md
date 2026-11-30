@@ -58,6 +58,20 @@ $$
 
 若每次残差的绝对值至多为 $\eta$，同样可给出可达到的误差界。保留角圆上每段弧的代价 $L$ 乘以弧长，另将每对受比较节点用代价 $\eta$ 的双向边相连。记由最短路径给出的距离为 $d$。每个容许读数都满足 $|h(u)-h(v)|\le d(u,v)$。反过来，从直径一端 $u_*$ 出发的函数 $h(v)=C+d(u_*,v)$ 满足全部速率与比较约束，取 $C>0$ 即为正。因此最坏的最佳常数误差为此距离直径的一半。这个结论需要独立测得的 $L$。
 
+## 在有限范围内拟合对数钟 {#ou-clock-free-finite-calibration}
+
+`ARGUED` 对球面直角三角形，取坐标 $x=-\log\cos a$，直达路线的坐标就是两条腿的坐标和。设 $[0,L]$ 上的非负读数 $f$ 满足 $f(0)=0$，并且所有 $x+y\le L$ 的腿对都满足拼接误差界 $|f(x+y)-f(x)-f(y)|\le\varepsilon$。若斜率 $K\ge0$ 可用全范围拟合，则最小的一致误差为
+
+$$
+E_*=\sup_{0<x,y\le L}\frac{|yf(x)-xf(y)|}{x+y}\le\varepsilon.
+$$
+
+容许误差 $E$ 时，每个 $x>0$ 都将斜率限制在 $[(f(x)-E)/x,(f(x)+E)/x]$ 内。这些区间有公共点，当且仅当每个下端点都至多等于每个上端点，由此得上述公式。各上端点非负，所以可取非负的公共斜率。
+
+对 $0<x\le y\le L$，若 $y/x$ 为有理数，记共同尺度的最大值为 $g$，否则取 $g=0$。两读数的锐界为 $|yf(x)-xf(y)|\le\varepsilon(x+y-2g)$。写 $y=qx+r$。若 $r>0$，重复加法的误差至多为 $q\varepsilon$，若 $r=0$，则至多为 $(q-1)\varepsilon$。把坐标对换成 $(r,x)$ 时，每步的加权代价是 $qx\varepsilon=(y-r)\varepsilon$，最后一步再省去 $x\varepsilon$。这些代价逐项消去。比值无理时，余数趋于零，而 $0\le f\le f(L)+\varepsilon$，所以残项趋于零。
+
+当 $x=mg$、$y=ng$ 且 $m<n$ 互素时，取 $\alpha g=j/n$ 并使 $mj\equiv-1\bmod n$。在 $z>0$ 上令 $f(z)=\varepsilon(1+2\lfloor\alpha z\rfloor)$，此钟满足拼接误差界并在这两个读数上取等。比值无理时，可使 $\alpha y$ 为整数且 $\alpha x$ 的小数部分任意接近一，两读数误差遂逼近锐界。即使要求读数连续非降，自由拟合的一致误差常数 $\varepsilon$ 也是锐的。取 $0<\delta<L$ 及 $f(z)=\varepsilon\min(z/\delta,1)$，用 $\delta$ 与 $L$ 两处的读数即得最佳一致误差 $\varepsilon(L-\delta)/(L+\delta)$。 [证明及取等的时钟](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290914353)
+
 ## 允许带符号读数时的完整分类 {#ou-clock-signed-shapes}
 
 `ARGUED` 用带方向的投影作读数时，$F(x,y)=x$ 在两种直角构型及其镜像上都精确可加。给定任意 $R>0$，设实值 $F$ 在 $0<r<R$ 的穿孔圆盘上连续。每个方位、每个使三个位移均在盘内的尺度上，要求等腰直角与两种镜像的 $2:1$ 直角都满足上述拼接关系。则全部可能的读数为

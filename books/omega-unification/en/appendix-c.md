@@ -32,6 +32,26 @@ Expanding $\Re(\zeta'/\zeta)$ gives, for each integer $n\ge2$, the two terms $J_
 
 Retain the nearest prime power $q$ in $[x/2,2x]$. The $j$th closest remaining prime power lies at least $j/2$ from $x$. Here $|\log(x/n)|\ge|x-n|/(2x)$ and $(x/n)^\sigma\le4$, for a total of at most $32x\log(2x)(1+\log(2x+1))$. Since $|(x/q)^\sigma-1|\le8|\log(x/q)|$, replacing the retained coefficient by $-\Lambda(q)/(2\pi)$ adds at most $16\log(2x)$ to the error. Combining the estimates with $x^\sigma\le ex$ gives the sharp-cutoff bound. The uniform formula with a big-O remainder appears in (1.6) of the cited paper. The numerical constant above comes from the estimates in this section. [Ford, Soundararajan and Zaharescu, p. 4, (1.6)](https://arxiv.org/pdf/0805.2745#page=4)
 
+<a id="ou-overlapping-prime-power-windows"></a>
+
+**Error in two readings with overlapping frequency windows (manual derivation).** The two settings in [local prime-power recovery](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery) use half-width $B=\log(9/8)$. Let $p_m(v)$ be the density of the mean of $m$ independent uniform variables on $[-1,1]$, for $m=4,6$. In the angular-frequency convention $\widehat h(u)=\int h(t)e^{-iut}\,dt$, convolution and Fourier inversion give
+$F_m(v)=p_m(v)/p_m(0)$ and $K_m(t)=B\operatorname{sinc}^m(Bt/m)/(2\pi p_m(0))$, where $\operatorname{sinc}(x)=\sin(x)/x$ with value one at zero. The integral of $K_m$ is one and its transform is $F_m(u/B)$. For $c=c_L=\log8+B/4$ or $c=c_R=\log9-B/4$, use the even test $h_c=2K_m\cos(ct)$. Its transform is $F_m((u-c)/B)$ at positive frequencies, with even extension to negative frequencies. The positive windows have union $[\log8-3B/4,\log9+3B/4]$. The inequalities $8^7>7^4\,9^3$ and $10^4\,8^3>9^7$ place its endpoints between $\log7$ and $\log8$, and between $\log9$ and $\log10$, respectively.
+
+Under [classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), sum over the ordinates of both signs with multiplicity. Put $A(h)=h(i/2)+h(-i/2)+(2\pi)^{-1}\int_{\mathbb R}h(t)[\Re(\Gamma'/\Gamma)(1/4+it/2)-\log\pi]\,dt$. The explicit formula gives the two readings $Y_c=\pi[A(h_c)-\sum_\gamma h_c(\gamma)]$ as $\sum_{n\ge2}\Lambda(n)n^{-1/2}F_m((\log n-c)/B)$. The tests are entire and decay as $O((1+|\Re t|)^{-m})$ on every fixed horizontal strip. [Guinand–Weil explicit formula, Proposition 5](https://doi.org/10.1007/s00209-021-02820-9)
+
+Apply inclusion and exclusion to the simplex $\sum_jx_j\le m(1+v)/2$ in the cube $[0,1]^m$ and differentiate to get
+$p_m(v)=\frac{m}{2(m-1)!}\sum_{k=0}^m(-1)^k\binom mk[m(1+v)/2-k]_+^{m-1}$. Thus $p_4(0)=4/3$ and $p_6(0)=33/20$. Write $a=F_m(1/4)$ and $b=F_m(3/4)$. The fourth and sixth powers give $(a,b)=(23/32,1/32)$ and $(6719/11264,81/22528)$, respectively. The labelled readout matrix has rows $(a,b)$ and $(b,a)$. Its forward and inverse norms in the maximum norm are $a+b$ and $G_m=1/(a-b)$. Opposite errors in the two readings attain the inverse bound.
+
+Take an integer $H\ge2$. Cover the two-sided shell $2^jH<|\gamma|\le2^{j+1}H$ by $2\cdot2^jH$ unit intervals. Use the count $50\log(3+|u|)$ from this section and $\pi|h_c(t)|\le B(m/B)^m/[p_m(0)|t|^m]$. Sum using $\log(3+2^{j+1}H)\le\log(3+2H)+j\log 2$. Omitting $|\gamma|>H$ changes each reading by at most
+
+$$
+D_m(H)=\frac{100m^m}{p_m(0)(BH)^{m-1}}
+\left[\frac{\log(3+2H)}{1-r}+\frac{r\log2}{(1-r)^2}\right],
+\qquad r=2^{1-m}.
+$$
+
+An additional absolute error of at most $\eta$ in each reading scaled by $\pi$ gives a weight error of at most $G_m[\eta+D_m(H)]$ in the maximum norm. When $G_4D_4>G_6D_6$, the two guarantees cross at $\eta_*=(G_4D_4-G_6D_6)/(G_6-G_4)$. The sixth power gives the tighter guarantee below $\eta_*$, and the fourth power above it. At $H=4096$, $D_4\approx0.001780319$, $D_6\approx0.000001009$, and $0.01115<\eta_*<0.01116$. The crossover compares these two upper bounds.
+
 **Box and tent weights on one height band (manual derivation).** In a fixed Hopf frame, compare the quarter great circle from the pole $e_3$ to the equatorial point $e_1$ with the path that continues through a perpendicular quarter turn to $e_2$. The projection weights onto the polar axis and its orthogonal complement are $(0,1)$ at both endpoints. If the instrument independently calibrates equatorial azimuth $\phi$ to nominal detuning $z_0=2\pi+4\phi$, the two routes correspond to $2\pi$ and $4\pi$, respectively. [Frozen declaration in Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 Take $H=2^{60}$ and $c=3H/2$. On $(H,2H]$ use the box weight $w_B(t)=1$ or the tent weight $w_T(t)=2-4|t-c|/H$, with zero weight outside the band. Both integrate to $H$ over height. For actual detuning $z$, set $x=\exp(\log 2+z/H)$. Coherently sum the weighted positive zeros with multiplicity and read $R_w(z)=-2\pi\,\Re(e^{-izc/H}\sum_{\gamma>0}m_\gamma w(\gamma)x^{1/2+i\gamma})/(H\log 2)$. The center phase reference for this signed reading tracks the actual detuning.
