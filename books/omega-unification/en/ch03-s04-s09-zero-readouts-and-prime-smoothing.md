@@ -744,6 +744,20 @@ $$
 
 For four conditionally independent signed binary readings $Y_1,\ldots,Y_4$ of a shared endpoint, the conditional mean of the product of the first $k$ outcomes is $x^k$. Substitute these products in the expanded polynomial and average over independently prepared records to estimate the point mass $\Pr(q=e)$ without bias. If two clocks differ by at most $\eta$ in each product mean at every reference, each point mass differs by at most $5\eta/3$ and their total variation distance is at most $20\eta$. This propagates errors deterministically. Finite samples also require statistical error bounds on the product means. The preceding pair of native jump clocks shows that reconstructing every signed endpoint law requires four readings of a shared endpoint in the worst case.
 
+`ARGUED` If binary Hopf direction measurements are available as well, the required depth on one endpoint drops to two. Fix a signed reference $e$ and retain $x=\langle q,e\rangle$. Choose a body axis $u$ uniformly from $i,j,k$. Analyze $q u\bar q$ along the reference output $e u\bar e$ with a binary reading $Y$ whose conditional mean is the dot product of the two directions. [Three native settings](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-four-native-hopf-gain) implement these body axes using input axis $i$, the empty instruction and $30030,462$, with the known left rotation undone. Averaging over the chosen axis gives one third of the trace of the relative rotation,
+
+$$
+\mathbb E(Y\mid q)=(4x^2-1)/3.
+$$
+
+Thus $V=(1+3Y)/4$ estimates $x^2$ without bias. Use the direction reading $Y$ first. For the second reading flip an independent fair coin. Either repeat the direction reading of the same endpoint with a fresh random axis and set $W=V'$, or take a signed AXIOM-Ω reading of that endpoint and let $W=\pm1$ have conditional mean $x$. The measurements are independent given the endpoint and the settings. Hence
+
+$$
+\mathbb E(YW\mid q)=\frac{(4x^2-1)(x^2+x)}6={\bf1}_{q=e}.
+$$
+
+Each reference requires the mean of just one product taking values in $[-1,1]$. The two jump clocks above give identical outcome probabilities for any single signed score or binary direction measurement, since these depend on the spinor coordinates through polynomials of degree at most one or two respectively. Thus two readings of a shared endpoint are necessary and sufficient for recovering arbitrary native endpoint laws in this enlarged readout model.
+
 `ARGUED` On small arcs the required instrument precision can be compared directly for scores and directions. Fix a known reference $P$ and use measurements to choose between candidate endpoints $P,Q$. Suppose their inner product is nonnegative and their signed chord difference is $d\in(0,\sqrt2]$. An AXIOM-Ω score against the reference alone predicts $1$ and $1-d^2/4$. With arbitrary additive scalar errors, the two intervals of radius $\epsilon$ are disjoint exactly when $\epsilon<d^2/8$.
 
 For the four Hopf vector settings above, allow each measured vector to lie in a three-dimensional Euclidean error ball. At least one setting separates the predicted vectors by $2d\sqrt{1-d^2/4}/\sqrt3$ or more, since $\sin\theta=d\sqrt{1-d^2/4}$. A per-setting error radius below $d\sqrt{1-d^2/4}/\sqrt3$ therefore distinguishes the candidates for every choice of axes. The attaining axes for the four settings make the worst-case threshold exact. Once all corresponding error balls meet, the midpoints of the predicted vector pairs give a record compatible with both candidates. To resolve an endpoint difference $d\asymp h^q$, the admissible error of a score alone scales as $h^{2q}$, while the four vector error radii on a known hemisphere scale as $h^q$.
