@@ -257,9 +257,9 @@ $$
 
 在高度带 $[H,KH]$ 内，$K>1$，优化制备尺度后的单轴间距至少是完整报告最佳间距的 $2\sqrt K/(K+1)$。在完整报告最佳尺度上，沿弦方向角区间的中线读出即可保证这一比例。这个界在有限高度字典中是锐的。取 $K=2$、高度 $1,1+e,2-2e,2$ 和阈值 $\Delta=e$，完整报告的最佳间距为 $(2\sqrt2/3)e+O(e^2)$，单轴最佳间距为 $(8/9)e+O(e^2)$。对一般 $K$，把短高度对密集分布在带内，确保两端投影异号时带内某处的报告差很小。 [等值判据](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286488954) · [四高度算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286554760) · [任意高度比的锐界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286767544)
 
-`ARGUED` **共同右相位未知时的四次高度读数。** 固定 $p=(\lambda/2)^2$，取两个正高度 $x<y$，使 $xy=p$。比较实际零点时，显式采用经典黎曼猜想 $H_{\mathrm{RH}}$，以使用上面的临界线坐标 $W$。代入 $y=p/x$ 得 $W(x)=(-k,j)$、$W(y)=(k,j)$，其中 $k,j>0$ 且 $k^2+j^2=1$。分别用地址 $1,30,1001,30030$ 曝光一次，四次沿用同一个未知右相位。每项报告的绝对误差至多为 $\epsilon$。对所有允许的相位，两个高度可确定区分当且仅当 $0\le\epsilon<kj/\sqrt2$。
+`ARGUED` **未知共同右相位下的四次高度读数。** 校准已知符号后，地址 $1,30,1001,30030$ 的读数形成矩阵 $uW(h)^{\mathsf T}$，其中 $u$ 是共享的单位相位向量。比较实际零点时采用经典 RH，即 $H_{\mathrm{RH}}$。对两个正高度，设 $D=W(y)-W(x)$、$S=W(y)+W(x)$。取遍候选相位，最小盒距离为 $\min\{\|D\|_\infty,\|S\|_\infty,\|D\|_2\|S\|_2/2\}/\sqrt2$。两倍误差上界达到此距离时，两份闭误差盒可共享中点。互反高度 $xy=(\lambda/2)^2$ 的向量是 $(-k,j)$ 和 $(k,j)$，其中 $k,j>0$，故确定区分的条件为 $\epsilon<kj/\sqrt2$。 [四曝光阈值的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288512255)
 
-消去各地址已知的符号并重排四项读数后，清洁记录的两列是相位单位向量分别乘以 $W$ 的两个坐标。比较两个候选高度时，各自拟合的相位单位向量 $u,v\in\mathbb R^2$ 可以不同，因此差矩阵的两列为 $-k(u+v)$ 和 $j(u-v)$。置 $c=\|u+v\|/2$、$s=\|u-v\|/2$，则 $c^2+s^2=1$。每列的最大绝对坐标至少为该列欧氏长度的 $1/\sqrt2$，所以四项中的最大绝对差至少为 $\sqrt2\max(kc,js)\ge\sqrt2 kj$。最后一步成立是因为 $c\ge j$ 或 $s\ge k$。取正交的对角单位向量 $e=(1,1)/\sqrt2$、$f=(1,-1)/\sqrt2$，并令 $u=je+kf$、$v=je-kf$，两列便同时达到下界。两份记录的闭误差盒相交当且仅当它们的最大坐标差至多为 $2\epsilon$，所以阈值处已可共报中点。[四次固定曝光的阈值推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288512255)
+在 $[H,2H]$ 中，若要求分开相距至少 $Hd$ 的高度，$0<d\le1$，最佳尺度为 $(\lambda/2)^2=H^2(4-2d)$。顶端高度对决定最小盒距离。当每项报告误差至多为 $\epsilon\le2/9$，令 $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$，精确最坏高度误差为 $2Ht_\epsilon/(1+t_\epsilon)$。当 $\epsilon\ge2/9$ 时，误差为 $H/2$。 [相位几何与最佳高度估计](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height)
 
 ## 3.4.1.1.9.2 缩短弧时，零点相位比较还剩多少分辨率？ {#readout-ou-native-frame-phase-gram}
 
