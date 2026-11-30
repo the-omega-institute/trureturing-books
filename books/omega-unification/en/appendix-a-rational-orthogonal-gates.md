@@ -312,6 +312,16 @@ Both chords vanish in the stationary implementation above. If the viewing axis c
 
 The chords are $2|v\times n|,2|w\times n|$. Here $v\cdot w=k-hg=k(1-h^2)>0$ and the squared cross product is $(1-h^2)(1-k^2)$. Projecting the axis into the plane of $v,w$ and normalizing increases the absolute axial projections, so it suffices to consider unoriented lines in that plane. The two vectors enclose an acute angle. For an axis to approach both lines within a given chord error, the two allowed angular widths must together cover the shorter intervening angle. At the minimum error the two widths just meet, at $n=(v+w)/|v+w|$, where the two cross products have equal length. For the integer example the squared minimum is $33782/147747$. For equal real leg angles $a$ and $s=\cos a$ the minimum is $2\sqrt{(1-s^2)/(2+2s+s^2)}\sim2a/\sqrt5$. This gives the angular resolution scale for distinguishing the moving and stationary paths with a common viewing axis.
 
+`MODEL` For the integer right-turn preparation, can a zero-spectrum detector register motion without knowing the direction of the Hopf axis? Fix one common axis before each record, choose the junction or endpoint with equal probability, and obtain its projected chord $d$. The choice is independent of the axis and spectral draw. Assume an ideal detector with conditional click probability $[1-\cos(b\Gamma d)]/2$ for a signed ordinate $\Gamma$, with calibrated gain $b=0.22226$. Either vertex of the stationary implementation gives $d=0$. On the reference route the preceding bound puts at least one vertex in the range
+
+$$
+\sqrt{33782/147747}\ \le d\le 2\sqrt{1-(900/1387)^2}.
+$$
+
+The upper bound follows from $2|w|$ since the terminal displacement has the larger imaginary norm of the two.
+
+`CERT` Under classical RH and the same centered Poisson preparation of width $1/2$, the first zero pair has mass exceeding $0.216$. Enclose its positive ordinate in $14.134725142\pm0.000000003$. Throughout the chord interval, $1-\cos(b|\Gamma|d)>0.93$. The phase interval contains $\pi$ and lies in $(0,2\pi)$, so only its two endpoints need to be checked. The remaining zeros and the other vertex all contribute nonnegative click probabilities. Hence the reference click probability per record is at least $0.216\times0.93/4>0.05$, uniformly in the fixed axis. Over $90$ independent records the reference probability of missing every click is below $0.01$. The ideal stationary route always gives zero clicks. The gain, phase coupling to a measured chord, and zero detector background are observation assumptions.
+
 `MODEL` If the signed endpoints agree exactly in both calibrations, can the zero-spectrum clock distinguish their elapsed times? Return to the experiment with $17$ reachable reference states. Prepare $q=(3-i-j-k)/\sqrt{12}$, use the unit lift $u=(4-j+k)/\sqrt{18}$ for the negative component's left frame, and retain the reference right frame. In each block choose one of the following four-step programs with equal probabilities: $(30030,30030,30030,30030)$, $(195,154,30030,30030)$, or $(195,1,30030,154)$. Every block returns to $q$ in both calibrations with positive overlap at every step. Its implemented time is zero. In the reference calibration the three times in units of $K$ are $0,A,A+B$, where
 
 $$
