@@ -94,6 +94,40 @@ $$
 
 The unwrapped phase half-difference lies in $[0,\pi)$, where its sine peaks at $\pi/2$. Thus the minimum comes from one of the two endpoint values of the half-difference. With a joint Euclidean error bound $e$, two inputs can give the same report exactly when their chord distance is at most $2e$. The midpoint of the smallest interval containing all inputs compatible with a report attains exact worst-case error $\frac12\max\{\ell\in[0,2m]:D(\ell)\le2e\}$. For $a\ge4/5$ the unwrapped phase half-difference is at most $\pi/2$, so the first term suffices in $D$. The worst-case error is at most $m=a/2$ and reaches that bound once $e\ge\sin\beta(m)$. Since $\beta(m)=2\pi/(5a)$, the error saturates at this bound for any fixed positive noise bound $e$ at sufficiently large heights.
 
+**Recovering offset and height with a second calibration.** `MODEL` The height is now unknown. Suppose the observer can make two reproducible preparations from the same complex proxy $z=1/2+u+ih$, using Cayley radii $|(z-1)/z|$ and $|(z-\tau-1)/(z-\tau)|$ for a registered real shift $\tau\ne0$. Within each setting the two paths still start from a common spinor.
+
+`ARGUED` Unwrap the first contrast pair as $X=-\exp(i\pi x)$ and the second in the same way to obtain
+
+$$
+x=\frac{u}{A+u^2},\qquad y=\frac{u-\tau}{A+(u-\tau)^2}, \qquad A=h^2+\frac14.
+$$
+
+Since $h>0$, both phase offsets lie strictly between $-\pi$ and $\pi$. With $T=A+u^2$, the identities $xT=u$ and $y(T-2\tau u+\tau^2)=u-\tau$ give
+
+$$
+D=y-x-2\tau xy,\qquad DT=-\tau(1+\tau y).
+$$
+
+If $D\ne0$, recover $T=-\tau(1+\tau y)/D$, then $u=xT$ and $h=\sqrt{T-u^2-1/4}$. If $D=0$, the report is $(1/\tau,-1/\tau)$ and its full fibre is $h^2=\tau u-u^2-1/4>0$. Recovery is globally unique exactly when $0<|\tau|\le1$. If $|\tau|>1$, the exceptional fibre contains an interval of distinct inputs near $u=\tau/2$. An instrument that chooses each operation using only the unshifted radius and its earlier readings starts from the same value $R=1$ at every height on $u=0$, so the whole observation sequence has the same law. The shifted reading $y=-\tau/(h^2+1/4+\tau^2)$ is strictly monotone in height on that line. Preparing it requires applying the known shift to the same proxy before passing its radius to the arc comparison.
+
+If the prior range is $|u|\le H$ and $H\le h\le2H$ for $H\ge1$, take $\tau=H$. Write $(v,k)$ for a second input, $B=k^2+1/4$, and $(x',y')$ for its readings. Set
+
+$$
+p_0=(x-x')(A+u^2)(B+v^2),\qquad
+p_1=(y-y')[A+(u-\tau)^2][B+(v-\tau)^2].
+$$
+
+Clearing denominators gives two linear equations for $u-v$ and $A-B$. Their determinant is $\Delta=\tau(B+v^2-\tau v)\ge3H^3/4$. Solving gives
+
+$$
+\begin{aligned}
+\Delta(u-v)&=(\tau-v)p_0+vp_1,\\
+\Delta(A-B)&=(B-uv)p_1-[B-(u-\tau)(v-\tau)]p_0.
+\end{aligned}
+$$
+
+The unshifted and shifted denominators are at most $21H^2/4$ and $33H^2/4$ respectively, and $h+k\ge2H$. Put $\delta=\max(|x-x'|,|y-y'|)$ and $s=\max(|u-v|,|h-k|)$. The two identities give $s\le390H^2\delta$. Each scalar reading has both partial derivatives bounded by $1/H^2$ in magnitude, giving $\delta\le2s/H^2$. Together the bounds give inverse error amplification of order $H^2$. Each pair of phase coordinates has chord distance between $2$ and $\pi$ times the corresponding absolute scalar difference. Apply the earlier fixed-window $R_Q$ at $Q\ge4096$ to each of the four Hopf coordinates, using the independently prepared signed zero spectrum. The same secant bounds transfer this order to the four expected scores.
+
 ## 3.4.1.1.9.2 What phase resolution survives as the arc shrinks? {#readout-ou-native-frame-phase-gram}
 
 `ARGUED` Use the transport angle of this rational right triangle with fixed gain $g>0$ and the centered symmetric signed zero spectrum. Record $m\geq2$ phases $e^{ijt\Gamma}$ of the same ordinate $\Gamma$, where $0\leq j<m$ and $t=g\Phi$. Their Gram matrix has entries $G_{jk}=F_\eta((j-k)t)$. Flat transport gives the all-ones matrix. For $t>0$ every zero has positive mass under the full-band law assuming classical RH, and the ordinate phases are dense on the circle. Every nonzero finite phase polynomial therefore has positive mean square, making $G$ positive definite.
