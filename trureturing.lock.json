@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8",
-  "pinned_at": "2026-11-30T01:16:08Z",
+  "commit": "de12310548effea808b5e987554faf4e90747a1c",
+  "pinned_at": "2026-11-30T02:39:35Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14334,14 +14334,9 @@
       "module": "D5/S3/Observer/Hilbert/NymanGramLower",
       "name": "D5.S3.Observer.Hilbert.NymanGramLower.synthesis_weighted_gram_lower",
       "kind": "theorem",
-      "statement_id": "sha256:faf11db2288be0568f9805ed9313220e74ecf8605e52d1a477a7a426cc167a47",
+      "statement_id": "sha256:de7e312fc0f9223381dd757602666f8a25507e597484f7affd4cae80dbbeeb10",
       "line": 464,
-      "signature": "theorem synthesis_weighted_gram_lower (N : ℕ) (c : EuclideanSpace ℂ (Fin N)) : (∑ i : Fin N, ‖c i / ((i.val + 1 : ℕ) : ℂ)‖ ^ 2) ≤ (3 + Real.sqrt 2) ^ 2 * (harmonic N : ℝ) ^ 2 * ‖synthesis N c‖ ^ 2",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem synthesis_weighted_gram_lower (N : ℕ) (c : EuclideanSpace ℂ (Fin N)) : (∑ i : Fin N, ‖c i / ((i.val + 1 : ℕ) : ℂ)‖ ^ 2) ≤ (3 + Real.sqrt 2) ^ 2 * (harmonic N : ℝ) ^ 2 * ‖synthesis N c‖ ^ 2"
     },
     "D5/S3/Observer/Hilbert/NymanGramTailPhase.actual_gram_tail_bound": {
       "module": "D5/S3/Observer/Hilbert/NymanGramTailPhase",
@@ -14366,6 +14361,14 @@
       "statement_id": "sha256:48e058023dd6cc53407bb097a5ce8a7a5dd6f1e5007d2a18de9117d56681f2cb",
       "line": 155,
       "signature": "theorem nyman_halfline_radius_chain (rho : ℂ) (hz : Zeta23.IsNontrivialZero rho) (hb : 1 / 2 < rho.re) : 1 / (‖rho‖ ^ 2 * (1 / (2 * rho.re - 1) + 1 / ‖rho - 1‖ ^ 2)) = (2 * rho.re - 1) * ‖rho - 1‖ ^ 2 / ‖rho‖ ^ 4 ∧ (2 * rho.re - 1) * ‖rho - 1‖ ^ 2 / ‖rho‖ ^ 4 = ‖(1 : ℂ) - 1 / rho‖ ^ 2 * (1 - ‖(1 : ℂ) - 1 / rho‖ ^ 2) ∧ 0 < ‖(1 : ℂ) - 1 / rho‖ ^ 2 * (1 - ‖(1 : ℂ) - 1 / rho‖ ^ 2)"
+    },
+    "D5/S3/Observer/Hilbert/NymanPowerHalfline.power_synthesis_lower": {
+      "module": "D5/S3/Observer/Hilbert/NymanPowerHalfline",
+      "name": "D5.S3.Observer.Hilbert.NymanPowerHalfline.power_synthesis_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:40d40488f964988a357e9baaff50e0cc4beb1238e8b0d94e5e3d84ff4107d1de",
+      "line": 377,
+      "signature": "theorem power_synthesis_lower {N p : ℕ} (hp : 2 ≤ p) (c : EuclideanSpace ℂ (Fin N)) (support : ∀ i, c i ≠ 0 → ∃ a : ℕ, i.val + 1 = p ^ a) : (1 / 182 : ℝ) * (∑ i : Fin N, ‖c i‖ ^ 2 / ((i.val + 1 : ℕ) : ℝ)) ≤ ‖synthesis N c‖ ^ 2"
     },
     "D5/S3/Observer/Hilbert/NymanPrimePowerGram.prime_power_weighted_gram_lower": {
       "module": "D5/S3/Observer/Hilbert/NymanPrimePowerGram",
