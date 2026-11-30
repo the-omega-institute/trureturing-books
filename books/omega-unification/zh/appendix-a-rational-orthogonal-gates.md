@@ -170,7 +170,7 @@ $$
 p(\lambda|\Delta|)=\frac12\mathbb E\frac{\Gamma^2\lambda^2\Delta^2}{1+\Gamma^2\lambda^2\Delta^2}.
 $$
 
-正交处概率为零，且随 $|\Delta|$ 严格增加。因此整数载体上的最坏非零差概率有精确下界 $p(\lambda\delta_N)$，给出的原生族在相应模平方处取到该界。令 $A_P=\sum_j p_j a/Z_a(u_j)$ 为带符号 Poisson 权重系数。完整带符号零点律给出 $p(s)\sim(A_P/4)s\log(1/s)$，当 $s\downarrow0$。事实上余弦损失在 $r\downarrow0$ 时渐近为 $(A_P/2)r\log(1/r)$；在 $r=sE$ 处按指数密度积分，利用 $\int_0^\infty ye^{-y}dy=1$，在 $y=s^{-1/2}$ 处分段，舍去指数小量尾部。由 $\delta_N\sim N^{-2}$，在经典 RH 下精确概率尺度为
+正交处概率为零，且随 $|\Delta|$ 严格增加。因此整数载体上的最坏非零差概率有精确下界 $p(\lambda\delta_N)$，给出的原生族在相应模平方处取到该界。令 $A_P=\sum_j p_j a/Z_a(u_j)$ 为带符号 Poisson 权重系数。完整带符号零点律给出 $p(s)\sim(A_P/4)s\log(1/s)$，当 $s\downarrow0$。事实上余弦损失在 $r\downarrow0$ 时渐近为 $(A_P/2)r\log(1/r)$；在 $r=sE$ 处按指数密度积分，利用 $\int_0^\infty ye^{-y}dy=1$，在 $y=s^{-1/2}$ 处分段，舍去指数小量尾部。由 $\delta_N\sim N^{-2}$，将经典临界线定理 [@thm-ou-ch03-imported-rh] 用于上述零点律，得到精确概率尺度
 
 $$
 p(\lambda\delta_N)\sim\frac{A_P\lambda\log N}{2N^2}.
