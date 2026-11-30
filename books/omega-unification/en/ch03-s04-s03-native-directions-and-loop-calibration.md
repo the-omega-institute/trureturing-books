@@ -250,6 +250,17 @@ Let $P$ be the difference of two densities. Agreement of times at each radius ma
 
 Conversely, suppose the differences $A_j-A_1$ for a finite set of radii are all integer multiples of some $d>0$. Distinct positive analytic densities then give identical records even if the density at the disk center is also measured. For $k$ radii take the $k+2$ functions $\cos(n\pi(x-A_1)/d)$, $1\le n\le k+2$. They are linearly independent and symmetric about every $A_j$. Every linear combination has a moving semicircle integral independent of the starting angle at each radius. Setting each integral to zero and imposing $P(0)=0$ gives only $k+1$ homogeneous linear conditions, leaving a nonzero solution. The functions are bounded, so $1+\epsilon P(|z|^2)$ is everywhere positive for sufficiently small $|\epsilon|$. Every pair of distinct probe radii falls into this case. Uniqueness here uses exact readings and analyticity on the full half-line. Finite precision requires a separate stability estimate.
 
+`ARGUED` Even with radii that satisfy the uniqueness criterion, can finite-precision timing stably recover the clock rate? In the same length units compare $w_*(z)=1$ with $w_n(z)=1+\tfrac12\sin(n|z|^2)$ for positive integers $n$. The center density is $1$ in both cases and both densities stay in $[1/2,3/2]$. Keep the boundary center at fixed distance $\rho>0$ from the origin. Allow every orientation and even a continuous choice of probe radius in any closed interval $0<a_-\le a\le a_+$. Write $T_n(a,\phi)$ for the absolute semicircle time with starting angle $\phi$. Whenever $2n\rho a_-\ge4$,
+
+$$
+\sup_{a,\phi}|T_n(a,\phi)-T_*(a,\phi)|
+\le\frac{8a_+}{\sqrt{2n\rho a_-}} .
+$$
+
+Indeed, put $A=\rho^2+a^2,\ B=2\rho a,\ \lambda=nB$. The time difference is the imaginary part of $\frac a2 e^{inA}\int_\phi^{\phi+\pi} e^{i\lambda\cos\theta}\,d\theta$. Take $\eta=\lambda^{-1/2}\le1/2$. In any interval of length $\pi$, the part where $|\sin\theta|\le\eta$ has total length $2\arcsin\eta\le4\eta$. The remainder splits into at most three intervals on which $\sin\theta$ is monotone, of constant sign, and of magnitude at least $\eta$. On each write the oscillatory factor as its derivative divided by $-i\lambda\sin\theta$ and integrate by parts. The endpoint terms and the total variation of the reciprocal sine give a bound of $4/(\lambda\eta)$ per interval. Summation gives the claimed estimate.
+
+As $n$ increases the times converge uniformly to the flat-clock times. Yet on any fixed disk of positive radius the supremum of the clock-rate difference eventually equals $1/2$, and the center curvature flux density is $-\Delta\log w_n(0)=-2n$. Thus small timing errors across even a continuous range of probe radii require control of the spatial oscillation scale before they can imply small clock-rate or curvature errors.
+
 `ARGUED` Four orientations can test the common metric even when the clock's harmonic factor is unknown. Fix $0<p<1$ and replay the experiment in four successive quarter-turn orientations about one center. Let $\overline D_R$ be the mean of the four outer-minus-inner durations. For a four-times continuously differentiable clock density $w$,
 
 $$
