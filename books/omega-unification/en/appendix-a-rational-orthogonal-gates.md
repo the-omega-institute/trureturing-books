@@ -258,6 +258,21 @@ The common offset cancels in each ratio. If each input ratio has angular error a
 
 To reproduce the counts, start from $(q,(0,0,0))$. At each stored pair $(x,v)$ try the four implemented fixing addresses. If the reference gate takes $x$ to $y$ with $h=x\cdot y>0$, add $(y,v+e_h)$ to the next layer and remove duplicates. For $h=1,5/6,2/3,1/2$, respectively, the increments $e_h$ are $(0,0,0),(1,1,-1),(-1,1,0),(1,0,0)$. In each layer retain the exponent rows with $y=q$ and take the greatest common divisor of the absolute three-row determinants. All determinants vanish through the fifth layer. The sixth and seventh layers give greatest common divisors $2,1$, respectively. At full rank this is the index of the generated sublattice, as also follows by integer row and column reduction. Address $1$ gives the zero vector at any length, so differences at the same length generate the same lattice. The four seven-step programs above realize an explicit inverse at the minimum length.
 
+`CERT` If each word directly reports a unit phase with a common offset, which words minimize angular error amplification? Keep seven gates and four phase readings, each with circle distance error at most $\epsilon$. In order, the four complete words below give readings $Q_0,Q_1,Q_2,Q_3$.
+
+$$
+\begin{aligned}
+&(1,1,1,1,154,154,154),\\
+&(1,154,1,154,195,30030,195),\\
+&(154,1,1,154,195,1,195),\\
+&(154,1,154,154,154,30030,195).
+\end{aligned}
+$$
+
+Their exponent vectors are $(3,3,-3),(2,4,-2),(1,5,-2),(3,4,-2)$. The phases for primes $2,3,5$ are respectively $Q_3/Q_1,\ Q_2Q_3/Q_1^2,\ Q_1^2/(Q_0Q_2)$. The exponents in each expression sum to zero, canceling the shared offset. The three circle distances are bounded respectively by $2\epsilon,4\epsilon,4\epsilon$.
+
+The worst local amplification factor $4$ is the smallest possible under these constraints. For a replay enumerate all $5985$ four-element subsets of the $21$ closed exponent vectors above. Subtract the first selected row from the others. Retain the subsets whose difference determinant has magnitude $1$, exactly those allowing globally unique recovery for arbitrary independent unit phases and a common offset. For each row $r$ of the integer inverse the exponents on the four raw readings are $(-\sum r_j,r)$. Take the sum of their absolute values, then the maximum over the three rows. Four subsets attain the minimum $4$. For sufficiently small independent angular errors the signs of a worst row realize this local amplification.
+
 `ARGUED` Which preparations can test the bilateral frame if the detector compares only real spinor rays $[q]=\{q,-q\}$? Use three independently calibrated states
 
 $$
