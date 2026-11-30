@@ -137,6 +137,8 @@ $$
 
 The unshifted and shifted denominators are at most $21H^2/4$ and $33H^2/4$ respectively, and $h+k\ge2H$. Put $\delta=\max(|x-x'|,|y-y'|)$ and $s=\max(|u-v|,|h-k|)$. The two identities give $s\le390H^2\delta$. Each scalar reading has both partial derivatives bounded by $1/H^2$ in magnitude, giving $\delta\le2s/H^2$. Together the bounds give inverse error amplification of order $H^2$. Each pair of phase coordinates has chord distance between $2$ and $\pi$ times the corresponding absolute scalar difference. Apply the earlier fixed-window $R_Q$ at $Q\ge4096$ to each of the four Hopf coordinates, using the independently prepared signed zero spectrum. The same secant bounds transfer this order to the four expected scores.
 
+With access to the full complex Cayley preparation, [three Hopf coordinates](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-full-cayley-hopf-preparation) give the exact chord and recover both coordinates.
+
 ## 3.4.1.1.9.2 What phase resolution survives as the arc shrinks? {#readout-ou-native-frame-phase-gram}
 
 `ARGUED` Use the transport angle of this rational right triangle with fixed gain $g>0$ and the centered symmetric signed zero spectrum. Record $m\geq2$ phases $e^{ijt\Gamma}$ of the same ordinate $\Gamma$, where $0\leq j<m$ and $t=g\Phi$. Their Gram matrix has entries $G_{jk}=F_\eta((j-k)t)$. Flat transport gives the all-ones matrix. For $t>0$ every zero has positive mass under the full-band law assuming classical RH, and the ordinate phases are dense on the circle. Every nonzero finite phase polynomial therefore has positive mean square, making $G$ positive definite.
@@ -299,49 +301,11 @@ $$
 
 This follows by averaging the pointwise inequality against a positive probability kernel. The smoothed main term retains the exponential moment, and the averaged quadratic gap includes a variance correction. For two independent bounded centered shifts, the exponential moments multiply and the variances add. If the stages reuse the same fair sign and move by $\pm a,\pm b$, the composite exponential moment is $\cosh((a+b)/2)$ and its variance is $(a+b)^2$. Independence instead gives $\cosh(a/2)\cosh(b/2)$ and $a^2+b^2$. Thus identical marginal smoothing widths on each leg allow different bounds on the entire route. Identifying a path clock offset with $S$ is an additional instrument assumption.
 
-### 3.4.1.1.9.5.1 Composable smoothing windows {#ou-composable-prime-windows}
-
-Can a resolution rule make one direct arc and two orthogonal legs agree on the **entire smoothed prime reading**? Fix $\beta>1$ and take the finite positive measure $\mu_\beta=\sum_{n\geq2}\Lambda(n)n^{-\beta}\delta_{\log n}$ in logarithmic coordinates. It places an atom at each prime power. For an arc of length $a$, let the instrument convolve with a centered Gaussian of variance $V(a)\geq0$, taking zero variance to mean the identity. For an acute spherical right triangle with legs $a,b$, the direct length $d$ satisfies $\cos d=\cos a\cos b$. Use independent kernels on the legs. Requiring the direct and broken routes to yield equal prime-reading measures for all these triangles characterizes precisely
-
-$$
-V(a)=D[-\log\cos a],\qquad D\geq0 .
-$$
-
-`ARGUED` Gaussian variances add, proving sufficiency. Conversely $\widehat\mu_\beta(0)>0$, so continuity permits cancellation of the common factor $\widehat\mu_\beta$ in a neighborhood of zero. At any nonzero frequency the Gaussian multiplier $e^{-V\xi^2/2}$ distinguishes different values of $V$. Equal readings therefore force $V(d)=V(a)+V(b)$. Putting $u=-\log\cos a$ gives a nonnegative additive function on the positive half-line. Nonnegativity gives monotonicity, and approximation by rationals gives $Du$. This uniqueness uses Gaussian windows, independent composition and observation of the whole measure. The argument also applies to any finite positive measure of nonzero mass.
-
-The same example quantifies when a linear operation amplifies errors. On square-integrable reading errors, forward convolution with variance $V>0$ is a contraction because the multiplier has magnitude at most one. For recovery from the smoothed reading with error spectrum confined to $|\xi|\leq B$, the inverse has exact norm $e^{VB^2/2}$ on that space. Concentrating errors near the band edge approaches this value. Without the band restriction the inverse is unbounded. RH supplied the preceding arithmetic remainder bound. The different forward and inverse error behavior here follows from the specified observation window.
-
-A clock with finitely many possible displacements admits a local calibration at the prime 2. For example, let $R$ of the 64 hexagram gates act in succession. Reset the spin to an unbiased state before each gate and record the signs on two orthogonal measurement legs of equal length $h$. The total signed time takes values $2hk$ with probabilities $p_k$, where $-R\le k\le R$. Place weights $w_n=\Lambda(n)/\sqrt n$ at both $\pm\log n$, smooth with a Gaussian of standard deviation $h$, and translate the reading by the clock displacement. At $x_j=\log2+2hj$, divide by the isolated peak height $w_2/(\sqrt{2\pi}h)$. The contribution from the positive atom at $\log2$ is then $\sum_k e^{-2(j-k)^2}p_k$. A neighboring lattice site has coefficient $e^{-2}$, and a site two steps away has coefficient $e^{-8}$.
-
-For $R\le63$ and $0<h\le1/2048$, all other atoms together, including those at negative positions, contribute at most $16\exp[-\log^2(3/2)/(16h^2)]$ to each matrix entry. Even after including these atoms and the off-diagonal terms from the prime 2, the $2R+1$ readings recover every displacement mass. An absolute error of at most $\varepsilon>0$ in each normalized reading gives an error below $1.373\varepsilon$ in each recovered mass. The estimate assumes the positions and the width of the window track the arc length accurately. With a fixed window width, two feasible preparations that remove $m$ gates in secret ($1\le m\le16$) can instead give a maximum difference of order $h^{4m}$ in the raw readings on a fixed interval of positive length. The explicit formula connects the same prime-power heat reading to the actual zeta zeros. The precision of its inversion also depends on the spatial resolution of the measurement. [Prime-2 peak height, translation matrix and error units](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7281969027)
-
-If an instrument allows only bounded smoothing windows, can independent composition remain exact at every scale? Suppose that at a fixed logarithmic clock time the shift kernel has support diameter $W<\infty$ and variance $v>0$. If it equals the convolution of $n$ identically distributed independent short-leg kernels, then necessarily
-
-$$
-n\leq\frac{W^2}{4v}.
-$$
-
-The upper and lower support endpoints of an independent sum are the sums of the corresponding endpoints. Each short leg therefore has support diameter $W/n$. A distribution of diameter $w$ has mean squared displacement from the interval midpoint at most $w^2/4$, which also bounds its variance. Adding variances gives $v\leq n(W/n)^2/4$. Fair draws from the two endpoints on each short leg attain the bound. For example, at duration $s/n$ use shifts $\pm W/(2n)$, giving a bounded binomial law over the full duration. Suppose the original hypothesis only equates the smoothed $\mu_\beta$ readings and both the original and short-leg kernels have compact support. Since $\widehat\mu_\beta$ is nonzero near zero, the kernel transforms agree there. Compact support makes them entire, so the full kernels agree and the bound applies.
-
-`ARGUED` Independent identically distributed short legs thus cannot combine nonzero resolution width, a deterministic finite window for the full duration, and arbitrary equal-time subdivision. Inter-stage memory admits a different clock. Draw one fair sign, and on every segment of duration $s$ use the same sign times $As$. The cumulative shift then agrees with the direct shift in each trial under any subdivision, with bounded support throughout. The preceding Gaussian construction allows independent subdivision and has unbounded tails at positive variance. Applying the earlier bounded-window Fejér remainder estimate to it requires additional control of the tail contribution.
-
-For the independently composable Gaussian clock, the definition of $U$ supplies the missing tail control. Let $Y=L+\sqrt v\,Z$ with $Z$ standard normal and $v=v(L)>0$. If $v=o(L^2)$, then for every $0<c<1/48$ and all sufficiently large $L$,
-
-$$
-\mathbb E\,U(e^Y)\ \leq\ M e^{L/2+v/8}-c(L^2+v).
-$$
-
-`ARGUED` Choose $c<c'<1/48$ and let $y_0$ be a logarithmic threshold for the frozen Fejér bound at $c'$. The [finite sum defining $U$](https://github.com/the-omega-institute/trureturing/blob/96e023b1ccd664b4bc2035c6efdabd902b2d6411/D5/S3/Arith/Robin/CompleteMertensPeak.lean#L43) makes $U(e^y)$ bounded for $y\leq y_0$. Only finitely many prime powers occur there, and $x\log x\to0$ as $x=e^y\downarrow0$. At large arguments $\Lambda(n)\leq\log n$ gives $U(x)=O(x(1+\log^2x))$, ensuring Gaussian integrability. The positive part of $U(e^Y)-M e^{Y/2}+c'Y^2$ can occur only for $Y<y_0$, where it is at most $A+c'Y^2$ for a constant $A$ independent of $L,v$. Cauchy–Schwarz and the Gaussian tail bound put its expectation at
-
-$$
-O\!\left((1+L^2+v)\exp\!\left[-\frac{(L-y_0)^2}{4v}\right]\right).
-$$
-
-Here $\mathbb E Y^4=L^4+6L^2v+3v^2$. When $v=o(L^2)$ the error is $o(L^2+v)$ and is absorbed by $(c'-c)(L^2+v)$. Finally $\mathbb E e^{Y/2}=e^{L/2+v/8}$ and $\mathbb E Y^2=L^2+v$. At equal total variance the direct and independently subdivided Gaussian observations therefore share the same RH remainder bound when the window standard deviation is small compared with the logarithmic coordinate $L$.
+<a id="ou-composable-prime-windows"></a>[Composable smoothing windows](ch03-s04-s11-composable-smoothing-windows.md#window-composable-prime-windows)
 
 ### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
 
-At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
+At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The [finite sum for the integrated remainder](ch03-s04-s11-composable-smoothing-windows.md#ou-window-fejer-tails) gives
 
 $$
 H(x):=U(x)+x\log x-(1+\gamma_E)x
@@ -788,191 +752,9 @@ There is a corresponding lower bound for a predetermined schedule. Take $6a\le T
 
 `ARGUED` How can the two clock-time ratios be realized on the same direct arc? In the [spherical right triangle above](#ou-prime-readout-clock-identification), let $c$ be the direct arc length and $a,b$ the leg lengths. Then $\cos c=\cos a\cos b=e^{-h}$. Choose both leg cosines equal to $e^{-h/2}$ for the equal split, and choose $e^{-h/3},e^{-2h/3}$ for the $1:2$ split. Both endpoint pairs have spherical distance $c$, so a rotation can align their corresponding endpoints. Since $\arccos(e^{-u})\sim\sqrt{2u}$, the latter arc-length ratio $a:b$ tends to $1:\sqrt2$ as $h\downarrow0$. A finite example at $h=\log64$ gives rational leg cosines $(1/8,1/8)$ and $(1/4,1/16)$, both with product $1/64$. Semicircle timing uses the mirrored equal split to test the two bend directions. Here the same direction-independent displacement law $K_t$ assigns them a common reading. The discrete gate example $1\to k\to-j$ in §38.18 uses arcs of length $\pi/2$. In the present clock, approaching that length sends $t=-\log\cos a$ to infinity.
 
-### 3.4.1.1.9.5.11 Can one clock-only spinor fit both orders of the legs? {#ou-order-erased-spinor-gap}
-
-`ARGUED` In the [continuous calibration of native orthogonal directions](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock), make turns about the coordinate axes $i,j$ with positive acute spinor angles $a,b$. From the identity the two orders give $Q_\pm=e^{ia}e^{jb},e^{jb}e^{ia}$. Both have real part $C=\cos a\cos b$ and hence both direct arcs from the identity have clock time $h=-\log C$. Now ask for one order-independent direct prediction fitting both **signed endpoints**, with real part also equal to $C$. The least possible maximum chord error is
-
-$$
-d_* = r\sqrt{\frac{2S}{S+\rho}},\qquad
-S=\sqrt{1-C^2},\quad r=\sin a\sin b,\quad \rho=\sqrt{S^2-r^2}.
-$$
-
-The endpoints are $Q_\pm=C+P\pm rk$, with $P=i\sin a\cos b+j\cos a\sin b$ and $\|P\|=\rho$. Write the prediction as $C+Su$ for a unit imaginary vector $u$. The smaller of the two inner products is bounded above by their mean $C^2+S\,u\cdot P\le C^2+S\rho$. Choosing $u=P/\rho$ attains both bounds. The squared chord on the unit sphere is $2$ times one minus the inner product, which gives the formula.
-
-Fix the fractions of time on the two legs at $p,1-p$, with $0<p<1$, so $\cos a=e^{-ph},\cos b=e^{-(1-p)h}$. As $h\downarrow0$, the ratio $d_*/h$ tends to $2\sqrt{p(1-p)}$, with limit $1$ at an equal split. Reading only the shared clock and erasing the order thus leaves an unavoidable linear-order error on signed endpoints. Keeping the order allows separate direct endpoints $Q_+$ and $Q_-$. The real-displacement composition and the spinor prediction can be tested separately in the same experiment.
-
-`ARGUED` Retaining the gate order allows a composition test on the spinor group itself. Fix an oriented path and its geometric time parameter. For every subinterval $[u,v]$ let $A_{u,v}$ be a measured unit quaternion, take $A_{u,u}=1$, and use chord distance $d(P,Q)=\|P-Q\|$. Suppose that for all $u<v<w$,
-
-$$
-d(A_{u,w},A_{v,w}A_{u,v})\le L(w-u)^q,\qquad q>1.
-$$
-
-As the largest step of an ordered partition tends to zero, its route product then converges to the unique transport $U_{u,w}$ satisfying $U_{u,w}=U_{v,w}U_{u,v}$ and $d(A_{u,w},U_{u,w})\le 2^q\zeta(q)L(w-u)^q$. Here $\zeta(q)$ comes from the convergent series $\sum_{k\ge1}k^{-q}$. This uses ordered refinement as in the noncommutative sewing lemma. [Original paper by Feyel, de La Pradelle and Mokobodzki](https://arxiv.org/abs/0706.0202)
-
-On a segment of duration $h$ with $m\ge2$ subintervals, the combined lengths of the $m-1$ neighboring pairs sum to at most $2h$. One internal point can therefore be removed while merging two lengths totaling at most $2h/(m-1)$. Left and right multiplication by the remaining unit spinors are isometries. The whole ordered product changes by at most $L[2h/(m-1)]^q$. Repeated removal and summation give the stated constant. In any refinement of a partition of mesh $\delta$, summing this estimate on its subintervals bounds the total change by $2^q\zeta(q)Lh\delta^{q-1}$. Two partitions admit a common refinement, so all ordered products have the same limit on the complete unit spinor sphere. Splitting at any prescribed internal point and passing to the two limits gives exact composition. Any exact transport differing locally from $A$ by $O(h^q)$ has the same limit by successive replacement. This test requires a defect bound on ordered spinor readings. The prime-power observation of a scalar clock supplies a defect bound on its real displacement.
-
-`ARGUED` A finite set of observation settings can test the ordered transport assumption. For one comparison of a direct interval with its two subintervals put $P=A_{u,w}$ and $Q=A_{v,w}A_{u,v}$. Measure both output directions using the [four calibrated Hopf gate settings](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-four-native-hopf-gain) and write $\Delta$ for the largest of the four vector chord differences. Also take an AXIOM-Ω reading $\kappa_\Omega(P,Q)=(1+\langle P,Q\rangle)/2$. If its error interval lies entirely above $1/2$, the chord distance of the two **signed** spinors obeys
-
-$$
-d(P,Q)\le \sqrt{3/2}\,\Delta .
-$$
-
-The projective angle $\theta=\arccos|\langle P,Q\rangle|$ in body coordinates satisfies $\sin\theta\le\sqrt3\,\Delta/2$. The scalar reading fixes the positive sign of the inner product, so $d(P,Q)=\sin\theta/\cos(\theta/2)\le\sqrt2\sin\theta$. If each vector reading has chord error at most $\epsilon$, use the largest measured difference plus $2\epsilon$ in place of $\Delta$. If this observational upper bound is at most $M(w-u)^q$ across all subinterval comparisons, with $q>1$ and the positive signs certified throughout, the preceding ordered-composition estimate holds with $L=\sqrt{3/2}\,M$. All four vector settings give identical outputs for $P$ and $-P$. The scalar test resolves this ambiguity in signed transport.
-
-`ARGUED` On small arcs the required instrument precision can be compared directly for scores and directions. Fix a known reference $P$ and use measurements to choose between candidate endpoints $P,Q$. Suppose their inner product is nonnegative and their signed chord difference is $d\in(0,\sqrt2]$. An AXIOM-Ω score against the reference alone predicts $1$ and $1-d^2/4$. With arbitrary additive scalar errors, the two intervals of radius $\epsilon$ are disjoint exactly when $\epsilon<d^2/8$.
-
-For the four Hopf vector settings above, allow each measured vector to lie in a three-dimensional Euclidean error ball. At least one setting separates the predicted vectors by $2d\sqrt{1-d^2/4}/\sqrt3$ or more, since $\sin\theta=d\sqrt{1-d^2/4}$. A per-setting error radius below $d\sqrt{1-d^2/4}/\sqrt3$ therefore distinguishes the candidates for every choice of axes. The attaining axes for the four settings make the worst-case threshold exact. Once all corresponding error balls meet, the midpoints of the predicted vector pairs give a record compatible with both candidates. To resolve an endpoint difference $d\asymp h^q$, the admissible error of a score alone scales as $h^{2q}$, while the four vector error radii on a known hemisphere scale as $h^q$.
-
-`ARGUED` Can two splits identify the full signed transport of a spinor clock that depends only on duration? In a common calibrated frame, read a continuous unit quaternion $U(t)$ or a continuous lifted pair $U(t)=(L(t),R(t))$ for the bilateral action $z\mapsto Lz\bar R$ of §38.18. Take $U(0)=1$. Use quaternion chord distance in each factor and the maximum for a pair, denoting this bi-invariant metric by $d$. Suppose at every $0<h\le T$ the distances from $U(h)$ to both $U(h/2)^2$ and $U(2h/3)U(h/3)$ are at most $Hh^q$ with $q>1$. Then there is a unique constant generator $A$, a pure imaginary quaternion in each spinor factor, such that
-
-$$
-d(U(t),e^{tA})\le E_t,\qquad E_t=Ht^q/(1-2^{1-q}).
-$$
-
-In each factor every nontrivial rotation of the exact clock is about a fixed axis. The two bilateral generators can have different axes and rates. At any durations $s,t\in[0,T]$, the measured values must also satisfy $d(U(s)U(t),U(t)U(s))\le2(E_s+E_t)$, since replacing both readings in each product by their exact values gives equal products. If each arm specifies its own axis, the reading depends on the arm label as well as the duration.
-
-Bi-invariance gives $d(P^n,Q^n)\le n d(P,Q)$. Consecutive terms of $U(t/2^j)^{2^j}$ therefore differ by at most $Ht^q2^{-j(q-1)}$. They converge uniformly on $[0,T]$ to a continuous $V(t)$ with error bound $E_t$, and $V(2u)=V(u)^2$. The two splits give $d(U(3u),U(u)^3)\le H[(3u)^q+(2u)^q]$. Apply this at $u/2^j$ and take the $2^j$th powers. As $j\to\infty$ this yields $V(3u)=V(u)^3$, with all arguments within the horizon. Near the origin take the principal logarithm $X(t)=\log V(t)$ in each factor. Shorten the interval so that $3\|X(t)\|<\pi$. Then $X(nu)=nX(u)$ for $n=2,3$ when $nu$ lies in this interval. As a continuous function of $\log t$, the ratio $X(t)/t$ extends to the line by its period $\log 2$. Its incommensurate period $\log 3$ then forces a constant value $A$. Repeated doubling gives $V(t)=e^{tA}$ on the entire horizon. Any one-parameter subgroup within $O(t^q)$ of $U(t)$ has the same dyadic limit and hence the same generator.
-
-`ARGUED` Comparing only real parts can miss a changing axis throughout this experiment. Choose angular units with $0<T\le1$ and set $U(0)=1$. For positive durations put
-
-$$
-U(t)=\cos t+n(t)\sin t,\qquad
-n(t)=i\cos\phi(t)+j\sin\phi(t),\qquad
-\phi(t)=2\pi\log_2(t/T).
-$$
-
-The axis varies with scale while $U$ stays continuous at zero. Since $n(2u)=n(u)$, the equal split holds exactly for the spinors. The product in the $1:2$ split has the same real part $\cos(3u)$ as the direct reading. Both tests thus agree in their real parts and squared real parts at every duration. Yet $U(T)$ and $U(2^{-1/4}T)$ rotate about $i,-j$ respectively, giving chord distance $2\sin T\sin(2^{-1/4}T)>0$ between their two product orders. A continuous record of the entire rotation action can be lifted with its signs along the interval once the lift at the identity has been chosen. This recovery uses the full rotation reading.
-
-#### 3.4.1.1.9.5.11.1 How do shared-endpoint readings recover the endpoint law and its coupling to displacement? {#ou-native-random-clock-moments}
-
-`ARGUED` Allow a run to produce a random spinor. Use gate words from §38.18 to implement left multiplications $z\mapsto qz$, start at the identity, and take independent jumps at Poisson times of rate $\lambda>0$. Each word is a prepared operation and the rate is measured in geometric clock time. The first clock samples its jump uniformly from $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$. The second samples uniformly from the other $16$ Hurwitz units $(\pm1\pm i\pm j\pm k)/2$. Both clocks obey exact independent convolution at every split. The [native gate generators and their quotient group](ch03-s04-poisson-preparations-and-clock-readouts.md) give the finite group used by these operations.
-
-Both jump laws have zero coordinate means and zero cubic moments, and both second-moment matrices are $I_4/4$. Every coordinate polynomial of degree at most three therefore has the same expectation. Conditional on the jump count, the total product is linear in the coordinates of each factor separately. Integrating one factor at a time and then averaging over the count gives the same moment equalities at any terminal time. These include the mean of every signed AXIOM-Ω score and every mean Hopf direction. Suppose an instrument makes at most three conditionally independent binary measurements of one random endpoint, with positive-outcome probability $(1+\langle q,e\rangle)/2$ for each chosen unit reference $e$. The conditional probability of a specified outcome history is a polynomial of degree at most three. The references may depend on earlier outcomes because a specified history fixes those choices. Three such readings therefore leave the two clocks indistinguishable.
-
-Four readings of the same endpoint suffice. Put $P(q)=\sum_{\ell=0}^3 q_\ell^4$. Choose one of the four coordinate references uniformly and take four conditionally independent $\pm1$ readings against it. The conditional mean of their product, averaged also over the chosen reference, is $P(q)/4$. On $Q_8$ one has $P=1$, while on the other Hurwitz units $P=1/4$. The first clock stays in $Q_8$. In the three-element quotient each jump of the second clock moves equally often to either other state. The probability of the identity coset satisfies $p'_0=\lambda(1-3p_0)/2$, $p_0(0)=1$. Hence the difference between the mean values of $P$ for the two clocks at time $t$ is
-
-$$
-\frac{1-e^{-3\lambda t/2}}2 .
-$$
-
-This gap is positive at every $t>0$. If the endpoint is independently redrawn before each binary measurement, the joint law of the four outcomes is again determined by the individual means. Thus four readings of the same random endpoint are minimal for distinguishing these two exactly composable clocks in the stated readout model.
-
-`ARGUED` The same depth of four readings also recovers an arbitrary random endpoint law on the native orbit. Use each of the $24$ signed Hurwitz units as a reference $e$. For every possible endpoint $q$, the score coordinate $x=\langle q,e\rangle$ takes only the values $-1,-1/2,0,1/2,1$, with $x=1$ exactly at $q=e$. On these five values the point indicator is the polynomial
-
-$$
-{\bf1}_{q=e}=\frac23(x+1)x(x^2-1/4).
-$$
-
-For four conditionally independent signed binary readings $Y_1,\ldots,Y_4$ of a shared endpoint, the conditional mean of the product of the first $k$ outcomes is $x^k$. Substitute these products in the expanded polynomial and average over independently prepared records to estimate the point mass $\Pr(q=e)$ without bias. If two clocks differ by at most $\eta$ in each product mean at every reference, each point mass differs by at most $5\eta/3$ and their total variation distance is at most $20\eta$. This propagates errors deterministically. Finite samples also require statistical error bounds on the product means. When only signed binary readings with linear conditional mean $\langle q,e\rangle$ are allowed, the preceding pair of native jump clocks shows that recovering an arbitrary signed endpoint law requires four readings of the same endpoint in the worst case.
-
-`ARGUED` How are the displacement $X$ and the native spinor $Q$ coupled in the same trial? For each signed reference $e$, the target is the measure $\nu_e(A)=\Pr(X\in A,Q=e)$, or the difference of two such measures when comparing routes. Smooth the displacement with a centered Gaussian density $G$ of variance $g>0$ and write $m(\xi)=e^{-g\xi^2/2}$. Given $(X,Q)$, take conditionally independent binary readings with conditional mean $\langle Q,e\rangle$. With the two calibrated prime weights $\beta\in\{a,b\}$ above, measure the complex amplitudes at every real frequency,
-
-$$
-H_{\beta,k}(\xi)=P_\beta(\xi)m(\xi)\,\mathbb E\!\left[e^{i\xi X}\prod_{j=1}^kY_j\right],
-\qquad 0\le k\le4 .
-$$
-
-Order zero uses the empty product. The displacement phase and the binary readings come from one record, with an independent prime probe. Let $(c_1,c_2,c_3,c_4)=(-1/6,-1/6,2/3,2/3)$ be the coefficients of the preceding point indicator. After conditional averaging, the polynomial retains the displacement phase exactly on records with $Q=e$. Hence
-
-$$
-\widehat{G*\nu_e}(\xi)=
-\frac{\sum_{k=1}^4c_k(2H_{b,k}(\xi)-H_{a,k}(\xi))}
-     {2P_b(\xi)-P_a(\xi)} .
-$$
-
-Fourier inversion gives each of the $24$ smoothed components. The formula also applies to differences between route readings. For a fixed $e$, suppose the sum of the squared $L^2(d\xi/(2\pi))$ norms of the errors in $H_{\beta,k}$ is at most $E^2$. Then the $L^2(dx)$ error in $G*\nu_e$ is at most $\sqrt{85/18}\,E/0.02629$ by Plancherel, the two-prime response bound and $5\sum_k c_k^2=85/18$.
-
-For example, let $N_t$ count Poisson jumps of rate $\lambda>0$ and let $X_t$ be the sum of independent fair $\pm1$ displacements at those jumps. One clock uses $Q_t=(-1)^{N_t}$. The other uses $Q_t=(-1)^{N'_t}$, where $N'_t$ is a Poisson count of the same rate independent of the entire displacement process. Each clock has stationary independent joint increments across arbitrary splits. Their displacement marginals agree at every duration, as do their spinor marginals. At $\xi=\pi$ and $e=1$, however, $e^{i\pi X_t}=(-1)^{N_t}$. The mixed moment $\mathbb E[e^{i\pi X_t}Y_1]$ is $1$ for the first clock and $e^{-4\lambda t}$ for the second because the mean Poisson parity sign is $e^{-2\lambda t}$. The joint readings therefore distinguish these couplings for every $t>0$.
-
-`ARGUED` Even when both marginal experiments pass exactly at every split, joint readings can have two distinct refinement limits. Denote the preceding shared-count and independent-count joint laws by $A_t,B_t$. For an increment of duration $0<t\le T$, choose $A_t$ with probability $w(t)=[1+\cos(\pi\log_2(t/T))]/2$ and $B_t$ otherwise. Make these choices independently on different legs. This increment family is weakly continuous and tends to the identity increment at zero. Both marginals are independent of $w$. Hence every broken route has the same complete prime-displacement readout and the same readings in every separate spinor setting as the direct path. On a path of total duration $T$, take $2^j$ equal increments. At even levels each increment uses $A$, so the joint terminal law is exactly $A_T$. At odd levels each uses $B$, giving exactly $B_T$. Combining the displacement phase at $\xi=\pi$ with a signed spinor reading on the same record leaves a mixed-moment gap of $1-e^{-4\lambda T}$ between the two subsequences. Gaussian displacement smoothing of variance $g$ multiplies this difference by $e^{-g\pi^2/2}$ and it stays positive. Joint observations thus supply a separate condition when testing equivalence under path refinement.
-
-`ARGUED` Let $H$ be the group of $24$ native spinors and $K_t$ the joint law on $\mathbb R\times H$ at duration $t$, with $K_0=\delta_{(0,1)}$. For independent legs the displacements add and the later spinor multiplies the earlier one on the left. From the component readings above define $d_g(K,J)^2=\sum_{e\in H}\|G*(K_e-J_e)\|_2^2$. Convolution on either side by any probability law contracts this distance. Each left or right group translation shifts the real coordinate and permutes the spinor components, preserving the norm. Probability convolution averages these isometries, and Gaussian smoothing on the real coordinate commutes with each translation.
-
-On $0\le t\le T$, assume centered displacement of variance at most $Dt$ and weak continuity of the joint law at zero. If $d_g(K_h,K_t*K_s)\le Ch^q$ for every $s,t>0$ with $h=s+t\le T$, where $q>1$, then a unique exact joint convolution clock $\bar K$ lies within $O(t^q)$ of $K$ near zero, with
-
-$$
-d_g(K_t,\bar K_t)\le \frac{Ct^q}{1-2^{1-q}} .
-$$
-
-If $K$ is weakly continuous on the entire interval, it suffices to test the equal split and the short-leg-first $1:2$ split at **every** total duration.
-
-Put $A_j(t)=K_{t/2^j}^{*2^j}$. Contraction on both sides bounds the change between successive levels by $Ct^q2^{-j(q-1)}$. The real coordinate of each convolution power has variance at most $Dt$, and $H$ is finite, so the powers are uniformly tight. Along any weakly convergent subsequence their component densities after Gaussian smoothing converge to the same $L^2$ limit, by Gaussian-weighted dominated convergence of the Fourier transforms. The Gaussian multiplier is everywhere nonzero, identifying a unique limiting joint law $\bar K_t$. Summing the level errors gives the bound. Substitution of the $2^j$ short increments of another exact clock costs $O(t^q2^{-j(q-1)})$, proving uniqueness.
-
-When all splits are tested, merge adjacent legs in their original order. Among $n$ legs of total duration $h$ some adjacent pair has combined duration at most $2h/(n-1)$. Successive mergers down to a single leg cost at most $C_qCh^q$, where $C_q=2^q\sum_{m\ge1}m^{-q}$. A partition of total duration $t$ and maximum step $\delta$ therefore differs from any refinement by at most $C_qCt\delta^{q-1}$. Comparing through common refinements gives the same dyadic limit for all vanishing meshes. Refining the two legs separately gives $\bar K_{s+t}=\bar K_t*\bar K_s$. The approximation bound at zero, tightness and weak continuity of $K_t$ give $\bar K_t\Rightarrow\delta_{(0,1)}$.
-
-For the two-ratio test, the $A_j(t)$ are continuous in $d_g$ and converge uniformly. Tightness and injectivity of Gaussian smoothing make $\bar K_t$ weakly continuous. Halving gives $\bar K_{2u}=\bar K_u^{*2}$. Splitting into $u,2u$ and halving the longer leg costs at most $C[(3u)^q+(2u)^q]$. Replacing $2^j$ factors this way at scale $u/2^j$ costs a vanishing amount, giving $\bar K_{3u}=\bar K_u^{*3}$. Fix a real frequency $\xi$, let $L_Q$ permute the basis indexed by $H$ by left multiplication, and put $M(t)=\mathbb E_{\bar K_t}[e^{i\xi X}L_Q]$. This continuous matrix starts at $M(0)=I$ and satisfies $M(nu)=M(u)^n$ for $n=2,3$ and $nu\le T$. Take the principal matrix logarithm near zero and shorten the interval so that $3\|\log M(u)\|<\pi$. Then $\log M(nu)=n\log M(u)$. In logarithmic time the continuous ratio $\log M(u)/u$ extends by its period $\log 2$ and has the incommensurate period $\log 3$, so it is a constant matrix $A_\xi$. Repeated doubling gives $M(t)=\exp(tA_\xi)$ throughout the interval. Applying this matrix to the basis vector at the identity recovers all component Fourier transforms. Thus $M(s+t)=M(t)M(s)$ identifies the ordered joint convolution at each split.
-
-`ARGUED` If binary Hopf direction measurements are available as well, the required depth on one endpoint drops to two. Fix a signed reference $e$ and retain $x=\langle q,e\rangle$. Choose a body axis $u$ uniformly from $i,j,k$. Analyze $q u\bar q$ along the reference output $e u\bar e$ with a binary reading $Y$ whose conditional mean is the dot product of the two directions. [Three native settings](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-four-native-hopf-gain) implement these body axes using input axis $i$, the empty instruction and $30030,462$, with the known left rotation undone. Averaging over the chosen axis gives one third of the trace of the relative rotation,
-
-$$
-\mathbb E(Y\mid q)=(4x^2-1)/3.
-$$
-
-Thus $V=(1+3Y)/4$ estimates $x^2$ without bias. Use the direction reading $Y$ first. For the second reading flip an independent fair coin. Either repeat the direction reading of the same endpoint with a fresh random axis and set $W=V'$, or take a signed AXIOM-Ω reading of that endpoint and let $W=\pm1$ have conditional mean $x$. The measurements are independent given the endpoint and the settings. Hence
-
-$$
-\mathbb E(YW\mid q)=\frac{(4x^2-1)(x^2+x)}6={\bf1}_{q=e}.
-$$
-
-Each reference requires the mean of just one product taking values in $[-1,1]$. The two jump clocks above give identical outcome probabilities for any single signed score or binary direction measurement, since these depend on the spinor coordinates through polynomials of degree at most one or two respectively. Thus two readings of a shared endpoint are necessary and sufficient for recovering arbitrary native endpoint laws in this enlarged readout model.
-
-#### 3.4.1.1.9.5.11.2 Which native or rational inputs identify a random bilateral gate? {#ou-bilateral-gate-shared-inputs}
-
-`ARGUED` To test the bilateral action of §38.18, draw a gate $g:z\mapsto Lz\bar R$ and reuse it on two known inputs. Write $H$ for the $24$ Hurwitz units. The group $\mathcal G=(H\times H)/\{\pm(1,1)\}$ has $288$ distinct actions. Read signed endpoints. Simultaneously reversing $L,R$ gives the same action. In each record use an input pair $(1,a)$ with $a=i,j,k$ and redraw the gate between records. Write $C_a:z\mapsto az\bar a$. An action fixing $1$ must be a conjugation. Fixing $a$ as well forces the conjugating factor into $\{\pm1,\pm a\}$. Thus a specified output pair in the orbit has precisely two possible gates. If $p(g)$ is a gate mass, the probability of observing the output pair predicted by $g$ is $S_a(g)=p(g)+p(gC_a)$.
-
-The three conjugations $C_i,C_j,C_k$ are involutions with $C_jC_i=C_k$. From the output distributions for the three input pairs, each gate mass is
-
-$$
-p(g)=\big[S_j(g)+S_k(g)-S_i(gC_j)\big]/2 .
-$$
-
-An error of at most $\eta$ per paired event gives mass error at most $3\eta/2$. The inversion uses the same random gate acting on both inputs. Under conditionally independent instrumentation the preceding point indicators for the two signed outputs can be multiplied to estimate their joint event probability.
-
-Single-input measurements can miss two different transports even when every native input is tested in turn. At Poisson times of rate $\lambda>0$, independently draw uniform $u\in H$. One clock always multiplies by $u$ on the left and the other always multiplies on the right. Both compose exactly at arbitrary time splits. For every $z\in H$ the output in either clock is uniform on $H$ after a jump, and remains at $z$ if there are no jumps. If the same gate at time $t$ supplies both $y_1=g(1)$ and $y_i=g(i)$, the left clock always gives $\bar y_1y_i=i$. Conditional on at least one jump, the right clock meets this test with probability $4/24$. The difference in the two event probabilities is exactly $5(1-e^{-\lambda t})/6$. Hence two inputs sharing a gate suffice to identify an arbitrary bilateral action law with native inputs and signed outputs, and one input can fail in the worst case.
-
-`ARGUED` Three fixed input settings are also minimal when each record reuses just two native inputs. Take any $x,y\in H$. Put $w=\bar x y$ and write $L_u(z)=uz$. First apply $L_{\bar x}$ to send $(x,y)$ to $(1,w)$. For nonreal $w$, conjugation $C_w(z)=wz\bar w$ fixes $(1,w)$. Apply $L_x$ to return to the original coordinates. The resulting action $L_x C_w L_{\bar x}$ sends $z$ to $xw\bar x\,z\bar w$ and is a nonidentity action fixing $(x,y)$. If $w=\pm1$, every conjugation fixes $(1,w)$, so use $C_i$ in place of $C_w$. Each setting therefore groups the gates into fibers of size at least two and has at most $144$ possible outputs. Two fixed settings yield at most $2(144-1)=286$ independent probabilities, whereas an arbitrary law on $288$ gates has $287$ degrees of freedom. The observations are linear in the gate law, so there is a nonzero kernel vector of total mass zero. A small perturbation of the uniform law along it produces two positive gate laws with identical observations.
-
-For the three coordinate settings above the pointwise stability constant $3/2$ is attainable. On any right-multiplication orbit $gK$ of the four-element subgroup $K=\{1,C_i,C_j,C_k\}$, assign a mass difference $3\eta/2$ to $g$ and $-\eta/2$ to each of the other three gates. Give all remaining gates zero difference. The total difference vanishes and is attainable starting from the uniform law for sufficiently small $\eta>0$. Each event of the three settings collects a pair in a single orbit. Thus every event probability changes by at most $\eta$, while the mass at $g$ changes by exactly $3\eta/2$.
-
-A rational preparation outside the native orbit allows one input to label every bilateral action. Measure preparation cost by the height $\max_\ell|m_\ell|$ of a primitive integer representative $m$, and take the signed unit spinor $z=(i+2j+2k)/3$. `CERT` Its orbit has $288$ distinct outputs with minimum pairwise chord distance $1/3$. A full signed endpoint with chord error strictly below $1/6$ therefore identifies the gate in an individual record by nearest-point decoding. Gate frequencies over repeated records then estimate the random gate law. This experiment calls for an off-orbit preparation and full endpoint readings.
-
-`CERT` Height $2$ is minimal for this single-input design. Among the $80$ primitive vectors of height $1$, there are $48$ with orbit size $24$ and the remaining $32$ have orbit size $96$. Among primitive vectors of height exactly $2$, orbit sizes $96,144,288$ occur $224,144,96$ times, respectively. All $96$ preparations that distinguish the full group have the same minimum chord distance $1/3$. To reproduce the count with integers, form the $288$ distinct integer matrices $M_g$ whose columns are $2$ times the images of $1,i,j,k$ under each action $g$. Deduplicating $M_gm$ gives the orbit size for each $m$. Transitivity of the isometric action makes the minimum squared pairwise chord equal to $\min_{M_gm\ne2m}\|M_gm-2m\|^2/(4\|m\|^2)$.
-
-`ARGUED` For the same height-$2$ preparation $z=(i+2j+2k)/3$, suppose only signed binary score measurements are available. Recovering all $288$ gate masses then requires a minimum shared-endpoint depth of $10$. At step $j$, the reference $e_j$ may be chosen from past outcomes. Given the endpoint, the past outcomes and the current reference, the next reading obeys $\Pr(Y_j=s\mid q,Y_1,\ldots,Y_{j-1},e_j)=(1+s\langle q,e_j\rangle)/2$ for $s=\pm1$. For example, use a reference perpendicular to $q$ for both initial readings and choose a particular third reference exactly when their signs agree. Among records with that third reference, the probability of two positive signs is $1/2$, while the product of their conditional marginal probabilities is $1/4$. The probability of a given history is the product of its successive probabilities with the reference chosen at each step. The probability of any specified history of length $d$ is a coordinate polynomial of degree at most $d$. Conversely, successive coordinate references and products of outcomes on the same endpoint give every monomial of degree at most $d$ in expectation. The evaluation matrix of these polynomials on the orbit therefore determines which gate masses can be recovered.
-
-`CERT` Multiply every output coordinate by $6$ to obtain an integer vector $(x,y,z',w)$ of length $6$. Choose one representative from each of the $144$ antipodal pairs. For a fixed parity and maximum degree $d$, enumerate monomials of that parity through degree $d$. It suffices to retain powers of $w$ below $2$ because $w^2=36-x^2-y^2-(z')^2$. At $d=8,9,10$ the resulting integer evaluation matrices on the representatives have rational ranks $135,144,144$, respectively. Antipodal reflection splits coordinate functions into even and odd parts. Nine readings resolve the entire odd part, but $144-135=9$ even directions remain invisible. The visible subspace contains the constants, so a small perturbation of the uniform law along any invisible direction gives two indistinguishable positive gate laws. Ten readings span both parts, each of dimension $144$. This depth assumes a shared endpoint within a record and the stated binary measurements of linear scores.
-
-`ARGUED` If each binary measurement may use a signed score or a calibrated Hopf direction, the same single-input experiment has minimum shared-endpoint depth $5$. For $u,v\in\{i,j,k\}$ the directional mean is $v\cdot(q u\bar q)$. The nine means are the nine rotation-matrix entries. Together with the constant $\|q\|^2=1$ they span the homogeneous quadratics in the four real spinor coordinates. The diagonal entries and the squared norm separate the four coordinate squares. Sums and differences of paired off-diagonal entries separate the six cross terms. Factor an even-degree monomial into quadratics, using an additional signed linear reading for an odd-degree monomial. Taking conditionally independent products on the same endpoint and combining their means linearly gives every monomial through degree $10$ with at most $5$ readings. Conversely, any specified outcome history of four measurements has probability of degree at most eight, where the rank calculation above already gives invisible gate-mass directions. The depth comparison uses the same rational preparation, the same signed endpoint orbit and the same unknown gate law.
-
-`ARGUED` If only one reference is retained for a particular gate mass, the amplification of measurement error can be computed explicitly. Fix any one output $e$ of this height-$2$ preparation and retain only the raw moments of $x=\langle q,e\rangle$. `CERT` Across the $288$ outputs, $x$ attains every level $k/18$, $-18\le k\le18$, and the output at $x=1$ is unique. The mass of this gate is therefore $\mathbb E P(x)$, where
-
-$$
-P(x)=\frac{1}{36!}\prod_{k=-18}^{17}(18x-k)=\sum_{j=1}^{36}c_jx^j .
-$$
-
-The indicator vanishes at the other $36$ levels, so this mass alone requires moments through degree $36$ if only this reference is used. In detail, the lower-degree polynomial space omits the point indicator. A small perturbation in its orthogonal complement can preserve all lower moments while changing the target mass.
-
-If every nonconstant raw moment has error at most $\epsilon$, the mass error is at most $K\epsilon$. `CERT` The absolute coefficient sum is $K=1273764408881859402001/1861926758393856$, between $684110$ and $684111$. It is locally optimal for this raw-moment error model. The Vandermonde matrix on the $37$ levels is invertible. Starting from positive mass on every level, leave the zeroth moment fixed and change each remaining moment by $\epsilon\,\mathrm{sign}(c_j)$. For sufficiently small $\epsilon$ the recovered level masses stay positive. The target mass then changes by exactly $K\epsilon$. In this experiment the retained projection and its measurement precision determine the size of the error amplification.
-
-`ARGUED` The single-reference experiment can also be analyzed directly from the binary count. Make $n=36$ conditionally independent readings of the same endpoint and let $J$ count the positive outcomes. Given the endpoint, $J$ is binomial with success probability $p=(1+x)/2$. The allowed values are exactly $p=r/36$, $0\le r\le36$. The target is the mass of the top level $p=1$. Expand $L(p)=\prod_{r=0}^{35}(36p-r)/36!=\sum_{k=0}^{36}a_k p^k$ and set
-
-$$
-B_j=\sum_{k=0}^j a_k\,\binom{j}{k}/\binom{36}{k},\qquad 0\le j\le36.
-$$
-
-The binomial factorial-moment identity gives $\mathbb E(B_J\mid p)=L(p)={\bf1}_{p=1}$. This is the unique unbiased count statistic at the fixed depth. The conditional expectation of any count statistic is a Bernstein polynomial of degree at most $36$, and its values at the $37$ distinct choices of $p$ determine all coefficients. Averaging any unbiased order-sensitive statistic conditional on $J$ again gives $B_J$ and can only decrease variance.
-
-`CERT` Exact rational evaluation puts the smallest coefficient $B_{19}$ between $-5288,-5287$ and the largest $B_{20}$ between $5278,5279$. At the allowed middle level $p=1/2$ the target mass is zero, yet the standard deviation of $B_J$ lies between $4333,4334$. Under the requirement of unbiasedness for every endpoint law, this is the minimum standard deviation at the middle level with exactly $36$ readings per record at the fixed reference. The raw-moment error bound and the binary sampling noise quantify two separately reproducible precision costs.
-
-`ARGUED` An instrument allowing controlled bias can use a bounded binary decision directly. Retain the fixed reference above and make $n\ge1$ readings of a shared endpoint per record. The target gate always gives a positive outcome, and the largest positive-outcome probability for any other gate is $35/36$. Set $r=(35/36)^n$. Return $1/(1+r)$ if every outcome is positive and zero otherwise. At the target gate the conditional mean falls short of $1$ by $r/(1+r)$. At every other gate it is at most $r/(1+r)$. Thus the worst absolute bias for estimating the target mass under an arbitrary gate law is $r/(1+r)$.
-
-This is the smallest worst-case bias among all single-record estimators taking values in $[0,1]$. Write $b$ for the mean return on the all-positive record. A clock concentrated on the target has bias magnitude $1-b$. A clock concentrated on the nearest nontarget level generates the same record with probability $r$. Nonnegativity then gives bias at least $rb$. Minimizing the larger lower bound gives the choice above. Requiring bias at most $0<\epsilon<1/2$ takes depth
-
-$$
-n\ge\left\lceil\frac{\log((1-\epsilon)/\epsilon)}{\log(36/35)}\right\rceil .
-$$
-
-Averaging over $N$ independent records has standard deviation at most $1/[2(1+r)\sqrt N]$. The depth of one record controls a calculable bias, while the number of independent records controls the sampling fluctuation.
+- <a id="ou-order-erased-spinor-gap"></a>[Can one clock-only spinor fit both orders of the legs?](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-order-erased-spinor-gap)
+- <a id="ou-native-random-clock-moments"></a>[How do shared-endpoint readings recover the endpoint law and its coupling to displacement?](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-native-random-clock-moments)
+- <a id="ou-bilateral-gate-shared-inputs"></a>[Which native or rational inputs identify a random bilateral gate?](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-bilateral-gate-shared-inputs)
 
 ## 3.4.1.1.9.6 Signed zero readings under frame rotation {#readout-calibration-ou-right-spectral-orientations}
 

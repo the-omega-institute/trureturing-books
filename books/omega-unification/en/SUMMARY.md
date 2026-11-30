@@ -18,6 +18,8 @@
     - [3.4.1.1.7 Clocked Rectangles and Observer Readouts](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
     - [3.4.1.1.8 Ray Catalogues and Mirror Contrast](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
     - [3.4.1.1.9 Zero-Spectrum Readouts and Prime Smoothing](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
+    - [3.4.1.1.10 Spinor Clocks and Native Gate Readouts](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
+    - [3.4.1.1.11 Composable Smoothing Windows](ch03-s04-s11-composable-smoothing-windows.md)
 
 # Volume II Question 1: Gauge Crossing, Kinetic Traces, and Higgs Portals
 
