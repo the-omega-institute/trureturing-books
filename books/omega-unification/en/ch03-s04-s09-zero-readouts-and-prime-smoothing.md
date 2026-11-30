@@ -932,6 +932,10 @@ $$
 
 The first bound allows every remaining zero to hit, and the second uses only known cancellation events. Both inequalities also cover systematic shifts within the stated error budget. [Odlyzko's zero table and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+`CERT` How many independently prepared runs suffice to distinguish the two predictions in this window experiment? Draw fresh labels for each run, retain the angular error bound above, and let $M$ count the hits. In $3000$ runs classify $M\ge85$ as independent redrawing on the two legs and any smaller count as retention of one label. The two misclassification probabilities are below $0.0490$ for classifying retention as redrawing and $0.0473$ for classifying redrawing as retention. With $5898$ runs and the decision rule $M\ge167$ for redrawing, the respective bounds drop to $0.00970$ and $0.00997$.
+
+Independence is required across preparations of zero labels. The instrument's angular errors may be correlated across runs as long as each satisfies the stated bound. Under retention, a hit must come from a label outside the first $1500$ entries. Under redrawing, choosing opposite signs of the same entry among the first $8$ always produces a hit. These label events bound the hit indicator from above and below, respectively, on each run. Let $B(n,p)$ denote a binomial random variable. For a threshold $k$, the two misclassification risks are bounded by $\Pr[B(n,0.023501)\ge k]$ and $\Pr[B(n,0.033570)< k]$. Direct summation of the binomial tails gives the displayed numerical bounds for the two specified preparations.
+
 `ARGUED` A single cosine reading of the total phase can also distinguish the two half-step preparations. Let $\Theta$ have the symmetric Cayley law normalized by the Li coefficient, and set $Y=\cos(\Theta/2)$ and $c_*=\cos(\theta_1/2)>0$. With the same label and sign on both halves, the mean cosine is $S=\mathbb E\cos\Theta=\lambda_2/(2\lambda_1)-1$. For independent redraws symmetry and the cosine addition formula give mean $I=(\mathbb EY)^2$. With $v=1-S$ and $u=1-\mathbb EY$,
 
 $$
