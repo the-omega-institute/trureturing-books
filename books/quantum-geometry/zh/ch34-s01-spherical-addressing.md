@@ -22,7 +22,15 @@
 **方位角转一圈：每一条盲圈都经过的只有极轴。** 观察者站在北极，青色虚线的盲圈随 $\phi$ 绕紫色竖轴转动，淡青色的线是已经走过的盲圈；它们只在 $\pm\mathbf{e}_3$ 相交，北极上的两道影子始终重合在 $\cos\theta$。
 :::
 
-在形式化内核中，为什么三维空间里任意两根轴总能立起一根公共单位法向量、任意两根不共线轴的整圆旋转有限字足以走遍全部保定向正交变换，且作用在状态上的演化步总是等价于把测量效应向观察者一侧对偶拉回？下面这条合取定理将这三块基石严密锁定在同一座证明基座之上。
+把极角和方位角都取为 $90^\circ$。绕 $\mathbf{e}_2$ 的凯莱转动 $r(x,y,z)=(z,y,-x)$ 先把 $\mathbf{e}_3$ 送到 $\mathbf{e}_1$，随后绕 $\mathbf{e}_3$ 的转动 $s(x,y,z)=(-y,x,z)$ 把它送到 $\mathbf{e}_2$。在这两种转动可达的六个坐标端点上，要求每次转动都能直接更新端点读数。也就是说，读数相同的两点经过同一种转动以后，读数仍须相同。
+
+若两个正交端点的读数相同，反复绕第一个端点的轴做四分之一转，第二个端点就会走遍与第一个端点正交的四个端点，它们都归入同一类。绕第二个端点的轴做半周转，再并入第一个端点的对跖点。这些转动都可由 $r,s$ 合成，例如 $rsr^{-1}$ 绕 $\mathbf{e}_1$ 转动。于是合并任何一对正交端点都会使六点读数全相同。若要区分 $\mathbf{e}_1$ 与 $\mathbf{e}_2$，每类最多两点，同类两点必须互为对跖，因此至少要有三种可能的读数。读出三根无向轴恰好达到这个下界，且两种转动都能通过置换这三类来更新读数。
+
+把六个端点当作单位状态，用它们在正交记忆窗上的投影范数平方作为读数。取 $\mathcal{W}_M=\operatorname{span}(\mathbf{e}_3)$ 时，$\mathbf{e}_1$ 与 $\mathbf{e}_2$ 的窗内份额都是 $0$。取 $\mathcal{W}_M=\operatorname{span}((0,12,17))$ 时，三根轴的窗内份额依次是 $0$、$144/433$、$289/433$。转动时只需置换这三个读数。[记忆窗的正交分解](ch38-s12-spacetime-motion-equivalence-and-memory-schur-split.md#sec-ch38-12-2)
+
+若读数取自累积旋转，则只记录它置换三根无向轴的奇偶性就能区分 $r$ 与 $sr$。两次四分之一转各交换两根轴，故 $r$ 的轴置换为奇，$sr$ 的为偶。由于 $s$ 固定 $\mathbf{e}_3$，$r$ 与 $rs$ 到达同一端点，轴置换的奇偶性却不同。[六点算例的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264478154)
+
+下列定理允许绕两根不共线轴分别做整圆旋转，并给出三维公共单位法向量与测量效应的对偶拉回公式。
 
 ::: {.theorem #thm-ch34-perpendicular-axis-and-pullback title="三维公共单位法线、双轴旋转有限字生成与观察者迹拉回恒等式" lean="D5/S3/Geometry/TwoAxisFiniteRotation.unit_perpendicular_pair D5/S3/Geometry/TwoAxisFiniteRotation.two_axis_finite_word D5/S3/Quantum/Dynamics/ObserverPullbackTraceIdentity.observer_pullback_trace_identity"}
 在 `trureturing` 冻结的三维双轴有限旋转几何模块与有限维量子动力学拉回模块中，记 $\mathrm{Space} = \operatorname{EuclideanSpace}\;\mathbb{R}\;(\operatorname{Fin} 3)$ 为三维实内积空间，$\mathrm{Orthogonal} = (\mathrm{Space} \simeq_{\ell i}[\mathbb{R}] \mathrm{Space})$ 为其上的实线性等距同构群，$\operatorname{determinant}(R) = \det(R.\mathrm{toLinearMap})$ 为行列式，$\operatorname{axisCircle}(a) = \{R \in \mathrm{Orthogonal} \mid \operatorname{determinant}(R) = 1 \land R(a) = a\}$ 为固定轴 $a$ 的保定向整圆旋转子群，$\operatorname{IsAxisWord}(a, b, l)$ 表示列表 $l \in \operatorname{List}(\mathrm{Orthogonal})$ 中每个元素均属于 $\operatorname{axisCircle}(a) \cup \operatorname{axisCircle}(b)$。以下三项结论同时成立：
