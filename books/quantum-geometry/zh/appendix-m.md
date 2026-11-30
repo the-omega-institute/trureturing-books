@@ -15,9 +15,26 @@ $$
 
 令 $s_\pm=1/2\pm\epsilon+it$。[统一 ζ 反射估计](lean:D5/S3/Weil/Analytic/NymanZetaReflectionBound.zeta_reflection_norm_le)给出一个 $K>0$，使得对所有 $t\in\mathbb R$ 和 $0\le\epsilon\le1/4$ 都有 $|\zeta(s_-)|\le K(1+|t|)^\epsilon|\zeta(s_+)|$。完备 ζ 函数的反射关系把这一步归结为 Gamma 因子的比值。乘积形式在共同零点处也成立，在 $\zeta(s_+)\ne0$ 时可以除以右侧的 ζ 模值。
 
-Báez–Duarte 先将 $f_{2\epsilon,N}=\sum_{a\le N}\mu(a)a^{-2\epsilon}\rho_a$ 乘以 $x^{-\epsilon}$，再在临界线上取 Mellin 变换。式 (2.7) 将变换写成 $-\zeta(s_-)/s_-$ 乘以有限和 $\sum_{a\le N}\mu(a)a^{-s_+}$。[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出右半临界带上的零点排除，再用 Möbius 狄利克雷级数在该半平面内的收敛判据，有限和趋于 $1/\zeta(s_+)$。原文用引理 2.1 与 Lindelöf 型增长界，对固定 $0<\epsilon<1/4$ 得到大小为 $O_\epsilon((1+|t|)^{-1+2\epsilon})$ 的平方可积控制函数。该控制函数的平方在 $\epsilon=1/4$ 时积分发散。[Báez–Duarte，§2，式 (2.6)–(2.8)](https://arxiv.org/abs/math/0202141v2)
+**固定阻尼的截断速率。** 取 $\rho_a(x)=\{1/(ax)\}$、$\chi=\mathbf1_{(0,1]}$，并沿用 $f_{2\epsilon,N}=\sum_{a\le N}\mu(a)a^{-2\epsilon}\rho_a$。记去掉截断的逐点级数为 $f_{2\epsilon}$。对每个 $x>0$，当 $a>1/x$ 时有 $\rho_a(x)=1/(ax)$，故该级数绝对收敛。以下推导使用临界线定理 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)。
 
-也可在同一有限伸缩空间中使用一阶 Riesz 权重 $1-a/X$。令 $S_X(t)=\sum_{1\le a\le\lfloor X\rfloor}\mu(a)a^{-s_+}(1-a/X)$。移线估计给出：固定 $0<\epsilon<1/2$、$0<b<\epsilon$ 和 $\delta>0$，存在单个 $C>0$，对所有实数 $X\ge1$ 与 $t$ 都有
+固定 $0<\epsilon\le1/4$。对任意固定 $\eta>0$，Báez–Duarte 引理 2.1 中的 Balazard–Saias 估计取 $\alpha=1/2$、$\delta=\epsilon$，给出
+
+$$
+\sum_{a\le N}\mu(a)a^{-s_+}-\frac{1}{\zeta(s_+)}
+=O_{\epsilon,\eta}\bigl(N^{-\epsilon/3}(1+|t|)^\eta\bigr).
+$$
+
+由原文式 (2.7)，$x^{-\epsilon}f_{2\epsilon,N}$ 的临界线 Mellin 变换为上述有限和乘 $-\zeta(s_-)/s_-$。由反射界和 RH 下的 Lindelöf 界，$\lvert\zeta(s_-)\rvert\ll_{\epsilon,\eta}(1+|t|)^{\epsilon+\eta}$。又有 $\lvert s_-\rvert^{-1}\ll(1+|t|)^{-1}$，所以变换与其逐点极限之差至多为 $O_{\epsilon,\eta}(N^{-\epsilon/3}(1+|t|)^{-1+\epsilon+2\eta})$。取 $2\eta<1/2-\epsilon$，其平方关于 $t$ 可积，包含 $\epsilon=1/4$。每个加权有限和在零处为 $O(x^{-\epsilon})$，在无穷处为 $O(x^{-1-\epsilon})$，故满足上述 Mellin–Plancherel 恒等式的绝对收敛与平方可积条件。恒等式将变换的 $L^2$ 柯西性传回原空间，逐点极限辨认出 $L^2$ 极限。于是
+
+$$
+\|x^{-\epsilon}(f_{2\epsilon,N}-f_{2\epsilon})\|_2
++\|f_{2\epsilon,N}-f_{2\epsilon}\|_2
+\ll_\epsilon N^{-\epsilon/3}.
+$$
+
+去权时，在 $(0,1]$ 乘 $x^\epsilon$ 只会缩小范数，在 $(1,\infty)$ 则直接用尾和 $x^{-1}\sum_{a>N}a^{-1-2\epsilon}\ll_\epsilon x^{-1}N^{-2\epsilon}$。端点 $\epsilon=1/4$ 得到 $N^{-1/12}$ 的范数误差。这里的常数允许依赖固定的阻尼参数。 [Báez–Duarte，§2，引理 2.1 与式 (2.7)](https://arxiv.org/abs/math/0202141v2)
+
+**一阶 Riesz 加权截断。** 在同一有限伸缩空间中，可给第 $a$ 项乘上权重 $1-a/X$。令 $S_X(t)=\sum_{1\le a\le\lfloor X\rfloor}\mu(a)a^{-s_+}(1-a/X)$。移线估计给出：固定 $0<\epsilon<1/2$、$0<b<\epsilon$ 和 $\delta>0$，存在单个 $C>0$，对所有实数 $X\ge1$ 与 $t$ 都有
 
 $$
 |S_X(t)-1/\zeta(s_+)|\le C X^{-b}(1+|t|)^\delta.
@@ -25,7 +42,57 @@ $$
 
 移线停在实部 $-b$，所以倒数 ζ 所取的实部至少为 $1/2+\epsilon-b$。该半平面上除 ζ 的极点外无零点，倒数在极点处解析延拓，因此移线只取 Perron 核在零点的留数。[主仓形式化](https://github.com/the-omega-institute/trureturing/issues/36666)
 
-对固定 $0<\epsilon<1/4$，取 $\delta=1/8$。右侧 ζ 增长界在大高度给出指数 $1/8$ 的控制，低高度由连续性覆盖。再用反射界，可将乘以 $\zeta(s_-)/s_-$ 后的平方误差控制在 $O_{\epsilon,b}(X^{-2b}(1+|t|)^{-3/2+2\epsilon})$。此处用了 $|s_-|\ge(1+|t|)/5$。积分得 $O_{\epsilon,b}(X^{-2b})$。这是书面推导，仍待将这一整条估计、有限加权合成的 Mellin 恒等式和正半轴收敛在 Lean 中接起来。这里的常数可依赖 $\epsilon$ 和 $b$，随后令 $\epsilon$ 趋于零需要单独控制极限 ζ 比值。[右侧 ζ 增长界](https://github.com/the-omega-institute/trureturing/blob/36e92a1039e6eb40dbe924fd04397a7fc0b97ba7/D5/S3/Weil/ZetaPntBounds/MobiusBoundaryClusterExclusion.lean#L474)
+对固定 $0<\epsilon\le1/4$，取 $\delta=1/16$。右侧 ζ 增长界在大高度给出指数 $1/16$ 的控制，低高度由连续性覆盖。再用反射界，可将乘以 $\zeta(s_-)/s_-$ 后的平方误差控制在 $O_{\epsilon,b}(X^{-2b}(1+|t|)^{-7/4+2\epsilon})$。此处用了 $|s_-|\ge(1+|t|)/5$。积分得 $O_{\epsilon,b}(X^{-2b})$。这是书面推导，仍待将这一整条估计、有限加权合成的 Mellin 恒等式和正半轴收敛在 Lean 中接起来。这里的常数可依赖 $\epsilon$ 和 $b$，随后令 $\epsilon$ 趋于零需要单独控制极限 ζ 比值。[右侧 ζ 增长界](https://github.com/the-omega-institute/trureturing/blob/36e92a1039e6eb40dbe924fd04397a7fc0b97ba7/D5/S3/Weil/ZetaPntBounds/MobiusBoundaryClusterExclusion.lean#L474)
+
+**阻尼趋零时的 Poisson 能量。** 令 $s_0=1/2+it$，$\xi(s)=A(s)\zeta(s)$，其中 $A(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$。置 $\Xi(z)=\xi(1/2+iz)$。在 RH 下，$\Xi$ 的配对 Hadamard 乘积为 $\Xi(0)\prod_{\gamma>0}(1-z^2/\gamma^2)^{m_\gamma}$，其中 $\gamma$ 遍历不同的正零点纵坐标，$m_\gamma$ 为解析重数。由 $\sum_{\gamma>0}m_\gamma/\gamma^2<\infty$，乘积在紧集上一致收敛。商
+
+$$
+B_\epsilon(z)=\frac{\Xi(z-i\epsilon)}{\Xi(z+i\epsilon)}
+$$
+
+在上半平面解析且模不超过一。每个实零点到 $z+i\epsilon$ 的距离至少等于它到 $z-i\epsilon$ 的距离，比较各配对因子即可。实边界上，共轭对称给出 $|B_\epsilon(t)|=1$。对 $P_a(t)=a/[\pi(t^2+a^2)]$ 和 $a>0$，将有界调和函数 $\Re B_\epsilon$ 的 Poisson 公式代入 $|1-B_\epsilon|^2$，得到
+
+$$
+\int_{\mathbb R}|1-B_\epsilon(t)|^2P_a(t)\,dt
+=2(1-\Re B_\epsilon(ia)).
+$$
+
+取 $a=1/2$。由 $\xi(s)=\xi(1-s)$，右侧为 $2(1-\xi(1-\epsilon)/\xi(1+\epsilon))=4\epsilon\,\xi'(1)/\xi(1)+O(\epsilon^2)$。加权误差的 Mellin 读数是 $\mathcal M\bigl(x^{-\epsilon}f_{2\epsilon}+\chi\bigr)(s_0)=(1-\overline{B_\epsilon(t)}Q_\epsilon(t))/s_0$，其中 $Q_\epsilon(t)=A(s_+)s_0/(A(s_-)s_-)$。在固定带 $1/4\le\Re s\le3/4$ 上，Gamma 对数导数给出 $|A'(s)/A(s)|\ll\log(2+|\Im s|)$。沿横向线段积分，再估计指数之差，可得 $|Q_\epsilon(t)-1|\ll\epsilon\log(2+|t|)(2+|t|)^{C\epsilon}$，其中 $C$ 为常数。对充分小的 $\epsilon$，$(Q_\epsilon-1)/s_0$ 在 $L^2(dt/(2\pi))$ 的范数为 $O(\epsilon)$。同时 $dt/(2\pi|s_0|^2)=P_{1/2}(t)\,dt$，故去掉 $Q_\epsilon$ 后的平方范数等于上述 Poisson 能量。交叉项为 $O(\epsilon^{3/2})$，于是
+
+$$
+\|x^{-\epsilon}f_{2\epsilon}+\chi\|_2^2
+=4\frac{\xi'(1)}{\xi(1)}\epsilon+O(\epsilon^{3/2})
+=2(2+\gamma_{\mathrm E}-\log(4\pi))\epsilon+O(\epsilon^{3/2}).
+$$
+
+最后一步在 $s=1$ 展开 $\zeta(s)$ 与 $A(s)$，使用 $\Gamma'(1/2)/\Gamma(1/2)=-\gamma_{\mathrm E}-2\log2$。这里 $\gamma_{\mathrm E}$ 为欧拉常数。
+
+**去权后读出重数。** 有限去权逼近的 Mellin 变换使用 $\sum_{a\le N}\mu(a)a^{-s_0-2\epsilon}$。此级数在 RH 下逐点趋于 $1/\zeta(s_0+2\epsilon)$，固定阻尼的 $L^2$ 收敛给出去权误差的变换 $(1-\zeta(s_0)/\zeta(s_0+2\epsilon))/s_0$。完备化将该 ζ 比值写为 $\overline{B_\epsilon(t+i\epsilon)}A(s_0+2\epsilon)/A(s_0)$。对充分小的 $\epsilon$，同一对数导数估计将移除 $A$ 比值的范数误差控制为 $O(\epsilon)$。
+
+令 $\mathcal Z$ 为不同的带符号零点纵坐标集合，$c_m=\binom{2m}{m}/4^m$。把 Poisson 公式用于 $B_\epsilon(\,\cdot+i\epsilon)$，再用配对乘积写出模平方，得到
+
+$$
+\begin{aligned}
+\int_{\mathbb R}|1-B_\epsilon(t+i\epsilon)|^2P_a(t)\,dt
+&=2\left(1-\frac{\Xi(ia)}{\Xi(i(a+2\epsilon))}\right)\\
+&\quad-\int_{\mathbb R}\left[1-\prod_{\gamma\in\mathcal Z}
+\left(\frac{(t-\gamma)^2}{(t-\gamma)^2+4\epsilon^2}\right)^{m_\gamma}\right]P_a(t)\,dt.
+\end{aligned}
+$$
+
+第一项的 $\epsilon$ 系数为 $4\partial_a\log\Xi(ia)=4\pi\sum_{\gamma\in\mathcal Z}m_\gamma P_a(\gamma)$，可在乘积中逐项求导。第二项中，单个重数为 $m$ 的零点令 $t=\gamma+2\epsilon u$，由支配收敛和分部积分得到系数
+$2P_a(\gamma)\int_{\mathbb R}[1-(u^2/(1+u^2))^m]\,du=4\pi m c_m P_a(\gamma)$。
+有限多个不同纵坐标的系数相加。每对不同纵坐标中，$t$ 至少离其中一个有两者间距的一半，因而该因子的亏损为 $O(\epsilon^2)$，与另一因子亏损相乘再积分为 $O(\epsilon^3)$。
+
+对无穷尾，用各因子亏损之和控制乘积亏损，并用 $1-(1-u)^m\le mu$。Poisson 卷积 $P_a*P_{2\epsilon}=P_{a+2\epsilon}$ 使尾部积分除以 $\epsilon$ 后至多为 $2\pi\sum_{\gamma\,\mathrm{在尾部}}m_\gamma P_{a+2\epsilon}(\gamma)$。对小 $\epsilon$，可用可和的常数倍 $m_\gamma P_a(\gamma)$ 一致控制每一项，故可以先处理有限和，再令纵坐标截断趋于无穷。取 $a=1/2$，将两项相减并传回 Mellin 范数，得
+
+$$
+\|f_{2\epsilon}+\chi\|_2^2
+=2\epsilon\sum_{\gamma\in\mathcal Z}
+\frac{m_\gamma(1-c_{m_\gamma})}{\gamma^2+1/4}+o(\epsilon).
+$$
+
+去权与加权首项系数之比，是按 $m_\gamma/(\gamma^2+1/4)$ 加权的 $1-c_{m_\gamma}$ 平均值。由 $c_1=1/2$ 且 $c_m$ 严格递减，该比值至少为 $1/2$，等号当且仅当所有非平凡零点均为单零点。固定阻尼的截断率与这两个小阻尼首项均为书面推导。 [推导与复核登记](https://github.com/the-omega-institute/trureturing-books/issues/4665)
 
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="零尾部配平与首个 Li 速率的保留（手工推导）"}
 上尾部可以精确消去，但须分别核对趋零与尖锐速率。沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的记号，对 $N\ge1$ 与实系数 $c=(c_1,\ldots,c_N)$，令
@@ -401,7 +468,7 @@ Jensen 圆盘估计先将同一窗口中 $\operatorname{Re}\rho\ge1/2$ 的重数
 :::
 
 ::: {.remark #rem-appm-burnol-li-multiplicity-penalty title="Burnol–Li 重零点惩罚与子序列速率（文献结果与手工推导）"}
-沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的全空间距离 $d_N$。先用外部已核验的 RH（[@conj-riemann-hypothesis]）；记 $\mathcal Z$ 为互异非平凡零点的集合，包含正、负两种虚部，$m_\rho\ge1$ 为解析重数。由 [@prop-ch34-li-sagitta-frozen] 第 2、3 款的冻结质量恒等式，再用 $\rho(1-\rho)=|\rho|^2$，手工得到
+沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的全空间距离 $d_N$。应用冻结定理 [@conj-riemann-hypothesis]；记 $\mathcal Z$ 为互异非平凡零点的集合，包含正、负两种虚部，$m_\rho\ge1$ 为解析重数。由 [@prop-ch34-li-sagitta-frozen] 第 2、3 款的冻结质量恒等式，再用 $\rho(1-\rho)=|\rho|^2$，手工得到
 
 $$
 C_{\mathrm{Li}}:=2\lambda_1
@@ -561,7 +628,7 @@ $$
 
 保持重数的反射 $\rho\mapsto1-\bar\rho$ 交换 $A,B$，因此 $\sum_\rho m_\rho/B=S_1$。Li 公式中的复级数由其冻结的 `HasSum` 绝对收敛；右侧非负级数又被 $\frac12\sum_\rho m_\rho(A^{-1}+B^{-1})=S_1$ 控制。故可求和取实部，得到 $S_1-C_{\mathrm{Li}}=D_{\mathrm{off}}$；再加上 $S_2-S_1=E$ 即得第二式。$\square$
 
-因此 $D_{\mathrm{off}}=0$ 当且仅当所有非平凡零点均在临界线上，而 $E=0$ 当且仅当它们均单重。精确取等 $S_2=C_{\mathrm{Li}}$ 当且仅当这两个条件同时成立；在正文已知的 RH 下，剩余差恰为 $E$。这分清了独立定位机制与定位之后的单重性问题，没有证明取等。
+因此 $D_{\mathrm{off}}=0$ 当且仅当所有非平凡零点均在临界线上，而 $E=0$ 当且仅当它们均单重。精确取等 $S_2=C_{\mathrm{Li}}$ 当且仅当这两个条件同时成立；由冻结定理 [@conj-riemann-hypothesis]，剩余差恰为 $E$。这分清了独立定位机制与定位之后的单重性问题，没有证明取等。
 
 该分解也保留有限证书。对任意 $H\ge4$，取包含全部 $|\operatorname{Im}\rho|\le H$ 零点、使用实际重数的完整有限集 $F_H$，令 $E_H,D_{\mathrm{off},H}$ 为相应截断。它及其补集均在反射下闭合，且上述 Li 实部核为正，故
 
@@ -672,7 +739,7 @@ $$
 
 这些均是上述分解的手工推论，未另经 Lean 核验。它们没有提供 $\Delta\le\varepsilon$；计算有限部分时仍须使用完整零点表、实际解析重数和覆盖余下零点的尾界。任意截取而不在反射与共轭下闭合的点组，不能冒充这里的完整轨道。
 
-**试探序列先定位，再限制重数（手工推论）。** 本段不以外部 RH 为前提。设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，且 $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。若某个实数 $\varepsilon\ge0$ 满足
+**试探序列先定位，再限制重数（手工推论）。** 本段独立推出零点定位。设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，且 $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。若某个实数 $\varepsilon\ge0$ 满足
 
 $$
 A:=\liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon<\infty,
@@ -762,7 +829,7 @@ $$
 :::
 
 ::: {.problem #prob-appm-nyman-first-li-subsequence-rate title="达到第一 Li 质量的试探子序列"}
-在不调用外部 RH、也不预设 $\zeta'(\rho)\ne0$ 或以此为前提的负导数矩估计的条件下，构造 $N_j\to\infty$、$v_j\in V_{N_j}$ 及全空间误差上界 $U_j$，使 $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$。这已足以由 [@rem-appm-burnol-li-multiplicity-penalty] 同时推出 RH 定位与单零点猜想，却弱于证明全部尺寸上的精确渐近律 $d_N^2\sim C_{\mathrm{Li}}/\log N$；本书没有给出这一构造。
+在不调用冻结定理 [@conj-riemann-hypothesis]、也不预设 $\zeta'(\rho)\ne0$ 或以此为前提的负导数矩估计的条件下，构造 $N_j\to\infty$、$v_j\in V_{N_j}$ 及全空间误差上界 $U_j$，使 $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$。这已足以由 [@rem-appm-burnol-li-multiplicity-penalty] 同时推出 RH 定位与单零点猜想，却弱于证明全部尺寸上的精确渐近律 $d_N^2\sim C_{\mathrm{Li}}/\log N$；本书没有给出这一构造。
 :::
 
 其余窗口与谱扰动的技术证明按所处理的算术对象组织：
