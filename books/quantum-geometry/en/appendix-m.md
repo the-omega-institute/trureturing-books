@@ -4,6 +4,19 @@ In [Section 31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md), we traced t
 
 Finite approximation errors provide another kind of window: they restrict the rectangles in which hypothetical zeros could lie. The [annulus certificate in §31.3](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md#rem-ch34-nyman-beurling-remainder) is most transparent in the Cayley disk. We first turn a trial function's integral into a finite rational certificate, then translate the error threshold back to real part and height, distinguishing endpoints inside the rectangle from limits on its open boundary. The [planar polygon construction in M.5.1](appendix-m-nyman-planar-certificates.md) retains shared anchor-error directions and uses the four directions of the actual residues to compute the worst inverse energy.
 
+**From critical-line estimates to the Nyman norm.** The aim of natural-dilation approximation is convergence of finite syntheses in $L^2(dx)$ on the positive half-line. Let $f$ be a complex function in this space satisfying $\int_0^\infty |f(x)|x^{-1/2}\,dx<\infty$. Write $\mathcal M f(s)=\int_0^\infty x^{s-1}f(x)\,dx$. The [critical-line Mellin–Plancherel identity](lean:D5/S3/Weil/Analytic/NymanMellinL2.mellin_critical_norm_sq) gives
+
+$$
+\|f\|_2^2=\int_{\mathbb R}|\mathcal M f(1/2-2\pi i\xi)|^2\,d\xi
+=\frac{1}{2\pi}\int_{\mathbb R}|\mathcal M f(1/2+it)|^2\,dt.
+$$
+
+Under $x=e^u$, the half-density $e^{u/2}f(e^u)$ preserves the original $L^2$ norm in logarithmic coordinates. Weighted absolute convergence also puts this half-density in $L^1(du)$, so its ordinary Fourier integral gives the critical-line readout. Bounds on the frequency integral then directly control the half-line error.
+
+Set $s_\pm=1/2\pm\epsilon+it$. The [uniform ζ reflection estimate](lean:D5/S3/Weil/Analytic/NymanZetaReflectionBound.zeta_reflection_norm_le) supplies one $K>0$ such that $|\zeta(s_-)|\le K(1+|t|)^\epsilon|\zeta(s_+)|$ for every $t\in\mathbb R$ and $0\le\epsilon\le1/4$. The completed zeta functional equation reduces this step to the ratio of two Gamma factors. The product inequality holds at common zeros and gives the quotient estimate wherever $\zeta(s_+)\ne0$.
+
+Báez–Duarte multiplies $f_{2\epsilon,N}=\sum_{a\le N}\mu(a)a^{-2\epsilon}\rho_a$ by $x^{-\epsilon}$ before taking the Mellin transform on the critical line. Equation (2.7) writes the result as $-\zeta(s_-)/s_-$ times the finite sum $\sum_{a\le N}\mu(a)a^{-s_+}$. By the critical-line theorem [@conj-riemann-hypothesis] and the convergence criterion for the Möbius Dirichlet series in this half-plane, the sum tends to $1/\zeta(s_+)$, and the reflection estimate controls the limiting zeta ratio. For fixed $0<\epsilon<1/4$, transferring convergence of the finite syntheses back to $L^2$ also requires a square-integrable majorant uniform in the cutoff $N$. The paper uses Lemma 2.1 and a Lindelöf-type growth bound to get a majorant of order $O_\epsilon((1+|t|)^{-1+2\epsilon})$. This step remains to be formalized. The reflection bound includes $\epsilon=1/4$, where the square of this majorant has a divergent integral. [Báez–Duarte, §2, equations (2.6)–(2.8)](https://arxiv.org/abs/math/0202141v2)
+
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="Zero-Tail Balancing and Preservation of the First-Li Rate (Manual derivation)"}
 The upper tail can be removed exactly, but convergence to zero and a sharp rate require separate checks. Use the notation of [@prop-ch34-nyman-beurling-frozen-facts]. For $N\ge1$ and real coefficients $c=(c_1,\ldots,c_N)$, put
 

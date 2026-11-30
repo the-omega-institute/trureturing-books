@@ -1,6 +1,59 @@
 # Regge Stability Regions and Four-Graviton Tests
 
-This appendix continues [Section 10.3.6](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization). The first section gives stability certificates for local parameter rectangles. The second extends the analysis to the full momentum zone, the zero-shift stability band, and on-shell scattering.
+This appendix develops the confluent readings for the finite rate model of [Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear), then continues the stability and on-shell scattering tests of [Section 10.3.6](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization) for local parameter rectangles, the full momentum zone, and the zero-shift band.
+
+## Seven volume readings with a common rate marginal {#sec-ou-appa-regge-seven-reading-bound}
+
+Take radial power $k=1$. The volume is $v=V$, and the shape $T=S_R/\sqrt V$ takes values $-1,2$ with marginal probabilities $2/3,1/3$ before tilting. Both branches have couplings $\beta_\pm=\pm h$ and share the marginal law of $U$, supported on at most three slots in $0\le U\le D<\infty$. The conditional shape probabilities may vary with the branch and with $h$. The compensated rate is $7/2+h^2U$, and the bare rate is $7/2+h^2(1+U)$. Write $t=b+7/2>0$, $s=t^{-1/2}$, $z=h\sqrt v$, and $w=z^2$. Then
+
+$$
+H_\pm(z)=\mathbb E_\pm e^{\pm Tz-(1+U)z^2},\qquad
+Z_\pm(b)=\int_0^\infty e^{-tv}H_\pm(h\sqrt v)\,dv,\qquad
+m_\pm=-\partial_b\log Z_\pm .
+$$
+
+Take seven ordered nodes $s_1\le\cdots\le s_7$ in a fixed interval $0<a\le s\le A<\infty$. Record the Newton divided differences $[s_1,\ldots,s_{r+1}]G_\pm$ for $r=0,\ldots,6$, where $G_\pm(s)=t m_\pm(b)$. Use the confluent values at repeated nodes. If all nodes coincide, the seven readings are $G_\pm^{(r)}(s_1)/r!$. They can also be computed by an invertible triangular transformation of the mean and its first six shift derivatives at one shift.
+
+**A uniform eleventh-order bound (hand derivation, `ARGUED`).** Write $A_\pm(w),B_\pm(w)$ for the conditional Laplace transforms of $U$ given $T=-1,2$. A bar denotes the branch average, and $a_0=(A_+-A_-)/2$. The common rate marginal gives $(B_+-B_-)/2=-2a_0$. Expanding the two shape terms yields
+
+$$
+H_+(z)-H_-(z)=\frac43 e^{-w}\left[\sinh z\bigl(\cosh z\,\bar B-\bar A\bigr)+(\cosh z-\cosh 2z)a_0\right].
+$$
+
+Let $W$ be the sum of independent exponential variables with means $4/[\pi^2(2i-1)^2]$ for $i\ge1$. The means are summable, and for small enough $\sigma>0$ the product of their positive exponential moments is bounded by $\exp(2\sigma\sum_i4/[\pi^2(2i-1)^2])$. The hyperbolic cosine product gives $\mathbb E e^{-wW}=1/\cosh\sqrt w$, analytic near zero. Let $U_A,U_B$ have the averaged conditional laws and take $W$ independent of $U_A$. Then $\cosh z\,\bar B-\bar A=\cosh z\sum_{j\ge1}(-1)^{j+1}\Delta_j w^j/j!$, with $\Delta_j=\mathbb E(U_A+W)^j-\mathbb E U_B^j$. [Hyperbolic cosine product](https://dlmf.nist.gov/4.36.E2)
+
+Pad the common support to $u_1\le u_2\le u_3$ and set $P(u)=(u-u_1)(u-u_2)^2(u-u_3)^2=\sum_{j=0}^5p_j u^j$. Then $P(U_B)=0$. Given $U_A=u$, one has $P(u+W)\ge W q(W)^2$ for a monic quadratic $q$. Invert $\cosh\sqrt w$ by the Cauchy product of Omega Mathematics, Section 8.1. The moments through order five are $\mu_j=(1,1/2,5/12,61/120,277/336,50521/30240)_j$. The monic quadratic orthogonal to $1,W$ under weight $W$ is $q_*(W)=W^2-505W/203+4289/4060$. Thus $\sum_{j=1}^5p_j\Delta_j\ge\mathbb E[Wq_*(W)^2]=601649/3836700$. Bounding the sum of absolute nonconstant coefficients gives
+
+$$
+\max_{1\le j\le5}|\Delta_j|\ge d,\qquad d=\frac{601649}{3836700\bigl((1+D)^5-D^5\bigr)} .
+$$
+
+Write $a_0(w)=\alpha_1 w+\alpha_2 w^2+O(w^3)$. For $f(u)=e^{-uw}$, Newton interpolation gives $a_0=\alpha_1 f_1+\alpha_2 f_2$, where $f_1=-[u_1,u_2]f+(u_1+u_2)[u_1,u_2,u_3]f$ and $f_2=2[u_1,u_2,u_3]f$. The signed half-difference of the conditional laws has mass zero and first two moments $-\alpha_1,2\alpha_2$. The formulas extend continuously through coalescence. Averaging derivatives over convex combinations of the nodes gives $|f_1|\le |w|(1+D|w|)e^{D|w|}$ and $|f_2|\le |w|^2e^{D|w|}$.
+
+Changing variables to $y=tv$ gives $Q_\pm(\eta)=t Z_\pm(b)=\int_0^\infty e^{-y}H_\pm(\eta\sqrt y)\,dy$, with $\eta=hs$. On the complex disk $|\eta|\le R=\min(1/8,1/(2\sqrt{1+D}))$, the integrand is bounded by $e^{-5y/8+1/8}$ using $\sqrt y\le(y+1)/2$. Thus $|Q_\pm|<2$, and the linear term vanishes. For $|\eta|\le\rho=R/3$, the Cauchy bound gives $|Q_\pm-1|\le1/3$. Set $C_0=\int_0^1[(1-\tau)Q_-+\tau Q_+]^{-1}\,d\tau$. Then $\log Q_+-\log Q_-=C_0(Q_+-Q_-)$, with $|C_0|\le3/2$ and $C_0=1+O(\eta^2)$. Coefficientwise integration multiplies the coefficient of $z^n$ by $\Gamma(1+n/2)$. Applying $(\eta/2)\partial_\eta$ gives $G_+-G_-$. The jet operations are formal, and the exponential bound justifies integration and differentiation. [Jet calculus of Omega Mathematics, Section 8.1](https://github.com/the-omega-institute/trureturing-books/blob/fee8e95ed091e9826ecc9bc1bb06603405b01551/books/omega-math/en/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-dfinite-calculus-laws)
+
+Use $N=(3,4,5,6,7,9,11)$. The kernel difference has five odd columns (multipliers $\Delta_j$), two even columns (multipliers $\alpha_i$), and a remainder column starting at order thirteen. The odd columns are $(4/3)e^{-w}\sinh z\cosh z\,(-1)^{j+1}w^j/j!$, and the even ones are $(4/3)e^{-w}(\cosh z-\cosh 2z)f_i$. Their first powers are $n\in N$, with coefficients $\ell_{2j+1}=4(-1)^{j+1}/(3j!)$ and $\ell_{2i+2}=-2$. The next possible power in each column is at least $n+2$, also after integration and multiplication by $C_0$. Each integrated column multiplied by $C_0$ has modulus at most one. With $I_j=j!(8/5)^{j+1}$, the respective bounds are $2(8/7)I_j/(64^j j!)$ for the odd columns and $4(8/7)(I_1+I_2/4)/64$ and $4(8/7)I_2/64^2$ for the even columns. These use $R^2\le1/64$, $DR^2\le1/4$, and $e^{1/8}\le8/7$. Subtract the five columns from the odd part of the kernel difference. The integrated remainder column multiplied by $C_0$ has modulus at most $B_* = 6+\sum_{j=1}^5(D^j+\sum_{i=0}^j\binom ji D^{j-i}\mu_i)$.
+
+With $q_n=(n/2)\ell_n\Gamma(1+n/2)$, the leading sampling matrix is $K_{rn}=q_n[s_1,\ldots,s_{r+1}]s^n$. For distinct nodes, passing from values to Newton differences divides the determinant by the ordinary Vandermonde. Factor $s_i^3$ from each value row, leaving the powers $0,1,2,3,4,6,8$. Reduce the last power modulo $\prod_i(x-s_i)$. The coefficient of $x^5$ in the remainder of $x^8$ is $-e_1 e_2+e_3$, where $e_j$ are the elementary symmetric polynomials of the nodes. Hence $e_1e_2-e_3$ is the determinant of the last two columns in degrees five and six. Continuity gives the same formula at repeated nodes, so
+
+$$
+\left|\det K\right|=\left(\prod_{n\in N}|q_n|\right)\left(\prod_{i=1}^7s_i^3\right)(e_1e_2-e_3)
+\ge112a^{24}\prod_{n\in N}|q_n| .
+$$
+
+Here $e_1e_2-e_3=\sum_{i\ne j}s_i^2s_j+2e_3$ has $42+70$ positive monomials counted with multiplicity. Set $C_K=\max_{n\in N,\ 0\le r\le\min(n,6)}|q_n|\binom nr A^{n-r}$. The derivative average gives $|K_{rn}|\le C_K$. Thus $J=7\cdot6!C_K^6/(112a^{24}\prod_n|q_n|)$ bounds $\|K^{-1}\|_\infty$.
+
+Put $S=\max(1,A)$. Suppose $F$ has modulus at most $B$ on $|\eta|\le\rho$ and begins at order $m$. Assume $2hS/\rho\le1/2$. Substitute $\eta=hs$ into $(\eta/2)F'(\eta)$ and take a Newton divided difference. The bounds $\binom kr A^{k-r}\le 2^kS^k$ and $\sum_{j\ge0}(m+j)x^j\le2m+2$ for $0\le x\le1/2$ give $B(m+1)(2hS/\rho)^m$. Subtract each column's leading term. Define $E=\sum_{n\in N}(n+3)(2S/\rho)^{n+2}$ and $M=14 B_*(2S/\rho)^{13}$. The reading difference is $(K+\mathcal E)\xi+\mathcal R$, where $\xi=(h^3\Delta_1,h^4\alpha_1,h^5\Delta_2,h^6\alpha_2,h^7\Delta_3,h^9\Delta_4,h^{11}\Delta_5)$, $\|\mathcal E\|_\infty\le Eh^2$, and $\|\mathcal R\|_\infty\le Mh^{13}$. If
+
+$$
+0<h\le h_0=\min\left(10^{-3},\frac{\rho}{4S},(2JE)^{-1/2},\sqrt{\frac{d}{4JM}},\sqrt{\frac{3}{2D}}\right),
+$$
+
+omitting the last term for $D=0$, the rates lie in $[15/8,5]$ and $\|\xi\|_\infty\ge d h^{11}$. The matrix perturbation costs at most half the inverse-matrix bound. The remainder then costs at most $d h^{11}/(4J)$. The largest absolute difference among the seven readings is at least $c h^{11}$ for $c=d/(4J)$. For example, take $D=4$ and $[a,A]=[1/8,1/2]$. Using $1<\sqrt\pi<2$ to enclose the coefficients gives $h_0=10^{-32}$ and $c=7\cdot 10^{-38}$. The noise budget applies to the divided differences themselves. At distinct shifts, the point values determine the differences through an invertible transformation, which amplifies independent point errors as the nodes approach one another.
+
+**Sharp order and number of readings.** For $D\ge4$, take $U=(0,2,4)$ and start both branches with the same joint law. The conditional masses for $T=-1,2$ are $(1298147,3175826,303947)/4777920$ and $(701207,3175226,901487)/4777920$. Expand each slot with $c_{-1}=0,c_0=1$ and $(n+1)c_{n+1}=Tc_n-2(1+U)c_{n-1}$. The kernel difference vanishes through order ten, and its order-eleven coefficient is $526730341/9030268800$. This gives an $O(h^{11})$ example for every fixed seven-reading design. The Jacobian of the four lower odd kernel coefficients (orders three, five, seven, and nine) with respect to the first two masses in each averaged conditional law has determinant $-20224/1215$. The Jacobian for $\alpha_1,\alpha_2$ with respect to the first two half-difference masses in the first conditional law has determinant $-8$. The second conditional half-difference is $-2$ times the first, preserving the shared rate marginal.
+
+Scale each of the six independent coefficients as $h^{11-n}$ times a free variable, where $n$ is the starting power. At any fixed six nodes, divide the six reading differences by $h^{11}$. At $h=0$ they extend analytically to an affine map. The linear part has columns given by the six divided differences of $s^n$, for $n=3,4,5,6,7,9$, times nonzero factors. Factoring a cube at each node leaves the powers $0,1,2,3,4,6$. The remainder of $x^6$ modulo the six-node polynomial has fifth-degree coefficient $\sum_{i=1}^6 s_i$. The divided-difference matrix is therefore invertible, including at repeated nodes. The implicit function theorem gives exact agreement in six readings, and the conditional masses tend to the strictly positive starting values as $h\to0$. Seven readings give the uniform bound for sufficiently small couplings. Six readings admit exact agreement within the same class. The calculation assumes the fixed shape marginal, equal coupling magnitudes with opposite signs, and rate gaps bounded on the $h^2$ scale. The full coupling window up to $10^{-3}$, comparisons with unequal magnitudes or rate marginals, and the connection to the radial power $1920$ and continuous shape law of the physical $4^4$ lattice remain open.
 
 ## Five-Variable Parameter-Rectangle Certificates, Exact Four-Graviton Einstein–Hilbert Vertex, Coordinate-Time Reduced Reflection Positivity, and $\alpha = 2$ Exclusion Neighborhoods {#regge-stability-rectangles}
 
@@ -133,6 +186,45 @@ Write the squared edge lengths as $a s$. Curvature matching leaves a hinge term 
 For the lower bound, choose a fundamental-domain frame in which the finitely many edge transports differ from identity by $O(r)$. Let the root unit direction range over the full sphere. Allow radial widths proportional to $a^{-1}$ at every vertex and relative angular widths proportional to $a^{-1/2}$ at all other vertices. For $1\le a\le(\epsilon+r^4)^{-1/2}$, the transported directions in each simplex remain within $O(a^{-1/2})$ of each other. The squared norm of a barycentric average equals the average of the squared norms minus the weighted sum of squared pair differences. It differs from one by $O(a^{-1})$. The scaled potential, gradient, and matched hinge terms then stay bounded. This tube has field volume of order $a^{-b}$, and one may restrict the shape integral to a fixed interior set of positive measure. Multiplying either field bound by the radial factor $a^{7680-1}$ and volume factor of order $a^{2k}$ gives the stated power because $(7680-b)/2=12803/4$.
 
 At $\epsilon=0$, averaging the unnormalized moment over a finite measure on flat connections is finite exactly when $r^{-(12803+4k)}$ is integrable near zero, assigning infinite weight to the integrand at the identity sector. For example, a continuous positive density in four common-axis angles gives a divergent averaged partition function. Each fixed nontrivial sector has a finite integral. The measure on connections therefore affects the critical prediction even within the flat family.
+
+### The limiting volume law along a flat-connection direction
+
+`ARGUED` The critical scale above also has an exact limiting distribution. Keep the same affine action, square-length measure and normalized nondegenerate shape closure. Write $M=7680$, $N=512$, $b=N+3(N-1)/2$ and $d=(M-b)/2=12803/4$. By simultaneous conjugation choose a common imaginary fundamental generator $J$ with $J^2=-I$ and $J^{\mathsf T}=-J$, and write the four small signed period angles as $\theta_i$. Put $r=\|\theta\|_\infty$, $h=\epsilon+r^4$, and suppose $h\downarrow0$, $\epsilon/h\to\alpha$, $\theta/h^{1/4}\to\nu$. Then $\alpha+\|\nu\|_\infty^4=1$.
+
+To describe the density, fix the normalized shape $s$. For each simplex $\sigma$, fix lifted representatives of its vertices. Let $m_{\sigma v}\in\mathbb Z^4$ be the period displacement of the lift of vertex $v$ relative to its fixed site representative. Let $p$ be a unit root direction in $\mathbb R^4$, $z_v\in\mathbb R$ a radial coordinate and $y_v\in p^\perp$ a tangent coordinate with $y_0=0$ at the root. For a four-vector $\tau$ set
+
+$$
+Y_{\sigma v}=y_v+(m_{\sigma v}\cdot\tau)Jp,\qquad
+W_\sigma=2\sum_v l_v z_v-\sum_{v<w}l_vl_w|Y_{\sigma v}-Y_{\sigma w}|^2,
+$$
+
+where $l_v$ are the local barycentric coordinates. Flatness makes the restrictions to each hinge compatible. Adding a common tangent translation to the $Y_{\sigma v}$ of any simplex preserves its gradient and $W_\sigma$. Denote the original affine gradient quadratic form by $K_s$. Define $L_s(\tau)$ as the integral over $p,z,y$ of
+
+$$
+\exp\left[-\Gamma_c\int W^2dV_s-v_*^2K_s(Y)-\xi v_*^2\sum_f\delta_f(s)\int_f WdA_{f,s}\right],
+$$
+
+with the ordinary area measure on the root unit three-sphere and Lebesgue measures on the indicated radial and tangent spaces. The scaled unnormalized moments of the original field have the limit
+
+$$
+h^{d+k}Z_k\longrightarrow F_k(\alpha,\nu)=v_*^{4N}\int d\mu(s)\,V(s)^k\int_0^\infty t^{M-b-1+2k}e^{-\alpha t^2V(s)}L_s(\sqrt t\,\nu)\,dt.
+$$
+
+Each $F_k$ is positive and finite. The normalized variable $hV$ converges in distribution to the image of the integrand at $k=0$, normalized to unit integral, under $x=t^2V(s)$. In particular $h^k\mathbb E[V^k]\to F_k/F_0$. The sign of the common generator is immaterial under simultaneous conjugation.
+
+For the proof, write actual squared lengths $as$ and field $H=v_*X$, with $P=|X|^2-1$. Completing the square and applying the exact matching of the curvature and vacuum hinge term gives the exponent
+
+$$
+-\epsilon a^2V(s)-\Gamma_c a^2\int P^2dV_s-a v_*^2K_s(X)-a\xi v_*^2\sum_f\delta_f(s)\int_f P\,dA_{f,s}.
+$$
+
+When $T=V(s)^{-1}\int P^2dV_s$ is small and $r$ is small, use the vertex and tree estimates above to write each normalized field in the root hemisphere as $X_v=R_v[p\sqrt{1-|y_v|^2/a}+y_v/\sqrt a]$, $R_v=1+z_v/a$. The root has $y_0=0$. The polar Lebesgue measure is $a^{-b}\prod_vR_v^3\prod_{v\ne0}(1-|y_v|^2/a)^{-1/2}$ times $dz\,dy\,dA(p)$. The factor after $a^{-b}$ is uniformly bounded in the small-$T$ chart and tends to one. This follows from the graph area element of the hemisphere and the conditional use of polar coordinates at the root.
+
+Set $a=t/\sqrt h$. At fixed $t,p,z,y,s$, the transported tangent vertex limit is $Y_{\sigma v}$ with $\tau=\sqrt t\,\nu$, by first-order expansion of each registered period matrix. The affine squared-norm identity gives $aP\to W$, uniformly on each simplex and its faces. The constant root vector has zero gradient, so $aK_s(X)\to K_s(Y)$. The three remaining terms in the displayed exponent then converge to those defining $L_s(\tau)$.
+
+To justify integration, choose the small-$T$ chart so that $1/2\le R_v\le3/2$ and $|y_v|^2/a\le1/4$. The polynomial evaluation and spanning-tree estimates give $|z|^2+|y|^4\le C a^2(T+r^4)$. Completing the square in the hinge term bounds the exponent after removing $-\epsilon a^2V(s)$ by $C-ca^2T$. At fixed $t$, $a^2r^4\le t^2$ gives an integrable majorant proportional to $e^{-c'(|z|^2+|y|^4)}$. The complementary field region $T>T_0$ contributes at most $Ca^b e^{-c a^2T_0/2}$ to the scaled field integral by quartic coercivity. This tends to zero. The bound $Ca^{-b}e^{-c a^2h}$ from the field-sublevel estimate above supplies the radial majorant $Ct^{M-b-1+2k}e^{-ct^2}$ after scaling, integrable at both endpoints. At $a<1$ quartic coercivity and field rescaling give a uniformly finite contribution, eliminated by the positive power of $h$. Dominated convergence proves the formula, and the same proof with a bounded continuous function of $t^2V(s)$ inserted proves the normalized distributional limit.
+
+At $\nu=0$, $\alpha=1$ and $L_s(0)$ is independent of $t$. Substitution $x=t^2V(s)$ in the $k=0$ integral gives the density proportional to $x^{d-1}e^{-x}$, so the limit is exactly Gamma$(d,1)$ in the identity-sector scaling. For a nonidentity direction the integral $L_s(\sqrt t\,\nu)$ retains the tangent field cost. This is the conditional volume prediction of the fixed flat fundamental model with its actual period angles specified.
 
 ## Sharp on-shell trace bounds with readout error {#sec-ou-regge-trace-readout-tolerance}
 

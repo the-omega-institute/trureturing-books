@@ -398,7 +398,7 @@ $$
 
 三个常数约为 $1/\varphi^2 \approx 0.382$、$1/(2\varphi^2) \approx 0.191$、$1/(2\varphi^3) \approx 0.118$。这里的亚纯与解析都按 Mathlib 的定义理解[^conv]。
 
-令 $u = \varphi^2 s$。因为 $\beta(1) = \varphi^2$，$E(s)$ 中 $v = 1$ 的项是 $p^{-\varphi^2 s} = p^{-u}$；条件 3 中的带变为 $1/(2\varphi) < \operatorname{Re} u < 1$，其中的直线变为 $\operatorname{Re} u = 1/2$（trureturing 的 Blueprint 页面 GoldenSpectralCoordinate 记录了这一换算）。在这个坐标下，直线的位置与 Riemann $\zeta$ 函数的临界线相同；这一坐标类比只确定了 $E$ 的候选直线。要定位 $E$ 的零点，还需要关于这个欧拉乘积的论证。$E$ 与 $\lambda_-$ 也有联系：把乘积形式地展开（不讨论收敛），每个正整数 $n$ 恰好贡献一项 $\prod_{p \mid n} p^{-s\beta(v_p(n))}$；由 [@lem-two-faces]，$\beta(v) = \beta'(v) + \sqrt5\, v$，所以这一项等于 $n^{-\sqrt5 s} e^{-s\lambda_-(n)}$，形式上
+令 $u = \varphi^2 s$。因为 $\beta(1) = \varphi^2$，$E(s)$ 中 $v = 1$ 的项是 $p^{-\varphi^2 s} = p^{-u}$；条件 3 中的带变为 $1/(2\varphi) < \operatorname{Re} u < 1$，其中的直线变为 $\operatorname{Re} u = 1/2$（trureturing 的 Blueprint 页面 GoldenSpectralCoordinate 记录了这一换算）。在这个坐标下，$E$ 的候选直线与经典黎曼 $\zeta$ 函数的临界线重合。Lean 中的定理证明，$\zeta$ 的每个非平凡零点都在这条临界线上（[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)）。$E$ 与 $\zeta$ 的高次素数幂项采用不同的指数，因此 O-5 仍须单独建立 $E$ 的延拓，并定位该延拓的零点。$E$ 与 $\lambda_-$ 也有联系：把乘积形式地展开（不讨论收敛），每个正整数 $n$ 恰好贡献一项 $\prod_{p \mid n} p^{-s\beta(v_p(n))}$；由 [@lem-two-faces]，$\beta(v) = \beta'(v) + \sqrt5\, v$，所以这一项等于 $n^{-\sqrt5 s} e^{-s\lambda_-(n)}$，形式上
 
 $$
 E(s) = \sum_{n=1}^{\infty} n^{-\sqrt5 s} e^{-s\lambda_-(n)} .
@@ -443,7 +443,7 @@ $$
 
 由 $|\operatorname{Re}z-\operatorname{Re}c|\le\|z-c\|<10^{-8}$，球中每一点的实部都在 $(1/5,1/4)$ 内。再用 $8/5<\varphi<5/3$、$\varphi^2=\varphi+1$ 与 $\varphi^3=2\varphi+1$，得到 $1/(2\varphi^3)<1/8$、$1/(2\varphi^2)<1/5$ 和 $1/\varphi^2>1/3$。因此整个球都在条件 3 的原始窗口内，且在结构线 $\operatorname{Re}s=1/(2\varphi^2)$ 的右侧；这是定理盒之外的位置推论。
 
-这里确实发生了局部因子消零，但定理没有断言原始无穷乘积 `tprod` 所定义的 $E(z)$ 为零，也没有断言某个延拓胚在该点为零。这个球位于条件 2 的原始相等域之外；若要把局部零点传递给延拓后的整体乘积，还须建立相应的因子分解与解析或亚纯延拓等式，并核对余下乘积在该点的行为及可能的零极点相消。上述正规形式与单点改值的限制仍然适用：本定理不否定只要求 `MeromorphicOn` 的原始 O-5，也不证明或反驳 Riemann 猜想。
+这里确实发生了局部因子消零，但定理没有断言原始无穷乘积 `tprod` 所定义的 $E(z)$ 为零，也没有断言某个延拓胚在该点为零。这个球位于条件 2 的原始相等域之外；若要把局部零点传递给延拓后的整体乘积，还须建立相应的因子分解与解析或亚纯延拓等式，并核对余下乘积在该点的行为及可能的零极点相消。上述正规形式与单点改值的限制仍然适用：只要求 `MeromorphicOn` 的原始 O-5 仍然开放。
 
 ::: {.remark #rem-o5-continuation-route title="O-5 的延拓路线与剩余接口"}
 **文献结果，未在本书形式化。** Bhowmik–Essouabri–Lichtin（BEL）的多变量 Euler 乘积方法提供了一条延拓路线[^bel-continuation]。对有限个解析函数 $\ell_j$ 和整数 $a_j$，其引理 1 的证明允许局部因子形如 $1+\sum_j a_jp^{-\ell_j(s)}+R_p(s)$，其中 $R_p$ 在目标域上解析，且对素数 $p$ 和域内的 $s$ 一致为 $O(p^{-2})$。在 $W(\ell;\delta)=\{s:\operatorname{Re}\ell_j(s)>\delta\text{ 对所有 }j\}$（$\delta>0$）上，反复消去低阶项可提取有限个整数次幂的 $\zeta$ 因子，留下全纯、绝对收敛的余项乘积。整数幂保证提取的因子仍是亚纯函数；这是一种已知的文献方法，并不是本书已经完成的 O-5 应用。
@@ -642,7 +642,7 @@ $$
 于是可取 $C=(D_0+AU_0)/V_0$，它不依赖 $R,p,s$。这里的除法只用于此解析域内的估计，并不把全体复数上的多项式证书改成在二项式零点处也可相除的断言。完整证明由 Lean 内核检查。
 :::
 
-这个结果只构造有限代数校正并给出满足假设时的逐素数解析估计。它不证明上述实际无限 $\beta$ 尾项满足假设，不构造无穷素数乘积或全局延拓，也不声称 $K_p$ 或乘积非零。[@thm-o5-prime-two-local-zero] 的局部零点与上述正规形式、单点改值限制均保持原来的范围；O-5 及黎曼猜想不由此得到证明或反驳。
+这个结果只构造有限代数校正并给出满足假设时的逐素数解析估计。它不证明上述实际无限 $\beta$ 尾项满足假设，不构造无穷素数乘积或全局延拓，也不声称 $K_p$ 或乘积非零。[@thm-o5-prime-two-local-zero] 的局部零点与上述正规形式、单点改值限制均保持原来的范围。O-5 仍然开放。
 
 [^bel-continuation]: G. Bhowmik, D. Essouabri, B. Lichtin, *Meromorphic continuation of multivariable Euler products*, [DOI: 10.1515/forum.2007.044](https://doi.org/10.1515/forum.2007.044)。这里的原文定位采用[作者预印本](https://arxiv.org/pdf/math/0502508v1)第 1.1 节：引理 1 及其证明，第 5–8 页，尤其式 (2)–(4) 中的一致解析扰动；定理 1 及其证明，第 8–10 页，将方法用于单位多圆盘上常数项为零、Taylor 系数为整数的解析幂级数。这些文献结论未在本书形式化。
 

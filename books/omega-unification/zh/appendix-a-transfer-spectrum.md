@@ -499,9 +499,20 @@ $$
 
 即使有理单位输入的精确总变差为 $1/8$，有界角误差也能消去门深信息。取 $q=(a,b,0,0)$，其中 $0<b<a<3b$、$a^2+b^2=1$。五个升序角坐标为 $0,(a-b)^2/4,b^2,(a+b)^2/4,a^2$，两种门深的累计权重分别为 $(8,16,20,28,32)/32$ 和 $(6,16,19,29,32)/32$。将两个分布的相同分位数配对能最小化最大的配对距离，此例给出 $a^2-(a+b)^2/4$。把每对移至中点，得到两种分布可同报的锐逐次误差半径 $(a-b)(3a+b)/8$。沿满足上述条件的有理单位输入逼近 $a=b$，该半径可任意小。 [分位数耦合与精确有理数列](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7286913397)
 
-假设经典 RH 成立，按重数从 $\gamma\in(T,2T]$ 均匀抽取正零点 $\rho=1/2+i\gamma$。用赤道凯莱相位的共轭半角标定输入，得到单位四元数 $q_\gamma=(1+\mathbf i)(2\gamma-\mathbf i)/\sqrt{2(1+4\gamma^2)}$。两种门深假设各自允许每次精确角坐标移动至多 $\eta$。共同报告构造把两种精确分布配对并将每对移到中点，因此每个假设各自有从精确值到报告值的耦合。在每个高度，条件同报半径为 $(4\gamma+1)/(4(1+4\gamma^2))$。若精确高度作为标签随角度一同报告，窗口的锐半径取这些半径的最大值，等于 $1/(4T)+O(1/(T\log T))$。若只报告 $\kappa$，两种门深可同报的锐半径缩小到 $1/(7T)+O(1/(T\log T))$。
+由 [@thm-ou-ch03-imported-rh]，按重数从 $\gamma\in(T,2T]$ 均匀抽取正零点 $\rho=1/2+i\gamma$。用赤道凯莱相位的共轭半角标定输入，得到单位四元数 $q_\gamma=(1+\mathbf i)(2\gamma-\mathbf i)/\sqrt{2(1+4\gamma^2)}$。两种门深假设各自允许每次精确角坐标移动至多 $\eta$。共同报告构造把两种精确分布配对并将每对移到中点，因此每个假设各自有从精确值到报告值的耦合。在每个高度，条件同报半径为 $(4\gamma+1)/(4(1+4\gamma^2))$。若精确高度作为标签随角度一同报告，窗口的锐半径取这些半径的最大值，等于 $1/(4T)+O(1/(T\log T))$。若只报告 $\kappa$，两种门深可同报的锐半径缩小到 $1/(7T)+O(1/(T\log T))$。
 
 充分大的 $T$ 下，高度混合仍保持五档角度区间互不相交，所以两种观测在无误差时的总变差均为 $1/8$。去掉高度标签后，较大的跨档分位数距离出现在靠近 $1/2$ 的半单位档与相邻轴线档最靠近它的四分之一之间。轴线档到 $1/2$ 的距离是 $1/(2\gamma)+O(T^{-3})$，所以这一部分对应最高的四分之一零点。Riemann–von Mangoldt 计数将其下端定在 $7T/4+O(T/\log T)$。每个轴线档的档内距离至多 $1/(4T)+O(T^{-3})$。取相同分位数配对的最大距离再折半，即得同报半径。 [赤道凯莱相位](https://github.com/the-omega-institute/trureturing-books/blob/c23695f6f04111264748667224538b3f9a46f595/books/quantum-geometry/zh/ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-1) · [零点计数渐近与分位数复算](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7287043114)
+
+在固定倍率 $r>1$ 的 $(T,rT]$ 窗口内，同一计算给出的无标签半径为
+
+$$
+\frac1T\max\left\{\frac1{1+3r},\frac{7-4\sqrt3}{4}\right\}
++O_r\left(\frac1{T\log T}\right).
+$$
+
+第一项来自角带交接，仍取最高四分之一的零点。在任一轴线角带内，报告等分位数所配的归一高度在首阶为 $h$ 与 $C(h)=(1+3h)/4$。这一配对对半径给出的首项系数为 $(h-1)/(4h(1+3h))$，在 $h_0=1+2/\sqrt3$ 取最大值。若窗口尚未包含 $h_0$，角带交接项更大。因此首项系数在越过 $r_0=9+16/\sqrt3$ 后保持常数。 [推导与宽窗复算](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7287595897)
+
+零点计数的下一项给出交接的对数尺度。令 $\ell=\log(T/(2\pi))$、$f(h)=h\log h-h+1$。将 $T$ 到 $hT$ 的计数乘以 $2\pi/T$，得到 $(h-1)\ell+f(h)+O_r(\log T/T)$。取该累计秩的四分之三，对应的高度是 $C(h)+(3f(h)/4-f(C(h)))/\ell+O_r(\ell^{-2})$。令 $A(h)=(3f(h)/4-f(C(h)))/(4C(h)^2)$，则 $r_0$ 附近的两个候选半径乘 $T$ 后分别为 $1/(1+3r)-A(r)/\ell$ 与 $(7-4\sqrt3)/4-A(h_0)/\ell$，各有 $O_r(\ell^{-2})$ 余项。在 $r=r_0+\beta/\ell$ 时，若固定的 $\beta<\beta_*$，角带交接项较大。若 $\beta>\beta_*$，同带项较大。其中 $\beta_*=(A(h_0)-A(r_0))(1+3r_0)^2/3\simeq1.64422887$。 [累计秩展开与数值核验](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7289710118)
 
 ## 十九站四次作用的静态源标定 {#sec-ou-appa-quartic-static-exchange}
 
