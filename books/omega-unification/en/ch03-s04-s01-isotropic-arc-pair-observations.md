@@ -665,7 +665,7 @@ For $0<\gamma<1$, the power bound $M_s(\eta)=O(\eta^\gamma)$ as $\eta\downarrow0
 
 ### The Sharp Bandwidth Constant for One Comparison {#ou-s3-native-one-choice-sharp-bandwidth}
 
-`ARGUED` Let $F\in V_L$ be a real-valued readout with $L\ge1$, and let $\Pi F$ be its right average over the axis circle of the relative rotation $d=g^{-1}h$. By translation invariance of Haar measure, the one-comparison defect is $\eta=\|R_gF-R_hF\|_2=\|F-R_dF\|_2$. For the original rational loop pair, the angle $\alpha$ satisfies $c=\cos\alpha=241063/390625$. The smallest constant in the error bound is $C_L=[2\min_{1\le k\le L}(1-T_k(c))]^{-1/2}$, where $T_k$ is the Chebyshev polynomial. [Derivation and exact interval calculation](appendix-a-rational-orthogonal-gates.md#ou-appa-native-one-choice-sharp-bandwidth)
+`ARGUED` For a readout of bandwidth $L\ge1$, the sharp one-comparison constant for the axis-circle average is $C_L=[2\min_{1\le k\le L}(1-T_k(c))]^{-1/2}$, where $c=241063/390625$ and $T_k$ is the Chebyshev polynomial. A minimizing frequency attains equality. [Frequency decomposition and integer recurrence](appendix-a-rational-orthogonal-gates.md#ou-s3-native-one-choice-sharp-bandwidth-proof).
 
 ### An Effective Power Bound for One-Choice Small Divisors {#ou-s3-one-choice-polynomial-small-divisor}
 

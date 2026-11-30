@@ -196,7 +196,7 @@ $$
 
 `MODEL` 对 $0\le a\le\pi/2$，用一个原生门串逼近右乘 $e^{ia}$，在全部单位旋子上的最佳算子误差为 $2\sin(\min(a,\pi/2-a)/2)$。若读出随机门串的平均向量，归一化之前的最佳误差为 $(\cos a+\sin a-1)/\sqrt2$。[纤维相位的构造与霍普夫读出的误差界](appendix-a-hopf-fiber-clocks.md#ou-fiber-phase-native-word-readouts)
 
-## 单次比较的带宽锐常数 {#ou-appa-native-one-choice-sharp-bandwidth}
+## 单次比较的带宽锐常数 {#ou-s3-native-one-choice-sharp-bandwidth-proof}
 
 `ARGUED` 设 $F\in V_L$ 为实值读数，$L\ge1$，且 $\Pi F$ 是相对旋转 $d=g^{-1}h$ 的右轴圆周平均。由 Haar 测度的平移不变性，一次比较的缺陷为 $\eta=\|R_gF-R_hF\|_2=\|F-R_dF\|_2$。对原有理闭路对，旋转角 $\alpha$ 满足 $c=\cos\alpha=241063/390625$。
 
@@ -222,8 +222,6 @@ $$
 | $6$ | $(1.21414,1.21416)$ |
 | $7$ | $(17.59680,17.59682)$ |
 | $104$ | $(18.80791,18.80794)$ |
-
-[第 3 章的带宽读数](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-one-choice-sharp-bandwidth)
 
 ## 自旋二至四十八的精确谱证书 {#ou-s3-native-spin-certificate-replay}
 

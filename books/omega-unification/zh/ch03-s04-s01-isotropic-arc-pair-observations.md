@@ -665,7 +665,7 @@ $$
 
 ### 单次比较的带宽锐常数 {#ou-s3-native-one-choice-sharp-bandwidth}
 
-`ARGUED` 设 $F\in V_L$ 为实值读数，$L\ge1$，且 $\Pi F$ 是相对旋转 $d=g^{-1}h$ 的右轴圆周平均。由 Haar 测度的平移不变性，一次比较的缺陷为 $\eta=\|R_gF-R_hF\|_2=\|F-R_dF\|_2$。对原有理闭路对，旋转角 $\alpha$ 满足 $c=\cos\alpha=241063/390625$。 误差界中的最小常数为 $C_L=[2\min_{1\le k\le L}(1-T_k(c))]^{-1/2}$，其中 $T_k$ 是切比雪夫多项式。 [锐常数推导与有理区间复算](appendix-a-rational-orthogonal-gates.md#ou-appa-native-one-choice-sharp-bandwidth)
+`ARGUED` 若 $F$ 的带宽为 $L\ge1$，则单次比较相对于轴圆平均的锐常数为 $C_L=[2\min_{1\le k\le L}(1-T_k(c))]^{-1/2}$，其中 $c=241063/390625$，$T_k$ 为切比雪夫多项式。取达到最小值的频率即可实现等号。[频率分解与整数递推](appendix-a-rational-orthogonal-gates.md#ou-s3-native-one-choice-sharp-bandwidth-proof)。
 
 ### 一步小除数的有效幂界 {#ou-s3-one-choice-polynomial-small-divisor}
 
