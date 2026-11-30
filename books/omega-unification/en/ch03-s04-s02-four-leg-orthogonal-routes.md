@@ -615,7 +615,11 @@ $$
 (x^\mathsf{T}Ux)(x^\mathsf{T}Vx)-(x^\mathsf{T}x)(Ux)^\mathsf{T}Vx .
 $$
 
-Changing either action's representative changes at most its sign. At the displayed preparation the $144$ vertices are distinct. Among all $9316$ unordered pairs of the $137$ candidates, the smallest absolute polynomial value after division by $(x^\mathsf{T}x)^2$ is $64/363609$. Thus each polynomial is nonzero somewhere. The complement of the union of their zero sets is open and dense, with spherical measure one. Repeated outer vertices cannot form a nondegenerate acute right corner either.
+Changing either action's representative changes at most its sign.
+
+`CERT` At the displayed preparation the $144$ vertices are distinct. Among all $9316$ unordered pairs of the $137$ candidates, the smallest absolute polynomial value after division by $(x^\mathsf{T}x)^2$ is $64/363609$. [Exact native enumeration and gap](https://github.com/the-omega-institute/trureturing-books/pull/4258#issuecomment-7269932970)
+
+Thus each polynomial is nonzero somewhere. The complement of the union of their zero sets is open and dense, with spherical measure one. Repeated outer vertices cannot form a nondegenerate acute right corner either.
 
 For example take $L=(1+i+j+k)/2$ and $J=(1-i+j+k)/2$. Left-multiply the displayed input three times by $L$, or three times by $J$, treating each left multiplication as a native word with one endpoint leg. Both routes end at the negative input spinor. All consecutive lift overlaps are $1/2$ and both clock costs are $3K\log 2$. Their intermediate projective vertices differ. There is no native right move available to start transforming one route into the other. This gives a concrete limit on the classification by scalar time and lift parity when the available preparations are restricted. Allowing arbitrary continuous spinor preparations leads to a separate equivalence question.
 
