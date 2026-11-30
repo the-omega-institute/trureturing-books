@@ -196,6 +196,35 @@ For $D=3,13,29$ the squared distances are $8/9,8/99,4/841$. The numerator is a p
 
 `MODEL` For $0\le a\le\pi/2$, the best operator error when approximating right multiplication by $e^{ia}$ with a single native word on all unit spinors is $2\sin(\min(a,\pi/2-a)/2)$. Reading the mean output vector of a randomized word gives an optimal error of $(\cos a+\sin a-1)/\sqrt2$ before normalization. [Fiber-phase constructions and error bounds for Hopf readouts](appendix-a-hopf-fiber-clocks.md#ou-fiber-phase-native-word-readouts)
 
+## The Sharp Bandwidth Constant for One Comparison {#ou-appa-native-one-choice-sharp-bandwidth}
+
+`ARGUED` Let $F\in V_L$ be a real-valued readout with $L\ge1$, and let $\Pi F$ be its right average over the axis circle of the relative rotation $d=g^{-1}h$. By translation invariance of Haar measure, the one-comparison defect is $\eta=\|R_gF-R_hF\|_2=\|F-R_dF\|_2$. For the original rational loop pair, the angle $\alpha$ satisfies $c=\cos\alpha=241063/390625$.
+
+Decompose the readout orthogonally by axis-circle frequency. The average $\Pi$ retains frequency zero. On the real component of frequency $k$, the operator $I-R_d$ multiplies the squared norm by $|1-e^{ik\alpha}|^2=2(1-T_k(c))$, where $T_k$ is the Chebyshev polynomial. The smallest constant for which $\|F-\Pi F\|_2\le C_L\eta$ holds is therefore
+
+$$
+C_L=\left[2\min_{1\le k\le L}(1-T_k(c))\right]^{-1/2}.
+$$
+
+For a minimizing frequency $k$, a real spin-$k$ matrix coefficient can be chosen entirely in that frequency, attaining equality. If $e^{i\alpha}$ were a root of unity, then $2c=e^{i\alpha}+e^{-i\alpha}$ would be an algebraic integer. Here $2c$ is rational and nonintegral, so every positive-frequency defect coefficient is strictly positive.
+
+Set $a=241063$ and $b=390625$ and compare the frequencies using the integers $P_k=b^kT_k(c)$. The Chebyshev recurrence becomes
+
+$$
+P_0=1,\qquad P_1=a,\qquad P_{k+1}=2aP_k-b^2P_{k-1}.
+$$
+
+Exact comparisons through $k=104$ give successive record frequencies $1,6,7,104$ for the smallest defect. Each open interval follows by squaring its rational endpoints, multiplying by the corresponding $2(1-P_k/b^k)$, and comparing with $1$.
+
+| Record frequency $k$ | Interval for the sharp constant $C_k$ |
+| --- | --- |
+| $1$ | $(1.14275,1.14277)$ |
+| $6$ | $(1.21414,1.21416)$ |
+| $7$ | $(17.59680,17.59682)$ |
+| $104$ | $(18.80791,18.80794)$ |
+
+[Band-limited readouts in Chapter 3](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-one-choice-sharp-bandwidth)
+
 ## An exact spectral certificate for spins two through forty-eight {#ou-s3-native-spin-certificate-replay}
 
 [Two comparisons at a common clock time](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-spin-certificate)

@@ -187,7 +187,7 @@ $$
 
 所有正负频带共享临界总长度 $2\pi K$。等号时首项系数为零，超过临界值时最优损失仍保有上式给出的正加权贡献。整个区间并共用一个以展开相位为输入的有理函数。
 
-**一致的零点谱转移。** 对离零有正距离的固定有限区间并 $C$，带符号零点的权重满足 $W(\gamma)=A/\gamma^2+O(|\gamma|^{-3})$。由 RH 下 Riemann–von Mangoldt 公式的辐角项估计，将坐标换为 $x=\omega\gamma$，在 $KC$ 内任一子区间上，零点计数与平滑密度的差为 $O(\log K/\log\log K)$。由恒等式 $U(z)\overline{U(\bar z)}=1$，$U$ 分解为单位常数与不超过 $K$ 个因子 $(x-\bar z_j)/(x-z_j)$ 的乘积，非实极点计入重数。因此 $\int_{\mathbb R}|F'|\le2\pi K$。$C$ 上有界测试函数 $s^{-2}\ell(D(Ks))$ 的变差为 $O(K)$，常数对所有响应一致，因为 $\ell$ 满足 Lipschitz 条件。对计数误差作 Stieltjes 分部积分，并用 $\log K/(2\pi|\omega|)$ 替代平滑密度，得到
+**一致的零点谱转移。** 对离零有正距离的固定有限区间并 $C$，带符号零点的权重满足 $W(\gamma)=A/\gamma^2+O(|\gamma|^{-3})$。应用临界线定理 [@thm-ou-ch03-imported-rh] 导出的 Riemann–von Mangoldt 公式辐角项估计，将坐标换为 $x=\omega\gamma$，在 $KC$ 内任一子区间上，零点计数与平滑密度的差为 $O(\log K/\log\log K)$。由恒等式 $U(z)\overline{U(\bar z)}=1$，$U$ 分解为单位常数与不超过 $K$ 个因子 $(x-\bar z_j)/(x-z_j)$ 的乘积，非实极点计入重数。因此 $\int_{\mathbb R}|F'|\le2\pi K$。$C$ 上有界测试函数 $s^{-2}\ell(D(Ks))$ 的变差为 $O(K)$，常数对所有响应一致，因为 $\ell$ 满足 Lipschitz 条件。对计数误差作 Stieltjes 分部积分，并用 $\log K/(2\pi|\omega|)$ 替代平滑密度，得到
 
 $$
 \frac K{\log K}\mathbb E[\mathbf 1_{\{\phi\in KC\}}\ell(D(\phi))]
