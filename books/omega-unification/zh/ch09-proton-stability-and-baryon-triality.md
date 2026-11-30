@@ -925,7 +925,7 @@ I_{\mathrm{all}}=46\,\frac{\langle c^2,[M]\rangle-\sigma}{8}
   +\big\langle 466c^2+96c\ell+12(\ell^2-c_2(E)-c_2(W)),[M]\big\rangle .
 $$
 
-首项是基本 $\mathrm{Spin}^c$ 指标的 $46$ 倍，其余各项也是偶整数。取全局定义、与费米二次型反对称性相容的平滑零阶质量项与汤川混合项。它们保留椭圆主符号。沿连续变形，在每点附近先解掉核的可逆补，再把解代回有限维核方程。这与《OMEGA 数学》§12.3 的分块消元是同一步代数。在这里，复转置下的反对称性使有限余块的秩为偶数，完整核维数因而始终为偶数。 [Dirac 指标公式](https://annals.math.princeton.edu/1968/87-3/p07) · [《OMEGA 数学》分块算例](https://github.com/the-omega-institute/trureturing-books/blob/caec051cd203c35c509501348c144ebdd8411b47/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#ex-ch12-schur-worked)
+首项是基本 $\mathrm{Spin}^c$ 指标的 $46$ 倍，其余各项也是偶整数。取全局定义、与费米二次型反对称性相容的平滑零阶质量项与汤川混合项。它们保留椭圆主符号。沿连续变形，在每点附近先解掉核的可逆补，再把解代回有限维核方程。这与《OMEGA 数学》§12.3 的分块消元是同一步代数。在这里，复转置下的反对称性使有限余块的秩为偶数，完整核维数因而始终为偶数。 这一偶性也适用于三代标准模型左手 Weyl 费米子加任意有限枚 $G_6$ 单态。条件是同一个 $\mathrm{Spin}^c$ 中心圆承担的各费米子 $X$ 荷均为奇整数，且 $SU(3)^2X$、$SU(2)^2X$、$Y^2X$、混合引力 $X$ 和 $X^3$ 五项迹均为零（手工推导）。 [一般奇荷谱的指标与核偶性证明](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7252584677) · [Dirac 指标公式](https://annals.math.princeton.edu/1968/87-3/p07) · [《OMEGA 数学》分块算例](https://github.com/the-omega-institute/trureturing-books/blob/caec051cd203c35c509501348c144ebdd8411b47/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#ex-ch12-schur-worked)
 
 **带荷零模与汤川味方向（手工推导）。** 在紧 Kähler 曲面上取相容的 Chern 联络，并将 Yukawa 块取为全纯 Higgs 外乘及其伴随。若上下型的味矩阵均可逆，且 $H\in\Gamma(W\otimes\mathcal L^5)$ 的零方案 $Z$ 有限，则两个互逆荷的复零模满足 $N_-=0$、$N_+=9\,\operatorname{length}(Z)$。长度保留零点重数，空方案给两项皆零。允许两个味矩阵降秩时，它们各自的秩不足以决定零模数。在同一个无零 Higgs 背景上，两组秩均为二的耦合可分别给 $(N_+,N_-)=(3,3)$ 和 $(4,4)$。差别由两味映射的合成秩检出。[带荷核、公共除子与味秩的推导](appendix-a.md#sec-ou-appa-ch09-higgs-flavor-kernels)
 
