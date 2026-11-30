@@ -121,9 +121,34 @@ The first matrix tests squares of quadratics. The second tests squares of linear
 
 The readings also test whether the actual source uses only cell endpoints. The quantity $-M(2\eta)+R M(\eta)+M(-\eta)-R M(-2\eta)$ is the integral of the nonnegative polynomial $(x-1)(R-x)(x^2+x+1)$ against $\nu$. It vanishes exactly for endpoint sources, whose weights follow from two independent moment equations.
 
+For equally spaced bandwidths $\eta,\ldots,n\eta$, set $d\nu=x^{-n}d\mu$. Only the middle moment $m_n=z$ is unknown. The two positivity tests extend to $(m_{i+j})_{0\le i,j\le n}$ and $((R+1)m_{i+j+1}-Rm_{i+j}-m_{i+j+2})_{0\le i,j<n}$. Their simultaneous positive semidefiniteness still gives the exact interval of compatible masses. Each endpoint has a unique source. One uses at most $n$ points, and the other uses only the cell endpoints and at most $n-1$ interior points. The former minimizes the mass for even $n$ and maximizes it for odd $n$.
+
+There is also a sharp bound across all possible readings. Set $U=\cosh(\eta d/2)$ and $T_n(\cos\theta)=\cos(n\theta)$. If two positive sources give the same $2n$ moments, their masses $m_+\ge m_->0$ satisfy
+
+$$
+\frac{m_+-m_-}{m_++m_-}\le \frac1{C_n(U)},\qquad
+C_n(U)=\frac1\pi\int_0^\pi T_n\!\left(\frac{U+1-2\cos\theta}{U-1}\right)d\theta.
+$$
+
+In the centered coordinate $u=\cosh(\eta(s-s_2)-\eta d/2)\in[1,U]$, put $P(u)=T_n((U+1-2u)/(U-1))$. Its absolute value is at most one on this interval. Because $1-P/C_n$ has zero constant Chebyshev coefficient, its integral is computable from the centered sums of positive and negative moments. It estimates the mass of any positive source to relative error at most $1/C_n$. Lagrange interpolation at the alternating extrema $P=\pm1$, followed by reflection about the cell center, gives two positive sources with the same $2n$ readings that attain the bound. Their $2n+1$ distinct locations are also the minimum needed for such an ambiguity. For example, at $e^{\eta d}=4$ the largest mass ratios for $n=1,2,3$ are $5/4,113/112,3173/3172$. [Moment interval, extremizers, and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7286178387)
+
+The calibration coordinates determine how this mass estimator amplifies moment errors. Let $h=(U+3)/(U-1)$ and bound the independent absolute error of each moment by $\varepsilon$. For this linear estimator the maximum additional error is $\varepsilon[T_n(h)/C_n-1]$ for centered moments and $\varepsilon[T_n(h+2)/C_n-1]$ when the same error box applies to the original uncentered moments. The alternating Chebyshev coefficient signs of $1-P/C_n$ give these factors by evaluation at $-1$ and $-U$, respectively. For fixed cell width, the first amplification grows as $\sqrt n$ and the second grows exponentially. [Noise amplification and asymptotic proof](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7286232889)
+
 `MODEL` For the normalized full Poisson spectra under classical RH, the explicit formula above supplies the same prime-power masses $\Lambda(n)/\sqrt n$ at both bandwidths. Take $s_2=\log127$, $s_3=\log128$, $d=\log(128/127)$ and $\eta d=\log2$. After exponentiation, the scan endpoints lie in $(125,126)$ and $(130,131)$, respectively. Of the intervening integers, only $127$ and $128=2^7$ are prime powers. Their masses $a=\log127/\sqrt{127}$ and $b=\log2/\sqrt{128}$ lie at the central endpoints. Only the two cross terms contribute to $D$, giving $2ab\,h(\log2)=7ab/4$. The first three terms of $\log2=2\sum_{n\ge0}3^{-2n-1}/(2n+1)$ and a geometric tail bound give $0.693<\log2<0.694$. With $1/128<d<1/127$ and $\log127=7\log2-d$, this gives $0.0458<D<0.0465$ and $a+b<1/2$.
 
 For effective gains $3/2$ and $7/5$, allow absolute errors of at most $10^{-12}$ in each raw reading. Each contrast error is at most $E=(25/4)10^{-12}$ because $c_k\le17/4$. On this scan $B'>\sinh(s/2)>5$. The outer hats are shifted by $3d$ and each has area at least $d^2$, so $J>15d^3$. The fitted gain therefore changes by at most $2E/J<2\cdot10^{-6}$ and stays above one. Each inner numerator is an interior contrast minus a convex combination of the outer contrasts, so its error is at most $2E$. Since $k/\sinh(kd)<128$, $e^{\pm kd}\le4$, $M(k)<2$ and $M(-k)<1/2$, each recovered moment changes by less than $2E\cdot128\cdot5+4\cdot10^{-6}<5\cdot10^{-6}$. Expanding both products gives $|\widehat D-D|<3\cdot10^{-5}$, so $0.0457<\widehat D<0.0466$. A physical implementation still has to prepare both spectra, reach the six lags, and verify the common source, empty outer hats, affine response and error budget.
+
+**Six-lag mass readout at zero width.** `ARGUED` Assume classical RH and let $S_j=\sum_\gamma|\gamma|^{-j}$ count both signs and multiplicity. Both $S_2$ and $S_4$ are finite. The normalized spectrum has $k/Z_k\to1/S_2$, so its zero-width law has probability weights $|\gamma|^{-2}/S_2$. The sum of absolute probability differences from this law at width $k$ is at most $2k^2S_4/S_2$, by $|\gamma|^{-2}-(k^2+\gamma^2)^{-1}\le k^2|\gamma|^{-4}$ and normalization. Thus $F_k$ converges uniformly, and the local explicit formula passes to zero width.
+
+On the same fixed six-lag grid, the zero-width contrast is $y_i=Y_{i-1}-2Y_i+Y_{i+1}$ and the hats are triangles $W_i(s)=(d-|s-s_i|)_+$. Keep the definitions of $I_i,J,\tau_i$. The two inner hats sum to $d$ on the central cell, where the outer hats vanish. Write $D_0=y_1-y_4$ and $A_0=y_2+y_3-(2-\tau_2-\tau_3)y_1-(\tau_2+\tau_3)y_4$. With positive zero-width detector gain $g_0$, the two statistics are $D_0=\lambda_0J$ and $A_0=\lambda_0dm$, where $\lambda_0=g_0/S_2$ and $m$ is the mass of the central source. Hence a single spectrum recovers $m=JA_0/(dD_0)$ from readings with unknown gain and offset.
+
+If each raw reading has absolute error at most $\varepsilon$, then $D_0,A_0$ change by at most $8\varepsilon,12\varepsilon$, respectively. For $8\varepsilon<\lambda_0J$, the mass error is at most
+
+$$
+\frac{(12J/d+8m)\varepsilon}{\lambda_0J-8\varepsilon}.
+$$
+
+If the instrument provides positive widths, averaging the two centered moments at small $k$ incurs relative mass bias at most $\cosh(kd/2)-1$. On a fixed grid with the effective gain bounded below, the six-lag calibration keeps a bounded error coefficient as $k\to0$. Taking $k=O(\sqrt\varepsilon)$ thus keeps the mass error at $O(\varepsilon)$. [Zero-width proof and error replay](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7286378072)
 
 ## 3.4.1.1.7.3 When is a spectral ordinate drawn again? {#clock-ou-native-rectangle-spectral-memory}
 

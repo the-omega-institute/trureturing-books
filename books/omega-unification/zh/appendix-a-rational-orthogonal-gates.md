@@ -332,6 +332,30 @@ $$
 
 这个开集包含所述两组闭路附近的有限阶相对旋转。若 $d$ 的阶为 $q$，在 $L=q$ 时单项差分会消去右权重 $q$，乘积也就缺少右权重 $2q$。两项总能量通过上述有限判据仍可恢复完整 Haar 矩。这一结论保证任意固定带宽上的可辨识性。读数噪声的逆向放大还取决于相应有限维映射的最小奇异值。
 
+### 总能量误差怎样传到 Haar 矩 {#ou-s3-native-energy-moment-stability}
+
+`ARGUED` 取 $V_L$ 的一组实 Haar 正交归一基 $f_i$。两种标架分布在 $V_{2L}$ 上的矩差，可唯一写成 $F\mapsto\langle h,F\rangle_{\mathrm{Haar}}$。两种分布的质量都为一，所以 $h$ 的均值为零。极化总能量的误差矩阵是 $A^*h=(\langle h,Q(f_i,f_j)\rangle_{\mathrm{Haar}})_{ij}$，其中 $A(M)=\sum_{ij}M_{ij}Q(f_i,f_j)$，矩阵采用 Frobenius 范数。
+
+记 $K_L(t)=\sum_{\ell=0}^L(2\ell+1)\chi_\ell(t)$，其中 $\chi_\ell$ 为自旋 $\ell$ 的特征标。由再生公式 $\sum_i f_i(x)f_i(y)=K_L(x^{-1}y)$，算子 $AA^*$ 在 $(x,y)$ 的积分核等于 $k_L(x^{-1}y)$，其中
+
+$$
+\begin{aligned}
+C_{rs}(t)&=K_L(t)-K_L(r^{-1}t)-K_L(ts)+K_L(r^{-1}ts),\\
+k_L(t)&=\sum_{r,s\in\{d,e\}} C_{rs}(t)^2 .
+\end{aligned}
+$$
+
+第一式是两处差分读数向量的内积。对两个基指标分别求和，得到其平方。平移不变性使 $AA^*$ 按自旋分块。自旋 $j$ 的块为 $B_j=\int k_L(t)D_j(t)\,dt$，每个左指标各有一份，其中 $D_j$ 是自旋 $j$ 的酉表示，积分取 Haar 概率。对两组原生闭路，前面的张成结论保证整数 $L\ge2$ 时这些块正定。设 $\lambda_*=\min_{1\le j\le2L}\lambda_{\min}(B_j)$，则
+
+$$
+\|h\|_{L^2(\mathrm{Haar})}\le
+\frac{\|A^*h\|_{\mathrm F}}{\sqrt{\lambda_*}} .
+$$
+
+在达到最小特征值的实均值零方向上取足够小的扰动，Haar 密度加上该扰动仍是概率密度，且上式取等。若只知道全部单位范数读数的总能量误差不超过 $\eta$，则对称矩阵 $A^*h$ 的算子范数至多为 $\eta$。常值读数落在其核中，因此 $\|A^*h\|_{\mathrm F}\le\sqrt{\dim V_L-1}\,\eta$。带宽一存在三维不可辨识方向，来自两条相对旋转轴的共同法向量。 [带宽一的精确反例](#ou-s3-native-combined-spin-one-obstruction)
+
+浮点计算在两组闭路的 $2\le L\le8$ 上都将最小特征值定位在自旋 $2L$。在 $L=2,6,8$ 时，Frobenius 误差乘数 $1/\sqrt{\lambda_*}$ 分别约为 $0.98233,0.33870,0.55945$。去掉常值矩后，条件数在 $L=2$ 时约为 $11.255$，在 $L=8$ 时约为 $69.93$。分块积分将两个相位分别等距采样，并对均匀径向变量作 Gauss–Legendre 积分。被积函数的四元数总次数至多为 $8L$，相位零模的径向次数至多为 $4L$。两组网格的结果一致。带宽一、二还用正交化后的齐次多项式直接复算全谱，两种方法所得特征值的最大绝对差小于 $4.3\times10^{-13}$。
+
 ## 九个等权标架复现带宽一的比较能量 {#ou-s3-native-combined-spin-one-obstruction}
 
 `ARGUED` 设 $m$ 为 $SO(3)$ 上的 Haar 概率，$u,v$ 为相对旋转 $d,e$ 的单位轴向量。取垂直于两轴的单位向量 $\nu$，以及任意单位向量 $a$，记 $H(X)=a^{\mathsf T}X\nu$。对带宽一的实读数 $F(X)=a_0+\operatorname{tr}(M^{\mathsf T}X)$，在同一参考标架 $X$ 上求两项差的平方和
