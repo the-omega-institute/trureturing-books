@@ -155,7 +155,7 @@ $$
 
 Indeed each squared difference is bounded by $|p-p^0|$ and also by $(p-p^0)^2/p^0$. The reciprocals of the four right probabilities sum to $16/[(1-X^2)(1-Y^2)]$. At fixed acute $a,b$ the exact linear sensitivity is $D/|\delta|\to1/(2\sin a\sin b)$ as $\delta\to0$. This factor grows when the legs shrink. The uniform square-root exponent is sharp if the side lengths can vary. Set $X=Y=1-2t$ with $0<t<1/2$ and choose $\delta=-4t^2$. The measured table stays nonnegative for all sufficiently small $t$, while its $--$ entry falls from $t^2$ to zero. Consequently $D\geq t=\sqrt{|\delta|}/2$. The two error laws describe the same inverse problem under different control of the leg lengths.
 
-### Reconstructing a spinor with labeled gates {#ou-native-return-tomography}
+## Reconstructing a spinor with labeled gates {#ou-native-return-tomography}
 
 `ARGUED` What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus
 
@@ -177,6 +177,8 @@ The five adaptive queries can also be selected with a uniform noise margin. Supp
 Choose the two left triples for the last queries to maximize $|e\cdot(\ell\times\ell')|$. The six crosses give twice the face diagonals with coordinate patterns $(\pm1,\pm1,0)$ up to signs and permutations. The maximum is twice the sum of the two largest absolute coordinates of $e$, hence at least $2$. The matrix with rows $\ell,\ell',e$ has squared Frobenius norm $7$ and determinant of magnitude at least $2$. Its two largest singular values have product at most $7/2$, so its smallest singular value is at least $4/7$. Solve for $u=O_qr_2$ using the two measured projections and $e\cdot u\approx(r_1\cdot r_2)/\sqrt3$. The error of this third projection is at most $16\sqrt3\,\varepsilon$. Consequently $\|\hat u-u\|\leq14\sqrt{14}\,\varepsilon$.
 
 In particular, any two states fitting all five readings to accuracy $\varepsilon$ satisfy $\sin d\leq14\sqrt{14}\,\varepsilon$. Indeed the separation of the two rotated copies of an input vector of norm $\sqrt3$ is $2\sqrt3\sin d$ times the sine of its angle to the relative axis. The two tetrahedral input lines have acute separation $\arccos(1/3)$, so at least one input has that sine at least $1/\sqrt3$. Comparing both fits to the same reconstructed images gives the stated bound. This error constant is sufficient for uniform stability of the five-query protocol.
+
+## Calibrating the constant-speed S-arc {#ou-native-s-arc-calibration}
 
 `MODEL` For the constant-speed S-arc of §38.18 of *Quantum Geometry*, the [calibrated relative fiber transport](ch03-s04-poisson-preparations-and-clock-readouts.md) has a known axis $i$. As the interior split varies, $q=e^{-i\Phi}$ covers $0<\Phi<F_R=2\pi R^2/(1+R^2)$ strictly monotonically at fixed radius $R>0$. Native self-return measurements can then use fewer addresses. Conjugation by $q$ rotates the transverse plane through $-2\Phi$. Direct substitution in the gate formula gives
 
@@ -225,7 +227,7 @@ For $a\leq1$ the difference is positive at every interior split. The formula fol
 
 If the apparatus composes the common-basepoint comparison $m$ times before reading out, its relative multiplier is $e^{-im\Phi_R(p)}$. The number of interior fractions with identity projective transport is exactly $\lceil 2ma/(1+a)\rceil-1$, obtained by counting $0<k<mF_R/\pi$ at $\Phi_R=k\pi/m$. At $R=1$ this gives $m-1$ such fractions. For several positive repetition counts let $d$ be their greatest common divisor. All of their return comparisons coincide with the identity precisely when $d\Phi_R/\pi$ is an integer, by Bézout's identity. In particular two coprime counts remove the extra coincidences created by repetition. This calculation assumes the same split in each traversal and composition of the fiber multipliers without resetting the phase.
 
-### Transported frames at fixed log time and fixed speed {#ou-native-right-loop-frame-budget}
+## Transported frames at fixed log time and fixed speed {#ou-native-right-loop-frame-budget}
 
 `MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.
 
@@ -244,7 +246,7 @@ In the body frame at $q=q(\theta,\theta)$ from the square construction, the row 
 
 At target log time $t>0$ run $m=\lfloor t/\tau_M\rfloor$ cycles. The actual time tends to $t$ and coherent orientation gives a signed angle tending to $t/(4K)$. If orientations are instead sampled independently and uniformly at each return, let $D_m$ be the root-mean-square labeled reading difference from the initial frame. For this sampling law $\mathbb E D_m^2=[1-(\cos\Phi_M)^m]/16\to0$. Indeed the characteristic function of the sum of the signed angles is $(\cos\Phi_M)^m$ at unit argument, and $m\Phi_M^2\to0$. The two orientation procedures have exactly the same word clock at every finite height and cycle count.
 
-### What survives when the addresses are erased? {#ou-unlabeled-native-return-histogram}
+## What survives when the addresses are erased? {#ou-unlabeled-native-return-histogram}
 
 `ARGUED` Suppose the observer retains only the multiset of all $64$ exact return readings taken once per address. For the four tetrahedral triples $v_i$ form $M_{ij}=v_i^\mathsf{T}O_qv_j$. From the centered values $8b-5$ one obtains the unordered magnitudes of these $16$ entries with a known fourfold repetition. Away from a finite union of exceptional linear sections of the rotation group, the multiset determines the rotation up to independent proper cube rotations on its left and right, and transposition.
 
@@ -272,7 +274,7 @@ There is also a finite inverse at exceptional orientations. Place the sixteen ma
 
 At a generic orientation the recovery also has an explicit tolerance. Let $g>0$ be the minimum of the sixteen magnitudes, their pairwise separations and the absolute values of all nonzero signed sums of four distinct entries of the magnitude list. Suppose the recovered magnitudes each have error at most $\varepsilon<g/8$. Their order is preserved. Every true signed quartet has measured sum of magnitude at most $4\varepsilon$, while every incorrect signed combination has magnitude at least $g-4\varepsilon>4\varepsilon$. Hence the same rows, columns and relative signs are recovered. Up to the allowed symmetries, the linear estimate $V\widehat M V^\mathsf{T}/16$ differs from the true matrix by at most $\varepsilon$ in Frobenius norm: $\|\widehat M-M\|_{\rm F}\leq4\varepsilon$ and the operator norm of $V$ is $2$. The combinatorial margin $g$ is required for this generic error guarantee.
 
-### Reading the erased addresses through the paired zeros {#ou-unlabeled-native-spectral-probe}
+## Reading the erased addresses through the paired zeros {#ou-unlabeled-native-spectral-probe}
 
 `MODEL` Assume classical RH and take a signed ordinate $\Gamma$ from the [centered full Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp), independently of the uniformly drawn gate. Use the centered return $Z=8b-5$ as phase gain and record $G_q(t)=\mathbb E\cos(t\Gamma Z)$. This specifies a coupling of the gate readout to the arithmetic reference. From the paired-ordinate cusp with coefficient $A_{\rm P}/2$, averaging the finitely many gate gains gives
 
