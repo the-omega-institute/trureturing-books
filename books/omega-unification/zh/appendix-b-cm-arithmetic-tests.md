@@ -240,7 +240,15 @@ $$
 
 合成探针的支撑可放入长度为 $\log33$ 的区间。波包足够窄，使得素数幂延迟中只有 $d,2d,\ldots,5d$ 可能出现重叠，因此 $C(\log27)=0$。在延迟 $kd$，自相关为 $C(kd)=\sum_{j=0}^{5-k}a_{j+k}\bar a_j$。两组振幅均给出 $C(d)=0$ 和 $C(3d)=i/2$，而 $C(5d)$ 依次为 $-8i/33$ 和 $i/6$。对这一支撑长度内的单位 $L^2$ 探针（即 $C(0)=1$），若保持立方读数并使所有素数延迟处的自相关为零，$C(5d)$ 的虚部至多为 $1/6$。因此第一组的五次幂读数反号后所得的 $+8i/33$ 无法实现。[锐界推导与波包复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266142665)
 
-记 $\mathcal W_\nu$ 为单个原始扭曲 $L_\nu$ 的零点和。取四角色平均之前，围道公式中的虚部系数仍然可见。对这两个探针，只有 $8$ 和 $32$ 进入共轭差 $\mathcal W_\nu(f)-\mathcal W_\nu(\bar f)$，结果依次为 $-232/33$ 和 $-26/3$，单位为 $\log2/\sqrt{32}$。在经典 RH 下，$\zeta$ 的对应差值为零，因为临界线上的共轭零点以相同重数出现。[@thm-ou-ch03-imported-rh]
+单个原始扭曲 $L_\nu$ 的零点和记为 $\mathcal W_\nu$。它的围道公式保留了四角色平均消去的虚部系数。对这两个探针，只有 $8$ 和 $32$ 进入共轭差 $\mathcal W_\nu(f)-\mathcal W_\nu(\bar f)$，结果依次为 $-232/33$ 和 $-26/3$，单位为 $\log2/\sqrt{32}$。在经典 RH 下，$\zeta$ 的对应差值为零，因为临界线上的共轭零点以相同重数出现。[@thm-ou-ch03-imported-rh]
+
+**平方子午读数与相位偏移（`ARGUED`）。** 取实值光滑单位 $L^2$ 波包 $g$，支撑区间长度小于 $1/100$。在 $0,3d,5d$ 放置三个平移波包，振幅为 $(1,a e^{3i\phi},b e^{5i\phi})/\sqrt2$，其中 $|a|^2+|b|^2=1$。对 $\nu(2)=i$，延迟 $\log4,\log8,\log32$ 处的扭曲迹依次为 $1,-2i,-i$。两个共轭扭曲的导子和 Gamma 因子相同，实迹项也相消，留下
+
+$$
+O_{a,b}(\phi)=\mathcal W_{\bar\nu}(f)-\mathcal W_\nu(f)=\frac{\log 2}{2\sqrt2}\operatorname{Im}\bigl(4a e^{3i\phi}+b e^{5i\phi}\bigr).
+$$
+
+在倾角固定的纬圈上，设子午读数只保留 $q=\cos^2\phi$。方位 $\pi/4$ 与 $3\pi/4$ 都给出 $q=1/2$，两点之间的弦长为 $\sqrt2\sin\theta$。即使依 $q$ 选择实值 $a,b$，两点的奇次正弦相同，因而 $O_{a,b}$ 也相同。若采用校准后的相位偏移 $a=4e^{-i\pi/8}/\sqrt{17}$、$b=-e^{i\pi/8}/\sqrt{17}$，同一个对比就能分开 $q=1/2$ 的四个方位。取 $\theta=\pi/3$，六对方位的读数差绝对值与弦长之比的最小值为 $0.446492283014$（四舍五入）。这里的 Weil 差使用两个扭曲的完整零点和。[局部迹、四点增益与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268026173)
 
 ### 正求积能否保留 Weil 矩？ {#sec-ou-appb-weil-model-nodes}
 
