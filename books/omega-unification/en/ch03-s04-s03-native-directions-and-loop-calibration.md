@@ -215,6 +215,19 @@ Twice integrating $(ru')'=-rk$ with regularity at the center gives $|u(r)-u(R)-k
 
 For the sphere clock $w(r)=1/(1+r^2)$, at the classical RH Cayley calibration $R=1$ the symmetric split gives $H=\sqrt2$, and the true center flux density is $4$. Imposing constant flux density in a fit, by putting $L=0$ in $F_\pm$, instead returns a value in $(2.56784,2.56785)$ from the very same exact reading. Expanding the exponential under the integral and using the even-power averages above brackets this value term by term. A timing ratio at a finite radius samples the whole radial profile. The precision at the center depends on the supplied bound on spatial variation.
 
+`ARGUED` What happens if the probe center moves along the entire boundary and every individual semicircle is timed absolutely? Let the center run over $|z|=\rho$, set the probe radius to $\rho>0$, and rotate its diameter freely. On a plane region containing all probe arcs compare
+
+$$
+ w_1(z)=w_0,\qquad w_2(z)=w_0\left[1+\frac{8y^4-10y^2+2}{16}\right],
+ \qquad y=\frac{|z|^2}{2\rho^2}-1,\qquad w_0>0 .
+$$
+
+Both densities read $w_0$ at the center, and $w_2\ge119w_0/128$. Measure the local angle $\theta$ on a probe circle from the outward radial direction at its center. On that circle $y=\cos\theta$. The perturbation is therefore proportional to $\cos(4\theta)-\cos(2\theta)$, whose integral vanishes on every angular interval of length $\pi$. Every center and every orientation gives exactly the same absolute time $\pi\rho w_0$ for both densities.
+
+For $w_2$, however, the center flux density $-\Delta\log w_2(0)$ is $3/(2\rho^2)$ and its outward logarithmic derivative on the boundary is $3/(8\rho)$. By the divergence theorem the total curvature flux through the disk is $-3\pi/4$. The constant density gives zero for all three quantities. The two models agree on all these absolute timing records and differ on an independently calibrated signed flux measurement.
+
+For any fixed probe radius $h\rho$, with $h>0$, use $y=(|z|^2/\rho^2-1-h^2)/(2h)$ and $y_0=-(1+h^2)/(2h)$. Write $T_j(\cos\theta)=\cos(j\theta)$. The perturbation $P(y)=T_4(y)-T_4(y_0)T_2(y)/T_2(y_0)$ vanishes at the disk center and averages to zero along each probe semicircle. Since $T_2(y_0)\ge1$ and $P'(y_0)=4y_0[2T_2(y_0)+1/T_2(y_0)]\ne0$, its amplitude changes the center curvature. A sufficiently small amplitude preserves positivity across the compact scanned region.
+
 `ARGUED` Four orientations can test the common metric even when the clock's harmonic factor is unknown. Fix $0<p<1$ and replay the experiment in four successive quarter-turn orientations about one center. Let $\overline D_R$ be the mean of the four outer-minus-inner durations. For a four-times continuously differentiable clock density $w$,
 
 $$
