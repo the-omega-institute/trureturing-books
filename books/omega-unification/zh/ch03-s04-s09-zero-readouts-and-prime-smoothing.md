@@ -785,3 +785,14 @@ $$
 因此将 $zG_0(z)$ 求导即可由均匀标架测出 $\Re F$。谱律与其符号反射在该扫描下给出相同读数。取向偏置则给出 $\Im F(z)=(z^2\Im G_\eta(z))'/(\eta z)$。如果扫描覆盖每个正的 $z$，即可恢复完整特征函数。对于上述积分反演，连续性已经足够。
 
 在零附近，[泊松制备的全谱尖点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)给出 $1-G_0(z)=(A/4)z[\log(1/z)+B+1/2]+O(z^2\log^2(1/z))$。配对纵标的导数 $\mu$ 给出 $\Im G_\eta(z)=\eta\mu z/3+o(z)$。这些结论比较同一几何弧角和同一带符号谱律。观测要求具备经过标定的标架标签及几何相位的实数提升。可控的取向偏置提供了符号信息。
+
+`ARGUED` 黎曼零点能否给连续两步提供一个天然的直角？取本章冻结判据中的凯莱相位 $z_\gamma=(\rho-1)/\rho$，其中 $\rho=1/2+i\gamma$。以经典 RH 为输入，每个 $z_\gamma$ 都在单位圆上。每个正纵坐标按重数取一份，记录向量 $V_n=(1-z_\gamma^n)_{\gamma>0}$，复坐标采用实内积。将共轭零点配对，经典李系数便是 $\lambda_n=\|V_n\|^2$。单位圆上有 $|1-z^n|\le n|1-z|$，且 $\lambda_1=\sum_{\gamma>0}|\rho|^{-2}=M/2$，这里 $M$ 是本章 Fejér 界中的质量，因而这些向量的平方范数有限。李系数也可由 Guinand–Weil 显式公式从算术一侧表示。[Bombieri 与 Lagarias](https://websites.umich.edu/lagarias/doc/bombieri.pdf)
+
+第一步为 $V_1$，第二步的增量逐坐标为 $z_\gamma(1-z_\gamma)$，两者等长。它们的夹角 $\psi$ 满足
+
+$$
+2\cos\psi=\frac{\lambda_2}{\lambda_1}-2,\qquad
+4\lambda_1-\lambda_2=\sum_{\gamma>0}|\rho|^{-4}.
+$$
+
+逐项展开 $|1+z_\gamma|^2=4-|\rho|^{-2}$ 即得第二式。由于首个正纵坐标 $\gamma_1>14$，比值 $\lambda_2/\lambda_1$ 严格介于 $4-(1/4+\gamma_1^2)^{-1}$ 与 $4$ 之间。从完成的 $\xi$ 函数计算得该比值约为 $3.9984$，两步夹角介于 $2^\circ$ 与 $3^\circ$ 之间。在这个谱读数中，按同一凯莱相位推进两次给出锐角。若将两步解读为物理上的正交操作，仍需指定如何把几何标架映到这些谱增量。[首批零点数据](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)

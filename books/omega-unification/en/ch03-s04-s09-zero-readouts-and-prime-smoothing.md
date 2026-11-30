@@ -785,3 +785,14 @@ $$
 Uniform frames therefore identify $\Re F$ by differentiating $zG_0(z)$. They cannot distinguish the spectral law from its sign reflection. The tilt gives $\Im F(z)=(z^2\Im G_\eta(z))'/(\eta z)$. This recovers the complete characteristic function whenever the scans cover every positive $z$. Continuity suffices for these integral inversions.
 
 Near zero, [the full-spectrum cusp for the Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) gives $1-G_0(z)=(A/4)z[\log(1/z)+B+1/2]+O(z^2\log^2(1/z))$. The paired-ordinate derivative $\mu$ gives $\Im G_\eta(z)=\eta\mu z/3+o(z)$. These conclusions compare the same geometric angle and the same signed spectral law. The observation requires calibrated frame labels and a real lift of the geometric phase. A source of sign information is the controlled orientation bias.
+
+`ARGUED` Do the Riemann zeros supply a right angle between consecutive steps? Use the Cayley phase $z_\gamma=(\rho-1)/\rho$ of the chapter's frozen criterion, where $\rho=1/2+i\gamma$. Under classical RH every $z_\gamma$ lies on the unit circle. Take each positive ordinate with multiplicity and record $V_n=(1-z_\gamma^n)_{\gamma>0}$ with the real inner product on complex coordinates. Pairing conjugate zeros identifies the classical Li coefficient as $\lambda_n=\|V_n\|^2$. On the unit circle $|1-z^n|\le n|1-z|$, and $\lambda_1=\sum_{\gamma>0}|\rho|^{-2}=M/2$, with $M$ the mass in the chapter's Fejér bound. Thus these vectors have finite squared norm. The Guinand–Weil explicit formula also gives the Li coefficients an arithmetic expression. [Bombieri and Lagarias](https://websites.umich.edu/lagarias/doc/bombieri.pdf)
+
+The first step is $V_1$ and the second increment has coordinates $z_\gamma(1-z_\gamma)$. The steps have equal length. Their angle $\psi$ satisfies
+
+$$
+2\cos\psi=\frac{\lambda_2}{\lambda_1}-2,\qquad
+4\lambda_1-\lambda_2=\sum_{\gamma>0}|\rho|^{-4}.
+$$
+
+Expand $|1+z_\gamma|^2=4-|\rho|^{-2}$ term by term to get the second identity. The first positive ordinate $\gamma_1>14$ puts the ratio $\lambda_2/\lambda_1$ strictly between $4-(1/4+\gamma_1^2)^{-1}$ and $4$. Evaluation from the completed $\xi$ function gives a ratio of about $3.9984$ and an angle between $2^\circ$ and $3^\circ$. In this spectral readout two advances of the same Cayley phase meet at an acute angle. Interpreting them as two physically orthogonal operations requires a map from geometric frames to the spectral increments. [First zero ordinates](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
