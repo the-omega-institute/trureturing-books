@@ -229,7 +229,7 @@ Comparing one or two native orthogonal choices uses a common initial frame. The 
 
 The relative rotations are $d=g^{-1}h$ and $e=g^{-1}dg$. Right-translating the common prefix frame by $gg$ puts the comparisons with $gh$ and $hg$ in this form. The relative rotations in both loop models have infinite order and distinct axis lines.
 
-`ARGUED` Let $m$ be Haar probability on $SO(3)$ and let $V_L$ be the real space of matrix coefficients through spin $L$. Write $R_rf(X)=f(Xr)$ and $\Delta_r=I-R_r$ for the relative rotations $r=d,e$. For every integer $L\ge2$, a probability measure that matches the Haar integral of either single energy $(\Delta_r f)^2$ for all $f\in V_L$ integrates all of $V_{2L}$ exactly. Matching the sum of the energies guarantees exactness on $V_{2L-2}$. Exactness on $V_{2L}$ suffices for both individual energies and their sum. At bandwidth one, nine frames give a counterexample to full moment exactness. [Nine equal-weight frames](#ou-s3-native-combined-spin-one-obstruction)
+`ARGUED` Let $m$ be Haar probability on $SO(3)$ and let $V_L$ be the real space of matrix coefficients through spin $L$. Write $R_rf(X)=f(Xr)$ and $\Delta_r=I-R_r$ for the relative rotations $r=d,e$. For every integer $L\ge2$, a probability measure that matches the Haar integral of either single energy $(\Delta_r f)^2$ for all $f\in V_L$ integrates all of $V_{2L}$ exactly. Matching the sum first gives exactness on $V_{2L-2}$. For both pairs, [the two highest spins](#ou-s3-native-summed-moment-rigidity) complete $V_{2L}$. Exactness on $V_{2L}$ suffices for both individual energies and their sum. At bandwidth one, nine frames give a counterexample to full moment exactness. [Nine equal-weight frames](#ou-s3-native-combined-spin-one-obstruction)
 
 Lift the functions to $SU(2)$. Homogeneous polynomials of degree $2B$ in its four matrix entries restrict to the complexification of $V_B$. This degree has no spins above $B$. Each spin-$\ell$ matrix coefficient comes from the degree-$2\ell$ symmetric power. Multiplying it by the determinant to the power $B-\ell$ fills out the degree and leaves its value on the group unchanged.
 
@@ -250,7 +250,89 @@ $$
 
 Every term on the left is determined by polarization of the summed energy. When $f,g$ have integer weights $k,l$ under $R_d$, the right-hand side is $fg$ times $(1-c)(e^{ik\theta}+e^{il\theta})$. Irrationality of $\theta/\pi$ makes this factor nonzero. Products of two homogeneous degree-$2(L-1)$ monomials span the complexification of $V_{2L-2}$, so the summed energy determines all Haar moments in that space.
 
-For an equal-weight frame list with entries in $\mathcal O_K[1/D]$, the Haar denominator divisibility conditions therefore apply through degree $2L$ for an exact individual energy and through degree $2L-2$ for an exact summed energy. [Haar moment denominators and localization](#ou-s3-native-haar-moment-denominators)
+For an equal-weight frame list with entries in $\mathcal O_K[1/D]$, the Haar denominator divisibility conditions therefore apply through degree $2L$ when an individual energy or the summed energy is exact. [Haar moment denominators and localization](#ou-s3-native-haar-moment-denominators)
+
+## Summed comparison energies determine all band-limited moments for both loop pairs {#ou-s3-native-summed-moment-rigidity}
+
+`ARGUED` For either the unrounded rational pair or the fixed rounded pair, use its relative rotations $d,e$. Write $R_rf(X)=f(Xr)$, $\Delta_r=I-R_r$, and
+
+$$
+Q(f,g)=(\Delta_df)(\Delta_dg)+(\Delta_ef)(\Delta_eg).
+$$
+
+For every integer $L\ge2$, the functions $Q(f,g)$ with $f,g\in V_L$ span $V_{2L}$. Thus exactness of the summed comparison energy for every bandwidth-$L$ readout is equivalent to exactness of all Haar moments through spin $2L$. Polarization recovers $Q(f,g)$ from $Q(f,f)$. The span is invariant under left translations, so its spin components can be treated individually. The symmetric contraction supplies $V_{2L-2}$. The following arguments cover the two highest spins. The nine-frame example shows why the assertion starts at $L=2$. [Symmetric contraction](#ou-s3-native-exact-energy-moments) · [Bandwidth-one example](#ou-s3-native-combined-spin-one-obstruction)
+
+### Spin $2L$
+
+Use the unit quaternion representation
+
+$$
+U(w,x,y,z)=
+\begin{pmatrix}w+ix&y+iz\\-y+iz&w-ix\end{pmatrix}.
+$$
+
+Set $D=U(d)^{\mathsf T}$ and $E=U(e)^{\mathsf T}$. Write the first row of an $SU(2)$ matrix as a column $z\in\mathbb C^2$, so right multiplication takes it to $Dz$ or $Ez$. Put $n=2L$. A left highest-weight readout is a homogeneous polynomial of degree $n$ in $z$, and its product with another such readout lies in the left highest-weight space of spin $2L$. For every polynomial $F(x,y)$ of bidegree $(n,n)$, the complex span of the polarized energies contains
+
+$$
+\begin{aligned}
+\mathcal A F(z)={}&2F(z,z)-F(Dz,z)-F(z,Dz)\\
+&-F(Ez,z)-F(z,Ez)+F(Dz,Dz)+F(Ez,Ez).
+\end{aligned}
+$$
+
+Let $[x,y]$ denote the determinant of the two columns. Taking $F(x,y)=\prod_{s\in\{I,D^{-1},E,E^{-1}\}}[x,sy]\,H(x,y)$ leaves only $-F(Dz,z)$, since the other terms lie on the vanished graphs $x=sy$. The image therefore contains $Q_D$ times every binary form of degree $2n-8$, where $Q_D(z)=\prod_s[Dz,sz]$. Indeed, substituting $(Dz,z)$ in all admissible bihomogeneous $H$ gives every form of that degree, since $D$ is invertible and each monomial splits into two factors of degree $n-4$. Interchanging $D,E$ gives the same conclusion for another degree-eight form $Q_E$.
+
+The four quadratic factors of $Q_D$ have roots at the projective eigenlines of $D,D^2,E^{-1}D,ED$. Those of $Q_E$ come from $E,E^2,D^{-1}E,DE$. Both relative rotation angles are irrational multiples of $\pi$, so squaring preserves each pair of eigenlines. Transposition reverses products, so $D,E,E^{-1}D,ED,DE$ correspond to transposes of the quaternion products $d,e,de^{-1},de,ed$, respectively. For the rational pair their primitive integer axis vectors are
+
+$$
+(-36,82,17),\quad(857,1476,1510),\quad(-183374,16543,-34220),
+\quad(6326,50893,16680),\quad(-298,1651,1356).
+$$
+
+For the fixed rounded pair the skew-axis vectors specialize modulo $1009$ to $(599,215,304)$, $(201,428,598)$, $(322,154,900)$, $(648,942,586)$, and $(843,689,467)$. Each pair has a nonzero cross product in the prime field, so the real axes are pairwise distinct. The two projective eigenlines of an $SU(2)$ rotation are antipodal, so sharing one entails sharing both. The greatest common divisor of $Q_D,Q_E$ is therefore the quadratic $q$ for $E^{-1}D$, since $D^{-1}E$ is its inverse. Dividing by $q$ gives two coprime sextics. Their multiples span every homogeneous degree $k\ge11$. The two spaces of multiples each have dimension $k-5$, and their intersection consists of multiples of the product and has dimension $\max(0,k-11)$. Taking $k=4L-2$ shows that the image contains every degree-$4L$ multiple of $q$ for $L\ge4$.
+
+Let $z_1,z_2$ represent the two eigenlines of $q$. At either $z_i$, the vectors $Dz_i,Ez_i$ span the same line. The rotation $D$ neither fixes nor exchanges the two eigenlines. Its axis differs from theirs, and an exchange of antipodal directions would require a half-turn, while $d$ has infinite order for both pairs. Thus the two sets $\{[z_i],[Dz_i]\}$ are disjoint. For either $i$, take $F$ with a quadratic factor in its first argument vanishing on both lines of the other set. Also take one linear factor in each argument vanishing on $[Dz_i]$. Fill out the bidegree with factors nonzero at $(z_i,z_i)$. Then $\mathcal A F(z_i)=2F(z_i,z_i)$ and the other evaluation vanishes. Independent evaluations at the two roots add the two dimensions missing from the multiples of $q$. This gives the whole left highest-weight space in spin $2L$, and left translations generate all its matrix coefficients.
+
+### Spin $2L-1$
+
+Use the physical $SO(3)$ rotations $d,e$ in this calculation. Let $v$ be the axis vector of $e$ and write $p_i(X)=(Xv)_i$. For $f,g\in V_{L-1}$, form
+
+$$
+Q(p_i f,p_j g)-Q(p_j f,p_i g)
+=(p_jR_dp_i-p_iR_dp_j)\bigl(fR_dg-(R_df)g\bigr).
+$$
+
+The $e$ terms cancel because $R_ep_i=p_i$. The first factor gives the components of $X(v\times dv)$ up to sign. Put $J=L-1$. Take $f,g$ in the left highest-weight space of spin $J$ with right weights $k,l$ in the basis of the $d$ axis. If $k\ne l$, the second factor is a nonzero multiple of $fg$ because the rotation angle of $d$ is an irrational multiple of $\pi$. These sums $k+l$ cover $-2J+1,\ldots,2J-1$. In binary forms their span consists of the quadratic for the $d$ axis times all forms of degree $4J-2$. Multiplying by the highest-weight component of the first factor gives a subspace in the spin-$2J+1$ highest-weight space. It consists of the multiples of the quartic with quadratic factors for the $d$ axis and $v\times dv$. Interchanging $d,e$ gives a second quartic, from the $e$ axis and $u\times eu$, where $u$ is the axis vector of $d$.
+
+For the rational pair take $u=(-36,82,17)$ and $v=(857,1476,1510)$, and put $w=v\times dv$ and $z=u\times eu$. The axes are distinct, $w,z$ are nonzero, and $u\perp z$ and $v\perp w$. Direct rational calculation gives
+
+$$
+u\cdot(w\times z)=\frac{78665756084970768}{390625}\ne0.
+$$
+
+For the fixed rounded pair, the same scalar triple product for the skew-axis vectors reduces to $488$ modulo $1009$. For each pair the two sets of axes share no line, and the quartics are coprime. The same dimension count as for the sextics shows that the two spaces of multiples span every degree at least seven. For $L\ge3$, the target degree $4J+2$ is at least seven. Left translations then give all matrix coefficients of spin $2L-1$.
+
+### Exact checks at low bandwidth
+
+Bandwidth two supplies both highest spins and bandwidth three supplies spin six, which is below the range of the graph argument. For $L=2,3$, use all degree-$2L$ monomials in the four unit quaternion coordinates as inputs and form their pairwise $Q$ products. Evaluation and elimination over $\mathbb F_{1009}$ give ranks $165$ and $455$, respectively, the full dimensions $\binom{4L+3}{3}$ of the degree-$4L$ homogeneous spaces. The rational rotations have denominators that are powers of five. For the rounded rotations, use each projective quaternion $q$ over the coefficient field. The degree-$2L$ action substitutes the unnormalized quaternion and divides by $(q\cdot q)^L$. Both squared norms reduce to $875$ modulo $1009$, so this division commutes with specialization. Each pair attains the stated ranks in the prime field, hence also over its characteristic-zero field. The evaluation points are taken from $\mathbb F_{1009}^4$. Over the reals, radial homogeneity makes restriction to the unit sphere injective, with resulting space $V_{2L}$. The equivalent coordinates given by $SU(2)$ matrix entries give its complexification. In the calculation, coordinate $j$ of evaluation point $i$ is the SHA-256 digest of the ASCII string `L:i:j` interpreted as a big-endian integer modulo $1009$. The indices start at zero, with $\binom{4L+3}{3}$ evaluation points.
+
+Run `python3 books/omega-unification/replay/native-summed-moment-rank.py` from the repository root to recover the two finite-bandwidth ranks.
+
+### One Open Set Works at Every Integer Bandwidth {#ou-s3-native-all-bandwidth-open-set}
+
+`ARGUED` Write $S_L(d,e)$ for the real span of the polarized sum $Q(f,g)$ with $f,g\in V_L$. For a fixed pair, $S_{L-1}(d,e)\subseteq S_L(d,e)$. The following finite conditions imply $S_L(d,e)=V_{2L}$ simultaneously for every integer $L\ge2$.
+
+- The skew parts of $d,e,de^{-1},de,ed$ give five nonzero, pairwise nonparallel axis vectors.
+- With $u,v$ the axis vectors of $d,e$, set $w=v\times dv$ and $z=u\times eu$. The sets of lines $\{\mathbb Ru,\mathbb Rw\}$ and $\{\mathbb Rv,\mathbb Rz\}$ are disjoint, and all four vectors are nonzero.
+- The polarized sums at bandwidths two and three span $V_4$ and $V_6$, respectively.
+
+The first condition excludes the identity and half-turns for $d,e$. Squaring preserves their projective eigenlines. The graph argument for the top spin gives the same shared quadratic. At its two roots, $D$ can neither fix nor exchange the eigenlines, so the two evaluations are still independent. This uses the separated axes and the exclusion of half-turns.
+
+For the next spin, put $J=L-1$. Every weight sum $s\in[-2J+1,2J-1]$ is a sum of distinct integers $k,l$ in $[-J,J]$. Choose neighbors when $s$ is odd and a pair two apart when $s$ is even. Thus the phase difference $e^{il\theta_d}-e^{ik\theta_d}$ is nonzero whenever $e^{i\theta_d}\ne1$ and $e^{2i\theta_d}\ne1$. The same holds for $e$. The second condition makes the two quartics in the preceding argument coprime, so their multiples fill the next spin. Now induct from bandwidth three. Nestedness supplies $V_{2L-2}$ from $S_{L-1}$, and the two arguments supply the remaining spins.
+
+The axis conditions are nonvanishing conditions for finitely many polynomials. The two low-bandwidth conditions can also be expressed by nonvanishing sums of squared maximal minors. Both native loop pairs satisfy the three conditions, so these conditions define one nonempty real Zariski-open subset of $SO(3)^2$. Its complement is the zero set of a nonzero real analytic function and has Haar measure zero and empty interior. For the loop rotations $g,h$ in these comparisons, the substitution $d=g^{-1}h$, $e=g^{-1}dg$ pulls back the same finite conditions. This map is polynomial on rotation matrices and the native loop pairs still witness nonvanishing, so the pullback also gives an open set of full Haar measure in the loop parameters.
+
+This open set contains finite-order relative rotations arbitrarily close to the two native pairs. If $d$ has order $q$, the single difference at $L=q$ kills right weight $q$, so products of differences miss right weight $2q$. The summed energies still recover all Haar moments when the finite conditions hold. The result establishes identifiability for each bandwidth. The inverse amplification of readout errors also depends on the smallest singular value of the finite-dimensional map.
 
 ## Nine equal-weight frames reproduce the bandwidth-one comparison energies {#ou-s3-native-combined-spin-one-obstruction}
 
@@ -366,7 +448,7 @@ $$
 p^{\lfloor\log_p x\rfloor}\ \mid\ N .
 $$
 
-By the prime number theorem, the logarithm of the product is $x+o(x)$. Under classical RH its error is $O(\sqrt{x}\log^2 x)$. The divisibility conditions therefore give $\log N\ge(1+\log24)x-o(x)$. At integer bandwidth $L\ge2$, take $J=L$ if either comparison energy is exact and $J=L-1$ if the summed energy is exact. Both give $\log N\ge(2+2\log24-o(1))L$. [Haar moments determined by energy exactness](#ou-s3-native-exact-energy-moments) · [Haar moment denominators](#ou-s3-native-haar-moment-denominators) · [Classical prime-counting estimates](https://dlmf.nist.gov/27.12)
+By the prime number theorem, the logarithm of the product is $x+o(x)$. Under classical RH its error is $O(\sqrt{x}\log^2 x)$. The divisibility conditions therefore give $\log N\ge(1+\log24)x-o(x)$. At integer bandwidth $L\ge2$, take $J=L$ if either comparison energy is exact or if the summed energy is exact. This gives $\log N\ge(2+2\log24-o(1))L$. [Haar moments determined by energy exactness](#ou-s3-native-exact-energy-moments) · [Haar moment denominators](#ou-s3-native-haar-moment-denominators) · [Classical prime-counting estimates](https://dlmf.nist.gov/27.12)
 
 Under classical RH, the height-$T$ gate-word law differs in total variation from the fair depth-$n$ word law by at most $C_{\mathrm{RH}}(2^n+1)/\log T$. In the range of the law, an error below $2^{-n}$ guarantees at least one zero ordinate representing each prescribed depth-$n$ word. The divisibility conditions apply to exact equal-weight lists formed from those words. [Finite-height gate-word law](ch03-s04-poisson-preparations-and-clock-readouts.md)
 
@@ -382,6 +464,6 @@ $$
 N\le H_B^{(D)}s^{s/2}C_K^{s-1}D^{n\sum_{i=1}^{s-1}b_i}.
 $$
 
-Thus both loop pairs admit exact cubature of $V_{2L}$ by an equal-weight list at one clock time with $\log N=O(L^4\log(L+1))$. For any equal-weight list with node entries in a fixed $\mathcal O_K[1/D]$, exactness on $V_{2L}$ forces $H_{2L}^{(D)}\mid N$ and hence $\log N\ge (2-o(1))L$. For the two specified comparisons, exactness of the sum of squared differences on $V_L$ recovers the moments on $V_{2L-2}$, so the same asymptotic lower bound applies for $L\ge2$. Counts include repetitions.
+Thus both loop pairs admit exact cubature of $V_{2L}$ by an equal-weight list at one clock time with $\log N=O(L^4\log(L+1))$. For any equal-weight list with node entries in a fixed $\mathcal O_K[1/D]$, exactness on $V_{2L}$ forces $H_{2L}^{(D)}\mid N$ and hence $\log N\ge (2-o(1))L$. For the two specified comparisons, exactness of the sum of squared differences on $V_L$ recovers all moments on $V_{2L}$, so the same divisibility condition and asymptotic lower bound apply for $L\ge2$. Counts include repetitions.
 
 Under the classical Riemann hypothesis, one can also select each complete route by ordinate. At the final prefix depth $n$, require $\Delta_{n+2,T}<2^{-(n+2)}$. Every fair word of length $n+2$ has mass $2^{-(n+2)}$, so this condition gives each complete word a representative ordinate of height at most $T$. The estimate $\Delta_{n+2,T}=O((2^{n+2}+1)/\log T)$ makes a sufficiently large constant times $4^{n+2}$ a sufficient value for $\log T$. At each selected frame the three suffixes share the same prefix, and the complete words can use separate representative ordinates. [Positive rational cubature for rounded loops](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-positive-rational-cubature)

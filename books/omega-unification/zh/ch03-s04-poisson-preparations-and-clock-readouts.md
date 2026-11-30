@@ -2,7 +2,7 @@
 
 记 $\gamma_n$ 为按重数排列的第 $n$ 个正零点的纵坐标。从[第 3.4 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4)围绕 $\gamma_{11431}$ 的有限窗口出发，这里在经典黎曼猜想下允许抽取全部零点的正负高度。选定中心后，按下文归一化的泊松权重抽样。若开放多个中心，先抽中心，再按给定中心的分布抽取正负纵坐标。味概率与时钟强度都对这一次抽样取平均。
 
-圆弧路径的几何检验包括[恒速计时与平行输运](#ou-isotropic-speed-transport)，以及[各向同性弧对的终点与霍普夫观测](ch03-s04-s01-isotropic-arc-pair-observations.md)。从输运差到素数读数的推导见[零点谱读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)。
+圆弧路径的几何检验包括[恒速计时与平行输运](#ou-isotropic-speed-transport)，以及[各向同性弧对的终点与霍普夫观测](ch03-s04-s01-isotropic-arc-pair-observations.md)。从输运差到素数读数的推导见[零点谱读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)。有序输运与端点辨识见[旋子时钟与原生门读数](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)。独立细分下的素数读数见[可拼接的平滑窗口](ch03-s04-s11-composable-smoothing-windows.md)。
 
 **在完整零点谱上，正核能给选定壳层多大的权重？** 假设经典黎曼猜想成立，把每个非平凡零点按重数写成 $1/2+i\gamma$。取 $a>0$ 和实中心 $u$，将完备函数 $\xi$ 在高度 $\gamma$ 与 $-\gamma$ 处的零点配对。对配对后的阿达马乘积取对数导数，得到精确归一化
 $$
@@ -575,6 +575,51 @@ $$
 $$
 
 这是因为两次纤维相位角之和为 $2\pi R^2/(1+R^2)$，而 $|\delta|<1/2$ 与 $|\gamma|\ge1$ 保证 $|\alpha|<\pi$。高度已知时，令 $B=\gamma^2+1/4$、$s=\alpha/(2\pi)$。将二次方程的根有理化，得到 $\delta=2Bs/(1+\sqrt{1-4Bs^2})$，其中也含 $s=0$。对圆心位于原点的测试点 $\rho=1/4+2i$，探测器读出 $\alpha=-8\pi/69$，代入逆式得到 $\delta=-1/4$。在临界线附近，角度误差换算为实部误差的因子为 $B/(2\pi)$。以黎曼猜想为输入，范围内每个非平凡零点所对应的两个镜像读数之积都等于一。比较不同高度时，必须计入这项几何标定随高度变化的精度。
+
+<a id="ou-full-cayley-hopf-preparation"></a>
+
+**一次完整凯莱制备的霍普夫读数。** `MODEL` 设同一个代理输入 $z=1/2+u+ih$（$h>0$）可以直接制备为复射影旋子 $[z:z-1]$。记 $S_z=u^2+h^2+1/4$，取单位复对 $(a,b)=(z,z-1)/\sqrt{2S_z}$。沿用冻结的旋子坐标约定，四元数为 $q=a-jb$，其中 $ij=k$。整对振幅乘以同一个复相位，相当于让 $q$ 右乘该相位，故 $H_i(q)=qi\bar q$ 保持不变。[冻结的旋子与霍普夫坐标对应](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor)
+
+`ARGUED` 按 $(k,j,i)$ 的次序报告 $H_i(q)$ 的坐标。由 $\bar z(z-1)=S_z-1/2+ih$ 和 $|z|^2-|z-1|^2=2u$ 得到
+
+$$
+V(z)=\left(1-\frac{1}{2S_z},\frac{h}{S_z},\frac{u}{S_z}\right),\qquad
+(u,h)=\frac{(V_3,V_2)}{2(1-V_1)}.
+$$
+
+两个霍普夫向量的弦距平方等于 $4(1-|\langle(a,b),(a',b')\rangle|^2)$，由霍普夫内积恒等式得出。单位复对的 Gram 行列式等于其二阶行列式的模平方，而未归一化的两列 $(z,z-1)$ 与 $(w,w-1)$ 的行列式为 $w-z$。因此
+
+$$
+\lVert V(z)-V(w)\rVert=\frac{|z-w|}{\sqrt{S_z S_w}}.
+$$
+
+在高度带 $|u|\le H,\ H\le h\le2H$（$H\ge1$）内，弦距与输入距离之比介于 $1/(5H^2+1/4)$ 与 $1/(H^2+1/4)$ 之间。令两输入分别在带内趋近于 $(H,2H)$ 或 $(0,H)$，可逼近相应界。沿用[零点读数一节的固定窗宽 $R_Q$](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)，在 $Q\ge4096$ 下用独立制备的带符号零点谱。把它逐项施加于三项坐标后，反演增益仍为高度的平方量级。[冻结的霍普夫内积恒等式](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)
+
+**高度带上的最佳双坐标读数。** `MODEL` 若完整制备可接收重标度后的代理输入 $1/2+(z-1/2)/\lambda$，就在上述高度带内固定一个已知的 $\lambda>0$。写 $\zeta=u+ih$，制备的射影对为 $[\zeta+\lambda/2:\zeta-\lambda/2]$。令 $S=u^2+h^2+\lambda^2/4$。由上面的坐标和弦距公式，霍普夫向量及其两点弦距满足
+
+$$
+\begin{aligned}
+n&=(1-\lambda^2/(2S))k+(\lambda h/S)j+(\lambda u/S)i,\\
+\|n-n'\|&=\frac{\lambda|\zeta-\zeta'|}{\sqrt{SS'}}.
+\end{aligned}
+$$
+
+`ARGUED` 在所有尺度和所有固定的两条正交单位读出轴中，割线增益的下确界的最大值为 $2/(5H)$，即最优逆映射的利普希茨常数为 $5H/2$。取 $\lambda=2\sqrt{5}H$，保留 $i,k$ 两项即可达到此界。可以把同一个 $H_i$ 向量分别与 $H_i(1)=i$ 及 $H_i(g^2)=k$ 作带符号内积，其中 $g=(1+i+j+k)/2$，而原生地址 $30$ 把参考旋子 $1$ 送到 $g^2$。
+
+设 $P$ 为到 $i,k$ 平面的正交投影，$D=n-n'$，$M=(n+n')/2$。由 $D\perp M$、$\|M\|\le1$，把 $j$ 分解成沿 $M$ 及垂直于 $M$ 的分量，得到 $\|PD\|\ge M_j\|D\|$。在所选尺度下，$h/S^2\ge 1/(50H^3)$。固定 $h$ 时最小值在 $|u|=H$，此时 $h/(6H^2+h^2)^2$ 在带内只可能有一个内部极大值，两个端点的值为 $1/(49H^3)$ 和 $1/(50H^3)$。因此 $M_j\ge\lambda(S+S')/(100H^3)$，再用 $S+S'\ge2\sqrt{SS'}$ 和弦距公式，得到 $\|PD\|\ge2|\zeta-\zeta'|/(5H)$。
+
+对任意读出平面，记其单位法向量为 $e$。弦距公式给出球面切向的局部放大率 $\lambda/S$。从单位切向量上去掉 $e$ 分量时，损失的平方长度最大为 $1-(e\cdot n)^2$，所以投影的最小放大率为 $|e\cdot n|$。因此，在 $(\pm H,2H)$ 处取带内极限，割线增益的下确界至多为两处局部最小增益中的较小者。写这两处的向量为 $n_\pm=n_0\pm s i$，其中 $s=\lambda H/(5H^2+\lambda^2/4)\le1/\sqrt{5}$、$n_0\perp i$。两处的较小值满足
+
+$$
+\frac{s}{H}\min_{\pm}|e\cdot n_\pm|
+\le\frac{s\sqrt{1-s^2}}{H}\le\frac{2}{5H}.
+$$
+
+第一个不等式来自 $\min(|a+b|,|a-b|)=\big||a|-|b|\big|$ 和 $\|n_0\|=\sqrt{1-s^2}\ge s$，第二个来自 $s\sqrt{1-s^2}$ 在该区间递增。取等要求 $s=1/\sqrt{5}$，即 $\lambda=2\sqrt{5}H$。此时 $n_0=2j/\sqrt{5}$，第一个不等式取等还要求 $e=\pm j$。若沿用上述独立制备的带符号零点谱与已标定的时延控制，把 $R_Q$ 逐项施加到这两个坐标，所得双读数在其像上的逆映射利普希茨常数至多为 $5H/(2c)$，其中 $c$ 是既有的割线斜率下界。
+
+对实际非平凡零点，经典 RH 给出 $u=0$。此时第三坐标恒为零，而 $V_1+iV_2=(z-1)/z$ 保留了高度。当 $h\ge1/2$ 时，[直角单元](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock) 用恢复出的高度代入原标定，半角参数为 $V_2/(1+V_1)=1/(2h)$，这里的 $V$ 取 $\lambda=1$。其平方等于相对旋子相位 $\theta$ 的正切，带符号读数为 $(\cos 2\theta,\sin 2\theta)$。完整凯莱制备提供了极小弧端点与标量时钟比较所需的额外输入。[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+在 $u=0$ 的有理高度代理上，写 $c_z=(z-1)/z$，取 $a=(1+i)/2$、$b=ac_z$。由于 $|c_z|=1$，这给出同一射影态的有理单位四元数 $q$。若 $q$ 的坐标为 $(q_0,q_1,q_2,q_3)$，将 $(1+q_0,q_1,q_2,q_3)$ 清分母后代入立体投影提升。由 $\sum_{\ell=1}^3q_\ell^2=1-q_0^2$ 和 $q_0=1/2$，提升所得整数分子除以正半径即为 $q$，所以它有精确的 `PythSpinor` 代表。相反，有理代理 $(u,h)=(1/2,1)$ 的未归一化复对平方范数为 $3$。若能用有理单位代表实现，则其公因子的逆在 $\mathbb Q(i)$ 中，平方模为 $3$。清除分母后得到 $p^2+r^2=3s^2$ 的本原整数解，但模 $3$ 迫使三数都被 $3$ 整除。[冻结的提升范数恒等式](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.lift_normSq)
 
 `MODEL` 平移坐标圆盘会改变上述算术相位的标定条件。令复圆心为 $c$、半径为 $R>0$。当 $p$ 从零变到一时，外圆上弧与 S 弧之间所夹的区域按包含关系严格收缩。因此其中的霍普夫曲率通量从整个圆盘的通量降到零。利用绕坐标原点的旋转不变性，整个圆盘的通量为
 
