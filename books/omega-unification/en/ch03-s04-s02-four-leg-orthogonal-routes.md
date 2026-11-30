@@ -783,7 +783,7 @@ $$
 p_{\rm succ}(t)=\tfrac12+\|P_+\sigma_t P_-\|_1 .
 $$
 
-Indeed for two equal-prior states the best effect projects onto the positive spectrum of their Hermitian difference. Its gain above random guessing is one quarter of the trace norm of that difference. Here the difference has zero diagonal blocks and off-diagonal blocks $2C$ and $2C^*$ with $C=P_+\sigma_tP_-$. Its singular values therefore sum to $4\|C\|_1$. The unitary lift sign becomes measurable through coherence between its two sectors. [Binary state discrimination, Theorem 3.4](https://cs.uwaterloo.ca/~watrous/TQI.3.pdf)
+Indeed for two equal-prior states the best effect projects onto the positive spectrum of their Hermitian difference. Its gain above random guessing is one quarter of the trace norm of that difference. Here the difference has zero diagonal blocks and off-diagonal blocks $2C$ and $2C^*$ with $C=P_+\sigma_tP_-$. Its singular values therefore sum to $4\|C\|_1$. The unitary lift sign becomes measurable through coherence between its two sectors. [Binary state discrimination, Theorem 3.4](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf)
 
 Writing $p_\pm=\operatorname{tr}(P_\pm\sigma_t)$ gives $\|C\|_1\leq\sqrt{p_+p_-}$. To see this, factor through $\sqrt{\sigma_t}$ and apply the Hilbert–Schmidt product bound. For a pure output the bound is an equality. The success probability is nonincreasing along the channel semigroup: composing any measurement with an additional channel gives a valid measurement on the earlier states. In particular at a fixed scalar time, changing the prepared coherence or its evolution under the apparatus can change the probability of reading the sign.
 
