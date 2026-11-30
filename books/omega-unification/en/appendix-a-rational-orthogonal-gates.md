@@ -188,3 +188,198 @@ Use integer division to round the real and imaginary parts of each upper-triangu
 Apply Bareiss elimination over the Gaussian integers to $R-2mI$. Its successive pivots are the leading principal minors. Each step checks that the pivot is positive real and that the divisions are exact. All $2397$ leading principal minors for $2\le\ell\le48$ are positive. Sylvester's criterion and diagonal congruence put the largest eigenvalue in each of those spins strictly below $\lambda_1$. The sharp constant for the two comparisons is therefore $125/(42\sqrt3)$ at every bandwidth $1\le L\le48$, with equality in spin one.
 
 Run `python3 books/omega-unification/replay/native-comparison-spin-certificate.py` from the repository root to replay each spin block.
+
+## The deterministic partition for equal-weight calibration {#ou-s3-native-deterministic-calibration-proof}
+
+Approximate calibration at a common clock time uses $O(d_L/\varepsilon^2)$ equally weighted prefixes. [Equal-weight calibration in the main text](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-deterministic-calibration)
+
+Let the initial prefix set $S_0$ have $M$ elements. Write the values of a real Haar-orthonormal basis at frame $i$ as a column vector $v_i$, with squared norm $d$. Set $K_j=M/2^j$ and write $B_j=K_j^{-1}\sum_{i\in S_j}v_iv_i^{\mathsf T}$ for the retained set $S_j$ at step $j$. Use the operator norm for matrices and require $\|B_0-I\|\le\varepsilon/16$. If $\|B_j-I\|\le1/2$, the vectors $u_i=B_j^{-1/2}v_i/\sqrt{K_j}$ have matrix sum $I$ and satisfy $\|u_i\|^2\le\delta_j=2d/K_j$.
+
+Marcus–Spielman–Srivastava Corollary 1.5 states that if $\sum_i u_i u_i^*=I$ and $\|u_i\|^2\le\delta$, then for every positive integer $r$ there is a partition into $r$ parts such that the matrix sum on each part has norm at most $(r^{-1/2}+\sqrt\delta)^2$. With $r=2$, the upper bound for either part gives the lower bound for its complement. Keep either part and halve the nominal node count to obtain
+
+$$
+\|B_{j+1}-B_j\|
+\le \tfrac32(2\sqrt{2\delta_j}+2\delta_j)
+=6\sqrt{d/K_j}+6d/K_j.
+$$
+
+[Marcus–Spielman–Srivastava, Corollary 1.5](https://arxiv.org/abs/1306.3969)
+
+Set $K_*=4096d/\varepsilon^2$. If $M<K_*$, use all prefixes. Otherwise split until $K_*\le K_t<2K_*$. Summing the step bounds gives error at most $\varepsilon/16+15\sqrt{d/K_t}+6d/K_t\le\varepsilon/3$ at every step, verifying the intermediate condition $\|B_j-I\|\le1/2$. Finally, set $a=|S_t|/K_t$. The identity $\|v_i\|^2=d$ gives $a=\operatorname{tr}(B_t)/d$, so $|a-1|\le\varepsilon/3$. The actual equal-weight Gram matrix is $B_t/a$, with error
+
+$$
+\left\|B_t/a-I\right\|
+\le\frac{2(\varepsilon/3)}{1-\varepsilon/3}
+\le\varepsilon .
+$$
+
+Consequently $|S_t|\le(1+\varepsilon/3)2K_*$. At each step one can enumerate splits in a fixed order and take the first that meets the matrix bounds. This gives a finite deterministic search.
+
+When words can be chosen directly, use all fair prefixes of exact length $n$ as the initial set. Their Gram error is at most $s_n\sqrt{(d_{2L}-1)d}$, with $s_n=O(e^{-\beta n})$. Under the classical Riemann hypothesis, to choose each complete route by ordinate, use the depth-$n+2$ word support catalogue of height at most $T$. Keep the prefixes for which all three prescribed suffixes have representative ordinates. Choose one missing suffix for every unusable prefix. The resulting extensions have total fair probability one quarter of the excluded prefix mass, and have finite-height probability zero. Hence the excluded fair mass is at most $4\Delta_{n+2,T}$, where $\Delta_{n+2,T}$ is the total variation distance for the complete word law. The uniform measure on the retained prefixes has initial Gram error
+
+$$
+\|B_0-I\|\le s_n\sqrt{(d_{2L}-1)d}+4\Delta_{n+2,T}d.
+$$
+
+The bound $\Delta_{n+2,T}=O((2^{n+2}+1)/\log T)$ shows that choosing $n=\beta^{-1}\log(d/\varepsilon)+O(1)$ and $\log T$ at least a sufficiently large constant times $(d/\varepsilon)^{1+\log 2/\beta}$ makes both terms at most $\varepsilon/32$. The selected prefixes still have exact length $n$. At each frame the three complete words can use separate ordinates from the catalogue and share the same prefix. [Fixed-depth band-limited Gram bound and finite-height word law](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-random-prefix-calibration)
+
+## Haar moments determined by exact comparison energies {#ou-s3-native-exact-energy-moments}
+
+Comparing one or two native orthogonal choices uses a common initial frame. The moment identities below relate exact calibration to the number of preparations at one clock time. [Equal-weight calibration in the main text](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-exact-equal-weight-cost)
+
+The relative rotations are $d=g^{-1}h$ and $e=g^{-1}dg$. Right-translating the common prefix frame by $gg$ puts the comparisons with $gh$ and $hg$ in this form. The relative rotations in both loop models have infinite order and distinct axis lines.
+
+`ARGUED` Let $m$ be Haar probability on $SO(3)$ and let $V_L$ be the real space of matrix coefficients through spin $L$. Write $R_rf(X)=f(Xr)$ and $\Delta_r=I-R_r$ for the relative rotations $r=d,e$. For every integer $L\ge2$, a probability measure that matches the Haar integral of either single energy $(\Delta_r f)^2$ for all $f\in V_L$ integrates all of $V_{2L}$ exactly. Matching the sum of the energies guarantees exactness on $V_{2L-2}$. Exactness on $V_{2L}$ suffices for both individual energies and their sum. At bandwidth one, nine frames give a counterexample to full moment exactness. [Nine equal-weight frames](#ou-s3-native-combined-spin-one-obstruction)
+
+Lift the functions to $SU(2)$. Homogeneous polynomials of degree $2B$ in its four matrix entries restrict to the complexification of $V_B$. This degree has no spins above $B$. Each spin-$\ell$ matrix coefficient comes from the degree-$2\ell$ symmetric power. Multiplying it by the determinant to the power $B-\ell$ fills out the degree and leaves its value on the group unchanged.
+
+For a fixed $r$, choose the weight basis along its axis so right multiplication lifts to $\operatorname{diag}(e^{i\theta/2},e^{-i\theta/2})$, with $\theta/\pi$ irrational. A degree-$2L$ monomial with $k$ first-column factors has $R_r$ eigenvalue $e^{i(k-L)\theta}$, so it lies in the image of $\Delta_r$ when $k\ne L$. For $L\ge2$, pairwise sums from the allowed set $A=\{0,\ldots,L-1\}\cup\{L+1,\ldots,2L\}$ cover $0,\ldots,4L$. Adding the two intervals to themselves and to each other gives
+
+$$
+[0,2L-2],\qquad [L+1,3L-1],\qquad [2L+2,4L].
+$$
+
+Thus every degree-$4L$ monomial splits into two factors of degree $2L$, both with first-column counts in $A$. Polarizing the real energy identity and extending complex bilinearly gives Haar exactness of every product $(\Delta_r f)(\Delta_r g)$. These products already span the complexification of $V_{2L}$.
+
+For the sum of the energies, put $Q(f,g)=\sum_{r=d,e}(\Delta_r f)(\Delta_r g)$. Take $v$ to be the unit axis of $e$, let $p_j(X)=(Xv)_j$, and write $c=v^{\mathsf T}dv<1$. For $f,g\in V_{L-1}$, the products $p_jf,p_jg$ belong to $V_L$. Using $\sum_j p_j^2=1$, $\sum_j p_jR_ep_j=1$, and $\sum_j p_jR_dp_j=c$ gives
+
+$$
+\sum_{j=1}^3 Q(p_j f,p_j g)-Q(f,g)
+=(1-c)\bigl((R_df)g+f(R_dg)\bigr).
+$$
+
+Every term on the left is determined by polarization of the summed energy. When $f,g$ have integer weights $k,l$ under $R_d$, the right-hand side is $fg$ times $(1-c)(e^{ik\theta}+e^{il\theta})$. Irrationality of $\theta/\pi$ makes this factor nonzero. Products of two homogeneous degree-$2(L-1)$ monomials span the complexification of $V_{2L-2}$, so the summed energy determines all Haar moments in that space.
+
+For an equal-weight frame list with entries in $\mathcal O_K[1/D]$, the Haar denominator divisibility conditions therefore apply through degree $2L$ for an exact individual energy and through degree $2L-2$ for an exact summed energy. [Haar moment denominators and localization](#ou-s3-native-haar-moment-denominators)
+
+## Nine equal-weight frames reproduce the bandwidth-one comparison energies {#ou-s3-native-combined-spin-one-obstruction}
+
+`ARGUED` Let $m$ be Haar probability on $SO(3)$ and let $u,v$ be unit axes of the relative rotations $d,e$. Take a unit vector $\nu$ perpendicular to both axes and any unit vector $a$. Write $H(X)=a^{\mathsf T}X\nu$. For a real bandwidth-one readout $F(X)=a_0+\operatorname{tr}(M^{\mathsf T}X)$, sum the squared differences at the same reference frame $X$.
+
+$$
+E_F(X)=(F(X)-F(Xd))^2+(F(X)-F(Xe))^2.
+$$
+
+Set $B_r=I-r$ and $N_r=MB_r^{\mathsf T}$, so $F(X)-F(Xr)=\operatorname{tr}(N_r^{\mathsf T}X)$. The third Haar moment is $\int X_{i\alpha}X_{j\beta}X_{k\gamma}\,dm=\epsilon_{ijk}\epsilon_{\alpha\beta\gamma}/6$. Contracting this identity with the coefficients gives
+
+$$
+\int (F(X)-F(Xr))^2 H(X)\,dm
+=\tfrac13 a^{\mathsf T}\operatorname{cof}(M)\operatorname{cof}(B_r^{\mathsf T})\nu.
+$$
+
+Here $\operatorname{cof}$ denotes the cofactor matrix. A rotation through $\theta_r$ about $u_r$ gives $\operatorname{cof}(B_r^{\mathsf T})=2(1-\cos\theta_r)u_ru_r^{\mathsf T}$, so the right-hand side vanishes. Since $H$ has zero Haar mean, $1+\eta H$ is a strictly positive continuous probability density for $0<|\eta|<1$. It preserves the Haar integral of every $E_F$ and gives $H$ mean $\eta/3$. [Two comparisons at common frames](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-common-frame)
+
+Nine equal-weight frames also suffice. Let $C_a,C_\nu$ rotate through $2\pi/3$ about $a,\nu$, respectively. Choose $X_0$ with $a^{\mathsf T}X_0\nu=1/\sqrt3$ and take
+
+$$
+X_{ij}=C_a^iX_0C_\nu^j,\qquad 0\le i,j<3 .
+$$
+
+The order-three subgroups about $a$ and $X_0\nu$ intersect only at the identity because their axes differ, so the nine frames are distinct. The two cyclic averages in spin one project onto $a$ and $\nu$, giving $\operatorname{avg}_{i,j}X_{ij}=a\nu^{\mathsf T}/\sqrt3$. In the spin-two space of symmetric traceless matrices, the two projections are onto the lines of $aa^{\mathsf T}-I/3$ and $\nu\nu^{\mathsf T}-I/3$. The coefficient of $X_0$ between these lines is proportional to $(a^{\mathsf T}X_0\nu)^2-1/3=0$, so all spin-two moments vanish. Each squared difference lies in spins zero through two, and its spin-one right direction lies along $u_r$. Thus the nine frames reproduce the Haar values of both individual energies and their sum while giving $H$ mean $1/\sqrt3$. The reference frames are specified externally.
+
+### Moments determined by the comparison energies
+
+Polarize $E_F$. The tensor square of the standard representation splits into a symmetric part with spins zero and two and an antisymmetric part with spin one. Summing the energies of the nine matrix-entry readouts gives the positive constant $\sum_{r=d,e}\|B_r\|_{\mathrm F}^2$. The spin-one right map is $\sum_{r=d,e}\operatorname{cof}(B_r)$, with range $\operatorname{span}(u,v)$, so six spin-one moments are visible.
+
+The adjoint of the spin-two right map sends a symmetric traceless matrix $Y$ to the symmetric matrix $B_d^{\mathsf T}YB_d+B_e^{\mathsf T}YB_e$. If the sum vanishes, both summands have range in the shared line $\mathbb R\nu$ of the two planes perpendicular to the axes and equal $\pm t\nu\nu^{\mathsf T}$. On the plane perpendicular to its axis, $B_r$ is invertible and $\nu^{\mathsf T}B_r^{-1}\nu=1/2$. Evaluating $\nu^{\mathsf T}Y\nu$ using both planes gives $t/4=-t/4$. The quadratic form of $Y$ therefore vanishes on both planes and is a multiple of $(u\cdot x)(v\cdot x)$. Here $u\cdot v=662/1187\ne0$, so the trace condition forces that multiple to vanish. All twenty-five spin-two moments are visible. Together with the constant and the six spin-one moments, they give thirty-two visible dimensions, leaving three first moments in the right direction $\nu$.
+
+## Haar Moment Denominators and Localization {#ou-s3-native-haar-moment-denominators}
+
+`ARGUED` Let $\mu$ be normalized Haar measure on $SO(3)$. The least common denominator of the Haar integrals of integer-coefficient polynomials of degree at most $B\ge1$ in the rotation entries is
+
+$$
+H_B=\frac{\operatorname{lcm}(1,2,\ldots,B+1)}{2}.
+$$
+
+For constants, $H_0=1$.
+
+The rotation entries are quadratic polynomials with integer coefficients in the coordinates of a unit quaternion. Sphere integration kills terms with an odd exponent. For $m=\sum_{i=0}^3 a_i\le B$, the remaining quaternion moments are
+
+$$
+\int_{S^3}\prod_{i=0}^3 q_i^{2a_i}\,d\sigma(q)
+=\frac{\prod_{i=0}^3(2a_i-1)!!}{2^m(m+1)!},
+$$
+
+where $\sigma$ is normalized sphere measure and $(-1)!!=1$. For an odd prime power $q=p^r$, put $r_i=a_i\bmod q$. Rewriting the double factorials as $(2a_i)!/(2^{a_i}a_i!)$ and using Legendre's formula gives the contribution at $q$ to the denominator valuation
+
+$$
+\left\lfloor\frac{1+\sum_i r_i}{q}\right\rfloor
+-\#\{i:r_i\ge(q+1)/2\}.
+$$
+
+If $t$ residues meet the threshold, then $1+\sum_i r_i\le1+(4+t)(q-1)/2<(t+2)q$, so the contribution is at most one. For $q>m+1$, the original denominator factorial contributes nothing and the net contribution is at most zero. The denominator exponent at an odd prime $p$ is therefore at most $\lfloor\log_p(B+1)\rfloor$. Under Haar measure $R_{33}$ is uniform on $[-1,1]$, so $\int R_{33}^{2j}\,d\mu=1/(2j+1)$. Taking $2j+1=p^r\le B+1$ attains each required odd prime power.
+
+At the prime two, take $\omega^2+\omega+1=0$ and let $W$ have columns $(1,\omega,\omega^2)^{\mathsf T}$, $(1,\omega^2,\omega)^{\mathsf T}$, and $(1,1,1)^{\mathsf T}$. Then $W^{\mathsf T}W=3J$, where $J$ swaps the first two coordinates. Thus $W,W^{-1}$ have entries in $\mathbb Z[\omega,1/3]$. After dividing $W$ by $\sqrt3$, the basis has the same complex bilinear Gram matrix as the standard weight basis $(e_1+i e_2)/\sqrt2,(e_1-i e_2)/\sqrt2,e_3$. A complex orthogonal transformation relates the two. Reversing its overall sign if necessary gives determinant one and the same conjugation action. Zariski density of the real rotations extends conjugation invariance of Haar polynomial moments to this transformation. This lets us compute moments of $W^{-1}RW$ in the standard weight basis and return to the original entries with coefficients integral at two.
+
+In the standard weight basis, the middle Euler rotation has matrix
+
+$$
+\begin{pmatrix}
+x&x-1&s\\
+x-1&x&s\\
+-s&-s&2x-1
+\end{pmatrix},
+\qquad x=(1+\cos\theta)/2,\qquad s=\sqrt{2x(1-x)}.
+$$
+
+Averaging the two outer angles retains monomials whose total row weight and total column weight are both zero. A surviving monomial contains an even number of factors $s$, because the row and column counts of nonzero weights are each even. If any factors $s$ occur, the resulting polynomial has a factor $2$. With no factors $s$, the two weight constraints force even exponents for both $x$ and $x-1$, while $2x-1\equiv1\pmod2$. Thus the averaged polynomial has degree at most $B$, with even coefficients at odd powers. Integrating uniform $x\in[0,1]$ cancels at least one factor $2$ from each even denominator. Returning to the original matrix entries gives a denominator exponent at two of at most $\max(0,\lfloor\log_2(B+1)\rfloor-1)$.
+
+If $r=\lfloor\log_2(B+1)\rfloor\ge2$, take $k=2^r-1$ and $a=(k-1)/2$. Take $a$ factors from each of the two charged diagonal entries and one from the zero-weight diagonal. Its Haar moment is
+
+$$
+\int_0^1x^{2a}(2x-1)\,dx=\frac{k-1}{k(k+1)}.
+$$
+
+The reduced denominator has $2$-part $2^{r-1}$. Since this moment is a linear combination of the original monomial moments with coefficients integral at two, at least one of those monomials attains that exponent.
+
+Suppose an equal-weight list of $N$ entries integrates these polynomials exactly and its node matrices have entries in $\mathcal O_K[1/D]$ for a fixed number field $K$. Multiplying each Haar moment by $N$ gives an element of $\mathcal O_K[1/D]\cap\mathbb Q=\mathbb Z[1/D]$, since clearing powers of $D$ leaves a rational algebraic integer, which is an integer. Hence $\prod_{p\nmid D}p^{v_p(H_B)}$ divides $N$. The count $N$ includes repetitions. For the unrounded rational native loops, take $D=5$.
+
+## Congruence obstructions for fixed-depth preparation {#ou-s3-native-fixed-depth-preparation-obstruction}
+
+`ARGUED` Let $g,h$ be the rational loop rotations in the common base frame and put $P=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$. Substituting the two quaternion lifts into the rotation formula over $\mathbb Z[1/5]$ gives
+
+$$
+g\equiv\begin{pmatrix}0&3&0\\0&0&3\\1&0&0\end{pmatrix},\quad
+h\equiv\begin{pmatrix}0&1&0\\0&0&3\\3&0&0\end{pmatrix}\pmod4,
+\qquad g\equiv h\equiv P\pmod3.
+$$
+
+For each depth-$n$ forward word with rotation $X$, the matrix $Y=XP^{-n}$ is diagonal with signs modulo $4$ and satisfies $Y\equiv I\pmod3$. Suppose an equal-weight list of $N$ such words integrates $V_{2J}$ exactly, where $J\ge1$. The count includes repetitions.
+
+In the column orthogonality equations modulo $8$, each off-diagonal entry is a multiple of $4$ and each diagonal entry is odd. Thus $Y_{ij}+Y_{ji}\equiv0\pmod8$ and $Y_{ij}-Y_{ji}\equiv0\pmod8$ for $i\ne j$. In unit quaternion coordinates $Y_{12}-Y_{21}=\pm4wz$. Right multiplication by $P^{-n}$ preserves Haar measure, so the sphere moment formula gives its $2J$th Haar moment as
+
+$$
+2^{2J}\frac{((2J-1)!!)^2}{(2J+1)!}.
+$$
+
+Its $2$-adic valuation is $s_2(J)$, the sum of the binary digits of $J$. Each value on the list is divisible by $2^{6J}$, so $v_2(N)\ge6J-s_2(J)$.
+
+Since $Y_{33}-1\in3\mathbb Z[1/5]$, each value of its $2J$th power on the list is divisible by $3^{2J}$. Put $x=2J+1$. Under Haar probability $Y_{33}$ is uniform on $[-1,1]$, so the power has integral $2^{2J}/x$ and valuation $-v_3(x)$. This gives $v_3(N)\ge2J+v_3(x)$.
+
+The Haar moment denominators at the remaining primes give the combined condition
+
+$$
+2^{6J-s_2(J)}3^{2J+v_3(x)}
+\prod_{\substack{p\le x\\p\notin\{2,3,5\}}}
+p^{\lfloor\log_p x\rfloor}\ \mid\ N .
+$$
+
+By the prime number theorem, the logarithm of the product is $x+o(x)$. Under classical RH its error is $O(\sqrt{x}\log^2 x)$. The divisibility conditions therefore give $\log N\ge(1+\log24)x-o(x)$. At integer bandwidth $L\ge2$, take $J=L$ if either comparison energy is exact and $J=L-1$ if the summed energy is exact. Both give $\log N\ge(2+2\log24-o(1))L$. [Haar moments determined by energy exactness](#ou-s3-native-exact-energy-moments) · [Haar moment denominators](#ou-s3-native-haar-moment-denominators) · [Classical prime-counting estimates](https://dlmf.nist.gov/27.12)
+
+Under classical RH, the height-$T$ gate-word law differs in total variation from the fair depth-$n$ word law by at most $C_{\mathrm{RH}}(2^n+1)/\log T$. In the range of the law, an error below $2^{-n}$ guarantees at least one zero ordinate representing each prescribed depth-$n$ word. The divisibility conditions apply to exact equal-weight lists formed from those words. [Finite-height gate-word law](ch03-s04-poisson-preparations-and-clock-readouts.md)
+
+## Exact Equal-Weight Cubature at One Native Clock Time {#ou-s3-native-equal-weight-existence}
+
+`ARGUED` For the unrounded rational loop pair and the fixed algebraic rounded pair, put $B=2L$ with $L\ge1$. Existing positive rational cubature integrates $V_B$ exactly at one prefix depth $n=O(\log(L+1))$. The rational pair uses a construction over $\mathbb Q$. The rounded construction uses all eight embeddings of its totally real degree-eight field and three Galois convolution steps to obtain rational weights. Here $n$ is the final prefix depth. Let $K$ be the corresponding number field, and fix a positive integer $D$ such that multiplying either generator matrix by $D$ makes its entries algebraic integers.
+
+Take a basis of monomials in the rotation entries that includes the constant $1$. Expand the nonconstant evaluations in a fixed integral basis of $K$ to obtain rational moment equations, keeping a normalization row of ones. Eliminate support points by moving the weights along rational affine dependencies until a weight reaches zero. The remaining support is affinely independent and has size $s\le 1+k(d_B-1)$, where $k=[K:\mathbb Q]$ and $d_B=\dim V_B$. Thus $s=O(L^3)$. Select $s$ independent rows including normalization. Multiply each nonconstant row of degree $b_i\ge1$ by $D^{nb_i}$ to obtain an integer matrix $A$. Every native word is a rotation under every embedding. Thus the integer coordinates in that row have absolute value at most $C_K D^{nb_i}$, where $C_K$ depends only on the fixed integral basis and embedding matrix.
+
+The least common denominator of Haar moments of integer-coefficient polynomials in the rotation entries of degree at most $j\ge1$ is $H_j=\operatorname{lcm}(1,\ldots,j+1)/2$. Put $H_B^{(D)}=\prod_{p\nmid D}p^{v_p(H_B)}$. The integral-basis coordinates of a rational Haar moment are that rational number times the integer coordinates of $1$. Since $v_p(H_{b_i})\le\lfloor\log_p(b_i+1)\rfloor\le b_i$, the scaling factor $D^{nb_i}$ clears the entire denominator at each $p\mid D$ when $n\ge1$. The remaining denominator divides $H_B^{(D)}$, and the normalization row has right-hand side $1$. By Cramer’s rule, $N=H_B^{(D)}|\det A|$ makes every positive weight times $N$ a positive integer. Repeating each node that many times gives exactly $N$ list entries. Hadamard’s inequality yields
+
+$$
+N\le H_B^{(D)}s^{s/2}C_K^{s-1}D^{n\sum_{i=1}^{s-1}b_i}.
+$$
+
+Thus both loop pairs admit exact cubature of $V_{2L}$ by an equal-weight list at one clock time with $\log N=O(L^4\log(L+1))$. For any equal-weight list with node entries in a fixed $\mathcal O_K[1/D]$, exactness on $V_{2L}$ forces $H_{2L}^{(D)}\mid N$ and hence $\log N\ge (2-o(1))L$. For the two specified comparisons, exactness of the sum of squared differences on $V_L$ recovers the moments on $V_{2L-2}$, so the same asymptotic lower bound applies for $L\ge2$. Counts include repetitions.
+
+Under the classical Riemann hypothesis, one can also select each complete route by ordinate. At the final prefix depth $n$, require $\Delta_{n+2,T}<2^{-(n+2)}$. Every fair word of length $n+2$ has mass $2^{-(n+2)}$, so this condition gives each complete word a representative ordinate of height at most $T$. The estimate $\Delta_{n+2,T}=O((2^{n+2}+1)/\log T)$ makes a sufficiently large constant times $4^{n+2}$ a sufficient value for $\log T$. At each selected frame the three suffixes share the same prefix, and the complete words can use separate representative ordinates. [Positive rational cubature for rounded loops](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-positive-rational-cubature)

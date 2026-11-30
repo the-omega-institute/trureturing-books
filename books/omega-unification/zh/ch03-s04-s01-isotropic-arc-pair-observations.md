@@ -582,35 +582,13 @@ $$
 
 `ARGUED` 令 $d=d_L$ 为自旋至多 $L$ 的实带限读数空间的维数，取 $0<\varepsilon<1$。对有理原生闭路对或固定代数圆滑闭路对，能在一个固定前缀深度选出 $O(d/\varepsilon^2)$ 个不同前缀，让其等权平均同时逼近所有带限读数的 Haar 平方范数，相对误差至多为 $\varepsilon$。这两对闭路的正向词为自由词，因此入选前缀也到达不同标架。
 
-设初始前缀集合 $S_0$ 有 $M$ 个元素。将标架 $i$ 上的实 Haar 正交归一基取值写为列向量 $v_i$，其平方范数恒为 $d$。令 $K_j=M/2^j$，在第 $j$ 次保留的集合 $S_j$ 上记 $B_j=K_j^{-1}\sum_{i\in S_j}v_iv_i^{\mathsf T}$。矩阵范数取算子范数，先要求 $\|B_0-I\|\le\varepsilon/16$。若 $\|B_j-I\|\le1/2$，用 $u_i=B_j^{-1/2}v_i/\sqrt{K_j}$ 使矩阵和为 $I$，且 $\|u_i\|^2\le\delta_j=2d/K_j$。
+先把固定字长前缀的 Gram 矩阵归一化，再逐次用二分割保留一组标架。各标架的评价向量等长，因此可用矩阵的迹复原实际的等权平均。经典黎曼猜想条件下，可从具有三条指定后缀的前缀中作同样的选择。[确定性分割及有限高度条件](appendix-a-rational-orthogonal-gates.md#ou-s3-native-deterministic-calibration-proof)
 
-Marcus–Spielman–Srivastava 的推论 1.5 断言，若 $\sum_i u_i u_i^*=I$ 且 $\|u_i\|^2\le\delta$，则对任意正整数 $r$，有一个 $r$ 份的划分，使每份的矩阵和范数都至多为 $(r^{-1/2}+\sqrt\delta)^2$。取 $r=2$，由另一份得到每份的下界。保留任一份，并将名义节点数减半，得到
+### 精确等权校准需要多少次预备？ {#ou-s3-native-exact-equal-weight-cost}
 
-$$
-\|B_{j+1}-B_j\|
-\le \tfrac32(2\sqrt{2\delta_j}+2\delta_j)
-=6\sqrt{d/K_j}+6d/K_j.
-$$
+`ARGUED` 在带宽 $L\ge2$，只要一项同钟比较的均方差对所有读数都精确，就确定了整个 $V_{2L}$ 的 Haar 矩。两项均方差之和至少确定 $V_{2L-2}$ 的矩。带宽一时，九个外部指定的等权标架可复现两项比较能量，同时保留一个非零的一阶矩。
 
-[Marcus–Spielman–Srivastava，推论 1.5](https://arxiv.org/abs/1306.3969)
-
-令 $K_*=4096d/\varepsilon^2$。若 $M<K_*$，直接使用全部前缀。否则二分到 $K_*\le K_t<2K_*$。从上式求和，每一步的偏差均至多为 $\varepsilon/16+15\sqrt{d/K_t}+6d/K_t\le\varepsilon/3$，也验证了中间步骤所需的 $\|B_j-I\|\le1/2$。最后，令 $a=|S_t|/K_t$。由 $\|v_i\|^2=d$ 可得 $a=\operatorname{tr}(B_t)/d$，所以 $|a-1|\le\varepsilon/3$。实际等权 Gram 矩阵为 $B_t/a$，其误差满足
-
-$$
-\left\|B_t/a-I\right\|
-\le\frac{2(\varepsilon/3)}{1-\varepsilon/3}
-\le\varepsilon .
-$$
-
-因此 $|S_t|\le(1+\varepsilon/3)2K_*$。每次可按固定顺序枚举二分，选取第一个满足矩阵界的划分，给出有限的确定性搜索。
-
-直接选词时，初始集合取所有长度恰为 $n$ 的公平前缀。其 Gram 偏差至多为 $s_n\sqrt{(d_{2L}-1)d}$，其中 $s_n=O(e^{-\beta n})$。在经典黎曼猜想下，若每条完整路线也由纵坐标选出，可从高度不超过 $T$ 的深度 $n+2$ 词支持目录中保留三个指定后缀均有代表纵坐标的前缀。若一个前缀不可用，为它指定一个缺失后缀。所有这样的延长词在公平律中的总质量为被排除前缀质量的四分之一，在有限高度律中为零。因此被排除的公平质量至多为 $4\Delta_{n+2,T}$，其中 $\Delta_{n+2,T}$ 是整词总变差。对保留前缀均匀加权，初始 Gram 满足
-
-$$
-\|B_0-I\|\le s_n\sqrt{(d_{2L}-1)d}+4\Delta_{n+2,T}d.
-$$
-
-由 $\Delta_{n+2,T}=O((2^{n+2}+1)/\log T)$，取 $n=\beta^{-1}\log(d/\varepsilon)+O(1)$，再取 $\log T$ 至少为 $(d/\varepsilon)^{1+\log 2/\beta}$ 的充分大常数倍，可使两项各至多为 $\varepsilon/32$。所有入选前缀的字长仍为 $n$。在每个标架，三个完整词可分别使用目录中的纵坐标，且共享同一前缀。[固定深度的带限 Gram 与有限高度词律](#ou-s3-native-random-prefix-calibration)
+对同一字长的有理原生闭路，旋转矩阵的模 $4$ 和模 $3$ 约束给出 $\log N\ge(2+2\log24-o(1))L$，其中 $N$ 为等权预备次数，重复也计入。这个下界来自旋转和 Haar 矩的精确算术。经典黎曼猜想提供用有限高度零点实现指定门词的条件。[精确能量、Haar 矩与同钟预备次数](appendix-a-rational-orthogonal-gates.md#ou-s3-native-exact-energy-moments)
 
 ### 带轴圈正则性的一步近似等价 {#ou-s3-one-choice-regularity}
 

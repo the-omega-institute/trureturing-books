@@ -582,35 +582,13 @@ To select each complete route by ordinate, use a catalogue of the depth-$n+2$ wo
 
 `ARGUED` Let $d=d_L$ be the dimension of the real readout space of spin at most $L$, and take $0<\varepsilon<1$. For either the rational native loop pair or the fixed algebraic rounded pair, one can select $O(d/\varepsilon^2)$ distinct prefixes at one depth whose equal-weight average approximates the squared Haar norm of every band-limited readout within relative error $\varepsilon$. Positive words for these two pairs are free, so the selected prefixes also reach distinct frames.
 
-Let the initial prefix set $S_0$ have $M$ elements. Write the values of a real Haar-orthonormal basis at frame $i$ as a column vector $v_i$, with squared norm $d$. Set $K_j=M/2^j$ and write $B_j=K_j^{-1}\sum_{i\in S_j}v_iv_i^{\mathsf T}$ for the retained set $S_j$ at step $j$. Use the operator norm for matrices and require $\|B_0-I\|\le\varepsilon/16$. If $\|B_j-I\|\le1/2$, the vectors $u_i=B_j^{-1/2}v_i/\sqrt{K_j}$ have matrix sum $I$ and satisfy $\|u_i\|^2\le\delta_j=2d/K_j$.
+Normalize the Gram matrix of the fixed-depth prefixes, then repeatedly partition the frames into two parts. The evaluation vectors have equal norm, so the trace recovers the normalization for the equal-weight average. Under classical RH the selection can be made among prefixes that admit all three prescribed suffixes. [Deterministic partitioning and the finite-height condition](appendix-a-rational-orthogonal-gates.md#ou-s3-native-deterministic-calibration-proof)
 
-Marcus–Spielman–Srivastava Corollary 1.5 states that if $\sum_i u_i u_i^*=I$ and $\|u_i\|^2\le\delta$, then for every positive integer $r$ there is a partition into $r$ parts such that the matrix sum on each part has norm at most $(r^{-1/2}+\sqrt\delta)^2$. With $r=2$, the upper bound for either part gives the lower bound for its complement. Keep either part and halve the nominal node count to obtain
+### How many preparations does exact equal-weight calibration require? {#ou-s3-native-exact-equal-weight-cost}
 
-$$
-\|B_{j+1}-B_j\|
-\le \tfrac32(2\sqrt{2\delta_j}+2\delta_j)
-=6\sqrt{d/K_j}+6d/K_j.
-$$
+`ARGUED` At bandwidth $L\ge2$, an exact mean squared difference for every readout in a single same-clock comparison determines the Haar moments of $V_{2L}$. The sum of two mean squared differences determines at least the moments of $V_{2L-2}$. At bandwidth one, nine externally specified equal-weight frames reproduce both comparison energies and retain a nonzero first moment.
 
-[Marcus–Spielman–Srivastava, Corollary 1.5](https://arxiv.org/abs/1306.3969)
-
-Set $K_*=4096d/\varepsilon^2$. If $M<K_*$, use all prefixes. Otherwise split until $K_*\le K_t<2K_*$. Summing the step bounds gives error at most $\varepsilon/16+15\sqrt{d/K_t}+6d/K_t\le\varepsilon/3$ at every step, verifying the intermediate condition $\|B_j-I\|\le1/2$. Finally, set $a=|S_t|/K_t$. The identity $\|v_i\|^2=d$ gives $a=\operatorname{tr}(B_t)/d$, so $|a-1|\le\varepsilon/3$. The actual equal-weight Gram matrix is $B_t/a$, with error
-
-$$
-\left\|B_t/a-I\right\|
-\le\frac{2(\varepsilon/3)}{1-\varepsilon/3}
-\le\varepsilon .
-$$
-
-Consequently $|S_t|\le(1+\varepsilon/3)2K_*$. At each step one can enumerate splits in a fixed order and take the first that meets the matrix bounds. This gives a finite deterministic search.
-
-When words can be chosen directly, use all fair prefixes of exact length $n$ as the initial set. Their Gram error is at most $s_n\sqrt{(d_{2L}-1)d}$, with $s_n=O(e^{-\beta n})$. Under the classical Riemann hypothesis, to choose each complete route by ordinate, use the depth-$n+2$ word support catalogue of height at most $T$. Keep the prefixes for which all three prescribed suffixes have representative ordinates. Choose one missing suffix for every unusable prefix. The resulting extensions have total fair probability one quarter of the excluded prefix mass, and have finite-height probability zero. Hence the excluded fair mass is at most $4\Delta_{n+2,T}$, where $\Delta_{n+2,T}$ is the total variation distance for the complete word law. The uniform measure on the retained prefixes has initial Gram error
-
-$$
-\|B_0-I\|\le s_n\sqrt{(d_{2L}-1)d}+4\Delta_{n+2,T}d.
-$$
-
-The bound $\Delta_{n+2,T}=O((2^{n+2}+1)/\log T)$ shows that choosing $n=\beta^{-1}\log(d/\varepsilon)+O(1)$ and $\log T$ at least a sufficiently large constant times $(d/\varepsilon)^{1+\log 2/\beta}$ makes both terms at most $\varepsilon/32$. The selected prefixes still have exact length $n$. At each frame the three complete words can use separate ordinates from the catalogue and share the same prefix. [Fixed-depth band-limited Gram bound and finite-height word law](#ou-s3-native-random-prefix-calibration)
+For rational native loops at one word length, congruences modulo $4$ and modulo $3$ give $\log N\ge(2+2\log24-o(1))L$, where $N$ counts equal-weight preparations with repetition. The bound follows from exact rotation arithmetic and Haar moments. The classical Riemann hypothesis supplies a finite-height condition for realizing prescribed gate words from zero ordinates. [Exact energies, Haar moments, and the same-clock preparation count](appendix-a-rational-orthogonal-gates.md#ou-s3-native-exact-energy-moments)
 
 ### Regularity and Approximate One-Choice Equivalence {#ou-s3-one-choice-regularity}
 
