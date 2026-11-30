@@ -86,6 +86,14 @@ $$
 
 Indeed $W_j+b_j/(v_j/c)=T_*$ and $W_j+(T_*-W_j)\sqrt{1-(v_j/c)^2}=\tau_*$. The shortest route reaches the cap and the longest has no wait. The earliest-time bound for those two routes gives necessity for the triple. At this schedule the ratio of the two positive waits, $W_2/W_1=(b_4^2-b_2^2)/(b_4^2-b_1^2)$, tends to $6/7$ as $a\to0$, independently of the chosen cap. A clock phase driven by the common proper time now agrees record by record. Waiting in this product metric preserves the transported spatial tangent. The probe therefore still distinguishes all three routes in the short-arc regime above and on the integer preparation $(377,144)$.
 
+How large can the tangent readings differ when the routes agree on arrival event and proper time? Write $P_1,P_2$ for the direct and broken round transports from the start to the end. The three vertices span a three-dimensional subspace. Relative transport fixes the common normal to that subspace and rotates the triangle's tangent plane through its spherical excess $H=2\arctan(1/s)-\pi/2$. The largest scalar gap over unit input and analysis axes is therefore
+
+$$
+g=\lVert P_2-P_1\rVert=2\sin(H/2)=\frac{\sqrt{2}(1-s)}{\sqrt{1+s^2}}.
+$$
+
+To attain it, let $v$ be the unit tangent from the start toward the middle vertex and use $(P_2-P_1)v/g$ as the analysis axis. With per-report absolute error at most $\eta$, certain discrimination is possible exactly when $2\eta<g$. At equality the two allowed intervals share their midpoint. As $a\to0$, the optimal noise threshold satisfies $g/2\sim a^2/4$, twice the leading threshold of the fixed $k$ input and $i$ component probe above. [Tangent-plane transport and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7283837031)
+
 How much of this effect survives integer preparation? Run the same four instructions on the normalized [Pell inputs](appendix-a-rational-orthogonal-gates.md), with integer representative $(8t+1,4x,4y,0)$, $t=xy$ and $x^2-3xy+y^2=1$ on the stated sequence. Let $s=\cos a$ be the common adjacent overlap and put $N=64t^2+64t+17$. Both the two-leg and four-leg endpoint overlaps equal $h=s^2+16/N^2$. Every local corner has turning cosine $\eta=(h-s^2)/(1-s^2)\sim a^6/256$. As the legs shrink, the whole-route direct logarithmic clock divided by the four-leg sum satisfies
 
 $$
