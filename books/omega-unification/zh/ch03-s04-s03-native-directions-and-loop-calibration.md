@@ -427,6 +427,12 @@ $$
 
 `ARGUED` 当 $\ell$ 趋零时，$V_k=\ell^2+O(\ell^4)$，$V_i=2\ell^3/3-\ell^5/15+O(\ell^7)$，$V_j=-\ell^3/3-\ell^5/15+O(\ell^7)$。因此 $n_k\ne0$ 的固定观察者在二阶即可辨别路径。若 $n_k=0$ 且 $2n_i\ne n_j$，首次差别在三阶。剩下的固定单位方向平行于 $(1,2,0)$，此时 $J_n=-n_i\ell^5/5+O(\ell^7)$。每个固定方向都能在所有充分小的正尺度上区分这族路径；若预先只给一个尺度，则仍可选择垂直于当次 $V$ 的方向，使读数恰为零。
 
+**直接保留每次读数的绝对值（模型内手工推导）。** 沿用圆度量和已标定的四元数标架。取[首个正零点的纵坐标包围区间](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)中的实际纵坐标 $\gamma$，把经典 RH 与这个区间分别作为输入。两符号 $\epsilon=\pm1$ 等概率，令 $a=2\arctan(1/(2\gamma))$、$C=\cos a$、$S=\sin a$。从单位旋子出发，直角折线经 $C+\epsilon iS$ 到 $B=(C+\epsilon iS)(C+\epsilon jS)$，另一条最短弧从单位旋子到 $D=B\exp(-2\epsilon ia)$。两个终点的实部同为 $C^2$，$H_i(q)=qi\bar q$ 也相同。对数钟 $T(L)=-\log\cos L$ 给两路同一时长。若按单位角速度计时，路程差 $2a-\arccos(C^2)$ 落在 $(0.0414674,0.0414677)$。
+
+能否用一次额外的标量测量判别路线？固定输出轴 $k$，每份样本用同一单位探针 $n=xi+yj$ 测量模拟量 $|k\cdot H_n(q)|$，其中 $H_n(q)=qn\bar q$。写 $u=\sin(2a)$、$v=\cos(2a)$、$t=2v^2(1-v)-1$。取旋转矩阵的第三行，折路与直路的有符号读数分别是 $\epsilon u(-vx+y)$、$\epsilon u(-vx+ty)$。取绝对值便消去未观测的符号。两读数距离除以 $u$ 等于 $\min(|(1-t)y|,|-2vx+(1+t)y|)$。第一项取驻点最大值时，第二项为 $1+t<1-t$。第二项取驻点最大值时，因 $(1-t)(1+t)<4v^2+(1+t)^2$，第一项较小。在整个纵坐标包围区间上，$v>0.98$、$-1<t<-0.97$，因此两条不等式均成立。两项的最小值在二者相等处达到最大。比较这时的两种方向，因 $|t|<1$，最优探针为 $n=(ti+vj)/\sqrt{t^2+v^2}$。直路给零，折路给 $g=uv(1-t)/\sqrt{v^2+t^2}\in(0.1983623,0.1983625)$。每个模拟读数容许独立绝对误差时，误差半径严格小于 $g/2$（约 $0.0991812$）恰能保证分辨。等号时两个误差区间接触。固定探针 $(-i+j)/\sqrt2$ 无需按纵坐标调向，间距仍在 $(0.1973,0.1975)$。
+
+短弧上 $g=2\sqrt2\,a+O(a^3)$。若改读有符号的 $i\cdot H_j$ 后再对共轭两种制备平均，间距为 $2u^2v=8a^2+O(a^4)$，本例介于 $0.0393456$ 与 $0.0393458$。前一个实验逐份取得实数，再取绝对值。只返回一个有符号二元结果且其条件均值为 $k\cdot H_n$ 的仪器，在混合两符号后得到零均值。 [旋转计算与包围区间](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285926663)
+
 ### 把两种正交次序拼成闭合矩形 {#ou-native-halfturn-rectangle-flux}
 
 在同一组四个顶点上，可以比较[有序三元补角](#ou-native-ternary-rectangle)、[重复绕圈的时钟](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-fixed-time)和[输运的算术扫描](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)。

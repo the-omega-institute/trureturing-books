@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d798b913861da6f254d6bff7ae8d04c1cb67746b",
-  "pinned_at": "2026-11-30T15:51:46Z",
+  "commit": "b0a5b1f1e9a4c19c96e54686a19b2019c055c33b",
+  "pinned_at": "2026-11-30T19:07:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14484,6 +14484,19 @@
       "statement_id": "sha256:bfccb3ae212957e0724ba2f4cbe97cea72990c55095aabf32610ec40a547976a",
       "line": 211,
       "signature": "theorem zero_tail_weighted_gram_lower (N : ℕ) (c : EuclideanSpace ℂ (Fin N)) (hzero : tailMoment N c = 0) : (∑ i : Fin N, ‖c i / ((i.val + 1 : ℕ) : ℂ)‖ ^ 2) ≤ 4 * (harmonic N : ℝ) ^ 2 * ‖synthesis N c‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Hilbert/NymanZeroTailJumpSharpness.zero_tail_jump_energy_optimal": {
+      "module": "D5/S3/Observer/Hilbert/NymanZeroTailJumpSharpness",
+      "name": "D5.S3.Observer.Hilbert.NymanZeroTailJumpSharpness.zero_tail_jump_energy_optimal",
+      "kind": "theorem",
+      "statement_id": "sha256:3de29cb6b9bf0b881dd2c00876fd83e7319ee558afdd894b00ef0100fa721b01",
+      "line": 621,
+      "signature": "theorem zero_tail_jump_energy_optimal (C : ℝ) (hC : C < 4) (h : C ≤ 2 ∨ target ∈ NymanBeurlingConeResidual.M) : ∃ (N : ℕ) (c : EuclideanSpace ℂ (Fin N)), tailMoment N c = 0 ∧ C * ‖synthesis N c‖ ^ 2 < ∑' j, divisorJumpEnergy N c j",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

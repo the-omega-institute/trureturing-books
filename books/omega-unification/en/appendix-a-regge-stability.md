@@ -134,6 +134,45 @@ For the lower bound, choose a fundamental-domain frame in which the finitely man
 
 At $\epsilon=0$, averaging the unnormalized moment over a finite measure on flat connections is finite exactly when $r^{-(12803+4k)}$ is integrable near zero, assigning infinite weight to the integrand at the identity sector. For example, a continuous positive density in four common-axis angles gives a divergent averaged partition function. Each fixed nontrivial sector has a finite integral. The measure on connections therefore affects the critical prediction even within the flat family.
 
+### The limiting volume law along a flat-connection direction
+
+`ARGUED` The critical scale above also has an exact limiting distribution. Keep the same affine action, square-length measure and normalized nondegenerate shape closure. Write $M=7680$, $N=512$, $b=N+3(N-1)/2$ and $d=(M-b)/2=12803/4$. By simultaneous conjugation choose a common imaginary fundamental generator $J$ with $J^2=-I$ and $J^{\mathsf T}=-J$, and write the four small signed period angles as $\theta_i$. Put $r=\|\theta\|_\infty$, $h=\epsilon+r^4$, and suppose $h\downarrow0$, $\epsilon/h\to\alpha$, $\theta/h^{1/4}\to\nu$. Then $\alpha+\|\nu\|_\infty^4=1$.
+
+To describe the density, fix the normalized shape $s$. For each simplex $\sigma$, fix lifted representatives of its vertices. Let $m_{\sigma v}\in\mathbb Z^4$ be the period displacement of the lift of vertex $v$ relative to its fixed site representative. Let $p$ be a unit root direction in $\mathbb R^4$, $z_v\in\mathbb R$ a radial coordinate and $y_v\in p^\perp$ a tangent coordinate with $y_0=0$ at the root. For a four-vector $\tau$ set
+
+$$
+Y_{\sigma v}=y_v+(m_{\sigma v}\cdot\tau)Jp,\qquad
+W_\sigma=2\sum_v l_v z_v-\sum_{v<w}l_vl_w|Y_{\sigma v}-Y_{\sigma w}|^2,
+$$
+
+where $l_v$ are the local barycentric coordinates. Flatness makes the restrictions to each hinge compatible. Adding a common tangent translation to the $Y_{\sigma v}$ of any simplex preserves its gradient and $W_\sigma$. Denote the original affine gradient quadratic form by $K_s$. Define $L_s(\tau)$ as the integral over $p,z,y$ of
+
+$$
+\exp\left[-\Gamma_c\int W^2dV_s-v_*^2K_s(Y)-\xi v_*^2\sum_f\delta_f(s)\int_f WdA_{f,s}\right],
+$$
+
+with the ordinary area measure on the root unit three-sphere and Lebesgue measures on the indicated radial and tangent spaces. The scaled unnormalized moments of the original field have the limit
+
+$$
+h^{d+k}Z_k\longrightarrow F_k(\alpha,\nu)=v_*^{4N}\int d\mu(s)\,V(s)^k\int_0^\infty t^{M-b-1+2k}e^{-\alpha t^2V(s)}L_s(\sqrt t\,\nu)\,dt.
+$$
+
+Each $F_k$ is positive and finite. The normalized variable $hV$ converges in distribution to the image of the integrand at $k=0$, normalized to unit integral, under $x=t^2V(s)$. In particular $h^k\mathbb E[V^k]\to F_k/F_0$. The sign of the common generator is immaterial under simultaneous conjugation.
+
+For the proof, write actual squared lengths $as$ and field $H=v_*X$, with $P=|X|^2-1$. Completing the square and applying the exact matching of the curvature and vacuum hinge term gives the exponent
+
+$$
+-\epsilon a^2V(s)-\Gamma_c a^2\int P^2dV_s-a v_*^2K_s(X)-a\xi v_*^2\sum_f\delta_f(s)\int_f P\,dA_{f,s}.
+$$
+
+When $T=V(s)^{-1}\int P^2dV_s$ is small and $r$ is small, use the vertex and tree estimates above to write each normalized field in the root hemisphere as $X_v=R_v[p\sqrt{1-|y_v|^2/a}+y_v/\sqrt a]$, $R_v=1+z_v/a$. The root has $y_0=0$. The polar Lebesgue measure is $a^{-b}\prod_vR_v^3\prod_{v\ne0}(1-|y_v|^2/a)^{-1/2}$ times $dz\,dy\,dA(p)$. The factor after $a^{-b}$ is uniformly bounded in the small-$T$ chart and tends to one. This follows from the graph area element of the hemisphere and the conditional use of polar coordinates at the root.
+
+Set $a=t/\sqrt h$. At fixed $t,p,z,y,s$, the transported tangent vertex limit is $Y_{\sigma v}$ with $\tau=\sqrt t\,\nu$, by first-order expansion of each registered period matrix. The affine squared-norm identity gives $aP\to W$, uniformly on each simplex and its faces. The constant root vector has zero gradient, so $aK_s(X)\to K_s(Y)$. The three remaining terms in the displayed exponent then converge to those defining $L_s(\tau)$.
+
+To justify integration, choose the small-$T$ chart so that $1/2\le R_v\le3/2$ and $|y_v|^2/a\le1/4$. The polynomial evaluation and spanning-tree estimates give $|z|^2+|y|^4\le C a^2(T+r^4)$. Completing the square in the hinge term bounds the exponent after removing $-\epsilon a^2V(s)$ by $C-ca^2T$. At fixed $t$, $a^2r^4\le t^2$ gives an integrable majorant proportional to $e^{-c'(|z|^2+|y|^4)}$. The complementary field region $T>T_0$ contributes at most $Ca^b e^{-c a^2T_0/2}$ to the scaled field integral by quartic coercivity. This tends to zero. The bound $Ca^{-b}e^{-c a^2h}$ from the field-sublevel estimate above supplies the radial majorant $Ct^{M-b-1+2k}e^{-ct^2}$ after scaling, integrable at both endpoints. At $a<1$ quartic coercivity and field rescaling give a uniformly finite contribution, eliminated by the positive power of $h$. Dominated convergence proves the formula, and the same proof with a bounded continuous function of $t^2V(s)$ inserted proves the normalized distributional limit.
+
+At $\nu=0$, $\alpha=1$ and $L_s(0)$ is independent of $t$. Substitution $x=t^2V(s)$ in the $k=0$ integral gives the density proportional to $x^{d-1}e^{-x}$, so the limit is exactly Gamma$(d,1)$ in the identity-sector scaling. For a nonidentity direction the integral $L_s(\sqrt t\,\nu)$ retains the tangent field cost. This is the conditional volume prediction of the fixed flat fundamental model with its actual period angles specified.
+
 ## Sharp on-shell trace bounds with readout error {#sec-ou-regge-trace-readout-tolerance}
 
 Use Chapter 10's pole benchmark at fixed broadening $\gamma=3/10$. The filtered spectrum has support in $x>-b$, where $b=10/3$. Allow the final readout error $|e^*I_2e+2/5|\le\varepsilon$ and write $W=e^*\rho(\{0\})e$. Define a positive measure and its moments
