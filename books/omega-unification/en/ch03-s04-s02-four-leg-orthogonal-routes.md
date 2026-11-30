@@ -200,6 +200,14 @@ This is $2\pi$-periodic since $\Re F$ is even. For this scalar readout the short
 $$\frac{C(J_m)}{a^2\log(1/a)}\longrightarrow A\lambda |c_m|.$$
 The two broken routes give different positive coefficients and the direct return gives zero. This arithmetic readout presupposes the stated coupling between a measured geometric phase and a clock delay.
 
+If the circle readout must also be a positive-definite correlation, a random reference direction gives an explicit choice. For each sampled ordinate use the phase function $v_\Gamma(\theta)=e^{i\lambda\Gamma\cos\theta}$. Average its circular autocorrelation over the full Poisson law. With $\Theta$ independent and uniform on $[0,2\pi]$ this gives
+$$K_\lambda(J)=\mathbb E\,J_0\bigl(2\lambda\Gamma\sin(J/2)\bigr)=\mathbb E_\Theta\Re F\bigl(2\lambda\sin(J/2)\cos\Theta\bigr),$$
+where $J_0$ is the Bessel function. The integer Fourier weights of this correlation are $\mathbb E|J_n(\lambda\Gamma)|^2$ for $n\in\mathbb Z$. They are nonnegative and sum to one by Parseval applied to the unit-modulus phase function. This gives a positive operator for any finite set of measured angles and an orientation-insensitive circle clock.
+
+Put $u=2\lambda|\sin(J/2)|$ and use the short-delay constants $A,B$ of the full RH mixture. Averaging the paired-zero cusp gives
+$$1-K_\lambda(J)=\frac A\pi u\,[\log(1/u)+B+1-\log2]+O\bigl(u^2\log^2(1/u)\bigr).$$
+Indeed $|\cos\Theta|$ has mean $2/\pi$ and logarithmic moment $\mathbb E(|\cos\Theta|\log|\cos\Theta|)=(2/\pi)(\log2-1)$. Its squared logarithmic moment is integrable, which controls the averaged remainder. The native two- and four-gate loops retain their distinct leading coefficients, now multiplied by $2/\pi$ relative to the preceding chordal loss. Positivity here follows from the reference-direction autocorrelation chosen for this measurement.
+
 `ARGUED` Averaging the two time contrasts from conjugate preparations measures the second spatial derivatives of the clock at the identity spinor. Use the local chart $x=\operatorname{Im}q$ and let $H$ be the Hessian at the origin of a positive $C^2$ clock field. For a clock with $f(q)=f(\bar q)$ the two contrasts already agree. Let $Z_R$ be the limit of their average divided by $Ka^4$ as $a\to0$ after the change of axes $R$. On the $A>B$ branch above, $2Z_R=\operatorname{tr}(HRQR^{\mathsf T})$, where
 
 $$

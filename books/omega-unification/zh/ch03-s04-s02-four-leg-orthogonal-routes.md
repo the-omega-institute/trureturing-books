@@ -200,6 +200,14 @@ $$C(J)=1-\Re F\bigl(2\lambda\sin(J/2)\bigr).$$
 $$\frac{C(J_m)}{a^2\log(1/a)}\longrightarrow A\lambda |c_m|.$$
 两条折线路径给出两个不同的正系数，直达原路返回的系数为零。这种算术读数需要对实测几何相位与时钟延迟之间的耦合作上述选择。
 
+若要求圆上的读数同时构成正定相关核，可引入随机参考方向。对每个抽到的纵标使用相位函数 $v_\Gamma(\theta)=e^{i\lambda\Gamma\cos\theta}$，再对其圆周自相关按完整泊松律取平均。令 $\Theta$ 独立且在 $[0,2\pi]$ 上均匀分布，则
+$$K_\lambda(J)=\mathbb E\,J_0\bigl(2\lambda\Gamma\sin(J/2)\bigr)=\mathbb E_\Theta\Re F\bigl(2\lambda\sin(J/2)\cos\Theta\bigr),$$
+其中 $J_0$ 是贝塞尔函数。该相关核在整数频率 $n\in\mathbb Z$ 上的傅里叶权重为 $\mathbb E|J_n(\lambda\Gamma)|^2$。各权重非负，且对模恒为一的相位函数使用 Parseval 恒等式可知其和为一。因此对任何有限组实测角度都得到半正定矩阵，给出一只对定向不敏感的圆值时钟。
+
+记 $u=2\lambda|\sin(J/2)|$，使用 RH 完整混合制备的短延迟常数 $A,B$。对成对零点给出的尖点展开取平均，得到
+$$1-K_\lambda(J)=\frac A\pi u\,[\log(1/u)+B+1-\log2]+O\bigl(u^2\log^2(1/u)\bigr).$$
+这是因为 $|\cos\Theta|$ 的均值为 $2/\pi$，其对数矩为 $\mathbb E(|\cos\Theta|\log|\cos\Theta|)=(2/\pi)(\log2-1)$。相应的对数平方项可积，故可控制平均后的余项。原生两门闭路和四门闭路仍给出不同的首项系数，相比前述弦长损失均乘上 $2/\pi$。这里的正定性由为这项测量选取的参考方向自相关给出。
+
 `ARGUED` 对共轭制备的两个时差取半和，可以测空间钟在单位旋子处的二阶变化。用 $x=\operatorname{Im}q$ 作局部坐标，令 $H$ 为正值 $C^2$ 钟场在原点的 Hessian 矩阵。若钟满足 $f(q)=f(\bar q)$，两次制备的时差本来就相同。记 $Z_R$ 为换轴 $R$ 后的半和除以 $Ka^4$ 在 $a\to0$ 时的极限。取上述 $A>B$ 分支，则 $2Z_R=\operatorname{tr}(HRQR^{\mathsf T})$，其中
 
 $$
