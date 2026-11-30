@@ -201,6 +201,10 @@ $$
 
    已知一次霍普夫读数，还须读几位寄存器才能辨认是哪一道门？取有理射影代表元 $q=2+i$，令 $x=H_{\alpha,\beta}(q)$。双侧门保持范数，故 $\lVert x\rVert^2=5$，归一化霍普夫读数为 $xix^*/5$。把 $q$ 归一化为 $\exp(i\phi/2)$，得到 $(\cos\phi,\sin\phi)=(3/5,4/5)$。记 $A,B$ 为两个体对角旋子的共轭旋转，$n=Ai$、$w=AB^{-1}i$。读数的五倍为 $3w+4(n\times w)$。从绝对值为 $3$ 和 $4$ 的带符号坐标可分别读出 $w$ 和 $n\times w$，进而恢复 $n$。$64$ 个地址分成 $16$ 组，每组四个，至少还须问两个是非问题。以 $N=30$ 为例，同组地址恰为 $30,455,715,2310$。读取“$2\mid N$”与“$7\mid N$”便能将四者逐一分开。对全部地址逐一代入上式，在原有六个素数中，能与这次光学读数一起辨认全部 $64$ 门的固定素数对恰为 $(2,7),(7,11),(7,13),(11,13)$。[霍普夫解码的推导与穷举核对](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264727901)
 
+   两位素数读数无误且光学读数带三维欧氏加性误差时，可以优化输入旋子的角度。让 $(c,s)=(\cos\phi,\sin\phi)$ 变化，光学向量为 $cw+s(n\times w)$。对上述任一素数对，只比较两位读数都相同的门。逐一展开光学距离的平方，最小值恰为 $2\min(c^2,s^2,(|c|-|s|)^2)$。三个分支分别由只改变 $w$、只改变 $n\times w$，以及交换带符号坐标的门对达到。其余十一对素数测试各有一对门始终重合。
+
+   最近读数解码可保证抵抗严格小于最小光学距离一半的误差。最近门对的中点恰在该噪声阈值产生歧义。在 $c\ge s\ge 0$ 的扇区，令 $s=c-s$ 得最优 $(c,s)=(2,1)/\sqrt{5}$，阈值为 $1/\sqrt{10}$。原有理输入 $2+i$ 的阈值为 $1/(5\sqrt{2})$。改用 $17+4i$，阈值为 $136/(305\sqrt{2})$，超过最优值的 $99\%$。 [距离推导与 64 门复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7267718270)
+
 2. **第二层（三维非阿贝尔手征 $\Omega\text{-FRACTRAN}$ 旋子层——压缩至区区 `4` 枚基本赫维茨门！）**：一旦如 [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md) 与 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) 将状态载体升维至双侧整标度旋量对 $(\mathbf{\Psi}_L, \mathbf{\Psi}_R)$，三维球面的非交换曲率便把 `6` 条阿贝尔通道进一步极限压缩为**仅需 `4` 枚分母为 `2` 的基本手征旋子门**！仅取**乾门** $g_1 := u_{(+,+,+)} = \frac{1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}$ 与**兑门** $g_2 := u_{(+,+,-)} = \frac{1+\mathbf{i}+\mathbf{j}-\mathbf{k}}{2}$，非对易乘积当场涌现整套泡利正交三轴与中心反演：
 
    $$
