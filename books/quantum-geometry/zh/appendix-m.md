@@ -595,7 +595,7 @@ Jensen 圆盘估计先将同一窗口中 $\operatorname{Re}\rho\ge1/2$ 的重数
 :::
 
 ::: {.remark #rem-appm-burnol-li-multiplicity-penalty title="Burnol–Li 重零点惩罚与子序列速率（文献结果与手工推导）"}
-沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的全空间距离 $d_N$。先用外部已核验的 RH（[@conj-riemann-hypothesis]）；记 $\mathcal Z$ 为互异非平凡零点的集合，包含正、负两种虚部，$m_\rho\ge1$ 为解析重数。由 [@prop-ch34-li-sagitta-frozen] 第 2、3 款的冻结质量恒等式，再用 $\rho(1-\rho)=|\rho|^2$，手工得到
+沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的全空间距离 $d_N$。应用冻结定理 [@conj-riemann-hypothesis]；记 $\mathcal Z$ 为互异非平凡零点的集合，包含正、负两种虚部，$m_\rho\ge1$ 为解析重数。由 [@prop-ch34-li-sagitta-frozen] 第 2、3 款的冻结质量恒等式，再用 $\rho(1-\rho)=|\rho|^2$，手工得到
 
 $$
 C_{\mathrm{Li}}:=2\lambda_1
@@ -755,7 +755,7 @@ $$
 
 保持重数的反射 $\rho\mapsto1-\bar\rho$ 交换 $A,B$，因此 $\sum_\rho m_\rho/B=S_1$。Li 公式中的复级数由其冻结的 `HasSum` 绝对收敛；右侧非负级数又被 $\frac12\sum_\rho m_\rho(A^{-1}+B^{-1})=S_1$ 控制。故可求和取实部，得到 $S_1-C_{\mathrm{Li}}=D_{\mathrm{off}}$；再加上 $S_2-S_1=E$ 即得第二式。$\square$
 
-因此 $D_{\mathrm{off}}=0$ 当且仅当所有非平凡零点均在临界线上，而 $E=0$ 当且仅当它们均单重。精确取等 $S_2=C_{\mathrm{Li}}$ 当且仅当这两个条件同时成立；在正文已知的 RH 下，剩余差恰为 $E$。这分清了独立定位机制与定位之后的单重性问题，没有证明取等。
+因此 $D_{\mathrm{off}}=0$ 当且仅当所有非平凡零点均在临界线上，而 $E=0$ 当且仅当它们均单重。精确取等 $S_2=C_{\mathrm{Li}}$ 当且仅当这两个条件同时成立；由冻结定理 [@conj-riemann-hypothesis]，剩余差恰为 $E$。这分清了独立定位机制与定位之后的单重性问题，没有证明取等。
 
 该分解也保留有限证书。对任意 $H\ge4$，取包含全部 $|\operatorname{Im}\rho|\le H$ 零点、使用实际重数的完整有限集 $F_H$，令 $E_H,D_{\mathrm{off},H}$ 为相应截断。它及其补集均在反射下闭合，且上述 Li 实部核为正，故
 
@@ -866,7 +866,7 @@ $$
 
 这些均是上述分解的手工推论，未另经 Lean 核验。它们没有提供 $\Delta\le\varepsilon$；计算有限部分时仍须使用完整零点表、实际解析重数和覆盖余下零点的尾界。任意截取而不在反射与共轭下闭合的点组，不能冒充这里的完整轨道。
 
-**试探序列先定位，再限制重数（手工推论）。** 本段不以外部 RH 为前提。设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，且 $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。若某个实数 $\varepsilon\ge0$ 满足
+**试探序列先定位，再限制重数（手工推论）。** 本段独立推出零点定位。设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，且 $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。若某个实数 $\varepsilon\ge0$ 满足
 
 $$
 A:=\liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon<\infty,
@@ -956,7 +956,7 @@ $$
 :::
 
 ::: {.problem #prob-appm-nyman-first-li-subsequence-rate title="达到第一 Li 质量的试探子序列"}
-在不调用外部 RH、也不预设 $\zeta'(\rho)\ne0$ 或以此为前提的负导数矩估计的条件下，构造 $N_j\to\infty$、$v_j\in V_{N_j}$ 及全空间误差上界 $U_j$，使 $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$。这已足以由 [@rem-appm-burnol-li-multiplicity-penalty] 同时推出 RH 定位与单零点猜想，却弱于证明全部尺寸上的精确渐近律 $d_N^2\sim C_{\mathrm{Li}}/\log N$；本书没有给出这一构造。
+在不调用冻结定理 [@conj-riemann-hypothesis]、也不预设 $\zeta'(\rho)\ne0$ 或以此为前提的负导数矩估计的条件下，构造 $N_j\to\infty$、$v_j\in V_{N_j}$ 及全空间误差上界 $U_j$，使 $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$。这已足以由 [@rem-appm-burnol-li-multiplicity-penalty] 同时推出 RH 定位与单零点猜想，却弱于证明全部尺寸上的精确渐近律 $d_N^2\sim C_{\mathrm{Li}}/\log N$；本书没有给出这一构造。
 :::
 
 其余窗口与谱扰动的技术证明按所处理的算术对象组织：

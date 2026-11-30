@@ -64,7 +64,7 @@ $$
 =\liminf_jd_{N_j}^2\log N_j.
 $$
 
-If the right side is infinite, use $\widetilde d_N\ge d_N$. If it is finite, first take a subsequence realizing that finite lower limit. Then $d_{N_j}\to0$, and monotonicity of $d_N$ forces $d_N\to0$ along the full sequence. The asymptotic factor above now bounds the two lower limits by the same value. This argument does not invoke external RH.
+If the right side is infinite, use $\widetilde d_N\ge d_N$. If it is finite, first take a subsequence realizing that finite lower limit. Then $d_{N_j}\to0$, and monotonicity of $d_N$ forces $d_N\to0$ along the full sequence. The asymptotic factor above now bounds the two lower limits by the same value. This argument is independent of the frozen theorem [@conj-riemann-hypothesis].
 
 **Balancing a given trial in a smaller space (Manual derivation).** The correction needs neither $p_N=P_N\chi$ nor all $N$ directions. For $1\le K\le N$ and $v=\sum_{k\le N}c_k\rho_k\in V_N$, define
 
@@ -101,7 +101,7 @@ R(B_{N,K}v)\le\frac{\alpha_\infty}{\alpha_K}R(v),
 \qquad \frac{\alpha_\infty}{\alpha_K}\longrightarrow1\quad(K\to\infty).
 $$
 
-Let $N_j\ge2$, $v_j\in V_{N_j}$, $1\le K_j\le N_j$, and $K_j\to\infty$. If $L=\liminf_jR(v_j)\log N_j<\infty$, then $v_j\to\chi$ along a subsequence realizing that lower limit, hence $\chi\in\mathcal V$, without external RH. Thus $\liminf_jR(B_{N_j,K_j}v_j)\log N_j\le L$. Neither monotonicity of $K_j$ nor comparability of $\log K_j$ and $\log N_j$ is required; for example, $K_j=\max\{1,\lfloor\log\log N_j\rfloor\}$ suffices. This preserves attainable upper bounds, rather than an identity of arbitrary trial lower limits: $B_{N,K}(v+a u_K)=B_{N,K}v$. If the original upper bound attains $C_{\mathrm{Li}}$, the Burnol lower bound below separately pins the balanced sequence's scaled-error lower limit to that constant; the original sharp upper bound remains a hypothesis.
+Let $N_j\ge2$, $v_j\in V_{N_j}$, $1\le K_j\le N_j$, and $K_j\to\infty$. If $L=\liminf_jR(v_j)\log N_j<\infty$, then $v_j\to\chi$ along a subsequence realizing that lower limit, hence $\chi\in\mathcal V$, independently of the frozen theorem [@conj-riemann-hypothesis]. Thus $\liminf_jR(B_{N_j,K_j}v_j)\log N_j\le L$. Neither monotonicity of $K_j$ nor comparability of $\log K_j$ and $\log N_j$ is required; for example, $K_j=\max\{1,\lfloor\log\log N_j\rfloor\}$ suffices. This preserves attainable upper bounds, rather than an identity of arbitrary trial lower limits: $B_{N,K}(v+a u_K)=B_{N,K}v$. If the original upper bound attains $C_{\mathrm{Li}}$, the Burnol lower bound below separately pins the balanced sequence's scaled-error lower limit to that constant; the original sharp upper bound remains a hypothesis.
 
 **Approximate directions and exact rational balancing.** The smaller-space direction $u_K=P_Kt$ can also be approximated by $\widehat u_K\in V_K$. Suppose $0\le\varepsilon_K<\sqrt{\alpha_K}$ and $\|\widehat u_K-u_K\|_2\le\varepsilon_K$, and define
 
