@@ -127,7 +127,7 @@ $$
 \operatorname{TV}=1-\mathbb E\min\left\{\prod_{p\in J}\ell_p^+,\prod_{p\in J}\ell_p^-\right\}.
 $$
 
-投影到任一带比特坐标给出下界 $\max_{p\in J}u_p$。每个停留概率至少为 $1-u_p$，所以总变差至多为 $1-\prod_{p\in J}(1-u_p)$。在经典 RH 下，将此读数用于上述有限高度窗时，每个带比特坐标只增加两个源切点。对任一标签事件沿用前面的条带估计和硬截止论证，因此每种方向的联合律与其 Haar 模型的总变差仍为 $O(2^d/H+1/\log T)$。三角不等式给出两方向间总变差的同阶误差。 [书面推导](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291311891)
+投影到任一带比特坐标给出下界 $\max_{p\in J}u_p$。每个停留概率至少为 $1-u_p$，所以总变差至多为 $1-\prod_{p\in J}(1-u_p)$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，上述有限高度窗中的非平凡零点均在临界线上。将此读数用于该窗时，每个带比特坐标只增加两个源切点。对任一标签事件沿用前面的条带估计和硬截止论证，因此每种方向的联合律与其 Haar 模型的总变差仍为 $O(2^d/H+1/\log T)$。三角不等式给出两方向间总变差的同阶误差。 [书面推导](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291311891)
 
 ### 整词近乎恢复的偏移密度 {#ou-poisson-word-height-recurrence-density}
 

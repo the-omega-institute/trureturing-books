@@ -127,7 +127,7 @@ $$
 \operatorname{TV}=1-\mathbb E\min\left\{\prod_{p\in J}\ell_p^+,\prod_{p\in J}\ell_p^-\right\}.
 $$
 
-Projecting onto any tagged coordinate gives the lower bound $\max_{p\in J}u_p$. Each stay probability is at least $1-u_p$, giving the upper bound $1-\prod_{p\in J}(1-u_p)$. Under classical RH, applying this readout in the finite height window above adds just two source cuts per tagged coordinate. The earlier strip estimate and sharp cutoff argument apply to every event of the observed labels, so the joint law in each direction stays within $O(2^d/H+1/\log T)$ of its Haar model in total variation. The triangle inequality gives the same order of error for the distance between directions. [Written derivation](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291311891)
+Projecting onto any tagged coordinate gives the lower bound $\max_{p\in J}u_p$. Each stay probability is at least $1-u_p$, giving the upper bound $1-\prod_{p\in J}(1-u_p)$. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) locates the nontrivial zeros in the finite height window above. Applying the readout there adds just two source cuts per tagged coordinate. The earlier strip estimate and sharp cutoff argument apply to every event of the observed labels, so the joint law in each direction stays within $O(2^d/H+1/\log T)$ of its Haar model in total variation. The triangle inequality gives the same order of error for the distance between directions. [Written derivation](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291311891)
 
 ### Density of Offsets That Nearly Recover the Word {#ou-poisson-word-height-recurrence-density}
 
