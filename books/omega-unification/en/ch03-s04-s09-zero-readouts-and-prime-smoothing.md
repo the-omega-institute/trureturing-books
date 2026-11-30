@@ -286,6 +286,17 @@ $$
 
 Here $\mathbb E Y^4=L^4+6L^2v+3v^2$. When $v=o(L^2)$ the error is $o(L^2+v)$ and is absorbed by $(c'-c)(L^2+v)$. Finally $\mathbb E e^{Y/2}=e^{L/2+v/8}$ and $\mathbb E Y^2=L^2+v$. At equal total variance the direct and independently subdivided Gaussian observations therefore share the same RH remainder bound when the window standard deviation is small compared with the logarithmic coordinate $L$.
 
+`ARGUED` When the Gaussian standard deviation is comparable to $L$, or much larger, the frozen Fejér inequality still gives a quantitative quadratic gap. For $v>0$ put $a=L/\sqrt v$ and let $\phi,\Phi$ denote the standard normal density and distribution function. For every $0<c<1/48$, once $L$ is sufficiently large the following holds simultaneously for all $v>0$:
+
+$$
+\mathbb E\,U(e^Y)\le M e^{L/2+v/8}-c(L^2+v)\rho(a),\qquad
+\rho(a)=\Phi(a)+\frac{a\phi(a)}{1+a^2}.
+$$
+
+Choose $c<c'<1/48$ and write $y_+=\max(y,0)$. The frozen gap beyond its threshold and the boundedness of $U(e^y)$ below that threshold yield a constant $C$ with $U(e^y)\le M e^{y/2}-c'(y_+)^2+C$ for every real $y$. Integrating the normal density on $[-a,\infty)$ using $\phi'(z)=-z\phi(z)$ gives $\mathbb E[(Y_+)^2]=(L^2+v)\Phi(a)+L\sqrt v\,\phi(a)$, with the left side denoting the expectation of the squared positive part. Moreover $\rho(0)=1/2$ and $\rho'(a)=2\phi(a)/(1+a^2)^2$. Thus $\mathbb E[(Y_+)^2]\ge(L^2+v)/2$ whenever $L\ge0$. Absorbing $C$ with $(c'-c)L^2/2$ gives a threshold independent of the window width.
+
+For narrow windows $\rho(a)\to1$. When $\sqrt v/L\to\infty$, the fraction tends to $1/2$. This last coefficient is also the limit of what follows from the pointwise gap and boundedness below the threshold alone. The comparison function $F(y)=M e^{y/2}-(y_+)^2/48$ satisfies those same pointwise assumptions and its Gaussian average contains exactly the displayed $\rho(a)$. This identifies the fraction retained by this averaging argument for very broad windows. Additional information about the arithmetic function could strengthen the bound.
+
 ### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
 
 At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
