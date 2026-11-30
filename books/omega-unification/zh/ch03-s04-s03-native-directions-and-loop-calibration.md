@@ -451,6 +451,10 @@ $$
 - <a id="ou-unlabeled-native-return-histogram"></a>[擦去地址后还能辨认什么](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-unlabeled-native-return-histogram)
 - <a id="ou-unlabeled-native-spectral-probe"></a>[用配对零点读出无地址门数据](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-unlabeled-native-spectral-probe)
 
+若仪器保留每枚零点的高度标签，可以问一个逐尺度的问题：两套制备各自都能对上读数，整段尺度能否共用一次标架校准？在这个 `MODEL` 中，取不同正零点的尺度 $t_j=1/(2\gamma_j)$。两臂有共同的相位参考。每批至多六份相对旋量共用一枚均匀四面体右门，各份可独立选择自旋极化方向与合束相位。这台仪器在单一尺度上的全部端口分布确定旋量至四面体共轭。设两套制备的四个坐标在包含 $0$ 和各 $t_j$ 的同一开区间上实解析。若每个高度的全部端口分布相等，从十二种四面体旋转中选出的一种必在无穷多个不同高度上把两份旋量对齐。那些尺度趋于 $0$，解析恒等定理便让这一次标定适用于整个区间。[单尺度的六探针判别](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7274649547)
+
+实验中还须问，读数只相差一点时会怎样。前两处尺度约为 $0.03537$ 和 $0.02378$。在两者之间取 $c=0.03$，令 $h(t)=(t/c)^2\epsilon^2/((t-c)^2+\epsilon^2)$，沿一个固定轴制备单位旋量 $(1-h^2,2h,0,0)/(1+h^2)$。它在零尺度与恒等制备有相同的值和一阶导数。在每个实际取样点，$|t_j-c|>1/200$；取 $\epsilon=10^{-8}$，两份制备在任意预设六探针上的报告律总变差小于 $1.3\times10^{-21}$。但在 $c$ 处旋量的实部为零。把六个合束相位一齐校到恒等制备的亮端，恒等制备六次全亮的概率为一，另一份只有 $1/64$。所以，即使响应是四次有理函数，精确读数给出的共同标定仍可对取样误差极为敏感。[全部谱高的误差界与缺口中的读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7275078292)
+
 ## 3.4.1.1.3.2 固定耗时下的原生闭路 {#calibration-ou-native-clock-loops}
 
 `ARGUED` 即使整个门字实现恒等作用，读取中间指令也能改变霍普夫相位。取门 $30$，左旋子为 $L=(1+i+j+k)/2$，右旋子为 $\bar L$，故将 $q$ 送至 $LqL$。由于 $L^3=-1$，重复三次可将任何输入复原。取输入 $q=1$，令 $u=(i+j+k)/\sqrt3$。门依次经过 $1,L^2,L^4,1$，每一步都沿有向大圆 $e^{tu}$ 上角度为 $2\pi/3$ 的短弧前进。参考霍普夫联络沿该大圆的读数是 $\langle u,i\rangle\,dt=dt/\sqrt3$。一个完整门字给出
