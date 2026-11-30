@@ -595,9 +595,13 @@ $$
 
 在高度带 $|u|\le H,\ H\le h\le2H$（$H\ge1$）内，弦距与输入距离之比介于 $1/(5H^2+1/4)$ 与 $1/(H^2+1/4)$ 之间。令两输入分别在带内趋近于 $(H,2H)$ 或 $(0,H)$，可逼近相应界。沿用[零点读数一节的固定窗宽 $R_Q$](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)，在 $Q\ge4096$ 下用独立制备的带符号零点谱。把它逐项施加于三项坐标后，反演增益仍为高度的平方量级。[冻结的霍普夫内积恒等式](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)
 
+**完整态的最优双轴。** 在这个高度盒内取 $P=5H^2+1/4$、$g=H/P$ 和 $E=\sqrt{1-g^2}$。令 $c_0=1-1/(2P)$、$c_1=2H/P$。取读出平面法向 $n_*=(c_0,c_1,0)/E$，它平分两枚外角态 $V(\pm H,2H)$。可选正交轴为 $(c_1,-c_0,0)/E$ 和 $(0,0,1)$。以输入的欧氏距离为参照，欧氏双读数的全域锐下界系数为 $E/P$，逐轴误差以最大范数衡量时为 $E/[P\sqrt{1+E^2}]$。外角的切平面给出任意双轴的上限。该平面上法向分量为正，球面弦距的投影下界达到欧氏常数。逐轴情形再用法向平方差消去未测坐标，达到最大范数常数。两种常数都由趋近外角的输入对逼近。 [双轴锐界与有理割线复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7282805264)
+
 对实际非平凡零点，经典 RH 给出 $u=0$。此时第三坐标恒为零，而 $V_1+iV_2=(z-1)/z$ 保留了高度。当 $h\ge1/2$ 时，[直角单元](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock) 的半角参数是 $V_2/(1+V_1)=1/(2h)$。其平方等于相对旋子相位 $\theta$ 的正切，带符号读数为 $(\cos 2\theta,\sin 2\theta)$。完整凯莱制备提供了极小弧端点与标量时钟比较所需的额外输入。[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 在 $u=0$ 的有理高度代理上，写 $c_z=(z-1)/z$，取 $a=(1+i)/2$、$b=ac_z$。由于 $|c_z|=1$，这给出同一射影态的有理单位四元数 $q$。若 $q$ 的坐标为 $(q_0,q_1,q_2,q_3)$，将 $(1+q_0,q_1,q_2,q_3)$ 清分母后代入立体投影提升。由 $\sum_{\ell=1}^3q_\ell^2=1-q_0^2$ 和 $q_0=1/2$，提升所得整数分子除以正半径即为 $q$，所以它有精确的 `PythSpinor` 代表。相反，有理代理 $(u,h)=(1/2,1)$ 的未归一化复对平方范数为 $3$。若能用有理单位代表实现，则其公因子的逆在 $\mathbb Q(i)$ 中，平方模为 $3$。清除分母后得到 $p^2+r^2=3s^2$ 的本原整数解，但模 $3$ 迫使三数都被 $3$ 整除。[冻结的提升范数恒等式](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.lift_normSq)
+
+对于任意有理代理，记 $N=2S_z$。有理单位代表存在当且仅当 $N$ 在每个 $p\equiv3\pmod4$ 的赋值为偶数，因为共同复乘子 $\lambda\in\mathbb Q(i)$ 必须满足 $|\lambda|^2=1/N$。可提升的代理和不可提升的有理代理都稠密。前者由有理单位四元数的立体投影给出。后者可取 $z=(B_1+iB_2)/B_0$，三个整数均同余于 $1\bmod9$，这样 $v_3(N)=1$。 [范数判据与稠密性](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7282894624)
 
 `MODEL` 平移坐标圆盘会改变上述算术相位的标定条件。令复圆心为 $c$、半径为 $R>0$。当 $p$ 从零变到一时，外圆上弧与 S 弧之间所夹的区域按包含关系严格收缩。因此其中的霍普夫曲率通量从整个圆盘的通量降到零。利用绕坐标原点的旋转不变性，整个圆盘的通量为
 
