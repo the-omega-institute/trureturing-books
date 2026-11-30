@@ -566,4 +566,16 @@ $$
 
 A single forward shift gives cross contrast $\det V/3$. Exponentiating the shift on the centered plane gives the displayed expression. The reverse cycle changes its sign, and the absolute initial slope is $\lambda\det V/3$. At integer multiples of a half turn the contrast for that particular delay vanishes. The reconstructed $P_\tau$ identifies the forward and backward transition probabilities at that delay. Testing reversibility of the full continuous semigroup requires sufficient delay data or its short-time generator.
 
+`ARGUED` Even when the two gains recover transition matrices at **every delay**, a three-time record can retain hidden memory. Index the three selected zero labels by $\mathbb Z/3$. The first clock assigns independent uniform labels to every site of a doubly infinite sequence. The second draws independent uniform $U,V$ for each block of three sites and writes $U,V,-U-V$ in that order. Different blocks are independent. Choose an independent uniform offset among the three possible block alignments to make the sequence stationary under shifts. Both clocks advance one site at Poisson times of rate $\lambda$, independently of the sequence, and read the current site.
+
+Every two distinct sites of the second clock are independent and uniform. Within one block any two sites determine the third, but their own joint law is uniform. Consequently both clocks give the same two-time transition matrices $P_\tau=e^{-\lambda\tau}I+(1-e^{-\lambda\tau})\Pi$, where every entry of $\Pi$ is $1/3$. These matrices compose exactly at all splits.
+
+A three-time experiment distinguishes the clocks. Write $\chi(j)=e^{2\pi i j/3}$. A linear combination of the two preceding gains and the constant reads this character in conditional expectation, measuring its real and imaginary parts separately. Use independent measurement noise at the three times and take the mean product of the characters. For successive durations $s,t>0$ put $u=\lambda s,v=\lambda t$. The first clock gives mean $e^{-(u+v)}$. The second adds
+
+$$
+\frac{uv}{3}e^{-(u+v)} .
+$$
+
+With no jumps in either leg all labels coincide and the product equals one. With exactly two distinct sites the character product has mean zero. For three distinct sites of the second clock a nonzero mean requires them to form an entire block, in which case the product is always one. This requires one jump in each leg and the first site at the start of a block, giving the extra term above. Its maximum at $u=v=1$ is $e^{-2}/3$. Thus a three-time reading across two orthogonal legs can reveal path memory even when the endpoint transition matrices compose exactly.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
