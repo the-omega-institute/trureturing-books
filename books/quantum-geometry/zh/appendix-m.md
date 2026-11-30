@@ -15,7 +15,17 @@ $$
 
 令 $s_\pm=1/2\pm\epsilon+it$。[统一 ζ 反射估计](lean:D5/S3/Weil/Analytic/NymanZetaReflectionBound.zeta_reflection_norm_le)给出一个 $K>0$，使得对所有 $t\in\mathbb R$ 和 $0\le\epsilon\le1/4$ 都有 $|\zeta(s_-)|\le K(1+|t|)^\epsilon|\zeta(s_+)|$。完备 ζ 函数的反射关系把这一步归结为 Gamma 因子的比值。乘积形式在共同零点处也成立，在 $\zeta(s_+)\ne0$ 时可以除以右侧的 ζ 模值。
 
-Báez–Duarte 对 $f_{2\epsilon,N}=\sum_{a\le N}\mu(a)a^{-2\epsilon}\rho_a$ 先乘 $x^{-\epsilon}$，再在临界线上做 Mellin 变换。式 (2.7) 将它写成 $-\zeta(s_-)/s_-$ 乘以有限和 $\sum_{a\le N}\mu(a)a^{-s_+}$。由临界线定理 [@conj-riemann-hypothesis] 及莫比乌斯狄利克雷级数在该半平面内的收敛判据，有限和趋于 $1/\zeta(s_+)$，反射界控制极限中的 ζ 比值。对每个固定的 $0<\epsilon<1/4$，要把有限合成本身的收敛传回 $L^2$，还须获得对截断 $N$ 一致的平方可积控制。原文由引理 2.1 和 Lindelöf 型增长界得到大小为 $O_\epsilon((1+|t|)^{-1+2\epsilon})$ 的控制函数，这一步仍待形式化。反射界包含 $\epsilon=1/4$，而上述控制函数在该端点的平方积分发散。[Báez–Duarte，§2，式 (2.6)–(2.8)](https://arxiv.org/abs/math/0202141v2)
+Báez–Duarte 先将 $f_{2\epsilon,N}=\sum_{a\le N}\mu(a)a^{-2\epsilon}\rho_a$ 乘以 $x^{-\epsilon}$，再在临界线上取 Mellin 变换。式 (2.7) 将变换写成 $-\zeta(s_-)/s_-$ 乘以有限和 $\sum_{a\le N}\mu(a)a^{-s_+}$。[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出右半临界带上的零点排除，再用 Möbius 狄利克雷级数在该半平面内的收敛判据，有限和趋于 $1/\zeta(s_+)$。原文用引理 2.1 与 Lindelöf 型增长界，对固定 $0<\epsilon<1/4$ 得到大小为 $O_\epsilon((1+|t|)^{-1+2\epsilon})$ 的平方可积控制函数。该控制函数的平方在 $\epsilon=1/4$ 时积分发散。[Báez–Duarte，§2，式 (2.6)–(2.8)](https://arxiv.org/abs/math/0202141v2)
+
+也可在同一有限伸缩空间中使用一阶 Riesz 权重 $1-a/X$。令 $S_X(t)=\sum_{1\le a\le\lfloor X\rfloor}\mu(a)a^{-s_+}(1-a/X)$。移线估计给出：固定 $0<\epsilon<1/2$、$0<b<\epsilon$ 和 $\delta>0$，存在单个 $C>0$，对所有实数 $X\ge1$ 与 $t$ 都有
+
+$$
+|S_X(t)-1/\zeta(s_+)|\le C X^{-b}(1+|t|)^\delta.
+$$
+
+移线停在实部 $-b$，所以倒数 ζ 所取的实部至少为 $1/2+\epsilon-b$。该半平面上除 ζ 的极点外无零点，倒数在极点处解析延拓，因此移线只取 Perron 核在零点的留数。[主仓形式化](https://github.com/the-omega-institute/trureturing/issues/36666)
+
+对固定 $0<\epsilon<1/4$，取 $\delta=1/8$。右侧 ζ 增长界在大高度给出指数 $1/8$ 的控制，低高度由连续性覆盖。再用反射界，可将乘以 $\zeta(s_-)/s_-$ 后的平方误差控制在 $O_{\epsilon,b}(X^{-2b}(1+|t|)^{-3/2+2\epsilon})$。此处用了 $|s_-|\ge(1+|t|)/5$。积分得 $O_{\epsilon,b}(X^{-2b})$。这是书面推导，仍待将这一整条估计、有限加权合成的 Mellin 恒等式和正半轴收敛在 Lean 中接起来。这里的常数可依赖 $\epsilon$ 和 $b$，随后令 $\epsilon$ 趋于零需要单独控制极限 ζ 比值。[右侧 ζ 增长界](https://github.com/the-omega-institute/trureturing/blob/36e92a1039e6eb40dbe924fd04397a7fc0b97ba7/D5/S3/Weil/ZetaPntBounds/MobiusBoundaryClusterExclusion.lean#L474)
 
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="零尾部配平与首个 Li 速率的保留（手工推导）"}
 上尾部可以精确消去，但须分别核对趋零与尖锐速率。沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的记号，对 $N\ge1$ 与实系数 $c=(c_1,\ldots,c_N)$，令
