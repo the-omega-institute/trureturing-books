@@ -488,7 +488,7 @@ d=M\bigl[\cosh(K\eta)-1\bigr].
 $$
 Toeplitz 矩阵在指标 $0,K$ 的二阶主子式给出 $|q_K|\le M$，由最高阶矩得到距离下界。将权重 $M$ 集中在共同相位 $e^{i\phi}$，每阶误差为 $M[\cosh(k\eta)-1]$，取到下界。若两类读数都允许误差 $\varepsilon$，当 $\varepsilon<d/2$ 时读数集合分离。当 $\varepsilon=d/2$ 时，取这两组矩的中点即可产生相同观测。
 
-给定最高阶观测 $\widehat p_K$，取 $\widehat\eta=K^{-1}\operatorname{arcosh}(\max\{1,|\widehat p_K|/M\})$。若 $|\widehat p_K-p_K|\le\varepsilon$，则 $|\widehat\eta-\eta|\le K^{-1}\sqrt{2\varepsilon/M}$，因为对 $b\ge a\ge0$ 有 $\cosh b-\cosh a\ge(b-a)^2/2$。在 $\eta=0$ 附近，$d/M\sim K^2\eta^2/2$ 给出这个平方根指数的锐性。对 $\rho=\tfrac12+\delta+i\gamma$ 与其同高镜像，令 $C(s)=(s-1)/s$，则 $\eta=|\log|C(\rho)||=\operatorname{arctanh}(|\delta|/(\gamma^2+\tfrac14+\delta^2))$。固定 $K$ 和非零 $\delta$ 时，$d/M\sim K^2\delta^2/(2\gamma^4)$。经典 RH 输入给出实际非平凡零点的 $\eta=0$。这项阈值适用于单独读取的镜像对。加入共轭项或其他零点后，不同相位的矩贡献可相消。 [有理复算与推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7267093575)
+给定最高阶观测 $\widehat p_K$，取 $\widehat\eta=K^{-1}\operatorname{arcosh}(\max\{1,|\widehat p_K|/M\})$。若 $|\widehat p_K-p_K|\le\varepsilon$，则 $|\widehat\eta-\eta|\le K^{-1}\sqrt{2\varepsilon/M}$，因为对 $b\ge a\ge0$ 有 $\cosh b-\cosh a\ge(b-a)^2/2$。在 $\eta=0$ 附近，$d/M\sim K^2\eta^2/2$ 给出这个平方根指数的锐性。对 $\rho=\tfrac12+\delta+i\gamma$ 与其同高镜像，令 $C(s)=(s-1)/s$，则 $\eta=|\log|C(\rho)||=\operatorname{arctanh}(|\delta|/(\gamma^2+\tfrac14+\delta^2))$。固定 $K$ 和非零 $\delta$ 时，$d/M\sim K^2\delta^2/(2\gamma^4)$。由 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)，实际非平凡零点满足 $\eta=0$。这项阈值适用于单独读取的镜像对。加入共轭项或其他零点后，不同相位的矩贡献可相消。 [有理复算与推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7267093575)
 
 [@rem-ch34-li-toeplitz-negative-index] 说明了“有没有负方向”，但没有说“要看到多大的 $N$”。对后一件事，文献中关于 Li 系数的显式无零点区域结果已经给出一个界。
 

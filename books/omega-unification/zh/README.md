@@ -33,7 +33,7 @@
 
 把纯数学定理、外部形式化证明、区间算术证书、经典物理文献、模型内构造与尚未解决的开放问题混在同一口锅里熬汤，是理论物理与跨学科专著最常见的失真来源。本书在每一页都严格执行**六层认识论诚实契约**，绝不允许任何结论借邻居的徽章越级升格。
 
-::: {.remark #rem-ou-epistemic-contract title="全书六层认识论诚实契约与外部 RH/GRH 事实说明"}
+::: {.remark #rem-ou-epistemic-contract title="全书证据分级与 RH、狄利克雷 GRH 的冻结证明"}
 本书对每一条数学与物理断言实行严格的六级分层标注，各层职责、符号边界与核验方式如下：
 
 | 证据层级 | 标识 | 适用范围与核验载体 | 严禁越界条款 |
@@ -47,9 +47,9 @@
 
 经典黎曼猜想与狄利克雷广义黎曼猜想的 Lean 形式化主仓库由 Lean 社群维护。[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
 
-**关于经典黎曼猜想（RH）与狄利克雷广义黎曼猜想（Dirichlet GRH）的外部形式化事实说明。** 2026 年 11 月 20 日，Levent Alpöge 公布覆盖经典 RH 与全体狄利克雷 $L$ 函数 GRH 的 Lean 4（`v4.33.1`，共 $175{,}187$ 个模块）形式化证明；2026 年 11 月 21 日，Lean FRO 与 Mathlib Initiative 发表[联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)，经独立比对工具 `comparator` 与 `con-leche --compare` 确认其所证命题与纯 Mathlib 中的 `RiemannHypothesis` 完全一致。本组织维护的可复现构建与分片重放仓库为 [`the-omega-institute/riemann-hypothesis`](https://github.com/the-omega-institute/riemann-hypothesis)，源码静态扫描确认零 `sorry`、零 `admit`、零自定义公理，终端五定理仅依赖标准 Lean 公理闭包 $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$，并已由全球多支独立团队在 `leanchecker`、`lean4lean`、`nanoda` 与 `con-leche` 上完成全量模块核验。
+**经典 RH 与狄利克雷 GRH 的证明来源。** 2026 年 11 月 20 日，Levent Alpöge 公布覆盖经典 RH 与全体狄利克雷 $L$ 函数 GRH 的 Lean 4（`v4.33.1`，共 $175{,}187$ 个模块）形式化证明；2026 年 11 月 21 日，Lean FRO 与 Mathlib Initiative 发表[联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)，经独立比对工具 `comparator` 与 `con-leche --compare` 确认其所证命题与纯 Mathlib 中的 `RiemannHypothesis` 完全一致。本组织维护的可复现构建与分片重放仓库为 [`the-omega-institute/riemann-hypothesis`](https://github.com/the-omega-institute/riemann-hypothesis)，源码静态扫描确认零 `sorry`、零 `admit`、零自定义公理，终端五定理仅依赖标准 Lean 公理闭包 $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$，并已由全球多支独立团队在 `leanchecker`、`lean4lean`、`nanoda` 与 `con-leche` 上完成全量模块核验。
 
-本书从 D5 引用经典 RH 与狄利克雷 GRH 的冻结形式化证明。 [第三章](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)
+本书将经典黎曼猜想（RH）作为已证定理使用。每个非平凡黎曼零点均可写为 $\rho=1/2+i\gamma$。第三章引用 D5 的冻结定理 `riemannHypothesis`，它直接证明 Mathlib 的 `RiemannHypothesis`，也可传给早期引理的同名显式前提。第三章同时给出狄利克雷 $L$ 函数的相应冻结定理。零点是否单重和指定的物理时钟是否实现同一谱律仍须各自的证据。 [第三章](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)
 
 **复算仓库永久快照与归档位置。** 本书引用的全部 Python/Arb 复算脚本、数据与独立检验文件，均已归档至组织实验库 [`the-omega-institute/trureturing-experiments`](https://github.com/the-omega-institute/trureturing-experiments) 的 [`experiments/ch39-omega-research/`](https://github.com/the-omega-institute/trureturing-experiments/tree/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research) 目录，并固定指向提交快照 [`ba0ac953`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/README.md)。
 :::
