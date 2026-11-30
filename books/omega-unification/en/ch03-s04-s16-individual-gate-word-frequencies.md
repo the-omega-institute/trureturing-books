@@ -141,7 +141,7 @@ $$
 \frac{|h|}{2}\left(\sum_p |D_p| a_p|c_p|+\left|\sum_{p:\,|D_p|=1}a_p r_p c_p\right|\right),
 $$
 
-where $D_p$ is the set of allowed neighbor directions. The first term comes from single jumps and the second from the tagged no-change event. Together they are at most $|h|\sum_p a_p|c_p|$. This is at most $|h|\mathbb E|\sum_p a_p B_p|$, since changing any fixed subset of direction signs preserves the law of the direction vector. The weighted majority encoder above gives $r_p c_p\ge0$ in every coordinate and attains both bounds. In the zero window, first compare the laws of the records with all source tags and then apply the common encoder. Under classical RH the total variation error remains $O(2^d/H+1/\log T)$. In prime order the sharp coefficient is $(a_2/8+a_3/4+a_5/4+3a_7/8+3a_{11}/8+a_{13}/2)\approx0.5849035927n$. Storing just the direction for prime $13$ gives $a_{13}\approx0.4082243690n$. [Derivation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291746431)
+where $D_p$ is the set of allowed neighbor directions. The first term comes from single jumps and the second from the tagged no-change event. Together they are at most $|h|\sum_p a_p|c_p|$. This is at most $|h|\mathbb E|\sum_p a_p B_p|$, since changing any fixed subset of direction signs preserves the law of the direction vector. The weighted majority encoder above gives $r_p c_p\ge0$ in every coordinate and attains both bounds. In the zero window, first compare the laws of the records with all source tags and then apply the common encoder. Using the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) in the zero-window estimate, the total variation error remains $O(2^d/H+1/\log T)$. In prime order the sharp coefficient is $(a_2/8+a_3/4+a_5/4+3a_7/8+3a_{11}/8+a_{13}/2)\approx0.5849035927n$. Storing just the direction for prime $13$ gives $a_{13}\approx0.4082243690n$. [Derivation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291746431)
 
 ### Density of Offsets That Nearly Recover the Word {#ou-poisson-word-height-recurrence-density}
 
@@ -205,6 +205,54 @@ For $d\ge2$, take $32$ words in layer $0$ by choosing between two adjacent label
 
 Write $c$ for the five parity bits encoded as an integer in $\{0,\ldots,31\}$. Use $c$ as the color in layer $0$. In the last layer, replace color $0$ with $32$ and keep the other colors. Give odd interior layers color $32$ and even interior layers color $0$. Consecutive layers have disjoint color sets, since the last interior layer is even. Within an outer layer the five parities distinguish every joined pair. An interior layer has no positive-probability joins within itself. This construction uses exactly $33$ colors.
 
+
+### Coloring the Word Graphs at an Arbitrary Offset {#ou-poisson-word-height-reference-graphs}
+
+`ARGUED` Fix $s>0$, with equal sign priors and a common source phase law invariant under reflection. For each source word $u$ of positive probability, form a graph $G_u$ on the shifted words. Join distinct $v,w$ when $(V_+,V_-)=(v,w)$ has positive probability given $U=u$. Reflection preserves $u$ and supplies the reversed pair.
+
+For a reference that reads the source phase, the least positive alphabet size $m$ attaining the coupling bound satisfies
+$$
+\max_u\chi(G_u)\le\binom{m}{\lfloor m/2\rfloor},
+$$
+where $\chi$ is the chromatic number. Indeed, fix a deterministic Bayes decision rule for a given reference. For each $u,v$, the labels on which it decides positive form a subset of the reference alphabet. On each edge both orientations require a label accepted at one endpoint and rejected at the other. The subsets at the two endpoints are therefore incomparable by inclusion. By Sperner's and Dilworth's theorems the Boolean lattice on $m$ labels partitions into $\binom{m}{\lfloor m/2\rfloor}$ chains. Giving each vertex the color of its subset's chain properly colors $G_u$.
+
+For sufficiency, color each $G_u$ and assign its colors distinct subsets of size $\lfloor m/2\rfloor$. Given unequal shifted words, use a label in the forward color's subset outside the backward color's subset. The receiver decides positive exactly when the label belongs to the observed color's subset. This attains the coupling bound. The same lower bound applies to randomized references, since both orientations of an edge still require a suitable label under a deterministic Bayes decision.
+
+For a reference encoded solely from $V_+$, the minimum is the chromatic number of the union of the graphs $G_u$. Every collision on an edge causes positive mass to cancel by reflection at that source word. A single coloring of the union distinguishes all mismatch pairs by matching the observed color to the reference color.
+
+At the single-cut limit under Haar, the source-phase reference still needs five labels. Almost surely the forward and backward change sets are disjoint, giving seven colors for every $G_u$. For the seven-word lower bound choose a source word with an outer cell in the largest-displacement coordinate. That cell supports unchanged and adjacent pairs with positive probability, as do the other five cells at their strict displacements.
+
+### Depth-One References at Every Positive Offset {#ou-poisson-word-depth-one-reference-alphabets}
+
+`ARGUED` At depth one each coordinate is the sign of a single cosine. Keep the Haar source, exact source word and equal sign priors. Write $q_p=\lambda_p s\bmod 1$ and reduce each displacement to $[0,1/2]$ by reflection. At a fixed source bit $u$, displacements $0$ and $1/2$ give only equal shifted bits, namely $(u,u)$ and $(1-u,1-u)$ respectively. At $q=1/4$ the shifted bits are always unequal up to a null set. At any other $q$ both unequal pairs occur and exactly one equal pair has positive probability. Its bit equals $u$ for $q<1/4$ and $1-u$ for $q>1/4$. These supports follow by cutting the source semicircle at the two shifted zeros of the cosine.
+
+In a coordinate having both unequal pairs and one equal pair, call the bit of the equal pair its center. For $k$ such coordinates with any remaining coordinates fixed to equal pairs, two words at a fixed source can be joined exactly when their sets of noncenter coordinates are disjoint. The empty set and the $k$ singleton sets give a clique of size $k+1$. Coloring each nonempty set by its first coordinate, with a separate color for the empty set, attains that bound. In the union over source words every center bit can vary independently. The union therefore consists of complete graphs on the $2^k$ words in each fixed layer. If a coordinate has reduced displacement $1/4$, every edge changes that bit. Both the conditional graphs and their union then have chromatic number two.
+
+At positive height offset, at most one prime can satisfy $\lambda_p s\in \tfrac14\mathbb Z$. Two such equalities would make the logarithms of distinct primes have a rational ratio, contrary to unique factorization. The graph formulas therefore give the following minimum reference alphabet sizes.
+
+| Phase condition | Source-phase reference | Forward-word reference |
+| --- | ---: | ---: |
+| No prime at a quarter-multiple | $5$ | $64$ |
+| One prime at an integer or half-integer phase | $4$ | $32$ |
+| One prime at an odd quarter-multiple | $2$ | $2$ |
+
+### Computing the Conditional Graphs Between Half-Cell Offsets {#ou-poisson-word-height-reference-half-cell-graphs}
+
+`ARGUED` At arbitrary depth, use the $n=2^{d+1}$ equal cells of one phase circle. Reduce the cell index $k$ modulo $n$. Its folded bin index $b(k)=\min(k,n-1-k)$ determines the coordinate word in the cell interior. At an exact cosine zero, assign that bit its specified nonnegative value. For a fixed shift the source and shifted cell boundaries have Haar measure zero. For a phase shift $q\ge0$ write $nq=a+\beta$ with $a$ integral and $0\le\beta<1$. If the initial position inside cell $k$ is $y\in[0,1)$ in units of the cell width, the shifted cell indices before folding are
+$$
+k+a+\lfloor y+\beta\rfloor,\qquad
+k-a+\lfloor y-\beta\rfloor.
+$$
+The two thresholds in $y$ are $1-\beta$ and $\beta$. Under Haar measure $y$ is uniform in its source cell. The corrections to the starting pair $(k+a,k-a)$ have the following weights.
+
+| Fractional shift | Ordered corrections | Weights in the same order |
+| --- | --- | --- |
+| $0\le\beta\le1/2$ | $(0,-1)$, $(0,0)$, $(1,0)$ | $\beta$, $1-2\beta$, $\beta$ |
+| $1/2\le\beta<1$ | $(0,-1)$, $(1,-1)$, $(1,0)$ | $1-\beta$, $2\beta-1$, $1-\beta$ |
+
+Fold both shifted cells and add the weights of coinciding output pairs. Conditional on a folded source label $u$, the two original cells $u$ and $n-1-u$ have equal mass. Averaging their two rows of pair laws gives the coordinate law at that source label. The six coordinate laws multiply because the Haar phases are independent and the source word specifies one folded label in each coordinate.
+
+For the height offset $s$, use $q_p=\lambda_p s$ in coordinate $p$. A conditional pair probability is polynomial of degree at most six on each open interval cut out by $2n\lambda_p s\in\mathbb Z$. The individual row weights are positive or identically zero throughout such an interval. The support, all the conditional graphs and their union are therefore constant there, as are the two minimum reference alphabet sizes. At a boundary the displayed weights give the graph by retaining pairs of positive mass.
 
 ### Testing Stability with Symmetric Readings {#ou-poisson-word-symmetric-stability}
 
