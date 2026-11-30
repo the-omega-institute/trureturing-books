@@ -274,6 +274,27 @@ Indeed, for fixed $u$ the decoder assigns to each shifted word the subset of lab
 
 Replace each empty or full subset independently by a uniformly chosen singleton. This leaves the expected success of an edge from such a vertex to an existing singleton unchanged. It raises the expected success on edges between two replaced vertices. Thus there is an optimal assignment using only singletons. Its two parts give a cut, and every crossing edge raises success by half its mass. A deterministic Bayes decoder exists even when the reference is randomized, so the same argument gives the bound in that case.
 
+`ARGUED` Under independent Haar phases, fix $U=u$ and consider the cut that isolates the center word $z$. Suppose the shifted pair in coordinate $i$ has mass $L_i>0$ at $(z_i,z_i)$ and mass $e_{i,a}$ at each of $(z_i,a)$ and $(a,z_i)$ for $a\ne z_i$, with $e_i=\sum_a e_{i,a}$ and $L_i=1-2e_i$. Keep words of positive mass and write $I=\{i:e_i>0\}$. A word $v$ departs from the center on $S=\{i:v_i\ne z_i\}$, with the empty set corresponding to $z$. For $v\ne z$, let $w_v$ be its edge weight to the center and $d_v$ its total edge weight to other noncentral words. Adjacent words depart on disjoint sets. Outside $S$ the other endpoint can either stay at the center or depart. Multiplying these coordinate weights gives
+$$
+\frac{d_v}{w_v}=\prod_{j\in I\setminus S}r_j-1,\qquad r_j=1+\frac{e_j}{L_j}.
+$$
+Moving a family $F$ of noncentral words to the center side changes the cut weight by $\sum_{v\in F}(d_v-w_v)-2w(E(F))$, where $w(E(F))$ counts each internal edge once. Since $r_j>1$ for $j\in I$, a single-coordinate departure maximizes the product. Moving one such word at a time shows that the center cut is optimal exactly when
+$$
+\max_{i\in I}\prod_{j\in I\setminus\{i\}}r_j\le 2 .
+$$
+The condition is vacuous for $I=\varnothing$. Up to exchanging sides and assigning zero-mass vertices, strict inequality gives a unique optimum. At equality, every word departing in two or more coordinates has $d_v<w_v$. All tied cuts arise by choosing one coordinate $i$ minimizing $r_i$ and moving any subset of the words departing only at $i$. Such words share no edge within a coordinate, while two from different coordinates share an edge of positive weight.
+
+Put $M=\prod_i(1-e_i)$ and $B=\prod_i L_i$. Given $u$, each shifted word equals the center with probability $M$, and both do so with probability $B$. When the center cut is optimal, its crossing mass is $2(M-B)$ and its success probability is $1/2+M-B$. The shifted words agree only at the center, so the excess error over the full calibrated reading is $(1-2M+B)/2$, half the probability that both shifted words leave the center. [Accuracy of the full calibrated reading](#ou-poisson-word-height-sign-calibration)
+
+At depth one with $0<\lambda_{13}s<1/4$, the crossing intervals at the ends of the source semicircle give $e_p=2\lambda_p s$. The unique minimum of $r_p$ is at the prime $p=2$, and the product of the other five factors increases strictly from one. The first tie for the center cut occurs at $s_*$, the unique root in this interval,
+$$
+\prod_{p\ne2}\frac{1-2\lambda_p s_*}{1-4\lambda_p s_*}=2,\qquad
+0.18429729672274<s_*<0.18429729672275 .
+$$
+At the two rational endpoints the product minus two lies in $10^{-15}(-12,-11)$ and $10^{-15}(80,81)$, respectively. At the root the only other cut moves the word differing solely at prime $2$ to the center side. Just above the root this move improves the cut. As $s\downarrow0$, expanding $M,B$ gives excess error $4s^2\sum_{p<q}\lambda_p\lambda_q+O(s^3)$.
+
+At any depth $d\ge1$, let $n=2^{d+1}$ and suppose every $n\lambda_p s<1/2$. Given a source bin, each neighboring folded bin occurs in one orientation in each of the two reflected source cells, giving conditional mass $n\lambda_p s/2$ per orientation. An outer bin has one neighbor and an interior bin has two. With $c_p$ neighbors the same criterion uses $e_p=c_p n\lambda_p s/2$ and $L_p=1-c_p n\lambda_p s$. At depth $d\ge2$, interior bins maximize every factor and reproduce the depth-one products with $s$ replaced by $ns/2$. The earliest tie over source words is therefore at $2s_*/n$, inside the half-cell range since $s_*<1/(8\lambda_{13})$. For an all-interior word only the product omitting prime $2$ reaches two there. An outer bin at any other prime strictly decreases that product, so precisely the words with all five non-$2$ bins interior attain this threshold. [Conditional weights for half-cell offsets](#ou-poisson-word-height-reference-half-cell-graphs)
+
 Under the independent Haar phase law at depth one, take a reduced displacement $q_*=1/4+\delta$ in one coordinate with $0<q_*<1/2$. Its disagreement probability is $\rho_*=1-4|\delta|$. Suppose the other five displacements are generic. Write $L_i$ for their conditional equal-pair probabilities, $e_i=(1-L_i)/2$ for either ordered unequal-pair probability, and put $L=\prod_i L_i$, $B=\prod_i\min(L_i,e_i)$. Cutting by the distinguished bit crosses edges of total weight $\rho_*$ at every source word. These crossing edges form a connected graph because each word joins the word in the opposite layer whose remaining five labels are all center bits. Each such edge has weight at least $\rho_*B$. A different partition, even after exchange of its two parts, loses at least that much crossing weight. It gains at most $(1-\rho_*)(1-L)$ from edges in the same layer. Therefore, when
 $$
 (1-\rho_*)(1-L)<\rho_* B,
