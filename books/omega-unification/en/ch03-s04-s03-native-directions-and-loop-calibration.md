@@ -556,6 +556,18 @@ $$
 
 On the first input the vector-valued form is $(i\cos(2v)+k\sin(2v))\,du+j\,dv$. On the second it is $i\,du+(j\cos(2u)-k\sin(2u))\,dv$. Summing along the four sides gives the formulas. For $a\ne b$, strict decrease of $\sin x/x$ on this interval makes the two readings distinct for every observer with $n_k\ne0$. At $a=b$ the vector integrals coincide. For any $a,b$, a fiber direction in the $i,j$ plane gives zero integral. These comparisons use lifted real integrals. A circle-valued phase identifies readings separated by a whole number of turns.
 
+`ARGUED` Can a macroscopic clock retain transport from a shrinking rectangle? Repeat the four-edge circuit $N$ times. Each lap returns to the same input and requires no reset between laps. The logarithmic duration per lap is $-2K\log(\cos a\cos b)$. Fix total time $T>0$ and aspect ratio $r=a/b>0$. For each $N$ there is a unique $b$ giving precisely that total time, since the per-lap reading increases strictly from zero to infinity with $b$. Then
+
+$$
+N V_\pm\longrightarrow\frac{T}{K}\frac{2r}{1+r^2}\,k,\qquad
+0<2a\sin b,\ 2b\sin a\leq 2ab\leq a^2+b^2
+\leq -2\log(\cos a\cos b).
+$$
+
+The bound holds for both multiplication orders and follows from $\sin x\leq x$ and $-2\log\cos x\geq x^2$. The limit follows by the quadratic expansions as $a,b$ tend to zero. Among fixed positive finite aspect ratios, the limiting magnitude reaches $T/K$ only at $r=1$. Reversing the circuit changes the sign, and aspect ratios approaching zero give zero as a limit. Thus the full set of limiting vector integrals in this family is the segment from $-(T/K)k$ to $(T/K)k$. A fixed fiber direction reads its projection onto that direction.
+
+At common constant speed $v_0$, a lap takes $2(a+b)/v_0$. If the total duration of $N$ laps is fixed and both sides shrink, the cumulative integral has norm at most $2Nab\leq v_0T\min(a,b)$, so the reading tends to zero in every fiber direction. Both clocks time individual arcs. They respond at different orders to short arc length.
+
 ### When does linearization amplify an error? {#ou-native-word-error-transport}
 
 `ARGUED` On two inputs to the same native word, multiplication by the left and right unit rotors preserves the real inner product exactly. Both spherical distance and projective distance after sign identification are therefore preserved. If a new error enters each diagonal instruction in the preceding experiment, the outcome depends on correlations. Let $G_j$ be the intended spatial rotation and execute $\exp(\epsilon[Z_j]_\times)G_j$, where $[z]_\times v=z\times v$. Write $P=G_m\cdots G_1$ for the intended product and $\widehat P$ for the realized product. For fixed word length and bounded perturbations, transport each error direction to the terminal frame by the rest of the program to obtain
