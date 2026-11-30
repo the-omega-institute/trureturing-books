@@ -95,6 +95,25 @@ $$
 
 在精确锁定 $\operatorname{Re}\mathbb E[J^3b^2]=d_2$ 时，非零谱的相位只能落在三个三次单位根上。四对读数于是约束每根的质量。例如，取 $(d_1,d_2,d_3,d_4)=(1/4,1/8,5/64,7/128)$ 及 $c_n=3d_n/8$。此时 $J=1$ 的质量至少为 $7/18$，已超过三根等重所允许的 $1/3$。即使调节零谱相位使第四谐波消失，转过三分之一圈仍会产生至少 $1/3$ 的总变差距离。[原子构造、取等情形及第八和第十二谐波的可行圆盘](appendix-a-core-replay-certificates.md#sec-ou-appa-baryon-moment-certificate)
 
+另作一种共用抽样标定（MODEL）。令 $b=r^4$ 的边缘为四元数哈尔保真度律 $\beta$，取 $J=e^{is\Gamma}$。采用[经典 RH](https://github.com/the-omega-institute/trureturing/blob/d70dc5b9fd7d224ebfee30caccf650aeb847790e/D5/S3/Zeros/GRH.lean)，按重数和权重 $h_T(t)=w((t-T)/H)+w((t+T)/H)$ 抽取带符号零点纵标，其中 $w$ 非零、非负、偶且为 Schwartz 函数，傅里叶变换 $\widehat w(u)=\int w(y)e^{-iuy}dy$ 有紧支撑。取 $H=\sqrt T$、$L=\log(T/(2\pi))$、$\ell=\log2$，假定矩形滞后可校到 $4s=\ell$。由 $\widehat h_T(u)=2H\cos(Tu)\widehat w(Hu)$，Guinand–Weil 显式公式给出
+
+$$
+D_T=\sum_\gamma h_T(\gamma)=\frac{H\widehat w(0)}{\pi}[L+O_w(T^{-1})],\qquad
+\frac{\sum_\gamma h_T(\gamma)\cos(k\ell\gamma)}{D_T}=-\frac{\ell}{2^{k/2}L}+O_w(T^{-1}L^{-2}),\quad k=1,2.
+$$
+
+分母的 Gamma 项由偶窗消去一阶变化，分子的两个移频频带恰好采集素数幂 $2^k$，振荡 Gamma 项由反复分部积分控制。极点项比任意负幂衰减得更快。因此 $X=\operatorname{Re}J^4$ 的均值为 $m=-\ell/(\sqrt2L)+O_w(T^{-1}L^{-2})$，方差为 $v=\mathbb E X^2-m^2=1/2+O_w(L^{-1})$。RH 为这里的正权抽样提供实纵标。[矩形素数扫描](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+在此模型中可以计算偏离独立抽样的最小幅度（ARGUED）。由《OMEGA 数学》[§11.2 的阶乘矩](https://github.com/the-omega-institute/trureturing-books/blob/02a156f42a55c38678fba42b0afa910f89271575/books/omega-math/zh/ch11-pi-free-haar-integration.md#L71)，$\mathbb E_\beta b^k=(2k)!/(4^kk!(k+1)!)$。令 $E_j(b)=U_{2j}(\sqrt b)$，其中 $U_j$ 是第二类切比雪夫多项式。写 $b=\cos^2\theta$，哈尔角密度在 $[0,\pi]$ 上为 $(2/\pi)\sin^2\theta$。代入 $E_j(b)=\sin((2j+1)\theta)/\sin\theta$，由正弦正交得到 $\mathbb E_\beta E_iE_j=\delta_{ij}$。由于 $E_j(0)=(-1)^j$，多项式 $K_N=\sum_{j=0}^N(-1)^jE_j$ 对次数不超过 $N$ 的多项式 $p$ 满足 $\mathbb E_\beta[K_Np]=p(0)$。将三角式求和得 $K_N(b)=U_N(1-2b)$，故 $S_N=K_N-1$ 的均值为零、平方范数为 $N$，且 $\|S_N\|_\infty\le N+2$。
+
+以 $P_0$ 为两边缘的乘积律，考虑保持两边缘且共轭对称的联合律 $fP_0$。若 $c_1,\ldots,c_N$ 均为零，则 $\langle f-1,(X-m)S_N\rangle_{P_0}=Nm$。柯西–施瓦茨不等式给出
+
+$$
+\|f-1\|_{2,P_0}\ge |m|\sqrt{N/v},\qquad f_*=1+\frac{m}{v}(X-m)S_N.
+$$
+
+两个中心化因子保证 $f_*$ 保持两边缘，再生式保证前 $N$ 矩消失。若 $|m|(1+|m|)(N+2)\le v$，该密度非负，因而固定 $N$ 时在充分大的 $T$ 上唯一达到下界。此时 $c_n(f_*)=m\mathbb E_\beta[b^nK_N]$。利用 $E_{N+1}$ 的首项系数 $4^{N+1}$，从 $b^{N+1}$ 减去 $4^{-(N+1)}E_{N+1}$ 将次数降至 $N$，遂得 $c_{N+1}(f_*)=(-1)^Nm/4^{N+1}$。四矩取等时，同一三站用带荷因子 $x^2J^4$ 乘两个中性站各自提取的 $x^4$，以未除配分函数的插入分子计算，便可读出 $c_5=m/1024$。第五矩据此检验最小偏差制备，固定的模长边缘则保留全部无源中性读数。有限半径壳作用仍须给出这一校准联合律及其到 $c_6$ 的低动量匹配。
+
 将此检验用于物理模型，仍须从原配分函数导出同一电流的中性和带荷读数，并将归一化交换振幅与独立接触项共同匹配到维六威尔逊系数 $c_6$。
 
 要检验共用相位分布的完整三重旋转对称性，可将带荷站点的 $\eta$ 固定为零，给另外 $n$ 个中性站点施加同一个已标定的源 $h e^{i\phi}$，其中 $h>0$。各站的格拉斯曼变量独立，取向共享。带荷站点向分子贡献 $rP'(r^2)e^{-i\theta}$。每个中性站的配分权为 $a+2b\cos(3\theta-\phi)$，其中 $b=120hr^3(4+3r^2)>0$。计入中性配分归一化后，$n=0,\ldots,N$ 的读数可张成关于该余弦的不超过 $N$ 次的全部多项式。切比雪夫多项式 $2T_k$ 给出 $e^{-ik\phi}m_{3k-1}+e^{ik\phi}m_{-3k-1}$。因此两个源角相差 $\Delta$ 时，在第 $k$ 阶得到两个线性方程，行列式的绝对值为 $2|\sin(k\Delta)|$。

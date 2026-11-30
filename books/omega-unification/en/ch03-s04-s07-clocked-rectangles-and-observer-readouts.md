@@ -106,6 +106,21 @@ $$
 
 In particular, $D=0$ exactly when the source is concentrated at one point.
 
+**The mass range of the common Poisson source.** `ARGUED` Put $x=e^{\eta(s-s_2)}\in[1,R]$ with $R=e^{\eta d}$, move the source measure to the $x$ coordinate, and set $d\nu=x^{-2}d\mu$. The four readings give moments $m_j=\int x^j\,d\nu=M((j-2)\eta)$ for $j=0,1,3,4$. The missing moment $m_2=z$ is the total source mass. The feasible masses form a closed interval consisting of the values of $z$ for which both matrices are positive semidefinite.
+
+$$
+\begin{pmatrix}m_0&m_1&z\\m_1&z&m_3\\z&m_3&m_4\end{pmatrix},
+\qquad
+\begin{pmatrix}
+(R+1)m_1-Rm_0-z & (R+1)z-Rm_1-m_3\\
+(R+1)z-Rm_1-m_3 & (R+1)m_3-Rz-m_4
+\end{pmatrix}.
+$$
+
+The first matrix tests squares of quadratics. The second tests squares of linear polynomials multiplied by $(x-1)(R-x)$. These tests suffice because every nonnegative polynomial of degree at most four on the interval has such a sum-of-squares representation. The unique source at the lower endpoint uses at most two support points. The unique source at the upper endpoint is supported on the cell endpoints and at most one interior point. The endpoints can differ even with exact readouts. If the source is known to have at most two support points, the four moments identify it uniquely. [Proof of the mass range, extremizers, and a five-point witness](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7284519604)
+
+The readings also test whether the actual source uses only cell endpoints. The quantity $-M(2\eta)+R M(\eta)+M(-\eta)-R M(-2\eta)$ is the integral of the nonnegative polynomial $(x-1)(R-x)(x^2+x+1)$ against $\nu$. It vanishes exactly for endpoint sources, whose weights follow from two independent moment equations.
+
 `MODEL` For the normalized full Poisson spectra under classical RH, the explicit formula above supplies the same prime-power masses $\Lambda(n)/\sqrt n$ at both bandwidths. Take $s_2=\log127$, $s_3=\log128$, $d=\log(128/127)$ and $\eta d=\log2$. After exponentiation, the scan endpoints lie in $(125,126)$ and $(130,131)$, respectively. Of the intervening integers, only $127$ and $128=2^7$ are prime powers. Their masses $a=\log127/\sqrt{127}$ and $b=\log2/\sqrt{128}$ lie at the central endpoints. Only the two cross terms contribute to $D$, giving $2ab\,h(\log2)=7ab/4$. The first three terms of $\log2=2\sum_{n\ge0}3^{-2n-1}/(2n+1)$ and a geometric tail bound give $0.693<\log2<0.694$. With $1/128<d<1/127$ and $\log127=7\log2-d$, this gives $0.0458<D<0.0465$ and $a+b<1/2$.
 
 For effective gains $3/2$ and $7/5$, allow absolute errors of at most $10^{-12}$ in each raw reading. Each contrast error is at most $E=(25/4)10^{-12}$ because $c_k\le17/4$. On this scan $B'>\sinh(s/2)>5$. The outer hats are shifted by $3d$ and each has area at least $d^2$, so $J>15d^3$. The fitted gain therefore changes by at most $2E/J<2\cdot10^{-6}$ and stays above one. Each inner numerator is an interior contrast minus a convex combination of the outer contrasts, so its error is at most $2E$. Since $k/\sinh(kd)<128$, $e^{\pm kd}\le4$, $M(k)<2$ and $M(-k)<1/2$, each recovered moment changes by less than $2E\cdot128\cdot5+4\cdot10^{-6}<5\cdot10^{-6}$. Expanding both products gives $|\widehat D-D|<3\cdot10^{-5}$, so $0.0457<\widehat D<0.0466$. A physical implementation still has to prepare both spectra, reach the six lags, and verify the common source, empty outer hats, affine response and error budget.
