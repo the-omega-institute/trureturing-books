@@ -297,7 +297,14 @@ $$
 (1-q^2)\|F_0\|_2^2\le\frac{A^2+(A+B)^2}{4}.
 $$
 
-Under classical RH, if the depth-two bit law has total variation distance less than $1/4$ from fair, each specified word occurs at some zero ordinate through height $T$. Choosing ordinates for the specified words supplies both comparisons at a common frame. The norms in the quantitative bounds use Haar measure over initial frames.
+The available words can also determine which comparisons to make. Relative to $gg$, the four transports are $I,d,e,ed$. Orienting the six unordered word pairs gives the relative rotations
+$$
+d,\ e,\ ed,\ d^{-1}e,\ d^{-1}ed,\ d.
+$$
+
+The freeness certificates apply both to the rational loops and to the rounded loops constructed below. Since $h=gd$, the elements $g,d$ form a free basis. Expanding $e^j$ as $g^{-1}d^jg$ shows that alternating nonzero powers of $d,e$ remain reduced, so $d,e$ freely generate. Commuting nonidentity elements in a free group lie in a common cyclic subgroup, so their abelianized exponent vectors must be parallel. The only pair to check separately is $e,d^{-1}ed$, whose commutator is a nonempty reduced word. Thus the sole exceptional design is $\{gg\leftrightarrow gh,\ hg\leftrightarrow hh\}$, which uses $d$ twice and retains all the one-choice spherical-quotient readouts. Each of the other fourteen designs gives two infinite-order rotations with distinct axis lines, and forces a continuous readout to be constant. Both types of transport have algebraic matrix entries, a property preserved by taking words. Each successful design therefore has its own symmetric-average spectral gap. The minimum of the fourteen gaps gives a uniform estimate across the successful designs.
+
+Under classical RH, the first bits of the six-prime gates give the depth-two word law. Total variation distance less than $1/4$ from the fair law ensures that all four words occur, so comparisons can be specified in advance. For any fixed successful design, omit one word it uses and distribute the mass uniformly among the other three. The distance is then $1/4$ and the specified design cannot be executed. If the comparisons can be chosen after seeing the support, distance less than $1/2$ suffices. Two absent words would have fair mass $1/2$, so at least three words occur. Choose two comparisons sharing a word from any three-word subset to avoid the sole exceptional design. The $1/2$ threshold is sharp given only total variation. The uniform law on any two words attains that distance and supplies just one pair to compare. Each chosen word is realized by an ordinate through height $T$, and the comparisons use the same initial frame $X$. The quantitative norms still use Haar measure over initial frames.
 
 ### Exact Comparison Constants for Linear Orientation Readouts {#ou-s3-native-linear-sharp-comparisons}
 
