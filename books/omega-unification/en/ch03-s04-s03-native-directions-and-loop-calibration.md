@@ -67,6 +67,94 @@ $$
 
 This lower bound applies to native words of arbitrary length when each word is recorded as a single endpoint leg.
 
+One can determine the optimal leading constant for the native clock. In fact $4N\mid uv$. If $P,R$ both have odd entries, $\|P\|^2=4N$ gives odd $N$ by reduction modulo $8$. Both $u,v$ would be odd, contrary to $2N\mid uv$. If both vectors have even entries, the bracket in the identity for $uv$ is divisible by $4$. In the mixed case take $P$ odd and $R=2D$. Now $N$ is odd, $u$ is odd and $v$ is even. Since $\|D\|^2=N$, the coordinate sum of $D$ is odd, hence $P\cdot R\equiv2\pmod4$. Adding $2(u+v)$ makes the bracket divisible by $4$ again. Thus the two positive clock deficits $u/(2N),v/(2N)$ have mean at least $1/\sqrt N$. Convexity of $-\log(1-x)$ gives the sharper bound
+
+$$
+T/K\geq-2\log(1-1/\sqrt N)\geq-2\log(1-1/(2H)).
+$$
+
+For equality at fixed norm, take $n\geq1$, $x=n+1$, $y=n$ and $B=(x^2,xy,xy,y^2)$. Its coordinates are primitive, its height is $H_n=x^2$ and its norm is $M=x^2+y^2$. Read each leg as one word. The native involutions $q\mapsto kq(-j)$ and $q\mapsto iq(-k)$ swap the two columns and the two rows, respectively, of the coordinates arranged in a square. Take their images of $B$ as the first and last vertices. All three vertices have height $H_n$. Each adjacent normalized overlap is $s=2xy/M=1-1/M$, and the endpoint overlap is $s^2$, so the corner is exactly right and $T/K=-2\log(1-1/M)$. This attains the norm bound for every $n$. As $H_n/M\to1/2$ and $H_{n+1}/H_n\to1$, the minimum over native word corners of height at most $H$ satisfies $\lim_{H\to\infty}H T_{\min}(H)/K=1$.
+
+### Timing and transport on an integer square {#ou-native-integer-square-observers}
+
+`ARGUED` The same integer preparation separates two operational tests. Parameterize the unit spinors by $q(u,v)=e^{iv}e^{ju}$, with $u=v=\theta=\arctan(y/x)$ initially, and put $a=\pi/2-2\theta$. A row or column swap changes the corresponding angle from $\theta$ to $\theta+a$. The four vertices form a square whose sides are short great-circle arcs. At each corner the two unit coordinate tangents are orthogonal. The two routes to the opposite vertex each take time $2a/v_0$ at constant speed $v_0>0$. Its direct arc has length $c=\arccos(\cos^2 a)$, and on the same integer family the excess arrival time of either route satisfies $\sqrt{H_n}(2a-c)/v_0\to(2-\sqrt2)/v_0$. Their two-leg logarithmic clocks also agree with the direct clock.
+
+The reference Hopf connection retains the order of the swaps. Its pullback is $\langle q^{-1}dq,i\rangle=\cos(2u)\,dv$. Follow the column swap and then the row swap, and return by reversing the other route. The resulting integral is $J=a[\cos(2\theta)-\cos(2\theta+2a)]=2a\sin a$, with relative horizontal phase $e^{-iJ}$. In particular $H_nJ\to2$. Repeating this square by its side words preserves an exact right junction even across the join. For a fixed target elapsed time $t>0$, repeat it $\lfloor t/[-4K\log(\cos a)]\rfloor$ times. The elapsed time tends to $t$ and the cumulative integral tends to $t/K$. The reverse circuit gives $-t/K$. This comparison uses the endpoint arc of each word and the stated connection. It gives integer preparations where both orders have identical arrival times and a transport observer can still distinguish them.
+
+`CERT` Which six-line instructions implement these sides? From $B$, addresses $(1,26)$ in execution order swap the columns, and $(30030,546)$ swap the rows. Both are shortest words because each elementary instruction has order $3$ and each swap has order $2$. Put $N=M^2$. In either implementation the two internal overlaps are $1-y^2/N$ and $1-x^2/N$ in that order. Their product exceeds the endpoint overlap $s$ by $x^2y^2/N^2$. Consequently the endpoint log time exceeds the sum of the two instruction times by $K\log(1+x^2y^2/(N^2s))$, asymptotic to $K/(16H_n^2)$. For a constant-speed instrument, the sum of the two internal arc lengths divided by the side length tends to $\sqrt2$. Even these shortest words can therefore produce a resolvable arrival delay when the internal instruction boundaries are retained.
+
+`CERT` The factorization also matters. For each swap there are $32$ shortest words implementing its action on every spinor. To enumerate them, form the ordered pairs of the $64$ elementary gates, multiplying the left factors and the right factors separately in execution order and identifying a simultaneous sign change. Exactly $8$ of the $32$ possible first instructions in these factorizations fix the limiting state $(1,1,1,1)/2$. Among their words the ratios of the summed instruction clock to the endpoint clock tend to $1,2,3$. Indeed write $\alpha=y^2$, $\beta=x^2$, $\gamma=3n^2+3n+1$. Multiplying the rotors gives the unordered pairs of overlap deficits times $N$ as $\{\alpha,\beta\},\{\alpha,\gamma\},\{\beta,\gamma\},\{\gamma,\gamma\}$, each occurring twice. For the other factorizations the first overlap tends to $0$ or $1/2$, so their internal arcs do not all shrink.
+
+`MODEL` The square gives an operational test for an arithmetic projection. Assume classical RH and use the centered, full [Poisson preparation of the paired zero ordinates](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp), with characteristic function $F$ and positive cusp coefficient $A_{\rm P}$. In each trial use one signed ordinate $\Gamma$ for both arms and count a click with conditional probability $(1-\cos(\Gamma z))/2$. Calibrate the two probes separately. A timing probe compares a broken route with the direct route using $z=\kappa_t(2a-c)/v_0$. A transport probe compares the two orders of the swaps using $z=\kappa_J J$. The positive gains convert the two respective readings to the phase argument. At height $H=H_n$ the arguments are asymptotic to $C_t/\sqrt H$ and $C_J/H$, where $C_t=(2-\sqrt2)\kappa_t/v_0$ and $C_J=2\kappa_J$. Substitution in $(1-\Re F(z))/2\sim(A_{\rm P}/4)|z|\log(1/|z|)$ yields the single-trial probabilities
+
+$$
+p_t\sim \frac{A_{\rm P}C_t\log H}{8\sqrt H},\qquad
+p_J\sim \frac{A_{\rm P}C_J\log H}{4H}.
+$$
+
+`ARGUED` Draw the ordinate afresh on each trial and generate its conditional click with fresh randomness, independently across trials. If the ratio of the trial count $m$ to $\sqrt H/\log H$ tends to infinity and its ratio to $H/\log H$ tends to zero, the probability of at least one click tends to one for the timing probe and to zero for the transport probe. This follows from the no-click probability $(1-p)^m$. For example $m=\lfloor H^{3/4}\rfloor$ lies in this window. With a fixed finite spectral band of second moment $\mu_2>0$, the two single-trial probabilities are instead asymptotic to $\mu_2 C_t^2/(4H)$ and $\mu_2 C_J^2/(4H^2)$ by Taylor expansion. The bandwidth, coupling and independent preparation of trials are experimental assumptions in this comparison.
+
+### Two preparations with the same square readouts {#ou-native-square-reflection}
+
+`ARGUED` Do rightness and all swap-word overlaps identify the preparation? Write $R,C$ for the row and column swaps. In their common orthonormal basis $e_{\epsilon\eta}=(1,\eta,\epsilon,\epsilon\eta)/2$, with signs $\epsilon,\eta=\pm1$, write $h_{\epsilon\eta}=q\cdot e_{\epsilon\eta}$. The squared coordinates form a probability table. The overlaps with $Rq,Cq,RCq$ are the means of $\epsilon,\eta,\epsilon\eta$ in that table. For positive acute legs the right relation therefore says the covariance is zero. Its exact factorization is
+
+$$
+q\cdot RCq-(q\cdot Rq)(q\cdot Cq)
+=4\big[(h_{++}h_{--})^2-(h_{+-}h_{-+})^2\big].
+$$
+
+Thus in the full sphere the algebraic locus is the union of two Clifford tori. One is the determinant-zero locus of the real matrix $(h_{\epsilon\eta})$ of unit Frobenius norm. It is parametrized by the outer product of two unit plane vectors, with simultaneous negation identified. Equivalently determinant zero is equality of the squared lengths of its projections to the positive and negative eigenspaces of the determinant quadratic form, each a two-plane. The other torus is its reflection under the sign flip of $h_{--}$. At an intersection both products in the formula vanish, forcing one row or one column of the table to vanish. Then at least one of the two programmed legs is projectively trivial. Nonzero acute right corners consequently belong to precisely one branch.
+
+The reflection commutes with both swaps. It preserves the entire Gram matrix of their four-vertex orbit and all arc lengths computed from it. For the normalized integer preparation $B/M$ the reflected spinor is rational as well. Here $h_{--}=(x-y)^2/(2M)=1/(2M)$. The signed AXIOM-Ω comparison $\kappa(q,r)=(1+q\cdot r)/2$ with reference $r=e_{--}$ separates the two preparations by exactly $1/(2M)$. This is the largest possible difference over unit reference spinors, since the chord between the two preparations has length $1/M$. Thus one calibrated reference can resolve a discrete ambiguity invisible to all endpoint readings internal to this square.
+
+Can a Hopf transport observer detect the reflected branch? Start on the first torus at $q(u,v)=e^{iv}e^{ju}$ with $0<u,v<\pi/4$. The row and column angles increase by $a=\pi/2-2u$ and $b=\pi/2-2v$, respectively. Traverse the rectangle by a column swap, then a row swap, and return along the reversed alternate route. For a fixed unit body axis $m$, the real connection integral is the $m$ component of $\oint q^{-1}dq$. On this rectangle the body and space integrals are
+
+$$
+\oint q^{-1}dq=2b\sin a\,i,\qquad
+\oint dq\,q^{-1}=-2a\sin b\,j.
+$$
+
+Indeed the body form is $j\,du+(i\cos(2u)+k\sin(2u))\,dv$ and the space form is $i\,dv+(j\cos(2v)+k\sin(2v))\,du$. The Euclidean reflection across the hyperplane orthogonal to $d=e_{--}$ acts by $q'=-d\bar q d$. Consequently $q'^{-1}dq'=-\bar d(dq\,q^{-1})d$. Since $\bar d j d=i$, the reflected body integral is $2a\sin b\,i$.
+
+The two reference $i$ phases agree exactly when $a=b$. Both integrals lie between $0$ and $\pi$, and $\sin z/z$ is strictly decreasing on this angular interval. On an equal-sided square every fixed body axis therefore gives the same closed-path phase on both preparations. Any closed walk made of its four sides has an integer net winding around the square after removing backtracks, so repeating or reordering these closed observations cannot resolve the branch. For unequal sides the $i$ phase distinguishes the reflections even though every internal endpoint overlap is the same. The signed external comparison with $d$ also works in the equal-sided case.
+
+For fixed acute side overlaps $X=q\cdot Rq$ and $Y=q\cdot Cq$, the ambiguity and its resolution scale can be counted exactly. On the right locus the four squared coordinates are
+
+$$
+h_{\epsilon\eta}^2=(1+\epsilon X)(1+\eta Y)/4.
+$$
+
+This follows by inverting the table of its four moments $1,X,Y,XY$. All entries are positive. The $16$ choices of coordinate signs give $8$ preparations up to overall sign. The swaps multiply the signs by the characters $\epsilon,\eta$. Together with overall sign they generate the $8$ sign patterns of positive product. Hence up to these symmetries there are exactly two classes, distinguished by the sign of $\prod h_{\epsilon\eta}$.
+
+To pass from one class to the other, at least one coordinate must change sign. Flipping a smallest coordinate attains the minimum chord distance between the two classes, including minimization over the spinor lifts. That distance is $2\min|h_{\epsilon\eta}|=\sqrt{(1-X)(1-Y)}=2\sin(a/2)\sin(b/2)$ for $X=\cos a$ and $Y=\cos b$. At short angles this is asymptotic to $ab/2$. Thus the precision needed for direct state observation to separate the classes depends on the product of the two leg angles. Expectation values formed only from the internal swap overlaps agree exactly on the two classes, at every precision.
+
+### A single gate to distinguish the reflected preparations {#ou-native-square-single-gate}
+
+`CERT` A single extra native instruction can resolve the two matched integer preparations without an independently prepared reference spinor. Compare the signed return readings $\kappa(q,gq)$ and $\kappa(q',gq')$, with $q=B/M$ and $q'$ its reflection. Among the $64$ elementary gates the absolute differences, multiplied by $2M^2$, take the following values.
+
+| Scaled difference | Number of gates |
+| --- | --- |
+| $0$ | $24$ |
+| $2n+1$ | $8$ |
+| $n(2n+1)$ | $16$ |
+| $(n+1)(2n+1)$ | $16$ |
+
+The rows count gate families. For $n=1$ the two middle values coincide. To verify the count, let $d=e_{--}$, so the two unnormalized vectors are $B$ and $B-d$. For each elementary $g$ the signed numerator is $B\cdot gd+d\cdot gB-d\cdot gd$, a polynomial of degree at most two in $n$. Multiplying the eight left and eight right trigram rotors and collecting these polynomials up to sign gives the table. Addresses $14$ and $910$ both realize the largest difference for every $n\geq1$. Hence an additional gate followed by a return comparison can distinguish the two branches at order $H_n^{-1}$ even on the equal-sided square whose side-loop phases agree.
+
+`CERT` The single-gate test extends to any acute right corner of the row and column swaps. Match preparations by flipping $h_{--}$ and put $w=h_{--}$ and $z=(h_{++},h_{+-},h_{-+})$. Let $U_g$ be the first three common eigenbasis coordinates of $(g+g^\mathsf{T})e_{--}$. Write $q$ as its component orthogonal to $e_{--}$ plus $we_{--}$. Expanding the difference of the two signed return readings gives $\Delta\kappa_g=w\,U_g\cdot z$. Multiplying the left and right trigrams for each six-line address gives $16$ zero vectors among the $64$ gates. The remaining vectors are all distinct permutations and sign choices of $(\pm1,\pm1,0)$, with $4$ gates for each vector. Uniform sampling over the elementary gates therefore gives mean squared difference $w^2\|z\|^2/2$. If $z_{(1)},z_{(2)}$ are the two largest absolute coordinates, the best absolute difference is $|w|(z_{(1)}+z_{(2)})$.
+
+With the indicated eigenbasis calibrated and both side overlaps positive, address $14$ gives a nonzero difference for every such matched pair. Its vector is $(1,1,0)$ and moment inversion gives $|h_{++}|>|h_{+-}|$. To attain the optimum with unknown coordinate signs, measure addresses $14,6$ for the sum and difference of the first two coordinates whenever $|h_{+-}|\geq|h_{-+}|$, and keep the larger absolute difference. In the other ordering use addresses $2,42$ for the sum and difference of the first and third coordinates. The magnitudes used to select the pair are already fixed by the endpoint overlaps.
+
+`ARGUED` How strongly does an error in the right relation affect a reconstructed preparation? Keep the positive side overlaps $X=\cos a,Y=\cos b$ fixed and put $\delta=q\cdot RCq-XY$. The measured coordinate probabilities satisfy $p_{\epsilon\eta}=p^0_{\epsilon\eta}+\epsilon\eta\delta/4$, where $p^0_{\epsilon\eta}=(1+\epsilon X)(1+\eta Y)/4$ is the exact right table. The nearest right preparation with these same side overlaps takes coordinate magnitudes $\sqrt{p^0_{\epsilon\eta}}$ and matches the measured signs wherever a coordinate is nonzero. Its chord distance $D$ from $q$ obeys
+
+$$
+D^2=\sum_{\epsilon,\eta}(\sqrt{p_{\epsilon\eta}}-\sqrt{p^0_{\epsilon\eta}})^2,
+\qquad
+D\leq \min\!\left(\sqrt{|\delta|},\frac{|\delta|}{\sin a\sin b}\right).
+$$
+
+Indeed each squared difference is bounded by $|p-p^0|$ and also by $(p-p^0)^2/p^0$. The reciprocals of the four right probabilities sum to $16/[(1-X^2)(1-Y^2)]$. At fixed acute $a,b$ the exact linear sensitivity is $D/|\delta|\to1/(2\sin a\sin b)$ as $\delta\to0$. This factor grows when the legs shrink. The uniform square-root exponent is sharp if the side lengths can vary. Set $X=Y=1-2t$ with $0<t<1/2$ and choose $\delta=-4t^2$. The measured table stays nonnegative for all sufficiently small $t$, while its $--$ entry falls from $t^2$ to zero. Consequently $D\geq t=\sqrt{|\delta|}/2$. The two error laws describe the same inverse problem under different control of the leg lengths.
+
 ## 3.4.1.1.3.2 Closed gate words at fixed elapsed time {#calibration-ou-native-clock-loops}
 
 `ARGUED` Reading the intermediate instructions can change a Hopf phase even when a whole word acts as the identity. Use gate $30$, with left rotor $L=(1+i+j+k)/2$ and right rotor $\bar L$, so it sends $q$ to $LqL$. Three repetitions restore every input since $L^3=-1$. At input $q=1$ put $u=(i+j+k)/\sqrt3$. The gate visits $1,L^2,L^4,1$ in order, advancing each time through the short arc of angle $2\pi/3$ on the oriented great circle $e^{tu}$. Along that circle the reference Hopf connection reads $\langle u,i\rangle\,dt=dt/\sqrt3$. One full word has
@@ -168,3 +256,30 @@ Uniform frames therefore identify $\Re F$ by differentiating $zG_0(z)$. They can
 Near zero, [the full-spectrum cusp for the Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) gives $1-G_0(z)=(A/4)z[\log(1/z)+B+1/2]+O(z^2\log^2(1/z))$. The paired-ordinate derivative $\mu$ gives $\Im G_\eta(z)=\eta\mu z/3+o(z)$. These conclusions compare the same geometric angle and the same signed spectral law. The observation requires calibrated frame labels and a real lift of the geometric phase. A source of sign information is the controlled orientation bias.
 
 Continue with [the spherical clock law](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-positive-right-clock).
+
+## Spinor Readout with Labeled Gates {#ou-labeled-gate-spinor-readout}
+
+A labeled gate can turn the Clifford-torus split of §38.18 of *Quantum Geometry* into a probe of the hidden spinor. For a unit quaternion $q$ let $R_q$ act on imaginary quaternions by conjugation. The signed imbalance between the two solid tori is $2\kappa_+(q)-1=i\cdot R_q i$. A setting $q\mapsto a q\bar b$ gives the reading $(R_a^{-1}i)\cdot R_q(R_b^{-1}i)$. For a single hexagram each of the two probe axes runs independently through $\pm j,\pm k$. All single-gate settings therefore give the four entries of the transverse submatrix of $R_q$, with known signs. These readings leave a real ambiguity. The trigrams $u_{+++}$ and $u_{+--}$ have the same transverse submatrix and are distinct even up to sign.
+
+If each setting may apply two labeled gates to a fresh copy of the same input, either probe axis can be any of $\pm i,\pm j,\pm k$. This follows by composing the inverse trigram axis permutations twice, with independent choices on the two sides. The signed readings can now recover all nine matrix entries and hence $q$ up to sign. For the preceding ambiguous pair, applying code $30030$ followed by $2310$ gives imbalances $+1$ and $-1$. Two gates per setting are sufficient and one per setting is insufficient for this detector. This experiment requires known gate labels, preparation of repeat copies, and measurement of the signed continuous imbalance.
+
+**Six fixed coordinate readings suffice and five leave a collision.** Each setting here applies two labeled gates to a fresh copy of the same spinor and reads one signed imbalance. After correcting the known sign, each setting reads an entry of $R_q$. Read the two columns indexed by $j,k$. Their cross product gives the column indexed by $i$ because $R_q$ preserves orientation. For a lower bound, any five settings omit at least four cells. Among four cells there must be two in different rows and columns. Indeed, a set with every pair sharing a row or column is contained in one row or one column. Complete the two omitted cells to a permutation matrix and choose signs on its three nonzero entries for determinant $+1$. Reversing the signs in those two omitted cells preserves the determinant and every recorded entry. These are two distinct rotations and therefore two distinguishable spinors when compared up to sign.
+
+**Five adaptive settings recover the spinor (hand derivation, `ARGUED`).** Read the entire first column $u$ and choose an index $\ell$ with largest absolute coordinate. Read the two entries of the second column $v$ with indices different from $\ell$. Orthogonality determines $v_\ell$ from $u_\ell v_\ell=-\sum_{s\ne\ell}u_s v_s$, and $|u_\ell|\ge1/\sqrt3$. Their cross product recovers the last column.
+
+The same rule gives a uniform linear error bound near zero noise. Choose $\ell$ from the observed first column, and suppose two candidate rotations fit all five readings within error $\eta$. For each first column, $|u_\ell|\ge1/\sqrt3-2\eta$. Subtracting the two orthogonality equations bounds the missing coordinate by
+$$
+|v_\ell-v'_\ell|\le\frac{2(\sqrt2+\sqrt3)\eta}{1/\sqrt3-2\eta}
+\qquad \left(0\le\eta<\frac1{2\sqrt3}\right).
+$$
+The numerator uses the Euclidean differences of the two measured entries of $v$ and all three entries of $u$. Together with the cross product, the estimate controls the projective spinor distance by a constant times $\eta$ as $\eta\to0$.
+
+Four adaptive settings cannot always recover the spinor. Restrict the input rotations to signed permutation matrices of determinant $+1$. Give zero to the first query. If the second query uses a different row and column from the first, a second zero leaves three permutation patterns, with four sign assignments apiece. Two further ternary answers cannot separate twelve candidates. If the second query shares a row or column with the first, a second zero leaves two patterns sharing the forced nonzero entry of that row or column. Any third query has an answer that leaves at least four candidates. A cell present in both patterns has either sign in four of the eight candidates. A cell missing from at least one pattern has four or more zero answers. A fourth ternary answer cannot separate four candidates. Repeating either query also leaves ambiguity.
+
+The fixed protocol measuring both complete columns has a uniform error bound in the projective spinor distance $\min(\|q-q'\|,\|q+q'\|)$. For two candidate spinors let $d=|\langle q,q'\rangle|$, and let $n$ be a unit rotation axis of $R_q^{\mathsf T}R_{q'}$. The sum of squared differences of the two recorded columns is $4(1-d^2)(1+(n\cdot i)^2)\ge4(1-d^2)$. It follows that if the six entries of the two candidates differ by at most $\varepsilon$ each, their projective distance is at most $\sqrt3\,\varepsilon$, using $2(1-d)\le 2(1-d^2)$. These statements use the signed readout on a calibrated pair of axes and two repetitions of the gate alphabet per setting.
+
+**Sharp noise bound for the six fixed readings (hand derivation, `ARGUED`).** The common observation consists of six scalars. Each can be perturbed independently by an absolute error of at most $\eta\ge0$. Two candidates can produce a common observation exactly when their clean readings differ by at most $\varepsilon=2\eta$ in each entry. The midpoint of each pair of readings gives such an observation. The sharp projective distance is
+$$
+\sqrt{2\left(1-\sqrt{\max(0,1-\tfrac32\varepsilon^2)}\right)}.
+$$
+The bound follows by combining the sum of the six squared entry differences with $4(1-d^2)$. To attain it, let $n=(j+k)/\sqrt2$, and choose a common rotation $U$ taking $i$ to $(i+j+k)/\sqrt3$. Take the two candidate rotations $U\operatorname{Rot}_n(\alpha)$ and $U\operatorname{Rot}_n(-\alpha)$, with $0\le\alpha\le\pi/2$. In the $j,k$ columns their difference is $2\sin\alpha$ times the images of $n\times j,n\times k$ under $U$. Every recorded entry differs in magnitude by $\sqrt{2/3}\sin\alpha$, and the spinor distance is $\sqrt{2(1-\cos\alpha)}$. The distance saturates at $\sqrt2$ for $\varepsilon\ge\sqrt{2/3}$. For small $\varepsilon$ the slope is $\sqrt{3/2}$. When each reading can err separately by at most $\eta$, a common record for two candidates exists exactly when their six clean readings differ by at most $2\eta$ in every coordinate.

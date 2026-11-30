@@ -228,9 +228,7 @@ $$
 For every natural number $A$ and real $0<z\le A$,
 
 $$
-R_{d,M}(z)=\frac1A\sum_{n=1}^{A}\lambda_{d,M}(n)
-\left(\frac A n-\frac A z\right)_+
--\frac{\log z}{\varphi(M)}-\kappa_{d,M},
+R_{d,M}(z)=\frac1A\sum_{n=1}^{A}\lambda_{d,M}(n)\left(\frac A n-\frac A z\right)_+-\frac{\log z}{\varphi(M)}-\kappa_{d,M},
 $$
 
 where $u_+=\max(u,0)$. Also, $\kappa_{d,1}=-1-\ell_d$.
@@ -243,8 +241,7 @@ For the first identity, expand the two finite sums in the definition. The positi
 The following substitution is a manual derivation (`ARGUED`). With $M=1$, for $x>0$ it gives
 
 $$
-R_{d,1}(x)=\sum_{1\le n\le x}\Lambda(n)(1-\chi_d(n))
-\left(\frac1n-\frac1x\right)-\log x+1+\ell_d.
+R_{d,1}(x)=\sum_{1\le n\le x}\Lambda(n)(1-\chi_d(n))\left(\frac1n-\frac1x\right)-\log x+1+\ell_d.
 $$
 
 The prime-power sum and quadratic weight thus survive removal of the congruence filter. For the odd prime $d$ used here, $\chi_d(n)=(n/d)$, and [unfolding the constant's definition](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/NumberTheory/QuadField.lean#L32) gives $\ell_d=\gamma_{\mathrm{EM}}-\operatorname{Re}(L'(1,\chi_d)/L(1,\chi_d))$, where $\gamma_{\mathrm{EM}}$ is Euler's constant. For the actual parameters $d\equiv7\pmod8$, in $K=\mathbb Q(\sqrt{-d})$ a split prime $p\ne d$ has weight $0$, while an inert prime has weight $2\log p$; the ramified prime $p=d$ has weight $\log d$. This is not the ordinary Chebyshev remainder.
@@ -252,8 +249,7 @@ The prime-power sum and quadratic weight thus survive removal of the congruence 
 The arithmetic volume bounds control the combination below. In Brox's fixed-modulus prime-number-theorem endgame, the error estimate for fixed $d,N_0$ must cover both twisted remainders. Write $a=D.a$, $h=\#D.\mathrm{thick}$, and $t=\#D.\mathrm{tops}$. The following identity for admissible data comes from external formalized source code (`EXT-LEAN`). [`Data.remainder_eq`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L84) · [Fixed-modulus prime-number-theorem endgame](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L91)
 
 $$
-\operatorname{rem}(D)=a\left[h\bigl(R_{d,N_0}(x)-R_{d,N_0}(x_1)\bigr)
-+tR_{d,1}(x_1)\right].
+\operatorname{rem}(D)=a\left[h\bigl(R_{d,N_0}(x)-R_{d,N_0}(x_1)\bigr)+tR_{d,1}(x_1)\right].
 $$
 
 In a separate example (`ARGUED`), let $E_a(X)$ sum the weights $(\log p)(1-p^{2m}/X)$ of even prime powers $p^{2m}\le X$ in class $a=1$ or $4$ modulo $5$. At $X=100$, keeping just prime squares leaves class $1$ empty. The fourth powers $16$ and $81$ add $\tfrac{21}{25}\log 2+\tfrac{19}{100}\log 3$ to class $1$, and the sixth power $64$ adds $\tfrac{9}{25}\log 2$ to class $4$. In $E_1-E_4$, the quadratic character $\chi_5(n)=(n/5)$ of the square root $n=p^m$ sets the sign. Thus $4,16,64$ contribute with signs $-,+,-$ and sum to $-\tfrac{12}{25}\log 2$. Every fourth power coprime to $5$ lands in class $1$, with the cutoff $p\le X^{1/4}$ on its base prime. [Derivation of the one-sided criterion and independent check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262446582)
@@ -263,6 +259,8 @@ In a separate example (`ARGUED`), let $E_a(X)$ sum the weights $(\log p)(1-p^{2m
 ## 3.2 Harmonic Pair-Moment Ratios, Reciprocal-Time Deficits, and Landau Vertical Bounds {#sec-ou-3-2}
 
 Multiply ordinate differences by $\log T/(2\pi)$ to set the mean zero spacing to $1$ asymptotically. Under classical RH (see [@thm-ou-ch03-imported-rh]), the distributional Fourier limit of Montgomery's weighted pair statistic on $|h|<1$ consists of a Dirac mass at zero and the density $|h|$. Consider a stationary scalar determinantal point process of intensity $1$ with kernel $k(r)=\int_E e^{2\pi i p r}\,dp$ for a fully occupied momentum set $E$ of length $1$. The two-point determinant gives the corresponding structure factor $S(h)=1-|E\cap(E+h)|$. Compare $[0,1]$ with $[0,7/8]\cup[1,9/8]$. For $1/4\le |h|\le 7/8$, the split set has within-interval overlap $7/8-|h|$ and cross-interval overlap $1/8$, so both models give $S(h)=|h|$. For $0<|h|<1/8$, each occupied interval loses $|h|$ of overlap, with the gap keeping each translated interval clear of the other. The two models give $|h|$ and $2|h|$, respectively. The slope near zero distinguishes them when testing against the local pair statistic. [H. L. Montgomery, *The Pair Correlation of Zeros of the Zeta Function* (1973), main theorem](https://doi.org/10.1090/pspum/024/9944) · [Overlap calculation for the two momentum sets](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262450733)
+
+**ARGUED.** A spectrum supported on three known heights poses a finite inverse problem. Take the first three positive zero ordinates $\gamma_1,\gamma_2,\gamma_3$ and write $Z(t)=\sum_{j=1}^3p_j e^{it\gamma_j}$ with $p_j>0$ and $\sum_jp_j=1$. Its powers $|Z(t)|^2$ at three chosen times recover the weights. Two readings can agree for distinct weights even when the second time is chosen deterministically from the first reading. [Inversion and precision](appendix-a.md#sec-ou-appa-three-coherent-powers)
 
 Under classical RH, suppose we separately prepare a probability law on zero ordinates, calibrate the lowest frequency to zero, and record the complete signed difference law $D$ of two independent draws, including coincident draws. Its Fourier transform is the squared modulus of the phase sum. In a synthetic worked example (`ARGUED`), give frequencies $0,1,3$ masses $4/8,3/8,1/8$. Multiplying the weights of each ordered pair gives the difference masses $(4,3,12,26,12,3,4)/64$ at lags $-3$ through $3$. Consider another calibrated preparation giving the same $D$, with at least half its mass at zero. Its differences from zero must occur in $D$, so its support lies in $\{0,1,2,3\}$. The alternating sum of the recorded masses is zero, giving $\widehat D(\pi)=0$. Thus the candidate has equal mass on even and odd frequencies. The mass floor at zero forces $p_0=1/2,p_2=0$. Now $D(\{3\})=p_0p_3=1/16$ determines $p_3=1/8,p_1=3/8$, and the damped reading $\sum_j p_j 2^{-j}=45/64$ is uniquely recovered. Connecting the complete pair observation with Montgomery's statistic requires a separate sampling and scaling argument. [Finite autocorrelation identity](lean:D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq) · [Half-mass recovery, error bound, and independent calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7269079495)
 

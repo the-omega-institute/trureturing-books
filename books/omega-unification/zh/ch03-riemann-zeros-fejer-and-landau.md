@@ -228,9 +228,7 @@ $$
 对任意自然数 $A$ 和实数 $0<z\le A$，有
 
 $$
-R_{d,M}(z)=\frac1A\sum_{n=1}^{A}\lambda_{d,M}(n)
-\left(\frac A n-\frac A z\right)_+
--\frac{\log z}{\varphi(M)}-\kappa_{d,M},
+R_{d,M}(z)=\frac1A\sum_{n=1}^{A}\lambda_{d,M}(n)\left(\frac A n-\frac A z\right)_+-\frac{\log z}{\varphi(M)}-\kappa_{d,M},
 $$
 
 其中 $u_+=\max(u,0)$。此外，$\kappa_{d,1}=-1-\ell_d$。
@@ -243,8 +241,7 @@ $$
 以下代入为手工推导（`ARGUED`）。取 $M=1$，对 $x>0$ 得
 
 $$
-R_{d,1}(x)=\sum_{1\le n\le x}\Lambda(n)(1-\chi_d(n))
-\left(\frac1n-\frac1x\right)-\log x+1+\ell_d.
+R_{d,1}(x)=\sum_{1\le n\le x}\Lambda(n)(1-\chi_d(n))\left(\frac1n-\frac1x\right)-\log x+1+\ell_d.
 $$
 
 因此即使同余筛选消失，素数幂求和与二次权重仍在。对这里使用的奇素数 $d$，$\chi_d(n)=(n/d)$，且[展开常数的定义](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/NumberTheory/QuadField.lean#L32)得到 $\ell_d=\gamma_{\mathrm{EM}}-\operatorname{Re}(L'(1,\chi_d)/L(1,\chi_d))$，其中 $\gamma_{\mathrm{EM}}$ 为 Euler 常数。对实际参数中的 $d\equiv7\pmod8$，在 $K=\mathbb Q(\sqrt{-d})$ 中分裂的素数 $p\ne d$ 权重为 $0$，惰性素数的权重为 $2\log p$；分歧素数 $p=d$ 的权重为 $\log d$。这并非普通的 Chebyshev 余项。
@@ -252,8 +249,7 @@ $$
 算术体积的上下界控制下式中的组合。采用 Brox 的固定模数素数定理终局时，对固定 $d,N_0$ 的误差控制须覆盖其中两个带扭曲的余项。记 $a=D.a$、$h=\#D.\mathrm{thick}$、$t=\#D.\mathrm{tops}$。对可容许数据，外部形式化源码（`EXT-LEAN`）给出下式。[`Data.remainder_eq`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L84) · [固定模数素数定理终局](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L91)
 
 $$
-\operatorname{rem}(D)=a\left[h\bigl(R_{d,N_0}(x)-R_{d,N_0}(x_1)\bigr)
-+tR_{d,1}(x_1)\right].
+\operatorname{rem}(D)=a\left[h\bigl(R_{d,N_0}(x)-R_{d,N_0}(x_1)\bigr)+tR_{d,1}(x_1)\right].
 $$
 
 用一个独立的模 $5$ 算例看素数幂怎样进入二次扭曲（`ARGUED`）。取 $X=100$，把偶次素数幂 $p^{2m}\le X$ 按模 $5$ 的余数 $a=1,4$ 分入加权和 $E_a(X)$，每项权重为 $(\log p)(1-p^{2m}/X)$。只计素数平方时，余数 $1$ 类为空。四次幂 $16,81$ 给余数 $1$ 类增加 $\tfrac{21}{25}\log 2+\tfrac{19}{100}\log 3$，六次幂 $64$ 给余数 $4$ 类增加 $\tfrac{9}{25}\log 2$。在差 $E_1-E_4$ 中，平方根 $n=p^m$ 的二次特征 $\chi_5(n)=(n/5)$ 决定符号。因此 $4,16,64$ 的贡献依次取负、正、负，合计 $-\tfrac{12}{25}\log 2$。任意与 $5$ 互素的四次幂都落在余数 $1$ 类，底素数的截断为 $p\le X^{1/4}$。[单侧判据的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262446582)
@@ -265,6 +261,8 @@ $$
 把纵坐标差乘以 $\log T/(2\pi)$，就把平均零点间距渐近地归一为 $1$。在经典 RH 下（见 [@thm-ou-ch03-imported-rh]），蒙哥马利加权配对统计的傅里叶分布极限在频带 $|h|<1$ 上由原点的狄拉克质量与密度 $|h|$ 组成。在强度为 $1$ 的平稳标量行列式点过程模型中，取长度为 $1$ 的完全占据动量集 $E$，令核为 $k(r)=\int_E e^{2\pi i p r}\,dp$。由二点行列式得到相应的结构因子 $S(h)=1-|E\cap(E+h)|$。比较 $[0,1]$ 与 $[0,7/8]\cup[1,9/8]$。当 $1/4\le |h|\le 7/8$ 时，双区间的段内重叠长 $7/8-|h|$，跨段重叠长 $1/8$，两种占据都给出 $S(h)=|h|$。当 $0<|h|<1/8$ 时，每段各失去 $|h|$ 的重叠，间隙隔开了两段，故单区间与双区间分别给出 $|h|$ 与 $2|h|$。用局部配对统计检验这两种模型时，靠近原点的斜率能分辨它们。[H. L. Montgomery，*The Pair Correlation of Zeros of the Zeta Function*（1973），主定理](https://doi.org/10.1090/pspum/024/9944) · [动量集的重叠计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262450733)
 
 在经典 RH 下，若另行制备一组带概率权的零点纵坐标并把最低频率校准为零，可设想读取两次独立抽样所得的完整有向频差分布 $D$（包括同点抽样），其傅里叶变换是相位和的模方。先作一个手工算例（`ARGUED`），在人工频率 $0,1,3$ 上取权重 $4/8,3/8,1/8$。逐对相乘可得从 $-3$ 到 $3$ 的差分布权重依次为 $(4,3,12,26,12,3,4)/64$。设另一制备给出同一份 $D$，最低频率也为零且该点质量至少为一半。它与零形成的频差必出现在 $D$ 中，因此其支撑只能落在 $\{0,1,2,3\}$。差分布在奇偶相位的交错求和为零，即 $\widehat D(\pi)=0$，故候选制备的奇、偶频率质量各占一半。零频率已占至少一半，便锁定 $p_0=1/2,p_2=0$。再由 $D(\{3\})=p_0p_3=1/16$ 得 $p_3=1/8,p_1=3/8$，相应的阻尼读数 $\sum_j p_j 2^{-j}=45/64$ 也被唯一确定。把这一完整配对观测与蒙哥马利的统计相联系仍需另行建立取样及尺度转换。[有限自相关恒等式](lean:D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq) · [半质量恢复、误差界与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7269079495)
+
+**ARGUED**　当谱只支撑在三个已知高度时，相位和给出一个有限反演问题。取前三个正零点纵坐标 $\gamma_1,\gamma_2,\gamma_3$，记 $Z(t)=\sum_{j=1}^3p_j e^{it\gamma_j}$，其中 $p_j>0$ 且 $\sum_jp_j=1$。在三个选定时刻，功率 $|Z(t)|^2$ 足以还原权重。即使根据第一次读数确定性地选取第二个时刻，两次读数仍可能对应不同权重。 [三次反演与精度](appendix-a.md#sec-ou-appa-three-coherent-powers)
 
 对按高度截断的全谱，接下来用全局权重考察相位抵消。若要量化零点相位和 $Z_T(t) = \sum_{0 < \gamma \le T} w_\gamma e^{i\gamma t}$ 在多大时间窗口内绝不会重新同步回峰（即 $1 - |Z_T(t)|$ 保持严格正下界），最自然的全局权选法是**临界线调和权**。对所有满足 $0 < \gamma \le T$ 的正零点纵坐标，按解析重数 $m_\gamma$ 赋权
 
