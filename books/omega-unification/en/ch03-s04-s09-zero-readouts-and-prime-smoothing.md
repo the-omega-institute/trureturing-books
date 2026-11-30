@@ -535,6 +535,18 @@ $$
 
 Consequently $2\mathbb E(1-\kappa_\Omega)/(uv)\to D$ as $u,v$ each tend to zero. With all four scalar prime-channel readings held fixed, this ordered transport measurement can still distinguish common-axis and varying-axis preparations.
 
+`ARGUED` For scalar clock law $A$, Hopf readings at one fixed duration can recover the probability of each axis. Take unit jump rate and suppose that, conditional on the axis and angle, the physical preparation applies a spinor and its inverse with equal probabilities. Use three orthogonal imaginary units as inputs. Their mean Hopf directions at the same duration $h>0$ give the three columns of a matrix $R_h$. Choose unit representatives $u_j$ for the four body diagonals and put $M=\sum_jp_j u_ju_j^{\mathsf T}$. The principal spinor angles $\pi/3$ and $2\pi/3$ both give a spatial rotation with cosine $-1/2$. Averaging the rotation matrices of a spinor and its inverse cancels the sine term. For axis $u_j$ the result is $-I/2+3u_ju_j^{\mathsf T}/2$. Composing independent jumps and summing over the Poisson count yields
+
+$$
+R_h=\exp[3h(M-I)/2],\qquad
+M=I+\frac{2}{3h}\log R_h,\qquad
+p_j=\frac{9u_j^{\mathsf T}Mu_j-1}{8}.
+$$
+
+Here $R_h$ is positive definite, so the real symmetric matrix logarithm is defined. The last formula uses the squared inner product $1/9$ between different body diagonals. Thus the mean directions in a calibrated frame identify the individual axes and give a cross-check on the swap experiment, $1-\sum_jp_j^2=9(1-\operatorname{tr}(M^2))/8$. Uniform axis probabilities give $R_h=e^{-h}I$. For a single axis the mean direction along it retains unit length.
+
+The two matrices $R_h,\widetilde R_h$ of any two admissible models have smallest eigenvalues at least $e^{-3h/2}$. In the resolvent integral for the difference of their logarithms, $R_h-\widetilde R_h$ occurs between two inverse matrices. Their operator norms contribute a factor bounded by $\int_0^\infty(e^{-3h/2}+s)^{-2}\,ds=e^{3h/2}$. Each axis probability therefore differs by at most $3e^{3h/2}\|R_h-\widetilde R_h\|_{\rm op}/(4h)$. The duration minimizing this error bound is $h=2/3$ in units of the reciprocal total jump rate.
+
 ### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
 
 At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
