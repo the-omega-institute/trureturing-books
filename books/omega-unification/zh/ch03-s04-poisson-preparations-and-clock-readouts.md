@@ -595,7 +595,29 @@ $$
 
 在高度带 $|u|\le H,\ H\le h\le2H$（$H\ge1$）内，弦距与输入距离之比介于 $1/(5H^2+1/4)$ 与 $1/(H^2+1/4)$ 之间。令两输入分别在带内趋近于 $(H,2H)$ 或 $(0,H)$，可逼近相应界。沿用[零点读数一节的固定窗宽 $R_Q$](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)，在 $Q\ge4096$ 下用独立制备的带符号零点谱。把它逐项施加于三项坐标后，反演增益仍为高度的平方量级。[冻结的霍普夫内积恒等式](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)
 
-对实际非平凡零点，经典 RH 给出 $u=0$。此时第三坐标恒为零，而 $V_1+iV_2=(z-1)/z$ 保留了高度。当 $h\ge1/2$ 时，[直角单元](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock) 的半角参数是 $V_2/(1+V_1)=1/(2h)$。其平方等于相对旋子相位 $\theta$ 的正切，带符号读数为 $(\cos 2\theta,\sin 2\theta)$。完整凯莱制备提供了极小弧端点与标量时钟比较所需的额外输入。[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+**高度带上的最佳双坐标读数。** `MODEL` 若完整制备可接收重标度后的代理输入 $1/2+(z-1/2)/\lambda$，就在上述高度带内固定一个已知的 $\lambda>0$。写 $\zeta=u+ih$，制备的射影对为 $[\zeta+\lambda/2:\zeta-\lambda/2]$。令 $S=u^2+h^2+\lambda^2/4$。由上面的坐标和弦距公式，霍普夫向量及其两点弦距满足
+
+$$
+\begin{aligned}
+n&=(1-\lambda^2/(2S))k+(\lambda h/S)j+(\lambda u/S)i,\\
+\|n-n'\|&=\frac{\lambda|\zeta-\zeta'|}{\sqrt{SS'}}.
+\end{aligned}
+$$
+
+`ARGUED` 在所有尺度和所有固定的两条正交单位读出轴中，割线增益的下确界的最大值为 $2/(5H)$，即最优逆映射的利普希茨常数为 $5H/2$。取 $\lambda=2\sqrt{5}H$，保留 $i,k$ 两项即可达到此界。可以把同一个 $H_i$ 向量分别与 $H_i(1)=i$ 及 $H_i(g^2)=k$ 作带符号内积，其中 $g=(1+i+j+k)/2$，而原生地址 $30$ 把参考旋子 $1$ 送到 $g^2$。
+
+设 $P$ 为到 $i,k$ 平面的正交投影，$D=n-n'$，$M=(n+n')/2$。由 $D\perp M$、$\|M\|\le1$，把 $j$ 分解成沿 $M$ 及垂直于 $M$ 的分量，得到 $\|PD\|\ge M_j\|D\|$。在所选尺度下，$h/S^2\ge 1/(50H^3)$。固定 $h$ 时最小值在 $|u|=H$，此时 $h/(6H^2+h^2)^2$ 在带内只可能有一个内部极大值，两个端点的值为 $1/(49H^3)$ 和 $1/(50H^3)$。因此 $M_j\ge\lambda(S+S')/(100H^3)$，再用 $S+S'\ge2\sqrt{SS'}$ 和弦距公式，得到 $\|PD\|\ge2|\zeta-\zeta'|/(5H)$。
+
+对任意读出平面，记其单位法向量为 $e$。弦距公式给出球面切向的局部放大率 $\lambda/S$。从单位切向量上去掉 $e$ 分量时，损失的平方长度最大为 $1-(e\cdot n)^2$，所以投影的最小放大率为 $|e\cdot n|$。因此，在 $(\pm H,2H)$ 处取带内极限，割线增益的下确界至多为两处局部最小增益中的较小者。写这两处的向量为 $n_\pm=n_0\pm s i$，其中 $s=\lambda H/(5H^2+\lambda^2/4)\le1/\sqrt{5}$、$n_0\perp i$。两处的较小值满足
+
+$$
+\frac{s}{H}\min_{\pm}|e\cdot n_\pm|
+\le\frac{s\sqrt{1-s^2}}{H}\le\frac{2}{5H}.
+$$
+
+第一个不等式来自 $\min(|a+b|,|a-b|)=\big||a|-|b|\big|$ 和 $\|n_0\|=\sqrt{1-s^2}\ge s$，第二个来自 $s\sqrt{1-s^2}$ 在该区间递增。取等要求 $s=1/\sqrt{5}$，即 $\lambda=2\sqrt{5}H$。此时 $n_0=2j/\sqrt{5}$，第一个不等式取等还要求 $e=\pm j$。若沿用上述独立制备的带符号零点谱与已标定的时延控制，把 $R_Q$ 逐项施加到这两个坐标，所得双读数在其像上的逆映射利普希茨常数至多为 $5H/(2c)$，其中 $c$ 是既有的割线斜率下界。
+
+对实际非平凡零点，经典 RH 给出 $u=0$。此时第三坐标恒为零，而 $V_1+iV_2=(z-1)/z$ 保留了高度。当 $h\ge1/2$ 时，[直角单元](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock) 用恢复出的高度代入原标定，半角参数为 $V_2/(1+V_1)=1/(2h)$，这里的 $V$ 取 $\lambda=1$。其平方等于相对旋子相位 $\theta$ 的正切，带符号读数为 $(\cos 2\theta,\sin 2\theta)$。完整凯莱制备提供了极小弧端点与标量时钟比较所需的额外输入。[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 在 $u=0$ 的有理高度代理上，写 $c_z=(z-1)/z$，取 $a=(1+i)/2$、$b=ac_z$。由于 $|c_z|=1$，这给出同一射影态的有理单位四元数 $q$。若 $q$ 的坐标为 $(q_0,q_1,q_2,q_3)$，将 $(1+q_0,q_1,q_2,q_3)$ 清分母后代入立体投影提升。由 $\sum_{\ell=1}^3q_\ell^2=1-q_0^2$ 和 $q_0=1/2$，提升所得整数分子除以正半径即为 $q$，所以它有精确的 `PythSpinor` 代表。相反，有理代理 $(u,h)=(1/2,1)$ 的未归一化复对平方范数为 $3$。若能用有理单位代表实现，则其公因子的逆在 $\mathbb Q(i)$ 中，平方模为 $3$。清除分母后得到 $p^2+r^2=3s^2$ 的本原整数解，但模 $3$ 迫使三数都被 $3$ 整除。[冻结的提升范数恒等式](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.lift_normSq)
 
