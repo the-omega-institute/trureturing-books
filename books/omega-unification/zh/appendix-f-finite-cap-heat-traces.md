@@ -154,9 +154,54 @@ $$
 
 在有质量上限的算例中，取 $u_0=3h$、$v=h$、$b=1/4$。在 $x=1/4,2/3$ 处取整数重数 $8192,2187$，或在 $x=2/5,1$ 处取 $8125,256$。两谱在 $h,3h,4h$ 的读数均为 $3506,776,464$，而在 $5h$ 分别取得锐端点 $296$ 和 $1696/5$。若仅用两项配平读数和同一上界，则允许的归一化区间为 $[3364/9409,193/388]$，加上较早读数后缩为 $[37/97,212/485]$。同时给出三项读数和质量上界时，若实测 $5h$ 处的热迹超出锐界，即可排除这类固定正权模型。
 
+**五探针校准算例（手工推导，`ARGUED`）。** 假设经典 RH（见 [@thm-ou-ch03-imported-rh]），取完整正零点热迹 $Z(s)=\sum_{\gamma>0}m_\gamma e^{-s\gamma^2}$，其中 $m_\gamma$ 是解析重数，$\psi=\Gamma\prime/\Gamma$ 是双伽马函数。在已知倍率 $r=2^j$ 下测量 $g r^p e^{-br+cj^2}Z(re^{-t})$。五个不同的 $j\in[0,5]$ 在测量前按误差预算选定。对同一组读数，$g>0$、$p,b\in\mathbb R$ 和 $|c|\le C$ 在各探针间共享，每个对数读数的确定性误差至多为 $\eta$。在固定且充分小的高温区间 $0<u\le U$ 上，以绝对误差衡量对 $u=\log 2/(t+\psi(1/2)-2\log(2\pi))$ 的估计。
+
+取固定的 $C>0$，让 $\eta$ 趋于零。消去 $1,j,2^j,j^2$ 的对比量从 $u^3j^3/3$ 读出首项。用这四项一致逼近 $j^3/3$ 时的五个交替接触点给出倍率的极限，约为 $(1,1.788,6.547,20.705,32)$。与最佳二进格点 $(1,2,8,16,32)$ 相比，最坏误差半径的主项约小 $4.97\%$。
+
+也可让校准上限随预算变化。记 $D/2$ 为校准上限足够大时的锐半径，$C_{\rm crit}(D)$ 为达到这个半径的最小上限。将 $C$ 设为 $C_{\rm crit}(D)-0.1D^3$，锐半径变为 $D/2-0.1D^2+O(D^3)$。这时五接触点方案失去最优性。可保留右端倍率 $32$，至少一个内部探针的位置需要调整。[推导与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266026497)
+
+## 三次热迹读数的最优误差与低谱 {#sec-ou-appf-late-heat-inverse}
+
+沿用[第 5.2 节](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02)的中央十九顶点弧、$r=400$、第 $35$ 个正零点双钟角各 $\pm1/512$ 的闭窗及尖阈两圈规范方程。固定相位和原弧或允许的 $h\le0.01$ 保边集总细分。记 $\mathcal E(v,w,u)$ 为三次热迹的最大绝对差在所有允许有限谱和微扰规范交点上的下确界。十八个规定低左态的归一平方质量为 $y_j$，其热迹为 $B(u)=\sum_{j=1}^{18}e^{-uy_j}$。以下是书面推导与严格区间复算，范围为 $v\in[1/2,2]$、$w\in[12,13.60]$、$u\ge37000$。 [区间证书及重放](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
+
+两项早时误差均不超过 $0.063$ 时，每个右态的截断曝光都至多为 $19/4$。证明把 $e^{-wy}-e^{-0.9(w-v)}e^{-vy}$ 按单态曝光估价。若有一份曝光超过 $19/4$，取出最大曝光的一份，并将它的贡献按 $1$ 上界。总曝光用 $47.80191$ 上界，当所有单份曝光至多 $9$ 时可收紧到 $46.624$。用剩余曝光估计其余右态，再与左侧低谱及全图计数比较，区间复算给出两项早时误差中至少一项超过 $0.063$。 [条件曝光预算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7252682102) · [两种估价复算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
+
+因此通过早时检验的右谱有统一质量底 $y_c=e^{-9.5}$，且 $S_R(v)<626$。在 $y<0.9$ 的部分，单位曝光的晚时热权在允许曝光窗上递增，故右迹上界为 $L(u)=(46.624/(19/4))e^{-uy_c}+626e^{-0.9(u-2)}$。第二项利用了 $y\ge0.9$ 部分从早时到晚时的衰减。低左态保证 $L(u)<0.47B(u)$，所以 $\mathcal E(v,w,u)\ge\min\{0.063,B(u)-L(u)\}>0$。另一方面，秩 $198$ 的早时见证精确配平 $v,w$，其余 $180$ 个左态的平方质量都大于 $1$，从而 $\mathcal E(v,w,u)\le B(u)+180e^{-u}$。当 $u\ge600000$ 时，区间界给出 $B(u)<0.063$ 且两侧余项合并为
+
+$$
+\lvert\mathcal E(v,w,u)-B(u)\rvert<9.816e^{-uy_c},
+\qquad \max_j y_j<0.000067<y_c .
+$$
+
+取固定步长 $h_0>0$ 和 $Nh_0\ge600000$。每个低左态为采样序列提供一个公比为 $e^{-h_0y_j}$ 的等比项。把这些项从误差序列中减去，余下幂级数由上界知在 $\lvert z\rvert<e^{h_0y_c}$ 内解析。于是采样序列的母函数在该圆盘内延拓为亚纯函数
+
+$$
+\sum_{n=N}^{\infty}\mathcal E(v,w,nh_0)z^n
+=\sum_{j=1}^{18}\frac{(ze^{-h_0y_j})^N}{1-ze^{-h_0y_j}}+A(z),
+$$
+
+其中 $A$ 解析。圆盘内每个极点 $z_y=e^{h_0y}$ 都是简单极点，留数为 $-m_y z_y$，给出平方质量 $y=(\log z_y)/h_0$ 和重数 $m_y$。这一步在共同收敛盘内使用有限 Prony 母函数的部分分式恒等式，误差的解析余项与极点恢复则由上式推得。 [冻结的有限 Prony 恒等式](https://github.com/the-omega-institute/trureturing/blob/4f1cd7be6e27dd56107965e3ead82857aed129a2/D5/S3/Analytic/GoldenTomography/FinitePronyGeneratingFunction.lean#L50) · [极点推导与常数核验](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
+
+固定两个早时采样时刻 $v,w$。取 $\mathcal E(v,w,T)$ 和 $\mathcal E(v,w,T+d)$ 的两个晚时读数，利用最低两个谱窗的不同衰减率约束两个钟角。原连续弧中这两个窗各含一个二重态。记其能量为 $E_j$，相应的归一平方质量为 $E_j/400^2$。十九顶点矩阵按三坐标循环分解后，这两个窗分别对应扇区 $1,2$ 的特征标方程。在整个双角盒上，沿两角对之间的线段对这两条方程求差，区间包围使平均雅可比的行列式大于 $0.02093$。把逆矩阵逐项乘上对应方程的能量导数上界，可得
+
+$$
+\begin{pmatrix}|\Delta a|\\|\Delta b|\end{pmatrix}
+\le
+\begin{pmatrix}51.526&56.637\\47.588&57.308\end{pmatrix}
+\begin{pmatrix}|\Delta E_1|\\|\Delta E_2|\end{pmatrix}.
+$$
+
+这两个能量因而唯一确定原弧的两角。保边集总细分在每窗仍恰有两个按重数计的方向，允许分裂。极小极大比较在网格上限 $H$ 下给出相对于原弧的单侧能量偏差 $-D_jH^2\le E_{j,h}-E_j\le U_jH^2$。这里 $D_j,U_j$ 是统一的正系数，因而比较两套未知网格时，每窗的几何误差预算为 $(D_j+U_j)H^2$。 [原弧矩阵与钟输入](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-quaternion-spectral-polynomial.py) · [扇区分解与全窗导数](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253351893) · [细分能量比较](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7250276136)
+
+设一窗的两平方质量为 $y_-,y_+$，宽至多 $b$。将其平均热权写成 $Z(u)=(e^{-uy_-}+e^{-uy_+})/2$，记有效质量 $m(u)=-\frac{\log Z(u)}{u}$。在此处的实函数上作二阶展开，$(\log Z)''$ 恰为热权方差，至多为 $b^2/4$。因为 $\log Z(0)=0$，积分给出 $0\le-m'(u)\le b^2/8$。于是，在 $T+d$ 用 $m(T)$ 代表这一对质量所产生的热迹误差至多为 $2e^{-(T+d)L}(T+d)db^2/8$，其中 $L$ 是该窗的质量下端。在 $T$ 处代表式精确。 [《OMEGA 数学》的二阶链式法则](https://github.com/the-omega-institute/trureturing-books/blob/d5d55f422772b691e93dcd19c2c60b91f40a8653/books/omega-math/zh/ch07-second-order-jet-calculus.md?plain=1#L64-L68)
+
+令 $x_j=e^{-dm_j(T)}$、$p=T/d$。将这两个最优误差读数各除以 $2$。最低两窗对这两个归一化读数的贡献分别用 $\sum_j x_j^p$ 和 $\sum_j x_j^{p+1}$ 表示，第二时刻另计窗内漂移。比较两套相容谱时，每个节点差在两式中的系数分别为 $p$ 乘 $x^{p-1}$ 的线段平均与 $p+1$ 乘 $x^p$ 的线段平均。约去 $p,p+1$ 后，第二个系数除以第一个是窗内的正权平均节点。两窗分离，因此可以消去另一窗，剩余系数由节点窗间距及本窗的节点下界控制。右端误差包括十四个更高低态、上式的 $9.816e^{-uy_c}$、第二时刻的窗内漂移和读数精度。由此得到两个有效质量的差，再加几何误差并用上面的矩阵换算角差。
+
+对 $H=0.01$，取 $T=10000000$、$d=600000$ 和逐读数绝对误差 $10^{-67}$，区间核验给出角对直径小于 $3.923\times10^{-6}$ 弧度。对原连续弧，取 $T=20000000$、$d=1700000$ 和逐读数绝对误差 $10^{-140}$，直径小于 $1.248\times10^{-18}$ 弧度。两项界均作用于相容拟合之间的距离。有限读数的精确识别与网格误差的最优常数需要另外判定。 [完整误差传播与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253441351)
+
 ## 分界下的热权 {#sec-ou-appf-thermal-weight-below-cut}
 
-也可以用三次热迹读数约束分界下的热权。假设经典 RH（见 [@thm-ou-ch03-imported-rh]），以正零点纵坐标 $\gamma$ 的解析重数作谱权，取能量 $E_0+a\gamma^2$（$a>0$）。基准逆温 $\beta$ 下归一化的热权给出无量纲能量 $Y=\beta a\gamma^2$。取该分布在高温极限的均值和二、三、四、六阶中心矩 $(1/2,1/2,1,15/4,755/8)$ 作校准。比较谱允许 $Y\ge0$ 和固定正实谱权，三次热迹均须有限。[第 3.2 节的零点计数与热权](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+三次热迹读数还可约束分界下的热权。假设经典 RH（见 [@thm-ou-ch03-imported-rh]），以正零点纵坐标 $\gamma$ 的解析重数作谱权，取能量 $E_0+a\gamma^2$（$a>0$）。基准逆温 $\beta$ 下归一化的热权给出无量纲能量 $Y=\beta a\gamma^2$。取该分布在高温极限的均值和二、三、四、六阶中心矩 $(1/2,1/2,1,15/4,755/8)$ 作校准。比较谱允许 $Y\ge0$ 和固定正实谱权，三次热迹均须有限。[第 3.2 节的零点计数与热权](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
 
 记三点热迹乘积为 $K=S(\beta-h)S(\beta+h)/S(\beta)^2$，相对偏移为 $s=h/\beta$。以下两个算例在原校准下使用同一个自由最小化谱。在 $X=Y-1/2$ 坐标下，三点 $X_i$ 是 $x^3-\lambda x^2+(2\lambda-15/2)x+\lambda/2-1=0$ 的根，其中 $\lambda=\sqrt{87/2}$。由零、一、二阶矩求热权 $w_i$，能级为 $Y_i=X_i+1/2$。
 

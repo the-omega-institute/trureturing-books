@@ -45,11 +45,7 @@ $$
 
 同一个预解式核也能算出投影舍去的双时刻重叠的平均值。
 
-取示意高度 $1,2,3$、尺度 $A=1$，令 $H=\operatorname{diag}(1,2,3)$、$U(t)=e^{itH}$。比较两个单位源 $u=e_2$ 和 $u=(e_1+\sqrt{3}\,e_3)/2$。将两个时刻的态都投影回源直线，完整重叠与投影后重叠之差为
-
-$$
-u^*U(s)^*(I-P)U(t)u,\qquad P=uu^*.
-$$
+取示意高度 $1,2,3$、尺度 $A=1$，令 $H=\operatorname{diag}(1,2,3)$、$U(t)=e^{itH}$。比较两个单位源 $u=e_2$ 和 $u=(e_1+\sqrt{3}\,e_3)/2$。把两个时刻的态都投影回源直线 $P=uu^*$，记 $Q=I-P$。完整重叠与投影后重叠之差是 $D(s,t)=u^*U(s)^*QU(t)u$。
 
 令 $s,t$ 独立服从速率分别为 $1,2$ 的中心拉普拉斯分布（速率 $j$ 的密度为 $j e^{-j|t|}/2$）。在高度 $h$ 上，对演化相位取平均得到 $1-r_j(h)$，其中 $r_j(h)=h^2/(h^2+j^2)$ 是算术钟的核。展开 $I-P$ 后，平均缺差就是 $r_1,r_2$ 在源权重下的协方差。由于 $3r_1r_2=4r_2-r_1$，代入两项读数即可算得
 
@@ -58,6 +54,12 @@ $$
 $$
 
 两种源的 $F(1)$ 都是 $4/5$，$F(2)$ 分别为 $1/2$ 和 $37/65$。代入上式，平均缺差分别为 $0$ 和 $12/325$。[双时刻重叠的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262675842)
+
+若允许带符号的高度，两种源可能在每个径向刻度上都给出相同读数。先用合成谱 $H=\operatorname{diag}(-1,1,3)$ 手算，取 $u_-=(e_1+e_3)/\sqrt{2}$ 与 $u_+=(e_2+e_3)/\sqrt{2}$。两种源的轴向读数 $|e_3^*u_\pm|^2$ 都是 $1/2$。径向核只看高度平方，所以每个 $F(j)$ 也相同。
+
+改令 $s,t$ 独立且各以概率 $1/2$ 取 $0$ 或 $\tau=\pi/6$。因为 $Qu=0$，含零时刻的三项都消失，四项平均只剩 $B_\tau=\tfrac14 D(\tau,\tau)=\tfrac14(1-|u^*U(\tau)u|^2)$。两种源的相对相位分别走过 $4\tau$ 和 $2\tau$，所以 $B_\tau$ 分别为 $3/16$ 和 $1/16$。若能重复制备相干源，并在同一固定延迟后测量各自的 $I-P$，就可从泄漏概率区分两种制备。
+
+在经典 RH 下，可将这个有符号模型的三条谱线设为同一尺度下的 $(-a,a,b)$，其中 $0<a<b$ 来自两个不同的正零点纵坐标。只要 $0<\tau\le\pi/(2b)$，两个相对相位就满足 $0<(b-a)\tau<(b+a)\tau<\pi$，两种泄漏概率之差为 $\sin(a\tau)\sin(b\tau)$。在这个延迟范围内，差值在 $\tau=\pi/(2b)$ 时最大，等于 $\sin(\pi a/(2b))$。[带符号算例与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264929435)
 
 这个全谱源能否产生第 3 章的十九点读数？以第 $11422$ 至 $11440$ 枚正零点的等权谱或局部调和权谱为目标，在 $A=1$ 读 $j=5740$ 与 $k=21424$。让全谱逆平方源自由调节一个共同尺度，两项读数中仍至少有一项与目标相差超过 $0.11619907$。原因在两个径向核之差：它在 $\gamma/A=\sqrt{jk}$ 唯一取最大值，而十九点目标的读数差距此峰值很近。若两项误差都至多为 $4.18\times10^{-9}$，候选谱在 $[A\sqrt{jk}/1.218,\,1.218A\sqrt{jk}]$ 内必须有超过 $0.99999481$ 的质量。全谱源在任一这样宽的带内至多只有第一枚零点的概率，约为 $0.21663$。将全谱源乘以正效率再归一化，至少需要超过 $697859$ 的最大最小效率比，一次中性壳响应的倍率上限为 $19$（手工推导与区间证书，ARGUED / CERT）。[第 3.5 节的观测条件](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-5) · [全尺度误差与带内质量证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262982658)
 
@@ -143,8 +145,12 @@ $$
 再用同一组概率匹配第四次算术读数，零点的选择会怎样改变可行尺度和其他夸克读数？
 
 - 记全谱味行列式为 $\mathcal D_{\mathrm{full}}(c;A)$。在参考味坐标 $c_{\mathrm{ref}}$ 处令 $\partial_c\log\mathcal D_{\mathrm{full}}(c_{\mathrm{ref}};A)=0$，解得尺度 $A=100339.66931659359210804\ldots$。在此尺度，从全部正零点中选取六枚，无须经过三窗筛选，就能精确复现前四项时间 $T_1, \dots, T_4$ 并使参考夸克混合成为唯一极大点。[参考尺度的区间](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-rh-flavor-determinant.py#L11) · [六个零点的权重与驻点复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-shared-flavor-clock-weights.py#L63)
-- 在固定截断 $9$ 的三窗模型中，要求同一概率在合格零点上给出 $F(j)=T_j$（$j=1,2,3,4$），并使平均对数行列式在参考味坐标处驻定。连续高度松弛已要求 $A>41{,}312{,}660.31094$。五枚合格零点在 $A\approx41{,}312{,}675.40982$ 给出一个可行解。以混合振幅作为未参与拟合的读数，所得均方根 $\sqrt{\mathbb E|V_{ub}|^2}$ 比参考值低 $8.0003\%$。[四刻驻点的尺度下界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263943738) · [五点加权平方与均方根振幅](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-physical-shared-scale.py#L85)
+- 假设经典 RH，在固定截断 $9$ 的三窗模型中，要求同一概率在合格零点上给出 $F(j)=T_j$（$j=1,2,3,4$），并使平均对数行列式在参考味坐标处驻定。连续高度松弛已要求 $A>41{,}312{,}660.31094$。在实际通过三窗的零点上，最小共同尺度为 $A_*=41312660.3237936198\ldots$。唯一的概率分布用到第 $8359,1674658651,1674669536,6025351203,6025394141$ 个零点。最后四点分成两对，各自夹住放宽为连续高度时的一个接触点。这两个没有合格零点的间隙给出了驻定导数的全域上界，并在这五点上取等。此时等效幅度 $\sqrt{\mathbb E|V_{ub}|^2}$ 比参考低约 $43.94\%$。作为比较，五枚合格零点在 $A\approx41{,}312{,}675.40982$ 给出一个可行解。以混合振幅作为未参与拟合的读数，所得均方根 $\sqrt{\mathbb E|V_{ub}|^2}$ 比参考值低 $8.0003\%$。[四刻驻点的尺度下界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263943738) · [五点加权平方与均方根振幅](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-physical-shared-scale.py#L85)
 - 把尺度微调至整数 $A = 41{,}312{,}680$ 并取七枚三窗零点，同一组正权还能同时精确锁死平均 $|V_{ub}|^2$——此时留出的 $|V_{cb}|^2$ 仅偏高约 $5.69 \times 10^{-13}$，全部九个夸克跃迁概率的最大绝对误差低于 $9.214 \times 10^{-9}$，而留出的平均雅尔斯科格（Jarlskog）$\mathrm{CP}$ 奇不变量 $J$ 相对参考低 $1.4093\%$（同一尺度扩至九枚候选时，$J$ 亏损覆盖 $1.4093\%$ 至 $2.1316\%$；若把共同尺度提得足够高，任意指定的 $0$ 至 $12.276863\%$ 相对亏损都能用至多八枚实际零点实现）。
+
+七点算例中，平均 $|V_{cb}|^2$ 还差一点。若要求它与平均 $|V_{ub}|^2$ 都精确，固定截断为 $9$ 的三窗模型就把问题转化为零点高度之间的算术关系。设参考高度 $h=\gamma_{11661}$，标号为 $724,804$ 的壳边的角频率之差为 $\omega$，周期为 $P=2\pi/|\omega|$。六个定向面的相位因子两两共轭，平均值为 $C=816/\sqrt{667443}>0$。记模型的两种跃迁概率为 $U(c),V(c)$，参考值为 $c_0=C\cos(\omega h)$。取 $\sigma=-U^\prime(c_0)/V^\prime(c_0)$，则 $U+\sigma V$ 在 $c_0$ 处导数为零，且在 $[-1,1]$ 上二阶导数严格为正。支撑线的等号因此要求缩放后的相位坐标 $C\cos(\omega t)$ 等于 $c_0$，故同一组非负概率若命中两个参考均值，每个有正权的高度 $t$ 都必须满足 $C\cos(\omega t)=C\cos(\omega h)$，即 $t=s h+kP$，其中 $s=\pm1$、$k\in\mathbb Z$。参考零点 $h$ 自身未通过曲率窗。在经典 RH 下，逐项核对表明 $0<t\le 2^{23}$ 内没有合格零点满足这一相位条件。[有限高度的相位与曲率核对](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263717169) · [校准概率组合的全区间曲率](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-two-ckm-probabilities.py#L59)
+
+前两次算术读数又要求至少两个不同高度。在任意共同尺度 $A>0$，单个高度的两次读数为 $Y=1/(1+(A/t)^2)$ 和 $f(Y)=Y/(4-3Y)$，而参考读数满足 $T_2-f(T_1)=4.25177935\ldots\times10^{-5}>0$。任选两个有正权的不同高度 $t_j=s_jh+k_jP$，都有 $k_j\ne0$。消去周期得 $k_2t_1-k_1t_2+(k_1s_2-k_2s_1)h=0$，这是三个不同正纵坐标之间的非平凡整数关系。因此，若再假设非平凡 ζ 零点的不同正纵坐标在 $\mathbb Q$ 上线性无关，这两个概率均值与前两次算术读数在任何共同尺度都不能精确匹配。[六面相位、读数间隙与整数关系](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263798271)
 
 然而，只要试图往前多迈一步去命中**第五个算术时间 $T_5$**，整座“完全共用概率”的大厦便全线塌方。无论如何自由选择共同尺度 $A$、候选零点集合与非负权重，只要保住前四项时间与参考味驻点，第五项 $F(5)$ 在全域被死死锁在
 

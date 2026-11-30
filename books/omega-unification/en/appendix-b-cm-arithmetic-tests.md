@@ -151,7 +151,25 @@ $$
  =W(s)\mathcal P_{\rho,5}(s)\qquad(\operatorname{Re}s>1),
 $$
 
-and its left side is holomorphic on $\operatorname{Re}s>1/2$; the sum vanishes at small scales. For any hypothetical right-half-strip zero $s_0$, a sufficiently narrow nonnegative smooth bump inside $(1,2)$ makes $W(s_0)\ne0$. The same-sign multiplicity residue found above then survives the weight, contradicting holomorphy. Controlling just one weight that might satisfy $W(s_0)=0$, or only one selected scale with a weight changing with $x$, does not complete this step. Quadratic averaging and external Dirichlet GRH have not supplied the required arithmetic bound for fixed weights at all scales; this is the zero-control input still needed for the four irreducible CM factors. Replacing the test weight by a convolution square expresses the same obstruction as the following quadratic positivity target.
+and its left side is holomorphic on $\operatorname{Re}s>1/2$; the sum vanishes at small scales. For any hypothetical right-half-strip zero $s_0$, a sufficiently narrow nonnegative smooth bump inside $(1,2)$ makes $W(s_0)\ne0$. The same-sign multiplicity residue found above then survives the weight, contradicting holomorphy. Controlling just one weight that might satisfy $W(s_0)=0$, or only one selected scale with a weight changing with $x$, does not complete this step. Quadratic averaging and external Dirichlet GRH have not supplied the required arithmetic bound for fixed weights at all scales; this is the zero-control input still needed for the four irreducible CM factors.
+
+**A prime-sum example at discriminant $-87$ (manual derivation).** A smoothed transform can also turn known poles into lower bounds for oscillation. For the splitting field of $T^3-T^2+2T+1$, let $b(p)$ be the standard Frobenius trace at an unramified prime $p$. Apply the first Riesz weight and remove the square and cube main terms to obtain
+
+$$
+E(X)=\sum_{p\nmid87} b(p)\log p\,(1-p/X)_+ + \frac23X^{1/2}+\frac34X^{1/3}.
+$$
+
+The example uses classical RH [@thm-ou-ch03-imported-rh], Artin–Hecke factorization, and finite certificates for the first pole used. Set $s_k=1/4+ik\gamma/2$ and $d_k=s_k(s_k+1)$, where $\gamma\in(14.1347251417346,14.1347251417348)$ is the ordinate of a simple zeta zero. The square term gives residue $1/2$ at $s_1$ in the prime Dirichlet series. At $s_2$ only the terms with scales $1,2,3$ in Möbius inversion can have poles, so the residue lies in $\frac16\mathbb Z$ even when the other $L$-function zeros have arbitrary multiplicities.
+
+After subtracting the square and cube contributions, the Mellin transform of $E$ is regular at every real point of $[1/4,\infty)$, including the endpoint. The conductor-$87$ sign and standard Artin factors are nonzero on the required real intervals, as follows from character partial sums and a positive theta Mellin integral, respectively. If $\epsilon E(X)\le AX^{1/4}$ eventually for $\epsilon=\pm1$, Landau’s theorem gives convergence of the Mellin transform of the nonnegative difference $AX^{1/4}-\epsilon E(X)$ on $\operatorname{Re}s>1/4$. Weight the difference by $hX^{-1/4-h-1}\,dX$ on that tail and map it to the circle by $\exp(-i\gamma\log X/2)$. As $h\downarrow0$ the first three moments tend to $A$, $z_1=-\epsilon/(2d_1)$, and $z_2=j/(6d_2)$ for an integer $j$. Integrating squared moduli of polynomials of degree at most two makes the moment matrix positive semidefinite. Eliminating its middle diagonal entry $A>0$ gives
+
+$$
+A^2\ge |z_1|^2,\qquad |A z_2-z_1^2|\le A^2-|z_1|^2.
+$$
+
+At $A=0.01127580$, the condition $|z_2|\le A$ allows only $|j|\le13$, and all 27 candidates fail the disk inequality. There are therefore arbitrarily large scales with $E(X)/X^{1/4}>0.01127580$ and arbitrarily large scales with $E(X)/X^{1/4}<-0.01127580$. This improves the bound $1/(2|d_1|)$ from $s_1$ alone by more than $14\%$. At $A=0.01127582$, only $j=-10$ passes the matrix test. [Derivation and interval verification](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263763672)
+
+Returning to the four fixed twists, replacing the test weight by a convolution square expresses the same zero-control obstruction as the following quadratic positivity target.
 
 ## Weil Quadratic Tests for the Four Fixed Twists {#sec-ou-appb-cm-weil-tests}
 
@@ -211,7 +229,18 @@ $$
  \bigl(C(4j\log23)+C(-4j\log23)\bigr).
 $$
 
-Do not subtract $\mathcal E_{23}$ again. The completions are entire, so there is no pole main term. The trivial zeros of $L_\lambda$ at $0,-1,\ldots$ cancel the Gamma poles; the term $-W(0)$ in the preceding uncompleted formula is not added here. Root numbers are constant and have zero logarithmic derivative.
+The term $\mathcal E_{23}$ is already counted in $\mathcal P_5$. The trivial zeros of $L_\lambda$ at $0,-1,\ldots$ cancel the Gamma poles, leaving entire completions. The term $-W(0)$ belongs to the preceding uncompleted formula. The constant root numbers have zero logarithmic derivative.
+
+**A six-packet example for a single quartic twist (`ARGUED`).** Put $d=\log2$ and translate one real smooth unit $L^2$ packet by $0,d,\ldots,5d$. Take the packet's supporting interval to have length less than $\log(65/64)$. Use the amplitude vectors
+
+$$
+\frac{(4,i,-4,4i,-1,-4i)}{\sqrt{66}},\qquad
+\frac{(2,-i,1,2i,1,i)}{\sqrt{12}}.
+$$
+
+Each probe fits in an interval of length $\log33$. The packet width allows overlap at prime-power delays only at $d,2d,\ldots,5d$, so in particular $C(\log27)=0$. At delay $kd$ the autocorrelation is $C(kd)=\sum_{j=0}^{5-k}a_{j+k}\bar a_j$. Both amplitude vectors give $C(d)=0$ and $C(3d)=i/2$. They give $C(5d)=-8i/33$ and $i/6$, respectively. For unit $L^2$ probes with this support length, equivalently $C(0)=1$, keeping the cube reading fixed and the autocorrelation zero at every prime delay caps the imaginary part of $C(5d)$ at $1/6$. The sign-reversed fifth-power reading of the first probe, $+8i/33$, is therefore unattainable under those constraints. [Derivation of the sharp bound and packet calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266142665)
+
+Write $\mathcal W_\nu$ for the zero sum of the single primitive twist $L_\nu$. Before averaging over the four characters, the contour formula retains the imaginary coefficients. For these two probes, only $8$ and $32$ contribute to the conjugation difference $\mathcal W_\nu(f)-\mathcal W_\nu(\bar f)$, which equals $-232/33$ and $-26/3$, respectively, in units of $\log2/\sqrt{32}$. Under classical RH, the corresponding difference for $\zeta$ is zero because conjugate zeros on the critical line have equal multiplicities. [@thm-ou-ch03-imported-rh]
 
 ### Which nodes can reproduce a Weil moment? {#sec-ou-appb-weil-model-nodes}
 
@@ -219,7 +248,13 @@ The zeta case illustrates the restriction imposed by a finite choice of nodes. U
 
 Take the positive integers as model nodes with probabilities $(3/4)(1/4)^{x-1}$ and moments $1,4/3,20/9$. The averages of $x-2$ and $(x-1)(x-3)$ are $-2/3,-1/9$. Each polynomial is negative at just one positive integer, forcing any exact positive rule to retain both $1$ and $2$. The average of $(x-1)(x-2)$ is $2/9$, forcing a third node. Nodes $1,2,3$ with weights $7/9,1/9,1/9$ suffice. On the nonnegative real axis, nodes $1,8/3$ with weights $4/5,1/5$ give the same moments, and positive variance rules out a single node. [@thm-ou-ch03-imported-rh] · [Exact check and Gaussian-weight argument](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262192608)
 
-When the three moments are read at several Gaussian scales, the correlations between calibration errors also matter. Shift the synthetic spectrum to $y=x-1$ and take unnormalized mass $Z(s)=2/(1-e^{-s})$, with $e^{-t}=1/32$ and $e^{-d}=31/32$. At $s=t,t+d,t+2d$, fit the value and first two derivatives of the same perturbed function $Z(s)+\delta+\beta(s-t)$. Use the nine-node supports $\{0,\ldots,8\}$ and $\{0,\ldots,7,9\}$, writing the fitted masses as $R_9,R_{10}$.
+When the three moments are read at several Gaussian scales, an independent first-scale mass calibration lets us compare positive rules in the presence of an affine background. Take shifted model nodes $y_j=j$ for $j\ge1$ and weights $w_j=32^{-j}$, with the mass at the lowest node $y_0=0$ fixed. Write $u=s-t$ and set $d=\log2$. At $u=0,d,2d$ read the value and first two derivatives of $F_\lambda(u)=\sum_{j\ge1}(w_j+\lambda b_j)e^{-uy_j}$ for $|\lambda|\le1$. The nine readings are compared modulo an affine function, and the separate first-scale mass reading is exact.
+
+For a signed cubic response at zero mass change, impose $\sum_{j\ge1}b_j=0$ and take $b_j=-w_j$ for $j\ge8$. Match the nine readings of $\sum_{j\ge1}b_je^{-uy_j}$ to those of $-Au^3/6+\beta u$ to solve for the first seven $b_j$, the amplitude $A$ and the slope $\beta$. The first seven coefficients satisfy $|b_j|<w_j$. The reference at $\lambda=0$ already forces all seven nodes. For each of them, a linear combination of the eight calibrated readings has a positive reference average and is nonpositive at every other allowed excited node. A further combination vanishes at these seven nodes and is positive at every higher node, so at least one more node is needed.
+
+Every tail weight has a factor of $1-\lambda$. Fit the reference tail once on $\{1,\ldots,7,z\}$, allowing a linear term. Multiply the fitted weights by $1-\lambda$ and add them to the populations at the first seven nodes. The scaled fit supplies the entire weight at the eighth node. For $z=8$ and $z=64$, the resulting weights are nonnegative throughout $[-1,1]$. At $\lambda=-1$ the weight at the eighth node lies in $(2.1464\times10^{-12},2.1465\times10^{-12})$ and $(8.0096\times10^{-17},8.0097\times10^{-17})$, respectively. It vanishes at $\lambda=1$. The fit allows new weights on the original model nodes. At node $64$, for example, the signed perturbation is about $8.55\times10^{79}$ times the original cap $w_{64}$. [Support and weight calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7265056701)
+
+When the first-scale intercept is also unknown, the intercept and slope can both affect the order of mean crossings. Shift the original positive-integer model spectrum to $y=x-1$ and take unnormalized mass $Z(s)=2/(1-e^{-s})$, with $e^{-t}=1/32$ and $e^{-d}=31/32$. At $s=t,t+d,t+2d$, fit the value and first two derivatives of the same perturbed function $Z(s)+\delta+\beta(s-t)$. Use the nine-node supports $\{0,\ldots,8\}$ and $\{0,\ldots,7,9\}$, writing the fitted masses as $R_9,R_{10}$.
 
 Compare each fitted mean $-R_k'/R_k$ with the ideal mean $-Z'/Z$. Denote the two central crossings near $(s-t)/d=1\pm1/\sqrt3$ by $c_{k,0},c_{k,1}$. In the $(\delta,\beta)$ plane, the two local tie boundaries are straight lines. Their intersection satisfies
 

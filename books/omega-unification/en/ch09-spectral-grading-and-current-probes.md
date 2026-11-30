@@ -170,6 +170,17 @@ $$
 
 Write $M_n(c)=\int\chi_nF_c\,dH$. On setting $X=2+2\cos(2\phi)$, the [Haar weight in *OMEGA Mathematics*, §11.2](https://github.com/the-omega-institute/trureturing-books/blob/3a39936de2aa668e833ca7aaae0202500b176164/books/omega-math/zh/ch11-pi-free-haar-integration.md#L71) is $dH=(2/\pi)\sin^2\phi\,d\phi$ on $[0,\pi]$. The character $\chi_n=\sin((2n+1)\phi)/\sin\phi$ gives $\chi_n\,dH=[\cos(2n\phi)-\cos(2(n+1)\phi)]\,d\phi/\pi$ by the product-to-sum identity for two sines. Thus powers $X^k$ with $k<n$ have zero projection. The subtracted integrand is uniformly $O(s^{-2})$ at infinity, so the integrals can be interchanged. Let $0<r=r(s)<1$ satisfy $r+r^{-1}=s+2$. Expanding the two factors $(1+r e^{\pm 2i\phi})^{-1}$ as geometric series gives $\pi^{-1}\int_0^\pi\cos(2k\phi)/(s+X)\,d\phi=r(-r)^k/(1-r^2)$ for $k\ge0$. Subtracting adjacent cosine integrals yields $\int\chi_n/(s+X)\,dH=r(-r)^n/(1-r)$.
 
+Fix the known threshold $c$ and choose $N\ge3$ above the degree of the local polynomial. Doubling the vertex $L_c(s)=a+bs$ quadruples the three complex moments $M_N,M_{N+1},M_{N+2}$. The local polynomial contributes zero at these orders. This quadratic scaling sets the resolution for weak signals. Write $z=(a,b)$. The three moments satisfy
+
+$$
+y_j=(-1)^{N+j}M_{N+j},\qquad y=Aq(z),\qquad q(z)=(a^2,2ab,b^2)^{\mathsf T},\qquad
+A_{jk}=\int_c^\infty \frac{\sqrt{1-c/s}\,r(s)^{N+1+j}s^k}{1-r(s)}\,ds
+$$
+
+for $j,k=0,1,2$. Each integrand is $O(s^{1-N})$ at infinity. Expand the determinant and order the three integration variables. On $c<s_1<s_2<s_3$ the two Vandermonde factors have opposite signs. Since $r$ decreases, all three differences $r(s_j)-r(s_i)$ for $i<j$ are negative, all three differences $s_j-s_i$ are positive, and the remaining weights are positive. Hence $\det A<0$. Solving for $q(z)$ gives the polynomial $L_c^2$, whose square root determines the vertex up to a common sign.
+
+Suppose two feasible vertices $z,w$ have moment vectors at Euclidean distance $\varepsilon$. Write $d=\min(\|z-w\|,\|z+w\|)$ and $K=\sqrt2\|A^{-1}\|_2$. Put $u=z-w$ and $v=z+w$. The difference of the squared vertex polynomials factors into their difference times their sum. Expanding the coefficients gives $2\|q(z)-q(w)\|^2=\|u\|^2\|v\|^2+|u^*v|^2+|u_1v_2+u_2v_1|^2$. Thus $\|u\|\|v\|\le K\varepsilon$, giving $d\le\sqrt{K\varepsilon}$. If $\|z\|\ge m>0$, then $2z=u+v$ also gives $d\le K\varepsilon/m$. For $z=(t,0)$ and $w=(2t,0)$ with $t>0$, the distance is $d=t$ and the moment discrepancy is proportional to $t^2$. Hence the exponent $1/2$ is sharp near zero. When the threshold varies, each candidate cut has its own matrix. [Error bounds and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/3992#issuecomment-7264501149)
+
 Take $a=1$, $b=2$, $L_a=s-9/5+i/8$ and $L_b=1+2i/15$. Use the same real projection throughout, $\Delta(s)=4\operatorname{Im}(\rho_a(s)-\rho_b(s))$. On $1<s<2$ its sign is that of $s-9/5$, and its value at $2$ is positive. For $x=s-2>0$, divide out the positive phase-space factor of the upper cut. The two terms being compared are positive, so their difference has the sign of the difference of their squares,
 
 $$

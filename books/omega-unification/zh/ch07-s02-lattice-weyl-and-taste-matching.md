@@ -52,6 +52,16 @@ $$
 
 为确定平坦相位，在格点与物质组成的空间选一组体积固定的联合本征基。各正谱旋量平面取单位向量 $u$ 和辛体积元 $u\wedge Ju$，其中 $J$ 是与 Wilson Clifford 生成元对易且平方为 $-1$ 的反酉算符。旋量体积元与 $u$ 的选取无关，联合本征基的变换贡献其行列式的平方。每站 $\det W(g_x)=1$，所以平坦行列式截面规范等变。用直接极等距 $T=PQ(QPQ+I-Q)^{-1/2}$ 的最高外幂输运该截面，即得真实场的单位截面。平坦旋量配对的连接迹相消，轨道基的体积固定也使其连接迹为零，因此切向测度流为 $\operatorname{Tr}_{\operatorname{Ran}Q}(T^*dT)$。链导数只经有界长度的短路进入，带指数权的预解式利用统一的谱隙和压缩余量，给出各固定阶导数的指数局域界，常数与四个格长无关。要在所有平坦轨道的全维邻域构造局域规范等变测度，仍需处理使重建场出现曲率的方向上的相位。
 
+一个小曲率场族可以承载上述测度，却无法连续、规范等变地选取弱谱旗。沿用质量 $-1$ 的一代 Wilson 核和共同实自旋边界，取各边长至少为二且第一边长为偶数的矩形周期格。令 $(a,b)\in S^5\subset\mathbb R^3\oplus\mathbb R^3$、$p=x_1\bmod 2$，用 $0<\epsilon<1/8$ 和 Pauli 矩阵 $\sigma$ 定义
+
+$$
+C(v)=(I_2+i\epsilon v\cdot\sigma)(I_2-i\epsilon v\cdot\sigma)^{-1},\qquad D_c=\operatorname{diag}(e^{-i\epsilon},1,e^{i\epsilon}).
+$$
+
+取 $U_{x,2}=\operatorname{diag}(D_c,C(a))^p$、$U_{x,3}=\operatorname{diag}(I_3,C(b))^p$，其余链取单位元。定向 $12$、$13$ 面按奇偶性给出相应的分块矩阵或其逆。取厄米虚部后，$12$ 面的色谱分裂，而 $|a|^2+|b|^2=1$ 保证每站至少有一个面的弱谱分裂。偶层链全为单位元，故三边重建给出 $F(U)=I$。由 Cayley 公式，$|v|\le1$ 时有 $\|C(v)-I_2\|\le2\epsilon$。外平方表示至多使链误差加倍，因此两个受影响的方向合计给出 $D\le8\epsilon<1$。面误差随 $\epsilon$ 一致趋零。前述极分解输运遂在此族及其规范轨道上给出规范等变的单位截面，其切向测度流满足局域界。 [三链重建与谱压缩复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d2ca3fd9b24cc2591e2d49a308c04407fce60ee0/experiments/ch39-omega-research/replay/ch39-shell-overlap-kato-locality.py)
+
+固定一个站点，无序正交弱线对对应 Bloch 球上的一条无向轴，故连续等变的选取会给出映射 $S^5\to\mathbb{RP}^2$。当 $b=0$ 时，绕 $a$ 的弱旋转固定整场，迫使所选轴为 $[a]$。由于 $S^5$ 单连通，该映射可提升到 $S^2$，且提升在 $b=0$ 的二球面上只能是 $a\mapsto a$ 或 $a\mapsto-a$，度数为 $1$ 或 $-1$。然而固定一个单位向量 $b_0$，沿 $(\cos t\,a,\sin t\,b_0)$ 从 $t=0$ 走到 $\pi/2$，便在 $S^5$ 内将这个二球面缩到一点，所以提升的限制必须有度数零。矛盾表明这个场族上不存在全局弱旗。重建场出现曲率的方向仍需构造局域、规范等变的测度。
+
 取质量 $-1$ 的一份标准 Wilson 参考块，规范群为 $G=S(U(3)\times U(2))$，物质表示为 $W=E\oplus(\Lambda^2 E)^*$，各分量共用周期或反周期自旋边界。在各边长至少为二的矩形格上，将坐标属于 $\{0,1\}$ 的站点按二进制编号，第 $0$ 轴是最低位。只在四条链 $S=\{(2,2),(5,3),(8,0),(1,1)\}$ 上取任意非交换小场，括号内依次为起点和方向。写 $H_e=-i\log U_e$、$\rho=\max_e\|H_e\|$。当 $\rho<1/256$ 时，Wilson 核八个跳跃项的总扰动至多为 $8(e^{2\rho}-1)<1$，因此自由谱隙 $1$ 保证可用固定围道定义解析的正谱投影 $P$。 [四链配置与树关联复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d2ca3fd9b24cc2591e2d49a308c04407fce60ee0/experiments/ch39-omega-research/replay/ch39-shell-overlap-kato-locality.py)
 
 设 $s_{\rm rad}$ 是从真空作径向 Kato 输运所得的单位截面，取实联络 $A=-i\langle s_{\rm rad},ds_{\rm rad}\rangle$。记 $V_\omega$ 为 $U_{xy}\mapsto e^{it\omega_x}U_{xy}e^{-it\omega_y}$ 的切向量，$\mu_\omega=\operatorname{Tr}(P\widehat\omega)$，其中 $\widehat\omega$ 是物质空间上的自伴生成元。删去 $S$ 后取一棵以 $o=0$ 为根的生成树。四条链互不共端、方向各异，所以每条删边都可用一个面的其余三边绕过。令 $\sigma_x(H)$ 为从 $x$ 到 $o$ 的树路上链对数的带符号和，$h$ 为 $H$ 在 $S$ 上的限制并在其余链上补零。定义

@@ -57,6 +57,10 @@ $$
 
 由 $|e^{ix}-1|\le |x|$，固定滞后 $d=j-k$ 的条目与 $1$ 之差至多为 $|d|N(T)/(TW(T))$。黎曼—冯·曼戈尔特计数给出 $N(T)=O(T\log T)$，分部求和给出 $W(T)\sim(\log T)^2/(4\pi)$。两个小特征值乘以 $\log T$ 后，趋于 $c_0+c_1+c_2=0$ 上二次型 $2\int_0^1|\sum_{j=0}^2\overline{c_j}e^{ijx}|^2\,dx/x$ 的特征值。在正交归一基 $(1,0,-1)/\sqrt2$、$(1,-2,1)/\sqrt6$ 中，约去共同相位后，两项分别正比于 $\sin x$ 与 $1-\cos x$，混合项非零且为纯虚数。两个极限的有理包围分别为 $(0.009519,0.009520)$ 与 $(1.759820,1.759821)$。较小者给出 Gram 矩阵到奇异矩阵的算子范数距离的首项。 [三时刻推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262321956)
 
+若只保留凯莱相位 Gram 矩阵的两个 $2\times2$ 主子式，可用同尺度的预解式补充高度信息。取 $A=1/2$，两组人工纵坐标为 $(50,50.5)$ 与 $(50,51)$，各组内等权。记 $z=(\gamma+iA)/(\gamma-iA)$。四项读数是 $D_k=1-|\mathbb E z^k|^2$（$k=1,2$）与 $F(j)=\mathbb E[\gamma^2/(\gamma^2+j^2 A^2)]$（$j=1,2$）。最大绝对差 $\eta$ 出现在 $F(2)$，介于 $3.8\times10^{-6}$ 与 $4\times10^{-6}$ 之间。[第 12.1 节的共享算术钟](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+
+在固定正交标架内，以凯莱相位为横向方位，取共同倾角 $\sin\vartheta=3/5$，则沿相位实轴的平均投影能量为 $M=(9/25)\mathbb E[(\operatorname{Re}z)^2]$。两组的能量差介于 $1.3\times10^{-6}$ 与 $1.4\times10^{-6}$ 之间。取四项读数逐项的中点作报告，两组均与每项 $2\times10^{-6}$ 的误差相容。在此误差预算内，若两种相容制备各至多有两个纵坐标且均满足 $\gamma\ge2$，按上述尺度和倾角算得的能量差小于 $5.6\times10^{-5}$。[四项误差界与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264798464)
+
 **增长延迟下的近奇异读数。** 仍假设经典 RH。记 $L=\log T$，用 $w_\gamma(1-(\gamma/T)^2)$ 归一化后的权重独立有放回地抽取 $N=\lfloor L\rfloor$ 个纵坐标。取 $B=L^{1/5}$。每次抽到 $x=\gamma/T$，就在同一个 $x$ 上取 $t=0,1,2,3,B,B+1$ 的六个相位 $e^{itx}$，把所有复交叉乘积的样本平均记为 Gram 矩阵 $\widehat G$。令 $\delta=(20/L)^{1/6}$，则 $B\delta=20^{1/6}L^{1/30}$ 随 $T$ 趋于无穷。在这个算例里，$\Pr(L^2\lambda_{\min}(\widehat G)\le1)\sim \mathrm e(20/L)^{1/3}\mathbb E[D^{-1/3}]$。其中 $D$ 是把 $y^3$ 投影到 $y,y^2,yU_y$ 张成的空间后所得的残差平方和。求和遍历 $(0,1)$ 上强度为 $2\,dy/y$ 的泊松过程及加上的端点 $1$，每个点的标记 $U_y$ 独立且在单位圆上均匀分布。[增长延迟的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7265585912)
 
 取四个节点 $y=(1/4,1/2,3/4,1)$，配上标记 $(1,-1,1,-1)$，可以手算这种投影。三列 $y,y^2,yU_y$ 的正交补由 $q=(-12,6,4,-3)$ 张成。因为 $q\cdot y^3=-3/4$ 且 $\|q\|^2=205$，这四个节点给出的残差平方和为 $(3/4)^2/205=9/3280$。
@@ -70,6 +74,24 @@ $$
 $$
 
 平方后，三个余弦平方中的常数项给出 $L$ 倍单次方差的极限 $\sigma_2^2\approx 0.0255640732$。取 $N\sim100L^5/s^2$，书面推导给出 $\Delta\sim C_2s/L^3$，其中 $C_2\approx 0.0266452084$，而 $\sqrt{NL}(\widehat\Delta-\Delta)$ 趋于方差为 $\sigma_2^2$ 的中心正态分布。正确读出正号的概率因此趋于 $\Phi(10C_2/\sigma_2)$，落在 $95.21\%$ 与 $95.23\%$ 之间。 [六时刻推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263635428)
+
+少量试验能以多大概率几乎看不见一个固定的四相位差分？沿用截止高度 $T$，取 $L=\log T$、$a=L^{1/4}$、$N=\lfloor 2L\rfloor$。按与 $w_\gamma(1-(\gamma/T)^2)$ 成正比的概率独立有放回抽样。每次抽样用同一个 $x_i=\gamma_i/T$ 组成六个相位 $Y_i=(e^{-iqx_i})_{q\in(0,1,a,a+1,L^2,L^2+1)}$，以 $\widehat G_T=N^{-1}\sum_iY_iY_i^*$ 保留相位的交叉乘积。对单位向量 $u=(1,-1,-1,1,0,0)^{\mathsf T}/2$，两次作差使 $Y_i^*u$ 分解为 $(1-e^{ix_i})(1-e^{iax_i})/2$，于是
+
+$$
+L^2u^*\widehat G_Tu=\frac{L^2}{N}\sum_i(1-\cos x_i)(1-\cos(ax_i)).
+$$
+
+两个余弦亏损分别在小 $x_i$ 处二次消失，乘积的四次消失使单次得分达到一的首个高度落在 $x_i\asymp L^{-3/8}$。手工推导给出，所有单次得分均不超过一的概率渐近等于 $8e^2L^{-3/2}$。给定这一条件，合计得分不超过一的概率趋于 $e^{-\gamma_{\mathrm E}}$，其中 $\gamma_{\mathrm E}$ 是欧拉常数。因此，混合对比量 $L^2u^*\widehat G_Tu$ 不超过一的概率渐近等于 $8e^{2-\gamma_{\mathrm E}}L^{-3/2}$。给定这一事件，六个探针以趋于一的条件概率保持满秩，此时归一化读数算子 $h\mapsto N^{-1/2}(Y_i^*h)_i$ 在其像上的逆的算子范数至少为 $L$。 [抽样推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264210975)
+
+## 能量分位数与费米气体的含时核 {#sec-ou-appa-fermi-energy-quantiles}
+
+将[第 3.2 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)的单区间占据平移到 $I=[-a,a]$，$a=1/2$，另设一维零温、单带、无自旋自由费米气体，取 $\hbar=1$。比较偶的 $C^2$ 色散 $\varepsilon_0(p)=p^2$ 与 $\varepsilon_1(p)=p^2+g(p)$，两者曲率均介于 $1$ 与 $3$。在转移 $0<q\le1$ 下，出射深度 $y\in[0,q]$ 对应的激发能量为 $\varepsilon(a+y)-\varepsilon(a-q+y)$，随 $y$ 严格递增。让两条色散共用一个正探针，其权重最大与最小之比至多为 $3$。在秩 $r=1/4,1/2$ 处，动量分位数的校准区间是 $[rq-\eta/2,rq+\eta/2]\cap[0,q]$，取 $\eta=1/4096$。
+
+取 $A=\eta^2/5120$。令 $\psi(u)=10z^3-15z^4+6z^5$，其中 $z=\min\{1,\max\{0,u-1\}\}$，并令 $b=64\eta$、$F(v)=\sum_{k\ge0}\psi(v/(b\,2^k))$。在 $I$ 内取 $g(p)=AF(a^2-p^2)$，在外侧取 $g(a+y)=A[F(y)+5W(y)]$，沿原点作偶延拓。$W$ 在 $y\le 8\eta$ 时为零，其后以 $\eta$ 为周期，用同一隆起函数 $64v^3(1-v)^3$ 在两个半周期内依次取正、负号，每个半周期的局部坐标 $v$ 从 $0$ 走到 $1$。
+
+预先选定转移 $\eta,40\eta,64\eta,65\eta,1/17,1/3,1$。在 $q=1$ 时，$g(a+y)-g(a-q+y)$ 在下列两段各自的两端异号。以 $(y-rq)/\eta$ 表示，秩 $1/4$ 的区间为 $[-549/8192,-137/2048]$，秩 $1/2$ 的区间为 $[-729/8192,-91/1024]$。在其余转移也能在各自的校准区间内选取零点。用两个零点把 $[0,q]$ 划为三段，给三段分配探针质量 $1/4,1/4,1/2$，各段内密度取常数。两条色散因此在七个转移上给出相同的两项能量分位数。在 $q\le16\eta$ 时取零偏移，其余转移处对分位数相对 $rq$ 的偏移作连续插值，密度比仍在约束内。
+
+在 $|p|\le1/4$ 上，$a^2-p^2\ge3/16$，已有三个二倍深度层级各贡献 $A$。令 $K_\varepsilon(0,1)=\int_I e^{-i[\varepsilon(p)-\varepsilon(a)]}\,dp$。对占据区间作有理上下和，得到两核虚部之差的绝对值介于 $3513\times10^{-14}$ 与 $3666\times10^{-14}$。把 $\eta$ 缩小到四分之一，中央区间便多出两个完整层级，每个层级的高度变为原来的 $1/16$。[分位数包围、曲率界与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264438434)
 
 ## Wilson 临界窗口的相位积分 {#sec-ou-appa-wilson-critical-window}
 
@@ -100,42 +122,7 @@ $$
 
 ## 三次热迹读数的最优误差与低谱 {#sec-ou-appa-late-heat-inverse}
 
-沿用[第 5.2 节](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02)的中央十九顶点弧、$r=400$、第 $35$ 个正零点双钟角各 $\pm1/512$ 的闭窗及尖阈两圈规范方程。固定相位和原弧或允许的 $h\le0.01$ 保边集总细分。记 $\mathcal E(v,w,u)$ 为三次热迹的最大绝对差在所有允许有限谱和微扰规范交点上的下确界。十八个规定低左态的归一平方质量为 $y_j$，其热迹为 $B(u)=\sum_{j=1}^{18}e^{-uy_j}$。以下是书面推导与严格区间复算，范围为 $v\in[1/2,2]$、$w\in[12,13.60]$、$u\ge37000$。 [区间证书及重放](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
-
-两项早时误差均不超过 $0.063$ 时，每个右态的截断曝光都至多为 $19/4$。证明把 $e^{-wy}-e^{-0.9(w-v)}e^{-vy}$ 按单态曝光估价。若有一份曝光超过 $19/4$，取出最大曝光的一份，并将它的贡献按 $1$ 上界。总曝光用 $47.80191$ 上界，当所有单份曝光至多 $9$ 时可收紧到 $46.624$。用剩余曝光估计其余右态，再与左侧低谱及全图计数比较，区间复算给出两项早时误差中至少一项超过 $0.063$。 [条件曝光预算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7252682102) · [两种估价复算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
-
-因此通过早时检验的右谱有统一质量底 $y_c=e^{-9.5}$，且 $S_R(v)<626$。在 $y<0.9$ 的部分，单位曝光的晚时热权在允许曝光窗上递增，故右迹上界为 $L(u)=(46.624/(19/4))e^{-uy_c}+626e^{-0.9(u-2)}$。第二项利用了 $y\ge0.9$ 部分从早时到晚时的衰减。低左态保证 $L(u)<0.47B(u)$，所以 $\mathcal E(v,w,u)\ge\min\{0.063,B(u)-L(u)\}>0$。另一方面，秩 $198$ 的早时见证精确配平 $v,w$，其余 $180$ 个左态的平方质量都大于 $1$，从而 $\mathcal E(v,w,u)\le B(u)+180e^{-u}$。当 $u\ge600000$ 时，区间界给出 $B(u)<0.063$ 且两侧余项合并为
-
-$$
-\lvert\mathcal E(v,w,u)-B(u)\rvert<9.816e^{-uy_c},
-\qquad \max_j y_j<0.000067<y_c .
-$$
-
-取固定步长 $h_0>0$ 和 $Nh_0\ge600000$。每个低左态为采样序列提供一个公比为 $e^{-h_0y_j}$ 的等比项。把这些项从误差序列中减去，余下幂级数由上界知在 $\lvert z\rvert<e^{h_0y_c}$ 内解析。于是采样序列的母函数在该圆盘内延拓为亚纯函数
-
-$$
-\sum_{n=N}^{\infty}\mathcal E(v,w,nh_0)z^n
-=\sum_{j=1}^{18}\frac{(ze^{-h_0y_j})^N}{1-ze^{-h_0y_j}}+A(z),
-$$
-
-其中 $A$ 解析。圆盘内每个极点 $z_y=e^{h_0y}$ 都是简单极点，留数为 $-m_y z_y$，给出平方质量 $y=(\log z_y)/h_0$ 和重数 $m_y$。这一步在共同收敛盘内使用有限 Prony 母函数的部分分式恒等式，误差的解析余项与极点恢复则由上式推得。 [冻结的有限 Prony 恒等式](https://github.com/the-omega-institute/trureturing/blob/4f1cd7be6e27dd56107965e3ead82857aed129a2/D5/S3/Analytic/GoldenTomography/FinitePronyGeneratingFunction.lean#L50) · [极点推导与常数核验](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253133602)
-
-固定相同的 $v,w$。要约束两个钟角，可以只取两个晚时读数，利用最低两个谱窗的不同衰减率。原连续弧中这两个窗各含一个二重态。记其能量为 $E_j$，相应的归一平方质量为 $E_j/400^2$。十九顶点矩阵按三坐标循环分解后，这两个窗分别对应扇区 $1,2$ 的特征标方程。在整个双角盒上，沿两角对之间的线段对这两条方程求差，区间包围使平均雅可比的行列式大于 $0.02093$。把逆矩阵逐项乘上对应方程的能量导数上界，可得
-
-$$
-\begin{pmatrix}|\Delta a|\\|\Delta b|\end{pmatrix}
-\le
-\begin{pmatrix}51.526&56.637\\47.588&57.308\end{pmatrix}
-\begin{pmatrix}|\Delta E_1|\\|\Delta E_2|\end{pmatrix}.
-$$
-
-这两个能量因而唯一确定原弧的两角。保边集总细分在每窗仍恰有两个按重数计的方向，允许分裂。极小极大比较在网格上限 $H$ 下给出相对于原弧的单侧能量偏差 $-D_jH^2\le E_{j,h}-E_j\le U_jH^2$。这里 $D_j,U_j$ 是统一的正系数，因而比较两套未知网格时，每窗的几何误差预算为 $(D_j+U_j)H^2$。 [原弧矩阵与钟输入](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-quaternion-spectral-polynomial.py) · [扇区分解与全窗导数](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253351893) · [细分能量比较](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7250276136)
-
-设一窗的两平方质量为 $y_-,y_+$，宽至多 $b$。将其平均热权写成 $Z(u)=(e^{-uy_-}+e^{-uy_+})/2$，记有效质量 $m(u)=-\frac{\log Z(u)}{u}$。在此处的实函数上作二阶展开，$(\log Z)''$ 恰为热权方差，至多为 $b^2/4$。因为 $\log Z(0)=0$，积分给出 $0\le-m'(u)\le b^2/8$。于是，在 $T+d$ 用 $m(T)$ 代表这一对质量所产生的热迹误差至多为 $2e^{-(T+d)L}(T+d)db^2/8$，其中 $L$ 是该窗的质量下端。在 $T$ 处代表式精确。 [《OMEGA 数学》的二阶链式法则](https://github.com/the-omega-institute/trureturing-books/blob/d5d55f422772b691e93dcd19c2c60b91f40a8653/books/omega-math/zh/ch07-second-order-jet-calculus.md#thm-ch07-jet2-algebra-and-chain)
-
-令 $x_j=e^{-dm_j(T)}$、$p=T/d$。将两次热迹各除以 $2$，前两窗的代表式分别为 $\sum_j x_j^p$ 和 $\sum_j x_j^{p+1}$。比较两套相容谱时，每个节点差在两式中的系数分别为 $p$ 乘 $x^{p-1}$ 的线段平均与 $p+1$ 乘 $x^p$ 的线段平均。约去 $p,p+1$ 后，第二个系数除以第一个是窗内的正权平均节点。两窗分离，因此可以消去另一窗，剩余系数由节点窗间距及本窗的节点下界控制。右端误差包括十四个更高低态、上式的 $9.816e^{-uy_c}$、第二时刻的窗内漂移和读数精度。由此得到两个有效质量的差，再加几何误差并用上面的矩阵换算角差。
-
-对 $H=0.01$，取 $T=10000000$、$d=600000$ 和逐读数绝对误差 $10^{-67}$，区间核验给出角对直径小于 $3.923\times10^{-6}$ 弧度。对原连续弧，取 $T=20000000$、$d=1700000$ 和逐读数绝对误差 $10^{-140}$，直径小于 $1.248\times10^{-18}$ 弧度。两项界均作用于相容拟合之间的距离。有限读数的精确识别与网格误差的最优常数需要另外判定。 [完整误差传播与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3088#issuecomment-7253441351)
+固定两个早时采样时刻 $v,w$ 后，三次热迹的最优拟合误差 $\mathcal E(v,w,u)$ 随晚时 $u$ 衰减，其主项是十八个低左态的热迹。对这条误差曲线的无穷等步长尾部取精确样本，所得母函数的极点和留数给出这些态的平方质量和重数。 [热迹窗口、误差传播与极点恢复](appendix-f-finite-cap-heat-traces.md#sec-ou-appf-late-heat-inverse)
 
 ## 镜像亏额的校准与平衡拟合 {#sec-ou-appa-mirror-balance}
 
@@ -763,6 +750,28 @@ $$
 
 上面的五点见证是两源四档的特例。固定所有接触、轻谱及完整裸归一化，在互不相同的非负动量处读取完整厄米响应，允许 $t\ge a>0$ 上任意有限半正定重谱。设已知重裸余量 $R$ 的秩为 $r>0$。固定 $R$ 后，$2k$ 档数据最坏恰需 $kr+1$ 个不同的有限重质量平方，$2k-1$ 档恰需 $\min(kr,(k-1)r+2)$ 个（手工推导）。若 $R=0$，没有重谱。每个重权均消去 $\ker R$，所以只需在 $\operatorname{ran}R$ 上求积。偶数档用阈值和内部谱点，奇数档可再用一个有限端点。偶数档和秩一的奇数档以幂向量的格拉姆秩给出下界。多源奇数档先由若干对角测度锁定一组节点，再用格拉姆估计迫使最后一源在这组节点之外贡献其余节点。 [偶数档证明](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7252897365) · [奇数档证明](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7252785986)
 
+如何在有限精度下排除至多 $kr$ 个共同节点？沿用上述固定的轻谱、接触和重裸余量 $R$，在 $\operatorname{ran}R$ 中选正交归一基。设 $k\ge1$，以同一质量平方单位表示质量平方 $t$ 与动量平方 $x$。令 $u=t-a$、$D(t)=\prod_x(t+x)$、$d\nu=d\Sigma/D(t)$，从 $2k$ 个读数各自扣除已知轻谱与接触，得到重响应 $F_x$。部分分式给出
+
+$$
+M_j=\int u^j d\nu=\mathbf1_{j=2k}R+\sum_x\frac{(-x-a)^j}{D'(-x)}F_x,\qquad 0\le j\le 2k.
+$$
+
+令 $L=\max_{0\le j\le 2k}\sum_x|(-x-a)^j/D'(-x)|$。若每档厄米读数的算子范数误差至多为 $\delta$，则每个反演矩的误差至多为 $L\delta$。
+
+取 $n=kr+1$。矩阵 $P$ 的列依次为 $u^d e_i$（先按 $0\le i<r$，再按 $0\le d<k$ 排序）及 $u^ke_{r-1}$。令 $q_i=e_{i+1}-u^ke_i$，由上述矩构造 $G=\int P^*d\nu\,P$ 与 $S=\sum_{i=0}^{r-2}\int q_i^*d\nu\,q_i$。当 $r\ge2$，至多 $kr$ 个节点的任何半正定谱满足 $\lambda_{\min}(G)\le CS$，其中 $C=(k+1)/(2[1-\cos(\pi/r)])$。每个节点给次数至多为 $kr$ 的多项式施加一个零点条件。由此可取一个共同的单位系数向量 $z$，使 $Pz$ 在每个节点都可用 $q_i$ 展开，且展开系数的平方和至多为 $C$。对各节点的半正定权求和即得该式。秩一时取 $C=S=0$，结论由标量格拉姆秩给出。
+
+将实测数据直接代入线性反演，保留可能出现的负特征值。逐矩误差给出 $\|\Delta G\|\le nL\delta$ 与 $|\Delta S|\le4(r-1)L\delta$。因此任一至多 $kr$ 节点模型与观测的最大单档算子范数距离至少为
+
+$$
+\frac{\max(0,\lambda_{\min}(G_{\rm obs})-CS_{\rm obs})}{[n+4C(r-1)]L}.
+$$
+
+若 $r=0$，直接与零重响应比较。多源情形也可从头采用有理上界 $C_0=(k+1)r^2/4$。在 $u=1,\ldots,n$ 取秩一权 $vv^*$，其中 $v=(1,u^k,\ldots,u^{k(r-1)})^{\mathsf T}$，可使 $S=0$ 且 $G$ 正定，给出严格正的误差下界。这里的权指 $\nu$ 的权。链接中的手工推导给出了奇异值估计，以及将这个见证归一化到指定 $R$ 后的误差换算。 [误差界的证明与有理见证](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7266195742)
+
+两源两档时，可以直接求出一个误差方向上哪些读数具有物理实现。取 $u=t-1\ge0$，在动量平方 $x=0,1$ 读取完整重响应。以 $d\nu=d\Sigma/[t(t+1)]$ 表示矩测度，基准在 $u=1,2,3$ 各有权 $(1,u)^{\mathsf T}(1,u)$。固定其完整裸重权、轻谱、接触及其余读数，只把零动量响应的第一源对角元增加 $e\in\mathbb R$。有限半正定重谱恰可实现 $0\le e<5/9$，其中每组读数都恰需三个不同的有限重质量平方（手工推导）。
+
+写 $M_j=\int u^j d\nu$。向量多项式 $q=(-u,1)^{\mathsf T}$ 给出 $\int q^*d\nu\,q=e$。正半轴上还须 $M_1\succeq0$，而 $\det M_1=20-36e$。上端点处 $M_1$ 有核，$M_2$ 却正定；各正节点的权均须消去 $\ker M_1$，故该端点无法实现。区间内可用 $M_1^{-1/2}M_2M_1^{-1/2}$ 的特征值作为正节点，再在阈值 $u=0$ 放置半正定余权 $M_0-M_1M_2^{-1}M_1$。若两个节点便已足够，消去它们的首一二次式 $u^2-hu+p$ 必给出 $M_2-hM_1+pM_0=0$。非对角元与第二个对角元迫使 $h=21/5,p=19/5$，但第一个对角元为 $1/5+9e>0$。 [三矩、节点权与端点渐近](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7266548389)
+
 **增加动量读数时的谱识别（手工推导）。** 仍用上面的四个秩一重模，固定两个轻极点及留数，允许整个厄米仿射接触重拟合。记 $x_1,\ldots,x_m$ 为互异非负动量读数点，$s=t-8$，$D_m(s)=\prod_j(s+8+x_j)$，并对重谱作归一化 $d\nu=d\Sigma/D_m$。扣除轻极点后，取加权和，系数为
 
 $$
@@ -907,35 +916,7 @@ $$
 
 ## 十九站高斯壳的壁点源 {#sec-ou-appa-gaussian-wall-source}
 
-**源的可见性（手工推导与区间证书）。** 取第 $2\,306\,888\,100\,085$ 个正零点、空间谱参数零处的十九站标量高斯矩阵 $H$。在周期时间上给每片放同一个壳，加入最近邻时间项 $\|\phi_{n+1}-\phi_n\|^2/a^2$，取 $a=1/4$。时间傅里叶变换使动能贡献 $x_k=2[1-\cos(2\pi k/N)]/a^2$。零起算壁点 $6$ 的单位源 $u=e_6$ 的响应为 $u^*(H+x_k I)^{-1}u$。区间计算给出十九个互异的正本征值 $t_j$，其单位本征向量 $w_j$ 的壁点权 $b_j=|w_j^*u|^2$ 均大于 $1.5\times10^{-21}$。因此 $u,Hu,\ldots,H^{18}u$ 张成全空间。对应无量纲跃迁间隔 $2\operatorname{arsinh}(\sqrt{t_j}/8)$ 的所有 $2^{19}$ 个子集和互异，最小间距大于 $1.4144\times10^{-9}$。依上文的能级回路判据，完整有理自响应 $u^*(H+xI)^{-1}u$ 的十九条谱线要求至少二十个不同转移能级，星形构造达到此数。[固定空间矩阵](https://github.com/the-omega-institute/trureturing-experiments/blob/1ad2ee4727738daf4e1cafec1d2e97beecc0554b/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py) · [壳谱和能隙复算](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7255940315)
-
-给第二源 $v\perp u$ 允许任意复仿射接触，交叉响应是 $v^*(H+xI)^{-1}u+c_0+c_1x$。若这个有理函数对所有实数 $x>0$ 取零值，无穷远行为迫使接触为零，每一条谱线的留数又迫使 $v^*w_j=0$，于是 $v=0$。十六层周期格只有九个互异的 $x_k$，含零档。取非零 $v$ 同时正交于 $u$ 和这九个 $(H+x_k I)^{-1}u$，即使接触为零，格上的全部读数仍为零。对有限读数，裸正交留下十八个复源坐标（取复共轭），加上两个复接触坐标共二十维。少于二十个互异的正 $x$ 值存在盲源。两档以上时纯接触空间上的测量已单射，一档时可直接用接触抵消任意源读数。反过来，若响应在二十档同时取零，将它通分到 $Q(x)=\prod_j(x+t_j)$。分子次数至多二十，故形如 $b\prod_k(x-x_k)$。记 $e_1,e_2$ 为第一、第二初等对称多项式。其商的 $1/x$ 系数为
-
-$$
-b\big[e_2(x)+e_1(x)e_1(t)+e_1(t)^2-e_2(t)\big].
-$$
-
-括号严格正，而裸正交要求该系数为零，从而全部响应参数唯一。
-
-若第二源只在其余六个壁点上，八档是维数下界。令 $F_{kj}=[(H+x_kI)^{-1}]_{j6}$，$Y$ 的两列为常数与动量，$P_Y$ 为到其列空间的正交投影。消去接触后，单位源的最小欧氏残差为 $\sigma_{\min}((I-P_Y)F)$。在十六层周期格的全部八档上，此值约为 $8.20672\times10^{-20}>0$，故达到下界。三十二层周期格有十六个严格正的动量档。从中选八档，穷举 $12\,870$ 种选法并比较有向奇异值界，唯一最优选取 $k=(1,2,3,4,5,8,11,16)$。其最小奇异值约为 $3.91293\times10^{-16}$。两种读数都以未加权欧氏范数衡量残差。[动量设计与区间核验](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7256045186)
-
-**循环性何时失效（手工推导与区间证书）。** 一个厄米增量使 $u$ 失去循环性，当且仅当扰后的矩阵出现本征向量 $w\perp u$。到这种矩阵的最近算子距离为
-
-$$
-r_*=\min_{\|w\|=1,\,w\perp u,\,\lambda\in\mathbb R}\|(H-\lambda I)w\|.
-$$
-
-扰后本征方程给出下界。取最优 $\lambda=w^*Hw$，令 $g=(H-\lambda I)w$，则 $-gw^*-wg^*$ 的范数为 $\|g\|$，并将 $w$ 变成暗态。要验半径 $r$，只需检验 $(H-\lambda I)^2-r^2 I$ 在 $u^\perp$ 上的正性。在 $\lambda=t_j+d$、$|d|\le r$ 的互不重叠窗口中，消去正交约束给出的第 $j$ 个坐标。其余正对角二次型只减去一个秩一项，因此由加权柯西不等式及其取等向量，严格正性等价于
-
-$$
-(r^2-d^2)\sum_{i\ne j}\frac{b_i}{(t_i-t_j-d)^2-r^2}<b_j.
-$$
-
-这一步使用与《OMEGA 数学》§12.3 的标量舒尔配方相同的平方消元，在此对复谱坐标应用。逐窗估计和活动窗上的严格凹性给出 $2.97188975940\times10^{-5}<r_*<2.97188975941\times10^{-5}$，达到该界的扰动仍保持正定。若以固定 $u$ 的非平凡幺正三重作用 $U^3=I$ 衡量近似对称性，则最小 $\|[H,U]\|_2=\sqrt{3}\,r_*$。取任一非平凡荷的投影 $P$，删去它与其余空间的耦合即产生暗态，且 $\|[H,U]P\|_2=\sqrt{3}\,\|(I-P)HP\|_2$。用达到 $r_*$ 的暗线作唯一的非平凡荷子空间即可取等。[《OMEGA 数学》的舒尔配方](https://github.com/the-omega-institute/trureturing-books/blob/caec051cd203c35c509501348c144ebdd8411b47/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#sec-ch12-lagrange-schur-positivity) · [全厄米扰动的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7256104414)
-
-单站实势的判据可覆盖整个实轴。若 $H+\eta e_je_j^*$ 在实本征值 $z$ 有暗态 $w$，且 $\eta\ne0$，则 $w_j\ne0$，否则原壳已有暗态。将 $(zI-H)w=\eta e_jw_j$ 乘以伴随矩阵，再与 $u$ 配对，得到 $e_j^*\operatorname{adj}(zI-H)u=0$。这个必要条件也适用于 $z$ 是原谱的情形。源点 $j=6$ 本身由正交性排除。对余下十七个普通站，将余子式首项转到实轴，实部与虚部的 Sylvester 结式均严格离零，故无实根。
-
-极点站 $p=e_{14}$ 是坐标循环置换的不动点。原壳在这项轮换下分成维数 $7,6,6$ 的三块，极点势只作用于平凡块 $H_0$。在该块中，同样的结式排除了块内暗态。两个非平凡块的十二个原极点 $t$ 保持固定，每个跨块交叉都由 $\eta=\langle p,(tI-H_0)^{-1}p\rangle^{-1}$ 给出。十二个候选互异，其中六个负值落在正定区间 $\eta>-\langle p,H_0^{-1}p\rangle^{-1}$ 内，最近的一个是 $\eta\approx-319998.7699512506$。在交叉处，二维本征空间中有一条线与壁点源正交。这个比较固定全部边与两只钟。[旋转分块、实结式和正定区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7256191691)
+本节的[壁点源计算](appendix-a-gaussian-wall-source.md)给出谱线的可见性、格点势的扰动和简并阈值。
 
 ## 双真空读数的质量上界 {#sec-ou-appa-vacuum-mass-bound}
 

@@ -170,6 +170,17 @@ $$
 
 记 $M_n(c)=\int\chi_nF_c\,dH$。写成 $X=2+2\cos(2\phi)$ 后，$\phi\in[0,\pi]$ 上的哈尔权重为 $dH=(2/\pi)\sin^2\phi\,d\phi$。特征标 $\chi_n=\sin((2n+1)\phi)/\sin\phi$ 由两正弦的积化和差式给出 $\chi_n\,dH=[\cos(2n\phi)-\cos(2(n+1)\phi)]\,d\phi/\pi$，故 $k<n$ 时 $X^k$ 的投影为零。减除后的被积函数在无穷远处一致为 $O(s^{-2})$，可交换积分次序。令 $0<r=r(s)<1$ 满足 $r+r^{-1}=s+2$。将 $(1+r e^{\pm 2i\phi})^{-1}$ 两个因子分别按几何级数展开，得到 $k\ge0$ 时 $\pi^{-1}\int_0^\pi\cos(2k\phi)/(s+X)\,d\phi=r(-r)^k/(1-r^2)$。取相邻余弦积分之差，得 $\int\chi_n/(s+X)\,dH=r(-r)^n/(1-r)$。[《OMEGA 数学》§11.2 的哈尔权重](https://github.com/the-omega-institute/trureturing-books/blob/3a39936de2aa668e833ca7aaae0202500b176164/books/omega-math/zh/ch11-pi-free-haar-integration.md#L71)
 
+固定已知阈值 $c$，取高于局域多项式次数的 $N\ge3$。把顶点 $L_c(s)=a+bs$ 加倍会使 $M_N,M_{N+1},M_{N+2}$ 这三个复矩变为四倍。局域多项式对这三阶均无贡献。设 $z=(a,b)$，这一平方关系决定了弱信号的恢复精度。三个复矩满足
+
+$$
+y_j=(-1)^{N+j}M_{N+j},\qquad y=Aq(z),\qquad q(z)=(a^2,2ab,b^2)^{\mathsf T},\qquad
+A_{jk}=\int_c^\infty \frac{\sqrt{1-c/s}\,r(s)^{N+1+j}s^k}{1-r(s)}\,ds
+$$
+
+其中 $j,k=0,1,2$。各项在无穷远处至多为 $O(s^{1-N})$。展开行列式并按三个积分变量的大小排序，在 $c<s_1<s_2<s_3$ 上得到两个范德蒙德因子的乘积。因 $r$ 递减，三个 $r(s_j)-r(s_i)$（$i<j$）均为负，而三个 $s_j-s_i$ 均为正，其余权重为正，故 $\det A<0$。解出 $q(z)$ 即得到多项式 $L_c^2$，开方后只余整体符号。
+
+设两个可行顶点 $z,w$ 的矩向量相距 $\varepsilon$（欧氏范数），记 $d=\min(\|z-w\|,\|z+w\|)$，$K=\sqrt2\|A^{-1}\|_2$。令 $u=z-w$、$v=z+w$。两顶点多项式的平方差等于和与差的乘积，展开其系数可得 $2\|q(z)-q(w)\|^2=\|u\|^2\|v\|^2+|u^*v|^2+|u_1v_2+u_2v_1|^2$。故 $\|u\|\|v\|\le K\varepsilon$，从而 $d\le\sqrt{K\varepsilon}$。若 $\|z\|\ge m>0$，由 $2z=u+v$ 又有 $d\le K\varepsilon/m$。取 $z=(t,0)$、$w=(2t,0)$，$t>0$，则 $d=t$，矩差正比于 $t^2$，所以趋近零顶点时指数 $1/2$ 已最优。若阈值也随候选割而变，每个候选对应各自的矩阵。 [误差界与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3992#issuecomment-7264501149)
+
 取 $a=1$、$b=2$、$L_a=s-9/5+i/8$、$L_b=1+2i/15$，始终用同一个实投影 $\Delta(s)=4\operatorname{Im}(\rho_a(s)-\rho_b(s))$。在 $1<s<2$ 时，$\Delta$ 的符号就是 $s-9/5$ 的符号，在 $s=2$ 处仍为正。令 $x=s-2>0$，除去高阈值割的正相空间因子后，所比较的两项均为正，故其差与平方差同号，而
 
 $$

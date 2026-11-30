@@ -743,7 +743,7 @@ $$
 
 ### B.2.2 Theta 链：首步 Gram、整体体积与最弱方向 {#sec-ou-appb-theta-chain-volume}
 
-[第三章 §3.1.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) 的 Rallis 公式计算一次提升的内积。若连续做多次提升，每一步之间的相容性如何保留下来？紧凑证明把提升与回落排成三角形：加权方块交换律让长链的 Gram 计算递归到各行首步，归一化代价则由同一个分级谓词记录。
+单次提升的 Gram 配对可以因局部对称性而消失。以二进高斯格 $L=\mathbb Z_2[i]^3$ 为例，令 $K_j$ 为模 $(1+i)^j$ 的主同余子群，并在 $K_2/K_3$ 上记 $A=(g-I)/2\bmod(1+i)$。在前两个坐标上取酉变换 $(z_1,z_2)\mapsto((1-2i)z_1-2z_2,\,2z_1+(1+2i)z_2)/3$，固定第三个坐标。它属于 $K_2$，所得 $A$ 仅在 $A_{12}=A_{21}=1$ 处非零。在格模型的回拉作用下，八条 $K_3$ 不变陪集线均受它以 $+1$ 作用。特征 $\chi(g)=(-1)^{A_{11}+A_{12}}$ 在此取 $-1$。因此，若 theta 提升为 $K_3$ 不变并与这一局部 Weil 作用相容，其 $\chi$ 投影的 Petersson 范数为零。在 Rallis 公式的假设下，将投影提升与原提升的配对代入该公式便可计算这个范数平方。紧凑证明把提升与回落排成三角形，加权方块交换律让长链的 Gram 计算递归到各行首步，归一化代价则由同一个分级谓词记录。 [第三章 §3.1.1 的 Rallis 公式](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) · [二进高斯格算例的手工推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7265063481)
 
 ::: {.theorem #thm-ou-appb-theta-chain-gram title="加权三角链的首步 Gram 因子化" lean="D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.inner_weightedChain_eq D5/S3/Zeros/GRH/New/Exchange/TriangleNorms.IsTriangle.eq_zero_of_weightedChain"}
 以下取所引声明的 $U=V$、$s=\operatorname{id}$ 特例。设 $V$ 为有限维复内积空间，$F_{i,r}$ 为复内积空间，$j_i:V\to F_{i,0}$ 为线性等距嵌入，$t\in I$ 为参数，$m\in\mathbb N$。给定线性箭头
@@ -800,7 +800,7 @@ $$
 
 第一行右侧虽写成复数乘积，却由左侧保证是正实数；不应擅自把 $\kappa$ 当作正实数。$\sqrt\Delta$ 是 Hermitian 体积伸缩因子；转为算术格的余体积还须采用该格的实维数与测度约定。
 
-这正是紧凑证明的实际接口：[`New/Rows/RowVolume.lean` 中的 `Data.volume_iota_eq_prod_liftVolume`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L37) 调用三角链公式，并结合 Hecke 限制、维数比较与层级归一化，把行空间上整条提升的 Gram 行列式分解为单次提升的体积因子和归一化代价。这个固定上游版本的消费者是外部源码依据，不另冒用本条定理的徽章。余体积进入算术行列式论证，并不要求它已经控制每个方向的响应。
+这正是紧凑证明的实际接口：[`Data.volume_iota_eq_prod_liftVolume`](lean:D5/S3/Zeros/GRH/New/Rows/RowVolume.Data.volume_iota_eq_prod_liftVolume) 调用三角链公式，并结合 Hecke 限制、维数比较与层级归一化，把行空间上整条提升的 Gram 行列式分解为单次提升的体积因子和归一化代价。[紧凑证明源码](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L37)保留了该分解调用三角链公式的上下文。余体积进入算术行列式论证，并不要求它已经控制每个方向的响应。
 
 最弱方向需要额外的上界。若已分别证明 $\Delta\ge\delta>0$ 与 $\|A\|_{\mathrm{op}}\le L$（$L>0$），则
 

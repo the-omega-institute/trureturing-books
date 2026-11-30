@@ -48,6 +48,19 @@ $$
 **沿两面垂直墙走两步：在转枢 $B$ 拐过直角，旋子乘积自然长出横向面分量。** 先由 $U_{12}(\epsilon)$ 沿第一面墙走到 $B$，再由 $U_{23}(\epsilon)$ 拐 $90^\circ$ 走到 $C$；两枚紫色墙旋子相乘除保留两墙生成元外，精确多出横向 $-\sin^2(\epsilon/2)\,e_1e_3$ 项（旋子乘积为手算；绿色 `LEAN ✓` `two_axis_finite_word` 与 `covariant_commutator_formula` 只担保相关的一般引理）。
 :::
 
+沿直弧和两段墙弧各走一次，可以比较同一出发事件到同一到达事件的两只随行钟（`MODEL`）。在平直时空中取光速为 $1$，球面半径为 $\ell$。在同一惯性系中，沿弧单向运动的速率至多为 $3/5$，整个空间加速度的模至多为 $g>0$。两人在起、终点均静止，折路也在直角枢点停下。直弧长 $s=2\ell\arcsin(\sin\epsilon/\sqrt2)$，折路每段长 $l=\ell\epsilon$。速率为 $w$ 时，法向加速度为 $w^2/\ell$，留给加速和制动的切向上限是 $\sqrt{g^2-w^4/\ell^2}$。
+
+两只钟在同一事件读数相同，等价于两程累计的钟差 $\int (1-\sqrt{1-w^2})\,dt$ 相同。小弧上，直行先尽快加速再制动，可使钟差达到其上界，渐近为 $\sqrt{g}\,s^{3/2}/3$。折路给定总时间时，钟差最小的走法是两段均分时间，每段把从两端静止出发的速率包络截在同一巡航速率上。这由钟差被积函数的凸性得到。两条钟差界相遇的时刻就是同钟时间的下确界。直行先完成并在终点等待。分段加速可用连续加速度的控制逼近，两条钟差仍可通过调整折路的巡航速率配平。
+
+将实际零点 $\rho=1/2+i\gamma$ 代入凯莱比 $z=(\rho-1)/\rho$，冻结的经典 RH 与单位圆判据给出 $|z|=1$，于是用其角幅 $\epsilon=2\arctan(1/(2|\gamma|))$ 选取原胞大小。固定 $g,\ell$，记 $T_\gamma$ 为同事件、同钟读数的坐标时间下确界。充分小的弧上，折路巡航速率与 $\sqrt{gl}$ 之比趋于 $(0,1)$ 内满足 $3x-x^3=2^{3/4}$ 的唯一根 $x$。其中三次项来自每段从静止加速与回到静止。坐标时间的极限为
+
+$$
+T_\gamma\sqrt{\frac{g|\gamma|}{\ell}}\;\longrightarrow\;
+2(x+x^{-1})\;=\;4.366853868\ldots .
+$$
+
+取 $g=\ell=1$，第 $1$ 和第 $10000$ 枚正零点的区间复算给出归一化时间约为 $4.34595$ 和 $4.36682$。沿用同一个球面原胞作路径比较时，钟读数还要由给定度规和加速度预算决定。[@conj-riemann-hypothesis] · [@thm-cayley-critical-line-criterion] · [两条路径的极值计算与零点区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7265689636)
+
 ## 29.5.2 公平平方撑起品红球面帽：吉拉尔角超与万曲率之母 {#sec-ch34-4-2}
 
 为什么顶盖不能是一块平平展展的欧氏三角形，而必须向外鼓成一块弯曲的**品红色球面帽 $\triangle_{\mathrm{sph}} ABC$**？答案正是[第 27 章](ch31-quantum-fairness.md)和[第 28 章](ch32-unified-field-and-meta-unification.md)确立的**单位模方公平律 $\|\mathbf{x}\|^2 = 1$**！
@@ -91,6 +104,21 @@ $$
    如果要比较来自不同初始探针的两次读出，还须指定探针的范围。取 $\mathbf A\cdot\mathbf n\ge m$，其中 $0\le m<1$，两条路径的完整输出都遍历球冠 $\mathbf C\cdot x\ge m$。让两个独立钟速度行的公共单位法向为 $\mathbf k$，并选符号使 $a=\mathbf C\cdot\mathbf k\ge0$。记 $s=\sqrt{1-a^2}$。两钟等读数等价于在 $\mathbf k^\perp$ 上有同一个投影。若相异球冠点同投影，其中点 $p$ 在 $\mathbf k^\perp$ 且 $\|p\|<1$，故 $m\le\mathbf C\cdot p\le s\|p\|$。当 $m<s$，选沿 $\mathbf C$ 在 $\mathbf k^\perp$ 中投影方向的点 $p$，令 $\mathbf C\cdot p>m$ 且 $\|p\|<1$ 充分接近 $1$，再取 $p\pm\sqrt{1-\|p\|^2}\,\mathbf k$，两点均在球冠内。因而在 $m\ge s$ 时完整输出可由两钟分辨。$m=s=0$ 时，选取闭半球上的提升 $\mathbf k\cdot x\ge0$，它也唯一。
 
    若 $m>s$，记 $r=\sqrt{1-m^2}$。球冠弦的单位方向 $d$ 满足 $|\mathbf C\cdot d|<r$，反过来带内每个方向都可由足够短的弦实现。将 $\mathbf k$ 分解为沿 $\mathbf C$ 和垂直于 $\mathbf C$ 的两部分，可得 $|\mathbf k\cdot d|$ 的上确界 $ar+sm$。因此投影弦差与完整弦差之比的下确界为 $ma-rs$，上确界为 $1$。在阈值 $m=s$，球冠包含在 $\mathbf k\cdot x\ge0$ 的闭半球内，因为该内积的最小值为 $ma-rs=0$。取接触边缘上满足 $\mathbf k\cdot x_0=0$ 的点 $x_0$。球冠内的 $x_\varepsilon=\sqrt{1-\varepsilon^2}\,x_0+\varepsilon\mathbf k$ 与 $x_0$ 的完整弦长平方等于投影位移的两倍。闭半球的反解 $u\mapsto u+\sqrt{1-\|u\|^2}\,\mathbf k$ 给出全域平方根误差界，故阈值处的最优逆向指数为 $1/2$。
+
+   若输入是 [§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md) 的双侧四元数算子，建立上述空间图先要找到两枚算子共同固定的单位方向。设 $X(q)=U_Lq\overline{U_R}$，$Y(q)=V_Lq\overline{V_R}$，四个因子都是单位四元数，两个算子处在同一个标定的保向四维框架中。单位四元数 $q_0$ 同时不动，等价于它的共轭作用同时把右侧的 $U_R,V_R$ 送到左侧的 $U_L,V_L$。这恰好要求两侧的三个带符号半迹 $\operatorname{Re}U_s,\operatorname{Re}V_s,\operatorname{Re}(U_s\overline{V_s})$ 分别相等。半迹相等时，两对虚部的格拉姆矩阵相同，只需在至多二维的张成空间上对齐，再延拓成保向旋转即可。以 $v\mapsto q_0v$ 参数化 $q_0^\perp$，两枚算子就在同一个三维子空间内作用。
+
+   共同方向只近似固定时，令 $R=\min_{\|q\|=1}\sqrt{\|Xq-q\|^2+\|Yq-q\|^2}$。在两矩阵的乘积弗罗贝尼乌斯范数下，到具有共同不动单位向量的保向算子对集合的距离恰为 $\sqrt2 R$。固定 $q$ 后，相对修正必须把 $Xq$ 送回 $q$。实保向旋转的非零弦差奇异值成对出现，故矩阵改动至少为 $\sqrt2\|Xq-q\|$，而只在 $Xq$ 与 $q$ 所张的平面内旋转就能达到。若 $Xq=q$，取恒等修正。若两向量反向，可选任意包含这条直线的二维平面。同样修正 $Y$，把两项平方相加，再对同一个 $q$ 取最小值。修正后选择相对空间旋转的单位不动轴作为初始球冠轴，就得到相同的输出球冠。这个构造在校准的四元数模型内独立于 RH 与 AXIOM-Ω。给定路径的初始轴和实际钟速度行仍须满足前述标定条件。[距离公式与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7266480150)
+
+   当时间方向须从标定矩阵中反推时，小步长会使这个方向难以辨认。取 $0<\epsilon\le\pi/4$，把本节的 $D,W$ 嵌入共同固定时间方向的四维旋转 $X,Y$。将 $X-I$ 与 $Y-I$ 纵向叠成矩阵 $H$，其最小非零奇异值为 $\Gamma$。设 $c=\cos\epsilon$、$s=\sin\epsilon$、$p=\cos(\epsilon/2)$、$b=\sin(\epsilon/2)$。直接轴沿 $\mathbf A\times\mathbf C$，正比于 $(c,-s,c)$。两步轴由半角旋子乘积给出，正比于 $(p,-b,p)$。两未归一化轴的叉积是 $(-b,0,b)$。若单位轴为 $u,v$，置 $r=u\cdot v$、$\alpha=8p^2b^2$、$\beta=4b^2(1+p^2)$。叉积的平方模给出 $1-r^2=2b^2/((1+c^2)(1+p^2))$。在共同空间图里，$H^{\mathsf T}H$ 等于 $\alpha(I-uu^{\mathsf T})+\beta(I-vv^{\mathsf T})$。轴张成的二平面上，其迹为 $\alpha+\beta$，行列式为 $\alpha\beta(1-r^2)$。平面法向的本征值为 $\alpha+\beta$，故
+
+   $$
+   \Gamma^2=\frac{2\alpha\beta(1-r^2)}
+   {\alpha+\beta+\sqrt{(\alpha-\beta)^2+4\alpha\beta r^2}},
+   \qquad
+   \lim_{\epsilon\to0^+}\frac{\Gamma}{\epsilon^2}=\frac{1}{2\sqrt2}.
+   $$
+
+   若两枚矩阵的联合弗罗贝尼乌斯噪声至多为 $\eta\le\Gamma/4$，最小化实测残差得到的单位向量在真矩阵下残差至多为 $2\eta$。因此时间线的射影角误差至多为 $\pi\eta/\Gamma$。匹配的下界把时间线向最小非零奇异值对应的空间方向转动，并同时共轭两枚算子。共轭路径的联合弗罗贝尼乌斯速度为 $\sqrt2\,\Gamma$。转角取 $\sqrt2\,\eta/\Gamma$ 时，两端矩阵对的中点读数同时满足噪声预算，至少对一个真时间线有 $\eta/(\sqrt2\,\Gamma)$ 的角误差。由此，在允许时间线随共同共轭变化的模型中，误差放大系数是 $\epsilon^{-2}$ 阶，适用的噪声范围也随 $\epsilon^2$ 收紧。推导独立于 RH 与 AXIOM-Ω。[奇异值推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7266740162)
 
 2. **坐标墙两步旋子横项与闭环半角超的二阶吻合及四阶分离**：与此同时，仅走两面固定坐标墙而不补第三段回程测地弧的未闭合旋子乘积 $U_{23}(\epsilon)U_{12}(\epsilon)$，其横向交叉项系数为 $-\sin^2\frac{\epsilon}{2} = -\frac{\epsilon^2}{4} + \frac{\epsilon^4}{48} + O(\epsilon^6)$；而三段测地边闭合后的旋量半角超为 $-\frac{1}{2}\Omega(\epsilon) = -\frac{\epsilon^2}{4} - \frac{\epsilon^4}{24} + O(\epsilon^6)$。两者在无穷小极限 $\epsilon \to 0^+$ 下的**二阶主项 $O(\epsilon^2)$ 在模上精确吻合**（放到同一基片 $\mathbf{e}_1\mathbf{e}_3$ 上二者符号相反），但在有限步长 $\epsilon$ 下于四阶项 $O(\epsilon^4)$ 发生分离——例如在宏观八分球面端点 $\epsilon = \frac{\pi}{2}$ 处，未闭合双墙乘积的横向分量为 $-\sin^2\frac{\pi}{4} = -\frac{1}{2}$，唯有左乘第三段闭合测地边旋子 $U_{CA}(\frac{\pi}{2})$ 构成完整回路 $U_{CA}(\frac{\pi}{2})\,U_{23}(\frac{\pi}{2})\,U_{12}(\frac{\pi}{2})$，才能精确恢复八分球面积 $\Omega(\frac{\pi}{2}) = \frac{\pi}{2}$ 对应的完整旋量贝里相位 $-\frac{1}{2}\Omega(\frac{\pi}{2}) = -\frac{\pi}{4} \approx -0.7854$（与第二节 [@ex-ch34-spherical-addressing-and-octant-rotors] 完全衔接）！
 

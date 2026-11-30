@@ -140,7 +140,7 @@ $$
 
 **这提供哪一种范数控制？** 以下为手工推导（`ARGUED`），$y$ 仍是上述 $J$ 不变源形式。记 $\rho_\eta=\operatorname{vacuumCoeff}(|m|,b,\operatorname{cosetRep}(\eta))$。若额外知道 $B_\rho=\sum_\eta|\rho_\eta|<\infty$，右平移的酉性与 Cauchy–Schwarz 不等式给出 $\|Ly\|_T^2\le |Ac|B_\rho\|y\|_S^2$。在固定的非零有限维 $J$ 不变源窗口 $W$ 上，单射性给出 $G=L^*L>0$，而 $G$ 的最小与最大特征值分别给出 $\|Ly\|_T^2/\|y\|_S^2$ 的下界和上界。
 
-这个下界依赖所选窗口；随等级、秩或扭曲变化时，控制逆范数还需要一致的估计。凯莱时钟给出另一个可直接计算的区别。在经典 RH 下，各坐标的相位 $c_j=(\rho_j-1)/\rho_j$ 都有单位模，但混合内积 $G_{12}$ 会乘以 $\overline{c_1}c_2$。取由紧群 $U(1)^2\rtimes S_2$ 的 Haar 投影得到的模型提升 $L(y_1,y_2)=(y_1+y_2,y_1,y_2)/\sqrt2$。两列的范数均为 $1$，内积为 $1/2$。模型纵坐标 $\pm1/2$ 给出时钟 $\operatorname{diag}(-i,i)$，将 $e_1+e_2$ 的提升范数平方由 $3$ 改为 $1$。用实际 theta 提升检验这一现象，需要计算该窗口的混合内积。 [紧 Schur 范数算例](appendix-b.md#ex-ou-appb-schur-norm-budget) · [紧群实现与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262337533)
+这个下界依赖所选窗口；随等级、秩或扭曲变化时，控制逆范数还需要一致的估计。凯莱时钟给出另一个可直接计算的区别。在经典 RH 下，各坐标的相位 $c_j=(\rho_j-1)/\rho_j$ 都有单位模，但混合内积 $G_{12}$ 会乘以 $\overline{c_1}c_2$。取由紧群 $U(1)^2\rtimes S_2$ 的 Haar 投影得到的模型提升 $L(y_1,y_2)=(y_1+y_2,y_1,y_2)/\sqrt2$。两列的范数均为 $1$，内积为 $1/2$。模型纵坐标 $\pm1/2$ 给出时钟 $\operatorname{diag}(-i,i)$，将 $e_1+e_2$ 的提升范数平方由 $3$ 改为 $1$。用实际 theta 提升检验这一现象，需要计算该窗口的混合内积。 [紧 Schur 范数算例](appendix-b.md#ex-ou-appb-schur-norm-budget) · [紧群实现与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262337533) 实际辅助提升的两组源形式若在共同允许的分裂处有相异的 Hecke 系数，提升后的混合项为零。 [混合配对与相位增益](appendix-b-hecke-frontier.md#ou-aux-theta-mixed-gram)
 
 同样的配对还可以约束提升窗口与其反酉像的重叠。考虑一个有限模型，用 $G^{-1/2}$ 归一化两支提升，并假设其轨道由 $\mathrm{SU}(2)\times\mathrm{SU}(2)$ 的两个定义表示与一个重数空间张成。在经典 RH 下，选两个相异的正零点纵坐标 $a<b$，用 $-b,-a,a,b$ 的凯莱相位依次标记积基 $00,01,10,11$。相对扇区的相位互为倒数。令归一化两态为 $x=(3\lvert00\rangle\otimes m_0+4\lvert01\rangle\otimes m_1)/5$ 与 $y=(12\lvert11\rangle\otimes v+5\lvert10\rangle\otimes w)/13$，其中 $m_j$ 是正交归一的重数向量。取反酉 $C=(J_2\otimes J_2\otimes B)K$，其中 $K$ 是坐标复共轭，$J_2$ 把第一个基向量送到第二个，把第二个送到第一个的负向量，$B$ 为斜对称酉矩阵。于是 $C$ 与积作用对易且 $C^2=-I$。
 
@@ -178,7 +178,7 @@ $$
 
 一种排除该反例的充分选择，是把几何模数与选择 $d$ 的模数分开：保留 $N_0=1680$，另要求 $d\equiv9239\pmod{18480}$。手工同余计算给出 $d\equiv839\pmod{1680}$ 与 $d\equiv-1\pmod{11}$，因此 $11$ 在 $K$ 中分裂。[附录 B.2.3](appendix-b.md#sec-ou-appb-twist-noncancellation)将无零扭曲选择定理用于这个单位类，并核对 $11$ 处的 Euler 因子：同一枚辅助素数兼顾分裂修补，以及指定半条带上全部模 $1680$ 特征的不抵消。这一手工组合仍需在新参数下保留或重证 [@thm-ou-appb-frobenius-depth] 的六份系数下界及其十二份射流消费者，以及所需余项模数上的单侧上界；仅由 $\varphi(18480)=3840$ 与 $\varphi(1680)=384$，推不出十倍代码缩减或已经验证的替代证明。
 
-在紧凑证明的实际用法中，[`Data.auxLift_injective_and_hasSum_inner`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean)把 Rallis 内积公式 [@thm-ou-ch03-rallis-sharp-control] 用于辅助伴随提升，保留无扭曲依赖的常数、显式等级因子与 Hecke 和。[`New/Main.lean` 的证明骨架](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean)说明，后续以提升链的体积、扭曲比值及高度的乘积公式建立“整形式必须长”的余体积下界，再与短且足够多的形式给出的上界比较，最后进入素数余项和 Dirichlet GRH 的解析归约。紧凑版源码记录了 Rallis 内积公式的这些下游用法（`EXT-LEAN`）。[附录 B 的三角链公式](appendix-b.md#sec-ou-appb-theta-chain-volume)给出首步 Gram 恒等式到整条链行列式的接口；将整体体积控制转为最弱方向的统一下界，还需算子范数与维数的定量控制。
+在紧凑证明的实际用法中，[`Data.auxLift_injective_and_hasSum_inner`](lean:D5/S3/Zeros/GRH/New/Exchange/CharacterLiftNorm.Data.auxLift_injective_and_hasSum_inner)把 Rallis 内积公式 [@thm-ou-ch03-rallis-sharp-control] 用于辅助伴随提升，保留无扭曲依赖的常数、显式等级因子与 Hecke 和。[`New/Main.lean` 的证明骨架](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean)说明，后续以提升链的体积、扭曲比值及高度的乘积公式建立“整形式必须长”的余体积下界，再与短且足够多的形式给出的上界比较，最后进入素数余项和 Dirichlet GRH 的解析归约。紧凑版源码记录了 Rallis 内积公式的这些下游用法（`EXT-LEAN`）。[附录 B 的三角链公式](appendix-b.md#sec-ou-appb-theta-chain-volume)给出首步 Gram 恒等式到整条链行列式的接口；将整体体积控制转为最弱方向的统一下界，还需算子范数与维数的定量控制。
 
 上述体积下界的算术输入可由一条短链明确。[附录 B 的行列式高度界](appendix-b.md#thm-ou-appb-volume-height)把所有复共轭下的 Gram 界与各素数处的整性接成高度界，再与反向体积比的高度界相乘，对恒等族 $1$ 使用乘积公式，得到 Theorem C。其中 jet 的同一个归一化因子先于所有素数与局部嵌入选定，再经逆 Hecke 值比与比较形式进入高度界；它所承担的 $F(p)$、阶乘与分母代价，不随目标特征取平凡而消失。这也区分了两种简化任务：Brox（2026 年 11 月 26 日）的固定模数素数定理归约与 Rubinstein v1.5（11 月 27 日）的纲要为解析终局提供简化方向；上述约 $76\,000$ 行紧凑版的算术高度输入仍须逐项保留或另证可替代。
 
@@ -975,17 +975,9 @@ $$
 
   若同一谱可在两个已知相位原点读数，设一个正频模态的复矩为 $X+iY$。原点平移 $t$ 后的实读数为 $X\cos(\lambda t)+Y\sin(\lambda t)$，其中 $\lambda$ 为该模态频率。只要正弦非零，就能用两次读数解出 $Y$。例如，对四阶的所有模态用同一个位移 $t=3\pi/(5\tau_1)$，若两次实读数逐项误差均至多 $\eta$，重建后的每个复矩误差模至多为 $16.818\eta$。[双原点读数与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262420979)
 
-- **有限精度。** 对任意有限阶数和任意正误差容限，都能在任意给定高度以上为每个目标相位对找到一枚相位足够接近的实际零点。十九枚替换零点可两两不同，保留各自对应的原权重，所有读数便可同时落入容限。作为对照，单用 $\log 2$ 时钟，前十八个精确复矩也容许将质量全部移到任意高处。读到第十九个矩可固定各相位及其总权，而相差整数个周期 $2\pi/\log 2$ 的高度给出同一相位。[单钟论证与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262214746)
+- **有限精度。** 对任意有限阶数和正误差容限，都可在任意给定高度以上选十九枚互异的实际零点作替换，保留各自对应的原权重，使所有相位对读数同时落入容限。作为对照，单用 $\log 2$ 时钟，前十八个精确复矩也容许将质量全部移到任意高处。读到第十九个矩可固定各相位及其总权，而相差整数个周期 $2\pi/\log 2$ 的高度给出同一相位。[单钟论证与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262214746)
 
-  若同时读取高度，有限精度下也可保证一枚具名零点占有正质量（`ARGUED / CERT`）。取第 $11422$ 至 $11440$ 枚正零点的等权分布为参考，或在同一窗口内将 $g/(1/4+g^2)$ 归一化作为调和参考权。候选是全部实际正零点高度上的任意概率测度 $\nu$。用同一个 $\nu$ 读取以 $g_*$ 为原点的单钟矩 $\mathbb{E}_\nu e^{i\ell\log(2)(g-g_*)}$（$1\le\ell\le18$）和 $A=1$ 时的两次预解式 $F(5740),F(21424)$，其中 $F(j)=\mathbb{E}_\nu[g^2/(g^2+j^2)]$。相对于所选参考，每个复矩的模误差至多 $0.020$，每次预解式的绝对误差至多 $4.18\times10^{-9}$，便有 $\nu(\{g_*\})>1/38$。经典 RH 将归一化零点幂化为单钟的单位相位。这一界用到连续编号的局部证书和窗外的解析估计。[§12.1 的共享预解式](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
-
-  两次预解式与常数的线性组合给出有界的非负函数
-
-  $$
-  h(g)=H\frac{(g^2-g_*^2)^2}{(g^2+5740^2)(g^2+21424^2)},\qquad H>0.
-  $$
-
-  它在 $g_*$ 二重消失，在两侧均随远离 $g_*$ 而增大。将它与前十八个复矩对应的实三角多项式组合，可构造中心点指示函数的逐点下界。在连续编号 $11390$ 至 $11470$ 上逐点作区间核验，在两端之外以 $h$ 的单调性和三角多项式的系数绝对值之和控制。用正谱权取平均，再扣除各读数误差，得到上述质量界。两次预解式及单钟矩能否从同一个物理作用量读出，仍是物理选点的一部分。[论证与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262907687)
+  加入随高度变化的读数后，可以分别问窗口内共有多少质量、其中一枚零点至少占多少。即使给定两处精确的振幅和导数，在允许高斯因子的配对整函数类中也可移动零点并保持相同的核矩阵。[附录 A 的三个有限读数算例](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings) 给出了窗口质量的极差、中心零点的正下界，以及整函数的插值构造。
 
 - **固定层位的方位辨识。**（`ARGUED`）取三个临界线上的合成高度 $g=(1/2,1,3/2)$，每层重数为一。按 [@thm-ou-ch03-fejer-gap] 的凯莱映射，令 $x_j=(1+4g_j^2)^{-1}$，则轴向坐标为 $1-2x_j$，横向半径为 $4g_jx_j$。第二次转动可在各层独立改变单位相位 $u_j$，轴向坐标和由它们计算的配对 Li 型和均保持原值。在同一校准坐标系中对两条横轴分别施加增益 $x_j^k/(4g_j)$，再逐层求和，得到复读数 $M_k=\sum_j x_j^{k+1}u_j$。只读精确的 $M_0$ 时，后两层总权为 $3/10$，第一层权为 $1/2$，故 $|u_1-v_1|\le6/5$。后两层的相位弦都取长度 $2$，反向抵消第一层的相位弦，即达此界。
 

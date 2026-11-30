@@ -9,6 +9,7 @@
 - [第三章 黎曼零点谱底座：费耶尔碰撞、兰道围道与候选零点窗](ch03-riemann-zeros-fejer-and-landau.md)
   - [3.2.1 零点实部权重与频率相位抵消](ch03-s02-real-part-weights-and-phase-cancellation.md)
   - [3.4.1.1 泊松制备与时钟读数](ch03-s04-poisson-preparations-and-clock-readouts.md)
+    - [3.4.1.1.1 各向同性弧对的终点与霍普夫观测](ch03-s04-s01-isotropic-arc-pair-observations.md)
 
 # 第二卷 第一问：规范耦合交汇、动能谱迹与希格斯门户
 
@@ -49,6 +50,7 @@
 - [终章 为什么零圆满比假大统一更有力量](coda.md)
 - [附录 A 复算仓库结构、核心脚本与证书索引](appendix-a.md)
   - [A.3 分章核心复算脚本与证书总索引](appendix-a-core-replay-certificates.md)
+  - [十九站高斯壳的壁点源](appendix-a-gaussian-wall-source.md)
   - [原生门的有理输入与精确直角](appendix-a-rational-orthogonal-gates.md)
   - [雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
   - [有限温转移谱的辨识与误差](appendix-a-transfer-spectrum.md)

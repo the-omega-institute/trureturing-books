@@ -366,6 +366,15 @@ $$
 
 Lean 验证了从带权系数平方和到半直线合成范数的[单素数幂支撑下界](lean:D5/S3/Observer/Hilbert/NymanPrimePowerGram.prime_power_weighted_gram_lower)。证明使用 [Balazard 的对偶向量构造](https://arxiv.org/html/1812.04309v1#Thmprop2)所得的完整跳跃能量界。系数控制常数只取决于 $p$。例如 $p=2$ 时可用 $45/4$。若要将此常数用于上面的加权残差证书，实际误差向量 $d=r/s-b_*$ 也必须满足相同的支撑条件。
 
+**有限素数支撑下的最优跳跃下界。** 固定有限素数集 $S$。设每个非零 $c_i$ 的下标 $i$ 的素因子都在 $S$ 内，因此即使 $S=\varnothing$，下标 $1$ 仍可使用。完整跳跃能量的[最大下界常数](lean:D5/S3/Observer/Hilbert/NymanSmoothJumpSharpness.smooth_jump_lower_optimal)为
+
+$$
+\sum_{m\ge1}|J_m(c)|^2\ge C(S)\sum_{i=1}^K|c_i/i|^2,
+\qquad C(S)=\frac{\pi^2}{6}\prod_{p\in S}\frac{p-1}{p+1}.
+$$
+
+矩阵元 $G_{ij}$ 按 $p\in S$ 分解为 $p^{-|v_p(i)-v_p(j)|}$ 的乘积。单素数几何核的下界相乘，再限制到实际下标，矩阵不等式仍成立。要逼近等号，取遍下标 $i=\prod_{p\in S}p^{a_p}$，其中 $0\le a_p\le L$。在这些下标上设 $b_i=(-1)^{\sum_{p\in S}a_p}$，其余项取零。此时比值 $b^*Gb/\sum_i|b_i|^2$ 按素数分解为乘积。随 $L$ 增大，每个因子趋于 $(p-1)/(p+1)$。空集的乘积为 $1$，只在下标 $1$ 取非零系数即可达到等号。由跳跃能量的比较式可得 $\|T_Kc\|_2^2\ge (C(S)/5)\sum_i|c_i/i|^2$。这个合成范数不等式的最优常数在此仍待确定。
+
 **实际零尾基的有限阶梯证书。** 固定 $K\ge2$。对显式基 $Z_k=e_k-e_1/k$（$2\le k\le K$），其函数 $\psi_k=\rho_k-\rho_1/k$ 在倒数整数区间上恰为常数：
 
 $$
