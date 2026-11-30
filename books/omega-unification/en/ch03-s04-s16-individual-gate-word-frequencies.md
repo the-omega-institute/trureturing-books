@@ -236,6 +236,24 @@ At positive height offset, at most one prime can satisfy $\lambda_p s\in \tfrac1
 | One prime at an integer or half-integer phase | $4$ | $32$ |
 | One prime at an odd quarter-multiple | $2$ | $2$ |
 
+### Computing the Conditional Graphs Between Half-Cell Offsets {#ou-poisson-word-height-reference-half-cell-graphs}
+
+`ARGUED` At arbitrary depth, use the $n=2^{d+1}$ equal cells of one phase circle. Reduce the cell index $k$ modulo $n$. Its folded bin index $b(k)=\min(k,n-1-k)$ determines the coordinate word in the cell interior. At an exact cosine zero, assign that bit its specified nonnegative value. For a fixed shift the source and shifted cell boundaries have Haar measure zero. For a phase shift $q\ge0$ write $nq=a+\beta$ with $a$ integral and $0\le\beta<1$. If the initial position inside cell $k$ is $y\in[0,1)$ in units of the cell width, the shifted cell indices before folding are
+$$
+k+a+\lfloor y+\beta\rfloor,\qquad
+k-a+\lfloor y-\beta\rfloor.
+$$
+The two thresholds in $y$ are $1-\beta$ and $\beta$. Under Haar measure $y$ is uniform in its source cell. The corrections to the starting pair $(k+a,k-a)$ have the following weights.
+
+| Fractional shift | Ordered corrections | Weights in the same order |
+| --- | --- | --- |
+| $0\le\beta\le1/2$ | $(0,-1)$, $(0,0)$, $(1,0)$ | $\beta$, $1-2\beta$, $\beta$ |
+| $1/2\le\beta<1$ | $(0,-1)$, $(1,-1)$, $(1,0)$ | $1-\beta$, $2\beta-1$, $1-\beta$ |
+
+Fold both shifted cells and add the weights of coinciding output pairs. Conditional on a folded source label $u$, the two original cells $u$ and $n-1-u$ have equal mass. Averaging their two rows of pair laws gives the coordinate law at that source label. The six coordinate laws multiply because the Haar phases are independent and the source word specifies one folded label in each coordinate.
+
+For the height offset $s$, use $q_p=\lambda_p s$ in coordinate $p$. A conditional pair probability is polynomial of degree at most six on each open interval cut out by $2n\lambda_p s\in\mathbb Z$. The individual row weights are positive or identically zero throughout such an interval. The support, all the conditional graphs and their union are therefore constant there, as are the two minimum reference alphabet sizes. At a boundary the displayed weights give the graph by retaining pairs of positive mass.
+
 ### Testing Stability with Symmetric Readings {#ou-poisson-word-symmetric-stability}
 
 `ARGUED` Compare the three words at $\gamma-h$, $\gamma$, and $\gamma+h$. For a single phase displacement $s$, set $r=\operatorname{dist}(s,\mathbb Z)$. Their Haar agreement probability is
