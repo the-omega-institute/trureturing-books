@@ -605,6 +605,16 @@ $$
 
 Since $x\cot x$ decreases strictly on $(0,\pi/2)$, we have $G'(z)=a\cot(az)-b\cot(bz)<0$. The right side decreases strictly with $\lambda$ and vanishes at $\lambda=1/2$. One rectangle of known dimensions, two labeled preparations and two trace readings therefore determine the connection uniquely within this interval. Exchanging the preparation labels transforms the answer to $1-\lambda$. At $\lambda=0,1$ every closed-loop frame returns, and separating those two endpoints requires an open-path frame comparison or a torsion measurement.
 
+`ARGUED` When two arc lengths identify the connection parameter, what phase resolution does the instrument need? In the same unit-quaternion model, take a first arc of angular length $h$ along $i$, transport $j$ along it, then follow that direction through a fixed angle $0<b<\pi$. The endpoint is $e^{(1-\lambda)hi}e^{bj}e^{\lambda hi}$. Its signed $j,k$ components divided by $\sin b$ give the phase $(1-2\lambda)h$ modulo $2\pi$. Use first-leg lengths $h=a$ and $h=ra$, with $a,ra\in(0,\pi)$ and $r>0$. Allow an independent angular error of at most $\delta$ in each phase, measured by shortest circular distance.
+
+For two candidate parameters put $x=a|\lambda-\lambda'|/\pi$. Fix an integer $N\ge1$ and consider gaps $1/2\le x\le N+1/2$. The first error radius at which two candidates in this gap band can give the same reported readings is
+$$
+\delta_N=\frac{\pi}{1+r}\min_{1\le n\le N}\|rn\|_{\mathbb Z},
+$$
+where $\|y\|_{\mathbb Z}$ is the distance to the nearest integer. The largest coordinate distance between the true phase records is $2\pi\max(\|x\|_{\mathbb Z},\|rx\|_{\mathbb Z})$. Choose nearest integers $n,m$ to $x,rx$, resolving endpoint ties so $1\le n\le N$. Then $|rn-m|\le(1+r)\max(\|x\|_{\mathbb Z},\|rx\|_{\mathbb Z})$. For equality, choose a minimizing $n$, take $m$ nearest to $rn$, and put $x=(n+m)/(1+r)$. The errors $x-n$ and $rx-m$ are opposites and $|x-n|\le1/[2(1+r)]$, so $x$ lies in the stated band. Each instrument can report the midpoint of the shorter arc between its two possible readings at exactly half the separation.
+
+For $r=\sqrt2$ and $N=12$, checking $n=1,\ldots,12$ gives $n=12,m=17$. The radius is $\pi(17-12\sqrt2)/(1+\sqrt2)\approx0.0383064$ radians. Smaller errors distinguish every pair with a gap in this band. With no upper bound on the parameter gap, even an irrational ratio permits arbitrarily far apart parameters with arbitrarily close phase records. Among $0,r,\ldots,Nr$ modulo one, two of the $N+1$ points have circular spacing at most $1/(N+1)$. For irrational $r$, integer differences giving spacings tending to zero must be unbounded. This error model concerns phases read from signed frame components.
+
 ### When do one direct arc and two orthogonal legs transport the same frame? {#ou-native-direct-broken-frame-alias}
 
 `ARGUED` Compare the two routes in a triangle directly. In left coordinates let the leg increments be $g=e^{aU}$ and $h=e^{bV}$ with nonparallel unit imaginary axes $U,V$ and $0<a,b<\pi$. The direct short arc has increment $gh$ and angle $0<d<\pi$. Use the logarithm of each short arc to define real powers. For the bi-invariant connection $\nabla^\lambda$, the two full tangent-frame transports agree exactly when at least one of the following conditions holds:
