@@ -281,7 +281,9 @@ $$
 
 对 $E_F$ 作极化。标准表示的张量平方分解为自旋零和二所在的对称部分，以及自旋一所在的反对称部分。对九个矩阵元读数的能量求和，得到正常数 $\sum_{r=d,e}\|B_r\|_{\mathrm F}^2$。自旋一的右侧映射是 $\sum_{r=d,e}\operatorname{cof}(B_r)$，像空间为 $\operatorname{span}(u,v)$，故可见六个自旋一矩。
 
-自旋二的右侧映射在对称无迹矩阵 $Y$ 上的伴随为 $Y\mapsto B_d^{\mathsf T}YB_d+B_e^{\mathsf T}YB_e$，取值为对称矩阵。若其值为零，则两个加数的像均在两轴垂直平面的交线 $\mathbb R\nu$ 上，故可写成 $\pm t\nu\nu^{\mathsf T}$。$B_r$ 在相应平面上可逆，且 $\nu^{\mathsf T}B_r^{-1}\nu=1/2$。从两个平面分别求 $\nu^{\mathsf T}Y\nu$ 得 $t/4=-t/4$。因此 $Y$ 的二次型在两平面上都消失，只能是 $(u\cdot x)(v\cdot x)$ 的倍数。此处 $u\cdot v=662/1187\ne0$，无迹条件迫使该倍数为零。因此全部二十五个自旋二矩可见。连同常数和自旋一，合计三十二维，余下的三个一阶矩沿右侧的 $\nu$ 方向。
+自旋二的右侧映射在对称无迹矩阵 $Y$ 上的伴随为 $Y\mapsto B_d^{\mathsf T}YB_d+B_e^{\mathsf T}YB_e$，取值为对称矩阵。若其值为零，则两个加数的像均在两轴垂直平面的交线 $\mathbb R\nu$ 上，故可写成 $\pm t\nu\nu^{\mathsf T}$。$B_r$ 在相应平面上可逆，且 $\nu^{\mathsf T}B_r^{-1}\nu=1/2$。从两个平面分别求 $\nu^{\mathsf T}Y\nu$ 得 $t/4=-t/4$。因此 $Y$ 的二次型在两平面上都消失，只能是 $(u\cdot x)(v\cdot x)$ 的倍数。对未圆滑的有理闭路，单位轴满足 $u\cdot v=662/1187$。对固定圆角闭路，在模 $1009$ 的特化 $\sqrt3\mapsto149$、$\sqrt{14}\mapsto425$、$\sqrt{1+s^2}\mapsto229$ 下，两项相对旋转的反对称部分给出轴向量 $(599,215,304)$ 与 $(201,428,598)$。圆角与测地线公式的分母在该特化下均可逆。两向量点积的余数为 $701$，故固定圆角闭路的两轴点积也非零。两种情形下，无迹条件都迫使该倍数为零。因此全部二十五个自旋二矩可见。连同常数和自旋一，合计三十二维，余下的三个一阶矩沿右侧的 $\nu$ 方向。
+
+在仓库根目录运行 `python3 books/omega-unification/replay/native-rounded-axis-certificate.py` 可复算圆角闭路的轴向量。
 
 ## Haar 矩的公分母与局部化整除条件 {#ou-s3-native-haar-moment-denominators}
 
