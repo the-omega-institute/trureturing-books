@@ -159,6 +159,10 @@ $$
 
 换一段高度带，即使两种读数都可调节制备尺度，最佳间距仍严格有别。取 $H=31$、$\Delta=48/5$，从 $\gamma_5$ 到 $\gamma_{14}$ 的十个正 ζ 零点给出 24 对合格点。完整报告在最佳尺度 $\lambda\approx103.92184$ 时，$(\gamma_{10},\gamma_{14})$ 与 $(\gamma_8,\gamma_{11})$ 的弦并列最短，长度约为 $0.1996281$。离开交点向任一侧调节，分别会缩短其中一条弦。对单轴报告，同样两条弦在包含最优尺度的区间内给出凸包距离的上界。区间外，其中一条弦长即可给出更小的上界。凸包距离在 $\lambda\approx103.30499$ 达到最大值，约为 $0.1991618$。当报告误差为 $399/4000$ 时，采用最佳尺度的完整报告能区分所有合格点对。任一单轴设置都允许某一对共用报告。 [严格分辨差距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286158566) · [完整报告的最优尺度](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286234373) · [单轴的最优尺度](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286346919)
 
+对至少有一对合格点的任意有限字典，完整报告的最佳尺度唯一。令 $p=(\lambda/2)^2$，最小弦长的平方倒数等于所有合格点对的 $(p+x^2+y^2+x^2y^2/p)/(4(y-x)^2)$ 的最大值。这个最大值函数严格凸，且在 $p>0$ 的两端发散。取其最小点时，若存在一条最短弦 $d_*$ 满足每一条合格弦 $d$ 都有 $d_*\cdot d\ge\|d_*\|^2$，沿 $d_*$ 读出就能保留完整间距。这也是等值的必要条件。两条不同的弦并列最短就会产生损失，因为弦长与方向一起确定其端点对。
+
+在高度比为二的带内，最佳单轴间距始终保留完整报告最佳间距的至少 $2\sqrt2/3$。在完整报告最佳尺度上，沿弦方向角区间的中线读出就可达到这个保证。这个比例在有限高度字典中是锐的。对高度 $1,1+e,2-2e,2$，取 $\Delta=e$，当 $e\downarrow0$ 时，完整报告的最佳间距为 $(2\sqrt2/3)e+O(e^2)$，单轴最佳间距为 $(8/9)e+O(e^2)$。两条靠近带端的短弦决定这两个首项。 [等值判据](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286488954) · [锐界计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286554760)
+
 ## 3.4.1.1.9.2 缩短弧时，零点相位比较还剩多少分辨率？ {#readout-ou-native-frame-phase-gram}
 
 `ARGUED` 取这个有理直角三角形的输运角，使用固定增益 $g>0$ 和中心对称的带符号零点谱。记录同一纵标 $\Gamma$ 的 $m\geq2$ 个相位 $e^{ijt\Gamma}$，其中 $0\leq j<m$，$t=g\Phi$。相位的 Gram 矩阵为 $G_{jk}=F_\eta((j-k)t)$。平坦输运给出全一矩阵。若 $t>0$，经典 RH 下全带宽谱的每个零点都有正质量，且其纵标相位在圆周稠密。因此任一非零的有限相位多项式均有正的平均模方，$G$ 严格正定。
