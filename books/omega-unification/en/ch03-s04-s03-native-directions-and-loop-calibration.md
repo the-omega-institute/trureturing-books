@@ -123,6 +123,18 @@ $$
 
 The derivatives are evaluated at the center. Central inversion takes one split's phase region to the disk complement of the other, so the integration weight for $Q$ is odd and bounded by one in magnitude. Either split has area first moment $rsR(\pi e/2+2n)$. For the clock, the signed arclength first moment of $D_p$ is $4sR\,n$. The half turn removes all even terms. Integrating the cubic Taylor remainder over the disk or the arcs gives the error bounds. If each phase and timing measurement has absolute error at most $\epsilon,\eta$ respectively, add $3\epsilon,2\eta$ to the respective bounds. A further quarter turn supplies the orthogonal directional measurements.
 
+`ARGUED` Can a positive clock density $w$ and a measured phase curvature density $k$ describe length and parallel transport for the same local metric? Requiring the clock to measure $w\,ds$ gives $g=w^2(dx^2+dy^2)$. Assume additionally that the phase measures Levi-Civita rotation of an oriented tangent frame, with calibrated sign and gain. Take the positive-loop rotation flux to equal Gaussian curvature times metric area. On a simply connected disk the loop readings are compatible exactly when
+
+$$
+k=-\Delta\log w .
+$$
+
+Indeed the Gaussian curvature is $-w^{-2}\Delta\log w$ and the area form is $w^2dx\,dy$. If the equality holds, the two connection forms differ by a closed form on the disk, hence by an exact differential, giving equal phase around every loop. Conversely, if fluxes agree on all sufficiently small disks, division by disk area and passage to the limit give pointwise equality. Open-path phases also require endpoint frames. [Conformal curvature equation](https://arxiv.org/pdf/0801.2866)
+
+In the Hopf chart of §38.18, $k(z)=2/(1+|z|^2)^2$. A compatible clock is $w_*(z)=(1+|z|^2)^{-1/2}$. All compatible positive clock densities are $w_*e^h$ with $\Delta h=0$, since the logarithms of any two solutions differ by a harmonic function. If radial symmetry on a disk centered at the origin and smoothness at the center are also required, a radial harmonic function must be constant. Then $w(0)=1$ uniquely selects $w_*$. A constant planar clock density gives zero metric curvature, while the chart's Hopf flux is everywhere positive. Independently calibrated timing and phase transport can realize these two observations together.
+
+For the radial solution $w_*$, compare an outer semicircle of radius $R$ centered at the origin with the inner pair. Fix $0<p<1$ and set $r=pR,s=(1-p)R$. The arclength integral of $|z|^2$ is $\pi R^3$ on the outer arc and $\pi R(r^2+s^2)$ on the inner pair. Integrating $w_*=1-|z|^2/2+O(|z|^4)$ gives outer time minus inner time equal to $-\pi p(1-p)R^3+O(R^5)$. This timing reading distinguishes the radial common metric from constant planar speed.
+
 ### What is preserved after repeated S-arcs? {#ou-s-arc-repeated-observations}
 
 `ARGUED` Which equal-arrival S-arcs have the same labeled frame returns as the outer semicircle? Use the same endpoint calibration for both and compare their relative fiber multiplier $e^{-i\Phi_R(p)}$ with the identity. The complete labeled return data have root-mean-square difference $|\sin\Phi_R(p)|/\sqrt8$. In one traversal with $0<p<1$ the difference can vanish only at $\Phi_R=\pi$, since $0<\Phi_R<F_R<2\pi$. This occurs for exactly one fraction if $a=R^2>1$, namely
