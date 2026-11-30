@@ -266,6 +266,18 @@ Indeed, if both sines had unit magnitude, their phases would sum to an integer m
 
 Measure the same connection at $h_1=\pi/(3\sqrt2)$ and $h_2=\pi/(3\sqrt3)$. Both squares return the frame exactly when $\lambda=0$ or $\lambda=1$. If $\lambda h_i$ is an integer multiple of $\pi$ at both scales, their irrational ratio forces $\lambda=0$. Choosing $(1-\lambda)h_i$ twice forces $\lambda=1$. A mixed choice gives $1=3m\sqrt2+3n\sqrt3$ for integers $m,n$, contradicting rational linear independence of $1,\sqrt2,\sqrt3$. Both remaining connections have zero curvature and give equal transport along any two paths with common endpoints on the spinor sphere. Dividing the two lengths $h_i$ by any common positive integer preserves the argument. Thus the two-scale criterion works in arbitrarily small angular neighborhoods with exact frame readings.
 
+Can the two exact readings uniformly exclude large curvature at finite resolution? Fix the two lengths above, take convergents $n/m$ to $\sqrt{2/3}$ and choose $\lambda=3m\sqrt2$. The first square returns its frame exactly. On the second, $|m\sqrt{2/3}-n|<1/m$ gives $|\sin(\lambda h_2)|\leq\pi/m$. Measure departure by the trace defect $E=3-\operatorname{tr}H=16s^2(1-s^2)$. The second reading satisfies $E\leq16\pi^2/m^2$, while the curvature coefficient $|\lambda(\lambda-1)|$ grows without bound as $m$ increases.
+
+If a prior bound $|\lambda|\leq L$ is available, a single square with any $0<h\leq\pi/[4(L+1)]$ gives the following resolution estimate:
+
+$$
+\frac{192}{\pi^4}\lambda^2(1-\lambda)^2h^4
+\ \leq\ E\ \leq\
+16\lambda^2(1-\lambda)^2h^4 .
+$$
+
+Both phase magnitudes are then at most $\pi/4$, giving $|s|\leq1/2$. Apply $2|x|/\pi\leq|\sin x|\leq|x|$ to each factor. An experimental upper bound $\delta$ for $E$ gives $|\lambda(1-\lambda)|\leq\pi^2\sqrt{\delta/192}/h^2$. Maintaining the same curvature resolution as the arcs shrink requires the absolute trace error to decrease at least as fast as $h^4$.
+
 ### Does origin-free ternary comparison determine the fourth corner? {#ou-native-ternary-rectangle}
 
 `ARGUED` In the quaternion representation of AXIOM-Ω in §39.1 of *Quantum Geometry*, the ternary operation is $[X,Y,Z]=X\bar YZ$ and the reading is $\kappa_\Omega(X,Y)=(1+\langle X,Y\rangle)/2$. Label the rectangle $Q=q_\pm,A=C_iQ,B=C_jQ,C=C_kQ$. Reflecting the $k$ coordinate carries all four vertices for one input to their counterparts for the other, so every pairwise reading agrees. Complete the three known vertices $A,Q,B$ in both orders and compare the predictions with the measured corner $C$. Then
