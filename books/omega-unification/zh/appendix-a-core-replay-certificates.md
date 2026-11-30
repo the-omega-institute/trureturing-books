@@ -67,6 +67,16 @@ $$
 
 平方后，三个余弦平方中的常数项给出 $L$ 倍单次方差的极限 $\sigma_2^2\approx 0.0255640732$。取 $N\sim100L^5/s^2$，书面推导给出 $\Delta\sim C_2s/L^3$，其中 $C_2\approx 0.0266452084$，而 $\sqrt{NL}(\widehat\Delta-\Delta)$ 趋于方差为 $\sigma_2^2$ 的中心正态分布。正确读出正号的概率因此趋于 $\Phi(10C_2/\sigma_2)$，落在 $95.21\%$ 与 $95.23\%$ 之间。 [六时刻推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263635428)
 
+## 能量分位数与费米气体的含时核 {#sec-ou-appa-fermi-energy-quantiles}
+
+将[第 3.2 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)的单区间占据平移到 $I=[-a,a]$，$a=1/2$，另设一维零温、单带、无自旋自由费米气体，取 $\hbar=1$。比较偶的 $C^2$ 色散 $\varepsilon_0(p)=p^2$ 与 $\varepsilon_1(p)=p^2+g(p)$，两者曲率均介于 $1$ 与 $3$。在转移 $q$ 下，出射深度 $y\in[0,q]$ 对应的激发能量为 $\varepsilon(a+y)-\varepsilon(a-q+y)$，随 $y$ 严格递增。让两条色散共用一个正探针，其权重最大与最小之比至多为 $3$。在秩 $r=1/4,1/2$ 处，动量分位数的校准区间是 $[rq-\eta/2,rq+\eta/2]\cap[0,q]$，取 $\eta=1/4096$。
+
+取 $A=\eta^2/5120$。令 $\psi(u)=10z^3-15z^4+6z^5$，其中 $z=\min\{1,\max\{0,u-1\}\}$，并令 $F(v)=\sum_{k\ge0}\psi(64v/2^k)$。在 $I$ 内取 $g(p)=AF(a^2-p^2)$，在外侧取 $g(a+y)=A[F(y)+5W(y)]$，沿原点作偶延拓。$W$ 在 $y\le 8\eta$ 时为零，其后以 $\eta$ 为周期，用同一隆起函数 $64v^3(1-v)^3$ 在两个半周期内依次取正、负号，每个半周期的局部坐标 $v$ 从 $0$ 走到 $1$。
+
+预先选定转移 $\eta,40\eta,64\eta,65\eta,1/17,1/3,1$。在 $q=1$ 时，$g(a+y)-g(a-q+y)$ 在下列两段各自的两端异号。以 $(y-rq)/\eta$ 表示，秩 $1/4$ 的区间为 $[-549/8192,-137/2048]$，秩 $1/2$ 的区间为 $[-729/8192,-91/1024]$。在其余转移也能在各自的校准区间内选取零点。用两个零点把 $[0,q]$ 划为三段，给三段分配探针质量 $1/4,1/4,1/2$，各段内密度取常数。两条色散因此在七个转移上给出相同的两项能量分位数。在 $q\le16\eta$ 时取零偏移，其余转移处对分位数相对 $rq$ 的偏移作连续插值，密度比仍在约束内。
+
+在 $|p|\le1/4$ 上，$a^2-p^2\ge3/16$，已有三个二倍深度层级各贡献 $A$。令 $K_\varepsilon(0,1)=\int_I e^{-i[\varepsilon(p)-\varepsilon(a)]}\,dp$。对占据区间作有理上下和，得到两核虚部之差的绝对值介于 $3513\times10^{-14}$ 与 $3666\times10^{-14}$。把 $\eta$ 缩小到四分之一，中央区间便多出两个完整层级，每个层级的高度变为原来的 $1/16$。[分位数包围、曲率界与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264438434)
+
 ## Wilson 临界窗口的相位积分 {#sec-ou-appa-wilson-critical-window}
 
 [第 13.1 节](ch13-winding-ladder-and-joint-vacuum.md#def-ou-ch13-wilson-winding-action)的固定 $105$ 圈见证在单位辐边下有两个相位极小点 $\pm t_*$。固定权重复算的 `verify()` 以 `minimum_order_weights` 构造 105 圈见证，再调用 `global_cover()`。相位覆盖逐格排除能量较高或梯度不为零的格子，余下格子落在这两个小方框内，两框中 Hessian 均正定。单位辐边下，反射对称性和权重方程给出两个驻点。原生软化为正时，负相位框中每一点的能量均严格高于其反射的能量，因此有限高度只有 $t_*$ 取得全局最小值。[固定 105 圈相位覆盖复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-height-independent-flavor-vacuum.py)
