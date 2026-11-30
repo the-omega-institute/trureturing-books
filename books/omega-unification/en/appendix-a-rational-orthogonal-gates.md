@@ -164,3 +164,27 @@ For a fixed nonzero ordinate $\gamma$, $F(t)=e^{i\gamma t}$ has $u/b\to0$. The o
 `ARGUED` For the input-frame average used above, how many different native preparations are necessary? Overall spinor sign does not change its rotation, so combine antipodal inputs from the $24$ Hurwitz units into $12$ rays. Suppose the average of $R_q^T M R_q$ is required to equal $(\operatorname{tr} M)I_3/3$ for every real matrix $M$. Then **every one of the twelve rays must have weight $1/12$**. Each ray acts on coordinates by one of three cyclic permutations with one of four sign patterns of product $1$. The tests on diagonal matrix units require total weight $1/3$ in each permutation. For an off-diagonal matrix unit each permutation contributes to its own entry. Its sign is a product of two signs, equal to the third sign. The tests therefore require three vanishing weighted sign sums in each permutation. Inverting these sums together with the total weight gives four equal probabilities within that permutation.
 
 This calibration has a sharp finite tolerance. If every matrix-unit test is accurate to $\eta$ in each entry, every ray probability differs from $1/12$ by at most $\eta$. Indeed each probability is one quarter of the permutation weight plus its three appropriately signed sums, all four terms enclosed to accuracy $\eta$. Omitting one ray therefore costs at least $1/12$ in some tested entry. The bound is attained by leaving the other three weights in its permutation unchanged and distributing the missing mass equally among the eight rays of the other two permutations. This minimum concerns a single distribution that calibrates the entire conjugation average.
+
+## An exact spectral certificate for spins two through forty-eight {#ou-s3-native-spin-certificate-replay}
+
+[Two comparisons at a common clock time](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-spin-certificate)
+
+`ARGUED` For the same rational loop pair, the largest spin-one eigenvalue is $\lambda_1=14302/15625$. Let $S_\ell$ be the spin-$\ell$ average of $d,d^{-1},e,e^{-1}$, and put $n=2\ell$ and $m=n+1$. Represent a quaternion $q=(w,x,y,z)$ by
+
+$$
+U(q)=\begin{pmatrix}w+ix&y+iz\\-y+iz&w-ix\end{pmatrix}.
+$$
+
+Compute the degree-$n$ symmetric power of $U(q)$ in the monomial basis $e_1^{n-j}e_2^j$. The $j$th monomial is the equally weighted average of $\binom{n}{j}$ orthogonal tensors, so the Gram matrix is $\Gamma=\operatorname{diag}_{0\le j\le n}(\binom{n}{j}^{-1})$. With $D=15625$, all four matrices $DU(q)$ have Gaussian integer entries.
+
+Let $B$ be diagonal with $B_{jj}=2^{\lfloor\frac12\log_2\binom{n}{j}\rfloor}$. The exponent uses the binomial coefficient itself. Multiplying the Gram matrix by $B$ on both sides gives $B\Gamma B$ with diagonal entries in $(1/4,1]$. Set
+
+$$
+M=B\Gamma(\lambda_1 I-S_\ell)B.
+$$
+
+Use integer division to round the real and imaginary parts of each upper-triangular entry of $2^{32}M$ down to integers. Reflect by Hermitian symmetry to obtain $R$. Each entry error has modulus less than $\sqrt 2$. The error matrix is Hermitian, so the maximum absolute row sum yields $\|R-2^{32}M\|_{\mathrm{op}}<\sqrt 2\,m<2m$. Positive definiteness of $R-2mI$ therefore implies that of $M$.
+
+Apply Bareiss elimination over the Gaussian integers to $R-2mI$. Its successive pivots are the leading principal minors. Each step checks that the pivot is positive real and that the divisions are exact. All $2397$ leading principal minors for $2\le\ell\le48$ are positive. Sylvester's criterion and diagonal congruence put the largest eigenvalue in each of those spins strictly below $\lambda_1$. The sharp constant for the two comparisons is therefore $125/(42\sqrt3)$ at every bandwidth $1\le L\le48$, with equality in spin one.
+
+Run `python3 books/omega-unification/replay/native-comparison-spin-certificate.py` from the repository root to replay each spin block.

@@ -350,34 +350,9 @@ $$
 
 由于 $s^2b^2=(1+c)(1-\lambda_1)>1-\lambda_1$，对角块在零和空间上的特征值也严格小于 $\lambda_1$。因此，对指定的有理闭路对，带宽至多二的读数在去掉 Haar 均值后仍满足同一不等式，锐常数为 $125/(42\sqrt3)$。前述线性读数仍达到等号。
 
-### 自旋二至二十四的精确谱证书 {#ou-s3-native-finite-spin-certificate}
+### 有限带宽的精确谱证书 {#ou-s3-native-finite-spin-certificate}
 
-`ARGUED` 对同一有理闭路对，自旋一的最大特征值为 $\lambda_1=14302/15625$。取 $D=15625$，把四个相对旋转 $d,d^{-1},e,e^{-1}$ 提升为单位四元数。将 $q=(w,x,y,z)$ 表为
-
-$$
-U(q)=
-\begin{pmatrix}
-w+ix&y+iz\\
--y+iz&w-ix
-\end{pmatrix}.
-$$
-
-自旋 $\ell$ 由 $U(q)$ 的 $n=2\ell$ 次对称幂给出。$n$ 为偶数，所以对称幂在四元数提升换号时取相同值，因而定义了 $SO(3)$ 的表示。在基 $e_1^{n-j}e_2^j$ 中，第 $j$ 列由矩阵两列所给线性形式的 $n-j$ 次幂与 $j$ 次幂相乘展开。单项式对应于 $\binom{n}{j}$ 个彼此正交的张量的等权平均，其范数平方为 $\binom{n}{j}^{-1}$。因此 Gram 矩阵为 $\Gamma=\operatorname{diag}_{0\le j\le n}(\binom{n}{j}^{-1})$。
-
-若 $S_\ell$ 是这四个相对旋转在自旋 $\ell$ 上的平均，令 $C=\operatorname{lcm}_{0\le j\le n}\binom{n}{j}$。待检验的 Hermitian 矩阵为
-
-$$
-H_\ell=4D^{n+1}C\,\Gamma(\lambda_1I-S_\ell).
-$$
-
-每个 $D U(q)$ 的矩阵元是高斯整数，所以上式清除了所有分母。以 $B^{(0)}=H_\ell$ 开始 Bareiss 消元。第 $k$ 步主元为 $\Delta_{k+1}=B^{(k)}_{kk}$，即前 $k+1$ 行列的主子式。令 $\Delta_0=1$，则对 $i,j>k$ 的更新为
-
-$$
-B^{(k+1)}_{ij}=
-\frac{\Delta_{k+1}B^{(k)}_{ij}-B^{(k)}_{ik}B^{(k)}_{kj}}{\Delta_k}.
-$$
-
-这是行列式恒等式给出的精确除法。逐步检查主元为实数且高斯整数除法整除。自旋 $2\le\ell\le24$ 的全部 $621$ 个顺序主子式均为正，故 Sylvester 判据给出这些自旋上的最大特征值严格低于 $\lambda_1$。因此两项比较的常数 $125/(42\sqrt3)$ 在 $1\le L\le24$ 的每个带宽上都有严格的最优性证书，等号仍由自旋一读数达到。
+`ARGUED` 对这对有理闭路，双比较的锐常数在每个 $1\le L\le48$ 都是 $125/(42\sqrt3)$，由自旋一的读数达到。对自旋二至四十八，整数消元证书将各块的最大特征值严格压在 $\lambda_1=14302/15625$ 以下。[平衡矩阵与精确谱证书](appendix-a-rational-orthogonal-gates.md#ou-s3-native-spin-certificate-replay)
 
 ### 带限读数的有限共同标架检验 {#ou-s3-native-finite-common-frame}
 
