@@ -468,6 +468,18 @@ $$
 
 where $\pi,B$ are evaluated at the corner. For instance, the unit-weight squared masses $(u,v,v)$ give $t_0=2/3$. With $S=2$ and $(r_P,r_Q,r_W)=(3/8,1/4,1/2)$ the right-hand side is $1-(27/64)\epsilon^{2/3}+O(\epsilon^{4/3})$. This is a hand derivation for a fixed field table and external scale under the criticality condition.
 
+When the field table approaches criticality as the readings become more precise, the leading term also changes. Write $L_1=J_6'(t_0)$. Suppose the positive field coefficients shared by the two candidates tend to critical values, with $M\to M_*\ne0$ and $L_1/(M\epsilon^{2/3})\to\xi\in\mathbb R$. A star denotes a limit. Keep $S$, the external scale, and the ratios between the difference bounds fixed. Then $\ell_{\max}/\epsilon^{1/3}$ tends to the unique positive root $h$ below.
+
+$$
+\frac{h^3}{4}+\xi h=
+\frac{3K_*r_P/S+\lambda_{\rm c}r_Q/S^2+r_W/S^3}{|M_*|},
+\qquad \lambda_{\rm c}=\frac{3K_*}{R_{0,*}} .
+$$
+
+Choose $\lambda=3(c+Mt_0)/(a+b)$ to remove the quadratic term from $J_6-\lambda R$. Its exact secant difference is $\ell[L_1+M(3(m-t_0)^2+\ell^2/4)]$. At separations on the scale $\epsilon^{1/3}$, the second- and fourth-moment difference bounds together give $m-t_0=O(\epsilon^{2/3})$. Both the linear and cubic terms therefore contribute to the leading term. Retaining the slope term in the elimination above, the same signed corner of the difference box still attains the maximum for sufficiently small errors. The derivative at the positive root is strictly positive, and the reconstructed shares tend to the interior point $t_{0,*}$. This is a hand derivation.
+
+When $L_1/M<0$ and is sufficiently close to zero, the two shares $t_0\pm\sqrt{-L_1/M}$ at fixed $P=S$ give identical $Q,W$, so even exact readings cannot distinguish them. Take squared shapes $1$ in the odd sector and $7/8,9/8$ in the even sector with unit weights and $S=1$. The shares $112/193,144/193$ give the common readings $(1,67/193,899137/7189057)$.
+
 The choice of field table matters. Give the odd sector squared shapes $1,3,5$ with multiplicities $1,6,1$, and the even sector squared shapes $2,4$ with multiplicities $4,4$. Both sectors have first three power sums $24,80,288$, so exchanging $u,v$ preserves all three readings. Their fourth power sums are $1112,1088$, and the eighth moment distinguishes the two assignments whenever $u\ne v$. How an action selects the readings dynamically remains open.
 
 Even a reading of every squared mass can leave its sector assignment ambiguous. Consider one odd mode and $n\ge2$ even modes, all of unit weight, with known positive squared shapes. Two different scale pairs giving the same multiset must have different even scales. At the smaller even scale, order the even squared masses as $e_1\le\cdots\le e_n$. At the larger they are $re_1,\ldots,re_n$ for some $r>1$. The first list has an excess at $e_1$ and the second at $re_n$, so the odd mode in each assignment must supply the missing endpoint. Removing the endpoints leaves two equal sorted lists, hence $e_{j+1}=re_j$. Conversely, if the even squared shapes and the entire measured spectrum are strict geometric progressions with the same ratio, the even modes can occupy either the first or the last $n$ entries. These are the only two assignments. In particular, if any two even modes have the same squared shape, every compatible record determines a unique pair of scales.

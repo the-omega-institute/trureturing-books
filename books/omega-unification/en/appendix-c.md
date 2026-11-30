@@ -38,7 +38,13 @@ A window of width fraction $\ell$ has continuous intensity profile $I_\ell(z)=2(
 
 Now use width fractions $(2,3,4,5,6)/20$. Any two explanations share at least three good channels. Label those channels $i,j,k$ in order of increasing width and take the ratio $(Y_j-Y_i)/(Y_k-Y_i)$ to eliminate the background and gain. For these widths every triple has total intensity span $D=P_k-P_i$ greater than $7/500$, and the derivative of the ideal ratio $(P_j-P_i)/D$ with respect to $z$ is greater than $19/5000$. At $\eta=10^{-6}$ the successive intensity gaps preserve the order, and the observed ratio differs from the ideal ratio by at most $2\eta/D$. The midpoint of the range of compatible detunings has error at most $5/133$ radians. Fitting with the continuous profiles increases the error budget by $10^{-12}$ and still leaves a compatible span below $0.076$ radians.
 
-To apply these fixed-detuning readings on the sphere, take a fixed frame and polar angle $\theta=\pi/3$ and independently calibrate $z=2\pi+2\phi$ on a nonpolar azimuth chart. The first orthogonal step has azimuth $0$. A further turn of $1/8$ radian about the polar axis changes the detuning from $2\pi$ to $2\pi+1/4$. Both axial components are $1/2$. With the endpoint as the normalized state, the squared norms of its axial and complementary projections are $(1/4,3/4)$ in both cases. The symmetric windows permit a common intensity report. The distinct widths separate these two endpoints at the stated tolerance. [Sharp-cutoff transfer and interval check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268818218)
+On a sphere with a fixed frame and polar angle $\theta=\pi/3$, the squared projections of the normalized endpoint onto the polar axis and its orthogonal complement are $(1/4,3/4)$ at every azimuth. For the intensity readings, independently calibrate $z=2\pi+2\phi$. Moving from azimuth $0$ to $1/8$ radian changes $z$ from $2\pi$ to $2\pi+1/4$. The symmetric windows permit a common intensity report. The distinct widths separate these two endpoints at the stated tolerance. [Sharp-cutoff transfer and interval check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268818218)
+
+**Phase readings from five packed height windows (manual derivation).** Continue to assume classical RH. Set $H=2^{48}$ and choose centers $c_j=c_0+j/9$ for $j=0,\ldots,4$, with $19/18\le c_0\le3/2$. The $j$th right-closed window has edges $H(c_j\pm1/18)$. Multiply each term of the coherent sum above by $(1-18^2(\gamma/H-c_j)^2)^2$ and read the phase of the negative sum. The five channels share an unknown phase rotation. At least four reports are within circular angular distance $\eta$ of the rotated phases. Each candidate can fit its own rotation and designate one arbitrary report.
+
+Independently calibrate $z=8\phi-4\pi$ on $0\le\phi\le\pi$. Take the endpoints $\phi=0,\pi$, corresponding to $z=-4\pi,4\pi$. For these endpoints to share a report, at least three labels must be good for both candidates. The relative rotation must bring their three phase differences within $2\eta$ of zero. In the continuous profile, the differences on labels $0,2,4$ have lifts $0,-2\pi/9,-4\pi/9$ after removing a common angle. Their shortest containing arc has length $4\pi/9$, the least among the triples. Centering this arc and taking the midpoint of each pair of predicted phases gives a common report at $\eta=\pi/9$. Each remaining channel takes its predicted phase from one of the two candidates.
+
+The weight vanishes to order two at both edges. Inserting it into the Landau contour bounds the difference of each actual phase from its continuous phase $c_jz$ by $1.1\times10^{-28}$ radians. The least tolerance at which the endpoints share a report therefore lies within $1.1\times10^{-28}$ radians of $\pi/9$. Sliding the pack from the bottom to the top of the height band changes this threshold by less than $2.2\times10^{-28}$ radians. The endpoints still have the same axial and complementary weights. The phase readout assumes a calibrated frequency scale, coherent preparation with the prescribed weights, and the stated detector error bound. [Contour estimate and phase calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272769495)
 
 **Five coherent powers with centered timing jitter (manual derivation / `CERT`).** Use classical RH and the same right-closed band $(H,2H]$, now with $H\ge2^{70}$ and $|z|\le3\pi$. Set $\beta(x)=30x^2(1-x)^2$ on $[0,1]$ and zero elsewhere. Form amplitudes $L(t),M(t),R(t)$ by summing the coherently normalized terms above at detuning $t$, each weighted by $4\beta(8(\gamma/H-1-q))$ with $q=9/32,13/32,19/32$, respectively. Each of the five reports $Y_0,Y_+,Y_-,Y_L,Y_f$ averages the squared modulus of one amplitude in this list.
 
@@ -261,6 +267,30 @@ Let $n_j$ be the difference in the pair counts at offset $\delta_j$, with the hi
 
 At the strict threshold $\delta>\delta_4$, sum $e^{i\lambda\gamma}$ over the selected zeros to the right of the critical line. Divide its absolute value by the total number of reflected pairs, assuming at least one pair in the window. The maximum is $10741514625/37594727653$, strictly between $0.2857186444$ and $0.2857186445$. Set $f_j=\mathbf{1}_{j>4}$. The certificate gives a polynomial $p$ in the span of $1,x,x^3,x^5$ for which $|f_j-p(x_j)|$ at all nine nodes is at most this fraction. The zero moments let us subtract $\sum_j n_j p(x_j)$ inside the numerator $\left|\sum_j n_j f_j\right|$. The pair count is at least $\sum_j|n_j|$, which gives the upper bound. An integer configuration supported at $j=2,4,5,7,9$ attains the bound because the error at each occupied node has the required magnitude and the sign of $n_j$. The fraction applies to this finite model on the prescribed grid and two heights. [Integer configuration, dual coefficients, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7252159013)
 
+**Four odd harmonics and a second-harmonic budget (finite synthetic spectrum, `CERT`).** In the same right-closed window, let $C_m$ be the weighted phase sum minus the unweighted phase sum at frequency $m\lambda$, both counted over individual points with multiplicity. Label the height $2P$ by $\sigma=+1$ and $3P/2$ by $\sigma=-1$. Each pair contributes $2\sigma^m(T_m(x_j)-1)$ to $C_m$. Requiring $C_7=0$ as well extends the zero-moment conditions to degrees $0,1,3,5,7$.
+
+Let $N>0$ be the total number of reflected pairs and $F=\sum_j n_j f_j/N$ the signed threshold reading. When all four odd corrections vanish, the sharp maximum of $|F|$ is
+
+$$
+M=\frac{285296915941807632656375}{1102694809221591940413222}
+\in(0.2587269964,\,0.2587269965).
+$$
+
+In the polynomial certificate above, add $x^7$ to the span for $p$ and set the residuals $f_j-p(x_j)$ at nodes $1,2,4,5,7,9$ to $(-M,M,-M,M,-M,M)$, respectively. All nine residuals have absolute value at most $M$. Solving the five zero-moment equations on those six nodes and clearing denominators gives an integer vector that can be taken with the same signs. Assigning each nonzero difference to just the height indicated by its sign attains $F=M>1/4$. [Four-odd-harmonic certificate and integer configuration](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7252737667)
+
+At the second harmonic, both heights have phase $+1$. Let $u_j^\sigma$ be the fraction of the $N$ pairs in cell $(\sigma,j)$, so $\sum_j u_j^\sigma=1/2$ at each height. From $T_2(x)=2x^2-1$, the correction per point is $C_2/(2N)=\sum_{\sigma,j}r_j u_j^\sigma$, where $r_j=2(x_j^2-1)$. Exchanging the multiplicities at the two heights reverses $F$ and preserves $C_2$, so the quarter-strength requirement can be written as $F\ge1/4$.
+
+Take $q$ in the span of $x^d-x_1^d$ for $d=1,3,5,7$. On the five support nodes other than node $1$, use the corresponding sign $\sigma_j$ to solve $q(x_j)+wf_j=\sigma_j(r_j-r_1)$. Exact rational substitution gives $w>0$ and $r_j\ge r_1+\sigma(q(x_j)+wf_j)$ in all eighteen cells. Weighting by $u_j^\sigma$ and summing cancels $q$ by the zero moments, giving
+
+$$
+\begin{aligned}
+\frac{C_2}{2N}&\ge r_1+wF\ge r_1+w/4\\
+&=\frac{76514068813210299055261806913}{153167615452465602672789028864000}.
+\end{aligned}
+$$
+
+To attain the bound, start from the integer configuration for $M$, with $A$ pairs and threshold numerator $G$, so $G/A=M$. Add $(4G-A)/2$ pairs at offset $\delta_1$ at each height, doubling the initial multiplicities first if needed. The added cells satisfy $q(x_1)=f_1=0$, and the original occupied cells also attain the pointwise bound. The additions preserve the odd cancellations and the threshold numerator while giving $N=4G$, so $F=1/4$ and the bound is attained. The two half-mass equations, four zero moments, and threshold equality fix the normalized masses on the seven equality cells. Thus every attaining integer configuration is a positive integer multiple of one primitive configuration, up to exchanging the heights. This minimum lies strictly between $0.0004995446$ and $0.0004995447$, above the per-point budget of $1/2048$. [Integer multiplicities, dual coefficients, and cellwise slacks](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7273618573)
+
 ## C.3 Shrinking Windows for the Two Clocks {#sec-ou-appc-shrinking-windows}
 
 **Hand derivation (ARGUED).** Let $D$ be a disc, square, or diamond in the normalized two-clock torus, obtained by scaling a fixed shape by $r$ and translating it. Put $L=\log T$ and $n=\lfloor\kappa L\rfloor$ for a sufficiently small fixed $\kappa>0$. For sufficiently small $r$ with $r\ge1/n$,
@@ -301,6 +331,30 @@ First-order terms cancel between symmetric zeros at each height. The inner strip
 
 Work in the direct sum of five nineteen-station spaces with light-band projection $P$. Let $e$ equal $1$ at each charge's pole and zero elsewhere, so the pole amplitude is $e^*x$ and $\|e\|=\sqrt5$. Write $R$ for the Gram operator of the ordinary readings. Stationwise Cauchy–Schwarz gives $0\preceq R\preceq5I$. The spectral gap makes $P$ smooth, and the certified bound $\|Pe\|>0.467$ makes the pole-silent light projection continuous as well. Compactness gives minimizers in both problems. The pole-silent trial input gives $0\le\Lambda_\eta<W^2$, where $W=5.434\times10^{-6}$. [Pole-row bound](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7248952496) · [Pole-silent trial input](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7249076824)
 
+**The cost of a fixed pole amplitude at strong gain (hand derivation).** Fix any allowed common deficit $\delta$ and continue to take extrema over the full torus and all 540 layouts with one erasure in each of three different orbits. Set $p=e^*|_{\operatorname{ran}P}$, $n=\|Pe\|$ and $v=Pe/n$, and write $B$ for the ordinary-station matrix. Let $s=\eta^2$, $\lambda_s=m(\eta,\delta)^2$, and let $P_s(r)$ be the minimum squared reading over unit inputs subject to $s|px|=r$. For a pole-silent unit direction $u$, put $\Delta=\|Bu\|^2-d^2$, $a=|\langle Bv,Bu\rangle|/n$ and $A=\max_{\Delta=0}a=\sqrt K$. These directions and backgrounds form a compact set. With $n_0=0.467$, $L=5$ and $M_0=L/n_0$, we have $n\ge n_0$, $\|B\|^2\le L$ and $a\le M_0$.
+
+Write a unit input as $\sqrt{1-|\alpha|^2}\,u+\alpha v$ and choose the phase for cancellation at $|\alpha|=r/(sn)$. For this background and $u$, the scaled squared reading $Q$ satisfies
+
+$$
+s(Q-d^2)=s\Delta+r^2-2ra\sqrt{1-\frac{r^2}{s^2n^2}}
++\frac{r^2}{sn^2}(\|Bv\|^2-\|Bu\|^2).
+$$
+
+On $0\le r\le H$ this differs from $s\Delta+r^2-2ra$ by at most $E_s(H)=LH^2/(sn_0^2)+2M_0H^3/(s^2n_0^2)$. For any feasible $r$, the right-hand side is at least $r^2/2-2M_0r$ when $s\ge2L/n_0^2$. Since $\lambda_s\le d^2$, any global minimizing input has $r\le4M_0$. Take $H=\max(r_{\max},4M_0)$ and $s\ge H/n_0$ so the whole radius interval is feasible at every background. The leading quadratic takes its minimum in $r$ at $r=a$. Write $U_s(r)=\max(2r(a-A)-s\Delta)$ and $V_s=\max(a^2-A^2-s\Delta)$, with both maxima taken over the silent unit directions and backgrounds. Minimizing at fixed and free radius gives
+
+$$
+\left|s(P_s(r)-\lambda_s)-(r-A)^2-(V_s-U_s(r))\right|\le 2E_s(H)
+\qquad(0\le r\le r_{\max}).
+$$
+
+Both maxima are nonnegative, and $U_s(0)=0$. If $(a-A)_+\le C\Delta^\alpha$ with $0<\alpha\le1/2$, use $a^2-A^2\le2M_0(a-A)_+$ and maximize $k y^\alpha-sy$ over $y\ge0$ to obtain $U_s(r),V_s=O_{r_{\max}}(s^{-\alpha/(1-\alpha)})$. Conversely, suppose the profile error is $O_{r_{\max}}(s^{-\beta})$ on some $[0,r_{\max}]$, $r_{\max}>0$, with $0<\beta\le1$. Evaluating at $r=0$ and then at $r=r_{\max}$ gives $V_s,U_s(r_{\max})=O_{r_{\max}}(s^{-\beta})$. It follows that $2r_{\max}(a-A)_+\le s\Delta+O_{r_{\max}}(s^{-\beta})$. At small $\Delta>0$ take $s=\Delta^{-1/(1+\beta)}$ to get the growth bound with $\alpha=\beta/(1+\beta)$. The definition of $A$ covers $\Delta=0$, and enlarging the constant covers the remaining values of $\Delta$.
+
+The nineteen-station model guarantees a positive growth exponent. Write each unit clock in real and imaginary coordinates and impose the unit-circle equations. Replace negative charge powers on the circle by positive powers of the conjugate, so the real and imaginary parts of each magnetic Laplacian $L_q$ are polynomials in those coordinates. Put $c=9.1425$. The equations $P_q=P_q^*=P_q^2$, $\operatorname{tr}P_q=3$, $[P_q,L_q]=0$ and the inequality $(cI-L_q)(2P_q-I)\succ0$ determine the spectral projection uniquely. Positive definiteness can be expressed by leading principal minors. The common gap ensures that these conditions select exactly the three light lines together. Use $P=\bigoplus_qP_q$ and write the normalization as $n^2=\|Pe\|^2$, $n>0$, $nv=Pe$. Absolute values can use nonnegative square-root variables. The silence condition, ordinary readings and coupling therefore admit finite real polynomial descriptions.
+
+Let $g(t)=\max_{\Delta\le t}(a-A)_+$ for $t\ge0$. A feasible maximizer and a universal upper bound describe its graph. Quantifier elimination over real closed fields makes this graph a Boolean combination of finitely many polynomial sign conditions. Compactness and the definition of $A$ give $g(t)\to0$. The graph has empty interior, so at least one nonzero defining polynomial vanishes at every graph point. Otherwise all signs would be constant in a neighborhood. Multiply these polynomials and remove the highest common power of $t$ to get $F(t,g(t))=0$ for $t>0$ with $F(0,y)$ a nonzero polynomial. Continuity gives $F(0,0)=0$. If this root has multiplicity $m\ge1$, then $|F(0,y)|\ge c_1 y^m$ at small $y\ge0$, while $F(t,y)-F(0,y)=O(t)$ uniformly on a small rectangle. Thus $g(t)=O(t^{1/m})$. Taking $\alpha=\min(1/m,1/2)$ gives a positive power rate. The exponent and constants here are for a fixed deficit. [Quantifier elimination over real closed fields](https://www.ucpress.edu/books/a-decision-method-for-elementary-algebra-and-geometry/epub-pdf)
+
+Return to zero deficit and vary the angles to study the near-minimum window with the pole amplitude free.
+
 The pole is fixed by the cyclic permutation, so only the trivial-character projection $P_{\mathrm{inv}}$ enters $e^*P$. This block admits a larger gap. Take the invariant trial vector that is zero at the three permutations of $(13,13,23)$ and one at the other sixteen stations. Its Rayleigh quotient is independent of the clocks. Use edges with squared chord length at most $804$ and write $u_{ab}$ for the zero-clock unit link phase of Chapter 7. Each of the 48 edges crossing the boundary of the inner stations contributes one. Edges between inner stations contribute zero. Each remaining edge contributes $2-2\Re(u_{ab}^q)$. Dividing by $16$ gives, in charge order $1,2,-3,-4,6$, enclosures of width $10^{-7}$ with left endpoints $3.7591573,3.0388967,3.8321414,3.1548411,3.3456143$, all strictly below $3.85$. To reproduce the enclosures, for each non-pole edge put $o=(17,17,17)$, $A=867+o\cdot a+a\cdot b+b\cdot o$, and $D=\det(o,a,b)$. The real part is $\sqrt{867A^2/(867A^2+D^2)}$, with a sign reversal at squared chord length $200$. It is one on pole edges. Enclose each square root by consecutive rationals of denominator $10^{18}$, and evaluate $\Re(u_{ab}^q)=T_{|q|}(\Re u_{ab})$ using $T_{j+1}=2xT_j-T_{j-1}$, $T_0=1,T_1=x$. Each character block has a single light line and all heavy energies are above $9.6$. Thus the trivial block has a separation of at least $5.75$, while the others use $0.915$.
 
 Along the angular path $\theta_*+th$ with $\|h\|_1=1$, each clock-edge class is bipartite with degrees two on the inner side and one on the outer side. The row and column sum bound gives $\|H_q'\|<8.5$ and $\|H_q''\|<51$, since each class contributes at most $\sqrt2|qh_j|$ and $\sqrt2 q^2h_j^2$, respectively. Integrating the resolvent derivatives on the vertical midline of a gap of width $g$ gives $\|P'\|\le8.5/g$ and $\|P''\|\le51/g+8(8.5)^2/(\pi g^2)$. Indeed, on this line $\|G(y)\|\le((g/2)^2+y^2)^{-1/2}$, and the integrands are $GH'G$ and $GH''G+2GH'GH'G$. After differentiation the distant part of the closing contour vanishes. The two gap widths give the derivative bounds $(9.3,280)$ for the full projection and $(1.48,15)$ for the trivial block.
@@ -336,6 +390,39 @@ $$
 $$
 
 The phase is reduced modulo $2\pi$ in each coordinate. The count includes multiplicities and the implied constant is uniform in the center, orientation and admissible semiaxes. The bracket means cost $O(N(T)rh)$ and the return to the real axis costs $O(TLrh+TL^{-2})$. The resulting relative error is $O(1/(sL))$, which gives a bounded relative error at a fixed multiple $s=C/L$.
+
+### Projection ceilings at four closely spaced times {#sec-ou-appc-four-time-projection-ceiling}
+
+Assume classical RH. At unit scale give each signed mode of a positive ordinate $\gamma$ weight $m_\gamma/(2Z\gamma^2)$, where $m_\gamma$ is its multiplicity and $Z=\sum_{\gamma>0}m_\gamma/\gamma^2$.
+
+**A height-cutoff example at four times (model example, ARGUED / CERT).** Retain both modes $+\gamma$ and $-\gamma$ for each $0<\gamma\le T$, and renormalize. Use relative times $0,h,2h,3h$. Choose a feasible common success rate $p$. For each $|w|\le1/5$, calibrate one orthogonal projector shared by all four times to give this rate. The orthogonal complement of the span of the four clock states must have at least four dimensions. The normalized success-arm Gram matrix $H_w$ has diagonal entries $1$, forward overlaps $1/4$ between consecutive times, and a forward overlap $w/4$ between the first and last times. Set the two overlaps that skip one time to zero. Before projection, both tend to $1$.
+
+At the equator $u=1/2$ of the circular-arc model, fix a transverse frame and a detector calibration. A quarter turn takes the transverse coordinate from $w=1/5$ to $w=i/5$. The axial readings and projection success rates agree. On any subset of at most three times the nonzero overlaps form a forest, so the two success-arm records agree up to independent rephasing of the states. Multiplying overlaps around the four times in order gives an oriented cycle that changes from $1/1280$ to $-i/1280$. On four successful copies, the two Hermitian components of the cyclic permutation in this orientation measure the real and imaginary parts of the product.
+
+Let $p_*(h,T)$ be the largest success rate attainable throughout $|w|\le1/5$. As $h\to0^+$ with $hT\to R>0$, zero counting gives the leading term $h\log(1/h)\lambda(R)/(2\pi Z)$. At $R=2$ and $R=5$ the leading term is set by coefficient vectors of the form $(a,b,-b,-a)$ at $w=-1/5$. Here $\lambda(R)$ is the minimum of the following quotient over nonzero real pairs $(a,b)$.
+
+$$
+\frac{\displaystyle\int_0^R 4\bigl(a\sin(3t/2)+b\sin(t/2)\bigr)^2\,\frac{dt}{t^2}}
+     {21a^2/10+ab+3b^2/2}
+$$
+
+The coefficients lie in $(0.19557080,0.19557082)$ and $(1.24318603,1.24318607)$, respectively. At each cutoff, calibrate the detector to the corresponding ceiling. With four independently prepared and measured specimens, the probability that all succeed is $p_*^4$. Raising the cutoff from $2/h$ to $5/h$ gives a ratio of all-success probabilities between $1632$ and $1633$ in the short-delay limit. [Cutoff-ceiling derivation and rational interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7273869108)
+
+### Recovering the clock-rate distribution from a cutoff scan {#sec-ou-cutoff-rate-inversion}
+
+Use the [short-delay Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). In the scaling $H|t|\to\lambda>0$ of height cutoff and delay, let $K(x)=(2/\pi)\int_0^x(1-\cos y)y^{-2}\,dy$. The bounded positive rate $U$ has mean one and is independent of the sampled zero ordinate.
+
+`ARGUED` Can a scan of the frequency cutoff recover the distribution of clock rates? Write $C(\lambda)=\mathbb E[UK(\lambda U)]$ for the normalized leading coefficient above. Differentiating the integral at its upper endpoint gives
+
+$$
+\mathbb E\cos(\lambda U)=1-\frac{\pi}{2}\lambda^2 C'(\lambda).
+$$
+
+Exact knowledge of the coefficient curve on any open interval therefore determines the law of the bounded positive rate. Boundedness makes the cosine transform entire. Its derivatives at the origin give all even moments. The moments determine the law of $U^2$ on its compact support, and its positive square root recovers $U$. This argument uses exact values of the limiting coefficient curve.
+
+For any $m$ specified positive cutoff parameters there are two different positive rate laws of mean $1$ that give the same coefficient at all of them. Choose $m+3$ distinct, equally spaced positive rates $v_j$ symmetrically about $1$ and begin with uniform weights. The matrix with rows $1,v_j$ and each $v_jK(\lambda_i v_j)$ has rank at most $m+2$. Adding or subtracting a sufficiently small multiple of any nonzero null vector from the weights preserves positivity and every specified reading.
+
+`CERT` For example take $v=(1/2,3/4,5/4,3/2)$ and calibrate at $\lambda=\pi/2$. In the three-row matrix just described, number columns from $0$ and let $w_j$ be $(-1)^j$ times the determinant after deleting column $j$. Use the two sets of weights $1/4\pm w_j/(4\sum_k|w_k|)$. At $\lambda=\pi$ the coefficient for the plus sign exceeds that for the minus sign by between $0.00465$ and $0.00466$.
 
 ## C.4 Sharpness of the first-band rectangle bound {#sec-ou-appc-first-band-rectangle}
 

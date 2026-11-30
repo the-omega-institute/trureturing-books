@@ -74,6 +74,16 @@ $N_t$ 为奇数时，唯一剩下的是 $p=\pi$。用 $\gamma_5$ 识别 $C$ 的�
 
 逐站 $\det W(g)=1$，所以剩余的空间规范变换保持参照体积。换回原规范时，每个时间 Fourier 波给正谱投影的时间对角块贡献权重 $1/N_t$。加权前，每对动量的旋量迹为 $4I$，$\pi$ 模的旋量迹为 $2I$。故逐站旋量迹为 $2I$，规范回代产生的联络项由 $\operatorname{Tr}(W(g)^{-1}dW(g))=0$ 消去。任意反周期时间长度因此都有规范等变的 Kato 平行行列式截面，切向测度流恒为零。允许混合小面弯曲的全维域上的体积一致局域测度，以及周期时间零模的全域平行相位，仍待构造。
 
+在四维周期盒上取周期自旋边界与 $r=m=1$，只打开残余弱 $SU(2)$ 联络。令 $U_1=U_2=aI+ib\sigma_1$、$U_3=U_4=aI+ib\sigma_2$，其中 $a^2+b^2=1$、$3/4\le a\le1$。零动量处，每条链对 Wilson 标量贡献 $1-a$，弱二重态的厄米核为
+$$
+H(0)=\gamma_5\bigl((3-4a)I+i\sqrt2\,b(X+Y)\bigr),\qquad X=\frac{\gamma_1+\gamma_2}{\sqrt2}\otimes\sigma_1,\quad Y=\frac{\gamma_3+\gamma_4}{\sqrt2}\otimes\sigma_2.
+$$
+两个自旋因子反对易，两个 Pauli 因子也反对易，故 $X,Y$ 是可交换的厄米对合。$XY$ 是无迹对合，因而有 $-1$ 特征空间，$(X+Y)^2=2(I+XY)$ 在其上为零。由 $H(0)^2=(3-4a)^2I+2b^2(X+Y)^2$，弱二重态的零动量隙为 $4a-3$。$\bar{\mathbf5}$ 和 $\mathbf{10}$ 都含弱二重态，弱单态的零动量隙为 $1$，故两块的零动量隙均为 $4a-3$。
+
+写 $U_i=aI+i v_i\cdot\sigma$ 和 $P_{ij}=U_iU_jU_i^{-1}U_j^{-1}$。由 $(P_{ij}-I)U_jU_i=U_iU_j-U_jU_i=-2i(v_i\times v_j)\cdot\sigma$，得 $\|I-P_{ij}\|_{\rm op}=2|v_i\times v_j|$。拉格朗日—格拉姆恒等式给出叉积模方 $|v_i|^2|v_j|^2-(v_i\cdot v_j)^2$，故两个同轴面偏差为零，四个交叉面偏差均为 $2b^2$。 [《Omega Math》§6.2](https://github.com/the-omega-institute/trureturing-books/blob/576606ec5b76fcd4bd7a9e00091547d323f6ca4d/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md#L52)
+
+取 $a=3/4$，两块核在最大单面偏差 $7/8$ 处同时闭隙。令有理数 $0<t<1/\sqrt7$ 趋于 $1/\sqrt7$，并取 $a=(1-t^2)/(1+t^2)$、$b=2t/(1+t^2)$，则最大偏差始终严格小于 $7/8$，而 $4a-3$ 趋于零。每个周期盒都含零动量，故整个开域上没有统一的正谱隙下界。相互作用理论仍须由主联络动力学给出适用的有隙场域，并在其上构造局域、规范等变的外尔测度。 [第十五章第二问](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q2-interacting-chiral-lattice)
+
 取质量 $-1$ 的一份标准 Wilson 参考块，规范群为 $G=S(U(3)\times U(2))$，物质表示为 $W=E\oplus(\Lambda^2 E)^*$，各分量共用周期或反周期自旋边界。在各边长至少为二的矩形格上，将坐标属于 $\{0,1\}$ 的站点按二进制编号，第 $0$ 轴是最低位。只在四条链 $S=\{(2,2),(5,3),(8,0),(1,1)\}$ 上取任意非交换小场，括号内依次为起点和方向。写 $H_e=-i\log U_e$、$\rho=\max_e\|H_e\|$。当 $\rho<1/256$ 时，Wilson 核八个跳跃项的总扰动至多为 $8(e^{2\rho}-1)<1$，因此自由谱隙 $1$ 保证可用固定围道定义解析的正谱投影 $P$。 [四链配置与树关联复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d2ca3fd9b24cc2591e2d49a308c04407fce60ee0/experiments/ch39-omega-research/replay/ch39-shell-overlap-kato-locality.py)
 
 设 $s_{\rm rad}$ 是从真空作径向 Kato 输运所得的单位截面，取实联络 $A=-i\langle s_{\rm rad},ds_{\rm rad}\rangle$。记 $V_\omega$ 为 $U_{xy}\mapsto e^{it\omega_x}U_{xy}e^{-it\omega_y}$ 的切向量，$\mu_\omega=\operatorname{Tr}(P\widehat\omega)$，其中 $\widehat\omega$ 是物质空间上的自伴生成元。删去 $S$ 后取一棵以 $o=0$ 为根的生成树。四条链互不共端、方向各异，所以每条删边都可用一个面的其余三边绕过。令 $\sigma_x(H)$ 为从 $x$ 到 $o$ 的树路上链对数的带符号和，$h$ 为 $H$ 在 $S$ 上的限制并在其余链上补零。定义
@@ -176,6 +186,30 @@ $$
 保持同一平坦色场，令弱面误差至多为 $\epsilon$。标量边界扭角在每个面上相消，因此不同轴的正、逆平移之间的交换子在所有扭角下范数均至多为 $\epsilon$。展开 $H^2$，由 $B_\mu^2+S_\mu^2=2B_\mu$ 得到单位项、六个反交换子 $\{B_\mu,B_\nu\}$ 和十八个异轴交换子项。令 $F_\mu=I-T_\mu$，则 $B_\mu B_\nu=F_\mu^\dagger B_\nu F_\mu/2+F_\mu^\dagger[F_\mu,B_\nu]/2$。首项半正定，次项范数至多为 $\epsilon$，加上伴随式便得每个反交换子的下界 $-2\epsilon I$。其余十八项各至多损失 $\epsilon$，所以在 $\epsilon\le1/200$ 时有 $H^2\ge(1-30\epsilon)I\ge(17/20)I$。 [小面误差下的 Wilson 谱隙估计](https://github.com/the-omega-institute/trureturing-experiments/issues/259#issuecomment-7254380823)
 
 正谱秩在连通的扭角环面上恒定，四个符号扭转在每份标准块中给出中心字符 $(-1)^{4r}=+1$。一般可容许 $G_6$ 规范场上的四维局域、规范等变手征测度仍待构造。
+
+在一族背景上连续选取共同标架会遇到绕数障碍。取六个标号站点，以单位四元数的射线 $[q]\in\mathbb{RP}^3$ 为背景，记纯虚四元数上的旋转为 $R_q a=qaq^{-1}$。在覆盖群中取 $V=z^{-3}U$ 和 $C=z^4S$，二者都下降到 $G_6$，分别以 $V$ 和 $C\otimes V$ 作用于轻子和夸克双重态。令
+$$
+(a_1,a_2,a_3)=\left(\mathbf i,\frac{3\mathbf i+4\mathbf j}{5},\frac{3\mathbf i+4\mathbf k}{5}\right),\qquad u_0=1,\quad u_j([q])=\frac{3+4R_qa_j}{5}\quad(1\le j\le3).
+$$
+夸克投影在站点 $0,\ldots,3$ 的块为 $u_ju_k^*/4$，并张量乘以色恒等。轻子投影把这四个 $u_j$ 都取为 $1$。两扇区都在站点 $4,5$ 各加一个完整副本。因 $v\mapsto(u_jv/2)_{j=0}^3$ 为等距嵌入，每个投影恰选出三个味副本，$I-2P$ 到零的谱隙为 $1$。以 $[1]$ 为参考，夸克可单独连续对齐，前四站取 $C_j=I_3$、$V_j=u_j([q])u_j([1])^*$，其余站取恒等。轻子单独取恒等即可。固定任一 $[q]$，各站同取 $C_j=I_3$、$V_j=q$ 可精确对齐两个扇区。
+
+三条参考方向足以确定旋转。以 $a_j$ 为列组成 $A$，按巴格曼—格拉姆闭合式计算 $G=A^\top A$，得
+$$
+\det G=1+2\left(\frac35\cdot\frac9{25}\cdot\frac35\right)-\left(\frac9{25}+\frac{81}{625}+\frac9{25}\right)=\frac{256}{625}.
+$$
+$A$ 的最大两个奇异值之积至多为 $\|A\|_F^2/2=3/2$，故 $\sigma_{\min}(A)\ge32/75$。 [《Omega Math》§6.4](https://github.com/the-omega-institute/trureturing-books/blob/18484b1628acf4ba7beb044b88446748343c5493/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md#L194)
+
+逐站连续选取两扇区共用的 $G_6$ 元素。记变换后的参考投影与目标投影之差在两扇区、全参数域上的最大算子范数为 $E$。轻子的 $j0$ 块给出 $\|V_j-V_0\|\le4E$。在夸克的 $j0$ 块中用 $V_0$ 替换 $V_j$，得到
+$$
+\left\|C_jC_0^*\otimes V_0u_j([1])V_0^*-I_3\otimes u_j([q])\right\|\le8E.
+$$
+压缩到 $C_jC_0^*$ 的任一色特征线，记特征值为 $\lambda$。两个弱矩阵的归一化迹均为 $3/5$，故 $|\lambda-1|\le40E/3$。去掉色相位并乘 $5/4$ 还原纯虚方向，得到 $\|V_0a_jV_0^*-R_qa_j\|\le(5/4)(8E+40E/3)=80E/3$。令 $D=R_q^{-1}\operatorname{Ad}_{V_0}$，由 $(D-I)A$ 的弗罗贝尼乌斯范数得到
+$$
+\|D-I\|\le\frac{\sqrt3(80E/3)}{32/75}=\frac{125\sqrt3}{2}E.
+$$
+若 $E<4/(125\sqrt3)$，则此范数小于 $2$，$D$ 避开半周旋转，因而有唯一的实部为正的连续单位四元数提升 $d$。于是 $W=V_0d^{-1}$ 将是 $R_q$ 的连续 $U(2)$ 提升。
+
+在 $q=x+y\mathbf i+z\mathbf j$、$x\ge0$ 的单位半球上，因共轭作用的核为标量矩阵，必有 $W([q])=\alpha(q)q$，其中 $\alpha(q)\in U(1)$。赤道反足点给出同一射线，所以 $\alpha(-q)=-\alpha(q)$。沿边界连续选取辐角，每走半周，辐角就改变同一个奇数倍的 $\pi$，故整周绕数为奇数。定义在盘上的相位却要求边界绕数为零。因此这个有限模型的任一连续共同标架都满足 $E\ge4/(125\sqrt3)$。相互作用理论中，仍须由同一主联络作用量导出实际低模族与三代选择，构造局域、规范等变的外尔测度，并控制弱耦合连续极限。 [第十五章第二问](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q2-interacting-chiral-lattice)
 
 **固定扇区计数下的指数。** 取一个对称排序的两步比较核，固定 $m=139/40$ 与 $1\le\lambda\le100$。取正整数 $B,M$，其中 $5$ 与 $M$ 互素。在四边长均为 $5M$ 的周期盒上，按 $12,13,14,23,24,34$ 的顺序取常曲率方格转数
 $$

@@ -334,6 +334,30 @@ $$
 
 以上站点正性只属于交叉扇区，而且只针对对角时间 $n = \sum_i x_i$。这条切片不在前述 $10$ 种原始切片之内：每个四单纯形沿 $n$ 跨越五层，原始切片上的分解 $T = AA^\dagger$ 在这里不适用。在同一投影动量族上，点式对称 $(12)$、$(34)$ 还分出两个与交叉扇区解耦的螺旋度 $\pm 1$ 向量扇区。其中的度规分量 $u \otimes k_\perp$ 在连续极限只剩接触项；物理螺旋度 $\pm 2$ 位于交叉偏振与正偏振 $u_1 u_1 - u_2 u_2$。两个站点型反射互换这两个向量扇区并满足 $\Theta(12)\Theta = (34)$，所以对任何协方差在这两个点式置换下不变的理论，向量扇区的站点反射型式都是纯非对角的：反射正当且仅当跨面的规范不变关联全部为零。裸雷吉的向量扇区可归一，规范不变行列式 $c = (2T^2 + 7 - 2\sin t\sin s)/25 \ge 1/5$，不含无质量极点；但在每个横向动量上，它都带有两个截断尺度的有隙格点模，能隙满足 $\ln 2 \le E \le \operatorname{arcosh}(3/2)$，二步传递本征值为负。因此它在对角切片的两个站点型反射下不反射正，横向反周期 $8 \times 4$ 盒上的局域见证给出反射期望 $-17/282$。只要共形模的处理不改变向量扇区的协方差，这一结论就与该处理无关；它不涉及长波螺旋度 $\pm 2$ 引力子，也不否定原始切片、其他单纯形作用，或无限体积中 PT 型反射的可能（[向量扇区的反射分类](https://github.com/the-omega-institute/trureturing-experiments/blob/6c0c783f5f6b1a0691611ae65607a3f018d4cebb/experiments/ch39-omega-research/replay/%E8%9E%BA%E6%97%8B%E5%BA%A6%E6%AD%A3%E8%B4%9F%E4%B8%80%E5%90%91%E9%87%8F%E6%89%87%E5%8C%BA%E7%9A%84%E6%A0%BC%E7%82%B9%E6%9C%89%E9%9A%99%E6%A8%A1%E7%A0%B4%E5%9D%8F%E5%AF%B9%E8%A7%92%E5%88%87%E7%89%87%E7%AB%99%E7%82%B9%E5%8F%8D%E5%B0%84%E6%AD%A3%E6%80%A7%E8%80%8C%E6%AD%A3%E5%81%8F%E6%8C%AF%E6%89%80%E5%9C%A8%E6%89%87%E5%8C%BA%E5%9B%A0%E5%90%AB%E5%85%B1%E5%BD%A2%E6%A8%A1%E4%B8%8D%E5%AE%9A.md) · [精确证书](https://github.com/the-omega-institute/trureturing-experiments/blob/6c0c783f5f6b1a0691611ae65607a3f018d4cebb/experiments/ch39-omega-research/replay/ch39-regge-vector-sector-reflection.py)）。正偏振所在的扇区含共形模，二次型不定，高斯权不可归一，反射正性须先指定共形模的处理才有提法。在去掉零动量的整个约化环面上，这一扇区的惯性恒为五正、一负、二零，核恰为规范方向，所以把唯一的负方向作围道旋转在每个非零动量处都良定；取逐顶点的外尔重标度方向作负方向时，这一选择还在零动量处连续，而谱意义下的负本征线在零动量处没有连续延拓。旋转之后仍不反射正：对翻转外尔重标度方向的迹旋转（吉本斯—霍金—佩里共形因子旋转的格点类比）与在平方边长平直度量下取 $\lvert K \rvert$ 的谱旋转，在 $n$ 方向周期为 $8$ 的盒上，横向动量 $s = \pi/6, \pi/4, \pi/3, \pi/2$ 的四个块在两个站点型反射下全部失败；横向反周期 $8 \times 4$ 盒上的局域见证给出反射期望 $-270721840955/3088612034704$（迹旋转）与小于 $-0.137$（谱旋转）。迹旋转的失败在湮灭全部外尔重标度方向的观测量上已经出现，与旋转项无关。两种旋转都是模型选择，结论只涉及投影动量族上的降维理论、对角时间与所检的有限盒（[正偏振扇区的共形围道旋转](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/%E6%AD%A3%E5%81%8F%E6%8C%AF%E6%89%87%E5%8C%BA%E7%9A%84%E5%85%B1%E5%BD%A2%E5%9B%B4%E9%81%93%E6%97%8B%E8%BD%AC%E5%9C%A8%E6%8A%95%E5%BD%B1%E5%8A%A8%E9%87%8F%E6%97%8F%E4%B8%8A%E8%89%AF%E5%AE%9A%E8%80%8C%E4%B8%A4%E7%A7%8D%E6%A0%BC%E7%82%B9%E6%97%8B%E8%BD%AC%E4%B8%8B%E7%9A%84%E5%8D%8F%E6%96%B9%E5%B7%AE%E5%9C%A8%E6%89%80%E6%A3%80%E6%9C%89%E9%99%90%E7%9B%92%E4%B8%8A%E5%AF%B9%E5%AF%B9%E8%A7%92%E5%88%87%E7%89%87%E4%B8%A4%E7%B1%BB%E7%AB%99%E7%82%B9%E5%8F%8D%E5%B0%84%E5%9D%87%E4%B8%8D%E5%8F%8D%E5%B0%84%E6%AD%A3.md) · [精确证书](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/ch39-regge-plus-sector-conformal-rotation.py)）。把对角时间方向取成整条格链后，这一失败并不消失。固定横向动量，反射期望是单位圆上一个实解析函数的平均，有限盒是它的等距求和：迹旋转下被积函数是有理函数，谱旋转下另加一项由负本征投影给出的解析项。在横向长度不超过 $12$ 的全部盒所含的 $12$ 个非零横向动量类上，迹旋转的局域见证在对角时间方向的无限体积中仍给出负期望，并且对一切偶盒长 $N \ge 8$ 有与 $N$ 无关的负上界，例如横向动量 $s = \pi/4$ 时小于 $-0.0566$。谱旋转在 $s = \pi/6, \pi/4, \pi/3, \pi/2$ 四个块上的无限体积值同样为负；盒长介于 $64$ 与各块一个显式门槛之间的情形尚未判定。有限盒上的单个见证未必随盒增大保持：谱旋转下 $s = \pi/3$ 块上的那个局域见证在盒长 $14$ 至 $64$ 以及无限体积中翻为正，该块的失败由另一个局域见证承担。横向方向也取无限体积、横向动量的连续区间与其他旋转仍未判定（[对角时间方向的无限体积](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/%E6%AD%A3%E5%81%8F%E6%8C%AF%E6%89%87%E5%8C%BA%E4%B8%A4%E7%A7%8D%E6%A0%BC%E7%82%B9%E5%85%B1%E5%BD%A2%E5%9B%B4%E9%81%93%E6%97%8B%E8%BD%AC%E5%9C%A8%E5%AF%B9%E8%A7%92%E6%97%B6%E9%97%B4%E6%96%B9%E5%90%91%E5%8F%96%E6%97%A0%E9%99%90%E4%BD%93%E7%A7%AF%E5%90%8E%E5%AF%B9%E6%89%80%E6%A3%80%E6%A8%AA%E5%90%91%E5%8A%A8%E9%87%8F%E4%BB%8D%E4%B8%8D%E5%8F%8D%E5%B0%84%E6%AD%A3%E4%B8%94%E8%BF%B9%E6%97%8B%E8%BD%AC%E4%B8%8B%E7%9A%84%E8%B4%9F%E6%9C%9F%E6%9C%9B%E6%9C%89%E4%B8%8E%E5%AF%B9%E8%A7%92%E6%97%B6%E9%97%B4%E6%96%B9%E5%90%91%E7%9B%92%E9%95%BF%E6%97%A0%E5%85%B3%E7%9A%84%E4%B8%8A%E7%95%8C.md) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-plus-sector-infinite-volume-reflection.py)）。
 
+守恒源传播子的长波极点要给出牛顿单极，物质顶角须提供非零的常度量应力。记坐标基为 $e_i$，取时间步 $s=e_1-e_2$ 与空间基 $(b_1,b_2,b_3)=(e_1+e_2,e_3,e_4)$。令 $p_j=e^{i\theta_j}$，设 $K(p)$ 是连续的有限维正自伴转移矩阵，具有一个孤立、重数固定的本征值 $k(p)>0$，在三维空间动量的零点连通邻域内实解析且非常数。
+
+对相位为 $q$ 的位移，记 $q^e=\prod_\mu q_\mu^{e_\mu}$、$p'_j=p_jq^{b_j}$。把平方边长变分的公因子二吸收入位移参数，边位移行就是 $G_e(q)=(q^e-1)e^{\mathsf T}$。假定连续的边顶角 $\mathcal J$ 与端点生成元 $\mathcal D$ 满足完整线性 Ward 恒等式。末端变换在传播之后作用，给出 $q^s\mathcal D K(p)$，初端变换在传播之前作用，给出 $K(p')\mathcal D$。用带的正交投影 $Q(p)$ 在两侧相乘，得到
+
+$$
+Q(p')\bigl[\mathcal JG(q)\bigr]Q(p)
+=Q(p')\bigl[q^s\mathcal D K(p)-K(p')\mathcal D\bigr]Q(p)
+=\bigl[q^s k(p)-k(p')\bigr]Q(p')\mathcal DQ(p).
+$$
+
+取投影后两行的任一固定矩阵元，分别记为 $J,D$。令 $u=\sum_j b_j\partial_{\theta_j}\log k$、$V=k(s+iu)$、$\tau=\sum_e J_e(p,1)ee^{\mathsf T}$。沿 $q_\mu=e^{ith_\mu}$，Ward 标量因子为 $it h^{\mathsf T}V+o(t)$。比较一次项得 $h^{\mathsf T}\tau=(h^{\mathsf T}V)D$。非零空间转移所对应的方向稠密，故该式对所有 $h$ 成立。对称性给出 $VD=D^{\mathsf T}V^{\mathsf T}$，左乘 $s^{\mathsf T}$ 得 $2kD=(Ds)V^{\mathsf T}$。记 $m=s^{\mathsf T}\tau s/2=kDs$，这里所有转置均为双线性转置，于是
+
+$$
+\tau=\frac m2(s+iu)(s+iu)^{\mathsf T}.
+$$
+
+另作一个模型假设，物理商删去空间伸缩 $e\mapsto e+10\epsilon P_s e$，其中 $P_s=I-ss^{\mathsf T}/2$。对 $g_0=I-\mathbf1\mathbf1^{\mathsf T}/5$，记 $\mathbf1=(1,1,1,1)^{\mathsf T}$，平方边长对 $\epsilon$ 在零处的导数为 $20e^{\mathsf T}g_0P_s e=2e^{\mathsf T}Ce$，其中 $C=10P_s^{\mathsf T}g_0P_s$。假定每个邻近入射动量的顶角在零转移时都湮灭此列 $v_e(1)=2e^{\mathsf T}Ce$。由 $Cs=0$ 得
+
+$$
+0=J(p,1)v(1)=2\operatorname{tr}(C\tau)=-m\,u^{\mathsf T}Cu.
+$$
+
+$C$ 在非零实空间向量上的二次型严格为正，所以 $u\ne0$ 处必有 $m=0$。解析性与非恒定性使这些点稠密，连续性遂给出带内各矩阵元的常应力均为零，包括零空间动量。带交叉需要另行分析。若修改物理商以保留牛顿单极，所得耦合仍须验证联合反射正性。
+
 在四维平直雷吉格上，一个三层源可以把固定横向动量的负反射平均变成对全边场反射正性的检验。记 $z_i=e^{ik_i}$，以 $q_i,q_{ij}$ 表示从同一顶点出发的单轴边与双轴边的平方长度扰动。若 $u_i$ 是顶点位移的度量分量，则 $\delta q_i=2(z_i-1)u_i$，$\delta q_{ij}=2(z_i z_j-1)(u_i+u_j)$。令 $d_{ij}=z_j-z_i$，$L_{ij}=q_{ij}-(1+z_j)q_i-(1+z_i)q_j$，代入得 $\delta L_{ij}=2d_{ij}(u_i-u_j)$。取
 
 $$
@@ -647,6 +671,15 @@ $$
 对上面已证形状律不对称的周期 $4^4$ 格，一般点组因此确定带符号的 $\beta$、所有互异速率及对应的合并归一化裸权重。对非退化的对称形状律，曲率只可识别到 $|\beta|$。形状变量恒为零时，均值读数与 $\beta$ 无关。
 
 **速率与形状相关时的有限读数（手工推导，`ARGUED`）。** 在三速率模型中固定两点形状边缘 $P(T=-1)=2/3$、$P(T=2)=1/3$，允许每个候选各自选择速率和形状的联合律。取 $k=1$、补偿速率 $x_i\in[15/8,5]$、$|\beta|\le10^{-3}$。完整均值曲线仍确定提出体积幂后的密度因子 $H(w)=\sum_{i,t}p_{i,t}e^{-(x_i+\beta^2)w^2+\beta tw}$，其中 $p_{i,t}$ 是配分倾斜前的联合质量，$w=\sqrt V$，$t\in\{-1,2\}$。密度因子的尺度由 $H(0)=1$ 固定。不同指数对线性无关。先提出最小二次衰减率中的最大线性指数，再令 $w\to+\infty$，就能逐项分离系数。两个形状边缘均为正，所以当 $\beta\ne0$ 时，出现的线性指数恰为 $-\beta,2\beta$，两者之和读出带号耦合。$\beta=0$ 时只出现零指数，体积曲线只能确定速率边缘。
+
+完整均值曲线还能标定绝对配分。由 $H(0)=1$ 得 $bZ(b)\to1$，所以 $\log Z(b)=\lim_{B\to\infty}\bigl[-\log B+\int_b^B m(s)\,ds\bigr]$。有限区间上的积分给出精确的比值 $Z(b)/Z(B)$。令两支共用同一联合律，取等模异号耦合 $\beta_\pm=\pm h$，其中 $0<h\le10^{-3}$。记 $L(b)=\log[Z_+(b)/Z_-(b)]$，$\Delta m=m_+-m_-$。在 $-15/8<b\le B$、$B\ge100$ 时，截止积分和一项末端读数满足
+
+$$
+\left|L(b)-\int_b^B\Delta m(s)\,ds-\frac23 B\Delta m(B)\right|
+\le 15000\,hB^{-5/2}.
+$$
+
+对正平移 $\sigma$，在配分积分中换元 $y=\sigma V$，写 $z=\sigma^{-1/2}$，则 $z\mapsto-z$ 对换两支的归一化配分函数。写 $L(\sigma)=L_0(z)$。$L_0$ 的展开只含奇次项，而 $\mathbb ET=0$ 消去一次项。在末端取 $z_B=B^{-1/2}$，链式求导给出 $B\Delta m(B)=(z_B/2)L_0'(z_B)$，即末端量对第 $n$ 次项乘以 $n/2$。因此修正恰好消去原先的 $B^{-3/2}$ 项。用复圆 $|z|=1/5$ 上的柯西估计可界住余项。例如，把质量 $2/3,1/3$ 分别放在 $(X,T)=(2,-1),(4,2)$，修正仍留下非零的 $B^{-5/2}$ 项。 [系数余项界与锐阶算例](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7273032994)
 
 三枚速率、两列各两个自由质量和一枚耦合共八个参数。沿用上面的零点重数论证，碰撞点组来自维数至多十六的模型对。在任一非退化的紧平移区间 $J\subset(-15/8,\infty)$ 上，碰撞条件由解析等式和不等式给出，半解析分层使入射集的闭包也至多十六维。因此，$J$ 的内部中选取十七个互异平移，有开稠密且满测度的点组可从精确读数辨识 $\beta$，其中包含有理点组。对任一这样的点组，在参数闭盒上应用 Łojasiewicz 不等式还得到 $|\beta-\beta'|\le C\|m-m'\|_\infty^\alpha$，其中 $C,\alpha>0$ 依赖布点。此处给出存在性，最少读点、可用的误差常数与实际周期格的相关形状律仍待确定。 [半解析分层与误差界](https://doi.org/10.1007/BF02699126)
 
