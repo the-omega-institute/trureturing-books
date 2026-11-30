@@ -64,6 +64,7 @@
   - [A.3 Chapter-by-Chapter Index of Core Replay Scripts and Certificates](appendix-a-core-replay-certificates.md)
   - [A wall-site source on the nineteen-site Gaussian shell](appendix-a-gaussian-wall-source.md)
   - [Rational Inputs and Exact Right Turns of Native Gates](appendix-a-rational-orthogonal-gates.md)
+  - [Timing the Hopf fiber with native gates](appendix-a-hopf-fiber-clocks.md)
   - [Spectral Cutoffs and Three-Time Path Memory](appendix-a-window-cutoffs-and-path-memory.md)
   - [Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)
   - [Identification and Error Bounds for Finite-Temperature Transfer Spectra](appendix-a-transfer-spectrum.md)
