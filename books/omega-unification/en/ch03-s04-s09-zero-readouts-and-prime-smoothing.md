@@ -871,6 +871,17 @@ $$
 
 The last step uses only $\lambda_1<0.024$ and $\gamma_1<14.2$, giving the first pair total probability $p_{\gamma_1}>1/5$. Retaining the same label and sign on both half-steps gives total angle $\Theta$, whose zero-angle probability is zero. Thus the two total-phase laws have total variation distance at least $P_0$. An instrument with finite angular resolution can compare frequencies in $[-h,h]$. As $h\downarrow0$ the difference between the two ideal window probabilities tends to $P_0$. Assigning that difference to a particular finite width requires controlling the weight of the high zeros inside the window.
 
+`CERT` Retention of the same label on two half-steps can be tested at fixed angular resolution. Record whether the total phase lies in a window centered at zero with half-width $0.0005$ radians. Allow a circular distance error of at most $0.000002$ radians in the final phase. For the two preparations specified here, independent redraws hit the window at least one percentage point more often than shared labels.
+
+Let $\widehat\gamma_j$ be the $j$th positive ordinate in Odlyzko's table, with stated accuracy $3\times10^{-9}$. Put $w_j=[0.023096(1/4+(\widehat\gamma_j+3\times10^{-9})^2)]^{-1}$. This bounds the combined mass of both signs of entry $j$ from below since $\lambda_1<0.023096$. The first $1500$ ordinates are distinct and below $1981$, so each Cayley angle exceeds $0.000502$. With a shared label these readings stay outside the window even under the largest allowed shift toward zero. With independent redraws, opposite signs of the same entry among the first eight always hit. Rounding each $w_j$ down to a multiple of $10^{-12}$ gives the following hit probability bounds:
+
+$$
+P_{\rm shared}\le 1-\sum_{j=1}^{1500}w_j<0.023501,\qquad
+P_{\rm independent}\ge \tfrac12\sum_{j=1}^{8}w_j^2>0.033570 .
+$$
+
+The first bound allows every remaining zero to hit, and the second uses only known cancellation events. Both inequalities also cover systematic shifts within the stated error budget. [Odlyzko's zero table and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
 `ARGUED` Can one common phase offset on the second Cayley increment make it orthogonal to the first at every zero? For a positive ordinate write $\theta_\gamma=2\arctan(1/(2\gamma))$. With offset $\beta$ the normalized real overlap seen by label $\gamma$ is $\cos(\theta_\gamma+\beta)$. Let $\theta_1$ be the Cayley angle of the first positive ordinate. All positive angles lie in $(0,\theta_1]$ and accumulate at zero, so
 
 $$
