@@ -208,6 +208,15 @@ Pair the signed ordinates, counting multiplicity. The paired rational kernels ha
 
 The odd part of the paired kernel is $O(\gamma^{-3})$, so $|\Im F(t)|=O(|t|)$. The loss $1-|F(t)|^2$ has twice the displayed leading expression with the same error order. Thus dividing the arithmetic loss by the timing error gives unbounded gain near zero, while the conditional `CERT` enclosure for the native four-center preparation of Poisson width $10^{-5}$ puts the coefficient $A$ within $0.000001\times10^{-10}$ of $10^{-10}$ for this preparation. Two equal orthogonal legs add their scalar times exactly. Measuring the real-part deficits $D(t)$ and $D(2t)$ at the single-leg and combined times isolates the coefficient through $[2D(t)-D(2t)]/(|t|\log2)\to A$. This is a prediction for a chosen arithmetic readout and a specified distribution of ordinates.
 
+`MODEL` At a fixed total delay $t\ne0$, sharing one sampled signed zero along the entire path always gives mean phase $F(t)$. If each segment independently resamples the native four-center Poisson law, and the positive segment fractions $\alpha_j$ sum to $1$, the mean is $\prod_j F(t\alpha_j)$. Under classical RH the cusp above gives a partition-dependent reading. Write $H=\sum_j\alpha_j\log(1/\alpha_j)$ for the partition entropy, using natural logarithms. `ARGUED` As the largest fraction tends to zero,
+
+$$
+\log\left|\prod_j F(t\alpha_j)\right|
+=-\frac{A|t|}{2}\,[H+\log(1/|t|)+B]+o(1).
+$$
+
+For $n$ equal segments the visibility thus decays as $n^{-A|t|/2}$ times a positive constant depending only on total delay and a factor tending to $1$. One can also examine the independent ordinates $\gamma_j$ sampled on the segments. Whenever $H\to\infty$, the weighted sum $\sum_j\alpha_j\gamma_j/H$ converges in distribution to a Cauchy law with location $0$ and scale $A/2$. Replacing $t$ by $t/H$ bounds every phase argument by $|t|/H$. The remainders can then be summed uniformly and the characteristic function tends to $\exp(-A|t|/2)$. This limit allows a segment to retain a fixed positive fraction. Sharing the spectral record across segments is an experimental choice.
+
 What can the one-route and two-route clock comparison reveal about the geometry itself? Consider a smooth Riemannian metric in dimension at least two. At a right-angle vertex launch two perpendicular unit-speed geodesics and mark the point at distance $r$ on each. Let $c$ be the distance between the marks. Assume the same radial reading $T(r)=\alpha r^2+\beta r^4+o(r^4)$, $\alpha>0$, works at every vertex and in every plane. With positive sectional curvature on the unit sphere, the normal-coordinate expansion gives $c^2=2r^2-K_p(\sigma)r^4/3+O(r^5)$, where $K_p(\sigma)$ is the sectional curvature in the chosen plane. The observed difference is therefore
 
 $$
