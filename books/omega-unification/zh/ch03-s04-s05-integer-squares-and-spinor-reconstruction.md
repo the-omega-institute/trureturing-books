@@ -165,4 +165,16 @@ $$
 
 沿用上述两种带标签的参考设置，在直达弧 $xz$ 与经过直角顶点 $y$ 的折线上沿途读表，即便两只时钟可以任意单调调速，也能给出精确的分辨尺度。设两腿 $a,b$ 均为正锐角，$\cos c=\cos a\cos b$。把 $y$ 放在 $e_0$，取 $x=\cos a\,e_0+\sin a\,e_1$，$z=\cos b\,e_0+\sin b\,e_2$。$y$ 到 $x,z$ 所张平面的法向分量为 $\sin a\sin b/\sin c$。它在折线上达到最大，沿第一腿按已走角度的正弦递增，沿第二腿按剩余角度的正弦递减。把各点正交投到该平面并归一化，足点沿直达短弧依次前行，因为 $y$ 的投影在基 $x,z$ 下两个系数均为正。按足点对时，就达到了任何配对在顶点都必须承担的差值。因此两张沿途记录在最佳对时下的最大均方根差恰为 $\sin a\sin b/(\sqrt6\sin c)$。两腿均为 $\pi/4$ 时，这一差值为 $1/\sqrt{18}$，终点表的差值仍为零。 [固定参考的重建计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7275951305) · [直角路径的最佳对时](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7276204721)
 
+### 3.4.1.1.5.2.1 四个标定好的门设置能看清多小的端点差？ {#ou-four-native-hopf-gain}
+
+`ARGUED` 把同一个单位霍普夫轴 $v=(x,y,z)$ 装在每个输入副本上，测量输出的三维方向。使用空指令和地址 $30030,462,2730$，各次从读数中撤去已知的左旋转。对门 $q\mapsto Lq\bar R$，这使体坐标轴变为 $\bar RvR$。四个设置的体坐标轴 $M_jv$ 依次为
+
+$$
+(x,y,z),\qquad(y,z,x),\qquad(-z,x,-y),\qquad(z,-x,-y).
+$$
+
+设两个候选端点的射影旋子距离为 $\theta\in[0,\pi/2]$。它们在体坐标中的相对作用是绕单位轴 $u$ 旋转 $2\theta$。设置 $j$ 给出的向量弦差为 $2\sin\theta\sqrt{1-(u^\mathsf{T}M_jv)^2}$。任意 $u,v$ 的四次读数中最大弦差至少为 $2\sin\theta/\sqrt3$，且系数最优。因而同一观测若在弦误差 $\epsilon$ 内同时容许两个端点，必有 $\sin\theta\le\sqrt3\,\epsilon$。
+
+`ARGUED` 需要的精确极值为 $\max_{u,v}\min_j|u^\mathsf{T} M_jv|=\sqrt{2/3}$，其中两向量取单位长度。令 $e_j$ 是各投影的符号，统一翻转 $u$ 可令首符号为正，零投影任取其符号。对正权 $w_j$，所求最小值至多为 $\|\sum_j w_j e_j M_j\|_{\mathrm{op}}/\sum_jw_j$。对符号型 $+-+-$、$+--+$ 取权 $(2,2,1,1)$；对应带权和矩阵的最大奇异值平方均为 $24$。其余符号型取等权；在 $++--$ 时最大奇异值平方为 $9$，其他型至多为 $10$，可对和矩阵乘以其转置后取最大绝对行和核对。由此得上界。取 $u=(1,-1,0)/\sqrt2$、$v=(1,-1,1)/\sqrt3$，四个投影乘以 $\sqrt6$ 后依次是 $2,-2,-2,2$，得到取等的端点方向。
+
 接续阅读[匀速 S 弧的校准](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration)。

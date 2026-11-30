@@ -28,6 +28,10 @@ Opening the shutter only after every second continuation can hide this history e
 
 Two independently prepared readout pairs on the same realized trajectory can distinguish the routes at the end of the first pair of continuations. For each readout choose an independent uniform coordinate Hopf axis and test the original and final readout qubits for a singlet. With $a=b=d=\varepsilon$, for sufficiently small positive $\varepsilon$ the broken-minus-direct difference in the probability that both tests click is $3\varepsilon^8/16+O(\varepsilon^{10})$. This coefficient depends on how the new direction is selected. For example, use body axes $i,j$ for the broken preparation and $j$ for the direct one, rotating each entire prepared frame uniformly to match the initial endpoint laws. Let one of the eight fair right trigrams of §38.18 conjugate the incoming body axis, selecting the next direction from the four signed perpendicular coordinates. This selector preserves the second-moment recursion above and changes the joint click contrast to $-\varepsilon^8/6+O(\varepsilon^{10})$. The two devices give the same single-click probability at every even step. Two copies from the same trajectory retain a distinction between the direction selectors. [Quaternion calculation for all 64 ordered right-trigram pairs](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272171155)
 
+Where does isotropy enter when both routes use the same law for the initial direction? Take two legs of equal angular length $0<a\leq\pi/2$ on the round unit rotor sphere. The endpoint lies at polar angle $c$ from the start, with $\cos c=\cos^2a$. For a direct arc of angle $c$, the radial direction from the start to the endpoint is its initial tangent $n$. On the broken route, a uniformly chosen orthogonal outgoing tangent gives a radial direction $y$ uniform on the circle $n\cdot y=t$, where $t=\cos a/\sqrt{1+\cos^2a}$. Averaging over this circle multiplies a spherical harmonic of degree $\ell$ by the Legendre polynomial $P_\ell(t)$. For every positive degree, $|P_\ell(t)|<1$. Equality of the endpoint laws therefore forces every positive-degree harmonic to have zero mean, which characterizes the uniform area measure.
+
+Take the unit vector parts of the eight body-diagonal trigram gates in §38.18 of *Quantum Geometry* as equally likely initial directions. Coordinate sign changes and permutations still make all moments of degrees one through three agree between the two endpoint directions. The fourth-degree reading $S(y)=y_1^4+y_2^4+y_3^4$ detects the turn. The direct route always gives $S=1/3$, while the mean on the broken route exceeds it by $(1-t^2)(1+7t^2)/6$. As the arcs shrink, this gap for normalized directions tends to $3/8$. Applied to the three vector coordinates $z=\sin c\,y$ of the endpoint itself, the same reading gives a gap of $\sin^4a(1+8\cos^2a)/6$, with leading term $3a^4/2$. These two measurements retain different error scales even when the routes are adjusted to have equal coordinate and proper times on the ultrastatic unit sphere. [Spherical averaging, the fourth moment, and matched clocks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7276012146)
+
 Within the isotropic preparation, is a right turn the unique turning angle that gives the entire one-arc endpoint law? Fix nondegenerate leg angles $a,b$. At $u$ let $e$ be the unit tangent toward the start $x$, let $f$ be the unit outgoing tangent, and put $Z=e\cdot f$. The radial endpoint reading is
 
 $$
@@ -281,6 +285,226 @@ Every nonzero linear readout $f(y)=v\cdot y$ attains equality. The optimal const
 
 With the classical RH zero sampling above, we have $E_{2,r}=E_{2,T}$ and the marginal for the leftmost written factor satisfies $|r-1/2|\le\Delta$. For $\Delta<1/2$ the denominator can therefore be bounded below by $\sqrt{(1-4\Delta^2)(1-t)}$. On this space the sampling bias enters the squared difference only through the probability that the leftmost factors differ, so the relative loss is quadratic in the bias. The value of $t$ comes from the tangent transport of the equal-clock loops.
 
+### Two Pairwise Comparisons Suffice at the Second Choice {#ou-s3-two-choice-minimal-comparisons}
+
+`ARGUED` In the equal-clock right-multiplication model, each comparison fixes a pair of two-letter words and tests equality for every common initial frame $X$. Comparing $gg$ with $gh$ and $gg$ with $hg$ makes the continuous readout $F$ invariant under right multiplication by $d=g^{-1}h$ and $e=g^{-1}dg$, respectively. The two relative rotations generate a dense subgroup, so $F$ is constant. For a single pair whose relative rotation $r$ has unit axis $u_r$, the nonconstant readout $F(Y)=v^{\mathsf T}Yu_r$ passes the comparison for any fixed unit vector $v$. If the relative rotation is the identity, every readout passes. Thus two comparisons using three positive words are minimal.
+
+Put $A=\|F-R_dF\|_2$, $B=\|F-R_eF\|_2$ and $F_0=F-\int F$. The algebraic support of the symmetric average $S=(R_d+R_{d^{-1}}+R_e+R_{e^{-1}})/4$ generates a dense subgroup, so the Benoist–de Saxcé theorem gives norm $\lambda<1$ on the mean-zero space. Its Dirichlet form is exactly $\langle(I-S)F,F\rangle=(A^2+B^2)/4$, giving
+
+$$
+\|F_0\|_2\le\frac{\sqrt{A^2+B^2}}{2\sqrt{1-\lambda}}.
+$$
+
+One can also use the fair two-step bound $q=\|P^2\|_{L^2_0}$ with $P=(R_g+R_h)/2$. Factoring out the common $R_{gg}$ leaves $I,R_d,R_e,R_eR_d$. Conditioning on whether $R_e$ is applied gives conditional variance $A^2/4$. With $m=(F+R_dF)/2$, the conditional means are $m,R_e m$, whose difference has norm at most $A+B$. Total variance therefore gives
+
+$$
+(1-q^2)\|F_0\|_2^2\le\frac{A^2+(A+B)^2}{4}.
+$$
+
+Under classical RH, if the depth-two bit law has total variation distance less than $1/4$ from fair, each specified word occurs at some zero ordinate through height $T$. Choosing ordinates for the specified words supplies both comparisons at a common frame. The norms in the quantitative bounds use Haar measure over initial frames.
+
+### A Finite Common-Frame Test for Band-Limited Readouts {#ou-s3-native-finite-common-frame}
+
+`ARGUED` In the equal-clock right-multiplication model, suppose the real-valued readout $F$ is a linear combination of $SO(3)$ matrix coefficients of integer spins $0\le\ell\le L$, where $L$ is a nonnegative integer. Measuring $gg,gh,hg$ at each of $(L+1)(2L+1)^2$ predetermined common initial frames gives the exact Haar root-mean-square difference for both word pairs. All integrals and $L^2$ norms below use normalized Haar measure $\mu$.
+
+The spin-$\ell$ representation acts on symmetric trace-free tensors of rank $\ell$, so its matrix coefficients are polynomials of degree at most $\ell$ in the rotation entries. Right multiplication by a fixed rotation substitutes linear combinations for those entries. The squared readout difference for each word pair is therefore a polynomial of degree at most $2L$ in the rotation entries.
+
+Write $X=R_z(\phi)R_y(\theta)R_z(\psi)$ and set $t=\cos\theta$. For Haar measure, the outer angles are independently uniform on $[0,2\pi)$ and $t$ is uniform on $[-1,1]$, independent of both angles. Each rotation entry has Fourier frequencies of absolute value at most one in each angle, so any polynomial of degree at most $2L$ in the entries has frequencies bounded by $2L$ in each angle. Averaging each outer angle over $2L+1$ equally spaced points gives the exact continuous average. That average is even in $\theta$ because $R_y(-\theta)=R_z(\pi)R_y(\theta)R_z(-\pi)$ and the outer-angle integrals absorb both shifts. The averaged expression is thus a linear combination of $\cos(k\theta)$ for $0\le k\le 2L$, hence a polynomial in $t$ of degree at most $2L$.
+
+Use the Gauss–Legendre rule for $dt/2$ with $L+1$ nodes. It is exact through degree $2L+1$, with positive weights summing to one. Set $\theta_j=\arccos t_j$ for each node $t_j$ and combine these angles with both outer-angle grids to obtain $(L+1)(2L+1)^2$ frames. Each frame receives the corresponding Gauss–Legendre weight divided by $(2L+1)^2$.
+
+Put $A=\|F-R_dF\|_2$ and $B=\|F-R_eF\|_2$, where $d=g^{-1}h$ and $e=g^{-1}dg$. By right invariance of Haar measure, $A$ and $B$ are the Haar root-mean-square readout differences for $gg$ versus $gh$ and $gg$ versus $hg$, respectively. The quadrature integrates both squared differences exactly. If the absolute error in each raw reading is at most $\epsilon$, each difference has error at most $2\epsilon$. Let $\widehat A,\widehat B$ be the weighted root-mean-square differences computed from the measurements. The triangle inequality and the normalized weights give $A\le\widehat A+2\epsilon$ and $B\le\widehat B+2\epsilon$. With $\lambda<1$ the norm of the symmetric right-translation average $(R_d+R_{d^{-1}}+R_e+R_{e^{-1}})/4$ on the mean-zero space, the Dirichlet form estimate gives
+
+$$
+\left\|F-\int F\,d\mu\right\|_2
+\le\frac{\sqrt{(\widehat A+2\epsilon)^2+(\widehat B+2\epsilon)^2}}
+{2\sqrt{1-\lambda}}.
+$$
+
+If exact readings give zero for both differences at every frame, $F$ is constant. Under the classical Riemann hypothesis, if the depth-two word law induced by zeros up to height $T$ has total variation distance $\Delta<1/4$ from the fair law, each of the three words has a representative ordinate. The same ordinates can be used at every common initial frame.
+
+The real band-limited readout space has dimension
+
+$$
+d_L=\sum_{\ell=0}^L(2\ell+1)^2=\frac{(L+1)(4L^2+8L+3)}{3}.
+$$
+
+To recover the squared Haar norm of every band-limited readout from $N$ fixed frames, evaluation at the frames must be injective, so $N\ge d_L$. If the goal is only to rule out every nonconstant readout when both differences vanish everywhere on the list, the $2N$ scalar differences must give an injective map on the quotient by constant functions, so $2N\ge d_L-1$. Both bounds grow cubically with $L$.
+
+For $L=1$, the Hurwitz unit quaternions modulo sign give twelve rotations whose equally weighted average is exact. The group contains the coordinate-axis half-turns and a rotation that cycles the three axes, so its only common fixed vector is zero. A matrix that commutes with all three half-turns is diagonal, and commuting with the cycle makes all three diagonal entries equal. The group average $\operatorname{avg}_X(Xe_j e_k^{\mathsf T}X^{\mathsf T})$ is therefore a scalar matrix, and its trace determines it as $(\delta_{jk}/3)I$. The first and second moments match Haar measure, which suffices to integrate the squared readouts and squared pair differences for $L=1$. The test uses externally set common initial frames. Preparing these frames by native loops at a prescribed base point requires a separate reachability argument.
+
+### Rational Frames and Positive Rational Weights {#ou-s3-native-rational-common-frame}
+
+`ARGUED` If common initial frames can be chosen freely from unit quaternions with rational coordinates, at most $d_{2L}=\sum_{\ell=0}^{2L}(2\ell+1)^2$ frames with positive rational weights suffice to integrate both squared pair differences exactly. The same error bound then applies.
+
+Let $V_{2L}$ be the space of restrictions to $SO(3)$ of polynomials of degree at most $2L$ in the rotation entries. A degree-$k$ monomial is a matrix coefficient of the $k$-fold tensor power of the spin-one representation, in which the largest spin is $k$. Symmetric trace-free tensors realize the matrix coefficients of every $\ell\le 2L$. Thus $V_{2L}$ is precisely the space with spin bandwidth $2L$, of real dimension $d_{2L}$. Choose a basis of monomials that includes the constant $1$. Let $\Phi(X)\in\mathbb R^{d_{2L}-1}$ list the remaining basis values at frame $X$, and put $b=\int\Phi\,d\mu$.
+
+Every coordinate of $b$ is rational. Lifting to unit quaternions expresses the rotation entries as quadratic polynomials with rational coefficients. For normalized sphere measure $\sigma$ on $S^3$, any coordinate monomial with an odd exponent integrates to zero, and the even moments are
+
+$$
+\int_{S^3}q_0^{2a_0}\cdots q_3^{2a_3}\,d\sigma(q)
+=\frac{\prod_{i=0}^3(2a_i-1)!!}{\prod_{j=1}^{|a|}(2j+2)},
+\qquad |a|=\sum_{i=0}^3a_i .
+$$
+
+Here $(-1)!!=1$ and the empty product is one. The formula divides the even moments of independent standard Gaussian coordinates by the corresponding moment of the radius, since the Gaussian direction is independent of the radius and uniform on $S^3$.
+
+The convex hull of the evaluation vectors has nonempty interior in $\mathbb R^{d_{2L}-1}$ by linear independence of the basis functions, including the constant. If $b$ were on its boundary, a supporting hyperplane through $b$ would give a continuous function on $SO(3)$ of one sign and with zero Haar integral. Haar measure has full support, so the function would vanish everywhere, contradicting the same linear independence. Rational unit quaternions are dense in $S^3$ by stereographic projection. Place a small simplex around $b$ in the full convex hull and approximate its vertices by convex combinations of rational-frame evaluations, keeping $b$ in the interior of the simplex. Thus $b$ belongs to the convex hull of the rational-frame evaluations.
+
+Carathéodory's theorem gives at most $d_{2L}$ evaluation vectors. A minimal subset whose convex hull still contains $b$ is affinely independent and has positive weights. The weights are the unique solution of linear equations with rational coefficients and right-hand side, so they are rational. One can enumerate rational unit quaternions and use rational linear feasibility to find a finite convex hull containing $b$. The argument guarantees termination. This rule assumes externally set rational frames. Preparing them by native loops at the same prescribed base point requires a separate reachability argument.
+
+### Calibrating Common Frames with Equal-Clock Native Prefixes {#ou-s3-native-prefix-calibration}
+
+`ARGUED` Use the rational native loop pair or the fixed physical rounded loop pair. Suppose its positive words of exact depth $n$ have covering radius $\rho_n\le C e^{-\beta n/3}$ on $SO(3)$, where $C,\beta>0$ depend on the pair. From a fixed reference orientation, use an $n$-letter prefix to reach an approximate frame $X_i'$ for each target $X_i$. For each $i$, restart from the reference orientation and replay the same prefix for each of the controlled suffixes $gg,gh,hg$. The three readings share $X_i'$ before the suffix. Every complete route returns to the same spatial base point and uses $n+2$ equal-duration loops.
+
+Let the real-valued readout $F$ belong to the space $V_L$ of spin at most $L$. Take frames $X_i$ and positive weights $p_i$ that integrate squares of $V_L$ readouts exactly, with $\sum_i p_i=1$. If the principal angle of the relative rotation between $X_i'$ and $X_i$ is at most $r$, write $X_i'=X_i\exp A_i$, where $A_i=\sum_{j=1}^3 a_{ij}E_j$, $\sum_j a_{ij}^2\le r^2$, and the $E_j$ generate rotations at unit angular speed about three orthogonal axes. Let $D_A$ be differentiation along $X\exp(tA)$. Each frame can use a different rotation axis. Expand $D_{A_i}^k$ with the coefficients fixed at that frame. The sum of squares of the ordered coefficient products is $(\sum_j a_{ij}^2)^k$. Cauchy–Schwarz and exact quadrature of the squared band-limited derivatives give, for $G\in V_L$,
+
+$$
+\sum_i p_i|D_{A_i}^k G(X_i)|^2
+\le r^{2k}\!\sum_{j_1,\ldots,j_k=1}^3
+\|D_{E_{j_1}}\cdots D_{E_{j_k}}G\|_2^2
+\le [r^2 L(L+1)]^k\|G\|_2^2.
+$$
+
+For the final inequality, apply $\sum_j\|D_{E_j}H\|_2^2\le L(L+1)\|H\|_2^2$ to each fixed remaining derivative $H$ and iterate. The inequality follows from the eigenvalue $\ell(\ell+1)$ of the Casimir operator $-\sum_j D_{E_j}^2$ on spin $\ell$. Each spin component along $X_i\exp(tA_i)$ is given by a matrix exponential, so its Taylor series converges to the actual readout. Divide the norm bound for each order by its factorial and sum to obtain
+
+$$
+\left(\sum_i p_i|G(X_i')-G(X_i)|^2\right)^{1/2}
+\le \kappa\|G\|_2,\qquad \kappa=e^{r\sqrt{L(L+1)}}-1.
+$$
+
+The two pair differences $G(X)=F(Xgg)-F(Xw)$, for $w\in\{gh,hg\}$, are band-limited and have Haar mean zero. Their weighted root-mean-square differences at the original frames equal their Haar norms. At the moved frames the corresponding bounds are
+
+$$
+\left|\left(\sum_i p_i|G(X_i')|^2\right)^{1/2}-\|G\|_2\right|
+\le \kappa\|G\|_2.
+$$
+
+If the absolute error in each endpoint reading is at most $\epsilon$, the measured weighted root-mean-square differences $\widehat A,\widehat B$ are within $2\epsilon$ of their values at the actual frames. For $\kappa<1$, the Haar difference norms satisfy $A\le(\widehat A+2\epsilon)/(1-\kappa)$ and $B\le(\widehat B+2\epsilon)/(1-\kappa)$. With $\lambda<1$ the norm of the symmetric translation average for the two relative rotations on the mean-zero space, the Dirichlet form bound gives
+
+$$
+\left\|F-\int F\,d\mu\right\|_2
+\le \frac{\sqrt{(\widehat A+2\epsilon)^2+(\widehat B+2\epsilon)^2}}
+{2(1-\kappa)\sqrt{1-\lambda}},
+$$
+
+where $\mu$ is normalized Haar measure. Thus if both differences vanish with exact readings at every selected frame, $F$ is constant.
+
+For $L\ge1$, a covering radius at most $r=\log(3/2)/\sqrt{L(L+1)}$ gives $\kappa\le1/2$. With directly selectable prefixes an integer depth $n=(3/\beta)\log L+O(1)$ suffices. Under the classical Riemann hypothesis, if prefixes are selected by the first bit of each hexagram of a zero ordinate through height $T$, the finite-height support has covering radius at most
+
+$$
+C\left(e^{-\beta n}+\frac{C_{\mathrm{RH}}(2^n+1)}{\log T}\right)^{1/3}.
+$$
+
+Take each term in parentheses to be at most $(r/C)^3/2$. A sufficiently large additive constant in the depth already specified bounds the first term. Then $2^n=O(L^{3\log 2/\beta})$, so taking $\log T$ to be at least a sufficiently large constant times $L^{3(1+\log 2/\beta)}$ bounds the second. Each target frame may use its own representative ordinate. Replay its prefix for each controlled suffix.
+
+One can also select an ordinate for each complete route. Fix a target ball, let $p$ be the probability that a fair prefix hits it, and let $\Delta_{n+2,T}$ be the total variation distance between the whole-word law through height $T$ and the fair law at depth $n+2$. If every prefix that hits the ball were missing at least one specified suffix, choose one missing extension for each such prefix. These extensions together have fair probability $p/4$ and finite-height probability zero. Thus $p>4\Delta_{n+2,T}$ ensures there is a prefix in the ball for which all three specified extensions belong to the support.
+
+The fair hit probability is at least the Haar volume of a ball of radius $r/2$ minus $O(e^{-\beta n})$. To see this, start uniformly in the ball of radius $r/2$ around the reference orientation, apply the same prefix, and bound the probability of reaching the ball of radius $r/2$ around the target. The $L^2$ contraction controls the smoothed density, and the product of the $L^2$ norms of the target indicator and the initial ball density is at most one. The starting perturbation is at most $r/2$, so a smoothed hit in the smaller target ball implies an unperturbed hit in the target ball. Ball volume is of order $r^3$, and $\Delta_{n+2,T}\le C_{\mathrm{RH}}(2^{n+2}+1)/\log T$. Increasing the additive constant in the depth and the multiplicative constant in the height bound makes $p>4\Delta_{n+2,T}$ with the same height exponent.
+
+### Exact Cubature at One Native Clock Time {#ou-s3-native-exact-prefix-cubature}
+
+`ARGUED` For $L\ge1$, sufficiently dense prefix coverage lets us choose new weights so that native frames of exact word length $n$ integrate $V_{2L}$ exactly. Here $V_{2L}$ is the real space of spin at most $2L$, of dimension $d=d_{2L}=\sum_{\ell=0}^{2L}(2\ell+1)^2$. Start with Euler-angle cubature of bandwidth $2L$, which integrates the square of every readout in this space. Write $X_i,p_i$ for its nodes and positive normalized weights. Replace each node by a reachable frame $X_i'$ at distance at most $r$. The weighted derivative estimate gives
+
+$$
+\left(\sum_i p_i|G(X_i')-G(X_i)|^2\right)^{1/2}
+\le\kappa\|G\|_2,\qquad
+\kappa=e^{r\sqrt{(2L)(2L+1)}}-1 .
+$$
+
+Point evaluation has norm $\sqrt{d-1}$ on the mean-zero subspace. Indeed, the sum of the squared values of any orthonormal basis of that subspace is translation invariant, and its Haar average is $d-1$. Take any nonzero mean-zero readout $G\in V_{2L}$. If all $G(X_i')\ge0$, then $G(X_i')^2\le \sqrt{d-1}\|G\|_2G(X_i')$. The weighted root mean square at the original nodes is $\|G\|_2$ and their weighted mean is zero. The perturbation bound therefore gives
+
+$$
+\frac{(1-\kappa)^2}{\sqrt{d-1}}\|G\|_2
+\le \sum_i p_iG(X_i')
+\le\kappa\|G\|_2 .
+$$
+
+For $\kappa\le1/(4\sqrt{d-1})$, we have $\kappa\le1/4$ and $(1-\kappa)^2\ge9/16>1/4$, so the bounds contradict each other. Applying the same argument to $-G$ shows that every nonzero mean-zero readout takes both signs at the moved nodes.
+
+Choose a basis of monomials in the rotation entries that includes the constant $1$. Map each reachable frame to the vector of its remaining basis values. If the Haar moment vector lay on the boundary or outside the convex hull of these vectors, a hyperplane through it would place all nodes in one closed half-space. The affine functional defining that hyperplane would give a nonzero mean-zero band-limited readout, contradicting the sign condition. The Haar moment vector is therefore in the interior of the convex hull. Carathéodory's theorem gives at most $d$ nodes. A smallest subset whose convex hull still contains the Haar moment vector is affinely independent with strictly positive barycentric weights. In coordinates based at the reference frame, rational native rotation entries give rational weights, since the Haar moments are rational and the barycentric equations have a unique solution. For the fixed physical rounded loops, the weights likewise belong to the real algebraic field of the rotation entries.
+
+A sufficient radius threshold is
+
+$$
+r_*=\frac{\log(1+1/(4\sqrt{d-1}))}{\sqrt{(2L)(2L+1)}}\asymp L^{-5/2}.
+$$
+
+Depth $n=(15/(2\beta))\log L+O(1)$ therefore suffices to obtain the required native prefix coverage. Under the classical Riemann hypothesis, $\log T$ at least a sufficiently large constant times $L^{(15/2)(1+\log 2/\beta)}$ also suffices for this radius. All three suffixes at each frame reuse that frame's prefix. Both squared pair differences belong to $V_{2L}$, so the new weights give their exact Haar root-mean-square values.
+
+### Exact Cubature from Native Frames at the Bandwidth Scale {#ou-s3-native-bandwidth-cubature}
+
+`ARGUED` Let $V_M$ be the real space of spin at most $M$ on $SO(3)$, with principal-angle distance and normalized Haar measure $\mu$. If a finite set of frames has covering radius $\delta\le c/(M+1)$ for a sufficiently small absolute constant $c>0$, one can select at most $d_M=\sum_{\ell=0}^{M}(2\ell+1)^2$ of its frames and assign them positive weights that integrate $V_M$ exactly.
+
+Choose an even smooth function $\varphi$ supported in $[-2,2]$ and equal to one on $[-1,1]$. Set $J=2M+1$, write $\chi_\ell$ for the spin-$\ell$ character, and define
+
+$$
+K_J(R)=\sum_{\ell\ge0}(2\ell+1)\varphi((2\ell+1)/J)\chi_\ell(R).
+$$
+
+By character orthogonality, convolution with $K_J$ is the identity on $V_M$. For principal angle $\theta$ and $t=\theta/2$, write $K_J=S_J(t)/\sin t$, where $S_J(t)$ sums $k\varphi(k/J)\sin(kt)$ over positive odd $k$. Extending the sum to signed odd integers gives an exponential sum for $2iS_J(t)$. Its $j$th derivative has coefficients $(ik)^j k\varphi(k/J)$. Taking $N$ finite differences with step size two gives coefficients of size $O(J^{1+j-N})$, with at most $O(J)$ nonzero terms. Summation by parts supplies the factor $|1-e^{2it}|^{-N}$, which is $O(t^{-N})$ for $0<t\le\pi/2$. Combining this with the bound before taking differences gives
+
+$$
+|S_J^{(j)}(t)|\le C_{N,j}J^{2+j}(1+Jt)^{-N}.
+$$
+
+For $t\ge J^{-1}$, the quotient rule gives $|K'_J(\theta)|\le C_N J^4(1+J\theta)^{-N}$. For $t\le J^{-1}$, differentiating $\chi_\ell=\sum_{k=-\ell}^{\ell}e^{ik\theta}$ directly and summing over the retained spins gives the same bound. The angle is a $1$-Lipschitz function, so this also bounds the group gradient. The Haar angle density is $(1-\cos\theta)/\pi$. For any $z$, when $N>3$ and $\delta\le J^{-1}$,
+
+$$
+\int\sup_{d(x,y)\le\delta}|\nabla K_J(z^{-1}y)|\,d\mu(x)\le C J.
+$$
+
+Here $1+Jd(z,x)\le2(1+Jd(z,y))$, and the radial integral is bounded using $J^4\int_0^\pi\theta^2(1+J\theta)^{-N}\,d\theta=O(J)$.
+
+Partition the rotation group into Voronoi cells $U_i$ of the frames $x_i$, breaking ties by a fixed order. For $F\in V_M$, reproduce $F$ by convolution, integrate along a shortest arc from $x\in U_i$ to $x_i$, and exchange the order of integration. This bounds the error by
+
+$$
+E=\sum_i\int_{U_i}|F(x_i)-F(x)|\,d\mu(x)
+\le C J\delta\,\|F\|_1.
+$$
+
+If $F$ has zero Haar mean and all $F(x_i)\ge0$, then $Q=\sum_i\mu(U_i)F(x_i)\le E$ and $\|F\|_1\le E+Q\le2E$. For $2CJ\delta<1$, this forces $F=0$. Applying the same argument to $-F$ shows that each nonzero mean-zero function takes both signs on the frames. If the Haar moment vector lay on the boundary or outside the convex hull of the evaluation vectors with the constant coordinate omitted, a separating hyperplane through that vector would give a function violating the sign condition. The moment vector therefore lies in the interior of the convex hull. Carathéodory's theorem gives at most $d_M$ nodes. A smallest subset whose convex hull contains the moment vector gives affinely independent nodes and strictly positive weights. If the rotation entries are rational or lie in a real algebraic number field, the weights can be solved for in the same field because the Haar moments are rational.
+
+Positive exact cubature also requires a covering radius of $O(1/M)$. For sufficiently large $M$, take $K=\lfloor(M-1)/4\rfloor$ and $Q=K_{2K+1}$, which has spin at most $2K$. Character orthogonality and the plateau of the cutoff give $\int Q^2\,d\mu\gtrsim K^3$. The same summation by parts for the kernel itself yields $|Q(\theta)|\le C_N K^3(1+K\theta)^{-N}$. By the angle density bound and $1-\cos\theta\le\theta^2/2$,
+
+$$
+\int(1-\cos\theta)Q^2\,d\mu
+\le C_N K^6 \int_0^\pi \theta^4(1+K\theta)^{-2N}\,d\theta
+=O(K),\qquad N>5/2 .
+$$
+
+If the frames missed a ball of radius $r=A/K<\pi$ around $x$, then $F(R)=(\cos d(x,R)-\cos r)Q(x^{-1}R)^2$ would be nonpositive at every quadrature node. Since $\cos d(x,R)=(\operatorname{tr}(x^{-1}R)-1)/2$, the bandwidth is at most $4K+1\le M$. The moment ratio $\int(1-\cos\theta)Q^2\,d\mu/\int Q^2\,d\mu$ is $O(K^{-2})$, and $1-\cos r\ge2r^2/\pi^2$. A sufficiently large absolute constant $A$ therefore makes the Haar integral of $F$ positive, contradicting positive exact cubature. Increasing the absolute constant covers smaller $M$.
+
+Taking $M=2L$ gives the exact Haar root-mean-square values of the two pair differences at bandwidth $L$. Let $\beta>0$ be the exponential contraction rate for fair prefixes of the chosen equal-clock loop pair. Reachable prefixes at depth $n=(3/\beta)\log L+O(1)$ give the required coverage. Under the classical Riemann hypothesis, taking $\log T$ to be at least a sufficiently large constant times $L^{3(1+\log 2/\beta)}$ makes the fair prefix hit probability exceed $4\Delta_{n+2,T}$ in each target ball, where $\Delta_{n+2,T}$ is the total variation distance between the depth-$n+2$ word law through height $T$ and the fair law. Coverage therefore holds using prefixes for which all three specified extensions have representative ordinates. The selected frames are reached at the same prefix length, and all three extensions use the same prefix at each frame.
+
+### Random Prefix Calibration at One Clock Time {#ou-s3-native-random-prefix-calibration}
+
+`ARGUED` For the rational native loop pair or the fixed physical rounded loop pair, execute prefixes of exact depth $n$ from the same reference orientation. Let $V_L$ be the real space of spin at most $L$, with $d_L=\dim V_L=\sum_{\ell=0}^L(2\ell+1)^2$. Let $P$ be the fair prefix averaging operator, with $\|P^n\|_{L^2_0}\le s_n=O(e^{-\beta n})$. All function norms use normalized Haar measure.
+
+For any $G\in V_L$, the square $G^2$ belongs to $V_{2L}$. Applying $P^n$ to the centered square and evaluating it at the reference frame gives the bias of the fair-prefix squared reading relative to its squared Haar norm. Point evaluation has norm $\sqrt{d_{2L}-1}$ on mean-zero $V_{2L}$, and $\|G^2\|_2\le\sqrt{d_L}\|G\|_2^2$. Under the classical Riemann hypothesis, draw one positive zero ordinate through height $T$ with equal weight per analytic multiplicity, and use the first bit of each hexagram for the whole prefix. Its bit-word law is at total variation distance $\Delta_{n,T}\le C_{\mathrm{RH}}(2^n+1)/\log T$ from fair. Since $0\le G^2\le d_L\|G\|_2^2$, this adds at most $\Delta_{n,T}d_L\|G\|_2^2$ to the bias.
+
+In a real Haar-orthonormal basis, write the basis values at a frame as the column vector $v$, and let $\Sigma=\mathbb E(vv^{\mathsf T})$. The bias estimates control every quadratic form, so
+
+$$
+\|\Sigma-I\|_{\mathrm{op}}\le
+s_n\sqrt{(d_{2L}-1)d_L}+\Delta_{n,T}d_L .
+$$
+
+Set $\Delta_{n,T}=0$ for the fair law. For $L\ge1$, choosing $n=(3/\beta)\log L+O(1)$ makes the first term at most $1/8$. Under the Riemann hypothesis, taking $\log T$ at least a sufficiently large constant times $L^{3(1+\log 2/\beta)}$ makes the second term at most $1/8$ as well. Thus $(3/4)I\preceq\Sigma\preceq(5/4)I$.
+
+Draw $m$ independent prefixes. Under the fair law, use fresh fair bits for each prefix. Under the arithmetic law, draw one ordinate independently with replacement for each prefix. At every frame $\|v\|^2=d_L$, because the sum of squared orthonormal basis values is translation invariant and has Haar average $d_L$. Thus $0\preceq vv^{\mathsf T}\preceq d_L I$. Apply matrix Chernoff to the sum at relative upper and lower thresholds $1/5$ and $1/3$, respectively. For the empirical Gram matrix $\widehat\Sigma=m^{-1}\sum_{i=1}^m v_i v_i^{\mathsf T}$, this gives
+
+$$
+\Pr\left(\widehat\Sigma\notin[\tfrac12 I,\tfrac32 I]\right)
+\le d_L e^{-m/(24d_L)}+d_L e^{-m/(100d_L)} .
+$$
+
+The matrix interval uses the positive semidefinite order. Hence $m\ge100d_L\log(2d_L/\varepsilon)$ makes the interval hold with probability at least $1-\varepsilon$, for $0<\varepsilon<1$. [Tropp, Corollary 5.2](https://arxiv.org/abs/1004.4389)
+
+Replay each selected prefix three times from the same reference orientation with controlled suffixes $gg,gh,hg$. On the same successful event, the empirical root-mean-square differences control the Haar norms of both pair differences. If the absolute error of each endpoint reading is at most $\eta$ and the measured RMS differences are $\widehat A,\widehat B$, the true norms are at most $\sqrt2(\widehat A+2\eta)$ and $\sqrt2(\widehat B+2\eta)$, respectively. Substituting these estimates into the two-comparison Dirichlet form bound gives the band-limited readout stability estimate.
+
+To select each complete route by ordinate, use a catalogue of the depth-$n+2$ word support through height $T$ with a representative ordinate for each word. Let $U$ be the set of prefixes whose three chosen extensions are all in the catalogue, and write $\delta=\Delta_{n+2,T}$. For each prefix in $U^c$, choose one absent extension. These extensions together have fair probability $\mu_n(U^c)/4$ and arithmetic probability zero, so the fair prefix law satisfies $\mu_n(U^c)\le4\delta$. The arithmetic prefix marginal $p_n$ is within $\delta$ of fair, giving a rejection probability $p_n(U^c)\le5\delta$. For $\delta<1/5$, draw independently and retain only prefixes in $U$. The retained marginal is within $6\delta$ of fair because conditioning changes the marginal by exactly the rejection probability in total variation. Replace the prefix total variation error in the Gram bound by $6\delta$. The same order of height suffices. The three complete routes have a common prefix and can use separate ordinates from the catalogue.
+
 ### Regularity and Approximate One-Choice Equivalence {#ou-s3-one-choice-regularity}
 
 `ARGUED` For the rational loop pair, let $\alpha$ be the angle of the relative rotation $d=g^{-1}h$ and put $z=e^{i\alpha}$. Its quaternion lift has real component $a/625=562/625$. With $b=625^2$ and $j=b-a^2$, a choice of orientation gives $bz=2a^2-b+2a\sqrt{-j}$, an algebraic integer in an imaginary quadratic field. Since $2\cos\alpha=482126/390625$ is rational and nonintegral, $z$ has infinite order. A root of unity plus its inverse is an algebraic integer. For $k\ne0$, the field norm of the nonzero algebraic integer $b^{|k|}(z^{|k|}-1)$ equals the square of its complex modulus. Thus $|1-z^k|\ge b^{-|k|}$.
@@ -312,6 +536,20 @@ $$
 The comparison constants are independent of the rotation. Indeed, $\|q_jx\|_{\mathbb R/\mathbb Z}$ lies between $1/(q_j+q_{j+1})$ and $1/q_{j+1}$, and $4t\le 2\sin(\pi t)\le2\pi t$ for $0\le t\le1/2$.
 
 For $0<\gamma<1$, the power bound $M_s(\eta)=O(\eta^\gamma)$ as $\eta\downarrow0$ holds exactly when $q_{j+1}=O(q_j^{s(1-\gamma)/\gamma})$. For necessity, test the term at the $j$th denominator with $\eta=q_j^{-s}|1-z^{q_j}|$. For sufficiency, use $\min(A,B)\le A^{1-\gamma}B^\gamma$ in the displayed comparison. At the endpoint $\gamma=s/(s+1)$, the condition becomes $q_{j+1}=O(q_j)$. By the recurrence $q_{j+1}=a_{j+1}q_j+q_{j-1}$, this holds exactly when the partial quotients $a_{j+1}$ are bounded.
+
+### An Effective Power Bound for One-Choice Small Divisors {#ou-s3-one-choice-polynomial-small-divisor}
+
+`ARGUED` For the rational loop pair let $z=e^{i\alpha}$ be the relative phase, with $0<\alpha<\pi$. The primitive polynomial of $z$ is $390625Z^2-482126Z+390625$. Both roots have modulus $1$, so its absolute logarithmic Weil height is $\log625$. For an integer $k\ge1$, take $m$ nearest to $k\alpha/(2\pi)$ and fix $\log z=i\alpha$ and $\log(-1)=i\pi$. The nonzero logarithmic form $\Lambda=k\log z-2m\log(-1)$ satisfies $|\Lambda|\le\pi$. With the Baker–Wüstholz normalization the modified heights of the two bases are $\log625$ and $\pi/2$, and the modified height of the integer coefficients is at most $\log(2k)$. Thus one can take
+
+$$
+\nu=18\cdot3!\cdot2^3\cdot64^4\log 8\cdot\log625\cdot\frac{\pi}{2},
+\qquad
+|1-z^k|\ge\frac{2}{\pi}|\Lambda|>\frac{2}{\pi}(2k)^{-\nu}.
+$$
+
+[Original theorem, pp. 19–22](https://gdz.sub.uni-goettingen.de/dms/resolveppn/?PPN=GDZPPN002210908) · [Frequency separation in Appendix C](appendix-c.md)
+
+Substituting into the axis-circle modulus gives distance $O(B_s^{\nu/(s+\nu)}\eta^{s/(s+\nu)})$ from the spherical-quotient readouts at regularity budget $B_s$ and one-choice defect $\eta$. The exponent and constant are effective. The endpoint exponent $s/(s+1)$ still depends on whether the continued-fraction partial quotients of $\alpha/(2\pi)$ are bounded. The fixed algebraic rounded pair also has an infinite-order relative rotation with an algebraic eigenvalue of modulus $1$, so the same argument gives an effective power bound for that pair with its own constants. The small-divisor estimate is deterministic. Classical RH enters the separate sampling of route choices.
 
 ### Readouts with Both Left and Right One-Choice Equivalence {#ou-s3-bilateral-one-choice-quotient}
 
