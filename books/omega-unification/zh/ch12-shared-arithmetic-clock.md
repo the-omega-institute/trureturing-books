@@ -356,7 +356,24 @@ $$
 | 11 | 52 | 3893580994104165 |
 | 12 | 51 | 1907415165523257 |
 
-只有 $g_1,g_6$ 在三带之外，所以三带质量恒为 $1-p_1-p_6$。用已认证的 $W$ 区间可得 $9.97579\times10^{-11}<p(B)-W<9.97580\times10^{-11}<10^{-10}$。取任何超过 $H_0$ 的合格奇阶临界线零点作 $H$，就得到原筛选下的一只钟。这是自由选择非负谱权的存在性结论，七点之外的权重取零。指定有限高窗的命中与计数、可单独认证的最高点根夹域、实际零点上的最小可行最高高度仍需各自的零点证据。上文接近下确界的构造是在径向松弛中给出的。物理选权则须由独立的动力学机制给出。[原质量对偶证书](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7241561192) · [共同可行性的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7273699012)
+只有 $g_1,g_6$ 在三带之外，所以三带质量恒为 $1-p_1-p_6$。用已认证的 $W$ 区间可得 $9.97579\times10^{-11}<p(B)-W<9.97580\times10^{-11}<10^{-10}$。取任何超过 $H_0$ 的合格奇阶临界线零点作 $H$，就得到原筛选下的一只钟。这是自由选择非负谱权的存在性结论，七点之外的权重取零。
+
+六个接触零点保持固定时，还能问统一起点可以降到哪里。给定 $T$，在七点上选一次严格正且总和为一的权重，要求最高点取任一有限实高度 $H\ge T$ 时都命中十二格并满足原质量预算。存在这样的权重，当且仅当 $T>T_*$，其中 $7.37532471116588745\times10^{20}<T_*<7.37532471116588746\times10^{20}$。各核随 $H$ 单调，故下端读数约束在 $T$ 检验，上端约束在无穷极限检验。临界起点耗尽三带质量的严格上限，因而无法取到。起点改变时可重选七个权重。要用这些权重实现原零点钟，最高点还须通过三窗。 [统一门槛的原始与对偶证书](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7274521883)
+
+其他指定有限高窗的命中与计数、单根隔离和实际零点上的最小可行最高高度仍需各自的零点证据。上文接近下确界的构造是在径向松弛中给出的。物理选权则须由独立的动力学机制给出。[原质量对偶证书](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7241561192) · [共同可行性的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7273699012)
+
+用[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)还能给上述七点钟指定一个最高点序号。令 $\gamma_1\le\gamma_2\le\cdots$ 为全部正非平凡零点的纵坐标，按解析重数重复。沿用方块 $U$ 的中心 $(x,y)$，取 $A_{\mathrm{return}}=10^{10^{600000}}$，$h=10^{-5}$，$C=2\pi$，$(\omega_1,\omega_2)=(\omega_{724},\omega_{804})$，$\alpha=\omega_2/\omega_1$，$p/q=6740298/5938055$。记 $\{u\}=u-\lfloor u\rfloor$，余数取 $0,\ldots,q-1$。
+
+$$
+\begin{aligned}
+k&=\left\lceil \frac{\omega_1(A_{\mathrm{return}}+1)-x}{C}\right\rceil,\qquad
+r=\left\lfloor q\left(\frac{y-\alpha x}{C}-\{\alpha k\}\right)+\frac12\right\rfloor,\\
+j&=(361142r)\bmod q,\qquad \tau=\frac{x+C(k+j)}{\omega_1},\\
+M(t)&=\frac{t}{C}\left(\log\frac{t}{C}-1\right)+\frac78,\qquad n=\lfloor M(\tau)\rfloor.
+\end{aligned}
+$$
+
+在 $a=\tau-h$、$b=\tau+h$ 之间，两钟相位始终留在 $U$ 内，故整个 $[a,b]$ 都通过原三窗。经典 RH 下，$\tau$ 两侧各长 $h$ 的计数主项增量都覆盖相应端点的误差与取整损失，得到 $N(a+)<n\le N(b-)$。这里 $N(a+)$ 计入端点 $a$ 的重数，$N(b-)$ 只计 $b$ 以下的零点。因此 $a<\gamma_n<b$，且该零点在临界线上。取 $H=\gamma_n> A_{\mathrm{return}}>H_0$，上表的六个接触点与七个权重便实现十二个码和三带质量预算。该计数未判定 $\gamma_n$ 的重数奇偶，也未将它隔离为窗内唯一的零点。上述无条件奇阶结论来自间隙矩与相位回访。有限复算核验的是相位与计数余量和十二个格界。 [显式序号证明](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7275351052) · [有限复算](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7275353722)
 
 允许任意正实高度时，六个输入格与六个较高留出码所需的最少支撑点数恰为五。将同一组十二个码格代入五个有理核函数证书，可知五个互不相交的径向区间各有正质量。下表用每个区间各一点达到这一下界，同时满足 $9.99999\times10^{-11}<p(B)-W<10^{-10}$。[五区间下界](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7248962732) · [较高码表](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7244044435)
 
