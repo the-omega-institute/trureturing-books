@@ -59,3 +59,15 @@ $$
 Choosing $t=1/2$ attains this bound. For an absolute gain error at most $0.01$, the angular error must stay strictly below about $0.00259907$ radians. Even at zero angular error, a gain uncertainty reaching approximately $0.09789658$ permits a common record.
 
 Hold the first label fixed and compare second labels $A,B$. Their centers are $tD$ apart and the interval half-widths sum to $(A+B)\kappa+2\epsilon$. Exchanging $(A,B)$ and $(B,A)$ gives the same sum of half-widths with center separation $(1-t)D$. This proves necessity. For sufficiency take $t=1/2$. In the groups above, every pair of centers separated by $D/2$ has second labels of respective magnitudes $A$ and $B$. All other pairs are at least $D$ apart, since the first two pairs of zeros satisfy $B>2D$. Their combined half-width is at most $2A\kappa+2\epsilon$, which is strictly below $D$ using $\kappa\le1/2$ and $A-B=D$. At equality in the threshold, two nearest closed intervals touch, and their two ordered label pairs fit the same reading.
+
+### Can a single gain distinguish all zero ordinates? {#ou-cayley-full-spectrum-gain}
+
+`ARGUED` Under the classical RH input, let $S$ contain the signed principal half-angles $\pm\arctan(1/(2\gamma))$ for all distinct positive zero ordinates $\gamma$, together with their unique accumulation point $0$. Including $0$ allows comparison with the limiting readings of arbitrarily high zeros. For $0<t<1$, the exact real reading $X+tY$ distinguishes every ordered pair in $S^2$ except at the following gains:
+
+$$
+\left\{\frac{x'-x}{y-y'}: x,x',y,y'\in S,\ y\ne y'\right\}\cap(0,1).
+$$
+
+The set is countable because equality of two distinct readings forces the indicated ratio. It is also dense. For positive half-angles $u,v$ set $t=u/v$. Both $(u,-v)$ and $(-u,v)$ then give $0$. For any target gain $t_0\in(0,1)$, choose zeros near heights $T$ and $T/t_0$ tending to infinity, with the ratio of each chosen ordinate to its target height tending to $1$. The Riemann–von Mangoldt counting asymptotic permits these choices. For every fixed $\delta>0$ there is a zero between $T$ and $(1+\delta)T$ for all sufficiently large $T$. Since $\arctan(1/(2\gamma))\sim1/(2\gamma)$, the ratio of the smaller to the larger half-angle approaches $t_0$. Every gain interval of positive width thus contains a gain with an actual collision.
+
+Fix an exact gain outside this exceptional set. The reading of any specified ordered pair of nonzero half-angles has positive distance from all competing readings. The pair is isolated in the compact set $S^2$. Removing it leaves a compact set, whose image under the continuous injective reading map is compact and excludes the target reading. For finitely many specified pairs of nonzero labels one can take the minimum of their individual gaps. Across the full spectrum that margin falls to zero. Fix $X$ and take two distinct values of $Y$ simultaneously tending to zero. The labels here identify distinct signed ordinates. Multiplicity at the same ordinate is included in its weight.
