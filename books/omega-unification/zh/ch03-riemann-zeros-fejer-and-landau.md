@@ -247,16 +247,16 @@ $$
 
 因此即使同余筛选消失，素数幂求和与二次权重仍在。对这里使用的奇素数 $d$，$\chi_d(n)=(n/d)$，且[展开常数的定义](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/NumberTheory/QuadField.lean#L32)得到 $\ell_d=\gamma_{\mathrm{EM}}-\operatorname{Re}(L'(1,\chi_d)/L(1,\chi_d))$，其中 $\gamma_{\mathrm{EM}}$ 为 Euler 常数。对实际参数中的 $d\equiv7\pmod8$，在 $K=\mathbb Q(\sqrt{-d})$ 中分裂的素数 $p\ne d$ 权重为 $0$，惰性素数的权重为 $2\log p$；分歧素数 $p=d$ 的权重为 $\log d$。这并非普通的 Chebyshev 余项。
 
-这一区别直接进入算术体积与解析终局的连接。[`Data.remainder_eq`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L84)对可容许数据给出下式，证据为外部形式化源码（`EXT-LEAN`）。记 $a=D.a$、$h=\#D.\mathrm{thick}$、$t=\#D.\mathrm{tops}$，则
+算术体积的上下界控制下式中的组合。采用 Brox 的固定模数素数定理终局时，对固定 $d,N_0$ 的误差控制须覆盖其中两个带扭曲的余项。记 $a=D.a$、$h=\#D.\mathrm{thick}$、$t=\#D.\mathrm{tops}$。对可容许数据，外部形式化源码（`EXT-LEAN`）给出下式。[`Data.remainder_eq`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L84) · [固定模数素数定理终局](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L91)
 
 $$
 \operatorname{rem}(D)=a\left[h\bigl(R_{d,N_0}(x)-R_{d,N_0}(x_1)\bigr)
 +tR_{d,1}(x_1)\right].
 $$
 
-体积上下界控制的正是这个组合。采用 Brox 的[固定模数素数定理终局](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L91)时，对固定 $d,N_0$ 的误差控制仍须覆盖这两个带扭曲的余项；把目标特征取平凡并不把它们变成无扭曲的素数计数。
-
 用一个独立的模 $5$ 算例看素数幂怎样进入二次扭曲（`ARGUED`）。取 $X=100$，把偶次素数幂 $p^{2m}\le X$ 按模 $5$ 的余数 $a=1,4$ 分入加权和 $E_a(X)$，每项权重为 $(\log p)(1-p^{2m}/X)$。只计素数平方时，余数 $1$ 类为空。四次幂 $16,81$ 给余数 $1$ 类增加 $\tfrac{21}{25}\log 2+\tfrac{19}{100}\log 3$，六次幂 $64$ 给余数 $4$ 类增加 $\tfrac{9}{25}\log 2$。在差 $E_1-E_4$ 中，平方根 $n=p^m$ 的二次特征 $\chi_5(n)=(n/5)$ 决定符号。因此 $4,16,64$ 的贡献依次取负、正、负，合计 $-\tfrac{12}{25}\log 2$。任意与 $5$ 互素的四次幂都落在余数 $1$ 类，底素数的截断为 $p\le X^{1/4}$。[单侧判据的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262446582)
+
+**用素数平方补充实部读数（`ARGUED`）。** 模 $103$ 的单位群由 $5$ 生成。令 $\eta(5)=e^{2\pi i/17}$，比较本原特征 $\chi=\eta^{11}$ 与 $\psi=\eta^7$。对素数 $p\ne103$，将 $p$ 以 $5$ 为底的离散对数约化为模 $17$ 的 $j$。在 $p^k$ 处，归一化实部差为 $D(kj)$，其中 $D(j)=|\cos(22\pi j/17)-\cos(14\pi j/17)|$。$D(j)$ 严格大于 $17/20$ 的余数恰为 $S=\{6,7,10,11\}$。若也接受 $D(2j)>17/20$，则增添四个余数。由固定模数的算术级数素数定理，合格底素数的相对密度从低于四分之一的 $4/17$ 升至 $8/17$。例如 $p=3$ 对应 $j=5$，在 $3$ 与 $9$ 处的归一化实部差约为 $0.840204$ 与 $1.721982$。换回显式公式的实部系数差时，第 $k$ 次幂的读数差还须乘以 $(\log p)p^{-k/2}$。[模 103 的有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7269792711)
 
 ## 3.2 调和权配对矩比、倒高度亏损与兰道围道竖边界 {#sec-ou-3-2}
 
