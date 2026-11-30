@@ -299,6 +299,20 @@ $$
 
 两个对角权重的极限二次式处处为正。混合权重的极限 $2-6\gamma k^2$ 在 $\pm K$ 处简单过零，其中 $K=1/\sqrt{3\gamma}$。对每个固定 $\kappa$，两根及其间的非负区间随 $r$ 延续，端点位移为 $O(r)$。可行区间再与 $[-\kappa,\kappa]$ 相交。令 $t=\min(\kappa,K)$、$s=\min(t,1/(2\gamma))$、$g(k)=2+3k+3\gamma k^2$。$g$ 在 $[-t,t]$ 的最大值为 $g(t)$，最小值为 $g(-s)$。相容重模方的最大值和最小值各自与这两个值相差 $O(r)$，因而锐误差半宽为 $[g(t)-g(-s)]/2+O(r)$。取相容区间的中点达到半宽，两个极端候选共享精确读数，给出同一下界。半宽极限在 $\kappa\le1/(2\gamma)$ 时为 $3\kappa$，在 $\kappa\ge K\approx0.57260309$ 时饱和于约 $1.72776323$。
 
+### 近等质量时泡读数的总模方误差 {#sec-ou-appa-bubble-total-modulus-noise}
+
+**手工推导。** 取[第 6.1 节](ch06-higgs-portals-and-electroweak-scale.md#sec-ou-ch06-s01)的零背景扣零一圈泡，精确质量平方为 $1-r,1+r$，局部项固定，实际动量平方固定为 $(1,3/2,7/3,3)$。各原读数带自由共同截距和至多 $\sigma$ 的绝对误差。设模方非负，另已知总量 $S=x_L+x_M+x_H\le B$，其中 $B>0$。取 $D=x_L-x_H$、$V=x_L+x_H$，则三列的贡献为 $SM+rD B_r+r^2 V T_r/2$，其中 $B_r,T_r$ 沿用上一小节的定义。
+
+令 $A_r$ 为四点上的列矩阵 $(1,M,B_r,T_r/2)$。把扣零项并入截距后，极限列为 $(1,f,-I,2I')$，$f=\int_0^1\log(1+Pz(1-z))\,dz$，$I=\int_0^1(1+Pz(1-z))^{-1}\,dz$。按有限射流的乘法与截断规则，在 $r$ 中对称配对展开对数，三列为偶解析函数。这里对数级数在任意固定 $|r|\le r_0<1$ 上一致收敛。扣零项改写截距，端点差消去这个常数列。逐点误差仍按原始读数计。 [《OMEGA 数学》§8.1 的射流运算](https://github.com/the-omega-institute/trureturing-books/blob/a2dc58edc020efb80751609b25f35a570251c535/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#sec-ch08-dfinite-jet-ring) · [§9.2 的端点差](https://github.com/the-omega-institute/trureturing-books/blob/a2dc58edc020efb80751609b25f35a570251c535/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#sec-ch09-simplicial-cone-homotopy)
+
+记 $w_r,v_r$ 为 $A_r^{-1}$ 的第二和第四行，极限记作 $w,v$。令 $\tau=\sigma/(Br^2)$。两组模型共享报告当且仅当其无噪声读数半差为 $Br^2 e$，其中 $|e_i|\le\tau$。半差除以 $B$ 后，模方的三个分量是 $(h+rd)/2,\ r^2 u-h,\ (h-rd)/2$，其中 $(u,d,h)=(w_re,(A_r^{-1})_{3,\cdot}e,v_re)$。这样的三分量可以由两个非负、总量至多 $B$ 的门户产生，当且仅当正部之和与负部绝对值之和均至多 $1/2$。取两个部分分别乘 $2B$ 即构造出门户。拟合报告所容许的总模方区间取中点，给出一半最大相容差的极小极大误差。
+
+对有界 $\tau$，$u,d,h$ 一致有界，且 $A_r^{-1}=A_0^{-1}+O(r^2)$。精确的模方条件蕴含 $|h|\le1/2$。在 $|h|\ge r|d|$ 时，正部与负部的和各至多 $|h|+r^2|u|$。在 $|h|<r|d|$ 时，两和均为 $O(r)$。因此把极限可行盒中的 $e$ 乘 $1-Cr^2$，取足够大的固定 $C$，即得到正 $r$ 的可行半差。反向也可用同样的缩放吸收 $v_r-v$。于是锐误差为 $Br^2 F(\tau)+O(Br^4)$，其中 $F(\tau)=\max\{we: |e_i|\le\tau,\ |ve|\le1/2\}$，余项对固定有界的 $\tau$ 区间一致。
+
+令 $a_i=|v_i|$、$t_i=w_i/v_i$，以下标对应动量升序。有理计算给出 $w,v$ 同号交错，$0<t_1<t_2<t_3<t_4$，而 $A=\sum_i a_i$ 满足 $A-2a_1>0>A-2a_1-2a_2$。从四个同号饱和误差开始，一旦 $ve>1/2$，每减少一单位 $ve$ 的代价是 $t_i$，故依次用第一、第二坐标，各至多减掉 $2\tau a_i$。第二坐标足以把剩余量压至 $1/2$。在第二个折点，第一坐标达到反号饱和。在第一个折点以下，若从四点删去任一点，则可进一步沿该点原来的饱和符号移动，严格提高 $we$ 并保持 $|ve|<1/2$。所以两个折点是 $1/(2A)$ 和 $1/[2(A-2a_1)]$。三段分别为 $\tau\|w\|_1$、$\tau\|w-t_1v\|_1+t_1/2$ 和 $\tau\|w-t_2v\|_1+t_2/2$，斜率约为 $5235.10837,496.916506,301.051196$。后两段可取 $\alpha=w_{r,i}/v_{r,i}$（依次取 $i=1,2$），用 $(w_r-\alpha v_r)Y+Br^2\alpha/2$ 达到首阶误差，被省去的读数权正好为零。
+
+有理复算时置 $x=P/(P+4)$、$A_P=1+P/4$，取 $J=\sum_{n=0}^{49}x^n/(2n+1)$ 并补上介于 $0$ 和 $x^{50}/[101(1-x)]$ 的正尾。由配方和分部积分得 $f=2J-2$、$I=J/A_P$、$2I'=-2[I-(1+I)/(2A_P)]/P$，式中 $J$ 取补尾后的值。逐项用有理区间包住行列式的有符号乘积，再取余子式与行列式之比。四个 $t_i$ 依次落在 $(0.44693,0.44695)$、$(0.47324,0.47326)$、$(0.51368,0.51371)$、$(0.54342,0.54344)$，$A-2a_1\in(7443.78,7443.79)$，$A-2a_1-2a_2\in(-51.84,-51.83)$。这里采用有理部分和与尾界的做法，尾式来自本积分的几何包络。 [《OMEGA 数学》§8.3 的有理包络](https://github.com/the-omega-institute/trureturing-books/blob/a2dc58edc020efb80751609b25f35a570251c535/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#sec-ch08-machin-brackets)
+
 ### 六点泡读数在两个质量端的最坏设置 {#sec-ou-appa-bubble-setting-box}
 
 **手工推导。** 沿用[第 6.1 节](ch06-higgs-portals-and-electroweak-scale.md#sec-ou-ch06-s01)的零背景一圈泡。已知平方质量为 $a,2-a$，局部项已扣除，保留一个共同自由截距。原读数逐点噪声有界，锐界在严格正模方组附近取小噪声极限。记 $I=[1,3]$，$Q$ 为实际校准的六点。令 $d_S$ 为靶列 $g$ 到 $\operatorname{span}(1,f,h)$ 在 $S$ 上的一致距离。轻质量端取 $(f,h,g)=(\log P,\int\log(1+Pz/2),\int\log(1+Pq/2))$，其中 $q=z(1-z)$，积分均在 $[0,1]$。这是从轻列扣去 $\int\log q$、混合列分解 $2z+Pq=z[2+P(1-z)]$ 得到的，$\lvert\log q\rvert+\lvert\log z\rvert$ 可积。等质量端置 $r=1-a,\ U=1+Pq$，将 $(M,(M-L)/r,(L+H-2M)/r^2)$ 取极限，得到 $(\int\log U,\int U^{-1},-4\int qU^{-2})$。反射消去奇项，$(2z-1)^2-1=-4q$ 给二阶系数。$U\ge1$ 控制展开余项。两端各列及一阶动量导数在 $I$ 上一致收敛。三个固定点上可逆的干扰行约束最佳拟合系数，因此距离随这些极限收敛。重靶列的公共比例因子在相对放大率 $d_I/d_Q$ 中消去。
