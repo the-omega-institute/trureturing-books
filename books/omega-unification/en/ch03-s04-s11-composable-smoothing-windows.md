@@ -372,4 +372,15 @@ Enumerate the $8^3$ trigram triples on each side. There are $8$ triples with for
 
 For example, in the book's left-to-right execution order the addresses $(2,273,4290)$ act as the identity on every input, while their reversal sends $1$ to $-1$. A scalar clock gives an exact comparison. Suppose each native instruction contributes its left trigram's principal angle with an independent fair sign. Every scalar increment is then $\pm\pi/3$. In every nonempty selection above determined by the gate words, the sum $S$ of the three increments has $\mathbb E\cos(\xi S)=\cos^3(\xi\pi/3)$. The entire scalar prime smoothing window agrees in this preparation, while the transport return fractions can be measured for each specified observer.
 
+`ARGUED` One fixed input tests whether the reversal of any of the $640$ words still acts as the identity on all inputs. Prepare $z=(1+i+j)/\sqrt3$ and use the same $z$ as the AXIOM-Ω reference. The identity action gives score one. Every other reversal acts by $g(z)=Lz\bar R$, and the two factors $L,R$ range independently over the signed imaginary coordinate units. Let $O_z$ be the spatial rotation matrix of $v\mapsto zv\bar z$. Then $\langle g(z),z\rangle=L\cdot O_zR$. The largest score for a nonidentity action is consequently $(1+\max_{ij}|(O_z)_{ij}|)/2$. The proposed $z$ gives
+
+$$
+O_z=\tfrac13
+\begin{pmatrix}1&2&2\\2&1&-2\\-2&2&-1\end{pmatrix}.
+$$
+
+Every nonidentity action scores at most $5/6$, with equality attained. The smallest gap from the identity score is $1/6$, corresponding to minimum endpoint chord distance $\sqrt{2/3}$. If the candidate readings each have absolute error at most $\eta$, their intervals are disjoint for $\eta<1/12$ and can touch at equality.
+
+This gap is optimal over all unit inputs for a single reference equal to the input. In fact any real $3\times3$ orthogonal matrix $O$ satisfies $\max_{ij}|O_{ij}|\ge2/3$. Suppose all entries had absolute value less than $2/3$. The row norms ensure that every entry is nonzero. In the inner product of two rows one term must have the opposite sign from the other two. Drop that column and take the absolute coordinates of the two remaining planar vectors. Each length exceeds $\sqrt5/3$, and after normalization each coordinate is less than $2/\sqrt5$. Both direction angles lie strictly between $\arctan(1/2)$ and $\arctan 2$. Their inner product before normalization therefore exceeds $(5/9)(4/5)=4/9$, where $4/5$ is the cosine of the difference between the endpoint angles. The dropped term has absolute value less than $4/9$, contradicting orthogonality. All signed axis pairs occur in the reversal sample, giving the universal bound on the single-reference gap, attained at the input displayed above.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
