@@ -442,6 +442,26 @@ $$
 
 Averaging gives $D(\mu)\geq(1+2\sqrt2)/3$. Equality requires $t^2\in\{0,1\}$, so the support consists of mutually orthogonal lines. Isotropy requires exactly three lines of mass $1/3$ each, and antipodal symmetry assigns mass $1/6$ to each direction. Both configurations are native tetrahedral rotation orbits, starting at a body diagonal or a coordinate axis, respectively. Their second moments agree. Each orbit minimizes the leading inverse-pair loss in its specified class of axis laws.
 
+### Can two observers recover the inverse pair by sharing their random frames?
+
+`MODEL` Allow the two legs to share randomness, with axis laws $\mu,\nu$. Let $\pi$ be the joint distribution of their axis choices and $\Pi(\mu,\nu)$ the set of couplings with these marginals. Keep one spin for the pair and read at its endpoint. The relative-angle formula holds for each pair, so the small-angle loss satisfies
+
+$$
+\lim_{\theta\to0}\frac{1-B_\pi(\theta)}{|\theta|\log(1/|\theta|)}
+=\frac{A_{\rm P}\kappa}{4}\int |x-y|\,d\pi(x,y),\qquad
+\min_{\pi\in\Pi(\mu,\nu)}\int |x-y|\,d\pi(x,y)=W_1(\mu,\nu).
+$$
+
+Here $W_1$ uses the Euclidean chord between tips on the sphere as transport cost. Compactness of the sphere and continuity of the cost give attainment. The minimum vanishes exactly when $\mu=\nu$, in which case each draw can use $Y=X$. For a specified coupling, the loss coefficient vanishes exactly when $Y=X$ almost surely. To realize cancellation the observers must coordinate individual choices of axis as well as their frequency tables.
+
+`ARGUED` The cost can be computed directly for two native orbits in §38.18. Use the four equally likely regular tetrahedral directions $(\pm1,\pm1,\pm1)/\sqrt3$ with positive sign product on the forward leg, and the six equally likely signed coordinate axes on the reverse leg, in aligned coordinate frames. Every dot product is $\pm1/\sqrt3$, giving exactly two possible chord lengths,
+
+$$
+d_-=\sqrt{2-2/\sqrt3},\qquad d_+=\sqrt{2+2/\sqrt3}.
+$$
+
+Given a tetrahedral vertex, choose one of the three coordinate directions whose sign matches that vertex, uniformly. The cost is always $d_-$. Each coordinate direction matches exactly two vertices, so the reverse leg has the required uniform marginal. Choosing the opposite signs instead always costs $d_+$. The minimum, independent, and maximum loss factors are therefore $d_-$, $(d_-+d_+)/2$, and $d_+$. Even optimal coordination leaves a positive leading coefficient for these distinct orbits.
+
 ## Transported frames at fixed log time and fixed speed {#ou-native-right-loop-frame-budget}
 
 `MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.
