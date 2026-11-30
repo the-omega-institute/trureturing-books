@@ -612,6 +612,14 @@ L_N\sim\frac{At}{4}\sqrt{\frac{2v}{\pi}}\,\frac{\log N}{\sqrt N}.
 $$
 Indeed the leading random term in $\delta_N$ is $-(t/N)\sum_j Z_j$, with a uniform $O(1/N)$ remainder. The rescaled differences have bounded second moments, so their absolute first moments converge to $t\sqrt{2v/\pi}$. Substitution into the cusp gives the displayed coefficient. If the apparatus restricts the sampled ordinate to a fixed finite set, then $NL_N\to t^2v\,\mathbb E(\gamma^2)/2$. Thus the zero sampling and the choice to read out each pair's direct arc both affect the measured decay rate.
 
+`ARGUED` Correlating turns from one pair to the next cannot cancel the **mean** excess of the direct-arc logarithmic clock if the average turn cosine is zero. Here $s=\cos^2 a>1/2$ with $a>0$, $k=(1-s)/s$, and $f(z)=-\log(1+kz)$. Choose a pair uniformly from the record and call its turn cosine $Z$. If $\mathbb E Z=0$ and $v=\mathbb E Z^2$, the mean clock excess per pair satisfies the sharp bounds
+$$
+\frac{v f(1)+f(-v)}{1+v}\ \le\ \frac{\mathbb E\delta_N}{N}\ \le\ \frac{v f(-1)+f(v)}{1+v}.
+$$
+The two bounds are attained by turn laws supported on $\{-v,1\}$ and $\{-1,v\}$, respectively, with the probabilities fixed by the zero mean. To obtain the lower bound, match a quadratic to $f$ and its derivative at $-v$ and to $f$ at $1$. The interpolation error has the sign of $f'''(z)(z+v)^2(z-1)$ with the third derivative evaluated at an intermediate point. It is nonnegative. Contact at $v$ and $-1$ gives the upper bound. Strict convexity of $f$ makes zero mean excess possible only if every pair turns exactly at a right angle almost surely. No independence between pairs is required here.
+
+`MODEL` Correlations do change the spectral signal. Take even $N$, put $s=e^{-t/N}$ with $t>0$, and prescribe opposite turn cosines $+z,-z$ in each consecutive pair of pairs, with $0<z\le1$. Their order may be chosen by a fair coin. Then $\delta_N=-(N/2)\log(1-k^2z^2)\sim t^2z^2/(2N)$ on every record. Under RH the same shared four-center clock gives mean phase deficit asymptotic to $(At^2z^2/4)(\log N)/N$. The preceding independent-turn experiment can have exactly the same single-turn distribution and a different rate of decay.
+
 Which observers see an orthogonal turn as a spatial right angle? In a local Lorentzian tangent space with signature $(-,+,+,+)$, let $X=(0,1,0,0)$ and $Y=(0,0,1,0)$ be two spatial directions of one rest frame. Compare those same tangent vectors for an observer of four-velocity $U=\Gamma(1,\beta_x,\beta_y,\beta_z)$, with light speed set to $1$. Orthogonal projection onto that observer's rest space gives spatial Gram entries $h_U(X,Y)=g(X,Y)+g(U,X)g(U,Y)$. Thus the measured spatial angle satisfies
 
 $$
