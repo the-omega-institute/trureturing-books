@@ -350,6 +350,10 @@ $$
 **六素数阶乘寄存器（$M_6 = 30{,}030$）对比四门手征赫维茨 $\Omega\text{-FRACTRAN}$ 双层极小门编码实验卡（`six-prime-primorial-and-four-gate-omega-fractran`）。** 同台对照第一层青色六素数阶乘无平方因子柱 $\{2, 3, 5\} \times \{7, 11, 13\}$（`泰 = 30 ↔ 否 = 1001`、`既济 = 110 ↔ 未济 = 273`，乘积恒为 $30{,}030$，配令牌素数 `17` 守卫一拍停机）与第二层紫色四门手征旋子 $\{L_{g_1}, L_{g_2}, R_{\overline{g_1}}, R_{\overline{g_2}}\}$（`g₁g₂ = +j`、`g₂g₁ = +i` 字长 $\le 3$ 生成全部射影八卦）；拨动琥珀色步进手柄逐拍校验一拍停机与手征旋子步径（并在依据面板核验词序分离；蓝色 `LEAN ✓ · 无公理` 锚定 [`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)、[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic) 与 [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)，绿色 `LEAN ✓` 锚定 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals) 与 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation)）。
 :::
 
+**泰卦三拍读数的共同钟（手工推导）。** 令 $u=(1+\mathbf{i}+\mathbf{j}+\mathbf{k})/2$，从 $1$ 开始反复施行泰卦 $q\mapsto uqu$。因为 $u^3=-1$，第 $n$ 拍的 $\kappa_+$ 呈 $1,1/2,1/2$ 的三拍周期。取三坐标循环置换 $C$ 和 $v=(1,1,0)$，同一读数等于 $\langle v,C^n v\rangle/2$。因此可绕 $(1,1,1)$ 轴匀速旋转，在整数时刻重放三拍读数。与 Cayley 相位旋转取张量积，就得到《Ω 统一》附录 A 的相干因子。若用实际 ζ 零点给定相位，取经典 RH 为输入。
+
+若正转移背景也沿这只钟强连续演化，其谱测度 $\nu$ 必须满足 $\nu(\{0\})=0$。全体整数矩确定 $\nu$，而一单位时间的谱乘子 $e^{-A}$ 在生成元 $A\ge0$ 的有限谱值上严格为正。反过来，在 $L^2(\nu)$ 上取 $A$ 为乘以 $-\log t$ 的算子，再和相干旋转取正交直和，即可得到附录 A 所设的同钟混合。两块共同的刻度属于这个模型。从零 $\pi$ S 弧及雷吉壳层动力学导出该刻度与制备权重仍然是开放问题。 [共同钟构造与锐噪声端点](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7281924890)
+
 ---
 
 **两千年前古人仰观俯察画下的那一圈无外太极，从来不是玄虚的隐喻，而是三维三元数真球宇宙沿 `1/2` 自对偶切面投下的精确肖像；当零公理有理几何与四枚赫维茨旋子门嵌入其中，古老的太极与六十四卦当场苏醒为观察者宇宙生生不息、步步零误差的原生心跳！**
