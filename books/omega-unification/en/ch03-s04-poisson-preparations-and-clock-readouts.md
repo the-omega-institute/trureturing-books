@@ -541,6 +541,15 @@ At this boundary the transverse directions for splits approaching opposite ends 
 
 Near this configuration choose both angle branches near $\pi$. The average deviation $(\theta_++\theta_-)/2-\pi$ has linear term $\pi(R-1)$ and the signed half-difference $(\theta_--\theta_+)/2$ has linear term $2\sqrt2\pi(p-1/2)$. Their Jacobian is invertible. If the detector retains only alignment with the reference, the sum $2+\cos\theta_++\cos\theta_-$ instead has leading term $\pi^2[(R-1)^2+8(p-1/2)^2]$. The choice between a calibrated oriented direction and a scalar overlap therefore changes local error sensitivity in the same experiment.
 
+**How many matches survive both mirrored readings?** Use the comparisons at $p$ and $1-p$, with the three-phase gate readings calibrated to a common reference phase in each test. Put $v=1-2p$, $A=(\Phi_R(p)+\Phi_R(1-p))/2$ and $D=(\Phi_R(p)-\Phi_R(1-p))/2$. The inner-disk formula gives the phases $A+D$ and $A-D$, where
+$$
+A=\frac{\pi R^2}{1+R^2},\qquad
+D=\frac{\pi R^2v}{\sqrt{(1+R^2)(1+R^2v^2)}}.
+$$
+With separately chosen compensating gates, a match in both tests requires $A\pm D=k_\pm\pi/2$ with positive integers $k_\pm$ and $k_++k_-<4$. The pair $(1,1)$ gives $(R,p)=(1,1/2)$. The pairs $(1,2)$ and $(2,1)$ give $R=\sqrt3$ and $|D|=\pi/4$, hence $v^2=1/33$ and $p=(1\pm1/\sqrt{33})/2$. All three settings attain their stated phases. Requiring the same compensation relative to a common outer action forces the two integers to have the same parity. This leaves $(1,1/2)$ with the right-factor half-turn. One identical absolute action on the outer and both inner routes would make both positive levels even. Their sum would be at least four, excluding any simultaneous match.
+
+The two rotation angles are $\theta_\pm=2(A\pm D)$. Their unwrapped values recover the shape globally. Put $a=(\theta_++\theta_-)/(4\pi)$ and $d=(\theta_+-\theta_-)/(4\pi)$. Then $0<a<1,\ |d|<a$, and $R^2=a/(1-a)$ and $v=d\sqrt{(1-a)/(a(a-d^2))}$. The split is $p=(1-v)/2$. If the readings retain only the separate rotation residues modulo $\pi$, enumerate the positive lifts of the two angles and keep $\theta_++\theta_-<4\pi$. Two zero residues give three candidates. Two positive residues summing to less than $\pi$ give ten. All other cases give six.
+
 `MODEL` The product of the two oriented transverse readings removes the unknown split even away from equal halves. Encode a detector vector $u j+v k$ by the complex number $u+iv$, so that $j\mapsto1$ and $k\mapsto i$. The positive mechanical rotation from $j$ toward $-k$ through $\theta=2\Phi$ then has detector argument $-\theta$ and complex reading $e^{-2i\Phi}$. The argument $\alpha$ below is measured in this detector coordinate. Put $\rho=1/2+\delta+i\gamma$ with $|\delta|<1/2$, $|\gamma|\ge1$, and choose the Cayley chart radius $R=|(\rho-1)/\rho|$. The product is $e^{i\alpha}$, where its principal argument is exactly
 
 $$
