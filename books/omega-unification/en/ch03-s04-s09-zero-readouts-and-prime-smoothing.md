@@ -343,6 +343,19 @@ $$
 
 Independent, identically distributed composition makes each increment modulus the $n$th root of the full-route modulus. Bounding the two absolute real parts by these roots gives $0\le\mathbb E D(U)\le E$. On the two contact neighborhoods the interval certificate gives $D''\ge0.49$. Integrating twice from the nearest contact gives $D(u)\ge0.245\,\operatorname{dist}(u,\{0,-s,s\})^2$. Everywhere else the lower bound is $0.077$, including the analytically controlled tail. Taking expectations on the event outside the support neighborhoods gives the probability bound. For instance, for $n=2$, full-route amplitude bounds at most $0.01831$ at both frequencies still force a per-increment variance strictly above the minimum required for an exact null at the first frequency alone. This follows by substituting $(C-(\pi/2)^2)/(A+|B|)>0.13535$.
 
+### Can two orthogonal legs supply nulls at different frequencies? {#ou-orthogonal-leg-null-allocation}
+
+`ARGUED` On a spherical right triangle set $t(a)=-\log\cos a$, so the direct arc's $t$ is the sum on the two legs. Suppose displacement variances are allocated in proportion to $t$ and the legs are independent. Allow their displacement laws to differ. Write $p\in[1/2,1)$ for the longer leg's share of the variance. For the first two zero frequencies retain $v_1=(\pi/(2\gamma))^2$, $v_2=(\pi/(2\lambda))^2$ and $v_{12}=C/\gamma^2$. For this prescribed triangle the least total variance for the broken route to null both frequencies is
+
+$$
+V_{\min}(p)=\min\left\{\frac{v_{12}}{p},\
+\max\left(\frac{v_1}{p},\frac{v_2}{1-p}\right)\right\}.
+$$
+
+Each null frequency must annul at least one increment characteristic function. If one leg supplies both nulls, giving them to the larger share minimizes the total variance requirement. If each leg supplies one null, assigning the larger need to the larger share minimizes it because $v_1>v_2$. The symmetric two-point law for one null and the three-point law for both attain these requirements. Any spare variance on a leg can be filled by an independent centered Gaussian displacement, preserving its nulls. Both allocation bounds are therefore attainable.
+
+`ARGUED` For a larger share below $v_{12}/(v_{12}+v_2)\simeq0.758995$, assigning one frequency to each leg is optimal. Above this share, assigning both to one leg is optimal. At equal shares $V_{\min}(1/2)=2v_1\simeq0.02469989$. Requiring the two legs to be identically distributed raises the minimum to $2v_{12}\simeq0.03516680$. A direct-arc increment drawn from the convolution of the leg laws then matches the entire broken-route reading on this triangle. A common observation rule depending only on arc length across all triangles requires additional consistency.
+
 ## 3.4.1.1.9.6 Signed zero readings under frame rotation {#readout-calibration-ou-right-spectral-orientations}
 
 `MODEL` A controlled change in the orientation distribution recovers signed arithmetic information that a uniform right-corner scan erases. Use the reference connection and its real loop integral $J$ for the ordered right-angle comparison, retaining a rotation label $U=J/L$. Under uniform orientations $U$ is uniform on $[-1,1]$. Draw the complete RH Poisson ordinate independently of the frame and put $z=\lambda L>0$. With a tunable calibration $\lambda$ record the complex mean of $e^{izU\Gamma}$. In a second scan reweight the frame by $1+\eta U$ for fixed $0<|\eta|\leq1$, which is nonnegative and has uniform-frame mean one. Denote the uniform and tilted means by $G_0(z)$ and $G_\eta(z)$. Writing $F(t)=\mathbb E e^{it\Gamma}$ gives
