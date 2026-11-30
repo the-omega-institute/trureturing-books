@@ -356,6 +356,37 @@ A real mean-zero eigenfunction at the smallest eigenvalue attains equality. Addi
 
 For both loop pairs, the floating-point calculation puts the smallest eigenvalue in spin $2L$ for $2\le L\le8$. At $L=2,6,8$, the Frobenius error multiplier $1/\sqrt{\lambda_*}$ is about $0.98233,0.33870,0.55945$, respectively. With the constant moment excluded, the condition number is about $11.255$ at $L=2$ and $69.93$ at $L=8$. The block integrals use equally spaced samples in each of two phase angles and Gauss–Legendre quadrature in the uniform radial variable. The integrands have total quaternion degree at most $8L$, and the zero phase modes have radial degree at most $4L$. Two quadrature grids gave matching results. At bandwidths one and two, a direct calculation with orthonormalized homogeneous polynomials also reproduced the full spectrum, with maximum absolute eigenvalue difference below $4.3\times10^{-13}$.
 
+### Spinwise Error Bounds When the Rotations Change {#ou-s3-native-energy-rotation-perturbation}
+
+`ARGUED` Easing the corners of the rational loops changes the rotations used in the differences. Pair the two relative rotations before and after the change as $r,r'$, and write $A'$ for the new polarization map. Let $\operatorname{ang}(r)\in[0,\pi]$ be the rotation angle and $\delta_r=\operatorname{ang}(r^{-1}r')$ the angular distance. For unit quaternion lifts $q,q'$, this distance is $2\arccos|\langle q,q'\rangle|$, independent of the signs of the lifts. On $V_L$, right translation by a rotation through $\theta$ has weight phases $e^{im\theta}$ with $-L\le m\le L$. Hence
+
+$$
+\rho_L(\theta)=2\max_{1\le m\le L}|\sin(m\theta/2)|,\qquad
+\|I-R_r\|=\rho_L(\operatorname{ang}r),\qquad
+\|R_r-R_{r'}\|=\rho_L(\delta_r).
+$$
+
+Let $N_L(f\otimes g)=fg$, and let $P_j$ project onto all spin-$j$ matrix coefficients. In an orthonormal basis, the Hilbert tensor norm is the Frobenius norm of the coefficient matrix. The reproducing identity gives $N_LN_L^*$ the kernel $K_L(x^{-1}y)^2$. The character product is $\chi_a\chi_b=\sum_{j=|a-b|}^{a+b}\chi_j$, and convolution with $\chi_j$ acts on spin $j$ by the scalar $1/(2j+1)$. Therefore
+
+$$
+c_j^2=\|P_jN_L\|^2
+=\frac{\sum_{a,b=0}^{L}(2a+1)(2b+1)\,\mathbf 1_{\{|a-b|\le j\le a+b\}}}{2j+1}.
+$$
+
+Only $a=b=L$ contributes to the highest spin, so $c_{2L}=(2L+1)/\sqrt{4L+1}$. Write $A=N_L\sum_r\Delta_r\otimes\Delta_r$ and put $\Delta_{r'}=I-R_{r'}$. Each tensor difference expands as $(\Delta_r-\Delta_{r'})\otimes\Delta_r+\Delta_{r'}\otimes(\Delta_r-\Delta_{r'})$. The change in the operator on each output spin then satisfies $\|P_j(A-A')\|\le c_j S$, where
+
+$$
+S=\sum_r[\rho_L(\operatorname{ang}r)+\rho_L(\operatorname{ang}r')]\rho_L(\delta_r).
+$$
+
+Both maps commute with left translations, so distinct spins contribute orthogonally in the adjoint readout. Put $\sigma_j=\sqrt{\lambda_{\min}(B_j)}$. Applying the reverse triangle inequality on each spin bounds the smallest singular value of the new map on the nonconstant moments from below by
+
+$$
+\beta=\max\!\left(0,\min_{1\le j\le2L}(\sigma_j-c_j S)\right).
+$$
+
+When $\beta>0$, the new rotations still identify every nonconstant moment. With the new Haar energies as the baseline and the pseudoinverse of $(A')^*$ as the reconstruction map, the Frobenius readout noise is amplified by at most $1/\beta$. Reconstruction with the original operator from readings centered at the new Haar baseline also incurs the operator mismatch $(A'-A)^*h$. The angular distances between the two native pairs are approximately $5.48506\times10^{-6}$ and $1.11612\times10^{-5}$ radians. Taking the rational loops as the reference, the floating-point spectra at $L=2,6,8$ give $1/\beta$ of approximately $0.98250,0.33881,0.55993$.
+
 ## Nine equal-weight frames reproduce the bandwidth-one comparison energies {#ou-s3-native-combined-spin-one-obstruction}
 
 `ARGUED` Let $m$ be Haar probability on $SO(3)$ and let $u,v$ be unit axes of the relative rotations $d,e$. Take a unit vector $\nu$ perpendicular to both axes and any unit vector $a$. Write $H(X)=a^{\mathsf T}X\nu$. For a real bandwidth-one readout $F(X)=a_0+\operatorname{tr}(M^{\mathsf T}X)$, sum the squared differences at the same reference frame $X$.
