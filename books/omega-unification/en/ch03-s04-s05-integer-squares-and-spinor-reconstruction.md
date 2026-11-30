@@ -194,6 +194,58 @@ $$
 
 The positive gain comes from the cited channel's RH secant estimate. Repeatable preparation, the physical comparator, the common reference frame, calibration and independent spectral sampling remain experimental model premises. Twelve settings supply twelve expectation values, rather than an exact encoding in a finite outcome alphabet. The finite algebra below holds for every $A\in\mathbb R,D>0$.
 
+**A process realization of the squared-overlap bit.** `ARGUED` Reuse the [normalized qubit Choi comparison](https://github.com/the-omega-institute/trureturing-books/blob/a35f6a2d043478b65fcd5bbf32d1d3586ff771f3/books/quantum-geometry/en/ch39-s22-ternion-field-transformer-and-rational-rotor-dynamics.md?plain=1#L191) to encode the real ray in two qubits. For $q=a+bi+cj+dk\ne0$, put
+
+$$
+U(q)=\frac1{\sqrt{N(q)}}
+\begin{pmatrix}a+bi&c+di\\-c+di&a-bi\end{pmatrix},\qquad
+\lvert J(q)\rangle=(U(q)\otimes I_2)\lvert\Phi\rangle,\qquad
+\lvert\Phi\rangle=\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}.
+$$
+
+Inside the matrix, $i$ is the complex unit. The four basis matrices obey the quaternion multiplication relations, so $U(xy)=U(x)U(y)$ and $U(\bar q)=U(q)^\dagger$. Expanding $\Phi$ gives $\langle\Phi\rvert(M\otimes I_2)\lvert\Phi\rangle=\operatorname{tr}M/2$, hence
+
+$$
+\langle J(r)\mid J(q)\rangle
+=\frac{\operatorname{tr}(U(r)^\dagger U(q))}{2}
+=\frac{r\cdot q}{\sqrt{N(r)N(q)}}.
+$$
+
+Projection onto $J(r)$ therefore has Born click probability exactly $\kappa(q,r)$. The four vectors $J(1),J(i),J(j),J(k)$ form a complex orthonormal basis. The encoded real coefficients are $q/\sqrt{N(q)}$, so equality of their projectors identifies exactly the real rays. Rational rays without rational unit lifts are included. For unit $L,R$, the identity $(A\otimes B)\Phi=(AB^{\mathsf T}\otimes I_2)\Phi$ gives
+
+$$
+J(Lq\bar R)=(U(L)\otimes\overline{U(R)})J(q).
+$$
+
+Apply the known native left and right controls and project onto the fixed $\Phi$ to obtain $\kappa(q,\bar L R)$ at the twelve addresses above. Equivalently, apply known reference compensation $U(r)^\dagger$ on the first half before Bell return detection. This specializes the standard normalized process-state trace pairing. [Process-comparison normalization, §§II and IV](https://doi.org/10.1103/PhysRevA.71.062310)
+
+`MODEL` This realization requires a common multiplication frame, Bell preparation and detection, and either a call to $U(q)$ on each trial or repeatable preparation of the encoded endpoint $J(q)$. Executing known native words on a Bell input prepares their endpoints; an arbitrary rational endpoint requires its corresponding calibrated preparation. A known initial quaternion endpoint $q_0$ can be removed by calibrated left inverse control. An unknown reference state does not supply an inverse operation. Controlled access to an unknown unitary is unnecessary here, and a single unknown state is not a repeatable process. A single $H_i(q)=qi\bar q/N(q)$ agrees at $q=1,i$, whereas $\kappa(1,i)=0$, so it fails this real-ray comparison contract. The encoding also measures an endpoint: the four-dimensional bilateral action $G(q)=iq\bar i$ and the identity both send $1$ to $1$, but $G=\operatorname{diag}(1,1,-1,-1)$ has full-process Choi fidelity $|\operatorname{tr}G/4|^2=0$ against identity. Endpoint and full bilateral-process comparisons require separate specifications.
+
+**Pauli return suffices for means.** `ARGUED` Given the same qubit process and known reference controls, choose one of the three Pauli axes uniformly and either eigenstate with equal probability, prepare it, apply the relative process, and test return. Write the relative unit quaternion as $x=x_0+v$. Its rotation matrix has symmetric part $(2x_0^2-1)I_3+2vv^{\mathsf T}$ and a traceless antisymmetric part. Since $\|v\|^2=1-x_0^2$, its trace is $\operatorname{tr}R_x=4x_0^2-1$. Return along axis $e$ has probability $(1+e^{\mathsf T}R_xe)/2$. Averaging the six inputs gives
+
+$$
+p^{\rm P}_r(q)=\frac12+\frac{\operatorname{tr}R_x}{6}
+=\frac{1+2\kappa(q,r)}3,\qquad x=r^{-1}q\ \text{(normalized)}.
+$$
+
+Known native settings can also act as controls before and after the process. The Pauli bit is not a $\kappa$ bit, but its mean through the same spectral channel is $B+G\kappa$: Bell uses $(B,G)=(A,D)$, while Pauli uses $(B,G)=(A+D/3,2D/3)$. Apply the inversion and composition formulas below to Pauli means by consistently replacing $A,D$ with $B,G$. This sufficient scheme uses no entangled probe; no resource-minimality or measured cost advantage is asserted. [Average and entanglement fidelities, Eq. (3)](https://arxiv.org/abs/quant-ph/0205035)
+
+**A preparation-to-mean budget.** `ARGUED` Within this `MODEL`, use trace distance $T(\sigma,\tau)=\|\sigma-\tau\|_1/2$. Suppose the input preparation has trace-distance error at most $b$, the endpoint process and reference controls have half-diamond-norm errors at most $u,g_r$, and the final detector effect has operator-norm error at most $h_r$. States and detector effects must be valid. For Pauli return, $b,h_r$ are bounds averaged over the six input settings. If the encoded endpoint is prepared directly, include its total preparation error in $b$ and set $u=0$. Contractivity of trace distance under channels, successive replacement, and the detector-effect bound give actual click-rate error
+
+$$
+|\widetilde p_r-p_r^{\rm ideal}|\le\delta_r:=b+u+g_r+h_r.
+$$
+
+Suppose each actual conditional spectral mean differs from its prescribed value by at most $a_r$, and the report differs from the actual mean by at most $s_r$. Retain the conditional-law and independent spectral-sampling contract with the preparation/comparator randomness. The convex combination of the two conditional-mean errors costs at most $a_r$; click bias is multiplied by the original spectral gain $D$. Thus either scheme satisfies
+
+$$
+|\widehat m_r-(B+G\kappa(q,r))|\le\varepsilon_r
+:=s_r+a_r+D\delta_r,\qquad
+\varepsilon=\left(\frac1{12}\sum_r\varepsilon_r^2\right)^{1/2}.
+$$
+
+If actual spectral offset and gain errors are at most $\alpha,\beta$, take $a_r=\alpha+\beta$, since the actual click probability is in $[0,1]$. These calibration conditions require independent certification; no hardware measurements are supplied here. Finite sampling needs its own confidence argument. For $n$ IID spectral scores in $[-1,1]$ per reference, Hoeffding and a union bound over twelve settings give simultaneous $s_r=\sqrt{2\log(24/\xi)/n}$ with probability at least $1-\xi$, $0<\xi<1$. If calibration bounds are probabilistic too, combine their failure probabilities separately. Classical RH is proved and supplies $D>0$; it does not certify these experimental premises.
+
 `ARGUED` The twelve means recover $P_q$ exactly, with root-mean-square distance
 
 $$
