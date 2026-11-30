@@ -334,6 +334,22 @@ $$
 
 若 $\chi_\ell/(2\ell+1)$ 的混合权重为 $w_\ell$，则轴向权重为 $p_j=\sum_{\ell\geq|j|}w_\ell/(2\ell+1)$。反过来取 $w_\ell=(2\ell+1)(p_\ell-p_{\ell+1})$。在上列条件下，各项非负，对轴向模式求和逐项相消便恢复每个 $p_j$，再对 $j$ 求和即得总混合权重为一。对前述配对零点的舍入分布，记 $\gamma_1$ 为最小正纵标。若 $\kappa\gamma_1\geq1$，则所抽整数满足 $p_0=0$，且某个非零模式有正权重。因此在该增益下，这种轴向校准无法延拓为中心正定函数。保留定向参照轴的仪器仍可实现其圆周响应。
 
+`MODEL` 仪器也可用舍入谐波选择整个角动量多重态，以获得各向同性的制备。抽取带符号纵标，按前述无偏法将 $Y=\kappa\Gamma$ 舍入成 $N$，再取 $L=|N|$。对 $2L+1$ 个磁量子数模式等概率取样。此时主转角为 $\theta$ 的标架旋转给出响应
+
+$$
+K(\theta)=\mathbb E\!\left[\frac{1}{2L+1}\sum_{j=-L}^{L}\cos(j\theta)\right].
+$$
+
+由特征标混合可知该函数中心且正定。记 $c=\mathbb E[\mathbf1_{\{L\geq1\}}/(2L+1)]>0$，仅保留 $j=\pm1$ 两项即得 $1-K(\theta)\geq2c(1-\cos\theta)$。因此，对任意两种标架输运的相对旋转取回返读数，响应等于一恰好对应两种输运所得旋转一致。
+
+`ARGUED` 各向同性耦合改变了配对零点投影的短角系数。令 $\operatorname{sinc}(x)=\sin(x)/x$，在零处取一。归一化特征标为 $\operatorname{sinc}((L+1/2)\theta)/\operatorname{sinc}(\theta/2)$。由于 $|L+1/2-|Y||\leq3/2$，且 $\operatorname{sinc}(x)=\int_0^1\cos(ux)\,du$ 满足 Lipschitz 条件，分子求均值后与 $\int_0^1\Re F(\kappa u\theta)\,du$ 相差 $O(|\theta|)$。分母为 $1+O(\theta^2)$。对配对零点尖点积分，得
+
+$$
+1-K(\theta)\sim \frac{A_{\rm P}\kappa}{4}\,|\theta|\log(1/|\theta|).
+$$
+
+这里 $\int_0^1u\,du=1/2$，且 $u\log(1/u)$ 可积。在同一增益下，等权多重态给出的系数为轴向系数的一半。将该多重态制备中的 $\kappa$ 加倍，就能匹配轴向的首项系数。完整的旋转响应仍依赖所采用的制备方式。
+
 ## 固定对数钟时与固定速率下的标架输运 {#ou-native-right-loop-frame-budget}
 
 `MODEL` 在单位圆度量的旋子三维球面上，以 Levi-Civita 联络输运一个定向切标架。取腿角为 $a,b$ 的正锐角直角路线，与连接其首末顶点的直达短弧比较。在同一校准仪器中，把终端标架作为投影旋子读出。由[球面超量公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)，两标架绕三角形法向的相对转角大小为 $\Phi$，其中 $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$。原生门带标签回返读数差的均方根恰为 $k/\sqrt{8(1+k^2)}$，在两腿收缩时渐近等于 $ab/(4\sqrt8)$。由此，即使一腿和两腿的对数钟时相同，仍可测出标架差异。
