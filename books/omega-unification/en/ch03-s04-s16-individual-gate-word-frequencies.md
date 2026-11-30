@@ -87,6 +87,30 @@ $$
 +O\!\left(\frac{2^d}{H}+\frac1{\log T}\right).
 $$
 
+### The Joint Law of Local Height and the Six Terminal Readings {#ou-poisson-word-terminal-joint-law}
+
+`ARGUED` Keep classical RH, the same height window, and bandwidth $H\ge C2^d$. Write $Y=(\gamma-U)/a$ and $Z_p=|\cos(2\pi\,2^{d-1}x_p)|$ for the six terminal magnitudes. For a prescribed word $E$, any subinterval $J$ of $[-1,1]$, and thresholds $0\le z_p\le1$,
+
+$$
+\Pr_I\{Y\in J,\ Z_p\le z_p\text{ for every }p\mid E\}
+=\frac{|J|}{2}\prod_{p}\frac{2}{\pi}\arcsin z_p
++O\!\left(\frac{2^d}{H}+\frac{1}{\log T}\right).
+$$
+
+The terminal magnitude is monotone on each folded bin. The six thresholds each select a subinterval of relative length $(2/\pi)\arcsin z_p$. The intersection still consists of finitely many boxes, each with side lengths at most the original width. The strip estimate gives the same absolute error $O(m2^d/H)$, where $m=64^{-d}$. A height subwindow of half-width at least $a/H$ can use the narrow Poisson estimate with a bandwidth loss of $O(\log H)$. A shorter subwindow fits inside one of half-width $a/H$, where the original word count bounds it by $O(m a\log T/H)$. Dividing by the word count in the parent window proves the joint law.
+
+Partition height into $M_0$ intervals and each $Z_p$ into $M_p$ intervals. Given $E$, the total variation distance between the seven bin labels and their counterparts under the product law is
+
+$$
+O\!\left(\frac{M_0+2^d\sum_p M_p}{H}+\frac1{\log T}\right).
+$$
+
+To control all phase labels together at a fixed Poisson center, add squared Fejér jitter and switch one coordinate at a time. A label can change only near one of the $O(M_p)$ boundaries in that coordinate. The other five coordinates still pass the original word's interval tests, possibly translated. Use their original widths in the box bound and use the displacement width for the coordinate that switches. Averaging over the jitter bounds the total error across the phase labels by $O(m2^d\sum_p M_p/H)$. The smoothed density differs from the Haar density by an integrated error of $O(m/\log T)$ over the word.
+
+For the height labels, use the same narrow kernel with $b=a/H^2$ and boundary margin $\Delta=a/H$. Integrate over the Poisson centers in $I$ and use the center's height label. For an ordinate in the window at distance greater than $\Delta$ from every height boundary, the narrow kernel assigns $O(b/\Delta)$ mass to a different height bin or outside $I$. The word counts within $\Delta$ of the boundaries give a combined upper bound of $O(M_0 m\Delta\log T)$. The same boundary count handles ordinates outside $I$ within $\Delta$ of its endpoints. For the remaining ordinates outside $I$, comparison with the broad kernel gives a total contribution of $O((ab/\Delta)m\log T)$. Normalization by the actual word count makes the height error $O(M_0/H)$.
+
+Keep the sign of each reading and quantize its magnitude. The six signs give the terminal 64-gate label, with the nonnegative convention at a cosine tie. The relative frequency estimate for each complete word gives the same total variation bound for the joint law of the full word and the labels against the model with uniform words and independent product magnitudes and local height. In that model, conditional on the terminal gate, the first $d-1$ gates are independent of these labels. Using only the height label, the six terminal signs and the six magnitude labels, the best probability of recovering the entire prefix therefore differs from $64^{1-d}$ by at most the stated total variation bound.
+
 ### Matching Prescribed Words to Target Heights {#ou-poisson-word-target-heights}
 
 `ARGUED` Under RH, the argument term gives a sharper multiplicity bound. In the Riemann–von Mangoldt formula, the jump of the argument term $S(t)$ at an ordinate $\gamma$ equals the analytic multiplicity. Apply the conditional bound $|S(t)|=O(\log T/\log\log T)$ to both one-sided limits to obtain a uniform multiplicity bound of $O(\log T/\log\log T)$ in the window. [Carneiro, Chandee, and Milinovich, Theorem 1](https://arxiv.org/pdf/1503.00955)
