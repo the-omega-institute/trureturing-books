@@ -948,7 +948,7 @@ The first bound allows every remaining zero to hit, and the second uses only kno
 
 Independence is required across preparations of zero labels. The instrument's angular errors may be correlated across runs as long as each satisfies the stated bound. Under retention, a hit must come from a label outside the first $1500$ entries. Under redrawing, choosing opposite signs of the same entry among the first $8$ always produces a hit. These label events bound the hit indicator from above and below, respectively, on each run. Let $B(n,p)$ denote a binomial random variable. For a threshold $k$, the two misclassification risks are bounded by $\Pr[B(n,0.023501)\ge k]$ and $\Pr[B(n,0.033570)< k]$. Direct summation of the binomial tails gives the displayed numerical bounds for the two specified preparations.
 
-`ARGUED` A single cosine reading of the total phase can also distinguish the two half-step preparations. Let $\Theta$ have the symmetric Cayley law normalized by the Li coefficient, and set $Y=\cos(\Theta/2)$ and $c_*=\cos(\theta_1/2)>0$. With the same label and sign on both halves, the mean cosine is $S=\mathbb E\cos\Theta=\lambda_2/(2\lambda_1)-1$. For independent redraws symmetry and the cosine addition formula give mean $I=(\mathbb EY)^2$. With $v=1-S$ and $u=1-\mathbb EY$,
+`ARGUED` The expected cosine of the total phase also distinguishes the two half-step preparations. Let $\Theta$ have the symmetric Cayley law normalized by the Li coefficient, and set $Y=\cos(\Theta/2)$ and $c_*=\cos(\theta_1/2)>0$. With the same label and sign on both halves, the mean cosine is $S=\mathbb E\cos\Theta=\lambda_2/(2\lambda_1)-1$. For independent redraws symmetry and the cosine addition formula give mean $I=(\mathbb EY)^2$. With $v=1-S$ and $u=1-\mathbb EY$,
 
 $$
 v=2\mathbb E[(1-Y)(1+Y)],\qquad
@@ -957,7 +957,7 @@ $$
 
 Since $c_*\le Y\le1$, the difference satisfies $I-S\ge vc_* /(1+c_*)>0$. This comparison assumes direction symmetry, the same principal half-angle law for both stages, and a calibrated cosine readout. Substituting the preceding numerical value of $\lambda_2/\lambda_1$ and using $c_*>28/\sqrt{785}$ from $\gamma_1>14$ gives a mean difference of about $0.000402$. This harmonic measurement requires no choice of a narrow window around zero angle. Its mean resolution is set by the size of the contrast.
 
-`ARGUED` Once the marginal reading on each stage has been calibrated to the same principal half-angle law, one total-phase cosine reading tests whether the stages retain the same signed label almost surely, for any joint law with those marginals. Let $X,Y$ be the signed principal half-angles, with $|X|,|Y|\le\theta_1/2$. Write $\Delta=\mathbb E\cos(X+Y)-S$, where $S=\mathbb E\cos(2X)=\mathbb E\cos(2Y)$ is the reading with a shared label and sign. The sum identity for two cosines gives
+`ARGUED` Once the marginal reading on each stage has been calibrated to the same principal half-angle law, the exact mean cosine of the total phase determines whether the stages retain the same signed label almost surely, for any joint law with those marginals. Repeated independent preparations can estimate this mean. Let $X,Y$ be the signed principal half-angles, with $|X|,|Y|\le\theta_1/2$. Write $\Delta=\mathbb E\cos(X+Y)-S$, where $S=\mathbb E\cos(2X)=\mathbb E\cos(2Y)$ is the reading with a shared label and sign. The sum identity for two cosines gives
 
 $$
 \Delta=\mathbb E[\cos(X+Y)(1-\cos(X-Y))]
