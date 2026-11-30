@@ -592,7 +592,7 @@ $N_c = 3$、不提希格斯粒子时反常相消（含混合引力反常）给�
 
 :::
 
-取两对雷吉四球，每球分别含 $24$ 或 $28$ 个四单形，各对内部的体积及每一阶的铰链数均相同，把两种形状的权重按各自的几何基准校正后，记正对数权比为 $\Phi_{24}$、$\Phi_{28}$。对同一外格距、同一内壳的任意非空共同正质量谱（无穷塔要求两项权比收敛），最小高斯标量模型给出锐界 $c_-<\Phi_{24}/\Phi_{28}\le c_+$（$c_-=0.943708550\ldots$，$c_+=1.381772256\ldots$），因此两项相对权重可以检验模型，而绝对引力尺度仍待独立标定。 [两对四球的行列式与锐界](https://github.com/the-omega-institute/trureturing-experiments/blob/f14ea75a66d34b3fcf54fe8c1e1591dfb5e77d17/experiments/ch39-omega-research/replay/ch39-regge-independent-shape-ratios.md)
+取所引行列式构造中指定的两对有序等边雷吉四球，每球分别含 $24$ 或 $28$ 个四单形，各对内部的体积及每一阶的铰链数均相同，把两种形状的权重按各自的几何基准校正后，记正对数权比为 $\Phi_{24}$、$\Phi_{28}$。对同一外格距、同一内壳的任意非空共同正质量谱（无穷塔要求两项权比收敛），最小高斯标量模型给出锐界 $c_-<\Phi_{24}/\Phi_{28}\le c_+$（$c_-=0.943708550\ldots$，$c_+=1.381772256\ldots$），因此两项相对权重可以检验模型，而绝对引力尺度仍待独立标定。 [两对四球的行列式与锐界](https://github.com/the-omega-institute/trureturing-experiments/blob/f14ea75a66d34b3fcf54fe8c1e1591dfb5e77d17/experiments/ch39-omega-research/replay/ch39-regge-independent-shape-ratios.md)
 
 **用九点贝伦德球壳检验第一问（模型计算，区间核算）。** 取平方半径为 $17$ 的九个格点，即 $(0,1,4)$ 和 $(2,2,3)$ 的坐标排列。内积为 $j$ 的两点在球心张开角 $\theta_j=\arccos(j/17)$。经典黎曼猜想给出非平凡零点的形式 $1/2+i\gamma$。选第 $21284$ 枚正纵坐标 $\gamma=19056.31599055\ldots$，用它乘两条实际圆心角之差。所得 $\gamma(\theta_{11}-\theta_{14})$ 与 $\gamma(\theta_{10}-\theta_{14})$ 模 $2\pi$ 分别为 $2.116515\ldots$、$2.114523\ldots$。在平方弦长至多为 $14$ 的边上作最短自旋平行输运，给平方弦长为 $12,14$ 的边分别乘上这两道相位因子，内层三角形取负号。度矩阵减去带相位的邻接矩阵，得到磁图拉普拉斯 $L$。其最低两个本征值约为 $1.764446$ 和 $1.889188$，给出了可单独选取的最低质量模式。[算术输入与球壳几何](ch39-s25-axiom-omega-five-tier-deduction-cascade.md) · [质量谱的区间计算](https://github.com/the-omega-institute/trureturing-books/issues/932#issuecomment-7076032103)
 
