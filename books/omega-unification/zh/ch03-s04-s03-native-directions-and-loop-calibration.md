@@ -568,6 +568,22 @@ $$
 
 在共同恒速 $v_0$ 下，每圈耗时 $2(a+b)/v_0$。若固定 $N$ 圈总时间且两边都趋零，累计积分模至多为 $2Nab\leq v_0T\min(a,b)$，故所有纤维方向的读数都趋于零。两种时钟均逐弧计时，极限差别来自自身对短弧的一阶或二阶响应。
 
+### 从矩形输运扫描到素数幂 {#ou-native-rectangle-prime-slopes}
+
+`MODEL` 固定上面的对数总时长，给矩形的实数提升积分乘以已校准的增益 $\kappa>0$。对 $n_k\ne0$，改变比例 $0<r<1$ 可使极限参数 $s=2Lr/(1+r^2)$ 取遍 $(0,L)$，其中 $L=\kappa |n_k|T/K$。算术读数取 $F_\eta(s)=Z^{-1}\sum_\gamma\eta e^{i\gamma s}/(\eta^2+\gamma^2)$，$Z=Z_\eta(0)$，$\eta>0$。采用经典 RH 作为输入，$\gamma$ 为含重数的全体带符号零点纵坐标，配对使读数为实数。
+
+`ARGUED` 在 $s>0$ 上，Guinand–Weil 显式公式给出以下分布恒等式，其中 $\Lambda$ 是 von Mangoldt 函数，
+
+$$
+(\eta^2-\partial_s^2)F_\eta(s)=\frac{\eta}{Z}
+\left[2\cosh(s/2)-\frac{e^{-s/2}}{1-e^{-2s}}
+-\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}\,\delta_{\log m}(s)\right].
+$$
+
+取支撑紧含于正半轴的光滑测试函数 $\varphi$，代入 $h(z)=\int\varphi(s)e^{izs}\,ds$。微分算子先消去泊松权的分母。显式公式的极点给出 $2\cosh(s/2)$，Gamma 因子的对数导数积分给出 $-e^{-s/2}/(1-e^{-2s})$，角频率约定使每个正素数幂对应一个位于 $\log m$ 的原子。原点的分布项在此测试范围内消失。[Carneiro & Milinovich, Lemma 2.2](https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2023/files_CTF-2023/05-Carneiro-Milinovich.pdf)
+
+由于泊松权可求和，$F_\eta$ 连续。在任一正素数幂位置 $s_0=\log m$ 将恒等式局部积分，得到 $F_\eta'(s_0+)-F_\eta'(s_0-)=(\eta/Z)\Lambda(m)/\sqrt m$；相邻原子之间读数光滑。对矩形比例的理想连续扫描，可达的内部跳跃恰为 $0<\log m<L$ 的素数幂，每个跳跃对 $r$ 的导数还要乘以 $2L(1-r^2)/(1+r^2)^2$。若 $L\leq\log2$，内部没有素数幂跳跃。连续扫描的分辨率与重复实验的噪声属于另行给定的观测条件。
+
 ### 每条指令都读取一次，哪个霍普夫方向最灵敏？ {#ou-native-padding-hopf-ticks}
 
 `MODEL` 对等边输入 $q=e^{iu}e^{ju}$，令 $a=2u\in(0,\pi/2)$。观察者在每条指令结束时读取 $h_m(p)=pm\bar p$，其中 $m$ 是固定单位虚四元数。比较两轴程序 $W=(1,33,1,65)$ 与直接程序 $D=(1,14)$。允许在 $D$ 的开头、中间或结尾插入任一逆对 $(g,30030/g)$。以各时刻两个球面读数间的最大欧氏弦长判别程序，再让填充选择使这一差别最小。所得读数为
