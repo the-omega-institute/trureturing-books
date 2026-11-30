@@ -68,7 +68,18 @@ C(\tau)=6\ell^3-2-2\Re\sum_{p>2}(\log p)^3
 \sum_{m\ge1}\left(2m-1+\frac{2}{p-1}\right)r_p^m,
 $$
 
-where $p$ runs over odd primes. Interval arithmetic gives $C(0.292431)<0<C(0.292434)$. Slope and curvature bounds locate the first positive root $\tau_*$ between these shifts, with $91<C'(\tau)<92$ throughout the bracket. Since $F(0)=0$ and the zero sums converge locally uniformly, the readings stay continuous when the upper endpoint passes through a multiple zero. For sufficiently large $K$, some $\tau_K$ in the bracket makes the empirical mixed third moment exactly zero, with $|\tau_K-\tau_*|=O(1/\log K)$. [Derivation and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264162461)
+Here $p$ runs over odd primes. Interval arithmetic gives $C(0.292431)<0<C(0.292434)$, and the slope and curvature bounds place the first positive root $\tau_*$ in this bracket, with $91<C'(\tau)<92$ throughout. Since $F(0)=0$ and the zero sums converge locally uniformly, the readings stay continuous when the upper endpoint passes through a multiple zero. For sufficiently large $K$, some $\tau_K$ in the bracket makes the empirical mixed third moment exactly zero, with $|\tau_K-\tau_*|=O(1/\log K)$. [Derivation and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264162461)
+
+**A first-order phase correction with three bandwidths (hand derivation).** Keep classical RH, the shared integer block, and the right-closed endpoints. Take $K=\lceil e^{49200}\rceil$ and $b=2112$. Set $D(x)=\mathbf1_{x>0}-\int_{-\infty}^x K_0(y)\,dy$ and $G(x)=x[-D(x)+9D(2x)-8D(4x)]$. In the endpoint formula replace $F(Bs)$ by $G(bs)$ at $s=\gamma-T_c$. Scale the readings by $4\pi b/9$ and retain $0<\gamma\le100K$ in the main zero sum. At each endpoint average two linear exposures before forming the mixed third moment. Their fractional offsets in the second frequency are $r_c(k)\pm h_c(k)$, with $|h_c(k)|\le1$, $|r_c(k)|\le R$, total variation at most $2R$ for each $r_c$ on the block, and $R\le e^{-b/8}/[50(50000b\log(104K))^{3/2}]$.
+
+To average the first-order correction, use the same prime cutoff $\log p\le260+\xi$ at both endpoints, where $\xi$ is the sum of $198$ independent uniform variables on $[0,1/198]$. A prime then has the same omission probability in the variance, covariance, and mixed third moment. To see the degree-five term in the flat part of the Fourier band, set $t=\log p$ and $x=p^{-1/2}$, and let $\theta$ denote the uniform phase at the lower endpoint. Its first and third harmonics pair with the first harmonic at the upper endpoint. For either order of the lower harmonics the phase average is
+
+$$
+\mathbb E_\theta[\cos\theta\cos(3\theta)\cos(2\theta+\tau t)]
+=\tfrac14\cos(\tau t).
+$$
+
+The two orders and the three harmonic amplitudes give $-4t^3 x^5\cos(\tau t)$. Restore this term along with the other terms through degree five, using the explicit formula at low log frequencies and the prime density integral at higher ones. With the stated offset bounds and the deterministic block comparison, the sufficient cutoff pair $(\log p_{\max},H)$ decreases from $(305,1057)$ for the degree-four schedule to $(261,991)$. For $0\le\tau\le1$ the error in the first-order correction is below $10^{-23}e^{-528}$ before numerical implementation error. The auxiliary sum includes any ordinate at $\gamma=991$ with its full analytic multiplicity. [Truncation bounds and independent calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267286225)
 
 ## C.2 Bounds for the Brackets and Fourier Sums {#bounds-for-the-brackets-and-fourier-sums}
 
