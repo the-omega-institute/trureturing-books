@@ -21,6 +21,16 @@ Here the bandwidth is fixed at $B=1$. The unconditional Guinand–Weil formula s
 
 On the real axis, integration by parts against the zero-counting formula isolates the upper-endpoint term $e^{it\lambda}S(t)$. The remaining terms consist of bounded terms and a convolution of $S_1(t)=\int_0^t S(u)\,du$ against a finite measure. The measure has an atom at zero and a density that decays cubically. Selberg's mean-square bound for $S_1$ controls the convolution, and his second moment for $S$ supplies the asymptotic constant. Thus for fixed $\varepsilon>0$, the fraction of heights in $[U,2U]$ with error greater than $\varepsilon\log t$ is at most $O_X(\varepsilon^{-2}\log\log U/(\log U)^2)$. A bound at every height requires further control of the error at those exceptional heights.  [Selberg (1946), Theorems 6 and 7, as stated by Chirre and Quesada-Herrera in *The Second Moment of $S_n(t)$ on the Riemann Hypothesis* (2021), Eqs. (1.4)–(1.5)](https://arxiv.org/pdf/2006.08503v2#page=2)
 
+On the classical RH, the real-part weight of every zero is one. The argument term can then be isolated at every sufficiently large real height (direct derivation, `ARGUED`). Write $S(T+)$ for the right limit so that it counts multiplicity in the same way as the right-closed window. At a fixed nonresonant frequency $\lambda=\log X$,
+
+$$
+e^{-i\lambda T}R_X(T)=S(T+)+O_X\left(\frac{\log T}{(\log\log T)^2}\right).
+$$
+
+Use the unit-integral even kernel $K(u)=\frac{3}{8\pi}(\sin(u/4)/(u/4))^4$, with bandwidth one. Set $q(u)=\mathbf1_{u>0}-\int_{-\infty}^uK(v)\,dv$. The hard window minus its smoothed version is $q(x)-q(x-T)$. The prime-power side of the Guinand–Weil formula retains only terms with $|\pm\log n-\lambda|\le1$. The time integral of each term is at most $2/|\lambda\mp\log n|$ in modulus. Since $\Lambda(X)=0$, the prime-power and pole terms together contribute $O_X(1)$. In restoring the hard window, integration by parts against the counting formula gives $S(T+)$ at the moving endpoint. The remaining moving term integrates the odd extension of the argument against $L(u)=e^{i\lambda u}(i\lambda q(u)-K(u))$. A second integration by parts integrates the even extension of $S_1$, evaluated at $T+u$, against the finite measure $-dL(u)$. Its atom at zero is $-i\lambda\delta_0$ and its continuous part decays as $(1+|u|)^{-3}$. On $|u|\le T/2$ use the pointwise bound for $S_1$ under RH. The outer portion contributes $O_X(T^{-2}\log T)$. At a zero ordinate, the phase-demodulated hard sum and $S(T+)$ both jump by the full multiplicity at that height. [The RH input in Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Carneiro, Chandee, and Milinovich, Theorem 1](https://arxiv.org/pdf/1309.1526#page=2)
+
+Thus two fixed nonresonant readings taken at the same cutoff lose the argument term when each is demodulated and the two are subtracted. If the absolute error of each reading is at most $\eta$, the additional error in their difference is at most $2\eta$. The comparison uses a common cutoff and the same multiplicity convention.
+
 The same $S_1$ gives a horizontal integral for the error from dropping the real-part weights. Set $J(t)=\int_{1/2}^{\infty}\log|\zeta(\sigma+it)|\,d\sigma$. At the fixed nonresonant frequency, a direct derivation (`ARGUED`) gives the following formula with the upper endpoint included.
 
 $$
