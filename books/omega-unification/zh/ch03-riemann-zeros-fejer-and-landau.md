@@ -641,17 +641,6 @@ $$
 
 去掉 $B\le CU$ 后，Baluyot 原权的指数衰减将全条带的归一绝对权控制在 $O_\lambda(U^{1/2}L^4)$。因此保留到 $2\lceil L/\log L\rceil$ 阶，核替换误差为 $O_\lambda(U^{-1/2}L^4)$。这一步把双支核的估计化成有限个取偶次幂的带符号算术和。整个互素条带的带符号近共振仍待估计。[Baluyot，式 (1.2.6)–(1.2.7)](https://hdl.handle.net/1802/32855) · [截断误差推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7246377558)
 
-即使把乘积比值限制为既约分数，在实际磨光器的四次矩展开中仍有需要相消的异号贡献（手工推导，`ARGUED`）。令 $L=\log U$、$a=1/L$、$X=e^\lambda$，取 Hughes–Young 近似泛函方程的四个相等移位 $a$ 与 $G(z)=e^{z^2}$，沿用上述 Baluyot 原权。限制两支的 $m,n\in I=[U/64,U/32)$，把磨光器平方的指标记作 $h,k$，总指标为 $A=hm,B=kn$。在 $|\lambda-\log(A/B)|\le1/U$、$\gcd(A,B)=1$ 的条带内，两支各自仍有实部异号的两个区块。归一窗取 $U^{-1}\int_U^{3U/2}$。正块取 $B\in[U/64,U/48]$、$|A-XB|\le1/128$，此时只有 $(h,k)=(1,1)$。负块取 $B\in[U/33,2U/65]$、$|A-XB|\le1/128$ 且 $2\mid A$，此时只有 $(h,k)=(2,1)$。前者的磨光系数为 $1$，后者为 $2b_2<0$ 且 $|b_2|\gg1$。原 Mellin 核在这两个区块一致为正，$\cos((\lambda-\log(A/B))t)\ge\cos(3/2)>0$，故每格点的归一实部绝对值至少为常数乘 $d_2(A/h)d_2(B)/U$，其中 $d_2$ 是除数函数。[Baluyot，式 (1.2.6)–(1.2.7)](https://hdl.handle.net/1802/32855) · [Hughes–Young，命题 2.1 与式 (40)–(41)](https://arxiv.org/pdf/0709.2345#page=6)
-
-$\gcd(A,B)=1$ 并不会压低这两个区块的除数总权。《OMEGA 数学》§13.3 的既约分母公式给出 $q=B/\gcd(A,B)$，单位行列式提供连分数网格的互素周期。对 $d\mid B,he\mid A$ 的格点，令 $J_U$ 为对应的 $B$ 区间。先用渐近分数网格计数，再用 Möbius 反演去掉公共因子。设 $\kappa=1/128$，小除数 $d,e\le K$ 的互素格点数有主项
-
-$$
-2\kappa |J_U|\sum_{g\ge1}
-\frac{\mu(g)}{\operatorname{lcm}(d,g)\operatorname{lcm}(he,g)}.
-$$
-
-若 $\gcd(d,he)=1$，主项中的级数等于 $(dhe)^{-1}\prod_{p\mid dhe}(1-1/p)\prod_{p\nmid dhe}(1-1/p^2)$，否则为零。用实际 $X$ 的对数线性型下界，既约分母在条带内至少为 $\exp(c_\lambda L/\log L)$。结合不同既约分数的整数交叉积间距，可选 $K$ 使 $\log K\gg L/\log L$，且全部小除数计数的误差和为 $o(U)$。对主项求和给出两个区块各自的除数权下界 $\gg U(L/\log L)^2$。因此，即使在互素层（$q=B\ge U/64$，充分大时超出任何固定 $U/L^C$ 截断，$C>0$）中，两支的两个异号区块的归一实部绝对值各为 $\gg_\lambda(L/\log L)^2$。在 $U=2^{20}$ 的上述窄条带，两块互素格点分别为 $54,2$ 对，整数除数权为 $3364,36$（有理区间复算）。整个互素条带的带符号和仍需跨总指标的相消估计。[《OMEGA 数学》§13.3](https://github.com/the-omega-institute/trureturing-books/blob/802355fa8a55c45c768fb095fc7f9962a6c15603/books/omega-math/zh/ch13-computable-arithmetic-horizon.md#thm-ch13-reduced-den) · [Waldschmidt，定理 1.1](https://doi.org/10.1017/S1446788700021443) · [互素计数、解析权下界与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7246224084)
-
 把余带限制到 $B<U/32$ 的互素点，便可把相消问题定位到除数乘积的尺度。记 $X=e^\lambda$，这里 $1.057<X<1.058$，所以充分大的 $U$ 只允许 $k=1$ 和 $h=1,2$。将 $m$ 的除数 $d$ 与 $m/d$ 配对，$n$ 的除数也同样处理。每对 $d\mid m,\ e\mid n$、$d\le\sqrt m,\ e\le\sqrt n$ 因而记四次，另扣除平方指标的重复计数。在条带内固定任一列时，另一列只有有界个选择，所以平方指标的归一修正为 $O_\epsilon(U^{-1/2+\epsilon})$。
 
 取 $U=Q^2$，其中 $Q$ 沿 $X$ 的渐近分母增长。对固定 $0<\kappa<1/2$，记 $S_{\le}$ 为 $de\le U^\kappa$ 的双支带相位贡献，保留上述四倍计数，取固定 $1<v=V/U\le2$。欧拉–沃利斯单位行列式让固定模数下的有理轨道成为等距网格。末尾的不足一周期只需数条带内的网格命中数，故每对模数的计数误差一致为 $O(\sqrt U)$。在这个高度子序列上，这个误差允许对 $de\le U^\kappa$ 的全部模数对求和，再用 Möbius 容斥取互素层。调和和 $\sum_{de\le U^\kappa}1/(de)$ 的首项为 $\kappa^2 L_U^2/2$。取 $s=B/U$，两支共同的 Mellin 主核为 $F(x)=\tfrac12\operatorname{erfc}(-x/2)$，条带相位积分给出 $\sin t/t$。于是 $S_{\le}/L_U^2$ 趋于 $2\kappa^2\mathcal C(v)>0$（手工推导，`ARGUED`），其中
