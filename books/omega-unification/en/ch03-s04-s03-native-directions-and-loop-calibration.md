@@ -561,6 +561,20 @@ The upper and lower support endpoints of an independent sum are the sums of the 
 
 `ARGUED` Independent identically distributed short legs thus cannot combine nonzero resolution width, a deterministic finite window for the full duration, and arbitrary equal-time subdivision. Inter-stage memory admits a different clock. Draw one fair sign, and on every segment of duration $s$ use the same sign times $As$. The cumulative shift then agrees with the direct shift in each trial under any subdivision, with bounded support throughout. The preceding Gaussian construction allows independent subdivision and has unbounded tails at positive variance. Applying the earlier bounded-window Fejér remainder estimate to it requires additional control of the tail contribution.
 
+For the independently composable Gaussian clock, the definition of $U$ supplies the missing tail control. Let $Y=L+\sqrt v\,Z$ with $Z$ standard normal and $v=v(L)>0$. If $v=o(L^2)$, then for every $0<c<1/48$ and all sufficiently large $L$,
+
+$$
+\mathbb E\,U(e^Y)\ \leq\ M e^{L/2+v/8}-c(L^2+v).
+$$
+
+`ARGUED` Choose $c<c'<1/48$ and let $y_0$ be a logarithmic threshold for the frozen Fejér bound at $c'$. The [finite sum defining $U$](https://github.com/the-omega-institute/trureturing/blob/96e023b1ccd664b4bc2035c6efdabd902b2d6411/D5/S3/Arith/Robin/CompleteMertensPeak.lean#L43) makes $U(e^y)$ bounded for $y\leq y_0$. Only finitely many prime powers occur there, and $x\log x\to0$ as $x=e^y\downarrow0$. At large arguments $\Lambda(n)\leq\log n$ gives $U(x)=O(x(1+\log^2x))$, ensuring Gaussian integrability. The positive part of $U(e^Y)-M e^{Y/2}+c'Y^2$ can occur only for $Y<y_0$, where it is at most $A+c'Y^2$ for a constant $A$ independent of $L,v$. Cauchy–Schwarz and the Gaussian tail bound put its expectation at
+
+$$
+O\!\left((1+L^2+v)\exp\!\left[-\frac{(L-y_0)^2}{4v}\right]\right).
+$$
+
+Here $\mathbb E Y^4=L^4+6L^2v+3v^2$. When $v=o(L^2)$ the error is $o(L^2+v)$ and is absorbed by $(c'-c)(L^2+v)$. Finally $\mathbb E e^{Y/2}=e^{L/2+v/8}$ and $\mathbb E Y^2=L^2+v$. At equal total variance the direct and independently subdivided Gaussian observations therefore share the same RH remainder bound when the window standard deviation is small compared with the logarithmic coordinate $L$.
+
 ### Does origin-free ternary comparison determine the fourth corner? {#ou-native-ternary-rectangle}
 
 `ARGUED` In the quaternion representation of AXIOM-Ω in §39.1 of *Quantum Geometry*, the ternary operation is $[X,Y,Z]=X\bar YZ$ and the reading is $\kappa_\Omega(X,Y)=(1+\langle X,Y\rangle)/2$. Label the rectangle $Q=q_\pm,A=C_iQ,B=C_jQ,C=C_kQ$. Reflecting the $k$ coordinate carries all four vertices for one input to their counterparts for the other, so every pairwise reading agrees. Complete the three known vertices $A,Q,B$ in both orders and compare the predictions with the measured corner $C$. Then

@@ -561,6 +561,20 @@ $$
 
 `ARGUED` 因此在独立同分布的短段上同时要求非零分辨宽度、确定的有限全程窗口以及任意精细的等时细分，会发生矛盾。保留段间记忆则可得到另一种时钟：先等概率选定符号，在长度 $s$ 的每段位移取同一个符号乘以 $As$。这样任意细分后的总位移都逐次等于直达位移，且全程支撑有界。上一段的高斯构造允许独立细分，非零方差的高斯核有无界尾部。应用前面只对有界窗口给出的 Fejér 余项界时，需要另外控制尾部贡献。
 
+对上述可独立拼接的高斯钟，可以利用 $U$ 的具体定义处理这个尾部。令 $Y=L+\sqrt v\,Z$，其中 $Z$ 为标准正态变量，$v=v(L)>0$。若 $v=o(L^2)$，则对每个 $0<c<1/48$，在充分大的 $L$ 处有
+
+$$
+\mathbb E\,U(e^Y)\ \leq\ M e^{L/2+v/8}-c(L^2+v).
+$$
+
+`ARGUED` 取 $c<c'<1/48$，令 $y_0$ 为冻结的 Fejér 界对 $c'$ 成立的对数阈值。沿用该界中的 $U$，其[有限和定义](https://github.com/the-omega-institute/trureturing/blob/96e023b1ccd664b4bc2035c6efdabd902b2d6411/D5/S3/Arith/Robin/CompleteMertensPeak.lean#L43)表明 $U(e^y)$ 在 $y\leq y_0$ 有界：这里只涉有限个素数幂，在 $x=e^y\downarrow0$ 时 $x\log x\to0$。大参数处用 $\Lambda(n)\leq\log n$ 可得 $U(x)=O(x(1+\log^2x))$，故高斯期望存在。差值 $U(e^Y)-M e^{Y/2}+c'Y^2$ 的正部只可能出现在 $Y<y_0$，且在该处至多为 $A+c'Y^2$，其中 $A$ 与 $L,v$ 无关。由 Cauchy–Schwarz 不等式和高斯尾界，其期望为
+
+$$
+O\!\left((1+L^2+v)\exp\!\left[-\frac{(L-y_0)^2}{4v}\right]\right).
+$$
+
+这里用了 $\mathbb E Y^4=L^4+6L^2v+3v^2$。当 $v=o(L^2)$ 时，这个误差是 $o(L^2+v)$，可由 $(c'-c)(L^2+v)$ 吸收。最后 $\mathbb E e^{Y/2}=e^{L/2+v/8}$，$\mathbb E Y^2=L^2+v$。因此在相同总方差下，直达和独立分段高斯观测共享同一条来自 RH 的余项界；成立的尺度条件是窗口标准差相对于对数坐标 $L$ 趋于零。
+
 ### 无原点三元比较能否判定第四个角？ {#ou-native-ternary-rectangle}
 
 `ARGUED` 按《量子几何》§39.1 的 AXIOM-Ω 四元数表示，三元运算为 $[X,Y,Z]=X\bar YZ$，读数为 $\kappa_\Omega(X,Y)=(1+\langle X,Y\rangle)/2$。把上面的矩形记为 $Q=q_\pm,A=C_iQ,B=C_jQ,C=C_kQ$。两个输入之间只需反射 $k$ 坐标即可把四个顶点逐一对应，因而所有两两读数都相同。现在从已知的 $A,Q,B$ 按两种次序补出第四点，再用同一读数与实际的 $C$ 比较，得到
