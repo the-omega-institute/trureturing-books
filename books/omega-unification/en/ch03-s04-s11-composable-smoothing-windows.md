@@ -538,4 +538,15 @@ $$
 
 For example, a difference at most $\epsilon^2$ bounds the relative root-mean-square error after one delay of the prediction $R(t)f$ by $\epsilon$. Equality at a single $t>0$ implies that some $\lambda\ge0$ satisfies $P_sf=e^{-\lambda s}f$ for every $s\ge0$. Indeed the spectral representation writes the reversible semigroup as $e^{-sL}$ for a nonnegative generator. The squared discrepancy is the variance of $e^{-t\lambda}$ under the normalized spectral measure of $f$. The exponential is strictly monotone on $[0,\infty)$, so zero variance concentrates that measure at one rate. Conversely a single rate gives equality at every delay. The test determines the decay of the gate contrast. Other observables of the same label process can have different rates.
 
+`ARGUED` Keeping the label marginal stationary while allowing oriented transport can reverse the sign of the doubled-delay test. Select the first three zero pairs and thin the chosen Poisson weights to make the pairs equiprobable. For each pair take its acceptance probability to be the smallest of the three original pair weights divided by its own weight, rejecting all other labels. Use $h=1$. Interval evaluation gives $D(\gamma_1)>0$, $D(\gamma_2)>1$ and $D(\gamma_3)<0$. The centered observable $f$ has positive variance.
+
+Drive the labels around the fixed cycle $\gamma_1\to\gamma_2\to\gamma_3\to\gamma_1$ at Poisson times of rate $\lambda>0$. The sign within a pair may be sampled independently and fairly because $D$ is even. The uniform marginal stays stationary. The cyclic shift has two nonconstant eigenvalues $e^{\pm2\pi i/3}$. Its continuous-time transport $P_t$ acts on the real mean-zero plane as a contraction times a rotation. Every nonzero real $f$ on this plane has normalized correlation
+
+$$
+R(t)=e^{-3\lambda t/2}\cos(\sqrt3\lambda t/2),\qquad
+R(2t)-R(t)^2=-e^{-3\lambda t}\sin^2(\sqrt3\lambda t/2).
+$$
+
+A negative doubled-delay difference therefore rules out the preceding stationary reversible preparation. Conversely, using equality to infer single-rate relaxation also requires knowing that transport is reversible within that argument. For example, at $\sqrt3\lambda t/2=2\pi$ this oriented clock gives exact equality while its oscillation is visible at other delays. The clocks can use the same single-label marginal and observable.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
