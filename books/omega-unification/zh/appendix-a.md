@@ -31,33 +31,7 @@ A.1–A.5 介绍上游复算目录与核心专题档案、独立 Lean 4 整数�
 
 ## A.2 ShellProjection.lean：平方半径 17 九点壳的精确整数压缩证书 {#sec-ou-appa-shell-projection}
 
-除 Python 与 Arb 脚本外，仓库另含一份仅导入 Lean 4 标准最小内核 `Init` 的独立机械核验文件 [`replay/ShellProjection.lean`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ShellProjection.lean)（59 行，设置 `maxRecDepth 80000` 与 `maxHeartbeats 4000000`）。该文件不依赖 `Mathlib` 与任何实数或经典公理，全部构造皆在四元组整四元数结构体 `H := (w, x, y, z : Int)` 上以纯整数算术展开。
-
-固定纯虚四元数参考轴 $b = \mathrm{axis} = (0, 0, 1, 4)$（满足 $b^2 = -17$），则对任意半径 $\sqrt{17}$ 壳点 $p$，四维有理空间上的秩二正交投影 $P_p = \frac{1}{2}(I + \frac{1}{17} L_p R_b)$ 经乘以 $34$ 消去全部分母后化为纯整数算子：
-
-$$
-P_p^{\mathbb{Z}}(v) = 17 v + (p v) b, \qquad v \in \mathbb{Z}^4.
-$$
-
-文件枚举平方半径 $17$ 的九点整数壳 `shell`——$(0, 1, 4)$ 的全部 6 种坐标置换与 $(2, 2, 3)$ 的全部 3 种坐标置换——并在四维标准基 `basis` 上用布尔判定函数 `checkAll` 穷举检验以下三条精确整数恒等式：
-
-$$
-P_p^{\mathbb{Z}}\!\left(P_q^{\mathbb{Z}}\!\left(P_p^{\mathbb{Z}}(v)\right)\right) = 34(17 + p \cdot q)\,P_p^{\mathbb{Z}}(v),
-$$
-
-$$
-P_p^{\mathbb{Z}}\!\left(P_q^{\mathbb{Z}}\!\left(P_r^{\mathbb{Z}}(z)\right)\right) = 34(1105 z + 7 z b), \qquad \sum_{\mathrm{cyc}} u_p u_q u_r(x) - \sum_{\mathrm{cyc}} u_p u_r u_q(x) = 714\,x b,
-$$
-
-其中 $p = (0,3,2,2)$、$q = (0,2,3,2)$、$r = (0,2,2,3)$、$z = P_p^{\mathbb{Z}}(v)$ 且 $u_a(x) = a x b$。全部三条定理均由内核归约 `rfl` 一步证毕，并随附 `#print axioms` 输出确认零经典公理依赖：
-
-| 定理名与源码定位 | 证明方式与内核依赖 | 精确整数代数陈述 |
-| :--- | :---: | :--- |
-| [`shell_compressions`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ShellProjection.lean#L42) | `rfl`（仅 `Init`） | 对九点壳上全部 $9 \times 9 = 81$ 对 $(p, q)$ 与四维基向量 $v$，精确验证三步压缩恒等式 $P_p^{\mathbb{Z}} P_q^{\mathbb{Z}} P_p^{\mathbb{Z}}(v) = 34(17 + p \cdot q)\,P_p^{\mathbb{Z}}(v)$ |
-| [`inner_oriented_triangle`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ShellProjection.lean#L43) | `rfl`（仅 `Init`） | 对内层三点 $p, q, r$ 与 $z = P_p^{\mathbb{Z}}(v)$，精确验证有向闭路乘积等于 $34(1105 z + 7 z b)$，无误差析出有向面积因子 $7 b$ |
-| [`oriented_axis_from_shell`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ShellProjection.lean#L58) | `rfl`（仅 `Init`） | 精确验证内层三点正逆轮换三重复合之差在全部基向量上恒等于 $714\,x b$，直接由壳层非对易子反演参考有向轴 |
-
-需要明确区分：`ShellProjection.lean` 这份文件属于上游研究仓库的独立计算证书（归入 [附录 B §B.2](appendix-b.md#sec-ou-appb-epistemic-ledger) 的第 4 层 `NUM`），文件本身不计入 §B.4 的 `trureturing@dev` 实时冻结定理统计。它的前两条恒等式是 [@thm-ou-ch01-shell-compression-triangle] 在 $s = 17$、$N(p) = N(b) = 17$ 处的实例；该定理对一切满足 $s^2 = N(p)\,N(b)$ 的整数 $s$ 与纯虚整四元数成立，已冻结在 `the-omega-institute/trureturing` 的 D5 声明库并计入 §B.4。第三条 `oriented_axis_from_shell` 是 [@thm-ou-ch01-oriented-axis] 在 $N(b) = 17$、$p \cdot (q r) = 7$ 处的实例；该定理对一切纯虚整四元数成立，不需要范数条件，同样已冻结并计入 §B.4。
+[阅读九个壳站点上的整数投影证书](appendix-a-shell-projection.md)。
 
 ## A.3 分章核心复算脚本与证书总索引 {#sec-ou-appa-script-index}
 
@@ -844,11 +818,19 @@ $\ell R$ 的保号使 $\int p$ 受 $\|\int R\|_\infty$ 控制。对任意六阶�
 
 多切换两次时，最宽的共同区间是 $[H_J(111534),H_I(111531))$，半宽在 $[2.602645,2.602646]\times10^{-11}$ 内。少切换两次时，共同区间是 $[H_I(111537),L_I(111538))$，半宽在 $[1.377048,1.377049]\times10^{-11}$ 内。无论如何选择共同的标称偏移 $c$，两种偏移若各可能有 $5\times10^{-11}$ 的误差，就无法保证任一方向的两次切换差。[区间证书与复算](https://github.com/the-omega-institute/trureturing-books/issues/3408#issuecomment-7251555039)
 
-### 三次相干功率读数辨认零点权重 {#sec-ou-appa-three-coherent-powers}
+### 相干功率反演与两能级半周界 {#sec-ou-appa-three-coherent-powers}
 
-取 RH 下前三个正零点纵坐标 $\gamma_1,\gamma_2,\gamma_3$，在这三个已知位置分别放上未知正权 $p_i$，总和为 $1$。每次只读同一制备的相干功率 $C(t)=|\sum_i p_i e^{it\gamma_i}|^2$。在 $t=1/4,1/2,3/4$ 各读一次，就能还原三个权重（手工推导，`ARGUED`）。将 $(1-C(t))/2$ 展开，每一对零点给出一项 $p_i p_j[1-\cos(t(\gamma_j-\gamma_i))]$。三个时刻给出三个线性方程。求出三个乘积后，例如 $p_1=\sqrt{(p_1p_2)(p_1p_3)/(p_2p_3)}$。
+已知能级位置时，待反演的是权重。取 RH 下前三个正零点纵坐标 $\gamma_1,\gamma_2,\gamma_3$，在这三个已知位置分别放上未知正权 $p_i$，总和为 $1$。每次只读同一制备的相干功率 $C(t)=|\sum_i p_i e^{it\gamma_i}|^2$。在 $t=1/4,1/2,3/4$ 各读一次，就能还原三个权重（手工推导，`ARGUED`）。将 $(1-C(t))/2$ 展开，每一对零点给出一项 $p_i p_j[1-\cos(t(\gamma_j-\gamma_i))]$。三个时刻给出三个线性方程。求出三个乘积后，例如 $p_1=\sqrt{(p_1p_2)(p_1p_3)/(p_2p_3)}$。
 
 读数的时刻也决定了误差的大小。**CERT**　逐项功率误差至多为 $\epsilon$ 时，上述线性反演使每个乘积的误差小于 $0.56\epsilon$（$\epsilon>0$）。若将三个时刻一并减半，最坏乘积误差可达约 $79.43\epsilon$。**ARGUED**　若只取两次读数，即使依第一次功率来选第二个时刻，仍有两种不同的正权制备给出完全相同的读数。先固定第一次的功率，第二次的测量时刻就随之固定。若三个初相位各异，第一次功率略小于一的同一水平集在权重三角形的三个顶点附近各有一段弧。同一条边上的两个弧端点恰好交换权重，故第二次功率在该边的两个端点相等。若三条边的端点值各异，连接最低与最高值的弧和连接最低与中间值的弧有共同的内部读数。若一段弧两端等值，连续的第二读数也无法在该弧内部单射。若两个初相位相同，给第三个相位分配 $1/4$ 或 $3/4$ 权重会得到两条对应端点等值的线段，同一论证适用。若三相位全同，在三角形内部取一小圆，第二读数在某对对径点相等。[两次读数的下界、三次反演与区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7269086042)
+
+**未知频差的两能级算例（`ARGUED`）。** 在合成制备中把两频率平移为 $0,d$，其中 $0<d\le W$，记较高能级的概率为 $p$。展开滞后 $\tau$ 处的功率 $P=|(1-p)+pe^{i\tau d}|^2$，得到 $1-P=4p(1-p)\sin^2(\tau d/2)$。[有限自相关恒等式](lean:D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq)
+
+用 $e^{-aX}$ 对基准概率重新加权并归一化，$X$ 为校准后的频率，$p$ 取操作滤波率 $a$ 处的值。此时 $\partial_a p=-dp(1-p)$，带符号读数 $Q=-\partial_aP/W$ 等于 $(2p-1)(d/W)(1-P)$。例如在 $d=W,\ \tau W=\pi/2$ 时，$p=1/4$ 和 $p=3/4$ 都给出 $P=5/8$，而 $Q$ 分别为 $-3/16$ 和 $3/16$。
+
+现在取等权制备，使操作点的 $Q$ 为零。把频差从 $W$ 减至 $W(1-h)$，记 $b=\tau W$。在 $0<b<\pi$ 时，功率增加量对 $h$ 的一次项为 $(b\sin b)h/2$。到 $b=\pi$ 时，增加量为 $\sin^2(\pi h/2)$，而半滞后处的中心化振幅从 $\cos(\pi/4)$ 变为 $\cos(\pi(1-h)/4)$，已有一阶变化。
+
+再把滞后增至 $\tau=2\pi/W$。等权频差 $W/4$ 和 $3W/4$ 都给出 $P=1/2,\ Q=0$。在每个正整数倍滞后，两种频差相位的余弦也相同，功率与滤波响应均重合。半滞后处的中心化振幅分别为 $\cos(\pi/8)$ 和 $\cos(3\pi/8)$，相差超过 $1/2$。[两能级半周界与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272926088)
 
 ### 零伸缩附近的有限窗带符号读数 {#sec-ou-appa-finite-sine-mask}
 
