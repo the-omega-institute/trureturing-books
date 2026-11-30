@@ -770,6 +770,12 @@ If each setting may apply two labeled gates to a fresh copy of the same input, e
 
 This reconstruction has a uniform error bound in the projective spinor distance $\min(\|q-q'\|,\|q+q'\|)$. For two candidate spinors let $d=|\langle q,q'\rangle|$, and let $n$ be a unit rotation axis of $R_q^{\mathsf T}R_{q'}$. The sum of squared differences of the two recorded columns is $4(1-d^2)(1+(n\cdot i)^2)\ge4(1-d^2)$. It follows that if the six entries of the two candidates differ by at most $\varepsilon$ each, their projective distance is at most $\sqrt3\,\varepsilon$, using $2(1-d)\le 2(1-d^2)$. These statements use the signed readout on a calibrated pair of axes and two repetitions of the gate alphabet per setting.
 
+The sharp distance at tolerance $\varepsilon$ is
+$$
+\sqrt{2\left(1-\sqrt{\max(0,1-\tfrac32\varepsilon^2)}\right)}.
+$$
+The bound follows by combining the sum of the six squared entry differences with $4(1-d^2)$. To attain it, let $n=(j+k)/\sqrt2$, and choose a common rotation $U$ taking $i$ to $(i+j+k)/\sqrt3$. Take the two candidate rotations $U\operatorname{Rot}_n(\alpha)$ and $U\operatorname{Rot}_n(-\alpha)$, with $0\le\alpha\le\pi/2$. In the $j,k$ columns their difference is $2\sin\alpha$ times the images of $n\times j,n\times k$ under $U$. Every recorded entry differs in magnitude by $\sqrt{2/3}\sin\alpha$, and the spinor distance is $\sqrt{2(1-\cos\alpha)}$. The distance saturates at $\sqrt2$ for $\varepsilon\ge\sqrt{2/3}$. For small $\varepsilon$ the slope is $\sqrt{3/2}$. When each reading can err separately by at most $\eta$, a common record for two candidates exists exactly when their six clean readings differ by at most $2\eta$ in every coordinate.
+
 An isotropic preparation can give one orthogonal hop and a two-hop turn the same distribution of endpoints. [Endpoints and Hopf observations of isotropic arc pairs](ch03-s04-s01-isotropic-arc-pair-observations.md) compares the turn laws distinguishable from a full spinor or a fixed-axis projection.
 
 Which observers see an orthogonal turn as a spatial right angle? In a local Lorentzian tangent space with signature $(-,+,+,+)$, let $X=(0,1,0,0)$ and $Y=(0,0,1,0)$ be two spatial directions of one rest frame. Compare those same tangent vectors for an observer of four-velocity $U=\Gamma(1,\beta_x,\beta_y,\beta_z)$, with light speed set to $1$. Orthogonal projection onto that observer's rest space gives spatial Gram entries $h_U(X,Y)=g(X,Y)+g(U,X)g(U,Y)$. Thus the measured spatial angle satisfies
