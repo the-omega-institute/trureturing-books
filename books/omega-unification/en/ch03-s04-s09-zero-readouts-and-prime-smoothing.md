@@ -549,6 +549,16 @@ $$
 
 Indeed $|e^{i\xi X}-e^{i\xi Y}|\le|\xi||X-Y|$ and $\mathbb E|X-Y|^2\le4Dh$, allowing the two displacements within a trial to be correlated. Also $\xi^2e^{-g\xi^2}\le1/(eg)$, so a real or imaginary component has variance at most $4M_\beta^2Dh/(eg)$, and its centered magnitude is at most $4M_\beta$. Scalar Bernstein concentration across trials and a union bound over components and nodes give the result. If the routes redraw $U$ independently, then even at $X=Y=0$ the variance of the single complex difference is $2e^{-g\xi^2}(M_\beta^2-|P_\beta(\xi)|^2)$. Sharing the probe draw across the pair is therefore a condition of the stated shrinking variance guarantee.
 
+`ARGUED` At fixed frequencies and confidence, the trial budget has a matching necessary order. Fix a grid containing $\pi$ and take $q>1$. For an error radius equal to a fixed small constant times $h^q$, the preceding bound gives a sufficient budget of $O(h^{1-2q})$ repetitions per weight. This also covers the $O(h^{-q})$ requirement of its second term. Consider two admissible single-triangle experiments. One short leg is always zero. The other jumps to $\pm1$ with equal probabilities of total mass $p=\rho h$, and otherwise stays at zero. The direct route has the same law in the first experiment. In the second its jump probability increases to $p'=p+\eta h^q$, for fixed $\rho,\eta>0$. Choose unequal leg durations proportional to $h$ and sufficiently small $\rho$ to meet each duration's variance budget. Each trial samples the two routes independently and uses a common prime displacement independent of them.
+
+At $\xi=\pi$ the direct characteristic function changes by $-2\eta h^q$, so the stable pair of probe readings changes by a nonzero constant times $h^q$. Even if the entire set of drawn displacements is revealed on every trial, the one-trial chi-squared divergence with the first law as reference is exactly
+
+$$
+d_h=\frac{(p'-p)^2}{p(1-p)}=O(h^{2q-1}).
+$$
+
+This follows by summing the contributions at zero and the two nonzero displacements. All other draws have identical conditional laws. Across $n$ independent trials the divergence is $(1+d_h)^n-1$. If $n=o(h^{1-2q})$ this tends to zero, and Cauchy–Schwarz forces total variation to zero as well. Every test based on these trials then has average error tending to $1/2$ under equal prior probabilities. For the independent route sampling allowed here, the shared-probe protocol therefore attains the worst-case trial exponent for recognizing this defect at fixed nodes.
+
 `ARGUED` For any fixed bandwidth $B>0$, exact agreement of the two routes at every frequency in the band on every triangle can leave the full refinement limit ambiguous. Take the even probability density $p(x)$ proportional to $(\sin x/x)^4$, using the continuous value at zero. It has finite variance $v$. Since $\sin x/x$ is the characteristic function of the uniform law on $[-1,1]$, the Fourier transform of its fourth power is supported on $[-4,4]$. Choose $\ell>B+4$, $0<\eta<1$ and reference duration $T>0$. For $0<t\le T$ define a jump density by
 
 $$
