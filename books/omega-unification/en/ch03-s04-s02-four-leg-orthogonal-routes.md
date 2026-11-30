@@ -330,6 +330,22 @@ Collect eight directions spaced by $\pi/4$ in a vector. The operator $P$ averagi
 
 For the two mirror orientations take $\delta=\arctan(1/2)$. The normalized readings on the two legs now agree, giving $f(\sqrt5r,\theta\pm\delta)=f(r,\theta)$. Thus the angular reading at each radius has period $2\delta$. The preceding irrational-angle calculation and continuity give isotropy. The radial function now has multiplicative periods $\sqrt2,\sqrt5$. Their logarithms have irrational ratio since otherwise positive integer powers of $2$ and $5$ would agree. Local data suffice. In logarithmic radius first extend the function from the half-line to the whole line by its period $\log\sqrt2$. Translating any pair of arguments back into the original half-line shows that $\log\sqrt5$ remains a period. Dense periods force constancy, so $F(r,\theta)=cr^2$ on the disk, with $c\ge0$. The experiment requires access to arbitrarily small scales. Signed directed readings can retain a linear term, since every real linear functional satisfies all these composition relations exactly.
 
+`ARGUED` How sensitive is exact two-shape uniqueness to timing error? Fix $0<\varepsilon<1$, take a positive integer $k$, and set
+
+$$
+F_k(r,\theta)=r^2[1+\varepsilon\cos(8k\theta)].
+$$
+
+Every clock passes the equal-leg test exactly at every radius and orientation. For the $2:1$ test and its mirror, divide the composition residual by the squared direct displacement $5r^2$. Its maximum absolute value over all orientations is $2\varepsilon|\sin(4k\delta)|$ in both cases, with $\delta=\arctan(1/2)$. Yet on the unit circle the maximum deviation from the best constant is exactly $\varepsilon$. For any integer $Q\ge1$, place the fractional parts of the multiples of $4\delta/\pi$ by $0,1,\ldots,Q$ into $Q$ equal bins. Two share a bin, giving $1\le k\le Q$ for which the normalized residual is at most $2\pi\varepsilon/Q$. Even testing all orientations, small residuals for these two shapes alone give no small uniform bound on clock anisotropy.
+
+An independently calibrated angular bandwidth gives a quantitative bound. Suppose the angular profile $h$ of the normalized reading passes the equal-leg test exactly and contains only modes $e^{i8k\theta}$, $|k|\le b$, for an integer $b\ge1$. Use the normalized root mean square norm on the circle and suppose the $2:1$ residual satisfies $\|h(\cdot+\delta)-h\|_2\le\eta$. Parseval's identity gives
+
+$$
+\|h-\bar h\|_2\le\frac{\eta}{\min_{1\le k\le b}2|\sin(4k\delta)|}.
+$$
+
+The denominator is positive at each known finite bandwidth. A single weakest harmonic attains the bound.
+
 There is a sharp test of approximate isotropy for a quadratic candidate $F(x)=x^\mathsf{T}Hx$ with $H$ real symmetric. For orthogonal unit $u,v$, the largest absolute addition defect is $\lambda_{\max}(H)-\lambda_{\min}(H)$. Indeed $2u^\mathsf{T}Hv$ is the difference of the two Rayleigh quotients on $(u+v)/\sqrt2$ and $(u-v)/\sqrt2$. Mixing extreme eigenvectors equally attains the bound. Thus half the largest defect equals $\min_c\|H-cI\|_{\rm op}$.
 
 On the acute hemisphere the one-versus-two rule can force the clock itself to be homogeneous and isotropic. Let $W(p,q)$ be a finite nonnegative reading on ordered pairs of unit spinors at distance less than $\pi/2$, zero on the diagonal. Assume continuity in the second endpoint for each fixed start. Whenever the two short legs $p\to q\to r$ meet at a right angle and all three distances are acute, require $W(p,r)=W(p,q)+W(q,r)$. Then a single number $K\geq0$ gives $W(p,q)=-K\log(p\cdot q)$ everywhere on this domain. Symmetry under reversing an ordered pair follows from the conclusion.
