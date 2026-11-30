@@ -273,6 +273,26 @@ This conditional argument only uses the bounded rounding error. Thus the new cir
 
 At least one positive-weight ordinate has $Y$ nonintegral, since otherwise $F(2\pi\kappa)$ would equal one. Its two neighboring integer modes both have positive weights. Hence $|H(\theta)|=1$ holds exactly at $\theta\in2\pi\mathbb Z$, by equality in the triangle inequality. With this particular unbiased calibration, the periodic arithmetic detector has the same exact identity test as projective transport. Minimum conditional variance singles out the interpolation only within the specified class of integer-valued readouts.
 
+The neighboring modes also certify finite-resolution separation on the whole measured circle. Write $p_j=\Pr(N=j)$ and $B_1=\sum_j p_jp_{j+1}>0$. Expanding the squared visibility into pairs of modes gives
+
+$$
+1-|H(\theta)|^2
+=\sum_{j,k}p_jp_k[1-\cos((j-k)\theta)]
+\geq B_1|e^{i\theta}-1|^2 .
+$$
+
+Every term is nonnegative, and the ordered pairs at distance one alone give the lower bound. The coefficient is observable through $B_1=(2\pi)^{-1}\int_0^{2\pi}|H(\theta)|^2\cos\theta\,d\theta$. Thus a squared-visibility loss of at most $\varepsilon$ puts the projective chord within $\sqrt{\varepsilon/B_1}$ of identity. A finite-band preparation retains the same type of bound whenever it keeps a pair of neighboring positive weights, using its own normalized $B_1$.
+
+The first correction introduced by the interpolation is also measurable. The bounded conditional rounding error gives
+
+$$
+\lim_{\theta\to0}\frac{H(\theta)-F(\kappa\theta)}{\theta^2}
+=-\tfrac12\,\mathbb E[r(1-r)],\qquad
+\mathbb E[r(1-r)]=\tfrac16-\frac1{\pi^2}\sum_{j\geq1}\frac{\Re F(2\pi j\kappa)}{j^2}.
+$$
+
+For the limit, factor out the unit phasor $e^{iY\theta}$ inside each conditional expectation, then use the preceding quadratic bound and dominated convergence. The second identity is the absolutely convergent Fourier series of $r(1-r)$, extended periodically from $[0,1]$. Truncating the series after $J$ terms gives absolute error at most $1/(\pi^2J)$ in the variance. These relations use the positive Poisson law without requiring a finite second moment for its ordinates.
+
 ## Transported frames at fixed log time and fixed speed {#ou-native-right-loop-frame-budget}
 
 `MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.
