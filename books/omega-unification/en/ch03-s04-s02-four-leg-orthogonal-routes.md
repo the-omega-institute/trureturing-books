@@ -637,6 +637,22 @@ Which phase transports preserve every local right replacement? Take smooth unita
 
 For such a flat clock phase the holonomy of a closed route is therefore a character of the two based homotopy classes. Its value on the negative lift is a number $h$ of absolute value one satisfying $h^2=1$, so it is $+1$ or $-1$. Both occur. Take the product connection over the covering spinor sphere and identify $(q,z)$ with $(-q,hz)$. It descends to the desired flat line bundle and detects the two native three-gate routes above precisely when $h=-1$. On a globally trivial line bundle a flat connection has a global closed connection form. Twice a generator is contractible, so twice the period of this form is zero as a real or imaginary number. Its period vanishes, and only $h=+1$ is then possible. The sign detector thus requires an observer sensitive to the global identification of the phase fiber.
 
+A phase comparison of the two routes depends on how the same zero spectrum is sampled. Choose lifts so that the two leg overlaps adjacent to $q$ are positive. Let their lengths be $a,b>0$, let $e$ be the cosine between the directions from $q$ to its two neighbors, and assume the direct overlap is also positive. The two-leg clock time is $t=-K\log(\cos a\cos b)$ and the direct clock time is $t-\delta$ with
+
+$$
+\delta=K\log(1+\tan a\tan b\,e).
+$$
+
+Here $K>0$. Prepare a signed ordinate $\Gamma$ from the full Poisson distribution conditional on RH and write $F(s)=\mathbb E e^{is\Gamma}$. If one trial compares the two route phases using the **same** $\Gamma$, its mean cosine loss is $1-\Re F(\delta)$. The comparison cancels exactly at a right junction, even before averaging. For fixed $a,b$ and $e\to0$, the short-delay cusp from the paired zeros gives
+
+$$
+1-\Re F(\delta)\sim \tfrac A2 K\tan a\tan b\,|e|\log(1/|e|).
+$$
+
+The factor $\tan a\tan b$ ties the arithmetic sensitivity to the actual geometry of the two legs.
+
+If the apparatus independently redraws the ordinate for the direct route, at the same right junction its loss is $1-|F(t)|^2$, strictly positive for $t>0$. Indeed $|F(t)|=1$ would put all positive-mass ordinates on one shifted lattice of spacing $2\pi/t$, contradicting the superlinear count of distinct positive ordinates. For shrinking positive right legs $1-|F(t)|^2\sim A t\log(1/t)$, since $\Im F(t)=O(t)$ in this preparation. The two protocols have identical marginal ordinate distributions. Their different right-junction baselines determine whether the measurement can be interpreted as the loss of a geometric equivalence. A finite ordinate approximation with finite variance instead has shuffled loss $\operatorname{Var}(\Gamma)t^2+o(t^2)$.
+
 ## Which ordinate do the two legs share? {#ou-right-spectral-coupling}
 
 `ARGUED` Even when the endpoint clock must be logarithmic, the observer must decide whether to reuse the sampled ordinate on the two legs. For additive calibrated delays $u,v$, a common real ordinate $\Gamma$ gives the exact record identity $e^{iu\Gamma}e^{iv\Gamma}=e^{i(u+v)\Gamma}$. With a fresh independent draw from the same law on each leg, the expected product is $F(u)F(v)$ instead of $F(u+v)$, where $F$ is the characteristic function. If these agree for every $u,v\geq0$, continuity and $F(0)=1$ give $F(t)=e^{-ct+i\mu t}$ for $t\geq0$, with $c\geq0$. Indeed $F(t)=F(t/n)^n$ excludes zeros, and the continuous semigroup law gives an exponential. Conjugation at negative arguments extends this to $e^{-c|t|+i\mu t}$. For $c>0$ the law has the Cauchy density $c/[\pi(c^2+(g-\mu)^2)]$; for $c=0$ it is the point mass at $\mu$. A full Poisson distribution on the signed zeta ordinates is discrete with multiple atoms, so it fails this independent-draw composition test.
