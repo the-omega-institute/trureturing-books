@@ -197,6 +197,16 @@ $$
 
 把多项式对 $\eta$ 的积分用上述矩界控制，再加上逼近误差，得到 $C/N+CL^N3^M(\delta+r^M)$。取 $M=kN$ 且 $L(3r)^k<1$，再取 $N=\lfloor\log(1/\delta)/(2\log(L3^k))\rfloor$。两项附加误差分别被 $\sqrt\delta$ 和一个关于 $N$ 的指数衰减量控制。[Kantorovich–Rubinstein 对偶](https://doi.org/10.1090/gsm/058)给出 $W_1\le C/\log(1/\delta)$。当 $\delta=0$，由解析唯一性两谱相等。奇偶整数谱在全部窗宽上已实现指数小的读数差，因而同样给出任意固定正窗口上的对数阶下界。上下界适用于归一化后、规模可增长的谱类。 [对数模连续的推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293339333)
 
+**有限窗宽样本。** 在同一子区间取 $d$ 个 Chebyshev–Gauss 节点 $t_i=\cos((2i+1)\pi/(2d))$，$0\le i<d$。若 $M<d$，截断多项式与任一 Chebyshev 基函数的乘积次数至多 $2d-2$，故在节点上用离散正交即可求出系数。每个系数至多是节点最大模值的两倍，原矩界仍成立。令 $N$ 还满足 $kN<d$，得到
+
+$$
+W_1\le C\left(\frac1d+\frac1{1+\log_+(1/\delta)}\right).
+$$
+
+当 $\delta=0$，第二项取零。当次数不足时直接用 $W_1\le R$。将平方窗宽替换为误差至多 $e^{-cd}$ 的互异正有理数。每个归一化转移在正轴上是 $R$-Lipschitz 的，所以新旧样本差只引入 $2Re^{-cd}$，上界仍为同阶。
+
+对任意预先固定的 $d$ 个不同正有理平方窗宽，在 $[A,2A]\subset[0,R]$ 等距选取 $d+3$ 个 $u_j$。部分分式构造的两组整数谱在全部样本上读数相等。把两谱除以共同的倒平方质量后，任何输运至少跨一个网格距 $A/(d+2)$。再结合全窗宽的对数噪声下界，上式量级对固定设计是锐的。 [有限采样推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293443137)
+
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="零尾部配平与首个 Li 速率的保留（手工推导）"}
 上尾部可以精确消去，但须分别核对趋零与尖锐速率。沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的记号，对 $N\ge1$ 与实系数 $c=(c_1,\ldots,c_N)$，令
 

@@ -198,6 +198,16 @@ Take any 1-Lipschitz test function $f$ and use equal mass to set $f(0)=0$. The t
 
 Integrating the polynomial against $\eta$ and adding the approximation error gives $C/N+CL^N3^M(\delta+r^M)$. Choose $M=kN$ with $L(3r)^k<1$, followed by $N=\lfloor\log(1/\delta)/(2\log(L3^k))\rfloor$. The two additional errors are bounded by $\sqrt\delta$ and an exponentially decaying quantity in $N$. [Kantorovich–Rubinstein duality](https://doi.org/10.1090/gsm/058) gives $W_1\le C/\log(1/\delta)$. At $\delta=0$, analytic uniqueness gives equality of the spectra. The odd and even integer spectra have exponentially small differences on the full scale axis, giving the matching logarithmic lower bound on every fixed positive interval. The bounds concern normalized spectra with unbounded size. [Derivation and review of the logarithmic modulus](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293339333)
 
+**Finite samples of the scale.** On the same subinterval take $d$ Chebyshev–Gauss nodes $t_i=\cos((2i+1)\pi/(2d))$ for $0\le i<d$. For $M<d$, the products of the truncated polynomial with the required Chebyshev basis functions have degrees at most $2d-2$, so the coefficients follow from discrete orthogonality. Each coefficient is bounded by twice the maximum node value in modulus, giving the same moment estimate. Impose $kN<d$ in the choice of $N$. The result is
+
+$$
+W_1\le C\left(\frac1d+\frac1{1+\log_+(1/\delta)}\right).
+$$
+
+At $\delta=0$ the second term is zero. For a small degree budget use $W_1\le R$. The squared scales can be replaced by distinct positive rationals within $e^{-cd}$ of the ideal scales. Each normalized transform is $R$-Lipschitz on the positive axis, so the additional pairwise error is at most $2Re^{-cd}$ and the bound keeps the same order.
+
+For any $d$ preassigned distinct positive rational squared scales, put $d+3$ equally spaced $u_j$ in $[A,2A]\subset[0,R]$. The partial-fraction construction gives two integer-multiplicity spectra that agree at all observations. After dividing by their common reciprocal-square mass, every transport between the two supports moves through at least one grid spacing $A/(d+2)$. Together with the logarithmic noise lower bound over all widths, this gives the sharp order for fixed sampling designs. [Finite-sampling derivation and review](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293443137)
+
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="Zero-Tail Balancing and Preservation of the First-Li Rate (Manual derivation)"}
 The upper tail can be removed exactly, but convergence to zero and a sharp rate require separate checks. Use the notation of [@prop-ch34-nyman-beurling-frozen-facts]. For $N\ge1$ and real coefficients $c=(c_1,\ldots,c_N)$, put
 
