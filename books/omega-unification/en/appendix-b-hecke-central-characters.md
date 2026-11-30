@@ -53,3 +53,31 @@ $$
 Here $n=\lceil r/2\rceil\geq2$ gives $r\leq2n$ and $n\leq2q^{n-2}$. Some retained class therefore has gap at least $\sqrt{(2-1/1016)r}$ before normalization. With the identity at every other chosen place, those tensor factors cancel in the normalized character. Thus the controlled complex reading has gap at least $\sqrt{(2-1/1016)r}/D_q$.
 
 A finite search uses powers $x=\xi^k$ of a generator of $\mathbb F_{q^r}^{\times}$. Keep $k$ when $N$ fails to divide $k(q^{r/p}-1)$ for every prime $p$ dividing $r$. This excludes the maximal proper subfields and hence all proper subfields. One may compare the two orbit sums on the retained exponents until a gap strictly above $\sqrt r$ is certified. In the rank-three case the only proper subfield is $\mathbb F_q$, on whose nonzero elements the equal scalar characters make $P$ vanish. The mean square on the regular elements is then exactly $2rN/[N-(q-1)]$. The class search uses finite character data. In the certified zero window above, using both ordinate signs multiplies the normalized separation bound by at least $352/7745$.
+
+### Repetition cost with uniformly sampled regular elements {#ou-hecke-regular-elliptic-samples}
+
+`MODEL` Fix the two types and a known Cayley phase of unit modulus. In each repeat, sample a full-degree nonzero element $x$ uniformly, retain its label, draw a fresh hidden conjugator, and read one Pauli quadrature of the resulting flag. For the two types the complex flag coordinates are $c_\gamma\chi_\tau(m_x)/D_q$ and $c_\gamma\chi_\sigma(m_x)/D_q$, with $m_x$ the multiplication map. Let $g(x)$ be the absolute difference of these coordinates and $S=\mathbb E g(x)^2$. The orbit calculation gives
+$$
+\frac{(2-1/1016)r}{D_q^2}\leq S\leq
+\frac{2r}{(1-B/N)D_q^2}.
+$$
+The upper estimate discards the nonnegative contribution from proper subfields. The absolute length of either flag coordinate is at most $a=r/D_q\leq1/2$.
+
+`ARGUED` For a target error $0<\eta<1/2$ in each type, at most $\lceil 8\log(1/\eta)/S\rceil$ independent preparations suffice in this experiment. Measure the equatorial quadrature along the difference of the two flag coordinates, using any direction when the difference vanishes. Its two expectation values differ by $g(x)$. The total variation distance of the conditional Bernoulli laws is $g(x)/2$. By Cauchy–Schwarz their affinity, the sum of the square roots of corresponding probability products, is at most $1-g(x)^2/8$. Averaging over the revealed label bounds the one-shot joint affinity by $1-S/8$. The likelihood-ratio test at threshold one gives each error at most the joint affinity to the power of the number of independent preparations, using the square root of the likelihood ratio on the error event.
+
+Even with adaptive single-copy quadratures, $n\geq2(1-2\eta)^2(1-a^2)/S$ is necessary. Given the history and the present label, the Bernoulli relative entropy is at most $g(x)^2/(1-a^2)$. Indeed, for success probabilities $p_1,p_2$ the entropy is bounded by $(p_1-p_2)^2/[p_2(1-p_2)]$, and $p_2$ lies between $(1-a)/2$ and $(1+a)/2$. The next label is uniform under either type, so the chain rule bounds the total relative entropy by $nS/(1-a^2)$. Both error bounds require total variation at least $1-2\eta$. Pinsker's inequality yields the stated lower bound. For fixed $\eta$ the sharp order is $D_q^2/r$. This cost uses the specified uniform label distribution, fresh hidden conjugators and single-copy flag readout.
+
+### Recovering the type and an unknown common phase {#ou-hecke-regular-elliptic-phase}
+
+`ARGUED` The flag axes can be fixed in advance when the phase is unknown. Let $F(x)$ be the column of the two unnormalized Green character values on a regular multiplication map, and set $G=\mathbb E[\overline{F}F^{\mathsf T}]$ under the same uniform label distribution. On the full cyclic group the orbit-sum Gram is $rI$. If $\beta=B/N$ is the discarded proportion, its discarded Gram has norm at most $2r^2\beta$ by the pointwise bound on the two components. Thus $\lambda_{\min}(G)\geq(1-1/2032)r$ and $\lambda_{\max}(G)\leq r/(1-\beta)$.
+
+Choose the fixed $X$ or $Y$ axis with equal probability on each fresh flag, and encode the outcome $b=\pm1$ as $2b$ or $2ib$, respectively, denoted $Z$. For unknown common phase $c$ and type $j$, write $\vartheta=c e_j$. The conditional mean of $Z$ is $F(x)^{\mathsf T}\vartheta/D_q$. From $n$ repeats the estimator and its mean-squared error are
+$$
+\widehat\vartheta=D_qG^{-1}\frac1n\sum_{k=1}^n\overline{F(x_k)}Z_k,
+\qquad
+\mathbb E\|\widehat\vartheta-\vartheta\|^2
+ =\frac{4D_q^2\operatorname{tr}(G^{-1})-1}{n}.
+$$
+The mean follows from the Gram identity, and the second moment uses $|Z|^2=4$. Select the larger coordinate in modulus and normalize it to unit modulus. This is a nearest point on the union of the two unit coordinate circles, so its error is at most twice the estimation error. Chord error at most $\varepsilon\leq1/2$ ensures the correct type. Markov's inequality therefore gives sufficient order $D_q^2/(r\varepsilon^2)$ at fixed failure probability.
+
+The same order is necessary for phase families with nearby candidates at scale $\varepsilon$. With the type fixed, the conditional Bernoulli relative entropy for two phases at chord distance $d$ is at most $d^2|F_j(x)|^2/[D_q^2(1-a^2)]$. The chain rule, the bound on $\lambda_{\max}(G)$ and Pinsker's inequality give a lower bound of order $D_q^2/(r\varepsilon^2)$ by taking $d>2\varepsilon$ of order $\varepsilon$. For the full signed ordinate list of nontrivial zeta zeros under classical RH, choose opposite signs of an ordinate in $[1/(2\varepsilon),3/(4\varepsilon)]$, whose existence for sufficiently small $\varepsilon$ follows from the Riemann–von Mangoldt count. Their Cayley chord distance lies between $(32/15)\varepsilon$ and $4\varepsilon$. A fixed finite phase list has its own positive minimum spacing and becomes a finite discrimination problem below that spacing.
