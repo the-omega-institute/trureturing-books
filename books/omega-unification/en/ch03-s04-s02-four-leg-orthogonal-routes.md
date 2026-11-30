@@ -268,7 +268,7 @@ Indeed $|\cos\Theta|$ has mean $2/\pi$ and logarithmic moment $\mathbb E(|\cos\T
 - <a id="ou-native-right-junctions"></a>[Right-angle continuity at the joins](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-right-junctions)
 - <a id="ou-right-loop-orientations"></a>[Geometric phase under changes of orientation](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-right-loop-orientations)
 - <a id="ou-hat-curvature-inversion"></a>[Curvature from circular paths](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-hat-curvature-inversion)
-- <a id="ou-right-spectral-orientations"></a>[Signed zero readings under frame rotation](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-right-spectral-orientations)
+- <a id="ou-right-spectral-orientations"></a>[Signed zero readings under frame rotation](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations)
 
 ## When orthogonal composition determines the clock {#ou-positive-right-clock}
 

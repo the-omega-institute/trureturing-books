@@ -268,7 +268,7 @@ $$
 - <a id="ou-native-right-junctions"></a>[路径拼接处的正交条件](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-right-junctions)
 - <a id="ou-right-loop-orientations"></a>[改变取向时的几何相位](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-right-loop-orientations)
 - <a id="ou-hat-curvature-inversion"></a>[由圆形路径反演曲率](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-hat-curvature-inversion)
-- <a id="ou-right-spectral-orientations"></a>[旋转标架下的带符号零点读数](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-right-spectral-orientations)
+- <a id="ou-right-spectral-orientations"></a>[旋转标架下的带符号零点读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations)
 
 ## 正交复合何时确定时钟 {#ou-positive-right-clock}
 
