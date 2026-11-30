@@ -429,10 +429,8 @@ $$
 接着固定 $e=x_{40}$，把 $s$ 从 $176$ 继续增大。记 $d=x_7-x_3$、$f_i=(x_i-e)_+/(x_{107}-e)$、$g_i=\min((x_i-x_3)_+,d)-d$。由 $S=sd+h$，相对对数质量可写成 $\ell_i=p+Sf_i+s(g_i-df_i)$，所以可用 $(p,S)$ 求解。令 $\mathcal J=[F_p,F_S]$。将《OMEGA 数学》§7.1 的射流乘法在实系数截断多项式中展开，沿匹配支对光滑阈值核求二阶导数，得到
 
 $$
-\mathcal J
-\begin{pmatrix}p''\\S''\end{pmatrix}
-=4\sum_{i,k} P w_{ik} E_k''(-2\ell_i)
-   [p'+f_iS'+g_i-df_i]^2 .
+\mathcal J \begin{pmatrix}p''\\S''\end{pmatrix}
+=4\sum_{i,k} P w_{ik} E_k''(-2\ell_i) [p'+f_iS'+g_i-df_i]^2 .
 $$
 
 这里 $P$ 的两行分别为 $(-115,333,-218)$ 与 $(0,1,-1)$，$w_{ik}$ 是第 $i$ 秩第 $k$ 类场的权，$E_k$ 是有限减法曝光核。撇号表示沿固定 $e$ 的匹配支对 $s$ 求导。对每个固定的允许共同谱移位，闭式核与直接角积分的 Arb 证书均给出在 $[176,191]$ 上有 $-0.0500<S'<-0.00197$，在 $[191,193]$ 上有 $0.00119<S''<0.00182$，全程 $\mathcal J$ 可逆，尾升幅与共同逆耦合为正。$S'$ 在有理括区 $[12949171732,12949171764]/2^{26}$ 两端异号，得到 $s_*\in(192.95769530,192.95769579)$。该驻点是这条匹配支在 $[176,193]$ 上的唯一跨度最小点，跨度在 **$(16.9620751911,16.9620751913)$**，共同逆耦合在 $(10.01620121,10.01620133)$。冻结的链式法则适用于源章的有理系数射流，本处实核的二阶关系及极值由手工推导和 Arb 区间算术支持。[二阶射流链式法则](https://github.com/the-omega-institute/trureturing-books/blob/f0c5841b0d89ea10c21981931ff14cbc4a498e83/books/omega-math/zh/ch07-second-order-jet-calculus.md#thm-ch07-jet2-algebra-and-chain) · [匹配射流推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/2762#issuecomment-7245346193)
@@ -478,6 +476,8 @@ $$
 ## 4.3 突破障碍的条件交汇：弱中心奇偶分档与正一步二进归一 {#sec-ou-ch04-s03}
 
 在尖阈值模型中，只有能标越过粒子质量，它才开始改变所带规范荷对应的耦合斜率。以新增复标量 $\mathbf{10}\oplus\overline{\mathbf5}$ 为例，同一伴随场对不同分量取不同本征值 $x$。用实一次因子 $F(x)=1+w(x+1)$ 的绝对值缩放质量，各表示以自身弱双重态的倍率为一。取 $SU(5)$ 归一的超荷和 $1\,\mathrm{TeV}$ 的三支中心耦合，令匹配能标 $Q=32M$ 随重质量单位 $M$ 改变。每端取第 $35$ 枚正零点的本端参考塔和十二张目标网格的质量塔，每塔开启九层，共 $117$ 个模式。一圈阶跃阈值的两条独立匹配条件在 $w_*\simeq-0.42504$、$Q_*\simeq1.41672\times10^{15}\,\mathrm{GeV}$ 使三支逆耦合相等。到两圈，斜率还依赖各分量的二次 Casimir。对第 $36$ 至 $43$ 枚正零点，每枚取四张小网格与八张大网格的全部 $32$ 对，在两端按质量依次开启全部新增标量。取连续阶跃匹配、新增 Yukawa 耦合为零，记 $A_i=\alpha_i^{-1}(Q)$。在原交点，超荷与弱支之差 $A_1-A_2>1.36$。在 $Q_*/2\le Q\le2Q_*$、$-0.52\le w\le-0.34$ 的整个窗口内，任给共值 $a$，至少一支满足 $|A_i-a|>0.034$。这两个界对纯规范两圈跑动及加入标准模型九个带电费米子 Yukawa 耦合从中心值出发的一圈跑动都成立。 [九层窗中的一圈匹配](https://github.com/the-omega-institute/trureturing-experiments/blob/0212bcd7b14be59923d2a1070a2c592adf76ec5b/experiments/ch39-omega-research/replay/%E5%8E%9F%E5%A3%B3%E8%B4%A8%E9%87%8F%E5%87%A0%E4%BD%95%E5%9D%87%E5%80%BC%E4%B8%8B%E7%9A%84%E4%B8%89%E6%94%AF%E5%B0%96%E9%98%88%E5%80%BC%E7%BB%9F%E4%B8%80.md#%E5%9C%A8%E4%B9%9D%E5%B1%82%E7%AA%97%E5%86%85%E7%94%B1%E5%AE%9E%E4%B8%80%E6%AC%A1%E5%9B%A0%E5%AD%90%E9%80%89%E6%8B%A9%E5%8C%B9%E9%85%8D%E5%B0%BA%E5%BA%A6) · [两圈区间检验](https://github.com/the-omega-institute/trureturing-experiments/blob/0212bcd7b14be59923d2a1070a2c592adf76ec5b/experiments/ch39-omega-research/replay/%E5%8E%9F%E5%A3%B3%E8%B4%A8%E9%87%8F%E5%87%A0%E4%BD%95%E5%9D%87%E5%80%BC%E4%B8%8B%E7%9A%84%E4%B8%89%E6%94%AF%E5%B0%96%E9%98%88%E5%80%BC%E7%BB%9F%E4%B8%80.md#%E5%AE%9E%E4%B8%80%E6%AC%A1%E4%BA%A4%E7%82%B9%E7%9A%84%E4%B8%A4%E5%9C%88%E6%A3%80%E9%AA%8C)
+
+壳的质量谱给一种物质质量规则留下多少自由？从十九站原壳消去其余十六站，读出内站 $6,7,8$ 的静态响应矩阵 $T$ 在三个带标签循环傅里叶模式上的本征值。这三个读数把双钟相位确定到同时取复共轭，反射对称性使共轭的两组相位在十二张置换对称的细分网格上逐张给出相同质量谱。再取大壳各中继均在近端的网格，在纯规范两圈的实一次质量分裂分支上，令全部右下型标量 $D^c$ 高于匹配能标。若用同一个非负系数多项式 $p$ 直接给活跃标量 $j=Q,U,E$ 赋质量 $m_j=m_*\operatorname{tr}(\rho_j p(T))$，各物种的正半定探针 $\rho_j$ 可不同，迹均为一，并在各高度保持固定。该分支要求 $m_E-m_U=2m_Q$。即使允许共同质量单位 $m_*$ 随高度改变，第 $36,38,41$ 枚实际正零点的质量也无法用任何次数的这种多项式同时给出。 [三个循环响应与质量规则的区间检验](https://github.com/the-omega-institute/trureturing-experiments/blob/26a07cd61c5be2de4a7642365466b4a9e333fc92/experiments/ch39-omega-research/replay/ch39-inner-clock-mass-action.py)
 
 ### 弱中心奇偶分档与原生钟弦分母 $d = 724$
 
