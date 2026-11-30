@@ -223,6 +223,16 @@ $$
 
 `CERT` Already at $n=100$ one has $|\mathbb E[m(\Gamma)^{100}]|<0.0081$. To reproduce the bound, enclose each of the first $100000$ positive tabulated ordinates $g$ in $g\pm0.000000003$ and use the lower conjugate-pair mass $w_g=[0.023096(1/4+(g+0.000000003)^2)]^{-1}$. Apply interval cosines to $|m(\gamma)|^2=[3+2\cos(\gamma A)+2\cos(\gamma B)+2\cos(\gamma(A+B))]/9$, and let $U_g$ be its upper bound capped at $1$. Then $1-\sum_g w_g(1-U_g^{50})<0.0081$, assigning modulus $1$ to all unallocated mass. This bounds the expectation in the ideal preparation. [Tabulated heights and accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+`CERT` How much delay drift can the closed-route experiment tolerate? Suppose the three possible reference delays in each four-gate block differ from their nominal values by at most $0.0001$ in units of $K$. Calibrations may vary between blocks. Conditional on the ordinate and the preassigned calibrations, the program choices remain uniform and independent. The calibrations do not adapt to the realized program history. Since $|e^{ix}-e^{iy}|\le |x-y|$, the conditional mean in block $j$ satisfies
+
+$$
+|m_j(\gamma)|\le \min(1,|m(\gamma)|+0.0001|\gamma|).
+$$
+
+Taking the product over $100$ blocks and averaging over the ordinate bounds the modulus of the reference phase factor below $0.030$. The first $10000$ ordinate pairs in the preceding table suffice. With the same lower masses and $U_g$, replace $U_g^{50}$ by $\min(1,\sqrt{U_g}+0.0001(g+0.000000003))^{100}$ and assign modulus $1$ to all unallocated mass. The delay error here includes the gain conversion from logarithmic clock units.
+
+`MODEL` Feed the phase $\varphi$ of each preparation to a binary detector with click probability $[1-v\cos\varphi]/2$. Its contrast obeys $0.9\le v\le1$ and is independent of the ordinate and word within the preparation. Suppose the zero-input channel delivers exactly zero phase. Its click probability is at most $0.05$. Under the stated drift the reference-delay channel clicks with probability at least $(1-0.030)/2>0.45$. Take $40$ independent preparations and select the reference channel on at least $8$ clicks. Binomial tails at the worst-case probabilities $0.05$ and $0.45$ give a false reference probability below $0.00072$ and a false zero-input probability below $0.00025$. Each preparation supplies just one bit. These error rates depend on the contrast and independence assumptions.
+
 `ARGUED` Which preparations can test the bilateral frame if the detector compares only real spinor rays $[q]=\{q,-q\}$? Use three independently calibrated states
 
 $$
