@@ -155,7 +155,7 @@ $$
 
 Indeed each squared difference is bounded by $|p-p^0|$ and also by $(p-p^0)^2/p^0$. The reciprocals of the four right probabilities sum to $16/[(1-X^2)(1-Y^2)]$. At fixed acute $a,b$ the exact linear sensitivity is $D/|\delta|\to1/(2\sin a\sin b)$ as $\delta\to0$. This factor grows when the legs shrink. The uniform square-root exponent is sharp if the side lengths can vary. Set $X=Y=1-2t$ with $0<t<1/2$ and choose $\delta=-4t^2$. The measured table stays nonnegative for all sufficiently small $t$, while its $--$ entry falls from $t^2$ to zero. Consequently $D\geq t=\sqrt{|\delta|}/2$. The two error laws describe the same inverse problem under different control of the leg lengths.
 
-### Reconstructing a spinor with labeled gates {#ou-native-return-tomography}
+## Reconstructing a spinor with labeled gates {#ou-native-return-tomography}
 
 `ARGUED` What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus
 
@@ -178,6 +178,8 @@ Choose the two left triples for the last queries to maximize $|e\cdot(\ell\times
 
 In particular, any two states fitting all five readings to accuracy $\varepsilon$ satisfy $\sin d\leq14\sqrt{14}\,\varepsilon$. Indeed the separation of the two rotated copies of an input vector of norm $\sqrt3$ is $2\sqrt3\sin d$ times the sine of its angle to the relative axis. The two tetrahedral input lines have acute separation $\arccos(1/3)$, so at least one input has that sine at least $1/\sqrt3$. Comparing both fits to the same reconstructed images gives the stated bound. This error constant is sufficient for uniform stability of the five-query protocol.
 
+## Calibrating the constant-speed S-arc {#ou-native-s-arc-calibration}
+
 `MODEL` For the constant-speed S-arc of §38.18 of *Quantum Geometry*, the [calibrated relative fiber transport](ch03-s04-poisson-preparations-and-clock-readouts.md) has a known axis $i$. As the interior split varies, $q=e^{-i\Phi}$ covers $0<\Phi<F_R=2\pi R^2/(1+R^2)$ strictly monotonically at fixed radius $R>0$. Native self-return measurements can then use fewer addresses. Conjugation by $q$ rotates the transverse plane through $-2\Phi$. Direct substitution in the gate formula gives
 
 $$
@@ -189,13 +191,172 @@ Here both right triples are $+++$. The two left triples are $+++$ and $++-$.
 
 `ARGUED` One fixed address suffices for every interior split exactly when $0<R\leq1/\sqrt3$. Indeed the cosine is strictly decreasing on the observed interval if $2F_R\leq\pi$. For every address the transverse parts of the sign triples are either parallel or perpendicular, so each individual return is a constant plus a signed multiple of only the cosine or only the sine. Neither is injective on an interval of length greater than $\pi$. For $1/\sqrt3<R\leq1$ precisely two addresses suffice, using the displayed pair. For $R>1$, even all labeled native returns agree at some two distinct splits because their fiber angles differ by $\pi$. Under the Cayley radius calibration $R=|(\rho-1)/\rho|$, classical RH places every nontrivial zero at the boundary $R=1$. The two addresses there determine each interior split, while opposite endpoint limits have the same pair of readings.
 
-### Transported frames at fixed log time and fixed speed {#ou-native-right-loop-frame-budget}
+`ARGUED` How can the opposite endpoint limits at the RH-calibrated radius be distinguished in the presence of noise? Write $a=R^2$, $x=1-2p$. Both inner half-disk fluxes have the same radical $\sqrt{(1+a)(1+ax^2)}$. Subtracting them gives the closed phase and its derivative
+
+$$
+\Phi_R(p)=\frac{\pi a}{1+a}+\frac{\pi a x}{\sqrt{(1+a)(1+ax^2)}},
+\qquad
+-\Phi'_R(p)=\frac{2\pi a}{\sqrt{1+a}(1+ax^2)^{3/2}}.
+$$
+
+For an unwrapped phase put $y=(\Phi_R-\pi a/(1+a))\sqrt{1+a}/(\pi a)$. Then $x=y/\sqrt{1-ay^2}$ and $p=(1-x)/2$.
+
+Suppose the apparatus can reproduce the same fraction $p$ in a second chart of known radius $0<R<1$. The two native quadratures there give $U_R(p)=e^{2i\Phi_R(p)}$. For any two fractions in the closed interval, the chord has the uniform lower bound
+
+$$
+|U_R(p)-U_R(p')|\geq \frac{2\sin F_R}{1+a}|p-p'|.
+$$
+
+Indeed the smallest phase slope is $2\pi a/(1+a)^2$, and $\sin z/z\geq\sin F_R/F_R$ for $0\leq z\leq F_R<\pi$. In particular $R=1/\sqrt3$ gives opposite endpoint vectors and a lower bound of $3/2$ times the fraction difference. If each of two candidates fits the same measured quadrature vector within Euclidean error $\varepsilon$, their fractions differ by at most $4\varepsilon/3$ at this radius. The quadrature vector uses $4b-3$ for each gate reading.
+
+Even a single extra return at a sufficiently small radius gives a global linear error bound. Use address $6006$, the sine quadrature. If $0<R<1/\sqrt7$, the minimum of $|db_{6006}/dp|$ is exactly $\pi a\cos(2F_R)/(1+a)^2>0$, attained at $p=0$. Here the derivative of the phase has smallest magnitude at both endpoints, and the cosine factor is smallest at $p=0$. At $R=1/\sqrt7$ this derivative vanishes at one endpoint. For larger radii the sine channel has an interior turning point, while the cosine channel always has zero endpoint slope. Since every single gate reads just one quadrature, $1/\sqrt7$ is the sharp upper threshold for a single native return to have a uniform Lipschitz inverse on the closed split interval. The auxiliary radius is an additional experimental control.
+
+In fact $R=1/\sqrt3$ is the unique radius maximizing the worst-case chord gain over the whole closed split interval. Its exact bound is $|U_R(p)-U_R(p')|\geq2|p-p'|$. Consequently two candidates each fitting the same normalized quadrature vector within $\varepsilon$ differ in fraction by at most $\varepsilon$.
+
+To obtain the sharp constant write $h=|p-p'|$ and $\Delta=|\Phi_R(p)-\Phi_R(p')|$. At this radius the total phase range is $\pi/2$, and its slope magnitude lies between $m=3\pi/8$ and $M=\pi/\sqrt3$. For $0\leq h\leq1/2$, monotonicity of sine and its concavity on this range give $\sin\Delta\geq\sin(mh)\geq 2h\sin(m/2)\geq h$. For $1/2\leq h\leq1$, put $u=1-h$. On the two omitted portions of the split interval the total phase change is at most $Mu$. Hence $\sin\Delta\geq\cos(Mu)\geq1-M^2u^2/2\geq1-u=h$, using $M<2$. The chord is $2\sin\Delta$, and the two endpoints attain equality. At every radius the endpoint chord is at most $2$. For $R<1$ it attains $2$ only at $F_R=\pi/2$, and for $R\geq1$ the closed interval has a repeated phase. This optimum assumes equal Euclidean weighting of the two calibrated quadratures.
+
+`MODEL` At the RH-calibrated radius $R=1$, a signed external spinor reference gives another way to distinguish the endpoints without changing the chart. On the continuous lift $q=e^{-i\Phi}$ use the signed AXIOM-Ω comparison with $1$ and the native address $6006$. In calibrated coordinates these report $Y=(2\kappa(q,1)-1,\,4b_{6006}-3)=(\cos\Phi,\sin2\Phi)$. The first component distinguishes the lifts at opposite ends of the split interval. The second retains a nonzero slope there.
+
+For all $p,p'\in[0,1]$ this pair satisfies $\|Y(p)-Y(p')\|\geq|p-p'|/2$. Indeed put $m=(\Phi+\Phi')/2$ and $d=|\Phi-\Phi'|/2$. The two differences have absolute values $2\sin m\sin d$ and $4|\cos2m|\cos d\sin d$. If $\sin m\geq1/2$ the first is at least $\sin d$. Otherwise $d\leq\min(m,\pi-m)$ gives $\cos d\geq\sqrt3/2$ and $|\cos2m|\geq1/2$, so the second is at least $\sin d$. Finally $2\sin d\geq2|\Phi-\Phi'|/\pi\geq|p-p'|$, because $|\Phi'_1|\geq\pi/2$. This gives the claimed uniform inverse bound.
+
+A single fixed signed spinor reference cannot give a Lipschitz inverse on the full interval at $R=1$. Its reading is a constant plus a sinusoid of $\Phi$ on an interval of length $\pi$. The derivative vanishes somewhere on the closed interval, or the reading is constant. The two-observation construction uses the signed lift as additional physical data. Every native self-return gives the same reading on the two endpoint lifts.
+
+### Recovering the radius from complementary splits {#ou-complementary-s-arc-scales}
+
+`MODEL` One can also estimate an unknown base radius without knowing the split. At each controlled scale multiply the two quadrature phases for complementary fractions $p$ and $1-p$. Use $a=R^2>0$ and multiply the squared radius by a known $s>0$. In the preceding $U$ convention the product is $W_s(a)=\exp[2\pi i f_s(a)]$, where $f_s(a)=2sa/(1+sa)$. It depends only on the radius. Here one observation is a complete complex product at a specified scale.
+
+`ARGUED` Exactly three fixed scales suffice to determine every positive finite $a$, and two suffice if the second scale is chosen after reading the first. To see what two fixed scales miss, absorb the first into the choice of unit and write the other as $s\ne1$. Two radii squared $a<b$ have the same first product exactly when $f_1(b)-f_1(a)=1$, since the strictly increasing function takes values in $(0,2)$. This gives $0<a<1$ and $b=(1+3a)/(1-a)$. At the second scale equality likewise requires $2s(b-a)=(1+sa)(1+sb)$. Combining the two equations gives $(s-1)(1-sab)=0$. For every $s\ne1$ there is exactly one colliding unordered pair, since $a(1+3a)/(1-a)$ increases from zero to infinity. Its smaller member solves $3sa^2+(s+1)a-1=0$.
+
+A third distinct scale cannot satisfy the same product condition for this pair. Conversely the first exact reading gives at most two candidates. If they are $a,b$, selecting any new scale other than $1/(ab)$ and the first unit scale distinguishes them. The lower bounds follow from the exhibited collisions. These counts apply when the instrument keeps the complex complementary product at each scale. After estimating $R$, a further chart of effective radius below $1/\sqrt7$ permits stable single-address recovery of the shared fraction.
+
+The second adaptive scale can place the two exact first-round candidates at opposite points of the detector circle. For a colliding pair $0<a<1<b$, their ratio satisfies $b/a\geq9$, with equality at $a=1/3,b=3$. Indeed $b-9a=(1-3a)^2/(1-a)$. The lifted difference at scale $s$ is
+
+$$
+D_s=\frac{2s(b-a)}{(1+sa)(1+sb)}.
+$$
+
+It is zero at $s=0$ and equals one at $s=1$. Setting $D_s=1/2$ gives $ab s^2+(5a-3b)s+1=0$. The root between zero and one is $s=2/[3b-5a+\sqrt{(3b-5a)^2-4ab}]$. At this scale the two products have chord distance $2$, the maximum possible. This choice assumes the candidate values from the first reading are known exactly.
+
+Under adversarial absolute errors, no finite adaptive sequence of finite positive scales gives a uniform inverse over all $a>0$. Fix any error bound $\varepsilon>0$. Follow the proposed protocol on a record consisting entirely of unit products. This selects a finite list of scales. At each of them both $W_s(a)\to1$ as $a\downarrow0$ and $W_s(a)\to1$ as $a\to\infty$. Thus the very same record is within $\varepsilon$ of the predictions for arbitrarily small and arbitrarily large radii. The argument allows each scale to depend on all the earlier recorded products. On a specified compact subinterval of $a>0$, three distinct fixed scales do have a uniformly continuous inverse, by exact injectivity and compactness.
+
+### What is preserved after repeated S-arcs? {#ou-s-arc-repeated-observations}
+
+`ARGUED` Which equal-arrival S-arcs have the same labeled frame returns as the outer semicircle? Use the same endpoint calibration for both and compare their relative fiber multiplier $e^{-i\Phi_R(p)}$ with the identity. The complete labeled return data have root-mean-square difference $|\sin\Phi_R(p)|/\sqrt8$. In one traversal with $0<p<1$ the difference can vanish only at $\Phi_R=\pi$, since $0<\Phi_R<F_R<2\pi$. This occurs for exactly one fraction if $a=R^2>1$, namely
+
+$$
+p_*=\frac12\left[1-\frac1{\sqrt{a(a^2+a-1)}}\right].
+$$
+
+For $a\leq1$ the difference is positive at every interior split. The formula follows by inverting the unwrapped phase at $\pi$. At $a\downarrow1$ the unique fraction satisfies $p_*=a-1+O((a-1)^2)$. Thus classical RH with the Cayley calibration gives equal traversal times and distinct projective transport for every nondegenerate single S-arc comparison.
+
+If the apparatus composes the common-basepoint comparison $m$ times before reading out, its relative multiplier is $e^{-im\Phi_R(p)}$. The number of interior fractions with identity projective transport is exactly $\lceil 2ma/(1+a)\rceil-1$, obtained by counting $0<k<mF_R/\pi$ at $\Phi_R=k\pi/m$. At $R=1$ this gives $m-1$ such fractions. For several positive repetition counts let $d$ be their greatest common divisor. All of their return comparisons coincide with the identity precisely when $d\Phi_R/\pi$ is an integer, by Bézout's identity. In particular two coprime counts remove the extra coincidences created by repetition. This calculation assumes the same split in each traversal and composition of the fiber multipliers without resetting the phase.
+
+How stable is the recovery of a one-loop transverse phase if it is observed only after repeated traversals? Let $z,w$ be unit complex phases from two candidate paths. For consecutive positive repetition counts $m,m+1$ the sharp global chord inequality is
+
+$$
+|z-w|\leq 2\cos\!\left(\frac{\pi}{2m+1}\right)
+\max\bigl(|z^m-w^m|,\ |z^{m+1}-w^{m+1}|\bigr).
+$$
+
+For two and three traversals the factor is $(1+\sqrt5)/2$. The bound concerns the unit-circle phase and can be combined with a calibrated lower chord bound when a fraction is inferred from it.
+
+For the proof put $x=\tfrac12|\arg(z\bar w)|\in[0,\pi/2]$. Each chord is twice the corresponding absolute sine. The case $m=1$ follows directly from the first reading and is sharp for $z=-w$. For $m\geq2$ put $v=\pi/(2m+1)$. If $x\leq v$, then $\sin(mx)\geq\sin x$. If $v\leq x\leq2v$, then $mx\in[mv,\pi-v]$ gives $\sin(mx)\geq\sin v$, and $\sin x\leq\sin(2v)$. Finally, for $2v\leq x\leq\pi/2$ at least one of $mx,(m+1)x$ has distance at least $x/2$ from $\pi\mathbb Z$, by the triangle inequality on the circle of period $\pi$. Hence the larger absolute sine is at least $\sin(x/2)$ and the ratio is at most $2\cos(x/2)\leq2\cos v$. At $x=2v$ the two absolute sines both equal $\sin v$, giving equality. Thus increasing the repetition count preserves a uniform factor below two even though one repetition count by itself admits exact coincidences.
+
+### Arithmetic probes on a projective phase {#ou-projective-periodic-harmonics}
+
+`ARGUED` Which arithmetic probe is a well-defined function of the projective transport phase? Write $F(t)=\mathbb E e^{it\Gamma}$ for the full centered Poisson distribution of signed zero ordinates, with positive weight at each ordinate. Under classical RH, $|F(t)|<1$ at every fixed $t\ne0$. To see this take $x=e^{|t|}>1$. Landau's fixed-$x$ explicit formula gives
+
+$$
+\sum_{0<\gamma\leq T}e^{i|t|\gamma}
+=-\frac{\Lambda(x)T}{2\pi\sqrt x}+O_x(\log T),
+$$
+
+since $\rho=1/2+i\gamma$. Here $\Lambda(x)$ vanishes except at integer prime powers. Division by the positive-ordinate count $N(T)\sim T\log T/(2\pi)$ makes the mean tend to zero. The phases therefore cannot all agree. With strictly positive Poisson weights, equality in the complex triangle inequality would require precisely that agreement. The fixed-frequency formula is equation (1) in [Gonek's paper](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf).
+
+`MODEL` In an apparatus that retains only $e^{2i\Phi}$, angles $\Phi$ and $\Phi+\pi$ give the same input. The proposed gain $F(2\kappa\Phi)$ with $\kappa>0$ assigns them different readings already at $\Phi=0$, since $F(0)=1$ and $|F(2\pi\kappa)|<1$. It requires an unwrapped phase or a branch convention. A coupling to the measured chord gives the loss $1-\Re F(2\kappa|\sin\Phi|)$. This is a function of the projective observation, and it vanishes exactly at $\Phi\in\pi\mathbb Z$. For $\Phi=n\pi+h$ with $h\to0$, its leading loss is $A_{\rm P}\kappa|h|\log(1/|h|)$ by the paired-zero cusp. Thus the chord-coupled probe tests the same equality as the projective transport and has a calculable short-angle response.
+
+`MODEL` A different coupling implements the arithmetic phase directly as integer harmonics of the measured circle. Put $\theta=2\Phi$, $Y=\kappa\Gamma$ and write $Y=n+r$, with $n=\lfloor Y\rfloor$ and $0\leq r<1$. Conditional on the sampled ordinate, read the harmonic $N=n$ with probability $1-r$ and $N=n+1$ with probability $r$. This uses only $(e^{i\theta})^N$. Its phase response $H(\theta)=\mathbb E e^{iN\theta}$ is $2\pi$-periodic with nonnegative Fourier weights $\Pr(N=j)=\mathbb E(1-|Y-j|)_+$, where $u_+=\max(u,0)$.
+
+`ARGUED` This is the unique conditional integer law of minimum squared error among those with mean $Y$. Fix the ordinate. The expectation of $(N-n)(N-n-1)$ is nonnegative and gives $\mathbb E[(N-Y)^2\mid Y]\geq r(1-r)$. Equality forces support on the two adjacent integers, and the mean fixes their probabilities. Taylor's remainder for the exponential, with the conditional linear term canceled, gives the distribution-free bounds
+
+$$
+|H(\theta)-F(\kappa\theta)|
+\leq \tfrac12\theta^2\,\mathbb E[r(1-r)]
+\leq\theta^2/8 .
+$$
+
+This conditional argument only uses the bounded rounding error. Thus the new circular response retains the full-spectrum short-angle loss with leading coefficient $A_{\rm P}\kappa/2$ multiplying $|\theta|\log(1/|\theta|)$.
+
+At least one positive-weight ordinate has $Y$ nonintegral, since otherwise $F(2\pi\kappa)$ would equal one. Its two neighboring integer modes both have positive weights. Hence $|H(\theta)|=1$ holds exactly at $\theta\in2\pi\mathbb Z$, by equality in the triangle inequality. With this particular unbiased calibration, the periodic arithmetic detector has the same exact identity test as projective transport. Minimum conditional variance singles out the interpolation only within the specified class of integer-valued readouts.
+
+The neighboring modes also certify finite-resolution separation on the whole measured circle. Write $p_j=\Pr(N=j)$ and $B_1=\sum_j p_jp_{j+1}>0$. Expanding the squared visibility into pairs of modes gives
+
+$$
+1-|H(\theta)|^2
+=\sum_{j,k}p_jp_k[1-\cos((j-k)\theta)]
+\geq B_1|e^{i\theta}-1|^2 .
+$$
+
+Every term is nonnegative, and the ordered pairs at distance one alone give the lower bound. The coefficient is observable through $B_1=(2\pi)^{-1}\int_0^{2\pi}|H(\theta)|^2\cos\theta\,d\theta$. Thus a squared-visibility loss of at most $\varepsilon$ puts the projective chord within $\sqrt{\varepsilon/B_1}$ of identity. A finite-band preparation retains the same type of bound whenever it keeps a pair of neighboring positive weights, using its own normalized $B_1$.
+
+The first correction introduced by the interpolation is also measurable. The bounded conditional rounding error gives
+
+$$
+\lim_{\theta\to0}\frac{H(\theta)-F(\kappa\theta)}{\theta^2}
+=-\tfrac12\,\mathbb E[r(1-r)],\qquad
+\mathbb E[r(1-r)]=\tfrac16-\frac1{\pi^2}\sum_{j\geq1}\frac{\Re F(2\pi j\kappa)}{j^2}.
+$$
+
+For the limit, factor out the unit phasor $e^{iY\theta}$ inside each conditional expectation, then use the preceding quadratic bound and dominated convergence. The second identity is the absolutely convergent Fourier series of $r(1-r)$, extended periodically from $[0,1]$. Truncating the series after $J$ terms gives absolute error at most $1/(\pi^2J)$ in the variance. These relations use the positive Poisson law without requiring a finite second moment for its ordinates.
+
+`MODEL` How does the periodic arithmetic probe compose when a path is split at a junction? Keep the same sampled $Y=n+r$ and write $h_Y(x)=e^{inx}(1-r+re^{ix})$. If both legs use the same rounded integer, the conditional transfer is $h_Y(x+y)$. Independent rounding on the two legs instead gives $h_Y(x)h_Y(y)$. Their exact difference is
+
+$$
+h_Y(x+y)-h_Y(x)h_Y(y)
+=r(1-r)e^{in(x+y)}(1-e^{ix})(1-e^{iy}).
+$$
+
+The difference can thus be tested on a closed out-and-back path with phase increments $x,-x$. With one integer kept through the return its visibility is one. Rounding independently on the two legs while keeping the ordinate gives conditional visibility $1-4r(1-r)\sin^2(x/2)$.
+
+`ARGUED` Repeat this path $m$ times. Keep the ordinate through the experiment and refresh only the rounding on every leg. If $x\to0$ and $mx^2\to\lambda>0$, the mean visibility tends to $\mathbb E e^{-\lambda r(1-r)}$ by bounded convergence. If instead the ordinate and rounding are both redrawn independently on every leg, the visibility is $|H(x)|^{2m}$. Its single-pair loss is asymptotic to $A_{\rm P}\kappa |x|\log(1/|x|)$ for the centered RH preparation. Thus on the preceding quadratic scale it tends to zero. On the finer scale $m|x|\log(1/|x|)\to\lambda$ the latter visibility tends to $e^{-A_{\rm P}\kappa\lambda}$, while the protocol refreshing only the rounding tends to one. The geometric path closes exactly in each case. These different readouts test which random choice persists through the junction.
+
+## Transported frames at fixed log time and fixed speed {#ou-native-right-loop-frame-budget}
 
 `MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.
 
 `ARGUED` Close each triangle by the reversed direct arc. Put $T(u)=-K\log\cos u$ with $K>0$. The complete loop costs $L=2[T(a)+T(b)]$ in log time. Each loop satisfies $\Phi<L/(4K)$, and the limiting coefficient is sharp. Indeed with $x=\tan(a/2),y=\tan(b/2)$ one has $2\arctan(xy)<2xy\leq x^2+y^2$, and $T(a)/K=\log[(1+x^2)/(1-x^2)]\geq2x^2$, with the same inequality for $b$. The principal angle of a product of loop rotations is at most the sum of their angles, by the triangle inequality for rotation distance.
 
 In the continuous control model allow each loop to start again at the common basepoint with its tangent plane and orientation freely chosen. At fixed total log time $t$, the attainable limiting frame rotations for shrinking right triangles are exactly those with principal angle at most $\min(\pi,t/(4K))$. For attainability choose $n$ equal-sided triangles with $4nT(a)=t$. Then $n\Phi\to t/(4K)$ since $\Phi\sim a^2/2$. In a common plane each loop orientation supplies either sign, so the total angles form a mesh of spacing $2\Phi$ on $[-n\Phi,n\Phi]$. Choosing the plane sets the desired rotation axis. Under a fixed physical time and the same constant arc speed, the total traversed length is bounded. If all legs shrink, $\sum\Phi\to0$, since each $\Phi$ is bounded by a constant times the largest leg length times its loop perimeter. This leaves only the identity frame rotation in that limit.
+
+`ARGUED` Repetition tests extend to frame transports about different axes. For two proper rotations $A,B$ let $D(A,B)=\|A-B\|_{\rm F}/8$, the root-mean-square difference of their labeled returns. Repeating each route with its own transport gives $A^k$ or $B^k$. Two and three repetitions satisfy the sharp bound
+
+$$
+D(A,B)\leq\varphi\max\{D(A^2,B^2),D(A^3,B^3)\},
+\qquad \varphi=(1+\sqrt5)/2.
+$$
+
+For the proof put $u_0=\varphi^{-2}$ and $\lambda=2(1-u_0)/(3-2u_0)$. For any two unit complex eigenvalues with phase difference $2x$, set $u=4\cos^2 x$. The exact identity
+
+$$
+\lambda u+(1-\lambda)(u-1)^2=u_0+(1-\lambda)(u-u_0)^2
+$$
+
+bounds the weighted sum of $\sin^2(2x)$ and $\sin^2(3x)$ below by $u_0\sin^2 x$, after multiplication by $\sin^2 x$. Diagonalize the two rotations separately with orthonormal complex eigenbases $(v_i),(w_j)$ and eigenvalues $\alpha_i,\beta_j$. The squared Frobenius distance at repetition $k$ is $\sum_{ij}|\langle v_i,w_j\rangle|^2|\alpha_i^k-\beta_j^k|^2$. Applying the weighted scalar bound under this sum gives the result even for noncommuting rotations. Taking $A=I$ and $B$ a rotation through $4\pi/5$ realizes equality.
+
+More generally, with any consecutive positive counts $m,m+1$, bi-invariance of $D$ and $A=A^{m+1}A^{-m}$ give $D(A,B)\leq D(A^{m+1},B^{m+1})+D(A^m,B^m)$. Both estimates assume the same frame calibration on the two routes and reproducible composition of their transport maps.
+
+How much does the frame calibration contribute to the repetition test? Suppose each traversal reports only the trace of a proper rotation. At repetition $k$ this determines $\cos(k\theta)$ for the principal angle $0\leq\theta\leq\pi$. For coprime counts $m,n$, the pair of scalar traces leaves exactly $(m-1)(n-1)/2$ unordered pairs of distinct principal angles with identical readings. Each ambiguous pair is
+
+$$
+\left\{\pi\left|\frac{j}{m}-\frac{\ell}{n}\right|,\
+\pi\left(\frac{j}{m}+\frac{\ell}{n}\right)\right\},
+\qquad
+1\leq j<m,\quad 1\leq\ell<n,\quad \frac jm+\frac\ell n<1 .
+$$
+
+Indeed two matching cosines imply that at each frequency the phases are equal or conjugate. If the same choice works at both frequencies, coprimality fixes the principal angle. For distinct angles the choices must be opposite. Their half-sum and half-difference are then positive integer multiples of $\pi/m$ and $\pi/n$ in one order or the other. This gives the displayed pairs. The fractions cannot be equal or sum to one by coprimality. Their denominators identify the order uniquely, and the involution $(j,\ell)\mapsto(m-j,n-\ell)$ leaves half the choices with sum below one.
+
+One further trace at $m+n$ distinguishes every listed pair. Indeed $\cos((m+n)\theta)=\cos(m\theta)\cos(n\theta)-\sin(m\theta)\sin(n\theta)$. The product of the two sines changes sign between the candidates and is nonzero there. For two and three traversals the only ambiguity is $\theta=\pi/6$ or $5\pi/6$. The fifth traversal separates them. These scalar data determine a principal angle. Reconstructing a spatial rotation axis needs directional observations.
 
 The rational native square reaches the angular rate $1/(4K)$ along a specified axis. Start at the normalized integer vertex $q=B/M$. Use the column swap $C$, then the diagonal word $RC$, then the row swap $R$. These words visit $q,Cq,Rq,q$ and are read at their endpoints along short arcs. The right corner is at $q$. Both adjacent legs have $\cos a=1-1/M$, so one cycle has angular magnitude and clock time
 
@@ -208,7 +369,7 @@ In the body frame at $q=q(\theta,\theta)$ from the square construction, the row 
 
 At target log time $t>0$ run $m=\lfloor t/\tau_M\rfloor$ cycles. The actual time tends to $t$ and coherent orientation gives a signed angle tending to $t/(4K)$. If orientations are instead sampled independently and uniformly at each return, let $D_m$ be the root-mean-square labeled reading difference from the initial frame. For this sampling law $\mathbb E D_m^2=[1-(\cos\Phi_M)^m]/16\to0$. Indeed the characteristic function of the sum of the signed angles is $(\cos\Phi_M)^m$ at unit argument, and $m\Phi_M^2\to0$. The two orientation procedures have exactly the same word clock at every finite height and cycle count.
 
-### What survives when the addresses are erased? {#ou-unlabeled-native-return-histogram}
+## What survives when the addresses are erased? {#ou-unlabeled-native-return-histogram}
 
 `ARGUED` Suppose the observer retains only the multiset of all $64$ exact return readings taken once per address. For the four tetrahedral triples $v_i$ form $M_{ij}=v_i^\mathsf{T}O_qv_j$. From the centered values $8b-5$ one obtains the unordered magnitudes of these $16$ entries with a known fourfold repetition. Away from a finite union of exceptional linear sections of the rotation group, the multiset determines the rotation up to independent proper cube rotations on its left and right, and transposition.
 
@@ -236,7 +397,7 @@ There is also a finite inverse at exceptional orientations. Place the sixteen ma
 
 At a generic orientation the recovery also has an explicit tolerance. Let $g>0$ be the minimum of the sixteen magnitudes, their pairwise separations and the absolute values of all nonzero signed sums of four distinct entries of the magnitude list. Suppose the recovered magnitudes each have error at most $\varepsilon<g/8$. Their order is preserved. Every true signed quartet has measured sum of magnitude at most $4\varepsilon$, while every incorrect signed combination has magnitude at least $g-4\varepsilon>4\varepsilon$. Hence the same rows, columns and relative signs are recovered. Up to the allowed symmetries, the linear estimate $V\widehat M V^\mathsf{T}/16$ differs from the true matrix by at most $\varepsilon$ in Frobenius norm: $\|\widehat M-M\|_{\rm F}\leq4\varepsilon$ and the operator norm of $V$ is $2$. The combinatorial margin $g$ is required for this generic error guarantee.
 
-### Reading the erased addresses through the paired zeros {#ou-unlabeled-native-spectral-probe}
+## Reading the erased addresses through the paired zeros {#ou-unlabeled-native-spectral-probe}
 
 `MODEL` Assume classical RH and take a signed ordinate $\Gamma$ from the [centered full Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp), independently of the uniformly drawn gate. Use the centered return $Z=8b-5$ as phase gain and record $G_q(t)=\mathbb E\cos(t\Gamma Z)$. This specifies a coupling of the gate readout to the arithmetic reference. From the paired-ordinate cusp with coefficient $A_{\rm P}/2$, averaging the finitely many gate gains gives
 
@@ -402,3 +563,21 @@ $$
 \sqrt{2\left(1-\sqrt{\max(0,1-\tfrac32\varepsilon^2)}\right)}.
 $$
 The bound follows by combining the sum of the six squared entry differences with $4(1-d^2)$. To attain it, let $n=(j+k)/\sqrt2$, and choose a common rotation $U$ taking $i$ to $(i+j+k)/\sqrt3$. Take the two candidate rotations $U\operatorname{Rot}_n(\alpha)$ and $U\operatorname{Rot}_n(-\alpha)$, with $0\le\alpha\le\pi/2$. In the $j,k$ columns their difference is $2\sin\alpha$ times the images of $n\times j,n\times k$ under $U$. Every recorded entry differs in magnitude by $\sqrt{2/3}\sin\alpha$, and the spinor distance is $\sqrt{2(1-\cos\alpha)}$. The distance saturates at $\sqrt2$ for $\varepsilon\ge\sqrt{2/3}$. For small $\varepsilon$ the slope is $\sqrt{3/2}$. When each reading can err separately by at most $\eta$, a common record for two candidates exists exactly when their six clean readings differ by at most $2\eta$ in every coordinate.
+
+## Three Calibrated Frames for Squared Readings {#ou-three-common-calibrations}
+
+`ARGUED` A fixed common frame $F$ measures the nine labelled entrywise squares of $F^{\mathsf T}RF$, using the same basis for input and output. Three fixed frames can recover every proper rotation $R$, hence every unit spinor up to sign. The uniform two-point inverse has sharp exponent $1/3$ in maximum squared-entry error.
+
+For two frames, choose an axis $n$ perpendicular to one basis vector from each and take the two rotations about $n$ through angles $\pm\theta$, with $0<\theta<\pi$. In frame $F$, write $u=F^{\mathsf T}n$. Rodrigues' formula gives zero difference on the diagonal and an absolute squared-entry difference of the following magnitude at every off-diagonal entry.
+$$
+4(1-\cos\theta)|\sin\theta|\,|u_1u_2u_3|.
+$$
+Both chosen frames give zero. In every common frame $|u_1u_2u_3|\leq1/(3\sqrt3)$, so the difference is at most of order $\theta^3$ as $\theta\to0$. The distance of the two spinor lifts modulo sign is $2\sin(\theta/2)$ for small positive $\theta$. Even observing more common frames leaves this cubic obstruction to a greater inverse exponent.
+
+For sufficiency use the rotations induced by the normalized quaternion numerators $(1,0,0,0)$, $(1,2,3,4)$ and $(1,2,4,6)$. For every pair of distinct frames the absolute dot products of their axes lie strictly between zero and one. Also, each choice of one axis per frame spans the imaginary quaternions. To check these conditions with integers, use the columns of the identity and the matrices with rows $(-10,2,11),(10,-5,10),(5,14,2)$ and $(-47,4,32),(28,-23,44),(16,52,17)$, with denominators $1,15,57$. Take the minimum and maximum absolute column dot products for each pair. The intervals are $[4,28]/30$, $[4,52]/57$ and $[20,1702]/1710$, in pair order $01,02,12$. In the 27 column triples the minimum absolute determinant is $40/1710$. This follows by taking each cross product of the last two unnormalized columns, taking the smallest absolute coordinate of each product, and dividing the smallest such value by $15\cdot57$.
+
+Let $p,q$ lift two preparations with equal tables. The [one-frame bilateral sign classification](ch03-s04-poisson-preparations-and-clock-readouts.md) gives a match $U(b_j)=a_j$ at each frame $j$, where $U(z)=p zq^{-1}$. The signed unit quaternions $a_j,b_j$ are real or a frame axis. Indeed, determinant-preserving diagonal sign changes lift to scalar units or the half-turn quaternions on the frame axes. The map $U$ is orthogonal. For each pair of different frames the absolute inner product of selected vectors is $1$, $0$ or strictly between, according as the pair has zero, one or two imaginary vectors. Equality of the three pairwise counts fixes the individual types on both sides. A real match forces $U(1)=\pm1$. If all three matches are imaginary, their vectors on both sides span the imaginary quaternions, so their orthogonal complement again gives $U(1)=\pm1$. Thus $p=\pm q$.
+
+For table error $h$ over all three frames, the one-frame inverse gives signed choices with $\|U(b_j)-a_j\|\leq\epsilon=8h^{1/3}$. Here the distance between two unit spinors modulo sign is at most half their rotation matrices' Frobenius distance. Pairwise absolute inner products change by at most $2\epsilon$. As long as $2\epsilon<4/855$, the intervals above separate the three types and force the same types on both sides. A real match gives distance at most $\epsilon$. In the all-imaginary case the dot product of $U(1)$ with each $a_j$ is at most $\epsilon$ in absolute value. The inverse of the matrix with rows $a_j$ has Frobenius norm at most $\sqrt3/(4/171)$ by the cofactor formula. Hence $\|\operatorname{Im} U(1)\|\leq3\epsilon/(4/171)$. The distance of $p$ from $\{q,-q\}$ is at most $\sqrt2$ times this norm. The spinor diameter modulo sign covers larger $h$. The bound therefore holds uniformly, including zero entries and half-turns.
+
+The [double-return gate experiment](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-right-route-variance) reads these tables by preparing $f_j^{-1}qf_j$ for each known frame lift $f_j$. When the two recorded cyclic shifts are zero, every retained word gives the corresponding squared entry as four times the square of the memory share's difference from $1/2$. If the measured and exact shares lie in $[0,1]$ and differ by at most $\eta$, the squared-entry error is at most $4\eta$. The ideal retention probability is at least $1/16$ at depth $d\geq2$. Under classical RH, the absolute difference between this ideal probability and the actual retained mass for zeros through height $T$ is $O((2^d+1)/\log T)$. The record identity is exact conditional on retention. This experiment assumes a fixed preparation at each known calibration and recorded gate shifts. An interpretation for general minimal circular arcs also requires a calibrated transport and clock.
