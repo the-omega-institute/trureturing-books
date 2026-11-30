@@ -440,6 +440,22 @@ $$
 
 这个界用已扣除接触的读数，覆盖整个两相位环面。两档同时为零恰当两相位同时复位，而在原弧高的一参数族中，两项相位斜率之比无理，只有标定弧高能同时复位。若只在任一个有限 $x\ge0$ 读取复交换，标定零点的实雅可比行列式为正，局部绕数为 $+1$。若它是唯一零点，挖去包围它的小圆盘后，$T/|T|$ 在剩余环面上处处有定义。由 Stokes 定理，这个曲面的边界绕数为零，却又由标定点的局部绕数得到 $-1$。因此单档必有另一个零响应背景。这些手工推导与区间证书用于指定的辅助源。物理重子流及其接触仍须从主配分函数导出。[原弧联络](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261266019) · [双频分离与单档盲点](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261365942)
 
+## 静态交换的有限角度读数 {#sec-ou-appa-finite-angular-exchange}
+
+`ARGUED` 固定动量，沿用[第九章](ch09-proton-stability-and-baryon-triality.md#sec-ou-ch09-nonliftable-b3-and-character-fork)的单通道角控制。令 $d=p+1$、$m=2d$。在角坐标 $\kappa\in[0,1]$ 上，强度为 $I(\kappa)=|C(\kappa)+R E_d(\kappa)|^2$，其中未知复接触项 $C$ 可取任意次数至多为 $p$ 的多项式。整数自旋特征标 $E_d$ 的首项系数为 $4^d$，因此哈尔矩 $J=|R|^2$ 等于 $4^{-m}[\kappa^m]I$。在零动量处，此量是所给模型中的静态交换强度。 [角向哈尔矩](https://github.com/the-omega-institute/trureturing-books/pull/4524)
+
+取 $m+1$ 档 $\kappa_j=(1+\cos(j\pi/m))/2$，其中 $0\le j\le m$。两端置权重 $a_0=a_m=1/2$，内部各档置 $a_j=1$。由报告 $Y_j$ 计算
+
+$$
+\widehat J=\frac1{2m}\sum_{j=0}^m a_j(-1)^jY_j.
+$$
+
+有限单位根求和使交错和消去所有 $k<m$ 的平移切比雪夫多项式 $T_k(2\kappa-1)$。对首项系数为 $4^m/2$ 的 $T_m(2\kappa-1)$，该估计取值 $1/2$。于是精确读数给出 $J$。若逐档绝对误差均至多为 $\epsilon$，估计权重的绝对值之和给出 $\epsilon/2$ 的误差上界。
+
+即使允许任意多次自适应角度读取，该误差仍是锐界。实轴上非负且次数至多 $2d$ 的实多项式，可将非实根按共轭配对并将实根重数折半，分解为次数至多 $d$ 的复多项式的模平方，因而属于该强度模型。取充分大的 $M$，使两种强度 $M(1+\kappa^2)^d\pm\epsilon T_m(2\kappa-1)$ 在实轴上均非负。两者在每个角度都可共同报告基准强度，而交换强度相差 $\epsilon$。
+
+给定间隔 $\delta>0$，能确定判别 $J=0$ 与 $J\ge\delta$ 当且仅当 $\epsilon<\delta$。在此范围内，确定性程序最坏情形最少需要 $2p+3$ 档，把上述估计与 $\delta/2$ 比较即可达到此界。对于误差下界，取基准 $I_0=M(1+\kappa^2)^{d-1}$，其中 $M\ge4^m\delta$，再加上 $2\delta T_m(2\kappa-1)$。扰动在 $[0,1]$ 上的绝对值至多为 $2\delta$，在区间外因 $m$ 为偶数而非负。两个强度的 $J$ 分别为 $0$ 与 $\delta$，在 $\epsilon=\delta$ 时可共报中点。对于档数下界，以 $I_0$ 回答至多 $m$ 道自适应读数，再加入 $4^m\delta P$，其中 $P$ 是首一 $m$ 次多项式，在已查询的角度取零，所有根均在 $[0,1]$ 内。偶次保证 $P$ 在区间外非负，而区间内 $|P|\le1$。所得新强度在实轴上非负，$J=\delta$，并与基准在已查询的各档精确同读。 [完整推导与精确复算摘要](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7286310850)
+
 ## 十九站四次作用的静态源标定 {#sec-ou-appa-quartic-static-exchange}
 
 在第 $11431$ 个正零点处取电荷为五的十九站磁拉普拉斯 $H$。用复标量场 $\phi_n\in\mathbb C^{19}$，取固定时间步长 $h=1/4$ 和周期 $\phi_N=\phi_0$。给每站加入相同强度的四次势，作用为
