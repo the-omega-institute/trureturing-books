@@ -372,6 +372,17 @@ $$
 
 The coefficient is zero for the original common-frame cancellation. Thus the three coefficients distinguish the specified protocols within this full-spectrum RH model. Independent frame conjugations generally change the product of the applied rotations, whereas independent sector sampling changes the averaging rule for the observations.
 
+`MODEL` Replace the uniform spatial conjugations by uniform native tetrahedral frame changes, implemented as words of bilateral Hurwitz gates. Start with an axis along $i$ and conjugate the forward and inverse rotations independently. Each oriented axis is uniform on the six signed coordinate axes. For a common sampled spin sector the resulting average is
+
+$$
+B_{\rm T}(\theta)=\tfrac16+\tfrac16K(2\theta)+\tfrac23K(\psi),\qquad
+\psi=2\arccos(\cos^2(\theta/2)).
+$$
+
+Here $K(2\theta)$ denotes the value on the rotation through that angle, using its periodic extension. Of the axis pairs, probability $1/6$ gives the same direction and exact cancellation, $1/6$ gives opposite directions, and $2/3$ gives orthogonal directions. In the last case the quaternion product has scalar part $\cos^2(\theta/2)$. Since $\psi\sim\sqrt2|\theta|$, the cusp coefficient of $1-B_{\rm T}$ is $A_{\rm P}\kappa(1+2\sqrt2)/12$. This differs from the coefficient $A_{\rm P}\kappa/3$ for uniform spatial conjugations, even though both axis distributions have second moment $I/3$.
+
+There is an exact finite-angle test as well. At $\theta=\pi$ the three unoriented coordinate half-turns are equiprobable. Within a fixed spin $\ell$, put $v=(-1)^\ell/(2\ell+1)=u_\ell(\pi)$. The native mean is $1/3+2v/3$ and the uniform spatial mean is $v^2$. Their difference is $(1-v)(1+3v)/3$. It vanishes at $\ell=0,1$ and is positive at every $\ell\geq2$. In particular the spin-two readings are $7/15$ and $1/25$. For the full rounded zero law positive mass occurs at spins at least two, so this half-turn test separates the two randomized-frame procedures.
+
 ## Transported frames at fixed log time and fixed speed {#ou-native-right-loop-frame-budget}
 
 `MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.
