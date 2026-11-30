@@ -251,6 +251,10 @@ $$
 
    连续高度模型可只用光学读出恢复高度。将三坐标的绝对值降序排列，得到映射 $S$。重排不等式给出 $\|S(a)-S(b)\|\le\|a-b\|$，而扇区 $[0,\pi/4]$ 内所有门的无噪声读出都变成 $(\cos\phi,\sin\phi,0)$。若 $\phi(t)=2\arctan(1/(2t))+\alpha$ 对整条高度带 $[T,2T]$ 都在该扇区，已知的共同角平移 $\alpha$ 保持清洁读出之间的凯莱弦长。将光学噪声限为欧氏范数至多 $\eta$ 的加性误差，排序后取可行高度两端的中点，就达到同一凯莱反演公式给出的最坏误差。匹配的下界使用同一门的两个高度及其光学中点，两种假设的寄存器字完全相同。因而这个误差公式也适用于门名已经发生歧义的噪声范围。 [谱高反演公式](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-1) · [排序译码的锐界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7268286236)
 
+   若制备不记录旋子相位，一个固定实验室坐标能否区分不同高度？取临界线制备 $q_h=(s+hi+sj+hk)/\sqrt{2(s^2+h^2)}$，其中 $s=\lambda/2$，并允许未知共同右相位 $e^{i\alpha}$。经过一道六爻门后，读取 $H_i$ 在实验室 $i$ 轴上的坐标。当 $\alpha=0$ 时，读数只能为 $0,\pm W_k,\pm W_j$，其中 $W_k=(h^2-s^2)/(h^2+s^2)$、$W_j=2sh/(h^2+s^2)$。两个有效轴都是带符号的 $j$ 或 $k$。有效输入轴为带符号的 $j$ 时，高度信号乘以 $\cos(2\alpha)$，有效输入轴为带符号的 $k$ 时，信号与 $\sin(2\alpha)$ 成正比。每道单门都存在一个相位，使所有高度读数为零。
+
+   若只读取终点坐标，两道门已经足够。按执行顺序，$1\to1001$ 给出 $W_k$，$30030\to30$ 给出 $W_j$，两者均与相位无关。每个门序列的右旋子互逆，左旋转把原 $H_i$ 向量的一项坐标送到实验室 $i$ 轴。考虑 $[31,62]$ 的十零点字典，要求高度差至少为 $48/5$，最佳固定坐标为 $W_k$，制备尺度约为 $\lambda=103.30204$。其最小间距为 $0.199161841928\ldots$。若允许选取任意投影轴，最佳间距可严格增大至约 $0.199161842088$。 [固定坐标的比较与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287114759) · [两门消相位](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287187477)
+
    若已知相位带在内部高度 $t_0$ 跨过排序边界，排序会把两侧折叠起来。取边界 $0$ 且相位带在 $[-\pi/4,\pi/4]$ 内，或取边界 $\pi/4$ 且相位带在 $[0,\pi/2]$ 内。沿用连续高度模型及四种最短素数查询方案之一。记 $\theta(t)=2\arctan(1/(2t))$、$\theta_0=\theta(t_0)$，两侧偏离上限为 $A=\theta(T)-\theta_0$、$B=\theta_0-\theta(2T)$，相应高度为 $L(u)=\theta^{-1}(\theta_0+u)$、$R(v)=\theta^{-1}(\theta_0-v)$，其中 $0\le u\le A$、$0\le v\le B$。设 $\delta=2\arcsin(\min(1,\eta))$，最优最坏绝对高度误差为
    $$
    \frac12\max\bigl\{R(\min(B,A+\delta))-L(\min(A,B+\delta)),\
