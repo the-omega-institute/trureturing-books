@@ -271,6 +271,34 @@ Dirichlet approximation gives infinitely many positive integers $k$ with $|1-z^k
 
 For the unit regularity budget $B_s\le1$, any irrational relative angle and a defect bound $\eta>0$, put $M_s(\eta)=\sup_{k\ge1}\min\{k^{-s},\eta/|1-z^k|\}$. The worst distance lies between $M_s(\eta)$ and $\sqrt2 M_s(\eta)$. A real readout supported on one pair of weights gives the lower bound. For the upper bound, multiply $M_s(\eta)^2(|k|^{2s}+|1-z^k|^2/\eta^2)\ge1$ by $\|F_k\|_2^2$ and sum, using both budgets. A lower bound $|1-z^k|\ge c k^{-\nu}$ with $c,\nu>0$ immediately yields upper exponent $s/(s+\nu)$.
 
+### Computing the One-Choice Modulus from Convergents {#ou-s3-one-choice-convergents}
+
+`ARGUED` Take the irrational principal angle $\alpha$ of the relative rotation, and put $x=\alpha/(2\pi)\in(0,1/2)$ and $z=e^{2\pi i x}$. For regularity exponent $s>0$, write $M_s(\eta)=\sup_{k\ge1}\min\{k^{-s},\eta/|1-z^k|\}$. Start the convergents at $p_0/q_0=0/1$, where $p_0$ is the nearest integer to $q_0x$ and $q_1\ge2$. Best approximation of the second kind gives $\|kx\|_{\mathbb R/\mathbb Z}\ge\|q_jx\|_{\mathbb R/\mathbb Z}$ whenever $q_j\le k<q_{j+1}$. The chord length $2\sin(\pi\|kx\|_{\mathbb R/\mathbb Z})$ increases with that distance, and $k^{-s}\le q_j^{-s}$. Hence
+
+$$
+M_s(\eta)=\sup_{j\ge0}\min\{q_j^{-s},\,\eta/|1-z^{q_j}|\}
+ \asymp \sup_{j\ge0}\min\{q_j^{-s},\,\eta q_{j+1}\}.
+$$
+
+The comparison constants are independent of the rotation. Indeed, $\|q_jx\|_{\mathbb R/\mathbb Z}$ lies between $1/(q_j+q_{j+1})$ and $1/q_{j+1}$, and $4t\le 2\sin(\pi t)\le2\pi t$ for $0\le t\le1/2$.
+
+For $0<\gamma<1$, the power bound $M_s(\eta)=O(\eta^\gamma)$ as $\eta\downarrow0$ holds exactly when $q_{j+1}=O(q_j^{s(1-\gamma)/\gamma})$. For necessity, test the term at the $j$th denominator with $\eta=q_j^{-s}|1-z^{q_j}|$. For sufficiency, use $\min(A,B)\le A^{1-\gamma}B^\gamma$ in the displayed comparison. At the endpoint $\gamma=s/(s+1)$, the condition becomes $q_{j+1}=O(q_j)$. By the recurrence $q_{j+1}=a_{j+1}q_j+q_{j-1}$, this holds exactly when the partial quotients $a_{j+1}$ are bounded.
+
+### Readouts with Both Left and Right One-Choice Equivalence {#ou-s3-bilateral-one-choice-quotient}
+
+`ARGUED` For the equal-clock rotations $g,h$, require both $F(Xg)=F(Xh)$ and $F(gX)=F(hX)$ at every common frame $X$. These give right invariance under $d=g^{-1}h$ and left invariance under $gdg^{-1}$. Let $u$ be a unit axis vector of $d$, put $v=gu$, and write $H_u,H_v$ for the circles of rotations fixing the respective axes. The irrational relative angle then makes a continuous readout constant on each double coset $H_v X H_u$.
+
+The double cosets are precisely the level sets of $z(X)=v^{\mathsf T}Xu$. The right circle fixes $Xu$, and the left circle moves it along a latitude relative to $v$. If $z(X)=z(X')$, choose $\ell\in H_v$ to send $Xu$ to $X'u$. Then $r=(\ell X)^{-1}X'$ lies in $H_u$. This includes the poles, where the latitude is a point. Thus continuous readouts with both one-choice equivalences factor exactly through $z$ on $[-1,1]$. Under a Haar frame, $z$ is uniform on this interval. Identifying the two scalar signs gives the coordinate $z^2$, with cumulative distribution function $\sqrt y$ on $[0,1]$.
+
+Let $L=\Pi_v^L$ and $R=\Pi_u^R$ be the left and right circle-average projections. They commute, and $LR$ is the orthogonal projection onto the bilateral invariant subspace. Splitting $(I-LR)F$ into the orthogonal terms $(I-L)F$ and $L(I-R)F$ gives
+
+$$
+\|(I-LR)F\|_2^2\le
+\|(I-L)F\|_2^2+\|(I-R)F\|_2^2.
+$$
+
+The relative angles agree, so each term on the right can use its own circle-regularity budget and the same small-divisor modulus.
+
 ## Distinguishing Equal-Clock Loop Words by Tangent Transport {#ou-s3-native-holonomy-free-words}
 
 `ARGUED` The two equal-clock loops have Levi-Civita tangent transports with unit quaternion lifts $g=(43,-13,-19,11)/50$ and $h=(43,-25,-1,5)/50$. Both have log time $L=2K\log(50/11)$. They share a final leg that meets either initial leg at a right angle. Any concatenation of $n$ loops therefore keeps right joins and has total log time $nL$.
