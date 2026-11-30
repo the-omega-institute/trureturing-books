@@ -28,7 +28,19 @@ $$
 
 右边的两个极点项实部在 $t\ge0$ 单调递减。$\psi$ 项的实部单调递增。由 $\Re\psi(u+iv)-\psi(u)=\sum_{m\ge0}v^2/((m+u)((m+u)^2+v^2))$，在 $1/2\le u\le1$、$0\le v\le T/2$ 时，把和式在 $\lceil T\rceil$ 处分开，可把变差界在 $5+\log(2T)$ 内，且 $|\psi(u)|<3$。分部积分把这些项和常数项的积分界在 $30(\log(3x)+\log(2T))/\lambda$ 内。
 
-展开 $\Re(\zeta'/\zeta)$ 后，每个整数 $n\ge2$ 有两项 $J_T(\lambda\pm\log n)$，系数为 $-\Lambda(n)(x/n)^\sigma/(2\pi)$。加号项及 $n\notin[x/2,2x]$ 的减号项，用 $|J_T(v)|\le2/|v|$ 和 $\sum_{n\ge2}\log n/n^\sigma\le(\sigma-1)^{-2}+(\log2)/(\sigma-1)$ 控制。后一界可逐个区间 $[n-1,n]$ 积分 $\log(t+1)t^{-\sigma}$ 得到。区间 $[x/2,2x]$ 内保留最近的 $q$。其余素数幂按距离排序，第 $j$ 个距 $x$ 至少 $j/2$，且 $|\log(x/n)|\ge|x-n|/(2x)$、$(x/n)^\sigma\le4$。这些项合计至多 $32x\log(2x)(1+\log(2x+1))$。最后，$|(x/q)^\sigma-1|\le8|\log(x/q)|$，把保留项的系数替换为 $-\Lambda(q)/(2\pi)$ 的代价至多 $16\log(2x)$。用 $x^\sigma\le ex$ 合并上面的不等式即得所述界。[恒等式与均匀陆道公式](https://arxiv.org/abs/0805.2745)
+展开 $\Re(\zeta'/\zeta)$ 后，每个整数 $n\ge2$ 有两项 $J_T(\lambda\pm\log n)$，系数为 $-\Lambda(n)(x/n)^\sigma/(2\pi)$。加号项及 $n\notin[x/2,2x]$ 的减号项，用 $|J_T(v)|\le2/|v|$ 和 $\sum_{n\ge2}\log n/n^\sigma\le(\sigma-1)^{-2}+(\log2)/(\sigma-1)$ 控制。后一界可逐个区间 $[n-1,n]$ 积分 $\log(t+1)t^{-\sigma}$ 得到。区间 $[x/2,2x]$ 内保留最近的 $q$。其余素数幂按距离排序，第 $j$ 个距 $x$ 至少 $j/2$，且 $|\log(x/n)|\ge|x-n|/(2x)$、$(x/n)^\sigma\le4$。这些项合计至多 $32x\log(2x)(1+\log(2x+1))$。最后，$|(x/q)^\sigma-1|\le8|\log(x/q)|$，把保留项的系数替换为 $-\Lambda(q)/(2\pi)$ 的代价至多 $16\log(2x)$。乘回尺度因子时用 $x^\sigma\le ex$，即得尖截断估计。[恒等式与均匀陆道公式](https://arxiv.org/abs/0805.2745)
+
+**整数时钟上的共用删点算例（手工推导，`ARGUED`）。** 假定经典 RH，取整数 $N$，设 $t=(N(\log N)^{3/5})^{-1}$、$s=\log N/(\pi MN)$，其中 $M=2+\gamma_{\mathrm{EM}}-\log(4\pi)$。正零点纵坐标 $\gamma$ 的 Li 概率为 $2m_\gamma/[M(\gamma^2+1/4)]$，$m_\gamma$ 是解析重数。两种读数共用一组删去的纵坐标，删去总概率至多 $st^{3/2}$，保留概率重新归一化。费耶尔读数 $X_N$ 取 $|N^{-1}\sum_{j=0}^{N-1}c_\gamma^{2j}|^2$ 的保留均值除以 $s$，其中 $c_\gamma=(\rho-1)/\rho$、$\rho=1/2+i\gamma$。
+
+令 $y>2$ 满足 $ye^{-y/2}=2/N$。在 $u=y\pm1/(2N)$ 对归一化的完整曼戈尔特读数 $e^{-u/2}U(e^u)$ 等权取平均。每个保留纵坐标的两项谱余弦允许加同一自由相位，积分余项照原式保留。以 $M$ 减去这个平均的相位最大值，再乘 $4\pi e^{y/2}/y^2$，得第二个读数 $Y_N$。[积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)
+
+尖截断公式把窄带计数的傅里叶误差联系到 $k/N$ 接近 $\log q$ 的次数。按约分后的分母和素数幂分组，再对每组按冯·曼戈尔特权重求和。在一个自然密度为一的整数集合上，把 Li 质量除以 $st^{3/2}$ 后，局部坐标 $v=N/(\gamma\sqrt{t})$ 与 $w=\operatorname{dist}(\gamma/N,(2\mathbb Z+1)\pi)/t$ 的极限密度为 $3/(2\pi)$。权重取 $3$ 和 $2$ 时，删点代价除以 $t$ 的局部极限是 $v^2+w$，其低于 $z$ 的区域质量为
+
+$$
+\frac{3}{2\pi}\int_0^{\sqrt z}(z-v^2)\,dv=\frac{z^{3/2}}{\pi}.
+$$
+
+从最低代价起填满单位质量，截止值为 $\pi^{2/3}$，平均代价为 $3\pi^{2/3}/5$。单独优化任一读数时，可在该项代价任意小的区域内填满单位质量。于是用同一组纵坐标优化 $3X_N+2Y_N$，相比两项各用一组纵坐标取得的加权最优值，多出的代价渐近于 $(3\pi^{2/3}/5)t^{5/2}$。[推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264889291)
 
 ## C.2 带限夹逼和求和常数 {#带限夹逼和求和常数}
 

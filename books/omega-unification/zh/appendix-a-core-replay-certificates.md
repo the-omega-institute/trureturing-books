@@ -57,7 +57,11 @@ $$
 
 由 $|e^{ix}-1|\le |x|$，固定滞后 $d=j-k$ 的条目与 $1$ 之差至多为 $|d|N(T)/(TW(T))$。黎曼—冯·曼戈尔特计数给出 $N(T)=O(T\log T)$，分部求和给出 $W(T)\sim(\log T)^2/(4\pi)$。两个小特征值乘以 $\log T$ 后，趋于 $c_0+c_1+c_2=0$ 上二次型 $2\int_0^1|\sum_{j=0}^2\overline{c_j}e^{ijx}|^2\,dx/x$ 的特征值。在正交归一基 $(1,0,-1)/\sqrt2$、$(1,-2,1)/\sqrt6$ 中，约去共同相位后，两项分别正比于 $\sin x$ 与 $1-\cos x$，混合项非零且为纯虚数。两个极限的有理包围分别为 $(0.009519,0.009520)$ 与 $(1.759820,1.759821)$。较小者给出 Gram 矩阵到奇异矩阵的算子范数距离的首项。 [三时刻推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262321956)
 
-把读数排成三对，就可以用组内差分作为共同参照。记 $L=\log T$、$s=\log L$，把上面的调和权乘以 $1-(\gamma/T)^2$ 后重新归一化。每次试验独立抽取一个纵坐标 $\Gamma$，用 $x=\Gamma/T$ 生成六个相位 $Y_{g,j}=e^{-i(q_g+j)x}$，其中 $q=(0,a,L^2)$、$j=0,1$。令 $b=2\int_0^1(1-x^2)\sin x\,dx/x$、$c^2=2(8(1-\cos 1)-2)/b^2$ 且 $c>0$，取满足 $a=c\sqrt L=(2n+1)\pi$ 的截断高度。
+若只保留凯莱相位 Gram 矩阵的两个 $2\times2$ 主子式，可用同尺度的预解式补充高度信息。取 $A=1/2$，两组人工纵坐标为 $(50,50.5)$ 与 $(50,51)$，各组内等权。记 $z=(\gamma+iA)/(\gamma-iA)$。四项读数是 $D_k=1-|\mathbb E z^k|^2$（$k=1,2$）与 $F(j)=\mathbb E[\gamma^2/(\gamma^2+j^2 A^2)]$（$j=1,2$）。最大绝对差 $\eta$ 出现在 $F(2)$，介于 $3.8\times10^{-6}$ 与 $4\times10^{-6}$ 之间。[第 12.1 节的共享算术钟](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+
+在固定正交标架内，以凯莱相位为横向方位，取共同倾角 $\sin\vartheta=3/5$，则沿相位实轴的平均投影能量为 $M=(9/25)\mathbb E[(\operatorname{Re}z)^2]$。两组的能量差介于 $1.3\times10^{-6}$ 与 $1.4\times10^{-6}$ 之间。取四项读数逐项的中点作报告，两组均与每项 $2\times10^{-6}$ 的误差相容。在此误差预算内，若两种相容制备各至多有两个纵坐标且均满足 $\gamma\ge2$，按上述尺度和倾角算得的能量差小于 $5.6\times10^{-5}$。[四项误差界与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264798464)
+
+回到倒高度时标，把读数排成三对，就可以用组内差分作为共同参照。记 $L=\log T$、$s=\log L$，把上面的调和权乘以 $1-(\gamma/T)^2$ 后重新归一化。每次试验独立抽取一个纵坐标 $\Gamma$，用 $x=\Gamma/T$ 生成六个相位 $Y_{g,j}=e^{-i(q_g+j)x}$，其中 $q=(0,a,L^2)$、$j=0,1$。令 $b=2\int_0^1(1-x^2)\sin x\,dx/x$、$c^2=2(8(1-\cos 1)-2)/b^2$ 且 $c>0$，取满足 $a=c\sqrt L=(2n+1)\pi$ 的截断高度。
 
 令 $d(x)=1-\cos x$，总体差额为 $\Delta=\lambda_3(\mathbb E YY^*)-\mathbb E d(x)$，其中 $\lambda_3$ 是第三小特征值。用同一批 $N$ 次试验平均 $YY^*$ 和 $d(x)$，得到差额估计 $\widehat\Delta$。第三小特征值的单位特征向量可选得趋于 $z_0=(1,-1,1,-1,1,-1)/\sqrt6$。从 $|z_0^*Y|^2$ 减去同次试验的 $d(x)$，组内平方项恰好抵消，余下
 
@@ -66,6 +70,14 @@ $$
 $$
 
 平方后，三个余弦平方中的常数项给出 $L$ 倍单次方差的极限 $\sigma_2^2\approx 0.0255640732$。取 $N\sim100L^5/s^2$，书面推导给出 $\Delta\sim C_2s/L^3$，其中 $C_2\approx 0.0266452084$，而 $\sqrt{NL}(\widehat\Delta-\Delta)$ 趋于方差为 $\sigma_2^2$ 的中心正态分布。正确读出正号的概率因此趋于 $\Phi(10C_2/\sigma_2)$，落在 $95.21\%$ 与 $95.23\%$ 之间。 [六时刻推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263635428)
+
+少量试验能以多大概率几乎看不见一个固定的四相位差分？沿用截止高度 $T$，取 $L=\log T$、$a=L^{1/4}$、$N=\lfloor 2L\rfloor$。按与 $w_\gamma(1-(\gamma/T)^2)$ 成正比的概率独立有放回抽样。每次抽样用同一个 $x_i=\gamma_i/T$ 组成六个相位 $Y_i=(e^{-iqx_i})_{q\in(0,1,a,a+1,L^2,L^2+1)}$，以 $\widehat G_T=N^{-1}\sum_iY_iY_i^*$ 保留相位的交叉乘积。对单位向量 $u=(1,-1,-1,1,0,0)^{\mathsf T}/2$，两次作差使 $Y_i^*u$ 分解为 $(1-e^{ix_i})(1-e^{iax_i})/2$，于是
+
+$$
+L^2u^*\widehat G_Tu=\frac{L^2}{N}\sum_i(1-\cos x_i)(1-\cos(ax_i)).
+$$
+
+两个余弦亏损分别在小 $x_i$ 处二次消失，乘积的四次消失使单次得分达到一的首个高度落在 $x_i\asymp L^{-3/8}$。手工推导给出，所有单次得分均不超过一的概率渐近等于 $8e^2L^{-3/2}$。给定这一条件，合计得分不超过一的概率趋于 $e^{-\gamma_{\mathrm E}}$，其中 $\gamma_{\mathrm E}$ 是欧拉常数。因此，混合对比量 $L^2u^*\widehat G_Tu$ 不超过一的概率渐近等于 $8e^{2-\gamma_{\mathrm E}}L^{-3/2}$。给定这一事件，六个探针以趋于一的条件概率保持满秩，此时归一化读数算子 $h\mapsto N^{-1/2}(Y_i^*h)_i$ 在其像上的逆的算子范数至少为 $L$。 [抽样推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264210975)
 
 ## Wilson 临界窗口的相位积分 {#sec-ou-appa-wilson-critical-window}
 
