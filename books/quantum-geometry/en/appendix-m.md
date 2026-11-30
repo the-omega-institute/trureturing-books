@@ -24,7 +24,7 @@ $$
 =O_{\epsilon,\eta}\bigl(N^{-\epsilon/3}(1+|t|)^\eta\bigr).
 $$
 
-By Eq. (2.7) of that paper, the critical-line Mellin transform of $x^{-\epsilon}f_{2\epsilon,N}$ is the finite sum times $-\zeta(s_-)/s_-$. The reflection estimate and the Lindelöf bound under RH give $\lvert\zeta(s_-)\rvert\ll_{\epsilon,\eta}(1+|t|)^{\epsilon+\eta}$. Since $\lvert s_-\rvert^{-1}\ll(1+|t|)^{-1}$, the transform differs from its pointwise limit by $O_{\epsilon,\eta}(N^{-\epsilon/3}(1+|t|)^{-1+\epsilon+2\eta})$. Choose $2\eta<1/2-\epsilon$ so the square is integrable in $t$, including at $\epsilon=1/4$. Each weighted finite sum is $O(x^{-\epsilon})$ near zero and $O(x^{-1-\epsilon})$ at infinity. These bounds give both absolute convergence and square integrability for the Mellin–Plancherel identity above. The identity transfers the $L^2$ Cauchy property back to physical space, where the pointwise limit identifies the $L^2$ limit. Consequently
+By Eq. (2.7) of that paper, the critical-line Mellin transform of $x^{-\epsilon}f_{2\epsilon,N}$ is the finite sum times $-\zeta(s_-)/s_-$. The Lindelöf bound that follows from the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), combined with the reflection estimate, gives $\lvert\zeta(s_-)\rvert\ll_{\epsilon,\eta}(1+|t|)^{\epsilon+\eta}$. Since $\lvert s_-\rvert^{-1}\ll(1+|t|)^{-1}$, the transform differs from its pointwise limit by $O_{\epsilon,\eta}(N^{-\epsilon/3}(1+|t|)^{-1+\epsilon+2\eta})$. Choose $2\eta<1/2-\epsilon$ so the square is integrable in $t$, including at $\epsilon=1/4$. Each weighted finite sum is $O(x^{-\epsilon})$ near zero and $O(x^{-1-\epsilon})$ at infinity. These bounds give both absolute convergence and square integrability for the Mellin–Plancherel identity above. The identity transfers the $L^2$ Cauchy property back to physical space, where the pointwise limit identifies the $L^2$ limit. Consequently
 
 $$
 \|x^{-\epsilon}(f_{2\epsilon,N}-f_{2\epsilon})\|_2
@@ -34,7 +34,7 @@ $$
 
 Multiplication by $x^\epsilon$ can only decrease the norm on $(0,1]$. On $(1,\infty)$ the unweighted tail is bounded by $x^{-1}\sum_{a>N}a^{-1-2\epsilon}\ll_\epsilon x^{-1}N^{-2\epsilon}$. At $\epsilon=1/4$ the norm error is $O(N^{-1/12})$. The constants here may depend on the fixed damping parameter. [Báez–Duarte, §2, Lemma 2.1 and Eq. (2.7)](https://arxiv.org/abs/math/0202141v2)
 
-**Poisson energy as the damping vanishes.** Put $s_0=1/2+it$ and write $\xi(s)=A(s)\zeta(s)$, where $A(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$. Set $\Xi(z)=\xi(1/2+iz)$. Under RH the paired Hadamard product for $\Xi$ is $\Xi(0)\prod_{\gamma>0}(1-z^2/\gamma^2)^{m_\gamma}$, with distinct positive zero ordinates $\gamma$ and analytic multiplicities $m_\gamma$. The product converges locally uniformly because $\sum_{\gamma>0}m_\gamma/\gamma^2<\infty$. The quotient
+**Poisson energy as the damping vanishes.** Put $s_0=1/2+it$ and write $\xi(s)=A(s)\zeta(s)$, where $A(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$. Set $\Xi(z)=\xi(1/2+iz)$. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) places all zeros of $\Xi$ on the real axis. Pairing opposite zeros gives the Hadamard product $\Xi(0)\prod_{\gamma>0}(1-z^2/\gamma^2)^{m_\gamma}$, with distinct positive zero ordinates $\gamma$ and analytic multiplicities $m_\gamma$. The product converges locally uniformly because $\sum_{\gamma>0}m_\gamma/\gamma^2<\infty$. The quotient
 
 $$
 B_\epsilon(z)=\frac{\Xi(z-i\epsilon)}{\Xi(z+i\epsilon)}
@@ -58,7 +58,7 @@ $$
 
 The last equality expands $\zeta(s)$ and $A(s)$ at $s=1$ and uses $\Gamma'(1/2)/\Gamma(1/2)=-\gamma_{\mathrm E}-2\log2$, with Euler's constant $\gamma_{\mathrm E}$.
 
-**The unweighted error records multiplicity.** The finite unweighted Mellin transform uses $\sum_{a\le N}\mu(a)a^{-s_0-2\epsilon}$, which converges pointwise to $1/\zeta(s_0+2\epsilon)$ under RH. Fixed-damping $L^2$ convergence identifies the unweighted error transform as $(1-\zeta(s_0)/\zeta(s_0+2\epsilon))/s_0$. Completion writes the zeta ratio as $\overline{B_\epsilon(t+i\epsilon)}A(s_0+2\epsilon)/A(s_0)$. For small $\epsilon$, the same logarithmic derivative estimate bounds the norm error of removing the $A$ ratio by $O(\epsilon)$.
+**The unweighted error records multiplicity.** The finite unweighted Mellin transform uses $\sum_{a\le N}\mu(a)a^{-s_0-2\epsilon}$, which converges pointwise to $1/\zeta(s_0+2\epsilon)$ by the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the convergence criterion for the Möbius Dirichlet series in $\Re s>1/2$. Fixed-damping $L^2$ convergence identifies the unweighted error transform as $(1-\zeta(s_0)/\zeta(s_0+2\epsilon))/s_0$. Completion writes the zeta ratio as $\overline{B_\epsilon(t+i\epsilon)}A(s_0+2\epsilon)/A(s_0)$. For small $\epsilon$, the same logarithmic derivative estimate bounds the norm error of removing the $A$ ratio by $O(\epsilon)$.
 
 Let $\mathcal Z$ be the set of distinct signed zero ordinates and put $c_m=\binom{2m}{m}/4^m$. Apply the Poisson formula to $B_\epsilon(\,\cdot+i\epsilon)$ and use the paired product for its squared modulus. This gives
 

@@ -194,6 +194,58 @@ $$
 
 正增益来自所引通道的 RH 割线估计；可重复制备、真实比较位、共同参考标架、标定和谱抽样独立性仍是实验模型前提。十二个设置指十二个期望值，不是一个有限精度无损的结果字母表。下面的有限代数对任意 $A\in\mathbb R,D>0$ 都成立。
 
+**平方比较位的一种过程实现。** `ARGUED` 复用[归一化量子比特 Choi 比较](https://github.com/the-omega-institute/trureturing-books/blob/a35f6a2d043478b65fcd5bbf32d1d3586ff771f3/books/quantum-geometry/zh/ch39-s22-ternion-field-transformer-and-rational-rotor-dynamics.md?plain=1#L191)，可将上述实射线编码到两个量子比特。对 $q=a+bi+cj+dk\ne0$ 置
+
+$$
+U(q)=\frac1{\sqrt{N(q)}}
+\begin{pmatrix}a+bi&c+di\\-c+di&a-bi\end{pmatrix},\qquad
+\lvert J(q)\rangle=(U(q)\otimes I_2)\lvert\Phi\rangle,\qquad
+\lvert\Phi\rangle=\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}.
+$$
+
+这里矩阵内的 $i$ 是复数单位。四个基矩阵满足四元数乘法关系，故 $U(xy)=U(x)U(y)$、$U(\bar q)=U(q)^\dagger$。直接展开 $\Phi$ 得 $\langle\Phi\rvert(M\otimes I_2)\lvert\Phi\rangle=\operatorname{tr}M/2$，于是
+
+$$
+\langle J(r)\mid J(q)\rangle
+=\frac{\operatorname{tr}(U(r)^\dagger U(q))}{2}
+=\frac{r\cdot q}{\sqrt{N(r)N(q)}}.
+$$
+
+因此投影到 $J(r)$ 的 Born 点击率恰为 $\kappa(q,r)$。四个 $J(1),J(i),J(j),J(k)$ 构成复正交基；编码的实系数为 $q/\sqrt{N(q)}$，其投影恰好只识别实射线。这包括没有有理单位提升的有理射线。对单位 $L,R$，由 $(A\otimes B)\Phi=(AB^{\mathsf T}\otimes I_2)\Phi$ 得
+
+$$
+J(Lq\bar R)=(U(L)\otimes\overline{U(R)})J(q).
+$$
+
+所以施加已知的原生左右控制，再用固定的 $\Phi$ 投影，便得到前述十二地址的 $\kappa(q,\bar L R)$。等价地，可在第一半上作已知参考补偿 $U(r)^\dagger$ 后测 Bell 返回。这里用的是归一化过程态的标准迹配对，而非新的通用过程层析。[过程比较的归一化约定，§II 与 §IV](https://doi.org/10.1103/PhysRevA.71.062310)
+
+`MODEL` 此实现需要共同乘法标架、Bell 制备与检测，以及每试次可调用的 $U(q)$，或可重复制备的编码端点 $J(q)$。从 Bell 输入执行已知原生门字足以制备该门字的端点；任意有理端点还需相应的已标定制备。已知的初始四元数端点 $q_0$ 可用已标定的左逆控制撤去；未知参考态本身不提供逆操作。这里无需受控调用未知酉，也不把一份未知量子态当作可复制的过程。单根 $H_i(q)=qi\bar q/N(q)$ 在 $q=1,i$ 时相同，而 $\kappa(1,i)=0$，所以它不满足这个实射线比较契约。编码也只测端点：四维双侧作用 $G(q)=iq\bar i$ 与恒等作用都把 $1$ 送到 $1$，但 $G$ 的矩阵为 $\operatorname{diag}(1,1,-1,-1)$，其与恒等作用的完整过程 Choi 保真度为 $|\operatorname{tr}G/4|^2=0$。端点比较与完整双侧过程比较须分别指定。
+
+**只需均值时，可换用 Pauli 返回。** `ARGUED` 若有同一个量子比特过程及已知参考控制，可从三个 Pauli 轴均匀选轴、从其两个本征态公平选符号，制备该态，执行相对过程，再检测是否返回。写相对单位四元数 $x=x_0+v$，其三维旋转矩阵的对称部分为 $(2x_0^2-1)I_3+2vv^{\mathsf T}$，反对称部分迹为零。由 $\|v\|^2=1-x_0^2$ 得 $\operatorname{tr}R_x=4x_0^2-1$；沿轴 $e$ 的返回率为 $(1+e^{\mathsf T}R_xe)/2$。平均六个输入便得
+
+$$
+p^{\rm P}_r(q)=\frac12+\frac{\operatorname{tr}R_x}{6}
+=\frac{1+2\kappa(q,r)}3,\qquad x=r^{-1}q\ \text{（单位化）}.
+$$
+
+已知原生设置也可作为过程的前后控制。Pauli 位不是 $\kappa$ 位，但同一谱通道的均值为 $B+G\kappa$，其中 Bell 取 $(B,G)=(A,D)$，Pauli 取 $(B,G)=(A+D/3,2D/3)$。下述反演及复合公式用于 Pauli 均值时，须统一把 $A,D$ 换成 $B,G$。这给出不使用纠缠探针的充分均值方案，不声称资源最少或实测成本更低。[平均门保真度与纠缠保真度的关系，式 (3)](https://arxiv.org/abs/quant-ph/0205035)
+
+**从制备到均值的预算。** `ARGUED` 在上述 `MODEL` 内，迹距离约定为 $T(\sigma,\tau)=\|\sigma-\tau\|_1/2$。设输入制备的迹距离误差至多 $b$，端点过程和参考控制的半 diamond 范数误差分别至多 $u,g_r$，最终检测效应的算子范数误差至多 $h_r$。状态与检测效应须有效；Pauli 方案的 $b,h_r$ 取六个输入设置的平均界。已直接制备编码端点时，可把该制备总误差计入 $b$ 并取 $u=0$。迹距离在信道下收缩、逐项替换以及检测效应界给出实际点击率误差
+
+$$
+|\widetilde p_r-p_r^{\rm ideal}|\le\delta_r:=b+u+g_r+h_r.
+$$
+
+设实际谱通道两个条件均值与规定值各相差至多 $a_r$，报告对实际均值的误差至多 $s_r$。条件律与制备／比较随机性独立的抽样契约必须保留。两条件均值的凸组合误差至多 $a_r$，点击偏差再乘以原谱增益 $D$，故两种方案均有
+
+$$
+|\widehat m_r-(B+G\kappa(q,r))|\le\varepsilon_r
+:=s_r+a_r+D\delta_r,\qquad
+\varepsilon=\left(\frac1{12}\sum_r\varepsilon_r^2\right)^{1/2}.
+$$
+
+若实际谱偏置、增益的误差分别至多 $\alpha,\beta$，可取 $a_r=\alpha+\beta$，因为实际点击率在 $[0,1]$。这些是待独立认证的标定条件，不是本文提供的硬件测量。有限抽样也需单独的置信依据：每参考 $n$ 条独立同分布的 $[-1,1]$ 谱分数，Hoeffding 界与十二设置的并集界给出 $s_r=\sqrt{2\log(24/\xi)/n}$ 同时成立的概率至少 $1-\xi$，$0<\xi<1$。校准界若也属概率事件，须再合并其失败概率。经典 RH 已证明并提供 $D>0$；它不认证这些实验前提。
+
 `ARGUED` 十二个均值精确恢复 $P_q$，其均方根距离满足
 
 $$
