@@ -800,7 +800,7 @@ $$
 
 第一行右侧虽写成复数乘积，却由左侧保证是正实数；不应擅自把 $\kappa$ 当作正实数。$\sqrt\Delta$ 是 Hermitian 体积伸缩因子；转为算术格的余体积还须采用该格的实维数与测度约定。
 
-这正是紧凑证明的实际接口：[`New/Rows/RowVolume.lean` 中的 `Data.volume_iota_eq_prod_liftVolume`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L37) 调用三角链公式，并结合 Hecke 限制、维数比较与层级归一化，把行空间上整条提升的 Gram 行列式分解为单次提升的体积因子和归一化代价。这个固定上游版本的消费者是外部源码依据，不另冒用本条定理的徽章。余体积进入算术行列式论证，并不要求它已经控制每个方向的响应。
+这正是紧凑证明的实际接口：[`Data.volume_iota_eq_prod_liftVolume`](lean:D5/S3/Zeros/GRH/New/Rows/RowVolume.Data.volume_iota_eq_prod_liftVolume) 调用三角链公式，并结合 Hecke 限制、维数比较与层级归一化，把行空间上整条提升的 Gram 行列式分解为单次提升的体积因子和归一化代价。[紧凑证明源码](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L37)保留了该分解调用三角链公式的上下文。余体积进入算术行列式论证，并不要求它已经控制每个方向的响应。
 
 最弱方向需要额外的上界。若已分别证明 $\Delta\ge\delta>0$ 与 $\|A\|_{\mathrm{op}}\le L$（$L>0$），则
 
