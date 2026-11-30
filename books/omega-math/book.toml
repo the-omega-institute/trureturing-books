@@ -1,7 +1,7 @@
 # 《OMEGA MATH》书籍元数据
 [book]
 version = "0.2.0"
-authors = ["Auric"]
+authors = ["Auric & Lexa"]
 license = "CC-BY-4.0"
 editions = ["zh", "en"]
 max_page_lines = 1000
