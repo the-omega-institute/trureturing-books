@@ -926,6 +926,8 @@ $$
 
 在第一道门之后读取完整的 $i$-霍普夫方向，就可解出这个隐相位。令 $x$ 为输入 $q$ 经第一门后的旋子。第一门的右因子将 $i$ 共轭至 $k$，故相位为 $\phi$ 的中间旋子是 $xe^{k\phi/2}$。其 $i$-霍普夫方向在已标定的单位圆中写成 $u\cos\phi+v\sin\phi$，其中 $u,v$ 正交且为单位向量。任一固定标量投影至多得到一个带相位偏置的余弦，因而保留一对镜像相位。对这里的 $p$，一、二次谐波没有共同反射轴，所以任一单标量均存在钟量不同的同读出。圆平面上两个独立的投影则确定完整方向。
 
+若仪器只提供一个无噪声的固定线性投影，轴角为 $\alpha$，同一读数的两个相位为 $\alpha\pm s$。最优估计取两相位钟量的中点，最坏误差为 $K\max_{0\le s\le\pi}|\log(p(\alpha+s)/p(\alpha-s))|/2$，这里把 $p$ 写成相位的函数。用有理半圆网格核对同读出的钟量差，再用斜率界覆盖网格间隙，得所有轴中最佳误差大于 $0.149K$ 且小于 $0.152K$。下界为每个候选轴构造一对见证，上界由轴角 $2\arctan(129/500)$ 给出。 [单标量的最坏误差与精确比较](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7279646654)
+
 若完整中间方向带有欧氏误差半径 $\eta$，两个相位可有同一报告恰当且仅当较小圆周角距不超过 $\delta=2\arcsin(\min\{1,\eta\})$。这来自单位圆弦长与两误差球的交叠条件。对每个可行报告，取其兼容钟量区间的中点。最坏绝对误差恰为 $\tfrac12\max_{d(\phi,\psi)\le\delta}|G(\phi)-G(\psi)|$，其中 $d$ 是较小圆周角距。对小 $\eta$，它等于 $K L\eta+O(K\eta^3)$，$L=\max_\phi|G'(\phi)|/K\approx1.639168059$。上界来自沿短弧积分导数，下界取最大斜率相位两侧的同报告见证。 [中间读出与误差增益](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7279420292)
 
 在一个张成 $\mathbb R^3$ 的单轴子载体上，假设候选三元输运满足《OMEGA MATH》§1.3 的 AXIOM-Ω 第一条的消去律和三元结合律。固定基点 $e$，用 $x*z=[x,e,z]$ 得到一个群。若保真度 $(1+u\cdot v)/2$ 再满足第二条的双侧不变性，群的左右平移便成为彼此交换的正交作用。非半转旋转的正交中心化子为交换群。若保向右平移的非恒等元全是半转，任意两个不同半转的轴垂直，其共同中心化子也交换。保向子群至多有两个元素时，整个群至多四阶。三种情形下群均交换，因而无法实现第三条的外槽非交换性。这些几何推导独立于 RH。 [单轴误差与双轴纤维](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271107481) · [双侧保真的限制](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271232412)
