@@ -625,4 +625,18 @@ Put $D=(2N-1)^2$. The denominator $P\le D$ is positive and odd, while $Q$ is pos
 
 `CERT` Addresses $165,3$ send $x=(j+1,j,0,0)$ through $y=(j+1/2,j+1/2,1/2,1/2)$ to $z=(j,j+1,0,0)$. For every integer $j\ge1$, $N=2j^2+2j+1$ and $(m,n,d)=(1,1,2)$, so $\delta=\log(1-1/(2N-1)^2)$ attains the bound. The unit tangent directions from the pivot to the two endpoints have inner product $-1/(4N-1)$, by the spherical cosine law with leg cosine $1-1/(2N)$ and direct cosine $1-1/N$. These shrinking arcs thus approach an actual right junction. At a fixed prime and isolating window, the symmetric resonance contrast on this family satisfies $E_{t_0}\sim[H']_{t_0}/(4N^2)$. This calculation connects the intermediate integrality test, the timing error and the prime reading on explicit inputs.
 
+`ARGUED` Does the loss of intermediate executability disappear in long gate programs? Draw $n\ge1$ native gates independently and uniformly, conditional on their complete signed matrix being realizable by one native gate. The conditional probability that this gate accepts a strictly larger integer domain than sequential execution is
+
+$$
+\frac12-\frac{3}{2(2^n-(-1)^n)} .
+$$
+
+It vanishes at $n=1,2$, equals $1/3$ at $n=3$ and tends to $1/2$. This compares sets of executable inputs. The outcome for a specified input also depends on the parity of its coordinate sum.
+
+Classify the $24$ Hurwitz units on each side modulo the quaternion group $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$. The quotient is $C_3$. Each native gate has independent left and right rotor increments whose classes are equiprobably $+1,-1$. Put $h=(-1/2)^n$. A walk on either side ends in each given nonzero class with probability $(1-h)/3$, by the three-state transition recurrence. A native endpoint requires both rotor products to lie in nonzero classes with real parts of the same sign, since the pair allows simultaneous sign reversal.
+
+Within either specified increment class the four allowed rotors average to the real quaternion $1/2$. Their imaginary parts cancel coordinate by coordinate. Conditional on the complete class increments, independence gives the product rotor mean $2^{-n}$. For a nonzero final class the real part can only be $\pm1/2$, so its probability of being positive is $1/2+2^{-n}$. Given both class histories ending in nonzero classes, the probability of matching real-part signs is therefore the same constant $q=(1+4^{1-n})/2$.
+
+The fused matrix is integral precisely when the two final classes agree, as seen by applying $L u\bar R$ to each coordinate basis unit $u\in Q_8$. Conditional on a native endpoint, this has probability $1/2$. For **every prefix** to be integral the increments must agree at every step, an event of probability $2^{-n}$. Within that event the final class is nonzero with probability $2(1-h)/3$, and the matching-sign probability is still $q$. Divide this joint probability by the full native endpoint probability $[2(1-h)/3]^2q$ and subtract from $1/2$ to obtain the formula. The limit depends on the native gate distribution and the integer observation rule.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
