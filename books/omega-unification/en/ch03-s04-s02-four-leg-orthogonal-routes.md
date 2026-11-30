@@ -761,6 +761,22 @@ Indeed the two terms of the determinant pair $m$ with the imaginary parts of $\b
 
 With three orthonormal body axes the largest measured $|\Delta_m|$ is at least $|D|/\sqrt3$. The same margin holds for the four unoriented body diagonals used as native rotor axes, since their mean squared projection is $|D|^2/3$. Both universal factors are sharp. For the coordinate axes take $D$ along a body diagonal, and for the body diagonals take $D$ along a coordinate axis. Such orientations are obtained by rotating $U,W$ together. With the selected Hopf direction known exactly, the norm of the two-row overlap matrix is at most $\sqrt2$ since each row is a projection of a unit endpoint. Errors with Euclidean norm $\eta$ in the two overlaps therefore change the linear solution by at most $\sqrt6\,\eta/|D|$. The determinants used to select the axis can be computed from the endpoints and the measured images $n_m$, without prior knowledge of $q$. This is a conditional error estimate for the overlap readings. Noise in the measured Hopf direction changes the fiber plane as well.
 
+When the axis readings themselves have errors, two candidate middle spinors can be compared without using the timed overlaps. Let $q,q'$ be unit spinors, set $d=\arccos|q\cdot q'|$, and measure the Euclidean discrepancy $\delta_m=|qm\bar q-q'm\bar q'|$ of the image of a unit body axis $m$. For $d>0$ the relative rotation has axis $k$ and angle $2d$, giving
+
+$$
+\delta_m=2\sin d\sqrt{1-(k\cdot m)^2}.
+$$
+
+For two body axes separated by the unoriented angle $\beta=\arccos|m_1\cdot m_2|>0$, at least one axis makes an unoriented angle of at least $\beta/2$ with $k$. Therefore $\max_j\delta_{m_j}\geq2\sin d\sin(\beta/2)$. The bisector of the closer pair of signed axes attains equality. In particular the conditioning degrades continuously as the two axes approach the same line.
+
+For the three coordinate axes or the four normalized body diagonals the mean over all measured axes obeys
+
+$$
+\operatorname{mean}_m\delta_m^2=\tfrac83\sin^2 d.
+$$
+
+Their second-moment matrix is $I/3$, which proves this equality for every pair of candidate rotations. If two candidates fit the same noisy data with root-mean-square chord errors at most $\eta$ each, their projective spinor distance satisfies $\sin d\leq\sqrt{3/2}\,\eta$ by the triangle inequality for the stacked readings. This test compares projective orientation; once the orientation has been fitted, a positive overlap with the known initial lift fixes the representative sign.
+
 ## Linear readouts of open and closed paths {#ou-linear-right-observers}
 
 `ARGUED` What can a finite-dimensional linear detector preserve under every right replacement? Fix a base axis and consider **closed** routes in the continuous-preparation model. Assume the detector returns a matrix on a fixed complex inner-product space, is invariant under each allowed right replacement, multiplies matrices under concatenation, and returns the identity on a zero-time wait. Assume also that its readings on positive-lift loops tend to the identity as their cost decreases to zero. By the preceding classification its reading depends only on the total cost $t$ and the lift bit $b\in\{0,1\}$. Both bits occur at every $t>0$ by the endpoint reach construction, which allows arbitrarily many legs. The detector has exactly the form
