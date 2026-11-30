@@ -178,7 +178,19 @@ $$
 
 三个变号点是 $s_1=9/5$、$s_2=31/15$、$s_3=7/3$。若从 $N\ge3$ 且高于两路局域多项式 $P_c$ 次数的一阶起，四个连续矩都相等，则对各阶矩差作上述实投影并去掉 $(-1)^{N+j}$，得到 $\int_1^\infty w_N(s)r(s)^j\Delta(s)\,ds=0$（$j=0,1,2,3$），其中 $w_N=r^{N+1}/(1-r)>0$。取节点 $0,r(s_1),r(s_2),r(s_3)$，对应零节点的拉格朗日基多项式为 $p(Y)=\prod_{i=1}^3(1-Y/r(s_i))$。[《OMEGA 数学》§11.3 的拉格朗日基公式](https://github.com/the-omega-institute/trureturing-books/blob/3a39936de2aa668e833ca7aaae0202500b176164/books/omega-math/zh/ch11-pi-free-haar-integration.md#L141)
 
-由 $s=(1-r)^2/r$，$r(s)$ 严格递减。$p(r(s))$ 的三个因子在 $\Delta$ 的变号点依次由负转正，所以 $\int_1^\infty w_Np(r)\Delta\,ds>0$，与四个零积分矛盾。这就以精确读数区分了指定的谱对。有限半径壳仍须从动力学导出割形与复顶点，并独立作低动量匹配以确定局域六维系数 $c_6$ 及电流的相对取向。
+由 $s=(1-r)^2/r$，$r(s)$ 严格递减。$p(r(s))$ 的三个因子在 $\Delta$ 的变号点依次由负转正，所以 $\int_1^\infty w_Np(r)\Delta\,ds>0$，与四个零积分矛盾。这就以精确读数区分了指定的谱对。
+
+若顶点为非零复常数 $A$，即使阈值未知，两个连续的精确矩也足以反演。仍取高于局域多项式次数的 $N\ge3$。校正符号后的矩为 $y_n=(-1)^nM_n=A^2I_n(c)$，其中
+
+$$
+I_n(c)=\int_c^\infty \sqrt{1-c/s}\,\frac{r(s)^{n+1}}{1-r(s)}\,ds .
+$$
+
+因此比值 $R(c)=y_{N+1}/y_N$ 是 $r(s)$ 在 $I_N(c)$ 的归一化积分权重下的均值。把阈值从 $c$ 提高到 $d$，原权重在 $s\le d$ 处消失，在 $s>d$ 处乘以严格递增的 $\sqrt{(s-d)/(s-c)}$。归一化后，新旧密度之差恰好由负变正一次，因为两者总质量相等。将此差乘以严格递减的 $r(s)$ 再积分，相当于先从 $r(s)$ 减去它在变号点的值，故 $R(d)<R(c)$。
+
+用 $s=(1-r)^2/r$ 换元，在阈值趋于零时，积分的控制函数为可积的 $r^{n-1}(1+r)$，极限为 $I_n(0)=1/n+1/(n+1)$。同一控制函数给出连续性，而 $0<R(c)<r(c)$ 使无穷远处的极限为零。因此两个非零矩可行，当且仅当校正后的比值为实数且落在开区间 $\bigl(0,\frac{N(2N+3)}{(N+2)(2N+1)}\bigr)$ 内。该比值唯一确定 $c$，再由 $A^2=y_N/I_N(c)$ 取两个互为相反数的平方根。若只给出 $y_N\ne0$，每个正阈值都可如此选取顶点。
+
+有限半径壳仍须从动力学导出割形与复顶点，并独立作低动量匹配以确定局域六维系数 $c_6$ 及电流的相对取向。
 
 三比值雅可比行列式的 $t^{16}$ 系数只依赖读数点的配位数。回到无瞬子顶点的接触探针。在有限简单图上取各点同参、各边同一标量跳跃 $t$，并沿用上文的 $U,V$，记 $u=t^2U=1/M^2$、$v=t^2V=|F|^2u$。在配位数 $z\ge 1$ 的格点，设 $u,v>0$、$\rho\in[0,1]$，固定 $t$ 对 $(\rho,u,v)$ 求导所得的雅可比行列式在静态极限附近为 $z^2 J^{(2)}_{16}\,t^{16} + O(t^{18})$，$t^8$ 到 $t^{14}$ 的系数恒为零：到 $t^8$ 阶为止，三角形、四边形和邻点的度只沿静态曲线的切向平移读数，只有单键的二阶修正贡献横向分量。两点格系数 $J^{(2)}_{16}$ 有精确闭式，正比于 $\rho^2$ 乘一个不可约多项式；对每个 $\rho \in (0, 1]$，除至多六个 $|F|^2$ 的取值外，首个非零阶恰为 $t^{16}$。改用 $(\rho,U,V)$ 坐标时，链式法则使行列式多出因子 $t^4$，故在同样的非例外参数处，固定 $M$、$|F|$ 与 $\rho$ 取静态极限时，行列式按 $(Mt)^{20}$ 衰减。在 $|F|=1$ 上，正 $\rho$ 中唯一的例外落在 $\rho \in (0.929583,\, 0.929584)$ 内。把同一个跳跃放在十九点壳图 $G_{19}$ 的全部 $135$ 条边上时，四类格点的度为 $10, 14, 16, 18$，系数依次是两点格的 $100, 196, 256, 324$ 倍，所以三个比值在 $G_{19}$ 的每个格点上都在一般点附近局部确定 $\rho$。例外取值与正交支在下文两点格与十九点壳之外的一般图上的首个非零阶仍待判定（[三角形图与三点链上的三比值](https://github.com/the-omega-institute/trureturing-experiments/blob/a6a358f5167c57f3eada67026298cf6327e288cf/experiments/ch39-omega-research/replay/%E4%B8%89%E6%AF%94%E5%80%BC%E5%9C%A8%E4%B8%89%E8%A7%92%E5%BD%A2%E5%9B%BE%E4%B8%8E%E4%B8%89%E7%82%B9%E9%93%BE%E4%B8%8A%E4%BA%8E%E5%8F%82%E6%95%B0%E5%8F%96%E4%B8%89%E5%88%86%E4%B9%8B%E4%B8%80%E4%B8%8E%E4%BA%8C%E5%88%86%E4%B9%8B%E4%B8%80%E5%A4%84%E5%88%B0t16%E9%98%B6%E6%89%8D%E5%B1%80%E9%83%A8%E7%A1%AE%E5%AE%9A%E9%87%8D%E5%8F%A0%E6%A8%A1%E9%95%BF.md) · [精确证书](https://github.com/the-omega-institute/trureturing-experiments/blob/a6a358f5167c57f3eada67026298cf6327e288cf/experiments/ch39-omega-research/replay/ch39-proton-overlap-identifiability-graphs.py)；[配位数律与 $G_{19}$ 的判定](https://github.com/the-omega-institute/trureturing-experiments/blob/df7150304d6bb1c02cc294d03a2808751ccab62f/experiments/ch39-omega-research/replay/%E4%B8%89%E6%AF%94%E5%80%BC%E9%9B%85%E5%8F%AF%E6%AF%94%E8%A1%8C%E5%88%97%E5%BC%8F%E5%9C%A8%E4%BB%BB%E6%84%8F%E6%9C%89%E9%99%90%E5%9B%BE%E4%B8%8A%E7%9A%84t16%E7%B3%BB%E6%95%B0%E4%B8%BA%E9%85%8D%E4%BD%8D%E6%95%B0%E5%B9%B3%E6%96%B9%E4%B9%98%E4%B8%A4%E7%82%B9%E6%A0%BC%E7%B3%BB%E6%95%B0%E4%B8%94%E4%B8%80%E8%88%AC%E5%8F%82%E6%95%B0%E5%A4%84%E9%A6%96%E4%B8%AA%E9%9D%9E%E9%9B%B6%E9%98%B6%E4%B8%BAt16%E7%94%B1%E6%AD%A4%E5%88%A4%E5%AE%9AG19%E5%9B%9B%E7%B1%BB%E6%A0%BC%E7%82%B9.md) · [精确证书](https://github.com/the-omega-institute/trureturing-experiments/blob/df7150304d6bb1c02cc294d03a2808751ccab62f/experiments/ch39-omega-research/replay/ch39-proton-overlap-jacobian-coordination-law.py)）。
 
