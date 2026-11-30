@@ -187,6 +187,21 @@ The first turns about $i$ and then about $j$, through a half-turn each. The seco
 
 For the rational input $q=(3+4i)/5$, the first route returns to $q$ at $2\tau$, while the second reaches $(3-4i)/5$. Their real inner product is $-7/25$, so even after identifying overall signs the projective midpoint distance is $\arccos(7/25)>0$. An observer retaining the terminal state and total instruction time identifies the programs. A midpoint reading distinguishes them. Padding inserts an observable excursion and its return into the route. The unpadded single constant-speed arc has its own duration.
 
+### Can the nineteen-site shell realize equal clock readings with shortest lifts? {#ou-fixed-shell-log-clock-gap}
+
+Use the [nineteen-site shell of Chapter One](ch01-behrend-shell-and-frequencies.md#def-ou-ch01-behrend-shell), with squared radius $R=867$, retaining edges of squared chord length at most $804$. On each edge choose the shortest rotor generating the spherical rotation, take its spinor angle $\alpha$ to be half the central angle, and use the clock $T(\alpha)=-K\log\cos\alpha$ with $K>0$. For the direct route $AC$ and the broken route $ABC$ on a retained triangle, let $x,y,z$ be the squared chord lengths of $AB,BC,AC$ in that order. No triple gives equal clock readings under this prescription.
+
+`ARGUED` The half-angle identity $\cos^2\alpha=1-x/(4R)$ gives
+
+$$
+\frac{T_{AB}+T_{BC}-T_{AC}}{K}=-\frac12\log r,\qquad
+r=\frac{(4R-x)(4R-y)}{4R(4R-z)}.
+$$
+
+If $r=1$, then $4R(x+y-z)=xy$, so $3\cdot17^2$ divides $xy$. The only retained squared chords divisible by $17$ are $68,136,544$. Each contains a single factor of $17$ and none is divisible by $3$. Each chord would therefore have to supply one factor of $17$, leaving the product without a factor of $3$. The same divisibility obstruction rules out a right angle at $B$ on the spherical shell triangle, whose condition is $2R(x+y-z)=xy$.
+
+`ARGUED` Exact comparison gives the size of the gap. Enumerate all triples of shell vertices and retain the $529$ whose three edges satisfy the chord bound. Taking each vertex as the middle site gives $1587$ comparisons. The least value of $\max(r,1/r)$ for the rational numbers above is $868/867$, attained in $6$ cases. The least absolute clock discrepancy is therefore $(K/2)\log(868/867)$. One witness is $A=(1,5,29), B=(13,13,23), C=(17,7,23)$ with $(x,y,z)=(244,52,296)$. This quantifies the restriction imposed by the fixed discrete shell, shortest lifts and the chosen timing law.
+
 ### When do orthogonal axes give a right angle on the spinor sphere? {#ou-native-halfturn-spinor-corner}
 
 `ARGUED` Execute $C_i$ followed by $C_j$ and join the endpoints of each leg by its short great-circle arc. For a unit spinor $q=w+xi+yj+zk$, the successive vertices are $q,C_iq,C_kq$. Write $a,b$ for successive real inner products and $c$ for the first-to-last inner product. When $0<a,b<1$, the tangents at the middle vertex are perpendicular exactly when $c=ab$. Projecting the first and last points to that vertex's tangent plane gives inner product $c-ab$. In coordinates,
