@@ -64,3 +64,13 @@ For even $m$ the factor in parentheses has the same value for both signs, either
 For $m=0$ the normalized coefficient $A_0(r)/r^2$ is invariant under scaling by $\sqrt2$ and $\sqrt5$. For $m=\pm1$ the two equations multiply the coefficient by $\sqrt2$ and $\sqrt5$, respectively, so $A_{\pm1}(r)/r$ is invariant under both scalings. The two logarithmic periods have irrational ratio. The extension in logarithmic radius above makes each normalized coefficient constant. A continuous function on each circle is determined by its Fourier coefficients. Combining the two conjugate first harmonics gives the real linear term $ux+vy$. Conversely, a linear functional adds for all displacements, and squared length adds for orthogonal displacements, so every reading in the formula passes the tests.
 
 Each solution extends continuously to zero at the origin. Taking half the difference $[F(x,y)-F(-x,-y)]/2$ extracts $ux+vy$. If all readings in a punctured neighborhood of the origin are nonnegative, a nonzero linear term would dominate the squared length for small displacements in the opposite direction. Thus $u=v=0$ and $c\ge0$.
+
+## How do native words prepare the two shapes? {#ou-two-shape-native-preparation}
+
+`CERT` Start from a rational homogeneous spinor $q=(1,t,\sigma s,\sigma ts)$, normalize for observation, and choose $\sigma=\pm1$. Apply the $i$ and $j$ half-turns in order using conjugating gate words $(1,33)$ and $(1,65)$. The $k$ half-turn word $(1,14)$ gives the direct endpoint. Prescribe a short round great-circle arc between consecutive half-turn endpoints. The normalized endpoint inner products of the three arcs are
+
+$$
+A=\frac{1-s^2}{1+s^2},\qquad B=\frac{1-t^2}{1+t^2},\qquad C=AB .
+$$
+
+Thus the middle spherical angle is exactly right, with leg lengths $2\arctan s$ and $2\arctan t$. Take rational $0<t<1/4$. Choosing $s=t$ gives equal legs, while $s=2t/(1-t^2)$ gives the exact angular length ratio $2:1$ since $\arctan s=2\arctan t$. Sending $t$ to zero produces arbitrarily small native preparations of both shapes near the identity spinor. Flipping $\sigma$ reflects the $j,k$ coordinates and reverses the relative orientation of the two legs in the limiting tangent plane. This family alone supplies one set of directions in a calibrated plane. Applying the preceding classification to a direction-sensitive clock further requires rotating the preparation frame relative to the clock and comparing across all orientations. The observed duration here belongs to a prescribed arc between endpoints. Individual instruction durations are a separate observable. [Native half-turn calculation](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner).
