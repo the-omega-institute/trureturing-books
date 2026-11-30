@@ -103,6 +103,17 @@ Thus in the full sphere the algebraic locus is the union of two Clifford tori. O
 
 The reflection commutes with both swaps. It preserves the entire Gram matrix of their four-vertex orbit and all arc lengths computed from it. For the normalized integer preparation $B/M$ the reflected spinor is rational as well. Here $h_{--}=(x-y)^2/(2M)=1/(2M)$. The signed AXIOM-Ω comparison $\kappa(q,r)=(1+q\cdot r)/2$ with reference $r=e_{--}$ separates the two preparations by exactly $1/(2M)$. This is the largest possible difference over unit reference spinors, since the chord between the two preparations has length $1/M$. Thus one calibrated reference can resolve a discrete ambiguity invisible to all endpoint readings internal to this square.
 
+Can a Hopf transport observer detect the reflected branch? Start on the first torus at $q(u,v)=e^{iv}e^{ju}$ with $0<u,v<\pi/4$. The row and column angles increase by $a=\pi/2-2u$ and $b=\pi/2-2v$, respectively. Traverse the rectangle by a column swap, then a row swap, and return along the reversed alternate route. For a fixed unit body axis $m$, the real connection integral is the $m$ component of $\oint q^{-1}dq$. On this rectangle the body and space integrals are
+
+$$
+\oint q^{-1}dq=2b\sin a\,i,\qquad
+\oint dq\,q^{-1}=-2a\sin b\,j.
+$$
+
+Indeed the body form is $j\,du+(i\cos(2u)+k\sin(2u))\,dv$ and the space form is $i\,dv+(j\cos(2v)+k\sin(2v))\,du$. The Euclidean reflection across the hyperplane orthogonal to $d=e_{--}$ acts by $q'=-d\bar q d$. Consequently $q'^{-1}dq'=-\bar d(dq\,q^{-1})d$. Since $\bar d j d=i$, the reflected body integral is $2a\sin b\,i$.
+
+The two reference $i$ phases agree exactly when $a=b$. Both integrals lie between $0$ and $\pi$, and $\sin z/z$ is strictly decreasing on this angular interval. On an equal-sided square every fixed body axis therefore gives the same closed-path phase on both preparations. Any closed walk made of its four sides has an integer net winding around the square after removing backtracks, so repeating or reordering these closed observations cannot resolve the branch. For unequal sides the $i$ phase distinguishes the reflections even though every internal endpoint overlap is the same. The signed external comparison with $d$ also works in the equal-sided case.
+
 ## 3.4.1.1.3.2 Closed gate words at fixed elapsed time {#calibration-ou-native-clock-loops}
 
 `ARGUED` Reading the intermediate instructions can change a Hopf phase even when a whole word acts as the identity. Use gate $30$, with left rotor $L=(1+i+j+k)/2$ and right rotor $\bar L$, so it sends $q$ to $LqL$. Three repetitions restore every input since $L^3=-1$. At input $q=1$ put $u=(i+j+k)/\sqrt3$. The gate visits $1,L^2,L^4,1$ in order, advancing each time through the short arc of angle $2\pi/3$ on the oriented great circle $e^{tu}$. Along that circle the reference Hopf connection reads $\langle u,i\rangle\,dt=dt/\sqrt3$. One full word has
