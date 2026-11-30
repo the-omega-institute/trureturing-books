@@ -354,34 +354,9 @@ $$
 
 Since $s^2b^2=(1+c)(1-\lambda_1)>1-\lambda_1$, the diagonal block on the zero-sum space also has eigenvalues strictly below $\lambda_1$. For the specified rational loop pair, the same inequality therefore holds after subtracting the Haar mean of any readout of bandwidth at most two, with sharp constant $125/(42\sqrt3)$. The linear readout above still attains equality.
 
-### An Exact Spectral Certificate for Spins Two Through Twenty-Four {#ou-s3-native-finite-spin-certificate}
+### An exact spectral certificate at finite bandwidth {#ou-s3-native-finite-spin-certificate}
 
-`ARGUED` For the same rational loop pair, the largest spin-one eigenvalue is $\lambda_1=14302/15625$. Set $D=15625$ and lift the four relative rotations $d,d^{-1},e,e^{-1}$ to unit quaternions. Represent $q=(w,x,y,z)$ by
-
-$$
-U(q)=
-\begin{pmatrix}
-w+ix&y+iz\\
--y+iz&w-ix
-\end{pmatrix}.
-$$
-
-Spin $\ell$ is the symmetric power of $U(q)$ of degree $n=2\ell$. Since $n$ is even, either sign of the quaternion lift gives the same symmetric power and hence a representation of $SO(3)$. In the basis $e_1^{n-j}e_2^j$, column $j$ expands the product of the two linear forms given by the matrix columns, to powers $n-j$ and $j$. A monomial corresponds to the equally weighted average of $\binom{n}{j}$ mutually orthogonal tensors, so its squared norm is $\binom{n}{j}^{-1}$. The Gram matrix is therefore $\Gamma=\operatorname{diag}_{0\le j\le n}(\binom{n}{j}^{-1})$.
-
-Let $S_\ell$ be the average of the four relative rotations in spin $\ell$, and set $C=\operatorname{lcm}_{0\le j\le n}\binom{n}{j}$. The Hermitian matrix to test is
-
-$$
-H_\ell=4D^{n+1}C\,\Gamma(\lambda_1I-S_\ell).
-$$
-
-Each $D U(q)$ has Gaussian integer entries, so this scaling clears the denominators. Start Bareiss elimination with $B^{(0)}=H_\ell$. At step $k$ the pivot $\Delta_{k+1}=B^{(k)}_{kk}$ is the leading principal minor of order $k+1$. Set $\Delta_0=1$. For $i,j>k$ the update is
-
-$$
-B^{(k+1)}_{ij}=
-\frac{\Delta_{k+1}B^{(k)}_{ij}-B^{(k)}_{ik}B^{(k)}_{kj}}{\Delta_k}.
-$$
-
-The determinant identity makes each division exact. The computation checks that every pivot is real and that every division is exact in the Gaussian integers. All $621$ leading principal minors for spins $2\le\ell\le24$ are positive. By Sylvester's criterion, the largest eigenvalue in each of these spins is strictly below $\lambda_1$. Thus the sharp constant for the two comparisons is $125/(42\sqrt3)$ at each bandwidth $1\le L\le24$, with equality attained by the spin-one readout.
+`ARGUED` For this rational loop pair, the sharp two-comparison constant is $125/(42\sqrt3)$ at every $1\le L\le48$. A spin-one readout attains it. An exact integer elimination certificate places the largest eigenvalue of each spin from two through forty-eight strictly below $\lambda_1=14302/15625$. [Balanced matrices and the exact spectral certificate](appendix-a-rational-orthogonal-gates.md#ou-s3-native-spin-certificate-replay)
 
 ### A Finite Common-Frame Test for Band-Limited Readouts {#ou-s3-native-finite-common-frame}
 
@@ -977,6 +952,8 @@ $$
 Both legs remain acute and nonzero, and the direct overlap stays at $36/49$. Write $G(\phi)=K\log((36/49)/p(t))$. The global extrema of $p$ put the range of $G$ at approximately $K[-0.02704105,2.43173688]$. The same endpoint records admit both extremizing phases, so half the range bounds the worst absolute clock error from below. Its midpoint attains that bound, about $1.229389K$. [Interval replay on the full fiber](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7277874679)
 
 The full intermediate $i$-Hopf direction resolves the hidden phase. Let $x$ be the first gate's output on $q$. Its right factor sends $i$ to $k$ by conjugation, so the output with phase $\phi$ is $xe^{k\phi/2}$. Its $i$-Hopf reading is $u\cos\phi+v\sin\phi$ on the calibrated unit circle, with $u,v$ orthonormal. A fixed scalar projection gives at most a shifted cosine and leaves a reflection ambiguity. The first two harmonics of this $p$ have no common reflection axis, so every single scalar merges some phases with different clocks. Two projections with independent restrictions to the circle plane determine the full direction.
+
+If the instrument supplies one noiseless fixed linear projection at axis angle $\alpha$, a common reading has phases $\alpha\pm s$. Taking the midpoint of their clock values gives a worst error of $K\max_{0\le s\le\pi}|\log(p(\alpha+s)/p(\alpha-s))|/2$, with $p$ written as a function of phase. A rational semicircle grid checks the clock differences of matching reads, and the slope bound covers the intervals between grid points. Over all axes, the best worst error lies strictly between $0.149K$ and $0.152K$. The lower bound uses a pair of witnesses at each grid axis, and the upper bound uses the axis angle $2\arctan(129/500)$. [Single-scalar worst error and exact comparisons](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7279646654)
 
 Give the full intermediate direction a Euclidean error radius $\eta$. Two phases can share a report exactly when their shorter angular distance is at most $\delta=2\arcsin(\min\{1,\eta\})$, by the unit-circle chord and the intersection of the two error balls. For each feasible report take the midpoint of its compatible clock values. The worst absolute error is exactly $\tfrac12\max_{d(\phi,\psi)\le\delta}|G(\phi)-G(\psi)|$, where $d$ is shorter angular distance. For small $\eta$ this is $K L\eta+O(K\eta^3)$, with $L=\max_\phi|G'(\phi)|/K\approx1.639168059$. Integrating the derivative along the short arc gives the upper bound. Phases on either side of a maximum-slope point share a report and give the lower bound to the same order. [Intermediate readout and noise gain](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7279420292)
 

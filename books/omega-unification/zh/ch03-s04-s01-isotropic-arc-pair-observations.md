@@ -354,34 +354,9 @@ $$
 
 由于 $s^2b^2=(1+c)(1-\lambda_1)>1-\lambda_1$，对角块在零和空间上的特征值也严格小于 $\lambda_1$。因此，对指定的有理闭路对，带宽至多二的读数在去掉 Haar 均值后仍满足同一不等式，锐常数为 $125/(42\sqrt3)$。前述线性读数仍达到等号。
 
-### 自旋二至二十四的精确谱证书 {#ou-s3-native-finite-spin-certificate}
+### 有限带宽的精确谱证书 {#ou-s3-native-finite-spin-certificate}
 
-`ARGUED` 对同一有理闭路对，自旋一的最大特征值为 $\lambda_1=14302/15625$。取 $D=15625$，把四个相对旋转 $d,d^{-1},e,e^{-1}$ 提升为单位四元数。将 $q=(w,x,y,z)$ 表为
-
-$$
-U(q)=
-\begin{pmatrix}
-w+ix&y+iz\\
--y+iz&w-ix
-\end{pmatrix}.
-$$
-
-自旋 $\ell$ 由 $U(q)$ 的 $n=2\ell$ 次对称幂给出。$n$ 为偶数，所以对称幂在四元数提升换号时取相同值，因而定义了 $SO(3)$ 的表示。在基 $e_1^{n-j}e_2^j$ 中，第 $j$ 列由矩阵两列所给线性形式的 $n-j$ 次幂与 $j$ 次幂相乘展开。单项式对应于 $\binom{n}{j}$ 个彼此正交的张量的等权平均，其范数平方为 $\binom{n}{j}^{-1}$。因此 Gram 矩阵为 $\Gamma=\operatorname{diag}_{0\le j\le n}(\binom{n}{j}^{-1})$。
-
-若 $S_\ell$ 是这四个相对旋转在自旋 $\ell$ 上的平均，令 $C=\operatorname{lcm}_{0\le j\le n}\binom{n}{j}$。待检验的 Hermitian 矩阵为
-
-$$
-H_\ell=4D^{n+1}C\,\Gamma(\lambda_1I-S_\ell).
-$$
-
-每个 $D U(q)$ 的矩阵元是高斯整数，所以上式清除了所有分母。以 $B^{(0)}=H_\ell$ 开始 Bareiss 消元。第 $k$ 步主元为 $\Delta_{k+1}=B^{(k)}_{kk}$，即前 $k+1$ 行列的主子式。令 $\Delta_0=1$，则对 $i,j>k$ 的更新为
-
-$$
-B^{(k+1)}_{ij}=
-\frac{\Delta_{k+1}B^{(k)}_{ij}-B^{(k)}_{ik}B^{(k)}_{kj}}{\Delta_k}.
-$$
-
-这是行列式恒等式给出的精确除法。逐步检查主元为实数且高斯整数除法整除。自旋 $2\le\ell\le24$ 的全部 $621$ 个顺序主子式均为正，故 Sylvester 判据给出这些自旋上的最大特征值严格低于 $\lambda_1$。因此两项比较的常数 $125/(42\sqrt3)$ 在 $1\le L\le24$ 的每个带宽上都有严格的最优性证书，等号仍由自旋一读数达到。
+`ARGUED` 对这对有理闭路，双比较的锐常数在每个 $1\le L\le48$ 都是 $125/(42\sqrt3)$，由自旋一的读数达到。对自旋二至四十八，整数消元证书将各块的最大特征值严格压在 $\lambda_1=14302/15625$ 以下。[平衡矩阵与精确谱证书](appendix-a-rational-orthogonal-gates.md#ou-s3-native-spin-certificate-replay)
 
 ### 带限读数的有限共同标架检验 {#ou-s3-native-finite-common-frame}
 
@@ -977,6 +952,8 @@ $$
 两段在整条纤维上始终非零且为锐角，直接重叠固定为 $36/49$。记 $G(\phi)=K\log((36/49)/p(t))$。求 $p$ 的全局极值得到钟差 $G$ 的范围，约为 $K[-0.02704105,2.43173688]$。相同端点读数兼容两个极值相位，故用这些读数估计钟量的最坏绝对误差至少为半区间宽，区间中点达到此界，约为 $1.229389K$。 [全纤维区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7277874679)
 
 在第一道门之后读取完整的 $i$-霍普夫方向，就可解出这个隐相位。令 $x$ 为输入 $q$ 经第一门后的旋子。第一门的右因子将 $i$ 共轭至 $k$，故相位为 $\phi$ 的中间旋子是 $xe^{k\phi/2}$。其 $i$-霍普夫方向在已标定的单位圆中写成 $u\cos\phi+v\sin\phi$，其中 $u,v$ 正交且为单位向量。任一固定标量投影至多得到一个带相位偏置的余弦，因而保留一对镜像相位。对这里的 $p$，一、二次谐波没有共同反射轴，所以任一单标量均存在钟量不同的同读出。圆平面上两个独立的投影则确定完整方向。
+
+若仪器只提供一个无噪声的固定线性投影，轴角为 $\alpha$，同一读数的两个相位为 $\alpha\pm s$。最优估计取两相位钟量的中点，最坏误差为 $K\max_{0\le s\le\pi}|\log(p(\alpha+s)/p(\alpha-s))|/2$，这里把 $p$ 写成相位的函数。用有理半圆网格核对同读出的钟量差，再用斜率界覆盖网格间隙，得所有轴中最佳误差大于 $0.149K$ 且小于 $0.152K$。下界为每个候选轴构造一对见证，上界由轴角 $2\arctan(129/500)$ 给出。 [单标量的最坏误差与精确比较](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7279646654)
 
 若完整中间方向带有欧氏误差半径 $\eta$，两个相位可有同一报告恰当且仅当较小圆周角距不超过 $\delta=2\arcsin(\min\{1,\eta\})$。这来自单位圆弦长与两误差球的交叠条件。对每个可行报告，取其兼容钟量区间的中点。最坏绝对误差恰为 $\tfrac12\max_{d(\phi,\psi)\le\delta}|G(\phi)-G(\psi)|$，其中 $d$ 是较小圆周角距。对小 $\eta$，它等于 $K L\eta+O(K\eta^3)$，$L=\max_\phi|G'(\phi)|/K\approx1.639168059$。上界来自沿短弧积分导数，下界取最大斜率相位两侧的同报告见证。 [中间读出与误差增益](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7279420292)
 
