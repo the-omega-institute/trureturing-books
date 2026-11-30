@@ -63,6 +63,7 @@
   - [A.3 分章核心复算脚本与证书总索引](appendix-a-core-replay-certificates.md)
   - [十九站高斯壳的壁点源](appendix-a-gaussian-wall-source.md)
   - [原生门的有理输入与精确直角](appendix-a-rational-orthogonal-gates.md)
+  - [谱截断与三时刻路径记忆](appendix-a-window-cutoffs-and-path-memory.md)
   - [雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
   - [有限温转移谱的辨识与误差](appendix-a-transfer-spectrum.md)
 - [附录 B 受控术语词典、六层证据总账与实时形式化统计](appendix-b.md)
