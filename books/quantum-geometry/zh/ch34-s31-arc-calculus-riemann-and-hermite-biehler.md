@@ -468,6 +468,17 @@ $$
 
 **证明。** 由 [@rem-ch34-finite-toeplitz-inertia] 的分解，$T_N=\sum_{\text{对}}\bigl(a_ia_{\tau(i)}^{*}+a_{\tau(i)}a_i^{*}\bigr)$，并且 $xy^{*}+yx^{*}=\tfrac12(x+y)(x+y)^{*}-\tfrac12(x-y)(x-y)^{*}$，所以 $T_N\succeq-\tfrac12\sum_{\text{对}}(a_i-a_{\tau(i)})(a_i-a_{\tau(i)})^{*}$。右端的范数不超过其迹 $\tfrac12\sum_{\text{对}}\lvert a_i-a_{\tau(i)}\rvert^2$。对 $u=e^{\eta+i\phi}$ 与 $1/\overline u=e^{-\eta+i\phi}$，有 $\lvert a_u-a_{1/\overline u}\rvert^2=\sum_{k<N}\bigl(e^{k\eta}-e^{-k\eta}\bigr)^2=4\sum_{k<N}\sinh^2(k\eta)$；两对相同，这给出第 1 款。对实系数向量 $x$ 与多项式 $g(z)=\sum_kx_kz^k$，记 $u'=1/\overline u$，有 $x^{\mathsf T}T_Nx=4\operatorname{Re}\bigl[g(u)\overline{g(u')}\bigr]$。取 $g(z)=(z-e^{i\phi})(z-e^{-i\phi})$，即 $x=(1,-2\cos\phi,1,0,\dots)$，$\lvert x\rvert^2=2+4\cos^2\phi$。直接展开，$\overline{g(u)}\,g(u')=(e^\eta-1)(e^{-\eta}-1)\bigl(2-e^{\eta-2i\phi}-e^{-\eta+2i\phi}\bigr)$，其实部为 $-4\sinh^2(\eta/2)\cdot2(1-\cosh\eta\cos2\phi)$；瑞利商即给出第 2 款。第 3 款的二次型值为 $4\operatorname{Re}[1\cdot(-1)]=-4$。$\square$
 
+**共轭四元组的两阶检测精度（手工推导）。** 将四个等权点 $e^{\pm\eta\pm i\phi}$ 的总权重归一为 $1$，写 $c=\cosh\eta$、$x=\cos\phi$。前两阶矩为 $m_1=cx$ 和 $m_2=(2c^2-1)(2x^2-1)$。要求候选单位圆正测度的总权重也为 $1$，误差用两个复矩之差的最大模度量。由共轭对称化可将候选矩取实数，且误差不会增加。记其一阶和二阶矩为 $u,v$，它们恰好满足 $|u|\le1$ 及 $2u^2-1\le v\le1$。这是因为 $u=\mathbb E[\cos\theta]$、$v=2\mathbb E[\cos^2\theta]-1$。固定 $u$ 时，余弦恒等于 $u$ 取到下界，余弦只取 $\pm1$ 且均值为 $u$ 取到上界，两种测度的混合取到中间每一点。
+
+令 $b=|m_1|$。到这些单位圆矩的距离 $d_2$ 是满足以下三式的最小 $t\ge0$。
+$$
+(b-t)_+\le1,\qquad m_2-t\le1,\qquad 2(b-t)_+^2-1\le m_2+t,
+\qquad y_+=\max(y,0).
+$$
+其中 $|u|\le1$ 且 $|u-m_1|\le t$ 时可达的最小 $|u|$ 是 $(b-t)_+$。在该点检查候选 $v$ 的值域与 $[m_2-t,m_2+t]$ 相交，即得充要条件。两个模型的读数各允许误差 $\varepsilon$ 时，最小重叠半径为 $d_2/2$。例如 $e^\eta=2$、$\cos\phi=3/5$ 时，$(m_1,m_2)=(3/4,-119/200)$，最近的可行读数为 $(11/20,-79/200)$，距离恰为 $1/5$。
+
+差额 $2b^2-1-m_2=2\sinh^2\eta\sin^2\phi$。在 $s=1/2+\delta+i\gamma$ 的凯莱坐标 $(s-1)/s$ 中，固定非零 $\delta$ 并令 $\gamma\to\infty$，有 $\eta\sim|\delta|/\gamma^2$ 和 $\phi\sim1/\gamma$。此时前两个约束在 $t=0$ 已满足，第三个约束在最小值处取等号，给出差额 $(1+4b)d_2-2d_2^2$。由 $b\to1$ 得 $d_2\sim 2\delta^2/(5\gamma^6)$。在经典 RH 为真的条件下，实际非平凡零点的偏移为零，故未离圈。若允许未知正背景，四元组的有限阶信号可以被掩盖。取 $e^\eta=2$、$\phi=\pi/2$，总权重中的 $8/17$ 分给四元组，其余给单位圆均匀测度。这时 $(m_1,m_2)=(0,-1)$，等同于在 $\pm i$ 等分权重的读数。
+
 数值核对（50 位精度）：对 [@ex-ch34-zero-rotor-sagitta-numbers] 的假想四点（$\eta=0.0079084$，$\phi=0.19902$），$\lambda_{\min}(T_3)=-6.69389\times10^{-6}$，第 2 款的界为 $-6.69158\times10^{-6}$；$\lambda_{\min}(T_4)=-4.02898\times10^{-5}$，第 1 款的下界为 $-3.50293\times10^{-3}$。对 $\eta=0.01,\ \phi=1$，$\lambda_{\min}(T_4)=-1.73392\times10^{-3}$，第 3 款的界为 $-1.59968\times10^{-3}$。这些是关于有限四元组的陈述；对 $\zeta$ 而言，其余零点也进入同一个矩阵，第 1 款的下界方法不再给出显式数值。
 :::
 

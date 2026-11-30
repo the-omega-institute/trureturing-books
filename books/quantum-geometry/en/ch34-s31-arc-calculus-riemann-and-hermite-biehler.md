@@ -496,6 +496,17 @@ For fixed $\phi$ and $N\ge3$, as $\eta\to0$ item 1 behaves like $-\frac23(N-1)N(
 - *Item 2.* For a real coefficient vector $x$ and $g(z)=\sum_kx_kz^k$, with $u'=1/\overline u$, one has $x^{\mathsf T}T_Nx=4\operatorname{Re}\bigl[g(u)\overline{g(u')}\bigr]$. Take $g(z)=(z-e^{i\phi})(z-e^{-i\phi})$, that is $x=(1,-2\cos\phi,1,0,\dots)$ with $\lvert x\rvert^2=2+4\cos^2\phi$. Expanding, $\overline{g(u)}\,g(u')=(e^\eta-1)(e^{-\eta}-1)\bigl(2-e^{\eta-2i\phi}-e^{-\eta+2i\phi}\bigr)$, whose real part is $-4\sinh^2(\eta/2)\cdot2(1-\cosh\eta\cos2\phi)$. The Rayleigh quotient gives item 2.
 - *Item 3.* The quadratic form there equals $4\operatorname{Re}[1\cdot(-1)]=-4$. $\square$
 
+**Two-moment detection of a conjugate quartet (manual derivation).** Normalize the total weight of the four equally weighted points $e^{\pm\eta\pm i\phi}$ to $1$, and write $c=\cosh\eta$ and $x=\cos\phi$. The first two moments are $m_1=cx$ and $m_2=(2c^2-1)(2x^2-1)$. Compare them with moments of a positive measure on the unit circle of total weight $1$, using the maximum modulus of the two moment differences. Averaging the candidate measure with its reflection by complex conjugation makes the candidate moments real without increasing the error. Its first two moments $u,v$ satisfy exactly $|u|\le1$ and $2u^2-1\le v\le1$. Indeed, $u=\mathbb E[\cos\theta]$ and $v=2\mathbb E[\cos^2\theta]-1$. At fixed $u$, the lower boundary comes from $\cos\theta=u$ everywhere, and the upper boundary comes from $\cos\theta\in\{-1,1\}$ with mean $u$. Mixtures attain every intermediate value.
+
+Put $b=|m_1|$. The distance $d_2$ to the unit-circle moments is the least $t\ge0$ satisfying
+$$
+(b-t)_+\le1,\qquad m_2-t\le1,\qquad 2(b-t)_+^2-1\le m_2+t,
+\qquad y_+=\max(y,0).
+$$
+Among candidate values with $|u|\le1$ and $|u-m_1|\le t$, the smallest possible $|u|$ is $(b-t)_+$. At that value, the last two inequalities express whether the available interval for $v$ intersects $[m_2-t,m_2+t]$. If each model's readings admit error $\varepsilon$, their possible readings first overlap at $\varepsilon=d_2/2$. For example, $e^\eta=2$ and $\cos\phi=3/5$ give $(m_1,m_2)=(3/4,-119/200)$. The nearest feasible readings are $(11/20,-79/200)$, at distance $1/5$.
+
+The deficit $2b^2-1-m_2$ equals $2\sinh^2\eta\sin^2\phi$. For $s=1/2+\delta+i\gamma$ in the Cayley chart $(s-1)/s$, fix a nonzero $\delta$ and let $\gamma\to\infty$. Then $\eta\sim|\delta|/\gamma^2$ and $\phi\sim1/\gamma$. The first two inequalities already hold at $t=0$. Equality in the third at the minimum expresses the deficit as $(1+4b)d_2-2d_2^2$. Since $b\to1$, this gives $d_2\sim 2\delta^2/(5\gamma^6)$. Under classical RH the displacement of actual nontrivial zeros is zero and their Cayley images lie on the circle. An unknown positive background can mask the quartet in these two moments. For $e^\eta=2$ and $\phi=\pi/2$, put $8/17$ of the total weight on the quartet and the rest on the uniform circle measure. The resulting pair $(0,-1)$ is also obtained by splitting the weight equally between $i$ and $-i$.
+
 Numerical check (50 digits):
 
 - For the hypothetical quartet of [@ex-ch34-zero-rotor-sagitta-numbers] ($\eta=0.0079084$, $\phi=0.19902$):
