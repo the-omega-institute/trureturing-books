@@ -467,6 +467,24 @@ $$
 
 On the centered error box of side length $2\cdot3/38$, enumerating the $16$ sign patterns gives a positive semidefinite $K$ at every vertex. The center matrix is positive definite. By affinity and convexity every perturbation at radius strictly below $3/38$ retains positive definiteness. The boundary change $(1,-1,1,-1)3/38$ yields $(m_0,m_1,m_2)=(20/19,-5/19,5/76)$. A single-size model with cosine $-1/4$, jump rate $64/95$ and Brownian variance $3/19$ realizes all four readings at this boundary point. This supplies a matching attainable upper bound. The first-contact error radius is half the distance because the two error boxes can meet at the midpoint of the reading vectors.
 
+`ARGUED` Four calibrated readings also constrain the range of jump sizes. Given a proposed range, can a Brownian component account for the rest of the signal? Within the half-period above, map each nonzero jump size to $y=\cos(tx)$ and write the proposed cosine interval as $[l,u]\subseteq[-1,1]$. Divide the weighted measure $(1-y)^2\nu(dx)$ by its total mass $m_0>0$. Its mean and variance are $a=m_1/m_0$ and $s^2=m_2/m_0-a^2$. Consider $s^2>0$, which requires $l<a<u$. Set
+
+$$
+q=a+\frac{s^2}{a-l},\qquad p=\frac{q-a}{q-l},\qquad J=\frac{p}{1-l}+\frac{1-p}{1-q}.
+$$
+
+Check $q\le u$ and $q<1$ before evaluating $J$. Jumps in the proposed interval and a nonnegative Brownian variance reproduce all four readings exactly when both conditions hold and $m_0J\le-\ell_1$. The largest admissible Brownian variance is then $2(-\ell_1-m_0J)/t^2$.
+
+To see the bound, let $Y$ have the normalized weighted law. Taking expectations in $(Y-l)(u-Y)\ge0$ gives $q\le u$. Even if $u=1$, every nonzero jump in the specified half-period has $Y<1$, and positive variance gives $\mathbb E[(Y-l)(1-Y)]>0$, so $q<1$. Assigning weights $p$ and $1-p$ to $l$ and $q$ reproduces the given mean and variance. For $f(y)=1/(1-y)$, let the quadratic $H$ agree with $f$ at $l$ and match its value and derivative at $q$. Putting the terms over a common denominator gives
+
+$$
+f(y)-H(y)=\frac{(y-l)(y-q)^2}{(1-l)(1-q)^2(1-y)}\ge0,\qquad l\le y<1 .
+$$
+
+All distributions with these two moments have the same $\mathbb E H(Y)$. Consequently $\mathbb E f(Y)\ge J$, with equality for the two-point law above. At the lowest frequency, $-\ell_1=bt^2/2+m_0\mathbb E f(Y)$. To attain the bound, divide each weighted mass at $y$ by $(1-y)^2$, split the resulting rate evenly between the two jump directions, and add the computed Brownian variance. Starting from $\ell_1$, the differences $d_0,d_1,d_2$ determine $\ell_2,\ell_3,\ell_4$ in turn, so the construction reproduces every reading.
+
+In the preceding $t=1$ example, $a=-2/5$ and $s^2=9/100$. Taking $l=-1/2$ gives $q=1/2$ and $m_0J=1=-\ell_1$. Equality in the remainder forces support on those two nodes, both of which carry positive weight. Thus any clock reproducing all four readings has an essential supremum of absolute jump sizes of at least $2\pi/3$. The original two-size clock attains it. Over the full half-period, setting $l=-1$ gives $q=-1/4$, $p=1/5$, and $m_0J=37/40$. The maximum Brownian variance for the same observations is $3/20$. Both bounds use readings corrected for instrument response and assume a symmetric Lévy clock.
+
 ### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
 
 At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
