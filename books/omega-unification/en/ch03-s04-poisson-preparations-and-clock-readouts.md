@@ -519,6 +519,16 @@ $$
 
 Then $\Phi_R(p)=J(0,R)-J((1-p)R,pR)+J(pR,(1-p)R)$. As $p$ increases, the first inner disk grows and the second shrinks. Since $dA=2\,dx\,dy/(1+|z|^2)^2$ is positive, the phase angle decreases strictly from $2\pi R^2/(1+R^2)$ to zero.
 
+**When are the two equal-duration routes equivalent in the endpoint readings?** Take the symmetric S split $p=1/2$. The two inner-disk contributions cancel in the formula above, leaving $\Phi=\pi R^2/(1+R^2)$. Starting with the same fiber phase, if the horizontal lift of the outer semicircle arrives at $q_{\rm out}$, the S-arc lift arrives at $q_{\rm out}e^{-i\Phi}$. Both arrive at the same time at a common speed. Apply the same left calibration at the endpoint to send the outer lift to a known $q_*$ and preserve the right phase difference. Choose $R_{q_*}i$ with positive, distinct coordinate magnitudes and use the four gate readings and three equally spaced phases below. Quaternion conjugation doubles the spinor phase angle, so the two common phases differ by $-2\Phi$. Use a shared clock origin and starting phase, or compensate for a known relative difference.
+
+Allow a different unknown Hurwitz gate on each route. The exact endpoint readings can coincide exactly at $R=1$. At that radius $-2\Phi=-\pi$, and a right factor $B$ on the outer route can be matched by $Bi$ on the S route. For finite positive $R$ the phase satisfies $0<\Phi<\pi$, so a zero phase difference cannot occur. With the same gate on both routes, the exact records differ at every finite positive radius. The comparison uses the equal duration, the common endpoint Hopf fiber and the specified readings.
+
+Let $c$ be the imbalance gap bound between distinct gate classes below and put $m=\sqrt{1-\max_j|(R_{q_*}i)_j|^2}$. With gates allowed to differ, any records from different routes are separated by at least
+$$
+\min\bigl(c,\,\sqrt3\,m\min(|\sin\Phi|,|\cos\Phi|)\bigr).
+$$
+Different gate classes are separated by $c$. Within one class the phase difference is $-2\Phi$ or $-2\Phi+\pi$. A total memory-fraction error per reading below one quarter of the lower bound suffices to distinguish the routes. Near $R=1$, the leading term of $|\cos\Phi|$ is $\pi|R-1|/2$. Using the same gate or its compensating right half-turn gives the upper bound $2\min(|\sin\Phi|,|\cos\Phi|)$, so the ideal separation tends to zero in proportion to the radius error. If the radius is assigned by the Cayley calibration $R=|(\rho-1)/\rho|$, taking classical RH as input puts it at this coincidence.
+
 `ARGUED` With the outer endpoint frame calibrated, a signed fiber-phase measurement therefore determines the split at every finite $R$. In that frame choose $j$ as the transverse reference and take the turn from $j$ toward $-k$ as positive. Writing $\Phi=\Phi_R(p)$, the fiber multiplier gives $e^{-i\Phi}j e^{i\Phi}=j\cos(2\Phi)-k\sin(2\Phi)$. Thus one transverse direction reads $\Phi_R(p)$ modulo $\pi$. It identifies every interior split exactly when $R\le1$. For $R>1$ the range contains two angles differing by $\pi$, from distinct equal-time splits with identical transverse readings. At $R=1$ the formula becomes
 
 $$
