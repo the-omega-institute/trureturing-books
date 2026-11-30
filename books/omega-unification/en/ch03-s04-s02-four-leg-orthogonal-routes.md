@@ -192,6 +192,14 @@ For this finite set of centers, smoothness and the global curvature integral all
 $$\kappa(n)=\tfrac52\bigl(1-n_i^4-n_j^4-n_k^4\bigr)$$
 has spherical mean one since each coordinate fourth moment is $1/5$. It vanishes quadratically at every signed axis and is positive away from them. Its difference from the reference curvature has integral zero, so it is an exact two-form on $S^2$. Adding a base potential for that difference gives a smooth principal connection. Every translated native loop above now has $J'_m=O(a^4)$ as $a\to0$. One can obtain exact equality for sufficiently small loops by choosing instead a smooth nonnegative multiplier supported outside neighborhoods of the six axes and normalizing its spherical mean to one. The curvature then vanishes on the projected spanning disks. These connections illustrate how restricting preparations to this collection of frames limits what can be inferred from local phase equality, even though the total Hopf curvature is fixed.
 
+A Hopf holonomy measurement returns $e^{-iJ}$, while the RH Poisson phase $F(t)=\mathbb E e^{it\Gamma}$ uses a real delay. Can a fixed linear calibration $t=\lambda J$, $\lambda>0$, define a readout on the whole circle? Periodicity would require $F(2\pi\lambda)=1$. The real part of each unit phase is at most one, so every positive-mass ordinate would then satisfy $\lambda\Gamma\in\mathbb Z$. The distinct positive ordinates under RH grow in number faster than linearly in height, as in the simple-zero count used above, whereas a fixed lattice has only linearly many sites. A full-support Poisson preparation therefore requires a choice of real lift for that linear calibration. Small loops around a fixed preparation have a continuous branch through zero. A winding measurement would extend it to larger experiments.
+
+There is also a choice that the circle-valued phase alone can support. For an orientation-insensitive clock use
+$$C(J)=1-\Re F\bigl(2\lambda\sin(J/2)\bigr).$$
+This is $2\pi$-periodic since $\Re F$ is even. For this scalar readout the short-delay cusp on the full signed spectrum yields, for $m=2,4$ and $c_m=\lim J_m/a^2$ given above,
+$$\frac{C(J_m)}{a^2\log(1/a)}\longrightarrow A\lambda |c_m|.$$
+The two broken routes give different positive coefficients and the direct return gives zero. This arithmetic readout presupposes the stated coupling between a measured geometric phase and a clock delay.
+
 `ARGUED` Averaging the two time contrasts from conjugate preparations measures the second spatial derivatives of the clock at the identity spinor. Use the local chart $x=\operatorname{Im}q$ and let $H$ be the Hessian at the origin of a positive $C^2$ clock field. For a clock with $f(q)=f(\bar q)$ the two contrasts already agree. Let $Z_R$ be the limit of their average divided by $Ka^4$ as $a\to0$ after the change of axes $R$. On the $A>B$ branch above, $2Z_R=\operatorname{tr}(HRQR^{\mathsf T})$, where
 
 $$
