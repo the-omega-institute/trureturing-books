@@ -37,6 +37,26 @@ $$
 
 Here the unnormalized reading uses the original spectrum's unit total mass. The rejected mass is $O(t)$, so restoring the conditional normalization changes only the higher-order remainder. Substitution of $T$ gives the stated expansion.
 
+## Zero Heights for Individual Native Words {#ou-s3-native-single-word-zero-height}
+
+`ARGUED` Assume the classical Riemann hypothesis. Draw one positive zero ordinate $0<\gamma\le T$ with equal weight per analytic multiplicity and use it for the entire route. The unrounded rational pair and the fixed rounded pair use the same first-prime phase $x=\gamma\log 2/(2\pi)\bmod 1$. Write $\nu_T$ for its law. At step $j$, starting with $j=0$, select $g$ when $\cos(2\pi 2^j x)\ge0$ and $h$ when it is negative. [Binary selection of the same-clock loops](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)
+
+Fold the circle onto $[0,1]$ by $u=2\operatorname{dist}(x,\mathbb Z)$. Doubling on the circle then induces the tent map $u\mapsto 2\min(u,1-u)$. Its first letter is $g$ for $u\le1/2$ and $h$ for $u>1/2$. Starting with $[0,1]$, read the prescribed word backwards and take the inverse branch for each letter. For $g$ use $v\mapsto v/2$ with $0\le v\le1$. For $h$ use $v\mapsto1-v/2$ with $0\le v<1$, since the zero cosine at $u=1/2$ selects $g$. Each step halves the interval length and the branch domains settle endpoint membership. Thus each depth-$d$ word $w$, $d\ge1$, occupies one folded interval $I_w$ of length $2^{-d}$. Its preimage $A_w$ on the circle consists of at most two arcs. The two lifts $x=u/2$ and $x=1-u/2\bmod1$ each halve length, giving total circle length $2^{-d}$.
+
+Take the prime-$2$ marginal in the six-prime smoothing argument, with the same normalized squared Fejér kernel $K_m$ of bandwidth $H\asymp\log T$. On this coordinate the explicit formula gives $\sum_{1\le |k|\le H}|\widehat\nu_T(k)|=O(1/\log T)$. Thus $\nu_T*K_m$ has density $1+O(1/\log T)$ uniformly relative to uniform circle measure. An independent shift $Z$ drawn from $K_m$, with circle distance $\|Z\|$ from zero, satisfies $\Pr(\|Z\|\le H^{-1})\ge c_0>0$ and $\mathbb E\|Z\|=O(H^{-1})$. [Six-prime explicit formula and smoothing estimates](ch03-s04-poisson-preparations-and-clock-readouts.md)
+
+Let $B_r$ be the closed $r$-neighborhood of the at most four endpoints of $A_w$. Its circle length is at most $8r$. From $B_r$ a shift of length at most $H^{-1}$ lands in $B_{r+H^{-1}}$, so $c_0\nu_T(B_r)\le(\nu_T*K_m)(B_{r+H^{-1}})=O(r+H^{-1})$. For a fixed shift $z$, membership in $A_w$ can change only from a starting point in $B_{\|z\|}$, including ties. Averaging over shifts and integrating the smoothed density over $A_w$ gives
+
+$$
+\left|\nu_T(A_w)-2^{-d}\right|=O(1/\log T).
+$$
+
+The constant is independent of $w$ and $d$. Hence $\log T\ge C2^d$ gives every prescribed word mass at least $2^{-d-1}$ and covers all depths $1\le d\le\lfloor\log_2(\log T/C)\rfloor$ at the same height. For arbitrary events of depth $d$ over the $64$ gates, the six-prime law gives a total variation bound of $O((2^d+1)/\log T)$. Such an event can involve every cut at every step.
+
+To allow for readout error, restrict $I_w$ to its middle half. Its circle preimage has length $2^{-d-1}$ and still has at most four endpoints. The same estimate, with a larger $C$, gives this set mass at least $2^{-d-2}$. The middle half is at distance at least $2^{-d-2}$ from either end of $I_w$. Since folding is $2$-Lipschitz, an error of less than $2^{-d-3}$ in the initial circle phase preserves the entire word. For an ordinate estimate it suffices that $|\widehat\gamma-\gamma|<(2\pi/\log 2)2^{-d-3}$.
+
+The Riemann–von Mangoldt count gives $N(T)\asymp T\log T$. Subtracting the counting formula with its $O(\log t)$ remainder at $\gamma+1$ and $\gamma-1$ bounds the analytic multiplicity by $m_\gamma\le N(\gamma+1)-N(\gamma-1)=O(\log(T+2))$. Under the height condition above, divide the zero count in the middle half by this multiplicity bound. Each word then has at least $cT2^{-d}$ distinct ordinates with the stated phase margin. Let $R$ be the largest number of occurrences of any complete word in the equal-weight list. The additional condition $T\ge C'R2^d$ supplies a different ordinate for each occurrence of that word. Distinct complete words have disjoint phase sets, so all ordinates selected for the list are distinct. [Riemann–von Mangoldt count in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
 ## Rational rotational steps under the full signed zero spectrum {#ou-app-pade-arc-error}
 
 The [Euler and Cayley comparison](ch03-s04-poisson-preparations-and-clock-readouts.md) uses the unwrapped angle $\phi=\omega\Gamma$ for a draw from the full signed Poisson zero law, with fixed $\omega\ne0$. For a fixed finite mixture of centers, assign each signed zero occurrence its usual probability $W(\gamma)$ and put $A=\sum_j p_j a/Z_a(u_j)>0$. The paired positive-ordinate weight is $W(\gamma)+W(-\gamma)=2A/\gamma^2+O(\gamma^{-4})$. Classical RH supplies the real signed ordinates in this preparation. The positive zero count is $N_+(T)=T\log T/(2\pi)+O(T)$.
@@ -117,6 +137,38 @@ Partition $[192\pi K,384\pi K]$ into $48K$ cells of length $4\pi$. At most $24K$
 Here RH also contributes its local zero-count control. The counting remainder $O(\log T/\log\log T)$ used in Chapter 3 implies that each retained ordinate interval, of common positive length $\pi/(6|\omega|)$ at height comparable to $K$, contains order $\log K$ zeros uniformly in its position. Their Poisson weights per occurrence are bounded below by a fixed multiple of $K^{-2}$. Summing over at least $24K$ disjoint retained intervals gives both expected losses a lower bound proportional to $\log K/K$ uniformly in the fixed response. The chord upper bound already obtained applies to the projective deficit by $\sin^2D\le4\sin^2(D/2)$. [RH zero-count bound](https://arxiv.org/pdf/1503.00955)
 
 This comparison fixes a polynomial degree cost and the original Poisson probability law. Rational coefficient construction, bit complexity, and the physical preparation of the unwrapped phase are additional implementation questions.
+
+**The second coefficient at fixed approximation order.** Keep the fixed Padé order $r$, write $m=2r+1$, $\kappa=[r!/(2r)!]^2/m$, $B=N^{(m-1)/m}/|\omega|$ and $\eta=2/[(m-1)(m+2)]$. Let $E_N$ be the mean squared oriented chord of the two original unwrapped endpoints. Let $J=2\kappa^{1/m}\Gamma(1-1/m)\cos(\pi/(2m))$ and $\psi$ be the Euler Gamma function's logarithmic derivative. Its next coefficient is
+
+$$
+E_N=\frac{AJ}{\pi B}(\log B+C_r)+O(B^{-1-\eta}\log B),\qquad
+C_r=1-\log(2\pi)+\frac{\psi(1-1/m)-\log\kappa+(\pi/2)\tan(\pi/(2m))}{m}.
+$$
+
+`ARGUED` Write $g(x)=2(1-\cos(\kappa x^m))$ and $\epsilon=N^{-1/m}$. The Padé phase identity and its even norm polynomial give $y-f_r(y)=\kappa y^m+O(y^{m+2})$ near zero. On $x\le B^\eta$ the squared-chord difference between the actual $N$-step phase and $g(x)$ is therefore $O(\epsilon^2 x^{m+2})$. Summing against the paired weights on ordinates up to $B^{1+\eta}$ costs $O(\epsilon^2 B^{\eta(m+1)}\log B/B)$, using the zero-count bound. Above that height boundedness of the chord gives a tail $O(B^{-1-\eta}\log B)$. The chosen $\eta$ balances the two errors.
+
+Replacing the paired weight by $2A/\gamma^2$ costs $O(B^{-3}\log B)$ since $g(x)=O(\min(x^{2m},1))$. Write the positive count as its Riemann–von Mangoldt main term plus an $O(\log t)$ remainder. Integrating the latter by parts for $g(t/B)/t^2$, truncated at $B^{1+\eta}$, costs $O(B^{-2}\log B[1+B^{\eta(m-2)}])$. Indeed the rescaled derivative is $O(x^{2m-3})$ near zero and $O(x^{m-3}+x^{-3})$ at infinity. The counting error is within the claimed remainder because $\eta(m-1)<1$. Extending the main integral to infinity then gives
+
+$$
+\frac{A}{\pi B}\int_0^\infty g(x)\big[\log B+\log(x/(2\pi))\big]\frac{dx}{x^2}.
+$$
+
+For $s$ near one the same damped Gamma integral used above yields
+
+$$
+M(s)=\int_0^\infty g(x)x^{-1-s}dx
+=\frac{2\kappa^{s/m}}{s}\Gamma(1-s/m)\cos\frac{\pi s}{2m}.
+$$
+
+Boundedness at infinity and the order $x^{2m}$ at zero justify differentiation with the additional logarithm. The coefficient of the constant term in the bracket is $-M'(1)-\log(2\pi)M(1)=JC_r$, proving the formula.
+
+For the real projective fidelity of the same unit spinors, the loss is $1-\kappa_{\rm proj}=\sin^2D$, where $D$ is the unwrapped phase defect. Since $4\sin^2D$ is the oriented chord square for doubled endpoints, its expectation is exactly one quarter of $E_{2N}$ evaluated at frequency $2\omega$. The step argument is unchanged, while the new scale is $2^{-1/m}B$. Hence
+
+$$
+\mathbb E[1-\kappa_{\rm proj}]=\frac{2^{1/m}AJ}{4\pi B}\big[\log B+C_r-\tfrac1m\log2\big]+O(B^{-1-\eta}\log B).
+$$
+
+The two losses have different exact coefficients and both depend on the same original full-spectrum law. The proof of this fixed-order expansion uses the ordinary global zero-count remainder after the real signed ordinate law is specified by RH.
 
 ## Three-time memory and independent record counts {#ou-app-window-memory}
 
