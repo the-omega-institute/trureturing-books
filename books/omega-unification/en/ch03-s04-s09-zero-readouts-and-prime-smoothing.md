@@ -406,6 +406,16 @@ The fourth difference cancels the Brownian part. With $y=\cos(tx)$ the cosine ad
 
 Omitting $3t$ can conceal a mixture. Take $t=1$, zero Brownian variance and symmetric jumps of sizes $\pi/3$ and $2\pi/3$ at rate $1/2$ each. Then $\ell_1=-1$, $B(1)=5/2$ and $B(2)=9/2$. These three frequencies also fit a single-jump-size clock exactly. Its cosine is $c=3/(2\sqrt5)-1$, its rate is $(5/4)/(1-c)^2$ and its Brownian variance is $2-(5/2)/(1-c)>0$. With the additional reading at $3t$, the original mixture gives $m_0=5/4$, $m_1=-1/2$ and $m_2=5/16$, so its determinant is $9/64$. The single-size prediction is zero. The test uses calibrated characteristic values. An independent Gaussian convolution of unknown resolution also cancels in the fourth difference.
 
+`CERT` For this two-size example the smallest maximum coordinate difference from $(\ell_1,\ell_2,\ell_3,\ell_4)$ to any single-size model with nonnegative Brownian variance is exactly $3/38$. Thus if each side can incur arbitrary errors of at most $\eta$ in each coordinate, the two prediction boxes are disjoint for $\eta<3/76$ and can first meet at equality.
+
+To check this value, form $K=\left(\begin{smallmatrix}m_0&m_1\\m_1&m_2\end{smallmatrix}\right)$. A perturbation $(a,b,c,d)$ in the four log readings changes the three moments, in order, by
+
+$$
+(-8a+2b)/4,\qquad (7a-4b+c)/4,\qquad(-12a+8b-4c+d)/8 .
+$$
+
+On the centered error box of side length $2\cdot3/38$, enumerating the $16$ sign patterns gives a positive semidefinite $K$ at every vertex. The center matrix is positive definite. By affinity and convexity every perturbation at radius strictly below $3/38$ retains positive definiteness. The boundary change $(1,-1,1,-1)3/38$ yields $(m_0,m_1,m_2)=(20/19,-5/19,5/76)$. A single-size model with cosine $-1/4$, jump rate $64/95$ and Brownian variance $3/19$ realizes all four readings at this boundary point. This supplies a matching attainable upper bound. The first-contact error radius is half the distance because the two error boxes can meet at the midpoint of the reading vectors.
+
 ### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
 
 At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
