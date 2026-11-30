@@ -28,57 +28,6 @@ $$
 
 If two words close, each unit axis maps to itself up to sign. Their inner product is $-1/3$, so its invariance forces the two signs to agree. Two positive signs give the identity rotation. Two negative signs give a half-turn about the common normal. For the first two axes take the normal $(0,1,-1)/\sqrt2$. The formula above gives return distance $\sqrt2$ on the third circuit at every unit input for this half-turn. If all three words close, the three independent axes must carry the same sign. Taking all signs negative would give determinant $-1$, so $R$ is the identity and $u=\pm1$. All gates then act as originally calibrated. Any two distinct body diagonals admit the half-turn just described, making three tests minimal within this family of four-gate commutators. The conclusion assumes the same left multiplication throughout the negative component and a full signed return reading.
 
-### Exact Comparison Constants for Linear Orientation Readouts {#ou-s3-native-linear-sharp-comparisons-calculation}
-
-`ARGUED` Take a linear readout $F(X)=a_0+\operatorname{tr}(M^{\mathsf T}X)$. Haar orthogonality of the rotation entries gives $\|F-a_0\|_2^2=\|M\|_{\mathrm F}^2/3$. The rational equal-clock loop pair before rounding is represented by $g=(43,-13,-19,11)/50$ and $h=(43,-25,-1,5)/50$. Write $R_rF(X)=F(Xr)$ and set $d=g^{-1}h$ and $e=g^{-1}dg$. The unit quaternion lifts of the relative rotations are
-
-$$
-\begin{aligned}
-d&=(562,-108,246,51)/625,\\
-e&=(14050,2571,4428,4530)/15625 .
-\end{aligned}
-$$
-
-Let $u,v$ be the unit directions of the imaginary parts of these lifts. The two rotations have the same angle $\alpha$, with $\sin(\alpha/2)=\sqrt{74781}/625$. The right average $\Pi_u^R$ over rotations about $u$ retains the component of each row of $M$ along $u$. On the plane perpendicular to $u$, both singular values of $I-d$ equal $2\sin(\alpha/2)$. Thus
-
-$$
-\|F-\Pi_u^R F\|_2
-=\frac{625}{2\sqrt{74781}}\|F-R_dF\|_2 .
-$$
-
-For $gg$ versus $gh$ and $gg$ versus $hg$, put $A=\|F-R_dF\|_2$ and $B=\|F-R_eF\|_2$, respectively. The quaternion coordinates give $m_0=u^{\mathsf T}v=662/1187$ and $c=\cos\alpha=241063/390625$. The symmetric translation average acts on the column index by
-
-$$
-S_1=cI+\frac{1-c}{2}(uu^{\mathsf T}+vv^{\mathsf T}).
-$$
-
-The matrix $uu^{\mathsf T}+vv^{\mathsf T}$ has eigenvalues $1+m_0,1-m_0$ along $u+v,u-v$ and zero in the perpendicular direction. The smallest eigenvalue of $4(I-S_1)$ is therefore $2(1-c)(1-m_0)=5292/15625$. The Dirichlet form for the sum of the two squared differences gives
-
-$$
-\|F-a_0\|_2\le\frac{125}{42\sqrt3}\sqrt{A^2+B^2}.
-$$
-
-Take $b=(u+v)/\|u+v\|$ and any unit vector $w$. The readout $F(X)=w^{\mathsf T}Xb$ attains equality. If the initial frames can be set externally, the equally weighted rule on the twelve Hurwitz rotations gives $A^2$ and $B^2$ exactly.
-
-#### Extension to Spin Two
-
-Suppose the rotations have common angle cosine $0<c<1$ and the absolute inner product of their axes is $m<1$. The symmetric translation average includes both directions, so choose the signs of the axes to give inner product $m$. In bisector coordinates write $u=(a,b,0)$ and $v=(a,-b,0)$, with $a^2=(1+m)/2$ and $b^2=(1-m)/2$. Put $k=1-c$ and $s^2=1-c^2$. The largest spin-one eigenvalue is $\lambda_1=c+ka^2$.
-
-Spin two acts on real symmetric trace-free tensors. The coordinate-axis half-turns permute the two rotations and their inverses, so the symmetric translation average commutes with the half-turns. The diagonal plane and the three off-diagonal coordinates have distinct sign patterns under those turns, giving one two-dimensional block and three one-dimensional blocks. Use Rodrigues' formula in the action $Q\mapsto RQR^{\mathsf T}$. With $p=c+ka^2$ and $q=c+kb^2$, the three off-diagonal eigenvalues are
-
-$$
-c+2k^2a^2b^2,\qquad pc-s^2b^2,\qquad qc-s^2a^2.
-$$
-
-The first is at most $c+k^2/2<c+k/2\le\lambda_1$, and the other two are at most $c<\lambda_1$. The diagonal block is the entrywise square of any of the rotation matrices. It is symmetric and doubly stochastic. The weights joining the third coordinate to the first two are $s^2b^2,s^2a^2$, respectively, so its Laplacian form on a zero-sum vector $x$ is at least
-
-$$
-s^2b^2\big((x_1-x_3)^2+(x_2-x_3)^2\big)
-=s^2b^2(\|x\|^2+3x_3^2).
-$$
-
-Since $s^2b^2=(1+c)(1-\lambda_1)>1-\lambda_1$, the diagonal block on the zero-sum space also has eigenvalues strictly below $\lambda_1$. For the specified rational loop pair, the same inequality therefore holds after subtracting the Haar mean of any readout of bandwidth at most two, with sharp constant $125/(42\sqrt3)$. The linear readout above still attains equality.
-
 ## Finite-precision return tests
 
 `ARGUED` How tightly do three finite-precision return readings constrain a frame already calibrated near its reference? Suppose an independent calibration places the principal angle of $R$ in $\beta\in[0,\pi/2]$. Write $E$ for the largest signed spinor chord residual on the three circuits above. Over all rotations with this fixed angle,
