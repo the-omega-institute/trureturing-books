@@ -2,7 +2,7 @@
 
 记 $\gamma_n$ 为按重数排列的第 $n$ 个正零点的纵坐标。从[第 3.4 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4)围绕 $\gamma_{11431}$ 的有限窗口出发，这里在经典黎曼猜想下允许抽取全部零点的正负高度。选定中心后，按下文归一化的泊松权重抽样。若开放多个中心，先抽中心，再按给定中心的分布抽取正负纵坐标。味概率与时钟强度都对这一次抽样取平均。
 
-圆弧路径的几何检验包括[恒速计时与平行输运](#ou-isotropic-speed-transport)，以及[各向同性弧对的终点与霍普夫观测](ch03-s04-s01-isotropic-arc-pair-observations.md)。从输运差到素数读数的推导见[零点谱读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)。有序输运与端点辨识见[旋子时钟与原生门读数](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)。
+圆弧路径的几何检验包括[恒速计时与平行输运](#ou-isotropic-speed-transport)，以及[各向同性弧对的终点与霍普夫观测](ch03-s04-s01-isotropic-arc-pair-observations.md)。从输运差到素数读数的推导见[零点谱读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)。有序输运与端点辨识见[旋子时钟与原生门读数](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)。独立细分下的素数读数见[可拼接的平滑窗口](ch03-s04-s11-composable-smoothing-windows.md)。
 
 **在完整零点谱上，正核能给选定壳层多大的权重？** 假设经典黎曼猜想成立，把每个非平凡零点按重数写成 $1/2+i\gamma$。取 $a>0$ 和实中心 $u$，将完备函数 $\xi$ 在高度 $\gamma$ 与 $-\gamma$ 处的零点配对。对配对后的阿达马乘积取对数导数，得到精确归一化
 $$
