@@ -13,6 +13,63 @@ $$
 
 设两腿时长占比固定为 $p,1-p$，$0<p<1$，即 $\cos a=e^{-ph},\cos b=e^{-(1-p)h}$。当 $h\downarrow0$，有 $d_*/h\to 2\sqrt{p(1-p)}$；等分时极限为 $1$。所以只读这个共同的时钟并抹去次序，会在有向端点上产生线性阶的不可消除误差。保留次序后可以分别以 $Q_+$、$Q_-$ 为直弧终点。上述实位移的拼接结论与这种旋子观测可以在同一实验中分别检验。
 
+<a id="spinor-ou-native-ternary-descent"></a>
+
+`ARGUED` 在给读数类套用拼接估计前，先要确认类本身能相乘。[原生 Hopf 纤维的算术比较](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L201)用带符号有理单位旋子群 $G$、三个坐标圆 $T_i,T_j,T_k$ 及其生成群 $K$，给出被全部原生双侧门保持的等价关系 $x\sim y\iff x^{-1}y\in K$。这是一种门作用下的商。若还要求 AXIOM-Ω 迁移 $[x,y,z]=xy^{-1}z$ 在类上与代表元无关，则必须且只须 $K\triangleleft G$。充分性来自商群运算；必要性来自取中槽为 $1$ 恢复乘法，再把 $n\sim1$ 左乘 $g$、右乘 $g^{-1}$，得到 $gng^{-1}\sim1$。这正是[《OMEGA MATH》§1.3“把整行相同的点合成一类”的正规性判据](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/omega-math/zh/ch01-axiom-omega-and-cic.md?plain=1#L310)。
+
+在此不受分母限制的 $G$ 中，$K$ 并不正规。坐标圆的本原方程 $A^2+B^2=C^2$ 模 $3$ 表明每个生成元的坐标分母都与 $3$ 互素。该性质在四元数乘法下保持，所以所有 $K$ 元素均如此。取
+
+$$
+r=(1+2i+2j)/3,\qquad N(r)=1,\qquad
+r^{-1}ir=(i+8j+4k)/9\notin K.
+$$
+
+由于 $i\in K$，有 $1\sim i$，但 $[1,1,r]=r$ 与 $[i,1,r]=ir$ 不等价：其相对旋子正是上式。因此把一个输入换成等价代表元，就改变了输出类。有序缝合不能修复这个代数歧义；在这样的类上，连待比较的乘积都尚未定义。具有恰好这些整行类、又在全部左右平移下不变的保真度也不存在，否则上述正规性判据会迫使 $K$ 正规。
+
+这项反例的载体边界是实质性的。换成实单位旋子载体 $G_{\mathbb R}$ 及其由三个实坐标圆生成的 $K_{\mathbb R}$ 后，欧拉分解给出 $K_{\mathbb R}=G_{\mathbb R}$，只剩一类，无法保留法则 III 的非交换性。在分母与 $3$ 互素的有理子群上，[模 $3^n$ 三类商](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L201)来自包含 $K$ 的正规核 $\rho_1^{-1}(A_3)$，能够三元拼接；它不声称原来的 $K$ 正规。在任意非零有理四元数的射影群上，[约化范数特征 $\chi_3$](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L186)则给出二元商。这两个有限商都是阿贝尔的，都丢失了非交换输运所需的信息。RH 及其零点选门分布不改变这几项确定性代数事实；将谱平滑与极小圆弧输运视作同一可复合观测，还须给出保留足够信息的映射及其制备、误差假设。
+
+<a id="spinor-ou-twelve-reference-composition"></a>
+
+**保留十二条参考后，哪些读数类能复合？** `ARGUED` [十二原生参考的 RH 均值表](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout) $F$ 在 $\mathcal P=\mathbb H(\mathbb Q)^\times/\mathbb Q^\times$ 上单射。它识别的是中心标量倍数，故可在其像上定义
+
+$$
+\mathcal T(F(x),F(y),F(z))=F(xy^{-1}z).
+$$
+
+换用代表元 $ax,by,cz$，其中 $a,b,c\in\mathbb Q^\times$，只会把输出乘以 $ac/b$，所以该运算无歧义。它通过反演投影、计算射影乘积、重新编码实现，不是对十二个数逐项作乘法。这一完整射影观测没有上述 $qK$ 商的代表元障碍。
+
+群的消去律给出 $[x,x,z]=z$、$[x,z,z]=x$；结合律给出 $[[x,y,z],u,v]=[x,y,[z,u,v]]=xy^{-1}zu^{-1}v$。这证明法则 I。解码后的 $\kappa(x,y)=\operatorname{tr}(P_xP_y)$ 为有理数，取值在 $[0,1]$，对称且恰在两射线相同时等于一，在 $1,i$ 处达到零。任意非零四元数的左右乘法都是欧氏相似变换，故两侧迁移保持 $\kappa$。对任意有限有理系数 $c_j$，
+
+$$
+\sum_{j,k}c_jc_k\kappa(x_j,x_k)
+=\left\|\sum_jc_jP_{x_j}\right\|_{\rm F}^2\ge0.
+$$
+
+这补齐法则 II 的 Gram 正性；算术均值 $F$ 本身不充当有理保真度。次序也没有丢失：取 $u=(1+i+j+k)/2$，则 $ui=(-1+i+j-k)/2$、$iu=(-1+i-j+k)/2$ 正交。因此 $[u,1,i]\ne[i,1,u]$，两输出表相距 $D/\sqrt6$。这给出法则 III 的次序敏感性；该法则另要求的自由度与特征秩极小性仍是独立问题，十二个设置不声称最少。
+
+复合还能在同一均方根分数度量中控制误差。投影恒等式给出
+
+$$
+\delta(x,y):=\sqrt{1-\kappa(x,y)}
+=\frac{\|P_x-P_y\|_{\rm F}}{\sqrt2},\qquad
+d_F(x,y)=\frac D{\sqrt6}\delta(x,y).
+$$
+
+Frobenius 范数的三角不等式使 $\delta$ 成为射影空间上的度量。左右乘法的相似性使其双侧不变；求逆在射影上就是四元数共轭，也保持该度量。依次替换 $xy^{-1}z$ 的三个输入便得
+
+$$
+d_F([x,y,z],[x',y',z'])
+\le d_F(x,x')+d_F(y,y')+d_F(z,z').
+$$
+
+固定其余两槽时，每一槽实际上都是等距映射，因而逐槽 Lipschitz 常数恰为一。这与原生续接对固定表的标签置换相容，不因精确续接而放大既有误差。
+
+设第 $j$ 个输入的真实表和所选可行射影拟合表都在同一报告的均方根误差半径 $\varepsilon_j$ 内。可行指拟合表确实属于 $F(\mathcal P)$；任意带噪十二元组未必如此。三角不等式先给出每个输入的 $d_F$ 误差至多 $2\varepsilon_j$，再由复合界得到输出表误差至多 $2\sum_{j=1}^3\varepsilon_j$；共同半径 $\varepsilon$ 时为 $6\varepsilon$。这是已有报告误差界下的确定性保证，不提供可行拟合的存在性、采样置信度或额外输出测量的误差。标定与制备误差也须计入报告预算。
+
+对两个指定的不同候选射线，闭均方根误差球恰在 $2\varepsilon<d_F(x,y)$ 时不相交，等号时两张表的中点同时兼容。正交射线达到最大距离 $D/\sqrt6$，相同射线给出零距离；上面的输出误差也可用这个直径截断。射线 $[1+ti]$ 在非零有理数 $t\to0$ 时趋于 $[1]$，所以不存在区分全部不同输入的统一正误差半径。
+
+这里的复合恢复的是射影端点。平方比较始终识别 $q$ 与 $-q$，不能替代下文带符号输运的符号检验。同一射影端点的不同路径仍须沿途的钟或姿态读数。若每次重新抽取一个未保留标签的随机端点，均值表只确定 $\mathbb E P_q$，一般不确定其分布及三输入乘积的分布。例如，四条轴向射线的均匀分布与八条八分体射线的均匀分布都有 $\mathbb E P_q=I_4/4$；另两输入固定为 $1$ 时，输出分布仍然不同。后面的共享端点多次读数处理的是另一项观测任务。共同四元数乘法标架与物理比较契约也仍按模型假设保留。
+
 `ARGUED` 保留门次序时，可以在旋子群本身重做拼接检验。固定一条有向路径及其几何时间参数。对每个子区间 $[u,v]$ 给出单位四元数读数 $A_{u,v}$，取 $A_{u,u}=1$，采用弦距离 $d(P,Q)=\|P-Q\|$。若任意 $u<v<w$ 都满足
 
 $$
@@ -145,6 +202,18 @@ $$
 上述矩阵界也控制带辅助系统的最优判别。秩至多二的实 Bloch 矩阵可用输入和输出旋转化为 $\operatorname{diag}(a,c,0)$，其中 $a\ge|c|$。对湮灭恒等算符的差映射，这等于恒等共轭与三种 Pauli 共轭的带符号和，系数依次为 $(a+c,a-c,-a+c,-a-c)/4$。绝对值之和是 $a$，而沿第一轴的纯态达到 $a$，所以 diamond 范数等于最大奇异值。两个经典输出块的迹范数相加，于是一位时的上界为 $(1-\lambda)/\sqrt2$。同理，门前差映射的范数是 $1-\lambda$，抽门并附上标签是共同的信道后处理，故任意位数都受这个上界约束。
 
 沿 $i$ 极化时，$R_s i$ 等概率取 $\pm j,\pm k$。一位记录它在 $(j+k)/\sqrt2$ 上的投影符号，据此校正测量结果，得到极化差 $(1-\lambda)/\sqrt2$。两位记录完整的有符号方向，沿该方向测量即得 $1-\lambda$。因此等先验下的单次最优成功率为 $1/2+D_b/4$。[随机右卦与经典标签的手工推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7289078969)
+
+`ARGUED` 擦去全部门标签后，能否仅凭两个输出自旋区分这两条等时路线？每份独立制备为 $+i$ 本征态。给定右旋子，输出为 $\rho_t(n)=(I+t\sigma_n)/2$，其中 $\sigma_n$ 是沿 $n=R_s i$ 的 Pauli 算符，一次与两次测量路线的 $t$ 分别为 $1,\lambda$。对均匀的 $n\in\{\pm j,\pm k\}$ 取平均，单份输出在两路均为 $I/2$。
+
+第二份以概率 $q$ 复用第一份的门，否则独立均匀抽门。独立抽门给出 $I/4$。复用时，展开 $\rho_t(n)^{\otimes 2}$ 并对方向取平均，线性项抵消，留下 $I/4+t^2(\sigma_j\otimes\sigma_j+\sigma_k\otimes\sigma_k)/8$。两个 Pauli 乘积可交换，其和的谱为 $2,0,0,-2$，所以两路平均态之差的迹范数为 $q(1-\lambda^2)/2$。等先验的最优成功率为 $1/2+q(1-\lambda^2)/8$。分别沿 $j$ 测量两份即可达到此值。两路的符号乘积期望分别为 $q/2$ 与 $q\lambda^2/2$，故同号时猜一次路线，异号时猜两次路线。例如 $\lambda=4/5$、$q=3/5$ 时，成功率为 $527/1000$。当 $q>0$ 且 $\lambda<1$ 时，两份是这组固定制备下实现严格优于随机猜测的最少份数。
+
+若全部 $N$ 份复用同一个未知门，检验总自旋是否落在完全对称子空间，并在检验通过时猜一次路线。一次路线的纯态张量幂总能通过。写 $p=(1+\lambda)/2$、$h=(1-\lambda)/2$。在 $n$ 的本征基中，每个含 $k$ 个负号的积态在完全对称子空间上的投影权重是 $1/\binom Nk$，正好抵消该类积态的个数。因此两次路线的通过概率为 $\sum_{k=0}^N p^{N-k}h^k$。即使告知观察者 $n$，两路也只有在全为正号时才会混淆，此时最优判定为一次路线。于是不知方向时的最优等先验误判率满足
+
+$$
+\frac12 p^N\le P_{\rm err}^*(N)\le\frac12\sum_{k=0}^N p^{N-k}h^k\le\frac{N+1}{2}p^N.
+$$
+
+两界给出同一误判指数 $\lim_{N\to\infty}-N^{-1}\log P_{\rm err}^*(N)=-\log p$。 [复用门的两份态与对称性检验推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290445116)
 
 ## 3.4.1.1.10.2 哪些原生输入或有理输入能识别随机双侧门？ {#spinor-ou-bilateral-gate-shared-inputs}
 

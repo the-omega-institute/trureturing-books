@@ -548,7 +548,7 @@ $$
 左竖边向下取向，因此以 $\zeta'/\zeta$ 写出的轮廓积分，经归一化后，这条边的贡献等于上式积分乘以 $1/(2\pi)$。取 $x=e^{|t|}$ 并除以 $\sqrt{x}$ 后，两项分别由 $V$ 和 $(1+\log V)/|t|$ 的常数倍控制。
 
 ::: {.theorem #thm-ch34-landau-inclusive-cutoff title="含端点的 ζ 零点相位和的一致界" lean="D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope"}
-假设 RH。存在绝对常数 $C>0$，对所有实数 $V>1$ 和 $t\ne0$ 有
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。存在绝对常数 $C>0$，对所有实数 $V>1$ 和 $t\ne0$ 有
 
 $$
 |F_V(t)|\le C\left[V+e^{|t|/2}(1+|t|)^2+\frac{\log V}{|t|}\right].
@@ -779,7 +779,7 @@ $$
 固定一个傅里叶变换支撑在 $[-1,1]$ 上的实值 Schwartz 函数 $g$，以 $p=|\widehat g|^2$ 测试频带轮廓。$p$ 连续、有界、可积，且在频带外为零。对充分大的 $H$ 有 $L>0$。因为 $\int_{\mathbb R}e^{-2L|\alpha|}\,d\alpha=1/L$，误差对测试积分的影响至多为 $B\|p\|_\infty/L+e(H)\|p\|_1$。这两项均趋于零。对归一化指数峰作代换 $v=L\alpha$，被积函数成为 $e^{-2|v|}p(v/L)$。由连续性和控制收敛，峰的贡献趋于 $p(0)$。上一证明所用的方差极限与有界计数误差给出的方差上界因此仍然适用。完整证明由 Lean 内核检查。
 :::
 
-Baluyot、Goldston、Suriajaya 与 Turnage-Butterbaugh 的公式 (1.4) 给出上式的两类误差，其中 $e(H)=O(L^{-1/2})$。其统计量以复零点之差为变量。由黎曼假设将零点限制在临界线上后，交换有序对的两项可将该统计量化为纵坐标的余弦和。由偶性，频带估计从 $[0,1]$ 延伸到 $[-1,1]$。因此在此识别下，ζ 零点计数与两项主项之差在每个实数尾部无界。碰撞定理还需要独立的长频带估计。 [单位频带公式 (1.1)–(1.4)](https://arxiv.org/html/2306.04799v1#S1.E4)
+Baluyot、Goldston、Suriajaya 与 Turnage-Butterbaugh 的公式 (1.4) 给出上式的两类误差，其中 $e(H)=O(L^{-1/2})$。其统计量以复零点之差为变量。由 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 可知非平凡零点都在临界线上，故交换有序对的两项可将该统计量化为纵坐标的余弦和。由偶性，频带估计从 $[0,1]$ 延伸到 $[-1,1]$。因此在此识别下，ζ 零点计数与两项主项之差在每个实数尾部无界。碰撞定理还需要独立的长频带估计。 [单位频带公式 (1.1)–(1.4)](https://arxiv.org/html/2306.04799v1#S1.E4)
 
 ### 有限支撑的占用数对角下界
 

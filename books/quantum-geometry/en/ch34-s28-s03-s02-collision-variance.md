@@ -513,7 +513,7 @@ $$
 |F_V(t)|\le C\left[V+e^{|t|/2}(1+|t|)^2+e^{|t|/2}(1+\log V)+\frac{\log V}{|t|}\right]
 \qquad(V>1,\ t\ne0).
 $$
-Gonek's uniform Landau formula supplies this premise at the literature level. With $x=e^{|t|}$, RH permits division of the zero sum by $\sqrt{x}$ to recover $F_V(|t|)$. The main term and nearest-prime-power error are both bounded by a constant times $V|t|e^{-|t|/2}$, using $\Lambda(x)\le\log x$ and the truncation by $V$ in the error. The other three terms follow from the two errors containing $x$ and the error as $x\to1$. Conjugation gives the estimate at negative times. [Gonek, Theorem 1, equation (3), pp. 92–93](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+Gonek's uniform Landau formula supplies this premise at the literature level. With $x=e^{|t|}$, the critical-line location from [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) permits division of the zero sum by $\sqrt{x}$ to recover $F_V(|t|)$. The main term and nearest-prime-power error are both bounded by a constant times $V|t|e^{-|t|/2}$, using $\Lambda(x)\le\log x$ and the truncation by $V$ in the error. The other three terms follow from the two errors containing $x$ and the error as $x\to1$. Conjugation gives the estimate at negative times. [Gonek, Theorem 1, equation (3), pp. 92–93](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
 
 The rectangular contour separates the estimates that enter the uniform formula. With $x=e^{|t|}$, the first term of the right-edge bound after division by $\sqrt{x}$ is $O(V)$ because $\log(2x)/\sqrt{x}$ is bounded for $x>1$.
 
@@ -548,7 +548,7 @@ The zeta functional equation gives $-\zeta'(s)/\zeta(s)=\log(3/4+iu)+r(u)$ with 
 The left edge is oriented downward, so its normalized contribution to the contour integral with $\zeta'/\zeta$ is the integral in the theorem times $1/(2\pi)$. With $x=e^{|t|}$, division by $\sqrt{x}$ yields a term of order $V$ and a term bounded by a constant times $(1+\log V)/|t|$.
 
 ::: {.theorem #thm-ch34-landau-inclusive-cutoff title="Uniform bound for the inclusive zeta zero phase sum" lean="D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope"}
-Assume RH. There is an absolute constant $C>0$ such that for every real $V>1$ and $t\ne0$,
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. There is an absolute constant $C>0$ such that for every real $V>1$ and $t\ne0$,
 
 $$
 |F_V(t)|\le C\left[V+e^{|t|/2}(1+|t|)^2+\frac{\log V}{|t|}\right].
@@ -571,7 +571,7 @@ $$
 The Lean theorem verifies this transfer with the uniform estimate as an explicit premise. [Logarithmic-time harmonic deficit](lean:D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHLandauWindowTransfer.harmonic_landau_window_deficit)
 
 ::: {.theorem #thm-ch34-zeta-harmonic-collision-limit title="Gaussian collision limit for harmonic-weighted zeta zeros" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHLogarithmicCollisionLimit.harmonic_zeta_collision_limit"}
-Assume the Riemann hypothesis (RH) in Mathlib’s formulation. If $\zeta(s)=0$, $s\ne1$, and $s\ne-2(k+1)$ for every natural number $k$, then $\operatorname{Re}s=1/2$. Also assume the uniform estimate above for some fixed $C>0$. Let $T_n\to\infty$ with $(\log T_n)^2/n\to0$ and set $s_n=\sqrt{nP_2(T_n)/2}$. If $\eta_n$ is eventually positive, $\eta_n/s_n\to0$ and $\eta_n\log T_n\to\infty$, then
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. In Mathlib’s formulation, if $\zeta(s)=0$, $s\ne1$, and $s\ne-2(k+1)$ for every natural number $k$, then $\operatorname{Re}s=1/2$. Also assume the uniform estimate above for some fixed $C>0$. Let $T_n\to\infty$ with $(\log T_n)^2/n\to0$ and set $s_n=\sqrt{nP_2(T_n)/2}$. If $\eta_n$ is eventually positive, $\eta_n/s_n\to0$ and $\eta_n\log T_n\to\infty$, then
 
 $$
 \frac{s_n E_n(\eta_n)}{\eta_n W(T_n)^{2n}}\longrightarrow\frac1{\sqrt\pi}.
@@ -600,7 +600,7 @@ m_\gamma m_{\gamma'}\frac{4\cos\bigl(t(\gamma-\gamma')\bigr)}
 $$
 
 ::: {.theorem #thm-ch34-zeta-harmonic-critical-collision-limit title="Conditional Gaussian collision limit at critical resolution" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHCriticalCauchyThreshold.harmonic_zeta_critical_collision_limit_of_cauchy_cap"}
-Assume RH in Mathlib’s formulation. Let $c=1/(2\pi)$ and assume there is a fixed $\kappa<2\pi c^2$ such that for each fixed $A>1$ and all sufficiently large $Y$, $G_Y(t)\le\kappa Y\log^2 Y$ uniformly on $\log Y\le |t|\le A\log Y$. Let $T_n\to\infty$ with $(\log T_n)^2/n\to0$. Use the same harmonic weights, $W(T_n)$, and $s_n=\sqrt{nP_2(T_n)/2}$ as above. Assume $\eta_n/s_n\to0$ and there is an $a>0$ with $\eta_n\log T_n\ge a$ eventually. Then
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. Let $c=1/(2\pi)$ and assume there is a fixed $\kappa<2\pi c^2$ such that for each fixed $A>1$ and all sufficiently large $Y$, $G_Y(t)\le\kappa Y\log^2 Y$ uniformly on $\log Y\le |t|\le A\log Y$. Let $T_n\to\infty$ with $(\log T_n)^2/n\to0$. Use the same harmonic weights, $W(T_n)$, and $s_n=\sqrt{nP_2(T_n)/2}$ as above. Assume $\eta_n/s_n\to0$ and there is an $a>0$ with $\eta_n\log T_n\ge a$ eventually. Then
 $$
 \frac{s_n E_n(\eta_n)}{\eta_n W(T_n)^{2n}}\longrightarrow\frac1{\sqrt\pi}.
 $$
@@ -781,7 +781,7 @@ Then for every real $D$ and $H_0$ there is a real $H\ge H_0$ with $|N(H)-F(H)|>D
 Fix a real Schwartz function $g$ with Fourier support in $[-1,1]$ and test the band profile against $p=|\widehat g|^2$. Then $p$ is continuous, bounded, integrable, and zero outside the band. For large $H$ we have $L>0$. Since $\int_{\mathbb R}e^{-2L|\alpha|}\,d\alpha=1/L$, the error contributes at most $B\|p\|_\infty/L+e(H)\|p\|_1$ to the tested integral. Both terms vanish. In the normalized peak integral substitute $v=L\alpha$ to obtain the integrand $e^{-2|v|}p(v/L)$. Continuity and dominated convergence give the peak contribution $p(0)$ in the limit. The variance limit and the variance bound under bounded count discrepancy from the preceding proof therefore apply. The full proof is checked by the Lean kernel.
 :::
 
-Formula (1.4) of Baluyot, Goldston, Suriajaya and Turnage-Butterbaugh supplies the two error terms with $e(H)=O(L^{-1/2})$. Their statistic uses complex zero differences. With the zeros on the critical line by the Riemann hypothesis, swapping the members of each ordered pair reduces it to the ordinate cosine sum. Evenness extends the estimate from $[0,1]$ to $[-1,1]$. With that identification, the discrepancy of the zeta zero count from the two-term main term is unbounded on every real tail. The collision theorem still requires a separate bound on the longer band. [Unit-band formula, (1.1)–(1.4)](https://arxiv.org/html/2306.04799v1#S1.E4)
+Formula (1.4) of Baluyot, Goldston, Suriajaya and Turnage-Butterbaugh supplies the two error terms with $e(H)=O(L^{-1/2})$. Their statistic uses complex zero differences. With the zeros on the critical line by [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis), swapping the members of each ordered pair reduces it to the ordinate cosine sum. Evenness extends the estimate from $[0,1]$ to $[-1,1]$. With that identification, the discrepancy of the zeta zero count from the two-term main term is unbounded on every real tail. The collision theorem still requires a separate bound on the longer band. [Unit-band formula, (1.1)–(1.4)](https://arxiv.org/html/2306.04799v1#S1.E4)
 
 ### Occupation diagonal lower bound for finite support
 

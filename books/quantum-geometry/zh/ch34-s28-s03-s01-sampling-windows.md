@@ -1,7 +1,7 @@
 # M.1 幂次采样、窗口质量与辅助素数 {#sec-ch34-s28-s03-s01-sampling-windows}
 
 ::: {.theorem #thm-ch31-mangoldt-power-threshold title="完全曼戈尔特余项的临界幂指数" lean="D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff"}
-假设黎曼猜想。对任意实数 $\theta$，沿实变量 $x\to+\infty$ 有
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。对任意实数 $\theta$，沿实变量 $x\to+\infty$ 有
 
 $$
 \lim_{x\to+\infty}\frac{U(x)}{x^\theta}=0
@@ -86,7 +86,7 @@ $$
 在每个相邻四次幂区间上，用两端的正部及弦误差控制 $U$ 的正部。积分并逐段相加后，内点样本的系数为 $135$，末端样本的系数为 $120$，故可把 $15s_b$ 放到左边。用切比雪夫素数幂估计将完全尾项换成素数尾项，只需增大对数误差的统一系数。完整证明由 Lean 内核检查。
 :::
 
-::: {.theorem #thm-ch31-quartic-mass-log title="RH 下加权样本和的对数上界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/QuarticSampleMass.eventual_logarithmic_bound"}
+::: {.theorem #thm-ch31-quartic-mass-log title="加权样本和的对数上界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/QuarticSampleMass.eventual_logarithmic_bound"}
 若 RH 成立，则对每个充分大的自然数 $a$ 和所有自然数 $b\ge a$，有 $M(a,b)<1/a+\ln b-\ln a$。
 :::
 
@@ -370,8 +370,8 @@ $$
 
 上文的 $A_\vartheta$ 即 $A_{\vartheta,3/2}$。
 
-::: {.theorem #thm-ch31-prime-window-mean title="RH 下窗口质量的对数主项" lean="D5/S3/Weil/Mertens/IntegratedExplicit/RHPrimeWindowMean.prime_tail_logarithmic_mass_of_rh"}
-假设黎曼猜想成立。存在一个常数 $C\ge0$，对所有实数端点 $B\ge A\ge2$ 同时有
+::: {.theorem #thm-ch31-prime-window-mean title="窗口质量的对数主项" lean="D5/S3/Weil/Mertens/IntegratedExplicit/RHPrimeWindowMean.prime_tail_logarithmic_mass_of_rh"}
+形式化声明的 `RiemannHypothesis` 参数由 [冻结的经典黎曼猜想定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) 提供。存在一个常数 $C\ge0$，对所有实数端点 $B\ge A\ge2$ 同时有
 
 $$
 \left|\int_A^B\frac{\max\{-Q_\vartheta(x),0\}}{\sqrt{x}}\,dx-2\ln(B/A)\right|\le C.

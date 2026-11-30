@@ -132,7 +132,7 @@ Fix any $y$ beyond the common threshold and let $N\to\infty$ at that point. A te
 :::
 
 ::: {.theorem #thm-ch31-mangoldt-bounded-gap-peak title="Bounded gaps between returns of the normalized remainder near the critical mass" lean="D5/S3/Weil/Mertens/IntegratedExplicit/MangoldtWindowPhase.bounded_gap_actual_G_peak"}
-Assume RH and set $G(y)=e^{-y/2}U(e^y)$. For every $\delta>0$ there is a natural number $L$ such that for every natural number $n$ some natural number $k\le L$ satisfies
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. Set $G(y)=e^{-y/2}U(e^y)$. For every $\delta>0$ there is a natural number $L$ such that for every natural number $n$ some natural number $k\le L$ satisfies
 
 $$
 |G(n+k)-M|<\delta.
@@ -164,7 +164,7 @@ Fix $b>1$. There is a constant $C_b\ge0$ such that $N(A,B)\ge 2\ln(B/A)-C_b$ whe
 :::
 
 ::: proof
-The threshold can be chosen independently of $A$ by setting $Y=B^{1/b}$. Since $A^b\le B$, the interval $[Y,B]=[Y,Y^b]$ lies inside $[A,B]$. Integrating the same nonnegative function over the larger interval can only increase the mass. If RH fails, symmetry supplies a zero with real part $\beta>1/2$. The fixed-power estimate allows any positive exponent loss, so choosing $b(\beta-1/2)/2$ gives $N(A,B)\ge B^{(\beta-1/2)/2}$ for every sufficiently large $B$, uniformly in admissible $A$. This power eventually exceeds $2\ln B$ plus any fixed constant. Since $2\ln(B/A)\le2\ln B$, the discrepancy diverges uniformly. Below the right-endpoint threshold the logarithmic term is bounded and the mass is nonnegative, which extends the lower bound to the whole domain. If RH holds, the bounded remainder for all $2\le A\le B$ gives the same lower bound directly. The full proof is checked by the Lean kernel.
+The threshold can be chosen independently of $A$ by setting $Y=B^{1/b}$. Since $A^b\le B$, the interval $[Y,B]=[Y,Y^b]$ lies inside $[A,B]$. Integrating the same nonnegative function over the larger interval can only increase the mass. If RH fails, symmetry supplies a zero with real part $\beta>1/2$. The fixed-power estimate allows any positive exponent loss, so choosing $b(\beta-1/2)/2$ gives $N(A,B)\ge B^{(\beta-1/2)/2}$ for every sufficiently large $B$, uniformly in admissible $A$. This power eventually exceeds $2\ln B$ plus any fixed constant. Since $2\ln(B/A)\le2\ln B$, the discrepancy diverges uniformly. Below the right-endpoint threshold the logarithmic term is bounded and the mass is nonnegative, which extends the lower bound to the whole domain. For the actual zeta zeros, [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives the critical-line location. The bounded remainder for all $2\le A\le B$ gives the same lower bound directly. The full proof is checked by the Lean kernel.
 :::
 
 The exponent $b>1$ is fixed in advance. In logarithmic coordinates the condition $B\ge A^b$ requires the window to widen with the scale. At fixed ratio $B/A$, the inclusion used above gives no corresponding bound.

@@ -1,0 +1,443 @@
+# Calibration and Clocks for Native Gate Paths
+
+A native gate acts on a unit quaternion spinor. Of the $4096$ ordered pairs of native gates, $640$ agree on every input with a single gate. The [right-turn construction and pair classification](appendix-a-rational-orthogonal-gates.md#sec-ou-rational-orthogonal-gates) give the gate convention and the integer example used below. A return test applies a word expected to close and measures the discrepancy at its endpoint.
+
+## Calibrating the two gate components
+
+`CERT` Does checking every native two-to-one gate identity on every input calibrate transport along longer paths? Give each gate the sign $\sigma\in\{-1,1\}$ obtained by multiplying the six imaginary signs of its left and right trigrams. Join the two instructions and their replacing gate by edges for every valid identity. Among all $64^2$ ordered gate pairs, the $640$ identities give two connected components, each containing $32$ gates and $320$ identities, one for each value of $\sigma$. To reproduce the count, multiply the quaternion pairs. For $H_a$ followed by $H_b$, compare $(L_bL_a,R_bR_a)$ with each native pair, allowing a simultaneous sign change. From any address the resulting edges reach precisely the addresses with the same sign.
+
+`ARGUED` In the $\sigma=-1$ component replace every gate by $WHW^{-1}$ for one change of coordinates $W$, retaining the original calibration in the other component. Every identity still holds at every input because its three gates belong to a single component. For an explicit isometry take $W(q)=e^{ti}q,\ \tan t=1/10$. Gates $30030,14$ and their replacement $910$ all have $\sigma=1$, so the right-turn example with matching endpoints in this appendix gives the same readings under both calibrations. Now execute $1001,1,30,30030$ in chronological order. Its original product is the identity. The new product acts by left multiplication by
+
+$$
+K=\frac{9900-990i+2101j-810k}{10201}.
+$$
+
+Applying the four gates to the quaternion basis checks the product. For every unit input, the signed AXIOM-Ω score against the expected endpoint falls short of $1$ by $301/20402$. Repeating the mixed circuit $N$ times produces endpoint chord error $2|\sin(N\arccos(9900/10201)/2)|$. This mixed circuit supplies a calibration measurement independent of the table of two-to-one identities.
+
+`ARGUED` Suppose every gate in the negative component has been recalibrated by the same left multiplication $W(q)=uq$ for a unit quaternion $u$. How many mixed circuits of this type determine whether the frame changes any gate action? For a unit body diagonal $n$, set $A=(1+\sqrt3\,n)/2$ and $B=uA\bar u$. In execution order choose the left and right factor pairs $(\bar A,A),(\bar A,\bar A),(A,\bar A),(A,A)$. The gate components alternate negative, positive, negative, positive. After recalibration the right factors still cancel, and the circuit acts by left multiplication by $K=ABA^{-1}B^{-1}$. Write $R(n)=un\bar u$. For any specified signed unit input the chord distance from the final spinor to the initial one is
+
+$$
+|K-1|=|AB-BA|=\tfrac32|n\times R(n)|.
+$$
+
+The last equality uses twice the cross product of the two imaginary parts. Exact closure thus says that $R$ preserves the unoriented diagonal, allowing an exchange of its two ends. The three native words below, read from left to right, correspond respectively to the directions $(1,1,1),(1,-1,-1),(-1,1,-1)$,
+
+$$
+(1001,1,30,30030),\qquad(105,2145,286,14),\qquad(110,910,273,33).
+$$
+
+If two words close, each unit axis maps to itself up to sign. Their inner product is $-1/3$, so its invariance forces the two signs to agree. Two positive signs give the identity rotation. Two negative signs give a half-turn about the common normal. For the first two axes take the normal $(0,1,-1)/\sqrt2$. The formula above gives return distance $\sqrt2$ on the third circuit at every unit input for this half-turn. If all three words close, the three independent axes must carry the same sign. Taking all signs negative would give determinant $-1$, so $R$ is the identity and $u=\pm1$. All gates then act as originally calibrated. Any two distinct body diagonals admit the half-turn just described, making three tests minimal within this family of four-gate commutators. The conclusion assumes the same left multiplication throughout the negative component and a full signed return reading.
+
+## Finite-precision return tests
+
+`ARGUED` How tightly do three finite-precision return readings constrain a frame already calibrated near its reference? Suppose an independent calibration places the principal angle of $R$ in $\beta\in[0,\pi/2]$. Write $E$ for the largest signed spinor chord residual on the three circuits above. Over all rotations with this fixed angle,
+
+$$
+\min E=\tfrac12\sqrt{9-(1+2\cos\beta)^2}.
+$$
+
+For rotation axis $a$ and tested diagonal $n$, Rodrigues' formula gives $n\cdot Rn=\cos\beta+(1-\cos\beta)(a\cdot n)^2$. The three diagonal projectors sum to $(4/3)I-n_4n_4^\mathsf T$, where $n_4$ is the omitted unit body diagonal. In fact every $a$ has $|a\cdot n|\le1/\sqrt3$ on at least one tested line. To see why three larger projections are impossible, order the absolute coordinates of $a$ as $x\ge y\ge z\ge0$. The four unnormalized absolute diagonal projections are $x+y+z,x+y-z,x-y+z,|x-y-z|$. The last two are at most $x\le1$, so any three lines include a value at most $1$. Since $\cos\beta\ge0$, the corresponding circuit supplies the displayed lower bound. A rotation around any cube coordinate axis gives squared projection $1/3$ on every diagonal and attains it.
+
+Let $\widehat E$ be the largest of the three reported residuals. If each reported residual has absolute measurement error at most $\delta$, then every true residual is at most $e=\widehat E+\delta$. For exact measurements take $\delta=0$. When $e\le\sqrt2$, the small-angle prior gives $\beta\le\arccos((\sqrt{9-4e^2}-1)/2)$. Its first-order term at small error is $\sqrt{2/3}\,e$. Large angles can reverse the axes. Rotating through $\pi$ about the omitted fourth body diagonal, for example, gives $n\cdot Rn=-7/9$ on all three tested lines and hence $E=2\sqrt2/3$. Using the small-angle inversion on this reading would underestimate the actual rotation.
+
+`CERT` A bilateral frame $W(q)=uq\bar v$ on the negative component can make all three circuits appear to close on the same input. Take $u=i,v=j$ and keep the original calibration on the positive component. Multiplying the addressed gates gives net left and right factors $(j,j),(-j,-j),(j,j)$ for the three circuits in order. Each acts on every input by conjugation $q\mapsto jq\bar j$. On the ordered basis $1,i,j,k$ the outputs are $1,-i,j,-k$. Testing the two preparations $1,j$ passes every circuit. Adding input $i$ gives chord distance $2$ on each return.
+
+`ARGUED` For arbitrary unit $u,v$ it suffices to test each circuit on three real-linearly independent signed unit inputs. A circuit is an orientation-preserving orthogonal transformation of real four-space. If it fixes three independent inputs, it must also act by the positive sign on their one-dimensional orthogonal complement. Hence the circuit is the identity. Let $K_L,K_R$ be its net left and right factors. Evaluation at $1$ gives $K_L=K_R$. The common factor must commute with every input, so it is $\pm1$.
+
+Write $[A,B]=ABA^{-1}B^{-1}$. Multiplying the same four addressed gates gives $K_L=[A,uA\bar u]$ and $K_R=[A,v\bar A\bar v]$. Both factors have chord distance at most $3/2$ from $1$, since both imaginary parts in each commutator have length $\sqrt3/2$. The common factor must therefore be $+1$. Each trivial commutator requires the corresponding frame rotation to preserve the unoriented body diagonal. Applying the preceding diagonal criterion to the three circuits gives $u,v\in\{1,-1\}$, which restores the original action of every gate in the negative component.
+
+`ARGUED` What uniform guarantee follows from finite-precision tests on a few inputs? Let the net action of a mixed circuit be an orientation-preserving linear isometry $T$ of real four-space. Measure the signed endpoint chord $\|Tq-q\|$ relative to an ideal return. If three mutually orthogonal unit inputs each give a chord at most $\delta$, then every unit input gives a chord at most $\min(2,\sqrt3\,\delta)$. Testing all four vectors of an orthonormal basis improves this to $\min(2,\sqrt2\,\delta)$. Both coefficients are optimal over the class of such isometries.
+
+Decompose $T$ into rotations of two orthogonal planes. The singular values of $T-I$ on the planes are $a,a$ and $b,b$ with $0\le b\le a\le2$. The squared return chords of four orthonormal basis vectors sum to $2a^2+2b^2$. If the fourth direction is omitted, its contribution is at most $a^2$, leaving a sum of at least $a^2$ on the other three. With all four readings the sum is at least $2a^2$. This gives both guarantees. For three inputs $e_1,e_2,e_3$, rotate the plane spanned by $e_4$ and $(e_1+e_2+e_3)/\sqrt3$ while fixing its orthogonal complement. Each tested chord is exactly $a/\sqrt3$. For four inputs take the rotation plane spanned by $(e_1+e_2)/\sqrt2$ and $(e_3+e_4)/\sqrt2$. Each tested chord is then $a/\sqrt2$. These readings bound the action of a given circuit over its inputs. Attributing a discrepancy to a specific stage also requires a model of the gate sequence.
+
+Let $R_1,R_2\in SO(3)$ transport an oriented spatial frame along two paths. Suppose $Q=R_1^{-1}R_2$ has angle $\beta>0$ and unit axis $a$. Comparing the two output vectors on a unit input $w$ gives the chord $d(w)=\|R_1w-R_2w\|=D\sqrt{1-(a\cdot w)^2}$, with maximum $D=2\sin(\beta/2)$. By the [two-axis chord bound for four-leg routes](ch03-s04-s02-four-leg-orthogonal-routes.md), the probes $u=(1,0,0)$ and $v=(3/5,4/5,0)$ give a chord of at least $D/\sqrt5$ on one of the two inputs. The axis $(2,1,0)/\sqrt5$ gives equality on both. If the instrument records only unoriented output lines, a half-turn about the normal to the probe plane reverses both probes and reproduces the two identity readings.
+
+For a fixed relative rotation, one can also choose $k$ oriented unit probes independently and uniformly on the sphere. Since $|a\cdot w|$ is uniform on $[0,1]$, the probability that all chords are at most $\varepsilon$ equals $[1-\sqrt{1-(\varepsilon/D)^2}]^k$ for $0\le\varepsilon\le D$. At $\varepsilon/D=3/5$ three probes miss the discrepancy with probability $1/125$. The randomness here comes from the choice of input directions.
+
+A finite set of unoriented lines can also detect frame rotation. Give each coordinate axis weight $2/15$ and each of the four body diagonals weight $3/20$. For either unit representative $v$ of each line, measure the squared sine $1-(v\cdot Qv)^2$ of the angle between its two unoriented outputs. With $c=\cos\beta$ the weighted average is
+$$
+L=\sum_v w_v[1-(v\cdot Qv)^2]=\frac{4(1-c)(2c+3)}{15}.
+$$
+Indeed, write $z=(a\cdot v)^2$. In each set of lines the mean of $z$ is $1/3$. The coordinate axes contribute $(2/15)\sum_i a_i^4$ to $\sum_v w_v z^2$. The four body diagonals contribute $[\sum_i a_i^4+6\sum_{i<j}a_i^2a_j^2]/15$ because terms odd in any coordinate cancel. The total is $(\sum_i a_i^2)^2/5=1/5$. Substitution into $v\cdot Qv=c+(1-c)z$ gives the formula. For $c\in[-1,1)$ the mean is positive, so the seven lines detect every nonidentity relative rotation. A single mean gives only partial information about the angle. For example, rotations through $\pi$ and $\pi/3$ both give $L=8/15$.
+
+Can repetitions of the same relative rotation $Q$ distinguish all rotation angles? Write $L_n=L(\cos n\beta)$ for the seven-ray mean on $Q^n$. If two different principal angles with cosines $c,d$ give equal $L_1$, factoring the difference of the two quadratic values yields $c+d=-1/2$. Their double-angle cosines $2c^2-1$ and $2d^2-1$ are distinct, since $c^2=d^2$ would force $c=-d$. If $L_2$ also agrees, the double-angle cosines must likewise sum to $-1/2$. Thus $c^2+d^2=3/4$ and $cd=-1/4$, giving $c,d=(-1\pm\sqrt5)/4$, the cosines of $2\pi/5$ and $4\pi/5$. Conversely, for both angles $L_n=0$ when $5\mid n$. For every other $n$ the cosine stays in the same two-element set and $L_n=2/3$. The first two means therefore distinguish all remaining principal angles, while the pair of order-five angles has the same sequence of means at every positive power.
+
+`ARGUED` In the model that recalibrates the negative component by one left multiplication, adding the fourth body diagonal gives an error bound at arbitrary rotation angles. Add the word $(78,462,385,65)$ to the three four-gate circuits above. For each word measure the return chord $d_j$ on any known signed unit spinor, and put $E^2=\sum_{j=1}^4 d_j^2/4$. Write $0\le\beta\le\pi$ for the spatial rotation angle of the frame and $t=1-\cos\beta$. Then
+
+$$
+3t-\tfrac43t^2\ \le E^2\le\ 3t-t^2 .
+$$
+
+Indeed, for unit rotation axis $v$ and unit body diagonal $n_j$, put $x_j=(v\cdot n_j)^2$. Rodrigues' formula gives $n_j\cdot Rn_j=1-t(1-x_j)$, and the four-gate commutator has chord $\tfrac32\sqrt{1-(n_j\cdot Rn_j)^2}$. Expanding over the four sign directions gives $\langle x_j\rangle=1/3$ and $\langle x_j^2\rangle=(3-2\sum_i v_i^4)/9$. The range of $\sum_i v_i^4$ is $[1/3,1]$. A body-diagonal rotation axis attains the lower bound and a coordinate axis attains the upper bound. Continuity as the axis moves realizes every mean square between the bounds.
+
+In particular, suppose the reported root mean square of the four chords is $\widehat E$ and the root mean square reporting error is at most $\delta$. Put $e=\widehat E+\delta$. If $e<\sqrt{2/3}$, then even without a small-angle prior,
+
+$$
+1-\cos\beta\le\frac{9-\sqrt{81-48e^2}}8 .
+$$
+
+The lower envelope is a concave quadratic in $t$ and takes the value $2/3$ at $t=2$. At $e=\sqrt{2/3}$ a half-turn about a body diagonal attains this root mean square. Thus at the threshold the readings admit a large frame rotation that respects the original gate composition identities. Attributing the chords to a single left frame is the calibration assumption in this inversion.
+
+`ARGUED` If both frames change, readings on different inputs can prevent cancellation between the two sides. For each of the four words above, measure return chords on the four signed spinors of a real orthonormal basis. Let $D$ be the root mean square of all $16$ chords. The fixed left and right frames have spatial angles $\beta_L,\beta_R\in[0,\pi]$ and act only on the negative component as above. If $D<\sqrt{2/3}$, then for $i=L,R$,
+
+$$
+1-\cos\beta_i\le\frac{9-\sqrt{81-48D^2}}8 .
+$$
+
+For noisy observations the reported root mean square plus an upper bound on the root mean square error may replace $D$, provided their sum stays below the threshold.
+
+For word $j$ write $K_L,K_R$ for its commutator factors and put $a=\Re K_L,\ b=\Re K_R$. Each unit factor has chord at most $3/2$ from $1$, so $-1/8\le a,b\le1$. The map $q\mapsto K_L q\overline{K_R}$ has real trace $4ab$. Indeed, averaging conjugations over the quaternion basis $1,i,j,k$ cancels each imaginary component and retains the real part of the right factor. The mean squared chord on any real orthonormal basis is consequently exactly $2(1-ab)$.
+
+In this scalar range $1-ab\ge(7/8)(1-a)$, and the inequality holds upon exchanging the sides. Write $E_i$ for the four-word root mean square with only side $i$ present. Then $D^2\ge(7/8)E_i^2$. If both real parts are nonnegative in every word, then $ab\le\min(a,b)$, so $D^2\ge E_i^2$. The preceding one-sided angle bound now applies to each side. A half-turn about a body diagonal on one side with the other side fixed attains $D=\sqrt{2/3}$.
+
+`CERT` Why must all real parts be nonnegative below the threshold? Suppose one side has a nonpositive real part on some word. Let $x$ be the squared projection of its rotation axis $v$ on the corresponding diagonal and put $t=1-\cos\beta_i$. The commutator formula gives $|1-t(1-x)|\le1/3$. The reproducible bound below gives $E_i^2>16/21$ on this region, hence $D^2>2/3$.
+
+Put $K=\sum_l v_l^4$. The four-diagonal average gives $E_i^2=3t-(3-K)t^2/2$. Coordinate signs can be chosen to align the chosen diagonal with $(1,1,1)$, and the axis can be written $v_l=\sqrt{x/3}+b_l$, with $\sum_l b_l=0$ and $\sum_l b_l^2=1-x$. On this plane $\sum_l b_l^4=(1-x)^2/2$ and $|\sum_l b_l^3|\le(1-x)^{3/2}/\sqrt6$, with equality in the latter bound when two components coincide. Hence
+
+$$
+K\ge \max\left\{1/3,\ x^2/3+2x(1-x)+(1-x)^2/2-\sqrt{8x(1-x)^3}/3\right\}.
+$$
+
+Start with the $(t,x)$ rectangle $[0,2]\times[0,1]$. Discard a rectangle if the range of $1-t(1-x)$ misses $[-1/3,1/3]$. On the remaining rectangles bound $K$ below by lower endpoints of its positive terms, using upper endpoints of the positive factors under the radical and rounding the square root up to a multiple of $10^{-7}$. For $2x(1-x)$ take the smaller endpoint value. Substitute the lower bound for $K$ in $E_i^2$. Concavity in $t$ leaves just the two endpoints to check. If the lower bound does not yet exceed $16/21$, bisect both coordinates. All $39$ retained terminal rectangles have lower bound greater than $16/21$.
+
+## Accumulated error and path time
+
+`ARGUED` What do the return tests guarantee along a longer gate path? Keep the common bilateral frame $W$ and suppose the preceding error-adjusted root mean square bound is $e<\sqrt{2/3}$, giving $\beta_L,\beta_R\le B$. For a specified word let $m$ be its number of maximal consecutive runs of negative-component gates. On every signed unit input the chord between the ideal and recalibrated endpoints is at most
+
+$$
+\min\{2,\ 4m\sin(B/2)\}.
+$$
+
+Within each negative run the intermediate factors $W^{-1}W$ cancel. Its ideal product $P$ becomes $WPW^{-1}$. Choose the signs of the quaternion lifts so their spinor angles are $\beta_L/2,\beta_R/2$. Changing the overall sign of $W$ preserves conjugation. The spherical distance through which $W$ moves any unit input is at most the sum of these angles, giving $\|W-I\|_{\rm op}\le2\sin((\beta_L+\beta_R)/4)$. Each run contributes operator error at most $2\|W-I\|_{\rm op}$, and the other gates act isometrically. Replacing the $m$ runs successively and applying the triangle inequality gives the bound.
+
+For words of unrestricted length, every positive calibration tolerance admits paths ending arbitrarily near the antipode of their ideal endpoint. Fix the right frame and take the left lift proportional to the rational quaternion $(n,1,0,0)$ for positive integers $n$ tending to infinity. All $16$ return errors tend uniformly to zero. The first mixed word $(1001,1,30,30030)$ acts by left multiplication by a unit quaternion $K_n$. Its coordinates are rational since the inner conjugation divides only by $n^2+1$. For sufficiently large finite $n$ the small nonzero coordinate-axis rotation moves the chosen body diagonal off its line. Hence $K_n\ne1$, while $\Re K_n\to1$.
+
+Put $\alpha_n=\arccos(\Re K_n)$. For sufficiently large $n$ one has $1<2\Re K_n<2$. If $\alpha_n/(2\pi)$ were rational, then $2\cos\alpha_n$, the sum of a root of unity and its inverse, would be a rational algebraic integer and hence an integer. The displayed interval excludes this. Repeating the word therefore gives phases dense on the circle. Some repetition counts $N$ make the signed endpoint chord $2|\sin(N\alpha_n/2)|$ arbitrarily close to $2$. All repetitions use the same fixed frame. This exhibits the distinction between finite return accuracy and transport along paths of unbounded length.
+
+`ARGUED` If an individual gate can take zero time on some inputs, does a finite clock budget still bound the number of negative runs? Consider an ideal native-gate path on which each step has signed overlap $h>0$ and costs $-K\log h$ for $K>0$. At every unit spinor joining consecutive gates of opposite components, the combined time of those two steps is at least
+
+$$
+\tau_*=-2K\log\left(\frac{1+2\sqrt2}{4}\right)>0 .
+$$
+
+The bound is attained. On any path of total clock time at most $T$, the number of maximal negative runs satisfies $m\le1+\lfloor T/\tau_*\rfloor$. For each negative run after the first, pair its first gate with the immediately preceding positive gate. These pairs use disjoint steps. Inserting this bound on $m$ into the preceding finite-word estimate controls the signed endpoint chord by the clock budget and frame error. The budget counts the ideal time of every native gate along the path.
+
+To minimize the cost of two steps, let $q$ be the spinor at their junction. Write $n_j,m_j$ for the left and right unit body diagonals of gate $j$, with $j=1,2$. The first step ending at $q$ has the same overlap as its inverse starting there. Both overlaps thus take the form $h_j=(1+3n_j\cdot R_q m_j)/4$, where $R_q$ is spatial conjugation by $q$. Let $\alpha$ be the angle between the two left axes and $\beta$ that between the two right axes. Resolving each pair into its sum and difference gives orthogonal directions within each pair. Cauchy's inequality yields
+
+$$
+n_1\cdot R_qm_1+n_2\cdot R_qm_2\le2\cos((\alpha-\beta)/2).
+$$
+
+A rotation taking the unit sum and difference directions of the right pair to their respective left counterparts makes both dot products equal to that upper average. Parallel degeneracies follow by continuity. The product of positive overlaps is bounded by their squared arithmetic mean.
+
+Let $d_L,d_R$ be the respective Hamming distances between the left and right trigram sign vectors. The angle is $\arccos(1-2d/3)$ for $d=0,1,2,3$. Opposite gate components make $d_L+d_R$ odd. The smallest allowed separation of these angles occurs at distances $1,2$ and equals $2\arcsin(1/3)$. The greatest mean overlap is thus $(1+2\sqrt2)/4$, with equal overlaps attainable. For example, gate $30030$ followed by $195$ has distances $1,2$, and the alignment of the two axis pairs above gives an attaining junction spinor. Interpreting a gate sequence as a physical path with these ideal times also requires calibration of the clock scale and accessible spinor preparations.
+
+`ARGUED` The clock budget can also be measured along the recalibrated path itself. Let the actual left and right spatial frame angles be $\beta_L,\beta_R$, and put $s=\beta_L+\beta_R$ and $\Delta=2\arcsin(1/3)$. All negative-component gates share these frames while positive gates retain their reference calibration. When $s<\Delta$, every two consecutive gates of opposite components cost at least
+
+$$
+\tau_{\rm pair}\ge -2K\log\left[\frac{1+3\cos((\Delta-s)/2)}4\right]>0
+$$
+
+along the actual path. If each angle is bounded by $B$ and $2B<\Delta$, one may replace $s$ by $2B$ on the right. The preceding bounds on negative runs and endpoint error then apply using an upper bound on the total time reported by the recalibrated clock.
+
+In each left axis pair exactly one axis rotates, so its included angle changes by at most $\beta_L$. The same holds on the right. The absolute difference between the two included angles therefore remains at least $\Delta-s$. Applying the sum and difference axis calculation at the actual junction gives the bound. The lower bound is attained when only the two frame angles are prescribed. For addresses $30030,195$ the left reference pair has smaller angle than the right pair. Rotate the negative gate's left axis outward in its pair plane by $\beta_L$ and its right axis inward in its pair plane by $\beta_R$. The resulting angle difference is $\Delta-s$. Choose the junction spinor to align the respective sum and difference axes.
+
+At $s=\Delta$ the two included angles agree and the same junction spinor is fixed by each gate. Arbitrarily many alternating applications of these two gates have zero total measured clock time and can contain arbitrarily many negative runs. This gives the critical total frame angle for a positive uniform switch cost. For the preceding four-loop root mean square test put $t_*=1-2\sqrt2/3$ and $e_*=\sqrt{3t_*-4t_*^2/3}$. If the true signed root mean square is bounded by $e<e_*$, the angle inversion above gives $B<\Delta/2$. Independent return calibration can thus test the condition required to bound the run count with measured clock time.
+
+`CERT` At the critical frame angle, how far can zero-time alternating gates carry the signed endpoint from its ideal transport? Start at $q=(3-i-j-k)/\sqrt{12}$ and apply gates $30030,195$ in order, repeating the pair six times. The positive gate $30030$ fixes $q$ under both calibrations. For the negative gate $195$, the reference left and right unit axes are $p=(-1,1,1)/\sqrt3$ and $m=(-1,-1,1)/\sqrt3$. Direct conjugation gives
+
+$$
+R_qm=p'=(-5,1,1)/(3\sqrt3),\qquad p\cdot p'=7/9=\cos\Delta .
+$$
+
+On the negative component use the left frame rotation taking $p$ to $p'$ along the shorter great-circle arc, and keep the right frame fixed. Its angle is exactly $\Delta$. The new left axis is the image of the right axis under $q$, so this gate fixes $q$ as well. Every implemented overlap is $1$, giving zero total logarithmic clock time over all twelve steps.
+
+In the reference calibration one application of the pair has left and right factors $L=A_{195}A_{30030}$ and $R=B_{195}B_{30030}$, where $A_j,B_j$ are the left and right trigrams of address $j$. Their real parts are $0,1/2$ respectively, so $L^6=-1,\ R^6=1$. The ideal program acts as the negative identity on every signed input, while the implemented program stays at the specified $q$. The final chord is $2$. A detector of real rays sees the original ray after twelve steps. Measuring after the sixth step instead gives inner product $0$ between the reference state $L^3q\overline{R^3}$ and the implemented state $q$, so the two rays are already orthogonal. This example uses a preparable input, a common left frame drift, and the positive-overlap logarithmic clock.
+
+`CERT` If each reference step must also have positive overlap, which zero-time programs in the preceding example permit a comparison of both clocks? Keep $q=(3-i-j-k)/\sqrt{12}$ and use the unit lift $u=(4-j+k)/\sqrt{18}$ for the left frame on the negative component. It rotates $p$ to $p'$ with angle cosine $7/9$. For this fixed input, among all programs with exactly zero implemented clock time and well-defined reference clock time, the greatest chord between reference and implemented endpoints is exactly $1$.
+
+The enumeration can be reproduced entirely with rational quaternions. Every implemented step has nonnegative cost, so zero total cost requires each step to fix $q$. For all $64$ addresses $j$ take the trigram pairs $(A_j,B_j)$, replacing the left factor by $uA_j\bar u$ on the negative component. Direct evaluation gives exactly the fixing addresses $1,154,195,30030$. On the reference side start at $q$ and try each of these four unmodified gates from every visited state $x$, retaining $y=A_jx\overline{B_j}$ only if $x\cdot y>0$. Stop when no new state appears. The integer representative $(3,-1,-1,-1)$ of the initial state can be used throughout, dividing dot products by $12$ at the end.
+
+The closure contains $17$ reference states. Their dots with $q$ are $1$ for $1$ state, $5/6$ for $6$, $2/3$ for $6$, and $1/2$ for $4$. The greatest squared chord $2(1-q\cdot x)$ is therefore $1$. The word $(154,1,154)$ attains the maximum, with successive reference overlaps $5/6,2/3,1/2$. The implemented state stays at $q$, while the reference clock accumulates $K\log(18/5)$. This compares the paths and readings obtained by executing the same instructions under the two calibrations.
+
+`ARGUED` How well does the unit-chord bound survive arbitrarily many steps with preparation uncertainty? Keep the critical frame above and start both calibrations at the same signed unit input $y$, with $\|y-q\|\le\delta$. Let $T_{\rm imp},T_{\rm ref}$ be the permitted total logarithmic clock budgets under the two calibrations. If
+
+$$
+e^{-T_{\rm imp}/K}>2/3+2\delta,\qquad e^{-T_{\rm ref}/K}>2\delta ,
+$$
+
+then the endpoint chord of every word admissible under both clocks and budgets is at most $1+2\delta$.
+
+Evaluating the $64$ recalibrated gates at $q$ gives only the signed overlaps $1,2/3,0,-1/3$. Exactly four gates fix $q$. While those gates are used, the implemented state stays within $\delta$ of $q$. For any linear isometry $H$ the overlap function $x\mapsto x\cdot Hx$ changes by at most $2\|x-x'\|$ on the unit sphere. Hence the first gate that does not fix $q$ would have overlap at most $2/3+2\delta$ and would exceed the implemented budget on that step alone. Now execute the same reference word from both $q$ and $y$. Their pointwise distance stays at $\|y-q\|$. Each accepted reference overlap from the prepared state is at least $e^{-T_{\rm ref}/K}$, so the reference path from $q$ has strictly positive overlaps throughout. Its endpoint belongs to the preceding list of $17$ states and lies within chord $1$ of $q$. Two triangle inequalities give the stated bound, regardless of word length.
+
+For example, take $\delta=0.01$, $T_{\rm imp}=0.3K$ and $T_{\rm ref}=2K$. The word $(154,1,154)$ is admissible for every such preparation. Its implemented step chords are at most $2\delta$, so its total implemented time is at most $-3K\log(1-2\delta^2)<0.00061K$. Its reference overlaps are at least $5/6-2\delta,2/3-2\delta,1/2-2\delta$, respectively, and its reference time is below $2K$. This word gives endpoint discrepancy at least $0.98$, while every word satisfying both budgets gives discrepancy at most $1.02$.
+
+### Relative composition error between subdivision scales {#ou-clock-relative-subdivision}
+
+`ARGUED` Use the logarithmic angle coordinate $x=-\log\cos a$, which adds across the two legs of a spherical right triangle. Let $f(0)=0$ and suppose the tolerated defect satisfies $|f(x+y)-f(x)-f(y)|\le\varepsilon(x+y)$ for $x+y\le L$. For a positive integer $n$, put $k=\lfloor\log_2 n\rfloor$. The sharp bound on the difference of calibrated slopes is
+
+$$
+\left|\frac{f(L)}L-\frac{f(L/n)}{L/n}\right|
+\le\varepsilon\left(k+2-\frac{2^{k+1}}n\right).
+$$
+
+Combine the $n$ subarcs of coordinate $L/n$ by a binary tree. Each merger costs at most $\varepsilon$ times the total coordinate below that node. The total is bounded by $\varepsilon L$ times the mean leaf depth. Starting with $2^k$ leaves at depth $k$ and expanding $n-2^k$ of them gives $2^{k+1}-n$ leaves at depth $k$ and the others at depth $k+1$, yielding the displayed bound.
+
+For sharpness write $d=L/n$ and $f(x)=\varepsilon dG(x/d)$. Take $G=0$ on $[0,1]$ and $G(z)=(j+2)z-2^{j+1}$ on $[2^j,2^{j+1}]$ for integers $j\ge0$. Convexity gives $0\le G(x+y)-G(x)-G(y)\le G(x+y)-2G((x+y)/2)$. The last expression is at most $x+y$, with equality whenever $x+y\ge2$. This gives an admissible continuous nondecreasing clock attaining the slope difference.
+
+For $\varepsilon>0$, the continuous increasing reading $f(x)=\varepsilon x\log_2(eL/x)$ for $0<x\le L$ has the same defect bound. Its defect divided by $\varepsilon(x+y)$ is the binary entropy of $x/(x+y)$, at most one. Its slope $f(x)/x$ grows unboundedly as $x$ tends to zero. [Subdivision bound and attaining readings](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291740351)
+
+## Clock comparisons on closed routes
+
+`CERT` Can the words that stand still on one side test equal timing for a direct step and two orthogonal steps? Return to the exact preparation $q$ and the critical frame above. From any of the $17$ reachable reference states take two consecutive positive-overlap native steps $x\to y\to z$ of nonzero length, requiring the implemented state to stay at $q$. Let $h=x\cdot y,\ k=y\cdot z,\ g=x\cdot z$. At $y$ the unit tangents toward $x$ and $z$ make an angle $\phi$ satisfying
+
+$$
+\cos^2\phi=\frac{(g-hk)^2}{(1-h^2)(1-k^2)}\ge\frac1{55}.
+$$
+
+Every nondegenerate reference junction in this finite graph thus lies at least $\arcsin(1/\sqrt{55})$ from a right angle. Equal logarithmic time for the two steps and the direct path timed by endpoint overlap would require $g=hk>0$. The lower bound excludes that equality here.
+
+For a replay try each ordered pair of the four fixing addresses from each of the $17$ states and retain $0<h,k<1$. This yields $188$ address-labeled two-step instances. Evaluating the squared ratio above in rational arithmetic gives minimum $1/55$. For example, reach $x$ by first executing $154$ from $q$, then take $154,1$ as the measured steps. These give $h=5/6,\ k=2/3,\ g=1/2$ and attain the bound. If all three reported overlaps have absolute error strictly below $1/54$, clip them to $[-1,1]$. The reported $g-hk$ then has the correct sign. Across these $188$ instances the least $|g-hk|$ is $1/18$, while the combined error in the product and the endpoint overlap is at most three times the individual error bound.
+
+`ARGUED` How much calibration error permits a switch between opposite components to cost zero clock time? Let $D_{\rm crit}$ be the infimum of the root mean square of the $16$ return chords over common bilateral calibrations that allow two opposite-component gates to fix the same signed spinor. Put $t=1-2\sqrt2/3$, $P(Z)=3Z-13Z^2/6$, and $a(x)=1-9[1-(1-t(1-x))^2]/8$. Then
+
+$$
+0.56106<\sqrt{P(2t)}\le D_{\rm crit}\le\sqrt{2-a(0)^2-a(2/3)^2}<0.56351 .
+$$
+
+Consequently a root mean square error bound of $1/2$ guarantees a uniform positive time floor for adjacent opposite-component gates when the clock follows the implemented path. The minimum inside the bracket remains open.
+
+On either side set $z=1-\cos\beta$ and $x=(n\cdot v)^2$, averaging over the four body diagonals. The commutator real part $b$ satisfies $1-b=9[2z(1-x)-z^2(1-x)^2]/8$. The moments $\langle x\rangle=1/3,\ \langle x^2\rangle\le7/27$ give $\langle b\rangle\le1-3z/2+2z^2/3$ and $\langle(1-b)^2\rangle\le3z^2$. For a true reading $D<0.57$, the preceding single-side angle inversion gives $z_L,z_R<1/8$. Expand $D^2=2(1-\langle b_Lb_R\rangle)$, apply Cauchy's inequality to the product of the two deficits, and use $z_Lz_R\le Z^2/4$. This yields $D^2\ge P(Z)$ with $Z=z_L+z_R$. This polynomial increases on $[0,1/4]$. A common fixed spinor requires $\beta_L+\beta_R\ge\Delta$, so concavity of cosine gives $Z\ge2t$.
+
+For the upper bound take gates $30030,78$. On both sides of the negative component rotate about $(-1,1,0)/\sqrt2$ through $\Delta/2$. The original left imaginary axis vector $(1,1,-1)$ of gate $78$ becomes $(1,1,-2)/\sqrt2$, and the right vector is its negative. Both are perpendicular to $(1,1,1)$, so conjugation by the pure spinor $(i+j+k)/\sqrt3$ carries the right axis to the left and fixes the axis of gate $30030$. Both gates therefore fix this spinor. Half of the four calibration diagonals have $x=0$ and half have $x=2/3$. The identical rotations make the left and right real parts agree term by term, giving the root mean square in the upper bound.
+
+`CERT` Can a native single gate and a nondegenerate exact right turn both stand still under a different calibration? Take the unit spinor $r=(i+j)/\sqrt2$ and the unit input $p$ of the earlier integer right turn, with homogeneous coordinates $(-109,25,63,-13)$. Put $q=rp$. Conjugation $v\mapsto rv\bar r$ interchanges the first two imaginary coordinates and negates the third. Apply this conjugation to the left factor of each original gate, retaining its right factor. The gates $30030,14,910$ become the negative-component native addresses $6006,105,273$, respectively. Left multiplication by $r$ intertwines the original and new actions isometrically. Thus $6006$ followed by $105$ and the single gate $273$ act identically on every signed input.
+
+Starting at $q$, the two successive reference overlaps and the direct overlap of the new gates are
+
+$$
+h=54/73,\qquad k=50/57,\qquad g=900/1387=hk.
+$$
+
+The broken route has an exact right angle at its junction, and each route takes time $K\log(1387/900)$. Now conjugate every negative-component left factor by the same $u=q\bar r$. For these three gates, if $B$ is the right factor then the reference left factor is $rB\bar r$, making the implemented left factor $qB\bar q$. Each implemented gate fixes $q$, so each route takes zero time. Both calibrations satisfy equality of the one-step and two-step endpoints and equality of their times. The AXIOM-Ω comparison of the terminal spinor with an independently prepared initial state, $(1+g)/2$ in the reference calibration, reads $2287/2774$ there and $1$ in the implemented calibration. This absolute reading detects the shared calibration change missed by the relative route comparison.
+
+`ARGUED` Which preparations can stand still for this pair of gates under one fixed calibration? Let unit spinors $u,v$ conjugate the negative-component left and right factors respectively. The two distinct gates above both fix the input $q$ exactly when
+
+$$
+q=\pm u r\bar v .
+$$
+
+Indeed, $\bar v\bar q u r$ must commute with both right trigram factors. Their imaginary axes are nonparallel, so quaternion commutation forces this unit spinor to be real. Substitution gives the converse. Thus one fixed calibration allows only this antipodal pair of stationary preparations. Repeating the experiment on a second independently prepared real ray distinct from the first tests the common-stationarity assumption.
+
+Let $\beta(w)=2\arccos|\Re w|$ be the principal spatial angle of a unit spinor. The minimum total angle $\beta(u)+\beta(v)$ needed to make a specified $q$ stationary is exactly $\beta(q\bar r)$, and the minimum of $\max(\beta(u),\beta(v))$ is half that value. The spatial rotation of $q\bar r$ factors as the rotation of $u$ times that of $r\bar v\bar r$. The triangle inequality for rotation distance gives the lower bound. Splitting a shortest axis-angle rotation into two halves about its axis and assigning them to $u$ and $r\bar v\bar r$ attains equality.
+
+Let $a$ be the common leg angle in the [real equal-leg right-turn family](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes), and set $s=\cos a$. Here $q=rp_s$ and $\Re p_s=\sqrt{s(1+s)/2}$, so
+
+$$
+\beta(q\bar r)=2\arccos\sqrt{s(1+s)/2}\sim\sqrt3\,a .
+$$
+
+At every positive scale a calibration makes the implemented time vanish for both routes, and the minimum total angle of that calibration tends to zero with the arcs. The reference logarithmic clock reads $-2K\log s\sim Ka^2$ on both routes. Requiring common calibration across scales makes the stationary-input criterion directly testable with distinct preparations.
+
+### Two displacements measured on a common Hopf axis {#ou-native-gate-common-hopf-axis}
+
+`ARGUED` Can a change of viewing angle completely hide motion along the reference right turn? On independent repetitions of the same preparation observe the junction $y$ and endpoint $z$ separately. Fix one unit imaginary quaternion $n$ as the common Hopf axis of the two readings and measure the Euclidean chord from $P_n(x)=xn\bar x$ to the initial reading $P_n(q)$. Put $h=q\cdot y,\ k=y\cdot z,\ g=q\cdot z=hk$, with $0<h,k<1$. Write $v=\operatorname{Im}(\bar q y),\ w=\operatorname{Im}(\bar q z)$. Even the common axis that best hides motion gives the following exact value for the larger of the two chords:
+
+$$
+\min_{|n|=1}\max_{x\in\{y,z\}}\|P_n(x)-P_n(q)\|
+=\frac{2|v\times w|}{|v+w|}
+=\frac{2\sqrt{(1-h^2)(1-k^2)}}{\sqrt{(1-h^2)(1+2k)+1-g^2}} .
+$$
+
+Both chords vanish in the stationary implementation above. If the viewing axis can be chosen afresh each time, axes along $v,w$ hide the respective displacements individually.
+
+The chords are $2|v\times n|,2|w\times n|$. Here $v\cdot w=k-hg=k(1-h^2)>0$ and the squared cross product is $(1-h^2)(1-k^2)$. Projecting the axis into the plane of $v,w$ and normalizing increases the absolute axial projections, so it suffices to consider unoriented lines in that plane. The two vectors enclose an acute angle. For an axis to approach both lines within a given chord error, the two allowed angular widths must together cover the shorter intervening angle. At the minimum error the two widths just meet, at $n=(v+w)/|v+w|$, where the two cross products have equal length. For the integer example the squared minimum is $33782/147747$. For equal real leg angles $a$ and $s=\cos a$ the minimum is $2\sqrt{(1-s^2)/(2+2s+s^2)}\sim2a/\sqrt5$. This gives the angular resolution scale for distinguishing the moving and stationary paths with a common viewing axis.
+
+`MODEL` For the integer right-turn preparation, can a zero-spectrum detector register motion without knowing the direction of the Hopf axis? Fix one common axis before each record, choose the junction or endpoint with equal probability, and obtain its projected chord $d$. The choice is independent of the axis and spectral draw. Assume an ideal detector with conditional click probability $[1-\cos(b\Gamma d)]/2$ for a signed ordinate $\Gamma$, with calibrated gain $b=0.22226$. Either vertex of the stationary implementation gives $d=0$. On the reference route the preceding bound puts at least one vertex in the range
+
+$$
+\sqrt{33782/147747}\ \le d\le 2\sqrt{1-(900/1387)^2}.
+$$
+
+The upper bound follows from $2|w|$ since the terminal displacement has the larger imaginary norm of the two.
+
+`CERT` The critical-line theorem [@thm-ou-ch03-imported-rh] fixes the real parts of the zeros. In the same centered Poisson preparation of width $1/2$, the first zero pair has mass exceeding $0.216$. Enclose its positive ordinate in $14.134725142\pm0.000000003$. Throughout the chord interval, $1-\cos(b|\Gamma|d)>0.93$. The phase interval contains $\pi$ and lies in $(0,2\pi)$, so only its two endpoints need to be checked. The remaining zeros and the other vertex all contribute nonnegative click probabilities. Hence the reference click probability per record is at least $0.216\times0.93/4>0.05$, uniformly in the fixed axis. Over $90$ independent records the reference probability of missing every click is below $0.01$. The ideal stationary route always gives zero clicks. The gain, phase coupling to a measured chord, and zero detector background are observation assumptions.
+
+`MODEL` If the signed endpoints agree exactly in both calibrations, can the zero-spectrum clock distinguish their elapsed times? Return to the experiment with $17$ reachable reference states. Prepare $q=(3-i-j-k)/\sqrt{12}$, use the unit lift $u=(4-j+k)/\sqrt{18}$ for the negative component's left frame, and retain the reference right frame. In each block choose one of the following four-step programs with equal probabilities: $(30030,30030,30030,30030)$, $(195,154,30030,30030)$, or $(195,1,30030,154)$. Every block returns to $q$ in both calibrations with positive overlap at every step. Its implemented time is zero. In the reference calibration the three times in units of $K$ are $0,A,A+B$, where
+
+$$
+A=2\log(6/5),\qquad B=2\log(3/2).
+$$
+
+The nontrivial overlaps in the last two programs are $5/6,5/6$ and $5/6,2/3,2/3,5/6$, respectively. Set the phase gain in these time units and couple the difference of the accumulated reference and implemented times to the spectral readout.
+
+Draw one signed ordinate $\Gamma$ per preparation from the full centered Poisson spectrum of width $1/2$. Share it across all $n$ blocks within the preparation. The block choices are independent of each other and of the ordinate. Conditional on $\Gamma=\gamma$ the mean phase factor is $m(\gamma)^n$, where
+
+$$
+m(\gamma)=[1+e^{i\gamma A}+e^{i\gamma(A+B)}]/3 .
+$$
+
+`ARGUED` Every nonzero real $\gamma$ satisfies $|m(\gamma)|<1$. Otherwise both $\gamma A$ and $\gamma B$ would be integer multiples of $2\pi$. This requires rational $A/B$, yet $(6/5)^u=(3/2)^v$ is impossible for positive integers $u,v$ since the prime factor $5$ appears only on the left. Dominated convergence gives $\mathbb E[m(\Gamma)^n]\to0$. Coupling only the implemented zero time to the same phase gives a reading of $1$ throughout. The chosen clocks therefore have distinguishable spectral responses even on paths with identical endpoints.
+
+`CERT` Already at $n=100$ one has $|\mathbb E[m(\Gamma)^{100}]|<0.0081$. To reproduce the bound, enclose each of the first $100000$ positive tabulated ordinates $g$ in $g\pm0.000000003$ and use the lower conjugate-pair mass $w_g=[0.023096(1/4+(g+0.000000003)^2)]^{-1}$. Apply interval cosines to $|m(\gamma)|^2=[3+2\cos(\gamma A)+2\cos(\gamma B)+2\cos(\gamma(A+B))]/9$, and let $U_g$ be its upper bound capped at $1$. Then $1-\sum_g w_g(1-U_g^{50})<0.0081$, assigning modulus $1$ to all unallocated mass. This bounds the expectation in the ideal preparation. [Tabulated heights and accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+`CERT` How much delay drift can the closed-route experiment tolerate? Suppose the three possible reference delays in each four-gate block differ from their nominal values by at most $0.0001$ in units of $K$. Calibrations may vary between blocks. Conditional on the ordinate and the preassigned calibrations, the program choices remain uniform and independent. The calibrations do not adapt to the realized program history. Since $|e^{ix}-e^{iy}|\le |x-y|$, the conditional mean in block $j$ satisfies
+
+$$
+|m_j(\gamma)|\le \min(1,|m(\gamma)|+0.0001|\gamma|).
+$$
+
+Taking the product over $100$ blocks and averaging over the ordinate bounds the modulus of the reference phase factor below $0.030$. The first $10000$ ordinate pairs in the preceding table suffice. With the same lower masses and $U_g$, replace $U_g^{50}$ by $\min(1,\sqrt{U_g}+0.0001(g+0.000000003))^{100}$ and assign modulus $1$ to all unallocated mass. The delay error here includes the gain conversion from logarithmic clock units.
+
+`MODEL` Feed the phase $\varphi$ of each preparation to a binary detector with click probability $[1-v\cos\varphi]/2$. Its contrast obeys $0.9\le v\le1$ and is independent of the ordinate and word within the preparation. Suppose the zero-input channel delivers exactly zero phase. Its click probability is at most $0.05$. Under the stated drift the reference-delay channel clicks with probability at least $(1-0.030)/2>0.45$. Take $40$ independent preparations and select the reference channel on at least $8$ clicks. Binomial tails at the worst-case probabilities $0.05$ and $0.45$ give a false reference probability below $0.00072$ and a false zero-input probability below $0.00025$. Each preparation supplies just one bit. These error rates depend on the contrast and independence assumptions.
+
+`CERT` How many prime phases can equal-length instruction words resolve independently at the critical preparation? Enumerating all positive-overlap edges from the preceding $17$ reference states with the four implemented fixing gates gives possible overlaps $1,5/6,2/3,1/2$. Hence every admissible reference time divided by $K$ is an integer linear combination of $\log2,\log3,\log5$. The following four closed reference programs each use seven native gates. The table lists the required instructions, padded after return to $q$ by address $1$ to the common length. Every implemented gate fixes $q$.
+
+| Program | Addresses in execution order | $\exp(T/K)$ |
+| --- | --- | --- |
+| $W_0$ | $154,154,154$ | $216/125$ |
+| $W_1$ | $154,1,1,1,195$ | $243/50$ |
+| $W_2$ | $154,1,154,195,30030,195$ | $324/25$ |
+| $W_3$ | $154,1,154,154,154,30030,195$ | $648/25$ |
+
+Relative to $W_0$, the prime-exponent differences of the last three rows are $(-4,2,1),(-1,1,1),(0,1,1)$ in the column order $2,3,5$. The integer matrix has determinant of magnitude $1$. Thus the additive group generated by equal-instruction-count closed time differences is precisely $\mathbb Z\log2+\mathbb Z\log3+\mathbb Z\log5$, where the group permits differences and integer combinations of recorded times.
+
+`MODEL` Suppose all four unit phases use the same ordinate $\gamma$, common phase gain and common unknown additive phase offset, with both cosine and sine available. For $j=1,2,3$ let $P_j$ be the oriented phase ratio of $W_j$ to $W_0$. In phase units normalized by $K$,
+
+$$
+e^{i\gamma\log2}=P_3/P_2,\qquad
+e^{i\gamma\log3}=P_1P_2^{-4}P_3^3,\qquad
+e^{i\gamma\log5}=P_1^{-1}P_2^4P_3^{-2}.
+$$
+
+The common offset cancels in each ratio. If each input ratio has angular error at most $\epsilon$, the three output circle distances are bounded by $2\epsilon,8\epsilon,7\epsilon$, respectively, from the sum of absolute exponents in each formula. The same calculation applies preparation by preparation to a shared Riemann zero ordinate. Averaging separately over different ordinates changes the readout model.
+
+`CERT` Why use seven gates? At the fixed input and critical calibration above, require zero implemented time, positive reference overlap at each step and return to the same signed reference input. Seven steps are the shortest common length that generates all three prime exponents. Let $n$ be the nonnegative integer instruction count. At $n=1,2,3,4,5,6,7$ the respective numbers of distinct closed exponent vectors are $1,2,3,5,8,13,21$. At $n=6$ every vector $(v_2,v_3,v_5)$ has even $v_2+v_3$, and their generated sublattice has index exactly $2$. If the three unit prime phases are independent unknowns, multiplying the first two by $-1$ simultaneously preserves the phase of every path. This ambiguity applies to free prime phases. Restriction to a known set of ordinates adds a separate input.
+
+To reproduce the counts, start from $(q,(0,0,0))$. At each stored pair $(x,v)$ try the four implemented fixing addresses. If the reference gate takes $x$ to $y$ with $h=x\cdot y>0$, add $(y,v+e_h)$ to the next layer and remove duplicates. For $h=1,5/6,2/3,1/2$, respectively, the increments $e_h$ are $(0,0,0),(1,1,-1),(-1,1,0),(1,0,0)$. In each layer retain the exponent rows with $y=q$ and take the greatest common divisor of the absolute three-row determinants. All determinants vanish through the fifth layer. The sixth and seventh layers give greatest common divisors $2,1$, respectively. At full rank this is the index of the generated sublattice, as also follows by integer row and column reduction. Address $1$ gives the zero vector at any length, so differences at the same length generate the same lattice. The four seven-step programs above realize an explicit inverse at the minimum length.
+
+`CERT` If each word directly reports a unit phase with a common offset, which words minimize angular error amplification? Keep seven gates and four phase readings, each with circle distance error at most $\epsilon$. In order, the four complete words below give readings $Q_0,Q_1,Q_2,Q_3$.
+
+$$
+\begin{aligned}
+&(1,1,1,1,154,154,154),\\
+&(1,154,1,154,195,30030,195),\\
+&(154,1,1,154,195,1,195),\\
+&(154,1,154,154,154,30030,195).
+\end{aligned}
+$$
+
+Their exponent vectors are $(3,3,-3),(2,4,-2),(1,5,-2),(3,4,-2)$. The phases for primes $2,3,5$ are respectively $Q_3/Q_1,\ Q_2Q_3/Q_1^2,\ Q_1^2/(Q_0Q_2)$. The exponents in each expression sum to zero, canceling the shared offset. The three circle distances are bounded respectively by $2\epsilon,4\epsilon,4\epsilon$.
+
+The worst local amplification factor $4$ is the smallest possible under these constraints. For a replay enumerate all $5985$ four-element subsets of the $21$ closed exponent vectors above. Subtract the first selected row from the others. Retain the subsets whose difference determinant has magnitude $1$, exactly those allowing globally unique recovery for arbitrary independent unit phases and a common offset. For each row $r$ of the integer inverse the exponents on the four raw readings are $(-\sum r_j,r)$. Take the sum of their absolute values, then the maximum over the three rows. Four subsets attain the minimum $4$. For sufficiently small independent angular errors the signs of a worst row realize this local amplification.
+
+## Calibration on real spinor rays
+
+`ARGUED` Which preparations can test the bilateral frame if the detector compares only real spinor rays $[q]=\{q,-q\}$? Use three independently calibrated states
+
+$$
+x_1=1,\qquad x_2=(1+i+j+k)/2,\qquad x_3=(1+i-j-k)/2 .
+$$
+
+In the reference frame the last two are the images of $1$ under native addresses $165,10010$, respectively. Their relative rays must be known independently of the frame under test. The three vectors are linearly independent, and $\langle x_1,x_2\rangle=\langle x_1,x_3\rangle=1/2$. If the real action $T\in SO(4)$ of a mixed loop fixes each ray, write $Tx_j=s_jx_j$. Orthogonality forces all three signs $s_j$ to agree. On the complement of their three-dimensional span the sign must also agree because $\det T=1$. Thus $T=I$ or $T=-I$.
+
+The negative identity is impossible for the four-gate commutators here. If $K_L q\overline{K_R}=-q$ for every $q$, then $q=1$ gives $K_L=-K_R$. Using all quaternions forces the factors to be real scalars of opposite sign. One has chord $2$ from $1$, exceeding the native commutator bound $3/2$. Hence passing one loop on all three projective preparations forces an identity return on every signed input. Passing the mixed loops about the three distinct body diagonals above then constrains both fixed frames by the preceding commutator criterion. In contrast, all four orthogonal basis rays $[1],[i],[j],[k]$ are insensitive to the sign reversals of the explicit native loop $q\mapsto jq\bar j$ above.
+
+At finite precision there is also a sign consistency test. Suppose each projective chord $\min_{s=\pm1}\|Tx_j-sx_j\|$ is at most $\eta<1/2$, and take the nearest signs. The triangle inequality for inner products of unit vectors gives $|\langle Tx_1,Tx_j\rangle-s_1s_j\langle x_1,x_j\rangle|\le2\eta$. For $j=2,3$, opposite signs would make the left side equal to $1$. Thus the three signs still agree inside this error window. This finite-error conclusion synchronizes the signs. Quantitative angle recovery also depends on the sizes of the measured returns.
+
+`ARGUED` The same three projective inputs also give a quantitative signed return bound. Suppose their true projective chords on one word are all at most $\eta$. For noisy reports one can use the largest reported value plus the absolute error bound per reading as $\eta$. Write $\lambda=1-1/\sqrt2$ and $C=\sqrt{3/\lambda}$. If $\eta<\sqrt{7\lambda/12}$, then the return chord on every signed unit input is at most $C\eta$.
+
+The Gram matrix of the three preparations has diagonal entries $1$. The first preparation has inner product $1/2$ with each of the others, which are mutually orthogonal. Its smallest eigenvalue is $\lambda$. The prescribed $\eta$ is below $1/2$, so the nearest signs have a common value $s$. Let $U$ be their span, $\Pi_U$ its orthogonal projection, and $A=T-sI$. Since $\sum_j x_jx_j^\mathsf T\ge\lambda\Pi_U$,
+
+$$
+3\eta^2\ge\sum_j\|Ax_j\|^2\ge\lambda\,\operatorname{tr}(\Pi_U A^\mathsf T A)\ge\lambda\|A\|_{\rm op}^2 .
+$$
+
+The last inequality follows from the two rotation planes in real dimension four. Since $sT$ preserves orientation, the largest singular value of $A$ occurs at least twice. Removing one direction still leaves at least its square in the trace. If $s=-1$, the real parts $a,b\in[-1/8,1]$ of the commutators give $\|T+I\|_{\rm op}^2\ge2(1+ab)\ge7/4$, where the middle expression is the mean squared chord on an orthonormal basis. This conflicts with $C^2\eta^2<7/4$. The three projective readings therefore select the positive sign and give the stated signed bound.
+
+If all three projective probes on each of the four loops satisfy $\eta<\sqrt{2\lambda/9}$, then $C\eta<\sqrt{2/3}$. Using $C\eta$ as the upper bound for $D$ in the bilateral angle formula constrains both frame angles. This uses $12$ projective readings and allows a detector that cannot distinguish the two signs on a ray. The finite-error thresholds are sufficient conditions.
+
+`CERT` The same number of inputs allows a choice of native rays with a better error bound. Keep $x_1=1$ and $x_2=(1+i+j+k)/2$, and choose $x_3'=(1+i+j-k)/2$ as the third state. With an independent reference calibration, addresses $165$ and $3$ prepare the last two states from $1$, respectively. All pairwise inner products are $1/2$. The Gram eigenvalues are $2,1/2,1/2$, improving the preceding coefficient to $C=\sqrt6$. For each word, if all three true projective chords are at most $\eta<1/3$, then $C\eta<\sqrt{2/3}$. Applying the same true error bound to the $12$ reports on four words therefore controls both angles by the preceding bilateral formula.
+
+Among the $12$ real rays determined by the $24$ Hurwitz units, this choice maximizes the smallest Gram eigenvalue used in the three-input sign test. Here the edges joining nonorthogonal preparations must connect the three vertices. The absolute inner product of two different native rays is either $0$ or $1/2$, directly from the coordinate basis and the half-integral sign vectors. A connected triple contains a pair of absolute inner product $1/2$, whose two-dimensional Gram submatrix has smallest eigenvalue $1/2$. Extend a minimizing eigenvector on those two coordinates by zero and use its Rayleigh quotient in the full matrix to get $\lambda_{\min}\le1/2$. The stated triple attains the bound. This optimality concerns the Gram error estimate. The actual tolerance of a bilateral calibration also depends on the loop structure.
+
+[Continue with gate actions that agree at one initial state.](appendix-a-rational-orthogonal-gates.md#sec-ou-gate-coincidences)
+
+## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence-details}
+
+With an unknown preparation phase, whether a known gate preserves the clock equivalence depends on where it acts. The two placements use the setup for [clock readouts on Poisson preparations](ch03-s04-poisson-preparations-and-clock-readouts.md).
+
+**Which further gates preserve the clock equivalence?** In the projective Hurwitz group put $h=(1,R_i(\pi))$. The unknown common phase pairs the gate actions $g$ and $gh$. A known output gate $k$ sends them to $kg$ and $kgh$, preserving the equivalence. Placing $k$ between the clock preparation and the unknown action instead gives $gk$ and $gk(k^{-1}hk)$. This preserves the equivalence exactly when $k^{-1}hk=h$. The right factor must therefore preserve the unoriented $i$ axis. The left factor is arbitrary. The four even sign changes on the right and the twelve rotations on the left give $48$ such actions.
+
+One native right trigram always shifts the axes cyclically. The full native alphabet is executable on a preparation in $D_4$. A two-gate preparation-side word has zero shift exactly when its right trigram orientations are opposite. There are $2\cdot4^2$ ordered right choices and $8^2$ left choices. Thus $2048$ of the $4096$ ordered double gates preserve the equivalence. The insertion order matters. The gate classes are left cosets $g\langle h\rangle$, and $\langle h\rangle$ is nonnormal in the full group, so composing arbitrary representatives can change the resulting class.
+
+These $2048$ words are evenly split by the sign of the oriented axis. Fix any first native gate and take the second right rotor from the opposite cycle class. The four possible right products are exactly the four diagonal sign matrices of determinant $+1$. Two send $i$ to $+i$ and two send it to $-i$. The second left rotor has eight choices, giving $16$ completions per sign for each first gate. If the completed word $G(q)=Aq\bar B$ satisfies $Bi\bar B=\sigma i$, then $G(qe^{i\phi})=G(q)e^{i\sigma\phi}$. Applying one adjustable phase $\phi$ to both preparations leaves their fixed-axis endpoint readings unchanged. If the signs agree, the relative phase cancels. If they are opposite, the relative adjoint angle varies by $\pm4\phi$, sweeping out the rotation fiber of the two fixed endpoint readings. One can therefore fix the first two gate labels in the difference-clock experiment and use two known completions to realize the initial phase freedom. This preparation fixes the endpoint readings and allows the completion labels to be chosen. [Completion counts and phase construction](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7272810443)
+
+When a specified pair of gates preserves a readout equivalence, one can ask which transports that equivalence carries. On the full real unit-quaternion carrier, use the single-axis readout $n(q)=qi\bar q$ and the ternary transport $[x,y,z]=x\bar y z$. Given $u=n(x)$, $v=n(y)$ and $w=n(z)$, put $t=v\cdot w$. The hidden phases of the first two inputs enter through their relative phase, which rotates the output about $u$. The possible readings are exactly the latitude $u\cdot\xi=t$. Its center $tu$ attains worst-case Euclidean error $\sqrt{1-t^2}$, and the two ends of any diameter give the same lower bound. If the estimate must have unit length, the pole with the sign of $t$ gives the exact worst-case chord $\sqrt{2-2|t|}$, with either pole allowed at $t=0$. If all three given readings admit rational quaternion lifts, the outputs from those lifts are dense in the latitude. A second nonparallel axis makes the joint fibers $\{q,-q\}$, so that ternary transport is well defined on projective quaternions.
+
+One can also probe the relative rotation of the first two inputs directly. Let $R=\operatorname{Ad}_{x\bar y}$, so $Rv=u$ and the target reading is $Rw$. Choose a unit probe axis $a$ with $s=\sqrt{1-(a\cdot v)^2}>0$, and observe $Ra+e$ with $\|e\|\le\eta$, keeping the preceding $u,v,w$ exact. Put $r=\sqrt{1-t^2}$ and $q_0=\min(1,\eta/s)$. The exact worst-case error for an ambient Euclidean estimate is $rq_0$, and for a unit-sphere estimate the exact worst-case chord is $\sqrt{2-2\sqrt{1-r^2q_0^2}}$. Two ideal probe readings can share a midpoint observation while their targets have chord $2rq_0$. Transverse projection, rotation and rescaling attain the Euclidean upper bound. Below the noise saturation threshold $s$, the Euclidean error gain is exactly $r/s$. A probe perpendicular to $v$ has gain at most one. For a fixed transverse target, a probe approaching the direction of $v$ can have arbitrarily large gain. [Error bounds for the relative probe](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271637346)
+
+A scalar instrument can read $d_j\cdot Ra$ along a unit detector direction $d_j\in u^\perp$. For a common $R$, one exact scalar can still admit two antipodal points on the probe circle, giving worst-case ambient error $r$ and worst-case unit-sphere chord $\sqrt{2-2|t|}$. With two nonparallel directions the readout matrix has smallest singular value $\sigma=\sqrt{1-|d_1\cdot d_2|}$. When the two errors together have Euclidean norm at most $\eta$, replacing $q_0$ in both formulas above by $q=\min(1,\eta/(s\sigma))$ gives the exact errors. A chord in the least singular direction gives two ideal readings that can share a noisy midpoint, yielding the lower bound. Perpendicular directions give $\sigma=1$ and minimize the error gain. [Matching bounds for scalar probes of one rotation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271832126)
+
+For detector directions spanning $u^\perp$ and separate bounds $|e_j|\le\eta$ on the scalars, let $M$ have rows $d_j^\top$ and put $\tau=\min_{\|z\|_2=1}\|Mz\|_\infty$ for $z\in u^\perp$. If the largest gap between detector axes modulo $\pi$ is $\Delta_{\max}$, then $\tau=\cos(\Delta_{\max}/2)$. Below the saturation threshold the two exact errors use $q=\eta/(s\tau)$. Find the threshold by taking three points of the probe circle whose convex hull contains its center and finding the widest coordinate range of their readings. Minimize this width over such triples and halve it. At and above the threshold the three points can share an observation, and the error uses $q=1$. Three equally spaced axes give threshold $3s/4$. For $r>0$, the worst Euclidean error jumps there from a left limit of $\sqrt3\,r/2$ to $r$. [Saturation under separate scalar error bounds](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7272230163)
+
+Sequential probes also need a drift bound. Keep the first scalar exact and take the target to be $Rw$ at that first reading. If the second rotation can drift only about $u$, through an angle of magnitude at most $\delta$, perpendicular detector directions still minimize the worst error. With perpendicular directions and scalar error at most $\eta$ in the second reading, the two exact error formulas use $q=\sin\min\{\pi/2,\,\delta+\arcsin\min(1,\eta/s)\}$. The first scalar fixes a mirror pair of phases. The second scalar cannot distinguish the two exactly when their feasible reading intervals intersect. For perpendicular directions with exact instruments, the worst Euclidean error is $r\sin\min(\delta,\pi/2)$. If the acute angle between the detectors is at most $\delta$, the allowed drift can align them and saturate the error. This comparison uses exact input directions and a calibrated drift axis. [Bounds and calibration conditions for sequential probes](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7272569217)
+
+Phase drives after the two gate words realize the difference angle. Let $x,y$ be the outputs of the words. In common time $\ell$, right multiply them by $e^{i\gamma_1\ell/2}$ and $e^{i\gamma_2\ell/2}$. Their Hopf endpoints stay fixed, and their relative rotation acquires an angle $(\gamma_1-\gamma_2)\ell$ about $u$. A drive applied before the words has its output rate multiplied by the axis sign $\sigma_j$ of word $j$. With opposite completion signs, driving both inputs in the same sense produces a sum frequency. Choosing the input drive sense of each channel to be its sign $\sigma_j$ restores the same difference-angle law. The common initial phase can be adjusted with either calibrated ordering. [Drive order and sign calibration](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7272936150)
+
+Fix ordered gate labels and a nominal height difference $b\in(0,1/2)$. Two actual pairs of zeros can have differences in $b+[-6,-2]\pi A/L$ and $b+[2,6]\pi A/L$, where $L=\log T$ and $A$ is the fixed scale of the shifted test. Assume that the relative rotation during a delay $\lambda>0$ turns through $\lambda d$ about $u$ for a difference $d$, and subtract the predicted angle $\lambda b$. If the initial phase can vary freely for each zero pair, mirror phases give identical noiseless readings at the two perpendicular settings. For an experiment restricted to these two windows, the worst Euclidean error lies between $r\sin(2\pi A\lambda/L)$ and $r\sin(6\pi A\lambda/L)$ for large $T$ at fixed $\lambda$, with sphere chord bounds of the same order. The classical RH theorem and the shifted test together supply actual zero pairs with the specified gate labels. The error comparison uses the stated angular calibration and phase freedom. [Matching difference-clock error bounds](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7272659006)
+
+Preserving this error order requires distinguishing two kinds of rate error. If the two rates are multiplied by $1+c+e$ and $1+c-e$, the residual angle after subtracting the predicted angle is exactly $\lambda[(d-b)+cd+e(\gamma_1+\gamma_2)]$. Let $|c|\le e_c$ and $|e|\le e_d$ vary independently. With two exact scalars and perpendicular detectors, if the set $S$ of attainable drifts lies in $(-\pi/2,\pi/2)$, both exact errors use $q=\sin(\operatorname{diam}S/2)$. The first scalar leaves mirror phases, and the difference of two drifts can exactly cancel their phase difference. The outward admissible drifts from the two zero-pair windows supply a lower bound on the same error. For fixed $b,r,\lambda>0$, both worst-case errors have order $r\lambda(L^{-1}+b e_c+T e_d)$. Thus preserving the ideal $L^{-1}$ order requires common rate error $O(L^{-1})$ and opposing rate error $O((TL)^{-1})$. [Exact risk for drift sets and calibration tolerances](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7273271042)
+
+If the two scalars have separate error bounds $s\kappa A_1$ and $s\kappa A_2$, with fixed $A_1,A_2>0$, write the attainable drift set as $\kappa S_0$. Put $c_0=(\max S_0-\min S_0)/2$ and $\mu_0=(\max S_0+\min S_0)/2$. With perpendicular detectors and sufficiently small $\kappa$, the extremes of $S_0$ attain the largest candidate phase half-angle $h_*$ at a common noisy reading. Each detector confines the candidate mean phase to a circular arc. The two arcs meet at the limiting half-angle when
+$$
+\arcsin\frac{\kappa A_1}{\sin h_*}+\arcsin\frac{\kappa A_2}{\sin(h_*-\kappa c_0)}
+=\frac{\pi}{2}-\kappa|\mu_0| .
+$$
+Both exact worst-case errors use $q=\sin h_*$. Let $H>\max(A_1,c_0+A_2)$ satisfy $A_1^2/H^2+A_2^2/(H-c_0)^2=1$, and let $J$ be the negative derivative at $H$ of $F(x)=\arcsin(A_1/x)+\arcsin(A_2/(x-c_0))$. Both errors expand as $r\kappa H+r\kappa^2|\mu_0|/J+O(r\kappa^3)$. When the drift midrange is known, setting the second detector at angle $\pi/2+\kappa\mu_0$ to the first removes the quadratic term. For $r>0$ this is the unique optimal direction modulo $\pi$. The actual-zero difference clock above admits $\kappa=1/L$. The expansion is uniform over bounded families of $S_0$, with the leading term using the actual drift diameter and the detector correction using the actual midrange. [Exact endpoint bound and optimal angle](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7274274453)
+
+The detector tolerance can be compared in the same two losses. If the second direction deviates by a small angle $\varepsilon$ from the optimum, both worst-case errors increase by $r\kappa|\varepsilon|/J+O(r\kappa|\varepsilon|(|\varepsilon|+\kappa^2))$. For $r>0$, an increase of order at most $r\kappa^3$ requires and is achieved by $|\varepsilon|=O(\kappa^2)$. At the exactly centered angle the Euclidean error satisfies $E_{\rm A}\le r\kappa H$, with strict inequality when $r,c_0>0$. The strict bound follows from $\sin h_*-\sin(h_*-\kappa c_0)<\kappa c_0$. The unit-sphere chord error $E_{\rm S}$ exceeds $E_{\rm A}$ by $(r\kappa H)^3/8+O(r^3\kappa^5)$. The two estimator domains therefore differ at cubic order, and the angle tolerance applies to both. [Detector tolerance near the optimal angle](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7274473983) · [Cubic terms at the centered angle](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7274576136)
+
+In the actual-zero difference-clock model above, one Hopf reference reading can calibrate the second detector when the common and opposing rate errors stay fixed across labels and through the experiment. Set $\kappa=1/\log T$. Suppose the catalogue supplies the nominal phases $f_i=\lambda(d_i-b)$ and their midrange $m_0$, with $d_i$ the ordinate difference. Let $H_i$ be the ordinate sum. The actual drift is $\delta_i=f_i+\lambda(cd_i+eH_i)$, with $|c|=O(\kappa)$ and $|e|=O(\kappa/T)$. For any known label $*$, an oriented transverse projection of a fixed zero-phase reference measures $\sin\delta_*$. Clip to the small-angle readout range before inversion. With normalized scalar error at most $\eta$, the decoded angle is $v=\delta_*+O(\eta)$. Set the second detector to $\pi/2+\widehat m$, with $\widehat m=m_0+v-f_*$. The widths of $d_i$ and $H_i$ across the catalogue are $O(\kappa)$ and $O(T\kappa^2)$, respectively. Thus the common shift $v-f_*$ approximates $\delta_i-f_i$ at every label with error $O(\eta+\kappa^2)$. Taking minima and maxima preserves this uniform bound, so it also bounds the midrange error.
+
+If the opposing-rate budget permits errors of both signs of order $\kappa/T$, the worst absolute midrange error without a reference has a lower bound of order $\kappa$. With one noisy reference, opposite rate errors that share the same reading give a lower bound $\Omega(\min\{\eta,\kappa\})$ for the same loss. The minimum is therefore one reference reading, and error $O(\kappa^2)$ is necessary and sufficient to preserve cubic-order error control in both output domains. The labeled zero windows above supply the samples. The catalogue coefficients and repeatable reference preparation are model inputs. [Single-reference error bounds](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7275160370)
+
+Two references also determine the leading noise constant. Keep the oriented Hopf reference, with the common and opposing rate errors $c,e$ fixed across labels and through the experiment. Each normalized sine reading has its own error in $[-\eta,\eta]$, and the same error can recur in repeated readings. Select the labels at the smallest and largest ratios $d_i/H_i$. Since $H_i>0$, every row $(d_i,H_i)$ is a nonnegative combination of the two extreme rows, with coefficient sum at most $H_{\max}/H_{\min}$. If the ratios all coincide, one reference suffices by proportionality. Clip each reference reading to the allowed sine range and invert it, subtract their nominal phases, and combine the residuals with the row weights. For phases in $[-L,L]$, $L<\pi/2$, scalar noise $\eta$ gives a midrange error at most $\eta\sec L\,H_{\max}/H_{\min}$. Suppose the same catalogue permits $c=0$ and both signs of $|e|\le E$, with all drifts still in $[-L,L]$. If $\eta\le\lambda H_{\max}E$, take $e=\pm\eta/(\lambda H_{\max})$. Both choices admit the same records at every label. Their midranges are separated by at least $2\eta H_{\min}/H_{\max}$. In this catalogue $L=O(\kappa)$ and $H_{\max}/H_{\min}=1+O(\kappa^2)$, so even the complete catalogue cannot improve the leading noise coefficient of $1$. [Two-reference noise constant](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7275572711)
+
+The interpolation also works with bounded ordinate errors when the set of labels is known. Compute ratios and weights from the representative values $\widehat d_i,\widehat H_i$, with $\widehat H_i>0$. Let $\nu_d,\nu_H$ bound the errors in $d_i,H_i$, and put $Q=\widehat H_{\max}/\widehat H_{\min}$. The midrange error is at most $Q\eta\sec L+(1+Q)\lambda(|1+c|\nu_d+|e|\nu_H)$. The extra term accounts for the phase residual from replacing each coefficient row, as well as the same residuals at the reference labels accumulated with nonnegative weights. The gap between the extreme ratios does not enter this bound. If each ordinate has error at most $\rho$, then $\nu_d,\nu_H\le2\rho$. In the fixed-$\lambda$ zero catalogue above, $|c|=O(\kappa)$, $|e|=O(\kappa/T)$, and $H_i=4T+O(T\kappa^2)$. Thus $\rho,\eta=O(\kappa^2)$ give $Q=1+O(\kappa^2)$ and suffice for the required angle precision. Membership of labels at the window boundaries requires a separate check. [Error propagation from interval ordinates](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7275748565)
+
+Labels near a window boundary can also change the midrange. Let $B\ne\varnothing$ be the guaranteed labels and $P$ the possible labels. Suppose each possible phase is enclosed by an interval of radius $U$ around its representative value. If the possible labels lower the smallest representative phase by $M_-$ and raise the largest by $M_+$, the midrange error is at most $U+(M_-+M_+)/4$. The lower endpoint averages the least lower bound over possible labels and the greatest lower bound over guaranteed labels. The upper endpoint averages the least upper bound over guaranteed labels and the greatest upper bound over possible labels. Their midpoint gives the stated error bound. [Derivation for uncertain window membership](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7276210956)
+
+Take Platt's ordinate band $(44320,44643]$ and the difference windows $[1/4,7/20]$ and $[9/20,11/20]$. Label ordered zero pairs by the six-prime cosine signs of §38.18. For earlier and later gate labels $3,1$, the two windows contain one pair each, with indices $(55645,55646)$ and $(55645,55647)$. Let $d_\ell,d_h$ be their representative differences and use nominal phase $d-2/5$. At the certified ordinate radius $10^{-30}$, membership is fixed and the representative midrange is about $0.03031724$, with error at most $2\cdot10^{-30}$ around the exact representative value. If the observation model widens each ordinate interval to radius $\rho=1/500$, the lower pair can cross $7/20$ while the higher pair stays in its window. Shift the shared early ordinate by $+\rho$ and both later ordinates by $-\rho$ to reach the lower midrange endpoint. Reverse all three signs to remove the lower pair and reach the upper endpoint. Both assignments share the reported intervals, so the exact worst midrange error is $2\rho+(d_h-d_\ell)/4\approx0.04541165$. This finite calculation uses the certified zero table. The asymptotic windows above use the critical-line theorem [@thm-ou-ch03-imported-rh] and the shifted test. [Data, interval replay, and witnesses](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7277054980)
+
+The same catalogue compares the action of one and two gates on the fibers. Write a gate as $F(q)=AqB^{-1}$. For two gates the right factor $B$ is the later right factor times the earlier one. The inputs $q,qi$ share an $i$-Hopf fiber. After applying the gate, the chord distance between their $i$-Hopf readings is $\lVert mim^{-1}-i\rVert$, with $m=BiB^{-1}$. A single native gate gives only $\pm j,\pm k$, so its chord distance is always $2$. With two gates, $m=\pm i$ preserves the full fiber equivalence, gives chord distance $0$, and induces $\pm\operatorname{Ad}_A$ on the base sphere. The other four directions still give distance $2$. Of the $28$ low-window pairs, $6$ keep the axis orientation and $10$ reverse it. Of the $64$ high-window pairs, $15$ keep it and $17$ reverse it. The boundary example with labels $(3,1)$ gives $+j$ in both windows and hence distance $2$. These criteria concern the fixed-axis readings. A comparison of the spacetime clocks requires the corresponding clock quantities. [Gate order, orientation, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7277390557)
+
+Adding the clock tests how the two equivalences are related. Use the [logarithmic shortest-arc clock](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-projective-clock-sign). For the three spinors $q,q_1,q_2$, write $a=\langle q,q_1\rangle$ and $b=\langle q_1,q_2\rangle$ for adjacent overlaps, and $c=\langle q,q_2\rangle$ for the direct overlap. When $0<a,b<1$ and $0<c\le1$, the split-minus-direct clock difference is $K\log(c/(ab))$. It vanishes exactly at a right junction because $c-ab$ is the numerator of the inner product of the middle tangent directions. At the single preparation $q=(2+4i-2j-5k)/7$, the gate sequences $455\to65$, $91\to5005$, $22\to78$, and $78\to195$ from the same finite catalogue give, respectively, fiber equivalence only, both equivalences, clock equivalence only, and differences in both readings.
+
+Keep the gate sequence $91\to5005$, whose composite right factor is $i$. Replacing $q$ by its same-fiber representative $qi$ preserves the initial and final Hopf readings and the direct overlap $36/49$. The two leg overlaps change from $(6/7,6/7)$ to $(3/7,12/49)$, changing the clock difference from $0$ to $K\log 7$. Thus the same initial and final Hopf directions and direct clock reading admit two different split clock readings. [Four gate sequences and the same-fiber witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7277706156)
+
+The same endpoint records accommodate the whole phase fiber $qe^{i\phi/2}$, with $\phi$ taken modulo $2\pi$. In the coordinate $t=\tan(\phi/2)$, the two leg overlaps have product
+
+$$
+p(t)=\frac{252+102t+136t^2+69t^3+36t^4}{343(1+t^2)^2}.
+$$
+
+Both legs remain acute and nonzero, and the direct overlap stays at $36/49$. Write $G(\phi)=K\log((36/49)/p(t))$. The global extrema of $p$ put the range of $G$ at approximately $K[-0.02704105,2.43173688]$. The same endpoint records admit both extremizing phases, so half the range bounds the worst absolute clock error from below. Its midpoint attains that bound, about $1.229389K$. [Interval replay on the full fiber](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7277874679)
+
+The full intermediate $i$-Hopf direction resolves the hidden phase. Let $x$ be the first gate's output on $q$. Its right factor sends $i$ to $k$ by conjugation, so the output with phase $\phi$ is $xe^{k\phi/2}$. Its $i$-Hopf reading is $u\cos\phi+v\sin\phi$ on the calibrated unit circle, with $u,v$ orthonormal. A fixed scalar projection gives at most a shifted cosine and leaves a reflection ambiguity. The first two harmonics of this $p$ have no common reflection axis, so every single scalar merges some phases with different clocks. Two projections with independent restrictions to the circle plane determine the full direction.
+
+If the instrument supplies one noiseless fixed linear projection at axis angle $\alpha$, a common reading has phases $\alpha\pm s$. Taking the midpoint of their clock values gives a worst error of $K\max_{0\le s\le\pi}|\log(p(\alpha+s)/p(\alpha-s))|/2$, with $p$ written as a function of phase. A rational semicircle grid checks the clock differences of matching reads, and the slope bound covers the intervals between grid points. Over all axes, the best worst error lies strictly between $0.149K$ and $0.152K$. The lower bound uses a pair of witnesses at each grid axis, and the upper bound uses the axis angle $2\arctan(129/500)$. [Single-scalar worst error and exact comparisons](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7279646654)
+
+Give the full intermediate direction a Euclidean error radius $\eta$. Two phases can share a report exactly when their shorter angular distance is at most $\delta=2\arcsin(\min\{1,\eta\})$, by the unit-circle chord and the intersection of the two error balls. For each feasible report take the midpoint of its compatible clock values. The worst absolute error is exactly $\tfrac12\max_{d(\phi,\psi)\le\delta}|G(\phi)-G(\psi)|$, where $d$ is shorter angular distance. For small $\eta$ this is $K L\eta+O(K\eta^3)$, with $L=\max_\phi|G'(\phi)|/K\approx1.639168059$. Integrating the derivative along the short arc gives the upper bound. Phases on either side of a maximum-slope point share a report and give the lower bound to the same order. [Intermediate readout and noise gain](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7279420292)
+
+Two scalar readings with separate error bounds let us compare axis choices in the same clock loss. Write $x(\phi)=(\cos\phi,\sin\phi)$ in the circle plane and use two nonparallel unit axes $d_1,d_2$. Each reading has absolute error at most $\eta$. Put $\tau(\mu)=\max_j|d_j\cdot x'(\mu)|$. The endpoints $\mu\pm h$ of a short arc can share a report exactly when $\sin h\,\tau(\mu)\le\eta$, since the two scalar differences are $2\sin h\,d_j\cdot x'(\mu)$. The midpoint of the extreme compatible clock values attains the exact worst error
+
+$$
+E(\eta)=\frac12\max_{\mu,\ 0\le h\le\arcsin(\min\{1,\eta/\tau(\mu)\})}|G(\mu+h)-G(\mu-h)|.
+$$
+
+For fixed axes, symmetric expansion gives $E(\eta)=KS\eta+O(K\eta^3)$, where $S=\max_\mu |G'(\mu)|/(K\tau(\mu))$. Since unit axes give $\tau\le1$, we have $S\ge L$. Take the tangent at the maximum-slope phase as the first axis. The second can be perpendicular or can make an angle with cosine $5/13$ and sine $12/13$ with the first. Both attain $S=L$ for this clock. The rational interval replay checks that at least one axis provides the required slope bound on every part of the phase circle. [Two-scalar error and axis certificates](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7280819156)
+
+On a single-axis carrier spanning $\mathbb R^3$, suppose a candidate ternary transport satisfies cancellation and ternary associativity in the first law of AXIOM-Ω in OMEGA MATH §1.3. Fixing an origin $e$ gives the group law $x*z=[x,e,z]$. If the fidelity $(1+u\cdot v)/2$ also satisfies bilateral invariance in the second law, the group's left and right translations become commuting orthogonal actions. The orthogonal centralizer of a rotation other than the identity or a half-turn is abelian. If every nonidentity orientation-preserving right translation is a half-turn, any two distinct half-turns have perpendicular axes and their common centralizer is again abelian. When the orientation-preserving subgroup has at most two elements, the entire group has order at most four. All three cases force the group to be abelian, which rules out the third law's outer-slot noncommutativity. These geometric arguments are independent of RH. [Single-axis error and two-axis fibers](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271107481) · [Obstruction for bilateral fidelity](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271232412)
+
+Uniform averaging over these double gates gives an exact memory statistic. Expand a real-linear observer in the sixteen maps $L_aR_b(q)=aqb$ for $a,b\in\{1,i,j,k\}$. Bilateral conjugation rotates the left and right imaginary units independently. The four even signed versions of each cyclic shift have zero mean rotation. Among the permitted double gates the right side is uniform over the four even signs. The left side independently covers those four signs uniformly for each cyclic shift. Hence the average conjugate of an observer $A$ is $(\operatorname{tr}A)I/4$. A rank-two memory plane therefore has mean share $1/2$ on every unit input. Uniform averaging over the single native gates gives the same result.
