@@ -85,6 +85,66 @@ $$
 
 The ratio of the unweighted to weighted leading coefficients is the average of $1-c_{m_\gamma}$ with weights proportional to $m_\gamma/(\gamma^2+1/4)$. Since $c_1=1/2$ and $c_m$ strictly decreases, the ratio is at least $1/2$, with equality exactly when all nontrivial zeros are simple. The truncation rate and the two small-damping coefficients are manual derivations. [Derivation and review record](https://github.com/the-omega-institute/trureturing-books/issues/4665)
 
+**Continuous weights and recovery by multiplicity.** Vary the weight continuously between the two endpoints. For $k\in[0,1]$ put $\beta=1-k$ and consider the squared error of $x^{-\beta\epsilon}f_{2\epsilon}+\chi$. The critical-line Mellin transform of the finite synthesis uses $s_0-\beta\epsilon$, and its Möbius sum converges to $1/\zeta(s_0+(2-\beta)\epsilon)$. On $(0,1]$, multiplication by $x^{k\epsilon}$ preserves the fixed-damping tail bound. On $(1,\infty)$ absolute summation gives a bound of order $x^{-1-\beta\epsilon}N^{-2\epsilon}$. The transform of the $L^2$ limit is therefore
+
+$$
+\frac1{s_0}-\frac{\zeta(s_0-\beta\epsilon)}
+{(s_0-\beta\epsilon)\zeta(s_0+(2-\beta)\epsilon)}.
+$$
+
+The completed zeta ratio is $\overline{B_\epsilon(t+ik\epsilon)}$. Both horizontal shifts have length at most $2\epsilon$. The fixed-strip logarithmic derivative estimate is uniform in $k$ and gives an $O(\epsilon)$ norm correction. The Mellin norm uses $a=1/2$. For any fixed $a>0$, let $S_1=\sum_\gamma m_\gamma P_a(\gamma)$. The first term of the Poisson identity is $2(1-\Re B_\epsilon(i(a+k\epsilon)))=4\pi S_1\epsilon+O(\epsilon^2)$ uniformly in $k$.
+
+The factor at $\gamma$ in the squared-modulus product is
+$\bigl[1-4k\epsilon^2/((t-\gamma)^2+(1+k)^2\epsilon^2)\bigr]^{m_\gamma}$.
+Set $t=\gamma+(1+k)\epsilon u$ and put
+
+$$
+r=\frac{4k}{(1+k)^2},\qquad
+F(y)=\sum_\gamma P_a(\gamma)[1-(1-y)^{m_\gamma}],\qquad
+G(r)=\int_{\mathbb R} F\!\left(\frac{r}{1+u^2}\right)du .
+$$
+
+The individual limits are uniform in $k$ because the loss in the scaled coordinate is bounded by $m_\gamma/(1+u^2)$. The overlaps for a finite set of distinct zeros remain $O(\epsilon^3)$. Poisson convolution bounds the remaining loss integral divided by $\epsilon$ by $4\pi k/(1+k)$ times $\sum_{\rm tail}m_\gamma P_{a+(1+k)\epsilon}(\gamma)$, a uniformly summable tail. Thus at $a=1/2$ we have, uniformly over $k\in[0,1]$,
+
+$$
+\|x^{-(1-k)\epsilon}f_{2\epsilon}+\chi\|_2^2
+=\epsilon C(k)+o(\epsilon),\qquad
+C(k)=4\pi S_1-(1+k)G\!\left(\frac{4k}{(1+k)^2}\right).
+$$
+
+The value $C(0)$ gives $S_1$. The map $k\mapsto r$ is a strictly increasing bijection on $[0,1]$, so the full curve gives $G$. Substituting $y=r/(1+u^2)$ on the positive half-axis gives the Abel integral
+
+$$
+\frac{G(r)}r=\int_0^r \frac{F(y)y^{-3/2}}{\sqrt{r-y}}\,dy,\qquad
+\int_0^z\frac{G(r)}{r\sqrt{z-r}}\,dr
+=\pi\int_0^z F(y)y^{-3/2}\,dy .
+$$
+
+For the second identity, interchange the two integrations and use $\mathrm B(1/2,1/2)=\pi$. Integrability follows from $0\le F(y)\le S_1y$. Differentiation recovers $F(z)$ for $0<z<1$, and continuity gives $F(1)$. If $W_m=\sum_{\gamma:m_\gamma=m}P_a(\gamma)$, the coefficients of $F(1)-F(1-z)=\sum_{m\ge1}W_mz^m$ give the Poisson weight for each multiplicity.
+
+**Error amplification in the inverse.** Apply the observation law to nonnegative multiplicity weights. For an integer $n\ge2$, set $\lambda=2/n$ and give both distributions a common mass $1-\lambda$ at $m=1$. Place the remaining mass $\lambda$ at $m=1+J$, where $J$ is binomial with parameters $(n,1/2)$. The first distribution conditions on odd $J$ and the second on even $J$. The binomial identities give $\mathbb E J=n/2$ under each condition, so both distributions have total mass one and first moment two. Their parity parts have disjoint support, giving first-moment weighted distance $2+4/n$. In the generating functions with $z=1-y$, the difference comes from $z(1-z)^n$, so
+
+$$
+F^{(1)}(y)-F^{(2)}(y)=\lambda\,2^{1-n}(1-y)y^n.
+$$
+
+Write $I_n=\int_{\mathbb R}(1+u^2)^{-n}\,du$. Substituting $y=r/(1+u^2)$ gives the $G$ difference $\lambda\,2^{1-n}r^n(I_n-rI_{n+1})$. The beta integral gives $I_{n+1}/I_n=1-1/(2n)$. For $\Delta_n(k)=|C^{(1)}(k)-C^{(2)}(k)|$, the unweighted endpoint is exactly
+
+$$
+\Delta_n(1)=\frac{8}{n}\,2^{-n}\mathrm B(3/2,n-1/2)
+\sim4\sqrt\pi\,2^{-n}n^{-5/2}.
+$$
+
+Set $x=n(1-r)$. Using $1+k=2/(1+\sqrt{1-r})$, for $x\in[0,n]$ we get
+
+$$
+\frac{\Delta_n(k)}{\Delta_n(1)}
+=\frac{(1-x/n)^n[1+(2-1/n)x]}{1+\sqrt{x/n}}
+\le (1+2x)e^{-x}\le 2/\sqrt e.
+$$
+
+At $x=1/2$ the left side tends to $2/\sqrt e$. Thus the uniform distance of the curves is asymptotic to $8\sqrt{\pi/e}\,2^{-n}n^{-5/2}$. These two abstract weights show that the inverse for general multiplicity weights lacks uniform continuity in the first-moment weighted distance even with total mass and first moment fixed. [Manual derivation and review](https://github.com/the-omega-institute/trureturing-books/issues/4677#issuecomment-7292936519)
+
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="Zero-Tail Balancing and Preservation of the First-Li Rate (Manual derivation)"}
 The upper tail can be removed exactly, but convergence to zero and a sharp rate require separate checks. Use the notation of [@prop-ch34-nyman-beurling-frozen-facts]. For $N\ge1$ and real coefficients $c=(c_1,\ldots,c_N)$, put
 
