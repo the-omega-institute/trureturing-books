@@ -188,3 +188,200 @@ $$
 用高斯整数上的 Bareiss 消去核对 $R-2mI$。消去的主元依次给出顺序主子式。每步均核对主元为正实数且除法整除。自旋 $2\le\ell\le48$ 的全部 $2397$ 个顺序主子式均为正。由 Sylvester 判据及对角合同变换，各自旋的最大特征值严格小于 $\lambda_1$。因此两项比较的锐常数为 $125/(42\sqrt3)$，适用于每个带宽 $1\le L\le48$，自旋一仍达到等号。
 
 在仓库根目录运行 `python3 books/omega-unification/replay/native-comparison-spin-certificate.py`，即可逐块复算证书。
+
+## 确定性等权校准的分割证明 {#ou-s3-native-deterministic-calibration-proof}
+
+在共同钟时的标架上，等权近似校准只需 $O(d_L/\varepsilon^2)$ 个前缀。 [正文中的等权校准](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-deterministic-calibration)
+
+设初始前缀集合 $S_0$ 有 $M$ 个元素。将标架 $i$ 上的实 Haar 正交归一基取值写为列向量 $v_i$，其平方范数恒为 $d$。令 $K_j=M/2^j$，在第 $j$ 次保留的集合 $S_j$ 上记 $B_j=K_j^{-1}\sum_{i\in S_j}v_iv_i^{\mathsf T}$。矩阵范数取算子范数，先要求 $\|B_0-I\|\le\varepsilon/16$。若 $\|B_j-I\|\le1/2$，用 $u_i=B_j^{-1/2}v_i/\sqrt{K_j}$ 使矩阵和为 $I$，且 $\|u_i\|^2\le\delta_j=2d/K_j$。
+
+Marcus–Spielman–Srivastava 的推论 1.5 断言，若 $\sum_i u_i u_i^*=I$ 且 $\|u_i\|^2\le\delta$，则对任意正整数 $r$，有一个 $r$ 份的划分，使每份的矩阵和范数都至多为 $(r^{-1/2}+\sqrt\delta)^2$。取 $r=2$，由另一份得到每份的下界。保留任一份，并将名义节点数减半，得到
+
+$$
+\|B_{j+1}-B_j\|
+\le \tfrac32(2\sqrt{2\delta_j}+2\delta_j)
+=6\sqrt{d/K_j}+6d/K_j.
+$$
+
+[Marcus–Spielman–Srivastava，推论 1.5](https://arxiv.org/abs/1306.3969)
+
+令 $K_*=4096d/\varepsilon^2$。若 $M<K_*$，直接使用全部前缀。否则二分到 $K_*\le K_t<2K_*$。从上式求和，每一步的偏差均至多为 $\varepsilon/16+15\sqrt{d/K_t}+6d/K_t\le\varepsilon/3$，也验证了中间步骤所需的 $\|B_j-I\|\le1/2$。最后，令 $a=|S_t|/K_t$。由 $\|v_i\|^2=d$ 可得 $a=\operatorname{tr}(B_t)/d$，所以 $|a-1|\le\varepsilon/3$。实际等权 Gram 矩阵为 $B_t/a$，其误差满足
+
+$$
+\left\|B_t/a-I\right\|
+\le\frac{2(\varepsilon/3)}{1-\varepsilon/3}
+\le\varepsilon .
+$$
+
+因此 $|S_t|\le(1+\varepsilon/3)2K_*$。每次可按固定顺序枚举二分，选取第一个满足矩阵界的划分，给出有限的确定性搜索。
+
+直接选词时，初始集合取所有长度恰为 $n$ 的公平前缀。其 Gram 偏差至多为 $s_n\sqrt{(d_{2L}-1)d}$，其中 $s_n=O(e^{-\beta n})$。在经典黎曼猜想下，若每条完整路线也由纵坐标选出，可从高度不超过 $T$ 的深度 $n+2$ 词支持目录中保留三个指定后缀均有代表纵坐标的前缀。若一个前缀不可用，为它指定一个缺失后缀。所有这样的延长词在公平律中的总质量为被排除前缀质量的四分之一，在有限高度律中为零。因此被排除的公平质量至多为 $4\Delta_{n+2,T}$，其中 $\Delta_{n+2,T}$ 是整词总变差。对保留前缀均匀加权，初始 Gram 满足
+
+$$
+\|B_0-I\|\le s_n\sqrt{(d_{2L}-1)d}+4\Delta_{n+2,T}d.
+$$
+
+由 $\Delta_{n+2,T}=O((2^{n+2}+1)/\log T)$，取 $n=\beta^{-1}\log(d/\varepsilon)+O(1)$，再取 $\log T$ 至少为 $(d/\varepsilon)^{1+\log 2/\beta}$ 的充分大常数倍，可使两项各至多为 $\varepsilon/32$。所有入选前缀的字长仍为 $n$。在每个标架，三个完整词可分别使用目录中的纵坐标，且共享同一前缀。[固定深度的带限 Gram 与有限高度词律](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-random-prefix-calibration)
+
+## 比较能量的精确性确定哪些 Haar 矩 {#ou-s3-native-exact-energy-moments}
+
+由一次或两次原生正交选择得到的比较使用共同的初始标架。下面把校准所需的矩与同钟复制次数联系起来。 [正文中的等权校准](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-exact-equal-weight-cost)
+
+下文的 $d,e$ 分别为 $g^{-1}h$ 和 $g^{-1}(g^{-1}h)g$。共同前缀的标架右乘 $gg$ 后，比较 $gg$ 与 $gh$、$hg$ 就分别给出这两个相对旋转。两种闭路模型中的相对旋转均为无限阶，轴线各异。
+
+`ARGUED` 令 $m$ 为 $SO(3)$ 上的 Haar 概率，$V_L$ 为自旋至多 $L$ 的实矩阵系数空间。记 $R_rf(X)=f(Xr)$、$\Delta_r=I-R_r$，其中 $r=d,e$ 是两项比较的相对旋转。对整数 $L\ge2$，若一个概率测度对所有 $f\in V_L$ 复现任一项能量 $(\Delta_r f)^2$ 的 Haar 积分，它就精确积分整个 $V_{2L}$。若只要求复现两项能量之和，则至少能推出 $V_{2L-2}$ 的精确性。精确积分 $V_{2L}$ 足以复现两项能量及其和。带宽一的九标架例子给出完全矩精确性失效的边界情形。[九个等权标架](#ou-s3-native-combined-spin-one-obstruction)
+
+把函数提升到 $SU(2)$。其矩阵元中次数恰为 $2B$ 的齐次多项式限制到群上，张成 $V_B$ 的复化。该次数至多产生自旋 $B$。对任一 $\ell\le B$，第 $2\ell$ 次对称幂的矩阵系数可乘以行列式的 $B-\ell$ 次幂，将次数补足到 $2B$，且群上的值不变。
+
+对固定的 $r$，在其轴的权基中，右乘的提升为 $\operatorname{diag}(e^{i\theta/2},e^{-i\theta/2})$，其中 $\theta/\pi$ 无理。次数 $2L$、第一列因子数为 $k$ 的单项式在 $R_r$ 下的特征值是 $e^{i(k-L)\theta}$，故当 $k\ne L$ 时属于 $\Delta_r$ 的像。对 $L\ge2$，允许的计数集 $A=\{0,\ldots,L-1\}\cup\{L+1,\ldots,2L\}$ 的两两和覆盖 $0,\ldots,4L$。两段各自相加及交叉相加给出的区间为
+
+$$
+[0,2L-2],\qquad [L+1,3L-1],\qquad [2L+2,4L].
+$$
+
+因此任一次数 $4L$ 的单项式可拆成两个次数 $2L$ 的单项式，且两者的第一列计数都在 $A$ 内。对实读数的能量作极化，再作复双线性延拓，便得到所有 $(\Delta_r f)(\Delta_r g)$ 的 Haar 积分。上述乘积已张成 $V_{2L}$ 的复化。
+
+对两项能量之和，令 $Q(f,g)=\sum_{r=d,e}(\Delta_r f)(\Delta_r g)$。取 $e$ 的单位轴向量 $v$，令 $p_j(X)=(Xv)_j$，并记 $c=v^{\mathsf T}dv<1$。当 $f,g\in V_{L-1}$ 时，$p_j f,p_j g\in V_L$。利用 $\sum_j p_j^2=1$、$\sum_j p_jR_ep_j=1$ 和 $\sum_j p_jR_dp_j=c$，逐项收缩得到
+
+$$
+\sum_{j=1}^3 Q(p_j f,p_j g)-Q(f,g)
+=(1-c)\bigl((R_df)g+f(R_dg)\bigr).
+$$
+
+左端各项都由极化后的总能量确定。若 $f,g$ 在 $R_d$ 下分别有整数权 $k,l$，右端为 $fg$ 乘以 $(1-c)(e^{ik\theta}+e^{il\theta})$。由 $\theta/\pi$ 无理，此因子非零。次数 $2(L-1)$ 的两个齐次单项式的乘积张成 $V_{2L-2}$ 的复化，故该空间的 Haar 矩均由总能量确定。
+
+对矩阵元在 $\mathcal O_K[1/D]$ 中的等权标架列表，由此可将 Haar 矩分母的整除条件分别用于任一项精确时的次数 $2L$，以及总能量精确时的次数 $2L-2$。[Haar 矩的公分母与局部化整除条件](#ou-s3-native-haar-moment-denominators)
+
+## 九个等权标架复现带宽一的比较能量 {#ou-s3-native-combined-spin-one-obstruction}
+
+`ARGUED` 设 $m$ 为 $SO(3)$ 上的 Haar 概率，$u,v$ 为相对旋转 $d,e$ 的单位轴向量。取垂直于两轴的单位向量 $\nu$，以及任意单位向量 $a$，记 $H(X)=a^{\mathsf T}X\nu$。对带宽一的实读数 $F(X)=a_0+\operatorname{tr}(M^{\mathsf T}X)$，在同一参考标架 $X$ 上求两项差的平方和
+
+$$
+E_F(X)=(F(X)-F(Xd))^2+(F(X)-F(Xe))^2.
+$$
+
+记 $B_r=I-r$ 和 $N_r=MB_r^{\mathsf T}$，则 $F(X)-F(Xr)=\operatorname{tr}(N_r^{\mathsf T}X)$。Haar 三阶矩满足 $\int X_{i\alpha}X_{j\beta}X_{k\gamma}\,dm=\epsilon_{ijk}\epsilon_{\alpha\beta\gamma}/6$。用此式收缩各系数，可得
+
+$$
+\int (F(X)-F(Xr))^2 H(X)\,dm
+=\tfrac13 a^{\mathsf T}\operatorname{cof}(M)\operatorname{cof}(B_r^{\mathsf T})\nu.
+$$
+
+其中 $\operatorname{cof}$ 为余子式矩阵。若 $r$ 绕单位轴 $u_r$ 转过 $\theta_r$，则 $\operatorname{cof}(B_r^{\mathsf T})=2(1-\cos\theta_r)u_ru_r^{\mathsf T}$，所以右端为零。由于 $H$ 的 Haar 均值为零，对 $0<|\eta|<1$，$1+\eta H$ 是严格为正的连续概率密度。全部 $E_F$ 的积分保持 Haar 值，而 $H$ 的均值为 $\eta/3$。[共同标架上的两项比较](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-common-frame)
+
+也可直接指定九个等权标架。令 $C_a,C_\nu$ 分别绕 $a,\nu$ 转过 $2\pi/3$。选 $X_0$ 使 $a^{\mathsf T}X_0\nu=1/\sqrt3$，取
+
+$$
+X_{ij}=C_a^iX_0C_\nu^j,\qquad 0\le i,j<3 .
+$$
+
+两个三阶循环群的轴分别为 $a$ 与 $X_0\nu$，不同轴的非恒等旋转不能重合，故九个标架各异。左右循环平均在自旋一上投影到 $a$ 与 $\nu$，因此 $\operatorname{avg}_{i,j}X_{ij}=a\nu^{\mathsf T}/\sqrt3$。在自旋二的对称无迹矩阵空间上，两侧投影分别沿 $aa^{\mathsf T}-I/3$ 与 $\nu\nu^{\mathsf T}-I/3$。$X_0$ 在两条投影线之间的系数正比于 $(a^{\mathsf T}X_0\nu)^2-1/3=0$，故所有自旋二矩均为零。每项差的平方只含自旋零、一、二，其自旋一的右侧方向沿 $u_r$。所以这九个标架精确复现两项能量各自的 Haar 值，也复现其和，同时给出 $H$ 的均值 $1/\sqrt3$。这些参考标架由外部指定。
+
+### 比较能量所确定的矩
+
+对 $E_F$ 作极化。标准表示的张量平方分解为自旋零和二所在的对称部分，以及自旋一所在的反对称部分。对九个矩阵元读数的能量求和，得到正常数 $\sum_{r=d,e}\|B_r\|_{\mathrm F}^2$。自旋一的右侧映射是 $\sum_{r=d,e}\operatorname{cof}(B_r)$，像空间为 $\operatorname{span}(u,v)$，故可见六个自旋一矩。
+
+自旋二的右侧映射在对称无迹矩阵 $Y$ 上的伴随为 $Y\mapsto B_d^{\mathsf T}YB_d+B_e^{\mathsf T}YB_e$，取值为对称矩阵。若其值为零，则两个加数的像均在两轴垂直平面的交线 $\mathbb R\nu$ 上，故可写成 $\pm t\nu\nu^{\mathsf T}$。$B_r$ 在相应平面上可逆，且 $\nu^{\mathsf T}B_r^{-1}\nu=1/2$。从两个平面分别求 $\nu^{\mathsf T}Y\nu$ 得 $t/4=-t/4$。因此 $Y$ 的二次型在两平面上都消失，只能是 $(u\cdot x)(v\cdot x)$ 的倍数。对未圆滑的有理闭路，单位轴满足 $u\cdot v=662/1187$。对固定圆角闭路，在模 $1009$ 的特化 $\sqrt3\mapsto149$、$\sqrt{14}\mapsto425$、$\sqrt{1+s^2}\mapsto229$ 下，两项相对旋转的反对称部分给出轴向量 $(599,215,304)$ 与 $(201,428,598)$。圆角与测地线公式的分母在该特化下均可逆。两向量点积的余数为 $701$，故固定圆角闭路的两轴点积也非零。两种情形下，无迹条件都迫使该倍数为零。因此全部二十五个自旋二矩可见。连同常数和自旋一，合计三十二维，余下的三个一阶矩沿右侧的 $\nu$ 方向。
+
+在仓库根目录运行 `python3 books/omega-unification/replay/native-rounded-axis-certificate.py` 可复算圆角闭路的轴向量。
+
+## Haar 矩的公分母与局部化整除条件 {#ou-s3-native-haar-moment-denominators}
+
+`ARGUED` 设 $\mu$ 为 $SO(3)$ 上的归一化 Haar 测度。对整数系数、旋转矩阵元次数至多为 $B\ge1$ 的多项式，其 Haar 积分的最小公分母为
+
+$$
+H_B=\frac{\operatorname{lcm}(1,2,\ldots,B+1)}{2}.
+$$
+
+常数情形为 $H_0=1$。
+
+旋转矩阵元可写成单位四元数坐标的整数系数二次多项式。球面积分消去含奇次幂的项。若 $m=\sum_{i=0}^3 a_i\le B$，余下的四元数矩为
+
+$$
+\int_{S^3}\prod_{i=0}^3 q_i^{2a_i}\,d\sigma(q)
+=\frac{\prod_{i=0}^3(2a_i-1)!!}{2^m(m+1)!},
+$$
+
+其中 $\sigma$ 为归一化球面测度，$(-1)!!=1$。对奇素数幂 $q=p^r$，写 $r_i=a_i\bmod q$。将双阶乘改写为 $(2a_i)!/(2^{a_i}a_i!)$，Legendre 公式给出该 $q$ 对分母估值的贡献
+
+$$
+\left\lfloor\frac{1+\sum_i r_i}{q}\right\rfloor
+-\#\{i:r_i\ge(q+1)/2\}.
+$$
+
+若有 $t$ 个余数达到阈值，则 $1+\sum_i r_i\le1+(4+t)(q-1)/2<(t+2)q$，故该贡献至多为一。若 $q>m+1$，原分母阶乘没有该项，因此贡献至多为零。于是奇素数 $p$ 的分母指数至多为 $\lfloor\log_p(B+1)\rfloor$。另一方面，$R_{33}$ 在 Haar 下均匀分布于 $[-1,1]$，故 $\int R_{33}^{2j}\,d\mu=1/(2j+1)$。令 $2j+1=p^r\le B+1$，即达到每个所需的奇素数幂。
+
+对素数二，取 $\omega^2+\omega+1=0$，令 $W$ 的列为 $(1,\omega,\omega^2)^{\mathsf T}$、$(1,\omega^2,\omega)^{\mathsf T}$、$(1,1,1)^{\mathsf T}$。有 $W^{\mathsf T}W=3J$，其中 $J$ 交换前两个坐标，故 $W,W^{-1}$ 的矩阵元在 $\mathbb Z[\omega,1/3]$ 中。将 $W$ 除以 $\sqrt3$ 后，它与标准权基 $(e_1+i e_2)/\sqrt2,(e_1-i e_2)/\sqrt2,e_3$ 具有相同的复双线性 Gram 矩阵，由一个复正交变换相连。必要时将该变换整体换号，即可使行列式为一，且共轭作用相同。Haar 多项式积分的共轭不变性由实旋转群的 Zariski 稠密性延伸至该变换。因此可用标准权基计算 $W^{-1}RW$ 的矩，再以在二处整的系数换回原矩阵元。
+
+在标准权基中，Euler 中间旋转的矩阵为
+
+$$
+\begin{pmatrix}
+x&x-1&s\\
+x-1&x&s\\
+-s&-s&2x-1
+\end{pmatrix},
+\qquad x=(1+\cos\theta)/2,\qquad s=\sqrt{2x(1-x)}.
+$$
+
+两个外角的平均只保留行权重之和与列权重之和都为零的单项式。这些单项式中 $s$ 的次数必为偶数，因为行和列中非零权重的个数分别都是偶数。含有 $s$ 的保留项因此带因子 $2$。若没有 $s$，两道权重约束使 $x$ 与 $x-1$ 各自的次数为偶数，且 $2x-1\equiv1\pmod2$。故平均后得到次数至多为 $B$ 的整数多项式，其奇次项系数都是偶数。对均匀的 $x\in[0,1]$ 积分，每个偶分母至少约去一个因子 $2$。换回原矩阵元后，分母的二进指数至多为 $\max(0,\lfloor\log_2(B+1)\rfloor-1)$。
+
+若 $r=\lfloor\log_2(B+1)\rfloor\ge2$，取 $k=2^r-1$、$a=(k-1)/2$。两个非零权重的对角元各取 $a$ 次，零权重的对角元取一次，其 Haar 矩为
+
+$$
+\int_0^1x^{2a}(2x-1)\,dx=\frac{k-1}{k(k+1)}.
+$$
+
+此矩的约分分母中 $2$ 的幂恰为 $2^{r-1}$。因它是原矩阵元单项式的矩以在二处整的系数作线性组合，至少有一个原单项式达到该指数。
+
+若一个 $N$ 项等权表精确积分这些多项式，且节点的矩阵元属于固定数域 $K$ 的 $\mathcal O_K[1/D]$，则每个 Haar 矩乘 $N$ 都属于 $\mathcal O_K[1/D]\cap\mathbb Q=\mathbb Z[1/D]$，因为消去 $D$ 的幂后，有理代数整数必为整数。因此 $\prod_{p\nmid D}p^{v_p(H_B)}$ 整除 $N$。这里 $N$ 按重复次数计数。未圆滑的有理原生闭路取 $D=5$。
+
+## 固定字长制备的同余障碍 {#ou-s3-native-fixed-depth-preparation-obstruction}
+
+`ARGUED` 在有理闭路对的共同底点标架中，设 $g,h$ 为其旋转矩阵。取 $P=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$。在 $\mathbb Z[1/5]$ 中代入两条闭路的四元数即可得到
+
+$$
+g\equiv\begin{pmatrix}0&3&0\\0&0&3\\1&0&0\end{pmatrix},\quad
+h\equiv\begin{pmatrix}0&1&0\\0&0&3\\3&0&0\end{pmatrix}\pmod4,
+\qquad g\equiv h\equiv P\pmod3.
+$$
+
+因此对任一长度恰为 $n$ 的正向词，其旋转 $X$ 满足 $Y=XP^{-n}$ 模 $4$ 为对角符号矩阵，且 $Y\equiv I\pmod3$。设由这类词组成的等权列表有 $N$ 项，可含重复，并精确积分 $V_{2J}$，其中 $J\ge1$。
+
+在模 $8$ 的两列正交关系中，非对角元素都是 $4$ 的倍数，对角元素都是奇数。因此 $Y_{ij}+Y_{ji}\equiv0\pmod8$，且 $Y_{ij}-Y_{ji}\equiv0\pmod8$。在单位四元数坐标中，$Y_{12}-Y_{21}=\pm4wz$。右乘 $P^{-n}$ 保持 Haar 分布，故由球面矩公式，其 $2J$ 次幂的 Haar 积分为
+
+$$
+2^{2J}\frac{((2J-1)!!)^2}{(2J+1)!}.
+$$
+
+该量的 $2$ 进赋值是 $s_2(J)$，其中 $s_2(J)$ 为 $J$ 的二进制数位和。列表上的每个值均可被 $2^{6J}$ 整除，故 $v_2(N)\ge6J-s_2(J)$。
+
+又因 $Y_{33}-1\in3\mathbb Z[1/5]$，其 $2J$ 次幂在列表上均可被 $3^{2J}$ 整除。令 $x=2J+1$。Haar 下 $Y_{33}$ 在 $[-1,1]$ 上均匀，故该幂的积分为 $2^{2J}/x$，其 $3$ 进赋值为 $-v_3(x)$。因此 $v_3(N)\ge2J+v_3(x)$。
+
+合并其余素数的 Haar 矩分母条件，得到
+
+$$
+2^{6J-s_2(J)}3^{2J+v_3(x)}
+\prod_{\substack{p\le x\\p\notin\{2,3,5\}}}
+p^{\lfloor\log_p x\rfloor}\ \mid\ N .
+$$
+
+由素数定理，乘积的对数为 $x+o(x)$。在经典黎曼猜想条件下，误差为 $O(\sqrt{x}\log^2 x)$。因此这些整除条件给出 $\log N\ge(1+\log24)x-o(x)$。在整数带宽 $L\ge2$，任一项能量精确时可取 $J=L$，仅总能量精确时可取 $J=L-1$。两种情形都得到 $\log N\ge(2+2\log24-o(1))L$。[能量精确性确定的 Haar 矩](#ou-s3-native-exact-energy-moments) · [Haar 矩的公分母](#ou-s3-native-haar-moment-denominators) · [经典素数计数估计](https://dlmf.nist.gov/27.12)
+
+在经典 RH 条件下，高度 $T$ 的门字律与深度 $n$ 的公平选路律的总变差至多为 $C_{\mathrm{RH}}(2^n+1)/\log T$。在门字律适用范围内，若该误差小于 $2^{-n}$，则每个指定的深度 $n$ 词都有零点纵坐标代表。上述整除条件仍适用于从这些词中组成的精确等权列表。[有限高度门字律](ch03-s04-poisson-preparations-and-clock-readouts.md)
+
+## 同一原生钟时的精确等权求积 {#ou-s3-native-equal-weight-existence}
+
+`ARGUED` 对未圆滑的有理闭路对和固定的代数圆滑闭路对，令 $B=2L$，其中 $L\ge1$。已有正有理权求积在单一前缀深度 $n=O(\log(L+1))$ 精确积分 $V_B$。有理闭路在 $\mathbb Q$ 上直接构造。固定圆滑闭路的构造使用全实八次数域的八个嵌入，并以三次 Galois 卷积取得有理权重。以下 $n$ 均指构造完成后的前缀深度。设 $K$ 为相应数域，取固定正整数 $D$，使两旋转矩阵乘 $D$ 后的矩阵元都是代数整数。
+
+取包含常数 $1$ 的旋转矩阵元单项式基。在 $K$ 的固定整基中展开非常数单项式的取值，将矩条件写成有理线性方程，并保留全为一的归一化行。沿有理仿射依赖移动权重，每次去掉一个权重降至零的节点，直至支撑仿射独立。其节点数满足 $s\le 1+k(d_B-1)$，其中 $k=[K:\mathbb Q]$，而 $d_B=\dim V_B$。因此 $s=O(L^3)$。选出含归一化行的 $s$ 个独立行。对其中次数为 $b_i\ge1$ 的非常数行乘以 $D^{nb_i}$，得到整数矩阵 $A$。每个原生字在所有嵌入下都是旋转，故该行的整数坐标绝对值至多为 $C_K D^{nb_i}$，其中 $C_K$ 只取决于固定整基和嵌入矩阵。
+
+次数至多 $j\ge1$ 的整数系数矩阵元多项式的 Haar 矩公分母为 $H_j=\operatorname{lcm}(1,\ldots,j+1)/2$。令 $H_B^{(D)}=\prod_{p\nmid D}p^{v_p(H_B)}$。有理 Haar 矩在整基中的坐标等于该有理数乘以 $1$ 的整数坐标。由于 $v_p(H_{b_i})\le\lfloor\log_p(b_i+1)\rfloor\le b_i$，对每个 $p\mid D$，当 $n\ge1$ 时，因子 $D^{nb_i}$ 已清去这一部分的分母。其余素数的分母整除 $H_B^{(D)}$，归一化行的右端为 $1$。由 Cramer 法则，取 $N=H_B^{(D)}|\det A|$，每个正权重乘 $N$ 都是正整数。按这些整数重复各节点，恰得 $N$ 项。Hadamard 不等式给出
+
+$$
+N\le H_B^{(D)}s^{s/2}C_K^{s-1}D^{n\sum_{i=1}^{s-1}b_i}.
+$$
+
+对这两种闭路，都存在精确积分 $V_{2L}$ 的同钟时等权表，满足 $\log N=O(L^4\log(L+1))$。对节点矩阵元属于固定 $\mathcal O_K[1/D]$ 的任意等权表，精确积分 $V_{2L}$ 强制 $H_{2L}^{(D)}\mid N$，因而 $\log N\ge (2-o(1))L$。对这两种闭路的指定词对，若其读数差的平方和对 $V_L$ 精确，便可恢复 $V_{2L-2}$ 的 Haar 矩，因此同样的渐近下界对 $L\ge2$ 成立。所有计数均包含重复项。
+
+在经典黎曼猜想下，若还用纵坐标选择每条完整路线，可在最终前缀深度 $n$ 要求 $\Delta_{n+2,T}<2^{-(n+2)}$。每个长度 $n+2$ 的公平词质量为 $2^{-(n+2)}$，因此该条件保证每个完整词都有高度不超过 $T$ 的代表纵坐标。由 $\Delta_{n+2,T}=O((2^{n+2}+1)/\log T)$，取 $\log T$ 至少为 $4^{n+2}$ 的充分大常数倍即可。每个入选标架的三个后缀共用同一前缀，各完整词可分别使用其代表纵坐标。 [圆角闭路的正有理权求积](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-positive-rational-cubature)
