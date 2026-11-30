@@ -263,12 +263,12 @@ Indeed $|\cos\Theta|$ has mean $2/\pi$ and logarithmic moment $\mathbb E(|\cos\T
 
 [The six calibration sections](ch03-s04-s03-native-directions-and-loop-calibration.md) cover the following questions.
 
-- <a id="ou-four-leg-native-axes"></a>[Which directions can the native gates test?](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-four-leg-native-axes)
-- <a id="ou-native-clock-loops"></a>[Closed gate words at fixed elapsed time](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-clock-loops)
-- <a id="ou-native-right-junctions"></a>[Right-angle continuity at the joins](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-right-junctions)
-- <a id="ou-right-loop-orientations"></a>[Geometric phase under changes of orientation](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-right-loop-orientations)
-- <a id="ou-hat-curvature-inversion"></a>[Curvature from circular paths](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-hat-curvature-inversion)
-- <a id="ou-right-spectral-orientations"></a>[Signed zero readings under frame rotation](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-right-spectral-orientations)
+- <a id="ou-four-leg-native-axes"></a>[Which directions can the native gates test?](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-four-leg-native-axes)
+- <a id="ou-native-clock-loops"></a>[Closed gate words at fixed elapsed time](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-clock-loops)
+- <a id="ou-native-right-junctions"></a>[Right-angle continuity at the joins](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-right-junctions)
+- <a id="ou-right-loop-orientations"></a>[Geometric phase under changes of orientation](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-right-loop-orientations)
+- <a id="ou-hat-curvature-inversion"></a>[Curvature from circular paths](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-hat-curvature-inversion)
+- <a id="ou-right-spectral-orientations"></a>[Signed zero readings under frame rotation](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-right-spectral-orientations)
 
 ## When orthogonal composition determines the clock {#ou-positive-right-clock}
 
@@ -597,7 +597,7 @@ The inverse cost function $g(x)=\arccos(e^{-x})$ is increasing and concave. Any 
 
 ## Locating the right junction from timing and orientation {#ou-timed-right-junction-location}
 
-`ARGUED` What does a constant-speed detector learn about a single exact right replacement? Fix the initial and terminal spinor lifts $p,r$ at acute distance $c>0$. Let a right route through $q$ have nonzero leg lengths $a,b$ and total length $L$. If both routes move at the same known speed $v>0$ without waiting, their arrival-time difference is $(L-c)/v$. Their logarithmic costs agree. In the continuous spinor model the complete timing window and the inverse formula are
+`ARGUED` What does a constant-speed detector learn about a single exact right replacement? Fix the initial and terminal spinor lifts $p,r$ at acute distance $c>0$. Let a right route through $q$ have acute leg lengths $0<a,b<\pi/2$ and total length $L$. If both routes move at the same known speed $v>0$ without waiting, their arrival-time difference is $(L-c)/v$. Their logarithmic costs agree. In the continuous spinor model the complete timing window and the inverse formula are
 
 $$
 c<L\leq L_* =2\arccos\sqrt{\cos c},\qquad
@@ -635,7 +635,7 @@ Indeed the two terms of the determinant pair $m$ with the imaginary parts of $\b
 
 With three orthonormal body axes the largest measured $|\Delta_m|$ is at least $|D|/\sqrt3$. The same margin holds for the four unoriented body diagonals used as native rotor axes, since their mean squared projection is $|D|^2/3$. Both universal factors are sharp. For the coordinate axes take $D$ along a body diagonal, and for the body diagonals take $D$ along a coordinate axis. Such orientations are obtained by rotating $U,W$ together. With the selected Hopf direction known exactly, the norm of the two-row overlap matrix is at most $\sqrt2$ since each row is a projection of a unit endpoint. Errors with Euclidean norm $\eta$ in the two overlaps therefore change the linear solution by at most $\sqrt6\,\eta/|D|$. The determinants used to select the axis can be computed from the endpoints and the measured images $n_m$, without prior knowledge of $q$. This is a conditional error estimate for the overlap readings. Noise in the measured Hopf direction changes the fiber plane as well.
 
-When the axis readings themselves have errors, two candidate middle spinors can be compared without using the timed overlaps. Let $q,q'$ be unit spinors, set $d=\arccos|q\cdot q'|$, and measure the Euclidean discrepancy $\delta_m=|qm\bar q-q'm\bar q'|$ of the image of a unit body axis $m$. For $d>0$ the relative rotation has axis $k$ and angle $2d$, giving
+When the axis readings themselves have errors, two candidate middle spinors can be compared without using the timed overlaps. Let $q,q'$ be unit spinors, set $d=\arccos|q\cdot q'|$, and measure the Euclidean discrepancy $\delta_m=|qm\bar q-q'm\bar q'|$ of the image of a unit body axis $m$. For $d>0$ conjugation by $\bar q q^\prime$ has axis $k$ in body coordinates and angle $2d$, giving
 
 $$
 \delta_m=2\sin d\sqrt{1-(k\cdot m)^2}.
@@ -740,7 +740,7 @@ $$
 
 For finite $h$ the exponent is strictly increasing with $h$. As $h\to\infty$ the integral tends to $\pi S/2$, recovering the full-spectrum exponent $A_{\rm P}S/2$. As $h\downarrow0$ it is asymptotic to $S^2h/2$, in agreement with the coefficient obtained from the truncated second moment.
 
-For the proof place mass $1/(k\log k)$ at each positive ordinate divided by $k$, counted with multiplicity. On every fixed interval away from zero these measures converge weakly to $dy/(2\pi)$ by the Riemann zero counting law. Pair the two signs and use the centered kernel $a/(a^2+\gamma^2)$. Multiplying the single-block loss by $k/\log k$ thereby gives the integral of $(1-\cos(Sy))/(y^2+(a/k)^2)$ against these measures, times a coefficient tending to $2A_{\rm P}$. Near zero the integrand is bounded by $S^2/2$, so the limiting contribution on $[0,\delta]$ is $O(\delta)$. Beyond a fixed $R>1$, sum the bound $2/y^2$ over dyadic intervals and use the upper zero count $O(x\log x)$ to obtain a limiting tail bound $O(1/R)$. These estimates also allow a moving upper endpoint and justify $h=\infty$. Since the one-block loss tends to zero, taking a logarithm gives the same leading coefficient.
+For the proof place mass $1/(k\log k)$ at each positive ordinate divided by $k$, counted with multiplicity. On every fixed bounded interval away from zero these measures converge weakly to $dy/(2\pi)$ by the Riemann zero counting law. Pair the two signs and use the centered kernel $a/(a^2+\gamma^2)$. Multiplying the single-block loss by $k/\log k$ thereby gives the integral of $(1-\cos(Sy))/(y^2+(a/k)^2)$ against these measures, times a coefficient tending to $2A_{\rm P}$. Near zero the integrand is bounded by $S^2/2$, so the limiting contribution on $[0,\delta]$ is $O(\delta)$. Beyond a fixed $R>1$, sum the bound $2/y^2$ over dyadic intervals and use the upper zero count $O(x\log x)$ to obtain a limiting tail bound $O(1/R)$. These estimates also allow a moving upper endpoint and justify $h=\infty$. Since the one-block loss tends to zero, taking a logarithm gives the same leading coefficient.
 
 ## Detector dimension for the arithmetic spectrum {#ou-zero-spectrum-clock-memory}
 

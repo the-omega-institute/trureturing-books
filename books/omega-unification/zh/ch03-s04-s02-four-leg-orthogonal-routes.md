@@ -263,12 +263,12 @@ $$
 
 [本节的六项校准](ch03-s04-s03-native-directions-and-loop-calibration.md)依次讨论以下问题。
 
-- <a id="ou-four-leg-native-axes"></a>[原生门能检验哪些方向？](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-four-leg-native-axes)
-- <a id="ou-native-clock-loops"></a>[固定耗时下的原生闭路](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-clock-loops)
-- <a id="ou-native-right-junctions"></a>[路径拼接处的正交条件](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-right-junctions)
-- <a id="ou-right-loop-orientations"></a>[改变取向时的几何相位](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-right-loop-orientations)
-- <a id="ou-hat-curvature-inversion"></a>[由圆形路径反演曲率](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-hat-curvature-inversion)
-- <a id="ou-right-spectral-orientations"></a>[旋转标架下的带符号零点读数](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-right-spectral-orientations)
+- <a id="ou-four-leg-native-axes"></a>[原生门能检验哪些方向？](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-four-leg-native-axes)
+- <a id="ou-native-clock-loops"></a>[固定耗时下的原生闭路](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-clock-loops)
+- <a id="ou-native-right-junctions"></a>[路径拼接处的正交条件](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-right-junctions)
+- <a id="ou-right-loop-orientations"></a>[改变取向时的几何相位](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-right-loop-orientations)
+- <a id="ou-hat-curvature-inversion"></a>[由圆形路径反演曲率](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-hat-curvature-inversion)
+- <a id="ou-right-spectral-orientations"></a>[旋转标架下的带符号零点读数](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-right-spectral-orientations)
 
 ## 正交复合何时确定时钟 {#ou-positive-right-clock}
 
@@ -597,7 +597,7 @@ $$
 
 ## 从计时与取向定位直角接缝 {#ou-timed-right-junction-location}
 
-`ARGUED` 恒速探测器能从一次精确直角替换中读出什么？固定起始与终端旋子提升 $p,r$，两者之间的锐角距离为 $c>0$。设经过 $q$ 的直角路线有两条非零腿，长度为 $a,b$，总长度为 $L$。如果两条路线均以同一个已知速率 $v>0$ 行进且无等待，则到达时刻之差为 $(L-c)/v$，而对数钟时代价相同。在连续旋子模型中，全部计时窗口与反演公式为
+`ARGUED` 恒速探测器能从一次精确直角替换中读出什么？固定起始与终端旋子提升 $p,r$，两者之间的锐角距离为 $c>0$。设经过 $q$ 的直角路线两腿长度均为锐角，满足 $0<a,b<\pi/2$，总长度为 $L$。如果两条路线均以同一个已知速率 $v>0$ 行进且无等待，则到达时刻之差为 $(L-c)/v$，而对数钟时代价相同。在连续旋子模型中，全部计时窗口与反演公式为
 
 $$
 c<L\leq L_* =2\arccos\sqrt{\cos c},\qquad
@@ -635,7 +635,7 @@ $$
 
 若测量三条正交归一体轴，最大的 $|\Delta_m|$ 至少为 $|D|/\sqrt3$。对用作原生旋子轴的四条无向体对角线，同一裕量也成立，因为它们的投影均方为 $|D|^2/3$。这两个统一因子都是尖锐的。对于坐标轴，取 $D$ 沿一条体对角线；对于体对角线，取 $D$ 沿一条坐标轴。将 $U,W$ 同时旋转即可得到所需取向。若所选霍普夫方向精确已知，两行重叠矩阵的范数至多为 $\sqrt2$，因为每一行都是单位端点的投影。故当两个重叠的误差向量欧氏范数为 $\eta$ 时，线性解的改变量至多为 $\sqrt6\,\eta/|D|$。选轴用的行列式可直接由端点和实测像 $n_m$ 求得，无需预先知道 $q$。此误差界针对重叠读数；霍普夫方向本身的噪声还会改变纤维平面。
 
-若体轴方向的读数本身带有误差，仍可直接比较两个候选接缝旋子。令 $q,q'$ 为单位旋子，取 $d=\arccos|q\cdot q'|$。对于单位体轴 $m$，记其像的欧氏差距为 $\delta_m=|qm\bar q-q'm\bar q'|$。当 $d>0$ 时，相对旋转有转轴 $k$，转角为 $2d$，所以
+若体轴方向的读数本身带有误差，仍可直接比较两个候选接缝旋子。令 $q,q'$ 为单位旋子，取 $d=\arccos|q\cdot q'|$。对于单位体轴 $m$，记其像的欧氏差距为 $\delta_m=|qm\bar q-q'm\bar q'|$。当 $d>0$ 时，由 $\bar q q^\prime$ 共轭给出的相对旋转在体坐标中的转轴为 $k$，转角为 $2d$，所以
 
 $$
 \delta_m=2\sin d\sqrt{1-(k\cdot m)^2}.
