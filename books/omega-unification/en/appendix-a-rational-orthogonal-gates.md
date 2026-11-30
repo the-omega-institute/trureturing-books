@@ -70,3 +70,17 @@ $$
 $$
 
 A half-integral midpoint makes the numerator odd. Thus an exact right angle with integral endpoints forces $y$ to be integral at that same scale. When $mn\le2N$, the first numerator term is a multiple of $4N$ and its distance to $mn$ is at least $mn$. A half-integral midpoint therefore gives $|\cos\phi|\ge\tan(a/2)\tan(b/2)$ for leg angles $a,b$. `CERT` The bound is sharp. Apply $105$ then $5$ to $x=(0,-j-1,-j,-2)$ with positive integer $j$. Here $2y=(1,-2j-3,1-2j,-3)$, $z=(2,-j,-j-1,0)$, $N=2j^2+2j+5$, and $(m,n,d)=(1,9,10)$. The two legs shrink with $b/a\to3$ while the angle attains the bound in every case.
+
+`ARGUED` For the fixed gates $30030,14$ the integer approximation also has a sharp height cost. Let $H$ be the largest absolute coordinate of a primitive integer input. Take equal legs of angular length $a\to0$ and denote the interior corner cosine by $\eta$. If $|\eta|=O(a^6)$, then $\liminf Ha^2\ge8$. More precisely, every finite accumulation value of $Ha^2$ is a positive multiple of $8$. On a subsequence with bounded $Ha^2$ one necessarily has $\eta/a^6\to1/256$. The displayed Pell family realizes the minimum $8$.
+
+For the derivation, on $y=-x$ put $N=\|q\|^2$, $\tau=3x^2+z^2=N(1-\cos a)$. The corner numerator in the formula for $\eta$ is $N(5x^2+2xz+z^2)-\tau^2$, with denominator $\tau(2N-\tau)$. The quadratic in parentheses is at least $2\tau/3$, so this plane cannot give the required limit. On $z=0$ put $M=xy$, $D=x^2-3xy+y^2$, $\tau=D+2M$ and $K=D(w^2-M)-4M^2$. Here $\eta=K/[\tau(2N-\tau)]$. Bounded $Ha^2$ gives $H=|w|$ eventually, $\tau=O(H)$ and $M=O(H)$. The error hypothesis makes $K$ bounded, and its defining identity bounds $D$. Passing to fixed integers $D,K$ gives $D>0$, $M/H\to\sqrt D/2$ and $Ha^2\to2\sqrt D$.
+
+It remains to restrict $D$. Put $u=x-y$. Then $Dw^2=4u^4-7Du^2+3D^2+K$. The integral points with $Z=4Du^2$, $W=4D^2uw$ lie on the cubic
+
+$$
+W^2=Z^3-7D^2Z^2+4D^2(3D^2+K)Z .
+$$
+
+As $u$ grows in magnitude, Siegel's theorem on integral points forces this cubic to be singular. Its discriminant vanishes only at $16K=D^2$ or $K=-3D^2$. The first case gives $16Dw^2=(8M+D)^2$, hence $D$ is a square. In the second, $Dw^2=u^2(4u^2-7D)$ and $(x+y)^2=5u^2-4D$. If an odd prime has odd valuation in $D$, compare that valuation with its valuation in $u^2$. A smaller valuation for $u^2$ gives opposite parities on the two sides of the first identity, and a larger one makes the second square have odd valuation. The exponent of $2$ in $D$ is even because the form $x^2-3xy+y^2$ is odd after removing common powers of $2$. Thus $D=d^2$ in both cases. [Siegel on integral points](https://doi.org/10.1007/978-88-7642-520-2)
+
+Finally, $(4d|w|)^2-(8M+D)^2=16K-D^2$ is fixed. The sum of the two positive bases diverges, forcing their integer difference to vanish. Hence $4d|w|=8M+d^2$ and $4\mid d$ (an odd $d$ already fails modulo $4$, and $d\equiv2\bmod4$ fails modulo $8$). Substitution gives $K=d^4/16$, $\tau/H\to d$ and the stated sixth-order limit.
