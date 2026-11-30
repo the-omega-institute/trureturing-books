@@ -137,6 +137,23 @@ $$
 
 cancels the dark-count offset and contrast. On $0.999\le g\le1.001$ the denominator $1-F(2g/5)>0.746$, and the derivative of the right side with respect to $g$ lies in $(-8.37,-8.28)$. To reproduce the bounds, divide the gain interval into $1000$ equal parts and apply interval arithmetic to the weighted cosine sum and its derivative on each. Exact reference means identify the gain on this interval. The zero delay and one nonzero delay then give $b,h$ respectively. This calibration requires a reference preparation with known block structure.
 
+`CERT` How accurately can the four-pair preparation be calibrated when both the references and the four-leg readings have errors? Keep the finite preparation and fixed detector above, assume $0<h_0\le h\le1$, and take the unknown gain in $I=[0.999,1.001]$. Suppose every reference and partition-experiment click probability has absolute error at most $\epsilon$. Put $d_*=0.373h_0$ and require $2\epsilon<d_*$. Project the observed difference ratio onto the range of the theoretical ratio over $I$, then invert the monotone function above to obtain $\widehat g$. Then
+
+$$
+|\widehat g-g|\le Z=\frac{2\epsilon(1+1.087)}{8.28(d_*-2\epsilon)} .
+$$
+
+The reference denominator $q_{2/5}-q_0$ is at least $d_*$. The numerator and denominator each have error at most $2\epsilon$, and the true ratio is below $1.087$. These bounds and the lower bound on the slope magnitude give the result. Set $\widehat b=\widehat q_0$ and project $2(\widehat q_{2/5}-\widehat q_0)/[1-F(2\widehat g/5)]$ onto $[h_0,1]$ to get $\widehat h$. Since $1-F(2g/5)>0.746$ and its gain derivative has magnitude below $1.5$, we have $|\widehat h-h|\le H=(4\epsilon+1.5Z)/0.746$.
+
+For each reported partition-experiment probability $\widehat q_j$, estimate the mean cosine by $1-2(\widehat q_j-\widehat b)/\widehat h$. Keep the normalization row fixed at $1$. Inverting with $M(\widehat g)$ yields
+
+$$
+\|\widehat p-p\|_\infty
+\le 28.63\left[(4\epsilon+2H)/h_0+15.43Z\right].
+$$
+
+On $I$ one has $\|M(g)^{-1}\|_\infty<28.63$ and every entry has gain derivative of magnitude below $15.43$. To reproduce these bounds, split $I$ into $100$ equal subintervals, invert the matrices over each using the preceding ordinate enclosures, and differentiate the block products. Since the true probabilities sum to $1$, matrix drift changes each predicted mean by at most $15.43Z$. The other terms come from removing the dark-count offset and contrast. For example, $h_0=0.8$ and $\epsilon=0.0001$ give gain error below $0.000170$ and error below $0.16$ in every partition probability. If $\epsilon$ is statistical, the conclusion holds on the event that all input errors simultaneously meet the bound.
+
 `MODEL` A finite example fixes the parameters of the prime-power scan. Take one lap, $q_+$, $n=k$, and unit gain. Set the budget so that $\cos a\cos b=9/25$. The rectangle can vary continuously from a vanishing edge to $a=b=2\arctan(1/2)$. The accessible lag includes all positive values up to $2a\sin a=(16/5)\arctan(1/2)>1.48$. At spectral width $\eta=1/2$, classical RH gives
 
 $$
