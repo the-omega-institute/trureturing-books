@@ -797,14 +797,14 @@ $$
 
 Expand $|1+z_\gamma|^2=4-|\rho|^{-2}$ term by term to get the second identity. The first positive ordinate $\gamma_1>14$ puts the ratio $\lambda_2/\lambda_1$ strictly between $4-(1/4+\gamma_1^2)^{-1}$ and $4$. Evaluation from the completed $\xi$ function gives a ratio of about $3.9984$ and an angle between $2^\circ$ and $3^\circ$. In this spectral readout two advances of the same Cayley phase meet at an acute angle. Interpreting them as two physically orthogonal operations requires a map from geometric frames to the spectral increments. [First zero ordinates](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
-`ARGUED` How can the full sequence of step lengths resolve individual zeros? Let $\theta_\gamma=\arg z_\gamma\in(0,\pi)$. Place mass $m_\gamma/(2\lambda_1|\rho|^2)$ at each of $\pm\theta_\gamma$, where $m_\gamma$ is the multiplicity, and list each distinct positive ordinate once. This gives a symmetric probability measure $\mu$. Take $\lambda_0=0,\ t_0=1$. For $n\ge1$ the cosine addition formula gives
+`ARGUED` How can the squared displacements $\lambda_n=\|V_n-V_0\|^2$ from a common origin resolve individual zeros? Each consecutive increment has squared length $\|V_{n+1}-V_n\|^2=\lambda_1$, since each coordinate of $V_{n+1}-V_n$ differs from the corresponding coordinate of $V_1$ by the unit factor $z_\gamma^n$. Let $\theta_\gamma=\arg z_\gamma\in(0,\pi)$. Place mass $m_\gamma/(2\lambda_1|\rho|^2)$ at each of $\pm\theta_\gamma$, where $m_\gamma$ is the multiplicity, and list each distinct positive ordinate once. This gives a symmetric probability measure $\mu$. Take $\lambda_0=0,\ t_0=1$. For $n\ge1$ the cosine addition formula gives
 
 $$
 t_n=\frac{\lambda_{n+1}-2\lambda_n+\lambda_{n-1}}{2\lambda_1}
 =\int\cos(n\phi)\,d\mu(\phi).
 $$
 
-At a test angle $\theta\in(0,\pi)$ form the following reading from the first $N$ squared step lengths:
+At a test angle $\theta\in(0,\pi)$ form the following reading from the first $N$ Li coefficients $\lambda_1,\ldots,\lambda_N$.
 
 $$
 A_N(\theta)=\frac{1+2\sum_{n=1}^{N-1}(1-n/N)t_n\cos(n\theta)}{N}.
