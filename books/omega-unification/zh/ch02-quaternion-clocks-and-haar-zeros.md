@@ -353,7 +353,7 @@ $$
 
 取得两路最高复系数后，取 $\sum_a D_{a,3}\overline{D_{a,2}}$ 的单位复相位。每个窗内的乘积等于 $|B_a|^2 e^{i\phi}$，即使两路同乘一个单位复数也一样。先从 $\mathbf e_3$ 转到 $\mathbf e_1$，再绕 $\mathbf e_3$ 转到 $\mathbf e_2$，两次端点读数分别为 $1$ 和 $i$。若以端点为单位状态，已知记忆窗为 $\mathbf e_1$ 张成的直线，则两个端点的投影平方分别为 $1$ 和 $0$。 [双窗推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266951999)
 
-**未知权重下的三设置读数（手工算例）。** 若共同谱权未知，提取最高复系数也需要付出设置代价。另以 [@thm-ou-ch03-imported-rh] 中的经典 RH 为输入，在 $(Y,2Y]$ 内按重数计入正零点纵坐标，令 $z_\gamma=e^{i\gamma\log 2/6}$。两路以 $(\log 2)\gamma/d+t+\phi$ 入同一个宽为 $\pi/3$ 的中心门，仍用二阶与三阶费耶尔核平滑。记 $M_k=\langle w z_\gamma^k\rangle$，其中未知正权 $w$ 的均值为一，每次准备后在两路及所有设置中保持固定。令 $Q_d$ 为归一化计数，$U=Q_2-1/6$、$V=\sqrt3(Q_3-1/6)$，并记 $a_0=\alpha_2/9600$。
+**未知权重下的三设置读数（ARGUED）。** 若共同谱权未知，提取最高复系数也需要付出设置代价。另以 [@thm-ou-ch03-imported-rh] 中的经典 RH 为输入，在 $(Y,2Y]$ 内按重数计入正零点纵坐标，令 $z_\gamma=e^{i\gamma\log 2/6}$。两路以 $(\log 2)\gamma/d+t+\phi$ 入同一个宽为 $\pi/3$ 的中心门，仍用二阶与三阶费耶尔核平滑。记 $M_k=\langle w z_\gamma^k\rangle$，其中未知正权 $w$ 的均值为一，每次准备后在两路及所有设置中保持固定。令 $Q_d$ 为归一化计数，$U=Q_2-1/6$、$V=\sqrt3(Q_3-1/6)$，并记 $a_0=\alpha_2/9600$。
 
 对方位 $\phi=0$，取 $M_6=i/9600$、$M_2=M_3=M_4=0$。对方位 $\phi=\pi/2$，另取 $M_6=-i/9600$、$M_2=-(1+i)/43200$、$M_3=M_4=0$。这些小矩可在充分高的同一真实零点窗上实现。具体地，令 $X$ 收集 $z_\gamma^k$ 的实部与虚部（$k=2,3,4,6$），均值与协方差分别为 $\mu$ 和 $S$。由附录 C.1，$\mu\to0$、$S\to I/2$。以 $m$ 表示所需实矩向量，取 $w=1+(X-\mu)^{\mathsf T}S^{-1}(m-\mu)$ 即可实现所需矩，且充分高时 $1/2\le w\le3/2$。
 
@@ -372,7 +372,7 @@ $$
 R_s=\frac16\sum_j V(t_j)-\frac1{2s}\sum_j\lambda_j U(t_j)
 $$
 
-在上述两组准备中分别趋于 $0$ 与 $a_0(\sin3\Theta-\cos3\Theta)$。例如 $\Theta=0$、$s=0.01$ 时，两个残差除以 $a_0$ 后约为 $0$ 与 $-1.001267$。若每个原始归一化计数有至多 $\epsilon$ 的误差，残差中由此产生的误差至多为 $(3/(2s)+\sqrt3/2)\epsilon$。接近等边的几何布局可以压低截断偏差，同时会放大计数误差。[三设置的随机判决界、不可达到性证明与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268655064)
+在上述两组准备中分别趋于 $0$ 与 $a_0(\sin3\Theta-\cos3\Theta)$。数值复算（NUM）取 $\Theta=0$、$s=0.01$ 时，两个残差除以 $a_0$ 后约为 $0$ 与 $-1.001267$。若每个原始归一化计数有至多 $\epsilon$ 的误差，残差中由此产生的误差至多为 $(3/(2s)+\sqrt3/2)\epsilon$。接近等边的几何布局可以压低截断偏差，同时会放大计数误差。[三设置的随机判决界、不可达到性证明与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268655064)
 
 **带宽内最高三个谐波的偏移读数。** 取均匀的相位原点 $\tau$，独立地以已知概率 $p_i$ 选取并记录标签 $i$。从相应的非负归一化三角多项式密度 $J_i$ 抽取一个偏移 $h$，对所有零点共用这个偏移。密度的次数至多为 $K$。给定原点和标签的 $A_{\tau+h}(T)$ 条件均值，把 $A_\tau(T)$ 的第 $k$ 个 Fourier 系数乘以 $\widehat J_i(-k)$。保留标签时，第 $k$ 个模态的平方增益为 $\sum_i p_i|\widehat J_i(k)|^2$。
 
