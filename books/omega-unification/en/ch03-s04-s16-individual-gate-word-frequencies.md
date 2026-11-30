@@ -73,7 +73,7 @@ $$
 
 Here $(v)_+=\max(v,0)$. Endpoint assignments affect a set of Haar measure zero. For $d\ge2$, every complete word retains positive phase volume exactly when $\eta<a_{\rm ph}/(2\max_p\lambda_p)$. At $d=1$, both bins reach a folding point, so the threshold is $a_{\rm ph}/\max_p\lambda_p$.
 
-Let $\ell_p>0$ be the six side lengths of a trimmed phase box and suppose every $H\ell_p$ exceeds a sufficiently large fixed constant. Under classical RH, both the Poisson mass and the relative frequency in the finite height window agree with the Haar mass up to relative error
+Let $\ell_p>0$ be the six side lengths of a trimmed phase box and suppose every $H\ell_p$ exceeds a sufficiently large fixed constant. Both the Poisson mass and the relative frequency in the finite height window agree with the Haar mass up to relative error
 
 $$
 O\!\left(\frac1{\log T}+\sum_p\frac1{H\ell_p}\right).
@@ -94,7 +94,7 @@ $$
 
 For a prescribed error pattern, multiply the six probabilities for its respective bit positions or unchanged coordinates. In particular, the mean number of bit errors is $(n-2)|h|\sum_p\lambda_p$.
 
-In the finite height window under classical RH, the joint discrete law of the source and shifted words is within $O(2^d/H+1/\log T)$ in total variation of the Haar model. For any set of joint labels, compare phases before and after the squared Fejér jitter. A changed label must cross a cut of an original or shifted test in some coordinate, with at most $2(n-2)$ cuts per coordinate. The box bound for each cut neighborhood and the mean jitter width give a uniform cost of $O(n/H)$. The smoothed density contributes $O(1/\log T)$. When the broad and narrow Poisson kernels restore the sharp cutoff, the unfiltered zero count controls outside contributions. The estimate holds uniformly over all sets of joint labels, so it also bounds the total variation error for every bit-error statistic.
+Use the zero locations from [@thm-ou-ch03-imported-rh]. The smoothing and cutoff argument below shows that, in the finite height window, the joint discrete law of the source and shifted words is within $O(2^d/H+1/\log T)$ in total variation of the Haar model. For any set of joint labels, compare phases before and after the squared Fejér jitter. A changed label must cross a cut of an original or shifted test in some coordinate, with at most $2(n-2)$ cuts per coordinate. The box bound for each cut neighborhood and the mean jitter width give a uniform cost of $O(n/H)$. The smoothed density contributes $O(1/\log T)$. When the broad and narrow Poisson kernels restore the sharp cutoff, the unfiltered zero count controls outside contributions. The estimate holds uniformly over all sets of joint labels, so it also bounds the total variation error for every bit-error statistic.
 
 ### Whole-Word Agreement After a Fixed Height Offset {#ou-poisson-word-fixed-height-offset}
 
@@ -113,7 +113,7 @@ $$
 
 If the fractional part of $ns$ is $\beta$, a uniform position in the source cell lands at adjacent integer offsets with probabilities $1-\beta$ and $\beta$. Thus $C_n$ is the periodic piecewise-linear interpolant of the grid values. For $|s|\le 1/n$, it is $C_n(s)=1-(n-2)|s|$.
 
-The six Haar phases are independent, giving whole-word agreement probability $\prod_p C_n(\lambda_p h)$ at the shared offset $h$. Under classical RH, the probability for a zero sampled with analytic multiplicity in the finite height window differs from this product by $O(2^d/H+1/\log T)$, uniformly in $h$. With the source word fixed, each coordinate is an intersection of its original reflected cells with translated cells bearing the same label. It is a union of a bounded number of intervals, each of length at most $1/n$. The six-dimensional strip estimate gives absolute Poisson mass error $O(64^{-d}(2^d/H+1/\log T))$. The broad Poisson mass of the full source word controls leakage in the narrow-kernel estimate, so passing to the sharp count retains the same order of absolute error. Sum over the source words and divide by the total zero count in the window to obtain the error bound for agreement.
+The six Haar phases are independent, giving whole-word agreement probability $\prod_p C_n(\lambda_p h)$ at the shared offset $h$. The probability for a zero sampled with analytic multiplicity in the finite height window differs from this product by $O(2^d/H+1/\log T)$, uniformly in $h$. With the source word fixed, each coordinate is an intersection of its original reflected cells with translated cells bearing the same label. It is a union of a bounded number of intervals, each of length at most $1/n$. The six-dimensional strip estimate gives absolute Poisson mass error $O(64^{-d}(2^d/H+1/\log T))$. The broad Poisson mass of the full source word controls leakage in the narrow-kernel estimate, so passing to the sharp count retains the same order of absolute error. Sum over the source words and divide by the total zero count in the window to obtain the error bound for agreement.
 
 ### Recovering the Direction of a Small Offset from Paired Words {#ou-poisson-word-offset-direction}
 
@@ -141,7 +141,7 @@ D_n(\varepsilon)=
 \int_0^L t^5 e^{-t}\,dt .
 $$
 
-As $\varepsilon\downarrow0$, this fraction is asymptotic to $(2\varepsilon/(n-2))^6/6!$. For a fixed finite height window under classical RH, write $\xi$ for the uniform agreement error bound. When $\xi<\varepsilon$ and $\varepsilon+\xi\le1/4$, the density of offsets with observed agreement at least $1-\varepsilon$ lies between $D_n(\varepsilon-\xi)$ and $D_n(\varepsilon+\xi)$. The finite list of sampled zeros gives a piecewise-constant observed agreement on the six-dimensional phase space. Its boundaries lie in finitely many coordinate hyperplanes. The observed threshold event therefore also has a long-interval density.
+As $\varepsilon\downarrow0$, this fraction is asymptotic to $(2\varepsilon/(n-2))^6/6!$. For a fixed finite height window, write $\xi$ for the uniform agreement error bound. When $\xi<\varepsilon$ and $\varepsilon+\xi\le1/4$, the density of offsets with observed agreement at least $1-\varepsilon$ lies between $D_n(\varepsilon-\xi)$ and $D_n(\varepsilon+\xi)$. The finite list of sampled zeros gives a piecewise-constant observed agreement on the six-dimensional phase space. Its boundaries lie in finitely many coordinate hyperplanes. The observed threshold event therefore also has a long-interval density.
 
 ### A Calibrated Word Reveals the Sign of a Height Offset {#ou-poisson-word-height-sign-calibration}
 
@@ -155,7 +155,7 @@ $$
 1-\frac12\prod_p\bigl[1-2(n-2)\lambda_p s\bigr].
 $$
 
-Its right derivative at zero is $(n-2)\sum_p\lambda_p$. In a finite height window under classical RH, both success probabilities differ from their Haar values by $O(2^d/H+1/\log T)$. For each sign, a change in any report label under Fejér jitter must cross one of at most three translates of the original cuts. Applying the box bound to their neighborhoods, then averaging over the jitter, gives $O(2^d/H)$. The smoothed density and return to the sharp cutoff give the remaining error as for the fixed-offset agreement law.
+Its right derivative at zero is $(n-2)\sum_p\lambda_p$. In a finite height window covered by the preceding estimate using [@thm-ou-ch03-imported-rh], both success probabilities differ from their Haar values by $O(2^d/H+1/\log T)$. For each sign, a change in any report label under Fejér jitter must cross one of at most three translates of the original cuts. Applying the box bound to their neighborhoods, then averaging over the jitter, gives $O(2^d/H)$. The smoothed density and return to the sharp cutoff give the remaining error as for the fixed-offset agreement law.
 
 ### Gate Words and Harmonic Readings at the Same Zero {#ou-poisson-word-phase-harmonic}
 
@@ -187,7 +187,7 @@ $$
 
 ### The Joint Law of Local Height and the Six Terminal Readings {#ou-poisson-word-terminal-joint-law}
 
-`ARGUED` Keep classical RH, the same height window, and bandwidth $H\ge C2^d$. Write $Y=(\gamma-U)/a$ and $Z_p=|\cos(2\pi\,2^{d-1}x_p)|$ for the six terminal magnitudes. For a prescribed word $E$, any subinterval $J$ of $[-1,1]$, and thresholds $0\le z_p\le1$,
+`ARGUED` Keep the same height window and take bandwidth $H\ge C2^d$. Write $Y=(\gamma-U)/a$ and $Z_p=|\cos(2\pi\,2^{d-1}x_p)|$ for the six terminal magnitudes. For a prescribed word $E$, any subinterval $J$ of $[-1,1]$, and thresholds $0\le z_p\le1$,
 
 $$
 \Pr_I\{Y\in J,\ Z_p\le z_p\text{ for every }p\mid E\}
@@ -211,7 +211,7 @@ Keep the sign of each reading and quantize its magnitude. The six signs give the
 
 ### Matching Prescribed Words to Target Heights {#ou-poisson-word-target-heights}
 
-`ARGUED` Under RH, the argument term gives a sharper multiplicity bound. In the Riemann–von Mangoldt formula, the jump of the argument term $S(t)$ at an ordinate $\gamma$ equals the analytic multiplicity. Apply the conditional bound $|S(t)|=O(\log T/\log\log T)$ to both one-sided limits to obtain a uniform multiplicity bound of $O(\log T/\log\log T)$ in the window. [Carneiro, Chandee, and Milinovich, Theorem 1](https://arxiv.org/pdf/1503.00955)
+`ARGUED` The classical Riemann Hypothesis gives a bound on the argument term that sharpens the multiplicity estimate. In the Riemann–von Mangoldt formula, the jump of the argument term $S(t)$ at an ordinate $\gamma$ equals the analytic multiplicity. Apply the bound $|S(t)|=O(\log T/\log\log T)$ to both one-sided limits to obtain a uniform multiplicity bound of $O(\log T/\log\log T)$ in the window. [Carneiro, Chandee, and Milinovich, Theorem 1](https://arxiv.org/pdf/1503.00955)
 
 Suppose each row of a preparation table specifies a complete depth-$d$ word and a target height $y\in I$. Each word occurs at most $R$ times, and target heights may repeat. Take $0<h\le a$ with $H_h\ge C2^d$ at the comparable height scale and
 

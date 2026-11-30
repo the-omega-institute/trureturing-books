@@ -59,7 +59,7 @@ The Riemann–von Mangoldt count gives $N(T)\asymp T\log T$. Subtracting the cou
 
 ## Rational rotational steps under the full signed zero spectrum {#ou-app-pade-arc-error}
 
-The [Euler and Cayley comparison](ch03-s04-poisson-preparations-and-clock-readouts.md) uses the unwrapped angle $\phi=\omega\Gamma$ for a draw from the full signed Poisson zero law, with fixed $\omega\ne0$. For a fixed finite mixture of centers, assign each signed zero occurrence its usual probability $W(\gamma)$ and put $A=\sum_j p_j a/Z_a(u_j)>0$. The paired positive-ordinate weight is $W(\gamma)+W(-\gamma)=2A/\gamma^2+O(\gamma^{-4})$. Classical RH supplies the real signed ordinates in this preparation. The positive zero count is $N_+(T)=T\log T/(2\pi)+O(T)$.
+The [Euler and Cayley comparison](ch03-s04-poisson-preparations-and-clock-readouts.md) uses the unwrapped angle $\phi=\omega\Gamma$ for a draw from the full signed Poisson zero law, with fixed $\omega\ne0$. For a fixed finite mixture of centers, assign each signed zero occurrence its usual probability $W(\gamma)$ and put $A=\sum_j p_j a/Z_a(u_j)>0$. The paired positive-ordinate weight is $W(\gamma)+W(-\gamma)=2A/\gamma^2+O(\gamma^{-4})$. The critical-line theorem lets signed ordinates represent every nontrivial zero in this preparation. The positive zero count is $N_+(T)=T\log T/(2\pi)+O(T)$.
 
 `ARGUED` Let $B\to\infty$ and suppose a family of test functions $F_B(x)$ converges uniformly on compact subintervals of $(0,\infty)$ to a continuous function $F(x)$, with $|F_B(x)|\le C\min(x^p,1)$ for some fixed $p>1$. Then
 
@@ -134,7 +134,7 @@ For a continuous phase lift $F$ the derivative is $F'(x)=-\sum_j2b_j/[(x-a_j)^2+
 
 Partition $[192\pi K,384\pi K]$ into $48K$ cells of length $4\pi$. At most $24K$ cells have phase variation greater than $\pi/12$. In each other cell $[a,a+4\pi]$, the phase $x-F(a)$ crosses a whole translate of $[5\pi/12,7\pi/12]$ by a multiple of $2\pi$. Retain this interval of $x$ of length $\pi/6$. Since $|F(x)-F(a)|\le\pi/12$, the actual defect $D=x-F(x)$ stays in $[\pi/3,2\pi/3]$ modulo $2\pi$. The chord square is at least one and the real projective fidelity deficit $\sin^2D$ is at least $3/4$ there.
 
-Here RH also contributes its local zero-count control. The counting remainder $O(\log T/\log\log T)$ used in Chapter 3 implies that each retained ordinate interval, of common positive length $\pi/(6|\omega|)$ at height comparable to $K$, contains order $\log K$ zeros uniformly in its position. Their Poisson weights per occurrence are bounded below by a fixed multiple of $K^{-2}$. Summing over at least $24K$ disjoint retained intervals gives both expected losses a lower bound proportional to $\log K/K$ uniformly in the fixed response. The chord upper bound already obtained applies to the projective deficit by $\sin^2D\le4\sin^2(D/2)$. [RH zero-count bound](https://arxiv.org/pdf/1503.00955)
+This step also uses the local zero-count bound deduced from the critical-line theorem. The counting remainder $O(\log T/\log\log T)$ used in Chapter 3 implies that each retained ordinate interval, of common positive length $\pi/(6|\omega|)$ at height comparable to $K$, contains order $\log K$ zeros uniformly in its position. Their Poisson weights per occurrence are bounded below by a fixed multiple of $K^{-2}$. Summing over at least $24K$ disjoint retained intervals gives both expected losses a lower bound proportional to $\log K/K$ uniformly in the fixed response. The chord upper bound already obtained applies to the projective deficit by $\sin^2D\le4\sin^2(D/2)$. [RH zero-count bound](https://arxiv.org/pdf/1503.00955)
 
 This comparison fixes a polynomial degree cost and the original Poisson probability law. Rational coefficient construction, bit complexity, and the physical preparation of the unwrapped phase are additional implementation questions.
 
@@ -168,7 +168,7 @@ $$
 \mathbb E[1-\kappa_{\rm proj}]=\frac{2^{1/m}AJ}{4\pi B}\big[\log B+C_r-\tfrac1m\log2\big]+O(B^{-1-\eta}\log B).
 $$
 
-The two losses have different exact coefficients and both depend on the same original full-spectrum law. The proof of this fixed-order expansion uses the ordinary global zero-count remainder after the real signed ordinate law is specified by RH.
+The two losses have different exact coefficients and both depend on the same original full-spectrum law. The proof of this fixed-order expansion uses the ordinary global zero-count remainder once the critical-line theorem has given the full signed-ordinate law.
 
 ## The exact rational phase budget on separate spectral bands {#ou-app-rational-band-coefficient}
 
