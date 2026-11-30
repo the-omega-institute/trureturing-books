@@ -66,6 +66,14 @@ One calibrated tangent probe distinguishes the one-, two- and four-gate routes e
 
 For unit vertices $x,y$ the transported tangent is $v-(v\cdot y)(x+y)/(1+x\cdot y)$. Write the vertices as $(\sqrt{1-r^2},r n_j)$. In each step the change in the $i$ component to leading order is $-r^2(n_{j+1,z}-n_{j,z})(n_{j,x}+n_{j+1,x})/2$. The signed sums before the factor $-r^2/2$ are $-AB,-1,1+2AB$ on the three routes. Now $r^2/a^2\to3/4$ and $AB\to1/3$, giving the claimed limits. On the integer preparation $(377,144)$, exact rational transport puts the same three readings in $(2.3025,2.3026)\times10^{-6}$, $(6.9075,6.9076)\times10^{-6}$ and $(-11.513,-11.512)\times10^{-6}$. This comparison uses a specified connection and a common oriented tangent reference at each end.
 
+`MODEL` The three native routes can reach the same spacetime event with the same proper time under an explicit speed schedule. Use the [static product and speed cap](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport), permit waiting and instantaneous speed changes, and put $b_1=R\arccos(s^2)/c,\ b_2=2Ra/c,\ b_4=4Ra/c$. These are the light travel times along the three spatial routes. For a cap $\beta c$ with $0<\beta<1$, set $k=\beta/(1+\sqrt{1-\beta^2})$ and $h=k b_1$. The earliest common arrival time is $T_*=(b_4^2+h^2)/(2h)$ and all three clocks can read $\tau_*=T_*-h$ there. On route $j$, wait at the start and then travel at constant speed, using
+
+$$
+W_j=\frac{b_4^2-b_j^2}{2h},\qquad \frac{v_j}{c}=\frac{2h b_j}{b_j^2+h^2}.
+$$
+
+Indeed $W_j+b_j/(v_j/c)=T_*$ and $W_j+(T_*-W_j)\sqrt{1-(v_j/c)^2}=\tau_*$. The shortest route reaches the cap and the longest has no wait. The earliest-time bound for those two routes gives necessity for the triple. At this schedule the ratio of the two positive waits, $W_2/W_1=(b_4^2-b_2^2)/(b_4^2-b_1^2)$, tends to $6/7$ as $a\to0$, independently of the chosen cap. A clock phase driven by the common proper time now agrees record by record. In this product metric waiting does not rotate the transported spatial tangent, so the preceding tangent probe still distinguishes the three histories.
+
 How much of this effect survives integer preparation? Run the same four instructions on the normalized [Pell inputs](appendix-a-rational-orthogonal-gates.md), with integer representative $(8t+1,4x,4y,0)$, $t=xy$ and $x^2-3xy+y^2=1$ on the stated sequence. Let $s=\cos a$ be the common adjacent overlap and put $N=64t^2+64t+17$. Both the two-leg and four-leg endpoint overlaps equal $h=s^2+16/N^2$. Every local corner has turning cosine $\eta=(h-s^2)/(1-s^2)\sim a^6/256$. As the legs shrink, the whole-route direct logarithmic clock divided by the four-leg sum satisfies
 
 $$
