@@ -811,4 +811,13 @@ For the same bounded function $g$ the derivative is $b_\eta+O(t)$. The preceding
 
 If one trial uses one input and one suffix, three readings are necessary in the worst case, even when the second trial can depend on the first outcome. An odd-sum first input is rejected by all even-domain states, which one remaining direction reading cannot distinguish. An even-sum first input gives the same outcome for identity matrices with either domain flag, so on that branch the second input must have odd sum. Write $S$ for the first suffix matrix and let $R_i$ denote right multiplication by $i$. The even-domain identity and the even-domain action $S^{-1}R_iS$ also agree on that first reading and both reject the second input. Their matrices differ by more than a global sign. The finite matrix check supplies this reachable witness for every $S$.
 
+`CERT` How accurate must the directions be in the three-trial experiment? Assume acceptance or rejection is recorded exactly. Use the even-sum input $x=(4,1,1,0)$ and denote the unit directions from the direct reading and from appending address $1$ by $(u_1,u_2)$. The matrices modulo global sign give $144$ distinct direction pairs. For two different pairs write $d_j=\|u_j-v_j\|$. Enumeration gives
+
+$$
+\min(d_1^2+d_2^2)=4/9,\qquad
+\min\max(d_1^2,d_2^2)=26/81 .
+$$
+
+A combined Euclidean error less than $1/3$ over the two three-coordinate outputs therefore permits nearest-point recovery of the matrix up to sign in six coordinates. With separate Euclidean errors less than $\sqrt{26}/18$ per reading, minimizing the maximum of the two distances also gives unique recovery. Both radii are sharp for their respective metrics: take two output pairs at minimum separation and form their coordinatewise midpoint, which is half the minimum separation from each. This permits additive three-coordinate errors, so observed vectors can lie off the sphere. For an integer calculation use the quaternion $2Mx$ and divide its Hopf vector by $4\|x\|^2=72$ to obtain a unit reading without floating-point angles.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
