@@ -267,6 +267,23 @@ since $\rho=1/2+i\gamma$. Here $\Lambda(x)$ vanishes except at integer prime pow
 
 In the continuous control model allow each loop to start again at the common basepoint with its tangent plane and orientation freely chosen. At fixed total log time $t$, the attainable limiting frame rotations for shrinking right triangles are exactly those with principal angle at most $\min(\pi,t/(4K))$. For attainability choose $n$ equal-sided triangles with $4nT(a)=t$. Then $n\Phi\to t/(4K)$ since $\Phi\sim a^2/2$. In a common plane each loop orientation supplies either sign, so the total angles form a mesh of spacing $2\Phi$ on $[-n\Phi,n\Phi]$. Choosing the plane sets the desired rotation axis. Under a fixed physical time and the same constant arc speed, the total traversed length is bounded. If all legs shrink, $\sum\Phi\to0$, since each $\Phi$ is bounded by a constant times the largest leg length times its loop perimeter. This leaves only the identity frame rotation in that limit.
 
+`ARGUED` Repetition tests extend to frame transports about different axes. For two proper rotations $A,B$ let $D(A,B)=\|A-B\|_{\rm F}/8$, the root-mean-square difference of their labeled returns. Repeating each route with its own transport gives $A^k$ or $B^k$. Two and three repetitions satisfy the sharp bound
+
+$$
+D(A,B)\leq\varphi\max\{D(A^2,B^2),D(A^3,B^3)\},
+\qquad \varphi=(1+\sqrt5)/2.
+$$
+
+For the proof put $u_0=\varphi^{-2}$ and $\lambda=2(1-u_0)/(3-2u_0)$. For any two unit complex eigenvalues with phase difference $2x$, set $u=4\cos^2 x$. The exact identity
+
+$$
+\lambda u+(1-\lambda)(u-1)^2=u_0+(1-\lambda)(u-u_0)^2
+$$
+
+bounds the weighted sum of $\sin^2(2x)$ and $\sin^2(3x)$ below by $u_0\sin^2 x$, after multiplication by $\sin^2 x$. Diagonalize the two rotations separately with orthonormal complex eigenbases $(v_i),(w_j)$ and eigenvalues $\alpha_i,\beta_j$. The squared Frobenius distance at repetition $k$ is $\sum_{ij}|\langle v_i,w_j\rangle|^2|\alpha_i^k-\beta_j^k|^2$. Applying the weighted scalar bound under this sum gives the result even for noncommuting rotations. Taking $A=I$ and $B$ a rotation through $4\pi/5$ realizes equality.
+
+More generally, with any consecutive positive counts $m,m+1$, bi-invariance of $D$ and $A=A^{m+1}A^{-m}$ give $D(A,B)\leq D(A^{m+1},B^{m+1})+D(A^m,B^m)$. Both estimates assume the same frame calibration on the two routes and reproducible composition of their transport maps.
+
 The rational native square reaches the angular rate $1/(4K)$ along a specified axis. Start at the normalized integer vertex $q=B/M$. Use the column swap $C$, then the diagonal word $RC$, then the row swap $R$. These words visit $q,Cq,Rq,q$ and are read at their endpoints along short arcs. The right corner is at $q$. Both adjacent legs have $\cos a=1-1/M$, so one cycle has angular magnitude and clock time
 
 $$
