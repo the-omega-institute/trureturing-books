@@ -259,7 +259,7 @@ $$
 
 `ARGUED` **未知共同右相位下的四次高度读数。** 校准已知符号后，地址 $1,30,1001,30030$ 的读数形成矩阵 $uW(h)^{\mathsf T}$，其中 $u$ 是共享的单位相位向量。比较实际零点时采用经典 RH，即 $H_{\mathrm{RH}}$。对两个正高度，设 $D=W(y)-W(x)$、$S=W(y)+W(x)$。取遍候选相位，最小盒距离为 $\min\{\|D\|_\infty,\|S\|_\infty,\|D\|_2\|S\|_2/2\}/\sqrt2$。两倍误差上界达到此距离时，两份闭误差盒可共享中点。互反高度 $xy=(\lambda/2)^2$ 的向量是 $(-k,j)$ 和 $(k,j)$，其中 $k,j>0$，故确定区分的条件为 $\epsilon<kj/\sqrt2$。 [四曝光阈值的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288512255)
 
-在 $[H,2H]$ 中，若要求分开相距至少 $Hd$ 的高度，$0<d\le1$，最佳尺度为 $(\lambda/2)^2=H^2(4-2d)$。顶端高度对决定最小盒距离。当每项报告误差至多为 $\epsilon\le2/9$，令 $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$，精确最坏高度误差为 $2Ht_\epsilon/(1+t_\epsilon)$。当 $\epsilon\ge2/9$ 时，误差为 $H/2$。 [相位几何与最佳高度估计](appendix-a-rational-orthogonal-gates.md#ou-four-exposure-box-height)
+在 $[H,2H]$ 中，若要求分开相距至少 $Hd$ 的高度，$0<d\le1$，最佳尺度为 $(\lambda/2)^2=H^2(4-2d)$。顶端高度对决定最小盒距离。当每项报告误差至多为 $\epsilon\le2/9$，令 $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$，精确最坏高度误差为 $2Ht_\epsilon/(1+t_\epsilon)$。当 $\epsilon\ge2/9$ 时，误差为 $H/2$。 [相位几何与最佳高度估计](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height)
 
 ## 3.4.1.1.9.2 缩短弧时，零点相位比较还剩多少分辨率？ {#readout-ou-native-frame-phase-gram}
 

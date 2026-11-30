@@ -118,6 +118,38 @@ Here RH also contributes its local zero-count control. The counting remainder $O
 
 This comparison fixes a polynomial degree cost and the original Poisson probability law. Rational coefficient construction, bit complexity, and the physical preparation of the unwrapped phase are additional implementation questions.
 
+**The second coefficient at fixed approximation order.** Keep the fixed Padé order $r$, write $m=2r+1$, $\kappa=[r!/(2r)!]^2/m$, $B=N^{(m-1)/m}/|\omega|$ and $\eta=2/[(m-1)(m+2)]$. Let $E_N$ be the mean squared oriented chord of the two original unwrapped endpoints. Let $J=2\kappa^{1/m}\Gamma(1-1/m)\cos(\pi/(2m))$ and $\psi$ be the Euler Gamma function's logarithmic derivative. Its next coefficient is
+
+$$
+E_N=\frac{AJ}{\pi B}(\log B+C_r)+O(B^{-1-\eta}\log B),\qquad
+C_r=1-\log(2\pi)+\frac{\psi(1-1/m)-\log\kappa+(\pi/2)\tan(\pi/(2m))}{m}.
+$$
+
+`ARGUED` Write $g(x)=2(1-\cos(\kappa x^m))$ and $\epsilon=N^{-1/m}$. The Padé phase identity and its even norm polynomial give $y-f_r(y)=\kappa y^m+O(y^{m+2})$ near zero. On $x\le B^\eta$ the squared-chord difference between the actual $N$-step phase and $g(x)$ is therefore $O(\epsilon^2 x^{m+2})$. Summing against the paired weights on ordinates up to $B^{1+\eta}$ costs $O(\epsilon^2 B^{\eta(m+1)}\log B/B)$, using the zero-count bound. Above that height boundedness of the chord gives a tail $O(B^{-1-\eta}\log B)$. The chosen $\eta$ balances the two errors.
+
+Replacing the paired weight by $2A/\gamma^2$ costs $O(B^{-3}\log B)$ since $g(x)=O(\min(x^{2m},1))$. Write the positive count as its Riemann–von Mangoldt main term plus an $O(\log t)$ remainder. Integrating the latter by parts for $g(t/B)/t^2$, truncated at $B^{1+\eta}$, costs $O(B^{-2}\log B[1+B^{\eta(m-2)}])$. Indeed the rescaled derivative is $O(x^{2m-3})$ near zero and $O(x^{m-3}+x^{-3})$ at infinity. The counting error is within the claimed remainder because $\eta(m-1)<1$. Extending the main integral to infinity then gives
+
+$$
+\frac{A}{\pi B}\int_0^\infty g(x)\big[\log B+\log(x/(2\pi))\big]\frac{dx}{x^2}.
+$$
+
+For $s$ near one the same damped Gamma integral used above yields
+
+$$
+M(s)=\int_0^\infty g(x)x^{-1-s}dx
+=\frac{2\kappa^{s/m}}{s}\Gamma(1-s/m)\cos\frac{\pi s}{2m}.
+$$
+
+Boundedness at infinity and the order $x^{2m}$ at zero justify differentiation with the additional logarithm. The coefficient of the constant term in the bracket is $-M'(1)-\log(2\pi)M(1)=JC_r$, proving the formula.
+
+For the real projective fidelity of the same unit spinors, the loss is $1-\kappa_{\rm proj}=\sin^2D$, where $D$ is the unwrapped phase defect. Since $4\sin^2D$ is the oriented chord square for doubled endpoints, its expectation is exactly one quarter of $E_{2N}$ evaluated at frequency $2\omega$. The step argument is unchanged, while the new scale is $2^{-1/m}B$. Hence
+
+$$
+\mathbb E[1-\kappa_{\rm proj}]=\frac{2^{1/m}AJ}{4\pi B}\big[\log B+C_r-\tfrac1m\log2\big]+O(B^{-1-\eta}\log B).
+$$
+
+The two losses have different exact coefficients and both depend on the same original full-spectrum law. The proof of this fixed-order expansion uses the ordinary global zero-count remainder after the real signed ordinate law is specified by RH.
+
 ## Three-time memory and independent record counts {#ou-app-window-memory}
 
 Prepare uniform labels $i$ from the first three zero pairs. Conditional on that label, the two phase gains have reversal contrasts $v_1(i)=D(\gamma_i)$ and $v_2(i)=D(\gamma_i/2)$. Together with the constant they span all functions of the three labels, so independent phase readouts can measure the real and imaginary parts of the character used below.

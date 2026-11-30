@@ -454,24 +454,6 @@ $$
 
 例如 $D=3,13,29$ 时，距离平方分别为 $8/9,8/99,4/841$。分子是正整数，因此 $\delta_D\ge2/D$，等号恰在 $2D^2-1$ 为平方时成立。沿全部整数上限还有 $D\delta_D\to2$。固定 $\sqrt2$ 的一对相邻收敛分数 $p/q,p^\prime/q^\prime$。对正偶数 $j$，平面向量 $(q,jq+q^\prime)$ 与 $(p,jp+p^\prime)$ 的行列式绝对值为一，前者范数平方为奇数，后者范数平方为奇数的两倍。对应矩阵分母是 $M=q^2+(jq+q^\prime)^2$ 和 $N=(p^2+(jp+p^\prime)^2)/2$，距离平方为 $4/(MN)$。对每个充分大的 $D$，取满足 $\max(M,N)\le D$ 的最大偶数 $j$。这个最大分母的相邻两项之比趋于一，因而 $\max(M,N)/D\to1$。又因 $N/M\to p^2/(2q^2)$，故 $\limsup D\delta_D\le2\max(p/(\sqrt2 q),\sqrt2 q/p)$。最后令收敛分数的指标趋于无穷，即得所述极限。若仪器可报告任意实矩阵，误差严格小于 $\delta_D/2$ 时比特总能分辨。达到半间距时，一对最近矩阵的中点可充当共同报告。[分解、渐近构造与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286731524)
 
-### 四项读数能多精确地恢复高度？ {#ou-four-exposure-box-height}
-
-`ARGUED` 取临界线坐标 $W(h)=((h^2-p)/(h^2+p),2h\sqrt p/(h^2+p))$，其中 $p=(\lambda/2)^2>0$。在地址 $1,30,1001,30030$ 各作一次单门曝光，四项读数共享未知右相位。校准已知符号后，记录为 $uW(h)^{\mathsf T}$，其中 $u$ 是单位相位向量。每项报告的绝对误差至多为 $\epsilon$。制备取实际零点时，以经典 RH 为条件使用临界线坐标。 [临界线高度读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations)
-
-对候选高度 $x,y$，设 $D=W(y)-W(x)$、$S=W(y)+W(x)$、$A=\|D\|_2$、$B=\|S\|_2$。高度 $y$ 的相位向量 $u$ 和高度 $x$ 的相位向量 $v$ 可以不同。写成 $u=ce+sf$、$v=ce-sf$，其中 $e,f$ 为正交单位向量，$c,s\ge0$ 且 $c^2+s^2=1$。记录之差可写为 $ceD^{\mathsf T}+sfS^{\mathsf T}$。每列的最大绝对坐标至少为其欧氏范数除以 $\sqrt2$。令 $t=c^2$，则最大的列范数平方是两个仿射函数 $tD_i^2+(1-t)S_i^2$ 的最大值。其最小值在端点或平衡点 $t=B^2/4$ 取得。由于 $D,S$ 正交且 $A^2+B^2=4$，平衡点的两列正交且等长，长度为 $AB/2$。在端点，各非零列同向或反向。两种情况下，旋转 $e,f$ 使各列沿对角线，即可实现逐项下界。若 $A$ 或 $B$ 为零，取相同或相反的相位即可得到相同记录。因此最小盒距离为
-
-$$
-\frac{1}{\sqrt2}\min\{\|D\|_\infty,\ \|S\|_\infty,\ AB/2\}.
-$$
-
-对互反高度 $xy=p$，取 $W(x)=(-k,j)$、$W(y)=(k,j)$，其中 $k,j>0$。盒距离为 $\sqrt2\,kj$。距离不超过 $2\epsilon$ 时，两份闭误差盒相交。等号处可共享一对最近记录的中点。 [一般盒距离](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289645403) · [互反高度的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288512255)
-
-在高度带 $[H,2H]$ 上给定目标高度差 $Hd$，其中 $0<d\le1$，令 $t=d/(4-d)$。任一点对的弦长满足 $A\le2(y-x)/(y+x)\le2/3$。第一项界由 $(p+x^2)(p+y^2)-p(x+y)^2=(p-xy)^2$ 给出，两个高度不同时恰在 $p=xy$ 取等。一般盒距离不超过 $A\sqrt{1-A^2/4}/\sqrt2$，而此式在 $A\le2/3$ 的范围严格递增。因此顶端对 $H(2-d),2H$ 把可保证的距离限制在 $\sqrt2\,t\sqrt{1-t^2}$，只有在 $p=H^2(4-2d)$ 才能达到该界。
-
-取该尺度，临界线 $k$ 坐标的割线界给出每一对合格高度的 $\|D\|_\infty\ge2t$，也给出 $A\ge2t$。由 $A\le2/3$，和向量满足 $\|S\|_\infty\ge B/\sqrt2\ge4/3$。距离公式的三项都达到所需下界，顶端对实现等号。高度差大于 $Hd$ 时，由 $k$ 坐标的严格单调性，割线界也严格，故盒距离严格更大。 [割线界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285122865)
-
-当 $0<\epsilon\le2/9$ 时，令 $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$、$d_\epsilon=4t_\epsilon/(1+t_\epsilon)$。相差 $Hd_\epsilon$ 的顶端对在任何尺度都可共享报告，因为其最佳盒距离等于 $2\epsilon$。选取 $d_\epsilon$ 对应的最佳尺度后，与同一报告兼容的紧高度集合不能含距离更远的点对。取极端兼容高度的中点，即达到最坏误差 $Hd_\epsilon/2$。零噪声时可以精确恢复高度。当 $\epsilon\ge2/9$ 时，带端点在任一尺度均可共享报告，返回带中心达到误差 $H/2$。 [连续高度的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289894566)
-
 ## 在所有输入上逼近纤维相位 {#sec-ou-native-fiber-approximation}
 
 `MODEL` 对于 $0\le a\le\pi/2$，$64$ 个原生门能以多大精度实现连续纤维相位 $T_a(q)=q(\cos a+i\sin a)$？允许任意长的门串，用带符号旋子上的实算子范数衡量误差。最佳单一门串的误差为 $2\sin(\min(a,\pi/2-a)/2)$。输入 $1$ 时，每串门输出一个赫尔维茨单位元。这 $24$ 个单位元分为 $8$ 个带符号的坐标单位元 $\{\pm1,\pm i,\pm j,\pm k\}$ 和 $16$ 个半整单位元 $(\pm1\pm i\pm j\pm k)/2$，后式的四个符号独立选取。全部 $24$ 个可能输出与 $\cos a+i\sin a$ 的内积至多为 $\max(\cos a,\sin a)$。当 $0\le a\le\pi/4$ 时，恒等变换使误差最小。当 $\pi/4\le a\le\pi/2$ 时，右乘 $i$ 使误差最小。在 $a=\pi/4$ 处，两者在每个单位旋子上的误差都是 $2\sin(\pi/8)$。依次施加门 $1$ 和 $330$ 即实现右乘 $i$。
@@ -693,6 +675,22 @@ $$
 $$
 
 特别地，若共同转角相同而轴夹角固定且不同，配准后的角距离与 $\theta$ 同阶，乘积迹之差则与 $\theta^2$ 同阶。由此可在同一对闭路上分别量出几何变化和迹投影造成的衰减。
+
+若共同转角只知位于 $0<\theta_-\le\theta\le\theta_+<\pi/2$ 的区间，令 $u=\sin^2(\theta/2)\in[u_-,u_+]$，$v=1-\cos\alpha\in[0,2]$。单旋转迹为 $3-4u$，相对乘积迹为 $4(1-uv)^2-1$，原始读数误差上限分别为 $\varepsilon_s,\varepsilon_r$。设 $\eta=\varepsilon_s/2$、$\kappa=\varepsilon_r/2$、$F(z)=(1-\sqrt{(1-z)^2+\kappa})_+$、$M(u)=\min(u+\eta,u_+)$，以及 $u_0=\max(u_-,u_+-\eta)$。轴点积的精确最坏估计误差为
+
+$$
+1-\frac12\min\left\{\frac{F(2u_-)}{M(u_-)},\,\frac{F(2u_0)}{u_+}\right\}.
+$$
+
+两个模型若能共用同一报告，其 $u$ 差至多为 $\eta$，而相对旋转四元数的标量平方差至多为 $\kappa$。固定较大的 $v$ 与其角参数 $u$ 时，另一个模型的最小可行 $v'$ 是 $F(uv)/M(u)$。由 $F$ 的单调和 Lipschitz 性，差值最大可取 $v=2$。剩余比值在分母为仿射函数的区间上取端点最小值，在分母恒定的区间上单调。这两个端点给出上式。取所有相容轴点积极值的中点达到误差界。同报的两模型给出下界。非平行轴可以逼近同一个上确界。
+
+在经典 RH 下，取高度窗 $[H,rH]$、$r>1$，用 Cayley 标定 $u(\gamma)=1/(4\gamma^2+1)$。令 $\varepsilon_s=A/H^2$、$\varepsilon_r=B/H^2$。随 $H$ 增大，上式趋于
+
+$$
+1-\frac{(1/(2r^2)-B/4)_+}{2\min(1/(4r^2)+A/2,\,1/4)}.
+$$
+
+当高度限于窗内实际零点、旋转轴仍可连续制备时，极限相同。零点计数保证缩放后的高度网格间隙趋零。把两个高度从可行侧逼近后，用它们的实际标定值重算较小的轴差，两个迹的误差盒依然满足。 [精确区间、同报见证与零点窗极限](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7287992745)
 
 ### 接近半转时的最佳共同配准 {#ou-s3-native-full-angle-registration}
 
