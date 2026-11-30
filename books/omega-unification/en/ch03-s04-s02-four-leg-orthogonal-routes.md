@@ -619,6 +619,16 @@ Changing either action's representative changes at most its sign. At the display
 
 For example take $L=(1+i+j+k)/2$ and $J=(1-i+j+k)/2$. Left-multiply the displayed input three times by $L$, or three times by $J$, treating each left multiplication as a native word with one endpoint leg. Both routes end at the negative input spinor. All consecutive lift overlaps are $1/2$ and both clock costs are $3K\log 2$. Their intermediate projective vertices differ. There is no native right move available to start transforming one route into the other. This gives a concrete limit on the classification by scalar time and lift parity when the available preparations are restricted. Allowing arbitrary continuous spinor preparations leads to a separate equivalence question.
 
+With continuously selectable spinors, which clock totals and endpoint lifts can the observer actually prepare? Prescribe a start $p$, a terminal lift $r$ of the final projective axis and $K>0$. Write $d=\arccos(p\cdot r)\in[0,\pi]$. Count $N\geq2$ acute legs and allow a wait of zero length. A finite cost $T$ is attainable exactly when
+
+$$
+d<N\pi/2,\qquad T\geq-KN\log\cos(d/N).
+$$
+
+Indeed the sum of the lifted lengths is at least $d$ and each is less than $\pi/2$. Convexity of $-\log\cos$ gives the cost bound. For sufficiency start with the $N$ equal parts of a shortest lifted geodesic. Hold all vertices fixed except the midpoint of two consecutive parts. If the two outside vertices are distinct, write them as $c\,m\pm s\,v$ with orthonormal $m,v$, $c=\cos(d/N)$ and $s=\sin(d/N)$. A middle vertex $z\,m+\sqrt{1-z^2}\,w$, with $w$ unit and perpendicular to both $m,v$, gives overlap $zc$ on both legs. As $z$ decreases from $1$ towards zero their combined clock cost increases continuously without bound. For $d=0$ choose $m=p$ and any perpendicular $v$ in the same construction. This also handles equal target and initial lifts.
+
+For a single leg the unique permitted cost is $-K\log\cos d$ when $d<\pi/2$. In the regime of arbitrarily small positive $T$ at fixed $d>0$, the least number of legs grows as $Kd^2/(2T)$, since $-N\log\cos(d/N)\sim d^2/(2N)$. Thus a finite instruction budget can rule out proposed lift signs or elapsed times even before any identification of two paths by local replacements is attempted.
+
 ## Which ordinate do the two legs share? {#ou-right-spectral-coupling}
 
 `ARGUED` Even when the endpoint clock must be logarithmic, the observer must decide whether to reuse the sampled ordinate on the two legs. For additive calibrated delays $u,v$, a common real ordinate $\Gamma$ gives the exact record identity $e^{iu\Gamma}e^{iv\Gamma}=e^{i(u+v)\Gamma}$. With a fresh independent draw from the same law on each leg, the expected product is $F(u)F(v)$ instead of $F(u+v)$, where $F$ is the characteristic function. If these agree for every $u,v\geq0$, continuity and $F(0)=1$ give $F(t)=e^{-ct+i\mu t}$ for $t\geq0$, with $c\geq0$. Indeed $F(t)=F(t/n)^n$ excludes zeros, and the continuous semigroup law gives an exponential. Conjugation at negative arguments extends this to $e^{-c|t|+i\mu t}$. For $c>0$ the law has the Cauchy density $c/[\pi(c^2+(g-\mu)^2)]$; for $c=0$ it is the point mass at $\mu$. A full Poisson distribution on the signed zeta ordinates is discrete with multiple atoms, so it fails this independent-draw composition test.
