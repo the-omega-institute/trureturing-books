@@ -183,3 +183,21 @@ $$
 若各单位针的权重 $a_n>0$ 的和为 $1$，定义 $D=\sum_n a_n d_n$ 及 $M=\sum_n a_n nn^\mathsf T$。由上式，估计量 $(1+3D)/4$ 相对 $w^2$ 的偏差等于 $(3/2)v^\mathsf T(M-I/3)v$。对所有旋子精确的充要条件是 $M=I/3$。固定 $|w|$ 时，最大绝对偏差为 $(3/2)(1-w^2)\|M-I/3\|_{\rm op}$，沿绝对特征值最大的特征向量即可达到。
 
 再让参考制备固定为 $p=1$，连续观察所有针的点积，并在开始时标定 $w$ 的正号。在 $-1<t<1$ 上令 $b(t)=e^{-1/t^2}$，取 $b(0)=0$。两条单位旋子路径均写成 $q=w+\sqrt{1-w^2}\,i$，第一条取 $w=b(t)$，第二条在 $t\le0$ 取 $b(t)$，在 $t>0$ 取 $-b(t)$。两条路径均光滑，并在每一时刻给出完全相同的逐针点积，却在 $t>0$ 给出不同的有符号得分 $(1+w)/2$。若额外要求 $w$ 在一个连通时间区间内实解析，并在某一非零读数处标定符号，则解析恒等定理使整条路径的符号延拓唯一。实际仪器能否满足这种约束，需要独立论据。
+
+## 四项读数能多精确地恢复高度？ {#ou-four-exposure-box-height}
+
+`ARGUED` 取临界线坐标 $W(h)=((h^2-p)/(h^2+p),2h\sqrt p/(h^2+p))$，其中 $p=(\lambda/2)^2>0$。在地址 $1,30,1001,30030$ 各作一次单门曝光，四项读数共享未知右相位。校准已知符号后，记录为 $uW(h)^{\mathsf T}$，其中 $u$ 是单位相位向量。每项报告的绝对误差至多为 $\epsilon$。制备取实际零点时，以经典 RH 为条件使用临界线坐标。 [临界线高度读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+对候选高度 $x,y$，设 $D=W(y)-W(x)$、$S=W(y)+W(x)$、$A=\|D\|_2$、$B=\|S\|_2$。高度 $y$ 的相位向量 $u$ 和高度 $x$ 的相位向量 $v$ 可以不同。写成 $u=ce+sf$、$v=ce-sf$，其中 $e,f$ 为正交单位向量，$c,s\ge0$ 且 $c^2+s^2=1$。记录之差可写为 $ceD^{\mathsf T}+sfS^{\mathsf T}$。每列的最大绝对坐标至少为其欧氏范数除以 $\sqrt2$。令 $t=c^2$，则最大的列范数平方是两个仿射函数 $tD_i^2+(1-t)S_i^2$ 的最大值。其最小值在端点或平衡点 $t=B^2/4$ 取得。由于 $D,S$ 正交且 $A^2+B^2=4$，平衡点的两列正交且等长，长度为 $AB/2$。在端点，各非零列同向或反向。两种情况下，旋转 $e,f$ 使各列沿对角线，即可实现逐项下界。若 $A$ 或 $B$ 为零，取相同或相反的相位即可得到相同记录。因此最小盒距离为
+
+$$
+\frac{1}{\sqrt2}\min\{\|D\|_\infty,\ \|S\|_\infty,\ AB/2\}.
+$$
+
+对互反高度 $xy=p$，取 $W(x)=(-k,j)$、$W(y)=(k,j)$，其中 $k,j>0$。盒距离为 $\sqrt2\,kj$。距离不超过 $2\epsilon$ 时，两份闭误差盒相交。等号处可共享一对最近记录的中点。 [一般盒距离](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289645403) · [互反高度的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288512255)
+
+在高度带 $[H,2H]$ 上给定目标高度差 $Hd$，其中 $0<d\le1$，令 $t=d/(4-d)$。任一点对的弦长满足 $A\le2(y-x)/(y+x)\le2/3$。第一项界由 $(p+x^2)(p+y^2)-p(x+y)^2=(p-xy)^2$ 给出，两个高度不同时恰在 $p=xy$ 取等。一般盒距离不超过 $A\sqrt{1-A^2/4}/\sqrt2$，而此式在 $A\le2/3$ 的范围严格递增。因此顶端对 $H(2-d),2H$ 把可保证的距离限制在 $\sqrt2\,t\sqrt{1-t^2}$，只有在 $p=H^2(4-2d)$ 才能达到该界。
+
+取该尺度，临界线 $k$ 坐标的割线界给出每一对合格高度的 $\|D\|_\infty\ge2t$，也给出 $A\ge2t$。由 $A\le2/3$，和向量满足 $\|S\|_\infty\ge B/\sqrt2\ge4/3$。距离公式的三项都达到所需下界，顶端对实现等号。高度差大于 $Hd$ 时，由 $k$ 坐标的严格单调性，割线界也严格，故盒距离严格更大。 [割线界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285122865)
+
+当 $0<\epsilon\le2/9$ 时，令 $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$、$d_\epsilon=4t_\epsilon/(1+t_\epsilon)$。相差 $Hd_\epsilon$ 的顶端对在任何尺度都可共享报告，因为其最佳盒距离等于 $2\epsilon$。选取 $d_\epsilon$ 对应的最佳尺度后，与同一报告兼容的紧高度集合不能含距离更远的点对。取极端兼容高度的中点，即达到最坏误差 $Hd_\epsilon/2$。零噪声时可以精确恢复高度。当 $\epsilon\ge2/9$ 时，带端点在任一尺度均可共享报告，返回带中心达到误差 $H/2$。 [连续高度的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289894566)
