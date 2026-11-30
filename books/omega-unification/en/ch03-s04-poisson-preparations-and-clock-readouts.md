@@ -407,6 +407,24 @@ Four settings distinguish all $144$ actions. Use $(i,i),(j,j),(j,k),(i,j)$. With
 
 Exact integer replay on the known calibration $q_*=(1,6,11,13)/\sqrt{327}$ gives $144$ different four-reading tuples. The least maximum-coordinate difference of the imbalance tuples is $26/327$. Thus per-reading imbalance errors below $13/327$ permit unique decoding, or below $13/654$ for the memory fractions themselves. This is a finite certificate. For integer execution, start with $(2,12,22,26)\in D_4$ for each trial. It represents the same unit direction, and native prefixes preserve the lattice. The experiment identifies an unknown projective gate action using known continuations of one known input.
 
+If we change the calibration, how close can the four-reading records of two different actions come? Prepare four copies of the same unit spinor $q$, set $M=R_q$, and number the axes $i,j,k$ by $0,1,2$. Two distinct actions whose one-step readings agree for every unit input differ by a half-turn about $i$ on both sides. A two-step continuation can select $i$ on one side and $j$ or $k$ on the other, giving opposite readings. If that entry vanishes, the two candidates still agree at this setting.
+
+`ARGUED` Of the choices of four distinct edges among the nine axis pairs, exactly $81$ distinguish the projective actions as functions of the input. Of the other $45$, $9$ form rectangles and $36$ contain a three-edge matching covering all six axes. Each allows an undetectable choice of axis sign reversals. For any separating design $E$, keep the settings in order and form nine tuples of magnitudes
+
+$$
+t_{ab}=\bigl(|M_{r+a,s+b}|\bigr)_{(r,s)\in E},
+\qquad a,b\in\{0,1,2\},
+$$
+
+with indices added modulo three. Two independent axis signs on each side allow the four reading signs to vary independently. Within one tuple of magnitudes the closest pair flips a smallest entry. Between two tuples, matching corresponding signs attains the closest distance. Thus the least maximum-coordinate distance between imbalance records of distinct actions is
+
+$$
+\Delta=\min\left\{2\min_{r,s}|M_{rs}|,\
+\min_{(a,b)\ne(c,d)}\|t_{ab}-t_{cd}\|_\infty\right\}.
+$$
+
+One calibrated input identifies all $144$ actions exactly when all nine entries are nonzero and the nine ordered tuples of magnitudes are distinct. Individual magnitudes may repeat. In the preceding example the two candidate gaps are $26/327$ and $52/327$. With an error of at most $\epsilon$ in each imbalance, recovery is guaranteed exactly when $2\epsilon<\Delta$. At equality the midpoint between two closest records fits both actions. Applying the calculation to physical arcs requires a calibration relating arc operations, preparations and instrument readings. A preparation using actual zero phases also requires a specified phase encoding under classical RH and a margin calculation for the resulting preparation.
+
 `ARGUED` Two full Hopf direction readings quantify separation of path endpoints for an unknown spinor. Use two preparations of the same input. Read $h(q)=q i\bar q$ directly on one, and read it after a known native gate $K(q)=a q\bar b$ on the other. Undoing the known left rotation gives the pair $R_q i,R_q n$, where $R_q$ denotes quaternion conjugation and $n=\bar b i b$ is perpendicular to $i$. The two oriented vectors and their cross product determine $q$ up to overall sign. For two candidate inputs $q,r$, choose signs so that $\bar q r=\cos\theta+u\sin\theta$, with $0<\theta\le\pi/2$ and unit imaginary axis $u$. Let $E$ be the Euclidean distance between their pairs of readings, the square root of the sum of squared vector errors. Then
 
 $$

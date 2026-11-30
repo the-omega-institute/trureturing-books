@@ -366,6 +366,8 @@ $$
 
 Lean 验证了从带权系数平方和到半直线合成范数的[单素数幂支撑下界](lean:D5/S3/Observer/Hilbert/NymanPrimePowerGram.prime_power_weighted_gram_lower)。证明使用 [Balazard 的对偶向量构造](https://arxiv.org/html/1812.04309v1#Thmprop2)所得的完整跳跃能量界。系数控制常数只取决于 $p$。例如 $p=2$ 时可用 $45/4$。若要将此常数用于上面的加权残差证书，实际误差向量 $d=r/s-b_*$ 也必须满足相同的支撑条件。
 
+**整数幂支撑与正半直线合成。** 对任意整数 $p\ge2$，若 $c_n$ 只在 $p$ 的幂上非零，[Lean 下界](lean:D5/S3/Observer/Hilbert/NymanPowerHalfline.power_synthesis_lower)给出 $\|T_Kc\|_2^2\ge\frac{1}{182}\sum_{n=1}^K |c_n|^2/n$。在倒数坐标 $t=1/x$ 中，令 $q=\lfloor p/2\rfloor p^a$。从 $(q/2,q)$ 上的合成值减去其平移值会消去指数至多为 $a$ 的项，差的平方读出高幂尾和的能量。两族窗口各自不交，尾和作差便恢复带权系数。若实际残差 $d=r/s-b_*$ 满足该支撑条件，代入加权柯西–施瓦茨可用对偶权重 $n$。该证明给出统一常数 $1/182$，其锐性待定。
+
 **有限素数支撑下的最优跳跃下界。** 固定有限素数集 $S$。设每个非零 $c_i$ 的下标 $i$ 的素因子都在 $S$ 内，因此即使 $S=\varnothing$，下标 $1$ 仍可使用。完整跳跃能量的[最大下界常数](lean:D5/S3/Observer/Hilbert/NymanSmoothJumpSharpness.smooth_jump_lower_optimal)为
 
 $$

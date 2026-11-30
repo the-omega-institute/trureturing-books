@@ -306,6 +306,26 @@ $$
 
 即使正质量谱在零处累积，积分也由支配收敛趋于零。因此完整曲率协方差的普通正性要求 $b\ge a/6$。仍须从格点缩放导出满足 Bianchi 恒等式的曲率协方差，并检验分离点外尔协方差的时间反射正性。
 
+在平直手征–雷吉原胞中，取两个同一时间片内的铰链曲率读数。令 $e_i$ 为坐标基，$h=e_1+e_2$，$x=vh-ue_3$，$y=wh-ue_4$，$g_0=I-\mathbf1\mathbf1^{\mathsf T}/5$。计算取三条有限支撑亏角行 $R_i$ 的主符号 $P_3=xx^{\mathsf T}$、$P_4=yy^{\mathsf T}$、$P_{34}=(x+y)(x+y)^{\mathsf T}$ 为输入，并取它们与几何删除列 $v_0$ 配对的首项为 $20\operatorname{tr}(P_i g_0)$。令 $J=3(R_3+R_4)-4R_{34}$。标量 Laurent 符号可交换，所以 $L_3=(R_3v_0)J-(Jv_0)R_3$ 和 $K=(R_3v_0)R_4-(R_4v_0)R_3$ 都消去 $v_0$。记 $\alpha=x^{\mathsf T}g_0x$、$\beta=x^{\mathsf T}g_0y$、$\gamma=y^{\mathsf T}g_0y$、$\Delta=\alpha\gamma-\beta^2$，并令 $U=xy^{\mathsf T}+yx^{\mathsf T}$。$J$ 的主符号为 $-P_3-P_4-4U$，代入即得 $L_3,K$ 的主应力 $S,T$：
+
+$$
+T/20=\alpha P_4-\gamma P_3,\qquad (S+T)/20=-4\alpha U+8\beta P_3.
+$$
+
+用张量内积 $(M,N)=\operatorname{tr}(Mg_0Ng_0)$，两个秩一项的配对为 $(ab^{\mathsf T},cd^{\mathsf T})=(b^{\mathsf T}g_0c)(d^{\mathsf T}g_0a)$。逐项展开得到 $S,T$ 的 Gram 矩阵：
+
+$$
+G=800\alpha\Delta\begin{pmatrix}\gamma+16\alpha+8\beta&-\gamma-4\beta\\-\gamma-4\beta&\gamma\end{pmatrix}.
+$$
+
+括号内矩阵的行列式为 $16\Delta$。展开三个向量内积得 $\Delta=4u^2F/5$，其中 $F=\tfrac12[u^2/2+v^2+w^2+(u+v+w)^2]$ 对非零动量 $\xi=(u,v,w)$ 为正。因此 $u\ne0$ 时 $G$ 的秩为二。在载波轴 $v=w=0$ 上，代入 $(\alpha,\beta,\gamma)=u^2(4,-1,4)/5$，得到 $G=u^8\operatorname{diag}(4608,1536/5)$。两条轴向读数正交，点动量谱强度之比为 $15:1$。[原胞的秩与轴向强度复算](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-flat-cell.py)
+
+当 $u\ne0$ 时，由第三、四分量可见 $x,y$ 线性无关，又都湮灭协向量 $(1,-1,0,0)$ 和 $(u/2,u/2,v,w)$，故张成这两个约束切出的二维屏面。$S,T$ 的 $g_0$ 迹均为零，结合 Gram 秩可知，它们张成屏面上的对称无迹张量空间。在有向正交标架 $q_1,q_2$ 中，圆偏振向量 $q_1\pm i q_2$ 的旋转相位经张量平方给出自旋权 $\pm2$。
+
+设零温缩放先取大盒，再以固定 $p>0$ 令 $r=pa\to0$，并假定两读数的联合极点为 $fG/[2(s^2+F)]$，其中共同平方包络 $f$ 几乎处处为正，并使两包方差有限。$e^{-\sqrt F|z|}$ 的傅里叶变换为 $2\sqrt F/(s^2+F)$，故用相位 $e^{ispt}$ 和测度 $ds/(2\pi)$ 作逆变换，得到时间核 $e^{-E|t|}/(4\sqrt F)$，其中 $E=p\sqrt F$。裸谱 $G/(4\sqrt F)$ 按 $O(|\xi|^7)$ 连续趋于零。固定宽度包的两种强度分别由 $fG_{ii}/(4\sqrt F)$ 对动量积分给出。
+
+从该极点重建的一粒子内积，是屏面张量内积对 $d\mu=f\,d^3\xi/(4\sqrt F)$ 的积分。空间平移在动量中乘以傅里叶相位。若某向量与 $S,T$ 的所有平移正交，则它与 $S,T$ 的逐点配对乘上 $d\mu$ 给出两个有限测度，有限性由柯西–施瓦茨不等式保证。两测度的傅里叶变换都为零，故两种配对几乎处处为零。逐点张成性迫使该向量为零，因此无质量壳 $E=p\sqrt F$ 上的动量重数几乎处处为二。仍须从完整手征–雷吉积分导出这个联合极点，验证完整曲率协方差的 Bianchi 恒等式与分离点外尔协方差的时间反射正性，并计算含物源插入的混合关联以确定普适耦合。
+
 然而，在欧氏格点上构造正定希尔伯特空间还需要**时间反射正性**。在 $g = I - J/5$ 的四维单纯形格上，若要求每个四单纯形只跨越相邻两层时间片，忽略正负号后恰有 **$10$ 种**无向原始时间切片 $h(x) = g(v_i - v_j, x)$（$1 \le i < j \le 5$，其中 $v_1,\dots,v_4$ 为坐标基，$v_5 = -\sum_{m=1}^4 v_m$）。对任何保持该层反射对称的非负玻色局域权重，两层法向平移的转移算子精确分解为 $T = AA^\dagger \ge 0$，包含紧支撑及分数次零点面权（[十种时间切片与反射正性](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-simplex-reflection-slices.py)）。反观交叉引力偏振在一维投影动量 $(t+s, t+s, t-s, t-s)$ 下的精确动能 $K = (12 - 2T^2 - TV)/20$（$T = 2\cos t,\; V = 2\cos s$）：它给出正负两支传递根 $a = (-V + \sqrt{V^2+96})/4 > 2$ 与 $b = (-V - \sqrt{V^2+96})/4 < -2$，两点函数 $C_n = c x^{|n|} + d y^{|n|}$（$x > 0,\; y < 0$）在双步偶数片上传递为正且恢复无质量连续传播 $\ell C_n \to (\sqrt{5}/|p|)\exp(-|p|\tau/\sqrt{5})$，但单步半片反射在 $s = \pi/2$ 的八片周期格上显式给出有理负二次型 **$-5/3$**（[交叉偏振传递证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-cross-transfer.py)）。同时，未放大的单份零点规范面权在反射时间切片上具有巨大转移能隙 $a\Delta E > 20.39$，缺乏趋近零能量的传播态。
 
 反射正性也可以直接用格上的一组尺子检验。取时间 $n=y_1-y_2$，在每一片对步长 $(1,1,0,0)$ 的边平方长度扰动求和，再取相邻三片的二阶差分。对每个铰链放一个伯努利标记，并把共轭二次作用的两支负逆等权平均。在三十周期格上，用十二个连续的正侧差分作源，反射矩阵在每个 $0<\eta\le1/250$ 都有六个正方向和六个负方向，其中 $\eta$ 是角亏方差项的系数。原系数约为 0.0036932，落在这个区间内。即使只看这些守恒边源，这一具体传播核也无法给所选时间切片定义正的反射内积。直接读一个同片三角铰链的角亏，在十六周期格也得到严格的负反射量。格上的五个生成向量可任意置换，因而十种相邻层原始时间切片都能读到相应负方向。[有限格的反射矩阵与惯性复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b84ff28160734a6bfe71fa378b9d1808cfd3d9fa/experiments/ch39-omega-research/replay/ch39-regge-reflection-inertia.py) · [角亏复算](https://github.com/the-omega-institute/trureturing-experiments/blob/127310b717a4a17ad14b7f998c28743b83d38d55/experiments/ch39-omega-research/replay/ch39-regge-hinge-time-reflection.py) · [十种切片的整数等距](https://github.com/the-omega-institute/trureturing-experiments/blob/35748ba7e5b2ae9157bebc8ce8c3ff90c0b2dd3c/experiments/ch39-omega-research/replay/ch39-regge-ten-reflection-sources.py)

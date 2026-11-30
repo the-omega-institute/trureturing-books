@@ -25,7 +25,36 @@ $$
 
 若以原提升范数平方为分母，令 $h=|g|/\sqrt{G_{11}G_{22}}<1$（单射性）。广义特征方程 $\det(C^*GC-\lambda G)=0$ 化为 $(1-h^2)(1-\lambda)^2=h^2|u-1|^2\lambda$。令 $t=h|u-1|/\sqrt{1-h^2}$，则两次提升范数之比 $\|LCz\|/\|Lz\|$ 的最大值为 $(\sqrt{4+t^2}+t)/2$，最小值为其倒数。即使同块内一对制备好的本征形式具有不同相位，要得到非零增益，仍须证实它们的混合 Rallis 值非零。
 
-在紧凑证明中，两个空间满足符号型的间隙条件，主等级形式空间有限维，两组 Rallis 级数收敛。此时同一 Hecke 代数元素表示两组配对，各带自己的标量。这个代数允许来自所选等级之外的群代数作用。对行空间和好形式满足相应条件时，行列式比较消去公共因子。若要断定该元素在整块上按标量作用，须另行证明。同块内的混合项取决于该元素在所选两支形式之间的矩阵系数。高度论证用到体积，单侧 Landau 论证还需素数余项上界及能显露目标极点的扭曲。[公共 Rallis 元素](lean:D5/S3/Zeros/GRH/New/Trace/GoodFormTransfer.Data.exists_common_hecke_rallis) · [行空间体积](lean:D5/S3/Zeros/GRH/New/Rows/RowVolume.Data.volume_iota_eq_prod_liftVolume) · [极点与符号条件](appendix-b.md#sec-ou-appb-twist-noncancellation)
+**从行空间能读出同一 Hecke 块内多大的增益？** 在块内换一对正交归一的形式，混合项可能随之改变。要知道最多能放大多少，只须比较提升拉伸最强与最弱的两个方向。以下从行体积公式所用的配对手工推导这个量（`ARGUED`）。
+
+取一个 $m$ 重扭曲 $\theta$，在上文的辅助提升中取 $\vartheta=\theta^j$。令 $V_0=Y_0,\ V_1=W_j$。在 $Y_0$ 上，$L_0$ 是三角阵第 $j-1$ 行包含起始等距映射的第一次提升，在 $W_j$ 上取 $L_1=L$。行侧配对是 $N_0\langle L_0x,L_0y\rangle$，其中 $N_0=D.\mathrm{triangleOrder}(\mathrm{false},\theta,0)>0$，辅助侧取 $\langle L_1x,L_1y\rangle$。符号型满足间隙条件，两个主等级形式空间有限维。两条收敛求和公式给出同一个 Hecke 元素 $p$，在两侧分别以 $a_i\langle x,p_i y\rangle$ 表示配对，$p_i$ 是 $p$ 在该侧的作用。这里 $a_0$ 是三角阵该行的求和常数，$a_1=A_j\,O.\mathrm{gramFactor}$。[首步提升的配对](lean:D5/S3/Zeros/GRH/New/Exchange/TriangleArrows.Data.hasSum_inner_triLift) · [公共 Rallis 元素](lean:D5/S3/Zeros/GRH/New/Trace/GoodFormTransfer.Data.exists_common_hecke_rallis) · [行体积公式中的扭曲配对](lean:D5/S3/Zeros/GRH/New/Rows/RowVolume.Data.volume_iota_eq_prod_liftVolume)
+
+固定源端完整的球面本征系 $\xi$，取 $X_i=\mathrm{goodForms}(V_i)\cap\mathrm{eigenPart}(V_i,\xi)$。在两侧出现的全部本征系的有限并集上，可选同一个 Hecke 元素 $e$，在 $\xi$ 上为恒等，在其余各块上为零。对两处均避开所选等级的源端分裂处 $w,\bar w$，$T_{w,k}^*=T_{\bar w,k}$ 且这些算子对易。因此能分开两个本征系的正规算子使相应本征空间正交。这些空间张成主等级形式空间，截取好形式的中心幂等元又保持每个本征空间，故 $e$ 在两侧好形式上的作用 $P_i$ 都是到 $X_i$ 的正交投影。[同时分解](lean:D5/S3/Zeros/GRH/New/Selmer/FitTwists.Data.iSup_eigenPart) · [选取一个本征系](lean:D5/S3/Zeros/GRH/New/Selmer/FitTwists.Data.exists_hecke_proj_eigenPart) · [源端伴随](lean:D5/S3/Zeros/GRH/Lib/Weil/Unramified/SphericalHecke.heckeSplit_adjoint) · [源端对易性](lean:D5/S3/Zeros/GRH/Lib/Weil/Unramified/SphericalHecke.heckeSplit_comm)
+
+等级之外的 Hecke 代数作用保持好形式。记 $S_i=P_i p_i|_{X_i}$。于是 $b=epe$ 在好形式上的作用是 $S_i\oplus0$，即使 $p_i$ 把某些向量送出了 $X_i$，这个压缩也成立。两侧都满足标签刚性，对 $e$ 用好形式的迹等式，得到共同块维数 $s$。再对 $b^n$ 用同一等式，得到 $\operatorname{tr}(S_0^n)=\operatorname{tr}(S_1^n)$，$1\le n\le s$。牛顿恒等式据此给出相同的特征多项式。[好形式上的作用](lean:D5/S3/Zeros/GRH/New/Selmer/FitTwists.Data.heckeOnGood) · [好形式上的迹等式](lean:D5/S3/Zeros/GRH/New/Trace/GoodFormTransfer.Data.trace_heckeOnGood_eq)
+
+设 $s>0$，用 $G_i$ 表示上述配对限制到 $X_i$ 的 Gram 算子。两侧提升各自单射，故 $G_i=a_iS_i$ 正定且 $a_i\ne0$。各除以自身的正迹，便有 $G_i/\operatorname{tr}G_i=S_i/\operatorname{tr}S_i$。若 $\lambda_k$ 是 $G_i$ 的本征值，$\bar\lambda$ 是其均值，则
+
+$$
+\begin{aligned}
+\operatorname{Spec}\!\left(\frac{G_0}{\operatorname{tr}G_0}\right)
+ &=\operatorname{Spec}\!\left(\frac{G_1}{\operatorname{tr}G_1}\right),\\
+v_i=\frac{s\,\operatorname{tr}(G_i^2)}{(\operatorname{tr}G_i)^2}-1
+ &=\frac{\sum_{k=1}^{s}(\lambda_k-\bar\lambda)^2}{s\bar\lambda^2}.
+\end{aligned}
+$$
+
+谱按重数计。因此 $v_0=v_1$，其值为零恰在整块 Gram 为标量时。
+
+辅助侧的对称性还能判定哪些混合项必为零。所选处 $M$ 上的等级群为 $H=\prod_{w\in M}\mathrm{GL}_r(k_w)$，其中 $k_w$ 是剩余域。源端的作用 $U=\mathrm{principalRep}$ 保持 $X_1$ 和 Petersson 内积。提升端的作用 $V=\mathrm{formAction}$ 保持恒等嵌入的类和内积。由 $L_1U_h=V_hL_1$ 得 $U_h^*G_1U_h=G_1$。[提升的等变性](lean:D5/S3/Zeros/GRH/New/Exchange/CharacterLiftNorm.Data.auxLift_principalRep) · [源端度量](lean:D5/S3/Zeros/GRH/Lib/Adelic/CuspForms/Petersson.Space.inner_formRep) · [提升端度量](lean:D5/S3/Zeros/GRH/New/Selmer/FitTwists.AuxPair.innerAt_formAction) · [本征空间的稳定性](lean:D5/S3/Zeros/GRH/New/Selmer/FitTwists.Data.principalRep_mem_eigenPart)
+
+按 $H$ 的不可约型分解 $X_1=\bigoplus_\sigma V_\sigma\otimes M_\sigma$，Schur 引理给出 $G_1=\bigoplus_\sigma I_{V_\sigma}\otimes B_\sigma$，其中 $B_\sigma>0$。不同型之间的混合项为零，同一型内，只有 $B_\sigma$ 非标量才可能在源端正交的两支之间出现非零混合项。该型重数为一时，这些混合项全为零。整块只有一个型时，$v_1=0$ 正好检验 $B_\sigma$ 是否为标量。若有多个型，其中两个型上的标量不同就能使 $v_1>0$。标签刚性限定每个所选处至多出现一个本原标签，重数仍须另求。[辅助侧标签刚性](lean:D5/S3/Zeros/GRH/New/Trace/LabelRigidity.Data.hasRigidLabels_spaceW)
+
+若 $s\ge2$，设 $0<\alpha\le\beta$ 是整块 Gram 的两端本征值。两侧的条件数 $\beta/\alpha$ 相同。把 Gram 压到任一源端正交归一对，得矩阵 $M$，其本征值满足 $\alpha\le\mu\le\nu\le\beta$。由 $M_{11}M_{22}\le(\mu+\nu)^2/4$ 以及 $h^2=1-\mu\nu/(M_{11}M_{22})$，得 $h\le(\nu-\mu)/(\nu+\mu)\le(\beta-\alpha)/(\beta+\alpha)$。取两端正交单位本征向量的归一化和与差便达等号。固定相位弦长 $\delta=|c_1-c_2|$，上文的参数在所有这些制备上的最大值遂为 $t_{\max}=\delta(\beta-\alpha)/(2\sqrt{\alpha\beta})$。若制备只许取某个至少二维的等型分量，公式用该分量自身的谱端点。
+
+一个有限矩阵算例可同时看清压缩与制备。在两份三维空间中取 $e=\operatorname{diag}(1,1,0)$，令 $p$ 的对角为 $(4,1,2)$，另有 $p_{13}=p_{31}=1$，其余项为零。$p$ 将第一坐标向量映到块外，$epe$ 在块内的矩阵为 $\operatorname{diag}(4,1)$。两侧分别乘 $2,3$，归一化谱均为 $\{1/5,4/5\}$，$v_i=9/25$。坐标轴这一对给出 $h=0$，改取它们的归一化和与差则有 $h=3/5$。给算例指定一对相反的单位相位，便有 $\delta=2$、$t_{\max}=3/2$，最大范数比为 $2$。
+
+算术上要检验整块的谱，须确定实际出现的 $\xi$，并算出行侧相应的幂迹。若将制备限制在某型，还须确定该型是否出现及其重数。对经典 RH 下指定的一对零点，给出零点到形式的等距制备后，可直接用这两支形式的 Gram 项求得实际增益。高度论证用到行体积，单侧 Landau 论证仍需素数余项上界及能显露目标极点的扭曲。[极点与符号条件](appendix-b.md#sec-ou-appb-twist-noncancellation)
 
 把读数移到极小圆弧体上，还须给出从提升态到弧状态的映射与实际使用的观测。若 $\pi$ 只记录端点或 Hopf 方向，经过输运 $U$ 的读数 $f(Ux)$ 恰在它沿 $\pi$ 的每条纤维恒定时才能由 $\pi(x)$ 决定。正交一次与两次可有相同端点，沿固定方向读取输运标架仍可把两路分开。若在提升端指定正交记忆投影 $P$，其归一化读数是 $z^*Kz/(z^*Gz)$，其中 $K_{ik}=\langle Le_i,PLe_k\rangle$。在 $C^*GC=G$ 时，对所有非零输入保持这一读数，当且仅当 $C^*KC=K$。[同一探针在两条正交路径上的读数](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
 

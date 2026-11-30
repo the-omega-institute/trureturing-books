@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8",
-  "pinned_at": "2026-11-30T01:16:08Z",
+  "commit": "de12310548effea808b5e987554faf4e90747a1c",
+  "pinned_at": "2026-11-30T02:39:35Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14334,14 +14334,9 @@
       "module": "D5/S3/Observer/Hilbert/NymanGramLower",
       "name": "D5.S3.Observer.Hilbert.NymanGramLower.synthesis_weighted_gram_lower",
       "kind": "theorem",
-      "statement_id": "sha256:faf11db2288be0568f9805ed9313220e74ecf8605e52d1a477a7a426cc167a47",
+      "statement_id": "sha256:de7e312fc0f9223381dd757602666f8a25507e597484f7affd4cae80dbbeeb10",
       "line": 464,
-      "signature": "theorem synthesis_weighted_gram_lower (N : ℕ) (c : EuclideanSpace ℂ (Fin N)) : (∑ i : Fin N, ‖c i / ((i.val + 1 : ℕ) : ℂ)‖ ^ 2) ≤ (3 + Real.sqrt 2) ^ 2 * (harmonic N : ℝ) ^ 2 * ‖synthesis N c‖ ^ 2",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem synthesis_weighted_gram_lower (N : ℕ) (c : EuclideanSpace ℂ (Fin N)) : (∑ i : Fin N, ‖c i / ((i.val + 1 : ℕ) : ℂ)‖ ^ 2) ≤ (3 + Real.sqrt 2) ^ 2 * (harmonic N : ℝ) ^ 2 * ‖synthesis N c‖ ^ 2"
     },
     "D5/S3/Observer/Hilbert/NymanGramTailPhase.actual_gram_tail_bound": {
       "module": "D5/S3/Observer/Hilbert/NymanGramTailPhase",
@@ -14366,6 +14361,14 @@
       "statement_id": "sha256:48e058023dd6cc53407bb097a5ce8a7a5dd6f1e5007d2a18de9117d56681f2cb",
       "line": 155,
       "signature": "theorem nyman_halfline_radius_chain (rho : ℂ) (hz : Zeta23.IsNontrivialZero rho) (hb : 1 / 2 < rho.re) : 1 / (‖rho‖ ^ 2 * (1 / (2 * rho.re - 1) + 1 / ‖rho - 1‖ ^ 2)) = (2 * rho.re - 1) * ‖rho - 1‖ ^ 2 / ‖rho‖ ^ 4 ∧ (2 * rho.re - 1) * ‖rho - 1‖ ^ 2 / ‖rho‖ ^ 4 = ‖(1 : ℂ) - 1 / rho‖ ^ 2 * (1 - ‖(1 : ℂ) - 1 / rho‖ ^ 2) ∧ 0 < ‖(1 : ℂ) - 1 / rho‖ ^ 2 * (1 - ‖(1 : ℂ) - 1 / rho‖ ^ 2)"
+    },
+    "D5/S3/Observer/Hilbert/NymanPowerHalfline.power_synthesis_lower": {
+      "module": "D5/S3/Observer/Hilbert/NymanPowerHalfline",
+      "name": "D5.S3.Observer.Hilbert.NymanPowerHalfline.power_synthesis_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:40d40488f964988a357e9baaff50e0cc4beb1238e8b0d94e5e3d84ff4107d1de",
+      "line": 377,
+      "signature": "theorem power_synthesis_lower {N p : ℕ} (hp : 2 ≤ p) (c : EuclideanSpace ℂ (Fin N)) (support : ∀ i, c i ≠ 0 → ∃ a : ℕ, i.val + 1 = p ^ a) : (1 / 182 : ℝ) * (∑ i : Fin N, ‖c i‖ ^ 2 / ((i.val + 1 : ℕ) : ℝ)) ≤ ‖synthesis N c‖ ^ 2"
     },
     "D5/S3/Observer/Hilbert/NymanPrimePowerGram.prime_power_weighted_gram_lower": {
       "module": "D5/S3/Observer/Hilbert/NymanPrimePowerGram",
@@ -31782,6 +31785,19 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/Lib/Adelic/CuspForms/Petersson.Space.inner_formRep": {
+      "module": "D5/S3/Zeros/GRH/Lib/Adelic/CuspForms/Petersson",
+      "name": "Space.inner_formRep",
+      "kind": "theorem",
+      "statement_id": "sha256:d93fd4d5347a443cd4d8393f230d1bd3cc68e49668232c5ae9df0e957abdbc40",
+      "line": 167,
+      "signature": "lemma inner_formRep k y y' : ⟪V.formRep e k y, V.formRep e k y'⟫_ℂ = ⟪y, y'⟫_ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau": {
       "module": "D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau",
       "name": "IsPolar.landau",
@@ -31906,6 +31922,32 @@
       "statement_id": "sha256:a28fae1a7465ad158eb56a05dda4ce71cd8272f68bd60cac51bbbc922e631674",
       "line": 176,
       "signature": "noncomputable def heckePolyEval",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/Lib/Weil/Unramified/SphericalHecke.heckeSplit_adjoint": {
+      "module": "D5/S3/Zeros/GRH/Lib/Weil/Unramified/SphericalHecke",
+      "name": "heckeSplit_adjoint",
+      "kind": "theorem",
+      "statement_id": "sha256:a28fae1a7465ad158eb56a05dda4ce71cd8272f68bd60cac51bbbc922e631674",
+      "line": 94,
+      "signature": "lemma heckeSplit_adjoint (hv' : v' ∈ sphericalAt π' w) (hB : ∀ g x y, B (π g x) (π' g y) = B x y) : B (heckeSplit π hw j v) v' = B v (heckeSplit (A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/Lib/Weil/Unramified/SphericalHecke.heckeSplit_comm": {
+      "module": "D5/S3/Zeros/GRH/Lib/Weil/Unramified/SphericalHecke",
+      "name": "heckeSplit_comm",
+      "kind": "theorem",
+      "statement_id": "sha256:a28fae1a7465ad158eb56a05dda4ce71cd8272f68bd60cac51bbbc922e631674",
+      "line": 107,
+      "signature": "lemma heckeSplit_comm (hv' : v ∈ sphericalAt π u) : heckeSplit π hw i (heckeSplit π hu j v) = heckeSplit π hu j (heckeSplit π hw i v)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -32081,6 +32123,19 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/New/Exchange/CharacterLiftNorm.Data.auxLift_principalRep": {
+      "module": "D5/S3/Zeros/GRH/New/Exchange/CharacterLiftNorm",
+      "name": "Data.auxLift_principalRep",
+      "kind": "theorem",
+      "statement_id": "sha256:a0ae64dadb9b69c95c0b0948db02fd0d12579293431a615835caaf6c63ae62ae",
+      "line": 166,
+      "signature": "lemma Data.auxLift_principalRep s y : D.auxLift ϑ j (D.principalRep _ s y) = (D.auxPair ϑ j).formAction s (D.auxLift ϑ j y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/New/Exchange/CharacterLiftNorm.Data.lifts_auxLift": {
       "module": "D5/S3/Zeros/GRH/New/Exchange/CharacterLiftNorm",
       "name": "Data.lifts_auxLift",
@@ -32088,6 +32143,19 @@
       "statement_id": "sha256:a0ae64dadb9b69c95c0b0948db02fd0d12579293431a615835caaf6c63ae62ae",
       "line": 151,
       "signature": "lemma Data.lifts_auxLift {p y} (hy : y ∈ D.eigenPart _ p) : (D.auxPair ϑ j).Lifts (D.auxLift ϑ j y) (p ⟨·, ·⟩)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Exchange/TriangleArrows.Data.hasSum_inner_triLift": {
+      "module": "D5/S3/Zeros/GRH/New/Exchange/TriangleArrows",
+      "name": "Data.hasSum_inner_triLift",
+      "kind": "theorem",
+      "statement_id": "sha256:a1776f54b101263f1bc13fa4b7cdf8de8dcb0a35f7e12c878738a7f605370c38",
+      "line": 91,
+      "signature": "lemma hasSum_inner_triLift (h : i < D.m) : ∃ C, ∀ ϑ (y : D.triBase z), let a y",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -32237,6 +32305,19 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/New/Selmer/FitTwists.AuxPair.innerAt_formAction": {
+      "module": "D5/S3/Zeros/GRH/New/Selmer/FitTwists",
+      "name": "AuxPair.innerAt_formAction",
+      "kind": "theorem",
+      "statement_id": "sha256:a04e0911a23ee54daf58ade3d6afa002d62f9b79f07a0b9e06e4acb55e0b823a",
+      "line": 80,
+      "signature": "lemma AuxPair.innerAt_formAction σ g x y : innerAt σ (O.formAction g x) (O.formAction g y) = innerAt σ x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/New/Selmer/FitTwists.Data.auxLift": {
       "module": "D5/S3/Zeros/GRH/New/Selmer/FitTwists",
       "name": "Data.auxLift",
@@ -32250,6 +32331,45 @@
         "propext"
       ]
     },
+    "D5/S3/Zeros/GRH/New/Selmer/FitTwists.Data.exists_hecke_proj_eigenPart": {
+      "module": "D5/S3/Zeros/GRH/New/Selmer/FitTwists",
+      "name": "Data.exists_hecke_proj_eigenPart",
+      "kind": "theorem",
+      "statement_id": "sha256:a04e0911a23ee54daf58ade3d6afa002d62f9b79f07a0b9e06e4acb55e0b823a",
+      "line": 176,
+      "signature": "lemma Data.exists_hecke_proj_eigenPart q (F : Finset _) : ∃ b : D.heckeAlgebra, ∀ d ∈ insert q F, ∀ {s} {V : Space _ _ s}, ∀ y ∈ D.eigenPart V d, b.1 V y = if d = q then y else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Selmer/FitTwists.Data.heckeOnGood": {
+      "module": "D5/S3/Zeros/GRH/New/Selmer/FitTwists",
+      "name": "Data.heckeOnGood",
+      "kind": "def",
+      "statement_id": "sha256:a04e0911a23ee54daf58ade3d6afa002d62f9b79f07a0b9e06e4acb55e0b823a",
+      "line": 191,
+      "signature": "noncomputable def Data.heckeOnGood : D.heckeAlgebra →* End ℂ (D.goodForms V)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Selmer/FitTwists.Data.iSup_eigenPart": {
+      "module": "D5/S3/Zeros/GRH/New/Selmer/FitTwists",
+      "name": "Data.iSup_eigenPart",
+      "kind": "theorem",
+      "statement_id": "sha256:a04e0911a23ee54daf58ade3d6afa002d62f9b79f07a0b9e06e4acb55e0b823a",
+      "line": 206,
+      "signature": "lemma Data.iSup_eigenPart : ⨆ p, D.eigenPart V p = ⊤",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Zeros/GRH/New/Selmer/FitTwists.Data.isSphericalWith_of_mem_eigenPart": {
       "module": "D5/S3/Zeros/GRH/New/Selmer/FitTwists",
       "name": "Data.isSphericalWith_of_mem_eigenPart",
@@ -32257,6 +32377,19 @@
       "statement_id": "sha256:a04e0911a23ee54daf58ade3d6afa002d62f9b79f07a0b9e06e4acb55e0b823a",
       "line": 159,
       "signature": "lemma Data.isSphericalWith_of_mem_eigenPart (hy : y ∈ D.eigenPart V p) (h : D.IsSplitOffLevel w) : IsSphericalWith (V.formRep _) h.1 (heckePolyEval D.RowIndex w (p ⟨w, ·⟩)) y.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Selmer/FitTwists.Data.principalRep_mem_eigenPart": {
+      "module": "D5/S3/Zeros/GRH/New/Selmer/FitTwists",
+      "name": "Data.principalRep_mem_eigenPart",
+      "kind": "theorem",
+      "statement_id": "sha256:a04e0911a23ee54daf58ade3d6afa002d62f9b79f07a0b9e06e4acb55e0b823a",
+      "line": 195,
+      "signature": "lemma Data.principalRep_mem_eigenPart (hy : y ∈ D.eigenPart V p) x : (D.principalRep V).asAlgebraHom x y ∈ D.eigenPart V p",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -32283,6 +32416,32 @@
       "statement_id": "sha256:5e987f01dd19f36726c9f4de0401966c0987477731f931800cc902d271ad88ad",
       "line": 41,
       "signature": "lemma exists_common_hecke_rallis ϑ j {a a'} {B B' : _ → _ → ℂ} (h : ∀ z y, HasSum (a * D.rallisTerm ϑ j V z y ·) (B z y)) (h' : ∀ z y, HasSum (a' * D.rallisTerm ϑ j _ z y ·) (B' z y)) : ∃ p : D.heckeAlgebra, (∀ z y, B z y = a * inner ℂ z (p.1 V y)) ∧ ∀ z y, B' z y = a' * inner ℂ z (p.1 V' y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Trace/GoodFormTransfer.Data.trace_heckeOnGood_eq": {
+      "module": "D5/S3/Zeros/GRH/New/Trace/GoodFormTransfer",
+      "name": "Data.trace_heckeOnGood_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:5e987f01dd19f36726c9f4de0401966c0987477731f931800cc902d271ad88ad",
+      "line": 70,
+      "signature": "lemma trace_heckeOnGood_eq p : trace ℂ _ (D.heckeOnGood V p) = trace ℂ _ (D.heckeOnGood V' p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH/New/Trace/LabelRigidity.Data.hasRigidLabels_spaceW": {
+      "module": "D5/S3/Zeros/GRH/New/Trace/LabelRigidity",
+      "name": "Data.hasRigidLabels_spaceW",
+      "kind": "theorem",
+      "statement_id": "sha256:6a9bd23e096e74186c3a401ed783656d279ae9cf0e8376df612b66f1778cb8a5",
+      "line": 48,
+      "signature": "lemma Data.hasRigidLabels_spaceW {P} (D : Data P) (j : D.LiftIndex) : D.HasRigidLabels (D.spaceW j)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
