@@ -763,6 +763,16 @@ A spectrally prepared phase reference gives an explicit quantum comparison of on
 
 Now compare a direct leg of clock cost $2t$ with two right legs each of cost $t$, with the same terminal lift. Under the shared-ordinate rule their complete reduced density matrices agree. If a fresh independent ordinate is drawn on each leg, the two-leg coherence is instead $F(t)^2/2$, while the direct-leg coherence remains $F(2t)/2$. Equality at **every** positive $t$ is impossible for the full signed arithmetic spectrum. Indeed $|F(2t)|=|F(t)|^2$ for all $t>0$ would imply $|F(2^kt)|=|F(t)|^{2^k}$. Choose a small fixed $s>0$ with $|F(s)|>0$ and put $t=s/2^k$. The paired-ordinate cusp gives $1-|F(t)|\sim(A/2)t\log(1/t)$, forcing the right side to tend to zero, a contradiction. The shared and redrawn rules thus make distinct route predictions even though both use the same one-draw spectral probabilities. The arithmetic reference supplies an environmental memory assumption in this model.
 
+At fixed total log time $S>0$, a direct acute leg can be refined by exact right replacements into $m$ legs each of cost $S/m$. More generally any positive split $s+u$ is possible: choose two perpendicular directions at a common middle vertex, with leg overlaps $e^{-s/K}$ and $e^{-u/K}$. Their outer overlap is $e^{-(s+u)/K}$. A rotation carries the constructed outer pair onto the prescribed endpoint lifts. Iteration realizes the equal split for any finite $m$.
+
+Keep the balanced two-level readout and let the environment retain one ordinate for each of $k$ equal-time blocks, redrawing independently between blocks. Equal blocks can consist of several consecutive legs. The remaining coherence has magnitude $|F(S/k)|^k/2$. Under the conditional full Poisson spectrum,
+
+$$
+\lim_{k\to\infty}\frac{\log\bigl(|F(S/k)|^k\bigr)}{\log k}=-\frac{AS}{2}.
+$$
+
+Indeed $\log|F(x)|\sim-(A/2)x\log(1/x)$ as $x\downarrow0$. Thus the excess optimal lift discrimination over chance is $k^{-AS/2+o(1)}/2$ when the number of independent blocks grows. Retaining one ordinate for the whole route instead preserves the exact response $F(S)$ through every refinement. For a fixed finite spectral approximation of mean $\mu$ and finite variance, independent redrawing gives $F(S/k)^k\to e^{i\mu S}$ by the expansion at zero. Refinement and spectral approximation can consequently give different limiting visibility depending on the order in which the two limits are taken.
+
 ## Detector dimension for the arithmetic spectrum {#ou-zero-spectrum-clock-memory}
 
 `ARGUED` How much spectral detail can a finite-dimensional norm-preserving clock retain? On positive-lift loops the matrix law reduces to a continuous unitary group for such a detector, since the generator is skew-adjoint. A normalized state $\psi$ therefore has response $\langle\psi,e^{tA}\psi\rangle=\sum_{j=1}^m v_j e^{it\omega_j}$ with $v_j\geq0$ and $\sum_jv_j=1$, where $m$ is at most the detector dimension. Conversely each such finite spectral measure is realized by a diagonal unitary clock.
