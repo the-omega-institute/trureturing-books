@@ -318,6 +318,22 @@ Bandwidth two supplies both highest spins and bandwidth three supplies spin six,
 
 Run `python3 books/omega-unification/replay/native-summed-moment-rank.py` from the repository root to recover the two finite-bandwidth ranks.
 
+### One Open Set Works at Every Integer Bandwidth {#ou-s3-native-all-bandwidth-open-set}
+
+`ARGUED` Write $S_L(d,e)$ for the real span of the polarized sum $Q(f,g)$ with $f,g\in V_L$. For a fixed pair, $S_{L-1}(d,e)\subseteq S_L(d,e)$. The following finite conditions imply $S_L(d,e)=V_{2L}$ simultaneously for every integer $L\ge2$.
+
+- The skew parts of $d,e,de^{-1},de,ed$ give five nonzero, pairwise nonparallel axis vectors.
+- With $u,v$ the axis vectors of $d,e$, set $w=v\times dv$ and $z=u\times eu$. The sets of lines $\{\mathbb Ru,\mathbb Rw\}$ and $\{\mathbb Rv,\mathbb Rz\}$ are disjoint, and all four vectors are nonzero.
+- The polarized sums at bandwidths two and three span $V_4$ and $V_6$, respectively.
+
+The first condition excludes the identity and half-turns for $d,e$. Squaring preserves their projective eigenlines. The graph argument for the top spin gives the same shared quadratic. At its two roots, $D$ can neither fix nor exchange the eigenlines, so the two evaluations are still independent. This uses the separated axes and the exclusion of half-turns.
+
+For the next spin, put $J=L-1$. Every weight sum $s\in[-2J+1,2J-1]$ is a sum of distinct integers $k,l$ in $[-J,J]$. Choose neighbors when $s$ is odd and a pair two apart when $s$ is even. Thus the phase difference $e^{il\theta_d}-e^{ik\theta_d}$ is nonzero whenever $e^{i\theta_d}\ne1$ and $e^{2i\theta_d}\ne1$. The same holds for $e$. The second condition makes the two quartics in the preceding argument coprime, so their multiples fill the next spin. Now induct from bandwidth three. Nestedness supplies $V_{2L-2}$ from $S_{L-1}$, and the two arguments supply the remaining spins.
+
+The axis conditions are nonvanishing conditions for finitely many polynomials. The two low-bandwidth conditions can also be expressed by nonvanishing sums of squared maximal minors. Both native loop pairs satisfy the three conditions, so these conditions define one nonempty real Zariski-open subset of $SO(3)^2$. Its complement is the zero set of a nonzero real analytic function and has Haar measure zero and empty interior. For the loop rotations $g,h$ in these comparisons, the substitution $d=g^{-1}h$, $e=g^{-1}dg$ pulls back the same finite conditions. This map is polynomial on rotation matrices and the native loop pairs still witness nonvanishing, so the pullback also gives an open set of full Haar measure in the loop parameters.
+
+This open set contains finite-order relative rotations arbitrarily close to the two native pairs. If $d$ has order $q$, the single difference at $L=q$ kills right weight $q$, so products of differences miss right weight $2q$. The summed energies still recover all Haar moments when the finite conditions hold. The result establishes identifiability for each bandwidth. The inverse amplification of readout errors also depends on the smallest singular value of the finite-dimensional map.
+
 ## Nine equal-weight frames reproduce the bandwidth-one comparison energies {#ou-s3-native-combined-spin-one-obstruction}
 
 `ARGUED` Let $m$ be Haar probability on $SO(3)$ and let $u,v$ be unit axes of the relative rotations $d,e$. Take a unit vector $\nu$ perpendicular to both axes and any unit vector $a$. Write $H(X)=a^{\mathsf T}X\nu$. For a real bandwidth-one readout $F(X)=a_0+\operatorname{tr}(M^{\mathsf T}X)$, sum the squared differences at the same reference frame $X$.
