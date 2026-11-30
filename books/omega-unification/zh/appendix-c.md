@@ -111,13 +111,13 @@ $$
 
 将这个标定用于第 12 章的共享钟还需要独立确认谱实现、权重制备、探测律与相同物理尺度。
 
-**共振附近的两次交换测量（手工推导 `ARGUED`，数值区间 `CERT`）。** 固定高度时，同样可以由邻近的素数幂控制两次交换测量（SWAP）的读数。沿用第三章 §3.2 的余弦三次方窗。对 $|\gamma_i|\le8192$ 的正负零点纵坐标逐个计入解析重数，记其谱权为 $w_i$。两次设置使用同一个密度矩阵 $\rho$，其对角元为 $p_i=q_iw_i/\sum_j q_jw_j$，其中 $1/2\le q_i\le3/2$。每次试验制备两个相互独立的副本，对其中一个施加 $U(t)=\operatorname{diag}(e^{it\gamma_i})$。SWAP 的对称结果概率为 $S(t)=(1+\operatorname{Tr}(\rho U(t)\rho U(t)^*))/2$。[第三章的窗权定义](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+**共振附近的两次交换测量（手工推导 `ARGUED`，数值区间 `CERT`）。** 固定高度时，同样可以由邻近的素数幂控制两次交换测量（SWAP）的读数。由 [@thm-ou-ch03-imported-rh]，沿用第三章 §3.2 的余弦三次方窗。对 $|\gamma_i|\le8192$ 的正负零点纵坐标逐个计入解析重数，记其谱权为 $w_i$。两次设置使用同一个密度矩阵 $\rho$，其对角元为 $p_i=q_iw_i/\sum_j q_jw_j$，其中 $1/2\le q_i\le3/2$。每次试验制备两个相互独立的副本，对其中一个施加 $U(t)=\operatorname{diag}(e^{it\gamma_i})$。SWAP 的对称结果概率为 $S(t)=(1+\operatorname{Tr}(\rho U(t)\rho U(t)^*))/2$。[第三章的窗权定义](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
 
 令 $c_0=(\log14)/2$。待辨认的分支为 $\sigma=\pm1$，两处标定后的对数伸缩为 $t_\pm=(\sigma\pm1)c_0+\delta_\pm$，且 $|\delta_\pm|\le1/1024$。靠近零的设置保留较大的相位重叠。远端在 $\pm\log14$ 附近，取正频率时窗内没有素数幂，而频率加倍后只有 $193,197,199$ 可能落入窗内，且两侧的素数只能落在窗边。由 $\cos^2u=(1+\cos2u)/2$，这个二次谐波给出远端余弦的二阶矩上界。近、远两处共用同一个谱权归一化因子。以下两个阈值都允许每次概率读数有至多 $0.033$ 的绝对误差。若只用二阶矩的上界 $1$，这套估计给出的充分纯度阈值为 $0.827766$。用上二次谐波，阈值降至 $0.751747$。
 
 例如，若 $\operatorname{Tr}(\rho^2)\ge4/5$，则 $\sigma[S(t_-)-S(t_+)]\ge0.114253$。即使每处概率读数偏差各达 $0.033$，有符号的差仍至少为 $0.048253$，从而能由差的符号辨认分支。单个未加偏置的读数关于 $t$ 为偶函数。若 $\rho$ 为对角矩阵，则所有设置的读数都相同。[显式公式估计与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7265705446)
 
-**整数时钟上的共用删点算例（手工推导，`ARGUED`）。** 取整数 $N\ge3$，设 $t=(N(\log N)^{3/5})^{-1}$、$s=\log N/(\pi MN)$，其中 $M=2+\gamma_{\mathrm{EM}}-\log(4\pi)$。正零点纵坐标 $\gamma$ 的 Li 概率为 $2m_\gamma/[M(\gamma^2+1/4)]$，$m_\gamma$ 是解析重数。两种读数共用一组删去的纵坐标，删去总概率至多 $st^{3/2}$，保留概率重新归一化。费耶尔读数 $X_N$ 取 $|N^{-1}\sum_{j=0}^{N-1}c_\gamma^{2j}|^2$ 的保留均值除以 $s$，其中 $c_\gamma=(\rho-1)/\rho$、$\rho=1/2+i\gamma$。
+**整数时钟上的共用删点算例（手工推导，`ARGUED`）。** 由 [@thm-ou-ch03-imported-rh]，取整数 $N\ge3$，设 $t=(N(\log N)^{3/5})^{-1}$、$s=\log N/(\pi MN)$，其中 $M=2+\gamma_{\mathrm{EM}}-\log(4\pi)$。正零点纵坐标 $\gamma$ 的 Li 概率为 $2m_\gamma/[M(\gamma^2+1/4)]$，$m_\gamma$ 是解析重数。两种读数共用一组删去的纵坐标，删去总概率至多 $st^{3/2}$，保留概率重新归一化。费耶尔读数 $X_N$ 取 $|N^{-1}\sum_{j=0}^{N-1}c_\gamma^{2j}|^2$ 的保留均值除以 $s$，其中 $c_\gamma=(\rho-1)/\rho$、$\rho=1/2+i\gamma$。
 
 令 $y>2$ 满足 $ye^{-y/2}=2/N$。在 $u=y\pm1/(2N)$ 对归一化的完整曼戈尔特读数 $e^{-u/2}U(e^u)$ 等权取平均。每个保留纵坐标的两项谱余弦允许加同一自由相位，积分余项照原式保留。以 $M$ 减去这个平均的相位最大值，再乘 $4\pi e^{y/2}/y^2$，得第二个读数 $Y_N$。[积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)
 

@@ -10,7 +10,7 @@ $$
 \Phi=2\arctan(n^{-2}),\qquad E=3-\operatorname{tr}H=\frac4{n^4+1}.
 $$
 
-以本章中心泊松谱给出独立读数，单次点击概率为 $u=(1-F_\eta(g\Phi))/2$。平坦时永不点击，圆球情形在每个固定 $n$ 的点击概率都为正。令 $0<\alpha<1$ 为允许的漏检概率。由全谱尖点 $1-F_\eta(t)\sim c_\eta|t|\log(1/|t|)$，所需独立读出数满足
+由 [@thm-ou-ch03-imported-rh]，以本章中心泊松谱给出独立读数，单次点击概率为 $u=(1-F_\eta(g\Phi))/2$。平坦时永不点击，圆球情形在每个固定 $n$ 的点击概率都为正。令 $0<\alpha<1$ 为允许的漏检概率。由全谱尖点 $1-F_\eta(t)\sim c_\eta|t|\log(1/|t|)$，所需独立读出数满足
 
 $$
 M_{\rm full}\sim\frac{\log(1/\alpha)}{2g c_\eta}\frac{n^2}{\log n}.
@@ -227,7 +227,7 @@ $$
 
 **临界线上的单轴高度估计。** 已知 $u=0$，把 $h\in[H,2H]$ 视为连续先验。对于相距 $Hd$ 的高度，$0<d\le1$，任意尺度和一根单位轴所能保证的最小报告差至多为 $2d/(4-d)$。顶端高度对 $H(2-d),2H$ 的最大球面弦长给出上界。在 $\lambda=2H\sqrt{4-2d}$ 下，这一对的 $j$ 坐标相同。沿 $k$ 读出时，整带上固定距离的最小差也在该对取到。可行高度的极值中点因此给出精确最坏误差 $\min\{H/2,2H\epsilon/(1+\epsilon)\}$，其中 $\epsilon$ 是每次报告的绝对误差上限。可按事先给定的 $\epsilon\le1/3$ 取 $d=4\epsilon/(1+\epsilon)$ 选择尺度。若优化固定设计的最小割线增益，沿 $k$ 取 $\lambda=4H$ 可达到最佳值 $1/(2H)$。限制到实际 ζ 零点时，给定仪器的最坏高度误差是能够共享报告的零点对相距最远的一半。 [尺度极值与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285122865)
 
-`ARGUED` 在固定 $\lambda$ 的有限零点字典中，实际零点均在临界线上。令 $s=\lambda/2$，其霍普夫坐标对为 $W(h)=((h^2-s^2)/(h^2+s^2),2sh/(h^2+s^2))$。取所有满足 $y-x\ge\Delta>0$ 的有向弦 $d=W(y)-W(x)$，组成非空集合 $D$。最佳单轴的最小报告差为
+`ARGUED` 对固定 $\lambda$ 的有限零点字典，由 [@thm-ou-ch03-imported-rh] 将实际零点写在临界线上。令 $s=\lambda/2$，临界线上的霍普夫坐标对为 $W(h)=((h^2-s^2)/(h^2+s^2),2sh/(h^2+s^2))$。取所有满足 $y-x\ge\Delta>0$ 的有向弦 $d=W(y)-W(x)$，组成非空集合 $D$。最佳单轴的最小报告差为
 
 $$
 \max_{\sigma\in\{-1,1\}^{D}}\operatorname{dist}\bigl(0,\operatorname{conv}\{\sigma_d d:d\in D\}\bigr).

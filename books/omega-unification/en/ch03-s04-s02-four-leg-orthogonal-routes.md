@@ -140,7 +140,7 @@ $$
 
 This follows by expanding $\log(h/s^2)$ using the given $\eta$. The pairwise timing errors are of order $a^8$ and the four-leg ratio stays near one half.
 
-`CERT` Take $(x,y)=(377,144)$ and $K=1$. For each adjacent pair the direct clock minus the leg sum lies between $-4.498\times10^{-22}$ and $-4.496\times10^{-22}$. Over the four legs the corresponding difference lies between $-0.000018421$ and $-0.000018420$. On this same integer preparation the shared signed-ordinate clock gives a mean sine between $-0.2037454610$ and $-0.2037454598$ for the four-leg difference, using the four-center Poisson law. The first two quantities use only the native gate arithmetic and the specified logarithmic clock.
+`CERT` Take $(x,y)=(377,144)$ and $K=1$. For each adjacent pair the direct clock minus the leg sum lies between $-4.498\times10^{-22}$ and $-4.496\times10^{-22}$. Over the four legs the corresponding difference lies between $-0.000018421$ and $-0.000018420$. On this same integer preparation the shared signed-ordinate clock gives a mean sine between $-0.2037454610$ and $-0.2037454598$ for the four-leg difference, using the critical line from [@thm-ou-ch03-imported-rh] and the four-center Poisson law. The first two quantities use only the native gate arithmetic and the specified logarithmic clock.
 
 ## Clock memory on a closed route {#ou-four-leg-loop-memory}
 
@@ -725,7 +725,7 @@ $$
 
 After integrating over $Y$, every nonzero ordinate contributes a strictly decreasing function of $x$. For the full zero spectrum, $M$ is continuous, falls from one to zero, and hence identifies the arrival difference and the unordered leg lengths at known $c,v$. If the phase is instead driven only by the cumulative logarithmic clock, the same right comparison gives $M(0)=1$. The detector must specify which elapsed time drives its phase.
 
-For a centered Poisson preparation of width $a>0$, write $Z_a=\sum_\gamma a/(a^2+\gamma^2)$, counting signed ordinates with multiplicity. By the classical RH theorem, this normalizer is the real part of the completed zeta logarithmic derivative at $1/2+a$, in the convention of the [Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). Put $b=1/x$ for $x>0$. A partial fraction decomposition of the two even kernels gives
+For a centered Poisson preparation of width $a>0$, write $Z_a=\sum_\gamma a/(a^2+\gamma^2)$, counting signed ordinates with multiplicity. Using the critical line from [@thm-ou-ch03-imported-rh], this normalizer is the real part of the completed zeta logarithmic derivative at $1/2+a$, in the convention of the [Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). Put $b=1/x$ for $x>0$. A partial fraction decomposition of the two even kernels gives
 
 $$
 M(x)=\frac{b^2-ab Z_b/Z_a}{b^2-a^2}\quad(b\ne a),\qquad
@@ -847,7 +847,7 @@ For the full Poisson spectrum of the zero ordinates, the number of occupied phas
 
 For the full zero-ordinate law, this minimum dimension is exactly $N+1$ for every fixed $\tau>0$. Indeed the quadratic form of $G$ at coefficients $a_j$ equals $\sum_z\widetilde w_z|\sum_{j=0}^N a_j z^j|^2$. A nonzero polynomial cannot vanish at all the infinitely many occupied phases. The rank test is quantitative for noisy data. If a normalized clock of dimension at most $N$ approximates each of the $N$ positive-lag samples to complex error at most $\epsilon$, its Gram matrix differs from $G$ by operator norm at most $N\epsilon$, by the absolute row-sum bound. Testing on a unit vector in the kernel of its Gram matrix gives $\epsilon\geq\lambda_{\min}(G)/N$. This separates exact finite-window reproducibility from the measurement precision required to rule out a smaller detector.
 
-The paired-ordinate cusp fixes the precision scale of the rank test. Keep $N\geq1$ fixed, put $n=N+1$, and decrease the sampling interval $\tau$ towards zero. For this full Poisson preparation,
+The paired-ordinate cusp fixes the precision scale of the rank test. Keep $N\geq1$ fixed, put $n=N+1$, and decrease the sampling interval $\tau$ towards zero. For the full Poisson preparation using the critical line from [@thm-ou-ch03-imported-rh],
 
 $$
 \lambda_{\min}(G)\ \sim\
@@ -900,7 +900,7 @@ $$
 \delta=K\log(1+\tan a\tan b\,e).
 $$
 
-Here $K>0$. Prepare a signed ordinate $\Gamma$ from the full Poisson distribution of zero ordinates and write $F(s)=\mathbb E e^{is\Gamma}$. If one trial compares the two route phases using the **same** $\Gamma$, its mean cosine loss is $1-\Re F(\delta)$. The comparison cancels exactly at a right junction, even before averaging. For fixed $a,b$ and $e\to0$, the short-delay cusp from the paired zeros gives
+Here $K>0$. Prepare a signed ordinate $\Gamma$ from the full Poisson distribution on the zero ordinates of [@thm-ou-ch03-imported-rh] and write $F(s)=\mathbb E e^{is\Gamma}$. If one trial compares the two route phases using the **same** $\Gamma$, its mean cosine loss is $1-\Re F(\delta)$. The comparison cancels exactly at a right junction, even before averaging. For fixed $a,b$ and $e\to0$, the short-delay cusp from the paired zeros gives
 
 $$
 1-\Re F(\delta)\sim \tfrac A2 K\tan a\tan b\,|e|\log(1/|e|).

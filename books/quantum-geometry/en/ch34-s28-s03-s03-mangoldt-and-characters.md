@@ -132,7 +132,7 @@ Fix any $y$ beyond the common threshold and let $N\to\infty$ at that point. A te
 :::
 
 ::: {.theorem #thm-ch31-mangoldt-bounded-gap-peak title="Bounded gaps between returns of the normalized remainder near the critical mass" lean="D5/S3/Weil/Mertens/IntegratedExplicit/MangoldtWindowPhase.bounded_gap_actual_G_peak"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], set $G(y)=e^{-y/2}U(e^y)$. For every $\delta>0$ there is a natural number $L$ such that for every natural number $n$ some natural number $k\le L$ satisfies
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. Set $G(y)=e^{-y/2}U(e^y)$. For every $\delta>0$ there is a natural number $L$ such that for every natural number $n$ some natural number $k\le L$ satisfies
 
 $$
 |G(n+k)-M|<\delta.

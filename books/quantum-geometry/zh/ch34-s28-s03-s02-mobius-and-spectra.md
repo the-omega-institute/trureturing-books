@@ -82,7 +82,7 @@ $$
 求和遍历全部实际非平凡零点，重数照计。各次根谱在同一对数坐标下使用对应的相位 $e^{i\gamma_\rho\ln(x)/n}$。记 $s_m=1/2-1/(m+1)$，$D_s(a,B)=a^{-s}-B^{-s}$。
 
 ::: {.theorem #thm-ch31-prime-window-mobius title="任意截断阶数共用一个阈值" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/RHMobiusWindow.prime_window_mobius_of_rh"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，存在常数 $a_0\ge2$ 与 $K>0$，使任意整数 $m\ge2$ 和任意一对实数截点 $B\ge a\ge a_0$ 都满足
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。存在常数 $a_0\ge2$ 与 $K>0$，使任意整数 $m\ge2$ 和任意一对实数截点 $B\ge a\ge a_0$ 都满足
 
 $$
 \begin{aligned}
@@ -105,7 +105,7 @@ $$
 在十阶展开中，第八、九次幂系数为零。十次主项为 $-(25/9)D_{2/5}(a,B)$，与五次根谱同阶。保留两项后，剩余的误差界指数为 $9/22$。结论对每个有限截断阶数给出统一估计。当截断阶数随端点变化时，余项仍由同一对常数控制，其大小还取决于右边的端点幂差。 [Möbius 反演，DLMF 27.5.6](https://dlmf.nist.gov/27.5.E6) · [Suzuki，式 (36)](https://arxiv.org/html/2411.07436v3#S2.E36) · [Zhao 的式 (14) 与引理 7](https://arxiv.org/html/2411.18903v2)
 
 ::: {.theorem #thm-ch31-prime-window-mobius-single-log title="任意截断阶数的单对数余项" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/RHMobiusSingleLog.prime_window_mobius_one_log_of_rh"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，仍以 [@thm-ch31-prime-window-mobius] 左端绝对值内的量为有符号余项 $E_m(a,B)$。存在常数 $a_0\ge2$ 与 $K>0$，使任意整数 $m\ge2$ 和任意实数截点 $B\ge a\ge a_0$ 都满足
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。仍以 [@thm-ch31-prime-window-mobius] 左端绝对值内的量为有符号余项 $E_m(a,B)$。存在常数 $a_0\ge2$ 与 $K>0$，使任意整数 $m\ge2$ 和任意实数截点 $B\ge a\ge a_0$ 都满足
 
 $$
 |E_m(a,B)|\le K m(1+\ln m)\bigl(a^{-s_m}-B^{-s_m}\bigr),
@@ -125,7 +125,7 @@ $$
 <a id="prob-ch31-prime-window-linear-remainder"></a>
 
 ::: {.theorem #thm-ch31-prime-window-linear-remainder title="截断阶数的线性余项" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/LinearOrder/RHMobiusLinear.prime_window_mobius_linear_of_rh"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，存在常数 $a_0\ge2$ 和 $K>0$，使每个整数 $m\ge2$ 与所有实数截点 $B\ge a\ge a_0$ 都满足以下界，其中 $E_m(a,B)$ 为 [@thm-ch31-prime-window-mobius] 中的有符号余项。
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。存在常数 $a_0\ge2$ 和 $K>0$，使每个整数 $m\ge2$ 与所有实数截点 $B\ge a\ge a_0$ 都满足以下界，其中 $E_m(a,B)$ 为 [@thm-ch31-prime-window-mobius] 中的有符号余项。
 
 $$
 |E_m(a,B)|\le K m D_{s_m}(a,B),\qquad
@@ -147,7 +147,7 @@ Möbius 截断误差与完整 Mangoldt 尾项的误差也满足相同的衰减�
 <a id="prob-ch31-prime-window-sublinear-remainder"></a>
 
 ::: {.theorem #thm-ch31-prime-window-sublinear-remainder title="素数尾窗的一致次线性余项" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusSublinear.prime_window_mobius_sublinear_of_rh"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，存在实数阈值 $a_0\ge2$，使得对每个 $\varepsilon>0$，都存在整数 $m_0\ge2$，从而对所有整数 $m\ge m_0$ 及所有实数截点 $B\ge a\ge a_0$（包括 $B=a$）有
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。存在实数阈值 $a_0\ge2$，使得对每个 $\varepsilon>0$，都存在整数 $m_0\ge2$，从而对所有整数 $m\ge m_0$ 及所有实数截点 $B\ge a\ge a_0$（包括 $B=a$）有
 
 $$
 |E_m(a,B)|\le\varepsilon m D_{s_m}(a,B).
@@ -167,7 +167,7 @@ $$
 <a id="prob-ch31-prime-window-quantitative-sublinear-remainder"></a>
 
 ::: {.theorem #thm-ch31-prime-window-quantitative-sublinear-remainder title="素数尾窗余项的逆双对数界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusSpacing.prime_window_mobius_spacing_of_rh"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，存在实数 $a_0\ge2$ 和 $C>0$，使每个整数 $m\ge2$ 与所有实数截点 $B\ge a\ge a_0$ 都满足
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。存在实数 $a_0\ge2$ 和 $C>0$，使每个整数 $m\ge2$ 与所有实数截点 $B\ge a\ge a_0$ 都满足
 
 $$
 |E_m(a,B)|\le \frac{C m}{1+\ln\ln(m+1)}D_{s_m}(a,B).
@@ -217,7 +217,7 @@ $$
 :::
 
 ::: {.theorem #thm-ch31-prime-window-inverse-log title="素数尾窗的逆对数界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusInverseLog.prime_window_mobius_inverse_log_of_rh"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，存在实常数 $a_0\ge2$ 与 $C>0$，使每个整数 $m\ge2$ 和所有实数 $B\ge a\ge a_0$ 都满足
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。存在实常数 $a_0\ge2$ 与 $C>0$，使每个整数 $m\ge2$ 和所有实数 $B\ge a\ge a_0$ 都满足
 $$
 |E_m(a,B)|\le \frac{Cm}{\ln(m+1)}D_{s_m}(a,B),
 \qquad s_m=\tfrac12-\tfrac1{m+1}.
@@ -232,7 +232,7 @@ $$
 :::
 
 ::: {.theorem #thm-ch31-prime-window-power title="素数尾窗截断阶的幂次节省" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusPower.prime_window_mobius_power_of_rh"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，存在常数 $a_0\ge2$ 与 $C>0$，使每个整数 $m\ge2$ 和所有实数 $B\ge a\ge a_0$ 都满足
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。存在常数 $a_0\ge2$ 与 $C>0$，使每个整数 $m\ge2$ 和所有实数 $B\ge a\ge a_0$ 都满足
 $$
 |E_m(a,B)|\le C m^{27/28}D_{s_m}(a,B),\qquad s_m=\tfrac12-\tfrac1{m+1}.
 $$
@@ -248,7 +248,7 @@ $$
 :::
 
 ::: {.theorem #thm-ch31-prime-window-three-quarters title="有符号素数窗的四分之三指数界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusThreeQuarters.prime_window_mobius_three_quarters_of_rh"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，对每个 $\varepsilon>0$，存在实数 $a_0\ge2$ 和 $C>0$，使每个整数 $m\ge2$ 和所有实数 $B\ge a\ge a_0$ 都满足
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。对每个 $\varepsilon>0$，存在实数 $a_0\ge2$ 和 $C>0$，使每个整数 $m\ge2$ 和所有实数 $B\ge a\ge a_0$ 都满足
 $$
 |E_m(a,B)|\le C m^{3/4+\varepsilon}D_{s_m}(a,B),\qquad
 s_m=\tfrac12-\tfrac1{m+1}.
@@ -268,7 +268,7 @@ $$
 
 
 ::: {.theorem #thm-ch31-prime-window-eight-ninths title="有符号素数窗的九分之八阶界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusEightNinths.prime_window_mobius_eight_ninths_of_rh"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，对任意实数 $\varepsilon>0$，存在 $a_0\ge2$ 和 $C>0$，使每个整数 $m\ge2$ 和每对实端点 $B\ge a\ge a_0$ 都满足
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。对任意实数 $\varepsilon>0$，存在 $a_0\ge2$ 和 $C>0$，使每个整数 $m\ge2$ 和每对实端点 $B\ge a\ge a_0$ 都满足
 
 $$
 |E_m(a,B)|\le C m^{8/9+\varepsilon}D_{s_m}(a,B),\qquad s_m=\tfrac12-\tfrac1{m+1}.
@@ -290,7 +290,7 @@ $$
 :::
 
 ::: {.theorem #thm-ch31-prime-window-power-prefix title="由 Möbius 前缀指数控制有符号素数窗" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/PowerPrefixWindow.prime_window_mobius_of_power_prefix"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，给定 $0\le\beta<1$、$P>0$ 与 $\varepsilon>0$，并设对每个整数 $N\ge1$ 有
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。给定 $0\le\beta<1$、$P>0$ 与 $\varepsilon>0$，并设对每个整数 $N\ge1$ 有
 $$
 \left|\sum_{1\le n\le N}\mu(n)\right|\le P N^\beta.
 $$
@@ -312,7 +312,7 @@ $$
 
 
 ::: {.theorem #thm-ch31-prime-window-late-spacing title="晚起点带符号素数窗的指数改进" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusLateSpacing.prime_window_mobius_late_spacing_of_rh"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，固定 $0\le d\le1/2$ 与 $\varepsilon>0$。存在常数 $a_0\ge2$ 和 $C>0$，使所有整数 $m\ge2$ 及满足 $\ln a\ge(m+1)^{1+d}$ 的实端点 $B\ge a\ge a_0$ 满足
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。固定 $0\le d\le1/2$ 与 $\varepsilon>0$。存在常数 $a_0\ge2$ 和 $C>0$，使所有整数 $m\ge2$ 及满足 $\ln a\ge(m+1)^{1+d}$ 的实端点 $B\ge a\ge a_0$ 满足
 $$
 |E_m(a,B)|\le C m^{3/4-d/2+\varepsilon}D_{s_m}(a,B),\qquad
 s_m=\tfrac12-\tfrac1{m+1}.
@@ -330,7 +330,7 @@ $$
 
 
 ::: {.theorem #thm-ch31-prime-window-very-late title="更晚起点处的带符号素数窗余项" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusVeryLate.prime_window_mobius_very_late_of_rh"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，对每个 $1/2\le d\le1$ 与 $\varepsilon>0$，存在常数 $a_0\ge2$ 和 $C>0$，使所有整数 $m\ge2$ 及满足 $\ln a\ge(m+1)^{1+d}$ 的实端点 $B\ge a\ge a_0$ 满足
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。对每个 $1/2\le d\le1$ 与 $\varepsilon>0$，存在常数 $a_0\ge2$ 和 $C>0$，使所有整数 $m\ge2$ 及满足 $\ln a\ge(m+1)^{1+d}$ 的实端点 $B\ge a\ge a_0$ 满足
 $$
 |E_m(a,B)|\le C m^{1-d+\varepsilon}D_{s_m}(a,B),
 \qquad s_m=\tfrac12-\tfrac1{m+1}.
@@ -348,7 +348,7 @@ $$
 
 
 ::: {.theorem #thm-ch31-prime-window-odd-cutoff title="奇数截断的首个遗漏项" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusOddCutoff.signed_window_odd_cutoff_expansion"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，存在实数 $a_0\ge2$ 和 $K>0$，使每个满足 $m\ge2$ 且 $q=m+1$ 为奇数的整数 $m$ 及所有 $B\ge a\ge a_0$ 都满足下式。记 $s_m=1/2-1/q$、$\delta_m=1/q-1/(q+1)$，并设 $W_m=Kq(1+\ln q)^2$。
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。存在实数 $a_0\ge2$ 和 $K>0$，使每个满足 $m\ge2$ 且 $q=m+1$ 为奇数的整数 $m$ 及所有 $B\ge a\ge a_0$ 都满足下式。记 $s_m=1/2-1/q$、$\delta_m=1/q-1/(q+1)$，并设 $W_m=Kq(1+\ln q)^2$。
 
 $$
 \left|E_m(a,B)+\frac{\mu(q)q}{(q-1)s_m}D_{s_m}(a,B)\right|
@@ -372,7 +372,7 @@ $$
 :::
 
 ::: {.theorem #thm-ch31-prime-window-no-negative-order title="任意晚窗中的阶数指数下界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusOddCutoff.signed_window_no_negative_order_exponent"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，给定任意 $\gamma>0$、任意实数 $K$、任意起点下界函数 $A:\mathbb N\to\mathbb R$ 和任意自然数 $N$，存在整数 $M\ge\max(2,N)$。对每个 $m\ge M$ 且 $m+1$ 为素数的阶数，存在阈值 $S\ge\max(2,A(m))$，使所有 $B>a\ge S$ 都满足
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。给定任意 $\gamma>0$、任意实数 $K$、任意起点下界函数 $A:\mathbb N\to\mathbb R$ 和任意自然数 $N$，存在整数 $M\ge\max(2,N)$。对每个 $m\ge M$ 且 $m+1$ 为素数的阶数，存在阈值 $S\ge\max(2,A(m))$，使所有 $B>a\ge S$ 都满足
 
 $$
 E_m(a,B)>K m^{-\gamma}D_{s_m}(a,B).
@@ -386,7 +386,7 @@ $$
 若奇数 $q$ 含平方因子，首项系数因 $\mu(q)=0$ 消失，原式仍给出带额外衰减的界 $O_m(a^{-\delta_m}D_{s_m})$。若 $q$ 为偶数，增阶时还会加入次数 $n=q/2$ 的零点项，其衰减率与次数 $q$ 的算术项相同。下面的展开同时给出这两项。
 
 ::: {.theorem #thm-ch31-prime-window-even-cutoff title="偶数截断的算术项与零点项" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusEvenCutoff.signed_window_even_cutoff_expansion"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，存在共同的 $a_0\ge2$ 和 $K>0$，使下列估计对所有整数 $m\ge2$、$q=m+1=2r$ 及所有 $B\ge a\ge a_0$ 成立。记 $s_m=1/2-1/q$、$\delta_m=1/q-1/(q+1)$ 和 $W_m=Kq(1+\ln q)^2$。沿用上文的余项 $E_m$ 与幂差 $D_s$，记 $P_r$ 为按实际 ζ 零点的解析重数求和的次数 $r$ 根原始量。则
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。存在共同的 $a_0\ge2$ 和 $K>0$，使下列估计对所有整数 $m\ge2$、$q=m+1=2r$ 及所有 $B\ge a\ge a_0$ 成立。记 $s_m=1/2-1/q$、$\delta_m=1/q-1/(q+1)$ 和 $W_m=Kq(1+\ln q)^2$。沿用上文的余项 $E_m$ 与幂差 $D_s$，记 $P_r$ 为按实际 ζ 零点的解析重数求和的次数 $r$ 根原始量。则
 
 $$
 \begin{aligned}
@@ -404,7 +404,7 @@ $$
 
 ::: {.theorem #thm-ch31-prime-window-shrinking-width title="收缩对数窗宽下的根谱" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusEvenCutoffShrinkingWidth.signed_window_even_cutoff_shrinking_width"}
 
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，沿用 [@thm-ch31-prime-window-even-cutoff]，令 $q=m+1=2r$，其中 $m\ge2$，并记 $s=1/2-1/q$、$\delta_m=1/q-1/(q+1)$、$c_m=\mu(q)q/(ms)$。定义
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。沿用 [@thm-ch31-prime-window-even-cutoff]，令 $q=m+1=2r$，其中 $m\ge2$，并记 $s=1/2-1/q$、$\delta_m=1/q-1/(q+1)$、$c_m=\mu(q)q/(ms)$。定义
 
 $$
  F_L(u)=\frac{E_m(e^u,e^{u+L})}{D_s(e^u,e^{u+L})},
@@ -440,7 +440,7 @@ $$
 
 ::: {.theorem #thm-ch31-prime-window-shrinking-rate title="居中根谱的显式窗宽误差" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusEvenCutoffShrinkingRate.signed_window_even_cutoff_shrinking_rate"}
 
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，沿用 [@thm-ch31-prime-window-shrinking-width] 的 $F_L$、$c_m$、$\delta_m$ 和 $S_r$。存在共同起点阈值 $U_0>0$。对于每个满足 $m\ge2$ 和 $q=m+1=2r$ 的截断阶数，都存在 $C_m,K_m>0$，使得
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。沿用 [@thm-ch31-prime-window-shrinking-width] 的 $F_L$、$c_m$、$\delta_m$ 和 $S_r$。存在共同起点阈值 $U_0>0$。对于每个满足 $m\ge2$ 和 $q=m+1=2r$ 的截断阶数，都存在 $C_m,K_m>0$，使得
 
 $$
  \left| F_L(u)+c_m+\mu(r)S_r(u) \right|
@@ -458,7 +458,7 @@ $$
 这个不等式给出显式上界。带符号级数对窗宽的最优依赖仍待确定。
 
 ::: {.theorem #thm-ch31-centered-root-log-cusp title="居中根谱在原点的对数尖点" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHRootSignalCusp.root_signal_symmetric_cusp"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，对每个实数 $r>1$，令 $s=1/2-1/(2r)$，并用 [@thm-ch31-prime-window-shrinking-width] 中的级数定义 $S_r$。这里 $r$ 可取任意实数，级数仍按解析重数计入每个非平凡零点。设 $c=(\gamma_{\mathrm{EM}}-1+\log(2\pi))/2$，其中 $\gamma_{\mathrm{EM}}$ 是欧拉常数。存在 $C_r>0$，使得对每个 $0<h\le r/2$，
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。对每个实数 $r>1$，令 $s=1/2-1/(2r)$，并用 [@thm-ch31-prime-window-shrinking-width] 中的级数定义 $S_r$。这里 $r$ 可取任意实数，级数仍按解析重数计入每个非平凡零点。设 $c=(\gamma_{\mathrm{EM}}-1+\log(2\pi))/2$，其中 $\gamma_{\mathrm{EM}}$ 是欧拉常数。存在 $C_r>0$，使得对每个 $0<h\le r/2$，
 
 $$
 \begin{aligned}
@@ -482,7 +482,7 @@ $$
 原点处的对称差以 $h\log(1/h)$ 为首阶。任意晚起点上的一阶增量及其最优一致模量需要另外的估计。
 
 ::: {.theorem #thm-ch31-late-root-log-increments title="任意晚起点上的前向增量下界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHRootLateIncrement.root_signal_late_increment_lower"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，对每个实数 $r>1$ 及 [@thm-ch31-centered-root-log-cusp] 中的完整居中根谱 $S_r$，存在常数 $d_r>0$ 和 $0<H_r<1$。对任意 $0<h<H_r$ 及实数 $U$，存在实数 $u\ge U$ 使得
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。对每个实数 $r>1$ 及 [@thm-ch31-centered-root-log-cusp] 中的完整居中根谱 $S_r$，存在常数 $d_r>0$ 和 $0<H_r<1$。对任意 $0<h<H_r$ 及实数 $U$，存在实数 $u\ge U$ 使得
 
 $$
 |S_r(u+h)-S_r(u)|\ge d_r h\log(1/h).
@@ -496,7 +496,7 @@ $$
 起点可以依赖偏移量和给定的下限。结论给出每条晚起点尾区间上最坏前向增量的下界。达到同一尺度的一致上界仍是开放问题。
 
 ::: {.theorem #thm-ch31-root-symmetric-tail-modulus title="每个尾区间上的根谱对称模量" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHRootTailModulus.root_signal_symmetric_tail_modulus"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，沿用 [@thm-ch31-centered-root-log-cusp] 的 $S_r$、$s$ 与 $c$。固定任意实数 $r>1$。对任意实数 $U$ 及 $0<h\le r/2$，当 $u\ge U$ 时，$|S_r(u+h)+S_r(u-h)-2S_r(u)|$ 的取值集合非空且有上界。记其上确界为 $M_r(U,h)$。存在对所有这些 $U,h$ 通用的 $C_r>0$，使得
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。沿用 [@thm-ch31-centered-root-log-cusp] 的 $S_r$、$s$ 与 $c$。固定任意实数 $r>1$。对任意实数 $U$ 及 $0<h\le r/2$，当 $u\ge U$ 时，$|S_r(u+h)+S_r(u-h)-2S_r(u)|$ 的取值集合非空且有上界。记其上确界为 $M_r(U,h)$。存在对所有这些 $U,h$ 通用的 $C_r>0$，使得
 
 $$
 \left|M_r(U,h)-\frac{h}{s}\bigl(\log(1/h)+\log r-2c\bigr)\right|
@@ -511,7 +511,7 @@ $$
 对称模量的前两项对所有尾区间一致成立。前向增量的最优一致上界仍是开放问题。
 
 ::: {.theorem #thm-ch31-signed-shrinking-lower title="任意晚起点上的带符号窄窗误差下界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHSignedShrinkingLower.signed_window_even_cutoff_shrinking_lower"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，取自然数 $m,r$，满足 $m\ge2$、$m+1=2r$ 和 $\mu(r)\ne0$，沿用 [@thm-ch31-prime-window-shrinking-width] 的 $F_L$、$c_m$ 与 $S_r$。存在 $0<H_m<1$，使得对每个 $0<d<e^{-s}/(8s)$、每个 $0<L<H_m$ 和每个实数 $U$，都存在实数 $u\ge U$ 满足
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。取自然数 $m,r$，满足 $m\ge2$、$m+1=2r$ 和 $\mu(r)\ne0$，沿用 [@thm-ch31-prime-window-shrinking-width] 的 $F_L$、$c_m$ 与 $S_r$。存在 $0<H_m<1$，使得对每个 $0<d<e^{-s}/(8s)$、每个 $0<L<H_m$ 和每个实数 $U$，都存在实数 $u\ge U$ 满足
 
 $$
 -\mu(r)\bigl(F_L(u)+c_m+\mu(r)S_r(u)\bigr)\ge dL\log(1/L).
@@ -525,7 +525,7 @@ $$
 因为 $\mu(r)\in\{-1,1\}$，上述不等式同时确定了误差的符号及其绝对值下界。起点可随窗宽和阈值变化。对同一带符号窗口，[@thm-ch31-prime-window-shrinking-rate] 的上界和这里的下界在窗宽尺度上仍差一个对数因子。
 
 ::: {.theorem #thm-ch31-signed-left-limsup title="四分之一周相位复现下的精确左端点误差" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusEvenCutoffLeftLimsup.signed_window_even_cutoff_left_limsup"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，另设在不同正纵坐标的 ζ 零点上，常值相位 $i$ 属于实数 $t$ 所生成的相位向量 $(e^{i\gamma t})_{\gamma>0}$ 的乘积拓扑闭包。这意味着对任意指定的有限纵坐标列表，可以用同一个时刻使各相位任意接近 $i$。
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。并假设在不同正纵坐标的 ζ 零点上，常值相位 $i$ 属于实数 $t$ 所生成的相位向量 $(e^{i\gamma t})_{\gamma>0}$ 的乘积拓扑闭包。这意味着对任意指定的有限纵坐标列表，可以用同一个时刻使各相位任意接近 $i$。
 
 取自然数 $m,r$，满足 $m\ge2$ 且 $m+1=2r$。沿用 [@thm-ch31-prime-window-shrinking-width] 的 $s,F_L,c_m,S_r$。对每个充分小的 $L>0$，下式定义上极限所用的绝对误差在充分晚的尾区间上有界。其首项系数为
 $$
@@ -540,10 +540,10 @@ $$
 将校正位置由中点移到左端点，相当于减去 $\mu(r)$ 乘以步长 $L/2$ 的前向根谱增量。[@thm-ch31-signed-midpoint-limsup] 中的中点误差属于较低阶。在根谱增量中，将纵坐标为 $\gamma$ 的系数换成 $-r/(\tfrac14+\gamma^2)$，引起的误差对所有起始相位都由常数乘 $L$ 控制。在指定相位下，共轭零点的带符号正弦项相同。按不同正零点重新求和时保留每个零点的解析重数，主和式因此等于尺度为 $L/(2r)$ 的正纵坐标相位斜率乘 $r$。谱归一化给出该斜率的 $r/s$ 倍。斜率在 $t$ 处的首项是 $t\log^2(1/t)/(2\pi)$，代入 $t=L/(2r)$ 得到 $L\log^2(2r/L)/(4\pi s)$。对各模态的一致上界和任意晚的指定相位复现给出上极限的两侧估计。若 $\mu(r)=0$，两个取样位置的校正相同，晚期上极限为零。
 :::
 
-相位条件对每个有限纵坐标列表要求一个共同的时刻。证明通过该相位属于实际轨道闭包来控制整个绝对可和级数。同一左端点渐近能否在不加相位条件时成立，仍是开放问题。
+相位条件对每个有限纵坐标列表要求一个共同的时刻。证明通过该相位属于实际轨道闭包来控制整个绝对可和级数。由 [@conj-riemann-hypothesis] 得到临界线后，能否独立确定同一左端点渐近仍是开放问题。
 
 ::: {.theorem #thm-ch31-signed-midpoint-limsup title="对数中点校正后的素数窄窗误差" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusEvenCutoffMidpoint.signed_window_even_cutoff_midpoint_limsup"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，取自然数 $m,r$，满足 $m\ge2$ 且 $m+1=2r$。沿用 [@thm-ch31-prime-window-shrinking-width] 的 $s,F_L,c_m,S_r$，并沿用 [@thm-ch31-centered-root-log-cusp] 的 $c$。对每个 $0<L\le1/4$，定义
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。取自然数 $m,r$，满足 $m\ge2$ 且 $m+1=2r$。沿用 [@thm-ch31-prime-window-shrinking-width] 的 $s,F_L,c_m,S_r$，并沿用 [@thm-ch31-centered-root-log-cusp] 的 $c$。对每个 $0<L\le1/4$，定义
 
 $$
 Q_m(L)=\limsup_{u\to+\infty}
@@ -568,7 +568,7 @@ $$
 当 $\mu(r)=0$ 时，上极限为零。若 $\mu(r)\ne0$，中点校正的晚期最坏误差具有 $L\log(1/L)$ 的首项。左端点能否取得完整首项系数取决于 [@thm-ch31-weighted-phase-limsup] 中的加权相位亏损。
 
 ::: {.theorem #thm-ch31-signed-quadratic-midpoint title="对数中点校正的二次余项" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusEvenCutoffQuadraticMidpoint.signed_window_even_cutoff_midpoint_limsup_quadratic"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，取自然数 $m,r$，满足 $m\ge2$ 且 $m+1=2r$。沿用 [@thm-ch31-signed-midpoint-limsup] 的原始带符号素数窗口、对数中点校正以及 $Q_m(L)$ 与 $G_r(L)$。绝对误差在充分晚的尾区间上有界。存在常数 $C_m>0$，对每个 $0<L\le1/4$ 都有
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。取自然数 $m,r$，满足 $m\ge2$ 且 $m+1=2r$。沿用 [@thm-ch31-signed-midpoint-limsup] 的原始带符号素数窗口、对数中点校正以及 $Q_m(L)$ 与 $G_r(L)$。绝对误差在充分晚的尾区间上有界。存在常数 $C_m>0$，对每个 $0<L\le1/4$ 都有
 
 $$
 \left| Q_m(L)-|\mu(r)|G_r(L)\right|
@@ -583,7 +583,7 @@ $$
 这里的二次余项适用于原窗口的指数权，且允许 $\mu(r)=0$。左端点校正仍涉及一阶谱差的一致上界。
 
 ::: {.theorem #thm-ch31-weighted-phase-limsup title="左端点误差的加权相位判据" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHWeightedPhaseLimsup.signed_window_even_cutoff_weighted_phase"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，对 ζ 函数每个不同的正零点纵坐标 $\gamma$，记其解析重数为 $m_\gamma$。对充分大的 $T$，定义
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。对 ζ 函数每个不同的正零点纵坐标 $\gamma$，记其解析重数为 $m_\gamma$。对充分大的 $T$，定义
 $$
 w_\gamma=\frac{m_\gamma\gamma}{1/4+\gamma^2},\qquad
 W(T)=\sum_{0<\gamma\le T}w_\gamma,\qquad
@@ -607,7 +607,7 @@ $$
 实际零点是否满足 $D(T)\to0$ 仍是开放问题。在每个截断范围内，$D(T)$ 是对共同时刻 $v$ 取下确界得到的 $1-\sin(\gamma v)$ 加权平均。
 
 ::: {.theorem #thm-ch31-sparse-zero-phase title="稀疏遗漏零点计数保证左端点取得完整首项系数" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHSparseZeroPhaseAlignment.omittedMass_tendsto_zero D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHSparseZeroPhaseAlignment.weightedPhaseDefect_le_omittedMass D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHSparseZeroPhaseAlignment.weightedPhaseDefect_tendsto_zero D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHSparseZeroPhaseAlignment.signed_window_even_cutoff_full_coefficient_of_sparse_count"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，沿用 [@thm-ch31-weighted-phase-limsup] 的正零点纵坐标和权重。对一组纵坐标 $S$，定义遗漏计数 $B_S(T)$ 和遗漏质量 $W_{\mathrm{omit},S}(T)$，都在 $0<\gamma\le T$ 上求和。
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。沿用 [@thm-ch31-weighted-phase-limsup] 的正零点纵坐标和权重。对一组纵坐标 $S$，定义遗漏计数 $B_S(T)$ 和遗漏质量 $W_{\mathrm{omit},S}(T)$，都在 $0<\gamma\le T$ 上求和。
 
 $$
 B_S(T)=\sum_{\gamma\notin S}m_\gamma,\qquad
@@ -698,7 +698,7 @@ $$
 紧致的轨道闭包上存在代价最小的相位。若 $D=0$，正权重和余弦下界迫使其所有偏移角为零，于是 $Kx=b(z)$ 给出 $b(z)=0$。反过来，$b(z)=0$ 时，零偏移给出代价为零的可行相位。
 :::
 
-应用 [@conj-riemann-hypothesis]，对 [@thm-ch31-weighted-phase-limsup] 的实际零点截断，以解析重数权重计算 $E(T)$，并使用满足定理假设的完整关系矩阵。两个常数与截断无关，所以 $D(T)\to0$ 等价于 $E(T)/W(T)\to0$。实际 ζ 零点的这一归一化格点距离是否趋零仍开放。
+由 [@conj-riemann-hypothesis]，对 [@thm-ch31-weighted-phase-limsup] 的实际零点截断，以解析重数权重计算 $E(T)$，并使用满足定理假设的完整关系矩阵。两个常数与截断无关，所以 $D(T)\to0$ 等价于 $E(T)/W(T)\to0$。实际 ζ 零点的这一归一化格点距离是否趋零仍开放。
 
 ::: {.theorem #thm-ch31-short-relation-deletion title="短整数关系控制实现相位相容所需的舍弃权重" lean="D5/S3/Fourier/ShortPhaseRelations.weighted_deletion_bounds"}
 取有限实频率 $\gamma_j$ 和非负权重 $w_j$，总权重 $W>0$。若一个子集上的所有整数关系都满足系数和被 $4$ 整除，则称该子集相容。令 $P$ 为使剩余子集相容所须舍弃的最小权重占比。对时间集合 $\mathcal T$，令
@@ -866,7 +866,7 @@ $$
 取 $0<\alpha<\min(\beta,1)$ 与 $0<\varepsilon_0\le1$，使 $2(1-\alpha^2)+\alpha^2\varepsilon_0<\varepsilon$。对截至 $X=T^\alpha$ 的频率应用 [@thm-ch31-finite-phase-recurrence]，取目标相位 $\pi/2$ 和整数 $M$ 使 $1/M<\varepsilon_0$。令 $d>0$ 满足 $\alpha(1+d)<\beta$。取对数后，分离量和有限展开的系数总量分别带来 $T^{\alpha(1+d)}$ 与 $O(T^\alpha\log T)$ 的开销，均比 $T^\beta$ 低阶。因此每个给定区间都含有一个点，使保留段的归一化亏损小于 $\varepsilon_0$。在该点，舍弃项的亏损至多为其权重的两倍。令 $q_T=W(X)/W(T)$，则全段亏损小于 $2(1-q_T)+q_T\varepsilon_0$。该式随 $q_T$ 递减，且极限小于 $\varepsilon$。
 :::
 
-对 [@thm-ch31-weighted-phase-limsup] 的实际 ζ 零点，应用 [@conj-riemann-hypothesis]，并另设 Lamzouri 的有效线性无关猜想成立。猜想将系数上界取为按解析重数计的 $N(X)$。由于 $N(X)\to\infty$，它给出每个固定系数盒所需的分离量。不同纵坐标数至多为 $N(X)=O(X\log X)$。实际权重 $m_\gamma\gamma/(1/4+\gamma^2)$ 满足 $W(T)/\log^2 T\to1/(4\pi)$，因此 $W(T)>0$ 最终成立，且 $q_\alpha=\alpha^2$。通用结论于是给出该正弦和的统一等待尺度。猜想允许 $C_d$ 取无效常数。Lamzouri 的定理 1.5 则在其系数假设下对 $[2,X]$ 上截断至 $X^2$ 的和式取极值。 [Lamzouri 原文](https://arxiv.org/html/2311.04860v2)
+对 [@thm-ch31-weighted-phase-limsup] 的实际 ζ 零点，采用 [@conj-riemann-hypothesis] 的临界线结论，并假设 Lamzouri 的有效线性无关猜想。猜想将系数上界取为按解析重数计的 $N(X)$。由于 $N(X)\to\infty$，它给出每个固定系数盒所需的分离量。不同纵坐标数至多为 $N(X)=O(X\log X)$。实际权重 $m_\gamma\gamma/(1/4+\gamma^2)$ 满足 $W(T)/\log^2 T\to1/(4\pi)$，因此 $W(T)>0$ 最终成立，且 $q_\alpha=\alpha^2$。通用结论于是给出该正弦和的统一等待尺度。猜想允许 $C_d$ 取无效常数。Lamzouri 的定理 1.5 则在其系数假设下对 $[2,X]$ 上截断至 $X^2$ 的和式取极值。 [Lamzouri 原文](https://arxiv.org/html/2311.04860v2)
 
 取 $\beta=1$，对任意 $\varepsilon>0$ 都能在每个长度为 $e^T$ 的区间找到一次命中，因此 $0\le D(T)<\varepsilon$ 最终成立。在有效线性无关猜想下，若 $\mu(r)\ne0$，[@thm-ch31-weighted-phase-limsup] 的左端点误差取得完整的首项系数 $|\mu(r)|/(4\pi s)$。
 

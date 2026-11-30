@@ -1,7 +1,7 @@
 # M.1 幂次采样、窗口质量与辅助素数 {#sec-ch34-s28-s03-s01-sampling-windows}
 
 ::: {.theorem #thm-ch31-mangoldt-power-threshold title="完全曼戈尔特余项的临界幂指数" lean="D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，对任意实数 $\theta$，沿实变量 $x\to+\infty$ 有
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。对任意实数 $\theta$，沿实变量 $x\to+\infty$ 有
 
 $$
 \lim_{x\to+\infty}\frac{U(x)}{x^\theta}=0
@@ -371,7 +371,7 @@ $$
 上文的 $A_\vartheta$ 即 $A_{\vartheta,3/2}$。
 
 ::: {.theorem #thm-ch31-prime-window-mean title="RH 下窗口质量的对数主项" lean="D5/S3/Weil/Mertens/IntegratedExplicit/RHPrimeWindowMean.prime_tail_logarithmic_mass_of_rh"}
-由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，存在一个常数 $C\ge0$，对所有实数端点 $B\ge A\ge2$ 同时有
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。存在一个常数 $C\ge0$，对所有实数端点 $B\ge A\ge2$ 同时有
 
 $$
 \left|\int_A^B\frac{\max\{-Q_\vartheta(x),0\}}{\sqrt{x}}\,dx-2\ln(B/A)\right|\le C.

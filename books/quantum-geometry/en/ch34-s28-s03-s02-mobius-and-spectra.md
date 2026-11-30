@@ -82,7 +82,7 @@ $$
 The sum runs over all actual nontrivial zeros with multiplicity. Each root spectrum uses the corresponding phase $e^{i\gamma_\rho\ln(x)/n}$ on the same log coordinate. Write $s_m=1/2-1/(m+1)$ and $D_s(a,B)=a^{-s}-B^{-s}$.
 
 ::: {.theorem #thm-ch31-prime-window-mobius title="One threshold for every truncation order" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/RHMobiusWindow.prime_window_mobius_of_rh"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], there are constants $a_0\ge2$ and $K>0$ such that for every integer $m\ge2$ and every pair of real cutoffs $B\ge a\ge a_0$,
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. There are constants $a_0\ge2$ and $K>0$ such that for every integer $m\ge2$ and every pair of real cutoffs $B\ge a\ge a_0$,
 
 $$
 \begin{aligned}
@@ -105,7 +105,7 @@ At $m=9$, the Möbius coefficients at degrees eight and nine vanish and the reta
 At order ten the eighth and ninth coefficients vanish. The tenth main term is $-(25/9)D_{2/5}(a,B)$ and the fifth-root primitive contributes at the same decay rate. Including both leaves a bound with exponent $9/22$. The statement concerns a finite truncation at every order with a uniform estimate. The same constants apply when the order varies with the endpoints. The size of the error still depends on the endpoint power difference. [Möbius inversion, DLMF 27.5.6](https://dlmf.nist.gov/27.5.E6) · [Suzuki, equation (36)](https://arxiv.org/html/2411.07436v3#S2.E36) · [Zhao, equation (14) and Lemma 7](https://arxiv.org/html/2411.18903v2)
 
 ::: {.theorem #thm-ch31-prime-window-mobius-single-log title="A single-logarithm remainder for every truncation order" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/RHMobiusSingleLog.prime_window_mobius_one_log_of_rh"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], let $E_m(a,B)$ be the signed expression inside the absolute value in [@thm-ch31-prime-window-mobius]. There are constants $a_0\ge2$ and $K>0$ such that for every integer $m\ge2$ and all real cutoffs $B\ge a\ge a_0$,
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. Let $E_m(a,B)$ be the signed expression inside the absolute value in [@thm-ch31-prime-window-mobius]. There are constants $a_0\ge2$ and $K>0$ such that for every integer $m\ge2$ and all real cutoffs $B\ge a\ge a_0$,
 
 $$
 |E_m(a,B)|\le K m(1+\ln m)\bigl(a^{-s_m}-B^{-s_m}\bigr),
@@ -125,7 +125,7 @@ The bound includes $B=a$, where both sides vanish.
 <a id="prob-ch31-prime-window-linear-remainder"></a>
 
 ::: {.theorem #thm-ch31-prime-window-linear-remainder title="A linear remainder in the truncation order" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/LinearOrder/RHMobiusLinear.prime_window_mobius_linear_of_rh"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], there exist constants $a_0\ge2$ and $K>0$ such that for every integer $m\ge2$ and all real cutoffs $B\ge a\ge a_0$, the signed residual $E_m(a,B)$ from [@thm-ch31-prime-window-mobius] satisfies
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. There exist constants $a_0\ge2$ and $K>0$ such that for every integer $m\ge2$ and all real cutoffs $B\ge a\ge a_0$, the signed residual $E_m(a,B)$ from [@thm-ch31-prime-window-mobius] satisfies
 
 $$
 |E_m(a,B)|\le K m D_{s_m}(a,B),\qquad
@@ -147,7 +147,7 @@ The estimate holds for every finite order and permits the choice of order to dep
 <a id="prob-ch31-prime-window-sublinear-remainder"></a>
 
 ::: {.theorem #thm-ch31-prime-window-sublinear-remainder title="A uniformly sublinear prime-window remainder" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusSublinear.prime_window_mobius_sublinear_of_rh"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], there is a real cutoff $a_0\ge2$ such that for every $\varepsilon>0$ there is an integer $m_0\ge2$ for which
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. There is a real cutoff $a_0\ge2$ such that for every $\varepsilon>0$ there is an integer $m_0\ge2$ for which
 
 $$
 |E_m(a,B)|\le\varepsilon m D_{s_m}(a,B)
@@ -167,7 +167,7 @@ The eventual sign of the prime-only tail fixes $a_0$ before the choice of accura
 <a id="prob-ch31-prime-window-quantitative-sublinear-remainder"></a>
 
 ::: {.theorem #thm-ch31-prime-window-quantitative-sublinear-remainder title="An inverse double-logarithmic bound for the prime-window remainder" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusSpacing.prime_window_mobius_spacing_of_rh"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], there are real constants $a_0\ge2$ and $C>0$ such that for every integer $m\ge2$ and all real cutoffs $B\ge a\ge a_0$,
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. There are real constants $a_0\ge2$ and $C>0$ such that for every integer $m\ge2$ and all real cutoffs $B\ge a\ge a_0$,
 
 $$
 |E_m(a,B)|\le \frac{C m}{1+\ln\ln(m+1)}D_{s_m}(a,B).
@@ -217,7 +217,7 @@ Take the difference of the two first-order Riesz kernels in the Perron integral.
 :::
 
 ::: {.theorem #thm-ch31-prime-window-inverse-log title="Inverse-logarithmic prime-window bound" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusInverseLog.prime_window_mobius_inverse_log_of_rh"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], there are real constants $a_0\ge2$ and $C>0$ such that every integer $m\ge2$ and all real $B\ge a\ge a_0$ satisfy
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. There are real constants $a_0\ge2$ and $C>0$ such that every integer $m\ge2$ and all real $B\ge a\ge a_0$ satisfy
 $$
 |E_m(a,B)|\le \frac{Cm}{\ln(m+1)}D_{s_m}(a,B),
 \qquad s_m=\tfrac12-\tfrac1{m+1}.
@@ -232,7 +232,7 @@ For $u\ge Lq$, the actual coordinates $u/n$ have spacing at least $u/q^2$. The s
 :::
 
 ::: {.theorem #thm-ch31-prime-window-power title="Power saving in the prime-window truncation order" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusPower.prime_window_mobius_power_of_rh"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], there are constants $a_0\ge2$ and $C>0$ such that for every integer $m\ge2$ and all real $B\ge a\ge a_0$,
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. There are constants $a_0\ge2$ and $C>0$ such that for every integer $m\ge2$ and all real $B\ge a\ge a_0$,
 $$
 |E_m(a,B)|\le C m^{27/28}D_{s_m}(a,B),\qquad s_m=\tfrac12-\tfrac1{m+1}.
 $$
@@ -248,7 +248,7 @@ The signed trivial-root term costs $O(q^{3/4}(1+\ln q))$. For the arithmetic tai
 :::
 
 ::: {.theorem #thm-ch31-prime-window-three-quarters title="A three-quarter exponent for the signed prime window" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusThreeQuarters.prime_window_mobius_three_quarters_of_rh"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], for each $\varepsilon>0$ there are real constants $a_0\ge2$ and $C>0$ such that every integer $m\ge2$ and all real $B\ge a\ge a_0$ satisfy
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. For each $\varepsilon>0$ there are real constants $a_0\ge2$ and $C>0$ such that every integer $m\ge2$ and all real $B\ge a\ge a_0$ satisfy
 $$
 |E_m(a,B)|\le C m^{3/4+\varepsilon}D_{s_m}(a,B),\qquad
 s_m=\tfrac12-\tfrac1{m+1}.
@@ -268,7 +268,7 @@ This gives a uniform upper bound. The optimal order of the signed residual remai
 
 
 ::: {.theorem #thm-ch31-prime-window-eight-ninths title="An eight-ninths order bound for the signed prime window" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusEightNinths.prime_window_mobius_eight_ninths_of_rh"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], for each real $\varepsilon>0$ there are constants $a_0\ge2$ and $C>0$ such that every integer $m\ge2$ and every pair of real endpoints $B\ge a\ge a_0$ satisfy
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. For each real $\varepsilon>0$ there are constants $a_0\ge2$ and $C>0$ such that every integer $m\ge2$ and every pair of real endpoints $B\ge a\ge a_0$ satisfy
 
 $$
 |E_m(a,B)|\le C m^{8/9+\varepsilon}D_{s_m}(a,B),\qquad s_m=\tfrac12-\tfrac1{m+1}.
@@ -290,7 +290,7 @@ The single choice $H=\lfloor q^{2/9}\rfloor$ gives $O(q^{8/9+2\eta})$ throughout
 :::
 
 ::: {.theorem #thm-ch31-prime-window-power-prefix title="A signed prime-window bound from a Möbius prefix exponent" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/PowerPrefixWindow.prime_window_mobius_of_power_prefix"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], fix $0\le\beta<1$, $P>0$, and $\varepsilon>0$, and suppose every integer $N\ge1$ satisfies
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. Fix $0\le\beta<1$, $P>0$, and $\varepsilon>0$, and suppose every integer $N\ge1$ satisfies
 $$
 \left|\sum_{1\le n\le N}\mu(n)\right|\le P N^\beta.
 $$
@@ -312,7 +312,7 @@ Applying [@conj-riemann-hypothesis], the pointwise Möbius prefix estimate permi
 
 
 ::: {.theorem #thm-ch31-prime-window-late-spacing title="A smaller exponent on late signed prime windows" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusLateSpacing.prime_window_mobius_late_spacing_of_rh"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], fix $0\le d\le1/2$ and $\varepsilon>0$. There are constants $a_0\ge2$ and $C>0$ such that for all integers $m\ge2$ and all real $B\ge a\ge a_0$ with $\ln a\ge(m+1)^{1+d}$,
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. Fix $0\le d\le1/2$ and $\varepsilon>0$. There are constants $a_0\ge2$ and $C>0$ such that for all integers $m\ge2$ and all real $B\ge a\ge a_0$ with $\ln a\ge(m+1)^{1+d}$,
 $$
 |E_m(a,B)|\le C m^{3/4-d/2+\varepsilon}D_{s_m}(a,B),\qquad
 s_m=\tfrac12-\tfrac1{m+1}.
@@ -330,7 +330,7 @@ At $d=1/2$, the starting condition is $\ln a\ge(m+1)^{3/2}$ and the exponent is 
 
 
 ::: {.theorem #thm-ch31-prime-window-very-late title="The signed residual at very late starting points" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusVeryLate.prime_window_mobius_very_late_of_rh"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], for each $1/2\le d\le1$ and $\varepsilon>0$, there are constants $a_0\ge2$ and $C>0$ such that every integer $m\ge2$ and all real $B\ge a\ge a_0$ with $\ln a\ge(m+1)^{1+d}$ satisfy
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. For each $1/2\le d\le1$ and $\varepsilon>0$, there are constants $a_0\ge2$ and $C>0$ such that every integer $m\ge2$ and all real $B\ge a\ge a_0$ with $\ln a\ge(m+1)^{1+d}$ satisfy
 $$
 |E_m(a,B)|\le C m^{1-d+\varepsilon}D_{s_m}(a,B),
 \qquad s_m=\tfrac12-\tfrac1{m+1}.
@@ -348,7 +348,7 @@ At $\ln a\ge(m+1)^2$, the factor in the theorem is $m^\varepsilon$ for every $\v
 
 
 ::: {.theorem #thm-ch31-prime-window-odd-cutoff title="The first omitted term at an odd cutoff" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusOddCutoff.signed_window_odd_cutoff_expansion"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], there are real constants $a_0\ge2$ and $K>0$ such that the following holds for every integer $m\ge2$ with $q=m+1$ odd and all $B\ge a\ge a_0$. Set $s_m=1/2-1/q$, $\delta_m=1/q-1/(q+1)$, and $W_m=Kq(1+\ln q)^2$.
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. There are real constants $a_0\ge2$ and $K>0$ such that the following holds for every integer $m\ge2$ with $q=m+1$ odd and all $B\ge a\ge a_0$. Set $s_m=1/2-1/q$, $\delta_m=1/q-1/(q+1)$, and $W_m=Kq(1+\ln q)^2$.
 
 $$
 \left|E_m(a,B)+\frac{\mu(q)q}{(q-1)s_m}D_{s_m}(a,B)\right|
@@ -372,7 +372,7 @@ The comparison includes $B=a$, when both power differences vanish.
 :::
 
 ::: {.theorem #thm-ch31-prime-window-no-negative-order title="A lower bound for the order exponent in arbitrarily late windows" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusOddCutoff.signed_window_no_negative_order_exponent"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], for every $\gamma>0$, every real $K$, every start threshold $A:\mathbb N\to\mathbb R$, and every natural number $N$, there is an integer $M\ge\max(2,N)$. For each $m\ge M$ with $m+1$ prime there is a real $S\ge\max(2,A(m))$ such that for all $B>a\ge S$,
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. For every $\gamma>0$, every real $K$, every start threshold $A:\mathbb N\to\mathbb R$, and every natural number $N$, there is an integer $M\ge\max(2,N)$. For each $m\ge M$ with $m+1$ prime there is a real $S\ge\max(2,A(m))$ such that for all $B>a\ge S$,
 
 $$
 E_m(a,B)>K m^{-\gamma}D_{s_m}(a,B).
@@ -386,7 +386,7 @@ Choose $M\ge\max(2,N)$ so that $K m^{-\gamma}<1$ for all $m\ge M$. At a prime $q
 When odd $q$ has a square divisor greater than one, $\mu(q)=0$ and the estimate gives the faster bound $O_m(a^{-\delta_m}D_{s_m})$. For even $q$, increasing the order also admits the spectral term of degree $n=q/2$, which has the same decay rate as the degree-$q$ arithmetic term. The following expansion keeps both contributions.
 
 ::: {.theorem #thm-ch31-prime-window-even-cutoff title="Arithmetic and zero terms at an even cutoff" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusEvenCutoff.signed_window_even_cutoff_expansion"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], there are common constants $a_0\ge2$ and $K>0$ such that the following estimate holds for every integer $m\ge2$ with $q=m+1=2r$ and all $B\ge a\ge a_0$. Set $s_m=1/2-1/q$, $\delta_m=1/q-1/(q+1)$, and $W_m=Kq(1+\ln q)^2$. Use the same signed residual $E_m$ and power difference $D_s$. Write $P_r$ for the degree-$r$ root primitive over actual zeta zeros counted with analytic multiplicity. Then
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. There are common constants $a_0\ge2$ and $K>0$ such that the following estimate holds for every integer $m\ge2$ with $q=m+1=2r$ and all $B\ge a\ge a_0$. Set $s_m=1/2-1/q$, $\delta_m=1/q-1/(q+1)$, and $W_m=Kq(1+\ln q)^2$. Use the same signed residual $E_m$ and power difference $D_s$. Write $P_r$ for the degree-$r$ root primitive over actual zeta zeros counted with analytic multiplicity. Then
 
 $$
 \begin{aligned}
@@ -404,7 +404,7 @@ Increasing the order to $q$ adds exactly the arithmetic term of degree $q$. The 
 
 ::: {.theorem #thm-ch31-prime-window-shrinking-width title="The root spectrum on shrinking logarithmic windows" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusEvenCutoffShrinkingWidth.signed_window_even_cutoff_shrinking_width"}
 
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], As in [@thm-ch31-prime-window-even-cutoff], put $q=m+1=2r$ with $m\ge2$, $s=1/2-1/q$, $\delta_m=1/q-1/(q+1)$, and $c_m=\mu(q)q/(ms)$. Define
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. As in [@thm-ch31-prime-window-even-cutoff], put $q=m+1=2r$ with $m\ge2$, $s=1/2-1/q$, $\delta_m=1/q-1/(q+1)$, and $c_m=\mu(q)q/(ms)$. Define
 
 $$
  F_L(u)=\frac{E_m(e^u,e^{u+L})}{D_s(e^u,e^{u+L})},
@@ -440,7 +440,7 @@ For each fixed admissible cutoff, the approximation error tends uniformly to zer
 
 ::: {.theorem #thm-ch31-prime-window-shrinking-rate title="An explicit width error for the centered spectrum" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusEvenCutoffShrinkingRate.signed_window_even_cutoff_shrinking_rate"}
 
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], use $F_L$, $c_m$, $\delta_m$, and $S_r$ from [@thm-ch31-prime-window-shrinking-width]. There is a common threshold $U_0>0$. For each admissible cutoff $q=m+1=2r$ with $m\ge2$, there are $C_m,K_m>0$ such that
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. Use $F_L$, $c_m$, $\delta_m$, and $S_r$ from [@thm-ch31-prime-window-shrinking-width]. There is a common threshold $U_0>0$. For each admissible cutoff $q=m+1=2r$ with $m\ge2$, there are $C_m,K_m>0$ such that
 
 $$
  \left| F_L(u)+c_m+\mu(r)S_r(u) \right|
@@ -458,7 +458,7 @@ The weighted mean value theorem for interval integrals identifies the normalized
 The inequality supplies an explicit upper rate. The optimal width dependence for the signed series remains open.
 
 ::: {.theorem #thm-ch31-centered-root-log-cusp title="The logarithmic cusp of the centered root spectrum" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHRootSignalCusp.root_signal_symmetric_cusp"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], for each real $r>1$, put $s=1/2-1/(2r)$ and define $S_r$ by the series in [@thm-ch31-prime-window-shrinking-width]. Here $r$ can be any real number in the stated range, and the series includes every nontrivial zero according to its analytic multiplicity. With Euler's constant $\gamma_{\mathrm{EM}}$, let $c=(\gamma_{\mathrm{EM}}-1+\log(2\pi))/2$. There is a $C_r>0$ such that for every $0<h\le r/2$,
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. For each real $r>1$, put $s=1/2-1/(2r)$ and define $S_r$ by the series in [@thm-ch31-prime-window-shrinking-width]. Here $r$ can be any real number in the stated range, and the series includes every nontrivial zero according to its analytic multiplicity. With Euler's constant $\gamma_{\mathrm{EM}}$, let $c=(\gamma_{\mathrm{EM}}-1+\log(2\pi))/2$. There is a $C_r>0$ such that for every $0<h\le r/2$,
 
 $$
 \begin{aligned}
@@ -482,7 +482,7 @@ The bound $2|1-\cos x|\le x^2$ controls the correction series by a constant time
 The symmetric difference at the origin has leading scale $h\log(1/h)$. First differences at arbitrarily late starts and their optimal uniform modulus require further estimates.
 
 ::: {.theorem #thm-ch31-late-root-log-increments title="A lower scale for arbitrarily late forward increments" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHRootLateIncrement.root_signal_late_increment_lower"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], for every real $r>1$ and the full centered spectrum $S_r$ of [@thm-ch31-centered-root-log-cusp], there are constants $d_r>0$ and $0<H_r<1$. For every $0<h<H_r$ and every real $U$, there exists a real $u\ge U$ such that
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. For every real $r>1$ and the full centered spectrum $S_r$ of [@thm-ch31-centered-root-log-cusp], there are constants $d_r>0$ and $0<H_r<1$. For every $0<h<H_r$ and every real $U$, there exists a real $u\ge U$ such that
 
 $$
 |S_r(u+h)-S_r(u)|\ge d_r h\log(1/h).
@@ -496,7 +496,7 @@ The origin cusp gives a positive lower bound of order $h\log(1/h)$ for the symme
 The start can depend on the shift and the prescribed threshold. This controls the worst forward increment on every late tail. The matching upper rate for those increments remains open.
 
 ::: {.theorem #thm-ch31-root-symmetric-tail-modulus title="The symmetric root-spectrum modulus on each tail" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHRootTailModulus.root_signal_symmetric_tail_modulus"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], use $S_r$, $s$ and $c$ from [@thm-ch31-centered-root-log-cusp]. Fix any real $r>1$. For real $U$ and $0<h\le r/2$, the set of values of $|S_r(u+h)+S_r(u-h)-2S_r(u)|$ for $u\ge U$ is nonempty and bounded above. Write $M_r(U,h)$ for its supremum. There is a $C_r>0$ that works for every such $U,h$ and satisfies
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. Use $S_r$, $s$ and $c$ from [@thm-ch31-centered-root-log-cusp]. Fix any real $r>1$. For real $U$ and $0<h\le r/2$, the set of values of $|S_r(u+h)+S_r(u-h)-2S_r(u)|$ for $u\ge U$ is nonempty and bounded above. Write $M_r(U,h)$ for its supremum. There is a $C_r>0$ that works for every such $U,h$ and satisfies
 
 $$
 \left|M_r(U,h)-\frac{h}{s}\bigl(\log(1/h)+\log r-2c\bigr)\right|
@@ -511,7 +511,7 @@ The symmetric difference multiplies the mode with ordinate $\gamma$ by $2(\cos(\
 This determines the two terms of the symmetric modulus uniformly over tails. The corresponding sharp upper rate for forward increments remains open.
 
 ::: {.theorem #thm-ch31-signed-shrinking-lower title="A lower error scale for arbitrarily late signed shrinking windows" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHSignedShrinkingLower.signed_window_even_cutoff_shrinking_lower"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], take natural numbers $m,r$ with $m\ge2$, $m+1=2r$, and $\mu(r)\ne0$. Use $F_L$, $c_m$, and $S_r$ from [@thm-ch31-prime-window-shrinking-width]. There is a width threshold $0<H_m<1$ such that for every $0<d<e^{-s}/(8s)$, every $0<L<H_m$, and every real $U$, there is a real $u\ge U$ satisfying
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. Take natural numbers $m,r$ with $m\ge2$, $m+1=2r$, and $\mu(r)\ne0$. Use $F_L$, $c_m$, and $S_r$ from [@thm-ch31-prime-window-shrinking-width]. There is a width threshold $0<H_m<1$ such that for every $0<d<e^{-s}/(8s)$, every $0<L<H_m$, and every real $U$, there is a real $u\ge U$ satisfying
 
 $$
 -\mu(r)\bigl(F_L(u)+c_m+\mu(r)S_r(u)\bigr)\ge dL\log(1/L).
@@ -525,7 +525,7 @@ The imaginary parts of the root coefficients decay by an extra power of the ordi
 Since $\mu(r)\in\{-1,1\}$, the inequality gives both the sign of the discrepancy and a lower bound for its magnitude. The starting point may depend on both the width and the prescribed threshold. The upper bound in [@thm-ch31-prime-window-shrinking-rate] and this lower bound for the same signed window still differ by a logarithmic factor in the width.
 
 ::: {.theorem #thm-ch31-signed-left-limsup title="The sharp left-endpoint error under quarter-phase recurrence" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusEvenCutoffLeftLimsup.signed_window_even_cutoff_left_limsup"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], Assume also that the constant phase $i$ on the distinct positive zeta zero ordinates belongs to the product-topology closure of the vectors $(e^{i\gamma t})_{\gamma>0}$ for real $t$. This means that one common time can bring all phases in any prescribed finite list as close to $i$ as desired.
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. Assume also that the constant phase $i$ on the distinct positive zeta zero ordinates belongs to the product-topology closure of the vectors $(e^{i\gamma t})_{\gamma>0}$ for real $t$. This means that one common time can bring all phases in any prescribed finite list as close to $i$ as desired.
 
 Take natural numbers $m,r$ with $m\ge2$ and $m+1=2r$. Use $s,F_L,c_m,S_r$ from [@thm-ch31-prime-window-shrinking-width]. For every sufficiently small $L>0$, the absolute discrepancy defining the following limsup is bounded on a late tail. The limiting coefficient is
 $$
@@ -543,7 +543,7 @@ The change from midpoint to left-endpoint correction subtracts $\mu(r)$ times th
 The phase condition applies to a common time on each finite list of ordinates. The proof uses its membership in the closure of the actual orbit to control the full absolutely summable series. Whether the same left-endpoint asymptotic holds without the phase condition remains open.
 
 ::: {.theorem #thm-ch31-signed-midpoint-limsup title="The prime-window error with logarithmic midpoint correction" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusEvenCutoffMidpoint.signed_window_even_cutoff_midpoint_limsup"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], take natural numbers $m,r$ with $m\ge2$ and $m+1=2r$. Use $s,F_L,c_m,S_r$ from [@thm-ch31-prime-window-shrinking-width] and $c$ from [@thm-ch31-centered-root-log-cusp]. For each $0<L\le1/4$, define
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. Take natural numbers $m,r$ with $m\ge2$ and $m+1=2r$. Use $s,F_L,c_m,S_r$ from [@thm-ch31-prime-window-shrinking-width] and $c$ from [@thm-ch31-centered-root-log-cusp]. For each $0<L\le1/4$, define
 
 $$
 Q_m(L)=\limsup_{u\to+\infty}
@@ -568,7 +568,7 @@ Pair points at equal distances on either side of the logarithmic midpoint in the
 When $\mu(r)=0$, the limsup is zero. For $\mu(r)\ne0$, the late worst-case error has leading order $L\log(1/L)$ with the midpoint correction. Whether the left-endpoint error attains its full leading coefficient is governed by the weighted phase deficit in [@thm-ch31-weighted-phase-limsup].
 
 ::: {.theorem #thm-ch31-signed-quadratic-midpoint title="A quadratic remainder for logarithmic midpoint correction" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusEvenCutoffQuadraticMidpoint.signed_window_even_cutoff_midpoint_limsup_quadratic"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], take natural numbers $m,r$ with $m\ge2$ and $m+1=2r$. Use the original signed prime window, the midpoint correction and the quantities $Q_m(L)$ and $G_r(L)$ from [@thm-ch31-signed-midpoint-limsup]. The absolute error is bounded on a sufficiently late tail. There is a constant $C_m>0$ such that for every $0<L\le1/4$,
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. Take natural numbers $m,r$ with $m\ge2$ and $m+1=2r$. Use the original signed prime window, the midpoint correction and the quantities $Q_m(L)$ and $G_r(L)$ from [@thm-ch31-signed-midpoint-limsup]. The absolute error is bounded on a sufficiently late tail. There is a constant $C_m>0$ such that for every $0<L\le1/4$,
 
 $$
 \left| Q_m(L)-|\mu(r)|G_r(L)\right|
@@ -583,7 +583,7 @@ For each frequency $\omega$, pair the modes at distance $h$ on either side of th
 The quadratic remainder applies to the original exponential weight and includes $\mu(r)=0$. Correction at the left endpoint still depends on a uniform bound for first differences.
 
 ::: {.theorem #thm-ch31-weighted-phase-limsup title="A weighted phase criterion for the left-endpoint error" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHWeightedPhaseLimsup.signed_window_even_cutoff_weighted_phase"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], for each distinct positive zeta zero ordinate $\gamma$, let $m_\gamma$ be its analytic multiplicity. For $T$ sufficiently large, put
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. For each distinct positive zeta zero ordinate $\gamma$, let $m_\gamma$ be its analytic multiplicity. For $T$ sufficiently large, put
 $$
 w_\gamma=\frac{m_\gamma\gamma}{1/4+\gamma^2},\qquad
 W(T)=\sum_{0<\gamma\le T}w_\gamma,\qquad
@@ -607,7 +607,7 @@ Set $h=L/2$. Subtracting $\mu(r)(S_r(u+h)-S_r(u))$ from the signed midpoint erro
 The remaining question is whether the actual zeros satisfy $D(T)\to0$. At each cutoff, $D(T)$ is the smallest weighted mean of $1-\sin(\gamma v)$ attainable to arbitrary accuracy with one common time $v$.
 
 ::: {.theorem #thm-ch31-sparse-zero-phase title="Sparse omissions give the full left-endpoint coefficient" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHSparseZeroPhaseAlignment.omittedMass_tendsto_zero D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHSparseZeroPhaseAlignment.weightedPhaseDefect_le_omittedMass D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHSparseZeroPhaseAlignment.weightedPhaseDefect_tendsto_zero D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHSparseZeroPhaseAlignment.signed_window_even_cutoff_full_coefficient_of_sparse_count"}
-With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], use the positive zero ordinates and weights of [@thm-ch31-weighted-phase-limsup]. For a set $S$ of ordinates, define the omitted count $B_S(T)$ and mass $W_{\mathrm{omit},S}(T)$ by summing over $0<\gamma\le T$.
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. Use the positive zero ordinates and weights of [@thm-ch31-weighted-phase-limsup]. For a set $S$ of ordinates, define the omitted count $B_S(T)$ and mass $W_{\mathrm{omit},S}(T)$ by summing over $0<\gamma\le T$.
 
 $$
 B_S(T)=\sum_{\gamma\notin S}m_\gamma,\qquad
@@ -698,7 +698,7 @@ The weighted phase cost is $\sum_j w_j(1-\cos x_j)$. Applying $1-\cos x\le x^2/2
 The orbit closure is compact, so a phase of minimum cost exists. If $D=0$, the positive weights and the cosine lower bound force every angle offset of this phase to be zero. The congruence $Kx=b(z)$ gives $b(z)=0$. Conversely, $b(z)=0$ makes the zero offset feasible, giving a phase of zero cost.
 :::
 
-Applying [@conj-riemann-hypothesis], for the actual zero cutoffs in [@thm-ch31-weighted-phase-limsup], compute $E(T)$ with the analytic multiplicity weights and a full relation matrix satisfying the theorem's hypotheses. The two constants are uniform across cutoffs, so $D(T)\to0$ is equivalent to $E(T)/W(T)\to0$. Whether this normalized lattice distance tends to zero for the actual zeta zeros remains open.
+Use the critical-line theorem [@conj-riemann-hypothesis]. For the actual zero cutoffs in [@thm-ch31-weighted-phase-limsup], compute $E(T)$ with the analytic multiplicity weights and a full relation matrix satisfying the theorem's hypotheses. The two constants are uniform across cutoffs, so $D(T)\to0$ is equivalent to $E(T)/W(T)\to0$. Whether this normalized lattice distance tends to zero for the actual zeta zeros remains open.
 
 ::: {.theorem #thm-ch31-short-relation-deletion title="Short integer relations control the weight omitted for phase compatibility" lean="D5/S3/Fourier/ShortPhaseRelations.weighted_deletion_bounds"}
 Take finitely many real frequencies $\gamma_j$ with nonnegative weights $w_j$ of total weight $W>0$. A subset is compatible if the coefficient sum of every integer relation among its frequencies is divisible by $4$. Let $P$ be the least fraction of total weight that must be omitted to leave a compatible subset. For a set of times $\mathcal T$, put
@@ -866,7 +866,7 @@ $$
 Choose $0<\alpha<\min(\beta,1)$ and $0<\varepsilon_0\le1$ with $2(1-\alpha^2)+\alpha^2\varepsilon_0<\varepsilon$. Apply [@thm-ch31-finite-phase-recurrence] to the frequencies through $X=T^\alpha$ with target angle $\pi/2$ and integer $M$ satisfying $1/M<\varepsilon_0$. Choose $d>0$ with $\alpha(1+d)<\beta$. On the logarithmic scale the gap and the coefficient mass cost $T^{\alpha(1+d)}$ and $O(T^\alpha\log T)$, respectively. Both are lower order than $T^\beta$, so every specified interval contains a point with retained loss below $\varepsilon_0$. The omitted terms at that point contribute loss at most twice their weight. For $q_T=W(X)/W(T)$ the full normalized loss is below $2(1-q_T)+q_T\varepsilon_0$. This expression decreases with $q_T$, and its limit lies below $\varepsilon$.
 :::
 
-For the actual zeta zeros of [@thm-ch31-weighted-phase-limsup], use the proved Riemann Hypothesis and assume Lamzouri’s Effective LI. The conjecture permits coefficients bounded by the analytic multiplicity count $N(X)$. Since $N(X)\to\infty$, it supplies the separation bound for every fixed coefficient box. The distinct ordinate count is at most $N(X)=O(X\log X)$. For the actual weights $m_\gamma\gamma/(1/4+\gamma^2)$, the limit $W(T)/\log^2 T\to1/(4\pi)$ gives eventual positive mass and $q_\alpha=\alpha^2$. The general result gives the stated uniform waiting scale for this score. The constant $C_d$ may be ineffective. Lamzouri's Theorem 1.5 takes extrema on $[2,X]$ of sums truncated at $X^2$ under its coefficient assumptions. [Lamzouri's paper](https://arxiv.org/html/2311.04860v2)
+For the actual zeta zeros of [@thm-ch31-weighted-phase-limsup], use [@conj-riemann-hypothesis] and assume Lamzouri's Effective LI. The conjecture permits coefficients bounded by the analytic multiplicity count $N(X)$. Since $N(X)\to\infty$, it supplies the separation bound for every fixed coefficient box. The distinct ordinate count is at most $N(X)=O(X\log X)$. For the actual weights $m_\gamma\gamma/(1/4+\gamma^2)$, the limit $W(T)/\log^2 T\to1/(4\pi)$ gives eventual positive mass and $q_\alpha=\alpha^2$. The general result gives the stated uniform waiting scale for this score. The constant $C_d$ may be ineffective. Lamzouri's Theorem 1.5 takes extrema on $[2,X]$ of sums truncated at $X^2$ under its coefficient assumptions. [Lamzouri's paper](https://arxiv.org/html/2311.04860v2)
 
 With $\beta=1$, every interval of length $e^T$ contains a hit for each fixed $\varepsilon>0$ once $T$ is large enough. Thus $0\le D(T)<\varepsilon$ eventually. Under Effective LI, if $\mu(r)\ne0$, the left-endpoint error in [@thm-ch31-weighted-phase-limsup] attains the full leading coefficient $|\mu(r)|/(4\pi s)$.
 
