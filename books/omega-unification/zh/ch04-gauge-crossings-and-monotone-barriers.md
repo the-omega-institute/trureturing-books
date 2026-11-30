@@ -477,7 +477,7 @@ $$
 
 ## 4.3 突破障碍的条件交汇：弱中心奇偶分档与正一步二进归一 {#sec-ou-ch04-s03}
 
-当这两把钥匙分别插入锁孔时，高能交汇窗立刻以惊人的锐度敞开——但同样伴随清晰可审计的“额外输入清单”。
+在尖阈值模型中，只有能标越过粒子质量，它才开始改变所带规范荷对应的耦合斜率。以新增复标量 $\mathbf{10}\oplus\overline{\mathbf5}$ 为例，同一伴随场对不同分量取不同本征值 $x$。用实一次因子 $F(x)=1+w(x+1)$ 的绝对值缩放质量，各表示以自身弱双重态的倍率为一。取 $SU(5)$ 归一的超荷和 $1\,\mathrm{TeV}$ 的三支中心耦合，令匹配能标 $Q=32M$ 随重质量单位 $M$ 改变。每端取第 $35$ 枚正零点的本端参考塔和十二张目标网格的质量塔，每塔开启九层，共 $117$ 个模式。一圈阶跃阈值的两条独立匹配条件在 $w_*\simeq-0.42504$、$Q_*\simeq1.41672\times10^{15}\,\mathrm{GeV}$ 使三支逆耦合相等。到两圈，斜率还依赖各分量的二次 Casimir。对第 $36$ 至 $43$ 枚正零点，每枚取四张小网格与八张大网格的全部 $32$ 对，在两端按质量依次开启全部新增标量。取连续阶跃匹配、新增 Yukawa 耦合为零，记 $A_i=\alpha_i^{-1}(Q)$。在原交点，超荷与弱支之差 $A_1-A_2>1.36$。在 $Q_*/2\le Q\le2Q_*$、$-0.52\le w\le-0.34$ 的整个窗口内，任给共值 $a$，至少一支满足 $|A_i-a|>0.034$。这两个界对纯规范两圈跑动及加入标准模型九个带电费米子 Yukawa 耦合从中心值出发的一圈跑动都成立。 [九层窗中的一圈匹配](https://github.com/the-omega-institute/trureturing-experiments/blob/0212bcd7b14be59923d2a1070a2c592adf76ec5b/experiments/ch39-omega-research/replay/%E5%8E%9F%E5%A3%B3%E8%B4%A8%E9%87%8F%E5%87%A0%E4%BD%95%E5%9D%87%E5%80%BC%E4%B8%8B%E7%9A%84%E4%B8%89%E6%94%AF%E5%B0%96%E9%98%88%E5%80%BC%E7%BB%9F%E4%B8%80.md#%E5%9C%A8%E4%B9%9D%E5%B1%82%E7%AA%97%E5%86%85%E7%94%B1%E5%AE%9E%E4%B8%80%E6%AC%A1%E5%9B%A0%E5%AD%90%E9%80%89%E6%8B%A9%E5%8C%B9%E9%85%8D%E5%B0%BA%E5%BA%A6) · [两圈区间检验](https://github.com/the-omega-institute/trureturing-experiments/blob/0212bcd7b14be59923d2a1070a2c592adf76ec5b/experiments/ch39-omega-research/replay/%E5%8E%9F%E5%A3%B3%E8%B4%A8%E9%87%8F%E5%87%A0%E4%BD%95%E5%9D%87%E5%80%BC%E4%B8%8B%E7%9A%84%E4%B8%89%E6%94%AF%E5%B0%96%E9%98%88%E5%80%BC%E7%BB%9F%E4%B8%80.md#%E5%AE%9E%E4%B8%80%E6%AC%A1%E4%BA%A4%E7%82%B9%E7%9A%84%E4%B8%A4%E5%9C%88%E6%A3%80%E9%AA%8C)
 
 ### 弱中心奇偶分档与原生钟弦分母 $d = 724$
 
