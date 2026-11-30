@@ -553,7 +553,19 @@ Let $c$ be the imbalance gap bound between distinct gate classes below and put $
 $$
 \min\bigl(c,\,\sqrt3\,m\min(|\sin\Phi|,|\cos\Phi|)\bigr).
 $$
-Different gate classes are separated by $c$. Within one class the phase difference is $-2\Phi$ or $-2\Phi+\pi$. A total memory-fraction error per reading below one quarter of the lower bound suffices to distinguish the routes. Near $R=1$, the leading term of $|\cos\Phi|$ is $\pi|R-1|/2$. Using the same gate or its compensating right half-turn gives the upper bound $2\min(|\sin\Phi|,|\cos\Phi|)$, so the ideal separation tends to zero in proportion to the radius error. If the radius is assigned by the Cayley calibration $R=|(\rho-1)/\rho|$, taking classical RH as input puts it at this coincidence.
+Different gate classes are separated by $c$. Within one class the phase difference is $-2\Phi$ or $-2\Phi+\pi$. A total memory-fraction error per reading below one quarter of the lower bound suffices to distinguish the routes. Near $R=1$, the leading term of $|\cos\Phi|$ is $\pi|R-1|/2$. Using the same gate or its compensating right half-turn gives the upper bound $2\min(|\sin\Phi|,|\cos\Phi|)$, so the ideal separation tends to zero in proportion to the radius error. If the radius is assigned by the Cayley calibration $R=|(\rho-1)/\rho|$, classical RH puts every nontrivial zeta zero at this coincidence.
+
+**How sensitive is the Cayley calibration to displacement from the critical line?** For the symmetric S-arc set $R=|(\rho-1)/\rho|$, write $\rho=\sigma+i\gamma$, $u=\sigma-1/2$ and $b=\gamma^2+1/4$, with $\gamma\ne0$. The endpoint rotation difference is $\delta=-2\pi R^2/(1+R^2)$. Its exact deviation from the half-turn compensation is
+$$
+\delta+\pi=\frac{\pi u}{b+u^2}.
+$$
+If $\rho$ is a nontrivial zero of $\zeta$, classical RH gives $u=0$. Perturbing $u$ at fixed height tests the error propagation of the chart. At a fixed nonzero height and $0\le\sigma\le1$, the derivative is $\pi(b-u^2)/(b+u^2)^2$. It ranges from $\pi\gamma^2/(\gamma^2+1/2)^2$ at the strip edges to $\pi/(\gamma^2+1/4)$ at the midpoint. Inverting near the midpoint therefore amplifies angular error by a first-order factor of $(\gamma^2+1/4)/\pi$.
+
+An alternative calibration uses the known height before reading the arcs. Set $\widetilde R=R^b$. The center is still selected by $\widetilde R=1$, and the angular deviation is $\widetilde\delta+\pi=\pi\tanh h(u)$, where $h(u)=b\operatorname{artanh}(u/(b+u^2))$. When $|\gamma|\ge1$ and $|u|\le1/2$,
+$$
+h'(u)=\frac{b(b-u^2)}{(b+u^2)^2-u^2}\in[5/9,1].
+$$
+The numerator is at least $4b^2/5$ and the denominator lies between $b^2$ and $36b^2/25$. From $h(0)=0$ we obtain $|h|\le1/2$. The new phase derivative is between $(5\pi/9)\operatorname{sech}^2(1/2)$ and $\pi$, uniformly in height. The centered branch modulo $\pi$ has a margin of at least $\pi(1/2-\tanh(1/2))$. Circular phase errors modulo $\pi$ strictly below this margin allow unwrapping before inversion. Applying the power after measuring a noisy radius multiplies errors in $\log R$ by $b$.
 
 `ARGUED` With the outer endpoint frame calibrated, a signed fiber-phase measurement therefore determines the split at every finite $R$. In that frame choose $j$ as the transverse reference and take the turn from $j$ toward $-k$ as positive. Writing $\Phi=\Phi_R(p)$, the fiber multiplier gives $e^{-i\Phi}j e^{i\Phi}=j\cos(2\Phi)-k\sin(2\Phi)$. Thus one transverse direction reads $\Phi_R(p)$ modulo $\pi$. It identifies every interior split exactly when $R\le1$. For $R>1$ the range contains two angles differing by $\pi$, from distinct equal-time splits with identical transverse readings. At $R=1$ the formula becomes
 
