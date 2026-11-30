@@ -206,6 +206,36 @@ For $d\ge2$, take $32$ words in layer $0$ by choosing between two adjacent label
 Write $c$ for the five parity bits encoded as an integer in $\{0,\ldots,31\}$. Use $c$ as the color in layer $0$. In the last layer, replace color $0$ with $32$ and keep the other colors. Give odd interior layers color $32$ and even interior layers color $0$. Consecutive layers have disjoint color sets, since the last interior layer is even. Within an outer layer the five parities distinguish every joined pair. An interior layer has no positive-probability joins within itself. This construction uses exactly $33$ colors.
 
 
+### Coloring the Word Graphs at an Arbitrary Offset {#ou-poisson-word-height-reference-graphs}
+
+`ARGUED` Fix $s>0$, with equal sign priors and a common source phase law invariant under reflection. For each source word $u$ of positive probability, form a graph $G_u$ on the shifted words. Join distinct $v,w$ when $(V_+,V_-)=(v,w)$ has positive probability given $U=u$. Reflection preserves $u$ and supplies the reversed pair.
+
+For a reference that reads the source phase, the least positive alphabet size $m$ attaining the coupling bound satisfies
+$$
+\max_u\chi(G_u)\le\binom{m}{\lfloor m/2\rfloor},
+$$
+where $\chi$ is the chromatic number. Indeed, fix a deterministic Bayes decision rule for a given reference. For each $u,v$, the labels on which it decides positive form a subset of the reference alphabet. On each edge both orientations require a label accepted at one endpoint and rejected at the other. The subsets at the two endpoints are therefore incomparable by inclusion. By Sperner's and Dilworth's theorems the Boolean lattice on $m$ labels partitions into $\binom{m}{\lfloor m/2\rfloor}$ chains. Giving each vertex the color of its subset's chain properly colors $G_u$.
+
+For sufficiency, color each $G_u$ and assign its colors distinct subsets of size $\lfloor m/2\rfloor$. Given unequal shifted words, use a label in the forward color's subset outside the backward color's subset. The receiver decides positive exactly when the label belongs to the observed color's subset. This attains the coupling bound. The same lower bound applies to randomized references, since both orientations of an edge still require a suitable label under a deterministic Bayes decision.
+
+For a reference encoded solely from $V_+$, the minimum is the chromatic number of the union of the graphs $G_u$. Every collision on an edge causes positive mass to cancel by reflection at that source word. A single coloring of the union distinguishes all mismatch pairs by matching the observed color to the reference color.
+
+At the single-cut limit under Haar, the source-phase reference still needs five labels. Almost surely the forward and backward change sets are disjoint, giving seven colors for every $G_u$. For the seven-word lower bound choose a source word with an outer cell in the largest-displacement coordinate. That cell supports unchanged and adjacent pairs with positive probability, as do the other five cells at their strict displacements.
+
+### Depth-One References at Every Positive Offset {#ou-poisson-word-depth-one-reference-alphabets}
+
+`ARGUED` At depth one each coordinate is the sign of a single cosine. Keep the Haar source, exact source word and equal sign priors. Write $q_p=\lambda_p s\bmod 1$ and reduce each displacement to $[0,1/2]$ by reflection. At a fixed source bit $u$, displacements $0$ and $1/2$ give only equal shifted bits, namely $(u,u)$ and $(1-u,1-u)$ respectively. At $q=1/4$ the shifted bits are always unequal up to a null set. At any other $q$ both unequal pairs occur and exactly one equal pair has positive probability. Its bit equals $u$ for $q<1/4$ and $1-u$ for $q>1/4$. These supports follow by cutting the source semicircle at the two shifted zeros of the cosine.
+
+In a coordinate having both unequal pairs and one equal pair, call the bit of the equal pair its center. For $k$ such coordinates with any remaining coordinates fixed to equal pairs, two words at a fixed source can be joined exactly when their sets of noncenter coordinates are disjoint. The empty set and the $k$ singleton sets give a clique of size $k+1$. Coloring each nonempty set by its first coordinate, with a separate color for the empty set, attains that bound. In the union over source words every center bit can vary independently. The union therefore consists of complete graphs on the $2^k$ words in each fixed layer. If a coordinate has reduced displacement $1/4$, every edge changes that bit. Both the conditional graphs and their union then have chromatic number two.
+
+At positive height offset, at most one prime can satisfy $\lambda_p s\in \tfrac14\mathbb Z$. Two such equalities would make the logarithms of distinct primes have a rational ratio, contrary to unique factorization. The graph formulas therefore give the following minimum reference alphabet sizes.
+
+| Phase condition | Source-phase reference | Forward-word reference |
+| --- | ---: | ---: |
+| No prime at a quarter-multiple | $5$ | $64$ |
+| One prime at an integer or half-integer phase | $4$ | $32$ |
+| One prime at an odd quarter-multiple | $2$ | $2$ |
+
 ### Testing Stability with Symmetric Readings {#ou-poisson-word-symmetric-stability}
 
 `ARGUED` Compare the three words at $\gamma-h$, $\gamma$, and $\gamma+h$. For a single phase displacement $s$, set $r=\operatorname{dist}(s,\mathbb Z)$. Their Haar agreement probability is
@@ -218,7 +248,7 @@ In the principal interval $|s|\le1/2$, a displacement of at least $1/n$ moves bo
 
 The six-coordinate probability is $\prod_p F_n(\lambda_p h)$. If $|h|\max_p\lambda_p\le1/2$, triple agreement certifies stability throughout the shared height variation. The two endpoint readings alone have agreement probability $\prod_p C_n(2\lambda_p h)$. Since $C_n(2s)=F_n(s)$ for $|s|\le1/n$, two readings suffice up to $h_*=1/(n\max_p\lambda_p)$, apart from cut points. Immediately above $h_*$, the largest prime contributes a positive endpoint agreement factor while its triple factor vanishes. The other factors are still positive, so this first threshold is sharp.
 
-Over unrestricted offsets, simultaneous approximation of the prime phases produces arbitrarily large returns with triple agreement probability close to one. At those offsets the full displacement interval already covers the phase circle of at least one prime. Under classical RH in the same finite height and bandwidth regime, the empirical triple agreement probability differs from its Haar value by $O(2^d/H+1/\log T)$ uniformly in $h$. For each source word a coordinate intersection still has a bounded number of intervals, so the same strip and broad-kernel bounds apply. [Proof and sharp endpoint threshold](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7290433807)
+Over unrestricted offsets, simultaneous approximation of the prime phases produces arbitrarily large returns with triple agreement probability close to one. At those offsets the full displacement interval already covers the phase circle of at least one prime. In the same finite height and bandwidth regime, the word-frequency estimate obtained using the critical-line theorem [@thm-ou-ch03-imported-rh] shows that the empirical triple agreement probability differs from its Haar value by $O(2^d/H+1/\log T)$ uniformly in $h$. For each source word a coordinate intersection still has a bounded number of intervals, so the same strip and broad-kernel bounds apply. [Proof and sharp endpoint threshold](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7290433807)
 
 The long-offset mean of the endpoint agreement probability is $(2/n)^6$. The corresponding mean for three readings is $((n+4)/(2n^2))^6$. The prime offset flow is equidistributed as above. The single-coordinate endpoint factor averages to $2/n$ by equal label masses. A label arc of length $\ell$ contributes $\ell^2/2$ to the mean of $F_n$, by integrating its trimmed length over the two directions of the offset. Summing the contributions of all arcs and taking the six-coordinate product yields the three-reading mean. [Long-offset means](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7290515096)
 

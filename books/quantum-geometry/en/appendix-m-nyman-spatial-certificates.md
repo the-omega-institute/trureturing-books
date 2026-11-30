@@ -2,7 +2,7 @@
 
 [Projection balancing and rational certificates](appendix-m-nyman-gram-certificates.md) retain shared logarithm errors as a sum of segments, but enumerating their signs individually costs exponentially many choices as the cutoff grows. Here we use the actual $K=4$ Nyman basis: the errors lie in three dimensions, while every logarithm generator follows one of finitely many residue directions. Merging these segments and viewing the polytope through its supporting planes reduces every anchor cutoff to at most $38$ energy comparisons.
 
-Everything below is a **manual derivation, not separately checked in Lean**; it uses neither RH, external GRH, nor simplicity of zeros. Exactness concerns the entire certified error set, whose worst value need not equal the unknown actual anchor error.
+Everything below is a **manual derivation, not separately checked in Lean**; it uses neither RH, Dirichlet GRH, nor simplicity of zeros. Exactness concerns the entire certified error set, whose worst value need not equal the unknown actual anchor error.
 
 ## M.6.1 From shared logarithms to eleven directions
 
