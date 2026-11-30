@@ -895,6 +895,21 @@ $$
 
 Since $c_*\le Y\le1$, the difference satisfies $I-S\ge vc_* /(1+c_*)>0$. This comparison assumes direction symmetry, the same principal half-angle law for both stages, and a calibrated cosine readout. Substituting the preceding numerical value of $\lambda_2/\lambda_1$ and using $c_*>28/\sqrt{785}$ from $\gamma_1>14$ gives a mean difference of about $0.000402$. This harmonic measurement requires no choice of a narrow window around zero angle. Its mean resolution is set by the size of the contrast.
 
+`ARGUED` Once the marginal reading on each stage has been calibrated to the same principal half-angle law, one total-phase cosine reading can test arbitrary dependence between stages. Let $X,Y$ be the signed principal half-angles, with $|X|,|Y|\le\theta_1/2$. Write $\Delta=\mathbb E\cos(X+Y)-S$, where $S=\mathbb E\cos(2X)=\mathbb E\cos(2Y)$ is the reading with a shared label and sign. The sum identity for two cosines gives
+
+$$
+\Delta=\mathbb E[\cos(X+Y)(1-\cos(X-Y))]
+\ \ge\ \cos(\theta_1)\,\mathbb E[1-\cos(X-Y)] .
+$$
+
+The support gives $\cos(\theta_1)>0$. Consequently $\Delta=0$ holds exactly when $X=Y$ almost surely. The identifiable label here is a signed ordinate. Multiple zeros at the same ordinate give a single angle reading. For any $0<d\le\theta_1$ the same identity gives
+
+$$
+\Pr(|X-Y|\ge d)\le\frac{\Delta}{\cos(\theta_1)(1-\cos d)} .
+$$
+
+In a finite preparation with labels separated by at least $d$, this controls the probability of different labels. For the full spectrum the half-angles of high zeros approach one another, and the bound controls mismatches of angular size at least $d$. Applying it to an apparatus requires separate checks of both marginal laws and the total-phase readout.
+
 `ARGUED` Can one common phase offset on the second Cayley increment make it orthogonal to the first at every zero? For a positive ordinate write $\theta_\gamma=2\arctan(1/(2\gamma))$. With offset $\beta$ the normalized real overlap seen by label $\gamma$ is $\cos(\theta_\gamma+\beta)$. Let $\theta_1$ be the Cayley angle of the first positive ordinate. All positive angles lie in $(0,\theta_1]$ and accumulate at zero, so
 
 $$
