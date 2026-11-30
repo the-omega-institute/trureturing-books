@@ -92,6 +92,17 @@ $$
 
 Redraw the ordinate independently on each trial. If the ratio of the trial count $m$ to $\sqrt H/\log H$ tends to infinity and its ratio to $H/\log H$ tends to zero, the probability of at least one click tends to one for the timing probe and to zero for the transport probe. This follows from the no-click probability $(1-p)^m$. For example $m=\lfloor H^{3/4}\rfloor$ lies in this window. With a fixed finite spectral band of second moment $\mu_2>0$, the two single-trial probabilities are instead asymptotic to $\mu_2 C_t^2/(4H)$ and $\mu_2 C_J^2/(4H^2)$ by Taylor expansion. The bandwidth, coupling and independent preparation of trials are experimental assumptions in this comparison.
 
+Do rightness and all swap-word overlaps identify the preparation? Write $R,C$ for the row and column swaps. In their common orthonormal basis $e_{\epsilon\eta}=(1,\eta,\epsilon,\epsilon\eta)/2$, with signs $\epsilon,\eta=\pm1$, write $h_{\epsilon\eta}=q\cdot e_{\epsilon\eta}$. The squared coordinates form a probability table. The overlaps with $Rq,Cq,RCq$ are the means of $\epsilon,\eta,\epsilon\eta$ in that table. For positive acute legs the right relation therefore says the covariance is zero. Its exact factorization is
+
+$$
+q\cdot RCq-(q\cdot Rq)(q\cdot Cq)
+=4\big[(h_{++}h_{--})^2-(h_{+-}h_{-+})^2\big].
+$$
+
+Thus in the full sphere the algebraic locus is the union of two Clifford tori. One is the determinant-zero locus of the real unit matrix $(h_{\epsilon\eta})$. It is parametrized by the outer product of two unit plane vectors, with simultaneous negation identified. Equivalently determinant zero is equality of the squared lengths of its projections to the positive and negative eigenspaces of the determinant quadratic form, each a two-plane. The other torus is its reflection under the sign flip of $h_{--}$. At an intersection both products in the formula vanish, forcing one row or one column of the table to vanish. Then at least one of the two programmed legs is projectively trivial. Nonzero acute right corners consequently belong to precisely one branch.
+
+The reflection commutes with both swaps. It preserves the entire Gram matrix of their four-vertex orbit and all arc lengths computed from it. For the normalized integer preparation $B/M$ the reflected spinor is rational as well. Here $h_{--}=(x-y)^2/(2M)=1/(2M)$. The signed AXIOM-Ω comparison $\kappa(q,r)=(1+q\cdot r)/2$ with reference $r=e_{--}$ separates the two preparations by exactly $1/(2M)$. This is the largest possible difference over unit reference spinors, since the chord between the two preparations has length $1/M$. Thus one calibrated reference can resolve a discrete ambiguity invisible to all endpoint readings internal to this square.
+
 ## 3.4.1.1.3.2 Closed gate words at fixed elapsed time {#calibration-ou-native-clock-loops}
 
 `ARGUED` Reading the intermediate instructions can change a Hopf phase even when a whole word acts as the identity. Use gate $30$, with left rotor $L=(1+i+j+k)/2$ and right rotor $\bar L$, so it sends $q$ to $LqL$. Three repetitions restore every input since $L^3=-1$. At input $q=1$ put $u=(i+j+k)/\sqrt3$. The gate visits $1,L^2,L^4,1$ in order, advancing each time through the short arc of angle $2\pi/3$ on the oriented great circle $e^{tu}$. Along that circle the reference Hopf connection reads $\langle u,i\rangle\,dt=dt/\sqrt3$. One full word has
