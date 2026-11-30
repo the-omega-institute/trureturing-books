@@ -238,6 +238,18 @@ If all times agree, differentiation in the starting angle gives $P(A-B\cos\phi)=
 
 If the degree of $p$ is independently bounded by $m$, then $2m+1$ equally spaced starting angles at each probe radius suffice for exact identification. Indeed $P(A+B\cos\theta)$ is a trigonometric polynomial of degree at most $m$, and its moving semicircle integral obeys the same degree bound. The samples thus determine $S_a$. The precision with noisy data still depends on the probe radii. When the radii coincide, the preceding single-radius example again gives identical readings.
 
+`ARGUED` Which probe radii identify an analytic radial clock with no degree bound? Fix the same boundary center and suppose the density has the form $w(z)=p(|z|^2)$, with $p$ real analytic on the entire positive half-line and continuous at zero. Put $A_j=\rho^2+a_j^2$. Three probe radii $a_1<a_2<a_3$ determine $p$ uniquely from exact absolute times at all orientations if
+
+$$
+\frac{a_3^2-a_1^2}{a_2^2-a_1^2}\notin\mathbb Q .
+$$
+
+In fixed length units one choice is $a_1^2=1,\ a_2^2=2,\ a_3^2=1+\sqrt2$.
+
+Let $P$ be the difference of two densities. Agreement of times at each radius makes it symmetric about $A_j$ on an open interval. Real analyticity extends this identity to $0<x<2A_j$. For $j>1$, reflecting first about $A_1$ and then about $A_j$ gives $P(x)=P(x+2(A_j-A_1))$, first for $0<x<2A_1$ and then by continuation for $x>0$. Use the first positive period to extend the function to the real line. The integer combinations of the two periods are dense, so continuity forces $P$ to be constant. Any one absolute time fixes that constant.
+
+Conversely, suppose the differences $A_j-A_1$ for a finite set of radii are all integer multiples of some $d>0$. Distinct positive analytic densities then give identical records even if the density at the disk center is also measured. For $k$ radii take the $k+2$ functions $\cos(n\pi(x-A_1)/d)$, $1\le n\le k+2$. They are linearly independent and symmetric about every $A_j$. Every linear combination has a moving semicircle integral independent of the starting angle at each radius. Setting each integral to zero and imposing $P(0)=0$ gives only $k+1$ homogeneous linear conditions, leaving a nonzero solution. The functions are bounded, so $1+\epsilon P(|z|^2)$ is everywhere positive for sufficiently small $|\epsilon|$. Every pair of distinct probe radii falls into this case. Uniqueness here uses exact readings and analyticity on the full half-line. Finite precision requires a separate stability estimate.
+
 `ARGUED` Four orientations can test the common metric even when the clock's harmonic factor is unknown. Fix $0<p<1$ and replay the experiment in four successive quarter-turn orientations about one center. Let $\overline D_R$ be the mean of the four outer-minus-inner durations. For a four-times continuously differentiable clock density $w$,
 
 $$
