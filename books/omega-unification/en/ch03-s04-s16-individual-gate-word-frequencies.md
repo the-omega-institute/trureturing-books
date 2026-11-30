@@ -1,0 +1,26 @@
+# Frequencies of Individual 64-Gate Words
+
+## Sharp-cutoff zero-ordinate sampling {#ou-six-prime-individual-gate-words}
+
+`ARGUED` Assume classical RH and use the zero distribution $\mu$ of the six-prime gate-word law. Let $E$ be the event for one prescribed complete 64-gate word of length $d$. In each coordinate the $d$ cosine signs select one interval of length $2^{-d}$ in the folded coordinate $u=2\operatorname{dist}(x,\mathbb Z)$. On the circle this gives two reflected arcs, each of length $a=2^{-d-1}$, with cosine ties assigned to the nonnegative sign. If the reflected arcs meet at a folding point that belongs to the event, assign it to one arc. Thus $E$ is the union of at most $2^6$ axis-aligned boxes with disjoint endpoint assignments, each of side length $a$ in all six coordinates. Its Haar mass is $64^{-d}$.
+
+Let $K$ be the six-dimensional product kernel used in the gate-word law, with bandwidth $H\asymp\log T$. [Earlier gate-word smoothing estimate](ch03-s04-poisson-preparations-and-clock-readouts.md). The density of $\mu*K$ is uniformly $1+O(1/\log T)$. A shift $Z$ drawn from $K$ has a fixed positive probability of $\|Z\|_\infty\le H^{-1}$. On this event any box $B$ of side lengths $b_1,\ldots,b_6$ shifts into its enlargement by $H^{-1}$ in each coordinate. Consequently
+
+$$
+\mu(B)\ \ll\ \prod_{j=1}^6(b_j+H^{-1}).
+$$
+
+Take one box $Q$ of $E$ and fix the displacement $Z=z$. Shift one coordinate at a time. At the $i$th step, membership can change only in two end strips of width at most $2\|z_i\|$. The other five tests are intervals of length $a$ in the original coordinates, some translated. Closed strips cover the endpoints as well. The box bound and $\mathbb E\|Z_i\|\ll H^{-1}$ therefore give
+
+$$
+\left|\mu(Q)-(\mu*K)(Q)\right|
+ \ll H^{-1}(a+H^{-1})^5.
+$$
+
+When $\log T\ge C2^d$, we have $a\gtrsim H^{-1}$, so the bound is $O(a^5/H)$. Integrating the smoothed density gives $a^6(1+O(1/\log T))$ for the box. Summing over at most $2^6$ boxes gives the word frequency, counted with analytic multiplicity,
+
+$$
+\mu(E)=64^{-d}\bigl(1+O(2^d/\log T)\bigr).
+$$
+
+The constant is uniform in the word and depth. A sufficiently large fixed $C$ gives every full word mass at least $64^{-d}/2$. Applying the box estimate to the middle half of each folded interval gives core mass $2^{-6}64^{-d}(1+O(2^d/\log T))$. A larger constant $C$ makes this at least $2^{-7}64^{-d}$. Each folding map is $2$-Lipschitz, so this part of the event preserves the entire word under coordinate phase errors smaller than $2^{-d-3}$. Individual zero multiplicity is $O(\log T)$, hence the stable part for each word contains at least $cT64^{-d}$ distinct ordinates. If a word needs at most $R$ repeated preparations, $T\ge C'R64^d$ is an additional sufficient condition. [Zero counting and the multiplicity bound](ch03-riemann-zeros-fejer-and-landau.md)
