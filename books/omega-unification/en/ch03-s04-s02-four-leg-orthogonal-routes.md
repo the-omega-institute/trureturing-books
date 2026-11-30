@@ -649,6 +649,23 @@ $$
 
 Their second-moment matrix is $I/3$, which proves this equality for every pair of candidate rotations. If two candidates fit the same noisy data with root-mean-square chord errors at most $\eta$ each, their projective spinor distance satisfies $\sin d\leq\sqrt{3/2}\,\eta$ by the triangle inequality for the stacked readings. This test compares projective orientation; once the orientation has been fitted, a positive overlap with the known initial lift fixes the representative sign.
 
+A constant-speed arrival difference can be recovered from a scalar arithmetic readout if the detector gain is calibrated in a particular way. Keep the same signed ordinate $\Gamma$ on both routes of one trial and multiply its phase by an independent random gain $Y$ with density $e^{-y}$ on $y>0$. Let $x=\kappa(L-c)/v$ denote the nonnegative phase delay, with known conversion $\kappa>0$. The mean cosine is
+
+$$
+M(x)=\mathbb E\cos(Y\Gamma x)=\mathbb E\frac{1}{1+\Gamma^2x^2}.
+$$
+
+After integrating over $Y$, every nonzero ordinate contributes a strictly decreasing function of $x$. For the full RH spectrum $M$ is continuous, falls from one to zero, and hence identifies the arrival difference and the unordered leg lengths at known $c,v$. If the phase is instead driven only by the cumulative logarithmic clock, the same right comparison gives $M(0)=1$. The detector must specify which elapsed time drives its phase.
+
+For a centered Poisson preparation of width $a>0$, write $Z_a=\sum_\gamma a/(a^2+\gamma^2)$, counting signed ordinates with multiplicity. Conditional on RH this normalizer is the real part of the completed zeta logarithmic derivative at $1/2+a$, in the convention of the [Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). Put $b=1/x$ for $x>0$. A partial fraction decomposition of the two even kernels gives
+
+$$
+M(x)=\frac{b^2-ab Z_b/Z_a}{b^2-a^2}\quad(b\ne a),\qquad
+M(1/a)=\tfrac12\left(1-\frac{a Z'_a}{Z_a}\right).
+$$
+
+Indeed the two sums of reciprocal quadratics are $Z_a/a$ and $Z_b/b$. At equal widths the derivative limit gives the second expression. This choice of a centered preparation and randomized gain is an apparatus model; the formula evaluates its full-spectrum signal without selecting a finite list of zeros.
+
 ## Linear readouts of open and closed paths {#ou-linear-right-observers}
 
 `ARGUED` What can a finite-dimensional linear detector preserve under every right replacement? Fix a base axis and consider **closed** routes in the continuous-preparation model. Assume the detector returns a matrix on a fixed complex inner-product space, is invariant under each allowed right replacement, multiplies matrices under concatenation, and returns the identity on a zero-time wait. Assume also that its readings on positive-lift loops tend to the identity as their cost decreases to zero. By the preceding classification its reading depends only on the total cost $t$ and the lift bit $b\in\{0,1\}$. Both bits occur at every $t>0$ by the endpoint reach construction, which allows arbitrarily many legs. The detector has exactly the form
