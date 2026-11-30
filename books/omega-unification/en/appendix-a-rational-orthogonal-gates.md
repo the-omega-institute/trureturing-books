@@ -282,6 +282,24 @@ $$
 
 The broken route has an exact right angle at its junction, and each route takes time $K\log(1387/900)$. Now conjugate every negative-component left factor by the same $u=q\bar r$. For these three gates, if $B$ is the right factor then the reference left factor is $rB\bar r$, making the implemented left factor $qB\bar q$. Each implemented gate fixes $q$, so each route takes zero time. Both calibrations satisfy equality of the one-step and two-step endpoints and equality of their times. The AXIOM-Ω comparison of the terminal spinor with an independently prepared initial state, $(1+g)/2$ in the reference calibration, reads $2287/2774$ there and $1$ in the implemented calibration. This absolute reading detects the shared calibration change missed by the relative route comparison.
 
+`ARGUED` Which preparations can stand still for this pair of gates under one fixed calibration? Let unit spinors $u,v$ conjugate the negative-component left and right factors respectively. The two distinct gates above both fix the input $q$ exactly when
+
+$$
+q=\pm u r\bar v .
+$$
+
+Indeed, $\bar v\bar q u r$ must commute with both right trigram factors. Their imaginary axes are nonparallel, so quaternion commutation forces this unit spinor to be real. Substitution gives the converse. Thus one fixed calibration allows only this antipodal pair of stationary preparations. Repeating the experiment on a second independently prepared real ray distinct from the first tests the common-stationarity assumption.
+
+Let $\beta(w)=2\arccos|\Re w|$ be the principal spatial angle of a unit spinor. The minimum total angle $\beta(u)+\beta(v)$ needed to make a specified $q$ stationary is exactly $\beta(q\bar r)$, and the minimum of $\max(\beta(u),\beta(v))$ is half that value. The spatial rotation of $q\bar r$ factors as the rotation of $u$ times that of $r\bar v\bar r$. The triangle inequality for rotation distance gives the lower bound. Splitting a shortest axis-angle rotation into two halves about its axis and assigning them to $u$ and $r\bar v\bar r$ attains equality.
+
+Let $a$ be the common leg angle in the [real equal-leg right-turn family](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes), and set $s=\cos a$. Here $q=rp_s$ and $\Re p_s=\sqrt{s(1+s)/2}$, so
+
+$$
+\beta(q\bar r)=2\arccos\sqrt{s(1+s)/2}\sim\sqrt3\,a .
+$$
+
+At every positive scale a calibration makes the implemented time vanish for both routes, and the minimum total angle of that calibration tends to zero with the arcs. The reference logarithmic clock reads $-2K\log s\sim Ka^2$ on both routes. Requiring common calibration across scales makes the stationary-input criterion directly testable with distinct preparations.
+
 `MODEL` If the signed endpoints agree exactly in both calibrations, can the zero-spectrum clock distinguish their elapsed times? Return to the experiment with $17$ reachable reference states. Prepare $q=(3-i-j-k)/\sqrt{12}$, use the unit lift $u=(4-j+k)/\sqrt{18}$ for the negative component's left frame, and retain the reference right frame. In each block choose one of the following four-step programs with equal probabilities: $(30030,30030,30030,30030)$, $(195,154,30030,30030)$, or $(195,1,30030,154)$. Every block returns to $q$ in both calibrations with positive overlap at every step. Its implemented time is zero. In the reference calibration the three times in units of $K$ are $0,A,A+B$, where
 
 $$
