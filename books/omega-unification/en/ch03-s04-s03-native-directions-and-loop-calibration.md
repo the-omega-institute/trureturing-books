@@ -39,6 +39,32 @@ The dot product of the two right axes differs from that of the left axes by less
 
 `CERT` Recording the gates inside a word can reveal an intermediate vertex far from the limiting center. In the native right-corner preparation tending to $1$, insert three copies of gate $30$ before the first leg. With $L=(1+i+j+k)/2$, this gate acts by $q\mapsto LqL$. Since $L^3=-1$, the three insertions compose to the identity on every input. After the first insertion the spinor tends to $L^2$, at chord distance $\sqrt3$ from $1$, and its fixed-axis Hopf direction tends to $k$ from an initial limiting direction $i$. Computing transport gate by gate therefore requires the internal instructions and their arcs.
 
+How small can an exact right corner be when a rational projective preparation is specified by primitive integer coordinates? Let $A,B,C\in\mathbb Z^4$ represent its successive vertices, choose acute lifts and bound their coordinate magnitudes by $H$. Both legs must have positive length. With leg angles $a,b$, the right relation gives
+
+$$
+\tan a\tan b=\frac{\|B\|\,\|A\wedge B\wedge C\|}{(A\cdot B)(B\cdot C)}
+\geq\frac{1}{8H^3}.
+$$
+
+Indeed the tangent projections of $A,C$ at $B$ are perpendicular. The norm of their exterior product times $\|B\|$ equals the volume of the integer triple, which is at least one because a nonzero integer minor has magnitude at least one. The remaining bound uses $\|A\|,\|B\|,\|C\|\leq2H$. The clock cost is at least $K\log(1+\tan a\tan b)$ by $(1+\tan^2a)(1+\tan^2b)\geq(1+\tan a\tan b)^2$.
+
+The exponent of $H$ is sharp for freely selectable rational projective vertices. For an integer $m\geq2$ append a zero fourth coordinate to
+
+$$
+A=(m,1-m^2,-m^2),\qquad B=(m,-m^2,-m^2-1),\qquad
+C=(m-1,m-m^2,m-m^2-1).
+$$
+
+Each vector is primitive since two of its coordinates differ by one. At $H=m^2+1$ their adjacent overlaps are positive and $(A\cdot B)(B\cdot C)=\|B\|^2(A\cdot C)$. Expansion gives $\tan^2a=1/[m^4(2m^2+1)]$ and $\tan^2b=1/[(m^2+1)(2m^2-2m+1)^2]$, so $H^3T/K\to3/8$. Successive witness heights have ratio tending to one, which also gives an order $H^{-3}$ upper bound for every sufficiently large height budget.
+
+Native words enforce a stronger restriction. Choose the primitive middle representative $B$, put $N=\|B\|^2$, and take $P,R$ equal to twice the backward and forward native images of $B$ with the acute lift signs. Hurwitz multiplication keeps each image in the Hurwitz order. Thus $P,R$ are integral with uniform parity within each vector, and $P\cdot R$ is even. Write $u=2N-P\cdot B$ and $v=2N-B\cdot R$, both positive integers. The right relation implies $N\mid uv$. If $N$ is odd, each left or right image has norm squared $N$, so $P,R$ may each have even or odd coordinates. If $P$ has even coordinates then $u$ is even, and similarly for $R,v$. If both are odd-coordinate vectors then $P\cdot B$ and $B\cdot R$ are odd, which would make their product odd while $N(P\cdot R)$ is even. Hence $2N\mid uv$ for odd $N$. For even $N$ the same divisibility follows directly by expanding $(P\cdot B)(B\cdot R)=N(P\cdot R)$ and using $P\cdot R$ even. Therefore
+
+$$
+T/K\geq(u+v)/(2N)\geq\sqrt{2/N}\geq1/(\sqrt2 H).
+$$
+
+This lower bound applies to native words of arbitrary length when each word is recorded as a single endpoint leg.
+
 ## 3.4.1.1.3.2 Closed gate words at fixed elapsed time {#ou-native-clock-loops}
 
 `ARGUED` Reading the intermediate instructions can change a Hopf phase even when a whole word acts as the identity. Use gate $30$, with left rotor $L=(1+i+j+k)/2$ and right rotor $\bar L$, so it sends $q$ to $LqL$. Three repetitions restore every input since $L^3=-1$. At input $q=1$ put $u=(i+j+k)/\sqrt3$. The gate visits $1,L^2,L^4,1$ in order, advancing each time through the short arc of angle $2\pi/3$ on the oriented great circle $e^{tu}$. Along that circle the reference Hopf connection reads $\langle u,i\rangle\,dt=dt/\sqrt3$. One full word has
