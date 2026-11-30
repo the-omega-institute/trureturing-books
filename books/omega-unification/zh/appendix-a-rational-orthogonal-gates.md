@@ -405,6 +405,17 @@ $$
 
 由单旋转迹确定 $\theta$ 后，这个带符号的迹差就恢复整个允许角度范围内的共同共轭类。
 
+**只保留带符号的迹差。** 写 $a=\cos^2(\theta/2)\in[A,B]\subset(0,1)$ 与 $x=\cos\alpha\in[-1,1]$。带符号的迹差除以 $16$ 后为 $a(1-a)x$。设单旋转迹的误差至多为 $\varepsilon_s$，两项乘积迹的误差各至多为 $\varepsilon$。令 $\eta=\varepsilon_s/2$、$\nu=\varepsilon/4$。在 $[A,B]$ 上，$|a-1/2|$ 的最小值和最大值分别记为 $r_0,r_1$。令 $m=1/4-r_1^2$ 和 $M=1/4-\max(r_0,r_1-\eta)^2$。只读单旋转迹和压缩后的迹差时，$x$ 的精确极小极大误差为
+
+$$
+\begin{cases}
+\tfrac12\!\left(1-\dfrac{m-\nu}{M}\right), & \nu\le m,\\[4pt]
+\min\!\left(1,\dfrac{\nu}{2m}\right), & \nu\ge m.
+\end{cases}
+$$
+
+两个状态可以共用报告，当且仅当角参数相差至多 $\eta$，归一化迹差相差至多 $\nu$。固定两项形如 $a(1-a)$ 的权重 $q\le Q$，最宽的一对将较小权重的轴点积取为一，另一项取为 $\max(-1,(q-\nu)/Q)$。当 $\nu\le m$ 时，最优的较小权重是 $m$，配上可达的最大权重 $M$。当 $\nu\ge m$ 时，两状态在权重为 $m$ 的同一个角上取等。可行轴点积区间的中点估计实现最宽间隔的一半。即使两项乘积迹都精确，只要 $M>m$，角标定的不确定性仍会使压缩迹差产生正误差。 [精确误差与取等构造](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288409481)
+
 若比较的两对旋转的共同角分别为 $\theta,\theta'$，且 $\theta+\theta'<\pi$，任一共同配准下的对应轴夹角 $\eta_1,\eta_2$ 都满足 $\eta_1+\eta_2\ge|\alpha-\alpha'|$。把两对的平分线和有向法向对齐，就有 $\eta_1=\eta_2=|\alpha-\alpha'|/2$。对应旋转的角距离 $\delta$ 满足 $\sin^2(\delta/4)=\sin^2((\theta-\theta')/4)+ss'\sin^2(\eta/2)$，其中 $s'=\sin(\theta'/2)$。这是两个提升的内积公式，且该内积至少为 $\cos((\theta+\theta')/2)>0$。因此 $\delta$ 随 $\eta$ 递增，平分线配准恰好最小化两个对应旋转的最大角距离，最小值为
 
 $$
