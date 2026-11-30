@@ -196,6 +196,15 @@ Can the equivalence itself select an isotropic additive reading for small orthog
 
 Equal legs alone give only $f(2x)=2f(x)$. Even an increasing continuous reading can obey this law and fail unequal-leg additivity, as shown by $f(x)=x[1+0.01\sin(2\pi\log_2x)]$ for $x>0$, with $f(0)=0$. Under the stronger unequal-leg condition the nonzero reading has $T(a)\sim Ka^2/2$ near zero and diverges as $a$ approaches $\pi/2$. Subdividing a fixed geodesic arc into $N$ collinear equal parts gives $NT(a/N)\to0$. The unique reading therefore assigns an additive value to orthogonal composition. Ordinary elapsed time under arbitrary subdivision needs another physical rule.
 
+`ARGUED` The total orthogonal reading and a transported tangent together determine how the reading splits across two legs. On the unit round sphere take a right triangle with leg angles $0<a,b<\pi/2$. Use $x=-K\log\cos a$, $y=-K\log\cos b$, with $K>0$ calibrated, and read $U=x+y$ on the direct arc. Let $\Phi$ be the magnitude of the Levi-Civita rotation around the two legs and the reversed direct arc, measured in their great sphere. Its spherical excess obeys $\tan(\Phi/2)=\tan(a/2)\tan(b/2)$. Substituting the readings gives
+
+$$
+\cos\Phi=\frac{\cosh((x-y)/(2K))}{\cosh(U/(2K))},\qquad
+|x-y|=2K\operatorname{arcosh}\!\left(\cos\Phi\,\cosh(U/(2K))\right).
+$$
+
+Thus $U,\Phi$ recover the two leg readings up to exchange. At fixed $U>0$ the largest rotation is $\Phi_*=\arccos(1/\cosh(U/(2K)))$, attained exactly at equal readings. Close to balance, $\Phi_*-\Phi\sim (x-y)^2/[8K^2\sinh(U/(2K))]$. Recovering a small imbalance from the rotation has a square-root error scale there. This uses a calibrated connection and the orthogonally additive reading on the arcs.
+
 The clock composition has a measurable dependence on how the zero is sampled. Use $K=1$ and choose two equal orthogonal legs with $-\log\cos a=\omega$. In the native four-center preparation the direct mean phase is $F(2\omega)$. The two legs have the same mean phase product if they share an ordinate. Redrawing an independent ordinate on each leg instead gives $F(\omega)^2$. The modulus of the difference lies between $0.0097849$ and $0.0097850$. This `CERT` interval keeps each component's own central atom and bounds the whole remaining signed spectrum. The sampling choice is a physical input that can be tested with this pair of routes.
 
 More generally, a discrete clock using more than one distinct ordinate cannot factor the separately averaged phases for every pair of positive clock increments. If $F(x+y)=F(x)F(y)$ for every pair, continuity and $F(0)=1$ force the modulus to be an exponential in $x$. It has no zeros because any zero would give zeros at repeated halvings approaching the origin. The arbitrarily late returns of a discrete clock then force the exponential rate to vanish. Unit modulus for every $x$ forces the support to consist of a single ordinate. Thus a nondegenerate shared spectral clock can preserve path composition record by record while correlations survive in the averaged readout.
