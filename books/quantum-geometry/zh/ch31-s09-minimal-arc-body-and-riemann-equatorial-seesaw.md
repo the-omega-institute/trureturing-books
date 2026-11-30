@@ -82,6 +82,10 @@ $
 
 若复数读数可受欧氏误差至多 $\eta$，所有可行真高度的读数两两相距至多 $2\eta$。取可行高度的最大值与最小值的中点，最坏绝对误差至多为 $\tfrac12G_T^{-1}(\min(2\eta,G_T(T)))$。把达到最大间隔的两个真读数取中点，恰能在同一噪声预算下同时产生这两个真高度，故这也是最优最坏误差。固定 $T$ 并令噪声趋于零，误差首项为 $(4T^2+1/4)\eta$。只允许有限目录内的真高度时，公式改用目录内读数距离不超过 $2\eta$ 的最大高度间隔的一半，估计值仍可取实数。 [误差推导与目录复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7266986544)
 
+将太极 S 弧的平面中心反演沿此坐标图的两个横向坐标延伸，得到 $(u,w)\mapsto(1-u,-w)$。谱反射 $(u,t)\mapsto(1-u,t)$ 则保留 $w=h(u)q(t)$，所以两种读出相距 $2h(u)$。在赤道上，即使允许从同一正谱高带另选一个高度，两类读出的最小距离也是 $h(1/2)\sqrt{4-C_T^2}$，其中 $C_T=|q(T)-q(2T)|$。这是因为 $|q(t)+q(t')|^2=4-|q(t)-q(t')|^2$，而单调的凯莱幅角在带端点给出最大弦长。两类读出共用一个欧氏误差预算时，半个最小距离恰为能产生共同观测的阈值。 [太极 S 弧中心反演](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2) · [距离推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7267347622)
+
+若横向只读出对径等价类 $[q]=\{q,-q\}$，两种反射的读出相同。整个紧化谱轴上，每个类把 $t$ 与 $-1/(4t)$ 配成一对，零与无穷远也配成一对。给定正谱高带 $[T,2T]$ 时，每个类至多有一个带内代表。由于 $4D(T)D(2T)-9T^2=(4T^2-1/2)^2$，带内原弦长至多 $2/3$，所以商弦长 $\min(|q(t)-q(t')|,|q(t)+q(t')|)$ 与原弦长处处相等。允许带噪读数取任意复平面对径类时，两个真读数仍在其商弦长至多为 $2\eta$ 时共享观测。因此带内的最优最坏谱高误差保持原式。 [商弦长与误差推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7267387791)
+
 若进一步把 $\arg q(t)=2\arctan(1/(2t))$ 指定为弧面体的步长，当 $t\to\infty$，[§29.5](ch34-s04-infinitesimal-trihedron.md#sec-ch34-4-2) 的时间线奇异值渐近于 $1/(2\sqrt2\,t^2)$。这里，谱高误差来自复数读数，时间线误差来自同一标定框架中的两枚旋转矩阵。两项有限估计独立于 AXIOM-Ω。RH 将实际零点的凯莱像放到所用单位圆上，步长指定和共同框架仍是模型条件。 [凯莱步长标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7267022581)
 
 两座看似相隔千里的几何与算术结构，沿着 **`0 · 1/2 · 1` 三锚对称骨架**呈现出分毫不差的三重对应：
