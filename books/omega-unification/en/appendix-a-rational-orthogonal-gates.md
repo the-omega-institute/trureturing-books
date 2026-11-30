@@ -332,6 +332,30 @@ The axis conditions are nonvanishing conditions for finitely many polynomials. T
 
 This open set contains finite-order relative rotations arbitrarily close to the two native pairs. If $d$ has order $q$, the single difference at $L=q$ kills right weight $q$, so products of differences miss right weight $2q$. The summed energies still recover all Haar moments when the finite conditions hold. The result establishes identifiability for each bandwidth. The inverse amplification of readout errors also depends on the smallest singular value of the finite-dimensional map.
 
+### How Summed-Energy Error Affects the Haar Moments {#ou-s3-native-energy-moment-stability}
+
+`ARGUED` Choose a real Haar-orthonormal basis $f_i$ of $V_L$. The difference between the moments of two frame distributions on $V_{2L}$ has a unique representative $h$ under the Haar inner product. Both distributions have mass one, so $h$ has mean zero. Their polarized energy error is the matrix $A^*h=(\langle h,Q(f_i,f_j)\rangle_{\mathrm{Haar}})_{ij}$, where $A(M)=\sum_{ij}M_{ij}Q(f_i,f_j)$ and matrices carry the Frobenius norm.
+
+Write $K_L(t)=\sum_{\ell=0}^L(2\ell+1)\chi_\ell(t)$, where $\chi_\ell$ is the spin-$\ell$ character. The reproducing identity $\sum_i f_i(x)f_i(y)=K_L(x^{-1}y)$ gives $AA^*$ the integral kernel $k_L(x^{-1}y)$, with
+
+$$
+\begin{aligned}
+C_{rs}(t)&=K_L(t)-K_L(r^{-1}t)-K_L(ts)+K_L(r^{-1}ts),\\
+k_L(t)&=\sum_{r,s\in\{d,e\}} C_{rs}(t)^2 .
+\end{aligned}
+$$
+
+The first expression is the inner product of two vectors of difference readings. Summing over each of the two basis indices gives its square. Left-translation invariance splits $AA^*$ into spin blocks. The spin-$j$ block is $B_j=\int k_L(t)D_j(t)\,dt$, with one copy per left index, where $D_j$ is the spin-$j$ unitary representation and the integral uses Haar probability. For the two native loop pairs, the spanning result above makes the blocks positive definite for integer $L\ge2$. Put $\lambda_*=\min_{1\le j\le2L}\lambda_{\min}(B_j)$. Then
+
+$$
+\|h\|_{L^2(\mathrm{Haar})}\le
+\frac{\|A^*h\|_{\mathrm F}}{\sqrt{\lambda_*}} .
+$$
+
+A real mean-zero eigenfunction at the smallest eigenvalue attains equality. Adding a sufficiently small multiple of it to the Haar density produces a probability density. If the only data bound is a summed-energy error at most $\eta$ for every unit readout, the symmetric matrix $A^*h$ has operator norm at most $\eta$. The constant readout lies in its kernel, so $\|A^*h\|_{\mathrm F}\le\sqrt{\dim V_L-1}\,\eta$. At bandwidth one, the common normal to the two relative rotation axes gives three unidentifiable directions. [Exact bandwidth-one example](#ou-s3-native-combined-spin-one-obstruction)
+
+For both loop pairs, the floating-point calculation puts the smallest eigenvalue in spin $2L$ for $2\le L\le8$. At $L=2,6,8$, the Frobenius error multiplier $1/\sqrt{\lambda_*}$ is about $0.98233,0.33870,0.55945$, respectively. With the constant moment excluded, the condition number is about $11.255$ at $L=2$ and $69.93$ at $L=8$. The block integrals use equally spaced samples in each of two phase angles and Gauss–Legendre quadrature in the uniform radial variable. The integrands have total quaternion degree at most $8L$, and the zero phase modes have radial degree at most $4L$. Two quadrature grids gave matching results. At bandwidths one and two, a direct calculation with orthonormalized homogeneous polynomials also reproduced the full spectrum, with maximum absolute eigenvalue difference below $4.3\times10^{-13}$.
+
 ## Nine equal-weight frames reproduce the bandwidth-one comparison energies {#ou-s3-native-combined-spin-one-obstruction}
 
 `ARGUED` Let $m$ be Haar probability on $SO(3)$ and let $u,v$ be unit axes of the relative rotations $d,e$. Take a unit vector $\nu$ perpendicular to both axes and any unit vector $a$. Write $H(X)=a^{\mathsf T}X\nu$. For a real bandwidth-one readout $F(X)=a_0+\operatorname{tr}(M^{\mathsf T}X)$, sum the squared differences at the same reference frame $X$.

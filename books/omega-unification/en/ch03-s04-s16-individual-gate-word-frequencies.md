@@ -24,3 +24,18 @@ $$
 $$
 
 The constant is uniform in the word and depth. A sufficiently large fixed $C$ gives every full word mass at least $64^{-d}/2$. Applying the box estimate to the middle half of each folded interval gives core mass $2^{-6}64^{-d}(1+O(2^d/\log T))$. A larger constant $C$ makes this at least $2^{-7}64^{-d}$. Each folding map is $2$-Lipschitz, so this part of the event preserves the entire word under coordinate phase errors smaller than $2^{-d-3}$. Individual zero multiplicity is $O(\log T)$, hence the stable part for each word contains at least $cT64^{-d}$ distinct ordinates. If a word needs at most $R$ repeated preparations, $T\ge C'R64^d$ is an additional sufficient condition. [Zero counting and the multiplicity bound](ch03-riemann-zeros-fejer-and-landau.md)
+
+## Stable Gate Words Within One Poisson Width {#ou-poisson-stable-words-in-finite-window}
+
+`ARGUED` Assume classical RH. Let $T\le U\le2T$ and $0<a\le\sqrt T$, and use the Poisson distribution of signed zero ordinates counted with analytic multiplicity. At width $w$, the weight is proportional to $P_w(t)=w/[\pi(w^2+t^2)]$, where $t=\gamma-U$. Write $Z_w$ for the normalizer and $H_w=\lfloor\log(w/(48\log\log T))/\log 30030\rfloor$ for the bandwidth. Suppose $H_a\ge C2^d$ for a sufficiently large fixed $C$. Then the same interval $[U-a,U+a]$ contains at least $ca64^{-d}$ distinct stable ordinates for every complete word of depth $d$. Stability here means that the entire word survives a circle phase error below $2^{-d-3}$ in each initial coordinate. [Poisson smoothing estimates](ch03-s04-poisson-preparations-and-clock-readouts.md)
+
+Use a second width $b=a/32$. The floor formula gives $H_b\ge H_a-1$, so increasing $C$ ensures sufficient bandwidth at both widths. Fix a word and retain the middle half of each of its six folded intervals. Call this phase event $E_*$, of Haar mass $m_*=2^{-6}64^{-d}$. For $w=a,b$, the smoothed density is uniformly $1+O(1/\log T)$. The box estimate above gives $E_*$ Poisson mass $m_*(1+O(2^d/H_w+1/\log T))$. For sufficiently large $C,T$, both masses lie in $[m_*/2,3m_*/2]$ and $Z_a/Z_b\le2$.
+
+For $|t|\ge a$, the two kernels satisfy
+
+$$
+\frac{P_b(t)}{P_a(t)}
+=\frac1{32}\frac{a^2+t^2}{a^2/32^2+t^2}\le\frac2{32}.
+$$
+
+The narrower distribution therefore assigns at most $(4/32)(3m_*/2)$ to the part of $E_*$ outside the window, leaving at least $m_*/4$ inside. The window lies at positive height. Riemann–von Mangoldt counting bounds the multiplicity of any one ordinate there by $O(\log T)$. Since $P_b(t)\le1/(\pi b)$ and $Z_b$ is comparable to $\log T$, the narrower distribution gives each distinct ordinate total mass $O(1/a)$. Dividing the retained mass by this bound gives the stated count. If any complete word occurs at most $R$ times, the additional condition $a\ge C'R64^d$ suffices to select distinct ordinates for all repetitions in the same window. [Zero counting and the multiplicity bound](ch03-riemann-zeros-fejer-and-landau.md)
