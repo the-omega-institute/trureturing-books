@@ -175,11 +175,11 @@ PR 在实际合并树上按相对第一父提交的文件变化选择任务；�
 5. **需要新定理时先上游、后回写。** 最强的正确陈述尚无冻结声明时，先在 `trureturing` 按其规则形式化并冻结（[theorem-formalize](skills/theorem-formalize/SKILL.md)），再回写本书；在此之前正文按现有证据标注，不提前升级标签。上游判定只是已有结果的改写、不新增声明的，正文保持 `手工推导` 或直接引用已有冻结声明。
 6. **逐条交代。** 每处实质更正在 PR 描述中按“原文 → 改后 → 为何为真 → 依据”列出，补引用与改标签分列；中文先改，英文同位置对齐，环境序列不变。可视化与静态图的图注随其页面一并修改，口径与正文一致。
 
-## 14. 已知外部形式化事实：黎曼猜想（RH）与狄利克雷广义黎曼猜想（GRH）
+## 14. 经典 RH 与狄利克雷 GRH 的冻结定理及原证明
 
 **经典黎曼猜想（RH）**与**全体狄利克雷 $L$ 函数的广义黎曼猜想（Dirichlet GRH）**均已有 Lean 证明。本书引用 `trureturing@dev` 中对应的冻结声明，并保留原版证明与独立重放的出处。
 
-2026 年 11 月 21 日，Lean 与 Mathlib 社群发表了由 Lean FRO 和 Mathlib Initiative 背书的联合声明，认证 Alpöge 对经典黎曼假设的命题与证明均正确。两种独立工具 `comparator` 和 `con-leche --compare` 均确认库中所证命题与仅导入 Mathlib 时陈述的 `RiemannHypothesis` 完全一致。[Lean 与 Mathlib 社群联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+2026 年 11 月 21 日，Lean 与 Mathlib 社群发表了由 Lean FRO 和 Mathlib Initiative 背书的联合声明，确认 Alpöge 的证明正确，且其结论正是 Mathlib 的经典黎曼猜想。两种独立工具 `comparator` 和 `con-leche --compare` 均确认库中所证命题与仅导入 Mathlib 时陈述的 `RiemannHypothesis` 完全一致。[Lean 与 Mathlib 社群联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [社群仓库中的终端声明](https://github.com/leanprover-community/riemann-hypothesis/blob/56213504fa5f5b758a85fd6d8aa19df1db58ce1b/src/Main.lean#L9)
 
 经典黎曼猜想与狄利克雷广义黎曼猜想的 Lean 形式化主仓库由 Lean 社群维护。[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
 
