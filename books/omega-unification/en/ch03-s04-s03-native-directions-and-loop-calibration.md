@@ -135,6 +135,16 @@ In the Hopf chart of §38.18, $k(z)=2/(1+|z|^2)^2$. A compatible clock is $w_*(z
 
 For the radial solution $w_*$, compare an outer semicircle of radius $R$ centered at the origin with the inner pair. Fix $0<p<1$ and set $r=pR,s=(1-p)R$. The arclength integral of $|z|^2$ is $\pi R^3$ on the outer arc and $\pi R(r^2+s^2)$ on the inner pair. Integrating $w_*=1-|z|^2/2+O(|z|^4)$ gives outer time minus inner time equal to $-\pi p(1-p)R^3+O(R^5)$. This timing reading distinguishes the radial common metric from constant planar speed.
 
+`ARGUED` A local clock density can be multiplied by the exponential of a harmonic function while preserving curvature. Can timing determine the phase gain without knowing this factor? Suppose $w>0$ is $C^3$ on a neighborhood of the closed disk $|z|\le\rho$ and satisfies $-\Delta\log w=2g/(1+|z|^2)^2$. At each boundary center $x$ take the outward unit normal $n$. Time the outward and inward semicircles of radius $r$ with the same scalar clock $w\,ds$, obtaining $T^+,T^-$. Both diameters run parallel to the boundary tangent there. Set
+
+$$
+G_r(x)=\frac{\pi(T^--T^+)}{2r(T^-+T^+)},\qquad
+\lim_{r\downarrow0}\frac{1}{2\pi\rho}\int_{|x|=\rho}G_r(x)\,ds
+=\frac{g\rho}{1+\rho^2}.
+$$
+
+Expand the density at paired points. Even powers cancel in the numerator, giving $(T^--T^+)/(4r^2)=-\partial_n w+O(r^2)$. The sum satisfies $(T^-+T^+)/(2\pi r)=w+O(r^2)$. Compactness and a positive lower bound make $G_r=-\partial_n\log w+O(r^2)$ uniform on the boundary. By the divergence theorem the integral of this limiting outward-normal reading is the phase curvature flux through the disk. Integrating the specified radial curvature density gives the displayed identity. A harmonic factor leaves this mean unchanged. For $g>0$ at least one boundary direction therefore has a positive limiting normalized mirror timing difference. Whether a single physical clock obeys both the curvature equation and this arc-length timing rule requires experimental calibration.
+
 `ARGUED` Four orientations can test the common metric even when the clock's harmonic factor is unknown. Fix $0<p<1$ and replay the experiment in four successive quarter-turn orientations about one center. Let $\overline D_R$ be the mean of the four outer-minus-inner durations. For a four-times continuously differentiable clock density $w$,
 
 $$
