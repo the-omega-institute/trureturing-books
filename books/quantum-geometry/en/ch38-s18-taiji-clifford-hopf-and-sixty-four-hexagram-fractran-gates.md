@@ -89,6 +89,23 @@ Contrasting this S-divider directly against the flat-tangent causal diamond $\di
 
    **Manual derivation.** Three known times $t_0<t_1<t_2$ allow direct comparisons of the oriented unit tangents without an absolute direction reference. For forward motion at constant positive speed on the S arc, write the tangent angle as $\theta(t)=\omega|t-\tau|$, with join time $\tau$. The three fidelities $\kappa_{ij}=(1+T_i\cdot T_j)/2$ give the angular distances $d_{ij}=\arccos(2\kappa_{ij}-1)$ on a single semicircle without phase wrapping. At least one adjacent time interval lies entirely on a single arm. The larger of the two adjacent angular distances divided by their respective durations is therefore $\omega$, giving planar arclength speed $\omega/4$. If $t_0<\tau<t_2$, the three distances also determine $\tau$ uniquely. For samples confined to one arm, translating the join time preserves every reading within the limits of the finite arc. [Three measurements and the join-time inverse](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7270711317)
 
+   **Worst-case tolerance for reflected join times (manual derivation).** Normalize the endpoint observation times to $0,1$ and fix a known common angular rate $0<\omega\le\pi/2$. The two join times that agree at the endpoints are $\tau=t$ and $\tau'=1-t$ for $0<t<1/2$. An interior observation at $x\le1/2$ represents both time-reversed layouts. The maximum entrywise difference of the three fidelities is
+
+   $$
+   D_x(t)=\sin(\omega\min(x,t))\sin(\omega(1-t-\max(x,t))).
+   $$
+
+   The endpoint comparison is identical. For $t\le x$, the two adjacent comparisons differ by $\sin(\omega t)\sin(\omega(x-t))$ and $\sin(\omega t)\sin(\omega(1-x-t))$, respectively, with the second at least as large. For $t>x$, the first adjacent comparison agrees and the second differs by $\sin(\omega x)\sin(\omega(1-2t))$. These formulas follow from the difference of cosines. The midpoint of the two reports lies in both error balls at radius $D_x(t)/2$, which is therefore the sharp fidelity noise radius for the two candidates.
+
+   Suppose the only prior bound is $t\in[\delta,1/2-\delta]$ for $0<\delta\le1/4$. The interior time $x_*$ that maximizes the worst-case tolerance satisfies
+
+   $$
+   \tan(\omega x_*)=\frac{\sin(\omega(1-\delta))}
+      {\cos(\omega(1-\delta))+2\cos(\omega\delta)} .
+   $$
+
+   Moving $x$ toward $[\delta,1/2-\delta]$ from outside the interval improves the worst-case tolerance. For $x$ in the interval, the product of sines is log-concave in $t$ on $t\le x$, and the gap decreases on $t\ge x$. Thus the minimum lies at one of the two endpoints. The gap $D_x(\delta)$ decreases in $x$, while $D_x(1/2-\delta)$ increases. Their order at the two ends of the interval is reversed. Equating them gives the formula. In the short-arc limit $\omega\to0$, the optimal interior time tends to $(1-\delta)/3$, and the optimal noise radius is asymptotic to $\omega^2\delta(1-\delta)/3$.
+
 2. **$\pi$-Free Area Equipartition by Rigid Central Inversion**: Point-reflection $(u, w) \mapsto (1 - u, -w)$ about the center $(\frac{1}{2}, 0)$ maps the outer disk onto itself and rigidly carries the upper semicircle $(u - \frac{1}{4})^2 + w^2 = \frac{1}{16}$ ($w \ge 0$) onto the lower semicircle $(u - \frac{3}{4})^2 + w^2 = \frac{1}{16}$ ($w \le 0$), exchanging the added upper half-disk on $[0, \frac{1}{2}]$ with the subtracted lower half-disk on $[\frac{1}{2}, 1]$—proving by congruence alone, with zero $\pi$ and zero integration, that $A_+ = A_- = \frac{1}{2}A_{\mathrm{disk}}$ ($\frac{1}{2} + \frac{1}{2} \equiv \mathbf{1}$)!
 3. **$\pi$-Free Constant-Rate Arc-Length Conservation**: Writing $L_{\mathrm{outer}}$ for the arc length of the diameter-$1$ outer horizon **semicircle** from $(0, 0)$ to $(1, 0)$ (half of the full outer circumference $C_{\mathrm{outer}} = 2L_{\mathrm{outer}}$), pure Euclidean homothety of ratio $\lambda = \frac{1/2}{1} = \frac{1}{2}$ ($L(\lambda\Gamma) = \lambda L(\Gamma)$, canceling $\pi$ identically) yields $L_{\mathrm{semi}}(\frac{1}{2}) = \frac{1}{2}L_{\mathrm{outer}} = \frac{1}{4}C_{\mathrm{outer}}$, whence the total S-arc length obeys:
 
