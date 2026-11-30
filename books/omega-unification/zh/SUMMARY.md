@@ -64,6 +64,7 @@
   - [A.3 分章核心复算脚本与证书总索引](appendix-a-core-replay-certificates.md)
   - [十九站高斯壳的壁点源](appendix-a-gaussian-wall-source.md)
   - [原生门的有理输入与精确直角](appendix-a-rational-orthogonal-gates.md)
+  - [原生门路径的标定与时钟](appendix-a-native-gate-calibration-and-clocks.md)
   - [霍普夫纤维的原生门计时](appendix-a-hopf-fiber-clocks.md)
   - [两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
   - [谱截断与三时刻路径记忆](appendix-a-window-cutoffs-and-path-memory.md)
