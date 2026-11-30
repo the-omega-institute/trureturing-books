@@ -549,4 +549,21 @@ $$
 
 A negative doubled-delay difference therefore rules out the preceding stationary reversible preparation. Conversely, using equality to infer single-rate relaxation also requires knowing that transport is reversible within that argument. For example, at $\sqrt3\lambda t/2=2\pi$ this oriented clock gives exact equality while its oscillation is visible at other delays. The clocks can use the same single-label marginal and observable.
 
+`ARGUED` Autocorrelations at a single gain cannot distinguish the clockwise and counterclockwise three-label cycles, even at all delays. Two phase gains suffice to read their orientation. In the same uniform three-label preparation let $i$ denote the index of a zero pair. Take $v_0(i)=1$, $v_1(i)=D(\gamma_i)$ and $v_2(i)=D(\gamma_i/2)$. Set $V_{ij}=v_j(i)$, with rows in order of increasing positive ordinate and columns in the order of these three functions. For a delay $\tau$, use independent readout noise at the two times of one trial and collect the cross means $M_{ab}=\mathbb E[v_a(I_0)v_b(I_\tau)]$. The entries involving the constant can be filled from single-time means. If $P_\tau$ has initial states as rows and final states as columns, then
+
+$$
+M=V^{\mathsf T}P_\tau V/3,\qquad P_\tau=3V^{-\mathsf T}MV^{-1}.
+$$
+
+`CERT` Evaluating the first three positive ordinates gives $0.5648<\det V<0.5649$, so the formula recovers every transition probability. Two nonconstant settings are necessary in the worst case for this measurement model. For any real observable $v$, the scalar $v^{\mathsf T}P_\tau v$ is invariant under transposing $P_\tau$. The opposite cycles above therefore have the same single-gain autocorrelation at every delay.
+
+For the forward cycle of rate $\lambda$, the directed contrast between distinct settings is
+
+$$
+M_{12}-M_{21}
+=\frac{2\det V}{3\sqrt3}\,e^{-3\lambda\tau/2}\sin(\sqrt3\lambda\tau/2).
+$$
+
+A single forward shift gives cross contrast $\det V/3$. Exponentiating the shift on the centered plane gives the displayed expression. The reverse cycle changes its sign, and the absolute initial slope is $\lambda\det V/3$. At integer multiples of a half turn the contrast for that particular delay vanishes. The reconstructed $P_\tau$ identifies the forward and backward transition probabilities at that delay. Testing reversibility of the full continuous semigroup requires sufficient delay data or its short-time generator.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
