@@ -191,6 +191,19 @@ The condition is also sufficient. Retain candidates whose report intervals conta
 
 `CERT` For the three zeros above, set $r=0$. The first $\varepsilon$ that prevents guaranteed classification lies in $(0.014,0.0141)$, attained by the original preparation at zero 2 and the rotated preparation at zero 4. For height tolerance $5/2$, the first such $\varepsilon$ lies in $(0.00003239,0.00003240)$, attained by zeros 3 and 4 within either fixed label. Both thresholds use rational interval arithmetic on the same ordinate enclosures.
 
+**Canceling a shared bias with opposite folds.** `MODEL` Use the [two opposite folds of the same spherical right-angle cell](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock) and retain their orientation labels. Their nominal probabilities are $1/4\pm c(h)$, with $c(h)=p(h)-1/4$. If both preparations use the same affine comparator and the same fixed offset $e$ before that comparator, the midpoint of their ratios $t_+,t_-$ is $m=(1/4+e)/k_j$, and their half-difference is $w=c(h)/k_j$. The offset cancels in $w$. Sharing the same offset across orientations is an apparatus condition.
+
+`ARGUED` If each reported ratio has absolute error at most $r$, separation depends on the maximum-norm distance between the two candidates' ratio sets. Because $\max(|\Delta m+\Delta w|,|\Delta m-\Delta w|)=|\Delta m|+|\Delta w|$, the distance is the gap between the two midpoint intervals plus the difference of the half-differences,
+
+$$
+D=\left|\frac{c(h)}{k_j}-\frac{c(h')}{k_{j'}}\right|
+ +\left[\left|\frac1{4k_j}-\frac1{4k_{j'}}\right|-\varepsilon(1/k_j+1/k_{j'})\right]_+ .
+$$
+
+Here $[x]_+=\max(x,0)$. A uniform label or height-tolerance guarantee holds exactly when every incompatible pair satisfies $D>2r$. If $D\le2r$, the midpoint of two ratio vectors attaining the minimum distance is a common report. With strict separation, retain compatible candidates and use their common label or the midpoint of their height range, as above.
+
+`CERT` For the same three zeros, set $\varepsilon=1/16$. The minimum $D$ across preparation labels lies in $(0.00001610,0.00001612)$, attained by the two preparations at zero 4. For height tolerance $5/2$, the minimum $D$ lies in $(0.00004867,0.00004870)$, attained by the original preparation at zero 3 and the rotated preparation at zero 4. Both separations are positive at this calibration budget, so each gives a nonzero tolerance for errors in the reported ratios.
+
 ## Which fiber timings survive a change of horizontal connection? {#ou-fiber-clock-connection-alias}
 
 `CERT` Start at $x=(-109,25,63,-13)/\sqrt{16644}$, apply gates $30030,14$ to obtain $y,z$, and use gate $910$ to reach $z$ directly from $x$. The short round great-circle arcs form an exact right triangle. Also prepare the three conjugate vertices for a mirror experiment. [Integer calculation of the right angle](appendix-a-rational-orthogonal-gates.md). At $H(x)$ the unnormalized horizontal body coordinates of the first and direct tangents are $(5548,-9728)$ and $(5256,-8436)$, with determinant $4327440$. The other four projected arcs miss $H(x)$ because each real plane spanned by its endpoints intersects $\operatorname{span}_{\mathbb R}(x,xi)$ only at zero. Local base coordinates $(s,t)$ can thus put the two projected arcs on the coordinate axes, parametrized by their original round arc lengths.
