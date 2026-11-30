@@ -667,7 +667,7 @@ Among even-sum probes that individually identify every endpoint matrix, $x$ has 
 
 ## 3.4.1.1.11.13 A lower bound on repeated readings with a retained label {#ou-window-label-repeat-bound}
 
-`ARGUED` Return to the three-time memory experiment with a budget of $O(m^{-2})$ records. The actual phase readings on the first three zero pairs give an explicit lower bound on the repeat depth. Write $p_i$ for the unit-gain positive-sign probability after fair-sign replacement. For each label $i$ and candidate constant label $j$ define
+`ARGUED` Read the zero labels at three times spaced by $t$, with $m=\lambda t$ the mean jump count on each leg. Allow a budget of $O(m^{-2})$ records. The actual phase readings on the first three zero pairs give an explicit lower bound on the repeat depth. Write $P_r,Q_r$ for the single-transcript laws of the independent-mark and three-site block clocks, respectively, with $r$ readings per retained label at each time. For a triple $X=(x,y,z)$ the block-clock label probability minus the independent-clock probability is $\alpha U_X$, where $U_X=(3\mathbf1_{x+y+z=0}-1)/27$ and indices add modulo $3$. With unit gain and fair-sign replacement the positive-sign probability is $p_i=(1+v_1(i)/4)/2$. [Construction of the mark clocks and phase readout](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-memory). For each label $i$ and candidate constant label $j$ define
 
 $$
 B_{ij}=\frac{p_i^2}{p_j}+\frac{(1-p_i)^2}{1-p_j},\qquad
@@ -676,7 +676,7 @@ $$
 
 The matrix entry is the second moment of the single-sign likelihood ratio for label $i$ relative to label $j$. Let $G_X$ be the transcript law for a fixed triple $X=(x,y,z)$ with $r$ readings per time. The independent mark clock includes the component starting at $j$ with no jumps on either leg, so its observed law satisfies $P_r\ge e^{-2m}G_{(j,j,j)}/3$ cell by cell for each $j$. Taking a minimizing $j$ and using conditional independence gives $\sum G_X^2/P_r\le3e^{2m}B^r$. Combine these laws with coefficients $\alpha U_X$. The triangle inequality for the weighted square norm and $\sum|U_X|=4/3$ give $\chi^2(Q_r\Vert P_r)\le3e^{2m}(4\alpha/3)^2B^r$.
 
-`CERT` Evaluating all $27$ label triples against every constant candidate gives $1.422567<B<1.422568$. With both testing errors at most $1/4$, total variation between the independent product laws is at least $1/2$. Combining the single-record divergence bound, $\alpha=m^2e^{-2m}/3$ and the record budget gives the necessary depth $r\ge[2/\log B]\log(1/m)-O(1)$ with $5.6743<2/\log B<5.6744$. This coefficient bounds the required depth from below for the specified unit-gain protocol. The classification protocol above gives a separate sufficient depth.
+`CERT` Evaluating all $27$ label triples against every constant candidate gives $1.422567<B<1.422568$. With both testing errors at most $1/4$, total variation between the independent product laws is at least $1/2$. Combining the single-record divergence bound, $\alpha=m^2e^{-2m}/3$ and the record budget gives the necessary depth $r\ge[2/\log B]\log(1/m)-O(1)$ with $5.6743<2/\log B<5.6744$. This coefficient bounds the required depth from below for the specified unit-gain protocol. Classifying each label from its observed positive-sign frequency gives a sufficient depth. [Frequency classification in the appendix](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-memory).
 
 ## 3.4.1.1.11.14 Prime smoothing and record counts on shrinking native arcs {#ou-window-small-arc-smoothing}
 
