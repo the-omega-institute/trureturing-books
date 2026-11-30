@@ -59,6 +59,26 @@ Applying the same count to the full phase space normalizes the frequency of each
 
 The count also controls height conditional on the word. A subinterval of half-width at least $a/H$ still has bandwidth $H-O(\log H)$, so the same estimate applies with its own center and width. A shorter subinterval fits inside one of half-width $a/H$, whose count is $O(ma\log T/H)$. Divide by the count for $E$ in the parent window. On every subinterval, the probability of the rescaled height $(\gamma-U)/a$ conditional on $E$ then differs from uniform probability on $[-1,1]$ by $O(2^d/H+1/\log T)$, uniformly in the word.
 
+### Stable Words Under a Shared Ordinate Error {#ou-poisson-word-shared-height-error}
+
+`ARGUED` A height error moves all six phases when they are read from the same zero. Allow a height change $|h|\le\eta$, and write $\lambda_p=\log p/(2\pi)$ and $a_{\rm ph}=2^{-d-1}$. The phase for $p$ moves over $[-\lambda_p\eta,\lambda_p\eta]$. The whole word survives every such $h$ exactly when each coordinate survives the corresponding range of phase shifts. A change in any single coordinate already changes the word.
+
+In one circle coordinate, the zeros of the first $d$ cosine tests occur at the multiples of $a_{\rm ph}$ except the folding points $0,1/2$, where all these cosines are nonzero. The two outermost folded bins each come from one circular arc of length $2a_{\rm ph}$. Every other bin comes from two reflected arcs of length $a_{\rm ph}$. Trim $\lambda_p\eta$ from each end of every arc. Write $c_p=1$ if the word uses an outermost bin for $p$, and $c_p=2$ otherwise. Its exact Haar mass stable under the ordinate error is
+
+$$
+64^{-d}\prod_p\left(1-c_p\lambda_p\eta/a_{\rm ph}\right)_+ .
+$$
+
+Here $(v)_+=\max(v,0)$. Endpoint assignments affect a set of Haar measure zero. For $d\ge2$, every complete word retains positive phase volume exactly when $\eta<a_{\rm ph}/(2\max_p\lambda_p)$. At $d=1$, both bins reach a folding point, so the threshold is $a_{\rm ph}/\max_p\lambda_p$.
+
+Let $\ell_p>0$ be the six side lengths of a trimmed phase box and suppose every $H\ell_p$ exceeds a sufficiently large fixed constant. Under classical RH, both the Poisson mass and the relative frequency in the finite height window agree with the Haar mass up to relative error
+
+$$
+O\!\left(\frac1{\log T}+\sum_p\frac1{H\ell_p}\right).
+$$
+
+In the coordinate-by-coordinate shift, the box bound enlarges each of the other five sides to $\ell_q+H^{-1}$. The expected cost of the $p$th boundary strips is $O(H^{-1}\prod_{q\ne p}(\ell_q+H^{-1}))$ by the first absolute moment of the displacement. Dividing by the box volume and summing gives the Poisson error. The broad and narrow kernels then recover the sharp cutoff, with the broad count of the same trimmed event bounding outside contributions. The absolute strip estimate also applies when a side is too short for the relative estimate.
+
 ### Gate Words and Harmonic Readings at the Same Zero {#ou-poisson-word-phase-harmonic}
 
 `ARGUED` Assume classical RH. Sample one zero in the finite height interval $I$, with equal weight per analytic occurrence, and use the same ordinate $\gamma$ to determine a complete gate word $E$ and a harmonic reading. For a prime $p$ in the alphabet and a position $0\le j<d$, let $f(x)=\cos(2\pi\,2^j x_p)$, where $x_p=\gamma\log p/(2\pi)\bmod 1$. If the folded coordinate for $p$ is in bin $[n/2^d,(n+1)/2^d]$, the conditional mean on $E$ is
