@@ -285,6 +285,16 @@ The adjoint of the spin-two right map sends a symmetric traceless matrix $Y$ to 
 
 Run `python3 books/omega-unification/replay/native-rounded-axis-certificate.py` from the repository root to reconstruct the rounded axes.
 
+### When Does the Sum of the Two Energies Determine All Haar Moments? {#ou-s3-native-top-weight-exactness}
+
+`ARGUED` For the rational native loops and the fixed rounded loops with $m=2$, the two comparison energies together determine every Haar moment in $V_{2L}$ for each integer $2\le L\le252$. The preceding argument already recovers $V_{2L-2}$, leaving the two highest spins.
+
+Let $S$ be the linear span of the polarized sum of the energies. Left translation commutes with both right differences and preserves pointwise multiplication, so $S$ is invariant under left translation. After complexification, write $(x,y)$ for the top row of the $SU(2)$ matrix. The homogeneous top-row monomials of degree $2J$ form the entire extremal left-weight space of spin $J$. If they belong to the complexification of $S$, left translation generates the full spin-$J$ space.
+
+Input degrees $(2L,2L)$ and $(2L,2L-2)$ yield top-row polynomials of degrees $4L$ and $4L-2$, respectively. Evaluate a degree-$k$ output at $(x,y)=(t,1)$ for $t=0,\ldots,k$. Modulo $1009$, the Vandermonde matrix is invertible and $469$ is a square root of $-1$. Exact elimination checks all $1004$ matrices for the two models, with respective ranks $4L+1$ and $4L-1$. The rounded number field specializes by reducing its three square roots. An even-degree substitution uses only products of pairs of quaternion coordinates, so the lift's sign has no effect. The nonzero modular minors certify full rank over the original coefficient fields in the two remaining spins. [Evaluation and elimination through bandwidth 252](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7281025784)
+
+For each fixed $L\ge2$, the rotation pairs with full rank also form a nonempty Zariski-open set. The matrix coefficients are polynomial in the unit quaternions $g,h$. At $g=1$ with $h$ of infinite order, the two energies coincide and the single-energy argument above gives full rank. Some maximal minor is therefore nonzero as a function on $S^3\times S^3$, and its zero set has Haar measure zero. Taking the countable intersection over integer bandwidths and passing through the double cover to $SO(3)^2$ gives the property at every integer $L\ge2$ for almost every rotation pair. [Rational replay and the almost-everywhere argument](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7280711793)
+
 ## Haar Moment Denominators and Localization {#ou-s3-native-haar-moment-denominators}
 
 `ARGUED` Let $\mu$ be normalized Haar measure on $SO(3)$. The least common denominator of the Haar integrals of integer-coefficient polynomials of degree at most $B\ge1$ in the rotation entries is

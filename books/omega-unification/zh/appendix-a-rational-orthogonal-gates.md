@@ -285,6 +285,16 @@ $$
 
 在仓库根目录运行 `python3 books/omega-unification/replay/native-rounded-axis-certificate.py` 可复算圆角闭路的轴向量。
 
+### 两项能量之和何时确定全部 Haar 矩？ {#ou-s3-native-top-weight-exactness}
+
+`ARGUED` 对上述有理原生闭路和固定的 $m=2$ 圆角闭路，每个整数 $2\le L\le252$ 的两项比较能量之和确定整个 $V_{2L}$ 的 Haar 矩。前面的证明已经给出 $V_{2L-2}$，只需检查最高的两个自旋。
+
+设 $S$ 为极化后两项能量和的线性张成。左平移与两个右乘差分交换，也保持点乘，所以 $S$ 在左平移下不变。复化后令 $(x,y)$ 为 $SU(2)$ 矩阵的顶行。次数 $2J$ 的顶行齐次单项式构成自旋 $J$ 的整个左极端权空间。只要它们都在 $S$ 的复化中，左平移便生成整个自旋 $J$ 空间。
+
+取输入次数 $(2L,2L)$ 与 $(2L,2L-2)$，分别得到次数 $4L$ 与 $4L-2$ 的顶行多项式。对次数 $k$ 的输出，在 $(x,y)=(t,1)$、$t=0,\ldots,k$ 取值。模 $1009$ 下 Vandermonde 矩阵可逆，虚数单位可取 $469$。精确消元核对了两个模型的全部 $1004$ 个矩阵，秩分别为 $4L+1$ 与 $4L-1$。圆角数域的专化由三组平方根剩余类给出。偶次替换只涉及四元数坐标的两两乘积，故提升的符号不影响这项检验。模满阶子式给出原系数域上的满秩，覆盖前面留下的两个自旋。[取值消元复算至带宽 252](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7281025784)
+
+对每个固定的 $L\ge2$，满秩的旋转对还构成非空的 Zariski 开集。把矩阵系数视为单位四元数 $g,h$ 的多项式，在 $g=1$、$h$ 无限阶时，两项能量相同，前面的单项能量论证给出满秩。于是至少一个满阶子式在 $S^3\times S^3$ 上并非恒零。其零集的 Haar 测度为零。取所有整数带宽的可数交，再经到 $SO(3)^2$ 的双覆盖，即知几乎每对旋转在所有整数 $L\ge2$ 都有这一性质。[有理复算和几乎处处论证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7280711793)
+
 ## Haar 矩的公分母与局部化整除条件 {#ou-s3-native-haar-moment-denominators}
 
 `ARGUED` 设 $\mu$ 为 $SO(3)$ 上的归一化 Haar 测度。对整数系数、旋转矩阵元次数至多为 $B\ge1$ 的多项式，其 Haar 积分的最小公分母为
