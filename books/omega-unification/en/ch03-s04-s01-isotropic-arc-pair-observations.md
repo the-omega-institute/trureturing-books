@@ -231,6 +231,27 @@ At every finite $n$ each unsmoothed law has at most $2^n$ atoms. Their support h
 
 The cover describes rotations of the tangent frame at the common base. The AXIOM-Ω endpoint maps satisfy $T_{yz}T_{xy}=T_{xz}$ and compose to the identity on every closed route. Using this cover to compare a physical zero-$\pi$ S-arc with routes having one or two right turns requires a map from each route to a native path and a justification of how the map calibrates position along the arc, transport and the clock reading.
 
+### One- and Two-Choice Equivalence in a Common Frame {#ou-s3-common-frame-one-two-equivalence}
+
+`ARGUED` Take the equal-clock loops with a common endpoint and transport rotations $g,h$. Use the convention that a choice word $w$ sends the common initial frame $X$ to $Xw$. Put $d=g^{-1}h$ and $e=g^{-1}dg$. The quaternion calculation above shows their infinite order and distinct axis lines. Their powers are dense in their respective axis circles, and the two circles generate a dense subgroup of $SO(3)$.
+
+For a continuous readout $F$, the equality $F(Xg)=F(Xh)$ for every $X$ is equivalent to $F(Yd)=F(Y)$ for every $Y$. Let $u$ be a unit vector along the axis of $d$. Continuity extends right invariance to the full circle fixing $u$, so these readouts are precisely the continuous functions on $S^2$ pulled back by $Y\mapsto Yu$. Requiring all four two-letter readings to agree for every common $X$ lets us compare with $g^2$. This gives invariance of $F$ under the relative rotations $(g^2)^{-1}gh=d$ and $(g^2)^{-1}hg=e$. Continuity and density then force $F$ to be constant.
+
+Write $P=(R_g+R_h)/2$ for fair right averaging and let $F_0=F-\int F$ and $q=\|P^2\|_{L^2_0}<1$. Draw independent fair two-letter words $w,w'$ with a common independent Haar frame $X$, and let $E_2$ be the root mean square of the readout difference. Each right translation preserves the Haar norm, so the Hilbert-space variance identity gives
+
+$$
+E_2^2/2=\|F_0\|_2^2-\|P^2F_0\|_2^2,\qquad
+\|F_0\|_2\le\frac{E_2}{\sqrt{2(1-q^2)}}.
+$$
+
+A uniform estimate of this kind fails at one choice. Take $u$ as the third axis, fix a unit vector $v$, and for $k\ge1$ normalize the real part of $\bigl((Y^{\mathsf T}v)_1+i(Y^{\mathsf T}v)_2\bigr)^k$ to have $L^2$ norm $1$. Averaging over the axis circle kills both weights $\pm k$, so its distance from the one-choice invariant subspace is $1$. If $d$ has rotation angle $\alpha$, orthogonality of the two weights gives one-choice $L^2$ defect $|1-e^{ik\alpha}|$. Since the angle is irrational in units of a full turn, this defect tends to zero along a subsequence.
+
+Under classical RH, for each selection draw one positive ordinate through height $T$ with equal weight per analytic multiplicity. Use the first bits of the six-prime gates to select the two-letter word. Its law $p$ has total variation at most $\Delta=O(5/\log T)$ from the fair law $p_0$. If $\Delta<1/4$, put $\kappa=1-4\Delta$, so every word has probability at least $\kappa/4$. For two independent selections at a common independent Haar frame, the actual root mean square defect $E_{2,T}$ satisfies $E_{2,T}\ge\kappa E_2$, since each word pair has at least $\kappa^2$ times its fair probability. Decomposing $p$ into its fair component of weight $\kappa$ and the remaining law gives a sharper estimate. The mixture variance is at least $\kappa$ times the fair variance, so
+
+$$
+\|F_0\|_2\le\frac{E_{2,T}}{\sqrt{2\kappa(1-q^2)}}.
+$$
+
 ## Distinguishing Equal-Clock Loop Words by Tangent Transport {#ou-s3-native-holonomy-free-words}
 
 `ARGUED` The two equal-clock loops have Levi-Civita tangent transports with unit quaternion lifts $g=(43,-13,-19,11)/50$ and $h=(43,-25,-1,5)/50$. Both have log time $L=2K\log(50/11)$. They share a final leg that meets either initial leg at a right angle. Any concatenation of $n$ loops therefore keeps right joins and has total log time $nL$.
