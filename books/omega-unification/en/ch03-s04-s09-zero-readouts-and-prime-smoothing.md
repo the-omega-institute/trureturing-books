@@ -921,6 +921,16 @@ $$
 
 Averaging over $N$ independent records has standard deviation at most $1/[2(1+r)\sqrt N]$. The depth of one record controls a calculable bias, while the number of independent records controls the sampling fluctuation.
 
+`ARGUED` Can an instrument identify the target gate when it has only an upper bound on independent sign errors? Let the unknown flip probability at a fixed calibration be $\eta\in[0,\eta_0]$, with $0\le\eta_0<1/2$. Given the endpoint, assume that the flips are independent of each other and of the ideal readings. An ideal positive-outcome probability $p$ becomes $\eta+(1-2\eta)p$. The target has success probability at least $a=1-\eta_0$, and every other gate has success probability at most $b=35/36$. If $\eta_0\ge1/36$, a pure target with flip probability $1/36$ gives exactly the same Bernoulli records as a nearest nontarget with zero flips. Without additional calibration data the worst absolute bias for estimating the target mass is at least $1/2$ at any depth, attained by the constant estimate $1/2$.
+
+If $\eta_0<1/36$, then $a>b$. Make $n$ readings of a shared endpoint. Write $A_j,B_j$ for the count probabilities at $j$ under the binomial laws with parameters $a,b$, and $A_{>j},B_{>j}$ for their upper tails. Choose a critical integer $j$ such that the following value belongs to $[0,1]$,
+
+$$
+v=\frac{1-A_{>j}-B_{>j}}{A_j+B_j}.
+$$
+
+Return one above $j$, return $v$ at $j$, and return zero below it. The worst absolute bias is exactly $B_{>j}+vB_j$. This is optimal among all $[0,1]$-valued single-record estimators. The likelihood ratio $A_k/B_k$ increases with the count $k$, using the limiting rule at $a=1$. For a fixed nontarget false-positive budget, assigning return weight first to counts with the largest ratio maximizes the target's expected return. The displayed choice balances the target miss and nontarget false-positive rates. Stochastic monotonicity in the binomial parameter controls all remaining calibrations and gates. Thresholding the observed frequency halfway between $a,b$ and applying the law of large numbers shows that the optimal bias tends to zero as $n$ increases. `CERT` At $\eta_0=1/72$ and $n=144$, the critical count is $141$ and the optimal bias lies between $0.2804$ and $0.2805$.
+
 ## 3.4.1.1.9.6 Signed zero readings under frame rotation {#readout-calibration-ou-right-spectral-orientations}
 
 `MODEL` A controlled change in the orientation distribution recovers signed arithmetic information that a uniform right-corner scan erases. Use the reference connection and its real loop integral $J$ for the ordered right-angle comparison, retaining a rotation label $U=J/L$. Under uniform orientations $U$ is uniform on $[-1,1]$. Draw the complete RH Poisson ordinate independently of the frame and put $z=\lambda L>0$. With a tunable calibration $\lambda$ record the complex mean of $e^{izU\Gamma}$. In a second scan reweight the frame by $1+\eta U$ for fixed $0<|\eta|\leq1$, which is nonnegative and has uniform-frame mean one. Denote the uniform and tilted means by $G_0(z)$ and $G_\eta(z)$. Writing $F(t)=\mathbb E e^{it\Gamma}$ gives
