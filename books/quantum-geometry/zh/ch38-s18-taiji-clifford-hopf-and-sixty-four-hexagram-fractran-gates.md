@@ -201,6 +201,16 @@ $$
 
    取旋子 $p=(3+4k)/5$，令 $v$ 为绕第一轴的半转。共轭后的半转轴为 $(-7,24,0)/25$，故两次三元结果在完整双轴实验中可以区分。精确的有理旋转还有一种相容的较粗读数。把旋转矩阵的一根单位列写成最小公共分母形式 $(a,b,c)/m$。若 $m$ 为偶数，等式 $a^2+b^2+c^2=m^2$ 在模 $4$ 下迫使三个分子都为偶数。于是分母必为奇数。模 $2$ 后，每列或者是一个基向量，或者是 $(1,1,1)$。后者与其余单位列的内积为 $1$，违反正交。矩阵便约化为三轴置换，约化保留乘积，也把 $V$ 中的半转约为恒等。这六种读数因此能在精确有理旋转上承载同一个三元公式。若事先把矩阵的最小公共分母限制在 $D$ 以内，不同矩阵之间的 Frobenius 距离至少为 $\sqrt{2}/D$。这一界来自两个正交矩阵的距离平方 $2(3-\operatorname{tr}(R^{\mathsf T}S))$ 及迹的有理分母。界内的解码精度依赖这个算术约束。[三元比较、分母误差与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7265920744)
 
+   **手工推导。** 若对每个输入都把全部 $64$ 个门的输出两两比较，哪些读出在一次和两次施门下给出同一等价关系？固定一侧卦名，另一侧的门间比值遍历除 $-1$ 外的 $23$ 枚 Hurwitz 单位，而 $i^2=-1$。因此，一步全比较通过恰要求读出在 $G=(2T\times2T)/\langle(-1,-1)\rangle$ 下不变，其中 $2T$ 是二元四面体群。每个 $G$ 轨道只留下一个共同读数。两步全比较中固定公共后缀，就恢复一步的全部比较。反向由读出的 $G$ 不变性成立。次数为 $6$ 的球面谐波已给出非常值的不变读出。
+
+   在实单位球上取同一 Haar 初态，并独立抽取两个均匀的 $m$ 步门词。设 $E_m$ 为两路读出差的均方根，$\Pi_G$ 为群平均。单侧八枚 Hurwitz 单位均匀平均，在偶宇称上有特征值 $1,0,-1/2$，在奇宇称上有特征值 $1/2,-1/4$。左右独立，所以双侧平均在不变子空间的正交补上的范数为 $1/2$。由读出差的方差恒等式得
+
+   $$
+   \|F-\Pi_G F\|_2\le \frac{E_m}{\sqrt{2(1-4^{-m})}},\qquad m\ge1.
+   $$
+
+   次数为 $8$ 的球面谐波可在一侧取平凡字符，另一侧取商群 $2T/Q_8$ 的非平凡字符。取实部给出等号见证。 [完整比较、卷积谱与整数四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7279308672)
+
 ::: {.viz src="taiji-clifford-hopf-hexagram-fractran-sandbox" preset="eight-trigrams-and-sixty-four-bilateral-rotors" height="520"}
 **伏羲八卦体对角旋量 $\mathcal{O}_8$ 与 $8 \times 8 = 64$ 卦双侧有理旋转变爻分层实验卡（`eight-trigrams-and-sixty-four-bilateral-rotors`）。** 紫色三维球极舞台点亮 `Hurwitz.Core` 的 12 枚晶核（8 枚青色体对角八卦旋量 $\mathcal{O}_8$ 全部锁在 $\kappa_+ = \kappa_- = 1/2$ 环面与 $\kappa = 1/4$ 鱼眼层上，配 4 枚品红色坐标轴单位），下方条带同步展开可点选的 $8 \times 8 = 64$ 双侧算子卦格 $H_{\boldsymbol{\alpha},\boldsymbol{\beta}}(q) = u_{\boldsymbol{\alpha}} q \overline{u_{\boldsymbol{\beta}}}$；拨动琥珀色外卦 $\boldsymbol{\beta}$ 手柄或按变爻汉明距离 $d_H \in \{0, 1, 2, 3\}$ 筛选按钮点选任一重卦，实时核验 `8 + 24 + 24 + 8 = 64` 四壳层与系综均值 $\langle\kappa\rangle_{64} = 16/64 = 1/4$（蓝色 `LEAN ✓ · 无公理` 锚定 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)，绿色 `LEAN ✓` 锚定 [`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)、[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit) 与 [`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation)）。
 :::
