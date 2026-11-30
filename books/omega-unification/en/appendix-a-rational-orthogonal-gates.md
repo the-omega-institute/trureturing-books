@@ -316,6 +316,72 @@ Bandwidth two supplies both highest spins and bandwidth three supplies spin six,
 
 Run `python3 books/omega-unification/replay/native-summed-moment-rank.py` from the repository root to recover the two finite-bandwidth ranks.
 
+### Recovering the Common Conjugacy Class from Traces {#ou-s3-native-common-conjugacy}
+
+`ARGUED` The two relative rotations $d,e$ share one frame and obey $e=g^{-1}dg$, so their rotation angles agree. Consider an ordered pair $(r_1,r_2)$ with common rotation angle $0<\theta<\pi/2$ and separation $0<\alpha<\pi$ between its oriented axes. The bisector and the oriented normal to the plane of the axes define a frame. When two pairs have the same $\theta$ and $\alpha$, aligning these two frame axes aligns both rotation axes at once. Thus $\theta,\alpha$ determine the common conjugacy class.
+
+Put $c=\cos(\theta/2)$ and $s=\sin(\theta/2)$. The inner product of the two positive-scalar quaternion lifts is $b=c^2+s^2\cos\alpha\ge\cos\theta>0$. This is also the scalar part of the positive-scalar lift of the relative product $r_1^{-1}r_2$. The trace $4c^2-1$ of a single rotation and the relative-product trace $T=4b^2-1$ therefore determine $\theta$ and $\alpha$. The axis overlap is
+
+$$
+\cos\alpha=\frac{b-c^2}{s^2}.
+$$
+
+The rational loops give $c=562/625$ and $b=14302/15625$, hence $\cos\alpha=662/1187$. At fixed $\theta$, two allowed product traces $T,T'$ and their corresponding axis overlaps give the exact error gain
+
+$$
+\frac{|\cos\alpha-\cos\alpha'|}{|T-T'|}
+=\frac{1}{4(b+b')s^2}\qquad (T\ne T').
+$$
+
+As $\theta\to0$, the gain is uniformly asymptotic to $1/(2\theta^2)$ because $b,b'$ tend uniformly to one. The axis overlap is a recoverable invariant whose contribution to the trace is suppressed to second order as the rotation arc shrinks.
+
+The two traces identify all nonparallel axis pairs precisely for $0<\theta\le\pi/2$. For $\theta>\pi/2$, the value $b$ ranges over $(\cos\theta,1)$. When $0<|b|<-\cos\theta$, both signs give valid axis overlaps and the same product trace. At $\theta=2\pi/3$, for example, the overlaps $-1/6$ and $-1/2$ both give $T=-15/16$. An additional reading $T_+=\operatorname{tr}(r_1r_2)$ uses the forward product, whose lifted scalar part is $c^2-s^2\cos\alpha$. Subtracting the two product traces gives, for any $0<\theta<\pi$,
+
+$$
+\cos\alpha=\frac{T-T_+}{4\sin^2\theta}.
+$$
+
+Once the single-rotation trace gives $\theta$, this signed trace difference recovers the common conjugacy class over the full angle range.
+
+Suppose the two pairs have common angles $\theta,\theta'$ with $\theta+\theta'<\pi$. Under any common registration, the separations $\eta_1,\eta_2$ between corresponding axes satisfy $\eta_1+\eta_2\ge|\alpha-\alpha'|$. Aligning the bisectors and oriented normals gives $\eta_1=\eta_2=|\alpha-\alpha'|/2$. The angular distance $\delta$ between corresponding rotations satisfies $\sin^2(\delta/4)=\sin^2((\theta-\theta')/4)+ss'\sin^2(\eta/2)$, with $s'=\sin(\theta'/2)$. This follows from the inner product of the lifts, which is at least $\cos((\theta+\theta')/2)>0$. Hence $\delta$ increases with $\eta$, and the bisector registration minimizes the larger of the two angular distances. Its minimum is
+
+$$
+4\arcsin\sqrt{\sin^2((\theta-\theta')/4)+ss'\sin^2((\alpha-\alpha')/4)}.
+$$
+
+In particular, for equal rotation angles and two fixed, distinct axis separations, the registered angular distance is of order $\theta$, while the difference of product traces is of order $\theta^2$. The same pair of loops thus gives a direct comparison between geometric displacement and its attenuation in the trace projection.
+
+### Optimal Common Registration Near a Half-Turn {#ou-s3-native-full-angle-registration}
+
+`ARGUED` When $\theta+\theta'$ exceeds $\pi$, the quaternion lifts of corresponding rotations can have a negative inner product. The rotation distance uses the absolute value of that product. Let the two ordered pairs still have common angles $\theta,\theta'\in(0,\pi]$ and oriented axis separations $\alpha,\alpha'\in(0,\pi)$. A half-turn axis can be given either orientation. Put $a=\cos(\theta/2)\cos(\theta'/2)$, $b=\sin(\theta/2)\sin(\theta'/2)$ and $\gamma=|\alpha+\alpha'-\pi|$. The smallest possible maximum rotation distance under a common registration is $2\arccos(\max(m_{\mathrm{same}},m_{\mathrm{mixed}}))$, where
+
+$$
+\begin{aligned}
+m_{\mathrm{same}}&=a+b\cos(|\alpha-\alpha'|/2),\\
+m_{\mathrm{mixed}}&=
+\begin{cases}
+b-a, & a\ge b\sin^2(\gamma/2),\\
+b\cos(\gamma/2)\sqrt{1-\dfrac{a^2}{b^2\sin^2(\gamma/2)}},
+& a<b\sin^2(\gamma/2).
+\end{cases}
+\end{aligned}
+$$
+
+Let $u_i$ and $v_i$ be the axes in the first and second pairs, and write $U$ for their common registration. Minimizing the larger rotation distance amounts to maximizing the smaller of the two absolute quaternion inner products $\min_i|a+b\,u_i\cdot Uv_i|$. Each absolute value is the greater of its two signed values. We can fix the two signs, maximize over registrations, and then compare the four sign choices.
+
+With two positive signs, aligning the bisectors attains $m_{\mathrm{same}}$. With two negative signs, reversing both axes in the second pair preserves their separation $\alpha'$. This gives the same cosine term with offset $-a$, yielding a value at most $m_{\mathrm{same}}$. With one negative sign, reverse only its corresponding axis, giving a separation of $\pi-\alpha'$. Let $t,s$ be the resulting axis mismatches for the negative and positive terms. The spherical triangle inequality gives $t+s\ge\gamma$. Placing both axis pairs on the same oriented great circle realizes any nonnegative split with $t+s=\gamma$. If the sum is larger, there is a split on this boundary with both mismatches weakly decreased. It therefore suffices to maximize
+
+$$
+\min\{ -a+b\cos t,\ a+b\cos(\gamma-t)\},
+\qquad 0\le t\le\gamma .
+$$
+
+The first term decreases and the second increases. If $a\ge b\sin^2(\gamma/2)$, the first term is already at most the second at $t=0$, and the maximum is $b-a$. Otherwise the terms meet at the maximum, where $\sin(\gamma/2-t)=a/(b\sin(\gamma/2))$. Substitution into the first term gives the second case above. Exchanging the negative and positive labels leaves the maximum unchanged.
+
+For example, take $2\arccos(1/5)$ as the common angle in both pairs, with axis separations $\pi/3$ and $2\pi/3$. Then $m_{\mathrm{same}}=(1+12\sqrt3)/25$ and $m_{\mathrm{mixed}}=23/25$, so the optimal maximum distance is $2\arccos(23/25)$. When the two common angles sum to less than $\pi$, $a>b$ gives a negative mixed-sign score, and the formula recovers the bisector registration.
+
+If either common angle is a half-turn, $a=0$. Reversing either axis in that pair exchanges the two scores and preserves the optimal distance. When $\theta=\theta'=\pi$, the distance reduces to $\min\{|\alpha-\alpha'|,|\alpha+\alpha'-\pi|\}$. The common conjugacy class of an ordered pair of half-turns therefore retains only the smaller angle between the unoriented axes.
+
 ### One Open Set Works at Every Integer Bandwidth {#ou-s3-native-all-bandwidth-open-set}
 
 `ARGUED` Write $S_L(d,e)$ for the real span of the polarized sum $Q(f,g)$ with $f,g\in V_L$. For a fixed pair, $S_{L-1}(d,e)\subseteq S_L(d,e)$. The following finite conditions imply $S_L(d,e)=V_{2L}$ simultaneously for every integer $L\ge2$.
@@ -355,6 +421,37 @@ $$
 A real mean-zero eigenfunction at the smallest eigenvalue attains equality. Adding a sufficiently small multiple of it to the Haar density produces a probability density. If the only data bound is a summed-energy error at most $\eta$ for every unit readout, the symmetric matrix $A^*h$ has operator norm at most $\eta$. The constant readout lies in its kernel, so $\|A^*h\|_{\mathrm F}\le\sqrt{\dim V_L-1}\,\eta$. At bandwidth one, the common normal to the two relative rotation axes gives three unidentifiable directions. [Exact bandwidth-one example](#ou-s3-native-combined-spin-one-obstruction)
 
 For both loop pairs, the floating-point calculation puts the smallest eigenvalue in spin $2L$ for $2\le L\le8$. At $L=2,6,8$, the Frobenius error multiplier $1/\sqrt{\lambda_*}$ is about $0.98233,0.33870,0.55945$, respectively. With the constant moment excluded, the condition number is about $11.255$ at $L=2$ and $69.93$ at $L=8$. The block integrals use equally spaced samples in each of two phase angles and Gauss–Legendre quadrature in the uniform radial variable. The integrands have total quaternion degree at most $8L$, and the zero phase modes have radial degree at most $4L$. Two quadrature grids gave matching results. At bandwidths one and two, a direct calculation with orthonormalized homogeneous polynomials also reproduced the full spectrum, with maximum absolute eigenvalue difference below $4.3\times10^{-13}$.
+
+### Spinwise Error Bounds When the Rotations Change {#ou-s3-native-energy-rotation-perturbation}
+
+`ARGUED` Easing the corners of the rational loops changes the rotations used in the differences. Pair the two relative rotations before and after the change as $r,r'$, and write $A'$ for the new polarization map. Let $\operatorname{ang}(r)\in[0,\pi]$ be the rotation angle and $\delta_r=\operatorname{ang}(r^{-1}r')$ the angular distance. For unit quaternion lifts $q,q'$, this distance is $2\arccos|\langle q,q'\rangle|$, independent of the signs of the lifts. On $V_L$, right translation by a rotation through $\theta$ has weight phases $e^{im\theta}$ with $-L\le m\le L$. Hence
+
+$$
+\rho_L(\theta)=2\max_{1\le m\le L}|\sin(m\theta/2)|,\qquad
+\|I-R_r\|=\rho_L(\operatorname{ang}r),\qquad
+\|R_r-R_{r'}\|=\rho_L(\delta_r).
+$$
+
+Let $N_L(f\otimes g)=fg$, and let $P_j$ project onto all spin-$j$ matrix coefficients. In an orthonormal basis, the Hilbert tensor norm is the Frobenius norm of the coefficient matrix. The reproducing identity gives $N_LN_L^*$ the kernel $K_L(x^{-1}y)^2$. The character product is $\chi_a\chi_b=\sum_{j=|a-b|}^{a+b}\chi_j$, and convolution with $\chi_j$ acts on spin $j$ by the scalar $1/(2j+1)$. Therefore
+
+$$
+c_j^2=\|P_jN_L\|^2
+=\frac{\sum_{a,b=0}^{L}(2a+1)(2b+1)\,\mathbf 1_{\{|a-b|\le j\le a+b\}}}{2j+1}.
+$$
+
+Only $a=b=L$ contributes to the highest spin, so $c_{2L}=(2L+1)/\sqrt{4L+1}$. Write $A=N_L\sum_r\Delta_r\otimes\Delta_r$ and put $\Delta_{r'}=I-R_{r'}$. Each tensor difference expands as $(\Delta_r-\Delta_{r'})\otimes\Delta_r+\Delta_{r'}\otimes(\Delta_r-\Delta_{r'})$. The change in the operator on each output spin then satisfies $\|P_j(A-A')\|\le c_j S$, where
+
+$$
+S=\sum_r[\rho_L(\operatorname{ang}r)+\rho_L(\operatorname{ang}r')]\rho_L(\delta_r).
+$$
+
+Both maps commute with left translations, so distinct spins contribute orthogonally in the adjoint readout. Put $\sigma_j=\sqrt{\lambda_{\min}(B_j)}$. Applying the reverse triangle inequality on each spin bounds the smallest singular value of the new map on the nonconstant moments from below by
+
+$$
+\beta=\max\!\left(0,\min_{1\le j\le2L}(\sigma_j-c_j S)\right).
+$$
+
+When $\beta>0$, the new rotations still identify every nonconstant moment. With the new Haar energies as the baseline and the pseudoinverse of $(A')^*$ as the reconstruction map, the Frobenius readout noise is amplified by at most $1/\beta$. Reconstruction with the original operator from readings centered at the new Haar baseline also incurs the operator mismatch $(A'-A)^*h$. The angular distances between the two native pairs are approximately $5.48506\times10^{-6}$ and $1.11612\times10^{-5}$ radians. Taking the rational loops as the reference, the floating-point spectra at $L=2,6,8$ give $1/\beta$ of approximately $0.98250,0.33881,0.55993$.
 
 ## Nine equal-weight frames reproduce the bandwidth-one comparison energies {#ou-s3-native-combined-spin-one-obstruction}
 

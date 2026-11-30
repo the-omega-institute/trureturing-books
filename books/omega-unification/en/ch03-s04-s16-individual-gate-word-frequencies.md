@@ -24,3 +24,37 @@ $$
 $$
 
 The constant is uniform in the word and depth. A sufficiently large fixed $C$ gives every full word mass at least $64^{-d}/2$. Applying the box estimate to the middle half of each folded interval gives core mass $2^{-6}64^{-d}(1+O(2^d/\log T))$. A larger constant $C$ makes this at least $2^{-7}64^{-d}$. Each folding map is $2$-Lipschitz, so this part of the event preserves the entire word under coordinate phase errors smaller than $2^{-d-3}$. Individual zero multiplicity is $O(\log T)$, hence the stable part for each word contains at least $cT64^{-d}$ distinct ordinates. If a word needs at most $R$ repeated preparations, $T\ge C'R64^d$ is an additional sufficient condition. [Zero counting and the multiplicity bound](ch03-riemann-zeros-fejer-and-landau.md)
+
+## Finite zero prefixes change the gate-depth boundary {#ou-finite-zero-gate-depth}
+
+`ARGUED` Assume classical RH and draw uniformly from the first $N$ positive zero ordinates, counting multiplicity. Take the cosine signs at $\gamma$ and $2\gamma$ for the six primes to form the early and late gates. If the early gate is $(a_0,b_0)$ and the late gate is $(a_1,b_1)$, the one-step report uses $[a_0,b_0]$ and the two-step report uses $[a_1a_0,b_1b_0]$. Give the two depths equal prior probabilities. For each resulting action label $g$, the optimal rule compares the two counts $n_1(g),n_2(g)$. With access to the full action label the success probability is $1-\sum_g\min(n_1(g),n_2(g))/(2N)$.
+
+At $N=4096$, all 64 signed one-step operators still favor one step. The least count advantage is four, and optimal success is $7489/8192$. Two oriented axes retain the projective class. On that quotient, two labels that favor one step under the uniform gate law switch to two steps, with counts $21$ versus $27$ and $13$ versus $14$. The two changes give optimal success $7169/8192$. These labels share their right rotor, and the scalar part of the relative left rotor has absolute value $1/2$.
+
+The finite correction changes which relative actions the instrument must separate. Under the ideal uniform law the one-step support has right stabilizer equal to the product of two Klein four groups. After removal of the two switched labels, any nonidentity right translation preserving the remaining one-step decision set would have to exchange those labels. Their relative action lies outside the original stabilizer, so the new stabilizer is trivial. All 143 nonidentity projective relative actions therefore cross the decision boundary. Under the sign-quotient Euclidean metric the largest squared cross-boundary distance is $1/(4+\sqrt5)$, attained by the unit normalization of $(\phi+3,\phi,1,0)$ with $\phi=(1+\sqrt5)/2$. For the first 16384 ordinates, both strict decision rules again agree with the ideal uniform labels, and the largest squared projective separation returns to $1-1/\sqrt2$. For each prefix, preserving its own optimal success rate requires error strictly below half the corresponding chord. [Counts, stabilizer proof, and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7287435509)
+
+## Gate-Word Frequencies and Stability in a Finite Height Interval {#ou-poisson-stable-words-in-finite-window}
+
+`ARGUED` Assume classical RH. Let $T\le U\le2T$, $0<a\le\sqrt T$ and $I=[U-a,U+a]$. At width $w$, the Poisson kernel is $P_w(t)=w/[\pi(w^2+t^2)]$ and the bandwidth is $H_w=\lfloor\log(w/(48\log\log T))/\log 30030\rfloor$. Suppose $H=H_a\ge C2^d$ for a sufficiently large fixed constant $C$. For a prescribed complete word of depth $d$, take $E$ to be its full phase event or the stable part obtained by keeping the middle half of each of its six folded intervals. Their Haar masses $m$ are $64^{-d}$ and $2^{-6}64^{-d}$, respectively. Write $\nu_E$ for the counting measure on signed zero ordinates whose phases lie in $E$, with analytic multiplicity. Then
+
+$$
+\nu_E(I)=\frac{ma}{\pi}\log T\,
+\left(1+O\!\left(\frac{2^d}{H}+\frac1{\log T}\right)\right).
+$$
+
+Take the narrower width $b=a/H^2$ and put $\Delta=a/H$. Since $H_b=H-O(\log H)$, the box estimate above and the Poisson normalizer give, uniformly for centers $u$ within $2a$ of $U$,
+
+$$
+(\nu_E*P_b)(u)=\frac{m\log T}{2\pi}
+\left(1+O\!\left(\frac{2^d}{H}+\frac1{\log T}\right)\right).
+$$
+
+The shifted centers can use a comparable height scale. This changes $\log T$ and the bandwidth by bounded amounts. The same relative estimate holds at width $a$ for the original center $U$. [Poisson smoothing and the normalizer](ch03-s04-poisson-preparations-and-clock-readouts.md)
+
+For $t=\gamma-U$, let $J_\pm(t)$ be the integral of $P_b(t-v)$ over $|v|\le a\pm\Delta$. When $|t|\le a$, the enlarged interval contains $[t-\Delta,t+\Delta]$, so $J_+(t)\ge1-O(b/\Delta)$. Integrating the Poisson count over the enlarged set of centers and summing over the ordinates gives the upper bound for $\nu_E(I)$.
+
+The contracted interval gives the lower bound. Everywhere $J_-(t)\le1$. If $a<|t|\le2a$, the distance to the contracted interval is at least $\Delta$, so $J_-(t)\ll b/\Delta\ll (ab/\Delta)P_a(t)$. If $|t|\ge2a$, then $J_-(t)\ll ab/t^2\ll bP_a(t)$. The contribution from ordinates outside the window to the contracted integral is therefore $O((ab/\Delta)m\log T)$. Subtracting this contribution and combining with the upper bound gives the count above. Both $\Delta/a$ and $b/\Delta$ equal $1/H$.
+
+Applying the same count to the full phase space normalizes the frequency of each word within $I$. In the stable part, a circle phase error smaller than $2^{-d-3}$ in every initial coordinate preserves the entire word. The interval $I$ lies at positive height, where a single ordinate has analytic multiplicity $O(\log T)$. Thus the same window contains at least $ca64^{-d}$ distinct stable ordinates for every word. If a word occurs at most $R$ times, the additional condition $a\ge C'R64^d$ gives enough distinct ordinates for the repetitions. [Zero counting and the multiplicity bound](ch03-riemann-zeros-fejer-and-landau.md)
+
+The count also controls height conditional on the word. A subinterval of half-width at least $a/H$ still has bandwidth $H-O(\log H)$, so the same estimate applies with its own center and width. A shorter subinterval fits inside one of half-width $a/H$, whose count is $O(ma\log T/H)$. Divide by the count for $E$ in the parent window. On every subinterval, the probability of the rescaled height $(\gamma-U)/a$ conditional on $E$ then differs from uniform probability on $[-1,1]$ by $O(2^d/H+1/\log T)$, uniformly in the word.
