@@ -348,7 +348,7 @@ This envelope permits dominated convergence on central windows satisfying the fo
 
 ### Pair-moment condition for actual zeta ordinates
 
-Under the existing RH interface, take all zeta zeros with $0<\gamma\le T$, using analytic multiplicities $m_\gamma$ and weights $a_\gamma=m_\gamma\gamma/(1/4+\gamma^2)$. Put $W(T)=\sum_\gamma a_\gamma$, $w_\gamma=a_\gamma/W(T)$, and $P_k(T)=\sum_{\gamma,\gamma'}w_\gamma w_{\gamma'}(\gamma-\gamma')^k$. Set $c=1/(2\pi)$. The Riemann–von Mangoldt counting asymptotic gives $N(T)-N(3T/4)\ge cT\log T/8$ for all sufficiently large $T$. In the upper band $3T/4<\gamma\le T$, the weight satisfies $a_\gamma\ge m_\gamma/(2T)$, so the band's total weight is at least $c\log T/16$. The harmonic mass asymptotic gives $W(T)\le c(\log T)^2$ and $W(T/2)\ge c(\log T)^2/16$.
+The frozen theorem [@conj-riemann-hypothesis] places the zeros on the critical line. Take all zeta zeros with $0<\gamma\le T$, using analytic multiplicities $m_\gamma$ and weights $a_\gamma=m_\gamma\gamma/(1/4+\gamma^2)$. Put $W(T)=\sum_\gamma a_\gamma$, $w_\gamma=a_\gamma/W(T)$, and $P_k(T)=\sum_{\gamma,\gamma'}w_\gamma w_{\gamma'}(\gamma-\gamma')^k$. Set $c=1/(2\pi)$. The Riemann–von Mangoldt counting asymptotic gives $N(T)-N(3T/4)\ge cT\log T/8$ for all sufficiently large $T$. In the upper band $3T/4<\gamma\le T$, the weight satisfies $a_\gamma\ge m_\gamma/(2T)$, so the band's total weight is at least $c\log T/16$. The harmonic mass asymptotic gives $W(T)\le c(\log T)^2$ and $W(T/2)\ge c(\log T)^2/16$.
 
 The normalized masses of the lower and upper bands are at least $1/16$ and $1/(16\log T)$ respectively, and frequency differences between the two bands have modulus at least $T/4$. Retaining the ordered pairs from the lower band to the upper band gives
 
@@ -432,7 +432,7 @@ Choose $L_n$ with $\eta_nL_n\to+\infty$ and $L_n\ge A_n/s_n$. Set $\varepsilon_n
 
 ### Short noncentral times for actual zeta ordinates
 
-Retain the actual harmonic weights defined above and write $Z_T(t)=\sum_\gamma w_\gamma e^{i\gamma t}$. Under the existing RH interface, there is a fixed $L>1$ such that for $T\ge L$ and $1/T\le |t|\le1/L$,
+Retain the actual harmonic weights defined above and write $Z_T(t)=\sum_\gamma w_\gamma e^{i\gamma t}$. With RH supplied by the frozen theorem [@conj-riemann-hypothesis], there is a fixed $L>1$ such that for $T\ge L$ and $1/T\le |t|\le1/L$,
 
 $$
 1-|Z_T(t)|\ge\frac{\log(1/|t|)}{524288(\log T)^2}.

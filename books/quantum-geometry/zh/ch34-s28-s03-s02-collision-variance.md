@@ -348,7 +348,7 @@ $$
 
 ### 实际 ζ 零点的矩比值条件
 
-在现有 RH 条件接口下，取全部满足 $0<\gamma\le T$ 的 ζ 零点，并按解析重数 $m_\gamma$ 赋权 $a_\gamma=m_\gamma\gamma/(1/4+\gamma^2)$。令 $W(T)=\sum_\gamma a_\gamma$，$w_\gamma=a_\gamma/W(T)$，$P_k(T)=\sum_{\gamma,\gamma'}w_\gamma w_{\gamma'}(\gamma-\gamma')^k$。记 $c=1/(2\pi)$。Riemann–von Mangoldt 计数渐近式给出 $N(T)-N(3T/4)\ge cT\log T/8$（充分大的 $T$）。对上段 $3T/4<\gamma\le T$，$a_\gamma\ge m_\gamma/(2T)$，故该段权重至少为 $c\log T/16$。结合调和质量渐近式，$W(T)\le c(\log T)^2$，且 $W(T/2)\ge c(\log T)^2/16$。
+用冻结定理 [@conj-riemann-hypothesis] 定位零点。取全部满足 $0<\gamma\le T$ 的 ζ 零点，并按解析重数 $m_\gamma$ 赋权 $a_\gamma=m_\gamma\gamma/(1/4+\gamma^2)$。令 $W(T)=\sum_\gamma a_\gamma$，$w_\gamma=a_\gamma/W(T)$，$P_k(T)=\sum_{\gamma,\gamma'}w_\gamma w_{\gamma'}(\gamma-\gamma')^k$。记 $c=1/(2\pi)$。Riemann–von Mangoldt 计数渐近式给出 $N(T)-N(3T/4)\ge cT\log T/8$（充分大的 $T$）。对上段 $3T/4<\gamma\le T$，$a_\gamma\ge m_\gamma/(2T)$，故该段权重至少为 $c\log T/16$。结合调和质量渐近式，$W(T)\le c(\log T)^2$，且 $W(T/2)\ge c(\log T)^2/16$。
 
 下段与上段的归一化权重分别至少为 $1/16$ 和 $1/(16\log T)$，段间频率差绝对值至少为 $T/4$。因此仅保留从下段到上段的有序配对，即得
 
@@ -432,7 +432,7 @@ $$
 
 ### 实际 ζ 零点的短非中心时间区域
 
-沿用上述实际调和权重，记 $Z_T(t)=\sum_\gamma w_\gamma e^{i\gamma t}$。在现有 RH 条件接口下，存在固定的 $L>1$，使得对 $T\ge L$、$1/T\le |t|\le1/L$，
+沿用上述实际调和权重，记 $Z_T(t)=\sum_\gamma w_\gamma e^{i\gamma t}$。应用冻结定理 [@conj-riemann-hypothesis] 后，存在固定的 $L>1$，使得对 $T\ge L$、$1/T\le |t|\le1/L$，
 
 $$
 1-|Z_T(t)|\ge\frac{\log(1/|t|)}{524288(\log T)^2}.

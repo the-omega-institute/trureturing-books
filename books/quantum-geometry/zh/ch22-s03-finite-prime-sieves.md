@@ -148,7 +148,7 @@ $$
 
 > 合数是素数正交轴张成的对角网格；欧拉乘积不过是把纠缠在自然数长线上的无穷和，顺着一根根互不相干的素数主轴正交投影拆解开来。
 
-## 22.3.1 素数时钟音差下界、构造性 $\tau = 2\pi$ 等待时间与 RH 和狄利克雷 GRH 下的临界带欧拉乘积 {#sec-ch22-3-quantitative-rh-strip}
+## 22.3.1 素数时钟音差下界、构造性 $\tau = 2\pi$ 等待时间与 由冻结 RH 与狄利克雷 GRH 得到的临界带欧拉乘积 {#sec-ch22-3-quantitative-rh-strip}
 
 前文在三个节点上留有定量接口：[@ex-prime-clock-commas] 仅给出粗糙的整数分离下界而未标定真实音差的连分数尺度；前文对单只时钟已固定频闪周期 $\tau = 2\pi$，但在推广到 $K$ 只素数时钟时诉诸不可数性论证，未指明通用的具体 $\tau$ 与有限等待时间；欧拉乘积的截断余项仅停留在绝对收敛半平面 $\operatorname{Re}(s) > 1$。本小节按四条主线把这三处缺口逐一定量闭合，并接通 [@conj-riemann-hypothesis] 引用的冻结定理 `riemannHypothesis` 与狄利克雷 GRH（`LFunction_eq_zero_re : DirichletLZerosOnLine`；[外部证明入口](https://github.com/leanprover-community/riemann-hypothesis/blob/7c4ccbd64d02774b0a5b40a5f923f5b7a18e8abc/src/Main.lean#L9-L26)，两条声明均已冻结于本书所钉的 `D5/S3/Zeros/GRH` 模块）。
 
@@ -204,7 +204,7 @@ $$
    | $1.4$ | $430$ | $2999$ | $0.0100039$ | $0.0099904$ |
    | $1.3$ | $4551$ | $43669$ | $0.0100002$ | $0.0099993$ |
 
-   将复变量写作 $s = \sigma + it$，跨过 $\operatorname{Re}(s) = 1$ 进入临界带 $\frac{1}{2} < \sigma < 1$ 时，必须首先纠正一个常见误解：**原始截断欧拉乘积 $P_{\le X}(s) := \prod_{p \le X}(1 - p^{-s})^{-1}$ 在 $\frac{1}{2} < \sigma < 1$ 上依然发散**（`手工推导`）。原因在于，对 $\operatorname{Re}(s) > 0$ 取 $\ln P_{\le X}(s) := -\sum_{p \le X}\ln(1 - p^{-s})$ 为逐因子对数幂级数之和，$\zeta(s)$ 在 $s = 1$ 处的单极点（[@lem-riemann-zeta-residue-one]）经由 应用冻结 RH 定理得到的素数计数误差 $E(u) := \pi(u) - \int_2^u \frac{dv}{\ln v} = O(\sqrt{u}\ln u)$ 与高次素数幂（$m \ge 2$）的绝对可和性，在分部求和后使 $\ln P_{\le X}(s) = \int_2^X \frac{u^{-s}}{\ln u}\,du + O_s(1)$，其中积分本身具发散漂移项 $\int_2^X \frac{u^{-s}}{\ln u}\,du = \frac{X^{1-s}}{(1-s)\ln X} + O_s(1 + X^{1-\sigma}/\ln^2 X)$：取实部后，在实轴 $t = 0$ 上 $P_{\le X}(\sigma) \to +\infty$，而在非实点 $t \neq 0$ 上沿两条子序列将 $-t\ln X$ 分别对准主项实部的正负极值即得 $\limsup_{X\to\infty}\lvert P_{\le X}(s)\rvert = \infty$ 与 $\liminf_{X\to\infty}\lvert P_{\le X}(s)\rvert = 0$。进一步，结合 [@conj-riemann-hypothesis] 引用的冻结定理 `riemannHypothesis`（给出上述 $E(u) = O(\sqrt{u}\ln u)$），在 $\operatorname{Re}(s) > 1$ 上取 $\ln\zeta(s)$ 为由欧拉乘积给出的对数支路，作分部求和可得精确恒等式
+   将复变量写作 $s = \sigma + it$，跨过 $\operatorname{Re}(s) = 1$ 进入临界带 $\frac{1}{2} < \sigma < 1$ 时，必须首先纠正一个常见误解：**原始截断欧拉乘积 $P_{\le X}(s) := \prod_{p \le X}(1 - p^{-s})^{-1}$ 在 $\frac{1}{2} < \sigma < 1$ 上依然发散**（`手工推导`）。原因在于，对 $\operatorname{Re}(s) > 0$ 取 $\ln P_{\le X}(s) := -\sum_{p \le X}\ln(1 - p^{-s})$ 为逐因子对数幂级数之和，$\zeta(s)$ 在 $s = 1$ 处的单极点（[@lem-riemann-zeta-residue-one]）经由冻结 RH 定理给出的素数计数误差 $E(u) := \pi(u) - \int_2^u \frac{dv}{\ln v} = O(\sqrt{u}\ln u)$ 与高次素数幂（$m \ge 2$）的绝对可和性，在分部求和后使 $\ln P_{\le X}(s) = \int_2^X \frac{u^{-s}}{\ln u}\,du + O_s(1)$，其中积分本身具发散漂移项 $\int_2^X \frac{u^{-s}}{\ln u}\,du = \frac{X^{1-s}}{(1-s)\ln X} + O_s(1 + X^{1-\sigma}/\ln^2 X)$：取实部后，在实轴 $t = 0$ 上 $P_{\le X}(\sigma) \to +\infty$，而在非实点 $t \neq 0$ 上沿两条子序列将 $-t\ln X$ 分别对准主项实部的正负极值即得 $\limsup_{X\to\infty}\lvert P_{\le X}(s)\rvert = \infty$ 与 $\liminf_{X\to\infty}\lvert P_{\le X}(s)\rvert = 0$。进一步，结合 [@conj-riemann-hypothesis] 引用的冻结定理 `riemannHypothesis`（给出上述 $E(u) = O(\sqrt{u}\ln u)$），在 $\operatorname{Re}(s) > 1$ 上取 $\ln\zeta(s)$ 为由欧拉乘积给出的对数支路，作分部求和可得精确恒等式
 
    $$
    \ln P_{\le X}(s) + E_1\bigl((s - 1)\ln X\bigr) \;=\; \ln\zeta(s) + X^{-s} E(X) - s\int_X^\infty E(u)\,u^{-s-1}\,du - \sum_{p > X}\sum_{m \ge 2}\frac{p^{-ms}}{m},

@@ -556,7 +556,7 @@ $$
 2. **由舒尔耦合界推导零点判别泛函的一致控制与右半带排零独立闭环**：严格证明由第 1 款的逐级面积律舒尔耦合界（配以指定的递推传代恒等式）推出配套泛函的一致界 $\Phi_\ell(\sigma) \le B(\sigma)$（对全部 $\sigma \in (\frac{1}{2}, 1)$ 与一切 $\ell \ge 1$，超越格拉姆半正定性本身），并由此排除开带 $\frac{1}{2} < \operatorname{Re}(\rho) < 1$ 内的一切 $\zeta$ 零点，进而经 [@thm-ch34-critical-strip-barrier-and-cayley-bridge] 第 2 款独立导出黎曼猜想 [@conj-riemann-hypothesis]。
 :::
 
-依照全书一以贯之的认识论诚实准则，请务必看清这道认识论边界：**尽管经典黎曼猜想本身已由另一条外部形式化证明确立（[@conj-riemann-hypothesis]），但在 [@prob-ch34-arithmetic-pivot-area-law] 获得严格解决之前，本节建立的“局部乘性波前 $+$ 分块舒尔补算术枢轴 $+$ 多级法布里—珀罗共振隧穿”体系仍是一套把解析数论瓶颈收束到单一代数目标的构造性研究纲领与统一几何诠释（`MODEL` $+$ `OPEN`），绝不是已经完成的独立证明！**
+依照全书一以贯之的认识论诚实准则，请务必看清这道认识论边界：**尽管经典黎曼猜想本身已由冻结定理 [@conj-riemann-hypothesis] 确立，但在 [@prob-ch34-arithmetic-pivot-area-law] 获得严格解决之前，本节建立的“局部乘性波前 $+$ 分块舒尔补算术枢轴 $+$ 多级法布里—珀罗共振隧穿”体系仍是一套把解析数论瓶颈收束到单一代数目标的构造性研究纲领与统一几何诠释（`MODEL` $+$ `OPEN`），绝不是已经完成的独立证明！**
 
 ::: {.remark #rem-ch34-arithmetic-pivot-literature title="图兰部分和零点、Nyman–Beurling 对数下界、4/7 磨光器定理与最短路径枢轴移植的证据与来源"}
 **证据与来源。** 本节使用以下五类证据并标明各自边界：
