@@ -313,6 +313,19 @@ $$
 
    两个周初相位以 $(\Delta,\nu)$ 为步长，按模 $\pi$ 旋转。整数关系 $h\Delta+k\nu=m\pi$ 会给出 $2h(\theta_{804}-\theta_{724})+2k\theta_{12}=m\theta_{200}$，故只有零关系。于是轨道在整个二维环面稠密。由[闭子群上整数幂的哈尔等分布](lean:D5/S3/Fourier/Asymptotics/TorusOrbitEquidistribution.result)，上述两个开区间的边界零测，满足条件的周期比例趋于 $\varepsilon/(16\pi^2)$。从任一起相都能到达这个开矩形，其逆向平移覆盖紧环面，取有限子覆盖即得每个固定 $\varepsilon$ 的等待周数有界。取 $n=616$、$\varepsilon=1/125$ 即得开头的实例。取 $\varepsilon=1/16$，有理数格点核验还保证每连续 $51{,}172$ 周都有一段长于 $12$ 的闭门区间。[有限覆盖与实高度区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7253350170)
 
+   **近整周闭门的比例（手工推导，`ARGUED`）。** 矩形条件只选出一部分闭门周。若把所有在 $[(n+\varepsilon)P,(n+1)P)$ 内持续关门的周期都算进去，比例 $D(\varepsilon)$ 为
+
+   $$
+   D(\varepsilon)=C\sqrt{\varepsilon}\log(1/\varepsilon)+O(\sqrt{\varepsilon}),\qquad
+   C=\frac{2}{\pi^3}\int_E|\sin r|^{-1/2}\,dr>0.
+   $$
+
+   这里 $a=P(\theta_{724}-\theta_{244})$、$b=P(\theta_{804}-\theta_{244})$、$c=\nu$，而 $E$ 是满足 $\sin^2(ax)\sin^2(bx)|\sin(r+cx)|\le x$ 对所有 $0<x\le1$ 成立的第三相位 $r\bmod\pi$ 的集合。先固定 $\varepsilon$ 取周数极限，再让 $\varepsilon$ 趋零。下一周的接缝不算在窗口内，把上周的提升延伸到 $x=1$ 仅添加恒真的不等式。由原弧角的有理独立性，三相位的周初步长 $(a,b,c)$ 在模 $\pi$ 下没有非零整数关系，故三个初相联合趋于乘积哈尔分布。固定前两相，开门的第三相位是沿 $x$ 移动的开弧之并。弧心连续，且两钟平方正弦的乘积与 $x$ 之差只有有限个解析根，故这个并只有有限个边界点。若门槛在弧宽为零时取等，也只增加有限个相位。由此全闭事件的边界为零测集。[《OMEGA 数学》§10.1 的矩阵元一致稠密性](https://github.com/the-omega-institute/trureturing-books/blob/1aae2f84a8763a34171f25732e2154d6bb943740/books/omega-math/zh/ch10-peter-weyl-rational-spin-shells.md#thm-ch10-matrix-coeff-density)
+
+   把相位原点移到 $x=\varepsilon$。对 $s=|\sin r|>0$，左端关门恰要求两个钟的绝对正弦乘积不超过 $z=\sqrt{\varepsilon/s}$。$s=0$ 时左端条件自动成立，这个零测纤维仍须另检后段。两钟都近零时，近段门槛的斜率绝对值小于一，左端一旦关门便不会在这段重开。远段由 $E$ 判定其极限可行性。若 $r\notin E$，某个固定的正 $x$ 严格超标，在两个小相位和左端平移的扰动下仍超标。若一个钟离零有固定距离，左端条件迫使另一钟进入长度 $O(z)$ 的小区间。两个钟都近零时，两绝对正弦的密度在原点各为 $2/\pi$。双曲线下的面积给出乘积小于 $z$ 的概率 $(4/\pi^2)z\log(1/z)+O(z)$。按 $dr/\pi$ 积分便给出 $C$。在 $s<\varepsilon$ 的纤维直接用概率至多一，其总弧长为 $O(\varepsilon)$。
+
+   远段的可行性在边界附近需要额外估计。设两钟绝对正弦的较大值处于 $(h/2,h]$ 且 $h\ge\varepsilon$，远段的最大超标量只会改变 $O(h)$。用上下两个阈值夹住开门弧并，宽度不退化的弧端点移动至多 $O(\sqrt h)$，其余可能受影响的短弧靠近两钟乘积与 $x$ 取等时的弧心。解析根的有限重数使这些邻域的总弧长为 $O(h^\beta)$，其中 $\beta>0$。每层满足左端乘积条件的概率为 $O(z)$。在这些邻域对 $s^{-1/2}$ 积分为 $O(h^{\beta/2})$，各二进尺度的误差相加为 $O(\sqrt{\varepsilon})$。$E$ 包含 $|r+c/4|\le1/200$（模 $\pi$）的弧。前四分之一周用 $|\sin y|\le|y|$，后段用 $\sin((31/20)(x-1/4))$ 在 $x=3/4$ 的切线上界即可核对。每个这样的全闭窗都保证入选零点数为零。求零命中窗的总比例还需知道其它窗口里的零点采样。
+
    **短高度窗的两点律。** 让实起始高度 $t$ 在 $[X,2X]$ 上均匀取样。记 $D$ 为 $(t,t+h]$ 内全部非平凡正零点的纵坐标数，$A$ 为通过同一固定门的数，两者均按重数计。记 $Z=A/D$，空窗约定 $Z=0$。对充分大的 $X$ 和 $0<h\le1$，令 $m=h\log X/(2\pi)$。则有如下手工推导（`ARGUED`）。
 
    $$

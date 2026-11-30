@@ -876,7 +876,7 @@ $$
 M-P=\langle a\smile\bar u\smile\overline{c_1(\mathcal E)},[Y]\rangle.
 $$
 
-因此，只须电子线的陈类模三为零，就有 $M=P$。平坦性本身仍允许该模三陈类非零。在自旋透镜空间 $Y=S^5/\mu_3$ 上，取生成角色 $a$。把 $Y$ 写成 $\mathbb{CP}^2$ 上 Euler 类为 $3h$ 的圆丛，取正向圆纤维上 $a$ 的值为 $1$。沿纤维积分给出 $P=\langle\bar h^2,[\mathbb{CP}^2]\rangle=1$。用上述分裂的 $W$ 和 $E=D^{-1}\oplus\mathbf 1^{\oplus2}$，分别取 $D=\mathbf 1,L_a$，便得到两个平坦背景，其 $(P,M)$ 分别为 $(1,0)$、$(1,1)$。两者合测可分辨 $rP+sM$ 的九组系数 $(r,s)\in\mathbb F_3^2$。加上电子线的陈类模三为零的条件，恰剩三个可分辨读数，由 $r+s$ 决定。这个计数只涉及所列两个杯积相位。 [杯积计算与透镜空间见证](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7266652811)
+因此，只须电子线的陈类模三为零，就有 $M=P$。平坦性本身仍允许该模三陈类非零。在自旋透镜空间 $Y=S^5/\mu_3$ 上，取生成角色 $a$。把 $Y$ 写成 $\mathbb{CP}^2$ 上 Euler 类为 $3h$ 的圆丛，取正向圆纤维上 $a$ 的值为 $1$。沿纤维积分给出 $P=\langle\bar h^2,[\mathbb{CP}^2]\rangle=1$。用上述分裂的 $W$ 和 $E=D^{-1}\oplus\mathbf 1^{\oplus2}$，分别取 $D=\mathbf 1,L_a$，便得到两个平坦背景，其 $(P,M)$ 分别为 $(1,0)$、$(1,1)$。这两个背景可分辨杯积指数 $rP+sM$ 的九组系数。电子线的陈类模三为零时，这两个指数只留下由 $r+s$ 决定的三种读数。在同一无零 Higgs 模型中，消去连续局部反常并把平凡离散背景的相位归一为一后，电子线的这一条件使全部自旋配边相位从 $243$ 种降到 $27$ 种。若只采用普通平坦荷 $9$ 提升，则相应读数从 $27$ 种降到 $9$ 种（手工推导）。 [杯积计算与透镜空间见证](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7266652811) · [完整配边计数](appendix-a.md#sec-ou-appa-ch09-electron-bordism)
 
 固定推前的 $G_6$ 丛、连接及其识别。凝聚后，若再把对角 $\mu_3$ 核的二形式通量纳入求和，荷 $9$ 侧可写成模九边上链 $u$ 和模三面上链 $b$，满足 $\delta u=3b$，推前为 $a=-u\bmod3$。顶点变换加上 $\delta g$，一形式规范变换则给 $(u,b)\mapsto(u+3v,b+\delta v)$。模三顶点参数 $f$ 给出同一变换的两种写法 $(g,v)\sim(g-3f,v+\delta f)$。对固定的 $a$ 代表，任取模九提升都唯一确定 $b$，一形式规范计权恰好消去这些提升的重数。若通量无额外相位，且每个提升取推前权重 $w(P,[a])$，有 $c$ 个连通分支时，每个 $[a]$ 的实际贡献为 $3^{-c}w(P,[a])$。因子 $3^{-c}$ 来自每个分支的一个常值模三规范变换（手工推导）。 [规范参数计权的逐项复算](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7268966715)
 
