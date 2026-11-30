@@ -90,6 +90,26 @@ For either transverse column, let $r,s$ be its unit vectors in the two frames. T
 
 The construction uses the calibrated spherical frame and the allowed spatial continuations. The endpoint maps $T_{xy}(w)=[y,x,w]$ of AXIOM-Ω obey $T_{yz}T_{xy}=T_{xz}$, so every closed route acts as the identity under their composition. Identifying observations on general minimal circular arcs requires specifying which transport and clock the observers use. Under classical RH the preceding double-return experiment acquires each squared entry on a retained word with its route preparation held fixed.
 
+### The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
+
+`ARGUED` On round unit $S^3$ in the quaternions, take three unit points $x,y,z$ with nonantipodal consecutive pairs and nonantipodal endpoints. Write $u=x\cdot y$, $v=y\cdot z$, $w=x\cdot z$. Compare actual shortest-arc Levi-Civita transport from $x$ to $z$, directly and via $y$, in the common left-trivialized tangent frames. For projective fidelity of their unit rotation spinors, the exact loss is
+
+$$
+1-\kappa_{\rm proj}=\frac{1+2uvw-u^2-v^2-w^2}{2(1+u)(1+v)(1+w)}.
+$$
+
+Indeed, the unit body increments $g=\bar x y$, $h=\bar y z$ have real parts $u,v$, and $gh=\bar x z$ has real part $w$. A short geodesic of body increment $\exp L$ satisfies the parallel equation $V'=-[L,V]/2$ in left coordinates, by the bi-invariant round Levi-Civita connection. Its rotor is represented by $1+\overline{\exp L}$, normalized by $\sqrt{2(1+\operatorname{Re}\exp L)}$. Thus the folded and direct rotors are represented by the conjugates of $p=(1+g)(1+h)$ and $q=1+gh$. Since $p=q+g+h$ and unit quaternion multiplication preserves the dot product, $p\cdot q=2(1+u+v+w)$. Their norm-square product is $8(1+u)(1+v)(1+w)$. Taking the squared normalized dot complement and expanding gives the determinant of the three-point Gram matrix in the numerator. Normalized quaternion conjugations on the imaginary tangent space agree exactly when their relative unit quaternion is real, hence equal to one of $\pm1$. This happens precisely at zero loss.
+
+Writing $r=gh$, $\mathbf g=\operatorname{Im}g$ and $\mathbf r=\operatorname{Im}r$, multiplication gives $q\bar p=2(1+u+v+w+\mathbf g\times\mathbf r)$. The direct inverse after the folded route therefore rotates around $\mathbf g\times\mathbf r$. For $\delta=1-\kappa_{\rm proj}>0$, the terminal chord between the two transported copies of a common unit tangent $n$ has squared length $4\delta(1-(n\cdot a)^2)$, with $a$ the unit relative rotation axis. A fixed direction hides the difference exactly at the two axis poles. The largest chord is $2\sqrt{\delta}$, attained on directions perpendicular to that axis.
+
+In the nondegenerate acute right-angle case the tangent vectors at $y$ have dot product $w-uv=0$. Hence $w=uv$, the direct and folded logarithmic clocks agree, and the loss becomes
+
+$$
+1-\kappa_{\rm proj}=\frac{(1-u)(1-v)}{2(1+uv)}>0.
+$$
+
+For an exact integer carrier, let $X,Y,Z$ have common squared norm $N>0$ and set $U=X\cdot Y$, $V=Y\cdot Z$, $W=X\cdot Z$. In the formula above replace the numerator and denominator by $N^3+2UVW-N(U^2+V^2+W^2)$ and $2(N+U)(N+V)(N+W)$. The raw integer rotors are $\overline{(N+\bar X Y)(N+\bar Y Z)}$ and $\overline{N+\bar XZ}$. For example $X=(65,0,0,0)$, $Y=(39,52,0,0)$, $Z=(15,20,36,48)$ give $u=3/5$, $v=5/13$, $w=3/13$ and loss $1/10$. The two route transports are distinguished by their projective rotation spinors even when the additive clock values coincide. This comparison concerns the stated round connection and the common endpoint frames.
+
 ## Arbitrary tangent holonomy at one fixed route length {#ou-s3-fixed-loop-holonomy}
 
 `ARGUED` Fix a basepoint $x$ in round $S^3$ and a triangle with two equal legs of angular length $0<a<\pi/2$ meeting at a right angle at $x$. Its third leg has length $c=\arccos(\cos^2 a)$, and its spherical excess is $\phi=2\arctan(\tan^2(a/2))$. Allow every orientation of this template at $x$ and free changes of orientation between loops. For any unit tangent vector $n$ at $x$, the intersection of $S^3$ with the ambient hyperplane perpendicular to $n$ is a totally geodesic two-sphere containing $x$. Along this section the constant ambient vector $n$ is parallel. The oriented triangle rotates the tangent plane of the section through the excess $\phi$ by spherical parallel transport. Thus the three-dimensional tangent holonomy can be any rotation of fixed angle $\phi$, with freely chosen axis.
@@ -409,7 +429,9 @@ Here $(-1)!!=1$ and the empty product is one. The formula divides the even momen
 
 The convex hull of the evaluation vectors has nonempty interior in $\mathbb R^{d_{2L}-1}$ by linear independence of the basis functions, including the constant. If $b$ were on its boundary, a supporting hyperplane through $b$ would give a continuous function on $SO(3)$ of one sign and with zero Haar integral. Haar measure has full support, so the function would vanish everywhere, contradicting the same linear independence. Rational unit quaternions are dense in $S^3$ by stereographic projection. Place a small simplex around $b$ in the full convex hull and approximate its vertices by convex combinations of rational-frame evaluations, keeping $b$ in the interior of the simplex. Thus $b$ belongs to the convex hull of the rational-frame evaluations.
 
-Carathéodory's theorem gives at most $d_{2L}$ evaluation vectors. A minimal subset whose convex hull still contains $b$ is affinely independent and has positive weights. The weights are the unique solution of linear equations with rational coefficients and right-hand side, so they are rational. One can enumerate rational unit quaternions and use rational linear feasibility to find a finite convex hull containing $b$. The argument guarantees termination. This rule assumes externally set rational frames. Preparing them by native loops at the same prescribed base point requires a separate reachability argument.
+Carathéodory's theorem gives at most $d_{2L}$ evaluation vectors. A minimal subset whose convex hull still contains $b$ is affinely independent and has positive weights. The weights are the unique solution of linear equations with rational coefficients and right-hand side, so they are rational. One can enumerate rational unit quaternions and use rational linear feasibility to find a finite convex hull containing $b$. The argument guarantees termination.
+
+See [exact cubature at one native clock time](#ou-s3-native-exact-prefix-cubature) for preparation from a common base.
 
 ### Calibrating Common Frames with Equal-Clock Native Prefixes {#ou-s3-native-prefix-calibration}
 
@@ -489,6 +511,22 @@ r_*=\frac{\log(1+1/(4\sqrt{d-1}))}{\sqrt{(2L)(2L+1)}}\asymp L^{-5/2}.
 $$
 
 Depth $n=(15/(2\beta))\log L+O(1)$ therefore suffices to obtain the required native prefix coverage. Under the classical Riemann hypothesis, $\log T$ at least a sufficiently large constant times $L^{(15/2)(1+\log 2/\beta)}$ also suffices for this radius. All three suffixes at each frame reuse that frame's prefix. Both squared pair differences belong to $V_{2L}$, so the new weights give their exact Haar root-mean-square values.
+
+Exact quadrature is also possible when every frame must be prepared by rational loops at the same depth. For $L\ge1$, write $D=d_{2L}-1$, $E=d_{4L}-1$ and use $s_n=q^{\lfloor n/2\rfloor}$ from the two-step mixing bound. Let $S$ consist of the frames of all length-$n$ words, or of the frames actually reached by the zero-ordinate words through height $T$ under classical RH. Set $\varepsilon=0$ in the first case and use the word-law total variation bound $\varepsilon=\varepsilon_{n,T}$ in the second. If
+$$
+\bigl(D+\sqrt{E(D-1)}\bigr)s_n+2D\varepsilon<1,
+$$
+then at most $d_{2L}$ frames from $S$ with positive rational weights suffice for exact quadrature. The common preparation depth gives the selected paths the same endpoint and clock reading. For $L=0$, any available frame suffices.
+
+To test whether the Haar moment vector is interior to the convex hull of these frames, take any real $f\in V_{2L}$ of Haar mean zero and unit $L^2$ norm. The sum of squares of an orthonormal basis of the mean-zero subspace is invariant under left translation and integrates to $D$. Therefore $|f|\le\sqrt D$. In the same way, the point-evaluation norm on the mean-zero part of $V_{4L}$ is $\sqrt E$. Let $\nu_n$ be the frame distribution of fair length-$n$ words. For any mean-zero function $H$ in either space, $\int H\,d\nu_n=(P^nH)(I)$, with $P$ the fair right average above. The spectral gap therefore gives $\left|\int f\,d\nu_n\right|\le\sqrt D\,s_n$. Also $f^2-1$ belongs to the mean-zero part of $V_{4L}$ and $\|f^2-1\|_2^2=\int f^4\,d\mu-1\le D-1$, so
+$$
+\int(f^2-\sqrt D\,f)\,d\nu_n\ge 1-\bigl(D+\sqrt{E(D-1)}\bigr)s_n.
+$$
+If $f$ is nonnegative throughout $S$, then $f^2-\sqrt D\,f$ is at most zero on $S$ and at most $2D$ on the whole group. Since $\nu_n(S^c)\le\varepsilon$, the integral is at most $2D\varepsilon$, contradicting the threshold. Applying this to $-f$ as well gives both signs of every nonzero linear direction on $S$. The separating hyperplane theorem gives the required convex-hull interior. The rational moment equations above then give at most $d_{2L}$ nodes with positive rational weights. In the full-word case one can increase $n$ until the threshold holds. At any fixed sufficiently large depth, the RH word-law error tends to zero as $T$ increases.
+
+Both $D$ and $E$ grow cubically with $L$. An even depth $n=(3/\beta)\log L+O(1)$ with a sufficiently large additive constant makes the spectral-gap term at most $1/2$. It then suffices to have $\varepsilon<1/(4D)$. Under classical RH, taking $\log T$ to be a sufficiently large constant times $L^{3(1+\log 2/\beta)}$ gives this bound.
+
+To compute a depth bound, only the two-step operators on spins $1,\ldots,4L$ are needed. With $\rho_\ell$ the spin-$\ell$ representation, put $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$. Use the two-dimensional complex matrices of the unit quaternions acting on the symmetric power of degree $2\ell$. In the monomial basis the Gram matrix is $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$. All operator entries belong to $\mathbb Q(i)$, so positive definiteness of $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ can be checked by exact principal minors. Once every check passes, the condition can use $s_n=q_*^{\lfloor n/2\rfloor}$. For $L=1$, the rational loops pass all four spin tests with $q_*=97/100$. With $D=34$ and $E=164$, depth $n=354$ gives $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$. Thus at this depth the full word set supplies exact quadrature, and $\varepsilon<1/136$ suffices for the RH sample.
 
 ### Exact Cubature from Native Frames at the Bandwidth Scale {#ou-s3-native-bandwidth-cubature}
 
