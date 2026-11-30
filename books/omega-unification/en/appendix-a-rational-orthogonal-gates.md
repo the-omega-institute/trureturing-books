@@ -92,9 +92,11 @@ The same limiting margin survives imperfect turns. It suffices that the second l
 `MODEL` Suppose the initial spinor is calibrated and the measured full endpoint lies within $\delta a$ of each of two predictions, one for the two-gate path and one for a wrong single gate. For all sufficiently short turns as above this double fit is impossible if $\delta<(\sqrt5-1)/4$. The triangle inequality gives the factor $2$ in the error budget. The midpoint of the two predictions on the attaining family, normalized to the unit sphere, asymptotically attains the half-margin.
 
 `MODEL` Can the short-turn gate test be performed by reading Hopf directions alone? Prepare three copies of each predicted endpoint. Read $h(p)=pi\bar p$ on the first. Apply gate $1$ or $11$ to the other copies before reading $h$, and undo each known left rotation. The right trigrams $---$ and $-+-$ carry the analyzer $i$ to $j$ and $k$, respectively, under inverse conjugation. These three readings are the columns of the rotation $R_p$. For endpoints $p,r$ the combined Euclidean reading distance is
+
 $$
 E_3=\|R_p-R_r\|_{\rm F}=2\sqrt2\sqrt{1-(p\cdot r)^2}.
 $$
+
 For example $p$ and $-p$ give the same three columns. Every native gate $H$ has two fixed directions and a rotation of angle $2\pi/3$ in the complementary plane, so $d(q,Hq)\le2\pi/3$ for spherical distance $d$. If the broken endpoint $r=GFq$ has $d(q,r)<\pi/3$, its antipode is too far from $q$ to equal $Hq$. Equal right legs of angle $a<\pi/4$ meet this condition because $\cos d(q,r)=\cos^2 a$.
 
 `ARGUED` Consequently the sharp full-spinor threshold $33.6324566^\circ$ given above also applies to this three-setting Hopf experiment, with the same attaining family. For shrinking turns with $b/a\to1$ and corner angle tending to $\pi/2$, the sharp lower limit for a wrong native candidate is $\liminf E_3/a\ge\sqrt2(\sqrt5-1)$. Indeed the chord between $Hq$ and $-GFq$ is bounded away from zero as $a\to0$. Any sequence with bounded $E_3/a$ therefore approaches the positive-sign branch, where $E_3/\|Hq-GFq\|\to2\sqrt2$. If the observed three-vector record fits both predictions to combined Euclidean error at most $\delta a$ each, then $\delta<(\sqrt5-1)/\sqrt2$ excludes the double fit for all sufficiently short turns under these hypotheses.

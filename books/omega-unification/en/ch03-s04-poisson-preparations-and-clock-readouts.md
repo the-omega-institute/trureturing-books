@@ -212,9 +212,11 @@ $$
 Thus $U,\Phi$ recover the two leg readings up to exchange. At fixed $U>0$ the largest rotation is $\Phi_*=\arccos(1/\cosh(U/(2K)))$, attained exactly at equal readings. Close to balance, $\Phi_*-\Phi\sim (x-y)^2/[8K^2\sinh(U/(2K))]$. Recovering a small imbalance from the rotation has a square-root error scale there. This uses a calibrated connection and the orthogonally additive reading on the arcs.
 
 `MODEL` Can the full parallel transport around a triangle certify that its corner is right? Fix two acute leg angles $a,b$ in an oriented great two-sphere of the unit spinor sphere. Use round Levi-Civita transport along each leg and return by the direct short arc. Write $Z$ for the cosine of the interior angle, $\Phi$ for the spherical area and $k=\tan(a/2)\tan(b/2)$. For a positive orientation and a nondegenerate turn the tangent plane rotates by $\Phi$ and the normal to the two-sphere is fixed. The spherical triangle formula gives
+
 $$
 \tan(\Phi/2)=\frac{k\sqrt{1-Z^2}}{1+kZ}.
 $$
+
 In fact the oriented triple product of the vertices is $\sin a\sin b\sqrt{1-Z^2}$, and the sum of one and their three pairwise inner products is $(1+\cos a)(1+\cos b)+\sin a\sin b\,Z$.
 
 `ARGUED` The right-turn reading $\tan(\Phi/2)=k$ occurs at exactly two turn cosines, $Z=0$ and $Z=-2k/(1+k^2)$. These give the same full return rotation on the same base tangent space when both triangles are drawn with the same orientation in the fixed two-sphere. At a common angular speed their broken routes also take the same time. For equal legs $a=b$ take $\tan(a/2)=1/n$ with integer $n\ge2$. The starting point, corner and both possible endpoints can have rational unit coordinates because the alternative turn sine is $(1-k^2)/(1+k^2)$. This ambiguity persists on arbitrarily small arcs. The direct endpoint cosine changes by $2k\sin^2 a/(1+k^2)\sim a^4/2$ in magnitude. Signed AXIOM-Ω comparison with the start halves this difference.
@@ -222,9 +224,11 @@ In fact the oriented triple product of the vertices is $\sin a\sin b\sqrt{1-Z^2}
 A second leg calibration can also resolve the ambiguity. Retain the same interior angle with $|Z|<1$ and use two distinct values of $k$. The quantity $k/\tan(\Phi/2)=(1+kZ)/\sqrt{1-Z^2}$ is affine in $k$. Its slope divided by its intercept recovers $Z$. The two measurements require the same turning rule and calibrated leg angles.
 
 `ARGUED` Three measurements in a *single* triangle also determine whether its corner is right. Measure the total broken length $L=a+b$ by a calibrated constant-speed clock, the endpoint distance $c$ and the return rotation angle $\Phi$ for the round connection. Assume acute legs and a nondegenerate triangle in a great two-sphere. Put $p=\cos(L/2)$, $w=\cos(c/2)$ and $v=\cos(\Phi/2)$. These readings recover $d=\cos((a-b)/2)$ through
+
 $$
 d=\frac{w^2-vwp}{vw-p},\qquad \{a,b\}=\{L/2+\arccos d,\ L/2-\arccos d\}.
 $$
+
 Indeed the spherical half-area identity gives $v=(w^2+pd)/[w(p+d)]$. The strict triangle inequality $c<L<\pi$ ensures $vw-p=(w^2-p^2)/(p+d)>0$. The corner is right precisely when $d^2=2w^2-p^2$, by the spherical cosine law. Thus the three observations identify the corner and both lengths up to exchange. At fixed $L,c$ the area is maximal at equal legs. Near that maximum it changes to second order in $a-b$, because the derivative of $v$ in $d$ is $(p^2-w^2)/[w(p+d)^2]$ and $1-d\sim(a-b)^2/8$. Resolving a small imbalance from these data consequently has a square-root error scale.
 
 `MODEL` The two rational triangles with the same return rotation give a finite test for a shared arithmetic phase. Take $\tan(a/2)=\tan(b/2)=1/17$. Retain one signed ordinate $\gamma$ across the direct and broken readings on each record. Couple the phase to the logarithmic arc reading with $K=1$, and read $\sin(\gamma t)$ at the direct-minus-broken delay $t$. For the right corner $t=0$. For the other corner the ratio of its direct endpoint cosine to the product of the two leg cosines is $865872575/865956096$, giving $t=-\log(865872575/865956096)$.
@@ -232,9 +236,11 @@ Indeed the spherical half-area identity gives $v=(w^2+pd)/[w(p+d)]$. The strict 
 `CERT` Under classical RH, at width $10^{-5}$ the four-center signed preparation gives the oblique corner a mean reading between $0.8792365430$ and $0.8792365442$. Even allowing a fixed positive phase gain between $0.99$ and $1.01$, the reading lies between $0.8740$ and $0.8844$. For each center, enclose its central zero and its Poisson mass using the logarithmic derivative of $\xi$. Across the whole mixture the mass outside the four respective central contributions is below $5.49\times10^{-10}$, and each omitted sine has absolute value at most one. The two triangles have the same broken travel time at constant speed. This phase experiment additionally reads the direct endpoint cosine through the stipulated logarithmic coupling.
 
 `ARGUED` If the second transport experiment must use arcs no larger in half-angle product than the first, resolving the two corners has a sharp precision cost. Let the initial product be $p$ and the second be $k\in[0,p]$. Retain the same candidate turn cosine, either $0$ or $-2p/(1+p^2)$. Write $\Delta\Phi$ for the absolute difference of their return angles at the second setting. Subtracting the two angles gives
+
 $$
 \tan(\Delta\Phi/2)=\frac{2kp(p-k)}{1+p^2-2kp+k^2(1-p^2)}.
 $$
+
 Differentiation gives the unique maximizing setting $k=p/(1+\sqrt{1-p^2})$, since the derivative has the sign of $pk^2-2k+p$. As $p\to0$ the largest $\Delta\Phi$ is asymptotic to $p^3$. For initial equal legs of angle $a$ this is $a^6/64$. The best second rotation measurement confined to this range therefore has a sixth-order signal, while the first triangle's direct endpoint cosine already separates the same corners at fourth order.
 
 `ARGUED` Extending leg angles through a quarter turn keeps the cosine product for orthogonal concatenations. The range of the observable then matters. Write $s=\cos a$. If its values are invertible operators satisfying $C(st)=C(s)C(t)$, cancellation in $C(0)=C(0)C(t)$ forces every $C(t)=I$. Thus a globally multiplicative reading that takes an invertible value at a quarter turn gives the identity on all angles.
@@ -463,15 +469,19 @@ $$
 Equality occurs only at the symmetric split. This dimensionless formula relates the bending energy directly to the measured area fraction. Predicting a physical clock that also responds to acceleration or bending energy requires a coupling law for that response.
 
 `MODEL` The Hopf transport in §38.18 of *Quantum Geometry* gives another way to read the dividing point of the constant-speed S-arc. In its complex position chart take the outer radius $R>0$, and split the diameter into the fractions $p,1-p$ with $0<p<1$. Use the upper semicircle first and the lower one second. Both routes have the same length. With the connection $A=\operatorname{Im}(\bar z\,dz)/(1+|z|^2)$, write $e^{-i\Phi_R(p)}$ for the horizontal phase of the S-arc relative to the upper outer semicircle. The positive half-disk flux for a disk of real center $c$ and radius $r$ is
+
 $$
 J(c,r)=\frac{\pi}{2}\left[1-\frac{1+c^2-r^2}{\sqrt{(1+c^2+r^2)^2-4c^2r^2}}\right].
 $$
+
 Then $\Phi_R(p)=J(0,R)-J((1-p)R,pR)+J(pR,(1-p)R)$. As $p$ increases, the first inner disk grows and the second shrinks. Since $dA=2\,dx\,dy/(1+|z|^2)^2$ is positive, the phase angle decreases strictly from $2\pi R^2/(1+R^2)$ to zero.
 
 `ARGUED` With the outer endpoint frame calibrated, a signed fiber-phase measurement therefore determines the split at every finite $R$. A single transverse Hopf direction rotates through twice the phase angle and reads $\Phi_R(p)$ modulo $\pi$. It identifies every interior split exactly when $R\le1$. For $R>1$ the range contains two angles differing by $\pi$, from distinct equal-time splits with identical transverse readings. At $R=1$ the formula becomes
+
 $$
 \Phi_1(p)=\frac{\pi}{2}\left[1+\frac{1-2p}{\sqrt{p^2+(1-p)^2}}\right].
 $$
+
 At this boundary the transverse directions for splits approaching opposite ends converge to the same direction. Exact recovery on the open interval consequently lacks a uniform error bound tending to zero with measurement noise. Under classical RH, calibrating $R=|(\rho-1)/\rho|$ at any nontrivial zeta zero gives exactly this boundary because $\Re\rho=1/2$. The choice of chart, transport and transverse detector is part of the physical model.
 
 `ARGUED` Can a transverse Hopf probe check both the split and the chart radius if neither is known? Compare the splits $p$ and $1-p$, orienting each S-arc in the same upper-then-lower convention. Let $\theta_+=2\Phi_R(p)$ and $\theta_-=2\Phi_R(1-p)$ be the oriented transverse rotation angles before reducing modulo $2\pi$. The opposite inner fluxes cancel in their sum, so $\Phi_R(p)+\Phi_R(1-p)=2\pi R^2/(1+R^2)$. Both transverse vectors are exactly antipodal to their calibrated reference directions if and only if $R=1$ and $p=1/2$. Each half-angle would have to be a positive odd multiple of $\pi/2$. Their sum is strictly less than $2\pi$, forcing both to equal $\pi/2$. The sum fixes $R$, and strict monotonicity then fixes $p$.
