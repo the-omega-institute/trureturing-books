@@ -247,6 +247,8 @@ $$
 
 在高度比为二的带内，最佳单轴间距始终保留完整报告最佳间距的至少 $2\sqrt2/3$。在完整报告最佳尺度上，沿弦方向角区间的中线读出就可达到这个保证。这个比例在有限高度字典中是锐的。对高度 $1,1+e,2-2e,2$，取 $\Delta=e$，当 $e\downarrow0$ 时，完整报告的最佳间距为 $(2\sqrt2/3)e+O(e^2)$，单轴最佳间距为 $(8/9)e+O(e^2)$。两条靠近带端的短弦决定这两个首项。 [等值判据](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286488954) · [锐界计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286554760)
 
+更一般地，若高度带为 $[H,KH]$，其中 $K>1$，最佳单轴间距至少是完整报告最佳间距的 $2\sqrt K/(K+1)$。两端高度对应的切线方向在制备尺度 $p=KH^2$ 处给出最大的可能角宽。在任一尺度上，沿角区间中线读出都能保证这一比例。把短高度对分布在带内，可得到达到该比例的有限字典序列。两端投影异号时，居中的短对保证带内有一处报告差很小。 [任意高度比的锐界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286767544)
+
 `ARGUED` **共同右相位未知时的四次高度读数。** 固定 $p=(\lambda/2)^2$，取两个正高度 $x<y$，使 $xy=p$。比较实际零点时，显式采用经典黎曼猜想 $H_{\mathrm{RH}}$，以使用上面的临界线坐标 $W$。代入 $y=p/x$ 得 $W(x)=(-k,j)$、$W(y)=(k,j)$，其中 $k,j>0$ 且 $k^2+j^2=1$。分别用地址 $1,30,1001,30030$ 曝光一次，四次沿用同一个未知右相位。每项报告的绝对误差至多为 $\epsilon$。对所有允许的相位，两个高度可确定区分当且仅当 $0\le\epsilon<kj/\sqrt2$。
 
 消去各地址已知的符号并重排四项读数后，清洁记录的两列是相位单位向量分别乘以 $W$ 的两个坐标。比较两个候选高度时，各自拟合的相位单位向量 $u,v\in\mathbb R^2$ 可以不同，因此差矩阵的两列为 $-k(u+v)$ 和 $j(u-v)$。置 $c=\|u+v\|/2$、$s=\|u-v\|/2$，则 $c^2+s^2=1$。每列的最大绝对坐标至少为该列欧氏长度的 $1/\sqrt2$，所以四项中的最大绝对差至少为 $\sqrt2\max(kc,js)\ge\sqrt2 kj$。最后一步成立是因为 $c\ge j$ 或 $s\ge k$。取正交的对角单位向量 $e=(1,1)/\sqrt2$、$f=(1,-1)/\sqrt2$，并令 $u=je+kf$、$v=je-kf$，两列便同时达到下界。两份记录的闭误差盒相交当且仅当它们的最大坐标差至多为 $2\epsilon$，所以阈值处已可共报中点。[四次固定曝光的阈值推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288512255)
