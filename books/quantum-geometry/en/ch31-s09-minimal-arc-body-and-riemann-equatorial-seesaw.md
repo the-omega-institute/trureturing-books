@@ -81,6 +81,14 @@ Separating the error box from the positive semidefinite cone gives the criterion
 
 At fixed positive budget $\eta$, add a synthetic quartet related by conjugation and reflection to a positive background of bounded mass. Put one point at $1/2-\delta+it$ with fixed $0<\delta<1/2$ and weight each point by $[\rho(1-\rho)]^{-r}$ for a fixed integer $r\ge1$. The first maximum lag for which no correction exists is $(2r/\delta)t^2\log t+O(t^2)$. Below the lower estimate the noise can cancel the entire quartet lag by lag. For the upper estimate, choose two lags about $\pi t/2$ apart. At least one retains an outer contribution that exceeds the combined background and noise budget. The fourth Li difference has $r=2$. Under classical RH, the truncation tail of the actual positive spectrum can be included in the observation budget. [High-height scaling and synthetic checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270679587)
 
+**Errors in the original Li coefficients (hand derivation).** If the instrument measures $\lambda_j$ before taking centered differences, let $D_r$ map the original coefficients to the moments. Keep $\lambda_0=0$ exact and fold negative indices back using $\lambda_{-j}=\lambda_j$. For a raw error $\|e\|_\infty\le\eta$, the correction budget for a witness $v$ is $\eta\|D_r^{\mathsf T}d(v)\|_1$, where $d(v)=(c_0(v),2c_1(v),\ldots,2c_L(v))$. Substituting this budget into the inequality above gives the exact positive semidefinite repair criterion. Contributions from overlapping differences are added at each original coordinate before taking its absolute value. For example, with fourth differences and $L=1$, the witness $v=(1,1)$ has original coefficient weights $(2,4,-2)$. The moment record $(5/8,-7/8)$ requires a raw correction radius of exactly $1/16$, attained by the correction $(1,1,-1)/16$.
+
+For the same original readings and a common symmetric cutoff, adjacent orders satisfy
+$$
+T_L(m^{(r+1)})=G^{\mathsf T}T_{L+1}(m^{(r)})G,
+$$
+where the columns of $G$ are $e_j-e_{j+1}$. Thus at the same maximum original coefficient index, with the same admissible raw corrections and cutoffs at both orders, rejection of positive semidefinite repair at the higher order implies rejection at the lower order. Increasing the difference order can reduce the spectral tail while restricting the lower-order matrix test to the range of $G$. [Shared errors, cutoff conditions, and equality checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7276428505)
+
 The Euclidean chord on a fixed section measures the sensitivity of this readout. Write $D(t)=t^2+1/4$. Putting the two reciprocal terms in the difference of the phases over a common denominator gives
 
 $$
