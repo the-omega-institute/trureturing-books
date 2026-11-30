@@ -514,7 +514,7 @@ $$
 \end{aligned}
 $$
 
-这里级数比较保留了 $f_2(H)$，所以首个完整窗口仍计入；恰好位于 $H$ 的零点只属于有限部分。$W_H=O(\log^2 H/H)\to0$，且这一尾界不依赖临界线定位。有限高度内只有有限多个互异零点，故总平方重数和与 $E$ 都是有限实数。在前述 RH 定位下，可据此将 Burnol–Li 分解写成收敛级数的等式 $\sum_{\rho\in\mathcal Z}m_\rho^2/|\rho|^2=C_{\mathrm{Li}}+E$。
+这里级数比较保留了 $f_2(H)$，所以首个完整窗口仍计入；恰好位于 $H$ 的零点只属于有限部分。$W_H=O(\log^2 H/H)\to0$，且这一尾界不依赖临界线定位。有限高度内只有有限多个互异零点，故总平方重数和与 $E$ 都是有限实数。由 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 给出的临界线定位，可将 Burnol–Li 分解写成收敛级数的等式 $\sum_{\rho\in\mathcal Z}m_\rho^2/|\rho|^2=C_{\mathrm{Li}}+E$。
 
 若 $E_H:=\sum_{|\operatorname{Im}\rho|\le H}m_\rho(m_\rho-1)/|\rho|^2$，则 $E_H\le E\le E_H+W_H$。例如，对整数 $k\ge2$，由 $\ell_{2^k}<k+1$ 得
 
