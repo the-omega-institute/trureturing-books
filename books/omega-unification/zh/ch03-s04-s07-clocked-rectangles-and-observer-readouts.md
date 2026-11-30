@@ -300,7 +300,7 @@ $$
 
 `CERT` 在上述全谱与精度下，$F(600d_H)>0.43$，方括号之和大于 $1.97$，故两个设置的理想点击概率相差超过 $0.025$。前一界可用同一张 $100000$ 对零点表和所有未分配质量计算，后一界只涉及前三对。每个设置各做 $7500$ 个独立记录，按两组点击率之差的符号判方向，由有界独立读数的 Hoeffding 不等式，判错概率至多 $\exp[-7500(0.025)^2]<0.01$。这检验的是所构造的两种转移方向；第三段的独立重抽是一项可单独标定的观测假设。
 
-`ARGUED` 同一路线上两次观测允许缓慢转动视轴时，要转过多大角度才能把两处位移都藏在误差内？取[原生直角路径](appendix-a-rational-orthogonal-gates.md)，初态 $q$、中间点 $y$、终点 $z$。记 $v=\operatorname{Im}(\bar q y),\ w=\operatorname{Im}(\bar q z)$，两条无向实轴之间的锐角为 $\theta$。每次以本次所用轴同时读初态对照和相应顶点，容许的投影弦距至多为 $\epsilon$。若两次视轴的射影夹角至多为 $\delta$，则存在可隐藏两处位移的选轴方案，当且仅当
+`ARGUED` 同一路线上两次观测允许缓慢转动视轴时，要转过多大角度才能把两处位移都藏在误差内？沿用[原生直角路径](appendix-a-rational-orthogonal-gates.md)和[共同霍普夫轴的记号](appendix-a-native-gate-calibration-and-clocks.md#ou-native-gate-common-hopf-axis)，初态 $q$、中间点 $y$、终点 $z$。记 $v=\operatorname{Im}(\bar q y),\ w=\operatorname{Im}(\bar q z)$，两条无向实轴之间的锐角为 $\theta$。每次以本次所用轴同时读初态对照和相应顶点，容许的投影弦距至多为 $\epsilon$。若两次视轴的射影夹角至多为 $\delta$，则存在可隐藏两处位移的选轴方案，当且仅当
 
 $$
 \delta+\arcsin\min(1,\epsilon/(2|v|))+\arcsin\min(1,\epsilon/(2|w|))\ \ge\ \theta .
