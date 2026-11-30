@@ -955,7 +955,7 @@ $$
 |\Delta a|\le0.10|\Delta H|+0.13|\Delta m|.
 $$
 
-若两项读数的误差沿 $\Delta m\approx 0.55\Delta H$，可直接比较 $W=m-0.55H$。手工取界时，这两个系数的克拉默分子和共同的正分母对包络盒的各变量分别仿射，因此顶点比值同时给出上述 $u$ 的界和 $0.428<h<0.674$。于是 $|\Delta q|\le19|\Delta H|+152|\Delta W|$。$(H,m)$ 仍唯一恢复可行的 $a,q$ 与两道带标签质量，包含阈值重合及候选的开启次序不同的情形。只保留一圈规范跑动时，$H$、$S$ 和 $m$ 均与 $q$ 无关。 [割线推导与原始有理包络](https://github.com/the-omega-institute/trureturing-books/issues/3122#issuecomment-7249481281)
+若两项读数的误差沿 $\Delta m\approx 0.55\Delta H$，可直接比较 $W=m-0.55H$。手工取界时，这两个系数的克拉默分子和共同的正分母对包络盒的各变量分别仿射，因此顶点比值同时给出上述 $u$ 的界和 $0.428<h<0.674$。于是 $|\Delta q|\le19|\Delta H|+152|\Delta W|$。$(H,m)$ 仍唯一恢复可行的 $a,q$ 与两道带标签质量，包含阈值重合及候选的开启次序不同的情形。只保留一圈规范跑动时，$H$、$S$ 和 $m$ 均与 $q$ 无关。 [割线推导与原始有理包络](https://github.com/the-omega-institute/trureturing-books/issues/3122#issuecomment-7249481281) · [联合校准界的有理顶点计算](https://github.com/the-omega-institute/trureturing-books/issues/3122#issuecomment-7275137254)
 
 例如取 $T=37$、低能电磁及弱混合中心输入、顶和底平方初值 $(0.9,0.01)$。$a=0.1180$、$q=0$ 的公共逆耦合落在 $(26.47986683824,26.47986683836)$。改取 $q=0.002$ 时，同一 $H$ 在 $a\in(0.11800008,0.11800015)$ 恰取得一次，等 $H$ 的差商 $\Delta S/\Delta q$ 落在 $(-0.05,-0.03)$。[系数出处、全域推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3032#issuecomment-7247324082)
 
