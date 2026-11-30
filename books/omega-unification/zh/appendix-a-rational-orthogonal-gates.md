@@ -643,6 +643,26 @@ $$
 
 这些算术下界无须假设 RH。对上述同钟比较，整数带宽 $L\ge2$ 时取 $B=2L$，因为次数至多 $B$ 的矩阵元多项式属于 $V_B$。[能量精确性与前缀矩](#ou-s3-native-exact-energy-moments) · [经典素数计数估计](https://dlmf.nist.gov/27.12)
 
+## 同一深度的有理闭路精确求积 {#ou-s3-fixed-depth-rational-cubature}
+
+在[同一原生钟时上的精确求积](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-exact-prefix-cubature)中，均匀的两步平均在零均值子空间上的收缩因子为 $q$。这里将求积节点的支撑限制在同一字长。
+
+若只能用同钟有理闭路制备标架，也可在同一深度挑出精确求积所需的节点。设 $L\ge1$，记 $D=d_{2L}-1$、$E=d_{4L}-1$，并沿用两步混合的 $s_n=q^{\lfloor n/2\rfloor}$。取 $S$ 为全部 $n$ 步词的标架，或用[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)定位高度 $T$ 以内的零点，取 $S$ 为这些零点词实际给出的标架。前者取 $\varepsilon=0$，后者取前述词分布的总变差界 $\varepsilon=\varepsilon_{n,T}$。若
+$$
+\bigl(D+\sqrt{E(D-1)}\bigr)s_n+2D\varepsilon<1,
+$$
+则至多 $d_{2L}$ 个来自 $S$ 的标架配以正有理权重即可精确积分。同一深度保证被选的制备路径有共同终点和相同总钟。$L=0$ 时任一个可用标架即足够。
+
+为检验 Haar 矩向量是否落在这些标架的凸包内部，取任一零均值、单位 $L^2$ 范数的实读数 $f\in V_{2L}$。在带限空间的零均值部分取一组正交归一基，其基函数平方和在左平移下不变，积分为 $D$。故 $|f|\le\sqrt D$。同理，$V_{4L}$ 的零均值部分的点值算子范数为 $\sqrt E$。写 $\nu_n$ 为公平 $n$ 步词的标架分布。对其中任一零均值函数 $H$，$\int H\,d\nu_n=(P^nH)(I)$，其中 $P$ 是前述公平右平均。于是谱隙给出 $\left|\int f\,d\nu_n\right|\le\sqrt D\,s_n$。同时 $f^2-1\in V_{4L}$ 的零均值部分，且 $\|f^2-1\|_2^2=\int f^4\,d\mu-1\le D-1$，故
+$$
+\int(f^2-\sqrt D\,f)\,d\nu_n\ge 1-\bigl(D+\sqrt{E(D-1)}\bigr)s_n.
+$$
+若 $f$ 在 $S$ 上处处非负，则 $f^2-\sqrt D\,f$ 在 $S$ 上至多为零，在整个群上至多为 $2D$。由于 $\nu_n(S^c)\le\varepsilon$，上式左端至多为 $2D\varepsilon$，与所给阈值矛盾。对 $-f$ 也如此，因而任一非零方向在 $S$ 中都有正、负两种读数。分离超平面定理给出所需的凸包内部性。沿用上面的有理矩方程，即可取得至多 $d_{2L}$ 个节点和正有理权重。全词情形只需增大 $n$。在固定的足够大深度下，RH 词频误差随 $T$ 增大而趋于零。
+
+因 $D,E$ 随 $L$ 三次增长，取偶数深度 $n=(3/\beta)\log L+O(1)$ 并选足够大的加性常数，可使谱隙项至多为 $1/2$。随后控制 $\varepsilon<1/(4D)$ 即可。将[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)用于上述词分布误差界，$\log T$ 取 $L^{3(1+\log 2/\beta)}$ 的充分大常数倍即可达到该界。
+
+计算深度界时，只需控制自旋 $1,\ldots,4L$ 上的两步算子。以 $\rho_\ell$ 表示自旋 $\ell$ 的矩阵表示，令 $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$。用单位四元数的二维复矩阵作用在 $2\ell$ 次对称幂上，单项式基的 Gram 矩阵为 $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$。矩阵元属于 $\mathbb Q(i)$，所以可用精确主子式检验 $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ 的正定性。一旦所有检验通过，条件中的 $s_n$ 就可取 $q_*^{\lfloor n/2\rfloor}$。对 $L=1$，有理闭路在四个自旋上均通过 $q_*=97/100$ 的检验。此时 $D=34$、$E=164$，深度 $n=354$ 给出 $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$。故在这个深度，全部词可供精确求积，在 RH 抽样情形中 $\varepsilon<1/136$ 已足够。
+
 ## 固定字长制备的同余障碍 {#ou-s3-native-fixed-depth-preparation-obstruction}
 
 `ARGUED` 在有理闭路对的共同底点标架中，设 $g,h$ 为其旋转矩阵。取 $P=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$。在 $\mathbb Z[1/5]$ 中代入两条闭路的四元数即可得到
