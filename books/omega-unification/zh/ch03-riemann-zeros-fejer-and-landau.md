@@ -381,6 +381,17 @@ $$
 
 取 $w(\gamma)=|\int b(u)e^{iu\gamma}\,du|^2/\int b(u)^2\,du$，其中 $b(u)=\cos^3(\pi u/B)$ 在 $|u|\le B/2$ 上定义，区间外取零，$B=1/64$。在 $c=\log4+\delta+(1+\sigma)s$ 的三处取数，$s=0,\pm h$，$h=2\log(361/360)$。若 $|\delta|\le1/8192$、$|\sigma|\le1/64$，且三处共十二格均满足上述增益和误差界，则令 $M$ 为零伸缩处由显式公式给出的无限高度总质量。在上述偏移、伸缩区间与系数区间 $[1/3,7/20]$ 组成的紧参数盒上联合拟合，使三个 $M\widehat r_s$ 的最大绝对残差最小。在每个试取的 $c=\log4+\delta+(1+\sigma)s$，预测值为 $A(c)-\lambda K(c-\log4)$，其中 $K(v)=\int b(u)b(u+v)\,du/\int b(u)^2\,du$，$A(c)$ 为显式公式的光滑背景，$\lambda$ 为待估的素幂幅度。所得的任一极小点都把 $\Lambda(4)/2$ 的误差压在 $10^{-6}$ 以内。两侧读数定位谱峰的偏移与伸缩，中心读数约束峰高。[条件、误差推导与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263302299)
 
+假设经典黎曼猜想，取 $\operatorname{sinc}(x)=\sin(x)/x$ 且 $\operatorname{sinc}(0)=1$。取平滑核 $F(x)=\operatorname{sinc}^4(x/4)$，两个端点 $c=1,2$ 的读数共有的波动可由素幂频率算出（手工推导，`ARGUED`）。令 $q=\log2$、$B=(\log K)/20$、$U_k=2\pi(k+\alpha)/q$，其中 $\alpha=\pm1/3$，并在 $K\le k\le2K$ 上均匀取样，定义 $A_c(k)=\sum_{\gamma>0}m_\gamma\operatorname{sinc}^4(B(\gamma-cU_k)/4)$。若 $P$ 是四个独立 $[-1/4,1/4]$ 均匀变量之和的密度，则 $P(0)=4/3$ 且 $2\int_0^1xP(x)^2\,dx=103/630$。在未中心化的 $B A_c(k)$ 中，二进素幂贡献 $D_{c,B}=-2q\sum_{1\le \ell\le B/q}2^{-\ell/2}P(\ell q/B)\cos(2\pi c\ell\alpha)$。它在同一区块上与 $k$ 无关，趋于 $0.7148279744\ldots$，减去区块均值时恰好消去。下式协方差的第一项来自光滑密度中 $\tfrac43\log(k/K)$ 的方差，第二项来自奇素幂的频率重合 $m=n^2$。
+
+$$
+\begin{aligned}
+\lim_K\mathbb E_K A_c&=80/3,\qquad \lim_K\operatorname{Var}_K(A_c)=103/630,\\
+\lim_K B^2\operatorname{Cov}_K(A_1,A_2)&=\frac{16}{9}\bigl(1-2(\log2)^2\bigr)+\frac{32}{9}\sum_{p>2}\frac{(\log p)^2}{p^{3/2}-1}>3.851,
+\end{aligned}
+$$
+
+并且 $\operatorname{Var}_K(A_2-A_1)\to103/315$。[推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263074618) · [未中心化的二进素幂项](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264116977)
+
 同一个端点项在无权和与带权和中的差别，可以从临界线反射直接读出。固定 $X=e^\lambda>1$ 且 $\Lambda(X)=0$，记 $\rho=\beta+i\gamma$，$\delta_\rho=\beta-1/2$，并将带权和记作 $W_\lambda(T)=\sum_{0<\gamma\le T}X^{\rho-1/2}$。按重数配对同高的 $\delta_\rho$ 与 $-\delta_\rho$，得到
 
 $$
