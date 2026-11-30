@@ -324,9 +324,33 @@ S_{\rm d}-\delta^{-1}\mathcal R_{\rm d}^*\mathcal R_{\rm d}
 \end{aligned}
 $$
 
-Cell steps belong to $\operatorname{Dom}\mathcal L$, so the actions on the second line are defined. Their coarse projection vanishes, and their detail projection is $C-D_{\rm d}Z_{\rm d}=0$, placing the residual in $Q_{512}\mathcal H_{10}$. Expand $\|D_\infty^{-1/2}B_\infty x-D_\infty^{1/2}\jmath Z_{\rm d}x\|^2$ and use $\jmath^*B_\infty=C$ to obtain the third line; $0\preceq D_\infty^{-1}\preceq\delta^{-1}I$ gives the last line. This step remains a manual proof for the continuous form.
+Cell steps belong to $\operatorname{Dom}\mathcal L$, so the actions on the second line are defined. Both terms on the right lie in $Q_{256}\mathcal H_{10}$, and the detail projection of their difference is $C-D_{\rm d}Z_{\rm d}=0$, placing the residual in $Q_{512}\mathcal H_{10}$. Expand $\|D_\infty^{-1/2}B_\infty x-D_\infty^{1/2}\jmath Z_{\rm d}x\|^2$ and use $\jmath^*B_\infty=C$ to obtain the third line; $0\preceq D_\infty^{-1}\preceq\delta^{-1}I$ gives the last line. This step remains a manual proof for the continuous form.
 
-Positivity on all $512$ cells thus passes the necessary finite test, while neither $D_\infty\succeq\delta I$ nor nonnegativity of the corrected lower bound has been certified. Complete Weil positivity at length ten remains unresolved; general Hecke, Dedekind and Artin GRH, zero simplicity and an independent human proof still require their own arguments. These are separate from the existing RH and Dirichlet GRH verification cited in [@thm-ou-ch03-imported-rh]. The singular template below can enclose the complete boundary action in $\mathcal R_{\rm d}$.
+**The corrected scalar bound still fails.** After retaining the detail inverse, applying the same complement gap to the remaining inverse cost still loses necessary directional information. The following is a manual derivation (`ARGUED`). Put $\jmath_2y=\sum_{k=0}^{511}y_k(e'_{2k}-e'_{2k+1})/\sqrt2$, where $e'_j$ are the normalized indicators of $1024$ cells. For an integer vector $x$ and a rational candidate $z$, set
+
+$$
+\begin{aligned}
+g_z&=\iota_{256}x-\jmath z,&r_z&=Cx-D_{\rm d}z,\\
+s_z&=\mathfrak w(g_z),&v_z&=\jmath_2^*\mathcal Lg_z,\\
+\epsilon_z&=\eta^{-1}\|r_z\|_2,&
+\|Z_{\rm d}x-z\|_2&\le\epsilon_z,\\
+x^*S_{\rm d}x&=s_z-r_z^*D_{\rm d}^{-1}r_z\le s_z,\\
+\|\jmath_2^*\mathcal R_{\rm d}x-v_z\|_2&\le128\epsilon_z.
+\end{aligned}
+$$
+
+The last line uses only a norm bound of $128$ for the complete $1024$-cell compression, checked by absolute row sums of rational coefficient enclosures. It imposes no uniform norm bound on the unbounded $\mathcal L$. The [fixed integer inputs, complete program and rational acceptance](https://github.com/the-omega-institute/trureturing-books/issues/4109) use denominator $10^{12}$ for $z$ and enclose all $1024$ coefficients afresh. The Gamma primitive uses $8192$ terms with the complete remainder, retaining all $322$ signed arithmetic terms and the primitive corrections at $25,625,15625$. Orthogonal projection and Young's inequality give, with strict rational verification,
+
+$$
+\|\mathcal R_{\rm d}x\|_2^2
+ \ge\frac{999}{1000}\|v_z\|_2^2
+       -999\cdot128^2\epsilon_z^2
+ >9s_z>0.
+$$
+
+Consequently, $S_{\rm d}-\delta^{-1}\mathcal R_{\rm d}^*\mathcal R_{\rm d}\succeq0$ would force $\delta>9$, whereas $D_\infty\succeq\delta I$ still requires $\delta<43/5$ on the fixed detail direction above. The two requirements are incompatible. This obstruction includes finite solve error and excludes the scalar correction certificate after retaining the entire detail inverse; it supplies no negative direction for the complete Weil form and does not refute the exact $S_\infty$.
+
+Positivity on all $512$ cells remains valid. Complete Weil positivity at length ten, general Hecke, Dedekind and Artin GRH, zero simplicity and an independent human proof still require their own arguments, separate from the existing RH and Dirichlet GRH verification in [@thm-ou-ch03-imported-rh]. The singular template below can still retain the directional relation between $\mathcal R_{\rm d}$ and the complement inverse.
 
 **One singular template for every coupling column.** At $R=10$, $N=256$, and $\Delta=5/128$, retain each logarithmic singularity and approximate only their shared smooth remainder. This gives a uniform error budget for the entire residual Gram without requiring a positive complement bound at this partition. The following remains a manual derivation (`ARGUED`). Put
 
