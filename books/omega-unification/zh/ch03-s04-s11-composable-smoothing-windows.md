@@ -575,4 +575,21 @@ $$
 
 谱的归一化因子、共同增益与窗口尖点的斜率全部约去。即使两次扫描有不同的可微加性背景，斜率跃迁也不受影响。上式关于 $z$ 的导数为 $(1-z)[-3+z-5z^2(1-z)]<0$，所以每个素数的比值都不同。把两个已知相关的峰解释为来自同一素数时，这个比值给出独立的核对。对于大 $p$，$R(p)=3/2-3/\sqrt p+O(p^{-1})$，响应逐渐靠拢。若把同一表达式连续延拓到实数 $x>1$，则 $R(x+1)-R(x)\sim3/(2x^{3/2})$，给出区分相邻整数参数的振幅比分辨率尺度。
 
+`ARGUED` 测量斜率突变时，三个延迟如何使用同一次抽到的零点，会改变统计误差。假设仪器保存完整标签 $\gamma$，能在这个标签上计算条件均值。取上文任一共振延迟 $t_0>0$，在隔离窗口内选择固定的 $w$ 使 $w/t_0$ 无理。写 $C=\cosh(aw)$，$G(\gamma)=2[C-\cos(w\gamma)]$。在一条记录上同时计算 $t_0-\epsilon,t_0,t_0+\epsilon$ 三个设置，未除以步长的二阶差分恰为
+
+$$
+Y_\epsilon=-4G(\gamma)\sum_{k=1}^6 b_k\cos(kt_0\gamma)\sin^2(k\epsilon\gamma/2).
+$$
+
+其均值为 $\epsilon[H']_{t_0}+O(\epsilon^2)$，来自每侧光滑的窗口与背景。对完整的中心泊松零点谱，单条记录的方差满足
+
+$$
+\operatorname{Var}(Y_\epsilon)\sim
+\frac{189}{32}A(C^2+1/2)\,\epsilon\log(1/\epsilon).
+$$
+
+为求系数，固定 $y=\epsilon|\gamma|$ 的一个紧区间，避开零。经典 RH 与朗道公式给每个固定 $s\ne0$ 的指数和 $\sum_{0<\gamma\le T}e^{is\gamma}=O_s(T)$。零点总数的主项则为 $T\log T/(2\pi)$。部分求和后，平方读数的首项等于把 $t_0\gamma,w\gamma$ 在二维环面上均匀平均，两频率无理比消去了所有非恒定模式。两侧零点计重后，$y$ 的渐近权重为 $(A/\pi)\epsilon\log(1/\epsilon)\,dy/y^2$。平方读数由常数乘 $\min(y^4,1)$ 控制，零点计数与分部求和使两端尾段在此尺度上可以任意缩小。[朗道公式及零点计数](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+环面平均给 $32(C^2+1/2)\sum b_k^2\sin^4(ky/2)$。利用 $\int_0^\infty\sin^4(ky/2)\,dy/y^2=\pi k/8$ 与 $\sum k b_k^2=189/128$ 得上式，均值平方为低阶项。故对指定素数、固定窗与固定正的均方根误差容限，用 $O(\epsilon^{-1}\log(1/\epsilon))$ 条独立标签记录便足以估计斜率跃迁。这一统计成本依赖在每条记录上保留同一个标签并计算三个条件读数。
+
 下一节由[局部二阶差分恢复素数幂](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery)。
