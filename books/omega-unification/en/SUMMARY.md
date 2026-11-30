@@ -58,6 +58,7 @@
 - [Appendix B Controlled Glossary, Six-Tier Evidence Ledger, and Live Formalization Statistics](appendix-b.md)
   - [Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
   - [Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md)
+    - [Chosen-Level Central Characters and Hecke Projections](appendix-b-hecke-central-characters.md)
   - [CM Prime Errors, Explicit Formulas, and Weil Positivity](appendix-b-cm-arithmetic-tests.md)
   - [CM Weil Localization and Short-Window Obstructions](appendix-b-cm-localization.md)
   - [CM Cell Schur Certificates and Inverse Bounds](appendix-b-cm-schur-inverses.md)
