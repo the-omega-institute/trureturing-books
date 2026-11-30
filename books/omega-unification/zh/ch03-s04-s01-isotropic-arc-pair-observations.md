@@ -164,6 +164,13 @@ $$
 
 保持上述误差阶还需要分辨两种钟速误差。若两路速率分别乘以 $1+c+e$ 与 $1+c-e$，减去预测角后，剩余角恰为 $\lambda[(d-b)+cd+e(\gamma_1+\gamma_2)]$。设 $|c|\le e_c$ 与 $|e|\le e_d$ 可独立取值。两次标量均精确且探测方向垂直时，若所有可达漂移组成的集合 $S$ 落在 $(-\pi/2,\pi/2)$，两种精确误差使用 $q=\sin(\operatorname{diam}S/2)$。第一次读数留下镜像相位，两个漂移的差可以恰好抵消这一相位差。取两个零点差值区间中分别向外的容许漂移，给出同量下界。固定 $b,r,\lambda>0$，两种最坏误差的量级均为 $r\lambda(L^{-1}+b e_c+T e_d)$。因此保持理想的 $L^{-1}$ 阶要求共同速率误差为 $O(L^{-1})$，两路的对向速率误差为 $O((TL)^{-1})$。 [漂移集合的精确误差与校准精度](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7273271042)
 
+若两路标量分别允许误差 $s\kappa A_1$ 和 $s\kappa A_2$，其中 $A_1,A_2>0$ 固定，写可达漂移集合为 $\kappa S_0$。设 $c_0=(\max S_0-\min S_0)/2$，$\mu_0=(\max S_0+\min S_0)/2$。两探测方向垂直且 $\kappa$ 充分小时，在同一个带噪观测下，最大的候选相位半角 $h_*$ 恰由 $S_0$ 的两个端点实现。第一、二路分别约束候选相位均值的两段圆弧，刚好相交时有
+$$
+\arcsin\frac{\kappa A_1}{\sin h_*}+\arcsin\frac{\kappa A_2}{\sin(h_*-\kappa c_0)}
+=\frac{\pi}{2}-\kappa|\mu_0| .
+$$
+两种精确最坏误差取 $q=\sin h_*$。令 $H>\max(A_1,c_0+A_2)$ 满足 $A_1^2/H^2+A_2^2/(H-c_0)^2=1$，令 $J$ 为函数 $F(x)=\arcsin(A_1/x)+\arcsin(A_2/(x-c_0))$ 在 $H$ 处的负导数。两种误差的展开均为 $r\kappa H+r\kappa^2|\mu_0|/J+O(r\kappa^3)$。已知漂移中间角时，将第二根轴转到与第一根轴成 $\pi/2+\kappa\mu_0$ 的角度，即可消去二阶项。对 $r>0$，这也是模 $\pi$ 唯一最优方向。上面的实际零点差频模型可取 $\kappa=1/L$，此时展开对有界族 $S_0$ 一致，首阶项使用实际漂移直径，角度校准使用实际中间角。 [端点误差与最优探测角](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7274274453)
+
 在一个张成 $\mathbb R^3$ 的单轴子载体上，假设候选三元输运满足《OMEGA MATH》§1.3 的 AXIOM-Ω 第一条的消去律和三元结合律。固定基点 $e$，用 $x*z=[x,e,z]$ 得到一个群。若保真度 $(1+u\cdot v)/2$ 再满足第二条的双侧不变性，群的左右平移便成为彼此交换的正交作用。非半转旋转的正交中心化子为交换群。若保向右平移的非恒等元全是半转，任意两个不同半转的轴垂直，其共同中心化子也交换。保向子群至多有两个元素时，整个群至多四阶。三种情形下群均交换，因而无法实现第三条的外槽非交换性。这些几何推导独立于 RH。 [单轴误差与双轴纤维](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271107481) · [双侧保真的限制](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271232412)
 
 在这些双门上取均匀平均，记忆读数还有一个精确性质。任意实线性观察算子都可展开到十六个映射 $L_aR_b(q)=aqb$ 上，$a,b\in\{1,i,j,k\}$。双侧门共轭分别旋转两端的虚单位。每种循环移位的四个偶符号版本平均为零。对上面允许的双门，右侧在四个偶符号上均匀，左侧对每种循环移位仍均匀覆盖四个符号，且两侧独立。故观察算子 $A$ 的平均为 $(\operatorname{tr}A)I/4$。秩二记忆面的平均份额对任一单位输入都是 $1/2$。均匀取单个原生门也给出同一平均。
