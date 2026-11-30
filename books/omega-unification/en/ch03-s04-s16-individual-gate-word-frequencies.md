@@ -254,6 +254,22 @@ Fold both shifted cells and add the weights of coinciding output pairs. Conditio
 
 For the height offset $s$, use $q_p=\lambda_p s$ in coordinate $p$. A conditional pair probability is polynomial of degree at most six on each open interval cut out by $2n\lambda_p s\in\mathbb Z$. The individual row weights are positive or identically zero throughout such an interval. The support, all the conditional graphs and their union are therefore constant there, as are the two minimum reference alphabet sizes. At a boundary the displayed weights give the graph by retaining pairs of positive mass.
 
+### Exact Accuracy with Two Reference Labels {#ou-poisson-word-height-reference-two-label-cut}
+
+`ARGUED` Keep the exact source word $U$, the exact shifted word and equal sign priors. The phase law is invariant under reflection, and the reference can read the source phase. For each source word $u$, give the edge $\{v,w\}$ of $G_u$ the conditional mass of the two orientations $(v,w)$ and $(w,v)$. Let $C_u$ be the largest total weight of edges crossing a cut. The best success probability with two reference labels is
+$$
+\frac{1+\mathbb E[C_U]}2.
+$$
+Indeed, for fixed $u$ the decoder assigns to each shifted word the subset of labels that yield a positive decision. For each unequal pair, the reference can choose the best label in each orientation. The mean success over its two orientations is one for distinct singleton subsets, and three quarters for a singleton paired with the empty or full subset. It is one half for identical subsets or for the empty subset paired with the full subset. Equal shifted words always contribute one half.
+
+Replace each empty or full subset independently by a uniformly chosen singleton. This leaves the expected success of an edge from such a vertex to an existing singleton unchanged. It raises the expected success on edges between two replaced vertices. Thus there is an optimal assignment using only singletons. Its two parts give a cut, and every crossing edge raises success by half its mass. A deterministic Bayes decoder exists even when the reference is randomized, so the same argument gives the bound in that case.
+
+Under the independent Haar phase law at depth one, take a reduced displacement $q_*=1/4+\delta$ in one coordinate with $0<q_*<1/2$. Its disagreement probability is $\rho_*=1-4|\delta|$. Suppose the other five displacements are generic. Write $L_i$ for their conditional equal-pair probabilities, $e_i=(1-L_i)/2$ for either ordered unequal-pair probability, and put $L=\prod_i L_i$, $B=\prod_i\min(L_i,e_i)$. Cutting by the distinguished bit crosses edges of total weight $\rho_*$ at every source word. These crossing edges form a connected graph because each word joins the word in the opposite layer whose remaining five labels are all center bits. Each such edge has weight at least $\rho_*B$. A different partition, even after exchange of its two parts, loses at least that much crossing weight. It gains at most $(1-\rho_*)(1-L)$ from edges in the same layer. Therefore, when
+$$
+(1-\rho_*)(1-L)<\rho_* B,
+$$
+the bit cut is optimal. This condition holds in an open neighborhood of an odd-quarter displacement, where $\rho_*=1$ at the center and the other five probabilities remain generic by unique factorization. There the gap between the two-label accuracy and the coupling bound is $2|\delta|(1-L)$.
+
 ### Testing Stability with Symmetric Readings {#ou-poisson-word-symmetric-stability}
 
 `ARGUED` Compare the three words at $\gamma-h$, $\gamma$, and $\gamma+h$. For a single phase displacement $s$, set $r=\operatorname{dist}(s,\mathbb Z)$. Their Haar agreement probability is
