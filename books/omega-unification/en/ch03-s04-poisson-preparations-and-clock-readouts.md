@@ -204,6 +204,15 @@ $$
 
 Indeed, with independent uniform left and right trigrams the gate-conjugation average of any real matrix $A$ is $\mathbb E_G[G^T A G]=(\operatorname{tr}A)I/4$, as can be checked on the sixteen matrix units. Removing the common isometries at both ends leaves $GU-UG$. Expanding its squared norm gives the displayed identity. A pulse is invisible to all gates exactly when $U=\pm I$. A continuous linear clock starting at the identity and satisfying this condition at every time must stay at $I$. This test uses the full set of calibrated inputs and outputs. A single Hopf projection can conceal some of their differences.
 
+Now take the clock pulse on each record to be a four-dimensional rotation through $\alpha\gamma t,\beta\gamma t$ in two perpendicular planes. Retain the same zero ordinate $\gamma$ within each record and sample the gate independently. Divide the full-action mean squared difference above by $4$ to average over the four coordinate inputs, and call the resulting reading $L(t)$. With $D(t)=1-\Re F(t)$ the rotation trace of the two planes gives
+
+$$
+L(t)=\tfrac14[D(2\alpha t)+D(2\beta t)]
++\tfrac12[D((\alpha+\beta)t)+D((\alpha-\beta)t)] .
+$$
+
+Calibrate the generator by $\alpha^2+\beta^2=1$ and put $x=\max(|\alpha|,|\beta|)$, $y=\min(|\alpha|,|\beta|)$. Under classical RH the native four-center preparation in this section gives $D(t)$ coefficient $A/2$ at order $|t|\log(1/|t|)$. The corresponding coefficient for $L(t)$ is larger by a factor $(3x+y)/2$. The minimum factor is $\sqrt2$ at equal plane speeds, and the maximum is $\sqrt{10}/2$ at speed ratio $3:1$. At a fixed ordinate the leading term as $t$ tends to zero is instead $\gamma^2t^2$ for every allocation of the speed. Thus the full arithmetic preparation resolves a clock parameter that the leading fixed-ordinate response leaves undetermined.
+
 The same restriction holds even if the pulse may initially be nonlinear, provided it preserves every signed AXIOM-Ω comparison $\kappa(q,r)=(1+q\cdot r)/2$. The images of the four coordinate unit vectors must form an orthonormal basis. The four inner products of the image of any $q$ with that basis are exactly its original coordinates. Hence a single orthogonal matrix gives the pulse on the whole sphere. This argument uses only observable pairwise comparisons.
 
 Preserving unit norm and commuting with the $64$ gates allows a moving nonlinear pulse. Let $V$ be the $24$ Hurwitz unit quaternions and take $P(q)=\sum_{v\in V}(v\cdot q)^6$. Each gate permutes $V$ and preserves $P$. Its spherical gradient flow stays on the unit sphere and commutes with every gate. The flow fixes $1$ and moves $q=(3,4,0,0)/5$. Along positive gradient flow with parameter $s$ from this point the initial slope is $\left.\frac{d}{ds}\kappa(q(s),1)\right|_{s=0}=-1008/3125$. The two pulse orderings therefore agree on every input, although tracking a second input reveals a change in their mutual comparison. Reading the flow parameter as physical clock time requires a separate coupling assumption.
