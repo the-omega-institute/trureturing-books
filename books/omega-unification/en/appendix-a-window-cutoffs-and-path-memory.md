@@ -170,6 +170,59 @@ $$
 
 The two losses have different exact coefficients and both depend on the same original full-spectrum law. The proof of this fixed-order expansion uses the ordinary global zero-count remainder after the real signed ordinate law is specified by RH.
 
+## The exact rational phase budget on separate spectral bands {#ou-app-rational-band-coefficient}
+
+`ARGUED` A finite rational degree allocates a total phase variation across disjoint bands. Keep the preceding signed Poisson law and let $S$ be a fixed finite union of bounded intervals of positive length, with overlapping or touching components merged. For $K\to\infty$, choose one rational $U$ before the draw, with reduced denominator degree at most $K$, no real poles and $|U(x)|=1$ for real $x$. Write $F$ for a continuous phase lift and $D(x)=x-F(x)$. For either $\ell(d)=2-2\cos d$ or $\ell(d)=\sin^2d$, let $b$ be its periodic mean ($2$ or $1/2$ respectively). Define the best unnormalized band loss by
+
+$$
+R_{K,\ell}(S)=\inf_U\mathbb E[\mathbf 1_{\{\phi\in KS\}}\ell(D(\phi))].
+$$
+
+If $|S|<2\pi$ then $R_{K,\ell}(S)=o(\log K/K)$. For $|S|\ge2\pi$, choose the least $\rho$ with $|S\cap[-\rho,\rho]|=2\pi$. Then
+
+$$
+\lim_{K\to\infty}\frac{K}{\log K}R_{K,\ell}(S)
+=\frac{A|\omega|b}{2\pi}\int_{S\cap\{|s|>\rho\}}\frac{ds}{s^2}.
+$$
+
+The critical total length is $2\pi K$ across all bands and both signs. At equality the coefficient vanishes. Above it the optimal loss retains the stated positive weighted contribution. The infimum uses a single function of the unwrapped input on all bands.
+
+**Uniform spectral transfer.** For a fixed finite union $C$ separated from zero, the signed occurrence weight satisfies $W(\gamma)=A/\gamma^2+O(|\gamma|^{-3})$. The RH bound for the argument term in the Riemann–von Mangoldt formula gives $O(\log K/\log\log K)$ discrepancy from its smooth density over subintervals of $KC$ after rescaling to $x=\omega\gamma$. The identity $U(z)\overline{U(\bar z)}=1$ yields a unit constant times at most $K$ factors $(x-\bar z_j)/(x-z_j)$, with nonreal poles $z_j$ counted with multiplicity. Consequently $\int_{\mathbb R}|F'|\le2\pi K$. The bounded test $s^{-2}\ell(D(Ks))$ on $C$ has variation $O(K)$ uniformly in the response, since $\ell$ is Lipschitz. Stieltjes integration by parts against the counting discrepancy, and replacement of the smooth density by $\log K/(2\pi|\omega|)$, give
+
+$$
+\frac K{\log K}\mathbb E[\mathbf 1_{\{\phi\in KC\}}\ell(D(\phi))]
+=\frac{A|\omega|}{2\pi K}\int_{KC}\frac{\ell(D(x))}{(x/K)^2}\,dx+o(1).
+$$
+
+The error is uniform under the total degree bound. At a nonzero scaled boundary the same counting discrepancy makes a single endpoint contribution $o(\log K/K)$, even with multiplicity.
+
+**Lower bound.** Write a primitive of $\ell$ as $bd+P(d)$ with $P$ bounded and periodic. Since $D'=1-F'$,
+
+$$
+\ell(D)=b+(\ell(D)-b)F'+(P(D))'.
+$$
+
+For a bounded nonnegative weight $q(s)$ of bounded variation on $C$, the last term integrated against $q(x/K)$ contributes $O(1)$ by parts. As $|\ell-b|\le b$, one obtains the bound $K^{-1}\int_{KC}q(x/K)\ell(D(x))dx\ge b(\int_C q(s)ds-2\pi\|q\|_\infty)-O(K^{-1})$. Use $C=S\cap\{|s|\ge\varepsilon\}$ and the capped weight $q(s)=\min(s^{-2},\rho^{-2})$ for $|S|\ge2\pi$. Apply the spectral transfer, let $\varepsilon\downarrow0$ and use the central length $2\pi$. This gives the claimed coefficient from below.
+
+**Construction inside a strict phase budget.** Take any fixed target union $T$ of $r$ intervals with $|T|<2\pi$. Choose $\eta>0$ such that $|T|+2r\eta<2\pi$. Put $h=3\log(K+2)$, $\delta=h^{-3}$ and $M=h^2$. The factors $(x-c-ih)/(x-c+ih)$ have derivative $p_h(x-c)$ in their phase, where $p_h(u)=2h/(u^2+h^2)$. The $2\pi$-lattice sum of $p_h$ has Fourier coefficients $e^{-h|j|}$, so it equals $1+O(e^{-h})$ uniformly. Keep the factors with centers within $\eta K$ of $KT$. Their count is at most $(|T|+2r\eta)K/(2\pi)+O(r)$. Partition $[-MK,MK]$ into blocks of length at most $\delta K$. In each block replace its $v$ remaining lattice centers by one factor centered at one of them and of width $vh$. Discard centers outside that large interval. For $x\in KT$, the original and replacement block sums both equal $2vh/(x-c)^2$ with relative error $O_\eta(\delta+(h\delta+h/K)^2)$. The sum over all remote centers is $O_\eta(h/K)$ and the discarded tail is $O(h/(MK))$. The resulting product $Q$ has a phase lift $H$ satisfying $\sup_{KT}|H'-1|=o(K^{-1})$ and consumes only the kept factors plus $O(h^5)=o(K)$ replacements.
+
+Calibrate the constant phase on each component without losing this bound. Choose $x_j\in KT_j$, taking $x_j=0$ for a component containing zero, and choose $\theta_j\in[-\pi,\pi]$ so that $e^{i\theta_j}=e^{ix_j}/Q(x_j)$. Choose real $C^1$ functions $g_j$ on a bounded interval containing $T$ and zero, equal to $1$ on $T_j$ and $0$ on other components. Approximate each derivative by real polynomials of degree at most $\lfloor\sqrt K\rfloor-1$ with uniform error $o(1)$. Integrate from zero with the exact initial value to get polynomials $P_j$ converging in $C^1$. Put $P_K=\sum_j\tan(\theta_j/4)P_j$ and multiply $Q(x)$ by
+
+$$
+\left(\frac{1+iP_K(x/K)}{1-iP_K(x/K)}\right)^2.
+$$
+
+This adds at most $2\lfloor\sqrt K\rfloor$ to the denominator degree. On each band its phase tends uniformly to the required constant and its derivative is $o(K^{-1})$. The resulting single rational response therefore has uniform chord error $o(1)$ on $KT$. If a component contains zero, the calibration is exact there, so its loss is bounded by $o(1)x^2/K^2$. The actual truncated second moment is $O(K\log K)$, since $\gamma^2W(\gamma)$ is bounded and the zero count is $O(K\log K)$. All components separated from zero have mass $O(\log K/K)$. This proves the strict subcritical estimate.
+
+**Matching the weighted coefficient.** When $|S|\ge2\pi$, use the construction for $T=S\cap[-r_0,r_0]$ with $0<r_0<\rho$ close to $\rho$. The phase variation spent there is at least $K|T|-o(1)$, leaving at most $K(2\pi-|T|)+o(1)$ for the exterior. On $C=S\cap\{|s|>r_0\}$ apply the same primitive identity with weight $s^{-2}$, now bounding the derivative term above by $b r_0^{-2}$ times the remaining variation. The spectral transfer gives
+
+$$
+\limsup_{K\to\infty}\frac K{\log K}R_{K,\ell}(S)
+\le\frac{A|\omega|b}{2\pi}\left[\int_C\frac{ds}{s^2}+r_0^{-2}(2\pi-|T|)\right].
+$$
+
+As $r_0\uparrow\rho$, the second term vanishes. Together with the lower bound this proves the limit, including the equality case. For example, $S=[-2\pi,-\pi]\cup[\pi,3\pi]$ has $\rho=2\pi$ and coefficient $A|\omega|b/(12\pi^2)$. The rate at the critical total length beyond this vanishing leading coefficient remains open here.
+
 ## Three-time memory and independent record counts {#ou-app-window-memory}
 
 Prepare uniform labels $i$ from the first three zero pairs. Conditional on that label, the two phase gains have reversal contrasts $v_1(i)=D(\gamma_i)$ and $v_2(i)=D(\gamma_i/2)$. Together with the constant they span all functions of the three labels, so independent phase readouts can measure the real and imaginary parts of the character used below.
@@ -254,4 +307,4 @@ where $\Phi$ is the standard normal distribution function.
 
 The click gap is $\Delta p\sim-tb_U/(4U^3)$. Under the first record law the ratio for one record is $1+\Delta p\,g$, with score $g=(k_1-k_0)/[(1-p(h_0))k_0+p(h_0)k_1]$. The score has mean zero, is uniformly bounded, and has second moment tending to $I(1/4)$. Expanding the log ratio, the sum of cubic remainders is $O(N_U|\Delta p|^3)=o(1)$. The central limit theorem for the linear term and concentration of the quadratic term give a normal limit of mean $-v/2$ and variance $v=\kappa t^2 I(1/4)/16$. Interchanging the two laws gives mean $v/2$ and the same variance for the original log ratio under the second law. The likelihood-ratio test at threshold one attains the displayed limit. The minimum average error with equal priors lower bounds the larger error.
 
-Under classical RH, Littlewood's argument-term bound in the zero counting formula guarantees an actual zero ordinate within $O(1/\log\log U)$ of each target. When $b_U\log\log U\to\infty$, the two actual ordinates are distinct and satisfy the same local scaling. [Derivation and zero pair](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290679063)
+The critical-line theorem [@thm-ou-ch03-imported-rh] supplies the zero-location input to Littlewood's bound on the argument term. The zero counting formula then gives an actual zero ordinate within $O(1/\log\log U)$ of each target. When $b_U\log\log U\to\infty$, the two actual ordinates are distinct and satisfy the same local scaling. [Derivation and zero pair](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290679063)

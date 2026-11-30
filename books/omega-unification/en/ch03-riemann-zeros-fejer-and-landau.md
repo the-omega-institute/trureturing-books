@@ -351,14 +351,14 @@ $$
 
 The algebraic arc phases ensure $\Lambda(e^{|\lambda|})=0$ for every nonzero integer mode of the shell. [§2.3](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3)
 
-To retain the real-part weight of each zero, fix $X=e^\lambda>1$ with $\Lambda(X)=0$. The following criterion characterizes the endpoint asymptotic over all real heights (direct derivation, `ARGUED`).
+To retain the real-part weight of each zero, fix $X=e^\lambda>1$ with $\Lambda(X)=0$. Write $A(T)=\sum_{0<\gamma\le T}X^{\rho-1/2}$, $D(T)=\log(T/(2\pi))/(2\pi)$, and $U(T)+iV(T)=e^{-i\lambda T}A(T)+iD(T)/\lambda$. This rotates the phase back to the cutoff. Over all real heights, the imaginary component of the rotated remainder already tests the endpoint criterion (direct derivation, `ARGUED`).
 
 $$
-\sum_{0<\gamma\le T}X^{\rho-1/2}
-=\frac{e^{i\lambda T}}{2\pi i\lambda}\log\frac{T}{2\pi}+o_X(\log T)
-\quad\Longleftrightarrow\quad
-\text{the Lindelöf hypothesis holds}.
+\text{The Lindelöf hypothesis holds}\quad\Longleftrightarrow\quad U(T)+iV(T)=o_X(\log T)\quad\Longleftrightarrow\quad V(T)=o_X(\log T).
 $$
+
+When the cutoff crosses an ordinate $\gamma$, the rotated sum jumps by the positive real number $\sum_{\rho:\operatorname{Im}\rho=\gamma}X^{\operatorname{Re}\rho-1/2}$. Hence $V$ is continuous and $V'=-\lambda U+D'/\lambda$ almost everywhere. The jumps in $U$ are upward, and between jumps $U'=\lambda V-D$.
+Set $M=\sup_{[T-1,T+1]}|V|$ and $K=\sup_{[T-1,T+1]}|D|+\lambda M$. Integrate $U$ over a length $h$ to the right of $T$ when $U(T)>0$ and to the left when $U(T)<0$. Its downward slope is bounded by $K$, and its integral is determined by the endpoint difference in $V$ and the change in $D$. Thus $|U(T)|\le2M/(\lambda h)+Kh/2+O_\lambda(T^{-1})$ for $0<h\le1$. If $V=o_X(\log T)$, let $T$ grow at fixed $h$, then send $h$ to zero to get $U=o_X(\log T)$. The following argument relates the complex remainder to the Lindelöf hypothesis.
 
 The sum counts analytic multiplicities and includes the upper endpoint. Write $\delta_\rho=\operatorname{Re}\rho-1/2$. Backlund's local zero-count criterion is equivalent to $\sum_{|\gamma-T|\le1}\delta_\rho^2=o(\log T)$. Reflection across the critical line pairs the two sides, and the window of radius $1$ contains $O(\log T)$ zeros. This allows us to split the sum at a fixed distance from the line and then send that distance to zero. The Lindelöf hypothesis also gives $S(T)=o(\log T)$ for the argument term in the counting formula. [Titchmarsh, 2nd ed., Theorems 13.5 and 13.6(A)](https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf)
 
