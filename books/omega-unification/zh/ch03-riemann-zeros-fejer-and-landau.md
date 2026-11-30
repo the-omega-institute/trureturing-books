@@ -260,9 +260,9 @@ $$
 
 在经典 RH 下，若另行制备一组带概率权的零点纵坐标并把最低频率校准为零，可设想读取两次独立抽样所得的完整有向频差分布 $D$（包括同点抽样），其傅里叶变换是相位和的模方。先作一个手工算例（`ARGUED`），在人工频率 $0,1,3$ 上取权重 $4/8,3/8,1/8$。逐对相乘可得从 $-3$ 到 $3$ 的差分布权重依次为 $(4,3,12,26,12,3,4)/64$。设另一制备给出同一份 $D$，最低频率也为零且该点质量至少为一半。它与零形成的频差必出现在 $D$ 中，因此其支撑只能落在 $\{0,1,2,3\}$。差分布在奇偶相位的交错求和为零，即 $\widehat D(\pi)=0$，故候选制备的奇、偶频率质量各占一半。零频率已占至少一半，便锁定 $p_0=1/2,p_2=0$。再由 $D(\{3\})=p_0p_3=1/16$ 得 $p_3=1/8,p_1=3/8$，相应的阻尼读数 $\sum_j p_j 2^{-j}=45/64$ 也被唯一确定。把这一完整配对观测与蒙哥马利的统计相联系仍需另行建立取样及尺度转换。[有限自相关恒等式](lean:D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq) · [半质量恢复、误差界与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7269079495)
 
-对按高度截断的全谱，**ARGUED**　相位和还给出一个有限反演问题。固定前三个正零点纵坐标 $\gamma_1,\gamma_2,\gamma_3$，记 $Z(t)=\sum_{j=1}^3p_j e^{it\gamma_j}$，其中 $p_j>0$ 且 $\sum_jp_j=1$。在三个选定时刻，功率 $|Z(t)|^2$ 足以还原权重。即使根据第一次读数确定性地选取第二个时刻，两次读数仍可能对应不同权重。 [三次反演与精度](appendix-a.md#sec-ou-appa-three-coherent-powers)
+**ARGUED**　当谱只支撑在三个已知高度时，相位和给出一个有限反演问题。取前三个正零点纵坐标 $\gamma_1,\gamma_2,\gamma_3$，记 $Z(t)=\sum_{j=1}^3p_j e^{it\gamma_j}$，其中 $p_j>0$ 且 $\sum_jp_j=1$。在三个选定时刻，功率 $|Z(t)|^2$ 足以还原权重。即使根据第一次读数确定性地选取第二个时刻，两次读数仍可能对应不同权重。 [三次反演与精度](appendix-a.md#sec-ou-appa-three-coherent-powers)
 
-接下来用全局权重考察相位抵消。若要量化零点相位和 $Z_T(t) = \sum_{0 < \gamma \le T} w_\gamma e^{i\gamma t}$ 在多大时间窗口内绝不会重新同步回峰（即 $1 - |Z_T(t)|$ 保持严格正下界），最自然的全局权选法是**临界线调和权**。对所有满足 $0 < \gamma \le T$ 的正零点纵坐标，按解析重数 $m_\gamma$ 赋权
+对按高度截断的全谱，接下来用全局权重考察相位抵消。若要量化零点相位和 $Z_T(t) = \sum_{0 < \gamma \le T} w_\gamma e^{i\gamma t}$ 在多大时间窗口内绝不会重新同步回峰（即 $1 - |Z_T(t)|$ 保持严格正下界），最自然的全局权选法是**临界线调和权**。对所有满足 $0 < \gamma \le T$ 的正零点纵坐标，按解析重数 $m_\gamma$ 赋权
 
 $$
 a_\gamma := \frac{m_\gamma \gamma}{\frac{1}{4} + \gamma^2}, \qquad W(T) := \sum_{0 < \gamma \le T} a_\gamma, \qquad w_\gamma := \frac{a_\gamma}{W(T)},
