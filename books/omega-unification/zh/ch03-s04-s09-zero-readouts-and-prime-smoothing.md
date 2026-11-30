@@ -30,9 +30,9 @@ $$
 
 取接受记录的实统计量 $T=(\cos(t\Gamma)-\sqrt3\sin(t\Gamma))/2$，其绝对值至多为一。既有证书给出平坦时 $|\mathbb E T|<1.09\cdot10^{-8}$，圆球时 $\mathbb E T\geq(0.01069+\sqrt3\cdot0.01853)/2$。两者相差大于 $0.02139$。把阈值放在两个保守界限的中点，按 Hoeffding 不等式，$\lceil8\log(1/\alpha)/0.02139^2\rceil$ 次独立接受读出足以使任一候选的误判概率至多为 $\alpha$。获得这些已接受样本所需的原始制备次数是随机量，期望等于接受读出数除以约 $3.853\cdot10^{-11}$ 的接受率。所得采样界与弧长无关，代价体现在增益和接受率上。
 
-若两路到达同一点、钟时也已校准为相等，固定增益的素数探针还能分辨输运吗？取《量子几何》§29.5 的球面直角弧面体，令步长为 $\epsilon=2\arctan(1/(2h))$，$h\ge1/2$。两路 $AC$ 与 $ABC$ 采用同一起始旋子的水平霍普夫提升。 `MODEL` 假定可重复制备终态，用同一有向标架登记霍普夫方向，并把带符号的内积 $x$ 编为时延 $s(x)$。谱试次独立于弧面体的尺度 $h$，且保留正负零点纵标。[球面直角弧面体](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch34-s04-infinitesimal-trihedron.md#sec-ch34-4-1)
+若两路到达同一点、钟时也已校准为相等，固定增益的素数探针还能分辨输运吗？取《量子几何》§29.5 的球面直角弧面体，令步长为 $\epsilon=2\arctan(1/(2h))$，$h\ge1/2$。两路 $AC$ 与 $ABC$ 采用同一起始旋子的水平霍普夫提升。 `MODEL` 假定可重复制备终态，用同一有向标架登记霍普夫方向，并把带符号的内积 $x$ 编为时延 $s(x)$。谱试次独立于弧面体的尺度 $h$，且保留正负零点纵标。[球面直角弧面体](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch34-s04-infinitesimal-trihedron.md?plain=1#L23)
 
-`ARGUED` 写 $H_v(q)=qv\bar q$。原生地址 $30030,1$ 分别以 $u=(1+i+j+k)/2$ 与 $\bar u=-u^2$ 共轭。$u$ 循环置换 $i\mapsto j\mapsto k\mapsto i$，所以撤销已知的输出旋转后，同一个 $H_i$ 读出在这两个设置下分别给出 $H_k,H_j$。设 $q_D,q_B$ 为直达和折行的终态。由 $q_B=q_De^{i\theta}$，相对于直达终态的两项对比 $(H_j(q_D)\cdot H_j(q_B),H_k(q_D)\cdot H_j(q_B))$ 为 $(\cos 2\theta,\sin 2\theta)$。这是因为 $e^{i\theta}je^{-i\theta}=j\cos 2\theta+k\sin 2\theta$，而两个参照方向正交。直达参照为 $(1,0)$。[64 卦门目录](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4) · [已校准的霍普夫方向](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-four-native-hopf-gain)
+`ARGUED` 写 $H_v(q)=qv\bar q$。原生地址 $30030,1$ 分别以 $u=(1+i+j+k)/2$ 与 $\bar u=-u^2$ 共轭。$u$ 循环置换 $i\mapsto j\mapsto k\mapsto i$，所以撤销已知的输出旋转后，同一个 $H_i$ 读出在这两个设置下分别给出 $H_k,H_j$。设 $q_D,q_B$ 为直达和折行的终态。由 $q_B=q_De^{i\theta}$，相对于直达终态的两项对比 $(H_j(q_D)\cdot H_j(q_B),H_k(q_D)\cdot H_j(q_B))$ 为 $(\cos 2\theta,\sin 2\theta)$。这是因为 $e^{i\theta}je^{-i\theta}=j\cos 2\theta+k\sin 2\theta$，而两个参照方向正交。直达参照为 $(1,0)$。[64 卦门目录](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L263) · [已校准的霍普夫方向](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-four-native-hopf-gain)
 
 要定出 $\theta$ 的符号，取弧面体的有向基为 $(k,i,j)$，记 $p=\cos(\epsilon/2)$、$r=\sin(\epsilon/2)$、$z=p-rj$、$w=p+rk$。$H_i$ 将 $z,1,w$ 依次送到 $A,B,C$，且这两段短弧水平，因此可取 $q_B=w$。从 $X$ 到 $Y$ 的短弧用左乘旋子 $(1-YX)/\sqrt{2(1+X\cdot Y)}$ 提升。旋转轴垂直于沿途基方向，故提升速度的体坐标 $i$ 分量为零。代入 $q_D=(1-CA)z/\sqrt{2(1+A\cdot C)}$，用 $\bar w(1-CA)z=2(p^2-ir^2)$ 得
 
@@ -63,7 +63,7 @@ $$
 
 把 $R_Q$ 分别用于两项对比，任意几何高度 $h\le H$ 的两路期望向量相距至少 $2c/\sqrt{16H^4+1}$。若 $h$ 取实际零点高度，经典 RH 给出上述步长所用的凯莱角。整个高度带可共用同一算术截止和同一时延增益。实际仪器还需给出从带符号内积到时延的校准，以及足以分辨该间隔的读数精度。
 
-沿用同一对标定方向。零 $\pi$ S 弧与外半圆按给定恒速走完的时间相等。取 $R=1$，水平搬运后的两旋子相差右乘 $-i$，所以对比值为 $(-1,0)$，两组期望读数至少相差 $2c$。单独读取正弦坐标时，两路都给零。在用实际非平凡零点的凯莱模 $R=|(\rho-1)/\rho|$ 标定位置图时，经典 RH 给出 $R=1$。[等钟 S 弧与水平相位](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+沿用同一对标定方向。零 $\pi$ S 弧与外半圆按给定恒速走完的时间相等。取 $R=1$，水平搬运后的两旋子相差右乘 $-i$，所以对比值为 $(-1,0)$，两组期望读数至少相差 $2c$。单独读取正弦坐标时，两路都给零。在用实际非平凡零点的凯莱模 $R=|(\rho-1)/\rho|$ 标定位置图时，经典 RH 给出 $R=1$。[等钟 S 弧与水平相位](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L105)
 
 ## 3.4.1.1.9.2 缩短弧时，零点相位比较还剩多少分辨率？ {#readout-ou-native-frame-phase-gram}
 
