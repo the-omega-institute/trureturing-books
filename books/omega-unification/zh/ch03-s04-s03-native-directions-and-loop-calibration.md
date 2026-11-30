@@ -238,6 +238,17 @@ $$
 
 为证明此式，取 $x=\tfrac12|\arg(z\bar w)|\in[0,\pi/2]$。各弦距均为对应正弦绝对值的二倍。$m=1$ 时直接用第一项读数即可，取 $z=-w$ 达到等号。对 $m\geq2$ 记 $v=\pi/(2m+1)$。若 $x\leq v$，则 $\sin(mx)\geq\sin x$。若 $v\leq x\leq2v$，则由 $mx\in[mv,\pi-v]$ 得 $\sin(mx)\geq\sin v$，且 $\sin x\leq\sin(2v)$。最后，当 $2v\leq x\leq\pi/2$ 时，由周期为 $\pi$ 的圆周上的三角不等式，$mx,(m+1)x$ 至少有一项到 $\pi\mathbb Z$ 的距离不小于 $x/2$。故较大的正弦绝对值至少为 $\sin(x/2)$，两边弦距之比至多为 $2\cos(x/2)\leq2\cos v$。在 $x=2v$ 处，两个正弦绝对值均为 $\sin v$，达到等号。因此即使单独一个重复次数容许精确重合，增大所用的相邻次数也始终保有小于二的一致系数。
 
+`ARGUED` 哪些算术探针能在投影输运相位上给出单值读数？记 $F(t)=\mathbb E e^{it\Gamma}$，其中 $\Gamma$ 服从带符号零点纵标的全谱中心泊松分布，每个纵标的权重均为正。以经典黎曼猜想为输入，对每个固定 $t\ne0$，有 $|F(t)|<1$。为证明这一点，取 $x=e^{|t|}>1$。由固定 $x$ 的 Landau 显式公式和 $\rho=1/2+i\gamma$ 得
+
+$$
+\sum_{0<\gamma\leq T}e^{i|t|\gamma}
+=-\frac{\Lambda(x)T}{2\pi\sqrt x}+O_x(\log T).
+$$
+
+这里 $\Lambda(x)$ 只在整数素数幂处可能非零。除以正纵标计数 $N(T)\sim T\log T/(2\pi)$ 后，均值趋于零，所以各相位无法全部相同。由于泊松权重严格为正，复三角不等式取等恰好要求各相位全部相同。固定频率的公式见 [Gonek 原文式 (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)。
+
+`MODEL` 若仪器只保留 $e^{2i\Phi}$，则 $\Phi$ 和 $\Phi+\pi$ 给出同一输入。取 $\kappa>0$，增益读数 $F(2\kappa\Phi)$ 在 $\Phi=0$ 处已将二者区分，因为 $F(0)=1$ 而 $|F(2\pi\kappa)|<1$。这种耦合需要展开的相位或选定的分支约定。如果改用实测弦距耦合，可取损失 $1-\Re F(2\kappa|\sin\Phi|)$。它在投影观测上单值，且恰在 $\Phi\in\pi\mathbb Z$ 时为零。对 $\Phi=n\pi+h$、$h\to0$，由配对零点尖点得到首项损失 $A_{\rm P}\kappa|h|\log(1/|h|)$。因此弦距耦合的探针检验与投影输运相同的等价关系，并给出可计算的短角响应。
+
 ## 固定对数钟时与固定速率下的标架输运 {#ou-native-right-loop-frame-budget}
 
 `MODEL` 在单位圆度量的旋子三维球面上，以 Levi-Civita 联络输运一个定向切标架。取腿角为 $a,b$ 的正锐角直角路线，与连接其首末顶点的直达短弧比较。在同一校准仪器中，把终端标架作为投影旋子读出。由[球面超量公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)，两标架绕三角形法向的相对转角大小为 $\Phi$，其中 $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$。原生门带标签回返读数差的均方根恰为 $k/\sqrt{8(1+k^2)}$，在两腿收缩时渐近等于 $ab/(4\sqrt8)$。由此，即使一腿和两腿的对数钟时相同，仍可测出标架差异。

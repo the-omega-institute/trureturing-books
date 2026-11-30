@@ -238,6 +238,17 @@ For two and three traversals the factor is $(1+\sqrt5)/2$. The bound concerns th
 
 For the proof put $x=\tfrac12|\arg(z\bar w)|\in[0,\pi/2]$. Each chord is twice the corresponding absolute sine. The case $m=1$ follows directly from the first reading and is sharp for $z=-w$. For $m\geq2$ put $v=\pi/(2m+1)$. If $x\leq v$, then $\sin(mx)\geq\sin x$. If $v\leq x\leq2v$, then $mx\in[mv,\pi-v]$ gives $\sin(mx)\geq\sin v$, and $\sin x\leq\sin(2v)$. Finally, for $2v\leq x\leq\pi/2$ at least one of $mx,(m+1)x$ has distance at least $x/2$ from $\pi\mathbb Z$, by the triangle inequality on the circle of period $\pi$. Hence the larger absolute sine is at least $\sin(x/2)$ and the ratio is at most $2\cos(x/2)\leq2\cos v$. At $x=2v$ the two absolute sines both equal $\sin v$, giving equality. Thus increasing the repetition count preserves a uniform factor below two even though one repetition count by itself admits exact coincidences.
 
+`ARGUED` Which arithmetic probe is a well-defined function of the projective transport phase? Write $F(t)=\mathbb E e^{it\Gamma}$ for the full centered Poisson distribution of signed zero ordinates, with positive weight at each ordinate. Under classical RH, $|F(t)|<1$ at every fixed $t\ne0$. To see this take $x=e^{|t|}>1$. Landau's fixed-$x$ explicit formula gives
+
+$$
+\sum_{0<\gamma\leq T}e^{i|t|\gamma}
+=-\frac{\Lambda(x)T}{2\pi\sqrt x}+O_x(\log T),
+$$
+
+since $\rho=1/2+i\gamma$. Here $\Lambda(x)$ vanishes except at integer prime powers. Division by the positive-ordinate count $N(T)\sim T\log T/(2\pi)$ makes the mean tend to zero. The phases therefore cannot all agree. With strictly positive Poisson weights, equality in the complex triangle inequality would require precisely that agreement. The fixed-frequency formula is equation (1) in [Gonek's paper](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf).
+
+`MODEL` In an apparatus that retains only $e^{2i\Phi}$, angles $\Phi$ and $\Phi+\pi$ give the same input. The proposed gain $F(2\kappa\Phi)$ with $\kappa>0$ assigns them different readings already at $\Phi=0$, since $F(0)=1$ and $|F(2\pi\kappa)|<1$. It requires an unwrapped phase or a branch convention. A coupling to the measured chord gives the loss $1-\Re F(2\kappa|\sin\Phi|)$. This is a function of the projective observation, and it vanishes exactly at $\Phi\in\pi\mathbb Z$. For $\Phi=n\pi+h$ with $h\to0$, its leading loss is $A_{\rm P}\kappa|h|\log(1/|h|)$ by the paired-zero cusp. Thus the chord-coupled probe tests the same equality as the projective transport and has a calculable short-angle response.
+
 ## Transported frames at fixed log time and fixed speed {#ou-native-right-loop-frame-budget}
 
 `MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.
