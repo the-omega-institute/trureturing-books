@@ -98,6 +98,20 @@ $$
 
 六个 Haar 相位独立，所以共享偏移 $h$ 的整词一致率为 $\prod_p C_n(\lambda_p h)$。在经典 RH 下，有限高度窗内按解析重数取样，整词一致率与该乘积之差为 $O(2^d/H+1/\log T)$，且对 $h$ 一致。固定源词时，每个坐标的条件都是原反射小格与平移后同标签小格的交。它仍由有界个区间组成，每段至多长 $1/n$。六维条带估计给出 $O(64^{-d}(2^d/H+1/\log T))$ 的绝对泊松质量误差。宽窄核的窗外贡献由原词的宽核质量支配，故硬截止保留同阶绝对误差。对全部源词求和并按总零点计数归一化，即得一致率的误差界。
 
+### 整词近乎恢复的偏移密度 {#ou-poisson-word-height-recurrence-density}
+
+`ARGUED` 记 $A(h)=\prod_p C_n(\lambda_p h)$ 为 Haar 相位模型下的整词一致率。六个相位作为偏移 $h$ 的函数，在长区间内联合均匀分布。对非零整数向量 $(k_p)$，频率 $\sum_p k_p\lambda_p$ 由素因数分解知非零，所以相应圆周特征函数在 $0\le h\le R$ 上的平均趋于零。用三角多项式逼近，即得六维圆环面的 Haar 分布。
+
+设 $0<\varepsilon\le1/4$，要求 $A(h)\ge1-\varepsilon$。每个因子至少为 $1-\varepsilon$，高于离开原点两侧线段后所能达到的 $2/n$。令 $v_p=(n-2)\operatorname{dist}(\lambda_p h,\mathbb Z)$，六个因子便是 $1-v_p$。写 $L=-\log(1-\varepsilon)$，变量替换 $y_p=-\log(1-v_p)$ 将条件化为 $\sum_p y_p\le L$，体积元的因子为 $\exp(-\sum_p y_p)$。每个相位的两个方向贡献因子 $2/(n-2)$。由单纯形的切片体积，满足条件的偏移占比在 $R\to\infty$ 时趋于
+
+$$
+D_n(\varepsilon)=
+\left(\frac{2}{n-2}\right)^6\frac1{5!}
+\int_0^L t^5 e^{-t}\,dt .
+$$
+
+当 $\varepsilon\downarrow0$，该比例渐近于 $(2\varepsilon/(n-2))^6/6!$。给定固定的有限高度窗，在经典 RH 下记一致率的统一误差上界为 $\xi$。若 $\xi<\varepsilon$ 且 $\varepsilon+\xi\le1/4$，实测一致率达到 $1-\varepsilon$ 的偏移密度介于 $D_n(\varepsilon-\xi)$ 与 $D_n(\varepsilon+\xi)$ 之间。有限零点表的实测一致率在六维相位空间上分片常值，分界面是有限个坐标超平面。因此实测阈值事件也有长区间密度。
+
 ### 同一零点上的门词与谐波读数 {#ou-poisson-word-phase-harmonic}
 
 `ARGUED` 假设经典黎曼猜想。在有限高度区间 $I$ 内按解析重数等权抽取一个零点，用同一纵坐标 $\gamma$ 决定完整门词 $E$ 和谐波读数。对门字母表中的素数 $p$ 及位置 $0\le j<d$，读数为 $f(x)=\cos(2\pi\,2^j x_p)$，其中 $x_p=\gamma\log p/(2\pi)\bmod 1$。若 $p$ 的折叠坐标在第 $n$ 个区间 $[n/2^d,(n+1)/2^d]$，则在 $E$ 上的条件均值为
