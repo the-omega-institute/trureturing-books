@@ -185,7 +185,26 @@ The constant term cancels. Terms of degree three and higher contribute $O(z^5)$.
 
 In any finite window with $n=n_*$, fix $0<\ell<c$. Along any sequence approaching $W=n+c$, the spectra eventually consist of just the $n$ weights near $1$ and the two near-threshold weights. For sufficiently small $r>0$, with both traces and $r$ fixed, solving the trace constraint with the shortfall divided equally gives the least exposure among these spectra near the bound. Its exposure minus $B_0$ is a real-analytic even function of $r$. The infimum is $n+c$ exactly when this difference vanishes identically near zero or its first nonzero Taylor coefficient is negative. [Least exposure under equal division and the equality criterion](https://github.com/the-omega-institute/trureturing-books/issues/1959#issuecomment-7250100659)
 
-Outside the short-window regime, the higher-order coefficients at equality still await classification. Whether an actual gauge crossing yields the prescribed traces and budget remains open.
+With a single weight near $1$, there is exactly one critical value $A_1$ among finite running windows (hand derivation and rational interval verification, ARGUED and CERT). The fourth-order coefficient $K_1$ is positive for $A<A_1$ and negative for $A>A_1$. The critical point satisfies $5.24847211532080<A_1<5.24847211532081$, where the sixth-order coefficient satisfies $-0.00023506<C_6<-0.00023504$. With $0<\ell<c$ fixed, positive-mass spectra within budget therefore approach $W=1+c$ exactly when $A\ge A_1$.
+
+To determine the sign for every window, write $Y=c^3K_1/A^4=T+V$. Using the random variable $X$ above gives $24Y/j_1=\mathbb E G(X)-G(\alpha)$, where $G(x)=6ce^x/R^2+x^2+\kappa x$. As a function of $E(x)$, $G$ has a second derivative with the sign of $6ce^x(E'-E'')/R^2+2E'-(2x+\kappa)E''$. For $0<z\le1/10$, use $E'-E''\ge1/6$, $E'\ge1/2$, $E''\le e^z/3$, and $1\le R\le e^z$. The expression is at least $e^{-1-z}+1-(3+5z)e^z/3>0$. Strict Jensen then gives $Y>0$. Rational interval bounds cover the remaining windows. They give $Y>0$ on $[0.1,0.8]$, $Y'<0$ on $[0.8,0.82]$, and $Y<0$ on $[0.82,1]$. The last interval uses the continuous extension of the normalized function at its right endpoint. The unique zero lies in $0.8094683599288062<z<0.8094683599288064$.
+
+At this zero, write $L=qr^2+pr^4+O(r^6)$ and set $D=h'(1)-h'(c)$. Match the fourth-order term of the second trace and expand $F(1-L)+F(c+L/2-r)+F(c+L/2+r)$ to obtain
+
+$$
+\begin{aligned}
+D p &= \left(\tfrac12 h''(1)+\tfrac14 h''(c)\right)q^2
+       +\tfrac12 h'''(c)q+\tfrac1{12}h^{(4)}(c),\\
+C_6 &= F''(1)qp-\tfrac16F'''(1)q^3
+       +F'''(c)\left(\tfrac p2+\tfrac{q^3}{24}\right)
+       +\tfrac18 F^{(4)}(c)q^2+\tfrac1{24}F^{(5)}(c)q
+       +\tfrac1{360}F^{(6)}(c).
+\end{aligned}
+$$
+
+For the interval computation, set $J_k=\int_0^1 t^k e^{-zt}\,\mathrm dt$ and use $R=J_0/J_1-1$ and $R'=J_0J_2/J_1^2-1$. For $J_k$, keep the first $36$ terms of the alternating exponential series and bound the remainder by the first omitted term. For $E$, $E'$, and the positive exponential, keep the first $36$ terms and bound each tail on $[0,1]$ by twice its first omitted term. Round outward with denominator $10^{48}$ and bisect each of the three closed intervals as needed. On the first and third intervals, enclose the value by adding the midpoint value to the displacement interval times the derivative interval. On the middle interval, check the derivative's sign directly. Use $E'\ge 1/2$ to enclose $\alpha$ on each piece, then use monotone bisection to verify the signs at both ends of the root bracket. Substitution of this bracket into the sixth-order formula with $F^{(k)}(c)$ and $F'''(1)$ from above gives the stated bounds on $C_6$.
+
+Higher-order coefficients at equality for other integer multiplicities still require a sign analysis over general finite windows. Whether an actual gauge crossing yields the specified traces and budget together with perturbative margins throughout the window remains open.
 
 At $A=2$, exact rational enclosures give $0.00051209<K_1<0.00051210$ and $-0.00058838<K_2<-0.00058837$ (`CERT`). To reproduce them, set $J_j=\int_0^1 t^j e^{-t/2}\,dt$ and $b=u-1$, and use $60$ steps of rational bisection starting from $[0,1]$ to solve $R(b)=(1-J_0)/J_1$, where $R(b)=\int_0^{1/2}e^{bs}\,ds$. Keep the first $24$ terms of the alternating exponential series for $J_0,\ldots,J_3$ and bound the remainder by the first omitted term. Also keep the first $24$ terms of the positive series for $R(b)$, $c^{-1}=e^{1/2}$, and $e^{b/2}$. Their arguments are in $[0,1/2]$, so each tail is bounded by twice its first omitted term. Substitute $q=1/(cR(b))$ and the following derivative enclosures into $K_n$.
 
