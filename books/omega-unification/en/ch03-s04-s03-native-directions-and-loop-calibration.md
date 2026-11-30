@@ -215,6 +215,68 @@ Twice integrating $(ru')'=-rk$ with regularity at the center gives $|u(r)-u(R)-k
 
 For the sphere clock $w(r)=1/(1+r^2)$, at the classical RH Cayley calibration $R=1$ the symmetric split gives $H=\sqrt2$, and the true center flux density is $4$. Imposing constant flux density in a fit, by putting $L=0$ in $F_\pm$, instead returns a value in $(2.56784,2.56785)$ from the very same exact reading. Expanding the exponential under the integral and using the even-power averages above brackets this value term by term. A timing ratio at a finite radius samples the whole radial profile. The precision at the center depends on the supplied bound on spatial variation.
 
+`ARGUED` What happens if the probe center moves along the entire boundary and every individual semicircle is timed absolutely? Let the center run over $|z|=\rho$, set the probe radius to $\rho>0$, and rotate its diameter freely. On a plane region containing all probe arcs compare
+
+$$
+ w_1(z)=w_0,\qquad w_2(z)=w_0\left[1+\frac{8y^4-10y^2+2}{16}\right],
+ \qquad y=\frac{|z|^2}{2\rho^2}-1,\qquad w_0>0 .
+$$
+
+Both densities read $w_0$ at the center, and $w_2\ge119w_0/128$. Measure the local angle $\theta$ on a probe circle from the outward radial direction at its center. On that circle $y=\cos\theta$. The perturbation is therefore proportional to $\cos(4\theta)-\cos(2\theta)$, whose integral vanishes on every angular interval of length $\pi$. Every center and every orientation gives exactly the same absolute time $\pi\rho w_0$ for both densities.
+
+For $w_2$, however, the center flux density $-\Delta\log w_2(0)$ is $3/(2\rho^2)$ and its outward logarithmic derivative on the boundary is $3/(8\rho)$. By the divergence theorem the total curvature flux through the disk is $-3\pi/4$. The constant density gives zero for all three quantities. The two models agree on all these absolute timing records and differ on an independently calibrated signed flux measurement.
+
+For any fixed probe radius $h\rho$, with $h>0$, use $y=(|z|^2/\rho^2-1-h^2)/(2h)$ and $y_0=-(1+h^2)/(2h)$. Write $T_j(\cos\theta)=\cos(j\theta)$. The perturbation $P(y)=T_4(y)-T_4(y_0)T_2(y)/T_2(y_0)$ vanishes at the disk center and averages to zero along each probe semicircle. Since $T_2(y_0)\ge1$ and $P'(y_0)=4y_0[2T_2(y_0)+1/T_2(y_0)]\ne0$, its amplitude changes the center curvature. A sufficiently small amplitude preserves positivity across the compact scanned region.
+
+`ARGUED` Adding a second probe radius at the same boundary center removes the preceding ambiguity within radial polynomial clocks. Fix the center $z=\rho>0$, assume the density is $w(z)=p(|z|^2)$, and take known positive probe radii $a_1\ne a_2$. Measure the absolute semicircle time at every orientation. If $P$ is the difference polynomial of two candidate densities, put $A=\rho^2+a^2,\ B=2\rho a$ on the circle of probe radius $a$. After dividing out the known length factor $a$, the timing difference is
+
+$$
+S_a(\phi)=\int_\phi^{\phi+\pi}P(A+B\cos\theta)\,d\theta.
+$$
+
+If all times agree, differentiation in the starting angle gives $P(A-B\cos\phi)=P(A+B\cos\phi)$. Equality on an interval extends as a polynomial identity, so $P$ is invariant under reflection about $A$. The two radii give different reflection centers. Composing these reflections gives a nonzero period $2(a_2^2-a_1^2)\ne0$. A polynomial with a nonzero real period is constant, and agreement of any absolute timing forces that constant to vanish. This uses radial polynomial densities of arbitrary finite degree.
+
+If the degree of $p$ is independently bounded by $m$, then $2m+1$ equally spaced starting angles at each probe radius suffice for exact identification. Indeed $P(A+B\cos\theta)$ is a trigonometric polynomial of degree at most $m$, and its moving semicircle integral obeys the same degree bound. The samples thus determine $S_a$. The precision with noisy data still depends on the probe radii. When the radii coincide, the preceding single-radius example again gives identical readings.
+
+`ARGUED` Which probe radii identify an analytic radial clock with no degree bound? Fix the same boundary center and suppose the density has the form $w(z)=p(|z|^2)$, with $p$ real analytic on the entire positive half-line and continuous at zero. Put $A_j=\rho^2+a_j^2$. Three probe radii $a_1<a_2<a_3$ determine $p$ uniquely from exact absolute times at all orientations if
+
+$$
+\frac{a_3^2-a_1^2}{a_2^2-a_1^2}\notin\mathbb Q .
+$$
+
+In fixed length units one choice is $a_1^2=1,\ a_2^2=2,\ a_3^2=1+\sqrt2$.
+
+Let $P$ be the difference of two densities. Agreement of times at each radius makes it symmetric about $A_j$ on an open interval. Real analyticity extends this identity to $0<x<2A_j$. For $j>1$, reflecting first about $A_1$ and then about $A_j$ gives $P(x)=P(x+2(A_j-A_1))$, first for $0<x<2A_1$ and then by continuation for $x>0$. Use the first positive period to extend the function to the real line. The integer combinations of the two periods are dense, so continuity forces $P$ to be constant. Any one absolute time fixes that constant.
+
+Conversely, suppose the differences $A_j-A_1$ for a finite set of radii are all integer multiples of some $d>0$. Distinct positive analytic densities then give identical records even if the density at the disk center is also measured. For $k$ radii take the $k+2$ functions $\cos(n\pi(x-A_1)/d)$, $1\le n\le k+2$. They are linearly independent and symmetric about every $A_j$. Every linear combination has a moving semicircle integral independent of the starting angle at each radius. Setting each integral to zero and imposing $P(0)=0$ gives only $k+1$ homogeneous linear conditions, leaving a nonzero solution. The functions are bounded, so $1+\epsilon P(|z|^2)$ is everywhere positive for sufficiently small $|\epsilon|$. Every pair of distinct probe radii falls into this case. Uniqueness here uses exact readings and analyticity on the full half-line. Finite precision requires a separate stability estimate.
+
+`ARGUED` Even with radii that satisfy the uniqueness criterion, can finite-precision timing stably recover the clock rate? In the same length units compare $w_*(z)=1$ with $w_n(z)=1+\tfrac12\sin(n|z|^2)$ for positive integers $n$. The center density is $1$ in both cases and both densities stay in $[1/2,3/2]$. Keep the boundary center at fixed distance $\rho>0$ from the origin. Allow every orientation and even a continuous choice of probe radius in any closed interval $0<a_-\le a\le a_+$. Write $T_n(a,\phi)$ for the absolute semicircle time with starting angle $\phi$. Whenever $2n\rho a_-\ge4$,
+
+$$
+\sup_{a,\phi}|T_n(a,\phi)-T_*(a,\phi)|
+\le\frac{8a_+}{\sqrt{2n\rho a_-}} .
+$$
+
+Indeed, put $A=\rho^2+a^2,\ B=2\rho a,\ \lambda=nB$. The time difference is the imaginary part of $\frac a2 e^{inA}\int_\phi^{\phi+\pi} e^{i\lambda\cos\theta}\,d\theta$. Take $\eta=\lambda^{-1/2}\le1/2$. In any interval of length $\pi$, the part where $|\sin\theta|\le\eta$ has total length $2\arcsin\eta\le4\eta$. The remainder splits into at most three intervals on which $\sin\theta$ is monotone, of constant sign, and of magnitude at least $\eta$. On each write the oscillatory factor as its derivative divided by $-i\lambda\sin\theta$ and integrate by parts. The endpoint terms and the total variation of the reciprocal sine give a bound of $4/(\lambda\eta)$ per interval. Summation gives the claimed estimate.
+
+As $n$ increases the times converge uniformly to the flat-clock times. Yet on any fixed disk of positive radius the supremum of the clock-rate difference eventually equals $1/2$, and the center curvature flux density is $-\Delta\log w_n(0)=-2n$. Thus small timing errors across even a continuous range of probe radii require control of the spatial oscillation scale before they can imply small clock-rate or curvature errors.
+
+`ARGUED` If both spatial variation and instrument error have been calibrated, which outer semicircle radius gives the best estimate of center curvature? Let $w(r)$ be a positive radial $C^2$ density with $k=-\Delta\log w$ and $|k(r)-k(0)|\le Lr$ across the disk in use, with $L>0$. One outer semicircle has absolute time $T_R=\pi Rw(R)$. Calibrate against the center density of the same clock and put $\ell=\log[T_R/(\pi Rw(0))]$. Suppose the entire reported log ratio has known absolute error at most $\delta>0$, with the same bound over the candidate radii. For estimating $k(0)$ from one reported value $\widehat\ell$, the smallest possible worst-case absolute error is
+
+$$
+B(R)=\frac{4LR}{9}+\frac{4\delta}{R^2}.
+$$
+
+The estimator attaining it is $\widehat k=-4\widehat\ell/R^2$. The radial curvature equation gives $\ell=-\int_0^R t\log(R/t)k(t)\,dt$. The integral weight for constant flux is $R^2/4$, and integrating the linear envelope gives $LR^3/9$. Hence the true value is within $\widehat k\pm B(R)$. Both endpoints can produce the same report. Take $k_\pm(r)=\widehat k\pm B(R)\mp Lr$. Their positive densities are $w(0)\exp[-k_\pm(0)r^2/4\pm Lr^3/9]$. Opposite allowed reporting errors bring both readings to $\widehat\ell$. No estimator of this single observation can separate the two endpoints, giving the matching worst-case error $B(R)$.
+
+If all required radii are available, the unique best radius and its error are
+
+$$
+R_*=(18\delta/L)^{1/3},\qquad B(R_*)=2LR_*/3 .
+$$
+
+This follows by differentiation. For a restricted closed interval with positive lower endpoint choose the admissible radius closest to $R_*$. If the center density is known exactly, dividing the flux error by $w(0)^2$ gives the center Gaussian curvature error.
+
 `ARGUED` Four orientations can test the common metric even when the clock's harmonic factor is unknown. Fix $0<p<1$ and replay the experiment in four successive quarter-turn orientations about one center. Let $\overline D_R$ be the mean of the four outer-minus-inner durations. For a four-times continuously differentiable clock density $w$,
 
 $$
@@ -426,6 +488,12 @@ V=\left(f-\ell\cos\ell,\quad f\cos\ell-\ell,\quad \ell\sin\ell\right),
 $$
 
 `ARGUED` As $\ell$ tends to zero, $V_k=\ell^2+O(\ell^4)$, $V_i=2\ell^3/3-\ell^5/15+O(\ell^7)$ and $V_j=-\ell^3/3-\ell^5/15+O(\ell^7)$. An observer fixed at $n_k\ne0$ thus distinguishes the paths at second order. If $n_k=0$ and $2n_i\ne n_j$, the first difference is cubic. The remaining fixed unit directions are parallel to $(1,2,0)$, giving $J_n=-n_i\ell^5/5+O(\ell^7)$. Each fixed direction separates this family at all sufficiently small positive scales. At a single prescribed scale one can still choose a direction perpendicular to that particular $V$ and obtain an exactly vanishing readout.
+
+**Keeping the magnitude of each individual reading (model, hand derivation).** Use the round metric and a calibrated quaternion frame. Take the actual ordinate $\gamma$ in the [first positive zero enclosure](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings), with classical RH and the enclosure as separate inputs. Give the signs $\epsilon=\pm1$ equal probabilities and put $a=2\arctan(1/(2\gamma))$, $C=\cos a$, $S=\sin a$. Starting at the unit spinor, the broken route passes through $C+\epsilon iS$ and turns at a right angle to reach $B=(C+\epsilon iS)(C+\epsilon jS)$. The direct shortest arc runs from the unit spinor to $D=B\exp(-2\epsilon ia)$. Both endpoints have real part $C^2$ and the same $H_i(q)=qi\bar q$. The logarithmic clock $T(L)=-\log\cos L$ gives equal elapsed times. At unit angular speed the length gap $2a-\arccos(C^2)$ lies in $(0.0414674,0.0414677)$.
+
+Can one extra scalar reading distinguish these routes? Fix the output axis $k$ and use a unit probe $n=xi+yj$ to measure the analogue quantity $|k\cdot H_n(q)|$ on each preparation, where $H_n(q)=qn\bar q$. Write $u=\sin(2a)$, $v=\cos(2a)$ and $t=2v^2(1-v)-1$. The third rows of the rotation matrices give signed readings $\epsilon u(-vx+y)$ on the broken route and $\epsilon u(-vx+ty)$ on the direct route. Taking the magnitude eliminates the hidden sign. The distance divided by $u$ is $\min(|(1-t)y|,|-2vx+(1+t)y|)$. At the first modulus’s stationary maximum the second is $1+t<1-t$. At the second modulus’s stationary maximum the first is smaller since $(1-t)(1+t)<4v^2+(1+t)^2$. Both inequalities hold throughout the ordinate enclosure, where $v>0.98$ and $-1<t<-0.97$. Hence the maximum of their minimum occurs where the two moduli agree. Comparing the two resulting directions using $|t|<1$ gives the optimal planar probe $n=(ti+vj)/\sqrt{t^2+v^2}$. The direct reading vanishes and the broken reading is $g=uv(1-t)/\sqrt{v^2+t^2}\in(0.1983623,0.1983625)$. With independent bounded absolute errors on the analogue readings, separation is guaranteed exactly when the error radius is strictly below $g/2$, approximately $0.0991812$. At equality the two error intervals touch. The fixed diagonal $(-i+j)/\sqrt2$ needs no tuning to the ordinate and still gives a gap in $(0.1973,0.1975)$.
+
+For short arcs $g=2\sqrt2\,a+O(a^3)$. Averaging the signed reading $i\cdot H_j$ over the conjugate preparations instead gives separation $2u^2v=8a^2+O(a^4)$, here between $0.0393456$ and $0.0393458$. The first experiment obtains a real value on each preparation before taking its magnitude. A detector returning only one signed binary outcome with conditional mean $k\cdot H_n$ has zero mean after mixing the two signs. [Rotation calculation and interval enclosures](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285926663)
 
 ### Closing the two orders into a right rectangle {#ou-native-halfturn-rectangle-flux}
 
