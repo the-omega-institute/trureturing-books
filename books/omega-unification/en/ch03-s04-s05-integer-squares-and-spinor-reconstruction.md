@@ -165,6 +165,61 @@ How accurately must the instrument resolve a short arc? Let $D$ be the root-mean
 
 Using these two labelled reference settings, reading along the direct arc $xz$ and the broken path through a right corner $y$ gives an exact resolution scale even if either clock can be retimed monotonically. Let both legs $a,b$ be acute and positive, with $\cos c=\cos a\cos b$. Set $y=e_0$, $x=\cos a\,e_0+\sin a\,e_1$, and $z=\cos b\,e_0+\sin b\,e_2$. The component of $y$ normal to the plane of $x,z$ is $\sin a\sin b/\sin c$. It is largest at the corner, increasing along the first leg with the sine of the angle traveled and decreasing along the second with the sine of the angle remaining. Orthogonally project each point onto the plane and normalize. The projected points run through the direct minor arc in order, since the projection of $y$ has positive coefficients in the basis $x,z$. Matching each point to its projection therefore attains the discrepancy forced at the corner under any matching. The smallest possible maximum RMS difference between the two records is exactly $\sin a\sin b/(\sqrt6\sin c)$. For two legs of $\pi/4$ it is $1/\sqrt{18}$, while the final tables agree. [Fixed-reference reconstruction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7275951305) · [Optimal matching for the right-corner path](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7276204721)
 
+<a id="ou-twelve-native-rh-readout"></a>
+
+**How do twelve native references feed the RH readout?** `ARGUED` The fixed-reference reconstruction and two-reference isotropy above explain what squared overlaps retain. Twelve rational Hurwitz rays give an isotropic complete record that can feed the [channel with two fixed arithmetic lags](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock). We reuse the projective reconstruction mechanism; the additional result is its arithmetic readout on these finite native settings and the [three-input composition bound](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition).
+
+Take the carrier $\mathcal P=\mathbb H(\mathbb Q)^\times/\mathbb Q^\times$: identify nonzero rational quaternions exactly when they differ by a nonzero rational scalar. Write
+
+$$
+N(q)=q\bar q,\qquad P_q=\frac{qq^{\mathsf T}}{N(q)},\qquad
+\kappa(q,r)=\frac{(q\cdot r)^2}{N(q)N(r)}=\operatorname{tr}(P_qP_r).
+$$
+
+This is the projective kernel and rank-one projector representation of *Omega Math* §4.3.1. In the matrix expression $q$ is a real four-dimensional column. The entries of $P_q$ are rational, even when the ray has no rational unit representative. In one calibrated quaternion reference frame use the labeled unit representatives
+
+$$
+V=\{1,i,j,k\}\cup
+\left\{\frac{1+\sigma_1i+\sigma_2j+\sigma_3k}{2}:\sigma\in\{-1,1\}^3\right\}.
+$$
+
+These twelve rays already occur in the native catalogue of §38.18. Alternatively, keep the physical reference at $1$ and switch twelve elementary gates: for $g_d(q)=L_dq\bar R_d$, the effective reference is $g_d^{-1}(1)=\bar L_dR_d$. For the axial references $1,i,j,k$ choose addresses $1,10,6,15$, respectively. For the sign triples in the order $---,--+,-+-, -++,+--,+-+,++-,+++$ choose $66,2,5,11,3,13,7,30$. Converting divisibility of $d$ by $2,3,5,7,11,13$ into the left and right trigram signs and multiplying gives these references up to overall sign. Each reference below has weight $1/12$; uniform sampling of all $64$ addresses has different ray multiplicities.
+
+`MODEL` At every setting reproduce the same deterministic endpoint, or the same deterministic endpoint conditioned on a retained label, and generate a comparator bit with click probability $p_r(q)=\kappa(q,r)$. This reads the squared real quaternion-line overlap; a phase-erasing comparison of a single Hopf direction does not supply this contract. Draw each zero sample independently of the comparator bit, use lag $s(2)$ on a click and $s(-2)$ otherwise, and keep the same acceptance weight and cutoff $Q\ge4096$. Retain the reference label and use known common offset and gain
+
+$$
+A=R_Q(-2),\qquad D=R_Q(2)-R_Q(-2)\ge4c>0,\qquad
+F(q)_r=A+D\kappa(q,r).
+$$
+
+The positive gain comes from the cited channel's RH secant estimate. Repeatable preparation, the physical comparator, the common reference frame, calibration and independent spectral sampling remain experimental model premises. Twelve settings supply twelve expectation values, rather than an exact encoding in a finite outcome alphabet. The finite algebra below holds for every $A\in\mathbb R,D>0$.
+
+`ARGUED` The twelve means recover $P_q$ exactly, with root-mean-square distance
+
+$$
+\begin{aligned}
+P_q&=\sum_{r\in V}\frac{F(q)_r-A}{D}\,rr^{\mathsf T}-\frac{I_4}{2},\\
+d_F(q,q')^2&:=\frac1{12}\sum_{r\in V}|F(q)_r-F(q')_r|^2
+=\frac{D^2}{6}\bigl(1-\kappa(q,q')\bigr).
+\end{aligned}
+$$
+
+Finite sign summation proves both identities. For indices $a,b,c,d\in\{0,1,2,3\}$,
+
+$$
+\sum_{r\in V}r_ar_b=3\delta_{ab},\qquad
+\sum_{r\in V}r_ar_br_cr_d
+=\frac{\delta_{ab}\delta_{cd}+\delta_{ac}\delta_{bd}+\delta_{ad}\delta_{bc}}2.
+$$
+
+When all four indices agree, the fourth-order sum is $1+8/16=3/2$. Two distinct pairs give $8/16=1/2$. In every other case an odd sign power cancels. These exhaust the cases. Hence every symmetric $4\times4$ matrix $X$ satisfies $\sum_r(r^{\mathsf T}Xr)rr^{\mathsf T}=X+(\operatorname{tr}X)I_4/2$. Substituting the trace-one projector $P_q$ gives the inverse. For the traceless matrix $X=P_q-P_{q'}$, pairing this identity with $X$ under the trace gives $\sum_r(r^{\mathsf T}Xr)^2=\operatorname{tr}(X^2)=2(1-\kappa(q,q'))$, proving the distance formula.
+
+Equal tables give equal rank-one projectors, so the two rational vectors are collinear. The ratio of any corresponding nonzero coordinate is rational. Conversely, one ray gives one table. Any nonzero column of $P_q$ is a rational representative, so decoding requires no square root. This proves injectivity for every nonzero rational input. The projector and distance identities also hold on real projective space as a separate geometric extension, which drops Law II's rational-valued requirement.
+
+A known native continuation $g(q)=Lq\bar R$ permutes the table labels: $F(gq)_r=F(q)_{\bar LrR}$, with the reference on the right identified by its ray. To check closure, multiplication by an axial Hurwitz unit permutes coordinates and signs. A product of two half-integral units has half-integral coordinates, and norm one forces either an axial unit or four coordinates $\pm1/2$. Conjugation preserves the units too. Thus every native gate and word permutes $V$ and preserves RMS errors exactly. A common bilateral frame change must transform the state and every actual reference together; after an arbitrary frame change the references need not retain the original twelve coordinate labels.
+
+If a reference is redrawn independently and uniformly on every trial and its label erased, $\sum_r rr^{\mathsf T}=3I_4$ gives mean click probability $1/4$. In the common two-channel model, let $K_b$ be the conditional law of the entire spectral record when the comparator bit is $b$. The unlabeled record law is then $(3/4)K_0+(1/4)K_1$, identical for every endpoint. Reusing one hidden reference across records defines a different experiment. The finite fourth-moment identity justifies this projector reconstruction; it supplies no general Haar average or coercivity estimate for nonpolynomial spectral observables.
+
 ### 3.4.1.1.5.2.1 How small an endpoint difference can four calibrated gate settings detect? {#ou-four-native-hopf-gain}
 
 `ARGUED` Use the same unit Hopf axis $v=(x,y,z)$ on every prepared copy and read the output direction in three dimensions. Apply the empty instruction and addresses $30030,462,2730$, undoing the known left rotation on each reading. For a gate $q\mapsto Lq\bar R$, the effective body axis is then $\bar RvR$. The four body axes $M_jv$ are, in order,

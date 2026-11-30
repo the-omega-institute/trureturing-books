@@ -18,7 +18,7 @@ At common constant speed $v_0$, a lap takes $2(a+b)/v_0$. If the total duration 
 
 ## 3.4.1.1.7.2 Scanning prime powers through rectangle transport {#clock-ou-native-rectangle-prime-slopes}
 
-`MODEL` Fix the logarithmic time budget above and multiply the lifted real integral by a calibrated gain $\kappa>0$. For $n_k\ne0$, varying the aspect ratio over $0<r<1$ makes the limiting parameter $s=2Lr/(1+r^2)$ range over $(0,L)$, where $L=\kappa |n_k|T/K$. Use the arithmetic reading $F_\eta(s)=Z^{-1}\sum_\gamma\eta e^{i\gamma s}/(\eta^2+\gamma^2)$ with $Z=Z_\eta(0)$ and $\eta>0$. Use [@thm-ou-ch03-imported-rh] for the critical-line input and include every signed zero ordinate $\gamma$ with multiplicity. Pairing makes the reading real.
+`MODEL` Fix the logarithmic time budget above and multiply the lifted real integral by a calibrated gain $\kappa>0$. For $n_k\ne0$, varying the aspect ratio over $0<r<1$ makes the limiting parameter $s=2Lr/(1+r^2)$ range over $(0,L)$, where $L=\kappa |n_k|T/K$. Use the arithmetic reading $F_\eta(s)=Z^{-1}\sum_\gamma\eta e^{i\gamma s}/(\eta^2+\gamma^2)$ with $Z=Z_\eta(0)$ and $\eta>0$. By [@thm-ou-ch03-imported-rh], every nontrivial zero lies on the critical line. Include every signed zero ordinate $\gamma$ with multiplicity. Conjugate pairing makes the reading real.
 
 `ARGUED` On $s>0$ the Guinand–Weil explicit formula gives the following distributional identity, with $\Lambda$ the von Mangoldt function,
 
