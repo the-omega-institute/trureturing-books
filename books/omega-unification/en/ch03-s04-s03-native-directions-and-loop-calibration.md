@@ -584,6 +584,18 @@ Take a smooth test function $\varphi$ compactly supported inside the positive ha
 
 Summability of the Poisson weights makes $F_\eta$ continuous. Integrating locally across a prime-power position $s_0=\log m$ gives $F_\eta'(s_0+)-F_\eta'(s_0-)=(\eta/Z)\Lambda(m)/\sqrt m$. The response is smooth between adjacent atoms. An ideal continuous aspect-ratio scan reaches exactly the interior prime powers with $0<\log m<L$. For the derivative with respect to $r$, each jump acquires the factor $2L(1-r^2)/(1+r^2)^2$. When $L\leq\log2$ there is no interior prime-power jump. The resolution of a continuous scan and the noise of repeated measurements require separate observational specifications.
 
+`ARGUED` The available scan range at finite lap count can also be calibrated. Use $q_+$ and put $h=T/(2KN)>0$. The constraint is $\cos a\cos b=e^{-h}$ and the cumulative integral has magnitude $2Na\sin b$. As $a$ runs from zero to $\arccos(e^{-h})$, $b$ decreases to zero. The objective vanishes at both endpoints and has a unique interior maximum satisfying
+
+$$
+\tan^2 b=a\tan a,\qquad
+a=\sqrt h\,(1+O(h^2)),\quad
+b=\sqrt h\,(1-h/6+O(h^2)).
+$$
+
+Differentiating the constraint gives $\tan a\,da+\tan b\,db=0$. In the stationarity equation the left side $e^{2h}\cos^2 a-1$ strictly decreases and the right side $a\tan a$ strictly increases, giving a unique crossing. Also $\tan a>a$, so the maximizing shape has $a>b$. Expansion of the stationarity equation and $-\log(\cos a\cos b)=h$ at zero gives the displayed coefficients. For $q_-$ exchange the sides. The optimum aspect ratio at finite lap count tends to one as $h$ shrinks.
+
+The greatest positive lag is therefore $L_N=L[1-h/3+O(h^2)]$, strictly less than $L$. From the degenerate rectangle to the stationary point the continuous scan covers $(0,L_N]$. Every fixed prime power with $\log m<L$ eventually admits interior measurements with finitely many laps. A prime power exactly at the limiting boundary cannot be bracketed on both sides by interior samples to measure its slope jump.
+
 ### Which Hopf direction best separates the paths at instruction boundaries? {#ou-native-padding-hopf-ticks}
 
 `MODEL` Use the equal-leg input $q=e^{iu}e^{ju}$ and let $a=2u\in(0,\pi/2)$. After each instruction, read $h_m(p)=pm\bar p$ for one fixed unit imaginary quaternion $m$. Compare the two-axis word $W=(1,33,1,65)$ with the direct word $D=(1,14)$. Insert any inverse pair $(g,30030/g)$ before, between, or after the two addresses of $D$. Measure the largest Euclidean chord between simultaneous sphere readings, then minimize this value over the padding choices. The result is
