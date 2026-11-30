@@ -137,6 +137,18 @@ $$
 
 例如取 $r=10^{-4}$、$c=1/2$、$m=r/5$ 与 $\bar S=1$。直接积分原核并拟合首六点得到低、高尺度重权约为 $0.06248046159$ 和 $0.31245702252$。第七条读数的高减低除以 $cr^5$ 约为 $-1.71157421\times10^{-8}$。第七条的区分量可随分裂快速衰减。这里的唯一性属于精确读数模型，实际噪声下的恢复精度还需要单独估计。
 
+### 九重色和乐的固定丛计数 {#sec-ou-appa-ch09-nine-color-lifts}
+
+沿用第 9.4.3 节荷九提升，固定目标角色 $a=1$、闭连通自旋四流形 $M$、色丛 $E$、弱丛 $W$ 及弱酉联络，并固定行列式平凡化 $\det E\otimes\det W\simeq\mathbf 1$。色行列式的联络由此确定。以下手工推导按覆盖底空间恒等并保持行列式识别的酉规范同构计数。
+
+**射影提升。** 设 $x,y$ 是一个角色平面的基。由正文的九重判据及非退化的 Weyl 共轭配对，该平面恰是射影九元群的全部角色在 $M$ 上的拉回。射影和乐因而由满射 $(x,y)$ 与九元群的一个识别给定。两枚生成元的酉提升可调相至立方为一。它们的交换子为 $\omega^sI$，其中 $s=\pm1$。沿第二个生成元平移第一个生成元的一条特征线，就把两个提升化为 $D^s,S$。两个符号由中心交换子区分。乘法 $D^{sp}S^qD^{sp'}S^{q'}=\omega^{-sqp'}D^{s(p+p')}S^{q+q'}$ 给出三重交叠上的障碍类 $-s\,y\smile x=s\,x\smile y$。这是将《OMEGA 数学》§9.2 的边升举与三角余边界用于中心相位。改选边升举加入一个余边界，四重交叠的交错相消保证障碍闭合。 [《OMEGA 数学》§9.2](https://github.com/the-omega-institute/trureturing-books/blob/2f1a772433688e333de3b578a19e2254cb625f79/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#thm-ch09-chain-telescope-and-nilpotency)
+
+在好覆盖上给平坦射影过渡函数取常值 $SU(3)$ 升举，再乘给定行列式过渡函数的局部立方根。立方根的三重乘积由行列式过渡相角的整余边界模三给出。两项中心缺陷可用边上的三次单位根消去，当且仅当其类互逆。允许两种交换符号时，条件即为 $c_1(E)\bmod3\in\{x\smile y,-x\smile y\}$。在各局部标架中取行列式联络形式的三分之一乘单位矩阵，按这些过渡函数拼成色联络。它的曲率为标量。Chern–Weil 公式给出 $3c_2(E)=c_1(E)^2$，且顶次整上同调无挠。反过来，满足该等式时拼出的丛有指定的两个陈类。秩三复丛在四维上由这两个类决定，故可将构造搬到给定的 $E$ 上。秩三丛在四维上有一条平凡线，因为单位球纤维 $S^5$ 的低阶同伦群为零。必要时在这条线乘一个单位复值函数，使搬运同构保持指定的行列式识别。 [稳定秩复丛与陈类](https://arxiv.org/abs/math/0609282)
+
+**规范类。** 对每个允许的符号，两套具有同一行列式联络的升举相差一个平坦 $\mu_3$ 线。固定射影丛及其识别时，这些差由 $H^1(M;\mathbb F_3)$ 分类。忘掉射影识别后要除以射影平行自同构。其基点值是 $[D],[S]$ 的共同中心化子。一个共同中心化子提升到矩阵空间，必落在 $\operatorname{Ad}(D),\operatorname{Ad}(S)$ 的一条共同特征线上。九条 Weyl 线恰给出九个射影元素，其交换子角色拉回后恰为 $K$。因此每个符号的规范类数是 $|H^1(M;\mathbb F_3)/K|$。这一步沿用正文的 Haar 角色投影，以九个共轭作用的归一计数测度抽取矩阵特征线。
+
+**挠类算例。** 在 $S^1\times L(3,1)$ 上取自由圈和挠生成路的模三角色 $x,y$。整 Bockstein 满足 $\beta(x\smile y)=-X\smile\beta(y)\ne0$，其中 $X$ 是 $x$ 的整升举。两个符号都无法来自整行列式类。在另一个背景取 $S^1\times N$，其中 $N\to T^2$ 是欧拉数为三的圆丛。取底环面的角色 $x,y$。Gysin 序列使其杯积成为一个三挠整类的非零约化。将底圈的升举取作 $D,S$，令中心纤维 $t$ 的和乐为 $e^{2\pi i/9}I$，便满足群关系 $[u,v]=t^3$，且纤维的行列式和乐为 $\omega$。这个行列式只允许一个交换符号，$\dim H^1(M;\mathbb F_3)=4$，故给出九个规范类。连续背景的权重、费米零模饱和及其对 $c_6$ 的贡献仍取决于主配分函数。
+
 ### 电弱 Higgs 的带荷核与汤川味矩阵 {#sec-ou-appa-ch09-higgs-flavor-kernels}
 
 固定[第 9.4.3 节](ch09-proton-stability-and-baryon-triality.md#sec-ou-ch09-nonliftable-b3-and-character-fork)荷六提升中的紧连通 Kähler 曲面及相容的 Chern 联络。用全纯线丛 $J$ 扭转典范 $\mathrm{Spin}^c$ 结构，行列式线为 $\mathcal L=K_M^{-1}J^2$。取 $U=W\otimes\mathcal L^5$，$B=J\otimes E\otimes\mathcal L^{-4}$。电弱 Higgs 是 $U$ 的全纯截面 $H$。记 $\zeta=e^{2\pi i/9}$。以中心规范圆的 $\zeta^{-10}$ 补偿自旋圆的 $\zeta^3$，转动 $g$ 的权为 $3X-10(6Y)$ 模九。$Q$ 带权 $-1$，$d^c,u^c$ 带权 $+1$，轻子与凝聚场带权零。对 $g^m$ 按 $\zeta^{-jm}/9$ 加权求和便投影到权 $j$。在权 $k$ 上平移求和指标会使平均值乘 $\zeta^{k-j}$，故只留下 $k=j$ 的分量。这里以九阶群的归一计数测度代入《OMEGA 数学》的 Haar 平均，再以标量角色代替表示矩阵。 [《OMEGA 数学》§10.4.1](https://github.com/the-omega-institute/trureturing-books/blob/baaab74baa5714a53bbfff30ce1cac97bb2f88b3/books/omega-math/zh/ch10-peter-weyl-rational-spin-shells.md#sec-ch10-ternary-convolution)
