@@ -31,7 +31,19 @@ $$
 
 :::
 
-**Reference readings and two-time overlaps (manual derivation, ARGUED).** Under classical RH, the paired product for $\xi$ gives a zero-spectrum representation of $T_j$. At scale $A=1$, assign weight $\gamma^{-2}/\sum_{\gamma'>0}(\gamma')^{-2}$ to each positive zero ordinate, counted with multiplicity. The resulting readings satisfy $F(j)=T_j$. After applying the three-window filter or neutral-shell weights, compute the readings using the resulting measure. The same resolvent kernel also gives the average part of a two-time overlap discarded by projection. [Hadamard–Stieltjes representation and rigidity](#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening)
+**Reference readings, reciprocal settings, and two-time overlaps (manual derivation, ARGUED).** Under classical RH, the paired product for $\xi$ gives a zero-spectrum representation of $T_j$. At scale $A=1$, assign weight $\gamma^{-2}/\sum_{\gamma'>0}(\gamma')^{-2}$ to each positive zero ordinate, counted with multiplicity. The resulting readings satisfy $F(j)=T_j$. After applying the three-window filter or neutral-shell weights, compute the readings using the resulting measure. [Hadamard–Stieltjes representation and rigidity](#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening)
+
+The same kernel can test scale calibration. Take the synthetic spectrum $R=1/2,2,3,4,\ldots$ and set $r=RA_0/A$ at scale $A$, with reference scale $A_0$. Use one probability law $q$ for every setting, with reading $F_q(t)=\mathbb E_q[r^2/(r^2+t^2)]$. Put $D_\ell=F_q(t)+F_q(1/t)-1$, where $\ell=t^2+t^{-2}$. Require $|D_\ell|\le\varepsilon$ at $\ell=2,6,2/\sqrt{\varepsilon}+\sqrt{\varepsilon}/2$, together with $\mathbb E_q[\max(r,r^{-1})^2]\le5$ and $|\log(A/A_0)|\le\lambda\varepsilon$ for fixed $\lambda\ge0$.
+
+In this example, the worst absolute odd Mellin moment $S=\mathbb E_q(r-r^{-1})$ satisfies, as $\varepsilon\to0$,
+
+$$
+\sup |S|=\sqrt{\varepsilon}+\varepsilon\left[1+\frac{9}{40}\min\left(\lambda,\frac{1681}{144}\right)\right]+o(\varepsilon).
+$$
+
+A probability mass of about $\varepsilon$ at radii near $\varepsilon^{-1/2}$ produces the leading term. Along the branch that maximizes the correction, set $u=\log(A/A_0)/\varepsilon$. Then $D_6/\varepsilon=1-288u/1681+o(1)$. At $u=1681/144$, $D_6$ reaches its lower bound $-\varepsilon$ to first order and the correction coefficient levels off at $2321/640$. With only $D_6\le\varepsilon$, the coefficient at $\lambda=20$ would rise to $11/2$. [Derivation and exact rational witnesses](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264544708)
+
+The same resolvent kernel also gives the average part of a two-time overlap discarded by projection.
 
 Take synthetic heights $1,2,3$ at scale $A=1$, with $H=\operatorname{diag}(1,2,3)$ and $U(t)=e^{itH}$. Compare the unit sources $u=e_2$ and $u=(e_1+\sqrt{3}\,e_3)/2$. Project both evolved states onto the source line. The difference between the full and projected overlaps is
 

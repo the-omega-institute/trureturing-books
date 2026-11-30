@@ -53,6 +53,156 @@ where the integer column vectors $d_i$ and nonnegative rational coefficients $a_
 
 This identity retains the original error set without taking another coordinate box. The three axial coefficients are strictly positive, so $\mathcal Z$ is always a three-dimensional polytope; the other coefficients may vanish.
 
+**Subtracting the periodic mean leaves a second-order tail width.** The coordinate box above allows every omitted cell to attain each largest residue independently; the actual residues return to their starting values every $12$ steps. Put
+
+$$
+\begin{aligned}
+\mu&=\frac1{12}\sum_{r=0}^{11}v_r=\frac\beta2=\frac{d_{11}}{24},&
+w_j&=\int_0^1\frac{t}{(j+t)^2}\,dt
+       =\log\frac{j+1}{j}-\frac1{j+1},\\
+s_J&=\sum_{j\ge J}w_j,&
+Q_J&=\sum_{j\ge J}v_jw_j.
+\end{aligned}
+$$
+
+Rational bounds for the common scalar $s_J$ require no evaluation of Euler's constant:
+
+$$
+\begin{aligned}
+\frac1{2(j+1)(j+2)}&\le w_j\le\frac1{2j(j+1)},\\
+\frac1{2(J+1)}&\le s_J\le\frac1{2J},&
+\overline s_J&=\frac{2J+1}{4J(J+1)},&
+\delta_J&=\frac1{4J(J+1)}.
+\end{aligned}
+$$
+
+The lower bound uses $(j+t)^2\le(j+1)(j+2)$ and $\int_0^1t\,dt=1/2$. For the upper bound, pair $t$ with $1-t$: since $g(t)=(j+t)^{-2}$ decreases, $\int_0^1(t-1/2)g(t)\,dt\le0$, while $\int_0^1g(t)\,dt=1/[j(j+1)]$. Both bounds telescope, giving the scalar interval's midpoint and half-width.
+
+For coordinates $k=2,3,4$, write
+
+$$
+S_{J,k}(m)=\sum_{i=0}^{m-1}(v_{J+i,k}-\mu_k),\qquad
+C_{J,k}=\max_{0\le m\le12}|S_{J,k}(m)|.
+$$
+
+The zero mean makes $S_{J,k}$ periodic with period $12$. Adding the residues gives the following table, including cutoffs $J$ inside a period.
+
+| $J$ | $C_{J,2}$ | $C_{J,3}$ | $C_{J,4}$ |
+| --- | --- | --- | --- |
+| Even | $1/4$ | $1/3$ | $1/2$ |
+| Odd | $1/4$ | $1/3$ | $3/8$ |
+
+The weights $w_j$ are nonnegative and decrease to zero. One summation by parts gives
+
+$$
+\begin{aligned}
+Q_{J,k}-\mu_ks_J
+ &=\sum_{i\ge0}S_{J,k}(i+1)(w_{J+i}-w_{J+i+1}),\\
+|Q_{J,k}-\mu_ks_J|
+ &\le C_{J,k}w_J\le r_{J,k}:=\frac{C_{J,k}}{2J(J+1)}.
+\end{aligned}
+$$
+
+The boundary term is a bounded prefix sum times a weight $w_j$ tending to zero; the nonnegative weight differences sum to $w_J$. This is the first centering underlying the preceding [anchor phase estimate](appendix-m-nyman-gram-certificates.md). Here we retain the common mean direction without using that section's higher-order coordinate estimate from a second centering.
+
+Recenter the anchor and retain the common scalar uncertainty:
+
+$$
+\begin{aligned}
+\widehat q^{\mathrm{per}}
+ &=\sum_{1\le j<J}v_j\left(m_j-\frac1{j+1}\right)
+      +\mu\overline s_J,\\
+\mathcal Z^{\mathrm{per}}
+ &=\sum_{1\le j<J}[-h_jv_j,h_jv_j]
+      +[-\delta_J\mu,\delta_J\mu]
+      +\prod_{k=2}^4[-r_{J,k},r_{J,k}],\\
+q-\widehat q^{\mathrm{per}}&\in\mathcal Z^{\mathrm{per}}.
+\end{aligned}
+$$
+
+This remains an enclosure: the common scalar, phase remainder, and retained logarithm errors need not vary independently in the actual data. Since $\mu=d_{11}/24$, no direction is added to the table. Replace the three old tail coefficients in $a_1,a_2,a_3$ by $r_{J,2},r_{J,3},r_{J,4}$, respectively, and add $\delta_J/24$ to $a_{11}$; all other logarithm coefficients retain their values. The $76$ chambers and at most $38$ energy comparisons below therefore still apply.
+
+The tail alone now has coordinate half-widths $\mu_k\delta_J+r_{J,k}=O(J^{-2})$. If the retained logarithm intervals also satisfy $h_j\le J^{-3}$, the full new enclosure obeys
+
+$$
+\begin{aligned}
+|e|&\le\frac1{J^2}\left(\frac{11}{16},\frac{11}{12},
+                                    \frac{35}{32}\right)^{\top}
+       \quad(e\in\mathcal Z^{\mathrm{per}}),\\
+\max_{e\in\mathcal Z^{\mathrm{per}}}e^{\top}\mathsf J_Me
+ &\le\frac{23125\,u_M}{9216J^4}\qquad(M\ge4).
+\end{aligned}
+$$
+
+The first line adds retained errors of at most $(J-1)J^{-3}\beta$ to the four tail segments; the second uses $\mathsf J_M\preceq u_MI$ and the sum of the three rational squares. The positive logarithm series still generates the required intervals in finitely many steps. This gives a fourth-order cutoff budget for anchor energy, without constructing or adding hypotheses on an original trial sequence attaining the sharp constant.
+
+**A second centering makes the tail width cubic.** To reduce the anchor energy further, retain the second centering in the [anchor phase estimate](appendix-m-nyman-gram-certificates.md). For $k=2,3,4$, use $S_{J,k}$ above and put
+
+$$
+\begin{aligned}
+D_{J,k}&=\frac1k\sum_{m=1}^k S_{J,k}(m),&
+T_{J,k}(m)&=\sum_{r=1}^m(S_{J,k}(r)-D_{J,k}),\\
+E_{J,k}&=\max_{0\le m\le k}|T_{J,k}(m)|.
+\end{aligned}
+$$
+
+Both centered prefix sums have period $k$ and return to zero at the end of a period. Adding their entries gives the following rational data; the second column is $J\bmod k$.
+
+| $k$ | residue | $D_{J,k}$ | $E_{J,k}$ |
+| --- | --- | --- | --- |
+| $2$ | $0$ | $-1/8$ | $1/8$ |
+| $2$ | $1$ | $1/8$ | $1/8$ |
+| $3$ | $0$ | $-2/9$ | $2/9$ |
+| $3$ | $1$ | $1/9$ | $1/9$ |
+| $3$ | $2$ | $1/9$ | $2/9$ |
+| $4$ | $0$ | $-5/16$ | $5/16$ |
+| $4$ | $1$ | $1/16$ | $1/4$ |
+| $4$ | $2$ | $3/16$ | $1/4$ |
+| $4$ | $3$ | $1/16$ | $5/16$ |
+
+The preceding [Lean anchor tail bound](lean:D5/S3/Observer/Hilbert/NymanAnchorTailPhase.actual_anchor_tail_bound) gives $|Q_{J,k}-\mu_ks_J-D_{J,k}w_J|\le E_{J,k}(w_J-w_{J+1})$. The rational enclosure and geometric conclusions that follow remain manual derivations. Put
+
+$$
+\begin{aligned}
+c_J&=\frac1{2J}-\frac1{12J^2},&
+b_J&=\frac1{2J^2}-\frac2{3J^3},\\
+\delta_J^{(2)}&=\frac1{120J^4},&
+r_{J,k}^{(2)}&=\frac{E_{J,k}}{J^3}+\frac{3|D_{J,k}|}{4J^4}.
+\end{aligned}
+$$
+
+The preceding digamma remainder bound gives $|s_J-c_J|\le\delta_J^{(2)}$. Truncating $(1+t/J)^{-2}$ after its linear term and integrating gives $|w_J-b_J|\le3/(4J^4)$. Differentiating the kernel $t/(J+t)^2$ in $J$ and integrating gives $0\le w_J-w_{J+1}\le\int_0^1 2t/J^3\,dt=J^{-3}$. Consequently,
+
+$$
+\begin{aligned}
+D_J&=(D_{J,2},D_{J,3},D_{J,4})^{\top},\\
+\widehat q^{(2)}
+ &=\sum_{1\le j<J}v_j\left(m_j-\frac1{j+1}\right)
+                  +\mu c_J+D_Jb_J,\\
+\mathcal Z^{(2)}
+ &=\sum_{1\le j<J}[-h_jv_j,h_jv_j]
+   +[-\delta_J^{(2)}\mu,\delta_J^{(2)}\mu]
+   +\prod_{k=2}^4[-r_{J,k}^{(2)},r_{J,k}^{(2)}],\\
+q-\widehat q^{(2)}&\in\mathcal Z^{(2)}.
+\end{aligned}
+$$
+
+The correction vector $D_Jb_J$ changes only the midpoint, adding no generator direction. The common scalar error still follows $\mu=d_{11}/24$: replace the three axial tail coefficients by $r_{J,k}^{(2)}$ and add $\delta_J^{(2)}/24$ to $a_{11}$. The direction table and the bound of $38$ energy comparisons below therefore still apply.
+
+If the retained logarithm half-widths satisfy $h_j\le J^{-4}$, the whole enclosure has an explicit sixth-order anchor-energy budget:
+
+$$
+\begin{aligned}
+|e|&\le\frac1{J^3}\left(\frac{173}{240},\frac{127}{120},
+                                  \frac{13}{10}\right)^{\top}
+                     \quad(e\in\mathcal Z^{(2)}),\\
+\max_{e\in\mathcal Z^{(2)}}e^{\top}\mathsf J_Me
+ &\le\frac{191789\,u_M}{57600J^6}\qquad(M\ge4).
+\end{aligned}
+$$
+
+The retained error is at most $\beta/J^3$; the table bounds both $|D_{J,k}|$ and $E_{J,k}$ by $(1/8,2/9,5/16)$. Using $J^{-4}\le J^{-3}$ and adding the coordinate contributions gives the first line. The second uses $\mathsf J_M\preceq u_MI$ and the sum of the three rational squares. The positive logarithm series still reaches the required half-widths in finitely many steps. This budget neither evaluates the actual logarithm error nor constructs an original trial sequence attaining the sharp constant.
+
 ## M.6.2 Enumerating every vertex through normal planes
 
 View the polytope using a normal vector $n$ paired with its error vectors. If $d_i^{\top}n\ne0$ for every $i$, its unique support point is
@@ -195,7 +345,23 @@ $$
 
 Whenever $\eta^2>\mathcal E_\infty^{\mathrm{sp}}$, such a finite $M_0$ exists. It is the computable certificate that stops; the actual error need not decrease at each step. Changing the anchor or its error set requires recomputing the certificate.
 
-::: {.example #ex-appm-nyman-spatial-four-generators title="An actual Gram comparison with four segments (Manual derivation)"}
+The periodic-mean enclosure uses the same proof: keep $J,m_j,h_j,\widehat q^{\mathrm{per}},\mathcal Z^{\mathrm{per}}$ fixed, generate $z_\sigma$ with its new coefficients, and recompute $\mathcal F_M$. This gives $\mathcal E_M^{\mathrm{per}}$ and $\mathcal S_M^{\mathrm{per}}$ with the same monotonicity and stopping bound under a strict margin. In particular, if $h_j\le J^{-3}$ and
+
+$$
+J^4>\frac{23125\,u_4}{9216\eta^2},
+$$
+
+then $M_0=4$ already has a positive anchor margin, and the finite Gram-cutoff budget above ensures stopping. The anchor has changed, so the old $\mathcal F_M$ cannot be reused.
+
+The twice-centered enclosure works in the same way: fix $\widehat q^{(2)},\mathcal Z^{(2)}$, define $\mathcal E_M^{(2)},\mathcal S_M^{(2)}$ from its coefficients, and recompute $\mathcal F_M$. If $h_j\le J^{-4}$ and
+
+$$
+J^6>\frac{191789\,u_4}{57600\eta^2},
+$$
+
+then $M_0=4$ has a strictly positive margin, so the monotonicity and finite-stopping budget above apply. Changing the anchor precision requires restarting this argument with the new fixed data.
+
+::: {.example #ex-appm-nyman-spatial-four-generators title="Tail enclosures for the same Gram matrix (Manual derivation)"}
 Take $J=2$, $m_1=49/72$, and $h_1=1/72$. The positive logarithm series gives $2/3\le\log2\le25/36$, validating these parameters. Only the three tail coordinate segments and one logarithm segment are nonzero, giving exactly $14$ geometric vertices, or $7$ antipodal pairs. The actual matrix and maximum are
 
 $$
@@ -218,6 +384,43 @@ z_*&=\left(\frac{19}{144},\frac{37}{216},
 $$
 
 Their difference is $2887/23328$. This compares two certified sets using the same anchor midpoint; it does not determine the actual logarithm error. The general table remains correct, but deduplication leaves only $7$ energy values to compare here.
+
+With the same $J=2,m_1,h_1$, the periodic-mean construction instead uses the tail midpoint $\mu\overline s_2=5\mu/24$. It has five nonzero generating segments, $22$ vertices, and $11$ antipodal pairs. Exact arithmetic gives
+
+$$
+\begin{aligned}
+\widehat q^{\mathrm{per}}
+ &=\left(\frac{41}{288},\frac7{54},\frac{71}{576}\right)^{\top},&
+\varepsilon^{\mathrm{per}}
+ &=\left(\frac{11}{288},\frac5{108},\frac{35}{576}\right)^{\top},\\
+ z_*^{\mathrm{per}}
+ &=\left(\frac5{288},\frac1{54},-\frac{31}{576}\right)^{\top},&
+\mathcal E_4^{\mathrm{per}}
+ &=\frac{157}{1152}<\frac{13241}{46656}
+   =\max_{|e|\le\varepsilon^{\mathrm{per}}}e^{\top}\mathsf J_4e.
+\end{aligned}
+$$
+
+The same data in the twice-centered formula give
+
+$$
+\begin{aligned}
+\widehat q^{(2)}
+ &=\left(\frac{41}{288},\frac{61}{432},\frac5{36}\right)^{\top},&
+\varepsilon^{(2)}
+ &=\left(\frac{329}{11520},\frac{653}{17280},
+                          \frac{1007}{23040}\right)^{\top},\\
+\mathcal E_4^{(2)}
+ &=\frac{8761987}{66355200}
+   <\frac{23895217}{149299200}
+    =\max_{|e|\le\varepsilon^{(2)}}e^{\top}\mathsf J_4e.
+\end{aligned}
+$$
+
+One maximizing point is $z=(-163/5760,-647/17280,847/23040)^{\top}$. The coordinate box on the right uses the same midpoint as $\mathcal Z^{(2)}$; their difference is $3344597/119439360$. This example substitutes the actual half-width directly.
+
+Each correlated-enclosure versus box comparison uses the same midpoint. Comparing different tail schemes changes both the tail midpoint and the error set, so it does not describe an improvement for the old candidate vector at an unchanged midpoint. Every number remains a worst-case enclosure energy, not the actual anchor error.
+
 :::
 
 The three-dimensional geometry removes exponential enumeration of individual logarithm signs from the finite anchor calculation while retaining directions and stopping budgets. In the [rational balancing construction](appendix-m-nyman-gram-certificates.md), it replaces only the anchor term of a finite direction certificate. An original trial sequence attaining the sharp constant, an independent RH proof, and simplicity of zeros each still require their own additional arguments.

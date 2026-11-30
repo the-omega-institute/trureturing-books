@@ -53,6 +53,156 @@ $$
 
 这个等式保留原误差集合，没有再次取坐标盒。三个轴向系数严格为正，所以 $\mathcal Z$ 始终是三维多面体；其他系数可以为零。
 
+**先减去周期均值，尾部就只需二阶宽度。** 上面的坐标盒把每个遗漏胞元都当作可以独立取到最大余数；真实的余数却每 $12$ 步回到原位。令
+
+$$
+\begin{aligned}
+\mu&=\frac1{12}\sum_{r=0}^{11}v_r=\frac\beta2=\frac{d_{11}}{24},&
+w_j&=\int_0^1\frac{t}{(j+t)^2}\,dt
+       =\log\frac{j+1}{j}-\frac1{j+1},\\
+s_J&=\sum_{j\ge J}w_j,&
+Q_J&=\sum_{j\ge J}v_jw_j.
+\end{aligned}
+$$
+
+不需要计算 Euler 常数，就能用有理数包住公共标量 $s_J$：
+
+$$
+\begin{aligned}
+\frac1{2(j+1)(j+2)}&\le w_j\le\frac1{2j(j+1)},\\
+\frac1{2(J+1)}&\le s_J\le\frac1{2J},&
+\overline s_J&=\frac{2J+1}{4J(J+1)},&
+\delta_J&=\frac1{4J(J+1)}.
+\end{aligned}
+$$
+
+下界来自 $(j+t)^2\le(j+1)(j+2)$ 和 $\int_0^1t\,dt=1/2$。上界将 $t$ 与 $1-t$ 配对：$g(t)=(j+t)^{-2}$ 递减，故 $\int_0^1(t-1/2)g(t)\,dt\le0$，而 $\int_0^1g(t)\,dt=1/[j(j+1)]$。两端分别望远镜求和，得到标量区间的中点和半宽。
+
+对坐标 $k=2,3,4$，记
+
+$$
+S_{J,k}(m)=\sum_{i=0}^{m-1}(v_{J+i,k}-\mu_k),\qquad
+C_{J,k}=\max_{0\le m\le12}|S_{J,k}(m)|.
+$$
+
+零均值使 $S_{J,k}$ 以 $12$ 为周期，逐个余数相加给出下表；不要求 $J$ 是整周期端点。
+
+| $J$ | $C_{J,2}$ | $C_{J,3}$ | $C_{J,4}$ |
+| --- | --- | --- | --- |
+| 偶数 | $1/4$ | $1/3$ | $1/2$ |
+| 奇数 | $1/4$ | $1/3$ | $3/8$ |
+
+权重 $w_j$ 非负、递减且趋于零。一次分部求和给出
+
+$$
+\begin{aligned}
+Q_{J,k}-\mu_ks_J
+ &=\sum_{i\ge0}S_{J,k}(i+1)(w_{J+i}-w_{J+i+1}),\\
+|Q_{J,k}-\mu_ks_J|
+ &\le C_{J,k}w_J\le r_{J,k}:=\frac{C_{J,k}}{2J(J+1)}.
+\end{aligned}
+$$
+
+有限和中的端项是有界前缀和乘以趋零的 $w_j$，因而消失；非负权重差之和恰为 $w_J$。这正是前节[锚点相位估计](appendix-m-nyman-gram-certificates.md)的第一次中心化；此处保留共同均值方向，不使用该节第二次中心化所得的更高阶坐标估计。
+
+现在重新选取锚点，保留共同标量的不确定性：
+
+$$
+\begin{aligned}
+\widehat q^{\mathrm{per}}
+ &=\sum_{1\le j<J}v_j\left(m_j-\frac1{j+1}\right)
+      +\mu\overline s_J,\\
+\mathcal Z^{\mathrm{per}}
+ &=\sum_{1\le j<J}[-h_jv_j,h_jv_j]
+      +[-\delta_J\mu,\delta_J\mu]
+      +\prod_{k=2}^4[-r_{J,k},r_{J,k}],\\
+q-\widehat q^{\mathrm{per}}&\in\mathcal Z^{\mathrm{per}}.
+\end{aligned}
+$$
+
+这仍是外包络，不假定公共标量、相位余项和保留的对数误差可以在真实数据中独立变化。因为 $\mu=d_{11}/24$，方向表无须增加一列：只将 $a_1,a_2,a_3$ 中的三个旧尾部系数依次换成 $r_{J,2},r_{J,3},r_{J,4}$，并将 $a_{11}$ 增加 $\delta_J/24$；其他对数系数保持原值。以下的 $76$ 区域、至多 $38$ 次能量比较均适用。
+
+尾部自身的坐标半宽现在是 $\mu_k\delta_J+r_{J,k}=O(J^{-2})$。若保留的对数区间也取 $h_j\le J^{-3}$，则整个新包络满足
+
+$$
+\begin{aligned}
+|e|&\le\frac1{J^2}\left(\frac{11}{16},\frac{11}{12},
+                                    \frac{35}{32}\right)^{\top}
+       \quad(e\in\mathcal Z^{\mathrm{per}}),\\
+\max_{e\in\mathcal Z^{\mathrm{per}}}e^{\top}\mathsf J_Me
+ &\le\frac{23125\,u_M}{9216J^4}\qquad(M\ge4).
+\end{aligned}
+$$
+
+第一行把至多 $(J-1)J^{-3}\beta$ 的保留误差与四条尾部线段相加；第二行用 $\mathsf J_M\preceq u_MI$ 和三个有理数的平方和。所需对数区间仍由正项级数有限生成。这给出锚点能量的四阶截断预算，不对原始锐常数试探序列给出新假设或构造。
+
+**第二次中心化把尾部宽度降至三阶。** 要进一步压低锚点能量，可保留[锚点相位估计](appendix-m-nyman-gram-certificates.md)的第二次中心化。对 $k=2,3,4$，沿用上面的 $S_{J,k}$，令
+
+$$
+\begin{aligned}
+D_{J,k}&=\frac1k\sum_{m=1}^k S_{J,k}(m),&
+T_{J,k}(m)&=\sum_{r=1}^m(S_{J,k}(r)-D_{J,k}),\\
+E_{J,k}&=\max_{0\le m\le k}|T_{J,k}(m)|.
+\end{aligned}
+$$
+
+两次中心化的前缀和都以 $k$ 为周期并在周期末归零。逐项相加给出以下有理数据；第二列为 $J\bmod k$。
+
+| $k$ | 余数 | $D_{J,k}$ | $E_{J,k}$ |
+| --- | --- | --- | --- |
+| $2$ | $0$ | $-1/8$ | $1/8$ |
+| $2$ | $1$ | $1/8$ | $1/8$ |
+| $3$ | $0$ | $-2/9$ | $2/9$ |
+| $3$ | $1$ | $1/9$ | $1/9$ |
+| $3$ | $2$ | $1/9$ | $2/9$ |
+| $4$ | $0$ | $-5/16$ | $5/16$ |
+| $4$ | $1$ | $1/16$ | $1/4$ |
+| $4$ | $2$ | $3/16$ | $1/4$ |
+| $4$ | $3$ | $1/16$ | $5/16$ |
+
+前节引用的 [Lean 锚点尾界](lean:D5/S3/Observer/Hilbert/NymanAnchorTailPhase.actual_anchor_tail_bound)给出 $|Q_{J,k}-\mu_ks_J-D_{J,k}w_J|\le E_{J,k}(w_J-w_{J+1})$。余下的有理包络和几何结论仍是手工推导。令
+
+$$
+\begin{aligned}
+c_J&=\frac1{2J}-\frac1{12J^2},&
+b_J&=\frac1{2J^2}-\frac2{3J^3},\\
+\delta_J^{(2)}&=\frac1{120J^4},&
+r_{J,k}^{(2)}&=\frac{E_{J,k}}{J^3}+\frac{3|D_{J,k}|}{4J^4}.
+\end{aligned}
+$$
+
+前节的 digamma 余项界给出 $|s_J-c_J|\le\delta_J^{(2)}$；将 $(1+t/J)^{-2}$ 截至一次项并积分给出 $|w_J-b_J|\le3/(4J^4)$。对核 $t/(J+t)^2$ 沿 $J$ 求导并积分，得到 $0\le w_J-w_{J+1}\le\int_0^1 2t/J^3\,dt=J^{-3}$。因此可取
+
+$$
+\begin{aligned}
+D_J&=(D_{J,2},D_{J,3},D_{J,4})^{\top},\\
+\widehat q^{(2)}
+ &=\sum_{1\le j<J}v_j\left(m_j-\frac1{j+1}\right)
+                  +\mu c_J+D_Jb_J,\\
+\mathcal Z^{(2)}
+ &=\sum_{1\le j<J}[-h_jv_j,h_jv_j]
+   +[-\delta_J^{(2)}\mu,\delta_J^{(2)}\mu]
+   +\prod_{k=2}^4[-r_{J,k}^{(2)},r_{J,k}^{(2)}],\\
+q-\widehat q^{(2)}&\in\mathcal Z^{(2)}.
+\end{aligned}
+$$
+
+修正向量 $D_Jb_J$ 只改变中点，不是新生成方向。公共标量误差仍沿 $\mu=d_{11}/24$：将三个轴向尾系数换成 $r_{J,k}^{(2)}$，并给 $a_{11}$ 增加 $\delta_J^{(2)}/24$ 即可。方向表和以下至多 $38$ 次能量比较因而继续适用。
+
+若保留的对数半宽满足 $h_j\le J^{-4}$，整个包络具有显式六阶锚点能量预算：
+
+$$
+\begin{aligned}
+|e|&\le\frac1{J^3}\left(\frac{173}{240},\frac{127}{120},
+                                  \frac{13}{10}\right)^{\top}
+                     \quad(e\in\mathcal Z^{(2)}),\\
+\max_{e\in\mathcal Z^{(2)}}e^{\top}\mathsf J_Me
+ &\le\frac{191789\,u_M}{57600J^6}\qquad(M\ge4).
+\end{aligned}
+$$
+
+这里保留误差至多为 $\beta/J^3$，表中 $|D_{J,k}|$ 与 $E_{J,k}$ 的上界都是 $(1/8,2/9,5/16)$；再用 $J^{-4}\le J^{-3}$，逐坐标相加便得到第一行。第二行用 $\mathsf J_M\preceq u_MI$ 和三个常数的平方和。正项对数级数仍能在有限步内达到所需半宽。这个预算没有计算实际对数误差，也没有提供原始锐常数试探序列。
+
 ## M.6.2 用法平面枚举全部顶点
 
 用与误差向量配对的法向量 $n$ 看这个多面体。若 $d_i^{\top}n\ne0$ 对所有 $i$ 成立，其唯一支撑点为
@@ -195,7 +345,23 @@ $$
 
 只要 $\eta^2>\mathcal E_\infty^{\mathrm{sp}}$，这样的有限 $M_0$ 就存在。这里停止的是可计算证书；实际误差不必逐步递减。若更换锚点或其误差集合，须重新计算证书。
 
-::: {.example #ex-appm-nyman-spatial-four-generators title="四条线段的实际 Gram 比较（手工推导）"}
+周期均值包络也适用同一证明：固定 $J,m_j,h_j,\widehat q^{\mathrm{per}},\mathcal Z^{\mathrm{per}}$，用其新系数生成 $z_\sigma$，并重新计算 $\mathcal F_M$。得到 $\mathcal E_M^{\mathrm{per}}$、$\mathcal S_M^{\mathrm{per}}$ 及相同的单调性和严格余量停止界。特别地，若 $h_j\le J^{-3}$ 且
+
+$$
+J^4>\frac{23125\,u_4}{9216\eta^2},
+$$
+
+则 $M_0=4$ 已有正的锚点余量，随后上述有限 Gram 截断预算保证停止。这里更换了锚点，所以不能沿用旧的 $\mathcal F_M$。
+
+二次中心化的包络同样适用：固定 $\widehat q^{(2)},\mathcal Z^{(2)}$，用其系数定义 $\mathcal E_M^{(2)},\mathcal S_M^{(2)}$，并重新计算 $\mathcal F_M$。若 $h_j\le J^{-4}$ 且
+
+$$
+J^6>\frac{191789\,u_4}{57600\eta^2},
+$$
+
+则 $M_0=4$ 已有严格正余量，以上单调性和有限停止预算随即成立。更换锚点精度时须重新开始这项固定数据的论证。
+
+::: {.example #ex-appm-nyman-spatial-four-generators title="同一 Gram 矩阵下的尾部包络（手工推导）"}
 取 $J=2$、$m_1=49/72$、$h_1=1/72$。正项对数级数给出 $2/3\le\log2\le25/36$，所以这些参数合法。此时只有三个尾部坐标线段和一条对数线段非零，恰有 $14$ 个几何顶点、$7$ 对相反顶点。实际矩阵及最大值为
 
 $$
@@ -218,6 +384,43 @@ z_*&=\left(\frac{19}{144},\frac{37}{216},
 $$
 
 两者之差为 $2887/23328$。这比较的是同一锚点中点所配的两个认证集合；不测定实际对数误差。通用表仍正确，但去重后这里只需比较 $7$ 个能量值。
+
+在同样的 $J=2,m_1,h_1$ 下，周期均值方案改用尾部中点 $\mu\overline s_2=5\mu/24$。它有五条非零生成线段、$22$ 个顶点和 $11$ 对相反顶点；精确计算为
+
+$$
+\begin{aligned}
+\widehat q^{\mathrm{per}}
+ &=\left(\frac{41}{288},\frac7{54},\frac{71}{576}\right)^{\top},&
+\varepsilon^{\mathrm{per}}
+ &=\left(\frac{11}{288},\frac5{108},\frac{35}{576}\right)^{\top},\\
+ z_*^{\mathrm{per}}
+ &=\left(\frac5{288},\frac1{54},-\frac{31}{576}\right)^{\top},&
+\mathcal E_4^{\mathrm{per}}
+ &=\frac{157}{1152}<\frac{13241}{46656}
+   =\max_{|e|\le\varepsilon^{\mathrm{per}}}e^{\top}\mathsf J_4e.
+\end{aligned}
+$$
+
+同样的数据代入二次中心化公式则给出
+
+$$
+\begin{aligned}
+\widehat q^{(2)}
+ &=\left(\frac{41}{288},\frac{61}{432},\frac5{36}\right)^{\top},&
+\varepsilon^{(2)}
+ &=\left(\frac{329}{11520},\frac{653}{17280},
+                          \frac{1007}{23040}\right)^{\top},\\
+\mathcal E_4^{(2)}
+ &=\frac{8761987}{66355200}
+   <\frac{23895217}{149299200}
+    =\max_{|e|\le\varepsilon^{(2)}}e^{\top}\mathsf J_4e.
+\end{aligned}
+$$
+
+例如最大值在 $z=(-163/5760,-647/17280,847/23040)^{\top}$ 取到。右侧坐标盒与 $\mathcal Z^{(2)}$ 使用同一中点，两者之差为 $3344597/119439360$。这个算例直接代入实际半宽。
+
+每一次相关包络与坐标盒的比较都使用同一中点；不同尾部方案之间的比较则同时改变了尾部中点和误差集合，不能解释为旧候选向量在相同中点下的误差改善。所有数字仍是包络最坏能量，不是实际锚点误差。
+
 :::
 
 三维几何把有限锚点计算从逐对数符号的指数枚举中解脱出来，同时保留方向与停止预算。回到[有理平衡构造](appendix-m-nyman-gram-certificates.md)，它只替换有限方向证书的锚点项；构造达到锐常数的原始试探序列、独立 RH 证明及零点单重性仍须各自的额外论证。

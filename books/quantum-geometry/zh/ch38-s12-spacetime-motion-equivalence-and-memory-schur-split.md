@@ -25,6 +25,22 @@ $$
 \underbrace{\kappa_{\mathrm{mem}} := \lVert P_{\mathcal{W}_M}\psi\rVert^2}_{\substack{\text{投影入记忆窗 }\mathcal{W}_M\text{ 内}\\\textbf{被分类为「时间运动」}}} \;+\; \underbrace{\bigl(1 - \kappa_{\mathrm{mem}}\bigr) = \lVert P_{\mathcal{W}_M^\perp}\psi\rVert^2}_{\substack{\text{正交溢出记忆窗 }\mathcal{W}_M\text{ 外}\\\textbf{被分类为「空间运动」}}} \;\equiv\; \mathbf{1}.
 $$
 
+::: {.example #ex-ch38-positive-spectrum-four-reads title="四次读数分辨两扇记忆窗"}
+在复二维空间中，一扇秩一窗由单位布洛赫向量 $x$ 表示。交换两盏灯的标签会把 $x$ 换成 $-x$。在对数时间 $0,h,2h,3h$ 各制备一次探针，记录较暗灯的份额 $m_x(t)=(1-|a(t)\cdot x|)/2$。固定轴向分量 $3/5$，让黎曼零点的正纵坐标 $\gamma$ 驱动横向相位。假设经典黎曼猜想，将零点按重数计入。给定非负归一化权 $w_\gamma$，制备的布洛赫向量为
+$$
+F(t)=\sum_{\gamma>0}w_\gamma e^{i\gamma t},\qquad
+a(t)=\bigl(\tfrac45\operatorname{Re}F(t),\tfrac45\operatorname{Im}F(t),\tfrac35\bigr).
+$$
+对两扇窗，取四个读数差的绝对值中的最大值，除以允许交换两灯后窗的距离 $\tfrac12\min(\lVert x-y\rVert,\lVert x+y\rVert)$。让 $y\ne\pm x$ 遍历所有不同的窗对，这个比值的下确界 $K(h)$ 衡量最难分辨的一对。
+
+先让前两个正纵坐标 $\gamma_1,\gamma_2$ 各占一半权重。$h\downarrow0$ 时，$K(h)/h^2$ 趋于 $3(\gamma_1^2+\gamma_2^2)/50\approx38.50299632$。若改用全部正纵坐标，取 $w_\gamma=1/[W(\gamma^2+1/4)]$，其中 $W=1+\gamma_{\rm E}/2-\log(4\pi)/2$，$\gamma_{\rm E}$ 为欧拉常数，则同一组四次读数满足
+$$
+K(h)\sim\frac{3(3\log3-4\log2)}{100W}\,h
+       \approx 0.67966930\,h .
+$$
+两个零点的相位平均在原点光滑。完整正谱的高频尾部使 $1-\operatorname{Re}F(t)$ 的首项变为 $t\log(1/t)/(4W)$。四个采样位置共用的线性变化消去后，四点相对直线的偏离决定最难分辨的窗对。因此在短时间距下，把间隔减半，两零点实验的最小读数差相对于窗距约缩至四分之一，全正谱实验则约缩至一半。[两零点算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264136371) · [全正谱推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264561982)
+:::
+
 在 $\mathbf{Math}_\Omega$ 的有理射线载体 $\mathbb{Q}^d$ 上，若取 $\mathcal{W}_M$ 的一组两两正交有理基 $\{u_1, \dots, u_M\}$（$i \neq j \implies \langle u_i, u_j\rangle = 0$，$u_j \neq 0$），则窗内投影分量 $P_{\mathcal{W}_M}\psi = \sum_{j=1}^M \frac{\langle \psi, u_j\rangle}{\langle u_j, u_j\rangle} u_j$ 与归一化记忆份额
 
 $$

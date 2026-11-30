@@ -227,6 +227,10 @@ $$
 - **射影商载体 `CanonProjTernion`（$\mathbb{QP}^3 \cong \mathrm{SO}(3, \mathbb{Q})$）**：锁定首非零项为正，把 $+\mathbf{a}$ 与 $-\mathbf{a}$ 粘成同一射线，伴随旋转 $\operatorname{Ad}(\mathbf{p})$ 一一对应有理三维旋转群；其射线核 $\kappa_{\mathrm{proj}}(\mathbf{a}, \mathbf{b}) = \operatorname{Tr}\bigl(P(\mathbf{a})P(\mathbf{b})\bigr)$（其中 $P(\mathbf{a}) = \frac{\mathbf{a}\mathbf{a}^\top}{\lVert\mathbf{a}\rVert^2} \in \mathrm{Sym}_4(\mathbb{Q})$）的特征秩为 **$10$**。
 - **有号单位旋量（$S^3(\mathbb{Q}) \subset \mathrm{Sp}(1)$）**：保留 $+u$ 与 $-u$ 的区别，承载有号核 $\kappa_{S^3}(u,v)=(1+\langle u,v\rangle)/2$。伴随作用以 $\{\pm1\}$ 为核，二对一覆盖能提升为有理单位旋量的旋转子群。该子群是 $\mathrm{SO}(3,\mathbb{Q})$ 的真子群，见[第五章](ch05-rational-cayley-rotations.md)。第四章用整五元组计算有号核的特征秩 $5$。
 
+用两根相互垂直的指针可以看出这个真子群。绕 $\mathbf k$ 转 $90^\circ$ 时，第一根指针从 $\mathbf i$ 指向 $\mathbf j$。有理单位旋量 $(1+\mathbf k)(1-\mathbf i)/2$ 能使第一根指针到位。若还要求第二根从 $\mathbf j$ 指向 $-\mathbf i$，两根指针就唯一确定了旋转。所有实现它的四元数都是 $1+\mathbf k$ 的标量倍数，而它的平方范数为 $2$，有理标量无法把它化为单位。再转一个直角，射线 $(1+\mathbf k)^2=2\mathbf k$ 就有了有理单位代表 $\mathbf k$。
+
+两根指针还可以量出有限精度的代价。设有理单位旋量的最简坐标为 $(A,B,C,D)/H$，用旋转矩阵之差的算子范数衡量整个标架的误差。相对于上述直角转动，误差平方乘以 $H^2$ 等于 $2(A-D)^2+4B^2+4C^2$。分母上限从 $2$ 提到 $3$ 时，最小误差由 $\sqrt2$ 降到 $2/3$，达到它的旋量 $(2,1,0,2)/3$ 略微倾斜了转轴。上限提到 $5$ 时，绕原轴的旋量 $(4,0,0,3)/5$ 把误差降至 $\sqrt2/5$。若用经典 RH 下第一个正零点的相位为这次转动计时，$\gamma_1t=\pi/2$ 给出同一标架实验的时刻。[最优分母与整数枚举](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264210249)
+
 同一射线的两次出现可以独立选号。例如 $\mathbf{i}\overline{(-\mathbf{i})}\,1=1\bar{\mathbf{i}}(-\mathbf{i})=-1$。在这两个吸收律算例中，重复输入的两枚代表元分别取了异号，输出也随之翻号。射线等价允许负比例，因此两式在射影商中都给出单位射线。
 
 若要比较整组选号，可取由 $1+\mathbf{i}$ 和 $-1-\mathbf{i}-\mathbf{j}-\mathbf{k}$ 生成的立方体旋转群。它的 $24$ 条射线按平方范数的有理平方类 $1$ 与 $2$ 分成两个 $12$ 元陪集。每条射线选择一个有号提升，并允许在任一陪集内整体翻号。在偶、奇两陪集分别有 $m_0,m_1$ 处选号不同时，所需的最少逐点翻号数为 $\min(m_0,12-m_0)+\min(m_1,12-m_1)$。整体翻号把对应的不同数换成其补数。对两组选号同时作左右平移或取逆，会一起置换两组的射线和提升，因此保持这一距离。

@@ -25,6 +25,22 @@ $$
 \underbrace{\kappa_{\mathrm{mem}} := \lVert P_{\mathcal{W}_M}\psi\rVert^2}_{\substack{\text{Projected inside memory }\mathcal{W}_M\\\textbf{Classified as "Temporal Motion"}}} \;+\; \underbrace{\bigl(1 - \kappa_{\mathrm{mem}}\bigr) = \lVert P_{\mathcal{W}_M^\perp}\psi\rVert^2}_{\substack{\text{Orthogonal overflow in }\mathcal{W}_M^\perp\\\textbf{Classified as "Spatial Motion"}}} \;\equiv\; \mathbf{1}.
 $$
 
+::: {.example #ex-ch38-positive-spectrum-four-reads title="Resolving two memory windows with four readings"}
+In a complex two-mode space, a unit Bloch vector $x$ represents a rank-one window. Exchanging the lamp labels sends $x$ to $-x$. Prepare a probe at each of the log-times $0,h,2h,3h$ and record the dimmer lamp's share $m_x(t)=(1-|a(t)\cdot x|)/2$. Fix the axial component at $3/5$ and let the positive zeta-zero ordinates $\gamma$ drive the transverse phase. Assume the classical Riemann hypothesis and count zeros with multiplicity. Given nonnegative weights $w_\gamma$ summing to one, the prepared Bloch vector is
+$$
+F(t)=\sum_{\gamma>0}w_\gamma e^{i\gamma t},\qquad
+a(t)=\bigl(\tfrac45\operatorname{Re}F(t),\tfrac45\operatorname{Im}F(t),\tfrac35\bigr).
+$$
+For two windows take the largest absolute difference in their four readings and divide by their distance allowing a label swap, $\tfrac12\min(\lVert x-y\rVert,\lVert x+y\rVert)$. The infimum $K(h)$ of this ratio over all pairs $y\ne\pm x$ measures how well the closest-looking windows can be distinguished.
+
+Give the first two positive ordinates $\gamma_1,\gamma_2$ equal weight. As $h\downarrow0$, the ratio $K(h)/h^2$ tends to $3(\gamma_1^2+\gamma_2^2)/50\approx38.50299632$. Now use every positive ordinate, with $w_\gamma=1/[W(\gamma^2+1/4)]$, where $W=1+\gamma_{\rm E}/2-\log(4\pi)/2$ and $\gamma_{\rm E}$ is Euler's constant. For the same four sampling times,
+$$
+K(h)\sim\frac{3(3\log3-4\log2)}{100W}\,h
+       \approx 0.67966930\,h .
+$$
+The two-zero phase average is smooth at the origin. With the entire positive spectrum, the high-frequency tail gives $1-\operatorname{Re}F(t)$ a leading term $t\log(1/t)/(4W)$. Once the linear variation shared by the four samples is removed, their departure from an affine function determines the worst resolution. Thus halving a short sampling interval cuts the smallest reading difference relative to window distance to about one quarter of its value for two zeros, and to about one half for the full positive spectrum. [Two-zero calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264136371) · [Full positive-spectrum derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264561982)
+:::
+
 Over the rational carrier $\mathbb{Q}^d$ of $\mathbf{Math}_\Omega$, choosing any pairwise-orthogonal nonzero rational basis $\{u_1, \dots, u_M\}$ of $\mathcal{W}_M$ ($i \neq j \implies \langle u_i, u_j\rangle = 0$) yields $P_{\mathcal{W}_M}\psi = \sum_{j=1}^M \frac{\langle \psi, u_j\rangle}{\langle u_j, u_j\rangle} u_j$ and the exact rational memory share
 
 $$

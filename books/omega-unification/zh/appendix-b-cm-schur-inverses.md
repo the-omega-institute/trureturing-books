@@ -274,6 +274,84 @@ $$
 
 这只排除把补空间逆替换成标量的充分判据，没有给出完整 Weil 型的负方向，也没有判定真实 $S_\infty$ 的正性。需要继续保留逆算子在耦合方向上的结构。论证不假设 RH 或 Dirichlet GRH，也不改变一般 Hecke、Dedekind、Artin GRH、零点单重性及独立人类证明的开放边界。下面的奇点模板则为完整耦合提供统一包络。
 
+**保留整个细节块的逆。** 标量替换的失败并不排除有限细节块本身。固定 $N=256$，记 $M=M_\infty$，沿用上述 $C,D_{\rm d},\jmath$。完整 $512$ 格压缩及其细节 Schur 矩阵满足
+
+$$
+\begin{aligned}
+\mathsf T&=\iota_{512}^*\mathcal L\iota_{512}
+ \simeq\begin{pmatrix}M&C^*\\C&D_{\rm d}\end{pmatrix}
+ \succeq\eta I,\qquad\eta=\frac1{20000},\\
+D_{\rm d}&\succeq\eta I,\qquad
+S_{\rm d}=M-C^*D_{\rm d}^{-1}C\succeq\eta I.
+\end{aligned}
+$$
+
+这是有限有理证书及手工推导（`ARGUED`），不依赖正的连续补空间界。两个格基之间的酉变换是每对半格的和与差。固定 $x$，在有限二次型中取 $y=-D_{\rm d}^{-1}Cx$，得到 $x^*S_{\rm d}x\ge\eta(\|x\|^2+\|y\|^2)$，即第二行。
+
+[完整程序、输入生成方式与有理验收结果](https://github.com/the-omega-institute/trureturing-books/issues/4093)重新计算全部 $512$ 个 Toeplitz 系数，保留全部 $322$ 个有号算术项和 $25,625,15625$ 的原始修正。Gamma 原函数用 $4096$ 项及完整几何余项包络；没有舍弃算子尾部。反射将 $\mathsf T-\eta I$ 分成两个 $256$ 阶实对称块 $A_\pm$。数值分解只选择分母为 $2^{40}$ 的候选矩阵 $L_0,Z_0$；验收用整数点积和有理区间逐项验证
+
+$$
+\begin{aligned}
+\|A_\pm-L_0L_0^*\|_2&\le\varepsilon<10^{-8},\\
+\|I-L_0Z_0\|_2&\le\rho<10^{-6},\\
+\frac{(1-\rho)^2}{\|Z_0\|_F^2}&>10^{-5}.
+\end{aligned}
+$$
+
+对第一行的对称残差取绝对行和；对第二行同时取绝对行和与列和。所有乘积均用任意精度整数计算。由 $\rho<1$ 得 $L_0^{-1}=Z_0(L_0Z_0)^{-1}$，故 $L_0L_0^*\succeq(1-\rho)^2I/\|Z_0\|_F^2\succ\varepsilon I$。这认证整个块，未把数值特征值作为验收依据。
+
+在前述标量障碍的同一整数向量 $X$ 上，保留细节逆后的真实有限代价满足
+
+$$
+\frac35<\frac{(CX)^*D_{\rm d}^{-1}(CX)}{X^*MX}<\frac45.
+$$
+
+验收不需要精确求逆。对有理候选 $z$，令 $r=CX-D_{\rm d}z$，则代价等于 $2\operatorname{Re}((CX)^*z)-z^*D_{\rm d}z+r^*D_{\rm d}^{-1}r$；最后一项介于 $0$ 与 $\eta^{-1}\|r\|^2$ 之间。精确区间因此给出所示双侧界。前面 $\|CX\|^2/(X^*MX)>9$ 的方向并未破坏有限细节判据。
+
+**尚需控制的连续残差。** 有限逆不能直接替代真实补空间逆。现在额外假设 $D_\infty\succeq\delta I$，其中 $\delta>0$，并固定本段的 $N=256$。定义
+
+$$
+\begin{aligned}
+Z_{\rm d}&=D_{\rm d}^{-1}C,\\
+\mathcal R_{\rm d}
+ &=Q_{512}\mathcal L(\iota_{256}-\jmath Z_{\rm d})
+ =B_\infty-D_\infty\jmath Z_{\rm d},\\
+B_\infty^*D_\infty^{-1}B_\infty
+ &=C^*D_{\rm d}^{-1}C
+   +\mathcal R_{\rm d}^*D_\infty^{-1}\mathcal R_{\rm d},\\
+S_{\rm d}-\delta^{-1}\mathcal R_{\rm d}^*\mathcal R_{\rm d}
+ &\preceq S_\infty\preceq S_{\rm d}.
+\end{aligned}
+$$
+
+格阶梯属于 $\operatorname{Dom}\mathcal L$，所以第二行的作用有定义。右端两项都在 $Q_{256}\mathcal H_{10}$ 中，其差的细节投影为 $C-D_{\rm d}Z_{\rm d}=0$，因而残差确实落在 $Q_{512}\mathcal H_{10}$。展开 $\|D_\infty^{-1/2}B_\infty x-D_\infty^{1/2}\jmath Z_{\rm d}x\|^2$，并用 $\jmath^*B_\infty=C$，得到第三行；$0\preceq D_\infty^{-1}\preceq\delta^{-1}I$ 再给出最后一行。这一步仍是连续型的手工证明。
+
+**修正后的标量界仍然失败。** 保留细节逆后，再对剩余逆代价使用同一个补空间隙，仍会丢失必要的方向信息。以下是手工推导（`ARGUED`）。令 $\jmath_2y=\sum_{k=0}^{511}y_k(e'_{2k}-e'_{2k+1})/\sqrt2$，其中 $e'_j$ 为 $1024$ 格的归一化指标函数。对整数向量 $x$ 和有理候选 $z$，置
+
+$$
+\begin{aligned}
+g_z&=\iota_{256}x-\jmath z,&r_z&=Cx-D_{\rm d}z,\\
+s_z&=\mathfrak w(g_z),&v_z&=\jmath_2^*\mathcal Lg_z,\\
+\epsilon_z&=\eta^{-1}\|r_z\|_2,&
+\|Z_{\rm d}x-z\|_2&\le\epsilon_z,\\
+x^*S_{\rm d}x&=s_z-r_z^*D_{\rm d}^{-1}r_z\le s_z,\\
+\|\jmath_2^*\mathcal R_{\rm d}x-v_z\|_2&\le128\epsilon_z.
+\end{aligned}
+$$
+
+最后一行只用完整 $1024$ 格压缩的范数小于 $128$；证书以有理系数的绝对行和核对此界，没有对无界的 $\mathcal L$ 作统一范数假设。[固定整数输入、完整程序与有理验收](https://github.com/the-omega-institute/trureturing-books/issues/4109)取 $z$ 的分母为 $10^{12}$，重新包络全部 $1024$ 个系数；Gamma 原函数使用 $8192$ 项及完整余项，全部 $322$ 个有号算术项与 $25,625,15625$ 的本原修正均保留。正交投影与 Young 不等式给出并由有理运算严格核对
+
+$$
+\|\mathcal R_{\rm d}x\|_2^2
+ \ge\frac{999}{1000}\|v_z\|_2^2
+       -999\cdot128^2\epsilon_z^2
+ >9s_z>0.
+$$
+
+因此，若 $S_{\rm d}-\delta^{-1}\mathcal R_{\rm d}^*\mathcal R_{\rm d}\succeq0$，则必有 $\delta>9$；而 $D_\infty\succeq\delta I$ 在前述固定细节方向上仍要求 $\delta<43/5$。两项要求不可能同时成立。这个障碍已计入有限求解误差，排除的是保留整个细节逆之后的标量修正证书；它没有给出完整 Weil 型的负方向，也没有否定精确的 $S_\infty$。
+
+完整 $512$ 格的正性仍然成立；长度十的完整 Weil 正性，以及一般 Hecke、Dedekind、Artin GRH、零点单重性和独立人类证明仍需各自论证，与 [@thm-ou-ch03-imported-rh] 的既有 RH 和 Dirichlet GRH 验证范围严格区分。下面的奇点模板仍可用于保留 $\mathcal R_{\rm d}$ 与补空间逆之间的方向关系。
+
 **全部耦合列共用一个奇点模板。** 在 $R=10$、$N=256$、$\Delta=5/128$ 上，可以保留每个对数奇点，只近似同一个光滑余项。这给出整个残差 Gram 的统一误差预算，不要求这个分割已有正补空间界。以下仍是手工推导（`ARGUED`）。令
 
 $$

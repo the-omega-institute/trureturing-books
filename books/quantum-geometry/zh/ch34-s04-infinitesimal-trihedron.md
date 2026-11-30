@@ -76,6 +76,22 @@ $$
    $$
 
    其中 $\hat{\mathbf{I}}_{\mathbf{A}}$ 为起点 $\mathbf{A}(\epsilon)$ 处切平面的单位双向量。从 $\mathbf A$ 出发，一步与两步都到达 $\mathbf C$，因而终点读数等价。将同一个初始单位切向量沿两条路径平行移动到 $\mathbf C$，所得向量的欧氏距离精确为 $2\sin(\Omega(\epsilon)/2)$。这是在同一范数下的精确误差，随小步长以二阶衰减。沿棱读出诱导的等价关系也随观察方向协变。态与观察方向共同旋转时保留等读数关系，单独把视线从 $\mathbf e_2$ 转向 $\mathbf e_1$ 则会分辨出原先重合的 $O$ 和 $\mathbf B$。这些是球面原胞与其读出的结论，时空读出对应的条件见 [§29.3](ch34-s03-universal-localization.md#rem-ch34-localization-master-table)。
+
+   把这个比较扩展到任意单位初始探针 $\mathbf n$。记直达旋转为 $D$、两段旋转的合成为 $W$。相对旋转 $D^{-1}W$ 固定 $\mathbf A$，在 $\mathbf A^\perp$ 内转过角超 $\Omega$。平行于 $\mathbf A$ 的分量没有差读数，垂直分量的差是转角 $\Omega$ 所对应的弦长，因此
+
+   $$
+   \|W\mathbf n-D\mathbf n\|
+   =2\sin(\Omega/2)\,\|P_{\mathbf A^\perp}\mathbf n\|.
+   $$
+
+   若选棱顶 $\mathbf B$ 作探针，垂直分量正好是 $\sin\epsilon$。所以切向探针的差为二阶，而 $\mathbf B$ 探针的差除以 $\epsilon^3$ 趋于 $1/2$。这给出了同一个原胞上随探针变化的精确读出损失。
+
+   可以在一个指定的平直时空图中检验哪些钟读数保留这项差异。将两路空间输出 $x$ 放在同一同时面 $(0,x)$，使用号差 $(+---)$。每个四速度为 $U_j=\gamma_j(1,\mathbf v_j)$ 的观察者给出有符号时间 $-\gamma_j\mathbf v_j\cdot x$。切向探针的差遍历 $\mathbf C^\perp$ 内的整圈，所有探针的差都落在该平面内。取该平面的正交单位基 $\mathbf e,\mathbf f$，并把投影速度行 $\gamma_j(\mathbf v_j\cdot\mathbf e,\mathbf v_j\cdot\mathbf f)$ 排成矩阵 $M$。读出的欧氏差介于空间差范数的 $\sigma_{\min}(M)$ 倍与 $\sigma_{\max}(M)$ 倍之间，其中 $\sigma_{\min}(M)=\inf_{\|y\|=1,\ y\in\mathbb R^2}\|My\|$。对所有初始探针，钟读数相等与空间输出相等逐点对应的充要条件是 $M$ 的秩为二。一个钟总有一个盲向，两行线性无关的钟对则可保留这种等读数关系。这里的结论依赖已选同时面和已校准的时间配对。
+
+   如果要比较来自不同初始探针的两次读出，还须指定探针的范围。取 $\mathbf A\cdot\mathbf n\ge m$，其中 $0\le m<1$，两条路径的完整输出都遍历球冠 $\mathbf C\cdot x\ge m$。让两个独立钟速度行的公共单位法向为 $\mathbf k$，并选符号使 $a=\mathbf C\cdot\mathbf k\ge0$。记 $s=\sqrt{1-a^2}$。两钟等读数等价于在 $\mathbf k^\perp$ 上有同一个投影。若相异球冠点同投影，其中点 $p$ 在 $\mathbf k^\perp$ 且 $\|p\|<1$，故 $m\le\mathbf C\cdot p\le s\|p\|$。当 $m<s$，选沿 $\mathbf C$ 在 $\mathbf k^\perp$ 中投影方向的点 $p$，令 $\mathbf C\cdot p>m$ 且 $\|p\|<1$ 充分接近 $1$，再取 $p\pm\sqrt{1-\|p\|^2}\,\mathbf k$，两点均在球冠内。因而在 $m\ge s$ 时完整输出可由两钟分辨。$m=s=0$ 时，选取闭半球上的提升 $\mathbf k\cdot x\ge0$，它也唯一。
+
+   若 $m>s$，记 $r=\sqrt{1-m^2}$。球冠弦的单位方向 $d$ 满足 $|\mathbf C\cdot d|<r$，反过来带内每个方向都可由足够短的弦实现。将 $\mathbf k$ 分解为沿 $\mathbf C$ 和垂直于 $\mathbf C$ 的两部分，可得 $|\mathbf k\cdot d|$ 的上确界 $ar+sm$。因此投影弦差与完整弦差之比的下确界为 $ma-rs$，上确界为 $1$。在阈值 $m=s$，球冠包含在 $\mathbf k\cdot x\ge0$ 的闭半球内，因为该内积的最小值为 $ma-rs=0$。取接触边缘上满足 $\mathbf k\cdot x_0=0$ 的点 $x_0$。球冠内的 $x_\varepsilon=\sqrt{1-\varepsilon^2}\,x_0+\varepsilon\mathbf k$ 与 $x_0$ 的完整弦长平方等于投影位移的两倍。闭半球的反解 $u\mapsto u+\sqrt{1-\|u\|^2}\,\mathbf k$ 给出全域平方根误差界，故阈值处的最优逆向指数为 $1/2$。
+
 2. **坐标墙两步旋子横项与闭环半角超的二阶吻合及四阶分离**：与此同时，仅走两面固定坐标墙而不补第三段回程测地弧的未闭合旋子乘积 $U_{23}(\epsilon)U_{12}(\epsilon)$，其横向交叉项系数为 $-\sin^2\frac{\epsilon}{2} = -\frac{\epsilon^2}{4} + \frac{\epsilon^4}{48} + O(\epsilon^6)$；而三段测地边闭合后的旋量半角超为 $-\frac{1}{2}\Omega(\epsilon) = -\frac{\epsilon^2}{4} - \frac{\epsilon^4}{24} + O(\epsilon^6)$。两者在无穷小极限 $\epsilon \to 0^+$ 下的**二阶主项 $O(\epsilon^2)$ 在模上精确吻合**（放到同一基片 $\mathbf{e}_1\mathbf{e}_3$ 上二者符号相反），但在有限步长 $\epsilon$ 下于四阶项 $O(\epsilon^4)$ 发生分离——例如在宏观八分球面端点 $\epsilon = \frac{\pi}{2}$ 处，未闭合双墙乘积的横向分量为 $-\sin^2\frac{\pi}{4} = -\frac{1}{2}$，唯有左乘第三段闭合测地边旋子 $U_{CA}(\frac{\pi}{2})$ 构成完整回路 $U_{CA}(\frac{\pi}{2})\,U_{23}(\frac{\pi}{2})\,U_{12}(\frac{\pi}{2})$，才能精确恢复八分球面积 $\Omega(\frac{\pi}{2}) = \frac{\pi}{2}$ 对应的完整旋量贝里相位 $-\frac{1}{2}\Omega(\frac{\pi}{2}) = -\frac{\pi}{4} \approx -0.7854$（与第二节 [@ex-ch34-spherical-addressing-and-octant-rotors] 完全衔接）！
 
 这枚夹在“两次正交”与“一次正交”之间的二维面缺陷二上链，正是现代物理学四大曲率与非对易结构的共同几何胚胎（文献背景与本书 `MODEL` 综合）：放到量子自旋态上，它是李代数换位子 $[\hat{J}_{12}, \hat{J}_{23}] = i\hbar\hat{J}_{31}$ 与贝里几何相位 $-\frac{1}{2}\Omega$；放到局域相位丛上，它是杨—米尔斯规范场强 $F_{\mu\nu} = [D_\mu, D_\nu]$；放到切丛平行移动上，它就是黎曼曲率张量 $R^\rho_{\ \sigma\mu\nu}$！
