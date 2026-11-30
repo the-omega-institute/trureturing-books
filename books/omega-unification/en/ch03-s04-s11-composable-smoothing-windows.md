@@ -566,4 +566,13 @@ $$
 
 The first sign follows from $16\sum k b_k z^k/z=(1-z)^2(6z^3-3z^2-9)$. At either delay the jump is the limit $\lim_{\epsilon\downarrow0}[H(t_0+\epsilon)-2H(t_0)+H(t_0-\epsilon)]/\epsilon$. The same gate reading can therefore distinguish the response at a single prime from its entire family of powers. At finite resolution the smooth background still contributes to the difference.
 
+`ARGUED` The two slope jumps associated with one prime give an observable that needs no absolute amplitude calibration. Use a common window width, spectral width and linear readout scale for both scans. Take the magnitude of the negative jump of the prime-power family divided by the positive jump of the isolated prime. This gives
+
+$$
+R(p)=\left|\frac{[H']_{\log p}}{[H']_{(\log p)/6}}\right|
+=(1-z)^2\left(\tfrac32+\tfrac12 z^2-z^3\right),\qquad z=p^{-1/2}.
+$$
+
+The spectral normalizer, common gain and slope of the window at its tip all cancel. Even different differentiable additive backgrounds in the two scans leave the slope jumps unchanged. The derivative with respect to $z$ is $(1-z)[-3+z-5z^2(1-z)]<0$, so distinct primes have distinct ratios. When the two resonances are assigned to the same prime, the ratio gives an independent check of the assignment. At large $p$, $R(p)=3/2-3/\sqrt p+O(p^{-1})$, and the responses grow closer. Extending the same expression continuously to real $x>1$ gives $R(x+1)-R(x)\sim3/(2x^{3/2})$, the scale of amplitude-ratio resolution for neighboring integer parameters.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
