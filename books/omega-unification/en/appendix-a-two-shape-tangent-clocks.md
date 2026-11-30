@@ -96,3 +96,19 @@ Thus the middle spherical angle is exactly right, with leg lengths $2\arctan s$ 
 For signed readings, meridian testing leaves additional freedom. Use Cartesian coordinates with common axis $z$. Put $F(x,y,z)=x^3/(x^2+y^2)$ where $x^2+y^2>0$, and set it to zero on the axis. This continuous function is linear on each meridian plane because at azimuth $\phi$ it equals the signed transverse coordinate times $\cos^3\phi$. On the equatorial plane the composition residual for displacements $2e_x,e_y$ is $-2/5$ and remains nonzero when both legs are scaled down together. If the full equatorial plane also passes the test, the common quadratic coefficient and the axial linear term on each meridian are fixed along the axis. The equatorial readings fix the remaining transverse linear term. Thus the complete signed reading has the form $c|v|^2+\ell(v)$ with $\ell$ a real linear functional in three dimensions.
 
 Suppose only $M\ge1$ equally spaced meridian planes can be measured. At a fixed radius assume the normalized reading $H(u)=F(ru)/r^2$ has Lipschitz constant at most $L$ in unit-sphere distance and equals $c$ on these planes. Every direction lies within spherical distance $\pi/(2M)$ of the closest measured great circle, with equality halfway between two planes on the equator. Hence $\|H-c\|_\infty\le L\pi/(2M)$. Taking $H(u)=c+L\,\mathrm{dist}(u,S)$ for the union $S$ of the measured great circles attains the bound.
+
+`ARGUED` If every starting direction gives equal times on average, must individual orthogonal concatenations also agree? In a three-dimensional tangent space take the first leg to be a unit vector $u$ and the second to be $tv$, with $v$ uniform on the unit circle perpendicular to $u$. Choose the positive reversible timing function
+
+$$
+T(x)=|x|^2\bigl[1+P_6(x_3/|x|)/32\bigr],\qquad P_6(s)=(231s^6-315s^4+105s^2-5)/16,\qquad T(0)=0 .
+$$
+
+The direct time minus the sum of the leg times is $D_t=T(u+tv)-T(u)-T(tv)$. Expanding the polynomial around the sampling circle and using $\langle\cos^{2k}\theta\rangle=\binom{2k}{k}/4^k$ and vanishing odd moments gives
+
+$$
+\mathbb E[D_t\mid u]=\frac{P_6(u_3)}{32}\frac{21t^2(4t^2-7)}{16(1+t^2)^2}.
+$$
+
+At $t=\sqrt7/2$ the conditional mean vanishes for every starting direction. For $u=e_1,\ v=e_2\cos\theta+e_3\sin\theta$ put $z=\sin^2\theta$. The individual difference is $441z^2(5-6z)/5632$, with root mean square $3087/90112$. Just $16$ equally spaced directions integrate both moments exactly because the square has trigonometric degree at most $12$. Scaling both legs by $r$ shrinks their timing difference by $r^2$, preserving the difference divided by $r^2$.
+
+The clock is strongly convex away from the origin. Along unit-speed great circles, $P_6(n_3)$ and its first and second derivatives have magnitudes at most $1,6,36$, respectively. Write it as the angular mean over $\phi$ of $(n_3+i(n_1\cos\phi+n_2\sin\phi))^6$. The complex linear projection and its derivative along a great circle each have modulus at most $1$. The Hessian of the degree-two radial extension consists of a scalar term, a radial-tangent cross term and the spherical Hessian. The smallest eigenvalue of the clock Hessian is therefore at least $2-(2+6+36)/32=5/8$. For $e_3,e_1$ the left side of the parallelogram identity minus its right side is $-63/1024$, excluding a quadratic form. The model passes the mean test at every starting direction while an individual orthogonal path reveals a discrepancy.
