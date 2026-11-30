@@ -179,6 +179,18 @@ If the model admits these calibrations and $G_0\le3/8$, use the click bit as the
 
 `CERT` Take only the second, third, and fourth positive zeros, whose heights lie in $[31/2,31]$. Evaluate $p(h)/k_j$ on published ordinate enclosures using exact rational arithmetic. The cross-class ratio gap lies between $0.02969$ and $0.02970$, attained by the original preparation at zero 2 and the rotated preparation at zero 4. At $\delta=5/2$, the height gap $g_\delta$ lies between $0.00006478$ and $0.00006480$, attained by the original preparations at zeros 3 and 4. The critical-line theorem supplies the Cayley calibration for these candidates. The ordinate enclosures come from a separate numerical catalogue, and the preparations and comparator must satisfy the stated readout conditions. [Critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Catalogue provenance and precision](https://www.lmfdb.org/zeros/zeta/Source) · [Three ordinates](https://www.lmfdb.org/zeros/zeta/list?N=2&limit=3).
 
+**Guarantees under calibration bias.** `MODEL` Allow the fold's nominal probability to become $p(h)+e$ before the shared affine comparator, with $|e|\le\varepsilon\le1/16$. The offset is fixed across repeated trials, the full offset interval is allowed for each candidate, and the reference preparations follow the original model. The possible ratio for $(h,j)$ thus lies in the closed interval centered at $t(h,j)$ with half-width $\varepsilon/k_j$. An additional absolute error bound $r$ on the reported ratio increases every half-width by $r$.
+
+`ARGUED` A uniform guarantee for the preparation label requires disjoint report intervals for every pair with different labels. A uniform height guarantee at tolerance $\delta$ requires disjoint report intervals for every pair with heights more than $2\delta$ apart. In either case each relevant pair must satisfy
+
+$$
+|t(h,j)-t(h',j')|>\varepsilon(1/k_j+1/k_{j'})+2r.
+$$
+
+The condition is also sufficient. Retain candidates whose report intervals contain the observation. They agree on the label, or the midpoint of their height range achieves tolerance $\delta$, according to the target. If the condition fails at $r=0$ and the model admits the earlier affine calibrations with reference clicks $1/4,3/4$ and common conditional record laws, the common ratio gives identical full record laws. If the incompatible candidates' ratio intervals have separation at least $g>0$, a statistical ratio error smaller than $g/2$ still gives the corresponding recovery guarantee.
+
+`CERT` For the three zeros above, set $r=0$. The first $\varepsilon$ that prevents guaranteed classification lies in $(0.014,0.0141)$, attained by the original preparation at zero 2 and the rotated preparation at zero 4. For height tolerance $5/2$, the first such $\varepsilon$ lies in $(0.00003239,0.00003240)$, attained by zeros 3 and 4 within either fixed label. Both thresholds use rational interval arithmetic on the same ordinate enclosures.
+
 ## Which fiber timings survive a change of horizontal connection? {#ou-fiber-clock-connection-alias}
 
 `CERT` Start at $x=(-109,25,63,-13)/\sqrt{16644}$, apply gates $30030,14$ to obtain $y,z$, and use gate $910$ to reach $z$ directly from $x$. The short round great-circle arcs form an exact right triangle. Also prepare the three conjugate vertices for a mirror experiment. [Integer calculation of the right angle](appendix-a-rational-orthogonal-gates.md). At $H(x)$ the unnormalized horizontal body coordinates of the first and direct tangents are $(5548,-9728)$ and $(5256,-8436)$, with determinant $4327440$. The other four projected arcs miss $H(x)$ because each real plane spanned by its endpoints intersects $\operatorname{span}_{\mathbb R}(x,xi)$ only at zero. Local base coordinates $(s,t)$ can thus put the two projected arcs on the coordinate axes, parametrized by their original round arc lengths.
@@ -298,3 +310,25 @@ On the band $[H,2H]$ fix a target separation $Hd$ with $0<d\le1$, and put $t=d/(
 At that scale, the critical-line $k$-coordinate secant bound gives $\|D\|_\infty\ge2t$ for every qualifying pair. It also gives $A\ge2t$. The sum has $\|S\|_\infty\ge B/\sqrt2\ge4/3$ by $A\le2/3$. All three terms of the distance formula reach the needed lower bound, and the top pair attains it. For a gap larger than $Hd$, the $k$-secant bound is strict by monotonicity. Thus the box distance is strictly larger as well. [Secant bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285122865)
 
 For $0<\epsilon\le2/9$, let $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$ and $d_\epsilon=4t_\epsilon/(1+t_\epsilon)$. The top pair at separation $Hd_\epsilon$ can share a report at any scale because its best distance equals $2\epsilon$. Choosing the optimal scale for $d_\epsilon$ excludes any larger separation within the compact set of heights compatible with each report. Its extreme midpoint attains worst-case error $Hd_\epsilon/2$. At zero noise the height is identified exactly. When $\epsilon\ge2/9$, the two band endpoints can share a report at every scale, and returning the band center attains error $H/2$. [Continuous-height derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289894566)
+
+## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
+
+`ARGUED` On round unit $S^3$ in the quaternions, take three unit points $x,y,z$ with nonantipodal consecutive pairs and nonantipodal endpoints. Write $u=x\cdot y$, $v=y\cdot z$, $w=x\cdot z$. Compare actual shortest-arc Levi-Civita transport from $x$ to $z$, directly and via $y$, in the common left-trivialized tangent frames. For projective fidelity of their unit rotation spinors, the exact loss is
+
+$$
+1-\kappa_{\rm proj}=\frac{1+2uvw-u^2-v^2-w^2}{2(1+u)(1+v)(1+w)}.
+$$
+
+Indeed, the unit body increments $g=\bar x y$, $h=\bar y z$ have real parts $u,v$, and $gh=\bar x z$ has real part $w$. A short geodesic of body increment $\exp L$ satisfies the parallel equation $V'=-[L,V]/2$ in left coordinates, by the bi-invariant round Levi-Civita connection. Its rotor is represented by $1+\overline{\exp L}$, normalized by $\sqrt{2(1+\operatorname{Re}\exp L)}$. Thus the folded and direct rotors are represented by the conjugates of $p=(1+g)(1+h)$ and $q=1+gh$. Since $p=q+g+h$ and unit quaternion multiplication preserves the dot product, $p\cdot q=2(1+u+v+w)$. Their norm-square product is $8(1+u)(1+v)(1+w)$. Taking the squared normalized dot complement and expanding gives the determinant of the three-point Gram matrix in the numerator. Normalized quaternion conjugations on the imaginary tangent space agree exactly when their relative unit quaternion is real, hence equal to one of $\pm1$. This happens precisely at zero loss.
+
+Writing $r=gh$, $\mathbf g=\operatorname{Im}g$ and $\mathbf r=\operatorname{Im}r$, multiplication gives $q\bar p=2(1+u+v+w+\mathbf g\times\mathbf r)$. The direct inverse after the folded route therefore rotates around $\mathbf g\times\mathbf r$. For $\delta=1-\kappa_{\rm proj}>0$, the terminal chord between the two transported copies of a common unit tangent $n$ has squared length $4\delta(1-(n\cdot a)^2)$, with $a$ the unit relative rotation axis. A fixed direction hides the difference exactly at the two axis poles. The largest chord is $2\sqrt{\delta}$, attained on directions perpendicular to that axis.
+
+In the nondegenerate acute right-angle case the tangent vectors at $y$ have dot product $w-uv=0$. Hence $w=uv$. The logarithmic clock assigns $-K_0\log$ of the positive overlap to each leg, with $K_0>0$, so the direct and folded readings agree, and the loss becomes
+
+$$
+1-\kappa_{\rm proj}=\frac{(1-u)(1-v)}{2(1+uv)}>0.
+$$
+
+For an exact integer carrier, let $X,Y,Z$ have common squared norm $N>0$ and set $U=X\cdot Y$, $V=Y\cdot Z$, $W=X\cdot Z$, with $N+U,N+V,N+W>0$. In the formula above replace the numerator and denominator by $N^3+2UVW-N(U^2+V^2+W^2)$ and $2(N+U)(N+V)(N+W)$. The raw integer rotors are $\overline{(N+\bar X Y)(N+\bar Y Z)}$ and $\overline{N+\bar XZ}$. For example $X=(65,0,0,0)$, $Y=(39,52,0,0)$, $Z=(15,20,36,48)$ give $u=3/5$, $v=5/13$, $w=3/13$ and loss $1/10$. The two route transports are distinguished by their projective rotation spinors even when the additive clock values coincide. This comparison concerns the stated round connection and the common endpoint frames.
+
+For the related real Bloch-triangle rotor identity, the pinned formalization gives `triangle_gram` and `shortest_gate_triangle_holonomy` in [ShortestGateHolonomy](https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.lean).

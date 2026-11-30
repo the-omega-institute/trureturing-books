@@ -348,7 +348,7 @@ $$
 
 ### 实际 ζ 零点的矩比值条件
 
-在现有 RH 条件接口下，取全部满足 $0<\gamma\le T$ 的 ζ 零点，并按解析重数 $m_\gamma$ 赋权 $a_\gamma=m_\gamma\gamma/(1/4+\gamma^2)$。令 $W(T)=\sum_\gamma a_\gamma$，$w_\gamma=a_\gamma/W(T)$，$P_k(T)=\sum_{\gamma,\gamma'}w_\gamma w_{\gamma'}(\gamma-\gamma')^k$。记 $c=1/(2\pi)$。Riemann–von Mangoldt 计数渐近式给出 $N(T)-N(3T/4)\ge cT\log T/8$（充分大的 $T$）。对上段 $3T/4<\gamma\le T$，$a_\gamma\ge m_\gamma/(2T)$，故该段权重至少为 $c\log T/16$。结合调和质量渐近式，$W(T)\le c(\log T)^2$，且 $W(T/2)\ge c(\log T)^2/16$。
+用冻结定理 [@conj-riemann-hypothesis] 定位零点。取全部满足 $0<\gamma\le T$ 的 ζ 零点，并按解析重数 $m_\gamma$ 赋权 $a_\gamma=m_\gamma\gamma/(1/4+\gamma^2)$。令 $W(T)=\sum_\gamma a_\gamma$，$w_\gamma=a_\gamma/W(T)$，$P_k(T)=\sum_{\gamma,\gamma'}w_\gamma w_{\gamma'}(\gamma-\gamma')^k$。记 $c=1/(2\pi)$。Riemann–von Mangoldt 计数渐近式给出 $N(T)-N(3T/4)\ge cT\log T/8$（充分大的 $T$）。对上段 $3T/4<\gamma\le T$，$a_\gamma\ge m_\gamma/(2T)$，故该段权重至少为 $c\log T/16$。结合调和质量渐近式，$W(T)\le c(\log T)^2$，且 $W(T/2)\ge c(\log T)^2/16$。
 
 下段与上段的归一化权重分别至少为 $1/16$ 和 $1/(16\log T)$，段间频率差绝对值至少为 $T/4$。因此仅保留从下段到上段的有序配对，即得
 
@@ -432,7 +432,7 @@ $$
 
 ### 实际 ζ 零点的短非中心时间区域
 
-沿用上述实际调和权重，记 $Z_T(t)=\sum_\gamma w_\gamma e^{i\gamma t}$。在现有 RH 条件接口下，存在固定的 $L>1$，使得对 $T\ge L$、$1/T\le |t|\le1/L$，
+沿用上述实际调和权重，记 $Z_T(t)=\sum_\gamma w_\gamma e^{i\gamma t}$。应用冻结定理 [@conj-riemann-hypothesis] 后，存在固定的 $L>1$，使得对 $T\ge L$、$1/T\le |t|\le1/L$，
 
 $$
 1-|Z_T(t)|\ge\frac{\log(1/|t|)}{524288(\log T)^2}.
@@ -487,7 +487,7 @@ $$
 
 ### 倒对数时间区间上的相反相位弧
 
-在 RH 接口下，存在固定的 $L>1$ 与 $b>0$，使得当 $T\ge L$ 且 $16\pi/T\le|t|\le b/\log T$ 时，
+结合 [@conj-riemann-hypothesis] 与下列估计，存在固定的 $L>1$ 与 $b>0$，使得当 $T\ge L$ 且 $16\pi/T\le|t|\le b/\log T$ 时，
 
 $$
 1-|Z_T(t)|\ge\frac{1}{4096\log T}.
@@ -508,12 +508,12 @@ $$
 
 ### 从统一 Landau 估计推到对数时间
 
-在 RH 下，令 $F_V(t)=\sum_{0<\gamma\le V}m_\gamma e^{i\gamma t}$。下面的转移用到这个四项的一致界。它在 RH 下可由轮廓计算得到。
+应用 [@conj-riemann-hypothesis]，令 $F_V(t)=\sum_{0<\gamma\le V}m_\gamma e^{i\gamma t}$。下面的转移用到这个四项的一致界。将临界线定理用于围道计算，即可得到这个界。
 $$
 |F_V(t)|\le C\left[V+e^{|t|/2}(1+|t|)^2+e^{|t|/2}(1+\log V)+\frac{\log V}{|t|}\right]
 \qquad(V>1,\ t\ne0).
 $$
-文献中的 Gonek 统一 Landau 公式给出这一前提。取 $x=e^{|t|}$，在 RH 下将零点和除以 $\sqrt{x}$ 得到 $F_V(|t|)$。由 $\Lambda(x)\le\log x$ 及误差项中以 $V$ 截断的最小值，主项和邻近素数幂的误差都可由常数乘 $V|t|e^{-|t|/2}$ 控制。其余三项来自两个含 $x$ 的误差和 $x\to1$ 时的误差。复共轭给出负时间的估计。[Gonek，定理 1，式 (3)，第 92–93 页](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+文献中的 Gonek 统一 Landau 公式给出这一前提。取 $x=e^{|t|}$，用临界线定理将零点和除以 $\sqrt{x}$ 得到 $F_V(|t|)$。由 $\Lambda(x)\le\log x$ 及误差项中以 $V$ 截断的最小值，主项和邻近素数幂的误差都可由常数乘 $V|t|e^{-|t|/2}$ 控制。其余三项来自两个含 $x$ 的误差和 $x\to1$ 时的误差。复共轭给出负时间的估计。[Gonek，定理 1，式 (3)，第 92–93 页](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
 
 统一公式可以按矩形轮廓的各条边分别验证。取 $x=e^{|t|}$ 时，右竖边界中随高度增长的项在除以 $\sqrt{x}$ 后由 $O(V)$ 控制，因为 $\log(2x)/\sqrt{x}$ 在 $x>1$ 上有界。
 
@@ -571,7 +571,7 @@ $$
 Lean 定理以统一估计为显式前提，核验了这一步转移。[对数时间调和得分亏损界](lean:D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHLandauWindowTransfer.harmonic_landau_window_deficit)
 
 ::: {.theorem #thm-ch34-zeta-harmonic-collision-limit title="调和加权 ζ 零点的高斯碰撞极限" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHLogarithmicCollisionLimit.harmonic_zeta_collision_limit"}
-假设 Mathlib 所表述的黎曼假设（RH）成立。即若 $\zeta(s)=0$、$s\ne1$，且 $s\ne-2(k+1)$ 对所有自然数 $k$ 成立，则 $\operatorname{Re}s=1/2$。设上面的统一估计对某个固定 $C>0$ 成立。令 $T_n\to\infty$ 且 $(\log T_n)^2/n\to0$，记 $s_n=\sqrt{nP_2(T_n)/2}$。若 $\eta_n$ 最终为正，且 $\eta_n/s_n\to0$、$\eta_n\log T_n\to\infty$，那么
+由 [@conj-riemann-hypothesis] 提供 Mathlib 的 `RiemannHypothesis` 参数。具体地，若 $\zeta(s)=0$、$s\ne1$，且 $s\ne-2(k+1)$ 对所有自然数 $k$ 成立，则 $\operatorname{Re}s=1/2$。设上面的统一估计对某个固定 $C>0$ 成立。令 $T_n\to\infty$ 且 $(\log T_n)^2/n\to0$，记 $s_n=\sqrt{nP_2(T_n)/2}$。若 $\eta_n$ 最终为正，且 $\eta_n/s_n\to0$、$\eta_n\log T_n\to\infty$，那么
 
 $$
 \frac{s_n E_n(\eta_n)}{\eta_n W(T_n)^{2n}}\longrightarrow\frac1{\sqrt\pi}.
@@ -584,7 +584,7 @@ $$
 四阶矩界 $P_4(T)\le T^2P_2(T)$ 允许把中心窗直接取为 $|t|\le1/T_n$。二阶矩下界保证换元后的半宽 $s_n/T_n$ 趋于无穷。中心积分给出 $1/(2\sqrt\pi)$。倒数高度、周期相位和 Landau 估计覆盖 $1/T_n\le|t|\le\log T_n$ 的整个区间，给出统一的得分亏损下界 $c/\log T_n$，其中 $c>0$。得分的 $2n$ 次幂于是至多为 $\exp(-2cn/\log T_n)$，足以抵消归一化积分中的 $T_n\sqrt n\log T_n$ 因子。相对截断把极限传到全线。对 $\eta_n$ 的每个固定正倍数应用同一论证，得到二次斜坡极限，再由两侧割线得到含端点的硬碰撞常数。完整证明由 Lean 内核检查。
 :::
 
-[@thm-ch34-landau-inclusive-cutoff] 给出了冻结碰撞定理所需的 Landau 前提。所以 RH 加上所列的截断与分辨率条件即可推出这个碰撞极限。Alpöge 的外部形式化证明给出了 Mathlib 的 RH 命题。 [外部 RH 定理](https://github.com/leanprover-community/riemann-hypothesis/blob/7c4ccbd64d02774b0a5b40a5f923f5b7a18e8abc/src/Main.lean#L9)
+[@thm-ch34-landau-inclusive-cutoff] 给出了冻结碰撞定理所需的 Landau 前提。将 Alpöge 证明的 Mathlib 版 RH 定理代入，再用所列的截断与分辨率条件，即得这个碰撞极限。 [外部 RH 定理](https://github.com/leanprover-community/riemann-hypothesis/blob/7c4ccbd64d02774b0a5b40a5f923f5b7a18e8abc/src/Main.lean#L9)
 
 若 $\eta_n\log T_n$ 有界，把积分只截到 $\log T_n$ 时，相对余项界可以停留在常数量级。
 
@@ -600,7 +600,7 @@ m_\gamma m_{\gamma'}\frac{4\cos\bigl(t(\gamma-\gamma')\bigr)}
 $$
 
 ::: {.theorem #thm-ch34-zeta-harmonic-critical-collision-limit title="临界分辨率下的条件高斯碰撞极限" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHCriticalCauchyThreshold.harmonic_zeta_critical_collision_limit_of_cauchy_cap"}
-假设 Mathlib 表述的 RH。令 $c=1/(2\pi)$，并假设存在固定的 $\kappa<2\pi c^2$，使得对每个固定的 $A>1$，当 $Y$ 足够大时，$G_Y(t)\le\kappa Y\log^2 Y$ 在 $\log Y\le |t|\le A\log Y$ 上一致成立。令 $T_n\to\infty$ 且 $(\log T_n)^2/n\to0$。沿用上文的谐权重、$W(T_n)$ 和 $s_n=\sqrt{nP_2(T_n)/2}$。若 $\eta_n/s_n\to0$，且存在 $a>0$ 使得最终 $\eta_n\log T_n\ge a$，则
+由 [@conj-riemann-hypothesis] 提供 Mathlib 的 `RiemannHypothesis` 参数。令 $c=1/(2\pi)$，并假设存在固定的 $\kappa<2\pi c^2$，使得对每个固定的 $A>1$，当 $Y$ 足够大时，$G_Y(t)\le\kappa Y\log^2 Y$ 在 $\log Y\le |t|\le A\log Y$ 上一致成立。令 $T_n\to\infty$ 且 $(\log T_n)^2/n\to0$。沿用上文的谐权重、$W(T_n)$ 和 $s_n=\sqrt{nP_2(T_n)/2}$。若 $\eta_n/s_n\to0$，且存在 $a>0$ 使得最终 $\eta_n\log T_n\ge a$，则
 $$
 \frac{s_n E_n(\eta_n)}{\eta_n W(T_n)^{2n}}\longrightarrow\frac1{\sqrt\pi}.
 $$
@@ -617,7 +617,7 @@ $$
 对每个固定的 $A>1$，截至 $A\log T_n$ 的归一化积分趋于中央的高斯常数。对足够大的 $A$，相对截断把遗漏比例控制在 $64/(aA)$ 以内。分辨率换成任意固定的 $\lambda\eta_n$（$\lambda>0$）时，下界参数变为 $\lambda a$，遗漏比例界相应为 $64/(\lambda aA)$。令 $A$ 足够大，再取 $n$ 的极限，即可在相邻分辨率上用两侧割线取回含端点的硬带极限。完整证明由 Lean 内核检查。
 :::
 
-这个阈值包含一致的 $G_Y(t)=o(Y\log^2 Y)$ 情形，通常的 Montgomery 对相关猜想会给出这个小阶界。实际 $\zeta$ 零点在整个长频带上的阈值仍是本定理的数论前提。结论覆盖 $\eta_n\log T_n\to a$ 且 $0<a<\infty$ 的情形。对固定有限支撑和固定正方差，本页后面的占据对角项下界给出一个更细的分辨率范围，归一化 Fejér 矩在该范围发散。 在 RH 和猜想 5 的精细渐近下，Ford–Soundararajan–Zaharescu 的定理 1.4 推出相位和的抵消，再由定理 1.3 得出短区间素数结论。引理 1 用中心化对相关和的平移差来估计相位和。 [§1 与定理 1.3–1.4](https://arxiv.org/html/0805.2745v3#S1) · [引理 1](https://arxiv.org/html/0805.2745v3#Thmlemma1)
+这个阈值包含一致的 $G_Y(t)=o(Y\log^2 Y)$ 情形，通常的 Montgomery 对相关猜想会给出这个小阶界。实际 $\zeta$ 零点在整个长频带上的阈值仍是本定理的数论前提。结论覆盖 $\eta_n\log T_n\to a$ 且 $0<a<\infty$ 的情形。对固定有限支撑和固定正方差，本页后面的占据对角项下界给出一个更细的分辨率范围，归一化 Fejér 矩在该范围发散。 应用 [@conj-riemann-hypothesis] 并假设猜想 5 的精细渐近成立，Ford–Soundararajan–Zaharescu 的定理 1.4 推出相位和的抵消，再由定理 1.3 得出短区间素数结论。引理 1 用中心化对相关和的平移差来估计相位和。 [§1 与定理 1.3–1.4](https://arxiv.org/html/0805.2745v3#S1) · [引理 1](https://arxiv.org/html/0805.2745v3#Thmlemma1)
 
 ::: {.theorem #thm-ch34-montgomery-bounded-count-upper title="有界计数误差给出一致的对相关上界" lean="D5/S3/Analytic/Oscillation/MontgomeryCountUpper.pairSum_le_of_bounded_discrepancy"}
 取任意局部有限的正纵坐标谱，各纵坐标带正整数重数。沿用含端点的计数 $N(Y)$ 与有序对和 $G_Y(t)$，令 $c=1/(2\pi)$。若存在常数 $D$，使所有充分大的 $Y$ 满足 $|N(Y)-cY(\log(cY)-1)|\le D$，则对每个 $\varepsilon>0$，所有充分大的 $Y$ 和所有实数 $t$ 都满足
@@ -649,7 +649,7 @@ $$
 $(T,T+1]$ 中的零点高度只有有限多个。因此从 $T$ 向右有一段开区间，其内没有零点高度，且计数始终等于 $N_\zeta(T)$。取右极限保留误差上界和截止点处的全部重数。完整证明由 Lean 内核检查。
 :::
 
-**手工推导。** 在 RH 下，Carneiro、Chandee 与 Milinovich 的公式 (1) 和定理 2 在非零点高度给出 $|N_\zeta(T)-M(T)|\le C\log T/\log\log T$，其中 $C$ 为某个常数，$T$ 充分大。这个上界函数在充分大的高度连续，可以用右极限定理把它传到每个充分大的含端点截止高度。于是实际 ζ 纵坐标满足次对数条件，上述一致配对和上界适用。临界碰撞定理仍要求在长频带上取得一个严格低于 $2\pi c^2$ 的固定系数。[公式 (1) 与定理 2](https://arxiv.org/abs/1309.1526)
+**手工推导。** 应用 [@conj-riemann-hypothesis]，Carneiro、Chandee 与 Milinovich 的公式 (1) 和定理 2 在非零点高度给出 $|N_\zeta(T)-M(T)|\le C\log T/\log\log T$，其中 $C$ 为某个常数，$T$ 充分大。这个上界函数在充分大的高度连续，可以用右极限定理把它传到每个充分大的含端点截止高度。于是实际 ζ 纵坐标满足次对数条件，上述一致配对和上界适用。临界碰撞定理仍要求在长频带上取得一个严格低于 $2\pi c^2$ 的固定系数。[公式 (1) 与定理 2](https://arxiv.org/abs/1309.1526)
 
 在有限截断内，将每个重数展开成不同副本，并取端点互不重叠、纵坐标距至多为一的配对。记 $C(u)$ 为离第一端点 $\gamma_u$ 至多一的截断内副本数。沿用上面的有序配对和，则
 $$
