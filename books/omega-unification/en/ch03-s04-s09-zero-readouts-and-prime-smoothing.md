@@ -494,6 +494,16 @@ Let the direct route use $A$ for geometric time $T>0$. A second route concatenat
 
 An instrument restricted to the original frequencies can take two conditionally independent binary readings $Y_2,Y_4\in\{-1,1\}$ on the same displacement endpoint, with respective conditional means $\cos(2S)$ and $\cos(4S)$. The cosine product identity gives $\phi(6)=2\mathbb E(Y_2Y_4)-\phi(2)$, which also identifies $r$. With separately redrawn endpoints the product mean is just $\phi(2)\phi(4)$. Identifying the times of two orthogonal legs with these independent real increments calls for a test of the actual preparation and shared-endpoint measurement.
 
+`ARGUED` The choice of two frequencies on one endpoint changes the cost of detecting a very short second leg. Fix $T>0$ and independently repeat the route preparation. Take two conditionally independent third-harmonic readings on the same endpoint $S$. Each returns a sign with conditional mean $\cos(3S)$. The probability of opposite signs is
+
+$$
+p_r=\mathbb E[(1-\cos^2(3S))/2]=(1-e^{-27r/8})/4.
+$$
+
+The direct route always gives matching signs because it has $S\in(\pi/3)\mathbb Z$. A single mismatch detects the concatenated route. In $n$ independent records the false-positive probability is zero and the miss probability is exactly $(1-p_r)^n$. For $0<\epsilon<1$, the minimum number of records for this test to bring the miss probability down to $\epsilon$ is $\lceil\log(\epsilon)/\log(1-p_r)\rceil$. As $r\downarrow0$, its ratio to $32\log(1/\epsilon)/(27r)$ tends to one.
+
+The shared-endpoint second and fourth harmonics also recover $r$, but distinguishing the routes at fixed error probabilities in the same short-time limit takes more records. Set $z=e^{-3T/2}$. In the order $(++,+-,-+,--)$, the four probabilities under the direct route are $(3+5z,1-z,1-z,3-3z)/8$, all strictly positive. The concatenated route changes every cell probability by the same absolute amount $\delta=(1-e^{-27r/8})/8$. Write $P_0,P_r$ for the two single-record laws and set $D=\sum_j(P_r(j)-P_0(j))^2/P_0(j)=\delta^2\sum_j1/P_0(j)$. Independence and Cauchy–Schwarz bound the total variation for $n$ records by $\tfrac12\sqrt{(1+D)^n-1}$. Keeping both error probabilities at most $1/4$ requires total variation of at least $1/2$. Hence $n\ge\log 2/\log(1+D)$, of order $r^{-2}$. Conversely, threshold the observed frequency of two positive signs halfway between its predictions. The binomial variance bound gives a sufficient record count of the same order. The third-harmonic test gains precision because the direct route assigns exactly zero probability to opposite signs. This calculation assumes accurate calibration and the specified independence within a record.
+
 ### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
 
 At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
