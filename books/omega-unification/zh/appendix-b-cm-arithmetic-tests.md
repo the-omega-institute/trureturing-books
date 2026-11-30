@@ -313,7 +313,22 @@ $$
 
 设校正后的三维误差 $\xi$ 与另加的读数误差 $b$ 共享预算 $\|\xi\|^2+\|b\|^2\le\epsilon^2$，读数误差为 $A\xi+\lambda b$，这里 $\lambda>0$ 是另加误差的尺度。令 $W=AA^{\mathsf T}+\lambda^2 I$，用 $\|W^{-1/2}\cdot\|$ 量读数。两项倾斜读数之差单独测量 $e_2$ 方向，它给出 $E$ 上的最小增益平方 $1/(1+\lambda^2)$。当 $\lambda=10^{-6}$，这三项的增益平方亏损为 $1/1000000000001$，沿用同一标定和附加误差尺度，任取两个单位范数的平方探针所能达到的最小亏损在 $(3.96900\times10^{-9},3.96901\times10^{-9})$ 内。
 
-在此模型内作手工推导（`ARGUED`）。若已知的端点制备把横向坐标 $(v_1,v_2)$ 送到 $\sigma(v_1,v_2,0)$，其中 $\sigma>0$，则镜像端点 $(3/5,\pm4/5,0)$ 的两项倾斜读数之和同为 $3\sigma/5$，以 $(1+y)^2$ 的读数减 $(1-y)^2$ 的读数则分别为 $\pm4\sqrt{2}\,\sigma/5$。两项测试关于 $\gamma$ 都是偶函数，差值辨认的是制备写入节点权重的横向坐标。 [平方探针的增益计算与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266807327)
+在上述有限模型中，若制备把 $(v_1,v_2)$ 送到 $\sigma(v_1,v_2,0)$（$\sigma>0$），则镜像端点 $(3/5,\pm4/5,0)$ 的两项倾斜读数之和同为 $3\sigma/5$，以 $(1+y)^2$ 的读数减 $(1-y)^2$ 的读数则分别为 $\pm4\sqrt{2}\,\sigma/5$。两项测试关于 $\gamma$ 都是偶函数。 [平方探针的增益计算与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266807327)
+
+**手工推导／模型。** 用实际的黎曼 $\zeta$ 零点也能构造带符号的读数。取 $q_0=(4+3i)/5$，将同一个四元数门 $q\mapsto u q\bar u$（$u=(1+i+j+k)/2$）分别施加一次和两次。霍普夫读数 $qi\bar q$ 给出端点 $v_1=(7i-24k)/25$ 与 $v_2=(7i+24j)/25$。两者在记忆平面 $M=\operatorname{span}(i,j-k)$ 上的投影同为 $(7i+12j-12k)/25$，平方份额同为 $337/625$。沿 $j+k$ 的带符号系数 $b=\langle v,j+k\rangle/2$ 则依次为 $-12/25$ 和 $12/25$。
+
+令 $d=\log4$、$w=\log(5/4)$，取 $p(x)=(1-4x^2/w^2)_+^5$ 和 $g=(p''-p/4)/\|p''-p/4\|_2$。把已标定的 $b$ 编入两个偶测试 $|\widehat g(t)|^2(1\pm\cos(dt))$ 的权重 $(1\pm b)/2$，其中 $\widehat g(t)=\int g(x)e^{itx}\,dx$。在经典 RH 下，以解析重数计入正负纵坐标，将混合测试求和，记为 $F(b)$。 [@thm-ou-ch03-imported-rh]
+
+设 $R(s)=\int g(x)g(x-s)\,dx$。显式公式的两个极点项因 $\int g(x)e^{\pm x/2}\,dx=0$ 而消失。中心相关瓣的支撑半径为 $w<\log 2$。右侧平移相关瓣只在 $16/5<n<5$ 内给出非零的 $R(\log n-d)$，所以算术斜率仅来自 $4=2^2$。素数 $5$ 位于边界，相关值为零。写成
+
+$$
+F(b)=F(0)-b\left(\frac{\log2}{2}+J\right),\qquad
+J=\int_{d-w}^{d+w}\frac{e^{-s/2}R(s-d)}{1-e^{-2s}}\,ds.
+$$
+
+Gamma 修正满足 $0<J\le 25\sqrt5\,w/924<1/64$。用单位高度区间的计数界估计，$|\gamma|>10{,}000$ 对斜率的影响小于 $4\times10^{-8}$。因此完整读数和截断读数都给出 $(0.33247,0.34610)$ 内的端点读数差 $F(-12/25)-F(12/25)$。 [冻结的单位区间计数界](lean:D5/S3/Weil/ZeroData/ExplicitLargeHeightZeroCount.zetaZeroConfig_large_count_explicit)
+
+固定的读数测量的是实验室轴 $j+k$ 上的坐标。换用 $M'=\operatorname{span}(i,j+k)$，两个端点的平方份额仍为 $337/625$，但带符号投影已经不同。若装置只保留平方份额，同一轴上的补读无法决定哪个平面是记忆窗。 [显式公式、截断误差与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286062792)
 
 ### 短区间中的直接正性 {#sec-ou-appb-cm-short-support}
 
