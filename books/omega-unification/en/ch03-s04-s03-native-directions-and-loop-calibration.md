@@ -271,7 +271,7 @@ On the native rectangle put $h=\sin^2a\sin^2b$. The absolute difference of the c
 
 ### Which signs are missing from a catalogue of rays? {#ou-ray-gram-cycle-signs}
 
-For a fixed mirror pair, the [one- and two-operation criterion](#ou-ray-ternary-depth-classification) gives the minimum operation count for any positive separation. The [finite congruence obstruction](#ou-ray-congruence-obstruction) addresses whether the separation can reach one.
+For two labeled mirror catalogues in distinct oriented classes, the [one- and two-operation criterion](#ou-ray-ternary-depth-classification) gives the minimum operation count for a nonzero separation. The [finite congruence obstruction](#ou-ray-congruence-obstruction) addresses whether the separation can reach one.
 
 `ARGUED` With only projective overlaps $P_{ab}=G_{ab}^2$, the signed Gram matrix used above needs additional information. Join labels whose overlap is nonzero. Changing a spinor representative's sign switches all adjacent edge signs, while the product around any cycle stays fixed. Choose a spanning forest and choose representatives along its trees to make all tree inner products positive. Each remaining edge sign then equals the sign of its fundamental cycle with the tree. Thus the pairwise magnitudes and these cycle signs determine the catalogue up to an overall orthogonal map and individual representative signs. For an actual catalogue of rank at most four this supplies a sufficient set of additional readings. [Chien & Waldron](https://arxiv.org/abs/1312.5393)
 
@@ -349,7 +349,7 @@ $$
 [(u,-u),(v,-v)]=(u\times v,u\times v)
 $$
 
-where the second expression gives diagonal directions from anti-diagonal brackets. Conjugating the first pair simultaneously by the coordinate half-turns negates any two coordinates of $n$. Since its three coordinates are nonzero, these vectors span three-space. This gives the full anti-diagonal algebra, and its brackets give the full diagonal algebra. Together they span the six-dimensional Lie algebra of the product. Connectedness of the product gives the claimed closure by the closed subgroup theorem. [MIT 18.755](https://live.ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf)
+where the second expression gives diagonal directions from anti-diagonal brackets. Conjugating the first pair simultaneously by the coordinate half-turns negates any two coordinates of $n$. Since its three coordinates are nonzero, these vectors span three-space. This gives the full anti-diagonal subspace, and its brackets give the full diagonal algebra. Together they span the six-dimensional Lie algebra of the product. Connectedness of the product gives the claimed closure by the closed subgroup theorem. [MIT 18.755](https://live.ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf)
 
 For $h=(1+2i+3j+4k)/\sqrt{30}$ one has $2\cos(2\theta)=-28/15$. If $\theta/\pi$ were rational, this rational algebraic integer would have to be an integer, proving irrationality in this example. For each positive tolerance there is a finite program with outputs close to the scalar ray and to the $i$ ray, respectively. Its projective gap against the scalar reference approaches one. The required operation count and the existence of exact unit contrast require further analysis.
 
@@ -416,6 +416,8 @@ followed by comparison of $X$ with the coordinate ray $i$. The original and mirr
 
 The enumeration first selects intermediates that can be prepared together, representing each by its pair of mirror outputs. There are $71432$ unordered sets of three distinct new states obtainable in the first three steps. For each set of intermediates used as operands in the fourth operation, take the union of references that can coexist with those operands. Then enumerate ordered operands, including reuse of one state. This gives $98984$ outputs and $3052944$ distinct combinations of an output with a feasible reference. Exact integer-quaternion comparisons give the same stated maximum for both reference conventions.
 
+### Exact unit contrast at the native tetrahedral hub {#ou-ray-native-joint-subgroup}
+
 `ARGUED` The native hub $H=(1+i+j+k)/2$ permits an exact description of every output pair. In the ray group write $K=\{1,i,j,k\}$, identifying overall signs. This is the Klein four-group. The tetrahedral rotation group is $G=K\rtimes\langle H\rangle$, with cyclic quotient $G/K$ of order three. Each seed pair has inverse components in this quotient, so all output pairs lie in
 
 $$
@@ -456,6 +458,8 @@ $$
 On several independent inputs, the difference between the predictions of any subsequent test is likewise bounded by the total variation distance of the raw record laws, since the conditional probability of each output event lies between zero and one. This constraint uses only the passage of information between instruments and holds for any positive probability spectrum.
 
 On the rectangular star $h=q_+$ and its mirror, $xy=wz$ gives single-trial probability $p=\sin^2a\sin^2b$ on one preparation and zero on the other. The total variation distance of $M$ raw clicks is exactly $1-(1-p)^M$. Every record except the all-zero record occurs only on the first preparation. If false positives on the second are forbidden, declaring a positive after any click attains the smallest possible miss probability $(1-p)^M$. Thus as $a=b$ shrinks, the sample size at fixed miss level grows as $a^{-4}$. The logarithmic factor from the Poisson probe in the preceding comparison uses direct control of a continuous lag. Its gain and precision are additional physical inputs.
+
+### Native references for signed spinor comparisons {#ou-native-signed-spinor-reference}
 
 `ARGUED` If a separately prepared reference spinor is available, two native instructions attain the most sensitive signed comparison. Let $U,V$ be the two ordered completions and put $p=\sin a\sin b>0$. For a unit reference $E$ the absolute difference of its two $\kappa_\Omega$ readings is at most $|U-V|/2=p$, attained by taking $E$ parallel to $U-V$. The physical fourth corner $C$ gives a difference of $p^2$. Changing the reference can thus change the leading order of a short-edge measurement.
 
@@ -604,7 +608,7 @@ For front and middle insertions, reading $3$ is the state following the first ga
 
 `CERT` Take every Hopf image in the native orbit, join two images when their squared chord distance is strictly less than $32/125$, and group by connected component. Exact traversal under the gates gives $288$ spinors and $60$ distinct images. The distance graph has $12$ singleton components and $8$ components of six images each. Write $A,B,C,D'$ for four distinct components. The direct route reads $A,B,C$ and the broken route reads $A,B,A,D',C$, reducing to $A,D',C$.
 
-`ARGUED` Hence, for any insertions of inverse pairs into both programs giving the same final instruction count, at least one synchronized Hopf chord reaches $\sqrt{32/125}$. If all distances were strictly smaller, the synchronized vertices would be in the same components and the component records would agree at every tick, contradicting their distinct reduced paths. This lower bound covers nested insertions. Its optimality remains open.
+`ARGUED` Hence, for any insertions of inverse pairs into both programs giving the same final instruction count, at least one synchronized Hopf chord is at least $\sqrt{32/125}$. If all distances were strictly smaller, the synchronized vertices would be in the same components and the component records would agree at every tick, contradicting their distinct reduced paths. This lower bound covers nested insertions. Its optimality remains open.
 
 ### When does linearization amplify an error? {#ou-native-word-error-transport}
 
