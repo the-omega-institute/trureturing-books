@@ -241,8 +241,7 @@ $$
 以下代入为手工推导（`ARGUED`）。取 $M=1$，对 $x>0$ 得
 
 $$
-R_{d,1}(x)=\sum_{1\le n\le x}\Lambda(n)(1-\chi_d(n))
-\left(\frac1n-\frac1x\right)-\log x+1+\ell_d.
+R_{d,1}(x)=\sum_{1\le n\le x}\Lambda(n)(1-\chi_d(n))\left(\frac1n-\frac1x\right)-\log x+1+\ell_d.
 $$
 
 因此即使同余筛选消失，素数幂求和与二次权重仍在。对这里使用的奇素数 $d$，$\chi_d(n)=(n/d)$，且[展开常数的定义](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/NumberTheory/QuadField.lean#L32)得到 $\ell_d=\gamma_{\mathrm{EM}}-\operatorname{Re}(L'(1,\chi_d)/L(1,\chi_d))$，其中 $\gamma_{\mathrm{EM}}$ 为 Euler 常数。对实际参数中的 $d\equiv7\pmod8$，在 $K=\mathbb Q(\sqrt{-d})$ 中分裂的素数 $p\ne d$ 权重为 $0$，惰性素数的权重为 $2\log p$；分歧素数 $p=d$ 的权重为 $\log d$。这并非普通的 Chebyshev 余项。
@@ -250,8 +249,7 @@ $$
 这一区别直接进入算术体积与解析终局的连接。[`Data.remainder_eq`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L84)对可容许数据给出下式，证据为外部形式化源码（`EXT-LEAN`）。记 $a=D.a$、$h=\#D.\mathrm{thick}$、$t=\#D.\mathrm{tops}$，则
 
 $$
-\operatorname{rem}(D)=a\left[h\bigl(R_{d,N_0}(x)-R_{d,N_0}(x_1)\bigr)
-+tR_{d,1}(x_1)\right].
+\operatorname{rem}(D)=a\left[h\bigl(R_{d,N_0}(x)-R_{d,N_0}(x_1)\bigr)+tR_{d,1}(x_1)\right].
 $$
 
 体积上下界控制的正是这个组合。采用 Brox 的[固定模数素数定理终局](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L91)时，对固定 $d,N_0$ 的误差控制仍须覆盖这两个带扭曲的余项；把目标特征取平凡并不把它们变成无扭曲的素数计数。
@@ -260,7 +258,9 @@ $$
 
 ## 3.2 调和权配对矩比、倒高度亏损与兰道围道竖边界 {#sec-ou-3-2}
 
-把纵坐标差乘以 $\log T/(2\pi)$，就把平均零点间距渐近地归一为 $1$。在经典 RH 下（见 [@thm-ou-ch03-imported-rh]），蒙哥马利加权配对统计的傅里叶分布极限在频带 $|h|<1$ 上由原点的狄拉克质量与密度 $|h|$ 组成。在强度为 $1$ 的平稳标量行列式点过程模型中，取长度为 $1$ 的完全占据动量集 $E$，令核为 $k(r)=\int_E e^{2\pi i p r}\,dp$。由二点行列式得到相应的结构因子 $S(h)=1-|E\cap(E+h)|$。比较 $[0,1]$ 与 $[0,7/8]\cup[1,9/8]$。当 $1/4\le |h|\le 7/8$ 时，双区间的段内重叠长 $7/8-|h|$，跨段重叠长 $1/8$，两种占据都给出 $S(h)=|h|$。当 $0<|h|<1/8$ 时，每段各失去 $|h|$ 的重叠，间隙隔开了两段，故单区间与双区间分别给出 $|h|$ 与 $2|h|$。用局部配对统计检验这两种模型时，靠近原点的斜率能分辨它们。[H. L. Montgomery，*The Pair Correlation of Zeros of the Zeta Function*（1973），主定理](https://doi.org/10.1090/pspum/024/9944) · [动量集的重叠计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262450733) 若前三个正零点的位置已知而三个权重未知，三个选定时刻的相干功率就能还原正权重，任意确定性策略仅作两次读数总会留下歧义。 [三次反演与精度](appendix-a.md#sec-ou-appa-three-coherent-powers)
+把纵坐标差乘以 $\log T/(2\pi)$，就把平均零点间距渐近地归一为 $1$。在经典 RH 下（见 [@thm-ou-ch03-imported-rh]），蒙哥马利加权配对统计的傅里叶分布极限在频带 $|h|<1$ 上由原点的狄拉克质量与密度 $|h|$ 组成。在强度为 $1$ 的平稳标量行列式点过程模型中，取长度为 $1$ 的完全占据动量集 $E$，令核为 $k(r)=\int_E e^{2\pi i p r}\,dp$。由二点行列式得到相应的结构因子 $S(h)=1-|E\cap(E+h)|$。比较 $[0,1]$ 与 $[0,7/8]\cup[1,9/8]$。当 $1/4\le |h|\le 7/8$ 时，双区间的段内重叠长 $7/8-|h|$，跨段重叠长 $1/8$，两种占据都给出 $S(h)=|h|$。当 $0<|h|<1/8$ 时，每段各失去 $|h|$ 的重叠，间隙隔开了两段，故单区间与双区间分别给出 $|h|$ 与 $2|h|$。用局部配对统计检验这两种模型时，靠近原点的斜率能分辨它们。[H. L. Montgomery，*The Pair Correlation of Zeros of the Zeta Function*（1973），主定理](https://doi.org/10.1090/pspum/024/9944) · [动量集的重叠计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262450733)
+
+**ARGUED**　相位和还给出一个有限反演问题。固定前三个正零点纵坐标 $\gamma_1,\gamma_2,\gamma_3$，记 $Z(t)=\sum_{j=1}^3p_j e^{it\gamma_j}$，其中 $p_j>0$ 且 $\sum_jp_j=1$。在三个选定时刻，功率 $|Z(t)|^2$ 足以还原权重。即使根据第一次读数确定性地选取第二个时刻，两次读数仍可能对应不同权重。 [三次反演与精度](appendix-a.md#sec-ou-appa-three-coherent-powers)
 
 接下来用全局权重考察相位抵消。若要量化零点相位和 $Z_T(t) = \sum_{0 < \gamma \le T} w_\gamma e^{i\gamma t}$ 在多大时间窗口内绝不会重新同步回峰（即 $1 - |Z_T(t)|$ 保持严格正下界），最自然的全局权选法是**临界线调和权**。对所有满足 $0 < \gamma \le T$ 的正零点纵坐标，按解析重数 $m_\gamma$ 赋权
 
