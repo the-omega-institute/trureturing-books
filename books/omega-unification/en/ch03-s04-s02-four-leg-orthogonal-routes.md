@@ -741,6 +741,16 @@ $$
 
 This follows by inverting the Gram matrix of $p,r$ and subtracting $\|q_\parallel\|^2$ from one. Every point on this circle gives a unit $q$ with the required overlaps and an exact right junction. The largest spherical distance between two such middle vertices is $2\arcsin\rho$, attained at opposite points of the circle. Consequently equal endpoints, equal log time and equal constant-speed arrival time can still leave a continuum of intermediate preparations.
 
+Can a Hopf-axis measurement locate the middle spinor left undetermined by the clock? Assume that the order of the two measured leg lengths is known. Write their overlaps as $u=\cos a$ and $z=\cos b$. Suppose the measured direction is the unit imaginary quaternion $n=qi\bar q$. Take any unit representative $e$ on its fiber, so all candidates there have the form $q=e\cos\phi+(ei)\sin\phi$. The measured overlaps give two linear equations with rows $(p\cdot e,p\cdot ei)$ and $(r\cdot e,r\cdot ei)$ and right-hand side $(u,z)$. Their determinant has the frame-independent form
+
+$$
+\Delta(n)=\tfrac12\big[(pi)\cdot r+(np)\cdot r\big].
+$$
+
+Indeed, with $Jx=xi$ and $L_nx=nx$, the real orthogonal projection onto the fiber plane is $\Pi_n=(I-L_nJ)/2$. Its oriented area form evaluates on $p,r$ as $(J\Pi_np)\cdot r$, giving the formula. When $\Delta(n)\ne0$ the equations determine the unique candidate, and unit norm tests whether the data are consistent. For exact data with $\Delta=0$ the equations cut the unit circle by a line and can give two solutions. Writing $B=\operatorname{Im}(r\bar p)$, the singular directions obey $n\cdot B=-(pi)\cdot r$, a circle or a limiting point on the Hopf sphere.
+
+For an explicit ambiguity take $p=1$, $r=w+s j$ with $w=uz$ and $s=\sqrt{1-w^2}$. Put $C=(z-wu)/s$ and choose $X>0$, $Y=-XC/u$ so that $X^2+Y^2=1-u^2-C^2$. The positive right-hand side is the squared circle radius above. Both $q=u+Xi+Cj+Yk$ and $q'=u-Xi+Cj-Yk$ give the same ordered overlaps and the same Hopf axis. The $j$ component of that axis is $2(XC+uY)=0$ and its other components are unchanged under the paired sign change. A second measured body axis not parallel to $i$ resolves this ambiguity: two such images determine the full proper rotation by quaternion conjugation. Its two lifts have opposite signs, and the prescribed positive first overlap selects one.
+
 ## Linear readouts of open and closed paths {#ou-linear-right-observers}
 
 `ARGUED` What can a finite-dimensional linear detector preserve under every right replacement? Fix a base axis and consider **closed** routes in the continuous-preparation model. Assume the detector returns a matrix on a fixed complex inner-product space, is invariant under each allowed right replacement, multiplies matrices under concatenation, and returns the identity on a zero-time wait. Assume also that its readings on positive-lift loops tend to the identity as their cost decreases to zero. By the preceding classification its reading depends only on the total cost $t$ and the lift bit $b\in\{0,1\}$. Both bits occur at every $t>0$ by the endpoint reach construction, which allows arbitrarily many legs. The detector has exactly the form
