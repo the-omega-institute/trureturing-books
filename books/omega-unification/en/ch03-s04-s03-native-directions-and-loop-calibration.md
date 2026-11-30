@@ -67,6 +67,14 @@ $$
 
 This lower bound applies to native words of arbitrary length when each word is recorded as a single endpoint leg.
 
+One can determine the optimal leading constant for the native clock. In fact $4N\mid uv$. If $P,R$ both have odd entries, $\|P\|^2=4N$ gives odd $N$ by reduction modulo $8$. Both $u,v$ would be odd, contrary to $2N\mid uv$. If both vectors have even entries, the bracket in the identity for $uv$ is divisible by $4$. In the mixed case take $P$ odd and $R=2D$. Now $N$ is odd, $u$ is odd and $v$ is even. Since $\|D\|^2=N$, the coordinate sum of $D$ is odd, hence $P\cdot R\equiv2\pmod4$. Adding $2(u+v)$ makes the bracket divisible by $4$ again. Thus the two positive clock deficits $u/(2N),v/(2N)$ have mean at least $1/\sqrt N$. Convexity of $-\log(1-x)$ gives the sharper bound
+
+$$
+T/K\geq-2\log(1-1/\sqrt N)\geq-2\log(1-1/(2H)).
+$$
+
+For equality at fixed norm, take $n\geq1$, $x=n+1$, $y=n$ and $B=(x^2,xy,xy,y^2)$. Its coordinates are primitive, its height is $H_n=x^2$ and its norm is $M=x^2+y^2$. Read each leg as one word. The native involutions $q\mapsto kq(-j)$ and $q\mapsto iq(-k)$ swap the two columns and the two rows, respectively, of the coordinates arranged in a square. Take their images of $B$ as the first and last vertices. All three vertices have height $H_n$. Each adjacent normalized overlap is $s=2xy/M=1-1/M$, and the endpoint overlap is $s^2$, so the corner is exactly right and $T/K=-2\log(1-1/M)$. This attains the norm bound for every $n$. As $H_n/M\to1/2$ and $H_{n+1}/H_n\to1$, the minimum over native word corners of height at most $H$ satisfies $\lim_{H\to\infty}H T_{\min}(H)/K=1$.
+
 ## 3.4.1.1.3.2 Closed gate words at fixed elapsed time {#calibration-ou-native-clock-loops}
 
 `ARGUED` Reading the intermediate instructions can change a Hopf phase even when a whole word acts as the identity. Use gate $30$, with left rotor $L=(1+i+j+k)/2$ and right rotor $\bar L$, so it sends $q$ to $LqL$. Three repetitions restore every input since $L^3=-1$. At input $q=1$ put $u=(i+j+k)/\sqrt3$. The gate visits $1,L^2,L^4,1$ in order, advancing each time through the short arc of angle $2\pi/3$ on the oriented great circle $e^{tu}$. Along that circle the reference Hopf connection reads $\langle u,i\rangle\,dt=dt/\sqrt3$. One full word has
