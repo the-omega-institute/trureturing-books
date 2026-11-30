@@ -922,6 +922,24 @@ $$
 
    这个差别会影响联合驻定点。固定第二条截止 $B=(65/3)bb^\top$，其中 $b=(I-H)Hu$。在原点，$\log\det(I-H-\sigma A_r-\tau B)$ 的两个一阶偏导数分别在三个模型中取相同的值，因为 $A_r$ 的对角元由同频读数确定。四个极点之和为零，故对次数至多为三的多项式 $p$ 作拉格朗日插值，得到 $[z^2]p=\sum_i\lambda_i p(\lambda_i)/P'(\lambda_i)$。于是混合曲率为 $-(65/3)\|[z^2]f_r\|^2$，在 $r=2,3,4$ 时分别为 $0,-4,-2$。取 $D=\operatorname{tr}(GA_2GA_2)$、$E=\operatorname{tr}(GBGB)$ 和 $\epsilon=1/[2(1+D)]$。给三者加入同一个二次背景，用线性项抵消共同梯度，背景的 Hessian 取为 $\operatorname{diag}(1+D,E+\epsilon)$。秩二时总 Hessian 为 $\operatorname{diag}(1,\epsilon)$，原点是严格局部极小。秩三、四时两个对角元之积至多为 $(1+D)\epsilon=1/2$，因为 $\operatorname{tr}(GA_rGA_r)\ge0$。混合曲率的平方更大，故两者的原点都是鞍点。这个背景是算例的输入。在壳上还须从同一作用量导出它与两条截止。[共同背景、任意参考频率的秩判据与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3319#issuecomment-7251581164)
 
+设 $B,C$ 是固定测度下 $n\ge5$ 维高斯模型的实对称截止，两条截止的有序作用从同一端口 $p$ 生成全空间。给定所有实系数 $a,b$ 对应的全频端口预解式 $p^\top(zI-aB-bC)^{-1}p$、两条单截止行列式，以及至多 $2n-4$ 阶的有序矩 $p^\top w(B,C)p$，即可确定 $\Gamma(s,t)=\tfrac12\log\det(I+sB+tC)$ 的混合曲率。对 $\partial_s\Gamma$ 中的逆矩阵再求导，得 $\Gamma_{st}(0,0)=-\tfrac12\operatorname{tr}(BC)$。
+
+取 $d=n-3$，令 $P$ 为到 $K_d=\operatorname{span}\{w(B,C)p:|w|\le d\}$ 的正交投影，$Q=I-P$。从词向量中选出基矩阵 $V$，则 $P=V(V^\top V)^{-1}V^\top$。对 $X,Y\in\{B,C\}$，所需的 $V^\top V$、$V^\top XV$ 和 $V^\top XYV$ 都由至多 $2d+2$ 阶的矩给出。按 $P,Q$ 分块取迹，得到
+$$
+\operatorname{tr}(XY)=L_{XY}+\operatorname{tr}((QXQ)(QYQ)),\qquad L_{XY}=2\operatorname{tr}(PXY)-\operatorname{tr}(PXPY).
+$$
+其中 $L_{XY}$ 由上述矩确定。若 $h=\operatorname{rank}Q>0$，记 $\tau_X=\operatorname{tr}(X)-\operatorname{tr}(PX)$、$R_X=QXQ-\tau_XQ/h$，则余块迹积为 $\tau_B\tau_C/h+\operatorname{tr}(R_BR_C)$。把 $R_B,R_C$ 的矩阵元排成 $b_i,c_i$，拉格朗日—格拉姆恒等式给出 $\|R_B\|_F^2\|R_C\|_F^2-\operatorname{tr}(R_BR_C)^2=\sum_{i<j}(b_ic_j-b_jc_i)^2$。两条单截止行列式给出一次迹和平方迹，在分块公式中取 $X=Y$ 即可算出这个界所需的两个范数。$h=1$ 时两个中心化余块都为零，缺项就是 $\tau_B\tau_C$。$h=0$ 时缺项为零。[《Omega Math》§12.3](https://github.com/the-omega-institute/trureturing-books/blob/0542ba2507af69494c4ed7673bd88993a313d36a/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#L198)
+
+余下情形为 $h=2$。若某一步停止增长，$K_j$ 就会同时在两条截止下不变，故到深度 $d$ 为止每步恰增一维。令 $K_{-1}=0$。对 $1\le j\le n-2$，$B+aC$ 从 $K_{j-1}/K_{j-2}$ 到 $K_j/K_{j-1}$ 的诱导映射至少有一个非零系数，每步至多排除一个斜率 $a$。因此在 $1,\ldots,n-1$ 中总能选出一个 $a$，使 $p,(B+aC)p,\ldots,(B+aC)^{n-2}p$ 线性无关。相应预解式至少有 $n-1$ 个可见本征值，按重数至多缺一个，由总迹 $\operatorname{tr}(B)+a\operatorname{tr}(C)$ 补齐。对本征值求平方和，便得到 $2a\operatorname{tr}(BC)=\operatorname{tr}((B+aC)^2)-\operatorname{tr}(B^2)-a^2\operatorname{tr}(C^2)$。
+
+这个阶数可以由一对有理矩阵取到。置 $r=n-5$，取标准正交基 $x_0,\ldots,x_r,u,v,h_1,h_2$ 和端口 $p=x_0$，设 $B=3I+D$、$C_\sigma=3I+E_\sigma$，其中 $\sigma=\pm1$。每条边填入两个对称矩阵元，权重默认为 $1$，括号内另注权重，其余矩阵元取零。
+$$
+\begin{array}{c|l}D&x_ix_{i+1}\ (0\le i<r),\quad x_ru,\quad vh_1,\quad h_1h_2\ (1/2)\\ E_\sigma&x_rv,\quad uh_1\ (-1),\quad h_1h_2\ (\sigma/2)\end{array}
+$$
+沿 $D$ 的链可逐点生成至 $u$，再用 $E_\sigma x_r=v$、$E_\sigma u=-h_1$、$Dh_1-v=h_2/2$ 得到其余基向量。$aD+bE_\sigma$ 保持 $x_0,\ldots,x_r,au+bv$ 的张成空间，并把 $au+bv$ 送到 $(a^2+b^2)x_r$。它在该空间上的作用与 $\sigma$ 无关，故全频端口预解式相同。翻转 $h_2$ 共轭两条 $C_\sigma$，故单截止行列式也相同。将有序矩展开为闭合游走，任何经过变号边的游走都要到达 $h_2$ 再返回，至少需要 $2r+6=2n-4$ 步。
+
+只有共有边 $h_1h_2$ 对 $\operatorname{tr}(DE_\sigma)$ 有贡献，故 $\operatorname{tr}(BC_\sigma)=9n+\sigma/2$。五维时，两模型在五阶及以下的读数相同，混合曲率分别为 $-91/4$ 和 $-89/4$。用于壳模型时，仍须从同一配分函数导出两条实际尺度截止、混合二阶接触项和其余阈值贡献，并确定哪些物理读数给出这些有序矩。
+
 沿一条截止方向，真空频率的三阶读数可以补足低阶读数留下的曲率缺口。取有限实高斯模型，固定可见块 $A$、端口耦合 $B$ 与测度。令实对称隐藏块变为 $C+\theta D$，其中 $(C,B)$ 可控，$D=VV^\top$ 的秩至多二，$V$ 不足两列时补零列。记 $R_s=(sI-C)^{-1}$、$G_\theta(s)=B^\top(sI-C-\theta D)^{-1}B$、$Q_\theta=I-A-G_\theta(1)$，并假定 $I-C\succ0$、$Q_0\succ0$。精确的未扰动响应给出极点与留数。在谱投影 $P_\lambda$ 对应的极点处，$G^{(1)}(s)$ 的二重极点系数为 $B^\top P_\lambda D P_\lambda B$。由于 $P_\lambda B$ 满射到该特征空间，这个系数与留数共同确定 $D$ 在该对角块上的迹。各块的迹除以 $1-\lambda$ 后相加，得到 $a=\operatorname{tr}(R_1D)$。
 
    对端口方向 $x$，记 $M=V^\top R_1V$、$u=V^\top R_1Bx$，并令 $m_j=x^\top G^{(j+1)}(1)x/(j+1)!=u^\top M^ju$（$j=0,1,2$），其中各阶导数均在 $\theta=0$ 处取值。对 $u,Mu$ 用实拉格朗日—格拉姆恒等式，得到 $m_0m_2-m_1^2$ 恰为 $M$ 在未归一化基 $u,(-u_2,u_1)^\top$ 下的合同矩阵的非对角元平方。两个对角元是 $m_1$ 与 $am_0-m_1$。当 $m_0>0$ 时，取行列式即得下式。[《Omega Math》§12.3](https://github.com/the-omega-institute/trureturing-books/blob/8a07deb51bef107d858e2b6eb918f28abcbc8481/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#L198)
