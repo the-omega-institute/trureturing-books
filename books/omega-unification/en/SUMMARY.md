@@ -13,6 +13,8 @@
     - [3.4.1.1.2 Geometry and Timing of Four-Leg Orthogonal Routes](ch03-s04-s02-four-leg-orthogonal-routes.md)
     - [3.4.1.1.3 Native Directions and Loop Calibration](ch03-s04-s03-native-directions-and-loop-calibration.md)
     - [3.4.1.1.4 Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md)
+    - [3.4.1.1.5 Integer Squares and Spinor Reconstruction](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
+    - [3.4.1.1.6 Periodic Probes and Rotation Axes](ch03-s04-s06-periodic-probes-and-rotation-axes.md)
 
 # Volume II Question 1: Gauge Crossing, Kinetic Traces, and Higgs Portals
 
@@ -52,6 +54,7 @@
 
 - [Coda Why Honest Boundaries Outweigh Premature Unification](coda.md)
 - [Appendix A Replay Repository Architecture, Core Scripts, and Certificate Index](appendix-a.md)
+  - [A.2 Exact Shell Projection on Nine Integer Sites](appendix-a-shell-projection.md)
   - [A.3 Chapter-by-Chapter Index of Core Replay Scripts and Certificates](appendix-a-core-replay-certificates.md)
   - [A wall-site source on the nineteen-site Gaussian shell](appendix-a-gaussian-wall-source.md)
   - [Rational Inputs and Exact Right Turns of Native Gates](appendix-a-rational-orthogonal-gates.md)

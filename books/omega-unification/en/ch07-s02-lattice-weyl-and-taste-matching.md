@@ -177,6 +177,30 @@ Keep the same flat color field and bound the weak plaquette defect by $\epsilon$
 
 The positive rank is constant on the connected twist torus, so the four sign twists now give the center character $(-1)^{4r}=+1$ in each standard block. Constructing a local, gauge-equivariant four-dimensional chiral measure on general admissible $G_6$ gauge fields remains open.
 
+A common frame over a family of backgrounds can face a winding obstruction. Take six labeled sites and let $[q]\in\mathbb{RP}^3$ be the ray of a unit quaternion, with $R_q a=qaq^{-1}$ on imaginary quaternions. In the covering group, write $V=z^{-3}U$ and $C=z^4S$. Both descend to $G_6$ and act on the lepton and quark doublets as $V$ and $C\otimes V$, respectively. Set
+$$
+(a_1,a_2,a_3)=\left(\mathbf i,\frac{3\mathbf i+4\mathbf j}{5},\frac{3\mathbf i+4\mathbf k}{5}\right),\qquad u_0=1,\quad u_j([q])=\frac{3+4R_qa_j}{5}\quad(1\le j\le3).
+$$
+On sites $0,\ldots,3$ the quark projector has blocks $u_ju_k^*/4$ tensored with the color identity. The lepton projector sets all four $u_j$ to $1$. In each sector add one full copy on each of sites $4,5$. The map $v\mapsto(u_jv/2)_{j=0}^3$ is an isometry, so each projector selects three tastes and $I-2P$ has a unit gap about zero. Use $[1]$ as the reference. The quark sector aligns continuously on its own using $C_j=I_3$ and $V_j=u_j([q])u_j([1])^*$ on the first four sites and the identity elsewhere. The lepton sector uses the identity. At any fixed $[q]$, taking $C_j=I_3$ and $V_j=q$ at every site aligns both sectors exactly.
+
+The three reference directions determine a rotation. For their Gram matrix $G=A^\top A$, where $A$ has columns $a_j$, the Bargmann–Gram closure identity gives
+$$
+\det G=1+2\left(\frac35\cdot\frac9{25}\cdot\frac35\right)-\left(\frac9{25}+\frac{81}{625}+\frac9{25}\right)=\frac{256}{625}.
+$$
+The product of the two largest singular values of $A$ is at most $\|A\|_F^2/2=3/2$, so $\sigma_{\min}(A)\ge32/75$. [Omega Math §6.4](https://github.com/the-omega-institute/trureturing-books/blob/18484b1628acf4ba7beb044b88446748343c5493/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md#L194)
+
+For a continuous choice of one common $G_6$ element per site, let $E$ be the largest operator-norm difference between the transformed reference projector and the target projector over both sectors and all backgrounds. The lepton $j0$ block gives $\|V_j-V_0\|\le4E$. Replacing $V_j$ by $V_0$ in the quark $j0$ block gives
+$$
+\left\|C_jC_0^*\otimes V_0u_j([1])V_0^*-I_3\otimes u_j([q])\right\|\le8E.
+$$
+Compress to a color eigenline of $C_jC_0^*$ with eigenvalue $\lambda$. Both weak matrices have normalized trace $3/5$, so $|\lambda-1|\le40E/3$. Removing this phase and multiplying by $5/4$ to recover the imaginary directions gives $\|V_0a_jV_0^*-R_qa_j\|\le(5/4)(8E+40E/3)=80E/3$. For $D=R_q^{-1}\operatorname{Ad}_{V_0}$, the Frobenius norm of $(D-I)A$ bounds
+$$
+\|D-I\|\le\frac{\sqrt3(80E/3)}{32/75}=\frac{125\sqrt3}{2}E.
+$$
+If $E<4/(125\sqrt3)$, this norm is below $2$, so $D$ avoids half-turns and has a unique continuous unit-quaternion lift $d$ with positive real part. Then $W=V_0d^{-1}$ would be a continuous $U(2)$ lift of $R_q$.
+
+On the unit hemisphere $q=x+y\mathbf i+z\mathbf j$ with $x\ge0$, such a lift must have the form $W([q])=\alpha(q)q$ with $\alpha(q)\in U(1)$, since scalar matrices are the kernel of the conjugation action. Antipodes on the equator give the same ray, so $\alpha(-q)=-\alpha(q)$. A continuous boundary argument changes by a fixed odd multiple of $\pi$ over each half-turn. The full winding is therefore odd, whereas a phase defined on the disk has boundary winding zero. Thus every continuous common frame has $E\ge4/(125\sqrt3)$ in this finite model. For the interacting theory, the principal-connection action still has to yield the actual low-mode family and select three generations, together with a local, gauge-equivariant Weyl measure and control of the weak-coupling continuum limit. [Chapter 15, Question 2](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q2-interacting-chiral-lattice)
+
 **Index values at fixed sector count.** Fix a symmetrically ordered two-link comparison kernel at $m=139/40$ and fixed $1\le\lambda\le100$. Take positive integers $B,M$ with $5$ coprime to $M$. On a periodic box with all four sides equal to $5M$, take constant plaquette turns in the order $12,13,14,23,24,34$,
 $$
 \frac{(1,Mx,My,Mz,Mw,0)}{M^2},
