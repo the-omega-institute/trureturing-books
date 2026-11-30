@@ -278,6 +278,14 @@ $$
 
 The rotations taking $n_0$ to $n_3$ and $n_1$ to $n_4$ must be half-turns since the other tetrahedral rotations have angle at most $2\pi/3$. Let $u,v$ be the projections of $n_0,n_1$ on the respective half-turn axes. Both squared lengths equal $(1+c_3)/2$. The residual relation becomes $(1-s)(n_0+n_1)=2(v-su)$. Its squared norm would require $1=1+s^2$ for orthogonal axes or $1=(1\pm s)^2$ for coincident axes. The three tetrahedral half-turn axes are mutually perpendicular and $0<s<1$, exhausting the possibilities. The bound $1/8$ is sufficient for the exclusion.
 
+A native gate experiment can nevertheless make every local turn exactly right at arbitrarily small scale. For any $0<s=\cos a<1$, apply the four single instructions $30030,14,65,30030$ in that order. Choose $A,B>0$ with $A^2+B^2=1$ and $AB=s/(2+s)$. Put $r^2=(1-s)(2+s)/2$ and start at the unit quaternion $q_0=\sqrt{1-r^2}+r(Ai+Bj)$. Each gate acts by conjugation. The five successive imaginary directions in the $(i,j,k)$ frame are
+
+$$
+(A,B,0),\ (0,A,B),\ (-B,0,A),\ (-A,-B,0),\ (0,-A,-B).
+$$
+
+For separations of one, two, three and four legs, the corresponding spinor inner products are $s,\ s^2,\ s^2+s-1,\ s^2$. Hence the four legs have the same prescribed length and all three turns are exactly right. Both three-leg readings miss $s^3$ by $-(1+s)(1-s)^2$, of order $a^4$. The entire route ends at overlap $s^2$, so its direct logarithmic clock reads **exactly half** the four-leg sum for every $0<s<1$. Each two-leg observer sees the calibrated equality throughout the sequence. An observer comparing the whole path to its direct arc sees the factor of two. The construction uses real initial spinors and the stated logarithmic reading.
+
 `MODEL` Can the full parallel transport around a triangle certify that its corner is right? Fix two acute leg angles $a,b$ in an oriented great two-sphere of the unit spinor sphere. Use round Levi-Civita transport along each leg and return by the direct short arc. Write $Z$ for the cosine of the interior angle, $\Phi$ for the spherical area and $k=\tan(a/2)\tan(b/2)$. For a positive orientation and a nondegenerate turn the tangent plane rotates by $\Phi$ and the normal to the two-sphere is fixed. The spherical triangle formula gives
 
 $$
