@@ -485,4 +485,16 @@ $$
 
 The coefficients satisfy $\sum b_k=0$ and $\sum kb_k=0$. Substituting the chapter's [short-delay expansion for paired zeros](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) cancels both the $|t|\log(1/|t|)$ term and the constant term proportional to $k$. The leading remainder is $(A/2)|t|\sum_{k=1}^6kb_k\log k$, where the sum equals $(3/16)\log(65536/28125)$. The finitely many harmonic remainders all have the stated error order. Boundedness of the label contrasts gives continuity of the full-spectrum reading in the gain. For $a=1/2,u=25$ the preceding enclosure gives $\Delta_{25}(1)<0$, while the contrast is positive at sufficiently small positive gain. At least one gain $0<h<1$ therefore gives equal readings for the two return classes.
 
+`ARGUED` How much zero bandwidth does an instrument need to read the positive full-spectrum signal at small phase gain? Put $t=\pi h/3>0$ and $L=\log(1/t)$. Accept the labels $|\gamma|\le H$ and renormalize, writing $\Delta_{u,H}(h)$ for the resulting contrast. Keep the center $u$ and width $a$ fixed. If $tH/L\to c\in(0,\infty)$, then
+
+$$
+\lim_{t\downarrow0}\frac{\Delta_{u,H}(h)}{At}
+=\frac{3}{32}\log(65536/28125)-\frac{3}{16\pi c},
+\qquad A=a/Z_a(u).
+$$
+
+Hence for $c>2/(\pi\log(65536/28125))$ the truncated spectrum eventually gives a positive contrast, and for $0<c<2/(\pi\log(65536/28125))$ it gives a negative one. The phase bandwidth $tH$ grows logarithmically on this discrimination scale.
+
+Pair the signed ordinates in the rejected tail. Their normalized weight at a positive height is $2A/\gamma^2+O(\gamma^{-4})$. The positive zero count $N(x)=x(\log(x/(2\pi))-1)/(2\pi)+O(\log x)$ gives a nonoscillatory tail mass of $A(\log(H/(2\pi))+1)/(\pi H)$ to leading order, with error $O(\log H/H^2)$. Multiplying by the gate contrast's constant harmonic $b_0=3/16$ produces the second term of the limit. For each $1\le k\le6$, integrating $\cos(ktx)$ against the smooth weighted density by parts gives $O(\log H/(tH^2))$. Stieltjes integration by parts against the counting error bounds its boundary and derivative terms by $O(\log H/H^2+t\log H/H)$. Both contributions are $o(t)$ at the specified scale. The kernel remainder contributes only $O(\log H/H^3)$. Subtract this tail from the full contrast above. The accepted mass tends to one, so its renormalization preserves the limit. At the critical constant this limit is zero and the leading term alone gives no sign.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
