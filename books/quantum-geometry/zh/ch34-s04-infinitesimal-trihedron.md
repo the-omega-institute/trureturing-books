@@ -61,6 +61,17 @@ $$
 
 取 $g=\ell=1$，第 $1$ 和第 $10000$ 枚正零点的区间复算给出归一化时间约为 $4.34595$ 和 $4.36682$。沿用同一个球面原胞作路径比较时，钟读数还要由给定度规和加速度预算决定。[@conj-riemann-hypothesis] · [@thm-cayley-critical-line-criterion] · [两条路径的极值计算与零点区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7265689636)
 
+**位置读出（手工推导）。** 如果观察仪的空间装架未知，还能分辨直弧与两段墙弧吗？以各自路径的累计弧长除以该路径的总弧长，得到归一化时间 $t\in[0,1]$。取这个参数，使直弧匀速扫过 $d(\epsilon)=\arccos(\cos^2\epsilon)$，两段墙弧各在半个时段内匀速扫过 $\epsilon$。这是位置读出的时间标定，可把 [§38.18 的等长太极双弧](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2) 的归一化弧长用作共同参数。每条候选路径内所有读出共用一个未知的保向旋转。若只读起止位置，两条路径完全等价。若保留间隔为 $0<f<1$ 的两次有序位置读出，直路两方向的夹角是 $f\,d(\epsilon)$，墙路的最小夹角是 $d(f\epsilon)$，由跨枢点且对称的时间窗达到。因为 $d$ 严格凹，两角严格不同。把两组方向各自的和与差对齐，得两种读出的最小联合欧氏距离 $2\sqrt2\sin((d(f\epsilon)-f\,d(\epsilon))/4)$。当 $\epsilon$ 趋零，其首项是 $f(1-f^2)\epsilon^3/12$，联合噪声小于此距离的一半即可区分。
+
+同样两次读出，若观察者只存第一方向上的平方投影份额，最不利窗口的读数差降为 $f^2(1-f^2)\epsilon^4/3+O(\epsilon^6)$。若保留起点、枢点时刻与终点三次位置向量，则在同一未知装架下，联合距离恢复到 $\epsilon/\sqrt3+O(\epsilon^3)$。一阶上，直路与墙路的中心化切平面坐标在端点差方向上重合。墙路另有垂直于该方向的分量，其系数正比于 $(1,-2,1)$，任何小装架变化只能平移或旋转直路的共线坐标。三点的这个分量保留了转弯信息。 三次读出的最小值由固定端点差轴、将 $2v m+B$ 转到 $m$ 方向的保向旋转达到，其中 $m=(A+C)/\lVert A+C\rVert$、$v=\cos^2(d(\epsilon)/2)$。 [距离和取等条件的推导](https://github.com/the-omega-institute/trureturing-books/pull/4250#%E8%AE%BA%E8%AF%81%E4%B8%8E%E5%A4%8D%E7%AE%97)
+
+若仪器为每次向量读出规定同一个欧氏误差上限，比较时应取各次误差的最大值。设 $c=\cos(d(\epsilon)/2)$，$\gamma$ 为墙路枢点与直弧中点的夹角。对 $0<\epsilon\le\pi/2$，起点、枢点与终点这三次读出已经达到最优距离
+$$
+\frac{2c\sin(\gamma/2)}{\sqrt{1+c^2+2c\cos(\gamma/2)}}
+=\frac{\epsilon}{2\sqrt2}+O(\epsilon^3).
+$$
+平均两个端点的误差向量，得到关于直弧中点的约束。绕端点差轴转动直弧，使枢点和两个端点的误差相同，即达到这个下界。同一配准在沿路其他时刻的误差都不超过这个值，所以增加采样也无法提高逐次误差的锐混淆半径。固定共同采样排程后，锐混淆半径等于上式距离的一半。把最近两份清洁记录的每对位置向量在环境欧氏空间中取中点，即达到该半径。例如取 $\epsilon=\pi/2$ 并在 $0,1/2,1$ 采样，最优距离是 $2/\sqrt{10}$，相应半径为 $1/\sqrt{10}$。若使用整份记录的联合欧氏误差预算，最优小弧排程把约一半读数放在枢点，其余尽可能均分到两端。允许重复读数时，最优距离平方的 $\epsilon^2$ 系数随读数次数 $n$ 以 $n/8$ 为首项，确值取决于端点次数能否平分。 [最优排程、取等条件和复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270497399)
+
 ## 29.5.2 公平平方撑起品红球面帽：吉拉尔角超与万曲率之母 {#sec-ch34-4-2}
 
 为什么顶盖不能是一块平平展展的欧氏三角形，而必须向外鼓成一块弯曲的**品红色球面帽 $\triangle_{\mathrm{sph}} ABC$**？答案正是[第 27 章](ch31-quantum-fairness.md)和[第 28 章](ch32-unified-field-and-meta-unification.md)确立的**单位模方公平律 $\|\mathbf{x}\|^2 = 1$**！
@@ -100,6 +111,16 @@ $$
    若选棱顶 $\mathbf B$ 作探针，垂直分量正好是 $\sin\epsilon$。所以切向探针的差为二阶，而 $\mathbf B$ 探针的差除以 $\epsilon^3$ 趋于 $1/2$。这给出了同一个原胞上随探针变化的精确读出损失。
 
    可以在一个指定的平直时空图中检验哪些钟读数保留这项差异。将两路空间输出 $x$ 放在同一同时面 $(0,x)$，使用号差 $(+---)$。每个四速度为 $U_j=\gamma_j(1,\mathbf v_j)$ 的观察者给出有符号时间 $-\gamma_j\mathbf v_j\cdot x$。切向探针的差遍历 $\mathbf C^\perp$ 内的整圈，所有探针的差都落在该平面内。取该平面的正交单位基 $\mathbf e,\mathbf f$，并把投影速度行 $\gamma_j(\mathbf v_j\cdot\mathbf e,\mathbf v_j\cdot\mathbf f)$ 排成矩阵 $M$。读出的欧氏差介于空间差范数的 $\sigma_{\min}(M)$ 倍与 $\sigma_{\max}(M)$ 倍之间，其中 $\sigma_{\min}(M)=\inf_{\|y\|=1,\ y\in\mathbb R^2}\|My\|$。对所有初始探针，钟读数相等与空间输出相等逐点对应的充要条件是 $M$ 的秩为二。一个钟总有一个盲向，两行线性无关的钟对则可保留这种等读数关系。这里的结论依赖已选同时面和已校准的时间配对。
+
+   也可以让同一枚钟读取两个带标签的探针（`MODEL`）。在起点切平面内，以同一个中间探针为中心向两侧各转 $a$，取 $0<a<\pi/4$。设中间探针沿所选路径输运到终点后为单位向量 $u$，$J$ 是终点切平面内的有向四分之一转。单个观察者的切向时间行记为 $\ell$，令 $L=\|\ell\|>0$。两次带符号时间作正交和差，再把差乘以 $0<\lambda\le1$，读数为 $(\alpha_a\ell\cdot u,\beta_a\ell\cdot Ju)$，其中 $\alpha_a=\sqrt2\cos a$、$\beta_a=\sqrt2\lambda\sin a$。两行正交，奇异值分别为 $\alpha_aL,\beta_aL$，所以校准后的有序读数保留整个终点切向方向。若擦除两探针的标签，两次带符号时间只确定其和以及差的绝对值。因 $|\ell\cdot Ju|^2=L^2-(\ell\cdot u)^2$，此时无噪声纤维与单次中间读数相同。 [和差读出及有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7269757560) · [太极双曝光](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+   若两路假设的中间探针都允许取同一个宽 $2b$ 的角窗，且 $\Omega+2b<\pi$，就要比较该窗与移过 $\Omega$ 的同一角窗。两窗在 $2b\ge\Omega$ 时相交。若 $g=\Omega-2b>0$，最近端点的弦长为 $2\sin(g/2)$。联合欧氏误差在加权报告后加入时，固定时间行长度 $L$，最差和最佳观察方向的首个混淆半径分别为 $\beta_a L\sin(g/2)$ 与 $\alpha_a L\sin(g/2)$。前者的时间行沿最近端点的角平分线，弦差全部进入弱通道。后者沿垂直方向，第一通道在整个角带单调，最近端点达到下界。两种方向的端点读数中点都给出匹配的噪声见证。
+
+   若中间角本身取凯莱相位，未知高度也会改变两路的可分性。将不同高度的终点及直达标架注册到同一观察框架，并设中间角为固定参考角加 $\theta(h)=2\arctan(1/(2h))$。取步长 $\epsilon=\theta(h)$，折行多出的角为 $\Omega(h)=2\arctan(1/(4h^2))$。令 $u_h=1/(2h)$，则高度 $h(1-u_h^3)/(1+u_h)$ 的直达角与高度 $h$ 的折行角完全相同。两高度相差不到 $1/2$，并趋向这个值。 [高度相容条件](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7269772380)
+
+   把 $[T,2T]$ 的实际零点用作高度，以经典 RH 为输入。若另有绝对误差至多 $d$ 的独立高度读数，对固定 $0<d<1/4$，两路在高度读数相容时的最小角差为 $(1/2-2d)/(4T^2)+O_d(T^{-2}/\log T)$。逐对下界来自高度差至多 $2d$。匹配的上界把 Chan 的移位零点对公式用在两个累积截断上，使用同一个对数尺度和支撑在 $[-1/2,1/2]$ 的傅里叶检验函数，再作差。在带顶长 $O(T/\log T)$ 的区间内得到高度差从下方逼近 $2d$ 的实际零点对，偏差为 $O(1/\log T)$。当 $d=0$，两路只能用同一个高度，最小角差为 $1/(8T^2)+O(T^{-3}/\log\log T)$。 [Chan 定理 1.1](https://www.impan.pl/shop/en/publication/transaction/download/product/82545) · [带顶的实际零点见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270044136)
+
+   对 $d_T=1/4-\rho/T$ 和固定 $\rho$，在同一对数窗口中选高度差从下方逼近 $1/2$ 的零点对，仍能满足高度约束。实际角差于是至多 $O(T^{-2}/\log T)$。允许 $d\ge1/4$ 或省去高度读数，也可使用这对见证。取 $a=\sigma/T$，对固定 $d<1/4$，最差与最佳方向的时钟混淆半径分别为 $T^{-3}$ 与 $T^{-2}$ 阶。时间模型由已注册的同时面和有序探针给定，经典 RH 用于零点对的选取与赤道解释。 [临界高度读数的误差界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7269976021)
 
    如果要比较来自不同初始探针的两次读出，还须指定探针的范围。取 $\mathbf A\cdot\mathbf n\ge m$，其中 $0\le m<1$，两条路径的完整输出都遍历球冠 $\mathbf C\cdot x\ge m$。让两个独立钟速度行的公共单位法向为 $\mathbf k$，并选符号使 $a=\mathbf C\cdot\mathbf k\ge0$。记 $s=\sqrt{1-a^2}$。两钟等读数等价于在 $\mathbf k^\perp$ 上有同一个投影。若相异球冠点同投影，其中点 $p$ 在 $\mathbf k^\perp$ 且 $\|p\|<1$，故 $m\le\mathbf C\cdot p\le s\|p\|$。当 $m<s$，选沿 $\mathbf C$ 在 $\mathbf k^\perp$ 中投影方向的点 $p$，令 $\mathbf C\cdot p>m$ 且 $\|p\|<1$ 充分接近 $1$，再取 $p\pm\sqrt{1-\|p\|^2}\,\mathbf k$，两点均在球冠内。因而在 $m\ge s$ 时完整输出可由两钟分辨。$m=s=0$ 时，选取闭半球上的提升 $\mathbf k\cdot x\ge0$，它也唯一。
 

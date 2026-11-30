@@ -62,6 +62,18 @@ $$
 
 固定一个站点，无序正交弱线对对应 Bloch 球上的一条无向轴，故连续等变的选取会给出映射 $S^5\to\mathbb{RP}^2$。当 $b=0$ 时，绕 $a$ 的弱旋转固定整场，迫使所选轴为 $[a]$。由于 $S^5$ 单连通，该映射可提升到 $S^2$，且提升在 $b=0$ 的二球面上只能是 $a\mapsto a$ 或 $a\mapsto-a$，度数为 $1$ 或 $-1$。然而固定一个单位向量 $b_0$，沿 $(\cos t\,a,\sin t\,b_0)$ 从 $t=0$ 走到 $\pi/2$，便在 $S^5$ 内将这个二球面缩到一点，所以提升的限制必须有度数零。矛盾表明这个场族上不存在全局弱旗。重建场出现曲率的方向仍需构造局域、规范等变的测度。
 
+空间有曲率时，参考测度也可以严格平行。沿用质量 $-1$ 的整代 Wilson 核，取 $G=S(U(3)\times U(2))$、$W=E_5\oplus(\Lambda^2 E_5)^*$ 和共同实自旋边界，时间方向取反周期。假设 Wilson 核有固定正绝对谱隙，每柱的规范时间绕行为单位元，且所有时间—空间小面平坦。以从零层出发的时间链有序积作规范变换，可将时间链全置为单位元，混合小面平坦随即使空间链逐层相同。记空间移位为 $T_j$，置 $A=\sum_{j=1}^3(1-\operatorname{Re}T_j)$、$S_j=\operatorname{Im}T_j$、$C=i\gamma_5\gamma_t$。时间周期为 $N_t$ 时，动量 $p=(2m+1)\pi/N_t$ 的核满足
+
+$$
+H_p=\gamma_5(A-\cos p)+i\gamma_5\sum_{j=1}^3\gamma_jS_j+C\sin p,\qquad CH_pC=-H_{-p}.
+$$
+
+对互异的 $p,-p$，$C$ 把 $p$ 的负谱空间送到 $-p$ 的正谱空间。因此 $p$ 块全空间的固定单位体积给出两块正谱空间合在一起的单位体积。$p$ 块两互补空间的连接迹之和是固定体积的连接迹，恰为零。
+
+$N_t$ 为奇数时，唯一剩下的是 $p=\pi$。用 $\gamma_5$ 识别 $C$ 的两个本征空间，记 $E_+=\ker(C-I)$、$B=(\gamma_5H_\pi)|_{E_+}$。$B$ 的厄米部为 $A+I\ge I$。令 $q=B(B^*B)^{-1/2}$，正谱标架把 $v\in E_+$ 送到 $(v+\gamma_5 qv)/\sqrt2$。其行列式联络为 $\tfrac12\operatorname{Tr}(q^*dq)=\tfrac i2\,d\operatorname{Im}\operatorname{Tr}\log B$。$B$ 的谱在开右半平面，主对数给出单值相位，将体积元乘以 $\exp(-i\operatorname{Im}\operatorname{Tr}\log B/2)$ 即消去联络。
+
+逐站 $\det W(g)=1$，所以剩余的空间规范变换保持参照体积。换回原规范时，每个时间 Fourier 波给正谱投影的时间对角块贡献权重 $1/N_t$。加权前，每对动量的旋量迹为 $4I$，$\pi$ 模的旋量迹为 $2I$。故逐站旋量迹为 $2I$，规范回代产生的联络项由 $\operatorname{Tr}(W(g)^{-1}dW(g))=0$ 消去。任意反周期时间长度因此都有规范等变的 Kato 平行行列式截面，切向测度流恒为零。允许混合小面弯曲的全维域上的体积一致局域测度，以及周期时间零模的全域平行相位，仍待构造。
+
 取质量 $-1$ 的一份标准 Wilson 参考块，规范群为 $G=S(U(3)\times U(2))$，物质表示为 $W=E\oplus(\Lambda^2 E)^*$，各分量共用周期或反周期自旋边界。在各边长至少为二的矩形格上，将坐标属于 $\{0,1\}$ 的站点按二进制编号，第 $0$ 轴是最低位。只在四条链 $S=\{(2,2),(5,3),(8,0),(1,1)\}$ 上取任意非交换小场，括号内依次为起点和方向。写 $H_e=-i\log U_e$、$\rho=\max_e\|H_e\|$。当 $\rho<1/256$ 时，Wilson 核八个跳跃项的总扰动至多为 $8(e^{2\rho}-1)<1$，因此自由谱隙 $1$ 保证可用固定围道定义解析的正谱投影 $P$。 [四链配置与树关联复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d2ca3fd9b24cc2591e2d49a308c04407fce60ee0/experiments/ch39-omega-research/replay/ch39-shell-overlap-kato-locality.py)
 
 设 $s_{\rm rad}$ 是从真空作径向 Kato 输运所得的单位截面，取实联络 $A=-i\langle s_{\rm rad},ds_{\rm rad}\rangle$。记 $V_\omega$ 为 $U_{xy}\mapsto e^{it\omega_x}U_{xy}e^{-it\omega_y}$ 的切向量，$\mu_\omega=\operatorname{Tr}(P\widehat\omega)$，其中 $\widehat\omega$ 是物质空间上的自伴生成元。删去 $S$ 后取一棵以 $o=0$ 为根的生成树。四条链互不共端、方向各异，所以每条删边都可用一个面的其余三边绕过。令 $\sigma_x(H)$ 为从 $x$ 到 $o$ 的树路上链对数的带符号和，$h$ 为 $H$ 在 $S$ 上的限制并在其余链上补零。定义

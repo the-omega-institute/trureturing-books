@@ -366,7 +366,12 @@ $$
 
 Lean 验证了从带权系数平方和到半直线合成范数的[单素数幂支撑下界](lean:D5/S3/Observer/Hilbert/NymanPrimePowerGram.prime_power_weighted_gram_lower)。证明使用 [Balazard 的对偶向量构造](https://arxiv.org/html/1812.04309v1#Thmprop2)所得的完整跳跃能量界。系数控制常数只取决于 $p$。例如 $p=2$ 时可用 $45/4$。若要将此常数用于上面的加权残差证书，实际误差向量 $d=r/s-b_*$ 也必须满足相同的支撑条件。
 
-**整数幂支撑与正半直线合成。** 对任意整数 $p\ge2$，若 $c_n$ 只在 $p$ 的幂上非零，[Lean 下界](lean:D5/S3/Observer/Hilbert/NymanPowerHalfline.power_synthesis_lower)给出 $\|T_Kc\|_2^2\ge\frac{1}{182}\sum_{n=1}^K |c_n|^2/n$。在倒数坐标 $t=1/x$ 中，令 $q=\lfloor p/2\rfloor p^a$。从 $(q/2,q)$ 上的合成值减去其平移值会消去指数至多为 $a$ 的项，差的平方读出高幂尾和的能量。两族窗口各自不交，尾和作差便恢复带权系数。若实际残差 $d=r/s-b_*$ 满足该支撑条件，代入加权柯西–施瓦茨可用对偶权重 $n$。该证明给出统一常数 $1/182$，其锐性待定。
+**整数幂支撑与正半直线合成。** 对任意整数 $p\ge2$，若 $c_n$ 只在 $p$ 的幂上非零，[Lean 下界](lean:D5/S3/Observer/Hilbert/NymanPowerHalfline.power_synthesis_lower)给出 $\|T_Kc\|_2^2\ge\frac{1}{182}\sum_{n=1}^K |c_n|^2/n$。在倒数坐标 $t=1/x$ 中，令 $q=\lfloor p/2\rfloor p^a$。从 $(q/2,q)$ 上的合成值减去其平移值会消去指数至多为 $a$ 的项，差的平方读出高幂尾和的能量。两族窗口各自不交，尾和作差便恢复带权系数。若实际残差 $d=r/s-b_*$ 满足该支撑条件，代入加权柯西–施瓦茨可用对偶权重 $n$。
+
+固定底数后，分数部分自相关给出最优下界所需的余弦符号。
+$$A(\lambda)=\int_0^\infty \{t\}\{\lambda t\}\,\frac{dt}{t^2},\qquad S_p(\theta)=A(1)+2\sum_{k\ge1}p^{k/2}A(p^{-k})\cos(k\theta).$$
+将下标 $p^a$ 的合成向量乘以 $p^{a/2}$，其 Gram 条目只依赖指数差 $k=|a-b|$，值为 $p^{k/2}A(p^{-k})$。从 $1$ 和 $1/\lambda$ 处分区积分给出 $A(\lambda)\le\lambda(2+\log(1/\lambda))$（$0<\lambda\le1$），保证余弦级数绝对且一致收敛。[分数部分自相关 §§8–9](https://arxiv.org/html/math/0306251v1#S8)
+对每个固定的整数 $p\ge2$，[Lean 核验的最优常数](lean:D5/S3/Observer/Hilbert/NymanPowerSymbol.power_synthesis_sharp) 是 $\min_{0\le\theta\le2\pi}S_p(\theta)$。将符号乘以有限三角多项式的模平方后取圆周平均，正好得到其合成能量。反过来，在连续 $N$ 个指数上取同模相位系数，得到在所选相位居中的几何和。其模平方的圆周平均为 $N$，在离开所选相位的任何闭集上一致有界。除以 $N$ 后，圆周平均就集中到所选相位，因此在任一最小相位处可以逼近最优下界。最优性针对实际正半直线合成，对任意有限截断和幂支撑复系数使用权重 $1/n$，其中 $p^0=1$ 也在支撑内。最小相位和对应数值仍待确定。[Toeplitz 截面的最小特征值](https://ee.stanford.edu/~gray/toeplitz.pdf)
 
 **有限素数支撑下的最优跳跃下界。** 固定有限素数集 $S$。设每个非零 $c_i$ 的下标 $i$ 的素因子都在 $S$ 内，因此即使 $S=\varnothing$，下标 $1$ 仍可使用。完整跳跃能量的[最大下界常数](lean:D5/S3/Observer/Hilbert/NymanSmoothJumpSharpness.smooth_jump_lower_optimal)为
 
