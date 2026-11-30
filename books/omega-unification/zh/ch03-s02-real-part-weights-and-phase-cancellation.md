@@ -68,6 +68,6 @@ $$
 D_\lambda(1/\log T,T)=\frac{1+i}{16\pi^2}\,T\log T+O_\lambda(T).
 $$
 
-前三个奇次谐波同时抵消的有限谱构造见[附录 C.2](appendix-c.md#带限夹逼和求和常数)。
+再看两处高度、九个偏移的有限合成谱（`CERT`）。即使 $\lambda,3\lambda,5\lambda,7\lambda$ 的带权差项同时为零，在临界线右侧按严格阈值 $\delta>\delta_4$ 选点，相位和的模除以镜像对总数后仍可超过 $1/4$。但两处在 $2\lambda$ 的相位同为 $+1$，修正相加。在四项奇次修正均为零时，若第二谐波的修正按窗内总点数归一化后至多为 $1/2048$，这个模型的读数绝对值就达不到 $1/4$。三奇次、四奇次的锐最大值与第二谐波的锐下界见[附录 C.2](appendix-c.md#带限夹逼和求和常数)。
 
 实际 $\zeta$ 的逐频率权重差可以直接研究其平滑体积分，而锐阈值界还需要控制相位与偏移大小的关联。[第 3.3 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-3)的碰撞估计则需要在随高度增长的频带内控制零点和。[反相构造、端点推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240037839)
