@@ -68,6 +68,6 @@ $$
 D_\lambda(1/\log T,T)=\frac{1+i}{16\pi^2}\,T\log T+O_\lambda(T).
 $$
 
-For a finite spectrum with simultaneous cancellation at the first three odd harmonics, see [Appendix C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums).
+A finite synthetic spectrum with two heights and nine offsets gives an exact test (`CERT`). Even with zero weighted corrections at $\lambda,3\lambda,5\lambda,7\lambda$, the magnitude of the phase sum at the strict cut $\delta>\delta_4$ can exceed $1/4$ of the total pair count. At $2\lambda$ both heights have phase $+1$, so their corrections add. With those four cancellations imposed, a second-harmonic correction of at most $1/2048$ per point in the window keeps the normalized reading below $1/4$ in magnitude. The sharp maxima for three and four odd harmonics and the sharp lower bound at the second harmonic are in [Appendix C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums).
 
 For the actual zeta spectrum, one can study the smooth bulk integral directly to bound the weight correction at a specified frequency. A sharp-threshold bound also needs control of how the phase depends on the size of the offset. The collision estimate in [§3.3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-3) requires control of ordinate sums across a frequency band that grows with height. [Reflected construction, endpoint derivation, and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7240037839)

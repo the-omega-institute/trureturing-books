@@ -240,7 +240,18 @@ $$
 
 Each probe fits in an interval of length $\log33$. The packet width allows overlap at prime-power delays only at $d,2d,\ldots,5d$, so in particular $C(\log27)=0$. At delay $kd$ the autocorrelation is $C(kd)=\sum_{j=0}^{5-k}a_{j+k}\bar a_j$. Both amplitude vectors give $C(d)=0$ and $C(3d)=i/2$. They give $C(5d)=-8i/33$ and $i/6$, respectively. For unit $L^2$ probes with this support length, equivalently $C(0)=1$, keeping the cube reading fixed and the autocorrelation zero at every prime delay caps the imaginary part of $C(5d)$ at $1/6$. The sign-reversed fifth-power reading of the first probe, $+8i/33$, is therefore unattainable under those constraints. [Derivation of the sharp bound and packet calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266142665)
 
-Write $\mathcal W_\nu$ for the zero sum of the single primitive twist $L_\nu$. Its contour formula retains the imaginary coefficients that cancel in the four-character average. For these two probes, only $8$ and $32$ contribute to the conjugation difference $\mathcal W_\nu(f)-\mathcal W_\nu(\bar f)$, which equals $-232/33$ and $-26/3$, respectively, in units of $\log2/\sqrt{32}$. Under classical RH, the corresponding difference for $\zeta$ is zero because conjugate zeros on the critical line have equal multiplicities. [@thm-ou-ch03-imported-rh]
+The zero sum $\mathcal W_\nu$ of a single primitive twist $L_\nu$ retains the imaginary coefficients that cancel in the four-character average. For these two probes, only $8$ and $32$ contribute to the conjugation difference $\mathcal W_\nu(f)-\mathcal W_\nu(\bar f)$, which equals $-232/33$ and $-26/3$, respectively, in units of $\log2/\sqrt{32}$. Under classical RH, the corresponding difference for $\zeta$ is zero because conjugate zeros on the critical line have equal multiplicities. [@thm-ou-ch03-imported-rh]
+
+**Real-part error at the prime square (`MODEL / ARGUED`).** At $p=2$, take two model unitary local factors, each with three eigenvalues $-i$ and $\pm\sqrt{1-u^2/4}+iu/2$, whose product is $i$. Write $R_k,I_k$ for the real and imaginary parts of $(\log2)2^{-k/2}\Tr(U^k)$ and set $D_k=|\Delta I_k|$, where $\Delta$ takes the difference between the two factors. Put $y=(\sqrt{13}-3)/2$, $T=3+y$ and $0\le m\le1/10$, and take $u=m+\sqrt{T-4m^2}$ and $u=m-\sqrt{T-4m^2}$ for the two factors. The instrument reads the real channels at $2,4,8$ and the imaginary channels at $8,32$, with $D_1$ setting the error scale. Their real parts agree at $2$ and $8$. The only real-part gap is at $4$, with $h=|\Delta R_2|/D_1=\sqrt2 m$. Summing powers of the three eigenvalues gives
+
+$$
+\begin{aligned}
+\frac{D_3}{D_1}&=\frac{y-m^2}{2},\\
+\frac{D_5}{D_1}&=\frac{y}{2}-\frac{(2T+5)m^2-19m^4}{4}.
+\end{aligned}
+$$
+
+Suppose the imaginary reading at $2$ is unavailable and we compare only the imaginary readings at $8$ and $32$. The cube gives the largest gap. Dividing by $D_1$ gives exactly $y/2-h^2/4$. Increasing $m$ from $0$ to $1/10$ lowers this ratio from about $0.151388$ to $0.146388$. At absolute error $3D_1/40$ per imaginary reading, the first pair is still distinguishable. For the second pair, once the real error budget at $4$ reaches half its gap there, the coordinatewise midpoints in these five observed channels fit both factors. [Derivation and numerical check of the quadratic loss](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7271572674)
 
 **Squared meridian readings and phase offsets (`ARGUED`).** Take a real smooth unit $L^2$ packet $g$ supported on an interval of length less than $1/100$. Place its translates at $0,3d,5d$ with amplitudes $(1,a e^{3i\phi},b e^{5i\phi})/\sqrt2$, where $|a|^2+|b|^2=1$. With $\nu(2)=i$, the twisted traces at delays $\log4,\log8,\log32$ are $1,-2i,-i$. The conjugate twists have the same conductor and Gamma factor, and the real trace term also cancels, leaving
 

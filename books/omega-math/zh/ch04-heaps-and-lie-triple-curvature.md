@@ -101,6 +101,8 @@ $$
 
 审视 [@thm-ch04-anchored-heap-and-reflection] 第 2 款的几何威力：递推式 $x_{n+1} = [x_n, x_{n-1}, x_n]$ 通篇未曾动用任何坐标、角度、求导或外部原点，仅靠相邻两步的局部点反射就把单步比较关系等步长地延拓成整条离散测地轨道 $b^0, b^1, b^2, \dots$。在单位四元数模型上，当 $\mathbf{a}, \mathbf{b}, \mathbf{c}$ 取自 `ProjTernion` 或有理单位四元数时，$[\mathbf{a}, \mathbf{b}, \mathbf{c}] = \mathbf{a}\bar{\mathbf{b}}\mathbf{c}$ 完全由整数加减乘构成，且由四平方模方乘性 $\lVert\mathbf{a}\bar{\mathbf{b}}\mathbf{c}\rVert^2 = \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2 \ge 1$ 永不退化为零元。值得注意的是，无原点平权绝不意味着交换性：取 $\mathbf{i} = (0, 1, 0, 0)$、$\mathbf{j} = (0, 0, 1, 0)$ 与 $\mathbf{1} = (1, 0, 0, 0)$，立见 $[\mathbf{i}, \mathbf{1}, \mathbf{j}] = +\mathbf{k} \neq -\mathbf{k} = [\mathbf{j}, \mathbf{1}, \mathbf{i}]$，非阿贝尔手性被完整封存在流群的次序里。
 
+这条幂次律也能检验姿态测量中的误差会不会逐步放大。设最初两次读数为 $A,B\in\mathrm{SO}(3)$，之后的反射运算均精确。第 $n\ge1$ 个姿态可以写成 $(BA^{-1})^{n-1}B$。若同一标架偏转 $H$ 把两个初值都左乘 $H$，第 $n$ 个输出也只左乘一次 $H$，转角误差与 $n$ 无关。换一个制备：令 $A=I$、$B$ 绕同一条轴转过 $E$，并令两次读数沿该轴各偏转 $-\delta$ 和 $+\delta$。输出的有向角偏差便是 $(2n-1)\delta$。以最短转角计，在 $(2n-1)\delta\le\pi$ 时恰好达到这个值。乘法和取逆都保持这套旋转距离，因而两个初值各有至多 $\delta$ 的任意误差时，$n$ 份 $B$ 和 $n-1$ 份 $A^{-1}$ 也给出相同的上界。共同标架与相反的轴向偏差经历同一套反射运算，保留下来的误差关系取决于两次初值怎样偏离。 [三维旋转的轴向、横向与共同标架误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7273335275)
+
 ## 4.2 从一阶换位子到利雅三元系曲率括号
 
 固定流群载体上的任意局部基点，考察其切方向构成的三维纯虚有理空间 $\operatorname{Im}\mathbb{H}(\mathbb{Q}) \cong \mathbb{Q}^3$。两个纯虚元 $\mathbf{u}, \mathbf{v} \in \mathbb{Q}^3$ 的四元数乘积把对称内积与反对称叉乘熔于一炉：
