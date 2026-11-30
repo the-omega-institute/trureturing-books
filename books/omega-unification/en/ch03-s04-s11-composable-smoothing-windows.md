@@ -592,4 +592,14 @@ To obtain the coefficient, restrict $y=\epsilon|\gamma|$ to a compact interval a
 
 The torus average gives $32(C^2+1/2)\sum b_k^2\sin^4(ky/2)$. Using $\int_0^\infty\sin^4(ky/2)\,dy/y^2=\pi k/8$ and $\sum k b_k^2=189/128$ gives the displayed coefficient, since the squared mean is lower order. For a specified prime, fixed window and fixed positive root-mean-square error tolerance, $O(\epsilon^{-1}\log(1/\epsilon))$ independent label records therefore suffice to estimate the jump. This cost assumes that each record retains one label for all three conditional readings.
 
+`ARGUED` Which prime reading measures a departure from a right junction? Let $e$ be the inner product of the unit tangent directions from the junction to the two endpoints, with leg lengths $a_1,a_2\in(0,\pi/2)$. Use the clock $T(x)=-K\log\cos x$ with $K>0$. The spherical cosine law gives $\cos d=\cos a_1\cos a_2+\sin a_1\sin a_2\,e$, where $d$ is the direct arc. The sum of leg times minus the direct time is exactly $\delta=K\log(1+\tan a_1\tan a_2\,e)$ when $\cos d>0$.
+
+On the same gate reading, add and subtract this delay from the resonance $t_0$ and subtract twice the reading at the reference. This protocol assumes the instrument can feed the path time difference into the frequency scan in a common unit of delay. Write $E_{t_0}=H(t_0+\delta)+H(t_0-\delta)-2H(t_0)$. For fixed legs as $e\to0$,
+
+$$
+E_{t_0}=[H']_{t_0}K\tan a_1\tan a_2\,|e|+O(e^2).
+$$
+
+At an exact right junction both resonance contrasts vanish. For sufficiently small nonzero misalignment the two departures have opposite signs and $|E_{\log p}/E_{(\log p)/6}|\to R(p)$. If both arms have length $b\downarrow0$ at fixed nonzero $e$, then $E_{t_0}=[H']_{t_0}K b^2|e|+O(b^4)$. Varying the prime at the same junction gives a cross-check: the slope ratio changes with the prime while the geometric factor is common. At leading order this symmetric reading determines the magnitude of the misalignment.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
