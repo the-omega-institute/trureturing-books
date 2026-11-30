@@ -421,6 +421,27 @@ $$
 
 Indeed, $\int|u\cdot v|\,d\sigma(u)=|v|/2$. Write the distance between projections as the integral of the indicator that they fall on opposite sides of a threshold. Expanding for the signed measure $\mu-\sigma$ of total mass zero gives the displayed square. Each uniform projection is uniform on $[-1,1]$, and the mean chord distance from any fixed point is $4/3$. Equality forces almost every directional projection to agree with the uniform sphere's projection. Continuity of the characteristic function in the direction gives agreement for every projection, hence $\mu=\sigma$. This uniqueness concerns the loss measured with two independently chosen axes. [Bilyk, Dai & Matzke](https://arxiv.org/abs/1611.04420)
 
+### Which native frames give the smallest loss?
+
+`ARGUED` Suppose the axis law has zero mean and isotropic second moment, so $\mathbb EX=0$ and $\mathbb E[XX^\top]=I/3$. Take four alternating corners of a cube centered at the origin and normalize them. Equal mass on these four directions gives the regular tetrahedron as a reference law. For any independent axes $X,Y$ obeying the moment conditions, write $t=X\cdot Y$. Then $\mathbb Et=0$ and $\mathbb Et^2=1/3$, the latter from $\mathrm{tr}[(I/3)^2]$. The following remainder is nonnegative,
+
+$$
+\sqrt{2-2t}-\sqrt{\tfrac83}\,(3v^2-v^4)/2
+=\sqrt{\tfrac83}\,v(v-1)^2(v+2)/2,\qquad
+v=\sqrt{3(1-t)/4}.
+$$
+
+and $\mathbb Ev^2=\mathbb Ev^4=3/4$, giving $D(\mu)\geq\sqrt{3/2}$. Equality requires each pair of support points to coincide or have dot product $-1/3$. The almost-sure conclusion extends to the whole support by continuity and nonnegativity of the remainder. At any support point $x$, integrating $\int x\cdot y\,d\mu(y)=0$ gives $\mu(\{x\})=1/4$. Thus there are exactly four equal masses and the regular tetrahedron is the unique shape attaining the bound, up to rotation.
+
+If the law also gives equal weight to every set and its antipodal image, then $t$ and $-t$ have the same distribution. The right side below is the chord joining the endpoints of the strictly concave function $s\mapsto\sqrt{1+\sqrt{1-s}}$ on $[0,1]$. Hence
+
+$$
+\frac{\sqrt{2-2t}+\sqrt{2+2t}}2
+=\sqrt{1+\sqrt{1-t^2}}\ \geq\ (1-t^2)\sqrt2+t^2 .
+$$
+
+Averaging gives $D(\mu)\geq(1+2\sqrt2)/3$. Equality requires $t^2\in\{0,1\}$, so the support consists of mutually orthogonal lines. Isotropy requires exactly three lines of mass $1/3$ each, and antipodal symmetry assigns mass $1/6$ to each direction. Both configurations are native tetrahedral rotation orbits, starting at a body diagonal or a coordinate axis, respectively. Their second moments agree. Each orbit minimizes the leading inverse-pair loss in its specified class of axis laws.
+
 ## Transported frames at fixed log time and fixed speed {#ou-native-right-loop-frame-budget}
 
 `MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.
