@@ -261,6 +261,22 @@ Indeed, put $A=\rho^2+a^2,\ B=2\rho a,\ \lambda=nB$. The time difference is the 
 
 As $n$ increases the times converge uniformly to the flat-clock times. Yet on any fixed disk of positive radius the supremum of the clock-rate difference eventually equals $1/2$, and the center curvature flux density is $-\Delta\log w_n(0)=-2n$. Thus small timing errors across even a continuous range of probe radii require control of the spatial oscillation scale before they can imply small clock-rate or curvature errors.
 
+`ARGUED` If both spatial variation and instrument error have been calibrated, which outer semicircle radius gives the best estimate of center curvature? Let $w(r)$ be a positive radial $C^2$ density with $k=-\Delta\log w$ and $|k(r)-k(0)|\le Lr$ across the disk in use, with $L>0$. One outer semicircle has absolute time $T_R=\pi Rw(R)$. Calibrate against the center density of the same clock and put $\ell=\log[T_R/(\pi Rw(0))]$. Suppose the entire reported log ratio has known absolute error at most $\delta>0$, with the same bound over the candidate radii. For estimating $k(0)$ from one reported value $\widehat\ell$, the smallest possible worst-case absolute error is
+
+$$
+B(R)=\frac{4LR}{9}+\frac{4\delta}{R^2}.
+$$
+
+The estimator attaining it is $\widehat k=-4\widehat\ell/R^2$. The radial curvature equation gives $\ell=-\int_0^R t\log(R/t)k(t)\,dt$. The integral weight for constant flux is $R^2/4$, and integrating the linear envelope gives $LR^3/9$. Hence the true value is within $\widehat k\pm B(R)$. Both endpoints can produce the same report. Take $k_\pm(r)=\widehat k\pm B(R)\mp Lr$. Their positive densities are $w(0)\exp[-k_\pm(0)r^2/4\pm Lr^3/9]$. Opposite allowed reporting errors bring both readings to $\widehat\ell$. No estimator of this single observation can separate the two endpoints, giving the matching worst-case error $B(R)$.
+
+If all required radii are available, the unique best radius and its error are
+
+$$
+R_*=(18\delta/L)^{1/3},\qquad B(R_*)=2LR_*/3 .
+$$
+
+This follows by differentiation. For a restricted closed interval with positive lower endpoint choose the admissible radius closest to $R_*$. If the center density is known exactly, dividing the flux error by $w(0)^2$ gives the center Gaussian curvature error.
+
 `ARGUED` Four orientations can test the common metric even when the clock's harmonic factor is unknown. Fix $0<p<1$ and replay the experiment in four successive quarter-turn orientations about one center. Let $\overline D_R$ be the mean of the four outer-minus-inner durations. For a four-times continuously differentiable clock density $w$,
 
 $$
