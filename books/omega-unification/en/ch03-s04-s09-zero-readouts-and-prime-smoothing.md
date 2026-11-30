@@ -547,6 +547,18 @@ Here $R_h$ is positive definite, so the real symmetric matrix logarithm is defin
 
 The two matrices $R_h,\widetilde R_h$ of any two admissible models have smallest eigenvalues at least $e^{-3h/2}$. In the resolvent integral for the difference of their logarithms, $R_h-\widetilde R_h$ occurs between two inverse matrices. Their operator norms contribute a factor bounded by $\int_0^\infty(e^{-3h/2}+s)^{-2}\,ds=e^{3h/2}$. Each axis probability therefore differs by at most $3e^{3h/2}\|R_h-\widetilde R_h\|_{\rm op}/(4h)$. The duration minimizing this error bound is $h=2/3$ in units of the reciprocal total jump rate.
 
+`ARGUED` If the physical gate may favor either orientation, does one observation duration still identify transport? Keep unit jump rate and principal angles $\theta\in\{\pi/3,2\pi/3\}$. Fix a unit representative $u$ on each axis, and write $\sigma\in\{-1,1\}$ for the orientation of a gate. Put $d=\mathbb E[\sigma\sin(2\theta)u]$ and let $[d]_\times z=d\times z$. Averaging a single-jump rotation matrix and subtracting the identity gives the generator of mean Hopf directions,
+
+$$
+K=3(M-I)/2+[d]_\times,\qquad R_h=e^{hK},\qquad \|d\|\le\sqrt3/2 .
+$$
+
+For any complex unit eigenvector, the symmetric part of $K$ contributes a real scalar, and the skew part has operator norm $\|d\|$. Thus for $0<h<2\pi/\sqrt3$ every eigenvalue of $hK$ has imaginary part in $(-\pi,\pi)$. [Uniqueness of the principal matrix logarithm](https://nhigham.com/2020/11/17/what-is-the-matrix-logarithm/) gives $K=\log(R_h)/h$. Its symmetric and skew parts recover the four axis probabilities and the mean orientation vector.
+
+This single-duration bound is sharp for the full generator. Given any $h\ge2\pi/\sqrt3$, take $d=\pm(\pi/h)u$ on a single body diagonal. Adjusting the orientation probabilities separately at the two principal angles realizes either value with identical principal-angle jump rates and the same independently signed scalar records. On the plane perpendicular to the axis both generators contract by $e^{-3h/2}$ and rotate by $\pi$ and $-\pi$, respectively. They have the same mean direction matrix at that duration.
+
+Exact matrices at two known durations $h_1,h_2$ can remove the ambiguity. For an irrational duration ratio, two candidate generators that agree in their exponentials at both times also agree at every integer combination of the times. Matrix exponentials are invertible, and exponentials of the same generator commute. These times are dense, so continuity gives equality of the exponential curves everywhere. Their derivatives at zero then identify the generator. For $h_1=mg,\ h_2=ng$ with coprime positive integers $m,n$, Bézout's identity recovers $R_g$. This design identifies every admissible generator exactly when $g<2\pi/\sqrt3$. The quantity recovered is the generator of mean directions. Distinct mark probabilities within an axis and angle can give the same mean orientation vector.
+
 ### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
 
 At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
