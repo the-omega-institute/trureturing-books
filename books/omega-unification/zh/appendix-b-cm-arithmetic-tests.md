@@ -112,7 +112,7 @@ $$
 
 $K_P\ast K_Q$ 用九个点读数，总变差为 $1$。由于 $Q>2P$，$\nu$ 的三段平移密度内部互不重叠，其总变差为 $\tau=(C_P-1)/(a^2(1+C_P))$。于是 $\mu=(K_P\ast K_Q+\delta\nu)/(1+\tau\delta)$ 的总变差也为 $1$（$\delta\ge0$）。点质量部分的乘子为 $B(r)=\prod_{L=P,Q}(\cosh(Lr)-C_L)/(1+C_L)$。由 $h_P$ 的导数跳跃可得密度部分的乘子 $B(r)/(r^2-a^2)$。在 $r=\pm a$ 处，$B$ 的双零点在除法后仍留下一个零点，所以两部分都消去两个周期的全部 Fourier 模式。
 
-取 $b=\gamma/40$，以区间 $(14.1347251417346,14.1347251417348)$ 内的经典 $\zeta$ 零点纵坐标 $\gamma$ 为标定输入。在 $b\le\operatorname{Re}r\le 2b$、$|\operatorname{Im}r|\le85b$ 上，九点读数的最小乘子模落在 $(0.39367617,0.39367618)$。取 $\delta=0.00044824485$，同一支撑上的连续混合把它提高到 $(0.39609105,0.39609107)$。总变差保持为 $1$，故归一化输入读数中的一致误差界仍适用于平均后的读数。[延迟滤波的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264702189)
+取 $b=\gamma/40$，以区间 $(14.1347251417346,14.1347251417348)$ 内的经典 $\zeta$ 零点纵坐标 $\gamma$ 为标定输入。在 $b\le\operatorname{Re}r\le 2b$、$|\operatorname{Im}r|\le85b$ 上，九点读数的最小乘子模落在 $(0.39367617,0.39367618)$。取 $\delta=0.00044824485$ 加入连续分量，最小乘子模提高到 $(0.39609105,0.39609107)$，所有延迟仍在 $[-(P+Q),P+Q]$ 内。总变差保持为 $1$，故归一化输入读数中的一致误差界仍适用于平均后的读数。[延迟滤波的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264702189)
 
 使用[前节](appendix-b-hecke-frontier.md)的固定函数 $L_\lambda=L(s,\rho\otimes\lambda)$ 及其负对数导数 $D_\lambda$。其完备化保留整个 Gamma 因子：$\Lambda_\lambda(s)=Q_\lambda^{s/2}\Gamma_{\mathbb C}(s)L_\lambda(s)$，其中 $Q_\lambda=23\cdot5^{2\mathbf1_{\lambda\ne1}}$。对这些非平凡原始有限阶 Hecke 函数，经典延拓、函数方程与 $\operatorname{Re}s=1$ 上的非消失说明，$\Lambda_\lambda$ 为整函数且在 $0$ 非零。因此每个 $L_\lambda$ 在 $0$ 恰有一个简单零点；$\Gamma_{\mathbb C}$ 的下一个极点在 $-1$。Mellin 反演及绝对收敛给出
 
