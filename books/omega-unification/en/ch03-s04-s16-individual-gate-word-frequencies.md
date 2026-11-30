@@ -129,6 +129,20 @@ $$
 
 Projecting onto any tagged coordinate gives the lower bound $\max_{p\in J}u_p$. Each stay probability is at least $1-u_p$, giving the upper bound $1-\prod_{p\in J}(1-u_p)$. Under classical RH, applying this readout in the finite height window above adds just two source cuts per tagged coordinate. The earlier strip estimate and sharp cutoff argument apply to every event of the observed labels, so the joint law in each direction stays within $O(2^d/H+1/\log T)$ of its Haar model in total variation. The triangle inequality gives the same order of error for the distance between directions. [Written derivation](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291311891)
 
+A single stored bit can summarize all six source semicircle directions. Keep reading the full folded word before and after the shift. Write $a_p=n\lambda_p$, and let $B_p\in\{-1,1\}$ be the direction in which a positive shift attempts to move in coordinate $p$. Given the source word, these directions are independent and equally likely. Put $U=|h|\sum_p a_p\le1$. Over all binary encoders that can depend on the source word, the optimal direction total variation satisfies
+
+$$
+\operatorname{TV}_{\mathrm{opt}}=|h|\,\mathbb E\left|\sum_p a_p B_p\right|+R,\qquad |R|\le2U^2.
+$$
+
+At an endpoint coordinate take $r_p$ to be the direction of the unique neighbor. In the interior take $r_p=1$. Store $\operatorname{sgn}(\sum_p a_p r_p B_p)$. For an arbitrary encoder $f(B)\in\{-1,1\}$, let $c_p=\mathbb E[f(B)B_p]$. The linear approximation assigns each allowed single-coordinate jump its original weight $|h|a_p$ and puts the remaining mass on no change. Its total variation error is at most $U^2$, since the probability of a change in coordinate $p$ together with a change elsewhere is at most $|h|^2 a_p\sum_{q\ne p}a_q$. For any fixed set of endpoint coordinates, the linear total variation is
+
+$$
+\frac{|h|}{2}\left(\sum_p |D_p| a_p|c_p|+\left|\sum_{p:\,|D_p|=1}a_p r_p c_p\right|\right),
+$$
+
+where $D_p$ is the set of allowed neighbor directions. The first term comes from single jumps and the second from the tagged no-change event. Together they are at most $|h|\sum_p a_p|c_p|$. This is at most $|h|\mathbb E|\sum_p a_p B_p|$, since changing any fixed subset of direction signs preserves the law of the direction vector. The weighted majority encoder above gives $r_p c_p\ge0$ in every coordinate and attains both bounds. In the zero window, first compare the laws of the records with all source tags and then apply the common encoder. Under classical RH the total variation error remains $O(2^d/H+1/\log T)$. In prime order the sharp coefficient is $(a_2/8+a_3/4+a_5/4+3a_7/8+3a_{11}/8+a_{13}/2)\approx0.5849035927n$. Storing just the direction for prime $13$ gives $a_{13}\approx0.4082243690n$. [Derivation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291746431)
+
 ### Density of Offsets That Nearly Recover the Word {#ou-poisson-word-height-recurrence-density}
 
 `ARGUED` Write $A(h)=\prod_p C_n(\lambda_p h)$ for the whole-word agreement probability in the Haar phase model. Over a long interval of offsets, the six phases jointly approach their uniform law. For any nonzero integral vector $(k_p)$, prime factorization gives a nonzero frequency $\sum_p k_p\lambda_p$. The corresponding character average over $0\le h\le R$ tends to zero. Approximation by trigonometric polynomials gives Haar probability on the six-torus.

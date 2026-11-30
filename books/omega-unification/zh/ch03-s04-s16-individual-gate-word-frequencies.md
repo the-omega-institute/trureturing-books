@@ -129,6 +129,20 @@ $$
 
 投影到任一带比特坐标给出下界 $\max_{p\in J}u_p$。每个停留概率至少为 $1-u_p$，所以总变差至多为 $1-\prod_{p\in J}(1-u_p)$。在经典 RH 下，将此读数用于上述有限高度窗时，每个带比特坐标只增加两个源切点。对任一标签事件沿用前面的条带估计和硬截止论证，因此每种方向的联合律与其 Haar 模型的总变差仍为 $O(2^d/H+1/\log T)$。三角不等式给出两方向间总变差的同阶误差。 [书面推导](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291311891)
 
+只留一个存储位时，可以让它汇总六个源半圆方向。仍读取移动前后的完整折叠词。记 $a_p=n\lambda_p$，$B_p\in\{-1,1\}$ 表示正偏移在第 $p$ 维试图跨过的方向。给定源词，这六个方向各自等概率、相互独立。设 $U=|h|\sum_p a_p\le1$。在可以随源词改变的所有二值编码中，最优方向总变差满足
+
+$$
+\operatorname{TV}_{\mathrm{opt}}=|h|\,\mathbb E\left|\sum_p a_p B_p\right|+R,\qquad |R|\le2U^2.
+$$
+
+让端点坐标的 $r_p$ 等于唯一可达的邻格方向，内部坐标取 $r_p=1$。存储位取 $\operatorname{sgn}(\sum_p a_p r_p B_p)$。若用任意编码 $f(B)\in\{-1,1\}$，记 $c_p=\mathbb E[f(B)B_p]$。零次或一次变化的线性近似把所有允许的单坐标跳转各赋原有权重 $|h|a_p$，剩余质量给零变化。真实转移与此近似的总变差至多 $U^2$，因为某个坐标同时遇到其他坐标变化的概率至多 $|h|^2 a_p\sum_{q\ne p}a_q$。固定任一端点类型后，线性总变差是
+
+$$
+\frac{|h|}{2}\left(\sum_p |D_p| a_p|c_p|+\left|\sum_{p:\,|D_p|=1}a_p r_p c_p\right|\right),
+$$
+
+其中 $D_p$ 是允许的邻格方向集合。第一项来自单次跨格，第二项来自带存储值的停留。两项合计不超过 $|h|\sum_p a_p|c_p|$，后者至多是 $|h|\mathbb E|\sum_p a_p B_p|$，因为坐标的任意符号翻转都保持方向向量的分布。上述加权多数编码使每个 $r_p c_p\ge0$，两个上界同时取等。零点窗只需与带完整半圆标签的读数比较，再经同一个编码，经典 RH 条件下的总变差误差仍为 $O(2^d/H+1/\log T)$。按素数顺序，锐系数为 $(a_2/8+a_3/4+a_5/4+3a_7/8+3a_{11}/8+a_{13}/2)\approx0.5849035927n$。只存第 $13$ 素数的原始方向读数给出 $a_{13}\approx0.4082243690n$。 [推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291746431)
+
 ### 整词近乎恢复的偏移密度 {#ou-poisson-word-height-recurrence-density}
 
 `ARGUED` 记 $A(h)=\prod_p C_n(\lambda_p h)$ 为 Haar 相位模型下的整词一致率。六个相位作为偏移 $h$ 的函数，在长区间内联合均匀分布。对非零整数向量 $(k_p)$，频率 $\sum_p k_p\lambda_p$ 由素因数分解知非零，所以相应圆周特征函数在 $0\le h\le R$ 上的平均趋于零。用三角多项式逼近，即得六维圆环面的 Haar 分布。
