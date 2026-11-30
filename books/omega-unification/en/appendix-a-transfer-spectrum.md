@@ -503,6 +503,17 @@ Assume classical RH and draw a positive zero $\rho=1/2+i\gamma$ uniformly with m
 
 The height mixture leaves the five angular bands disjoint for large $T$, so both observations retain total variation $1/8$ at zero error. In the unlabeled report the large cross-band quantile differences pair the half-unit band near $1/2$ with the closest quarter of either adjacent axis band. Their angular displacements from $1/2$ are $1/(2\gamma)+O(T^{-3})$, so that quarter corresponds to the highest quarter of the zero heights. Riemann–von Mangoldt counting places its lower end at $7T/4+O(T/\log T)$. Within either axis band the possible distances are at most $1/(4T)+O(T^{-3})$. Pairing equal quantiles and halving the largest distance gives the stated radius. [Equatorial Cayley phase](https://github.com/the-omega-institute/trureturing-books/blob/c23695f6f04111264748667224538b3f9a46f595/books/quantum-geometry/en/ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-1) · [Zero-count asymptotics and quantile replay](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7287043114)
 
+The same calculation on $(T,rT]$ for fixed $r>1$ gives an unlabeled radius of
+
+$$
+\frac1T\max\left\{\frac1{1+3r},\frac{7-4\sqrt3}{4}\right\}
++O_r\left(\frac1{T\log T}\right).
+$$
+
+The first term comes from the crossings between angular bands and still uses the highest quarter of the heights. Within either axis band, equal report quantiles pair normalized heights $h$ and $C(h)=(1+3h)/4$ to leading order. The radius from that pairing has leading coefficient $(h-1)/(4h(1+3h))$, maximized at $h_0=1+2/\sqrt3$. When the window excludes $h_0$, the crossing term is larger. The leading coefficient therefore becomes constant beyond $r_0=9+16/\sqrt3$. [Derivation and wider-window replay](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7287595897)
+
+The next term of the zero count resolves the crossover on a logarithmic scale. Put $\ell=\log(T/(2\pi))$ and $f(h)=h\log h-h+1$. The count between $T$ and $hT$, multiplied by $2\pi/T$, is $(h-1)\ell+f(h)+O_r(\log T/T)$. The height at three quarters of this cumulative rank is $C(h)+(3f(h)/4-f(C(h)))/\ell+O_r(\ell^{-2})$. Hence, with $A(h)=(3f(h)/4-f(C(h)))/(4C(h)^2)$, the two radius candidates near $r_0$, multiplied by $T$, are $1/(1+3r)-A(r)/\ell$ and $(7-4\sqrt3)/4-A(h_0)/\ell$, each up to $O_r(\ell^{-2})$. At $r=r_0+\beta/\ell$, the crossing term dominates for fixed $\beta<\beta_*$ and the within-band term dominates for $\beta>\beta_*$, where $\beta_*=(A(h_0)-A(r_0))(1+3r_0)^2/3\simeq1.64422887$. [Rank expansion and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7289710118)
+
 ## Static Source Calibration in the Nineteen-Site Quartic Action {#sec-ou-appa-quartic-static-exchange}
 
 Take the charge-five nineteen-site magnetic Laplacian $H$ at the $11431$st positive zero. Use a complex scalar field $\phi_n\in\mathbb C^{19}$ with fixed time step $h=1/4$ and periodic condition $\phi_N=\phi_0$. Add the same quartic potential at each site to obtain the action

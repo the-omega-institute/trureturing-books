@@ -106,6 +106,14 @@ Contrasting this S-divider directly against the flat-tangent causal diamond $\di
 
    Moving $x$ toward $[\delta,1/2-\delta]$ from outside the interval improves the worst-case tolerance. For $x$ in the interval, the product of sines is log-concave in $t$ on $t\le x$, and the gap decreases on $t\ge x$. Thus the minimum lies at one of the two endpoints. The gap $D_x(\delta)$ decreases in $x$, while $D_x(1/2-\delta)$ increases. Their order at the two ends of the interval is reversed. Equating them gives the formula. In the short-arc limit $\omega\to0$, the optimal interior time tends to $(1-\delta)/3$, and the optimal noise radius is asymptotic to $\omega^2\delta(1-\delta)/3$.
 
+   **Midpoint classification at unknown angular rate (manual derivation).** Observe at times $0,1/2,1$, with the angular rate in $[\omega_{\min},\omega_{\max}]\subset(0,\pi/2]$. The join lies either in the early range $[\delta,1/2-\delta]$ or the late range $[1/2+\delta,1-\delta]$, with $0<\delta\le1/4$. The minimum distance between the two sets of reports in the maximum entrywise norm is
+
+   $$
+   G=\sin(\omega_{\min}\delta)\sin\!\bigl(\omega_{\min}(1/2-\delta)\bigr).
+   $$
+
+   For an early join, the adjacent fidelities are $(A+g,A)$, where $A=(1+\cos(\omega/2))/2$, $g=\sin(\omega u)\sin(\omega(1/2-u))$ and $u=\min(\tau,1/2-\tau)$. A late join exchanges the two entries and can have its own rate and join time, giving $(A',A'+g')$. In a comparison across the two sets, the differences are $A-A'+g$ and $A-A'-g'$. Their larger absolute value is at least $(g+g')/2$. Both sine factors increase with the allowed angular rate, and their product increases for $u\in[\delta,1/4]$. Thus $g,g'\ge G$. The rate $\omega_{\min}$ with joins at $\delta$ and $1-\delta$ attains the bound for both adjacent comparisons and gives equal endpoint fidelities. For noise below $G/2$ in every entry, the ordering of the two adjacent fidelities classifies the join. The midpoint of the closest reports makes this threshold sharp.
+
 2. **$\pi$-Free Area Equipartition by Rigid Central Inversion**: Point-reflection $(u, w) \mapsto (1 - u, -w)$ about the center $(\frac{1}{2}, 0)$ maps the outer disk onto itself and rigidly carries the upper semicircle $(u - \frac{1}{4})^2 + w^2 = \frac{1}{16}$ ($w \ge 0$) onto the lower semicircle $(u - \frac{3}{4})^2 + w^2 = \frac{1}{16}$ ($w \le 0$), exchanging the added upper half-disk on $[0, \frac{1}{2}]$ with the subtracted lower half-disk on $[\frac{1}{2}, 1]$—proving by congruence alone, with zero $\pi$ and zero integration, that $A_+ = A_- = \frac{1}{2}A_{\mathrm{disk}}$ ($\frac{1}{2} + \frac{1}{2} \equiv \mathbf{1}$)!
 3. **$\pi$-Free Constant-Rate Arc-Length Conservation**: Writing $L_{\mathrm{outer}}$ for the arc length of the diameter-$1$ outer horizon **semicircle** from $(0, 0)$ to $(1, 0)$ (half of the full outer circumference $C_{\mathrm{outer}} = 2L_{\mathrm{outer}}$), pure Euclidean homothety of ratio $\lambda = \frac{1/2}{1} = \frac{1}{2}$ ($L(\lambda\Gamma) = \lambda L(\Gamma)$, canceling $\pi$ identically) yields $L_{\mathrm{semi}}(\frac{1}{2}) = \frac{1}{2}L_{\mathrm{outer}} = \frac{1}{4}C_{\mathrm{outer}}$, whence the total S-arc length obeys:
 
@@ -205,6 +213,50 @@ Today, `OmegaMath` welds both lineages into one: **using *Taiji*'s exteriorless 
    $$
    \langle\kappa\rangle_{64} \;=\; \frac{8(1) + 24\bigl(\frac{1}{4}\bigr) + 24(0) + 8\bigl(\frac{1}{4}\bigr)}{64} \;=\; \frac{16}{64} \;=\; \mathbf{\frac{1}{4}} \;=\; \langle\kappa\rangle_{\mathrm{Haar}}!
    $$
+
+   <a id="ch38-native-projective-norm-character"></a>
+
+   **Which arithmetic readings survive native gates and still compose?** `ARGUED` First fix the carrier. On the projective group of nonzero rational quaternions $P=\mathbb H(\mathbb Q)^\times/\mathbb Q^\times$, the reduced-norm character needs no square-root normalization:
+
+   $$
+   N(q)=q\bar q,\qquad
+   \chi_3([q])=v_3(N(q))\bmod2\in\mathbb Z/2\mathbb Z.
+   $$
+
+   Here $v_3$ is the signed exponent of $3$ in a nonzero rational number, and $N(q)$ is the sum of the four squared coordinates. Scaling $q\mapsto cq$ multiplies the norm by $c^2$, so its parity is independent of the representative. Clearing denominators in the [integer quaternion norm identity](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul) gives $N(qr)=N(q)N(r)$. Thus $\chi_3$ is a group homomorphism and $\chi_3([xy^{-1}z])=\chi_3([x])-\chi_3([y])+\chi_3([z])$. Both values occur: $1$ reads $0$, whereas $1+i+j$ has norm $3$ and reads $1$.
+
+   For the fixed native coordinate axis $i$, write the projective Hopf reading as $h_i([q])=qiq^{-1}$. Two readings agree exactly when $q^{-1}r=a+bi\ne0$, since the rational quaternions commuting with $i$ are precisely $\mathbb Q(i)$. Put $m=\min(v_3(a),v_3(b))$, with $v_3(0)=+\infty$. After removing $3^m$, both coordinates are integral at $3$ and at least one is a unit. Every nonzero square modulo $3$ is $1$, so their squared sum is nonzero. Hence $v_3(a^2+b^2)=2m$. This makes $\chi_3$ constant on the entire $i$-fiber, and likewise for $j,k$. Both factors of every native bilateral gate have norm $1$, giving $\chi_3([LqR^{-1}])=\chi_3([q])$. Every finite word and every distribution on such words preserves the reading.
+
+   The resulting two-element quotient carries ternary cancellation but erases every distinction between rational norm-one spinors. It is abelian and therefore fails the noncommutativity requirement in AXIOM-Ω Law III. General norm-changing FRACTRAN instructions lie outside this invariance statement. There is also a precision boundary: $q_m=(9m+1)+i+j$ has $v_3(N(q_m))=1$ for every integer $m\ge1$, while its projective fidelity with $1$ is $(9m+1)^2/[(9m+1)^2+2]\to1$. Thus the two arithmetic readings have no positive uniform chord separation. An unnormalized quaternion for a [critical-line rational proxy](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/omega-unification/en/ch03-s04-poisson-preparations-and-clock-readouts.md?plain=1#L637) has the form $q=(s+hi)+(s+hi)j$, with $s,h\in\mathbb Q$ not both zero. Its norm is $2(s^2+h^2)$; both factors have even $3$-valuation, so it lies in $\chi_3=0$. This does not identify a complex phase adjustment with rational scalar rescaling, or make $\chi_3=0$ a complete normalization criterion. This argument and the following modulo-$3^n$ argument are independent of RH. RH can supply the earlier spectral gate sampling, while the calibration from spectral readings to physical preparations and their errors remains a separate obligation.
+
+   <a id="ch38-native-three-adic-quotient"></a>
+
+   **On rational unit spinors, every modulo-$3^n$ precision leaves exactly three classes.** `ARGUED` Now use the signed carrier $G=\{q\in\mathbb H(\mathbb Q):N(q)=1\}$. Set $T_e=\{a+be:a,b\in\mathbb Q,\ a^2+b^2=1\}$ for $e=i,j,k$, and $K=\langle T_i,T_j,T_k\rangle$. The finest equivalence containing the single-axis Hopf fibers and preserved by every native gate has classes $qK$. Indeed, the initial fibers are $qT_i$. With $u=(1+i+j+k)/2$, the gate $q\mapsto uqu^{-1}$ cycles the three axes, so transitivity forces every $qK$ into one class. Conversely, every right trigram cyclically permutes the signed coordinate axes and hence normalizes $K$, giving $L(qK)R^{-1}=(LqR^{-1})K$. [Comparison of native fiber closures](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288470666)
+
+   Let $\mathbb Z_{(3)}$ be the rationals with denominator prime to $3$, put $G_{(3)}=G\cap\mathbb H(\mathbb Z_{(3)})$ and $G_n=\{q\in\mathbb H(\mathbb Z/3^n\mathbb Z):N(q)=1\}$ for $n\ge1$, and denote reduction by $\rho_n$. Every $T_e$ lies in $G_{(3)}$: if a primitive integer equation $A^2+B^2=C^2$ had $3\mid C$, reduction modulo $3$ would force $3\mid A,B$, a contradiction. Thus $\rho_n(K)$ is defined. Write $A_3=\{\pm1,\pm i,\pm j,\pm k\}\subset G_1$. The exact finite images are
+
+   $$
+   \begin{aligned}
+   \rho_n(G_{(3)})&=G_n,&
+   K_n:=\rho_n(K)&=\{x\in G_n:x\bmod3\in A_3\},\\
+   |G_n|&=24\cdot27^{n-1},& |K_n|&=8\cdot27^{n-1},\qquad G_n/K_n\simeq C_3.
+   \end{aligned}
+   $$
+
+   First take $n=1$. A four-square sum is $1$ modulo $3$ exactly when one or four coordinates are nonzero. Thus $G_1$ has $8+16=24$ elements, exhausted by the reductions of the $24$ Hurwitz units. The axial set $A_3$ is the quaternion group of order eight. Conjugation by $u$ cycles $i,j,k$, and $u^3=-1$. The three distinct cosets $A_3,uA_3,u^2A_3$ exhaust the group, so $A_3$ is normal with quotient $C_3$. On a coordinate circle the two squared coordinates sum to $1$, so exactly one is nonzero modulo $3$; their images therefore generate precisely $A_3$.
+
+   For $1\le r<n$, a norm-one residual equal to $1$ modulo $3^r$ has the form $1+3^rX$ modulo $3^{r+1}$. Its norm equation gives $2\operatorname{Re}X=0\bmod3$, leaving three imaginary digits. The rational coordinate-circle element
+
+   $$
+   c_e(t)=\frac{1-t^2+2te}{1+t^2},\qquad
+   c_e(3^ra)\equiv1+2\cdot3^rae\pmod{3^{r+1}},\quad a\in\{0,1,-1\},
+   $$
+
+   realizes all three digits on axis $e$. More explicitly, if $g$ is the current rational lift and $x\in G_n$ the target, the residual is $g^{-1}x$. Choose a product $c$ of three circle factors matching that residual modulo $3^{r+1}$ and replace $g$ by $gc$. This removes the residual in that layer. Starting from an axial lift modulo $3$ and correcting successively through $r=n-1$ proves sufficiency for $K_n$; the coordinate-circle reduction already proved necessity. Starting instead from any Hurwitz lift proves surjectivity of $\rho_n$. To lift a norm-one element from modulus $3^r$ to $3^{r+1}$, the four correction digits satisfy one nonzero linear equation, since at least one original coordinate is a unit. There are exactly $3^3=27$ lifts. This proves the counts and includes the boundary $n=1$, which needs no corrections.
+
+   Consequently $K_n$ is normal, and the three classes compose by $[x,y,z]\mapsto x-y+z$. This is also the finest relation on the finite carrier containing the reduced coordinate fibers and preserved by all native gates: the cycling gate forces each $qK_n$ to merge, and normality makes that relation admissible. Label $uK_n$ by $1\in C_3$. A native gate induces $x\mapsto x+[L]-[R]$. A trigram and its inverse occupy opposite nonzero classes, and inversion pairs the eight trigrams into four pairs. Hence four lie in each nonzero class, so among the $64$ labels exactly $32$ fix the class, $16$ add one and $16$ subtract one.
+
+   Denominator restrictions alone are insufficient. The spinor $w=(1+2i+2j+4k)/5$ has norm $1$, but $w\bmod3=(2,1,1,2)\notin A_3$, so $w\notin K$, while $\chi_3([w])=\chi_3([1])=0$. This separates the three-class reading from the two-element character. Even all modulo-$3^n$ conditions describe finite images, without classifying the rational group $K$ globally. The kernel of the three-class reading on $G_{(3)}$ is $\rho_1^{-1}(A_3)$; it has not been identified with $K$. The coordinate-circle parametrization $c_e(t)$ at rational $t$ gives a dense subset of its real circle. Any real unit spinor $q=a+bj$, with $a,b\in\mathbb C_i$, can be written as $e^{i\alpha}(\cos\beta+j\sin\beta)e^{i\gamma}$: choose $\cos\beta=|a|$, $\sin\beta=|b|$, and match the phases $\alpha+\gamma$ and $\alpha-\gamma$. If one component vanishes, its phase is arbitrary. Thus three real coordinate-circle factors cover the real unit spinors, and $K$ is dense in the real unit sphere. Each of the three classes contains a coset of $K$, so each is dense as well. This exact arithmetic reading also has no positive geometric noise margin. Whether these classes support [full ordered transport](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/omega-unification/en/ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md?plain=1#L16) depends on normality in the chosen group.
 
    **Minimum preparations for a single directed axis (hand derivation).** Reset the same unknown gate word before each trial. Choose an input $Q$ from the 12 projective states of `Hurwitz.Core` and record the full Hopf direction of the axis $i$. The reading is $RQx$, where $R$ is the final left rotation and $x$ is the coordinate axis pulled back by the right gate. There are 32 readout functions at one step and 72 at two steps. The minimum worst-case numbers of deterministic adaptive preparations are four and five, respectively.
 

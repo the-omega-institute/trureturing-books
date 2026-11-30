@@ -25,6 +25,8 @@ $$
 
 The constant is uniform in the word and depth. A sufficiently large fixed $C$ gives every full word mass at least $64^{-d}/2$. Applying the box estimate to the middle half of each folded interval gives core mass $2^{-6}64^{-d}(1+O(2^d/\log T))$. A larger constant $C$ makes this at least $2^{-7}64^{-d}$. Each folding map is $2$-Lipschitz, so this part of the event preserves the entire word under coordinate phase errors smaller than $2^{-d-3}$. Individual zero multiplicity is $O(\log T)$, hence the stable part for each word contains at least $cT64^{-d}$ distinct ordinates. If a word needs at most $R$ repeated preparations, $T\ge C'R64^d$ is an additional sufficient condition. [Zero counting and the multiplicity bound](ch03-riemann-zeros-fejer-and-landau.md)
 
+One application is to count words whose final fixed coordinate varies with height and is independent of a common unknown right phase. In the critical-line preparation, read the laboratory $i$ coordinate of the final $H_i$ vector. The combined right rotor must send the effective input axis to $\pm i$, and the combined left rotor must select $\pm j$ or $\pm k$ as the output axis. A body-diagonal rotor induces either direction of a three-cycle on the unsigned axes, each with probability $1/2$ under the uniform word law. After $d$ steps, either side returns to the unsigned $i$ axis with probability $r_d=1/3+(2/3)(-1/2)^d$. Independence of the two sides gives a fraction $r_d(1-r_d)$ of useful words. It is zero at depth one, reaches its unique maximum $1/4$ at depth two, and tends to $2/9$. Summing the uniform relative word estimate above over this word class gives zero-ordinate frequency $r_d(1-r_d)(1+O(2^d/\log T))$ in the same range of $T,d$. [Axis criterion and word count](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287945755)
+
 ## Finite zero prefixes change the gate-depth boundary {#ou-finite-zero-gate-depth}
 
 `ARGUED` Assume classical RH and draw uniformly from the first $N$ positive zero ordinates, counting multiplicity. Take the cosine signs at $\gamma$ and $2\gamma$ for the six primes to form the early and late gates. If the early gate is $(a_0,b_0)$ and the late gate is $(a_1,b_1)$, the one-step report uses $[a_0,b_0]$ and the two-step report uses $[a_1a_0,b_1b_0]$. Give the two depths equal prior probabilities. For each resulting action label $g$, the optimal rule compares the two counts $n_1(g),n_2(g)$. With access to the full action label the success probability is $1-\sum_g\min(n_1(g),n_2(g))/(2N)$.
@@ -79,6 +81,21 @@ $$
 
 In the coordinate-by-coordinate shift, the box bound enlarges each of the other five sides to $\ell_q+H^{-1}$. The expected cost of the $p$th boundary strips is $O(H^{-1}\prod_{q\ne p}(\ell_q+H^{-1}))$ by the first absolute moment of the displacement. Dividing by the box volume and summing gives the Poisson error. The broad and narrow kernels then recover the sharp cutoff, with the broad count of the same trimmed event bounding outside contributions. The absolute strip estimate also applies when a side is too short for the relative estimate.
 
+### Which Bits Change First Under a Small Height Offset {#ou-poisson-word-height-bit-errors}
+
+`ARGUED` Suppose $|\lambda_p h|\le1/n$ for every prime $p$, with $n=2^{d+1}$. Up to Haar-null endpoints, a coordinate can cross at most one cut. The position-$j$ cosine has $2^{j+1}$ cuts, disjoint from those of other positions. In coordinate $p$, the probability of changing just bit $j$ is therefore $2^{j+1}|\lambda_p h|$, and the probability of keeping every bit is $1-(n-2)|\lambda_p h|$. Given an error in that coordinate, the terminal bit accounts for a fraction $2^d/(2^{d+1}-2)$, tending to $1/2$ with increasing depth.
+
+The six Haar coordinates are independent. Let $D$ count the binary positions that differ between the two complete words. Its generating function is
+
+$$
+\mathbb E_{\mathrm{Haar}}[z^D]=
+\prod_p\left[1+(n-2)|\lambda_p h|(z-1)\right].
+$$
+
+For a prescribed error pattern, multiply the six probabilities for its respective bit positions or unchanged coordinates. In particular, the mean number of bit errors is $(n-2)|h|\sum_p\lambda_p$.
+
+In the finite height window under classical RH, the joint discrete law of the source and shifted words is within $O(2^d/H+1/\log T)$ in total variation of the Haar model. For any set of joint labels, compare phases before and after the squared Fejér jitter. A changed label must cross a cut of an original or shifted test in some coordinate, with at most $2(n-2)$ cuts per coordinate. The box bound for each cut neighborhood and the mean jitter width give a uniform cost of $O(n/H)$. The smoothed density contributes $O(1/\log T)$. When the broad and narrow Poisson kernels restore the sharp cutoff, the unfiltered zero count controls outside contributions. The estimate holds uniformly over all sets of joint labels, so it also bounds the total variation error for every bit-error statistic.
+
 ### Whole-Word Agreement After a Fixed Height Offset {#ou-poisson-word-fixed-height-offset}
 
 `ARGUED` At an actual zero $\gamma$, evaluate the word at $\gamma$ and at $\gamma+h$ for a prescribed real offset $h$. Write $n=2^{d+1}$. Keep $n$ equal cells on one phase circle. Cells numbered $k$ and $n-1-k$ fold into the same bin and give the same cosine signs.
@@ -111,6 +128,20 @@ D_n(\varepsilon)=
 $$
 
 As $\varepsilon\downarrow0$, this fraction is asymptotic to $(2\varepsilon/(n-2))^6/6!$. For a fixed finite height window under classical RH, write $\xi$ for the uniform agreement error bound. When $\xi<\varepsilon$ and $\varepsilon+\xi\le1/4$, the density of offsets with observed agreement at least $1-\varepsilon$ lies between $D_n(\varepsilon-\xi)$ and $D_n(\varepsilon+\xi)$. The finite list of sampled zeros gives a piecewise-constant observed agreement on the six-dimensional phase space. Its boundaries lie in finitely many coordinate hyperplanes. The observed threshold event therefore also has a long-interval density.
+
+### A Calibrated Word Reveals the Sign of a Height Offset {#ou-poisson-word-height-sign-calibration}
+
+`ARGUED` Write $W(t)$ for the full gate word at height $t$. Suppose the offset has known magnitude $s>0$ and is equally likely to be $+s$ or $-s$. With Haar phases the pair $(W(t),W(t\pm s))$ has the same law under both signs. Reflection of all six phases interchanges the signs and preserves the source word and Haar measure, so the best success probability is $1/2$.
+
+Add the reference word $W(t+s)$ to the report. Under $+s$ the last two words always agree. For any agreed report $(u,v,v)$, the event under $-s$ imposes the extra condition $W(t-s)=v$ on the same source and reference labels, so its probability is at most its probability under $+s$. The optimal rule chooses $+s$ on agreement and $-s$ on disagreement. For any law of the source phases, the optimal success is $1-\tfrac12\Pr[W(t-s)=W(t+s)]$.
+
+By Haar translation invariance this success is $1-A(2s)/2$, where $A$ is the [whole-word agreement probability](#ou-poisson-word-fixed-height-offset). When $2s\max_p\lambda_p\le1/n$, with $n=2^{d+1}$, it is
+
+$$
+1-\frac12\prod_p\bigl[1-2(n-2)\lambda_p s\bigr].
+$$
+
+Its right derivative at zero is $(n-2)\sum_p\lambda_p$. In a finite height window under classical RH, both success probabilities differ from their Haar values by $O(2^d/H+1/\log T)$. For each sign, a change in any report label under Fejér jitter must cross one of at most three translates of the original cuts. Applying the box bound to their neighborhoods, then averaging over the jitter, gives $O(2^d/H)$. The smoothed density and return to the sharp cutoff give the remaining error as for the fixed-offset agreement law.
 
 ### Gate Words and Harmonic Readings at the Same Zero {#ou-poisson-word-phase-harmonic}
 
