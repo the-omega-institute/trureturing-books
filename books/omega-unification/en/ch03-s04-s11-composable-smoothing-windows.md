@@ -693,4 +693,15 @@ For the Gaussian clock the total variation above has order $\Theta(1/N)$. An eve
 
 For the jump clock use the event that the **actual output is zero**. Write $b=(\nu*J)(\{0\})>0$. The convolution exponential gives probability $bt+O(t^2)$ with derivative $b+O(t)$. Both route probabilities have order $\Theta(1/N)$, and their gap is $b|t_N-s_N|(1+o(1))=\Theta(1/N^2)$. The variance of the observed frequency makes $O(N^3)$ records sufficient. Even the full jump count has Poisson relative entropy only $\lambda t_N(r\log r-r+1)\sim\lambda/(32N^3)$ for the broken route relative to the direct one. Conditional on the count, the jump marks have a route-invariant law. Data processing and the same product-law bound therefore exclude $o(N^3)$ records. Attaining the jump-clock bound from the real output assumes the instrument can identify exact cancellation to zero. Finite readout resolution requires its own model.
 
+`ARGUED` A finite-resolution instrument can attain the prime-power jump clock's $\Theta(N^3)$ record count using a single threshold. Let $Y$ be its observed value and $X$ the true output, with fixed finite error bound $|Y-X|\le\eta$. Assume a calibrated conditional readout law common to the two routes at each $X$, with independent records. Use the bit $I=\mathbf1_{Y<\log2-\eta}$. With no jumps the prime input satisfies $X\ge\log2$, so this bit is always zero.
+
+Choose a positive integer $k$ satisfying $k\log2>2\eta$. If the input is $\log2$ and the sole jump is $-k\log2$, the bit must fire even at the maximum positive readout error. Write $g(x)=\Pr(I=1\mid X=x)$. Differentiating the jump clock's convolution exponential at zero gives
+
+$$
+\Pr_t(I=1)=b_\eta t+O(t^2),\qquad
+b_\eta=\int g\,d(\nu*J)\ge\nu(\{\log2\})\,\frac{2^{-k\beta}}{2k}>0 .
+$$
+
+For the same bounded function $g$ the derivative is $b_\eta+O(t)$. The preceding rare-event variance and probability-gap estimates now apply, and the relative entropy bound from the full Poisson count still gives necessity. For each fixed finite $\eta$, a single noisy threshold thus retains the optimal order $\Theta(N^3)$. Its constant can deteriorate with the error bound because a larger $k$ may be needed for a guaranteed threshold crossing.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
