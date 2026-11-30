@@ -137,7 +137,7 @@ $$
 \delta_D^2=4\min_{\substack{1\le m,n\le D\\m,n\ {\rm odd}}}\frac{2mn-\lfloor\sqrt{2mn}\rfloor^2}{mn}.
 $$
 
-例如 $D=3,13,29$ 时，距离平方分别为 $8/9,8/99,4/841$。分子是正整数，因此 $\delta_D\ge2/D$，等号恰在 $2D^2-1$ 为平方时成立。沿全部整数上限还有 $D\delta_D\to2$。取 $\sqrt2$ 的相邻收敛分数，以它们构造行列式的绝对值为一且两分母渐近相等的二维整数向量对，就能从上方逼近这个常数。若仪器可报告任意实矩阵，误差严格小于 $\delta_D/2$ 时比特总能分辨。达到半间距时，一对最近矩阵的中点可充当共同报告。[分解、渐近构造与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286731524)
+例如 $D=3,13,29$ 时，距离平方分别为 $8/9,8/99,4/841$。分子是正整数，因此 $\delta_D\ge2/D$，等号恰在 $2D^2-1$ 为平方时成立。沿全部整数上限还有 $D\delta_D\to2$。固定 $\sqrt2$ 的一对相邻收敛分数 $p/q,p^\prime/q^\prime$。对正偶数 $j$，平面向量 $(q,jq+q^\prime)$ 与 $(p,jp+p^\prime)$ 的行列式绝对值为一，前者范数平方为奇数，后者范数平方为奇数的两倍。对应矩阵分母是 $M=q^2+(jq+q^\prime)^2$ 和 $N=(p^2+(jp+p^\prime)^2)/2$，距离平方为 $4/(MN)$。对每个充分大的 $D$，取满足 $\max(M,N)\le D$ 的最大偶数 $j$。这个最大分母的相邻两项之比趋于一，因而 $\max(M,N)/D\to1$。又因 $N/M\to p^2/(2q^2)$，故 $\limsup D\delta_D\le2\max(p/(\sqrt2 q),\sqrt2 q/p)$。最后令收敛分数的指标趋于无穷，即得所述极限。若仪器可报告任意实矩阵，误差严格小于 $\delta_D/2$ 时比特总能分辨。达到半间距时，一对最近矩阵的中点可充当共同报告。[分解、渐近构造与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286731524)
 
 ## 在所有输入上逼近纤维相位 {#sec-ou-native-fiber-approximation}
 
