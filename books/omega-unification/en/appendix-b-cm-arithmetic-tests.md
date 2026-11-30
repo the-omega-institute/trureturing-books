@@ -313,7 +313,22 @@ $$
 
 Let the corrected three-channel error $\xi$ and the added readout error $b$ share the budget $\|\xi\|^2+\|b\|^2\le\epsilon^2$. The report error is $A\xi+\lambda b$, where $\lambda>0$ is the added error scale. Put $W=AA^{\mathsf T}+\lambda^2 I$ and measure reports with the norm $\|W^{-1/2}\cdot\|$. The difference of the two tilted reports isolates the $e_2$ direction, which gives the minimum squared gain $1/(1+\lambda^2)$ on $E$. At $\lambda=10^{-6}$, the squared gain loss for these three probes is $1/1000000000001$. The smallest loss achievable by any pair of unit-normalized square probes with the same calibration and added-error scale lies in $(3.96900\times10^{-9},3.96901\times10^{-9})$.
 
-For a hand derivation in this model (`ARGUED`), suppose a known endpoint preparation maps the transverse coordinates $(v_1,v_2)$ to $\sigma(v_1,v_2,0)$ with $\sigma>0$. At the reflected endpoints $(3/5,\pm4/5,0)$, the two tilted reports sum to $3\sigma/5$ in both cases. Subtracting the $(1-y)^2$ report from the $(1+y)^2$ report gives $\pm4\sqrt{2}\,\sigma/5$, respectively. Both tests are even in $\gamma$. Their difference recovers the transverse coordinate encoded in the node weights by the preparation. [Square-probe gain calculation and exact check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266807327)
+In the finite model above, let the preparation map $(v_1,v_2)$ to $\sigma(v_1,v_2,0)$ with $\sigma>0$. At the reflected endpoints $(3/5,\pm4/5,0)$, the sum of the two tilted reports is $3\sigma/5$ in both cases. The $(1+y)^2$ report minus the $(1-y)^2$ report gives $\pm4\sqrt{2}\,\sigma/5$, respectively. Both tests are even in $\gamma$. [Square-probe gain calculation and exact check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266807327)
+
+**ARGUED / MODEL.** The actual Riemann $\zeta$ zeros give another signed reading. Start at $q_0=(4+3i)/5$ and apply the same quaternion gate $q\mapsto u q\bar u$ once and twice, with $u=(1+i+j+k)/2$. The Hopf reading $qi\bar q$ gives endpoints $v_1=(7i-24k)/25$ and $v_2=(7i+24j)/25$. Both project to $(7i+12j-12k)/25$ in the memory plane $M=\operatorname{span}(i,j-k)$, with squared share $337/625$. Their signed coefficients along $j+k$ are $b=\langle v,j+k\rangle/2=-12/25$ and $12/25$, respectively.
+
+Set $d=\log4$ and $w=\log(5/4)$, take $p(x)=(1-4x^2/w^2)_+^5$ and set $g=(p''-p/4)/\|p''-p/4\|_2$. Encode the calibrated $b$ in the weights $(1\pm b)/2$ of two even tests $|\widehat g(t)|^2(1\pm\cos(dt))$, where $\widehat g(t)=\int g(x)e^{itx}\,dx$. Under classical RH, sum the mixture over both signs of the ordinates with analytic multiplicity and call the result $F(b)$. [@thm-ou-ch03-imported-rh]
+
+Put $R(s)=\int g(x)g(x-s)\,dx$. Both pole terms in the explicit formula vanish because $\int g(x)e^{\pm x/2}\,dx=0$. The central correlation has support radius $w<\log 2$. The right-hand shifted correlation can give a nonzero $R(\log n-d)$ only for $16/5<n<5$, so the arithmetic slope comes entirely from $4=2^2$. The prime $5$ lies at the boundary where the correlation vanishes. The report is
+
+$$
+F(b)=F(0)-b\left(\frac{\log2}{2}+J\right),\qquad
+J=\int_{d-w}^{d+w}\frac{e^{-s/2}R(s-d)}{1-e^{-2s}}\,ds.
+$$
+
+The Gamma correction satisfies $0<J\le 25\sqrt5\,w/924<1/64$. The unit-interval zero count limits the change in slope from $|\gamma|>10{,}000$ to less than $4\times10^{-8}$. The endpoint gap $F(-12/25)-F(12/25)$ lies in $(0.33247,0.34610)$ for both the full and the truncated reports. [Frozen unit-interval count](lean:D5/S3/Weil/ZeroData/ExplicitLargeHeightZeroCount.zetaZeroConfig_large_count_explicit)
+
+The readout measures a coordinate along the fixed laboratory axis $j+k$. For $M'=\operatorname{span}(i,j+k)$, both endpoints still have squared share $337/625$, but their signed projections differ. If the apparatus retains only squared shares, the extra readout along that same axis leaves the choice of memory plane ambiguous. [Explicit formula, truncation bound, and independent calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286062792)
 
 ### Direct Positivity in a Short Interval {#sec-ou-appb-cm-short-support}
 
