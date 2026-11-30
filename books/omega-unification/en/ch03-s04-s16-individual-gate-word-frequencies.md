@@ -94,7 +94,7 @@ $$
 
 For a prescribed error pattern, multiply the six probabilities for its respective bit positions or unchanged coordinates. In particular, the mean number of bit errors is $(n-2)|h|\sum_p\lambda_p$.
 
-By the critical-line theorem [@thm-ou-ch03-imported-rh], in the finite height window the joint discrete law of the source and shifted words is within $O(2^d/H+1/\log T)$ in total variation of the Haar model. For any set of joint labels, compare phases before and after the squared Fejér jitter. A changed label must cross a cut of an original or shifted test in some coordinate, with at most $2(n-2)$ cuts per coordinate. The box bound for each cut neighborhood and the mean jitter width give a uniform cost of $O(n/H)$. The smoothed density contributes $O(1/\log T)$. When the broad and narrow Poisson kernels restore the sharp cutoff, the unfiltered zero count controls outside contributions. The estimate holds uniformly over all sets of joint labels, so it also bounds the total variation error for every bit-error statistic.
+Use the zero locations from [@thm-ou-ch03-imported-rh]. The smoothing and cutoff argument below shows that, in the finite height window, the joint discrete law of the source and shifted words is within $O(2^d/H+1/\log T)$ in total variation of the Haar model. For any set of joint labels, compare phases before and after the squared Fejér jitter. A changed label must cross a cut of an original or shifted test in some coordinate, with at most $2(n-2)$ cuts per coordinate. The box bound for each cut neighborhood and the mean jitter width give a uniform cost of $O(n/H)$. The smoothed density contributes $O(1/\log T)$. When the broad and narrow Poisson kernels restore the sharp cutoff, the unfiltered zero count controls outside contributions. The estimate holds uniformly over all sets of joint labels, so it also bounds the total variation error for every bit-error statistic.
 
 ### Whole-Word Agreement After a Fixed Height Offset {#ou-poisson-word-fixed-height-offset}
 
@@ -128,6 +128,20 @@ D_n(\varepsilon)=
 $$
 
 As $\varepsilon\downarrow0$, this fraction is asymptotic to $(2\varepsilon/(n-2))^6/6!$. For a fixed finite height window, write $\xi$ for the uniform agreement error bound. When $\xi<\varepsilon$ and $\varepsilon+\xi\le1/4$, the density of offsets with observed agreement at least $1-\varepsilon$ lies between $D_n(\varepsilon-\xi)$ and $D_n(\varepsilon+\xi)$. The finite list of sampled zeros gives a piecewise-constant observed agreement on the six-dimensional phase space. Its boundaries lie in finitely many coordinate hyperplanes. The observed threshold event therefore also has a long-interval density.
+
+### A Calibrated Word Reveals the Sign of a Height Offset {#ou-poisson-word-height-sign-calibration}
+
+`ARGUED` Write $W(t)$ for the full gate word at height $t$. Suppose the offset has known magnitude $s>0$ and is equally likely to be $+s$ or $-s$. With Haar phases the pair $(W(t),W(t\pm s))$ has the same law under both signs. Reflection of all six phases interchanges the signs and preserves the source word and Haar measure, so the best success probability is $1/2$.
+
+Add the reference word $W(t+s)$ to the report. Under $+s$ the last two words always agree. For any agreed report $(u,v,v)$, the event under $-s$ imposes the extra condition $W(t-s)=v$ on the same source and reference labels, so its probability is at most its probability under $+s$. The optimal rule chooses $+s$ on agreement and $-s$ on disagreement. For any law of the source phases, the optimal success is $1-\tfrac12\Pr[W(t-s)=W(t+s)]$.
+
+By Haar translation invariance this success is $1-A(2s)/2$, where $A$ is the [whole-word agreement probability](#ou-poisson-word-fixed-height-offset). When $2s\max_p\lambda_p\le1/n$, with $n=2^{d+1}$, it is
+
+$$
+1-\frac12\prod_p\bigl[1-2(n-2)\lambda_p s\bigr].
+$$
+
+Its right derivative at zero is $(n-2)\sum_p\lambda_p$. In a finite height window covered by the preceding estimate using [@thm-ou-ch03-imported-rh], both success probabilities differ from their Haar values by $O(2^d/H+1/\log T)$. For each sign, a change in any report label under Fejér jitter must cross one of at most three translates of the original cuts. Applying the box bound to their neighborhoods, then averaging over the jitter, gives $O(2^d/H)$. The smoothed density and return to the sharp cutoff give the remaining error as for the fixed-offset agreement law.
 
 ### Gate Words and Harmonic Readings at the Same Zero {#ou-poisson-word-phase-harmonic}
 
