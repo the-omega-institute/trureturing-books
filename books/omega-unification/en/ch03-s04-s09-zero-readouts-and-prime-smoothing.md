@@ -364,6 +364,21 @@ $$
 
 The cosine remainder gives $0\le\log\phi_h(t)+vt^2/2\le vh^2t^4/24$. The exponential has derivative at most one on the negative half-line, so the characteristic-function difference divided by $h^2$ is bounded by $vt^4/24$. Its pointwise limit is $(vt^4/24)e^{-vt^2/2}$. After multiplication by $e^{-gt^2/2}$, dominated convergence and Plancherel give the displayed limit. Convolution with any of the preceding prime-power measures $\mu_\beta$ changes the right side to $(v/24)\mu_\beta*G_{g+v}^{(4)}$. This is nonzero because $\widehat\mu_\beta$ is nonzero near the origin. The prime-reading distance between this pure jump clock and the Brownian clock therefore has exact order $h^2$ at fixed resolution. Their unsmoothed endpoint laws are mutually singular, one being supported on a lattice and the other continuous, so their total variation distance is one.
 
+`ARGUED` Can one window slope calibrate the jump size in this equal-jump clock? Fix $v$, put $z=v/h^2$, and write $D$ for the difference of two independent Poisson counts with mean $z/2$, so $S_h=hD$. Shifting indices in the Poisson sum gives $\mathbb E[D f(D)]=(z/2)\mathbb E[f(D+1)-f(D-1)]$. Take $f$ to be the sign function, zero at the origin. This gives $\mathbb E|D|=z[\Pr(D=0)+\Pr(D=1)]$. By Fourier inversion of the lattice characteristic function the bracket equals $\pi^{-1}\int_0^\pi(1+\cos\theta)e^{-z(1-\cos\theta)}\,d\theta$. Substituting $u=2\sqrt z\sin(\theta/2)$ expresses the slope using a standard normal variable $Z$,
+
+$$
+\frac{\mathbb E|S_h|}{\sqrt{2v/\pi}}
+=\mathbb E\sqrt{\big(1-Z^2/(4z)\big)_+}.
+$$
+
+The right side increases strictly with $z$, with endpoint limits zero and one. The slope thus identifies $h$ in this calibrated equal-jump Poisson model. As $h\downarrow0$, expand the square root on $Z^2\le2z$ with remainder bounded by a constant times $Z^4/z^2$. The complementary Gaussian tail is exponentially small. The slope deficit $\delta_h$ therefore satisfies
+
+$$
+\frac{\delta_h}{\sqrt{2v/\pi}}=\frac{h^2}{8v}+O(h^4/v^2).
+$$
+
+This gives a cross-check between two observables in the same experiment. Divide the preceding prime-reading $L^2$ distance by $\delta_h$. As $h\downarrow0$ the ratio tends to $v^{3/2}\sqrt{\pi/2}\,\|\mu_\beta*G_{g+v}^{(4)}\|_2/3$. The unknown jump size cancels. This calibration formula assumes an equal-jump clock with independent Poisson arrivals.
+
 ### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
 
 At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
