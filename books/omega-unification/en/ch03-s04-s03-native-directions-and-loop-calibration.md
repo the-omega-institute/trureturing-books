@@ -176,6 +176,22 @@ $$
 
 The same instrument gives zero loss with the logarithmic timing above. Thus constant-speed timing and geometric frame phase have different observable scales as these arcs shrink. Identifying the readouts with one physical time requires an additional conversion law.
 
+`ARGUED` The globally compatible sphere clock also gives a direct test on the original planar S-arc and outer semicircle of §38.18. These prescribed chart curves have length measured by $c\,|dz|/(1+|z|^2)$. Set $r=pR,s=(1-p)R$ and denote the inner-pair to outer duration ratio by $H$. The outer duration is $\pi cR/(1+R^2)$. On an inner semicircle the denominator has the form $1+r^2+s^2\pm2rs\cos\theta$. Integrating its reciprocal over a half turn gives $\pi/\sqrt{(1+R^2)(1+(r-s)^2)}$ for either sign, by the substitution $\tan(\theta/2)$. Consequently
+
+$$
+H=\sqrt{\frac{1+R^2}{1+R^2x^2}},\qquad x=1-2p .
+$$
+
+Every interior split takes longer on the broken route. The symmetric split uniquely maximizes the ratio at $\sqrt{1+R^2}$, and the ratio tends to one toward either endpoint. A constant-speed planar clock gives ratio one at every split.
+
+Let $\xi=(P_p-P_{1-p})/(P_p+P_{1-p})$ with both oriented unwrapped fluxes measured at the same gain. Substituting the complementary flux formula above gives $\xi=xH$. This phase ratio and one duration ratio recover
+
+$$
+p=\frac{1-\xi/H}{2},\qquad R^2=\frac{H^2-1}{1-\xi^2}.
+$$
+
+For interior splits at $R>0$ one has $H>1$ and $|\xi|<1$, so the inverse is unique. Conversely every pair in this range gives an admissible radius and split. The flux ratio removes a common phase gain and the duration ratio removes $c$. An absolute outer duration then calibrates $c$ through its formula. At the degenerate endpoints, $H=1$ and $|\xi|=1$, and these two ratios lose the radius information.
+
 ### What is preserved after repeated S-arcs? {#ou-s-arc-repeated-observations}
 
 `ARGUED` Which equal-arrival S-arcs have the same labeled frame returns as the outer semicircle? Use the same endpoint calibration for both and compare their relative fiber multiplier $e^{-i\Phi_R(p)}$ with the identity. The complete labeled return data have root-mean-square difference $|\sin\Phi_R(p)|/\sqrt8$. In one traversal with $0<p<1$ the difference can vanish only at $\Phi_R=\pi$, since $0<\Phi_R<F_R<2\pi$. This occurs for exactly one fraction if $a=R^2>1$, namely
