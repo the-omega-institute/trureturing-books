@@ -165,6 +165,12 @@ $$
    \langle\kappa\rangle_{64} \;=\; \frac{8(1) + 24\bigl(\frac{1}{4}\bigr) + 24(0) + 8\bigl(\frac{1}{4}\bigr)}{64} \;=\; \frac{16}{64} \;=\; \mathbf{\frac{1}{4}} \;=\; \langle\kappa\rangle_{\mathrm{Haar}}!
    $$
 
+   上面保留了门的标签。现在遮住门盒，事先固定正整数 $d$ 以及同一参考系中两根不平行的有向 Hopf 轴。每步独立均匀地选一个双侧卦门。每次实验只在第 $d$ 步结束时，记录这两根轴在同一终态的方向。由 §38.18.1，这一对方向把输出确定到整体符号。记输入的射影类为 $Q\in SO(3)$。哪些输入仍能从整份输出分布中区分？令 $T$ 为十二元四面体旋转群，$V=\{1,[i],[j],[k]\}$ 为其中的克莱因四元子群。把输入在左右两侧各乘一个 $V$ 中的元素，所得集合记为 $VQV$。在这个固定深度，两个输入的终态读数同分布恰好等价于它们属于同一个这样的集合（有限群手算）。
+
+   要看到书中八个单侧卦的作用，记 $t,v$ 分别为 $T,V$ 上的均匀测度。八个卦在射影群中给出补集 $T\setminus V$，其均匀权重为 $g=(3t-v)/2$。顺次抽取 $d$ 次相当于卷积，单侧权重变为 $g^{*d}=t+(-1/2)^d(v-t)$。用有符号权重 $w_d=t+(-2)^d(v-t)$ 在输出分布的左右各卷积一次。由 $t*t=t$、$v*v=v$、$v*t=t*v=t$，单侧复合为 $v$，所得分布正好均匀覆盖 $VQV$。恢复双陪集分布时，总变差误差的锐放大因子是 $\bigl(\frac{4\cdot2^d-(-1)^d}{3}\bigr)^2$。一步为 $9$，两步为 $25$。该因子来自两侧有符号权重的绝对值和。选两个各有 $144$ 点且互不相交的四面体双轨道。各取一个均匀双陪集分布再作差，卷积各项互不抵消，因而取到此界。
+
+   若每次实验固定一个未知输入，直接比较两份输出概率律。具有不同读数分布的两个输入，其最小总变差距离恰为 $4^{-d}$。把一个四面体双轨道按 $V$ 的双陪集折叠，左右各剩三个陪集。若两侧独立变化，最小非零距离为 $|h|$，其中 $h=(-1/2)^d$。若一侧的陪集变化由另一侧决定，两侧的对比权相乘，距离降为 $h^2$。恒等旋转与任一卦旋子的射影输入给出后一种情形。这个界给出了在指定门深下区分两个固定输入所需的读数精度。 [反演与固定输入距离的推导及复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7265233209)
+
 ::: {.viz src="taiji-clifford-hopf-hexagram-fractran-sandbox" preset="eight-trigrams-and-sixty-four-bilateral-rotors" height="520"}
 **伏羲八卦体对角旋量 $\mathcal{O}_8$ 与 $8 \times 8 = 64$ 卦双侧有理旋转变爻分层实验卡（`eight-trigrams-and-sixty-four-bilateral-rotors`）。** 紫色三维球极舞台点亮 `Hurwitz.Core` 的 12 枚晶核（8 枚青色体对角八卦旋量 $\mathcal{O}_8$ 全部锁在 $\kappa_+ = \kappa_- = 1/2$ 环面与 $\kappa = 1/4$ 鱼眼层上，配 4 枚品红色坐标轴单位），下方条带同步展开可点选的 $8 \times 8 = 64$ 双侧算子卦格 $H_{\boldsymbol{\alpha},\boldsymbol{\beta}}(q) = u_{\boldsymbol{\alpha}} q \overline{u_{\boldsymbol{\beta}}}$；拨动琥珀色外卦 $\boldsymbol{\beta}$ 手柄或按变爻汉明距离 $d_H \in \{0, 1, 2, 3\}$ 筛选按钮点选任一重卦，实时核验 `8 + 24 + 24 + 8 = 64` 四壳层与系综均值 $\langle\kappa\rangle_{64} = 16/64 = 1/4$（蓝色 `LEAN ✓ · 无公理` 锚定 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)，绿色 `LEAN ✓` 锚定 [`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)、[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit) 与 [`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation)）。
 :::
