@@ -111,6 +111,10 @@
    极点观察者 $\mathbf{O} = (0, 0, 1)$ 对四根向量的内积读数整齐划一地等于 $\frac{1}{2}$（模方配对权重均为 $\frac{1}{4}$）；而偏离极轴 $\beta_{\mathrm{obs}} = \frac{\pi}{2}$、站在 $\mathbf{O}' = (0, 1, 0)$ 处的赤道观察者对 $(\mathbf{v}_1, \mathbf{v}_2)$ 读出 $0$ 与 $\frac{\sqrt{3}}{2}$，对 $(\mathbf{s}_{\mathrm{once}}, \mathbf{s}_{\mathrm{twice}})$ 读出 $\frac{\sqrt{3}}{2}$ 与 $0$——可见一次正交旋子与两次正交旋子之间相差的八分球面和乐因子 $\exp\!\left(-\frac{\pi}{4}\mathbf{e}_1\mathbf{e}_2\right)$ 完全落在赤道双向量面 $\mathbf{e}_1 \wedge \mathbf{e}_2$ 内，赤道观察者一眼就能分辨 $\sin\alpha$ 与 $0$ 的分裂，唯独法向极点观察者 $\pm\mathbf{e}_3$ 对整块 $\mathbf{e}_1 \wedge \mathbf{e}_2$ 面积天然正交失明。
 :::
 
+如果两名旅行者在同一事件抵达，而且手表也走过相同时间，随行的小旗还能分辨他们走过哪条路吗？给八分球面一个空间半径 $\ell$，在平直时空取光速为 $1$。直接弧长为 $L=\pi\ell/2$，经枢点的两段合长 $2L$。让第一名旅行者以 $3/5$ 走完再等待，第二名以 $12/37$ 全程前进。取共同坐标时间 $37L/6$，第一只表在运动中走过 $4L/3$，静候时再走过 $9L/2$，第二只表全程以 $35/37$ 的固有时率计时。两者读数同为 $35L/6$。这是分段匀速的钟模型。若每段都从静止出发、静止结束，空间加速度连续，且速率至多 $3/5$，则所有 $T>37L/6$ 都能实现等钟。临界时刻 $37L/6$ 是这些光滑行程的下确界。[两种钟的标定与连续加速度构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7265423593) · [临界时刻的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7265522683)
+
+小旗按原算例的有向大圆弧旋子输运，在同一坐标标架读方向。把同一根体对角探针 $n=(\mathbf e_1+\mathbf e_2+\mathbf e_3)/\sqrt3$ 分别送入一步、两步旋转，记录输出的三个坐标之积的符号。一步旋转在忽略轴的正负后交换第一和第三坐标轴，底层置换是奇置换。两步旋转循环置换三根坐标轴，是偶置换。两者都保向，因此输出坐标之积在一步为负、两步为正。即便在路径旋子的左右再施加 [§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md) 的卦旋子并抹去标签，这一位仍保留，因为每个卦旋子都作偶坐标置换。两组可能方向分别落在互为中心反演的两个正四面体的顶点上，最近弦距为 $2/\sqrt3$。时钟和这根方向探针读取了同一段经历的不同量。[坐标置换与距离的有限复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7265423593)
+
 ::: {.viz src="spherical-degeneracy-radar" preset="tilted" height="500"}
 **偏离极轴，读数随方位角张开。** 琥珀色的观察者离北极 $45^\circ$、站在 $\mathbf{e}_2\wedge\mathbf{e}_3$ 面里：两道青色影子分开，品红的读数差按 $\sin\theta\sin\beta_{\mathrm{obs}}\sin\phi$ 张开，峰峰值 $2\sin\theta\sin\beta_{\mathrm{obs}} \approx 1.22$；图中 $\phi = 90^\circ$，读数约为 $0.35$ 与 $0.97$。
 :::

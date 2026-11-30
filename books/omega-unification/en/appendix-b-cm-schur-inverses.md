@@ -2,6 +2,8 @@
 
 [The seven-packet complement obstruction](appendix-b-cm-localization.md#sec-ou-appb-cm-complement) requires us to retain the directional relation between energy and residual coupling. Starting from the same truncated operator $L=L_{2048}=sI+V-K$, this page separates the infinite remainder by cell averages. When fixed truncations fail on longer support, explicit boundary residuals of the complete Gamma form give a Schur reduction. Affine and quadratic inverse bounds and Gram forms then control continuous projection errors at length nine, first on two directions and then on the entire coarse cell space. All continuous arguments remain manual derivations (`ARGUED`).
 
+Finite details at length ten can be eliminated further, retaining a new Schur correction and orthogonal residual at every level. The [multilevel analysis](appendix-b-cm-multilevel-schur.md) gives the complete identity and the corrected finite $5/8$ Gamma comparison.
+
 ## Cell-Average Reduction and the Scalar Inverse Bound
 
 The preceding obstruction concerns the seven-dimensional projection $P$. A larger cell space allows us to control its entire orthogonal complement first, while retaining directional information in the finite block. The following remains a manual derivation (`ARGUED`), with the same $J=2048$, $L=L_J$, and notation $K=\sum_{j<J}K_{\alpha_j}$, $s=s_J$. Take $N=4096$, $\Delta=9/N$, and $I_k=(k\Delta,(k+1)\Delta)$. Let $P_N$ be the orthogonal projection onto cell averages and $Q_N=I-P_N$; $P_N$ differs from the seven-packet projection $P$.

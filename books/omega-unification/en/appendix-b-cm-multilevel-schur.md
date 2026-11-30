@@ -1,0 +1,157 @@
+# CM Multilevel Elimination and Signed Gamma Comparison
+
+The [cell Schur reduction](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-schur) leaves an inverse-operator cost between finite-cell positivity and continuous Weil positivity. Enlarging the finite space must also update the remaining operator. This page derives the complete two-level elimination identity and certifies the corrected $5/8$ Gamma comparison in a $2048$-cell probe; the continuous remainder still needs separate control. All continuous arguments below are manual derivations (`ARGUED`); finite computation is not Lean verification.
+
+We study the length-ten CM form, retaining the complete Gamma kernel, all $322$ signed arithmetic terms and the primitive corrections at $25,625,15625$, without assuming RH or CM zero location. Its status differs from the [RH and Dirichlet GRH verification](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) discussed in Chapter 3, whose baseline is the compact edition of about $76\,000$ lines and the Brox and Rubinstein simplifications: a new certificate at finite support does not extend to general Hecke, Dedekind or Artin GRH, or prove zero simplicity.
+
+## The Next Inverse Must Include the Schur Correction {#sec-ou-appb-cm-two-level}
+
+Retain the complete closed form $\mathfrak w$, operator $\mathcal L$ and cell-average projections $P_N$. Fix $R=10$ and write $P=P_{256}$, $Q=I-P$, $\iota=\iota_{256}$. Let $D$ be the self-adjoint operator associated with the restriction of $\mathfrak w$ to $Q\mathcal H_{10}$, and put $B=Q\mathcal L\iota$, $M=\iota^*\mathcal L\iota$. This section does not yet require positivity of the whole $D$.
+
+Let $J_1,J_2$ isometrically embed the detail spaces $P_{512}-P_{256}$ and $P_{1024}-P_{512}$, respectively, and set
+
+$$
+\begin{aligned}
+D_1&=J_1^*DJ_1,& C_1&=J_1^*B,\\
+D_2&=J_2^*DJ_2,& C_2&=J_2^*B,& F&=J_2^*DJ_1.
+\end{aligned}
+$$
+
+Cell steps belong to $\operatorname{Dom}\mathcal L$, so the actions on these finite columns are defined. First assume $D_1\succ0$ and define
+
+$$
+\begin{aligned}
+Z_1&=D_1^{-1}C_1,&S_1&=M-C_1^*D_1^{-1}C_1,\\
+E_2&=D_2-FD_1^{-1}F^*,& B_2&=C_2-FZ_1,\\
+K_2&=J_2-J_1D_1^{-1}F^*.
+\end{aligned}
+$$
+
+Direct multiplication gives $J_1^*DK_2=0$, $K_2^*DK_2=E_2$ and $J_2^*DK_2=E_2$. Thus the second level must invert $E_2$. For example, with $D=\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$ and $r=(0,1)$, the true inverse cost is $r^*D^{-1}r=1$; directly using the uncorrected second block $2$ gives only $1/2$.
+
+If $E_2\succ0$, put
+
+$$
+\begin{aligned}
+W_1&=J_1Z_1,&R_1&=B-DW_1,\\
+W_2&=W_1+K_2E_2^{-1}B_2,&R_2&=B-DW_2,\\
+S_2&=S_1-B_2^*E_2^{-1}B_2.
+\end{aligned}
+$$
+
+From $J_1^*R_1=0$, $J_2^*R_1=B_2$ and the products above, we obtain $J_1^*R_2=J_2^*R_2=0$, placing the range of $R_2$ in $Q_{1024}\mathcal H_{10}$. Set $J_F=(J_1,J_2)$, $H=J_F^*DJ_F$ and $C=J_F^*B$. Solving the two finite block equations gives
+
+$$
+W_2=J_FH^{-1}C,\qquad
+S_2=M-C^*H^{-1}C.
+$$
+
+This is exactly elimination on all of $P_{1024}-P_{256}$ at once. If additionally $D\succeq\delta I$ for $\delta>0$, Galerkin orthogonality between $W_2-W_1$ and $R_2$ removes the cross term, giving
+
+$$
+\begin{aligned}
+R_1^*D^{-1}R_1
+ &=B_2^*E_2^{-1}B_2+R_2^*D^{-1}R_2,\\
+S_\infty&=S_2-R_2^*D^{-1}R_2.
+\end{aligned}
+$$
+
+Square completion uses only the closed form and the bounded inverse of $D$, with no finite upper bound on this unbounded operator. It also shows that a finer finite inverse subtracts part of the cost while leaving an orthogonal solve residual that must be retained.
+
+## Retaining Signs Certifies a Finite $5/8$ Comparison {#sec-ou-appb-cm-signed-gamma-probe}
+
+Eliminate the signed finite details before applying a Gamma weight to the remaining operator. Let $T=Q_{1024}$, $F_h=T\mathcal L J_F$, and let $D_h$ denote the operator associated with the complete form restricted to $T\mathcal H_{10}$. The remaining form corresponds to
+
+$$
+E_\infty=D_h-F_hH^{-1}F_h^*.
+$$
+
+The finite columns of $F_h$ lie in the Hilbert space, making it bounded. The second term is a bounded finite-rank perturbation, so $E_\infty$ still corresponds to a closed form bounded below. Using $D_h^{-1}$ alone would omit this correction.
+
+First test on $\Pi=P_{2048}-P_{1024}$. Also using $\Pi$ for the projection onto its range, define
+
+$$
+\begin{aligned}
+F_p&=\Pi\mathcal L J_F,&D_p&=\Pi\mathcal L\Pi,\\
+G_p&=\Pi\mathcal G\Pi,&
+E_p&=D_p-F_pH^{-1}F_p^*.
+\end{aligned}
+$$
+
+These finite compressions all use the complete Gamma kernel. The [complete generators, rational enclosures and acceptance receipt](https://github.com/the-omega-institute/trureturing-books/issues/4122) certify
+
+$$
+E_p\succeq\frac58G_p.
+$$
+
+Acceptance checks the joint matrix
+
+$$
+\begin{pmatrix}
+H&F_p^*\\ F_p&D_p-\frac58G_p
+\end{pmatrix}\succ0.
+$$
+
+This also proves $H\succ0$. Square completion on $H$ then gives the finite comparison without constructing an approximate Schur inverse. Strict positivity here still concerns only the finite probe space.
+
+Rational coordinates avoid square roots from Haar normalization. In the normalized indicator basis for $2048$ cells, use differences spanning $8,4,2$ cells, with entries $+1$ on the first half and $-1$ on the second. At each level pair reflected positions $j,j'$ and form $h_j-\sigma h_{j'}$, $\sigma=\pm1$. Reflection reverses the original difference's sign, so these span the space with reflection eigenvalue $\sigma$. The three levels supply $128,256,512$ columns, totaling $896$; denote their matrix by $U_\sigma$. Its columns are orthogonal and span the corresponding parity space of $P_{2048}-P_{256}$.
+
+Let $\mathsf T_{2048},\mathsf G_{2048}$ be the complete Weil and Gamma cell compressions, and let $T_c$ be the $Q_{1024}$ projection in these cell coordinates. A rational congruence represents the joint matrix as
+
+$$
+A_\sigma=U_\sigma^*
+ \left(\mathsf T_{2048}-\frac58T_c\mathsf G_{2048}T_c\right)U_\sigma.
+$$
+
+The program encloses all $2048$ Toeplitz coefficients afresh. At each distance the exponential series uses between $16$ and $20480$ terms with an explicit geometric remainder; this does not truncate the operator's Gamma tail. The arithmetic part retains all $322$ original signs and the three primitive corrections. Coefficients are approximated rationally with denominator $2^{40}$. If each Weil and Gamma coefficient has error at most $e_c,e_g$, respectively, and $b_i$ is the absolute sum of column $i$, the kernel error in each parity block is at most
+
+$$
+\max_i b_i\sum_jb_j\,e_c
+ +\frac58\max_{i\text{ in high}}b_i
+              \sum_{j\text{ in high}}b_j\,e_g.
+$$
+
+The second term includes only the $512$ columns at the highest level. Entrywise absolute sums and the symmetric row bound prove this estimate for arbitrary complex coefficient combinations.
+
+Numerical factorization only chooses lower-triangular rational candidates $L_0,Z_0$ with denominator $2^{26}$. Acceptance computes factor and inverse residuals with integer dot products, first using Cauchy's inequality to bound every absolute partial sum and exclude $64$-bit overflow. Including kernel error in $\varepsilon$, both blocks satisfy
+
+$$
+\begin{aligned}
+\|A_\sigma-L_0L_0^*\|_2&\le\varepsilon<\frac1{10000},\\
+\|I-L_0Z_0\|_2&\le\rho<1,\\
+\frac{(1-\rho)^2}{\|Z_0\|_F^2}&>\frac1{1000}.
+\end{aligned}
+$$
+
+The first line uses symmetric row sums; the second uses both row and column sums. Since $L_0^{-1}=Z_0(L_0Z_0)^{-1}$, the last line bounds $L_0L_0^*$ below by more than the entire error, proving $A_\sigma\succ0$. These are factor budgets in the stated rational coordinates, not a continuous operator gap. Neither numerical eigenvalues nor numerical quadrature enter acceptance.
+
+## The Two Bounds Still Needed for a Continuous Lift {#sec-ou-appb-cm-multilevel-lift}
+
+Let $A_h$ be the operator associated with the complete Gamma form restricted to $Q_{1024}\mathcal H_{10}$. The zero-cell-mean Robin bound gives $A_h\succeq\tau_0(\pi\cdot1024/10)I\succ0$, without a strict Fourier cutoff. A precise sufficient condition for lifting the finite certificate to the complete length-ten form is
+
+$$
+E_\infty\succeq\frac58A_h,\qquad
+S_2-\frac85R_2^*A_h^{-1}R_2\succeq0.
+$$
+
+These continuous conditions remain unproved; they are not consequences of the preceding finite computation. Together with $H\succ0$, the first makes $D$ strictly positive by a bounded invertible block-triangular transformation. For $r\in Q_{1024}\mathcal H_{10}$, square completion gives
+
+$$
+\langle r,E_\infty^{-1}r\rangle
+ =\sup_{v\in Q_{1024}\mathcal H_{10}\cap\mathcal Q}
+ \left(2\operatorname{Re}\langle v,r\rangle
+                       -\langle v,E_\infty v\rangle_{\rm form}\right)
+ \le\frac85\langle r,A_h^{-1}r\rangle.
+$$
+
+The supremum is attained at $v=E_\infty^{-1}r$. The last step compares closed forms and does not require commuting operators. Completing the square again in the finite–continuous blocks of $D$ gives
+
+$$
+R_2^*D^{-1}R_2=R_2^*E_\infty^{-1}R_2,\qquad
+S_\infty=S_2-R_2^*E_\infty^{-1}R_2.
+$$
+
+Thus the two continuous conditions do imply $S_\infty\succeq0$. Conversely, a finite probe checks only some directions of $E_\infty-(5/8)A_h$, while a finite variational probe of the Gamma inverse gives only a lower bound on inverse cost. Neither supplies the continuous lower bound or inverse-cost upper bound required here.
+
+Further work must jointly enclose the continuous remainders of the signed translations, complete logarithmic boundary columns and $F_hH^{-1}F_h^*$, retaining solve errors. Complete length-ten Weil positivity, CM zero localization for arbitrary support, and a complete human proof independent of the existing Dirichlet GRH proof still require their own arguments.
+
