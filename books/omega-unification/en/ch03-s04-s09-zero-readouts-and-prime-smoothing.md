@@ -157,6 +157,8 @@ For $H=26$, $\lambda=104$ and $\Delta=26/5$, there are seven positive ζ zeros i
 
 If the scale can be tuned, this dictionary reaches the same optimal gap with either instrument. At $\lambda=2\sqrt{\gamma_8\gamma_{10}}$, the $k$ axis attains the largest full chord possible for the pair $(\gamma_8,\gamma_{10})$. All the other qualifying pairs have larger scalar gaps at this scale. This gives the common optimum of about $0.1384897$. [Optimal scale and verification](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286004183)
 
+A different band retains a strict gap even when both instruments can tune their scales. For $H=31$ and $\Delta=48/5$, the ten positive ζ zeros from $\gamma_5$ to $\gamma_{14}$ give 24 qualifying pairs. At the best full-report scale $\lambda\approx103.92184$, the chords of $(\gamma_{10},\gamma_{14})$ and $(\gamma_8,\gamma_{11})$ tie for shortest length, about $0.1996281$. Each chord is shorter on its respective side of this crossing. For a single axis, the same two chords bound the convex hull distance at every scale in an interval containing the optimum. Outside that interval, one of the two chord lengths gives a smaller bound. The convex hull distance attains its maximum, about $0.1991618$, at $\lambda\approx103.30499$. At report error $399/4000$, a complete report at its best scale distinguishes all qualifying pairs. Every single-axis setting admits a shared report. [Strict separation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286158566) · [Full-report optimum](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286234373) · [Single-axis optimum](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286346919)
+
 ## 3.4.1.1.9.2 What phase resolution survives as the arc shrinks? {#readout-ou-native-frame-phase-gram}
 
 `ARGUED` Use the transport angle of this rational right triangle with fixed gain $g>0$ and the centered symmetric signed zero spectrum. Record $m\geq2$ phases $e^{ijt\Gamma}$ of the same ordinate $\Gamma$, where $0\leq j<m$ and $t=g\Phi$. Their Gram matrix has entries $G_{jk}=F_\eta((j-k)t)$. Flat transport gives the all-ones matrix. For $t>0$ every zero has positive mass under the full-band law assuming classical RH, and the ordinate phases are dense on the circle. Every nonzero finite phase polynomial therefore has positive mean square, making $G$ positive definite.
@@ -797,14 +799,14 @@ $$
 
 Expand $|1+z_\gamma|^2=4-|\rho|^{-2}$ term by term to get the second identity. The first positive ordinate $\gamma_1>14$ puts the ratio $\lambda_2/\lambda_1$ strictly between $4-(1/4+\gamma_1^2)^{-1}$ and $4$. Evaluation from the completed $\xi$ function gives a ratio of about $3.9984$ and an angle between $2^\circ$ and $3^\circ$. In this spectral readout two advances of the same Cayley phase meet at an acute angle. Interpreting them as two physically orthogonal operations requires a map from geometric frames to the spectral increments. [First zero ordinates](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
-`ARGUED` How can the full sequence of step lengths resolve individual zeros? Let $\theta_\gamma=\arg z_\gamma\in(0,\pi)$. Place mass $m_\gamma/(2\lambda_1|\rho|^2)$ at each of $\pm\theta_\gamma$, where $m_\gamma$ is the multiplicity, and list each distinct positive ordinate once. This gives a symmetric probability measure $\mu$. Take $\lambda_0=0,\ t_0=1$. For $n\ge1$ the cosine addition formula gives
+`ARGUED` How can the squared displacements $\lambda_n=\|V_n-V_0\|^2$ from a common origin resolve individual zeros? Each consecutive increment has squared length $\|V_{n+1}-V_n\|^2=\lambda_1$, since each coordinate of $V_{n+1}-V_n$ differs from the corresponding coordinate of $V_1$ by the unit factor $z_\gamma^n$. Let $\theta_\gamma=\arg z_\gamma\in(0,\pi)$. Place mass $m_\gamma/(2\lambda_1|\rho|^2)$ at each of $\pm\theta_\gamma$, where $m_\gamma$ is the multiplicity, and list each distinct positive ordinate once. This gives a symmetric probability measure $\mu$. Take $\lambda_0=0,\ t_0=1$. For $n\ge1$ the cosine addition formula gives
 
 $$
 t_n=\frac{\lambda_{n+1}-2\lambda_n+\lambda_{n-1}}{2\lambda_1}
 =\int\cos(n\phi)\,d\mu(\phi).
 $$
 
-At a test angle $\theta\in(0,\pi)$ form the following reading from the first $N$ squared step lengths:
+At a test angle $\theta\in(0,\pi)$ form the following reading from the first $N$ Li coefficients $\lambda_1,\ldots,\lambda_N$.
 
 $$
 A_N(\theta)=\frac{1+2\sum_{n=1}^{N-1}(1-n/N)t_n\cos(n\theta)}{N}.
