@@ -516,6 +516,23 @@ Indeed, the kernel of the three moment constraints on these four nodes is spanne
 
 If all noncentral jump spinors must also share an axis, only $x=0$ survives. Whenever $x>0$, both cosine values $0$ and $-1/2$ have positive rates. The former requires a pure imaginary coordinate unit with a coordinate axis. In the latter case the three imaginary components are all $\pm1/2$, giving a body diagonal of the cube. The axes cannot coincide. At $x=0$ two spinors and their inverses on the same body diagonal realize $\pi/3$ and $2\pi/3$. This uniquely determines the scalar clock law. The four frequencies still admit different choices of body diagonal. For gates with changing axes, the ordered spinor product requires its own reading. Summing principal angles records only the angle of each step.
 
+`ARGUED` Does scalar clock $A$ actually use a common gate axis? An order-swap experiment tests this. Let each jump angle have cosine $\pm1/2$ and allow any of the four unoriented body diagonals as a spinor axis. Draw two independent gates $P,Q$. Starting from the identity spinor, replay the same recorded gate words in both orders, giving $PQ$ and $QP$. Compare the endpoints with the [signed AXIOM-Ω reading](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md) $\kappa_\Omega(PQ,QP)=(1+\langle PQ,QP\rangle)/2$. The value is one for a common axis and exactly $1/2$ for distinct axes. Indeed,
+
+$$
+\|PQ-QP\|^2=4\|\operatorname{Im}P\times\operatorname{Im}Q\|^2 .
+$$
+
+Both imaginary parts have length $\sqrt3/2$, and the absolute cosine between different body diagonals is $1/3$. Thus distinct axes give squared chord distance $2$. If the draws share an axis distribution $(p_j)_{j=1}^4$, then $2(1-\mathbb E\kappa_\Omega)=1-\sum_jp_j^2$. This vanishes exactly for a common axis and reaches its maximum $3/4$ for uniformly distributed axes. The swap requires replay of the same pair. With fresh draws the two orders have identical unconditional endpoint distributions.
+
+The same quantity can be read in the short-time limit when only whole segments can be exchanged. Take unit total jump rate and two durations $u,v>0$, with independent Poisson increments and independent, identically distributed jump marks. Let $P,Q$ be the products within the two segments, keeping the original order inside each, and put $D=1-\sum_jp_j^2$. The probability of exactly one jump in each is $uv e^{-(u+v)}$. A segment with no jumps gives zero swap deficit. Since $0\le1-\kappa_\Omega\le1$,
+
+$$
+0\le\mathbb E(1-\kappa_\Omega)-Duv e^{-(u+v)}/2
+\le(1-e^{-u})(1-e^{-v})-uv e^{-(u+v)} .
+$$
+
+Consequently $2\mathbb E(1-\kappa_\Omega)/(uv)\to D$ as $u,v$ each tend to zero. With all four scalar prime-channel readings held fixed, this ordered transport measurement can still distinguish common-axis and varying-axis preparations.
+
 ### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
 
 At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
