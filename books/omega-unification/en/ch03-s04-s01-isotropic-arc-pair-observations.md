@@ -582,9 +582,9 @@ Normalize the Gram matrix of the fixed-depth prefixes, then repeatedly partition
 
 ### How many preparations does exact equal-weight calibration require? {#ou-s3-native-exact-equal-weight-cost}
 
-`ARGUED` At bandwidth $L\ge2$, an exact mean squared difference for every readout in a single same-clock comparison determines the Haar moments of $V_{2L}$. The sum of two mean squared differences determines at least the moments of $V_{2L-2}$. At bandwidth one, nine externally specified equal-weight frames reproduce both comparison energies and retain a nonzero first moment.
+`ARGUED` At bandwidth $L\ge2$, an exact mean squared difference for every readout in a single same-clock comparison determines the Haar moments of $V_{2L}$. For the rational and fixed rounded pairs considered here, the sum of the two mean squared differences also determines all moments of $V_{2L}$. At bandwidth one, nine externally specified equal-weight frames reproduce both comparison energies and retain a nonzero first moment.
 
-For rational native loops at one word length, congruences modulo $4$ and modulo $3$ give $\log N\ge(2+2\log24-o(1))L$, where $N$ counts equal-weight preparations with repetition. The bound follows from exact rotation arithmetic and Haar moments. The classical Riemann hypothesis supplies a finite-height condition for realizing prescribed gate words from zero ordinates. [Exact energies, Haar moments, and the same-clock preparation count](appendix-a-rational-orthogonal-gates.md#ou-s3-native-exact-energy-moments)
+For rational native loops at one word length, congruences modulo $4$ and modulo $3$ give $\log N\ge(2+2\log24-o(1))L$, where $N$ counts equal-weight preparations with repetition. For these rational loops the finite divisibility condition applies with $J=L$ when only the summed energy is recorded. The classical Riemann hypothesis supplies a finite-height condition for realizing prescribed gate words from zero ordinates. [Exact energies, Haar moments, and the same-clock preparation count](appendix-a-rational-orthogonal-gates.md#ou-s3-native-exact-energy-moments)
 
 ### Regularity and Approximate One-Choice Equivalence {#ou-s3-one-choice-regularity}
 
