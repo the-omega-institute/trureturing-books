@@ -10,7 +10,7 @@ $$
 \Phi=2\arctan(n^{-2}),\qquad E=3-\operatorname{tr}H=\frac4{n^4+1}.
 $$
 
-假设经典 RH，以本章中心泊松谱给出独立读数，单次点击概率为 $u=(1-F_\eta(g\Phi))/2$。平坦时永不点击，圆球情形在每个固定 $n$ 的点击概率都为正。令 $0<\alpha<1$ 为允许的漏检概率。由全谱尖点 $1-F_\eta(t)\sim c_\eta|t|\log(1/|t|)$，所需独立读出数满足
+由 [@thm-ou-ch03-imported-rh]，以本章中心泊松谱给出独立读数，单次点击概率为 $u=(1-F_\eta(g\Phi))/2$。平坦时永不点击，圆球情形在每个固定 $n$ 的点击概率都为正。令 $0<\alpha<1$ 为允许的漏检概率。由全谱尖点 $1-F_\eta(t)\sim c_\eta|t|\log(1/|t|)$，所需独立读出数满足
 
 $$
 M_{\rm full}\sim\frac{\log(1/\alpha)}{2g c_\eta}\frac{n^2}{\log n}.
@@ -227,7 +227,7 @@ $$
 
 **临界线上的单轴高度估计。** 已知 $u=0$，把 $h\in[H,2H]$ 视为连续先验。对于相距 $Hd$ 的高度，$0<d\le1$，任意尺度和一根单位轴所能保证的最小报告差至多为 $2d/(4-d)$。顶端高度对 $H(2-d),2H$ 的最大球面弦长给出上界。在 $\lambda=2H\sqrt{4-2d}$ 下，这一对的 $j$ 坐标相同。沿 $k$ 读出时，整带上固定距离的最小差也在该对取到。可行高度的极值中点因此给出精确最坏误差 $\min\{H/2,2H\epsilon/(1+\epsilon)\}$，其中 $\epsilon$ 是每次报告的绝对误差上限。可按事先给定的 $\epsilon\le1/3$ 取 $d=4\epsilon/(1+\epsilon)$ 选择尺度。若优化固定设计的最小割线增益，沿 $k$ 取 $\lambda=4H$ 可达到最佳值 $1/(2H)$。限制到实际 ζ 零点时，给定仪器的最坏高度误差是能够共享报告的零点对相距最远的一半。 [尺度极值与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285122865)
 
-`ARGUED` 对固定 $\lambda$ 的有限零点字典，显式采用经典黎曼猜想 $H_{\mathrm{RH}}$。令 $s=\lambda/2$，临界线上的霍普夫坐标对为 $W(h)=((h^2-s^2)/(h^2+s^2),2sh/(h^2+s^2))$。取所有满足 $y-x\ge\Delta>0$ 的有向弦 $d=W(y)-W(x)$，组成非空集合 $D$。最佳单轴的最小报告差为
+`ARGUED` 对固定 $\lambda$ 的有限零点字典，由 [@thm-ou-ch03-imported-rh] 将实际零点写在临界线上。令 $s=\lambda/2$，临界线上的霍普夫坐标对为 $W(h)=((h^2-s^2)/(h^2+s^2),2sh/(h^2+s^2))$。取所有满足 $y-x\ge\Delta>0$ 的有向弦 $d=W(y)-W(x)$，组成非空集合 $D$。最佳单轴的最小报告差为
 
 $$
 \max_{\sigma\in\{-1,1\}^{D}}\operatorname{dist}\bigl(0,\operatorname{conv}\{\sigma_d d:d\in D\}\bigr).
@@ -257,7 +257,7 @@ $$
 
 在高度带 $[H,KH]$ 内，$K>1$，优化制备尺度后的单轴间距至少是完整报告最佳间距的 $2\sqrt K/(K+1)$。在完整报告最佳尺度上，沿弦方向角区间的中线读出即可保证这一比例。这个界在有限高度字典中是锐的。取 $K=2$、高度 $1,1+e,2-2e,2$ 和阈值 $\Delta=e$，完整报告的最佳间距为 $(2\sqrt2/3)e+O(e^2)$，单轴最佳间距为 $(8/9)e+O(e^2)$。对一般 $K$，把短高度对密集分布在带内，确保两端投影异号时带内某处的报告差很小。 [等值判据](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286488954) · [四高度算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286554760) · [任意高度比的锐界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286767544)
 
-`ARGUED` **未知共同右相位下的四次高度读数。** 校准已知符号后，地址 $1,30,1001,30030$ 的读数形成矩阵 $uW(h)^{\mathsf T}$，其中 $u$ 是共享的单位相位向量。比较实际零点时采用经典 RH，即 $H_{\mathrm{RH}}$。对两个正高度，设 $D=W(y)-W(x)$、$S=W(y)+W(x)$。取遍候选相位，最小盒距离为 $\min\{\|D\|_\infty,\|S\|_\infty,\|D\|_2\|S\|_2/2\}/\sqrt2$。两倍误差上界达到此距离时，两份闭误差盒可共享中点。互反高度 $xy=(\lambda/2)^2$ 的向量是 $(-k,j)$ 和 $(k,j)$，其中 $k,j>0$，故确定区分的条件为 $\epsilon<kj/\sqrt2$。 [四曝光阈值的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288512255)
+`ARGUED` **未知共同右相位下的四次高度读数。** 校准已知符号后，地址 $1,30,1001,30030$ 的读数形成矩阵 $uW(h)^{\mathsf T}$，其中 $u$ 是共享的单位相位向量。实际零点由 [@thm-ou-ch03-imported-rh] 落在临界线上。对两个正高度，设 $D=W(y)-W(x)$、$S=W(y)+W(x)$。取遍候选相位，最小盒距离为 $\min\{\|D\|_\infty,\|S\|_\infty,\|D\|_2\|S\|_2/2\}/\sqrt2$。两倍误差上界达到此距离时，两份闭误差盒可共享中点。互反高度 $xy=(\lambda/2)^2$ 的向量是 $(-k,j)$ 和 $(k,j)$，其中 $k,j>0$，故确定区分的条件为 $\epsilon<kj/\sqrt2$。 [四曝光阈值的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288512255)
 
 在 $[H,2H]$ 中，若要求分开相距至少 $Hd$ 的高度，$0<d\le1$，最佳尺度为 $(\lambda/2)^2=H^2(4-2d)$。顶端高度对决定最小盒距离。当每项报告误差至多为 $\epsilon\le2/9$，令 $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$，精确最坏高度误差为 $2Ht_\epsilon/(1+t_\epsilon)$。当 $\epsilon\ge2/9$ 时，误差为 $H/2$。 [相位几何与最佳高度估计](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height)
 
@@ -443,7 +443,7 @@ $$
 \frac{\Delta_h^2 H(m)}h=\frac{\Lambda(m)}m.
 $$
 
-若三次 $U$ 读数的绝对误差各至多为 $\delta$，且解析背景精确，则恢复值的误差至多为 $4\delta/h$。两端误差 $+\delta$、中点误差 $-\delta$ 可达到上界。
+若三次 $U$ 读数的绝对误差各至多为 $\delta$，且解析背景精确，则恢复值的误差至多为 $4\delta/h$。两端误差 $+\delta$、中点误差 $-\delta$ 可达到上界。 若平滑频窗同时含有两个素数幂，可以平移窗口再读一次。在经典 RH 下，以 $B=\log(9/8)$ 为半宽，在 $\log 8+B/4$ 与 $\log 9-B/4$ 处读取四次 sinc 窗，两读数的差分分量恰缩为原权重差的 $11/16$。恢复这项差值时，反向误差放大 $16/11$ 倍。[双窗读数与有限高度误差预算](appendix-c.md#ou-overlapping-prime-power-windows)
 
 **斜率跃量相同，钟读数有别（四个实际零点，`MODEL / ARGUED / CERT`）。** 取经典 RH 为前提。将共轭零点折叠到正纵坐标，赋予 $\gamma$ 质量 $w_\gamma=2m_\gamma/[M(1/4+\gamma^2)]$，得到概率律 $p_0$。这里 $m_\gamma$ 为重数，$M=2+\gamma_{\rm E}-\log(4\pi)$ 为两种符号的总倒平方质量。使用以 $14.134725,21.022040,25.010858,30.424876$ 为中心、半径均为 $10^{-6}$ 的四个正纵坐标包围区间。对这四个纵坐标 $\gamma_j$，令 $c_j=(4\gamma_j^2-1)/(4\gamma_j^2+1)$、$d_j=1/\prod_{k\ne j}(c_j-c_k)$，再令 $b_j=d_j/\sum_k|d_k|$。令 $w_j=w_{\gamma_j}$。只在这四个质量上分别加 $\tau b_j$，其余权重照旧，得到模型制备 $p_\tau$。下文比较时取不同的 $\tau,\sigma$，两者均落在 $(-\min_{b_j>0}w_j/b_j,\ \min_{b_j<0}w_j/(-b_j))$ 内，故各项质量保持正值。[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [纵坐标包围区间](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
 

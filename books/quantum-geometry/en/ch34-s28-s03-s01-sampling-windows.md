@@ -1,7 +1,7 @@
 # M.1 Power sampling, window mass, and auxiliary primes {#sec-ch34-s28-s03-s01-sampling-windows}
 
 ::: {.theorem #thm-ch31-mangoldt-power-threshold title="The critical power exponent for the complete Mangoldt remainder" lean="D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff"}
-Assume the Riemann hypothesis. For every real $\theta$, with $x$ tending to $+\infty$ through real values,
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. For every real $\theta$, with $x$ tending to $+\infty$ through real values,
 
 $$
 \lim_{x\to+\infty}\frac{U(x)}{x^\theta}=0
@@ -87,7 +87,7 @@ On each interval between successive fourth powers, the positive parts at the end
 :::
 
 ::: {.theorem #thm-ch31-quartic-mass-log title="A logarithmic bound for the weighted sample sum under RH" lean="D5/S3/Weil/Mertens/IntegratedExplicit/QuarticSampleMass.eventual_logarithmic_bound"}
-Assume RH. For every sufficiently large natural number $a$ and every natural number $b\ge a$, one has $M(a,b)<1/a+\ln b-\ln a$.
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. For every sufficiently large natural number $a$ and every natural number $b\ge a$, one has $M(a,b)<1/a+\ln b-\ln a$.
 :::
 
 ::: proof
@@ -371,7 +371,7 @@ $$
 The quantity $A_\vartheta$ above is $A_{\vartheta,3/2}$.
 
 ::: {.theorem #thm-ch31-prime-window-mean title="The logarithmic main term of the window mass under RH" lean="D5/S3/Weil/Mertens/IntegratedExplicit/RHPrimeWindowMean.prime_tail_logarithmic_mass_of_rh"}
-Assume the Riemann hypothesis. There is a constant $C\ge0$ such that every pair of real cutoffs $B\ge A\ge2$ satisfies
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. There is a constant $C\ge0$ such that every pair of real cutoffs $B\ge A\ge2$ satisfies
 
 $$
 \left|\int_A^B\frac{\max\{-Q_\vartheta(x),0\}}{\sqrt{x}}\,dx-2\ln(B/A)\right|\le C.

@@ -66,6 +66,10 @@ If two constant-speed arcs share a fixed total length, does a clock that records
 
 The left trigram serves only as a label in this preparation. Write $b=(1+x i+y j+z k)/2$ with $x,y,z\in\{-1,1\}$. Then $j\cdot(bi\bar b)=(xy+z)/2$. Among the 64 bilateral gate labels, this component takes the values $-1,0,1$ with counts $16,32,16$. Exactly 16 labels therefore preserve the signed clock law when a leg is split in two. If all labels are equally likely and the total budget $\log4$ is divided equally, the gap between the normalized pole coefficients is $1/8$. [Quaternion enumeration, measurement model and clock budgets](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7277276498)
 
+The zeros provide another reading of the same signed clock. Use classical RH from [@thm-ou-ch03-imported-rh] to write each positive zero as $1/2+i\gamma$. At each frequency take the mean cosine over the spin preparation. The direct reading minus the broken-route reading is exactly $-(1-c)\sin(a_1\gamma)\sin(a_2\gamma)$. A single frequency misses a leg that spans an integer number of half-waves. Let $E_T$ be the mean of $\sin^2(a_1\gamma)\sin^2(a_2\gamma)$ over all positive ordinates up to height $T$, counted with multiplicity. For fixed positive durations its limit is $1/4$ for unequal legs and $3/8$ for equal legs. Expand the product in cosines. Landau's formula makes each fixed nonzero frequency average to zero. For equal legs the difference frequency vanishes and contributes an extra $1/8$. Thus the two routes agree at every actual ordinate precisely when the two signs agree almost surely in this preparation.
+
+At finite height the same reading retains a prime-power contribution. For $a_1=(\log 2)/2$ and $a_2=(\log 3)/2$, the first two terms give $E_T \simeq 1/4+[T/(8\pi N(T))](\log 2/\sqrt2+\log 3/\sqrt3)$, where $N(T)$ counts the zeros and the remainder is $o(T/N(T))$. Up to the 2,048th positive ordinate the direct sum gives $0.305848$, compared with $0.306054$ from this expansion. To interpret shrinking legs we also need the highest observable frequency. Set $a_2=a_1+k/(2T)$ for fixed $a_1>0$ and real $k$. The difference phase advances only $k$ radians by the cutoff. Since $N(Tu)/N(T)\to u$, the limit becomes $1/4+\sin(k)/(8k)$, with the continuous value at zero. If both legs shrink to $A/T,B/T$, the limit is $\int_0^1\sin^2(Au)\sin^2(Bu)\,du$, asymptotic to $A^2B^2/5$ as $A,B\to0$. [Actual-zero replay, the prime-power correction and the resolution scale](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7283913827)
+
 Can the signed clock still distinguish one leg from two when reports are noisy? Suppose each real report differs from its ideal reading by at most $\eta$. Errors may depend on the route and on previous reports, and the ideal readings are independently prepared. The two leg signs disagree with probability $p=(1-c)/2$. Their opposite-sign readings $\pm(a_1-a_2)$ are at distance $2\min(a_1,a_2)$ from the nearest one-leg reading. When $\eta<\min(a_1,a_2)$, every opposite-sign report falls outside the allowed one-leg range. This gives forced separation of mass $q=p$. At and above the threshold, overlapping report intervals allow both routes to produce the same distribution, giving $q=0$.
 
 For $m$ trials put $v=(1-q)^m$. Declare two legs whenever a report is impossible under the one-leg model. Otherwise declare two legs with probability $v/(1+v)$. Both error probabilities are at most $v/(1+v)$. Conversely, errors can make the two-leg record distribution include the one-leg record distribution with weight $v$. A test that mistakes one leg for two with probability $\alpha$ then has error at least $v(1-\alpha)$ in the other direction. The exact minimum of the larger error probability is therefore $v/(1+v)$. With uniform gate labels $p=1/2$, so below threshold the worst error is $1/17$ after four trials and $1/33$ after five.
@@ -136,7 +140,7 @@ $$
 
 This follows by expanding $\log(h/s^2)$ using the given $\eta$. The pairwise timing errors are of order $a^8$ and the four-leg ratio stays near one half.
 
-`CERT` Take $(x,y)=(377,144)$ and $K=1$. For each adjacent pair the direct clock minus the leg sum lies between $-4.498\times10^{-22}$ and $-4.496\times10^{-22}$. Over the four legs the corresponding difference lies between $-0.000018421$ and $-0.000018420$. On this same integer preparation the shared signed-ordinate clock gives a mean sine between $-0.2037454610$ and $-0.2037454598$ for the four-leg difference, conditional on classical RH and the four-center Poisson law. The first two quantities use only the native gate arithmetic and the specified logarithmic clock.
+`CERT` Take $(x,y)=(377,144)$ and $K=1$. For each adjacent pair the direct clock minus the leg sum lies between $-4.498\times10^{-22}$ and $-4.496\times10^{-22}$. Over the four legs the corresponding difference lies between $-0.000018421$ and $-0.000018420$. On this same integer preparation the shared signed-ordinate clock gives a mean sine between $-0.2037454610$ and $-0.2037454598$ for the four-leg difference, using the critical line from [@thm-ou-ch03-imported-rh] and the four-center Poisson law. The first two quantities use only the native gate arithmetic and the specified logarithmic clock.
 
 ## Clock memory on a closed route {#ou-four-leg-loop-memory}
 
@@ -721,7 +725,7 @@ $$
 
 After integrating over $Y$, every nonzero ordinate contributes a strictly decreasing function of $x$. For the full RH spectrum $M$ is continuous, falls from one to zero, and hence identifies the arrival difference and the unordered leg lengths at known $c,v$. If the phase is instead driven only by the cumulative logarithmic clock, the same right comparison gives $M(0)=1$. The detector must specify which elapsed time drives its phase.
 
-For a centered Poisson preparation of width $a>0$, write $Z_a=\sum_\gamma a/(a^2+\gamma^2)$, counting signed ordinates with multiplicity. Conditional on RH this normalizer is the real part of the completed zeta logarithmic derivative at $1/2+a$, in the convention of the [Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). Put $b=1/x$ for $x>0$. A partial fraction decomposition of the two even kernels gives
+For a centered Poisson preparation of width $a>0$, write $Z_a=\sum_\gamma a/(a^2+\gamma^2)$, counting signed ordinates with multiplicity. Using the critical line from [@thm-ou-ch03-imported-rh], this normalizer is the real part of the completed zeta logarithmic derivative at $1/2+a$, in the convention of the [Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). Put $b=1/x$ for $x>0$. A partial fraction decomposition of the two even kernels gives
 
 $$
 M(x)=\frac{b^2-ab Z_b/Z_a}{b^2-a^2}\quad(b\ne a),\qquad
@@ -843,7 +847,7 @@ For the full RH Poisson spectrum the number of occupied phase classes is infinit
 
 For the full conditional RH law this minimum dimension is exactly $N+1$ for every fixed $\tau>0$. Indeed the quadratic form of $G$ at coefficients $a_j$ equals $\sum_z\widetilde w_z|\sum_{j=0}^N a_j z^j|^2$. A nonzero polynomial cannot vanish at all the infinitely many occupied phases. The rank test is quantitative for noisy data. If a normalized clock of dimension at most $N$ approximates each of the $N$ positive-lag samples to complex error at most $\epsilon$, its Gram matrix differs from $G$ by operator norm at most $N\epsilon$, by the absolute row-sum bound. Testing on a unit vector in the kernel of its Gram matrix gives $\epsilon\geq\lambda_{\min}(G)/N$. This separates exact finite-window reproducibility from the measurement precision required to rule out a smaller detector.
 
-The paired-ordinate cusp fixes the precision scale of the rank test. Keep $N\geq1$ fixed, put $n=N+1$, and decrease the sampling interval $\tau$ towards zero. For the full Poisson preparation conditional on RH,
+The paired-ordinate cusp fixes the precision scale of the rank test. Keep $N\geq1$ fixed, put $n=N+1$, and decrease the sampling interval $\tau$ towards zero. For the full Poisson preparation using the critical line from [@thm-ou-ch03-imported-rh],
 
 $$
 \lambda_{\min}(G)\ \sim\
@@ -896,7 +900,7 @@ $$
 \delta=K\log(1+\tan a\tan b\,e).
 $$
 
-Here $K>0$. Prepare a signed ordinate $\Gamma$ from the full Poisson distribution conditional on RH and write $F(s)=\mathbb E e^{is\Gamma}$. If one trial compares the two route phases using the **same** $\Gamma$, its mean cosine loss is $1-\Re F(\delta)$. The comparison cancels exactly at a right junction, even before averaging. For fixed $a,b$ and $e\to0$, the short-delay cusp from the paired zeros gives
+Here $K>0$. Prepare a signed ordinate $\Gamma$ from the full Poisson distribution on the zero ordinates of [@thm-ou-ch03-imported-rh] and write $F(s)=\mathbb E e^{is\Gamma}$. If one trial compares the two route phases using the **same** $\Gamma$, its mean cosine loss is $1-\Re F(\delta)$. The comparison cancels exactly at a right junction, even before averaging. For fixed $a,b$ and $e\to0$, the short-delay cusp from the paired zeros gives
 
 $$
 1-\Re F(\delta)\sim \tfrac A2 K\tan a\tan b\,|e|\log(1/|e|).
