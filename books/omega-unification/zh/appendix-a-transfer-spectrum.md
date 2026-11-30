@@ -460,6 +460,23 @@ $$
 
 给定间隔 $\delta>0$，能确定判别 $J=0$ 与 $J\ge\delta$ 当且仅当 $\epsilon<\delta$。在此范围内，确定性程序最坏情形最少需要 $2p+3$ 档，把上述估计与 $\delta/2$ 比较即可达到此界。对于误差下界，取基准 $I_0=M(1+\kappa^2)^{d-1}$，其中 $M\ge4^m\delta$，再加上 $2\delta T_m(2\kappa-1)$。扰动在 $[0,1]$ 上的绝对值至多为 $2\delta$，在区间外因 $m$ 为偶数而非负。两个强度的 $J$ 分别为 $0$ 与 $\delta$，在 $\epsilon=\delta$ 时可共报中点。对于档数下界，以 $I_0$ 回答至多 $m$ 道自适应读数，再加入 $4^m\delta P$，其中 $P$ 是首一 $m$ 次多项式，在已查询的角度取零，所有根均在 $[0,1]$ 内。偶次保证 $P$ 在区间外非负，而区间内 $|P|\le1$。所得新强度在实轴上非负，$J=\delta$，并与基准在已查询的各档精确同读。 [完整推导与精确复算摘要](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7286310850)
 
+### 有限门词可达的角坐标 {#sec-ou-appa-hurwitz-angular-grid}
+
+仪器的角坐标若只取有限集 $S\subseteq[0,1]$，能达到的误差系数由网格自身决定。令 $m=2p+2$。当 $|S|\ge m+1$ 时，
+
+$$
+W(S)=4^{-m}\min_{\substack{U\subseteq S\\ |U|=m+1}}
+\sum_{x\in U}\frac{1}{\prod_{y\in U\setminus\{x\}}|x-y|}.
+$$
+
+在逐次读数误差至多 $\epsilon$ 时，估计 $J$ 的最坏绝对误差的最小值是 $\epsilon W(S)$。能确定判别 $J=0$ 与 $J\ge\delta>0$ 当且仅当 $\epsilon<\delta/(2W(S))$。少于 $m+1$ 个可达坐标时，精确读数也可能无法判别。
+
+达到最小值的子集用拉格朗日权重恢复最高系数。反向见证由在 $S$ 上绝对值上界最小的首一 $m$ 次多项式 $Q$ 给出。它必须有 $m+1$ 个符号交错的极值点。否则可取一个低次多项式，在相邻异号组之间放根，再用小量修正 $Q$ 降低全部极值。记其上界为 $a$，则在交错点的拉格朗日权重取等给出 $W=4^{-m}/a$。将 $Q$ 的倍数加到充分大的正基准上，可构造在所有可达角上共享报告的两种强度。这个下界允许任意自适应顺序和重复。上节的切比雪夫多项式给出 $W\ge1/2$，取等恰要求网格含有全部 $m+1$ 个极值。 [有限交错证明、同读见证与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7286683512)
+
+例如，用《量子几何》§38.18.4 的赫维茨门词作角控制，并在全部读数中使用同一个已知的单位四元数 $q$。两侧门词给出 $aq\bar b$，其中 $a,b$ 遍历 $24$ 元单位群 $2T$。实部平方给出 $S(q)=\{\langle q,u\rangle^2:u\in2T\}$。对径方向成对，任意固定输入最多给十二个坐标，所以 $p\ge5$ 时无法辨认 $J$。有理单位输入 $(74,13,26,52)/95$ 达到十二档，在 $p\le4$ 时可由精确报告恢复 $J$。恒等输入只给 $\{0,1/4,1\}$，六十四个卦门在这三档各有 $24$、$32$、$8$ 个标签。在此输入下，常数接触项给出 $W=2/3$ 和严格阈值 $\epsilon<3\delta/4$，允许一次及以上接触项时就有精确同读。 [赫维茨门的两侧生成元](https://github.com/the-omega-institute/trureturing-books/blob/b660d318918d68e75418ce90ac1ff336a92d0130/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+任何固定输入若能读到 $\kappa=1$ 就本身属于 $2T$，其网格随即等于恒等输入的网格，缺少偶数 $m$ 的切比雪夫极值 $\kappa=1/2$。因此固定输入无法达到 $W=1/2$。对每个可辨认的次数上界 $p\le4$，遍历全部固定输入仍有严格统一间隙。将含碰撞的有标签子集的权重和取为 $+\infty$，接近碰撞时相应权重发散。有限个子集的最小值下半连续，在紧致的单位三球上达到最小值。上述读数仍以单顶点选择性调制为条件。 [固定输入的量词和碰撞证明](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7286683512)
+
 ## 十九站四次作用的静态源标定 {#sec-ou-appa-quartic-static-exchange}
 
 在第 $11431$ 个正零点处取电荷为五的十九站磁拉普拉斯 $H$。用复标量场 $\phi_n\in\mathbb C^{19}$，取固定时间步长 $h=1/4$ 和周期 $\phi_N=\phi_0$。给每站加入相同强度的四次势，作用为

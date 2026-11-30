@@ -351,6 +351,37 @@ $$
 
 特别地，若共同转角相同而轴夹角固定且不同，配准后的角距离与 $\theta$ 同阶，乘积迹之差则与 $\theta^2$ 同阶。由此可在同一对闭路上分别量出几何变化和迹投影造成的衰减。
 
+### 接近半转时的最佳共同配准 {#ou-s3-native-full-angle-registration}
+
+`ARGUED` 当 $\theta+\theta'$ 超过 $\pi$，对应旋转的两个四元数提升可能有负内积。此时需按旋转距离使用内积的绝对值。设两对有序旋转仍分别共用角 $\theta,\theta'\in(0,\pi]$，各对的有向轴夹角仍为 $\alpha,\alpha'\in(0,\pi)$。半转的轴可任取一个方向。令 $a=\cos(\theta/2)\cos(\theta'/2)$、$b=\sin(\theta/2)\sin(\theta'/2)$、$\gamma=|\alpha+\alpha'-\pi|$。最佳共同配准的最大旋转距离为 $2\arccos(\max(m_{\mathrm{same}},m_{\mathrm{mixed}}))$，其中
+
+$$
+\begin{aligned}
+m_{\mathrm{same}}&=a+b\cos(|\alpha-\alpha'|/2),\\
+m_{\mathrm{mixed}}&=
+\begin{cases}
+b-a, & a\ge b\sin^2(\gamma/2),\\
+b\cos(\gamma/2)\sqrt{1-\dfrac{a^2}{b^2\sin^2(\gamma/2)}},
+& a<b\sin^2(\gamma/2).
+\end{cases}
+\end{aligned}
+$$
+
+设第一对轴为 $u_i$，第二对轴为 $v_i$，共同配准为 $U$。最大旋转距离最小等价于让较小的四元数绝对内积 $\min_i|a+b\,u_i\cdot Uv_i|$ 最大。绝对值可逐项取两个符号中较大的值，因此可先固定两个符号，再在配准上取最大，最后在四种符号选择间比较。
+
+两项都取正号时，平分线配准实现 $m_{\mathrm{same}}$。两项都取负号时，同时反转第二对的两根轴，轴夹角仍为 $\alpha'$，于是得到同一个余弦项和常数项 $-a$，其值至多等于 $m_{\mathrm{same}}$。若恰有一项取负号，只翻转对应的一根轴，轴夹角变为 $\pi-\alpha'$。翻转后的负号项与正号项的轴错位分别记为 $t,s$。球面三角不等式给出 $t+s\ge\gamma$。把两对轴放在同一有向大圆上，可实现 $t+s=\gamma$ 的任意非负分配。对于总和大于 $\gamma$ 的错位，总能在这个边界上同时取到不更大的错位，所以只需优化
+
+$$
+\min\{ -a+b\cos t,\ a+b\cos(\gamma-t)\},
+\qquad 0\le t\le\gamma .
+$$
+
+第一项递减，第二项递增。若 $a\ge b\sin^2(\gamma/2)$，第一项在 $t=0$ 已不超过第二项，故最优值为 $b-a$。其余情形在交点达到最大值，交点满足 $\sin(\gamma/2-t)=a/(b\sin(\gamma/2))$。把它代入第一项，得上式第二种情形。两种混合符号选择仅交换轴的编号，最优值相同。
+
+例如两对共同转角都取 $2\arccos(1/5)$，而轴夹角分别取 $\pi/3$ 与 $2\pi/3$。此时 $m_{\mathrm{same}}=(1+12\sqrt3)/25$，$m_{\mathrm{mixed}}=23/25$，最佳最大距离为 $2\arccos(23/25)$。当两共同角之和小于 $\pi$，$a>b$ 使混合符号的分数为负，公式回到平分线配准。
+
+若任一共同转角是半转，则 $a=0$，单独反转该对的一根轴会交换两个候选分数，最佳距离不受影响。当 $\theta=\theta'=\pi$ 时，最佳距离化为 $\min\{|\alpha-\alpha'|,|\alpha+\alpha'-\pi|\}$。所以有序半转对的共同共轭类只保留无向轴之间的较小夹角。
+
 ### 同一个开集覆盖全部整数带宽 {#ou-s3-native-all-bandwidth-open-set}
 
 `ARGUED` 用 $S_L(d,e)$ 表示极化总能量 $Q(f,g)$ 的实线性张成，其中 $f,g\in V_L$。对固定的旋转对，$S_{L-1}(d,e)\subseteq S_L(d,e)$。以下有限条件足以让 $S_L(d,e)=V_{2L}$ 对所有整数 $L\ge2$ 同时成立。
