@@ -5,7 +5,7 @@ Fix a real $b>1$. The Riemann hypothesis holds if and only if for every $\eta>0$
 :::
 
 ::: proof
-Under RH, $|U(x)|/\sqrt{x}$ is bounded for all sufficiently large $x$. Integrating this bound and the prime-power correction over $[Y,Y^b]$ gives $A_{\vartheta,b}(Y)\le C_b\ln Y$. Thus every sufficiently large $Y$ satisfies the required power bound.
+For the forward implication, $|U(x)|/\sqrt{x}$ is bounded for all sufficiently large $x$. Integrating this bound and the prime-power correction over $[Y,Y^b]$ gives $A_{\vartheta,b}(Y)\le C_b\ln Y$. Thus every sufficiently large $Y$ satisfies the required power bound.
 
 Conversely, suppose $\zeta(\rho)=0$ with $\beta=\operatorname{Re}\rho>1/2$. For every $\varepsilon>0$, all sufficiently large $Y$ satisfy $A_{\vartheta,b}(Y)\ge Y^{b(\beta-1/2)-\varepsilon}$. Fix $1<h<b$ and a small $0<\delta<\beta-1/2$, then choose $\sigma$ large enough to make both Gamma tail decay rates positive. Two disks of the same radius separate the pole contribution from the error. The complex center $p$ lies at distance $d<\sigma-\beta+\delta$ from the isolated pole, where $\sigma=\operatorname{Re}p$. This pole can come from a different zero. The zero-free disk at the real center gives a Cauchy error bound. Taking the derivative order $k=\lfloor\sigma h\ln Y\rfloor$ puts the peak of the Gamma kernel near $h\ln Y$. After normalization by $d^k$, the contribution from outside the window is $O((d/\sigma)^k)$ and tends to zero as $k$ grows. The growth rate left inside is $h\sigma\ln((\sigma-1/2)/d)>h(\beta-1/2-\delta)$. Taking $h$ close enough to $b$ and $\delta$ small enough keeps the exponent loss below $\varepsilon$. [Window mass forced by an off-line zero](lean:D5/S3/Weil/Mertens/IntegratedExplicit/PrimeWindowPoleGrowth.off_line_zero_forces_window_mass)
 
@@ -23,7 +23,7 @@ $$
 :::
 
 ::: proof
-Under RH the absolute envelope above gives $|U(x)|\le\sqrt{x}$ for all sufficiently large $x$, so for each $\kappa>0$ every sufficiently late window works.
+For the forward implication, the absolute envelope above gives $|U(x)|\le\sqrt{x}$ for all sufficiently large $x$, so for each $\kappa>0$ every sufficiently late window works.
 
 Conversely, given a target exponent $\eta>0$ for the prime-tail mass, take $\kappa=\eta/(2b)$. The prime-power correction satisfies $\sqrt{x}(Q(x)-Q_\vartheta(x))\to2$, so it is at most $3$ throughout sufficiently late windows. Substituting $U(x)/\sqrt{x}=-\sqrt{x}Q(x)$ into the pointwise bound and taking the positive part gives $\max\{-\sqrt{x}Q_\vartheta(x),0\}\le x^\kappa+3$. Divide by $x$ and integrate over the window to obtain
 
@@ -43,7 +43,7 @@ $$
 :::
 
 ::: proof
-Under RH, taking the positive margin $C-M$ in the absolute envelope for $U(x)/\sqrt{x}$ gives the upper bound $C\sqrt{x}$ at all sufficiently large $x$. Conversely, for each $\kappa>0$, moving the starting bound sufficiently far out ensures $C\le x^\kappa$ throughout the window. The same window then satisfies the pointwise power bound, and [@thm-ch31-mangoldt-pointwise-power-window] gives RH. The full proof is checked by the Lean kernel.
+For the forward implication, taking the positive margin $C-M$ in the absolute envelope for $U(x)/\sqrt{x}$ gives the upper bound $C\sqrt{x}$ at all sufficiently large $x$. Conversely, for each $\kappa>0$, moving the starting bound sufficiently far out ensures $C\le x^\kappa$ throughout the window. The same window then satisfies the pointwise power bound, and [@thm-ch31-mangoldt-pointwise-power-window] gives RH. The full proof is checked by the Lean kernel.
 :::
 
 At the critical coefficient $C=M$, the distance from $U(x)$ to $M\sqrt{x}$ can be measured on the original additive scale. Dividing this distance by $\sqrt{x}$ can hide a saving of any fixed size.
@@ -59,7 +59,7 @@ Equivalently, for each fixed real $D$ there is an $X$ such that every real $x\ge
 :::
 
 ::: proof
-Put $y=\ln x$. Under RH the real part of the normalized zero sum has the form $F(y)=\sum_k a_k\cos(\gamma_k y)$, where $a_k\ge0$ and $\sum_k a_k=M$. Put $d(y)=M-F(y)$. Summing the inequalities $(1-\cos(\gamma_k y))(1+\cos(\gamma_k h))\ge0$ with weights $a_k$ gives
+Put $y=\ln x$. By [@conj-riemann-hypothesis], the real part of the normalized zero sum has the form $F(y)=\sum_k a_k\cos(\gamma_k y)$, where $a_k\ge0$ and $\sum_k a_k=M$. Put $d(y)=M-F(y)$. Summing the inequalities $(1-\cos(\gamma_k y))(1+\cos(\gamma_k h))\ge0$ with weights $a_k$ gives
 
 $$
 2d(h)-4d(y)\le2F(y)-F(y+h)-F(y-h).
@@ -70,7 +70,7 @@ The explicit formula to the right of zero gives $d(h)/h\to+\infty$ as $h\downarr
 Conversely, divergence of the gap gives $U(x)\le M\sqrt{x}$ on the entire tail. For each $\kappa>0$ we eventually have $M\le x^\kappa$, so the pointwise power-window condition of [@thm-ch31-mangoldt-pointwise-power-window] holds. The full proof is checked by the Lean kernel.
 :::
 
-**Hand derivation.** Fix $b>1$. RH is equivalent to the following window condition. For every real $R$ there exists $Y\ge\max\{R,2\}$ such that every point of the same interval $[Y,Y^b]$ satisfies $U(x)\le M\sqrt{x}$. Under RH take $D=0$ in the preceding theorem. Every sufficiently late window then works. For the converse assume such windows exist arbitrarily late. Given $\kappa>0$, increase the starting bound until $x^\kappa\ge M$ throughout the tail, choose one of the windows there, and apply [@thm-ch31-mangoldt-pointwise-power-window].
+**Hand derivation.** Fix $b>1$. RH is equivalent to the following window condition. For every real $R$ there exists $Y\ge\max\{R,2\}$ such that every point of the same interval $[Y,Y^b]$ satisfies $U(x)\le M\sqrt{x}$. Using [@conj-riemann-hypothesis], take $D=0$ in the preceding theorem. Every sufficiently late window then works. For the converse assume such windows exist arbitrarily late. Given $\kappa>0$, increase the starting bound until $x^\kappa\ge M$ throughout the tail, choose one of the windows there, and apply [@thm-ch31-mangoldt-pointwise-power-window].
 
 ::: {.theorem #thm-ch31-mangoldt-log-squared-gap title="A logarithm-squared gap below the critical Mangoldt envelope" lean="D5/S3/Weil/Mertens/IntegratedExplicit/MangoldtLogSquareGap.rh_iff_eventually_log_squared_gap"}
 Let $M=2+\gamma_{\mathrm{EM}}-\ln(4\pi)$ be the first Li mass (`firstLiMass`). The classical Riemann hypothesis holds if and only if for every real $c<1/64$ there is a real $X_c>1$ such that every real $x\ge X_c$ satisfies
@@ -81,7 +81,7 @@ $$
 :::
 
 ::: proof
-Set $y=\ln x$, $q=e^{-y/2}$ and $G(y)=qU(e^y)$. The spectral deficit $d(t)=M-F(t)$ from the preceding argument satisfies $d(t)\sim \tfrac12 t\ln(1/t)$ as $t\downarrow0$. Under RH, compare the spectral second difference with the midpoint bound for the Mangoldt ramps, now taking the step $h=yq/4$. After division by $y^2q$, the contribution $2d(h)/(y^2q)$ from the origin tends to $1/8$, since $\ln(1/h)/y\to1/2$. The arithmetic midpoint term $q^{-1}h\,2\sinh(h/2)/(y^2q)$ tends to $1/16$. All remaining terms tend to zero on this scale because $G(y)$ is eventually bounded and $|G(y)-F(y)|=O(q)$. Hence
+Set $y=\ln x$, $q=e^{-y/2}$ and $G(y)=qU(e^y)$. The spectral deficit $d(t)=M-F(t)$ from the preceding argument satisfies $d(t)\sim \tfrac12 t\ln(1/t)$ as $t\downarrow0$. By [@conj-riemann-hypothesis], compare the spectral second difference with the midpoint bound for the Mangoldt ramps, now taking the step $h=yq/4$. After division by $y^2q$, the contribution $2d(h)/(y^2q)$ from the origin tends to $1/8$, since $\ln(1/h)/y\to1/2$. The arithmetic midpoint term $q^{-1}h\,2\sinh(h/2)/(y^2q)$ tends to $1/16$. All remaining terms tend to zero on this scale because $G(y)$ is eventually bounded and $|G(y)-F(y)|=O(q)$. Hence
 
 $$
 \liminf_{y\to\infty}\frac{M-G(y)}{y^2q}
@@ -100,7 +100,7 @@ $$
 :::
 
 ::: proof
-Under RH the cosine terms in the sum over zeros carry nonnegative weights. Fix $N\ge2$ and form all ordered pairs of $N$ equally spaced phases. For every real $\theta$,
+For the forward implication, the cosine terms in the sum over zeros carry nonnegative weights. Fix $N\ge2$ and form all ordered pairs of $N$ equally spaced phases. For every real $\theta$,
 
 $$
 \sum_{j,k=0}^{N-1}\cos((j-k)\theta)
@@ -140,7 +140,7 @@ $$
 :::
 
 ::: proof
-Under RH the normalized zero sum is obtained by evaluating a continuous function on a compact group of phases at integer powers of the phase element. Its value at the identity is $M$. Choose an open neighborhood of the identity on which the phase sum is within $\delta/2$ of $M$. On the closure of the cyclic subgroup generated by the phase element, a finite subcover bounds the number of forward integer steps needed to reach that neighborhood. The normalized remainder eventually differs from the real part of the zero sum by less than $\delta/2$, so a return within the bounded waiting time gives the required integer logarithmic time. Enlarging $L$ covers the finite initial segment. The full proof is checked by the Lean kernel.
+Applying [@conj-riemann-hypothesis], the normalized zero sum is obtained by evaluating a continuous function on a compact group of phases at integer powers of the phase element. Its value at the identity is $M$. Choose an open neighborhood of the identity on which the phase sum is within $\delta/2$ of $M$. On the closure of the cyclic subgroup generated by the phase element, a finite subcover bounds the number of forward integer steps needed to reach that neighborhood. The normalized remainder eventually differs from the real part of the zero sum by less than $\delta/2$, so a return within the bounded waiting time gives the required integer logarithmic time. Enlarging $L$ covers the finite initial segment. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-ch31-mangoldt-no-windows-below-mass title="Coefficients below the first Li mass exclude arbitrarily late good windows" lean="D5/S3/Weil/Mertens/IntegratedExplicit/MangoldtWindowPhase.no_windows_below_mass"}
@@ -151,7 +151,7 @@ Fix real numbers $b>1$ and $C<M$. Unconditionally, there exists a real $R$ such 
 Suppose arbitrarily late windows satisfy $U(x)\le C\sqrt{x}$ throughout. The same windows satisfy the upper bound with the larger coefficient $M+1$, so [@thm-ch31-mangoldt-pointwise-sqrt-window] gives RH. Take $\delta=M-C>0$ and apply [@thm-ch31-mangoldt-bounded-gap-peak] starting at $n=\lceil\ln Y\rceil$. For large $Y$ we have $(b-1)\ln Y\ge L+1$, so $n+k\in[\ln Y,b\ln Y]$. The point $x=e^{n+k}$ in that very window then satisfies $U(x)/\sqrt{x}>M-\delta=C$, contradicting the assumed bound. The full proof is checked by the Lean kernel.
 :::
 
-**Hand derivation.** Let $P_b(Y)=\max_{Y\le x\le Y^b}U(x)/\sqrt{x}$. For $Y\ge2$ the normalized remainder is continuous and attains its maximum on the closed window. For every $a<M$, the preceding theorem gives $P_b(Y)>a$ for all sufficiently large $Y$. Under RH the absolute envelope gives $P_b(Y)<c$ eventually for every $c>M$, so $P_b(Y)\to M$. If RH fails, fix any real $T$ and take $C=\max\{T,M+1\}$. The contrapositive of [@thm-ch31-mangoldt-pointwise-sqrt-window] then gives $P_b(Y)>C\ge T$ for all sufficiently large $Y$. Thus $P_b(Y)\to+\infty$. [External kernel replay for the window maximum](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7060137372)
+**Hand derivation.** Let $P_b(Y)=\max_{Y\le x\le Y^b}U(x)/\sqrt{x}$. For $Y\ge2$ the normalized remainder is continuous and attains its maximum on the closed window. For every $a<M$, the preceding theorem gives $P_b(Y)>a$ for all sufficiently large $Y$. By [@conj-riemann-hypothesis], the absolute envelope gives $P_b(Y)<c$ eventually for every $c>M$, so $P_b(Y)\to M$. If RH fails, fix any real $T$ and take $C=\max\{T,M+1\}$. The contrapositive of [@thm-ch31-mangoldt-pointwise-sqrt-window] then gives $P_b(Y)>C\ge T$ for all sufficiently large $Y$. Thus $P_b(Y)\to+\infty$. [External kernel replay for the window maximum](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7060137372)
 
 ::: {.theorem #thm-ch31-wide-prime-window title="A lower mass bound on wide windows and uniform divergence if RH fails" lean="D5/S3/Weil/Mertens/IntegratedExplicit/WidePrimeWindowMass.prime_tail_wide_window_mass"}
 For the actual prime-only tail, write the mass at real endpoints $2\le A\le B$ as

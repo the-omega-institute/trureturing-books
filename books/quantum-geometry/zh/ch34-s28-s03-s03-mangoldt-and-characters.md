@@ -5,7 +5,7 @@
 :::
 
 ::: proof
-在 RH 下，$|U(x)|/\sqrt{x}$ 对充分大的 $x$ 有界。将这个界与素数幂修正在 $[Y,Y^b]$ 上积分，得到 $A_{\vartheta,b}(Y)\le C_b\ln Y$，故每个充分大的 $Y$ 都满足所需的幂次上界。
+正向蕴含中，$|U(x)|/\sqrt{x}$ 对充分大的 $x$ 有界。将这个界与素数幂修正在 $[Y,Y^b]$ 上积分，得到 $A_{\vartheta,b}(Y)\le C_b\ln Y$，故每个充分大的 $Y$ 都满足所需的幂次上界。
 
 反过来，设 $\zeta(\rho)=0$，$\beta=\operatorname{Re}\rho>1/2$。对每个 $\varepsilon>0$，所有充分大的 $Y$ 都满足 $A_{\vartheta,b}(Y)\ge Y^{b(\beta-1/2)-\varepsilon}$。固定 $1<h<b$ 及小量 $0<\delta<\beta-1/2$，再选 $\sigma$ 足够大，使两侧 Gamma 尾的衰减率均为正。半径相同的两个圆盘把极点贡献与误差分开。复中心 $p$ 到所隔离极点的距离 $d<\sigma-\beta+\delta$，其中 $\sigma=\operatorname{Re}p$。这个极点可以对应另一个零点。实中心的无零点圆盘给出 Cauchy 误差界。取导数阶数 $k=\lfloor\sigma h\ln Y\rfloor$，Gamma 核的峰便在 $h\ln Y$ 附近。用 $d^k$ 归一化后，窗外贡献为 $O((d/\sigma)^k)$，随 $k$ 增大而消失。窗内留下的增长率满足 $h\sigma\ln((\sigma-1/2)/d)>h(\beta-1/2-\delta)$。取 $h$ 足够接近 $b$、$\delta$ 足够小，指数损失便小于 $\varepsilon$。[偏线零点迫使窗口积分增长](lean:D5/S3/Weil/Mertens/IntegratedExplicit/PrimeWindowPoleGrowth.off_line_zero_forces_window_mass)
 
@@ -23,7 +23,7 @@ $$
 :::
 
 ::: proof
-在 RH 下，前述绝对包络对所有充分大的 $x$ 给出 $|U(x)|\le\sqrt{x}$，故可对每个 $\kappa>0$ 取任意充分晚的窗口。
+正向蕴含中，前述绝对包络对所有充分大的 $x$ 给出 $|U(x)|\le\sqrt{x}$，故可对每个 $\kappa>0$ 取任意充分晚的窗口。
 
 反过来，给定素数尾项的质量损失 $\eta>0$，取 $\kappa=\eta/(2b)$。素数幂修正满足 $\sqrt{x}(Q(x)-Q_\vartheta(x))\to2$，所以充分晚的窗口内该修正至多为 $3$。把 $U(x)/\sqrt{x}=-\sqrt{x}Q(x)$ 代入逐点上界，同时取正部，得到 $\max\{-\sqrt{x}Q_\vartheta(x),0\}\le x^\kappa+3$。除以 $x$ 后在窗上积分，便有
 
@@ -43,7 +43,7 @@ $$
 :::
 
 ::: proof
-在 RH 下，对归一化余项 $U(x)/\sqrt{x}$ 的绝对包络取正损失 $C-M$，即得充分大 $x$ 处的上界 $C\sqrt{x}$。反过来，对任意 $\kappa>0$，起点取得足够大时，整个窗口上都有 $C\le x^\kappa$。同一窗口因此满足逐点幂界，由 [@thm-ch31-mangoldt-pointwise-power-window] 得到 RH。完整证明由 Lean 内核检查。
+正向蕴含中，对归一化余项 $U(x)/\sqrt{x}$ 的绝对包络取正损失 $C-M$，即得充分大 $x$ 处的上界 $C\sqrt{x}$。反过来，对任意 $\kappa>0$，起点取得足够大时，整个窗口上都有 $C\le x^\kappa$。同一窗口因此满足逐点幂界，由 [@thm-ch31-mangoldt-pointwise-power-window] 得到 RH。完整证明由 Lean 内核检查。
 :::
 
 临界系数 $C=M$ 涉及原始余项与曲线 $M\sqrt{x}$ 的**可加差额**。将其除以 $\sqrt{x}$ 会掩去固定尺度的节省。
@@ -59,7 +59,7 @@ $$
 :::
 
 ::: proof
-令 $y=\ln x$。在 RH 下，归一化零点和的实部可写成 $F(y)=\sum_k a_k\cos(\gamma_k y)$，其中 $a_k\ge0$ 且 $\sum_k a_k=M$。记 $d(y)=M-F(y)$。利用 $(1-\cos(\gamma_k y))(1+\cos(\gamma_k h))\ge0$ 并逐项求和，得到
+令 $y=\ln x$。应用 [@conj-riemann-hypothesis]，归一化零点和的实部可写成 $F(y)=\sum_k a_k\cos(\gamma_k y)$，其中 $a_k\ge0$ 且 $\sum_k a_k=M$。记 $d(y)=M-F(y)$。利用 $(1-\cos(\gamma_k y))(1+\cos(\gamma_k h))\ge0$ 并逐项求和，得到
 
 $$
 2d(h)-4d(y)\le2F(y)-F(y+h)-F(y-h).
@@ -70,7 +70,7 @@ $$
 反过来，差额趋于正无穷蕴含 $U(x)\le M\sqrt{x}$ 在整个尾部成立。对任意 $\kappa>0$，充分大时 $M\le x^\kappa$，从而满足 [@thm-ch31-mangoldt-pointwise-power-window] 的逐点幂窗条件。完整证明由 Lean 内核检查。
 :::
 
-**手工推导。** 固定 $b>1$。对每个实数 $R$ 都存在 $Y\ge\max\{R,2\}$，使同一个 $[Y,Y^b]$ 上每一点都满足 $U(x)\le M\sqrt{x}$，这一条件等价于 RH。在 RH 下取上一定理中的 $D=0$，每个充分晚的窗口都成立。反向只假设任意晚存在这样的窗口。给定 $\kappa>0$，把起点下界提到 $x^\kappa\ge M$ 的阈值以上，再取这样一个窗口，应用 [@thm-ch31-mangoldt-pointwise-power-window] 即可。
+**手工推导。** 固定 $b>1$。对每个实数 $R$ 都存在 $Y\ge\max\{R,2\}$，使同一个 $[Y,Y^b]$ 上每一点都满足 $U(x)\le M\sqrt{x}$，这一条件等价于 RH。应用 [@conj-riemann-hypothesis]，可取上一定理中的 $D=0$，每个充分晚的窗口都成立。反向只假设任意晚存在这样的窗口。给定 $\kappa>0$，把起点下界提到 $x^\kappa\ge M$ 的阈值以上，再取这样一个窗口，应用 [@thm-ch31-mangoldt-pointwise-power-window] 即可。
 
 ::: {.theorem #thm-ch31-mangoldt-log-squared-gap title="临界 Mangoldt 包络下的对数平方差额" lean="D5/S3/Weil/Mertens/IntegratedExplicit/MangoldtLogSquareGap.rh_iff_eventually_log_squared_gap"}
 令 $M=2+\gamma_{\mathrm{EM}}-\ln(4\pi)$，即第一 Li 质量（`firstLiMass`）。经典黎曼假设成立，当且仅当对每个实数 $c<1/64$，存在实数 $X_c>1$，使每个实数 $x\ge X_c$ 都满足
@@ -81,7 +81,7 @@ $$
 :::
 
 ::: proof
-令 $y=\ln x$、$q=e^{-y/2}$、$G(y)=qU(e^y)$。沿用上文的谱亏量 $d(t)=M-F(t)$。它在原点右侧满足 $d(t)\sim \tfrac12 t\ln(1/t)$。在 RH 下，把谱的二阶差分与 Mangoldt 斜坡的中点上界比较。这次取步长 $h=yq/4$。把两边除以 $y^2q$ 后，原点项 $2d(h)/(y^2q)$ 趋于 $1/8$，因为 $\ln(1/h)/y\to1/2$。算术中点项 $q^{-1}h\,2\sinh(h/2)/(y^2q)$ 趋于 $1/16$。由 $G(y)$ 最终有界且 $|G(y)-F(y)|=O(q)$，其余各项在同一尺度下趋于零。因此
+令 $y=\ln x$、$q=e^{-y/2}$、$G(y)=qU(e^y)$。沿用上文的谱亏量 $d(t)=M-F(t)$。它在原点右侧满足 $d(t)\sim \tfrac12 t\ln(1/t)$。应用 [@conj-riemann-hypothesis]，把谱的二阶差分与 Mangoldt 斜坡的中点上界比较。这次取步长 $h=yq/4$。把两边除以 $y^2q$ 后，原点项 $2d(h)/(y^2q)$ 趋于 $1/8$，因为 $\ln(1/h)/y\to1/2$。算术中点项 $q^{-1}h\,2\sinh(h/2)/(y^2q)$ 趋于 $1/16$。由 $G(y)$ 最终有界且 $|G(y)-F(y)|=O(q)$，其余各项在同一尺度下趋于零。因此
 
 $$
 \liminf_{y\to\infty}\frac{M-G(y)}{y^2q}
@@ -100,7 +100,7 @@ $$
 :::
 
 ::: proof
-在 RH 下，给谱中各个零点的余弦项赋予非负权重。固定 $N\ge2$，将 $N$ 个等距相位两两配对。对任意实数 $\theta$，有
+正向蕴含中，给谱中各个零点的余弦项赋予非负权重。固定 $N\ge2$，将 $N$ 个等距相位两两配对。对任意实数 $\theta$，有
 
 $$
 \sum_{j,k=0}^{N-1}\cos((j-k)\theta)
@@ -132,7 +132,7 @@ $$
 :::
 
 ::: {.theorem #thm-ch31-mangoldt-bounded-gap-peak title="归一化余项在整数对数时间上有界间隔地回近临界质量" lean="D5/S3/Weil/Mertens/IntegratedExplicit/MangoldtWindowPhase.bounded_gap_actual_G_peak"}
-设 RH 成立，记 $G(y)=e^{-y/2}U(e^y)$。对每个 $\delta>0$ 存在自然数 $L$，使每个自然数 $n$ 都有某个自然数 $k\le L$ 满足
+由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，记 $G(y)=e^{-y/2}U(e^y)$。对每个 $\delta>0$ 存在自然数 $L$，使每个自然数 $n$ 都有某个自然数 $k\le L$ 满足
 
 $$
 |G(n+k)-M|<\delta.
@@ -140,7 +140,7 @@ $$
 :::
 
 ::: proof
-在 RH 下，归一化零点和是相位紧群上连续函数沿整数次幂的取值，单位元处的函数值为 $M$。取单位元的开邻域，使其上相位和到 $M$ 的距离小于 $\delta/2$。在相位生成的循环子群的闭包上，回到这个邻域所需的非负整数步数有统一上界，这来自开覆盖的有限子覆盖。归一化余项与零点和实部之差最终小于 $\delta/2$，故有界等待时间内的一个整数对数时刻给出所需估计。增大 $L$ 可把有限的初始时段一并计入。完整证明由 Lean 内核检查。
+应用 [@conj-riemann-hypothesis]，归一化零点和是相位紧群上连续函数沿整数次幂的取值，单位元处的函数值为 $M$。取单位元的开邻域，使其上相位和到 $M$ 的距离小于 $\delta/2$。在相位生成的循环子群的闭包上，回到这个邻域所需的非负整数步数有统一上界，这来自开覆盖的有限子覆盖。归一化余项与零点和实部之差最终小于 $\delta/2$，故有界等待时间内的一个整数对数时刻给出所需估计。增大 $L$ 可把有限的初始时段一并计入。完整证明由 Lean 内核检查。
 :::
 
 ::: {.theorem #thm-ch31-mangoldt-no-windows-below-mass title="低于第一 Li 质量的系数排除任意晚的整窗" lean="D5/S3/Weil/Mertens/IntegratedExplicit/MangoldtWindowPhase.no_windows_below_mass"}
@@ -151,7 +151,7 @@ $$
 若任意晚都有一个整窗满足 $U(x)\le C\sqrt{x}$，同一批窗口也满足较大的系数 $M+1$ 的上界。由 [@thm-ch31-mangoldt-pointwise-sqrt-window] 得到 RH。取 $\delta=M-C>0$，在 [@thm-ch31-mangoldt-bounded-gap-peak] 中从 $n=\lceil\ln Y\rceil$ 出发。充分大的 $Y$ 满足 $(b-1)\ln Y\ge L+1$，故 $n+k\in[\ln Y,b\ln Y]$。取 $x=e^{n+k}$，便在同一窗内得到 $U(x)/\sqrt{x}>M-\delta=C$，与假设矛盾。完整证明由 Lean 内核检查。
 :::
 
-**手工推导。** 令 $P_b(Y)=\max_{Y\le x\le Y^b}U(x)/\sqrt{x}$。对 $Y\ge2$，归一化余项连续，故闭窗上能取到最大值。对任意 $a<M$，上一条定理给出充分大 $Y$ 处的 $P_b(Y)>a$。在 RH 下，绝对包络对每个 $c>M$ 又给出充分大的 $Y$ 处 $P_b(Y)<c$，所以 $P_b(Y)\to M$。若 RH 不成立，给定任意实数 $T$，取 $C=\max\{T,M+1\}$，则 [@thm-ch31-mangoldt-pointwise-sqrt-window] 的逆否命题给出充分大的 $Y$ 处 $P_b(Y)>C\ge T$。此时 $P_b(Y)\to+\infty$。[整窗最大值的外部内核重放](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7060137372)
+**手工推导。** 令 $P_b(Y)=\max_{Y\le x\le Y^b}U(x)/\sqrt{x}$。对 $Y\ge2$，归一化余项连续，故闭窗上能取到最大值。对任意 $a<M$，上一条定理给出充分大 $Y$ 处的 $P_b(Y)>a$。应用 [@conj-riemann-hypothesis]，绝对包络对每个 $c>M$ 又给出充分大的 $Y$ 处 $P_b(Y)<c$，所以 $P_b(Y)\to M$。若 RH 不成立，给定任意实数 $T$，取 $C=\max\{T,M+1\}$，则 [@thm-ch31-mangoldt-pointwise-sqrt-window] 的逆否命题给出充分大的 $Y$ 处 $P_b(Y)>C\ge T$。此时 $P_b(Y)\to+\infty$。[整窗最大值的外部内核重放](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7060137372)
 
 ::: {.theorem #thm-ch31-wide-prime-window title="宽窗口质量的下界与 RH 失败时的一致发散" lean="D5/S3/Weil/Mertens/IntegratedExplicit/WidePrimeWindowMass.prime_tail_wide_window_mass"}
 对于实际素数尾项，记实端点 $2\le A\le B$ 的窗口质量为
