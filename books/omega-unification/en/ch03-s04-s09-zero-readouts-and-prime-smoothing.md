@@ -20,6 +20,15 @@ Alternatively renormalize over a fixed bandwidth having positive mass, and let i
 
 A different instrument first stores the frame comparison as a classical bit. Choose uniformly among three orthonormal tangent vectors $v$ and click with probability $(1-v\cdot Hv)/2$. Averaging gives exactly $E/6$. Send this bit through the [fixed-gain arithmetic channel](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-rh-binary-transport), with conditional transmission probability $r(g)=(1-F_\eta(g))/2$. With fresh independent trials, the final round-versus-flat click probability is $2r(g)/[3(n^4+1)]$. Keeping the miss probability fixed then takes asymptotically $3n^4\log(1/\alpha)/(2r(g))$ trials. Access to the transport angle and access to an already measured bit are distinct physical assumptions.
 
+Using arithmetic readings to recover the clock difference for the gate sequence $91\to5005$ uses the two fixed unit projection axes of that model and requires calibrated phase coverage. Let $E_D(r)$ be the [minimax clock error for two scalar readings on the full phase circle](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-hopf-clock-equivalence), each with error at most $r$. Suppose every phase is within $\delta\in[0,\pi]$ of a calibrated source phase. Each actual reading differs from its ideal reading by at most $\epsilon$ per coordinate, and the actual clock value differs from the calibrated clock $G$ by at most $\beta$, with $\epsilon,\beta\ge0$. Put $j_\delta=2\sin(\delta/2)$ and $KL=\max|G'|$. If the actual deterministic noise bound per coordinate is $\eta\ge\epsilon+j_\delta$, the minimax error $Q$ in the same absolute clock loss satisfies
+
+$$
+\max\{0,E_D(\eta-\epsilon-j_\delta)-\beta-KL\delta\}
+\ \le Q\le E_D(\eta+\epsilon)+\beta.
+$$
+
+For the upper bound, take the midpoint of the ideal clock range after enlarging the error budget. For the lower bound, move both ends of an ideal common-report pair to available phases. Allowing for the phase moves and the readout deviations leaves the actual pair able to share a report. Under classical RH a zero at positive height $\gamma$ has raw Cayley phase $2\arctan(1/(2\gamma))$. In a height window $[A,A+W]$ with $A>0$, these phases lie in an arc of length $\ell\le W/(A^2+1/4)$ with $\ell<\pi$. A common phase offset still leaves a coverage radius of at least $\pi-\ell/2>\pi/2$. Using this phase for full-circle clock recovery therefore requires further coverage and calibration. [Phase coverage and clock error for zero-window readings](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7281519807)
+
 How can this shrinking frame angle select a particular prime in the explicit formula? Use the [four-center prime-frequency filter](ch03-s04-s04-prime-frequency-clock-filters.md) with its frequency $\omega$, half-width $h=\omega/2$ and labeled acceptance rule. `MODEL` Use the sum of a known carrier and the frame signal as the accepted phase readout, $t=\omega+g_n\Phi$. For each triangle choose
 
 $$
@@ -202,6 +211,12 @@ I_e(b)=\frac23\int_0^b\frac{(1-\cos u)^2}{u^2}\,du .
 $$
 
 Then $\sigma(B,t)\sim(A_{\rm P}/\pi)t\log(1/t)\min(I_o(b),I_e(b))$. These integrals average the squared magnitudes of the two normalized phase polynomials in the variable $u=t|\Gamma|$. The zero counting law gives the limiting density on compact intervals away from zero. The integrands are bounded near zero, with high-frequency tails controlled by $O(u^{-2})$. The constant direction has a fixed eigenvalue gap, so its coupling to the even direction affects only higher orders. Both integrals are positive for every $b>0$. As $b\downarrow0$, $I_e(b)\sim b^3/18$. At the other end, $I_o(\infty)=\pi$ and $I_e(\infty)=\pi/3$. For triangles with $t=2g\arctan(n^{-2})$, bandwidth of order $n^2$ already recovers the full-spectrum decay order of the weakest channel.
+
+A high frequency can make two nearby points appear bright and dark. What resolution is needed if the sampling position can drift within each interval? Center two adjacent windows at $0$ and $h$, and allow a positioning error of $Eh$ on either side of each center, with $0<E<1/2$. Let a positive zero ordinate $\gamma$ drive a coherent probe with adjustable phase $\phi$ and bright-port probability $(1+\cos(\gamma t+\phi))/2$. The nearest ends of the two intervals are $d=(1-2E)h$ apart. Choosing the phase at their midpoint makes the two probabilities symmetric about $1/2$, with maximum difference $|\sin(\gamma d/2)|$. For $h=2\log(1025/1024)$ and $E=7/16$, none of the first 9,184 positive zeros can raise one end to at least $95\%$ while lowering the other to at most $5\%$. The 9,185th zero gives probabilities of approximately $0.9500133$ and $0.0499867$.
+
+Now sweep each sampling position uniformly across its interval and compare the mean brightnesses. With $x=\gamma h$, the largest difference a single probe can give after adjusting its phase is $|\sin(Ex)\sin(x/2)/(Ex)|$. At the width above, its supremum over all real frequencies is approximately $0.770839$. Every probability mixture of such probes therefore has a uniform error of at least $(1-0.770839\ldots)/2$, about $11.46\%$, across the bright and dark intervals. To obtain a difference in means of at least $0.9$ with a signed combination, the sum of the absolute coefficients must be at least $1.167558\ldots$. When each input error can independently reach either end of its allowed range, this sum is the worst-case linear error gain. [Adjacent zeros, the interval averages and the error bound](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7280331256)
+
+How far can independent measurements at the same position reduce the error across both intervals? Fix one zero and one phase, record a bright or dark vote from each measurement, and take the majority of an odd number of votes. With the midpoint phase set to $\pi/2$, the worst single-vote success probability over both intervals attains its continuous-frequency maximum $(1+\cos(7\pi/16))/2$ at $x=\pi$. Of the two actual ordinates bracketing $\pi/h$, the 1,165th zero performs better, with worst-case success probability about $0.597519$. With 71 conditionally independent votes the worst-case success probability rises to $0.952068$. Even at the best continuous frequency, 69 votes reach only $0.949731$, so 71 is the least odd count that attains $95\%$ in this majority protocol. Recording the same vote 71 times reproduces the original measurement. [Optimal frequency, independence and the binomial tail](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7280467576)
 
 ### 3.4.1.1.9.2.1 How can the RH proof's two-sided comparison test the same readouts? {#readout-ou-index-covolume-route-comparison}
 
@@ -862,7 +877,7 @@ This gap is positive at every $t>0$. If the endpoint is independently redrawn be
 `ARGUED` The same depth of four readings also recovers an arbitrary random endpoint law on the native orbit. Use each of the $24$ signed Hurwitz units as a reference $e$. For every possible endpoint $q$, the score coordinate $x=\langle q,e\rangle$ takes only the values $-1,-1/2,0,1/2,1$, with $x=1$ exactly at $q=e$. On these five values the point indicator is the polynomial
 
 $$
-{\bf1}_{q=e}=\frac23(x+1)x(x^2-1/4).
+\mathbf{1}_{q=e}=\frac23(x+1)x(x^2-1/4).
 $$
 
 For four conditionally independent signed binary readings $Y_1,\ldots,Y_4$ of a shared endpoint, the conditional mean of the product of the first $k$ outcomes is $x^k$. Substitute these products in the expanded polynomial and average over independently prepared records to estimate the point mass $\Pr(q=e)$ without bias. If two clocks differ by at most $\eta$ in each product mean at every reference, each point mass differs by at most $5\eta/3$ and their total variation distance is at most $20\eta$. This propagates errors deterministically. Finite samples also require statistical error bounds on the product means. When only signed binary readings with linear conditional mean $\langle q,e\rangle$ are allowed, the preceding pair of native jump clocks shows that recovering an arbitrary signed endpoint law requires four readings of the same endpoint in the worst case.
@@ -913,7 +928,7 @@ $$
 Thus $V=(1+3Y)/4$ estimates $x^2$ without bias. Use the direction reading $Y$ first. For the second reading flip an independent fair coin. Either repeat the direction reading of the same endpoint with a fresh random axis and set $W=V'$, or take a signed AXIOM-Ω reading of that endpoint and let $W=\pm1$ have conditional mean $x$. The measurements are independent given the endpoint and the settings. Hence
 
 $$
-\mathbb E(YW\mid q)=\frac{(4x^2-1)(x^2+x)}6={\bf1}_{q=e}.
+\mathbb E(YW\mid q)=\frac{(4x^2-1)(x^2+x)}6=\mathbf{1}_{q=e}.
 $$
 
 Each reference requires the mean of just one product taking values in $[-1,1]$. The two jump clocks above give identical outcome probabilities for any single signed score or binary direction measurement, since these depend on the spinor coordinates through polynomials of degree at most one or two respectively. Thus two readings of a shared endpoint are necessary and sufficient for recovering arbitrary native endpoint laws in this enlarged readout model.
@@ -962,7 +977,7 @@ $$
 B_j=\sum_{k=0}^j a_k\,\binom{j}{k}/\binom{36}{k},\qquad 0\le j\le36.
 $$
 
-The binomial factorial-moment identity gives $\mathbb E(B_J\mid p)=L(p)={\bf1}_{p=1}$. This is the unique unbiased count statistic at the fixed depth. The conditional expectation of any count statistic is a Bernstein polynomial of degree at most $36$, and its values at the $37$ distinct choices of $p$ determine all coefficients. Averaging any unbiased order-sensitive statistic conditional on $J$ again gives $B_J$ and can only decrease variance.
+The binomial factorial-moment identity gives $\mathbb E(B_J\mid p)=L(p)=\mathbf{1}_{p=1}$. This is the unique unbiased count statistic at the fixed depth. The conditional expectation of any count statistic is a Bernstein polynomial of degree at most $36$, and its values at the $37$ distinct choices of $p$ determine all coefficients. Averaging any unbiased order-sensitive statistic conditional on $J$ again gives $B_J$ and can only decrease variance.
 
 `CERT` Exact rational evaluation puts the smallest coefficient $B_{19}$ between $-5288,-5287$ and the largest $B_{20}$ between $5278,5279$. At the allowed middle level $p=1/2$ the target mass is zero, yet the standard deviation of $B_J$ lies between $4333,4334$. Under the requirement of unbiasedness for every endpoint law, this is the minimum standard deviation at the middle level with exactly $36$ readings per record at the fixed reference. The raw-moment error bound and the binary sampling noise quantify two separately reproducible precision costs.
 
