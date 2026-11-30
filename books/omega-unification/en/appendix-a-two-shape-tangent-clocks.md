@@ -48,6 +48,16 @@ The denominator is positive at each known finite bandwidth. A single weakest har
 
 If each of the $2b$ measured residuals has absolute value at most $\eta$, the normalized root mean square residual around the entire circle satisfies $\|R\|_2\le\sqrt{2b}\,\eta$. The discrete mean of $|R|^2$ on these nodes equals its circle mean exactly. The omitted residual is at most $2b\eta$ in magnitude, giving the bound. Prescribe $\eta$ at every measured point and $-2b\eta$ at the omitted one. The unique trigonometric interpolant attains the bound. This count is for signed readings and assumes a rotatable preparation frame and a calibrated angular bandwidth.
 
+`ARGUED` Some instruments can calibrate a maximum rate $L$ of change of their angular reading. Retain equal-leg symmetry and degree-two homogeneity, so $h$ is an $L$-Lipschitz function on an angle circle of circumference $P=\pi/4$. Put $\delta=\arctan(1/2)$ and make $N\ge1$ successive $2:1$ comparisons starting at $j\delta$, where $0\le j<N$. If each residual vanishes, all $N+1$ nodes modulo $P$ share a reading. Put the nodes in circular order and let $g_1,g_2$ be the two largest gaps. Over all positive readings consistent with these data, the worst error from the best constant is exactly
+
+$$
+\sup_h\inf_c\|h-c\|_\infty=\frac L4(g_1+g_2).
+$$
+
+Identify all nodes to a single point. Each gap becomes a circle with its endpoints joined. For points on different circles, their readings differ by at most $L$ times the sum of their shorter arc lengths to the common point. On one circle the difference is at most $L$ times half its circumference. Put a positive triangular profile of slope magnitude $L$ in the largest gap, a negative one in the second largest, and a constant elsewhere. Shifting all readings up to make them positive attains the full oscillation. The best constant lies midway between the extrema. For example, at $N=16$ the worst best-constant error is about $0.03299L$.
+
+If the absolute residual of each comparison is at most $\eta$, the sharp bound still has a geometric description. Give each circular arc cost $L$ times its length and join each compared pair of nodes by a bidirectional edge of cost $\eta$. Write $d$ for shortest-path distance with these costs. Every admissible reading satisfies $|h(u)-h(v)|\le d(u,v)$. Conversely, choose an endpoint $u_*$ of a diameter. The function $h(v)=C+d(u_*,v)$ satisfies every rate and comparison constraint and is positive for $C>0$. Hence half the diameter in this distance is the worst error from the best constant. This conclusion requires an independent calibration of $L$.
+
 ## Classifying signed readings {#ou-clock-signed-shapes}
 
 `ARGUED` A directed projection such as $F(x,y)=x$ is exactly additive for both right triangles and their mirror orientations. Fix any $R>0$ and let $F$ be real and continuous on the punctured disk $0<r<R$. Impose the composition tests for the isosceles triangle and both mirrored $2:1$ triangles in every orientation and at every scale for which all three displacements lie in the disk. The possible readings are exactly
