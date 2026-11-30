@@ -37,7 +37,7 @@ $$
 
 Here the unnormalized reading uses the original spectrum's unit total mass. The rejected mass is $O(t)$, so restoring the conditional normalization changes only the higher-order remainder. Substitution of $T$ gives the stated expansion.
 
-## Zero Heights for Individual Native Words {#ou-s3-native-single-word-zero-height}
+## Zero Heights for Individual Native Words {#ou-s3-native-single-word-zero-height-proof}
 
 `ARGUED` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Draw one positive zero ordinate $0<\gamma\le T$ with equal weight per analytic multiplicity and use it for the entire route. The unrounded rational pair and the fixed rounded pair use the same first-prime phase $x=\gamma\log 2/(2\pi)\bmod 1$. Write $\nu_T$ for its law. At step $j$, starting with $j=0$, select $g$ when $\cos(2\pi 2^j x)\ge0$ and $h$ when it is negative. [Binary selection of the same-clock loops](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)
 

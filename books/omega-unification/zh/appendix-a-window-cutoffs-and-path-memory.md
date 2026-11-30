@@ -37,7 +37,7 @@ $$
 
 这里“未归一化”指仍以原谱的总概率为一。截断所损失的质量为 $O(t)$，恢复条件归一化只改变高阶余项。代入 $T$ 并展开即得所列结论。
 
-## 单条门词的零点高度门槛 {#ou-s3-native-single-word-zero-height}
+## 单条门词的零点高度门槛 {#ou-s3-native-single-word-zero-height-proof}
 
 `ARGUED` 由 [@thm-ou-ch03-imported-rh]，按解析重数等权抽取一个正零点纵坐标 $0<\gamma\le T$，整条路线共用这个纵坐标。未圆滑的有理闭路对与已固定的圆角闭路对使用相同的首素数相位 $x=\gamma\log 2/(2\pi)\bmod 1$，记其分布为 $\nu_T$。第 $j$ 步从 $j=0$ 起计，$\cos(2\pi 2^j x)\ge0$ 时选 $g$，为负时选 $h$。[同钟闭路的二元选择](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)
 

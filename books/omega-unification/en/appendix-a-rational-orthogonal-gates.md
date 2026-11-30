@@ -709,4 +709,4 @@ Under classical RH, a zero ordinate can select each complete route in the equal-
 
 ## Zero Heights for Individual Native Words {#ou-s3-native-single-word-zero-height}
 
-The first-prime phase gives a height threshold for each individual binary native word. The spectral-cutoff appendix derives the bound. [Spectral cutoff for individual native words](appendix-a-window-cutoffs-and-path-memory.md#ou-s3-native-single-word-zero-height)
+The first-prime phase gives a height threshold for each individual binary native word. The spectral-cutoff appendix derives the bound. [Spectral cutoff for individual native words](appendix-a-window-cutoffs-and-path-memory.md#ou-s3-native-single-word-zero-height-proof)

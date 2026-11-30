@@ -83,7 +83,7 @@ In the coordinate-by-coordinate shift, the box bound enlarges each of the other 
 
 ### Which Bits Change First Under a Small Height Offset {#ou-poisson-word-height-bit-errors}
 
-`ARGUED` Suppose $|\lambda_p h|\le1/n$ for every prime $p$, with $n=2^{d+1}$. Up to Haar-null endpoints, a coordinate can cross at most one cut. The position-$j$ cosine has $2^{j+1}$ cuts, disjoint from those of other positions. In coordinate $p$, the probability of changing just bit $j$ is therefore $2^{j+1}|\lambda_p h|$, and the probability of keeping every bit is $1-(n-2)|\lambda_p h|$. Given an error in that coordinate, the terminal bit accounts for a fraction $2^d/(2^{d+1}-2)$, tending to $1/2$ with increasing depth.
+`ARGUED` Suppose $|\lambda_p h|\le1/n$ for every prime $p$, with $n=2^{d+1}$. Up to Haar-null endpoints, a coordinate can cross at most one cut. The position-$j$ cosine has $2^{j+1}$ cuts, disjoint from those of other positions. In coordinate $p$, the probability of changing just bit $j$ is therefore $2^{j+1}|\lambda_p h|$, and the probability of keeping every bit is $1-(n-2)|\lambda_p h|$. For a nonzero offset, conditional on an error in that coordinate, the terminal bit accounts for a fraction $2^d/(2^{d+1}-2)$, tending to $1/2$ with increasing depth.
 
 The six Haar coordinates are independent. Let $D$ count the binary positions that differ between the two complete words. Its generating function is
 
@@ -156,6 +156,28 @@ $$
 $$
 
 Its right derivative at zero is $(n-2)\sum_p\lambda_p$. In a finite height window under classical RH, both success probabilities differ from their Haar values by $O(2^d/H+1/\log T)$. For each sign, a change in any report label under Fejér jitter must cross one of at most three translates of the original cuts. Applying the box bound to their neighborhoods, then averaging over the jitter, gives $O(2^d/H)$. The smoothed density and return to the sharp cutoff give the remaining error as for the fixed-offset agreement law.
+
+### Six Reference Bits Preserve Optimal Sign Discrimination {#ou-poisson-word-height-sign-reference}
+
+`ARGUED` Fix the exact shifted word $V_\pm=W(t\pm s)$ and equal sign priors. A reference instrument may take any reading of the source phases, including a randomized reading with the same conditional law in both sign experiments. Couple the two experiments by drawing the same source and reference reading. Their reports then differ only when $V_+\ne V_-$. The total variation distance is at most $\Pr[V_+\ne V_-]$, and the exact forward word $V_+$ attains that bound by the preceding rule.
+
+Now require the reference to be a fixed encoding of $V_+$ alone. Let $d\ge1$ and $0<2s\max_p\lambda_p<1/n$, with $n=2^{d+1}$. Each coordinate can cross at most one cut between $t-s$ and $t+s$. Take the parity of the $d$ bits separately for each of the six coordinates. The six parity bits of $V_+$ and $V_-$ agree exactly when the two full words agree. Comparing the reference parities with those of the observed shifted word therefore attains the same optimal success for any common source law.
+
+For the lower bound under Haar, choose two adjacent labels across a cut in each coordinate. Combining the two choices in six coordinates gives $64$ full words. Every ordered pair of these words can occur as $(V_+,V_-)$ with positive probability. A coordinate with equal labels can stay inside its cell for the entire displacement. A coordinate with different labels can cross the chosen cut, and its reflected cut realizes the reverse order. Independence combines the six events.
+
+Suppose an encoding assigns the same reference label to two distinct words $v,w$ from these $64$ choices. Some source word $u$ occurs with positive probability together with $(V_+,V_-)=(v,w)$. Reflection preserves $u$ and realizes $(w,v)$ with the same probability. The coupled report therefore moves between $(u,v,R)$ and $(u,w,R)$ in both directions with positive mass. These opposite contributions cancel in the difference of the two report laws, so their total variation is strictly less than the probability that the coupled reports differ. The same argument applies to a randomized encoding if the two words can produce a common reference label with positive probability. Consequently the $64$ words require disjoint sets of reference labels, and six bits are necessary and sufficient for a reference encoded from the forward word under Haar.
+
+### A Source-Phase Reference Needs Five Labels {#ou-poisson-word-height-source-reference}
+
+`ARGUED` Keep the strict small-offset condition and the exact source word $U=W(t)$. A reference read from the source phase can use both hypothetical shifted words $V_+$ and $V_-$. It may use the prescribed magnitude $s$, and its rule is the same under both signs. With a Haar source and equal priors, five reference labels are necessary and sufficient to reach the optimal success probability.
+
+Fix a source word $u$. Give it color $0$. Give a different word $v$ the color of its first coordinate that differs from $u$. Across both shifts, a coordinate crosses at most one cut. The sets of coordinates in which $V_+$ and $V_-$ differ from $u$ are therefore disjoint. Every pair of unequal shifted words has different colors among the seven choices.
+
+Assign the seven colors distinct two-element subsets of five reference labels. For an unequal pair with forward color $c_+$ and backward color $c_-$, output an element of the subset for $c_+$ outside the subset for $c_-$. The receiver computes the color of the observed word from $u$ and decides positive exactly when its subset contains the reference label. This classifies both reports correctly on every unequal pair. For equal words the reference can take any label, since the two reports coincide.
+
+For necessity under Haar, fix $u$ and select a neighbor of its label in each coordinate. Consider $u$ and the six words differing from it only in the selected neighbor at one coordinate. Every distinct pair of these seven words occurs in both orientations conditional on $U=u$. In each coordinate, a prescribed change can occur by crossing its chosen cut, reflection exchanges the orientation, and a positive-length interior interval permits no change. The six coordinate events have positive product measure.
+
+Under the common-source coupling, achieving the upper bound requires correct decisions under both signs on almost every unequal pair. For a decision rule with $m$ reference labels, associate to each of the seven words its subset of labels yielding the positive decision. A pair occurring in both orientations requires a label in each subset outside the other. The seven subsets thus form an antichain. Sperner's theorem bounds an antichain on four labels by $\binom42=6$, so four labels cannot suffice. The same bound holds for randomized references because an optimal Bayes decision can be deterministic and still needs a suitable label for each orientation.
 
 ### Gate Words and Harmonic Readings at the Same Zero {#ou-poisson-word-phase-harmonic}
 
