@@ -15,6 +15,7 @@
     - [3.4.1.1.4 素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)
     - [3.4.1.1.5 整数方形与旋子重建](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
     - [3.4.1.1.6 周期探针与旋转轴](ch03-s04-s06-periodic-probes-and-rotation-axes.md)
+    - [3.4.1.1.7 带时钟的矩形与观察者读数](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
 
 # 第二卷 第一问：规范耦合交汇、动能谱迹与希格斯门户
 
