@@ -115,7 +115,7 @@ Write $N=N_\Gamma(H)$ and $\beta=\beta_H$. When $\beta d_*/\log N\to1$, we have 
 
 The total mass at the lowest height is $(1+o(1))r_*\eta_{\gamma_*}C_*e^{-\beta(m_0-d_*)}/\beta$. Each remaining height with $\gamma\le\beta$ has an energy gap at least $g=d_*-d_{\mathrm{next}}>0$, where $d_{\mathrm{next}}$ is evaluated at the second distinct height. Their total mass relative to the lowest height is $O(\beta^2\log\beta\,e^{-\beta g})$, since their phase integrals are at most $e^{-\beta(m_0-d_{\mathrm{next}})}$ and the shell response is at most $19$. Normalizing the two leading masses gives $p_H$ and the reading formula of Section 13.1.
 
-**Comparison of two readings.** At $A=1$, using all positive zero ordinates, let $a_n=\gamma_n^2$ and $p_n=\gamma_n^{-2}/\sum_m\gamma_m^{-2}$. Under classical RH the lowest-height mass required to match $T_j$ is
+**Comparison of two readings.** At $A=1$, using all positive zero ordinates, let $a_n=\gamma_n^2$ and $p_n=\gamma_n^{-2}/\sum_m\gamma_m^{-2}$. The lowest-height mass required to match $T_j$ is
 
 $$
 \frac{1-T_j}{1-a_1/(a_1+j^2)}
