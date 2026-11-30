@@ -578,4 +578,15 @@ $$
 
 With no jumps in either leg all labels coincide and the product equals one. With exactly two distinct sites the character product has mean zero. For three distinct sites of the second clock a nonzero mean requires them to form an entire block, in which case the product is always one. This requires one jump in each leg and the first site at the start of a block, giving the extra term above. Its maximum at $u=v=1$ is $e^{-2}/3$. Thus a three-time reading across two orthogonal legs can reveal path memory even when the endpoint transition matrices compose exactly.
 
+`ARGUED` The three-time test can be placed at the pivot of a small orthogonal arc pair. Take a right spherical triangle on the unit $S^3$, with legs $a,b\in(0,\pi/2)$ and direct angle $d$, so $\cos d=\cos a\cos b$. Calibrate duration by $T(x)=-K\log\cos x$ with $K>0$. Then $T(d)=T(a)+T(b)$. Use the two clock preparations above and sample at the start, pivot and endpoint. Put $w=\lambda T(d)$ and fix $d$ and the label jump rate $\lambda$. Over all such right-triangle splits the block clock's excess over the independent mark clock has a unique maximum in the leg lengths,
+
+$$
+\frac{w^2 e^{-w}}{12},\qquad
+\cos a=\cos b=\sqrt{\cos d}.
+$$
+
+Indeed the dimensionless leg durations have fixed sum $w$, and their product is maximal only when both equal $w/2$. At this optimal pivot, fixing $\lambda$ and taking $d\downarrow0$ gives excess $\lambda^2K^2d^4/48+O(d^6)$. If the label clock can be retuned at each $d$, choosing $\lambda=2/T(d)$ maintains the excess at $e^{-2}/3$, at the cost of a jump rate asymptotic to $4/(Kd^2)$.
+
+`ARGUED` If the physical clock times each short arc by its length at constant speed, take speed $v>0$ in the same equal-leg right triangle. Each leg lasts $a/v$. The same three-time experiment then has excess $(\lambda a/v)^2e^{-2\lambda a/v}/3=\lambda^2d^2/(6v^2)+O(d^3)$, since $a/d\to1/\sqrt2$ and $a=d/\sqrt2+O(d^3)$. The two-leg duration divided by the direct duration tends to $\sqrt2$. Thus when angles are calibrated independently and the physical jump rate is fixed, quadratic or quartic decay of the measured three-time excess tests the proposed timing law for these orthogonal arcs.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
