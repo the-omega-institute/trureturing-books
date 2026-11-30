@@ -11,6 +11,7 @@
   - [3.4.1.1 Poisson Preparations and Clock Readouts](ch03-s04-poisson-preparations-and-clock-readouts.md)
     - [3.4.1.1.1 Endpoints and Hopf Observations of Isotropic Arc Pairs](ch03-s04-s01-isotropic-arc-pair-observations.md)
     - [3.4.1.1.2 Geometry and Timing of Four-Leg Orthogonal Routes](ch03-s04-s02-four-leg-orthogonal-routes.md)
+    - [3.4.1.1.3 Native Directions and Loop Calibration](ch03-s04-s03-native-directions-and-loop-calibration.md)
 
 # Volume II Question 1: Gauge Crossing, Kinetic Traces, and Higgs Portals
 
