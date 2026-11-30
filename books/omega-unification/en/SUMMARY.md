@@ -67,6 +67,7 @@
   - [Timing the Hopf fiber with native gates](appendix-a-hopf-fiber-clocks.md)
   - [Tangent-plane clocks from two right triangles](appendix-a-two-shape-tangent-clocks.md)
   - [Spectral Cutoffs and Three-Time Path Memory](appendix-a-window-cutoffs-and-path-memory.md)
+  - [Minimum mutual information for finite Cayley labels](appendix-a-cayley-label-information.md)
   - [Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)
   - [Identification and Error Bounds for Finite-Temperature Transfer Spectra](appendix-a-transfer-spectrum.md)
 - [Appendix B Controlled Glossary, Six-Tier Evidence Ledger, and Live Formalization Statistics](appendix-b.md)

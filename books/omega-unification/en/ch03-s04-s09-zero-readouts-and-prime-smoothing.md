@@ -910,6 +910,8 @@ $$
 
 In a finite preparation with labels separated by at least $d$, this controls the probability of different labels. For the full spectrum the half-angles of high zeros approach one another, and the bound controls mismatches of angular size at least $d$. Applying it to an apparatus requires separate checks of both marginal laws and the total-phase readout.
 
+With two conjugate pairs, one bit of the measured sum reveals whether the labels match. The conditional Li weights then determine the exact minimum mutual information for each allowed mismatch probability. [Finite-label derivation](appendix-a-cayley-label-information.md#ou-cayley-four-label-information)
+
 `ARGUED` Can one common phase offset on the second Cayley increment make it orthogonal to the first at every zero? For a positive ordinate write $\theta_\gamma=2\arctan(1/(2\gamma))$. With offset $\beta$ the normalized real overlap seen by label $\gamma$ is $\cos(\theta_\gamma+\beta)$. Let $\theta_1$ be the Cayley angle of the first positive ordinate. All positive angles lie in $(0,\theta_1]$ and accumulate at zero, so
 
 $$
