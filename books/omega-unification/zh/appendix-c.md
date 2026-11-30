@@ -417,6 +417,18 @@ $$
 
 令 $\ell_\eta(\gamma)=\min_M\lambda_\eta(2\pi b\gamma,\delta(\gamma),M)$，其中角度按环面取模，实际共同亏额满足 $\delta(\gamma)=O(\gamma^{-2})$。若 $\varepsilon(T)\downarrow0$ 且 $\sqrt{\varepsilon(T)}\log T\to\infty$，则对每个 $T$ 比较时可取同一个任意增益 $\eta(T)\in(0,\infty]$。对固定 $0<\tau<1$，以 $\theta_*$ 为中心取弧度半径 $r=\sqrt{(1-\tau)\varepsilon(T)/700}$ 的菱形。舍去 $\gamma<\sqrt T$ 后，亏额误差为 $O(T^{-1})=o(\varepsilon(T))$，窗内零点均满足 $|\ell_\eta(\gamma)-\Lambda_\eta|<\varepsilon(T)$。该窗的归一面积为 $r^2/(2\pi^2)$。用上面的对中心一致的计数，$O(Tr+T(\log T)^{-2})$ 和舍去的 $O(\sqrt T\log T)$ 都是 $o(N(T)\varepsilon(T))$。令 $\tau\downarrow0$，按重数计的近极小零点数除以 $N(T)\varepsilon(T)$，其下极限至少为 $1/(1400\pi^2)$。全域极小角的分类及匹配的计数上界仍待确定。
 
+**弱极点增益下的局部计数（手工推导）。** 固定[第 7 章两盲盒的三缺站布局](ch07-chiral-three-generations.md#sec-ch07-spectral-gap)，一次只取其中一个闭盒 $D$。以 $B$ 记十五个普通站的读出矩阵，$p$ 记极点行，两者都作用在五荷的十五维轻态空间上。设 $m_\eta(\theta,\delta)$ 是堆叠 $B$ 与 $\eta p$ 后的最小奇异值，$m_D(\eta)=\min_{\theta\in D}m_\eta(\theta,0)$。零亏额盲角记为 $\theta_0$，在此处取 $B$ 的单位左右零向量 $u,v$，并令 $c=|pv|>0$、$Jh=u^*D_\theta B[h]v$。角位移 $h$ 以物理弧度计，$\mathbb C$ 以实部和虚部作坐标。简单盲点的行列式雅可比可逆，故 $J$ 是可逆实线性映射。固定 $\kappa>0$，使同一次计数中的增益满足 $\eta=\eta(T)\to0$ 与 $\eta^4\log T\to\infty$。在 $0<\gamma\le T$ 中，只计实际相位落入 $D$ 且 $|m_\eta(\theta(\gamma),\delta(\gamma))-m_D(\eta)|\le\kappa\eta^7$ 的零点，按重数得
+
+$$
+N(T)\eta^8\left(\frac{\kappa c}{2\pi|\det_{\mathbb R}J|}+o(1)\right).
+$$
+
+令 $t=\eta^2$，$\lambda=m_\eta^2$。共同谱隙给出局部解析的轻带标架，秩十四使 $\lambda$ 在 $(\theta_0,0,0)$ 处为简单本征值。以 $v$ 和 $v^\perp$ 分块，在 $t=\delta=0$ 时对 $B^*B-\lambda I$ 消去 $v^\perp$。低阶项中消掉的正是 $D_\theta B[h]v$ 在 $\operatorname{ran}B$ 上的分量，留下 $\lambda(\theta_0+h,0,0)=|Jh|^2+O(\|h\|^3)$。$\lambda$ 在盲角处对 $t$ 的导数为 $c^2$。[《OMEGA 数学》的正定块极小值](../../omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#thm-ch12-schur-minimum)
+
+角度 Hessian 为 $2J^\mathsf TJ$，故驻点方程给出解析的自由极小角 $\theta_f(t)=\theta_0+O(t)$。盲点以外的闭盒部分有零增益正下界，故充分小的增益下全盒极小值就在该驻点，且 $m_D(\eta)=\eta(c+O(t))$。在它附近，平方读数的增量等于 $|J(\theta-\theta_f)|^2$ 加上 $O((t+\|\theta-\theta_f\|)\|\theta-\theta_f\|^2)$。舍去 $\gamma<\sqrt T$ 后，亏额是 $O(T^{-1})=o(\eta^8)$。这一量级也控制平方读数的变化，因为平方读数矩阵在亏额方向上有统一导数界，最低本征值的变化至多为矩阵范数的变化。振幅容差对应的平方读数上限与 $m_D(\eta)^2$ 相差 $(2\kappa c+o(1))\eta^8$。振幅容差的下限自动满足，因为零亏额平方读数至少为盒内极小值，实际亏额造成的下降只有 $o(\eta^8)$。
+
+正定性先把所有合格的相位限制在 $\theta_f+O(\eta^4)$。将偏移除以 $\eta^4$，合格窗就夹在 $|Jh|^2\le 2\kappa c-\epsilon$ 与 $|Jh|^2\le 2\kappa c+\epsilon$ 之间，任取固定 $0<\epsilon<2\kappa c$。对每个固定的内外方格逼近，用上文对平移一致的正方形计数逐格求和。方格边长是固定倍数的 $\eta^4$，故总误差为 $o(N(T)\eta^8)$。内方格可略微收缩，使计数不重叠。细化方格并令 $\epsilon\downarrow0$ 后，椭圆的弧度面积为 $2\pi\kappa c/|\det_{\mathbb R}J|$，再除以环面面积 $(2\pi)^2$。舍去的零点至多有 $O(\sqrt T\log T)=o(N(T)\eta^8)$。这给出各闭盒自己的渐近率。盒外盲点以及全部布局共同的极小角仍待分类。
+
 **旋转椭圆窗（手工推导）。** 简单盲点的线性化选出两个主轴，方向随布局而变。以弧度计，设闭椭圆 $E$ 的半轴满足 $r/2\le s\le r\le r_0$，其中 $r_0$ 固定且充分小。取 $h=2\pi/n$，并令 $s\ge C/L$，其中固定的 $C$ 足够大，使 $h\le s/2$。沿周长至多 $2\pi r$ 的椭圆边界每隔至多 $h/2$ 标一点。边界的 $h$ 邻域可由 $O(r/h)$ 个半径 $2h$ 的球覆盖。每个球又可由固定个半径 $h/2$ 的球覆盖。在每个小球的球心处放置一个边界经过该点、半径为 $2h$ 的辅助圆盘，则该小球落在辅助圆盘的 $h$ 宽边界管中。环面投影保留这一覆盖。把指标不等式与同一非负慢核卷积，椭圆边界权就逐点受这些圆盘边界权之和控制。每个圆盘权的均值为 $O(h^2)$，故上面的加权尾界相加只损失 $O((r/h)h^2)=O(rh)$ 的总质量。
 
 快核夹逼及复移二阶导数估计仍用固定坐标轴上的核：从一点跨越椭圆边界至少要走到最近边界点，而该边界点周围半径 $h/2$ 的球在边界管内。这两个距离性质对旋转一致。代入上述逐模 Landau 估计与圆盘加权尾界，先吸收边界权的内带误差，再夹逼闭窗，得到
