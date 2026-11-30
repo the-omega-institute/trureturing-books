@@ -702,6 +702,23 @@ Indeed $S(t)=M_0(t)$ is a continuous matrix semigroup with $S(0)=I$. For complet
 
 If every reading is a contraction in the apparatus norm, the additional conditions are exactly $A+A^*\leq0$ and $J^*J=I$. Differentiating $\|e^{tA}v\|^2$ at zero gives necessity for $A$, and differentiating along the entire orbit gives sufficiency. The limit $J=\lim_{t\downarrow0}M_1(t)$ is a contraction whose inverse is itself, so it preserves norms. In particular the linear matrix law permits attenuation, norm preservation and amplification under distinct apparatus choices. Even if all eigenvalues of $A$ have negative real parts, a nonnormal generator can amplify some input temporarily when $A+A^*$ has a positive direction.
 
+If the same route also obeys a physical arc-speed limit, how quickly can a prescribed clock reading be attained? Specify starting and terminal spinor lifts at spherical distance $d\in[0,\pi]$, a log-clock cost $T>0$ and scale $K>0$. Allow any finite number of continuously selectable acute legs. Write $t=T/K$ and $f(x)=-\log\cos x$. The minimum total lifted arc length is
+
+$$
+L_{\min}=
+\begin{cases}
+d,&d\geq\pi/2,\\
+d,&0<d<\pi/2,\quad t\leq f(d),\\
+\arccos(2e^{-t}-\cos d),&0\leq d<\pi/2,\quad t>f(d).
+\end{cases}
+$$
+
+In the first two cases take a length-$d$ geodesic and subdivide it. Sufficiently many equal parts make its cost arbitrarily small. Redistributing length continuously towards one part makes the cost tend to $Kf(d)$ for acute $d$, or diverge as that part approaches $\pi/2$ for $d\geq\pi/2$. One unsplit leg realizes the finite upper endpoint when $d$ is acute.
+
+For the last case consider a proposed total length $L\geq d$ with $L<\pi-d$. Every leg length is at most $a=(L+d)/2$, since the other legs and the shortest segment between the endpoints supply another route between that leg's endpoints. Put $b=(L-d)/2$. Convexity and $f(0)=0$ imply that concentrating a fixed total $L$ into $a,b$ gives the largest sum of leg costs under this cap. Thus $t\leq f(a)+f(b)=-\log[(\cos L+\cos d)/2]$. The equality path follows a great circle past the target for length $a$, then returns for length $b$. As $L$ increases to $\pi-d$ the attainable upper cost tends to infinity. This gives the displayed minimum.
+
+In particular for a closed projective route with positive lift, $L_{\min}=2\arccos(e^{-T/(2K)})$ and an out-and-back realizes it. A negative lift has $L_{\min}=\pi$ at every positive log cost. A separately postulated speed limit $v$ therefore implies an elapsed physical time of at least $L_{\min}/v$, attained when the motion can follow the minimizing path at constant speed $v$ with instantaneous changes at the prescribed junctions.
+
 For an open route the detector may use a different frame at each endpoint. Assign a finite-dimensional fiber to every projective axis. Assume that route maps compose, are unchanged by right replacements, and positive-lift loop maps tend to the identity as their log cost tends to zero at each axis. For a fixed endpoint pair and a choice $\ell$ of terminal lift relative to an initial lift, write $M_\ell(t)$ for the map of a route of cost $t>0$. All such costs are attainable and the map is well defined by path classification. At the terminal axis $y$ the positive-lift loop semigroup is $S_y(s)=e^{sA_y}$. Appending these loops gives $M_\ell(t+s)=e^{sA_y}M_\ell(t)$. Consequently $U_\ell=e^{-tA_y}M_\ell(t)$ is independent of $t$. Its limit interpretation at zero refers to a sequence of routes that can require increasing numbers of legs.
 
 Prepending loops at the initial axis $x$ gives $A_yU_\ell=U_\ell A_x$. Concatenation gives $U_{\ell_2\ell_1}=U_{\ell_2}U_{\ell_1}$ and reversal gives an inverse, since a route followed by its reverse has positive lift at its start. Choose a reference axis and, for each axis $x$, a reference lift path from it to $x$ with map $G_x$. If $b$ is the lift bit obtained by closing an open path with these reference paths, its full detector map is
