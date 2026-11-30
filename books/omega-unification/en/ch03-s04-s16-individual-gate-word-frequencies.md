@@ -59,6 +59,34 @@ Applying the same count to the full phase space normalizes the frequency of each
 
 The count also controls height conditional on the word. A subinterval of half-width at least $a/H$ still has bandwidth $H-O(\log H)$, so the same estimate applies with its own center and width. A shorter subinterval fits inside one of half-width $a/H$, whose count is $O(ma\log T/H)$. Divide by the count for $E$ in the parent window. On every subinterval, the probability of the rescaled height $(\gamma-U)/a$ conditional on $E$ then differs from uniform probability on $[-1,1]$ by $O(2^d/H+1/\log T)$, uniformly in the word.
 
+### Gate Words and Harmonic Readings at the Same Zero {#ou-poisson-word-phase-harmonic}
+
+`ARGUED` Assume classical RH. Sample one zero in the finite height interval $I$, with equal weight per analytic occurrence, and use the same ordinate $\gamma$ to determine a complete gate word $E$ and a harmonic reading. For a prime $p$ in the alphabet and a position $0\le j<d$, let $f(x)=\cos(2\pi\,2^j x_p)$, where $x_p=\gamma\log p/(2\pi)\bmod 1$. If the folded coordinate for $p$ is in bin $[n/2^d,(n+1)/2^d]$, the conditional mean on $E$ is
+
+$$
+\mathbb E_I[f\mid E]
+=\frac{2^d}{\pi\,2^j}
+\left[
+\sin\!\left(\pi\,2^{j-d}(n+1)\right)
+-\sin\!\left(\pi\,2^{j-d}n\right)
+\right]
++O\!\left(\frac{2^d}{H}+\frac1{\log T}\right).
+$$
+
+First apply the squared Fejér jitter to the Poisson phase distribution at width $w$. The box boundary strips control changes in the word indicator, with expected cost $O(m2^d/H_w)$ for $m=64^{-d}$. On the original event, the Lipschitz constant $2\pi\,2^j$ and the first absolute moment of the jitter bound the change in the harmonic by $O(m2^j/H_w)$. The smoothed density is uniformly $1+O(1/\log T)$. Thus the Poisson expectation and the Haar integral differ by $O(m(2^d/H_w+1/\log T))$.
+
+To return to the sharp height window, apply the inner and outer kernel bounds to the nonnegative weight $(1+f)/2$. Its contribution outside the window is bounded by the broad Poisson count of the same word. Double the weighted count and subtract the unweighted word count to recover the signed reading, then divide by the word count in the window. The Haar conditional law is uniform in the folded coordinate. Integrating $\cos(\pi\,2^j u)$ over the prescribed bin gives the main term.
+
+At $j=d-1$, the main term is exactly $2/\pi$ times the terminal gate sign for that prime. Reading the harmonic and the word at the same zero therefore retains the terminal sign in the conditional response even as the word frequencies approach uniformity.
+
+The absolute value of the terminal reading has the same limiting law for every word. For any $0\le z\le1$, the condition $|f|\le z$ selects a subinterval whose length is $(2/\pi)\arcsin z$ times the original folded bin length. Apply the box estimate to this shortened event. Every side is still $O(2^{-d})$, so the boundary strips give a uniform absolute error $O(m2^d/H_w)$ even when the selected subinterval shrinks to zero. When recovering the sharp height cutoff, the broad Poisson count of the full word bounds the contribution from outside the window. Dividing by the word count in the window gives
+
+$$
+\Pr_I\{|f|\le z\mid E\}
+=\frac{2}{\pi}\arcsin z
++O\!\left(\frac{2^d}{H}+\frac1{\log T}\right).
+$$
+
 ### Matching Prescribed Words to Target Heights {#ou-poisson-word-target-heights}
 
 `ARGUED` Under RH, the argument term gives a sharper multiplicity bound. In the Riemann–von Mangoldt formula, the jump of the argument term $S(t)$ at an ordinate $\gamma$ equals the analytic multiplicity. Apply the conditional bound $|S(t)|=O(\log T/\log\log T)$ to both one-sided limits to obtain a uniform multiplicity bound of $O(\log T/\log\log T)$ in the window. [Carneiro, Chandee, and Milinovich, Theorem 1](https://arxiv.org/pdf/1503.00955)
