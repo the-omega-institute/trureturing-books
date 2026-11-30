@@ -428,4 +428,22 @@ $$
 
 Put $U_s=a_s+b_s+6c_s$. The conditioning denominator is $\sum_s U_s^2$. The numerator for the signed endpoint is $\sum_s(a_s^2+b_s^2+6c_s^2)$. The Hopf numerator is $\sum_s[(a_s+b_s+2c_s)^2+(4c_s)^2]$, grouping the quaternion subgroup fixing direction $i$ and its other coset. Subtracting $1/8$ of the denominator from the endpoint numerator gives a sum of squared deviations of the eight probabilities from their within-level mean. Subtracting $1/2$ of the denominator from the Hopf numerator gives $\sum_s(a_s+b_s-2c_s)^2/2$. Thus the linear corrections vanish for both observers. Substituting the table yields the stated limits.
 
+`ARGUED` Can paired zeros distinguish the $B,F$ classes of the uniform three-gate half-integer experiment when their ordinary variances agree? Draw a spectral label independently of the word and use the ordinates $\pm\gamma$ of a conjugate pair on the RH critical line to read $\cos(\gamma S)$. Multiplying the ordinate by the displacement sets the phase scale for this experiment. From the preceding characteristic functions, putting $x=\cos(\pi\gamma/3)$ gives the $B$ minus $F$ contrast
+
+$$
+D(\gamma)=(2x^2-x-1)^3/4 .
+$$
+
+The first positive ordinate $\gamma_1$ satisfies $14.134<\gamma_1<14.135$. [Odlyzko's table of zeros](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+Thus $2<\gamma_1-12<3$, giving $-1<x<-1/2$ on this scale. The factorization $2x^2-x-1=(2x+1)(x-1)$ gives $d=D(\gamma_1)>0$. A reading tagged with the first pair therefore distinguishes the two conditional windows.
+
+If the label is erased and only the total weight $w$ of the first pair is known, suppose the remaining positive spectral weights are carried by unknown real frequencies. A sufficient condition for a strictly positive pooled contrast is
+
+$$
+w>\frac{729}{729+2048d}.
+$$
+
+Indeed $-9/8\le2x^2-x-1\le2$, with the lower bound attained at $x=1/4$. The mean contrast on the unknown part is therefore at least $-729/2048$, while the first pair contributes $wd$. In the model allowing any real frequencies at the remaining weights, this threshold is sharp. Choosing $\cos(\pi\gamma/3)=1/4$ gives exact cancellation at equality. Restricting the remaining support to actual zeros retains sufficiency. Evaluating their actual contribution requires the corresponding ordinates and weights.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
