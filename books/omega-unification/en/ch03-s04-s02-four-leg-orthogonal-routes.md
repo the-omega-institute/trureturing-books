@@ -716,6 +716,17 @@ $$
 
 Indeed $\log|F(x)|\sim-(A_{\rm P}/2)x\log(1/x)$ as $x\downarrow0$. Thus the excess optimal lift discrimination over chance is $k^{-A_{\rm P}S/2+o(1)}/2$ when the number of independent blocks grows. Retaining one ordinate for the whole route instead preserves the exact response $F(S)$ through every refinement. For a fixed finite spectral approximation of mean $\mu$ and finite variance, independent redrawing gives $F(S/k)^k\to e^{i\mu S}$ by the expansion at zero. Refinement and spectral approximation can consequently give different limiting visibility depending on the order in which the two limits are taken.
 
+The two limiting clock experiments can be joined by letting the spectral cutoff grow with the number of independently redrawn blocks. Use the centered RH Poisson law of width $a>0$ and normalize its restriction to $|\gamma|\leq H$ to total mass one. Denote its characteristic function by $F_H$ and write $A_{\rm P}=a/Z_a$. Fix the accumulated phase time $S>0$. If $H=H(k)\to\infty$ and $H/k\to0$, the remaining visibility after $k$ equal-time blocks satisfies
+
+$$
+-\log |F_H(S/k)|^k
+\ \sim\ \frac{A_{\rm P}S^2}{2\pi}\,\frac{H\log H}{k}.
+$$
+
+To see this, the positive zero count with multiplicities is asymptotic to $H\log H/(2\pi)$. The signed truncated second moment is therefore asymptotic to $A_{\rm P}H\log H/\pi$, because $\gamma^2/(a^2+\gamma^2)$ tends to one and the retained probability tends to one. Symmetry makes $F_H$ real. The Taylor estimate for $1-\cos(\gamma S/k)$ has relative error uniformly $O((HS/k)^2)$ in its quadratic term. Consequently $1-F_H(S/k)$ is asymptotic to its second-moment approximation and tends to zero, so taking the logarithm gives the formula.
+
+In particular if $H\log H/k$ tends to zero, the visibility tends to one. If it tends to $\lambda\in(0,\infty)$, the limiting visibility is $\exp[-A_{\rm P}S^2\lambda/(2\pi)]$. If the ratio tends to infinity while $H=o(k)$, the visibility tends to zero. Thus heights of order $k/\log k$ already give a nontrivial crossover for the same geometrically equivalent subdivisions. The spectral preparation and the decision to redraw it independently enter separately into this quantitative prediction.
+
 ## Detector dimension for the arithmetic spectrum {#ou-zero-spectrum-clock-memory}
 
 `ARGUED` How much spectral detail can a finite-dimensional norm-preserving clock retain? On positive-lift loops the matrix law reduces to a continuous unitary group for such a detector, since the generator is skew-adjoint. A normalized state $\psi$ therefore has response $\langle\psi,e^{tA}\psi\rangle=\sum_{j=1}^m v_j e^{it\omega_j}$ with $v_j\geq0$ and $\sum_jv_j=1$, where $m$ is at most the detector dimension. Conversely each such finite spectral measure is realized by a diagonal unitary clock.
