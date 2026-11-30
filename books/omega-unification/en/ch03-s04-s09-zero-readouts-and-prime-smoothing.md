@@ -429,6 +429,12 @@ $$
 
 These two separately calibrated readings with the original weights jointly control the error on the same route. The coefficient comes from one explicit linear combination and leaves room for a smaller optimal joint constant.
 
+`ARGUED` Can an instrument restricted to a different tuning range also select stable observations? For any $1<a<b$, finitely many weights in $I=[a,b]$ suffice for a strictly positive full-frequency floor of the joint readings. This includes intervals lying entirely below $\beta_*$. The existence argument does not specify the number of weights in advance.
+
+Choose a phase $z_p$ of modulus $|z_p|=1$ for each prime and extend completely multiplicatively to $z_n$. Put $F_z(s)=\sum_{n\ge2}\Lambda(n)z_n n^{-s}$. The series converges absolutely and uniformly on every compact subset of $\Re s>1$, and is holomorphic there. The space of phase choices is compact. The function $z\mapsto\max_{\beta\in I}|F_z(\beta)|$ on this space is continuous because the finite sums are continuous and their tails are uniform over phases. Its value cannot vanish. Analytic uniqueness would then give $F_z\equiv0$, whereas $2^\sigma F_z(\sigma)\to(\log 2)z_2\ne0$ along the real axis as $\sigma\to\infty$. Thus the minimum $A_I$ of this maximum over phase choices is strictly positive.
+
+Put $B_I=\sum_{n\ge2}\Lambda(n)(\log n)n^{-a}<\infty$. Choose a finite grid in $I$ so that every weight has a grid point at distance less than $A_I/(2B_I)$. The derivative has modulus at most $B_I$, so for each phase choice at least one grid multiplier has modulus at least $A_I/2$. Taking the physical frequency phases $z_p=e^{i\xi\log p}$ gives the uniform bound for all frequencies. The preceding pair of rational weights also provides a reproducible numerical floor.
+
 ### 3.4.1.1.9.5.10 Can imperfect orthogonal composition identify an exact limiting law? {#ou-prime-observed-refinement}
 
 `ARGUED` Retain geometric time $t=-\log\cos a$. On a fixed finite time interval take centered displacement laws $K_t$ with $K_0=\delta_0$ and $\operatorname{Var}(K_t)\le Dt$. Fix a Gaussian resolution kernel $G$ of positive variance. Use the two preceding prime probes to compare a direct arc with two independent orthogonal legs on the same triangle. Write the smoothed defect as $f_{s,t}=G*(K_{s+t}-K_s*K_t)$. Suppose that for all triangles in the interval and some $q>1$ the observations satisfy
@@ -494,6 +500,110 @@ $$
 
 Here $G_v$ is the Gaussian density of variance $v$. Differentiating $e^{-v\xi^2/2}$ and applying Plancherel gives the expression. The mesh bound controls the observed law of the real displacement.
 
+`ARGUED` An instrument reading only $|\xi|\le B$ can bound the unobserved band separately. Let $\Pi_B$ denote Fourier projection onto this band and let $G$ have variance $g>0$. Retain centering, independent legs and the variance bound $Dt$. On a triangle of total duration $h=s+t$, the two candidate displacement laws each have variance at most $Dh$. Write $R_h(\xi)$ for the difference of their characteristic functions and $f=G*(K_h-K_s*K_t)$. The inequality $|e^{iy}-1-iy|\le y^2/2$ gives $|R_h(\xi)|\le Dh\xi^2$. Set $N_B^2=\|\Pi_B(\mu_a*f)\|_2^2+\|\Pi_B(\mu_b*f)\|_2^2$ for the two calibrated weights $a,b$ with a stable joint response. Then
+
+$$
+\|f\|_2^2
+\le\frac{5N_B^2}{0.02629^2}
++\frac{D^2h^2}{\pi}\int_B^\infty \xi^4 e^{-g\xi^2}\,d\xi .
+$$
+
+The first term uses the two-probe pointwise frequency bound. The second uses the moment bound on the complementary band and Plancherel. The two bands are orthogonal. For fixed $g$ and sufficiently large $B$, integration by parts bounds the tail integral by $O_g(B^3e^{-gB^2})$. Thus if the measured part satisfies $N_B=O(h^q)$ with $q>1$, then for any $\delta>0$ the bandwidth choice
+
+$$
+B(h)=\sqrt{\frac{2(q-1+\delta)}g\log(T/h)}
+$$
+
+at sufficiently small $h$ yields the full smoothed error bound $\|f\|_2=O(h^q)$. Here $T>0$ is a fixed reference duration, and the extra factor $h^\delta$ absorbs the logarithmic term. Every duration uses a finite bandwidth that grows as the geometric time shrinks.
+
+`ARGUED` How can an instrument check the in-band error from complex amplitudes at finitely many frequencies? Use a grid on $[-B,B]$ containing both endpoints, with maximum spacing $\Delta$. Retain the two calibrated weights above and put $m(\xi)=e^{-g\xi^2/2}$. At each node $x$, suppose the measured complex pair $(y_a,y_b)$ lies within Euclidean distance $\varepsilon$ of $(P_a(x),P_b(x))m(x)R_h(x)$. All frequencies and both channels use the same Fourier phase convention. Compute
+
+$$
+r(x)=\frac{2y_b-y_a}{m(x)[2P_b(x)-P_a(x)]}.
+$$
+
+Let $I r$ be the piecewise linear interpolant of these node values. Define the reconstruction $f_{\rm rec}$ by its Fourier transform, equal to $m I r$ on the band and zero outside. Each route is centered with second moment at most $Dh$. Differentiating both characteristic functions twice in frequency therefore gives $|R_h''|\le2Dh$. Between neighboring nodes $u,v$, combine the Taylor remainders from $\xi$ to each endpoint using the interpolation weights. The first derivatives cancel, leaving an error at most $Dh(\xi-u)(v-\xi)\le Dh\Delta^2/4$, also for complex values. For an endpoint $x$ of the cell containing $\xi$ one has $m(\xi)/m(x)\le e^{gB\Delta}$. The two-probe response bound, the nonnegative interpolation weights and Plancherel give
+
+$$
+\|\Pi_B f-f_{\rm rec}\|_2
+\le \frac{Dh\Delta^2}{4}\|G\|_2
++\frac{\sqrt5}{0.02629}\,\varepsilon e^{gB\Delta}\sqrt{B/\pi}.
+$$
+
+If the instrument measures $P_aR_h,P_bR_h$ before Gaussian smoothing, the same node noise budget gives a last term of $\sqrt5\,\varepsilon\|G\|_2/0.02629$. For readings taken after smoothing, use the preceding $B(h)$ and a uniform mesh with $\Delta\asymp h^{(q-1)/2}$. Each probe needs $O(Bh^{-(q-1)/2})$ frequencies. If $\varepsilon=O(h^q/\sqrt B)$, then $B\Delta\to0$ and the reconstruction error is $O(h^q)$. If the computed $\|f_{\rm rec}\|_2$ is also $O(h^q)$, the Gaussian tail bound certifies full-band error $O(h^q)$.
+
+`ARGUED` For a single triangle under only the second-moment constraint, this order of spacing is necessary on a uniform grid. Take the grid $k\Delta$ through the origin and both short displacements identically zero. Give the direct displacement probability $w/2$ at each of $\pm 2\pi/\Delta$ and the remaining mass at zero, where $w=Dh\Delta^2/(4\pi^2)\le1$. Its variance is exactly $Dh$. Every sampled reading agrees with the model whose direct displacement is also zero. The modulus of the difference between the characteristic functions is $w[1-\cos(2\pi\xi/\Delta)]$. For fixed $0<L\le B$ and $\Delta\le L/2$, retain the whole periods on either side of the origin in $[-L,L]$. The mean square of the bracket over each period is $3/2$ and $m^2\ge e^{-gL^2}$. The in-band $L^2$ distance between the two smoothed defects is therefore at least $w\sqrt{3L e^{-gL^2}/(4\pi)}$. Any estimate from the common data incurs at least half that distance on one model. Thus with $D,g,L$ fixed and $D>0$, uniform accuracy $O(h^q)$ requires $\Delta=O(h^{(q-1)/2})$ even for exact readings.
+
+`ARGUED` A concrete sampling protocol can control the complex amplitude error on the grid. Let $X,Y$ be the centered direct and broken displacements of one triangle, each of variance at most $Dh$. For each weight $\beta\in\{a,b\}$ write $M_\beta=\mu_\beta(\mathbb R)$. Draw a log prime-power displacement $U$ from $\mu_\beta/M_\beta$ independently of the route pair and use that same draw for both routes. One trial records, at every grid point $\xi$,
+
+$$
+Z_\beta(\xi)=M_\beta e^{-g\xi^2/2}e^{i\xi U}(e^{i\xi X}-e^{i\xi Y}).
+$$
+
+Its mean is the required complex amplitude. Take $n$ independent trials per weight, using the same trials across frequencies if desired. For a grid of $m$ points and $0<\alpha<1$, put $l=\log(8m/\alpha)$. With probability at least $1-\alpha$, at every node simultaneously the Euclidean error of the two-channel sample mean relative to the true amplitude vector is at most
+
+$$
+\sqrt{2(M_a^2+M_b^2)}
+\left[\sqrt{\frac{8Dh\,l}{e g n}}+\frac{8l}{3n}\right].
+$$
+
+Indeed $|e^{i\xi X}-e^{i\xi Y}|\le|\xi||X-Y|$ and $\mathbb E|X-Y|^2\le4Dh$, allowing the two displacements within a trial to be correlated. Also $\xi^2e^{-g\xi^2}\le1/(eg)$, so a real or imaginary component has variance at most $4M_\beta^2Dh/(eg)$, and its centered magnitude is at most $4M_\beta$. Scalar Bernstein concentration across trials and a union bound over components and nodes give the result. If the routes redraw $U$ independently, then even at $X=Y=0$ the variance of the single complex difference is $2e^{-g\xi^2}(M_\beta^2-|P_\beta(\xi)|^2)$. Sharing the probe draw across the pair is therefore a condition of the stated shrinking variance guarantee.
+
+`ARGUED` At fixed frequencies and confidence, the trial budget has a matching necessary order. Fix a grid containing $\pi$ and take $q>1$. For an error radius equal to a fixed small constant times $h^q$, the preceding bound gives a sufficient budget of $O(h^{1-2q})$ repetitions per weight. This also covers the $O(h^{-q})$ requirement of its second term. Consider two admissible single-triangle experiments. One short leg is always zero. The other jumps to $\pm1$ with equal probabilities of total mass $p=\rho h$, and otherwise stays at zero. The direct route has the same law in the first experiment. In the second its jump probability increases to $p'=p+\eta h^q$, for fixed $\rho,\eta>0$. Choose unequal leg durations proportional to $h$ and sufficiently small $\rho$ to meet each duration's variance budget. Each trial samples the two routes independently and uses a common prime displacement independent of them.
+
+At $\xi=\pi$ the direct characteristic function changes by $-2\eta h^q$, so the stable pair of probe readings changes by a nonzero constant times $h^q$. Even if the entire set of drawn displacements is revealed on every trial, the one-trial chi-squared divergence with the first law as reference is exactly
+
+$$
+d_h=\frac{(p'-p)^2}{p(1-p)}=O(h^{2q-1}).
+$$
+
+This follows by summing the contributions at zero and the two nonzero displacements. All other draws have identical conditional laws. Across $n$ independent trials the divergence is $(1+d_h)^n-1$. If $n=o(h^{1-2q})$ this tends to zero, and Cauchy–Schwarz forces total variation to zero as well. Every test based on these trials then has average error tending to $1/2$ under equal prior probabilities. For the independent route sampling allowed here, the shared-probe protocol therefore attains the worst-case trial exponent for recognizing this defect at fixed nodes.
+
+`ARGUED` For any fixed bandwidth $B>0$, exact agreement of the two routes at every frequency in the band on every triangle can leave the full refinement limit ambiguous. Take the even probability density $p(x)$ proportional to $(\sin x/x)^4$, using the continuous value at zero. It has finite variance $v$. Since $\sin x/x$ is the characteristic function of the uniform law on $[-1,1]$, the Fourier transform of its fourth power is supported on $[-4,4]$. Choose $\ell>B+4$, $0<\eta<1$ and reference duration $T>0$. For $0<t\le T$ define a jump density by
+
+$$
+p_t(x)=p(x)\left[1+\eta\cos(\pi\log_2(t/T))\cos(\ell x)\right].
+$$
+
+These nonnegative densities all have characteristic function $\widehat p$ on $[-B,B]$ because both shifted copies from cosine modulation lie outside the band. Consequently they are normalized, centered and have equal variance. Let $K_t$ be a compound Poisson displacement with a Poisson count of mean $t$ and jump density $p_t$, and take $K_0=\delta_0$. Its variance is $tv$. Its multiplier on the band is $\exp[t(\widehat p(\xi)-1)]$, so band readings compose exactly under all independent orthogonal splits. Changing the prime weights preserves this in-band equality.
+
+At frequency $\ell$, however, $\widehat p_t(\ell)=\eta\cos(\pi\log_2(t/T))/2$. Under independent repetition of $2^j$ increments of duration $T/2^j$, the odd and even subsequences each give a fixed compound Poisson law. Their amplitudes at $\ell$ differ by $2e^{-T}\sinh(T\eta/2)$. Gaussian resolution multiplies this difference by the strictly positive $e^{-g\ell^2/2}$. Frequency continuity also gives a difference on a neighboring band. The change at inaccessible frequencies is compatible with the linear variance bound on every leg.
+
+`ARGUED` There is also a constraint on the leading bandwidth coefficient. Let $q>1$ and suppose an instrument of duration $h$ observes up to $B(h)=\kappa\sqrt{\log(T/h)}$, with $0<\kappa<\sqrt{2(q-1)/g}$. There is a centered clock of variance linear in time whose triangle readings compose exactly on every accessible band, although its full smoothed local error fails to be $O(h^q)$.
+
+Replace the carrier in the preceding construction by $\ell(t)=B(t)+5$, retaining the coefficient $\eta\cos(\pi\log_2(t/T))$. For $h=s+t$, the inequality $B(s),B(t)\ge B(h)$ places all three modulation terms outside $[-B(h),B(h)]$, so the two prime probes agree across the whole observed band. Now take $h=T/2^j$ and compare it with two legs of duration $h/2$. Adjacent carriers approach one another while the modulation signs are opposite. Since $\widehat p(0)=1$ and $\widehat p$ is continuous, choose a fixed $\rho>0$ such that on $|\xi-\ell(h)|\le\rho$, for all sufficiently large $j$, both positive-carrier copies $\widehat p(\xi-\ell(h))$ and $\widehat p(\xi-\ell(h/2))$ are at least $1/2$. The negative-carrier copies vanish there. The two real compound Poisson exponents differ by at least $\eta h/2$ in absolute value and both lie in $[-2h,0]$. The absolute difference of the unsmoothed multipliers is therefore at least $e^{-2h}\eta h/2$.
+
+Plancherel on this fixed-width interval bounds the smoothed error below by a constant times $h\exp[-g(B(h)+5+\rho)^2/2]$. Along the dyadic sequence as $h\downarrow0$, the ratio of this lower bound to $h^q$ diverges because $1+g\kappa^2/2<q$. Together with the sufficient bandwidth bound, a leading coefficient above $\sqrt{2(q-1)/g}$ suffices to transfer the error order, while a smaller one cannot guarantee it uniformly. The equality case can depend on lower-order terms.
+
+`ARGUED` For the pure square-root logarithmic bandwidth, the critical coefficient itself suffices. Using the observed inner edge of the band and the second moments gives the stronger bound, for $B\ge1$,
+
+$$
+\|f\|_2\le C_g\left(\frac{\sqrt5}{0.02629}N_B
++Dh\,B^{-5/2}e^{-gB^2/2}\right).
+$$
+
+Here $C_g$ depends only on the fixed resolution. Each candidate law has second moment at most $Dh$, so $|R_h''|\le2Dh$. At the positive edge set $y=B(\xi-B)$ and $F(y)=R_h(B+y/B)$. Write $F(y)=P(y)+E(y)$, where $P$ is the affine Taylor polynomial at $y=0$ and $|E(y)|\le Dh\,y^2/B^2$. The measurements on the interval corresponding to $[-1,0]$ give
+
+$$
+\|P\|_{L^2[-1,0]}\le
+\left(Be^{gB^2}\int_{B-1/B}^{B}e^{-g\xi^2}|R_h(\xi)|^2\,d\xi\right)^{1/2}
++Dh/B^2.
+$$
+
+This norm controls both coefficients of an affine polynomial because the Gram determinant of the basis $1,y$ on $[-1,0]$ is $1/12$. Thus $|P(y)|\le C(1+y)\|P\|_{L^2[-1,0]}$ for $y\ge0$. On the outer band the squared Gaussian weight is at most $e^{-gB^2-2gy}$, with Jacobian $1/B$. Integrating the polynomial and quadratic remainder separately, applying the same estimate at the negative edge and using Plancherel gives the stated bound.
+
+In particular put $H=\log(T/h)$. When $N_B=O(h^q)$ the choice $gB^2/2=(q-1)H$ already gives a full-frequency error of $O(h^q)$. Even subtracting $(5/4)\log H$ from the right side for sufficiently large $H$ is allowed, since $B^{-5/2}=O(H^{-5/4})$ absorbs this correction. This improvement uses readings on an interval at the band edge in addition to the variance information on the unobserved frequencies.
+
+`ARGUED` In a single triangle experiment the unobserved term in the preceding error bound has optimal order. Fix $g,D>0$, set $B\ge1$ and $w=1/B$, and take the density $p$ of variance $v$ used above. Put $p_w(x)=w p(wx)$, $\ell=B+5w$ and $0<\eta<1$. The two candidate jump densities are $p_w(x)[1\pm\eta\cos(\ell x)]$. Their modulated Fourier copies have support of half-width $4w$ about $\pm\ell$. Thus they agree on $[-B,B]$, and both have mean zero and variance $v/w^2$. Set the jump rate to $\nu=Dw^2/v$. Use the plus law over duration $h$ on the direct route and the minus law independently on two broken-route legs of duration $h/2$. Both routes have total variance $Dh$ and identical readings throughout the visible band.
+
+Choose a constant $0<\rho<1$ so that $\widehat p((\xi-\ell)/w)\ge1/2$ for $|\xi-\ell|\le\rho w$. Across this band of width $2\rho w$ the two real Poisson exponents differ by at least $\eta h\nu/2$. If $h\nu\le1$, the multiplier amplitudes differ by at least $e^{-2}\eta h\nu/2$. Here $\xi\le B+(5+\rho)/B$, so the Gaussian factor throughout the band is at least a constant times $e^{-gB^2/2}$, uniformly in $B,h$. Taking the square root of the Plancherel integral shows that the two candidates, indistinguishable in the observed band, have full smoothed readings separated by at least
+
+$$
+c_g Dh\,B^{-5/2}e^{-gB^2/2}.
+$$
+
+The constant also depends on the fixed jump shape and $\eta$. The jump rate and carrier in the construction are set for the chosen experimental bandwidth. Thus both the power of $B$ and the Gaussian decay in the edge estimate are attainable together in a single direct-versus-broken experiment under the second-moment constraint.
+
 ### 3.4.1.1.9.5.11 Can one clock-only spinor fit both orders of the legs? {#ou-order-erased-spinor-gap}
 
 `ARGUED` In the [continuous calibration of native orthogonal directions](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock), make turns about the coordinate axes $i,j$ with positive acute spinor angles $a,b$. From the identity the two orders give $Q_\pm=e^{ia}e^{jb},e^{jb}e^{ia}$. Both have real part $C=\cos a\cos b$ and hence both direct arcs from the identity have clock time $h=-\log C$. Now ask for one order-independent direct prediction fitting both **signed endpoints**, with real part also equal to $C$. The least possible maximum chord error is
@@ -524,6 +634,10 @@ d(P,Q)\le \sqrt{3/2}\,\Delta .
 $$
 
 The projective angle $\theta=\arccos|\langle P,Q\rangle|$ in body coordinates satisfies $\sin\theta\le\sqrt3\,\Delta/2$. The scalar reading fixes the positive sign of the inner product, so $d(P,Q)=\sin\theta/\cos(\theta/2)\le\sqrt2\sin\theta$. If each vector reading has chord error at most $\epsilon$, use the largest measured difference plus $2\epsilon$ in place of $\Delta$. If this observational upper bound is at most $M(w-u)^q$ across all subinterval comparisons, with $q>1$ and the positive signs certified throughout, the preceding ordered-composition estimate holds with $L=\sqrt{3/2}\,M$. All four vector settings give identical outputs for $P$ and $-P$. The scalar test resolves this ambiguity in signed transport.
+
+`ARGUED` On small arcs the required instrument precision can be compared directly for scores and directions. Fix a known reference $P$ and use measurements to choose between candidate endpoints $P,Q$. Suppose their inner product is nonnegative and their signed chord difference is $d\in(0,\sqrt2]$. An AXIOM-Ω score against the reference alone predicts $1$ and $1-d^2/4$. With arbitrary additive scalar errors, the two intervals of radius $\epsilon$ are disjoint exactly when $\epsilon<d^2/8$.
+
+For the four Hopf vector settings above, allow each measured vector to lie in a three-dimensional Euclidean error ball. At least one setting separates the predicted vectors by $2d\sqrt{1-d^2/4}/\sqrt3$ or more, since $\sin\theta=d\sqrt{1-d^2/4}$. A per-setting error radius below $d\sqrt{1-d^2/4}/\sqrt3$ therefore distinguishes the candidates for every choice of axes. The attaining axes for the four settings make the worst-case threshold exact. Once all corresponding error balls meet, the midpoints of the predicted vector pairs give a record compatible with both candidates. To resolve an endpoint difference $d\asymp h^q$, the admissible error of a score alone scales as $h^{2q}$, while the four vector error radii on a known hemisphere scale as $h^q$.
 
 ## 3.4.1.1.9.6 Signed zero readings under frame rotation {#readout-calibration-ou-right-spectral-orientations}
 

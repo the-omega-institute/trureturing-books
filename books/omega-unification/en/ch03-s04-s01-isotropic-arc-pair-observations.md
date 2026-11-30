@@ -256,6 +256,35 @@ $$
 \|F_0\|_2\le\frac{E_{2,T}}{\sqrt{2\kappa(1-q^2)}}.
 $$
 
+`ARGUED` For a readout that already passes the one-choice test, the axis geometry of the native loops gives the optimal constant for the two-choice test. Write $F(X)=f(Xu)$ and let $f_\ell$ be the degree-$\ell$ spherical harmonic part of $f$, with sphere area normalized to a probability measure. In a shared Haar frame, the four two-letter words give just two readouts. The words $g^2,gh$ give $F(Xg^2)$, and $hg,h^2$ give $F(Xg^2e)$. Let $r=\Pr(w\in\{g^2,gh\})$, the probability that the leftmost factor of the written product is $g$. Draw the two words independently of each other and of the common Haar frame. The root mean square readout difference $E_{2,r}$ satisfies
+
+$$
+E_{2,r}^2
+=2r(1-r)\|F-R_eF\|_2^2
+=4r(1-r)\sum_{\ell\ge1}(1-P_\ell(t))\|f_\ell\|_2^2,
+\qquad t=u\cdot eu .
+$$
+
+Here $P_\ell$ is the Legendre polynomial normalized by $P_\ell(1)=1$. Conditional on $Xu=y$, the vector $Xeu$ is uniform on the latitude circle with dot product $t$ against $y$. This averaging commutes with rotations, so it acts by a scalar in each spherical harmonic degree. Evaluate it at $y$ on the zonal harmonic $z\mapsto P_\ell(y\cdot z)$ to find the scalar $P_\ell(t)$. Expanding $\|F-R_eF\|_2^2$ gives the formula.
+
+The two relative rotation axes above have cosine $662/1187$. The angle of $e$ has cosine $2(562/625)^2-1$. Resolving $u$ along and perpendicular to the axis of $e$ gives $t=13654421/18546875$. Set $z_\theta=t+i\sqrt{1-t^2}\cos\theta$. The Legendre integral gives $P_\ell(t)=\pi^{-1}\int_0^\pi z_\theta^\ell\,d\theta$. Since $|z_\theta|\le1$, every $\ell\ge4$ satisfies
+
+$$
+|P_\ell(t)|\le\frac1\pi\int_0^\pi|z_\theta|^4\,d\theta
+=\frac{3+2t^2+3t^4}{8}<t.
+$$
+
+The last inequality follows from $73/100<t<74/100$. Both $P_2(t)=(3t^2-1)/2$ and $P_3(t)=(5t^3-3t)/2$ are also strictly below $P_1(t)=t$. Thus for $0<r<1$,
+
+$$
+\left\|F-\int F\right\|_2
+\le\frac{E_{2,r}}{\sqrt{4r(1-r)(1-t)}} .
+$$
+
+Every nonzero linear readout $f(y)=v\cdot y$ attains equality. The optimal constant applies on the space of one-choice-invariant readouts. [Integral representation of Legendre polynomials](https://dlmf.nist.gov/18.10.E5)
+
+With the classical RH zero sampling above, we have $E_{2,r}=E_{2,T}$ and the marginal for the leftmost written factor satisfies $|r-1/2|\le\Delta$. For $\Delta<1/2$ the denominator can therefore be bounded below by $\sqrt{(1-4\Delta^2)(1-t)}$. On this space the sampling bias enters the squared difference only through the probability that the leftmost factors differ, so the relative loss is quadratic in the bias. The value of $t$ comes from the tangent transport of the equal-clock loops.
+
 ### Two Pairwise Comparisons Suffice at the Second Choice {#ou-s3-two-choice-minimal-comparisons}
 
 `ARGUED` In the equal-clock right-multiplication model, each comparison fixes a pair of two-letter words and tests equality for every common initial frame $X$. Comparing $gg$ with $gh$ and $gg$ with $hg$ makes the continuous readout $F$ invariant under right multiplication by $d=g^{-1}h$ and $e=g^{-1}dg$, respectively. The two relative rotations generate a dense subgroup, so $F$ is constant. For a single pair whose relative rotation $r$ has unit axis $u_r$, the nonconstant readout $F(Y)=v^{\mathsf T}Yu_r$ passes the comparison for any fixed unit vector $v$. If the relative rotation is the identity, every readout passes. Thus two comparisons using three positive words are minimal.
@@ -273,6 +302,86 @@ $$
 $$
 
 Under classical RH, if the depth-two bit law has total variation distance less than $1/4$ from fair, each specified word occurs at some zero ordinate through height $T$. Choosing ordinates for the specified words supplies both comparisons at a common frame. The norms in the quantitative bounds use Haar measure over initial frames.
+
+### Exact Comparison Constants for Linear Orientation Readouts {#ou-s3-native-linear-sharp-comparisons}
+
+`ARGUED` Take a linear readout $F(X)=a_0+\operatorname{tr}(M^{\mathsf T}X)$. Haar orthogonality of the rotation entries gives $\|F-a_0\|_2^2=\|M\|_{\mathrm F}^2/3$. The rational equal-clock loop pair before rounding is represented by $g=(43,-13,-19,11)/50$ and $h=(43,-25,-1,5)/50$. Write $R_rF(X)=F(Xr)$ and set $d=g^{-1}h$ and $e=g^{-1}dg$. The unit quaternion lifts of the relative rotations are
+
+$$
+\begin{aligned}
+d&=(562,-108,246,51)/625,\\
+e&=(14050,2571,4428,4530)/15625 .
+\end{aligned}
+$$
+
+Let $u,v$ be the unit directions of the imaginary parts of these lifts. The two rotations have the same angle $\alpha$, with $\sin(\alpha/2)=\sqrt{74781}/625$. The right average $\Pi_u^R$ over rotations about $u$ retains the component of each row of $M$ along $u$. On the plane perpendicular to $u$, both singular values of $I-d$ equal $2\sin(\alpha/2)$. Thus
+
+$$
+\|F-\Pi_u^R F\|_2
+=\frac{625}{2\sqrt{74781}}\|F-R_dF\|_2 .
+$$
+
+For $gg$ versus $gh$ and $gg$ versus $hg$, put $A=\|F-R_dF\|_2$ and $B=\|F-R_eF\|_2$, respectively. The quaternion coordinates give $m_0=u^{\mathsf T}v=662/1187$ and $c=\cos\alpha=241063/390625$. The symmetric translation average acts on the column index by
+
+$$
+S_1=cI+\frac{1-c}{2}(uu^{\mathsf T}+vv^{\mathsf T}).
+$$
+
+The matrix $uu^{\mathsf T}+vv^{\mathsf T}$ has eigenvalues $1+m_0,1-m_0$ along $u+v,u-v$ and zero in the perpendicular direction. The smallest eigenvalue of $4(I-S_1)$ is therefore $2(1-c)(1-m_0)=5292/15625$. The Dirichlet form for the sum of the two squared differences gives
+
+$$
+\|F-a_0\|_2\le\frac{125}{42\sqrt3}\sqrt{A^2+B^2}.
+$$
+
+Take $b=(u+v)/\|u+v\|$ and any unit vector $w$. The readout $F(X)=w^{\mathsf T}Xb$ attains equality. If the initial frames can be set externally, the equally weighted rule on the twelve Hurwitz rotations gives $A^2$ and $B^2$ exactly.
+
+#### Extension to Spin Two
+
+Suppose the rotations have common angle cosine $0<c<1$ and the absolute inner product of their axes is $m<1$. The symmetric translation average includes both directions, so choose the signs of the axes to give inner product $m$. In bisector coordinates write $u=(a,b,0)$ and $v=(a,-b,0)$, with $a^2=(1+m)/2$ and $b^2=(1-m)/2$. Put $k=1-c$ and $s^2=1-c^2$. The largest spin-one eigenvalue is $\lambda_1=c+ka^2$.
+
+Spin two acts on real symmetric trace-free tensors. The coordinate-axis half-turns permute the two rotations and their inverses, so the symmetric translation average commutes with the half-turns. The diagonal plane and the three off-diagonal coordinates have distinct sign patterns under those turns, giving one two-dimensional block and three one-dimensional blocks. Use Rodrigues' formula in the action $Q\mapsto RQR^{\mathsf T}$. With $p=c+ka^2$ and $q=c+kb^2$, the three off-diagonal eigenvalues are
+
+$$
+c+2k^2a^2b^2,\qquad pc-s^2b^2,\qquad qc-s^2a^2.
+$$
+
+The first is at most $c+k^2/2<c+k/2\le\lambda_1$, and the other two are at most $c<\lambda_1$. The diagonal block is the entrywise square of any of the rotation matrices. It is symmetric and doubly stochastic. The weights joining the third coordinate to the first two are $s^2b^2,s^2a^2$, respectively, so its Laplacian form on a zero-sum vector $x$ is at least
+
+$$
+s^2b^2\big((x_1-x_3)^2+(x_2-x_3)^2\big)
+=s^2b^2(\|x\|^2+3x_3^2).
+$$
+
+Since $s^2b^2=(1+c)(1-\lambda_1)>1-\lambda_1$, the diagonal block on the zero-sum space also has eigenvalues strictly below $\lambda_1$. For the specified rational loop pair, the same inequality therefore holds after subtracting the Haar mean of any readout of bandwidth at most two, with sharp constant $125/(42\sqrt3)$. The linear readout above still attains equality.
+
+### An Exact Spectral Certificate for Spins Two Through Twenty-Four {#ou-s3-native-finite-spin-certificate}
+
+`ARGUED` For the same rational loop pair, the largest spin-one eigenvalue is $\lambda_1=14302/15625$. Set $D=15625$ and lift the four relative rotations $d,d^{-1},e,e^{-1}$ to unit quaternions. Represent $q=(w,x,y,z)$ by
+
+$$
+U(q)=
+\begin{pmatrix}
+w+ix&y+iz\\
+-y+iz&w-ix
+\end{pmatrix}.
+$$
+
+Spin $\ell$ is the symmetric power of $U(q)$ of degree $n=2\ell$. Since $n$ is even, either sign of the quaternion lift gives the same symmetric power and hence a representation of $SO(3)$. In the basis $e_1^{n-j}e_2^j$, column $j$ expands the product of the two linear forms given by the matrix columns, to powers $n-j$ and $j$. A monomial corresponds to the equally weighted average of $\binom{n}{j}$ mutually orthogonal tensors, so its squared norm is $\binom{n}{j}^{-1}$. The Gram matrix is therefore $\Gamma=\operatorname{diag}_{0\le j\le n}(\binom{n}{j}^{-1})$.
+
+Let $S_\ell$ be the average of the four relative rotations in spin $\ell$, and set $C=\operatorname{lcm}_{0\le j\le n}\binom{n}{j}$. The Hermitian matrix to test is
+
+$$
+H_\ell=4D^{n+1}C\,\Gamma(\lambda_1I-S_\ell).
+$$
+
+Each $D U(q)$ has Gaussian integer entries, so this scaling clears the denominators. Start Bareiss elimination with $B^{(0)}=H_\ell$. At step $k$ the pivot $\Delta_{k+1}=B^{(k)}_{kk}$ is the leading principal minor of order $k+1$. Set $\Delta_0=1$. For $i,j>k$ the update is
+
+$$
+B^{(k+1)}_{ij}=
+\frac{\Delta_{k+1}B^{(k)}_{ij}-B^{(k)}_{ik}B^{(k)}_{kj}}{\Delta_k}.
+$$
+
+The determinant identity makes each division exact. The computation checks that every pivot is real and that every division is exact in the Gaussian integers. All $621$ leading principal minors for spins $2\le\ell\le24$ are positive. By Sylvester's criterion, the largest eigenvalue in each of these spins is strictly below $\lambda_1$. Thus the sharp constant for the two comparisons is $125/(42\sqrt3)$ at each bandwidth $1\le L\le24$, with equality attained by the spin-one readout.
 
 ### A Finite Common-Frame Test for Band-Limited Readouts {#ou-s3-native-finite-common-frame}
 
@@ -507,6 +616,33 @@ $$
 The comparison constants are independent of the rotation. Indeed, $\|q_jx\|_{\mathbb R/\mathbb Z}$ lies between $1/(q_j+q_{j+1})$ and $1/q_{j+1}$, and $4t\le 2\sin(\pi t)\le2\pi t$ for $0\le t\le1/2$.
 
 For $0<\gamma<1$, the power bound $M_s(\eta)=O(\eta^\gamma)$ as $\eta\downarrow0$ holds exactly when $q_{j+1}=O(q_j^{s(1-\gamma)/\gamma})$. For necessity, test the term at the $j$th denominator with $\eta=q_j^{-s}|1-z^{q_j}|$. For sufficiency, use $\min(A,B)\le A^{1-\gamma}B^\gamma$ in the displayed comparison. At the endpoint $\gamma=s/(s+1)$, the condition becomes $q_{j+1}=O(q_j)$. By the recurrence $q_{j+1}=a_{j+1}q_j+q_{j-1}$, this holds exactly when the partial quotients $a_{j+1}$ are bounded.
+
+### The Sharp Bandwidth Constant for One Comparison {#ou-s3-native-one-choice-sharp-bandwidth}
+
+`ARGUED` Let $F\in V_L$ be a real-valued readout with $L\ge1$, and let $\Pi F$ be its right average over the axis circle of the relative rotation $d=g^{-1}h$. By translation invariance of Haar measure, the one-comparison defect is $\eta=\|R_gF-R_hF\|_2=\|F-R_dF\|_2$. For the original rational loop pair, the angle $\alpha$ satisfies $c=\cos\alpha=241063/390625$.
+
+Decompose the readout orthogonally by axis-circle frequency. The average $\Pi$ retains frequency zero. On the real component of frequency $k$, the operator $I-R_d$ multiplies the squared norm by $|1-e^{ik\alpha}|^2=2(1-T_k(c))$, where $T_k$ is the Chebyshev polynomial. The smallest constant for which $\|F-\Pi F\|_2\le C_L\eta$ holds is therefore
+
+$$
+C_L=\left[2\min_{1\le k\le L}(1-T_k(c))\right]^{-1/2}.
+$$
+
+For a minimizing frequency $k$, a real spin-$k$ matrix coefficient can be chosen entirely in that frequency, attaining equality. If $e^{i\alpha}$ were a root of unity, then $2c=e^{i\alpha}+e^{-i\alpha}$ would be an algebraic integer. Here $2c$ is rational and nonintegral, so every positive-frequency defect coefficient is strictly positive.
+
+Set $a=241063$ and $b=390625$ and compare the frequencies using the integers $P_k=b^kT_k(c)$. The Chebyshev recurrence becomes
+
+$$
+P_0=1,\qquad P_1=a,\qquad P_{k+1}=2aP_k-b^2P_{k-1}.
+$$
+
+Exact comparisons through $k=104$ give successive record frequencies $1,6,7,104$ for the smallest defect. Each open interval follows by squaring its rational endpoints, multiplying by the corresponding $2(1-P_k/b^k)$, and comparing with $1$.
+
+| Record frequency $k$ | Interval for the sharp constant $C_k$ |
+| --- | --- |
+| $1$ | $(1.14275,1.14277)$ |
+| $6$ | $(1.21414,1.21416)$ |
+| $7$ | $(17.59680,17.59682)$ |
+| $104$ | $(18.80791,18.80794)$ |
 
 ### An Effective Power Bound for One-Choice Small Divisors {#ou-s3-one-choice-polynomial-small-divisor}
 
