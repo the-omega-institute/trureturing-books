@@ -83,7 +83,7 @@ In the coordinate-by-coordinate shift, the box bound enlarges each of the other 
 
 ### Which Bits Change First Under a Small Height Offset {#ou-poisson-word-height-bit-errors}
 
-`ARGUED` Suppose $|\lambda_p h|\le1/n$ for every prime $p$, with $n=2^{d+1}$. Up to Haar-null endpoints, a coordinate can cross at most one cut. The position-$j$ cosine has $2^{j+1}$ cuts, disjoint from those of other positions. In coordinate $p$, the probability of changing just bit $j$ is therefore $2^{j+1}|\lambda_p h|$, and the probability of keeping every bit is $1-(n-2)|\lambda_p h|$. Given an error in that coordinate, the terminal bit accounts for a fraction $2^d/(2^{d+1}-2)$, tending to $1/2$ with increasing depth.
+`ARGUED` Suppose $|\lambda_p h|\le1/n$ for every prime $p$, with $n=2^{d+1}$. Up to Haar-null endpoints, a coordinate can cross at most one cut. The position-$j$ cosine has $2^{j+1}$ cuts, disjoint from those of other positions. In coordinate $p$, the probability of changing just bit $j$ is therefore $2^{j+1}|\lambda_p h|$, and the probability of keeping every bit is $1-(n-2)|\lambda_p h|$. For a nonzero offset, conditional on an error in that coordinate, the terminal bit accounts for a fraction $2^d/(2^{d+1}-2)$, tending to $1/2$ with increasing depth.
 
 The six Haar coordinates are independent. Let $D$ count the binary positions that differ between the two complete words. Its generating function is
 
@@ -127,7 +127,7 @@ $$
 \operatorname{TV}=1-\mathbb E\min\left\{\prod_{p\in J}\ell_p^+,\prod_{p\in J}\ell_p^-\right\}.
 $$
 
-Projecting onto any tagged coordinate gives the lower bound $\max_{p\in J}u_p$. Each stay probability is at least $1-u_p$, giving the upper bound $1-\prod_{p\in J}(1-u_p)$. Under classical RH, applying this readout in the finite height window above adds just two source cuts per tagged coordinate. The earlier strip estimate and sharp cutoff argument apply to every event of the observed labels, so the joint law in each direction stays within $O(2^d/H+1/\log T)$ of its Haar model in total variation. The triangle inequality gives the same order of error for the distance between directions. [Written derivation](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291311891)
+Projecting onto any tagged coordinate gives the lower bound $\max_{p\in J}u_p$. Each stay probability is at least $1-u_p$, giving the upper bound $1-\prod_{p\in J}(1-u_p)$. Applying this readout in the finite height window above adds just two source cuts per tagged coordinate. The earlier strip estimate and sharp cutoff argument apply to every event of the observed labels, so the joint law in each direction stays within $O(2^d/H+1/\log T)$ of its Haar model in total variation. The triangle inequality gives the same order of error for the distance between directions. [Written derivation](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291311891)
 
 ### Density of Offsets That Nearly Recover the Word {#ou-poisson-word-height-recurrence-density}
 
