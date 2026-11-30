@@ -179,3 +179,27 @@ The two clocks' output probabilities differ by exactly $\alpha L_{abc}$. As $m\d
 `CERT` On the first three zero pairs $0.03385<\delta<0.03386$, where $\delta=\min_{i\ne j}|p_i-p_j|$. Assign the observed positive-sign frequency to its nearest $p_i$. Hoeffding's bound gives probability at most $6\exp(-r\delta^2/2)$ that any label in a record is misclassified. A sufficiently large constant times $\log(1/m)$ repetitions makes this bound smaller than $\alpha/18$. Under either clock the probability assigned to three distinct labels then changes by at most that amount, preserving a fixed fraction of the original gap $4\alpha/9$, with event probability still $O(m^2)$. Hence $O(m^{-2})$ records suffice to distinguish the clocks.
 
 `ARGUED` Logarithmic depth is also necessary for this bounded, conditionally independent phase readout. For a fixed sign transcript, its likelihood under any label triple is at most $3^{3r}$ times its likelihood under any other triple, since either sign has conditional probability in $[1/4,3/4]$. Write $P_r,Q_r$ for the observed laws. Using $\sum|U_{ij\ell}|=4/3$ and the fact that the output probability is a convex combination of the conditional likelihoods gives $|Q_r-P_r|/P_r\le(4/3)\alpha\,3^{3r}$ in each cell. Squaring and averaging under $P_r$ bounds the single-record chi-square divergence. If $r=o(\log(1/m))$, the total variation distance for $O(m^{-2})$ independent records still tends to zero. Thus the minimum fixed depth per observation time for both errors at most $1/4$ with the ideal record count has order $\Theta(\log(1/m))$. This protocol assumes the same label survives throughout its repeated readings.
+
+## The local testing constant for fixed-lag height recovery {#ou-app-fixed-lag-local-testing}
+
+In the [fixed arithmetic-lag experiment](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock), fix the spectral cutoff and the conditional record laws $K_0,K_1$ of the two comparator outcomes. A click probability $p$ gives record law $P_p=(1-p)K_0+pK_1$. The records are independent across repetitions. They may retain a separately drawn spectral label with a sampling and acceptance rule common to both candidate heights.
+
+`ARGUED` Write $\mu=K_0+K_1$ and $k_i=dK_i/d\mu$. The record's Fisher information for $p$ is
+
+$$
+I(p)=\int\frac{(k_1-k_0)^2}{(1-p)k_0+pk_1}\,d\mu .
+$$
+
+This is the coefficient of $(p-q)^2$ in $\chi^2(P_p\Vert P_q)$ when evaluated at $q$. The bounded score with conditional mean separation $D_Q>0$ gives $D_Q^2\le I(1/4)\le16/3$.
+
+For the positive fold, $p(h)=1/4+h^{-2}/[8(1+h^{-4}/16)]$. Take two heights $h_0=U+o(b_U)$ and $h_1=U+t b_U+o(b_U)$, with fixed $t\ne0$, $0<b_U=o(U)$ and $U\to\infty$. For $N_U$ repetitions with $N_U b_U^2/U^6\to\kappa\in(0,\infty)$, the least possible larger of the two testing errors tends to
+
+$$
+\Phi\!\left(-\frac{|t|\sqrt{\kappa I(1/4)}}8\right),
+$$
+
+where $\Phi$ is the standard normal distribution function.
+
+The click gap is $\Delta p\sim-tb_U/(4U^3)$. Under the first record law the ratio for one record is $1+\Delta p\,g$, with score $g=(k_1-k_0)/[(1-p(h_0))k_0+p(h_0)k_1]$. The score has mean zero, is uniformly bounded, and has second moment tending to $I(1/4)$. Expanding the log ratio, the sum of cubic remainders is $O(N_U|\Delta p|^3)=o(1)$. The central limit theorem for the linear term and concentration of the quadratic term give a normal limit of mean $-v/2$ and variance $v=\kappa t^2 I(1/4)/16$. Interchanging the two laws gives mean $v/2$ and the same variance for the original log ratio under the second law. The likelihood-ratio test at threshold one attains the displayed limit. The minimum average error with equal priors lower bounds the larger error.
+
+Under classical RH, Littlewood's argument-term bound in the zero counting formula guarantees an actual zero ordinate within $O(1/\log\log U)$ of each target. When $b_U\log\log U\to\infty$, the two actual ordinates are distinct and satisfy the same local scaling. [Derivation and zero pair](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290679063)
