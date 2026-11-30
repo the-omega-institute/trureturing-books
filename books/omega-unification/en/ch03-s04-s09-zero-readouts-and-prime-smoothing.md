@@ -119,7 +119,15 @@ $$
 
 If $D\ne0$, recover $T=-\tau(1+\tau y)/D$, then $u=xT$ and $h=\sqrt{T-u^2-1/4}$. If $D=0$, the report is $(1/\tau,-1/\tau)$ and its full fibre is $h^2=\tau u-u^2-1/4>0$. Recovery is globally unique exactly when $0<|\tau|\le1$. If $|\tau|>1$, the exceptional fibre contains an interval of distinct inputs near $u=\tau/2$. An instrument that chooses each operation using only the unshifted radius and its earlier readings starts from the same value $R=1$ at every height on $u=0$, so the whole observation sequence has the same law. The shifted reading $y=-\tau/(h^2+1/4+\tau^2)$ is strictly monotone in height on that line. Preparing it requires applying the known shift to the same proxy before passing its radius to the arc comparison.
 
-If the prior range is $|u|\le H$ and $H\le h\le2H$ for $H\ge1$, take $\tau=H$. Write $(v,k)$ for a second input, $B=k^2+1/4$, and $(x',y')$ for its readings. Set
+`ARGUED` Suppose the prior gives $|u|\le H$ and $H\le h\le2H$, with $H\ge1$. Which shifts allow the two calibrations to recover every input uniquely? Reflection $(u,\tau)\mapsto(-u,-\tau)$ reduces the calculation to $\tau>0$. By the elimination above, only the report $(1/\tau,-1/\tau)$ can have multiple inputs. Its fibre satisfies $h^2=u(\tau-u)-1/4$, so $0<u\le H$. Along this fibre,
+
+$$
+\tau=u+\frac{h^2+1/4}{u}\ge u+\frac{H^2+1/4}{u}\ge 2H+\frac1{4H}.
+$$
+
+The last inequality follows because the middle expression has derivative $1-(H^2+1/4)/u^2<0$. At the critical shift, equality in both steps singles out the corner $(u,h)=(H,H)$. For $\tau>2H+1/(4H)$, the function $u\mapsto u(\tau-u)-1/4$ increases strictly on $[0,H]$ from $-1/4$ to a value above $H^2$. Hence an interval of offsets gives $H^2<h^2<4H^2$, and every input on that part of the fibre gives the same exceptional report. The exact range for unique recovery under this prior is therefore $0<|\tau|\le2H+1/(4H)$. The calculation applies to a general complex proxy. Interpreting the original input as an actual zero on the critical line assumes classical RH. [Critical shift for the two calibrations](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7282162270)
+
+To estimate how errors in the readings affect the recovered input, take $\tau=H$. Write $(v,k)$ for a second input, $B=k^2+1/4$, and $(x',y')$ for its readings. Set
 
 $$
 p_0=(x-x')(A+u^2)(B+v^2),\qquad
