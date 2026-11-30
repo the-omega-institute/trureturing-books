@@ -282,7 +282,7 @@ $$
 
 两段测量各长 $h$ 时，同号门贡献公平的 $\pm2h$，异号门贡献零。用尽余门后的总时钟在零点纵标 $\gamma$ 上的变换是 $G(\cos(2\gamma h))$。任意隐藏混合所需的最少精确标量读数为 $d=\min(R,32,2(64-R))$。这是因为各个 $G$ 都有公因子 $F=z^{(R-48)_+}((1+z)/2)^{(R-32)_+}$，商的仿射包恰是所有在 $1$ 处取值为 $1$、次数至多 $d$ 的多项式。取 $d$ 个互异且避开 $1$ 和 $F$ 零点的节点，即可插值；更少读数则在可行混合中留下歧义。例如在 $h=1/256$ 时，前 32 个真实正纵标足够覆盖所有 $R$。若 $m=64-R$ 介于 1 和 16 之间，固定 $2m$ 个互异正纵标，恢复商在 $(1-z)^k$ 下系数的最坏误差增益为 $\Theta(h^{-4m})$，输入和输出都用最大范数。[采样数与短弧增益](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7281799750)
 
-一次试验结束后，已经保存有符号总时间 $2hK$，还要保留什么？因为 $K$ 与 $L$ 同奇偶，只需再记 $\lfloor(L-(R-48)_+)/2\rfloor$，就能复现完整记录的判别能力。在 $1\le R\le63$ 时所需的最少附加取值数为 $\lceil(R-2(R-48)_++1)/2\rceil$，最大值 25 出现在剩 48 门时，所以统一使用五比特已足够。虽然完整端点分布也能反推 $G$，单次试验会损失分辨率。例如隐藏取走一门，两种可行制备在完整记录中的总变差约为 $0.01516$，在端点中仅为 $0.00005577$。[全部余量的维数与记录下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282237203) · [总变差的取等制备](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282134274)
+一次试验结束后，已经保存有符号总时间 $2hK$，还要保留什么？因为 $K$ 与 $L$ 同奇偶，只需再记 $\lfloor(L-(R-48)_+)/2\rfloor$，就能复现完整记录的判别能力。在 $1\le R\le63$ 时所需的最少附加取值数为 $\lceil(R-2(R-48)_++1)/2\rceil$，最大值 25 出现在剩 48 门时，所以统一使用五比特已足够。当 $R=1$ 时，$L=|K|$。若 $K=0$，两种异号记录等概率，若 $|K|=1$，两个符号均由 $K$ 确定。因此仅保留端点也能复现完整记录。对于 $2\le R\le63$，完整端点分布仍能反推 $G$，但只观察一次端点可能损失分辨率。例如隐藏取走一门，两种可行制备在完整记录中的总变差约为 $0.01516$，在端点中仅为 $0.00005577$。[全部余量的维数与记录下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282237203) · [总变差的取等制备](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282134274)
 
 ## 3.4.1.1.7.4 每条指令都读取一次，哪个霍普夫方向最灵敏？ {#clock-ou-native-padding-hopf-ticks}
 

@@ -255,7 +255,7 @@ $$
 
 对至少有一对合格点的任意有限字典，完整报告的最佳尺度唯一。令 $p=(\lambda/2)^2$，最小弦长的平方倒数等于所有合格点对的 $(p+x^2+y^2+x^2y^2/p)/(4(y-x)^2)$ 的最大值。这个最大值函数严格凸，且在 $p>0$ 的两端发散。取其最小点时，若存在一条最短弦 $d_*$ 满足每一条合格弦 $d$ 都有 $d_*\cdot d\ge\|d_*\|^2$，沿 $d_*$ 读出就能保留完整间距。这也是等值的必要条件。两条不同的弦并列最短就会产生损失，因为弦长与方向一起确定其端点对。
 
-在高度比为二的带内，最佳单轴间距始终保留完整报告最佳间距的至少 $2\sqrt2/3$。在完整报告最佳尺度上，沿弦方向角区间的中线读出就可达到这个保证。这个比例在有限高度字典中是锐的。对高度 $1,1+e,2-2e,2$，取 $\Delta=e$，当 $e\downarrow0$ 时，完整报告的最佳间距为 $(2\sqrt2/3)e+O(e^2)$，单轴最佳间距为 $(8/9)e+O(e^2)$。两条靠近带端的短弦决定这两个首项。 [等值判据](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286488954) · [锐界计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286554760)
+在高度带 $[H,KH]$ 内，$K>1$，优化制备尺度后的单轴间距至少是完整报告最佳间距的 $2\sqrt K/(K+1)$。在完整报告最佳尺度上，沿弦方向角区间的中线读出即可保证这一比例。这个界在有限高度字典中是锐的。取 $K=2$、高度 $1,1+e,2-2e,2$ 和阈值 $\Delta=e$，完整报告的最佳间距为 $(2\sqrt2/3)e+O(e^2)$，单轴最佳间距为 $(8/9)e+O(e^2)$。对一般 $K$，把短高度对密集分布在带内，确保两端投影异号时带内某处的报告差很小。 [等值判据](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286488954) · [四高度算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286554760) · [任意高度比的锐界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286767544)
 
 `ARGUED` **共同右相位未知时的四次高度读数。** 固定 $p=(\lambda/2)^2$，取两个正高度 $x<y$，使 $xy=p$。比较实际零点时，显式采用经典黎曼猜想 $H_{\mathrm{RH}}$，以使用上面的临界线坐标 $W$。代入 $y=p/x$ 得 $W(x)=(-k,j)$、$W(y)=(k,j)$，其中 $k,j>0$ 且 $k^2+j^2=1$。分别用地址 $1,30,1001,30030$ 曝光一次，四次沿用同一个未知右相位。每项报告的绝对误差至多为 $\epsilon$。对所有允许的相位，两个高度可确定区分当且仅当 $0\le\epsilon<kj/\sqrt2$。
 
