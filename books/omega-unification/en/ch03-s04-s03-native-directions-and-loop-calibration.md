@@ -112,6 +112,17 @@ It is zero at $s=0$ and equals one at $s=1$. Setting $D_s=1/2$ gives $ab s^2+(5a
 
 Under adversarial absolute errors, no finite adaptive sequence of finite positive scales gives a uniform inverse over all $a>0$. Fix any error bound $\varepsilon>0$. Follow the proposed protocol on a record consisting entirely of unit products. This selects a finite list of scales. At each of them both $W_s(a)\to1$ as $a\downarrow0$ and $W_s(a)\to1$ as $a\to\infty$. Thus the very same record is within $\varepsilon$ of the predictions for arbitrarily small and arbitrarily large radii. The argument allows each scale to depend on all the earlier recorded products. On a specified compact subinterval of $a>0$, three distinct fixed scales do have a uniformly continuous inverse, by exact injectivity and compactness.
 
+`ARGUED` Complementary S-arcs can separately probe spatial variation of transport curvature and clock rate. Center the disk at the origin, with $e$ along the ordered diameter and $n$ pointing toward the upper half within the plane. Set $r=pR,s=(1-p)R$. Draw an upper semicircle of radius $r$ on the left and a lower one of radius $s$ on the right. Suppose the signed unwrapped loop phase $P_p$ integrates a curvature density $k$ over the upper half-disk minus the upper left half-disk plus the lower right one. Let $C$ be the full disk flux. For a positive scalar clock density $w$, let $D_p$ be the outer semicircle's $\int w\,ds$ minus the two inner arc integrals. Write $D_p^\pi$ for the same measurement after a half turn about the center. Local phase transport and the scalar timing law are independently calibrated physical assumptions.
+
+Put $m=1-p$ and form $Q=P_p+P_m-C$ and $W=(D_p+D_m-D_p^\pi-D_m^\pi)/2$. Suppose $k,w$ are three times continuously differentiable, with third derivative operator norms bounded over the disk by $M_k,M_w$. Then
+
+$$
+|Q-rsR(\pi\partial_e k+4\partial_n k)|\le\pi M_k R^5/15,\qquad
+|W-4R^2\partial_n w|\le2\pi M_w R^4/3 .
+$$
+
+The derivatives are evaluated at the center. Central inversion takes one split's phase region to the disk complement of the other, so the integration weight for $Q$ is odd and bounded by one in magnitude. Either split has area first moment $rsR(\pi e/2+2n)$. For the clock, the signed arclength first moment of $D_p$ is $4sR\,n$. The half turn removes all even terms. Integrating the cubic Taylor remainder over the disk or the arcs gives the error bounds. If each phase and timing measurement has absolute error at most $\epsilon,\eta$ respectively, add $3\epsilon,2\eta$ to the respective bounds. A further quarter turn supplies the orthogonal directional measurements.
+
 ### What is preserved after repeated S-arcs? {#ou-s-arc-repeated-observations}
 
 `ARGUED` Which equal-arrival S-arcs have the same labeled frame returns as the outer semicircle? Use the same endpoint calibration for both and compare their relative fiber multiplier $e^{-i\Phi_R(p)}$ with the identity. The complete labeled return data have root-mean-square difference $|\sin\Phi_R(p)|/\sqrt8$. In one traversal with $0<p<1$ the difference can vanish only at $\Phi_R=\pi$, since $0<\Phi_R<F_R<2\pi$. This occurs for exactly one fraction if $a=R^2>1$, namely
