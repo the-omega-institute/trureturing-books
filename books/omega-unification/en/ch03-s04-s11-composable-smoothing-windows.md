@@ -345,4 +345,12 @@ $$
 
 The last inequality uses the level mass $1/2$ and convexity of the cube. There are finitely many three-jump paths, and paths with more jumps contribute $O(h^4)$ to the sum of squares. The return probability is $1+O(h)$. Hence for $C_2=0$ the conditional sum of squares is $C_3h^3+O(h^4)$, whereas for $C_2>0$ the leading term is $C_2h^2$. Both orders occur. Fixing one orientation per occupied inverse pair realizes the cubic case. This difference in gate sequences enters the preceding Fejér bound through the conditional window variance.
 
+`CERT` The cubic lower bound $\pi^2/576$ is attainable. Use the following doubled integer quaternions, dividing by $2$ before applying a gate,
+
+$$
+(-1,-1,1,1),\quad(-1,-1,1,-1),\quad(-1,-1,-1,1),\quad(-1,1,1,1),\quad(1,-1,-1,1).
+$$
+
+Use each of the first four gates with probability $1/8$ and the last with probability $1/2$. Number the gates from $1$ to $5$ in the displayed order. None of the $25$ ordered pairs multiplies to the identity. Among the $125$ ordered triples, precisely $(j,j,j)$ with $1\le j\le4$ return. To check, multiply the listed integer quaternions and compare the products to $(4,0,0,0)$ for pairs and $(8,0,0,0)$ for triples. Hence $C_2=0$ and $C_3=4(1/8)^3(2\pi/3)^2/2=\pi^2/576$. The example preserves the scalar prime displacement clock with equal mass on the two principal angles.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
