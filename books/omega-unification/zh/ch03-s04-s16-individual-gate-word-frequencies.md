@@ -141,7 +141,7 @@ $$
 \frac{|h|}{2}\left(\sum_p |D_p| a_p|c_p|+\left|\sum_{p:\,|D_p|=1}a_p r_p c_p\right|\right),
 $$
 
-其中 $D_p$ 是允许的邻格方向集合。第一项来自单次跨格，第二项来自带存储值的停留。两项合计不超过 $|h|\sum_p a_p|c_p|$，后者至多是 $|h|\mathbb E|\sum_p a_p B_p|$，因为坐标的任意符号翻转都保持方向向量的分布。上述加权多数编码使每个 $r_p c_p\ge0$，两个上界同时取等。零点窗只需与带完整半圆标签的读数比较，再经同一个编码，经典 RH 条件下的总变差误差仍为 $O(2^d/H+1/\log T)$。按素数顺序，锐系数为 $(a_2/8+a_3/4+a_5/4+3a_7/8+3a_{11}/8+a_{13}/2)\approx0.5849035927n$。只存第 $13$ 素数的原始方向读数给出 $a_{13}\approx0.4082243690n$。 [推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291746431)
+其中 $D_p$ 是允许的邻格方向集合。第一项来自单次跨格，第二项来自带存储值的停留。两项合计不超过 $|h|\sum_p a_p|c_p|$，后者至多是 $|h|\mathbb E|\sum_p a_p B_p|$，因为坐标的任意符号翻转都保持方向向量的分布。上述加权多数编码使每个 $r_p c_p\ge0$，两个上界同时取等。零点窗只需与带完整半圆标签的读数比较，再经同一个编码，将[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)用于零点窗估计，所得总变差误差仍为 $O(2^d/H+1/\log T)$。按素数顺序，锐系数为 $(a_2/8+a_3/4+a_5/4+3a_7/8+3a_{11}/8+a_{13}/2)\approx0.5849035927n$。只存第 $13$ 素数的原始方向读数给出 $a_{13}\approx0.4082243690n$。 [推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291746431)
 
 ### 整词近乎恢复的偏移密度 {#ou-poisson-word-height-recurrence-density}
 
