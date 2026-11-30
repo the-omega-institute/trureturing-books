@@ -350,6 +350,17 @@ $$
 
 Indeed $\int_0^1u\,du=1/2$ and $u\log(1/u)$ is integrable. Compared at the same gain, the equiweighted multiplet gives half the axial coefficient. Doubling $\kappa$ in this multiplet preparation matches the axial leading coefficient. The complete rotation response still depends on which preparation is used.
 
+`ARGUED` Which observation can distinguish doing two frame transports in opposite orders? Let $A,B$ be rotations through principal angles $a,b$ about axes with angle $\beta$. The two products $AB$ and $BA$ are conjugate, so every central spectrometer gives $K(AB)=K(BA)$ when each arm is read on its own. Comparing the arms in a common frame instead samples $K((BA)^{-1}AB)$. Put
+
+$$
+h=\sin(a/2)\sin(b/2)|\sin\beta|,\qquad
+\Theta=2\arccos|1-2h^2|.
+$$
+
+Then $\Theta$ is the principal angle of the relative rotation. Indeed the real part of the commutator of the unit quaternion lifts is $1-2|\operatorname{Im}q_A\times\operatorname{Im}q_B|^2$. One way to see this is that $q_Aq_B-q_Bq_A$ has imaginary part twice this cross product and scalar part zero. Its squared norm is twice one minus the scalar product of the two unit outputs. Passing to the projective rotation takes the absolute value of that scalar product.
+
+The isotropic multiplet has $K(\Theta)=1$ exactly when $h=0$ or $h=1$. The first case is a trivial leg or parallel axes. The second requires two half-turns about orthogonal axes. Their projective transports commute, while the signed lifts in opposite orders differ by sign, as $ij=k$ and $ji=-k$ illustrate. At a fixed nonparallel axis angle and with both leg angles shrinking, $\Theta\sim ab|\sin\beta|$. The measured loss is then asymptotic to $(A_{\rm P}\kappa/4)\,ab|\sin\beta|\log[1/(ab|\sin\beta|)]$. This calculation uses an arm comparison before taking the central readout and the specified paired-zero isotropic preparation.
+
 ## Transported frames at fixed log time and fixed speed {#ou-native-right-loop-frame-budget}
 
 `MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.
