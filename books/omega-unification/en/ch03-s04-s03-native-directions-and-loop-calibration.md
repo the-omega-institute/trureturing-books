@@ -528,6 +528,19 @@ $$
 
 `ARGUED` Its first nonzero order as $t\downarrow0$ is $2\lceil m/2\rceil$. This is the lowest possible order for a finite perturbation with all proper marginals equal and simultaneous sign reversal symmetry. In the multivariate exponential expansion, a monomial missing any coordinate has expectation determined by a proper marginal, so its difference vanishes. Every other monomial has total degree at least $m$, and sign reversal removes odd total degrees. The construction above attains the lower bound. An additional model assumption can change what the marginals determine. If the ordinates form a first-order Markov chain along the route, the initial law and the adjacent pair laws already determine the full law, because the transition probability out of a positive-mass state is the joint pair mass divided by its marginal mass.
 
+### What does verified RH give for a smoothed prime remainder? {#ou-rh-prime-smoothing-window}
+
+The external Lean proof of classical RH supplies Mathlib's $\mathrm{RiemannHypothesis}$. The [Fejér gap theorem in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap) gives the frozen equivalence used here. Let $U$ denote its integrated Mangoldt remainder and $M$ its first Li mass. For each $0<c<1/48$ there is a threshold beyond which $U(x)\leq M\sqrt{x}-c(\log x)^2$ holds for every $x$. [Lean and Mathlib verification statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+
+`ARGUED` Put $L=\log x$ and sample a real shift $S$ of mean zero and variance $v$ in an observation window with $|S|\leq h$. Whenever $L-h$ exceeds the logarithm of the threshold, we have
+
+$$
+\mathbb E\,U(e^{L+S})\ \leq\
+M e^{L/2}\mathbb E e^{S/2}-c(L^2+v).
+$$
+
+This follows by averaging the pointwise inequality against a positive probability kernel. The smoothed main term retains the exponential moment, and the averaged quadratic gap includes a variance correction. For two independent bounded centered shifts, the exponential moments multiply and the variances add. If the stages reuse the same fair sign and move by $\pm a,\pm b$, the composite exponential moment is $\cosh((a+b)/2)$ and its variance is $(a+b)^2$. Independence instead gives $\cosh(a/2)\cosh(b/2)$ and $a^2+b^2$. Thus identical marginal smoothing widths on each leg allow different bounds on the entire route. Identifying a path clock offset with $S$ is an additional instrument assumption.
+
 ### Does origin-free ternary comparison determine the fourth corner? {#ou-native-ternary-rectangle}
 
 `ARGUED` In the quaternion representation of AXIOM-Ω in §39.1 of *Quantum Geometry*, the ternary operation is $[X,Y,Z]=X\bar YZ$ and the reading is $\kappa_\Omega(X,Y)=(1+\langle X,Y\rangle)/2$. Label the rectangle $Q=q_\pm,A=C_iQ,B=C_jQ,C=C_kQ$. Reflecting the $k$ coordinate carries all four vertices for one input to their counterparts for the other, so every pairwise reading agrees. Complete the three known vertices $A,Q,B$ in both orders and compare the predictions with the measured corner $C$. Then

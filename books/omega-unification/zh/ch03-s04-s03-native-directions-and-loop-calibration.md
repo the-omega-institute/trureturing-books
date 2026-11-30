@@ -528,6 +528,19 @@ $$
 
 `ARGUED` 此差在 $t\downarrow0$ 时的首个非零阶为 $2\lceil m/2\rceil$。在有限支撑扰动、所有真边缘相同及全体反号对称的条件下，这是能出现的最低阶。多元指数展开中，任一遗漏某个坐标变量的单项式，其期望差由一个真边缘决定，因而为零。其余单项式总次数至少为 $m$，反号对称又使奇总次数消失。上式给出达到下界的制备。作为另一项模型条件，若预先知道纵标沿路径构成一阶 Markov 链，则起点分布和相邻两段的联合律已足以恢复全程，因为每个正质量状态的转移概率是相邻联合质量除以其边缘质量。
 
+### 已验证的 RH 对平滑后的素数余项给出什么？ {#ou-rh-prime-smoothing-window}
+
+经典 RH 的外部 Lean 证明给出 Mathlib 命题 $\mathrm{RiemannHypothesis}$，[第 3 章的 Fejér 间隙定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap)给出可直接使用的冻结等价式。记 $U$ 为该定理的积分 Mangoldt 余项，$M$ 为其第一 Li 质量。对每个 $0<c<1/48$，存在阈值，使 $U(x)\leq M\sqrt{x}-c(\log x)^2$ 对此后所有 $x$ 成立。[Lean 与 Mathlib 的核验说明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+
+`ARGUED` 令 $L=\log x$，在观测窗口中取均值为零、方差为 $v$ 的实位移 $S$，且 $|S|\leq h$。只要 $L-h$ 超过上述阈值的对数，便有
+
+$$
+\mathbb E\,U(e^{L+S})\ \leq\
+M e^{L/2}\mathbb E e^{S/2}-c(L^2+v).
+$$
+
+这是逐点不等式对正概率核取平均的结果。平滑主项需要保留指数矩，取平均后的二次间隙则得到方差修正。若使用两个独立的有界中心化位移，复合窗口的指数矩是两项之积，方差是两项之和。若两段复用同一个等概率正负号，分别移动 $\pm a,\pm b$，复合窗口的指数矩改为 $\cosh((a+b)/2)$，方差改为 $(a+b)^2$；独立时它们分别为 $\cosh(a/2)\cosh(b/2)$ 与 $a^2+b^2$。由此可核查，每一段采用相同边缘平滑宽度仍容许不同的全程余项界。将路径时钟的偏移识别为这里的 $S$ 是另加的仪器假设。
+
 ### 无原点三元比较能否判定第四个角？ {#ou-native-ternary-rectangle}
 
 `ARGUED` 按《量子几何》§39.1 的 AXIOM-Ω 四元数表示，三元运算为 $[X,Y,Z]=X\bar YZ$，读数为 $\kappa_\Omega(X,Y)=(1+\langle X,Y\rangle)/2$。把上面的矩形记为 $Q=q_\pm,A=C_iQ,B=C_jQ,C=C_kQ$。两个输入之间只需反射 $k$ 坐标即可把四个顶点逐一对应，因而所有两两读数都相同。现在从已知的 $A,Q,B$ 按两种次序补出第四点，再用同一读数与实际的 $C$ 比较，得到
