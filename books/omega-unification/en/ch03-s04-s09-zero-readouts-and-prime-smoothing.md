@@ -485,6 +485,17 @@ All distributions with these two moments have the same $\mathbb E H(Y)$. Consequ
 
 In the preceding $t=1$ example, $a=-2/5$ and $s^2=9/100$. Taking $l=-1/2$ gives $q=1/2$ and $m_0J=1=-\ell_1$. Equality in the remainder forces support on those two nodes, both of which carry positive weight. Thus any clock reproducing all four readings has an essential supremum of absolute jump sizes of at least $2\pi/3$. The original two-size clock attains it. Over the full half-period, setting $l=-1$ gives $q=-1/4$, $p=1/5$, and $m_0J=37/40$. The maximum Brownian variance for the same observations is $3/20$. Both bounds use readings corrected for instrument response and assume a symmetric Lévy clock.
 
+`ARGUED` Two routes pass the four frequency checks even if the checks are repeated at every split. Keep the frequency scale $t=1$. Call the clock attaining the lower bound on maximum jump angle $A$ and the clock attaining the upper bound on Brownian variance $B$. Per unit of geometric time, $A$ has symmetric total jump rate $1/2$ at each cosine value $1/2,-1/2$ and zero Brownian variance. For $B$ the symmetric total rates at $-1,-1/4$ are $1/16,16/25$, respectively, and the Brownian variance is $3/20$. The recurrence $\cos((k+1)x)=2\cos x\cos(kx)-\cos((k-1)x)$ gives the unit-time log characteristic values
+
+$$
+(\ell_1,\ell_2,\ell_3,\ell_4,\ell_5,\ell_6)_A=(-1,-3/2,-1,-3/2,-1,0),\qquad
+(\ell_1,\ell_2,\ell_3,\ell_4,\ell_5,\ell_6)_B=(-1,-3/2,-1,-3/2,-13/4,-27/8).
+$$
+
+Let the direct route use $A$ for geometric time $T>0$. A second route concatenates two legs with independent increments, spending a total time $r\in[0,T]$ under $B$ and the remaining time under $A$. On any subinterval, the log readings add in proportion to the duration spent under each clock. The four separate frequency means therefore agree on every subinterval. For the full displacement $S$, the sixth harmonic gives the exact timing signal $\phi(6)=\mathbb E\cos(6S)=e^{-27r/8}$, since every jump angle of $A$ is an integer multiple of $\pi/3$. Thus $r=-(8/27)\log\phi(6)$. This measures accumulated time. Independent real increments have the same convolution in either order.
+
+An instrument restricted to the original frequencies can take two conditionally independent binary readings $Y_2,Y_4\in\{-1,1\}$ on the same displacement endpoint, with respective conditional means $\cos(2S)$ and $\cos(4S)$. The cosine product identity gives $\phi(6)=2\mathbb E(Y_2Y_4)-\phi(2)$, which also identifies $r$. With separately redrawn endpoints the product mean is just $\phi(2)\phi(4)$. Identifying the times of two orthogonal legs with these independent real increments calls for a test of the actual preparation and shared-endpoint measurement.
+
 ### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
 
 At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
