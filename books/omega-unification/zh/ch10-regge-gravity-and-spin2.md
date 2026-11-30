@@ -802,7 +802,22 @@ $$
 
 若一组模型的参照耦合为零，另一组满足 $0\le\beta\le10^{-3}$，两组各至多三个原子的支撑仍可独立选取。单侧论证给出的六点误差常数为 $47\,000\,000$。零耦合参照下的 Wronskian 可直接用速率差的平方项控制曲率交叉项，再用辅助 Newton 列及各读数的余子式给出常数。[单侧界的完整推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7239468603)
 
-物理耦合满足 $\lvert\beta-\beta'\rvert^3\le 4\lvert u-u'\rvert$。若每个读数的误差至多为 $\varepsilon$，任何误差预算内的拟合与真实模型的读数相距至多 $2\varepsilon$。因此 $u$ 与 $\beta$ 的最坏误差分别为 $O(\varepsilon)$ 与 $O(\varepsilon^{1/3})$，且两阶都是锐的。固定一个容许的补偿速率，比较 $\beta=\pm h$。读数差按 $h^3$ 缩小，而带号立方坐标与物理耦合的差分别为 $2h^3$ 与 $2h$，故允许达到读数差一半的噪声时，两组都能给出相同的观测。[有限差商推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1906#issuecomment-7238707033)
+在速率与形状独立的模型中，物理耦合满足 $\lvert\beta-\beta'\rvert^3\le 4\lvert u-u'\rvert$。若每个读数的误差至多为 $\varepsilon$，任何误差预算内的拟合与真实模型的读数相距至多 $2\varepsilon$。因此 $u$ 与 $\beta$ 的最坏误差分别为 $O(\varepsilon)$ 与 $O(\varepsilon^{1/3})$，且两阶都是锐的。固定一个容许的补偿速率，比较 $\beta=\pm h$。读数差按 $h^3$ 缩小，而带号立方坐标与物理耦合的差分别为 $2h^3$ 与 $2h$，故允许达到读数差一半的噪声时，两组都能给出相同的观测。[有限差商推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1906#issuecomment-7238707033)
+
+**速率与形状相关时的辨号误差（手工推导，`ARGUED`）。** 固定形状边缘仍容许更小的辨号信号。取 $k=1$、$\beta=\pm h$，两支共用补偿速率 $7/2+h^2S$ 和同一联合律。令 $S=-1/2,1$、$T=-1,2$，按这两个顺序排列联合质量
+
+$$
+\frac1{27}\begin{pmatrix}14&4\\4&5\end{pmatrix}.
+$$
+两个边缘均为 $(2/3,1/3)$，$0<h\le10^{-3}$ 时两枚速率都在原区间内。写 $t=b+7/2$、$H(z)=\mathbb E[e^{Tz-(1+S)z^2}]$。展开两个指数，$H$ 的一次项为零，三次项为 $1/3-\mathbb E[TS]=0$。再由 $T^3=3T+2$、$\mathbb ES=0$、$\mathbb E[TS^2]=1/6$ 得五次项为零，七次项为 $1/120-11/360+1/8-1/24=11/180$。
+
+以 $y=tv$ 换元，配分函数为 $t^{-1}Q(\pm h/\sqrt t)$，其中 $Q(z)=\int_0^\infty e^{-y}H(z\sqrt y)\,dy$。在 $|z|\le1/2$ 上，被积函数由 $e^{-y/2+\sqrt y}$ 支配，逐阶积分将第 $n$ 项乘以 $\Gamma(1+n/2)$。$Q(0)=1$，所以对数保留首个非零奇次项。对 $b$ 取负导数得到
+
+$$
+m_+(b)-m_-(b)=\frac{77}{180}\Gamma(9/2)\,h^7t^{-9/2}
++O(h^9t^{-11/2}).
+$$
+余项在 $b\ge-7/4$ 上一致。立方曲率之差是 $2h^3$，即使观察整条半直线上的均值，相关混合的统一误差界也无法取大于 $3/7$ 的 Hölder 指数。把联合律换成相同边缘的乘积，三次项恢复为 $1/3$。实际周期格能否实现这种随 $h^2$ 合流的相关速率仍待确定。 [有限体积读数的适用条件](https://github.com/the-omega-institute/trureturing-books/issues/2020)
 
 若首项为偶次 $j$，而首个奇次 $m>j$，固定 $2r-1$ 个读数以消去混合参数后，一个剩余读数在零点折返。再加一个一般读数就能分开两支，因为未归一化权重的两个对数变分方向 $v^{j/2}$ 与 $v^{m/2}$ 在混合切向空间和常数之外仍线性独立。因此一般的 $2r+1$ 个读数足够。对刚得到的格点形状律，某个有限阶的奇次系数必非零。其首现阶数与形状均值决定适用哪一种局部情形。[高阶分支推导](https://github.com/the-omega-institute/trureturing-books/issues/1611#issuecomment-7230292091) · [精确三点算例](https://github.com/the-omega-institute/trureturing-books/issues/1611#issuecomment-7230342324)
 
