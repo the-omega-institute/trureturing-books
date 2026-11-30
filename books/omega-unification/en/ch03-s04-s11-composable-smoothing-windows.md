@@ -266,4 +266,19 @@ This single-duration bound is sharp for the full generator. Given any $h\ge2\pi/
 
 Exact matrices at two known durations $h_1,h_2$ can remove the ambiguity. For an irrational duration ratio, two candidate generators that agree in their exponentials at both times also agree at every integer combination of the times. Matrix exponentials are invertible, and exponentials of the same generator commute. These times are dense, so continuity gives equality of the exponential curves everywhere. Their derivatives at zero then identify the generator. For $h_1=mg,\ h_2=ng$ with coprime positive integers $m,n$, Bézout's identity recovers $R_g$. This design identifies every admissible generator exactly when $g<2\pi/\sqrt3$. The quantity recovered is the generator of mean directions. Distinct mark probabilities within an axis and angle can give the same mean orientation vector.
 
+`ARGUED` Which details of a jump gate are lost in its mean direction? In the unit-rate preparation above, a jump applies a half-integer Hurwitz unit $q=(a,s_1,s_2,s_3)/2$. The four coordinates are signs $\pm1$ with arbitrary joint law and equal mass on the two real-part levels. Retain the accumulated ordered spinor $Q_h$ and the cumulative displacement $S_h$ from the same trial. Each scalar increment is the principal spinor angle with an independent fair sign, so $2\cos S=a$ for a single jump. The calibrated prime displacement channel supplies both unweighted means and joint means weighted by $\cos S_h$. For $I\subseteq\{1,2,3\}$ put $F_I(Q)=\prod_{j\in I}2\langle Q,e_j\rangle$, where the $e_j$ are the three imaginary coordinate units and the empty product is one. Define
+
+$$
+G_{b,I}(h)=\mathbb E[(1+2b\cos S_h)F_I(Q_h)/2],\qquad
+m_{b,I}=G_{b,I}(0)+G'_{b,I}(0+),\qquad b=\pm1 .
+$$
+
+Given the endpoint, use each reference $e_j$ once in conditionally independent signed linear measurements. The product of the outcomes times $2^{|I|}$ is unbiased for $F_I$. In a duration $h$ the probabilities of zero and one jump are $e^{-h}$ and $he^{-h}$, respectively, and the probability of additional jumps is $O(h^2)$. The integrand is bounded, so $m_{b,I}$ is exactly the single-jump expectation of $\mathbf1_{a=b}\prod_{j\in I}s_j$. For any three target signs $z_j$, expanding the indicator of their match gives
+
+$$
+\Pr(a=b,s=z)=\frac18\sum_{I\subseteq\{1,2,3\}}m_{b,I}\prod_{j\in I}z_j .
+$$
+
+Thus at most three signed linear spinor measurements per endpoint suffice in this design. Two can fail even with exact data at every duration. Conditional on $a=1$, use the two laws $(1+\eta s_1s_2s_3)/8$ and $(1-\eta s_1s_2s_3)/8$, with $0<\eta<1$. Use the same gate law on the other real-part level. The two conditional laws agree on every sign monomial of degree at most two. Given the jump count, the principal angles and the scalar signs, the ordered spinor product is linear in each jump gate separately. For any specified history of at most two signed linear measurements on the same endpoint, its conditional probability has degree at most two in each gate. Choosing the next reference from preceding outcomes preserves the degree bound. Integrating over the independent gates in turn gives the same joint law of scalar displacement and signed outcomes for both models. Recovery with three uses the short-time slopes, signed endpoints and a common record for the spinor and prime channels.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
