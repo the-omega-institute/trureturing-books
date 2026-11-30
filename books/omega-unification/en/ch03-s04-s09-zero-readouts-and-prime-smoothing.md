@@ -507,6 +507,16 @@ The endpoints are $Q_\pm=C+P\pm rk$, with $P=i\sin a\cos b+j\cos a\sin b$ and $\
 
 Fix the fractions of time on the two legs at $p,1-p$, with $0<p<1$, so $\cos a=e^{-ph},\cos b=e^{-(1-p)h}$. As $h\downarrow0$, the ratio $d_*/h$ tends to $2\sqrt{p(1-p)}$, with limit $1$ at an equal split. Reading only the shared clock and erasing the order thus leaves an unavoidable linear-order error on signed endpoints. Keeping the order allows separate direct endpoints $Q_+$ and $Q_-$. The real-displacement composition and the spinor prediction can be tested separately in the same experiment.
 
+`ARGUED` Retaining the gate order allows a composition test on the spinor group itself. Fix an oriented path and its geometric time parameter. For every subinterval $[u,v]$ let $A_{u,v}$ be a measured unit quaternion, take $A_{u,u}=1$, and use chord distance $d(P,Q)=\|P-Q\|$. Suppose that for all $u<v<w$,
+
+$$
+d(A_{u,w},A_{v,w}A_{u,v})\le L(w-u)^q,\qquad q>1.
+$$
+
+As the largest step of an ordered partition tends to zero, its route product then converges to the unique transport $U_{u,w}$ satisfying $U_{u,w}=U_{v,w}U_{u,v}$ and $d(A_{u,w},U_{u,w})\le 2^q\zeta(q)L(w-u)^q$. Here $\zeta(q)$ comes from the convergent series $\sum_{k\ge1}k^{-q}$. This uses ordered refinement as in the noncommutative sewing lemma. [Original paper by Feyel, de La Pradelle and Mokobodzki](https://arxiv.org/abs/0706.0202)
+
+On a segment of duration $h$ with $m\ge2$ subintervals, the combined lengths of the $m-1$ neighboring pairs sum to at most $2h$. One internal point can therefore be removed while merging two lengths totaling at most $2h/(m-1)$. Left and right multiplication by the remaining unit spinors are isometries. The whole ordered product changes by at most $L[2h/(m-1)]^q$. Repeated removal and summation give the stated constant. In any refinement of a partition of mesh $\delta$, summing this estimate on its subintervals bounds the total change by $2^q\zeta(q)Lh\delta^{q-1}$. Two partitions admit a common refinement, so all ordered products have the same limit on the complete unit spinor sphere. Splitting at any prescribed internal point and passing to the two limits gives exact composition. Any exact transport differing locally from $A$ by $O(h^q)$ has the same limit by successive replacement. This test requires a defect bound on ordered spinor readings. The prime-power observation of a scalar clock supplies a defect bound on its real displacement.
+
 ## 3.4.1.1.9.6 Signed zero readings under frame rotation {#readout-calibration-ou-right-spectral-orientations}
 
 `MODEL` A controlled change in the orientation distribution recovers signed arithmetic information that a uniform right-corner scan erases. Use the reference connection and its real loop integral $J$ for the ordered right-angle comparison, retaining a rotation label $U=J/L$. Under uniform orientations $U$ is uniform on $[-1,1]$. Draw the complete RH Poisson ordinate independently of the frame and put $z=\lambda L>0$. With a tunable calibration $\lambda$ record the complex mean of $e^{izU\Gamma}$. In a second scan reweight the frame by $1+\eta U$ for fixed $0<|\eta|\leq1$, which is nonnegative and has uniform-frame mean one. Denote the uniform and tilted means by $G_0(z)$ and $G_\eta(z)$. Writing $F(t)=\mathbb E e^{it\Gamma}$ gives
