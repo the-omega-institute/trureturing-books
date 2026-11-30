@@ -723,6 +723,24 @@ For leg lengths $\theta_j<\pi/2$ of sum $L$, the achievable lifted endpoint dist
 
 The inverse cost function $g(x)=\arccos(e^{-x})$ is increasing and concave. Any vector of leg costs summing to $t$ therefore has total length at most $N g(t/N)$. Interpolate the cost vector of a shortest route linearly towards equal costs. Concavity and the fixed total imply that the sum of lengths increases monotonically, while the largest leg length decreases. The interval of achievable endpoint distances can only expand, so the prescribed $d$ remains attainable throughout. At the equal-cost endpoint the upper length bound is realized. This gives all intermediate lengths with the same time and budget.
 
+What does a constant-speed detector learn about a single exact right replacement? Fix the initial and terminal spinor lifts $p,r$ at acute distance $c>0$. Let a right route through $q$ have nonzero leg lengths $a,b$ and total length $L$. If both routes move at the same known speed $v>0$ without waiting, their arrival-time difference is $(L-c)/v$. Their logarithmic costs agree. In the continuous spinor model the complete timing window and the inverse formula are
+
+$$
+c<L\leq L_* =2\arccos\sqrt{\cos c},\qquad
+\{a,b\}=\left\{\tfrac12(L-D),\tfrac12(L+D)\right\},\qquad
+D=\arccos(2\cos c-\cos L).
+$$
+
+Indeed $\cos a\cos b=\cos c$, and the product-to-sum identity gives $\cos(a-b)=2\cos c-\cos L$. At fixed $c$, split the log cost continuously between the two legs. The sum of their lengths is greatest at the equal split by strict concavity of the inverse log cost, and approaches $c$ when one leg shrinks. At the upper end the inverse has square-root sensitivity: if $L=L_*-h$ with $h\downarrow0$, then $D\sim\sqrt{2\sin(L_*)h}$. Thus the time measurement resolves the unordered leg lengths with a loss of precision near the equal split.
+
+Even perfect timing leaves the placement of the middle vertex undetermined. Choose an order for $a,b$ and put $u=\cos a$, $w=\cos c$, $z=\cos b$. The orthogonal projection of $q$ onto the span of $p,r$ is the unique vector $q_\parallel$ there with inner products $u,z$. The possible perpendicular components form a circle in the complementary two-plane of radius
+
+$$
+\rho=\frac{\sin a\sin b}{\sin c}=\frac{\cos c-\cos L}{\sin c}.
+$$
+
+This follows by inverting the Gram matrix of $p,r$ and subtracting $\|q_\parallel\|^2$ from one. Every point on this circle gives a unit $q$ with the required overlaps and an exact right junction. The largest spherical distance between two such middle vertices is $2\arcsin\rho$, attained at opposite points of the circle. Consequently equal endpoints, equal log time and equal constant-speed arrival time can still leave a continuum of intermediate preparations.
+
 ## Linear readouts of open and closed paths {#ou-linear-right-observers}
 
 `ARGUED` What can a finite-dimensional linear detector preserve under every right replacement? Fix a base axis and consider **closed** routes in the continuous-preparation model. Assume the detector returns a matrix on a fixed complex inner-product space, is invariant under each allowed right replacement, multiplies matrices under concatenation, and returns the identity on a zero-time wait. Assume also that its readings on positive-lift loops tend to the identity as their cost decreases to zero. By the preceding classification its reading depends only on the total cost $t$ and the lift bit $b\in\{0,1\}$. Both bits occur at every $t>0$ by the endpoint reach construction, which allows arbitrarily many legs. The detector has exactly the form
