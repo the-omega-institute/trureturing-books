@@ -314,6 +314,24 @@ Indeed, put $s=(n^2-1)/(n^2+1)$. Then $\cos a=s$ and $\sin a=2n/(n^2+1)$ give $e
 
 At any fixed triangle in this family, finite resolution can still produce a false match. Take convergents $j/m$ to $d/a$ and put $\lambda=m\pi/a$. Transport on each leg now acts by a real quaternion in left coordinates, while the direct transport has trace defect $4\sin^2(m\pi d/a)\leq4\pi^2/m^2$. At every positive tolerance there are therefore connections with arbitrarily large curvature that pass this single-triangle test.
 
+### Can paired zeros detect transport on the rational triangle? {#ou-native-right-frame-rh-clock}
+
+`MODEL` Compare flat transport with round Levi-Civita transport on the same rational triangle. Suppose an instrument converts the principal angle $\Phi\geq0$ of the full relative frame to a lag $g\Phi$ with fixed gain $g>0$. Paired Riemann zeros can then probe the magnitude. Flat transport gives $\Phi=0$. In the round case $\lambda=1/2$, the spherical excess in the great two-sphere gives $\tan(\Phi/2)=\tan^2(a/2)=1/n^2$, hence
+
+$$
+\Phi=2\arctan(n^{-2}),\qquad E=3-\operatorname{tr}H=\frac4{n^4+1}.
+$$
+
+Assume classical RH and use independent readings from the centered Poisson spectrum of this chapter, with single-trial click probability $u=(1-F_\eta(g\Phi))/2$. The flat case never clicks. The round case has positive click probability at every fixed $n$. For an allowed miss probability $0<\alpha<1$, the full-spectrum cusp $1-F_\eta(t)\sim c_\eta|t|\log(1/|t|)$ gives the independent readout count
+
+$$
+M_{\rm full}\sim\frac{\log(1/\alpha)}{2g c_\eta}\frac{n^2}{\log n}.
+$$
+
+Alternatively renormalize over a fixed bandwidth having positive mass, and let its second moment be $V_B>0$. Then $u\sim V_Bg^2/n^4$ and the required count is asymptotic to $n^4\log(1/\alpha)/(V_Bg^2)$. These estimates use the no-click probability $(1-u)^M$.
+
+A different instrument first stores the frame comparison as a classical bit. Choose uniformly among three orthonormal tangent vectors $v$ and click with probability $(1-v\cdot Hv)/2$. Averaging gives exactly $E/6$. Send this bit through the fixed-gain arithmetic channel above, with conditional transmission probability $r(g)=(1-F_\eta(g))/2$. With fresh independent trials, the final round-versus-flat click probability is $2r(g)/[3(n^4+1)]$. Keeping the miss probability fixed then takes asymptotically $3n^4\log(1/\alpha)/(2r(g))$ trials. Access to the transport angle and access to an already measured bit are distinct physical assumptions.
+
 ### Does origin-free ternary comparison determine the fourth corner? {#ou-native-ternary-rectangle}
 
 `ARGUED` In the quaternion representation of AXIOM-Ω in §39.1 of *Quantum Geometry*, the ternary operation is $[X,Y,Z]=X\bar YZ$ and the reading is $\kappa_\Omega(X,Y)=(1+\langle X,Y\rangle)/2$. Label the rectangle $Q=q_\pm,A=C_iQ,B=C_jQ,C=C_kQ$. Reflecting the $k$ coordinate carries all four vertices for one input to their counterparts for the other, so every pairwise reading agrees. Complete the three known vertices $A,Q,B$ in both orders and compare the predictions with the measured corner $C$. Then
