@@ -286,3 +286,25 @@ $$
 取该尺度，临界线 $k$ 坐标的割线界给出每一对合格高度的 $\|D\|_\infty\ge2t$，也给出 $A\ge2t$。由 $A\le2/3$，和向量满足 $\|S\|_\infty\ge B/\sqrt2\ge4/3$。距离公式的三项都达到所需下界，顶端对实现等号。高度差大于 $Hd$ 时，由 $k$ 坐标的严格单调性，割线界也严格，故盒距离严格更大。 [割线界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285122865)
 
 当 $0<\epsilon\le2/9$ 时，令 $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$、$d_\epsilon=4t_\epsilon/(1+t_\epsilon)$。相差 $Hd_\epsilon$ 的顶端对在任何尺度都可共享报告，因为其最佳盒距离等于 $2\epsilon$。选取 $d_\epsilon$ 对应的最佳尺度后，与同一报告兼容的紧高度集合不能含距离更远的点对。取极端兼容高度的中点，即达到最坏误差 $Hd_\epsilon/2$。零噪声时可以精确恢复高度。当 $\epsilon\ge2/9$ 时，带端点在任一尺度均可共享报告，返回带中心达到误差 $H/2$。 [连续高度的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289894566)
+
+## Gram 行列式度量直达与折行切标架输运之差 {#ou-s3-transport-gram-deficit}
+
+`ARGUED` 在四元数圆单位 $S^3$ 上取三个单位点 $x,y,z$，相邻点对及端点对均非对跖。记 $u=x\cdot y$、$v=y\cdot z$、$w=x\cdot z$。将切空间用共用的左平移标架坐标化，比较从 $x$ 直达 $z$ 与经过 $y$ 的实际最短弧 Levi-Civita 平行输运。它们的单位旋子之间的投影保真度具有精确损失
+
+$$
+1-\kappa_{\rm proj}=\frac{1+2uvw-u^2-v^2-w^2}{2(1+u)(1+v)(1+w)}.
+$$
+
+事实上，单位本体增量 $g=\bar x y$、$h=\bar y z$ 的实部分别为 $u,v$，$gh=\bar x z$ 的实部为 $w$。本体增量为 $\exp L$ 的短测地线，在双不变圆球 Levi-Civita 联络的左坐标下满足平行方程 $V'=-[L,V]/2$。其转子由 $1+\overline{\exp L}$ 表示，归一化因子为 $\sqrt{2(1+\operatorname{Re}\exp L)}$。因此折行与直达转子分别由 $p=(1+g)(1+h)$ 与 $q=1+gh$ 的共轭表示。因为 $p=q+g+h$ 且单位四元数乘法保持内积，$p\cdot q=2(1+u+v+w)$。两者模平方的乘积为 $8(1+u)(1+v)(1+w)$。取归一化内积平方的补值并展开，分子即为三点 Gram 矩阵的行列式。虚四元数切空间上的归一化四元数共轭作用相等，当且仅当相对单位四元数为实数，即为 $\pm1$ 之一，恰对应零损失。
+
+记 $r=gh$、$\mathbf g=\operatorname{Im}g$、$\mathbf r=\operatorname{Im}r$，则乘法给出 $q\bar p=2(1+u+v+w+\mathbf g\times\mathbf r)$。故折行后施加直达的逆作用即绕 $\mathbf g\times\mathbf r$ 旋转。令 $\delta=1-\kappa_{\rm proj}>0$、$a$ 为相对旋转的单位轴。将同一单位切向量 $n$ 沿两路输运，两个末向量的弦平方为 $4\delta(1-(n\cdot a)^2)$。固定方向恰在轴的两极隐藏差异，垂直于该轴时得到最大弦长 $2\sqrt{\delta}$。
+
+在非退化锐角直角情形，$y$ 处两条切向量的内积为 $w-uv=0$。故 $w=uv$。对数钟在每段取正内积的 $-K_0\log$，其中 $K_0>0$，因此直达与折行的读数相等，且损失化为
+
+$$
+1-\kappa_{\rm proj}=\frac{(1-u)(1-v)}{2(1+uv)}>0.
+$$
+
+在精确整数载体上，取 $X,Y,Z$ 具有共同的模平方 $N>0$，置 $U=X\cdot Y$、$V=Y\cdot Z$、$W=X\cdot Z$，且 $N+U,N+V,N+W>0$。上式的分子及分母分别清分母为 $N^3+2UVW-N(U^2+V^2+W^2)$ 和 $2(N+U)(N+V)(N+W)$。未归一化整数转子为 $\overline{(N+\bar X Y)(N+\bar Y Z)}$ 与 $\overline{N+\bar XZ}$。例如 $X=(65,0,0,0)$、$Y=(39,52,0,0)$、$Z=(15,20,36,48)$ 给出 $u=3/5$、$v=5/13$、$w=3/13$ 及损失 $1/10$。加性钟读数相等时，投影旋子仍可区分两路输运。此比较采用上述圆球联络及共用端点标架。
+
+相关实 Bloch 三角形旋子恒等式见钉版形式化 [ShortestGateHolonomy](https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.lean) 中的 `triangle_gram` 与 `shortest_gate_triangle_holonomy`。
