@@ -297,4 +297,15 @@ For $0<h<4\pi/\sqrt3$ the principal matrix logarithm gives each $C_{k,d}=I+\log 
 
 There is a simple limit on how small the single-jump weights can be. For an arbitrary real frequency $\xi$, put $z=\cos(\xi\pi/3)$. The other weight is $2z^2-1$. If $|z|<1/2$, then $|2z^2-1|>1/2$. Hence the larger of the two absolute weights at any frequency is at least $1/2$. Both selected frequencies attain this minimum while supplying linearly independent pairs of weights.
 
+`ARGUED` Can an observer restricted to Hopf directions identify a signed jump gate? Keep the scalar principal-angle record and half-integer jump model. Each directional measurement returns a binary sign whose conditional mean is a chosen matrix entry $R_{ij}(q)=e_i\cdot(qe_j\bar q)$. At a duration $0<h<4\pi/\sqrt3$, at most two conditionally independent directional measurements on each endpoint, paired with the two prime frequencies above, recover all jump probabilities.
+
+Use $R(q)^{\otimes d}$ in place of the left-multiplication tensors, with $0\le d\le2$. The eigenphases of the direction representation are $0,\pm2\theta$, and tensor phases are sums of these. For the native angles the absolute sine of every such phase is again at most $\sqrt3/2$. The same two frequencies and principal logarithms therefore recover the unnormalized means of single entries and products of two entries on each real-part level. At one jump, direct quaternion expansion gives
+
+$$
+R_{32}-R_{23}=a s_1,\qquad R_{32}+R_{23}=s_2s_3,\qquad
+(R_{32}-R_{23})(R_{32}+R_{23})=a s_1s_2s_3 .
+$$
+
+Cycling the imaginary coordinates supplies all three individual signs and all three pair products. The scalar channel has resolved the level label $a$. The last product supplies the triple parity, giving all eight probabilities on each level by the preceding inversion. In particular, although $R(q)=R(-q)$, the two gates have opposite real-part signs at a single jump. Two directional measurements are also necessary in the worst case. The opposite parity perturbations above agree on every quadratic spinor-coordinate moment conditional on the real-part level, hence on every single binary direction reading. Conditioning on the jump count and scalar increments and integrating gate by gate extends the equality to arbitrary durations. The count here is per binary directional measurement.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
