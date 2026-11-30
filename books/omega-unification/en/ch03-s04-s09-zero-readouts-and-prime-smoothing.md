@@ -20,6 +20,15 @@ Alternatively renormalize over a fixed bandwidth having positive mass, and let i
 
 A different instrument first stores the frame comparison as a classical bit. Choose uniformly among three orthonormal tangent vectors $v$ and click with probability $(1-v\cdot Hv)/2$. Averaging gives exactly $E/6$. Send this bit through the [fixed-gain arithmetic channel](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-rh-binary-transport), with conditional transmission probability $r(g)=(1-F_\eta(g))/2$. With fresh independent trials, the final round-versus-flat click probability is $2r(g)/[3(n^4+1)]$. Keeping the miss probability fixed then takes asymptotically $3n^4\log(1/\alpha)/(2r(g))$ trials. Access to the transport angle and access to an already measured bit are distinct physical assumptions.
 
+Using arithmetic readings to recover the clock difference for the gate sequence $91\to5005$ uses the two fixed unit projection axes of that model and requires calibrated phase coverage. Let $E_D(r)$ be the [minimax clock error for two scalar readings on the full phase circle](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-hopf-clock-equivalence), each with error at most $r$. Suppose every phase is within $\delta\in[0,\pi]$ of a calibrated source phase. Each actual reading differs from its ideal reading by at most $\epsilon$ per coordinate, and the actual clock value differs from the calibrated clock $G$ by at most $\beta$, with $\epsilon,\beta\ge0$. Put $j_\delta=2\sin(\delta/2)$ and $KL=\max|G'|$. If the actual deterministic noise bound per coordinate is $\eta\ge\epsilon+j_\delta$, the minimax error $Q$ in the same absolute clock loss satisfies
+
+$$
+\max\{0,E_D(\eta-\epsilon-j_\delta)-\beta-KL\delta\}
+\ \le Q\le E_D(\eta+\epsilon)+\beta.
+$$
+
+For the upper bound, take the midpoint of the ideal clock range after enlarging the error budget. For the lower bound, move both ends of an ideal common-report pair to available phases. Allowing for the phase moves and the readout deviations leaves the actual pair able to share a report. Under classical RH a zero at positive height $\gamma$ has raw Cayley phase $2\arctan(1/(2\gamma))$. In a height window $[A,A+W]$ with $A>0$, these phases lie in an arc of length $\ell\le W/(A^2+1/4)$ with $\ell<\pi$. A common phase offset still leaves a coverage radius of at least $\pi-\ell/2>\pi/2$. Using this phase for full-circle clock recovery therefore requires further coverage and calibration. [Phase coverage and clock error for zero-window readings](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7281519807)
+
 How can this shrinking frame angle select a particular prime in the explicit formula? Use the [four-center prime-frequency filter](ch03-s04-s04-prime-frequency-clock-filters.md) with its frequency $\omega$, half-width $h=\omega/2$ and labeled acceptance rule. `MODEL` Use the sum of a known carrier and the frame signal as the accepted phase readout, $t=\omega+g_n\Phi$. For each triangle choose
 
 $$
@@ -30,9 +39,9 @@ Flat transport places the reading at $t=\omega$, whose Fourier window contains n
 
 On accepted records use the real statistic $T=(\cos(t\Gamma)-\sqrt3\sin(t\Gamma))/2$, bounded in magnitude by one. The existing certificate gives $|\mathbb E T|<1.09\cdot10^{-8}$ in the flat case and $\mathbb E T\geq(0.01069+\sqrt3\cdot0.01853)/2$ in the round case. The gap exceeds $0.02139$. Thresholding at the midpoint of the conservative bounds, Hoeffding's inequality gives $\lceil8\log(1/\alpha)/0.02139^2\rceil$ independent accepted readings as sufficient to make the error under either candidate at most $\alpha$. The raw preparation count needed to collect these accepted samples is random, with expectation equal to the accepted count divided by the acceptance probability of about $3.853\cdot10^{-11}$. The sample bound is independent of arc length, with the cost appearing in the required gain and the acceptance rate.
 
-If the routes end at the same point and their clocks have been calibrated to agree, can a fixed-gain prime probe still distinguish their transports? Take the spherical right-corner cell of *Quantum Geometry* §29.5 with step $\epsilon=2\arctan(1/(2h))$ and $h\ge1/2$. Use horizontal Hopf lifts of $AC$ and $ABC$ from the same initial spinor. `MODEL` Assume repeatable endpoint preparations, registration of the Hopf directions in a common oriented frame, and a lag $s(x)$ commanded by a signed inner product $x$. The spectral trials are independent of the cell scale $h$ and retain the signed zero labels. [Spherical right-corner cell](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/en/ch34-s04-infinitesimal-trihedron.md#sec-ch34-4-1)
+If the routes end at the same point and their clocks have been calibrated to agree, can a fixed-gain prime probe still distinguish their transports? Take the spherical right-corner cell of *Quantum Geometry* §29.5 with step $\epsilon=2\arctan(1/(2h))$ and $h\ge1/2$. Use horizontal Hopf lifts of $AC$ and $ABC$ from the same initial spinor. `MODEL` Assume repeatable endpoint preparations, registration of the Hopf directions in a common oriented frame, and a lag $s(x)$ commanded by a signed inner product $x$. The spectral trials are independent of the cell scale $h$ and retain the signed zero labels. [Spherical right-corner cell](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/en/ch34-s04-infinitesimal-trihedron.md?plain=1#L23)
 
-`ARGUED` Write $H_v(q)=qv\bar q$. Native addresses $30030,1$ act by conjugation by $u=(1+i+j+k)/2$ and $\bar u=-u^2$, respectively. Since $u$ cycles $i\mapsto j\mapsto k\mapsto i$, undoing the known output rotation makes the same $H_i$ instrument report $H_k,H_j$ at these settings, respectively. Let $q_D,q_B$ be the direct and bent endpoints. For $q_B=q_De^{i\theta}$ the contrasts $(H_j(q_D)\cdot H_j(q_B),H_k(q_D)\cdot H_j(q_B))$ are $(\cos 2\theta,\sin 2\theta)$. Indeed $e^{i\theta}je^{-i\theta}=j\cos 2\theta+k\sin 2\theta$, and the two reference directions are orthogonal. The direct reference is $(1,0)$. [64-gate catalogue](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4) · [Calibrated Hopf directions](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-four-native-hopf-gain)
+`ARGUED` Write $H_v(q)=qv\bar q$. Native addresses $30030,1$ act by conjugation by $u=(1+i+j+k)/2$ and $\bar u=-u^2$, respectively. Since $u$ cycles $i\mapsto j\mapsto k\mapsto i$, undoing the known output rotation makes the same $H_i$ instrument report $H_k,H_j$ at these settings, respectively. Let $q_D,q_B$ be the direct and bent endpoints. For $q_B=q_De^{i\theta}$ the contrasts $(H_j(q_D)\cdot H_j(q_B),H_k(q_D)\cdot H_j(q_B))$ are $(\cos 2\theta,\sin 2\theta)$. Indeed $e^{i\theta}je^{-i\theta}=j\cos 2\theta+k\sin 2\theta$, and the two reference directions are orthogonal. The direct reference is $(1,0)$. [64-gate catalogue](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L263) · [Calibrated Hopf directions](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-four-native-hopf-gain)
 
 To fix the sign of $\theta$, use the oriented basis $(k,i,j)$ for the cell and put $p=\cos(\epsilon/2)$, $r=\sin(\epsilon/2)$, $z=p-rj$, $w=p+rk$. The map $H_i$ takes $z,1,w$ to $A,B,C$, respectively, and the two short arcs between these spinors are horizontal, so take $q_B=w$. The short arc from $X$ to $Y$ lifts by left multiplication by the rotor $(1-YX)/\sqrt{2(1+X\cdot Y)}$. Its rotation axis is perpendicular to the moving base direction, so the lift velocity has zero body-frame $i$ component. Substituting $q_D=(1-CA)z/\sqrt{2(1+A\cdot C)}$ and using $\bar w(1-CA)z=2(p^2-ir^2)$ gives
 
@@ -63,7 +72,7 @@ The bound decreases for $Q\ge4096$. At $4096$ use $Y<73$, $g>0.025$, $A_2>0.48$,
 
 Apply $R_Q$ to each contrast. The expected score vectors of the two routes at any geometric height $h\le H$ are at least $2c/\sqrt{16H^4+1}$ apart. For $h$ equal to an actual zero height, classical RH supplies the Cayley angle used for the step. The same arithmetic cutoff and lag gain work across the height band. A physical instrument still needs a calibrated conversion from the signed inner products to lag and enough readout precision to resolve this gap.
 
-With the same calibrated axes, the zero $\pi$ S arc and the outer semicircle have equal travel time at the prescribed constant speed. At $R=1$ the horizontal spinor endpoints differ by right multiplication by $-i$, so their contrast is $(-1,0)$ and the two expected score vectors differ by at least $2c$. The sine coordinate alone has the same value for both candidates. Classical RH makes $R=|(\rho-1)/\rho|$ equal to one when the chart is calibrated by the Cayley modulus of an actual nontrivial zero. [Equal-clock S arc and horizontal phase](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+With the same calibrated axes, the zero $\pi$ S arc and the outer semicircle have equal travel time at the prescribed constant speed. At $R=1$ the horizontal spinor endpoints differ by right multiplication by $-i$, so their contrast is $(-1,0)$ and the two expected score vectors differ by at least $2c$. The sine coordinate alone has the same value for both candidates. Classical RH makes $R=|(\rho-1)/\rho|$ equal to one when the chart is calibrated by the Cayley modulus of an actual nontrivial zero. [Equal-clock S arc and horizontal phase](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L105)
 
 Use [the transverse Cayley calibration in the Poisson preparation section](ch03-s04-poisson-preparations-and-clock-readouts.md). Let the detector receive $z=1/2+u+ih$, with known $h>0$ and real-coordinate offset $u$. Put $A=h^2+1/4$, $a=\sqrt A$, and $m=a/2$. Substituting the angular offset from that calibration into the two Hopf contrasts gives the complex record
 
@@ -93,6 +102,40 @@ D(\ell)=2\min\!\left\{
 $$
 
 The unwrapped phase half-difference lies in $[0,\pi)$, where its sine peaks at $\pi/2$. Thus the minimum comes from one of the two endpoint values of the half-difference. With a joint Euclidean error bound $e$, two inputs can give the same report exactly when their chord distance is at most $2e$. The midpoint of the smallest interval containing all inputs compatible with a report attains exact worst-case error $\frac12\max\{\ell\in[0,2m]:D(\ell)\le2e\}$. For $a\ge4/5$ the unwrapped phase half-difference is at most $\pi/2$, so the first term suffices in $D$. The worst-case error is at most $m=a/2$ and reaches that bound once $e\ge\sin\beta(m)$. Since $\beta(m)=2\pi/(5a)$, the error saturates at this bound for any fixed positive noise bound $e$ at sufficiently large heights.
+
+**Recovering offset and height with a second calibration.** `MODEL` The height is now unknown. Suppose the observer can make two reproducible preparations from the same complex proxy $z=1/2+u+ih$, using Cayley radii $|(z-1)/z|$ and $|(z-\tau-1)/(z-\tau)|$ for a registered real shift $\tau\ne0$. Within each setting the two paths still start from a common spinor.
+
+`ARGUED` Unwrap the first contrast pair as $X=-\exp(i\pi x)$ and the second in the same way to obtain
+
+$$
+x=\frac{u}{A+u^2},\qquad y=\frac{u-\tau}{A+(u-\tau)^2}, \qquad A=h^2+\frac14.
+$$
+
+Since $h>0$, both phase offsets lie strictly between $-\pi$ and $\pi$. With $T=A+u^2$, the identities $xT=u$ and $y(T-2\tau u+\tau^2)=u-\tau$ give
+
+$$
+D=y-x-2\tau xy,\qquad DT=-\tau(1+\tau y).
+$$
+
+If $D\ne0$, recover $T=-\tau(1+\tau y)/D$, then $u=xT$ and $h=\sqrt{T-u^2-1/4}$. If $D=0$, the report is $(1/\tau,-1/\tau)$ and its full fibre is $h^2=\tau u-u^2-1/4>0$. Recovery is globally unique exactly when $0<|\tau|\le1$. If $|\tau|>1$, the exceptional fibre contains an interval of distinct inputs near $u=\tau/2$. An instrument that chooses each operation using only the unshifted radius and its earlier readings starts from the same value $R=1$ at every height on $u=0$, so the whole observation sequence has the same law. The shifted reading $y=-\tau/(h^2+1/4+\tau^2)$ is strictly monotone in height on that line. Preparing it requires applying the known shift to the same proxy before passing its radius to the arc comparison.
+
+If the prior range is $|u|\le H$ and $H\le h\le2H$ for $H\ge1$, take $\tau=H$. Write $(v,k)$ for a second input, $B=k^2+1/4$, and $(x',y')$ for its readings. Set
+
+$$
+p_0=(x-x')(A+u^2)(B+v^2),\qquad
+p_1=(y-y')[A+(u-\tau)^2][B+(v-\tau)^2].
+$$
+
+Clearing denominators gives two linear equations for $u-v$ and $A-B$. Their determinant is $\Delta=\tau(B+v^2-\tau v)\ge3H^3/4$. Solving gives
+
+$$
+\begin{aligned}
+\Delta(u-v)&=(\tau-v)p_0+vp_1,\\
+\Delta(A-B)&=(B-uv)p_1-[B-(u-\tau)(v-\tau)]p_0.
+\end{aligned}
+$$
+
+The unshifted and shifted denominators are at most $21H^2/4$ and $33H^2/4$ respectively, and $h+k\ge2H$. Put $\delta=\max(|x-x'|,|y-y'|)$ and $s=\max(|u-v|,|h-k|)$. The two identities give $s\le390H^2\delta$. Each scalar reading has both partial derivatives bounded by $1/H^2$ in magnitude, giving $\delta\le2s/H^2$. Together the bounds give inverse error amplification of order $H^2$. Each pair of phase coordinates has chord distance between $2$ and $\pi$ times the corresponding absolute scalar difference. Apply the earlier fixed-window $R_Q$ at $Q\ge4096$ to each of the four Hopf coordinates, using the independently prepared signed zero spectrum. The same secant bounds transfer this order to the four expected scores.
 
 ## 3.4.1.1.9.2 What phase resolution survives as the arc shrinks? {#readout-ou-native-frame-phase-gram}
 
@@ -147,6 +190,12 @@ I_e(b)=\frac23\int_0^b\frac{(1-\cos u)^2}{u^2}\,du .
 $$
 
 Then $\sigma(B,t)\sim(A_{\rm P}/\pi)t\log(1/t)\min(I_o(b),I_e(b))$. These integrals average the squared magnitudes of the two normalized phase polynomials in the variable $u=t|\Gamma|$. The zero counting law gives the limiting density on compact intervals away from zero. The integrands are bounded near zero, with high-frequency tails controlled by $O(u^{-2})$. The constant direction has a fixed eigenvalue gap, so its coupling to the even direction affects only higher orders. Both integrals are positive for every $b>0$. As $b\downarrow0$, $I_e(b)\sim b^3/18$. At the other end, $I_o(\infty)=\pi$ and $I_e(\infty)=\pi/3$. For triangles with $t=2g\arctan(n^{-2})$, bandwidth of order $n^2$ already recovers the full-spectrum decay order of the weakest channel.
+
+A high frequency can make two nearby points appear bright and dark. What resolution is needed if the sampling position can drift within each interval? Center two adjacent windows at $0$ and $h$, and allow a positioning error of $Eh$ on either side of each center, with $0<E<1/2$. Let a positive zero ordinate $\gamma$ drive a coherent probe with adjustable phase $\phi$ and bright-port probability $(1+\cos(\gamma t+\phi))/2$. The nearest ends of the two intervals are $d=(1-2E)h$ apart. Choosing the phase at their midpoint makes the two probabilities symmetric about $1/2$, with maximum difference $|\sin(\gamma d/2)|$. For $h=2\log(1025/1024)$ and $E=7/16$, none of the first 9,184 positive zeros can raise one end to at least $95\%$ while lowering the other to at most $5\%$. The 9,185th zero gives probabilities of approximately $0.9500133$ and $0.0499867$.
+
+Now sweep each sampling position uniformly across its interval and compare the mean brightnesses. With $x=\gamma h$, the largest difference a single probe can give after adjusting its phase is $|\sin(Ex)\sin(x/2)/(Ex)|$. At the width above, its supremum over all real frequencies is approximately $0.770839$. Every probability mixture of such probes therefore has a uniform error of at least $(1-0.770839\ldots)/2$, about $11.46\%$, across the bright and dark intervals. To obtain a difference in means of at least $0.9$ with a signed combination, the sum of the absolute coefficients must be at least $1.167558\ldots$. When each input error can independently reach either end of its allowed range, this sum is the worst-case linear error gain. [Adjacent zeros, the interval averages and the error bound](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7280331256)
+
+How far can independent measurements at the same position reduce the error across both intervals? Fix one zero and one phase, record a bright or dark vote from each measurement, and take the majority of an odd number of votes. With the midpoint phase set to $\pi/2$, the worst single-vote success probability over both intervals attains its continuous-frequency maximum $(1+\cos(7\pi/16))/2$ at $x=\pi$. Of the two actual ordinates bracketing $\pi/h$, the 1,165th zero performs better, with worst-case success probability about $0.597519$. With 71 conditionally independent votes the worst-case success probability rises to $0.952068$. Even at the best continuous frequency, 69 votes reach only $0.949731$, so 71 is the least odd count that attains $95\%$ in this majority protocol. Recording the same vote 71 times reproduces the original measurement. [Optimal frequency, independence and the binomial tail](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7280467576)
 
 ### 3.4.1.1.9.2.1 How can the RH proof's two-sided comparison test the same readouts? {#readout-ou-index-covolume-route-comparison}
 
@@ -325,7 +374,7 @@ This gives $F_S'(0)=\mathbb E|S|$ and bounds the first correction when $\sqrt v$
 
 If the shift admits independent identically distributed symmetric increments at every equal subdivision count $n$, the largest slope is $\sqrt{2v/\pi}$, attained only by a centered Gaussian terminal law. Each increment has variance $v/n$. From $\cos x\ge1-x^2/2$, for fixed frequency $\xi$ and sufficiently large $n$ we have $\phi_S(\xi)\ge(1-v\xi^2/(2n))^n$, and hence $\phi_S(\xi)\ge e^{-v\xi^2/2}$ for the real characteristic function $\phi_S$. Apply the scalar identity $|x|=(2/\pi)\int_0^\infty(1-\cos(\xi x))\,d\xi/\xi^2$ and interchange the nonnegative integrals. This gives $\mathbb E|S|\le\mathbb E|N(0,v)|=\sqrt{2v/\pi}$. Equality forces the continuous characteristic function to agree everywhere with the Gaussian characteristic function. The three slopes constrain the window response obtained by averaging the frozen pointwise gap. A spacetime interpretation also requires calibration of displacement against the geometric path.
 
-`ARGUED` The optimal two-leg slope also determines a distributional distance. Fix total variance $v>0$, so each independent symmetric leg $X$ has variance $v/2$, and set $A=\sqrt{3v/2}$. If the observed or computed whole-window slope is $m=\mathbb E|X_1+X_2|$, its squared Wasserstein distance of order two from the uniform leg is given by the identity
+`ARGUED` The optimal two-leg slope also determines a distributional distance. Let $X_1,X_2$ be independent copies of a symmetric leg $X$ of variance $v/2$, with $v>0$, and set $A=\sqrt{3v/2}$. If the observed or computed whole-window slope is $m=\mathbb E|X_1+X_2|$, its squared Wasserstein distance of order two from the uniform leg is given by the identity
 
 $$
 W_2^2\bigl(\mathcal L(X),{\rm Unif}[-A,A]\bigr)
@@ -334,7 +383,7 @@ $$
 
 Optimal transport on the real line pairs quantiles. By symmetry the squared distance is $\int_0^1(Q(u)-Au)^2\,du$, where $Q$ is the absolute-leg quantile. Each squared term integrates to $v/2$, and the quantile formula above gives the cross term $-Am$. A slope deficit of at most $\delta$ therefore places the leg distribution within $\sqrt{A\delta}$ of this uniform law.
 
-If each leg also admits independent symmetric increments at every equal subdivision count, the Gaussian slope bound for the whole window gives
+If for every $n\ge1$ the common leg law is a sum of $n$ independent identically distributed symmetric increments, the Gaussian slope bound for the whole window gives
 
 $$
 W_2^2\bigl(\mathcal L(X),{\rm Unif}[-A,A]\bigr)

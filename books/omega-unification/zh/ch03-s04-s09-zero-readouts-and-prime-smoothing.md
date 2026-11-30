@@ -20,6 +20,15 @@ $$
 
 另一种仪器先把标架比较写成一个经典比特。在三个正交单位切向量 $v$ 中等概率选一个，以 $(1-v\cdot Hv)/2$ 为点击概率，平均恰为 $E/6$。再将这个比特送入[固定增益的算术通道](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-rh-binary-transport)，其条件传输概率为 $r(g)=(1-F_\eta(g))/2$。每次使用新制备的独立试次时，圆球相对平坦的最终点击概率为 $2r(g)/[3(n^4+1)]$，漏检预算要求的次数渐近于 $3n^4\log(1/\alpha)/(2r(g))$。直接读取输运角与只能读取已测比特，对应不同的物理接口。
 
+若要用算术读出恢复门序 $91\to5005$ 的两段钟量差，可沿用该模型的两条固定单位投影轴，并检验标定相位的覆盖。令 $E_D(r)$ 为[全相位圆上的双标量钟量误差](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-hopf-clock-equivalence)，每条标量的误差限为 $r$。设圆上每个相位与某个经标定的源相位相距至多 $\delta\in[0,\pi]$，实际读出与对应的理想读出逐坐标相差至多 $\epsilon$，实际钟值与标定钟 $G$ 相差至多 $\beta$，其中 $\epsilon,\beta\ge0$。记 $j_\delta=2\sin(\delta/2)$、$KL=\max|G'|$。每条读数的实际有界噪声限为 $\eta\ge\epsilon+j_\delta$ 时，同一绝对钟量损失的极小极大误差 $Q$ 满足
+
+$$
+\max\{0,E_D(\eta-\epsilon-j_\delta)-\beta-KL\delta\}
+\ \le Q\le E_D(\eta+\epsilon)+\beta.
+$$
+
+上界取扩张后的理想兼容钟量范围的中点。下界把理想同报告的两端移到可用相位。把覆盖弦距与读出偏差计入误差预算后，实际两端仍可共享报告。在经典 RH 下，正高度 $\gamma$ 的原始 Cayley 相位为 $2\arctan(1/(2\gamma))$。高度窗 $[A,A+W]$（$A>0$）内的相位落在长度 $\ell\le W/(A^2+1/4)$ 且 $\ell<\pi$ 的弧内。加上统一的相位偏移后，覆盖半径仍至少为 $\pi-\ell/2>\pi/2$。因此用该相位恢复全圆钟量，仍须另行建立覆盖与标定。 [零窗相位覆盖与钟量误差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7281519807)
+
 怎样让这一极小标架角在显式公式中选中一个确定的素数？改用[四中心的素数频率过滤](ch03-s04-s04-prime-frequency-clock-filters.md)，沿用其频率 $\omega$、半宽 $h=\omega/2$ 与有标签的接受规则。`MODEL` 设接受后的相位读出使用已知载频与标架角的和 $t=\omega+g_n\Phi$。给每个三角形取
 
 $$
@@ -30,9 +39,9 @@ $$
 
 取接受记录的实统计量 $T=(\cos(t\Gamma)-\sqrt3\sin(t\Gamma))/2$，其绝对值至多为一。既有证书给出平坦时 $|\mathbb E T|<1.09\cdot10^{-8}$，圆球时 $\mathbb E T\geq(0.01069+\sqrt3\cdot0.01853)/2$。两者相差大于 $0.02139$。把阈值放在两个保守界限的中点，按 Hoeffding 不等式，$\lceil8\log(1/\alpha)/0.02139^2\rceil$ 次独立接受读出足以使任一候选的误判概率至多为 $\alpha$。获得这些已接受样本所需的原始制备次数是随机量，期望等于接受读出数除以约 $3.853\cdot10^{-11}$ 的接受率。所得采样界与弧长无关，代价体现在增益和接受率上。
 
-若两路到达同一点、钟时也已校准为相等，固定增益的素数探针还能分辨输运吗？取《量子几何》§29.5 的球面直角弧面体，令步长为 $\epsilon=2\arctan(1/(2h))$，$h\ge1/2$。两路 $AC$ 与 $ABC$ 采用同一起始旋子的水平霍普夫提升。 `MODEL` 假定可重复制备终态，用同一有向标架登记霍普夫方向，并把带符号的内积 $x$ 编为时延 $s(x)$。谱试次独立于弧面体的尺度 $h$，且保留正负零点纵标。[球面直角弧面体](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch34-s04-infinitesimal-trihedron.md#sec-ch34-4-1)
+若两路到达同一点、钟时也已校准为相等，固定增益的素数探针还能分辨输运吗？取《量子几何》§29.5 的球面直角弧面体，令步长为 $\epsilon=2\arctan(1/(2h))$，$h\ge1/2$。两路 $AC$ 与 $ABC$ 采用同一起始旋子的水平霍普夫提升。 `MODEL` 假定可重复制备终态，用同一有向标架登记霍普夫方向，并把带符号的内积 $x$ 编为时延 $s(x)$。谱试次独立于弧面体的尺度 $h$，且保留正负零点纵标。[球面直角弧面体](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch34-s04-infinitesimal-trihedron.md?plain=1#L23)
 
-`ARGUED` 写 $H_v(q)=qv\bar q$。原生地址 $30030,1$ 分别以 $u=(1+i+j+k)/2$ 与 $\bar u=-u^2$ 共轭。$u$ 循环置换 $i\mapsto j\mapsto k\mapsto i$，所以撤销已知的输出旋转后，同一个 $H_i$ 读出在这两个设置下分别给出 $H_k,H_j$。设 $q_D,q_B$ 为直达和折行的终态。由 $q_B=q_De^{i\theta}$，相对于直达终态的两项对比 $(H_j(q_D)\cdot H_j(q_B),H_k(q_D)\cdot H_j(q_B))$ 为 $(\cos 2\theta,\sin 2\theta)$。这是因为 $e^{i\theta}je^{-i\theta}=j\cos 2\theta+k\sin 2\theta$，而两个参照方向正交。直达参照为 $(1,0)$。[64 卦门目录](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4) · [已校准的霍普夫方向](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-four-native-hopf-gain)
+`ARGUED` 写 $H_v(q)=qv\bar q$。原生地址 $30030,1$ 分别以 $u=(1+i+j+k)/2$ 与 $\bar u=-u^2$ 共轭。$u$ 循环置换 $i\mapsto j\mapsto k\mapsto i$，所以撤销已知的输出旋转后，同一个 $H_i$ 读出在这两个设置下分别给出 $H_k,H_j$。设 $q_D,q_B$ 为直达和折行的终态。由 $q_B=q_De^{i\theta}$，相对于直达终态的两项对比 $(H_j(q_D)\cdot H_j(q_B),H_k(q_D)\cdot H_j(q_B))$ 为 $(\cos 2\theta,\sin 2\theta)$。这是因为 $e^{i\theta}je^{-i\theta}=j\cos 2\theta+k\sin 2\theta$，而两个参照方向正交。直达参照为 $(1,0)$。[64 卦门目录](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L263) · [已校准的霍普夫方向](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-four-native-hopf-gain)
 
 要定出 $\theta$ 的符号，取弧面体的有向基为 $(k,i,j)$，记 $p=\cos(\epsilon/2)$、$r=\sin(\epsilon/2)$、$z=p-rj$、$w=p+rk$。$H_i$ 将 $z,1,w$ 依次送到 $A,B,C$，且这两段短弧水平，因此可取 $q_B=w$。从 $X$ 到 $Y$ 的短弧用左乘旋子 $(1-YX)/\sqrt{2(1+X\cdot Y)}$ 提升。旋转轴垂直于沿途基方向，故提升速度的体坐标 $i$ 分量为零。代入 $q_D=(1-CA)z/\sqrt{2(1+A\cdot C)}$，用 $\bar w(1-CA)z=2(p^2-ir^2)$ 得
 
@@ -63,7 +72,7 @@ $$
 
 把 $R_Q$ 分别用于两项对比，任意几何高度 $h\le H$ 的两路期望向量相距至少 $2c/\sqrt{16H^4+1}$。若 $h$ 取实际零点高度，经典 RH 给出上述步长所用的凯莱角。整个高度带可共用同一算术截止和同一时延增益。实际仪器还需给出从带符号内积到时延的校准，以及足以分辨该间隔的读数精度。
 
-沿用同一对标定方向。零 $\pi$ S 弧与外半圆按给定恒速走完的时间相等。取 $R=1$，水平搬运后的两旋子相差右乘 $-i$，所以对比值为 $(-1,0)$，两组期望读数至少相差 $2c$。单独读取正弦坐标时，两路都给零。在用实际非平凡零点的凯莱模 $R=|(\rho-1)/\rho|$ 标定位置图时，经典 RH 给出 $R=1$。[等钟 S 弧与水平相位](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+沿用同一对标定方向。零 $\pi$ S 弧与外半圆按给定恒速走完的时间相等。取 $R=1$，水平搬运后的两旋子相差右乘 $-i$，所以对比值为 $(-1,0)$，两组期望读数至少相差 $2c$。单独读取正弦坐标时，两路都给零。在用实际非平凡零点的凯莱模 $R=|(\rho-1)/\rho|$ 标定位置图时，经典 RH 给出 $R=1$。[等钟 S 弧与水平相位](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L105)
 
 沿用[泊松制备一节的横向凯莱标定](ch03-s04-poisson-preparations-and-clock-readouts.md)。令仪器输入为 $z=1/2+u+ih$，其中 $h>0$ 已知，$u$ 表示实部的读数偏移。记 $A=h^2+1/4$、$a=\sqrt A$、$m=a/2$。把该节已算出的角偏差代入两项霍普夫对比，可写成复数
 
@@ -93,6 +102,40 @@ D(\ell)=2\min\!\left\{
 $$
 
 未折回的相位半差落在 $[0,\pi)$，其正弦在 $\pi/2$ 处达到最大值。因此只须比较半差取值区间的两端。若两坐标合用欧氏误差界 $e$，两种输入能产生同一报告当且仅当它们的弦距至多为 $2e$。用报告所容许输入的最小覆盖区间中点估计，精确最坏误差为 $\frac12\max\{\ell\in[0,2m]:D(\ell)\le2e\}$。当 $a\ge4/5$ 时，未折回的相位半差至多为 $\pi/2$，$D$ 只需保留第一项。最坏误差至多为 $m=a/2$，并在 $e\ge\sin\beta(m)$ 时达到该上界。由于 $\beta(m)=2\pi/(5a)$，任意固定的正噪声界 $e$ 都会在高度充分大时达到这一饱和区间。
+
+**用第二个标定同时恢复偏移和高度。** `MODEL` 现在高度未知。假设观测者能对同一个复代理输入 $z=1/2+u+ih$ 做两次可复现的制备，凯莱半径分别为 $|(z-1)/z|$ 和 $|(z-\tau-1)/(z-\tau)|$，其中实平移量 $\tau\ne0$ 已登记。每个设置内，两条弧仍从同一初始旋子出发。
+
+`ARGUED` 按 $X=-\exp(i\pi x)$ 展开前一对对比值，并按同样方式展开第二对，得到
+
+$$
+x=\frac{u}{A+u^2},\qquad y=\frac{u-\tau}{A+(u-\tau)^2}, \qquad A=h^2+\frac14.
+$$
+
+由于 $h>0$，两相位偏移都严格落在 $(-\pi,\pi)$。若 $T=A+u^2$，由 $xT=u$ 和 $y(T-2\tau u+\tau^2)=u-\tau$ 得
+
+$$
+D=y-x-2\tau xy,\qquad DT=-\tau(1+\tau y).
+$$
+
+在 $D\ne0$ 时先求 $T=-\tau(1+\tau y)/D$，再取 $u=xT$ 和 $h=\sqrt{T-u^2-1/4}$。在 $D=0$ 时，两读数必为 $(1/\tau,-1/\tau)$，其全部原像满足 $h^2=\tau u-u^2-1/4>0$。全域唯一反演的条件恰为 $0<|\tau|\le1$。若 $|\tau|>1$，上式在 $u=\tau/2$ 附近给出一整段不同输入。若仪器每步只从未平移半径及已有读数选择操作，在 $u=0$ 时所有高度都从同一个 $R=1$ 出发，因而整个读数序列同分布。第二个设置的读数 $y=-\tau/(h^2+1/4+\tau^2)$ 则随高度严格单调。制备它需要对同一代理输入施加已知平移，再把所得半径交给两条弧的比较。
+
+若先验只知道 $|u|\le H$、$H\le h\le2H$，其中 $H\ge1$，取 $\tau=H$。记另一输入为 $(v,k)$，$B=k^2+1/4$，并以 $(x',y')$ 表示它的读数。令
+
+$$
+p_0=(x-x')(A+u^2)(B+v^2),\qquad
+p_1=(y-y')[A+(u-\tau)^2][B+(v-\tau)^2].
+$$
+
+清除分母后，这两量是关于 $u-v$ 与 $A-B$ 的二元线性方程。行列式 $\Delta=\tau(B+v^2-\tau v)\ge3H^3/4$。解得
+
+$$
+\begin{aligned}
+\Delta(u-v)&=(\tau-v)p_0+vp_1,\\
+\Delta(A-B)&=(B-uv)p_1-[B-(u-\tau)(v-\tau)]p_0.
+\end{aligned}
+$$
+
+未平移和已平移分母分别至多为 $21H^2/4$ 和 $33H^2/4$，并且 $h+k\ge2H$。取 $\delta=\max(|x-x'|,|y-y'|)$ 与 $s=\max(|u-v|,|h-k|)$，两式给出 $s\le390H^2\delta$。另一方面，每个标量读数的两个偏导的绝对值都至多为 $1/H^2$，所以 $\delta\le2s/H^2$。两个不等式把逆误差放大率确定为 $H^2$ 量级。每组相位的弦距介于相应标量差绝对值的 $2$ 倍和 $\pi$ 倍之间，沿用前述固定窗宽的 $R_Q$，在 $Q\ge4096$ 下用独立制备的带符号零点谱，逐坐标作用于两组霍普夫读数。同一斜率界把这一量级传给四项期望读数。
 
 ## 3.4.1.1.9.2 缩短弧时，零点相位比较还剩多少分辨率？ {#readout-ou-native-frame-phase-gram}
 
@@ -147,6 +190,12 @@ I_e(b)=\frac23\int_0^b\frac{(1-\cos u)^2}{u^2}\,du .
 $$
 
 则 $\sigma(B,t)\sim(A_{\rm P}/\pi)t\log(1/t)\min(I_o(b),I_e(b))$。这是两个归一化相位多项式的模方在 $u=t|\Gamma|$ 变量下的积分。零点计数律在远离零的紧区间给出极限密度；原点附近被积函数有界，高频尾由 $O(u^{-2})$ 控制。常数方向有固定特征值间隔，其与偶方向的耦合只改动高阶项。对每个 $b>0$ 两积分均为正。$b\downarrow0$ 时 $I_e(b)\sim b^3/18$；在无穷端 $I_o(\infty)=\pi$、$I_e(\infty)=\pi/3$。对于 $t=2g\arctan(n^{-2})$ 的三角形，这给出明确的仪器要求：带宽达到 $n^2$ 的量级时，最弱通道已恢复到全谱的衰减量级。
+
+提高频率能把相距很近的两点分成一亮一暗。若采样位置在区间里漂移，整段保持亮暗需要多少分辨力？把两个相邻读窗的中心放在 $0,h$，两边各容许位置误差 $Eh$，其中 $0<E<1/2$。用一枚正零点纵标 $\gamma$ 驱动相干探针，调节相位 $\phi$，亮端口的概率为 $(1+\cos(\gamma t+\phi))/2$。最近的两端相距 $d=(1-2E)h$。调节中点相位便能给出一对关于 $1/2$ 对称的概率，两者最大差为 $|\sin(\gamma d/2)|$。例如 $h=2\log(1025/1024)$、$E=7/16$，前 9184 枚正零点均无法将一端推到 $95\%$ 且将另一端压至 $5\%$。第 9185 枚可以，两端分别约为 $0.9500133$ 和 $0.0499867$。
+
+让读点均匀扫过各自的整段，再比较平均亮度。写 $x=\gamma h$，单一探针调相后可达到的最大平均差为 $|\sin(Ex)\sin(x/2)/(Ex)|$。在上述宽度下，它对一切实频率的上确界约为 $0.770839$。因此任意正权概率混合在两段上的一致亮暗误差至少为 $(1-0.770839\ldots)/2$，约为 $11.46\%$。若以带符号系数合成读数，想让两段平均差至少为 $0.9$，系数绝对值之和至少为 $1.167558\ldots$。各输入若能分别向误差盒的任一端偏移，这个绝对值之和便是其最坏线性误差增益。[相邻零点、两个整段的积分与误差核验](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7280331256)
+
+若允许在同一位置独立重复测量，整段上的误差还能降到多少？固定一枚零点和一个相位，每次得到一张亮票或暗票，最后以奇数票的多数决定结果。将中点相位调为 $\pi/2$ 后，在两段上最差的单票成功概率于 $x=\pi$ 达到连续频率最优值 $(1+\cos(7\pi/16))/2$。与 $\pi/h$ 相邻的两枚实际纵标中，第 1165 枚较好，单票最坏成功率约为 $0.597519$。71 张条件独立的票能把最坏成功率提高至 $0.952068$。69 张即使用最佳连续频率也只到 $0.949731$，故 71 是这套多数读法达到 $95\%$ 所需的最少奇数票。若把同一张票重复登记 71 次，得到的仍是原先那一次测量。[最优单频、独立性与二项尾复算](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7280467576)
 
 ### 3.4.1.1.9.2.1 如何借用 RH 证明的双侧比较来检验同一组读数？ {#readout-ou-index-covolume-route-comparison}
 
@@ -325,7 +374,7 @@ $$
 
 若在每个等分数 $n$ 下都能分成独立同分布的对称增量，最大斜率进一步成为 $\sqrt{2v/\pi}$，且仅中心高斯整段律取等。每段方差为 $v/n$。由 $\cos x\ge1-x^2/2$，在固定频率 $\xi$ 对充分大的 $n$ 有 $\phi_S(\xi)\ge(1-v\xi^2/(2n))^n$，故 $\phi_S(\xi)\ge e^{-v\xi^2/2}$，其中 $\phi_S$ 是实特征函数。用标量恒等式 $|x|=(2/\pi)\int_0^\infty(1-\cos(\xi x))\,d\xi/\xi^2$ 并对非负项交换积分，即得 $\mathbb E|S|\le\mathbb E|N(0,v)|=\sqrt{2v/\pi}$。等号迫使连续特征函数处处等于高斯特征函数。三种斜率约束的是由冻结点态缺口取平均时的窗口响应；将其作为时空钟的响应还需要标定位移与几何路径的关系。
 
-`ARGUED` 两次正交分割的最优斜率还给出一个分布距离。固定总方差 $v>0$，每条独立对称腿 $X$ 的方差为 $v/2$，令 $A=\sqrt{3v/2}$。若实测或计算到的整段斜率为 $m=\mathbb E|X_1+X_2|$，则相对于均匀腿的二阶 Wasserstein 距离满足精确恒等式
+`ARGUED` 两次正交分割的最优斜率还给出一个分布距离。设 $X_1,X_2$ 为对称腿 $X$ 的两个独立同分布副本，$X$ 的方差为 $v/2$，其中 $v>0$，令 $A=\sqrt{3v/2}$。若实测或计算到的整段斜率为 $m=\mathbb E|X_1+X_2|$，则相对于均匀腿的二阶 Wasserstein 距离满足精确恒等式
 
 $$
 W_2^2\bigl(\mathcal L(X),{\rm Unif}[-A,A]\bigr)
@@ -334,7 +383,7 @@ $$
 
 一维最优输运按分位数配对。对称性使距离平方等于 $\int_0^1(Q(u)-Au)^2\,du$，其中 $Q$ 为腿的绝对值分位数。两个平方项各积出 $v/2$，交叉项由上面的分位数公式给出 $-Am$。因此，若斜率短缺至多为 $\delta$，则腿分布与该均匀律的距离至多为 $\sqrt{A\delta}$。
 
-若腿本身还允许在任意等分数下作独立对称细分，应用整段高斯斜率上界得到
+若对每个 $n\ge1$，两条腿的共同分布都可表示为 $n$ 个独立同分布的对称增量之和，则由整段的高斯斜率上界得到
 
 $$
 W_2^2\bigl(\mathcal L(X),{\rm Unif}[-A,A]\bigr)
