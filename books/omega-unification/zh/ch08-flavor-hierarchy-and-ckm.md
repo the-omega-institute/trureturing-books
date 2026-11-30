@@ -33,7 +33,7 @@ $$
 
 :::
 
-一个连续模型同时给出手征零模和它们的轮换字符。让亏格三曲面全纯三重分歧覆盖椭圆曲线 $E$，在曲面与对偶椭圆曲线的乘积上取 Kähler 度量，并用拉回的庞加莱线丛及其 Chern 联络扭曲自旋 Dirac 算子。按壳的物理取向，两手征核的复维数为 $(3,0)$。若自旋线和度量与三重轮换相容，三个零模分别占据 $C_3$ 的三个不同字符。上下型夸克共用这个左空间且耦合保持轮换时，旋转中性的标量真空使两个质量平方矩阵在字符基中同时对角，非简并谱的 CKM 矩阵因而满足 $J=0$。 [三重覆盖上的手征核与轮换字符](https://github.com/the-omega-institute/trureturing-experiments/blob/adcee65aa174f2b7ea26ff95d950d95afce8f65f/experiments/ch39-omega-research/replay/ch39-shell-three-unpaired-zero-modes.md)
+一个连续模型同时给出手征零模和它们的轮换字符。让亏格三曲面按所引构造作循环三重全纯分歧覆盖椭圆曲线 $E$，在曲面与对偶椭圆曲线的乘积上取 Kähler 度量，并用拉回的庞加莱线丛及其 Chern 联络扭曲自旋 Dirac 算子。按壳的物理取向，两手征核的复维数为 $(3,0)$。在这份循环三盖上，若取三重轮换在自旋线上的等变提升和不变度量，三个零模分别占据 $C_3$ 的三个不同字符。上下型夸克共用这个左空间且耦合保持轮换时，旋转中性的标量真空使两个质量平方矩阵在字符基中同时对角，非简并谱的 CKM 矩阵因而满足 $J=0$。 [三重覆盖上的手征核与轮换字符](https://github.com/the-omega-institute/trureturing-experiments/blob/adcee65aa174f2b7ea26ff95d950d95afce8f65f/experiments/ch39-omega-research/replay/ch39-shell-three-unpaired-zero-modes.md)
 
 由此立刻落下第一道铁律（[三代轮换与混合推导](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-三代轮换与质子选择定则.md)）：
 
