@@ -534,6 +534,21 @@ If the instrument measures $P_aR_h,P_bR_h$ before Gaussian smoothing, the same n
 
 `ARGUED` For a single triangle under only the second-moment constraint, this order of spacing is necessary on a uniform grid. Take the grid $k\Delta$ through the origin and both short displacements identically zero. Give the direct displacement probability $w/2$ at each of $\pm 2\pi/\Delta$ and the remaining mass at zero, where $w=Dh\Delta^2/(4\pi^2)\le1$. Its variance is exactly $Dh$. Every sampled reading agrees with the model whose direct displacement is also zero. The modulus of the difference between the characteristic functions is $w[1-\cos(2\pi\xi/\Delta)]$. For fixed $0<L\le B$ and $\Delta\le L/2$, retain the whole periods on either side of the origin in $[-L,L]$. The mean square of the bracket over each period is $3/2$ and $m^2\ge e^{-gL^2}$. The in-band $L^2$ distance between the two smoothed defects is therefore at least $w\sqrt{3L e^{-gL^2}/(4\pi)}$. Any estimate from the common data incurs at least half that distance on one model. Thus with $D,g,L$ fixed and $D>0$, uniform accuracy $O(h^q)$ requires $\Delta=O(h^{(q-1)/2})$ even for exact readings.
 
+`ARGUED` A concrete sampling protocol can control the complex amplitude error on the grid. Let $X,Y$ be the centered direct and broken displacements of one triangle, each of variance at most $Dh$. For each weight $\beta\in\{a,b\}$ write $M_\beta=\mu_\beta(\mathbb R)$. Draw a log prime-power displacement $U$ from $\mu_\beta/M_\beta$ independently of the route pair and use that same draw for both routes. One trial records, at every grid point $\xi$,
+
+$$
+Z_\beta(\xi)=M_\beta e^{-g\xi^2/2}e^{i\xi U}(e^{i\xi X}-e^{i\xi Y}).
+$$
+
+Its mean is the required complex amplitude. Take $n$ independent trials per weight, using the same trials across frequencies if desired. For a grid of $m$ points and $0<\alpha<1$, put $l=\log(8m/\alpha)$. With probability at least $1-\alpha$, at every node simultaneously the Euclidean error of the two-channel sample mean relative to the true amplitude vector is at most
+
+$$
+\sqrt{2(M_a^2+M_b^2)}
+\left[\sqrt{\frac{8Dh\,l}{e g n}}+\frac{8l}{3n}\right].
+$$
+
+Indeed $|e^{i\xi X}-e^{i\xi Y}|\le|\xi||X-Y|$ and $\mathbb E|X-Y|^2\le4Dh$, allowing the two displacements within a trial to be correlated. Also $\xi^2e^{-g\xi^2}\le1/(eg)$, so a real or imaginary component has variance at most $4M_\beta^2Dh/(eg)$, and its centered magnitude is at most $4M_\beta$. Scalar Bernstein concentration across trials and a union bound over components and nodes give the result. If the routes redraw $U$ independently, then even at $X=Y=0$ the variance of the single complex difference is $2e^{-g\xi^2}(M_\beta^2-|P_\beta(\xi)|^2)$. Sharing the probe draw across the pair is therefore a condition of the stated shrinking variance guarantee.
+
 `ARGUED` For any fixed bandwidth $B>0$, exact agreement of the two routes at every frequency in the band on every triangle can leave the full refinement limit ambiguous. Take the even probability density $p(x)$ proportional to $(\sin x/x)^4$, using the continuous value at zero. It has finite variance $v$. Since $\sin x/x$ is the characteristic function of the uniform law on $[-1,1]$, the Fourier transform of its fourth power is supported on $[-4,4]$. Choose $\ell>B+4$, $0<\eta<1$ and reference duration $T>0$. For $0<t\le T$ define a jump density by
 
 $$
