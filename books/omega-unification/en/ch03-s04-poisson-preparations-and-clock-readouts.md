@@ -330,6 +330,18 @@ $$
 
 `CERT` Take equiprobable rates $U=3/4,5/4$. Relative to the constant rate $U=1$, the normalized coefficient increases by between $0.01984$ and $0.01985$ at $\lambda=\pi/2$ and decreases by between $0.01785$ and $0.01786$ at $\lambda=3\pi/2$. The direction of each change also follows from curvature. The second derivative of $vK(\lambda v)$ equals $2\sin(\lambda v)/(\pi v)$, positive throughout the rate interval in the first experiment and negative throughout it in the second.
 
+`ARGUED` Can a scan of the frequency cutoff recover the distribution of clock rates? Write $C(\lambda)=\mathbb E[UK(\lambda U)]$ for the normalized leading coefficient above. Differentiating the integral at its upper endpoint gives
+
+$$
+\mathbb E\cos(\lambda U)=1-\frac{\pi}{2}\lambda^2 C'(\lambda).
+$$
+
+Exact knowledge of the coefficient curve on any open interval therefore determines the law of the bounded positive rate. Boundedness makes the cosine transform entire. Its derivatives at the origin give all even moments. The moments determine the law of $U^2$ on its compact support, and its positive square root recovers $U$. This argument uses exact values of the limiting coefficient curve.
+
+For any $m$ specified positive cutoff parameters there are two different positive rate laws of mean $1$ that give the same coefficient at all of them. Choose $m+3$ distinct, equally spaced positive rates $v_j$ symmetrically about $1$ and begin with uniform weights. The matrix with rows $1,v_j$ and each $v_jK(\lambda_i v_j)$ has rank at most $m+2$. Adding or subtracting a sufficiently small multiple of any nonzero null vector from the weights preserves positivity and every specified reading.
+
+`CERT` For example take $v=(1/2,3/4,5/4,3/2)$ and calibrate at $\lambda=\pi/2$. In the three-row matrix just described, number columns from $0$ and let $w_j$ be $(-1)^j$ times the determinant after deleting column $j$. Use the two sets of weights $1/4\pm w_j/(4\sum_k|w_k|)$. At $\lambda=\pi$ the coefficient for the plus sign exceeds that for the minus sign by between $0.00465$ and $0.00466$.
+
 `MODEL` At a fixed total delay $t\ne0$, sharing one sampled signed zero along the entire path always gives mean phase $F(t)$. If each segment independently resamples the native four-center Poisson law, and the positive segment fractions $\alpha_j$ sum to $1$, the mean is $\prod_j F(t\alpha_j)$. Under classical RH the cusp above gives a partition-dependent reading. Write $H=\sum_j\alpha_j\log(1/\alpha_j)$ for the partition entropy, using natural logarithms. `ARGUED` As the largest fraction tends to zero,
 
 $$
