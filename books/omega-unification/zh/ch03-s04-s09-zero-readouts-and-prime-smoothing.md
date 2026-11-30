@@ -494,6 +494,19 @@ $$
 
 这里 $G_v$ 表示方差 $v$ 的正态密度；对 $e^{-v\xi^2/2}$ 求导后用 Plancherel 等式即得。这项网格界控制的是实位移的观测分布。
 
+### 3.4.1.1.9.5.11 同一个只读时钟的旋子能同时拟合两种次序吗？ {#ou-order-erased-spinor-gap}
+
+`ARGUED` 在[原生正交方向的连续标定](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock)中，沿坐标轴 $i,j$ 分别走正的急旋子角 $a,b$。从单位元出发，改变两腿次序得到 $Q_\pm=e^{ia}e^{jb},e^{jb}e^{ia}$。两者实部都是 $C=\cos a\cos b$，因此从单位元取直弧都得到时钟 $h=-\log C$。进一步要求一个抹去次序的直达预测同时逼近这两个**带符号端点**，并且预测的实部也等于 $C$。所有这种预测的最小最大弦差是
+
+$$
+d_* = r\sqrt{\frac{2S}{S+\rho}},\qquad
+S=\sqrt{1-C^2},\quad r=\sin a\sin b,\quad \rho=\sqrt{S^2-r^2}.
+$$
+
+两个端点写作 $Q_\pm=C+P\pm rk$，其中 $P=i\sin a\cos b+j\cos a\sin b$，$\|P\|=\rho$。预测写作 $C+Su$，$u$ 为虚单位向量。两个内积的较小值不超过它们的均值 $C^2+S\,u\cdot P\le C^2+S\rho$。取 $u=P/\rho$ 同时达到两个界。以单位球弦差平方为 $2$ 倍的一减内积，化简即得上式。
+
+设两腿时长占比固定为 $p,1-p$，$0<p<1$，即 $\cos a=e^{-ph},\cos b=e^{-(1-p)h}$。当 $h\downarrow0$，有 $d_*/h\to 2\sqrt{p(1-p)}$；等分时极限为 $1$。所以只读这个共同的时钟并抹去次序，会在有向端点上产生线性阶的不可消除误差。保留次序后可以分别以 $Q_+$、$Q_-$ 为直弧终点。上述实位移的拼接结论与这种旋子观测可以在同一实验中分别检验。
+
 ## 3.4.1.1.9.6 旋转标架下的带符号零点读数 {#readout-calibration-ou-right-spectral-orientations}
 
 `MODEL` 控制取向分布，可以恢复在均匀直角扫描中被消去的带符号算术信息。对有序直角比较使用参考联络及其实数闭路积分 $J$，保留旋转标签 $U=J/L$。在均匀取向下，$U$ 在 $[-1,1]$ 上均匀分布。独立于标架抽取完整 RH 泊松纵标，记 $z=\lambda L>0$。调节标定系数 $\lambda$，记录 $e^{izU\Gamma}$ 的复均值。第二次扫描用 $1+\eta U$ 对标架重加权，固定 $0<|\eta|\leq1$，此权重非负且在均匀标架下均值为一。分别记均匀和倾斜均值为 $G_0(z)$ 与 $G_\eta(z)$。令 $F(t)=\mathbb E e^{it\Gamma}$，则
