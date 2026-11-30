@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a93ac745c3afb58d6ec61d9a0a8ba002948f43b7",
-  "pinned_at": "2026-11-30T20:58:55Z",
+  "commit": "18f58ea02f162829c2692ec8a80dc129f8faba35",
+  "pinned_at": "2026-11-30T23:41:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1473,6 +1473,19 @@
       "line": 47,
       "signature": "theorem first_distinguishing_precision (p : Nat) (x y : Int) (hp : p.Prime) (hxy : x ≠ y) : IsLeast {k : Nat | precisionReading p k x ≠ precisionReading p k y} (padicValInt p (x - y) + 1)"
     },
+    "D5/S3/Arith/Congruence/RationalTangentPanel.sharp_panel_size": {
+      "module": "D5/S3/Arith/Congruence/RationalTangentPanel",
+      "name": "D5.S3.Arith.Congruence.RationalTangentPanel.sharp_panel_size",
+      "kind": "theorem",
+      "statement_id": "sha256:909b23460a07bac319fb915600d5676b58dcdfd3eac372222393dde324af9159",
+      "line": 172,
+      "signature": "theorem sharp_panel_size {n : ℕ} (w : Fin n → ℕ) (a b : Fin n → ℤ) (r : ℕ) (hr : 0<r) (circle : ∀ i, (a i)^2+(b i)^2=(r:ℤ)^2) (re : ∑ i, (w i:ℤ)*(harmonic (a i) (b i)).1=0) (im : ∑ i, (w i:ℤ)*(harmonic (a i) (b i)).2=0) : (2304:ℤ) ∣ panelCount w ∧ (let weights : Fin 3 → ℕ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Arith/ExponentExchange/PrefixNormalForm.exists_antitone_exponent_form": {
       "module": "D5/S3/Arith/ExponentExchange/PrefixNormalForm",
       "name": "D5.S3.Arith.ExponentExchange.PrefixNormalForm.exists_antitone_exponent_form",
@@ -1547,7 +1560,7 @@
       "name": "D5.S3.Arith.Robin.CompleteMertensPeak.U",
       "kind": "def",
       "statement_id": "sha256:fa04d2b70636efd7884eeb9bbe14346e9ffe934b308b2d38aad941b1cb4e9f08",
-      "line": 43,
+      "line": 53,
       "signature": "def U (t : ℝ) : ℝ"
     },
     "D5/S3/Arith/Robin/CompleteMertensPeak.finite_mertens_peak_of_signed_endpoint": {
@@ -1555,7 +1568,7 @@
       "name": "D5.S3.Arith.Robin.CompleteMertensPeak.finite_mertens_peak_of_signed_endpoint",
       "kind": "theorem",
       "statement_id": "sha256:fa04d2b70636efd7884eeb9bbe14346e9ffe934b308b2d38aad941b1cb4e9f08",
-      "line": 704,
+      "line": 722,
       "signature": "theorem finite_mertens_peak_of_signed_endpoint (hLay : ∀ t : ℝ, 2 ≤ t → Q t = Chebyshev.psi t / t - (∑ n ∈ Finset.Ioc 0 ⌊t⌋₊, ArithmeticFunction.vonMangoldt n / (n : ℝ)) + log t - 1 - eulerMascheroniConstant) {A B : ℝ} (hA : 10000 ≤ A) (hAB : A ≤ B) (htailLower : -(1 / (2 * sqrt A)) < Q B - (∫ u in Ioi B, psiErrorKernel u * QuotientIntegralBudget.weightEnvelope u) / QuotientIntegralBudget.weightEnvelope B) (hpeak : sqrt A * (4 * (log A) ^ 2 / (1 + log A) + 9) < U A) : ∃ t ∈ Icc A B, let N"
     },
     "D5/S3/Arith/Robin/ElevenSmooth.robin_eleven_smooth": {
@@ -31542,7 +31555,7 @@
       "name": "D5.S3.Weil.ZeroData.ActualReciprocalSquareBounds.actual_complex_pairWeight_hasSum",
       "kind": "theorem",
       "statement_id": "sha256:1c3416ed0d204411540d4b911935ddc310a3a8647f468d22d94a4f6b2696a5b1",
-      "line": 146,
+      "line": 148,
       "signature": "theorem actual_complex_pairWeight_hasSum : HasSum (fun n : ℕ => (actualData.multiplicity n : ℂ) * (1 / (actualData.zero n * (1 - actualData.zero n)))) (firstLiMass : ℂ)"
     },
     "D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_height_gt_ten": {
@@ -31550,7 +31563,7 @@
       "name": "D5.S3.Weil.ZeroData.ActualReciprocalSquareBounds.actual_height_gt_ten",
       "kind": "theorem",
       "statement_id": "sha256:1c3416ed0d204411540d4b911935ddc310a3a8647f468d22d94a4f6b2696a5b1",
-      "line": 789,
+      "line": 796,
       "signature": "theorem actual_height_gt_ten (rho : ℂ) (hrho : IsNontrivialZero rho) : 10 < |rho.im|"
     },
     "D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one": {
@@ -31558,7 +31571,7 @@
       "name": "D5.S3.Weil.ZeroData.ActualReciprocalSquareBounds.firstLiMass_lt_one",
       "kind": "theorem",
       "statement_id": "sha256:1c3416ed0d204411540d4b911935ddc310a3a8647f468d22d94a4f6b2696a5b1",
-      "line": 130,
+      "line": 132,
       "signature": "theorem firstLiMass_lt_one : firstLiMass < 1"
     },
     "D5/S3/Weil/ZeroData/CumulativeRvmError.cumulative_rvm_error": {
