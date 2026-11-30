@@ -646,6 +646,17 @@ Fix a frequency $\xi$. The doubling identity and continuity at zero ensure $\wid
 
 Why calibrate continuity at positive times? Take centered Gaussian laws with $v(t)=t$ when $t/T\in\{2^m3^n:m,n\in\mathbb Z\}$, $v(t)=2t$ at other positive times and $v(0)=0$. This clock is weakly continuous at zero and passes both ratios exactly at every time. Yet $T/8$ and $T/2$ belong to the first class, while their sum $5T/8$ belongs to the second. Their concatenation has variance $5T/8$ and the direct path has variance $5T/4$. When the two ratios are tested across all scales, continuity at positive times supplies the extra information used in the extension.
 
+`ARGUED` An instrument that tests only total times $h_j=T/2^j$ can miss paths through arbitrarily many halvings. Put $\lambda=\log_2 3$, choose $0<\varepsilon<1$, and for $t>0$ define a centered Gaussian clock by its variance
+
+$$
+b(z)=\sin^2(\pi z)\sin^2(\pi(z+\lambda)),\qquad
+v(t)=t[1+\varepsilon b(\log_2(t/T))],\qquad v(0)=0.
+$$
+
+The variance is analytic at positive times and Lipschitz on the entire interval because $b,b'$ are bounded and $v(t)\le(1+\varepsilon)t$. At every $h_j$, the direct path, both equal legs and both legs of the $1:2$ split have phases where $b=0$. Their entire displacement laws therefore agree with the Gaussian clock whose variance equals duration, giving identical prime-probe readings at every frequency. Make a $1:2$ split instead at total time $h_j/3$. The direct path still has $b=0$, while both legs have $b(-2\lambda)>0$ because $\lambda$ is irrational. The excess variance of the broken path is exactly $\varepsilon (h_j/3)b(-2\lambda)$.
+
+The difference can be read on a single total path. Divide $T$ into $2^j$ equal legs. The sum of their independent displacements always has variance $T$. Divide it into $9\cdot2^j$ equal legs instead, and the variance is always $T[1+\varepsilon b(-2\lambda)]$. Both meshes tend to zero. Adding the same Gaussian instrument variance still gives two different limiting distributions. Sampling along a single sequence of dyadic total times can therefore miss a counterexample even when the variance function is analytic at positive times.
+
 `ARGUED` How can the two clock-time ratios be realized on the same direct arc? In the [spherical right triangle above](#ou-prime-readout-clock-identification), let $c$ be the direct arc length and $a,b$ the leg lengths. Then $\cos c=\cos a\cos b=e^{-h}$. Choose both leg cosines equal to $e^{-h/2}$ for the equal split, and choose $e^{-h/3},e^{-2h/3}$ for the $1:2$ split. Both endpoint pairs have spherical distance $c$, so a rotation can align their corresponding endpoints. Since $\arccos(e^{-u})\sim\sqrt{2u}$, the latter arc-length ratio $a:b$ tends to $1:\sqrt2$ as $h\downarrow0$. A finite example at $h=\log64$ gives rational leg cosines $(1/8,1/8)$ and $(1/4,1/16)$, both with product $1/64$. Semicircle timing uses the mirrored equal split to test the two bend directions. Here the same direction-independent displacement law $K_t$ assigns them a common reading. The discrete gate example $1\to k\to-j$ in §38.18 uses arcs of length $\pi/2$. In the present clock, approaching that length sends $t=-\log\cos a$ to infinity.
 
 ### 3.4.1.1.9.5.11 Can one clock-only spinor fit both orders of the legs? {#ou-order-erased-spinor-gap}
