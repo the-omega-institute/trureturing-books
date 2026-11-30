@@ -374,6 +374,24 @@ This gives $F_S'(0)=\mathbb E|S|$ and bounds the first correction when $\sqrt v$
 
 If the shift admits independent identically distributed symmetric increments at every equal subdivision count $n$, the largest slope is $\sqrt{2v/\pi}$, attained only by a centered Gaussian terminal law. Each increment has variance $v/n$. From $\cos x\ge1-x^2/2$, for fixed frequency $\xi$ and sufficiently large $n$ we have $\phi_S(\xi)\ge(1-v\xi^2/(2n))^n$, and hence $\phi_S(\xi)\ge e^{-v\xi^2/2}$ for the real characteristic function $\phi_S$. Apply the scalar identity $|x|=(2/\pi)\int_0^\infty(1-\cos(\xi x))\,d\xi/\xi^2$ and interchange the nonnegative integrals. This gives $\mathbb E|S|\le\mathbb E|N(0,v)|=\sqrt{2v/\pi}$. Equality forces the continuous characteristic function to agree everywhere with the Gaussian characteristic function. The three slopes constrain the window response obtained by averaging the frozen pointwise gap. A spacetime interpretation also requires calibration of displacement against the geometric path.
 
+`ARGUED` The optimal two-leg slope also determines a distributional distance. Fix total variance $v>0$, so each independent symmetric leg $X$ has variance $v/2$, and set $A=\sqrt{3v/2}$. If the observed or computed whole-window slope is $m=\mathbb E|X_1+X_2|$, its squared Wasserstein distance of order two from the uniform leg is given by the identity
+
+$$
+W_2^2\bigl(\mathcal L(X),{\rm Unif}[-A,A]\bigr)
+=v-Am=A\big(\sqrt{2v/3}-m\big).
+$$
+
+Optimal transport on the real line pairs quantiles. By symmetry the squared distance is $\int_0^1(Q(u)-Au)^2\,du$, where $Q$ is the absolute-leg quantile. Each squared term integrates to $v/2$, and the quantile formula above gives the cross term $-Am$. A slope deficit of at most $\delta$ therefore places the leg distribution within $\sqrt{A\delta}$ of this uniform law.
+
+If each leg also admits independent symmetric increments at every equal subdivision count, the Gaussian slope bound for the whole window gives
+
+$$
+W_2^2\bigl(\mathcal L(X),{\rm Unif}[-A,A]\bigr)
+\ge v\bigl(1-\sqrt{3/\pi}\bigr).
+$$
+
+The Gaussian leg of variance $v/2$ attains this positive separation and is the unique attaining law in this class. Equality first forces the whole shift to be Gaussian. The squared leg characteristic function is then a strictly positive Gaussian characteristic function, and continuity together with the value $1$ at the origin selects its positive square root. The same window slope therefore constrains the leg law in a single split and quantifies the change in law needed to extend that split to arbitrarily many subdivisions.
+
 ### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
 
 At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
