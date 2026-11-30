@@ -110,4 +110,18 @@ R(t)=-\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\,g(\log n-t).
 $$
 At $t=\log4,\log6,\log8$, the three residuals are $-(\log2)/2$, $0$ and $-(\log2)/\sqrt8$. Indeed the nearest other integer log at any of the three centers is at least $\log(9/8)>2\eta$ away. A common additive timing offset $\Delta$ with $|\Delta|<\eta$ multiplies both nonzero residuals by $1-|\Delta|/\eta$, so their ratio stays $\sqrt2$ and the $\log6$ control stays zero. The sum of the two unscaled detector means remains $2K$ on all three windows. Their difference contains the prime-power information after the stated background subtraction. [Guinand–Weil formula, Proposition 5](https://doi.org/10.1007/s00209-021-02820-9)
 
+`ARGUED` Are the prime-power windows distinguishable before background subtraction? For $t>\eta$, let $S(t)=\sum_\gamma H(\gamma)\cos(t\gamma)$ and $A(x)=e^{-x/2}/(1-e^{-2x})$. The explicit background here is
+$$
+B(t)=2H(i/2)\cosh(t/2)-\int_{t-\eta}^{t+\eta}g(x-t)A(x)\,dx .
+$$
+Indeed the inverse transform of $h_t$ vanishes near zero. In the integral representation of the digamma factor, the constant term therefore integrates to zero. The term containing $e^{-v/4}\cos(yv/2)$ gives $-2\int_0^\infty A(x)[g(x-t)+g(x+t)]/2\,dx$ after the substitution $v=2x$. Since $t>\eta$, only $g(x-t)$ contributes on the positive half-line.
+
+The kernel $A$ decreases, the tent has integral $\eta$, and $\eta\le H(i/2)\le\eta\cosh(\eta/2)$. Thus the gamma integral lies between $\eta A(t+\eta)$ and $\eta A(t-\eta)$. With the exact prime residues above these bounds give
+$$
+-0.250<S(\log4)<-0.247,\qquad
+0.121<S(\log6)<0.123,\qquad
+-0.105<S(\log8)<-0.103 .
+$$
+For instance, at $t=\log m$ one has $2\cosh(t/2)=(m+1)/\sqrt m$ and $A(t\pm\eta)=e^{\mp\eta/2}/[\sqrt m(1-m^{-2}e^{\mp2\eta})]$. The enclosures follow by bounding the exponentials at $1/40$ and $1/10$ with their degree-12 Taylor sums and geometric remainder bounds, and using $\log2=2\sum_{j\ge0}3^{-(2j+1)}/(2j+1)$. The measured orthogonal difference has the sign of $S(t)$ because $2K/Z>0$. A sign comparison already distinguishes the control at $6$ from both prime powers at these calibrated delays. Resolving their ratio $\sqrt2$ uses the background subtraction.
+
 Continue with [orthogonal arcs and the transported frame](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes).
