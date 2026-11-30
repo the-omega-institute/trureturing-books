@@ -52,6 +52,26 @@ For $u>0$ and $\sin x\ne0$ this exceeds $u\sin^2\phi$. For $u=0$, the absolute $
 
 For the actual-zero word law under classical RH, write $\Delta$ for its total variation distance from the independent uniform word law and $p=p_d^2$. The retained mass is at least $p-\Delta$. When it is positive the fixed-center identity holds exactly. The ordinary conditional variance under a shared retained word law is $(1-m_{ij}^2)M_{ij}^2/4$, where $m_{ij}$ is the retained mean of $\sigma_{ij}$. The ideal mean of this sign is zero. Conditional total variation is at most $\Delta/p$: for a retained event $F$, test the difference of the two laws against its indicator minus the actual conditional probability of $F$ times the retention indicator. This function has oscillation at most one. Consequently $|m_{ij}|\le\min(1,2\Delta/p)$. The six-prime word estimate gives positive retention and vanishing variance attenuation when $2^d=o(\log T)$. The statistic uses the stated fixed frame and the retained gate labels. The geometric comparison still uses the prescribed round-sphere transport.
 
+## Which transport readings survive a common continuation? {#ou-common-arc-continuation}
+
+`ARGUED` Fix the round unit sphere of imaginary quaternions, a prescribed initial frame, and transport by the Levi-Civita connection. A short nonantipodal leg from $x$ to $y$ has spinor rotor
+$$
+a_{xy}=\frac{1-yx}{\sqrt{2(1+x\cdot y)}}.
+$$
+Quaternion conjugation by this rotor gives the shortest rotation carrying $x$ to $y$. It carries both the tangent to the arc and the fixed normal to the arc plane by parallel transport. For a route of short legs, multiply the rotors on the left in traversal order. Appending a leg acts by another left multiplication.
+
+Closed continuations at $x$ realize every rotation about $x$. Choose $u\perp x$ with $\|u\|=1$, let $H$ rotate about $x$ by $0<|\theta|<\pi$, and put $v=Hu$. The loop $x\to u\to v\to x$ has transport $H$. In fact its first leg has rotation $G$, its equatorial leg has rotation $H$, and the short rotation from $x$ to $v$ is $HGH^{-1}$. The loop therefore acts by $(HGH^{-1})^{-1}HG=H$. Two quarter-turn loops realize the half-turn. If final directions may vary, every prescribed $W\in SO(3)$ is attainable. Choose a transport $G$ from $x$ to $Wx$ by one short leg, or two legs for the antipode, and first run the loop realizing $G^{-1}W$.
+
+Let $R,S\in SO(3)$ have the same first column $x$. Write $S=R\operatorname{Rot}_{e_1}(\phi)$ and let $X(M)$ be the table of entrywise squares. The largest possible value of $\|X(WR)-X(WS)\|_{\max}$ under common continuations is $|\sin\phi|$. If the continuation must be a loop at $x$, the maximum is
+$$
+(1-\min_i x_i^2)|\sin\phi|.
+$$
+For either transverse column, let $r,s$ be its unit vectors in the two frames. The difference of squared readings along row direction $w$ is $w^{\mathsf T}(rr^{\mathsf T}-ss^{\mathsf T})w$. On $x^\perp$ this symmetric matrix has eigenvalues $\pm|\sin\phi|$, as follows from its zero trace and the identity $r\cdot s=\cos\phi$. An unrestricted continuation can align a row with an eigenvector. A loop about $x$ rotates the row's tangent projection through every direction while its squared norm stays $1-x_i^2$. The common first column contributes zero. Hence the squared tables agree after every common loop exactly when $S=R$ or $S=R\operatorname{Rot}_{e_1}(\pi)$.
+
+`MODEL` In the [round-sphere octant spacetime comparison](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes), choose bearing $\beta=\pi/4$. The direct transport $D$ and the broken transport $B=D\operatorname{Rot}_{e_1}(\pi/2)$ initially have identical squared tables. In that spacetime schedule both routes have the same arrival time and proper time. Append the spatial reverse of the direct arc with an identical future schedule on both arms. The new transports are $I$ and $\operatorname{Rot}_{e_1}(\pi/2)$, and their squared tables differ by one in maximum norm. Both times remain equal under the common continuation. Thus a single squared table can coincide even for a pair whose future transport readings differ.
+
+The construction uses the calibrated spherical frame and the allowed spatial continuations. The endpoint maps $T_{xy}(w)=[y,x,w]$ of AXIOM-Ω obey $T_{yz}T_{xy}=T_{xz}$, so every closed route acts as the identity under their composition. Identifying observations on general minimal circular arcs requires specifying which transport and clock the observers use. Under classical RH the preceding double-return experiment acquires each squared entry on a retained word with its route preparation held fixed.
+
 ## Full Spinor Endpoints and Turn Moments {#ou-isotropic-full-endpoints}
 
 `MODEL` How much information about a turn survives when the observer sees only the final position after many pairs of arcs? Start at a fixed spinor on the unit $S^3$. Reset the frame isotropically and independently before each of $N$ pairs. Choose equal legs with $\cos^2 a=s=\exp(-t/N)$, so their total logarithmic clock reading is $t>0$ in units $K=1$. Draw the turn cosine $Z$ independently with the same law in each pair, using the tangent toward the start of the pair as reference. Its endpoint has inner product $s+(1-s)Z$ with that start. Compare this with one isotropic direct leg of cosine $s$ per pair.
@@ -107,6 +127,12 @@ Take a nonzero smooth function compactly supported in $(\delta/4,\delta/2)$ and 
 Unequal legs can allow recovery of every turn law even at larger displacements. For example, $a=\pi/3,\ b=\pi/24$ give the displacement interval $[7\pi/24,3\pi/8]$. In general put $l=|a-b|$ and $h=a+b$ and suppose $\pi/4<l<h<\pi/2$. If $h-l\le\pi-2h$, the fixed-axis readout at an even count uniquely determines the turn law.
 
 `ARGUED` Write $\mu$ for the law of the single-pair displacement $u$ and put $\nu(du)=\mu(du)/\sin u$. For odd $k$ the even-count data give $2(\int\sin(ku)\,\nu(du))^2$. The product-to-sum identity expresses this as the cosine moment at $k$ of one positive measure. This measure is the sum of the images of $\nu\otimes\nu$ under $|u-w|$ and $\pi-u-w$. They are supported on $[0,h-l]$ and $[\pi-2h,\pi-2l]$. Both intervals lie strictly below $\pi/2$, so the odd cosine moments determine the sum. Indeed $\cos((2j+1)x)$ is $\cos x$ times a degree-$j$ polynomial in $\cos^2x$ with nonzero leading coefficient. When the intervals are disjoint, restriction gives the second image directly. Even if they touch at one endpoint, each image carries half the total mass, fixing the allocation of any atom there. Reflecting the second image gives the real-line self-convolution $\nu*\nu$. The positive square root of its bilateral Laplace transform on the real axis determines $\nu$. Multiplication by $\sin u$ then recovers $\mu$.
+
+### Choosing coordinates to reconstruct one spinor {#ou-adaptive-hopf-coordinate-recovery}
+
+With a fresh copy of the same spinor at every setting, two calibrated gate instructions turn a signed Hopf reading into a coordinate of the rotation matrix. Choosing the probe axes in sequence allows reconstruction of an individual input.
+
+[Spinor readout with labeled gates](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-labeled-gate-spinor-readout) gives the five adaptive coordinates, their error bound, and a counterexample for four readings.
 
 ## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence}
 
