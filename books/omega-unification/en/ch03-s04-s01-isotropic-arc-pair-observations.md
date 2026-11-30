@@ -584,7 +584,7 @@ Normalize the Gram matrix of the fixed-depth prefixes, then repeatedly partition
 
 `ARGUED` At bandwidth $L\ge2$, an exact mean squared difference for every readout in a single same-clock comparison determines the Haar moments of $V_{2L}$. For the rational and fixed rounded pairs considered here, the sum of the two mean squared differences also determines all moments of $V_{2L}$. At bandwidth one, nine externally specified equal-weight frames reproduce both comparison energies and retain a nonzero first moment.
 
-For rational native loops at one word length, congruences modulo $4$ and modulo $3$ give $\log N\ge(2+2\log24-o(1))L$, where $N$ counts equal-weight preparations with repetition. For these rational loops the finite divisibility condition applies with $J=L$ when only the summed energy is recorded. The classical Riemann hypothesis supplies a finite-height condition for realizing prescribed gate words from zero ordinates. [Exact energies, Haar moments, and the same-clock preparation count](appendix-a-rational-orthogonal-gates.md#ou-s3-native-exact-energy-moments)
+Put $B=2L$ and count all $N$ equal-weight prefixes with repetition. Binomial moments give $\log N\ge B\log B-O(B)$ for the rational loops and $\log N\ge\tfrac{1}{8} B\log B-O_{K,D}(B)$ for the fixed $m=2$ rounded loops. Rational prefixes of one word length also satisfy stronger divisibility conditions at $2$ and $3$. [Binomial moments and preparation counts](appendix-a-rational-orthogonal-gates.md#ou-s3-native-padic-binomial) · [Fixed-depth congruences](appendix-a-rational-orthogonal-gates.md#ou-s3-native-fixed-depth-preparation-obstruction)
 
 ### Regularity and Approximate One-Choice Equivalence {#ou-s3-one-choice-regularity}
 
@@ -863,6 +863,16 @@ The third reading falls beyond both seams. Along unit directions on those four l
 ### Choosing coordinates to recover the rotation of one spinor {#ou-adaptive-hopf-coordinate-recovery}
 
 With a fresh copy of the same spinor at every setting, two calibrated gate instructions turn a signed Hopf reading into a coordinate of the rotation matrix. Five adaptively chosen coordinates determine the rotation matrix of an individual input and hence its spinor up to the overall sign $q\sim -q$. [Spinor readout with labeled gates, including coordinate selection, error bounds, and a four-reading counterexample](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-labeled-gate-spinor-readout)
+
+### Aperture threshold for unoriented Hopf readouts {#ou-unoriented-hopf-layer}
+
+`ARGUED` Fix two nonparallel unit imaginary axes $n,m$. The endpoint spinor lies on the known polar layer $q=\cos c+u\sin c$, where $0<c<\pi/2$ and $\lVert u\rVert=1$. The instrument reports the unoriented lines spanned by $qn\bar q$ and $qm\bar q$, with both axis labels retained. The readout is injective on the entire layer exactly when $c<\pi/4$.
+
+If $q,r$ give the same reports, conjugation by $\bar q r$ preserves both input lines. A nonidentity spatial rotation with angle other than $\pi$ has only one real invariant line, so distinct endpoints can differ only by a half-turn. A half-turn fixes vectors on its axis and reverses vectors in the perpendicular plane. For nonorthogonal $n,m$, its axis must lie along $n\times m$. For orthogonal $n,m$, its axis can lie along $n$, $m$, or $n\times m$. The identity rotation has spinor lifts $\pm1$, and the fixed positive real part excludes $r=-q$.
+
+For any allowed unit half-turn axis $w$, we have $r=\pm qw$. Since $\operatorname{Re}(qw)=-\sin c\,(u\cdot w)$, a choice of sign puts $r$ on the same layer exactly when $|u\cdot w|=\cot c$. There is no solution for $c<\pi/4$. At equality take $u=w$, and for $c>\pi/4$ take $u$ on a cone satisfying the equation. Both cases give distinct endpoints on the same layer with identical reports. For two equal orthogonal arc legs with $\cos c=\cos^2 a$, the first ambiguous leg angle is $a=\arccos(2^{-1/4})$.
+
+A third labeled unoriented axis can remove all these ambiguities. For example, take $n=(1,0,0)$, $m=(1,1,0)/\sqrt2$, and third axis $(1,1,1)/\sqrt3$. The half-turn about the common normal to the first two axes sends the third axis to a different line. With three mutually orthogonal axes, a half-turn about any coordinate axis still preserves all three lines. [Half-turn classification and aperture derivation for unoriented readouts](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285708663)
 
 ## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence}
 

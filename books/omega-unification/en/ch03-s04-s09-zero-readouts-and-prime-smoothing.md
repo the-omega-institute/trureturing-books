@@ -74,6 +74,72 @@ Apply $R_Q$ to each contrast. The expected score vectors of the two routes at an
 
 With the same calibrated axes, the zero $\pi$ S arc and the outer semicircle have equal travel time at the prescribed constant speed. At $R=1$ the horizontal spinor endpoints differ by right multiplication by $-i$, so their contrast is $(-1,0)$ and the two expected score vectors differ by at least $2c$. The sine coordinate alone has the same value for both candidates. Classical RH makes $R=|(\rho-1)/\rho|$ equal to one when the chart is calibrated by the Cayley modulus of an actual nontrivial zero. [Equal-clock S arc and horizontal phase](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L105)
 
+**Two orientations of a right fold.** `MODEL` Fix ordered unit endpoint directions $A,C$ with $w=A\cdot C\in(0,1)$ in the equal-log-clock spherical model. The direct short arc and both equal-leg right folds reach the same endpoint at the same log time. In fact $A\cdot B=B\cdot C=\sqrt w$ for a short equal-leg right fold, since the tangent inner product at $B$ vanishes. The only two possibilities are
+
+$$
+B_\pm=\frac{\sqrt w(A+C)\pm A\times C}{1+w}.
+$$
+
+Their projection onto $\operatorname{span}(A,C)$ fixes both inner products, and the unit-norm condition determines the two opposite normal components. The right triangle identity $\cos c=\cos^2 a=w$ for the direct angle $c$ and leg angle $a$ gives equality for the clock $T(a)=-K\log\cos a$, $K>0$.
+
+`ARGUED` Label the bends by the signed phase in the registered frame. The two folded spinor endpoints, relative to the direct lift from a common start, have phases $\pm\theta$, where the oriented spherical excess formula gives
+
+$$
+\tan\theta=\frac{1-w}{1+2\sqrt w+w}=\frac{1-\sqrt w}{1+\sqrt w}.
+$$
+
+Thus the native contrast plane already constructed above contains $(1,0)$ and $(\cos2\theta,\pm\sin2\theta)$. The registered sine alone separates all three. Its minimum gap is $B_0=\sin2\theta=(1-w)/(1+w)$, giving the strict deterministic scalar error threshold $B_0/2$. Indeed, of the three points the two adjacent sine readings are $B_0$ apart and their midpoint makes equality at the threshold ambiguous.
+
+Among unit linear combinations of the two contrasts this threshold is optimal. By reflection and output sign reversal, take projection coefficients $(\cos\phi,\sin\phi)$ for $0\le\phi\le\pi/2$. Subtract the common term $\cos2\theta\cos\phi$ from its three scores. They become $u,v,-v$ with $u=(1-\cos2\theta)\cos\phi$ and $v=B_0\sin\phi$. For $v\ge u$ the least gap is $v-u\le B_0$. For $v\le u$ the least gap is $\min(u-v,2v)\le2(1-\cos2\theta)/3<B_0$. The sine achieves $B_0$. Transporting these scalar scores into the fixed RH Fejér readout above preserves each adjacent gap by at least the factor $c$ for $Q\ge4096$. Hence the certified score error radius is strictly below $c B_0/2$. Expressed in terms of the common clock time $T$, the raw scalar radius is $\tfrac12\tanh(T/(2K))$. This conclusion uses the registered reference vectors and calibrated lag control of the preceding experiment.
+
+**A pair of fixed arithmetic lags.** Use the same common-start horizontal endpoints, and suppose a direct spinor reference $q_D$ can be prepared. The projective comparison of *Omega Math* Chapter 4 is the squared normalized inner product. The native word with addresses $1,1001,1$ in chronological order acts by $q\mapsto-q u$ for $u=(1+i+j+k)/2$, since its left product is $\bar u^3=-1$ and its right product is $\bar u u\bar u=\bar u$. Thus a reference ray in the native orbit of $q_D$ is $q_D u$.
+
+In the round unit-spinor model, comparing that ray against $q_D e^{i\beta}$ gives fidelity
+
+$$
+p(\beta)=\left(\frac{\cos\beta+\sin\beta}{2}\right)^2=\frac{1+\sin2\beta}{4}.
+$$
+
+The registered direct and reflected fold phases $0,\pm\theta$ therefore have probabilities equally spaced by $\sin2\theta/4$. For rational phase proxies this same formula uses the exact homogeneous rational fidelity. The eight octant reference rays all supply a signed sine with the same gap, while the four axial references give an even fidelity or a constant zero.
+
+`MODEL` Let a comparator generate a bit whose click probability is $p$. For each click use the already published lag $s(2)$, and for no click use $s(-2)$. Draw the spectral sample independently of the comparator bit, keeping the same acceptance weight and cutoff $Q\ge4096$. The resulting expected numerical score is
+
+$$
+\mathcal{R}(p)=R_Q(-2)+[R_Q(2)-R_Q(-2)]p.
+$$
+
+`ARGUED` Put $D_Q=R_Q(2)-R_Q(-2)\ge4c$. The three equal-clock route means are now separated by exactly $D_Q\sin2\theta/4$. Closed absolute reporting-error intervals are disjoint exactly when their common radius is strictly smaller than $D_Q\sin2\theta/8$. These two fixed delay settings maximize the mean gap among pairs of settings in the available interval $[-2,2]$ by the monotonicity of $R_Q$. The bit can also be simulated exactly from a rational projective fidelity by uniform integer sampling over its reduced denominator. This uses access to the spinor-coordinate calculation. The physical experiment needs a reproducible direct reference and the stipulated comparison-bit law. If the input for selecting the lag is only the common base endpoint and log clock, every such randomized selection rule gives the same distribution on all three routes.
+
+**One reporting direction across the two arc models.** In the separately calibrated constant-speed S-arc experiment at Cayley radius one, the S arc has relative contrast $(-1,0)$ against its outer semicircle reference. A common classical scalar receiver for both experiments can therefore be chosen by optimizing the four relative contrast points $(\pm1,0),(C,\pm S)$ with $C=\cos2\theta$, $S=\sin2\theta$. This is a common calibration of the relative phase classes across the two experiments. Their reference routes both report $(1,0)$.
+
+For known $\theta\in(0,\pi/4]$, the largest possible minimum separation among unit projections is
+
+$$
+\Delta_* = \max\left\{\frac{CS}{\sqrt{1+S^2}},\frac{2S}{\sqrt{10+6C}}\right\}.
+$$
+
+For the proof take coefficients $(a,b)$ with $a^2+b^2=1$ and $a,b\ge0$ by symmetry. The choice $a=0$ gives a collision. Otherwise set $r=Sb/a$, $d_0=1-C$, $e_0=1+C$. The four scores are $-a,a,Ca+Sb,Ca-Sb$, so their minimum separation is
+
+$$
+\frac{S}{\sqrt{S^2+r^2}}\min\{2,2r,|r-d_0|,|r-e_0|\}.
+$$
+
+On the three intervals $[0,d_0]$, $[d_0,e_0]$ and $[e_0,\infty)$, the minimum inside braces is respectively $\min(2r,d_0-r)$, $\min(r-d_0,e_0-r)$ and $\min(2,r-e_0)$. After multiplication by the prefactor each rising branch remains increasing and each falling branch remains decreasing. The maxima occur at $r=d_0/3$, $r=1$ and $r=3+C$, with gaps $2d_0S/\sqrt{9S^2+d_0^2}$ and the two terms in the displayed maximum. The first is no larger than the third, as $(1-C)/(10+8C)\le1/(10+6C)$. The second exceeds the third precisely for $C>2/3$, by the factorization $6C^3+14C^2-8=2(C+1)(3C-2)(C+2)$. The strict deterministic scalar error radius is $\Delta_*/2$. The fixed Fejér readout retains at least $c\Delta_*$ spacing when the same registered lag conversion is used. The mixed receiver is the dot product of the tested native direction with $aH_j(q_D)+bH_k(q_D)$, a classical combination of the two calibrated reference vectors.
+
+A single fixed setting can cover a known finite height band in the right-corner calibration above. For $h\le H$, use $b/a=12H^2$ and $a=(1+144H^4)^{-1/2}$. Then $r\ge3(1+C)$ since $S/(1+C)=\tan\theta=1/(4h^2)$. The two folded classes report at least $3a$ and at most $-3a$, while the reference and S-arc classes give $a$ and $-a$. The worst pairwise gap between classes, even with different heights for the folded candidates, is exactly $2a$. As $H$ increases this has order $H^{-2}$, which is also the best possible order by the optimum at height $H$. With no upper height bound, the folded contrasts approach $(1,0)$ and every unit projection has zero infimum spacing.
+
+**Four classes with two fixed lags.** `MODEL` Fix the same known $\theta$ for the four-class calibration. Each experiment supplies its own repeatable reference $q_0$ and the same oriented right-$i$ phase convention, so the candidate is $q_0e^{i\beta}$ in that experiment. On each trial choose a native pure-right reference setting with probabilities independent of the candidate class. Retain only a comparator bit whose click probability is the squared fidelity for that setting. Use it to select $s(-2)$ or $s(2)$ as above, with an independent spectral draw and the same cutoff $Q\ge4096$.
+
+`ARGUED` A pure-right catalogue word has central left factor and a Hurwitz unit as its right factor, so the reference ray is $[q_0 v]$ with $v$ in the twelve projective Hurwitz classes. For a unit $v=v_0+v_i i+v_j j+v_k k$, the real squared fidelity is $(v_0\cos\beta+v_i\sin\beta)^2$. Thus the axial settings give $(1\pm X)/2$ or zero, and the octant settings give $(1\pm Y)/4$, with $(X,Y)=(\cos2\beta,\sin2\beta)$. Each setting alone has a collision. The identity and the word $(1,1001,1)$ give the positive $X$ and $Y$ coefficients. Applying that word twice gives $[q_0u^2]=[q_0\bar u]$ for the negative $Y$ coefficient. Addresses $(1001,2310)$ give the pair $(u\bar u,gu)=(1,i)$, where $g=(1+i+j-k)/2$, so the ray $[q_0i]$ supplies the negative $X$ coefficient. Consequently the possible coefficients of $p=p_0+aX+bY$ are exactly the convex hull $2|a|+4|b|\le1$. [Frozen normalization of the twelve representatives](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)
+
+By sign symmetry and rescaling to the boundary, maximize the gap with $a,b\ge0$ and $2a+4b=1$. The axes have zero gap. For $a,b>0$ and $r=Sb/a$, use the same three intervals in $r$ as for the unit projection. The minimum probability gap is the same minimum of four terms multiplied by $S/(2S+4r)$. Each increasing branch has numerator $mr-k$ with $m>0$ and $k\ge0$, so it still increases after division by $2S+4r$. The decreasing and positive constant branches still decrease. The three interval maxima therefore occur at $r=d_0/3,1,3+C$. The optimal minimum gap is
+
+$$
+G=\max\left\{\frac{(1-C)S}{3S+2(1-C)},\frac{CS}{2S+4},\frac{S}{S+6+2C}\right\}.
+$$
+
+At a maximizing ratio, choose $[q_0]$ with probability $2a$ and $[q_0u]$ with probability $4b$. The bit has mean $a+b+aX+bY$. The four Fejér score means have minimum spacing $D_Q G$, where the classical RH calibration above gives $D_Q\ge4c$. A common absolute error bound on the reported means allows unique classification exactly when it is less than $D_QG/2$. At equality the midpoint of a closest pair is compatible with both classes.
+
 Use [the transverse Cayley calibration in the Poisson preparation section](ch03-s04-poisson-preparations-and-clock-readouts.md). Let the detector receive $z=1/2+u+ih$, with known $h>0$ and real-coordinate offset $u$. Put $A=h^2+1/4$, $a=\sqrt A$, and $m=a/2$. Substituting the angular offset from that calibration into the two Hopf contrasts gives the complex record
 
 $$
@@ -137,7 +203,49 @@ $$
 
 The unshifted and shifted denominators are at most $21H^2/4$ and $33H^2/4$ respectively, and $h+k\ge2H$. Put $\delta=\max(|x-x'|,|y-y'|)$ and $s=\max(|u-v|,|h-k|)$. The two identities give $s\le390H^2\delta$. Each scalar reading has both partial derivatives bounded by $1/H^2$ in magnitude, giving $\delta\le2s/H^2$. Together the bounds give inverse error amplification of order $H^2$. Each pair of phase coordinates has chord distance between $2$ and $\pi$ times the corresponding absolute scalar difference. Apply the earlier fixed-window $R_Q$ at $Q\ge4096$ to each of the four Hopf coordinates, using the independently prepared signed zero spectrum. The same secant bounds transfer this order to the four expected scores.
 
+**Inversion at the critical shift.** In the same height box put $a=u/H$, $e=1/(4H^2)$, $A=(h/H)^2+e$, and $s=|\tau|/H$. Reflecting both the offset and the shift lets us take the shift positive. Normalized scalar differences are $H$ times the original ones. The normalized readings are $X=a/(A+a^2)$ and $Y=(a-s)/(A+(a-s)^2)$. The previous exceptional fiber becomes $A=a(s-a)$. It misses the box for $s<2+e$, meets the single corner $(1,1+e)$ at $s=2+e$, and contains an arc in the box for $s>2+e$. Thus global injectivity on the box holds exactly for $0<s\le2+e$.
+
+Set $\alpha=2+e-s\ge0$, $d=\max(|\Delta a|,|\Delta A|)$, and $\delta=\max(|\Delta X|,|\Delta Y|)$. For $0<s\le2+e$ the secant determinant is $sM_s$, where $M_s=A+a^2-sa$ is evaluated at either endpoint. The critical margin is $M_{2+e}=(A-1-e)+e(1-a)+(1-a)^2$. The larger endpoint margin $M_s$ is at least $(\alpha+d(e+d))/40$. The denominators and adjugate entries are uniformly bounded on the normalized box, so $\delta\ge s d[\alpha+d(e+d)]/80000$. To attain this order, use the pair $(a,A)=(1-t,1+e)$ and $(1,(1+e)/(1-t)-t)$ for $0<t\le1/4$. The first readings coincide, and $d=t$ and $\delta\asymp st[\alpha+t(e+t)]$. At the critical shift $|\tau|=2H+1/(4H)$ the small-error inverse modulus has order $\min\{(\delta/e)^{1/2},\delta^{1/3}\}$, with constants uniform for $H\ge1$. [Uniform secant bound and equal-first-reading witness](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7282277800)
+
+The same elimination handles any two distinct normalized shifts. Let $m$ be their midpoint and $q>0$ their half-separation. The only possible fiber with more than one point lies on $A=q^2-(a-m)^2$. Set $L=\operatorname{dist}(m,[-1,1])^2$ and $U=(1+|m|)^2$. There is a nontrivial fiber when $q^2$ lies strictly between $1+e+L$ and $4+e+U$. The upper endpoint also gives two coincident corner reports when $m=0$. The other boundary cases retain injectivity. A third distinct shift refines the exceptional fiber. Its reading along that fiber has a derivative of fixed nonzero sign, so the next common calibration distinguishes the proxy inputs that shared the two prior readings. [Classification for two shifts and a third calibration](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7282342399)
+
 With access to the full complex Cayley preparation, [three Hopf coordinates](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-full-cayley-hopf-preparation) give the exact chord and recover both coordinates.
+
+**Resolution of the critical line.** `ARGUED` On the height box $|u|\le H,\ H\le h\le2H$, compare $u=0$ with $|u|\ge\delta$, where $0<\delta\le H$. Classical RH puts the actual nontrivial zeros in the first class. The second class uses complex test coordinates. For a known preparation scale $\lambda>0$, put $A=4H^2+\lambda^2/4$. The shortest full Hopf chord between the classes joins the top-edge points $(0,2H)$ and $(\pm\delta,2H)$. At fixed $u$, the chord numerator is at least $\lambda|u|$ and both denominator factors are largest at the common top height. Euclidean report error strictly below half the shortest chord permits certain discrimination. At equality, the two states can share their midpoint report.
+
+Retain the third coordinate and the component of the first two coordinates along the unit axis $(\lambda/2,-2H)/\sqrt A$. These two readings attain the full report's threshold $\lambda\delta/[2\sqrt{A(A+\delta^2)}]$. The optimal scale is $\lambda=2[4H^2(4H^2+\delta^2)]^{1/4}$, giving threshold $\delta/(2H+\sqrt{4H^2+\delta^2})$. For one axis, the third coordinate is optimal and scale optimization gives threshold $\delta/(2\sqrt{4H^2+\delta^2})$. Its optimality follows from the two top-edge alternatives with opposite signs of $u$. For a finite set of measured heights, the sharp threshold uses the nearest pair drawn from the two restricted classes. [Proof of two-axis separation, the optimal scalar axis, and the nearest critical-line height](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7284699543)
+
+**Estimating height on the critical line from one coordinate.** Take $u=0$ and a continuous height prior $h\in[H,2H]$. For two heights separated by $Hd$ with $0<d\le1$, the largest guaranteed report gap over all scales and unit axes is $2d/(4-d)$. The largest spherical chord for the top-edge heights $H(2-d),2H$ bounds that gap from above. At $\lambda=2H\sqrt{4-2d}$, this pair has equal $j$ coordinates. Along $k$, it also minimizes the gap at this separation across the entire band. The midpoint of the extreme compatible heights gives the exact worst-case error $\min\{H/2,2H\epsilon/(1+\epsilon)\}$ for report error at most $\epsilon$. For a known budget $\epsilon\le1/3$, choose the scale with $d=4\epsilon/(1+\epsilon)$. The best fixed design for minimum secant gain uses $\lambda=4H$ along $k$ and reaches $1/(2H)$. For actual zeta zeros, the worst-case height error of a given instrument is half the largest separation between zeros that can share a report. [Scale optimum and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285122865)
+
+`ARGUED` For a finite zero dictionary at fixed $\lambda$, explicitly assume classical RH, $H_{\mathrm{RH}}$. Set $s=\lambda/2$ and write the critical-line Hopf pair as $W(h)=((h^2-s^2)/(h^2+s^2),2sh/(h^2+s^2))$. Let $D$ be the nonempty set of oriented chords $d=W(y)-W(x)$ satisfying $y-x\ge\Delta>0$. The optimal minimum single-axis report gap is
+
+$$
+\max_{\sigma\in\{-1,1\}^{D}}\operatorname{dist}\bigl(0,\operatorname{conv}\{\sigma_d d:d\in D\}\bigr).
+$$
+
+For a unit readout axis, choose $\sigma_d$ according to the sign of each chord projection. The resulting convex hull has distance from the origin at least equal to the minimum absolute projection. Conversely, if the nearest point $q$ of a signed convex hull is nonzero, its supporting inequality gives $(q/|q|)\cdot\sigma_d d\ge|q|$. For finitely many nonzero chords, some axis avoids all perpendicular directions, so the optimal gap is positive and the two quantities are equal.
+
+If the angular span of the chords is at most $\pi/2$, all pairwise chord inner products are nonnegative. Write the nearest point of the all-positive convex hull as $q=\sum_d a_d d$, with $a_d\ge0$ and $\sum_d a_d=1$. Expanding the squared norm gives $|\sum_d a_d\sigma_d d|^2\le|q|^2$, and the vector on the left belongs to the corresponding signed convex hull. The all-positive choice therefore attains the maximum. The direction of its nearest point is an optimal readout axis, and at most two chords determine that point.
+
+For a general height band $[H,KH]$ with $K>1$, put $\theta(h)=2\arctan(s/h)$. Each chord direction is the average of its endpoint angles minus $\pi/2$, so the angular span is at most $w=\theta(H)-\theta(KH)$. Since
+
+$$
+\tan(w/2)=\frac{(K-1)Hs}{KH^2+s^2}\le\frac{K-1}{2\sqrt K},
+$$
+
+the all-positive convex hull criterion holds at every preparation scale when $K\le(1+\sqrt2)^2$. The band with $K=2$ above satisfies this condition and has angular span less than $\pi/4$.
+
+This height-ratio threshold is sharp over arbitrary finite height dictionaries. Normalize to $H=1$ and choose $s=\sqrt K$ and heights $1,1+e,K-Ke,K$, with $e>0$ sufficiently small and $\Delta=e$. Set $A=W'(1)$ and $B=KW'(K)$. The two short chords are $eA+O(e^2)$ and $eB+O(e^2)$. By $|W'(h)|=2s/(h^2+s^2)$, the vectors $A,B$ have equal length $r$. Their angle is now precisely $w>\pi/2$. Let $v$ be their unit angle bisector and choose a perpendicular unit axis $t$ with $t\cdot A=-t\cdot B=b=r\sin(w/2)>0$. The common limit $L=W(K)-W(1)$ of the long chords points along $v$. On the normalized axis of $t+3be\,v/|L|$, the absolute projections of both short chords are $be+O(e^2)$, while the four long chords have projections $3be,2be,4be,3be$ up to $O(e^2)$. The all-positive convex hull contains the midpoint of the two short chords, whose norm is $r\cos(w/2)e+O(e^2)$. Since $\sin(w/2)>\cos(w/2)$, the optimal single-axis gap strictly exceeds the all-positive convex hull distance for sufficiently small $e$. This counterexample uses a geometric height dictionary. [Signed convex hull derivation and sharp threshold at fixed scale](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286807162)
+
+For $H=26$, $\lambda=104$ and $\Delta=26/5$, there are seven positive ζ zeros in the band. The best scalar gap is about $0.1372184$, determined by the chords from $\gamma_6$ to $\gamma_8$ and from $\gamma_8$ to $\gamma_{10}$. The shortest full chord is about $0.1374820$. Since two reports can coincide when their gap is at most twice the error bound, absolute report error $0.0687$ allows a pair at least $5.2$ apart to share a report for every single-axis choice. The full Hopf report with Euclidean error at most $0.0687$ distinguishes every such pair. [Convex hull proof and interval verification](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285878669)
+
+If the scale can be tuned, this dictionary reaches the same optimal gap with either instrument. At $\lambda=2\sqrt{\gamma_8\gamma_{10}}$, the $k$ axis attains the largest full chord possible for the pair $(\gamma_8,\gamma_{10})$. All the other qualifying pairs have larger scalar gaps at this scale. This gives the common optimum of about $0.1384897$. [Optimal scale and verification](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286004183)
+
+A different band retains a strict gap even when both instruments can tune their scales. For $H=31$ and $\Delta=48/5$, the ten positive ζ zeros from $\gamma_5$ to $\gamma_{14}$ give 24 qualifying pairs. At the best full-report scale $\lambda\approx103.92184$, the chords of $(\gamma_{10},\gamma_{14})$ and $(\gamma_8,\gamma_{11})$ tie for shortest length, about $0.1996281$. Each chord is shorter on its respective side of this crossing. For a single axis, the same two chords bound the convex hull distance at every scale in an interval containing the optimum. Outside that interval, one of the two chord lengths gives a smaller bound. The convex hull distance attains its maximum, about $0.1991618$, at $\lambda\approx103.30499$. At report error $399/4000$, a complete report at its best scale distinguishes all qualifying pairs. Every single-axis setting admits a shared report. [Strict separation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286158566) · [Full-report optimum](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286234373) · [Single-axis optimum](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286346919)
+
+For any finite dictionary with at least one qualifying pair, the best full-report scale is unique. The reciprocal squared minimum chord length is the maximum over the qualifying pairs of $(p+x^2+y^2+x^2y^2/p)/(4(y-x)^2)$, with $p=(\lambda/2)^2$. This maximum is strictly convex and diverges at both ends of $p>0$. At its minimizer, a shortest chord $d_*$ can serve as the single axis without losing separation exactly when every qualifying chord $d$ satisfies $d_*\cdot d\ge\|d_*\|^2$. Two distinct shortest chords already force a loss because their lengths and directions together determine their endpoint pairs.
+
+Over a two-to-one height band, the best single-axis gap always retains at least $2\sqrt2/3$ of the best full-report gap. The axis at the center of the chord directions gives this guarantee at the best full-report scale. The factor is sharp over finite height dictionaries. For heights $1,1+e,2-2e,2$ with cutoff $\Delta=e$, the optimized full gap is $(2\sqrt2/3)e+O(e^2)$ and the optimized scalar gap is $(8/9)e+O(e^2)$ as $e\downarrow0$. The two short end chords control these limits. [Equality criterion](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286488954) · [Sharpness calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286554760)
 
 ## 3.4.1.1.9.2 What phase resolution survives as the arc shrinks? {#readout-ou-native-frame-phase-gram}
 
@@ -321,7 +429,19 @@ $$
 \frac{\Delta_h^2 H(m)}h=\frac{\Lambda(m)}m.
 $$
 
-If each of the three readings of $U$ has absolute error at most $\delta$ and the analytic background is known exactly, the recovered value has error at most $4\delta/h$. Endpoint errors $+\delta$ and midpoint error $-\delta$ attain the bound. Narrowing the window isolates a single prime power and amplifies fixed-amplitude sample errors by an explicit factor.
+If each of the three readings of $U$ has absolute error at most $\delta$ and the analytic background is known exactly, the recovered value has error at most $4\delta/h$. Endpoint errors $+\delta$ and midpoint error $-\delta$ attain the bound.
+
+**Equal slope jumps and different clock levels (four actual zeros, `MODEL / ARGUED / CERT`).** Assume classical RH. Fold conjugate zero pairs onto the positive ordinates. The reference probability law $p_0$ gives $\gamma$ mass $w_\gamma=2m_\gamma/[M(1/4+\gamma^2)]$, where $m_\gamma$ is its multiplicity and $M=2+\gamma_{\rm E}-\log(4\pi)$ is the total reciprocal-square mass over both signs. Use the four positive-ordinate enclosures of radius $10^{-6}$ centered at $14.134725,21.022040,25.010858,30.424876$. For these four ordinates $\gamma_j$ put $c_j=(4\gamma_j^2-1)/(4\gamma_j^2+1)$ and $d_j=1/\prod_{k\ne j}(c_j-c_k)$. Set $b_j=d_j/\sum_k|d_k|$. Write $w_j=w_{\gamma_j}$. Add $\tau b_j$ at these four sites and retain every other weight to obtain the model preparation $p_\tau$. For the comparison choose distinct $\tau,\sigma$ in $(-\min_{b_j>0}w_j/b_j,\ \min_{b_j<0}w_j/(-b_j))$, so all masses stay positive. [Classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Ordinate enclosures](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+
+Quadratic interpolation gives $\sum_j b_j c_j^k=0$ for $k=0,1,2$. The first three normalized Li readings, defined as the means of $(1-T_n(c))/(1-c)$ for Chebyshev polynomials $T_n$, therefore agree for every $\tau$. In a calibrated Hopf frame the tilt gives $(r,0,c)$ and a quarter turn about the third axis gives $(0,r,c)$, where each sampled ordinate $\gamma$ gives $c=(4\gamma^2-1)/(4\gamma^2+1)$ and $r=\sqrt{1-c^2}$. Assign $p_\tau$ to the first route and $p_\sigma$ to the second. The axial squared projection has the same mean on both routes. A labelled window along the first axis reads $\mathbb E_{p_\tau}r^2>0$ on the first route and zero on the second.
+
+In log-time $y=\log x$, read $F_\tau(y)=\mathbb E_{p_\tau}\cos(\gamma y)$. The integrated explicit formula gives $F_0$ from $U(e^y)$ with the constant and trivial-zero corrections. At $y=\log(p^k)$ its derivative jumps by $\log p/(M\sqrt{p^k})$. The added term $\tau B(y)$, with $B(y)=\sum_j b_j\cos(\gamma_j y)$, is smooth, so every slope jump agrees. At $\log 2$ the ordinate enclosures give $-0.270735<B(\log 2)<-0.270731$. With the reference level and $B(\log 2)$ calibrated, an absolute clock error of at most $\eta$ gives an error below $3.7\eta$ in $\tau$ for $\eta>0$. [Integrated explicit formula](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) · [Derivation and interval check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7284810974)
+
+A compactly supported window can also read four short-arc directions independently. In logarithmic coordinates, put mass $\Lambda(n)/\sqrt n$ at each of $\pm\log n$. Suppose the total duration of the two legs is one of $jh$ for $j=1,2,3,4$, and the right trigram aligns the two orthogonal probe readings so that their signs agree. Write $d_j$ for the probability mass with positive direction minus that with negative direction at the $j$th duration. The single-step reference chooses an independent fair sign at the same duration. Use the kernel $W(t/h)/h$ with $W(u)=(1-(u/r)^2)_+^4$ and $r=1/4$. At $\log p+ih$, take the two-step reading minus the single-step reading and multiply by $2h\sqrt p/\log p$. The coefficient of $d_j$ contributed by the central prime $p$ is exactly $W(i-j)-W(i+j)=\mathbf1_{i=j}$. The normalization accounts for the weight of the central prime.
+
+Let $\Delta_-,\Delta_+$ be the distances from $\log p$ to the nearest other log prime-power site on each side in the two-sided measure, including the negative sites. Starting from scale zero, all four readings equal their respective $d_i$ exactly while $h\le\min\{\Delta_-/(3+r),\Delta_+/(8+r)\}$. Throughout this range each window receives only the central prime's contribution. The denominators come from the two extreme offsets $1-4$ and $4+4$. At $p=127$ the first site to enter is $128=2^7$ on the right. At $p=257$ it is $256=2^8$ on the left. The normalized linear readout of the short-arc directions then has condition number one. Window width also determines the bandwidth needed to reproduce it using the RH explicit formula. At a fixed center, truncating to $|\gamma|\le B/h$ for $B\ge2$ gives a normalized zero tail of $O_p(\log(2+B/h)/B^3)$ by four integrations by parts and the zero count in unit frequency intervals. [Compact windows, neighboring prime powers and the frequency cutoff](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7279752537)
+
+The four directions can still be read separately when the sampling positions are known only to a fraction of the bin spacing. Suppose both preparations are measured at $\log p+(i+b_i)h$, with each $|b_i|\le E<1/2$. Give the window a flat top of height one on $|u|\le E$ and let it vanish for $|u|\ge1-E$. If $h\le\min(\Delta_-/4,\Delta_+/9)$, only the central prime can contribute. Bin $i$ lands on the flat top, while every other bin lies at least $1-E$ from the center. The four readings therefore still give the individual $d_i$. Half a bin is the sharp limit for four independently positioned samples. With alternating shifts of plus and minus half a bin, the first two samples coincide and so do the last two. This leaves at most two independent readings for the four direction masses. Even knowing that the first sign is fair can leave different direction distributions with identical data. [Flat-top windows, an exact half-bin collision and the cost in bandwidth](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7280129512)
 
 ### 3.4.1.1.9.5.3 The prime-power jump clock {#ou-prime-power-jump-clock}
 
@@ -767,3 +887,100 @@ $$
 Uniform frames therefore identify $\Re F$ by differentiating $zG_0(z)$. They cannot distinguish the spectral law from its sign reflection. The tilt gives $\Im F(z)=(z^2\Im G_\eta(z))'/(\eta z)$. This recovers the complete characteristic function whenever the scans cover every positive $z$. Continuity suffices for these integral inversions.
 
 Near zero, [the full-spectrum cusp for the Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) gives $1-G_0(z)=(A/4)z[\log(1/z)+B+1/2]+O(z^2\log^2(1/z))$. The paired-ordinate derivative $\mu$ gives $\Im G_\eta(z)=\eta\mu z/3+o(z)$. These conclusions compare the same geometric angle and the same signed spectral law. The observation requires calibrated frame labels and a real lift of the geometric phase. A source of sign information is the controlled orientation bias.
+
+`ARGUED` Do the Riemann zeros supply a right angle between consecutive steps? Use the Cayley phase $z_\gamma=(\rho-1)/\rho$ of the chapter's frozen criterion, where $\rho=1/2+i\gamma$. Under classical RH every $z_\gamma$ lies on the unit circle. Take each positive ordinate with multiplicity and record $V_n=(1-z_\gamma^n)_{\gamma>0}$ with the real inner product on complex coordinates. Pairing conjugate zeros identifies the classical Li coefficient as $\lambda_n=\|V_n\|^2$. On the unit circle $|1-z^n|\le n|1-z|$, and $\lambda_1=\sum_{\gamma>0}|\rho|^{-2}=M/2$, with $M$ the mass in the chapter's Fejér bound. Thus these vectors have finite squared norm. The Guinand–Weil explicit formula also gives the Li coefficients an arithmetic expression. [Bombieri and Lagarias](https://websites.umich.edu/lagarias/doc/bombieri.pdf)
+
+The first step is $V_1$ and the second increment has coordinates $z_\gamma(1-z_\gamma)$. The steps have equal length. Their angle $\psi$ satisfies
+
+$$
+2\cos\psi=\frac{\lambda_2}{\lambda_1}-2,\qquad
+4\lambda_1-\lambda_2=\sum_{\gamma>0}|\rho|^{-4}.
+$$
+
+Expand $|1+z_\gamma|^2=4-|\rho|^{-2}$ term by term to get the second identity. The first positive ordinate $\gamma_1>14$ puts the ratio $\lambda_2/\lambda_1$ strictly between $4-(1/4+\gamma_1^2)^{-1}$ and $4$. Evaluation from the completed $\xi$ function gives a ratio of about $3.9984$ and an angle between $2^\circ$ and $3^\circ$. In this spectral readout two advances of the same Cayley phase meet at an acute angle. Interpreting them as two physically orthogonal operations requires a map from geometric frames to the spectral increments. [First zero ordinates](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+`ARGUED` How can the squared displacements $\lambda_n=\|V_n-V_0\|^2$ from a common origin resolve individual zeros? Each consecutive increment has squared length $\|V_{n+1}-V_n\|^2=\lambda_1$, since each coordinate of $V_{n+1}-V_n$ differs from the corresponding coordinate of $V_1$ by the unit factor $z_\gamma^n$. Let $\theta_\gamma=\arg z_\gamma\in(0,\pi)$. Place mass $m_\gamma/(2\lambda_1|\rho|^2)$ at each of $\pm\theta_\gamma$, where $m_\gamma$ is the multiplicity, and list each distinct positive ordinate once. This gives a symmetric probability measure $\mu$. Take $\lambda_0=0,\ t_0=1$. For $n\ge1$ the cosine addition formula gives
+
+$$
+t_n=\frac{\lambda_{n+1}-2\lambda_n+\lambda_{n-1}}{2\lambda_1}
+=\int\cos(n\phi)\,d\mu(\phi).
+$$
+
+At a test angle $\theta\in(0,\pi)$ form the following reading from the first $N$ Li coefficients $\lambda_1,\ldots,\lambda_N$.
+
+$$
+A_N(\theta)=\frac{1+2\sum_{n=1}^{N-1}(1-n/N)t_n\cos(n\theta)}{N}.
+$$
+
+It integrates the squared modulus of the geometric sum $N^{-1}\sum_{j=0}^{N-1}e^{ij(\phi-\theta)}$ against $\mu$. The integrand equals one at $\phi=\theta$, tends to zero elsewhere, and is bounded by one. Hence $A_N(\theta)\to\mu(\{\theta\})$. At a positive-mass angle the ordinate is $\gamma=\tfrac12\cot(\theta/2)$ and its multiplicity is $2\lambda_1(1/4+\gamma^2)\mu(\{\theta\})$. The Li coefficients thus give both the preceding two-step angle and, with the full sequence available, the individual zeros with multiplicity.
+
+The finite window has a checkable error bound. If every other support point has circular distance at least $\delta>0$ from the test angle, the sine quotient for the geometric sum gives $0\le A_N(\theta)-\mu(\{\theta\})\le(1-\mu(\{\theta\}))/(N^2\sin^2(\delta/2))$. If every nonconstant normalized moment also has absolute measurement error at most $\epsilon$, the additional window error is less than $\epsilon$ for $\epsilon>0$. The Cayley angles of high zeros accumulate at zero, so the angular resolution required depends on the target.
+
+`ARGUED` If one direct spectral reading has this Cayley angle law $\mu$, can it equal the sum of two independent, identically distributed, direction-symmetric half-step phases? Addition on the circle is modulo $2\pi$, so the requirement is $\mu=\nu*\nu$ with $\nu$ invariant under sign reversal. All the mass of $\mu$ lies on countably many nonzero angles. Zero angle is only an accumulation point and $\mu(\{0\})=0$. If the atoms of $\nu$ have total mass $a$, the atoms of its convolution square have total mass exactly $a^2$. Indeed, convolution of an atomless component with any probability measure stays atomless. The required $\nu$ would therefore be purely atomic. Any positive-mass atom $x$ would have $\nu(\{-x\})=\nu(\{x\})>0$ by symmetry, forcing $(\nu*\nu)(\{0\})>0$, a contradiction.
+
+The zero-angle test also applies to independently drawn identically distributed half-steps added with opposite signs, since two copies of the same atom can cancel. If both steps retain the same spectral label, draw $\Theta\sim\mu$ and take $\Theta/2$ twice. Each marginal reading is symmetric and the sum equals $\Theta$ exactly. A two-step apparatus can thus reproduce the entire circular law by using memory. Matching individual durations or a single harmonic mean supplies less information than the asserted distributional identity.
+
+`ARGUED` Can two independent half-steps with different, possibly asymmetric laws reproduce one Cayley reading? Keep the circular law normalized by the Li coefficient above. Its support consists of the phases $\pm\theta_\gamma$ and their limit point $0$. Its only accumulation point is $0$, because a bounded height contains only finitely many nontrivial zeros and $\theta_\gamma\to0$ as $\gamma\to\infty$. This support property already restricts independent decompositions.
+
+Let the closed supports of two independent increments on the circle be $A,B$. The support of their sum is exactly $A+B$. For any $a\in A,b\in B$ and any neighborhood of $a+b$, take neighborhoods of $a,b$ small enough that their sum lies inside it. Independence gives positive probability to the pair. The converse follows because $A+B$ is compact and contains the sum almost surely. If $A+B$ is the infinite support above, at least one factor support is infinite. Suppose it is $A$, and choose an accumulation point $a_*$ of $A$. Every $b\in B$ gives an accumulation point $a_*+b$ of $A+B$. Uniqueness of the accumulation point forces all $b$ to coincide. Thus every exact independent two-step model has one deterministic phase and the other law is determined up to a fixed rotation. The argument uses only support and allows multiple zeros. An apparatus that gives both stages genuine phase fluctuations needs dependence between the stages to realize this law.
+
+`ARGUED` When both half-steps are calibrated to the principal half-angle $\Theta/2$, how many readings return exactly to zero after erasing the label and redrawing independently? Write $p_\gamma=m_\gamma/(\lambda_1|\rho|^2)$ for the combined probability of the two signs. Two independent half-angles sum to zero exactly when they came from the same ordinate with opposite signs. Principal half-angles lie in $(-\pi/2,\pi/2)$, so wrapping gives no additional cancellations. The zero-angle probability is
+
+$$
+P_0=\tfrac12\sum_{\gamma>0}p_\gamma^2
+\ \ge\ \frac{1}{2\lambda_1^2(1/4+\gamma_1^2)^2}>\frac1{50}.
+$$
+
+The last step uses only $\lambda_1<0.024$ and $\gamma_1<14.2$, giving the first pair total probability $p_{\gamma_1}>1/5$. Retaining the same label and sign on both half-steps gives total angle $\Theta$, whose zero-angle probability is zero. Thus the two total-phase laws have total variation distance at least $P_0$. An instrument with finite angular resolution can compare frequencies in $[-h,h]$. As $h\downarrow0$ the difference between the two ideal window probabilities tends to $P_0$. Assigning that difference to a particular finite width requires controlling the weight of the high zeros inside the window.
+
+`CERT` Retention of the same label on two half-steps can be tested at fixed angular resolution. Record whether the total phase lies in a window centered at zero with half-width $0.0005$ radians. Allow a circular distance error of at most $0.000002$ radians in the final phase. For the two preparations specified here, independent redraws hit the window at least one percentage point more often than shared labels.
+
+Let $\widehat\gamma_j$ be the $j$th positive ordinate in Odlyzko's table, with stated accuracy $3\times10^{-9}$. Put $w_j=[0.023096(1/4+(\widehat\gamma_j+3\times10^{-9})^2)]^{-1}$. This bounds the combined mass of both signs of entry $j$ from below since $\lambda_1<0.023096$. The first $1500$ ordinates are distinct and below $1981$, so each Cayley angle exceeds $0.000502$. With a shared label these readings stay outside the window even under the largest allowed shift toward zero. With independent redraws, opposite signs of the same entry among the first eight always hit. Rounding each $w_j$ down to a multiple of $10^{-12}$ gives the following hit probability bounds:
+
+$$
+P_{\rm shared}\le 1-\sum_{j=1}^{1500}w_j<0.023501,\qquad
+P_{\rm independent}\ge \tfrac12\sum_{j=1}^{8}w_j^2>0.033570 .
+$$
+
+The first bound allows every remaining zero to hit, and the second uses only known cancellation events. Both inequalities also cover systematic shifts within the stated error budget. [Odlyzko's zero table and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+`CERT` How many independently prepared runs suffice to distinguish the two predictions in this window experiment? Draw fresh labels for each run, retain the angular error bound above, and let $M$ count the hits. In $3000$ runs classify $M\ge85$ as independent redrawing on the two legs and any smaller count as retention of one label. The two misclassification probabilities are below $0.0490$ for classifying retention as redrawing and $0.0473$ for classifying redrawing as retention. With $5898$ runs and the decision rule $M\ge167$ for redrawing, the respective bounds drop to $0.00970$ and $0.00997$.
+
+Independence is required across preparations of zero labels. The instrument's angular errors may be correlated across runs as long as each satisfies the stated bound. Under retention, a hit must come from a label outside the first $1500$ entries. Under redrawing, choosing opposite signs of the same entry among the first $8$ always produces a hit. These label events bound the hit indicator from above and below, respectively, on each run. Let $B(n,p)$ denote a binomial random variable. For a threshold $k$, the two misclassification risks are bounded by $\Pr[B(n,0.023501)\ge k]$ and $\Pr[B(n,0.033570)< k]$. Direct summation of the binomial tails gives the displayed numerical bounds for the two specified preparations.
+
+`ARGUED` The expected cosine of the total phase also distinguishes the two half-step preparations. Let $\Theta$ have the symmetric Cayley law normalized by the Li coefficient, and set $Y=\cos(\Theta/2)$ and $c_*=\cos(\theta_1/2)>0$. With the same label and sign on both halves, the mean cosine is $S=\mathbb E\cos\Theta=\lambda_2/(2\lambda_1)-1$. For independent redraws symmetry and the cosine addition formula give mean $I=(\mathbb EY)^2$. With $v=1-S$ and $u=1-\mathbb EY$,
+
+$$
+v=2\mathbb E[(1-Y)(1+Y)],\qquad
+\frac v4\le u\le\frac{v}{2(1+c_*)},\qquad I-S=v-2u+u^2 .
+$$
+
+Since $c_*\le Y\le1$, the difference satisfies $I-S\ge vc_* /(1+c_*)>0$. This comparison assumes direction symmetry, the same principal half-angle law for both stages, and a calibrated cosine readout. Substituting the preceding numerical value of $\lambda_2/\lambda_1$ and using $c_*>28/\sqrt{785}$ from $\gamma_1>14$ gives a mean difference of about $0.000402$. This harmonic measurement requires no choice of a narrow window around zero angle. Its mean resolution is set by the size of the contrast.
+
+`ARGUED` Once the marginal reading on each stage has been calibrated to the same principal half-angle law, the exact mean cosine of the total phase determines whether the stages retain the same signed label almost surely, for any joint law with those marginals. Repeated independent preparations can estimate this mean. Let $X,Y$ be the signed principal half-angles, with $|X|,|Y|\le\theta_1/2$. Write $\Delta=\mathbb E\cos(X+Y)-S$, where $S=\mathbb E\cos(2X)=\mathbb E\cos(2Y)$ is the reading with a shared label and sign. The sum identity for two cosines gives
+
+$$
+\Delta=\mathbb E[\cos(X+Y)(1-\cos(X-Y))]
+\ \ge\ \cos(\theta_1)\,\mathbb E[1-\cos(X-Y)] .
+$$
+
+The support gives $\cos(\theta_1)>0$. Consequently $\Delta=0$ holds exactly when $X=Y$ almost surely. The identifiable label here is a signed ordinate. Multiple zeros at the same ordinate give a single angle reading. For any $0<d\le\theta_1$ the same identity gives
+
+$$
+\Pr(|X-Y|\ge d)\le\frac{\Delta}{\cos(\theta_1)(1-\cos d)} .
+$$
+
+In a finite preparation with labels separated by at least $d$, this controls the probability of different labels. For the full spectrum the half-angles of high zeros approach one another, and the bound controls mismatches of angular size at least $d$. Applying it to an apparatus requires separate checks of both marginal laws and the total-phase readout.
+
+Condition on the principal half-angles of the first two conjugate pairs. If the absolute error in the measured sum is strictly below half the smallest gap between a matched and a mismatched sum, one bit reveals whether the labels match. The conditional Li weights then determine the exact minimum mutual information for each allowed mismatch probability. [Finite-label derivation](appendix-a-cayley-label-information.md#ou-cayley-four-label-information)
+
+`ARGUED` Can one common phase offset on the second Cayley increment make it orthogonal to the first at every zero? For a positive ordinate write $\theta_\gamma=2\arctan(1/(2\gamma))$. With offset $\beta$ the normalized real overlap seen by label $\gamma$ is $\cos(\theta_\gamma+\beta)$. Let $\theta_1$ be the Cayley angle of the first positive ordinate. All positive angles lie in $(0,\theta_1]$ and accumulate at zero, so
+
+$$
+\inf_\beta\sup_{\gamma>0}|\cos(\theta_\gamma+\beta)|
+=\sin(\theta_1/2)=\frac{1}{\sqrt{1+4\gamma_1^2}}.
+$$
+
+On the angle circle modulo $\pi$, the set where the absolute cosine is at most $b$ is an interval of total width $2\arcsin b$. Containing the first and limiting angles, separated by $\theta_1<\pi/2$, gives the lower bound. Centering the interval with $\beta=\pi/2-\theta_1/2$ attains it. The residual is about $0.03535$. The first zero has zero overlap for either orientation of the quarter turn. Choosing the positive quarter turn sets $\beta=\pi/2-\theta_1$ and gives the second zero score $(1+\cos(\theta_2+\beta))/2\approx0.51158$. The negative quarter turn sets $\beta=-\pi/2-\theta_1$ and gives the complementary score $0.48842$. A single-label right angle gives $1/2$ in either orientation.
+
+`CERT` Native gates give a signed control for the experiment. Addresses $(1,330)$ in order implement $q\mapsto qi$ and $(91,30030)$ implement $q\mapsto-qi$. At $q=j$ the routes end at $-k$ and $k$. They have the same standard Hopf direction and a sign-sensitive spinor comparison distinguishes them. To reproduce the same oriented quarter turn on every zero increment one can use the label-dependent offset $\pi/2-\theta_\gamma$. Putting the spectral labels and the native spinor experiment on a common phase reference is an additional physical calibration.

@@ -112,6 +112,158 @@ It is zero at $s=0$ and equals one at $s=1$. Setting $D_s=1/2$ gives $ab s^2+(5a
 
 Under adversarial absolute errors, no finite adaptive sequence of finite positive scales gives a uniform inverse over all $a>0$. Fix any error bound $\varepsilon>0$. Follow the proposed protocol on a record consisting entirely of unit products. This selects a finite list of scales. At each of them both $W_s(a)\to1$ as $a\downarrow0$ and $W_s(a)\to1$ as $a\to\infty$. Thus the very same record is within $\varepsilon$ of the predictions for arbitrarily small and arbitrarily large radii. The argument allows each scale to depend on all the earlier recorded products. On a specified compact subinterval of $a>0$, three distinct fixed scales do have a uniformly continuous inverse, by exact injectivity and compactness.
 
+`ARGUED` Complementary S-arcs can separately probe spatial variation of transport curvature and clock rate. Center the disk at the origin, with $e$ along the ordered diameter and $n$ pointing toward the upper half within the plane. Set $r=pR,s=(1-p)R$. Draw an upper semicircle of radius $r$ on the left and a lower one of radius $s$ on the right. Suppose the signed unwrapped loop phase $P_p$ integrates a curvature density $k$ over the upper half-disk minus the upper left half-disk plus the lower right one. Let $C$ be the full disk flux. For a positive scalar clock density $w$, let $D_p$ be the outer semicircle's $\int w\,ds$ minus the two inner arc integrals. Write $D_p^\pi$ for the same measurement after a half turn about the center. Local phase transport and the scalar timing law are independently calibrated physical assumptions.
+
+Put $m=1-p$ and form $Q=P_p+P_m-C$ and $W=(D_p+D_m-D_p^\pi-D_m^\pi)/2$. Suppose $k,w$ are three times continuously differentiable, with third derivative operator norms bounded over the disk by $M_k,M_w$. Then
+
+$$
+|Q-rsR(\pi\partial_e k+4\partial_n k)|\le\pi M_k R^5/15,\qquad
+|W-4R^2\partial_n w|\le2\pi M_w R^4/3 .
+$$
+
+The derivatives are evaluated at the center. Central inversion takes one split's phase region to the disk complement of the other, so the integration weight for $Q$ is odd and bounded by one in magnitude. Either split has area first moment $rsR(\pi e/2+2n)$. For the clock, the signed arclength first moment of $D_p$ is $4sR\,n$. The half turn removes all even terms. Integrating the cubic Taylor remainder over the disk or the arcs gives the error bounds. If each phase and timing measurement has absolute error at most $\epsilon,\eta$ respectively, add $3\epsilon,2\eta$ to the respective bounds. A further quarter turn supplies the orthogonal directional measurements.
+
+`ARGUED` Can a positive clock density $w$ and a measured phase curvature density $k$ describe length and parallel transport for the same local metric? Requiring the clock to measure $w\,ds$ gives $g=w^2(dx^2+dy^2)$. Assume additionally that the phase measures Levi-Civita rotation of an oriented tangent frame, with calibrated sign and gain. Take the positive-loop rotation flux to equal Gaussian curvature times metric area. On a simply connected disk the loop readings are compatible exactly when
+
+$$
+k=-\Delta\log w .
+$$
+
+Indeed the Gaussian curvature is $-w^{-2}\Delta\log w$ and the area form is $w^2dx\,dy$. If the equality holds, the two connection forms differ by a closed form on the disk, hence by an exact differential, giving equal phase around every loop. Conversely, if fluxes agree on all sufficiently small disks, division by disk area and passage to the limit give pointwise equality. Open-path phases also require endpoint frames. [Conformal curvature equation](https://arxiv.org/pdf/0801.2866)
+
+In the Hopf chart of §38.18, $k(z)=2/(1+|z|^2)^2$. A compatible clock is $w_*(z)=(1+|z|^2)^{-1/2}$. All compatible positive clock densities are $w_*e^h$ with $\Delta h=0$, since the logarithms of any two solutions differ by a harmonic function. If radial symmetry on a disk centered at the origin and smoothness at the center are also required, a radial harmonic function must be constant. Then $w(0)=1$ uniquely selects $w_*$. A constant planar clock density gives zero metric curvature, while the chart's Hopf flux is everywhere positive. Independently calibrated timing and phase transport can realize these two observations together.
+
+For the radial solution $w_*$, compare an outer semicircle of radius $R$ centered at the origin with the inner pair. Fix $0<p<1$ and set $r=pR,s=(1-p)R$. The arclength integral of $|z|^2$ is $\pi R^3$ on the outer arc and $\pi R(r^2+s^2)$ on the inner pair. Integrating $w_*=1-|z|^2/2+O(|z|^4)$ gives outer time minus inner time equal to $-\pi p(1-p)R^3+O(R^5)$. This timing reading distinguishes the radial common metric from constant planar speed.
+
+`ARGUED` Multiplying the local clock density by the exponential of a harmonic function preserves the curvature flux density $-\Delta\log w$. Can timing determine the phase gain without knowing this factor? Suppose $w>0$ is $C^3$ on a neighborhood of the closed disk $|z|\le\rho$ and satisfies $-\Delta\log w=2g/(1+|z|^2)^2$. At each boundary center $x$ take the outward unit normal $n$. Time the outward and inward semicircles of radius $r$ with the same scalar clock $w\,ds$, obtaining $T^+,T^-$. Both diameters run parallel to the boundary tangent there. Set
+
+$$
+G_r(x)=\frac{\pi(T^--T^+)}{2r(T^-+T^+)},\qquad
+\lim_{r\downarrow0}\frac{1}{2\pi\rho}\int_{|x|=\rho}G_r(x)\,ds
+=\frac{g\rho}{1+\rho^2}.
+$$
+
+Expand the density at paired points. Even powers cancel in the numerator, giving $(T^--T^+)/(4r^2)=-\partial_n w+O(r^2)$. The sum satisfies $(T^-+T^+)/(2\pi r)=w+O(r^2)$. Compactness and a positive lower bound make $G_r=-\partial_n\log w+O(r^2)$ uniform on the boundary. By the divergence theorem the integral of this limiting outward-normal reading is the phase curvature flux through the disk. Integrating the specified radial curvature density gives the displayed identity. A harmonic factor leaves this mean unchanged. For $g>0$ at least one boundary point $x$ therefore satisfies $\lim_{r\downarrow0}G_r(x)>0$. The unnormalized time difference itself tends to zero as $O(r^2)$. Whether a single physical clock obeys both the curvature equation and this arc-length timing rule requires experimental calibration.
+
+`ARGUED` The complete circle of mirrored readings also determines the harmonic part of the clock in the disk. Put $G(\theta)=\lim_{r\downarrow0}G_r(\rho e^{i\theta})$ and write $\langle f\rangle$ for uniform angular average in $\theta$. Measure the absolute clock density $w(0)$ at the center. The boundary mean gives $g=(1+\rho^2)\langle G\rangle/\rho$. At radius $0<s<\rho$ and azimuth $\phi$,
+
+$$
+\log\frac{w(se^{i\phi})}{w(0)}
+=-\frac g2\log(1+s^2)-2\rho\sum_{m\ge1}
+\frac{(s/\rho)^m}{m}\,\langle G(\theta)\cos m(\theta-\phi)\rangle .
+$$
+
+The function $\log w+(g/2)\log(1+|z|^2)$ is harmonic. Its outward normal derivative on the boundary is $\langle G\rangle-G$. In the angular Fourier expansion, multiplying each nonconstant mode $m$ of this derivative by $(\rho/m)(s/\rho)^m$ gives the corresponding mode of the interior harmonic function. The center reading supplies the constant term.
+
+Suppose the normalized root mean square error in $G$ is at most $\epsilon$ and the center calibration is exact. The largest pointwise error in the displayed log ratio is then $\epsilon$ times
+
+$$
+\sqrt{\left[\frac{1+\rho^2}{2\rho}\log(1+s^2)\right]^2+
+2\rho^2\sum_{m\ge1}\frac{(s/\rho)^{2m}}{m^2}}.
+$$
+
+This is the norm of the linear functional taking boundary data to that point, by orthogonality of the constant and cosine modes. An error proportional to its integral kernel attains the bound. When only boundary differences are measured, an independent absolute reading supplies the overall timing scale.
+
+What can one boundary circle determine when the curvature profile is unknown? Choose a smooth $\psi$ supported in a small patch in the interior, away from the center. Changing the density from $w$ to $we^\psi$ preserves the center calibration, an entire boundary collar and all sufficiently small mirrored semicircle readings there. The curvature flux density of the common metric changes from $k$ to $k-\Delta\psi$. If the original $k$ has a strictly positive lower bound on the patch, a small perturbation also preserves positivity.
+
+`ARGUED` The same instrument can scan a family of concentric circles. Let $G(s,\theta)$ be the limiting normalized reading of a radially outward and inward pair of semicircles centered at $se^{i\theta}$ as their radius tends to zero. For every smooth positive scalar clock density, integrating $G=-\partial_s\log w$ along one ray gives
+
+$$
+\log\frac{w(re^{i\theta})}{w(0)}=-\int_0^rG(s,\theta)\,ds .
+$$
+
+If every reading has error at most $\epsilon$, the error in the log ratio at this point is at most $r\epsilon$. This bound is attained along the positive real axis by adding $\epsilon x$ to $\log w$. If transport additionally obeys the common metric law $k=-\Delta\log w$, the angular average of its curvature flux density at radius $r>0$ is
+
+$$
+\langle k(r,\cdot)\rangle=\frac1r\frac{d}{dr}\bigl(r\langle G(r,\cdot)\rangle\bigr).
+$$
+
+This follows by applying the divergence theorem and differentiating the disk flux with respect to its radius. Recovery of curvature is more sensitive to measurement error. Add the smooth radial perturbation $u_N(r)=\epsilon(1-\cos(Nr))/N$ to the log density, with $N$ a positive integer. Every limiting mirror reading changes by at most $\epsilon$, while the curvature flux density at the center changes by $-2\epsilon N$. Inferring precise local phase curvature from clock measurements therefore requires additional spatial resolution or regularity information.
+
+`ARGUED` Can a semicircular probe of a single fixed radius recover a spatially varying clock rate? Assume the scalar timing law $w\,ds$, a known radius $r>0$, and scanning over the entire plane by changing the center $x$ and the outward direction $n$. Let $A(x,n)$ be the duration of the semicircle facing $n$, divided by $\pi r$. Average over uniformly distributed directions, retaining a scalar $C=\langle A\rangle_n$ and a vector $V=(\pi/2)\langle n A\rangle_n$. If $e$ denotes a unit radial direction on the circle, then $C=\langle w(x+re)\rangle_e$ and $V=\langle e\,w(x+re)\rangle_e$. Each point lies in half the orientations, and the integral of the orientation vector $n$ over those directions points along $e$.
+
+Subtract a known constant background and suppose the density perturbation is square integrable. A plane wave at spatial frequency $\xi\ne0$ has multipliers $J_0(s)$ and $iJ_1(s)\xi/|\xi|$ in the two channels, where $s=r|\xi|$. The first is the circular mean of the complex exponential. Differentiating this mean along the wave direction yields the vector channel. With the sum of squared channel errors, the gain is $D(s)=\sqrt{J_0(s)^2+J_1(s)^2}$. At a frequency where the full-circle mean vanishes, the directional reading still responds. Indeed $J_0'=-J_1$, and uniqueness for the Bessel equation excludes a common positive zero. Thus the complete scan determines the density in this model. [Circular integral](https://dlmf.nist.gov/10.9.E1) · [Recurrence](https://dlmf.nist.gov/10.6.E2)
+
+For a perturbation supported in $|\xi|\le B$ in frequency space, the optimal $L^2$ error amplification in inversion is exactly $1/D(rB)$. The identity $J_1'=J_0-J_1/s$ gives $(D^2)'=-2J_1^2/s$, so the weakest response occurs at the band edge. Concentrating a perturbation's spectrum near the edge approaches this constant. At large $rB$ the amplification is asymptotic to $\sqrt{\pi rB/2}$. This calculation uses absolute semicircle durations with their centers and orientations retained. The ratio of mirrored durations alone loses the overall scale. [Large-argument expansion](https://dlmf.nist.gov/10.17.E3)
+
+`ARGUED` Four orientations can test the common metric even when the clock's harmonic factor is unknown. Fix $0<p<1$ and replay the experiment in four successive quarter-turn orientations about one center. Let $\overline D_R$ be the mean of the four outer-minus-inner durations. For a four-times continuously differentiable clock density $w$,
+
+$$
+B:=\lim_{R\downarrow0}\frac{2\overline D_R}{\pi p(1-p)R^3}=\Delta w .
+$$
+
+At each displacement $z$ the four Taylor expansions cancel their odd powers. Their average quadratic term is $|z|^2\Delta w/4$, independent of orientation. The preceding difference of arclength second moments is $2\pi p(1-p)R^3$, giving the formula. Integrating the fourth-order remainder along the arcs gives $O(R^5)$, leaving $O(R^2)$ bias in the scaled reading.
+
+At the same center absolute timing gives $w_0=\lim_{R\downarrow0}T_{\rm outer}/(\pi R)>0$, and the preceding $W$ in two orthogonal orientations gives $g=\nabla w$. The timing prediction for the local curvature flux density is consequently
+
+$$
+k_{\rm clock}=\frac{|g|^2}{w_0^2}-\frac{B}{w_0}.
+$$
+
+It can be compared at the same point with the loop phase reading $k_{\rm phase}=\lim_{R\downarrow0}C/(\pi R^2)$. The squared gradient matters here. Even with $k_{\rm phase}>0$, a harmonic factor making $|g|^2>w_0^2k_{\rm phase}$ permits a positive mean timing difference. At the chart origin take $w=w_*e^{cx}$. Then $w_0=1$, $|g|^2=c^2$ and $B=c^2-2$, while phase curvature stays at $2$. The sign of the timing difference alone cannot decide common-metric compatibility. The combined timing readings give a pointwise test.
+
+`ARGUED` On the entire Hopf base sphere, can unit fiber phase still be identified with unit tangent rotation? Add the point at infinity to the plane chart and require a smooth positive timing metric in the same conformal structure. Fix the orientation and suppose the tangent rotation on each small loop is a constant $g$ times its Hopf flux. With the chapter's calibration the Hopf flux on the disk of radius $R$ is $2\pi R^2/(1+R^2)$ and its total on the sphere is $2\pi$. Gauss–Bonnet gives total curvature $4\pi$ for a smooth metric on the sphere, forcing $g=2$. The signed fluxes can be unwrapped on small patches and summed so the winding is retained. [Gauss–Bonnet on the sphere](https://u.math.biu.ac.il/~katzmik/egreglong.pdf)
+
+This gain is attainable. With $w(z)=c/(1+|z|^2)$ for $c>0$, one has $-\Delta\log w=4/(1+|z|^2)^2=2k$. In the chart $\zeta=1/z$ the length density is again $c/(1+|\zeta|^2)$, so the metric extends smoothly across the second pole. The ratio of any other compatible positive density to this one is a global smooth positive function whose logarithm is harmonic on the sphere and hence constant. The global assumptions leave only a time scale to calibrate. The earlier local unit-gain radial solution $w_*$ has length density asymptotic to $1/|\zeta|$ at the second pole, precluding a smooth extension there.
+
+In this sphere model the tangent rotation has angle magnitude $2\Phi_R(p)$. Native addresses $30030,6006$ in this section already give the cosine and sine of this doubled angle, so the rotation modulo $2\pi$ can be read from two return probabilities. For the horizontal lift convention $e^{-i\Phi_R(p)}$ the corresponding oriented conjugation rotation is $-2\Phi_R(p)$, with direction fixed by frame convention. Identifying tangent rotation with physical timing or spacetime transport requires an additional physical calibration.
+
+`ARGUED` Which readings agree for direct and orthogonally broken geodesics in the metric selected by global phase compatibility? The density $c/(1+|z|^2)$ gives the round sphere of radius $s=c/2$. Take an isosceles right spherical triangle with physical leg length $\ell$, and write $\alpha=\ell/s<\pi/2$. The direct side has length $d=s\arccos(\cos^2\alpha)$. Measuring time by $T(L)=-K\log\cos(L/s)$ with $K>0$ gives $T(d)=2T(\ell)$. At the same time, the angle magnitude through which the tangent frame rotates around the triangle is its spherical excess
+
+$$
+E=2\arctan\!\left(\tan^2(\alpha/2)\right)
+=\frac{\ell^2}{2s^2}+O((\ell/s)^4).
+$$
+
+The formula follows from the spherical half-area formula or by taking the scalar triple product of the three unit vertex vectors divided by one plus their three pairwise inner products. This gives $\tan(E/2)=\sin^2\alpha/(1+\cos\alpha)^2$. Even when the logarithmic times agree exactly, the relative Hopf phase has magnitude $E/2$. At a common constant speed $v>0$, the sum of the leg times minus the direct time is $\delta=(2\ell-d)/v=(2-\sqrt2)\ell/v+O(\ell^3/(vs^2))$. Both comparisons use shortest geodesic arcs on the same sphere.
+
+Feed this time difference, in fixed common units, to the chapter's full symmetric Poisson zero spectrum under classical RH, retaining the same zero on both routes. With the short-delay expansion $1-\Re F(t)\sim(A/2)|t|\log(1/|t|)$ and fixed $s,v$, the constant-speed mean cosine loss obeys
+
+$$
+\lim_{\ell\downarrow0}
+\frac{1-\Re F(\delta)}{\ell\log(s/\ell)}
+=\frac{A(2-\sqrt2)}{2v}.
+$$
+
+The same instrument gives zero loss with the logarithmic timing above. Thus constant-speed timing and geometric frame phase have different observable scales as these arcs shrink. Identifying the readouts with one physical time requires an additional conversion law.
+
+`ARGUED` The globally compatible sphere clock also gives a direct test on the original planar S-arc and outer semicircle of §38.18. These prescribed chart curves have length measured by $c\,|dz|/(1+|z|^2)$. Set $r=pR,s=(1-p)R$ and denote the inner-pair to outer duration ratio by $H$. The outer duration is $\pi cR/(1+R^2)$. On an inner semicircle the denominator has the form $1+r^2+s^2\pm2rs\cos\theta$. Integrating its reciprocal over a half turn gives $\pi/\sqrt{(1+R^2)(1+(r-s)^2)}$ for either sign, by the substitution $\tan(\theta/2)$. Consequently
+
+$$
+H=\sqrt{\frac{1+R^2}{1+R^2x^2}},\qquad x=1-2p .
+$$
+
+Every interior split takes longer on the broken route. The symmetric split uniquely maximizes the ratio at $\sqrt{1+R^2}$, and the ratio tends to one toward either endpoint. A constant-speed planar clock gives ratio one at every split.
+
+Let $\xi=(P_p-P_{1-p})/(P_p+P_{1-p})$ with both oriented unwrapped fluxes measured at the same gain. Substituting the complementary flux formula above gives $\xi=xH$. This phase ratio and one duration ratio recover
+
+$$
+p=\frac{1-\xi/H}{2},\qquad R^2=\frac{H^2-1}{1-\xi^2}.
+$$
+
+For interior splits at $R>0$ one has $H>1$ and $|\xi|<1$, so the inverse is unique. Conversely every pair in this range gives an admissible radius and split. The flux ratio removes a common phase gain and the duration ratio removes $c$. An absolute outer duration then calibrates $c$ through its formula. At the degenerate endpoints, $H=1$ and $|\xi|=1$, and these two ratios lose the radius information.
+
+`ARGUED` In the chapter's Cayley calibration $R=|(\rho-1)/\rho|$, the two observable ratios obey an elimination identity. Write $\rho=\beta+i\gamma$, exclude $\rho=0,1$, and use an interior split and the preceding spherical clock in the same native experiment. For every such spectral parameter,
+
+$$
+H^2+\xi^2-2=(R^2-1)(1-\xi^2)
+=\frac{1-2\beta}{|\rho|^2}(1-\xi^2).
+$$
+
+The first equality follows from the radius inversion formula and the second from the difference of the two squared complex moduli. Classical RH therefore places the readings for every nontrivial zero on the arc $H^2+\xi^2=2$, $H>1$, for every interior split. Within the calibrated model, agreement with the circle at even one interior split for a given parameter implies $\beta=1/2$. This single-point criterion tests consistency of the selected parameter and observed ratios. The constant-speed planar clock gives $H=1$ and changes the test.
+
+Write $\mathcal E=H^2+\xi^2-2$. At fixed $R$ the magnitude $|\mathcal E|$ is maximized by the symmetric split $p=1/2$, where $\xi=0$. For $R=1$ every split gives zero. If both ratios have absolute measurement error at most $\epsilon$, then $|\widehat{\mathcal E}-\mathcal E|\le 2\epsilon(H+|\xi|)+2\epsilon^2$. On the RH arc one has $H+|\xi|\le2$. For an artificially displaced off-line parameter the residual is suppressed by $|\rho|^{-2}$, so greater precision is needed at higher spectral frequencies to resolve the same horizontal displacement.
+
+### How can we time the Hopf fiber? {#ou-native-fiber-clock-readouts}
+
+The Hopf map $H(q)=qi\bar q$ projects a whole fiber circle to one point. Fix the standard horizontal distribution and a horizontal length scale $a$, so the base sphere has radius $a/2$. How can we measure the fiber scale $b$? Starting at $1$, apply addresses $(15,6,6,10)$. Join successive signed spinors by short round great-circle arcs and traverse them all at the same metric speed $v>0$. The first two steps pass through $j$ to $-1$, tracing one great circle on the base in time $T_H=\pi a/v$. The last two steps return through $-i$ to $1$ while the base reading stays at $i$. With a homogeneous Berger metric their duration divided by $T_H$ equals $b/a$. [Paths and timings for three four-gate circuits](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-circuits)
+
+If the fiber scale varies over the base as a positive function $f$, the same mixed circuit measures $f(i)/a$. To test whether the metric is round everywhere, fix any one native gate and vary the starting spinor and the direction of a short arc. If the gate preserves all short-arc times at every input, then $f=a$ throughout the base. [Length distortion under a native gate](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-distortion)
+
+To confine the experiment to a neighborhood of one pole, set $w=\sqrt{1-r^2}$ with $0<r<1$ and apply gate $30030$ three times starting at $w+ri$. All three arcs shrink as $r$ tends to zero. In units of the duration of a horizontal arc of the same angle, the circuit time tends to $1+\sqrt{2(1+\kappa_0^2)}$, where $\kappa_0=f(i)/a$. Local readings thus calibrate the fiber clock at the pole. [Three-gate timing and calibration at finite radius](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-shrinking)
+
+Now prepare $w-ri$ over the same base point. For each preparation repeat gate $30030$ three times in one run and gate $910$ three times in another, using the same arc and speed calibration. If $\kappa=f/a$ is three times continuously differentiable, the time differences between the two preparations give directional derivatives along $j-k$ and $j+k$. Together they determine the gradient at the pole. The time differences are of order $r^2$, which sets the timing precision needed to resolve the gradient. [Gradient inversion and measurement error](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-gradient)
+
 ### What is preserved after repeated S-arcs? {#ou-s-arc-repeated-observations}
 
 `ARGUED` Which equal-arrival S-arcs have the same labeled frame returns as the outer semicircle? Use the same endpoint calibration for both and compare their relative fiber multiplier $e^{-i\Phi_R(p)}$ with the identity. The complete labeled return data have root-mean-square difference $|\sin\Phi_R(p)|/\sqrt8$. In one traversal with $0<p<1$ the difference can vanish only at $\Phi_R=\pi$, since $0<\Phi_R<F_R<2\pi$. This occurs for exactly one fraction if $a=R^2>1$, namely

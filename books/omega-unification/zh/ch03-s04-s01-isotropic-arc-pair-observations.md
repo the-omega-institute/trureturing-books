@@ -584,7 +584,7 @@ $$
 
 `ARGUED` 在带宽 $L\ge2$，只要一项同钟比较的均方差对所有读数都精确，就确定了整个 $V_{2L}$ 的 Haar 矩。对这里的有理闭路和固定圆角闭路，两项均方差之和也确定整个 $V_{2L}$。带宽一时，九个外部指定的等权标架可复现两项比较能量，同时保留一个非零的一阶矩。
 
-对同一字长的有理原生闭路，旋转矩阵的模 $4$ 和模 $3$ 约束给出 $\log N\ge(2+2\log24-o(1))L$，其中 $N$ 为等权预备次数，重复也计入。对只记录总能量的有理闭路实验，有限次数的整除条件也能取到 $J=L$。经典黎曼猜想提供用有限高度零点实现指定门词的条件。[精确能量、Haar 矩与同钟预备次数](appendix-a-rational-orthogonal-gates.md#ou-s3-native-exact-energy-moments)
+令 $B=2L$，并按重复次数计入等权前缀总数 $N$。二项式矩给出 $\log N\ge B\log B-O(B)$（有理闭路）和 $\log N\ge\tfrac{1}{8} B\log B-O_{K,D}(B)$（固定 $m=2$ 的圆角闭路）。同一字长的有理前缀还满足更强的二进与三进整除条件。[二项式矩与制备次数](appendix-a-rational-orthogonal-gates.md#ou-s3-native-padic-binomial) · [固定字长的同余障碍](appendix-a-rational-orthogonal-gates.md#ou-s3-native-fixed-depth-preparation-obstruction)
 
 ### 带轴圈正则性的一步近似等价 {#ou-s3-one-choice-regularity}
 
@@ -863,6 +863,16 @@ $$
 ### 选择坐标以确定单个旋子的转动 {#ou-adaptive-hopf-coordinate-recovery}
 
 若每次读出都在同一旋子的新副本上进行，两条已标定的门指令就能把有符号的霍普夫读数化为转动矩阵的一个坐标。依次选取探针轴时，五项自适应坐标足以确定单个输入的转动矩阵，旋子由此确定到整体符号 $q\sim -q$。 [带标签卦门的旋子读出：坐标选择、误差估计与四项反例](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-labeled-gate-spinor-readout)
+
+### 无向霍普夫读数的口径阈值 {#ou-unoriented-hopf-layer}
+
+`ARGUED` 固定两根不平行的单位虚轴 $n,m$，并设终点旋子位于已知极角层 $q=\cos c+u\sin c$，其中 $0<c<\pi/2$、$\lVert u\rVert=1$。仪器分别报告 $qn\bar q$ 与 $qm\bar q$ 所张成的无向直线，保留两根轴的标签。这一读出在整个极角层上单射，当且仅当 $c<\pi/4$。
+
+若 $q,r$ 的报告相同，则 $\bar q r$ 的共轭旋转保持两条输入直线。非恒等且转角不为 $\pi$ 的空间旋转只有一条实不变直线，因此不同终点只能相差半转。半转保持其轴上的向量，并反转垂直平面内的向量。若 $n,m$ 不正交，半转轴只能沿 $n\times m$。若两轴正交，半转轴可沿 $n$、$m$ 或 $n\times m$。恒等旋转的两种旋子提升为 $\pm1$，而固定的正实部排除了 $r=-q$。
+
+对于任一允许的单位半转轴 $w$，有 $r=\pm qw$。由 $\operatorname{Re}(qw)=-\sin c\,(u\cdot w)$，可选出同层的 $r$ 当且仅当 $|u\cdot w|=\cot c$。当 $c<\pi/4$ 时该式无解。等号处取 $u=w$，而 $c>\pi/4$ 时可在满足该式的锥面上取 $u$。两种情形都给出不同的同层终点和相同的报告。对于满足 $\cos c=\cos^2 a$ 的两段等长正交弧，首次出现歧义的单段角长为 $a=\arccos(2^{-1/4})$。
+
+第三根带标签的无向轴可以消除所有这些歧义。例如，取 $n=(1,0,0)$、$m=(1,1,0)/\sqrt2$，再取第三轴 $(1,1,1)/\sqrt3$。绕前两轴的共同法线半转会把第三轴送到另一条直线。若三根轴彼此正交，绕任一坐标轴的半转仍会保留全部三条直线。[无向轴读数的半转分类与口径推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285708663)
 
 ## 双门时钟等价与霍普夫输运 {#ou-hopf-clock-equivalence}
 
