@@ -59,6 +59,58 @@ Applying the same count to the full phase space normalizes the frequency of each
 
 The count also controls height conditional on the word. A subinterval of half-width at least $a/H$ still has bandwidth $H-O(\log H)$, so the same estimate applies with its own center and width. A shorter subinterval fits inside one of half-width $a/H$, whose count is $O(ma\log T/H)$. Divide by the count for $E$ in the parent window. On every subinterval, the probability of the rescaled height $(\gamma-U)/a$ conditional on $E$ then differs from uniform probability on $[-1,1]$ by $O(2^d/H+1/\log T)$, uniformly in the word.
 
+### Gate Words and Harmonic Readings at the Same Zero {#ou-poisson-word-phase-harmonic}
+
+`ARGUED` Assume classical RH. Sample one zero in the finite height interval $I$, with equal weight per analytic occurrence, and use the same ordinate $\gamma$ to determine a complete gate word $E$ and a harmonic reading. For a prime $p$ in the alphabet and a position $0\le j<d$, let $f(x)=\cos(2\pi\,2^j x_p)$, where $x_p=\gamma\log p/(2\pi)\bmod 1$. If the folded coordinate for $p$ is in bin $[n/2^d,(n+1)/2^d]$, the conditional mean on $E$ is
+
+$$
+\mathbb E_I[f\mid E]
+=\frac{2^d}{\pi\,2^j}
+\left[
+\sin\!\left(\pi\,2^{j-d}(n+1)\right)
+-\sin\!\left(\pi\,2^{j-d}n\right)
+\right]
++O\!\left(\frac{2^d}{H}+\frac1{\log T}\right).
+$$
+
+First apply the squared Fejér jitter to the Poisson phase distribution at width $w$. The box boundary strips control changes in the word indicator, with expected cost $O(m2^d/H_w)$ for $m=64^{-d}$. On the original event, the Lipschitz constant $2\pi\,2^j$ and the first absolute moment of the jitter bound the change in the harmonic by $O(m2^j/H_w)$. The smoothed density is uniformly $1+O(1/\log T)$. Thus the Poisson expectation and the Haar integral differ by $O(m(2^d/H_w+1/\log T))$.
+
+To return to the sharp height window, apply the inner and outer kernel bounds to the nonnegative weight $(1+f)/2$. Its contribution outside the window is bounded by the broad Poisson count of the same word. Double the weighted count and subtract the unweighted word count to recover the signed reading, then divide by the word count in the window. The Haar conditional law is uniform in the folded coordinate. Integrating $\cos(\pi\,2^j u)$ over the prescribed bin gives the main term.
+
+At $j=d-1$, the main term is exactly $2/\pi$ times the terminal gate sign for that prime. Reading the harmonic and the word at the same zero therefore retains the terminal sign in the conditional response even as the word frequencies approach uniformity.
+
+The absolute value of the terminal reading has the same limiting law for every word. For any $0\le z\le1$, the condition $|f|\le z$ selects a subinterval whose length is $(2/\pi)\arcsin z$ times the original folded bin length. Apply the box estimate to this shortened event. Every side is still $O(2^{-d})$, so the boundary strips give a uniform absolute error $O(m2^d/H_w)$ even when the selected subinterval shrinks to zero. When recovering the sharp height cutoff, the broad Poisson count of the full word bounds the contribution from outside the window. Dividing by the word count in the window gives
+
+$$
+\Pr_I\{|f|\le z\mid E\}
+=\frac{2}{\pi}\arcsin z
++O\!\left(\frac{2^d}{H}+\frac1{\log T}\right).
+$$
+
+### The Joint Law of Local Height and the Six Terminal Readings {#ou-poisson-word-terminal-joint-law}
+
+`ARGUED` Keep classical RH, the same height window, and bandwidth $H\ge C2^d$. Write $Y=(\gamma-U)/a$ and $Z_p=|\cos(2\pi\,2^{d-1}x_p)|$ for the six terminal magnitudes. For a prescribed word $E$, any subinterval $J$ of $[-1,1]$, and thresholds $0\le z_p\le1$,
+
+$$
+\Pr_I\{Y\in J,\ Z_p\le z_p\text{ for every }p\mid E\}
+=\frac{|J|}{2}\prod_{p}\frac{2}{\pi}\arcsin z_p
++O\!\left(\frac{2^d}{H}+\frac{1}{\log T}\right).
+$$
+
+The terminal magnitude is monotone on each folded bin. The six thresholds each select a subinterval of relative length $(2/\pi)\arcsin z_p$. The intersection still consists of finitely many boxes, each with side lengths at most the original width. The strip estimate gives the same absolute error $O(m2^d/H)$, where $m=64^{-d}$. A height subwindow of half-width at least $a/H$ can use the narrow Poisson estimate with a bandwidth loss of $O(\log H)$. A shorter subwindow fits inside one of half-width $a/H$, where the original word count bounds it by $O(m a\log T/H)$. Dividing by the word count in the parent window proves the joint law.
+
+Partition height into $M_0$ intervals and each $Z_p$ into $M_p$ intervals. Given $E$, the total variation distance between the seven bin labels and their counterparts under the product law is
+
+$$
+O\!\left(\frac{M_0+2^d\sum_p M_p}{H}+\frac1{\log T}\right).
+$$
+
+To control all phase labels together at a fixed Poisson center, add squared Fejér jitter and switch one coordinate at a time. A label can change only near one of the $O(M_p)$ boundaries in that coordinate. The other five coordinates still pass the original word's interval tests, possibly translated. Use their original widths in the box bound and use the displacement width for the coordinate that switches. Averaging over the jitter bounds the total error across the phase labels by $O(m2^d\sum_p M_p/H)$. The smoothed density differs from the Haar density by an integrated error of $O(m/\log T)$ over the word.
+
+For the height labels, use the same narrow kernel with $b=a/H^2$ and boundary margin $\Delta=a/H$. Integrate over the Poisson centers in $I$ and use the center's height label. For an ordinate in the window at distance greater than $\Delta$ from every height boundary, the narrow kernel assigns $O(b/\Delta)$ mass to a different height bin or outside $I$. The word counts within $\Delta$ of the boundaries give a combined upper bound of $O(M_0 m\Delta\log T)$. The same boundary count handles ordinates outside $I$ within $\Delta$ of its endpoints. For the remaining ordinates outside $I$, comparison with the broad kernel gives a total contribution of $O((ab/\Delta)m\log T)$. Normalization by the actual word count makes the height error $O(M_0/H)$.
+
+Keep the sign of each reading and quantize its magnitude. The six signs give the terminal 64-gate label, with the nonnegative convention at a cosine tie. The relative frequency estimate for each complete word gives the same total variation bound for the joint law of the full word and the labels against the model with uniform words and independent product magnitudes and local height. In that model, conditional on the terminal gate, the first $d-1$ gates are independent of these labels. Using only the height label, the six terminal signs and the six magnitude labels, the best probability of recovering the entire prefix therefore differs from $64^{1-d}$ by at most the stated total variation bound.
+
 ### Matching Prescribed Words to Target Heights {#ou-poisson-word-target-heights}
 
 `ARGUED` Under RH, the argument term gives a sharper multiplicity bound. In the Riemann–von Mangoldt formula, the jump of the argument term $S(t)$ at an ordinate $\gamma$ equals the analytic multiplicity. Apply the conditional bound $|S(t)|=O(\log T/\log\log T)$ to both one-sided limits to obtain a uniform multiplicity bound of $O(\log T/\log\log T)$ in the window. [Carneiro, Chandee, and Milinovich, Theorem 1](https://arxiv.org/pdf/1503.00955)
@@ -72,3 +124,11 @@ $$
 For sufficiently large fixed constants $C,C'$, every row can be assigned a distinct stable ordinate within $2h$ of its target. Choose the nearest point to the target in $[U-a+h,U+a-h]$ as the center and use half-width $h$. The resulting interval contains the target, lies in $I$, and stays within $2h$ of the target. The stable count in this interval is at least a constant times $h64^{-d}\log T$. Dividing by the multiplicity bound leaves at least $R$ distinct candidates in every such interval. For each word, assign rows in sequence and choose an unused candidate each time. The stable phase events for different words are disjoint, so those assignments also use distinct ordinates.
 
 With a complete list of stable ordinates for one word, a proposed tolerance $\eta$ has an exact test. Sort that word's targets as $y_1\le\cdots\le y_k$. A distinct matching exists precisely when each interval $[y_i-\eta,y_j+\eta]\cap I$ has at least $j-i+1$ candidates. Necessity follows because every target in this run must be matched within the interval. For sufficiency, each target's neighborhood is a contiguous block in the sorted candidate list, and both ends move monotonically with the target. If a subset violates Hall's condition, split the union of its neighborhoods into contiguous blocks. Some block has fewer candidates than targets assigned to it. For the smallest and largest indices $i,j$ of those targets, the candidate interval is exactly that contiguous block, which violates the count condition. The condition for a single target rules out empty neighborhoods.
+
+### Verifying a Matching with Isolating Intervals {#ou-poisson-word-isolating-interval-match}
+
+`ARGUED` Suppose the ordinates are supplied as sorted, disjoint isolating intervals $[\ell_j,u_j]\subset I$. First check the six phase images of each interval. For prime $p$, take the phase $\gamma\log p/(2\pi)\bmod 1$ and then the folded coordinate $2\operatorname{dist}(\gamma\log p/(2\pi),\mathbb Z)$. If all six folded images lie in the middle halves of the specified intervals, the candidate belongs to the stable part of that word.
+
+At tolerance $\eta$, a candidate interval contained in $[y-\eta,y+\eta]$ certifies a match for every possible ordinate in that interval. Intersection with the tolerance window leaves a match possible. Both relations admit the same greedy check. Process targets in increasing order. Among unused candidates, discard intervals whose left endpoint is below $y-\eta$, and take the first remaining interval if its right endpoint is at most $y+\eta$. A discarded interval also fails for every later target. If the right endpoint of the first remaining interval exceeds the upper tolerance, so do the right endpoints of all later intervals. For intersection, discard intervals whose right endpoint is below $y-\eta$, and require the first remaining interval to have left endpoint at most $y+\eta$.
+
+Both checks use monotone endpoints. If a feasible assignment gives an earlier target a later candidate and a later target an earlier candidate, swapping them preserves both endpoint inequalities. Thus any feasible assignment can be put in order. In an ordered assignment, the first target can take the earliest eligible candidate while leaving all subsequent assignments available. Induction proves completeness of the greedy check. With $k$ targets and $n$ sorted candidates, each check uses $O(k+n)$ comparisons. Success of the containment check certifies one assignment for all ordinates in the supplied intervals. Failure of the intersection check rules out a match for any realization in the candidate list. In the remaining cases, the isolating intervals can be refined.
