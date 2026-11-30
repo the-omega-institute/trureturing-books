@@ -316,6 +316,41 @@ $$
 
 在仓库根目录运行 `python3 books/omega-unification/replay/native-summed-moment-rank.py`，复算两个有限带宽的秩。
 
+### 从迹读数恢复共同共轭类 {#ou-s3-native-common-conjugacy}
+
+`ARGUED` 两条相对旋转 $d,e$ 共用一个标架，且 $e=g^{-1}dg$，所以它们的旋转角相等。考虑一般的同角有序对 $(r_1,r_2)$，设共同转角为 $0<\theta<\pi/2$，有向轴夹角为 $0<\alpha<\pi$。用轴角的平分线和有向平面法向组成标架。两对旋转若有相同的 $\theta,\alpha$，对齐这两根标架轴就能同时对齐两根旋转轴。因此 $\theta,\alpha$ 确定共同共轭类。
+
+令 $c=\cos(\theta/2)$、$s=\sin(\theta/2)$。两个正标量四元数提升的内积为 $b=c^2+s^2\cos\alpha\ge\cos\theta>0$，它也是相对乘积 $r_1^{-1}r_2$ 的正标量提升的标量部分。因此单次旋转的迹 $4c^2-1$ 与相对乘积的迹 $T=4b^2-1$ 就能确定 $\theta,\alpha$。其中
+
+$$
+\cos\alpha=\frac{b-c^2}{s^2}.
+$$
+
+有理闭路给出 $c=562/625$、$b=14302/15625$，故 $\cos\alpha=662/1187$。固定 $\theta$ 时，比较两个允许的乘积迹 $T,T'$ 及其对应的轴点积，可得精确的误差增益
+
+$$
+\frac{|\cos\alpha-\cos\alpha'|}{|T-T'|}
+=\frac{1}{4(b+b')s^2}\qquad (T\ne T').
+$$
+
+当 $\theta\to0$，这个增益一致地渐近于 $1/(2\theta^2)$，因为 $b,b'$ 一致趋于一。轴点积是可恢复的不变量，缩短旋转弧却会使它在迹读数中被二次压低。
+
+两项迹能唯一识别非平行轴的转角范围恰为 $0<\theta\le\pi/2$。当 $\theta>\pi/2$ 时，$b$ 可在 $(\cos\theta,1)$ 内取遍，因此 $0<|b|<-\cos\theta$ 时两个符号都对应有效的轴点积，产生同一乘积迹。例如 $\theta=2\pi/3$ 时，轴点积 $-1/6$ 和 $-1/2$ 都给出 $T=-15/16$。若另外读出正向乘积的迹 $T_+=\operatorname{tr}(r_1r_2)$，其四元数标量部分是 $c^2-s^2\cos\alpha$。两项乘积迹相减后，对任意 $0<\theta<\pi$ 都有
+
+$$
+\cos\alpha=\frac{T-T_+}{4\sin^2\theta}.
+$$
+
+由单旋转迹确定 $\theta$ 后，这个带符号的迹差就恢复整个允许角度范围内的共同共轭类。
+
+若比较的两对旋转的共同角分别为 $\theta,\theta'$，且 $\theta+\theta'<\pi$，任一共同配准下的对应轴夹角 $\eta_1,\eta_2$ 都满足 $\eta_1+\eta_2\ge|\alpha-\alpha'|$。把两对的平分线和有向法向对齐，就有 $\eta_1=\eta_2=|\alpha-\alpha'|/2$。对应旋转的角距离 $\delta$ 满足 $\sin^2(\delta/4)=\sin^2((\theta-\theta')/4)+ss'\sin^2(\eta/2)$，其中 $s'=\sin(\theta'/2)$。这是两个提升的内积公式，且该内积至少为 $\cos((\theta+\theta')/2)>0$。因此 $\delta$ 随 $\eta$ 递增，平分线配准恰好最小化两个对应旋转的最大角距离，最小值为
+
+$$
+4\arcsin\sqrt{\sin^2((\theta-\theta')/4)+ss'\sin^2((\alpha-\alpha')/4)}.
+$$
+
+特别地，若共同转角相同而轴夹角固定且不同，配准后的角距离与 $\theta$ 同阶，乘积迹之差则与 $\theta^2$ 同阶。由此可在同一对闭路上分别量出几何变化和迹投影造成的衰减。
+
 ### 同一个开集覆盖全部整数带宽 {#ou-s3-native-all-bandwidth-open-set}
 
 `ARGUED` 用 $S_L(d,e)$ 表示极化总能量 $Q(f,g)$ 的实线性张成，其中 $f,g\in V_L$。对固定的旋转对，$S_{L-1}(d,e)\subseteq S_L(d,e)$。以下有限条件足以让 $S_L(d,e)=V_{2L}$ 对所有整数 $L\ge2$ 同时成立。
@@ -355,6 +390,37 @@ $$
 在达到最小特征值的实均值零方向上取足够小的扰动，Haar 密度加上该扰动仍是概率密度，且上式取等。若只知道全部单位范数读数的总能量误差不超过 $\eta$，则对称矩阵 $A^*h$ 的算子范数至多为 $\eta$。常值读数落在其核中，因此 $\|A^*h\|_{\mathrm F}\le\sqrt{\dim V_L-1}\,\eta$。带宽一存在三维不可辨识方向，来自两条相对旋转轴的共同法向量。 [带宽一的精确反例](#ou-s3-native-combined-spin-one-obstruction)
 
 浮点计算在两组闭路的 $2\le L\le8$ 上都将最小特征值定位在自旋 $2L$。在 $L=2,6,8$ 时，Frobenius 误差乘数 $1/\sqrt{\lambda_*}$ 分别约为 $0.98233,0.33870,0.55945$。去掉常值矩后，条件数在 $L=2$ 时约为 $11.255$，在 $L=8$ 时约为 $69.93$。分块积分将两个相位分别等距采样，并对均匀径向变量作 Gauss–Legendre 积分。被积函数的四元数总次数至多为 $8L$，相位零模的径向次数至多为 $4L$。两组网格的结果一致。带宽一、二还用正交化后的齐次多项式直接复算全谱，两种方法所得特征值的最大绝对差小于 $4.3\times10^{-13}$。
+
+### 旋转改变时的逐自旋误差界 {#ou-s3-native-energy-rotation-perturbation}
+
+`ARGUED` 同一项矩误差还会遇到另一种变化。把有理闭路换成圆角闭路时，改变的是差分所用的旋转。将两对相对旋转逐项配成 $r,r'$，并以 $A'$ 表示新的极化映射。记 $\operatorname{ang}(r)\in[0,\pi]$ 为旋转角，$\delta_r=\operatorname{ang}(r^{-1}r')$ 为两旋转的角距离。对单位四元数提升 $q,q'$，有 $\delta_r=2\arccos|\langle q,q'\rangle|$，因此提升的整体符号无关紧要。在 $V_L$ 上，绕任意轴转过 $\theta$ 的右平移有权相位 $e^{im\theta}$，其中 $-L\le m\le L$。所以
+
+$$
+\rho_L(\theta)=2\max_{1\le m\le L}|\sin(m\theta/2)|,\qquad
+\|I-R_r\|=\rho_L(\operatorname{ang}r),\qquad
+\|R_r-R_{r'}\|=\rho_L(\delta_r).
+$$
+
+让 $N_L(f\otimes g)=fg$，并用 $P_j$ 投影到自旋 $j$ 的全部矩阵系数。正交基下，张量的希尔伯特范数正是矩阵的 Frobenius 范数。由再生公式，$N_LN_L^*$ 的核为 $K_L(x^{-1}y)^2$。特征标乘积 $\chi_a\chi_b=\sum_{j=|a-b|}^{a+b}\chi_j$，而卷积核 $\chi_j$ 在自旋 $j$ 上乘以 $1/(2j+1)$。因此
+
+$$
+c_j^2=\|P_jN_L\|^2
+=\frac{\sum_{a,b=0}^{L}(2a+1)(2b+1)\,\mathbf 1_{\{|a-b|\le j\le a+b\}}}{2j+1}.
+$$
+
+最高自旋只从 $a=b=L$ 得到，故 $c_{2L}=(2L+1)/\sqrt{4L+1}$。写 $A=N_L\sum_r\Delta_r\otimes\Delta_r$，并设 $\Delta_{r'}=I-R_{r'}$。每项张量差可展开为 $(\Delta_r-\Delta_{r'})\otimes\Delta_r+\Delta_{r'}\otimes(\Delta_r-\Delta_{r'})$。由此每个自旋上的算子差满足 $\|P_j(A-A')\|\le c_j S$，其中
+
+$$
+S=\sum_r[\rho_L(\operatorname{ang}r)+\rho_L(\operatorname{ang}r')]\rho_L(\delta_r).
+$$
+
+这两个映射都与左平移交换，所以不同自旋在伴随读数中的贡献正交。记 $\sigma_j=\sqrt{\lambda_{\min}(B_j)}$。在每个自旋上应用反三角不等式，得到新映射的最小非常值奇异值至少为
+
+$$
+\beta=\max\!\left(0,\min_{1\le j\le2L}(\sigma_j-c_j S)\right).
+$$
+
+当 $\beta>0$，新旋转仍可辨识全部非常值矩。以新旋转的 Haar 能量为基线，用 $(A')^*$ 的伪逆反演，Frobenius 读数噪声至多放大 $1/\beta$ 倍。若用原旋转算子反演以新旋转为基线的读数，误差还包含算子失配 $(A'-A)^*h$。两组原生旋转的角距离数值约为 $5.48506\times10^{-6}$ 与 $1.11612\times10^{-5}$ 弧度。用有理闭路作基准，代入 $L=2,6,8$ 的浮点谱，算得 $1/\beta$ 约为 $0.98250,0.33881,0.55993$。
 
 ## 九个等权标架复现带宽一的比较能量 {#ou-s3-native-combined-spin-one-obstruction}
 

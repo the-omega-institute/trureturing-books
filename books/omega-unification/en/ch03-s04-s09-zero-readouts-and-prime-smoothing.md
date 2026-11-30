@@ -92,6 +92,24 @@ Thus the native contrast plane already constructed above contains $(1,0)$ and $(
 
 Among unit linear combinations of the two contrasts this threshold is optimal. By reflection and output sign reversal, take projection coefficients $(\cos\phi,\sin\phi)$ for $0\le\phi\le\pi/2$. Subtract the common term $\cos2\theta\cos\phi$ from its three scores. They become $u,v,-v$ with $u=(1-\cos2\theta)\cos\phi$ and $v=B_0\sin\phi$. For $v\ge u$ the least gap is $v-u\le B_0$. For $v\le u$ the least gap is $\min(u-v,2v)\le2(1-\cos2\theta)/3<B_0$. The sine achieves $B_0$. Transporting these scalar scores into the fixed RH Fejér readout above preserves each adjacent gap by at least the factor $c$ for $Q\ge4096$. Hence the certified score error radius is strictly below $c B_0/2$. Expressed in terms of the common clock time $T$, the raw scalar radius is $\tfrac12\tanh(T/(2K))$. This conclusion uses the registered reference vectors and calibrated lag control of the preceding experiment.
 
+**A pair of fixed arithmetic lags.** Use the same common-start horizontal endpoints, and suppose a direct spinor reference $q_D$ can be prepared. The projective comparison of *Omega Math* Chapter 4 is the squared normalized inner product. The native word with addresses $1,1001,1$ in chronological order acts by $q\mapsto-q u$ for $u=(1+i+j+k)/2$, since its left product is $\bar u^3=-1$ and its right product is $\bar u u\bar u=\bar u$. Thus a reference ray in the native orbit of $q_D$ is $q_D u$.
+
+In the round unit-spinor model, comparing that ray against $q_D e^{i\beta}$ gives fidelity
+
+$$
+p(\beta)=\left(\frac{\cos\beta+\sin\beta}{2}\right)^2=\frac{1+\sin2\beta}{4}.
+$$
+
+The registered direct and reflected fold phases $0,\pm\theta$ therefore have probabilities equally spaced by $\sin2\theta/4$. For rational phase proxies this same formula uses the exact homogeneous rational fidelity. The eight octant reference rays all supply a signed sine with the same gap, while the four axial references give an even fidelity or a constant zero.
+
+`MODEL` Let a comparator generate a bit whose click probability is $p$. For each click use the already published lag $s(2)$, and for no click use $s(-2)$. Draw the spectral sample independently of the comparator bit, keeping the same acceptance weight and cutoff $Q\ge4096$. The resulting expected numerical score is
+
+$$
+\mathcal{R}(p)=R_Q(-2)+[R_Q(2)-R_Q(-2)]p.
+$$
+
+`ARGUED` Put $D_Q=R_Q(2)-R_Q(-2)\ge4c$. The three equal-clock route means are now separated by exactly $D_Q\sin2\theta/4$. Closed absolute reporting-error intervals are disjoint exactly when their common radius is strictly smaller than $D_Q\sin2\theta/8$. These two fixed delay settings maximize the mean gap among pairs of settings in the available interval $[-2,2]$ by the monotonicity of $R_Q$. The bit can also be simulated exactly from a rational projective fidelity by uniform integer sampling over its reduced denominator. This uses access to the spinor-coordinate calculation. The physical experiment needs a reproducible direct reference and the stipulated comparison-bit law. If the input for selecting the lag is only the common base endpoint and log clock, every such randomized selection rule gives the same distribution on all three routes.
+
 **One reporting direction across the two arc models.** In the separately calibrated constant-speed S-arc experiment at Cayley radius one, the S arc has relative contrast $(-1,0)$ against its outer semicircle reference. A common classical scalar receiver for both experiments can therefore be chosen by optimizing the four relative contrast points $(\pm1,0),(C,\pm S)$ with $C=\cos2\theta$, $S=\sin2\theta$. This is a common calibration of the relative phase classes across the two experiments. Their reference routes both report $(1,0)$.
 
 For known $\theta\in(0,\pi/4]$, the largest possible minimum separation among unit projections is
@@ -377,7 +395,13 @@ $$
 \frac{\Delta_h^2 H(m)}h=\frac{\Lambda(m)}m.
 $$
 
-If each of the three readings of $U$ has absolute error at most $\delta$ and the analytic background is known exactly, the recovered value has error at most $4\delta/h$. Endpoint errors $+\delta$ and midpoint error $-\delta$ attain the bound. Narrowing the window isolates a single prime power and amplifies fixed-amplitude sample errors by an explicit factor.
+If each of the three readings of $U$ has absolute error at most $\delta$ and the analytic background is known exactly, the recovered value has error at most $4\delta/h$. Endpoint errors $+\delta$ and midpoint error $-\delta$ attain the bound.
+
+**Equal slope jumps and different clock levels (four actual zeros, `MODEL / ARGUED / CERT`).** Assume classical RH. Fold conjugate zero pairs onto the positive ordinates. The reference probability law $p_0$ gives $\gamma$ mass $w_\gamma=2m_\gamma/[M(1/4+\gamma^2)]$, where $m_\gamma$ is its multiplicity and $M=2+\gamma_{\rm E}-\log(4\pi)$ is the total reciprocal-square mass over both signs. Use the four positive-ordinate enclosures of radius $10^{-6}$ centered at $14.134725,21.022040,25.010858,30.424876$. For these four ordinates $\gamma_j$ put $c_j=(4\gamma_j^2-1)/(4\gamma_j^2+1)$ and $d_j=1/\prod_{k\ne j}(c_j-c_k)$. Set $b_j=d_j/\sum_k|d_k|$. Write $w_j=w_{\gamma_j}$. Add $\tau b_j$ at these four sites and retain every other weight to obtain the model preparation $p_\tau$. For the comparison choose distinct $\tau,\sigma$ in $(-\min_{b_j>0}w_j/b_j,\ \min_{b_j<0}w_j/(-b_j))$, so all masses stay positive. [Classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Ordinate enclosures](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+
+Quadratic interpolation gives $\sum_j b_j c_j^k=0$ for $k=0,1,2$. The first three normalized Li readings, defined as the means of $(1-T_n(c))/(1-c)$ for Chebyshev polynomials $T_n$, therefore agree for every $\tau$. In a calibrated Hopf frame the tilt gives $(r,0,c)$ and a quarter turn about the third axis gives $(0,r,c)$, where each sampled ordinate $\gamma$ gives $c=(4\gamma^2-1)/(4\gamma^2+1)$ and $r=\sqrt{1-c^2}$. Assign $p_\tau$ to the first route and $p_\sigma$ to the second. The axial squared projection has the same mean on both routes. A labelled window along the first axis reads $\mathbb E_{p_\tau}r^2>0$ on the first route and zero on the second.
+
+In log-time $y=\log x$, read $F_\tau(y)=\mathbb E_{p_\tau}\cos(\gamma y)$. The integrated explicit formula gives $F_0$ from $U(e^y)$ with the constant and trivial-zero corrections. At $y=\log(p^k)$ its derivative jumps by $\log p/(M\sqrt{p^k})$. The added term $\tau B(y)$, with $B(y)=\sum_j b_j\cos(\gamma_j y)$, is smooth, so every slope jump agrees. At $\log 2$ the ordinate enclosures give $-0.270735<B(\log 2)<-0.270731$. With the reference level and $B(\log 2)$ calibrated, an absolute clock error of at most $\eta$ gives an error below $3.7\eta$ in $\tau$ for $\eta>0$. [Integrated explicit formula](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) · [Derivation and interval check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7284810974)
 
 ### 3.4.1.1.9.5.3 The prime-power jump clock {#ou-prime-power-jump-clock}
 
@@ -851,3 +875,27 @@ $$
 It integrates the squared modulus of the geometric sum $N^{-1}\sum_{j=0}^{N-1}e^{ij(\phi-\theta)}$ against $\mu$. The integrand equals one at $\phi=\theta$, tends to zero elsewhere, and is bounded by one. Hence $A_N(\theta)\to\mu(\{\theta\})$. At a positive-mass angle the ordinate is $\gamma=\tfrac12\cot(\theta/2)$ and its multiplicity is $2\lambda_1(1/4+\gamma^2)\mu(\{\theta\})$. The Li coefficients thus give both the preceding two-step angle and, with the full sequence available, the individual zeros with multiplicity.
 
 The finite window has a checkable error bound. If every other support point has circular distance at least $\delta>0$ from the test angle, the sine quotient for the geometric sum gives $0\le A_N(\theta)-\mu(\{\theta\})\le(1-\mu(\{\theta\}))/(N^2\sin^2(\delta/2))$. If every nonconstant normalized moment also has absolute measurement error at most $\epsilon$, the additional window error is less than $\epsilon$ for $\epsilon>0$. The Cayley angles of high zeros accumulate at zero, so the angular resolution required depends on the target.
+
+`ARGUED` If one direct spectral reading has this Cayley angle law $\mu$, can it equal the sum of two independent, identically distributed, direction-symmetric half-step phases? Addition on the circle is modulo $2\pi$, so the requirement is $\mu=\nu*\nu$ with $\nu$ invariant under sign reversal. All the mass of $\mu$ lies on countably many nonzero angles. Zero angle is only an accumulation point and $\mu(\{0\})=0$. If the atoms of $\nu$ have total mass $a$, the atoms of its convolution square have total mass exactly $a^2$. Indeed, convolution of an atomless component with any probability measure stays atomless. The required $\nu$ would therefore be purely atomic. Any positive-mass atom $x$ would have $\nu(\{-x\})=\nu(\{x\})>0$ by symmetry, forcing $(\nu*\nu)(\{0\})>0$, a contradiction.
+
+The zero-angle test also applies to independently drawn identically distributed half-steps added with opposite signs, since two copies of the same atom can cancel. If both steps retain the same spectral label, draw $\Theta\sim\mu$ and take $\Theta/2$ twice. Each marginal reading is symmetric and the sum equals $\Theta$ exactly. A two-step apparatus can thus reproduce the entire circular law by using memory. Matching individual durations or a single harmonic mean supplies less information than the asserted distributional identity.
+
+`ARGUED` When both half-steps are calibrated to the principal half-angle $\Theta/2$, how many readings return exactly to zero after erasing the label and redrawing independently? Write $p_\gamma=m_\gamma/(\lambda_1|\rho|^2)$ for the combined probability of the two signs. Two independent half-angles sum to zero exactly when they came from the same ordinate with opposite signs. Principal half-angles lie in $(-\pi/2,\pi/2)$, so wrapping gives no additional cancellations. The zero-angle probability is
+
+$$
+P_0=\tfrac12\sum_{\gamma>0}p_\gamma^2
+\ \ge\ \frac{1}{2\lambda_1^2(1/4+\gamma_1^2)^2}>\frac1{50}.
+$$
+
+The last step uses only $\lambda_1<0.024$ and $\gamma_1<14.2$, giving the first pair total probability $p_{\gamma_1}>1/5$. Retaining the same label and sign on both half-steps gives total angle $\Theta$, whose zero-angle probability is zero. Thus the two total-phase laws have total variation distance at least $P_0$. An instrument with finite angular resolution can compare frequencies in $[-h,h]$. As $h\downarrow0$ the difference between the two ideal window probabilities tends to $P_0$. Assigning that difference to a particular finite width requires controlling the weight of the high zeros inside the window.
+
+`ARGUED` Can one common phase offset on the second Cayley increment make it orthogonal to the first at every zero? For a positive ordinate write $\theta_\gamma=2\arctan(1/(2\gamma))$. With offset $\beta$ the normalized real overlap seen by label $\gamma$ is $\cos(\theta_\gamma+\beta)$. Let $\theta_1$ be the Cayley angle of the first positive ordinate. All positive angles lie in $(0,\theta_1]$ and accumulate at zero, so
+
+$$
+\inf_\beta\sup_{\gamma>0}|\cos(\theta_\gamma+\beta)|
+=\sin(\theta_1/2)=\frac{1}{\sqrt{1+4\gamma_1^2}}.
+$$
+
+On the angle circle modulo $\pi$, the set where the absolute cosine is at most $b$ is an interval of total width $2\arcsin b$. Containing the first and limiting angles, separated by $\theta_1<\pi/2$, gives the lower bound. Centering the interval with $\beta=\pi/2-\theta_1/2$ attains it. The residual is about $0.03535$. The first zero has zero overlap for either orientation of the quarter turn. Choosing the positive quarter turn sets $\beta=\pi/2-\theta_1$ and gives the second zero score $(1+\cos(\theta_2+\beta))/2\approx0.51158$. The negative quarter turn sets $\beta=-\pi/2-\theta_1$ and gives the complementary score $0.48842$. A single-label right angle gives $1/2$ in either orientation.
+
+`CERT` Native gates give a signed control for the experiment. Addresses $(1,330)$ in order implement $q\mapsto qi$ and $(91,30030)$ implement $q\mapsto-qi$. At $q=j$ the routes end at $-k$ and $k$. They have the same standard Hopf direction and a sign-sensitive spinor comparison distinguishes them. To reproduce the same oriented quarter turn on every zero increment one can use the label-dependent offset $\pi/2-\theta_\gamma$. Putting the spectral labels and the native spinor experiment on a common phase reference is an additional physical calibration.

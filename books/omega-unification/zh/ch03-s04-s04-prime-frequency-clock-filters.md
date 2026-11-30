@@ -34,6 +34,10 @@
 
 记 $m_j=\mathbb E[e^{ij\omega\gamma}\mid\mathrm{accepted}]$，则闭路实部偏离一的均值为 $(1-c^2)(3-4\operatorname{Re}m_1+\operatorname{Re}m_2)/4$。两轴平行时均值为零，两轴正交时均值介于 $0.74799$ 与 $0.74801$ 之间。素数 $2$ 通过第二谐波给这一正交均值贡献 $-0.00201$ 至 $-0.00199$。这一 `CERT` 采用四因子筛选和经典黎曼猜想。两条输运轴与闭路观测量均是额外的 `MODEL` 选择，单步时钟谱未决定两轴的相对取向。
 
+把六素数卦门地址换成素数代表时，必须指定读数保留哪些二次特征。对与 $Q=71\cdot191\cdot239\cdot479\cdot311$ 互素的整数，记这五个模数的勒让德符号依次为 $S,T,U,H,G$。原生地址满足 $H=ST$、$G=SU$，右卦将 $i$ 送入 $j,k$ 平面，其两项有向投影为 $((T-H)/2,(U+G)/2)$。例如 $569\equiv1\pmod{71}$。若仍以这两式解码，两个有向分量从地址 $1$ 的 $(0,1)$ 变为 $(-1,0)$。无偏自旋沿 $i$ 测量并输运后沿 $j$ 再测量，两次测量的同号概率因此从 $1/2$ 变为 $0$。同余编码保住了一条算术读数，右卦方向和由它确定的符号钟需另行校准。[素数代表与有向投影的复算](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7279501870)
+
+两条恒等式同时成立的指示函数是 $(1+STH)(1+SUG)/4$。取固定非负光滑窗 $W$，紧支于 $(0,\infty)$，归一化为 $\int_0^\infty W(x)\,dx=1$。在未分歧的素数幂上，以 $\Lambda(n)W(n/X)$ 加权求和，兼容项的主项为 $X/4$。展开指示函数有一项主特征和三项非主特征。主项来自极点。按 [@thm-ou-ch03-imported-rh]，经典 RH 控制主特征的零点项，狄利克雷 GRH 控制另外三项。Mellin 变换的快速衰减使固定 $W,Q$ 的误差为 $O_{W,Q}(\sqrt X\log^2(2QX))$。这是群体读数。要让每个新地址仍服从原生方向公式，可以在同一素数样本上同时读取 $S,T,U$，以 $ST,SU$ 取代 $H,G$。物理上如何实现这项共同取样，仍须由制备给出。[兼容筛选与显式公式](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7278591573)
+
 当两轴夹角未知时，闭路读数能否检验两臂是否共用高度？设有限正绝对高度 $X,Y$ 的边缘律同为 $p$。在与高度相同的单位下取两个刻度 $0<a<b$，记 $f_s(x)=s^2/(x^2+s^2)$、$R(s)=\mathbb E_p[1-f_s]$。作为 `MODEL`，取 $U=(X+a\mathbf n)/\sqrt{X^2+a^2}$、$V=(Y+b\mathbf m)/\sqrt{Y^2+b^2}$，其中 $\mathbf n,\mathbf m$ 是同一标架中的单位纯四元数，$c=\mathbf n\cdot\mathbf m$。记 $U,V$ 的虚部为 $u,v$。四元数乘法给出 $UV-VU=2u\times v$，而实向量的拉格朗日—格拉姆恒等式给出 $\|u\times v\|^2=\|u\|^2\|v\|^2-(u\cdot v)^2$。因此闭路亏损为 $C_{ab}=1-\operatorname{Re}(UV\bar U\bar V)=\tfrac12\|UV-VU\|^2=2(1-c^2)f_a(X)f_b(Y)$。[《Omega Math》的拉格朗日—格拉姆恒等式](https://github.com/the-omega-institute/trureturing-books/blob/457d6cb945957f6cf86a3ae8a8b97c0fd73557af/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md#L52)
 
 保持高度与轴的联合律不变，交换两个刻度，记 $C=(\mathbb E C_{ab}+\mathbb E C_{ba})/2$。在同一高度上有 $(b^2-a^2)f_af_b=b^2 f_a-a^2 f_b$。由相同边缘律，$2\mathbb E_p[f_af_b]$ 等于分别在 $X$ 和 $Y$ 处取两核乘积后相加的期望。减去 $C$ 并展开，得下式（手工推导，`ARGUED`）。
