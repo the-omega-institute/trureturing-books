@@ -74,6 +74,16 @@ $N_t$ 为奇数时，唯一剩下的是 $p=\pi$。用 $\gamma_5$ 识别 $C$ 的�
 
 逐站 $\det W(g)=1$，所以剩余的空间规范变换保持参照体积。换回原规范时，每个时间 Fourier 波给正谱投影的时间对角块贡献权重 $1/N_t$。加权前，每对动量的旋量迹为 $4I$，$\pi$ 模的旋量迹为 $2I$。故逐站旋量迹为 $2I$，规范回代产生的联络项由 $\operatorname{Tr}(W(g)^{-1}dW(g))=0$ 消去。任意反周期时间长度因此都有规范等变的 Kato 平行行列式截面，切向测度流恒为零。允许混合小面弯曲的全维域上的体积一致局域测度，以及周期时间零模的全域平行相位，仍待构造。
 
+在四维周期盒上取周期自旋边界与 $r=m=1$，只打开残余弱 $SU(2)$ 联络。令 $U_1=U_2=aI+ib\sigma_1$、$U_3=U_4=aI+ib\sigma_2$，其中 $a^2+b^2=1$、$3/4\le a\le1$。零动量处，每条链对 Wilson 标量贡献 $1-a$，弱二重态的厄米核为
+$$
+H(0)=\gamma_5\bigl((3-4a)I+i\sqrt2\,b(X+Y)\bigr),\qquad X=\frac{\gamma_1+\gamma_2}{\sqrt2}\otimes\sigma_1,\quad Y=\frac{\gamma_3+\gamma_4}{\sqrt2}\otimes\sigma_2.
+$$
+两个自旋因子反对易，两个 Pauli 因子也反对易，故 $X,Y$ 是可交换的厄米对合。$XY$ 是无迹对合，因而有 $-1$ 特征空间，$(X+Y)^2=2(I+XY)$ 在其上为零。由 $H(0)^2=(3-4a)^2I+2b^2(X+Y)^2$，弱二重态的零动量隙为 $4a-3$。$\bar{\mathbf5}$ 和 $\mathbf{10}$ 都含弱二重态，弱单态的零动量隙为 $1$，故两块的零动量隙均为 $4a-3$。
+
+写 $U_i=aI+i v_i\cdot\sigma$ 和 $P_{ij}=U_iU_jU_i^{-1}U_j^{-1}$。由 $(P_{ij}-I)U_jU_i=U_iU_j-U_jU_i=-2i(v_i\times v_j)\cdot\sigma$，得 $\|I-P_{ij}\|_{\rm op}=2|v_i\times v_j|$。拉格朗日—格拉姆恒等式给出叉积模方 $|v_i|^2|v_j|^2-(v_i\cdot v_j)^2$，故两个同轴面偏差为零，四个交叉面偏差均为 $2b^2$。 [《Omega Math》§6.2](https://github.com/the-omega-institute/trureturing-books/blob/576606ec5b76fcd4bd7a9e00091547d323f6ca4d/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md#L52)
+
+取 $a=3/4$，两块核在最大单面偏差 $7/8$ 处同时闭隙。令有理数 $0<t<1/\sqrt7$ 趋于 $1/\sqrt7$，并取 $a=(1-t^2)/(1+t^2)$、$b=2t/(1+t^2)$，则最大偏差始终严格小于 $7/8$，而 $4a-3$ 趋于零。每个周期盒都含零动量，故整个开域上没有统一的正谱隙下界。相互作用理论仍须由主联络动力学给出适用的有隙场域，并在其上构造局域、规范等变的外尔测度。 [第十五章第二问](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q2-interacting-chiral-lattice)
+
 取质量 $-1$ 的一份标准 Wilson 参考块，规范群为 $G=S(U(3)\times U(2))$，物质表示为 $W=E\oplus(\Lambda^2 E)^*$，各分量共用周期或反周期自旋边界。在各边长至少为二的矩形格上，将坐标属于 $\{0,1\}$ 的站点按二进制编号，第 $0$ 轴是最低位。只在四条链 $S=\{(2,2),(5,3),(8,0),(1,1)\}$ 上取任意非交换小场，括号内依次为起点和方向。写 $H_e=-i\log U_e$、$\rho=\max_e\|H_e\|$。当 $\rho<1/256$ 时，Wilson 核八个跳跃项的总扰动至多为 $8(e^{2\rho}-1)<1$，因此自由谱隙 $1$ 保证可用固定围道定义解析的正谱投影 $P$。 [四链配置与树关联复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d2ca3fd9b24cc2591e2d49a308c04407fce60ee0/experiments/ch39-omega-research/replay/ch39-shell-overlap-kato-locality.py)
 
 设 $s_{\rm rad}$ 是从真空作径向 Kato 输运所得的单位截面，取实联络 $A=-i\langle s_{\rm rad},ds_{\rm rad}\rangle$。记 $V_\omega$ 为 $U_{xy}\mapsto e^{it\omega_x}U_{xy}e^{-it\omega_y}$ 的切向量，$\mu_\omega=\operatorname{Tr}(P\widehat\omega)$，其中 $\widehat\omega$ 是物质空间上的自伴生成元。删去 $S$ 后取一棵以 $o=0$ 为根的生成树。四条链互不共端、方向各异，所以每条删边都可用一个面的其余三边绕过。令 $\sigma_x(H)$ 为从 $x$ 到 $o$ 的树路上链对数的带符号和，$h$ 为 $H$ 在 $S$ 上的限制并在其余链上补零。定义

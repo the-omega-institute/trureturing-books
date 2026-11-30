@@ -39,6 +39,10 @@ The dot product of the two right axes differs from that of the left axes by less
 
 `CERT` Recording the gates inside a word can reveal an intermediate vertex far from the limiting center. In the native right-corner preparation tending to $1$, insert three copies of gate $30$ before the first leg. With $L=(1+i+j+k)/2$, this gate acts by $q\mapsto LqL$. Since $L^3=-1$, the three insertions compose to the identity on every input. After the first insertion the spinor tends to $L^2$, at chord distance $\sqrt3$ from $1$, and its fixed-axis Hopf direction tends to $k$ from an initial limiting direction $i$. Computing transport gate by gate therefore requires the internal instructions and their arcs.
 
+One right-trigram address can probe both transverse coordinates. Start two continuations from the same prepared frame. Apply the fair right trigram $h=(1+ai+bj+ck)/2$ and its conjugate $\bar h$ to the same incoming body axis, with three independent fair signs drawn independently of the preparation. For incoming $i$ the two outgoing axes are $cj,bk$ when $abc=1$, and $-bk,-cj$ when $abc=-1$. Each transverse coordinate is selected once, in fair order and with independent signs. Draw the two coordinate Hopf analyzer axes independently and uniformly, independently of the preparation and the address signs. Given the preparation, the two outgoing directions, and the two analyzers, make conditionally independent singlet comparisons on separate copies, each between the reference and its continued endpoint. [Quaternion calculation for complementary addressing](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7273093915)
+
+Write the coordinates in the order position, incoming tangent and two transverse axes. For the first preparation choose $(7,7,1,1)/10$ or $(7,1,5,5)/10$ equally. For the second use $(7,5,1,5)/10$ on every trial. All three are rational unit vectors. One continuation samples a single transverse coordinate: in both preparations its square is equally likely to be $1/100$ or $1/4$. Complementary addressing reveals whether both coordinates are large together. The mean product of the transverse squares is larger in the first preparation by $(1/4-1/100)^2/2$. For leg angles $d_1,d_2$, the independent signs cancel the odd cross terms in the overlaps. Given the preparation and outgoing directions, let $u$ be the reference-to-endpoint overlap on one branch. Averaging over that branch’s uniformly chosen coordinate analyzer gives a singlet click probability of $(1-u^2)/3$. Independence gives the joint probability by multiplying the two averaged branch probabilities, yielding a gap of $2\sin^2d_1\sin^2d_2/625$. Taking both tangent half-angles equal to $1/2$ gives a gap of $512/390625$. If the absolute error in a population probability is at most $1/M$, the two closed error intervals are disjoint starting at $M=1526$. [Rational preparations and precision calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7273239846)
+
 [Integer squares and spinor reconstruction](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md).
 
 - <a id="ou-right-corner-coordinate-height"></a>[Right-angle bounds and readings on a rational square](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-right-corner-coordinate-height)
@@ -221,7 +225,7 @@ $$
 
 ### Closing the two orders into a right rectangle {#ou-native-halfturn-rectangle-flux}
 
-The same four corners support three different measurements. Compare the [ordered ternary completion](#ou-native-ternary-rectangle), the [clock over repeated laps](#ou-native-rectangle-fixed-time), and the [arithmetic scan](#ou-native-rectangle-prime-slopes).
+The same four corners support three different measurements. Compare the [ordered ternary completion](#ou-native-ternary-rectangle), the [clock over repeated laps](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-fixed-time), and the [arithmetic scan](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes).
 
 `ARGUED` Take $w,x,y>0$ and $|wz|=xy$. Set $u=\arctan(x/w)$ and $v=\arctan(y/w)$. The two unit inputs are exactly $q_+=e^{iu}e^{jv}$ and $q_-=e^{jv}e^{iu}$, differing only in the sign of the $k$ component. Put $a=2u,b=2v$ with $0<a,b<\pi/2$. For either input, $C_i$ reverses $v$ and $C_j$ reverses $u$. Compare the route beginning with $C_i$ to the route beginning with $C_j$ and return along the latter in reverse. This traces the parameter rectangle $(u,v),(u,-v),(-u,-v),(-u,v),(u,v)$. The four edges are short great-circle arcs of successive lengths $b,a,b,a$ and meet at right angles. Both inputs have the same edge lengths, diagonal lengths and logarithmic times for these arcs.
 
@@ -232,6 +236,173 @@ V_+=2a\sin b\,k,\qquad V_-=2b\sin a\,k .
 $$
 
 On the first input the vector-valued form is $(i\cos(2v)+k\sin(2v))\,du+j\,dv$. On the second it is $i\,du+(j\cos(2u)-k\sin(2u))\,dv$. Summing along the four sides gives the formulas. For $a\ne b$, strict decrease of $\sin x/x$ on this interval makes the two readings distinct for every observer with $n_k\ne0$. At $a=b$ the vector integrals coincide. For any $a,b$, a fiber direction in the $i,j$ plane gives zero integral. These comparisons use lifted real integrals. A circle-valued phase identifies readings separated by a whole number of turns.
+
+### Can the native rectangle distinguish the two transported frames? {#ou-native-invariant-frame-rectangle}
+
+`MODEL` Keep the native gates, right corners and short great-circle arcs above. Transport a tangent frame along each arc by the bi-invariant connection $\nabla^\lambda_XY=\lambda[X,Y]$ on left-invariant fields $X,Y$. Both gate orders reach $C_kq$ and both agree with the direct arc on the logarithmic clock. Comparing their final frames amounts to measuring transport around the four-edge loop.
+
+`ARGUED` On $q_+=e^{iu}e^{jv}$ write a tangent vector with left coordinates $V$ in the moving frame $W=\operatorname{Ad}_{e^{jv}}V$. The parallel equation $dV=-\lambda[q^{-1}dq,V]$ becomes
+
+$$
+dW=-\lambda[i,W]\,du+(1-\lambda)[j,W]\,dv .
+$$
+
+Start at $(a/2,b/2)$, decrease $v$ by $b$, decrease $u$ by $a$, and return along the remaining edges. Set $A=e^{\lambda ai}$ and $B=e^{(1-\lambda)bj}$. In the $W$ frame the loop acts by conjugation with $A^{-1}BA B^{-1}$, whose real part is $1-2s_+^2$. For $q_-=e^{jv}e^{iu}$ use $\operatorname{Ad}_{e^{iu}}V$ instead. The corresponding real part is $1-2s_-^2$, where
+
+$$
+s_+=\sin(\lambda a)\sin((1-\lambda)b),\qquad
+s_-=\sin((1-\lambda)a)\sin(\lambda b).
+$$
+
+The trace of the frame rotation $H_\pm$ is therefore $4(1-2s_\pm^2)^2-1$. An observer retaining a full frame finds equal transports exactly when $s_\pm^2\in\{0,1\}$. For $0<\lambda<1$ and $0<a,b<\pi/2$, both preparations give a detectable frame difference. In this range at most one of the two gate orders can agree with the direct route on endpoint, logarithmic time and tangent frame together.
+
+Can finitely many squares detect flatness over the entire real parameter family? Set $a=b=h$ with $0<h<\pi/2$. Identity transport around the square reduces to
+
+$$
+\lambda h\in\pi\mathbb Z\quad\text{or}\quad(1-\lambda)h\in\pi\mathbb Z .
+$$
+
+Indeed, if both sines had unit magnitude, their phases would sum to an integer multiple of $\pi$, contrary to the allowed range of $h$. A single scale always misses infinitely many curved connections. For example, $\lambda=m\pi/h$ passes for every integer $m$.
+
+Measure the same connection at $h_1=\pi/(3\sqrt2)$ and $h_2=\pi/(3\sqrt3)$. Both squares return the frame exactly when $\lambda=0$ or $\lambda=1$. If $\lambda h_i$ is an integer multiple of $\pi$ at both scales, their irrational ratio forces $\lambda=0$. Choosing $(1-\lambda)h_i$ twice forces $\lambda=1$. A mixed choice gives $1=3m\sqrt2+3n\sqrt3$ for integers $m,n$, contradicting rational linear independence of $1,\sqrt2,\sqrt3$. Both remaining connections have zero curvature and give equal transport along any two paths with common endpoints on the spinor sphere. Dividing the two lengths $h_i$ by any common positive integer preserves the argument. Thus the two-scale criterion works in arbitrarily small angular neighborhoods with exact frame readings.
+
+Can the two exact readings uniformly exclude large curvature at finite resolution? Fix the two lengths above, take convergents $n/m$ to $\sqrt{2/3}$ and choose $\lambda=3m\sqrt2$. The first square returns its frame exactly. On the second, $|m\sqrt{2/3}-n|<1/m$ gives $|\sin(\lambda h_2)|\leq\pi/m$. Measure departure by the trace defect $E=3-\operatorname{tr}H=16s^2(1-s^2)$. The second reading satisfies $E\leq16\pi^2/m^2$, while the curvature coefficient $|\lambda(\lambda-1)|$ grows without bound as $m$ increases.
+
+If a prior bound $|\lambda|\leq L$ is available, a single square with any $0<h\leq\pi/[4(L+1)]$ gives the following resolution estimate:
+
+$$
+\frac{192}{\pi^4}\lambda^2(1-\lambda)^2h^4
+\ \leq\ E\ \leq\
+16\lambda^2(1-\lambda)^2h^4 .
+$$
+
+Both phase magnitudes are then at most $\pi/4$, giving $|s|\leq1/2$. Apply $2|x|/\pi\leq|\sin x|\leq|x|$ to each factor. An experimental upper bound $\delta$ for $E$ gives $|\lambda(1-\lambda)|\leq\pi^2\sqrt{\delta/192}/h^2$. Maintaining the same curvature resolution as the arcs shrink requires the absolute trace error to decrease at least as fast as $h^4$.
+
+Within $0<\lambda<1$, the measurements can recover the connection parameter itself. Fix unequal lengths $0<b<a<\pi/2$, prepare the two labeled inputs $q_+,q_-$ above, and read both loop traces. Now $0<s_\pm\leq\sin(\lambda\pi/2)\sin((1-\lambda)\pi/2)\leq1/2$, so $E_\pm=16s_\pm^2(1-s_\pm^2)$ determines each positive $s_\pm$ uniquely. Their ratio obeys
+
+$$
+\log\frac{s_+}{s_-}=G(\lambda)-G(1-\lambda),\qquad
+G(z)=\log\frac{\sin(az)}{\sin(bz)} .
+$$
+
+Since $x\cot x$ decreases strictly on $(0,\pi/2)$, we have $G'(z)=a\cot(az)-b\cot(bz)<0$. The right side decreases strictly with $\lambda$ and vanishes at $\lambda=1/2$. One rectangle of known dimensions, two labeled preparations and two trace readings therefore determine the connection uniquely within this interval. Exchanging the preparation labels transforms the answer to $1-\lambda$. At $\lambda=0,1$ every closed-loop frame returns, and separating those two endpoints requires an open-path frame comparison or a torsion measurement.
+
+### When do one direct arc and two orthogonal legs transport the same frame? {#ou-native-direct-broken-frame-alias}
+
+`ARGUED` Compare the two routes in a triangle directly. In left coordinates let the leg increments be $g=e^{aU}$ and $h=e^{bV}$ with nonparallel unit imaginary axes $U,V$ and $0<a,b<\pi$. The direct short arc has increment $gh$ and angle $0<d<\pi$. Use the logarithm of each short arc to define real powers. For the bi-invariant connection $\nabla^\lambda$, the two full tangent-frame transports agree exactly when at least one of the following conditions holds:
+
+$$
+\lambda(a,b,d)\in\pi\mathbb Z^3,\qquad
+(\lambda-1)(a,b,d)\in\pi\mathbb Z^3 .
+$$
+
+In left coordinates, transport along increment $g$ acts by conjugation with $g^{-\lambda}$. Equality of the two routes is equivalent to $g^\lambda h^\lambda=\pm(gh)^\lambda$. If the right side is real, the left side is real only when $g^\lambda$ and $h^{-\lambda}$ represent the same ray. Their axes are nonparallel, so both powers must be real. This gives the first condition.
+
+If the right side has nonzero imaginary part, its axis is parallel to $\operatorname{Im}(gh)$. In the basis $U,V,U\times V$ the third coefficient of $\operatorname{Im}(gh)$ is $\sin a\sin b\ne0$. The three coefficients of $\operatorname{Im}(g^\lambda h^\lambda)$ are
+
+$$
+\sin(\lambda a)\cos(\lambda b),\quad
+\cos(\lambda a)\sin(\lambda b),\quad
+\sin(\lambda a)\sin(\lambda b).
+$$
+
+Parallel axes require the third coefficient to be nonzero. Dividing the first and second coefficients by the third gives $\cot(\lambda b)=\cot b$ and $\cot(\lambda a)=\cot a$. Thus $g^\lambda=\pm g$ and $h^\lambda=\pm h$, and we must also have $(gh)^\lambda=\pm gh$. This gives the second condition. Substitution proves sufficiency for both. In particular every such nondegenerate triangle distinguishes direct and broken transport for $0<\lambda<1$, even when the two logarithmic clock readings of a right triangle already agree.
+
+A direct comparison on a triangle can use just one rational preparation. Return to the native half-turns $C_i,C_j$ and their input $q_t=(1+ti+tj+t^2k)/(1+t^2)$ with $t=1/n$ for an even integer $n\geq2$. Applying $C_k$ directly has the same endpoint as applying $C_i,C_j$ in order. Both legs have length $a=2\arctan(1/n)$ and the direct short arc has length $d=\arccos(\cos^2a)$. The triangle is nondegenerate and right, and the logarithmic clocks agree. Its full tangent-frame transports agree exactly when $\lambda=0$ or $\lambda=1$. Any single preparation in this family suffices for the test.
+
+Indeed, put $s=(n^2-1)/(n^2+1)$. Then $\cos a=s$ and $\sin a=2n/(n^2+1)$ give $e^{ia}\in\mathbb Q(i)$. Since $\sin d=\sin a\sqrt{1+s^2}$, we have $e^{id}\in\mathbb Q(\sqrt{-2(n^4+1)})$. For even $n$, the integer $2(n^4+1)$ is two modulo four and cannot be a square. The two distinct quadratic fields intersect in $\mathbb Q$. A rational $a/d$ would give equal positive powers of $e^{ia}$ and $e^{id}$, whose common value must be a rational point $\pm1$ on the unit circle. This would make $2\cos a$ an algebraic integer, yet it is rational and strictly between one and two. Thus $a/d$ is irrational, leaving only $\lambda=0,1$ in the two branches of the triangle criterion. Taking $n=2$ gives $(\cos a,\cos d)=(3/5,9/25)$. Increasing the even integer $n$ shrinks the whole comparison to arbitrarily short arcs.
+
+At any fixed triangle in this family, finite resolution can still produce a false match. Take convergents $j/m$ to $d/a$ and put $\lambda=m\pi/a$. Transport on each leg now acts by a real quaternion in left coordinates, while the direct transport has trace defect $4\sin^2(m\pi d/a)\leq4\pi^2/m^2$. At every positive tolerance there are therefore connections with arbitrarily large curvature that pass this single-triangle test.
+
+### Does finite testing determine flatness under all native gate symmetries? {#ou-native-finite-frame-symmetry}
+
+`ARGUED` The single-triangle criterion above assumes invariance under **all** left and right translations. Requiring the finite native gate symmetries of §38.18 allows an analytic counterexample on any prescribed finite set of great-circle arcs. Let $\mathcal P$ contain their two-dimensional linear planes and all images of these planes under the native gate group. On the unit spinor sphere put
+
+$$
+f(q)=c\prod_{P\in\mathcal P}\|\operatorname{pr}_{P^\perp}q\|^2 .
+$$
+
+Each gate acts orthogonally and permutes the planes, so $f$ is gate-invariant. It vanishes on every tested arc. A finite union of proper planes cannot cover the sphere, so choose $c>0$ to give $\max f=M$ for any prescribed $M>1$.
+
+In the left translation frame, add the bilinear tensor $f(q)[X,Y]$ to the flat connection $\nabla^0$, obtaining $\nabla^f$. Each bilateral rotation acts on left coordinates by a single bracket-preserving rotation, so every native gate preserves this connection. The cross-product term preserves the metric and, since $[X,X]=0$, preserves every parametrized great-circle geodesic. Along each chosen arc the frame transport of $\nabla^f$ agrees pointwise with that of $\nabla^0$. Its curvature on left-invariant fields is
+
+$$
+R^f(X,Y)Z=(Xf)[Y,Z]-(Yf)[X,Z]+f(f-1)[[X,Y],Z].
+$$
+
+At a maximum $f=M$ the first two terms vanish, leaving coefficient $M(M-1)$ in the last term, as large as desired. Even with all native gate symmetries, the same great-circle speeds, the same logarithmic clock and finitely many ideal frame comparisons, a deduction of global flatness therefore needs an additional constraint on spatial variation of the connection.
+
+### What do measurements throughout the sphere determine? {#ou-frame-spatial-curvature-control}
+
+What do the metric and parametrized great circles determine if comparisons extend to every point? Let a smooth connection preserve the round metric and have the same parametrized geodesics as $\nabla^0$. Form the difference tensor $A=\nabla-\nabla^0$. The geodesic equation gives $A(X,X)=0$, so polarization makes $A$ alternating in its first two inputs. Metric compatibility also makes $\langle A(X,Y),Z\rangle$ alternating in its last two inputs. This tensor is a three-form. On an oriented three-dimensional tangent space a three-form has just one independent coefficient, so in left coordinates there is a unique smooth real function $f$ with $A(X,Y)=f(q)[X,Y]$. The variable-coefficient family above therefore exhausts these connections.
+
+Take arbitrary orthonormal left-invariant fields $X,Y$ and put $Z=X\times Y$. Substitution in the curvature expression gives
+
+$$
+R^f(X,Y)Y=4f(1-f)X-2(Yf)Z .
+$$
+
+At a given point one infinitesimal orthogonal direction pair suffices to recover the in-plane component $K(q)=\langle R^f(X,Y)Y,X\rangle=4f(q)(1-f(q))$ from frame transport. If this component vanishes at every point, then $f(q)\in\{0,1\}$. Connectedness leaves precisely two global possibilities $f\equiv0,1$, and both give flat transport. This conclusion uses infinitesimal comparisons throughout the sphere.
+
+There is also a stability bound. Suppose $|K(q)|\leq\epsilon<1$ on the entire sphere. The function $f$ cannot cross $1/2$, where $K=1$, and continuity keeps the entire image on one side. Using $(2f-1)^2=1-K$ gives a single $j\in\{0,1\}$ such that
+
+$$
+\sup_q |f(q)-j|\leq \frac{1-\sqrt{1-\epsilon}}2 .
+$$
+
+The constant choice $f=(1-\sqrt{1-\epsilon})/2$ attains the bound. This estimate controls the connection coefficient. Its spatial derivatives also enter the transverse component of the frame rotation above.
+
+How can sampling at different basepoints yield a global bound? Assume $0\leq f\leq1$, let $L>0$ bound its Lipschitz constant in round angular distance, and denote by $\mu$ the average of $K=4f(1-f)$ in normalized spherical volume. A ball of radius $r\in[0,\pi]$ in the unit three-sphere has volume fraction $v(r)=(r-\sin r\cos r)/\pi$. If $f=1/2$ at some point, then $1/4\leq f\leq3/4$ throughout the ball of radius $r_0=\min(\pi,1/(4L))$ around it. Consequently $\mu\geq3v(r_0)/4$. A mean below this threshold forces the whole sphere onto the same side between the two flat branches.
+
+Choose the flat constant $j\in\{0,1\}$ on that side, and let $m=\max_q|f(q)-j|$. In a ball of radius $\min(\pi,m/(2L))$ about a maximizer, $|f-j|\geq m/2$, while $K\geq2|f-j|$. Thus
+
+$$
+\mu\geq m\,v\!\left(\min\!\left(\pi,\frac{m}{2L}\right)\right).
+$$
+
+For fixed $L$, the expansion $v(r)\sim2r^3/(3\pi)$ gives $m=O((L^3\mu)^{1/4})$ as $\mu\to0$. The fourth-root order can be attained. In a small geodesic ball use a fixed smooth radial bump of height $m$ and radius proportional to $m/L$, vanishing outside the ball. A bound on the slope of the normalized profile fixes the required Lipschitz constant. The bump has height at least $m/2$ on a central ball of fixed relative radius, so its mean curvature has order $m^4/L^3$. The bound uses the true spatial mean. Finite sampling also contributes uncertainty.
+
+### Recovering spatial variation from one calibrated plane {#ou-frame-horizontal-recovery}
+
+If the same left-invariant orthonormal directions $X,Y$ are available at every basepoint, the full **signed** infinitesimal frame response can determine spatial variation as well. Put $Z=X\times Y$, so $[X,Y]=2Z$. Besides the in-plane value $K$, the operator $R^f(X,Y)$ gives
+
+$$
+Xf=-\tfrac12\langle R^f(X,Y)X,Z\rangle,\qquad
+Yf=-\tfrac12\langle R^f(X,Y)Y,Z\rangle,\qquad
+Zf=\tfrac12\{X(Yf)-Y(Xf)\}.
+$$
+
+The first two identities follow from the curvature formula and the third from the bracket of the left-invariant fields. If a second smooth connection $\nabla^g$ gives the same operator on this one plane at every point, then all three directional derivatives of $f-g$ vanish. Hence $g=f+c$ for a constant $c$. The common in-plane component $K=4f(1-f)$ yields $c(1-2f-c)=0$. Thus these data uniquely determine every nonconstant $f$. A constant coefficient has precisely the ambiguity between $f$ and $1-f$, with the two coinciding at $f=1/2$.
+
+There is an explicit recovery step. Wherever $Xf$ or $Yf$ is nonzero, choose that direction $D$. Then $f=(1-(DK)/(4Df))/2$. Starting from such a point, the three recovered derivatives determine the value elsewhere by integration. If $Xf=Yf=0$ everywhere, the bracket makes $f$ constant. This identification uses oriented frame readings and their variation with basepoint. Measuring only unsigned frame angles loses the signs used to obtain the directional derivatives.
+
+### Can paired zeros detect transport on the rational triangle? {#ou-native-right-frame-rh-clock}
+
+`MODEL` Compare flat transport with round Levi-Civita transport on the same rational triangle. Suppose an instrument converts the principal angle $\Phi\geq0$ of the full relative frame to a lag $g\Phi$ with fixed gain $g>0$. Paired Riemann zeros can then probe the magnitude. Flat transport gives $\Phi=0$. In the round case $\lambda=1/2$, the [spherical excess in the great two-sphere](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives $\tan(\Phi/2)=\tan^2(a/2)=1/n^2$, hence
+
+$$
+\Phi=2\arctan(n^{-2}),\qquad E=3-\operatorname{tr}H=\frac4{n^4+1}.
+$$
+
+Assume classical RH and use independent readings from the centered Poisson spectrum of this chapter, with single-trial click probability $u=(1-F_\eta(g\Phi))/2$. The flat case never clicks. The round case has positive click probability at every fixed $n$. For an allowed miss probability $0<\alpha<1$, the full-spectrum cusp $1-F_\eta(t)\sim c_\eta|t|\log(1/|t|)$ gives the independent readout count
+
+$$
+M_{\rm full}\sim\frac{\log(1/\alpha)}{2g c_\eta}\frac{n^2}{\log n}.
+$$
+
+Alternatively renormalize over a fixed bandwidth having positive mass, and let its second moment be $V_B>0$. Then $u\sim V_Bg^2/n^4$ and the required count is asymptotic to $n^4\log(1/\alpha)/(V_Bg^2)$. These estimates use the no-click probability $(1-u)^M$.
+
+A different instrument first stores the frame comparison as a classical bit. Choose uniformly among three orthonormal tangent vectors $v$ and click with probability $(1-v\cdot Hv)/2$. Averaging gives exactly $E/6$. Send this bit through the [fixed-gain arithmetic channel](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-rh-binary-transport), with conditional transmission probability $r(g)=(1-F_\eta(g))/2$. With fresh independent trials, the final round-versus-flat click probability is $2r(g)/[3(n^4+1)]$. Keeping the miss probability fixed then takes asymptotically $3n^4\log(1/\alpha)/(2r(g))$ trials. Access to the transport angle and access to an already measured bit are distinct physical assumptions.
+
+How can this shrinking frame angle select a particular prime in the explicit formula? Use the [four-center prime-frequency filter](ch03-s04-s04-prime-frequency-clock-filters.md) with its frequency $\omega$, half-width $h=\omega/2$ and labeled acceptance rule. `MODEL` Use the sum of a known carrier and the frame signal as the accepted phase readout, $t=\omega+g_n\Phi$. For each triangle choose
+
+$$
+g_n=\frac{\omega}{2\arctan(n^{-2})}\sim\frac{\omega n^2}{2}.
+$$
+
+Flat transport places the reading at $t=\omega$, whose Fourier window contains no prime power. Round transport places it at $t=2\omega$, whose window contains only $\log2$ among the prime-power frequencies. The acceptance rule is common to both preparations, so the full-spectrum normalization and smooth-background bounds apply to both. Conversely, for the upper window edge to pass $\log2$ and give prime two nonzero weight, one must have $g_n\Phi>\log2-h-\omega>0$. Putting this fixed prime term into the window thus requires gain of at least order $n^2$.
+
+On accepted records use the real statistic $T=(\cos(t\Gamma)-\sqrt3\sin(t\Gamma))/2$, bounded in magnitude by one. The existing certificate gives $|\mathbb E T|<1.09\cdot10^{-8}$ in the flat case and $\mathbb E T\geq(0.01069+\sqrt3\cdot0.01853)/2$ in the round case. The gap exceeds $0.02139$. Thresholding at the midpoint of the conservative bounds, Hoeffding's inequality gives $\lceil8\log(1/\alpha)/0.02139^2\rceil$ independent accepted readings as sufficient to make the error under either candidate at most $\alpha$. The raw preparation count needed to collect these accepted samples is random, with expectation equal to the accepted count divided by the acceptance probability of about $3.853\cdot10^{-11}$. The sample bound is independent of arc length, with the cost appearing in the required gain and the acceptance rate.
 
 ### Does origin-free ternary comparison determine the fourth corner? {#ou-native-ternary-rectangle}
 
@@ -256,455 +427,33 @@ Interchanging $A,B$ reverses the sign of $D$ alone. To see this, left-multiply a
 
 This specifies the extent of uniqueness for four preparations. Equal $G$ gives an orthogonal transformation between labeled tuples because the associated linear map on their spans preserves inner products. If $G$ has full rank and overall changes of coordinates preserve orientation, the configurations form two classes. One sign bit of $D$ selects the class, and one ordered ternary reading supplies that bit. At lower rank a reflection on the orthogonal complement lets any extension be chosen orientation-preserving. There is then one class and the ordered readings coincide. This classification uses signed unit spinors and labeled comparisons.
 
-### Signed and projective comparisons of order {#ou-native-ternary-projective-reading}
-
-`MODEL` An instrument retaining only spinor rays can compare two endpoints by the projective overlap $P(U,V)=\langle U,V\rangle^2$. The ternary operation is well defined on rays since a change of any input sign can only change the overall output sign. Comparing the two ordered predictions with $C$ gives
-
-$$
-P_\pm=(S\pm D)^2,\qquad P_+-P_-=4SD,\qquad
-S=G_{QA}G_{BC}+G_{QB}G_{AC}-G_{QC}G_{AB}.
-$$
-
-Changing the sign of any one representative changes the signs of both $S,D$, so both readings and their difference are independent of the representatives. This ordered projective test distinguishes the completions exactly when $SD\ne0$. For example take $Q=1,A=i,B=j,C=k$. The four spinors are pairwise orthogonal, with $D=1$ and $S=0$. The completions are $k,-k$. Their signed AXIOM-Ω readings are one and zero, while both projective readings are one. Order information can therefore be lost even at full rank.
-
-On the native rectangle put $h=\sin^2a\sin^2b$. The absolute difference of the correct and reversed projective readings is $4h(1-h)$. This distinguishes the completions for every nondegenerate rectangle with strictly acute edges. At $a=b=\pi/2$ the limiting rectangle has four pairwise orthogonal vertices and the projective difference again vanishes. For two short edges the leading difference is $4a^2b^2$, giving the scale an order-sensitive reading must resolve.
-
-### Which signs are missing from a catalogue of rays? {#ou-ray-gram-cycle-signs}
-
-For a fixed mirror pair, the [one- and two-operation criterion](#ou-ray-ternary-depth-classification) gives the minimum operation count for any positive separation. The [finite congruence obstruction](#ou-ray-congruence-obstruction) addresses whether the separation can reach one.
-
-`ARGUED` With only projective overlaps $P_{ab}=G_{ab}^2$, the signed Gram matrix used above needs additional information. Join labels whose overlap is nonzero. Changing a spinor representative's sign switches all adjacent edge signs, while the product around any cycle stays fixed. Choose a spanning forest and choose representatives along its trees to make all tree inner products positive. Each remaining edge sign then equals the sign of its fundamental cycle with the tree. Thus the pairwise magnitudes and these cycle signs determine the catalogue up to an overall orthogonal map and individual representative signs. For an actual catalogue of rank at most four this supplies a sufficient set of additional readings. [Chien & Waldron](https://arxiv.org/abs/1312.5393)
-
-Pairwise projective data can genuinely miss a sign. Take three spinors with all three pairwise inner product magnitudes equal to $1/4$. The positive and negative cycle choices give Gram determinants $1-3/16+2/64$ and $1-3/16-2/64$. Both Gram matrices are positive definite and realizable in a real three-dimensional subspace, with identical projective overlaps.
-
-If the recovered catalogue spans real four-space, one can also decide whether an orientation-preserving map identifies it with its mirror. An orthogonal map fixing each labeled ray must multiply each representative by a sign. Preservation of inner products makes that sign constant on each connected component of the nonzero-overlap graph. The component spans are mutually orthogonal. Negating a component of rank $r$ multiplies the ambient orientation by $(-1)^{r}$. Thus a component of odd rank lets an orientation-preserving map identify the mirror. If all ranks are even, one orthogonal equivalence class splits into two oriented classes. Below full rank, reflection in a direction perpendicular to the total span adjusts the orientation.
-
-`ARGUED` On four linearly independent inputs, permuting the labeled operands sometimes suffices to detect orientation. Put $x=G_{12}G_{34},y=G_{13}G_{24},z=G_{14}G_{23}$. Under permutations the scalar $S$ in the preceding formula can take the values $x+y-z,x+z-y,y+z-x$. These three vanish together exactly when $x=y=z=0$. Thus two specified mirror catalogues admit a distinguishing test with one ternary operation and projective comparison to a catalogue ray exactly when four linearly independent inputs can be partitioned into two pairs, each with nonzero inner product. A repeated label gives $D=0$ and cannot witness the distinction in this test.
-
-Take five native rays from §38.18, represented by $1,i,j,k,H$, where $H=(1+i+j+k)/2$. The nonzero-overlap graph joins the center $H$ to four mutually orthogonal rays. It is connected and the span has dimension four, so quaternion conjugation gives a labeled mirror in a different oriented class. No four labels can supply the two nonorthogonal pairs. Every one-operation test against a catalogue ray therefore agrees on the mirrors.
-
-With two ternary operations form $U=[H,1,i]$ and then $V=[U,H,1]=Hi\bar H$. Compare the result projectively with $j$. Conjugation by $H$ cycles $i,j,k$, giving $V=j$ and reading one on the original catalogue. On the mirror, the same labeled program gives $\bar H(-i)H=-k$ and reads zero against the mirrored $-j$. Independent sign changes of the inputs preserve the ray at every step. Thus for this catalogue exactly two ternary operations suffice in a model that starts with catalogue preparations, uses the given heap operation, and compares the synthesized output with an original ray.
-
-`ARGUED` Replace the central ray by any unit spinor $h=w+xi+yj+zk$, retaining the labeled rays $1,i,j,k$. The pairwise projective readings now give $w^2,x^2,y^2,z^2$. If all four are nonzero, any realization of the same data can only choose coordinate signs once the four coordinate rays are fixed. The product of the four sign changes determines the orientation of that transformation and is invariant under an overall sign change of $h$. The two oriented classes thus differ by the sign of $wxyz$. If a coordinate vanishes, its axis can be reflected while fixing the entire catalogue, placing the mirror in the same oriented class.
-
-The same two-operation conjugation $hi\bar h$ compared projectively to $j$ gives the following readings on the original catalogue and its conjugate mirror,
-
-$$
-P_+=4(xy+wz)^2,\quad P_-=4(xy-wz)^2,\quad
-P_+-P_-=16wxyz .
-$$
-
-since the $j$ component of $hi\bar h$ is $2(xy+wz)$, while for the inverse rotation it is $2(xy-wz)$. The known squared coordinates give the average prediction $4(x^2y^2+w^2z^2)$. The sign of a terminal reading's displacement from this average therefore determines the orientation. With all four coordinates nonzero, two ternary operations are necessary and sufficient. When any coordinate vanishes this catalogue has no distinct mirror class to resolve. By the arithmetic–geometric mean inequality, the full gap $|16wxyz|=1$ is attained exactly when all four coordinate magnitudes are $1/2$.
-
-Using the orthogonal-rectangle input $h=q_\pm$ as the central ray gives gap magnitude $\sin^2a\sin^2b$, with leading term $a^2b^2$ for two short edges. With the other calibrations exact, absolute error strictly below $8|wxyz|$ suffices to separate the two specified mirrors using this single reading. At that value the midpoint becomes consistent with both.
-
-`ARGUED` The star catalogue's labels are part of the observation. Let the four orthogonal leaf rays be $e_i$ and the nonzero hub coordinates be $h_i$. Their weights $h_i^2$ are available from projective overlap. Given a pair of mirror preparations, erasing some leaf labels permits exchanges only when the weights and all retained labels agree. An orthogonal map $T$ preserving the resulting catalogue and the hub ray is a signed permutation satisfying
-
-$$
-Te_i=\epsilon_i e_{\sigma(i)},\qquad
-\epsilon_i=\delta\,h_{\sigma(i)}/h_i,\qquad
-\det T=\operatorname{sgn}(\sigma).
-$$
-
-Here $Th=\delta h$ with $\delta=\pm1$. The product of the $\epsilon_i$ is one because the four coordinate ratios have product one. Conversely the formula realizes every allowed permutation by a choice of signs. The mirror catalogues therefore remain in distinct oriented classes precisely when every interchangeable equal-weight class is a singleton. For a three-leaf star, use the orthogonal complement as a fixed fourth coordinate line and the same argument applies.
-
-For a class of $m$ previously indistinguishable equal-weight leaves, giving individual names to $m-1$ of them is both necessary and sufficient. Two unnamed equal-weight leaves still admit a transposition, which reverses orientation. At $H=(1+i+j+k)/2$ all four leaf weights equal $1/4$. At least three leaves must be identifiable to retain the mirror distinction tested by the two ternary operations. If all four weights are different, they already identify the leaves.
-
-`MODEL` The two ternary operations above use the actually prepared hub as an operand. With externally oriented gate addresses from §38.18 one can specify a different experiment explicitly. Fix a laboratory frame and take the candidate inputs to be $h=w+xi+yj+zk$ and $\bar h$. Apply the same gate $p\mapsto Lp\bar R$ to both and compare with the laboratory scalar ray. Its projective reading is $\langle v,p\rangle^2$ with $v=\bar L R$. A coordinate ray $v$ gives identical readings. For $v=(1,\epsilon_x,\epsilon_y,\epsilon_z)/2$ the difference is $w(\epsilon_x x+\epsilon_y y+\epsilon_z z)$.
-
-`CERT` Among the $64$ gates each of the eight half-integral rays appears as a reference $4$ times, and each of the four coordinate rays $8$ times. Thus the largest absolute gap for this calibrated scalar readout is $|w|(|x|+|y|+|z|)$. For the hub $H$ above, address $30$ implements $p\mapsto HpH$. The original candidate gives $H^3=-1$ and the mirror candidate gives $H\bar H H=H$. The projective readings are one and $1/4$, separated by $3/4$. This single-address experiment uses the same external rotors and scalar reference on both preparations. The intrinsic experiment assembles $hi\bar h$ from the actual input.
-
-`ARGUED` The classification by a single sufficient operation is sensitive to exact orthogonality, and its precision requirement can be tracked continuously. Keep $1,i,k,H$ fixed in the five-ray example and replace the comparison leaf $j$ by $j_\theta=j\cos\theta+i\sin\theta$, with $0<\theta<\pi/4$. The only new edge between leaves is $i,j_\theta$. A matching for a one-operation mirror test must consist of this edge and an edge from $H$ to $1$ or $k$. On these quadruples $|S|=\sin\theta/2$ and $|D|=\cos\theta/2$, since the other two matching products vanish and only the $j$ component contributes to the determinant. The largest projective gap over all one-operation tests is therefore $\sin\theta\cos\theta$.
-
-The two-operation conjugation $Hi\bar H$ compared with $j_\theta$ reads $\cos^2\theta$ on the original catalogue and zero on its conjugate mirror. Suppose each probability reading has absolute error bounded by $\delta$ with arbitrary sign. In the range
-
-$$
-\tfrac12\sin\theta\cos\theta\leq\delta<\tfrac12\cos^2\theta
-$$
-
-this nested test separates the two specified mirrors, while every one-operation catalogue comparison has overlapping error intervals. As $\theta$ decreases to zero the ratio of the optimum one-operation gap to this two-operation gap is $\tan\theta$. The allowed synthesis depth and the instrument's absolute resolution must therefore be specified together when testing observational equivalence near native orthogonality.
-
-### How much separation can one extra ternary operation give? {#ou-ray-three-step-optimum}
-
-`MODEL` Take the star catalogue with rational ray representative $h=(1+2i+3j+4k)/\sqrt{30}$ and the four coordinate rays. Each operation may take any three reproducible preparations already available, including repeated selections. Compare the final ray with an original catalogue ray. The two inputs are the catalogue and its quaternion conjugate. Count the total number of ternary operations, allowing a prepared intermediate ray to be reused in subsequent steps.
-
-`CERT` At most two operations give a largest absolute projective gap of $32/75$. At most three raise it to $27008/28125$. One attaining program is
-
-$$
-U=[1,h,j],\qquad V=[k,h,U],\qquad W=[V,h,V],
-$$
-
-followed by comparison with $h$. Although two operations already distinguish the mirrors, the third raises the gap from about $0.427$ to about $0.960$ in this example.
-
-To check optimality, record each available state as a pair of rays, one output of the same program on each mirror. A nonzero integer quaternion represents a ray, with common coordinate factors and the overall sign removed for exact deduplication. One operation produces $26$ new state pairs beyond the original five. Enumerating pairs of new states that can coexist after two operations gives $1051$ possibilities up to storage order. For each possibility use both states with the original catalogue and scan every triple of operands for the third operation and every terminal comparator. The numbers of distinct reachable output pairs within two and three operations are $200$ and $3364$. This enumeration retains whether two intermediates can be prepared jointly within the program budget.
-
-### Joint closure of the two mirror outputs {#ou-mirror-joint-reachability}
-
-`ARGUED` Allow reproducible exact inputs and any finite number of ternary operations. The joint closure of the outputs on both mirrors can then be determined. Based at the scalar ray, spinor rays form the rotation group $SO(3)$ with product and inverse realized by $[X,1,Y]$ and $[1,X,1]$. Regard the hub $h=\cos\theta+n\sin\theta$ as a spatial rotation $R$ of angle $2\theta$ about unit axis $n$. Suppose all three coordinates of $n$ are nonzero and $\theta/\pi$ is irrational. The group of output pairs attainable by the same program on the two mirrors has closure equal to the whole of $SO(3)\times SO(3)$.
-
-Indeed, the seeds include pairs of identical coordinate half-turns and the hub pair $(R,R^{-1})$. Integer powers of the latter are dense in a one-parameter subgroup, so the Lie algebra of the closure contains an anti-diagonal direction. Under the usual identification of infinitesimal rotations with vectors one has
-
-$$
-(n,-n),\qquad
-[(u,-u),(v,-v)]=(u\times v,u\times v)
-$$
-
-where the second expression gives diagonal directions from anti-diagonal brackets. Conjugating the first pair simultaneously by the coordinate half-turns negates any two coordinates of $n$. Since its three coordinates are nonzero, these vectors span three-space. This gives the full anti-diagonal algebra, and its brackets give the full diagonal algebra. Together they span the six-dimensional Lie algebra of the product. Connectedness of the product gives the claimed closure by the closed subgroup theorem. [MIT 18.755](https://live.ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf)
-
-For $h=(1+2i+3j+4k)/\sqrt{30}$ one has $2\cos(2\theta)=-28/15$. If $\theta/\pi$ were rational, this rational algebraic integer would have to be an integer, proving irrationality in this example. For each positive tolerance there is a finite program with outputs close to the scalar ray and to the $i$ ray, respectively. Its projective gap against the scalar reference approaches one. The required operation count and the existence of exact unit contrast require further analysis.
-
-### A rational ray with unattained unit contrast {#ou-ray-congruence-obstruction}
-
-`ARGUED` Within the same ternary model one can distinguish arbitrarily accurate approximation from exact finite attainment. Choose the hub
-
-$$
-h=\frac{1+2i+3j+5k}{\sqrt{39}},\qquad
-2\cos(2\theta)=4/39-2 .
-$$
-
-Its three axis components are nonzero and the displayed rational number is nonintegral, so the preceding joint density result applies. The same program on both mirrors can give a projective gap arbitrarily close to one against the scalar ray. Divisibility gives a finite-word constraint.
-
-Represent the hub by the integer quaternion $(1,2,3,5)$. Compute each ternary operation directly as $A\bar Q B$, retaining common factors. Generator squared norms are $1$ or $39$, so every output squared norm is a nonnegative power of $39$ and remains invertible modulo $5$. Use the common map $T(p)=kp\bar k$. In coordinates modulo $5$, the integer representatives of $T(h)$ and $\bar h$ agree since the final component vanishes. On each coordinate seed the corresponding representatives give the same ray as well. The map $T$ preserves the heap, inner products and norms. Thus for every finite program the two mirror readings are congruent modulo $5$, even if the reference is also synthesized by the same rule on both mirrors. An exact unit gap requires one reading to be one and the other zero, contradicting the congruence.
-
-More explicitly, if the output and reference together use $m$ hub occurrences after full expansion, their two probabilities have a common denominator $39^m$. Consequently $1-|P_+-P_-|\geq39^{-m}$. Reuse of an intermediate preparation counts with its expanded multiplicity in $m$. This bounds finite expressions even in the absence of instrument noise.
-
-`ARGUED` The expanded occurrence count also controls preparation error. Use projective angle distance $d(X,Y)=\arccos|\langle X,Y\rangle|$. Multiplication on either side by a unit rotor and inversion are isometries. Replacing operands separately and using the triangle inequality gives
-
-$$
-d([A,Q,B],[A',Q',B'])\leq d(A,A')+d(Q,Q')+d(B,B').
-$$
-
-If only the hub has angular error at most $\delta$ and the other seeds and gates are exact, an output with $m$ expanded hub occurrences has angular error at most $m\delta$. If the reference is synthesized, include its hub occurrences in $m$. Since $|\cos^2u-\cos^2v|\leq|u-v|$, the absolute error of each projective probability is also at most $m\delta$. If both mirrors have this preparation tolerance, the predicted gap can change by at most $2m\delta$.
-
-The angular bound linear in expanded multiplicity can be attained. Start with $W_0=h$ and execute $W_{r+1}=[W_r,1,W_r]$, giving $W_r=h^{2^r}$. Shift $h$ by spinor angle $\delta$ along the same axis. While $2^r\delta<\pi/2$, the final ray distance is exactly $2^r\delta$. A fixed external gate preserves the distance between two inputs. Reusing the same intermediate state can accumulate many aligned errors in few instructions. The counts measure gate application and actual input multiplicity, respectively.
-
-`ARGUED` For an integer-coordinate hub $(w,x,y,z)$ and the four labeled coordinate rays, all odd primes coprime to its squared norm can be treated together. Take any intrinsic ternary program and compare its output with a reference prepared by the same rule on both mirrors. Let $m$ count all hub occurrences in the fully expanded output and reference. The difference of their projective probabilities has the following form, for a program-dependent polynomial $C$,
-
-$$
-P_+-P_-=\frac{wxyz}{N^m}\,C(w^2,x^2,y^2,z^2),\qquad
-N=w^2+x^2+y^2+z^2,\quad C\in\mathbb Z[X_0,X_1,X_2,X_3].
-$$
-
-Computing with integer quaternions gives an integer polynomial in the numerator. Changing the sign of one hub coordinate reflects four-space and fixes the four coordinate rays. Two reflections compose to a proper map preserving the heap and all projective comparisons. One reflection exchanges the roles of the original and mirror catalogue. Thus the numerator of the difference is odd separately in every coordinate. Each nonzero monomial contains all four coordinates to odd powers, leaving an integer polynomial in their squares after division by $wxyz$.
-
-When all four coordinates are nonzero and an odd prime $p\nmid N$, every finite program's nonzero probability difference has $p$-adic valuation at least $v_p(wxyz)$. The two-operation conjugation test gives $16wxyz/N^2$, attaining the common lower bound. In particular take integer hub $(1,1,1,p)$ for prime $p\geq5$. Its squared norm is $p^2+3$ and its angle satisfies $2\cos(2\theta)=4/(p^2+3)-2$, a nonintegral rational number. The joint outputs are therefore dense, yet every finite program's gap vanishes modulo $p$. This gives infinitely many preparations with arbitrarily close approximation and no exact unit gap.
-
-`ARGUED` The native hub $H=(1+i+j+k)/2$ permits an exact description of every output pair. In the ray group write $K=\{1,i,j,k\}$, identifying overall signs. This is the Klein four-group. The tetrahedral rotation group is $G=K\rtimes\langle H\rangle$, with cyclic quotient $G/K$ of order three. Each seed pair has inverse components in this quotient, so all output pairs lie in
-
-$$
-\{(g_1,g_2)\in G^2:\ g_1K=(g_2K)^{-1}\}.
-$$
-
-Conversely the seeds contain the diagonal pairs $(v,v)$ for $v\in K$. Conjugation by $(H,H^{-1})$ gives $(\sigma v,\sigma^{-1}v)$, where $\sigma$ cycles the three nonidentity elements. The latter subgroup meets the diagonal only at the identity since $\sigma v=\sigma^{-1}v$ requires $\sigma^2v=v$. Both lie in the abelian group $K\times K$, so they generate all $16$ pairs. Multiplying by the three powers of the hub pair gives all $48$ pairs in the displayed set. Each mirror separately has $12$ reachable outputs. The quotient condition specifies exactly which can be reached together by the same program.
-
-`CERT` Starting at the same input $1$, the §38.18 addresses $(1,6,15,10,42)$ applied individually prepare the rays $1,i,j,k,H$, respectively. Exact quaternion traversal from these labeled rays and their mirrors gives the stated $48$ pairs. In particular every pair in $K\times K$ is exactly reachable and a scalar reference can separate outcomes one and zero.
-
-### Which four-dimensional ray catalogues require the second operation? {#ou-ray-ternary-depth-classification}
-
-`ARGUED` Fix a finite labeled set of rays and collapse repeated rays to single vertices. Compare this catalogue with its specified mirror by applying ternary operations to available preparations and testing the output against an original ray. If the span is four-dimensional and the mirrors belong to different oriented classes, one operation suffices except for **one hub incident to three or four mutually orthogonal leaves**. This exceptional shape requires exactly two operations. Incidence here means nonzero real inner product.
-
-First suppose the graph is disconnected. Distinct mirror classes require every component to have even rank, so there must be two rank-two components. Choose two distinct adjacent rays from each. The pairs lie in orthogonal subspaces and together form a basis with the required matching, giving a one-operation test. Now consider a connected spanning graph. Take the two-plane spanned by the endpoints of each edge. Two planes with zero intersection again provide a basis with the required matching. Otherwise every two edge planes meet nontrivially.
-
-Choose distinct edge planes. They meet in a line $L$ and span a three-space $E$. Since the edge planes together span four-space, some edge plane lies outside $E$. Its intersections with the two chosen planes must be the same line, since otherwise they would span it inside $E$. Its intersection with $E$ is thus exactly $L$. The same argument puts $L$ in every edge plane outside $E$. Each edge plane inside $E$ must intersect the one outside and therefore also contains $L$.
-
-Group rays other than $L$ by the plane they span with $L$. Rays in different groups must be orthogonal, since an edge between them would span a plane containing $L$ and the groups would coincide. Full rank gives at least two groups, so connectedness requires $L$ itself to be a catalogue ray. If a group contained two distinct rays, they would span its entire plane including $L$. All other groups would then be orthogonal to $L$, contradicting connectedness. Thus every group is a single leaf nonorthogonal to $L$. Full rank requires three or four such leaves. Send any three to $1,i,j$ by an orientation-preserving map. The hub has nonzero components along these three directions. Full rank or its nonzero overlap with a fourth leaf gives a nonzero fourth component. The preceding two-operation conjugation test therefore has a positive separation. An oriented orthogonal change of four-dimensional coordinates acts by left and right unit rotors, preserving the heap and the projective readings.
-
-`CERT` For a finite replay take all $12$ Hurwitz unit rays, four coordinate axes and eight half-integral units modulo overall sign. Among all their spanning subsets, $3410$ admit a one-operation test, $120$ require two operations, and $3$ are properly congruent to their mirrors.
-
-### Can a paired-zero projection read a mirror sign? {#ou-ray-rh-biased-comparison}
-
-`MODEL` Assume classical RH and use this chapter's full, zero-centered signed Poisson spectrum, $F_\eta(t)=\mathbb E\cos(t\Gamma)$. On the star catalogue suppose an interface directly converts the ordered projective reading's displacement from the mean of the two predictions into a signed lag. With gain $g>0$ the mirrors give opposite lags $\pm\lambda$, where $\lambda=8g|wxyz|$. Pairing the zeros makes $F_\eta$ even, so this spectral reading at zero bias agrees exactly on the two signs.
-
-If the instrument can add the same known bias $b=\lambda>0$ before projection, the two tested lags become $0,2\lambda$. The click probability $(1-F_\eta(t))/2$ then vanishes at zero and is positive on the other mirror. Indeed every signed zero ordinate carries positive mass. Equality $F_\eta(2\lambda)=1$ would require $2\lambda\gamma\in2\pi\mathbb Z$ for every positive ordinate. Equidistribution of their phases on the circle for every fixed nonzero $\lambda$ rules this out. [Ford & Zaharescu](https://www.ford126.web.illinois.edu/wwwpapers/fz.pdf)
-
-As $\lambda\downarrow0$ the single-trial click probability on the other mirror satisfies $p\sim c_\eta\lambda\log(1/\lambda)$, where $1-F_\eta(t)\sim c_\eta|t|\log(1/|t|)$. For $M$ independent trials the probability of no click is $(1-p)^M$. At fixed allowed miss probability $0<\alpha<1$, the least sufficient integer count is $\lceil\log\alpha/\log(1-p)\rceil$ for $0<p<1$. This requires the instrument to impose and calibrate the signed lag before the zero phase is drawn.
-
-`ARGUED` If the instrument first reports a projective click $X\in\{0,1\}$ and runs the arithmetic program on that record, attainable sign discrimination has a further bound. Let the probability of $X=1$ be $P_+,P_-$ on the two mirrors. Given $X$, the downstream program may draw zero ordinates independently, select a bias, and generate a random output $Y$. Write $u=\Pr(Y=1\mid X=1)$ and $v=\Pr(Y=1\mid X=0)$ for its conditional click probabilities, using the same program on both mirrors. Total probability gives
-
-$$
-|\Pr_+(Y=1)-\Pr_-(Y=1)|
-=|P_+-P_-|\,|u-v|\le |P_+-P_-|.
-$$
-
-On several independent inputs, the difference between the predictions of any subsequent test is likewise bounded by the total variation distance of the raw record laws, since the conditional probability of each output event lies between zero and one. This constraint uses only the passage of information between instruments and holds for any positive probability spectrum.
-
-On the rectangular star $h=q_+$ and its mirror, $xy=wz$ gives single-trial probability $p=\sin^2a\sin^2b$ on one preparation and zero on the other. The total variation distance of $M$ raw clicks is exactly $1-(1-p)^M$. Every record except the all-zero record occurs only on the first preparation. If false positives on the second are forbidden, declaring a positive after any click attains the smallest possible miss probability $(1-p)^M$. Thus as $a=b$ shrinks, the sample size at fixed miss level grows as $a^{-4}$. The logarithmic factor from the Poisson probe in the preceding comparison uses direct control of a continuous lag. Its gain and precision are additional physical inputs.
-
-`ARGUED` If a separately prepared reference spinor is available, two native instructions attain the most sensitive signed comparison. Let $U,V$ be the two ordered completions and put $p=\sin a\sin b>0$. For a unit reference $E$ the absolute difference of its two $\kappa_\Omega$ readings is at most $|U-V|/2=p$, attained by taking $E$ parallel to $U-V$. The physical fourth corner $C$ gives a difference of $p^2$. Changing the reference can thus change the leading order of a short-edge measurement.
-
-On $q_+=e^{iu}e^{jv}$ the difference vector is perpendicular to $Q,A,B$, by cross-product orthogonality after translating $Q$ to the unit spinor. The vector $iQj$ is also perpendicular to all three. Indeed, the four coordinates of $e^{iu}e^{jv}$ are products of the two circle-coordinate pairs $(\cos u,\sin u),(\cos v,\sin v)$. In $iQj$ each factor has been rotated through a right angle. The spinors $Q,A,B$ retain both original factors, the first factor, and the second factor, respectively, so the three inner products vanish. They are linearly independent, so $iQj$ spans the normal line. The addresses $(1,39)$ implement $Q\mapsto-iQj$ and attain the optimum. On $q_-$ the factors exchange roles and $(1,55)$ gives the reference $-jQi$. This uses a reproducible input and knowledge of which multiplication order prepared it.
-
-`CERT` Restricting the reference to the native orbit of $q=(4+2i+2j+k)/5$, enumeration of the $288$ spinors gives a largest signed gap of $16/25$, with $256/625$ at the fourth corner. For projective overlap on the same orbit the largest gap is $377856/390625$, attained by the physical fourth corner itself.
-
-`ARGUED` If the preparation does not disclose the multiplication order, a catalogue of reference words can still be fixed in advance. On every acute rectangle the coordinates give
-
-$$
-iQj=(z,-y,-x,w),\qquad jQi=(-z,-y,-x,-w),\qquad
-|\langle iQj,jQi\rangle|=\cos a\cos b .
-$$
-
-Here $1-2(x^2+y^2)=\cos a\cos b$. Using only $(1,39)$ therefore gives the optimal gap $p=\sin a\sin b$ on one preparation and $p\cos a\cos b$ on the other. In the shrinking-edge limit the gap of this single fixed word approaches the optimal gap in relative terms on both preparations. For an exact optimum at every positive finite scale, use $(1,39)$ and $(1,55)$ on reproducible inputs and take the larger absolute reading difference.
-
-Two is the smallest fixed catalogue attaining this pointwise optimum. Each reference word acts as a real linear orthogonal map $Q\mapsto H Q$, with $H$ its four-dimensional matrix. On the open $q_+$ parameter domain equality requires $HQ=\pm iQj$. Both unit vectors vary continuously, so the sign is constant on the connected domain. Choose two distinct $u$ values and two distinct $v$ values. The four inputs are products of two bases of circle-coordinate vectors and span the full real four-dimensional space. Such an $H$ must therefore equal $Q\mapsto iQj$ up to one fixed sign on the whole space. On $q_-$ the required normal has absolute inner product $\cos a\cos b<1$ with this vector, preventing equality. The minimality concerns fixed linear gate words for these two unlabeled preparations.
-
-`ARGUED` The same orientation sign serves a whole catalogue of signed spinors. Given all pairwise $\kappa_\Omega$ readings on a finite labeled set of preparations, convert them to the real Gram matrix $G$. If the span is four-dimensional, choose an ordered quadruple $I$ maximizing the principal minor $\det G_{I,I}$. Let $M_I$ consist of those four coordinate rows. After one ordered ternary comparison selects the sign of $D_I$, every other ordered quadruple $J$ satisfies
-
-$$
-D_I=\det M_I,\qquad D_J=\frac{\det G_{I,J}}{D_I},\qquad
-|D_I|=\sqrt{\det G_{I,I}} .
-$$
-
-Indeed the cross submatrix is $G_{I,J}=M_I M_J^\top$. The pairwise readings and that one sign determine all ordered ternary endpoint readings. If the span has dimension less than four, the oriented volumes vanish and no orientation choice is needed.
-
-Suppose $G$ is known exactly and each ordered reading has absolute error at most $\delta$. Then $\delta<|D_I|/2$ guarantees separation of the mirror catalogues from this single measurement. When $2\delta\geq |D_I|$, both mirror predictions for any original quadruple differ by at most $2\delta$. Reporting their midpoint at each query remains consistent with both catalogues even when the next query is chosen adaptively. This is the exact separation threshold for quadruples taken from the catalogue and arbitrary bounded error at each query.
-
-### Repeated rectangles at fixed total time {#ou-native-rectangle-fixed-time}
-
-`ARGUED` Can a macroscopic clock retain transport from a shrinking rectangle? Repeat the four-edge circuit $N$ times. Each lap returns to the same input and requires no reset between laps. The logarithmic duration per lap is $-2K\log(\cos a\cos b)$. Fix total time $T>0$ and aspect ratio $r=a/b>0$. For each $N$ there is a unique $b$ giving precisely that total time, since the per-lap reading increases strictly from zero to infinity with $b$. Then
-
-$$
-N V_\pm\longrightarrow\frac{T}{K}\frac{2r}{1+r^2}\,k,\qquad
-0<2a\sin b,\ 2b\sin a\leq 2ab\leq a^2+b^2
-\leq -2\log(\cos a\cos b).
-$$
-
-The bound holds for both multiplication orders and follows from $\sin x\leq x$ and $-2\log\cos x\geq x^2$. The limit follows by the quadratic expansions as $a,b$ tend to zero. Among fixed positive finite aspect ratios, the limiting magnitude reaches $T/K$ only at $r=1$. Reversing the circuit changes the sign, and aspect ratios approaching zero give zero as a limit. Thus the full set of limiting vector integrals in this family is the segment from $-(T/K)k$ to $(T/K)k$. A fixed fiber direction reads its projection onto that direction.
-
-At common constant speed $v_0$, a lap takes $2(a+b)/v_0$. If the total duration of $N$ laps is fixed and both sides shrink, the cumulative integral has norm at most $2Nab\leq v_0T\min(a,b)$, so the reading tends to zero in every fiber direction. Both clocks time individual arcs. They respond at different orders to short arc length.
-
-### Scanning prime powers through rectangle transport {#ou-native-rectangle-prime-slopes}
-
-`MODEL` Fix the logarithmic time budget above and multiply the lifted real integral by a calibrated gain $\kappa>0$. For $n_k\ne0$, varying the aspect ratio over $0<r<1$ makes the limiting parameter $s=2Lr/(1+r^2)$ range over $(0,L)$, where $L=\kappa |n_k|T/K$. Use the arithmetic reading $F_\eta(s)=Z^{-1}\sum_\gamma\eta e^{i\gamma s}/(\eta^2+\gamma^2)$ with $Z=Z_\eta(0)$ and $\eta>0$. Assume classical RH and include every signed zero ordinate $\gamma$ with multiplicity. Pairing makes the reading real.
-
-`ARGUED` On $s>0$ the Guinand–Weil explicit formula gives the following distributional identity, with $\Lambda$ the von Mangoldt function,
-
-$$
-(\eta^2-\partial_s^2)F_\eta(s)=\frac{\eta}{Z}
-\left[2\cosh(s/2)-\frac{e^{-s/2}}{1-e^{-2s}}
--\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}\,\delta_{\log m}(s)\right].
-$$
-
-Take a smooth test function $\varphi$ compactly supported inside the positive half-line and substitute $h(z)=\int\varphi(s)e^{izs}\,ds$. The differential operator first cancels the Poisson denominator. The pole terms give $2\cosh(s/2)$, the digamma integral gives $-e^{-s/2}/(1-e^{-2s})$, and the angular-frequency convention places one atom at $\log m$ for every positive prime power. Terms supported at the origin vanish on these tests. [Carneiro & Milinovich, Lemma 2.2](https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2023/files_CTF-2023/05-Carneiro-Milinovich.pdf)
-
-Summability of the Poisson weights makes $F_\eta$ continuous. Integrating locally across a prime-power position $s_0=\log m$ gives $F_\eta'(s_0+)-F_\eta'(s_0-)=(\eta/Z)\Lambda(m)/\sqrt m$. The response is smooth between adjacent atoms. An ideal continuous aspect-ratio scan reaches exactly the interior prime powers with $0<\log m<L$. For the derivative with respect to $r$, each jump acquires the factor $2L(1-r^2)/(1+r^2)^2$. When $L\leq\log2$ there is no interior prime-power jump. The resolution of a continuous scan and the noise of repeated measurements require separate observational specifications.
-
-`ARGUED` The available scan range at finite lap count can also be calibrated. Use $q_+$ and put $h=T/(2KN)>0$. The constraint is $\cos a\cos b=e^{-h}$ and the cumulative integral has magnitude $2Na\sin b$. As $a$ runs from zero to $\arccos(e^{-h})$, $b$ decreases to zero. The objective vanishes at both endpoints and has a unique interior maximum satisfying
-
-$$
-\tan^2 b=a\tan a,\qquad
-a=\sqrt h\,(1+O(h^2)),\quad
-b=\sqrt h\,(1-h/6+O(h^2)).
-$$
-
-Differentiating the constraint gives $\tan a\,da+\tan b\,db=0$. In the stationarity equation the left side $e^{2h}\cos^2 a-1$ strictly decreases and the right side $a\tan a$ strictly increases, giving a unique crossing. Also $\tan a>a$, so the maximizing shape has $a>b$. Expansion of the stationarity equation and $-\log(\cos a\cos b)=h$ at zero gives the displayed coefficients. For $q_-$ exchange the sides. The optimum aspect ratio at finite lap count tends to one as $h$ shrinks.
-
-The greatest positive lag is therefore $L_N=L[1-h/3+O(h^2)]$, strictly less than $L$. From the degenerate rectangle to the stationary point the continuous scan covers $(0,L_N]$. Every fixed prime power with $\log m<L$ eventually admits interior measurements with finitely many laps. A prime power exactly at the limiting boundary cannot be bracketed on both sides by interior samples to measure its slope jump.
-
-`ARGUED` Three samples inside the available finite-lap range can test the slope jump. Take $0<s-d<s+d<L_N$ and put $W_d(x)=\sinh(\eta(d-|x|))/\eta$ for $|x|\leq d$, extending it by zero. Write $B(y)=2\cosh(y/2)-e^{-y/2}/(1-e^{-2y})$. Local integration of the explicit formula against this window gives
-
-$$
-\frac Z\eta\big[F_\eta(s+d)+F_\eta(s-d)-2\cosh(\eta d)F_\eta(s)\big]
-+\int_{-d}^{d} W_d(x)B(s+x)\,dx
-=\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}\,W_d(\log m-s).
-$$
-
-On integration by parts the jumps of the window slope at $-d,0,d$ are $1,-2\cosh(\eta d),1$, which yield exactly the three samples. When the window contains no prime-power position the background-corrected statistic vanishes. When the center $s=\log m$ isolates one prime power, it is $(\Lambda(m)/\sqrt m)\sinh(\eta d)/\eta$.
-
-Suppose each real sample has absolute error at most $\delta$, with calibrated gain, $Z$, and background integral. The statistic's error is bounded by $(2Z/\eta)[1+\cosh(\eta d)]\delta$. The error intervals for an empty window and a centered single atom are strictly separated when $\delta<\Lambda(m)\tanh(\eta d/2)/(4Z\sqrt m)$. This is the threshold for this statistic when the three errors may independently take either sign. A finite experiment also requires realizing the prescribed lags for the three samples.
-
-`MODEL` A finite example fixes the parameters of the prime-power scan. Take one lap, $q_+$, $n=k$, and unit gain. Set the budget so that $\cos a\cos b=9/25$. The rectangle can vary continuously from a vanishing edge to $a=b=2\arctan(1/2)$. The accessible lag includes all positive values up to $2a\sin a=(16/5)\arctan(1/2)>1.48$. At spectral width $\eta=1/2$, classical RH gives
-
-$$
-Z_{1/2}(0)=\frac{\xi'(1)}{\xi(1)}
-=1+\frac{\gamma_{\rm E}}2-\frac12\log(4\pi).
-$$
-
-Here $\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2$. Evaluating the logarithmic derivative of the paired-zero product at $s=1$ gives the first equality. Substitution of $\zeta(s)=1/(s-1)+\gamma_{\rm E}+O(s-1)$ gives the second.
-
-Set the window half-width to $d=\log(9/8)$. With center $\log(3/2)$ the exponentiated window is $[4/3,27/16]$, containing no prime power. With center $\log2$ it is $[16/9,9/4]$, containing only $2$. Both three-sample windows lie inside the accessible range of this single lap. With calibrated background and $Z$, the per-sample absolute error threshold above is $(\log2)\tanh(d/4)/(4Z\sqrt2)\approx0.15618$. This number refers to the normalized full-zero reading. Realizing it requires preparing the specified arithmetic spectrum and measuring its expectation.
-
-`MODEL` If the spectrum admits independent repeated draws, the tolerance in the preceding example translates into a trial count. At lag $s$ draw an independent $\Gamma$ and record $X=\cos(s\Gamma)$. One can also independently generate a binary $\pm1$ outcome with conditional mean $\cos(s\Gamma)$ given $\Gamma$. In either case $-1\leq X\leq1$ and $\mathbb EX=F_\eta(s)$. Average $M$ readings at each of the six points for the two windows. Hoeffding's inequality and a union bound give
-
-$$
-\Pr\!\left(\max_{1\le j\le6}|\widehat F_j-F_j|\geq\epsilon\right)
-\leq 12e^{-M\epsilon^2/2}.
-$$
-
-With $\epsilon=0.15$ and $M=631$ the right side is below $0.01$. Thus with exact background and spectral normalization, no lag bias, and the stated independent sampling, a total of $3786$ records suffices for all six means to fall within tolerance with probability at least $0.99$. This is a sufficient design bound. Systematic error in preparation or clock calibration would consume part of the same error budget.
-
-`ARGUED` The same spectral reading can calibrate a clock offset. For nominal lag $s$ and actual lag $s+x$, the full signed Poisson spectrum gives
-
-$$
-|F_\eta(s+x)-F_\eta(s)|\leq\sqrt{2(1-F_\eta(x))},\qquad
-\left|\frac{F_\eta(s+x)+F_\eta(s-x)}{2}-F_\eta(s)\right|
-\leq 1-F_\eta(x).
-$$
-
-The first inequality applies Cauchy–Schwarz to the expectation of $e^{is\Gamma}(e^{ix\Gamma}-1)$. The second uses the real cosine response of the paired zeros. Its error is $\mathbb E[\cos(s\Gamma)(\cos(x\Gamma)-1)]$, whose modulus is at most $\mathbb E[1-\cos(x\Gamma)]$. If offsets $+x$ and $-x$ can be imposed with equal probability independently of the ordinate, the symmetrized reading still admits one bounded outcome per draw.
-
-For example, retain the preceding statistical tolerance of $0.15$ and bound systematic bias by $0.006$. Their sum is below the exact threshold for the prime two window. For a one-sided offset it suffices that $1-F_\eta(x)\leq0.000018$. For equiprobable opposite offsets it suffices that $1-F_\eta(x)\leq0.006$. Both conditions measure the same normalized response near the origin and can be checked against the instrument's offset calibration.
-
-### When is a spectral ordinate drawn again? {#ou-native-rectangle-spectral-memory}
-
-`MODEL` Vary when the arithmetic draw is made in the same rectangle program. Let $s_j$ be the signed lag accumulated over block $j$. A single zero ordinate retained throughout gives the terminal reading $F_\eta(\sum_j s_j)$. One draw shared within each block and refreshed independently between blocks gives $\prod_jF_\eta(s_j)$, since each block accumulates one phase conditional on its ordinate. Both readings use the same normalized positive spectrum.
-
-`ARGUED` Write $c_\eta=\lim_{x\to0}(1-F_\eta(x))/(|x|\log(1/|x|))>0$, as given by the full centered Poisson cusp. For an increasingly fine partition suppose $V=\sum_j|s_j|$ tends to a finite positive value and $\max_j|s_j|\to0$. Discard zero blocks and put $\omega_j=|s_j|/V$. Then
-
-$$
-\frac{-\log\!\left(\prod_j F_\eta(s_j)\right)}
- {V\,H(\omega)}\longrightarrow c_\eta,\qquad
-H(\omega)=\sum_j\omega_j\log(1/\omega_j).
-$$
-
-Indeed, the factors are positive near one, and $-\log F_\eta(x)\sim c_\eta|x|\log(1/|x|)$ has a uniform relative error bound on a shrinking window. Also $\sum_j|s_j|\log(1/|s_j|)=V[H(\omega)-\log V]$ and $H(\omega)\geq\log(1/\max_j\omega_j)\to\infty$. These relations give the limit.
-
-For example, at fixed aspect ratio and fixed total logarithmic time take each of the $N$ laps as an independent block. When the total absolute lag tends to $V_*>0$, the reading is $N^{-c_\eta V_*+o(1)}$. Reversing every other lap in an even-length sequence gives exactly one for a single ordinate retained throughout, while refreshing at each lap still gives this decay. With fixed total time on the constant-speed clock, a fixed aspect ratio gives per-lap lag $O(N^{-2})$. The total logarithmic loss with refresh is then $O(\log N/N)$ and tends to zero. The arithmetic distinction depends on both the clock and the timing of spectral sampling.
-
-### Which Hopf direction best separates the paths at instruction boundaries? {#ou-native-padding-hopf-ticks}
-
-`MODEL` Use the equal-leg input $q=e^{iu}e^{ju}$ and let $a=2u\in(0,\pi/2)$. After each instruction, read $h_m(p)=pm\bar p$ for one fixed unit imaginary quaternion $m$. Compare the two-axis word $W=(1,33,1,65)$ with the direct word $D=(1,14)$. Insert any inverse pair $(g,30030/g)$ before, between, or after the two addresses of $D$. Measure the largest Euclidean chord between simultaneous sphere readings, then minimize this value over the padding choices. The result is
-
-$$
-\Delta(m)=2\sin a\sqrt{1-\max\{(m\cdot i)^2,(m\cdot e)^2\}},
-\qquad e=i\cos a-k\sin a .
-$$
-
-For front and middle insertions, reading $3$ is the state following the first gate of $D$. Its relative rotor against the state of $W$ has axis $i$ and spinor angle $a$. For end insertions the two states at reading $2$ are $C_iq,C_kq$, whose relative rotor has axis $\pm e$ and the same spinor angle $a$. A relative rotor about a unit axis $v$ gives Hopf-image chord $2\sin a\sqrt{1-(m\cdot v)^2}$. The middle insertion $(1,33,910,14)$ and the end insertion $(1,14,462,65)$ each match the spinor states of $W$ at every other reading. Both lower bounds from the forced readings are therefore attained in their respective groups. Only $m=\pm j$ is perpendicular to both $i,e$ and attains the maximum separation $2\sin a$.
-
-`CERT` For $q=(4+2i+2j+k)/5$, enumeration of the $192$ insertions gives $190$ distinct words. At $m=i$, the two words $(1,33,910,14)$ and $(1,3003,10,14)$ match the Hopf images of $W$ at every sampled time. At $m=j$, the minimum separation over all candidates is $8/5$. This is the distance between two discrete records measured at the tick of their greatest difference.
-
-`ARGUED` A length-independent test survives arbitrarily many insertions of inverse gates in both programs. Keep the rational input and the $j$ analyzer above. Record a route as a sequence of vertices given by its Hopf images. An insertion of $g,g^{-1}$ adds only an excursion $A,B,A$ at some vertex $A$. Collapse consecutive equal vertices, then traverse the sequence, popping the last vertex whenever an edge immediately retraces its predecessor. The resulting reduced graph path is invariant under an inserted excursion. The same property holds after any fixed grouping of the vertices and reduction of the resulting group sequence.
-
-`CERT` Take every Hopf image in the native orbit, join two images when their squared chord distance is strictly less than $32/125$, and group by connected component. Exact traversal under the gates gives $288$ spinors and $60$ distinct images. The distance graph has $12$ singleton components and $8$ components of six images each. Write $A,B,C,D'$ for four distinct components. The direct route reads $A,B,C$ and the broken route reads $A,B,A,D',C$, reducing to $A,D',C$.
-
-`ARGUED` Hence, for any insertions of inverse pairs into both programs giving the same final instruction count, at least one synchronized Hopf chord reaches $\sqrt{32/125}$. If all distances were strictly smaller, the synchronized vertices would be in the same components and the component records would agree at every tick, contradicting their distinct reduced paths. This lower bound covers nested insertions. Its optimality remains open.
-
-### When does linearization amplify an error? {#ou-native-word-error-transport}
-
-`ARGUED` On two inputs to the same native word, multiplication by the left and right unit rotors preserves the real inner product exactly. Both spherical distance and projective distance after sign identification are therefore preserved. If a new error enters each diagonal instruction in the preceding experiment, the outcome depends on correlations. Let $G_j$ be the intended spatial rotation and execute $\exp(\epsilon[Z_j]_\times)G_j$, where $[z]_\times v=z\times v$. Write $P=G_m\cdots G_1$ for the intended product and $\widehat P$ for the realized product. For fixed word length and bounded perturbations, transport each error direction to the terminal frame by the rest of the program to obtain
-
-$$
-\widehat P P^{-1}
-=I+\epsilon\left[\sum_{j=1}^m H_jZ_j\right]_\times+O(\epsilon^2),
-\qquad H_j=G_m\cdots G_{j+1},\qquad H_m=I.
-$$
-
-For independent centered local errors with $\mathbb E|Z_j|^2=1$, the expected squared norm of the vector inside the brackets is $m$. Thus the first-order root-mean-square angular errors are $\sqrt2|\epsilon|$ for the direct two-instruction program and $2|\epsilon|$ for a four-instruction program. For perturbations bounded by one at each step, choosing all $H_jZ_j$ along one common unit vector gives the worst first-order error $m|\epsilon|$. For an even number of steps, opposite pairs of transported directions cancel the entire first-order term. All use the same linearization. Amplification, preservation and cancellation depend on where error enters and how the errors are correlated.
-
-## Transported frames at fixed log time and fixed speed {#ou-native-right-loop-frame-budget}
-
-`MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.
-
-`ARGUED` Close each triangle by the reversed direct arc. Put $T(u)=-K\log\cos u$ with $K>0$. The complete loop costs $L=2[T(a)+T(b)]$ in log time. Each loop satisfies $\Phi<L/(4K)$, and the limiting coefficient is sharp. Indeed with $x=\tan(a/2),y=\tan(b/2)$ one has $2\arctan(xy)<2xy\leq x^2+y^2$, and $T(a)/K=\log[(1+x^2)/(1-x^2)]\geq2x^2$, with the same inequality for $b$. The principal angle of a product of loop rotations is at most the sum of their angles, by the triangle inequality for rotation distance.
-
-In the continuous control model allow each loop to start again at the common basepoint with its tangent plane and orientation freely chosen. At fixed total log time $t$, the attainable limiting frame rotations for shrinking right triangles are exactly those with principal angle at most $\min(\pi,t/(4K))$. For attainability choose $n$ equal-sided triangles with $4nT(a)=t$. Then $n\Phi\to t/(4K)$ since $\Phi\sim a^2/2$. In a common plane each loop orientation supplies either sign, so the total angles form a mesh of spacing $2\Phi$ on $[-n\Phi,n\Phi]$. Choosing the plane sets the desired rotation axis. Under a fixed physical time and the same constant arc speed, the total traversed length is bounded. If all legs shrink, $\sum\Phi\to0$, since each $\Phi$ is bounded by a constant times the largest leg length times its loop perimeter. This leaves only the identity frame rotation in that limit.
-
-`ARGUED` Repetition tests extend to frame transports about different axes. For two proper rotations $A,B$ let $D(A,B)=\|A-B\|_{\rm F}/8$, the root-mean-square difference of their labeled returns. Repeating each route with its own transport gives $A^k$ or $B^k$. Two and three repetitions satisfy the sharp bound
-
-$$
-D(A,B)\leq\varphi\max\{D(A^2,B^2),D(A^3,B^3)\},
-\qquad \varphi=(1+\sqrt5)/2.
-$$
-
-For the proof put $u_0=\varphi^{-2}$ and $\lambda=2(1-u_0)/(3-2u_0)$. For any two unit complex eigenvalues with phase difference $2x$, set $u=4\cos^2 x$. The exact identity
-
-$$
-\lambda u+(1-\lambda)(u-1)^2=u_0+(1-\lambda)(u-u_0)^2
-$$
-
-bounds the weighted sum of $\sin^2(2x)$ and $\sin^2(3x)$ below by $u_0\sin^2 x$, after multiplication by $\sin^2 x$. Diagonalize the two rotations separately with orthonormal complex eigenbases $(v_i),(w_j)$ and eigenvalues $\alpha_i,\beta_j$. The squared Frobenius distance at repetition $k$ is $\sum_{ij}|\langle v_i,w_j\rangle|^2|\alpha_i^k-\beta_j^k|^2$. Applying the weighted scalar bound under this sum gives the result even for noncommuting rotations. Taking $A=I$ and $B$ a rotation through $4\pi/5$ realizes equality.
-
-More generally, with any consecutive positive counts $m,m+1$, bi-invariance of $D$ and $A=A^{m+1}A^{-m}$ give $D(A,B)\leq D(A^{m+1},B^{m+1})+D(A^m,B^m)$. Both estimates assume the same frame calibration on the two routes and reproducible composition of their transport maps.
-
-How much does the frame calibration contribute to the repetition test? Suppose each traversal reports only the trace of a proper rotation. At repetition $k$ this determines $\cos(k\theta)$ for the principal angle $0\leq\theta\leq\pi$. For coprime counts $m,n$, the pair of scalar traces leaves exactly $(m-1)(n-1)/2$ unordered pairs of distinct principal angles with identical readings. Each ambiguous pair is
-
-$$
-\left\{\pi\left|\frac{j}{m}-\frac{\ell}{n}\right|,\
-\pi\left(\frac{j}{m}+\frac{\ell}{n}\right)\right\},
-\qquad
-1\leq j<m,\quad 1\leq\ell<n,\quad \frac jm+\frac\ell n<1 .
-$$
-
-Indeed two matching cosines imply that at each frequency the phases are equal or conjugate. If the same choice works at both frequencies, coprimality fixes the principal angle. For distinct angles the choices must be opposite. Their half-sum and half-difference are then positive integer multiples of $\pi/m$ and $\pi/n$ in one order or the other. This gives the displayed pairs. The fractions cannot be equal or sum to one by coprimality. Their denominators identify the order uniquely, and the involution $(j,\ell)\mapsto(m-j,n-\ell)$ leaves half the choices with sum below one.
-
-One further trace at $m+n$ distinguishes every listed pair. Indeed $\cos((m+n)\theta)=\cos(m\theta)\cos(n\theta)-\sin(m\theta)\sin(n\theta)$. The product of the two sines changes sign between the candidates and is nonzero there. For two and three traversals the only ambiguity is $\theta=\pi/6$ or $5\pi/6$. The fifth traversal separates them. These scalar data determine a principal angle. Reconstructing a spatial rotation axis needs directional observations.
-
-The rational native square reaches the angular rate $1/(4K)$ along a specified axis. Start at the normalized integer vertex $q=B/M$. Use the column swap $C$, then the diagonal word $RC$, then the row swap $R$. These words visit $q,Cq,Rq,q$ and are read at their endpoints along short arcs. The right corner is at $q$. Both adjacent legs have $\cos a=1-1/M$, so one cycle has angular magnitude and clock time
-
-$$
-\Phi_M=2\arctan[1/(2M-1)],\qquad
-\tau_M=-4K\log(1-1/M).
-$$
-
-In the body frame at $q=q(\theta,\theta)$ from the square construction, the row tangent is $j$ and the column tangent is $i\cos(2\theta)+k\sin(2\theta)$. Their unit normal is $i\cos a-k\sin a$ up to sign, since $2\theta=\pi/2-a$. The normal is parallel along the great two-sphere of the loop. Thus repeated loops about this basepoint rotate about the same axis, tending to $i$ in body coordinates as the integer height increases.
-
-At target log time $t>0$ run $m=\lfloor t/\tau_M\rfloor$ cycles. The actual time tends to $t$ and coherent orientation gives a signed angle tending to $t/(4K)$. If orientations are instead sampled independently and uniformly at each return, let $D_m$ be the root-mean-square labeled reading difference from the initial frame. For this sampling law $\mathbb E D_m^2=[1-(\cos\Phi_M)^m]/16\to0$. Indeed the characteristic function of the sum of the signed angles is $(\cos\Phi_M)^m$ at unit argument, and $m\Phi_M^2\to0$. The two orientation procedures have exactly the same word clock at every finite height and cycle count.
-
-## What survives when the addresses are erased? {#ou-unlabeled-native-return-histogram}
-
-`ARGUED` Suppose the observer retains only the multiset of all $64$ exact return readings taken once per address. For the four tetrahedral triples $v_i$ form $M_{ij}=v_i^\mathsf{T}O_qv_j$. From the centered values $8b-5$ one obtains the unordered magnitudes of these $16$ entries with a known fourfold repetition. Away from a finite union of exceptional linear sections of the rotation group, the multiset determines the rotation up to independent proper cube rotations on its left and right, and transposition.
-
-Here is a reconstruction. A row or column sums to zero since $\sum_i v_i=0$. Generically the only sets of four distinct magnitudes admitting a signed zero sum are precisely the four rows and four columns. To justify this, write $V$ for the matrix with columns $v_i$. A coefficient array $C$ gives an identity for every rotation precisely when $VCV^\mathsf{T}=0$, since rotations span the real three-by-three matrices. For example, linear combinations of diagonal half-turns and the identity project onto individual coordinate axes, and multiplication by proper signed permutation matrices supplies every matrix unit. The row space of $V$ is the orthogonal complement of the all-ones vector. Therefore the kernel consists of arrays $C_{ij}=u_i+w_j$. If both lists vary, an entry vanishes only at matching values of $u_i$ and $-w_j$. Each list has largest multiplicity at most three, so at most $3\cdot3+1\cdot1=10$ entries vanish. A nonzero identity supported on at most four entries is consequently one complete row or column with a common coefficient. All further four-term cancellations, zeros and equal magnitudes occur on a finite union of proper linear sections. Its complement is dense because the rotation group is connected and the entries are real analytic.
-
-Within each recovered quartet the relative signs are unique up to simultaneous reversal. Two quartets in the same family are disjoint and each row meets every column once. This recovers the square grid up to independent row and column permutations and exchange of the two families. Agreement at its intersections fixes all relative signs up to one overall change. Finally $VV^\mathsf{T}=4I$ gives $O_q=VMV^\mathsf{T}/16$. Permuting the tetrahedron induces orthogonal symmetries on the two sides and exchanging rows and columns transposes the rotation. The remaining overall sign is fixed by the requirement of positive determinant after choosing the two symmetries. Absorbing possible minus signs into them gives proper cube rotations. Conversely every such transformation preserves the unlabeled distribution. These readouts consequently determine a finite class of orientations for a generic state.
-
-Even at exceptional orientations an unlabeled moment detects the cube frames. Let $Z=8b-5$ for a uniform address and $m_4=\mathbb E Z^4$. For a fixed vector $v$ the fourth moment of its scalar product with a uniform sign triple is $3\|v\|^4-2\sum_i v_i^4$. Apply this first with $v=O_qr$, then to the rows of $O_q$, to obtain
-
-$$
-m_4=9+4\sum_{ij}(O_q)_{ij}^4\leq21.
-$$
-
-Equality means each unit row is supported on a single coordinate. It identifies exactly the proper signed permutation matrices, all of which give the same histogram. Put $D=(21-m_4)/4$. If $D<1/2$, each row's largest squared entry is at least its sum of fourth powers and exceeds $1/2$. The chosen columns are therefore distinct. Recording their signs gives a permutation matrix with signs $P$ satisfying $\|O_q-P\|_{\rm F}^2\leq2D$, by summing the rowwise squared distances. It has positive determinant since an improper orthogonal matrix is at Frobenius distance at least $2$ from a proper one.
-
-The first directional information in this moment near a cube frame enters at fourth order. Take $O_q$ to be a rotation by $\theta$ about a unit axis $n$ relative to such a frame. With $S_4=\sum_i n_i^4$, expansion gives
-
-$$
-m_4=21-16\theta^2+(22/3+14S_4)\theta^4+O(\theta^6).
-$$
-
-Indeed the diagonal entries are $1-(1-\cos\theta)(1-n_i^2)$ and the off-diagonal fourth powers together contribute $2S_4\theta^4+O(\theta^6)$, pairing transposed entries to cancel odd powers. Thus the fourth moment estimates angular distance to leading order with the same coefficient along every axis. Its inverse angle scale is proportional to the square root of the measured fourth-moment deficit.
-
-There is also a finite inverse at exceptional orientations. Place the sixteen magnitudes with arbitrary signs into a four-by-four array $M$, retaining multiplicities. A candidate is realized by a proper rotation exactly when all of the following tests hold. Its row and column sums vanish, $M^\mathsf{T}M=16I-4\mathbf1\mathbf1^\mathsf{T}$, and $VMV^\mathsf{T}/16$ has positive determinant. Necessity follows from $M=V^\mathsf{T}O_q V$. For sufficiency, $V^\mathsf{T}V/4$ projects onto $\mathbf1^\perp$, on which $M/4$ is an isometry by the Gram condition. Thus $VMV^\mathsf{T}/16$ is orthogonal and reproduces $M$. Testing the finite signed arrangements and identifying cube and transpose symmetries gives all candidate classes for that particular histogram.
-
-At a generic orientation the recovery also has an explicit tolerance. Let $g>0$ be the minimum of the sixteen magnitudes, their pairwise separations and the absolute values of all nonzero signed sums of four distinct entries of the magnitude list. Suppose the recovered magnitudes each have error at most $\varepsilon<g/8$. Their order is preserved. Every true signed quartet has measured sum of magnitude at most $4\varepsilon$, while every incorrect signed combination has magnitude at least $g-4\varepsilon>4\varepsilon$. Hence the same rows, columns and relative signs are recovered. Up to the allowed symmetries, the linear estimate $V\widehat M V^\mathsf{T}/16$ differs from the true matrix by at most $\varepsilon$ in Frobenius norm: $\|\widehat M-M\|_{\rm F}\leq4\varepsilon$ and the operator norm of $V$ is $2$. The combinatorial margin $g$ is required for this generic error guarantee.
-
-## Reading the erased addresses through the paired zeros {#ou-unlabeled-native-spectral-probe}
-
-`MODEL` Assume classical RH and take a signed ordinate $\Gamma$ from the [centered full Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp), independently of the uniformly drawn gate. Use the centered return $Z=8b-5$ as phase gain and record $G_q(t)=\mathbb E\cos(t\Gamma Z)$. This specifies a coupling of the gate readout to the arithmetic reference. From the paired-ordinate cusp with coefficient $A_{\rm P}/2$, averaging the finitely many gate gains gives
-
-$$
-\lim_{t\to0}\frac{1-G_q(t)}{|t|\log(1/|t|)}
-=\frac{A_{\rm P}}2\,\mathbb E|Z|.
-$$
-
-`ARGUED` This coefficient has an exact angular range in which it depends only on the distance from a cube frame. Reduce the frame to the identity by relabeling the sign triples, and let $\theta$ be the relative rotation angle. For $0\leq\theta\leq\arcsin(1/3)$, each $\ell^\mathsf{T}O_qr$ keeps the sign of $\ell\cdot r$ or reaches zero. Indeed the two normalized input vectors have absolute inner product $1$ or $1/3$, and the shortest angular distance to the orthogonal plane is the arcsine of that magnitude. Therefore
-
-$$
-\mathbb E|Z|=\tfrac12\operatorname{tr} O_q=\tfrac12+\cos\theta.
-$$
-
-The matrix $\mathbb E[\operatorname{sign}(\ell\cdot r)\ell r^\mathsf{T}]$ is scalar by coordinate sign and permutation symmetry. Its trace is $\mathbb E|\ell\cdot r|=3/2$, proving the formula. The radius is sharp for an identity uniform in the rotation axis. Rotate a pair with normalized overlap $1/3$ along the shortest arc to orthogonality and continue slightly farther. Its absolute value now strictly exceeds its original signed linear continuation, while every other term is at least its own continuation. Hence the trace formula fails just beyond that radius on this path. In the interior the leading spectral coefficient gives the angle and is identical for all axes at that angle.
-
-`ARGUED` The full delay trace determines the entire unlabeled histogram in this model. For $0<s<1$ define
-
-$$
-I_s(G)=\frac{\int_0^\infty[1-G(t)]\,dt/t^{1+s}}
-{\int_0^\infty(1-\cos u)\,du/u^{1+s}}.
-$$
-
-The denominator is finite and positive. Nonnegative integration followed by the substitution $u=t|\Gamma Z|$ gives $I_s(G_q)=\mathbb E|\Gamma|^s\,\mathbb E|Z|^s$ by independence, including records with $Z=0$. The arithmetic factor is known from the ordinate preparation. It is positive and finite for $s<1$ by the $O(T\log T)$ zero count and the Poisson weight of order $|\gamma|^{-2}$ in the tail.
-
-Use $s=k/17$ for $k=1,\ldots,16$. The tetrahedral grid gives sixteen equally weighted magnitudes including repetitions. Hence $16 I_{k/17}(G_q)/\mathbb E|\Gamma|^{k/17}$ is the $k$th power sum of the sixteen numbers $|M_{ij}|^{1/17}$. The Newton identities determine their monic polynomial from these sixteen sums, starting with leading coefficient one. Its roots, including multiplicities and zero, recover the magnitudes after taking seventeenth powers. Thus equality of full arithmetic delay traces is equivalent to equality of the unlabeled gate histograms, even at exceptional orientations. The sixteen inputs to the inversion are integrals of the full trace. A finite observation window supplies truncated integrals with a separate error.
-
-`ARGUED` A finite delay window gives quantitative control of this inverse. Let $B_s=\int_0^\infty(1-\cos u)\,du/u^{1+s}$. On $[h,L]$ suppose the error in the measured trace is uniformly at most $\varepsilon$, with $0<h<1<L$. The paired-zero cusp and $|Z|\leq3$ give $1-G_q(t)\leq C t[1+\log(1/t)]$ for sufficiently small positive $t$, uniformly in the gate orientation. Indeed the extra gain term $|Z|\log(1/|Z|)$ is bounded on this gain range with its continuous value at zero. Denote the integral calculated only on the measured interval using those readings by $\widehat I_s$. Then
-
-$$
-B_s|\widehat I_s-I_s|\leq
-C h^{1-s}\left[\frac{1+\log(1/h)}{1-s}+\frac1{(1-s)^2}\right]
-+\frac{\varepsilon h^{-s}}s+\frac{2L^{-s}}s.
-$$
-
-The three terms follow by integrating the cusp bound below $h$, the uniform error inside the window and the bound $1-G_q\leq2$ above $L$. For instance, take $h=\varepsilon/\log(1/\varepsilon)$ and $L=1/\varepsilon$ as $\varepsilon\to0$. The errors of all sixteen recovered power sums are then $O(\varepsilon^{1/17}[\log(1/\varepsilon)]^{16/17})$, with constants depending on the calibrated arithmetic preparation. The Newton coefficients are polynomial functions of these bounded sums. If the sixteen transformed gains are distinct, simple-root inversion is locally Lipschitz, with the sensitivity at a root $u_j$ involving $1/|\prod_{i\ne j}(u_j-u_i)|$. Thus a quantitative assignment of individual gains also requires their separation. The integral estimate itself remains applicable when gains coincide.
+[Ray catalogues and mirror contrast](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md).
+
+- <a id="ou-native-ternary-projective-reading"></a>[Signed and projective comparisons of order](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-native-ternary-projective-reading)
+- <a id="ou-ray-gram-cycle-signs"></a>[Which signs are missing from a catalogue of rays?](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-gram-cycle-signs)
+- <a id="ou-ray-three-step-optimum"></a>[How much separation can one extra ternary operation give?](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-three-step-optimum)
+- <a id="ou-mirror-joint-reachability"></a>[Joint closure of the two mirror outputs](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-mirror-joint-reachability)
+- <a id="ou-ray-congruence-obstruction"></a>[A rational ray with unattained unit contrast](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-congruence-obstruction)
+- <a id="ou-norm30-mod-four"></a>[Can a hub of squared norm thirty attain unit contrast?](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-norm30-mod-four)
+- <a id="which-integer-hubs-can-only-approach-unit-contrast"></a>[Which integer hubs can only approach unit contrast?](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-integer-hub-height)
+- <a id="what-does-it-cost-to-distinguish-mirrors-on-a-shrinking-arc"></a>[What does it cost to distinguish mirrors on a shrinking arc?](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-shrinking-arc-cost)
+- <a id="can-a-hub-attaining-unit-contrast-in-finitely-many-operations-lie-arbitrarily-near-the-identity"></a>[Can a hub attaining unit contrast in finitely many operations lie arbitrarily near the identity?](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-finite-unit-contrast)
+- <a id="ou-ray-rh-binary-transport"></a>[How much contrast survives a paired-zero readout of a perfect geometric test?](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-rh-binary-transport)
+- <a id="ou-ray-native-joint-subgroup"></a>[Exact unit contrast at the native tetrahedral hub](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-native-joint-subgroup)
+- <a id="ou-ray-ternary-depth-classification"></a>[Which four-dimensional ray catalogues require the second operation?](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-ternary-depth-classification)
+- <a id="ou-ray-rh-biased-comparison"></a>[Can a paired-zero projection read a mirror sign?](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-rh-biased-comparison)
+- <a id="ou-native-signed-spinor-reference"></a>[Native references for signed spinor comparisons](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-native-signed-spinor-reference)
+
+[Clocked rectangles and observer readouts](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md).
+
+- <a id="ou-native-rectangle-fixed-time"></a>[Repeated rectangles at fixed total time](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-fixed-time)
+- <a id="ou-native-rectangle-prime-slopes"></a>[Scanning prime powers through rectangle transport](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+- <a id="ou-native-rectangle-spectral-memory"></a>[When is a spectral ordinate drawn again?](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-spectral-memory)
+- <a id="ou-native-padding-hopf-ticks"></a>[Which Hopf direction best separates the paths at instruction boundaries?](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-padding-hopf-ticks)
+- <a id="ou-native-word-error-transport"></a>[When does linearization amplify an error?](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-word-error-transport)
+- <a id="ou-native-right-loop-frame-budget"></a>[Transported frames at fixed log time and fixed speed](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)
+- <a id="ou-unlabeled-native-return-histogram"></a>[What survives when the addresses are erased?](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-unlabeled-native-return-histogram)
+- <a id="ou-unlabeled-native-spectral-probe"></a>[Reading the erased addresses through the paired zeros](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-unlabeled-native-spectral-probe)
 
 ## 3.4.1.1.3.2 Closed gate words at fixed elapsed time {#calibration-ou-native-clock-loops}
 

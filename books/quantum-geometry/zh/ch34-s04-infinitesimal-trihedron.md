@@ -80,6 +80,12 @@ $$
 $$
 平均两个端点的误差向量，得到关于直弧中点的约束。绕端点差轴转动直弧，使枢点和两个端点的误差相同，即达到这个下界。同一配准在沿路其他时刻的误差都不超过这个值，所以增加采样也无法提高逐次误差的锐混淆半径。固定共同采样排程后，锐混淆半径等于上式距离的一半。把最近两份清洁记录的每对位置向量在环境欧氏空间中取中点，即达到该半径。例如取 $\epsilon=\pi/2$ 并在 $0,1/2,1$ 采样，最优距离是 $2/\sqrt{10}$，相应半径为 $1/\sqrt{10}$。若使用整份记录的联合欧氏误差预算，最优小弧排程把约一半读数放在枢点，其余尽可能均分到两端。允许重复读数时，最优距离平方的 $\epsilon^2$ 系数随读数次数 $n$ 以 $n/8$ 为首项，确值取决于端点次数能否平分。 [最优排程、取等条件和复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270497399)
 
+如果仪器只保留归一化位置向量的 Gram 矩阵，最优读出又取决于矩阵误差的范数（手工推导）。令 $k=d(\epsilon)/2$、$M=\cos k-\cos\epsilon$。在 $0<\epsilon\le\pi/2$ 里，最大逐项差为 $M$，读枢点和任一端点即可达到。若用整张矩阵的 Frobenius 误差预算，允许重复的 $n\ge2$ 次读出可达到的最大距离为
+$$
+M\sqrt{2\lfloor n^2/4\rfloor}.
+$$
+将读数次数尽量平分给枢点和端点即可。分给端点的读数可任意分到起点或终点。证明把任意两次读出的差平方压在一个二元配对概率下，再用两类读数的平衡计数。噪声加在报告的矩阵上时，两种判别半径各取相应距离的一半。因为 $M=\epsilon^2/4+O(\epsilon^4)$，保留原始内积的锐半径在高谱 Cayley 小弧上为 $h_0^{-2}$ 阶，其中经典 RH 给出实际零点的临界线标定。 [最优排程与全角证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7271573380)
+
 ## 29.5.2 公平平方撑起品红球面帽：吉拉尔角超与万曲率之母 {#sec-ch34-4-2}
 
 为什么顶盖不能是一块平平展展的欧氏三角形，而必须向外鼓成一块弯曲的**品红色球面帽 $\triangle_{\mathrm{sph}} ABC$**？答案正是[第 27 章](ch31-quantum-fairness.md)和[第 28 章](ch32-unified-field-and-meta-unification.md)确立的**单位模方公平律 $\|\mathbf{x}\|^2 = 1$**！
@@ -118,7 +124,9 @@ $$
 
    若选棱顶 $\mathbf B$ 作探针，垂直分量正好是 $\sin\epsilon$。所以切向探针的差为二阶，而 $\mathbf B$ 探针的差除以 $\epsilon^3$ 趋于 $1/2$。这给出了同一个原胞上随探针变化的精确读出损失。
 
-   可以在一个指定的平直时空图中检验哪些钟读数保留这项差异。将两路空间输出 $x$ 放在同一同时面 $(0,x)$，使用号差 $(+---)$。每个四速度为 $U_j=\gamma_j(1,\mathbf v_j)$ 的观察者给出有符号时间 $-\gamma_j\mathbf v_j\cdot x$。切向探针的差遍历 $\mathbf C^\perp$ 内的整圈，所有探针的差都落在该平面内。取该平面的正交单位基 $\mathbf e,\mathbf f$，并把投影速度行 $\gamma_j(\mathbf v_j\cdot\mathbf e,\mathbf v_j\cdot\mathbf f)$ 排成矩阵 $M$。读出的欧氏差介于空间差范数的 $\sigma_{\min}(M)$ 倍与 $\sigma_{\max}(M)$ 倍之间，其中 $\sigma_{\min}(M)=\inf_{\|y\|=1,\ y\in\mathbb R^2}\|My\|$。对所有初始探针，钟读数相等与空间输出相等逐点对应的充要条件是 $M$ 的秩为二。一个钟总有一个盲向，两行线性无关的钟对则可保留这种等读数关系。这里的结论依赖已选同时面和已校准的时间配对。
+   若要连续比较多圈，可以让直路与折路在 $\mathbf C$ 静止会合，配平两路固有时，再按同一速率沿 $\mathbf C\mathbf A$ 返回。每圈两只钟都同步，直路标架原样返回，折路标架则绕基点法线多转一个角超 $\Omega$。把这根法线选为第三坐标轴，走完 $n$ 圈才施加 [§38.18 的遮名双侧卦门](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)。固定正步数、每步独立均匀抽门。取 $q\sim -q$ 的旋转姿态类后，左右两侧的门积各自乘上坐标半转，分布仍相同。用两根非平行有向轴记录完整末态，两份姿态律之间最小可能的平均转角是 $\min_{k\in\mathbb Z}|n\Omega-k\pi|$。将配对的两份姿态各移到最短旋转的中点，可得到共同报告律，每份报告所需的最小角误差半径恰为上述角距的一半。取首个黎曼正零点标定原胞，单圈的角距约为 $0.00250262$ 弧度。逐圈核验，直到第 $2\,498\,089$ 圈才首次小于 $10^{-6}$ 弧度，此时仍相差约 $1.27\times10^{-7}$ 弧度。 [球面闭路、卦门配对与逐圈区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7271676345)
+
+   回到单程 $\mathbf A\to\mathbf C$，可以用一个指定的平直时空图检验哪些钟读数保留 $W\mathbf n-D\mathbf n$。将完成单程时的两路探针输出 $x$ 放在同一同时面 $(0,x)$，使用号差 $(+---)$。每个四速度为 $U_j=\gamma_j(1,\mathbf v_j)$ 的观察者给出有符号时间 $-\gamma_j\mathbf v_j\cdot x$。切向探针的差遍历 $\mathbf C^\perp$ 内的整圈，所有探针的差都落在该平面内。取该平面的正交单位基 $\mathbf e,\mathbf f$，并把投影速度行 $\gamma_j(\mathbf v_j\cdot\mathbf e,\mathbf v_j\cdot\mathbf f)$ 排成矩阵 $M$。读出的欧氏差介于空间差范数的 $\sigma_{\min}(M)$ 倍与 $\sigma_{\max}(M)$ 倍之间，其中 $\sigma_{\min}(M)=\inf_{\|y\|=1,\ y\in\mathbb R^2}\|My\|$。对所有初始探针，钟读数相等与空间输出相等逐点对应的充要条件是 $M$ 的秩为二。一个钟总有一个盲向，两行线性无关的钟对则可保留这种等读数关系。这里的结论依赖已选同时面和已校准的时间配对。
 
    也可以让同一枚钟读取两个带标签的探针（`MODEL`）。在起点切平面内，以同一个中间探针为中心向两侧各转 $a$，取 $0<a<\pi/4$。设中间探针沿所选路径输运到终点后为单位向量 $u$，$J$ 是终点切平面内的有向四分之一转。单个观察者的切向时间行记为 $\ell$，令 $L=\|\ell\|>0$。两次带符号时间作正交和差，再把差乘以 $0<\lambda\le1$，读数为 $(\alpha_a\ell\cdot u,\beta_a\ell\cdot Ju)$，其中 $\alpha_a=\sqrt2\cos a$、$\beta_a=\sqrt2\lambda\sin a$。两行正交，奇异值分别为 $\alpha_aL,\beta_aL$，所以校准后的有序读数保留整个终点切向方向。若擦除两探针的标签，两次带符号时间只确定其和以及差的绝对值。因 $|\ell\cdot Ju|^2=L^2-(\ell\cdot u)^2$，此时无噪声纤维与单次中间读数相同。 [和差读出及有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7269757560) · [太极双曝光](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
 

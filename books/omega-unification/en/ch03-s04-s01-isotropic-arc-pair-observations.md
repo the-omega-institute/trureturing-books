@@ -12,6 +12,10 @@ Suppose $n$ further turns go unrecorded. Can the last endpoint still reveal whic
 
 The endpoint equality persists for arbitrarily short orthogonal turns. Choose a first leg of angular length $a$ from $x$ to $u$ with a uniform initial direction. At $u$ take a second leg of length $b$ with a direction uniform on the circle orthogonal to the incoming tangent. For $0<a,b\le\pi/2$, the final point $v$ obeys $x\cdot v=\cos a\cos b=\cos c$. Its rotation-invariant law about $x$ is exactly that of a single uniform leg of length $c$. This comparison requires isotropic preparations of the direct and broken routes.
 
+The cosine product also gives a finite-precision test. Suppose each rotation control must have rational sine and cosine. Taking leg cosines $140/221$ and $187/205$ gives direct cosine $308/533$, with the three sines $171/221,84/205,435/533$. Equal positive acute legs face an arithmetic obstruction. Put $r=\cos a=\cos b$. A rational direct sine would make both $s=\sqrt{1-r^2}$ and $t=\sin c/\sin a=\sqrt{1+r^2}$ rational. The right triangle with legs $t-s,t+s$ has area $r^2$. Scaling by $1/r$ would give a rational right triangle of area one, contrary to Fermat's right-triangle theorem. The restriction here is on the rotation controls. [Exactly matched rational angles](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7273451801)
+
+For two leg cosines equal to $3/5$, the ideal direct cosine is $9/25$. If a rational unit rotation has cosine $C$ of reduced denominator $H$, its error is at least $8/(25H)$. The control $C=5/13$ attains equality. Writing the reduced tangent half-angle as $p/q$ makes $25H|C-9/25|$ equal to $|16q^2-34p^2|$ divided by one or two according to parity. This integer gives a computable gap at every finite height. [Integer bound and infinitely many attaining controls](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7273524814)
+
 After either route, make one more orthogonal turn of length $d$, with endpoint $w$. Read $Y=x\cdot w-\cos d\,(x\cdot v)$. After the direct route $Y=0$. After the broken route,
 
 $$
@@ -92,6 +96,65 @@ For the rational calibration $\cos a=3/5$, the holonomy has cosine $15/17$ and s
 
 `MODEL` On a static product with spatial radius $R$, traverse all legs using a common positive subluminal speed. The spatial length for $k$ loops is $kR(2a+c)$, and the elapsed time and proper time are the same for every attainable rotation. Identical speed profiles on corresponding legs also give matching times. A separately prescribed additive logarithmic clock with leg reading $-K\log\cos a$ assigns each loop $-4K\log\cos a$, since $\cos c=\cos^2a$. This comparison gives different tangent transports at one common clock reading. In the AXIOM-Ω endpoint-map construction described above, each of these closed routes gives the identity. Applying the zero-$\pi$ S-arc speed law to these paths would require a specified longitudinal calibration.
 
+
+### Fixed-length realizations with every join right {#ou-s3-all-right-loop-holonomy}
+
+`ARGUED` To impose right angles at the other vertices and at the joins between loops, use the short-arc rectangle with quaternion vertices $1,b,bd,d$, where $b=\exp(ia)$, $d=\exp(j\ell)$ and $0<a,\ell<\pi/2$. This is the [tensor-product rectangle](ch03-s04-s02-four-leg-orthogonal-routes.md) with adjacent overlaps alternating between $p=\cos a$ and $q=\cos\ell$. Both opposite overlaps are $pq$. The inner product of the two incident geodesic tangents at any vertex is zero because the opposite overlap equals the product of its two adjacent overlaps.
+
+In left-trivialized tangent coordinates, transport along a short geodesic with body increment $h$ is conjugation by $h^{-1/2}$, taking the short square root. Indeed, for the unit-speed arc with body generator $u$, parallel transport of an imaginary tangent coordinate $W$ obeys $W'=-u\times W$, so its lift rotates by half the negative arc angle. Put $A=b^{1/2}$ and $B=d^{1/2}$. The four increments are $b,d,d^{-1}b^{-1}d,d^{-1}$. Their lifts compose to
+$$
+L=B^{-1}ABA^{-1},
+\qquad
+\Re L=1-2\sin^2(a/2)\sin^2(\ell/2).
+$$
+Thus the tangent holonomy has principal angle $\phi=4\arcsin(\sin(a/2)\sin(\ell/2))$. For its unit axis $n$, the component along the departure direction $u=i$ has square
+$$
+\lambda^2=(n\cdot u)^2=
+\frac{\cos^2(a/2)\sin^2(\ell/2)}
+ {1-\sin^2(a/2)\sin^2(\ell/2)}
+ <\frac12.
+$$
+This follows by taking the $i$ component of $B^{-1}ABA^{-1}$ and dividing its square by $1-(\Re L)^2$.
+
+Use two blocks of $m=\lceil\pi/(2\phi)\rceil$ identical copies per block. Orient both templates so that their departures lie on the same unoriented line. Every arrival is perpendicular to that line, giving a right angle at every join, including closure. Fix the first block. Reorienting the second by rotations that fix $u$ makes the axes' dot product range over $[2\lambda^2-1,1]$. Reorienting it by half-turns about axes perpendicular to $u$ reverses the parallel component and gives the range $[-1,1-2\lambda^2]$. Together these cover $[-1,1]$. The two block rotations have the common angle $m\phi\in[\pi/2,\pi)$. Their quaternion scalar ranges from $\cos(m\phi)$ to one, so the resulting principal angles fill $[0,\pi]$. A common rotation of both blocks places the resulting axis in any direction. The count $2m$ exceeds the angular-distance lower bound $\lceil\pi/\phi\rceil$ by at most one.
+
+For the exact example $p=q=3/5$, the lift is $(23,-4,-4,8)/25$ and $\cos\phi=433/625$. Since $1/2<433/625<1/\sqrt2$, one has $\pi/4<\phi<\pi/3$. Four rectangles are sufficient and necessary for this template. Each realization has total spatial length $4mR(a+\ell)$ at spatial radius $R$. The same subluminal speed on corresponding legs therefore gives the same elapsed time and proper time in the static product model. The orthogonality holds at all corners of the spatial route.
+
+
+### Tangent holonomy on the native integer square {#ou-s3-native-tangent-square}
+
+`ARGUED` The [native integer square](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-integer-square-observers) gives an exact acute instance. Its spinors are $e^{iv}e^{ju}$ with initial angles $u=v=\theta=\arctan(y/x)$, where $x=n+1$, $y=n$ and $M=x^2+y^2$. Left multiplication by $e^{-i\theta}$ and right multiplication by $e^{-j\theta}$ carry its four endpoints to the rectangle above, with $\cos a=\cos\ell=1-1/M$. The two orders of the native swap words therefore give opposite orientations of a loop whose tangent holonomy angle has magnitude $4\arcsin(1/(2M))$. Its endpoint-additive logarithmic clock cost is $-4K\log(1-1/M)$. The ratio of angle to clock cost is strictly less than $1/(2K)$ and converges to that value as $M$ grows. For $z=1/M$, this follows by comparing the derivatives of $\arcsin(z/2)$ and $-\tfrac12\log(1-z)$, since $\sqrt{1-z^2/4}>1-z$.
+
+Repeating one orientation $\lfloor t/[-4K\log(1-1/M)]\rfloor$ times makes the accumulated signed tangent angle tend to $t/(2K)$ in magnitude at the prescribed log time $t>0$. At fixed physical time and fixed positive spatial speed the number of loops grows only as $\sqrt M$, so the accumulated tangent angle tends to zero. These statements use the short endpoint arc of each native word. The Hopf integral on the same square is the separate connection reading $2a\sin a$.
+
+There is a precise restriction on realizing the continuous reorientation by native actions. Write $q_0=e^{i\theta}e^{j\theta}$. If a bilateral Hurwitz action $q\mapsto lq r^{-1}$ fixes $q_0$, then $l=q_0 r q_0^{-1}$. Put $C=\cos(2\theta)$ and $S=\sin(2\theta)$, both positive. The adjoint action of $q_0$ has columns $(C,S^2,-CS)$, $(0,C,S)$ and $(S,-CS,C^2)$. None is a signed coordinate axis. For a body diagonal with coordinates $\pm1$, the first image coordinate has absolute value $C+S$ or $|C-S|$. The first exceeds one and the second is below one, so it cannot be another body diagonal. Nonreal Hurwitz units have exactly these two possible axis types, and conjugation preserves their real parts. Therefore only the real pair of units remains, giving the identity action. At this base preparation the native actions fixing the base cannot reorient the square.
+
+
+### Exact reachability at a fixed logarithmic time {#ou-s3-all-right-exact-clock}
+
+`ARGUED` Keep the freedom to orient the all-right rectangles and assign each leg of angle $a$ the logarithmic reading $-K\log\cos a$, with $K>0$. At total time $t>0$, the finite routes with every join right realize exactly the principal angles strictly below $t/(2K)$ if $t\leq2\pi K$. For $t>2\pi K$ they realize all proper tangent rotations. The strict boundary at $t=2\pi K$ excludes a half-turn.
+
+For one rectangle with adjacent overlaps $p,q$, set $z=\sqrt{(1-p)(1-q)}$. One has $pq\leq(1-z)^2$ by arithmetic–geometric mean. Its log time $L=-2K\log(pq)$ therefore obeys $L\geq-4K\log(1-z)$. The holonomy angle $4\arcsin(z/2)$ is strictly below $-2\log(1-z)$ as in the native square calculation. The rotation-distance triangle inequality proves the strict angular budget for every nonempty finite concatenation.
+
+For attainability take $n=2m$ equal-sided rectangles with common adjacent overlap $p_n=\exp[-t/(4Kn)]$. Their total time is exactly $t$. The one-loop angle is $\phi_n=4\arcsin[(1-p_n)/2]$ and $n\phi_n\to t/(2K)$. When $t\leq2\pi K$, the two $m$-copy blocks have angle $m\phi_n<\pi/2$. The shared departure-line construction makes their relative axis dot product arbitrary. Their product then gives every angle up to $n\phi_n$. By increasing $n$, this gives every angle below the strict boundary at finite length.
+
+For $t>2\pi K$ choose a number strictly between $\pi/2$ and $\min(\pi,t/(4K))$. The same departure line allows either sign of a fixed axis because the range of relative axis dot products contains $-1$. In each block use the same signed count, with the parity of $m$, whose effective angle approaches the chosen number as $n$ grows. Such counts are available because their spacing in angle is $2\phi_n$, which tends to zero, and the available maximum $m\phi_n$ tends to $t/(4K)$. For large finite $n$ the two effective angles lie strictly between $\pi/2$ and $\pi$. The quaternion scalar range contains $[0,1]$, so the two blocks give every principal angle from zero to $\pi$. Each arrival stays perpendicular to the shared departure line, including at closure.
+
+For comparison at fixed spatial length in the same model, let $s<2\pi$ be the total angular perimeter of a nonempty route. Balancing the two adjacent angles maximizes the holonomy of one rectangle and gives $H(s)=4\arcsin(\sin^2(s/8))$. Since $H'(s)=\sin(s/8)/\sqrt{1+\sin^2(s/8)}$ is increasing and $H(0)=0$, $H$ is superadditive when the sum is below $2\pi$. The angular-distance bound gives at most $H(s)$ over all such concatenations, attained by a single equal-sided rectangle. At fixed perimeter with every leg shrinking, the angle tends to zero because each rectangle's angle is bounded by a constant times the product of its two leg angles. These optimizations use the prescribed freely reoriented templates and their two respective clocks.
+
+
+### Exact native clock comparisons and repeated tangent transport {#ou-s3-native-rational-tangent}
+
+`ARGUED` Choose acute lifts of native endpoint preparations $q_j=Q_j/\sqrt{N}$ so the rational quaternions $Q_j$ have common squared norm $N$. For the $j$th short arc set $r_j=\overline{Q_{j-1}}Q_j/N$. Its positive overlap is $p_j=\Re r_j$. The parallel transport lift along the leg is $(1+\overline{r_j})/\sqrt{2(1+p_j)}$. Thus the rational quaternion
+$$
+P=(1+\overline{r_m})\cdots(1+\overline{r_1})
+$$
+gives the tangent action $v\mapsto Pv\overline P/|P|^2$ exactly. All positive normalization factors cancel. With fixed $K>0$, two routes have equal leg-additive log readings exactly when their rational products of overlaps agree. Comparing endpoint transport and clock therefore uses only rational computations in the stated common frames.
+
+For the integer square the cosine of its principal holonomy angle is $1-2/M^2+1/(2M^4)$. Here $M\geq5$, so twice this cosine lies strictly between one and two. If $\phi_M/\pi$ were rational, $2\cos\phi_M$ would be a rational sum of roots of unity and hence an integer. This excludes rational multiples of $\pi$. Its powers are therefore dense in the circle of rotations about the square's own tangent axis. At each common positive repeat count the forward and reverse routes have the same log time, while their tangent rotations differ. Equality would require an even positive power of the one-loop holonomy to be the identity.
+
+The density concerns unbounded repeat counts. On a fixed finite native orbit, all positive acute endpoint arc costs have a positive minimum. With bounded log time, removing identity steps leaves finitely many routes and hence finitely many tangent transports. The projective endpoint alone can coincide for all repetitions, while the ordered transport can take infinitely many values as the available log time grows.
+
 ## Full Spinor Endpoints and Turn Moments {#ou-isotropic-full-endpoints}
 
 `MODEL` How much information about a turn survives when the observer sees only the final position after many pairs of arcs? Start at a fixed spinor on the unit $S^3$. Reset the frame isotropically and independently before each of $N$ pairs. Choose equal legs with $\cos^2 a=s=\exp(-t/N)$, so their total logarithmic clock reading is $t>0$ in units $K=1$. Draw the turn cosine $Z$ independently with the same law in each pair, using the tangent toward the start of the pair as reference. Its endpoint has inner product $s+(1-s)Z$ with that start. Compare this with one isotropic direct leg of cosine $s$ per pair.
@@ -148,11 +211,15 @@ Unequal legs can allow recovery of every turn law even at larger displacements. 
 
 `ARGUED` Write $\mu$ for the law of the single-pair displacement $u$ and put $\nu(du)=\mu(du)/\sin u$. For odd $k$ the even-count data give $2(\int\sin(ku)\,\nu(du))^2$. The product-to-sum identity expresses this as the cosine moment at $k$ of one positive measure. This measure is the sum of the images of $\nu\otimes\nu$ under $|u-w|$ and $\pi-u-w$. They are supported on $[0,h-l]$ and $[\pi-2h,\pi-2l]$. Both intervals lie strictly below $\pi/2$, so the odd cosine moments determine the sum. Indeed $\cos((2j+1)x)$ is $\cos x$ times a degree-$j$ polynomial in $\cos^2x$ with nonzero leading coefficient. When the intervals are disjoint, restriction gives the second image directly. Even if they touch at one endpoint, each image carries half the total mass, fixing the allocation of any atom there. Reflecting the second image gives the real-line self-convolution $\nu*\nu$. The positive square root of its bilateral Laplace transform on the real axis determines $\nu$. Multiplication by $\sin u$ then recovers $\mu$.
 
-### Choosing coordinates to reconstruct one spinor {#ou-adaptive-hopf-coordinate-recovery}
+**Three timed readings of a two-zero preparation (`MODEL / ARGUED / CERT`).** A squared projection along a fixed direction can also distinguish routes at selected points along an arc. Assume classical RH and take two certified positive zero ordinate intervals, centered at $21.022040$ and $14.134725$ with radius $10^{-6}$ each. Their Cayley angles $a=2\arctan(1/(2\gamma))$ give the two seams $a_1<a_2$. Choose either with equal probability and discard the height label at readout. Both routes start at $1$ and travel at unit speed to arclength $L=\arctan(1/8)$. The direct route follows $e^{jt}$. The broken route follows the same arc to $a$, turns at a right angle, and then follows $e^{k(t-a)}e^{ja}$. Use the same unit analyzer $n$ for both routes and all times, and read the population mean of $(n\cdot(qk\bar q))^2$. [Zero ordinate intervals in the appendix](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
 
-With a fresh copy of the same spinor at every setting, two calibrated gate instructions turn a signed Hopf reading into a coordinate of the rotation matrix. Choosing the probe axes in sequence allows reconstruction of an individual input.
+Let $D_t$ and $B_{a,t}$ be the unit Hopf vectors of the two routes. Between the seams only the earlier one contributes to the mean difference, which is $(n\cdot(D_t-B_{a_1,t}))(n\cdot(D_t+B_{a_1,t}))/2$. Choose $\tan t_1=1/19$, $\tan t_2=1/16$, and $\tan t_3=1/10$ in advance. The first two readings fall between the seams. At each time the zero directions lie in two planes, so only their four pairwise intersection lines can be blind at both times.
 
-[Spinor readout with labeled gates](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-labeled-gate-spinor-readout) gives the five adaptive coordinates, their error bound, and a counterexample for four readings.
+The third reading falls beyond both seams. Along unit directions on those four lines, in difference–difference, difference–sum, sum–difference, and sum–sum order, the direct-minus-broken mean difference multiplied by $10^9$ lies in $[-54031,-53928]$, $[-21582,-21580]$, $[-26637,-26636]$, and $[41176,41179]$, respectively. Thus for every fixed analyzer at least one reading distinguishes the routes. For any two times the two mean differences are traceless quadratic forms in three dimensions and have a common zero direction. Three times are therefore the minimum for this two-zero preparation. [Derivation of the common zero and rational interval check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7273582560)
+
+### Choosing coordinates to recover the rotation of one spinor {#ou-adaptive-hopf-coordinate-recovery}
+
+With a fresh copy of the same spinor at every setting, two calibrated gate instructions turn a signed Hopf reading into a coordinate of the rotation matrix. Five adaptively chosen coordinates determine the rotation matrix of an individual input and hence its spinor up to the overall sign $q\sim -q$. [Spinor readout with labeled gates, including coordinate selection, error bounds, and a four-reading counterexample](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-labeled-gate-spinor-readout)
 
 ## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence}
 

@@ -321,10 +321,8 @@ $$
 固定 $t$，在后缀比较所用的平均雅可比中加入此前缀残差，得到联合下界。
 
 $$
-\begin{aligned}
-S-S_0(t)\ \ge\ {}&\eta+9.8\delta_{01}+38\delta_{12}\\
-&+0.3885d_4+0.4136p+0.443r+1.014a+0.9999997h,
-\end{aligned}
+\begin{aligned} S-S_0(t)\ \ge\ {}&\eta+9.8\delta_{01}+38\delta_{12}\\
+&+0.3885d_4+0.4136p+0.443r+1.014a+0.9999997h, \end{aligned}
 $$
 
 其中 $S\le283.68397$，$h$ 可包括已并入的晚折点。只要某个曝光差或某个后缀扰动为正，上式即为严格不等式。仅有 $x_2$ 起坡的前缀且后缀无扰动时，跨度差恰为 $\eta$。任意共同非减、对数凸质量样本在不同谱坐标之间都可线性插值，各段斜率非负且逐段不减。上述前缀、锚前折点和尾段预算覆盖这些斜率的全部变化。因此，在固定模型的整个共同非减、对数凸样本族中，**最小跨度落在 $(283.68396,283.68397)$，且唯一的最小样本与能标由 $x_3$ 的单折点交汇取得**。Lean 验证的是有限链端点恒等式，固定模型中的交汇与跨度比较由手工推导和 Arb 严格区间算术给出。[前缀罚项、联合下界与复算代码](https://github.com/the-omega-institute/trureturing-books/issues/2481#issuecomment-7243337823)
@@ -476,6 +474,8 @@ $$
 在连续弧模型中，十二张离散细分网格的基谱都换成原十九站连续弧图的谱。放开塔的重数，取 $a$ 座第 $35$ 枚正零点的参考塔、$b$ 座当前零点的塔，$a,b$ 均为非负整数。沿用 $1\,\mathrm{TeV}$ 的源端中心耦合、$Q=32M$ 和实一次质量分裂，逐质量作连续阶跃匹配，令所有 Yukawa 耦合为零，全部 $D^c$ 高于匹配能标。在低能窗 $-0.251\le w\le-0.249$、$24.15\le\log(Q/1\,\mathrm{TeV})\le24.27$ 内，对第 $36$ 至 $43$ 枚正零点逐枚求三支逆耦合相等且沿途为正的两圈解，恰须 $a+b=13$。十四种分配在每一枚各有唯一的 $(w,Q)$，所以固定一座参考塔就选出十二座当前塔。若要求八枚共用同一组 $(w,Q)$，即使允许每枚自选整数分配，也只有每枚都取 $(a,b)=(13,0)$ 能做到，此时八次运行使用同一参考谱。仍取一座参考塔和十二座当前塔，若各物种按自身超荷 $Y$ 读取连续联络，就要把每条弧上的输运 $u$ 换成 $u^{6Y}$，分别求出基谱后再施加同一实一次质量分裂。在上述低能窗中，第 $37$ 至 $42$ 枚正零点各有唯一两圈交点，第 $36$ 和 $43$ 枚都没有。 [连续弧塔数与共参匹配的区间检验](https://github.com/the-omega-institute/trureturing-experiments/blob/e07b399defa84db8737a0db771e7f03cbeeec165/experiments/ch39-omega-research/replay/ch39-continuum-tower-composition.py) · [逐超荷谱的低能窗检验](https://github.com/the-omega-institute/trureturing-experiments/blob/257e182191f0e37aec8278ae8f4c4bffc90326bf/experiments/ch39-omega-research/replay/ch39-continuum-charged-running.py)
 
 让三支规范耦合相交的质量分裂 $w$，也会使物质作用取极小吗？在逐超荷读谱的纯规范两圈模型中，取五个已核验的高能交点，保留连续弧的全部振型，并从每个高度的高斯作用中减去第 $35$ 枚正零点的参考作用。在无量纲欧氏动量平方 $s=(p_E/M)^2\in[0,1024]$ 上，各高度共用一份与 $w$ 无关的有限正测度。只要 $s>0$ 的部分获得非零权重，五个匹配值处沿 $w$ 的导数就都严格为负。加入共同的二次裸势，若使第 $1649$ 和 $236$ 枚都驻定，第 $236$ 枚的总作用沿 $w$ 仍有负曲率。反过来，用五个已知匹配值拟合一个在实轴上有下界的四次裸势以及两个 $s$ 值的相对权重，五处的总作用都能沿 $w$ 取得严格局部极小。五处同时驻定时，任何至多三次的裸势都使第 $1342$ 和 $236$ 枚总曲率的 $1:3$ 加权平均为负，故五处沿 $w$ 同时局部稳定所需的最低次数恰为四。为检验这个拟合，在第 $2001$ 至 $3000$ 枚正零点中，按两只钟的相位各自到第 $36$ 枚对应相位的弦距离，取两者中较大者最小的十枚作为留出样本。在 $-0.45\le w\le-0.40$、$10^{15}\le Q/\mathrm{GeV}\le10^{16}$ 的高能窗内，十枚中只有第 $2183$ 枚出现规范交点，且交点唯一。固定五点拟合所得的势与动量权重，在该交点总作用对 $w$ 的导数严格介于 $-0.0026$ 与 $-0.0014$ 之间，因此该匹配值不是驻点。从主联络导出势与权重仍是开放问题。 [完整弧的相对作用](https://github.com/the-omega-institute/trureturing-experiments/blob/d5e0c575a00f7f9c8fefe31ec4cd623cdadcdee3/experiments/ch39-omega-research/replay/ch39-full-relative-mass-stationarity.py) · [共同二次势的曲率](https://github.com/the-omega-institute/trureturing-experiments/blob/d5e0c575a00f7f9c8fefe31ec4cd623cdadcdee3/experiments/ch39-omega-research/replay/ch39-common-quadratic-vacuum.py) · [五点四次势拟合](https://github.com/the-omega-institute/trureturing-experiments/blob/d5e0c575a00f7f9c8fefe31ec4cd623cdadcdee3/experiments/ch39-omega-research/replay/ch39-five-vacuum-quartic.py) · [三次势的五点曲率检验](https://github.com/the-omega-institute/trureturing-experiments/blob/d5e0c575a00f7f9c8fefe31ec4cd623cdadcdee3/experiments/ch39-omega-research/replay/ch39-five-vacuum-cubic-obstruction.py) · [固定势的留出检验](https://github.com/the-omega-institute/trureturing-experiments/blob/7bb976629332636476846463df4c0719733942c6/experiments/ch39-omega-research/replay/ch39-five-vacuum-held-out.py)
+
+若沿物质场的弧长 $\phi$ 取单位斜率势 $V(\phi)=\phi$，匹配值要成为驻点，弧长速度 $d\phi/dw$ 就须等于谱力。给原壳的十九站等权、不相干的输入，以各高度当前端点刚度 $L_h$ 的同一复多项式 $p(L_h)$ 制备源，再施加四个上型静态传播子。区间证书给出，使上述六个规范交点都成为沿 $w$ 的严格局部极小，$p$ 的最低次数恰为四，即使允许正权混合也如此。在第 $4001$ 至 $5000$ 枚正零点中，按上述双钟弦距离预选最近十枚，同一高能窗内只有第 $4725$ 枚有规范交点。预先固定的四次制备在此给出的弧长速度比驻定所需的谱力低约 $0.0752\%$。对精确匹配原六处的全部四次制备，速度与所需谱力之比的平方严格介于 $0.99849$ 和 $0.99851$ 之间。若逐高度把源密度归一到相同总迹，相应界为 $(0.99847,0.99853)$。两种归一下，第 $4725$ 枚交点的总作用对 $w$ 的导数都严格为负。 [最低制备次数](https://github.com/the-omega-institute/trureturing-experiments/blob/e66e9b6da3d9200fb9598f8e4fea41cf811da996/experiments/ch39-omega-research/replay/ch39-four-resolvent-local-polynomial.py) · [固定制备的留出检验](https://github.com/the-omega-institute/trureturing-experiments/blob/e66e9b6da3d9200fb9598f8e4fea41cf811da996/experiments/ch39-omega-research/replay/ch39-local-polynomial-held-out.py) · [四次制备的速度界](https://github.com/the-omega-institute/trureturing-experiments/blob/e66e9b6da3d9200fb9598f8e4fea41cf811da996/experiments/ch39-omega-research/replay/ch39-local-polynomial-held-out-band.py)
 
 壳的质量谱给一种物质质量规则留下多少自由？从十九站原壳消去其余十六站，读出内站 $6,7,8$ 的静态响应矩阵 $T$ 在三个带标签循环傅里叶模式上的本征值。这三个读数把双钟相位确定到同时取复共轭，反射对称性使共轭的两组相位在十二张置换对称的细分网格上逐张给出相同质量谱。再取大壳各中继均在近端的网格，在纯规范两圈的实一次质量分裂分支上，令全部右下型标量 $D^c$ 高于匹配能标。若用同一个非负系数多项式 $p$ 直接给活跃标量 $j=Q,U,E$ 赋质量 $m_j=m_*\operatorname{tr}(\rho_j p(T))$，各物种的正半定探针 $\rho_j$ 可不同，迹均为一，并在各高度保持固定。该分支要求 $m_E-m_U=2m_Q$。即使允许共同质量单位 $m_*$ 随高度改变，第 $36,38,41$ 枚实际正零点的质量也无法用任何次数的这种多项式同时给出。 [三个循环响应与质量规则的区间检验](https://github.com/the-omega-institute/trureturing-experiments/blob/26a07cd61c5be2de4a7642365466b4a9e333fc92/experiments/ch39-omega-research/replay/ch39-inner-clock-mass-action.py)
 
@@ -947,7 +947,7 @@ $$
 
 两项规范差固定为零时，再固定 $H$ 就固定了全部三个末端逆耦合。消去低能色逆耦合的变分后，电弱两行给出阈值的补偿量。$\tau$ 初值对超荷和弱倒耦合的直接作用不同，比较两行时可用同一个顶汤川变分积分控制回传。这个比较还适用于两组阈值及初值之间线段上的平均响应。因此任意两组等 $H$ 的候选解，较大的 $q$ 都对应较小的 $S$，即使阈值重合或位于输入盒边界也成立。给定可行的 $(H,S)$，就唯一确定 $a,q$ 和两道质量。
 
-若能测出两道质量但分不清场标签，可以用几何平均代替有向质量比。固定同一相交能标 $T$，写 $m=(s_1+s_2)/2=\log(\sqrt{M_1M_2}/M_Z)$。消去色行后，电弱两行给出阈值对 $q$ 的补偿量。取这个两行系统逆矩阵的行平均，每个电弱分量的权重均为正，故几何平均保留了对 $q$ 的响应。手工推导与有理包络给出，两组交点有相同的 $H$ 且 $\Delta q\ne0$ 时，$0.0065<-\Delta m/\Delta q<0.104$。一般地，同一 $T$ 下任意两组可行读数满足
+若两道质量的场标签未知，固定同一相交能标 $T$ 和前述四项低能输入，取 $m=(s_1+s_2)/2=\log(\sqrt{M_1M_2}/M_Z)$。消去色行后，电弱两行给出阈值对 $q$ 的补偿量。取逆矩阵的行平均，两项权重均为正。手工推导与有理包络给出割线式 $\Delta m=h\Delta H-u\Delta q$，其中 $0.00659<u<0.104$。同一 $T$ 下任意两组可行读数满足
 
 $$
 |\Delta q|\le105|\Delta H|+154|\Delta m|,
@@ -955,7 +955,7 @@ $$
 |\Delta a|\le0.10|\Delta H|+0.13|\Delta m|.
 $$
 
-因此 $(H,m)$ 唯一恢复可行的 $a,q$ 和带标签的两道质量，即使两组候选跨过阈值重合。若规范跑动只保留一圈，$H$、$S$ 和 $m$ 均与 $q$ 无关。[几何平均的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3122)
+若两项读数的误差沿 $\Delta m\approx 0.55\Delta H$，可直接比较 $W=m-0.55H$。手工取界时，这两个系数的克拉默分子和共同的正分母对包络盒的各变量分别仿射，因此顶点比值同时给出上述 $u$ 的界和 $0.428<h<0.674$。于是 $|\Delta q|\le19|\Delta H|+152|\Delta W|$。$(H,m)$ 仍唯一恢复可行的 $a,q$ 与两道带标签质量，包含阈值重合及候选的开启次序不同的情形。只保留一圈规范跑动时，$H$、$S$ 和 $m$ 均与 $q$ 无关。 [割线推导与原始有理包络](https://github.com/the-omega-institute/trureturing-books/issues/3122#issuecomment-7249481281) · [联合校准界的有理顶点计算](https://github.com/the-omega-institute/trureturing-books/issues/3122#issuecomment-7275137254)
 
 例如取 $T=37$、低能电磁及弱混合中心输入、顶和底平方初值 $(0.9,0.01)$。$a=0.1180$、$q=0$ 的公共逆耦合落在 $(26.47986683824,26.47986683836)$。改取 $q=0.002$ 时，同一 $H$ 在 $a\in(0.11800008,0.11800015)$ 恰取得一次，等 $H$ 的差商 $\Delta S/\Delta q$ 落在 $(-0.05,-0.03)$。[系数出处、全域推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3032#issuecomment-7247324082)
 
