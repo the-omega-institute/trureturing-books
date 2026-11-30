@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "279766ad962aaaebf8d4954083be60ac825d402d",
-  "pinned_at": "2026-11-30T08:44:04Z",
+  "commit": "500a0cc7d876f109459fd7405328dacec8d55d99",
+  "pinned_at": "2026-11-30T10:22:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14321,14 +14321,9 @@
       "module": "D5/S3/Observer/Hilbert/NymanAutocorrelationEnclosure",
       "name": "D5.S3.Observer.Hilbert.NymanAutocorrelationEnclosure.autocorrelation_integer_enclosure",
       "kind": "theorem",
-      "statement_id": "sha256:42ad4542abb6247f9c611d91aa8b924db63ae560f4c4cb0e5bbb2e5e8cfc0904",
+      "statement_id": "sha256:f4034f407f123f55dc2570976efa23661d6aec06eab201978cf9a983d5aa8f11",
       "line": 474,
-      "signature": "theorem autocorrelation_integer_enclosure (q : ℕ) (hq : 1 ≤ q) : let C",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem autocorrelation_integer_enclosure (q : ℕ) (hq : 1 ≤ q) : let C"
     },
     "D5/S3/Observer/Hilbert/NymanBeurlingFiniteGramDistance.nyman_beurling_finite_gram_distance": {
       "module": "D5/S3/Observer/Hilbert/NymanBeurlingFiniteGramDistance",
@@ -14382,6 +14377,19 @@
       "statement_id": "sha256:48e058023dd6cc53407bb097a5ce8a7a5dd6f1e5007d2a18de9117d56681f2cb",
       "line": 155,
       "signature": "theorem nyman_halfline_radius_chain (rho : ℂ) (hz : Zeta23.IsNontrivialZero rho) (hb : 1 / 2 < rho.re) : 1 / (‖rho‖ ^ 2 * (1 / (2 * rho.re - 1) + 1 / ‖rho - 1‖ ^ 2)) = (2 * rho.re - 1) * ‖rho - 1‖ ^ 2 / ‖rho‖ ^ 4 ∧ (2 * rho.re - 1) * ‖rho - 1‖ ^ 2 / ‖rho‖ ^ 4 = ‖(1 : ℂ) - 1 / rho‖ ^ 2 * (1 - ‖(1 : ℂ) - 1 / rho‖ ^ 2) ∧ 0 < ‖(1 : ℂ) - 1 / rho‖ ^ 2 * (1 - ‖(1 : ℂ) - 1 / rho‖ ^ 2)"
+    },
+    "D5/S3/Observer/Hilbert/NymanPhaseEnclosure.symbol_pi_closed_enclosure": {
+      "module": "D5/S3/Observer/Hilbert/NymanPhaseEnclosure",
+      "name": "D5.S3.Observer.Hilbert.NymanPhaseEnclosure.symbol_pi_closed_enclosure",
+      "kind": "theorem",
+      "statement_id": "sha256:5ce9fe430f290d08e1347c71bc8513e3b891267d6bb012e81bb4d35f3b7ba1ef",
+      "line": 181,
+      "signature": "theorem symbol_pi_closed_enclosure (p : ℕ) (hp : 2 ≤ p) : let r : ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/Hilbert/NymanPowerHalfline.power_synthesis_lower": {
       "module": "D5/S3/Observer/Hilbert/NymanPowerHalfline",
