@@ -300,6 +300,18 @@ $$
 
 At every positive scale a calibration makes the implemented time vanish for both routes, and the minimum total angle of that calibration tends to zero with the arcs. The reference logarithmic clock reads $-2K\log s\sim Ka^2$ on both routes. Requiring common calibration across scales makes the stationary-input criterion directly testable with distinct preparations.
 
+`ARGUED` Can a change of viewing angle completely hide motion along the reference right turn? On independent repetitions of the same preparation observe the junction $y$ and endpoint $z$ separately. Fix one unit imaginary quaternion $n$ as the common Hopf axis of the two readings and measure the Euclidean chord from $P_n(x)=xn\bar x$ to the initial reading $P_n(q)$. Put $h=q\cdot y,\ k=y\cdot z,\ g=q\cdot z=hk$, with $0<h,k<1$. Write $v=\operatorname{Im}(\bar q y),\ w=\operatorname{Im}(\bar q z)$. Even the common axis that best hides motion gives the following exact value for the larger of the two chords:
+
+$$
+\min_{|n|=1}\max_{x\in\{y,z\}}\|P_n(x)-P_n(q)\|
+=\frac{2|v\times w|}{|v+w|}
+=\frac{2\sqrt{(1-h^2)(1-k^2)}}{\sqrt{(1-h^2)(1+2k)+1-g^2}} .
+$$
+
+Both chords vanish in the stationary implementation above. If the viewing axis can be chosen afresh each time, axes along $v,w$ hide the respective displacements individually.
+
+The chords are $2|v\times n|,2|w\times n|$. Here $v\cdot w=k-hg=k(1-h^2)>0$ and the squared cross product is $(1-h^2)(1-k^2)$. Projecting the axis into the plane of $v,w$ and normalizing increases the absolute axial projections, so it suffices to consider unoriented lines in that plane. The two vectors enclose an acute angle. For an axis to approach both lines within a given chord error, the two allowed angular widths must together cover the shorter intervening angle. At the minimum error the two widths just meet, at $n=(v+w)/|v+w|$, where the two cross products have equal length. For the integer example the squared minimum is $33782/147747$. For equal real leg angles $a$ and $s=\cos a$ the minimum is $2\sqrt{(1-s^2)/(2+2s+s^2)}\sim2a/\sqrt5$. This gives the angular resolution scale for distinguishing the moving and stationary paths with a common viewing axis.
+
 `MODEL` If the signed endpoints agree exactly in both calibrations, can the zero-spectrum clock distinguish their elapsed times? Return to the experiment with $17$ reachable reference states. Prepare $q=(3-i-j-k)/\sqrt{12}$, use the unit lift $u=(4-j+k)/\sqrt{18}$ for the negative component's left frame, and retain the reference right frame. In each block choose one of the following four-step programs with equal probabilities: $(30030,30030,30030,30030)$, $(195,154,30030,30030)$, or $(195,1,30030,154)$. Every block returns to $q$ in both calibrations with positive overlap at every step. Its implemented time is zero. In the reference calibration the three times in units of $K$ are $0,A,A+B$, where
 
 $$
