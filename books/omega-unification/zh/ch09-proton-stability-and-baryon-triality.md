@@ -778,6 +778,8 @@ $$
 
 重数可从每色 $24$ 个反夸克分量的外幂字符 $E_k$ 复算。色单态取 $E_3^3-2E_2E_3E_4+E_2^2E_5+E_1E_4^2-E_1E_3E_5$，并在两枚反轻子中有 $m$ 枚 $e^c$ 时保留 $n_Q+2n_u=8+m$。在三组弱与旋量权上，以《OMEGA 数学》§11.2–11.3 的归一化角色平均取所需重数，亦可逐项取相邻权差。按 $m=0,1,2$ 得 $1{,}551{,}762$、$2{,}239{,}680$ 和 $688{,}158$ 维。这里的恢复判据适用于指定树级局域系数。实际 Wilson 系数仍由动力学决定。 [角色矩与正交](https://github.com/the-omega-institute/trureturing-books/blob/7d88f81cd1a8b747b676b12438afff29afd33a95/books/omega-math/zh/ch11-pi-free-haar-integration.md#sec-ch11-intrinsic-functional-and-recurrence) [首动量重数与匹配系数的复算](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7268415866)
 
+在同一轻源模型中，两枚 $N$ 的插入还能检验复化壳上匹配是否依赖 Higgs 的自由质量。取凝聚前中性、含恰两枚 $N$、十四枚费米场及一枚 $H$ 或 $H^\dagger$ 的无导数维数 $22$ 插入，固定 $(\Delta B,\Delta L)=(-3,-3)$，省去其余重场相互作用。树级一次插入在 $\Delta L=-1$ 的维数 $25$ 自由壳上接触项中给出 $41{,}586{,}768$ 个独立方向。其中 $28{,}410{,}810$ 个来自一阶动量项，另 $13{,}175{,}958$ 个来自第三个惰性槽 $N^\dagger$ 的零阶项。把 $H,H^\dagger$ 取共同的任意自由平方质量，仍能用两种旋量极化分辨全部方向。这个秩属于指定局域系数的手工推导。[两类插入的壳上证明与计数](appendix-a.md#sec-ou-appa-ch09-dimension-25-matching)
+
 固定重子数变化后，正负轻子数对应的最低算符维数及其达到条件见[轻子占据与算符维数](ch09-s02-lepton-occupation.md)。
 
 ## 9.3 壳三重代数闭合、离散反常流入与二十五态提升球壳 {#sec-ch09-algebra-inflow}

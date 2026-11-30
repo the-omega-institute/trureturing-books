@@ -149,6 +149,28 @@ $$
 
 例如五个等距动量平方 $1,3/2,2,5/2,3$ 的极限重标矩阵取列 $1,P,f,I,4I'$。令 $x=P/(P+4)$、$F(x)=\sum_{n\ge0}x^n/(2n+1)$，则 $f=2(F-1)$、$I=(1-x)F$、$4I'=4[2-(P+2)I]/[P(P+4)]$。取前 64 项并以 $x^{64}/[129(1-x)]$ 夹定尾项，用带号行列式作四列余子式外包。矩阵行列式介于 $-1.11533\times10^{-10}$ 和 $-1.11531\times10^{-10}$，该固定布局的 $r^2$ 乘以锐放大率趋于 $126697.7688$（舍入值）。该算例的有理尾界直接来自几何级数。 [《OMEGA 数学》§8.3 的有理包络方法](https://github.com/the-omega-institute/trureturing-books/blob/77af1817f70b345d8b9bf08e76622fdfa7e2591c/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#sec-ch08-machin-brackets)
 
+### 两枚惰性场插入的维数二十五接触秩 {#sec-ou-appa-ch09-dimension-25-matching}
+
+取第 9.2 节的单态提升，令 $\Phi$ 均匀凝聚且 $H$ 的真空值为零。规范连接平凡，轻 Weyl 场无质量，$H,H^\dagger$ 服从平方质量 $\mu$ 相同的自由方程。唯一的重场相互作用是 Majorana 质量 $M\ne0$ 和线性轻源 $yJ$，其中 $J=(HL_\tau)$、$y\ne0$，括号内缩并弱指标。只考察一次树级插入。[正文中的匹配设定](ch09-proton-stability-and-baryon-triality.md#sec-ch09-triality-uv)
+
+凝聚前连续中性要求 $\Delta L_\tau=-1$。两枚 $N$ 填满其二维旋量外平方，输入可写成 $F(NN)$。九枚反夸克、两枚非 $\tau$ 反轻子和一枚正 $\tau$ 荷的场饱和其余费米槽。最后一槽只能取 $L_\tau,(e_\tau^c)^\dagger,N^\dagger$。解自由重线得 $N=aJ+bK+O(p^2)$，其中 $K=i\sigma^\mu\partial_\mu J^\dagger$、$a=-y/M$、$|b|=|y|/|M|^2$。局域展开的收敛域是各重线动量满足 $|q^2|<|M|^2$。对于前两种可见槽，零阶项 $a^2F(JJ)$ 落入 $\Delta L=+1$。所求项是 $2abF(JK)$。第三槽写成 $F=R_{\dot\alpha}N^{\dagger\dot\alpha}$，所求项是 $a^2a^*(R_{\dot\alpha}J^{\dagger\dot\alpha})(JJ)$。两式的外场组成各自可辨。此处按局域项的正典维数计数。
+
+自由 Weyl 方程使 $K$ 只读到作用于 $H^\dagger$ 的导数。在复化动量空间，固定 $L_\tau^\dagger$ 的升指标点旋量 $v$，使弱缩并非零。可令 $p_{H^\dagger}v=k$ 取任一非零未加点方向，同时满足 $\det p_{H^\dagger}=\mu$。在首基向量为 $v$ 的定向基中，第一列为 $k$，第二列提供任意指定的行列式。每个种类的 Higgs 腿可取相同的极化与动量，玻色指派同号相加。固定非零弱极化 $h$ 后，两次读数抽取与 $J_0(h),J_1(h)$ 的外积。两条一次式独立，若可见槽是 $L_\tau$，两次外积的核是两条不同的线。若可见槽是 $(e_\tau^c)^\dagger$，它与 $J$ 的费米场标签独立。惰性共轭槽则用同一个非零外积 $J_0(h)\wedge J_1(h)$，并以两条独立的点旋量读取 $R$。遍历弱极化即可恢复输入中的单个旁观 Higgs 槽。
+
+在反夸克与非 $\tau$ 反轻子的十一条旁观腿中，至少有六条同手征。取其中两条在该手征的旋量形成一组基，改变它们的另一手征旋量便能配平总动量，同时保留接触项读到的极化。这种基的选择占极化空间的稠密开集，足以检验多线性系数。同种费米腿取反对称极化。壳上且总动量为零的读数消去自由运动方程与总导数。两类替换的像有不同的 Higgs 枚数，自由商保留每种场的枚数，故两类秩相加。[Henning、Lu、Melia 与 Murayama，*Operator bases, S-matrices, and their partition functions*，§§5.1、5.4.4](https://arxiv.org/html/1706.08520v1#S5.SS1)
+
+计数时用 $(y,w,r,l)$ 记录 $6Y$ 及弱、加点、未加点环面的两倍权。每色有三代字母 $(-1,\pm1,\pm1,0),(-4,0,0,\pm1),(2,0,0,\pm1)$，符号独立。记此字母表的外幂字符为 $E_k$。辅助 $U(3)$ 的色单态取 $\det^3$，用 Weyl 交错式给出 $E_3^3-2E_2E_3E_4+E_2^2E_5+E_1E_4^2-E_1E_3E_5$。再乘两味的 $L^\dagger,e^c$ 外幂、一个正 $\tau$ 槽与一个 Higgs 字符。其权分别为 $(3,\pm1,\pm1,0),(6,0,0,\pm1)$，以及 $(-3,\pm1,0,\pm1),(-6,0,\pm1,0),(0,0,\pm1,0)$ 和 $(\pm3,\pm1,0,0)$。取零超荷并对三个 $SU(2)$ 逐次取零权减二权。等价地，对三个因子各作一次《OMEGA 数学》§11.2–11.3 的 Haar 平均，将双重态迹 $\xi$ 映到 $\xi^2=4\kappa$。偶次迹矩是 Catalan 数，奇次由中心反演消去。冻结声明给出 Haar 恒等式，匹配秩来自本节的壳上推导。[矩递推](https://github.com/the-omega-institute/trureturing-books/blob/fe5816ea4b0dd98cdefb66e9a5cd841484820684/books/omega-math/zh/ch11-pi-free-haar-integration.md#thm-ch11-haar-kappa-moment-succ) · [偶次角色平均](https://github.com/the-omega-institute/trureturing-books/blob/fe5816ea4b0dd98cdefb66e9a5cd841484820684/books/omega-math/zh/ch11-pi-free-haar-integration.md#thm-ch11-haar-even-char-expectation)
+
+按两枚非 $\tau$ 反轻子中 $e^c$ 的数目 $m$ 排列，表内各对依次为 $H,H^\dagger$。
+
+| $m$ | $L_\tau$ | $(e_\tau^c)^\dagger$ | $N^\dagger$ |
+| ---: | ---: | ---: | ---: |
+| 0 | 4,360,734 / 1,977,315 | 2,015,820 / 605,115 | 3,060,210 / 2,015,820 |
+| 1 | 5,903,472 / 4,033,800 | 3,205,512 / 1,476,240 | 3,205,512 / 3,205,512 |
+| 2 | 1,571,949 / 1,571,949 | 1,001,790 / 687,114 | 687,114 / 1,001,790 |
+
+三列总和是 $41{,}586{,}768$。相互作用方程的商、电弱真空中的匹配及主配分函数决定的系数仍需另行推导。
+
 ### 未知共同动量比例的四点反演 {#sec-ou-appa-bubble-gain-four}
 
 沿用第 6.1 节零背景的一圈泡，精确平方质量为 $1-r,1+r$，局部项已固定，四条精确读数共用一个自由截距。四个名义动量平方 $1\le P_1<P_2<P_3<P_4\le3$ 对应的实际值为 $e^h P_i$。若 $|h|\le\delta$，实际值也须留在窗内，则可行比例区间是 $[-\delta,\delta]\cap[-\log P_1,\log(3/P_4)]$，记其端点为 $h_-,h_+$。两窗端同时入选时，区间缩为 $\{0\}$。以下以 $h=0$ 和固定严格正的权重 $(x_L^0,x_M^0,x_H^0)$ 生成参考读数，其中 $x_L^0=x_H^0=x_d$。所求误差是与这组读数相容的重层模方的最小最坏绝对误差。
