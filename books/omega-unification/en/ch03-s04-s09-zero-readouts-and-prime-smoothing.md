@@ -137,26 +137,7 @@ $$
 
 The unshifted and shifted denominators are at most $21H^2/4$ and $33H^2/4$ respectively, and $h+k\ge2H$. Put $\delta=\max(|x-x'|,|y-y'|)$ and $s=\max(|u-v|,|h-k|)$. The two identities give $s\le390H^2\delta$. Each scalar reading has both partial derivatives bounded by $1/H^2$ in magnitude, giving $\delta\le2s/H^2$. Together the bounds give inverse error amplification of order $H^2$. Each pair of phase coordinates has chord distance between $2$ and $\pi$ times the corresponding absolute scalar difference. Apply the earlier fixed-window $R_Q$ at $Q\ge4096$ to each of the four Hopf coordinates, using the independently prepared signed zero spectrum. The same secant bounds transfer this order to the four expected scores.
 
-**A Hopf readout from one full Cayley preparation.** `MODEL` Suppose the same proxy input $z=1/2+u+ih$ with $h>0$ can directly prepare the complex projective spinor $[z:z-1]$. Put $S_z=u^2+h^2+1/4$ and take the unit complex pair $(a,b)=(z,z-1)/\sqrt{2S_z}$. In the frozen spinor convention, the corresponding quaternion is $q=a-jb$, with $ij=k$. A common complex phase on the pair multiplies $q$ by that phase on the right and leaves $H_i(q)=qi\bar q$ invariant. [Frozen spinor and Hopf coordinates](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor)
-
-`ARGUED` Report the coordinates of $H_i(q)$ in the order $(k,j,i)$. Since $\bar z(z-1)=S_z-1/2+ih$ and $|z|^2-|z-1|^2=2u$, the readout and its inverse are
-
-$$
-V(z)=\left(1-\frac{1}{2S_z},\frac{h}{S_z},\frac{u}{S_z}\right),\qquad
-(u,h)=\frac{(V_3,V_2)}{2(1-V_1)}.
-$$
-
-The Hopf inner-product identity makes the squared chord between two readings equal to $4(1-|\langle(a,b),(a',b')\rangle|^2)$. The Gram determinant of the unit pairs is the squared modulus of their determinant, and the determinant of the unnormalized columns $(z,z-1)$ and $(w,w-1)$ is $w-z$. Thus
-
-$$
-\lVert V(z)-V(w)\rVert=\frac{|z-w|}{\sqrt{S_z S_w}}.
-$$
-
-On the same band $|u|\le H,\ H\le h\le2H$ with $H\ge1$, the ratio of chord to input distance is between $1/(5H^2+1/4)$ and $1/(H^2+1/4)$. The bounds are approached by coalescing inputs in the band at $(H,2H)$ and $(0,H)$, respectively. Use the fixed earlier $R_Q$ at $Q\ge4096$ with an independently prepared signed zero spectrum. Applying it to each coordinate preserves the quadratic order of the inverse gain. [Frozen Hopf inner-product identity](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)
-
-For actual nontrivial zeros, classical RH gives $u=0$. The third coordinate then vanishes, while $V_1+iV_2=(z-1)/z$ retains height. For $h\ge1/2$, the right-corner calibration above has half-angle parameter $V_2/(1+V_1)=1/(2h)$. Its square equals $\tan\theta$ for the relative spinor phase $\theta$, which is read as $(\cos 2\theta,\sin 2\theta)$. The full Cayley preparation adds an input to the minimal-arc comparison of endpoints and scalar clocks. [Frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
-
-For a rational proxy height on $u=0$, put $c_z=(z-1)/z$ and take $a=(1+i)/2$ and $b=ac_z$. Since $|c_z|=1$, this gives a rational unit quaternion $q$ in the same projective state. Clear denominators in $(1+q_0,q_1,q_2,q_3)$ and apply the stereographic lift. The identity $\sum_{\ell=1}^3q_\ell^2=1-q_0^2$ with $q_0=1/2$ makes the lifted integer numerator divided by its positive radius equal to $q$, giving an exact `PythSpinor` representative. The rational proxy $(u,h)=(1/2,1)$ has unnormalized squared norm $3$. A rational unit representative would require a common multiplier whose inverse lies in $\mathbb Q(i)$ and has squared modulus $3$. Clearing denominators would give a primitive integer solution to $p^2+r^2=3s^2$, but reduction modulo $3$ forces all three integers to be divisible by $3$. [Frozen lift norm identity](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.lift_normSq)
+With access to the full complex Cayley preparation, [three Hopf coordinates](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-full-cayley-hopf-preparation) give the exact chord and recover both coordinates.
 
 ## 3.4.1.1.9.2 What phase resolution survives as the arc shrinks? {#readout-ou-native-frame-phase-gram}
 
