@@ -104,6 +104,16 @@ $$
 
    怎样用 §38.18.1 的 Hopf 纤维读出两条路的差别？另选位置图 $z=R(2u-1+2iw)$、$R>0$，把同一起始旋量沿标准连接水平搬运。截面 $\psi(z)=(1,z)/\sqrt{1+|z|^2}$ 的连接形式为 $A=\operatorname{Im}(\bar z\,dz)/(1+|z|^2)$，水平相位为 $e^{-i\int A}$。S 弧的两半段关于中心反演，积分抵消。上外半圆的极角从 $\pi$ 减到 $0$，积分为 $-\pi R^2/(1+R^2)$。因此 S 弧终点相对于外弧终点的相位是 $e^{-i\pi R^2/(1+R^2)}$。用 $q=z_1+jz_2$ 表示复旋量 $(z_1,z_2)$，共同复相位作用在四元数右侧。取 $R=1$，两路终点相差右乘 $-i$。依次右乘下文的 $\bar g_1$、$\bar g_2$ 能给出同一作用，因为 $g_2g_1=i$。固定 $i$ 轴的 Hopf 读出看见同一端点，换用 $j$ 轴则看见两个对径点。若再用凯莱模 $R=|(\rho-1)/\rho|$ 标定这个位置图，取经典 RH 为输入，[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 给出 $\operatorname{Re}\rho=1/2$，再由 [@thm-cayley-critical-line-criterion] 得 $R=1$。这一步选取了标尺与连接，谱高仍需单独记录。[相对相位、两门实现与离轴残差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264712398)
 
+   **手工推导。** 固定连接，若两路在 $R=1$ 的图中共同平移 $\delta=a+ib$，相对相位变为 $e^{-i\Phi(\delta)}$。原图中两路围成的有向区域记为 $D$。由 Stokes 公式，$\Phi$ 是 $D+\delta$ 上曲率密度 $2/(1+|z|^2)^2$ 的积分。在中心有 $\Phi(0)=\pi/2$，其微分为 $-\pi\,da/(2\sqrt2)-db$，所以中心附近的单相位等值集是一条曲线。
+
+   再把未平移的路径图绕中心转四分之一圈，然后施加同一实验室平移。径向曲率密度给出第二相位 $\Phi(-i\delta)$。令 $G$ 收集两个相位的连续实值，记 $s=\sqrt{1+\pi^2/8}$。$G$ 在中心的导数是放大倍数为 $s$ 的旋转。密度的 Hessian 范数至多为 $8$，乘以区域面积 $\pi/2$ 可界每个相位的二阶变化。对半径 $s/(8\sqrt2\pi)\approx0.04204919$ 的闭盘内任意两个偏移，有
+
+   $$
+   \frac{s}{2}|\delta-\delta'|\le\|G(\delta)-G(\delta')\|\le\frac{3s}{2}|\delta-\delta'|.
+   $$
+
+   两次相位由此唯一确定盘内偏移。两路共同平移仍保持平面弧长和给定恒速下的用时。 [相位微分、Hessian 界与复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7278610225)
+
 据此，古典太极易学六大核心范畴与零公理 `OmegaMath` / $\mathrm{AXIOM}\text{-}\Omega$ 算子结构建立如下逐行同构总表（`MODEL`）：
 
 | 古典太极与易学原语 | 传统定性哲学描述 | `OmegaMath` / `AXIOM-Ω` 精确数学与观察者结构 |
