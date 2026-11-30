@@ -88,6 +88,39 @@ For the rational calibration $\cos a=3/5$, the holonomy has cosine $15/17$ and s
 
 `MODEL` On a static product with spatial radius $R$, traverse all legs using a common positive subluminal speed. The spatial length for $k$ loops is $kR(2a+c)$, and the elapsed time and proper time are the same for every attainable rotation. Identical speed profiles on corresponding legs also give matching times. A separately prescribed additive logarithmic clock with leg reading $-K\log\cos a$ assigns each loop $-4K\log\cos a$, since $\cos c=\cos^2a$. This comparison gives different tangent transports at one common clock reading. In the AXIOM-Ω endpoint-map construction described above, each of these closed routes gives the identity. Applying the zero-$\pi$ S-arc speed law to these paths would require a specified longitudinal calibration.
 
+
+### Fixed-length realizations with every join right {#ou-s3-all-right-loop-holonomy}
+
+`ARGUED` To impose right angles at the other vertices and at the joins between loops, use the short-arc rectangle with quaternion vertices $1,b,bd,d$, where $b=\exp(ia)$, $d=\exp(j\ell)$ and $0<a,\ell<\pi/2$. This is the [tensor-product rectangle](ch03-s04-s02-four-leg-orthogonal-routes.md) with adjacent overlaps alternating between $p=\cos a$ and $q=\cos\ell$. Both opposite overlaps are $pq$. The inner product of the two incident geodesic tangents at any vertex is zero because the opposite overlap equals the product of its two adjacent overlaps.
+
+In left-trivialized tangent coordinates, transport along a short geodesic with body increment $h$ is conjugation by $h^{-1/2}$, taking the short square root. Indeed, for the unit-speed arc with body generator $u$, parallel transport of an imaginary tangent coordinate $W$ obeys $W'=-u\times W$, so its lift rotates by half the negative arc angle. Put $A=b^{1/2}$ and $B=d^{1/2}$. The four increments are $b,d,d^{-1}b^{-1}d,d^{-1}$. Their lifts compose to
+$$
+L=B^{-1}ABA^{-1},
+\qquad
+\Re L=1-2\sin^2(a/2)\sin^2(\ell/2).
+$$
+Thus the tangent holonomy has principal angle $\phi=4\arcsin(\sin(a/2)\sin(\ell/2))$. For its unit axis $n$, the component along the departure direction $u=i$ has square
+$$
+\lambda^2=(n\cdot u)^2=
+\frac{\cos^2(a/2)\sin^2(\ell/2)}
+ {1-\sin^2(a/2)\sin^2(\ell/2)}
+ <\frac12.
+$$
+This follows by taking the $i$ component of $B^{-1}ABA^{-1}$ and dividing its square by $1-(\Re L)^2$.
+
+Use two blocks of $m=\lceil\pi/(2\phi)\rceil$ identical copies per block. Orient both templates so that their departures lie on the same unoriented line. Every arrival is perpendicular to that line, giving a right angle at every join, including closure. Fix the first block. Reorienting the second by rotations that fix $u$ makes the axes' dot product range over $[2\lambda^2-1,1]$. Reorienting it by half-turns about axes perpendicular to $u$ reverses the parallel component and gives the range $[-1,1-2\lambda^2]$. Together these cover $[-1,1]$. The two block rotations have the common angle $m\phi\in[\pi/2,\pi)$. Their quaternion scalar ranges from $\cos(m\phi)$ to one, so the resulting principal angles fill $[0,\pi]$. A common rotation of both blocks places the resulting axis in any direction. The count $2m$ exceeds the angular-distance lower bound $\lceil\pi/\phi\rceil$ by at most one.
+
+For the exact example $p=q=3/5$, the lift is $(23,-4,-4,8)/25$ and $\cos\phi=433/625$. Since $1/2<433/625<1/\sqrt2$, one has $\pi/4<\phi<\pi/3$. Four rectangles are sufficient and necessary for this template. Each realization has total spatial length $4mR(a+\ell)$ at spatial radius $R$. The same subluminal speed on corresponding legs therefore gives the same elapsed time and proper time in the static product model. The orthogonality holds at all corners of the spatial route.
+
+
+### Tangent holonomy on the native integer square {#ou-s3-native-tangent-square}
+
+`ARGUED` The [native integer square](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-integer-square-observers) gives an exact acute instance. Its spinors are $e^{iv}e^{ju}$ with initial angles $u=v=\theta=\arctan(y/x)$, where $x=n+1$, $y=n$ and $M=x^2+y^2$. Left multiplication by $e^{-i\theta}$ and right multiplication by $e^{-j\theta}$ carry its four endpoints to the rectangle above, with $\cos a=\cos\ell=1-1/M$. The two orders of the native swap words therefore give opposite orientations of a loop whose tangent holonomy angle has magnitude $4\arcsin(1/(2M))$. Its endpoint-additive logarithmic clock cost is $-4K\log(1-1/M)$. The ratio of angle to clock cost is strictly less than $1/(2K)$ and converges to that value as $M$ grows. For $z=1/M$, this follows by comparing the derivatives of $\arcsin(z/2)$ and $-\tfrac12\log(1-z)$, since $\sqrt{1-z^2/4}>1-z$.
+
+Repeating one orientation $\lfloor t/[-4K\log(1-1/M)]\rfloor$ times makes the accumulated signed tangent angle tend to $t/(2K)$ in magnitude at the prescribed log time $t>0$. At fixed physical time and fixed positive spatial speed the number of loops grows only as $\sqrt M$, so the accumulated tangent angle tends to zero. These statements use the short endpoint arc of each native word. The Hopf integral on the same square is the separate connection reading $2a\sin a$.
+
+There is a precise restriction on realizing the continuous reorientation by native actions. Write $q_0=e^{i\theta}e^{j\theta}$. If a bilateral Hurwitz action $q\mapsto lq r^{-1}$ fixes $q_0$, then $l=q_0 r q_0^{-1}$. Put $C=\cos(2\theta)$ and $S=\sin(2\theta)$, both positive. The adjoint action of $q_0$ has columns $(C,S^2,-CS)$, $(0,C,S)$ and $(S,-CS,C^2)$. None is a signed coordinate axis. For a body diagonal with coordinates $\pm1$, the first image coordinate has absolute value $C+S$ or $|C-S|$. The first exceeds one and the second is below one, so it cannot be another body diagonal. Nonreal Hurwitz units have exactly these two possible axis types, and conjugation preserves their real parts. Therefore only the real pair of units remains, giving the identity action. At this base preparation the native actions fixing the base cannot reorient the square.
+
 ## Full Spinor Endpoints and Turn Moments {#ou-isotropic-full-endpoints}
 
 `MODEL` How much information about a turn survives when the observer sees only the final position after many pairs of arcs? Start at a fixed spinor on the unit $S^3$. Reset the frame isotropically and independently before each of $N$ pairs. Choose equal legs with $\cos^2 a=s=\exp(-t/N)$, so their total logarithmic clock reading is $t>0$ in units $K=1$. Draw the turn cosine $Z$ independently with the same law in each pair, using the tangent toward the start of the pair as reference. Its endpoint has inner product $s+(1-s)Z$ with that start. Compare this with one isotropic direct leg of cosine $s$ per pair.
