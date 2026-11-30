@@ -141,7 +141,9 @@ $$
 
 **这提供哪一种范数控制？** 以下为手工推导（`ARGUED`），$y$ 仍是上述 $J$ 不变源形式。记 $\rho_\eta=\operatorname{vacuumCoeff}(|m|,b,\operatorname{cosetRep}(\eta))$。若额外知道 $B_\rho=\sum_\eta|\rho_\eta|<\infty$，右平移的酉性与 Cauchy–Schwarz 不等式给出 $\|Ly\|_T^2\le |Ac|B_\rho\|y\|_S^2$。在固定的非零有限维 $J$ 不变源窗口 $W$ 上，单射性给出 $G=L^*L>0$，而 $G$ 的最小与最大特征值分别给出 $\|Ly\|_T^2/\|y\|_S^2$ 的下界和上界。
 
-这个下界依赖所选窗口；随等级、秩或扭曲变化时，控制逆范数还需要一致的估计。凯莱时钟给出另一个可直接计算的区别。在经典 RH 下，各坐标的相位 $c_j=(\rho_j-1)/\rho_j$ 都有单位模，但混合内积 $G_{12}$ 会乘以 $\overline{c_1}c_2$。取由紧群 $U(1)^2\rtimes S_2$ 的 Haar 投影得到的模型提升 $L(y_1,y_2)=(y_1+y_2,y_1,y_2)/\sqrt2$。两列的范数均为 $1$，内积为 $1/2$。模型纵坐标 $\pm1/2$ 给出时钟 $\operatorname{diag}(-i,i)$，将 $e_1+e_2$ 的提升范数平方由 $3$ 改为 $1$。用实际 theta 提升检验这一现象，需要计算该窗口的混合内积。 [紧 Schur 范数算例](appendix-b.md#ex-ou-appb-schur-norm-budget) · [紧群实现与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262337533) 实际辅助提升的两组源形式若在共同允许的分裂处有相异的 Hecke 系数，提升后的混合项为零。 [混合配对与相位增益](appendix-b-hecke-frontier.md#ou-aux-theta-mixed-gram)
+这个下界依赖所选窗口，控制逆范数随等级、秩或扭曲的变化仍需一致估计。凯莱时钟可以检验同一 Gram 矩阵的混合项。在经典 RH 下，各坐标的相位 $c_j=(\rho_j-1)/\rho_j$ 都有单位模，但混合内积 $G_{12}$ 会乘以 $\overline{c_1}c_2$。取由紧群 $U(1)^2\rtimes S_2$ 的 Haar 投影得到的模型提升 $L(y_1,y_2)=(y_1+y_2,y_1,y_2)/\sqrt2$。两列的范数均为 $1$，内积为 $1/2$。模型纵坐标 $\pm1/2$ 给出时钟 $\operatorname{diag}(-i,i)$，将 $e_1+e_2$ 的提升范数平方由 $3$ 改为 $1$。用实际 theta 提升检验这一现象，需要计算该窗口的混合内积。 [紧 Schur 范数算例](appendix-b.md#ex-ou-appb-schur-norm-budget) · [紧群实现与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262337533) 实际辅助提升的两组源形式若在共同允许的分裂处有相异的 Hecke 系数，提升后的混合项为零。 [混合配对与相位增益](appendix-b-hecke-frontier.md#ou-aux-theta-mixed-gram)
+
+在正交的提升窗口中，还可计算实现凯莱时钟要用几个受控平移（手工推导，`ARGUED`）。设归一化的高斯 theta 包平面等距提升，局部作用与 Petersson 酉平移交织。假设保持标记的整平移在射影意义下由 $H=\operatorname{diag}(1,i)$ 和包交换 $D$ 生成，且每个正深度平移从参考包平面到三个正交标记平面之和的压缩秩至多为一。校准相对相位后，给 $I$ 和 $J=-iD$ 两个标签等幅制备。用 $(3,4)/5$、$(-4,3)/5$ 作正交归一测量基的两行，便以各 $1/2$ 的概率得到 $U=(3I+4J)/5$ 和 $JU$，第二种结果补做 $J^{-1}$。以经典 RH 为输入，取一对正纵坐标为 $\gamma\ge2$ 的实际共轭零点，按 [@thm-ou-ch03-fejer-gap] 计算凯莱系数 $c_\pm$，分别赋给两条包线。所得对角时钟 $C$ 也可用两个标签实现，取 $I$ 与 $I_0=\operatorname{diag}(i,-i)$，再用 $c_+$ 的实部与虚部组成同样的两行。要求对每条输入射线精确实现，只施加一次相干寄存器操作，按完备正交归一基测量旗标，每个结果只用一次整平移校正。假设三个互相正交的标记平面都是参考平面的平移像，整标架置换这三个平面。这样的整平移校正保持它们的直和，故校正前各分支已经落在该和内。反演旗标基变换可知，每个活动平移都把整个参考平面映入该和，其压缩秩为二。由秩假设排除一切正深度标签。一轮实现 $CU$ 时，$0<\arg c_+<\pi/4$，在任一使用的标记平面内，受控平移与补偿前的测量分支共有的 Choi 矩阵必有秩四。给 $e_j=I,I_0,J,I_0J$ 四个标签等幅制备，以 $e_jCU$ 在这组基下的实坐标作测量基第 $j$ 行，第 $j$ 种结果补做 $e_j^{-1}$，即达到四标签下界。[包模型假设、秩下界与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268495984)
 
 同样的配对还可以约束提升窗口与其反酉像的重叠。考虑一个有限模型，用 $G^{-1/2}$ 归一化两支提升，并假设其轨道由 $\mathrm{SU}(2)\times\mathrm{SU}(2)$ 的两个定义表示与一个重数空间张成。在经典 RH 下，选两个相异的正零点纵坐标 $a<b$，用 $-b,-a,a,b$ 的凯莱相位依次标记积基 $00,01,10,11$。相对扇区的相位互为倒数。令归一化两态为 $x=(3\lvert00\rangle\otimes m_0+4\lvert01\rangle\otimes m_1)/5$ 与 $y=(12\lvert11\rangle\otimes v+5\lvert10\rangle\otimes w)/13$，其中 $m_j$ 是正交归一的重数向量。取反酉 $C=(J_2\otimes J_2\otimes B)K$，其中 $K$ 是坐标复共轭，$J_2$ 把第一个基向量送到第二个，把第二个送到第一个的负向量，$B$ 为斜对称酉矩阵。于是 $C$ 与积作用对易且 $C^2=-I$。
 
@@ -226,9 +228,7 @@ $$
 对任意自然数 $A$ 和实数 $0<z\le A$，有
 
 $$
-R_{d,M}(z)=\frac1A\sum_{n=1}^{A}\lambda_{d,M}(n)
-\left(\frac A n-\frac A z\right)_+
--\frac{\log z}{\varphi(M)}-\kappa_{d,M},
+R_{d,M}(z)=\frac1A\sum_{n=1}^{A}\lambda_{d,M}(n)\left(\frac A n-\frac A z\right)_+-\frac{\log z}{\varphi(M)}-\kappa_{d,M},
 $$
 
 其中 $u_+=\max(u,0)$。此外，$\kappa_{d,1}=-1-\ell_d$。
@@ -241,8 +241,7 @@ $$
 以下代入为手工推导（`ARGUED`）。取 $M=1$，对 $x>0$ 得
 
 $$
-R_{d,1}(x)=\sum_{1\le n\le x}\Lambda(n)(1-\chi_d(n))
-\left(\frac1n-\frac1x\right)-\log x+1+\ell_d.
+R_{d,1}(x)=\sum_{1\le n\le x}\Lambda(n)(1-\chi_d(n))\left(\frac1n-\frac1x\right)-\log x+1+\ell_d.
 $$
 
 因此即使同余筛选消失，素数幂求和与二次权重仍在。对这里使用的奇素数 $d$，$\chi_d(n)=(n/d)$，且[展开常数的定义](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/NumberTheory/QuadField.lean#L32)得到 $\ell_d=\gamma_{\mathrm{EM}}-\operatorname{Re}(L'(1,\chi_d)/L(1,\chi_d))$，其中 $\gamma_{\mathrm{EM}}$ 为 Euler 常数。对实际参数中的 $d\equiv7\pmod8$，在 $K=\mathbb Q(\sqrt{-d})$ 中分裂的素数 $p\ne d$ 权重为 $0$，惰性素数的权重为 $2\log p$；分歧素数 $p=d$ 的权重为 $\log d$。这并非普通的 Chebyshev 余项。
@@ -250,8 +249,7 @@ $$
 算术体积的上下界控制下式中的组合。采用 Brox 的固定模数素数定理终局时，对固定 $d,N_0$ 的误差控制须覆盖其中两个带扭曲的余项。记 $a=D.a$、$h=\#D.\mathrm{thick}$、$t=\#D.\mathrm{tops}$。对可容许数据，外部形式化源码（`EXT-LEAN`）给出下式。[`Data.remainder_eq`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L84) · [固定模数素数定理终局](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L91)
 
 $$
-\operatorname{rem}(D)=a\left[h\bigl(R_{d,N_0}(x)-R_{d,N_0}(x_1)\bigr)
-+tR_{d,1}(x_1)\right].
+\operatorname{rem}(D)=a\left[h\bigl(R_{d,N_0}(x)-R_{d,N_0}(x_1)\bigr)+tR_{d,1}(x_1)\right].
 $$
 
 用一个独立的模 $5$ 算例看素数幂怎样进入二次扭曲（`ARGUED`）。取 $X=100$，把偶次素数幂 $p^{2m}\le X$ 按模 $5$ 的余数 $a=1,4$ 分入加权和 $E_a(X)$，每项权重为 $(\log p)(1-p^{2m}/X)$。只计素数平方时，余数 $1$ 类为空。四次幂 $16,81$ 给余数 $1$ 类增加 $\tfrac{21}{25}\log 2+\tfrac{19}{100}\log 3$，六次幂 $64$ 给余数 $4$ 类增加 $\tfrac{9}{25}\log 2$。在差 $E_1-E_4$ 中，平方根 $n=p^m$ 的二次特征 $\chi_5(n)=(n/5)$ 决定符号。因此 $4,16,64$ 的贡献依次取负、正、负，合计 $-\tfrac{12}{25}\log 2$。任意与 $5$ 互素的四次幂都落在余数 $1$ 类，底素数的截断为 $p\le X^{1/4}$。[单侧判据的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262446582)
@@ -263,6 +261,8 @@ $$
 把纵坐标差乘以 $\log T/(2\pi)$，就把平均零点间距渐近地归一为 $1$。在经典 RH 下（见 [@thm-ou-ch03-imported-rh]），蒙哥马利加权配对统计的傅里叶分布极限在频带 $|h|<1$ 上由原点的狄拉克质量与密度 $|h|$ 组成。在强度为 $1$ 的平稳标量行列式点过程模型中，取长度为 $1$ 的完全占据动量集 $E$，令核为 $k(r)=\int_E e^{2\pi i p r}\,dp$。由二点行列式得到相应的结构因子 $S(h)=1-|E\cap(E+h)|$。比较 $[0,1]$ 与 $[0,7/8]\cup[1,9/8]$。当 $1/4\le |h|\le 7/8$ 时，双区间的段内重叠长 $7/8-|h|$，跨段重叠长 $1/8$，两种占据都给出 $S(h)=|h|$。当 $0<|h|<1/8$ 时，每段各失去 $|h|$ 的重叠，间隙隔开了两段，故单区间与双区间分别给出 $|h|$ 与 $2|h|$。用局部配对统计检验这两种模型时，靠近原点的斜率能分辨它们。[H. L. Montgomery，*The Pair Correlation of Zeros of the Zeta Function*（1973），主定理](https://doi.org/10.1090/pspum/024/9944) · [动量集的重叠计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262450733)
 
 在经典 RH 下，若另行制备一组带概率权的零点纵坐标并把最低频率校准为零，可设想读取两次独立抽样所得的完整有向频差分布 $D$（包括同点抽样），其傅里叶变换是相位和的模方。先作一个手工算例（`ARGUED`），在人工频率 $0,1,3$ 上取权重 $4/8,3/8,1/8$。逐对相乘可得从 $-3$ 到 $3$ 的差分布权重依次为 $(4,3,12,26,12,3,4)/64$。设另一制备给出同一份 $D$，最低频率也为零且该点质量至少为一半。它与零形成的频差必出现在 $D$ 中，因此其支撑只能落在 $\{0,1,2,3\}$。差分布在奇偶相位的交错求和为零，即 $\widehat D(\pi)=0$，故候选制备的奇、偶频率质量各占一半。零频率已占至少一半，便锁定 $p_0=1/2,p_2=0$。再由 $D(\{3\})=p_0p_3=1/16$ 得 $p_3=1/8,p_1=3/8$，相应的阻尼读数 $\sum_j p_j 2^{-j}=45/64$ 也被唯一确定。把这一完整配对观测与蒙哥马利的统计相联系仍需另行建立取样及尺度转换。[有限自相关恒等式](lean:D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq) · [半质量恢复、误差界与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7269079495)
+
+**ARGUED**　当谱只支撑在三个已知高度时，相位和给出一个有限反演问题。取前三个正零点纵坐标 $\gamma_1,\gamma_2,\gamma_3$，记 $Z(t)=\sum_{j=1}^3p_j e^{it\gamma_j}$，其中 $p_j>0$ 且 $\sum_jp_j=1$。在三个选定时刻，功率 $|Z(t)|^2$ 足以还原权重。即使根据第一次读数确定性地选取第二个时刻，两次读数仍可能对应不同权重。 [三次反演与精度](appendix-a.md#sec-ou-appa-three-coherent-powers)
 
 对按高度截断的全谱，接下来用全局权重考察相位抵消。若要量化零点相位和 $Z_T(t) = \sum_{0 < \gamma \le T} w_\gamma e^{i\gamma t}$ 在多大时间窗口内绝不会重新同步回峰（即 $1 - |Z_T(t)|$ 保持严格正下界），最自然的全局权选法是**临界线调和权**。对所有满足 $0 < \gamma \le T$ 的正零点纵坐标，按解析重数 $m_\gamma$ 赋权
 
@@ -318,13 +318,13 @@ $$
 
 记 $N(t)$ 为正零点纵坐标的计数，按解析重数计并纳入上端点。令 $L(t)=\frac{t}{2\pi}(\log\frac{t}{2\pi}-1)+\frac78$，$Q(t)=N(t)-L(t)$。黎曼–冯·曼戈尔特公式给出 $Q(t)=S(t+0)+O(1/t)$，其中 $S(t+0)$ 是计数公式中辐角项的右极限，且 $S(t+0)=O(\log t)$。Littlewood 的积分界给出 $\int_1^T Q(t)\,dt=O(\log T)$。同一零点计数也可用热权与等距能级作比较。假设经典 RH 成立，在逆截止 $\tau>0$ 处令 $Z(\tau)=\sum_{\gamma>0}m_\gamma e^{-\tau\gamma^2}$。归一化热权下，$\tau\gamma^2$ 的累积量 $k_j$ 由 $\log[Z((1-s)\tau)/Z(\tau)]$ 在 $s=0$ 的第 $j$ 阶导数给出。当 $k_3\ne0$ 时，取比值 $R=k_2k_4/k_3^2$。[Brent、Platt 与 Trudgian，*Accurate Estimation of Sums over Zeros of the Riemann Zeta-Function*（2021），§2，引理 2 与式 (12)](https://doi.org/10.1090/mcom/3652)
 
-对间距为 $\delta>0$、各层简并度相同的单一无限朗道能级阶梯，令 $q=e^{-\tau\delta}$。层号服从几何分布，由 $\log[(1-q)/(1-qe^s)]$ 求导得 $R=\frac32-\frac{(1-q)^2}{2(1+q)^2}$。例如 $q=1/2$ 时，层号的二至四阶累积量为 $2,6,26$，比值为 $13/9$。
+**MODEL**　对间距为 $\delta>0$、各层简并度相同的单一无限朗道能级阶梯，令 $q=e^{-\tau\delta}$。层号服从几何分布，由 $\log[(1-q)/(1-qe^s)]$ 求导得 $R=\frac32-\frac{(1-q)^2}{2(1+q)^2}$。例如 $q=1/2$ 时，层号的二至四阶累积量为 $2,6,26$，比值为 $13/9$。
 
 等距有限谱也可检验热比例保留了哪些符号信息。取人工平方高度 $y_i=y_1+(i-1)\delta$（$\delta>0$），令 $x=e^{-\delta s}$，其中 $s\ge0$ 是相对同一基准截止的偏移。设基准处第 $i$ 对正负通道的总归一权为 $p_i>0$，两通道的权重差除以权重和为对比度 $a_i$。去掉最低层的公共热因子，得到归一化热迹 $P(x)=\sum_{i=1}^3p_i x^{i-1}$（$P(1)=1$），以及带符号比例 $R(x)=B(x)/P(x)$，其中 $B(x)=\sum_{i=1}^3p_i a_i x^{i-1}$。
 
 取 $(u,v)=(1,2)$ 或 $(2,1)$，使 $P(x)=(1+x)(u+vx)/6$、$B(x)=x(u+vx)/12$。两种制备在每个截止处都给出 $R(x)=x/[2(1+x)]$。读取 $x=1,4/5,1/2,1/5$ 处的比例后，把二次式 $B-R(1/5)P$ 用前三点的值插值到末点，得到 $50P(4/5)=27+24P(1/2)$。选 $x=1/2$ 读取热迹。固定上述精确比例时，该读数的误差只以 $24/50$ 的倍数传入 $P(4/5)$。两种制备的 $P(1/2)$ 分别为 $1/2$ 和 $5/8$，回代所得中间层对比度 $a_2$ 分别为 $1/6$ 和 $1/3$。[推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267757171)
 
-为与平方零点纵坐标的全谱热累积量比较，在 $(0,\infty)$ 上用有符号密度 $dL$ 代替计数测度 $dN$。令 $h=-\log(1-s)$，$A=\log(1/\tau)+\psi(1/2)-2\log(2\pi)$，其中 $\psi=\Gamma'/\Gamma$。换元 $y=\tau\gamma^2$ 后，光滑热迹为 $G(\tau)=A/(8\sqrt{\pi\tau})$。取 $A\ne0$，在实数 $s=0$ 的一个邻域内，比值 $G((1-s)\tau)/G(\tau)$ 为正，其对数为 $h/2+\log(1+h/A)$。只保留 $h/2$ 会得到 $R=3/2$。取 $A=10$，两项合起来给出二至四阶导数 $59/100,293/250,17507/5000$，比值为 $1032913/686792>3/2$。若这三个读数各自允许乘或除以 $1.0006$，最小比值仍超过 $3/2$。这个算例计算的是光滑计数项。判断实际全谱在有限逆截止处的比值还需控制计数余项。 [热累积量的推导与精确核对](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262213829)
+**ARGUED**　为与平方零点纵坐标的全谱热累积量比较，在 $(0,\infty)$ 上用有符号密度 $dL$ 代替计数测度 $dN$。令 $h=-\log(1-s)$，$A=\log(1/\tau)+\psi(1/2)-2\log(2\pi)$，其中 $\psi=\Gamma'/\Gamma$。换元 $y=\tau\gamma^2$ 后，光滑热迹为 $G(\tau)=A/(8\sqrt{\pi\tau})$。取 $A\ne0$，在实数 $s=0$ 的一个邻域内，比值 $G((1-s)\tau)/G(\tau)$ 为正，其对数为 $h/2+\log(1+h/A)$。只保留 $h/2$ 会得到 $R=3/2$。取 $A=10$，两项合起来给出二至四阶导数 $59/100,293/250,17507/5000$，比值为 $1032913/686792>3/2$。若这三个读数各自允许乘或除以 $1.0006$，最小比值仍超过 $3/2$。这个算例计算的是光滑计数项。判断实际全谱在有限逆截止处的比值还需控制计数余项。 [热累积量的推导与精确核对](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262213829)
 
 [§2.3 的外尔平均](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3)用到固定非零弧度频率 $\lambda$ 的零点和。令 $S_\lambda(T)=\sum_{0<\gamma\le T}e^{i\lambda\gamma}$，按解析重数计并纳入上端点。对 $dN=dL+dQ$ 分部积分，将误差拆成端点读数与频率累积（手工推导，`ARGUED`）。
 
