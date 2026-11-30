@@ -442,7 +442,31 @@ A separation $\ell$ is attainable exactly when $D_\ell(I_\ell)\cap[-\epsilon_6/\
 
 For a hand calculation, take odd and even squared shapes $(1,1,4)$ and $(1,2)$, unit weights and $P=1$, so $(a,b,c,e)=(1/2,5/9,11/36,1/3)$. With difference bounds $(1/300,24527/5760000)$, the shares $71/200,121/200$ attain both bounds, with common report $(R,J_6)=(201379/720000,3411917/36000000)$. For $\ell\ge1/4$, take the fourth-moment midpoint cap $m_{\rm cap}=t_0+\epsilon_4/[2(a+b)\ell]$. Then $\ell D_\ell(m_{\rm cap})$ bounds the sixth-moment difference from above. Put $\beta=\epsilon_4/[2(a+b)]$, $L=J_6^\prime(t_0)$ and $M=e-c$. Expanding this bound gives $L\ell+6(c+Mt_0)\beta+3M\beta^2/\ell+M\ell^3/4$, whose derivative is at most $-151/17328$, so larger separations violate the negative sixth-moment difference bound and the maximum separation is exactly $1/4$. Using only the single contrast $G$ above with the combined difference bound already admits the pair $(1/100,103/300)$ separated by $1/3$.
 
-The feasible separations can be disconnected. Change the odd and even squared shapes to $(1,2)$ and $(1)$, and set both difference bounds to $10^{-4}$. The shares $1/7,4/7$ give the same multiset of squared masses. At separation $3/14$, however, the sixth-moment upper bound is $\ell D_\ell(m_{\rm cap})=-659878677/137200000000<-10^{-4}$, ruling out that separation. Sufficiently small positive separations are feasible by continuity, so the sharp bound requires considering the entire feasible set. This is a hand derivation for fixed positive spectral-moment coefficients and exact $P$. Uncertainty in $P$ would also require accounting for correlated errors in the two normalized readings.
+The feasible separations can be disconnected. Change the odd and even squared shapes to $(1,2)$ and $(1)$, and set both difference bounds to $10^{-4}$. The shares $1/7,4/7$ give the same multiset of squared masses. At separation $3/14$, however, the sixth-moment upper bound is $\ell D_\ell(m_{\rm cap})=-659878677/137200000000<-10^{-4}$, ruling out that separation. Sufficiently small positive separations are feasible by continuity, so the sharp bound requires considering the entire feasible set. This calculation uses fixed positive spectral-moment coefficients and exact $P$.
+
+When $P$ is uncertain too, the same error enters both normalized readings. Consider the critical case $J_6'(t_0)=0$ and $M\ne0$ with fixed positive spectral coefficients. Put $\alpha=a+b$, $R_0=ab/\alpha$, $K=e t_0^2=c(1-t_0)^2$ and take $\lambda=3K/R_0$. Direct expansion gives $J_6-\lambda R=-2K+M(t-t_0)^3$. The exact secant difference between the candidate shares $t_\pm=m\pm\ell/2$ is $M\ell[3(m-t_0)^2+\ell^2/4]$.
+
+Fix the candidates' mean second moment $S>0$. Write $(p,q,w)=(\Delta P,\Delta Q,\Delta W)$ for the ordered differences, with bounds $\epsilon(r_P,r_Q,r_W)$, where the three coefficients are nonnegative and at least one is positive. We maximize the separation over all common reports, with each candidate allowed half the difference bounds about the same report. Set $\eta=\epsilon^{1/3}$, $(p,q,w)=\eta^3(\pi,\theta,\nu)$ and $B=(\theta-2R_0S\pi)/(2\alpha)$. Write the offsets as $z_\pm=P_\pm(t_\pm-t_0)$ and set $z_+-z_-=\eta H$. The fourth-moment difference fixes their midpoint at $\eta^2 B/H$. Substituting into $W=KP^3+\lambda\alpha Pz^2+Mz^3$ gives
+
+$$
+\begin{aligned}
+L&=\nu+3KS^2\pi-\lambda S\theta,\\
+L&=\frac{MH^3}{4}+\eta^2\left(\frac{\lambda\alpha\pi H^2}{4}+\frac{3MB^2}{H}\right)
++\eta^4\frac{\lambda\alpha\pi B^2}{H^2}+\eta^6\frac{K\pi^3}{4}.
+\end{aligned}
+$$
+
+For sufficiently small positive errors, the maximum separation occurs at the corner $(\pi,\theta,\nu)=\sigma(r_P,-r_Q,r_W)$, where $\sigma=\operatorname{sgn}M$. Take the positive root that converges to $H_0=(4L/M)^{1/3}>0$ as the error vanishes, and use $P_\pm=S\pm p/2$ and $z_\pm=\eta^2 B/H\pm\eta H/2$ to recover $\ell=z_+/P_+-z_-/P_-$. To see why the maximum is global, first use $P_\pm\ge S/2$ and bounded readings to bound the normalized secant difference by $O(\epsilon)$. This gives $\ell=O(\eta)$ throughout the domain. Along any sequence of competitors that match or exceed the corner's separation, $H$ is bounded and bounded away from zero, with $H=S\ell/\eta+O(\eta^2)$. In the limit the equation gives $H^3=4L/M$. Since $L/M$ has a unique maximum at the corner, all such sequences enter the same neighborhood of the positive root. The root is differentiable there and the separation's partial derivatives with respect to the three signed coordinates retain the signs $(\sigma,-\sigma,\sigma)$. Moving toward the corner coordinate by coordinate increases the separation, with zero-budget coordinates fixed.
+
+Expanding this root in $\eta^2$ gives the first finite-error correction
+
+$$
+\frac{\ell_{\max}^3}{\epsilon}=\frac{H_0^3}{S^3}
+-\frac{\lambda\alpha\pi H_0^2/M+12B^2/H_0}{S^3}\,\epsilon^{2/3}
++O(\epsilon^{4/3}),
+$$
+
+where $\pi,B$ are evaluated at the corner. For instance, the unit-weight squared masses $(u,v,v)$ give $t_0=2/3$. With $S=2$ and $(r_P,r_Q,r_W)=(3/8,1/4,1/2)$ the right-hand side is $1-(27/64)\epsilon^{2/3}+O(\epsilon^{4/3})$. This is a hand derivation for a fixed field table and external scale under the criticality condition.
 
 The choice of field table matters. Give the odd sector squared shapes $1,3,5$ with multiplicities $1,6,1$, and the even sector squared shapes $2,4$ with multiplicities $4,4$. Both sectors have first three power sums $24,80,288$, so exchanging $u,v$ preserves all three readings. Their fourth power sums are $1112,1088$, and the eighth moment distinguishes the two assignments whenever $u\ne v$. How an action selects the readings dynamically remains open.
 

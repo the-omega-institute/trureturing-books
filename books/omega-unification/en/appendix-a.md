@@ -2,7 +2,7 @@
 
 This appendix indexes the upstream research and computational-replay archive [`experiments/ch39-omega-research/`](https://github.com/the-omega-institute/trureturing-experiments/tree/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research) inside [`the-omega-institute/trureturing-experiments`](https://github.com/the-omega-institute/trureturing-experiments) at the pinned monograph snapshot `ba0ac9539cdb641744054bf3a0398494f4cba1c8`.
 
-The five sections below document the top-level archive layout, supporting data artifacts, and ten core thematic dossiers; walk through the algebraic identities and theorems of the standalone Lean 4 integer-compression file `replay/ShellProjection.lean`; catalog 34 representative Python / `python-flint` (Arb) / SymPy replay scripts across Chapters 1–15 with permanent links; specify the local dependency stack, audit discipline, and exact verification commands; and derive the edge-bundle counts at the critical chord length. For live build-generated statistics of `trureturing@dev` frozen declarations cited in this monograph, see [Appendix B §B.4](appendix-b.md#sec-ou-appb-live-stats).
+Sections A.1–A.5 cover the upstream archive and its core dossiers, the standalone Lean 4 integer-compression certificate, replay scripts by chapter, the verification procedure, and edge-bundle counts at the critical chord length. Section A.6 derives right-circle orientation from mass spectra and then examines how shell dynamics can select flavor backgrounds. For the glossary, evidence tiers, and visual media index, see [Appendix B](appendix-b.md). Live statistics for cited frozen declarations appear in [Section B.4](appendix-b.md#sec-ou-appb-live-stats).
 
 ## A.1 Upstream Research and Replay Repository Architecture {#sec-ou-appa-repo-layout}
 
@@ -334,9 +334,68 @@ First absorb the long-edge clock shift $\beta$ at the three inner sites to make 
 
 At the double half turn, every label is $0$ or $\pi$. If the ten singleton components do not all share a phase, the complete graph of zero labels among them loses at least nine edges. Each of the three pairs of main components has six parallel edges, two labeled $0$ and four labeled $\pi$. The three bundles therefore require at least six changes in total, and each of the nine main-to-singleton bundles with two zero labels and the eighteen with one zero label costs at least one. The total is at least $42$. If the ten singletons agree, take their common phase as zero. A main component with phase $0$, $\pi$, or any other angle costs $10$, $12$, or $22$ changes to the singletons, respectively. Any other angle brings the total to at least $48$. If $r$ of the three main components have phase $\pi$, the total is $30+2r+12-2r(3-r)$, with minimum $40$ at $r=1$.
 
-For the controlled glossary, six-tier epistemic evidence stratification, full visual media map, and live build-generated `trureturing@dev` verification statistics, proceed to [Appendix B](appendix-b.md).
+## A.6 Orientation readouts and dynamical checks for multi-character flavor backgrounds {#sec-ou-appa-multicharacter-flavor-backgrounds}
 
-## A.6 Four checks on the dynamical flavor witnesses {#sec-ou-appa-dynamical-flavor-checks}
+### A.6.1 Recovering right-circle orientation from three spectra with an isolated-line label {#sec-ou-appa-tagged-flavor-spectra}
+
+**Hand derivation.** In each sector fix one orthonormal light mode of each $C_3$ character in the left space and one in the right space, and choose three fixed orthonormal light Higgs modes in the same way. Keep the Yukawa responses fixed and take the Higgs coefficients to be $h(z)=(1,z,z)/\sqrt{3}$ with $|z|=1$. At distinct endpoints $z_A,z_B$, the up sector has a plane doublet at $z_A$ and splits at $z_B$. The down sector does the reverse. Both sectors have positive masses at both endpoints, with the isolated mass separated from the plane spectrum. They share a fixed isolated left line and the same split left circle, and each sector has a fixed right line paired with the isolated left line. In each sector both isolated lines are supported on exactly the same two characters. Each line has equal-magnitude amplitudes on those two characters. Read the exact squared masses in common units and identify the isolated line in all three spectra. The third phase must be distinct from both endpoints and may have zero masses or an isolated mass equal to a plane mass. [Section 8.4.5](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-multicharacter-covariant-flavor)
+
+The three-site average $\tfrac13\sum_{m=0}^2\omega^{m(b-a+\sigma_f k)}$ for the coupling through Higgs charge $k$ from right character $b$ to left character $a$ vanishes unless $a-b\equiv\sigma_f k\pmod{3}$, where $\sigma_u=-1$, $\sigma_d=1$, and $\omega=e^{2\pi i/3}$. The neutral response is diagonal in the character basis, and the combined response to the two charged components has zero diagonal. At both endpoints each sector maps its fixed isolated right line and its orthogonal complement into their left counterparts. Since the charged coefficient differs between the endpoints, subtracting their matrices shows that the charged response preserves those pairings. Substituting back gives the same property for the neutral response.
+
+In each sector rephase the left and right character bases independently and relabel both by the same cyclic permutation. The isolated line on each side is then spanned by $(e_0+e_1)/\sqrt{2}$, with plane basis $(e_0-e_1)/\sqrt{2},e_2$. If the doublet endpoint is $z_0$, set $s=z/z_0$ in the down sector and $s=\overline{z/z_0}$ in the up sector, absorbing the fixed phase into the charged matrix so the doublet occurs at $s=1$. The diagonal neutral response preserves the isolated line, so its first two character entries are equal and its matrix in the adapted basis is $\operatorname{diag}(d,d,e)$. The first two character entries on the diagonal of the charged response vanish, so switching to the sum and difference axes gives opposite diagonal entries there. The entry on the third axis is still zero. The isolated amplitude is therefore $d-sp$ and the plane block is
+
+$$
+N(s)=\begin{pmatrix}d+sp&sq\\sr&e\end{pmatrix}.
+$$
+
+Let $S>0$ be the squared doublet mass, $t\ne1$ the split phase, and $\Delta>0$ the gap in squared plane masses there. Since $N(1)/\sqrt S$ is unitary, comparing the lengths of its rows and columns gives
+
+$$
+|d+p|^2=|e|^2=E,\qquad |q|^2=|r|^2=x=S-E.
+$$
+
+Put $D=|d|^2$, $A=D+|p|^2$, and $B=p\bar d$. The isolated squared mass $A-2\operatorname{Re}(sB)$ at three distinct unit phases determines $A,B$ uniquely because a straight line meets the unit circle in at most two points. The full spectral trace is $2A+S+x$, giving $x,E$. If $x=0$, the plane block is diagonal and $\kappa=1$. If $x>0$ and $E=0$, then $d+p=0$ and $D=A/2$. In the remaining case, orthogonality of the rows at the doublet endpoint gives $qr=-xe(d+p)/E$. Substitute into $\det N(s)=e(d+sp)-s^2qr$ and take the squared modulus to obtain the product of the two squared plane masses.
+
+$$
+\begin{aligned}
+|\det N(s)|^2
+&=E\bigl(A+2\operatorname{Re}(sB)\bigr)+x^2\\
+&\quad+2x\operatorname{Re}\bigl(s^2(D+B)+s(A-D+\bar B)\bigr).
+\end{aligned}
+$$
+
+In the general case $x>0$, $E>0$, the coefficient of $D$ is $2x\operatorname{Re}(s^2-s)=2x(\operatorname{Re}s-1)(2\operatorname{Re}s+1)$. On the unit circle it vanishes precisely at the three cube roots of unity. At a phase where it is nonzero, subtract the value of the right-hand side at $D=0$ and divide by this coefficient to recover $D$. If $xE>0$ and only the three cube roots are sampled, there are at most two candidates for $D$, the roots of $X^2-AX+|B|^2=0$. If both admissible candidates give the same $\kappa$, the orientation readout is still determined. The up sector uses the conjugated phase and the down sector uses the direct phase, so both have split phase $t=z_A/z_B$. If $t^3\ne1$, the coefficient in the general case is already nonzero at the split endpoint, and any distinct third phase works. When $t^3=1$, both sectors exclude only the third physical phase that completes the equally spaced triple. Take $z=-z_A$ if it differs from $z_B$. If it coincides with $z_B$, then $t=-1$ and any distinct third phase works.
+
+Use the eigenline of the larger squared mass in the split left plane as the common label. Pull it back through the unitary polar factors at the doublet and split endpoints. Let $\kappa$ be the squared overlap of these two right lines. To compute it, write $U=N(1)/\sqrt S$, $L=\operatorname{diag}(d,e)$, and $M=N(t)=t\sqrt S\,U+(1-t)L$. Transport both right labels to the left plane through $U$. Their projectors $P,Q$ are the upper-eigenvalue projectors of $H=MM^\dagger$ and $G=UM^\dagger MU^\dagger$, respectively, so $P-Q=(H-G)/\Delta$. Expanding gives identical cross terms and leaves
+
+$$
+H-G=|1-t|^2(D-E)(E_{11}-UE_{11}U^\dagger),
+$$
+
+where $E_{11}$ projects onto the first plane axis. For rank-one projectors $P=vv^\dagger$ and $Q=ww^\dagger$, $\operatorname{tr}(PQ)=|v^\dagger w|^2$. Expanding with $P^2=P$ and $Q^2=Q$ gives $\operatorname{tr}((P-Q)^2)=2(1-\kappa)$. The two projectors on the right-hand side of the formula for $H-G$ have squared overlap $|U_{11}|^2=1-x/S$. This gives
+
+$$
+\kappa=1-\frac{|1-t|^4x(D-E)^2}{S\Delta^2}.
+$$
+
+Taking the complementary line in both backgrounds gives the same readout. Equality $\kappa=1$ holds exactly when $x=0$ or $D=E$. Equality $\kappa=0$ holds exactly when $|1-t|^4x(D-E)^2=S\Delta^2$. Each right label, with projector $P_R$, gives the generator $i(2P_R-I)$. The two generators have inner product $2\kappa-1$ under the normalized trace pairing $-\operatorname{tr}(AB)/2$. At an interior value the two axes are noncollinear and their commutator completes $\mathfrak{su}(2)$. With a common left circle and a fixed positive simple charged-lepton spectrum and pairing, the two readouts identify whether the circles coincide in each sector and how their labels are oriented when they do. [Common flavor group in Section 9.2](ch09-proton-stability-and-baryon-triality.md#sec-ch09-triality-uv)
+
+**Counterexample at the three blind phases.** For $j=0,1$, set $p_j=2(1+2\omega)/3+j$, $d_j=1-p_j$, $q_j=\omega^j$, $r_j=-\bar q_j$, and $e=1$. Right multiply the full matrix of the isolated line and plane by the fixed column phase $\operatorname{diag}(1,1,\omega^j)$, which is also diagonal in the character basis. Use $s=\bar z$ for the up sector and $s=\omega z$ for the down sector. At $z=1$ only the down doublet splits, and at $z=\bar\omega$ only the up doublet splits. Direct multiplication gives both left and right plane matrices $2I$ and isolated squared mass $19/3$ at $s=1$, for either $j$. At $s=\omega$, the left and right squared-mass matrices on the plane are respectively
+
+$$
+\begin{pmatrix}4&1\\1&2\end{pmatrix},\qquad
+\begin{pmatrix}4&-1\\-1&2\end{pmatrix}.
+$$
+
+The plane spectrum $3\pm\sqrt{2}$ is separated from the isolated squared mass $13/3$, and the two sectors share a split left circle. Both responses have $S=2,\ x=E=1$. Their $D$ values are $7/3,4/3$. The fixed column phase applies the same unitary change to both right labels, so the overlap formula still gives $\kappa=0,15/16$, respectively.
+
+Assign the two responses to the up and down sectors and then exchange them. This exchanges the sector with a reversed right circle. At the third physical cube root $z=\omega$, both sectors give isolated squared mass $1/3$, plane trace $10$, and product of the squared plane masses $3$. Both responses have $A=11/3$ and $B=(-2+4\omega)/3$. Substituting the two $D$ values into the determinant formula gives the difference in the products of the squared plane masses at any $s$. The $j=1$ product minus the $j=0$ product is $|1-s|^2(1+2\operatorname{Re}s)$. For instance, at $z=-1$, the triples of isolated squared mass, plane trace, and product of the squared plane masses are $(1,28/3,28/3)$ and $(1,28/3,16/3)$ in the up sector, and $(3,22/3,13/3)$ and $(3,22/3,19/3)$ in the down sector. Both sectors distinguish the two responses, with positive spectra and a separated isolated line.
+
+Fixed modes and sitewise multiplication on the 19-site shell realize these matrices. Use four three-site orbits starting at $(1,5,29),(1,29,5),(7,17,23),(7,23,17)$. Index the orbits by $i=0,1,2,3$ and let $E_{i,k}(m)=\omega^{km}/\sqrt{3}$ be the local character on orbit $i$, with $m$ indexing cyclic coordinate shifts. The three common left modes are $E_{i,i}$ for $i=0,1,2$. Higgs mode $k$ is $\sum_{i=0}^2 E_{i,k}/\sqrt{3}$. Return the matrices to the character basis, retaining the column phases and the down-sector charged factor $\omega$, and let $T_f$ be the target matrix at physical phase $z=1$. On the first three orbits use coefficient $3\varepsilon(T_f)_{ib}$ of $E_{i,b}$ in right mode $b$, with $\varepsilon=1/100$. Complete its norm to one using $E_{3,b}$ on the fourth orbit with coefficient equal to the positive square root of $1-9\varepsilon^2\sum_{i=0}^2 |(T_f)_{ib}|^2$. Each $T_f$ has squared Frobenius norm at most $14$, so the squared norm on the first three orbits is at most $9\varepsilon^2\cdot14<1$. Distinct characters are orthogonal, and the left and Higgs modes vanish on that fourth orbit. Take $T_e=\operatorname{diag}(1,2,3)$ for the charged leptons, which leaves only the neutral response. Three-site character selection picks a single charge in each matrix entry, so the sitewise vertex gives the target matrices with common scale $\varepsilon/\sqrt{3}$. The squared masses scale by $\varepsilon^2/3$ and $\kappa$ is invariant. [Definition of the 19-site shell](ch01-behrend-shell-and-frequencies.md#def-ou-ch01-behrend-shell)
+
+The reconstruction takes the light modes, responses, and phases as given and assumes the isolated line can be tracked. The quartic-potential check below asks how the shell dynamics can select flavor backgrounds.
+
+### A.6.2 Four checks on the dynamical flavor witnesses {#sec-ou-appa-dynamical-flavor-checks}
 
 Stress-testing the multi-character flavor witnesses of Section 8.4.5 against dynamical Higgs condensation, out-of-sample zeros, tree-level Strong CP, and minimal full-vertex perturbativity establishes four sharp boundaries (tracking issue `#2705`):
 
@@ -371,6 +430,34 @@ Stress-testing the multi-character flavor witnesses of Section 8.4.5 against dyn
    $$
 
    Fix the common phase by taking $h_0>0$. The occupation offsets $(u,v,w)$ and the phases of $h_1,h_2$ are local coordinates near both points. The respective occupation gradients of $F$ are $(-925/32,-21/2,-25/2)$ and $(-175/32,-3/2,-67/2)$, canceled by the other terms. Both energies are $-650$. The real coefficients make the mixed occupation-phase second derivatives vanish. The phase blocks have first diagonal entries $2150,14$ and determinants $365625,2205$. Eliminating $w$ from the occupation blocks gives pivots $63/200,12483/392$. In each two-dimensional Schur complement, both diagonal entries exceed $3$ and the off-diagonal magnitude is below $1$, so all five transverse directions are strictly stable. With $R=\sum_j|h_j|^2$, the bounds $|F|\le 31R^2/128$ and $2(|h_0|^4+(|h_1|^2+|h_2|^2)^2)\ge R^2$ give a lower bound of $41R^2/128$ on the homogeneous quartic part. This common three-mode potential has two equal-energy strict local minimum orbits. Derivation of the chosen profiles from the shell operator, the phase couplings from the native local action, and the ordering of the full-shell vacua remain dynamical questions.
+
+   **Continuous variation of the right labels with fixed light modes (hand derivation).** The construction above selects two minima of a potential. To see what a fixed vertex permits before imposing a potential, require unit normalization, positive masses, and common left axes. Use the first two three-point orbits above for the Yukawa product and the third to complete the norms of the fermion modes. The site value of character $k$ at position $m$ again carries the factor $\omega^{km}/\sqrt3$. Multiply the following fermion amplitudes by $1/20$ and take the nonnegative square root on the third orbit that completes each mode to unit norm. The Higgs vanishes on the third orbit, and the fermion legs vanish at the pole.
+
+   | Fermion leg | First orbit | Second orbit |
+   | --- | --- | --- |
+   | $L_Q$ | $(1,2,1)$ | $(1,-2i,-i)$ |
+   | $R_u$ | $(10,1/2,1)$ | $(-10,-i/2,-i)$ |
+   | $R_d$ | $(10,1/2,1)$ | $(10,i/2,i)$ |
+   | $L_e$ | $(1,1,1)$ | $(1,1,1)$ |
+   | $R_e$ | $(1,2,3)$ | $i(1,2,3)$ |
+
+   Take complex $P,Q,b,c$ with $Q-P=1$. The active neutral amplitudes are $((iP+Q)/2,(iP-Q)/2)$. On the second orbit the charged characters have amplitudes $(1-i)b,(1-i)c$, respectively, and on the first orbit multiply these by $-i$. Scale all these amplitudes by $1/4$ and complete the Higgs norm with a nonnegative real amplitude at the pole. The three-point average selects the charge-matched terms. After removing the common factor $1/(1600\sqrt3)$, the charged-lepton matrix is $(1-i)\operatorname{diag}(1,2,3)/2$ throughout, the two old entries are $10\overline Q,10iP$, and the planar blocks are
+
+   $$
+   Y_u^{\mathrm{pl}}=-i\begin{pmatrix}\overline P&-4\overline b\\-\overline c&\overline P\end{pmatrix},
+   \qquad
+   Y_d^{\mathrm{pl}}=\begin{pmatrix}Q&-4c\\-b&Q\end{pmatrix}.
+   $$
+
+   Fix $A=(1,2,-8/17,2/17)$, which splits only the up sector. For the other background set $z=(17/8)e^{i\theta}$, $P=1/(z-1)$, $Q=zP$, $\rho=\overline z/z$, $x=32(16-\rho)/255$, $c=-Qx/4$, and $b=-P\overline c/(4\overline P)$, with $0\le\theta\le\pi$. Removing the sector scalars, the up block is $\left(\begin{smallmatrix}1&t\\-\overline t&1\end{smallmatrix}\right)$ with $t=c/P=-\cos\theta-(17/15)i\sin\theta$, so its squared mass is always positive and double. The down block is $M_\rho=\left(\begin{smallmatrix}1&x\\-\rho\overline x/16&1\end{smallmatrix}\right)$. Its left squared-mass matrix has positive real off-diagonal entry and a diagonal difference twice that entry. It therefore shares the split left axis $\ell\propto(1,\sqrt2-1)$ of the up sector at $A$ and its complement. The bounds $|x|\le32/15$, $|b|=|c|/4$, $|P|\le8/9$, and $|Q|\le17/9$ put the active squared norm below $7$ before scaling by $1/16$. Both planar blocks are invertible. The largest up planar squared mass is $|P|^2(1+|t|^2)<100|Q|^2$, and the largest down value is at most $|Q|^2(1+|x|)^2<100|P|^2$. The old axes thus stay isolated.
+
+   For unit $\ell=(l_1,l_2)$, varying $\rho$ gives $M_\rho^\dagger\ell=a+\overline\rho\,b_0$ with real vectors $a,b_0$. Set $\alpha=32/255$. Expansion gives $\det(a,b_0)=\alpha(l_2^2-l_1^2)+(255/16)\alpha^2l_1l_2=0$, so the right line is fixed. At $\rho=1$ the direct pairing with the down-sector right label at $A$ gives $\kappa_d=169/610$. The up-sector polar factor at $A$ is $\left(\begin{smallmatrix}1&1\\-1&1\end{smallmatrix}\right)/\sqrt2$. Pulling $\ell$ back with this factor and with the up block of the other background gives
+
+   $$
+   \kappa_u=1-\frac{(1+\cos\theta)^2}{2\bigl(1+\cos^2\theta+(17/15)^2\sin^2\theta\bigr)}.
+   $$
+
+   Varying the coefficients of the same charged profiles and the active neutral amplitudes thus sweeps the entire interval $[0,1]$ in the up sector. Restricting the neutral amplitudes on the two active orbits to the complex line of $A$ lets the fixed lepton matrix determine those amplitudes completely. The up doublet and the common left axes then allow only one effective background that splits the opposite sector, $(1,2,4/17,-16/17)$, with $\kappa_u=1/1090$. Fixing the pole to its component in $A$ as well would give this background squared norm $20/17$. When the pole completes the norm, its phase has no effect on the Yukawa readings. The modes here are chosen for the local-product model. Deriving this path from a common shell operator and potential remains open. [Flavor-group interface](ch09-proton-stability-and-baryon-triality.md#sec-ch09-triality-uv)
 
 2. **Blind Out-of-Sample Transfer on Flagship `#2,306,888,100,085` vs. $24\times 24$ Clock-Torus Localization (ARGUED / NUM / OPEN).** Freezing the exact Section 8.4.5 coefficients with zero refitting and testing across $13$ unseen numbered zeros (including `#8359`, `#11366`, `#11431`, `#11870`, `#50000`, `#100000`, and flagship `#2,306,888,100,085`, independently Hardy-$Z$ sign-checked at both source endpoints) shows that all three quark witnesses pass blind at **both `#8359` and the flagship `#2,306,888,100,085`**:
 
