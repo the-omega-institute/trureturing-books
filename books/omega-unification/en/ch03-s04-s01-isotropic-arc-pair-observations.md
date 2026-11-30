@@ -252,6 +252,25 @@ $$
 \|F_0\|_2\le\frac{E_{2,T}}{\sqrt{2\kappa(1-q^2)}}.
 $$
 
+### Regularity and Approximate One-Choice Equivalence {#ou-s3-one-choice-regularity}
+
+`ARGUED` For the rational loop pair, let $\alpha$ be the angle of the relative rotation $d=g^{-1}h$ and put $z=e^{i\alpha}$. Its quaternion lift has real component $a/625=562/625$. With $b=625^2$ and $j=b-a^2$, a choice of orientation gives $bz=2a^2-b+2a\sqrt{-j}$, an algebraic integer in an imaginary quadratic field. Since $2\cos\alpha=482126/390625$ is rational and nonintegral, $z$ has infinite order. A root of unity plus its inverse is an algebraic integer. For $k\ne0$, the field norm of the nonzero algebraic integer $b^{|k|}(z^{|k|}-1)$ equals the square of its complex modulus. Thus $|1-z^k|\ge b^{-|k|}$.
+
+Write $F_k$ for the Fourier components of the readout $F$ under the right axis circle and let $\Pi F=F_0$ be its circle average. For $s>0$, assume $B_s^2=\sum_{k\ne0}|k|^{2s}\|F_k\|_2^2$ is finite and put $\eta=\|F-R_dF\|_2$. If $0<\eta<B_s b^{-2}$, use the cutoff $M=\lfloor\log(B_s/\eta)/(2\log b)\rfloor$. Orthogonality and the small-divisor bound give
+
+$$
+\begin{aligned}
+\|F-\Pi F\|_2^2
+&\le b^{2M}\eta^2+(M+1)^{-2s}B_s^2\\
+&\le B_s\eta+B_s^2
+ \left(\frac{2\log b}{\log(B_s/\eta)}\right)^{2s}.
+\end{aligned}
+$$
+
+Dirichlet approximation gives infinitely many positive integers $k$ with $|1-z^k|\le2\pi/k$. Scale a unit-norm real readout with circle weights $\pm k$ by $k^{-s}$. It has $B_s=1$ and distance $k^{-s}$ from the axis-invariant subspace, with defect at most $2\pi k^{-(s+1)}$. Thus $s/(s+1)$ is an upper limit on any uniform power exponent in $\eta$ for this unit regularity class.
+
+For the unit regularity budget $B_s\le1$, any irrational relative angle and a defect bound $\eta>0$, put $M_s(\eta)=\sup_{k\ge1}\min\{k^{-s},\eta/|1-z^k|\}$. The worst distance lies between $M_s(\eta)$ and $\sqrt2 M_s(\eta)$. A real readout supported on one pair of weights gives the lower bound. For the upper bound, multiply $M_s(\eta)^2(|k|^{2s}+|1-z^k|^2/\eta^2)\ge1$ by $\|F_k\|_2^2$ and sum, using both budgets. A lower bound $|1-z^k|\ge c k^{-\nu}$ with $c,\nu>0$ immediately yields upper exponent $s/(s+\nu)$.
+
 ## Distinguishing Equal-Clock Loop Words by Tangent Transport {#ou-s3-native-holonomy-free-words}
 
 `ARGUED` The two equal-clock loops have Levi-Civita tangent transports with unit quaternion lifts $g=(43,-13,-19,11)/50$ and $h=(43,-25,-1,5)/50$. Both have log time $L=2K\log(50/11)$. They share a final leg that meets either initial leg at a right angle. Any concatenation of $n$ loops therefore keeps right joins and has total log time $nL$.
