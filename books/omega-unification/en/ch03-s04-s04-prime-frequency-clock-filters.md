@@ -157,4 +157,23 @@ S_8(0.02089)<-0.000021,\quad S_8(0.02090)>0.000012 .
 $$
 These bounds can be checked by splitting each half of the tent into $32$ equal intervals $[l,r]$. Its mass on each is $(r-l)g((l+r)/2)$ because the tent is linear there. Multiply by the endpoint bounds for $\cosh(x/2)$ and for $A(\log m+v+x)$ to enclose $H(i/2)$ and the subtracted integral. All arguments of the exponentials after taking out $\sqrt m$ and $m^{-2}$ have magnitude below $0.15$. For each positive argument $z$ a degree-ten Taylor sum has remainder at most $z^{11}/[11!(1-z/12)]$. Reciprocals bound the negative arguments. The sign guarantee allows separate clock errors. The exact ratio after background subtraction uses a common error.
 
+`ARGUED` How many zero pairs do the three calibrated readings need? Order the positive ordinates by height, counting multiplicities, and add each pair $\pm\gamma_j$ together. For the tent with $\eta=1/20$, every prefix from the tenth pair onward gives negative, positive and negative readings at $\log4,\log6,\log8$, respectively. The starting index is sharp. At $\log8$ the first nine pairs give a sum in $(0.04432,0.04434)$, and the tenth pair brings it into $(-0.01278,-0.01276)$. Normalizing by the weight retained in the prefix preserves the signs because the first pair already has positive weight.
+
+First bound the infinite tail. Let $S_T(t)$ retain the terms with $|\gamma|\le T$ in the unnormalized sum. Since $H(y)\le 4/(\eta y^2)$, conjugate pairing bounds the omitted weight by $160\sum_{\gamma>T}\gamma^{-2}$, where this last sum runs over positive ordinates. Applying Lehman’s lemma to $\phi(y)=y^{-2}$ and sending the upper endpoint to infinity gives, for every $t$ and $T\ge 2\pi e$,
+$$
+|S(t)-S_T(t)|\le U(T)
+=160\left[\frac{\log(T/(2\pi))+1}{2\pi T}
++0.28\,\frac{2\log T+1/2}{T^2}\right].
+$$
+The lemma assigns half weight at an endpoint. Its upper bound therefore covers the strictly omitted nonnegative terms. At $T=1800$ we have $U(T)<0.095$, while each calibrated full reading has magnitude greater than $0.103$. Adding any further pairs only decreases the total omitted weight. [Brent, Platt and Trudgian, Lemma 1 and Example 1](https://doi.org/10.1090/mcom/3652)
+
+For the finite calculation, Odlyzko’s table places the first $1335$ positive ordinates below $1800$ and the next one above it. For $m=4,6,8$, start at $P_0(m)=0$ and accumulate
+$$
+P_j(m)-P_{j-1}(m)
+=\frac{80[1-\cos(\gamma_j/20)]}{\gamma_j^2}\cos(\gamma_j\log m).
+$$
+Among $1\le j\le1335$, the last wrong sign for $m=4$ occurs at $j=2$, the $m=6$ reading stays positive throughout, and the last wrong sign for $m=8$ occurs at $j=9$. Each tabulated ordinate has error at most $3\times10^{-9}$. Since $|H'|\le\int |x|g(x)\,dx=\eta^2/3$, the ordinate errors change a prefix by at most $2j(3\times10^{-9})(\eta^2/3+\eta\log8)<9\times10^{-7}$. To reproduce the calculation, divide each cosine argument by $2^{13}$, enclose the cosine for $|x|<1/2$ with its degree-twenty Taylor polynomial and remainder bound $|x|^{22}/22!$, then restore the argument by repeated doubling. With outward rounding to thirty decimal places and the ordinate errors included, every prefix stays at least $0.0015$ from zero. [Odlyzko’s zero table and accuracy statement](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+If the three clock settings each carry an error $|\Delta_m|\le 1/80$, the preceding monotonicity argument and endpoint integral bounds give $S_4(\Delta_4)<-0.160$, $S_6(\Delta_6)>0.120$ and $S_8(\Delta_8)<-0.041$. Taking $T=5000$ gives $U(T)<0.0392$, enough to preserve all three signs even with these independent timing errors.
+
 Continue with [orthogonal arcs and the transported frame](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes).
