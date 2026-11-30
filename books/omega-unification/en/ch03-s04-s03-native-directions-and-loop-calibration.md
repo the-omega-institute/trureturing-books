@@ -445,6 +445,26 @@ The count also applies to angular neighborhoods shrinking to the identity ray. T
 
 To count primitive directions alone, let $W$ be the number of admissible $w$ values. The fraction with all coordinates divisible by $d$ is at most $(1/d+1/W)d^{-3}$ and vanishes for $d>L$. Summing over $2\leq d\leq L$ bounds the nonprimitive fraction by $5/48+O(1/W)$. The same conclusion thus holds for primitive directions. This small-arc limit counts integer directions and uses a transverse sampling width $L$ that tends to infinity.
 
+### What does it cost to distinguish mirrors on a shrinking arc?
+
+`ARGUED` Take a prime $p\geq5$ and hub $h_p=(p+i+j+k)/\sqrt{p^2+3}$ at angular distance $\theta_p=\arctan(\sqrt3/p)$ from the identity ray. The prime $p$ divides the product of the hub coordinates and is coprime to $p^2+3$, so every finite program has absolute mirror gap strictly below one. An explicit program approaches one with a calculable cost. Compare the ray $h_p^k i h_p^{-k}$ with $j$ on both mirrors. After rotation about $(1,1,1)/\sqrt3$ through $t=2k\theta_p$, the $j$ component of $i$ is $(1-\cos t)/3+\sin t/\sqrt3$. The mirror reverses the sine term. The difference of the squared components is
+
+$$
+f(t)=\frac{4}{3\sqrt3}(1-\cos t)\sin t,\qquad
+f(2\pi/3)=1,\qquad f'(2\pi/3)=0 .
+$$
+
+Choose the integer $k$ nearest to $\pi/(3\theta_p)$. Then $|t-2\pi/3|\leq\theta_p$, and $|f''|\leq4/\sqrt3$ gives $1-f(t)\leq 2\theta_p^2/\sqrt3$. This program uses $2k=O(p)$ expanded hub occurrences and comes within $O(p^{-2})$ of unit contrast. Conversely, the mirror hubs lie exactly $2\theta_p$ apart. With $m$ expanded occurrences across the output and its reference, the angular distance bound above gives $|P_+-P_-|\leq2m\theta_p$. The minimum expanded count needed to maintain any fixed gap $0<c<1$ thus has order $\Theta(p)$.
+
+With reusable intermediates, binary powering by $[u,1,v]=uv$ constructs $h_p^k$ in at most $2\lfloor\log_2 k\rfloor$ operations. Two more implement the conjugation. Conversely, any output and reference produced with at most $d$ ternary operations together have at most $2\cdot3^d$ expanded hub occurrences. The minimum operation count for fixed $c$ therefore has order $\Theta(\log p)$. These counts assume ideal reuse. Converting them into elapsed physical time requires assumptions about the duration and availability of the operations.
+
+Let $C_d(p)$ denote the maximum absolute contrast attainable with at most $d$ operations. For fixed $d$, shrinking the arc sends all these contrasts to zero. For fixed $p$, the rational number $2\cos(2\theta_p)=4p^2/(p^2+3)-2$ lies strictly between one and two, so $\theta_p/\pi$ is irrational. The angles $2k\theta_p$ are dense modulo $2\pi$, and the formula for $f$ gives $C_d(p)\to1$ as the budget increases. Taking the limits along primes yields
+
+$$
+\lim_{d\to\infty}\lim_{p\to\infty}C_d(p)=0,\qquad
+\lim_{p\to\infty}\lim_{d\to\infty}C_d(p)=1 .
+$$
+
 ### How much contrast survives a paired-zero readout of a perfect geometric test? {#ou-ray-rh-binary-transport}
 
 `MODEL` Let the ordered spinor comparison first generate a classical bit $X$, with click probabilities $P_+,P_-$ on the mirrors. Use the same gain $g>0$ to convert this bit to a clock lag $gX$, then independently draw a signed ordinate $\Gamma$ from the full centered Poisson spectrum under classical RH. Let the probe click, $Y=1$, with probability $(1-\cos(gX\Gamma))/2$. Observing only this probe gives
