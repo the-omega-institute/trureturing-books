@@ -1,6 +1,21 @@
 # Identification and Error Bounds for Finite-Temperature Transfer Spectra {#sec-ou-appa-transfer-spectrum}
 
-Starting from [the six-pole synthetic center of the common heavy-mass certificate](appendix-a-core-replay-certificates.md#sec-ou-appa-common-heavy-masses), this section identifies the readings that recover spectral lines, transition endpoints, and relative energy levels for a fixed transfer matrix and two local sources.
+What spectral readings can identify depends on how their errors are measured. The single occupied interval in §3.2, compatible with restricted pair correlation under classical RH, gives a comparison between root-mean-square and maximum quantile errors. The six-pole synthetic center of the common heavy-mass certificate then illustrates which readings recover spectral lines, transition endpoints, and relative energy levels for a fixed transfer matrix and two local sources. [§3.2](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Six-pole synthetic center](appendix-a-core-replay-certificates.md#sec-ou-appa-common-heavy-masses)
+
+**Quantile errors in a zero-temperature density spectrum (worked model).** Fix the units with $\hbar=1$. Take a zero-temperature, single-band gas of spinless free fermions with occupied interval $I=[-a,a]$, $a=1/2$, and use the connected response of standard particle density. At momentum transfer $0<q\le1$, the unit-mass density spectrum is the law of the energy gain $\epsilon(p+q)-\epsilon(p)$ for uniform initial momentum $p\in[\max(-a,a-q),a]$. Positive curvature makes this gain strictly increasing in $p$, so matching spectral quantiles compares the same initial momentum in both gases. Their $W_2$ distance is the root-mean-square energy difference at matched quantiles, and $W_\infty$ is its maximum absolute value.
+
+Take $\delta=2^{-44}$, $r_j=2^{-j-1}$ for $1\le j\le19$, and $d(p)=\bigl\lvert |p|-a\bigr\rvert$. Set
+
+$$
+\begin{aligned}
+\epsilon_\pm(p)&=p^2\pm\frac{g(p)}2,\\
+g(p)&=\frac{\delta}{10}\sum_{j=1}^{19}\Phi(d(p)/r_j).
+\end{aligned}
+$$
+
+Here $\Phi(u)=10z^3-15z^4+6z^5$ with $z=\min(1,\max(0,2u-1))$. The transition intervals of the layers have disjoint interiors, and the first two derivatives vanish at their endpoints. The dispersions are even and $C^2$, with $1\le\epsilon_\pm''\le3$. The energy difference contributed by each layer is bounded by its height, and narrow layers affect few quantiles. Summing the layer bounds with the triangle inequality gives $W_2\le9\delta/10$ throughout $0<q\le1$.
+
+At $q=1/2$, exact piecewise polynomial integration gives $W_2^2<(11/250)\delta^2$, while the lowest energy quantile attains $W_\infty=19\delta/10$. The two models share the equal-time sine kernel. Use unit density $dp$ on the occupied interval $I$, so $K_\pm(x,t)=\int_I\exp(2\pi i p x-it(\epsilon_\pm(p)-\epsilon_\pm(a)))\,dp$. With each energy measured from its own Fermi edge $\epsilon_\pm(a)$, the occupied kernels at separation $x=0$ and time difference $t=1$ differ by more than $5\delta/3$. [Quantile integral, full transfer bound, and time-kernel estimate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263811410)
 
 **From time transfer to identifiable spectral lines (hand derivation).** Suppose a positive definite Hermitian transfer matrix $T$, a period of $N$ time layers, spacing $a>0$, and two local source operators $J_i$ are given. Set $Z=\operatorname{tr}T^N$ and $C_{ij}(n)=Z^{-1}\operatorname{tr}(T^{N-n}J_iT^nJ_j^\dagger)$. The reflection-even response is $R(k)=\sum_{n=0}^{N-1}\cos(2\pi kn/N)C(n)$, with $x_k=2[1-\cos(2\pi k/N)]/a^2$. In the transfer eigenbasis, define $p_l=\lambda_l^N/Z$ and $v_{lm}=((J_1)_{lm},(J_2)_{lm})^{\mathsf T}$. Each pair $\lambda_l>\lambda_m$ gives $z=\lambda_m/\lambda_l$ and
 
@@ -145,6 +160,28 @@ Set $\lambda=401/400$ and let $S$ be the union of $H$ and the three distinct bra
 At each background node write the coefficient as $-(\lambda-1)\eta_T$. Set the first weight to $\frac14\sum_{a\in A}\eta_a$ on $A=\{460,650,1500,10^6\}$ and to $\eta_T$ elsewhere. The second weight is $\lambda$ times the first minus $(\lambda-1)\eta_T$. All weights are positive, their common background total lies between $135$ and $136$, and exactly four background weights change. The pole coefficients give $R=G_2-\lambda G_1$.
 
 The zero of $R$ at $0$ and its double zeros at $1,4,9$ make the second kernel block exactly $\lambda$ times the first, so dividing each by its own $K(0,0)$ gives identical matrices. All five slopes scale by $\lambda$, and the single determinant-one matrix $\operatorname{diag}(\lambda^{-1/2},\lambda^{1/2})$ aligns the five phase lines $[1:M(y)]$. If the observation law prescribes $x=(\mathbf e_2\cdot\mathbf v)^2$, tilt from $\mathbf e_3$ toward $\mathbf e_1$ to transverse length $1/20$, then turn a quarter circle toward $\mathbf e_2$. The endpoints before and after the quarter turn have the two branch parameters above and the same polar reading. [Exact rational calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7265206808)
+
+## How much zero mass do finitely many readings determine? {#sec-ou-appa-finite-spectral-readings}
+
+Let $g_*=\gamma_{11431}$ denote the height of the middle zero in the reference window.
+
+A height-dependent Cayley coordinate gives a quantitative example of estimating the mass in the whole window. Assume classical RH and index the positive zeros by analytic multiplicity. Take $W=\{\#11422,\ldots,\#11440\}$ and fix the calibration heights $(a,b,c,d)=(11081.085141983567,11081.812452040923,11097.331188462889,11098.140979749441)$. Set $\alpha=(b-a)/(c-a)$, $q=\alpha(d-c)/(d-b)$, $h=g-b$ and $k=\alpha(g-c)$. Use the real coordinate $X(g)=\sqrt q\,\frac{qh^2+k^2-2hk}{qh^2+k^2-2qhk}$.
+
+Read the averages of $X$, $2X^2-1$ and $4X^3-3X$ under the same arbitrary probability law on all positive zeros, with absolute tolerances $0.0058$, $\eta\ge0$ and $0.0058$, respectively. At $\eta=0$, two laws giving the same report can differ in window mass by up to about $0.8005282063$. The sharp gap grows linearly with $\eta$, reaching $0.8005634653$ at $\eta=0.0058$. From $\eta_c\approx0.02251415$ onward it stays at about $0.8006650730$, the gap from the first and third readings alone. Half the gap is the worst-case absolute error of the optimal estimate. [Attaining weights and interval certificate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264093929)
+
+Readings that also probe height can certify positive mass at a named zero at finite precision (`ARGUED / CERT`). Use either equal weights on the positive zeros numbered $11422$ through $11440$ or weights proportional to $g/(1/4+g^2)$ within the same window as the reference. Let the candidate $\nu$ be any probability measure on the actual positive zero ordinates. Use this same $\nu$ for the single-clock moments $\mathbb{E}_\nu e^{i\ell\log(2)(g-g_*)}$ ($1\le\ell\le18$) and the two resolvent readings $F(5740),F(21424)$ at scale $A=1$, where $F(j)=\mathbb{E}_\nu[g^2/(g^2+j^2)]$. Relative to the chosen reference, a modulus error of at most $0.020$ in each complex moment and an absolute error of at most $4.18\times10^{-9}$ in each resolvent reading imply $\nu(\{g_*\})>1/38$. Classical RH turns the normalized zero powers into the unit phases of the single clock. The bound uses an interval check on consecutive zeros and an analytic estimate outside that window. [The shared resolvent in §12.1](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+
+A linear combination of the two resolvent kernels and a constant gives the bounded nonnegative function
+
+$$
+h(g)=H\frac{(g^2-g_*^2)^2}{(g^2+5740^2)(g^2+21424^2)},\qquad H>0.
+$$
+
+It has a double zero at $g_*$ and increases away from it on either side. Combining it with a real trigonometric polynomial in the first eighteen modes gives a pointwise lower bound on the indicator of the central zero. Interval arithmetic checks the bound at each zero numbered $11390$ through $11470$. Outside the window, monotonicity of $h$ and the sum of the absolute values of the trigonometric coefficients give the bound. Averaging against the positive spectral weights and accounting for the reading errors yields the stated mass bound. Deriving both resolvent readings and the single-clock moments from one physical action remains part of the selection problem. [Argument and interval certificate](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262907687)
+
+**Absolute amplitudes and kernel readings (synthetic example, `ARGUED / CERT`).** Phase moments combined with height readings can bound the mass of a named zero. A paired entire function gives another way to test what exact readings determine. Take central value one and squared ordinates $1,2,3,4$, each with multiplicity one. Write $A(t)=F(i\sqrt t)=P(t)$, where $P(t)=\prod_{j=1}^4(1+t/j)$. At $t=1,2$ the amplitudes are $5,15$ and the derivatives are $77/12,57/4$. For $E=F+iF'$, put $s_i=\sqrt{t_i}$, $A_i=A(t_i)$, and $A'_i=A'(t_i)$. For the unnormalized de Branges kernel, $\pi K_E(is_i,is_j)/(2A_iA_j)$ is the weighted mean of the logarithmic derivatives $A'_i/A_i$ and $A'_j/A_j$, with weights $s_i/(s_i+s_j)$ and $s_j/(s_i+s_j)$.
+
+In the comparison class that allows the factor $e^{-cz^2}$, set $c=10^{-12}$. Interpolate a quartic $Q$ with $Q(0)=1$ and the same values and first derivatives as $e^{-ct}P(t)$ at $1,2$. Its four roots are $-y_j$. Rational intervals give $|y_j-j-cd_j|<c$, where $d=(-6,144,-600,600)$. Thus $e^{ct}Q(t)$ corresponds to four moves in alternating directions, each preserving multiplicity one. Both amplitudes and their derivatives agree exactly, so every entry of the kernel matrix agrees as well. [Interpolation and interval certificate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263867932)
 
 ## Bond Currents and Flux Recovery in the Nineteen-Site Gaussian Shell {#sec-ou-appa-shell-flux-current}
 
