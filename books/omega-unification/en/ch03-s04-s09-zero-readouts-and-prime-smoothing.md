@@ -445,6 +445,16 @@ $$
 
 Indeed $1-\cos(2u)=2(1-\cos u)(1+\cos u)$ gives $c=\cos(tR)$, and the remaining identities follow from the same characteristic exponent. Recovering $b$ requires the value of $\phi(t)$ with the instrument's Gaussian variance removed. Without the range restriction, $R$ and $R+2\pi/t$ have exactly the same readings at every integer multiple of the base frequency. For general symmetric jump measures one still has $B(s)=2\int(1-\cos(sx))^2\,\nu(dx)$. Inversion from just the three frequencies uses the single-jump-size assumption.
 
+`ARGUED` Adding $3t$ to the existing $t,2t,4t$ readings tests the single-jump-size assumption itself. Take a general symmetric finite-variance Lévy clock and assume its jumps lie in $0<t|x|\le\pi$. Put $\ell_k=\log\phi(kt)$ with $\ell_0=0$ and $\ell_{-k}=\ell_k$, and compute
+
+$$
+d_k=(\ell_{k+2}-4\ell_{k+1}+6\ell_k-4\ell_{k-1}+\ell_{k-2})/4,\qquad k=0,1,2.
+$$
+
+The fourth difference cancels the Brownian part. With $y=\cos(tx)$ the cosine addition formula gives $d_k=\int(1-y)^2\cos(ktx)\,\nu(dx)$. The integrals exist even at infinite jump activity because the weight vanishes to fourth order at zero. Set $m_0=d_0$, $m_1=d_1$ and $m_2=(d_0+d_2)/2$. These are the first three moments in $y$ of the weighted measure $(1-y)^2\nu(dx)$. If $m_0>0$, one has $m_0m_2-m_1^2\ge0$, with equality exactly when the weighted measure is supported at a single cosine value. In the stated range this is equivalent to having a single nonzero absolute jump size, given by $\arccos(m_1/m_0)/t$. If $m_0=0$ the jump measure vanishes in this range.
+
+Omitting $3t$ can conceal a mixture. Take $t=1$, zero Brownian variance and symmetric jumps of sizes $\pi/3$ and $2\pi/3$ at rate $1/2$ each. Then $\ell_1=-1$, $B(1)=5/2$ and $B(2)=9/2$. These three frequencies also fit a single-jump-size clock exactly. Its cosine is $c=3/(2\sqrt5)-1$, its rate is $(5/4)/(1-c)^2$ and its Brownian variance is $2-(5/2)/(1-c)>0$. With the additional reading at $3t$, the original mixture gives $m_0=5/4$, $m_1=-1/2$ and $m_2=5/16$, so its determinant is $9/64$. The single-size prediction is zero. The test uses calibrated characteristic values. An independent Gaussian convolution of unknown resolution also cancels in the fourth difference.
+
 ### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
 
 At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
