@@ -72,7 +72,78 @@ For input $j$, suppose both the true table and a chosen feasible projective fit 
 
 For two specified distinct candidate rays, closed RMS error balls are disjoint exactly when $2\varepsilon<d_F(x,y)$; at equality the midpoint of their tables is compatible with both. Orthogonal rays attain the maximum distance $D/\sqrt6$, and equal rays give zero; this diameter also caps the output-error bound above. The rays $[1+ti]$ approach $[1]$ as nonzero rational $t\to0$, so no positive common error radius distinguishes every distinct input.
 
-This composition recovers projective endpoints. Squared comparisons always identify $q$ with $-q$ and cannot replace the sign test for signed transport below. Different paths with the same projective endpoint still require clock or attitude readings along the route. If each trial redraws a random endpoint without retaining its label, the mean table determines only $\mathbb E P_q$, generally neither its law nor the law of a three-input product. For example, the uniform law on the four axial rays and that on the eight octant rays both give $\mathbb E P_q=I_4/4$; with the other two inputs fixed at $1$, their output laws still differ. The shared-endpoint repeated readings below address a different observation task. A common quaternion multiplication frame and the physical comparator contract remain model assumptions.
+This composition recovers projective endpoints. Squared comparisons always identify $q$ with $-q$ and cannot replace the sign test for signed transport below. Different paths with the same projective endpoint still require clock or attitude readings along the route. We now separate the means that survive resampling from the joint information that must be retained.
+
+**Random-ray means and purity.** `ARGUED` Suppose every reference uses the same reference-independent classical random-ray law $\mu$, and put $\rho=\mathbb E P_X$. These bounded-projector expectations exist for every probability law on $\mathcal P$. Use the [two comparator normalizations](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout): $B=A,G=D$ for Bell, or $B=A+D/3,G=2D/3$ for Pauli means. Write $m_r=B+G p_r$ and $p_r=r^{\mathsf T}\rho r$. The fourth-moment identity and $\sum_r p_r=3$ give
+
+$$
+\rho=\sum_r p_r rr^{\mathsf T}-I_4/2,\qquad
+t:=\operatorname{tr}(\rho^2)=\frac14+\sum_r(p_r-1/4)^2.
+$$
+
+Apply the fourth-moment formula to $\rho$ for the first identity. Trace pairing with $\rho$ yields $\sum_r p_r^2=t+1/2$; expanding the centered square gives the second. The real symmetric matrix $\rho$ is positive semidefinite with trace one, so its nonnegative eigenvalues give $1/4\le t\le1$. The lower equality holds exactly at $\rho=I_4/4$, attained by the uniform coordinate-ray law. The upper equality holds exactly when the projective ray is almost surely constant, since
+
+$$
+\mathbb E\|P_X-\rho\|_{\rm F}^2=1-t.
+$$
+
+Random signs do not change the ray. Native bilateral transport acts by orthogonal conjugation on $\rho$ and preserves $t$. The mean table still need not determine the full law: the uniform laws on the four axial rays and on the eight octant rays both give $\rho=I_4/4$. With the other two inputs fixed at $1$, their three-input product laws remain different.
+
+This real random-ray carrier cannot be replaced by arbitrary CPTP processes. The qubit reset channel $\mathcal E(\sigma)=\lvert0\rangle\langle0\rvert\operatorname{tr}\sigma$ has normalized Choi state $\lvert0\rangle\langle0\rvert\otimes I_2/2$ and purity $1/2$. The completely depolarizing channel has Choi state $I_4/4$ and purity $1/4$. Every unitary Choi vector has both marginals $I_2/2$, so both channels have acceptance $1/4$ against every unitary Choi projector. The twelve-reference inverse returns $I_4/4$ for both and cannot measure arbitrary process purity. For the classical unitary mixtures here, the Choi matrix in the $J(e_a)$ basis is exactly the real matrix $\rho$, which is why the purity formula applies.
+
+**Independent means still compose.** `ARGUED` Take quaternion coordinate basis $e_0=1,e_1=i,e_2=j,e_3=k$, let $L_a$ be the real matrix of left multiplication by $e_a$, and set $C=\operatorname{diag}(1,-1,-1,-1)$. For second moments $R,S$ realizable by random rays define
+
+$$
+R\star S=\sum_{a,b=0}^3 R_{ab}L_a S L_b^{\mathsf T}.
+$$
+
+Unit real representatives serve only to expand homogeneous formulas. For independent $X,Y$, expand the outer product of $XY=\sum_a X_a L_aY$ and factor $\mathbb E(X_aX_bYY^{\mathsf T})$ by independence to obtain $\mathbb E P_{XY}=\rho_X\star\rho_Y$. This also proves positivity and trace one of the output. Three mutually independent inputs therefore satisfy
+
+$$
+\rho_{[X,Y,Z]}=(\rho_X\star C\rho_Y C)\star\rho_Z.
+$$
+
+Using three independent realizations, quaternion associativity proves associativity of $\star$, with identity $P_1$. When one input law is fixed, the map on the other input is an average of orthogonal conjugations from unit-quaternion left or right multiplication. Each term preserves Frobenius norm, so the triangle inequality makes its average contractive. Middle-slot conjugation $R\mapsto CRC$ is an isometry too. The twelve moments applied to a traceless difference give the mean-table metric
+
+$$
+d_{B,G}(R,S)=\frac G{\sqrt{12}}\|R-S\|_{\rm F}.
+$$
+
+Successively replacing the three independent inputs thus bounds output mean-table error by the sum of input mean-table errors. If both true tables and feasible mixed fits lie within reporting radii $\varepsilon_j$, the bound is again $2\sum_j\varepsilon_j$. Feasibility here means realizability by a probability law on the carrier. Fit existence and physical synthesis of the computed mean composition do not follow. Ordered associativity of means survives; identification of full laws and heap cancellation require separate checks.
+
+**Cancellation depends on the joint sampling law.** `ARGUED` For every joint preparation $(X,Y,Z)$, bi-invariance gives the pathwise identity
+
+$$
+\kappa(XY^{-1}Z,Z)=\kappa(X,Y).
+$$
+
+Exact cancellation in this fidelity therefore holds if and only if $P_X=P_Y$ almost surely, irrespective of correlation with $Z$. If $X,Y$ are independent with common law $\mu$, their mean cancellation fidelity is $\mathbb E\operatorname{tr}(P_XP_Y)=t$, with mean score $B+Gt$ and deficit $G(1-t)$. Independent resets preserve exact cancellation precisely for a projectively deterministic preparation. Let $X$ be uniform on $[1],[i]$ and $Z=[1]$. Shared $Y=X$, independent $Y$, and $Y$ obtained by swapping $[1]\leftrightarrow[i]$ have identical marginal mean tables but cancellation fidelities $1,1/2,0$, respectively. Their outputs are, respectively, always $[1]$, uniform on the two rays, and always $[i]$. These are explicit constructed examples.
+
+How does finite reporting error affect the independent-cancellation prediction? For RMS error at most $\varepsilon$, put $\eta=\varepsilon/G$ and
+
+$$
+\widehat t=\frac14+\sum_r\left(\frac{\widehat m_r-B}{G}-\frac14\right)^2.
+$$
+
+The ideal centered vector $p_r-1/4$ has squared norm $t-1/4\le3/4$, and the error vector has squared norm at most $12\eta^2$. Expanding the square and applying Cauchy-Schwarz yields $|\widehat t-t|\le6\eta+12\eta^2$. The corresponding score error is at most $6\varepsilon+12\varepsilon^2/G$; any additional output measurement needs its own budget. A certified upper bound strictly below one detects mixing. Finite nonzero error generally cannot certify exact purity.
+
+**One joint scalar tests the retained bridge.** `ARGUED` Choose one of the twelve references uniformly, independently of $(X,Y)$, and use that same reference on both legs, retaining the outcome pair. `MODEL` Conditional on $X,Y,r$, comparator bits $B_X,B_Y$ are independent with click probabilities $\kappa(X,r),\kappa(Y,r)$. This requires repeatable access to the same classical realizations and the comparator resources. For $h=\mathbb E(B_XB_Y)$,
+
+$$
+c_\pi:=\mathbb E\kappa(X,Y)=12h-\frac12.
+$$
+
+Contract the fourth moment with $P_X,P_Y$ to obtain $\sum_r\kappa(X,r)\kappa(Y,r)=1/2+\kappa(X,Y)$, then take expectations. The three joint laws above give $h=1/8,1/12,1/24$. Reference labels may be erased after matching the reference within each pair. If the two legs instead redraw references independently and erase them, the product mean is always $1/16$ for every joint law. This statistic uses raw $\kappa$ comparator bits. For Pauli bits, independently randomize the six inputs and detection on the two legs conditional on $X,Y,r$. The ideal product mean $h_{\rm P}$ instead obeys $h_{\rm P}=2/9+4h/9$, hence $c_\pi=27h_{\rm P}-13/2$. Expand $(1+2\kappa(X,r))(1+2\kappa(Y,r))/9$ and use mean $\kappa=1/4$ on each leg to get this separate calibration.
+
+The error budget must control a joint quantity too. For $\kappa$ bits at setting $r$, suppose the two conditional click-rate errors are at most $a_{1r},a_{2r}$ and residual conditional covariance is at most $\gamma_r$ in absolute value. The actual product mean then differs from its ideal by at most $b_r=a_{1r}+a_{2r}+\gamma_r$, because the product of two $[0,1]$ probabilities changes by at most the sum of their errors. Include preparation bias in these bounds or in a joint-preparation-law error; marginal calibration alone cannot bound covariance. Set $b=(\sum_r b_r^2/12)^{1/2}$ and suppose the reported $h$ has error at most $s$. Cauchy-Schwarz and contractivity of clipping to $[0,1]$ give
+
+$$
+|\operatorname{clip}_{[0,1]}(12\widehat h-1/2)-c_\pi|\le12(b+s).
+$$
+
+For $n$ IID paired trials the product bit lies in $[0,1]$, so Hoeffding gives $s=\sqrt{\log(2/\xi)/(2n)}$ at confidence at least $1-\xi$. Pauli pairs use their own $b_{\rm P},s_{\rm P}$ with coefficient $27$. Multiplying by $G$ converts the recovered $c_\pi$ error to score error for $B+Gc_\pi$; add offset and gain uncertainties separately. Comparing it with the independent-cancellation prediction from twelve means requires adding both error budgets. Predeclare the uniform $\{[1],[i]\}$ preparation, coupling and total budget. Shared and independent bridges predict scores $B+G$ and $B+G/2$, whose intervals separate at common total radius strictly below $G/4$. An interval excluding the prescribed prediction refutes that preparation/control/readout contract. No hardware experiment is claimed here.
+
+A retained classical draw label together with available inverse controls can specify reuse. Unknown Choi samples alone supply neither cloning nor inverse-process access. Signed lifts, paths, arbitrary bilateral processes and reference frames retain their own resource contracts. This raw-bit statistic shares no spectral sample; replacing it by a product of two RH spectral scores requires an additional conditional-correlation budget. The shared-endpoint repeated readings below address the separate task of recovering a full random law; this one joint scalar tests cancellation fidelity.
 
 `ARGUED` Retaining the gate order allows a composition test on the spinor group itself. Fix an oriented path and its geometric time parameter. For every subinterval $[u,v]$ let $A_{u,v}$ be a measured unit quaternion, take $A_{u,u}=1$, and use chord distance $d(P,Q)=\|P-Q\|$. Suppose that for all $u<v<w$,
 
