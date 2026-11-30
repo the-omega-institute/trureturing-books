@@ -446,4 +446,16 @@ $$
 
 Indeed $-9/8\le2x^2-x-1\le2$, with the lower bound attained at $x=1/4$. The mean contrast on the unknown part is therefore at least $-729/2048$, while the first pair contributes $wd$. In the model allowing any real frequencies at the remaining weights, this threshold is sharp. Choosing $\cos(\pi\gamma/3)=1/4$ gives exact cancellation at equality. Restricting the remaining support to actual zeros retains sufficiency. Evaluating their actual contribution requires the corresponding ordinates and weights.
 
+`CERT` With the zero labels erased, averaging over the full spectrum can preserve the three-gate reversal contrast or reverse its sign. Use the [positive Poisson spectral weights of this chapter](ch03-s04-poisson-preparations-and-clock-readouts.md) with half-width $a=1/2$ and real center $u$. Let $\Delta(u)$ be the mean of the preceding $D(\gamma)$ over all signed ordinates. With a common gate law and phase calibration the enclosures are
+
+$$
+0.2419<\Delta(0)<0.5170,\qquad
+1.9292<\Delta(21)<1.9324,\qquad
+-0.2104<\Delta(25)<-0.2072 .
+$$
+
+The enclosures include all unlisted zeros. Set $K(y)=a/(a^2+y^2)$ and $Z(u)=\operatorname{Re}(\xi'/\xi)(1/2+a+iu)$, counting zero multiplicities. On the first $128$ positive ordinates, put $w_j=(K(u-\gamma_j)+K(u+\gamma_j))/Z(u)$, $A=\sum_jw_jD(\gamma_j)$ and $r=1-\sum_jw_j$. The global bounds on the preceding cubic give $A-729r/2048\le\Delta(u)\le A+2r$. At $u=0$ use $Z(0)=1+\gamma_{\rm E}/2-\log(4\pi)/2$. At the other two centers use the logarithmic derivative of the completed $\xi$ function. Interval evaluation of the zeros, kernel weights and remainder gives respectively $0.11670<r<0.11671$, $0.00131<r<0.00132$ and $0.00130<r<0.00131$.
+
+The contrast $D$ is bounded. For centers in any compact interval the Poisson kernel is dominated by a constant times $1/(1+\gamma^2)$, so $\Delta$ is continuous. At least one center in $21<u<25$ therefore gives identical pooled readings for the two conditional windows. Keeping the spectral labels at that center permits the positive first-pair contrast of the preceding passage to distinguish them. The spectral center varies while the gate selections and native jump angles stay fixed.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
