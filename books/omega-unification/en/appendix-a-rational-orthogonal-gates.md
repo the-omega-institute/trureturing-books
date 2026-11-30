@@ -1,0 +1,38 @@
+# Rational Inputs and Exact Right Turns of Native Gates {#sec-ou-rational-orthogonal-gates}
+
+In the [clock experiment](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes), two successive native gates can produce a right turn on the unit spinor sphere. Which turns survive when the initial spinor must have a rational homogeneous representative?
+
+## Equal legs and the integer approximation
+
+`ARGUED` Requiring rational projective inputs for these same two gates gives an explicit lower bound on angular length. Take homogeneous coordinates $(w,x,y,z)$. The leg cosine numerators differ by $2z(x+y)$, so equal legs require $z=0$ or $y=-x$. On $z=0$ the right-angle equation is $w^2(x^2+y^2-3xy)=xy(x^2+xy+y^2)$. If $xy\ne0$, write $x=gm,y=gn$ with coprime integers $m,n$. Put $M=mn$, $D=m^2-3mn+n^2$, $C=D+4M$. Then $(w/g)^2=MC/D$. Since $C>0$, a rational solution requires $M,D>0$. The denominator $D$ is odd and satisfies $\gcd(D,M)=1$, making it coprime to $MC$. A reduced rational square has square denominator, so $D$ is a square. Thus $X=m/n>0$ would give a rational point on $Y^2=X^3+X^2+X$. This elliptic curve has rational rank $0$ and its only finite rational point is $(0,0)$, excluding that case. When $xy=0$ only fixed points or quarter arcs occur. [Equation and rational point group of elliptic curve 48.a5](https://www.lmfdb.org/EllipticCurve/Q/48.a5)
+
+On the plane $y=-x$, if $x\ne0$, put $t=z/x,h=w/x$. The right-angle condition reduces to $h^2(t^2+2t+5)=-(2t^3+t^2+4t+1)$. Eliminating $h^2$ gives the common leg cosine
+
+$$
+s=-\frac{2(t+1)}{t^2+3},\qquad
+\frac13-s=\frac{(t+3)^2}{3(t^2+3)} .
+$$
+
+Equality requires $t=-3$ and $h^2=7$, impossible for rational $h$. If $x=0$ only fixed points or quarter arcs remain. Together the two cases show that every nondegenerate exact equal-leg right turn from rational inputs for these specified gates has angular leg length strictly greater than $\arccos(1/3)$. The real-input construction reaches arbitrarily small scales.
+
+`CERT` Integer inputs still give a controlled approximation. Starting from $(x,y)=(3,1)$ iterate $(x,y)\mapsto(3x-y,x)$, preserving $x^2-3xy+y^2=1$. Put $t=xy$ and take the primitive input $(8t+1,4x,4y,0)$. The legs remain exactly equal and the two-gate and single-gate actions still coincide. With $a$ the common angular length, $a\sim t^{-1/2}$ and the exact corner cosine is $1/[2(2t+1)(8t+3)^2]\sim a^6/256$. The first input is $(25,12,4,0)$ and its corner cosine is $1/10206$. The angular lower bound and the integer approximation are both independent of the Riemann hypothesis.
+
+## Unequal legs
+
+`CERT` Unequal legs allow an integer input to give an exact right turn. Normalize the homogeneous vector $(-109,25,63,-13)$ and apply gates $30030,14$ in order. Let $a,b$ be the angular lengths of the two short legs and $c$ that of the direct arc. The three inner products give $\cos a=54/73$, $\cos b=50/57$ and $\cos c=(54/73)(50/57)$. The spherical cosine law gives a right angle at the turn. The direct gate $910$ reaches the same spinor.
+
+`ARGUED` Both legs can be arbitrarily short at once. Take a homogeneous representative $q=(w,1,1+t,1-t)$ and write $N=q\cdot q$. For $t\ne0$ the right-angle condition reduces to $w^2(3t-4)=-3t^3+2t^2+3t+12$. With $X=112/(3t-4)$ and $Y=3wX$ this gives the elliptic curve
+
+$$
+Y^2=X^3-23X^2-1120X-12544 .
+$$
+
+Its rational point $P=(56,168)$ doubles to $2P=(200,-2616)$, which gives the integer example above. The curve has good reduction at $5,11$, with respective point counts $7,13$. Torsion of order prime to a good reduction prime injects into the reduced group. These two counts exclude every rational point of prime order, so $P$ has infinite order. [Torsion under good reduction](https://public.websites.umich.edu/~asnowden/teaching/2013/679/L08.html)
+
+The real projective elliptic curve is a compact group. Take a convergent subsequence of distinct multiples of $P$. Differences of consecutive terms are nonzero rational multiples tending to the identity. As these approach the point at infinity, $X\to+\infty$, so $t\to4/3$ and $|w|\to\infty$. Clearing denominators gives integer representatives. The formulas $N(1-\cos a)=3t^2$ and $N(1-\cos b)=t^2-2t+4$ show that both legs shrink to zero with $a/b\to\sqrt{12/7}$. Every sufficiently late member of this sequence gives a nondegenerate exact right turn.
+
+## Ordered pairs agreeing on every spinor
+
+**How many native gate pairs obey the angular bound?** `CERT` Among all $4096$ ordered pairs of native gates, $640$ agree on every spinor with a single native gate. These split into $64$ repeated gates and $576$ ordered pairs of distinct gates. To see the split, write a trigram as $(1+u)/2$, with the imaginary sign vector $u$ a vertex of the cube. If two such vectors differ in $k$ coordinates, the scalar part of their ordered trigram product is $(k-1)/2$. The left and right quaternion products represent a single native gate exactly when both equal native trigrams up to a common sign. Checking the imaginary parts then leaves precisely the distances $(0,0)$ and $(2,2)$ on the two sides.
+
+`ARGUED` Every pair in the class of $576$ has the same rational angular restriction as the gates $30030,14$. The $24$ proper rotations of the cube permute transitively the $24$ ordered pairs of vertices at distance $2$. A rotation fixing one vertex cyclically permutes its three distance-$2$ neighbors. Choose the left and right rotations independently to carry the reference pair of trigrams to the prescribed ones. If their unit quaternion lifts are $p,r$, the isometry $q\mapsto pq\bar r$ intertwines both gates and preserves the three sphere distances. The coordinate quarter turns have lifts proportional to $1+i$ and $1+j$ and generate the cube rotations, so the isometry and its inverse preserve rational projective inputs. For the $64$ repetitions, the right corner requires angular length $\pi/2$. Thus throughout all $640$ pairs, every nondegenerate exact right turn with equal legs and rational projective input has common leg length strictly greater than $\arccos(1/3)$. The hypothesis on the product is equality on every spinor. Equality at a single chosen input or after Hopf projection gives a different condition.
