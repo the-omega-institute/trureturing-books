@@ -324,9 +324,33 @@ S_{\rm d}-\delta^{-1}\mathcal R_{\rm d}^*\mathcal R_{\rm d}
 \end{aligned}
 $$
 
-格阶梯属于 $\operatorname{Dom}\mathcal L$，所以第二行的作用有定义。其粗格投影为零，细节投影为 $C-D_{\rm d}Z_{\rm d}=0$，因而残差确实落在 $Q_{512}\mathcal H_{10}$。展开 $\|D_\infty^{-1/2}B_\infty x-D_\infty^{1/2}\jmath Z_{\rm d}x\|^2$，并用 $\jmath^*B_\infty=C$，得到第三行；$0\preceq D_\infty^{-1}\preceq\delta^{-1}I$ 再给出最后一行。这一步仍是连续型的手工证明。
+格阶梯属于 $\operatorname{Dom}\mathcal L$，所以第二行的作用有定义。右端两项都在 $Q_{256}\mathcal H_{10}$ 中，其差的细节投影为 $C-D_{\rm d}Z_{\rm d}=0$，因而残差确实落在 $Q_{512}\mathcal H_{10}$。展开 $\|D_\infty^{-1/2}B_\infty x-D_\infty^{1/2}\jmath Z_{\rm d}x\|^2$，并用 $\jmath^*B_\infty=C$，得到第三行；$0\preceq D_\infty^{-1}\preceq\delta^{-1}I$ 再给出最后一行。这一步仍是连续型的手工证明。
 
-完整 $512$ 格的正性于是通过了必要的有限检验，但还没有认证 $D_\infty\succeq\delta I$ 或修正后的下界非负。长度十的完整 Weil 正性仍未解决；一般 Hecke、Dedekind、Artin GRH、零点单重性及独立人类证明仍需各自论证。这与 [@thm-ou-ch03-imported-rh] 所引用的既有 RH 和 Dirichlet GRH 验证范围严格区分。下面的奇点模板可用于包络 $\mathcal R_{\rm d}$ 的完整边界作用。
+**修正后的标量界仍然失败。** 保留细节逆后，再对剩余逆代价使用同一个补空间隙，仍会丢失必要的方向信息。以下是手工推导（`ARGUED`）。令 $\jmath_2y=\sum_{k=0}^{511}y_k(e'_{2k}-e'_{2k+1})/\sqrt2$，其中 $e'_j$ 为 $1024$ 格的归一化指标函数。对整数向量 $x$ 和有理候选 $z$，置
+
+$$
+\begin{aligned}
+g_z&=\iota_{256}x-\jmath z,&r_z&=Cx-D_{\rm d}z,\\
+s_z&=\mathfrak w(g_z),&v_z&=\jmath_2^*\mathcal Lg_z,\\
+\epsilon_z&=\eta^{-1}\|r_z\|_2,&
+\|Z_{\rm d}x-z\|_2&\le\epsilon_z,\\
+x^*S_{\rm d}x&=s_z-r_z^*D_{\rm d}^{-1}r_z\le s_z,\\
+\|\jmath_2^*\mathcal R_{\rm d}x-v_z\|_2&\le128\epsilon_z.
+\end{aligned}
+$$
+
+最后一行只用完整 $1024$ 格压缩的范数小于 $128$；证书以有理系数的绝对行和核对此界，没有对无界的 $\mathcal L$ 作统一范数假设。[固定整数输入、完整程序与有理验收](https://github.com/the-omega-institute/trureturing-books/issues/4109)取 $z$ 的分母为 $10^{12}$，重新包络全部 $1024$ 个系数；Gamma 原函数使用 $8192$ 项及完整余项，全部 $322$ 个有号算术项与 $25,625,15625$ 的本原修正均保留。正交投影与 Young 不等式给出并由有理运算严格核对
+
+$$
+\|\mathcal R_{\rm d}x\|_2^2
+ \ge\frac{999}{1000}\|v_z\|_2^2
+       -999\cdot128^2\epsilon_z^2
+ >9s_z>0.
+$$
+
+因此，若 $S_{\rm d}-\delta^{-1}\mathcal R_{\rm d}^*\mathcal R_{\rm d}\succeq0$，则必有 $\delta>9$；而 $D_\infty\succeq\delta I$ 在前述固定细节方向上仍要求 $\delta<43/5$。两项要求不可能同时成立。这个障碍已计入有限求解误差，排除的是保留整个细节逆之后的标量修正证书；它没有给出完整 Weil 型的负方向，也没有否定精确的 $S_\infty$。
+
+完整 $512$ 格的正性仍然成立；长度十的完整 Weil 正性，以及一般 Hecke、Dedekind、Artin GRH、零点单重性和独立人类证明仍需各自论证，与 [@thm-ou-ch03-imported-rh] 的既有 RH 和 Dirichlet GRH 验证范围严格区分。下面的奇点模板仍可用于保留 $\mathcal R_{\rm d}$ 与补空间逆之间的方向关系。
 
 **全部耦合列共用一个奇点模板。** 在 $R=10$、$N=256$、$\Delta=5/128$ 上，可以保留每个对数奇点，只近似同一个光滑余项。这给出整个残差 Gram 的统一误差预算，不要求这个分割已有正补空间界。以下仍是手工推导（`ARGUED`）。令
 

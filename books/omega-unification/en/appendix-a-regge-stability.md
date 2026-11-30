@@ -46,6 +46,21 @@ Extending [the parameter-rectangle certificates](#regge-stability-rectangles) ac
 
    The unmodified shifted-pole amplitude retains its gauge-complement discrepancy. For a metric-only completion at $g_*$, the full cubic diffeomorphism Ward identity forces zero quartic TT pole shift by a Killing boost on the leading null cone. The exact foliation-preserving term $-\gamma_0 N\sqrt{\det\gamma}\,\mathcal R_{ij}\mathcal R^{ij}/2$ yields $\Omega^2=q^2+\gamma_0q^4$ through four derivatives. At a conserved equal-magnitude TT scattering point the order-four coefficient is $7\gamma_0$ in the de Donder, coordinate-axial and tilted complements in the stated metric normalization. The lapse contraction can be nonzero at unequal magnitudes. [#3503](https://github.com/the-omega-institute/trureturing-books/issues/3503#issuecomment-7254540556)
 
+On the flat four-dimensional Euclidean Regge lattice, take $g=I-\mathbf1\mathbf1^{\mathsf T}/5$, normal time $y_1-y_2$, and quadratic kernel $H=20K$. Let the sources couple linearly to squared edge lengths. At the static phase $z=(1,1,e^{ik},1)$ with $0<|k|\ll1$, the physical momentum is $p=kg^{-1/2}e_3$. Write $u_m$ for the unit source on edge mask $m$, with $1,2,4,8$ denoting the four coordinate axes. Take $D=u_1+u_2-u_3/2$ and $L=5u_8/4$. Each participating edge step $s_m$ has zero third component, so each Ward factor $z^{s_m}-1$ vanishes. In an orthonormal frame, with $\ell_m=g^{1/2}s_m$, their stresses are $(\ell_1-\ell_2)(\ell_1-\ell_2)^{\mathsf T}/2$ and $5\ell_8\ell_8^{\mathsf T}/4$. These are unit rank-one projections onto orthogonal directions and represent dust at rest and transverse pressure, respectively.
+
+On the three-dimensional space $p^\perp$, which includes the time direction, the leading bare quadratic form is $|p|^2[h:h-(\operatorname{tr}h)^2]$. The fixed Weyl-trace flip adds $2ww^*/(-w^*Hw)$ to the covariance, with $Dw=Lw=2$ on this phase family and $-w^*Hw=24|p|^2+O(|p|^4)$. [Four-dimensional unit cell and static exchange calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-flat-cell.py)
+
+Set $Jh=I_{p^\perp}\operatorname{tr}h$. Since $J^2=3J$, direct multiplication gives $(I-J)^{-1}=I-J/2$. Both stresses have trace one. The dust stress has squared norm one, and its contraction with the pressure stress is zero. The bare pole coefficients are therefore $1-1/2$ and $0-1/2$, and the flip adds $2\cdot2\cdot2/24=1/3$ to each.
+
+$$
+\begin{aligned}
+\lim_{k\to0}|p|^2\bigl(C_{\rm b}(D,D),C_{\rm b}(D,L)\bigr)&=(1/2,-1/2),\\
+\lim_{k\to0}|p|^2\bigl(C_{\rm flip}(D,D),C_{\rm flip}(D,L)\bigr)&=(5/6,-1/6).
+\end{aligned}
+$$
+
+In the long-wavelength limit, the ratio of dust–pressure exchange to dust self-exchange is $-1$ for the bare kernel and $-1/5$ after the fixed-trace flip. Relating this Euclidean ratio to a gravitational measurement still requires Lorentzian dynamics and a physical matter coupling.
+
 ## Sharp on-shell trace bounds with readout error {#sec-ou-regge-trace-readout-tolerance}
 
 Use Chapter 10's pole benchmark at fixed broadening $\gamma=3/10$. The filtered spectrum has support in $x>-b$, where $b=10/3$. Allow the final readout error $|e^*I_2e+2/5|\le\varepsilon$ and write $W=e^*\rho(\{0\})e$. Define a positive measure and its moments

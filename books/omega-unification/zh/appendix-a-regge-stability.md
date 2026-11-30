@@ -46,6 +46,21 @@ $$
 
    原作用量在移位极点上的振幅保留其规范补差异。对 $g_*$ 处仅含度规的补全，完整三次微分同胚 Ward 恒等式通过领先零锥上的 Killing 助推强制四阶 TT 极点移位为零。精确保叶项 $-\gamma_0 N\sqrt{\det\gamma}\,\mathcal R_{ij}\mathcal R^{ij}/2$ 给出截至四导数的色散 $\Omega^2=q^2+\gamma_0q^4$。在给定的守恒等模 TT 散射点及所述度规归一化下，de Donder、坐标轴向与倾斜规范补给出同一四阶系数 $7\gamma_0$。空间动量模不等时，lapse 缩并可以非零。 [#3503](https://github.com/the-omega-institute/trureturing-books/issues/3503#issuecomment-7254540556)
 
+在平直四维欧氏 Regge 格上，取背景度量 $g=I-\mathbf1\mathbf1^{\mathsf T}/5$、法向时间 $y_1-y_2$ 和二次核 $H=20K$，令源与平方边长线性耦合。取静态相位 $z=(1,1,e^{ik},1)$，其中 $0<|k|\ll1$，物理动量为 $p=kg^{-1/2}e_3$。记 $u_m$ 为掩码 $m$ 的单位边源，掩码 $1,2,4,8$ 对应四个坐标轴。取 $D=u_1+u_2-u_3/2$ 与 $L=5u_8/4$。所用边步 $s_m$ 的第三分量均为零，故 Ward 因子 $z^{s_m}-1$ 逐项为零。写 $\ell_m=g^{1/2}s_m$，两源在正交标架中的应力分别为 $(\ell_1-\ell_2)(\ell_1-\ell_2)^{\mathsf T}/2$ 和 $5\ell_8\ell_8^{\mathsf T}/4$。它们是沿正交方向的单位秩一投影，分别代表静止尘埃与横向压力。
+
+在包含时间方向的三维横截面 $p^\perp$ 上，裸核的领先二次型为 $|p|^2[h:h-(\operatorname{tr}h)^2]$。固定 Weyl 迹翻转给协方差增加 $2ww^*/(-w^*Hw)$，沿所取相位有 $Dw=Lw=2$，且 $-w^*Hw=24|p|^2+O(|p|^4)$。[四维单胞与静态交换复算](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-flat-cell.py)
+
+令 $Jh=I_{p^\perp}\operatorname{tr}h$。由 $J^2=3J$，直接相乘得 $(I-J)^{-1}=I-J/2$。两应力的迹均为一，尘埃应力的平方范数为一，与压力应力的缩并为零。因此裸核的两个极点系数为 $1-1/2$ 和 $0-1/2$，翻转给每项增加 $2\cdot2\cdot2/24=1/3$。
+
+$$
+\begin{aligned}
+\lim_{k\to0}|p|^2\bigl(C_{\rm b}(D,D),C_{\rm b}(D,L)\bigr)&=(1/2,-1/2),\\
+\lim_{k\to0}|p|^2\bigl(C_{\rm flip}(D,D),C_{\rm flip}(D,L)\bigr)&=(5/6,-1/6).
+\end{aligned}
+$$
+
+长波极限下，尘埃与压力的交叉交换同尘埃自交换之比，裸核为 $-1$，固定迹翻转后为 $-1/5$。要把这个欧氏比值与物理引力测量相联系，还需建立相应的洛伦兹动力学与物质耦合。
+
 ## 在壳迹权重对读数误差的锐界 {#sec-ou-regge-trace-readout-tolerance}
 
 沿用第十章的极点算例，固定展宽 $\gamma=3/10$。滤波谱支撑在 $x>-b$，其中 $b=10/3$。令最后一项读数满足 $|e^*I_2e+2/5|\le\varepsilon$，记 $W=e^*\rho(\{0\})e$。定义正测度及其矩
