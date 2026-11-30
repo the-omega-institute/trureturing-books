@@ -236,6 +236,16 @@ $$
 
 Thus $U,\Phi$ recover the two leg readings up to exchange. At fixed $U>0$ the largest rotation is $\Phi_*=\arccos(1/\cosh(U/(2K)))$, attained exactly at equal readings. Close to balance, $\Phi_*-\Phi\sim (x-y)^2/[8K^2\sinh(U/(2K))]$. Recovering a small imbalance from the rotation has a square-root error scale there. This uses a calibrated connection and the orthogonally additive reading on the arcs.
 
+`ARGUED` Can the two-leg cosine product hold on **every contiguous subpath** as a route grows? On the unit round spinor sphere $S^3\subset\mathbb R^4$, let $q_0,\ldots,q_m$ be successive vertices and let $s_k=q_{k-1}\cdot q_k=\cos a_k$ with $0<a_k<\pi/2$. Require $q_i\cdot q_j=\prod_{k=i+1}^j s_k$ for every $i<j$. The Gram matrix then has determinant $\prod_{k=1}^m(1-s_k^2)>0$. Indeed, the successive residuals $q_k-s_k q_{k-1}$ are perpendicular to all earlier vertices and have squared length $1-s_k^2$. This requires $m+1$ independent ambient directions. Three legs can meet all the conditions on $S^3$ by choosing one new perpendicular direction at each step. Four legs cannot.
+
+Suppose four legs satisfy the rule on every proper contiguous subpath. Both end residuals $q_0-s_1q_1$ and $q_4-s_4q_3$ are perpendicular to the three independent middle vertices $q_1,q_2,q_3$. Their common orthogonal complement is a line, giving exactly two possible endpoint readings,
+
+$$
+q_0\cdot q_4=s_1s_2s_3s_4\ \pm\ \sin a_1\sin a_4 .
+$$
+
+Both values are attained by reflecting the final vertex across the span of the middle three. In particular, when all legs have angle $a$, every two-leg corner can be exactly right and every three-leg reading exact. Yet the whole-route cosine differs from $\cos^4 a$ by exactly $\sin^2 a$. For sufficiently small $a$, use the specified logarithmic clock $T(x)=-K\log\cos x$. The absolute discrepancy between the endpoint reading and the sum of four leg readings, divided by that sum, tends to $1/2$ as $a\to0$. Thus absolute agreement in the shrinking limit can coexist with a leading-order relative discrepancy. This obstruction concerns a spinor recorded in $S^3$ and the demand that all contiguous readings factor. A clock that stores the individual legs retains additional path information.
+
 `MODEL` Can the full parallel transport around a triangle certify that its corner is right? Fix two acute leg angles $a,b$ in an oriented great two-sphere of the unit spinor sphere. Use round Levi-Civita transport along each leg and return by the direct short arc. Write $Z$ for the cosine of the interior angle, $\Phi$ for the spherical area and $k=\tan(a/2)\tan(b/2)$. For a positive orientation and a nondegenerate turn the tangent plane rotates by $\Phi$ and the normal to the two-sphere is fixed. The spherical triangle formula gives
 
 $$
