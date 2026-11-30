@@ -84,6 +84,10 @@ $$
 
    在观察者恒定信息处理速率 $\mathcal{R}_\Omega \equiv 1$（[§38.16](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md)，`MODEL`）下，以弧长参数匀速沿内部太极 S 弧穿越当下切面 `1/2`，与沿外圈半圆视界滑行，消耗的**总信息处理弧长预算严格一模一样**！
 
+   若把同一段等长比较装在平直时空的钟上，还要指定空间速率 $0<v<1$，并取光速为 $1$。两路以同一恒速走完弧长 $L$，坐标用时都是 $L/v$，随行钟也都走过 $(L/v)\sqrt{1-v^2}$。加速度计却能区分它们。在本节的长度单位下，外半圆与两段内半圆的曲率大小分别为 $2$ 和 $4$，相应固有加速度为 $2v^2/(1-v^2)$ 和 $4v^2/(1-v^2)$。S 弧在接点的加速度方向翻转，速度连续。信息速率与物理速率之间的标定是这个钟模型的额外输入。[两路的时钟与加速度计](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264656142)
+
+   怎样用 §38.18.1 的 Hopf 纤维读出两条路的差别？另选位置图 $z=R(2u-1+2iw)$、$R>0$，把同一起始旋量沿标准连接水平搬运。截面 $\psi(z)=(1,z)/\sqrt{1+|z|^2}$ 的连接形式为 $A=\operatorname{Im}(\bar z\,dz)/(1+|z|^2)$，水平相位为 $e^{-i\int A}$。S 弧的两半段关于中心反演，积分抵消。上外半圆的极角从 $\pi$ 减到 $0$，积分为 $-\pi R^2/(1+R^2)$。因此 S 弧终点相对于外弧终点的相位是 $e^{-i\pi R^2/(1+R^2)}$。用 $q=z_1+jz_2$ 表示复旋量 $(z_1,z_2)$，共同复相位作用在四元数右侧。取 $R=1$，两路终点相差右乘 $-i$。依次右乘下文的 $\bar g_1$、$\bar g_2$ 能给出同一作用，因为 $g_2g_1=i$。固定 $i$ 轴的 Hopf 读出看见同一端点，换用 $j$ 轴则看见两个对径点。若再用凯莱模 $R=|(\rho-1)/\rho|$ 标定这个位置图，取经典 RH 为输入，[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 给出 $\operatorname{Re}\rho=1/2$，再由 [@thm-cayley-critical-line-criterion] 得 $R=1$。这一步选取了标尺与连接，谱高仍需单独记录。[相对相位、两门实现与离轴残差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264712398)
+
 据此，古典太极易学六大核心范畴与零公理 `OmegaMath` / $\mathrm{AXIOM}\text{-}\Omega$ 算子结构建立如下逐行同构总表（`MODEL`）：
 
 | 古典太极与易学原语 | 传统定性哲学描述 | `OmegaMath` / `AXIOM-Ω` 精确数学与观察者结构 |
@@ -187,6 +191,8 @@ $$
 
    从带令牌初态 $17 N$（$N \mid 30{,}030$）出发，阳爻（$p_k \mid N$）一步整除产出 $N/p_k$，阴爻（$p_k \nmid N$）跳过首条产出无平方因子态 $p_k N$，随后因 $17 \nmid N'$ 在第 `1` 拍末确定性停机并永久稳定（[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）！因 $\dim_{\mathbb{F}_2}(\mathbb{Z}/2\mathbb{Z})^6 = 6$，少于 $6$ 个素数通道的无平方因子编码至多区分 $2^5 = 32 < 64$ 态，故**`6` 个素数通道（`12` 枚守卫分数）是阿贝尔标量层的信息论严格极小值**，至多 `6` 次动爻翻转（或经单条编译宏门 $\frac{N_2}{17 N_1}$ 一拍直达）遍历全部 $64$ 卦。
 
+   已知一次霍普夫读数，还须读几位寄存器才能辨认是哪一道门？取有理射影代表元 $q=2+i$，令 $x=H_{\alpha,\beta}(q)$。双侧门保持范数，故 $\lVert x\rVert^2=5$，归一化霍普夫读数为 $xix^*/5$。把 $q$ 归一化为 $\exp(i\phi/2)$，得到 $(\cos\phi,\sin\phi)=(3/5,4/5)$。记 $A,B$ 为两个体对角旋子的共轭旋转，$n=Ai$、$w=AB^{-1}i$。读数的五倍为 $3w+4(n\times w)$。从绝对值为 $3$ 和 $4$ 的带符号坐标可分别读出 $w$ 和 $n\times w$，进而恢复 $n$。$64$ 个地址分成 $16$ 组，每组四个，至少还须问两个是非问题。以 $N=30$ 为例，同组地址恰为 $30,455,715,2310$。读取“$2\mid N$”与“$7\mid N$”便能将四者逐一分开。对全部地址逐一代入上式，在原有六个素数中，能与这次光学读数一起辨认全部 $64$ 门的固定素数对恰为 $(2,7),(7,11),(7,13),(11,13)$。[霍普夫解码的推导与穷举核对](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264727901)
+
 2. **第二层（三维非阿贝尔手征 $\Omega\text{-FRACTRAN}$ 旋子层——压缩至区区 `4` 枚基本赫维茨门！）**：一旦如 [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md) 与 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) 将状态载体升维至双侧整标度旋量对 $(\mathbf{\Psi}_L, \mathbf{\Psi}_R)$，三维球面的非交换曲率便把 `6` 条阿贝尔通道进一步极限压缩为**仅需 `4` 枚分母为 `2` 的基本手征旋子门**！仅取**乾门** $g_1 := u_{(+,+,+)} = \frac{1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}$ 与**兑门** $g_2 := u_{(+,+,-)} = \frac{1+\mathbf{i}+\mathbf{j}-\mathbf{k}}{2}$，非对易乘积当场涌现整套泡利正交三轴与中心反演：
 
    $$
@@ -204,6 +210,12 @@ $$
    四门下界采用每枚原语只作用一侧的指令集。允许一枚原语同时作用两侧时，取 $H_{g_1,g_1}$ 与 $H_{g_2,\bar g_2}$。从恒等对开始，将每个新对分别右乘两个生成对，并按同时换号合并。用四元数的加倍整数坐标逐层枚举，闭包含全部 $288$ 个算子，$64$ 个标记算子中最长的最短正字长为 $13$。因为双侧群还有 $C_3\times C_3$ 商（每侧除去八个坐标轴单位），一枚双侧门的循环子群不足以覆盖全群。
 
    算子与探针读数也有不同计数。对 $q=1$ 的四元数输出按坐标去重，$64$ 个算子给出 $23$ 个带符号值，舍去整体符号后为 $12$ 个。用单位探针 $(1,2,4,8)/\sqrt{85}$ 重放同一组算子时得到 $64$ 个输出。对这些带符号输出逐对计算欧氏距离，最小距离平方为 $7/85$。
+
+   换成只测一根轴的观察者，两个输入同纤维意指 $h_i(q)=qi\bar q$ 取同一个值。双侧门 $G(q)=aq\bar b$ 的输出为 $h_i(G(q))=a\,h_{\bar b i b}(q)\,\bar a$，故保持原等价关系的充要条件是 $\bar b i b=\pm i$（手工推导）。八枚基本右旋子都把原无向坐标轴送到另两轴，每个去向各有四种标签。沿全部有序标签字，若 $p_d$ 表示走 $d$ 步后回到原无向轴的比例，则 $p_0=1$ 且 $p_{d+1}=(1-p_d)/2$。因此一个卦门都会改变这条读出关系，两个门却有 $2048/4096$ 的有序组合将它恢复。其余组合可把原先同纤维的 $1,i$ 送到一对对径读数。每一步在完整四元数空间中都保持距离。[有理四元数逐对复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264613999)
+
+   也可按高度取样生成这些标签（模型与手工推导）。对每枚正零点 $\rho=1/2+i\gamma$，令 $\theta_p=\gamma\log p$，以 $\operatorname{sgn}\cos(2^j\theta_p)$ 给寄存器素数 $p$ 指定第 $j$ 步的爻，遇零取正。六个素数的对数在有理数上线性无关，故每个非零整数模态的频率 $t=\sum_p k_p\log p$ 均非零。取 $X=e^{|t|}$，经典 RH 把 $X^\rho$ 写成共同因子 $\sqrt X$ 与相位 $e^{i\gamma\log X}$ 的乘积。负频率取共轭。由 [@thm-ch34-landau-inclusive-cutoff]，固定 $t$ 的相位和为 $O_t(T)$，其中 $0<\gamma\le T$ 且按解析重数计。除以黎曼–冯·曼戈尔特公式给出的计数 $N(T)\sim T\log T/(2\pi)$，再用韦伊判据，六个初始相位等分布于六维环面。
+
+   对固定字长，取整边界是零测集。离开边界时，平移半周翻转首爻，倍增后的各爻保持原值。倍增保持均匀测度，按字长归纳，每个长度 $d$ 的门字占正零点的比例趋于 $64^{-d}$。因此，对 $0<\gamma\le T$ 的正零点按重数各取一个双门字，其中保持同纤维等价关系的比例趋于 $1/2$。逐步倍增属于给定的编码规则。[六爻取样推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264642771)
 
 ::: {.remark #rem-ch38-taiji-clifford-hopf-leibniz-hurwitz-literature title="易学太极与莱布尼茨二进制源流、克利福德—希高德—霍普夫三维球拓扑、赫维茨—康威算术及开放边界（文献结果 / OPEN）"}
 **文献结果，未在本书形式化（兼列锁文件公理记录与开放边界）。** 本节严格划定以下四重文献与认识论边界：

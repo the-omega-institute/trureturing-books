@@ -381,6 +381,17 @@ $$
 
 取 $w(\gamma)=|\int b(u)e^{iu\gamma}\,du|^2/\int b(u)^2\,du$，其中 $b(u)=\cos^3(\pi u/B)$ 在 $|u|\le B/2$ 上定义，区间外取零，$B=1/64$。在 $c=\log4+\delta+(1+\sigma)s$ 的三处取数，$s=0,\pm h$，$h=2\log(361/360)$。若 $|\delta|\le1/8192$、$|\sigma|\le1/64$，且三处共十二格均满足上述增益和误差界，则令 $M$ 为零伸缩处由显式公式给出的无限高度总质量。在上述偏移、伸缩区间与系数区间 $[1/3,7/20]$ 组成的紧参数盒上联合拟合，使三个 $M\widehat r_s$ 相对于光滑显式公式预测值的最大绝对残差最小。所得的任一极小点都把 $\Lambda(4)/2$ 的误差压在 $10^{-6}$ 以内。两侧读数定位谱峰的偏移与伸缩，中心读数约束峰高。[条件、误差推导与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263302299)
 
+假设经典黎曼猜想，取 $\operatorname{sinc}(x)=\sin(x)/x$ 且 $\operatorname{sinc}(0)=1$。取平滑核 $F(x)=\operatorname{sinc}^4(x/4)$，两个端点 $c=1,2$ 的读数共有的波动可由素幂频率算出（手工推导，`ARGUED`）。令 $q=\log2$、$B=(\log K)/20$、$U_k=2\pi(k+\alpha)/q$，其中 $\alpha=\pm1/3$，并在 $K\le k\le2K$ 上均匀取样，定义 $A_c(k)=\sum_{\gamma>0}m_\gamma\operatorname{sinc}^4(B(\gamma-cU_k)/4)$。若 $P$ 是四个独立 $[-1/4,1/4]$ 均匀变量之和的密度，则 $P(0)=4/3$ 且 $2\int_0^1xP(x)^2\,dx=103/630$。在未中心化的 $B A_c(k)$ 中，二进素幂贡献 $D_{c,B}=-2q\sum_{1\le \ell\le B/q}2^{-\ell/2}P(\ell q/B)\cos(2\pi c\ell\alpha)$。它在同一区块上与 $k$ 无关，趋于 $0.7148279744\ldots$，减去区块均值时恰好消去。下式协方差的第一项来自光滑密度中 $\tfrac43\log(k/K)$ 的方差，第二项来自奇素幂的频率重合 $m=n^2$。
+
+$$
+\begin{aligned}
+\lim_K\mathbb E_K A_c&=80/3,\qquad \lim_K\operatorname{Var}_K(A_c)=103/630,\\
+\lim_K B^2\operatorname{Cov}_K(A_1,A_2)&=\frac{16}{9}\bigl(1-2(\log2)^2\bigr)+\frac{32}{9}\sum_{p>2}\frac{(\log p)^2}{p^{3/2}-1}>3.851,
+\end{aligned}
+$$
+
+并且 $\operatorname{Var}_K(A_2-A_1)\to103/315$。[推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263074618) · [未中心化的二进素幂项](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264116977)
+
 同一个端点项在无权和与带权和中的差别，可以从临界线反射直接读出。固定 $X=e^\lambda>1$ 且 $\Lambda(X)=0$，记 $\rho=\beta+i\gamma$，$\delta_\rho=\beta-1/2$，并将带权和记作 $W_\lambda(T)=\sum_{0<\gamma\le T}X^{\rho-1/2}$。按重数配对同高的 $\delta_\rho$ 与 $-\delta_\rho$，得到
 
 $$
@@ -976,7 +987,11 @@ $$
 
   它在 $g_*$ 二重消失，在两侧均随远离 $g_*$ 而增大。将它与前十八个复矩对应的实三角多项式组合，可构造中心点指示函数的逐点下界。在连续编号 $11390$ 至 $11470$ 上逐点作区间核验，在两端之外以 $h$ 的单调性和三角多项式的系数绝对值之和控制。用正谱权取平均，再扣除各读数误差，得到上述质量界。两次预解式及单钟矩能否从同一个物理作用量读出，仍是物理选点的一部分。[论证与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262907687)
 
-- **物理选点（`OPEN`）。** 足够小的无权逐点傅里叶误差能约束指定窗口内的总密度（§3.4.3），总权为 $\eta$ 的稀疏替换对每个傅里叶模式的扰动不超过 $2\eta$。[@thm-ou-ch03-harmonic-pair-ratio]–[@thm-ou-ch03-harmonic-collision-limit] 控制的是截至 $T$ 的全局调和加权谱平均量。双钟的精确辨识则从给定窗口的混合矩出发。第 $11431$ 枚零点的中点孤立性仍依赖搜索区间与邻域宽度，第 $8236$、$8359$ 枚与 $\#10^{12}+4576$ 的模型命中仍依赖外部指定的场表、质量标尺与轻重分界。哪一种物理作用量能给出可观测的矩和动力学谱权，并选中单枚真空零点？
+- **固定层位的方位辨识。**（`ARGUED`）取三个临界线上的合成高度 $g=(1/2,1,3/2)$，每层重数为一。按 [@thm-ou-ch03-fejer-gap] 的凯莱映射，令 $x_j=(1+4g_j^2)^{-1}$，则轴向坐标为 $1-2x_j$，横向半径为 $4g_jx_j$。第二次转动可在各层独立改变单位相位 $u_j$，轴向坐标和由它们计算的配对 Li 型和均保持原值。在同一校准坐标系中对两条横轴分别施加增益 $x_j^k/(4g_j)$，再逐层求和，得到复读数 $M_k=\sum_j x_j^{k+1}u_j$。只读精确的 $M_0$ 时，后两层总权为 $3/10$，第一层权为 $1/2$，故 $|u_1-v_1|\le6/5$。后两层的相位弦都取长度 $2$，反向抵消第一层的相位弦，即达此界。
+
+  加读 $M_1$ 后，组合 $10M_1-2M_0=\frac32u_1-\frac1{10}u_3$ 消去中间一层。若两组相位都与同一组报告相容，每道读数的误差模至多为 $\varepsilon$，则组合的真值之差至多为 $24\varepsilon$，故 $|u_1-v_1|\le 2/15+16\varepsilon$。对 $0\le\varepsilon\le1/75$，取 $s=(1/15+8\varepsilon,-2/3-25\varepsilon,1)$，两组相位分别取 $\sqrt{1-s_j^2}+is_j$ 与 $\sqrt{1-s_j^2}-is_j$。两道真值之差为 $-2i\varepsilon$ 和 $2i\varepsilon$，各取中点作为报告即可达到上界。最大弦距在精确读数下为 $2/15$，在 $\varepsilon=1/1000$ 时为 $56/375$。[推导与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264336927)
+
+- **物理选点（`OPEN`）。** 足够小的无权逐点傅里叶误差能约束指定窗口内的总密度（§3.4.3），总权为 $\eta$ 的稀疏替换对每个傅里叶模式的扰动不超过 $2\eta$。[@thm-ou-ch03-harmonic-pair-ratio]–[@thm-ou-ch03-harmonic-collision-limit] 控制的是截至 $T$ 的全局调和加权谱平均量。双钟的辨识从给定窗口的混合矩出发，方位算例从固定层位和已知横向增益出发。第 $11431$ 枚零点的中点孤立性仍依赖搜索区间与邻域宽度，第 $8236$、$8359$ 枚与 $\#10^{12}+4576$ 的模型命中仍依赖外部指定的场表、质量标尺与轻重分界。哪一种物理作用量能给出可观测的矩和动力学谱权，并选中单枚真空零点？
 
 ::: {.film src="zero-windows"}
 **全局平均界已由 Lean 焊死，从平均走到单枚零点的选点仍是缺口（2 分 45 秒）。** 青色临界线 $\operatorname{Re} s = \frac{1}{2}$ 经 $(s-1)/s$ 卷成单位圆：琥珀色点留在圆上，品红色离线点（$\operatorname{Re} s = 0.85$）落入圆内，$|w|$ 读数为屏幕计算；绿色标签对应 [@thm-ou-ch03-fejer-gap] 的凯莱判据与费耶尔临界差额，下方的费耶尔核曲线 $|\sum_{j<6} e^{ij\theta}|^2 \ge 0$ 是屏幕计算的证明骨架示意。一串示意零点的调和加权相位箭头在 $t = 0$ 对齐成长度 $1$、随后散开；对数 $|t|$ 轴（位置示意）上的三段时间窗与配对矩比带着 [@thm-ou-ch03-harmonic-pair-ratio] 与 [@thm-ou-ch03-harmonic-collision-limit] 的绿色标签。兰道矩形的两条青色竖边对应无条件的 [@thm-ou-ch03-landau-vertical]，紫色虚线顶边表示由竖边与顶边合成包络只是论证；示意高斯曲线标出碰撞极限 $1/\sqrt{\pi} = 0.5641895835\ldots$。第 $11431$ 枚零点窗中的中点弧、$35.60\times$ 偏差条、$94.62\%$ 对角占比、$23.657017\%$ 额外配对上限与观察半径 $111521$ / $111532$ 均为球算术证书（青色 `NUM`），闭式 $4/(12+2\sqrt{6})$ 在屏幕上复算；第 $8359$ 与第 $8236$ 枚的三窗命中依赖紫色 `MODEL` 标出的选定输入；全局平均与单枚零点之间的红色断桥是开放问题。
