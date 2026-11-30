@@ -379,6 +379,23 @@ $$
 
 This gives a cross-check between two observables in the same experiment. Divide the preceding prime-reading $L^2$ distance by $\delta_h$. As $h\downarrow0$ the ratio tends to $v^{3/2}\sqrt{\pi/2}\,\|\mu_\beta*G_{g+v}^{(4)}\|_2/3$. The unknown jump size cancels. This calibration formula assumes an equal-jump clock with independent Poisson arrivals.
 
+`ARGUED` If the clock also contains an unknown Brownian variance, a finite frequency experiment can separate the two components. Assume a single symmetric jump size $R>0$, Poisson rate $\lambda>0$ and independent Brownian variance $b\ge0$ over the full duration. Use the calibrated prime channels at $t,2t,4t$ to remove the displacement probe and instrument response. This gives the positive real characteristic values $\phi(s)=\exp[-bs^2/2+\lambda(\cos(sR)-1)]$, with $t>0$. Define the frequency-doubling contrast
+
+$$
+B(s)=\log\phi(2s)-4\log\phi(s)=2\lambda(1-\cos(sR))^2 .
+$$
+
+A Gaussian instrument convolution also cancels automatically in this contrast. With a calibrated range $0<tR\le\pi$, one has $B(t)>0$ and
+
+$$
+c=\frac12\sqrt{\frac{B(2t)}{B(t)}}-1,\qquad
+R=\frac{\arccos c}{t},\qquad
+\lambda=\frac{B(t)}{2(1-c)^2},\qquad
+b=\frac{2}{t^2}\big[\lambda(c-1)-\log\phi(t)\big].
+$$
+
+Indeed $1-\cos(2u)=2(1-\cos u)(1+\cos u)$ gives $c=\cos(tR)$, and the remaining identities follow from the same characteristic exponent. Recovering $b$ requires the value of $\phi(t)$ with the instrument's Gaussian variance removed. Without the range restriction, $R$ and $R+2\pi/t$ have exactly the same readings at every integer multiple of the base frequency. For general symmetric jump measures one still has $B(s)=2\int(1-\cos(sx))^2\,\nu(dx)$. Inversion from just the three frequencies uses the single-jump-size assumption.
+
 ### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
 
 At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
