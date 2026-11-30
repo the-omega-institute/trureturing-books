@@ -15,7 +15,75 @@ Under $x=e^u$, the half-density $e^{u/2}f(e^u)$ preserves the original $L^2$ nor
 
 Set $s_\pm=1/2\pm\epsilon+it$. The [uniform ζ reflection estimate](lean:D5/S3/Weil/Analytic/NymanZetaReflectionBound.zeta_reflection_norm_le) supplies one $K>0$ such that $|\zeta(s_-)|\le K(1+|t|)^\epsilon|\zeta(s_+)|$ for every $t\in\mathbb R$ and $0\le\epsilon\le1/4$. The completed zeta functional equation reduces this step to the ratio of two Gamma factors. The product inequality holds at common zeros and gives the quotient estimate wherever $\zeta(s_+)\ne0$.
 
-Báez–Duarte multiplies $f_{2\epsilon,N}=\sum_{a\le N}\mu(a)a^{-2\epsilon}\rho_a$ by $x^{-\epsilon}$ before taking the Mellin transform on the critical line. Equation (2.7) writes the result as $-\zeta(s_-)/s_-$ times the finite sum $\sum_{a\le N}\mu(a)a^{-s_+}$. By the critical-line theorem [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the convergence criterion for the Möbius Dirichlet series in this half-plane, the sum tends to $1/\zeta(s_+)$, and the reflection estimate controls the limiting zeta ratio. For fixed $0<\epsilon<1/4$, transferring convergence of the finite syntheses back to $L^2$ also requires a square-integrable majorant uniform in the cutoff $N$. The paper uses Lemma 2.1 and a Lindelöf-type growth bound to get a majorant of order $O_\epsilon((1+|t|)^{-1+2\epsilon})$. This step remains to be formalized. The reflection bound includes $\epsilon=1/4$, where the square of this majorant has a divergent integral. [Báez–Duarte, §2, equations (2.6)–(2.8)](https://arxiv.org/abs/math/0202141v2)
+**Truncation at fixed damping.** Set $\rho_a(x)=\{1/(ax)\}$ and $\chi=\mathbf1_{(0,1]}$, and retain $f_{2\epsilon,N}=\sum_{a\le N}\mu(a)a^{-2\epsilon}\rho_a$. Write $f_{2\epsilon}$ for the corresponding infinite series. For each $x>0$, $\rho_a(x)=1/(ax)$ once $a>1/x$, so the series converges absolutely. The following derivation uses the critical-line theorem [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis).
+
+Fix $0<\epsilon\le1/4$. For any fixed $\eta>0$, the Balazard–Saias estimate in Lemma 2.1 of Báez–Duarte with $\alpha=1/2$ and $\delta=\epsilon$ gives
+
+$$
+\sum_{a\le N}\mu(a)a^{-s_+}-\frac{1}{\zeta(s_+)}
+=O_{\epsilon,\eta}\bigl(N^{-\epsilon/3}(1+|t|)^\eta\bigr).
+$$
+
+By Eq. (2.7) of that paper, the critical-line Mellin transform of $x^{-\epsilon}f_{2\epsilon,N}$ is the finite sum times $-\zeta(s_-)/s_-$. The Lindelöf bound that follows from the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), combined with the reflection estimate, gives $\lvert\zeta(s_-)\rvert\ll_{\epsilon,\eta}(1+|t|)^{\epsilon+\eta}$. Since $\lvert s_-\rvert^{-1}\ll(1+|t|)^{-1}$, the transform differs from its pointwise limit by $O_{\epsilon,\eta}(N^{-\epsilon/3}(1+|t|)^{-1+\epsilon+2\eta})$. Choose $2\eta<1/2-\epsilon$ so the square is integrable in $t$, including at $\epsilon=1/4$. Each weighted finite sum is $O(x^{-\epsilon})$ near zero and $O(x^{-1-\epsilon})$ at infinity. These bounds give both absolute convergence and square integrability for the Mellin–Plancherel identity above. The identity transfers the $L^2$ Cauchy property back to physical space, where the pointwise limit identifies the $L^2$ limit. Consequently
+
+$$
+\|x^{-\epsilon}(f_{2\epsilon,N}-f_{2\epsilon})\|_2
++\|f_{2\epsilon,N}-f_{2\epsilon}\|_2
+\ll_\epsilon N^{-\epsilon/3}.
+$$
+
+Multiplication by $x^\epsilon$ can only decrease the norm on $(0,1]$. On $(1,\infty)$ the unweighted tail is bounded by $x^{-1}\sum_{a>N}a^{-1-2\epsilon}\ll_\epsilon x^{-1}N^{-2\epsilon}$. At $\epsilon=1/4$ the norm error is $O(N^{-1/12})$. The constants here may depend on the fixed damping parameter. [Báez–Duarte, §2, Lemma 2.1 and Eq. (2.7)](https://arxiv.org/abs/math/0202141v2)
+
+**Poisson energy as the damping vanishes.** Put $s_0=1/2+it$ and write $\xi(s)=A(s)\zeta(s)$, where $A(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$. Set $\Xi(z)=\xi(1/2+iz)$. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) places all zeros of $\Xi$ on the real axis. Pairing opposite zeros gives the Hadamard product $\Xi(0)\prod_{\gamma>0}(1-z^2/\gamma^2)^{m_\gamma}$, with distinct positive zero ordinates $\gamma$ and analytic multiplicities $m_\gamma$. The product converges locally uniformly because $\sum_{\gamma>0}m_\gamma/\gamma^2<\infty$. The quotient
+
+$$
+B_\epsilon(z)=\frac{\Xi(z-i\epsilon)}{\Xi(z+i\epsilon)}
+$$
+
+is analytic and bounded in modulus by one in the upper half-plane. Each real zero lies at least as far from $z+i\epsilon$ as from $z-i\epsilon$, so each paired factor has this bound. On the real boundary conjugation symmetry gives $|B_\epsilon(t)|=1$. For $P_a(t)=a/[\pi(t^2+a^2)]$ and $a>0$, apply the Poisson formula to the bounded harmonic function $\Re B_\epsilon$ to obtain
+
+$$
+\int_{\mathbb R}|1-B_\epsilon(t)|^2P_a(t)\,dt
+=2(1-\Re B_\epsilon(ia)).
+$$
+
+At $a=1/2$, functional symmetry gives the right side as $2(1-\xi(1-\epsilon)/\xi(1+\epsilon))=4\epsilon\,\xi'(1)/\xi(1)+O(\epsilon^2)$. The weighted error has Mellin readout $\mathcal M\bigl(x^{-\epsilon}f_{2\epsilon}+\chi\bigr)(s_0)=(1-\overline{B_\epsilon(t)}Q_\epsilon(t))/s_0$, where $Q_\epsilon(t)=A(s_+)s_0/(A(s_-)s_-)$.
+On the fixed strip $1/4\le\Re s\le3/4$, the Gamma logarithmic derivative gives $|A'(s)/A(s)|\ll\log(2+|\Im s|)$. Integrating along the horizontal segment and estimating the exponential difference gives $|Q_\epsilon(t)-1|\ll\epsilon\log(2+|t|)(2+|t|)^{C\epsilon}$ for a constant $C$. For sufficiently small $\epsilon$, the norm of $(Q_\epsilon-1)/s_0$ in $L^2(dt/(2\pi))$ is $O(\epsilon)$. Since $dt/(2\pi|s_0|^2)=P_{1/2}(t)\,dt$, removing $Q_\epsilon$ gives the Poisson energy above. The cross term is $O(\epsilon^{3/2})$, so
+
+$$
+\|x^{-\epsilon}f_{2\epsilon}+\chi\|_2^2
+=4\frac{\xi'(1)}{\xi(1)}\epsilon+O(\epsilon^{3/2})
+=2(2+\gamma_{\mathrm E}-\log(4\pi))\epsilon+O(\epsilon^{3/2}).
+$$
+
+The last equality expands $\zeta(s)$ and $A(s)$ at $s=1$ and uses $\Gamma'(1/2)/\Gamma(1/2)=-\gamma_{\mathrm E}-2\log2$, with Euler's constant $\gamma_{\mathrm E}$.
+
+**The unweighted error records multiplicity.** The finite unweighted Mellin transform uses $\sum_{a\le N}\mu(a)a^{-s_0-2\epsilon}$, which converges pointwise to $1/\zeta(s_0+2\epsilon)$ by the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the convergence criterion for the Möbius Dirichlet series in $\Re s>1/2$. Fixed-damping $L^2$ convergence identifies the unweighted error transform as $(1-\zeta(s_0)/\zeta(s_0+2\epsilon))/s_0$. Completion writes the zeta ratio as $\overline{B_\epsilon(t+i\epsilon)}A(s_0+2\epsilon)/A(s_0)$. For small $\epsilon$, the same logarithmic derivative estimate bounds the norm error of removing the $A$ ratio by $O(\epsilon)$.
+
+Let $\mathcal Z$ be the set of distinct signed zero ordinates and put $c_m=\binom{2m}{m}/4^m$. Apply the Poisson formula to $B_\epsilon(\,\cdot+i\epsilon)$ and use the paired product for its squared modulus. This gives
+
+$$
+\begin{aligned}
+\int_{\mathbb R}|1-B_\epsilon(t+i\epsilon)|^2P_a(t)\,dt
+&=2\left(1-\frac{\Xi(ia)}{\Xi(i(a+2\epsilon))}\right)\\
+&\quad-\int_{\mathbb R}\left[1-\prod_{\gamma\in\mathcal Z}
+\left(\frac{(t-\gamma)^2}{(t-\gamma)^2+4\epsilon^2}\right)^{m_\gamma}\right]P_a(t)\,dt.
+\end{aligned}
+$$
+
+Termwise logarithmic differentiation of the product shows that the coefficient of $\epsilon$ in the first term is $4\partial_a\log\Xi(ia)=4\pi\sum_{\gamma\in\mathcal Z}m_\gamma P_a(\gamma)$. In the second term, a single zero of multiplicity $m$ contributes
+$2P_a(\gamma)\int_{\mathbb R}[1-(u^2/(1+u^2))^m]\,du=4\pi m c_m P_a(\gamma)$
+to the coefficient. This follows by taking $t=\gamma+2\epsilon u$, using dominated convergence, and integrating by parts. For finitely many distinct ordinates the contributions add. For each pair, at least one distance from $t$ is at least half their separation. The corresponding factor's loss is $O(\epsilon^2)$, whose product with the other loss integrates to $O(\epsilon^3)$.
+
+For the infinite tail, bound the product loss by the sum of the individual losses, using $1-(1-u)^m\le mu$. Poisson convolution $P_a*P_{2\epsilon}=P_{a+2\epsilon}$ bounds the tail integral divided by $\epsilon$ by $2\pi\sum_{\gamma\,\mathrm{in\ the\ tail}}m_\gamma P_{a+2\epsilon}(\gamma)$. For small $\epsilon$ a constant times the summable $m_\gamma P_a(\gamma)$ dominates each summand. We can therefore take the limit for a finite set of ordinates and then send the cutoff to infinity. Subtract the coefficients at $a=1/2$ and transfer back through Mellin–Plancherel to obtain
+
+$$
+\|f_{2\epsilon}+\chi\|_2^2
+=2\epsilon\sum_{\gamma\in\mathcal Z}
+\frac{m_\gamma(1-c_{m_\gamma})}{\gamma^2+1/4}+o(\epsilon).
+$$
+
+The ratio of the unweighted to weighted leading coefficients is the average of $1-c_{m_\gamma}$ with weights proportional to $m_\gamma/(\gamma^2+1/4)$. Since $c_1=1/2$ and $c_m$ strictly decreases, the ratio is at least $1/2$, with equality exactly when all nontrivial zeros are simple. The truncation rate and the two small-damping coefficients are manual derivations. [Derivation and review record](https://github.com/the-omega-institute/trureturing-books/issues/4665)
 
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="Zero-Tail Balancing and Preservation of the First-Li Rate (Manual derivation)"}
 The upper tail can be removed exactly, but convergence to zero and a sharp rate require separate checks. Use the notation of [@prop-ch34-nyman-beurling-frozen-facts]. For $N\ge1$ and real coefficients $c=(c_1,\ldots,c_N)$, put
@@ -391,7 +459,7 @@ A Jensen disk estimate first bounds the multiplicity sum in the same window with
 :::
 
 ::: {.remark #rem-appm-burnol-li-multiplicity-penalty title="The Burnol–Li Multiple-Zero Penalty and Subsequence Rates (Literature and manual derivation)"}
-Use the full-space distance $d_N$ from [@prop-ch34-nyman-beurling-frozen-facts]. First use the externally verified RH ([@conj-riemann-hypothesis]). Let $\mathcal Z$ be the set of distinct nontrivial zeros, including both signs of the imaginary part, and let $m_\rho\ge1$ be the analytic multiplicity. The frozen mass identity in items 2–3 of [@prop-ch34-li-sagitta-frozen], together with $\rho(1-\rho)=|\rho|^2$, gives the manual consequence
+Use the full-space distance $d_N$ from [@prop-ch34-nyman-beurling-frozen-facts]. Apply the frozen theorem [@conj-riemann-hypothesis]. Let $\mathcal Z$ be the set of distinct nontrivial zeros, including both signs of the imaginary part, and let $m_\rho\ge1$ be the analytic multiplicity. The frozen mass identity in items 2–3 of [@prop-ch34-li-sagitta-frozen], together with $\rho(1-\rho)=|\rho|^2$, gives the manual consequence
 
 $$
 C_{\mathrm{Li}}:=2\lambda_1
@@ -504,7 +572,7 @@ $$
 \end{aligned}
 $$
 
-The series comparison retains $f_2(H)$ and hence the entire first window; zeros exactly at $H$ belong only to the finite part. We have $W_H=O(\log^2 H/H)\to0$, and this tail bound requires no critical-line localization. There are only finitely many distinct zeros at bounded height, so both the total squared-multiplicity sum and $E$ are finite real numbers. Under the RH localization used above, the Burnol–Li decomposition therefore becomes an equality of convergent series, $\sum_{\rho\in\mathcal Z}m_\rho^2/|\rho|^2=C_{\mathrm{Li}}+E$.
+The series comparison retains $f_2(H)$ and hence the entire first window; zeros exactly at $H$ belong only to the finite part. We have $W_H=O(\log^2 H/H)\to0$, and this tail bound requires no critical-line localization. There are only finitely many distinct zeros at bounded height, so both the total squared-multiplicity sum and $E$ are finite real numbers. Using the critical-line localization above, the Burnol–Li decomposition therefore becomes an equality of convergent series, $\sum_{\rho\in\mathcal Z}m_\rho^2/|\rho|^2=C_{\mathrm{Li}}+E$.
 
 If $E_H:=\sum_{|\operatorname{Im}\rho|\le H}m_\rho(m_\rho-1)/|\rho|^2$, then $E_H\le E\le E_H+W_H$. For example, for integers $k\ge2$, the inequality $\ell_{2^k}<k+1$ gives
 
@@ -551,7 +619,7 @@ $$
 
 The multiplicity-preserving reflection $\rho\mapsto1-\bar\rho$ exchanges $A,B$, so $\sum_\rho m_\rho/B=S_1$. The frozen `HasSum` makes the complex Li series absolutely convergent; the nonnegative series on the right is also dominated by $\frac12\sum_\rho m_\rho(A^{-1}+B^{-1})=S_1$. Summing and taking real parts gives $S_1-C_{\mathrm{Li}}=D_{\mathrm{off}}$; adding $S_2-S_1=E$ gives the second identity. $\square$
 
-Thus $D_{\mathrm{off}}=0$ exactly when every nontrivial zero is on the critical line, whereas $E=0$ exactly when every zero is simple. Equality $S_2=C_{\mathrm{Li}}$ holds if and only if both conditions hold; under the RH already used in the text, the remaining gap is precisely $E$. This separates an independent localization mechanism from the subsequent simplicity problem, without proving equality.
+Thus $D_{\mathrm{off}}=0$ exactly when every nontrivial zero is on the critical line, whereas $E=0$ exactly when every zero is simple. Equality $S_2=C_{\mathrm{Li}}$ holds if and only if both conditions hold; by the critical-line theorem, the remaining gap is precisely $E$. This separates an independent localization mechanism from the subsequent simplicity problem, without proving equality.
 
 The decomposition also retains finite certificates. For any $H\ge4$, let $F_H$ be the complete finite set of all zeros with $|\operatorname{Im}\rho|\le H$, with their actual multiplicities, and let $E_H,D_{\mathrm{off},H}$ be the corresponding truncations. Both $F_H$ and its complement are reflection invariant, and the real Li kernel above is positive, so
 
@@ -662,7 +730,7 @@ Hence $\varepsilon<Q(\delta,T)$ confines every zero up to that height to $|\oper
 
 These are manual consequences of the decomposition above, not separately checked in Lean. They do not supply $\Delta\le\varepsilon$; evaluating a finite part still requires a complete zero table, actual analytic multiplicities and a tail bound covering the remaining zeros. An arbitrary sublist that is not closed under reflection and conjugation cannot stand in for these complete orbits.
 
-**Trial sequences first localize zeros, then constrain multiplicity (manual consequence).** This paragraph does not assume external RH. Let integers $N_j\ge2$ tend to infinity, let $v_j\in V_{N_j}$, and suppose $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. If a real $\varepsilon\ge0$ satisfies
+**Trial sequences first localize zeros, then constrain multiplicity (manual consequence).** This argument derives zero localization independently. Let integers $N_j\ge2$ tend to infinity, let $v_j\in V_{N_j}$, and suppose $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. If a real $\varepsilon\ge0$ satisfies
 
 $$
 A:=\liminf_{j\to\infty}U_j\log N_j\le C_{\mathrm{Li}}+\varepsilon<\infty,
@@ -752,7 +820,7 @@ Each finite-scale loss is at most $\sigma/4$, and this form also covers $\mathca
 :::
 
 ::: {.problem #prob-appm-nyman-first-li-subsequence-rate title="A Trial Subsequence Attaining the First Li Mass"}
-Without invoking external RH or assuming $\zeta'(\rho)\ne0$ or a negative derivative-moment estimate that presupposes it, construct $N_j\to\infty$, $v_j\in V_{N_j}$ and full-space error bounds $U_j$ such that $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$. By [@rem-appm-burnol-li-multiplicity-penalty], this already implies both RH localization and Simple Zeros, while requiring less than the full asymptotic $d_N^2\sim C_{\mathrm{Li}}/\log N$ at every dimension. This book supplies no such construction.
+Without invoking the frozen theorem [@conj-riemann-hypothesis] or assuming $\zeta'(\rho)\ne0$ or a negative derivative-moment estimate that presupposes it, construct $N_j\to\infty$, $v_j\in V_{N_j}$ and full-space error bounds $U_j$ such that $\liminf_jU_j\log N_j\le C_{\mathrm{Li}}$. By [@rem-appm-burnol-li-multiplicity-penalty], this already implies both RH localization and Simple Zeros, while requiring less than the full asymptotic $d_N^2\sim C_{\mathrm{Li}}/\log N$ at every dimension. This book supplies no such construction.
 :::
 
 The remaining window and spectral-perturbation proofs are organized by their arithmetic objects:

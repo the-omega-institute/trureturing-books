@@ -1,6 +1,6 @@
 # 附录 B 受控术语词典、六层证据总账与实时形式化统计
 
-本附录为《OMEGA 统一》（`OMEGA//UNIFY`）全书五卷十五章提供四份核心速查总表：全书受控中英术语与数学符号词典、六层认识论证据分层总账、交互实验室 `OMEGA//UNIFY` 与九幅双语定制静态图索引，以及基于所钉 `trureturing@dev` 提交 [{commit}](trureturing:) 在构建时实时生成的全书形式化验证统计。上游复算仓库结构、`ShellProjection.lean` 与 34 支代表性脚本索引见 [附录 A](appendix-a.md)。
+本附录为《OMEGA 统一》（`OMEGA//UNIFY`）全书五卷十五章提供四份核心速查总表：全书受控中英术语与数学符号词典、六层认识论证据分层总账、双座五卡交互实验室 `OMEGA//UNIFY`（`behrend-unification-lab`）与 `OMEGA//UNIFY-BRIDGE`（`omega-unification-taiji-hexagram-rh-bridge-lab`）及九幅双语定制静态图索引，以及基于所钉 `trureturing@dev` 提交 [{commit}](trureturing:) 在构建时实时生成的全书形式化验证统计。上游复算仓库结构、`ShellProjection.lean` 与 34 支代表性脚本索引见 [附录 A](appendix-a.md)。
 
 ## B.1 受控双语术语与核心符号词典 {#sec-ou-appb-glossary}
 
@@ -47,11 +47,7 @@
 指标 $\iota=(\ell,\iota_\ell)$ 遍历 `PrimePadicIso`：$\ell$ 为素数，$\iota_\ell:\mathbb C\simeq\overline{\mathbb Q}_\ell$ 为域同构。库中的 [`HeightLe(c,z)`](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe) 表示存在 $H\ne0$、$\alpha\in\mathbb R$、$e:\mathbb N\to\mathbb R$，使
 
 $$
-\begin{aligned}
-|\sigma H|&\le e^\alpha&& (\sigma\in\operatorname{Aut}\mathbb C),\\
-|\iota_\ell(H z_\iota)|_\ell&\le e^{e_\ell}&& (\text{每个 }\iota),\\
-\alpha+\sum_{\substack{\ell<M\\\ell\ \mathrm{prime}}}e_\ell&\le c&& (M\text{ 充分大}).
-\end{aligned}
+\begin{aligned} |\sigma H|&\le e^\alpha&& (\sigma\in\operatorname{Aut}\mathbb C),\\ |\iota_\ell(H z_\iota)|_\ell&\le e^{e_\ell}&& (\text{每个 }\iota),\\ \alpha+\sum_{\substack{\ell<M\\\ell\ \mathrm{prime}}}e_\ell&\le c&& (M\text{ 充分大}). \end{aligned}
 $$
 
 $e_\ell$ 不要求非负。例如常值族 $z_\iota=2$ 可取 $H=1/2$、$\alpha=-\log2$、$e_\ell=0$，得到负的高度上界（手工代入，`ARGUED`）。乘积公式的非负性适用于下面的恒等族 $1$。
@@ -71,8 +67,7 @@ $e_\ell$ 不要求非负。例如常值族 $z_\iota=2$ 可取 $H=1/2$、$\alpha=
 则
 
 $$
-\operatorname{HeightLe}\left(\alpha+2\delta+kg,
-\left(\frac{\nu_{\theta(\iota)}^2}{\nu_o^2}\right)_\iota\right).
+\operatorname{HeightLe}\left(\alpha+2\delta+kg,\left(\frac{\nu_{\theta(\iota)}^2}{\nu_o^2}\right)_\iota\right).
 $$
 
 此外，对任意实数 $c$，$\operatorname{HeightLe}(c,1)\Rightarrow0\le c$。
@@ -93,20 +88,13 @@ $$
 `heightLe_volume_rows` 用粗行补成基，再调用上述行列式界；`heightLe_volume_ratio_sq` 则汇总各次提升的高度界。对满足完整 `IsFitFamily` 条件的辅助扭曲，非零体积比 $Z_\iota=\mathfrak z(\theta_\iota)/\mathfrak z(1)$ 满足
 
 $$
-\begin{aligned}
-\operatorname{HeightLe}(V+2\delta+Db,Z),\\
-\operatorname{HeightLe}(2D(2B-h),Z^{-2}).
-\end{aligned}
+\begin{aligned} \operatorname{HeightLe}(V+2\delta+Db,Z),\qquad \operatorname{HeightLe}(2D(2B-h),Z^{-2}). \end{aligned}
 $$
 
 [高度在乘积中相加](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.mul)，[平方使上界加倍](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.pow)。由 $Z^2Z^{-2}=1$，乘积公式给出
 
 $$
-\begin{aligned}
-0&\le2(V+2\delta+Db)+2D(2B-h),\\
-D(h-2B-b)&\le V+2\delta,\\
-D(h-3B)&\le V+2\delta\qquad(b\le B).
-\end{aligned}
+\begin{aligned} 0&\le2(V+2\delta+Db)+2D(2B-h),\qquad D(h-2B-b)\le V+2\delta,\qquad D(h-3B)\le V+2\delta\quad(b\le B). \end{aligned}
 $$
 
 最后一行就是 `integral_forms_long` 的“整形式必须长”。这两个高度输入与 Theorem C 的完整应用在此属于外部源码证据，不沿用上方定理盒的徽章。即使最终只取经典 $\zeta$，原证明仍构造带合适同余与分母界的辅助扭曲、控制单次提升的 Hecke 特殊值比，并支付补基与归一化代价；目标狄利克雷特征取平凡并不会自动删除它们。
@@ -927,12 +915,7 @@ $$
 设 $P$ 满足原库的完整参数条件，固定层 $s$、素数 $p$ 及到 $\mathbb C_p$ 的局部嵌入，且 $\chi_d(p)\ne1$。指标为 $X=\Phi_s\times\{*\}$；$|\alpha|=\sum_x\alpha_x$。取 $\Theta\in P.\operatorname{thetaProducts}(s,1,1,\{*\})$ 且 $\Theta(0)=1$，非负函数 $N$ 定义在 $X$ 上的多重指标上。假设 `IsCarriedBy(N,1,Θ)` 与 `IsCarriedBy(N,5,Θ⁻¹)`：对 $H=\Theta$ 或 $\Theta^{-1}$ 的每个系数 $H_\alpha$，可将 $\alpha$ 分成相应的 $1$ 或 $5$ 份，使各份 $N$ 值之积至少为 $|H_\alpha|_p$。给定多重指标 $n$ 与 $i,y:\Phi_s\to\mathbb N$，假设库中的完整 `IsFrobPacking(p,n,i,y)` 条件成立（将 $n_\sigma=n_{(\sigma,*)}$ 识别）。则存在 $b,\tau\le n$ 及六个多重指标 $\alpha_1,\ldots,\alpha_6$，满足
 
 $$
-\begin{aligned}
-|b|&=\sum_\sigma y_\sigma(p^{i_\sigma}+1),\\
-|\tau|&=\sum_\sigma y_\sigma,\qquad\sum_{j=1}^6\alpha_j=b,\\
-\prod_{j=1}^6N(\alpha_j)&\ge
-p^{(1-1/(p-1))|\tau|+\rho_p|b|+\sum_{x\in X}v_p(\tau_x!)}.
-\end{aligned}
+\begin{aligned} |b|&=\sum_\sigma y_\sigma(p^{i_\sigma}+1),\qquad |\tau|=\sum_\sigma y_\sigma,\qquad\sum_{j=1}^6\alpha_j=b,\qquad \prod_{j=1}^6N(\alpha_j)\ge p^{(1-1/(p-1))|\tau|+\rho_p|b|+\sum_{x\in X}v_p(\tau_x!)}. \end{aligned}
 $$
 :::
 
@@ -954,9 +937,9 @@ $$
 
 这个组合明确了算术估计要完成的任务；它本身没有补出新的 $M=1$ 算术上界。紧凑版的 [`entireL_ne_zero_of_primeError_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28)实际在相容的共同模数下处理全部特征：无零扭曲消掉留数和中的全部负项，而任一目标零点贡献正整数重数。Brox 的固定模数余项衰减作用于估计端，并不代替这一步非抵消选择。简单的是变换的极点，$m$ 仍可大于 $1$；因此这不证明零点单重性，也不把 Dirichlet 论证扩展为一般 Dedekind、Hecke 或 Artin GRH，更不构成独立于原算术证明的人类证明。
 
-## B.3 交互实验室与全书九幅静态图索引 {#sec-ou-appb-media-map}
+## B.3 双座交互实验室与全书九幅静态图索引 {#sec-ou-appb-media-map}
 
-本书配有一座交互三维与数值实验室 **`OMEGA//UNIFY`**（目录标识 `behrend-unification-lab`），以及 **9 幅双语定制语义静态图**（由 `books/omega-unification/figures/` 下的脚本按主题与印刷版统一配色角色生成：绿色与蓝色保留给 Lean 核验与零公理内核、紫色标记书面证明与精确证书及已证锐障、琥珀色标记当前模型选择、红色严格保留给开放前沿）。下表先列出交互实验室各张实验卡的部署位置与操控对象：
+本书配有两座交互三维与数值实验室——**`OMEGA//UNIFY`**（目录标识 `behrend-unification-lab`）与跨栈桥接收官工作台 **`OMEGA//UNIFY-BRIDGE`**（目录标识 `omega-unification-taiji-hexagram-rh-bridge-lab`）——以及 **9 幅双语定制语义静态图**（由 `books/omega-unification/figures/` 下的脚本按主题与印刷版统一配色角色生成：绿色与蓝色保留给 Lean 核验与零公理内核、紫色标记书面证明与精确证书及已证锐障、琥珀色标记当前模型选择、红色严格保留给开放前沿）。下表先列出两座交互实验室各张实验卡的部署位置与操控对象：
 
 | 实验室代号与实验卡 ID | 核心实验对象与实时读数 | 正文嵌入章 | 综合工作台入口 |
 | :--- | :--- | :---: | :---: |
@@ -965,6 +948,11 @@ $$
 | **`OMEGA//UNIFY`** · `clock-bands` | 共同算术钟前六项约束下的三高度带 $B$ 谱权浓缩（$>99.931\%$）与第七项 35 位码分离 | [第十二章](ch12-shared-arithmetic-clock.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `winding-ladder` | 529 面双钟作用的 $19 \to 21 \to 27 \to 31 \to 36 \to 105$ 绕数阶梯与单调权 $> 1/4$ 能隙 | [第十三章](ch13-winding-ladder-and-joint-vacuum.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `memory-rank` | 旧壳修正弦距截止 $D$ 滑动下的 $38 \to 19$ 三时钟最小辅助记忆秩阶梯与 $D = 392$ 对称槛 | [第十四章](ch14-624-channels-and-memory-rank.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `nyquist-projection-bridge` | 三维三元球平滑素旋子螺线（`1×` 零误差）对比平直切轴 $1 + x^2 = 1/\kappa$ 误差放大与 $\operatorname{Re}(\rho) = 1/2$ 投影桥 | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `four-step-gram-adelic-seesaw` | 正定格拉姆协体积、阿代尔乘积下界与尺度 $X = 64$ 处 $E_{64}(m) = 64/m + m$ 的 $m_* = 8$ 平方根拉锯锁定 | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `heap-equivalence-double-orthogonality` | 极小圆弧无源流群等价 $(a,b)\sim_\Omega(c,d)$、一次正交空间展开（$\kappa=1/2$）与两次正交时间闭合（$\kappa=0$） | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `taiji-clifford-hopf-s-arc` | 三维真太极 $\kappa_+ = \kappa_- = 1/2$ 克利福德环面、$\mathrm{Lk} = +1$ 霍普夫互锁与零 $\pi$ 太极 S 弧 $\frac{1}{2}+\frac{1}{2}\equiv 1$ | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `hexagram-mod4-gates-and-red-lines` | 64 卦双侧 $\Omega\text{-FRACTRAN}$ 模 4 门 `8 + 24 + 32 = 64` 分裂、$M_6 = 30{,}030$ 罗宾裕度与三大 `OPEN` 红线 | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
 
 下表逐一索引全书全部 **9 幅双语定制语义静态图**：
 

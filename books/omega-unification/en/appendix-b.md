@@ -1,6 +1,6 @@
 # Appendix B Controlled Glossary, Six-Tier Evidence Ledger, and Live Formalization Statistics
 
-This appendix provides four rapid-reference ledgers for `Omega Unification` (`OMEGA//UNIFY`): a controlled glossary and symbol dictionary across all five volumes, a six-tier epistemic evidence stratification ledger, an index of the `OMEGA//UNIFY` interactive laboratory and nine bespoke static figures, and live build-generated verification statistics compiled from the pinned `trureturing@dev` commit [{commit}](trureturing:). For the upstream replay repository layout, `ShellProjection.lean`, and the 34-script index, see [Appendix A](appendix-a.md).
+This appendix provides four rapid-reference ledgers for `Omega Unification` (`OMEGA//UNIFY`): a controlled glossary and symbol dictionary across all five volumes, a six-tier epistemic evidence stratification ledger, an index of the dual five-card interactive laboratories `OMEGA//UNIFY` (`behrend-unification-lab`) and `OMEGA//UNIFY-BRIDGE` (`omega-unification-taiji-hexagram-rh-bridge-lab`) alongside nine bespoke static figures, and live build-generated verification statistics compiled from the pinned `trureturing@dev` commit [{commit}](trureturing:). For the upstream replay repository layout, `ShellProjection.lean`, and the 34-script index, see [Appendix A](appendix-a.md).
 
 ## B.1 Controlled Glossary and Core Symbol Dictionary {#sec-ou-appb-glossary}
 
@@ -47,11 +47,7 @@ Every theorem, interval bound, effective construction, and open target across th
 The index $\iota=(\ell,\iota_\ell)$ ranges over `PrimePadicIso`: $\ell$ is prime and $\iota_\ell:\mathbb C\simeq\overline{\mathbb Q}_\ell$ is a field isomorphism. The library's [`HeightLe(c,z)`](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe) means that some $H\ne0$, $\alpha\in\mathbb R$, and $e:\mathbb N\to\mathbb R$ satisfy
 
 $$
-\begin{aligned}
-|\sigma H|&\le e^\alpha&& (\sigma\in\operatorname{Aut}\mathbb C),\\
-|\iota_\ell(H z_\iota)|_\ell&\le e^{e_\ell}&& (\text{every }\iota),\\
-\alpha+\sum_{\substack{\ell<M\\\ell\ \mathrm{prime}}}e_\ell&\le c&& (M\text{ sufficiently large}).
-\end{aligned}
+\begin{aligned} |\sigma H|&\le e^\alpha&& (\sigma\in\operatorname{Aut}\mathbb C),\\ |\iota_\ell(H z_\iota)|_\ell&\le e^{e_\ell}&& (\text{every }\iota),\\ \alpha+\sum_{\substack{\ell<M\\\ell\ \mathrm{prime}}}e_\ell&\le c&& (M\text{ sufficiently large}). \end{aligned}
 $$
 
 The $e_\ell$ need not be nonnegative. For example, the constant family $z_\iota=2$ admits $H=1/2$, $\alpha=-\log2$, and $e_\ell=0$, giving a negative height bound (manual substitution, `ARGUED`). The product formula's nonnegativity applies to the constant family $1$ below.
@@ -71,8 +67,7 @@ Let $W$ be a finite-dimensional complex inner-product space, $x:S\to W$ a basis 
 Then
 
 $$
-\operatorname{HeightLe}\left(\alpha+2\delta+kg,
-\left(\frac{\nu_{\theta(\iota)}^2}{\nu_o^2}\right)_\iota\right).
+\operatorname{HeightLe}\left(\alpha+2\delta+kg,\left(\frac{\nu_{\theta(\iota)}^2}{\nu_o^2}\right)_\iota\right).
 $$
 
 Also, for every real $c$, $\operatorname{HeightLe}(c,1)\Rightarrow0\le c$.
@@ -93,20 +88,13 @@ Use the untwisted Gram determinant as the auxiliary number; the basis and inject
 `heightLe_volume_rows` completes the family to a basis with crude rows and invokes the determinant bound above; `heightLe_volume_ratio_sq` combines the single-lift height bounds. For auxiliary twists satisfying the full `IsFitFamily` conditions, the nonzero volume ratios $Z_\iota=\mathfrak z(\theta_\iota)/\mathfrak z(1)$ satisfy
 
 $$
-\begin{aligned}
-\operatorname{HeightLe}(V+2\delta+Db,Z),\\
-\operatorname{HeightLe}(2D(2B-h),Z^{-2}).
-\end{aligned}
+\begin{aligned} \operatorname{HeightLe}(V+2\delta+Db,Z),\qquad \operatorname{HeightLe}(2D(2B-h),Z^{-2}). \end{aligned}
 $$
 
 [Height bounds add in products](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.mul), and [squaring doubles the bound](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.pow). Since $Z^2Z^{-2}=1$, the product formula gives
 
 $$
-\begin{aligned}
-0&\le2(V+2\delta+Db)+2D(2B-h),\\
-D(h-2B-b)&\le V+2\delta,\\
-D(h-3B)&\le V+2\delta\qquad(b\le B).
-\end{aligned}
+\begin{aligned} 0&\le2(V+2\delta+Db)+2D(2B-h),\qquad D(h-2B-b)\le V+2\delta,\qquad D(h-3B)\le V+2\delta\quad(b\le B). \end{aligned}
 $$
 
 The last line is `integral_forms_long`: integral forms are long. The two height inputs and the full application of Theorem C are external source evidence here; they do not inherit the theorem box's badge. Even when the final target is classical $\zeta$, the existing proof still constructs auxiliary twists with suitable congruence and denominator bounds, controls single-lift Hecke special-value ratios, and pays basis-completion and normalization costs. Taking the target Dirichlet character to be trivial does not automatically remove these inputs.
@@ -927,12 +915,7 @@ This joins the local splitting repair to the analytic selection without assuming
 Let $P$ satisfy the library's original full parameter conditions. Fix a layer $s$, a prime $p$, and a local embedding into $\mathbb C_p$, with $\chi_d(p)\ne1$. The index set is $X=\Phi_s\times\{*\}$; write $|\alpha|=\sum_x\alpha_x$. Take $\Theta\in P.\operatorname{thetaProducts}(s,1,1,\{*\})$ with $\Theta(0)=1$, and a nonnegative function $N$ on multi-indices over $X$. Assume `IsCarriedBy(N,1,Θ)` and `IsCarriedBy(N,5,Θ⁻¹)`: for every coefficient $H_\alpha$ of $H=\Theta$ or $\Theta^{-1}$, respectively, $\alpha$ splits into $1$ or $5$ parts whose $N$ values have product at least $|H_\alpha|_p$. Given a multi-index $n$ and $i,y:\Phi_s\to\mathbb N$, assume the library's full `IsFrobPacking(p,n,i,y)` conditions, identifying $n_\sigma=n_{(\sigma,*)}$. Then there are $b,\tau\le n$ and six multi-indices $\alpha_1,\ldots,\alpha_6$ such that
 
 $$
-\begin{aligned}
-|b|&=\sum_\sigma y_\sigma(p^{i_\sigma}+1),\\
-|\tau|&=\sum_\sigma y_\sigma,\qquad\sum_{j=1}^6\alpha_j=b,\\
-\prod_{j=1}^6N(\alpha_j)&\ge
-p^{(1-1/(p-1))|\tau|+\rho_p|b|+\sum_{x\in X}v_p(\tau_x!)}.
-\end{aligned}
+\begin{aligned} |b|&=\sum_\sigma y_\sigma(p^{i_\sigma}+1),\qquad |\tau|=\sum_\sigma y_\sigma,\qquad\sum_{j=1}^6\alpha_j=b,\qquad \prod_{j=1}^6N(\alpha_j)\ge p^{(1-1/(p-1))|\tau|+\rho_p|b|+\sum_{x\in X}v_p(\tau_x!)}. \end{aligned}
 $$
 :::
 
@@ -954,9 +937,9 @@ For real $\beta<x<1$, the same zero-free twist gives $r_{d,1}(x)=m_1(x)/(x(1-x))
 
 This combination identifies the task for an arithmetic estimate; it does not supply a new arithmetic bound at $M=1$. The compact edition's [`entireL_ne_zero_of_primeError_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28) handles all characters at a compatible common modulus: the zero-free twists remove every negative term in the residue sum, while any target zero contributes a positive integer multiplicity. Brox's fixed-modulus remainder decay acts on the estimate and does not replace this noncancellation choice. The transform pole is simple even when $m>1$. This therefore does not prove simplicity of zeros, extend the Dirichlet argument to general Dedekind, Hecke, or Artin GRH, or constitute a human proof independent of the original arithmetic argument.
 
-## B.3 Interactive Laboratory and Nine-Figure Visual Media Index {#sec-ou-appb-media-map}
+## B.3 Dual Interactive Laboratories and Nine-Figure Visual Media Index {#sec-ou-appb-media-map}
 
-The monograph is paired with an interactive laboratory, **`OMEGA//UNIFY`** (directory ID `behrend-unification-lab`), and **9 bespoke bilingual static figures** generated from semantic scripts under `books/omega-unification/figures/` following the repository's unified color-role contract (green and blue reserved for Lean-verified and axiom-free anchors, purple for written proofs, computational certificates, and proved sharp obstructions, amber for active model choices, and red reserved strictly for open problems). The first table indexes the individual experiment cards:
+The monograph is paired with two interactive laboratories—**`OMEGA//UNIFY`** (directory ID `behrend-unification-lab`) and the cross-stack capstone workbench **`OMEGA//UNIFY-BRIDGE`** (directory ID `omega-unification-taiji-hexagram-rh-bridge-lab`)—alongside **9 bespoke bilingual static figures** generated from semantic scripts under `books/omega-unification/figures/` following the repository's unified color-role contract (green and blue reserved for Lean-verified and axiom-free anchors, purple for written proofs, computational certificates, and proved sharp obstructions, amber for active model choices, and red reserved strictly for open problems). The first table indexes the experiment cards in both laboratories:
 
 | Laboratory Code & Preset Card ID | Interactive Subject & Live Readouts | Embedded Chapter | Full Workbench |
 | :--- | :--- | :---: | :---: |
@@ -965,6 +948,11 @@ The monograph is paired with an interactive laboratory, **`OMEGA//UNIFY`** (dire
 | **`OMEGA//UNIFY`** · `clock-bands` | Three-band spectral weight concentration ($>99.931\%$) under six clock inputs and 35-bit seventh-code separation | [Ch 12](ch12-shared-arithmetic-clock.md) | [Ch 15](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `winding-ladder` | 529-triangle dual-clock winding ladder ($19 \to 21 \to 27 \to 31 \to 36 \to 105$) and the $> 1/4$ monotone gap | [Ch 13](ch13-winding-ladder-and-joint-vacuum.md) | [Ch 15](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `memory-rank` | Three-clock minimum auxiliary rank staircase ($38 \to 19$) versus old-shell squared-chord cutoff $D$ and the $D = 392$ symmetric floor | [Ch 14](ch14-624-channels-and-memory-rank.md) | [Ch 15](ch15-unified-verdict-and-open-roadmap.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `nyquist-projection-bridge` | Smooth 3D ternion prime-rotor coil (`1×` zero drift) vs. flat tangent $1 + x^2 = 1/\kappa$ error blowup and the $\operatorname{Re}(\rho) = 1/2$ bridge | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `four-step-gram-adelic-seesaw` | Definite Gram covolume, Adelic product floor, and the $X = 64$ square-root seesaw saddle $E_{64}(m) = 64/m + m$ at $m_* = 8$ | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `heap-equivalence-double-orthogonality` | Origin-free heap arc equivalence $(a,b)\sim_\Omega(c,d)$, $\perp^1$ spatial slice ($\kappa=1/2$), and $\perp^2$ causal time beat ($\kappa=0$) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `taiji-clifford-hopf-s-arc` | 3D *Taiji* $\kappa_+ = \kappa_- = 1/2$ Clifford torus, $\mathrm{Lk} = +1$ Hopf-linked fish-eyes, and $\pi$-free S-arc $\frac{1}{2}+\frac{1}{2}\equiv 1$ | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `hexagram-mod4-gates-and-red-lines` | `8 + 24 + 32 = 64` bilateral $\Omega\text{-FRACTRAN}$ mod-$4$ gate split, $M_6 = 30{,}030$ Robin margin, and three `OPEN` red lines | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
 
 The second table maps all **9 bespoke bilingual static figures** across the Prelude and Volumes I–V:
 
