@@ -614,6 +614,26 @@ $$
 
 The constant also depends on the fixed jump shape and $\eta$. The jump rate and carrier in the construction are set for the chosen experimental bandwidth. Thus both the power of $B$ and the Gaussian decay in the edge estimate are attainable together in a single direct-versus-broken experiment under the second-moment constraint.
 
+#### 3.4.1.1.9.5.10.6 How many split points test one orthogonal step against two? {#ou-split-fraction-resolution}
+
+`ARGUED` Fix the clock time $h$ of a direct path. A split fraction $x$ gives the legs times $hx$ and $h(1-x)$. Write $d_g(P,Q)=\|G_g*(P-Q)\|_2$ for the distance between readouts smoothed by a Gaussian of variance $g>0$. Suppose an independent calibration of the clock family gives $d_g(K_u,K_v)\le C|u-v|^\alpha$ for $u,v\in[0,T]$, with $0<\alpha\le1$. Test fractions on a grid containing both endpoints with maximum spacing $\delta$. If each tested broken path lies within $E_h$ of the direct path, including measurement error, then
+
+$$
+\sup_{0\le x\le1}d_g(K_h,K_{hx}*K_{h(1-x)})
+\le E_h+2C(h\delta/2)^\alpha .
+$$
+
+Take the nearest grid point $y$. In the broken-path convolution, change the duration of each leg in turn from its value at $x$ to its value at $y$. Convolution by the common probability law contracts the $L^2$ distance at each step. Each duration changes by at most $h\delta/2$. Thus at this total time a mesh of spacing $\delta=O(h^{q/\alpha-1})$ suffices to extend an $O(h^q)$ node error to every split, for $q>1$.
+
+A variance perturbation tests this exponent on a uniform grid. Take $N\ge4$ and $\delta=1/N$. Choose a cell in $[h/4,3h/4]$ in clock time, let $t_0$ be its midpoint and put $r=h\delta/2$. Use independent centered Gaussian displacements on the legs, with candidate variance function
+
+$$
+v(t)=Dt/2+A(1-|t-t_0|/r)_+,\qquad
+A=c\min(h,r^\alpha),\qquad 0<c\le D/8 .
+$$
+
+Here $D>0$. On the support of the bump, $t\ge h/4$, so $v(t)\le Dt$ throughout. The bump varies by at most $A\min(1,|u-v|/r)$. A smoothed Gaussian density has a uniformly bounded $L^2$ derivative in the variance for variances at least $g$. Thus these clocks admit a common Hölder bound independent of $h,N$. Every grid split uses two durations outside the open bump, as does the direct path, and their readouts agree exactly. At the split $t_0/h$ the broken path gains at least $A$ in variance over the direct path. On the frequency interval $[1,2]$ the mean value theorem in the variance gives a smoothed amplitude difference of at least $A e^{-2(g+DT)}/2$. By Plancherel, the readout distance is at least a positive constant depending only on $g,D,T$ times $A$. Uniform $O(h^q)$ certification at an individual total time therefore requires the stated spacing order for uniform fraction grids. This construction selects a candidate clock for each total time. Extending the certificate to other total times requires corresponding observations or calibration.
+
 ### 3.4.1.1.9.5.11 Can one clock-only spinor fit both orders of the legs? {#ou-order-erased-spinor-gap}
 
 `ARGUED` In the [continuous calibration of native orthogonal directions](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock), make turns about the coordinate axes $i,j$ with positive acute spinor angles $a,b$. From the identity the two orders give $Q_\pm=e^{ia}e^{jb},e^{jb}e^{ia}$. Both have real part $C=\cos a\cos b$ and hence both direct arcs from the identity have clock time $h=-\log C$. Now ask for one order-independent direct prediction fitting both **signed endpoints**, with real part also equal to $C$. The least possible maximum chord error is
