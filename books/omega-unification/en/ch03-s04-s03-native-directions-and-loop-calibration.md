@@ -528,6 +528,20 @@ On integration by parts the jumps of the window slope at $-d,0,d$ are $1,-2\cosh
 
 Suppose each real sample has absolute error at most $\delta$, with calibrated gain, $Z$, and background integral. The statistic's error is bounded by $(2Z/\eta)[1+\cosh(\eta d)]\delta$. The error intervals for an empty window and a centered single atom are strictly separated when $\delta<\Lambda(m)\tanh(\eta d/2)/(4Z\sqrt m)$. This is the threshold for this statistic when the three errors may independently take either sign. A finite experiment also requires realizing the prescribed lags for the three samples.
 
+`MODEL` Vary when the arithmetic draw is made in the same rectangle program. Let $s_j$ be the signed lag accumulated over block $j$. A single zero ordinate retained throughout gives the terminal reading $F_\eta(\sum_j s_j)$. One draw shared within each block and refreshed independently between blocks gives $\prod_jF_\eta(s_j)$, since each block accumulates one phase conditional on its ordinate. Both readings use the same normalized positive spectrum.
+
+`ARGUED` Write $c_\eta=\lim_{x\to0}(1-F_\eta(x))/(|x|\log(1/|x|))>0$, as given by the full centered Poisson cusp. For an increasingly fine partition suppose $V=\sum_j|s_j|$ tends to a finite positive value and $\max_j|s_j|\to0$. Discard zero blocks and put $\omega_j=|s_j|/V$. Then
+
+$$
+\frac{-\log\!\left(\prod_j F_\eta(s_j)\right)}
+ {V\,H(\omega)}\longrightarrow c_\eta,\qquad
+H(\omega)=\sum_j\omega_j\log(1/\omega_j).
+$$
+
+Indeed, the factors are positive near one, and $-\log F_\eta(x)\sim c_\eta|x|\log(1/|x|)$ has a uniform relative error bound on a shrinking window. Also $\sum_j|s_j|\log(1/|s_j|)=V[H(\omega)-\log V]$ and $H(\omega)\geq\log(1/\max_j\omega_j)\to\infty$. These relations give the limit.
+
+For example, at fixed aspect ratio and fixed total logarithmic time take each of the $N$ laps as an independent block. When the total absolute lag tends to $V_*>0$, the reading is $N^{-c_\eta V_*+o(1)}$. Reversing every other lap in an even-length sequence gives exactly one for a single ordinate retained throughout, while refreshing at each lap still gives this decay. With fixed total time on the constant-speed clock, a fixed aspect ratio gives per-lap lag $O(N^{-2})$. The total logarithmic loss with refresh is then $O(\log N/N)$ and tends to zero. The arithmetic distinction depends on both the clock and the timing of spectral sampling.
+
 ### Which Hopf direction best separates the paths at instruction boundaries? {#ou-native-padding-hopf-ticks}
 
 `MODEL` Use the equal-leg input $q=e^{iu}e^{ju}$ and let $a=2u\in(0,\pi/2)$. After each instruction, read $h_m(p)=pm\bar p$ for one fixed unit imaginary quaternion $m$. Compare the two-axis word $W=(1,33,1,65)$ with the direct word $D=(1,14)$. Insert any inverse pair $(g,30030/g)$ before, between, or after the two addresses of $D$. Measure the largest Euclidean chord between simultaneous sphere readings, then minimize this value over the padding choices. The result is
