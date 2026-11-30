@@ -231,6 +231,27 @@ At every finite $n$ each unsmoothed law has at most $2^n$ atoms. Their support h
 
 The cover describes rotations of the tangent frame at the common base. The AXIOM-Ω endpoint maps satisfy $T_{yz}T_{xy}=T_{xz}$ and compose to the identity on every closed route. Using this cover to compare a physical zero-$\pi$ S-arc with routes having one or two right turns requires a map from each route to a native path and a justification of how the map calibrates position along the arc, transport and the clock reading.
 
+### One- and Two-Choice Equivalence in a Common Frame {#ou-s3-common-frame-one-two-equivalence}
+
+`ARGUED` Take the equal-clock loops with a common endpoint and transport rotations $g,h$. Use the convention that a choice word $w$ sends the common initial frame $X$ to $Xw$. Put $d=g^{-1}h$ and $e=g^{-1}dg$. The quaternion calculation above shows their infinite order and distinct axis lines. Their powers are dense in their respective axis circles, and the two circles generate a dense subgroup of $SO(3)$.
+
+For a continuous readout $F$, the equality $F(Xg)=F(Xh)$ for every $X$ is equivalent to $F(Yd)=F(Y)$ for every $Y$. Let $u$ be a unit vector along the axis of $d$. Continuity extends right invariance to the full circle fixing $u$, so these readouts are precisely the continuous functions on $S^2$ pulled back by $Y\mapsto Yu$. Requiring all four two-letter readings to agree for every common $X$ lets us compare with $g^2$. This gives invariance of $F$ under the relative rotations $(g^2)^{-1}gh=d$ and $(g^2)^{-1}hg=e$. Continuity and density then force $F$ to be constant.
+
+Write $P=(R_g+R_h)/2$ for fair right averaging and let $F_0=F-\int F$ and $q=\|P^2\|_{L^2_0}<1$. Draw independent fair two-letter words $w,w'$ with a common independent Haar frame $X$, and let $E_2$ be the root mean square of the readout difference. Each right translation preserves the Haar norm, so the Hilbert-space variance identity gives
+
+$$
+E_2^2/2=\|F_0\|_2^2-\|P^2F_0\|_2^2,\qquad
+\|F_0\|_2\le\frac{E_2}{\sqrt{2(1-q^2)}}.
+$$
+
+A uniform estimate of this kind fails at one choice. Take $u$ as the third axis, fix a unit vector $v$, and for $k\ge1$ normalize the real part of $\bigl((Y^{\mathsf T}v)_1+i(Y^{\mathsf T}v)_2\bigr)^k$ to have $L^2$ norm $1$. Averaging over the axis circle kills both weights $\pm k$, so its distance from the one-choice invariant subspace is $1$. If $d$ has rotation angle $\alpha$, orthogonality of the two weights gives one-choice $L^2$ defect $|1-e^{ik\alpha}|$. Since the angle is irrational in units of a full turn, this defect tends to zero along a subsequence.
+
+Under classical RH, for each selection draw one positive ordinate through height $T$ with equal weight per analytic multiplicity. Use the first bits of the six-prime gates to select the two-letter word. Its law $p$ has total variation at most $\Delta=O(5/\log T)$ from the fair law $p_0$. If $\Delta<1/4$, put $\kappa=1-4\Delta$, so every word has probability at least $\kappa/4$. For two independent selections at a common independent Haar frame, the actual root mean square defect $E_{2,T}$ satisfies $E_{2,T}\ge\kappa E_2$, since each word pair has at least $\kappa^2$ times its fair probability. Decomposing $p$ into its fair component of weight $\kappa$ and the remaining law gives a sharper estimate. The mixture variance is at least $\kappa$ times the fair variance, so
+
+$$
+\|F_0\|_2\le\frac{E_{2,T}}{\sqrt{2\kappa(1-q^2)}}.
+$$
+
 ## Distinguishing Equal-Clock Loop Words by Tangent Transport {#ou-s3-native-holonomy-free-words}
 
 `ARGUED` The two equal-clock loops have Levi-Civita tangent transports with unit quaternion lifts $g=(43,-13,-19,11)/50$ and $h=(43,-25,-1,5)/50$. Both have log time $L=2K\log(50/11)$. They share a final leg that meets either initial leg at a right angle. Any concatenation of $n$ loops therefore keeps right joins and has total log time $nL$.
@@ -301,6 +322,30 @@ The shared last geodesic also allows the observation point to move into its inte
 `ARGUED` For the rounded transports with $m=2$, the least common algebraic-integer denominator of the two rotation matrices is $D=5^4\cdot2251879892501^8$. Both matrices belong to $SO(3)$ under each embedding of their totally real degree-eight field. For two distinct $n$-letter route words, choose a nonzero entry difference $x$. Then $D^n x$ is an algebraic integer, and its other seven conjugate entry differences before scaling have magnitude at most $2$. Hence $1\leq|\operatorname{Norm}(D^n x)|\leq 2^7 D^{8n}|x|$. If the principal rotation distance is $\theta$, the difference of the two matrices has operator norm $2\sin(\theta/2)\leq\theta$. Thus $\theta\geq 2^{-7}D^{-8n}$. At this clock reading, nearest-rotation decoding identifies the route word uniquely whenever the angular error is uniformly less than $2^{-8}D^{-8n}$. For the denominator check, express the matrix entries over the square roots of $3$, $14$, and $a^2+b^2$, with $s=a/b$ in lowest terms. For each entry $x$, the product of $X-D\sigma(x)$ over the eight sign embeddings has integer coefficients. The norm of the first loop's $(1,1)$ entry has reduced denominator $D^8$, which forces the common integer multiplier.
 
 Freeness makes the two relative rotations in the two-step comparison infinite order and noncommuting. Their rotation circles generate a dense subgroup of $SO(3)$. The relative matrices are algebraic, so the same symmetric spectral-gap argument gives $\|P^2\|_{L^2_0}<1$ for the fixed physical parameters. The small-ball estimate then applies at exact common proper times. Under classical RH the earlier total-variation bound transfers when a single ordinate's gate word chooses the loops. This construction realizes the equal-length constant-speed principle in a round static product. A specified planar S-arc needs a map relating its routes and transport to that product. [Two-step covering at fixed clock readings](#ou-s3-native-holonomy-mixing)
+
+### One Fixed Analyzer Separates Rounded Loop Words {#ou-s3-rounded-single-analyzer}
+
+`ARGUED` Take the two free rounded loops for $m=2$, whose rotation matrices are defined over the totally real field $F'=\mathbb Q(\sqrt3,\sqrt{14},\sqrt{1+s^2})$, where $s=\sin\delta$. In the same calibrated tangent frame, initialize the gyroscope along a unit vector $a$ and, on returning to the basepoint, measure $M(W)=a^{\mathsf T}Wa$ along that direction, where $W$ is the rounded transport rotation. By Rodrigues' formula, the symmetric part of a nonidentity rotation determines its principal angle and unoriented axis line, leaving the possibilities $W$ and $W^{-1}$. Freeness makes distinct positive words distinct rotations and excludes the inverse of a nonempty positive word from the positive words. It also excludes half-turns for nonempty positive words, so their symmetric parts have spectrum $(1,c,c)$ with $c>-1$. Negating such a matrix removes the eigenvalue $1$, so two positive-word symmetric parts cannot be negatives of one another.
+
+Take $t=2^{1/7}$, $b=(1,t,t^3)^{\mathsf T}$, $A_t=1+t^2+t^6$ and $a=b/\sqrt{A_t}$. Over $F'$, the quadratic form of any nonzero symmetric matrix evaluated on $(1,X,X^3)^{\mathsf T}$ is a nonzero polynomial, with its six independent coefficients at degrees $0,1,2,3,4,6$. Since $X^7-2$ satisfies Eisenstein's criterion and $[F':\mathbb Q]=8$, the compositum $F'(t)$ has degree $56$, so $t$ has degree $7$ over $F'$. Applying this to the difference and the sum of the two symmetric parts shows that both $M(W)$ and the squared intensity $M(W)^2$ distinguish any two positive words.
+
+For two distinct words of length $n$ and $k=1,2$, form the nonzero algebraic integer $D^{kn}[(b^{\mathsf T}Wb)^k-(b^{\mathsf T}W'b)^k]$, where $D=5^4\cdot2251879892501^8$. Under each embedding, $W,W'$ remain real orthogonal matrices, and every conjugate of $t$ has modulus $t$, so $\|\sigma(b)\|^2=A_t$. By Cauchy–Schwarz, each conjugate of the algebraic integer has modulus at most $2D^{kn}A_t^k$. Its norm is a nonzero integer, giving
+
+$$
+|M(W)^k-M(W')^k|\ge 2^{-55}D^{-56kn}A_t^{-56k}.
+$$
+
+At the same clock reading, nearest-reading decoding uniquely identifies the positive word if absolute error in the $k$th readout is strictly less than $2^{-56}D^{-56kn}A_t^{-56k}$. For squared intensity, this gives the threshold $2^{-56}D^{-112n}A_t^{-112}$.
+
+`ARGUED` Fix a single Bernoulli measurement channel. Hold the unknown word fixed among the $N=2^n$ positive words of length $n$, and repeat it independently on each copy, with success probability $p_w$. If decoding has error at most $\epsilon\in(0,1/2)$ for every word, the copy distributions of any two words have total variation distance at least $1-2\epsilon$. Words with the same probability are indistinguishable. For distinct probabilities, sorting $\chi_w=\arcsin\sqrt{p_w}$ gives a pair at distance $d\le\pi/[2(N-1)]$. The Hellinger affinity for this pair on $m$ copies is $\cos^m d$, so their total variation distance is at most $\sqrt{1-\cos^{2m}d}$. For $N\ge3$, the bound $-\log\cos d\le d^2$ gives
+
+$$
+m\ge \frac{2(N-1)^2}{\pi^2}\log\frac{1}{4\epsilon(1-\epsilon)}.
+$$
+
+When the probabilities can be designed freely, space the angles $\chi_w$ uniformly in $[0,\pi/2]$ at spacing $h=\pi/[2(N-1)]$. In maximum-likelihood decoding, a candidate at distance $jh$ can match or exceed the true word's likelihood with probability at most $\cos^m(jh)\le e^{-mj^2h^2/2}$. This follows by applying Markov's inequality to the square root of the likelihood ratio on the support of the true distribution. Summing over competitors bounds the error for every word by $2e^{-mh^2/2}/(1-e^{-mh^2/2})$. Thus $m\ge (2/h^2)\log(1+2/\epsilon)$ suffices. With freely designed probabilities, the worst-case copy count at fixed error is $\Theta_\epsilon(4^n)$. The algebraic analyzer above has squared-intensity probability separation at least $\tau_n=2^{-55}A_t^{-112}D^{-112n}$, so nearest-probability decoding from the empirical mean succeeds with $m\ge 2\tau_n^{-2}\log(2/\epsilon)$.
+
+Under classical RH, sample one positive zero ordinate through height $T$ with equal weight per analytic multiplicity. Use it to generate the six-prime word and select the route by the first bit of each hexagram. Every positive word has positive probability if the total variation distance of the bit law from the fair-bit law is strictly below $2^{-n}$. The whole-word bound makes $4^n=o(\log T)$ sufficient. The copy counts apply to repeated measurements of the same word after selection.
 
 ## Full Spinor Endpoints and Turn Moments {#ou-isotropic-full-endpoints}
 
