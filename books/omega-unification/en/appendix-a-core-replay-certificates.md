@@ -775,6 +775,24 @@ Four noisy readings can also exclude four common heavy masses. Keep the light sp
 
 The five-node witness above is the case of two sources and four readings. Fix all contacts, light poles and residues, and the full bare normalization. Read the complete Hermitian response at distinct nonnegative momenta and allow any finite positive semidefinite heavy spectrum on $t\ge a>0$. Let $r>0$ be the rank of the known heavy bare remainder $R$. For this fixed $R$, the worst case requires exactly $kr+1$ distinct finite heavy mass squares with $2k$ readings, and exactly $\min(kr,(k-1)r+2)$ with $2k-1$ readings (hand derivation). If $R=0$, the heavy spectrum vanishes. Every heavy weight annihilates $\ker R$, so quadrature takes place on $\operatorname{ran}R$. The even case uses the threshold and interior spectral nodes. The odd case can also use a second finite endpoint. The even case and the odd rank-one case use the rank of a Gram matrix of monomials. In the odd case with several effective sources, the first diagonal measures force a set of nodes, and a Gram estimate forces the last source to use additional nodes outside that set. [Even number of readings](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7252897365) · [Odd number of readings](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7252785986)
 
+How precisely must the response be measured to exclude every model with at most $kr$ common nodes? Keep the light spectrum, contacts and heavy bare remainder $R$ fixed as above, and take an orthonormal basis of $\operatorname{ran}R$. Take $k\ge1$ and express the squared masses $t$ and squared momenta $x$ in the same units. Put $u=t-a$, $D(t)=\prod_x(t+x)$ and $d\nu=d\Sigma/D(t)$, and subtract the known light and contact terms from each of the $2k$ readings to obtain $F_x$. Partial fractions give
+
+$$
+M_j=\int u^j d\nu=\mathbf1_{j=2k}R+\sum_x\frac{(-x-a)^j}{D'(-x)}F_x,\qquad 0\le j\le 2k.
+$$
+
+Set $L=\max_{0\le j\le 2k}\sum_x|(-x-a)^j/D'(-x)|$. An operator norm error of at most $\delta$ in each Hermitian reading changes each recovered moment by at most $L\delta$.
+
+Put $n=kr+1$. The columns of $P$ are $u^d e_i$, ordered first by $0\le i<r$ and then by $0\le d<k$, followed by $u^ke_{r-1}$. With $q_i=e_{i+1}-u^ke_i$, form $G=\int P^*d\nu\,P$ and $S=\sum_{i=0}^{r-2}\int q_i^*d\nu\,q_i$ from the recovered moments. For $r\ge2$, any positive semidefinite spectrum on at most $kr$ nodes satisfies $\lambda_{\min}(G)\le CS$ with $C=(k+1)/(2[1-\cos(\pi/r)])$. Each node prescribes a zero of a polynomial of degree at most $kr$. This leaves a common unit coefficient vector $z$ such that $Pz$ is a linear combination of the $q_i$ at each node, with squared coefficient norm at most $C$. Summing against the positive semidefinite node weights gives the inequality. For rank one take $C=S=0$ and use the scalar Gram rank.
+
+Apply the linear inversion directly to the observed data, retaining any negative eigenvalues. The moment bounds give $\|\Delta G\|\le nL\delta$ and $|\Delta S|\le4(r-1)L\delta$. Thus the maximum operator norm distance over the readings between the observations and any model on at most $kr$ nodes is at least
+
+$$
+\frac{\max(0,\lambda_{\min}(G_{\rm obs})-CS_{\rm obs})}{[n+4C(r-1)]L}.
+$$
+
+For $r=0$, compare directly with the zero heavy response. With multiple sources one may use the rational upper bound $C_0=(k+1)r^2/4$ throughout. At $u=1,\ldots,n$, take rank-one weights $vv^*$ for $\nu$, with $v=(1,u^k,\ldots,u^{k(r-1)})^{\mathsf T}$. Then $S=0$ and $G$ is positive definite, yielding a strictly positive lower bound. The hand derivation below gives the singular value estimate and the error conversion when the witness is normalized to a prescribed $R$. [Proof of the error bound and rational witnesses](https://github.com/the-omega-institute/trureturing-books/issues/3102#issuecomment-7266195742)
+
 **Identifying the spectrum with additional momentum readings (hand derivation).** Use the same four rank-one heavy modes, with both light poles and their residues fixed, and allow the full Hermitian affine contact term to be refitted. Let $x_1,\ldots,x_m$ be distinct nonnegative momentum settings, put $s=t-8$ and $D_m(s)=\prod_j(s+8+x_j)$, and normalize the heavy measure by $d\nu=d\Sigma/D_m$. After subtracting the light poles, take weighted sums with coefficients
 
 $$
