@@ -79,10 +79,10 @@ If the Euclidean error of the raw readings is at most $\eta$, choose a closest f
 
 The same reading applies to the bilateral operators $H_{a,b}(q)=a q\bar b$ of Quantum Geometry §38.18. For an ordered pair $X=H_{U_L,U_R}$, $Y=H_{V_L,V_R}$, take four adjoint rotation traces on each side. Negating either $X$ or $Y$ preserves all eight readings. Deciding whether two ordered pairs can be aligned by a common proper four-dimensional frame change also requires comparing these central signs. Write $(x_s,y_s,z_s)$ for the signed half-traces on side $s$, and use the ordinary complex numbers
 
-$
+$$
 C_s=(x_s+i y_s z_s,\ y_s+i x_s z_s,\ z_s+i x_s y_s),
 \qquad Z_j=C_{L,j}\overline{C_{R,j}}\quad(j=1,2,3).
-$
+$$
 
 Changing the lift signs of $X,Y$ by $(\epsilon,\delta)$ multiplies the corresponding entries on both sides by $\epsilon,\delta,\epsilon\delta$, respectively, so each $Z_j$ is invariant. A central sign change of the operators themselves can be implemented in one side only, and the three $Z_j$ then carry those same signs.
 

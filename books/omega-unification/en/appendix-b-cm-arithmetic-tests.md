@@ -233,7 +233,21 @@ $$
 5.6137\times10^{-27}<\delta_*<5.6138\times10^{-27},\qquad -1.7480\times10^{-28}<\beta_*<-1.7479\times10^{-28}.
 $$
 
-Taking $(\delta,\beta)=\lambda(5.61375\times10^{-27},-1.74795\times10^{-28})$ preserves both orders $c_{9,i}<c_{10,i}$ at $\lambda=1/2$ and reverses both at $\lambda=3/2$. Both rules retain strictly positive weights in each case. With $u=e^{-(s-t)}$, the crossings are polynomial roots of $[(1-u/32)R_k(u)]'=0$, where the derivative is with respect to $u$. A rational interval calculation separates the two roots in each gap. The joint intercept and slope thus control the crossing orders even with positive quadrature weights. [Calibration calculation and interval check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263478763)
+Taking $(\delta,\beta)=\lambda(5.61375\times10^{-27},-1.74795\times10^{-28})$ preserves both orders $c_{9,i}<c_{10,i}$ at $\lambda=1/2$ and reverses both at $\lambda=3/2$. Both rules retain strictly positive weights in each case. With $u=e^{-(s-t)}$, the crossings are polynomial roots of $[(1-u/32)R_k(u)]'=0$, where the derivative is with respect to $u$. A rational interval calculation separates the two roots in each gap. Even with positive quadrature weights, preserving the crossing orders depends on controlling the intercept and slope jointly. [Calibration calculation and interval check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263478763)
+
+The choice of probes also controls how errors enter square readings. Under the same classical RH assumption, put $y=\gamma^2-\min\gamma^2$. Read at Gaussian scales $t,t+d,t+2d,t+3d$ with $t,d>0$. Use the square factors $1,(1+y)^2,(1-y)^2$ at the fourth scale and cancel the shared affine background with readings at the first three. In an idealized calibration, take the metric on square coefficients to be $K=\operatorname{diag}(1,1/2,1)$ and assume the corrected signal lies in $E=\operatorname{span}(e_1,e_2)$. After subtracting the reference and normalizing, the three rows form the matrix
+
+$$
+A=\begin{pmatrix}
+1&0&0\\
+1/2&1/\sqrt{2}&1/2\\
+1/2&-1/\sqrt{2}&1/2
+\end{pmatrix}.
+$$
+
+Let the corrected three-channel error $\xi$ and the added readout error $b$ share the budget $\|\xi\|^2+\|b\|^2\le\epsilon^2$. The report error is $A\xi+\lambda b$, where $\lambda>0$ is the added error scale. Put $W=AA^{\mathsf T}+\lambda^2 I$ and measure reports with the norm $\|W^{-1/2}\cdot\|$. The difference of the two tilted reports isolates the $e_2$ direction, which gives the minimum squared gain $1/(1+\lambda^2)$ on $E$. At $\lambda=10^{-6}$, the squared gain loss for these three probes is $1/1000000000001$. The smallest loss achievable by any pair of square probes under the same calibration lies in $(3.96900\times10^{-9},3.96901\times10^{-9})$.
+
+Suppose a known endpoint preparation maps the transverse coordinates $(v_1,v_2)$ to $\sigma(v_1,v_2,0)$ with $\sigma>0$. At the reflected endpoints $(3/5,\pm4/5,0)$, the two tilted reports sum to $3\sigma/5$ in both cases. Subtracting the $(1-y)^2$ report from the $(1+y)^2$ report gives $\pm4\sqrt{2}\,\sigma/5$, respectively. Both tests are even in $\gamma$. Their difference recovers the transverse coordinate encoded in the node weights by the preparation. [Square-probe gain calculation and exact check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266807327)
 
 ### Direct Positivity in a Short Interval {#sec-ou-appb-cm-short-support}
 
