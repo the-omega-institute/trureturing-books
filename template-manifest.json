@@ -132,7 +132,7 @@
       "mode": "100644"
     },
     ".github/workflows/check.yml": {
-      "sha256": "2401a4832710e7308be6eb11e75d1d3cbbb2147fd53a53dca40b85c0bcb29c9b",
+      "sha256": "e60f3e83f085513e8570b6ea5280424c983f553a5fb7a3a3d8e58730edc1851f",
       "mode": "100644"
     },
     ".github/workflows/ci.yml": {
