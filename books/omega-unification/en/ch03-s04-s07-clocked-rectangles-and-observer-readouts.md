@@ -96,6 +96,24 @@ For the actual partition $\tau$, sum the integer gains within each block $C$. Pu
 
 To reproduce the bound, use $f_0=1$ and enclose $f_1,f_2,f_3$ in closed intervals of half-width $0.0236$ around $0.0077,-0.1946,-0.1918$, respectively. Sum the certified lower masses of the first $1500$ ordinates times their phase cosines, allowing the full unallocated mass as error. Let $A$ be the matrix computed at the interval centers. For factors with centers $c_j$ and radii $r_j$ set $\Delta_{\pi\tau}=\prod_j(|c_j|+r_j)-\prod_j|c_j|$, using radius $0$ at index zero. Rational elimination gives $\|A^{-1}\|_\infty<26.72$ and $\||A^{-1}|\Delta\|_\infty<0.8513$, with entrywise absolute values on matrices. The geometric series yields $\|M^{-1}\|_\infty\le\|A^{-1}\|_\infty/(1-\||A^{-1}|\Delta\|_\infty)<180$. These enclosures certify invertibility for the full-spectrum matrix. If the matrix itself is calibrated from measurements, its calibration error must also enter the inversion.
 
+`CERT` If a clock can accumulate phase only in the forward direction, $14$ nonzero settings still recover the $15$ probabilities. Keep the centered Poisson width $\eta=1/2$ and the independent draws across blocks. Each four-digit string below lists the four delay coefficients in stage order, in units of $2/5$. The first six settings place the same delay on each of the six possible pairs of positions.
+
+$$
+0022,\ 0202,\ 0220,\ 2002,\ 2020,\ 2200,\quad
+2110,\ 2101,\ 0112,\ 1021,\quad
+3331,\ 1111,\ 1331,\ 3311 .
+$$
+
+Add the normalization row $0000$ and construct the matrix by the block products above. The largest sum of coefficients within a block is $10$. On the full zero spectrum its inverse satisfies $\|M^{-1}\|_\infty<67$. With an exactly calibrated matrix, absolute error at most $\epsilon$ in each mean cosine therefore gives absolute error at most $67\epsilon$ in each recovered partition probability.
+
+For $k=1,\ldots,10$ the values $F_{1/2}(2k/5)$ lie in intervals of half-width $0.000970$ around the following centers in order:
+
+$$
+0.111272,\ 0.085979,\ 0.057252,\ -0.389590,\ -0.154115,\ -0.343811,\ -0.127128,\ 0.044310,\ 0.129199,\ 0.239373.
+$$
+
+For the first $100000$ tabulated ordinates, multiply each lower mass bound by an enclosure for its phase cosine. The unallocated mass under the same normalization is less than $0.000968$ and is included in the interval bounds. Rational elimination as above gives $\|A^{-1}\|_\infty<52.32$ and $\||A^{-1}|\Delta\|_\infty<0.217$, yielding the stated error factor. The settings use only forward or zero delay, with maximum individual delay $6/5$. [Zero data and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
 `MODEL` A finite example fixes the parameters of the prime-power scan. Take one lap, $q_+$, $n=k$, and unit gain. Set the budget so that $\cos a\cos b=9/25$. The rectangle can vary continuously from a vanishing edge to $a=b=2\arctan(1/2)$. The accessible lag includes all positive values up to $2a\sin a=(16/5)\arctan(1/2)>1.48$. At spectral width $\eta=1/2$, classical RH gives
 
 $$
