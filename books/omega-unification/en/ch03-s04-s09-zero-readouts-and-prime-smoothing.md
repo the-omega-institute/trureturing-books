@@ -777,6 +777,20 @@ $$
 
 Each reference requires the mean of just one product taking values in $[-1,1]$. The two jump clocks above give identical outcome probabilities for any single signed score or binary direction measurement, since these depend on the spinor coordinates through polynomials of degree at most one or two respectively. Thus two readings of a shared endpoint are necessary and sufficient for recovering arbitrary native endpoint laws in this enlarged readout model.
 
+#### 3.4.1.1.9.5.11.2 Can two inputs identify a random bilateral gate? {#ou-bilateral-gate-shared-inputs}
+
+`ARGUED` To test the bilateral action of §38.18, draw a gate $g:z\mapsto Lz\bar R$ and reuse it on two known inputs. Write $H$ for the $24$ Hurwitz units. The group $\mathcal G=(H\times H)/\{\pm(1,1)\}$ has $288$ distinct actions. Read signed endpoints. Simultaneously reversing $L,R$ gives the same action. In each record use an input pair $(1,a)$ with $a=i,j,k$ and redraw the gate between records. Write $C_a:z\mapsto az\bar a$. An action fixing $1$ must be a conjugation. Fixing $a$ as well forces the conjugating factor into $\{\pm1,\pm a\}$. Thus a specified output pair in the orbit has precisely two possible gates. If $p(g)$ is a gate mass, the probability of observing the output pair predicted by $g$ is $S_a(g)=p(g)+p(gC_a)$.
+
+The three conjugations $C_i,C_j,C_k$ are involutions with $C_jC_i=C_k$. From the output distributions for the three input pairs, each gate mass is
+
+$$
+p(g)=\big[S_j(g)+S_k(g)-S_i(gC_j)\big]/2 .
+$$
+
+An error of at most $\eta$ per paired event gives mass error at most $3\eta/2$. The inversion uses the same random gate acting on both inputs. Under conditionally independent instrumentation the preceding point indicators for the two signed outputs can be multiplied to estimate their joint event probability.
+
+Single-input measurements can miss two different transports even when every native input is tested in turn. At Poisson times of rate $\lambda>0$, independently draw uniform $u\in H$. One clock always multiplies by $u$ on the left and the other always multiplies on the right. Both compose exactly at arbitrary time splits. For every $z\in H$ the output in either clock is uniform on $H$ after a jump, and remains at $z$ if there are no jumps. If the same gate at time $t$ supplies both $y_1=g(1)$ and $y_i=g(i)$, the left clock always gives $\bar y_1y_i=i$. Conditional on at least one jump, the right clock meets this test with probability $4/24$. The difference in the two event probabilities is exactly $5(1-e^{-\lambda t})/6$. Hence two inputs sharing a gate suffice to identify an arbitrary bilateral action law with native inputs and signed outputs, and one input can fail in the worst case.
+
 `ARGUED` On small arcs the required instrument precision can be compared directly for scores and directions. Fix a known reference $P$ and use measurements to choose between candidate endpoints $P,Q$. Suppose their inner product is nonnegative and their signed chord difference is $d\in(0,\sqrt2]$. An AXIOM-Ω score against the reference alone predicts $1$ and $1-d^2/4$. With arbitrary additive scalar errors, the two intervals of radius $\epsilon$ are disjoint exactly when $\epsilon<d^2/8$.
 
 For the four Hopf vector settings above, allow each measured vector to lie in a three-dimensional Euclidean error ball. At least one setting separates the predicted vectors by $2d\sqrt{1-d^2/4}/\sqrt3$ or more, since $\sin\theta=d\sqrt{1-d^2/4}$. A per-setting error radius below $d\sqrt{1-d^2/4}/\sqrt3$ therefore distinguishes the candidates for every choice of axes. The attaining axes for the four settings make the worst-case threshold exact. Once all corresponding error balls meet, the midpoints of the predicted vector pairs give a record compatible with both candidates. To resolve an endpoint difference $d\asymp h^q$, the admissible error of a score alone scales as $h^{2q}$, while the four vector error radii on a known hemisphere scale as $h^q$.
