@@ -132,6 +132,34 @@ The upper bound uses $|I_t|\le E$ and the height-band width $U/2$. For the lower
 
 For unit spinors measure preparation error by the projective chord distance $d([x],[y])=\min(\|x-y\|,\|x+y\|)$. Chord budgets $s_i\le\sqrt2$ at the ideal endpoint rays allow sharp fidelity deviations $e_i=1-(1-s_i^2/2)^2$. At the coincident endpoint, the chord gives a lower bound on the squared inner product. At the orthogonal endpoint, the Pythagorean decomposition gives an upper bound. Rotating in the real plane spanned by the two ideal references attains both bounds. When $e_i\le1/8$, the height error floor is of order $\min(U,U^3(s_0^2+s_1^2))$. Common left multiplication by a unit spinor preserves both chord distance and squared fidelity, so the interval applies in a jointly rotated observation frame. Its application at actual zero heights uses the classical RH calibration above. For a specified discrete zero catalogue, intersect the height interval with the catalogue.
 
+## How many exposures are needed after a right-phase reset? {#ou-fiber-clock-exposure-resets}
+
+`ARGUED` At a fixed scale $s=\lambda/2$, the four single-gate settings read the four entries of $uW(h)^{\mathsf T}$ after sign correction. Here $W(h)=((h^2-s^2)/(h^2+s^2),2hs/(h^2+s^2))$ and $u$ is a unit phase vector. Label the settings in the two rows $A,B$ and $C,D$. The phase is constant within each segment and can be chosen independently across at most $r$ preparation resets. For actual zeros, assume classical RH. [Critical-line coordinates and native exposures](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+Suppose the candidates include a distinct reciprocal pair $xy=s^2$. Their first coordinates have opposite signs and their second coordinates agree. Call the positive column magnitudes $k,j$. If a segment reads both columns of a row and the two candidates give identical reports, their phase components in that row must both vanish. With at most three distinct settings, both phase vectors can lie on the axis of the row with a missing setting. That row is read in at most one column and the phase signs can match its reading. With logged resets, some segment must therefore read all four settings. The cyclic sequence $A,C,B,D$ achieves this in $3r+4$ exposures. Every shorter sequence can be split into segments of at most three exposures.
+
+With hidden resets, the two candidates may use different boundaries. Split the sequence at common resets and subdivide each resulting interval at the remaining resets. Equal reports tie the magnitudes in one row, unit length ties the other, and across every internal break one candidate retains its phase. The magnitudes therefore agree and are constant within each interval. If each row is read in both columns within some subdivision, both magnitudes would vanish. The cyclic sequence of length $4r+4$ always has such an interval. Every shorter sequence has a row with at most $2r$ column changes. The two candidates can cut all those changes with at most $r$ resets each and give identical reports. For nonreciprocal heights, any shared segment containing three distinct settings suffices. [Proof of the minimum fixed exposure counts](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291512464)
+
+For a known reciprocal pair, adaptive settings require exactly $2r+3$ exposures in the worst case, with either reset condition. Normalize the reports by their column magnitudes. After a nonzero reading, stay on the same row and change columns. After a zero reading, change rows. A common report sequence then requires at least one candidate reset after each column change from a nonzero reading. Between any two reset-free row changes, both candidates must reset at the same gap. With one fewer exposure, the candidates can use segments of at most two readings, setting each first reading to zero to allow a shared report. With a per-entry closed error budget satisfying $\epsilon/\min(k,j)<1/\sqrt{(4r+7)^2+9}$, a threshold in the same strategy still guarantees identification in $2r+3$ exposures. [Adaptive lower bound and closed error bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291692674)
+
+With logged resets, the minimum clean box distance of the shortest fixed cyclic sequence is $\sqrt2\,kj$. For hidden resets, put $m=\min(k,j)$ and $M=\max(k,j)$. For $r\ge1$, the minimum clean box distance of the shortest fixed cyclic sequence satisfies
+
+$$
+\frac{m}{\sqrt{(2r+1)^2+2}+2r+1}
+\le D_r\le
+\min\left\{\sqrt2\,kj,\ 2M\sin\frac{\pi}{4(2r-1)}\right\}.
+$$
+
+The lower bound controls the change in squared phase magnitudes within an interval. The upper bound comes from alternating resets between the two candidates and rotating the phase magnitudes from one axis to the other over $2r-1$ segments. A closed per-entry error budget below $D_r/2$ guarantees identification. [Two-sided bounds on the box distance](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291587205)
+
+On a continuous height band $[H,KH]$, the choice $s\ge KH$ makes $W_j=2hs/(h^2+s^2)$ strictly increasing with height. Alternate the two rows of the second column. Logged resets leave an uninterrupted gap within $r+2$ exposures. Hidden resets leave a gap uninterrupted for both candidates within $2r+2$ exposures. Both counts are minimal. The two readings across the shared gap have minimum box distance equal to the difference in their radii $W_j$ divided by $\sqrt2$. After optimizing the scale, a closed error bound $\epsilon$ per reading gives the smallest worst-case height error
+
+$$
+\min\left\{\frac{2\sqrt2\,HK\epsilon}{1+2\sqrt2\,\epsilon},\ \frac{H(K-1)}2\right\}.
+$$
+
+[Exterior scale, minimum counts, and worst-case error](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291640183)
+
 ## Which fiber timings survive a change of horizontal connection? {#ou-fiber-clock-connection-alias}
 
 `CERT` Start at $x=(-109,25,63,-13)/\sqrt{16644}$, apply gates $30030,14$ to obtain $y,z$, and use gate $910$ to reach $z$ directly from $x$. The short round great-circle arcs form an exact right triangle. Also prepare the three conjugate vertices for a mirror experiment. [Integer calculation of the right angle](appendix-a-rational-orthogonal-gates.md). At $H(x)$ the unnormalized horizontal body coordinates of the first and direct tangents are $(5548,-9728)$ and $(5256,-8436)$, with determinant $4327440$. The other four projected arcs miss $H(x)$ because each real plane spanned by its endpoints intersects $\operatorname{span}_{\mathbb R}(x,xi)$ only at zero. Local base coordinates $(s,t)$ can thus put the two projected arcs on the coordinate axes, parametrized by their original round arc lengths.
