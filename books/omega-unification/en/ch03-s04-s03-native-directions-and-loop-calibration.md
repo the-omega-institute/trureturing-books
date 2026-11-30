@@ -124,6 +124,17 @@ This follows by inverting the table of its four moments $1,X,Y,XY$. All entries 
 
 To pass from one class to the other, at least one coordinate must change sign. Flipping a smallest coordinate attains the minimum chord distance between the two classes, including minimization over the spinor lifts. That distance is $2\min|h_{\epsilon\eta}|=\sqrt{(1-X)(1-Y)}=2\sin(a/2)\sin(b/2)$ for $X=\cos a$ and $Y=\cos b$. At short angles this is asymptotic to $ab/2$. Thus the precision needed for direct state observation to separate the classes depends on the product of the two leg angles. Expectation values formed only from the internal swap overlaps agree exactly on the two classes, at every precision.
 
+A single extra native instruction can resolve the two matched integer preparations without an independently prepared reference spinor. Compare the signed return readings $\kappa(q,gq)$ and $\kappa(q',gq')$, with $q=B/M$ and $q'$ its reflection. Among the $64$ elementary gates the absolute differences, multiplied by $2M^2$, take the following values.
+
+| Scaled difference | Number of gates |
+| --- | --- |
+| $0$ | $24$ |
+| $2n+1$ | $8$ |
+| $n(2n+1)$ | $16$ |
+| $(n+1)(2n+1)$ | $16$ |
+
+The rows count gate families. For $n=1$ the two middle values coincide. To verify the count, let $d=e_{--}$, so the two unnormalized vectors are $B$ and $B-d$. For each elementary $g$ the signed numerator is $B\cdot gd+d\cdot gB-d\cdot gd$, a polynomial of degree at most two in $n$. Multiplying the eight left and eight right trigram rotors and collecting these polynomials up to sign gives the table. Addresses $14$ and $910$ both realize the largest difference for every $n\geq1$. Hence an additional gate followed by a return comparison can distinguish the two branches at order $H_n^{-1}$ even on the equal-sided square whose side-loop phases agree.
+
 ## 3.4.1.1.3.2 Closed gate words at fixed elapsed time {#calibration-ou-native-clock-loops}
 
 `ARGUED` Reading the intermediate instructions can change a Hopf phase even when a whole word acts as the identity. Use gate $30$, with left rotor $L=(1+i+j+k)/2$ and right rotor $\bar L$, so it sends $q$ to $LqL$. Three repetitions restore every input since $L^3=-1$. At input $q=1$ put $u=(i+j+k)/\sqrt3$. The gate visits $1,L^2,L^4,1$ in order, advancing each time through the short arc of angle $2\pi/3$ on the oriented great circle $e^{tu}$. Along that circle the reference Hopf connection reads $\langle u,i\rangle\,dt=dt/\sqrt3$. One full word has
