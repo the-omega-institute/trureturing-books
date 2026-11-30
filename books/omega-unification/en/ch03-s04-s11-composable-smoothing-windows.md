@@ -654,4 +654,21 @@ $$
 
 The spectral normalizer, common gain and slope of the window at its tip all cancel. Even different differentiable additive backgrounds in the two scans leave the slope jumps unchanged. The derivative with respect to $z$ is $(1-z)[-3+z-5z^2(1-z)]<0$, so distinct primes have distinct ratios. When the two resonances are assigned to the same prime, the ratio gives an independent check of the assignment. At large $p$, $R(p)=3/2-3/\sqrt p+O(p^{-1})$, and the responses grow closer. Extending the same expression continuously to real $x>1$ gives $R(x+1)-R(x)\sim3/(2x^{3/2})$, the scale of amplitude-ratio resolution for neighboring integer parameters.
 
+`ARGUED` How the three delays use a sampled zero changes the statistical cost of reading a slope jump. Suppose the instrument can retain the full label $\gamma$ and evaluate conditional means at that label. Fix either resonance $t_0>0$ above and choose a fixed isolating width $w$ with $w/t_0$ irrational. Put $C=\cosh(aw)$ and $G(\gamma)=2[C-\cos(w\gamma)]$. Evaluating the three settings $t_0-\epsilon,t_0,t_0+\epsilon$ on one record gives the unscaled second difference
+
+$$
+Y_\epsilon=-4G(\gamma)\sum_{k=1}^6 b_k\cos(kt_0\gamma)\sin^2(k\epsilon\gamma/2).
+$$
+
+Its mean is $\epsilon[H']_{t_0}+O(\epsilon^2)$ by one-sided smoothness of the windows and background. Under the full centered Poisson zero law its single-record variance satisfies
+
+$$
+\operatorname{Var}(Y_\epsilon)\sim
+\frac{189}{32}A(C^2+1/2)\,\epsilon\log(1/\epsilon).
+$$
+
+To obtain the coefficient, restrict $y=\epsilon|\gamma|$ to a compact interval away from zero. Classical RH and Landau's formula bound the exponential sum $\sum_{0<\gamma\le T}e^{is\gamma}=O_s(T)$ for each fixed $s\ne0$, whereas the zero count has leading term $T\log T/(2\pi)$. After partial summation the leading squared reading averages $t_0\gamma,w\gamma$ uniformly on the two-dimensional torus. The irrational ratio eliminates every nonconstant mode. Counting both signs gives asymptotic weight $(A/\pi)\epsilon\log(1/\epsilon)\,dy/y^2$ in the scaled variable. The squared reading is bounded by a constant times $\min(y^4,1)$, so partial summation of the zero count makes both tails arbitrarily small on this scale. [Landau's formula and the zero count](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+The torus average gives $32(C^2+1/2)\sum b_k^2\sin^4(ky/2)$. Using $\int_0^\infty\sin^4(ky/2)\,dy/y^2=\pi k/8$ and $\sum k b_k^2=189/128$ gives the displayed coefficient, since the squared mean is lower order. For a specified prime, fixed window and fixed positive root-mean-square error tolerance, $O(\epsilon^{-1}\log(1/\epsilon))$ independent label records therefore suffice to estimate the jump. This cost assumes that each record retains one label for all three conditional readings.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
