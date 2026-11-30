@@ -596,6 +596,18 @@ Differentiating the constraint gives $\tan a\,da+\tan b\,db=0$. In the stationar
 
 The greatest positive lag is therefore $L_N=L[1-h/3+O(h^2)]$, strictly less than $L$. From the degenerate rectangle to the stationary point the continuous scan covers $(0,L_N]$. Every fixed prime power with $\log m<L$ eventually admits interior measurements with finitely many laps. A prime power exactly at the limiting boundary cannot be bracketed on both sides by interior samples to measure its slope jump.
 
+`ARGUED` Three samples inside the available finite-lap range can test the slope jump. Take $0<s-d<s+d<L_N$ and put $W_d(x)=\sinh(\eta(d-|x|))/\eta$ for $|x|\leq d$, extending it by zero. Write $B(y)=2\cosh(y/2)-e^{-y/2}/(1-e^{-2y})$. Local integration of the explicit formula against this window gives
+
+$$
+\frac Z\eta\big[F_\eta(s+d)+F_\eta(s-d)-2\cosh(\eta d)F_\eta(s)\big]
++\int_{-d}^{d} W_d(x)B(s+x)\,dx
+=\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}\,W_d(\log m-s).
+$$
+
+On integration by parts the jumps of the window slope at $-d,0,d$ are $1,-2\cosh(\eta d),1$, which yield exactly the three samples. When the window contains no prime-power position the background-corrected statistic vanishes. When the center $s=\log m$ isolates one prime power, it is $(\Lambda(m)/\sqrt m)\sinh(\eta d)/\eta$.
+
+Suppose each real sample has absolute error at most $\delta$, with calibrated gain, $Z$, and background integral. The statistic's error is bounded by $(2Z/\eta)[1+\cosh(\eta d)]\delta$. The error intervals for an empty window and a centered single atom are strictly separated when $\delta<\Lambda(m)\tanh(\eta d/2)/(4Z\sqrt m)$. This is the threshold for this statistic when the three errors may independently take either sign. A finite experiment also requires realizing the prescribed lags for the three samples.
+
 ### Which Hopf direction best separates the paths at instruction boundaries? {#ou-native-padding-hopf-ticks}
 
 `MODEL` Use the equal-leg input $q=e^{iu}e^{ju}$ and let $a=2u\in(0,\pi/2)$. After each instruction, read $h_m(p)=pm\bar p$ for one fixed unit imaginary quaternion $m$. Compare the two-axis word $W=(1,33,1,65)$ with the direct word $D=(1,14)$. Insert any inverse pair $(g,30030/g)$ before, between, or after the two addresses of $D$. Measure the largest Euclidean chord between simultaneous sphere readings, then minimize this value over the padding choices. The result is
