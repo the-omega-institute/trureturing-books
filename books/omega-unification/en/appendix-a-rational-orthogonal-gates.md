@@ -159,6 +159,24 @@ For words of unrestricted length, every positive calibration tolerance admits pa
 
 Put $\alpha_n=\arccos(\Re K_n)$. For sufficiently large $n$ one has $1<2\Re K_n<2$. If $\alpha_n/(2\pi)$ were rational, then $2\cos\alpha_n$, the sum of a root of unity and its inverse, would be a rational algebraic integer and hence an integer. The displayed interval excludes this. Repeating the word therefore gives phases dense on the circle. Some repetition counts $N$ make the signed endpoint chord $2|\sin(N\alpha_n/2)|$ arbitrarily close to $2$. All repetitions use the same fixed frame. This exhibits the distinction between finite return accuracy and transport along paths of unbounded length.
 
+`ARGUED` If an individual gate can take zero time on some inputs, does a finite clock budget still bound the number of negative runs? Consider an ideal native-gate path on which each step has signed overlap $h>0$ and costs $-K\log h$ for $K>0$. At every unit spinor joining consecutive gates of opposite components, the combined time of those two steps is at least
+
+$$
+\tau_*=-2K\log\left(\frac{1+2\sqrt2}{4}\right)>0 .
+$$
+
+The bound is attained. On any path of total clock time at most $T$, the number of maximal negative runs satisfies $m\le1+\lfloor T/\tau_*\rfloor$. For each negative run after the first, pair its first gate with the immediately preceding positive gate. These pairs use disjoint steps. Inserting this bound on $m$ into the preceding finite-word estimate controls the signed endpoint chord by the clock budget and frame error. The budget counts the ideal time of every native gate along the path.
+
+To minimize the cost of two steps, let $q$ be the spinor at their junction. Write $n_j,m_j$ for the left and right unit body diagonals of gate $j$, with $j=1,2$. The first step ending at $q$ has the same overlap as its inverse starting there. Both overlaps thus take the form $h_j=(1+3n_j\cdot R_q m_j)/4$, where $R_q$ is spatial conjugation by $q$. Let $\alpha$ be the angle between the two left axes and $\beta$ that between the two right axes. Resolving each pair into its sum and difference gives orthogonal directions within each pair. Cauchy's inequality yields
+
+$$
+n_1\cdot R_qm_1+n_2\cdot R_qm_2\le2\cos((\alpha-\beta)/2).
+$$
+
+A rotation taking the unit sum and difference directions of the right pair to their respective left counterparts makes both dot products equal to that upper average. Parallel degeneracies follow by continuity. The product of positive overlaps is bounded by their squared arithmetic mean.
+
+Let $d_L,d_R$ be the respective Hamming distances between the left and right trigram sign vectors. The angle is $\arccos(1-2d/3)$ for $d=0,1,2,3$. Opposite gate components make $d_L+d_R$ odd. The smallest allowed separation of these angles occurs at distances $1,2$ and equals $2\arcsin(1/3)$. The greatest mean overlap is thus $(1+2\sqrt2)/4$, with equal overlaps attainable. For example, gate $30030$ followed by $195$ has distances $1,2$, and the alignment of the two axis pairs above gives an attaining junction spinor. Interpreting a gate sequence as a physical path with these ideal times also requires calibration of the clock scale and accessible spinor preparations.
+
 `ARGUED` Which preparations can test the bilateral frame if the detector compares only real spinor rays $[q]=\{q,-q\}$? Use three independently calibrated states
 
 $$
