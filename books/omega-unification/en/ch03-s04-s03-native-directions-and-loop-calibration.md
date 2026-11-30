@@ -135,6 +135,22 @@ In the Hopf chart of §38.18, $k(z)=2/(1+|z|^2)^2$. A compatible clock is $w_*(z
 
 For the radial solution $w_*$, compare an outer semicircle of radius $R$ centered at the origin with the inner pair. Fix $0<p<1$ and set $r=pR,s=(1-p)R$. The arclength integral of $|z|^2$ is $\pi R^3$ on the outer arc and $\pi R(r^2+s^2)$ on the inner pair. Integrating $w_*=1-|z|^2/2+O(|z|^4)$ gives outer time minus inner time equal to $-\pi p(1-p)R^3+O(R^5)$. This timing reading distinguishes the radial common metric from constant planar speed.
 
+`ARGUED` Four orientations can test the common metric even when the clock's harmonic factor is unknown. Fix $0<p<1$ and replay the experiment in four successive quarter-turn orientations about one center. Let $\overline D_R$ be the mean of the four outer-minus-inner durations. For a four-times continuously differentiable clock density $w$,
+
+$$
+B:=\lim_{R\downarrow0}\frac{2\overline D_R}{\pi p(1-p)R^3}=\Delta w .
+$$
+
+At each displacement $z$ the four Taylor expansions cancel their odd powers. Their average quadratic term is $|z|^2\Delta w/4$, independent of orientation. The preceding difference of arclength second moments is $2\pi p(1-p)R^3$, giving the formula. Integrating the fourth-order remainder along the arcs gives $O(R^5)$, leaving $O(R^2)$ bias in the scaled reading.
+
+At the same center absolute timing gives $w_0=\lim_{R\downarrow0}T_{\rm outer}/(\pi R)>0$, and the preceding $W$ in two orthogonal orientations gives $g=\nabla w$. The timing prediction for the local curvature flux density is consequently
+
+$$
+k_{\rm clock}=\frac{|g|^2}{w_0^2}-\frac{B}{w_0}.
+$$
+
+It can be compared at the same point with the loop phase reading $k_{\rm phase}=\lim_{R\downarrow0}C/(\pi R^2)$. The squared gradient matters here. Even with $k_{\rm phase}>0$, a harmonic factor making $|g|^2>w_0^2k_{\rm phase}$ permits a positive mean timing difference. At the chart origin take $w=w_*e^{cx}$. Then $w_0=1$, $|g|^2=c^2$ and $B=c^2-2$, while phase curvature stays at $2$. The sign of the timing difference alone cannot decide common-metric compatibility. The combined timing readings give a pointwise test.
+
 ### What is preserved after repeated S-arcs? {#ou-s-arc-repeated-observations}
 
 `ARGUED` Which equal-arrival S-arcs have the same labeled frame returns as the outer semicircle? Use the same endpoint calibration for both and compare their relative fiber multiplier $e^{-i\Phi_R(p)}$ with the identity. The complete labeled return data have root-mean-square difference $|\sin\Phi_R(p)|/\sqrt8$. In one traversal with $0<p<1$ the difference can vanish only at $\Phi_R=\pi$, since $0<\Phi_R<F_R<2\pi$. This occurs for exactly one fraction if $a=R^2>1$, namely
