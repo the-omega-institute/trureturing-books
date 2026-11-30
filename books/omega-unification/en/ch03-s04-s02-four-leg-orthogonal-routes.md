@@ -596,6 +596,17 @@ For the converse, first take any sufficiently small geodesic triangle and lift i
 
 Consequently the classes of based loops here form $\mathbb Z/2$, detected completely by the lift sign. Every group-valued multiplicative loop observation respecting all three moves factors through this sign. The additional rules matter for a physical clock. For instance, at $0<t<\pi/4$ one unsplit leg of length $2t$ costs $-K\log\cos(2t)$, whereas two collinear legs cost $-2K\log\cos t$. Their unequal values for $K>0$ show exactly which extra equivalence loses the previously recorded endpoint-clock cost.
 
+There is a local operator test for replacing the two legs by one. At a junction $[q]$ between distinct projective neighbors $[p],[r]$, take unit representatives. Use $P_p=pp^\mathsf{T}$ and similarly for the others. The discrepancy is the entire matrix
+
+$$
+P_pP_qP_r-P_pP_r
+=\big((p\cdot q)(q\cdot r)-p\cdot r\big)\,p r^\mathsf{T}.
+$$
+
+The coefficient is minus the inner product of the projections of $p,r$ into the tangent space at $q$. Thus for nonzero acute legs the two linear operators are equal exactly when the two geodesic tangents at the junction are orthogonal. In particular an exact right replacement can be made inside any longer ordered product without changing that product. Signs of the chosen representatives have no effect.
+
+If the two leg angles at the endpoints of the junction are $a,b$ and their tangent angle there is $\theta$, the operator norm of the discrepancy is $\sin a\,\sin b\,|\cos\theta|$. It is at most $ab|\cos\theta|$. Multiplying by any preceding or following sequence of orthogonal projectors can only reduce or preserve this norm. If several junction replacements have respective local discrepancies bounded by $\epsilon_j$ at the steps where they are made, telescoping gives total operator error at most $\sum_j\epsilon_j$. This specifies a linear readout for which an individual error cannot be amplified by continuing the route. Inferring a physical identification of the two histories still requires specifying a detector that implements this ordered product.
+
 ## Which ordinate do the two legs share? {#ou-right-spectral-coupling}
 
 `ARGUED` Even when the endpoint clock must be logarithmic, the observer must decide whether to reuse the sampled ordinate on the two legs. For additive calibrated delays $u,v$, a common real ordinate $\Gamma$ gives the exact record identity $e^{iu\Gamma}e^{iv\Gamma}=e^{i(u+v)\Gamma}$. With a fresh independent draw from the same law on each leg, the expected product is $F(u)F(v)$ instead of $F(u+v)$, where $F$ is the characteristic function. If these agree for every $u,v\geq0$, continuity and $F(0)=1$ give $F(t)=e^{-ct+i\mu t}$ for $t\geq0$, with $c\geq0$. Indeed $F(t)=F(t/n)^n$ excludes zeros, and the continuous semigroup law gives an exponential. Conjugation at negative arguments extends this to $e^{-c|t|+i\mu t}$. For $c>0$ the law has the Cauchy density $c/[\pi(c^2+(g-\mu)^2)]$; for $c=0$ it is the point mass at $\mu$. A full Poisson distribution on the signed zeta ordinates is discrete with multiple atoms, so it fails this independent-draw composition test.
