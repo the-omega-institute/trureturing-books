@@ -145,6 +145,16 @@ The single-gate test extends to any acute right corner of the row and column swa
 
 With the indicated eigenbasis calibrated and both side overlaps positive, address $14$ gives a nonzero difference for every such matched pair. Its vector is $(1,1,0)$ and moment inversion gives $|h_{++}|>|h_{+-}|$. To attain the optimum with unknown coordinate signs, measure addresses $14,6$ for the sum and difference of the first two coordinates whenever $|h_{+-}|\geq|h_{-+}|$, and keep the larger absolute difference. In the other ordering use addresses $2,42$ for the sum and difference of the first and third coordinates. The magnitudes used to select the pair are already fixed by the endpoint overlaps.
 
+How strongly does an error in the right relation affect a reconstructed preparation? Keep the positive side overlaps $X=\cos a,Y=\cos b$ fixed and put $\delta=q\cdot RCq-XY$. The measured coordinate probabilities satisfy $p_{\epsilon\eta}=p^0_{\epsilon\eta}+\epsilon\eta\delta/4$, where $p^0_{\epsilon\eta}=(1+\epsilon X)(1+\eta Y)/4$ is the exact right table. The nearest right preparation with these same side overlaps takes coordinate magnitudes $\sqrt{p^0_{\epsilon\eta}}$ and matches the measured signs wherever a coordinate is nonzero. Its chord distance $D$ from $q$ obeys
+
+$$
+D^2=\sum_{\epsilon,\eta}(\sqrt{p_{\epsilon\eta}}-\sqrt{p^0_{\epsilon\eta}})^2,
+\qquad
+D\leq \min\!\left(\sqrt{|\delta|},\frac{|\delta|}{\sin a\sin b}\right).
+$$
+
+Indeed each squared difference is bounded by $|p-p^0|$ and also by $(p-p^0)^2/p^0$. The reciprocals of the four right probabilities sum to $16/[(1-X^2)(1-Y^2)]$. At fixed acute $a,b$ the exact linear sensitivity is $D/|\delta|\to1/(2\sin a\sin b)$ as $\delta\to0$. This factor grows when the legs shrink. The uniform square-root exponent is sharp if the side lengths can vary. Set $X=Y=1-2t$ with $0<t<1/2$ and choose $\delta=-4t^2$. The measured table stays nonnegative for all sufficiently small $t$, while its $--$ entry falls from $t^2$ to zero. Consequently $D\geq t=\sqrt{|\delta|}/2$. The two error laws describe the same inverse problem under different control of the leg lengths.
+
 ## 3.4.1.1.3.2 Closed gate words at fixed elapsed time {#calibration-ou-native-clock-loops}
 
 `ARGUED` Reading the intermediate instructions can change a Hopf phase even when a whole word acts as the identity. Use gate $30$, with left rotor $L=(1+i+j+k)/2$ and right rotor $\bar L$, so it sends $q$ to $LqL$. Three repetitions restore every input since $L^3=-1$. At input $q=1$ put $u=(i+j+k)/\sqrt3$. The gate visits $1,L^2,L^4,1$ in order, advancing each time through the short arc of angle $2\pi/3$ on the oriented great circle $e^{tu}$. Along that circle the reference Hopf connection reads $\langle u,i\rangle\,dt=dt/\sqrt3$. One full word has
