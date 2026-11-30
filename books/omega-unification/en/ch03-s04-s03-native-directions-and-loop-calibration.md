@@ -196,6 +196,23 @@ $$
 
 Indeed the diagonal entries are $1-(1-\cos\theta)(1-n_i^2)$ and the off-diagonal fourth powers together contribute $2S_4\theta^4+O(\theta^6)$, pairing transposed entries to cancel odd powers. Thus the fourth moment estimates angular distance to leading order with the same coefficient along every axis. Its inverse angle scale is proportional to the square root of the measured fourth-moment deficit.
 
+### Reading the erased addresses through the paired zeros {#ou-unlabeled-native-spectral-probe}
+
+`MODEL` Assume classical RH and take a signed ordinate $\Gamma$ from the [centered full Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp), independently of the uniformly drawn gate. Use the centered return $Z=8b-5$ as phase gain and record $G_q(t)=\mathbb E\cos(t\Gamma Z)$. This specifies a coupling of the gate readout to the arithmetic reference. From the paired-ordinate cusp with coefficient $A_{\rm P}/2$, averaging the finitely many gate gains gives
+
+$$
+\lim_{t\to0}\frac{1-G_q(t)}{|t|\log(1/|t|)}
+=\frac{A_{\rm P}}2\,\mathbb E|Z|.
+$$
+
+`ARGUED` This coefficient has an exact angular range in which it depends only on the distance from a cube frame. Reduce the frame to the identity by relabeling the sign triples, and let $\theta$ be the relative rotation angle. For $0\leq\theta\leq\arcsin(1/3)$, each $\ell^\mathsf{T}O_qr$ keeps the sign of $\ell\cdot r$ or reaches zero. Indeed the two normalized input vectors have absolute inner product $1$ or $1/3$, and the shortest angular distance to the orthogonal plane is the arcsine of that magnitude. Therefore
+
+$$
+\mathbb E|Z|=\tfrac12\operatorname{tr} O_q=\tfrac12+\cos\theta.
+$$
+
+The matrix $\mathbb E[\operatorname{sign}(\ell\cdot r)\ell r^\mathsf{T}]$ is scalar by coordinate sign and permutation symmetry. Its trace is $\mathbb E|\ell\cdot r|=3/2$, proving the formula. The radius is sharp for an identity uniform in the rotation axis. Rotate a pair with normalized overlap $1/3$ along the shortest arc to orthogonality and continue slightly farther. Its absolute value now strictly exceeds its original signed linear continuation, while every other term is at least its own continuation. Hence the trace formula fails just beyond that radius on this path. In the interior the leading spectral coefficient gives the angle and is identical for all axes at that angle.
+
 ## 3.4.1.1.3.2 Closed gate words at fixed elapsed time {#calibration-ou-native-clock-loops}
 
 `ARGUED` Reading the intermediate instructions can change a Hopf phase even when a whole word acts as the identity. Use gate $30$, with left rotor $L=(1+i+j+k)/2$ and right rotor $\bar L$, so it sends $q$ to $LqL$. Three repetitions restore every input since $L^3=-1$. At input $q=1$ put $u=(i+j+k)/\sqrt3$. The gate visits $1,L^2,L^4,1$ in order, advancing each time through the short arc of angle $2\pi/3$ on the oriented great circle $e^{tu}$. Along that circle the reference Hopf connection reads $\langle u,i\rangle\,dt=dt/\sqrt3$. One full word has
