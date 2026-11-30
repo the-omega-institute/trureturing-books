@@ -80,6 +80,17 @@ $$
 $$
 其余标量特征标的和为零。可在 $g_0$ 上方各处选本原标签，使其在 $\zeta_N I$ 上取 $e^{2\pi i/N}$，在 $g_1$ 上方各处取其倒数。两个素数族处数相同，故总标量作用平凡。本原标签的选择用固定的 Green 忠实特征标。先规定模 $N$ 的单位幂，再利用中国剩余定理选取与 $q^r-1$ 互素的指数。把每个固定处的指定单位根取倒数，得到第二组正重数标签。由同时分解，每一种等级型至少出现于一个完整球面本征系。标签刚性排除同一个本征系同时含有这两组标签。给出某一个本征系的具体名称及增益，仍须计算对应的 Hecke 读数和提升迹。[Green 参数](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/Lib/LocalGL/Green/FrobeniusOrbits.lean#L37-L77) · [两族所选处](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/New/Data/ChosenPlaceLevels.lean#L31-L38) · [标签刚性](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/New/Trace/LabelRigidity.lean#L41-L52) · [同时分解](https://github.com/the-omega-institute/trureturing/blob/ed60fa13238b4b4db0d86c99d73dbc9d99fe6ad8/D5/S3/Zeros/GRH/New/Selmer/FitTwists.lean#L174-L211)
 
+**一个分裂处的 Hecke 系数能区分这两型吗？** 记第一组类型为 $c_+$，将各处标量取逆所得的类型为 $c_-$。固定任意有限排除集，纳入所选处、辅助扭曲处及其共轭处。选一个在 $g_0$ 上方的所选处 $w_0$，要求 $\alpha\equiv\zeta_N$，在排除集的其余各处要求 $\alpha\equiv1$。中国剩余定理给出模这些素理想之积的单位剩余类 $a$。经典射线类素理想定理给出 $(a)$ 所在射线类中的素理想有正密度（文献结果，未在本书形式化）。绝对剩余次数大于一的素理想密度为零，故可在该类中取未分歧的一次素理想 $w=(\alpha)$。射线类等价保证可选择满足上述剩余条件的生成元 $\alpha$，并且 $w\ne\bar w$。
+
+令 $z=\alpha/\bar\alpha$。取分裂标量阿代尔元 $b$，其在 $w$ 为 $\varpi_w I$，在 $\bar w$ 为共轭逆，在其余处为单位元。于是 $zI=bk$，其中 $k\in K_0$ 为中心元。在所选处约化后，$k$ 在 $w_0$ 为 $\zeta_N I$，在其余所选处为单位元。最高项 Hecke 算子 $T_{w,r}$ 的双陪集只有一个右陪集，故在球面向量上就是 $b$ 的右平移。对代数形式，有理点左协变性给出 $f(gb)=f(zIgk^{-1})$。记 $\chi_\infty(z)$ 为 $zI$ 在共同系数表示 $W$ 上的标量。$k^{-1}$ 的右平移在两型上分别取所选标量特征的逆。因此
+$
+T_{w,r}|_{c_\pm}=\chi_\infty(z)\zeta_N^{\mp1} I,\qquad
+\frac{\lambda_+}{\lambda_-}=\zeta_N^{-2}\ne1 .
+$
+这里 $\lambda_\pm$ 是两个本征值。共同的单位模因子为 $\chi_\infty(z)=\prod_\tau\overline{\Phi_\tau(z)}^{\nu_\tau}$，其中 $\nu_\tau$ 为 $\tau$ 处的行权重之和。可在任意上述有限排除集之外取得这样的分离。数值素位和本征值须指定具体算术数据后计算。[分裂处 Hecke 归一化](https://github.com/the-omega-institute/trureturing/blob/de12310548effea808b5e987554faf4e90747a1c/D5/S3/Zeros/GRH/Lib/Weil/Unramified/SphericalHecke.lean#L38-L45) · [代数形式的右平移](https://github.com/the-omega-institute/trureturing/blob/de12310548effea808b5e987554faf4e90747a1c/D5/S3/Zeros/GRH/Lib/Adelic/CuspForms/AlgebraicForms.lean#L103-L114)
+
+从两型各取一个实际的单位本征形式 $x_\pm$，施加 $W_m$ 上固定的辅助提升。排除集已包含扭曲处，故所得分裂处对源端和目标端均适用。两个源 Hecke 多项式的最高次系数不同，提升公式中的共同因子和非零缩放保留该差异，故混合 Gram 项恰为 $\langle Lx_+,Lx_-\rangle=0$。由提升的单射性，两项对角元均为正。经典 RH 下若用等距制备把两个实际零点坐标分配给 $x_+,x_-$，则对角酉凯莱钟保持这个二维窗口的提升范数。Gram 迹仍由两个待算的对角元决定。
+
 若 $s\ge2$，设 $0<\alpha\le\beta$ 是整块 Gram 的两端本征值。两侧的条件数 $\beta/\alpha$ 相同。把 Gram 压到任一源端正交归一对，得矩阵 $M$，其本征值满足 $\alpha\le\mu\le\nu\le\beta$。由 $M_{11}M_{22}\le(\mu+\nu)^2/4$ 以及 $h^2=1-\mu\nu/(M_{11}M_{22})$，得 $h\le(\nu-\mu)/(\nu+\mu)\le(\beta-\alpha)/(\beta+\alpha)$。取两端正交单位本征向量的归一化和与差便达等号。固定相位弦长 $\delta=|c_1-c_2|$，上文的参数在所有这些制备上的最大值遂为 $t_{\max}=\delta(\beta-\alpha)/(2\sqrt{\alpha\beta})$。若制备只许取某个至少二维的等型分量，公式用该分量自身的谱端点。
 
 一个有限矩阵算例可同时看清压缩与制备。在两份三维空间中取 $e=\operatorname{diag}(1,1,0)$，令 $p$ 的对角为 $(4,1,2)$，另有 $p_{13}=p_{31}=1$，其余项为零。$p$ 将第一坐标向量映到块外，$epe$ 在块内的矩阵为 $\operatorname{diag}(4,1)$。两侧分别乘 $2,3$，归一化谱均为 $\{1/5,4/5\}$，$v_i=9/25$。坐标轴这一对给出 $h=0$，改取它们的归一化和与差则有 $h=3/5$。给算例指定一对相反的单位相位，便有 $\delta=2$、$t_{\max}=3/2$，最大范数比为 $2$。
