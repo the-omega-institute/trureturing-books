@@ -92,6 +92,24 @@ Thus the native contrast plane already constructed above contains $(1,0)$ and $(
 
 Among unit linear combinations of the two contrasts this threshold is optimal. By reflection and output sign reversal, take projection coefficients $(\cos\phi,\sin\phi)$ for $0\le\phi\le\pi/2$. Subtract the common term $\cos2\theta\cos\phi$ from its three scores. They become $u,v,-v$ with $u=(1-\cos2\theta)\cos\phi$ and $v=B_0\sin\phi$. For $v\ge u$ the least gap is $v-u\le B_0$. For $v\le u$ the least gap is $\min(u-v,2v)\le2(1-\cos2\theta)/3<B_0$. The sine achieves $B_0$. Transporting these scalar scores into the fixed RH Fejér readout above preserves each adjacent gap by at least the factor $c$ for $Q\ge4096$. Hence the certified score error radius is strictly below $c B_0/2$. Expressed in terms of the common clock time $T$, the raw scalar radius is $\tfrac12\tanh(T/(2K))$. This conclusion uses the registered reference vectors and calibrated lag control of the preceding experiment.
 
+**A pair of fixed arithmetic lags.** Use the same common-start horizontal endpoints, and suppose a direct spinor reference $q_D$ can be prepared. The projective comparison of *Omega Math* Chapter 4 is the squared normalized inner product. The native word with addresses $1,1001,1$ in chronological order acts by $q\mapsto-q u$ for $u=(1+i+j+k)/2$, since its left product is $\bar u^3=-1$ and its right product is $\bar u u\bar u=\bar u$. Thus a reference ray in the native orbit of $q_D$ is $q_D u$.
+
+In the round unit-spinor model, comparing that ray against $q_D e^{i\beta}$ gives fidelity
+
+$$
+p(\beta)=\left(\frac{\cos\beta+\sin\beta}{2}\right)^2=\frac{1+\sin2\beta}{4}.
+$$
+
+The registered direct and reflected fold phases $0,\pm\theta$ therefore have probabilities equally spaced by $\sin2\theta/4$. For rational phase proxies this same formula uses the exact homogeneous rational fidelity. The eight octant reference rays all supply a signed sine with the same gap, while the four axial references give an even fidelity or a constant zero.
+
+`MODEL` Let a comparator generate a bit whose click probability is $p$. For each click use the already published lag $s(2)$, and for no click use $s(-2)$. Draw the spectral sample independently of the comparator bit, keeping the same acceptance weight and cutoff $Q\ge4096$. The resulting expected numerical score is
+
+$$
+\mathcal{R}(p)=R_Q(-2)+[R_Q(2)-R_Q(-2)]p.
+$$
+
+`ARGUED` Put $D_Q=R_Q(2)-R_Q(-2)\ge4c$. The three equal-clock route means are now separated by exactly $D_Q\sin2\theta/4$. Closed absolute reporting-error intervals are disjoint exactly when their common radius is strictly smaller than $D_Q\sin2\theta/8$. These two fixed delay settings maximize the mean gap among pairs of settings in the available interval $[-2,2]$ by the monotonicity of $R_Q$. The bit can also be simulated exactly from a rational projective fidelity by uniform integer sampling over its reduced denominator. This uses access to the spinor-coordinate calculation. The physical experiment needs a reproducible direct reference and the stipulated comparison-bit law. If the input for selecting the lag is only the common base endpoint and log clock, every such randomized selection rule gives the same distribution on all three routes.
+
 **One reporting direction across the two arc models.** In the separately calibrated constant-speed S-arc experiment at Cayley radius one, the S arc has relative contrast $(-1,0)$ against its outer semicircle reference. A common classical scalar receiver for both experiments can therefore be chosen by optimizing the four relative contrast points $(\pm1,0),(C,\pm S)$ with $C=\cos2\theta$, $S=\sin2\theta$. This is a common calibration of the relative phase classes across the two experiments. Their reference routes both report $(1,0)$.
 
 For known $\theta\in(0,\pi/4]$, the largest possible minimum separation among unit projections is
