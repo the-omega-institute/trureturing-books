@@ -624,4 +624,14 @@ The two clocks' output probabilities differ by exactly $\alpha L_{abc}$. As $m\d
 
 `ARGUED` Logarithmic depth is also necessary for this bounded, conditionally independent phase readout. For a fixed sign transcript, its likelihood under any label triple is at most $3^{3r}$ times its likelihood under any other triple, since either sign has conditional probability in $[1/4,3/4]$. Write $P_r,Q_r$ for the observed laws. Using $\sum|U_{ij\ell}|=4/3$ and the fact that the output probability is a convex combination of the conditional likelihoods gives $|Q_r-P_r|/P_r\le(4/3)\alpha\,3^{3r}$ in each cell. Squaring and averaging under $P_r$ bounds the single-record chi-square divergence. If $r=o(\log(1/m))$, the total variation distance for $O(m^{-2})$ independent records still tends to zero. Thus the minimum fixed depth per observation time for both errors at most $1/4$ with the ideal record count has order $\Theta(\log(1/m))$. This protocol assumes the same label survives throughout its repeated readings.
 
+`ARGUED` What does the three-gate reversal reading measure on the prime side? Use the centered Poisson zero spectrum of half-width $a>0$, with $A=a/Z_a(0)$. Before reading the gate phase, weight each record by $2[\cosh(aw)-\cos(w\gamma)]$ from the [prime-frequency filter](ch03-s04-s04-prime-frequency-clock-filters.md), where $w>0$. After averaging over zeros, the explicit formula assigns each harmonic $\cos(kt\gamma)$ a prime-power window of half-width $w$. Its shape is $W(x)=\sinh(a(w-|x|))/a$ for $|x|\le w$ and zero outside. Use the unconditioned weighted mean and evaluate the pole and gamma terms separately in the formula.
+
+Fix any prime $p$ and first take $t=\log p$. Choose narrow windows so each positive-frequency window contains only its central power $p^k$, $1\le k\le6$, and the window at zero contains no prime power. It suffices that $w<\tfrac12\log(1+p^{-6})$, since adjacent integer logarithms are at least $\log(1+p^{-6})$ away from these centers. Put $z=p^{-1/2}$. Every selected power has $\Lambda(p^k)=\log p$, so the prime term in the gate contrast is exactly
+
+$$
+-AW(0)\log p\sum_{k=1}^{6} b_k z^k>0 .
+$$
+
+Multiplying the sum by $16/z$ gives $-9(1-z)-z^2(4-3z)-z^4(3-z)$, which is negative for $0<z<1$. Now take $t=(\log p)/6$. Unique factorization makes $p^{k/6}$ nonintegral for $1\le k<6$. The same $w$ can be decreased to exclude prime powers from all these windows. Only harmonic $6$ then retains $p$, giving prime term $-AW(0)(\log p)/(16\sqrt p)<0$. The same native gates have prime contributions of opposite signs at the two phase gains. Identifying that sign from the total instrument reading requires accounting for the corresponding pole and gamma backgrounds.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
