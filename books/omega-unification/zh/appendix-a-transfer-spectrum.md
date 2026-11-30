@@ -263,7 +263,7 @@ $$
 
 `ARGUED` 即使七个相位探针满秩，投影也可能丢掉一个读数的符号。取 $z_j=e^{2\pi i j/8}$（$0\le j<8$），赋予概率 $(1+a(-1)^j)/8$，其中 $a=\pm1/4$。单位根求和给出 $c_\ell=\mathbb E[z^\ell]$，有 $c_0=1$、$c_4=a$，其余一至六阶矩为零。探针为 $1,z,\ldots,z^6$。将两端 $1,z^6$ 投到记忆子空间 $\operatorname{span}(z,\ldots,z^5)$ 的正交补，得到 $1-az^4$ 和 $z^6-az^2$。这两个残向量正交，平方范数均为 $1-a^2=15/16$。两种制备的窗内和窗外平方范数因而对任意相干端点组合都相同。直接读取记忆块中的 $\langle z,z^5\rangle=c_4$ 则相差 $1/2$，绝对误差小于 $1/4$ 时仍可判出符号。
 
-由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，共轭零点在临界线上的纵坐标为 $\pm\gamma$。若允许自由选取正权重，并给每对共轭零点等重，足够小的共同间距 $t>0$ 下也可在同一组实际零点上用 $z=e^{it\gamma}$ 实现这两组矩。这里两组制备由权重区分。`MODEL` 若仪器将它们分别标定给两条路线，第四滞后的符号也就区分这两个标签。[投影复算与实际零点制备](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288687483)
+由临界线定理 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点具有形式 $1/2+i\gamma$。若允许自由选取正权重，并给每对共轭零点等重，足够小的共同间距 $t>0$ 下也可在同一组实际零点上用 $z=e^{it\gamma}$ 实现这两组矩。这里两组制备由权重区分。`MODEL` 若仪器将它们分别标定给两条路线，第四滞后的符号也就区分这两个标签。[投影复算与实际零点制备](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288687483)
 
 ### 从两臂一致率恢复倒数谱对 {#sec-ou-appa-two-arm-reciprocal-pairs}
 

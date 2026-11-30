@@ -218,7 +218,7 @@ $$
 
 六坐标的一致率为 $\prod_p F_n(\lambda_p h)$。若 $|h|\max_p\lambda_p\le1/2$，三读数一致可检验整段共享高度变动中的稳定性。只看两个端点时，一致率为 $\prod_p C_n(2\lambda_p h)$。由于 $|s|\le1/n$ 时 $C_n(2s)=F_n(s)$，避开切点后，两次读数就足以检验到 $h_*=1/(n\max_p\lambda_p)$。刚超过 $h_*$，最大素数对应的端点一致因子为正，三读数因子为零，其余因子仍为正。因此这个初次误认阈值是锐的。
 
-允许任意偏移时，对素数相位作同时逼近可找到任意大的重返偏移，使三读数一致率趋近于一。此时整段偏移已覆盖至少一个素数的相位圆。在同一有限高度窗及带宽内应用[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，三读数的实测一致率与 Haar 值之差为 $O(2^d/H+1/\log T)$，且对 $h$ 一致。每个源词的单坐标交集仍只有有界个区间，因此沿用条带与宽核估计。 [证明及锐端点阈值](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7290433807)
+允许任意偏移时，对素数相位作同时逼近可找到任意大的重返偏移，使三读数一致率趋近于一。此时整段偏移已覆盖至少一个素数的相位圆。在同一有限高度窗及带宽条件下，应用临界线定理 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 得到的词频估计可知，三读数的实测一致率与 Haar 值之差为 $O(2^d/H+1/\log T)$，且对 $h$ 一致。每个源词的单坐标交集仍只有有界个区间，因此沿用条带与宽核估计。 [证明及锐端点阈值](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7290433807)
 
 两端点一致率对长偏移区间取平均，极限为 $(2/n)^6$。三读数的对应均值为 $((n+4)/(2n^2))^6$。上文的素数偏移流等分布仍适用。各标签质量相同，所以单坐标的端点因子均值为 $2/n$。对正负两个方向积分裁去端点后的弧长，可见每条长度为 $\ell$ 的标签弧贡献 $\ell^2/2$。把各弧贡献相加，再取六坐标乘积，得到三读数的均值。 [长偏移均值](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7290515096)
 
