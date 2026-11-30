@@ -114,6 +114,16 @@ $$
 
 For the first $100000$ tabulated ordinates, multiply each lower mass bound by an enclosure for its phase cosine. The unallocated mass under the same normalization is less than $0.000968$ and is included in the interval bounds. Rational elimination as above gives $\|A^{-1}\|_\infty<52.32$ and $\||A^{-1}|\Delta\|_\infty<0.217$, yielding the stated error factor. The settings use only forward or zero delay, with maximum individual delay $6/5$. [Zero data and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+`CERT` The ten published interval centers also give an estimator that can be used directly. Let $A$ be the matrix at those centers, $M$ the exact full-spectrum matrix and $p$ the partition probability vector. Collect $N$ independent preparations at each nonzero setting, recording ideal total-phase cosines in $[-1,1]$. Let $\widehat m$ contain the empirical means and set the normalization row exactly to $1$. The estimator $\widehat p=A^{-1}\widehat m$ uses only the listed centers and the observations. With probability at least $0.99$, all $15$ coordinates simultaneously satisfy
+
+$$
+|\widehat p_i-p_i|\le0.01775+\sqrt{2(298.38)\log(3000)/N}.
+$$
+
+For example, $710000$ independent preparations per setting give simultaneous absolute errors below $0.10$. With $4600000$ per setting the bound falls below $0.05$. These are sufficient counts under the specified ideal readout model.
+
+The first term comes from the finite widths of the spectral enclosures. Expand each entry of $A^{-1}M-I$ in the ten errors $h_k$ about the stated centers. Collect like monomials before summing their absolute bounds with $|h_k|\le0.000970$. Every resulting entry is bounded in absolute value by $0.01775$. Occurrences of the same $h_k$ across the matrix refer to the same spectral calibration error. Because $p$ is nonnegative with sum $1$, the entrywise bound controls the bias on every probability vector. The second term covers sampling. In each row of $A^{-1}$, sum the squared coefficients outside the normalization column. The largest such sum is below $298.38$. The weighted Hoeffding inequality for the independent bounded cosines, followed by a union bound for both tails of the $15$ coordinates, gives the displayed guarantee.
+
 `MODEL` A finite example fixes the parameters of the prime-power scan. Take one lap, $q_+$, $n=k$, and unit gain. Set the budget so that $\cos a\cos b=9/25$. The rectangle can vary continuously from a vanishing edge to $a=b=2\arctan(1/2)$. The accessible lag includes all positive values up to $2a\sin a=(16/5)\arctan(1/2)>1.48$. At spectral width $\eta=1/2$, classical RH gives
 
 $$
