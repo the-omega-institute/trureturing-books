@@ -272,6 +272,16 @@ On either side set $z=1-\cos\beta$ and $x=(n\cdot v)^2$, averaging over the four
 
 For the upper bound take gates $30030,78$. On both sides of the negative component rotate about $(-1,1,0)/\sqrt2$ through $\Delta/2$. The original left imaginary axis vector $(1,1,-1)$ of gate $78$ becomes $(1,1,-2)/\sqrt2$, and the right vector is its negative. Both are perpendicular to $(1,1,1)$, so conjugation by the pure spinor $(i+j+k)/\sqrt3$ carries the right axis to the left and fixes the axis of gate $30030$. Both gates therefore fix this spinor. Half of the four calibration diagonals have $x=0$ and half have $x=2/3$. The identical rotations make the left and right real parts agree term by term, giving the root mean square in the upper bound.
 
+`CERT` Can a native single gate and a nondegenerate exact right turn both stand still under a different calibration? Take the unit spinor $r=(i+j)/\sqrt2$ and the unit input $p$ of the earlier integer right turn, with homogeneous coordinates $(-109,25,63,-13)$. Put $q=rp$. Conjugation $v\mapsto rv\bar r$ interchanges the first two imaginary coordinates and negates the third. Apply this conjugation to the left factor of each original gate, retaining its right factor. The gates $30030,14,910$ become the negative-component native addresses $6006,105,273$, respectively. Left multiplication by $r$ intertwines the original and new actions isometrically. Thus $6006$ followed by $105$ and the single gate $273$ act identically on every signed input.
+
+Starting at $q$, the two successive reference overlaps and the direct overlap of the new gates are
+
+$$
+h=54/73,\qquad k=50/57,\qquad g=900/1387=hk.
+$$
+
+The broken route has an exact right angle at its junction, and each route takes time $K\log(1387/900)$. Now conjugate every negative-component left factor by the same $u=q\bar r$. For these three gates, if $B$ is the right factor then the reference left factor is $rB\bar r$, making the implemented left factor $qB\bar q$. Each implemented gate fixes $q$, so each route takes zero time. Both calibrations satisfy equality of the one-step and two-step endpoints and equality of their times. The AXIOM-Ω comparison of the terminal spinor with an independently prepared initial state, $(1+g)/2$ in the reference calibration, reads $2287/2774$ there and $1$ in the implemented calibration. This absolute reading detects the shared calibration change missed by the relative route comparison.
+
 `MODEL` If the signed endpoints agree exactly in both calibrations, can the zero-spectrum clock distinguish their elapsed times? Return to the experiment with $17$ reachable reference states. Prepare $q=(3-i-j-k)/\sqrt{12}$, use the unit lift $u=(4-j+k)/\sqrt{18}$ for the negative component's left frame, and retain the reference right frame. In each block choose one of the following four-step programs with equal probabilities: $(30030,30030,30030,30030)$, $(195,154,30030,30030)$, or $(195,1,30030,154)$. Every block returns to $q$ in both calibrations with positive overlap at every step. Its implemented time is zero. In the reference calibration the three times in units of $K$ are $0,A,A+B$, where
 
 $$
