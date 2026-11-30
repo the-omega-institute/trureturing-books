@@ -760,6 +760,18 @@ omitting columns with a zero denominator. Indeed perturbing lag $k$ by $\delta_k
 
 For instance $N=1$ gives $\epsilon_*=1-|c_1|$. At any $N$, if all positive-lag readings vanish then $G=I$ and $\epsilon_*=1/N$. The lower bound is the row-sum estimate. Changing every positive lag to $-1/N$ produces the singular matrix with the constant vector in its kernel and eigenvalue $1+1/N$ on the orthogonal complement. The threshold is expressed in the measured phase readings and includes the constraint that the competing clock remain physically realizable in the normalized unitary model.
 
+For fixed $N$ the exact rank-loss radius has an explicit short-delay coefficient. Let $H_N$ be the real symmetric $N$ by $N$ matrix whose diagonal entries are $2$, whose two adjacent diagonals have entries $3$, and whose remaining entries are $4$. In the full RH Poisson model,
+
+$$
+\epsilon_*\ \sim\ \frac{A}{\lambda_{\max}(H_N)}\,\tau\log(1/\tau).
+$$
+
+In particular the coefficient multiplying $(A/2)\tau\log(1/\tau)$ is $1$ for $N=1$ and $2/5$ for $N=2$. The complex errors in the positive-lag samples are allowed to vary independently.
+
+To see where this matrix comes from, write $\alpha=(A/2)\tau\log(1/\tau)$. Divide the variational formula for $\epsilon_*$ by $\alpha$. Any sequence of minimizing unit columns approaches the zero-sum subspace, since the unperturbed quadratic form is $|\sum_j a_j|^2$ and a zero-sum trial column gives an $O(\alpha)$ radius. On unit zero-sum columns the denominator is positive: the first and last nonzero coordinates give a nonzero correlation at their separation. Compactness and the nonnegative constant-direction term therefore give the limiting quotient with numerator $2\sum_{r=1}^N |s_r|^2$, using the prefix sums from the Gram calculation. Any zero-sum column can itself serve as a trial column, giving the reverse inequality.
+
+Put $u_r=|s_r|$ with $u_0=u_{N+1}=0$. Each $|a_j|$ is bounded by $b_j=u_{j+1}+u_j$. The denominator $2\sum_{k=1}^N |r_k(a)|$ is at most $(\sum_j b_j)^2-\sum_j b_j^2=u^\mathsf{T}H_Nu$. Equality holds for every nonnegative $u$ when the prefixes have alternating signs, since then the differences alternate and all terms within each lag have the same sign. The largest Rayleigh quotient of $H_N$ is attained on a nonnegative vector by entrywise positivity. This proves the coefficient and supplies an extremizing short-delay direction. Thus the measurement precision needed to detect a missing oscillator mode can be computed from the number of recorded lags and the paired-ordinate cusp constant.
+
 ## Phase transport at a right junction {#ou-right-phase-transport}
 
 `ARGUED` Which phase transports preserve every local right replacement? Take smooth unitary parallel transport in a complex line bundle over the projective spinor space, using the unique short geodesic on each leg. The transport from start to finish composes at intermediate vertices, and geometric subdivision and immediate retracing already hold for parallel transport. Agreement of the two-leg transport with the direct transport on every sufficiently small right triangle is equivalent to zero curvature. In a local unitary frame the holonomy around the triangle is the exponential of the integral of the imaginary-valued curvature over a filling disk. If all these holonomies are the identity, the integrals vanish for sufficiently small triangles by continuity. Divide by their areas and shrink right triangles in each tangent two-plane to recover every curvature component. Conversely zero curvature gives trivial holonomy on contractible triangles, so every acute right replacement within a common lifted hemisphere preserves the transport.
