@@ -144,4 +144,17 @@ $$
 $$
 For instance, at $t=\log m$ one has $2\cosh(t/2)=(m+1)/\sqrt m$ and $A(t\pm\eta)=e^{\mp\eta/2}/[\sqrt m(1-m^{-2}e^{\mp2\eta})]$. The enclosures follow by bounding the exponentials at $1/40$ and $1/10$ with their degree-12 Taylor sums and geometric remainder bounds, and using $\log2=2\sum_{j\ge0}3^{-(2j+1)}/(2j+1)$. The measured orthogonal difference has the sign of $S(t)$ because $2K/Z>0$. A sign comparison already distinguishes the control at $6$ from both prime powers at these calibrated delays. Resolving their ratio $\sqrt2$ uses the background subtraction.
 
+`ARGUED` How much delay error preserves the three raw signs? Allow the three clock settings to have separate additive errors $|\Delta_m|\le d$. Write $S_m(v)=S(\log m+v)$ and keep the same $\eta=1/20$. The sharp radius $d_*$ for the sign pattern $(-,+,-)$ is the first positive root of $S_8(d_*)=0$, with
+$$
+0.02089<d_*<0.02090 .
+$$
+All allowed settings have those signs for $d<d_*$. At $d=d_*$ the eighth window can give zero.
+
+To verify the threshold, $B(t)$ is strictly increasing for $t>\eta$. Its pole term increases, while the integral subtracted from it decreases because $A$ decreases. For $m=4,8$ the prime subtraction depends only on $|v|$ for $|v|\le0.02090$. Thus $S_m(-v)\le S_m(v)$ for $v\ge0$, and $S_m(v)$ increases strictly on the positive side of this interval. The control at $6$ increases throughout the interval. The endpoint bounds are
+$$
+S_4(0.02090)<-0.102,\quad S_6(-0.02090)>0.120,\quad
+S_8(0.02089)<-0.000021,\quad S_8(0.02090)>0.000012 .
+$$
+These bounds can be checked by splitting each half of the tent into $32$ equal intervals $[l,r]$. Its mass on each is $(r-l)g((l+r)/2)$ because the tent is linear there. Multiply by the endpoint bounds for $\cosh(x/2)$ and for $A(\log m+v+x)$ to enclose $H(i/2)$ and the subtracted integral. All arguments of the exponentials after taking out $\sqrt m$ and $m^{-2}$ have magnitude below $0.15$. For each positive argument $z$ a degree-ten Taylor sum has remainder at most $z^{11}/[11!(1-z/12)]$. Reciprocals bound the negative arguments. The sign guarantee allows separate clock errors. The exact ratio after background subtraction uses a common error.
+
 Continue with [orthogonal arcs and the transported frame](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes).
