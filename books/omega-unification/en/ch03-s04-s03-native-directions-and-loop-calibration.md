@@ -114,6 +114,16 @@ Indeed the body form is $j\,du+(i\cos(2u)+k\sin(2u))\,dv$ and the space form is 
 
 The two reference $i$ phases agree exactly when $a=b$. Both integrals lie between $0$ and $\pi$, and $\sin z/z$ is strictly decreasing on this angular interval. On an equal-sided square every fixed body axis therefore gives the same closed-path phase on both preparations. Any closed walk made of its four sides has an integer net winding around the square after removing backtracks, so repeating or reordering these closed observations cannot resolve the branch. For unequal sides the $i$ phase distinguishes the reflections even though every internal endpoint overlap is the same. The signed external comparison with $d$ also works in the equal-sided case.
 
+For fixed acute side overlaps $X=q\cdot Rq$ and $Y=q\cdot Cq$, the ambiguity and its resolution scale can be counted exactly. On the right locus the four squared coordinates are
+
+$$
+h_{\epsilon\eta}^2=(1+\epsilon X)(1+\eta Y)/4.
+$$
+
+This follows by inverting the table of its four moments $1,X,Y,XY$. All entries are positive. The $16$ choices of coordinate signs give $8$ preparations up to overall sign. The swaps multiply the signs by the characters $\epsilon,\eta$. Together with overall sign they generate the $8$ sign patterns of positive product. Hence up to these symmetries there are exactly two classes, distinguished by the sign of $\prod h_{\epsilon\eta}$.
+
+To pass from one class to the other, at least one coordinate must change sign. Flipping a smallest coordinate attains the minimum chord distance between the two classes, including minimization over the spinor lifts. That distance is $2\min|h_{\epsilon\eta}|=\sqrt{(1-X)(1-Y)}=2\sin(a/2)\sin(b/2)$ for $X=\cos a$ and $Y=\cos b$. At short angles this is asymptotic to $ab/2$. Thus the precision needed for direct state observation to separate the classes depends on the product of the two leg angles. Expectation values formed only from the internal swap overlaps agree exactly on the two classes, at every precision.
+
 ## 3.4.1.1.3.2 Closed gate words at fixed elapsed time {#calibration-ou-native-clock-loops}
 
 `ARGUED` Reading the intermediate instructions can change a Hopf phase even when a whole word acts as the identity. Use gate $30$, with left rotor $L=(1+i+j+k)/2$ and right rotor $\bar L$, so it sends $q$ to $LqL$. Three repetitions restore every input since $L^3=-1$. At input $q=1$ put $u=(i+j+k)/\sqrt3$. The gate visits $1,L^2,L^4,1$ in order, advancing each time through the short arc of angle $2\pi/3$ on the oriented great circle $e^{tu}$. Along that circle the reference Hopf connection reads $\langle u,i\rangle\,dt=dt/\sqrt3$. One full word has
