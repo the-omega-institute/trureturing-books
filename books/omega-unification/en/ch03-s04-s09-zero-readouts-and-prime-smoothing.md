@@ -73,7 +73,7 @@ $$
 
 Classical RH gives $u=0$ for an actual zero. Nonzero $u$ describes a detector error. The range of $\beta$ has length $\pi/a<2\pi$, so two ideal records agree exactly when $\beta(u)=\beta(v)$. Cross-multiplication gives $(u-v)(A-uv)=0$. The record therefore identifies $u$ uniquely on $[-a,a]$. Beyond that branch, $u$ and $A/u$ give identical records.
 
-`ARGUED` On $[-m,m]$, the derivative $\beta'(u)=\pi(A-u^2)/(A+u^2)^2$ lies between $12\pi/(25A)$ and $\pi/A$. Write $\operatorname{sinc}(t)=\sin t/t$, with value $1$ at zero. The largest half-angle between two records is $2\pi/(5a)<\pi$. Since $\operatorname{sinc}$ decreases on this range,
+`ARGUED` On $[-m,m]$, the derivative $\beta'(u)=\pi(A-u^2)/(A+u^2)^2$ lies between $12\pi/(25A)$ and $\pi/A$. Write $\operatorname{sinc}(t)=\sin t/t$, with value $1$ at zero. The largest unwrapped phase half-difference between two records is $2\pi/(5a)<\pi$. Since $\operatorname{sinc}$ decreases on this range,
 
 $$
 \frac{12\pi}{25A}\operatorname{sinc}\!\left(\frac{2\pi}{5a}\right)|u-v|
@@ -81,7 +81,7 @@ $$
 \le \frac{\pi}{A}|u-v|.
 $$
 
-Differentiation at $u=0$ shows that the upper constant is sharp and the local inverse gain is $A/\pi$. Applying the preceding $R_Q$ to the real and imaginary parts multiplies the lower bound by $c$ and the upper bound by $3c$. At fixed absolute precision, the error scale for recovering the real-coordinate offset grows as $h^2$.
+Differentiation at $u=0$ shows that the upper constant is sharp and the local inverse gain is $A/\pi$. Applying the preceding $R_Q$ to the real and imaginary parts multiplies the lower bound by $c$ and the upper bound by $3c$. At the critical-line reading, the local inverse gain grows on the order of $h^2$ with height.
 
 We can also determine the exact worst-case inverse error for the raw Hopf pair. Fix an input separation $\ell\in[0,2m]$. The derivative $\beta'$ is even and decreases with $|u|$. Its integral over an interval of length $\ell$ is minimized when the interval touches either end of $[-m,m]$ and maximized at the center. The smallest chord distance is
 
@@ -92,7 +92,7 @@ D(\ell)=2\min\!\left\{
 \right\}.
 $$
 
-The minimum uses both endpoints because chord distance increases up to angle $\pi$ and then decreases. With a joint Euclidean error bound $e$, two inputs can give the same report exactly when their chord distance is at most $2e$. The midpoint of the smallest interval containing all inputs compatible with a report attains exact worst-case error $\frac12\max\{\ell\in[0,2m]:D(\ell)\le2e\}$. For $a\ge4/5$ the largest angle is at most $\pi$, so the first term suffices in $D$.
+The unwrapped phase half-difference lies in $[0,\pi)$, where its sine peaks at $\pi/2$. Thus the minimum comes from one of the two endpoint values of the half-difference. With a joint Euclidean error bound $e$, two inputs can give the same report exactly when their chord distance is at most $2e$. The midpoint of the smallest interval containing all inputs compatible with a report attains exact worst-case error $\frac12\max\{\ell\in[0,2m]:D(\ell)\le2e\}$. For $a\ge4/5$ the unwrapped phase half-difference is at most $\pi/2$, so the first term suffices in $D$. The worst-case error is at most $m=a/2$ and reaches that bound once $e\ge\sin\beta(m)$. Since $\beta(m)=2\pi/(5a)$, the error saturates at this bound for any fixed positive noise bound $e$ at sufficiently large heights.
 
 ## 3.4.1.1.9.2 What phase resolution survives as the arc shrinks? {#readout-ou-native-frame-phase-gram}
 
