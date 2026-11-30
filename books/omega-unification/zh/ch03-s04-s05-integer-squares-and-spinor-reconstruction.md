@@ -165,7 +165,7 @@ $$
 
 沿用上述两种带标签的参考设置，在直达弧 $xz$ 与经过直角顶点 $y$ 的折线上沿途读表，即便两只时钟可以任意单调调速，也能给出精确的分辨尺度。设两腿 $a,b$ 均为正锐角，$\cos c=\cos a\cos b$。把 $y$ 放在 $e_0$，取 $x=\cos a\,e_0+\sin a\,e_1$，$z=\cos b\,e_0+\sin b\,e_2$。$y$ 到 $x,z$ 所张平面的法向分量为 $\sin a\sin b/\sin c$。它在折线上达到最大，沿第一腿按已走角度的正弦递增，沿第二腿按剩余角度的正弦递减。把各点正交投到该平面并归一化，足点沿直达短弧依次前行，因为 $y$ 的投影在基 $x,z$ 下两个系数均为正。按足点对时，就达到了任何配对在顶点都必须承担的差值。因此两张沿途记录在最佳对时下的最大均方根差恰为 $\sin a\sin b/(\sqrt6\sin c)$。两腿均为 $\pi/4$ 时，这一差值为 $1/\sqrt{18}$，终点表的差值仍为零。 [固定参考的重建计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7275951305) · [直角路径的最佳对时](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7276204721)
 
-### 四个标定好的门设置能看清多小的端点差？ {#ou-four-native-hopf-gain}
+### 3.4.1.1.5.2.1 四个标定好的门设置能看清多小的端点差？ {#ou-four-native-hopf-gain}
 
 `ARGUED` 把同一个单位霍普夫轴 $v=(x,y,z)$ 装在每个输入副本上，测量输出的三维方向。使用空指令和地址 $30030,462,2730$，各次从读数中撤去已知的左旋转。对门 $q\mapsto Lq\bar R$，这使体坐标轴变为 $\bar RvR$。四个设置的体坐标轴 $M_jv$ 依次为
 
