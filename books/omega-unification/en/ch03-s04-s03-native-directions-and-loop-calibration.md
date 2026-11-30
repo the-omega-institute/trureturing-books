@@ -427,6 +427,26 @@ then compare with the hub ray. On the original catalogue $W$ has integer represe
 
 `ARGUED` The same example has joint density since its hub axis has three nonzero components and $2\cos(2\theta)=4/12-2=-5/3$ is a nonintegral rational number. For the same observation model, the dense preparations of squared norms $12$ and $30$ have the same limiting optimal gap. Finite attainment depends on the hub.
 
+### How much contrast survives a paired-zero readout of a perfect geometric test? {#ou-ray-rh-binary-transport}
+
+`MODEL` Let the ordered spinor comparison first generate a classical bit $X$, with click probabilities $P_+,P_-$ on the mirrors. Use the same gain $g>0$ to convert this bit to a clock lag $gX$, then independently draw a signed ordinate $\Gamma$ from the full centered Poisson spectrum under classical RH. Let the probe click, $Y=1$, with probability $(1-\cos(gX\Gamma))/2$. Observing only this probe gives
+
+$$
+r(g)=\frac{1-F_\eta(g)}2,\qquad
+|\Pr_+(Y=1)-\Pr_-(Y=1)|=r(g)|P_+-P_-|.
+$$
+
+Every zero has positive mass in the full spectrum, and for every fixed nonzero gain the zero phases are equidistributed around the circle. Hence $0<r(g)<1$. Even if the three-operation geometric comparison at squared norm $12$ gives zero and one, one arithmetic projection has positive probability of reporting zero on input one.
+
+This loss can be controlled quantitatively. Draw the gain independently and uniformly on $[0,G]$ for each reading, with $G>0$. If $\gamma_1$ is the first positive zero ordinate, the conditional mean click probability $r_G$ on input $X=1$ satisfies
+
+$$
+r_G=\tfrac12\!\left(1-\mathbb E\,\frac{\sin(G\Gamma)}{G\Gamma}\right),
+\qquad |r_G-\tfrac12|\leq\frac{1}{2G\gamma_1}.
+$$
+
+Assume the same classical bit can be retained. Make $k$ conditionally independent readings and report one after any click. The resulting gap is exactly $[1-(1-r_G)^k]|P_+-P_-|$. For example $G\geq2/\gamma_1$ bounds the fractional loss by $(3/4)^k$. Even for a perfectly distinguished geometric pair, this arithmetic channel can approach unit contrast only by increasing the number of independent readings.
+
 `CERT` One additional ternary operation on this hub raises the maximum gap from $27008/28125$ in three steps to $94392704/94921875$ in four, approximately $0.994425$. An attaining program with an original catalogue reference is
 
 $$
