@@ -10,6 +10,7 @@
   - [3.2.1 零点实部权重与频率相位抵消](ch03-s02-real-part-weights-and-phase-cancellation.md)
   - [3.4.1.1 泊松制备与时钟读数](ch03-s04-poisson-preparations-and-clock-readouts.md)
     - [3.4.1.1.1 各向同性弧对的终点与霍普夫观测](ch03-s04-s01-isotropic-arc-pair-observations.md)
+    - [3.4.1.1.2 四段正交路径的几何与计时](ch03-s04-s02-four-leg-orthogonal-routes.md)
 
 # 第二卷 第一问：规范耦合交汇、动能谱迹与希格斯门户
 
