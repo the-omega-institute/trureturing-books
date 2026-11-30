@@ -584,7 +584,7 @@ $$
 
 `ARGUED` 在带宽 $L\ge2$，只要一项同钟比较的均方差对所有读数都精确，就确定了整个 $V_{2L}$ 的 Haar 矩。对这里的有理闭路和固定圆角闭路，两项均方差之和也确定整个 $V_{2L}$。带宽一时，九个外部指定的等权标架可复现两项比较能量，同时保留一个非零的一阶矩。
 
-对同一字长的有理原生闭路，旋转矩阵的模 $4$ 和模 $3$ 约束给出 $\log N\ge(2+2\log24-o(1))L$，其中 $N$ 为等权预备次数，重复也计入。对只记录总能量的有理闭路实验，有限次数的整除条件也能取到 $J=L$。经典黎曼猜想提供用有限高度零点实现指定门词的条件。[精确能量、Haar 矩与同钟预备次数](appendix-a-rational-orthogonal-gates.md#ou-s3-native-exact-energy-moments)
+令 $B=2L$，并按重复次数计入等权前缀总数 $N$。二项式矩给出 $\log N\ge B\log B-O(B)$（有理闭路）和 $\log N\ge\tfrac{1}{8} B\log B-O_{K,D}(B)$（固定 $m=2$ 的圆角闭路）。同一字长的有理前缀还满足更强的二进与三进整除条件。[二项式矩与制备次数](appendix-a-rational-orthogonal-gates.md#ou-s3-native-padic-binomial) · [固定字长的同余障碍](appendix-a-rational-orthogonal-gates.md#ou-s3-native-fixed-depth-preparation-obstruction)
 
 ### 带轴圈正则性的一步近似等价 {#ou-s3-one-choice-regularity}
 
