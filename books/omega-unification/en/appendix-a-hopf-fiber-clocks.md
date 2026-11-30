@@ -152,33 +152,22 @@ $$
 
 The interpolated reference means attain every value between the two corresponding endpoint combinations. If $T=[t_-,t_+]$ is nonempty, monotonicity of both endpoints gives the probability confidence interval $J\cap[(1-e)t_-,\,e+(1-2e)t_+]$. Invert it to obtain a height interval. Return the entire height band when the reference intervals touch, reverse order or overlap, or when either intersection is empty. This fallback preserves coverage.
 
-## How many exposures are needed after a right-phase reset? {#ou-fiber-clock-exposure-resets}
+**Common rotation implemented by a finite gate word.** `ARGUED` Keep the comparison ray and fold preparation fixed, and allow the same word from §38.18 to act selectively on the two reference preparations. For $u=q_D(1+i+j+k)/2$ and $r=q_D(1+i-j-k)/2$, write $n=\bar u r=-j$. The word acts as $q\mapsto Lq\bar R$ with factors in the binary tetrahedral group of order 24. If both output rays are produced by one left multiplier $\lambda$, the first fixes $[\lambda]=[Lu\bar R\bar u]$ and the second requires $Rn\bar R=\pm n$. The admissible right factors are the eight axial units $\pm1,\pm i,\pm j,\pm k$. Requiring the signed outputs to agree restricts the right factor to $\pm1,\pm j$. This criterion tests the two prepared rays.
 
-`ARGUED` At a fixed scale $s=\lambda/2$, the four single-gate settings read the four entries of $uW(h)^{\mathsf T}$ after sign correction. Here $W(h)=((h^2-s^2)/(h^2+s^2),2hs/(h^2+s^2))$ and $u$ is a unit phase vector. Label the settings in the two rows $A,B$ and $C,D$. The phase is constant within each segment and can be chosen independently across at most $r$ preparation resets. For actual zeros, assume classical RH. [Critical-line coordinates and native exposures](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
-
-Suppose the candidates include a distinct reciprocal pair $xy=s^2$. Their first coordinates have opposite signs and their second coordinates agree. Call the positive column magnitudes $k,j$. If a segment reads both columns of a row and the two candidates give identical reports, their phase components in that row must both vanish. With at most three distinct settings, both phase vectors can lie on the axis of the row with a missing setting. That row is read in at most one column and the phase signs can match its reading. With logged resets, some segment must therefore read all four settings. The cyclic sequence $A,C,B,D$ achieves this in $3r+4$ exposures. Every shorter sequence can be split into segments of at most three exposures.
-
-With hidden resets, the two candidates may use different boundaries. Split the sequence at common resets and subdivide each resulting interval at the remaining resets. Equal reports tie the magnitudes in one row, unit length ties the other, and across every internal break one candidate retains its phase. The magnitudes therefore agree and are constant within each interval. If each row is read in both columns within some subdivision, both magnitudes would vanish. The cyclic sequence of length $4r+4$ always has such an interval. Every shorter sequence has a row with at most $2r$ column changes. The two candidates can cut all those changes with at most $r$ resets each and give identical reports. For nonreciprocal heights, any shared segment containing three distinct settings suffices. [Proof of the minimum fixed exposure counts](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291512464)
-
-For a known reciprocal pair, adaptive settings require exactly $2r+3$ exposures in the worst case, with either reset condition. Normalize the reports by their column magnitudes. After a nonzero reading, stay on the same row and change columns. After a zero reading, change rows. A common report sequence then requires at least one candidate reset after each column change from a nonzero reading. Between any two reset-free row changes, both candidates must reset at the same gap. With one fewer exposure, the candidates can use segments of at most two readings, setting each first reading to zero to allow a shared report. With a per-entry closed error budget satisfying $\epsilon/\min(k,j)<1/\sqrt{(4r+7)^2+9}$, a threshold in the same strategy still guarantees identification in $2r+3$ exposures. [Adaptive lower bound and closed error bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291692674)
-
-With logged resets, the minimum clean box distance of the shortest fixed cyclic sequence is $\sqrt2\,kj$. For hidden resets, put $m=\min(k,j)$ and $M=\max(k,j)$. For $r\ge1$, the minimum clean box distance of the shortest fixed cyclic sequence satisfies
-
+With $e\le1/8$, a scalar right factor gives only the projective identity. For a pure coordinate right factor, set $A=uR\bar u$. A half-coordinate left factor has imaginary norm $\sqrt3/2$, which falls below the required $|\operatorname{Re}\lambda|\ge\sqrt{7/8}$. Only the three coordinate axes $\ell$ on the left need to be tested. Then
 $$
-\frac{m}{\sqrt{(2r+1)^2+2}+2r+1}
-\le D_r\le
-\min\left\{\sqrt2\,kj,\ 2M\sin\frac{\pi}{4(2r-1)}\right\}.
+y=1-(\ell\cdot A)^2,\qquad
+x=\big((\ell\times A)\cdot(u n\bar u)\big)^2.
 $$
+At most one squared component per row and column reaches $7/8$. The attainable set is finite for the fixed $q_D$.
 
-The lower bound controls the change in squared phase magnitudes within an interval. The upper bound comes from alternating resets between the two candidates and rotating the phase magnitudes from one axis to the other over $2r-1$ segments. A closed per-entry error budget below $D_r/2$ guarantees identification. [Two-sided bounds on the box distance](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291587205)
+Take $q_D=(143+24j)/145$ and $e=1/8$. The attainable pairs are exactly $(0,0)$ and $(0,d)$ with $d=(6864/21025)^2$. The second is reached by $L=k,R=j$, with fitted common left multiplier $q_D^{-2}$. Under the convention of §38.18, use $g_2,g_1,g_1,g_2$ in that order on the left, then $g_2,g_1$ on the right. The common scale $64\cdot290$ clears the initial denominators of the two homogeneous integer preparations and makes all six divisions by $2$ admissible.
 
-On a continuous height band $[H,KH]$, the choice $s\ge KH$ makes $W_j=2hs/(h^2+s^2)$ strictly increasing with height. Alternate the two rows of the second column. Logged resets leave an uninterrupted gap within $r+2$ exposures. Hidden resets leave a gap uninterrupted for both candidates within $2r+2$ exposures. Both counts are minimal. The two readings across the shared gap have minimum box distance equal to the difference in their radii $W_j$ divided by $\sqrt2$. After optimizing the scale, a closed error bound $\epsilon$ per reading gives the smallest worst-case height error
-
+At the population ratio $t$, the two preparations give $p=t$ and $p=(1-d)t$. When $p(U)/(1-d)>p(U/2)$, each admitted ratio gives a unique height. In the other cases the largest height gap occurs at $t=p(U)/(1-d)$. The population minimax radius for continuous heights is therefore
 $$
-\min\left\{\frac{2\sqrt2\,HK\epsilon}{1+2\sqrt2\,\epsilon},\ \frac{H(K-1)}2\right\}.
+\frac{U-p^{-1}(p(U)/(1-d))}{2}.
 $$
-
-[Exterior scale, minimum counts, and worst-case error](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291640183)
+In fact $|p'(h)|/p(h)$ decreases strictly for $h\ge1$, so the height gap decreases with $t$. Two admissible affine calibrations give equal click probabilities in the three groups at the maximizing pair, and the common conditional laws make their full records identical. When the ratio intervals touch at a single endpoint, the two heights still differ by $U/2$. For fixed $d>0$, sufficiently high bands give unique inversion because $p(U)$ and $p(U/2)$ both tend to $1/4$.
 
 ## Which fiber timings survive a change of horizontal connection? {#ou-fiber-clock-connection-alias}
 
@@ -245,6 +234,34 @@ For the exposure lower bound, reserve three observed orthogonal unit vectors ind
 With three queries across the two endpoints, this rule can make an endpoint's only cyclic position axial. Changing $\beta$ between $+\alpha$ and $-\alpha$ while holding the other endpoint's frame fixed gives identical replies. Replies from just one endpoint also admit both phases. Thus sine recovery requires four. With four queries and no shared transverse position, the transcript at phase zero is also realized at phase $\pi$ by changing the signs of the unobserved frame axes. Concretely choose a diagonal orthogonal correction equal to $+1$ on every axis queried at $D$, and equal to its entry in $R_i(\pi)$ on every axis queried at $B$. These assignments agree on shared axial positions. A shared transverse position can first occur only at query four, since the prior lock of $l$ consumed a repeat or a share. In that case the earlier responses involve only the axial direction and that transverse direction. Reflect the frame across their plane and replace $\alpha$ by $-\alpha$. This preserves the earlier observations and the final transverse observation after rotation. All changed frames are attainable in the hidden model, so these pairs of hypotheses also give identical adaptive transcripts. Full phase recovery therefore needs five exposures.
 
 At the noise boundary there is a common transcript for every possible tag. Use the same hidden word and one initial $q_0$. Compare $q_D=q_B=q_0$ at phase zero with $q_D=q_0e^{-i\alpha/4}$ and $q_B=q_0e^{i\alpha/4}$ at phase $\alpha$. Each ideal report changes by a spatial rotation of magnitude $\alpha/2$ about the same registered axis, so the Euclidean difference is at most $2\sin(\alpha/4)$. Its midpoint is a valid report for both hypotheses when $\eta\ge\sin(\alpha/4)$. Their sine and full phases differ, proving the threshold even with arbitrarily many repeat exposures. The resulting signed value can be passed to the calibrated fixed RH Fejér readout when its independent zero law and lag command are available.
+
+## How many exposures are needed after a right-phase reset? {#ou-fiber-clock-exposure-resets}
+
+`ARGUED` At a fixed scale $s=\lambda/2$, the four single-gate settings read the four entries of $uW(h)^{\mathsf T}$ after sign correction. Here $W(h)=((h^2-s^2)/(h^2+s^2),2hs/(h^2+s^2))$ and $u$ is a unit phase vector. Label the settings in the two rows $A,B$ and $C,D$. The phase is constant within each segment and can be chosen independently across at most $r$ preparation resets. For actual zeros, assume classical RH. [Critical-line coordinates and native exposures](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+Suppose the candidates include a distinct reciprocal pair $xy=s^2$. Their first coordinates have opposite signs and their second coordinates agree. Call the positive column magnitudes $k,j$. If a segment reads both columns of a row and the two candidates give identical reports, their phase components in that row must both vanish. With at most three distinct settings, both phase vectors can lie on the axis of the row with a missing setting. That row is read in at most one column and the phase signs can match its reading. With logged resets, some segment must therefore read all four settings. The cyclic sequence $A,C,B,D$ achieves this in $3r+4$ exposures. Every shorter sequence can be split into segments of at most three exposures.
+
+With hidden resets, the two candidates may use different boundaries. Split the sequence at common resets and subdivide each resulting interval at the remaining resets. Equal reports tie the magnitudes in one row, unit length ties the other, and across every internal break one candidate retains its phase. The magnitudes therefore agree and are constant within each interval. If each row is read in both columns within some subdivision, both magnitudes would vanish. The cyclic sequence of length $4r+4$ always has such an interval. Every shorter sequence has a row with at most $2r$ column changes. The two candidates can cut all those changes with at most $r$ resets each and give identical reports. For nonreciprocal heights, any shared segment containing three distinct settings suffices. [Proof of the minimum fixed exposure counts](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291512464)
+
+For a known reciprocal pair, adaptive settings require exactly $2r+3$ exposures in the worst case, with either reset condition. Normalize the reports by their column magnitudes. After a nonzero reading, stay on the same row and change columns. After a zero reading, change rows. A common report sequence then requires at least one candidate reset after each column change from a nonzero reading. Between any two reset-free row changes, both candidates must reset at the same gap. With one fewer exposure, the candidates can use segments of at most two readings, setting each first reading to zero to allow a shared report. With a per-entry closed error budget satisfying $\epsilon/\min(k,j)<1/\sqrt{(4r+7)^2+9}$, a threshold in the same strategy still guarantees identification in $2r+3$ exposures. [Adaptive lower bound and closed error bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291692674)
+
+With logged resets, the minimum clean box distance of the shortest fixed cyclic sequence is $\sqrt2\,kj$. For hidden resets, put $m=\min(k,j)$ and $M=\max(k,j)$. For $r\ge1$, the minimum clean box distance of the shortest fixed cyclic sequence satisfies
+
+$$
+\frac{m}{\sqrt{(2r+1)^2+2}+2r+1}
+\le D_r\le
+\min\left\{\sqrt2\,kj,\ 2M\sin\frac{\pi}{4(2r-1)}\right\}.
+$$
+
+The lower bound controls the change in squared phase magnitudes within an interval. The upper bound comes from alternating resets between the two candidates and rotating the phase magnitudes from one axis to the other over $2r-1$ segments. A closed per-entry error budget below $D_r/2$ guarantees identification. [Two-sided bounds on the box distance](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291587205)
+
+On a continuous height band $[H,KH]$, the choice $s\ge KH$ makes $W_j=2hs/(h^2+s^2)$ strictly increasing with height. Alternate the two rows of the second column. Logged resets leave an uninterrupted gap within $r+2$ exposures. Hidden resets leave a gap uninterrupted for both candidates within $2r+2$ exposures. Both counts are minimal. The two readings across the shared gap have minimum box distance equal to the difference in their radii $W_j$ divided by $\sqrt2$. After optimizing the scale, a closed error bound $\epsilon$ per reading gives the smallest worst-case height error
+
+$$
+\min\left\{\frac{2\sqrt2\,HK\epsilon}{1+2\sqrt2\,\epsilon},\ \frac{H(K-1)}2\right\}.
+$$
+
+[Exterior scale, minimum counts, and worst-case error](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291640183)
 
 ## How much uncertainty does one Hopf direction leave in a signed comparison? {#ou-fiber-clock-signed-score-interval}
 
