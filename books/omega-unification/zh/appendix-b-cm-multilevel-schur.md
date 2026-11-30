@@ -1,0 +1,157 @@
+# CM 多层消元与带符号 Gamma 比较
+
+[格 Schur 归约](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-schur)表明，有限格正性与连续 Weil 正性之间还隔着一个逆算子代价。扩大有限空间时，必须同时更新剩余算子。本页给出两层消元的完整恒等式，并在 $2048$ 格探测中认证修正后的 $5/8$ Gamma 比较；连续余项仍须另行控制。以下连续论证均为手工推导（`ARGUED`），有限计算不是 Lean 验证。
+
+这里研究长度十的 CM 形式，始终保留完整 Gamma 核、全部 $322$ 个带符号算术项及 $25,625,15625$ 三处原始修正，不假设 RH 或 CM 零点位置。其地位与第 3 章所述、以约 $76\,000$ 行紧凑版及 Brox、Rubinstein 简化为基线的 [RH 与 Dirichlet GRH 验证](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)不同：有限支撑上的新证书并不扩展到一般 Hecke、Dedekind 或 Artin GRH，也不证明零点单重性。
+
+## 下一层逆必须带上 Schur 修正 {#sec-ou-appb-cm-two-level}
+
+沿用完整闭形式 $\mathfrak w$、算子 $\mathcal L$ 及格均值投影 $P_N$。固定 $R=10$，令 $P=P_{256}$、$Q=I-P$、$\iota=\iota_{256}$。记 $D$ 为 $\mathfrak w$ 在 $Q\mathcal H_{10}$ 上的限制所对应的自伴算子，$B=Q\mathcal L\iota$、$M=\iota^*\mathcal L\iota$。本节暂不要求整个 $D$ 正定。
+
+令 $J_1,J_2$ 分别等距嵌入 $P_{512}-P_{256}$ 与 $P_{1024}-P_{512}$ 的细节空间，置
+
+$$
+\begin{aligned}
+D_1&=J_1^*DJ_1,& C_1&=J_1^*B,\\
+D_2&=J_2^*DJ_2,& C_2&=J_2^*B,& F&=J_2^*DJ_1.
+\end{aligned}
+$$
+
+阶梯函数属于 $\operatorname{Dom}\mathcal L$，故这些有限列的作用均有定义。先假设 $D_1\succ0$，再定义
+
+$$
+\begin{aligned}
+Z_1&=D_1^{-1}C_1,&S_1&=M-C_1^*D_1^{-1}C_1,\\
+E_2&=D_2-FD_1^{-1}F^*,& B_2&=C_2-FZ_1,\\
+K_2&=J_2-J_1D_1^{-1}F^*.
+\end{aligned}
+$$
+
+直接相乘可得 $J_1^*DK_2=0$、$K_2^*DK_2=E_2$、$J_2^*DK_2=E_2$。因此第二层应逆的是 $E_2$。例如，对 $D=\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$、$r=(0,1)$，真实逆代价为 $r^*D^{-1}r=1$；直接使用未经修正的第二块 $2$ 只给出 $1/2$。
+
+若 $E_2\succ0$，置
+
+$$
+\begin{aligned}
+W_1&=J_1Z_1,&R_1&=B-DW_1,\\
+W_2&=W_1+K_2E_2^{-1}B_2,&R_2&=B-DW_2,\\
+S_2&=S_1-B_2^*E_2^{-1}B_2.
+\end{aligned}
+$$
+
+由 $J_1^*R_1=0$、$J_2^*R_1=B_2$ 及上述乘积，得到 $J_1^*R_2=J_2^*R_2=0$，故 $R_2$ 的像落在 $Q_{1024}\mathcal H_{10}$。令 $J_F=(J_1,J_2)$、$H=J_F^*DJ_F$、$C=J_F^*B$，解这两个块的有限线性方程便得
+
+$$
+W_2=J_FH^{-1}C,\qquad
+S_2=M-C^*H^{-1}C.
+$$
+
+这与一次消去 $P_{1024}-P_{256}$ 完全一致。若再有 $D\succeq\delta I$、$\delta>0$，则 $W_2-W_1$ 与 $R_2$ 的 Galerkin 正交性消去交叉项，给出
+
+$$
+\begin{aligned}
+R_1^*D^{-1}R_1
+ &=B_2^*E_2^{-1}B_2+R_2^*D^{-1}R_2,\\
+S_\infty&=S_2-R_2^*D^{-1}R_2.
+\end{aligned}
+$$
+
+平方完成只需闭形式及 $D$ 的有界逆，不要求这个无界算子有有限上界。它也说明：更细的有限逆只是先扣除一部分代价，不能丢掉正交求解残差。
+
+## 保留符号后，有限 $5/8$ 比较成立 {#sec-ou-appb-cm-signed-gamma-probe}
+
+不对原始 $D$ 直接套 Gamma 权，而先消去带符号的有限细节。令 $T=Q_{1024}$、$F_h=T\mathcal L J_F$，并以 $D_h$ 表示完整形式在 $T\mathcal H_{10}$ 上的限制算子。剩余形式对应
+
+$$
+E_\infty=D_h-F_hH^{-1}F_h^*.
+$$
+
+$F_h$ 的有限列都在 Hilbert 空间中，所以它是有界算子；第二项是有界有限秩扰动，$E_\infty$ 仍对应闭且下有界的形式。单独使用 $D_h^{-1}$ 会漏掉这项修正。
+
+先在 $\Pi=P_{2048}-P_{1024}$ 上检验。把 $\Pi$ 同时用作其像上的投影，定义
+
+$$
+\begin{aligned}
+F_p&=\Pi\mathcal L J_F,&D_p&=\Pi\mathcal L\Pi,\\
+G_p&=\Pi\mathcal G\Pi,&
+E_p&=D_p-F_pH^{-1}F_p^*.
+\end{aligned}
+$$
+
+这些有限压缩全部使用完整 Gamma 核。[完整生成程序、有理包络与验收收据](https://github.com/the-omega-institute/trureturing-books/issues/4122)认证
+
+$$
+E_p\succeq\frac58G_p.
+$$
+
+具体验收的是联合矩阵
+
+$$
+\begin{pmatrix}
+H&F_p^*\\ F_p&D_p-\frac58G_p
+\end{pmatrix}\succ0.
+$$
+
+它同时保证 $H\succ0$，再对 $H$ 平方完成即得所需有限比较，无需构造近似的 Schur 逆。这里的严格正性也只涉及有限探测空间。
+
+有理坐标可避免 Haar 归一化中的平方根。在 $2048$ 格的归一化指标函数基中，分别取长 $8,4,2$ 格、前半为 $+1$ 后半为 $-1$ 的差向量。每层取一对反射位置 $j,j'$，组成 $h_j-\sigma h_{j'}$，$\sigma=\pm1$。反射会改变原差向量的符号，故这正好给出反射本征值 $\sigma$ 的空间。三层分别有 $128,256,512$ 列，共 $896$ 列；记其矩阵为 $U_\sigma$。各列正交且张成 $P_{2048}-P_{256}$ 的对应奇偶空间。
+
+令 $\mathsf T_{2048},\mathsf G_{2048}$ 为完整 Weil 与 Gamma 格压缩，$T_c$ 为这些格坐标中的 $Q_{1024}$ 投影。联合矩阵的有理合同表示为
+
+$$
+A_\sigma=U_\sigma^*
+ \left(\mathsf T_{2048}-\frac58T_c\mathsf G_{2048}T_c\right)U_\sigma.
+$$
+
+程序重新包络全部 $2048$ 条 Toeplitz 系数。指数级数各距离使用 $16$ 至 $20480$ 项，并保留显式几何余项；这不是截去算子的 Gamma 尾。算术部分保留全部 $322$ 个原符号及三处原始修正。系数以分母 $2^{40}$ 取有理近似。若每个 Weil、Gamma 系数的误差分别不超过 $e_c,e_g$，且 $b_i$ 是第 $i$ 列的绝对值和，则奇偶块的核误差不超过
+
+$$
+\max_i b_i\sum_jb_j\,e_c
+ +\frac58\max_{i\text{ in high}}b_i
+              \sum_{j\text{ in high}}b_j\,e_g.
+$$
+
+第二项只含最高层的 $512$ 列。这个界来自逐项绝对值和及对称行和，控制任意复系数的线性组合。
+
+数值分解只选择分母 $2^{26}$ 的下三角有理候选 $L_0,Z_0$。验收以整数点积计算因子及逆残差，先用 Cauchy 不等式约束每个点积的绝对部分和，确认 $64$ 位整数不会溢出。把核误差计入 $\varepsilon$ 后，两块都满足
+
+$$
+\begin{aligned}
+\|A_\sigma-L_0L_0^*\|_2&\le\varepsilon<\frac1{10000},\\
+\|I-L_0Z_0\|_2&\le\rho<1,\\
+\frac{(1-\rho)^2}{\|Z_0\|_F^2}&>\frac1{1000}.
+\end{aligned}
+$$
+
+第一行使用对称行和，第二行同时用行和与列和。由 $L_0^{-1}=Z_0(L_0Z_0)^{-1}$，最后一行下界控制 $L_0L_0^*$，严格大于全部误差，故 $A_\sigma\succ0$。这些界是在上述有理坐标中的因子预算，不冒充连续算子的谱隙；数值特征值与数值积分均不参与验收。
+
+## 连续提升还需要哪两个界？ {#sec-ou-appb-cm-multilevel-lift}
+
+令 $A_h$ 为完整 Gamma 形式在 $Q_{1024}\mathcal H_{10}$ 上的限制算子。格均值为零的 Robin 界给出 $A_h\succeq\tau_0(\pi\cdot1024/10)I\succ0$，而不是严格 Fourier 截止。要把有限证书提升到完整长度十形式，一个精确的充分条件是
+
+$$
+E_\infty\succeq\frac58A_h,\qquad
+S_2-\frac85R_2^*A_h^{-1}R_2\succeq0.
+$$
+
+这是尚待证明的连续条件，不是前节有限计算的结论。第一条与 $H\succ0$ 一起，通过有界可逆的块三角变换使 $D$ 严格正定。对 $r\in Q_{1024}\mathcal H_{10}$，平方完成给出
+
+$$
+\langle r,E_\infty^{-1}r\rangle
+ =\sup_{v\in Q_{1024}\mathcal H_{10}\cap\mathcal Q}
+ \left(2\operatorname{Re}\langle v,r\rangle
+                       -\langle v,E_\infty v\rangle_{\rm form}\right)
+ \le\frac85\langle r,A_h^{-1}r\rangle.
+$$
+
+取 $v=E_\infty^{-1}r$ 达到上确界；最后一步只比较闭形式，不要求两个算子对易。对 $D$ 的有限—连续块再次平方完成，得到
+
+$$
+R_2^*D^{-1}R_2=R_2^*E_\infty^{-1}R_2,\qquad
+S_\infty=S_2-R_2^*E_\infty^{-1}R_2.
+$$
+
+因此上述两条连续条件确实足以推出 $S_\infty\succeq0$。反过来，有限探测只检查了 $E_\infty-(5/8)A_h$ 的一部分方向；Gamma 逆的有限变分探测只给逆代价下界。二者都不能提供这里需要的连续下界或逆代价上界。
+
+后续必须同时包络带符号平移、完整对数边界列与 $F_hH^{-1}F_h^*$ 的连续余项，并保留求解误差。长度十完整 Weil 正性、任意支撑的 CM 零点局部化，以及独立于现有 Dirichlet GRH 证明的完整人工证明，仍需各自的论证。
+
