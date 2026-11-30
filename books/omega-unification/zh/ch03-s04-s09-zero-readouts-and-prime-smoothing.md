@@ -30,6 +30,41 @@ $$
 
 取接受记录的实统计量 $T=(\cos(t\Gamma)-\sqrt3\sin(t\Gamma))/2$，其绝对值至多为一。既有证书给出平坦时 $|\mathbb E T|<1.09\cdot10^{-8}$，圆球时 $\mathbb E T\geq(0.01069+\sqrt3\cdot0.01853)/2$。两者相差大于 $0.02139$。把阈值放在两个保守界限的中点，按 Hoeffding 不等式，$\lceil8\log(1/\alpha)/0.02139^2\rceil$ 次独立接受读出足以使任一候选的误判概率至多为 $\alpha$。获得这些已接受样本所需的原始制备次数是随机量，期望等于接受读出数除以约 $3.853\cdot10^{-11}$ 的接受率。所得采样界与弧长无关，代价体现在增益和接受率上。
 
+若两路到达同一点、钟时也已校准为相等，固定增益的素数探针还能分辨输运吗？取《量子几何》§29.5 的球面直角弧面体，令步长为 $\epsilon=2\arctan(1/(2h))$，$h\ge1/2$。两路 $AC$ 与 $ABC$ 采用同一起始旋子的水平霍普夫提升。 `MODEL` 假定可重复制备终态，用同一有向标架登记霍普夫方向，并把带符号的内积 $x$ 编为时延 $s(x)$。谱试次独立于弧面体的尺度 $h$，且保留正负零点纵标。[球面直角弧面体](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch34-s04-infinitesimal-trihedron.md#sec-ch34-4-1)
+
+`ARGUED` 写 $H_v(q)=qv\bar q$。原生地址 $30030,1$ 分别以 $u=(1+i+j+k)/2$ 与 $\bar u=-u^2$ 共轭。$u$ 循环置换 $i\mapsto j\mapsto k\mapsto i$，所以撤销已知的输出旋转后，同一个 $H_i$ 读出在这两个设置下分别给出 $H_k,H_j$。设 $q_D,q_B$ 为直达和折行的终态。由 $q_B=q_De^{i\theta}$，相对于直达终态的两项对比 $(H_j(q_D)\cdot H_j(q_B),H_k(q_D)\cdot H_j(q_B))$ 为 $(\cos 2\theta,\sin 2\theta)$。这是因为 $e^{i\theta}je^{-i\theta}=j\cos 2\theta+k\sin 2\theta$，而两个参照方向正交。直达参照为 $(1,0)$。[64 卦门目录](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4) · [已校准的霍普夫方向](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-four-native-hopf-gain)
+
+要定出 $\theta$ 的符号，取弧面体的有向基为 $(k,i,j)$，记 $p=\cos(\epsilon/2)$、$r=\sin(\epsilon/2)$、$z=p-rj$、$w=p+rk$。$H_i$ 将 $z,1,w$ 依次送到 $A,B,C$，且这两段短弧水平，因此可取 $q_B=w$。从 $X$ 到 $Y$ 的短弧用左乘旋子 $(1-YX)/\sqrt{2(1+X\cdot Y)}$ 提升。旋转轴垂直于沿途基方向，故提升速度的体坐标 $i$ 分量为零。代入 $q_D=(1-CA)z/\sqrt{2(1+A\cdot C)}$，用 $\bar w(1-CA)z=2(p^2-ir^2)$ 得
+
+$$
+\bar q_Dq_B=\frac{p^2+ir^2}{\sqrt{p^4+r^4}},\qquad
+\theta=\arctan\frac{1}{4h^2}.
+$$
+
+共同起始旋子换相只将两终态同右乘一个 $i$ 轴相位，对比值保持不变。折行与直达对比向量的距离为 $2\sin\theta=2/\sqrt{16h^4+1}$。
+
+现在让固定的窗始终覆盖 $\log 2$。令 $L=\log 2$、$g=\log(3/2)/16$、$d=6g$、$Y=16\pi/L$、$A_2=L/\sqrt2$，取 $s(x)=L+d/2+gx$。记 $T_a(v)=(1-|v|/a)_+/a$，其角频率傅里叶变换为 $w_a(v)=(\sin(av/2)/(av/2))^2$，在零处取 $1$。用经典 RH 的中心泊松律，每枚带重数的正负零点纵标 $\gamma$ 的概率为 $1/[S(\gamma^2+1/4)]$，其中 $S=\sum_\gamma(\gamma^2+1/4)^{-1}$。取 $M=1/4+2Y^2+8/d^2$。在 $|\gamma|\le Q$ 时给相位余弦乘以权重 $(\gamma^2+1/4)w_d(\gamma-Y)w_g(\gamma-Y)/M$，超出截止时记零。权重在 $[0,1]$ 内，因为 $\gamma^2\le 2Y^2+2(\gamma-Y)^2$ 且 $v^2 w_d(v)\le4/d^2$。记所得期望为
+
+$$
+R_Q(x)=\frac{1}{MS}\sum_{|\gamma|\le Q}
+w_d(\gamma-Y)w_g(\gamma-Y)\cos\bigl(s(x)(\gamma-Y)\bigr).
+$$
+
+`ARGUED` 对每个 $Q\ge4096$，包括 $Q=\infty$，$R_Q$ 在 $[-2,2]$ 的割线斜率均属于 $[c,3c]$，其中 $c=gA_2/(2d^2MS)>0$。经典 RH 把实际零点写成 $1/2+i\gamma$。将正时延显式公式乘去泊松归一化后，以 $(T_d*T_g)(u-s)e^{-iYu}$ 作检验并取实部，得到 $MS R_\infty$。三角窗的公式可先用光滑逼近，再用 $w_d(v)=O(|v|^{-2})$ 与零点计数控制谱和。对 $|x|\le2$，平滑内层的窗心 $s(x)-v$（$|v|\le g$）位于 $[L,L+d]$，支撑并集 $[L-d,L+2d]$ 在 $(\log(3/2),\log3)$ 内。唯一的素数幂项是 $-A_2 T_d(L-(s-v))$，因 $\cos(YL)=1$，其时延斜率为 $A_2/d^2$。再对 $T_g(v)$ 取平均保留此斜率。背景为 $B(u)=e^{u/2}-e^{-u/2}/(e^{2u}-1)$。在此支撑上 $|B|<2, |B'|<4$，故在三角窗两半分别分部积分，得到背景时延斜率的绝对值至多 $(8+8d)/(Yd^2)<A_2/(3d^2)$。[正时延显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [经典 RH 的冻结声明](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [冻结的积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)
+
+截尾也保留斜率。令 $\rho_Q=1-Y/Q$，则在省略的纵标上 $|\gamma-Y|\ge\rho_Q|\gamma|$，两个平方 sinc 窗给时延导数的每项上界 $16/(d^2g^2|\gamma-Y|^3)$。对正零点使用 $N_+(u)\le u\log u$（$u\ge4096$）分部求和，再计入负零点，归一化前省略的导数至多为
+
+$$
+\frac{32}{d^2g^2\rho_Q^3 Q^2}\left(\frac32\log Q+\frac34\right)
+<\frac{A_2}{8d^2}.
+$$
+
+该界随 $Q\ge4096$ 递减，在 $4096$ 处可用 $Y<73$、$g>0.025$、$A_2>0.48$、$\log4096<8.4$ 验证。相同的可和上界也允许逐项求导。背景与截尾误差合计不到素数项斜率的一半，乘 $g/(MS)$ 即得所述割线界。[零点计数，推论 1.2](https://arxiv.org/abs/2107.06506)
+
+把 $R_Q$ 分别用于两项对比，任意几何高度 $h\le H$ 的两路期望向量相距至少 $2c/\sqrt{16H^4+1}$。若 $h$ 取实际零点高度，经典 RH 给出上述步长所用的凯莱角。整个高度带可共用同一算术截止和同一时延增益。实际仪器还需给出从带符号内积到时延的校准，以及足以分辨该间隔的读数精度。
+
+沿用同一对标定方向。零 $\pi$ S 弧与外半圆按给定恒速走完的时间相等。取 $R=1$，水平搬运后的两旋子相差右乘 $-i$，所以对比值为 $(-1,0)$，两组期望读数至少相差 $2c$。单独读取正弦坐标时，两路都给零。在用实际非平凡零点的凯莱模 $R=|(\rho-1)/\rho|$ 标定位置图时，经典 RH 给出 $R=1$。[等钟 S 弧与水平相位](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
 ## 3.4.1.1.9.2 缩短弧时，零点相位比较还剩多少分辨率？ {#readout-ou-native-frame-phase-gram}
 
 `ARGUED` 取这个有理直角三角形的输运角，使用固定增益 $g>0$ 和中心对称的带符号零点谱。记录同一纵标 $\Gamma$ 的 $m\geq2$ 个相位 $e^{ijt\Gamma}$，其中 $0\leq j<m$，$t=g\Phi$。相位的 Gram 矩阵为 $G_{jk}=F_\eta((j-k)t)$。平坦输运给出全一矩阵。若 $t>0$，经典 RH 下全带宽谱的每个零点都有正质量，且其纵标相位在圆周稠密。因此任一非零的有限相位多项式均有正的平均模方，$G$ 严格正定。
