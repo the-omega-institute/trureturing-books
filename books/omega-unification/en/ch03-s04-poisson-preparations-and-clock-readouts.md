@@ -256,6 +256,16 @@ In particular, $\epsilon_*/a^2\to(\sqrt{13}-3)/2$ as $a\to0$. Allowing the three
 
 `ARGUED` Number the vertices from $0$ through $4$. Write $K_{ij}=s^{|i-j|}$ for the desired Gram matrix and $M_{ij}=1$ for $|i-j|>2$, zero otherwise. The Gram matrix $K+E$ of any admissible route is singular, and the entrywise bound is $|E|\le\epsilon M$. Taking a null vector gives $|v|\le\epsilon |K^{-1}|M|v|$, so $\epsilon$ is at least the reciprocal of the spectral radius of $|K^{-1}|M$. This bound is attained. The tridiagonal $K^{-1}$ has negative off-diagonal entries, so $D=\operatorname{diag}(1,-1,1,-1,1)$ satisfies $DK^{-1}D=|K^{-1}|$. For the reciprocal radius $\epsilon$, the matrix $K-\epsilon DMD$ is positive semidefinite and singular: the largest eigenvalue of $K^{-1/2}DMDK^{-1/2}$ equals that radius. Its Gram vectors therefore fit in $\mathbb R^4$ and have the prescribed leg lengths and right turns. To evaluate the radius multiply by $1-s^2$ and use reflection about the middle vertex. A nonnegative leading eigenvector can be chosen reflection-symmetric. On this subspace the scaled matrix has characteristic polynomial $t[t^2-(1+2s)t-1]$, giving the value above.
 
+For four equal legs with every proper subpath exact, can the arithmetic clock still see the discrepancy when the two reflected configurations are equally likely? Use the logarithmic clock with $K=1$ and put $x=\sin^2 a/\cos^4 a$. For sufficiently small $a$ the two differences between the endpoint and accumulated clocks are $t_\pm=-\log(1\pm x)$. Use the same signed ordinate on the two clocks in each record, drawn from the four-center Poisson law independently of the reflection. Write $I(t)=\Im F(t)$, $\mu=I'(0)$, and $D(t)=1-\Re F(t)$. Under classical RH the signed mean over the two configurations satisfies
+
+$$
+\frac{I(t_-)+I(t_+)}2\sim\frac{\mu}{2}a^4 .
+$$
+
+Indeed $I$ is odd with continuous derivative near zero and $t_-+t_+=-\log(1-x^2)\sim a^4$. Individually the two readings are asymptotic to $\mp\mu a^2$. In the cosine measurement the two losses have the same sign. The full-spectrum cusp $D(t)\sim(A/2)|t|\log(1/|t|)$ gives a mean loss asymptotic to $A a^2\log(1/a)$.
+
+`CERT` At $\tan(a/2)=1/256$ the sine readings lie in $(-0.628706,-0.628705)$ and $(0.628737,0.628738)$ for $t_+$ and $t_-$ respectively. The equal-weight sine mean lies between $0.0000161346$ and $0.0000161358$, while the mean cosine loss lies between $0.2224098894$ and $0.2224098906$. At each center the logarithmic derivative of $\xi$ gives its normalization. Keeping the central atom of each component leaves total mass below $5.49\times10^{-10}$. These observables depend on the stipulated clock, common sampled ordinate and equal reflection weights.
+
 `MODEL` Can the full parallel transport around a triangle certify that its corner is right? Fix two acute leg angles $a,b$ in an oriented great two-sphere of the unit spinor sphere. Use round Levi-Civita transport along each leg and return by the direct short arc. Write $Z$ for the cosine of the interior angle, $\Phi$ for the spherical area and $k=\tan(a/2)\tan(b/2)$. For a positive orientation and a nondegenerate turn the tangent plane rotates by $\Phi$ and the normal to the two-sphere is fixed. The spherical triangle formula gives
 
 $$
