@@ -34,6 +34,24 @@
 
 记 $m_j=\mathbb E[e^{ij\omega\gamma}\mid\mathrm{accepted}]$，则闭路实部偏离一的均值为 $(1-c^2)(3-4\operatorname{Re}m_1+\operatorname{Re}m_2)/4$。两轴平行时均值为零，两轴正交时均值介于 $0.74799$ 与 $0.74801$ 之间。素数 $2$ 通过第二谐波给这一正交均值贡献 $-0.00201$ 至 $-0.00199$。这一 `CERT` 采用四因子筛选和经典黎曼猜想。两条输运轴与闭路观测量均是额外的 `MODEL` 选择，单步时钟谱未决定两轴的相对取向。
 
+当两轴夹角未知时，闭路读数能否检验两臂是否共用高度？设有限正绝对高度 $X,Y$ 的边缘律同为 $p$。在与高度相同的单位下取两个刻度 $0<a<b$，记 $f_s(x)=s^2/(x^2+s^2)$、$R(s)=\mathbb E_p[1-f_s]$。作为 `MODEL`，取 $U=(X+a\mathbf n)/\sqrt{X^2+a^2}$、$V=(Y+b\mathbf m)/\sqrt{Y^2+b^2}$，其中 $\mathbf n,\mathbf m$ 是同一标架中的单位纯四元数，$c=\mathbf n\cdot\mathbf m$。记 $U,V$ 的虚部为 $u,v$。四元数乘法给出 $UV-VU=2u\times v$，而实向量的拉格朗日—格拉姆恒等式给出 $\|u\times v\|^2=\|u\|^2\|v\|^2-(u\cdot v)^2$。因此闭路亏损为 $C_{ab}=1-\operatorname{Re}(UV\bar U\bar V)=\tfrac12\|UV-VU\|^2=2(1-c^2)f_a(X)f_b(Y)$。[《Omega Math》的拉格朗日—格拉姆恒等式](https://github.com/the-omega-institute/trureturing-books/blob/457d6cb945957f6cf86a3ae8a8b97c0fd73557af/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md#L52)
+
+保持高度与轴的联合律不变，交换两个刻度，记 $C=(\mathbb E C_{ab}+\mathbb E C_{ba})/2$。在同一高度上有 $(b^2-a^2)f_af_b=b^2 f_a-a^2 f_b$。由相同边缘律，$2\mathbb E_p[f_af_b]$ 等于分别在 $X$ 和 $Y$ 处取两核乘积后相加的期望。减去 $C$ 并展开，得下式（手工推导，`ARGUED`）。
+
+$$
+\begin{aligned}
+C_*&=2\mathbb E_p[f_af_b]=\frac{2[b^2(1-R(a))-a^2(1-R(b))]}{b^2-a^2},\\
+C_*-C&=\mathbb E[(f_a(X)-f_a(Y))(f_b(X)-f_b(Y))]\\
+&\quad+\mathbb E[c^2(f_a(X)f_b(Y)+f_b(X)f_a(Y))].
+\end{aligned}
+$$
+
+两个核都严格递减且为正，故 $C\le C_*$，且等号恰在两臂几乎处处满足 $X=Y$、两轴正交时成立。[共同预解式算术钟](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+
+取合成高度 $1,2$ 各半，刻度也取 $1,2$。在这两个高度上，$f_1$ 依次取 $(1/2,1/5)$，$f_2$ 依次取 $(4/5,1/2)$，所以 $C_*=1/2$。若两臂共用高度，轴取 $\mathbf i$ 和 $(-7\mathbf i+24\mathbf j)/25$，则两档闭路均值都为 $(1-49/625)/2=288/625$。若两轴正交，非对角高度对 $(1,2),(2,1)$ 在一档的读数分别为 $1/2,8/25$，在另一档恰好互换。以概率 $\lambda=98/225$ 从这两个高度对中等权抽取，其余时候从 $(1,1),(2,2)$ 中等权抽取，则每档均值都是 $(1-\lambda)/2+41\lambda/100=288/625$。两种制备有相同的边缘律，因而在所有单臂预解式刻度上同读，但逐次抽取时的高度耦合不同。
+
+用本节四因子筛选作制备时，经典 RH 给出非平凡零点 $\rho=1/2+i\gamma$。若两臂的边缘律均取接受条件下 $|\gamma|$ 的分布，则刻度读数为 $R(s)=\mathbb E_0[Q(\gamma)(1-f_s(|\gamma|))]/\mathbb E_0[Q(\gamma)]$，其中 $\mathbb E_0$ 按筛选前的四中心正负谱取平均。两次这样的读数定出接受谱上的闭路上界。要用等号检验味动力学是否逐次共用绝对高度，还须由壳作用给出两臂联合制备、刻度互换时的旋子标定，以及在共同参照下测量闭路亏损的方法。[经典 RH 的冻结声明](https://github.com/the-omega-institute/trureturing/blob/d70dc5b9fd7d224ebfee30caccf650aeb847790e/D5/S3/Zeros/GRH.lean)
+
 在 RH 下，平滑显式公式还能把零点和的复相位直接接到壳的两只钟。取傅里叶半带宽 $1/32$，在窗心 $T$ 记两只钟为 $Z_j=e^{i\omega_jT}$，其中 $\omega_1=\theta_{724}-\theta_{244}$、$\omega_2=\theta_{804}-\theta_{244}$。扣除极点与无穷位项后，两轴上只含 $27=3^3$ 的复谐波各除以已知幅度，再相除便得 $U=Z_1^8Z_2^{-7}$。在含 $41,43$ 的频带，把窗心再平移 $\pi/\log(43/41)$，将两次读数的 $41$ 项调到同相后相加，$43$ 项恰好抵消。与另一轴的 $41$ 项同法比较，得到 $V=Z_1^9Z_2^{-8}$。两行指数的行列式为 $-1$，故 $Z_1=U^8V^{-7}$、$Z_2=U^9V^{-8}$，无需拟合源强。在有限零点和中，$8,4,27$ 的强频带用三十二次 sinc 窗，$41$ 带用同带宽的四次 sinc 窗确定平方根的符号。取高度 $22000$ 以下全部 $25074$ 枚正零点及其负镜像，将窗尾误差传入五种超荷的标量弧谱。沿用第四章的实一次质量分裂，在各质量处连续作阶跃匹配，Yukawa 耦合取零。给定重质量单位 $M$ 与匹配能标 $Q$ 的关系 $Q=32M$，再用纯规范两圈流求 $Q$。在一座第 $35$ 枚参考塔和十二座同谱目标塔的模型中，第 $36$ 与第 $8359$ 枚各自的小参数盒都含唯一交点，匹配能标分别约为 $2.733280922\times10^{15}$ 和 $2.413192275\times10^{15}\,\mathrm{GeV}$。保留第 $35$ 枚实际零点作参考，仅将第 $36$ 枚的实际纵坐标换成黎曼–冯·曼戈尔特光滑计数 $\bar N$ 的中点高度 $g_{36}$（$\bar N(g_{36})=35.5$），同一模型的匹配能标就从约 $2.73328\times10^{15}$ 降至 $2.38010\times10^{15}\,\mathrm{GeV}$。算术读数给出模型的几何相位，决定物质作用仍是开放问题。 [双钟反演](https://github.com/the-omega-institute/trureturing-experiments/blob/1e4c0be3c98ed462fd9a8c05d094b83f118baffc/experiments/ch39-omega-research/replay/ch39-rh-prime-two-clock-inversion.py) · [有限零点与两圈根盒](https://github.com/the-omega-institute/trureturing-experiments/blob/1e4c0be3c98ed462fd9a8c05d094b83f118baffc/experiments/ch39-omega-research/replay/ch39-finite-zero-two-loop-roots.py) · [第四章的物质模型](ch04-gauge-crossings-and-monotone-barriers.md#sec-ou-ch04-s03) · [光滑计数中点对照](https://github.com/the-omega-institute/trureturing-experiments/blob/835bb92c147d40babed0f4d4da4a7b91d2f4ec84/experiments/ch39-omega-research/replay/ch39-smooth-count-gauge-control.py)
 
 若只问三支规范耦合是否相交，两只钟的相位仍须能从读数中恢复。固定第 $35$ 枚实际零点的参考塔和上述物质模型，在 $-0.45\le w\le-0.40$、$10^{15}\le Q/\mathrm{GeV}\le10^{16}$ 的整个参数窗内寻找交点。设对目标相位只读取完整的复谐波 $Z_1^{a_j}Z_2^{b_j}$，其中 $a_j,b_j$ 为整数。仅据这些读数就能对环面上的每一组目标相位正确判定窗内有无交点，当且仅当指数行 $(a_j,b_j)$ 生成 $\mathbb Z^2$。生成全格时，读数的整数次幂及其乘积可恢复两只钟，上述 $27$ 与 $41$ 给出的两行正是一组基。若只生成真子群，则存在保持所有读数不变的相位平移。结合字符格推导和模型的区间证书，总能选到由这种平移相连的两组目标相位，其中一组在窗内有交点，另一组在整个窗内都无交点。 [字符格推导与全窗区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/e97d5cb96b9bcaff2e21927c1d6caf51b13eb349/experiments/ch39-omega-research/replay/%E5%88%A4%E5%AE%9A%E5%85%A8%E7%9B%B8%E4%BD%8D%E7%8E%AF%E9%9D%A2%E7%9A%84%E8%A7%84%E8%8C%83%E4%BA%A4%E7%82%B9%E6%81%B0%E9%9C%80%E7%94%9F%E6%88%90%E6%95%B4%E4%B8%AA%E5%8F%8C%E9%92%9F%E5%AD%97%E7%AC%A6%E6%A0%BC.md)
