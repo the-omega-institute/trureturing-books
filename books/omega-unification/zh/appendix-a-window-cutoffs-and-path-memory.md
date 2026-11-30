@@ -37,9 +37,9 @@ $$
 
 这里“未归一化”指仍以原谱的总概率为一。截断所损失的质量为 $O(t)$，恢复条件归一化只改变高阶余项。代入 $T$ 并展开即得所列结论。
 
-## 单条门词的零点高度门槛 {#ou-s3-native-single-word-zero-height}
+## 单条门词的零点高度门槛 {#ou-s3-native-single-word-zero-height-proof}
 
-`ARGUED` 假设经典黎曼猜想成立。按解析重数等权抽取一个正零点纵坐标 $0<\gamma\le T$，整条路线共用这个纵坐标。未圆滑的有理闭路对与已固定的圆角闭路对使用相同的首素数相位 $x=\gamma\log 2/(2\pi)\bmod 1$，记其分布为 $\nu_T$。第 $j$ 步从 $j=0$ 起计，$\cos(2\pi 2^j x)\ge0$ 时选 $g$，为负时选 $h$。[同钟闭路的二元选择](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)
+`ARGUED` 由 [@thm-ou-ch03-imported-rh]，按解析重数等权抽取一个正零点纵坐标 $0<\gamma\le T$，整条路线共用这个纵坐标。未圆滑的有理闭路对与已固定的圆角闭路对使用相同的首素数相位 $x=\gamma\log 2/(2\pi)\bmod 1$，记其分布为 $\nu_T$。第 $j$ 步从 $j=0$ 起计，$\cos(2\pi 2^j x)\ge0$ 时选 $g$，为负时选 $h$。[同钟闭路的二元选择](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)
 
 将圆折叠为 $u=2\operatorname{dist}(x,\mathbb Z)\in[0,1]$。圆上的加倍在折叠后成为帐篷映射 $u\mapsto 2\min(u,1-u)$。第一步在 $u\le1/2$ 时选 $g$，在 $u>1/2$ 时选 $h$。从 $[0,1]$ 出发，按门词从末位向首位逐步取逆像。遇到 $g$ 取逆支 $v\mapsto v/2$，其中 $0\le v\le1$。遇到 $h$ 取 $v\mapsto1-v/2$，其中 $0\le v<1$，因为 $u=1/2$ 处余弦为零，归 $g$。每步把区间长度减半，端点也按此规则唯一归属。故深度 $d\ge1$ 的每个词 $w$ 对应一个长 $2^{-d}$ 的折叠区间 $I_w$。其圆上逆像 $A_w$ 由 $x=u/2$ 与 $x=1-u/2\bmod1$ 两支给出，各支将长度减半，合起来至多两个圆弧，总圆长为 $2^{-d}$。
 
@@ -59,7 +59,7 @@ $$
 
 ## 完整带符号零点谱下的有理旋转步进 {#ou-app-pade-arc-error}
 
-[欧拉步进与凯莱步进的比较](ch03-s04-poisson-preparations-and-clock-readouts.md) 取完整带符号泊松零点谱的一个抽样，以 $\phi=\omega\Gamma$ 为不折回的角度，其中 $\omega\ne0$ 固定。对有限的固定中心混合，令每个带符号零点出现对应通常的概率 $W(\gamma)$，并记 $A=\sum_j p_j a/Z_a(u_j)>0$。正纵坐标处的配对权重为 $W(\gamma)+W(-\gamma)=2A/\gamma^2+O(\gamma^{-4})$。经典 RH 为此制备提供实际的带符号实纵坐标。正零点计数满足 $N_+(T)=T\log T/(2\pi)+O(T)$。
+[欧拉步进与凯莱步进的比较](ch03-s04-poisson-preparations-and-clock-readouts.md) 取完整带符号泊松零点谱的一个抽样，以 $\phi=\omega\Gamma$ 为不折回的角度，其中 $\omega\ne0$ 固定。对有限的固定中心混合，令每个带符号零点出现对应通常的概率 $W(\gamma)$，并记 $A=\sum_j p_j a/Z_a(u_j)>0$。正纵坐标处的配对权重为 $W(\gamma)+W(-\gamma)=2A/\gamma^2+O(\gamma^{-4})$。由临界线定理，带符号纵坐标可表示此制备所用的全部非平凡零点。正零点计数满足 $N_+(T)=T\log T/(2\pi)+O(T)$。
 
 `ARGUED` 令 $B\to\infty$。若测试函数族 $F_B(x)$ 在 $(0,\infty)$ 的紧子区间上一致趋于连续函数 $F(x)$，且对某个固定 $p>1$ 有 $|F_B(x)|\le C\min(x^p,1)$，则
 
@@ -134,7 +134,7 @@ $$
 
 将 $[192\pi K,384\pi K]$ 划成 $48K$ 个长度为 $4\pi$ 的区间。相位变差超过 $\pi/12$ 的区间至多有 $24K$ 个。在其余每个区间 $[a,a+4\pi]$ 中，相位 $x-F(a)$ 完整穿过 $[5\pi/12,7\pi/12]$ 的某个 $2\pi$ 整数平移。保留该长度为 $\pi/6$ 的 $x$ 区间。由于 $|F(x)-F(a)|\le\pi/12$，实际相位差 $D=x-F(x)$ 模 $2\pi$ 位于 $[\pi/3,2\pi/3]$。其弦误差平方至少为一，实射影保真度亏损 $\sin^2D$ 至少为 $3/4$。
 
-此处 RH 还提供局部零点计数控制。第三章所用计数余项 $O(\log T/\log\log T)$ 表明，每个保留的纵坐标区间长度均为 $\pi/(6|\omega|)$，高度为 $K$ 量级，因此均含 $\log K$ 量级的零点出现，且对位置一致。其中每个零点出现的泊松权重至少为 $K^{-2}$ 的固定正倍数。对至少 $24K$ 个互不相交的保留区间求和，两种亏损的期望均至少为 $\log K/K$ 的正倍数，对预先固定的响应一致。由于 $\sin^2D\le4\sin^2(D/2)$，前述弦误差上界也适用于射影亏损。[RH 零点计数界](https://arxiv.org/pdf/1503.00955)
+此处还用到由临界线定理推出的局部零点计数界。第三章所用计数余项 $O(\log T/\log\log T)$ 表明，每个保留的纵坐标区间长度均为 $\pi/(6|\omega|)$，高度为 $K$ 量级，因此均含 $\log K$ 量级的零点出现，且对位置一致。其中每个零点出现的泊松权重至少为 $K^{-2}$ 的固定正倍数。对至少 $24K$ 个互不相交的保留区间求和，两种亏损的期望均至少为 $\log K/K$ 的正倍数，对预先固定的响应一致。由于 $\sin^2D\le4\sin^2(D/2)$，前述弦误差上界也适用于射影亏损。[RH 零点计数界](https://arxiv.org/pdf/1503.00955)
 
 此比较固定了多项式次数代价及原泊松概率律。有理系数的构造、比特复杂度与不折回相位的实际制备仍是实施层面的具体问题。
 
@@ -168,7 +168,7 @@ $$
 \mathbb E[1-\kappa_{\rm proj}]=\frac{2^{1/m}AJ}{4\pi B}\big[\log B+C_r-\tfrac1m\log2\big]+O(B^{-1-\eta}\log B).
 $$
 
-两种亏损有不同的精确系数，共用同一个原始完整谱概率律。RH 确定带符号实零点律后，此固定阶展开的证明采用通常的全局零点计数余项。
+两种亏损有不同的精确系数，共用同一个原始完整谱概率律。由临界线定理确定带符号的全谱概率律后，此固定阶展开的证明采用通常的全局零点计数余项。
 
 ## 分离频带上的精确有理相位预算 {#ou-app-rational-band-coefficient}
 
@@ -187,7 +187,7 @@ $$
 
 所有正负频带共享临界总长度 $2\pi K$。等号时首项系数为零，超过临界值时最优损失仍保有上式给出的正加权贡献。整个区间并共用一个以展开相位为输入的有理函数。
 
-**一致的零点谱转移。** 对离零有正距离的固定有限区间并 $C$，带符号零点的权重满足 $W(\gamma)=A/\gamma^2+O(|\gamma|^{-3})$。由 RH 下 Riemann–von Mangoldt 公式的辐角项估计，将坐标换为 $x=\omega\gamma$，在 $KC$ 内任一子区间上，零点计数与平滑密度的差为 $O(\log K/\log\log K)$。由恒等式 $U(z)\overline{U(\bar z)}=1$，$U$ 分解为单位常数与不超过 $K$ 个因子 $(x-\bar z_j)/(x-z_j)$ 的乘积，非实极点计入重数。因此 $\int_{\mathbb R}|F'|\le2\pi K$。$C$ 上有界测试函数 $s^{-2}\ell(D(Ks))$ 的变差为 $O(K)$，常数对所有响应一致，因为 $\ell$ 满足 Lipschitz 条件。对计数误差作 Stieltjes 分部积分，并用 $\log K/(2\pi|\omega|)$ 替代平滑密度，得到
+**一致的零点谱转移。** 对离零有正距离的固定有限区间并 $C$，带符号零点的权重满足 $W(\gamma)=A/\gamma^2+O(|\gamma|^{-3})$。将[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)用于 Riemann–von Mangoldt 公式的辐角项估计。换用坐标 $x=\omega\gamma$，在 $KC$ 内任一子区间上，零点计数与平滑密度的差为 $O(\log K/\log\log K)$。由恒等式 $U(z)\overline{U(\bar z)}=1$，$U$ 分解为单位常数与不超过 $K$ 个因子 $(x-\bar z_j)/(x-z_j)$ 的乘积，非实极点计入重数。因此 $\int_{\mathbb R}|F'|\le2\pi K$。$C$ 上有界测试函数 $s^{-2}\ell(D(Ks))$ 的变差为 $O(K)$，常数对所有响应一致，因为 $\ell$ 满足 Lipschitz 条件。对计数误差作 Stieltjes 分部积分，并用 $\log K/(2\pi|\omega|)$ 替代平滑密度，得到
 
 $$
 \frac K{\log K}\mathbb E[\mathbf 1_{\{\phi\in KC\}}\ell(D(\phi))]

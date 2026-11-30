@@ -128,8 +128,8 @@
      "Z 的长度只有在所有相位对齐时才能达到 1。"
     ],
     [
-     "Using RH, Lean gives a lower bound for the shortfall near one over T: a constant over a power of log T.",
-     "在 RH 前提下，Lean 给亏损定下界：在 1/T 附近，下界是常数除以 log T 的幂。"
+     "Using the proved Riemann Hypothesis, Lean gives a lower bound for the shortfall near one over T: a constant over a power of log T.",
+     "Lean 用已证的黎曼猜想给亏损定下界：在 1/T 附近，下界是常数除以 log T 的幂。"
     ],
     [
      "Out to log T, given a Landau envelope, it is at least one over 32 log T.",

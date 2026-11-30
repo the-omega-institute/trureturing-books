@@ -1,7 +1,7 @@
 # M.1 幂次采样、窗口质量与辅助素数 {#sec-ch34-s28-s03-s01-sampling-windows}
 
 ::: {.theorem #thm-ch31-mangoldt-power-threshold title="完全曼戈尔特余项的临界幂指数" lean="D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff"}
-假设黎曼猜想。对任意实数 $\theta$，沿实变量 $x\to+\infty$ 有
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。对任意实数 $\theta$，沿实变量 $x\to+\infty$ 有
 
 $$
 \lim_{x\to+\infty}\frac{U(x)}{x^\theta}=0
@@ -18,7 +18,7 @@ $$
 :::
 
 ::: proof
-在 RH 下，充分大的 $x$ 都满足 $\lvert U(x)\rvert<\sqrt{x}$，取 $x=n^4$ 即得所需的严格上界。
+正向蕴含中，充分大的 $x$ 都满足 $\lvert U(x)\rvert<\sqrt{x}$，取 $x=n^4$ 即得所需的严格上界。
 
 反过来，设采样上界成立。取充分大的 $n\ge1$，令 $a=n^4$、$b=(n+1)^4$。每个曼戈尔特权重非负，乘以凸折线 $\max(x/j-1,0)$ 后仍是凸函数，因此折线之和在 $[a,b]$ 上不超过端点的弦。余项 $U$ 还含有 $-x\ln x$ 和线性项。把 $x\ln x$ 在 $a$ 的切线减去，留下非负函数，其在 $b$ 的值由 $\ln(b/a)\le b/a-1$ 控制在 $(b-a)^2/a$ 以内。于是对于 $a\le x\le b$，
 
@@ -45,7 +45,7 @@ $$
 :::
 
 ::: proof
-在 RH 下，[@thm-ch31-mangoldt-pointwise-power-window] 给出整窗上界，取其中的采样点即可。反向给定损失 $\kappa>0$，先在样点处使用 $\delta=\min\{\kappa/2,1/2\}$，并记 $p=1/2+\delta\le1$。对 $x\in[Y,Z]$，取一个包含 $x$ 的相邻四次幂区间 $[n^4,(n+1)^4]$（$n\ge1$），再与 $[Y,Z]$ 取交，得到 $[a,z]$。两端都在 $S(Y,Z)$ 内。斜坡的弦界和对数项的切线估计给出的误差至多为 $(z-a)^2/a\le225n^2$，因为 $a\ge n^4$ 且 $z-a\le15n^3$。两个端点的 $p$ 次幂都至多为 $16x^p$，而 $n^2\le x^p$，故 $U(x)\le241x^p$。选取足够晚的采样窗使 $x^{\kappa-\delta}\ge241$ 在整个窗上成立，就得到 [@thm-ch31-mangoldt-pointwise-power-window] 所需的逐点上界。完整证明由 Lean 内核检查。
+正向蕴含中，[@thm-ch31-mangoldt-pointwise-power-window] 给出整窗上界，取其中的采样点即可。反向给定损失 $\kappa>0$，先在样点处使用 $\delta=\min\{\kappa/2,1/2\}$，并记 $p=1/2+\delta\le1$。对 $x\in[Y,Z]$，取一个包含 $x$ 的相邻四次幂区间 $[n^4,(n+1)^4]$（$n\ge1$），再与 $[Y,Z]$ 取交，得到 $[a,z]$。两端都在 $S(Y,Z)$ 内。斜坡的弦界和对数项的切线估计给出的误差至多为 $(z-a)^2/a\le225n^2$，因为 $a\ge n^4$ 且 $z-a\le15n^3$。两个端点的 $p$ 次幂都至多为 $16x^p$，而 $n^2\le x^p$，故 $U(x)\le241x^p$。选取足够晚的采样窗使 $x^{\kappa-\delta}\ge241$ 在整个窗上成立，就得到 [@thm-ch31-mangoldt-pointwise-power-window] 所需的逐点上界。完整证明由 Lean 内核检查。
 :::
 
 在两个端点本身都是四次幂时，所有采样点都可直接用整数下标表示。
@@ -59,7 +59,7 @@ $$
 :::
 
 ::: proof
-在 RH 下，[@thm-ch31-mangoldt-quartic-sampling] 给出 $U(n^4)<n^2$ 对所有充分大的 $n$ 成立。取 $k\ge\max\{A,2\}$ 大到达到这个起点。块中的每个 $n$ 都满足 $n\ge k^3\ge k$，故 $U(n^4)<n^2=(n^4)^{1/2}\le(n^4)^{1/2+\kappa}$。
+正向蕴含中，[@thm-ch31-mangoldt-quartic-sampling] 给出 $U(n^4)<n^2$ 对所有充分大的 $n$ 成立。取 $k\ge\max\{A,2\}$ 大到达到这个起点。块中的每个 $n$ 都满足 $n\ge k^3\ge k$，故 $U(n^4)<n^2=(n^4)^{1/2}\le(n^4)^{1/2+\kappa}$。
 
 反过来，给定损失 $\kappa>0$ 和任意实数起点 $R$，选取自然数 $A\ge R$，再取条件所给的 $k$。令 $Y=k^{12}$，则 $Y\ge R$，且 $Y^{4/3}=k^{16}$。窗口的两个端点是 $(k^3)^4$ 和 $(k^4)^4$。由于四次幂在自然数上严格递增，两端及其间所有四次幂恰为这个整数块上的 $n^4$。对 $b=4/3$ 应用 [@thm-ch31-quartic-power-windows] 即得 RH。完整证明由 Lean 内核检查。
 :::
@@ -86,8 +86,8 @@ $$
 在每个相邻四次幂区间上，用两端的正部及弦误差控制 $U$ 的正部。积分并逐段相加后，内点样本的系数为 $135$，末端样本的系数为 $120$，故可把 $15s_b$ 放到左边。用切比雪夫素数幂估计将完全尾项换成素数尾项，只需增大对数误差的统一系数。完整证明由 Lean 内核检查。
 :::
 
-::: {.theorem #thm-ch31-quartic-mass-log title="RH 下加权样本和的对数上界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/QuarticSampleMass.eventual_logarithmic_bound"}
-若 RH 成立，则对每个充分大的自然数 $a$ 和所有自然数 $b\ge a$，有 $M(a,b)<1/a+\ln b-\ln a$。
+::: {.theorem #thm-ch31-quartic-mass-log title="加权样本和的对数上界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/QuarticSampleMass.eventual_logarithmic_bound"}
+由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，对每个充分大的自然数 $a$ 和所有自然数 $b\ge a$，有 $M(a,b)<1/a+\ln b-\ln a$。
 :::
 
 ::: proof
@@ -107,7 +107,7 @@ RH 成立，当且仅当对每个实数 $\eta>0$ 和每个自然数 $A$，都存
 :::
 
 ::: proof
-在 RH 下，[@thm-ch31-quartic-mass-log] 对充分大的 $k$ 给出 $M(k^3,k^4)<k^{-3}+\ln k$，可由 $k^\eta$ 控制。反过来，若有实部 $\beta>1/2$ 的零点，取 $\eta=4(\beta-1/2)$。[@thm-ch31-quartic-mass-zero] 以损失 $\varepsilon=\eta$ 给出最终下界 $k^{3\eta}$，与任意晚整数块上的上界矛盾。由临界带的反射对称性得到 RH。完整证明由 Lean 内核检查。
+正向蕴含中，[@thm-ch31-quartic-mass-log] 对充分大的 $k$ 给出 $M(k^3,k^4)<k^{-3}+\ln k$，可由 $k^\eta$ 控制。反过来，若有实部 $\beta>1/2$ 的零点，取 $\eta=4(\beta-1/2)$。[@thm-ch31-quartic-mass-zero] 以损失 $\varepsilon=\eta$ 给出最终下界 $k^{3\eta}$，与任意晚整数块上的上界矛盾。由临界带的反射对称性得到 RH。完整证明由 Lean 内核检查。
 :::
 
 参考库与本书共同使用的外部 Lean 环境还给出了同一宿主的有限检验。在 `samples Y Z` 中，依次枚举 $0\le n\le\lfloor\sqrt{\sqrt Z}\rfloor$，保留窗内的 $n^4$ 并加入两端，得到上述有限集。固定 $b>1$，对每个 $\kappa>0$，先选 $\varepsilon>0$ 及实常数 $e_D,e_L,K,c_{HH},e_K$，满足 $(e_D+e_L+7)\varepsilon\le\kappa$。此后对任意起点下界取一个更晚的窗。窗中每个采样点 $t$ 可选自己的框架、宿主 $H$ 和有限集 $T$，要求该点的 `EAtH`（模一特征标，系数 $4$）与 `CoreAtH` 使用同一个 $H,T$。`of_unit_family` 从 `FamilyClassConnected ((GChi PChar.one).cls b)` 导出这些数据，`rh_of_finite_hosts` 由它们推出 RH。每个窗的检验点有限；给定每一组固定损失后，算术假设仍须提供任意晚的窗口及其见证。[同一宿主的逐点比较](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7061455789) · [有限采样与宿主推论的内核重放](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7061515678)
@@ -255,7 +255,7 @@ $$
 A(Y)=\int_Y^{Y^{3/2}}\frac{Q^-(x)}{\sqrt{x}}\,dx .
 $$
 
-黎曼猜想成立，当且仅当对每个 $\eta>0$ 和每个 $Y_0\ge2$，都存在 $Y\ge Y_0$ 使 $A(Y)\le Y^\eta$。在 RH 下，先前的上界给出 $Q^-(x)\le x^{-1/2}$ 对所有充分大的 $x$ 成立，于是 $A(Y)\le\tfrac12\ln Y\le Y^\eta$ 对每个充分大的 $Y$ 成立。
+黎曼猜想成立，当且仅当对每个 $\eta>0$ 和每个 $Y_0\ge2$，都存在 $Y\ge Y_0$ 使 $A(Y)\le Y^\eta$。应用 [@conj-riemann-hypothesis]，先前的上界给出 $Q^-(x)\le x^{-1/2}$ 对所有充分大的 $x$ 成立，于是 $A(Y)\le\tfrac12\ln Y\le Y^\eta$ 对每个充分大的 $Y$ 成立。
 
 反过来，在 $u=\ln x$ 坐标写 $g(u)=U(e^u)$。外部窗口条件要求存在非负函数 $R\ge g$ 使 $\int R(u)e^{-\theta u}\,du$ 足够小。最小可取 $R(u)=\max\{g(u),0\}$，它在紧窗口上连续，因为 $U$ 在有界区间上是有限个连续折线与初等修正项之和。因 $U(x)=-xQ(x)$，换元后的最小积分就是 $I_\theta(Y)=\int_Y^{Y^{3/2}} Q^-(x)x^{-\theta}\,dx$。在 $\theta=1/2$ 处它等于 $A(Y)$。应用外部模 $1$ 特征族的极点数据和窗口判据 $\delta=1/2$，所有实部为正的 $\zeta$ 零点均满足 $\operatorname{Re}(\rho)\le1/2$。零点关于临界线的对称性遂给出 RH。 [窗口假设](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean#L25-L29) · [模一族所用的极点数据](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean#L248-L261) · [Landau 判据](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean#L83-L90)
 
@@ -370,8 +370,8 @@ $$
 
 上文的 $A_\vartheta$ 即 $A_{\vartheta,3/2}$。
 
-::: {.theorem #thm-ch31-prime-window-mean title="RH 下窗口质量的对数主项" lean="D5/S3/Weil/Mertens/IntegratedExplicit/RHPrimeWindowMean.prime_tail_logarithmic_mass_of_rh"}
-假设黎曼猜想成立。存在一个常数 $C\ge0$，对所有实数端点 $B\ge A\ge2$ 同时有
+::: {.theorem #thm-ch31-prime-window-mean title="窗口质量的对数主项" lean="D5/S3/Weil/Mertens/IntegratedExplicit/RHPrimeWindowMean.prime_tail_logarithmic_mass_of_rh"}
+形式化声明的 `RiemannHypothesis` 参数由 [冻结的经典黎曼猜想定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) 提供。存在一个常数 $C\ge0$，对所有实数端点 $B\ge A\ge2$ 同时有
 
 $$
 \left|\int_A^B\frac{\max\{-Q_\vartheta(x),0\}}{\sqrt{x}}\,dx-2\ln(B/A)\right|\le C.
@@ -379,13 +379,13 @@ $$
 :::
 
 ::: proof
-在素数幂层中，$\psi(x)-\vartheta(x)$ 与 $\psi(\sqrt{x})$ 的差由较高幂控制。对 $\sqrt{x}$ 应用 Schoenfeld 界，再积分得 $\sqrt{x}(Q(x)-Q_\vartheta(x))=2+O(x^{-1/12})$。取 $y=\ln x$ 后，这个误差在正向尾部绝对可积。归一化的完全余项由零点级数和一个指数衰减项组成。在 RH 下，零点级数的总系数绝对可和，其模小于 $2$，每个频率的绝对值大于 $10$。对每一项积分，将系数除以对应的频率，故零点级数在任意区间上的积分有同一个界。归一化素数尾项的负部 $\max\{-\sqrt{x}Q_\vartheta(x),0\}$ 可用 $2$ 加上零点级数的实部近似，因为该近似非负，且取正部保留可积误差的界。在有限的起始区间上用连续性控制误差。这样，$2$ 的积分给出对数主项，其余贡献对两端点一致有界。 完整证明由 Lean 内核检查。
+在素数幂层中，$\psi(x)-\vartheta(x)$ 与 $\psi(\sqrt{x})$ 的差由较高幂控制。对 $\sqrt{x}$ 应用 Schoenfeld 界，再积分得 $\sqrt{x}(Q(x)-Q_\vartheta(x))=2+O(x^{-1/12})$。取 $y=\ln x$ 后，这个误差在正向尾部绝对可积。归一化的完全余项由零点级数和一个指数衰减项组成。应用 [@conj-riemann-hypothesis]，零点级数的总系数绝对可和，其模小于 $2$，每个频率的绝对值大于 $10$。对每一项积分，将系数除以对应的频率，故零点级数在任意区间上的积分有同一个界。归一化素数尾项的负部 $\max\{-\sqrt{x}Q_\vartheta(x),0\}$ 可用 $2$ 加上零点级数的实部近似，因为该近似非负，且取正部保留可积误差的界。在有限的起始区间上用连续性控制误差。这样，$2$ 的积分给出对数主项，其余贡献对两端点一致有界。 完整证明由 Lean 内核检查。
 :::
 
-特别地，$A_{\vartheta,b}(Y)=2(b-1)\ln Y+O(1)$。同一个常数也适用于变动的 $b>1$。Zhao 的式 (14) 把这里的 $Q_\vartheta$ 写成第一 Mertens 误差的累积积分及端点项。这里的主项来自对该尾项作一次带权窗口积分，并以 RH 为前提。[Zhao，式 (14)](https://arxiv.org/html/2411.18903v2#S2.E14)
+特别地，$A_{\vartheta,b}(Y)=2(b-1)\ln Y+O(1)$。同一个常数也适用于变动的 $b>1$。Zhao 的式 (14) 把这里的 $Q_\vartheta$ 写成第一 Mertens 误差的累积积分及端点项。这里的主项来自对该尾项作一次带权窗口积分，用 [@conj-riemann-hypothesis] 取得所需的素数估计。[Zhao，式 (14)](https://arxiv.org/html/2411.18903v2#S2.E14)
 
 ::: {.theorem #thm-ch31-rh-prime-window-remainder title="临界线情形的端点余项与簇集" lean="D5/S3/Weil/Mertens/IntegratedExplicit/RHPrimeWindowRemainder.prime_window_remainder_of_rh"}
-在 RH 条件下，把素数尾项负部质量减去主项，记作 $E(a,B)=N(a,B)-2\ln(B/a)$。这里 $N(a,B)=\int_a^B\max(-Q_\vartheta(x),0)x^{-1/2}\,dx$。按重数枚举全部非平凡零点，记 $\rho_k=1/2+i\gamma_k$、$c_k=1/[\rho_k(1-\rho_k)]$。令 $\phi(u)_k=e^{i\gamma_k u}$，并令 $H$ 为这条实参数轨道在单位圆乘积空间中的闭包。在 $H$ 上定义连续函数
+把素数尾项负部质量减去主项，记作 $E(a,B)=N(a,B)-2\ln(B/a)$。这里 $N(a,B)=\int_a^B\max(-Q_\vartheta(x),0)x^{-1/2}\,dx$。按重数枚举全部非平凡零点，记 $\rho_k=1/2+i\gamma_k$、$c_k=1/[\rho_k(1-\rho_k)]$。令 $\phi(u)_k=e^{i\gamma_k u}$，并令 $H$ 为这条实参数轨道在单位圆乘积空间中的闭包。在 $H$ 上定义连续函数
 
 $$
 P(h)=\operatorname{Re}\sum_k\frac{c_k h_k}{i\gamma_k}.

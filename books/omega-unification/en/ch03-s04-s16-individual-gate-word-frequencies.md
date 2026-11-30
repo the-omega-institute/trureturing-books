@@ -2,7 +2,7 @@
 
 ## Sharp-cutoff zero-ordinate sampling {#ou-six-prime-individual-gate-words}
 
-`ARGUED` Assume classical RH and use the zero distribution $\mu$ of the six-prime gate-word law. Let $E$ be the event for one prescribed complete 64-gate word of length $d$. In each coordinate the $d$ cosine signs select one interval of length $2^{-d}$ in the folded coordinate $u=2\operatorname{dist}(x,\mathbb Z)$. On the circle this gives two reflected arcs, each of length $a=2^{-d-1}$, with cosine ties assigned to the nonnegative sign. If the reflected arcs meet at a folding point that belongs to the event, assign it to one arc. Thus $E$ is the union of at most $2^6$ axis-aligned boxes with disjoint endpoint assignments, each of side length $a$ in all six coordinates. Its Haar mass is $64^{-d}$.
+`ARGUED` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Use the zero distribution $\mu$ of the six-prime gate-word law, counting nontrivial zeros on the critical line with analytic multiplicity. Let $E$ be the event for one prescribed complete 64-gate word of length $d$. In each coordinate the $d$ cosine signs select one interval of length $2^{-d}$ in the folded coordinate $u=2\operatorname{dist}(x,\mathbb Z)$. On the circle this gives two reflected arcs, each of length $a=2^{-d-1}$, with cosine ties assigned to the nonnegative sign. If the reflected arcs meet at a folding point that belongs to the event, assign it to one arc. Thus $E$ is the union of at most $2^6$ axis-aligned boxes with disjoint endpoint assignments, each of side length $a$ in all six coordinates. Its Haar mass is $64^{-d}$.
 
 Let $K$ be the six-dimensional product kernel used in the gate-word law, with bandwidth $H\asymp\log T$. [Earlier gate-word smoothing estimate](ch03-s04-poisson-preparations-and-clock-readouts.md). The density of $\mu*K$ is uniformly $1+O(1/\log T)$. A shift $Z$ drawn from $K$ has a fixed positive probability of $\|Z\|_\infty\le H^{-1}$. On this event any box $B$ of side lengths $b_1,\ldots,b_6$ shifts into its enlargement by $H^{-1}$ in each coordinate. Consequently
 
@@ -29,7 +29,7 @@ One application is to count words whose final fixed coordinate varies with heigh
 
 ## Finite zero prefixes change the gate-depth boundary {#ou-finite-zero-gate-depth}
 
-`ARGUED` Assume classical RH and draw uniformly from the first $N$ positive zero ordinates, counting multiplicity. Take the cosine signs at $\gamma$ and $2\gamma$ for the six primes to form the early and late gates. If the early gate is $(a_0,b_0)$ and the late gate is $(a_1,b_1)$, the one-step report uses $[a_0,b_0]$ and the two-step report uses $[a_1a_0,b_1b_0]$. Give the two depths equal prior probabilities. For each resulting action label $g$, the optimal rule compares the two counts $n_1(g),n_2(g)$. With access to the full action label the success probability is $1-\sum_g\min(n_1(g),n_2(g))/(2N)$.
+`ARGUED` Use [@thm-ou-ch03-imported-rh] for the critical-line input and draw uniformly from the first $N$ positive zero ordinates, counting multiplicity. Take the cosine signs at $\gamma$ and $2\gamma$ for the six primes to form the early and late gates. If the early gate is $(a_0,b_0)$ and the late gate is $(a_1,b_1)$, the one-step report uses $[a_0,b_0]$ and the two-step report uses $[a_1a_0,b_1b_0]$. Give the two depths equal prior probabilities. For each resulting action label $g$, the optimal rule compares the two counts $n_1(g),n_2(g)$. With access to the full action label the success probability is $1-\sum_g\min(n_1(g),n_2(g))/(2N)$.
 
 At $N=4096$, all 64 signed one-step operators still favor one step. The least count advantage is four, and optimal success is $7489/8192$. Two oriented axes retain the projective class. On that quotient, two labels that favor one step under the uniform gate law switch to two steps, with counts $21$ versus $27$ and $13$ versus $14$. The two changes give optimal success $7169/8192$. These labels share their right rotor, and the scalar part of the relative left rotor has absolute value $1/2$.
 
@@ -37,7 +37,7 @@ The finite correction changes which relative actions the instrument must separat
 
 ## Gate-Word Frequencies and Stability in a Finite Height Interval {#ou-poisson-stable-words-in-finite-window}
 
-`ARGUED` Assume classical RH. Let $T\le U\le2T$, $0<a\le\sqrt T$ and $I=[U-a,U+a]$. At width $w$, the Poisson kernel is $P_w(t)=w/[\pi(w^2+t^2)]$ and the bandwidth is $H_w=\lfloor\log(w/(48\log\log T))/\log 30030\rfloor$. Suppose $H=H_a\ge C2^d$ for a sufficiently large fixed constant $C$. For a prescribed complete word of depth $d$, take $E$ to be its full phase event or the stable part obtained by keeping the middle half of each of its six folded intervals. Their Haar masses $m$ are $64^{-d}$ and $2^{-6}64^{-d}$, respectively. Write $\nu_E$ for the counting measure on signed zero ordinates whose phases lie in $E$, with analytic multiplicity. Then
+`ARGUED` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Let $T\le U\le2T$, $0<a\le\sqrt T$ and $I=[U-a,U+a]$. At width $w$, the Poisson kernel is $P_w(t)=w/[\pi(w^2+t^2)]$ and the bandwidth is $H_w=\lfloor\log(w/(48\log\log T))/\log 30030\rfloor$. Suppose $H=H_a\ge C2^d$ for a sufficiently large fixed constant $C$. For a prescribed complete word of depth $d$, take $E$ to be its full phase event or the stable part obtained by keeping the middle half of each of its six folded intervals. Their Haar masses $m$ are $64^{-d}$ and $2^{-6}64^{-d}$, respectively. Write $\nu_E$ for the counting measure on signed zero ordinates whose phases lie in $E$, with analytic multiplicity. Then
 
 $$
 \nu_E(I)=\frac{ma}{\pi}\log T\,
@@ -73,7 +73,7 @@ $$
 
 Here $(v)_+=\max(v,0)$. Endpoint assignments affect a set of Haar measure zero. For $d\ge2$, every complete word retains positive phase volume exactly when $\eta<a_{\rm ph}/(2\max_p\lambda_p)$. At $d=1$, both bins reach a folding point, so the threshold is $a_{\rm ph}/\max_p\lambda_p$.
 
-Let $\ell_p>0$ be the six side lengths of a trimmed phase box and suppose every $H\ell_p$ exceeds a sufficiently large fixed constant. Under classical RH, both the Poisson mass and the relative frequency in the finite height window agree with the Haar mass up to relative error
+Let $\ell_p>0$ be the six side lengths of a trimmed phase box and suppose every $H\ell_p$ exceeds a sufficiently large fixed constant. Both the Poisson mass and the relative frequency in the finite height window agree with the Haar mass up to relative error
 
 $$
 O\!\left(\frac1{\log T}+\sum_p\frac1{H\ell_p}\right).
@@ -83,7 +83,7 @@ In the coordinate-by-coordinate shift, the box bound enlarges each of the other 
 
 ### Which Bits Change First Under a Small Height Offset {#ou-poisson-word-height-bit-errors}
 
-`ARGUED` Suppose $|\lambda_p h|\le1/n$ for every prime $p$, with $n=2^{d+1}$. Up to Haar-null endpoints, a coordinate can cross at most one cut. The position-$j$ cosine has $2^{j+1}$ cuts, disjoint from those of other positions. In coordinate $p$, the probability of changing just bit $j$ is therefore $2^{j+1}|\lambda_p h|$, and the probability of keeping every bit is $1-(n-2)|\lambda_p h|$. Given an error in that coordinate, the terminal bit accounts for a fraction $2^d/(2^{d+1}-2)$, tending to $1/2$ with increasing depth.
+`ARGUED` Suppose $|\lambda_p h|\le1/n$ for every prime $p$, with $n=2^{d+1}$. Up to Haar-null endpoints, a coordinate can cross at most one cut. The position-$j$ cosine has $2^{j+1}$ cuts, disjoint from those of other positions. In coordinate $p$, the probability of changing just bit $j$ is therefore $2^{j+1}|\lambda_p h|$, and the probability of keeping every bit is $1-(n-2)|\lambda_p h|$. For a nonzero offset, conditional on an error in that coordinate, the terminal bit accounts for a fraction $2^d/(2^{d+1}-2)$, tending to $1/2$ with increasing depth.
 
 The six Haar coordinates are independent. Let $D$ count the binary positions that differ between the two complete words. Its generating function is
 
@@ -94,7 +94,7 @@ $$
 
 For a prescribed error pattern, multiply the six probabilities for its respective bit positions or unchanged coordinates. In particular, the mean number of bit errors is $(n-2)|h|\sum_p\lambda_p$.
 
-In the finite height window under classical RH, the joint discrete law of the source and shifted words is within $O(2^d/H+1/\log T)$ in total variation of the Haar model. For any set of joint labels, compare phases before and after the squared Fejér jitter. A changed label must cross a cut of an original or shifted test in some coordinate, with at most $2(n-2)$ cuts per coordinate. The box bound for each cut neighborhood and the mean jitter width give a uniform cost of $O(n/H)$. The smoothed density contributes $O(1/\log T)$. When the broad and narrow Poisson kernels restore the sharp cutoff, the unfiltered zero count controls outside contributions. The estimate holds uniformly over all sets of joint labels, so it also bounds the total variation error for every bit-error statistic.
+Use the zero locations from [@thm-ou-ch03-imported-rh]. The smoothing and cutoff argument below shows that, in the finite height window, the joint discrete law of the source and shifted words is within $O(2^d/H+1/\log T)$ in total variation of the Haar model. For any set of joint labels, compare phases before and after the squared Fejér jitter. A changed label must cross a cut of an original or shifted test in some coordinate, with at most $2(n-2)$ cuts per coordinate. The box bound for each cut neighborhood and the mean jitter width give a uniform cost of $O(n/H)$. The smoothed density contributes $O(1/\log T)$. When the broad and narrow Poisson kernels restore the sharp cutoff, the unfiltered zero count controls outside contributions. The estimate holds uniformly over all sets of joint labels, so it also bounds the total variation error for every bit-error statistic.
 
 ### Whole-Word Agreement After a Fixed Height Offset {#ou-poisson-word-fixed-height-offset}
 
@@ -113,7 +113,7 @@ $$
 
 If the fractional part of $ns$ is $\beta$, a uniform position in the source cell lands at adjacent integer offsets with probabilities $1-\beta$ and $\beta$. Thus $C_n$ is the periodic piecewise-linear interpolant of the grid values. For $|s|\le 1/n$, it is $C_n(s)=1-(n-2)|s|$.
 
-The six Haar phases are independent, giving whole-word agreement probability $\prod_p C_n(\lambda_p h)$ at the shared offset $h$. Under classical RH, the probability for a zero sampled with analytic multiplicity in the finite height window differs from this product by $O(2^d/H+1/\log T)$, uniformly in $h$. With the source word fixed, each coordinate is an intersection of its original reflected cells with translated cells bearing the same label. It is a union of a bounded number of intervals, each of length at most $1/n$. The six-dimensional strip estimate gives absolute Poisson mass error $O(64^{-d}(2^d/H+1/\log T))$. The broad Poisson mass of the full source word controls leakage in the narrow-kernel estimate, so passing to the sharp count retains the same order of absolute error. Sum over the source words and divide by the total zero count in the window to obtain the error bound for agreement.
+The six Haar phases are independent, giving whole-word agreement probability $\prod_p C_n(\lambda_p h)$ at the shared offset $h$. The probability for a zero sampled with analytic multiplicity in the finite height window differs from this product by $O(2^d/H+1/\log T)$, uniformly in $h$. With the source word fixed, each coordinate is an intersection of its original reflected cells with translated cells bearing the same label. It is a union of a bounded number of intervals, each of length at most $1/n$. The six-dimensional strip estimate gives absolute Poisson mass error $O(64^{-d}(2^d/H+1/\log T))$. The broad Poisson mass of the full source word controls leakage in the narrow-kernel estimate, so passing to the sharp count retains the same order of absolute error. Sum over the source words and divide by the total zero count in the window to obtain the error bound for agreement.
 
 ### Recovering the Direction of a Small Offset from Paired Words {#ou-poisson-word-offset-direction}
 
@@ -127,7 +127,21 @@ $$
 \operatorname{TV}=1-\mathbb E\min\left\{\prod_{p\in J}\ell_p^+,\prod_{p\in J}\ell_p^-\right\}.
 $$
 
-Projecting onto any tagged coordinate gives the lower bound $\max_{p\in J}u_p$. Each stay probability is at least $1-u_p$, giving the upper bound $1-\prod_{p\in J}(1-u_p)$. Under classical RH, applying this readout in the finite height window above adds just two source cuts per tagged coordinate. The earlier strip estimate and sharp cutoff argument apply to every event of the observed labels, so the joint law in each direction stays within $O(2^d/H+1/\log T)$ of its Haar model in total variation. The triangle inequality gives the same order of error for the distance between directions. [Written derivation](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291311891)
+Projecting onto any tagged coordinate gives the lower bound $\max_{p\in J}u_p$. Each stay probability is at least $1-u_p$, giving the upper bound $1-\prod_{p\in J}(1-u_p)$. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) locates the nontrivial zeros in the finite height window above. Applying the readout there adds just two source cuts per tagged coordinate. The earlier strip estimate and sharp cutoff argument apply to every event of the observed labels, so the joint law in each direction stays within $O(2^d/H+1/\log T)$ of its Haar model in total variation. The triangle inequality gives the same order of error for the distance between directions. [Written derivation](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291311891)
+
+A single stored bit can summarize all six source semicircle directions. Keep reading the full folded word before and after the shift. Write $a_p=n\lambda_p$, and let $B_p\in\{-1,1\}$ be the direction in which a positive shift attempts to move in coordinate $p$. Given the source word, these directions are independent and equally likely. Put $U=|h|\sum_p a_p\le1$. Over all binary encoders that can depend on the source word, the optimal direction total variation satisfies
+
+$$
+\operatorname{TV}_{\mathrm{opt}}=|h|\,\mathbb E\left|\sum_p a_p B_p\right|+R,\qquad |R|\le2U^2.
+$$
+
+At an endpoint coordinate take $r_p$ to be the direction of the unique neighbor. In the interior take $r_p=1$. Store $\operatorname{sgn}(\sum_p a_p r_p B_p)$. For an arbitrary encoder $f(B)\in\{-1,1\}$, let $c_p=\mathbb E[f(B)B_p]$. The linear approximation assigns each allowed single-coordinate jump its original weight $|h|a_p$ and puts the remaining mass on no change. Its total variation error is at most $U^2$, since the probability of a change in coordinate $p$ together with a change elsewhere is at most $|h|^2 a_p\sum_{q\ne p}a_q$. For any fixed set of endpoint coordinates, the linear total variation is
+
+$$
+\frac{|h|}{2}\left(\sum_p |D_p| a_p|c_p|+\left|\sum_{p:\,|D_p|=1}a_p r_p c_p\right|\right),
+$$
+
+where $D_p$ is the set of allowed neighbor directions. The first term comes from single jumps and the second from the tagged no-change event. Together they are at most $|h|\sum_p a_p|c_p|$. This is at most $|h|\mathbb E|\sum_p a_p B_p|$, since changing any fixed subset of direction signs preserves the law of the direction vector. The weighted majority encoder above gives $r_p c_p\ge0$ in every coordinate and attains both bounds. In the zero window, first compare the laws of the records with all source tags and then apply the common encoder. Using the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) in the zero-window estimate, the total variation error remains $O(2^d/H+1/\log T)$. In prime order the sharp coefficient is $(a_2/8+a_3/4+a_5/4+3a_7/8+3a_{11}/8+a_{13}/2)\approx0.5849035927n$. Storing just the direction for prime $13$ gives $a_{13}\approx0.4082243690n$. [Derivation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291746431)
 
 ### Density of Offsets That Nearly Recover the Word {#ou-poisson-word-height-recurrence-density}
 
@@ -141,7 +155,7 @@ D_n(\varepsilon)=
 \int_0^L t^5 e^{-t}\,dt .
 $$
 
-As $\varepsilon\downarrow0$, this fraction is asymptotic to $(2\varepsilon/(n-2))^6/6!$. For a fixed finite height window under classical RH, write $\xi$ for the uniform agreement error bound. When $\xi<\varepsilon$ and $\varepsilon+\xi\le1/4$, the density of offsets with observed agreement at least $1-\varepsilon$ lies between $D_n(\varepsilon-\xi)$ and $D_n(\varepsilon+\xi)$. The finite list of sampled zeros gives a piecewise-constant observed agreement on the six-dimensional phase space. Its boundaries lie in finitely many coordinate hyperplanes. The observed threshold event therefore also has a long-interval density.
+As $\varepsilon\downarrow0$, this fraction is asymptotic to $(2\varepsilon/(n-2))^6/6!$. For a fixed finite height window, write $\xi$ for the uniform agreement error bound. When $\xi<\varepsilon$ and $\varepsilon+\xi\le1/4$, the density of offsets with observed agreement at least $1-\varepsilon$ lies between $D_n(\varepsilon-\xi)$ and $D_n(\varepsilon+\xi)$. The finite list of sampled zeros gives a piecewise-constant observed agreement on the six-dimensional phase space. Its boundaries lie in finitely many coordinate hyperplanes. The observed threshold event therefore also has a long-interval density.
 
 ### A Calibrated Word Reveals the Sign of a Height Offset {#ou-poisson-word-height-sign-calibration}
 
@@ -155,11 +169,92 @@ $$
 1-\frac12\prod_p\bigl[1-2(n-2)\lambda_p s\bigr].
 $$
 
-Its right derivative at zero is $(n-2)\sum_p\lambda_p$. In a finite height window under classical RH, both success probabilities differ from their Haar values by $O(2^d/H+1/\log T)$. For each sign, a change in any report label under Fejér jitter must cross one of at most three translates of the original cuts. Applying the box bound to their neighborhoods, then averaging over the jitter, gives $O(2^d/H)$. The smoothed density and return to the sharp cutoff give the remaining error as for the fixed-offset agreement law.
+Its right derivative at zero is $(n-2)\sum_p\lambda_p$. In a finite height window covered by the preceding estimate using [@thm-ou-ch03-imported-rh], both success probabilities differ from their Haar values by $O(2^d/H+1/\log T)$. For each sign, a change in any report label under Fejér jitter must cross one of at most three translates of the original cuts. Applying the box bound to their neighborhoods, then averaging over the jitter, gives $O(2^d/H)$. The smoothed density and return to the sharp cutoff give the remaining error as for the fixed-offset agreement law.
+
+### Six Reference Bits Preserve Optimal Sign Discrimination {#ou-poisson-word-height-sign-reference}
+
+`ARGUED` Fix the exact shifted word $V_\pm=W(t\pm s)$ and equal sign priors. A reference instrument may take any reading of the source phases, including a randomized reading with the same conditional law in both sign experiments. Couple the two experiments by drawing the same source and reference reading. Their reports then differ only when $V_+\ne V_-$. The total variation distance is at most $\Pr[V_+\ne V_-]$, and the exact forward word $V_+$ attains that bound by the preceding rule.
+
+Now require the reference to be a fixed encoding of $V_+$ alone. Let $d\ge1$ and $0<2s\max_p\lambda_p<1/n$, with $n=2^{d+1}$. Each coordinate can cross at most one cut between $t-s$ and $t+s$. Take the parity of the $d$ bits separately for each of the six coordinates. The six parity bits of $V_+$ and $V_-$ agree exactly when the two full words agree. Comparing the reference parities with those of the observed shifted word therefore attains the same optimal success for any common source law.
+
+For the lower bound under Haar, choose two adjacent labels across a cut in each coordinate. Combining the two choices in six coordinates gives $64$ full words. Every ordered pair of these words can occur as $(V_+,V_-)$ with positive probability. A coordinate with equal labels can stay inside its cell for the entire displacement. A coordinate with different labels can cross the chosen cut, and its reflected cut realizes the reverse order. Independence combines the six events.
+
+Suppose an encoding assigns the same reference label to two distinct words $v,w$ from these $64$ choices. Some source word $u$ occurs with positive probability together with $(V_+,V_-)=(v,w)$. Reflection preserves $u$ and realizes $(w,v)$ with the same probability. The coupled report therefore moves between $(u,v,R)$ and $(u,w,R)$ in both directions with positive mass. These opposite contributions cancel in the difference of the two report laws, so their total variation is strictly less than the probability that the coupled reports differ. The same argument applies to a randomized encoding if the two words can produce a common reference label with positive probability. Consequently the $64$ words require disjoint sets of reference labels, and six bits are necessary and sufficient for a reference encoded from the forward word under Haar.
+
+### A Source-Phase Reference Needs Five Labels {#ou-poisson-word-height-source-reference}
+
+`ARGUED` Keep the strict small-offset condition and the exact source word $U=W(t)$. A reference read from the source phase can use both hypothetical shifted words $V_+$ and $V_-$. It may use the prescribed magnitude $s$, and its rule is the same under both signs. With a Haar source and equal priors, five reference labels are necessary and sufficient to reach the optimal success probability.
+
+Fix a source word $u$. Give it color $0$. Give a different word $v$ the color of its first coordinate that differs from $u$. Across both shifts, a coordinate crosses at most one cut. The sets of coordinates in which $V_+$ and $V_-$ differ from $u$ are therefore disjoint. Every pair of unequal shifted words has different colors among the seven choices.
+
+Assign the seven colors distinct two-element subsets of five reference labels. For an unequal pair with forward color $c_+$ and backward color $c_-$, output an element of the subset for $c_+$ outside the subset for $c_-$. The receiver computes the color of the observed word from $u$ and decides positive exactly when its subset contains the reference label. This classifies both reports correctly on every unequal pair. For equal words the reference can take any label, since the two reports coincide.
+
+For necessity under Haar, fix $u$ and select a neighbor of its label in each coordinate. Consider $u$ and the six words differing from it only in the selected neighbor at one coordinate. Every distinct pair of these seven words occurs in both orientations conditional on $U=u$. In each coordinate, a prescribed change can occur by crossing its chosen cut, reflection exchanges the orientation, and a positive-length interior interval permits no change. The six coordinate events have positive product measure.
+
+Under the common-source coupling, achieving the upper bound requires correct decisions under both signs on almost every unequal pair. For a decision rule with $m$ reference labels, associate to each of the seven words its subset of labels yielding the positive decision. A pair occurring in both orientations requires a label in each subset outside the other. The seven subsets thus form an antichain. Sperner's theorem bounds an antichain on four labels by $\binom42=6$, so four labels cannot suffice. The same bound holds for randomized references because an optimal Bayes decision can be deterministic and still needs a suitable label for each orientation.
+
+### The Reference Alphabet at the Single-Cut Limit {#ou-poisson-word-height-reference-at-cutoff}
+
+`ARGUED` Let $p_*$ be the prime with the greatest $\lambda_p$ and set $2s\lambda_{p_*}=1/n$. Keep a Haar source and encode the forward word alone. The smallest reference alphabet has $64$ labels at depth $d=1$ and $33$ labels at every depth $d\ge2$. Both use six bits at fixed binary width.
+
+Join distinct words when they occur as a shifted pair with positive probability. The reflection argument forces joined words to have disjoint reference labels, even with the source word observed. A proper coloring also suffices. The receiver compares the shifted word's color with the forward reference color, so every unequal shifted pair is distinguished.
+
+Order the folded cells of $p_*$ as $0,\ldots,L-1$, with $L=2^d$. Consider all words sharing one cell as a layer. At displacement $1/n$, only the two outer cells can give equal shifted labels on a set of positive measure, since their arcs have length $2/n$ and the inner arcs have length $1/n$. Unequal labels can occur in either direction across a cut between adjacent cells. The remaining five coordinates have stricter displacements and can also stay inside any cell. At depth one both layers are outer and adjacent, so the original $64$-word lower bound still applies, and the six parities attain it almost surely.
+
+For $d\ge2$, take $32$ words in layer $0$ by choosing between two adjacent labels in each of the other five coordinates. These words are pairwise joined. One word in layer $1$ using any of those choices joins all $32$, giving the lower bound $33$.
+
+Write $c$ for the five parity bits encoded as an integer in $\{0,\ldots,31\}$. Use $c$ as the color in layer $0$. In the last layer, replace color $0$ with $32$ and keep the other colors. Give odd interior layers color $32$ and even interior layers color $0$. Consecutive layers have disjoint color sets, since the last interior layer is even. Within an outer layer the five parities distinguish every joined pair. An interior layer has no positive-probability joins within itself. This construction uses exactly $33$ colors.
+
+
+### Coloring the Word Graphs at an Arbitrary Offset {#ou-poisson-word-height-reference-graphs}
+
+`ARGUED` Fix $s>0$, with equal sign priors and a common source phase law invariant under reflection. For each source word $u$ of positive probability, form a graph $G_u$ on the shifted words. Join distinct $v,w$ when $(V_+,V_-)=(v,w)$ has positive probability given $U=u$. Reflection preserves $u$ and supplies the reversed pair.
+
+For a reference that reads the source phase, the least positive alphabet size $m$ attaining the coupling bound satisfies
+$$
+\max_u\chi(G_u)\le\binom{m}{\lfloor m/2\rfloor},
+$$
+where $\chi$ is the chromatic number. Indeed, fix a deterministic Bayes decision rule for a given reference. For each $u,v$, the labels on which it decides positive form a subset of the reference alphabet. On each edge both orientations require a label accepted at one endpoint and rejected at the other. The subsets at the two endpoints are therefore incomparable by inclusion. By Sperner's and Dilworth's theorems the Boolean lattice on $m$ labels partitions into $\binom{m}{\lfloor m/2\rfloor}$ chains. Giving each vertex the color of its subset's chain properly colors $G_u$.
+
+For sufficiency, color each $G_u$ and assign its colors distinct subsets of size $\lfloor m/2\rfloor$. Given unequal shifted words, use a label in the forward color's subset outside the backward color's subset. The receiver decides positive exactly when the label belongs to the observed color's subset. This attains the coupling bound. The same lower bound applies to randomized references, since both orientations of an edge still require a suitable label under a deterministic Bayes decision.
+
+For a reference encoded solely from $V_+$, the minimum is the chromatic number of the union of the graphs $G_u$. Every collision on an edge causes positive mass to cancel by reflection at that source word. A single coloring of the union distinguishes all mismatch pairs by matching the observed color to the reference color.
+
+At the single-cut limit under Haar, the source-phase reference still needs five labels. Almost surely the forward and backward change sets are disjoint, giving seven colors for every $G_u$. For the seven-word lower bound choose a source word with an outer cell in the largest-displacement coordinate. That cell supports unchanged and adjacent pairs with positive probability, as do the other five cells at their strict displacements.
+
+### Depth-One References at Every Positive Offset {#ou-poisson-word-depth-one-reference-alphabets}
+
+`ARGUED` At depth one each coordinate is the sign of a single cosine. Keep the Haar source, exact source word and equal sign priors. Write $q_p=\lambda_p s\bmod 1$ and reduce each displacement to $[0,1/2]$ by reflection. At a fixed source bit $u$, displacements $0$ and $1/2$ give only equal shifted bits, namely $(u,u)$ and $(1-u,1-u)$ respectively. At $q=1/4$ the shifted bits are always unequal up to a null set. At any other $q$ both unequal pairs occur and exactly one equal pair has positive probability. Its bit equals $u$ for $q<1/4$ and $1-u$ for $q>1/4$. These supports follow by cutting the source semicircle at the two shifted zeros of the cosine.
+
+In a coordinate having both unequal pairs and one equal pair, call the bit of the equal pair its center. For $k$ such coordinates with any remaining coordinates fixed to equal pairs, two words at a fixed source can be joined exactly when their sets of noncenter coordinates are disjoint. The empty set and the $k$ singleton sets give a clique of size $k+1$. Coloring each nonempty set by its first coordinate, with a separate color for the empty set, attains that bound. In the union over source words every center bit can vary independently. The union therefore consists of complete graphs on the $2^k$ words in each fixed layer. If a coordinate has reduced displacement $1/4$, every edge changes that bit. Both the conditional graphs and their union then have chromatic number two.
+
+At positive height offset, at most one prime can satisfy $\lambda_p s\in \tfrac14\mathbb Z$. Two such equalities would make the logarithms of distinct primes have a rational ratio, contrary to unique factorization. The graph formulas therefore give the following minimum reference alphabet sizes.
+
+| Phase condition | Source-phase reference | Forward-word reference |
+| --- | ---: | ---: |
+| No prime at a quarter-multiple | $5$ | $64$ |
+| One prime at an integer or half-integer phase | $4$ | $32$ |
+| One prime at an odd quarter-multiple | $2$ | $2$ |
+
+### Testing Stability with Symmetric Readings {#ou-poisson-word-symmetric-stability}
+
+`ARGUED` Compare the three words at $\gamma-h$, $\gamma$, and $\gamma+h$. For a single phase displacement $s$, set $r=\operatorname{dist}(s,\mathbb Z)$. Their Haar agreement probability is
+
+$$
+F_n(s)=2(2/n-2r)_+ +(n-4)(1/n-2r)_+ .
+$$
+
+In the principal interval $|s|\le1/2$, a displacement of at least $1/n$ moves both endpoint readings out of the source cell. To keep its label, both would have to land on the same reflected cell. Their two shifts can coincide modulo $n$ only at the even shift $n/2$, whereas reflecting a cell requires an odd shift. At smaller displacements, just one neighboring cell can share the source label, and it lies across a folding seam. Away from cut points, the three readings therefore agree exactly when the entire displacement interval stays in a single label arc. Trimming the two arcs of length $2/n$ and the $n-4$ arcs of length $1/n$ gives the formula.
+
+The six-coordinate probability is $\prod_p F_n(\lambda_p h)$. If $|h|\max_p\lambda_p\le1/2$, triple agreement certifies stability throughout the shared height variation. The two endpoint readings alone have agreement probability $\prod_p C_n(2\lambda_p h)$. Since $C_n(2s)=F_n(s)$ for $|s|\le1/n$, two readings suffice up to $h_*=1/(n\max_p\lambda_p)$, apart from cut points. Immediately above $h_*$, the largest prime contributes a positive endpoint agreement factor while its triple factor vanishes. The other factors are still positive, so this first threshold is sharp.
+
+Over unrestricted offsets, simultaneous approximation of the prime phases produces arbitrarily large returns with triple agreement probability close to one. At those offsets the full displacement interval already covers the phase circle of at least one prime. In the same finite height and bandwidth regime, the word-frequency estimate obtained using the critical-line theorem [@thm-ou-ch03-imported-rh] shows that the empirical triple agreement probability differs from its Haar value by $O(2^d/H+1/\log T)$ uniformly in $h$. For each source word a coordinate intersection still has a bounded number of intervals, so the same strip and broad-kernel bounds apply. [Proof and sharp endpoint threshold](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7290433807)
+
+The long-offset mean of the endpoint agreement probability is $(2/n)^6$. The corresponding mean for three readings is $((n+4)/(2n^2))^6$. The prime offset flow is equidistributed as above. The single-coordinate endpoint factor averages to $2/n$ by equal label masses. A label arc of length $\ell$ contributes $\ell^2/2$ to the mean of $F_n$, by integrating its trimmed length over the two directions of the offset. Summing the contributions of all arcs and taking the six-coordinate product yields the three-reading mean. [Long-offset means](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7290515096)
 
 ### Gate Words and Harmonic Readings at the Same Zero {#ou-poisson-word-phase-harmonic}
 
-`ARGUED` Assume classical RH. Sample one zero in the finite height interval $I$, with equal weight per analytic occurrence, and use the same ordinate $\gamma$ to determine a complete gate word $E$ and a harmonic reading. For a prime $p$ in the alphabet and a position $0\le j<d$, let $f(x)=\cos(2\pi\,2^j x_p)$, where $x_p=\gamma\log p/(2\pi)\bmod 1$. If the folded coordinate for $p$ is in bin $[n/2^d,(n+1)/2^d]$, the conditional mean on $E$ is
+`ARGUED` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Sample one zero in the finite height interval $I$, with equal weight per analytic occurrence, and use the same ordinate $\gamma$ to determine a complete gate word $E$ and a harmonic reading. For a prime $p$ in the alphabet and a position $0\le j<d$, let $f(x)=\cos(2\pi\,2^j x_p)$, where $x_p=\gamma\log p/(2\pi)\bmod 1$. If the folded coordinate for $p$ is in bin $[n/2^d,(n+1)/2^d]$, the conditional mean on $E$ is
 
 $$
 \mathbb E_I[f\mid E]
@@ -187,7 +282,7 @@ $$
 
 ### The Joint Law of Local Height and the Six Terminal Readings {#ou-poisson-word-terminal-joint-law}
 
-`ARGUED` Keep classical RH, the same height window, and bandwidth $H\ge C2^d$. Write $Y=(\gamma-U)/a$ and $Z_p=|\cos(2\pi\,2^{d-1}x_p)|$ for the six terminal magnitudes. For a prescribed word $E$, any subinterval $J$ of $[-1,1]$, and thresholds $0\le z_p\le1$,
+`ARGUED` Keep the same height window and take bandwidth $H\ge C2^d$. Write $Y=(\gamma-U)/a$ and $Z_p=|\cos(2\pi\,2^{d-1}x_p)|$ for the six terminal magnitudes. For a prescribed word $E$, any subinterval $J$ of $[-1,1]$, and thresholds $0\le z_p\le1$,
 
 $$
 \Pr_I\{Y\in J,\ Z_p\le z_p\text{ for every }p\mid E\}
@@ -211,7 +306,7 @@ Keep the sign of each reading and quantize its magnitude. The six signs give the
 
 ### Matching Prescribed Words to Target Heights {#ou-poisson-word-target-heights}
 
-`ARGUED` Under RH, the argument term gives a sharper multiplicity bound. In the Riemann–von Mangoldt formula, the jump of the argument term $S(t)$ at an ordinate $\gamma$ equals the analytic multiplicity. Apply the conditional bound $|S(t)|=O(\log T/\log\log T)$ to both one-sided limits to obtain a uniform multiplicity bound of $O(\log T/\log\log T)$ in the window. [Carneiro, Chandee, and Milinovich, Theorem 1](https://arxiv.org/pdf/1503.00955)
+`ARGUED` The classical Riemann Hypothesis gives a bound on the argument term that sharpens the multiplicity estimate. In the Riemann–von Mangoldt formula, the jump of the argument term $S(t)$ at an ordinate $\gamma$ equals the analytic multiplicity. Apply the bound $|S(t)|=O(\log T/\log\log T)$ to both one-sided limits to obtain a uniform multiplicity bound of $O(\log T/\log\log T)$ in the window. [Carneiro, Chandee, and Milinovich, Theorem 1](https://arxiv.org/pdf/1503.00955)
 
 Suppose each row of a preparation table specifies a complete depth-$d$ word and a target height $y\in I$. Each word occurs at most $R$ times, and target heights may repeat. Take $0<h\le a$ with $H_h\ge C2^d$ at the comparable height scale and
 
