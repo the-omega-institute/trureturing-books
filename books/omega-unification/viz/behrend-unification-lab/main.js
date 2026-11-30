@@ -560,7 +560,7 @@
     SR_LO = SR0 / SR_UNIT,
     SR_HI = 0.015;
   const tauNumOf = (t) => SR0 + Math.round(100 * t);
-  const tauText = (n) => (n / SR_UNIT).toFixed(5);
+  const tauText = (n) => (n / SR_UNIT).toFixed(6);
   const within = (s, d, n) => d * SR_UNIT <= n * s.R;
   const litCount = (s, n) => s.pairs.reduce((c, p) => c + (within(s, p.d, n) ? 1 : 0), 0);
   /** The unit sphere seen along the pole: the components along E1 and E2 (the memory card draws the same projection). */

@@ -569,7 +569,8 @@ SCENES.shortest = S => {
   }
   NP_WS.forEach((sh, k) => {
     const st = NP_WS_STYLE[k], col = C[st.col], x = npNx(sh.r), p = clamp((tau - sh.r) / 0.00022);
-    dot(x, y, 10 * (0.6 + 0.4 * eo(p)), st.pearl, la * p);
+    const markerAlpha = st.ours ? 1 : 1 - ia;
+    dot(x, y, 10 * (0.6 + 0.4 * eo(p)), st.pearl, la * p * markerAlpha);
     txt(`u = ${sh.u}`, x, 612, { size: 17, fam: F.mono, w: 700, align: 'center', c: col, a: la * p });
     txt(sh.frac, x, 640, { size: 24, fam: F.math, w: 700, align: 'center', c: col, a: la * read[k] });
     txt(`≈ ${sh.r.toFixed(5)}`, x, 690, { size: 15, fam: F.mono, w: 700, align: 'center', c: C.dim, a: la * read[k] });
