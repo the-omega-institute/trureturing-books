@@ -872,6 +872,16 @@ The indicator vanishes at the other $36$ levels, so this mass alone requires mom
 
 If every nonconstant raw moment has error at most $\epsilon$, the mass error is at most $K\epsilon$. `CERT` The absolute coefficient sum is $K=1273764408881859402001/1861926758393856$, between $684110$ and $684111$. It is locally optimal for this raw-moment error model. The Vandermonde matrix on the $37$ levels is invertible. Starting from positive mass on every level, leave the zeroth moment fixed and change each remaining moment by $\epsilon\,\mathrm{sign}(c_j)$. For sufficiently small $\epsilon$ the recovered level masses stay positive. The target mass then changes by exactly $K\epsilon$. In this experiment the retained projection and its measurement precision determine the size of the error amplification.
 
+`ARGUED` The single-reference experiment can also be analyzed directly from the binary count. Make $n=36$ conditionally independent readings of the same endpoint and let $J$ count the positive outcomes. Given the endpoint, $J$ is binomial with success probability $p=(1+x)/2$. The allowed values are exactly $p=r/36$, $0\le r\le36$. The target is the mass of the top level $p=1$. Expand $L(p)=\prod_{r=0}^{35}(36p-r)/36!=\sum_{k=0}^{36}a_k p^k$ and set
+
+$$
+B_j=\sum_{k=0}^j a_k\,\binom{j}{k}/\binom{36}{k},\qquad 0\le j\le36.
+$$
+
+The binomial factorial-moment identity gives $\mathbb E(B_J\mid p)=L(p)={\bf1}_{p=1}$. This is the unique unbiased count statistic at the fixed depth. The conditional expectation of any count statistic is a Bernstein polynomial of degree at most $36$, and its values at the $37$ distinct choices of $p$ determine all coefficients. Averaging any unbiased order-sensitive statistic conditional on $J$ again gives $B_J$ and can only decrease variance.
+
+`CERT` Exact rational evaluation puts the smallest coefficient $B_{19}$ between $-5288,-5287$ and the largest $B_{20}$ between $5278,5279$. At the allowed middle level $p=1/2$ the target mass is zero, yet the standard deviation of $B_J$ lies between $4333,4334$. Under the requirement of unbiasedness for every endpoint law, this is the minimum standard deviation at the middle level with exactly $36$ readings per record at the fixed reference. The raw-moment error bound and the binary sampling noise quantify two separately reproducible precision costs.
+
 ## 3.4.1.1.9.6 Signed zero readings under frame rotation {#readout-calibration-ou-right-spectral-orientations}
 
 `MODEL` A controlled change in the orientation distribution recovers signed arithmetic information that a uniform right-corner scan erases. Use the reference connection and its real loop integral $J$ for the ordered right-angle comparison, retaining a rotation label $U=J/L$. Under uniform orientations $U$ is uniform on $[-1,1]$. Draw the complete RH Poisson ordinate independently of the frame and put $z=\lambda L>0$. With a tunable calibration $\lambda$ record the complex mean of $e^{izU\Gamma}$. In a second scan reweight the frame by $1+\eta U$ for fixed $0<|\eta|\leq1$, which is nonnegative and has uniform-frame mean one. Denote the uniform and tilted means by $G_0(z)$ and $G_\eta(z)$. Writing $F(t)=\mathbb E e^{it\Gamma}$ gives
