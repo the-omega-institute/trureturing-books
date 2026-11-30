@@ -471,6 +471,14 @@ $$
 数值核对（50 位精度）：对 [@ex-ch34-zero-rotor-sagitta-numbers] 的假想四点（$\eta=0.0079084$，$\phi=0.19902$），$\lambda_{\min}(T_3)=-6.69389\times10^{-6}$，第 2 款的界为 $-6.69158\times10^{-6}$；$\lambda_{\min}(T_4)=-4.02898\times10^{-5}$，第 1 款的下界为 $-3.50293\times10^{-3}$。对 $\eta=0.01,\ \phi=1$，$\lambda_{\min}(T_4)=-1.73392\times10^{-3}$，第 3 款的界为 $-1.59968\times10^{-3}$。这些是关于有限四元组的陈述；对 $\zeta$ 而言，其余零点也进入同一个矩阵，第 1 款的下界方法不再给出显式数值。
 :::
 
+**已知总权重时的单对检测阈值（手工推导）。** 单独读取等权镜像对 $u_\pm=e^{\pm\eta+i\phi}$，其中 $\eta\ge0$。固定已知总权重 $M>0$，取 $K=N-1\ge1$，保留矩 $p_k=M e^{ik\phi}\cosh(k\eta)$（$0\le k\le K$）。在范数 $\max_{1\le k\le K}|p_k-q_k|$ 下，到同权重单位圆正测度的截断矩集合的距离恰为
+$$
+d=M\bigl[\cosh(K\eta)-1\bigr].
+$$
+Toeplitz 矩阵在指标 $0,K$ 的二阶主子式给出 $|q_K|\le M$，由最高阶矩得到距离下界。将权重 $M$ 集中在共同相位 $e^{i\phi}$，每阶误差为 $M[\cosh(k\eta)-1]$，取到下界。若两类读数都允许误差 $\varepsilon$，当 $\varepsilon<d/2$ 时读数集合分离。当 $\varepsilon=d/2$ 时，取这两组矩的中点即可产生相同观测。
+
+给定最高阶观测 $\widehat p_K$，取 $\widehat\eta=K^{-1}\operatorname{arcosh}(\max\{1,|\widehat p_K|/M\})$。若 $|\widehat p_K-p_K|\le\varepsilon$，则 $|\widehat\eta-\eta|\le K^{-1}\sqrt{2\varepsilon/M}$，因为对 $b\ge a\ge0$ 有 $\cosh b-\cosh a\ge(b-a)^2/2$。在 $\eta=0$ 附近，$d/M\sim K^2\eta^2/2$ 给出这个平方根指数的锐性。对 $\rho=\tfrac12+\delta+i\gamma$ 与其同高镜像，令 $C(s)=(s-1)/s$，则 $\eta=|\log|C(\rho)||=\operatorname{arctanh}(|\delta|/(\gamma^2+\tfrac14+\delta^2))$。固定 $K$ 和非零 $\delta$ 时，$d/M\sim K^2\delta^2/(2\gamma^4)$。经典 RH 输入给出实际非平凡零点的 $\eta=0$。这项阈值适用于单独读取的镜像对。加入共轭项或其他零点后，不同相位的矩贡献可相消。 [有理复算与推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7267093575)
+
 [@rem-ch34-li-toeplitz-negative-index] 说明了“有没有负方向”，但没有说“要看到多大的 $N$”。对后一件事，文献中关于 Li 系数的显式无零点区域结果已经给出一个界。
 
 ::: {.remark #rem-ch34-effective-li-toeplitz-detection title="Li 曲率托普利茨检验的显式检测阈值（文献结果与手工推导）"}

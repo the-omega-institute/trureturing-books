@@ -506,6 +506,14 @@ Numerical check (50 digits):
 These are statements about a finite quartet. For $\zeta$ all the other zeros enter the same matrix, and the method of item 1 no longer gives explicit numbers.
 :::
 
+**Detection threshold for an isolated pair of known total weight (manual derivation).** Read one equally weighted mirror pair $u_\pm=e^{\pm\eta+i\phi}$ with $\eta\ge0$. Fix its known total weight $M>0$, take $K=N-1\ge1$, and retain $p_k=M e^{ik\phi}\cosh(k\eta)$ for $0\le k\le K$. In the norm $\max_{1\le k\le K}|p_k-q_k|$, the distance to the truncated moments of positive measures on the unit circle of total weight $M$ is exactly
+$$
+d=M\bigl[\cosh(K\eta)-1\bigr].
+$$
+The Toeplitz principal minor at indices $0,K$ gives $|q_K|\le M$, so the highest moment provides the lower bound. Putting weight $M$ at the common phase $e^{i\phi}$ incurs error $M[\cosh(k\eta)-1]$ at each order and attains the bound. With error budget $\varepsilon$ on both kinds of readings, the sets of possible readings are disjoint when $\varepsilon<d/2$. At $\varepsilon=d/2$ the midpoint of the two moment vectors belongs to both sets.
+
+Given the highest observed moment $\widehat p_K$, use $\widehat\eta=K^{-1}\operatorname{arcosh}(\max\{1,|\widehat p_K|/M\})$. If $|\widehat p_K-p_K|\le\varepsilon$, then $|\widehat\eta-\eta|\le K^{-1}\sqrt{2\varepsilon/M}$, since $\cosh b-\cosh a\ge(b-a)^2/2$ for $b\ge a\ge0$. The asymptotic $d/M\sim K^2\eta^2/2$ at $\eta=0$ makes the square-root exponent sharp. For $\rho=\tfrac12+\delta+i\gamma$ and its same-height mirror, put $C(s)=(s-1)/s$. Then $\eta=|\log|C(\rho)||=\operatorname{arctanh}(|\delta|/(\gamma^2+\tfrac14+\delta^2))$. At fixed $K$ and nonzero $\delta$, $d/M\sim K^2\delta^2/(2\gamma^4)$. Classical RH as input gives $\eta=0$ for actual nontrivial zeros. The threshold applies to the isolated pair. Adding conjugates or other zeros permits cancellation between moment contributions at different phases. [Exact arithmetic check and derivation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7267093575)
+
 [@rem-ch34-li-toeplitz-negative-index] settles whether negative directions exist, but not how large $N$ must be to see them. For the latter, explicit zero-free-region results for Li coefficients in the literature already give a bound.
 
 ::: {.remark #rem-ch34-effective-li-toeplitz-detection title="An Explicit Detection Threshold for the Li-Curvature Toeplitz Test (Literature result and manual derivation)"}
