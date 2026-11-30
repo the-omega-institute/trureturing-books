@@ -310,41 +310,15 @@ Indeed $|\cos\Theta|$ has mean $2/\pi$ and logarithmic moment $\mathbb E(|\cos\T
 
 For each $x$ choose $v\perp x$ with $|v|=|x|$. Because $x+v$ and $x-v$ are orthogonal, oddness and additivity give $O(2x)=2O(x)$. Positivity gives $|O(x)|\leq E(x)$. Applying this to $x/2^k$ yields $|O(x)|\leq c|x|^2/2^k$ for every $k$, so $O=0$. The tangent clock is thus uniquely quadratic up to scale even among initially direction-sensitive readings. This uses all orientations and arbitrarily small displacements. On a domain with $|x|\geq1$, the reading $|x|^2+x_1$ is nonnegative and obeys every orthogonal sum in that domain. Its directional term becomes detectable on shrinking the domain threshold. The tangent-space rule is a local model; the finite spherical arc composition has its own logarithmic clock.
 
-`ARGUED` If only a few right-triangle shapes can be prepared, which ones identify this clock? Work first in a single tangent plane. Assume a positive continuous reading away from the origin, homogeneous of unknown degree $p$, and allow every orientation. In polar coordinates write $T(r,\theta)=r^p h(\theta)$. Equal clock readings for the direct displacement and two orthogonal legs of equal length give
+### What can two right triangles measure? {#ou-two-shape-clock-readings}
 
-$$
-2^{p/2}h(\theta+\pi/4)=h(\theta)+h(\theta+\pi/2).
-$$
+Rotating an isosceles right triangle through every orientation can miss a directional effect. For example, $F(r,\theta)=r^2[1+\varepsilon\cos(8\theta)]$ with $0<\varepsilon<1$ repeats its reading every eighth of a turn and passes every equal-leg test exactly. [Angular freedom of a homogeneous clock](appendix-a-two-shape-tangent-clocks.md#ou-clock-homogeneous-shapes)
 
-Integration over a full turn forces $p=2$ since the angular mean is positive. Along eight directions separated by $\pi/4$ the successive differences of $h$ are then equal. Going around the circle forces that difference to vanish. The equal-leg test therefore allows precisely the positive $\pi/4$-periodic angular functions, including $h=1+\epsilon\cos(8\theta)$ for $0<\epsilon<1$.
+Add a triangle with legs in the ratio $2:1$ and test both mirror orientations. Suppose the displacement reading is continuous and nonnegative on an open tangent disk. At every orientation and every admissible scale, the two leg readings add to the direct reading. Access to arbitrarily small displacements then makes these two shapes sufficient to identify $F(x)=c|x|^2$, with $c\ge0$. [Recovering the scale law from both mirrors](appendix-a-two-shape-tangent-clocks.md#ou-clock-local-mirrors)
 
-Add one right-triangle shape with first and second leg lengths in the ratio $2:1$. The equal-leg test has already made $h$ equal on the two leg directions. The new comparison gives $h(\theta+\delta)=h(\theta)$ with $\delta=\arctan(1/2)$. If $\delta/\pi$ were rational, $e^{2i\delta}$ would be a root of unity and $2\cos(2\delta)=6/5$ would be a rational algebraic integer, a contradiction. Integer iterates of this rotation are therefore dense. Continuity makes $h$ constant. Under these assumptions two shapes tested in all orientations determine the quadratic clock up to one positive scale. Homogeneity needs independent calibration. For instance, $T(r)=r^2[1+\epsilon\cos(2\pi\log r/\log\sqrt2)]$, extended by zero at the origin, passes every equal-leg test at every scale.
+Finite precision can hide a failure of exact equality. Replacing the angular harmonic above by $\cos(8k\theta)$ makes the normalized residuals of both shapes arbitrarily small for suitably chosen $k$, while the maximum timing deviation on the unit circle stays at $\varepsilon$. A known angular bandwidth gives a quantitative error bound. [Finite-precision example and bandwidth bound](appendix-a-two-shape-tangent-clocks.md#ou-clock-precision-harmonics)
 
-`ARGUED` Measuring both mirror orientations lets the readings determine homogeneity as well. Let $F(r,\theta)$ be a continuous nonnegative displacement reading on a disk in the tangent plane, with $F(0)=0$. In every direction and at every scale at which all three displacements stay in the disk, require equal direct and accumulated readings for the isosceles right triangle and both mirrored $2:1$ right triangles. Put $f(r,\theta)=F(r,\theta)/r^2$. The equal-leg comparison gives
-
-$$
-f(r,\theta)=\bigl[f(r/\sqrt2,\theta-\pi/4)+f(r/\sqrt2,\theta+\pi/4)\bigr]/2.
-$$
-
-Collect eight directions spaced by $\pi/4$ in a vector. The operator $P$ averaging the two neighbors in this formula preserves their sum. After $m$ inward iterations that sum still equals its initial value. Nonnegativity thus bounds all eight entries uniformly at every smaller radius in this sequence. On discrete Fourier mode $\ell$ the eigenvalue of $P$ is $\cos(\ell\pi/4)$. Applying $P^m$ to the innermost vector recovers the initial readings. As $m\to\infty$ only constant and alternating modes can survive. Hence $f(r,\theta+\pi/2)=f(r,\theta)$, and applying the equal-leg scaling twice gives $f(2r,\theta)=f(r,\theta)$.
-
-For the two mirror orientations take $\delta=\arctan(1/2)$. The normalized readings on the two legs now agree, giving $f(\sqrt5r,\theta\pm\delta)=f(r,\theta)$. Thus the angular reading at each radius has period $2\delta$. The preceding irrational-angle calculation and continuity give isotropy. The radial function now has multiplicative periods $\sqrt2,\sqrt5$. Their logarithms have irrational ratio since otherwise positive integer powers of $2$ and $5$ would agree. Local data suffice. In logarithmic radius first extend the function from the half-line to the whole line by its period $\log\sqrt2$. Translating any pair of arguments back into the original half-line shows that $\log\sqrt5$ remains a period. Dense periods force constancy, so $F(r,\theta)=cr^2$ on the disk, with $c\ge0$. The experiment requires access to arbitrarily small scales. Signed directed readings can retain a linear term, since every real linear functional satisfies all these composition relations exactly.
-
-`ARGUED` How sensitive is exact two-shape uniqueness to timing error? Fix $0<\varepsilon<1$, take a positive integer $k$, and set
-
-$$
-F_k(r,\theta)=r^2[1+\varepsilon\cos(8k\theta)].
-$$
-
-Every clock passes the equal-leg test exactly at every radius and orientation. For the $2:1$ test and its mirror, divide the composition residual by the squared direct displacement $5r^2$. Its maximum absolute value over all orientations is $2\varepsilon|\sin(4k\delta)|$ in both cases, with $\delta=\arctan(1/2)$. Yet on the unit circle the maximum deviation from the best constant is exactly $\varepsilon$. For any integer $Q\ge1$, place the fractional parts of the multiples of $4\delta/\pi$ by $0,1,\ldots,Q$ into $Q$ equal bins. Two share a bin, giving $1\le k\le Q$ for which the normalized residual is at most $2\pi\varepsilon/Q$. Even testing all orientations, small residuals for these two shapes alone give no small uniform bound on clock anisotropy.
-
-An independently calibrated angular bandwidth gives a quantitative bound. Suppose the angular profile $h$ of the normalized reading passes the equal-leg test exactly and contains only modes $e^{i8k\theta}$, $|k|\le b$, for an integer $b\ge1$. Use the normalized root mean square norm on the circle and suppose the $2:1$ residual satisfies $\|h(\cdot+\delta)-h\|_2\le\eta$. Parseval's identity gives
-
-$$
-\|h-\bar h\|_2\le\frac{\eta}{\min_{1\le k\le b}2|\sin(4k\delta)|}.
-$$
-
-The denominator is positive at each known finite bandwidth. A single weakest harmonic attains the bound.
+Allowing signed readings admits an additional linear term. The continuous solutions are exactly $F(x)=c|x|^2+\ell(x)$, where $\ell$ is a real linear functional. Comparing two opposite small displacements isolates this term. [Derivation for signed readings](appendix-a-two-shape-tangent-clocks.md#ou-clock-signed-shapes)
 
 There is a sharp test of approximate isotropy for a quadratic candidate $F(x)=x^\mathsf{T}Hx$ with $H$ real symmetric. For orthogonal unit $u,v$, the largest absolute addition defect is $\lambda_{\max}(H)-\lambda_{\min}(H)$. Indeed $2u^\mathsf{T}Hv$ is the difference of the two Rayleigh quotients on $(u+v)/\sqrt2$ and $(u-v)/\sqrt2$. Mixing extreme eigenvectors equally attains the bound. Thus half the largest defect equals $\min_c\|H-cI\|_{\rm op}$.
 
