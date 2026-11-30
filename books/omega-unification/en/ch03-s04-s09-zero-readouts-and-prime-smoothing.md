@@ -516,6 +516,16 @@ $$
 
 at sufficiently small $h$ yields the full smoothed error bound $\|f\|_2=O(h^q)$. Here $T>0$ is a fixed reference duration, and the extra factor $h^\delta$ absorbs the logarithmic term. Every duration uses a finite bandwidth that grows as the geometric time shrinks.
 
+`ARGUED` For any fixed bandwidth $B>0$, exact agreement of the two routes at every frequency in the band on every triangle can leave the full refinement limit ambiguous. Take the even probability density $p(x)$ proportional to $(\sin x/x)^4$, using the continuous value at zero. It has finite variance $v$. Since $\sin x/x$ is the characteristic function of the uniform law on $[-1,1]$, the Fourier transform of its fourth power is supported on $[-4,4]$. Choose $\ell>B+4$, $0<\eta<1$ and reference duration $T>0$. For $0<t\le T$ define a jump density by
+
+$$
+p_t(x)=p(x)\left[1+\eta\cos(\pi\log_2(t/T))\cos(\ell x)\right].
+$$
+
+These nonnegative densities all have characteristic function $\widehat p$ on $[-B,B]$ because both shifted copies from cosine modulation lie outside the band. Consequently they are normalized, centered and have equal variance. Let $K_t$ be a compound Poisson displacement with a Poisson count of mean $t$ and jump density $p_t$, and take $K_0=\delta_0$. Its variance is $tv$. Its multiplier on the band is $\exp[t(\widehat p(\xi)-1)]$, so band readings compose exactly under all independent orthogonal splits. Changing the prime weights preserves this in-band equality.
+
+At frequency $\ell$, however, $\widehat p_t(\ell)=\eta\cos(\pi\log_2(t/T))/2$. Under independent repetition of $2^j$ increments of duration $T/2^j$, the odd and even subsequences each give a fixed compound Poisson law. Their amplitudes at $\ell$ differ by $2e^{-T}\sinh(T\eta/2)$. Gaussian resolution multiplies this difference by the strictly positive $e^{-g\ell^2/2}$. Frequency continuity also gives a difference on a neighboring band. The change at inaccessible frequencies is compatible with the linear variance bound on every leg.
+
 ### 3.4.1.1.9.5.11 Can one clock-only spinor fit both orders of the legs? {#ou-order-erased-spinor-gap}
 
 `ARGUED` In the [continuous calibration of native orthogonal directions](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock), make turns about the coordinate axes $i,j$ with positive acute spinor angles $a,b$. From the identity the two orders give $Q_\pm=e^{ia}e^{jb},e^{jb}e^{ia}$. Both have real part $C=\cos a\cos b$ and hence both direct arcs from the identity have clock time $h=-\log C$. Now ask for one order-independent direct prediction fitting both **signed endpoints**, with real part also equal to $C$. The least possible maximum chord error is
