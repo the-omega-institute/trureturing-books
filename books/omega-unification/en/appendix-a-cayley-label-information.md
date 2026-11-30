@@ -27,3 +27,17 @@ M_z=2\sum_i w_i\log(u_i/w_i)+d_z\log z .
 $$
 
 Take any table $\pi$ with the prescribed marginals, mismatch probability $d$ and mutual information $I(\pi)$. Substitution into the relative entropy gives $I(\pi)-M_z=D(\pi\Vert\pi_z)+(d-d_z)\log z$. For $d\le d_z$ the right-hand side is nonnegative and $\pi_z$ attains equality. As $z$ ranges from zero to one, $d_z$ extends continuously from zero to the independent mismatch probability $1-2(p^2+q^2)\approx0.71446187$, covering every budget in between. At zero error both labels must agree, giving mutual information $-\sum_i w_i\log w_i\approx1.31343040$. At or above the independent mismatch probability, independent draws attain zero mutual information. For example, $z=0.1$ gives a mismatch budget of about $0.21858700$ and a minimum of about $0.56116317$ nats. These values use the four specified labels and their conditional weights.
+
+## How much mismatch can marginal calibration error conceal? {#ou-cayley-four-label-calibration}
+
+`MODEL` Keep the first two conjugate pairs. Both actual half-angles $X,Y$ take values in $\{A,-A,B,-B\}$, where $A=a/2$ and $B=b/2$. Allow the two preparations to deviate separately from the nominal Li weights $w$. The nominal direct cosine is $S_0=2p\cos(2A)+2q\cos(2B)$. Write $\Delta_0=\mathbb E\cos(X+Y)-S_0$ for the difference between the measured mean cosine of the sum and this reference. A reading of $\Delta_0=0$ can conceal a mismatch.
+
+`ARGUED` Set $D=A-B$, $G=\cos(2B)-\cos(2A)$ and $K=\cos(A+B)(1-\cos D)$. If each marginal has total variation distance at most $\varepsilon$ from $w$, use $e=\min(2q,\varepsilon)$. For a first Wasserstein distance at most $\tau$ measured in circular arc length, use $e=\min(2q,\tau/D)$. Each calibration gives the bound
+
+$$
+\Pr(X\ne Y)\le\min\left\{1,\frac{\Delta_0+Ge}{K}\right\}.
+$$
+
+Each unit of mass transferred from the inner pair $\{\pm B\}$ to the outer pair $\{\pm A\}$ lowers the direct cosine by $G$ and must travel angular distance at least $D$. The mean direct cosine under either actual marginal is therefore at least $S_0-Ge$. For each pair of half-angles, $\cos(X+Y)-[\cos(2X)+\cos(2Y)]/2=\cos(X+Y)[1-\cos(X-Y)]$. This is zero on a match. For distinct labels the four possible costs are $1-\cos(2A)$, $1-\cos(2B)$, $K$ for inner and outer angles of the same sign, and $\cos D[1-\cos(A+B)]$ for inner and outer angles of opposite signs. The first two pairs have $0<D<2B$ and $2A<\pi/2$, making $K$ the smallest cost. Averaging over the joint law gives the bound.
+
+The bound is attainable in the following range. In both marginals move mass $e/2$ from $+B$ to $+A$ and from $-B$ to $-A$. The new weights are $(p+e/2,p+e/2,q-e/2,q-e/2)$. Start with perfectly matched labels. From each of the four diagonal cells move $d/4$ to the same row's cell pairing inner and outer angles of matching sign. For $0\le d\le4\min(p+e/2,q-e/2)$ this preserves both marginals and gives $\Delta_0=Kd-Ge$. For example, at total variation tolerance $0.1\%$, take $e=0.001$ and $d=Ge/K$. The nominal cosine gap vanishes exactly with about $2.0453\%$ of labels mismatched. This is also the largest mismatch possible at zero gap and this tolerance. The transport distance of each marginal in the construction is $eD\approx0.0000115791$ radians. The calculation assumes the four half-angle positions are known and calibration error affects their probabilities.
