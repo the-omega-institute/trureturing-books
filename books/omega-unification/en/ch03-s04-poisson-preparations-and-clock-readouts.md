@@ -604,6 +604,14 @@ For the recovery argument below the threshold, including its boundary, put $u=\a
 
 Indeed the difference of the $N$th powers equals the one-pair difference times $N\xi^{N-1}$, where $\xi$ lies between the two means. For $Nd\to t$ the rescaled factor $dN\xi^{N-1}$ tends to $t e^{-bt}$. It tends to zero if $Nd\to\infty$. For example, an exact right turn and an independent uniform second tangent have common mean zero and variance difference $1/3$. Even the best depth for the quadratic detector gives contrast asymptotic to $\sin^2 a/(6e)$. The detector's absolute precision must improve at this scale to resolve the variance from its final mean.
 
+`MODEL` A shared zeta-zero clock can register random bends that disappear from the limiting endpoint law. In the isotropic reset experiment choose $\cos^2 a=e^{-t/N}$, take independent turns of mean zero and variance $v>0$, and fix $t>0$. In units $K=1$ the two equal legs of each pair read $t/N$ together. For that same pair measure its actual endpoint cosine $X_j=e^{-t/N}+(1-e^{-t/N})Z_j$ and assign its direct chord endpoints the arc reading $-\log X_j$. This is defined for all sufficiently large $N$. The accumulated difference is $\delta_N=-\sum_j\log X_j-t$. Retain one independently sampled signed ordinate $\gamma$ from the four-center Poisson preparation across both records, and measure their mean phase deficit $L_N=\mathbb E(1-\cos(\gamma\delta_N))$.
+
+`ARGUED` Under classical RH the full signed clock law has $1-\Re F(x)\sim(A/2)|x|\log(1/|x|)$ at zero, with the coefficient $A$ of this section. The turn fluctuations obey $\sqrt N\,\delta_N\Rightarrow\mathcal N(0,t^2v)$. Consequently
+$$
+L_N\sim\frac{At}{4}\sqrt{\frac{2v}{\pi}}\,\frac{\log N}{\sqrt N}.
+$$
+Indeed the leading random term in $\delta_N$ is $-(t/N)\sum_j Z_j$, with a uniform $O(1/N)$ remainder. The rescaled differences have bounded second moments, so their absolute first moments converge to $t\sqrt{2v/\pi}$. Substitution into the cusp gives the displayed coefficient. If the apparatus restricts the sampled ordinate to a fixed finite set, then $NL_N\to t^2v\,\mathbb E(\gamma^2)/2$. Thus the zero sampling and the choice to read out each pair's direct arc both affect the measured decay rate.
+
 Which observers see an orthogonal turn as a spatial right angle? In a local Lorentzian tangent space with signature $(-,+,+,+)$, let $X=(0,1,0,0)$ and $Y=(0,0,1,0)$ be two spatial directions of one rest frame. Compare those same tangent vectors for an observer of four-velocity $U=\Gamma(1,\beta_x,\beta_y,\beta_z)$, with light speed set to $1$. Orthogonal projection onto that observer's rest space gives spatial Gram entries $h_U(X,Y)=g(X,Y)+g(U,X)g(U,Y)$. Thus the measured spatial angle satisfies
 
 $$
