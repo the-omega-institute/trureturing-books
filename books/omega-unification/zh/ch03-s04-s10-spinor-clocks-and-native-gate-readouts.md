@@ -13,6 +13,21 @@ $$
 
 设两腿时长占比固定为 $p,1-p$，$0<p<1$，即 $\cos a=e^{-ph},\cos b=e^{-(1-p)h}$。当 $h\downarrow0$，有 $d_*/h\to 2\sqrt{p(1-p)}$；等分时极限为 $1$。所以只读这个共同的时钟并抹去次序，会在有向端点上产生线性阶的不可消除误差。保留次序后可以分别以 $Q_+$、$Q_-$ 为直弧终点。上述实位移的拼接结论与这种旋子观测可以在同一实验中分别检验。
 
+<a id="spinor-ou-native-ternary-descent"></a>
+
+`ARGUED` 在给读数类套用拼接估计前，先要确认类本身能相乘。[原生 Hopf 纤维的算术比较](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L201)用带符号有理单位旋子群 $G$、三个坐标圆 $T_i,T_j,T_k$ 及其生成群 $K$，给出被全部原生双侧门保持的等价关系 $x\sim y\iff x^{-1}y\in K$。这是一种门作用下的商。若还要求 AXIOM-Ω 迁移 $[x,y,z]=xy^{-1}z$ 在类上与代表元无关，则必须且只须 $K\triangleleft G$。充分性来自商群运算；必要性来自取中槽为 $1$ 恢复乘法，再把 $n\sim1$ 左乘 $g$、右乘 $g^{-1}$，得到 $gng^{-1}\sim1$。这正是[《OMEGA MATH》§1.3“把整行相同的点合成一类”的正规性判据](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/omega-math/zh/ch01-axiom-omega-and-cic.md?plain=1#L310)。
+
+在此不受分母限制的 $G$ 中，$K$ 并不正规。坐标圆的本原方程 $A^2+B^2=C^2$ 模 $3$ 表明每个生成元的坐标分母都与 $3$ 互素。该性质在四元数乘法下保持，所以所有 $K$ 元素均如此。取
+
+$$
+r=(1+2i+2j)/3,\qquad N(r)=1,\qquad
+r^{-1}ir=(i+8j+4k)/9\notin K.
+$$
+
+由于 $i\in K$，有 $1\sim i$，但 $[1,1,r]=r$ 与 $[i,1,r]=ir$ 不等价：其相对旋子正是上式。因此把一个输入换成等价代表元，就改变了输出类。有序缝合不能修复这个代数歧义；在这样的类上，连待比较的乘积都尚未定义。具有恰好这些整行类、又在全部左右平移下不变的保真度也不存在，否则上述正规性判据会迫使 $K$ 正规。
+
+这项反例的载体边界是实质性的。换成实单位旋子载体 $G_{\mathbb R}$ 及其由三个实坐标圆生成的 $K_{\mathbb R}$ 后，欧拉分解给出 $K_{\mathbb R}=G_{\mathbb R}$，只剩一类，无法保留法则 III 的非交换性。在分母与 $3$ 互素的有理子群上，[模 $3^n$ 三类商](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L201)来自包含 $K$ 的正规核 $\rho_1^{-1}(A_3)$，能够三元拼接；它不声称原来的 $K$ 正规。在任意非零有理四元数的射影群上，[约化范数特征 $\chi_3$](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L186)则给出二元商。这两个有限商都是阿贝尔的，都丢失了非交换输运所需的信息。RH 及其零点选门分布不改变这几项确定性代数事实；将谱平滑与极小圆弧输运视作同一可复合观测，还须给出保留足够信息的映射及其制备、误差假设。
+
 `ARGUED` 保留门次序时，可以在旋子群本身重做拼接检验。固定一条有向路径及其几何时间参数。对每个子区间 $[u,v]$ 给出单位四元数读数 $A_{u,v}$，取 $A_{u,u}=1$，采用弦距离 $d(P,Q)=\|P-Q\|$。若任意 $u<v<w$ 都满足
 
 $$

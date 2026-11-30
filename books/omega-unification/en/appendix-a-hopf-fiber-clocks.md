@@ -91,6 +91,75 @@ Decompose $j=t i+h$ with $h$ orthogonal to $i$ in $G$. Apply convexity of $x\map
 
 If the two legs are also orthogonal in the timing metric, their length ratio lies between $1/\sqrt K$ and $\sqrt K$. The Pythagorean identity improves the sharp lower bound to $(1+\sqrt K)/\sqrt{1+K}$, attained with the two legs along the principal axes. For this microarc a bounded condition number in a positive definite local metric thus leaves a relative time gap as the paths shrink. Changing the clock law changes the conclusion. For example, the maximum norm on the tangent plane assigns one unit to each leg and two to the direct displacement $-2i$, giving exact equality of tangent times. Determining the law for realized paths requires an observation.
 
+## Calibrating the fixed-lag comparison with two native rays {#ou-fiber-clock-affine-references}
+
+The fixed-lag receiver estimates a positive fold's height from its calibrated click probability. When the comparator has a shared unknown offset and gain, two reference rays can be prepared from the same spinor. [The fixed-lag observation model](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
+
+Set $u=(1+i+j+k)/2$, $r=(1+i-j-k)/2$, and $v=(1-i+j-k)/2$, and use $[q_Du]$ as the comparison ray. Starting at the direct reference $q_D$, apply $7,330$ in that order to obtain $q_Du$, or $7,210$ to obtain $-q_Dr$. Under the address rule of §38.18, both words have successive left factors $\bar u$ and $u$. The right factors give $\bar r\bar v=u$ and $\bar r^2=-r$, respectively. Since $\langle u,r\rangle=0$, the outputs have squared fidelities $1$ and $0$ against the same ray. [Native gate addresses](https://github.com/the-omega-institute/trureturing-books/blob/feef524bbca69206c1bdea00e1eb50fc9ca76eef/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+`MODEL` Let the actual click probability at nominal fidelity $t$ be $a+bt$ with $b>0$, sharing $a,b$ across all three groups. Given the click bit, the full records have two common fixed conditional laws. The retained score lies in $[-1,1]$ and its conditional means differ by $D>0$, so the mean at nominal fidelity $t$ is $A+Bt$ with $B=Db$. The population ratio $(\mu_f-\mu_0)/(\mu_1-\mu_0)$ gives the positive fold's nominal probability $p(h)$. With just one endpoint reference, different heights can give the same pair of full-record laws. For the zero-fidelity reference, fix $a=1/4$ and change $b_1=1/4$ to $b_2=b_1p(h_1)/p(h_2)$. For the unit-fidelity reference, keep $a+b=3/4$ and take $b_2=b_1(1-p(h_1))/(1-p(h_2))$. Both constructions have feasible click probabilities throughout the chosen band.
+
+`ARGUED` Take counts $n_f,n_0,n_1>0$ with independent records within and across all three groups. Then estimate $p(h)$ by the ratio of sample mean differences, clip to the band of admitted probabilities, and invert. Return any admitted height if the sample denominator is nonpositive. Write
+
+$$
+V_{01}=\frac1{n_0}+\frac1{n_1},\qquad
+V(t)=\frac1{n_f}+\frac{(1-t)^2}{n_0}+\frac{t^2}{n_1}.
+$$
+
+For $h\in[U/2,U]$ with $U\ge2$, put $\rho=(60/289)\delta/U^3$. The probability of a height error greater than $\delta$ is at most $2\exp(-B^2/[8V_{01}])+2\exp(-B^2\rho^2/[8V(p(h))])$. The first term bounds the probability that the sample denominator misses $B$ by more than $B/2$. The sample numerator minus the true probability times the sample denominator equals $E_f-(1-p)E_0-pE_1$, where the $E_j$ are the three mean errors. The second term bounds the probability that this quantity exceeds $B\rho/2$ in magnitude. Both terms follow from weighted Hoeffding bounds on independent bounded scores. Outside the two events, the probability error is at most $\rho$, giving height error at most $\delta$.
+
+For $0<\delta\le U/8$, take the heights $U$ and $U-3\delta$. Their $\delta$-success intervals are disjoint. Put $p'=p(U-3\delta)$ and $g=p'-p(U)$. In the first preparation, assign the references click probabilities $1/4,3/4$, giving $b=1/2$. In the second, move those probabilities by $d_0,d_1$. The folded click probability changes by $bg+(1-p')d_0+p'd_1$. By weighted Cauchy–Schwarz, the sum of squared probability changes weighted by their record counts has minimum $(bg)^2/V(p')$. Equality is attained at $d_0=-(1-p')bg/[n_0V(p')]$ and $d_1=-p'bg/[n_1V(p')]$ with the corresponding folded change. Because $g\le1/8$ and $p'\in[1/4,1/2]$, these choices satisfy $-g\le d_0\le0$ and $-2g\le d_1\le0$. All probabilities stay in $[1/8,7/8]$, and the second gain is at least $1/4$.
+
+The common-mixture chi-square bound gives relative entropy per record at most $64/7$ times the squared click-probability difference. Adding over independent records and using the two-point testing bound gives worst failure probability at least $\exp(-64(bg)^2/[7V(p')])/4$. Suppose the model admits both lower-bound preparations, the group counts are equal, and the cutoff and conditional laws are fixed, with positive lower bounds on the score contrast $D$ and the admitted gain $b$. Then for any fixed target failure probability $0<\alpha<1/4$, the bounds give sample size of order $U^6/\delta^2$. Application at actual zero heights also uses the classical RH critical-line calibration and the fixed prime-smoothed receiver.
+
+## Trace inversion for rotations in a shared frame {#ou-s3-native-trace-inversion}
+
+Consider an ordered pair of rotations $(r_1,r_2)$ with common angle $0<\theta<\pi$ and oriented axis separation $\alpha$ in a shared frame. First take the short-angle range $0<\theta<\pi/2$.
+
+Put $c=\cos(\theta/2)$ and $s=\sin(\theta/2)$. The inner product of the two positive-scalar quaternion lifts is $b=c^2+s^2\cos\alpha\ge\cos\theta>0$. This is also the scalar part of the positive-scalar lift of the relative product $r_1^{-1}r_2$. The trace $4c^2-1$ of a single rotation and the relative-product trace $T=4b^2-1$ therefore determine $\theta$ and $\alpha$. The axis overlap is
+
+$$
+\cos\alpha=\frac{b-c^2}{s^2}.
+$$
+
+The rational loops give $c=562/625$ and $b=14302/15625$, hence $\cos\alpha=662/1187$. At fixed $\theta$, two allowed product traces $T,T'$ and their corresponding axis overlaps give the exact error gain
+
+$$
+\frac{|\cos\alpha-\cos\alpha'|}{|T-T'|}
+=\frac{1}{4(b+b')s^2}\qquad (T\ne T').
+$$
+
+As $\theta\to0$, the gain is uniformly asymptotic to $1/(2\theta^2)$ because $b,b'$ tend uniformly to one. The axis overlap is a recoverable invariant whose contribution to the trace is suppressed to second order as the rotation arc shrinks.
+
+The two traces identify all nonparallel axis pairs precisely for $0<\theta\le\pi/2$. For $\theta>\pi/2$, the value $b$ ranges over $(\cos\theta,1)$. When $0<|b|<-\cos\theta$, both signs give valid axis overlaps and the same product trace. At $\theta=2\pi/3$, for example, the overlaps $-1/6$ and $-1/2$ both give $T=-15/16$. An additional reading $T_+=\operatorname{tr}(r_1r_2)$ uses the forward product, whose lifted scalar part is $c^2-s^2\cos\alpha$. Subtracting the two product traces gives, for any $0<\theta<\pi$,
+
+$$
+\cos\alpha=\frac{T-T_+}{4\sin^2\theta}.
+$$
+
+Once the single-rotation trace gives $\theta$, this signed trace difference recovers the common conjugacy class over the full angle range.
+
+`ARGUED` Suppose the single-rotation trace is exact and the relative-product trace has absolute error at most $\epsilon\ge0$. These two readings give an exact worst-case error for recovering the axis overlap. Set $a=c^2\in(0,1)$, $x=\cos\alpha\in[-1,1]$, $z=a+(1-a)x$, and $L=2a-1$. The single-rotation trace gives $a$, and the exact relative-product trace is $4z^2-1$ with $z\in[L,1]$. The smallest worst-case absolute error over all estimators is
+
+$$
+R(a,\epsilon)=\frac{\min\{1,\sqrt{L^2+\epsilon/2}\}-L}{1-L}.
+$$
+
+Two candidates $z,z'$ can produce the same report exactly when $|z^2-z'^2|\le\epsilon/2$, since their trace error intervals must intersect. For each report, the midpoint of the smallest and largest compatible overlaps has worst-case error equal to half their separation. Every estimate incurs at least that much error at one of these two endpoints. It therefore suffices to find the largest separation between compatible candidates.
+
+If $L\ge0$, write the pair as $z,z+g$ with $g\ge0$. The difference of squares $g(2z+g)$ is nondecreasing in $z$, so the lower endpoint can move down to $L$ while preserving the gap. The largest gap is attained with endpoints $L$ and $\min\{1,\sqrt{L^2+\epsilon/2}\}$. If $L<0$, take a pair with a negative endpoint $-u$ and a nonnegative endpoint. At fixed $u$, the largest gap is $u+\min\{1,\sqrt{u^2+\epsilon/2}\}$, which is nondecreasing in $u$ and hence maximal at $u=-L$. For a same-sign pair, the absolute difference of squares is at least the square of the gap, and the gap is at most $1$. Such a gap is therefore at most $\min\{1,\sqrt{\epsilon/2}\}$ and cannot exceed the largest opposite-sign gap. In both cases, dividing the largest gap in $z$ by $2(1-a)=1-L$ gives the claimed error. [Derivation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7290312912)
+
+**Keeping only the signed trace difference.** Write $a=\cos^2(\theta/2)\in[A,B]\subset(0,1)$ and $x=\cos\alpha\in[-1,1]$. Divide the signed difference by $16$ to obtain $a(1-a)x$. Suppose the single-rotation trace has error at most $\varepsilon_s$ and each product trace has error at most $\varepsilon$. Set $\eta=\varepsilon_s/2$ and $\nu=\varepsilon/4$. Let $r_0,r_1$ be the smallest and largest values of $|a-1/2|$ on $[A,B]$. Set $m=1/4-r_1^2$ and $M=1/4-\max(r_0,r_1-\eta)^2$. For the single trace and the compressed difference, the exact minimax error in $x$ is
+
+$$
+\begin{cases}
+\tfrac12\!\left(1-\dfrac{m-\nu}{M}\right), & \nu\le m,\\[4pt]
+\min\!\left(1,\dfrac{\nu}{2m}\right), & \nu\ge m.
+\end{cases}
+$$
+
+Two states can share a report exactly when their angle parameters differ by at most $\eta$ and their normalized differences differ by at most $\nu$. For fixed weights $q\le Q$ of the form $a(1-a)$, the widest compatible pair puts overlap one on the smaller weight and gives the other overlap $\max(-1,(q-\nu)/Q)$. When $\nu\le m$, the optimal smaller weight is $m$, paired with the largest accessible weight $M$. When $\nu\ge m$, a pair at the same angle with weight $m$ attains the bound. The midpoint of the feasible overlap range attains half the widest gap. Even with exact product traces, angle uncertainty gives positive error for the compressed difference whenever $M>m$. [Exact risk and attaining pairs](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288409481)
+
 ## Which fiber timings survive a change of horizontal connection? {#ou-fiber-clock-connection-alias}
 
 `CERT` Start at $x=(-109,25,63,-13)/\sqrt{16644}$, apply gates $30030,14$ to obtain $y,z$, and use gate $910$ to reach $z$ directly from $x$. The short round great-circle arcs form an exact right triangle. Also prepare the three conjugate vertices for a mirror experiment. [Integer calculation of the right angle](appendix-a-rational-orthogonal-gates.md). At $H(x)$ the unnormalized horizontal body coordinates of the first and direct tangents are $(5548,-9728)$ and $(5256,-8436)$, with determinant $4327440$. The other four projected arcs miss $H(x)$ because each real plane spanned by its endpoints intersects $\operatorname{span}_{\mathbb R}(x,xi)$ only at zero. Local base coordinates $(s,t)$ can thus put the two projected arcs on the coordinate axes, parametrized by their original round arc lengths.

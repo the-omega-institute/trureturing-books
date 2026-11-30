@@ -79,6 +79,21 @@ $$
 
 In the coordinate-by-coordinate shift, the box bound enlarges each of the other five sides to $\ell_q+H^{-1}$. The expected cost of the $p$th boundary strips is $O(H^{-1}\prod_{q\ne p}(\ell_q+H^{-1}))$ by the first absolute moment of the displacement. Dividing by the box volume and summing gives the Poisson error. The broad and narrow kernels then recover the sharp cutoff, with the broad count of the same trimmed event bounding outside contributions. The absolute strip estimate also applies when a side is too short for the relative estimate.
 
+### Which Bits Change First Under a Small Height Offset {#ou-poisson-word-height-bit-errors}
+
+`ARGUED` Suppose $|\lambda_p h|\le1/n$ for every prime $p$, with $n=2^{d+1}$. Up to Haar-null endpoints, a coordinate can cross at most one cut. The position-$j$ cosine has $2^{j+1}$ cuts, disjoint from those of other positions. In coordinate $p$, the probability of changing just bit $j$ is therefore $2^{j+1}|\lambda_p h|$, and the probability of keeping every bit is $1-(n-2)|\lambda_p h|$. Given an error in that coordinate, the terminal bit accounts for a fraction $2^d/(2^{d+1}-2)$, tending to $1/2$ with increasing depth.
+
+The six Haar coordinates are independent. Let $D$ count the binary positions that differ between the two complete words. Its generating function is
+
+$$
+\mathbb E_{\mathrm{Haar}}[z^D]=
+\prod_p\left[1+(n-2)|\lambda_p h|(z-1)\right].
+$$
+
+For a prescribed error pattern, multiply the six probabilities for its respective bit positions or unchanged coordinates. In particular, the mean number of bit errors is $(n-2)|h|\sum_p\lambda_p$.
+
+In the finite height window under classical RH, the joint discrete law of the source and shifted words is within $O(2^d/H+1/\log T)$ in total variation of the Haar model. For any set of joint labels, compare phases before and after the squared Fejér jitter. A changed label must cross a cut of an original or shifted test in some coordinate, with at most $2(n-2)$ cuts per coordinate. The box bound for each cut neighborhood and the mean jitter width give a uniform cost of $O(n/H)$. The smoothed density contributes $O(1/\log T)$. When the broad and narrow Poisson kernels restore the sharp cutoff, the unfiltered zero count controls outside contributions. The estimate holds uniformly over all sets of joint labels, so it also bounds the total variation error for every bit-error statistic.
+
 ### Whole-Word Agreement After a Fixed Height Offset {#ou-poisson-word-fixed-height-offset}
 
 `ARGUED` At an actual zero $\gamma$, evaluate the word at $\gamma$ and at $\gamma+h$ for a prescribed real offset $h$. Write $n=2^{d+1}$. Keep $n$ equal cells on one phase circle. Cells numbered $k$ and $n-1-k$ fold into the same bin and give the same cosine signs.
@@ -97,6 +112,20 @@ $$
 If the fractional part of $ns$ is $\beta$, a uniform position in the source cell lands at adjacent integer offsets with probabilities $1-\beta$ and $\beta$. Thus $C_n$ is the periodic piecewise-linear interpolant of the grid values. For $|s|\le 1/n$, it is $C_n(s)=1-(n-2)|s|$.
 
 The six Haar phases are independent, giving whole-word agreement probability $\prod_p C_n(\lambda_p h)$ at the shared offset $h$. Under classical RH, the probability for a zero sampled with analytic multiplicity in the finite height window differs from this product by $O(2^d/H+1/\log T)$, uniformly in $h$. With the source word fixed, each coordinate is an intersection of its original reflected cells with translated cells bearing the same label. It is a union of a bounded number of intervals, each of length at most $1/n$. The six-dimensional strip estimate gives absolute Poisson mass error $O(64^{-d}(2^d/H+1/\log T))$. The broad Poisson mass of the full source word controls leakage in the narrow-kernel estimate, so passing to the sharp count retains the same order of absolute error. Sum over the source words and divide by the total zero count in the window to obtain the error bound for agreement.
+
+### Density of Offsets That Nearly Recover the Word {#ou-poisson-word-height-recurrence-density}
+
+`ARGUED` Write $A(h)=\prod_p C_n(\lambda_p h)$ for the whole-word agreement probability in the Haar phase model. Over a long interval of offsets, the six phases jointly approach their uniform law. For any nonzero integral vector $(k_p)$, prime factorization gives a nonzero frequency $\sum_p k_p\lambda_p$. The corresponding character average over $0\le h\le R$ tends to zero. Approximation by trigonometric polynomials gives Haar probability on the six-torus.
+
+Take $0<\varepsilon\le1/4$ and require $A(h)\ge1-\varepsilon$. Each factor is at least $1-\varepsilon$, above the maximum $2/n$ obtained outside the two line segments adjacent to phase zero. Put $v_p=(n-2)\operatorname{dist}(\lambda_p h,\mathbb Z)$. The six factors are then $1-v_p$. Set $L=-\log(1-\varepsilon)$ and change variables by $y_p=-\log(1-v_p)$. The condition becomes $\sum_p y_p\le L$, with Jacobian factor $\exp(-\sum_p y_p)$. The two directions in each phase contribute a factor $2/(n-2)$. Slicing the simplex at fixed $\sum_p y_p$ gives the limiting fraction of offsets as $R\to\infty$,
+
+$$
+D_n(\varepsilon)=
+\left(\frac{2}{n-2}\right)^6\frac1{5!}
+\int_0^L t^5 e^{-t}\,dt .
+$$
+
+As $\varepsilon\downarrow0$, this fraction is asymptotic to $(2\varepsilon/(n-2))^6/6!$. For a fixed finite height window under classical RH, write $\xi$ for the uniform agreement error bound. When $\xi<\varepsilon$ and $\varepsilon+\xi\le1/4$, the density of offsets with observed agreement at least $1-\varepsilon$ lies between $D_n(\varepsilon-\xi)$ and $D_n(\varepsilon+\xi)$. The finite list of sampled zeros gives a piecewise-constant observed agreement on the six-dimensional phase space. Its boundaries lie in finitely many coordinate hyperplanes. The observed threshold event therefore also has a long-interval density.
 
 ### Gate Words and Harmonic Readings at the Same Zero {#ou-poisson-word-phase-harmonic}
 

@@ -503,6 +503,17 @@ $$
 
 充分大的 $T$ 下，高度混合仍保持五档角度区间互不相交，所以两种观测在无误差时的总变差均为 $1/8$。去掉高度标签后，较大的跨档分位数距离出现在靠近 $1/2$ 的半单位档与相邻轴线档最靠近它的四分之一之间。轴线档到 $1/2$ 的距离是 $1/(2\gamma)+O(T^{-3})$，所以这一部分对应最高的四分之一零点。Riemann–von Mangoldt 计数将其下端定在 $7T/4+O(T/\log T)$。每个轴线档的档内距离至多 $1/(4T)+O(T^{-3})$。取相同分位数配对的最大距离再折半，即得同报半径。 [赤道凯莱相位](https://github.com/the-omega-institute/trureturing-books/blob/c23695f6f04111264748667224538b3f9a46f595/books/quantum-geometry/zh/ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-1) · [零点计数渐近与分位数复算](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7287043114)
 
+在固定倍率 $r>1$ 的 $(T,rT]$ 窗口内，同一计算给出的无标签半径为
+
+$$
+\frac1T\max\left\{\frac1{1+3r},\frac{7-4\sqrt3}{4}\right\}
++O_r\left(\frac1{T\log T}\right).
+$$
+
+第一项来自角带交接，仍取最高四分之一的零点。在任一轴线角带内，报告等分位数所配的归一高度在首阶为 $h$ 与 $C(h)=(1+3h)/4$。这一配对对半径给出的首项系数为 $(h-1)/(4h(1+3h))$，在 $h_0=1+2/\sqrt3$ 取最大值。若窗口尚未包含 $h_0$，角带交接项更大。因此首项系数在越过 $r_0=9+16/\sqrt3$ 后保持常数。 [推导与宽窗复算](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7287595897)
+
+零点计数的下一项给出交接的对数尺度。令 $\ell=\log(T/(2\pi))$、$f(h)=h\log h-h+1$。将 $T$ 到 $hT$ 的计数乘以 $2\pi/T$，得到 $(h-1)\ell+f(h)+O_r(\log T/T)$。取该累计秩的四分之三，对应的高度是 $C(h)+(3f(h)/4-f(C(h)))/\ell+O_r(\ell^{-2})$。令 $A(h)=(3f(h)/4-f(C(h)))/(4C(h)^2)$，则 $r_0$ 附近的两个候选半径乘 $T$ 后分别为 $1/(1+3r)-A(r)/\ell$ 与 $(7-4\sqrt3)/4-A(h_0)/\ell$，各有 $O_r(\ell^{-2})$ 余项。在 $r=r_0+\beta/\ell$ 时，若固定的 $\beta<\beta_*$，角带交接项较大。若 $\beta>\beta_*$，同带项较大。其中 $\beta_*=(A(h_0)-A(r_0))(1+3r_0)^2/3\simeq1.64422887$。 [累计秩展开与数值核验](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7289710118)
+
 ## 十九站四次作用的静态源标定 {#sec-ou-appa-quartic-static-exchange}
 
 在第 $11431$ 个正零点处取电荷为五的十九站磁拉普拉斯 $H$。用复标量场 $\phi_n\in\mathbb C^{19}$，取固定时间步长 $h=1/4$ 和周期 $\phi_N=\phi_0$。给每站加入相同强度的四次势，作用为
