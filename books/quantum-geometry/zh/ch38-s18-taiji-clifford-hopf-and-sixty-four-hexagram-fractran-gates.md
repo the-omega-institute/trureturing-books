@@ -215,6 +215,8 @@ $$
 
    若真实输入相位未知，只知在 $[\ell,u]\subset[0,\pi/4]$，则两扇门可在各自轨迹的不同位置产生同一观测。四种最短方案的锐光学噪声半径都是 $\min\{\sin\ell,\cos u-\sin u\}/\sqrt{2}$。不同坐标平面的两条轨迹各有一项独立坐标，绝对值至少为 $\sin\ell$。同一平面内，轴序相同时可用改变符号的坐标作下界，交换轴序时点积至多为 $\sin(2u)$。两个端点的门对分别达到两项界。当窗宽 $\Delta=u-\ell$ 固定并允许共同角平移时，最优位置令两项相等，给出 $\tan\ell=(\cos\Delta-\sin\Delta)/(1+\cos\Delta+\sin\Delta)$。相位窗触及 $0$ 或 $\pi/4$ 时，光学半径为零，四种最短方案在零光学噪声下也有歧义。 [相位窗上下界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7267898641)
 
+   连续高度模型可只用光学读出恢复高度。将三坐标的绝对值降序排列，得到映射 $S$。重排不等式给出 $\|S(a)-S(b)\|\le\|a-b\|$，而扇区 $[0,\pi/4]$ 内所有门的无噪声读出都变成 $(\cos\phi,\sin\phi,0)$。若 $\phi(t)=2\arctan(1/(2t))+\alpha$ 对整条高度带 $[T,2T]$ 都在该扇区，已知的共同角平移 $\alpha$ 保持清洁读出之间的凯莱弦长。将光学噪声限为欧氏范数至多 $\eta$ 的加性误差，排序后取可行高度两端的中点，就达到同一凯莱反演公式给出的最坏误差。匹配的下界使用同一门的两个高度及其光学中点，两种假设的寄存器字完全相同。因而这个误差公式也适用于门名已经发生歧义的噪声范围。 [谱高反演公式](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-1) · [排序译码的锐界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7268286236)
+
 2. **第二层（三维非阿贝尔手征 $\Omega\text{-FRACTRAN}$ 旋子层——压缩至区区 `4` 枚基本赫维茨门！）**：一旦如 [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md) 与 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) 将状态载体升维至双侧整标度旋量对 $(\mathbf{\Psi}_L, \mathbf{\Psi}_R)$，三维球面的非交换曲率便把 `6` 条阿贝尔通道进一步极限压缩为**仅需 `4` 枚分母为 `2` 的基本手征旋子门**！仅取**乾门** $g_1 := u_{(+,+,+)} = \frac{1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}$ 与**兑门** $g_2 := u_{(+,+,-)} = \frac{1+\mathbf{i}+\mathbf{j}-\mathbf{k}}{2}$，非对易乘积当场涌现整套泡利正交三轴与中心反演：
 
    $$
@@ -240,6 +242,8 @@ $$
    对固定字长，取整边界是零测集。离开边界时，平移半周翻转首爻，倍增后的各爻保持原值。倍增保持均匀测度，按字长归纳，每个长度 $d$ 的门字占正零点的比例趋于 $64^{-d}$。因此，对 $0<\gamma\le T$ 的正零点按重数各取一个双门字，其中保持同纤维等价关系的比例趋于 $1/2$。逐步倍增属于给定的编码规则。[六爻取样推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264642771)
 
    对固定 $1\le a<b\le 2$，在 $aT$ 与 $bT$ 相减累计计数，可知每种初始门名在 $(aT,bT]$ 内都出现约 $(b-a)T\log T/(128\pi)$ 次。把 [§31.9.1](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-1) 的凯莱幅角 $\theta(\gamma)=2\arctan(1/(2\gamma))$ 用作第零步的光学输入。将目录限制为 $\gamma\in[T,2T]$ 内的实际零点，保留解析重数。固定已知的非负整数 $r$，并选定上述四种固定素数方案之一，允许至多 $r$ 个回答位置翻转，三维光学读出允许任意欧氏加性误差。在这些条件下，未平移的门码噪声半径仍渐近于 $1/(2\sqrt{2}T)$，按上式校准后趋于 $1/\sqrt{10}$。下界来自连续相位窗，上界使用在 $2T-o(T)$ 附近同属最近光学门对的两种标签。固定 $\kappa\ge0$，取校准后光学噪声上界 $\kappa/T$，并允许估计值取任意实数。令 $T$ 趋于无穷，最优最坏高度误差除以 $T$ 趋于 $\min\{1/2,4\kappa/(1+4\kappa)\}$。同一标签在两个固定相对窗口都可取到实际零点，故可用同一寄存器字和光学中点达到匹配的渐近误差。这里使用的是经指定的凯莱角与门签名。 [实际零点的计数与锐界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7267943930)
+
+   实际零点的见证还可量化定位。对每个门名，在对应相位区域内选一个有正测度的矩形。取固定而充分大的傅里叶截断，矩形的 Erdős–Turán–Koksma 计数误差由一个小于主项一半的比例项和一个 $O(T)$ 的有限频率和控制。因此在 $[T,2T]$ 内，每个长度为 $CT/\log T$ 的窗口都含所有门名，只需取充分大的固定 $C$ 并保留解析重数。用相应门名的零点替换连续见证，凯莱角的移动为 $O(1/(T\log T))$。共同角校准后的实际门码半径为 $1/\sqrt{10}-3/(5\sqrt{10}T)+O(1/(T\log T))$。对固定 $\kappa\ge0$ 和光学噪声预算 $\kappa/T$，归一化最坏高度误差与上述极限的差为 $O_\kappa(1/\log T)$。排序译码也把这一高度估计延伸到未校准而且门名不唯一的情形，只要相位带仍处在同一扇区。 [相对高度网与误差项](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7268206612)
 
 ::: {.remark #rem-ch38-taiji-clifford-hopf-leibniz-hurwitz-literature title="易学太极与莱布尼茨二进制源流、克利福德—希高德—霍普夫三维球拓扑、赫维茨—康威算术及开放边界（文献结果 / OPEN）"}
 **文献结果，未在本书形式化（兼列锁文件公理记录与开放边界）。** 本节严格划定以下四重文献与认识论边界：
