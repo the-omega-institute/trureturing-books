@@ -796,3 +796,20 @@ $$
 $$
 
 逐项展开 $|1+z_\gamma|^2=4-|\rho|^{-2}$ 即得第二式。由于首个正纵坐标 $\gamma_1>14$，比值 $\lambda_2/\lambda_1$ 严格介于 $4-(1/4+\gamma_1^2)^{-1}$ 与 $4$ 之间。从完成的 $\xi$ 函数计算得该比值约为 $3.9984$，两步夹角介于 $2^\circ$ 与 $3^\circ$ 之间。在这个谱读数中，按同一凯莱相位推进两次给出锐角。若将两步解读为物理上的正交操作，仍需指定如何把几何标架映到这些谱增量。[首批零点数据](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+`ARGUED` 如何从整列步长恢复每个零点？令 $\theta_\gamma=\arg z_\gamma\in(0,\pi)$。在 $\pm\theta_\gamma$ 两处各放质量 $m_\gamma/(2\lambda_1|\rho|^2)$，其中 $m_\gamma$ 为该零点的重数，每个不同的正纵坐标只列一次。总质量为一，所得对称测度记作 $\mu$。取 $\lambda_0=0,\ t_0=1$。对 $n\ge1$，用余弦加法公式得到
+
+$$
+t_n=\frac{\lambda_{n+1}-2\lambda_n+\lambda_{n-1}}{2\lambda_1}
+=\int\cos(n\phi)\,d\mu(\phi).
+$$
+
+固定一个测试角 $\theta\in(0,\pi)$，从前 $N$ 个步长构造
+
+$$
+A_N(\theta)=\frac{1+2\sum_{n=1}^{N-1}(1-n/N)t_n\cos(n\theta)}{N}.
+$$
+
+这是几何级数 $N^{-1}\sum_{j=0}^{N-1}e^{ij(\phi-\theta)}$ 的模平方对 $\mu$ 的积分。被积函数在 $\phi=\theta$ 时为一，在其他点趋于零，且处处不超过一。因此 $A_N(\theta)\to\mu(\{\theta\})$。在正质量角处，纵坐标为 $\gamma=\tfrac12\cot(\theta/2)$，重数为 $2\lambda_1(1/4+\gamma^2)\mu(\{\theta\})$。同一组李系数既能给出前面的两步夹角，也能在全序列可得时辨识每个零点及重数。
+
+有限窗口也有可检验的误差。若其余支撑点与测试角的圆周距离至少为 $\delta>0$，则 $0\le A_N(\theta)-\mu(\{\theta\})\le(1-\mu(\{\theta\}))/(N^2\sin^2(\delta/2))$，由几何级数的正弦商即得。若每个非零阶归一化矩另有至多 $\epsilon$ 的绝对读数误差，窗口读数的附加误差小于 $\epsilon$（$\epsilon>0$）。高处零点的凯莱角向零聚集，所需的角分辨率随目标而变。
