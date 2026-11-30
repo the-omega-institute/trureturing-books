@@ -409,4 +409,23 @@ It suffices to track two spinors on one side. At step $n$ write $F_n=u_n\cdots u
 
 In the limit the one-sided forward product is uniform on $H$. Conditional on either specified central sign for this product, the reverse product is uniform on $Q_8$. Independence of the two sides makes the forward global return probability tend to $2/24^2=1/288$, so conditioning on this event preserves convergence. The two reverse factors are then independent uniform elements of $Q_8$. They equal the same central sign with probability $2/8^2$, and they coincide with probability $1/8$. Their quotient is uniform on $Q_8$, four elements of which fix direction $i$. These facts give the three limits above.
 
+`CERT` The signed endpoint and Hopf observers approach their long-word limits at rate $4^{-n}$. Write their conditional return probabilities as $P_S(n),P_H(n)$. Along even $n$, the quantities $4^n(P_S(n)-1/8)$ and $4^n(P_H(n)-1/2)$ tend to $71/2,26$, respectively. Along odd $n$ their limits are $10,8$.
+
+The one-sided $192$-state recurrence gives these coefficients. Let $v_n$ be the vector of path counts on all states and $T$ the integer matrix for one extension. Computing the first seven vectors verifies $p(T)v_0=0$ in each coordinate, where
+
+$$
+p(X)=X(X-8)(X-4)(X+4)(X-2)(X+2).
+$$
+
+Multiplication by $T^n$ gives the identity at every step. The roots are distinct. After normalization by the factor $8$ per step, the leading one-sided correction is of order $t=2^{-n}$, with remainder $O(t^2)$. For each specified central sign $s$, let $a_s,b_s,c_s$ be the joint probabilities that the forward product equals $s$ and that the reverse product equals $1,-1,i$, respectively. Each of the six pure units has the same joint probability $c_s$ because cube rotations permute the trigrams and act transitively on those six units. Set $w_s=192(a_s,b_s,c_s)$. Solving for the root coefficients from the initial six vectors gives the following limits of $(w_s-(1,1,1))/t$, with $s=1$ followed by $s=-1$ in each row.
+
+$$
+\begin{array}{c|rrr|rrr}
+n\ \mathrm{even}&68&4&-4&4&4&-4\\
+n\ \mathrm{odd}&-10&-10&6&-10&22&-10
+\end{array}
+$$
+
+Put $U_s=a_s+b_s+6c_s$. The conditioning denominator is $\sum_s U_s^2$. The numerator for the signed endpoint is $\sum_s(a_s^2+b_s^2+6c_s^2)$. The Hopf numerator is $\sum_s[(a_s+b_s+2c_s)^2+(4c_s)^2]$, grouping the quaternion subgroup fixing direction $i$ and its other coset. Subtracting $1/8$ of the denominator from the endpoint numerator gives a sum of squared deviations of the eight probabilities from their within-level mean. Subtracting $1/2$ of the denominator from the Hopf numerator gives $\sum_s(a_s+b_s-2c_s)^2/2$. Thus the linear corrections vanish for both observers. Substituting the table yields the stated limits.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
