@@ -39,7 +39,7 @@ $$
 
 ## 单条门词的零点高度门槛 {#ou-s3-native-single-word-zero-height}
 
-`ARGUED` 假设经典黎曼猜想成立。按解析重数等权抽取一个正零点纵坐标 $0<\gamma\le T$，整条路线共用这个纵坐标。未圆滑的有理闭路对与已固定的圆角闭路对使用相同的首素数相位 $x=\gamma\log 2/(2\pi)\bmod 1$，记其分布为 $\nu_T$。第 $j$ 步从 $j=0$ 起计，$\cos(2\pi 2^j x)\ge0$ 时选 $g$，为负时选 $h$。[同钟闭路的二元选择](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)
+`ARGUED` 由 [@thm-ou-ch03-imported-rh]，按解析重数等权抽取一个正零点纵坐标 $0<\gamma\le T$，整条路线共用这个纵坐标。未圆滑的有理闭路对与已固定的圆角闭路对使用相同的首素数相位 $x=\gamma\log 2/(2\pi)\bmod 1$，记其分布为 $\nu_T$。第 $j$ 步从 $j=0$ 起计，$\cos(2\pi 2^j x)\ge0$ 时选 $g$，为负时选 $h$。[同钟闭路的二元选择](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)
 
 将圆折叠为 $u=2\operatorname{dist}(x,\mathbb Z)\in[0,1]$。圆上的加倍在折叠后成为帐篷映射 $u\mapsto 2\min(u,1-u)$。第一步在 $u\le1/2$ 时选 $g$，在 $u>1/2$ 时选 $h$。从 $[0,1]$ 出发，按门词从末位向首位逐步取逆像。遇到 $g$ 取逆支 $v\mapsto v/2$，其中 $0\le v\le1$。遇到 $h$ 取 $v\mapsto1-v/2$，其中 $0\le v<1$，因为 $u=1/2$ 处余弦为零，归 $g$。每步把区间长度减半，端点也按此规则唯一归属。故深度 $d\ge1$ 的每个词 $w$ 对应一个长 $2^{-d}$ 的折叠区间 $I_w$。其圆上逆像 $A_w$ 由 $x=u/2$ 与 $x=1-u/2\bmod1$ 两支给出，各支将长度减半，合起来至多两个圆弧，总圆长为 $2^{-d}$。
 

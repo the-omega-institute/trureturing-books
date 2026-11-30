@@ -57,7 +57,7 @@ $$
 
 ## 倒高度时标上的相位 Gram 矩阵 {#sec-ou-appa-reciprocal-three-times}
 
-假设经典 RH。沿用[第 3.2 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)的调和权 $w_\gamma$ 与相位和 $Z_T(t)=\sum_{0<\gamma\le T}w_\gamma e^{i\gamma t}$；权重包含解析重数，总和为一。在时刻 $0,1/T,2/T$ 读数，Gram 矩阵为 $G_T=(Z_T((j-k)/T))_{0\le j,k\le2}$。两个时刻时，较小特征值恰是 $1-|Z_T(1/T)|$。
+由 [@thm-ou-ch03-imported-rh]，沿用[第 3.2 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)的调和权 $w_\gamma$ 与相位和 $Z_T(t)=\sum_{0<\gamma\le T}w_\gamma e^{i\gamma t}$；权重包含解析重数，总和为一。在时刻 $0,1/T,2/T$ 读数，Gram 矩阵为 $G_T=(Z_T((j-k)/T))_{0\le j,k\le2}$。两个时刻时，较小特征值恰是 $1-|Z_T(1/T)|$。
 
 由 $|e^{ix}-1|\le |x|$，固定滞后 $d=j-k$ 的条目与 $1$ 之差至多为 $|d|N(T)/(TW(T))$。黎曼—冯·曼戈尔特计数给出 $N(T)=O(T\log T)$，分部求和给出 $W(T)\sim(\log T)^2/(4\pi)$。两个小特征值乘以 $\log T$ 后，趋于 $c_0+c_1+c_2=0$ 上二次型 $2\int_0^1|\sum_{j=0}^2\overline{c_j}e^{ijx}|^2\,dx/x$ 的特征值。在正交归一基 $(1,0,-1)/\sqrt2$、$(1,-2,1)/\sqrt6$ 中，约去共同相位后，两项分别正比于 $\sin x$ 与 $1-\cos x$，混合项非零且为纯虚数。两个极限的有理包围分别为 $(0.009519,0.009520)$ 与 $(1.759820,1.759821)$。较小者给出 Gram 矩阵到奇异矩阵的算子范数距离的首项。 [三时刻推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7262321956)
 
@@ -65,7 +65,7 @@ $$
 
 在固定正交标架内，以凯莱相位为横向方位，取共同倾角 $\sin\vartheta=3/5$，则沿相位实轴的平均投影能量为 $M=(9/25)\mathbb E[(\operatorname{Re}z)^2]$。两组的能量差介于 $1.3\times10^{-6}$ 与 $1.4\times10^{-6}$ 之间。取四项读数逐项的中点作报告，两组均与每项 $2\times10^{-6}$ 的误差相容。在此误差预算内，若两种相容制备各至多有两个纵坐标且均满足 $\gamma\ge2$，按上述尺度和倾角算得的能量差小于 $5.6\times10^{-5}$。[四项误差界与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264798464)
 
-**增长延迟下的近奇异读数。** 仍假设经典 RH。记 $L=\log T$，用 $w_\gamma(1-(\gamma/T)^2)$ 归一化后的权重独立有放回地抽取 $N=\lfloor L\rfloor$ 个纵坐标。取 $B=L^{1/5}$。每次抽到 $x=\gamma/T$，就在同一个 $x$ 上取 $t=0,1,2,3,B,B+1$ 的六个相位 $e^{itx}$，把所有复交叉乘积的样本平均记为 Gram 矩阵 $\widehat G$。令 $\delta=(20/L)^{1/6}$，则 $B\delta=20^{1/6}L^{1/30}$ 随 $T$ 趋于无穷。在这个算例里，$\Pr(L^2\lambda_{\min}(\widehat G)\le1)\sim \mathrm e(20/L)^{1/3}\mathbb E[D^{-1/3}]$。其中 $D$ 是把 $y^3$ 投影到 $y,y^2,yU_y$ 张成的空间后所得的残差平方和。求和遍历 $(0,1)$ 上强度为 $2\,dy/y$ 的泊松过程及加上的端点 $1$，每个点的标记 $U_y$ 独立且在单位圆上均匀分布。[增长延迟的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7265585912)
+**增长延迟下的近奇异读数。** 仍由 [@thm-ou-ch03-imported-rh]，记 $L=\log T$，用 $w_\gamma(1-(\gamma/T)^2)$ 归一化后的权重独立有放回地抽取 $N=\lfloor L\rfloor$ 个纵坐标。取 $B=L^{1/5}$。每次抽到 $x=\gamma/T$，就在同一个 $x$ 上取 $t=0,1,2,3,B,B+1$ 的六个相位 $e^{itx}$，把所有复交叉乘积的样本平均记为 Gram 矩阵 $\widehat G$。令 $\delta=(20/L)^{1/6}$，则 $B\delta=20^{1/6}L^{1/30}$ 随 $T$ 趋于无穷。在这个算例里，$\Pr(L^2\lambda_{\min}(\widehat G)\le1)\sim \mathrm e(20/L)^{1/3}\mathbb E[D^{-1/3}]$。其中 $D$ 是把 $y^3$ 投影到 $y,y^2,yU_y$ 张成的空间后所得的残差平方和。求和遍历 $(0,1)$ 上强度为 $2\,dy/y$ 的泊松过程及加上的端点 $1$，每个点的标记 $U_y$ 独立且在单位圆上均匀分布。[增长延迟的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7265585912)
 
 取四个节点 $y=(1/4,1/2,3/4,1)$，配上标记 $(1,-1,1,-1)$，可以手算这种投影。三列 $y,y^2,yU_y$ 的正交补由 $q=(-12,6,4,-3)$ 张成。因为 $q\cdot y^3=-3/4$ 且 $\|q\|^2=205$，这四个节点给出的残差平方和为 $(3/4)^2/205=9/3280$。
 

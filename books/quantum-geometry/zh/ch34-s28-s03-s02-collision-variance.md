@@ -548,7 +548,7 @@ $$
 左竖边向下取向，因此以 $\zeta'/\zeta$ 写出的轮廓积分，经归一化后，这条边的贡献等于上式积分乘以 $1/(2\pi)$。取 $x=e^{|t|}$ 并除以 $\sqrt{x}$ 后，两项分别由 $V$ 和 $(1+\log V)/|t|$ 的常数倍控制。
 
 ::: {.theorem #thm-ch34-landau-inclusive-cutoff title="含端点的 ζ 零点相位和的一致界" lean="D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope"}
-假设 RH。存在绝对常数 $C>0$，对所有实数 $V>1$ 和 $t\ne0$ 有
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。存在绝对常数 $C>0$，对所有实数 $V>1$ 和 $t\ne0$ 有
 
 $$
 |F_V(t)|\le C\left[V+e^{|t|/2}(1+|t|)^2+\frac{\log V}{|t|}\right].

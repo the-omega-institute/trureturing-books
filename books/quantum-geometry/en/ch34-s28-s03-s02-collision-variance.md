@@ -548,7 +548,7 @@ The zeta functional equation gives $-\zeta'(s)/\zeta(s)=\log(3/4+iu)+r(u)$ with 
 The left edge is oriented downward, so its normalized contribution to the contour integral with $\zeta'/\zeta$ is the integral in the theorem times $1/(2\pi)$. With $x=e^{|t|}$, division by $\sqrt{x}$ yields a term of order $V$ and a term bounded by a constant times $(1+\log V)/|t|$.
 
 ::: {.theorem #thm-ch34-landau-inclusive-cutoff title="Uniform bound for the inclusive zeta zero phase sum" lean="D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope"}
-Assume RH. There is an absolute constant $C>0$ such that for every real $V>1$ and $t\ne0$,
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. There is an absolute constant $C>0$ such that for every real $V>1$ and $t\ne0$,
 
 $$
 |F_V(t)|\le C\left[V+e^{|t|/2}(1+|t|)^2+\frac{\log V}{|t|}\right].
@@ -571,7 +571,7 @@ $$
 The Lean theorem verifies this transfer with the uniform estimate as an explicit premise. [Logarithmic-time harmonic deficit](lean:D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHLandauWindowTransfer.harmonic_landau_window_deficit)
 
 ::: {.theorem #thm-ch34-zeta-harmonic-collision-limit title="Gaussian collision limit for harmonic-weighted zeta zeros" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHLogarithmicCollisionLimit.harmonic_zeta_collision_limit"}
-Assume the Riemann hypothesis (RH) in Mathlib’s formulation. If $\zeta(s)=0$, $s\ne1$, and $s\ne-2(k+1)$ for every natural number $k$, then $\operatorname{Re}s=1/2$. Also assume the uniform estimate above for some fixed $C>0$. Let $T_n\to\infty$ with $(\log T_n)^2/n\to0$ and set $s_n=\sqrt{nP_2(T_n)/2}$. If $\eta_n$ is eventually positive, $\eta_n/s_n\to0$ and $\eta_n\log T_n\to\infty$, then
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. In Mathlib’s formulation, if $\zeta(s)=0$, $s\ne1$, and $s\ne-2(k+1)$ for every natural number $k$, then $\operatorname{Re}s=1/2$. Also assume the uniform estimate above for some fixed $C>0$. Let $T_n\to\infty$ with $(\log T_n)^2/n\to0$ and set $s_n=\sqrt{nP_2(T_n)/2}$. If $\eta_n$ is eventually positive, $\eta_n/s_n\to0$ and $\eta_n\log T_n\to\infty$, then
 
 $$
 \frac{s_n E_n(\eta_n)}{\eta_n W(T_n)^{2n}}\longrightarrow\frac1{\sqrt\pi}.
@@ -600,7 +600,7 @@ m_\gamma m_{\gamma'}\frac{4\cos\bigl(t(\gamma-\gamma')\bigr)}
 $$
 
 ::: {.theorem #thm-ch34-zeta-harmonic-critical-collision-limit title="Conditional Gaussian collision limit at critical resolution" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHCriticalCauchyThreshold.harmonic_zeta_critical_collision_limit_of_cauchy_cap"}
-Assume RH in Mathlib’s formulation. Let $c=1/(2\pi)$ and assume there is a fixed $\kappa<2\pi c^2$ such that for each fixed $A>1$ and all sufficiently large $Y$, $G_Y(t)\le\kappa Y\log^2 Y$ uniformly on $\log Y\le |t|\le A\log Y$. Let $T_n\to\infty$ with $(\log T_n)^2/n\to0$. Use the same harmonic weights, $W(T_n)$, and $s_n=\sqrt{nP_2(T_n)/2}$ as above. Assume $\eta_n/s_n\to0$ and there is an $a>0$ with $\eta_n\log T_n\ge a$ eventually. Then
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. Let $c=1/(2\pi)$ and assume there is a fixed $\kappa<2\pi c^2$ such that for each fixed $A>1$ and all sufficiently large $Y$, $G_Y(t)\le\kappa Y\log^2 Y$ uniformly on $\log Y\le |t|\le A\log Y$. Let $T_n\to\infty$ with $(\log T_n)^2/n\to0$. Use the same harmonic weights, $W(T_n)$, and $s_n=\sqrt{nP_2(T_n)/2}$ as above. Assume $\eta_n/s_n\to0$ and there is an $a>0$ with $\eta_n\log T_n\ge a$ eventually. Then
 $$
 \frac{s_n E_n(\eta_n)}{\eta_n W(T_n)^{2n}}\longrightarrow\frac1{\sqrt\pi}.
 $$

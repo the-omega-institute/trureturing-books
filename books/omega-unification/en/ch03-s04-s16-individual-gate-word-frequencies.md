@@ -2,7 +2,7 @@
 
 ## Sharp-cutoff zero-ordinate sampling {#ou-six-prime-individual-gate-words}
 
-`ARGUED` Assume classical RH and use the zero distribution $\mu$ of the six-prime gate-word law. Let $E$ be the event for one prescribed complete 64-gate word of length $d$. In each coordinate the $d$ cosine signs select one interval of length $2^{-d}$ in the folded coordinate $u=2\operatorname{dist}(x,\mathbb Z)$. On the circle this gives two reflected arcs, each of length $a=2^{-d-1}$, with cosine ties assigned to the nonnegative sign. If the reflected arcs meet at a folding point that belongs to the event, assign it to one arc. Thus $E$ is the union of at most $2^6$ axis-aligned boxes with disjoint endpoint assignments, each of side length $a$ in all six coordinates. Its Haar mass is $64^{-d}$.
+`ARGUED` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Use the zero distribution $\mu$ of the six-prime gate-word law. Let $E$ be the event for one prescribed complete 64-gate word of length $d$. In each coordinate the $d$ cosine signs select one interval of length $2^{-d}$ in the folded coordinate $u=2\operatorname{dist}(x,\mathbb Z)$. On the circle this gives two reflected arcs, each of length $a=2^{-d-1}$, with cosine ties assigned to the nonnegative sign. If the reflected arcs meet at a folding point that belongs to the event, assign it to one arc. Thus $E$ is the union of at most $2^6$ axis-aligned boxes with disjoint endpoint assignments, each of side length $a$ in all six coordinates. Its Haar mass is $64^{-d}$.
 
 Let $K$ be the six-dimensional product kernel used in the gate-word law, with bandwidth $H\asymp\log T$. [Earlier gate-word smoothing estimate](ch03-s04-poisson-preparations-and-clock-readouts.md). The density of $\mu*K$ is uniformly $1+O(1/\log T)$. A shift $Z$ drawn from $K$ has a fixed positive probability of $\|Z\|_\infty\le H^{-1}$. On this event any box $B$ of side lengths $b_1,\ldots,b_6$ shifts into its enlargement by $H^{-1}$ in each coordinate. Consequently
 
@@ -29,7 +29,7 @@ One application is to count words whose final fixed coordinate varies with heigh
 
 ## Finite zero prefixes change the gate-depth boundary {#ou-finite-zero-gate-depth}
 
-`ARGUED` Assume classical RH and draw uniformly from the first $N$ positive zero ordinates, counting multiplicity. Take the cosine signs at $\gamma$ and $2\gamma$ for the six primes to form the early and late gates. If the early gate is $(a_0,b_0)$ and the late gate is $(a_1,b_1)$, the one-step report uses $[a_0,b_0]$ and the two-step report uses $[a_1a_0,b_1b_0]$. Give the two depths equal prior probabilities. For each resulting action label $g$, the optimal rule compares the two counts $n_1(g),n_2(g)$. With access to the full action label the success probability is $1-\sum_g\min(n_1(g),n_2(g))/(2N)$.
+`ARGUED` Use [@thm-ou-ch03-imported-rh] for the critical-line input and draw uniformly from the first $N$ positive zero ordinates, counting multiplicity. Take the cosine signs at $\gamma$ and $2\gamma$ for the six primes to form the early and late gates. If the early gate is $(a_0,b_0)$ and the late gate is $(a_1,b_1)$, the one-step report uses $[a_0,b_0]$ and the two-step report uses $[a_1a_0,b_1b_0]$. Give the two depths equal prior probabilities. For each resulting action label $g$, the optimal rule compares the two counts $n_1(g),n_2(g)$. With access to the full action label the success probability is $1-\sum_g\min(n_1(g),n_2(g))/(2N)$.
 
 At $N=4096$, all 64 signed one-step operators still favor one step. The least count advantage is four, and optimal success is $7489/8192$. Two oriented axes retain the projective class. On that quotient, two labels that favor one step under the uniform gate law switch to two steps, with counts $21$ versus $27$ and $13$ versus $14$. The two changes give optimal success $7169/8192$. These labels share their right rotor, and the scalar part of the relative left rotor has absolute value $1/2$.
 
@@ -37,7 +37,7 @@ The finite correction changes which relative actions the instrument must separat
 
 ## Gate-Word Frequencies and Stability in a Finite Height Interval {#ou-poisson-stable-words-in-finite-window}
 
-`ARGUED` Assume classical RH. Let $T\le U\le2T$, $0<a\le\sqrt T$ and $I=[U-a,U+a]$. At width $w$, the Poisson kernel is $P_w(t)=w/[\pi(w^2+t^2)]$ and the bandwidth is $H_w=\lfloor\log(w/(48\log\log T))/\log 30030\rfloor$. Suppose $H=H_a\ge C2^d$ for a sufficiently large fixed constant $C$. For a prescribed complete word of depth $d$, take $E$ to be its full phase event or the stable part obtained by keeping the middle half of each of its six folded intervals. Their Haar masses $m$ are $64^{-d}$ and $2^{-6}64^{-d}$, respectively. Write $\nu_E$ for the counting measure on signed zero ordinates whose phases lie in $E$, with analytic multiplicity. Then
+`ARGUED` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Let $T\le U\le2T$, $0<a\le\sqrt T$ and $I=[U-a,U+a]$. At width $w$, the Poisson kernel is $P_w(t)=w/[\pi(w^2+t^2)]$ and the bandwidth is $H_w=\lfloor\log(w/(48\log\log T))/\log 30030\rfloor$. Suppose $H=H_a\ge C2^d$ for a sufficiently large fixed constant $C$. For a prescribed complete word of depth $d$, take $E$ to be its full phase event or the stable part obtained by keeping the middle half of each of its six folded intervals. Their Haar masses $m$ are $64^{-d}$ and $2^{-6}64^{-d}$, respectively. Write $\nu_E$ for the counting measure on signed zero ordinates whose phases lie in $E$, with analytic multiplicity. Then
 
 $$
 \nu_E(I)=\frac{ma}{\pi}\log T\,
@@ -145,7 +145,7 @@ Its right derivative at zero is $(n-2)\sum_p\lambda_p$. In a finite height windo
 
 ### Gate Words and Harmonic Readings at the Same Zero {#ou-poisson-word-phase-harmonic}
 
-`ARGUED` Assume classical RH. Sample one zero in the finite height interval $I$, with equal weight per analytic occurrence, and use the same ordinate $\gamma$ to determine a complete gate word $E$ and a harmonic reading. For a prime $p$ in the alphabet and a position $0\le j<d$, let $f(x)=\cos(2\pi\,2^j x_p)$, where $x_p=\gamma\log p/(2\pi)\bmod 1$. If the folded coordinate for $p$ is in bin $[n/2^d,(n+1)/2^d]$, the conditional mean on $E$ is
+`ARGUED` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Sample one zero in the finite height interval $I$, with equal weight per analytic occurrence, and use the same ordinate $\gamma$ to determine a complete gate word $E$ and a harmonic reading. For a prime $p$ in the alphabet and a position $0\le j<d$, let $f(x)=\cos(2\pi\,2^j x_p)$, where $x_p=\gamma\log p/(2\pi)\bmod 1$. If the folded coordinate for $p$ is in bin $[n/2^d,(n+1)/2^d]$, the conditional mean on $E$ is
 
 $$
 \mathbb E_I[f\mid E]
