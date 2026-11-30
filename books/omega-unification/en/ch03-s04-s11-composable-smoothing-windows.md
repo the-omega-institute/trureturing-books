@@ -327,4 +327,22 @@ $$
 
 A single half-integer gate cannot return. With exactly two jumps the second must invert the first, and the return probability has constant term one. Three or more jumps contribute $O(h^3)$ to the sum of squares because every angle is bounded. Conditional on $Q_h\ne1$, a single jump dominates as $h\downarrow0$. The two principal angles have equal mass, so the conditional sum of squares tends to $5\pi^2/18$. The reconstructed gate law supplies the inverse-pair coefficient. This comparison concerns the observable window correction in the RH bound. The difference of the actual prime remainders in the two subsamples requires a separate estimate.
 
+`ARGUED` With the same scalar prime displacement clock, the variance correction on return can start at quadratic or cubic order. For each angle $\theta$ and body diagonal $j$, let $w_{\theta j}$ be the total jump probability on the inverse pair and $d_{\theta j}$ the difference between its two orientation probabilities. The quadratic coefficient above is
+
+$$
+C_2=\tfrac12\sum_{\theta,j}\theta^2(w_{\theta j}^2-d_{\theta j}^2),\qquad
+0\le C_2\le 5\pi^2/72 .
+$$
+
+The mass of each angle level is $1/2$, so the sum of $w_{\theta j}^2$ within it is at most $1/4$. Concentrating each level on one axis with the two orientations equally probable attains the upper bound. The lower bound is attained exactly when each inverse pair has at most one orientation of positive mass.
+
+When $C_2=0$, three jumps already guarantee a return contribution. In this case the real-part level with principal angle $2\pi/3$ has at most four positive-mass gates, each of which cubes to the identity. Let $C_3$ be the coefficient of $h^3$ in the conditional sum of squares on return. Counting only paths that draw the same gate on all three jumps gives
+
+$$
+C_3\ge \tfrac12(2\pi/3)^2\sum_{\theta(q)=2\pi/3}p(q)^3
+\ge \pi^2/576 .
+$$
+
+The last inequality uses the level mass $1/2$ and convexity of the cube. There are finitely many three-jump paths, and paths with more jumps contribute $O(h^4)$ to the sum of squares. The return probability is $1+O(h)$. Hence for $C_2=0$ the conditional sum of squares is $C_3h^3+O(h^4)$, whereas for $C_2>0$ the leading term is $C_2h^2$. Both orders occur. Fixing one orientation per occupied inverse pair realizes the cubic case. This difference in gate sequences enters the preceding Fejér bound through the conditional window variance.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
