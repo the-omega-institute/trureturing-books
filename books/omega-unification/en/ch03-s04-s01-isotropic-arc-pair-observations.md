@@ -270,6 +270,86 @@ $$
 
 Under classical RH, if the depth-two bit law has total variation distance less than $1/4$ from fair, each specified word occurs at some zero ordinate through height $T$. Choosing ordinates for the specified words supplies both comparisons at a common frame. The norms in the quantitative bounds use Haar measure over initial frames.
 
+### Exact Comparison Constants for Linear Orientation Readouts {#ou-s3-native-linear-sharp-comparisons}
+
+`ARGUED` Take a linear readout $F(X)=a_0+\operatorname{tr}(M^{\mathsf T}X)$. Haar orthogonality of the rotation entries gives $\|F-a_0\|_2^2=\|M\|_{\mathrm F}^2/3$. The rational equal-clock loop pair before rounding is represented by $g=(43,-13,-19,11)/50$ and $h=(43,-25,-1,5)/50$. Write $R_rF(X)=F(Xr)$ and set $d=g^{-1}h$ and $e=g^{-1}dg$. The unit quaternion lifts of the relative rotations are
+
+$$
+\begin{aligned}
+d&=(562,-108,246,51)/625,\\
+e&=(14050,2571,4428,4530)/15625 .
+\end{aligned}
+$$
+
+Let $u,v$ be the unit directions of the imaginary parts of these lifts. The two rotations have the same angle $\alpha$, with $\sin(\alpha/2)=\sqrt{74781}/625$. The right average $\Pi_u^R$ over rotations about $u$ retains the component of each row of $M$ along $u$. On the plane perpendicular to $u$, both singular values of $I-d$ equal $2\sin(\alpha/2)$. Thus
+
+$$
+\|F-\Pi_u^R F\|_2
+=\frac{625}{2\sqrt{74781}}\|F-R_dF\|_2 .
+$$
+
+For $gg$ versus $gh$ and $gg$ versus $hg$, put $A=\|F-R_dF\|_2$ and $B=\|F-R_eF\|_2$, respectively. The quaternion coordinates give $m_0=u^{\mathsf T}v=662/1187$ and $c=\cos\alpha=241063/390625$. The symmetric translation average acts on the column index by
+
+$$
+S_1=cI+\frac{1-c}{2}(uu^{\mathsf T}+vv^{\mathsf T}).
+$$
+
+The matrix $uu^{\mathsf T}+vv^{\mathsf T}$ has eigenvalues $1+m_0,1-m_0$ along $u+v,u-v$ and zero in the perpendicular direction. The smallest eigenvalue of $4(I-S_1)$ is therefore $2(1-c)(1-m_0)=5292/15625$. The Dirichlet form for the sum of the two squared differences gives
+
+$$
+\|F-a_0\|_2\le\frac{125}{42\sqrt3}\sqrt{A^2+B^2}.
+$$
+
+Take $b=(u+v)/\|u+v\|$ and any unit vector $w$. The readout $F(X)=w^{\mathsf T}Xb$ attains equality. If the initial frames can be set externally, the equally weighted rule on the twelve Hurwitz rotations gives $A^2$ and $B^2$ exactly.
+
+#### Extension to Spin Two
+
+Suppose the rotations have common angle cosine $0<c<1$ and the absolute inner product of their axes is $m<1$. The symmetric translation average includes both directions, so choose the signs of the axes to give inner product $m$. In bisector coordinates write $u=(a,b,0)$ and $v=(a,-b,0)$, with $a^2=(1+m)/2$ and $b^2=(1-m)/2$. Put $k=1-c$ and $s^2=1-c^2$. The largest spin-one eigenvalue is $\lambda_1=c+ka^2$.
+
+Spin two acts on real symmetric trace-free tensors. The coordinate-axis half-turns permute the two rotations and their inverses, so the symmetric translation average commutes with the half-turns. The diagonal plane and the three off-diagonal coordinates have distinct sign patterns under those turns, giving one two-dimensional block and three one-dimensional blocks. Use Rodrigues' formula in the action $Q\mapsto RQR^{\mathsf T}$. With $p=c+ka^2$ and $q=c+kb^2$, the three off-diagonal eigenvalues are
+
+$$
+c+2k^2a^2b^2,\qquad pc-s^2b^2,\qquad qc-s^2a^2.
+$$
+
+The first is at most $c+k^2/2<c+k/2\le\lambda_1$, and the other two are at most $c<\lambda_1$. The diagonal block is the entrywise square of any of the rotation matrices. It is symmetric and doubly stochastic. The weights joining the third coordinate to the first two are $s^2b^2,s^2a^2$, respectively, so its Laplacian form on a zero-sum vector $x$ is at least
+
+$$
+s^2b^2\big((x_1-x_3)^2+(x_2-x_3)^2\big)
+=s^2b^2(\|x\|^2+3x_3^2).
+$$
+
+Since $s^2b^2=(1+c)(1-\lambda_1)>1-\lambda_1$, the diagonal block on the zero-sum space also has eigenvalues strictly below $\lambda_1$. For the specified rational loop pair, the same inequality therefore holds after subtracting the Haar mean of any readout of bandwidth at most two, with sharp constant $125/(42\sqrt3)$. The linear readout above still attains equality.
+
+### An Exact Spectral Certificate for Spins Two Through Twenty-Four {#ou-s3-native-finite-spin-certificate}
+
+`ARGUED` For the same rational loop pair, the largest spin-one eigenvalue is $\lambda_1=14302/15625$. Set $D=15625$ and lift the four relative rotations $d,d^{-1},e,e^{-1}$ to unit quaternions. Represent $q=(w,x,y,z)$ by
+
+$$
+U(q)=
+\begin{pmatrix}
+w+ix&y+iz\\
+-y+iz&w-ix
+\end{pmatrix}.
+$$
+
+Spin $\ell$ is the symmetric power of $U(q)$ of degree $n=2\ell$. Since $n$ is even, either sign of the quaternion lift gives the same symmetric power and hence a representation of $SO(3)$. In the basis $e_1^{n-j}e_2^j$, column $j$ expands the product of the two linear forms given by the matrix columns, to powers $n-j$ and $j$. A monomial corresponds to the equally weighted average of $\binom{n}{j}$ mutually orthogonal tensors, so its squared norm is $\binom{n}{j}^{-1}$. The Gram matrix is therefore $\Gamma=\operatorname{diag}_{0\le j\le n}(\binom{n}{j}^{-1})$.
+
+Let $S_\ell$ be the average of the four relative rotations in spin $\ell$, and set $C=\operatorname{lcm}_{0\le j\le n}\binom{n}{j}$. The Hermitian matrix to test is
+
+$$
+H_\ell=4D^{n+1}C\,\Gamma(\lambda_1I-S_\ell).
+$$
+
+Each $D U(q)$ has Gaussian integer entries, so this scaling clears the denominators. Start Bareiss elimination with $B^{(0)}=H_\ell$. At step $k$ the pivot $\Delta_{k+1}=B^{(k)}_{kk}$ is the leading principal minor of order $k+1$. Set $\Delta_0=1$. For $i,j>k$ the update is
+
+$$
+B^{(k+1)}_{ij}=
+\frac{\Delta_{k+1}B^{(k)}_{ij}-B^{(k)}_{ik}B^{(k)}_{kj}}{\Delta_k}.
+$$
+
+The determinant identity makes each division exact. The computation checks that every pivot is real and that every division is exact in the Gaussian integers. All $621$ leading principal minors for spins $2\le\ell\le24$ are positive. By Sylvester's criterion, the largest eigenvalue in each of these spins is strictly below $\lambda_1$. Thus the sharp constant for the two comparisons is $125/(42\sqrt3)$ at each bandwidth $1\le L\le24$, with equality attained by the spin-one readout.
+
 ### A Finite Common-Frame Test for Band-Limited Readouts {#ou-s3-native-finite-common-frame}
 
 `ARGUED` In the equal-clock right-multiplication model, suppose the real-valued readout $F$ is a linear combination of $SO(3)$ matrix coefficients of integer spins $0\le\ell\le L$, where $L$ is a nonnegative integer. Measuring $gg,gh,hg$ at each of $(L+1)(2L+1)^2$ predetermined common initial frames gives the exact Haar root-mean-square difference for both word pairs. All integrals and $L^2$ norms below use normalized Haar measure $\mu$.
