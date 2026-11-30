@@ -343,6 +343,17 @@ $$
 
 The Gaussian leg of variance $v/2$ attains this positive separation and is the unique attaining law in this class. Equality first forces the whole shift to be Gaussian. The squared leg characteristic function is then a strictly positive Gaussian characteristic function, and continuity together with the value $1$ at the origin selects its positive square root. The same window slope therefore constrains the leg law in a single split and quantifies the change in law needed to extend that split to arbitrarily many subdivisions.
 
+`ARGUED` When the window slope is close to its Gaussian upper bound, what jump sizes does this constrain? Suppose the terminal law is a symmetric finite-variance Lévy clock with Brownian variance $b$, terminal jump measure $\nu$ and $v=b+\int x^2\,\nu(dx)>0$. Use the characteristic function $\phi_S(t)=\exp[-bt^2/2+\int(\cos(tx)-1)\,\nu(dx)]$. For $Z\sim N(0,v)$ write the slope deficit as $\delta=\mathbb E|Z|-\mathbb E|S|$. At every threshold $R>0$,
+
+$$
+\int_{|x|\ge R}x^2\,\nu(dx)\le\frac{R^2}{J_v(R)}\,\delta,\qquad
+J_v(x)=\frac{x^2}{\sqrt{2\pi v}}-\big(\mathbb E|Z+x|-\mathbb E|Z|\big).
+$$
+
+Set $g(u)=\cos u-1+u^2/2\ge0$. In the absolute-moment Fourier formula write $\phi_S(t)$ as $e^{-vt^2/2}\exp[\int g(tx)\,\nu(dx)]$. Using $e^w-1\ge w$ and interchanging nonnegative integrals gives $\delta\ge\int J_v(x)\,\nu(dx)$. Here $J_v(x)$ equals $(2/\pi)\int_0^\infty e^{-vt^2/2}g(tx)\,dt/t^2$, which gives the displayed formula upon expanding $g$. Set $A=\sqrt{2/(\pi v)}$. Then $J_v(0)=J'_v(0)=0$ and $J''_v(x)=A(1-e^{-x^2/(2v)})$. Hence $J_v(x)/x^2=A\int_0^1(1-u)(1-e^{-x^2u^2/(2v)})\,du$ is positive and increasing for $x>0$, giving the tail variance bound.
+
+For fixed $R$ the coefficient is sharp to first order at the Gaussian law. Use equiprobable jumps $\pm R$ with Poisson rate $\epsilon$ and independent Gaussian variance $v-\epsilon R^2$. The tail variance is exactly $\epsilon R^2$. Taking the limit of $(e^{\epsilon g(tR)}-1)/\epsilon$ in the Fourier integral yields $\delta/\epsilon\to J_v(R)$. For $\epsilon R^2\le v/2$ the bound $g(tR)\le t^2R^2/2$ gives integrable Gaussian domination. Since $J_v(x)$ vanishes to fourth order at zero, this measurement is most sensitive to jumps of a specified positive size. The threshold $R$ makes the choice of clock resolution explicit.
+
 ### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
 
 At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
