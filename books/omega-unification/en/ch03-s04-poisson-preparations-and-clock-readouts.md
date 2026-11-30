@@ -720,6 +720,48 @@ One native right trigram always shifts the axes cyclically. The full native alph
 
 Uniform averaging over these double gates gives an exact memory statistic. Expand a real-linear observer in the sixteen maps $L_aR_b(q)=aqb$ for $a,b\in\{1,i,j,k\}$. Bilateral conjugation rotates the left and right imaginary units independently. The four even signed versions of each cyclic shift have zero mean rotation. Among the permitted double gates the right side is uniform over the four even signs. The left side independently covers those four signs uniformly for each cyclic shift. Hence the average conjugate of an observer $A$ is $(\operatorname{tr}A)I/4$. A rank-two memory plane therefore has mean share $1/2$ on every unit input. Uniform averaging over the single native gates gives the same result.
 
+**How many uniform gate choices can one zero ordinate supply?** `ARGUED` Assume classical RH and use the calibration of *Quantum Geometry* §38.18. Sample one nontrivial zero $\rho=1/2+i\gamma$ with $0<\gamma\le T$, giving equal weight to each occurrence counted with analytic multiplicity. Write $N(T)$ for the count. Retain $x_p=\gamma\log p/(2\pi)\bmod 1$ for $p=2,3,5,7,11,13$ throughout the word. At step $0\le j<d$, take the sign of $\cos(2\pi 2^j x_p)$, assigning a positive bit at zero. In prime order the first and last three signs give the left and right native trigrams. Write $W_d(x)$ for the word. Under Haar probability on the six-torus, a half-turn in one coordinate flips just its first bit almost surely, and doubling preserves uniform measure. Induction on the remaining bits and independence across coordinates give the law $U_d$ of $d$ independent uniform hexagrams. For the zero-phase law $\mu$, a hand derivation gives
+
+$
+\Delta_{T,d}=\sup_E\left|\Pr_\mu(W_d\in E)-U_d(E)\right|
+\ll \frac{2^d+1}{\log T}.
+$
+
+The supremum covers every depth-$d$ word event, with a constant independent of $d\ge1$ and $T$. Thus the whole-word total variation tends to zero when $2^d=o(\log T)$.
+
+For sufficiently large $T$, set $H=\lfloor\log T/(2\log 30030)\rfloor$. For $0<\|k\|_\infty\le H$, use conjugation as needed and write $X=\exp|\sum_p k_p\log p|=A/B>1$ in lowest terms. Unique factorization gives $AB=\prod_p p^{|k_p|}\le30030^H\le\sqrt T$. Comparison with a power of two gives $q\le2X$ for the nearest prime power $q$. Thus $\log X\ge1/A$, and for $q\ne X$ the integer gap $|A-Bq|\ge1$ gives $|\log(X/q)|\ge1/(2A)$. In the sharp-cutoff formula of Appendix C.1 the oscillatory integral is bounded by $2/|\log(X/q)|$ off resonance and equals $T$ at resonance. Under RH, division by $\sqrt X$ bounds the remainder, including the off-resonant term, by $O(\sqrt{AB}\log^2(3T))$ uniformly, since $A/\sqrt X=\sqrt{AB}$. Dividing by $N(T)\sim T\log T/(2\pi)$ gives
+
+$
+\widehat\mu(k)=M_k+O(T^{-3/4}\log T),\qquad
+M_{\pm n e_p}=-\frac{T\log p}{2\pi N(T)p^{n/2}}\quad(1\le n\le H).
+$
+
+All other nonzero modes have $M_k=0$, since only a single-prime mode can give an exact prime power. Six geometric series give $\sum_{k\ne0}|M_k|\ll1/\log T$ in this band. The $O(H^6)$ remainders sum to $o(1/\log T)$. [Sharp-cutoff estimate in Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+To control rounding, take $m=\lfloor H/2\rfloor+1$ and the circle Fejér kernel $F_m(u)=m^{-1}(\sin(\pi m u)/\sin(\pi u))^2$, extended by continuity. Its normalized square $K_m=F_m^2/\int F_m^2$ has degree $2m-2\le H$. The identity $\int F_m^2=(2m^2+1)/(3m)$ and the sine bounds give $K_m(u)\ll\min(m,m^{-3}\|u\|^{-4})$, where $\|u\|$ is distance to the nearest integer. On $\|u\|\le1/(4m)$ we have $F_m\ge4m/\pi^2$, so this interval carries a fixed positive mass. For independent jitter $Z$ of product density $K=K_m^{\otimes6}$, it follows that $\Pr(\|Z\|_\infty\le1/H)\ge c>0$. Integrating the pointwise bound gives $\mathbb E\|Z\|_\infty\ll1/H$. Since $|\widehat K|\le1$, the absolute Fourier sum above gives $\mu*K$ a density $1+O(1/\log T)$ uniformly relative to Haar probability.
+
+In each coordinate the cuts are $(2\ell+1)/2^{j+2}\bmod1$, a total of $\sum_{j=0}^{d-1}2^{j+1}=2^{d+1}-2$ points. Let $B_r$ be the union of the **closed** strips where some coordinate lies within $r$ of a cut. Its Haar volume is at most $12(2^{d+1}-2)r$. From any point of $B_r$, a displacement of at most $1/H$ in the maximum norm lands in $B_{r+1/H}$. Hence
+
+$
+c\,\mu(B_r)\le(\mu*K)(B_{r+1/H})\ll 2^d(r+1/H).
+$
+
+Given $Z=z$, a change in any bit requires the starting point to lie in $B_{\|z\|_\infty}$, including when either endpoint is a tie. By independence, the probability that the word changes is at most $\mathbb E\,\mu(B_{\|Z\|_\infty})\ll2^d/H$. Integrating the smoothed density over the preimage of any word event costs a further $O(1/\log T)$, giving the stated bound.
+
+Keep the unknown common phase and labelled readings above, insert the word on the preparation side, and execute the full native alphabet on $D_4$. Preserving clock equivalence requires exactly that the right factor preserve the unoriented $i$ axis. In the ideal walk the axis moves to either of the other two with equal probability. Its return probability obeys $p_0=1$ and $p_{d+1}=(1-p_d)/2$, giving $p_d=[1+2(-1/2)^d]/3$. The encoded preservation probability is within $\Delta_{T,d}$ of $p_d$. It is exactly zero at one step and $1/2+O(1/\log T)$ at two. The same additive bound holds for the mean of every $[0,1]$-valued word statistic. For instance, for a fixed input and rank-two observer plane, the mean memory share conditional on a preserving double gate is $1/2+O(1/\log T)$, since the ideal conditioning event has probability $1/2$. Reading $\gamma$ as well allows a record-by-record test of $W_d=W_d(x(\gamma))$. An independently sampled uniform word passes that test with probability only $64^{-d}$. A physical timing comparison additionally requires a calibrated path and clock coupling.
+
+**How narrow can the Poisson preparation be for growing gate words?** Under classical RH, sample one actual signed ordinate with analytic multiplicity and weights proportional to $P_a(\gamma-U)$, where $P_a(t)=a/[\pi(a^2+t^2)]$. Use that ordinate throughout the six-prime gate word. Let $T\le U\le2T$, $a\le\sqrt T$, and put $H=\lfloor\log(a/(48\log\log T))/\log 30030\rfloor$. For $H\ge2$ and sufficiently large $T$, the whole-word error in total variation is
+$
+O\!\left(\frac{2^d}{H}+\frac1{\log T}\right).
+$
+Thus the Poisson width may grow with $a/\log\log T\to\infty$, and the word law still converges whenever $2^d=o(\log(a/\log\log T))$.
+
+For a nonzero integral mode with $\|k\|_\infty\le H$, choose the sign so $\lambda=\sum_p k_p\log p>0$. Write $X=e^\lambda=A/B$ in lowest terms. Then $AB\le30030^H\le a/(48\log\log T)$ and $\lambda\ge1/A$. Apply the Guinand–Weil formula to $h(t)=P_a(t-U)e^{i\lambda t}$. This test is analytic in $|\Im t|\le3/4<a$ for large $T$ and decays quadratically on each horizontal line there. With angular Fourier variable $s$, its transform is $e^{-a|s-\lambda|}e^{iU(\lambda-s)}$. An exact prime-power resonance at $n=X$ therefore contributes $-\Lambda(X)/(2\pi\sqrt X)$. All other positive-frequency terms near $X$, for $X/2\le n\le2X$, satisfy $|\log(n/X)|\ge|n-X|/(2X)$. The nearest nonresonant integer is at least $1/B$ away and successive integers on each side are one apart. Summing the geometric tails costs $O(e^{-a/(2A)})$ since $\log(2X)/\sqrt X$ is bounded and $a/(2X)\ge24\log\log T$. The farther prime terms cost $O(2^{-a/2}\sqrt X\log(2X))$ by extracting $2^{-a/2}$ and summing the remaining power tails. The negative-frequency prime terms are $O(2^{-a/2})$.
+
+For the archimedean term let $D(t)=\Re\psi(1/4+it/2)-\log\pi$. Its constant part $D(U)\widehat h(0)$ is $O(\log T\,e^{-a/A})$. The weighted difference $D(t)-D(U)$ has absolute integral $O((a/T)[1+\log(1+T/a)])$. On $|t-U|\le U/2$ use $D'(t)=O(1/T)$. Outside, set $t=Uv$ and integrate a multiple of $(1+|\log|v||)/(v-1)^2$. The pole evaluations are $O(a\sqrt X/T^2)$. At $\lambda=0$ the same estimates give total weight $Z=\log T/(2\pi)+O(1)$.
+
+The nonzero modes after normalization thus equal $-\Lambda(X)/(2\pi Z\sqrt X)$ plus remainders whose absolute sum on the cube is $o(1/\log T)$. Indeed $e^{-a/(2A)}\le(\log T)^{-24}$, and the archimedean error is $O(T^{-1/2}\log T)$ before normalization. The single-prime main terms have summable geometric coefficients. The preceding squared Fejér smoothing and closed-strip coupling therefore apply with this $H$. For a fixed unit input in the calibrated gate model, this controls word-only averages, including the fraction of preparation-side words preserving clock equivalence. Observations using the retained ordinate in addition to the word require a joint estimate.
+
 Use the unit-quaternion model of AXIOM-Ω from §39.1 of *Quantum Geometry*. Its carrier is $S^3\subset\mathbb R^4$, its ternary comparison is $[x,y,z]=xy^{-1}z$, and its reading is $\kappa(x,y)=(1+\langle x,y\rangle)/2$, with the ambient Euclidean inner product. Endpoint transport from $x$ to $y$ acts on any state $w$ by $T_{xy}(w)=[y,x,w]$. Law I gives
 
 $$
