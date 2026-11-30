@@ -98,6 +98,21 @@ Unequal legs can allow recovery of every turn law even at larger displacements. 
 
 `ARGUED` Write $\mu$ for the law of the single-pair displacement $u$ and put $\nu(du)=\mu(du)/\sin u$. For odd $k$ the even-count data give $2(\int\sin(ku)\,\nu(du))^2$. The product-to-sum identity expresses this as the cosine moment at $k$ of one positive measure. This measure is the sum of the images of $\nu\otimes\nu$ under $|u-w|$ and $\pi-u-w$. They are supported on $[0,h-l]$ and $[\pi-2h,\pi-2l]$. Both intervals lie strictly below $\pi/2$, so the odd cosine moments determine the sum. Indeed $\cos((2j+1)x)$ is $\cos x$ times a degree-$j$ polynomial in $\cos^2x$ with nonzero leading coefficient. When the intervals are disjoint, restriction gives the second image directly. Even if they touch at one endpoint, each image carries half the total mass, fixing the allocation of any atom there. Reflecting the second image gives the real-line self-convolution $\nu*\nu$. The positive square root of its bilateral Laplace transform on the real axis determines $\nu$. Multiplication by $\sin u$ then recovers $\mu$.
 
+### Choosing coordinates to reconstruct one spinor {#ou-adaptive-hopf-coordinate-recovery}
+
+With a fresh copy of the same spinor at every setting, two calibrated gate instructions turn a signed Hopf reading into a coordinate of the rotation matrix. Choosing the probe axes in sequence allows reconstruction of an individual input.
+
+**Five adaptive settings recover the spinor (hand derivation, `ARGUED`).** Read the entire first column $u$ and choose an index $\ell$ with largest absolute coordinate. Read the two entries of the second column $v$ with indices different from $\ell$. Orthogonality determines $v_\ell$ from $u_\ell v_\ell=-\sum_{s\ne\ell}u_s v_s$, and $|u_\ell|\ge1/\sqrt3$. Their cross product recovers the last column.
+
+The same rule gives a uniform linear error bound near zero noise. Choose $\ell$ from the observed first column, and suppose two candidate rotations fit all five readings within error $\eta$. For each first column, $|u_\ell|\ge1/\sqrt3-2\eta$. Subtracting the two orthogonality equations bounds the missing coordinate by
+$$
+|v_\ell-v'_\ell|\le\frac{2(\sqrt2+\sqrt3)\eta}{1/\sqrt3-2\eta}
+\qquad \left(0\le\eta<\frac1{2\sqrt3}\right).
+$$
+The numerator uses the Euclidean differences of the two measured entries of $v$ and all three entries of $u$. Together with the cross product, the estimate controls the projective spinor distance by a constant times $\eta$ as $\eta\to0$.
+
+Four adaptive settings cannot always recover the spinor. Restrict the input rotations to signed permutation matrices of determinant $+1$. Give zero to the first query. If the second query uses a different row and column from the first, a second zero leaves three permutation patterns, with four sign assignments apiece. Two further ternary answers cannot separate twelve candidates. If the second query shares a row or column with the first, a second zero leaves two patterns sharing the forced nonzero entry of that row or column. Any third query has an answer that leaves at least four candidates. A cell present in both patterns has either sign in four of the eight candidates. A cell missing from at least one pattern has four or more zero answers. A fourth ternary answer cannot separate four candidates. Repeating either query also leaves ambiguity.
+
 ## Timing Correlated Turns {#ou-isotropic-correlated-turns}
 
 `ARGUED` Correlating turns from one pair to the next cannot cancel the **mean** excess of the direct-arc logarithmic clock if the average turn cosine is zero. Here $s=\cos^2 a>1/2$ with $a>0$, $k=(1-s)/s$, and $f(z)=-\log(1+kz)$. Choose a pair uniformly from the record and call its turn cosine $Z$. If $\mathbb E Z=0$ and $v=\mathbb E Z^2$, the mean clock excess per pair satisfies the sharp bounds
