@@ -59,7 +59,7 @@ $$
 由主子式判据，$T_1(u) \succeq 0$ 当且仅当 $\det T_1(u) = 4 - \frac{\widehat{\lambda}^2}{p} = \frac{4p - \widehat{\lambda}^2}{p} \ge 0$，恰与有理不等式 **$4p - \widehat{\lambda}^2 \ge 0$** 丝毫不差等价！
 
 ::: {.remark #rem-ch15-rh-epistemology title="认识论边界：四元赫克—拉马努金界与经典黎曼猜想及高阶自守谱的严格区分"}
-经典 RH 与全体狄利克雷 $L$ 函数的 GRH 在本书中作为**外部已核验形式化事实**使用：Levent Alpöge 的终端声明见[固定版本的 `Main.lean`](https://github.com/the-omega-institute/riemann-hypothesis/blob/b14f2bd19e5e12a4ba6b1d207e3c5fbb06e49ed6/src/Main.lean)，五条终端定理的标准公理闭包见[独立核验记录](https://math.mit.edu/~drew/grh/audit.log)。这项外部成果与本卷的有理赫克判据须分别归属；它不等于在零公理 `OmegaMath` 内部重构了解析谱理论。以下四类陈述各有自己的证据边界：
+本书引用[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)定位经典 $\zeta$ 函数的非平凡零点，引用[狄利克雷零点定位定理](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re)定位全体狄利克雷 $L$ 函数在开临界带内的零点。Levent Alpöge 的原始终端声明见[固定版本的 `Main.lean`](https://github.com/the-omega-institute/riemann-hypothesis/blob/b14f2bd19e5e12a4ba6b1d207e3c5fbb06e49ed6/src/Main.lean)，五条终端定理的标准公理闭包见[独立核验记录](https://math.mit.edu/~drew/grh/audit.log)。这些声明在仓库的经典分析层冻结。下文的有理赫克界在 `OmegaMath` 中另有证明。以下四类陈述各有自己的证据边界：
 
 1. **内核冻结锚点**：经典层 [@thm-ch15-toeplitz-circle] 严格证明了有限反演闭合复族的托普利茨半正定性与单位圆定位等价（抽象判据桥，而非具体 $L$ 函数零点位置的证明）；使用 `OmegaInit` 与 `OmegaMath` 的严格端 D5 结果（`strict_omega.axioms: []`）中，[@thm-ch15-hecke-t5-chi1-eigenvalue] 与 [@thm-ch15-hecke-t5-ramanujan-margin] 对**一切**非零整四元数 $\mathbf{q} \in \mathbb{Z}^4 \setminus \{0\}$ 无公理锁死了模方 $5$ 自旋 $1$ 特征标本征值 $-\frac{2}{5}$ 与严格正定裕度 $\frac{496}{25} > 0$，而 [@thm-ch15-lps-hecke-trace-formula]、[@thm-ch15-lps-hecke-traces]、[@thm-ch15-lps-ramanujan-margins] 与 [@thm-ch15-lps-degree-four-eigenbasis] 进一步无公理锁死了各整数自旋的标量特征标递推及其前六项有理值、$d = 1, 2, 3, 4$（自旋 $j = \frac{1}{2}, 1, \frac{3}{2}, 2$）四层低自旋对称幂整数矩阵与正定裕度以及四次对称幂壳层的完整五条整数本征基。
 2. **规范 LPS 构造的全谱界（文献结果，未在本书形式化）。** 对 $p\equiv1\pmod4$ 的规范集 $S_p$，Lubotzky、Phillips 与 Sarnak 证明了 $\mathrm{SO}(3)$ 的非常值谐波上的界 $|\widehat\lambda|\le2\sqrt p$（*Comm. Pure Appl. Math.* **40**, 401–420, 1987）。他们构造的有限凯莱图 $X^{p,q}$ 的非平凡邻接谱满足同一界，双分情形须去掉 $\pm(p+1)$（*Combinatorica* **8**, 261–277, 1988）。下文 $V_3,\dots,V_6$ 的逐壳计算与 $X^{5,13}$ 的有限移位核验使用精确算术。
@@ -145,7 +145,7 @@ $$
 
 更定量地，对 $T>0$，若独立认证左侧总缺陷不超过 $\varepsilon<4/(T^2+1/4)$，则无需预设 RH 即可排除高度 $T$ 内的重零点：反射选取实部不超过 $1/2$ 的代表，共轭提供两枚不同零点的代价。离线四点轨道还给出定位阈值；固定偏移时它随高度按 $T^{-4}$ 衰减，单重性阈值则按 $T^{-2}$ 衰减。附录保留完整轨道、严格边界与证明；取得总缺陷上界仍是独立输入。
 
-同一列全空间试探误差还把定位与单重性连成两道速率门槛（手工推论）。设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，$U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。仅有 $\liminf_jU_j\log N_j<\infty$ 就已迫使 RH 定位：任何右半带零点都会给全部 $d_N^2$ 一个固定正下界，使该乘积趋于无穷；反射再排除左半带。达到更强的 $\liminf_jU_j\log N_j\le2\lambda_1$ 则进一步消去重数代价，迫使全部零点单重。[姊妹卷同一附录](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/appendix-m.md#rem-appm-burnol-li-multiplicity-penalty)给出完整的极限下确界论证；它不调用外部 RH，仍须构造保留整个半直线误差的试探上界。
+同一列全空间试探误差还把定位与单重性连成两道速率门槛（手工推论）。设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，$U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。仅有 $\liminf_jU_j\log N_j<\infty$ 就已迫使 RH 定位：任何右半带零点都会给全部 $d_N^2$ 一个固定正下界，使该乘积趋于无穷；反射再排除左半带。达到更强的 $\liminf_jU_j\log N_j\le2\lambda_1$ 则进一步消去重数代价，迫使全部零点单重。[姊妹卷同一附录](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/appendix-m.md#rem-appm-burnol-li-multiplicity-penalty)给出完整的极限下确界论证；该论证独立于上述临界线定理，仍须构造保留整个半直线误差的试探上界。
 
 ::: {.problem #prob-ch15-post-grh-simplicity title="临界线定位之后：非平凡零点是否全部单重？"}
 对每个满足 $0<\operatorname{Re}\rho<1$ 与 $\zeta(\rho)=0$ 的 $\rho$，证明 $\zeta'(\rho)\ne0$，即 $m(\rho)=1$。经典 RH 与狄利克雷 GRH 确定零点位置，尚未解决这个问题；上面的正性与自伴性算例说明，单靠这两种抽象性质不能排除重数。

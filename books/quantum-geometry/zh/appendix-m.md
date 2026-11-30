@@ -15,7 +15,7 @@ $$
 
 令 $s_\pm=1/2\pm\epsilon+it$。[统一 ζ 反射估计](lean:D5/S3/Weil/Analytic/NymanZetaReflectionBound.zeta_reflection_norm_le)给出一个 $K>0$，使得对所有 $t\in\mathbb R$ 和 $0\le\epsilon\le1/4$ 都有 $|\zeta(s_-)|\le K(1+|t|)^\epsilon|\zeta(s_+)|$。完备 ζ 函数的反射关系把这一步归结为 Gamma 因子的比值。乘积形式在共同零点处也成立，在 $\zeta(s_+)\ne0$ 时可以除以右侧的 ζ 模值。
 
-Báez–Duarte 对 $f_{2\epsilon,N}=\sum_{a\le N}\mu(a)a^{-2\epsilon}\rho_a$ 先乘 $x^{-\epsilon}$，再在临界线上做 Mellin 变换。式 (2.7) 将它写成 $-\zeta(s_-)/s_-$ 乘以有限和 $\sum_{a\le N}\mu(a)a^{-s_+}$。由临界线定理 [@conj-riemann-hypothesis] 及莫比乌斯狄利克雷级数在该半平面内的收敛判据，有限和趋于 $1/\zeta(s_+)$，反射界控制极限中的 ζ 比值。对每个固定的 $0<\epsilon<1/4$，要把有限合成本身的收敛传回 $L^2$，还须获得对截断 $N$ 一致的平方可积控制。原文由引理 2.1 和 Lindelöf 型增长界得到大小为 $O_\epsilon((1+|t|)^{-1+2\epsilon})$ 的控制函数，这一步仍待形式化。反射界包含 $\epsilon=1/4$，而上述控制函数在该端点的平方积分发散。[Báez–Duarte，§2，式 (2.6)–(2.8)](https://arxiv.org/abs/math/0202141v2)
+Báez–Duarte 对 $f_{2\epsilon,N}=\sum_{a\le N}\mu(a)a^{-2\epsilon}\rho_a$ 先乘 $x^{-\epsilon}$，再在临界线上做 Mellin 变换。式 (2.7) 将它写成 $-\zeta(s_-)/s_-$ 乘以有限和 $\sum_{a\le N}\mu(a)a^{-s_+}$。由临界线定理 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 及莫比乌斯狄利克雷级数在该半平面内的收敛判据，有限和趋于 $1/\zeta(s_+)$，反射界控制极限中的 ζ 比值。对每个固定的 $0<\epsilon<1/4$，要把有限合成本身的收敛传回 $L^2$，还须获得对截断 $N$ 一致的平方可积控制。原文由引理 2.1 和 Lindelöf 型增长界得到大小为 $O_\epsilon((1+|t|)^{-1+2\epsilon})$ 的控制函数，这一步仍待形式化。反射界包含 $\epsilon=1/4$，而上述控制函数在该端点的平方积分发散。[Báez–Duarte，§2，式 (2.6)–(2.8)](https://arxiv.org/abs/math/0202141v2)
 
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="零尾部配平与首个 Li 速率的保留（手工推导）"}
 上尾部可以精确消去，但须分别核对趋零与尖锐速率。沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的记号，对 $N\ge1$ 与实系数 $c=(c_1,\ldots,c_N)$，令
@@ -504,7 +504,7 @@ $$
 \end{aligned}
 $$
 
-这里级数比较保留了 $f_2(H)$，所以首个完整窗口仍计入；恰好位于 $H$ 的零点只属于有限部分。$W_H=O(\log^2 H/H)\to0$，且这一尾界不依赖临界线定位。有限高度内只有有限多个互异零点，故总平方重数和与 $E$ 都是有限实数。在前述 RH 定位下，可据此将 Burnol–Li 分解写成收敛级数的等式 $\sum_{\rho\in\mathcal Z}m_\rho^2/|\rho|^2=C_{\mathrm{Li}}+E$。
+这里级数比较保留了 $f_2(H)$，所以首个完整窗口仍计入；恰好位于 $H$ 的零点只属于有限部分。$W_H=O(\log^2 H/H)\to0$，且这一尾界不依赖临界线定位。有限高度内只有有限多个互异零点，故总平方重数和与 $E$ 都是有限实数。由 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 给出的临界线定位，可将 Burnol–Li 分解写成收敛级数的等式 $\sum_{\rho\in\mathcal Z}m_\rho^2/|\rho|^2=C_{\mathrm{Li}}+E$。
 
 若 $E_H:=\sum_{|\operatorname{Im}\rho|\le H}m_\rho(m_\rho-1)/|\rho|^2$，则 $E_H\le E\le E_H+W_H$。例如，对整数 $k\ge2$，由 $\ell_{2^k}<k+1$ 得
 

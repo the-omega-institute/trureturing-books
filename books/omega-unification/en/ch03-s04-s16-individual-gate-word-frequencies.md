@@ -127,7 +127,7 @@ $$
 \operatorname{TV}=1-\mathbb E\min\left\{\prod_{p\in J}\ell_p^+,\prod_{p\in J}\ell_p^-\right\}.
 $$
 
-Projecting onto any tagged coordinate gives the lower bound $\max_{p\in J}u_p$. Each stay probability is at least $1-u_p$, giving the upper bound $1-\prod_{p\in J}(1-u_p)$. Applying this readout in the finite height window above adds just two source cuts per tagged coordinate. The earlier strip estimate and sharp cutoff argument apply to every event of the observed labels, so the joint law in each direction stays within $O(2^d/H+1/\log T)$ of its Haar model in total variation. The triangle inequality gives the same order of error for the distance between directions. [Written derivation](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291311891)
+Projecting onto any tagged coordinate gives the lower bound $\max_{p\in J}u_p$. Each stay probability is at least $1-u_p$, giving the upper bound $1-\prod_{p\in J}(1-u_p)$. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) locates the nontrivial zeros in the finite height window above. Applying the readout there adds just two source cuts per tagged coordinate. The earlier strip estimate and sharp cutoff argument apply to every event of the observed labels, so the joint law in each direction stays within $O(2^d/H+1/\log T)$ of its Haar model in total variation. The triangle inequality gives the same order of error for the distance between directions. [Written derivation](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7291311891)
 
 A single stored bit can summarize all six source semicircle directions. Keep reading the full folded word before and after the shift. Write $a_p=n\lambda_p$, and let $B_p\in\{-1,1\}$ be the direction in which a positive shift attempts to move in coordinate $p$. Given the source word, these directions are independent and equally likely. Put $U=|h|\sum_p a_p\le1$. Over all binary encoders that can depend on the source word, the optimal direction total variation satisfies
 
@@ -192,6 +192,19 @@ Assign the seven colors distinct two-element subsets of five reference labels. F
 For necessity under Haar, fix $u$ and select a neighbor of its label in each coordinate. Consider $u$ and the six words differing from it only in the selected neighbor at one coordinate. Every distinct pair of these seven words occurs in both orientations conditional on $U=u$. In each coordinate, a prescribed change can occur by crossing its chosen cut, reflection exchanges the orientation, and a positive-length interior interval permits no change. The six coordinate events have positive product measure.
 
 Under the common-source coupling, achieving the upper bound requires correct decisions under both signs on almost every unequal pair. For a decision rule with $m$ reference labels, associate to each of the seven words its subset of labels yielding the positive decision. A pair occurring in both orientations requires a label in each subset outside the other. The seven subsets thus form an antichain. Sperner's theorem bounds an antichain on four labels by $\binom42=6$, so four labels cannot suffice. The same bound holds for randomized references because an optimal Bayes decision can be deterministic and still needs a suitable label for each orientation.
+
+### The Reference Alphabet at the Single-Cut Limit {#ou-poisson-word-height-reference-at-cutoff}
+
+`ARGUED` Let $p_*$ be the prime with the greatest $\lambda_p$ and set $2s\lambda_{p_*}=1/n$. Keep a Haar source and encode the forward word alone. The smallest reference alphabet has $64$ labels at depth $d=1$ and $33$ labels at every depth $d\ge2$. Both use six bits at fixed binary width.
+
+Join distinct words when they occur as a shifted pair with positive probability. The reflection argument forces joined words to have disjoint reference labels, even with the source word observed. A proper coloring also suffices. The receiver compares the shifted word's color with the forward reference color, so every unequal shifted pair is distinguished.
+
+Order the folded cells of $p_*$ as $0,\ldots,L-1$, with $L=2^d$. Consider all words sharing one cell as a layer. At displacement $1/n$, only the two outer cells can give equal shifted labels on a set of positive measure, since their arcs have length $2/n$ and the inner arcs have length $1/n$. Unequal labels can occur in either direction across a cut between adjacent cells. The remaining five coordinates have stricter displacements and can also stay inside any cell. At depth one both layers are outer and adjacent, so the original $64$-word lower bound still applies, and the six parities attain it almost surely.
+
+For $d\ge2$, take $32$ words in layer $0$ by choosing between two adjacent labels in each of the other five coordinates. These words are pairwise joined. One word in layer $1$ using any of those choices joins all $32$, giving the lower bound $33$.
+
+Write $c$ for the five parity bits encoded as an integer in $\{0,\ldots,31\}$. Use $c$ as the color in layer $0$. In the last layer, replace color $0$ with $32$ and keep the other colors. Give odd interior layers color $32$ and even interior layers color $0$. Consecutive layers have disjoint color sets, since the last interior layer is even. Within an outer layer the five parities distinguish every joined pair. An interior layer has no positive-probability joins within itself. This construction uses exactly $33$ colors.
+
 
 ### Testing Stability with Symmetric Readings {#ou-poisson-word-symmetric-stability}
 
