@@ -236,6 +236,40 @@ At positive height offset, at most one prime can satisfy $\lambda_p s\in \tfrac1
 | One prime at an integer or half-integer phase | $4$ | $32$ |
 | One prime at an odd quarter-multiple | $2$ | $2$ |
 
+### Computing the Conditional Graphs Between Half-Cell Offsets {#ou-poisson-word-height-reference-half-cell-graphs}
+
+`ARGUED` At arbitrary depth, use the $n=2^{d+1}$ equal cells of one phase circle. Reduce the cell index $k$ modulo $n$. Its folded bin index $b(k)=\min(k,n-1-k)$ determines the coordinate word in the cell interior. At an exact cosine zero, assign that bit its specified nonnegative value. For a fixed shift the source and shifted cell boundaries have Haar measure zero. For a phase shift $q\ge0$ write $nq=a+\beta$ with $a$ integral and $0\le\beta<1$. If the initial position inside cell $k$ is $y\in[0,1)$ in units of the cell width, the shifted cell indices before folding are
+$$
+k+a+\lfloor y+\beta\rfloor,\qquad
+k-a+\lfloor y-\beta\rfloor.
+$$
+The two thresholds in $y$ are $1-\beta$ and $\beta$. Under Haar measure $y$ is uniform in its source cell. The corrections to the starting pair $(k+a,k-a)$ have the following weights.
+
+| Fractional shift | Ordered corrections | Weights in the same order |
+| --- | --- | --- |
+| $0\le\beta\le1/2$ | $(0,-1)$, $(0,0)$, $(1,0)$ | $\beta$, $1-2\beta$, $\beta$ |
+| $1/2\le\beta<1$ | $(0,-1)$, $(1,-1)$, $(1,0)$ | $1-\beta$, $2\beta-1$, $1-\beta$ |
+
+Fold both shifted cells and add the weights of coinciding output pairs. Conditional on a folded source label $u$, the two original cells $u$ and $n-1-u$ have equal mass. Averaging their two rows of pair laws gives the coordinate law at that source label. The six coordinate laws multiply because the Haar phases are independent and the source word specifies one folded label in each coordinate.
+
+For the height offset $s$, use $q_p=\lambda_p s$ in coordinate $p$. A conditional pair probability is polynomial of degree at most six on each open interval cut out by $2n\lambda_p s\in\mathbb Z$. The individual row weights are positive or identically zero throughout such an interval. The support, all the conditional graphs and their union are therefore constant there, as are the two minimum reference alphabet sizes. At a boundary the displayed weights give the graph by retaining pairs of positive mass.
+
+### Exact Accuracy with Two Reference Labels {#ou-poisson-word-height-reference-two-label-cut}
+
+`ARGUED` Keep the exact source word $U$, the exact shifted word and equal sign priors. The phase law is invariant under reflection, and the reference can read the source phase. For each source word $u$, give the edge $\{v,w\}$ of $G_u$ the conditional mass of the two orientations $(v,w)$ and $(w,v)$. Let $C_u$ be the largest total weight of edges crossing a cut. The best success probability with two reference labels is
+$$
+\frac{1+\mathbb E[C_U]}2.
+$$
+Indeed, for fixed $u$ the decoder assigns to each shifted word the subset of labels that yield a positive decision. For each unequal pair, the reference can choose the best label in each orientation. The mean success over its two orientations is one for distinct singleton subsets, and three quarters for a singleton paired with the empty or full subset. It is one half for identical subsets or for the empty subset paired with the full subset. Equal shifted words always contribute one half.
+
+Replace each empty or full subset independently by a uniformly chosen singleton. This leaves the expected success of an edge from such a vertex to an existing singleton unchanged. It raises the expected success on edges between two replaced vertices. Thus there is an optimal assignment using only singletons. Its two parts give a cut, and every crossing edge raises success by half its mass. A deterministic Bayes decoder exists even when the reference is randomized, so the same argument gives the bound in that case.
+
+Under the independent Haar phase law at depth one, take a reduced displacement $q_*=1/4+\delta$ in one coordinate with $0<q_*<1/2$. Its disagreement probability is $\rho_*=1-4|\delta|$. Suppose the other five displacements are generic. Write $L_i$ for their conditional equal-pair probabilities, $e_i=(1-L_i)/2$ for either ordered unequal-pair probability, and put $L=\prod_i L_i$, $B=\prod_i\min(L_i,e_i)$. Cutting by the distinguished bit crosses edges of total weight $\rho_*$ at every source word. These crossing edges form a connected graph because each word joins the word in the opposite layer whose remaining five labels are all center bits. Each such edge has weight at least $\rho_*B$. A different partition, even after exchange of its two parts, loses at least that much crossing weight. It gains at most $(1-\rho_*)(1-L)$ from edges in the same layer. Therefore, when
+$$
+(1-\rho_*)(1-L)<\rho_* B,
+$$
+the bit cut is optimal. This condition holds in an open neighborhood of an odd-quarter displacement, where $\rho_*=1$ at the center and the other five probabilities remain generic by unique factorization. There the gap between the two-label accuracy and the coupling bound is $2|\delta|(1-L)$.
+
 ### Testing Stability with Symmetric Readings {#ou-poisson-word-symmetric-stability}
 
 `ARGUED` Compare the three words at $\gamma-h$, $\gamma$, and $\gamma+h$. For a single phase displacement $s$, set $r=\operatorname{dist}(s,\mathbb Z)$. Their Haar agreement probability is

@@ -24,7 +24,7 @@ $$
 =O_{\epsilon,\eta}\bigl(N^{-\epsilon/3}(1+|t|)^\eta\bigr).
 $$
 
-由原文式 (2.7)，$x^{-\epsilon}f_{2\epsilon,N}$ 的临界线 Mellin 变换为上述有限和乘 $-\zeta(s_-)/s_-$。由反射界和 RH 下的 Lindelöf 界，$\lvert\zeta(s_-)\rvert\ll_{\epsilon,\eta}(1+|t|)^{\epsilon+\eta}$。又有 $\lvert s_-\rvert^{-1}\ll(1+|t|)^{-1}$，所以变换与其逐点极限之差至多为 $O_{\epsilon,\eta}(N^{-\epsilon/3}(1+|t|)^{-1+\epsilon+2\eta})$。取 $2\eta<1/2-\epsilon$，其平方关于 $t$ 可积，包含 $\epsilon=1/4$。每个加权有限和在零处为 $O(x^{-\epsilon})$，在无穷处为 $O(x^{-1-\epsilon})$，故满足上述 Mellin–Plancherel 恒等式的绝对收敛与平方可积条件。恒等式将变换的 $L^2$ 柯西性传回原空间，逐点极限辨认出 $L^2$ 极限。于是
+由原文式 (2.7)，$x^{-\epsilon}f_{2\epsilon,N}$ 的临界线 Mellin 变换为上述有限和乘 $-\zeta(s_-)/s_-$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)推出的 Lindelöf 界结合反射界给出$\lvert\zeta(s_-)\rvert\ll_{\epsilon,\eta}(1+|t|)^{\epsilon+\eta}$。又有 $\lvert s_-\rvert^{-1}\ll(1+|t|)^{-1}$，所以变换与其逐点极限之差至多为 $O_{\epsilon,\eta}(N^{-\epsilon/3}(1+|t|)^{-1+\epsilon+2\eta})$。取 $2\eta<1/2-\epsilon$，其平方关于 $t$ 可积，包含 $\epsilon=1/4$。每个加权有限和在零处为 $O(x^{-\epsilon})$，在无穷处为 $O(x^{-1-\epsilon})$，故满足上述 Mellin–Plancherel 恒等式的绝对收敛与平方可积条件。恒等式将变换的 $L^2$ 柯西性传回原空间，逐点极限辨认出 $L^2$ 极限。于是
 
 $$
 \|x^{-\epsilon}(f_{2\epsilon,N}-f_{2\epsilon})\|_2
@@ -40,11 +40,11 @@ $$
 |S_X(t)-1/\zeta(s_+)|\le C X^{-b}(1+|t|)^\delta.
 $$
 
-移线停在实部 $-b$，所以倒数 ζ 所取的实部至少为 $1/2+\epsilon-b$。该半平面上除 ζ 的极点外无零点，倒数在极点处解析延拓，因此移线只取 Perron 核在零点的留数。[主仓形式化](https://github.com/the-omega-institute/trureturing/issues/36666)
+移线停在实部 $-b$，所以倒数 ζ 所取的实部至少为 $1/2+\epsilon-b$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，该半平面内 ζ 的非极点都不为零。倒数在 ζ 的极点处解析延拓，因此移线只跨越 Perron 核在移线变量 $z=0$ 的极点。[主仓形式化](https://github.com/the-omega-institute/trureturing/issues/36666)
 
 对固定 $0<\epsilon\le1/4$，取 $\delta=1/16$。右侧 ζ 增长界在大高度给出指数 $1/16$ 的控制，低高度由连续性覆盖。再用反射界，可将乘以 $\zeta(s_-)/s_-$ 后的平方误差控制在 $O_{\epsilon,b}(X^{-2b}(1+|t|)^{-7/4+2\epsilon})$。此处用了 $|s_-|\ge(1+|t|)/5$。积分得 $O_{\epsilon,b}(X^{-2b})$。这是书面推导，仍待将这一整条估计、有限加权合成的 Mellin 恒等式和正半轴收敛在 Lean 中接起来。这里的常数可依赖 $\epsilon$ 和 $b$，随后令 $\epsilon$ 趋于零需要单独控制极限 ζ 比值。[右侧 ζ 增长界](https://github.com/the-omega-institute/trureturing/blob/36e92a1039e6eb40dbe924fd04397a7fc0b97ba7/D5/S3/Weil/ZetaPntBounds/MobiusBoundaryClusterExclusion.lean#L474)
 
-**阻尼趋零时的 Poisson 能量。** 令 $s_0=1/2+it$，$\xi(s)=A(s)\zeta(s)$，其中 $A(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$。置 $\Xi(z)=\xi(1/2+iz)$。在 RH 下，$\Xi$ 的配对 Hadamard 乘积为 $\Xi(0)\prod_{\gamma>0}(1-z^2/\gamma^2)^{m_\gamma}$，其中 $\gamma$ 遍历不同的正零点纵坐标，$m_\gamma$ 为解析重数。由 $\sum_{\gamma>0}m_\gamma/\gamma^2<\infty$，乘积在紧集上一致收敛。商
+**阻尼趋零时的 Poisson 能量。** 令 $s_0=1/2+it$，$\xi(s)=A(s)\zeta(s)$，其中 $A(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$。置 $\Xi(z)=\xi(1/2+iz)$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，$\Xi$ 的零点均为实数。将相反的零点配对，Hadamard 乘积写为 $\Xi(0)\prod_{\gamma>0}(1-z^2/\gamma^2)^{m_\gamma}$，其中 $\gamma$ 遍历不同的正零点纵坐标，$m_\gamma$ 为解析重数。由 $\sum_{\gamma>0}m_\gamma/\gamma^2<\infty$，乘积在紧集上一致收敛。商
 
 $$
 B_\epsilon(z)=\frac{\Xi(z-i\epsilon)}{\Xi(z+i\epsilon)}
@@ -67,7 +67,7 @@ $$
 
 最后一步在 $s=1$ 展开 $\zeta(s)$ 与 $A(s)$，使用 $\Gamma'(1/2)/\Gamma(1/2)=-\gamma_{\mathrm E}-2\log2$。这里 $\gamma_{\mathrm E}$ 为欧拉常数。
 
-**去权后读出重数。** 有限去权逼近的 Mellin 变换使用 $\sum_{a\le N}\mu(a)a^{-s_0-2\epsilon}$。此级数在 RH 下逐点趋于 $1/\zeta(s_0+2\epsilon)$，固定阻尼的 $L^2$ 收敛给出去权误差的变换 $(1-\zeta(s_0)/\zeta(s_0+2\epsilon))/s_0$。完备化将该 ζ 比值写为 $\overline{B_\epsilon(t+i\epsilon)}A(s_0+2\epsilon)/A(s_0)$。对充分小的 $\epsilon$，同一对数导数估计将移除 $A$ 比值的范数误差控制为 $O(\epsilon)$。
+**去权后读出重数。** 有限去权逼近的 Mellin 变换使用 $\sum_{a\le N}\mu(a)a^{-s_0-2\epsilon}$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)及莫比乌斯狄利克雷级数在 $\Re s>1/2$ 的收敛判据，此级数逐点趋于 $1/\zeta(s_0+2\epsilon)$，固定阻尼的 $L^2$ 收敛给出去权误差的变换 $(1-\zeta(s_0)/\zeta(s_0+2\epsilon))/s_0$。完备化将该 ζ 比值写为 $\overline{B_\epsilon(t+i\epsilon)}A(s_0+2\epsilon)/A(s_0)$。对充分小的 $\epsilon$，同一对数导数估计将移除 $A$ 比值的范数误差控制为 $O(\epsilon)$。
 
 令 $\mathcal Z$ 为不同的带符号零点纵坐标集合，$c_m=\binom{2m}{m}/4^m$。把 Poisson 公式用于 $B_\epsilon(\,\cdot+i\epsilon)$，再用配对乘积写出模平方，得到
 
