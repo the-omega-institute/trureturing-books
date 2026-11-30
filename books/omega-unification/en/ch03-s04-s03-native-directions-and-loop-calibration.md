@@ -545,6 +545,17 @@ On integration by parts the jumps of the window slope at $-d,0,d$ are $1,-2\cosh
 
 Suppose each real sample has absolute error at most $\delta$, with calibrated gain, $Z$, and background integral. The statistic's error is bounded by $(2Z/\eta)[1+\cosh(\eta d)]\delta$. The error intervals for an empty window and a centered single atom are strictly separated when $\delta<\Lambda(m)\tanh(\eta d/2)/(4Z\sqrt m)$. This is the threshold for this statistic when the three errors may independently take either sign. A finite experiment also requires realizing the prescribed lags for the three samples.
 
+`MODEL` A finite example fixes the parameters of the prime-power scan. Take one lap, $q_+$, $n=k$, and unit gain. Set the budget so that $\cos a\cos b=9/25$. The rectangle can vary continuously from a vanishing edge to $a=b=2\arctan(1/2)$. The accessible lag includes all positive values up to $2a\sin a=(16/5)\arctan(1/2)>1.48$. At spectral width $\eta=1/2$, classical RH gives
+
+$$
+Z_{1/2}(0)=\frac{\xi'(1)}{\xi(1)}
+=1+\frac{\gamma_{\rm E}}2-\frac12\log(4\pi).
+$$
+
+Here $\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2$. Evaluating the logarithmic derivative of the paired-zero product at $s=1$ gives the first equality. Substitution of $\zeta(s)=1/(s-1)+\gamma_{\rm E}+O(s-1)$ gives the second.
+
+Set the window half-width to $d=\log(9/8)$. With center $\log(3/2)$ the exponentiated window is $[4/3,27/16]$, containing no prime power. With center $\log2$ it is $[16/9,9/4]$, containing only $2$. Both three-sample windows lie inside the accessible range of this single lap. With calibrated background and $Z$, the per-sample absolute error threshold above is $(\log2)\tanh(d/4)/(4Z\sqrt2)\approx0.15618$. This number refers to the normalized full-zero reading. Realizing it requires preparing the specified arithmetic spectrum and measuring its expectation.
+
 ### When is a spectral ordinate drawn again? {#ou-native-rectangle-spectral-memory}
 
 `MODEL` Vary when the arithmetic draw is made in the same rectangle program. Let $s_j$ be the signed lag accumulated over block $j$. A single zero ordinate retained throughout gives the terminal reading $F_\eta(\sum_j s_j)$. One draw shared within each block and refreshed independently between blocks gives $\prod_jF_\eta(s_j)$, since each block accumulates one phase conditional on its ordinate. Both readings use the same normalized positive spectrum.
