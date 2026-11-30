@@ -414,6 +414,16 @@ Indeed the common nullspace of the dual cone is exactly $C\cap(-C)$ by finite-di
 
 For example a common future causal cone in flat spacetime is pointed. If each reading must be future causal in that common frame, universal right-corner addition leaves one future-directed ray, including the possibility of the zero clock. If only the scalar time component must be nonnegative, the allowed half-space contains the full spatial plane in its intersection with its negative. Then adding an arbitrary spatial endpoint difference $B(p)-B(q)$ to the reading preserves every right-corner equation. This example identifies precisely which positivity assumption the observer uses. Observations in varying tangent spaces need an explicit transport into a common space before applying this vector addition rule.
 
+Even when the endpoint clock must be logarithmic, the observer must decide whether to reuse the sampled ordinate on the two legs. For additive calibrated delays $u,v$, a common real ordinate $\Gamma$ gives the exact record identity $e^{iu\Gamma}e^{iv\Gamma}=e^{i(u+v)\Gamma}$. With a fresh independent draw from the same law on each leg, the expected product is $F(u)F(v)$ instead of $F(u+v)$, where $F$ is the characteristic function. If these agree for every $u,v\geq0$, continuity and $F(0)=1$ give $F(t)=e^{-ct+i\mu t}$ for $t\geq0$, with $c\geq0$. Indeed $F(t)=F(t/n)^n$ excludes zeros, and the continuous semigroup law gives an exponential. Conjugation at negative arguments extends this to $e^{-c|t|+i\mu t}$. For $c>0$ the law has the Cauchy density $c/[\pi(c^2+(g-\mu)^2)]$; for $c=0$ it is the point mass at $\mu$. A full Poisson distribution on the signed zeta ordinates is discrete with multiple atoms, so it fails this independent-draw composition test.
+
+The failure on equal short legs has a determined sign and size. For the full RH mixture, the calibrated real cusp and odd derivative give
+
+$$
+F(2t)-F(t)^2=A\,t\log 2+o(t),\qquad t\downarrow0.
+$$
+
+The coefficient is real and positive. In the real part the singular $t\log(1/t)$ and the linear calibration constant cancel, leaving the logarithm of two. In the imaginary part the two linear terms cancel and the remaining squared increments are $o(t)$. Thus full-spectrum measurement can distinguish the two sampling protocols even when every geometric right-corner time is exactly additive.
+
 The unique continuation has a finite angular tolerance. Fix the neighbor overlap $s$ on the twelve-direction orbit, and write $\psi$ for the interior angle of a candidate continuation. If the first and third imaginary directions have dot product $d$, then $\cos\psi=r^2(d+AB)/(1-s^2)$. Put $D=A^2-B^2>0$. Each edge has the three possibilities $d=1,AB,-AB$, plus one of $-D,+D$. For $p=(A,B,0)$ followed by $u=(0,A,B)$ the fourth value is $-D$. Enumerating the neighbors of each vertex gives $24$ directed edges with each sign. The choice $d=-AB$ is the unique right turn on every edge. Over all edges, the least absolute cosine of an incorrect choice is
 
 $$
