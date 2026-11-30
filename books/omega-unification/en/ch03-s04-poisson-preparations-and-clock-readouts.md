@@ -246,6 +246,16 @@ $$
 
 Both values are attained by reflecting the final vertex across the span of the middle three. In particular, when all legs have angle $a$, every two-leg corner can be exactly right and every three-leg reading exact. Yet the whole-route cosine differs from $\cos^4 a$ by exactly $\sin^2 a$. For sufficiently small $a$, use the specified logarithmic clock $T(x)=-K\log\cos x$. The absolute discrepancy between the endpoint reading and the sum of four leg readings, divided by that sum, tends to $1/2$ as $a\to0$. Thus absolute agreement in the shrinking limit can coexist with a leading-order relative discrepancy. This obstruction concerns a spinor recorded in $S^3$ and the demand that all contiguous readings factor. A clock that stores the individual legs retains additional path information.
 
+If only the adjacent corners must be exactly right, how small can the worst remaining discrepancy be? Take four equal legs of angle $a$ on $S^3$ and put $s=\cos a\in(0,1)$. Among all such routes minimize the largest absolute difference between an observed endpoint cosine and $s^k$ over the two three-leg subpaths and the four-leg route. The minimum is attained and equals
+
+$$
+\epsilon_*=\frac{2(1-s^2)}{1+2s+\sqrt{(1+2s)^2+4}} .
+$$
+
+In particular, $\epsilon_*/a^2\to(\sqrt{13}-3)/2$ as $a\to0$. Allowing the three-leg readings to vary reduces the coefficient of the discrepancy, while the optimal error still has quadratic order.
+
+`ARGUED` Number the vertices from $0$ through $4$. Write $K_{ij}=s^{|i-j|}$ for the desired Gram matrix and $M_{ij}=1$ for $|i-j|>2$, zero otherwise. The Gram matrix $K+E$ of any admissible route is singular, and the entrywise bound is $|E|\le\epsilon M$. Taking a null vector gives $|v|\le\epsilon |K^{-1}|M|v|$, so $\epsilon$ is at least the reciprocal of the spectral radius of $|K^{-1}|M$. This bound is attained. The tridiagonal $K^{-1}$ has negative off-diagonal entries, so $D=\operatorname{diag}(1,-1,1,-1,1)$ satisfies $DK^{-1}D=|K^{-1}|$. For the reciprocal radius $\epsilon$, the matrix $K-\epsilon DMD$ is positive semidefinite and singular: the largest eigenvalue of $K^{-1/2}DMDK^{-1/2}$ equals that radius. Its Gram vectors therefore fit in $\mathbb R^4$ and have the prescribed leg lengths and right turns. To evaluate the radius multiply by $1-s^2$ and use reflection about the middle vertex. A nonnegative leading eigenvector can be chosen reflection-symmetric. On this subspace the scaled matrix has characteristic polynomial $t[t^2-(1+2s)t-1]$, giving the value above.
+
 `MODEL` Can the full parallel transport around a triangle certify that its corner is right? Fix two acute leg angles $a,b$ in an oriented great two-sphere of the unit spinor sphere. Use round Levi-Civita transport along each leg and return by the direct short arc. Write $Z$ for the cosine of the interior angle, $\Phi$ for the spherical area and $k=\tan(a/2)\tan(b/2)$. For a positive orientation and a nondegenerate turn the tangent plane rotates by $\Phi$ and the normal to the two-sphere is fixed. The spherical triangle formula gives
 
 $$
