@@ -88,6 +88,28 @@ The first inequality applies Cauchy–Schwarz to the expectation of $e^{is\Gamma
 
 For example, retain the preceding statistical tolerance of $0.15$ and bound systematic bias by $0.006$. Their sum is below the exact threshold for the prime two window. For a one-sided offset it suffices that $1-F_\eta(x)\leq0.000018$. For equiprobable opposite offsets it suffices that $1-F_\eta(x)\leq0.006$. Both conditions measure the same normalized response near the origin and can be checked against the instrument's offset calibration.
 
+`ARGUED` Take six readings $Y_j=g_kF_k(s_j)+b_k$ at each bandwidth $k=\eta,2\eta$ on the same calibrated grid $s_j=s_0+jd$ ($j=0,\ldots,5$, $0<s_0<s_5<L_N$). Each set has its own unknown positive gain and constant offset. Suppose both satisfy the local Poisson identity with known background $B$ and the same finite nonzero positive source $\mu$ on $[s_2,s_3]$. Center the hat $W_i$ of half-width $d$ at $s_i$, using bandwidth $k$, and put $I_i=\int W_iB$ and $r_i=\int W_i\,d\mu$. The three-point contrast of $F_k$ is $(k/Z_k)(r_i-I_i)$. [Three-point hat integral and background correction](https://github.com/the-omega-institute/trureturing-books/blob/90a828d62e23e2b53cf6f4f97ab65919e39688f1/books/omega-unification/zh/ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
+
+Write $c_k=2\cosh(kd)$ and $y_i=Y_{i-1}-c_kY_i+Y_{i+1}$. Then $y_i=(2-c_k)b_k+\lambda_k(r_i-I_i)$, with effective gain $\lambda_k=g_kk/Z_k$. The two outer hats vanish on the central cell, including its endpoints. Since $B$ increases, $J=I_4-I_1>0$. With $\tau_i=(I_i-I_1)/J$, the outer contrasts calibrate each set and cancel its offset:
+
+$$
+\lambda_k=\frac{y_1-y_4}{J},\qquad
+r_i=\frac{y_i-(1-\tau_i)y_1-\tau_i y_4}{\lambda_k}\quad(i=2,3),\qquad
+M(\pm k)=\frac{k(r_2+e^{\pm kd}r_3)}{\sinh(kd)}.
+$$
+
+Expanding the two inner hats gives $W_2(s)+e^{\pm kd}W_3(s)=\sinh(kd)e^{\pm k(s-s_2)}/k$ throughout the central cell, so $M(\pm k)=\int e^{\pm k(s-s_2)}d\mu(s)$. Put $P_k=M(k)M(-k)$, $D=P_{2\eta}-P_\eta$, $A=\eta d$ and $m=\mu([s_2,s_3])$. Averaging the product integral with its variables exchanged gives $P_k=\iint\cosh(k(s-t))\,d\mu(s)d\mu(t)$. Thus $D$ integrates $h(\eta(s-t))$, where $h(u)=\cosh(2u)-\cosh u$. The positive even-power coefficients give $3u^2/2\le h(u)\le h(A)u^2/A^2$ for $|u|\le A$. Using $\iint(s-t)^2d\mu(s)d\mu(t)=2m^2V$ for the lag variance $V$ under $\mu/m$, and $m^2\le P_\eta\le m^2\cosh A$, gives
+
+$$
+\frac{d^2D}{2h(A)P_\eta}\le V\le\frac{\cosh(A)D}{3\eta^2P_\eta}.
+$$
+
+In particular, $D=0$ exactly when the source is concentrated at one point.
+
+`MODEL` For the normalized full Poisson spectra under classical RH, the explicit formula above supplies the same prime-power masses $\Lambda(n)/\sqrt n$ at both bandwidths. Take $s_2=\log127$, $s_3=\log128$, $d=\log(128/127)$ and $\eta d=\log2$. After exponentiation, the scan endpoints lie in $(125,126)$ and $(130,131)$, respectively. Of the intervening integers, only $127$ and $128=2^7$ are prime powers. Their masses $a=\log127/\sqrt{127}$ and $b=\log2/\sqrt{128}$ lie at the central endpoints. Only the two cross terms contribute to $D$, giving $2ab\,h(\log2)=7ab/4$. The first three terms of $\log2=2\sum_{n\ge0}3^{-2n-1}/(2n+1)$ and a geometric tail bound give $0.693<\log2<0.694$. With $1/128<d<1/127$ and $\log127=7\log2-d$, this gives $0.0458<D<0.0465$ and $a+b<1/2$.
+
+For effective gains $3/2$ and $7/5$, allow absolute errors of at most $10^{-12}$ in each raw reading. Each contrast error is at most $E=(25/4)10^{-12}$ because $c_k\le17/4$. On this scan $B'>\sinh(s/2)>5$. The outer hats are shifted by $3d$ and each has area at least $d^2$, so $J>15d^3$. The fitted gain therefore changes by at most $2E/J<2\cdot10^{-6}$ and stays above one. Each inner numerator is an interior contrast minus a convex combination of the outer contrasts, so its error is at most $2E$. Since $k/\sinh(kd)<128$, $e^{\pm kd}\le4$, $M(k)<2$ and $M(-k)<1/2$, each recovered moment changes by less than $2E\cdot128\cdot5+4\cdot10^{-6}<5\cdot10^{-6}$. Expanding both products gives $|\widehat D-D|<3\cdot10^{-5}$, so $0.0457<\widehat D<0.0466$. A physical implementation still has to prepare both spectra, reach the six lags, and verify the common source, empty outer hats, affine response and error budget.
+
 ## 3.4.1.1.7.3 When is a spectral ordinate drawn again? {#clock-ou-native-rectangle-spectral-memory}
 
 `MODEL` Vary when the arithmetic draw is made in the same rectangle program. Let $s_j$ be the signed lag accumulated over block $j$. A single zero ordinate retained throughout gives the terminal reading $F_\eta(\sum_j s_j)$. One draw shared within each block and refreshed independently between blocks gives $\prod_jF_\eta(s_j)$, since each block accumulates one phase conditional on its ordinate. Both readings use the same normalized positive spectrum.

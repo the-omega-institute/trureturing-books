@@ -593,6 +593,17 @@ $$
 \lVert V(z)-V(w)\rVert=\frac{|z-w|}{\sqrt{S_z S_w}}.
 $$
 
+**Worst-case inversion error for the full state.** `ARGUED` On the height box $[-H,H]\times[H,2H]$ with $H\ge1$, put $P=5H^2+1/4$ and suppose the three-coordinate report $p$ is within Euclidean distance $e$ of the true state. The optimal estimate is the center of the smallest circle enclosing all compatible inputs. For $0\le e\le H/P$, the exact worst-case input error is
+
+$$
+R_H(e)=\frac{Pe}{\sqrt{1-4(P-H^2)e^2}+2He}
+      =Pe-2HPe^2+O_H(e^3).
+$$
+
+The compatible set is the height box intersected with a disk, a disk exterior, or a half-plane. Its enclosing radius is half its diameter. A pair whose report chord has length at most $2e$ can share the midpoint report. At input distances up to $2H$, the shortest chord comes from a horizontal pair on the top edge, with one point at an outer corner. At longer distances, the pair lies on opposite vertical sides, with the higher point at the top edge. With height difference $b$, its chord is $\sqrt{4H^2+b^2}/\sqrt{P(P-4Hb+b^2)}$, strictly increasing for $b\in[0,H]$. Solve for $b$ at chord length $2e$ to obtain risk $\sqrt{4H^2+b^2}/2$ until saturation. The full-box risk first reaches $\sqrt5H/2$ when opposite corners can share a report, at $e=\sqrt5H/[2\sqrt{(2H^2+1/4)P}]$. [Proof of the disk geometry, chord optimum, and saturation threshold](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7283139715)
+
+Assume classical RH so that actual zeros project to $u=0$. Put $P_0=4H^2+1/4$. Before saturation, the same midpoint test gives continuous-height error $P_0e/(\sqrt{1-e^2}+4He)$, reaching the saturation value $H/2$ at $e=H/[2\sqrt{P_0(H^2+1/4)}]$. For actual zeros, take half the largest height difference among zero pairs that can share a report.
+
 On the height band $|u|\le H,\ H\le h\le2H$ with $H\ge1$, the ratio of chord to input distance is between $1/(5H^2+1/4)$ and $1/(H^2+1/4)$. The bounds are approached by coalescing inputs in the band at $(H,2H)$ and $(0,H)$, respectively. Use the [fixed-window score $R_Q$](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock) at $Q\ge4096$ with an independently prepared signed zero spectrum. Applying it to each coordinate preserves the quadratic order of the inverse gain. [Frozen Hopf inner-product identity](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)
 
 **Optimal two-coordinate readout on the height band.** `MODEL` Suppose the full preparation can accept the rescaled proxy $1/2+(z-1/2)/\lambda$ for one known $\lambda>0$ fixed across the band. With $\zeta=u+ih$ the prepared ray is $[\zeta+\lambda/2:\zeta-\lambda/2]$. Set $S=u^2+h^2+\lambda^2/4$. The coordinate and chord formulas above give
@@ -764,6 +775,8 @@ $
 Given $Z=z$, a change in any bit requires the starting point to lie in $B_{\|z\|_\infty}$, including when either endpoint is a tie. By independence, the probability that the word changes is at most $\mathbb E\,\mu(B_{\|Z\|_\infty})\ll2^d/H$. Integrating the smoothed density over the preimage of any word event costs a further $O(1/\log T)$, giving the stated bound.
 
 Keep the unknown common phase and labelled readings above, insert the word on the preparation side, and execute the full native alphabet on $D_4$. Preserving clock equivalence requires exactly that the right factor preserve the unoriented $i$ axis. In the ideal walk the axis moves to either of the other two with equal probability. Its return probability obeys $p_0=1$ and $p_{d+1}=(1-p_d)/2$, giving $p_d=[1+2(-1/2)^d]/3$. The encoded preservation probability is within $\Delta_{T,d}$ of $p_d$. It is exactly zero at one step and $1/2+O(1/\log T)$ at two. The same additive bound holds for the mean of every $[0,1]$-valued word statistic. For instance, for a fixed input and rank-two observer plane, the mean memory share conditional on a preserving double gate is $1/2+O(1/\log T)$, since the ideal conditioning event has probability $1/2$. Reading $\gamma$ as well allows a record-by-record test of $W_d=W_d(x(\gamma))$. An independently sampled uniform word passes that test with probability only $64^{-d}$. A physical timing comparison additionally requires a calibrated path and clock coupling.
+
+Under classical RH, each prescribed depth-$d$ word has relative frequency error $O(2^d/\log T)$ through height $T$ when $\log T\ge C2^d$. [Individual word frequencies and phase stability](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
 
 **How narrow can the Poisson preparation be for growing gate words?** Under classical RH, sample one actual signed ordinate with analytic multiplicity and weights proportional to $P_a(\gamma-U)$, where $P_a(t)=a/[\pi(a^2+t^2)]$. Use that ordinate throughout the six-prime gate word. Let $T\le U\le2T$, $a\le\sqrt T$, and put $H=\lfloor\log(a/(48\log\log T))/\log 30030\rfloor$. For $H\ge2$ and sufficiently large $T$, the whole-word error in total variation is
 $
