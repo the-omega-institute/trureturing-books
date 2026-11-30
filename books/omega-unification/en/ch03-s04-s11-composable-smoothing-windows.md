@@ -468,4 +468,21 @@ Moreover $H(24.08)>0$ and $H(24.11)<0$. Hence exactly one center $u_*$ in the st
 
 The derivative check includes every omitted zero. Beyond the first $128$ pairs we have $|\gamma|>283$, so $|u-\gamma|>258$ at the selected centers and $|\partial_u K(u-\gamma)|\le2K(u-\gamma)/258$. Subtracting the listed mass from the full normalizer at the left endpoint bounds the unnormalized omitted mass there by $0.00272$. Integrating the logarithmic slope bound keeps that mass below $0.00272\exp[(2/258)/8]<0.00273$ throughout the interval. Since $|D|\le2$, the total omitted contribution to $H'$ has magnitude less than $0.000043$. These estimates also give a summable uniform bound for termwise differentiation. Divide the interval into $32$ equal parts and sum the interval derivatives of the listed kernels on each. All these sums lie in $(-0.2751,-0.2288)$. Adding the omitted derivative gives the stated slope enclosure. The two signs that bracket the root follow from the full-spectrum remainder calculation above.
 
+`ARGUED` Does the negative contrast at center $25$ persist if the phase gain is reduced continuously? Replace the phase of each label by $h\gamma S$ and let $\Delta_u(h)$ be the conditional contrast at fixed center $u$ and width $a>0$, using the full Poisson zero spectrum. Put $A=a/Z_a(u)$. As $h\to0$,
+
+$$
+\Delta_u(h)=\frac{A\pi}{32}\log\!\left(\frac{65536}{28125}\right)|h|
++O\!\left(h^2\log^2(1/|h|)\right).
+$$
+
+The linear coefficient is positive. At any fixed nonzero label, $D(h\gamma)=-\pi^6(h\gamma)^6/864+O((h\gamma)^8)$. Thus averaging any fixed finite set of nonzero labels with fixed positive weights gives a negative contrast for sufficiently small $h>0$. The full spectrum changes the observed sign in the small-phase limit.
+
+To compute the coefficient, set $t=\pi h/3$ and expand $\mathbb E[(\cos(2t\gamma)-\cos(t\gamma))^3]/4$ as $\sum_{k=0}^6 b_k\mathbb E\cos(kt\gamma)$, where
+
+$$
+16(b_0,b_1,b_2,b_3,b_4,b_5,b_6)=(3,-9,9,-4,3,-3,1).
+$$
+
+The coefficients satisfy $\sum b_k=0$ and $\sum kb_k=0$. Substituting the chapter's [short-delay expansion for paired zeros](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) cancels both the $|t|\log(1/|t|)$ term and the constant term proportional to $k$. The leading remainder is $(A/2)|t|\sum_{k=1}^6kb_k\log k$, where the sum equals $(3/16)\log(65536/28125)$. The finitely many harmonic remainders all have the stated error order. Boundedness of the label contrasts gives continuity of the full-spectrum reading in the gain. For $a=1/2,u=25$ the preceding enclosure gives $\Delta_{25}(1)<0$, while the contrast is positive at sufficiently small positive gain. At least one gain $0<h<1$ therefore gives equal readings for the two return classes.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
