@@ -308,4 +308,23 @@ $$
 
 Cycling the imaginary coordinates supplies all three individual signs and all three pair products. The scalar channel has resolved the level label $a$. The last product supplies the triple parity, giving all eight probabilities on each level by the preceding inversion. In particular, although $R(q)=R(-q)$, the two gates have opposite real-part signs at a single jump. Two directional measurements are also necessary in the worst case. The opposite parity perturbations above agree on every quadratic spinor-coordinate moment conditional on the real-part level, hence on every single binary direction reading. Conditioning on the jump count and scalar increments and integrating gate by gate extends the equality to arbitrary durations. The count here is per binary directional measurement.
 
+`ARGUED` The spinor records also enter the frozen RH Fejér inequality directly. Use the unit-rate clock above and give each principal angle $\theta_j$ an independent fair displacement sign. Let $E$ be any positive-probability event determined by the physical gates, such as a return of the endpoint spinor to the identity. Conditional on the gates and on $E$, the displacement is still symmetric. For every $0<c<1/48$, one threshold for sufficiently large $L$ works for all durations $h>0$ and all such events,
+
+$$
+\mathbb E[U(e^{L+S_h})\mid E]\le
+M e^{L/2}\mathbb E\!\left[\left.\prod_j\cosh(\theta_j/2)\right|E\right]
+-c\!\left(L^2+\tfrac12\mathbb E\!\left[\left.\sum_j\theta_j^2\right|E\right]\right).
+$$
+
+Starting with the [frozen Fejér gap in this chapter](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap), take $c<c'<1/48$ and use the preceding global envelope $U(e^y)\le M e^{y/2}-c'(y_+)^2+C$. Conditional on the gates, the exponential moment is the stated product of hyperbolic cosines and the displacement variance is the sum of squared angles. Pairing the signs bounds the mean squared positive part below by $L^2$ plus half this variance. Condition first on the gate sequence and then average over $E$. The constant $C$ is absorbed uniformly by $(c'-c)L^2$. Bounded angles and a Poisson count ensure integrability at each fixed duration.
+
+Two endpoint selections give different windows in this arithmetic bound. Write $p(q)$ for the single-jump mark probabilities and $\theta(q)$ for the principal angle. As $h\downarrow0$, the conditional sum of squares in the variance term on return to $Q_h=1$ is
+
+$$
+\mathbb E\!\left[\left.\sum_j\theta_j^2\right|Q_h=1\right]
+=h^2\sum_q p(q)p(q^{-1})\theta(q)^2+O(h^3).
+$$
+
+A single half-integer gate cannot return. With exactly two jumps the second must invert the first, and the return probability has constant term one. Three or more jumps contribute $O(h^3)$ to the sum of squares because every angle is bounded. Conditional on $Q_h\ne1$, a single jump dominates as $h\downarrow0$. The two principal angles have equal mass, so the conditional sum of squares tends to $5\pi^2/18$. The reconstructed gate law supplies the inverse-pair coefficient. This comparison concerns the observable window correction in the RH bound. The difference of the actual prime remainders in the two subsamples requires a separate estimate.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
