@@ -209,3 +209,61 @@ On the band $[H,2H]$ fix a target separation $Hd$ with $0<d\le1$, and put $t=d/(
 At that scale, the critical-line $k$-coordinate secant bound gives $\|D\|_\infty\ge2t$ for every qualifying pair. It also gives $A\ge2t$. The sum has $\|S\|_\infty\ge B/\sqrt2\ge4/3$ by $A\le2/3$. All three terms of the distance formula reach the needed lower bound, and the top pair attains it. For a gap larger than $Hd$, the $k$-secant bound is strict by monotonicity. Thus the box distance is strictly larger as well. [Secant bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285122865)
 
 For $0<\epsilon\le2/9$, let $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$ and $d_\epsilon=4t_\epsilon/(1+t_\epsilon)$. The top pair at separation $Hd_\epsilon$ can share a report at any scale because its best distance equals $2\epsilon$. Choosing the optimal scale for $d_\epsilon$ excludes any larger separation within the compact set of heights compatible with each report. Its extreme midpoint attains worst-case error $Hd_\epsilon/2$. At zero noise the height is identified exactly. When $\epsilon\ge2/9$, the two band endpoints can share a report at every scale, and returning the band center attains error $H/2$. [Continuous-height derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289894566)
+
+### How should the scale change for a wider height band? {#ou-four-exposure-wide-band}
+
+On $[H,KH]$ with $K>1$, require that every pair separated by at least $Hd$ be distinguishable, where $0<d\le K-1$. Divide the heights by $H$, and use $p=(\lambda/(2H))^2$ for the normalized squared scale. Put $p_0=K(K-d)$. On the unit circle traced by $W$, the half-angle differences for the top pair $(K-d,K)$ and the band endpoints $(1,K)$ are
+
+$$
+a(p)=\arctan\frac{d\sqrt p}{p+p_0},\qquad b(p)=\arctan\frac{(K-1)\sqrt p}{p+K}.
+$$
+
+If $a(p_0)+b(p_0)\le\pi/2$, the unique optimal scale is $p_{\rm opt}=p_0$. If the sum exceeds $\pi/2$, take the larger root $p_{\rm opt}>p_0$ of $(p+p_0)(p+K)=d(K-1)p$. In the latter case with $d=K-1$, the scale $p_0^2/p_{\rm opt}$ is also optimal. The maximum of the minimum box distance is $g(d)=\sin(2a(p_{\rm opt}))/\sqrt2$. The preparation scale is $\lambda=2H\sqrt{p_{\rm opt}}$. [Derivation for arbitrary height bands](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290391275)
+
+The absolute angular derivative decreases with height, so the half-angle difference $\beta$ of every qualifying pair lies in $[a,b]$. The balanced terms for the top pair and the band endpoints give the upper bound $\min\{\sin(2a),\sin(2b)\}/\sqrt2$. The bound comes from the top pair when $a+b\le\pi/2$ and from the band endpoints when the sum exceeds $\pi/2$. The angle $a$ peaks at $p_0$, and $b$ peaks at $K\le p_0$. Both decrease for $p>p_0$, and both are less than $\pi/4$ at $p=K^2$. If $a(p_0)+b(p_0)>\pi/2$, the upper bound first strictly increases and then strictly decreases, peaking where $a+b=\pi/2$. Otherwise, it strictly decreases from $p_0$ onward. For $p<p_0$, reflection to $q=p_0^2/p$ preserves $a$ and weakly decreases $b$. In fact, with $s=\sqrt p$, the denominator of $\tan b$ changes from $s+K/s$ to $p_0/s+Ks/p_0$, a difference of $(p_0-K)(1/s-s/p_0)$. For fixed $a$, the upper bound is nonincreasing in $b\ge a$. The difference between the denominators is positive for $d<K-1$. When reflection lands on the larger root, the original scale has $a+b>\pi/2$, which gives a strictly smaller upper bound. For $d=K-1$, reflection exchanges the two endpoint vectors $W$ and negates their first coordinates, so the box distances at the two scales agree.
+
+To attain the bound, take the specified $p=p_{\rm opt}\ge p_0$. Every qualifying pair $x<y$ satisfies $xy\le p$. Its mean endpoint angle $\mu$ lies in $[\pi/2,\pi-\beta]$. Thus $\|S\|_\infty\ge\sqrt2\cos\beta\ge1$ for $\beta\le\pi/4$, while $\|S\|_\infty\ge 2\cos\beta\sin\mu\ge\sin(2\beta)$ for $\beta>\pi/4$. Both estimates and the balanced term give at least $\sin(2a)$, since $\beta\in[a,b]$ and the chosen scale satisfies $a+b\le\pi/2$.
+
+For the difference vector, set $s=\sqrt p$, $X=x/s$, $Y=y/s$, $z=Y-X$, and $\ell=d/s$. At fixed $z\ge\ell$, extend the range of $X$ to $[0,K/s-z]$, throughout which $XY\le1$. The two coordinates of the difference are
+
+$$
+D_k=\frac{2z(X+Y)}{(1+X^2)(1+Y^2)},\qquad
+D_j=\frac{2z(1-XY)}{(1+X^2)(1+Y^2)}.
+$$
+
+The coordinate $D_j$ decreases with $X$. Write $D_k=f(X+z)-f(X)$ with $f(u)=(u^2-1)/(u^2+1)$. The derivative $f'$ increases to $1/\sqrt3$ and decreases thereafter. For intervals straddling that point, the derivative $f'(X+z)-f'(X)$ decreases with $X$. Hence the smallest value of $\max(D_k,D_j)$ can occur at an endpoint or where the two coordinates coincide. The right endpoint's $D_k$ strictly increases with $z$, so it is at least the top pair's first-coordinate difference.
+
+At $p=p_0$, the required lower bound is $\sin(2a)=4\ell/(4+\ell^2)$, with $\ell\le2$. The right endpoint's coordinate difference is at least the top pair's chord length $2\sin a$. At the left endpoint, $\max(D_k,D_j)\ge4z/(4+z^2)$ for $z\le1$, and $\max(D_k,D_j)\ge1$ for $z\ge1$. When the coordinates coincide, $X+Y=1-XY$ implies $XY\le3-2\sqrt2$ by $(X+Y)^2\ge4XY$. Consequently,
+
+$$
+\max(D_k,D_j)=\frac{\sqrt2\,z}{\sqrt{(1+XY)^2+z^2}}
+\ge\frac{\sqrt2\,\ell}{\sqrt{(4-2\sqrt2)^2+\ell^2}}
+>\frac{4\ell}{4+\ell^2}.
+$$
+
+Squaring the final strict inequality reduces it to $\ell^4+128\sqrt2-176>0$.
+
+At $p=p_{\rm opt}>p_0$, the identity $\tan a=1/\tan b>s/K$ gives $dK>p+p_0$, or $2d>K+p/K\ge2s$. Thus $z\ge\ell>1$, and the coordinate formulas give $D_k\ge D_j$. At the left endpoint $D_k=2z^2/(1+z^2)>1$. At the right endpoint $D_k$ is at least the top pair's first-coordinate difference. Since $K-d<s<K$, the top pair's endpoint angles straddle $\pi/2$. Their mean is at most $\pi/2+a$, so that coordinate difference is at least $2\sin a\cos a$. All three terms in the box-distance formula therefore attain the required lower bound.
+
+At $p_0$, the product $\tan a\tan b=d(K-1)/(2K(K-d+1))$ strictly increases with $d$. At $d=K-1$, it equals $(K-1)^2/(4K)$. The larger-root branch therefore occurs only for $K>K_*=(1+\sqrt2)^2$, with transition at $d_c=2K(K+1)/(3K-1)$. [Sharp bandwidth](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290280712)
+
+### When is the optimal error attained under closed error bounds? {#ou-four-exposure-wide-band-minimax}
+
+Set $g(0)=0$. The function $g(d)$ is continuous and strictly increasing. On the $p_0$ branch, $a=\arctan(d/(2\sqrt{K(K-d)}))$ increases with $d$. On the larger-root branch, $a$ increases with $d$ at fixed $p$, while $p_0(d)$ decreases with $d$. The larger root solving $a+b=\pi/2$ therefore increases with $d$. At that root, $b$ decreases and $a$ increases. When both branches occur, they meet at $d_c$, and $a\le\pi/4$ on both. Hence for $0<2\epsilon<g(K-1)$ there is a unique $d$ with $g(d)=2\epsilon$.
+
+At each fixed scale the clean report $uW(h)^{\mathsf T}$ is continuous in $h$ on the compact band and in $u$ on the unit circle. The minimum distance among all phase choices and all height pairs with gap at least $Hd$ is therefore attained. For any allowed report, the compatible heights form a compact set, obtained by projecting the closed subset of height and phase pairs whose clean reports lie within its error box.
+
+Every scale thus allows some pair separated by at least $Hd$ to share a report, by using the midpoint of nearest clean reports. The infimum of worst-case errors over scales and estimators is at least $Hd/2$. At the optimal scale for any $d'>d$, pairs that share a report are separated by less than $Hd'$. The midpoint of the smallest and largest heights compatible with a report gives error less than $Hd'/2$ on that report. Taking $d'$ down to $d$ gives the infimum $Hd/2$.
+
+When $a(p_0)+b(p_0)<\pi/2$, the scale $p_0$ attains the infimum. A gap larger than $Hd$ gives $\beta>a$ and $z>\ell$. The balanced term is strictly greater than $\sin(2a)$, and so is the bound for the sum vector. For the difference vector, both ends of the extended interval give strict bounds, and the bound where the coordinates coincide was already strict. Greater gaps therefore cannot share a report.
+
+For $K>K_*$ and $d_c\le d<K-1$, the infimum is unattained. The unique scale attaining $g(d)$ satisfies $a+b=\pi/2$. The band endpoints have box distance exactly $2\epsilon$ and can share the midpoint of two nearest clean reports. At any other scale, the minimum distance is strictly below $2\epsilon$. If a witnessing pair is separated by exactly $Hd$, moving one height slightly toward a band edge increases the gap and preserves ambiguity by continuity. Thus every scale has worst-case error strictly above $Hd/2$. When $\epsilon=0$, the readings identify height exactly. When $2\epsilon\ge g(K-1)$, the band center attains a worst-case error of half the bandwidth. For $K>K_*$, the saturation budget is $1/(2\sqrt2)$. [Inversion under closed error bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290449412)
+
+For direct inversion, set $\theta=\sqrt{(1-\sqrt{1-8\epsilon^2})/(1+\sqrt{1-8\epsilon^2})}$, which is $\tan a$. On the $p_0$ branch, put $t=\theta/\sqrt{1+\theta^2}$ to get $d=2Kt/(1+t)$. On the larger-root branch, use $\tan b=1/\theta$ to obtain
+
+$$
+s=\frac{(K-1)\theta+\sqrt{(K-1)^2\theta^2-4K}}{2},\qquad
+d=\frac{\theta(s^2+K^2)}{s+K\theta},
+$$
+
+where $s=\sqrt{p_{\rm opt}}$. This scale maximizes the separation guarantee for the specified gap. Under closed error bounds, the estimator can approach the infimum using a scale for a slightly larger target gap $Hd'$.
