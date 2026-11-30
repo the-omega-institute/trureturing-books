@@ -65,6 +65,22 @@ $$
 
 Since $P''(0)=0$, the action retains its quadratic kernel at the chosen flat background. Applying the construction to a specific Regge quotient requires checking that its deleted column gives the stated spatial convolutions and a nonzero readout, and that the free law is reflection positive on this diagonal-time algebra. The interacting tensor spectral weights and the infinite-volume limit still need to be determined.
 
+A particle that can move within a spatial slice must satisfy an endpoint Ward identity for its transfer step. In diagonal time $n=y_1-y_2$, $s=e_1-e_2$ advances two layers. Take the slice basis $(b_1,b_2,b_3)=(e_1+e_2,e_3,e_4)$. Let the positive self-adjoint two-layer transfer matrix $K(p)$ have an isolated eigenvalue $k(p)>0$ with a continuous spectral projection. Assume $k$ is real analytic and nonconstant on a connected neighborhood of the zero particle momentum $p=(1,1,1)$. Write $q=e^{i\eta}$ for the four-dimensional transfer phase and $q_B=(q^{b_j})_j$ for its spatial part. Suppose the edge vertices $J=(J_e)_e$, the endpoint generator $\mathcal D$, and the deleted column $v$ are continuous and satisfy the following identities for $p,q$ near their unit phases with $q_B\ne(1,1,1)$:
+
+$$
+JG=q^s\mathcal D K(p)-K(pq_B)\mathcal D,\qquad G_e=(q^e-1)e^{\mathsf T},\qquad Jv=0.
+$$
+
+Take matrix elements between incoming and outgoing states in a continuous local frame for that band. The right-hand side has scalar factor $q^s k(p)-k(pq_B)$, even if $\mathcal D$ mixes internal states. Write $j_e$ for the projected vertex and $d^{\mathsf T}$ for the projected endpoint row at $q=1$. Set $W=\sum_j b_j\partial_{\arg p_j}k$, $V=ks+iW$, and $\tau=\sum_e j_e(p,1)ee^{\mathsf T}$. The first-order terms in the Ward identity are $i\eta^{\mathsf T}\tau$ and $i\eta^{\mathsf T}Vd^{\mathsf T}$. The allowed directions are dense, so $\tau=Vd^{\mathsf T}$. This stress is symmetric, and $s^{\mathsf T}V=2k$, so $2kd=V(d^{\mathsf T}s)$ and $\tau=cVV^{\mathsf T}$, with ordinary transposes throughout.
+
+Continuity gives $J(p,1)v(1)=0$. Suppose $v_e(1)=2e^{\mathsf T}Ce$, where $C=2(5I-\mathbf1\mathbf1^{\mathsf T})-5ss^{\mathsf T}$. Then $Cs=0$ and $C$ has eigenvalues $2,10,10$ on $s^\perp$. Thus
+
+$$
+0=2\operatorname{tr}(C\tau)=-2cW^{\mathsf T}CW.
+$$
+
+This forces $\tau=0$ wherever $W\ne0$. Such points are dense by real analyticity and nonconstancy of $k$. Continuity of the projected matrix elements then gives zero stress at zero particle momentum as well, so the Newtonian monopole $m_g$ in the rest normalization $\tau=m_gss^{\mathsf T}/2$ vanishes. Starting from a finite periodic lattice requires a continuous symbol or a volume limit that satisfies the stated identities. A concrete coupled model still requires verification of its deleted column, endpoint covariance, and joint reflection positivity.
+
 On the flat four-dimensional Euclidean Regge lattice, take $g=I-\mathbf1\mathbf1^{\mathsf T}/5$, normal time $y_1-y_2$, and quadratic kernel $H=20K$. Let the sources couple linearly to squared edge lengths. At the static phase $z=(1,1,e^{ik},1)$ with $0<|k|\ll1$, the physical momentum is $p=kg^{-1/2}e_3$. Write $u_m$ for the unit source on edge mask $m$, with $1,2,4,8$ denoting the four coordinate axes. Take $D=u_1+u_2-u_3/2$ and $L=5u_8/4$. Each participating edge step $s_m$ has zero third component, so each Ward factor $z^{s_m}-1$ vanishes. In an orthonormal frame, with $\ell_m=g^{1/2}s_m$, their stresses are $(\ell_1-\ell_2)(\ell_1-\ell_2)^{\mathsf T}/2$ and $5\ell_8\ell_8^{\mathsf T}/4$. These are unit rank-one projections onto orthogonal directions and represent dust at rest and transverse pressure, respectively.
 
 On the three-dimensional space $p^\perp$, which includes the time direction, the leading bare quadratic form is $|p|^2[h:h-(\operatorname{tr}h)^2]$. The fixed Weyl-trace flip adds $2ww^*/(-w^*Hw)$ to the covariance, with $Dw=Lw=2$ on this phase family and $-w^*Hw=24|p|^2+O(|p|^4)$. [Four-dimensional unit cell and static exchange calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-flat-cell.py)

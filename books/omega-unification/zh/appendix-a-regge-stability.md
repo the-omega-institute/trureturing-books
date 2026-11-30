@@ -65,6 +65,22 @@ $$
 
 由 $P''(0)=0$，作用量在所选平直背景处保留原二次核。要把此构造用于具体 Regge 物理商，须核验实际删除列给出的层内卷积与非零读数，以及自由律在这一对角时间代数上的反射正性。相互作用的张量谱权和无限体积极限仍待确定。
 
+粒子若能在空间切片内移动，其一步转移须满足两端 Ward 恒等式。沿对角时间 $n=y_1-y_2$，步长 $s=e_1-e_2$ 前进两层，切片基取 $(b_1,b_2,b_3)=(e_1+e_2,e_3,e_4)$。设正自伴两层转移矩阵 $K(p)$ 的孤立本征值 $k(p)>0$ 有连续谱投影，且在零粒子动量 $p=(1,1,1)$ 的连通邻域内实解析且非常数。令 $q=e^{i\eta}$ 为四维转移相位，$q_B=(q^{b_j})_j$ 为其空间部分。设边顶角 $J=(J_e)_e$、端点生成元 $\mathcal D$ 和删列 $v$ 连续，并在 $p,q$ 各自的单位相位附近、$q_B\ne(1,1,1)$ 时满足下式。
+
+$$
+JG=q^s\mathcal D K(p)-K(pq_B)\mathcal D,\qquad G_e=(q^e-1)e^{\mathsf T},\qquad Jv=0.
+$$
+
+用连续局部标架取出射与入射带内矩阵元。即使 $\mathcal D$ 混合内部态，右侧的标量因子仍是 $q^s k(p)-k(pq_B)$。记投影后的边顶角为 $j_e$，$q=1$ 处的端点行矩阵元为 $d^{\mathsf T}$。令 $W=\sum_j b_j\partial_{\arg p_j}k$、$V=ks+iW$、$\tau=\sum_e j_e(p,1)ee^{\mathsf T}$。Ward 等式两侧的一次项分别为 $i\eta^{\mathsf T}\tau$ 和 $i\eta^{\mathsf T}Vd^{\mathsf T}$。允许的方向稠密，故 $\tau=Vd^{\mathsf T}$。平方边应力对称，且 $s^{\mathsf T}V=2k$，于是 $2kd=V(d^{\mathsf T}s)$，从而 $\tau=cVV^{\mathsf T}$，此处均为普通转置。
+
+连续性给出 $J(p,1)v(1)=0$。设 $v_e(1)=2e^{\mathsf T}Ce$，其中 $C=2(5I-\mathbf1\mathbf1^{\mathsf T})-5ss^{\mathsf T}$。则 $Cs=0$，且 $C$ 在 $s^\perp$ 上的特征值为 $2,10,10$，因而
+
+$$
+0=2\operatorname{tr}(C\tau)=-2cW^{\mathsf T}CW.
+$$
+
+凡 $W\ne0$ 处都有 $\tau=0$。由色散的实解析性与非恒定性，这些点稠密。带内矩阵元连续，故零粒子动量处的应力也为零，按静止应力 $\tau=m_gss^{\mathsf T}/2$ 归一的牛顿单极 $m_g$ 因此消失。从有限周期格出发，须建立满足上述恒等式的连续符号或体积极限。具体的耦合模型还须核验实际删列、物质两端协变性和联合反射正性。
+
 在平直四维欧氏 Regge 格上，取背景度量 $g=I-\mathbf1\mathbf1^{\mathsf T}/5$、法向时间 $y_1-y_2$ 和二次核 $H=20K$，令源与平方边长线性耦合。取静态相位 $z=(1,1,e^{ik},1)$，其中 $0<|k|\ll1$，物理动量为 $p=kg^{-1/2}e_3$。记 $u_m$ 为掩码 $m$ 的单位边源，掩码 $1,2,4,8$ 对应四个坐标轴。取 $D=u_1+u_2-u_3/2$ 与 $L=5u_8/4$。所用边步 $s_m$ 的第三分量均为零，故 Ward 因子 $z^{s_m}-1$ 逐项为零。写 $\ell_m=g^{1/2}s_m$，两源在正交标架中的应力分别为 $(\ell_1-\ell_2)(\ell_1-\ell_2)^{\mathsf T}/2$ 和 $5\ell_8\ell_8^{\mathsf T}/4$。它们是沿正交方向的单位秩一投影，分别代表静止尘埃与横向压力。
 
 在包含时间方向的三维横截面 $p^\perp$ 上，裸核的领先二次型为 $|p|^2[h:h-(\operatorname{tr}h)^2]$。固定 Weyl 迹翻转给协方差增加 $2ww^*/(-w^*Hw)$，沿所取相位有 $Dw=Lw=2$，且 $-w^*Hw=24|p|^2+O(|p|^4)$。[四维单胞与静态交换复算](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-flat-cell.py)
