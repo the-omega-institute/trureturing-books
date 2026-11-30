@@ -145,6 +145,25 @@ $$
 
 Expand the density at paired points. Even powers cancel in the numerator, giving $(T^--T^+)/(4r^2)=-\partial_n w+O(r^2)$. The sum satisfies $(T^-+T^+)/(2\pi r)=w+O(r^2)$. Compactness and a positive lower bound make $G_r=-\partial_n\log w+O(r^2)$ uniform on the boundary. By the divergence theorem the integral of this limiting outward-normal reading is the phase curvature flux through the disk. Integrating the specified radial curvature density gives the displayed identity. A harmonic factor leaves this mean unchanged. For $g>0$ at least one boundary direction therefore has a positive limiting normalized mirror timing difference. Whether a single physical clock obeys both the curvature equation and this arc-length timing rule requires experimental calibration.
 
+`ARGUED` The complete circle of mirrored readings also determines the harmonic part of the clock in the disk. Put $G(\theta)=\lim_{r\downarrow0}G_r(\rho e^{i\theta})$ and write $\langle f\rangle$ for uniform angular average in $\theta$. Measure the absolute clock density $w(0)$ at the center. The boundary mean gives $g=(1+\rho^2)\langle G\rangle/\rho$. At radius $0<s<\rho$ and azimuth $\phi$,
+
+$$
+\log\frac{w(se^{i\phi})}{w(0)}
+=-\frac g2\log(1+s^2)-2\rho\sum_{m\ge1}
+\frac{(s/\rho)^m}{m}\,\langle G(\theta)\cos m(\theta-\phi)\rangle .
+$$
+
+The function $\log w+(g/2)\log(1+|z|^2)$ is harmonic. Its outward normal derivative on the boundary is $\langle G\rangle-G$. In the angular Fourier expansion, multiplying each nonconstant mode $m$ of this derivative by $(\rho/m)(s/\rho)^m$ gives the corresponding mode of the interior harmonic function. The center reading supplies the constant term.
+
+Suppose the normalized root mean square error in $G$ is at most $\epsilon$ and the center calibration is exact. The largest pointwise error in the displayed log ratio is then $\epsilon$ times
+
+$$
+\sqrt{\left[\frac{1+\rho^2}{2\rho}\log(1+s^2)\right]^2+
+2\rho^2\sum_{m\ge1}\frac{(s/\rho)^{2m}}{m^2}}.
+$$
+
+This is the norm of the linear functional taking boundary data to that point, by orthogonality of the constant and cosine modes. An error proportional to its integral kernel attains the bound. When only boundary differences are measured, an independent absolute reading supplies the overall timing scale.
+
 `ARGUED` Four orientations can test the common metric even when the clock's harmonic factor is unknown. Fix $0<p<1$ and replay the experiment in four successive quarter-turn orientations about one center. Let $\overline D_R$ be the mean of the four outer-minus-inner durations. For a four-times continuously differentiable clock density $w$,
 
 $$
