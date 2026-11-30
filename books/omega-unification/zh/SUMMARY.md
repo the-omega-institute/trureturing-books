@@ -49,6 +49,7 @@
 - [终章 为什么零圆满比假大统一更有力量](coda.md)
 - [附录 A 复算仓库结构、核心脚本与证书索引](appendix-a.md)
   - [A.3 分章核心复算脚本与证书总索引](appendix-a-core-replay-certificates.md)
+  - [原生门的有理输入与精确直角](appendix-a-rational-orthogonal-gates.md)
   - [雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
   - [有限温转移谱的辨识与误差](appendix-a-transfer-spectrum.md)
 - [附录 B 受控术语词典、六层证据总账与实时形式化统计](appendix-b.md)
