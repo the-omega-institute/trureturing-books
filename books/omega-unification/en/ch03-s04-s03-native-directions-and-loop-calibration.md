@@ -458,6 +458,21 @@ $$
 
 Then $\sigma(B,t)\sim(A_{\rm P}/\pi)t\log(1/t)\min(I_o(b),I_e(b))$. These integrals average the squared magnitudes of the two normalized phase polynomials in the variable $u=t|\Gamma|$. The zero counting law gives the limiting density on compact intervals away from zero. The integrands are bounded near zero, with high-frequency tails controlled by $O(u^{-2})$. The constant direction has a fixed eigenvalue gap, so its coupling to the even direction affects only higher orders. Both integrals are positive for every $b>0$. As $b\downarrow0$, $I_e(b)\sim b^3/18$. At the other end, $I_o(\infty)=\pi$ and $I_e(\infty)=\pi/3$. For triangles with $t=2g\arctan(n^{-2})$, bandwidth of order $n^2$ already recovers the full-spectrum decay order of the weakest channel.
 
+### Can separate clock readings tell whether two stages shared a zero ordinate? {#ou-native-paired-harmonic-memory}
+
+In each trial record $Z_1=e^{it\Gamma_1}$ and $Z_2=e^{2it\Gamma_2}$. Both draws have the same symmetric law with real characteristic function $F$. Retain the first ordinate for the second stage with probability $r$ and redraw independently with probability $1-r$. Single-channel experiments performed in separate runs have the same marginal distributions for every $r$. Keeping both records from one trial gives
+
+$$
+C=\mathbb E\Re(\overline Z_1Z_2)=r F(t)+(1-r)F(t)F(2t),\qquad
+r=\frac{C-F(t)F(2t)}{F(t)[1-F(2t)]}.
+$$
+
+The inversion applies when the denominator is nonzero. Even with the marginals of $\Gamma_1,\Gamma_2$ calibrated exactly, identifying memory between the stages requires paired information. Without the specified mixture model, $C$ identifies only this one harmonic of the joint distribution.
+
+`ARGUED` A binary detector can read this harmonic with conditional click probability $(1-\Re(\overline Z_1Z_2))/2$. For the full centered Poisson spectrum put $s=c_\eta t\log(1/t)$. As $t\downarrow0$, the shared and independent click probabilities are asymptotic to $s/2$ and $3s/2$, respectively. In a fixed symmetric band put $s=\mu_2t^2$ with second moment $\mu_2>0$. The probabilities are then asymptotic to $s/4$ and $5s/4$. Sharing leaves a phase difference of $t\Gamma$, while independent draws multiply the two harmonic means.
+
+For either band, under equal priors and for any fixed target success strictly between $1/2$ and one, the minimum number of independent binary readings has order $\Theta(1/s)$. Thresholding at the midpoint of the probabilities uses a sample mean of variance $O(s/M)$ and a mean gap of order $s$. A sufficiently large constant times $1/s$ therefore suffices. Conversely, if $Ms\to0$, both candidates produce an all-zero record with probability tending to one. Quantitatively, success is at most $1/2$ plus half the sum of the two probabilities of any click, so a fixed success advantage also requires $M$ of at least order $1/s$.
+
 ### Does origin-free ternary comparison determine the fourth corner? {#ou-native-ternary-rectangle}
 
 `ARGUED` In the quaternion representation of AXIOM-Ω in §39.1 of *Quantum Geometry*, the ternary operation is $[X,Y,Z]=X\bar YZ$ and the reading is $\kappa_\Omega(X,Y)=(1+\langle X,Y\rangle)/2$. Label the rectangle $Q=q_\pm,A=C_iQ,B=C_jQ,C=C_kQ$. Reflecting the $k$ coordinate carries all four vertices for one input to their counterparts for the other, so every pairwise reading agrees. Complete the three known vertices $A,Q,B$ in both orders and compare the predictions with the measured corner $C$. Then
