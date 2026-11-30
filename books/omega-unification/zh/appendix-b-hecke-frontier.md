@@ -2,6 +2,33 @@
 
 本节展开[第三章的 theta 提升](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)所用的 Hecke 特殊值，并区分可经范数下降到 Dirichlet GRH 的有限阶角色与仍需新零点控制的角色。
 
+<a id="ou-aux-theta-mixed-gram"></a>
+
+**一项分裂处系数如何决定提升后的正交性？** 固定紧凑证明的数据 $D$、温和扭曲 $\vartheta$ 与 $1\le j\le m$。令 $O=D.\mathrm{auxPair}(\vartheta,j)$，$L=D.\mathrm{auxLift}(\vartheta,j)$。$L$ 是从 $W_j$ 上主等级 $g$ 的形式到 $O.\mathrm{FormV}$ 的伴随提升，限制到好形式即得 `goodLift`。源端取 Petersson 内积，目标端取恒等嵌入的类和内积，两者都对第一变量共轭线性。$L$ 单射，且存在先于扭曲选定的 $A_j\ne0$，使 $\langle Lx,Ly\rangle$ 是各项 $A_j\,O.\mathrm{gramFactor}\,D.\mathrm{rallisTerm}(\vartheta,j,W_j,x,y,\gamma)$ 的和（`HasSum`）。[伴随提升](lean:D5/S3/Zeros/GRH/New/Selmer/FitTwists.Data.auxLift) · [混合 Rallis 公式及单射性](lean:D5/S3/Zeros/GRH/New/Exchange/CharacterLiftNorm.Data.auxLift_injective_and_hasSum_inner)
+
+以下是从这些接口作的手工推导（`ARGUED`）。取非零 $x\in E_p,\ y\in E_s$，其中 $E_p=D.\mathrm{eigenPart}(W_j,p)$ 是同时本征空间。源端要求 $\bar w\ne w$ 且 $w,\bar w$ 都避开原先的所选处。目标端还要求 $w\notin O.\mathrm{places}.\mathrm{conjClosure}$，因而 $w,\bar w$ 也都避开 $\vartheta$ 的扭曲处。设源秩为 $r$，目标秩为 $n$，$d=O.\mathrm{rankDiff}$，$q=Nw$。令 $\nu_a,\nu_b$ 分别为 $O.a,O.b$ 在秩 $r,n$ 的 `frobValue`。提升在 $w$ 处的多项式由下式给出。[源端本征条件](lean:D5/S3/Zeros/GRH/New/Selmer/FitTwists.Data.isSphericalWith_of_mem_eigenPart) · [提升的球面性](lean:D5/S3/Zeros/GRH/New/Exchange/CharacterLiftNorm.Data.lifts_auxLift) · [目标多项式的定义](lean:D5/S3/Zeros/GRH/New/Rows/StackedDeterminants.AuxPair.Lifts)
+
+$$
+\begin{aligned}
+H_{p,w}(T)&=\sum_{i=0}^{r}(-1)^i q^{\binom i2}p(w,i)T^i,\\
+P_{p,w}(T)&=F_w(T)H_{p,w}(a_wT),\\
+F_w(T)&=\prod_{\ell=0}^{d-1}(1-q^\ell\nu_a T),\qquad
+a_w=q^d\nu_a/\nu_b .
+\end{aligned}
+$$
+
+若两组系数在这里不同，令 $k$ 为 $0\le i\le r$ 中首个不同处。因 $q>1$，且两个特征标在素元处的值非零，$\nu_a,\nu_b,a_w$ 都非零。又因 $F_w(0)=1$，$P_{p,w}-P_{s,w}$ 的 $T^k$ 项为 $(-1)^k q^{\binom k2}a_w^k(p(w,k)-s(w,k))\ne0$。取该差多项式根集之外的 $X$。目标算子 $H_w(X)$ 在 $Lx,Ly$ 上的本征值分别为 $P_{p,w}(X),P_{s,w}(X)$。其伴随是 $H_{\bar w}(\bar X)$，两者对易，故 $H_w(X)$ 正规，相异本征值给出 $\langle Lx,Ly\rangle=0$。若系数只在扭曲处不同，或序列只在 $i>r$ 处不同，这一检验无法分开两者。[局部系数](lean:D5/S3/Zeros/GRH/Lib/Weil/Unramified/SphericalHecke.heckePolyEval) · [目标上的标量作用](lean:D5/S3/Zeros/GRH/New/Rows/StackedDeterminants.AuxPair.heckePolyOnForms_eq_smul) · [伴随](lean:D5/S3/Zeros/GRH/New/Selmer/FitTwists.LevelPlaces.LevelForm.innerAt_heckePolyOnForms) · [对易性](lean:D5/S3/Zeros/GRH/New/Selmer/FitTwists.AuxPair.heckePolyOnForms_comm)
+
+在有限窗口内选源端正交归一的本征形式 $e_i$，记 $G_{ik}=\langle Le_i,Le_k\rangle$。按所有上述可用系数分块，块间混合项为零。要接入实际零点，须另选等距制备，把有限个按重数展开的零点坐标逐一送到这些 $e_i$。在经典 RH 下，$\rho_i=1/2+i\gamma_i$ 给出单位相位 $c_i=(\rho_i-1)/\rho_i$。令 $C=\operatorname{diag}(c_i)$。坐标向量 $z$ 的源范数平方为 $\sum_i|z_i|^2$，时钟前后的提升范数平方分别为 $z^*Gz$ 和 $z^*C^*GCz$。对所有输入保持提升范数，当且仅当每块内所有 $G_{ik}\ne0$ 的位置都有 $c_i=c_k$。[零点坐标上的凯莱作用](lean:D5/S3/Midline/Cayley/ZeroHilbertCayleyUnitarity.zeroCayleyOperator_apply)
+
+在两坐标上令 $g=G_{12}$，$u=\bar c_1c_2$。提升范数平方的变化是 $2\operatorname{Re}(\bar z_1z_2g(u-1))$。当 $|z_1|^2+|z_2|^2=1$ 时，取两振幅等模并对齐相对相位，可达最大绝对变化 $|g|\,|c_1-c_2|$。对临界线上的实际零点，相位距离为 $|c_1-c_2|=|\gamma_1-\gamma_2|/(|\rho_1||\rho_2|)$。
+
+若以原提升范数平方为分母，令 $h=|g|/\sqrt{G_{11}G_{22}}<1$（单射性）。广义特征方程 $\det(C^*GC-\lambda G)=0$ 化为 $(1-h^2)(1-\lambda)^2=h^2|u-1|^2\lambda$。令 $t=h|u-1|/\sqrt{1-h^2}$，则两次提升范数之比 $\|LCz\|/\|Lz\|$ 的最大值为 $(\sqrt{4+t^2}+t)/2$，最小值为其倒数。即使同块内一对制备好的本征形式具有不同相位，要得到非零增益，仍须证实它们的混合 Rallis 值非零。
+
+在紧凑证明中，两个空间满足符号型的间隙条件，主等级形式空间有限维，两组 Rallis 级数收敛。此时同一 Hecke 代数元素表示两组配对，各带自己的标量。这个代数允许来自所选等级之外的群代数作用。对行空间和好形式满足相应条件时，行列式比较消去公共因子。若要断定该元素在整块上按标量作用，须另行证明。同块内的混合项取决于该元素在所选两支形式之间的矩阵系数。高度论证用到体积，单侧 Landau 论证还需素数余项上界及能显露目标极点的扭曲。[公共 Rallis 元素](lean:D5/S3/Zeros/GRH/New/Trace/GoodFormTransfer.Data.exists_common_hecke_rallis) · [行空间体积](lean:D5/S3/Zeros/GRH/New/Rows/RowVolume.Data.volume_iota_eq_prod_liftVolume) · [极点与符号条件](appendix-b.md#sec-ou-appb-twist-noncancellation)
+
+把读数移到极小圆弧体上，还须给出从提升态到弧状态的映射与实际使用的观测。若 $\pi$ 只记录端点或 Hopf 方向，经过输运 $U$ 的读数 $f(Ux)$ 恰在它沿 $\pi$ 的每条纤维恒定时才能由 $\pi(x)$ 决定。正交一次与两次可有相同端点，沿固定方向读取输运标架仍可把两路分开。若在提升端指定正交记忆投影 $P$，其归一化读数是 $z^*Kz/(z^*Gz)$，其中 $K_{ik}=\langle Le_i,PLe_k\rangle$。在 $C^*GC=G$ 时，对所有非零输入保持这一读数，当且仅当 $C^*KC=K$。[同一探针在两条正交路径上的读数](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
+
 **Hecke 特殊值与 Hecke GRH 的边界。** [@thm-ou-ch03-rallis-bridge] 提供提升内积的机制；同一紧凑版模块中的 [`LValueData.inner_trivialLift_self_eq_L`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean#L191) 将其用于来自 $U(1)$ 的提升。以下是该外部源码的具体接口（`EXT-LEAN`），不另沿用定理盒的徽章。目标秩为 $2k$、$k>1$；[数据定义](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean#L91)要求 $\mu$ 在每个无穷处 $\tau$ 的权重为 $-(a_\tau+k)$，其中 $a_\tau=\operatorname{jetDeg}(\tau)\ge0$，有限处的分歧限于指定处集。令 $\Xi$ 为库中按等级指数归一化的提升，$h_X$ 为钩长因子，$d_X$ 为权表示维数，$M_X,Q_X$ 为数据中选定处与扭曲处的指标集，则
 
 $$
