@@ -2,7 +2,7 @@
 
 ## Sharp-cutoff zero-ordinate sampling {#ou-six-prime-individual-gate-words}
 
-`ARGUED` Assume classical RH and use the zero distribution $\mu$ of the six-prime gate-word law. Let $E$ be the event for one prescribed complete 64-gate word of length $d$. In each coordinate the $d$ cosine signs select one interval of length $2^{-d}$ in the folded coordinate $u=2\operatorname{dist}(x,\mathbb Z)$. On the circle this gives two reflected arcs, each of length $a=2^{-d-1}$, with cosine ties assigned to the nonnegative sign. If the reflected arcs meet at a folding point that belongs to the event, assign it to one arc. Thus $E$ is the union of at most $2^6$ axis-aligned boxes with disjoint endpoint assignments, each of side length $a$ in all six coordinates. Its Haar mass is $64^{-d}$.
+`ARGUED` Use the zero distribution $\mu$ of the six-prime gate-word law, counting nontrivial zeros on the critical line with multiplicity. Let $E$ be the event for one prescribed complete 64-gate word of length $d$. In each coordinate the $d$ cosine signs select one interval of length $2^{-d}$ in the folded coordinate $u=2\operatorname{dist}(x,\mathbb Z)$. On the circle this gives two reflected arcs, each of length $a=2^{-d-1}$, with cosine ties assigned to the nonnegative sign. If the reflected arcs meet at a folding point that belongs to the event, assign it to one arc. Thus $E$ is the union of at most $2^6$ axis-aligned boxes with disjoint endpoint assignments, each of side length $a$ in all six coordinates. Its Haar mass is $64^{-d}$.
 
 Let $K$ be the six-dimensional product kernel used in the gate-word law, with bandwidth $H\asymp\log T$. [Earlier gate-word smoothing estimate](ch03-s04-poisson-preparations-and-clock-readouts.md). The density of $\mu*K$ is uniformly $1+O(1/\log T)$. A shift $Z$ drawn from $K$ has a fixed positive probability of $\|Z\|_\infty\le H^{-1}$. On this event any box $B$ of side lengths $b_1,\ldots,b_6$ shifts into its enlargement by $H^{-1}$ in each coordinate. Consequently
 
@@ -29,7 +29,7 @@ One application is to count words whose final fixed coordinate varies with heigh
 
 ## Finite zero prefixes change the gate-depth boundary {#ou-finite-zero-gate-depth}
 
-`ARGUED` Assume classical RH and draw uniformly from the first $N$ positive zero ordinates, counting multiplicity. Take the cosine signs at $\gamma$ and $2\gamma$ for the six primes to form the early and late gates. If the early gate is $(a_0,b_0)$ and the late gate is $(a_1,b_1)$, the one-step report uses $[a_0,b_0]$ and the two-step report uses $[a_1a_0,b_1b_0]$. Give the two depths equal prior probabilities. For each resulting action label $g$, the optimal rule compares the two counts $n_1(g),n_2(g)$. With access to the full action label the success probability is $1-\sum_g\min(n_1(g),n_2(g))/(2N)$.
+`ARGUED` Draw uniformly from the first $N$ positive zero ordinates, counting multiplicity. Take the cosine signs at $\gamma$ and $2\gamma$ for the six primes to form the early and late gates. If the early gate is $(a_0,b_0)$ and the late gate is $(a_1,b_1)$, the one-step report uses $[a_0,b_0]$ and the two-step report uses $[a_1a_0,b_1b_0]$. Give the two depths equal prior probabilities. For each resulting action label $g$, the optimal rule compares the two counts $n_1(g),n_2(g)$. With access to the full action label the success probability is $1-\sum_g\min(n_1(g),n_2(g))/(2N)$.
 
 At $N=4096$, all 64 signed one-step operators still favor one step. The least count advantage is four, and optimal success is $7489/8192$. Two oriented axes retain the projective class. On that quotient, two labels that favor one step under the uniform gate law switch to two steps, with counts $21$ versus $27$ and $13$ versus $14$. The two changes give optimal success $7169/8192$. These labels share their right rotor, and the scalar part of the relative left rotor has absolute value $1/2$.
 
@@ -37,7 +37,7 @@ The finite correction changes which relative actions the instrument must separat
 
 ## Gate-Word Frequencies and Stability in a Finite Height Interval {#ou-poisson-stable-words-in-finite-window}
 
-`ARGUED` Assume classical RH. Let $T\le U\le2T$, $0<a\le\sqrt T$ and $I=[U-a,U+a]$. At width $w$, the Poisson kernel is $P_w(t)=w/[\pi(w^2+t^2)]$ and the bandwidth is $H_w=\lfloor\log(w/(48\log\log T))/\log 30030\rfloor$. Suppose $H=H_a\ge C2^d$ for a sufficiently large fixed constant $C$. For a prescribed complete word of depth $d$, take $E$ to be its full phase event or the stable part obtained by keeping the middle half of each of its six folded intervals. Their Haar masses $m$ are $64^{-d}$ and $2^{-6}64^{-d}$, respectively. Write $\nu_E$ for the counting measure on signed zero ordinates whose phases lie in $E$, with analytic multiplicity. Then
+`ARGUED` Let $T\le U\le2T$, $0<a\le\sqrt T$ and $I=[U-a,U+a]$. At width $w$, the Poisson kernel is $P_w(t)=w/[\pi(w^2+t^2)]$ and the bandwidth is $H_w=\lfloor\log(w/(48\log\log T))/\log 30030\rfloor$. Suppose $H=H_a\ge C2^d$ for a sufficiently large fixed constant $C$. For a prescribed complete word of depth $d$, take $E$ to be its full phase event or the stable part obtained by keeping the middle half of each of its six folded intervals. Their Haar masses $m$ are $64^{-d}$ and $2^{-6}64^{-d}$, respectively. Write $\nu_E$ for the counting measure on signed zero ordinates whose phases lie in $E$, with analytic multiplicity. Then
 
 $$
 \nu_E(I)=\frac{ma}{\pi}\log T\,
@@ -73,7 +73,7 @@ $$
 
 Here $(v)_+=\max(v,0)$. Endpoint assignments affect a set of Haar measure zero. For $d\ge2$, every complete word retains positive phase volume exactly when $\eta<a_{\rm ph}/(2\max_p\lambda_p)$. At $d=1$, both bins reach a folding point, so the threshold is $a_{\rm ph}/\max_p\lambda_p$.
 
-Let $\ell_p>0$ be the six side lengths of a trimmed phase box and suppose every $H\ell_p$ exceeds a sufficiently large fixed constant. Under classical RH, both the Poisson mass and the relative frequency in the finite height window agree with the Haar mass up to relative error
+Let $\ell_p>0$ be the six side lengths of a trimmed phase box and suppose every $H\ell_p$ exceeds a sufficiently large fixed constant. Both the Poisson mass and the relative frequency in the finite height window agree with the Haar mass up to relative error
 
 $$
 O\!\left(\frac1{\log T}+\sum_p\frac1{H\ell_p}\right).
@@ -113,7 +113,7 @@ $$
 
 If the fractional part of $ns$ is $\beta$, a uniform position in the source cell lands at adjacent integer offsets with probabilities $1-\beta$ and $\beta$. Thus $C_n$ is the periodic piecewise-linear interpolant of the grid values. For $|s|\le 1/n$, it is $C_n(s)=1-(n-2)|s|$.
 
-The six Haar phases are independent, giving whole-word agreement probability $\prod_p C_n(\lambda_p h)$ at the shared offset $h$. Under classical RH, the probability for a zero sampled with analytic multiplicity in the finite height window differs from this product by $O(2^d/H+1/\log T)$, uniformly in $h$. With the source word fixed, each coordinate is an intersection of its original reflected cells with translated cells bearing the same label. It is a union of a bounded number of intervals, each of length at most $1/n$. The six-dimensional strip estimate gives absolute Poisson mass error $O(64^{-d}(2^d/H+1/\log T))$. The broad Poisson mass of the full source word controls leakage in the narrow-kernel estimate, so passing to the sharp count retains the same order of absolute error. Sum over the source words and divide by the total zero count in the window to obtain the error bound for agreement.
+The six Haar phases are independent, giving whole-word agreement probability $\prod_p C_n(\lambda_p h)$ at the shared offset $h$. The probability for a zero sampled with analytic multiplicity in the finite height window differs from this product by $O(2^d/H+1/\log T)$, uniformly in $h$. With the source word fixed, each coordinate is an intersection of its original reflected cells with translated cells bearing the same label. It is a union of a bounded number of intervals, each of length at most $1/n$. The six-dimensional strip estimate gives absolute Poisson mass error $O(64^{-d}(2^d/H+1/\log T))$. The broad Poisson mass of the full source word controls leakage in the narrow-kernel estimate, so passing to the sharp count retains the same order of absolute error. Sum over the source words and divide by the total zero count in the window to obtain the error bound for agreement.
 
 ### Density of Offsets That Nearly Recover the Word {#ou-poisson-word-height-recurrence-density}
 
@@ -127,11 +127,11 @@ D_n(\varepsilon)=
 \int_0^L t^5 e^{-t}\,dt .
 $$
 
-As $\varepsilon\downarrow0$, this fraction is asymptotic to $(2\varepsilon/(n-2))^6/6!$. For a fixed finite height window under classical RH, write $\xi$ for the uniform agreement error bound. When $\xi<\varepsilon$ and $\varepsilon+\xi\le1/4$, the density of offsets with observed agreement at least $1-\varepsilon$ lies between $D_n(\varepsilon-\xi)$ and $D_n(\varepsilon+\xi)$. The finite list of sampled zeros gives a piecewise-constant observed agreement on the six-dimensional phase space. Its boundaries lie in finitely many coordinate hyperplanes. The observed threshold event therefore also has a long-interval density.
+As $\varepsilon\downarrow0$, this fraction is asymptotic to $(2\varepsilon/(n-2))^6/6!$. For a fixed finite height window, write $\xi$ for the uniform agreement error bound. When $\xi<\varepsilon$ and $\varepsilon+\xi\le1/4$, the density of offsets with observed agreement at least $1-\varepsilon$ lies between $D_n(\varepsilon-\xi)$ and $D_n(\varepsilon+\xi)$. The finite list of sampled zeros gives a piecewise-constant observed agreement on the six-dimensional phase space. Its boundaries lie in finitely many coordinate hyperplanes. The observed threshold event therefore also has a long-interval density.
 
 ### Gate Words and Harmonic Readings at the Same Zero {#ou-poisson-word-phase-harmonic}
 
-`ARGUED` Assume classical RH. Sample one zero in the finite height interval $I$, with equal weight per analytic occurrence, and use the same ordinate $\gamma$ to determine a complete gate word $E$ and a harmonic reading. For a prime $p$ in the alphabet and a position $0\le j<d$, let $f(x)=\cos(2\pi\,2^j x_p)$, where $x_p=\gamma\log p/(2\pi)\bmod 1$. If the folded coordinate for $p$ is in bin $[n/2^d,(n+1)/2^d]$, the conditional mean on $E$ is
+`ARGUED` Sample one zero in the finite height interval $I$, with equal weight per analytic occurrence, and use the same ordinate $\gamma$ to determine a complete gate word $E$ and a harmonic reading. For a prime $p$ in the alphabet and a position $0\le j<d$, let $f(x)=\cos(2\pi\,2^j x_p)$, where $x_p=\gamma\log p/(2\pi)\bmod 1$. If the folded coordinate for $p$ is in bin $[n/2^d,(n+1)/2^d]$, the conditional mean on $E$ is
 
 $$
 \mathbb E_I[f\mid E]
@@ -159,7 +159,7 @@ $$
 
 ### The Joint Law of Local Height and the Six Terminal Readings {#ou-poisson-word-terminal-joint-law}
 
-`ARGUED` Keep classical RH, the same height window, and bandwidth $H\ge C2^d$. Write $Y=(\gamma-U)/a$ and $Z_p=|\cos(2\pi\,2^{d-1}x_p)|$ for the six terminal magnitudes. For a prescribed word $E$, any subinterval $J$ of $[-1,1]$, and thresholds $0\le z_p\le1$,
+`ARGUED` Keep the same height window and take bandwidth $H\ge C2^d$. Write $Y=(\gamma-U)/a$ and $Z_p=|\cos(2\pi\,2^{d-1}x_p)|$ for the six terminal magnitudes. For a prescribed word $E$, any subinterval $J$ of $[-1,1]$, and thresholds $0\le z_p\le1$,
 
 $$
 \Pr_I\{Y\in J,\ Z_p\le z_p\text{ for every }p\mid E\}
@@ -183,7 +183,7 @@ Keep the sign of each reading and quantize its magnitude. The six signs give the
 
 ### Matching Prescribed Words to Target Heights {#ou-poisson-word-target-heights}
 
-`ARGUED` Under RH, the argument term gives a sharper multiplicity bound. In the Riemann–von Mangoldt formula, the jump of the argument term $S(t)$ at an ordinate $\gamma$ equals the analytic multiplicity. Apply the conditional bound $|S(t)|=O(\log T/\log\log T)$ to both one-sided limits to obtain a uniform multiplicity bound of $O(\log T/\log\log T)$ in the window. [Carneiro, Chandee, and Milinovich, Theorem 1](https://arxiv.org/pdf/1503.00955)
+`ARGUED` The classical Riemann Hypothesis gives a bound on the argument term that sharpens the multiplicity estimate. In the Riemann–von Mangoldt formula, the jump of the argument term $S(t)$ at an ordinate $\gamma$ equals the analytic multiplicity. Apply the bound $|S(t)|=O(\log T/\log\log T)$ to both one-sided limits to obtain a uniform multiplicity bound of $O(\log T/\log\log T)$ in the window. [Carneiro, Chandee, and Milinovich, Theorem 1](https://arxiv.org/pdf/1503.00955)
 
 Suppose each row of a preparation table specifies a complete depth-$d$ word and a target height $y\in I$. Each word occurs at most $R$ times, and target heights may repeat. Take $0<h\le a$ with $H_h\ge C2^d$ at the comparable height scale and
 
