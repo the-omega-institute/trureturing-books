@@ -157,6 +157,8 @@ $$
 
 若制备尺度可调，这组零点在两种读数下达到相同的最佳间距。取 $\lambda=2\sqrt{\gamma_8\gamma_{10}}$，沿 $k$ 读出即达到 $(\gamma_8,\gamma_{10})$ 在所有尺度下最大的完整弦长。其余合格点对在该尺度下的单轴报告差均更大，两种读数的最佳间距因而均约为 $0.1384897$。 [最优尺度的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286004183)
 
+换一段高度带，即使两种读数都可调节制备尺度，最佳间距仍严格有别。取 $H=31$、$\Delta=48/5$，从 $\gamma_5$ 到 $\gamma_{14}$ 的十个正 ζ 零点给出 24 对合格点。完整报告在最佳尺度 $\lambda\approx103.92184$ 时，$(\gamma_{10},\gamma_{14})$ 与 $(\gamma_8,\gamma_{11})$ 的弦并列最短，长度约为 $0.1996281$。离开交点向任一侧调节，分别会缩短其中一条弦。对单轴报告，同样两条弦在包含最优尺度的区间内给出凸包距离的上界。区间外，其中一条弦长即可给出更小的上界。凸包距离在 $\lambda\approx103.30499$ 达到最大值，约为 $0.1991618$。当报告误差为 $399/4000$ 时，采用最佳尺度的完整报告能区分所有合格点对。任一单轴设置都允许某一对共用报告。 [严格分辨差距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286158566) · [完整报告的最优尺度](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286234373) · [单轴的最优尺度](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286346919)
+
 ## 3.4.1.1.9.2 缩短弧时，零点相位比较还剩多少分辨率？ {#readout-ou-native-frame-phase-gram}
 
 `ARGUED` 取这个有理直角三角形的输运角，使用固定增益 $g>0$ 和中心对称的带符号零点谱。记录同一纵标 $\Gamma$ 的 $m\geq2$ 个相位 $e^{ijt\Gamma}$，其中 $0\leq j<m$，$t=g\Phi$。相位的 Gram 矩阵为 $G_{jk}=F_\eta((j-k)t)$。平坦输运给出全一矩阵。若 $t>0$，经典 RH 下全带宽谱的每个零点都有正质量，且其纵标相位在圆周稠密。因此任一非零的有限相位多项式均有正的平均模方，$G$ 严格正定。
