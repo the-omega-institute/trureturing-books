@@ -124,6 +124,19 @@ For example, $710000$ independent preparations per setting give simultaneous abs
 
 The first term comes from the finite widths of the spectral enclosures. Expand each entry of $A^{-1}M-I$ in the ten errors $h_k$ about the stated centers. Collect like monomials before summing their absolute bounds with $|h_k|\le0.000970$. Every resulting entry is bounded in absolute value by $0.01775$. Occurrences of the same $h_k$ across the matrix refer to the same spectral calibration error. Because $p$ is nonnegative with sum $1$, the entrywise bound controls the bias on every probability vector. The second term covers sampling. In each row of $A^{-1}$, sum the squared coefficients outside the normalization column. The largest such sum is below $298.38$. The weighted Hoeffding inequality for the independent bounded cosines, followed by a union bound for both tails of the $15$ coordinates, gives the displayed guarantee.
 
+`MODEL` If the four-leg delay experiment has an unknown common phase gain $g$, can its partition probabilities and gain both be inferred from the same data? First take the full centered spectrum above. The readout matrix $M(1)$ is invertible at $g=1$, and its entries are continuous in $g$. For any interior probability vector $p$, the exact data $M(1)p$ also equal $M(g)p(g)$ at every gain sufficiently close to $1$, where $p(g)=M(g)^{-1}M(1)p$ stays strictly positive. The normalization row keeps its sum at $1$. Thus these settings alone leave an interval of indistinguishable gains even with exact means.
+
+`CERT` Conditioning on the first four conjugate pairs and renormalizing also gives an explicit change in the partition probabilities. Take positive ordinates $14.134725142,21.022039639,25.010857580,30.424876126$ with error half-width $0.000000003$ each and pair masses proportional to $(1/4+\gamma^2)^{-1}$. Use the same nonnegative delays on this finite preparation. Give each partition probability $1/15$ in $p$. The exact readings at gain $1.00001$ are reproduced at gain $1$ by $p'=M(1)^{-1}M(1.00001)p$. Interval elimination gives $0.06656<p'_j<0.06673$. On row $0022$, changing the gain at fixed $p$ increases the mean cosine by a quantity in $(0.000023,0.000025)$, so $p'\ne p$. [Tabulated ordinates](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+For that same finite preparation, add a reference experiment in which all stages are known to share one ordinate. Write $F(t)=\mathbb E\cos(t\Gamma)$ and suppose its click probability is $q_t=b+h[1-F(gt)]/2$, with $h>0$ and $b,h,g$ constant across reference settings and giving valid probabilities. Use the three delays $t=0,2/5,4/5$. The difference ratio
+
+$$
+\frac{q_{4/5}-q_0}{q_{2/5}-q_0}
+=\frac{1-F(4g/5)}{1-F(2g/5)}
+$$
+
+cancels the dark-count offset and contrast. On $0.999\le g\le1.001$ the denominator $1-F(2g/5)>0.746$, and the derivative of the right side with respect to $g$ lies in $(-8.37,-8.28)$. To reproduce the bounds, divide the gain interval into $1000$ equal parts and apply interval arithmetic to the weighted cosine sum and its derivative on each. Exact reference means identify the gain on this interval. The zero delay and one nonzero delay then give $b,h$ respectively. This calibration requires a reference preparation with known block structure.
+
 `MODEL` A finite example fixes the parameters of the prime-power scan. Take one lap, $q_+$, $n=k$, and unit gain. Set the budget so that $\cos a\cos b=9/25$. The rectangle can vary continuously from a vanishing edge to $a=b=2\arctan(1/2)$. The accessible lag includes all positive values up to $2a\sin a=(16/5)\arctan(1/2)>1.48$. At spectral width $\eta=1/2$, classical RH gives
 
 $$
