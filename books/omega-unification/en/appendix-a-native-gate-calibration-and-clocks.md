@@ -377,6 +377,54 @@ Their exponent vectors are $(3,3,-3),(2,4,-2),(1,5,-2),(3,4,-2)$. The phases for
 
 The worst local amplification factor $4$ is the smallest possible under these constraints. For a replay enumerate all $5985$ four-element subsets of the $21$ closed exponent vectors above. Subtract the first selected row from the others. Retain the subsets whose difference determinant has magnitude $1$, exactly those allowing globally unique recovery for arbitrary independent unit phases and a common offset. For each row $r$ of the integer inverse the exponents on the four raw readings are $(-\sum r_j,r)$. Take the sum of their absolute values, then the maximum over the three rows. Four subsets attain the minimum $4$. For sufficiently small independent angular errors the signs of a worst row realize this local amplification.
 
+## Rational cubature at one native clock time {#ou-app-exact-native-prefix-cubature}
+
+The prefixes, loop clock and frame distribution come from [equal-clock native prefix calibration](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-prefix-calibration). [Two-step mixing](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing) specifies the rational loop pair $g,h$, their averaging operator $P$, the two-step norm $q$, and the covering exponent $\beta$. The [finite common-frame test](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-common-frame) gives the moment conditions for the band-limited space.
+
+`ARGUED` For $L\ge1$, sufficiently dense prefix coverage lets us choose new weights so that native frames of exact word length $n$ integrate $V_{2L}$ exactly. Here $V_{2L}$ is the real space of spin at most $2L$, of dimension $d=d_{2L}=\sum_{\ell=0}^{2L}(2\ell+1)^2$. Start with Euler-angle cubature of bandwidth $2L$, which integrates the square of every readout in this space. Write $X_i,p_i$ for its nodes and positive normalized weights. Replace each node by a reachable frame $X_i'$ at distance at most $r$. The weighted derivative estimate gives
+
+$$
+\left(\sum_i p_i|G(X_i')-G(X_i)|^2\right)^{1/2}
+\le\kappa\|G\|_2,\qquad
+\kappa=e^{r\sqrt{(2L)(2L+1)}}-1 .
+$$
+
+Point evaluation has norm $\sqrt{d-1}$ on the mean-zero subspace. Indeed, the sum of the squared values of any orthonormal basis of that subspace is translation invariant, and its Haar average is $d-1$. Take any nonzero mean-zero readout $G\in V_{2L}$. If all $G(X_i')\ge0$, then $G(X_i')^2\le \sqrt{d-1}\|G\|_2G(X_i')$. The weighted root mean square at the original nodes is $\|G\|_2$ and their weighted mean is zero. The perturbation bound therefore gives
+
+$$
+\frac{(1-\kappa)^2}{\sqrt{d-1}}\|G\|_2
+\le \sum_i p_iG(X_i')
+\le\kappa\|G\|_2 .
+$$
+
+For $\kappa\le1/(4\sqrt{d-1})$, we have $\kappa\le1/4$ and $(1-\kappa)^2\ge9/16>1/4$, so the bounds contradict each other. Applying the same argument to $-G$ shows that every nonzero mean-zero readout takes both signs at the moved nodes.
+
+Choose a basis of monomials in the rotation entries that includes the constant $1$. Map each reachable frame to the vector of its remaining basis values. If the Haar moment vector lay on the boundary or outside the convex hull of these vectors, a hyperplane through it would place all nodes in one closed half-space. The affine functional defining that hyperplane would give a nonzero mean-zero band-limited readout, contradicting the sign condition. The Haar moment vector is therefore in the interior of the convex hull. Carathéodory's theorem gives at most $d$ nodes. A smallest subset whose convex hull still contains the Haar moment vector is affinely independent with strictly positive barycentric weights. In coordinates based at the reference frame, rational native rotation entries give rational weights, since the Haar moments are rational and the barycentric equations have a unique solution. For the fixed physical rounded loops, the weights likewise belong to the real algebraic field of the rotation entries.
+
+A sufficient radius threshold is
+
+$$
+r_*=\frac{\log(1+1/(4\sqrt{d-1}))}{\sqrt{(2L)(2L+1)}}\asymp L^{-5/2}.
+$$
+
+Depth $n=(15/(2\beta))\log L+O(1)$ therefore suffices to obtain the required native prefix coverage. For prefixes selected by zeros, $\log T$ at least a sufficiently large constant times $L^{(15/2)(1+\log 2/\beta)}$ also suffices for this radius. All three suffixes at each frame reuse that frame's prefix. Both squared pair differences belong to $V_{2L}$, so the new weights give their exact Haar root-mean-square values.
+
+Exact quadrature is also possible when every frame must be prepared by rational loops at the same depth. For $L\ge1$, write $D=d_{2L}-1$, $E=d_{4L}-1$ and use $s_n=q^{\lfloor n/2\rfloor}$ from the two-step mixing bound. Let $S$ consist of the frames of all length-$n$ words, or of the frames actually reached by the zero-ordinate words through height $T$. Set $\varepsilon=0$ in the first case and use the word-law total variation bound derived using the critical-line theorem [@thm-ou-ch03-imported-rh], $\varepsilon=\varepsilon_{n,T}$ in the second. If
+$$
+\bigl(D+\sqrt{E(D-1)}\bigr)s_n+2D\varepsilon<1,
+$$
+then at most $d_{2L}$ frames from $S$ with positive rational weights suffice for exact quadrature. The common preparation depth gives the selected paths the same endpoint and clock reading. For $L=0$, any available frame suffices.
+
+To test whether the Haar moment vector is interior to the convex hull of these frames, take any real $f\in V_{2L}$ of Haar mean zero and unit $L^2$ norm. The sum of squares of an orthonormal basis of the mean-zero subspace is invariant under left translation and integrates to $D$. Therefore $|f|\le\sqrt D$. In the same way, the point-evaluation norm on the mean-zero part of $V_{4L}$ is $\sqrt E$. Let $\nu_n$ be the frame distribution of fair length-$n$ words. For any mean-zero function $H$ in either space, $\int H\,d\nu_n=(P^nH)(I)$, with $P$ the fair right average above. The spectral gap therefore gives $\left|\int f\,d\nu_n\right|\le\sqrt D\,s_n$. Also $f^2-1$ belongs to the mean-zero part of $V_{4L}$ and $\|f^2-1\|_2^2=\int f^4\,d\mu-1\le D-1$, so
+$$
+\int(f^2-\sqrt D\,f)\,d\nu_n\ge 1-\bigl(D+\sqrt{E(D-1)}\bigr)s_n.
+$$
+If $f$ is nonnegative throughout $S$, then $f^2-\sqrt D\,f$ is at most zero on $S$ and at most $2D$ on the whole group. Since $\nu_n(S^c)\le\varepsilon$, the integral is at most $2D\varepsilon$, contradicting the threshold. Applying this to $-f$ as well gives both signs of every nonzero linear direction on $S$. The separating hyperplane theorem gives the required convex-hull interior. The rational moment equations above then give at most $d_{2L}$ nodes with positive rational weights. In the full-word case one can increase $n$ until the threshold holds. At any fixed sufficiently large depth, the RH word-law error tends to zero as $T$ increases.
+
+Both $D$ and $E$ grow cubically with $L$. An even depth $n=(3/\beta)\log L+O(1)$ with a sufficiently large additive constant makes the spectral-gap term at most $1/2$. It then suffices to have $\varepsilon<1/(4D)$. By the zero-word estimate above, taking $\log T$ to be a sufficiently large constant times $L^{3(1+\log 2/\beta)}$ gives this bound.
+
+To compute a depth bound, only the two-step operators on spins $1,\ldots,4L$ are needed. With $\rho_\ell$ the spin-$\ell$ representation, put $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$. Use the two-dimensional complex matrices of the unit quaternions acting on the symmetric power of degree $2\ell$. In the monomial basis the Gram matrix is $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$. All operator entries belong to $\mathbb Q(i)$, so positive definiteness of $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ can be checked by exact principal minors. Once every check passes, the condition can use $s_n=q_*^{\lfloor n/2\rfloor}$. For $L=1$, the rational loops pass all four spin tests with $q_*=97/100$. With $D=34$ and $E=164$, depth $n=354$ gives $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$. Thus at this depth the full word set supplies exact quadrature, and $\varepsilon<1/136$ suffices for the RH sample.
+
 ## Calibration on real spinor rays
 
 `ARGUED` Which preparations can test the bilateral frame if the detector compares only real spinor rays $[q]=\{q,-q\}$? Use three independently calibrated states

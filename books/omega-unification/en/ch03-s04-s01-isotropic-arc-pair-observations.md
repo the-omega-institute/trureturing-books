@@ -26,9 +26,52 @@ Indeed $w=\cos d\,v+\sin d\,e$ with $e$ uniform on the unit circle perpendicular
 
 Opening the shutter only after every second continuation can hide this history even on very short arcs. Alternate leg angles $d,e$, with $0<d<\pi/4$. Let $g,h$ be the broken-minus-direct differences in the mean squared radial projections of the position and incoming tangent. They start at $(0,-\sin^2a)$. The new direction is uniform in the plane perpendicular to both, so the difference for its squared projection is $r=-(g+h)/2$. After a turn of length $d$ the two differences are $g\cos^2d+r\sin^2d$ and $g\sin^2d+r\cos^2d$. Choosing $\tan^2e=2\sin^2d$ returns $g$ to zero after the pair and multiplies $h$ by $\cos(2d)/4$. The single-singlet click rates agree at every even step, while the intermediate steps retain a difference. [Two-step recurrence and the unique angle](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272061996)
 
+Keeping the intermediate and final positions from the same realized trajectory lets the cross term recover the incoming line at second order. This is a calculation within the round-sphere model. Fix the common continuation point $v$ and a calibrated frame, and let $P=tt^{\mathsf T}$ be the projector onto the line of the incoming unit tangent $t\in v^\perp$. Let $X_1,X_2$ be the projections of the two continuation points onto $v^\perp$, and set $s=\sin d$ and $c_e=\cos e$. Then $X_1=sE$ and $X_2=sc_eE+\sin e\,J$, where $E$ is uniform on the unit circle in $t^\perp\cap v^\perp$. Given $E$, the direction $J$ is uniform on the unit circle in $E^\perp\cap v^\perp$. A uniform circle has second moment equal to half its plane projector, and $\mathbb E(J\mid E)=0$. The intermediate second moment therefore has coefficient $-s^2/2$ on $P$, while the final second moment has coefficient zero at the blind setting $\tan^2e=2s^2$.
+
+For each trajectory form $Z=w_1X_1+w_2X_2$ with $w_1^2+w_2^2=1$, and record $M_w=\mathbb E(ZZ^{\mathsf T})$. At the blind setting the cross term $\mathbb E(X_1X_2^{\mathsf T})=(s^2c_e/2)(I-P)$ gives a coefficient of $-s^2(w_1^2+2c_e w_1w_2)/2$ on $P$ in $M_w$. Its absolute value is the forward gain in Frobenius norm for every pair of distinct incoming lines. The eigenvalues of the two-by-two symmetric matrix in the weights give the maximum gain and the weight ratio that attains it.
+
+$$
+G=\frac{s^2}{4}\bigl(1+\sqrt{1+4c_e^2}\bigr),
+\qquad
+\frac{w_2}{w_1}=\frac{2c_e}{1+\sqrt{1+4c_e^2}}.
+$$
+
+This gain exceeds $s^2/2$ and stays below $1$. The optimal readout is still a contraction, and inversion has gain $1/G$. If samples from the two times are paired independently, the cross term vanishes and the maximum gain returns to $s^2/2$. For example, $\sin^2d=1/6$ gives $\cos^2e=3/4$, and keeping the pairing raises the maximum gain from $1/12$ to $1/8$. Exact readout recovers the unoriented incoming line in the common calibrated frame. Histories with the same incoming line have the same paired readout even when their incoming directions are opposite.
+
+The [critical-line statement of classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) supplies labels for these angles. For a nontrivial zero $\rho$ with positive ordinate $\gamma\ge 2$, set $d=\arg((\rho-1)/\rho)=2\arctan(1/(2\gamma))$ and choose $e$ by the blind-setting condition. Then $s^2=16\gamma^2/(4\gamma^2+1)^2$, so the optimal inverse gain for the raw position second moment grows on the order of $\gamma^2$. Higher zero labels correspond to shorter continuations and call for more precise moment measurements.
+
+After the first pair of continuations, the entire second-moment matrix is blind. Fix the common starting point $v$, take a unit vector $t$ along the incoming line, and write $X$ for the projection of the final endpoint onto $v^\perp$. The first direction $E$ is uniform on the unit circle perpendicular to $t$ in $v^\perp$. Position and tangent rotate together on the first leg and continue to span $\operatorname{span}(v,E)$. The second direction $J$ is therefore uniform on the unit circle perpendicular to $E$ in $v^\perp$. This gives $X=A E+B J$, with $A=\sin d\cos e$ and $B=\sin e$. Set $P_t=tt^{\mathsf T}$. The two circle averages give
+$$
+\mathbb E[XX^{\mathsf T}]
+=\frac{2A^2+B^2}{4}I_{v^\perp}+\frac{B^2-2A^2}{4}P_t .
+$$
+With one continuation, the Frobenius norm of the difference of the matrices is exactly $\sin^2d/2$ times that of the incoming projectors. With two continuations at the blind angle above, $B^2=2A^2$ and this gain drops to zero.
+
+A fourth-degree reading recovers the incoming line (`ARGUED`). Put $r_*^2=A^2+B^2$ and $P_4(z)=(35z^4-30z^2+3)/8$. On the unit probe sphere in $v^\perp$ record $F_t(n)=3r_*^4\mathbb E[P_4(n\cdot X/r_*)]$. Averaging on the two circles contributes factors $P_4(A/r_*)$ and $P_4(0)$ in turn, since the second and fourth cosine moments on a circle are $1/2$ and $3/8$. At the blind angle this gives $F_t(n)=K\,3P_4(n\cdot t)$, with $K=-7r_*^4/48$. In $L^2$ for normalized area, the two unit kernels $3P_4(n\cdot t)$ and $3P_4(n\cdot s)$ have inner product $P_4(t\cdot s)$. The same latitude average followed by polar integration gives this identity. The exact forward gain between distinct incoming lines is therefore
+$$
+\frac{\|F_t-F_s\|_2}{\|P_t-P_s\|_{\rm F}}
+=|K|\sqrt{\frac{5+35(t\cdot s)^2}{8}}.
+$$
+
+Perpendicular lines attain the minimum gain $|K|\sqrt{5/8}$, and the limit of coinciding lines gives the supremum $|K|\sqrt5$. The worst secant gain of the inverse is the reciprocal of the minimum forward gain. Uniqueness is at the level of the incoming line, since $t$ and $-t$ give the same reading. In the [static spacetime model with adjustable speeds](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport), two paths can share an arrival event and proper time (`MODEL`). After isotropic continuation from that shared endpoint, the fourth-degree readings still distinguish different incoming lines when compared in the same probe frame. Write an actual nontrivial zero as $\rho=1/2+i\gamma$ by [@thm-ou-ch03-imported-rh]. If its Cayley angle $d=2\arctan(1/(2\gamma))$ sets the first leg, the forward gain for the raw fourth-degree projection scales as $\gamma^{-4}$. Reading the normalized direction $X/r_*$ removes the factor $r_*^4$.
+
 Two independently prepared readout pairs on the same realized trajectory can distinguish the routes at the end of the first pair of continuations. For each readout choose an independent uniform coordinate Hopf axis and test the original and final readout qubits for a singlet. With $a=b=d=\varepsilon$, for sufficiently small positive $\varepsilon$ the broken-minus-direct difference in the probability that both tests click is $3\varepsilon^8/16+O(\varepsilon^{10})$. This coefficient depends on how the new direction is selected. For example, use body axes $i,j$ for the broken preparation and $j$ for the direct one, rotating each entire prepared frame uniformly to match the initial endpoint laws. Let one of the eight fair right trigrams of §38.18 conjugate the incoming body axis, selecting the next direction from the four signed perpendicular coordinates. This selector preserves the second-moment recursion above and changes the joint click contrast to $-\varepsilon^8/6+O(\varepsilon^{10})$. The two devices give the same single-click probability at every even step. Two copies from the same trajectory retain a distinction between the direction selectors. [Quaternion calculation for all 64 ordered right-trigram pairs](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272171155)
 
 Where does isotropy enter when both routes use the same law for the initial direction? Take two legs of equal angular length $0<a\leq\pi/2$ on the round unit rotor sphere. The endpoint lies at polar angle $c$ from the start, with $\cos c=\cos^2a$. For a direct arc of angle $c$, the radial direction from the start to the endpoint is its initial tangent $n$. On the broken route, a uniformly chosen orthogonal outgoing tangent gives a radial direction $y$ uniform on the circle $n\cdot y=t$, where $t=\cos a/\sqrt{1+\cos^2a}$. Averaging over this circle multiplies a spherical harmonic of degree $\ell$ by the Legendre polynomial $P_\ell(t)$. For every positive degree, $|P_\ell(t)|<1$. Equality of the endpoint laws therefore forces every positive-degree harmonic to have zero mean, which characterizes the uniform area measure.
+
+What can the difference between the two routes recover about their initial direction law if each shutter records only the unoriented endpoint axis $[y]$? Use a common calibrated frame for both shutters. Set $F(y)=(f(y)+f(-y))/2$, where $f$ is a square-integrable initial direction density with respect to normalized area. Measure errors in the root-mean-square norm for uniform probability on the space of unoriented axes. The direct readout is $F$, and the broken-route readout is $K_tF$, where $K_t$ averages over the latitude circle above. Both kernels are equivariant under a common rotation, which changes the frame of both records together.
+
+`ARGUED` Write $D_t=I-K_t$. On mean-zero even functions, the residual obeys
+
+$$
+\frac58\|\delta F\|_2\le \|D_t\delta F\|_2\le\frac32\|\delta F\|_2 .
+$$
+
+The one-step readout preserves this norm. The two-step readout retains at most half of a perturbation and can erase it entirely, as it does for a degree-two component when $t=1/\sqrt3$. The residual between the routes still recovers $F$, with at most $8/5$ amplification of additive errors in that residual. When the common frame is unknown, both bounds hold for distances minimized over a shared rotation.
+
+Unoriented axes retain the even spherical harmonics. Put $s=t^2\in[0,1/2]$. Expand $P_2(\sqrt{s})$ in the Bernstein basis on the whole interval and $P_4,P_6,P_8$ on each half. Their coefficients lie in $[-1/2,1/4]$, $[-31/64,3/8]$, $[-5/16,95/256]$ and $[-805/2048,1465/4096]$, respectively. For degrees ten and above, the absolute value of the integrand in the Legendre angular integral is bounded by $[(1+\cos^2\phi)/2]^5$, whose average is $3069/8192<3/8$. Thus every positive even degree has residual multiplier $1-P_\ell(t)$ in $[5/8,3/2]$. At $t=0$, harmonics of degrees four and two attain the two bounds, respectively. [Legendre angular integral](https://dlmf.nist.gov/18.10.E5)
+
+An oriented initial density $1+y_3/4$ and the uniform density yield the same unoriented records. Independent unknown frames can also obscure the even part. At $t=0$, take $h(y)=y_1^2-y_2^2$. The broken route multiplies $h$ by $-1/2$, and a quarter turn around the third axis reverses the sign of $h$. The registered density $1+h/4$ and the density $1+3h/4$ with only the broken-route shutter turned by a quarter turn both produce the residual $3h/8$. Stable recovery of the even part from the residual therefore requires a shared frame or a known relative rotation.
 
 Take the unit vector parts of the eight body-diagonal trigram gates in §38.18 of *Quantum Geometry* as equally likely initial directions. Coordinate sign changes and permutations still make all moments of degrees one through three agree between the two endpoint directions. The fourth-degree reading $S(y)=y_1^4+y_2^4+y_3^4$ detects the turn. The direct route always gives $S=1/3$, while the mean on the broken route exceeds it by $(1-t^2)(1+7t^2)/6$. As the arcs shrink, this gap for normalized directions tends to $3/8$. Applied to the three vector coordinates $z=\sin c\,y$ of the endpoint itself, the same reading gives a gap of $\sin^4a(1+8\cos^2a)/6$, with leading term $3a^4/2$. These two measurements retain different error scales even when the routes are adjusted to have equal coordinate and proper times on the ultrastatic unit sphere. [Spherical averaging, the fourth moment, and matched clocks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7276012146)
 
@@ -474,49 +517,7 @@ The fair hit probability is at least the Haar volume of a ball of radius $r/2$ m
 
 ### Exact Cubature at One Native Clock Time {#ou-s3-native-exact-prefix-cubature}
 
-`ARGUED` For $L\ge1$, sufficiently dense prefix coverage lets us choose new weights so that native frames of exact word length $n$ integrate $V_{2L}$ exactly. Here $V_{2L}$ is the real space of spin at most $2L$, of dimension $d=d_{2L}=\sum_{\ell=0}^{2L}(2\ell+1)^2$. Start with Euler-angle cubature of bandwidth $2L$, which integrates the square of every readout in this space. Write $X_i,p_i$ for its nodes and positive normalized weights. Replace each node by a reachable frame $X_i'$ at distance at most $r$. The weighted derivative estimate gives
-
-$$
-\left(\sum_i p_i|G(X_i')-G(X_i)|^2\right)^{1/2}
-\le\kappa\|G\|_2,\qquad
-\kappa=e^{r\sqrt{(2L)(2L+1)}}-1 .
-$$
-
-Point evaluation has norm $\sqrt{d-1}$ on the mean-zero subspace. Indeed, the sum of the squared values of any orthonormal basis of that subspace is translation invariant, and its Haar average is $d-1$. Take any nonzero mean-zero readout $G\in V_{2L}$. If all $G(X_i')\ge0$, then $G(X_i')^2\le \sqrt{d-1}\|G\|_2G(X_i')$. The weighted root mean square at the original nodes is $\|G\|_2$ and their weighted mean is zero. The perturbation bound therefore gives
-
-$$
-\frac{(1-\kappa)^2}{\sqrt{d-1}}\|G\|_2
-\le \sum_i p_iG(X_i')
-\le\kappa\|G\|_2 .
-$$
-
-For $\kappa\le1/(4\sqrt{d-1})$, we have $\kappa\le1/4$ and $(1-\kappa)^2\ge9/16>1/4$, so the bounds contradict each other. Applying the same argument to $-G$ shows that every nonzero mean-zero readout takes both signs at the moved nodes.
-
-Choose a basis of monomials in the rotation entries that includes the constant $1$. Map each reachable frame to the vector of its remaining basis values. If the Haar moment vector lay on the boundary or outside the convex hull of these vectors, a hyperplane through it would place all nodes in one closed half-space. The affine functional defining that hyperplane would give a nonzero mean-zero band-limited readout, contradicting the sign condition. The Haar moment vector is therefore in the interior of the convex hull. Carathéodory's theorem gives at most $d$ nodes. A smallest subset whose convex hull still contains the Haar moment vector is affinely independent with strictly positive barycentric weights. In coordinates based at the reference frame, rational native rotation entries give rational weights, since the Haar moments are rational and the barycentric equations have a unique solution. For the fixed physical rounded loops, the weights likewise belong to the real algebraic field of the rotation entries.
-
-A sufficient radius threshold is
-
-$$
-r_*=\frac{\log(1+1/(4\sqrt{d-1}))}{\sqrt{(2L)(2L+1)}}\asymp L^{-5/2}.
-$$
-
-Depth $n=(15/(2\beta))\log L+O(1)$ therefore suffices to obtain the required native prefix coverage. For prefixes selected by zeros, $\log T$ at least a sufficiently large constant times $L^{(15/2)(1+\log 2/\beta)}$ also suffices for this radius. All three suffixes at each frame reuse that frame's prefix. Both squared pair differences belong to $V_{2L}$, so the new weights give their exact Haar root-mean-square values.
-
-Exact quadrature is also possible when every frame must be prepared by rational loops at the same depth. For $L\ge1$, write $D=d_{2L}-1$, $E=d_{4L}-1$ and use $s_n=q^{\lfloor n/2\rfloor}$ from the two-step mixing bound. Let $S$ consist of the frames of all length-$n$ words, or of the frames actually reached by the zero-ordinate words through height $T$. Set $\varepsilon=0$ in the first case and use the word-law total variation bound derived using the critical-line theorem [@thm-ou-ch03-imported-rh], $\varepsilon=\varepsilon_{n,T}$ in the second. If
-$$
-\bigl(D+\sqrt{E(D-1)}\bigr)s_n+2D\varepsilon<1,
-$$
-then at most $d_{2L}$ frames from $S$ with positive rational weights suffice for exact quadrature. The common preparation depth gives the selected paths the same endpoint and clock reading. For $L=0$, any available frame suffices.
-
-To test whether the Haar moment vector is interior to the convex hull of these frames, take any real $f\in V_{2L}$ of Haar mean zero and unit $L^2$ norm. The sum of squares of an orthonormal basis of the mean-zero subspace is invariant under left translation and integrates to $D$. Therefore $|f|\le\sqrt D$. In the same way, the point-evaluation norm on the mean-zero part of $V_{4L}$ is $\sqrt E$. Let $\nu_n$ be the frame distribution of fair length-$n$ words. For any mean-zero function $H$ in either space, $\int H\,d\nu_n=(P^nH)(I)$, with $P$ the fair right average above. The spectral gap therefore gives $\left|\int f\,d\nu_n\right|\le\sqrt D\,s_n$. Also $f^2-1$ belongs to the mean-zero part of $V_{4L}$ and $\|f^2-1\|_2^2=\int f^4\,d\mu-1\le D-1$, so
-$$
-\int(f^2-\sqrt D\,f)\,d\nu_n\ge 1-\bigl(D+\sqrt{E(D-1)}\bigr)s_n.
-$$
-If $f$ is nonnegative throughout $S$, then $f^2-\sqrt D\,f$ is at most zero on $S$ and at most $2D$ on the whole group. Since $\nu_n(S^c)\le\varepsilon$, the integral is at most $2D\varepsilon$, contradicting the threshold. Applying this to $-f$ as well gives both signs of every nonzero linear direction on $S$. The separating hyperplane theorem gives the required convex-hull interior. The rational moment equations above then give at most $d_{2L}$ nodes with positive rational weights. In the full-word case one can increase $n$ until the threshold holds. At any fixed sufficiently large depth, the RH word-law error tends to zero as $T$ increases.
-
-Both $D$ and $E$ grow cubically with $L$. An even depth $n=(3/\beta)\log L+O(1)$ with a sufficiently large additive constant makes the spectral-gap term at most $1/2$. It then suffices to have $\varepsilon<1/(4D)$. By the zero-word estimate above, taking $\log T$ to be a sufficiently large constant times $L^{3(1+\log 2/\beta)}$ gives this bound.
-
-To compute a depth bound, only the two-step operators on spins $1,\ldots,4L$ are needed. With $\rho_\ell$ the spin-$\ell$ representation, put $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$. Use the two-dimensional complex matrices of the unit quaternions acting on the symmetric power of degree $2\ell$. In the monomial basis the Gram matrix is $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$. All operator entries belong to $\mathbb Q(i)$, so positive definiteness of $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ can be checked by exact principal minors. Once every check passes, the condition can use $s_n=q_*^{\lfloor n/2\rfloor}$. For $L=1$, the rational loops pass all four spin tests with $q_*=97/100$. With $D=34$ and $E=164$, depth $n=354$ gives $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$. Thus at this depth the full word set supplies exact quadrature, and $\varepsilon<1/136$ suffices for the RH sample.
+`ARGUED` If the frames reached by length-$n$ prefixes cover the rotation group densely enough, positive weights on at most $d_{2L}$ frames integrate every reading in $V_{2L}$ exactly. Rational rotation entries give rational weights. For the rational loop pair used in two-step mixing at $L=1$, certificates on four spins give the sufficient depth $354$. With [@thm-ou-ch03-imported-rh] as the critical-line input, total variation error below $1/136$ suffices for the common depth-$354$ prefix sampled from actual zeros. The three prescribed suffixes are then applied to this prefix. For the fixed physical rounded loops, the covering argument gives positive weights in the field of the rotation entries. The [construction using eight real embeddings](#ou-s3-rounded-positive-rational-cubature) gives positive rational weights at common length $N=8n$ on at most $1+8(d_{2L}-1)$ words. [Covering radius, moment bound and finite-spin certificate](appendix-a-native-gate-calibration-and-clocks.md#ou-app-exact-native-prefix-cubature)
 
 ### Exact Cubature from Native Frames at the Bandwidth Scale {#ou-s3-native-bandwidth-cubature}
 
