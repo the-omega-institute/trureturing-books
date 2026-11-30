@@ -26,13 +26,13 @@ In particular, $\epsilon_*/a^2\to(\sqrt{13}-3)/2$ as $a\to0$. Allowing the three
 
 ## Clock readings for reflected routes {#ou-four-leg-reflection-clock}
 
-For four equal legs with every proper subpath exact, can the arithmetic clock still see the discrepancy when the two reflected configurations are equally likely? Use the logarithmic clock with $K=1$ and put $x=\sin^2 a/\cos^4 a$. For sufficiently small $a$ the two differences between the endpoint and accumulated clocks are $t_\pm=-\log(1\pm x)$. Use the same signed ordinate on the two clocks in each record, drawn from the four-center Poisson law independently of the reflection. Write $I(t)=\Im F(t)$, $\mu=I'(0)$, and $D(t)=1-\Re F(t)$. Under classical RH the signed mean over the two configurations satisfies
+`ARGUED` For four equal legs with every proper subpath exact, can the arithmetic clock still see the discrepancy when the two reflected configurations are equally likely? Use the logarithmic clock with $K=1$ and put $x=\sin^2 a/\cos^4 a$. For sufficiently small $a$ the two differences between the endpoint and accumulated clocks are $t_\pm=-\log(1\pm x)$. Use the same signed ordinate on the two clocks in each record, drawn from the four-center Poisson law independently of the reflection. Write $I(t)=\Im F(t)$, $\mu=I'(0)$, and $D(t)=1-\Re F(t)$. Under classical RH the signed mean over the two configurations satisfies
 
 $$
 \frac{I(t_-)+I(t_+)}2\sim\frac{\mu}{2}a^4 .
 $$
 
-Indeed $I$ is odd with continuous derivative near zero and $t_-+t_+=-\log(1-x^2)\sim a^4$. Individually the two readings are asymptotic to $\mp\mu a^2$. In the cosine measurement the two losses have the same sign. The full-spectrum cusp $D(t)\sim(A/2)|t|\log(1/|t|)$ gives a mean loss asymptotic to $A a^2\log(1/a)$.
+The function $I$ is odd. Its [derivative series over paired ordinates](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-paired-ordinate-sine-derivative) converges uniformly, so $I'$ is continuous near zero. Also $t_-+t_+=-\log(1-x^2)\sim a^4$. Individually the two readings are asymptotic to $\mp\mu a^2$. In the cosine measurement the two losses have the same sign. The full-spectrum cusp $D(t)\sim(A/2)|t|\log(1/|t|)$ gives a mean loss asymptotic to $A a^2\log(1/a)$.
 
 `CERT` At $\tan(a/2)=1/256$ the sine readings lie in $(-0.628706,-0.628705)$ and $(0.628737,0.628738)$ for $t_+$ and $t_-$ respectively. The equal-weight sine mean lies between $0.0000161346$ and $0.0000161358$, while the mean cosine loss lies between $0.2224098894$ and $0.2224098906$. At each center the logarithmic derivative of $\xi$ gives its normalization. Keeping the central atom of each component leaves total mass below $5.49\times10^{-10}$. These observables depend on the stipulated clock, common sampled ordinate and equal reflection weights.
 
