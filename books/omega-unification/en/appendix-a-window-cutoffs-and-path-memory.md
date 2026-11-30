@@ -88,6 +88,36 @@ vanishes through degree $2r-1$. Its degree is at most $2r$, and its leading coef
 
 Its local phase defect is $[r!/(2r)!]^2y^{2r+1}/(2r+1)+o(y^{2r+1})$. Hence the full-law RMS error has order $N^{-r/(2r+1)}\sqrt{\log N}$, with the exact constant above. In particular the ordinary Cayley step has $(m,\kappa)=(3,1/12)$, and the fourth-order ratio $(1+iy/2-y^2/12)/(1-iy/2-y^2/12)$ has $(m,\kappa)=(5,1/720)$. These are errors of repeated rational approximations to an unwrapped continuous rotation. The exact arc rotation composes with zero integration error. Both rational steps preserve the norm at every increment, so the residual error here measures phase rather than norm drift.
 
+**The best rate at fixed total rational degree.** Keep the same signed zero law. Allow any fixed rational response $U$ of reduced denominator degree at most $K$, with complex coefficients, no real poles, and $|U(x)|=1$ on the real line. Over this class both the optimal RMS chord error and the square root of the mean projective fidelity deficit, for the original unwrapped input $\phi$, have order $\sqrt{\log K/K}$. This includes compositions of predetermined rational rotational steps whose total degree is at most $K$. A single Padé step of order $K$ attains both orders.
+
+`ARGUED` For the uniform estimates, use the positive norm polynomial. The coefficient ratio in $P_r$ gives $zP_r''-(2r+z)P_r'+rP_r=0$. With $f=P_r(z)$, $g=P_r(-z)$, set $H=fg$, $J=f'g-fg'$ and $S=f'g'$, differentiating with respect to $z$. The two polynomial equations imply $H''=(2r/z)H'+J+2S$, $J'=(2r/z)J+H'-(2r/z)H$ and $S'=(4r/z)S+(r/z)J$. Elimination gives
+
+$$
+z^2H'''-6rzH''+(2r+8r^2-z^2)H'+2rzH=0.
+$$
+
+Write $H(z)=\sum_{k=0}^r(-1)^k a_k z^{2k}$. With $a_0=1$, comparison of the coefficient of $z^{n-1}$ for $n=2k$ gives
+
+$$
+\frac{a_k}{a_{k-1}}=\frac{2r-n+2}{n(n-2r-1)(n-4r-2)}>0\quad (1\le k\le r).
+$$
+
+Therefore $|P_r(iy)|^2\ge1$. The phase derivative identity bounds $|y-f_r(y)|\le\kappa_r|y|^{2r+1}$ globally, with $\kappa_r=[r!/(2r)!]^2/(2r+1)$. For $r=K,N=1$, use $K!/(2K)!\le(K+1)^{-K}$, so $\kappa_K K^{2K+1}\le1/2$. The squared chord error is bounded by $4\min((|\phi|/K)^2,1)$. Counting the zeros below $K/|\omega|$ and summing the remaining Poisson tail gives an upper expectation of order $\log K/K$.
+
+For the lower bound let $U^*(z)=\overline{U(\bar z)}$. The rational identity $UU^*=1$ pairs every pole $z_j=a_j+ib_j$ with its conjugate zero, counting multiplicity. Their numerator and denominator degrees agree because $|U|=1$ on the real line. In reduced form
+
+$$
+U(x)=c\prod_{j=1}^m\frac{x-\bar z_j}{x-z_j},\qquad |c|=1,\quad m\le K.
+$$
+
+For a continuous phase lift $F$ the derivative is $F'(x)=-\sum_j2b_j/[(x-a_j)^2+b_j^2]$. Each summand has absolute integral $2\pi$ over the real line, so the total variation of $F$ is at most $2\pi K$. If $\omega<0$, replace $U(x)$ on the positive ray by $\overline{U(-x)}$; both losses and the variation bound are retained.
+
+Partition $[192\pi K,384\pi K]$ into $48K$ cells of length $4\pi$. At most $24K$ cells have phase variation greater than $\pi/12$. In each other cell $[a,a+4\pi]$, the phase $x-F(a)$ crosses a whole translate of $[5\pi/12,7\pi/12]$ by a multiple of $2\pi$. Retain this interval of $x$ of length $\pi/6$. Since $|F(x)-F(a)|\le\pi/12$, the actual defect $D=x-F(x)$ stays in $[\pi/3,2\pi/3]$ modulo $2\pi$. The chord square is at least one and the real projective fidelity deficit $\sin^2D$ is at least $3/4$ there.
+
+Here RH also contributes its local zero-count control. The counting remainder $O(\log T/\log\log T)$ used in Chapter 3 implies that each retained ordinate interval, of common positive length $\pi/(6|\omega|)$ at height comparable to $K$, contains order $\log K$ zeros uniformly in its position. Their Poisson weights per occurrence are bounded below by a fixed multiple of $K^{-2}$. Summing over at least $24K$ disjoint retained intervals gives both expected losses a lower bound proportional to $\log K/K$ uniformly in the fixed response. The chord upper bound already obtained applies to the projective deficit by $\sin^2D\le4\sin^2(D/2)$. [RH zero-count bound](https://arxiv.org/pdf/1503.00955)
+
+This comparison fixes a polynomial degree cost and the original Poisson probability law. Rational coefficient construction, bit complexity, and the physical preparation of the unwrapped phase are additional implementation questions.
+
 ## Three-time memory and independent record counts {#ou-app-window-memory}
 
 Prepare uniform labels $i$ from the first three zero pairs. Conditional on that label, the two phase gains have reversal contrasts $v_1(i)=D(\gamma_i)$ and $v_2(i)=D(\gamma_i/2)$. Together with the constant they span all functions of the three labels, so independent phase readouts can measure the real and imaginary parts of the character used below.
