@@ -177,6 +177,18 @@ A rotation taking the unit sum and difference directions of the right pair to th
 
 Let $d_L,d_R$ be the respective Hamming distances between the left and right trigram sign vectors. The angle is $\arccos(1-2d/3)$ for $d=0,1,2,3$. Opposite gate components make $d_L+d_R$ odd. The smallest allowed separation of these angles occurs at distances $1,2$ and equals $2\arcsin(1/3)$. The greatest mean overlap is thus $(1+2\sqrt2)/4$, with equal overlaps attainable. For example, gate $30030$ followed by $195$ has distances $1,2$, and the alignment of the two axis pairs above gives an attaining junction spinor. Interpreting a gate sequence as a physical path with these ideal times also requires calibration of the clock scale and accessible spinor preparations.
 
+`ARGUED` The clock budget can also be measured along the recalibrated path itself. Let the actual left and right spatial frame angles be $\beta_L,\beta_R$, and put $s=\beta_L+\beta_R$ and $\Delta=2\arcsin(1/3)$. All negative-component gates share these frames while positive gates retain their reference calibration. When $s<\Delta$, every two consecutive gates of opposite components cost at least
+
+$$
+\tau_{\rm pair}\ge -2K\log\left[\frac{1+3\cos((\Delta-s)/2)}4\right]>0
+$$
+
+along the actual path. If each angle is bounded by $B$ and $2B<\Delta$, one may replace $s$ by $2B$ on the right. The preceding bounds on negative runs and endpoint error then apply using an upper bound on the total time reported by the recalibrated clock.
+
+In each left axis pair exactly one axis rotates, so its included angle changes by at most $\beta_L$. The same holds on the right. The absolute difference between the two included angles therefore remains at least $\Delta-s$. Applying the sum and difference axis calculation at the actual junction gives the bound. The lower bound is attained when only the two frame angles are prescribed. For addresses $30030,195$ the left reference pair has smaller angle than the right pair. Rotate the negative gate's left axis outward in its pair plane by $\beta_L$ and its right axis inward in its pair plane by $\beta_R$. The resulting angle difference is $\Delta-s$. Choose the junction spinor to align the respective sum and difference axes.
+
+At $s=\Delta$ the two included angles agree and the same junction spinor is fixed by each gate. Arbitrarily many alternating applications of these two gates have zero total measured clock time and can contain arbitrarily many negative runs. This gives the critical total frame angle for a positive uniform switch cost. For the preceding four-loop root mean square test put $t_*=1-2\sqrt2/3$ and $e_*=\sqrt{3t_*-4t_*^2/3}$. If the true signed root mean square is bounded by $e<e_*$, the angle inversion above gives $B<\Delta/2$. Independent return calibration can thus test the condition required to bound the run count with measured clock time.
+
 `ARGUED` Which preparations can test the bilateral frame if the detector compares only real spinor rays $[q]=\{q,-q\}$? Use three independently calibrated states
 
 $$
