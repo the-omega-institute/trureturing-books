@@ -727,6 +727,17 @@ To see this, the positive zero count with multiplicities is asymptotic to $H\log
 
 In particular if $H\log H/k$ tends to zero, the visibility tends to one. If it tends to $\lambda\in(0,\infty)$, the limiting visibility is $\exp[-A_{\rm P}S^2\lambda/(2\pi)]$. If the ratio tends to infinity while $H=o(k)$, the visibility tends to zero. Thus heights of order $k/\log k$ already give a nontrivial crossover for the same geometrically equivalent subdivisions. The spectral preparation and the decision to redraw it independently enter separately into this quantitative prediction.
 
+If the retained ordinate heights grow on the same scale as the number of blocks, the exponent itself resolves the cutoff. For the same centered preparation suppose $H/k\to h$, with $0<h\leq\infty$. Then
+
+$$
+\lim_{k\to\infty}\frac{-\log |F_H(S/k)|^k}{\log k}
+=\frac{A_{\rm P}}{\pi}\int_0^h\frac{1-\cos(Sy)}{y^2}\,dy .
+$$
+
+For finite $h$ the exponent is strictly increasing with $h$. As $h\to\infty$ the integral tends to $\pi S/2$, recovering the full-spectrum exponent $A_{\rm P}S/2$. As $h\downarrow0$ it is asymptotic to $S^2h/2$, in agreement with the coefficient obtained from the truncated second moment.
+
+For the proof place mass $1/(k\log k)$ at each positive ordinate divided by $k$, counted with multiplicity. On every fixed interval away from zero these measures converge weakly to $dy/(2\pi)$ by the Riemann zero counting law. Pair the two signs and use the centered kernel $a/(a^2+\gamma^2)$. Multiplying the single-block loss by $k/\log k$ thereby gives the integral of $(1-\cos(Sy))/(y^2+(a/k)^2)$ against these measures, times a coefficient tending to $2A_{\rm P}$. Near zero the integrand is bounded by $S^2/2$, so the limiting contribution on $[0,\delta]$ is $O(\delta)$. Beyond a fixed $R>1$, sum the bound $2/y^2$ over dyadic intervals and use the upper zero count $O(x\log x)$ to obtain a limiting tail bound $O(1/R)$. These estimates also allow a moving upper endpoint and justify $h=\infty$. Since the one-block loss tends to zero, taking a logarithm gives the same leading coefficient.
+
 ## Detector dimension for the arithmetic spectrum {#ou-zero-spectrum-clock-memory}
 
 `ARGUED` How much spectral detail can a finite-dimensional norm-preserving clock retain? On positive-lift loops the matrix law reduces to a continuous unitary group for such a detector, since the generator is skew-adjoint. A normalized state $\psi$ therefore has response $\langle\psi,e^{tA}\psi\rangle=\sum_{j=1}^m v_j e^{it\omega_j}$ with $v_j\geq0$ and $\sum_jv_j=1$, where $m$ is at most the detector dimension. Conversely each such finite spectral measure is realized by a diagonal unitary clock.
