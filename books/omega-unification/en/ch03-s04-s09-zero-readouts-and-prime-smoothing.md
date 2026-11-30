@@ -1,0 +1,538 @@
+# 3.4.1.1.9 Zero-Spectrum Readouts and Prime Smoothing
+
+[Frame transport on a rational right triangle](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias) gives two paths to compare. Turning their transport difference into a time lag makes it accessible to paired zeros. On the prime side, the width of the observation window determines which features of the reading can be recovered.
+
+## 3.4.1.1.9.1 Can paired zeros detect transport on the rational triangle? {#readout-ou-native-right-frame-rh-clock}
+
+`MODEL` Compare flat transport with round Levi-Civita transport on the same rational triangle. Suppose an instrument converts the principal angle $\Phi\geq0$ of the full relative frame to a lag $g\Phi$ with fixed gain $g>0$. Paired Riemann zeros can then probe the magnitude. Flat transport gives $\Phi=0$. In the round case $\lambda=1/2$, the [spherical excess in the great two-sphere](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives $\tan(\Phi/2)=\tan^2(a/2)=1/n^2$, hence
+
+$$
+\Phi=2\arctan(n^{-2}),\qquad E=3-\operatorname{tr}H=\frac4{n^4+1}.
+$$
+
+Assume classical RH and use independent readings from the centered Poisson spectrum of this chapter, with single-trial click probability $u=(1-F_\eta(g\Phi))/2$. The flat case never clicks. The round case has positive click probability at every fixed $n$. For an allowed miss probability $0<\alpha<1$, the full-spectrum cusp $1-F_\eta(t)\sim c_\eta|t|\log(1/|t|)$ gives the independent readout count
+
+$$
+M_{\rm full}\sim\frac{\log(1/\alpha)}{2g c_\eta}\frac{n^2}{\log n}.
+$$
+
+Alternatively renormalize over a fixed bandwidth having positive mass, and let its second moment be $V_B>0$. Then $u\sim V_Bg^2/n^4$ and the required count is asymptotic to $n^4\log(1/\alpha)/(V_Bg^2)$. These estimates use the no-click probability $(1-u)^M$.
+
+A different instrument first stores the frame comparison as a classical bit. Choose uniformly among three orthonormal tangent vectors $v$ and click with probability $(1-v\cdot Hv)/2$. Averaging gives exactly $E/6$. Send this bit through the [fixed-gain arithmetic channel](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-rh-binary-transport), with conditional transmission probability $r(g)=(1-F_\eta(g))/2$. With fresh independent trials, the final round-versus-flat click probability is $2r(g)/[3(n^4+1)]$. Keeping the miss probability fixed then takes asymptotically $3n^4\log(1/\alpha)/(2r(g))$ trials. Access to the transport angle and access to an already measured bit are distinct physical assumptions.
+
+How can this shrinking frame angle select a particular prime in the explicit formula? Use the [four-center prime-frequency filter](ch03-s04-s04-prime-frequency-clock-filters.md) with its frequency $\omega$, half-width $h=\omega/2$ and labeled acceptance rule. `MODEL` Use the sum of a known carrier and the frame signal as the accepted phase readout, $t=\omega+g_n\Phi$. For each triangle choose
+
+$$
+g_n=\frac{\omega}{2\arctan(n^{-2})}\sim\frac{\omega n^2}{2}.
+$$
+
+Flat transport places the reading at $t=\omega$, whose Fourier window contains no prime power. Round transport places it at $t=2\omega$, whose window contains only $\log2$ among the prime-power frequencies. The acceptance rule is common to both preparations, so the full-spectrum normalization and smooth-background bounds apply to both. Conversely, for the upper window edge to pass $\log2$ and give prime two nonzero weight, one must have $g_n\Phi>\log2-h-\omega>0$. Putting this fixed prime term into the window thus requires gain of at least order $n^2$.
+
+On accepted records use the real statistic $T=(\cos(t\Gamma)-\sqrt3\sin(t\Gamma))/2$, bounded in magnitude by one. The existing certificate gives $|\mathbb E T|<1.09\cdot10^{-8}$ in the flat case and $\mathbb E T\geq(0.01069+\sqrt3\cdot0.01853)/2$ in the round case. The gap exceeds $0.02139$. Thresholding at the midpoint of the conservative bounds, Hoeffding's inequality gives $\lceil8\log(1/\alpha)/0.02139^2\rceil$ independent accepted readings as sufficient to make the error under either candidate at most $\alpha$. The raw preparation count needed to collect these accepted samples is random, with expectation equal to the accepted count divided by the acceptance probability of about $3.853\cdot10^{-11}$. The sample bound is independent of arc length, with the cost appearing in the required gain and the acceptance rate.
+
+## 3.4.1.1.9.2 What phase resolution survives as the arc shrinks? {#readout-ou-native-frame-phase-gram}
+
+`ARGUED` Use the transport angle of this rational right triangle with fixed gain $g>0$ and the centered symmetric signed zero spectrum. Record $m\geq2$ phases $e^{ijt\Gamma}$ of the same ordinate $\Gamma$, where $0\leq j<m$ and $t=g\Phi$. Their Gram matrix has entries $G_{jk}=F_\eta((j-k)t)$. Flat transport gives the all-ones matrix. For $t>0$ every zero has positive mass under the full-band law assuming classical RH, and the ordinate phases are dense on the circle. Every nonzero finite phase polynomial therefore has positive mean square, making $G$ positive definite.
+
+For fixed $m$, its smallest eigenvalue as $t\downarrow0$ satisfies
+
+$$
+\lambda_{\min}(G)\sim
+\frac{c_\eta\,t\log(1/t)}{1+\cos(\pi/m)} .
+$$
+
+Subtract $c_\eta t\log(1/t)$ times the distance matrix $D_{jk}=|j-k|$ from the all-ones matrix. The remaining error is $o(t\log(1/t))$. The constant vector has eigenvalue $m$ at zero lag, separated by a positive gap, so the first-order terms for the other eigenvalues come from compressing $-D$ to the zero-sum subspace. For $z$ in that subspace let $u_r=\sum_{j<r}z_j$ with $u_0=u_m=0$. Cutting between consecutive indices gives $-z^*Dz=2\sum_r|u_r|^2$, while $\|z\|^2=\sum_{r=1}^m|u_r-u_{r-1}|^2$. The largest eigenvalue of the discrete Dirichlet operator in the latter form is $2+2\cos(\pi/m)$, giving the stated coefficient.
+
+A bandwidth cutoff changes the scale of the weakest phase combination. Take $m=3$ and let $\mu_2,\mu_4$ be the even moments of a fixed symmetric finite-band law. The odd vector $(1,0,-1)$ has eigenvalue $1-F_B(2t)\sim2\mu_2t^2$. In the even subspace the two eigenvalues have product $1+F_B(2t)-2F_B(t)^2=2\operatorname{Var}(\cos(t\Gamma))$, and the larger tends to three. If at least two distinct absolute ordinates have positive mass, then
+
+$$
+\lambda_{\min}(G_B)\sim \frac{\mu_4-\mu_2^2}{6}\,t^4 .
+$$
+
+For a single absolute ordinate the three-phase Gram matrix is singular at every lag. For round transport, $t=2g\arctan(n^{-2})$; the three-channel minimum eigenvalue has order $\Theta(n^{-2}\log n)$ for the full spectrum and $\Theta(n^{-8})$ for the nondegenerate fixed band above. These comparisons concern the specified readings and assume an instrument with fixed gain and coherent phase records.
+
+For a fixed bandwidth, how does the number of channels change the weakest phase combination? Give $G_B$ its $m$ equally spaced channels and put $d=m-1$. Suppose the normalized spectrum gives positive mass to at least $m$ distinct signed ordinates. Let $H_d$ be the minimum of $\mathbb E[P(\Gamma)^2]$ over monic real polynomials $P$ of degree $d$. It is positive and
+
+$$
+\lambda_{\min}(G_B)\sim\frac{H_d}{\binom{2d}{d}}\,t^{2d}\qquad(t\downarrow0).
+$$
+
+To obtain the constant, select a set $I$ of $k$ channel indices. Expand $e^{ijt\Gamma}$ in the exterior product of the $k$ functions. The leading term uses each degree $0,\dots,k-1$ once, since repeated degrees vanish by alternation. Squaring the exterior norm gives the leading term of the corresponding principal minor,
+
+$$
+t^{k(k-1)}
+\left(\frac{\prod_{i<j\in I}(j-i)}{\prod_{\ell=0}^{k-1}\ell!}\right)^2
+\prod_{\ell=0}^{k-1}H_\ell .
+$$
+
+Bounded bandwidth gives mean-square Taylor convergence. The last product is the Gram determinant of the powers, obtained by successive projection off lower degrees. The sum of the order-$k$ principal minors is comparable to the product of the largest $k$ eigenvalues. Consequently the $k$th eigenvalue in decreasing order has order $t^{2(k-1)}$. These distinct orders make the smallest eigenvalue asymptotic to the full determinant divided by the sum of the order-$d$ minors. Deleting index $r$ from the consecutive indices $0,\dots,d$ makes the Vandermonde ratio above equal to $\binom{d}{r}$. The sum of squares $\sum_r\binom dr^2=\binom{2d}d$ yields the coefficient. With only $s<m$ signed ordinates the rank is at most $s$ at every lag. Interpreting a singular phase matrix thus also requires knowing how many distinct ordinates the detector retains.
+
+How fast must the bandwidth grow as the arc shrinks? Let $B\to\infty$, restrict the centered Poisson law to $|\Gamma|\leq B$ and renormalize, using the [truncated spectrum normalization](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-spectrum-cutoff-refinement) $A_{\rm P}$. Let $\sigma(B,t)$ denote the smallest three-channel eigenvalue.
+
+If $tB\to0$, partial summation of the zero counting law with multiplicities gives $\mu_2\sim A_{\rm P}B\log B/\pi$ and $\mu_4\sim A_{\rm P}B^3\log B/(3\pi)$. We have $\mu_2^2=o(\mu_4)$, and the quadratic cosine approximation has relative error $O((tB)^2)$ throughout the band. The even-sector product formula thus gives
+
+$$
+\sigma(B,t)\sim\frac{A_{\rm P}}{18\pi}t^4 B^3\log B .
+$$
+
+If $tB\to b$ with $0<b\leq\infty$, the first-order coefficients on the two zero-sum directions involve different integrals. Use the odd vector $(1,0,-1)/\sqrt2$ and the even vector $(1,-2,1)/\sqrt6$. Reflection symmetry kills their cross term. Put
+
+$$
+I_o(b)=\int_0^b\frac{1-\cos(2u)}{u^2}\,du,\qquad
+I_e(b)=\frac23\int_0^b\frac{(1-\cos u)^2}{u^2}\,du .
+$$
+
+Then $\sigma(B,t)\sim(A_{\rm P}/\pi)t\log(1/t)\min(I_o(b),I_e(b))$. These integrals average the squared magnitudes of the two normalized phase polynomials in the variable $u=t|\Gamma|$. The zero counting law gives the limiting density on compact intervals away from zero. The integrands are bounded near zero, with high-frequency tails controlled by $O(u^{-2})$. The constant direction has a fixed eigenvalue gap, so its coupling to the even direction affects only higher orders. Both integrals are positive for every $b>0$. As $b\downarrow0$, $I_e(b)\sim b^3/18$. At the other end, $I_o(\infty)=\pi$ and $I_e(\infty)=\pi/3$. For triangles with $t=2g\arctan(n^{-2})$, bandwidth of order $n^2$ already recovers the full-spectrum decay order of the weakest channel.
+
+### 3.4.1.1.9.2.1 How can the RH proof's two-sided comparison test the same readouts? {#readout-ou-index-covolume-route-comparison}
+
+The external proof of classical RH bounds one index-corrected lattice covolume from both sides in its main inequality. Cancelling the common leading term gives a one-sided bound on a weighted prime remainder. Direct and orthogonally broken routes likewise admit a comparison of one shared quantity. Here the comparison uses finite-dimensional probe forms. The geometric argument requires no lattice, index or arithmetic remainder. [Main inequality in the original proof](https://github.com/leanprover-community/riemann-hypothesis/blob/56213504fa5f5b758a85fd6d8aa19df1db58ce1b/src/New/Reduction/MainInequality.lean)
+
+On the same $d\ge2$ dimensional space of preparations, suppose the total readout intensities on the two routes are $v^*Gv$ and $v^*Hv$, with $G,H$ positive definite. Write $X=G^{-1/2}HG^{-1/2}$ and $L=\max_j|\log\lambda_j(X)|$. The broken-to-direct intensity ratio of every nonzero preparation belongs to $[e^{-L},e^L]$, and $L$ is the least uniform logarithmic error bound. Adding the trace comparisons in the two directions cancels the log determinant terms and gives
+
+$$
+J=\operatorname{tr}(X+X^{-1})-2d
+=2\sum_j(\cosh(\log\lambda_j)-1).
+$$
+
+`ARGUED` In one direction, $\operatorname{tr}X-d-\log\det X\ge0$ because each eigenvalue satisfies $r-1-\log r\ge0$. Reversing the routes reciprocates the relative eigenvalues. The sum gives $J$, which vanishes exactly when the intensities agree on all preparations. If the routes also satisfy $\det G=\det H$, the following stronger bound is sharp:
+
+$$
+J\ge 2(\cosh L-1)+2(d-1)\big(\cosh(L/(d-1))-1\big).
+$$
+
+The log eigenvalues now sum to zero. Choose one of magnitude $L$. The mean of the others is its negative divided by $d-1$, so convexity on the remaining terms gives the bound. Equality occurs when those terms are equal. Taking $G=I$ and diagonal $H$ with this extremal spectrum realizes every $L\ge0$. Equal covolumes alone thus permit arbitrarily large directional intensity discrepancies. The two-way trace supplies the missing control. An orthogonal rotation of the output can preserve all intensities, so the test determines the intensity geometry of the chosen probes.
+
+## 3.4.1.1.9.3 Can separate clock readings tell whether two stages shared a zero ordinate? {#readout-ou-native-paired-harmonic-memory}
+
+In each trial record $Z_1=e^{it\Gamma_1}$ and $Z_2=e^{2it\Gamma_2}$. Both draws have the same symmetric law with real characteristic function $F$. Retain the first ordinate for the second stage with probability $r$ and redraw independently with probability $1-r$. Single-channel experiments performed in separate runs have the same marginal distributions for every $r$. Keeping both records from one trial gives
+
+$$
+C=\mathbb E\Re(\overline Z_1Z_2)=r F(t)+(1-r)F(t)F(2t),\qquad
+r=\frac{C-F(t)F(2t)}{F(t)[1-F(2t)]}.
+$$
+
+The inversion applies when the denominator is nonzero. Even with the marginals of $\Gamma_1,\Gamma_2$ calibrated exactly, identifying memory between the stages requires paired information. Without the specified mixture model, $C$ identifies only this one harmonic of the joint distribution.
+
+`ARGUED` A binary detector can read this harmonic with conditional click probability $(1-\Re(\overline Z_1Z_2))/2$. For the full centered Poisson spectrum put $s=c_\eta t\log(1/t)$. As $t\downarrow0$, the shared and independent click probabilities are asymptotic to $s/2$ and $3s/2$, respectively. In a fixed symmetric band put $s=\mu_2t^2$ with second moment $\mu_2>0$. The probabilities are then asymptotic to $s/4$ and $5s/4$. Sharing leaves a phase difference of $t\Gamma$, while independent draws multiply the two harmonic means.
+
+For either band, under equal priors and for any fixed target success strictly between $1/2$ and one, the minimum number of independent binary readings has order $\Theta(1/s)$. Thresholding at the midpoint of the probabilities uses a sample mean of variance $O(s/M)$ and a mean gap of order $s$. A sufficiently large constant times $1/s$ therefore suffices. Conversely, if $Ms\to0$, both candidates produce an all-zero record with probability tending to one. Quantitatively, success is at most $1/2$ plus half the sum of the two probabilities of any click, so a fixed success advantage also requires $M$ of at least order $1/s$.
+
+If the retain-or-redraw assumption is removed, can all equal-gain echoes determine the order of the two stages? Under classical RH choose three distinct positive ordinates $a<b<c$ of the full centered Poisson law and their negatives. Write $p_x$ for the mass at $x$. Perturb the independent baseline $p_xp_y$ on finitely many pairs. Let $A_{xy}=1$ on the cycle $a\to b\to c\to a$ and its simultaneous sign reversal, take $-1$ on the reversed edges of both cycles, and set all other entries to zero. Put
+
+$$
+P_\pm(x,y)=p_xp_y\pm\epsilon A_{xy},\qquad
+0<\epsilon<\min_{A_{xy}\ne0}p_xp_y .
+$$
+
+Both joint laws are strictly positive on the support, have the same full zero marginals and are invariant under simultaneous sign reversal. Every row and column of the perturbation sums to zero. Since $A$ is antisymmetric, any symmetric two-point reading has the same expectation under both laws. In particular $\mathbb E\cos(t(y-x))$ agrees at every real $t$.
+
+`ARGUED` Instead use the ordered reading $C_\pm(t)=\mathbb E_\pm\cos(t(2y-x))$. Its difference between the laws has finite support and admits termwise expansion even though the full spectrum lacks a finite fourth moment. The constant and quadratic terms cancel by the row and column sums and antisymmetry. On the positive cycle $\sum A_{xy}xy^3=(b-a)(c-a)(c-b)(a+b+c)$, and the negative cycle contributes the same amount. Hence
+
+$$
+C_+(t)-C_-(t)=-4\epsilon(b-a)(c-a)(c-b)(a+b+c)t^4+O(t^6).
+$$
+
+These positive spectral path laws agree on every single-stage observation and every equal-gain echo. Doubling the second gain distinguishes the order at sufficiently small nonzero lags. Zero pairing is preserved throughout. The additional observable comes from weighting the two stages differently.
+
+`ARGUED` Which observations determine the entire joint law? Suppose both ordinates lie in a known countable set $\mathcal Z$ and the joint law is invariant under $(x,y)\mapsto(-x,-y)$. Choose a gain $g>0$ and put $\omega_{xy}=gy-x$. Two distinct ordered pairs have the same frequency for at most one $g$. Outside a countable exceptional set, every gain therefore maps all ordered pairs to distinct real frequencies. For such a gain record the single real function $C_g(t)=\mathbb E\cos(t\omega_{xy})$. Sign reversal symmetry makes it equal to the complex characteristic function, giving
+
+$$
+P(x,y)=\lim_{T\to\infty}\frac1T\int_0^T C_g(t)e^{-it\omega_{xy}}\,dt .
+$$
+
+The averaging factor of each nontarget atom tends to zero and has magnitude at most one, allowing the limit inside the sum over the probability masses. A finite-time bound is also available. Choose a target in the finite table $|x|,|y|\leq B$ and let its frequency be at least $\delta_B>0$ from the others in the table. If each marginal tail has mass at most $\tau_B$, the integral stopped at $T$ estimates the target mass to within $2/(T\delta_B)+2\tau_B$. Every nontarget frequency inside the table has averaging factor at most $2/(T\delta_B)$ in magnitude, and the total mass outside is at most $2\tau_B$.
+
+Conversely, any prescribed finite list of cosine readings, even together with all equal-gain echoes, leaves distinct joint laws on the full spectrum. Choose $N$ distinct positive ordinates. Antisymmetric real matrices on them with zero row sums form a space of dimension $(N-1)(N-2)/2$. The block on the first $N-1$ indices is free and determines the last column by the row sums. Copy the perturbation onto the negative ordinates. Adding and subtracting a sufficiently small multiple from the independent law preserves both marginals and sign reversal symmetry. Each additional cosine reading imposes at most one linear condition. If the displayed dimension exceeds the number of readings, a nonzero perturbation is invisible to all of them.
+
+`ARGUED` For a known finite table the gain and readings can be chosen in advance. Let $\mathcal S$ be the candidate ordered pairs and allow a gain interval of length $L>0$. For each distinct pair of candidates $(x,y),(x',y')$ with $y\ne y'$, the gains making their frequencies differ by less than $\delta$ occupy an interval of length at most $2\delta/|y-y'|$. Count each unordered pair of candidates once. If $\delta$ is below every nonzero $|x-x'|$ for equal $y$ and $2\delta\sum_{y\ne y'}1/|y-y'|<L$, a gain can be chosen outside the union of these intervals. The distinct frequencies in the table are then at least $\delta$ apart.
+
+If the preparation is supported entirely on the table and its law is invariant under simultaneous sign reversal, group the frequencies by absolute value into $K$ distinct $\nu_\ell\geq0$ with masses $w_\ell$. For $\max_\ell\nu_\ell>0$ take $0<\Delta<\pi/\max_\ell\nu_\ell$ and put $x_\ell=\cos(\Delta\nu_\ell)$. With $T_j$ the Chebyshev polynomials of the first kind, record
+
+$$
+C_g(j\Delta)=\sum_{\ell=1}^K w_\ell T_j(x_\ell),\qquad 0\leq j<K .
+$$
+
+The nodes are distinct and the first $K$ polynomials span the polynomials of degree less than $K$. Expand the cardinal polynomial $\prod_{\ell\ne i}(x-x_\ell)/(x_i-x_\ell)$ as $\sum_j a_{ij}T_j(x)$. Then $w_i=\sum_j a_{ij}C_g(j\Delta)$. Normalization supplies the zero-time reading, leaving $K-1$ additional real readings. If only the support and normalization are known and the masses can vary throughout the simplex interior, fewer than $K-1$ fixed linear readings leave a nonzero zero-sum null vector. Additional known marginals may reduce the effective dimension.
+
+If the absolute error in each nonzero-time reading is at most $\epsilon$, the error in $w_i$ is at most $\epsilon\sum_{j=1}^{K-1}|a_{ij}|$. This is the exact worst case for the linear formula when measurement errors may choose their signs independently. The amplification factor depends on the nodes produced by the gain and sample spacing, so different instrument calibrations can give different errors on the same finite table.
+
+## 3.4.1.1.9.4 If every shorter subpath is calibrated, what freedom remains after concatenation? {#readout-ou-native-proper-route-marginals}
+
+Let a route have $m\geq3$ stages. Two preparations can agree on the joint ordinate law of every proper subset and still differ in their full-route phase. Choose distinct positive zero ordinates $a<b$. Let $u$ take values $1,-1$ at $a,-a$, respectively. Let $v$ take value $1$ at $\pm b$ and $-1$ at $\pm a$, with both functions zero elsewhere. Put $k=2\lfloor m/2\rfloor$. Add and subtract the following finite perturbation from the full independent joint law $\prod_j p_{x_j}$:
+
+$$
+\epsilon\prod_{j=1}^{k}u(x_j)\prod_{j=k+1}^{m}v(x_j).
+$$
+
+For sufficiently small $\epsilon>0$ both laws are strictly positive on the original support. They are invariant under simultaneous sign reversal, and summing over any missing coordinate annihilates the perturbation. Even access to the full signed ordinates on each proper subpath gives the same law. For equal positive lags $t$, however, the two expectations of the full phase $e^{it\sum_jx_j}$ differ by the real quantity
+
+$$
+2\epsilon(2i\sin(at))^k[2(\cos(bt)-\cos(at))]^{m-k}.
+$$
+
+`ARGUED` Its first nonzero order as $t\downarrow0$ is $2\lceil m/2\rceil$. This is the lowest possible order for a finite perturbation with all proper marginals equal and simultaneous sign reversal symmetry. In the multivariate exponential expansion, a monomial missing any coordinate has expectation determined by a proper marginal, so its difference vanishes. Every other monomial has total degree at least $m$, and sign reversal removes odd total degrees. The construction above attains the lower bound. An additional model assumption can change what the marginals determine. If the ordinates form a first-order Markov chain along the route, the initial law and the adjacent pair laws already determine the full law, because the transition probability out of a positive-mass state is the joint pair mass divided by its marginal mass.
+
+## 3.4.1.1.9.5 What does verified RH give for a smoothed prime remainder? {#readout-ou-rh-prime-smoothing-window}
+
+The external Lean proof of classical RH supplies Mathlib's $\mathrm{RiemannHypothesis}$. The [Fejér gap theorem in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap) gives the frozen equivalence used here. Let $U$ denote its integrated Mangoldt remainder and $M$ its first Li mass. For each $0<c<1/48$ there is a threshold beyond which $U(x)\leq M\sqrt{x}-c(\log x)^2$ holds for every $x$. [Lean and Mathlib verification statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+
+`ARGUED` Put $L=\log x$ and sample a real shift $S$ of mean zero and variance $v$ in an observation window with $|S|\leq h$. Whenever $L-h$ exceeds the logarithm of the threshold, we have
+
+$$
+\mathbb E\,U(e^{L+S})\ \leq\
+M e^{L/2}\mathbb E e^{S/2}-c(L^2+v).
+$$
+
+This follows by averaging the pointwise inequality against a positive probability kernel. The smoothed main term retains the exponential moment, and the averaged quadratic gap includes a variance correction. For two independent bounded centered shifts, the exponential moments multiply and the variances add. If the stages reuse the same fair sign and move by $\pm a,\pm b$, the composite exponential moment is $\cosh((a+b)/2)$ and its variance is $(a+b)^2$. Independence instead gives $\cosh(a/2)\cosh(b/2)$ and $a^2+b^2$. Thus identical marginal smoothing widths on each leg allow different bounds on the entire route. Identifying a path clock offset with $S$ is an additional instrument assumption.
+
+### 3.4.1.1.9.5.1 Composable smoothing windows {#ou-composable-prime-windows}
+
+Can a resolution rule make one direct arc and two orthogonal legs agree on the **entire smoothed prime reading**? Fix $\beta>1$ and take the finite positive measure $\mu_\beta=\sum_{n\geq2}\Lambda(n)n^{-\beta}\delta_{\log n}$ in logarithmic coordinates. It places an atom at each prime power. For an arc of length $a$, let the instrument convolve with a centered Gaussian of variance $V(a)\geq0$, taking zero variance to mean the identity. For an acute spherical right triangle with legs $a,b$, the direct length $d$ satisfies $\cos d=\cos a\cos b$. Use independent kernels on the legs. Requiring the direct and broken routes to yield equal prime-reading measures for all these triangles characterizes precisely
+
+$$
+V(a)=D[-\log\cos a],\qquad D\geq0 .
+$$
+
+`ARGUED` Gaussian variances add, proving sufficiency. Conversely $\widehat\mu_\beta(0)>0$, so continuity permits cancellation of the common factor $\widehat\mu_\beta$ in a neighborhood of zero. At any nonzero frequency the Gaussian multiplier $e^{-V\xi^2/2}$ distinguishes different values of $V$. Equal readings therefore force $V(d)=V(a)+V(b)$. Putting $u=-\log\cos a$ gives a nonnegative additive function on the positive half-line. Nonnegativity gives monotonicity, and approximation by rationals gives $Du$. This uniqueness uses Gaussian windows, independent composition and observation of the whole measure. The argument also applies to any finite positive measure of nonzero mass.
+
+The same example quantifies when a linear operation amplifies errors. On square-integrable reading errors, forward convolution with variance $V>0$ is a contraction because the multiplier has magnitude at most one. For recovery from the smoothed reading with error spectrum confined to $|\xi|\leq B$, the inverse has exact norm $e^{VB^2/2}$ on that space. Concentrating errors near the band edge approaches this value. Without the band restriction the inverse is unbounded. RH supplied the preceding arithmetic remainder bound. The different forward and inverse error behavior here follows from the specified observation window.
+
+If an instrument allows only bounded smoothing windows, can independent composition remain exact at every scale? Suppose that at a fixed logarithmic clock time the shift kernel has support diameter $W<\infty$ and variance $v>0$. If it equals the convolution of $n$ identically distributed independent short-leg kernels, then necessarily
+
+$$
+n\leq\frac{W^2}{4v}.
+$$
+
+The upper and lower support endpoints of an independent sum are the sums of the corresponding endpoints. Each short leg therefore has support diameter $W/n$. A distribution of diameter $w$ has mean squared displacement from the interval midpoint at most $w^2/4$, which also bounds its variance. Adding variances gives $v\leq n(W/n)^2/4$. Fair draws from the two endpoints on each short leg attain the bound. For example, at duration $s/n$ use shifts $\pm W/(2n)$, giving a bounded binomial law over the full duration. Suppose the original hypothesis only equates the smoothed $\mu_\beta$ readings and both the original and short-leg kernels have compact support. Since $\widehat\mu_\beta$ is nonzero near zero, the kernel transforms agree there. Compact support makes them entire, so the full kernels agree and the bound applies.
+
+`ARGUED` Independent identically distributed short legs thus cannot combine nonzero resolution width, a deterministic finite window for the full duration, and arbitrary equal-time subdivision. Inter-stage memory admits a different clock. Draw one fair sign, and on every segment of duration $s$ use the same sign times $As$. The cumulative shift then agrees with the direct shift in each trial under any subdivision, with bounded support throughout. The preceding Gaussian construction allows independent subdivision and has unbounded tails at positive variance. Applying the earlier bounded-window Fejér remainder estimate to it requires additional control of the tail contribution.
+
+For the independently composable Gaussian clock, the definition of $U$ supplies the missing tail control. Let $Y=L+\sqrt v\,Z$ with $Z$ standard normal and $v=v(L)>0$. If $v=o(L^2)$, then for every $0<c<1/48$ and all sufficiently large $L$,
+
+$$
+\mathbb E\,U(e^Y)\ \leq\ M e^{L/2+v/8}-c(L^2+v).
+$$
+
+`ARGUED` Choose $c<c'<1/48$ and let $y_0$ be a logarithmic threshold for the frozen Fejér bound at $c'$. The [finite sum defining $U$](https://github.com/the-omega-institute/trureturing/blob/96e023b1ccd664b4bc2035c6efdabd902b2d6411/D5/S3/Arith/Robin/CompleteMertensPeak.lean#L43) makes $U(e^y)$ bounded for $y\leq y_0$. Only finitely many prime powers occur there, and $x\log x\to0$ as $x=e^y\downarrow0$. At large arguments $\Lambda(n)\leq\log n$ gives $U(x)=O(x(1+\log^2x))$, ensuring Gaussian integrability. The positive part of $U(e^Y)-M e^{Y/2}+c'Y^2$ can occur only for $Y<y_0$, where it is at most $A+c'Y^2$ for a constant $A$ independent of $L,v$. Cauchy–Schwarz and the Gaussian tail bound put its expectation at
+
+$$
+O\!\left((1+L^2+v)\exp\!\left[-\frac{(L-y_0)^2}{4v}\right]\right).
+$$
+
+Here $\mathbb E Y^4=L^4+6L^2v+3v^2$. When $v=o(L^2)$ the error is $o(L^2+v)$ and is absorbed by $(c'-c)(L^2+v)$. Finally $\mathbb E e^{Y/2}=e^{L/2+v/8}$ and $\mathbb E Y^2=L^2+v$. At equal total variance the direct and independently subdivided Gaussian observations therefore share the same RH remainder bound when the window standard deviation is small compared with the logarithmic coordinate $L$.
+
+### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
+
+At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The finite sum above gives
+
+$$
+H(x):=U(x)+x\log x-(1+\gamma_E)x
+=\sum_{n\ge 2}\frac{\Lambda(n)}{n}(x-n)_+,\qquad
+U''=\sum_{n\ge 2}\frac{\Lambda(n)}n\,\delta_n-\frac{dx}{x}.
+$$
+
+`ARGUED` Only finitely many hinges contribute on each bounded interval. The first identity gives continuity of $U$. Each hinge has a step as its first derivative and a unit point mass at $n$ as its distributional second derivative, giving the second identity. The background curvature $-1/x$ is smooth everywhere. Each prime power contributes a definite jump in slope. RH controls the large-scale remainder in the bound above. The local identity follows from the definition.
+
+Set $\Delta_h^2 f(x)=f(x+h)-2f(x)+f(x-h)$. A window of width parameter $h$ responds to a single hinge by $(h-|x-n|)_+$. At an integer $m\ge 2$, taking $0<h<1$ gives
+
+$$
+\frac{\Delta_h^2 H(m)}h=\frac{\Lambda(m)}m.
+$$
+
+If each of the three readings of $U$ has absolute error at most $\delta$ and the analytic background is known exactly, the recovered value has error at most $4\delta/h$. Endpoint errors $+\delta$ and midpoint error $-\delta$ attain the bound. Narrowing the window isolates a single prime power and amplifies fixed-amplitude sample errors by an explicit factor.
+
+### 3.4.1.1.9.5.3 The prime-power jump clock {#ou-prime-power-jump-clock}
+
+The same orthogonal composition rule permits a different error response. Take geometric time $t=-\log\cos a$ and $\beta>1$. For each prime $p$ and integer $k\ge1$, run an independent Poisson process of rate $p^{-k\beta}/k$. At each jump choose displacement $+k\log p$ or $-k\log p$ with equal probability, independently. The rates sum to $\log\zeta(\beta)<\infty$, so only finitely many jumps occur in a finite time almost surely. Write $K_t$ for the total displacement law at time $t$. This clock satisfies
+
+$$
+\widehat K_t(\xi)=\left(\frac{|\zeta(\beta+i\xi)|}{\zeta(\beta)}\right)^t,\qquad
+\big\|(K_t*)^{-1}\big\|_{L^2\to L^2}
+=\left(\frac{\zeta(\beta)^2}{\zeta(2\beta)}\right)^t.
+$$
+
+`ARGUED` In the log characteristic function, one jump species contributes $t p^{-k\beta}(\cos(k\xi\log p)-1)/k$. Summing and expanding the Euler product gives the first identity. Independent increments give $K_s*K_t=K_{s+t}$, so the direct and orthogonally broken routes produce the same output law from the same prime reading. This clock has variance $t(\log\zeta)''(\beta)$, which can be matched at every time by the preceding Gaussian clock.
+
+Bounding each prime factor by $|1-p^{-\beta-i\xi}|\le 1+p^{-\beta}$ gives $|\zeta(\beta+i\xi)|\ge\zeta(2\beta)/\zeta(\beta)$. This infimum can be approached. The logarithms of any finite set of primes are rationally independent. Continuous Kronecker approximation therefore brings all their phases $\xi\log p$ arbitrarily close to $\pi$ modulo $2\pi$. Absolute uniform convergence of the Euler product controls the truncation error uniformly in $\xi$. The reciprocal multiplier consequently has the supremum in the second identity, and continuity makes it the essential supremum. This independent-increment observation model has a finite inverse error constant over the entire frequency axis. Route equivalence and matched variance alone leave inverse stability undetermined.
+
+Letting the prime-weight exponent approach $1$ gives a third resolution law within the same model. Set $\beta=1+\varepsilon$ with $\varepsilon\downarrow0$, multiply the total displacement by $\varepsilon$, and keep geometric time $t>0$ fixed. At any fixed frequency $\xi$,
+
+$$
+\left(\frac{|\zeta(1+\varepsilon+i\varepsilon\xi)|}{\zeta(1+\varepsilon)}\right)^t
+\longrightarrow (1+\xi^2)^{-t/2}.
+$$
+
+`ARGUED` The pole expansion $\zeta(1+z)=1/z+O(1)$ gives uniform convergence on each bounded frequency band. The limit is a characteristic function. Draw a gamma variable $G$ of shape $t/2$ and rate $1$, then draw a centered Gaussian displacement of conditional variance $2G$. Its characteristic function is $\mathbb E e^{-G\xi^2}=(1+\xi^2)^{-t/2}$. The continuity theorem for characteristic functions gives convergence in law. Direct and orthogonally broken routes still obey the same composition law because geometric time adds.
+
+On $|\xi|\le B$ the limiting observation has inverse norm exactly $(1+B^2)^{t/2}$, which is unbounded across the entire frequency axis. At every fixed $\varepsilon>0$ the displacement rescaling preserves the range of the full-frequency multiplier. Its full-frequency inverse norm from the preceding calculation is asymptotic to $\zeta(2)^{-t}\varepsilon^{-2t}$ as $\varepsilon\downarrow0$. Thus the same prime-power observation passes from a bounded inverse at fixed weight to polynomial error amplification in the limit. This step uses the Euler product and the pole residue.
+
+At fixed $\beta>1$ and $t>0$, a single frequency can distinguish the two variance-matched clocks above. Write $q_{p,k}=p^{-k\beta}/k$, $b_{p,k}=k\log p$, and $M_j=\sum_{p,k}q_{p,k} b_{p,k}^j$. All these moments are finite. Write $J_t$ for the Fourier multiplier of the symmetric jump clock and $G_t$ for that of the Gaussian clock of variance $tM_2$. At every $\xi\ne0$ one has $J_t(\xi)>G_t(\xi)$, giving a discrepancy with a definite sign. More precisely,
+
+$$
+0\le \frac{tM_4\xi^4}{24}-\log\frac{J_t(\xi)}{G_t(\xi)}
+\le \frac{tM_6|\xi|^6}{720}.
+$$
+
+`ARGUED` The log ratio is $t\sum_{p,k}q_{p,k}[\cos(b_{p,k}\xi)-1+(b_{p,k}\xi)^2/2]$. Each summand is strictly positive by $1-\cos u<u^2/2$ for $u\ne0$. The fourth-degree Taylor polynomial of cosine is an upper bound on the entire real axis, with error at most $|u|^6/720$. The upper bound follows by integrating the second-derivative inequality twice, and Taylor's remainder gives the error bound. Summing termwise yields the displayed enclosure.
+
+For $0<\xi^2\le15M_4/M_6$, the inequality $e^u-1\ge u$ gives a forward readout gap $J_t(\xi)-G_t(\xi)\ge G_t(\xi)tM_4\xi^4/48$. With the same known prime-power input $\mu_\beta$, the absolute difference of the output Fourier readings has the additional factor $|\widehat\mu_\beta(\xi)|$, positive near the origin. If the error radius of one complex reading is less than half the resulting separation, the error disks of the two models are disjoint. This test operates directly on the observations.
+
+### 3.4.1.1.9.5.4 Can a critical-line zero be a null of an independently subdivisible clock? {#ou-rh-null-independent-clock}
+
+`ARGUED` Choose an actual nontrivial zero $1/2+i\gamma$ with $\gamma>0$. Verified RH places all nontrivial zeros on this line. Interpreting the zero as complete extinction of a geometric clock at frequency $\gamma$ adds a prediction that independent composition can test. Let $\phi(\xi)=\mathbb E e^{i\xi X}$ be the characteristic function of the full route's real displacement, of variance $V<\infty$. Suppose the route admits a subdivision into $n$ independent, identically distributed, finite-variance increments for every positive integer $n$. Then at every real frequency,
+
+$$
+|\phi(\xi)|\ge \exp(-V\xi^2/2).
+$$
+
+Each increment has variance $V/n$. Centering an increment changes only the phase of its characteristic function. From $\cos u\ge1-u^2/2$, the modulus of the increment's characteristic function is at least $1-V\xi^2/(2n)$. Take the $n$th power for sufficiently large $n$ that this lower bound is positive, then let $n$ tend to infinity. A Gaussian clock attains equality at every frequency. For a measured amplitude upper bound $0<\eta<1$, the model requires $V\ge2\log(1/\eta)/\gamma^2$. Complete extinction excludes arbitrary independent subdivision at finite variance.
+
+`ARGUED` If only a specified subdivision into $n$ increments is required, complete extinction has a sharper cost. When $\phi(\gamma)=0$, the characteristic function of each increment also vanishes at that frequency. For every real $u$, $\cos u\ge\pi/4-u^2/\pi$. The difference is even. It decreases on $[0,\pi/2]$ by $\sin u\ge2u/\pi$ and increases on $[\pi/2,\infty)$, with minimum zero. Apply this inequality to each centered increment and take expectations to get
+
+$$
+n\le\frac{4V\gamma^2}{\pi^2}.
+$$
+
+Independent increments taking $\pm\pi/(2\gamma)$ with equal probabilities attain equality. Calibrating a frequency with an RH zero and requiring a detector null at that frequency thus have different experimental consequences.
+
+`ARGUED` Two prescribed nulls of the same increment strengthen the variance bound. Take $0<\gamma<\lambda$ and set $r=\lambda/\gamma$, $a=\pi/2$ and $c=4/\pi-1$. If the full route of variance $V$ sums $n$ independent, identically distributed increments, and its characteristic function vanishes at both $\gamma$ and $\lambda$, then
+
+$$
+\frac{V}{n}\ \ge\ \frac{a^2}{\gamma^2}
++\frac{c}{\lambda^2}\cos^2(ar).
+$$
+
+Center one increment and scale it by $\gamma$ to get $U$, so $\mathbb E\cos U=\mathbb E\cos(rU)=0$. Put $h(u)=u^2-a^2+2a\cos u$. The quadratic minorant above admits a stability estimate $h(u)\ge c(|u|-a)^2$. By evenness take $u\ge0$. For $u\ge a$, integrate $h'(u)\ge2(u-a)$ from $a$. For $0\le u<a$, put $y=a-u$. Then $h(u)/y^2=1-2a(y-\sin y)/y^2$. The function $(y-\sin y)/y^2$ increases on $(0,a]$, since its derivative has the sign of $2\tan(y/2)-y\ge0$. The ratio at $y=a$ equals $c$, proving optimality of the constant in this radial quadratic estimate.
+
+The Lipschitz bound for cosine gives $|\cos(ar)|\le r\,\mathbb E||U|-a|\le r\sqrt{\mathbb E(|U|-a)^2}$. Substitute this into $\gamma^2 V/n-a^2=\mathbb E h(U)$ to obtain the result.
+
+`CERT` At the first two positive zero ordinates, interval evaluation from their indices gives a single-frequency lower bound of about $0.01234994$ and a two-frequency lower bound above $0.01264672$, improving the necessary variance by over $2.40\%$ relative to the single-frequency bound.
+
+`ARGUED` The extra term vanishes exactly at odd integer ratios $r$, where the symmetric two-point law attaining the single-frequency bound also nulls the second frequency.
+
+### 3.4.1.1.9.5.5 Which increments minimize variance at the first two positive zero ordinates? {#ou-two-ordinate-null-optimum}
+
+`ARGUED` At the first two positive zero ordinates $\gamma,\lambda$, one can determine the minimum variance. Set $r=\lambda/\gamma$, $s=2\pi/(1+r)$ and $C=s^2/(1-\cos s)$. In the independent, identically distributed subdivision model above, the least per-increment variance compatible with both nulls is
+
+$$
+\min\frac Vn=\frac{C}{\gamma^2}=0.0175834007574\ldots .
+$$
+
+This is about $42.37635\%$ above the minimum for a null at $\gamma$ alone. Up to translation, the minimizing increment has three possible displacements. Its total probability away from zero is $w=1/(1-\cos s)$, placing mass $w/2$ at each of $\pm s/\gamma$, with the remaining mass at zero. Since $rs=2\pi-s$, the cosines at the two frequencies agree on this support and both have weighted mean zero.
+
+`ARGUED` For the centered, scaled displacement $u$, form a single cost function by setting
+
+$$
+B=\frac{C-2s/\sin s}{1+r},\qquad A=C-B,\qquad
+D(u)=u^2-A(1-\cos u)-B(1-\cos(ru)).
+$$
+
+Then $D(0)=D'(0)=D(s)=D'(s)=0$. Nonnegativity of $D$ on the real line would give $\mathbb E u^2\ge A+B=C$ under the two null conditions. The interval verification below also determines the equality support.
+
+`CERT` Evaluating with enclosures of the first two zeros gives $5<A<6$, $B<0$ and $9/4<s<11/4$. By evenness it suffices to check the nonnegative half-line. For $u\ge4$, one has $D(u)\ge u^2-2A>0$. Divide $[0,4]$ into $4096$ closed intervals of width $1/1024$ and evaluate the formulas on each whole interval using interval arithmetic. In $[0,1/2]$ and $[9/4,11/4]$, the second derivative $D''(u)=2-A\cos u-Br^2\cos(ru)$ has the uniform lower bound $0.49$. On the remaining intervals, $D(u)$ has the uniform lower bound $0.077$. Strict convexity on the two contact neighborhoods leaves $0,\pm s$ as the only zeros of $D$. Attainment forces the entire law onto these sites. Its mean and the null condition then fix the three probabilities above. [Zero data](https://www.lmfdb.org/zeros/zeta/)
+
+`ARGUED` Measurements of finite precision can be checked with the same $D$. Again take the first two positive zero ordinates. Suppose the full route's actual characteristic-function moduli at $\gamma,\lambda$ are at most $\eta_1,\eta_2$, respectively. A measured modulus plus its error radius gives a valid upper bound. Put
+
+$$
+E=\gamma^2 V/n-C+A\eta_1^{1/n}+|B|\eta_2^{1/n}.
+$$
+
+Necessarily $E\ge0$. For every $h>0$, a centered increment $U$ scaled by $\gamma$ also satisfies
+
+$$
+\Pr\{\operatorname{dist}(U,\{0,-s,s\})\ge h\}
+\le \frac{E}{\min(0.077,\,0.245h^2)}.
+$$
+
+Independent, identically distributed composition makes each increment modulus the $n$th root of the full-route modulus. Bounding the two absolute real parts by these roots gives $0\le\mathbb E D(U)\le E$. On the two contact neighborhoods the interval certificate gives $D''\ge0.49$. Integrating twice from the nearest contact gives $D(u)\ge0.245\,\operatorname{dist}(u,\{0,-s,s\})^2$. Everywhere else the lower bound is $0.077$, including the analytically controlled tail. Taking expectations on the event outside the support neighborhoods gives the probability bound. For instance, for $n=2$, full-route amplitude bounds at most $0.01831$ at both frequencies still force a per-increment variance strictly above the minimum required for an exact null at the first frequency alone. This follows by substituting $(C-(\pi/2)^2)/(A+|B|)>0.13535$.
+
+### 3.4.1.1.9.5.6 Can two orthogonal legs supply nulls at different frequencies? {#ou-orthogonal-leg-null-allocation}
+
+`ARGUED` On a spherical right triangle set $t(a)=-\log\cos a$, so the direct arc's $t$ is the sum on the two legs. Suppose displacement variances are allocated in proportion to $t$ and the legs are independent. Allow their displacement laws to differ. Write $p\in[1/2,1)$ for the longer leg's share of the variance. For the first two zero frequencies retain $v_1=(\pi/(2\gamma))^2$, $v_2=(\pi/(2\lambda))^2$ and $v_{12}=C/\gamma^2$. For this prescribed triangle the least total variance for the broken route to null both frequencies is
+
+$$
+V_{\min}(p)=\min\left\{\frac{v_{12}}{p},\
+\max\left(\frac{v_1}{p},\frac{v_2}{1-p}\right)\right\}.
+$$
+
+Each null frequency must annul at least one increment characteristic function. If one leg supplies both nulls, giving them to the larger share minimizes the total variance requirement. If each leg supplies one null, assigning the larger need to the larger share minimizes it because $v_1>v_2$. The symmetric two-point law for one null and the three-point law for both attain these requirements. Any spare variance on a leg can be filled by an independent centered Gaussian displacement, preserving its nulls. Both allocation bounds are therefore attainable.
+
+`ARGUED` For a larger share below $v_{12}/(v_{12}+v_2)\simeq0.758995$, assigning one frequency to each leg is optimal. Above this share, assigning both to one leg is optimal. At equal shares $V_{\min}(1/2)=2v_1\simeq0.02469989$. Requiring the two legs to be identically distributed raises the minimum to $2v_{12}\simeq0.03516680$. A direct-arc increment drawn from the convolution of the leg laws then matches the entire broken-route reading on this triangle. A common observation rule depending only on arc length across all triangles requires additional consistency.
+
+### 3.4.1.1.9.5.7 How can intermediate readings identify a clock with one shared displacement? {#ou-coherent-null-clock-rigidity}
+
+`ARGUED` Parametrize by additive geometric time $t=-\log\cos a$ and fix a terminal time $T>0$. Let $X_0=0$ and suppose the real process $X_t$ is centered with stationary increments and finite second moments. Write $v(t)=\mathbb E X_t^2$. For $0<p<1$ the mean squared deviation of the intermediate reading from linear interpolation is exactly
+
+$$
+\mathbb E(X_{pT}-pX_T)^2=(1-p)v(pT)+p\,v((1-p)T)-p(1-p)v(T).
+$$
+
+Stationarity of the increments gives $\mathbb E(X_T-X_{pT})^2=v((1-p)T)$. Expanding this square determines the covariance needed in the identity. If $v(t)=(t/T)^2v(T)$ for every time in $[0,T]$, the right side vanishes. Thus $X_{pT}=pX_T$ almost surely for each fixed $p$. On every prescribed finite partition all increments share one random variable. Conversely this shared displacement gives the quadratic variance law. If the two interior-duration variances differ from this quadratic law anchored at the true $v(T)$ by at most $\epsilon_1,\epsilon_2$, the mean squared deviation is at most $(1-p)\epsilon_1+p\epsilon_2$. For the linear variance law $v(t)=(t/T)v(T)$ the same mean squared deviation is $p(1-p)v(T)$.
+
+`ARGUED` Choose the three-point law with optimal simultaneous nulls for $X_T$. The shared displacement has characteristic function $\phi_t(\xi)=\phi_T((t/T)\xi)$, giving the two trackable null frequencies $T\gamma/t$ and $T\lambda/t$ at duration $t>0$. Every prescribed partition gives the same total displacement, and its intermediate increments exhibit testable perfect correlation. Choosing the Riemann zero ordinates as terminal calibration frequencies is the observation assumption here.
+
+### 3.4.1.1.9.5.8 When can one complete prime reading calibrate the whole clock? {#ou-prime-readout-clock-identification}
+
+`MODEL` Let $K_t$ be a centered finite-variance displacement law on the real line depending only on geometric time $t=-\log\cos a$, with independent legs composed by convolution. For any $s,t>0$, take $P=(1,0,0)$, $A=(\cos a,\sin a,0)$ and $B=(\cos b,0,\sin b)$ on the unit sphere, with $\cos a=e^{-s}$ and $\cos b=e^{-t}$. The legs meet orthogonally at $P$. The endpoints have dot product $e^{-(s+t)}$, so the direct short arc $AB$ has clock time $s+t$. An actual triangle therefore tests each pair of positive durations.
+
+`ARGUED` Let $\mu_\beta=\sum_{n\ge2}\Lambda(n)n^{-\beta}\delta_{\log n}$ with $\beta>1$. With Fourier convention $e^{i\xi x}$ its transform is holomorphic on $|\Im\xi|<\beta-1$, since $\Lambda(n)\le\log n$ gives absolute locally uniform convergence. The transform is positive at zero, so its real zeros are isolated. Equality of two complete convolved measures lets us cancel the transform on its dense nonzero set and extend equality to every frequency by continuity of the characteristic functions. Thus all direct and broken readings agree exactly when $K_{s+t}=K_s*K_t$. Set $K_0=\delta_0$. The variance $v(t)$ is nonnegative and additive, hence monotone and of the form $v(t)=Dt$ with $D\ge0$. Chebyshev's inequality gives $K_h\Rightarrow\delta_0$ as $h\downarrow0$. Adding an independent increment of duration $h$ to the earlier variable couples neighboring times with mean-square difference $Dh$. A clock with these stationary independent increments is therefore stochastically continuous.
+
+`ARGUED` An exact observation of the entire output $\mu_\beta*K_T$ at one positive duration $T$ identifies the displacement law by the same cancellation. Write $\phi$ for its characteristic function. Any extension to such a clock forces $\phi$ to be nowhere zero. A zero of $\phi=\widehat K_{T/n}^{\,n}$ would be a zero at the same frequency for every short increment, contradicting $K_{T/n}\Rightarrow\delta_0$. On the real line take the unique continuous logarithm $L=\log\phi$ with $L(0)=0$. For a centered finite-variance calibration law, an extension exists exactly when $\phi$ is nowhere zero and $e^{L/n}$ is a characteristic function for each positive integer $n$. Necessity follows from the uniqueness of the normalized continuous root. Conversely, integer convolution powers give characteristic functions $e^{tL/T}$ for rational $t/T$. Rational approximation and the continuity theorem for characteristic functions then give probability laws for all real $t\ge0$. At the origin $L(\xi)=-v(T)\xi^2/2+o(\xi^2)$, so the resulting laws are centered with variance $tv(T)/T$. This construction gives existence, and stochastic continuity makes the extension unique.
+
+The root condition matters even when $\phi$ is nowhere zero. Take $X=J-p$, where $J$ equals one with probability $p$ and zero with probability $1-p$, with $0<p<1/2$. Then $|\phi(\xi)|\ge1-2p>0$. If $X$ were the sum of two independent, identically distributed increments, any two points $x<y$ in their support would put $2x,x+y,2y$ in the support of the sum. The two-point law of $X$ rules this out, and a single-point increment also gives a single-point sum. The observed law at this duration is identifiable, yet it admits no independent-increment extension to all durations.
+
+### 3.4.1.1.9.5.9 At which weights is recovery from the prime-power reading stable? {#ou-mangoldt-probe-stability}
+
+`ARGUED` Probe cancellation gives uniqueness for exact readings. With noise, the error also depends on division by the probe multiplier. For $\beta>1$ retain the unnormalized $\mu_\beta$, whose Fourier multiplier is $P_\beta(\xi)=-\zeta'(\beta-i\xi)/\zeta(\beta-i\xi)$. Its smallest modulus over the full frequency axis is
+
+$$
+m_\beta=\inf_{\xi\in\mathbb R}|P_\beta(\xi)|
+=\max\left(0,\frac{2\log 2}{2^\beta-2^{-\beta}}+\frac{\zeta'(\beta)}{\zeta(\beta)}\right).
+$$
+
+When $m_\beta>0$, the $L^2$ operator norm for recovering a route error from a reading error is exactly $1/m_\beta$. When $m_\beta=0$, a unit-norm perturbation can be concentrated on a band where the multiplier is arbitrarily small. Continuity gives such bands positive length.
+
+`ARGUED` In the absolutely convergent Euler product put $q=p^{-\beta}$ and $z=e^{i\xi\log p}$. The contribution of a prime is $(\log p)qz/(1-qz)$. As $z$ runs around the unit circle, this contribution traces a circle with real center $c_p=(\log p)q^2/(1-q^2)$ and radius $r_p=(\log p)q/(1-q^2)$. Rational independence of the logarithms of any finite set of primes gives dense joint phases for a common frequency. The tails converge absolutely and uniformly, so the closure of the multiplier range is the set of sums over all these circles. Write $C=\sum c_p$ and $R=\sum r_p$. The largest radius is $r_2$ because $y/\sinh(\beta y)$ decreases for $y>0$. For finitely many prescribed lengths, the vector sums fill the annulus from the largest uncancelled length to the total length. Rotating one vector sweeps the interval in the triangle inequality for two lengths, and the remaining vectors can be added successively. Passing to the limit as the tail length tends to zero gives the closed annulus about $C$ with inner and outer radii $\max(0,2r_2-R),R$. Since $0<C<R$ and $C+R=P_\beta(0)$, its distance to the origin gives the displayed formula.
+
+`ARGUED` The threshold $\beta_*$ is the unique solution of the following equation, and the inverse is bounded precisely for $\beta>\beta_*$.
+
+$$
+\sum_{p\ge3}\frac{(2^\beta+1)\log p}{p^\beta-1}=\log 2.
+$$
+
+Isolating the prime $2$ in $2r_2=P_\beta(0)$ gives this equation. For every $p\ge3$, the ratio $(2^\beta+1)/(p^\beta-1)$ decreases strictly. The weighted sum diverges as $\beta\downarrow1$ by the simple pole of $\zeta$, and tends to zero as $\beta\to\infty$ by dominated convergence. This threshold is also the supremum of the real parts of the zeros of $\zeta'$ determined by Arias de Reyna and van de Lune. [Original paper](https://arxiv.org/abs/1107.5134)
+
+`CERT` Interval evaluation of $2r_2+\zeta'(\beta)/\zeta(\beta)$ at $2.8130140202528$ and $2.8130140202530$ gives negative and positive signs respectively. Thus at $\beta=3$ the full-frequency inverse is stable. At $\beta=2$ exact identification still holds, while the full-frequency error amplification is unbounded.
+
+`ARGUED` Two weights individually below the threshold can stabilize recovery together. For the same route error $f\in L^2$, observe $\mu_a*f,\mu_b*f$ at $a=5/2$ and $b=14/5$. Their individual full-frequency floors vanish, yet for every real frequency $\xi$,
+
+$$
+|2P_b(\xi)-P_a(\xi)|>0.02629 .
+$$
+
+One prime-power coefficient gives this bound. Put $w(n)=2n^{-b}-n^{-a}$, positive for $n<2^{10/3}$ and negative above that cutoff. Write $M_s=-\zeta'(s)/\zeta(s)$. The positive coefficients end at integer $10$, so the full absolute coefficient mass is exactly
+
+$$
+S=\sum_{n\ge2}\Lambda(n)|w(n)|
+=2\sum_{n=2}^{10}\Lambda(n)w(n)-(2M_b-M_a).
+$$
+
+Separate the coefficient at $n=2$. The reverse triangle inequality bounds the modulus below by $2(\log2)w(2)-S$ for arbitrary phases on the other terms, in particular those generated by a common frequency.
+
+`CERT` Interval evaluation puts this lower bound between $0.02629742$ and $0.02629744$. Cauchy–Schwarz and Plancherel then give
+
+$$
+\|f\|_2 \le \frac{\sqrt5}{0.02629}
+\left(\|\mu_a*f\|_2^2+\|\mu_b*f\|_2^2\right)^{1/2}.
+$$
+
+These two separately calibrated readings with the original weights jointly control the error on the same route. The coefficient comes from one explicit linear combination and leaves room for a smaller optimal joint constant.
+
+### 3.4.1.1.9.5.10 Can imperfect orthogonal composition identify an exact limiting law? {#ou-prime-observed-refinement}
+
+`ARGUED` Retain geometric time $t=-\log\cos a$. On a fixed finite time interval take centered displacement laws $K_t$ with $K_0=\delta_0$ and $\operatorname{Var}(K_t)\le Dt$. Fix a Gaussian resolution kernel $G$ of positive variance. Use the two preceding prime probes to compare a direct arc with two independent orthogonal legs on the same triangle. Write the smoothed defect as $f_{s,t}=G*(K_{s+t}-K_s*K_t)$. Suppose that for all triangles in the interval and some $q>1$ the observations satisfy
+
+$$
+\left(\|\mu_a*f_{s,t}\|_2^2+\|\mu_b*f_{s,t}\|_2^2\right)^{1/2}
+\le L(s+t)^q,\qquad H=\frac{\sqrt5\,L}{0.02629}.
+$$
+
+There is a unique family of probability laws $\bar K_t$ satisfying exact independent composition and differing from $K_t$ by $O(t^q)$ at this resolution. Specifically,
+
+$$
+\|G*(K_t-\bar K_t)\|_2\le \frac{Ht^q}{1-2^{1-q}}.
+$$
+
+`ARGUED` The two-probe bound gives $\|f_{s,t}\|_2\le H(s+t)^q$. Put $Q_j(t)=K_{t/2^j}^{*2^j}$, where the exponent counts independent convolutions. Passing from level $j$ to the next replaces $2^j$ increments by pairs of halves, one replacement at a time. Convolution with the remaining probability laws contracts $L^2$, so the smoothed difference between neighboring levels is at most $Ht^q2^{-j(q-1)}$. Summation gives a Cauchy sequence and the stated error bound. Every $Q_j(t)$ is centered with variance at most $Dt$, hence these laws are tight. After convolution with $G$, every weakly convergent subsequence agrees as a distribution with the same $L^2$ limit, as seen by testing against smooth compactly supported functions. The Gaussian multiplier is nowhere zero, so all weak limits coincide. Call the common law $\bar K_t$.
+
+Compare one increment of duration $(s+t)/2^j$ with two of durations $s/2^j,t/2^j$. Repeating the replacement independently $2^j$ times gives a total smoothed difference of at most $H(s+t)^q2^{-j(q-1)}$. The weak limit gives $\bar K_{s+t}=\bar K_s*\bar K_t$. If another exact family has an $O(t^q)$ error at this resolution, replace all factors of $Q_j(t)$ with its short increments. The same vanishing bound gives the same family. This yields a uniqueness criterion under the stated observational error, variance and independent-composition assumptions.
+
+`ARGUED` A linear error allowance can hold at every level while leaving two distinct limits. Fix $0<c<D$ and duration $T>0$. For $0<t\le T$ choose the centered Gaussian law of variance
+
+$$
+v(t)=t\big[D+c\cos(\pi\log_2(t/T))\big],\qquad K_0=\delta_0 .
+$$
+
+The rule reads only geometric time as determined by arc length. It is stochastically continuous at the origin, and every independent subdivision of total duration $t$ has total variance at most $(D+c)t$. For $s+t\le T$ one has $|v(s+t)-v(s)-v(t)|\le2c(s+t)$. Write $G_w$ for a Gaussian kernel of variance $w$. From $\partial_w(G*G_w)=G''*G_w/2$ and convolution contraction, the smoothed route discrepancy is at most $c\|G''\|_2(s+t)$. Each prime probe multiplies this bound by at most its own finite total mass, so the joint observations satisfy the defect bound with $q=1$ on every triangle.
+
+Yet $2^j$ independent increments of duration $T/2^j$ have total variance $T[D+c(-1)^j]$. The odd and even subsequences give distinct Gaussian laws that remain distinguishable at the fixed Gaussian resolution. The same error order permits many exact approximations. For every $E\ge0$, the Gaussian semigroup of variance $Et$ lies within $O(t)$ of $K_t$ after smoothing. Thus linear-order local composition accuracy alone guarantees neither convergence under repeated orthogonal subdivision nor a unique exact clock.
+
+`ARGUED` Some accuracies decaying more slowly than any fixed superlinear power still suffice to recover an exact clock. Suppose the local two-probe defect is at most $Lh\omega(h)$ with $h=s+t$, where $\omega$ is nonnegative and nondecreasing in $h$. Retain the centering and variance assumptions. If at the terminal time $T$ one has
+
+$$
+\sum_{j\ge0}\omega(T/2^j)<\infty ,
+$$
+
+the level-by-level replacement bound gives $\|G*(K_t-\bar K_t)\|_2\le Ht\sum_{j\ge0}\omega(t/2^j)$. The series tail makes this bound $o(t)$ as $t\downarrow0$. Exact composition at fixed $s+t$ requires only $\omega((s+t)/2^j)\to0$ in the comparison of the two refined routes. If another exact family also has smoothed error $o(t)$, replacing all $2^j$ short increments by its increments gives total error tending to zero. This proves uniqueness among $o(t)$ approximations. For example, $\omega(h)=[1+\log(T/h)]^{-\alpha}$ meets the series condition for $\alpha>1$.
+
+`ARGUED` At $\alpha=1$, even an $o(h)$ local error on every triangle can fail to give a limit. Take $0<c<D$, put $u(t)=1+\log(T/t)$, and let $K_t$ be centered Gaussian with variance $v(t)=t[D+c\sin(\log u(t))]$, with $K_0=\delta_0$. Since $|\sin(\log u(t))|\le1$, the variance satisfies $v(t)\le(D+c)t$. For $h=s+t$ and $x=s/h$, the Lipschitz bound on sine and $\log(1+y)\le y$ give
+
+$$
+|v(h)-v(s)-v(t)|\le \frac{ch}{u(h)}
+\big[-x\log x-(1-x)\log(1-x)\big]
+\le\frac{ch\log 2}{u(h)} .
+$$
+
+Gaussian smoothing and the prime probes transfer a bound of the same order to the readings. Under equal subdivisions of length $T/2^j$, however, the full-route variance is $T[D+c\sin(\log(1+j\log2))]$. The sine phase increases without bound with steps tending to zero, so some subsequence approaches each phase modulo $2\pi$. The limiting variances fill $[T(D-c),T(D+c)]$. This distinguishes a vanishing relative error on each small triangle from an error summable over all refinement levels.
+
+`ARGUED` Under the summability condition $\sum_{j\ge0}\omega(T/2^j)<\infty$ above, unequal orthogonal subdivisions converge to the same law as the dyadic subdivisions. Partition total geometric time $T$ into arbitrary durations $h_i>0$ and write $\delta=\max_i h_i$. The corresponding leg lengths are $\arccos(e^{-h_i})$, composed successively by the spherical right-triangle cosine rule. Put $W(x)=\sum_{j\ge0}\omega(x/2^j)$. Under the same independent-displacement assumptions,
+
+$$
+\left\|G*\left(K_{h_1}*\cdots*K_{h_m}-\bar K_T\right)\right\|_2
+\le HTW(\delta).
+$$
+
+Replace each leg by $\bar K_{h_i}$. Convolution with the remaining increments is a contraction, and replacement $i$ contributes at most $Hh_iW(h_i)$. By monotonicity their sum is at most $HTW(\delta)$, while the exact increments convolve to $\bar K_T$. Hence even partitions using different unequal splits at each level give the same smoothed readout when the longest leg's geometric time tends to zero.
+
+`ARGUED` For local defects of order $O(h^q)$ with $q>1$, the worst-case mesh exponent is $\delta^{q-1}$ and cannot generally be improved. Choose centered Gaussian displacements of variance $v(t)=Dt+ct^q$ with $D,c>0$. On $0<t\le T$ the variance satisfies $v(t)\le(D+cT^{q-1})t$. Independent composition gives an excess variance of exactly $c\sum_i h_i^q\le cT\delta^{q-1}$ above the exact limit, with equality on an equal mesh. If the observation Gaussian $G$ has variance $g>0$, the smoothed error on an equal mesh divided by $cT\delta^{q-1}$ tends under refinement to
+
+$$
+\left\|\left.\partial_v G_v\right|_{v=g+DT}\right\|_2
+=\sqrt{\frac{3}{32\sqrt\pi\,(g+DT)^{5/2}}}>0 .
+$$
+
+Here $G_v$ is the Gaussian density of variance $v$. Differentiating $e^{-v\xi^2/2}$ and applying Plancherel gives the expression. The mesh bound controls the observed law of the real displacement.
+
+### 3.4.1.1.9.5.11 Can one clock-only spinor fit both orders of the legs? {#ou-order-erased-spinor-gap}
+
+`ARGUED` In the [continuous calibration of native orthogonal directions](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock), make turns about the coordinate axes $i,j$ with positive acute spinor angles $a,b$. From the identity the two orders give $Q_\pm=e^{ia}e^{jb},e^{jb}e^{ia}$. Both have real part $C=\cos a\cos b$ and hence both direct arcs from the identity have clock time $h=-\log C$. Now ask for one order-independent direct prediction fitting both **signed endpoints**, with real part also equal to $C$. The least possible maximum chord error is
+
+$$
+d_* = r\sqrt{\frac{2S}{S+\rho}},\qquad
+S=\sqrt{1-C^2},\quad r=\sin a\sin b,\quad \rho=\sqrt{S^2-r^2}.
+$$
+
+The endpoints are $Q_\pm=C+P\pm rk$, with $P=i\sin a\cos b+j\cos a\sin b$ and $\|P\|=\rho$. Write the prediction as $C+Su$ for a unit imaginary vector $u$. The smaller of the two inner products is bounded above by their mean $C^2+S\,u\cdot P\le C^2+S\rho$. Choosing $u=P/\rho$ attains both bounds. The squared chord on the unit sphere is $2$ times one minus the inner product, which gives the formula.
+
+Fix the fractions of time on the two legs at $p,1-p$, with $0<p<1$, so $\cos a=e^{-ph},\cos b=e^{-(1-p)h}$. As $h\downarrow0$, the ratio $d_*/h$ tends to $2\sqrt{p(1-p)}$, with limit $1$ at an equal split. Reading only the shared clock and erasing the order thus leaves an unavoidable linear-order error on signed endpoints. Keeping the order allows separate direct endpoints $Q_+$ and $Q_-$. The real-displacement composition and the spinor prediction can be tested separately in the same experiment.
+
+`ARGUED` Retaining the gate order allows a composition test on the spinor group itself. Fix an oriented path and its geometric time parameter. For every subinterval $[u,v]$ let $A_{u,v}$ be a measured unit quaternion, take $A_{u,u}=1$, and use chord distance $d(P,Q)=\|P-Q\|$. Suppose that for all $u<v<w$,
+
+$$
+d(A_{u,w},A_{v,w}A_{u,v})\le L(w-u)^q,\qquad q>1.
+$$
+
+As the largest step of an ordered partition tends to zero, its route product then converges to the unique transport $U_{u,w}$ satisfying $U_{u,w}=U_{v,w}U_{u,v}$ and $d(A_{u,w},U_{u,w})\le 2^q\zeta(q)L(w-u)^q$. Here $\zeta(q)$ comes from the convergent series $\sum_{k\ge1}k^{-q}$. This uses ordered refinement as in the noncommutative sewing lemma. [Original paper by Feyel, de La Pradelle and Mokobodzki](https://arxiv.org/abs/0706.0202)
+
+On a segment of duration $h$ with $m\ge2$ subintervals, the combined lengths of the $m-1$ neighboring pairs sum to at most $2h$. One internal point can therefore be removed while merging two lengths totaling at most $2h/(m-1)$. Left and right multiplication by the remaining unit spinors are isometries. The whole ordered product changes by at most $L[2h/(m-1)]^q$. Repeated removal and summation give the stated constant. In any refinement of a partition of mesh $\delta$, summing this estimate on its subintervals bounds the total change by $2^q\zeta(q)Lh\delta^{q-1}$. Two partitions admit a common refinement, so all ordered products have the same limit on the complete unit spinor sphere. Splitting at any prescribed internal point and passing to the two limits gives exact composition. Any exact transport differing locally from $A$ by $O(h^q)$ has the same limit by successive replacement. This test requires a defect bound on ordered spinor readings. The prime-power observation of a scalar clock supplies a defect bound on its real displacement.
+
+`ARGUED` A finite set of observation settings can test the ordered transport assumption. For one comparison of a direct interval with its two subintervals put $P=A_{u,w}$ and $Q=A_{v,w}A_{u,v}$. Measure both output directions using the [four calibrated Hopf gate settings](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-four-native-hopf-gain) and write $\Delta$ for the largest of the four vector chord differences. Also take an AXIOM-Ω reading $\kappa_\Omega(P,Q)=(1+\langle P,Q\rangle)/2$. If its error interval lies entirely above $1/2$, the chord distance of the two **signed** spinors obeys
+
+$$
+d(P,Q)\le \sqrt{3/2}\,\Delta .
+$$
+
+The projective angle $\theta=\arccos|\langle P,Q\rangle|$ in body coordinates satisfies $\sin\theta\le\sqrt3\,\Delta/2$. The scalar reading fixes the positive sign of the inner product, so $d(P,Q)=\sin\theta/\cos(\theta/2)\le\sqrt2\sin\theta$. If each vector reading has chord error at most $\epsilon$, use the largest measured difference plus $2\epsilon$ in place of $\Delta$. If this observational upper bound is at most $M(w-u)^q$ across all subinterval comparisons, with $q>1$ and the positive signs certified throughout, the preceding ordered-composition estimate holds with $L=\sqrt{3/2}\,M$. All four vector settings give identical outputs for $P$ and $-P$. The scalar test resolves this ambiguity in signed transport.
+
+## 3.4.1.1.9.6 Signed zero readings under frame rotation {#readout-calibration-ou-right-spectral-orientations}
+
+`MODEL` A controlled change in the orientation distribution recovers signed arithmetic information that a uniform right-corner scan erases. Use the reference connection and its real loop integral $J$ for the ordered right-angle comparison, retaining a rotation label $U=J/L$. Under uniform orientations $U$ is uniform on $[-1,1]$. Draw the complete RH Poisson ordinate independently of the frame and put $z=\lambda L>0$. With a tunable calibration $\lambda$ record the complex mean of $e^{izU\Gamma}$. In a second scan reweight the frame by $1+\eta U$ for fixed $0<|\eta|\leq1$, which is nonnegative and has uniform-frame mean one. Denote the uniform and tilted means by $G_0(z)$ and $G_\eta(z)$. Writing $F(t)=\mathbb E e^{it\Gamma}$ gives
+
+$$
+G_0(z)=\frac1z\int_0^z\Re F(t)\,dt,\qquad \Im G_\eta(z)=\frac{\eta}{z^2}\int_0^z t\,\Im F(t)\,dt.
+$$
+
+Uniform frames therefore identify $\Re F$ by differentiating $zG_0(z)$. They cannot distinguish the spectral law from its sign reflection. The tilt gives $\Im F(z)=(z^2\Im G_\eta(z))'/(\eta z)$. This recovers the complete characteristic function whenever the scans cover every positive $z$. Continuity suffices for these integral inversions.
+
+Near zero, [the full-spectrum cusp for the Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) gives $1-G_0(z)=(A/4)z[\log(1/z)+B+1/2]+O(z^2\log^2(1/z))$. The paired-ordinate derivative $\mu$ gives $\Im G_\eta(z)=\eta\mu z/3+o(z)$. These conclusions compare the same geometric angle and the same signed spectral law. The observation requires calibrated frame labels and a real lift of the geometric phase. A source of sign information is the controlled orientation bias.
