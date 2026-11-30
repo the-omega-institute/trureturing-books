@@ -138,9 +138,9 @@ Let $D_t$ and $B_{a,t}$ be the unit Hopf vectors of the two routes. Between the 
 
 The third reading falls beyond both seams. Along unit directions on those four lines, in difference–difference, difference–sum, sum–difference, and sum–sum order, the direct-minus-broken mean difference multiplied by $10^9$ lies in $[-54031,-53928]$, $[-21582,-21580]$, $[-26637,-26636]$, and $[41176,41179]$, respectively. Thus for every fixed analyzer at least one reading distinguishes the routes. For any two times the two mean differences are traceless quadratic forms in three dimensions and have a common zero direction. Three times are therefore the minimum for this two-zero preparation. [Derivation of the common zero and rational interval check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7273582560)
 
-### Choosing coordinates to reconstruct one spinor {#ou-adaptive-hopf-coordinate-recovery}
+### Choosing coordinates to recover the rotation of one spinor {#ou-adaptive-hopf-coordinate-recovery}
 
-With a fresh copy of the same spinor at every setting, two calibrated gate instructions turn a signed Hopf reading into a coordinate of the rotation matrix. Five adaptively chosen coordinates suffice to reconstruct an individual input. [Spinor readout with labeled gates, including coordinate selection, error bounds, and a four-reading counterexample](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-labeled-gate-spinor-readout)
+With a fresh copy of the same spinor at every setting, two calibrated gate instructions turn a signed Hopf reading into a coordinate of the rotation matrix. Five adaptively chosen coordinates determine the rotation matrix of an individual input and hence its spinor up to the overall sign $q\sim -q$. [Spinor readout with labeled gates, including coordinate selection, error bounds, and a four-reading counterexample](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-labeled-gate-spinor-readout)
 
 ## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence}
 
