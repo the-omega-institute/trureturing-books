@@ -405,6 +405,16 @@ $$
 
 Once the single-rotation trace gives $\theta$, this signed trace difference recovers the common conjugacy class over the full angle range.
 
+`ARGUED` Suppose the single-rotation trace is exact and the relative-product trace has absolute error at most $\epsilon\ge0$. These two readings give an exact worst-case error for recovering the axis overlap. Set $a=c^2\in(0,1)$, $x=\cos\alpha\in[-1,1]$, $z=a+(1-a)x$, and $L=2a-1$. The single-rotation trace gives $a$, and the exact relative-product trace is $4z^2-1$ with $z\in[L,1]$. The smallest worst-case absolute error over all estimators is
+
+$$
+R(a,\epsilon)=\frac{\min\{1,\sqrt{L^2+\epsilon/2}\}-L}{1-L}.
+$$
+
+Two candidates $z,z'$ can produce the same report exactly when $|z^2-z'^2|\le\epsilon/2$, since their trace error intervals must intersect. For each report, the midpoint of the smallest and largest compatible overlaps has worst-case error equal to half their separation. Every estimate incurs at least that much error at one of these two endpoints. It therefore suffices to find the largest separation between compatible candidates.
+
+If $L\ge0$, write the pair as $z,z+g$ with $g\ge0$. The difference of squares $g(2z+g)$ is nondecreasing in $z$, so the lower endpoint can move down to $L$ while preserving the gap. The largest gap is attained with endpoints $L$ and $\min\{1,\sqrt{L^2+\epsilon/2}\}$. If $L<0$, take a pair with a negative endpoint $-u$ and a nonnegative endpoint. At fixed $u$, the largest gap is $u+\min\{1,\sqrt{u^2+\epsilon/2}\}$, which is nondecreasing in $u$ and hence maximal at $u=-L$. For a same-sign pair, the absolute difference of squares is at least the square of the gap, and the gap is at most $1$. Such a gap is therefore at most $\min\{1,\sqrt{\epsilon/2}\}$ and cannot exceed the largest opposite-sign gap. In both cases, dividing the largest gap in $z$ by $2(1-a)=1-L$ gives the claimed error. [Derivation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7290312912)
+
 Suppose the two pairs have common angles $\theta,\theta'$ with $\theta+\theta'<\pi$. Under any common registration, the separations $\eta_1,\eta_2$ between corresponding axes satisfy $\eta_1+\eta_2\ge|\alpha-\alpha'|$. Aligning the bisectors and oriented normals gives $\eta_1=\eta_2=|\alpha-\alpha'|/2$. The angular distance $\delta$ between corresponding rotations satisfies $\sin^2(\delta/4)=\sin^2((\theta-\theta')/4)+ss'\sin^2(\eta/2)$, with $s'=\sin(\theta'/2)$. This follows from the inner product of the lifts, which is at least $\cos((\theta+\theta')/2)>0$. Hence $\delta$ increases with $\eta$, and the bisector registration minimizes the larger of the two angular distances. Its minimum is
 
 $$
