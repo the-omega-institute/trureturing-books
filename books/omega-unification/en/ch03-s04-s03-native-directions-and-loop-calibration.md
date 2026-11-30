@@ -334,7 +334,7 @@ At a maximum $f=M$ the first two terms vanish, leaving coefficient $M(M-1)$ in t
 
 ### What do measurements throughout the sphere determine? {#ou-frame-spatial-curvature-control}
 
-What do the metric and parametrized great circles determine if comparisons extend to every point? Let a smooth connection preserve the round metric and have the same parametrized geodesics as $\nabla^0$. Form the difference tensor $A=\nabla-\nabla^0$. The geodesic equation gives $A(X,X)=0$, so polarization makes $A$ alternating in its first two inputs. Metric compatibility also makes $\langle A(X,Y),Z\rangle$ alternating in its last two inputs. This tensor is a three-form. On an oriented three-dimensional tangent space a three-form has just one independent coefficient, so in left coordinates there is a unique smooth real function $f$ with $A(X,Y)=f(q)[X,Y]$. The variable-coefficient family above therefore exhausts these connections.
+`ARGUED` What do the metric and parametrized great circles determine if comparisons extend to every point? Let a smooth connection preserve the round metric and have the same parametrized geodesics as $\nabla^0$. Form the difference tensor $A=\nabla-\nabla^0$. The geodesic equation gives $A(X,X)=0$, so polarization makes $A$ alternating in its first two inputs. Metric compatibility also makes $\langle A(X,Y),Z\rangle$ alternating in its last two inputs. This tensor is a three-form. On an oriented three-dimensional tangent space a three-form has just one independent coefficient, so in left coordinates there is a unique smooth real function $f$ with $A(X,Y)=f(q)[X,Y]$. The variable-coefficient family above therefore exhausts these connections.
 
 Take arbitrary orthonormal left-invariant fields $X,Y$ and put $Z=X\times Y$. Substitution in the curvature expression gives
 
@@ -364,7 +364,7 @@ For fixed $L$, the expansion $v(r)\sim2r^3/(3\pi)$ gives $m=O((L^3\mu)^{1/4})$ a
 
 ### Recovering spatial variation from one calibrated plane {#ou-frame-horizontal-recovery}
 
-If the same left-invariant orthonormal directions $X,Y$ are available at every basepoint, the full **signed** infinitesimal frame response can determine spatial variation as well. Put $Z=X\times Y$, so $[X,Y]=2Z$. Besides the in-plane value $K$, the operator $R^f(X,Y)$ gives
+`ARGUED` If the same left-invariant orthonormal directions $X,Y$ are available at every basepoint, the full **signed** infinitesimal frame response can determine spatial variation as well. Put $Z=X\times Y$, so $[X,Y]=2Z$. Besides the in-plane value $K$, the operator $R^f(X,Y)$ gives
 
 $$
 Xf=-\tfrac12\langle R^f(X,Y)X,Z\rangle,\qquad
