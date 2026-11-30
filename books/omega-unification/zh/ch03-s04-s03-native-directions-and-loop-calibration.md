@@ -287,6 +287,27 @@ $$
 
 因 $x\cot x$ 在 $(0,\pi/2)$ 严格递减，故 $G'(z)=a\cot(az)-b\cot(bz)<0$。右边关于 $\lambda$ 严格递减，在 $\lambda=1/2$ 处为零。一个已知长宽的矩形、两次带标签的制备和两个迹读数，就足以在这个参数区间唯一确定联络。交换两个制备的标签会把答案变为 $1-\lambda$。在 $\lambda=0,1$ 两端，所有闭路标架读数都恒等，二者需要开路径上的标架比较或扭率观测来区分。
 
+### 一条直接弧与两条正交弧，何时输运同一个标架？ {#ou-native-direct-broken-frame-alias}
+
+`ARGUED` 现在直接比较三角形的两条路线。设在左平移坐标下两腿的增量分别为 $g=e^{aU}$、$h=e^{bV}$，其中单位虚轴 $U,V$ 不平行，$0<a,b<\pi$；直接短弧的增量是 $gh$，角长为 $0<d<\pi$。用各自沿短弧选定的对数定义实数幂。对双不变联络 $\nabla^\lambda$，两路的完整切标架输运相同，当且仅当以下两个条件之一成立：
+
+$$
+\lambda(a,b,d)\in\pi\mathbb Z^3,\qquad
+(\lambda-1)(a,b,d)\in\pi\mathbb Z^3 .
+$$
+
+沿增量 $g$ 的标架输运在左坐标中由 $g^{-\lambda}$ 共轭。两路相同等价于 $g^\lambda h^\lambda=\pm(gh)^\lambda$。若右边为实数，左边为实数就要求 $g^\lambda$ 与 $h^{-\lambda}$ 代表同一射线。由于其轴不平行，这只可能在两者均为实时发生，于是得到第一个条件。
+
+若右边有非零虚部，其轴平行于 $\operatorname{Im}(gh)$。在基底 $U,V,U\times V$ 中，$\operatorname{Im}(gh)$ 的第三个系数是 $\sin a\sin b\ne0$。对 $\operatorname{Im}(g^\lambda h^\lambda)$，三个系数依次为
+
+$$
+\sin(\lambda a)\cos(\lambda b),\quad
+\cos(\lambda a)\sin(\lambda b),\quad
+\sin(\lambda a)\sin(\lambda b).
+$$
+
+两轴平行迫使第三个系数非零。前两个系数分别除以第三个，得到 $\cot(\lambda b)=\cot b$ 及 $\cot(\lambda a)=\cot a$。于是 $g^\lambda=\pm g$、$h^\lambda=\pm h$，还须有 $(gh)^\lambda=\pm gh$，得到第二个条件。反向代入可验证两条件的充分性。特别地，对 $0<\lambda<1$，每个这样的非退化三角形都能区分直接与折线输运，即使正交三角形的两路对数钟已经相等。
+
 ### 无原点三元比较能否判定第四个角？ {#ou-native-ternary-rectangle}
 
 `ARGUED` 按《量子几何》§39.1 的 AXIOM-Ω 四元数表示，三元运算为 $[X,Y,Z]=X\bar YZ$，读数为 $\kappa_\Omega(X,Y)=(1+\langle X,Y\rangle)/2$。把上面的矩形记为 $Q=q_\pm,A=C_iQ,B=C_jQ,C=C_kQ$。两个输入之间只需反射 $k$ 坐标即可把四个顶点逐一对应，因而所有两两读数都相同。现在从已知的 $A,Q,B$ 按两种次序补出第四点，再用同一读数与实际的 $C$ 比较，得到
