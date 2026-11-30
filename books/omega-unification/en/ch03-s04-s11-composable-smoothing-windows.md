@@ -681,4 +681,16 @@ $$
 
 At an exact right junction both resonance contrasts vanish. For sufficiently small nonzero misalignment the two departures have opposite signs and $|E_{\log p}/E_{(\log p)/6}|\to R(p)$. If both arms have length $b\downarrow0$ at fixed nonzero $e$, then $E_{t_0}=[H']_{t_0}K b^2|e|+O(b^4)$. Varying the prime at the same junction gives a cross-check: the slope ratio changes with the prime while the geometric factor is common. At leading order this symmetric reading determines the magnitude of the misalignment.
 
+`ARGUED` When a program is replaced by a single gate with the same endpoint action, what can an observer distinguish along the route? Use the $64$ bilateral rotors of *Quantum Geometry* §38.18, labeled by the product of the primes assigned positive signs. Impose an operational condition: the input is $x\in\mathbb Z^4$ and all four coordinates must be integral after each prefix. This models an observer who stores integer records at each step. Integrality can be checked before normalization, while angles are measured on the sphere of common norm.
+
+`CERT` Among all $64^2$ ordered two-gate words, exactly $640$ have a composite matrix equal to the complete signed matrix of a native gate. Every such word has the same sequential domain as its single-gate realization. Among $64^3$ ordered three-gate words, $78336$ have a single-gate realization of this kind. In $26112$ cases the sequential domain is strictly smaller, a fraction of $1/3$. For example, applying addresses $1,2,7$ to input $(1,0,0,0)$ gives
+
+$$
+(1,0,0,0)\ \longrightarrow\ (1,0,0,0)\
+\longrightarrow\ (1/2,1/2,-1/2,1/2)\
+\longrightarrow\ (0,-1,0,0).
+$$
+
+The fused gate has address $1365$. It accepts this input, while sequential execution encounters half-integers at an intermediate step. For the enumeration, form $2M$ for each prefix matrix $M$ and check entrywise that its entries are either all even or all odd. The first case preserves integrality on the whole integer lattice. The second requires the four initial coordinates to have even sum. The sequential domain is the intersection of these prefix conditions. Comparing that intersection with the domain of the final matrix reproduces the counts. Equal endpoint matrices agree on every real input. Extending this equivalence to intermediate readings requires specifying which states the observer admits.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
