@@ -6,7 +6,7 @@
              and the clock beads sit at the fractions φ/2π of the 724 and 804 arcs, (φ₁, φ₂) = t·(θ₇₂₄ − θ₂₄₄, θ₈₀₄ − θ₂₄₄);
      pairs   (2D) the whole shells x² + y² + z² = 3u², u = 15, 17, 41, on the unit sphere seen along the pole, with their
              closest pairs found by integer comparison, and the least squared chord over R on a number line against the
-             open window (8/675, 24/1681) of the bundled certificate; the rail is the search radius τ;
+             open window (8/675, 24/1681) of the bundled certificate; the rail is the squared-chord cutoff τ;
      gap     (2D) the spectra of the magnetic Laplacians H_q(φ₁, φ₂), q ∈ {1, 2, −3, −4, 6}, block by block in the three
              characters of the cyclic shift; the amber spectral cut Λ and the site-variance cut T; the rail is t;
      bands   (2D) the three height bands of the certificates and the bracket of 2³⁵F₇ from six input cells, computed
@@ -554,7 +554,7 @@
     const doubled = s.sites.length === base.sites.length && s.sites.every((p) => p.every((v) => v % 2 === 0) && halves.has(p.map((v) => v / 2).join()));
     return { u: 34, R: s.R, sites: s.sites.length, least: s.least, min: s.min, doubled, same: cmp(s.min, base.min) === 0 };
   })();
-  /** The search radius τ = n/10⁶ of the rail, n a whole number; a pair is within τ when d²·10⁶ ≤ n·R. */
+  /** The squared-chord cutoff τ = n/10⁶ of the rail, n a whole number; a pair is within τ when d²·10⁶ ≤ n·R. */
   const SR0 = 11000,
     SR_UNIT = 1e6,
     SR_LO = SR0 / SR_UNIT,
@@ -1083,7 +1083,7 @@
       px = clamp(g.X(x) + (s.dx || 0), 4 + left, Math.max(4 + left, g.W - 4 - right));
     g.text(g.invX(px), y, str, color, { align, size, face });
   }
-  /** A triangle with its tip at (x, y) of a chart, pointing down: filled once the search radius has reached it. */
+  /** A triangle with its tip at (x, y) of a chart, pointing down: filled once the squared-chord cutoff has reached it. */
   function tip(g, x, y, size, color, filled) {
     const c = g.ctx,
       px = g.X(x),
@@ -1157,7 +1157,7 @@
     });
     drawWindow(m, r, [r.left, r.bottom - lineH, r.right, r.bottom]);
   }
-  /** The number line of d²/R: the three shells as triangles, the open window of the certificate, the search radius.
+  /** The number line of d²/R: the three shells as triangles, the open window of the certificate, the squared-chord cutoff.
       Its rows are laid out in pixels from the axis (62px in all: the caption, the shell names, the triangles, the band,
       the fractions), centred in the panel. */
   function drawWindow(m, r, rect) {
@@ -1207,7 +1207,7 @@
       }
       label(g, (lo + hi) / 2, at(-35.5), L('开区间（证书）：只认出 u = 17·2^{k}', 'open window (certificate): only u = 17·2^{k}'), P.violet, { size: 10, face: 'body' });
     }
-    // the search radius: a short amber mark across the axis (the handle sits on it)
+    // the squared-chord cutoff: a short amber mark across the axis (the handle sits on it)
     bar(m.tau, -15, 12, P.amber, { width: 2 * w });
     // the three shells: a triangle over d²/R, filled once τ has reached it; a dot where the value is not an open end
     const tight = g.X(xs[2]) - g.X(xs[1]) < 84;
@@ -1317,7 +1317,7 @@
         return [
           ['cy', L('τ 以内的最近点对 · 三角是 d²/R', 'closest pairs within τ · triangles: d²/R')],
           ['ik box', L('整点（沿极点方向看）', 'integer points, seen along the pole')],
-          ['am', L('当前壳 · 搜索半径 τ', 'current shell · search radius τ')],
+          ['am', L('当前壳 · 平方弦长阈值 τ', 'current shell · squared-chord cutoff τ')],
           ...(m.win === 'cert' ? [['vi box', L('开区间（证书）', 'open window (certificate)')]] : [])
         ];
       case 'gap':
@@ -1900,7 +1900,7 @@
   });
 
   /* ---------- picking on the ball, dragging the flat cards ---------- */
-  // the closest-pair card: a press on a disc picks that shell, a press elsewhere drags the search radius
+  // the closest-pair card: a press on a disc picks that shell, a press elsewhere drags the squared-chord cutoff
   let pairDrag = false;
   function pick(ev) {
     if (state.scene === 'pairs') {
@@ -2023,8 +2023,8 @@
       'Amber marks the current triad, with the pole (17, 17, 17), and magenta its spherical triangle; the beads on the cyan 724 and violet 804 arcs are the two clock phases, run up to the first zero height γ₁ ≈ 14.13; ink marks the 244 arcs and the shortest arcs 12.'
     ],
     'closest-pair': [
-      '搜索半径 τ 从 0.011 扫到 0.0148：沿极点方向看三个单位球，u = 15、17、41 的全壳最近点对依次在 8/675、4/289、24/1681 亮成青色粗线（3、3、6 对）。紫色开区间 (8/675, 24/1681) 的两个空心端点正是 u = 15 与 u = 41 的值，三个壳里只有原壳 u = 17 落在里面。',
-      'The search radius τ sweeps from 0.011 to 0.0148: on the three unit spheres seen along the pole, the closest pairs of the whole shells u = 15, 17, 41 light up as bold cyan arcs at 8/675, 4/289 and 24/1681 (3, 3 and 6 pairs). The two hollow ends of the violet open window (8/675, 24/1681) are the values of u = 15 and u = 41; of the three shells only the original u = 17 lies inside.'
+      '平方弦长阈值 τ 从 0.011 扫到 0.0148：沿极点方向看三个单位球，u = 15、17、41 的全壳最近点对依次在 8/675、4/289、24/1681 亮成青色粗线（3、3、6 对）。紫色开区间 (8/675, 24/1681) 的两个空心端点正是 u = 15 与 u = 41 的值，三个壳里只有原壳 u = 17 落在里面。',
+      'The squared-chord cutoff τ sweeps from 0.011 to 0.0148: on the three unit spheres seen along the pole, the closest pairs of the whole shells u = 15, 17, 41 light up as bold cyan arcs at 8/675, 4/289 and 24/1681 (3, 3 and 6 pairs). The two hollow ends of the violet open window (8/675, 24/1681) are the values of u = 15 and u = 41; of the three shells only the original u = 17 lies inside.'
     ],
     'three-gen-gap': [
       '五列各有三根青色轻模在琥珀 Λ = 9 之下，浅色带 [8.685, 9.6] 里没有本征值；在第三个零点高度 γ₃ ≈ 25.01，品红虚线 T = 10 之下荷 −4 多出第四个模。',

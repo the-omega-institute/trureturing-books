@@ -393,7 +393,7 @@ const lessQ = (a, b) => a[0] * b[1] < b[0] * a[1],
 const WLO = [8n, 675n],
   WHI = [24n, 1681n];
 const SHELLS3 = [15, 17, 41].map(wholeByLoop);
-/** Pairs of a shell within the search radius n/10⁶ of the page: d²·10⁶ ≤ n·R, in big integers. */
+/** Pairs of a shell within the squared-chord cutoff n/10⁶ of the page: d²·10⁶ ≤ n·R, in big integers. */
 const litTest = (sh, n) => sh.all.filter((d) => BigInt(d) * 1000000n <= BigInt(n) * BigInt(sh.R)).length;
 
 /* ---------- the quality gate ---------- */
@@ -654,7 +654,7 @@ check('the stage button steps the shell (41 → 15)', s.shellU === 15 && s.ledge
   const from = await page.evaluate(() => window.BUL_DEBUG.handleTarget()),
     to = await page.evaluate(() => window.BUL_DEBUG.chartTarget(0.0125, 0.42));
   s = await dragFromTo(from, to);
-  check('dragging the amber search radius moves τ (to ≈ 0.0125: only u = 15 lit)', !from.hidden && Math.abs(s.ledger.tau - 0.0125) < 0.0002 && s.ledger.shells.map((x) => x.lit).join() === '3,0,0', `τ = ${s.ledger.tau}`);
+  check('dragging the amber squared-chord cutoff moves τ (to ≈ 0.0125: only u = 15 lit)', !from.hidden && Math.abs(s.ledger.tau - 0.0125) < 0.0002 && s.ledger.shells.map((x) => x.lit).join() === '3,0,0', `τ = ${s.ledger.tau}`);
 }
 
 /* ---------- 2. the five-charge gap ---------- */
