@@ -251,6 +251,10 @@ $$
 
 消去各地址已知的符号并重排四项读数后，清洁记录的两列是相位单位向量分别乘以 $W$ 的两个坐标。比较两个候选高度时，各自拟合的相位单位向量 $u,v\in\mathbb R^2$ 可以不同，因此差矩阵的两列为 $-k(u+v)$ 和 $j(u-v)$。置 $c=\|u+v\|/2$、$s=\|u-v\|/2$，则 $c^2+s^2=1$。每列的最大绝对坐标至少为该列欧氏长度的 $1/\sqrt2$，所以四项中的最大绝对差至少为 $\sqrt2\max(kc,js)\ge\sqrt2 kj$。最后一步成立是因为 $c\ge j$ 或 $s\ge k$。取正交的对角单位向量 $e=(1,1)/\sqrt2$、$f=(1,-1)/\sqrt2$，并令 $u=je+kf$、$v=je-kf$，两列便同时达到下界。两份记录的闭误差盒相交当且仅当它们的最大坐标差至多为 $2\epsilon$，所以阈值处已可共报中点。[四次固定曝光的阈值推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288512255)
 
+对任意两个正高度，令 $D=W(y)-W(x)$、$S=W(y)+W(x)$、$A=\|D\|_2$、$B=\|S\|_2$。取遍两个候选相位，四项报告的最小盒距离是 $\min\{\|D\|_\infty,\|S\|_\infty,AB/2\}/\sqrt2$。沿候选相位向量的和与差分解两个秩一记录之差。最大的列范数平方是关于相位权重平方的两个仿射函数的最大值。在任一端点，记录差的秩至多为一。在平衡点，两列正交，长度均为 $AB/2$。沿对角线取列方向，即可在相应情形达到盒距离。 [一般高度对的证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289645403)
+
+在连续带 $[H,2H]$ 内，若要求分开相距至少 $Hd$ 的高度，$0<d\le1$，最佳尺度仍为 $p=H^2(4-2d)$。令 $t=d/(4-d)$，顶端高度对的最小盒距离为 $\sqrt2\,t\sqrt{1-t^2}$。上面的 $k$ 坐标割线界与弦长界 $A\le2/3$ 为每一对合格高度给出同一下界。每项报告误差至多为 $\epsilon\le2/9$ 时，令 $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$。取极端兼容高度的中点，即得精确最坏误差 $2Ht_\epsilon/(1+t_\epsilon)$。当 $\epsilon\ge2/9$，误差为 $H/2$。 [最佳尺度及高度误差证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289894566)
+
 ## 3.4.1.1.9.2 缩短弧时，零点相位比较还剩多少分辨率？ {#readout-ou-native-frame-phase-gram}
 
 `ARGUED` 取这个有理直角三角形的输运角，使用固定增益 $g>0$ 和中心对称的带符号零点谱。记录同一纵标 $\Gamma$ 的 $m\geq2$ 个相位 $e^{ijt\Gamma}$，其中 $0\leq j<m$，$t=g\Phi$。相位的 Gram 矩阵为 $G_{jk}=F_\eta((j-k)t)$。平坦输运给出全一矩阵。若 $t>0$，经典 RH 下全带宽谱的每个零点都有正质量，且其纵标相位在圆周稠密。因此任一非零的有限相位多项式均有正的平均模方，$G$ 严格正定。
