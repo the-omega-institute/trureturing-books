@@ -741,4 +741,4 @@ $$
 
 ## 单条门词的零点高度门槛 {#ou-s3-native-single-word-zero-height}
 
-首素数相位给出单条二元原生门词的高度门槛，推导位于谱截断附录。 [单条门词的谱截断推导](appendix-a-window-cutoffs-and-path-memory.md#ou-s3-native-single-word-zero-height)
+首素数相位给出单条二元原生门词的高度门槛，推导位于谱截断附录。 [单条门词的谱截断推导](appendix-a-window-cutoffs-and-path-memory.md#ou-s3-native-single-word-zero-height-proof)
