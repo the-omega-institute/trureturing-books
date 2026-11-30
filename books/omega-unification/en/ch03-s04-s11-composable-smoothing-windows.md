@@ -516,4 +516,16 @@ $$
 
 Here the unnormalized reading uses the original spectrum's unit total mass. The rejected mass is $O(t)$, so restoring the conditional normalization changes only the higher-order remainder. Substitution of $T$ gives the stated expansion.
 
+`ARGUED` A cancellation at $u_*$ still permits a detectable reading if the same label can be retained across two comparisons. In each comparison independently prepare the two conditional windows $B,F$ and subtract their binary phase readings. At a given label $\gamma$ this difference has conditional mean $D(h\gamma)$. Make the two comparisons independent conditional on the same label. The mean product is then $J_u(h)=\mathbb E[D(h\gamma)^2]$. With independently redrawn labels its mean is $\Delta_u(h)^2$. The shared-label experiment can redraw the gate words for each comparison.
+
+`CERT` For $a=1/2,h=1$ throughout $24.08\le u\le24.11$, one has $J_u(1)>0.45$, including at the exact cancellation center where $\Delta_{u_*}(1)=0$. At the midpoint $u_0=24.095$, the first $128$ zero pairs alone contribute more than $0.4783$ with full-spectrum normalization, and all omitted terms are nonnegative. Each unnormalized Poisson kernel satisfies $|\partial_u\log K|\le1/a=2$. Its sum $Z$ obeys the same logarithmic slope bound. Hence each label's normalized weight across this interval is at least its midpoint weight times $e^{-4(0.015)}$, giving the claimed lower bound.
+
+`ARGUED` At small gain this shared-label comparison has its own observable scale. Put $t=\pi h/3$ and expand $(\cos(2x)-\cos x)^6/16$ as $\sum_{k=0}^{12}q_k\cos(kx)$. The coefficients sum to zero and satisfy $\sum kq_k=-15/64$. The latter identity follows by squaring the earlier cubic cosine expansion and collecting the sum and difference frequencies. The same full-spectrum short-delay expansion gives
+
+$$
+J_u(h)=\frac{15A}{128}|t|\log(1/|t|)+O(|t|).
+$$
+
+Sharing the label retains a first-order term with a logarithm, whereas separately drawn labels give the square of the mean contrast. Relating label memory to a one-step and two-step orthogonal experiment requires specifying whether its two stages share the spectral preparation.
+
 Continue with [prime-power recovery from local second differences](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery).
