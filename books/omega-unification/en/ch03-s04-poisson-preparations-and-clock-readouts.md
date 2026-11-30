@@ -612,6 +612,16 @@ L_N\sim\frac{At}{4}\sqrt{\frac{2v}{\pi}}\,\frac{\log N}{\sqrt N}.
 $$
 Indeed the leading random term in $\delta_N$ is $-(t/N)\sum_j Z_j$, with a uniform $O(1/N)$ remainder. The rescaled differences have bounded second moments, so their absolute first moments converge to $t\sqrt{2v/\pi}$. Substitution into the cusp gives the displayed coefficient. If the apparatus restricts the sampled ordinate to a fixed finite set, then $NL_N\to t^2v\,\mathbb E(\gamma^2)/2$. Thus the zero sampling and the choice to read out each pair's direct arc both affect the measured decay rate.
 
+Which turns can the fixed-axis Hopf readout of §38.18 distinguish? Start at the unit spinor $1$ and prepare independent, identically distributed isotropic arc pairs with known leg angles $0<a,b\le\pi/2$. Measure the turn cosine $Z$ from the tangent pointing back toward the start of the pair. Its endpoint has real part $W=\cos a\cos b+\sin a\sin b\,Z$ in the frame of that start. Each trial records $q n\bar q$ after $N\ge1$ pairs, with $n$ a fixed unit imaginary axis. The endpoint law is invariant under rotations about $n$, so the polar reading $T=n\cdot(q n\bar q)$ carries the entire spherical distribution.
+
+`ARGUED` Let $L_\ell$ be the Legendre polynomial with $L_\ell(1)=1$ and $U_j$ the Chebyshev polynomial of the second kind. The mean action of one pair on degree-$\ell$ spherical harmonics commutes with rotations and hence is scalar. A spinor with real part $\cos u$ rotates by $2u$, giving trace $\sum_{m=-\ell}^{\ell}e^{2imu}=U_{2\ell}(\cos u)$ in that degree. Taking the normalized trace and composing independent pairs gives
+$$
+\mathbb E L_\ell(T)=\left(\frac{\mathbb E U_{2\ell}(W)}{2\ell+1}\right)^N .
+$$
+For odd $N$ the real root is unique. As $U_{2\ell}(W)$ has degree $\ell$ in $W^2$ with nonzero leading coefficient, the spherical endpoint law determines exactly the distribution of $|W|$. Recovery of every turn law holds precisely when $a+b\le\pi/2$, where $W\ge0$. Above that bound the allowed interval $[\cos(a+b),\cos(a-b)]$ contains two distinct opposite values. Two fixed turns can then give identical readings in distribution.
+
+Even when $a=b=\pi/4$ gives $W=(1+Z)/2\ge0$, an even $N$ can confound two preparations. One always takes $W=0$. The other takes $0$ with probability $1/3$ and $\sqrt3/2$ with probability $2/3$. Write $k=2\ell+1$. Their single-pair scalars are $\sin(k\pi/2)/k$ and $[\sin(k\pi/2)+4\sin(k\pi/6)]/(3k)$. Checking odd $k$ modulo $12$ gives identical scalars when $3\nmid k$ and opposite signs when $3\mid k$. Thus the entire Hopf endpoint laws agree at every even $N$. The first-degree scalars are $-1/3$ and $1/3$, which distinguish the preparations at every odd count. This inference requires exact population distributions, a calibrated start and an independent directional reset between pairs.
+
 `ARGUED` Correlating turns from one pair to the next cannot cancel the **mean** excess of the direct-arc logarithmic clock if the average turn cosine is zero. Here $s=\cos^2 a>1/2$ with $a>0$, $k=(1-s)/s$, and $f(z)=-\log(1+kz)$. Choose a pair uniformly from the record and call its turn cosine $Z$. If $\mathbb E Z=0$ and $v=\mathbb E Z^2$, the mean clock excess per pair satisfies the sharp bounds
 $$
 \frac{v f(1)+f(-v)}{1+v}\ \le\ \frac{\mathbb E\delta_N}{N}\ \le\ \frac{v f(-1)+f(v)}{1+v}.
