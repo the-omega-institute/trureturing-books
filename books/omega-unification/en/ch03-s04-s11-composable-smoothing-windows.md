@@ -728,6 +728,14 @@ For the same bounded function $g$ the derivative is $b_\eta+O(t)$. The preceding
 
 In both regimes, with independent real readings and both errors at most $1/4$, the minimum record count has order $\Theta((v_N/\Delta_N)^2)$. An event attaining the total variation gives sufficiency. Even revealing the random prime input leaves normal relative entropy of only $(\Delta_N/v_N)^2(1+o(1))/4$, giving necessity. For $\sigma_N^2=cN^{-q}$, $c>0$, $q\ge0$, the resulting cost is $\Theta(N^{4-2\min(q,1)})$. Fixed Gaussian instrument noise gives a quartic cost. Once noise variance decays as fast as $1/N$ or faster, the quadratic cost returns. The threshold concerns readout variance.
 
+`ARGUED` Bounded error in the measured value and false positives in the threshold bit have different sample costs. Use the preceding threshold that can be triggered by one negative jump. After thresholding, independently flip the resulting bit with probability $q_N$, assuming $0\le q_N\le q_*<1/2$ with the same known probability on both routes. For this bit the critical false-positive scale is $1/N$. The independent record count needed for both error probabilities at most $1/4$ is
+
+$$
+\Theta\!\left(N^3+q_NN^4\right).
+$$
+
+Write the original click probability as $u(t)=bt+O(t^2)$ with $b>0$ and $u'(t)=b+O(t)$. The flipped probability is $v(t)=q_N+(1-2q_N)u(t)$. Both routes thus click with probability $\Theta(q_N+1/N)$, while the no-click probability stays bounded below and the gap in click probabilities is $\Theta(N^{-2})$. Thresholding the click frequency at the midpoint of the two expectations gives the upper bound by its variance. For necessity, the single-record chi-square divergence for Bernoulli probabilities $v_s,v_t$ is exactly $(v_s-v_t)^2/[v_t(1-v_t)]$. Its reciprocal has the same order, and the product-law total variation bound gives necessity. A fixed positive false-positive probability requires a quartic record count. A rate of order $1/N$ or smaller retains the cubic count.
+
 ## 3.4.1.1.11.15 Hopf directions at the endpoints of integer programs {#ou-window-integer-hopf-directions}
 
 `ARGUED` Suppose the integer observer reads success or rejection and only the final Hopf direction $h(q)=qi\bar q/\|q\|^2$. Which routes remain substitutable? Take nonzero integer inputs. Within one domain, right-multiplying the output of a signed matrix $M$ by any of $\pm1,\pm i$ preserves its direction. A common native suffix can expose the difference due to right multiplication by $i$. A global sign preserves integrality at every prefix and the final direction.
