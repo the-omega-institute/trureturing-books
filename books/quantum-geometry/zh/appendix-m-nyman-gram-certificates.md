@@ -354,7 +354,7 @@ $$
   \frac{\Re(\overline{c_i}c_j)}{\operatorname{lcm}(i,j)^2}.
 $$
 
-展开跳跃模平方后，系数对 $(i,j)$ 恰在 $i,j$ 同时整除 $m$ 时出现。写 $m=\operatorname{lcm}(i,j)u$，每个系数对的逆平方级数都收敛，且等于 $\pi^2/(6\operatorname{lcm}(i,j)^2)$。例如 $c=(1,-1)$ 时，偶数处的跳跃抵消，奇数处保留 $1/m$，所以能量为 $\pi^2/8$。令 $b_i=c_i/i$，并令归一化 Gram 矩阵的元素为 $G_{ij}=\gcd(i,j)^2/(ij)$。完整跳跃能量为 $(\pi^2/6)b^*Gb$。对零尾矩系数，[完整跳跃能量界](lean:D5/S3/Observer/Hilbert/NymanZeroTailJump.zero_tail_jump_energy)给出 $\sum_{m\ge1}|J_m(c)|^2\le4\|T_Kc\|_2^2$。实际 Nyman 合成族的最优统一因子仍待确定。结合 $G$ 的最小特征值下界，可以把跳跃能量界转化为半直线合成的谱下界。
+展开跳跃模平方后，系数对 $(i,j)$ 恰在 $i,j$ 同时整除 $m$ 时出现。写 $m=\operatorname{lcm}(i,j)u$，每个系数对的逆平方级数都收敛，且等于 $\pi^2/(6\operatorname{lcm}(i,j)^2)$。例如 $c=(1,-1)$ 时，偶数处的跳跃抵消，奇数处保留 $1/m$，所以能量为 $\pi^2/8$。令 $b_i=c_i/i$，并令归一化 Gram 矩阵的元素为 $G_{ij}=\gcd(i,j)^2/(ij)$。完整跳跃能量为 $(\pi^2/6)b^*Gb$。对零尾矩系数，[完整跳跃能量界](lean:D5/S3/Observer/Hilbert/NymanZeroTailJump.zero_tail_jump_energy)给出 $\sum_{m\ge1}|J_m(c)|^2\le4\|T_Kc\|_2^2$。结合 $G$ 的最小特征值下界，可以把跳跃能量界转化为半直线合成的谱下界。
 
 **单个素数幂支撑上的下界。** 固定素数 $p$，并设每个非零 $c_i$ 的指标 $i$ 都是 $p$ 的幂。令 $y_a=J_{p^a}(c)$，其中 $y_{-1}=0$。相邻两个整除掩码作差得到 $c_{p^a}/p^a=y_a-y_{a-1}/p$。取到最后一个支撑指数的有限样本，此前移一位补零的向量范数至多为原样本的范数。因而
 
