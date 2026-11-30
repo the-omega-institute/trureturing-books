@@ -55,7 +55,7 @@ $$
 =-\frac{2\delta}{(1/2+\delta)^2+t^2}.
 $$
 
-At fixed nonzero $\delta$, the magnitude decays as $|t|^{-2}$ as $|t|$ grows. Taking classical RH as an input constrains this axial reading of the zeros to $\delta=0$. The three anchors compare the axial intervals and their reflections. To record the zero heights as well, choose a coordinate chart on the outer circle of each transverse section of the revolved body. For $0<u<1$ and $t\in\mathbb R$, set
+At fixed nonzero $\delta$, the magnitude decays as $|t|^{-2}$ as $|t|$ grows. By [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis), every nontrivial zero has $\delta=0$ in this axial coordinate. The three anchors compare the axial intervals and their reflections. To record the zero heights as well, choose a coordinate chart on the outer circle of each transverse section of the revolved body. For $0<u<1$ and $t\in\mathbb R$, set
 
 $$
 q(t)=1-\frac{1}{1/2+it},
