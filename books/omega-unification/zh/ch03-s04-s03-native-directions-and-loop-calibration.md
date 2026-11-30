@@ -433,6 +433,16 @@ $$
 
 短弧上 $g=2\sqrt2\,a+O(a^3)$。若改读有符号的 $i\cdot H_j$ 后再对共轭两种制备平均，间距为 $2u^2v=8a^2+O(a^4)$，本例介于 $0.0393456$ 与 $0.0393458$。前一个实验逐份取得实数，再取绝对值。只返回一个有符号二元结果且其条件均值为 $k\cdot H_n$ 的仪器，在混合两符号后得到零均值。 [旋转计算与包围区间](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285926663)
 
+若仪器的输入轴和输出轴都固定在 $i$，还可以在一次有符号模拟读数前施加已知的原生门字 $F(q)=Lq\bar R$。读数 $i\cdot H_i(F(q))$ 的等效探测轴和输入轴分别是 $\bar L iL$ 和 $\bar R iR$。零个门时两路重合。一个门把两轴分别送到带符号的 $j$ 或 $k$，忽略坐标轴的整体正负后，四种轴对各有 16 个地址。两个门可达全部九种有序坐标轴对，再加门也只能在这些坐标轴间选择。
+
+用两路各自可能的标量值集合之间的最小距离衡量分辨率。令 $G=2u^2v$、$J=2uv^2(1-v)$，取 $0<a<\pi/4$。把两终点代入 $m\cdot H_n(q)$，一个门可达的四对中，同轴的间距均为 $(1-v)G$，异轴的均为 $J$。两个门还可取探测轴 $i$、输入轴 $j$，达到 $G$。其余新增轴对的间距为零或 $2u\min(u^2,v^2)\le G$。于是在首个正零点的包围区间，一个门的最优间距在 $(0.00275927,0.00275928)$，两个门的在 $(0.0393456,0.0393458)$。当每次读数的绝对误差严格小于相应间距的一半时，两路必可区分。在半间距处，两个误差区间恰好相接。 [坐标轴枚举与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286187348)
+
+把输入轴和探测轴都转到斜向，间距还能增大吗？允许任意已配准的单位输入轴 $n$ 和探测轴 $m$，每份制备保留一个有符号的模拟读数 $m\cdot H_n(q)$。在 $0<a<\pi/4$ 时，两路读数集合间最小距离的最大值为
+$$\max\!\left\{\frac{uv(1-t)}{\sqrt{v^2+t^2}},\,2u^2v\sqrt{1+(1-v)^2}\right\}.$$
+上文的平面输入配探测轴 $k$ 达到第一项。输入取 $j$、探测轴平行于 $i+(1-v)j$ 达到第二项，此时每条路线的两种隐藏符号给出同一个有符号读数。两种最优设置只在 $0.495928<v_*<0.495930$ 处交换一次。$v>v_*$ 时平面输入占优，首个正零点纵标便落在这一侧，半间距约为 $0.0991812$。
+
+为何这两种设置已经足够？把两组读数记为 $b_0\pm b_1$ 和 $d_0\pm d_1$。选取较接近的一对符号，间距至多为 $\max(|b_0-d_0|,\big||b_1|-|d_1|\big|)$。两路旋转对隐藏符号的偶部之差，其算子范数给出上式第二项。奇部提出 $u$ 后，两条从水平面到竖轴的行向量为 $w=(-v,1)$ 和 $z=(-v,t)$。取 $\lambda=-w\cdot z/\|z\|^2\in[0,1]$，$w+\lambda z$ 的范数取得最小值 $|\det(w,z)|/\|z\|$，同一旋转组合的另一块范数至多等于它。交换两路所得分母为 $\|w\|\ge\|z\|$，所以上式第一项控制两个奇部幅值之差的绝对值。[分块范数与唯一交点](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286210977)
+
 ### 把两种正交次序拼成闭合矩形 {#ou-native-halfturn-rectangle-flux}
 
 在同一组四个顶点上，可以比较[有序三元补角](#ou-native-ternary-rectangle)、[重复绕圈的时钟](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-fixed-time)和[输运的算术扫描](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)。
