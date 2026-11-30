@@ -751,6 +751,16 @@ Indeed, with $Jx=xi$ and $L_nx=nx$, the real orthogonal projection onto the fibe
 
 For an explicit ambiguity take $p=1$, $r=w+s j$ with $w=uz$ and $s=\sqrt{1-w^2}$. Put $C=(z-wu)/s$ and choose $X>0$, $Y=-XC/u$ so that $X^2+Y^2=1-u^2-C^2$. The positive right-hand side is the squared circle radius above. Both $q=u+Xi+Cj+Yk$ and $q'=u-Xi+Cj-Yk$ give the same ordered overlaps and the same Hopf axis. The $j$ component of that axis is $2(XC+uY)=0$ and its other components are unchanged under the paired sign change. A second measured body axis not parallel to $i$ resolves this ambiguity: two such images determine the full proper rotation by quaternion conjugation. Its two lifts have opposite signs, and the prescribed positive first overlap selects one.
 
+A choice of a few body axes gives a guaranteed inversion margin. At the middle spinor $q$ write $p=q(\cos a+U\sin a)$ and $r=q(\cos b+W\sin b)$, with $U,W$ perpendicular unit imaginary quaternions. For a unit body axis $m$ measure $n_m=qm\bar q$ and form the determinant $\Delta_m$ above with $i$ replaced by $m$. Then
+
+$$
+\Delta_m=m\cdot D,\qquad D=\cos a\sin b\, W-\cos b\sin a\, U .
+$$
+
+Indeed the two terms of the determinant pair $m$ with the imaginary parts of $\bar p r$ and $\bar q(r\bar p)q$. The cross-product terms cancel in their average. In particular $|D|^2=\cos^2a\sin^2b+\cos^2b\sin^2a>0$ on every nondegenerate right junction.
+
+With three orthonormal body axes the largest measured $|\Delta_m|$ is at least $|D|/\sqrt3$. The same margin holds for the four unoriented body diagonals used as native rotor axes, since their mean squared projection is $|D|^2/3$. Both universal factors are sharp. For the coordinate axes take $D$ along a body diagonal, and for the body diagonals take $D$ along a coordinate axis. Such orientations are obtained by rotating $U,W$ together. With the selected Hopf direction known exactly, the norm of the two-row overlap matrix is at most $\sqrt2$ since each row is a projection of a unit endpoint. Errors with Euclidean norm $\eta$ in the two overlaps therefore change the linear solution by at most $\sqrt6\,\eta/|D|$. The determinants used to select the axis can be computed from the endpoints and the measured images $n_m$, without prior knowledge of $q$. This is a conditional error estimate for the overlap readings. Noise in the measured Hopf direction changes the fiber plane as well.
+
 ## Linear readouts of open and closed paths {#ou-linear-right-observers}
 
 `ARGUED` What can a finite-dimensional linear detector preserve under every right replacement? Fix a base axis and consider **closed** routes in the continuous-preparation model. Assume the detector returns a matrix on a fixed complex inner-product space, is invariant under each allowed right replacement, multiplies matrices under concatenation, and returns the identity on a zero-time wait. Assume also that its readings on positive-lift loops tend to the identity as their cost decreases to zero. By the preceding classification its reading depends only on the total cost $t$ and the lift bit $b\in\{0,1\}$. Both bits occur at every $t>0$ by the endpoint reach construction, which allows arbitrarily many legs. The detector has exactly the form
