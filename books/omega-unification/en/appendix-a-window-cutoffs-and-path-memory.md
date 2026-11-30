@@ -37,6 +37,97 @@ $$
 
 Here the unnormalized reading uses the original spectrum's unit total mass. The rejected mass is $O(t)$, so restoring the conditional normalization changes only the higher-order remainder. Substitution of $T$ gives the stated expansion.
 
+## Two-axis readings with positive-ordinate Li weights {#ou-app-li-two-axis}
+
+### The short-time matrix and a moving cutoff {#ou-app-li-two-axis-short-time}
+
+`ARGUED` Keep the order of rotations from the chapter. In a fixed right-handed orthonormal frame, rotate actively about $x$ by $tG_1$, then about $y$ by $tG_2$. In both the shared and independent preparations, each arm has the same marginal law on all positive zero ordinates, with Li weights $n_\gamma/[W(\gamma^2+1/4)]$. The first turn gives the $z$ component $y\sin(tG_1)+z\cos(tG_1)$. The second multiplies this by $\sin(tG_2)$ for the $x$ output and by $\cos(tG_2)$ for the $z$ output. Single-arm terms cancel in the difference, and under independence the expectations of products factor. The shared-minus-independent block is therefore $C(t)=\operatorname{Cov}(f(tG),f(tG))$, where $f(u)=(\sin u,\cos u-1)^{\mathsf T}$. The covariance is invariant under a constant shift of the cosine coordinate. [Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+By [@thm-ou-ch03-imported-rh], $\rho=1/2+i\gamma$, so $\rho(1-\rho)=\gamma^2+1/4$. On the real axis $\eta(1/2)=\sum_{j\ge1}(-1)^{j-1}j^{-1/2}>0$ because each pair of consecutive terms starting with a positive term has positive sum. The identity $\zeta(1/2)=\eta(1/2)/(1-\sqrt2)$ rules out an ordinate of zero. Pairing conjugates in the sum of all coefficients gives $2W=M=2+\gamma_E-\log(4\pi)$. The count $N(X)=\sum_{0<\gamma\le X}n_\gamma$ uses analytic multiplicity and includes the upper endpoint. [Sum of the full-spectrum coefficients](https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Weil/Mertens/IntegratedExplicit/ActualZeroLaplace.lean#L217-L225) · [Riemann–von Mangoldt count](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+Partial summation from $N(X)\sim X\log X/(2\pi)$ gives $0<W<\infty$ and, for sufficiently large $X$,
+
+$$
+\mathbb E[G;G\le X]=O(\log^2 X),\qquad
+\mathbb E[G^2;G\le X]=O(X\log X),\qquad
+\Pr(G>X)=O(\log X/X).
+$$
+
+Write $L=\log(1/t)$. Split at $G=1/t$ and use $|\sin u|\le\min(|u|,1)$ and $|1-\cos u|\le\min(u^2/2,2)$. This gives $\mathbb E|f_1(tG)|=O(tL^2)$ and $\mathbb E|f_2(tG)|=O(tL)$, so the outer product of the means is $o(t)$. On any fixed interval $(u,v]$ with $0<u<v$, the rescaled count $t[N(v/t)-N(u/t)]/L$ tends to $(v-u)/(2\pi)$. Multiplying by the Li weights on such compact intervals, the law of $tG$ divided by $tL/(2\pi W)$ converges weakly there to the density $du/u^2$.
+
+Put $K(u)=f(u)f(u)^{\mathsf T}$. Its entries are $O(u^2)$ near zero and bounded at infinity. The moment and tail bounds above give limiting upper bounds of $O(\delta)$ and $O(1/R)$ for the normalized contributions from $0<u\le\delta$ and $u>R$. Thus the full-spectrum limit is $\int_0^\infty K(u)\,du/u^2$. Both diagonal integrals equal $\pi/2$ by $\int_0^\infty(1-\cos(cu))\,du/u^2=\pi|c|/2$. To obtain this identity, write $1/u^2=\int_0^\infty v e^{-vu}\,dv$ and integrate to get $\int_0^\infty c^2/(v^2+c^2)\,dv$. For $c=0$ the original integral is zero. The off-diagonal numerator is $\sin(2u)/2-\sin u$. Integration by parts gives $\int_0^\infty(\cos(2u)-\cos u)\,du/u$. On $[\epsilon,R]$ change variables in the first cosine integral. The result is the difference between cosine integrals over $[R,2R]$ and $[\epsilon,2\epsilon]$, which tend to $0$ and $\log 2$, respectively.
+
+The counting remainder gives the $O(1/L)$ error used in the chapter. Take $N_*(x)=x[\log(x/(2\pi))-1]/(2\pi)$. For an entry $k$ of $K$, replacing $(\gamma^2+1/4)^{-1}$ by $\gamma^{-2}$ costs $O(t^2)$ in the sum, since $|k(t\gamma)|\ll t^2\gamma^2$ and $\sum n_\gamma/\gamma^2<\infty$. Apply Stieltjes integration by parts to $k(tx)/x^2$. Its derivative is $O(t^2/x)$ for $x\le1/t$ and $O(t/x^2+x^{-3})$ for $x>1/t$. Since $N-N_*$ is $O(x(1+|\log x|))$ near zero and $O(\log(2+x))$ for $x\ge1$, the endpoint terms vanish and the remainder contributes $O(t^2L^2)$. After the change of variables $u=tx$, the main integral is
+
+$$
+\frac{t}{2\pi W}\left[
+L\int_0^\infty k(u)\frac{du}{u^2}
++\int_0^\infty k(u)\log\!\frac{u}{2\pi}\frac{du}{u^2}
+\right].
+$$
+
+Both integrals converge absolutely. The outer product of the means is $o(t)$, which gives the stated error after centering. The limiting matrix has eigenvectors $(1,-1)$ and $(1,1)$ with positive eigenvalues. The equal-tick covariance is positive semidefinite, so the matrix limit gives the leading coefficients of both singular values.
+
+Suppose $G\le B(t)$ has positive mass and write $C_{B(t)}(t)$ for the conditional covariance. If $tB(t)\to\beta\in(0,\infty]$, the accepted mass tends to one and centering still contributes a lower-order term. For finite $\beta$, bound the mass near the moving endpoint by using fixed endpoints on both sides of $\beta$. The limit density has no atom there. With the endpoint bounds above, this gives
+
+$$
+\frac{C_{B(t)}(t)}{tL/(2\pi W)}\ \longrightarrow\
+\int_0^\beta K(u)\,\frac{du}{u^2}.
+$$
+
+If $tB(t)\to0$ and $B(t)\to\infty$, chord length is at most the turning angle, so $\|C_{B(t)}(t)\|_{\rm op}\le t^2\mathbb E[G^2\mid G\le B(t)]$. After division by $tL$ the bound is $O(tB(t)\log B(t)/L)=o(1)$. Along bounded subsequences of $B(t)$, use $t^2B(t)^2$ directly. These two cases cover the subsequences of any cutoff with $tB(t)\to0$ and give the $O(t^2)$ bound for a fixed nonempty window.
+
+Put $H_\beta(c)=\int_0^\beta(1-\cos(cu))\,du/u^2$. For finite positive $\beta$ the difference between the two diagonal entries is $H_\beta(2)-2H_\beta(1)>0$, since $H_\beta(c)/c=\int_0^{c\beta}(1-\cos v)\,dv/v^2$ is strictly increasing for $c>0$. The full-spectrum diagonal entries are equal. If $tB(t)$ fails to tend to infinity, there is a subsequence tending to a finite $\beta$. A zero limit gives a zero block and a finite positive limit gives unequal diagonals. This proves that recovery of the full matrix requires $tB(t)\to\infty$.
+
+**A worked example with a two-ordinate window.** Take $B=23$. For the numerical application to the actual zero spectrum, assume that $0<\gamma\le23$ contains exactly two distinct ordinates, $\gamma_1\in[14.134724,14.134726]$ and $\gamma_2\in[21.022039,21.022041]$, each of analytic multiplicity one, so $N(23)=2$. The pinned list of 128 ordinates gives $14.134725142,21.022039639,25.010857580$ as its first three numerical reference values. Independent certification of the input enclosures, multiplicities and complete count through $23$ remains required. [Pinned ordinate list](https://github.com/the-omega-institute/trureturing-books/blob/de2ec22e3d515d123705fb04cd313e2ebd3645da/books/omega-unification/films/two-quaternion-clocks/data/zeros.json)
+
+For any two-point Li-weighted window with unit multiplicities, the conditional probability of the first height is $p=(\gamma_2^2+1/4)/(\gamma_1^2+\gamma_2^2+1/2)$ (using the interval centers, $p\approx0.6885156$). Write $d=f(t\gamma_2)-f(t\gamma_1)$. The block is $C_B(t)=p(1-p)dd^{\mathsf T}$. Under the stated input enclosures, at $t=1/32$ both angles are in the first quadrant and $d_1>0>d_2$, so $C_{12}$ is negative. At $t=1/8$ both are in the second quadrant and $d_1,d_2<0$, so $C_{12}$ is positive. Interval arithmetic conditional on the stated inputs gives $-0.0044069<C_{12}<-0.0044067$ and $0.0709476<C_{12}<0.0709480$, respectively. To reproduce the bounds, evaluate the degree-23 Taylor polynomials for sine and cosine at the central angles and use error radius $t10^{-6}+3^{24}/24!$ before interval multiplication in $p(1-p)d_1d_2$. The signed cross term can thus change sign as the tick varies. Independently of these numerical inputs, every fixed nonempty window gives a zero limit in the short-time normalization.
+
+### Half the log of prime $2$ and two counting controls {#ou-app-li-two-axis-prime-two}
+
+`ARGUED` Write $F(y)=\mathbb E\cos(yG)$ and $S(y)=\mathbb E\sin(yG)$. Both series converge absolutely and uniformly on the real axis. Pairing conjugate zeros in the integrated explicit formula gives, for $y>0$,
+
+$$
+M e^{y/2}F(y)=U(e^y)-\log(2\pi)+\mathrm{trivialT}(y),\qquad
+\mathrm{trivialT}(y)=\sum_{j\ge1}\frac{e^{-2jy}}{2j(2j+1)}.
+$$
+
+The trivial-zero series and every differentiated series converge uniformly on compact subintervals of $y>0$. In $U(x)$ the hinge $(x-n)_+$ has coefficient $\Lambda(n)/n$. With $a=\log 2$, the right derivative of $U(e^y)$ minus its left derivative at $a$ is $2\Lambda(2)/2=\log 2$. Hence $F$ is continuous and analytic on each side near $a$, with derivative jump $J=\log 2/(M\sqrt2)$. Near $a/2$ it is analytic, since $1<e^y<2$ there. [Local prime-power recovery](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery) · [Integrated explicit formula](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)
+
+Use the Hilbert kernel $1/[\pi(x-u)]$. With this sign convention it sends positive-frequency cosines to sines. Since $F$ is bounded and Lipschitz near $x$ and $b$, the increment has the representation
+
+$$
+S(x)-S(b)=\frac1\pi\operatorname{PV}\int_{\mathbb R}
+F(u)\left(\frac1{x-u}-\frac1{b-u}\right)du .
+$$
+
+To prove it, first replace $1/(\pi v)$ by $q_\varepsilon(v)=v/[\pi(v^2+\varepsilon^2)]$. The difference of kernels is absolutely integrable, so the cosines in $F$ may be integrated term by term. The Fourier integral of the Cauchy kernel gives $\int_{\mathbb R}q_\varepsilon(v)\sin(\gamma v)\,dv=e^{-\varepsilon\gamma}$ as a symmetric improper integral for $\gamma>0$. The result is a sum of sine increments damped by $e^{-\varepsilon\gamma}$. As $\varepsilon$ decreases to zero, the total probability bounds that series. Around each kernel center, subtract the local value of $F$ and use its Lipschitz bound. At infinity the kernel difference is $O(|x-b|/u^2)$. The limit gives the stated principal value.
+
+Extract the hinge $Jv_+\mathbf1_{|v|<r}$ from $F(a+v)$, with $r>0$ small enough to isolate the log of $2$. The local remainder is $C^{1,1}$ because its one-sided first derivatives agree at $a$ and its one-sided second derivatives are bounded nearby. After multiplication by a smooth cutoff, the Hilbert integral of the compactly supported $C^{1,1}$ function $g$ is $\pi^{-1}\int_0^\infty[g(x-v)-g(x+v)]\,dv/v$. The Lipschitz bound on $g'$ permits differentiation inside the integral and gives a continuous derivative. The remaining part is supported away from the local kernel center and its differentiated kernel is integrable at infinity, giving a $C^1$ increment. At $x=a+d$ the hinge contributes
+
+$$
+\frac{J}{\pi}\operatorname{PV}\int_0^r \frac{v}{d-v}\,dv
+=\frac{J}{\pi}\bigl[-r+d(\log|d|-\log|r-d|)\bigr].
+$$
+
+Thus $S(a+d)-(J/\pi)d\log|d|$ is locally $C^1$. The same local argument with the analytic $F$ near $t_0=a/2$ gives $S\in C^1$ there. In the projection difference $C_{12}(t)=S(2t)/2-S(t)F(t)$ only the doubled argument meets the hinge. Substituting $d=2h$ gives the positive coefficient $\kappa=J/\pi$. The additional term $(J/\pi)h\log 2$ belongs to the $C^1$ remainder.
+
+For the counting controls, put $\bar N(x)=x[\log(x/(2\pi))-1]/(2\pi)+7/8$. The continuous control uses $d\bar N(x)$ for $x>2\pi$. The discrete control uses the positive midpoint ordinates on the increasing branch defined by $\bar N(g_j)=j-1/2$ for $j\ge1$. Multiply each by $(x^2+1/4)^{-1}$ and normalize separately to a probability measure. Both counts have the same leading term as the actual count, so both give the same short-time matrix coefficient when the normalization uses their own mass $W$.
+
+For the continuous control, the time derivative of the complex phase mean is an oscillatory integral. Up to constant factors its amplitude is $A(x)=x\bar N'(x)/(x^2+1/4)$. Since $A(x)\to0$ and $A'(x)=O(\log x/x^2)$, integration by parts against $e^{itx}$ gives uniform convergence of the derivative integral on compact time intervals away from zero.
+
+For the discrete control, let $g=\bar N^{-1}$ on the increasing branch. Up to constant factors the differentiated sum is $\sum_{j\ge1}b_t(j-1/2)$ with $b_t(u)=g(u)e^{it g(u)}/(g(u)^2+1/4)$. Changing variables $x=g(u)$ in the corresponding integral gives the continuous derivative integral, with a smooth contribution from the finite difference at the lower endpoint. For $x=g(u)$, $g'=2\pi/\log(x/(2\pi))$ gives $g^{(j)}=O(x^{1-j}/\log^{j+1}x)$ for $j=2,3,4$. The chain rule on bounded time intervals gives $b_t'\to0$ and $b_t^{(4)}=O(1/(x\log^4 x))$, both uniformly in time. A third-order Taylor expansion about the midpoint of each unit interval gives the integral minus its midpoint value as $1/24$ times the change in the first derivative from endpoint to endpoint, with an error bounded by a constant times the supremum of $|b_t^{(4)}|$ on the cell. The derivative terms telescope, leaving only boundary values. The fourth-derivative errors have summable tails by $du=\bar N'(x)\,dx$ and $\int^\infty dx/(x\log^3 x)<\infty$. The differentiated sum therefore converges uniformly on compact time intervals away from zero, and the original phase sum converges absolutely and uniformly. Thus $F,S$ for both counting controls are $C^1$ near $t_0$ and $2t_0$, and their $C_{12}$ is $C^1$ near $t_0$.
+
+**A two-scale reading.** For $h>0$ form the centered slope $D(h)=[C_{12}(t_0+h)-C_{12}(t_0-h)]/(2h)$. For the full actual spectrum, $D(h)-D(2h)\to-\kappa\log 2\approx-2.3411258354$ because the two slopes of the smooth remainder approach the same derivative. The limit is zero for both counting controls. For example, the local hinge alone, with $r=0.1$ and $4h<r$, gives
+
+$$
+-\kappa\log 2+\frac{\kappa}{2}\log\!\frac{r^2-16h^2}{r^2-4h^2}.
+$$
+
+At $h=2^{-8},2^{-12}$ this contribution is approximately $-2.37252810,-2.34124663$, respectively. The full finite-step reading also contains the difference between the two slopes of the smooth remainder.
+
+If the actual spectrum is restricted to $G\le T$ and renormalized, let $\tau_T=\Pr(G>T)$ be the omitted mass. Each sine or cosine mean changes by at most $2\tau_T$, giving a single $C_{12}$ error at most $5\tau_T$. If each signed projection difference also has absolute readout error at most $\varepsilon$, the total error in $D(h)-D(2h)$ is at most $3(5\tau_T+\varepsilon)/(2h)$. Taking $T=h^{-2}$ and $\varepsilon=o(h)$ suffices for this bound to vanish, since $\tau_T=O(\log T/T)$. To distinguish the two spectra at a fixed nonzero $h$, enclose each finite-step reading using certified ordinate intervals or intervals for the midpoint roots plus an explicit tail bound, and test whether the intervals are disjoint. Implementing the comparison with the discrete hexagram gates or a physical instrument also requires reachability of the rotations, both joint preparations, and calibration of the signed projection.
+
 ## Zero Heights for Individual Native Words {#ou-s3-native-single-word-zero-height-proof}
 
 `ARGUED` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Draw one positive zero ordinate $0<\gamma\le T$ with equal weight per analytic multiplicity and use it for the entire route. The unrounded rational pair and the fixed rounded pair use the same first-prime phase $x=\gamma\log 2/(2\pi)\bmod 1$. Write $\nu_T$ for its law. At step $j$, starting with $j=0$, select $g$ when $\cos(2\pi 2^j x)\ge0$ and $h$ when it is negative. [Binary selection of the same-clock loops](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)

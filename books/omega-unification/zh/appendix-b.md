@@ -939,11 +939,11 @@ $$
 
 ## B.3 双座交互实验室与全书九幅静态图索引 {#sec-ou-appb-media-map}
 
-本书配有两座五卡联动的交互三维与数值实验室——**`OMEGA//UNIFY`**（目录标识 `behrend-unification-lab`）与跨栈桥接收官工作台 **`OMEGA//UNIFY-BRIDGE`**（目录标识 `omega-unification-taiji-hexagram-rh-bridge-lab`）——以及 **9 幅双语定制语义静态图**（由 `books/omega-unification/figures/` 下的脚本按主题与印刷版统一配色角色生成：绿色与蓝色保留给 Lean 核验与零公理内核、紫色标记书面证明与精确证书及已证锐障、琥珀色标记当前模型选择、红色严格保留给开放前沿）。下表先列出两座交互实验室全部十张实验卡的部署位置与操控对象：
+本书配有两座交互三维与数值实验室——**`OMEGA//UNIFY`**（目录标识 `behrend-unification-lab`）与跨栈桥接收官工作台 **`OMEGA//UNIFY-BRIDGE`**（目录标识 `omega-unification-taiji-hexagram-rh-bridge-lab`）——以及 **9 幅双语定制语义静态图**（由 `books/omega-unification/figures/` 下的脚本按主题与印刷版统一配色角色生成：绿色与蓝色保留给 Lean 核验与零公理内核、紫色标记书面证明与精确证书及已证锐障、琥珀色标记当前模型选择、红色严格保留给开放前沿）。下表先列出两座交互实验室各张实验卡的部署位置与操控对象：
 
 | 实验室代号与实验卡 ID | 核心实验对象与实时读数 | 正文嵌入章 | 综合工作台入口 |
 | :--- | :--- | :---: | :---: |
-| **`OMEGA//UNIFY`** · `shell-clocks` | 十九点贝伦德球壳（$r^2 = 867$，底层 135 原边）三维分布、选定弦类弧与双四元数时钟相位联动 | [第一章](ch01-behrend-shell-and-frequencies.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |
+| **`OMEGA//UNIFY`** · `shell-clocks` · `closest-pair` | 十九点贝伦德球壳（$r^2 = 867$，底层 135 原边）的弦类与双钟相位。最近点对卡比较三颗完整对角壳的最短平方弦长 | [第一章](ch01-behrend-shell-and-frequencies.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `three-gen-gap` | 五种荷质量谱随双钟角滑动，实时对比站点方差分界 $T$、固定分界 $9$ 与全环面三轻模共同谱隙 $(8.685, 9.6)$ | [第七章](ch07-chiral-three-generations.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `clock-bands` | 共同算术钟前六项约束下的三高度带 $B$ 谱权浓缩（$>99.931\%$）与第七项 35 位码分离 | [第十二章](ch12-shared-arithmetic-clock.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `winding-ladder` | 529 面双钟作用的 $19 \to 21 \to 27 \to 31 \to 36 \to 105$ 绕数阶梯与单调权 $> 1/4$ 能隙 | [第十三章](ch13-winding-ladder-and-joint-vacuum.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |

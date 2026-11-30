@@ -37,6 +37,97 @@ $$
 
 这里“未归一化”指仍以原谱的总概率为一。截断所损失的质量为 $O(t)$，恢复条件归一化只改变高阶余项。代入 $T$ 并展开即得所列结论。
 
+## 正高度 Li 权的双轴读数 {#ou-app-li-two-axis}
+
+### 短时矩阵与移动截止 {#ou-app-li-two-axis-short-time}
+
+`ARGUED` 沿用前文的旋转顺序。在固定右手正交标架中，先主动绕 $x$ 轴转 $tG_1$，再绕 $y$ 轴转 $tG_2$。共用与独立抽样下，各臂的边缘律均为全体正零点纵坐标的 Li 权 $n_\gamma/[W(\gamma^2+1/4)]$。第一步的 $z$ 分量是 $y\sin(tG_1)+z\cos(tG_1)$，再乘 $\sin(tG_2)$ 或 $\cos(tG_2)$ 便得到进入输出 $x$ 或 $z$ 的项。单臂项在相减时抵消，独立抽样使乘积的期望分解。因此共用减独立的子块为 $C(t)=\operatorname{Cov}(f(tG),f(tG))$，其中 $f(u)=(\sin u,\cos u-1)^{\mathsf T}$。把余弦坐标平移一个常数，协方差保持原值。[素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+由 [@thm-ou-ch03-imported-rh]，$\rho=1/2+i\gamma$，于是 $\rho(1-\rho)=\gamma^2+1/4$。在实轴上，$\eta(1/2)=\sum_{j\ge1}(-1)^{j-1}j^{-1/2}>0$，因为交错级数的前两项之和为正且后续成对项亦为正。由 $\zeta(1/2)=\eta(1/2)/(1-\sqrt2)$ 排除零高度。共轭配对和全谱求和给出 $2W=M=2+\gamma_E-\log(4\pi)$。以下计数 $N(X)=\sum_{0<\gamma\le X}n_\gamma$ 始终包含解析重数与上端点。[全谱系数和](https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Weil/Mertens/IntegratedExplicit/ActualZeroLaplace.lean#L217-L225) · [黎曼–冯·曼戈尔特计数](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+由 $N(X)\sim X\log X/(2\pi)$ 部分求和，得到 $0<W<\infty$，并对充分大的 $X$ 有
+
+$$
+\mathbb E[G;G\le X]=O(\log^2 X),\qquad
+\mathbb E[G^2;G\le X]=O(X\log X),\qquad
+\Pr(G>X)=O(\log X/X).
+$$
+
+取 $L=\log(1/t)$。用 $|\sin u|\le\min(|u|,1)$、$|1-\cos u|\le\min(u^2/2,2)$ 在 $G=1/t$ 处分开求和，可得 $\mathbb E|f_1(tG)|=O(tL^2)$、$\mathbb E|f_2(tG)|=O(tL)$，因而中心化的均值外积为 $o(t)$。在任一固定区间 $(u,v]$（$0<u<v$）上，$t[N(v/t)-N(u/t)]/L\to(v-u)/(2\pi)$。在这样的紧区间内乘以 Li 权后，$tG$ 的分布除以 $tL/(2\pi W)$，弱收敛到密度 $du/u^2$。
+
+写 $K(u)=f(u)f(u)^{\mathsf T}$。它在零附近逐项为 $O(u^2)$，在无穷端有界。借助上述矩与尾质量界，归一化后 $0<u\le\delta$ 的贡献的极限上界为 $O(\delta)$，$u>R$ 的为 $O(1/R)$。因此全谱极限为 $\int_0^\infty K(u)\,du/u^2$。由 $\int_0^\infty(1-\cos(cu))\,du/u^2=\pi|c|/2$ 得两条对角积分均为 $\pi/2$。这个积分恒等式可将 $1/u^2$ 写作 $\int_0^\infty v e^{-vu}\,dv$，再积分得到 $\int_0^\infty c^2/(v^2+c^2)\,dv$（$c=0$ 时原积分为零）。非对角元的分子为 $\sin(2u)/2-\sin u$。分部积分后得到 $\int_0^\infty(\cos(2u)-\cos u)\,du/u$。在 $[\epsilon,R]$ 上换元，差化为 $[R,2R]$ 与 $[\epsilon,2\epsilon]$ 上两段余弦积分之差，分别趋于 $0$ 与 $\log 2$。
+
+计数余项还给出正文所用的 $O(1/L)$。取 $N_*(x)=x[\log(x/(2\pi))-1]/(2\pi)$。对 $K$ 的任一元素 $k$，以 $\gamma^{-2}$ 代替 $(\gamma^2+1/4)^{-1}$ 的总误差是 $O(t^2)$，因为 $|k(t\gamma)|\ll t^2\gamma^2$ 且 $\sum n_\gamma/\gamma^2<\infty$。对 $k(tx)/x^2$ 作 Stieltjes 分部积分。其导数在 $x\le 1/t$ 为 $O(t^2/x)$，在 $x>1/t$ 为 $O(t/x^2+x^{-3})$。由于 $N-N_*$ 在原点为 $O(x(1+|\log x|))$，在 $x\ge1$ 为 $O(\log(2+x))$，两个端点项消失，余项积分为 $O(t^2L^2)$。主项积分由 $u=tx$ 化为
+
+$$
+\frac{t}{2\pi W}\left[
+L\int_0^\infty k(u)\frac{du}{u^2}
++\int_0^\infty k(u)\log\!\frac{u}{2\pi}\frac{du}{u^2}
+\right].
+$$
+
+两积分均绝对收敛。中心化时减去均值外积，该项为 $o(t)$，因此得到上述误差阶。极限矩阵的特征方向 $(1,-1)$、$(1,1)$ 对应两个正特征值。等刻度的协方差半正定，矩阵极限给出两个奇异值的首阶系数。
+
+设截止窗 $G\le B(t)$ 有正质量，记其条件协方差为 $C_{B(t)}(t)$。若 $tB(t)\to\beta\in(0,\infty]$，则接受质量趋于一，中心化仍是低阶项。有限 $\beta$ 时，可用 $\beta$ 两侧紧邻的固定端点夹住移动端点附近的质量。由极限密度在 $\beta$ 无原子，并用上述端点界，有
+
+$$
+\frac{C_{B(t)}(t)}{tL/(2\pi W)}\ \longrightarrow\
+\int_0^\beta K(u)\,\frac{du}{u^2}.
+$$
+
+若 $tB(t)\to0$ 且 $B(t)\to\infty$，弦长不超过转角给出 $\|C_{B(t)}(t)\|_{\rm op}\le t^2\mathbb E[G^2\mid G\le B(t)]$，除以 $tL$ 后为 $O(tB(t)\log B(t)/L)=o(1)$。对 $B(t)$ 有界的子列可直接用 $t^2 B(t)^2$ 控制。用这两种情形处理任意子列，即得 $\beta=0$ 的零极限及固定非空窗的 $O(t^2)$ 界。
+
+令 $H_\beta(c)=\int_0^\beta(1-\cos(cu))\,du/u^2$。有限正 $\beta$ 的两对角元之差为 $H_\beta(2)-2H_\beta(1)>0$，因为 $H_\beta(c)/c=\int_0^{c\beta}(1-\cos v)\,dv/v^2$ 在 $c>0$ 上严格递增。全谱两对角元相同。若 $tB(t)$ 不趋于无穷，它就有一条趋于有限 $\beta$ 的子列。零极限给零块，有限正极限给不等的对角元，故只有 $tB(t)\to\infty$ 能恢复全谱矩阵。
+
+**双纵坐标窗的算例。** 取 $B=23$。将算例应用于实际零点谱时，假定 $0<\gamma\le23$ 内恰有两个不同的纵坐标 $\gamma_1\in[14.134724,14.134726]$、$\gamma_2\in[21.022039,21.022041]$，解析重数均为一，故 $N(23)=2$。固定版本的 128 项纵坐标表给出的前三个数值参考为 $14.134725142,21.022039639,25.010857580$。上述输入包围区间、重数以及截至 $23$ 的完整计数仍需独立认证。[固定版本的纵坐标表](https://github.com/the-omega-institute/trureturing-books/blob/de2ec22e3d515d123705fb04cd313e2ebd3645da/books/omega-unification/films/two-quaternion-clocks/data/zeros.json)
+
+对任意如此取 Li 权且重数均为一的双点窗，第一高度的条件概率为 $p=(\gamma_2^2+1/4)/(\gamma_1^2+\gamma_2^2+1/2)$（用区间中心计算得 $p\approx0.6885156$）。写 $d=f(t\gamma_2)-f(t\gamma_1)$，则 $C_B(t)=p(1-p)dd^{\mathsf T}$。在上述输入区间内，当 $t=1/32$，两个转角在第一象限，$d_1>0>d_2$，所以 $C_{12}$ 为负。当 $t=1/8$，两个转角在第二象限，$d_1,d_2<0$，所以 $C_{12}$ 为正。以所述输入为条件作区间运算，分别得到 $-0.0044069<C_{12}<-0.0044067$ 和 $0.0709476<C_{12}<0.0709480$。可在各中心转角用 23 阶 Taylor 多项式计算正弦与余弦，误差半宽取 $t10^{-6}+3^{24}/24!$，再代入 $p(1-p)d_1d_2$ 做区间乘法。因此有向交叉项可随刻度改变符号。任意固定非空窗在短时归一化下均趋于零，这一结论与本算例的数值输入无关。
+
+### 素数 $2$ 的半时滞与两种计数对照 {#ou-app-li-two-axis-prime-two}
+
+`ARGUED` 写 $F(y)=\mathbb E\cos(yG)$、$S(y)=\mathbb E\sin(yG)$。两级数在实轴上一致绝对收敛。对 $y>0$，在积分显式公式中合并共轭项，得到
+
+$$
+M e^{y/2}F(y)=U(e^y)-\log(2\pi)+\mathrm{trivialT}(y),\qquad
+\mathrm{trivialT}(y)=\sum_{j\ge1}\frac{e^{-2jy}}{2j(2j+1)}.
+$$
+
+平凡零项及其各阶导数在 $y>0$ 的紧区间上一致收敛。在局部恢复公式中，$U$ 的铰链项 $(x-n)_+$ 的系数为 $\Lambda(n)/n$。令 $a=\log 2$。在 $a$ 处，$U(e^y)$ 的右导数减左导数为 $2\Lambda(2)/2=\log 2$。于是 $F$ 连续且在 $a$ 两边分别解析，导数跃量为 $J=\log 2/(M\sqrt2)$。在 $a/2$ 的邻域，因 $1<e^y<2$，$F$ 解析。[局部素数幂恢复](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery) · [积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)
+
+Hilbert 核取 $1/[\pi(x-u)]$，在这一符号约定下正频率的余弦转为正弦。由于 $F$ 有界，在 $x,b$ 附近又满足 Lipschitz 条件，可使用增量形式
+
+$$
+S(x)-S(b)=\frac1\pi\operatorname{PV}\int_{\mathbb R}
+F(u)\left(\frac1{x-u}-\frac1{b-u}\right)du .
+$$
+
+为证此式，先将 $1/(\pi v)$ 换成 $q_\varepsilon(v)=v/[\pi(v^2+\varepsilon^2)]$。核差绝对可积，故可对 $F$ 中的余弦逐项积分。由 Cauchy 核的傅里叶积分，$\int_{\mathbb R}q_\varepsilon(v)\sin(\gamma v)\,dv=e^{-\varepsilon\gamma}$（对称广义积分，$\gamma>0$）。于是结果为各项按 $e^{-\varepsilon\gamma}$ 阻尼的正弦增量。令 $\varepsilon\downarrow0$，右侧级数由概率总质量控制。在两个核中心分别减去当地的 $F$ 值，用局部 Lipschitz 界控制奇点，远处用 $O(|x-b|/u^2)$ 的核差，得到所写主值。
+
+在 $a$ 附近从 $F(a+v)$ 取出 $Jv_+\mathbf1_{|v|<r}$，取 $r>0$ 足够小，只覆盖 $2$ 的对数。剩余函数在 $a$ 邻域为 $C^{1,1}$，因为两侧一阶导接合且二阶导有界。乘光滑截取后，对紧支撑的 $C^{1,1}$ 函数 $g$，Hilbert 积分可写成 $\pi^{-1}\int_0^\infty[g(x-v)-g(x+v)]\,dv/v$。由 $g'$ 的 Lipschitz 界，可在积分内求导得到连续导数。截取之外的部分远离核中心，其核导数在无穷端绝对可积，亦给 $C^1$ 增量。铰链部分在 $x=a+d$ 的主值为
+
+$$
+\frac{J}{\pi}\operatorname{PV}\int_0^r \frac{v}{d-v}\,dv
+=\frac{J}{\pi}\bigl[-r+d(\log|d|-\log|r-d|)\bigr].
+$$
+
+所以 $S(a+d)-(J/\pi)d\log|d|$ 局部为 $C^1$。在 $t_0=a/2$ 附近对解析的 $F$ 用同一局部论证，得 $S$ 也为 $C^1$。投影差 $C_{12}(t)=S(2t)/2-S(t)F(t)$ 在 $d=2h$ 处只从倍频项取得奇性。于是所求系数 $\kappa=J/\pi$ 为正，附带的 $(J/\pi)h\log 2$ 并入 $C^1$ 余项。
+
+计数对照取 $\bar N(x)=x[\log(x/(2\pi))-1]/(2\pi)+7/8$。连续对照在 $x>2\pi$ 用 $d\bar N(x)$，离散对照取上升支上满足 $\bar N(g_j)=j-1/2$ 的正中点（$j\ge1$）。两者各乘 $(x^2+1/4)^{-1}$ 后归一化为概率，计数的主项与实际谱相同，所以各自以本身的质量 $W$ 归一化时，仍有同一个短时矩阵系数。
+
+对连续对照，其复相位均值的时间导数由振荡积分给出，除去常数因子的振幅为 $A(x)=x\bar N'(x)/(x^2+1/4)$。由于 $A(x)\to0$ 且 $A'(x)=O(\log x/x^2)$，对 $e^{itx}$ 分部积分，导数积分在任一远离零的紧时间区间上一致收敛。
+
+对离散对照，令 $g=\bar N^{-1}$ 取上升支。除去常数因子，导数和为 $\sum_{j\ge1}b_t(j-1/2)$，其中 $b_t(u)=g(u)e^{it g(u)}/(g(u)^2+1/4)$。对应的积分经 $x=g(u)$ 换元就是连续对照的导数积分，低端的有限差异光滑。写 $x=g(u)$，由 $g'=2\pi/\log(x/(2\pi))$ 得 $g^{(j)}=O(x^{1-j}/\log^{j+1}x)$（$j=2,3,4$）。对有界时间区间，复合求导给出 $b_t'\to0$、$b_t^{(4)}=O(1/(x\log^4 x))$，二者皆对时间一致。在每个单位区间上，围绕中点作三阶 Taylor 展开，积分与中点值之差是两端一阶导数之差的 $1/24$，再加一个由区间内 $\sup|b_t^{(4)}|$ 控制的误差。求和时一阶导数项相消，只剩边界项。四阶误差的尾和可由换元 $du=\bar N'(x)\,dx$ 后的 $\int^\infty dx/(x\log^3 x)$ 控制。于是导数和在任一远离零的紧时间区间一致收敛，原相位和绝对一致收敛。因此两种计数对照的 $F,S$ 在 $t_0$ 与 $2t_0$ 附近都是 $C^1$，相应的 $C_{12}$ 在 $t_0$ 也是 $C^1$。
+
+**双尺度读数。** 对 $h>0$ 取中心割线 $D(h)=[C_{12}(t_0+h)-C_{12}(t_0-h)]/(2h)$。实际全谱给 $D(h)-D(2h)\to-\kappa\log 2\approx-2.3411258354$，因为光滑余项的两条割线趋于同一个导数。两种计数对照的极限均为零。例如只计算上式的局部铰链贡献，取 $r=0.1$、$4h<r$，得到
+
+$$
+-\kappa\log 2+\frac{\kappa}{2}\log\!\frac{r^2-16h^2}{r^2-4h^2}.
+$$
+
+当 $h=2^{-8},2^{-12}$ 时，这一项约为 $-2.37252810,-2.34124663$。完整有限步长读数还含有光滑余项的两条割线之差。
+
+若把实际谱限制到 $G\le T$ 后重新归一化，设遗漏质量为 $\tau_T=\Pr(G>T)$。每个正弦或余弦均值的误差至多 $2\tau_T$，故单次 $C_{12}$ 的误差至多 $5\tau_T$。若每次有向投影差另有绝对读数误差上界 $\varepsilon$，则 $D(h)-D(2h)$ 的总误差至多 $3(5\tau_T+\varepsilon)/(2h)$。取 $T=h^{-2}$ 与 $\varepsilon=o(h)$ 足以使这个上界趋于零，因为 $\tau_T=O(\log T/T)$。若要在固定非零 $h$ 处分辨两条谱，可用认证的纵坐标区间或计数中点根区间，加上显式的尾界，分别包住各自的有限步长读数，再检验所得区间是否相交。若要把这个比较交给离散卦门或实际仪器，还需给出旋转可达性、两种联合制备和有向投影的标定。
+
 ## 单条门词的零点高度门槛 {#ou-s3-native-single-word-zero-height-proof}
 
 `ARGUED` 由 [@thm-ou-ch03-imported-rh]，按解析重数等权抽取一个正零点纵坐标 $0<\gamma\le T$，整条路线共用这个纵坐标。未圆滑的有理闭路对与已固定的圆角闭路对使用相同的首素数相位 $x=\gamma\log 2/(2\pi)\bmod 1$，记其分布为 $\nu_T$。第 $j$ 步从 $j=0$ 起计，$\cos(2\pi 2^j x)\ge0$ 时选 $g$，为负时选 $h$。[同钟闭路的二元选择](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)

@@ -88,6 +88,26 @@ $$
 
 每次纯旋转都是等距变换。两种制备在平均有向投影上能够给出的最大差异就是 $\Delta(s,t)$。这里的连续相位钟有自己的旋转标定，原生六十四卦门的方向字典则由其离散旋子给出。若用原生指令实现这里的两步旋转并用于物理读钟，还须另行确定可达性、制备规则与读出标定。[原生门能检验哪些方向？](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-four-leg-native-axes)
 
+**短时读数需要多高的零点？** 让两臂同刻度 $s=t$，取全体正高度的第一 Li 权。由 [@thm-ou-ch03-imported-rh]，非平凡零点在临界线上。记 $W=\sum_{\gamma>0}n_\gamma/(\gamma^2+1/4)$，每个不同高度的概率为 $n_\gamma/[W(\gamma^2+1/4)]$，其中 $n_\gamma$ 为解析重数。这一边缘律和前述共用、独立两种抽样规则共同规定了此处的连续时钟（`MODEL`）。令 $C(t)$ 为 $D_{t,t}$ 在输出 $(x,z)$、输入 $(y,z)$ 上的子块，两侧均按正弦、余弦排序。
+
+`ARGUED` 缩短刻度时，任意固定非空高度窗给出 $O(t^2)$ 的矩阵差。全谱中，高度约为 $1/t$ 的零点仍能转过有限的角，其质量决定了较大的读数尺度。令 $L=\log(1/t)$，则逐项有
+
+$$
+\frac{C(t)}{tL/(2\pi W)}
+=\begin{pmatrix}\pi/2&-\log 2\\-\log 2&\pi/2\end{pmatrix}+O(1/L).
+$$
+
+两个奇异值在同一尺度上的系数分别为 $\pi/2+\log 2$ 和 $\pi/2-\log 2$。取源向量 $(0,1,-1)/\sqrt2$ 与分析轴 $(1,0,-1)/\sqrt2$，便得到 $\Delta(t,t)$ 的首阶系数 $\pi/2+\log 2$。若每臂只接受 $G\le B(t)$ 并按接受质量归一化，同一归一化下恢复完整矩阵的充要条件是 $tB(t)\to\infty$。若 $tB(t)\to\beta\in(0,\infty)$，极限保留相位 $0\le u\le\beta$ 的积分，而且第一个对角元严格大于第二个。若 $tB(t)\to0$，极限为零。[计数缩放与截止证明](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time)
+
+**同一读数怎样看见素数 $2$？** 用 $e_z$ 制备，沿 $e_x$ 读取带符号投影。写 $m(y)=F(y)+iS(y)$，共用减独立的差就是 $C_{12}(t)=S(2t)/2-S(t)F(t)$。短时首项只需要零点计数的主项。要看见单个素数，把刻度移到 $t_0=(\log 2)/2$，此时倍频项恰好经过 $\log 2$。令 $M=2W=2+\gamma_E-\log(4\pi)$。在 $t_0$ 附近，有向差包含
+
+$$
+\kappa h\log|h|,\qquad h=t-t_0,\qquad
+\kappa=\frac{\log 2}{\pi\sqrt2 M}.
+$$
+
+`ARGUED` 在 $h=0$ 把这一项取为零，扣除它后读数局部为 $C^1$。系数来自实余弦读数在 $\log 2$ 处的斜率跃量，经只取正频率的 Hilbert 变换转入正弦。若以平滑计数密度或其离散中点高度替换零点，并各自以同样的倒平方型权归一化，两种对照保留短时尺度，却在 $t_0$ 都有连续导数。固定有限谱也有连续导数。有限精度下作比较时，可以按逐渐缩小的刻度偏移选取高度截止和读数精度。[余弦斜率跃量](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery) · [局部推导、双尺度读数与误差](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-prime-two)
+
 个别零点相对平滑计数的偏移，在辨认球壳时也能直接看见。取第一章中含正对角点且至少有两站的完整非负整点壳，把点投影到单位球面，并给每个无序不同点对相同权重。对夹角 $\theta$，用载频 $f=\log 2-\theta/(32s)$、$s=19/160$，取十二次窗 $W(t)=[\sin(t/384)/(t/384)]^{12}$。带内唯一可能的素数幂是 $2$。在窗心零处，从极点与无穷位项中减去高度 $56000$ 以内正负零点的窗加权余弦和，再对点对取均值，记所得实数为 $R$。逐枚核验截止内的 $72152$ 枚正零点都在临界线上，并在整个临界带控制截止外的尾项，得到误差小于 $4.8140\times10^{-23}$。因此，$10^{-22}<R<10^{-16}$ 恰好选出原十九点壳及其整体二倍幂伸缩。原壳用实际零点算得 $R\approx3.31\times10^{-22}$，沿用同一壳、窗、非素数项和高度截止，用 光滑计数 $\bar N$ 的上升支上满足 $\bar N(g_n)=n-1/2$ 的 $72151$ 个正中点及其负镜像求和，得到 $R\approx0.53744$，超出了识别区间。 [完整壳定义](ch01-behrend-shell-and-frequencies.md#sec-ou-1-1) · [素数 2 单窗的临界带尾界](https://github.com/the-omega-institute/trureturing-experiments/blob/5ab858b4c28d4c201a3e719dbda557719f6216a9/experiments/ch39-omega-research/replay/%E7%B4%A0%E6%95%B0%E4%BA%8C%E5%8D%95%E7%AA%97%E6%95%B4%E5%A3%B3%E5%88%A4%E5%AE%9A%E5%8F%AA%E9%9C%80%E6%9C%89%E9%99%90%E4%B8%B4%E7%95%8C%E7%BA%BF%E8%AE%A4%E8%AF%81.md) · [同窗的光滑计数对照](https://github.com/the-omega-institute/trureturing-experiments/blob/5ab858b4c28d4c201a3e719dbda557719f6216a9/experiments/ch39-omega-research/replay/%E4%B8%A4%E9%A1%B9%E6%9C%89%E9%99%90%E9%9B%B6%E7%82%B9%E8%AF%BB%E6%95%B0%E8%AF%86%E5%88%AB%E5%AE%8C%E6%95%B4%E5%8D%81%E4%B9%9D%E7%82%B9%E5%A3%B3.md)
 
 在显式公式中代入临界线上的零点，再用平滑窗，就能从零点和的复相位还原壳的两只钟。取傅里叶半带宽 $1/32$，在窗心 $T$ 记两只钟为 $Z_j=e^{i\omega_jT}$，其中 $\omega_1=\theta_{724}-\theta_{244}$、$\omega_2=\theta_{804}-\theta_{244}$。扣除极点与无穷位项后，两轴上只含 $27=3^3$ 的复谐波各除以已知幅度，再相除便得 $U=Z_1^8Z_2^{-7}$。在含 $41,43$ 的频带，把窗心再平移 $\pi/\log(43/41)$，将两次读数的 $41$ 项调到同相后相加，$43$ 项恰好抵消。与另一轴的 $41$ 项同法比较，得到 $V=Z_1^9Z_2^{-8}$。两行指数的行列式为 $-1$，故 $Z_1=U^8V^{-7}$、$Z_2=U^9V^{-8}$，无需拟合源强。在有限零点和中，$8,4,27$ 的强频带用三十二次 sinc 窗，$41$ 带用同带宽的四次 sinc 窗确定平方根的符号。取高度 $22000$ 以下全部 $25074$ 枚正零点及其负镜像，将窗尾误差传入五种超荷的标量弧谱。沿用第四章的实一次质量分裂，在各质量处连续作阶跃匹配，Yukawa 耦合取零。给定重质量单位 $M$ 与匹配能标 $Q$ 的关系 $Q=32M$，再用纯规范两圈流求 $Q$。在一座第 $35$ 枚参考塔和十二座同谱目标塔的模型中，第 $36$ 与第 $8359$ 枚各自的小参数盒都含唯一交点，匹配能标分别约为 $2.733280922\times10^{15}$ 和 $2.413192275\times10^{15}\,\mathrm{GeV}$。保留第 $35$ 枚实际零点作参考，仅将第 $36$ 枚的实际纵坐标换成黎曼–冯·曼戈尔特光滑计数 $\bar N$ 的中点高度 $g_{36}$（$\bar N(g_{36})=35.5$），同一模型的匹配能标就从约 $2.73328\times10^{15}$ 降至 $2.38010\times10^{15}\,\mathrm{GeV}$。算术读数给出模型的几何相位，决定物质作用仍是开放问题。 [双钟反演](https://github.com/the-omega-institute/trureturing-experiments/blob/1e4c0be3c98ed462fd9a8c05d094b83f118baffc/experiments/ch39-omega-research/replay/ch39-rh-prime-two-clock-inversion.py) · [有限零点与两圈根盒](https://github.com/the-omega-institute/trureturing-experiments/blob/1e4c0be3c98ed462fd9a8c05d094b83f118baffc/experiments/ch39-omega-research/replay/ch39-finite-zero-two-loop-roots.py) · [第四章的物质模型](ch04-gauge-crossings-and-monotone-barriers.md#sec-ou-ch04-s03) · [光滑计数中点对照](https://github.com/the-omega-institute/trureturing-experiments/blob/835bb92c147d40babed0f4d4da4a7b91d2f4ec84/experiments/ch39-omega-research/replay/ch39-smooth-count-gauge-control.py)

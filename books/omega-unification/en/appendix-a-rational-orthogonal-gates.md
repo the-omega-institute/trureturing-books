@@ -170,7 +170,7 @@ $$
 p(\lambda|\Delta|)=\frac12\mathbb E\frac{\Gamma^2\lambda^2\Delta^2}{1+\Gamma^2\lambda^2\Delta^2}.
 $$
 
-It vanishes at the orthogonal join and strictly increases with $|\Delta|$. Thus the exact worst nonzero-defect probability on the integer carrier is bounded below by $p(\lambda\delta_N)$, attained by the given native families at their norms. Let $A_P=\sum_j p_j a/Z_a(u_j)$ be the coefficient of the signed Poisson weight. The full signed zero law gives $p(s)\sim(A_P/4)s\log(1/s)$ as $s\downarrow0$. Indeed, the cosine deficit is asymptotic to $(A_P/2)r\log(1/r)$ at $r\downarrow0$. Integrate it against the exponential density at $r=sE$, using $\int_0^\infty ye^{-y}dy=1$ and splitting at $y=s^{-1/2}$ to discard the exponentially small tail. Since $\delta_N\sim N^{-2}$, the sharp probability scale under classical RH is
+It vanishes at the orthogonal join and strictly increases with $|\Delta|$. Thus the exact worst nonzero-defect probability on the integer carrier is bounded below by $p(\lambda\delta_N)$, attained by the given native families at their norms. Let $A_P=\sum_j p_j a/Z_a(u_j)$ be the coefficient of the signed Poisson weight. The full signed zero law gives $p(s)\sim(A_P/4)s\log(1/s)$ as $s\downarrow0$. Indeed, the cosine deficit is asymptotic to $(A_P/2)r\log(1/r)$ at $r\downarrow0$. Integrate it against the exponential density at $r=sE$, using $\int_0^\infty ye^{-y}dy=1$ and splitting at $y=s^{-1/2}$ to discard the exponentially small tail. Since $\delta_N\sim N^{-2}$, applying the classical critical-line theorem [@thm-ou-ch03-imported-rh] to the zero law above gives the sharp probability scale
 
 $$
 p(\lambda\delta_N)\sim\frac{A_P\lambda\log N}{2N^2}.
