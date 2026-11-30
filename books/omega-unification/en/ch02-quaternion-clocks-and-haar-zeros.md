@@ -207,13 +207,13 @@ If both preparations use the same member of the reciprocal pair above, two readi
 
 Marginal distributions can also agree through only a finite order of moments. At a gate with opposite signs, equality of the first four moments is equivalent to $\mathbb E U=\mathbb E U^3=0$. At each nonzero absolute amplitude, subtract the weight at the negative value from the weight at the positive value, then multiply by the absolute amplitude. With at most two distinct nonzero absolute amplitudes, the two moment conditions force the weights at opposite signs to balance at each amplitude, so all moments agree. [Injectivity of the finite moment map](lean:D5/S3/Analytic/GoldenTomography/FiniteVandermondeTomography.finite_moment_readout_injective)
 
-Assume classical RH and take the first three distinct positive zero ordinates in the order $\gamma_2,\gamma_1,\gamma_3$, with the common scale $\lambda=18$. Substitution gives signs $+,-,+$ for $U_1,U_2,U_3$ and strictly increasing squares $x_\ell=U_\ell^2$. Take the weights $w_\ell$ proportional to the following three quantities and normalize them to sum to one.
+Assume classical RH and take the first three distinct positive zero ordinates, indexed increasingly from $\gamma_1$. Use the order $\gamma_2,\gamma_1,\gamma_3$, with the common scale $\lambda=18$. Substitution gives signs $+,-,+$ for $U_1,U_2,U_3$ and strictly increasing squares $x_\ell=U_\ell^2$. Take the weights $w_\ell$ proportional to the following three quantities and normalize them to sum to one.
 
 $$
 \frac{x_3-x_2}{U_1},\qquad \frac{x_1-x_3}{U_2},\qquad \frac{x_2-x_1}{U_3}.
 $$
 
-All three quantities are positive. The normalized weights are approximately $0.386409,0.458238,0.155353$. The numerators sum to zero, and so do the numerators multiplied by their respective $x_\ell$. This cancels $\mathbb E U$ and $\mathbb E U^3$. The two histories have different endpoints at each height. Give them the same weights, withhold the height, and transport the input axis by the right factor. Then the first four marginal moments agree at every gate. With the original ungated probe, the fifth moment of the one-turn history exceeds that of the two-turn history by a value between $0.0000312922$ and $0.0000312923$. This example uses a chosen scale and freely assigned preparation weights. [Derivation and interval check for the first three zeros](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7271372113)
+All three quantities are positive. The normalized weights are approximately $0.386409,0.458238,0.155353$. The numerators sum to zero, and so do the numerators multiplied by their respective $x_\ell$. This cancels $\mathbb E U$ and $\mathbb E U^3$. The two histories have different endpoints at each height. Give them the same weights, withhold the height, and transport the input axis by the right factor. Then the first four marginal moments agree at every gate. Using the cited input brackets for the three ordinates and the original ungated probe, the fifth moment of the one-turn history exceeds that of the two-turn history by a value between $0.0000312922$ and $0.0000312923$. This example uses a chosen scale and freely assigned preparation weights. [Derivation and interval check for the first three zeros](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7271372113)
 
 Return to the initial complementary-tilt example and apply a $45^\circ$ turn about $e_3$ directly to each of the two ungated preparations in the original laboratory frame. The two squared projections become $z^2/3$ and $(z-\sqrt2 r)^2/3$, with respective means $1/6$ and $1/2$.
 
@@ -385,7 +385,24 @@ $$
 R_s=\frac16\sum_j V(t_j)-\frac1{2s}\sum_j\lambda_j U(t_j)
 $$
 
-tends to $0$ and $a_0(\sin3\Theta-\cos3\Theta)$ for the two preparations, respectively. For a numerical check (NUM), at $\Theta=0$ and $s=0.01$, the two residuals divided by $a_0$ are approximately $0$ and $-1.001267$. If each original normalized count has error at most $\epsilon$, the resulting residual error is at most $(3/(2s)+\sqrt3/2)\epsilon$. Moving toward the equilateral geometry reduces the truncation bias while amplifying count errors. [Three-setting randomized decision bound, nonattainment proof, and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268655064)
+tends to $0$ and $a_0(\sin3\Theta-\cos3\Theta)$ for the two preparations, respectively. For a numerical check (NUM), at $\Theta=0$ and $s=0.01$, the two residuals divided by $a_0$ are approximately $0$ and $-1.001267$. If each original normalized count has error at most $\epsilon$, the resulting residual error is at most $(3/(2s)+\sqrt3/2)\epsilon$. This comparison retains each channel’s own reading. As $s$ decreases, the residual approaches its limit and count errors are amplified. [Three-setting randomized decision bound, nonattainment proof, and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268655064)
+
+**Comparing two azimuths with eight Fejér settings (worked example).** Assume classical RH as in [@thm-ou-ch03-imported-rh] and sample the positive zero ordinates in any nonempty window $(Y,2Y]$, with multiplicity. Put $\theta=\gamma\log 2/6$. Both sweeps use the same arbitrary nonnegative, mean-one weights on the zeros. Use the degree-two and degree-three smoothed gates $g_2,g_3$ from above. At a setting $(\alpha,\beta)$, the two gates use the same ordinate to read $g_2(3\theta+\alpha+\phi)g_3(2\theta+\beta+\phi)$. Interpreting the product as a coincidence probability requires the gates to be independent conditional on the ordinate and the setting. The table locates eight settings for a weighted sweep, with $\alpha,\beta$ in radians and $p$ the setting weight. Each exact phase and normalized weight is within $10^{-9}$ of the corresponding entry.
+
+| $\alpha$ | $\beta$ | $p$ |
+| ---: | ---: | ---: |
+| 0.0495985856043 | -0.7072259437855 | 0.1092954817149 |
+| 0.8324850056195 | 1.5687973903405 | 0.2072352664616 |
+| -2.6863407102528 | -1.2456435117565 | 0.2287661440393 |
+| -0.3323080993561 | 2.8356757816144 | 0.0638415225258 |
+| 1.4603638485932 | -2.1828218627122 | 0.0383776781980 |
+| 2.3155989463795 | -3.0897904435006 | 0.1878817302329 |
+| -1.3266000325042 | 0.5619580678815 | 0.1329262755917 |
+| -2.4243059674477 | 1.5235857653890 | 0.0316759012358 |
+
+Let $R_\phi$ be the average over settings and zeros. Changing $\phi$ from $0$ to $\pi/2$ multiplies the Fourier term with indices $(m,n)$ by $i^{m+n}$. At the exact settings of this sweep, subtracting the means cancels every nonzero ordinate mode, leaving the pair of terms with indices $(2,-3)$ and $(-2,3)$. The difference $R_0-R_{\pi/2}$ is negative, with magnitude in $(0.38891G_9,0.38892G_9)$, where $G_9=\sqrt6/(72\pi^2)$ is the contrast magnitude attainable with nine equally weighted settings. Subtraction also cancels any additive offset common to both means. [Exact settings and contrast calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7270271588)
+
+Take the calibrated endpoints after the first and second turns to be $(3/5,0,4/5)$ and $(0,3/5,4/5)$. Both axial readings are $4/5$. The two gate averages differ by more than $1/800$. Errors of at most $1/2000$ in each average preserve its sign. If the endpoints represent unit states in the same frame and the memory window is the $\mathbf e_1$ axis, the two endpoints have memory and orthogonal-complement shares $(9/25,16/25)$ and $(0,1)$, respectively.
 
 **Offset readings for the three highest harmonics.** Choose the phase origin $\tau$ uniformly and independently draw a recorded label $i$ with known probability $p_i$. Draw one offset $h$ from the associated nonnegative normalized trigonometric density $J_i$ of degree at most $K$ and use it for every zero. The conditional mean of $A_{\tau+h}(T)$ given the origin and label multiplies the $k$th Fourier coefficient of $A_\tau(T)$ by $\widehat J_i(-k)$. With the label retained, the squared gain in mode $k$ is $\sum_i p_i|\widehat J_i(k)|^2$.
 
