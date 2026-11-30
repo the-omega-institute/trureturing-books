@@ -483,6 +483,23 @@ The shortest negative circuit can be computed exactly for a specified preparatio
 
 At a lift $q$ of a proper cube rotation, conjugation preserves the Hurwitz units, so the spinor orbit is their translate. Distinct acute projective vertices have overlap magnitude $1/2$. Every negative circuit needs at least three nonconstant legs. Three left multiplications by $L=(1+i+j+k)/2$ end at $-q$ with this overlap, giving the exact minimum $3K\log 2$. The same word construction gives this upper bound at every input. For the preparation proportional to $(1,2,4,8)$ the optimal certificate on $288$ lifted vertices instead has nine legs. Their positive overlaps are $(163/170,78/85,15/17)$ repeated three times. The optimal product is $(163\cdot78\cdot15/(170\cdot85\cdot17))^3$. Thus the encoding permits distinct minimal clock costs at different input spinors even with the clock law and the negative lift sign both fixed.
 
+How far can a preparation error move this optimum when the minimizing gate word changes? Every optimal sign can be realized by a simple projective cycle of at most $144$ legs. Extract a negative simple cycle from an optimal walk, translate its start to $[q]$ by a bilateral rotation, and lift starting at $q$. All arc lengths are preserved and the extracted cost cannot exceed the original minimum. Write the absolute vertex actions of such a lift as $U_0=I,\ldots,U_m=-I$. The terminal action can always be chosen as $-I$ because only its endpoint enters the cost. For an arbitrary input spinor $x$, give this list the reward
+
+$$
+P_U(x)=\prod_{j=1}^m\max\{0,(U_{j-1}x)\cdot(U_jx)\}.
+$$
+
+Maximizing over all such lists of at most $144$ legs from the finite group gives precisely $P(x)$. A positive product realizes a legal route for that input. A zero product cannot win since $P(x)\geq1/8$. This supplies a finite polynomial feasibility test for any specified lower threshold on the reward, even where projected vertices coincide.
+
+There is also a uniform sensitivity estimate. Along a unit-speed change of input, a positive overlap $c_j$ has derivative of magnitude at most $2\sqrt{1-c_j^2}$, by projecting each moving endpoint velocity perpendicular to its own endpoint. Thus $|P_U'|\leq2\sqrt m$ by Cauchy–Schwarz, since $\sum_j(1-c_j^2)\prod_{k\ne j}c_k^2\leq1$. The sum is the probability of exactly one failure among independent trials with success probabilities $c_k^2$. Positive parts are Lipschitz and the derivative bound holds almost everywhere, including intervals of zero product. Taking the finite maximum and using $P\geq1/8$ yields
+
+$$
+|P(x)-P(y)|\leq24\,d(x,y),\qquad
+|T_{\min}(x)-T_{\min}(y)|\leq192K\,d(x,y)
+$$
+
+for spherical input distance $d$. This bound applies to clock error even where the orbit size or the identity of a minimizing word changes.
+
 On the acute hemisphere the one-versus-two rule can force the clock itself to be homogeneous and isotropic. Let $W(p,q)$ be a finite nonnegative reading on ordered pairs of unit spinors at distance less than $\pi/2$, zero on the diagonal. Assume continuity in the second endpoint for each fixed start. Whenever the two short legs $p\to q\to r$ meet at a right angle and all three distances are acute, require $W(p,r)=W(p,q)+W(q,r)$. Then a single number $K\geq0$ gives $W(p,q)=-K\log(p\cdot q)$ everywhere on this domain. Symmetry under reversing an ordered pair follows from the conclusion.
 
 To see why the directional dependence disappears, fix $p$ and use gnomonic coordinates $q=(p+X)/\sqrt{1+|X|^2}$, $r=(p+Y)/\sqrt{1+|Y|^2}$ with $X,Y\perp p$. The spherical right-corner condition is exactly $X\cdot(Y-X)=0$. In any tangent two-plane a step turning the polar direction through $\theta$ with $|\theta|<\pi/2$ and multiplying the radius by $\sec\theta$ satisfies it. Given $0<|X|<|Y|$ and an angular separation $\varphi\leq\pi$, divide that turn into $m$ equal steps. The total radius factor $(\sec(\varphi/m))^m$ tends to one. Choose $m$ large enough to leave a positive radial margin, then turn through $+\theta$ and back through $-\theta$ to supply exactly the remaining factor $\sec^2\theta$. Omit zero steps. The resulting finite chain ends at $Y$. Each step gives $W(p,r)\geq W(p,q)$ by nonnegativity. Approaching a radius from above and exchanging the two directions gives equality of all readings on that radius by endpoint continuity.
