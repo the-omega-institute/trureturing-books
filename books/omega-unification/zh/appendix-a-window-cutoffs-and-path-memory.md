@@ -35,7 +35,15 @@ C-\frac{b_0}{\pi}\frac{L+\log T-\log(2\pi)+1}{T}
 +\frac{L+\log T-\log(2\pi)}{\pi T^2}W(T)+o(1/L).
 $$
 
-这里“未归一化”指仍以原谱的总概率为一。截断所损失的质量为 $O(t)$，恢复条件归一化只改变高阶余项。代入 $T$ 并展开即得所列结论。
+上式按原谱的单位总质量计算。截断损失的质量为 $O(t)$，恢复条件归一化只改变高阶余项。
+
+`ARGUED` 有限谱也可以重新配重以保留指定读数。取经典 RH 给出的实纵坐标，按重数用 $H(\gamma)=(3\varepsilon/4)\operatorname{sinc}^4(\varepsilon\gamma/4)$ 归一化成概率律 $\mu$，其中 $\varepsilon=1/64$、$\operatorname{sinc} u=\sin(u)/u$，并合并共轭纵坐标。令 $\ell_x=\log 4-\varepsilon/2+x\varepsilon/4$，取 $f_x(\gamma)=\sin(\gamma/2)\sin((\ell_x-1/2)\gamma)$，$x=0,1$。这两个载波的均值各由时延 $\ell_x-1$ 与 $\ell_x$ 的余弦读数给出。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [配对谐波读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-paired-harmonic-memory)
+
+用 $S(u)=\sum_\gamma H(\gamma)\cos(u\gamma)$ 表示全谱的余弦读数，则 $\mathbb E f_x=[S(\ell_x-1)-S(\ell_x)]/[2S(0)]$。利用这两个均值和总质量解三元线性方程，第 1、2、4 个正零点的权重约为 $0.79,0.03,0.18$，第 1、3、4 个也给出另一组三个正权。限制在前四个正零点时，满足两条均值约束的概率律恰好构成以这两组三点律为端点的线段。线段上每个制备都给出相同的归一化仿射读数 $\mathbb E(c_0+c_1f_0+c_2f_1)$。
+
+`NUM` 改读非负测试 $H(1+f_0f_1)$。扣去常数项后，全谱的混合矩在 $0.15627$ 与 $0.15647$ 之间，线段上的混合矩在 $0.04701$ 与 $0.04852$ 之间。用余弦展开计算全谱时，两个一阶矩的素数幂项只来自 $4$，混合矩的素数幂项只来自 $16$。
+
+对两个制备使用相同的高度相关概率 $r=3/4+f_1/4$。每次抽一个高度，以概率 $r$ 让两个公平符号 $\sigma,\tau$ 共用一次抽样，否则独立抽样。给定高度和符号，独立生成均值为 $\sigma\sin(\gamma/2)$ 与 $\tau\sin((\ell_0-1/2)\gamma)$ 的两个 $\pm1$ 读数 $U,V$。乘积 $UV$ 的均值为 $(3/4)\mathbb E f_0+(1/4)\mathbb E(f_0f_1)$。二值读数的总变差等于均值差绝对值的一半，两边的一阶矩又相等。因此全谱与线段上任一制备的乘积分布总变差等于混合矩差的八分之一，均超过 $0.01346$。 [显式公式与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291405279)
 
 ## 单条门词的零点高度门槛 {#ou-s3-native-single-word-zero-height}
 

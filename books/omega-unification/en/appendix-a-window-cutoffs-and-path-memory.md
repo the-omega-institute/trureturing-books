@@ -35,7 +35,15 @@ C-\frac{b_0}{\pi}\frac{L+\log T-\log(2\pi)+1}{T}
 +\frac{L+\log T-\log(2\pi)}{\pi T^2}W(T)+o(1/L).
 $$
 
-Here the unnormalized reading uses the original spectrum's unit total mass. The rejected mass is $O(t)$, so restoring the conditional normalization changes only the higher-order remainder. Substitution of $T$ gives the stated expansion.
+The expansion uses the original spectrum's unit total mass. The rejected mass is $O(t)$, so restoring the conditional normalization changes only the higher-order remainder.
+
+`ARGUED` We can also reweight a finite spectrum to preserve selected readings. Use the real ordinates supplied by classical RH, count multiplicities, and normalize $H(\gamma)=(3\varepsilon/4)\operatorname{sinc}^4(\varepsilon\gamma/4)$ to obtain a probability law $\mu$ on folded ordinates, where $\varepsilon=1/64$ and $\operatorname{sinc} u=\sin(u)/u$. Set $\ell_x=\log 4-\varepsilon/2+x\varepsilon/4$ and $f_x(\gamma)=\sin(\gamma/2)\sin((\ell_x-1/2)\gamma)$ for $x=0,1$. The mean of each carrier comes from cosine readings at lags $\ell_x-1$ and $\ell_x$. [Classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Paired harmonic readings](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-paired-harmonic-memory)
+
+Write $S(u)=\sum_\gamma H(\gamma)\cos(u\gamma)$ for the cosine reading of the full spectrum. Then $\mathbb E f_x=[S(\ell_x-1)-S(\ell_x)]/[2S(0)]$. Solving the three linear equations for these two means and unit mass gives weights about $0.79,0.03,0.18$ on positive zeros 1, 2, and 4. Positive zeros 1, 3, and 4 give a second solution with three positive weights. On the first four positive ordinates, the probability laws satisfying both mean constraints form exactly the line segment between these two solutions. Every preparation on the segment gives the same normalized affine reading $\mathbb E(c_0+c_1f_0+c_2f_1)$.
+
+`NUM` Now measure the nonnegative test $H(1+f_0f_1)$. Subtracting the constant term leaves a mixed moment between $0.15627$ and $0.15647$ on the full spectrum and between $0.04701$ and $0.04852$ on the segment. In the cosine expansion for the full spectrum, $4$ supplies the only prime-power term in each first moment, while $16$ supplies the only one in the mixed moment.
+
+Use the same height-dependent probability $r=3/4+f_1/4$ for both preparations. After drawing a height, use a single fair draw for both signs $\sigma,\tau$ with probability $r$, and draw them independently otherwise. Given the height and the signs, generate two independent $\pm1$ readings $U,V$ with means $\sigma\sin(\gamma/2)$ and $\tau\sin((\ell_0-1/2)\gamma)$. The mean of $UV$ is $(3/4)\mathbb E f_0+(1/4)\mathbb E(f_0f_1)$. For a binary reading the total variation is half the absolute difference of means. Since the first moments agree, the total variation between the product laws is one eighth of the mixed-moment gap. For every preparation on the segment it exceeds $0.01346$. [Explicit formula and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291405279)
 
 ## Zero Heights for Individual Native Words {#ou-s3-native-single-word-zero-height}
 
