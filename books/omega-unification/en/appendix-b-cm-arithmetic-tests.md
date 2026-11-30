@@ -229,7 +229,18 @@ $$
  \bigl(C(4j\log23)+C(-4j\log23)\bigr).
 $$
 
-Do not subtract $\mathcal E_{23}$ again. The completions are entire, so there is no pole main term. The trivial zeros of $L_\lambda$ at $0,-1,\ldots$ cancel the Gamma poles; the term $-W(0)$ in the preceding uncompleted formula is not added here. Root numbers are constant and have zero logarithmic derivative.
+The term $\mathcal E_{23}$ is already counted in $\mathcal P_5$. The trivial zeros of $L_\lambda$ at $0,-1,\ldots$ cancel the Gamma poles, leaving entire completions. The term $-W(0)$ belongs to the preceding uncompleted formula. The constant root numbers have zero logarithmic derivative.
+
+**A six-packet example for a single quartic twist (`ARGUED`).** Put $d=\log2$ and translate one real smooth unit $L^2$ packet by $0,d,\ldots,5d$. Take the packet's supporting interval to have length less than $\log(65/64)$. Use the amplitude vectors
+
+$$
+\frac{(4,i,-4,4i,-1,-4i)}{\sqrt{66}},\qquad
+\frac{(2,-i,1,2i,1,i)}{\sqrt{12}}.
+$$
+
+Each probe fits in an interval of length $\log33$. The packet width allows overlap at prime-power delays only at $d,2d,\ldots,5d$, so in particular $C(\log27)=0$. At delay $kd$ the autocorrelation is $C(kd)=\sum_{j=0}^{5-k}a_{j+k}\bar a_j$. Both amplitude vectors give $C(d)=0$ and $C(3d)=i/2$. They give $C(5d)=-8i/33$ and $i/6$, respectively. For unit $L^2$ probes with this support length, equivalently $C(0)=1$, keeping the cube reading fixed and the autocorrelation zero at every prime delay caps the imaginary part of $C(5d)$ at $1/6$. The sign-reversed fifth-power reading of the first probe, $+8i/33$, is therefore unattainable under those constraints. [Derivation of the sharp bound and packet calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266142665)
+
+Write $\mathcal W_\nu$ for the zero sum of the single primitive twist $L_\nu$. Before averaging over the four characters, the contour formula retains the imaginary coefficients. For these two probes, only $8$ and $32$ contribute to the conjugation difference $\mathcal W_\nu(f)-\mathcal W_\nu(\bar f)$, which equals $-232/33$ and $-26/3$, respectively, in units of $\log2/\sqrt{32}$. Under classical RH, the corresponding difference for $\zeta$ is zero because conjugate zeros on the critical line have equal multiplicities. [@thm-ou-ch03-imported-rh]
 
 ### Which nodes can reproduce a Weil moment? {#sec-ou-appb-weil-model-nodes}
 
