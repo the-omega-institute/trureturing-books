@@ -217,6 +217,15 @@ $$
 
    连续高度模型可只用光学读出恢复高度。将三坐标的绝对值降序排列，得到映射 $S$。重排不等式给出 $\|S(a)-S(b)\|\le\|a-b\|$，而扇区 $[0,\pi/4]$ 内所有门的无噪声读出都变成 $(\cos\phi,\sin\phi,0)$。若 $\phi(t)=2\arctan(1/(2t))+\alpha$ 对整条高度带 $[T,2T]$ 都在该扇区，已知的共同角平移 $\alpha$ 保持清洁读出之间的凯莱弦长。将光学噪声限为欧氏范数至多 $\eta$ 的加性误差，排序后取可行高度两端的中点，就达到同一凯莱反演公式给出的最坏误差。匹配的下界使用同一门的两个高度及其光学中点，两种假设的寄存器字完全相同。因而这个误差公式也适用于门名已经发生歧义的噪声范围。 [谱高反演公式](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-1) · [排序译码的锐界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7268286236)
 
+   若已知相位带在内部高度 $t_0$ 跨过排序边界，排序会把两侧折叠起来。取边界 $0$ 且相位带在 $[-\pi/4,\pi/4]$ 内，或取边界 $\pi/4$ 且相位带在 $[0,\pi/2]$ 内。沿用连续高度模型及四种最短素数查询方案之一。记 $\theta(t)=2\arctan(1/(2t))$、$\theta_0=\theta(t_0)$，两侧偏离上限为 $A=\theta(T)-\theta_0$、$B=\theta_0-\theta(2T)$，相应高度为 $L(u)=\theta^{-1}(\theta_0+u)$、$R(v)=\theta^{-1}(\theta_0-v)$，其中 $0\le u\le A$、$0\le v\le B$。设 $\delta=2\arcsin(\min(1,\eta))$，最优最坏绝对高度误差为
+   $$
+   \frac12\max\bigl\{R(\min(B,A+\delta))-L(\min(A,B+\delta)),\
+                    R(B)-R(\max(0,B-\delta))\bigr\}.
+   $$
+   第一项是满足 $|u-v|\le\delta$ 的最大跨支间隔。第二项是晚支的最大间隔，它和第一项合起来已覆盖早支的可能间隔。上界来自排序映射的非扩张性。跨支下界在 $0$ 边界用第二轴换号，在 $\pi/4$ 边界用两轴交换。四种最短素数方案都存在能共享一个带误查询字的见证门对。因此在门名与连续高度可独立取值、光学噪声为零时，仍有正误差下界。 [跨界锐界与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7268472328)
+
+   附加 $m$ 次分支位，记录高度在 $t_0$ 前还是之后，等于 $t_0$ 时按固定约定归支，并对全部回答共用 $r$ 个位置翻转预算。消除零光学噪声下不同高度的歧义，最少需补读 $2r+1$ 次于 $0$ 边界，或 $r+1$ 次于 $\pi/4$ 边界。对应门对原查询字的最小汉明距离分别为 $0$ 和 $r$，补读后再加 $m$。若 $m\ge 2r+1$，任何光学噪声下的锐误差都是两支各自译码所得误差的较大值。若边界为 $\pi/4$、$r\ge1$ 且 $r+1\le m\le2r$，令 $f(x)=\cos(\pi/4-x)$ 和 $\eta_*=\sqrt{(1-f(A)f(B))/2}$。在 $\eta<\eta_*$ 时，锐误差为未折叠的凯莱反演界。达到 $\eta_*$ 后，带的两个端点能共享完整观测，锐误差为 $T/2$。 [分支位最短性](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7268503804) · [中间补读数的噪声阈值](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7268553380)
+
 2. **第二层（三维非阿贝尔手征 $\Omega\text{-FRACTRAN}$ 旋子层——压缩至区区 `4` 枚基本赫维茨门！）**：一旦如 [§38.14](ch38-s14-omega-fractran-observer-rational-isa.md) 与 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) 将状态载体升维至双侧整标度旋量对 $(\mathbf{\Psi}_L, \mathbf{\Psi}_R)$，三维球面的非交换曲率便把 `6` 条阿贝尔通道进一步极限压缩为**仅需 `4` 枚分母为 `2` 的基本手征旋子门**！仅取**乾门** $g_1 := u_{(+,+,+)} = \frac{1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}$ 与**兑门** $g_2 := u_{(+,+,-)} = \frac{1+\mathbf{i}+\mathbf{j}-\mathbf{k}}{2}$，非对易乘积当场涌现整套泡利正交三轴与中心反演：
 
    $$
@@ -244,6 +253,8 @@ $$
    对固定 $1\le a<b\le 2$，在 $aT$ 与 $bT$ 相减累计计数，可知每种初始门名在 $(aT,bT]$ 内都出现约 $(b-a)T\log T/(128\pi)$ 次。把 [§31.9.1](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-1) 的凯莱幅角 $\theta(\gamma)=2\arctan(1/(2\gamma))$ 用作第零步的光学输入。将目录限制为 $\gamma\in[T,2T]$ 内的实际零点，保留解析重数。固定已知的非负整数 $r$，并选定上述四种固定素数方案之一，允许至多 $r$ 个回答位置翻转，三维光学读出允许任意欧氏加性误差。在这些条件下，未平移的门码噪声半径仍渐近于 $1/(2\sqrt{2}T)$，按上式校准后趋于 $1/\sqrt{10}$。下界来自连续相位窗，上界使用在 $2T-o(T)$ 附近同属最近光学门对的两种标签。固定 $\kappa\ge0$，取校准后光学噪声上界 $\kappa/T$，并允许估计值取任意实数。令 $T$ 趋于无穷，最优最坏高度误差除以 $T$ 趋于 $\min\{1/2,4\kappa/(1+4\kappa)\}$。同一标签在两个固定相对窗口都可取到实际零点，故可用同一寄存器字和光学中点达到匹配的渐近误差。这里使用的是经指定的凯莱角与门签名。 [实际零点的计数与锐界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7267943930)
 
    实际零点的见证还可量化定位。对每个门名，在对应相位区域内选一个有正测度的矩形。取固定而充分大的傅里叶截断，矩形的 Erdős–Turán–Koksma 计数误差由一个小于主项一半的比例项和一个 $O(T)$ 的有限频率和控制。因此在 $[T,2T]$ 内，每个长度为 $CT/\log T$ 的窗口都含所有门名，只需取充分大的固定 $C$ 并保留解析重数。用相应门名的零点替换连续见证，凯莱角的移动为 $O(1/(T\log T))$。共同角校准后的实际门码半径为 $1/\sqrt{10}-3/(5\sqrt{10}T)+O(1/(T\log T))$。对固定 $\kappa\ge0$ 和光学噪声预算 $\kappa/T$，归一化最坏高度误差与上述极限的差为 $O_\kappa(1/\log T)$。排序译码也把这一高度估计延伸到未校准而且门名不唯一的情形，只要相位带仍处在同一扇区。 [相对高度网与误差项](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7268206612)
+
+   实际零点目录也可取跨界校准。固定 $x_0\in(1,2)$，令 $t_0=Tx_0$，光学噪声为 $\kappa/T$，其中 $\kappa>0$ 固定。用一种最短素数查询方案和同一个 $r$ 位置翻转预算，不附加分支位。把上述跨界公式中的 $A,B,L,R,\delta$ 换作 $1-1/x_0,\ 1/x_0-1/2,\ u\mapsto(1/x_0+u)^{-1},\ v\mapsto(1/x_0-v)^{-1},\ 2\kappa$。所得值与归一化的最优最坏高度误差之差为 $O_{\kappa,x_0}(1/\log T)$。通过先在连续见证中留出光学距离余量，再用相应门名的实际零点替换两个高度，可以达到匹配的下界。对固定有限目录，避开使不同高度恰成镜像的有限多个平移值，便可在零光学噪声下由排序恢复高度。 [实际零点跨界误差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7268490809)
 
 ::: {.remark #rem-ch38-taiji-clifford-hopf-leibniz-hurwitz-literature title="易学太极与莱布尼茨二进制源流、克利福德—希高德—霍普夫三维球拓扑、赫维茨—康威算术及开放边界（文献结果 / OPEN）"}
 **文献结果，未在本书形式化（兼列锁文件公理记录与开放边界）。** 本节严格划定以下四重文献与认识论边界：
