@@ -15,7 +15,7 @@ Under $x=e^u$, the half-density $e^{u/2}f(e^u)$ preserves the original $L^2$ nor
 
 Set $s_\pm=1/2\pm\epsilon+it$. The [uniform ζ reflection estimate](lean:D5/S3/Weil/Analytic/NymanZetaReflectionBound.zeta_reflection_norm_le) supplies one $K>0$ such that $|\zeta(s_-)|\le K(1+|t|)^\epsilon|\zeta(s_+)|$ for every $t\in\mathbb R$ and $0\le\epsilon\le1/4$. The completed zeta functional equation reduces this step to the ratio of two Gamma factors. The product inequality holds at common zeros and gives the quotient estimate wherever $\zeta(s_+)\ne0$.
 
-**Truncation at fixed damping.** Set $\rho_a(x)=\{1/(ax)\}$ and $\chi=\mathbf1_{(0,1]}$, and retain $f_{2\epsilon,N}=\sum_{a\le N}\mu(a)a^{-2\epsilon}\rho_a$. Write $f_{2\epsilon}$ for the corresponding infinite series. For each $x>0$, $\rho_a(x)=1/(ax)$ once $a>1/x$, so the series converges absolutely. The following derivation uses the critical-line theorem [@conj-riemann-hypothesis].
+**Truncation at fixed damping.** Set $\rho_a(x)=\{1/(ax)\}$ and $\chi=\mathbf1_{(0,1]}$, and retain $f_{2\epsilon,N}=\sum_{a\le N}\mu(a)a^{-2\epsilon}\rho_a$. Write $f_{2\epsilon}$ for the corresponding infinite series. For each $x>0$, $\rho_a(x)=1/(ax)$ once $a>1/x$, so the series converges absolutely. The following derivation uses the critical-line theorem [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis).
 
 Fix $0<\epsilon\le1/4$. For any fixed $\eta>0$, the Balazard–Saias estimate in Lemma 2.1 of Báez–Duarte with $\alpha=1/2$ and $\delta=\epsilon$ gives
 

@@ -322,7 +322,7 @@ Cycling the imaginary coordinates supplies all three individual signs and all th
 
 ## 3.4.1.1.11.6 The Fejér bound and displacement variance conditional on return {#ou-window-return-variance}
 
-`ARGUED` The spinor records also enter the frozen RH Fejér inequality directly. Use the unit-rate clock above and give each principal angle $\theta_j$ an independent fair displacement sign. Let $E$ be any positive-probability event determined by the physical gates, such as a return of the endpoint spinor to the identity. Conditional on the gates and on $E$, the displacement is still symmetric. For every $0<c<1/48$, one threshold for sufficiently large $L$ works for all durations $h>0$ and all such events,
+`ARGUED` Applying the frozen Fejér criterion to classical RH gives an inequality that also applies to these spinor records. Use the unit-rate clock above and give each principal angle $\theta_j$ an independent fair displacement sign. Let $E$ be any positive-probability event determined by the physical gates, such as a return of the endpoint spinor to the identity. Conditional on the gates and on $E$, the displacement is still symmetric. For every $0<c<1/48$, one threshold for sufficiently large $L$ works for all durations $h>0$ and all such events,
 
 $$
 \mathbb E[U(e^{L+S_h})\mid E]\le
@@ -446,7 +446,7 @@ Put $U_s=a_s+b_s+6c_s$. The conditioning denominator is $\sum_s U_s^2$. The nume
 
 ## 3.4.1.1.11.8 Reversal contrast and bandwidth on the zero spectrum {#ou-window-zero-spectrum-reversal}
 
-`ARGUED` Can paired zeros distinguish the $B,F$ classes of the uniform three-gate half-integer experiment when their ordinary variances agree? Draw a spectral label independently of the word and use the ordinates $\pm\gamma$ of a conjugate pair on the RH critical line to read $\cos(\gamma S)$. Multiplying the ordinate by the displacement sets the phase scale for this experiment. From the preceding characteristic functions, putting $x=\cos(\pi\gamma/3)$ gives the $B$ minus $F$ contrast
+`ARGUED` Can paired zeros distinguish the $B,F$ classes of the uniform three-gate half-integer experiment when their ordinary variances agree? Draw a spectral label independently of the word and use the ordinates $\pm\gamma$ of a conjugate pair on the critical line to read $\cos(\gamma S)$. Multiplying the ordinate by the displacement sets the phase scale for this experiment. From the preceding characteristic functions, putting $x=\cos(\pi\gamma/3)$ gives the $B$ minus $F$ contrast
 
 $$
 D(\gamma)=(2x^2-x-1)^3/4 .

@@ -15,7 +15,7 @@ $$
 
 令 $s_\pm=1/2\pm\epsilon+it$。[统一 ζ 反射估计](lean:D5/S3/Weil/Analytic/NymanZetaReflectionBound.zeta_reflection_norm_le)给出一个 $K>0$，使得对所有 $t\in\mathbb R$ 和 $0\le\epsilon\le1/4$ 都有 $|\zeta(s_-)|\le K(1+|t|)^\epsilon|\zeta(s_+)|$。完备 ζ 函数的反射关系把这一步归结为 Gamma 因子的比值。乘积形式在共同零点处也成立，在 $\zeta(s_+)\ne0$ 时可以除以右侧的 ζ 模值。
 
-**固定阻尼的截断速率。** 取 $\rho_a(x)=\{1/(ax)\}$、$\chi=\mathbf1_{(0,1]}$，并沿用 $f_{2\epsilon,N}=\sum_{a\le N}\mu(a)a^{-2\epsilon}\rho_a$。记去掉截断的逐点级数为 $f_{2\epsilon}$。对每个 $x>0$，当 $a>1/x$ 时有 $\rho_a(x)=1/(ax)$，故该级数绝对收敛。以下推导使用临界线定理 [@conj-riemann-hypothesis]。
+**固定阻尼的截断速率。** 取 $\rho_a(x)=\{1/(ax)\}$、$\chi=\mathbf1_{(0,1]}$，并沿用 $f_{2\epsilon,N}=\sum_{a\le N}\mu(a)a^{-2\epsilon}\rho_a$。记去掉截断的逐点级数为 $f_{2\epsilon}$。对每个 $x>0$，当 $a>1/x$ 时有 $\rho_a(x)=1/(ax)$，故该级数绝对收敛。以下推导使用临界线定理 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)。
 
 固定 $0<\epsilon\le1/4$。对任意固定 $\eta>0$，Báez–Duarte 引理 2.1 中的 Balazard–Saias 估计取 $\alpha=1/2$、$\delta=\epsilon$，给出
 
@@ -571,7 +571,7 @@ $$
 \end{aligned}
 $$
 
-这里级数比较保留了 $f_2(H)$，所以首个完整窗口仍计入；恰好位于 $H$ 的零点只属于有限部分。$W_H=O(\log^2 H/H)\to0$，且这一尾界不依赖临界线定位。有限高度内只有有限多个互异零点，故总平方重数和与 $E$ 都是有限实数。在前述 RH 定位下，可据此将 Burnol–Li 分解写成收敛级数的等式 $\sum_{\rho\in\mathcal Z}m_\rho^2/|\rho|^2=C_{\mathrm{Li}}+E$。
+这里级数比较保留了 $f_2(H)$，所以首个完整窗口仍计入；恰好位于 $H$ 的零点只属于有限部分。$W_H=O(\log^2 H/H)\to0$，且这一尾界不依赖临界线定位。有限高度内只有有限多个互异零点，故总平方重数和与 $E$ 都是有限实数。由 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 给出的临界线定位，可将 Burnol–Li 分解写成收敛级数的等式 $\sum_{\rho\in\mathcal Z}m_\rho^2/|\rho|^2=C_{\mathrm{Li}}+E$。
 
 若 $E_H:=\sum_{|\operatorname{Im}\rho|\le H}m_\rho(m_\rho-1)/|\rho|^2$，则 $E_H\le E\le E_H+W_H$。例如，对整数 $k\ge2$，由 $\ell_{2^k}<k+1$ 得
 
