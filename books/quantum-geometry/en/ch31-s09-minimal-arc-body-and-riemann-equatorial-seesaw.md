@@ -81,6 +81,12 @@ Separating the error box from the positive semidefinite cone gives the criterion
 
 At fixed positive budget $\eta$, add a synthetic quartet related by conjugation and reflection to a positive background of bounded mass. Put one point at $1/2-\delta+it$ with fixed $0<\delta<1/2$ and weight each point by $[\rho(1-\rho)]^{-r}$ for a fixed integer $r\ge1$. The first maximum lag for which no correction exists is $(2r/\delta)t^2\log t+O(t^2)$. Below the lower estimate the noise can cancel the entire quartet lag by lag. For the upper estimate, choose two lags about $\pi t/2$ apart. At least one retains an outer contribution that exceeds the combined background and noise budget. The fourth Li difference has $r=2$. Under classical RH, the truncation tail of the actual positive spectrum can be included in the observation budget. [High-height scaling and synthetic checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270679587)
 
+Two synthetic quartets with the same off-line displacement and heights $t,t+b$ can have nearly opposite growing contributions. Fix $\delta$, a positive per-lag error budget, and an upper bound on the background mass. Allow $0\le b\le B$ for fixed $B>0$. With fourth weights, the worst-case first unrepairable lag is
+$$
+\frac{t^2}{\delta}\left(4\log t+\log\log t\right)+O(t^2).
+$$
+Choosing $b\sim\pi\delta/(4\log t)$ puts the two growing terms in opposition at the target lag. At $xt^2$ lags earlier their combined signal is at most $O(xe^{-\delta x/2})+o(1)$, so a sufficiently early prefix can all be repaired within budget. Conversely, searching two short windows separated by order $t^2$ yields a carrier peak that retains at least order $1/\log t$ of the growing amplitude. If $b$ has a fixed positive lower bound, the retained fraction is bounded below by a positive constant, and the additional $\log\log t$ term drops out. [Uniform two-quartet bounds and numerical checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7276761775)
+
 The Euclidean chord on a fixed section measures the sensitivity of this readout. Write $D(t)=t^2+1/4$. Putting the two reciprocal terms in the difference of the phases over a common denominator gives
 
 $$
