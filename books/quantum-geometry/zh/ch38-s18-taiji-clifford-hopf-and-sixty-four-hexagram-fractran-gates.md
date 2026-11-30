@@ -268,6 +268,14 @@ $$
 
    换成只测一根轴的观察者，两个输入同纤维意指 $h_i(q)=qi\bar q$ 取同一个值。双侧门 $G(q)=aq\bar b$ 的输出为 $h_i(G(q))=a\,h_{\bar b i b}(q)\,\bar a$，故保持原等价关系的充要条件是 $\bar b i b=\pm i$（手工推导）。八枚基本右旋子都把原无向坐标轴送到另两轴，每个去向各有四种标签。沿全部有序标签字，若 $p_d$ 表示走 $d$ 步后回到原无向轴的比例，则 $p_0=1$ 且 $p_{d+1}=(1-p_d)/2$。因此一个卦门都会改变这条读出关系，两个门却有 $2048/4096$ 的有序组合将它恢复。其余组合可把原先同纤维的 $1,i$ 送到一对对径读数。每一步在完整四元数空间中都保持距离。[有理四元数逐对复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264613999)
 
+   **双侧门下的正交路线读出（手工推导）。** 取 [§29.5.1 的直弧与正交墙弧](ch34-s04-infinitesimal-trihedron.md#sec-ch34-4-1)，以各自总弧长归一化。令墙路枢点为 $e_3$。制备位置 $p$ 时，先将坐标探针 $i$ 对准 $e_3$，再用从 $e_3$ 到 $p$ 的最短子午线旋转提升成旋量。两条候选路径各自使用一个未知双侧门，并在所有时刻固定该门。每次只读门作用后的同一 Hopf 轴，误差按逐次欧氏距离的最大值计。
+
+   若 $\gamma$ 为直弧中点到墙路枢点的夹角，取 $c=\cos\gamma$。对 $0<\epsilon\le\pi/2$，单读枢点已经达到任意采样可得的最小分辨距离
+   $$
+   D=\sqrt{2-2\max\{(1+c)/2,\;\sin\gamma/\sqrt2\}}.
+   $$
+   在该时刻，墙路读数是带符号坐标轴，直路与其最接近的坐标分量决定距离。两分支分别由采用同一门的配对和相差一个带符号三轴循环的配对达到。这些配对沿整段路线的距离都不超过 $D$。锐噪声半径为 $D/2$。用 [§31.9.1](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-1) 的 RH 临界线 Cayley 角标定时，高谱首项为 $1/(4h_0)$，其中 $h_0$ 是实际零点的高度。 [全程距离界与独立四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270721108)
+
    也可按高度取样生成这些标签（模型与手工推导）。对每枚正零点 $\rho=1/2+i\gamma$，令 $\theta_p=\gamma\log p$，以 $\operatorname{sgn}\cos(2^j\theta_p)$ 给寄存器素数 $p$ 指定第 $j$ 步的爻，遇零取正。六个素数的对数在有理数上线性无关，故每个非零整数模态的频率 $t=\sum_p k_p\log p$ 均非零。取 $X=e^{|t|}$，经典 RH 把 $X^\rho$ 写成共同因子 $\sqrt X$ 与相位 $e^{i\gamma\log X}$ 的乘积。负频率取共轭。由 [@thm-ch34-landau-inclusive-cutoff]，固定 $t$ 的相位和为 $O_t(T)$，其中 $0<\gamma\le T$ 且按解析重数计。除以黎曼–冯·曼戈尔特公式给出的计数 $N(T)\sim T\log T/(2\pi)$，再用韦伊判据，六个初始相位等分布于六维环面。
 
    对固定字长，取整边界是零测集。离开边界时，平移半周翻转首爻，倍增后的各爻保持原值。倍增保持均匀测度，按字长归纳，每个长度 $d$ 的门字占正零点的比例趋于 $64^{-d}$。因此，对 $0<\gamma\le T$ 的正零点按重数各取一个双门字，其中保持同纤维等价关系的比例趋于 $1/2$。逐步倍增属于给定的编码规则。[六爻取样推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264642771)
