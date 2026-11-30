@@ -155,6 +155,19 @@ $$
 
 Indeed each squared difference is bounded by $|p-p^0|$ and also by $(p-p^0)^2/p^0$. The reciprocals of the four right probabilities sum to $16/[(1-X^2)(1-Y^2)]$. At fixed acute $a,b$ the exact linear sensitivity is $D/|\delta|\to1/(2\sin a\sin b)$ as $\delta\to0$. This factor grows when the legs shrink. The uniform square-root exponent is sharp if the side lengths can vary. Set $X=Y=1-2t$ with $0<t<1/2$ and choose $\delta=-4t^2$. The measured table stays nonnegative for all sufficiently small $t$, while its $--$ entry falls from $t^2$ to zero. Consequently $D\geq t=\sqrt{|\delta|}/2$. The two error laws describe the same inverse problem under different control of the leg lengths.
 
+### Reconstructing a spinor with labeled gates {#ou-native-return-tomography}
+
+What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus
+
+$$
+b_{\ell r}(q)=\frac{5+\ell^\mathsf{T}O_q r}{8},
+\qquad O_q=8\,\operatorname{mean}_{\ell,r} b_{\ell r}(q)\,\ell r^\mathsf{T}.
+$$
+
+The inverse follows because each sign triple has mean zero and second moment $I$. It determines every unit spinor up to overall sign. Moreover, for $d=\arccos|q\cdot q'|$ the mean squared reading difference is $\|O_q-O_{q'}\|_{\rm F}^2/64=\sin^2(d)/8$. The first equality follows by taking the second moments again. For the second, $O_q^\mathsf{T}O_{q'}$ is a rotation through angle $2d$. In particular, if both states fit the same labeled data with root-mean-square error at most $\eta$, then $\sin d\leq4\sqrt2\,\eta$.
+
+For exact reconstruction six fixed addresses suffice. Use $+++,+--,-+-$ as left triples, each against the two right triples $+++,+--$. The three left vectors form a basis and recover each of the two right images by linear inversion. Those images and their cross product determine the proper rotation because the right input vectors are nonparallel. With primes assigned in six-line order these addresses are $(30030,210),(2002,14),(3003,21)$, grouped by left triple. This procedure uses only gate-to-input comparisons in one calibrated address frame.
+
 ## 3.4.1.1.3.2 Closed gate words at fixed elapsed time {#calibration-ou-native-clock-loops}
 
 `ARGUED` Reading the intermediate instructions can change a Hopf phase even when a whole word acts as the identity. Use gate $30$, with left rotor $L=(1+i+j+k)/2$ and right rotor $\bar L$, so it sends $q$ to $LqL$. Three repetitions restore every input since $L^3=-1$. At input $q=1$ put $u=(i+j+k)/\sqrt3$. The gate visits $1,L^2,L^4,1$ in order, advancing each time through the short arc of angle $2\pi/3$ on the oriented great circle $e^{tu}$. Along that circle the reference Hopf connection reads $\langle u,i\rangle\,dt=dt/\sqrt3$. One full word has
