@@ -198,6 +198,33 @@ $$
 
 with ten coefficient vectors fixed by the protocol. Perfectly distinguishable observed outputs have mutually orthogonal supports, so any purifications of them are mutually orthogonal too. Twelve labels would therefore require twelve nonzero orthogonal pure vectors, contradicting the dimension bound of ten. This proves the two-call impossibility with arbitrary ancillas and adaptive known operations.
 
+**The minimum ancillary dimension for three parallel calls is two.** `ARGUED` The six-dimensional ancilla above can be reduced to one ancillary qubit, giving four qubits in total. The lower bound also covers mixed probes and any fixed postprocessing. Without an ancilla, the three queried qubits span an eight-dimensional space, which cannot contain twelve pairwise orthogonal nonzero density-operator supports. Exact identification requires these supports to be orthogonal, and any fixed postprocessing followed by readout pulls back to a measurement on the original outputs. Thus the ancillary dimension is at least two.
+
+On the 24-element Hurwitz unit group $H$, put $t(q)=\operatorname{tr}U(q)$ and define $\chi(q)=e^{2\pi\mathrm i r(q)/3}$ from the cyclic class quotient $r\colon H\to\mathbb Z/3\mathbb Z$. The fundamental representation $U$ is irreducible because two coordinate Pauli generators have no common eigenline. The representations $U,\chi U,\bar\chi U$ are pairwise inequivalent because a half-unit in cyclic class one has $t(q)\ne0$ and the three distinct character values $t(q),\chi(q)t(q),\bar\chi(q)t(q)$. On class zero, $t\in\{\pm2,0\}$, and on the other two classes, $t\in\{\pm1\}$. These values give the character identity
+
+$$
+t^3=(2+\chi+\bar\chi)t,\qquad
+U^{\otimes3}\cong U^{\oplus2}\oplus\chi U\oplus\bar\chi U.
+$$
+
+The decomposition follows from uniqueness of complex finite-group representations with a given character. In the three queried qubits, choose one invariant copy equivalent to $\alpha U$ for each $\alpha\in\{1,\chi,\bar\chi\}$, with a known orthonormal basis $e_{\alpha,0},e_{\alpha,1}$. These copies are mutually orthogonal. Prepare
+
+$$
+\lvert\Phi\rangle=\frac1{\sqrt6}
+\sum_{\alpha\in\{1,\chi,\bar\chi\}}\sum_{j=0}^1
+\lvert e_{\alpha,j}\rangle\otimes\lvert j\rangle_A.
+$$
+
+The six summands are orthogonal, so $\|\Phi\|^2=6/6=1$. Put $\lvert\Phi_q\rangle=(U(q)^{\otimes3}\otimes I_A)\lvert\Phi\rangle$. For the relative unit $g=q^{-1}q'$, orthogonality of the invariant copies and the trace on each block give
+
+$$
+\langle\Phi_q\mid\Phi_{q'}\rangle
+=\frac{t(g)(1+\chi(g)+\bar\chi(g))}{6}
+=\frac{t(g)^3-t(g)}6.
+$$
+
+This is zero off the center and equals $1,-1$ at $g=1,-1$, respectively. Hence the twelve projective labels still give twelve orthogonal pure states, and projection onto these known states identifies the endpoint exactly. One ancillary qubit is therefore necessary and sufficient for three parallel calls in the ideal ordinary-channel model with the same retained endpoint, known input preparation and known output measurement.
+
 For a random native-ray law, retain the same draw across all three calls within each ideal trial. The measurement returns that trial's full ray label with certainty. Fresh independent draws across trials then give label frequencies estimating the complete twelve-ray law. This extends the preceding cyclic-class readout to the full endpoint. The resource count belongs to the stated ideal channel model, with hardware realization requiring experimental validation of preparation, control and detection.
 
 This real random-ray carrier cannot be replaced by arbitrary CPTP processes. The qubit reset channel $\mathcal E(\sigma)=\lvert0\rangle\langle0\rvert\operatorname{tr}\sigma$ has normalized Choi state $\lvert0\rangle\langle0\rvert\otimes I_2/2$ and purity $1/2$. The completely depolarizing channel has Choi state $I_4/4$ and purity $1/4$. Every unitary Choi vector has both marginals $I_2/2$, so both channels have acceptance $1/4$ against every unitary Choi projector. The twelve-reference inverse returns $I_4/4$ for both and cannot measure arbitrary process purity. For the classical unitary mixtures here, the Choi matrix in the $J(e_a)$ basis is exactly the real matrix $\rho$, which is why the purity formula applies.
