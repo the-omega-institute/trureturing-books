@@ -279,3 +279,24 @@ L_{\rm fold}-L_{\rm direct}=
 \frac{1/\sqrt2+r_0-\sqrt{1/2+r_0^2}}{2\sqrt2\,\gamma}+O(\gamma^{-3}).
 $$
 The coefficient is positive. Traversal at the same constant actual arclength speed gives different durations even when the normal clocks agree.
+
+### Error in recovering the normal clock from transport {#ou-body-normal-clock-transport-inverse}
+
+`ARGUED` For the balanced split $u=v=\sqrt w$, put $\tau=-\log w$ and use the orientation with $J\ge0$. The two readouts of the relative transport are
+$$
+S(\tau)=\sin J=\tanh(\tau/2),\qquad
+D(\tau)=\sin^2(J/2)=\frac{1-\operatorname{sech}(\tau/2)}{2}.
+$$
+For $0\le\tau\le H$ and a scalar report with absolute error at most $\xi$, the optimal estimator is the midpoint of the compatible clock interval. For either readout $Z$, let $G_Z=Z^{-1}$ and $d_Z=\min(2\xi,Z(H))$. Its worst error is half the largest increment of $G_Z$ across a readout interval of width $d_Z$. The midpoint of the two endpoint readouts supplies a report that attains this lower bound.
+
+For the signed sine, $G_S(s)=2\operatorname{artanh}s$ is convex, so the worst interval is at the upper endpoint. Its exact error is $[H-G_S(S(H)-d_S)]/2$. At fixed $H>0$ this is $2\cosh^2(H/2)\xi+O(\xi^2)$. For fidelity, $G_D(d)=2\operatorname{arcosh}(1/(1-2d))$. Its derivative decreases to one minimum and then increases, because $D'(\tau)=\operatorname{sech}(\tau/2)\tanh(\tau/2)/4$. Hence the largest increment of $G_D$ is at a range endpoint. If a readout interval straddles the derivative minimum, the derivative of its increment as the interval slides is increasing, so it cannot give a larger interior maximum. The exact error is
+$$
+\frac12\max\{G_D(d_D),\ H-G_D(D(H)-d_D)\}.
+$$
+At sufficiently small $\xi$ the lower endpoint controls this loss, giving $\sqrt{8\xi}+O(\xi^{3/2})$. The quadratic fidelity near zero therefore has a square-root inverse error. The signed sine has a finite local error gain there.
+
+With an unknown split the two transport readouts alone only bound the clock from below. Indeed for every fixed $w$ the nondegenerate splits attain every positive magnitude up to the balanced maximum. For a reported exact nonzero signed magnitude $s$, every clock in $[2\operatorname{artanh}s,H]$ is feasible within the model, when this interval is nonempty.
+
+If the common clock is measured independently, the fidelity also determines the unordered split. At fixed $w$, set $s_w=\sqrt w$ and $A_w=2(1+w)$. Then $u,v$ are the roots with product $w$ and sum $1+w-A_w\delta$. Put $q=\delta_{\max}-\delta$. The imbalance is $|u-v|=\sqrt{4s_w A_w q+A_w^2q^2}$. Its slope decreases on the positive $q$-range, so the widest compatible imbalance interval at error $\xi$ begins at the balanced endpoint. With $d=\min(2\xi,\delta_{\max})$, the exact minimax imbalance error is $\sqrt{4s_w A_w d+A_w^2d^2}/2$. This gives a sharp square-root certificate for how close the two legs are to balance. Exchanging the two labels preserves both reported scalars.
+
+For the Cayley overlap $w_\gamma$ above, the continuous calibration has $d\tau_\gamma/d\gamma=-1/[\gamma(4\gamma^2+1)]$. The derivative of the signed sine along that calibration is $-1/(8\gamma^3)+O(\gamma^{-5})$, and the fidelity derivative is $-1/(256\gamma^5)+O(\gamma^{-7})$. Thus at fixed large $\gamma$, infinitesimal raw readout errors have local inverse gains asymptotic to $8\gamma^3$ and $256\gamma^5$ for the ordinate, respectively. These derivative gains concern the specified continuous calibration. The spectral label restricts the eligible ordinates to the zero set.
