@@ -404,6 +404,20 @@ In the body frame at $q=q(\theta,\theta)$ from the square construction, the row 
 
 At target log time $t>0$ run $m=\lfloor t/\tau_M\rfloor$ cycles. The actual time tends to $t$ and coherent orientation gives a signed angle tending to $t/(4K)$. If orientations are instead sampled independently and uniformly at each return, let $D_m$ be the root-mean-square labeled reading difference from the initial frame. For this sampling law $\mathbb E D_m^2=[1-(\cos\Phi_M)^m]/16\to0$. Indeed the characteristic function of the sum of the signed angles is $(\cos\Phi_M)^m$ at unit argument, and $m\Phi_M^2\to0$. The two orientation procedures have exactly the same word clock at every finite height and cycle count.
 
+### Can three exposures cancel a phase origin that drifts with time? {#clock-ou-three-exposure-affine-phase}
+
+`MODEL` Prepare the same two-leg orthogonal route three times, taking the first-leg directions $+i,-i,+i$ with the same angle $h$ and keeping the second-leg angle fixed. Write $\theta=(1-2\lambda)h$. At exposure times $0,rT,T$, where $0<r<1$, the ideal unit phasors $z_0,z_1,z_2$ have geometric phases $\theta,-\theta,\theta$, each shifted by the instrument origin $\chi(t)$. First take $\chi(t)=\alpha+vt$ with unknown intercept and slope, both fitted for each candidate connection.
+
+`ARGUED` If $r=p/q$ in lowest terms, the complete invariant of the three readings under affine drift is
+$$
+z_0^{\,q-p}z_1^{-q}z_2^{\,p}=e^{2q\mathrm i\theta}.
+$$
+The three integer coefficients sum to zero, as does their time-weighted sum. Conversely, if the products of two records agree, choose an affine phase to match the first and last readings. Adding $k$ full turns to the lifted last phase adds $2\pi kp/q$ to the middle correction. Coprimality makes these corrections run through all $q$ residue classes, and equality of the products ensures that one matches the middle reading.
+
+If the ideal invariant phases of two candidates have angular separation $L\in[0,\pi]$ and each raw phase has independent angular error up to $\delta$, the first ambiguity radius is exactly $L/(4q)$. The coefficients have absolute sum $2q$, so each candidate’s errors can move its invariant by at most $2q\delta$. Target the midpoint of the shorter arc and distribute equal raw errors with the signs of the coefficients in each candidate to attain the bound. For example, equal timing $r=1/2$ and $h=\pi/6$ give equally spaced invariant phases for the two flat transports and Levi-Civita transport, with raw radius $\pi/12$.
+
+If the origin has bounded curvature $|\chi''|\le A$, the linear interpolation remainder bounds the additional invariant phase by $K=qAT^2r(1-r)/2$. Quadratic origins attain every value from $-K$ to $K$ and still allow an arbitrary affine term. The critical radius thus becomes $(L-2K)_+/(4q)$. Exact timing ratios matter. For irrational $r$ and an unbounded slope, adding $k$ turns at the last exposure after aligning the endpoints rotates the middle phase by $2\pi kr$. These angles are dense on the circle. For any prescribed pair of transports, every positive raw error radius then allows a common record.
+
 ## 3.4.1.1.7.7 What survives when the addresses are erased? {#clock-ou-unlabeled-native-return-histogram}
 
 `ARGUED` Suppose the observer retains only the multiset of all $64$ exact return readings taken once per address. For the four tetrahedral triples $v_i$ form $M_{ij}=v_i^\mathsf{T}O_qv_j$. From the centered values $8b-5$ one obtains the unordered magnitudes of these $16$ entries with a known fourfold repetition. Away from a finite union of exceptional linear sections of the rotation group, the multiset determines the rotation up to independent proper cube rotations on its left and right, and transposition.
