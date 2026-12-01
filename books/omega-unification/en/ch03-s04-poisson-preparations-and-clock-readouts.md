@@ -340,91 +340,9 @@ Can a clock accumulate using only the composed gate action? Take all $288$ bilat
 
 Dazhuang has order $3$ in this quotient, and the corresponding single gate maps to its square. Periodic clocks can therefore distinguish one execution of Dazhuang from two, while every such clock agrees on the corresponding single gate and two Dazhuang executions. Assigning positive, unbounded elapsed time to repeated instructions requires retaining path history or adding an external parameter. For a specified nonzero spectral ordinate $\gamma$, realizing the physical phase $e^{i\gamma t}$ as a character of this finite group also requires compatibility with every gate relation. An order-three gate, for example, must satisfy $e^{3i\gamma t}=1$.
 
-**What gate action can three constant-rate phases identify?** Start from a known spinor $q_*$ and use $q(t)=q_*\exp(it/2)$ for preparation about the fixed axis $i$. At each phase repeat the four labelled readings above on the same unknown bilateral Hurwitz action. Here $t$ is the rotation angle. Every imbalance has the form $A+B\cos t+C\sin t$ because the right factor rotates the last two columns of $R_{q_*}$ about its first column. Three equally spaced phases $t_k=\phi+2\pi k/3$ recover this function with weights $(1+2\cos(t-t_k))/3$. The weights sum to one, at most one is negative, and each is at least $-1/3$, giving maximum error amplification $5/3$. For known common phase $\phi$, a four-reading imbalance gap $\Delta_*$ at $q_*$ gives a gap of at least $3\Delta_*/5$ across all twelve readings.
+[Recovering a gate action from phase samples](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-hopf-phase-sample-identification).
 
-**Why use equal phase intervals?** For three distinct sampling points $t_j$, the weights for interpolating an affine first harmonic are
-$$
-\ell_j(t)=
-\frac{\sin((t-t_k)/2)\sin((t-t_l)/2)}
-{\sin((t_j-t_k)/2)\sin((t_j-t_l)/2)},\qquad \{j,k,l\}=\{1,2,3\}.
-$$
-The product of sines has a constant term and first harmonics, and its values at the three nodes give the required interpolation. With separate bounded errors in the samples, the maximum amplification at $t$ is $\sum_j|\ell_j(t)|$. Take the largest consecutive circular gap $\Delta\ge2\pi/3$. Move its midpoint to zero so the endpoints are $\pm\Delta/2$. At the midpoint the third node has a negative weight of magnitude at least $\tan^2(\Delta/4)\ge1/3$. Its numerator has magnitude $\sin^2(\Delta/4)$, and the denominator is at most $\cos^2(\Delta/4)$. Since the weights sum to one, the maximum amplification is at least $5/3$. Unequal intervals force a strictly larger gap and hence a strictly larger lower bound. Equal spacing uniquely attains the minimum up to a common rotation. The optimum concerns interpolation error across all affine first harmonics.
-
-**How much does extra phase sampling reduce the worst error?** For $n\ge3$ distinct phases, suppose each sample of $f(t)=a+b\cos t+c\sin t$ has absolute error at most $\epsilon$. The sharp worst-phase prediction error is $\epsilon K$, where $K$ is the largest $\|f\|_\infty$ among first harmonics with all sample magnitudes at most one. At zero observed data, opposite extremizing signals are both feasible. For any observed data, the difference of two feasible signals has sample magnitudes at most $2\epsilon$, so predicting the midpoint of the feasible values at the requested phase attains the bound.
-
-Let $x$ and $y$ be the distances from a direction $\phi$ and its antipode to their nearest samples. A reading $a+r\cos(t-\phi)$ with $r\ge0$ has all samples in $[-1,1]$ precisely when $a+r\cos x\le1$ and $a-r\cos y\ge-1$. Maximizing $a+r$ gives
-$
-K=\max_{\phi} F(x,y),\qquad F(x,y)=1+\frac{2(1-\cos x)}{\cos x+\cos y}.
-$
-For an equally spaced design, put $L=\pi/n$. With even $n$, the two distances agree, so the maximum is $F(L,L)=\sec L$. With odd $n$ they satisfy $x+y=L$, and $F(x,L-x)$ increases with $x$, reaching $F(L,0)=1+2\tan^2(L/2)$. The derivative has positive sign for $x>0$ because $\cot(x/2)>\tan((L-x)/2)$.
-
-To compare arbitrary designs take the midpoint of a largest gap $2x$, so $x\ge L$. For odd $n$, $F(x,0)$ is a lower bound and is strictly larger than $F(L,0)$ if $x>L$. For even $n$, set $y_0=\max(0,\pi-(n-1)x)$. Number the nodes from $t_0=0$ to $t_1=2x$ and onward around the circle. When $y_0>0$, the antipode $\pi+x$ lies between $t_{n/2}\le nx$ and $t_{n/2+1}\ge 2\pi-(n-2)x$, so $y\ge y_0$. For $L\le x\le\pi/(n-1)$, $F(x,\pi-(n-1)x)$ is strictly increasing because
-$
-\cot(x/2)\ge\sqrt3>4(\sqrt2-1)\ge(n-1)\tan(y_0/2).
-$
-The last inequality follows from convexity of $\tan$ on $[0,\pi/8]$. For larger $x$, the increasing bound $F(x,0)$ takes over. Hence equal spacing uniquely minimizes the gain, up to common rotation, for each $n$. Here the error is for predicting an individual phase of the affine first harmonic.
-
-For unknown common phase, let $x=R_{q_*}i$ and suppose its three absolute coordinates are positive and distinct. The four settings cover all three columns. Sample means identify the constant column and hence the right cyclic permutation. The magnitude of any constant reading then identifies the left cyclic permutation. Matching records require equal harmonic coefficients after applying the relative left and right signs, so the phase difference is $0$ or $\pi$ modulo $2\pi$. The four pairs determine the corresponding axis signs uniquely. At difference $\pi$, the right factor changes from $B$ to $Bi$, since $q(t+\pi)=q(t)i$. The readings identify the gate and phase up to this equivalence.
-
-Put $\mu=\min_r|x_r|$, $\eta=\min_{r\ne s}\bigl||x_r|-|x_s|\bigr|$, and $m=\sqrt{1-\max_r|x_r|^2}$. The imbalance gap between distinct gate classes is at least $\min(\mu,\eta,\sqrt{3/2}\,m)$ even when the two candidates have different offsets. When the constant columns or left cyclic permutations differ, sample means give the first two bounds, respectively. When both agree and the constant signs agree, distinct classes require both a positive and a negative relative sign among the oscillating readings. One amplitude difference is then at least $\sqrt2\,m$, and one of the three samples reads at least $\sqrt3/2$ of that amplitude. A mismatched constant sign separates the sample means by at least $2\mu$. This positive gap concerns the finite gate classes. The common phase itself varies continuously.
-
-Take $q_*=(2,-13,-5,-2)/\sqrt{202}$, whose three absolute constant coordinates are $(144,122,72)/202$. In the ideal model, a per-reading memory-fraction error below $11/404$ identifies the gate class. To prepare on $D_4$, round the ideal input at scale $N>1$. When the nearest integers have odd total, move the coordinate with the largest rounding error to the nearest integer of opposite parity. If the largest error is $d\le1/2$, the squared Euclidean error is at most $4d^2+1-2d\le1$. Normalization then changes a memory fraction by at most $1/N$.
-
-**How can we recover the gate class with unknown common phase?** Choose one representative of each of the $72$ gate classes. Its twelve ideal memory fractions have the form $a_\ell+b_\ell\cos\phi+c_\ell\sin\phi$. For measured fractions $m_\ell$ and total per-reading error bound $\epsilon$, seek $(x,y)$ on the unit circle satisfying the closed inequalities
-$$
-m_\ell-\epsilon\le a_\ell+b_\ell x+c_\ell y\le m_\ell+\epsilon.
-$$
-Check the constant inequalities, then test $(1,0)$ and all intersections of the remaining boundary lines with the unit circle. There are at most $49$ points per candidate. If the feasible set is nonempty and omits $(1,0)$, it has a boundary point on the circle, where a nonconstant inequality is tight. The enumeration therefore includes tangencies and isolated solutions. Integer calibration and exact thirds of a phase give coefficients in $\mathbb Q(\sqrt3)$. Rational readings and error bounds allow exact sign comparisons in a quadratic extension of this field for each intersection. With total error below a quarter of the imbalance gap between classes, exactly one class passes.
-
-Retain the same actual ordinate $\gamma$ and prescribe the phase law $t=\phi+\gamma s$. For $\widehat\gamma>0$, use delays $s_k=2\pi k/(3\widehat\gamma)$ for $k=0,1,2$. An estimate with $|\gamma-\widehat\gamma|\le d_\gamma$ perturbs a memory fraction by at most $2\pi d_\gamma/(3\widehat\gamma)$. The midpoint of the [zero interval in the appendix](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-smoothed-formula) permits $d_\gamma\le10^{-13}$. Scale $N=64$ and instrument error $1/128$ stay below $11/404$ with this timing error included. Physical application requires repeatable preparations, transport and observations realizing the specified model.
-
-One native right trigram always cycles the unoriented coordinate axes. On the preparation side, two opposite cycles restore the fixed-axis clock equivalence, which holds for exactly half the ordered double gates. A general ternary transport has a latitude of possible outputs under one axis, and a relative-rotation probe can resolve that ambiguity. [Double-gate clock equivalence and Hopf transport](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-hopf-clock-equivalence)
-
-Read two fixed bilateral gates in a common oriented frame. If the shorter arc between the preparation phases is strictly less than a half-turn, the two readings recover the weights of the two nonzero residue classes modulo three. When the starting phases of the two rounds are only approximately shared, the allowed preparation angles determine the error gain. [Directed weight readings with two native gates](ch03-s04-s04-prime-frequency-clock-filters.md#ou-two-gate-directed-weight-readout)
-
-**How many uniform gate choices can one zero ordinate supply?** `ARGUED` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Use the calibration of *Quantum Geometry* §38.18. Sample one nontrivial zero $\rho=1/2+i\gamma$ with $0<\gamma\le T$, giving equal weight to each occurrence counted with analytic multiplicity. Write $N(T)$ for the count. Retain $x_p=\gamma\log p/(2\pi)\bmod 1$ for $p=2,3,5,7,11,13$ throughout the word. At step $0\le j<d$, take the sign of $\cos(2\pi 2^j x_p)$, assigning a positive bit at zero. In prime order the first and last three signs give the left and right native trigrams. Write $W_d(x)$ for the word. Under Haar probability on the six-torus, a half-turn in one coordinate flips just its first bit almost surely, and doubling preserves uniform measure. Induction on the remaining bits and independence across coordinates give the law $U_d$ of $d$ independent uniform hexagrams. For the zero-phase law $\mu$, a hand derivation gives
-
-$
-\Delta_{T,d}=\sup_E\left|\Pr_\mu(W_d\in E)-U_d(E)\right|
-\ll \frac{2^d+1}{\log T}.
-$
-
-The supremum covers every depth-$d$ word event, with a constant independent of $d\ge1$ and $T$. Thus the whole-word total variation tends to zero when $2^d=o(\log T)$.
-
-For sufficiently large $T$, set $H=\lfloor\log T/(2\log 30030)\rfloor$. For $0<\|k\|_\infty\le H$, use conjugation as needed and write $X=\exp|\sum_p k_p\log p|=A/B>1$ in lowest terms. Unique factorization gives $AB=\prod_p p^{|k_p|}\le30030^H\le\sqrt T$. Comparison with a power of two gives $q\le2X$ for the nearest prime power $q$. Thus $\log X\ge1/A$, and for $q\ne X$ the integer gap $|A-Bq|\ge1$ gives $|\log(X/q)|\ge1/(2A)$. In the sharp-cutoff formula of Appendix C.1 the oscillatory integral is bounded by $2/|\log(X/q)|$ off resonance and equals $T$ at resonance. The critical-line theorem turns $X^\rho/\sqrt X$ into the pure phase $X^{i\gamma}$. After normalization, the remainder, including the off-resonant term, is bounded by $O(\sqrt{AB}\log^2(3T))$ uniformly, since $A/\sqrt X=\sqrt{AB}$. Dividing by $N(T)\sim T\log T/(2\pi)$ gives
-
-$
-\widehat\mu(k)=M_k+O(T^{-3/4}\log T),\qquad
-M_{\pm n e_p}=-\frac{T\log p}{2\pi N(T)p^{n/2}}\quad(1\le n\le H).
-$
-
-All other nonzero modes have $M_k=0$, since only a single-prime mode can give an exact prime power. Six geometric series give $\sum_{k\ne0}|M_k|\ll1/\log T$ in this band. The $O(H^6)$ remainders sum to $o(1/\log T)$. [Sharp-cutoff estimate in Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
-
-To control rounding, take $m=\lfloor H/2\rfloor+1$ and the circle Fejér kernel $F_m(u)=m^{-1}(\sin(\pi m u)/\sin(\pi u))^2$, extended by continuity. Its normalized square $K_m=F_m^2/\int F_m^2$ has degree $2m-2\le H$. The identity $\int F_m^2=(2m^2+1)/(3m)$ and the sine bounds give $K_m(u)\ll\min(m,m^{-3}\|u\|^{-4})$, where $\|u\|$ is distance to the nearest integer. On $\|u\|\le1/(4m)$ we have $F_m\ge4m/\pi^2$, so this interval carries a fixed positive mass. For independent jitter $Z$ of product density $K=K_m^{\otimes6}$, it follows that $\Pr(\|Z\|_\infty\le1/H)\ge c>0$. Integrating the pointwise bound gives $\mathbb E\|Z\|_\infty\ll1/H$. Since $|\widehat K|\le1$, the absolute Fourier sum above gives $\mu*K$ a density $1+O(1/\log T)$ uniformly relative to Haar probability.
-
-In each coordinate the cuts are $(2\ell+1)/2^{j+2}\bmod1$, a total of $\sum_{j=0}^{d-1}2^{j+1}=2^{d+1}-2$ points. Let $B_r$ be the union of the **closed** strips where some coordinate lies within $r$ of a cut. Its Haar volume is at most $12(2^{d+1}-2)r$. From any point of $B_r$, a displacement of at most $1/H$ in the maximum norm lands in $B_{r+1/H}$. Hence
-
-$
-c\,\mu(B_r)\le(\mu*K)(B_{r+1/H})\ll 2^d(r+1/H).
-$
-
-Given $Z=z$, a change in any bit requires the starting point to lie in $B_{\|z\|_\infty}$, including when either endpoint is a tie. By independence, the probability that the word changes is at most $\mathbb E\,\mu(B_{\|Z\|_\infty})\ll2^d/H$. Integrating the smoothed density over the preimage of any word event costs a further $O(1/\log T)$, giving the stated bound.
-
-Keep the unknown common phase and labelled readings above, insert the word on the preparation side, and execute the full native alphabet on $D_4$. Preserving clock equivalence requires exactly that the right factor preserve the unoriented $i$ axis. In the ideal walk the axis moves to either of the other two with equal probability. Its return probability obeys $p_0=1$ and $p_{d+1}=(1-p_d)/2$, giving $p_d=[1+2(-1/2)^d]/3$. The encoded preservation probability is within $\Delta_{T,d}$ of $p_d$. It is exactly zero at one step and $1/2+O(1/\log T)$ at two. The same additive bound holds for the mean of every $[0,1]$-valued word statistic. For instance, for a fixed input and rank-two observer plane, the mean memory share conditional on a preserving double gate is $1/2+O(1/\log T)$, since the ideal conditioning event has probability $1/2$. Reading $\gamma$ as well allows a record-by-record test of $W_d=W_d(x(\gamma))$. An independently sampled uniform word passes that test with probability only $64^{-d}$. A physical timing comparison additionally requires a calibrated path and clock coupling.
-
-Each prescribed depth-$d$ word has relative frequency error $O(2^d/\log T)$ through height $T$ when $\log T\ge C2^d$. [Individual word frequencies and phase stability](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
-
-**How narrow can the Poisson preparation be for growing gate words?** Sample one actual signed ordinate with analytic multiplicity and weights proportional to $P_a(\gamma-U)$, where $P_a(t)=a/[\pi(a^2+t^2)]$. Use that ordinate throughout the six-prime gate word. Let $T\le U\le2T$, $a\le\sqrt T$, and put $H=\lfloor\log(a/(48\log\log T))/\log 30030\rfloor$. For $H\ge2$ and sufficiently large $T$, the whole-word error in total variation is
-$
-O\!\left(\frac{2^d}{H}+\frac1{\log T}\right).
-$
-Thus the Poisson width may grow with $a/\log\log T\to\infty$, and the word law still converges whenever $2^d=o(\log(a/\log\log T))$.
-
-For a nonzero integral mode with $\|k\|_\infty\le H$, choose the sign so $\lambda=\sum_p k_p\log p>0$. Write $X=e^\lambda=A/B$ in lowest terms. Then $AB\le30030^H\le a/(48\log\log T)$ and $\lambda\ge1/A$. Apply the Guinand–Weil formula to $h(t)=P_a(t-U)e^{i\lambda t}$. This test is analytic in $|\Im t|\le3/4<a$ for large $T$ and decays quadratically on each horizontal line there. With angular Fourier variable $s$, its transform is $e^{-a|s-\lambda|}e^{iU(\lambda-s)}$. An exact prime-power resonance at $n=X$ therefore contributes $-\Lambda(X)/(2\pi\sqrt X)$. All other positive-frequency terms near $X$, for $X/2\le n\le2X$, satisfy $|\log(n/X)|\ge|n-X|/(2X)$. The nearest nonresonant integer is at least $1/B$ away and successive integers on each side are one apart. Summing the geometric tails costs $O(e^{-a/(2A)})$ since $\log(2X)/\sqrt X$ is bounded and $a/(2X)\ge24\log\log T$. The farther prime terms cost $O(2^{-a/2}\sqrt X\log(2X))$ by extracting $2^{-a/2}$ and summing the remaining power tails. The negative-frequency prime terms are $O(2^{-a/2})$.
-
-For the archimedean term let $D(t)=\Re\psi(1/4+it/2)-\log\pi$. Its constant part $D(U)\widehat h(0)$ is $O(\log T\,e^{-a/A})$. The weighted difference $D(t)-D(U)$ has absolute integral $O((a/T)[1+\log(1+T/a)])$. On $|t-U|\le U/2$ use $D'(t)=O(1/T)$. Outside, set $t=Uv$ and integrate a multiple of $(1+|\log|v||)/(v-1)^2$. The pole evaluations are $O(a\sqrt X/T^2)$. At $\lambda=0$ the same estimates give total weight $Z=\log T/(2\pi)+O(1)$.
-
-The nonzero modes after normalization thus equal $-\Lambda(X)/(2\pi Z\sqrt X)$ plus remainders whose absolute sum on the cube is $o(1/\log T)$. Indeed $e^{-a/(2A)}\le(\log T)^{-24}$, and the archimedean error is $O(T^{-1/2}\log T)$ before normalization. The single-prime main terms have summable geometric coefficients. The preceding squared Fejér smoothing and closed-strip coupling therefore apply with this $H$. For a fixed unit input in the calibrated gate model, this controls word-only averages, including the fraction of preparation-side words preserving clock equivalence. Observations using the retained ordinate in addition to the word require a joint estimate. Stable representatives of every prescribed word can be selected within one Poisson width. [Stable gate words within one Poisson width](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-stable-words-in-finite-window)
+[Sampling gate words with zero ordinates](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-poisson-ordinate-gate-sampling).
 
 Use the unit-quaternion model of AXIOM-Ω from §39.1 of *Quantum Geometry*. Its carrier is $S^3\subset\mathbb R^4$, its ternary comparison is $[x,y,z]=xy^{-1}z$, and its reading is $\kappa(x,y)=(1+\langle x,y\rangle)/2$, with the ambient Euclidean inner product. Endpoint transport from $x$ to $y$ acts on any state $w$ by $T_{xy}(w)=[y,x,w]$. Law I gives
 
