@@ -665,6 +665,19 @@ When these conditions hold, integrate $d\log L=b$ and fix the constant with one 
 
 In flat spacetime choose rigidly rotating observers with constant angular speed $\Omega$, inside $|\Omega|r<1$. These observers rotate with zero shear and expansion. Their acceleration is $a=d\log\sqrt{1-\Omega^2r^2}$, giving $L(r)=\sqrt{1-\Omega^2r^2}$. Instead take comoving observers in the metric $-dt^2+e^{2Ht}dx^2+e^{-2Ht}dy^2+dz^2$ for $H\ne0$. Their acceleration and expansion both vanish, while their shear has opposite signs on the two axes. Light travelling along the $x$ and $y$ axes between times $t_e,t_r$ has frequency ratios $e^{-H(t_r-t_e)}$ and $e^{H(t_r-t_e)}$, respectively. Volume expansion alone misses this directional difference. Each example uses its specified metric and family of observers.
 
+<a id="ou-native-two-axial-echo-shear"></a>
+
+**Can one source clock test whether space expands differently along different axes?** `MODEL` Use the proper time $t$ of comoving observers and the metric $-dt^2+\sum_i a_i(t)^2(dx^i)^2$ with smooth positive $a_i$. On axis $i$ define optical time $T_i(t)=\int_0^t ds/a_i(s)$ and assume each $T_i$ maps the real line onto itself. Send light along that axis to an instantaneous reflector at known comoving coordinate distance $r$. The null-path equation is $|dx^i|=dt/a_i(t)$, so the reunion time on the source clock and the frequency ratio for a phase-preserving return are
+$$
+E_{i,r}(t)=T_i^{-1}(T_i(t)+2r),\qquad
+\frac{\nu_{\rm ret}}{\nu_{\rm emit}}=\frac1{E_{i,r}'(t)}
+=\frac{a_i(t)}{a_i(E_{i,r}(t))}.
+$$
+
+`ARGUED` On one axis install reflectors at two comoving distances $r_1,r_2$ of irrational ratio and measure both full echo maps exactly at all departure times in the chosen source-clock units. If a second scale factor gives the same maps, $h=\widetilde T_i\circ T_i^{-1}$ satisfies $h(s+2r_j)=h(s)+2r_j$. The [dense-translation argument for echo maps](#ou-native-echo-proper-label) makes $h(s)-s$ constant, and a common origin gives $T_i=\widetilde T_i$. On each axis this recovers $a_i=1/T_i'$. Comparing the three $a_i'/a_i$ then gives the [shear of the comoving clocks](#ou-native-regional-congruence-clock) by subtracting their mean. Zero shear permits constant positive ratios between the three scale factors. Absolute recovery uses the calibrated mirror coordinates on each axis.
+
+Commensurate reflector distances can conceal nonzero shear. Suppose every $2r_j$ on every axis is an integer multiple of $P>0$. Put $T_x(t)=t+\epsilon\sin(2\pi t/P)$ with $0<|\epsilon|<P/(2\pi)$, and set $a_x=1/T_x'$, $a_y=a_z=1$. All the measured axial echo maps are $t\mapsto t+2r_j$, and all their frequency ratios are one. Yet $a_x'/a_x$ is nonzero at generic times and differs from the other two rates. The mirror coordinates and the source clock units are fixed in this example.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
