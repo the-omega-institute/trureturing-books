@@ -371,6 +371,32 @@ $$
 
    **两站联络的标量匹配（PROVED / CERT / OPEN）。** 对径向系数 $\alpha_e$ 为正的独立联络范数，树级提升为 $\Delta\lambda_H=\sum_e\kappa_e^2/(4\alpha_e)$。当 $\lambda_{C2,e}>0$ 且联络的奇异值相等时，色联络的系数为 $\alpha_e=\lambda_{C1,e}+\lambda_{C2,e}/3$。取低能侧输入 $\lambda_H(M^-)=-0.05864$，实弱联络的 $Q1$ 和 $Q2$ 例子均有在每个非零场方向上严格为正的初始四次势，且标量接触算符范数低于 $2$。一圈中 Higgs 势对场分量的 Hessian 产生联络之间的范数四次项，其贝塔函数乘以 $16\pi^2$ 后的系数为 $4\kappa_e\kappa_f$。一直延伸到规范微扰护栏的完整耦合两圈稳定区间仍待确定。 [#3663](https://github.com/the-omega-institute/trureturing-books/issues/3663#issuecomment-7256995468)
 
+   有限个横向双标量通道的规范响应也能直接检验公共哈尔角核。设各通道采用导数流顶角，具有与能量无关的正权重 $w$、非负质量和严格为正的产生阈值，且至少有一条活跃通道。横向流贡献两次质心动量，相空间再贡献一次。对质量对 $(m_a,m_b)$，令 $L=(m_a+m_b)^{-2}$、$\rho=[(m_a-m_b)/(m_a+m_b)]^2$、$F_\rho(u)=[(1-u)(1-\rho u)]^{3/2}$。去掉共同动量因子和欧氏交替符号后，一次减除色散系数为
+
+   $$
+   A_n=\sum_{\mathrm{通道}}wL^{n+1}\int_0^1u^nF_\rho(u)\,du.
+   $$
+
+   哈尔矩的精确值为 $H_n=(2n)!/[4^n n!(n+1)!]$。若公共角核的正尺度混合能够复现这些系数，$b_n=A_n/H_n$ 必为非负尺度上的正测度矩，因而多项式泛函 $\mathcal L(x^n)=b_n$ 必须满足 $\mathcal L(P^2)\ge0$。 [《Omega Math》§11.2 精确哈尔矩](https://github.com/the-omega-institute/trureturing-books/blob/cb66b5ae6072ac5f38fc1d65508a1e89e9744cf2/books/omega-math/zh/ch11-pi-free-haar-integration.md#L71)
+
+   令 $h_\rho(v)=3F_\rho'(v)+2vF_\rho''(v)$。两次分部积分给出 $\int_0^1v^{n+1}h_\rho(v)\,dv=(n+1)(2n+1)\int_0^1v^nF_\rho(v)\,dv$。再代入贝塔积分 $H_n^{-1}=(n+1)(2n+1)\int_0^1t^n/(2\sqrt{1-t})\,dt$，交换积分次序即得
+
+   $$
+   q_\rho(u)=\frac12\int_u^1\frac{h_\rho(v)}{\sqrt{1-u/v}}\,dv,\qquad
+   \mathcal L(P^2)=\sum_{\mathrm{通道}}wL\int_0^1q_\rho(u)P(Lu)^2\,du.
+   $$
+
+   其中 $q_\rho(0)=-1/2$。直接微分得 $|h_\rho(v)|\le21/\sqrt{1-v}$，故 $|q_\rho(u)|\le21\pi/2<42$。取 $\delta=2^{-11}$。当 $0<u\le\delta$ 时，在 $v=2u$ 处分段估计与 $q_\rho(0)$ 的差值，前段用 $|h_\rho|\le30$，后段用 $(1-u/v)^{-1/2}-1\le2u/v$，得到 $|q_\rho(u)-q_\rho(0)|\le75u+21u\log(2/u)<1/4$。因此在 $[0,\delta]$ 上恒有 $q_\rho\le-1/4$，与质量比无关。
+
+   可以构造同一个多项式利用所有阈值的负区间。将 $m$ 个不同的逆阈值排为 $L_1<\cdots<L_m$，取 $\phi(t)=1-t+t^2/2$、$D_0=0$、$N_j=4096(58D_{j-1}+21)$、$D_j=D_{j-1}+N_j$，以及 $P(x)=\prod_{j=1}^m\phi(x/L_j)^{N_j}$。对 $u\in[\delta/4,\delta/2]$、$v\in[\delta,1]$，在 $L_jv$ 与 $L_ju$ 处比较各因子。较大尺度的因子由单调性给出比值至多为 $1$，较小尺度的因子由 $(1+t^2)/8\le\phi(t)\le1+t^2$ 给出比值至多为 $2^{29}$，本尺度的因子比值至多为 $1-2^{-13}$。因此
+
+   $$
+   \frac{P(L_jv)^2}{P(L_ju)^2}
+   \le2^{58D_{j-1}}(1-2^{-13})^{2N_j}<2^{-21}.
+   $$
+
+   以 $P(L_ju)^2$ 在比较区间内的最小值为单位，负贡献的绝对值至少为 $\delta/16$，正尾部至多贡献 $42\cdot2^{-21}<\delta/16$。故每条通道的积分都严格为负。由于 $\deg P=2D_m$，前 $4D_m+1$ 个系数足以使 Hankel 矩阵出现负方向，且这个阶数上界只取决于不同产生阈值的个数。检验无需预先知道各阈值。应用于十九站点壳时，仍需从底层作用量导出质量对与带荷流矩阵元的模平方，分离横向标量色散系数并完成规范阈值匹配。
+
    在希格斯匹配中，常背景同谱的标量块仍可能给出不同的含动量核。取四维同一规范表示、标准动能的两个三维标量味块，在各自参考本征基中将质量平方矩阵写为 $M_0+hV$ 与 $M_0+h\widetilde V$，其中 $M_0=\operatorname{diag}(a,b,c)$，$0<a<b<c$，两个插入矩阵均为厄米矩阵。假设在 $h=0$ 的邻域内始终同谱。比较特征多项式的 $h$ 一次项可知对角插入相同，二次项则给出 $\sum_{u<v}\delta_{uv}(\lambda-k)=0$，其中 $\delta_{uv}=|V_{uv}|^2-|\widetilde V_{uv}|^2$，$k$ 为余下的平方质量。因此 $(\delta_{ab},\delta_{ac},\delta_{bc})=\beta(b-a,-(c-a),c-b)$。略去公共回路因子，零动量相减后的一圈双插入核差为
 
    $$
