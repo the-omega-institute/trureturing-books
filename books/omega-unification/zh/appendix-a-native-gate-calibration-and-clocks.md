@@ -679,6 +679,25 @@ $$
 
 ## 由标架比较测量空间曲率
 
+### 两条原生回路的替换误差能限制标架读数的方差吗？ {#ou-native-corner-haar-gap}
+
+`MODEL` 在 $t=1/2$ 的直角回路给直达、折线两路都接上逆向直达弧。一次替换使净标架右乘 $H_k$。用原生循环共轭准备第二个回路，并把其标架与第一个标架标定到同一坐标空间，一次替换就给出 $H_i$。选取回路方向，使两旋转的角度均为 $\theta=2\arctan(1/4)$。其连续自旋提升与逆元为 $(4\pm i)/\sqrt{17}$、$(4\pm k)/\sqrt{17}$。以下的平均同时包含两种走向。[两路闭合的角度与定向](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-direct-broken-biased-trace)
+
+`ARGUED` 两个提升在 $SU(2)$ 的矩阵表示里都有代数数系数。因为 $e^{i\theta}=(15+8i)/17$，而 $\mathbb Q(i)$ 的单位根只有 $\pm1,\pm i$，所以 $\theta/(2\pi)$ 无理。两个提升的幂各自在对应的自旋圆中稠密，两条正交轴的圆通过欧拉角分解生成 $SU(2)$。Bourgain 与 Gamburd 的定理 1 因而适用于这一对具体生成元。原文使用四个左移之和，常量的特征值为 $4$。取逆把左移之和变成右移之和，再除以 $4$ 得到这里的归一化算子。[Bourgain 与 Gamburd，《A spectral gap theorem in SU(d)》，第 1455 页](https://doi.org/10.4171/JEMS/337)
+
+在 $G=SO(3)$ 上写 $g_s=H_s$，若装置另能记录净标架的自旋提升，则可在 $G=SU(2)$ 上写 $g_s=(4+s)/\sqrt{17}$，其中 $s=i,k$。取概率 Haar 测度、平方可积读数 $F$ 及右移 $R_gF(x)=F(xg)$。令 $T=(R_{g_i}+R_{g_i^{-1}}+R_{g_k}+R_{g_k^{-1}})/4$，定义 $\gamma_G$ 为均值为零且范数为一的函数上 $\langle F,(I-T)F\rangle$ 的下确界。这是谱上端到 $1$ 的间隙。上述定理给出 $\gamma_{SU(2)}>0$。双覆盖把 $SO(3)$ 上的读数等距提升为 $SU(2)$ 上的偶函数，因此 $\gamma_{SO(3)}\ge\gamma_{SU(2)}$。令 $\Delta_s^2=\int_G|F(xg_s)-F(x)|^2\,dx$，则
+$$
+\langle F,(I-T)F\rangle=\frac{\Delta_i^2+\Delta_k^2}{4},
+\qquad
+\operatorname{Var}_{\rm Haar} F\le
+\frac{\Delta_i^2+\Delta_k^2}{4\gamma_G}.
+$$
+这里每一对互逆平移给出相同的平方残差。减去 $F$ 的均值保持残差，所以不等式适用于任意平方可积读数。
+
+可以直接检验间隙的上界。空间标架的四个线性作用在 $i,j,k$ 基下平均为 $\operatorname{diag}(16,15,16)/17$。对任意固定单位向量 $u$，读数 $F(R)=u\cdot Ri$ 的 Haar 均值为零、方差为 $1/3$，而 $TF=(16/17)F$，故 $\gamma_{SO(3)}\le1/17$。能够区分提升正负的读数 $F(q)=\operatorname{Re}q$ 给出 $TF=(4/\sqrt{17})F$，故 $\gamma_{SU(2)}\le1-4/\sqrt{17}$。这一奇函数只适用于旋量装置。要把方差界换算成数值容差，还需要经验证的谱隙**下界**。
+
+这两项残差都是以 Haar 分布抽取初始标架的均方量。实验上可为每个初始标架配对记录替换前后的读数，再用标定后的抽样误差与仪器误差给出残差上界。单独检验一组固定的有限初始标架时，可以取一个连续读数，仅在全部被访问标架以外的一处开集上非零。它的被测残差都为零，Haar 方差仍为正。
+
 ### 保留全部卦门对称，有限次检验还能决定全局平坦性吗？ {#ou-app-native-finite-frame-symmetry}
 
 `ARGUED` [单三角形判据](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias)使用了**所有**左右平移下的不变性。如果只要求 §38.18 的有限原生门群对称，则任何有限条指定的大圆弧都允许一个解析反例。令 $\mathcal P$ 为这些弧所在的二维线性平面及其全部原生门像组成的有限集。在单位旋量球上定义
