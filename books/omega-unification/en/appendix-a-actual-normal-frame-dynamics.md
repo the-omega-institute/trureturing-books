@@ -239,6 +239,37 @@ To see why reoptimizing the shape leaves these two coefficients intact, normaliz
 
 The one-join normal transport readout vanishes exactly. With additive error bounded by $\eta$ on each of two readings, deterministic separation therefore holds exactly when $\eta<\chi_{\max}(\gamma)/2$ for the maximizing pair. At equality the readings can coincide at their midpoint.
 
+### Actual and normal transport separate at the next order {#ou-body-intrinsic-waist-actual-quartic}
+
+`ARGUED` Use the exact finite-scale equal-time pair at the fixed tilt $c_*,s_*$ and the Cayley overlap of a large positive RH ordinate. At the waist vertex $B$, register the unit analyzer along the inverse-curvature axis of the limiting endpoint displacement. In the meridian and two angular coordinates this axis is
+$$
+u=\frac{(-x-c_*s_*,\ b_*,\ c_*x-s_*)}{\sqrt{1+b_*^2+c_*^2}},\qquad x=\sqrt{1-s_*^2}.
+$$
+Carry that axis and the oriented transverse frame from $B$ to $A$ along the intrinsic edge. Compare the two transported frames after returning along the same direct geodesic from $D$ to $A$. Their absolute antisymmetric readout difference satisfies
+$$
+\Delta_{\mathrm{body}}(\gamma)=C_*\gamma^{-2}-B_{\mathrm{body}}\gamma^{-4}+O(\gamma^{-6}),
+\qquad 0.0013631012<B_{\mathrm{body}}<0.0013631017 .
+$$
+In this registration the one-join loop itself has a nonzero quartic readout with signed coefficient in $(0.0026087133,0.0026087136)$. The corresponding normal loop has zero transverse readout. The leading separation agrees in the two instruments, and at order $\gamma^{-4}$ the normal instrument has a larger loss by a coefficient in $(0.0015500653,0.0015500660)$.
+
+For the calculation, represent an actual tangent by its meridian coordinate $m$ and its angular vector $v$ in the unit-sphere tangent at the registered angular direction $n$. Both components use physical orthonormal lengths. For an edge with angular endpoints $n_0,n_1$, the angular great circle gives a totally geodesic meridian section. The perpendicular angular direction is parallel along that section. Its two in-plane frame vectors have connection rotation angle $\phi=\int\sin\lambda\,dr$, where $r$ is signed angular arclength along the unit great circle. Let $p_0,p_1$ be the initial and final angular headings, consistently oriented with $r$, and $H$ be the ordinary spherical short-arc transfer. The actual edge sends
+$$
+(m,v)\longmapsto
+\bigl(m\cos\phi-(v\cdot p_0)\sin\phi,\
+      Hv+p_1[m\sin\phi+(v\cdot p_0)(\cos\phi-1)]\bigr).
+$$
+For example, with $\xi=n_0\times n_1$ the spherical transfer is $Hv=v+\xi\times v+\xi\times(\xi\times v)/(1+n_0\cdot n_1)$. These expressions identify all transfers in a common ambient angular space.
+
+Write the endpoint latitudes as $\lambda_i=\epsilon l_i+\epsilon^3 j_i+O(\epsilon^5)$ and signed angular displacement as $k\epsilon+k_3\epsilon^3+O(\epsilon^5)$. Put $\bar l=(l_0+l_1)/2$ and $\bar j=(j_0+j_1)/2$. The coefficient of $\epsilon^2$ in $\phi$ is $k\bar l$ and the coefficient of $\epsilon^4$ is
+$$
+k\bar j+k_3\bar l+\frac{R}{12h}k^3\bar l
+  +\frac{h}{6R}k(l_1-l_0)^2\bar l
+  -\frac{k}{24}(l_0^3+l_0^2l_1+l_0l_1^2+l_1^3).
+$$
+To obtain it, parameterize the short geodesic affinely on $[0,1]$ with leading latitude $l(t)=l_0+(l_1-l_0)t$ and leading angular velocity $k$. The cubic corrections with zero endpoint values have second derivatives $-Rk^2l(t)/h$ in latitude and $2hk(l_1-l_0)l(t)/R$ in angular arclength, by the geodesic equation. Integrating $\sin\lambda\,dr$ gives the formula. It includes the edge from $A$ to the one-join corner, whose angular displacement starts at cubic order.
+
+The replay inserts the cubic endpoint and corner expansions, including $b=b_*-\nu\epsilon^2+O(\epsilon^4)$, and composes the edge transfers through degree four. It reads the antisymmetric part in the registered waist frame and substitutes the Cayley clock expansion. Simultaneous reversal of latitude and both angular coordinates fixes the waist vertex and acts there as minus the identity. It conjugates the loops at opposite signs of $\epsilon$, so the registered matrices are even in $\epsilon$. This gives the stated remainder after clock substitution. Run `python3 books/omega-unification/replay/intrinsic-waist-holonomy.py` from the repository root to reproduce the interval bounds.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.

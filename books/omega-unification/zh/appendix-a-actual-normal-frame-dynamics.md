@@ -239,6 +239,37 @@ $$
 
 一次接合的法向输运读数精确为零。若两次读数各有界为 $\eta$ 的加性误差，最大分离的一对路线能够确定区分，当且仅当 $\eta<\chi_{\max}(\gamma)/2$。等号处两次读数可以在中点重合。
 
+### 实际与法向输运在下一阶分开 {#ou-body-intrinsic-waist-actual-quartic}
+
+`ARGUED` 在固定倾角 $c_*,s_*$ 采用前述精确有限尺度等时路线，并用大的 RH 正零点纵坐标作 Cayley 标定。在腰部顶点 $B$，以极限端点位移的逆曲率方向配准单位分析轴。在经向及两个角向坐标中，它是
+$$
+u=\frac{(-x-c_*s_*,\ b_*,\ c_*x-s_*)}{\sqrt{1+b_*^2+c_*^2}},\qquad x=\sqrt{1-s_*^2}.
+$$
+沿内在边将该轴及有向横向标架从 $B$ 输运到 $A$。两条路线均沿同一条从 $D$ 到 $A$ 的直接测地线返回，再比较输运后的标架。反对称读数之差的绝对值满足
+$$
+\Delta_{\mathrm{body}}(\gamma)=C_*\gamma^{-2}-B_{\mathrm{body}}\gamma^{-4}+O(\gamma^{-6}),
+\qquad 0.0013631012<B_{\mathrm{body}}<0.0013631017 .
+$$
+在这种配准下，一次接合闭路自身有非零四次读数，带符号系数落在 $(0.0026087133,0.0026087136)$。对应的法向闭路横向读数为零。两个仪器的首阶分离相同。在 $\gamma^{-4}$ 阶，法向仪器的损失较大，系数差落在 $(0.0015500653,0.0015500660)$。
+
+将实际切向量写为经向坐标 $m$ 与配准角向方向 $n$ 处单位球切面的角向向量 $v$。两个分量都用物理正交归一长度。对于角向端点为 $n_0,n_1$ 的边，两点的角向大圆给出全测地经向截面。垂直于截面的角向方向沿该截面平行。截面内两个标架向量的联络转角为 $\phi=\int\sin\lambda\,dr$，其中 $r$ 是单位大圆上的有符号弧长。以 $p_0,p_1$ 表示与 $r$ 定向一致的起止角向方向，以 $H$ 表示普通的球面短弧输运。实际边给出
+$$
+(m,v)\longmapsto
+\bigl(m\cos\phi-(v\cdot p_0)\sin\phi,\
+      Hv+p_1[m\sin\phi+(v\cdot p_0)(\cos\phi-1)]\bigr).
+$$
+例如令 $\xi=n_0\times n_1$，球面输运为 $Hv=v+\xi\times v+\xi\times(\xi\times v)/(1+n_0\cdot n_1)$。这些式子在同一个环境角向空间中表示所有输运。
+
+将端点纬度写为 $\lambda_i=\epsilon l_i+\epsilon^3 j_i+O(\epsilon^5)$，有符号角位移写为 $k\epsilon+k_3\epsilon^3+O(\epsilon^5)$。置 $\bar l=(l_0+l_1)/2$ 与 $\bar j=(j_0+j_1)/2$。$\phi$ 的 $\epsilon^2$ 系数为 $k\bar l$，其 $\epsilon^4$ 系数为
+$$
+k\bar j+k_3\bar l+\frac{R}{12h}k^3\bar l
+  +\frac{h}{6R}k(l_1-l_0)^2\bar l
+  -\frac{k}{24}(l_0^3+l_0^2l_1+l_0l_1^2+l_1^3).
+$$
+在 $[0,1]$ 上仿射参数化短测地线，首阶纬度为 $l(t)=l_0+(l_1-l_0)t$，角速度为 $k$。由测地线方程可得，两端为零的三次修正在纬度方向的二阶导数为 $-Rk^2l(t)/h$，在角向弧长方向为 $2hk(l_1-l_0)l(t)/R$。积分 $\sin\lambda\,dr$ 得到上式。它也适用于从 $A$ 到一次接合折点的边，该边的角位移从三次阶开始。
+
+重放将端点与折点的三次展开代入，包括 $b=b_*-\nu\epsilon^2+O(\epsilon^4)$，并把各边输运复合至四次。在腰部配准标架中取反对称部分，再代入 Cayley 时钟展开。同时反转纬度和两个角坐标固定腰部顶点，并在该点作用为负恒等。它将 $\epsilon$ 异号时的闭路互相共轭，故配准后的矩阵是 $\epsilon$ 的偶函数。代入时钟即得所述余项。在仓库根目录运行 `python3 books/omega-unification/replay/intrinsic-waist-holonomy.py` 可复算区间界。
+
 ## 有理法线输运与实际累积几何扩散时钟 {#ou-actual-normal-frame-diffusion}
 
 `MODEL` 取正则体边界带 $[-L,L]\times S^{d-1}$，其中 $0<L<\pi/(4\sqrt2)$、边界维数 $d=2,3$。实际度规为 $du^2+f(u)^2g_S$，$f=(\sqrt2\cos(\sqrt2u)-1)/2$。记 $m=d-1$、$p(u)=f(u)^m$。三维时有向标架可表示为环境 $F\in SO(4)$，首列 $F e_0=N(u,v)$，其余列为有向切标架。法线为 $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$，精确法线旋转在 $S=\operatorname{diag}(-1,1,1,1)$ 下满足 $C(SP,SN)=SC(P,N)S^T$。
