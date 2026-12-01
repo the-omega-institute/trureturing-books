@@ -372,6 +372,84 @@ Which side of a single continuation gate carries the prime clock? Fix the Hopf r
 
 To isolate individual prime terms in the first moment, sample the six signs independently conditional on the positive ordinate $\gamma$, with respective means $\cos(\gamma\log p)$ for $p=2,3,5,7,11,13$. Use the critical-line location from [@thm-ou-ch03-imported-rh] and count zeros with analytic multiplicity. The conditional right-axis mean contains single-frequency and product terms from $7,11,13$. Landau's fixed-argument formula removes the products from the height sum scaled by $2\pi/T$, leaving the limit $w=(\log13)j/(2\sqrt{13})-(\log11)k/(2\sqrt{11})$. Here $N(T)$ counts positive zeros through $T$ with multiplicity. When the statistic is an ordinary mean for a uniform draw from those $N(T)$ heights, the corresponding multiplier is $L_T=2\pi N(T)/T$. Apply $L_T$ also to each class-conditional population mean below. Erasing the left trigram removes this leading vector because its eight rotations sum to zero. Retain the bit that marks one left trigram $a_0$, with signed weights $+1,-1$ for the two outcomes. The resulting scaled first moment tends to $R_{a_0}R_qw/4$. Taking the squared norms of the two limiting scaled conditional mean vectors and weighting them by the class probabilities gives $\|R_qw\|^2/7$, since the other seven rotations sum to $-R_{a_0}$. Retaining the first two left bits instead gives $\|R_qw\|^2/2$ in the same squared measure. [Prime terms and signed first moment](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294007564) · [Squared conditional signal](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294081712)
 
+### A smoothed prime-power window for a same-clock gate comparison {#ou-same-clock-prime-gate-pairings}
+
+The single-gate example kept a tag from one side. Suppose instead that two preparations report the same time and give each side the same distribution of tags. Can a directed reading still distinguish how the sides were paired?
+
+**Clock and readout (`MODEL`).** Start every trial at the unit rotor $1$. Use left labels $(1,10)$ and right labels $(7,13)$ in that order, with their product giving the gate address $N$. As in §38.18.4, divisibility by $2,3,5$ and $7,11,13$ gives the left and right trigrams. A divisor contributes $+1$, and its absence contributes $-1$. For each sign triple $\sigma$, set $u_\sigma=(1+\sigma_1 i+\sigma_2 j+\sigma_3 k)/2$. In the ternary transfer $[x,y,z]=xy^{-1}z$ on rational unit rotors, the gate first applies $[u_L,1,q]$ and then sends the result $x$ to $[x,u_R,1]$. This gives $q\mapsto u_Lq\bar u_R$. Traverse the short great-circle arc from $1$ to the gate output on the unit $S^3$ at the same angular speed $v>0$ in each cell. The round metric and these paths specify the clock here. Proper time on the actual arc body and timing along a two-leg orthogonal route require their own paths and metrics. [Bilateral gate encoding (§38.18.4)](https://github.com/the-omega-institute/trureturing-books/blob/8921a429ca1c47c0f619bc11e22e331286f67668/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4) · [Ternary comparison transfer (§1.3)](https://github.com/the-omega-institute/trureturing-books/blob/8921a429ca1c47c0f619bc11e22e331286f67668/books/omega-math/en/ch01-axiom-omega-and-cic.md#def-ch01-axiom-omega) · [One and two orthogonal turns (§15.5.2)](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-2)
+
+**Four gate products (`ARGUED`).** Write $H_n(q)=qn\bar q$ and fix $d=(i+j)/\sqrt2$. Using $(2,0,0,0)$ as the integer representative of the input, each coordinate in the gate numerator is $\pm4$, so all four gates pass the divisibility test by $4$. Normalizing gives the outputs below. Each has real part $1/2$, so every trial takes $\arccos(1/2)/v=\pi/(3v)$.
+
+| Cell $(a,b)$ | Address $N$ | Coordinates of $2q_N$ | $k\cdot H_k$ | $d\cdot H_d$ | $i\cdot H_k$ |
+| --- | ---: | --- | ---: | ---: | ---: |
+| $(0,0)$ | $7$ | $(1,-1,1,-1)$ | $0$ | $-1/2$ | $+1$ |
+| $(0,1)$ | $13$ | $(1,1,-1,-1)$ | $0$ | $-1/2$ | $-1$ |
+| $(1,0)$ | $70$ | $(1,-1,-1,1)$ | $0$ | $1/2$ | $-1$ |
+| $(1,1)$ | $130$ | $(1,1,1,1)$ | $0$ | $1/2$ | $+1$ |
+
+For example, the first cell uses $u_L=(1-i-j-k)/2$ and $u_R=(1+i-j-k)/2$. Then $q_7=u_L\bar u_R=(1-i+j-k)/2$, and conjugation sends $k$ to $i$ and $i+j$ to $-j-k$. The other three rows use the same multiplication.
+
+**Pairing (`MODEL / ARGUED`).** Draw an initial cell $(a,b)$ with probability $w_N/Z$ from the window below, where $Z$ is the sum of the four weights. Independently draw a fair bit $F$. The positive preparation executes the gate in cell $(a\oplus F,b\oplus F)$ and the negative preparation executes the gate in cell $(a\oplus F,b\oplus F\oplus1)$. Conditional on any initial cell, each output side is uniform. Flipping both bits preserves the parity of $a+b$, and the extra flip reverses it. Put
+
+$$
+Z=w_7+w_{13}+w_{70}+w_{130},\qquad
+D=w_7-w_{13}-w_{70}+w_{130},\qquad M=D/Z .
+$$
+
+In the positive preparation, each diagonal cell has probability $(1+M)/4$ and each off-diagonal cell has probability $(1-M)/4$. The negative preparation swaps the two probabilities. The control redraws the two uniform marginals independently, giving probability $1/4$ to every cell. In all three cases, the first self-projection is always $0$ and the second takes $\pm1/2$ equally often. The third reading has means $M,-M,0$, respectively. Even strictly positive weights can give $D=0$. The row-major weights $(1,2,3,4)$ give three identical laws.
+
+In this table $H_k$ takes the directed values $+i,-i$. The two values are in the same projective class under `RayEquiv`, and squaring each reading gives $(i\cdot H_k)^2=1$ in every cell. Changing the sign of the entire rotor leaves $H_k$ unchanged. Rotating the analyzer from $i$ to $\cos\theta\,i+\sin\theta\,j$ multiplies all three directed means by $\cos\theta$. They all vanish at $\theta=\pi/2$.
+
+**Four window weights (`MODEL / ARGUED`).** Weighting the addresses directly by $\Lambda(N)$ removes $70,130$, so before flipping, the left marginal is concentrated at one label. Use the residue convention of §38.18.4 to take the least prime $p_N\equiv N\pmod{71}$. These primes are $(7,13,283,59)$ in row order. Set $b_0=1/3200$ and let $U$ be the uniform density on $[-b_0,b_0]$. Let $\eta$ be the even smooth bump proportional to $\exp(-1/(1-(2x/b_0)^2))$ for $|x|<b_0/2$, zero elsewhere, with integral $1$. Define
+
+$$
+g=\mathbf1_{[-9b_0,9b_0]}*U^{*8}*\eta,\qquad
+f_p(u)=g(u-\log p),\qquad W(u)=\sum_N f_{p_N}(u).
+$$
+
+The function $g$ equals $1$ for $|u|\le b_0/2$, has support of half-width $17.5b_0$, and integrates to $18b_0$. Route the part of $W$ in $|u-\log p_N|<18b_0$ to gate address $N$. The gate still reads divisibility bits from $N$. The four routing intervals are disjoint. Put $r=18b_0$ and enclose the integer range of each interval by $[p(1-r),p/(1-r)]$. Enumerating all prime powers $n\le285$ leaves just the representative $p$ in each interval. Thus $w_N=\sum_{n\ge2}\Lambda(n)f_{p_N}(\log n)/\sqrt n=\log p_N/\sqrt{p_N}$.
+
+**Evaluating the same window from zeros (`ARGUED`).** Write $F_p(z)=\int f_p(u)e^{zu}\,du$ and $h_p(t)=\operatorname{Re}F_p(it)$. Use $w_p$ for the weight at representative $p$. Classical RH gives the critical-line form $1/2+i\gamma$ of the nontrivial zeros. By conjugate symmetry and $\zeta(1/2)\ne0$, applying the positive-half-line Guinand–Weil identity to $f_p$ gives
+
+$$
+\begin{aligned}
+w_p &= B_p-2\sum_{\gamma>0}m_\gamma h_p(\gamma),\\
+B_p &= \int f_p(u)\left[2\cosh(u/2)-\frac{e^{-u/2}}{1-e^{-2u}}\right]du\\
+&=F_p(1/2)-\sum_{k\ge1}F_p(-1/2-2k).
+\end{aligned}
+$$
+
+Here $m_\gamma$ is analytic multiplicity. The first term of the gamma kernel's geometric series cancels $F_p(-1/2)$. Keeping $k\le16$ leaves a remainder of at most $(18b_0)6^{-34}/(1-6^{-2})$, since $u>\log 6$ on the support. See [@thm-ou-ch03-imported-rh] and the [smooth-test identity in G.5.2](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes).
+
+Convolution gives $h_p(t)=\cos(t\log p)(2\sin(9b_0t)/t)\operatorname{sinc}(b_0t)^8\widehat\eta(t)$, with $\operatorname{sinc}(x)=\sin(x)/x$ extended continuously at zero and $\widehat\eta(t)=\int\eta(u)\cos(tu)\,du$. Since $|\widehat\eta|\le1$, for $|t|>T>0$ we have $|h_p(t)|\le2\cdot3200^8/|t|^9$. On the critical line the two-sided first Li mass, counted with multiplicity, is $L=2+\gamma_E-\log(4\pi)$, where $\gamma_E$ is Euler's constant. Subtract the finite mass and multiply the remainder by the decreasing envelope at $T$. This bounds the omitted zero terms by
+
+$$
+E_T=\frac{2\cdot3200^8(T^2+1/4)}{T^9}
+\left[L-2\sum_{0<\gamma\le T}\frac{m_\gamma}{\gamma^2+1/4}\right].
+$$
+
+[Frozen first Li mass identity](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_complex_pairWeight_hasSum)
+
+**Interval calculation (`CERT`).** Take $T=32768$. With Python-flint 0.9.0 and FLINT 3.6.0, `arb.zeta_nzeros` counts $39424$ positive zeros with multiplicity. Starting at index $1$, enclose the first $39425$ positive ordinates with `acb.zeta_zeros` at $72$ bits in batches of at most $2048$. The intervals are strictly disjoint, the real parts are all $1/2$, and the last two ordinates are approximately $32767.37149755632$ and $32768.06722190967$, strictly bracketing the cutoff. The number of distinct enclosures below the cutoff equals the count with multiplicity, so all enclosed roots below it are simple. The remaining first Li mass lies in $(9.28601846476108,9.28601846476110)\times10^{-5}$, giving $E_T<5.0340\times10^{-8}$. [FLINT 3.6.0 zero routines](https://github.com/flintlib/flint/tree/v3.6.0/src/acb_dirichlet) · [Python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/)
+
+Evaluate the finite sum with $112$-bit Arb arithmetic. For $j=0,\ldots,24$, integrate $x^{2j}\exp(1/(x^2-1))$ from $0$ to $127/128$ with `acb.integral` at absolute and relative tolerances $2^{-90}$. The remaining endpoint integral is at most $e^{-16384/255}/128<2^{-98}$. Widen each interval by $2^{-98}$ to enclose the full moment $I_j$. Evaluate $\widehat\eta(t)$ using $P(z)=\sum_{j=0}^{24}(I_j/I_0)z^j/(2j)!$ at $z=-(b_0t/2)^2$. For $F_p(\lambda)$ use
+
+$$
+F_p(\lambda)=p^\lambda\frac{2\sinh(9b_0\lambda)}{\lambda}
+\left(\frac{\sinh(b_0\lambda)}{b_0\lambda}\right)^8
+\int\eta(u)\cosh(\lambda u)\,du .
+$$
+
+Enclose the last integral with $P((b_0\lambda/2)^2)$. Widen both kinds of polynomial evaluations by $2^{-70}$, which covers the Taylor remainder bounded by $512\cdot 6^{50}/50!$ because the cosine and hyperbolic cosine arguments have magnitude less than $6$. On the finite-zero side, including the gamma integral remainder, all four ball radii are less than $10^{-16}$. All four differ from the independently evaluated prime-side weights by less than $4\times10^{-14}$. Including the omitted zero terms, the total arithmetic error is less than $5.04\times10^{-8}$ per cell. Interval arithmetic on the prime-side values $\log p/\sqrt p$ gives $Z\approx2.313311003947714$ and
+
+$$
+0.094824743543422138 < M < 0.094824743543422139 .
+$$
+
+**Readout error (`ARGUED`).** With absolute error at most $e$ in each weight and $Z>4e$, the numerator and denominator each change by at most $4e$. Putting the two ratios over a common denominator bounds the mean error by $4e(1+|M|)/(Z-4e)$. For $e=5.04\times10^{-8}$ this is less than $9.6\times10^{-8}$. If the report uses a unit rotor and unit axes with chordal errors at most $\eta_q,\eta_k,\eta_i$ for the rotor, probe $k$ and analyzer $i$, respectively, substituting each in turn bounds the additional scalar error by $2\eta_q+\eta_k+\eta_i$. For instance, if the remaining direction, preparation and mean estimation errors total at most $0.02$ per report, the ideal gap $M$ between the positive preparation and the independent control exceeds four times the total error radius per report. The two report intervals are then separated by more than twice that radius. The $0.02$ is a prescribed budget. Timing, probe directions and joint sampling still require calibration in the same physical preparation.
+
+### Two continuation readings with a shared ordinate {#ou-native-continuations-shared-ordinate}
+
 `MODEL / ARGUED` When the two readings share an ordinate, their dot product retains the spherical excess even after both gate addresses are erased. Horizontally lift the direct arc and its right-corner alternative from the same spinor, giving end states $q_D$ and $q_D\exp(iE/2)$. Use the [critical-line conclusion of classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and draw a positive ordinate $\gamma$ uniformly with multiplicity up to $T$. Conditional on that ordinate, draw six independent signs per gate with means $\cos(\gamma\log p)$, using $(2,3,5)$ on the left and $(7,11,13)$ on the right. Draw the two gates independently conditional on the same $\gamma$. Apply the first to the direct lift and the second to the test lift, then take the dot product of the resulting Hopf unit vectors. At a fixed direct frame its limiting mean is $(9/64)\cos E$. On the octant the direct baseline therefore tends to $9/64$ and the direct-versus-corner mean to zero. A fresh ordinate for each gate instead makes their mean dot product tend to zero.
 
 To detect a small angle to first order, add a positive quarter turn to the test spinor. Fix $P,Q,\lambda>0$ and take leg lengths $P\epsilon,Q\epsilon$, where $\epsilon=\lambda\gamma/(\gamma^2+1/4)$. Use the orientation $\tan(E_\gamma/2)=\tan(P\epsilon/2)\tan(Q\epsilon/2)$ and a smooth direct frame with a limit as the legs shrink. Average with multiplicity over $T\le\gamma<2T$ and subtract the corner mean from the direct baseline at the same quarter-turn control. Multiplying the difference by $T^2$ gives the limit $9PQ\lambda^2/256$. This response uses the shared ordinate and the additional phase. [Conditional gate moments, quarter-turn control and octave computation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298546612)
@@ -398,7 +476,7 @@ In the first branch use $V,U$ above. The unit-circle identity gives $(V^2+U^2)c=
 
 ## Raw-clock histories of the same native process {#ou-native-clock-history-identification}
 
-`ARGUED` Under the observation contract for the [persistent native kernel and posterior](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior), a finite record, an exact population law and an infinite history have different identifying power. Use the same $G$-orbit $O$, finite duration set $T_O$, original address multiplicities $c_O(t)$, positive weights and fixed effective mark $z=\kappa\lambda$. Record complete rays and individual raw clocks, without preparing the same geometric point afresh or resampling the mark. The [complete classification and invariance](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure) of $\mathcal E$ determine every strictness condition below.
+`ARGUED` Under the observation contract for the [persistent native kernel and posterior](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail), a finite record, an exact population law and an infinite history have different identifying power. Use the same $G$-orbit $O$, finite duration set $T_O$, original address multiplicities $c_O(t)$, positive weights and fixed effective mark $z=\kappa\lambda$. Record complete rays and individual raw clocks, without preparing the same geometric point afresh or resampling the mark. The [complete classification and invariance](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure) of $\mathcal E$ determine every strictness condition below.
 
 **A finite legal record never determines the mark.** At every finite supported mark, every original legal edge has strictly positive probability. Each finite legal record therefore has positive likelihood at every supported mark, giving $\pi_n(\lambda)>0$. With at least two marks, this refutes the assertion that every finite exact ray/raw-clock record uniquely determines its persistent ordinate. Even if an observer chooses when to stop from the observed history, a finite stopping prefix has positive probability under other marks and triggers the same stopping decision. Conditional on the initial ray, the countably many finite stopping prefixes thus cannot give a zero-error mark certificate. Single-step conditional distributions may nevertheless differ: statistical identifiability does not identify a parameter from a finite random realization.
 
@@ -452,45 +530,15 @@ $$
 
 If one additionally assumes error at most $\delta$ in each reported duration, the sample-mean error increases to at most $\varepsilon+\delta$. Project the reported mean onto $m_O(I)$ and invert. The mean value theorem bounds the $z$ error by $(\varepsilon+\delta)/c_I$, and the $\lambda$ error by this quantity divided by known $\kappa$. These bounds require true $z\in I$, calibrated relative weights and the declared duration-error contract. They do not control noisy ray reconstruction near guard boundaries. Variance tends to zero as $z\to\infty$, so this inverse bound has no uniform positive variance floor across the full spectrum.
 
+<a id="ou-native-censored-epoch-filter"></a>
+
+**Age censoring of an unfinished instruction.** [The complete filter and identification argument](appendix-h-native-reflection-and-elapsed-time.md#ou-native-censored-epoch-filter-detail)
+extends the epoch posterior above to source-holding cuts, distinguishing observed age,
+hidden stationary age, finite records and unbounded elapsed time.
+
 Raw-clock histories concern the persistent spectral mark along one random path. The next experiment uses fresh copies of one calibrated input and known continuations to identify an unknown gate action.
 
-## Identifying a gate action from four scalar readings {#ou-four-projective-continuation-readings}
-
-**How many continued scalar readings distinguish a gate action?** On fresh copies of the same input, apply an unknown bilateral action $g(q)=Aq\bar B$, then a known continuation, and read the fixed memory fraction $\kappa_i=(1+i\cdot R_q i)/2$. The continuation selects a left and right axis pair $(x,y)$. Its imbalance $2\kappa_i-1$ is $(R_A^{-1}x)\cdot R_q(R_B^{-1}y)$. Equality of these functions on all unit spinors identifies the two pulled-back axes up to a simultaneous sign. Their quadratic form is a bilateral involution, whose factors are determined up to a common central sign.
-
-Draw one edge per selected pair between the left and right coordinate axes. If two actions agree at each setting, their relative rotations act by a sign on the tested axes, with equal signs at the endpoints of each edge. The current reading tests $(i,i)$. All native one-step continuations offer four further unoriented pairs in $\{j,k\}\times\{j,k\}$. The graph has two components. The signs at the $i$ vertices must be positive by determinant, while the other component can flip together. The remaining ambiguity is a half-turn about $i$ on both sides. Among $144$ projective actions the counts of scalar response classes are $18$ at depth zero and $72$ through depth one.
-
-Four settings distinguish all $144$ actions. Use $(i,i),(j,j),(j,k),(i,j)$. With $a=u_{---}$, $b=u_{-+-}$ and $c=u_{--+}$, these come from the empty word, $(a,a)$, $(a,b)$, and $(a,c)$ followed by $(b,c)$. The last word connects the two components. The three observed right axes force the common sign positive by determinant. Two left axes already determine the left rotation. Three settings leave an ambiguity. If one side sees only one axis, it can turn about it. With two axes on each side, flip both on each side. With two axes on one side and three on the other, flip the degree-two vertex, its two neighbors and the unobserved axis. With three axes on both sides, the three edges form a matching and two edges can flip. These are Hurwitz half-turns. This proves the depth-two and four-setting bounds for the labeled probe functions.
-
-Exact integer replay on the calibrated spinor $q_*=(1,6,11,13)/\sqrt{327}$ gives $144$ different four-reading tuples. The least maximum-coordinate difference of the imbalance tuples is $26/327$. Thus per-reading imbalance errors below $13/327$ permit unique decoding, or below $13/654$ for the memory fractions themselves. This is a finite certificate. For integer execution, start with $(2,12,22,26)\in D_4$ for each trial. It represents the same unit direction, and native prefixes preserve the lattice. The experiment identifies an unknown projective gate action using known continuations of one known input.
-
-If we change the calibration, how close can the four-reading records of two different actions come? Prepare four copies of the same unit spinor $q$, set $M=R_q$, and number the axes $i,j,k$ by $0,1,2$. Two distinct actions whose one-step readings agree for every unit input differ by a half-turn about $i$ on both sides. A two-step continuation can select $i$ on one side and $j$ or $k$ on the other, giving opposite readings. If that entry vanishes, the two candidates still agree at this setting.
-
-`ARGUED` Of the choices of four distinct edges among the nine axis pairs, exactly $81$ distinguish the projective actions as functions of the input. Of the other $45$, $9$ form rectangles and $36$ contain a three-edge matching covering all six axes. Each allows an undetectable choice of axis sign reversals. For any separating design $E$, keep the settings in order and form nine tuples of magnitudes
-
-$$
-t_{ab}=\bigl(|M_{r+a,s+b}|\bigr)_{(r,s)\in E},
-\qquad a,b\in\{0,1,2\},
-$$
-
-with indices added modulo three. Two independent axis signs on each side allow the four reading signs to vary independently. Within one tuple of magnitudes the closest pair flips a smallest entry. Between two tuples, matching corresponding signs attains the closest distance. Thus the least maximum-coordinate distance between imbalance records of distinct actions is
-
-$$
-\Delta=\min\left\{2\min_{r,s}|M_{rs}|,\
-\min_{(a,b)\ne(c,d)}\|t_{ab}-t_{cd}\|_\infty\right\}.
-$$
-
-One calibrated input identifies all $144$ actions exactly when all nine entries are nonzero and the nine ordered tuples of magnitudes are distinct. Individual magnitudes may repeat. In the preceding example the two candidate gaps are $26/327$ and $52/327$. With an error of at most $\epsilon$ in each imbalance, recovery is guaranteed exactly when $2\epsilon<\Delta$. At equality the midpoint between two closest records fits both actions. Applying the calculation to physical arcs requires a calibration relating arc operations, preparations and instrument readings. A preparation using actual zero phases also requires a specified phase encoding and a margin calculation for the resulting preparation.
-
-**Denominator bounds and the precision of a rational rotation reading (hand derivation).** The preceding example used four numbers to identify a gate. Suppose the apparatus reports the entire rotation matrix and we wish to recover one arithmetic bit. Represent a rational rotation in three dimensions by conjugation with a nonzero rational quaternion $q$. Write $N(q)=q\bar q$ and set $b_2(R_q)=v_2(N(q))\bmod 2$. Rescaling $q$ by a nonzero rational multiplies its norm by a square, so the bit depends only on the rotation. Bound the least positive integer $n$ such that $nR_q$ has integer entries by the same integer $D\ge1$ for every candidate. Write $\delta_D$ for the minimum Frobenius distance between matrices of opposite bits.
-
-For a primitive integral representative $q=(c,\mathbf v)$ the matrix denominator is the odd part of $N(q)$. A relative rotation with odd bit therefore has norm $2M$, where $M$ is its denominator. Its squared distance from the identity is $4(2M-c^2)/M$. The relative denominator divides the product of the original denominators and so can be written $mn$ for odd $m,n\le D$. Conversely, choose $c=\lfloor\sqrt{2mn}\rfloor$. The remainder $2mn-c^2$ is one or two modulo four, so the three-square theorem supplies a vector part of that squared norm. After dividing out common factors, Euclidean factorization in the Hurwitz quaternions allocates the odd factors to the two rotations within their individual denominator caps. This attains the corresponding distance and gives the finite formula
-
-$$
-\delta_D^2=4\min_{\substack{1\le m,n\le D\\m,n\ {\rm odd}}}\frac{2mn-\lfloor\sqrt{2mn}\rfloor^2}{mn}.
-$$
-
-For $D=3,13,29$ the squared distances are $8/9,8/99,4/841$. The numerator is a positive integer, so $\delta_D\ge2/D$, with equality precisely when $2D^2-1$ is a square. Across all integer caps, $D\delta_D\to2$. Fix consecutive convergents $p/q,p^\prime/q^\prime$ to $\sqrt2$. For even $j>0$ the plane vectors $(q,jq+q^\prime)$ and $(p,jp+p^\prime)$ have determinant of absolute value one. The first squared length is odd and the second is twice an odd integer. Their matrix denominators are $M=q^2+(jq+q^\prime)^2$ and $N=(p^2+(jp+p^\prime)^2)/2$, and their squared distance is $4/(MN)$. For each sufficiently large $D$ take the largest even $j$ with $\max(M,N)\le D$. Successive values of this maximum have ratio tending to one, so $\max(M,N)/D\to1$. Since $N/M\to p^2/(2q^2)$, this gives $\limsup D\delta_D\le2\max(p/(\sqrt2 q),\sqrt2 q/p)$. Advancing the convergents gives the claimed limit. If the instrument can report any real matrix, error strictly below $\delta_D/2$ always distinguishes the bit. At half that distance a midpoint between nearest matrices can be a common report. [Factorization, asymptotic construction and exact enumeration](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286731524)
+<a id="ou-four-projective-continuation-readings"></a>[Identifying a gate action from four scalar readings](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings).
 
 ## How much uncertainty does one Hopf direction leave in a signed comparison? {#ou-fiber-clock-signed-score-interval}
 

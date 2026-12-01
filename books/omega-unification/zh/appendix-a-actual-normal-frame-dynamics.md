@@ -141,6 +141,30 @@ $$
 
 在内积为 $24/25$、$23/41$、$552/1025$ 的有理实际直达／折行正交接头中，时钟均为 $t=\log(1025/552)$。相对切向旋转余弦为 $1559/1577$，三维不变迹读数为 $1565/1577$。故两实时特征距离由 Gram 元 $K_{DF}=1565/1577$ 决定，平方距离为 $\|\Phi_D-\Phi_F\|^2=24/1577$。Euclidean 特征距离平方为 $L(2\kappa t)\,24/1577>0$。旋转平面内的固定单位探针差为 $6/\sqrt{1577}$。标量历时等价与路径相关标架差别由此在显式正谱代数上共存。
 
+`ARGUED` **分别未知增益下的自标定。** 上述几何见证还可比较两路的有效延时，而无需先知道各自的固定探测幅度。一般地，固定配准切空间等距变换 $T_1,T_2$，令已校准几何因子 $r=\operatorname{tr}(T_1^*T_2)/d$ 满足 $0<r\le1$。两路时钟 $t_i>0$ 已知，正时钟增益 $\kappa_i$ 与正探测幅度 $a_i$ 分别未知，不要求相等。令有效延时 $s_i=\kappa_i t_i$。两路绝对标记 $\Lambda_1,\Lambda_2$ 具有相同的非退化概率边际 $\mu$，支撑于有限正实数，允许任意耦合；此处 $L(u)=\int e^{-u\lambda}d\mu(\lambda)$。指定仪器输出为 $Z_i=a_i e^{-s_i\Lambda_i}T_i$；$\kappa_i,a_i,T_i$ 在各记录间固定，输出中不另加噪声或偏置。使用未减均值的总体二阶读数
+
+$$
+\rho=\frac{\mathbb E\operatorname{tr}(Z_1^*Z_2)/d}
+{\sqrt{\mathbb E\|Z_1\|_{\rm HS}^2\,\mathbb E\|Z_2\|_{\rm HS}^2}}
+=r\,\frac{\mathbb E e^{-s_1\Lambda_1-s_2\Lambda_2}}
+{\sqrt{L(2s_1)L(2s_2)}},
+\qquad \|M\|_{\rm HS}^2=\operatorname{tr}(M^*M)/d .
+$$
+
+则精确地有
+
+$$
+0<\rho\le r,\qquad
+\rho=r\quad\Longleftrightarrow\quad
+s_1=s_2\ \text{且}\ \Lambda_1=\Lambda_2\ \text{几乎处处}.
+$$
+
+证明如下。两个正指数变量均有有限且非零的二阶矩，故归一化消去 $a_1,a_2$，Cauchy–Schwarz 给出上界。取等当且仅当 $e^{-s_1\Lambda_1}=c e^{-s_2\Lambda_2}$ 几乎处处，其中 $c>0$。取对数得 $s_1\Lambda_1=s_2\Lambda_2-\log c$。令 $Q(p)$ 为共同边际的分位数，$0<p<1$；正仿射变换保持分位数，故每个 $p$ 都满足 $s_1Q(p)=s_2Q(p)-\log c$。非退化且标记有限，保证存在两个不同的有限分位数；相减得 $s_1=s_2$，继而 $c=1$、$\Lambda_1=\Lambda_2$ 几乎处处。逆向直接代入即得。此证明不要求标记具有有限一阶或二阶矩。
+
+对有理直达／折行见证，代入 $r=1565/1577$ 和共同 $t=\log(1025/552)>0$，单次总体饱和值便同时认证 $\kappa_D=\kappa_F$ 与两路绝对标记的持久性。一般情形认证的是 $\kappa_1t_1=\kappa_2t_2$，即相对增益 $\kappa_1/\kappa_2=t_2/t_1$；该饱和值本身不能确定共同绝对增益或探测幅度。即使饱和，见证的两输运仍不同，因为 $r<1$。这补充了 [G.2 的等标量钟例](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)：新增可读量是正指数输出的归一化交叉二阶矩。
+
+共同非退化边际是等价式的必要限制。若两标记恒为同一 $\lambda_0>0$，则任意正 $s_1,s_2$ 都有 $\rho=r$；若允许不同边际，取 $\Lambda_2=(s_1/s_2)\Lambda_1$ 也可在 $s_1\ne s_2$ 时饱和。$r=0$ 时读数恒零，故已排除。结论针对精确总体读数，尚未给出有限样本或近饱和误差界。所用临界线输入是 [导入 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)：它使本书完整零点出现律的频率为实数；零点计数提供其归一化和非退化性。等价式本身适用于任意上述 $\mu$。正指数响应、固定探测幅度、共同边际与配准输运是独立仪器假设，RH 不推出这些假设，也不辨认零点符号。
+
 这些核还直接连接原书素数平滑。令 $P_v(s)$ 为在 $\pm\log n$ 的双侧素数幂权重的方差 $v$ Gaussian 平滑，按可复合平滑窗口一节的约定去除极点与 gamma 项，得余项 $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$。导入 RH 使频率为实数。由 $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$，Poisson 律的绝对可和性允许对该整体余项积分，得到
 
 $$
@@ -389,3 +413,27 @@ D=O\big(\epsilon^{1/3}\log^{2/3}(1/\epsilon)\big).
 在 $h\le\min(\Lambda_1,\Lambda_2)<2h$ 上，截断后的速率差不超过 $C h|e^{-\Lambda_1/h}-e^{-\Lambda_2/h}|$。由该尺度区间的概率和 $G(1/h)$ 应用 Cauchy–Schwarz，再将 $O(\sqrt{\epsilon h\log(2h)})$ 对 $h\le R$ 的二倍尺度求和。余下尾部为 $O(\log R/R)$。在 $R\asymp(\log(1/\epsilon)/\epsilon)^{1/3}$ 取得平衡。为构造匹配下界，把 $[R,2R]$ 分成固定长度区间，每个区间内在两个彼此分开的固定宽度子区间之间交换相同质量。总交换质量为 $\log R/R$ 量级，速率差有固定上界，因而对所有 $c>0$，指数之差至多为 $Cce^{-cR}\le C/R$。时钟差值为 $O(\log R/R^3)$，截断后的速率差达到所述量级。
 
 对不等的正对数校准 $c,d>0$，相同边缘律的任意耦合也满足精确持续性。令 $X_i=e^{-c\Lambda_i}$、$\Phi(x)=x^{1+d/c}/(1+d/c)$。有向差值 $\mathbb E e^{-(c+d)\Lambda_1}-\mathbb E e^{-c\Lambda_1-d\Lambda_2}$ 等于严格凸散度 $\Phi(X_1)-\Phi(X_2)-\Phi'(X_2)(X_1-X_2)$ 的均值。沿速率差的第一个单位积分指数导数，可将二倍尺度估计推广到任意固定正比例 $d/c$。前述有界距离的交换构造对全部正校准量仍给出 $O(\log R/R^3)$ 的有向差值，故在同一精度下测量所有不等校准对也保持这一锐量级。
+
+### 加权合读与固定标定分布 {#ou-rh-mark-weighted-calibrations}
+
+`ARGUED` 沿用上节的同边缘耦合模型。冻结的 RH 定理 [@thm-ou-ch03-imported-rh] 给出零点在临界线上的位置。交换构造所用的固定宽度高度窗质量下界还使用 Riemann–von Mangoldt 计数。锐误差阶可以用测量差的一个加权均值取得。取二倍尺度 $h_j=2^j h_0$，其中固定的 $h_0\ge2$ 低于首个高度，记 $R=h_J$。当较小速率位于 $[h_j,2h_j)$ 时，该带对 $D$ 的贡献至多为 $C a_j\sqrt{G(1/h_j)}$，其中 $a_j=\sqrt{h_j\log(2h_j)}$。两种时钟在每次测量中共享一次抽取的标定，且抽取独立于潜在速率对。
+
+令 $w_j=a_j/\sum_{i=0}^J a_i$，只测 $\bar G_R=\sum_{j=0}^Jw_jG(1/h_j)$。加权 Cauchy–Schwarz 不等式与边缘尾界给出
+
+$$
+D\lesssim\sqrt{R\log(2R)\,\bar G_R}+\frac{\log(2R)}{R}.
+$$
+
+这组权重使分带估计的平方系数 $\sum_j a_j^2/w_j$ 最小，极值为 $(\sum_j a_j)^2=O(R\log(2R))$。若 $\bar G_R\le\epsilon$，取 $R$ 与 $(\log(1/\epsilon)/\epsilon)^{1/3}$ 同阶，即得 $D=O(\epsilon^{1/3}\log^{2/3}(1/\epsilon))$。上节在固定有界距离内交换子质量的构造对全部正标定同时成立，所以任意标定概率混合都有同阶下界。
+
+连续设计可在 $[1/(2R),1/h_0]$ 上取正比于 $c^{-3/2}$ 的密度。标定区间 $[1/(2h_j),1/h_j]$ 的质量与 $\sqrt{h_j/R}$ 同阶。在对应速率带和该标定区间内，指数报告差至少为常数乘以 $\min(1,|\Lambda_1-\Lambda_2|)/h_j$。各带的 Cauchy–Schwarz 平方系数为 $h_j\log(2h_j)/\sqrt{h_j/R}$ 阶。其和为 $O(R\log(2R))$，各标定区间除端点外互不交叠，从而得到同一估计。
+
+考察整个实验使用与 $\epsilon$ 无关的固定分布。设 $H$ 在 $[1,\infty)$ 上为正且非减，并在某个常数 $B$ 下满足 $H(2u)\le B H(u)$。记 $Q=\log(1/\epsilon)$。当加权差至多为 $\epsilon$ 时，存在固定分布使
+
+$$
+D=O\!\left(\epsilon^{1/3}Q^{2/3}H(Q)^{1/3}\right)
+$$
+
+的充要条件是 $\sum_{j\ge1}1/H(j)<\infty$。上界取固定权重 $w_j\propto1/H(j+1)$，截止于 $R$ 的平方系数之和为 $O(R\log(2R)H(\log(2R)))$。若 $R$ 为 $(Q/(\epsilon H(Q)))^{1/3}$ 阶，倍增条件给出 $\log R\sim Q/3$ 及 $H(\log R)\asymp H(Q)$。平方根项与尾部均为 $O(Q/R)$。
+
+对任一固定标定分布 $\nu$，在 $R=2^j$ 处做同一构造，得到 $D_R\gtrsim\log R/R$ 和 $\bar G_\nu\lesssim(\log R)R^{-3}I_j$，其中 $I_j=\int (2^jc)^2e^{-2\,2^jc}\,d\nu(c)$。对所有 $c>0$，$2^jc\le1$ 的部分由几何级数控制，超过一的部分指数衰减，所以 $I_j$ 可和。若倒数级数发散，则有子列满足 $I_jH(j)\to0$。以交换估计给出的常数取 $\epsilon_j=C(\log R)R^{-3}I_j$。写 $b=\log R$、$a=-\log I_j$、$Q_j=\log(1/\epsilon_j)$。$D_R$ 与所求上界的比的立方由常数倍 $b^2 e^a/(Q_j^2 H(Q_j))$ 从下方控制。若 $a\le b$，则 $Q_j\asymp j$，由 $I_jH(j)\to0$ 得比值发散。若 $a>b$，则 $Q_j=O(a)$，倍增条件使分母至多按多项式增长，比值仍发散。例如 $H(u)=u(\log u)^\gamma$ 在大 $u$ 时给出迭代对数因子 $[\log\log(1/\epsilon)]^{\gamma/3}$，恰当且仅当 $\gamma>1$ 才能达到相应误差界。
