@@ -159,6 +159,24 @@ For $t=1/n$ with any integer $n\ge2$, $b=(n^2-1)^2/\sqrt{n^8+14n^4+1}$. At $n=2$
 
 The numerical separation still shrinks. Writing $D=1-a^2+a^4$ gives $a-b=a(1-a^2)^2/[\sqrt D(\sqrt D+a)]\sim8t^4$ as $t\downarrow0$. If the first overlap is measured with absolute error at most $e$, the two candidate intervals are disjoint exactly when $2e<a-b$. Thus the rational orbit supplies exact information about this family. A meter used to distinguish the two continuum candidates has a separate precision requirement.
 
+### Can parallel transport distinguish the two junctions with equal projected area? {#square-ou-area-branches-round-transport}
+
+`ARGUED` In the [projected-area reconstruction](#square-ou-gnomonic-junction-area), keep the endpoints and a nonzero area strictly below the maximum. Both candidates lie in the same great two-sphere through the endpoints, since their chart coordinates lie in the plane spanned by $b,Y$. Follow each broken route and return along the direct arc. Compare the magnitudes $E_i$ of the two Levi-Civita return angles using a tangent probe in that two-sphere. Put $c=p\cdot r$, $R=|Y|$, and $u_i=p\cdot q_i=(1+R^2\lambda_i)^{-1/2}$, where $0<\lambda_1<1/2$ and $\lambda_2=1-\lambda_1$. For the second leg $q_i\cdot r=c/u_i$. The round transport formula $\tan(E_i/2)=\tan(a_i/2)\tan(b_i/2)$ for leg angles $a_i,b_i$ gives $\cos E_i=(u_i+c/u_i)/(1+c)$. [Parallel transport on a spherical right triangle](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
+
+The smaller chart parameter always gives the larger return angle. Indeed $c=(1+R^2)^{-1/2}$ and $(u_1u_2)^{-2}=1+R^2+R^4\lambda_1\lambda_2$, so $u_1u_2<c$ while $u_1>u_2$. Consequently
+$$
+\cos E_2-\cos E_1=\frac{(u_1-u_2)(c/(u_1u_2)-1)}{1+c}>0 .
+$$
+For the rational example above the cosines are $47/65$ and $61/65$. A return-angle reading selects the branch with the endpoints and projected-area readings alone. At zero projected area both collapsed routes have trivial return transport, while the first-leg clock still distinguishes the two endpoint markers.
+
+On short routes the two measurements have different resolution requirements. Hold $\lambda=\lambda_1\in(0,1/2)$ fixed as $R\downarrow0$, put $\alpha=1-2\lambda$, $\beta=\lambda(1-\lambda)$, and denote the absolute gaps between the branches by $\Delta$. Then
+$$
+\frac{\Delta T_1}{K}\sim\frac{\alpha R^2}{2},\qquad
+\Delta E\sim\frac{\alpha\sqrt\beta\,R^4}{4},\qquad
+\Delta(\cos E)\sim\frac{\alpha\beta R^6}{8}.
+$$
+The clock gap follows from $\Delta T_1/K=\log(u_1/u_2)$. In the cosine gap the factors $u_1-u_2$ and $c/(u_1u_2)-1$ are asymptotic to $\alpha R^2/2$ and $\beta R^4/2$. Both angles have leading term $\sqrt\beta\,R^2/2$ by the half-angle formula. Dividing the cosine gap by the sine of an intermediate angle gives the angle gap. For either instrument, absolute error strictly below half its own gap separates the two predicted readings.
+
 ## D.6.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
 
 `ARGUED` What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus
