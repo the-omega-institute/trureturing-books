@@ -1,4 +1,4 @@
-# 十九站高斯壳的壁点源
+# A.13 十九站高斯壳的壁点源
 
 以下计算使用[转移谱的能级回路判据](appendix-a-transfer-spectrum.md#sec-ou-appa-transfer-spectrum)。
 

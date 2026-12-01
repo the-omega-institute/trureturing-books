@@ -1,8 +1,8 @@
-# Species-Scale, Nonminimal, and Chebyshev Vacuum Boundaries
+# 11.5 Species-Scale, Nonminimal, and Chebyshev Vacuum Boundaries
 
-This child page collects the supplementary Sections 11.4.1–11.4.3 of [Chapter 11](ch11-04-gravity-balance-sheet.md#sec-ch11-honest-synthesis).
+This child page collects Sections 11.5.1–11.5.3 of [Chapter 11](ch11-induced-gravity-and-dark-energy.md#sec-ch11-induced-gravity-and-dark-energy).
 
-## 11.4.1 Universal Species-Scale Floor for Positive Measures vs. Signed Four-Cutoff Counterexamples {#sec-ou-ch11-species-scale-and-unimodular-bounds}
+## 11.5.1 Universal Species-Scale Floor for Positive Measures vs. Signed Four-Cutoff Counterexamples {#sec-ou-ch11-species-scale-and-unimodular-bounds}
 
 Measuring this chapter's heat-kernel induced-gravity constructions against the quantum-gravity **species scale** $\Lambda_{\mathrm{sp}} = \eta M_P/\sqrt{N_{\mathrm{sp}}}$ (unreduced $\eta = 1$; reduced Planck convention $\eta = 1/\sqrt{8\pi}$, counting real propagating polarizations in $N_{\mathrm{sp}}$) cleanly separates positive cutoff mixtures from signed cancellation measures (tracking issue `#2376`):
 
@@ -44,9 +44,9 @@ Evaluated on this chapter's positive-measure benchmarks, the $1{,}790$-visible $
 
 **Dual optimization for conjugate cutoff pairs (PROVED).** For a compact allowed set of upper-half-plane cutoffs $D_+$ and continuous conjugation-compatible moment kernels $F=(1,K,W,DK,DW)$, a pair with residue $a$ contributes $2\operatorname{Re}(aF(z))$ at cost $2|a|$. For a feasible target $b$, the minimum total variation equals $\max_{\ell:\sup_{z\in D_+}|\ell\cdot F(z)|\le1}\ell\cdot b$. Each contributing pair of an optimum lies on the contact set of an optimal dual. Convex dependence elimination on the supporting face gives an optimum with at most five pairs for a single spectrum. The benchmark pair census and interval refinement require the spectral rows and allowed pole domain. [#3774](https://github.com/the-omega-institute/trureturing-books/issues/3774#issuecomment-7259476625)
 
-## 11.4.2 Nonminimal-Scalar Singlet Unitarity Obstruction and Hybrid Bare-Newton Calibration Boundaries {#sec-ou-ch11-nonminimal-singlet-and-hybrid-bounds}
+## 11.5.2 Nonminimal-Scalar Singlet Unitarity Obstruction and Hybrid Bare-Newton Calibration Boundaries {#sec-ou-ch11-nonminimal-singlet-and-hybrid-bounds}
 
-Testing whether negative nonminimal curvature couplings $\xi < 0$ or an explicit bare Newton fraction $K_0$ can bypass the species-scale floor of Section 11.4.1 (tracking issue `#2464`) yields two sharp boundaries under the single-positive-cutoff, fixed-polarization-count conventions:
+Testing whether negative nonminimal curvature couplings $\xi < 0$ or an explicit bare Newton fraction $K_0$ can bypass the species-scale floor of Section 11.5.1 (tracking issue `#2464`) yields two sharp boundaries under the single-positive-cutoff, fixed-polarization-count conventions:
 
 1. **Double-Scale Window and Singlet-Channel Unitarity Obstruction for Nonminimal Scalars ($\xi = -\delta < 0$) (ARGUED).** Under the Jordan coupling $f = 1 - \xi\sum_{i=1}^n \phi_i^2/\bar{M}_P^2$ consistent with the Euclidean heat operator $-\nabla^2 + \xi R$ (real-scalar Newton weight $1/6 - \xi = a + \delta$, $a = 1/6$), pure induction by $n$ massless scalars stays below both a prescribed species scale $\Lambda_{\mathrm{sp}} = \eta M_P/\sqrt{N}$ and a prescribed unitarity scale $\Lambda_{\mathrm{u}} = c_u M_P/(\sigma\delta)$ (closed-cutoff test $K(x_{\max}) \ge 1$; strict-cutoff test $K(x_{\max}) > 1$) if and only if
 
@@ -78,7 +78,7 @@ For $\eta \le 1$ and $N \ge n \ge 2$, species admissibility forces $\delta \ge A
 
 **The symmetric two-scalar branch is flat on the full positive domain (PROVED / ARGUED).** For $\xi_j=\xi_k=-\delta<0$ and $F=\delta\rho^2$, the Einstein target-space metric is $\bar M_P^2\delta^{-1}[(1+6\delta)(d\log\rho)^2+d\varphi^2]$ on $\rho>0$. Its Riemann tensor and fixed-spacetime one-loop scalar kinetic beta vanish identically. With a stable radial potential $q(\rho^2-v^2)^2/4$, the independent two-scalar heat prescription permits strict sub-species calibration for sufficiently small $q>0$ when $\delta>\pi N/\eta^2-1/6$. The scalar elastic channel satisfies the sufficient tree bound $224q/(1+6\delta)^2<8\pi$. Full induced-action and gravitational matching remain OPEN. [#3645](https://github.com/the-omega-institute/trureturing-books/issues/3645#issuecomment-7256352925)
 
-## 11.4.3 Universal Graded-Vacuum Chebyshev Ceiling, Seesaw Cutoff Floor, and Free-Mass / Proca Boundaries {#sec-ou-ch11-graded-vacuum-chebyshev-and-proca}
+## 11.5.3 Universal Graded-Vacuum Chebyshev Ceiling, Seesaw Cutoff Floor, and Free-Mass / Proca Boundaries {#sec-ou-ch11-graded-vacuum-chebyshev-and-proca}
 
 Replacing the fixed uniform four-layer stencil $(-1, 3, -3, 1)$ by an **arbitrary** supertrace-zero spectrum ($\sum_i g_i m_i^{2r} = 0$ for $r = 0, 1, 2$) does not rescue the Higgs tree-potential cliff under minimal scalar–fermion Newton calibration (tracking issue `#2732`):
 
@@ -88,7 +88,7 @@ $$
 \Phi_* \;=\; 0.02581575172650499\ldots,
 $$
 
-an exact **$+18.41\%$** improvement over the uniform cubic stencil ($0.021802006\ldots$; uniform order-$k$ stencils decay rapidly to $0.0028664$ at $k = 4$ and $0.0006020$ at $k = 5$). In any supertrace-zero scalar–fermion sector ($\sum \alpha_i = N/8$, tightening the pure-induced species bound of Section 11.4.1 to **$Q/\Lambda_{\mathrm{sp}} \ge \sqrt{16\pi}/\eta$**), the Newton sandwich $N E_2(U^2/Q^2)/8 \le \sum \alpha_i E_2(m_i^2/Q^2) \le N/8$ combines with $\Phi_*$ at the seesaw cap $U = \sqrt{3}\mu$ ($\mu \approx 5.46\times 10^{-3}\,\mathrm{eV}$) to enforce the **universal gravitational cutoff ceiling $Q < 4.542\,\mathrm{eV}$** ($4.54135\,\mathrm{eV}$ at the benchmark ratio) across **every** supertrace-zero scalar–fermion mass spectrum—not merely replications of the uniform four-layer stencil.
+an exact **$+18.41\%$** improvement over the uniform cubic stencil ($0.021802006\ldots$; uniform order-$k$ stencils decay rapidly to $0.0028664$ at $k = 4$ and $0.0006020$ at $k = 5$). In any supertrace-zero scalar–fermion sector ($\sum \alpha_i = N/8$, tightening the pure-induced species bound of Section 11.5.1 to **$Q/\Lambda_{\mathrm{sp}} \ge \sqrt{16\pi}/\eta$**), the Newton sandwich $N E_2(U^2/Q^2)/8 \le \sum \alpha_i E_2(m_i^2/Q^2) \le N/8$ combines with $\Phi_*$ at the seesaw cap $U = \sqrt{3}\mu$ ($\mu \approx 5.46\times 10^{-3}\,\mathrm{eV}$) to enforce the **universal gravitational cutoff ceiling $Q < 4.542\,\mathrm{eV}$** ($4.54135\,\mathrm{eV}$ at the benchmark ratio) across **every** supertrace-zero scalar–fermion mass spectrum—not merely replications of the uniform four-layer stencil.
 
 With the mass cap lifted, a five-level example shows how cancellations across mass thresholds can control the one-loop matter vacuum difference uniformly over cutoffs. In a common proper-time prescription, take a sequence of finite spectral differences with squared masses $\lambda_i\ge0$ in fixed units and real weights $w_i$. Assume $\sum_i w_i\lambda_i^p=0$ for $p=0,1,2$ and a common bound $\sum_i|w_i|\lambda_i^2\le M$. The zeroth supertrace counts massless terms. Suppressing the common vacuum-energy prefactor, write
 

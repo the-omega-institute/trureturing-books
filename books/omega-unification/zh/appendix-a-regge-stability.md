@@ -1,4 +1,4 @@
-# 雷吉稳定域与四引力子检验
+# H.1 雷吉稳定域与四引力子检验
 
 本附录先补足[第 10.2.2 节](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear)中有限速率模型的合流读数证明，随后承接[第 10.3.6 节](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization)的局部参数矩形、完整动量区、零移位稳定带与在壳散射检验。
 

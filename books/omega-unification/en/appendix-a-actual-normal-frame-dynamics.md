@@ -1,4 +1,4 @@
-# Actual Normal Time and Coherent Frame Dynamics
+# G.12 Actual Normal Time and Coherent Frame Dynamics
 
 ## A positive diffusive limit of the rational waist clock {#ou-waist-log-diffusion}
 
@@ -75,3 +75,181 @@ Each interior radial move contributes $1+O(h)$ to $a_n$ and the paired angular m
 The actual normal-time lifted generator is consequently $a(u)^{-1}\mathcal L_H$ and its base is $a^{-1}\Delta_g$. The stationary normal-time law has density proportional to $a(u)p(u)$ with the same Haar frame fibers. At the finite stage the stationary directed edge flux of the reversible auxiliary graph is $\mu_n(dx)G_n(x,dy)$; biasing it by $\tau_N(x,y)$ and starting at uniform age in the edge gives the stationary reversible elapsed-time suspension. Its edge-source law has density proportional to $a_n$ relative to $\mu_n$, and its age displacement tends uniformly to zero. The mass of the boundary rows is $O(h)$ and the interior densities converge to $a$. This proves the stated stationary normal-time limit. Since $a$ is even, the actual reflected quotient remains reversible and site-reflection-positive. Positivity at physical cuts of a finite locally absolutely continuous interpolant is subject to the full-position criterion above.
 
 The local normalization is also necessary for isotropic small-jump laws timed by the same exact normal edge clock. With tangent displacements $\xi_e$ and positive weights $w_e$, the second-order tensor per expected elapsed time is $T=\sum_e w_e\xi_e\xi_e^T/(2\sum_e w_e\tau_e)$. The uniform normal expansion forces $\operatorname{Tr}((dN)^*dN\,T)\to1$ as the largest displacement tends to zero, because the higher-order errors are negligible relative to the positive quadratic denominator on the regular band. If $T=c I$ is isotropic, $c=1/a(u)$. Thus the exact scalar normal clock itself determines a width-dependent time scale. A constant global conversion cannot yield the isotropic metric diffusion coefficient on the entire varying-width body. The actual rotor path record and this derived clock give a common geometric domain for the spectral model below.
+
+## RH energy on the actual reflected normal-time frame process {#ou-marked-normal-frame-rh}
+
+`MODEL` Keep the accumulated normal-time horizontal diffusion of the preceding construction. Let $a(u)=\|dN\|_g^2$, $p=f^m$, and use the stationary frame law $\mu_e$ with base density proportional to $a p$ and conditional Haar frames. Its positive self-adjoint Hamiltonian is $H_0=-a^{-1}\mathcal L_H$. Let $\Pi$ denote conditional Haar averaging in the tangent-frame fibers. Horizontal transport maps the entering frame to the final frame by an isometry, with transition of the base independent of the entering frame. It preserves conditional Haar and gives $\Pi e^{-tH_0}=e^{-tH_0}\Pi$, which also holds directly in the exact rational rotor transitions. The physical reflected frame involution commutes with both operators.
+
+Use the actual absolute Poisson ordinate law $p_\lambda$ from the full signed occurrence law and the imported RH theorem. Conditional on a persistent mark $\lambda$ and fixed gain $\kappa>0$, add a frame-Haar refresh at rate $\kappa\lambda$ per unit of the accumulated normal time, leaving the actual base path intact. The transition is exactly
+
+$$
+P_{\lambda,t}=e^{-tH_0}\big[e^{-\kappa\lambda t}I+(1-e^{-\kappa\lambda t})\Pi\big].
+$$
+
+The commutation and projection identities make this a strongly continuous symmetric Markov semigroup preserving $\mu_e$. Equivalently it follows actual stochastic parallel transport between independent Poisson frame-reset events. The direct integral over the mark law has nonnegative Hamiltonian $H_\lambda=H_0+\kappa\lambda(I-\Pi)$ and preserves the actual reflection quotient. Thus its stationary future quotient observations have site reflection pairings given by squared conditional norms.
+
+A particular reflected geometric mode supplies an exact readout. Let $E_u$ be the unit meridian field and $h_f=f'/f$. On the frame observable $F_g(x,F)=\langle g(u)E_u(x),F e_j\rangle$, with $e_j$ a tangent column, the actual horizontal generator is evaluation of the rough connection Laplacian. In an orthonormal warped-product frame choose the spherical angular fields $E_i$ with vanishing spherical connection at the given point. Then $\nabla_{E_u}E_u=\nabla_{E_u}E_i=0$, $\nabla_{E_i}E_u=h_f E_i$ and the meridian part of $\nabla_{E_i}E_i$ is $-h_f E_u$. For $gE_u$, each angular second covariant derivative with the direction correction contributes $(h_f g'-h_f^2g)E_u$, and the radial one gives $g''E_u$. Therefore
+
+$$
+H_0 F_g
+=\left\langle a^{-1}(-g''-m h_f g'+m h_f^2 g)E_u,F e_j\right\rangle.
+$$
+
+The equation and reflecting boundary data for a geometric eigenmode are
+
+$$
+-(p g')'+m p h_f^2 g=E a p g,\qquad g'(\pm L)=0 .
+$$
+
+The weighted minimization with unit mass $\int a p g^2=1$ has a minimizer by compact $H^1$ embedding, since the weights are smooth and bounded above and below on the band. Its Rayleigh value $E$ is positive, since zero form forces $g$ constant and $h_f g=0$, hence $g=0$. The lowest eigenfunction is positive and even: replacing by the absolute value preserves the form, ODE uniqueness excludes zeros of a nonnegative solution, and the Neumann initial-value uniqueness gives simplicity. Reflection of the radial coefficients then gives evenness. Choose $e_j$ flipped by the orientation convention $J$. The physical reflection sends $E_u$ to minus the reflected meridian field and also flips the carried column of $S F J$, giving an even observable. For a directly reflected individual vector instead, an odd eigenfunction gives the same evenness. Normalize $F_g$ to norm one using the conditional tangent-column Haar covariance $I/d$. Its fiber mean is zero and $H_0F_g=E F_g$.
+
+For the positive Laplace observation $L_{\rm RH}(s)=\sum_\lambda p_\lambda e^{-s\lambda}$, the equilibrium amplitude of this mode is $e^{-Et}L_{\rm RH}(\kappa t)$. The reconstructed unitary amplitude is
+
+$$
+\left\langle F_g,e^{-itH}F_g\right\rangle
+=e^{-iEt}\sum_\lambda p_\lambda e^{-i\kappa\lambda t}.
+$$
+
+Removing the determined geometric phase and taking the real part gives the exact book's full signed zero cosine $\sum_\lambda p_\lambda\cos(\kappa\lambda t)$. The mode and its eigenvalue use actual body geometry, stochastic normal transport and the accumulated clock. The chosen spectral input is the full critical-line zero law. The additional refresh rule is a physical dynamical condition whose precise selection can be tested as follows.
+
+For a fixed mark, let a bounded nonnegative even local intensity $r_\lambda(u)$ replace the uniform rate in normal elapsed time. On the fiber-mean-zero sector the new Hamiltonian is $H_0+r_\lambda$. For the normalized eigenmode let $M_\lambda(t)=\langle F_g,\exp[-t(H_0+r_\lambda)]F_g\rangle$. If $\nu$ is its positive spectral probability measure, then at every $t>0$
+
+$$
+M_\lambda(2t)-M_\lambda(t)^2=\operatorname{Var}_{\nu}(e^{-t\xi})\ge0.
+$$
+
+Equality at just one positive $t$ forces the spectral measure to be a point, by strict injectivity of the exponential on finite nonnegative energies. Hence $F_g$ is an eigenvector of $H_0+r_\lambda$, which implies $(r_\lambda-c)F_g=0$ for a constant $c$. Haar evaluation gives conditional $|F_g|^2$ mean proportional to $g^2/d$, strictly positive across the band, so the rate is spatially constant almost everywhere. The two mark-conditional tests $M_\lambda(t)=e^{-(E+\kappa\lambda)t}$ and $M_\lambda(2t)=M_\lambda(t)^2$ at a single $t>0$ thus characterize precisely the intensity $r_\lambda=\kappa\lambda$. Conversely constant rate gives both tests. This one/two elapsed-time equality genuinely distinguishes rates per actual normal elapsed time. A constant rate per auxiliary metric Brownian time becomes proportional to $1/a(u)$ in normal time and fails the second test. More locally, for the original mode with $H_0F_g=EF_g$, define $d\eta=|F_g|^2d\mu_e$. Because $F_g$ is in the domain of the boundedly perturbed Hamiltonian, the spectral second moment is finite, and Taylor expansion by dominated convergence gives
+
+$$
+M_\lambda(2t)-M_\lambda(t)^2=t^2\operatorname{Var}_{\eta}(r_\lambda)+o(t^2).
+$$
+
+Here the variance follows from $\|(H_0+r_\lambda)F_g\|^2-(\langle F_g,(H_0+r_\lambda)F_g\rangle)^2=\operatorname{Var}_\eta(r_\lambda)$. Equal initial slopes alone leave this variance unmeasured.
+
+There is also a one/two application criterion for the isolated refresh operation itself. Suppose the covariant refresh on a compact frame rotation group is right convolution $R_\nu b=\int U_g b\,d\nu(g)$ by a probability. This is a contraction on Haar $L^2$. If $R_\nu^2=R_\nu$, a contractive projection in a Hilbert space is orthogonal: for range vector $y$ and kernel vector $z$, contractivity gives $\|y\|\le\|y+cz\|$ for every scalar $c$, forcing orthogonality. For a range vector $b$, $\int\|b-U_g b\|^2d\nu(g)=2(\|b\|^2-\operatorname{Re}\langle b,R_\nu b\rangle)=0$. Strong continuity gives invariance under every supported translation and the closed subgroup $G_\nu$ generated by the support. Conversely every $G_\nu$-invariant vector is in the range. Hence $R_\nu$ is projection by Haar averaging on $G_\nu$, and testing continuous functions at identity identifies the measures. If its support generates the entire compact frame group, the idempotent refresh is exactly full Haar. The argument applies to finite group carriers as well. Thus the full isolated one/two refresh equality and generating support, together with the mode's one/two normal-time test, are explicit conditions selecting the marked positive dynamics.
+
+## A positive path Gram from the actual normal clock and the RH spectrum {#ou-normal-path-rh-gram}
+
+`MODEL` Consider actual normal-clock routes $\gamma_i$ with a common registered start and end. Let $t_i\ge0$ be the sum of their acute normal edge log clocks and $T_i$ their actual tangent isometries obtained from the metric connection. Use common calibrated tangent frames of dimension $d$. The centered full signed Poisson occurrence law of width $b>0$ assigns each signed zero ordinate $\gamma$ probability $A/(b^2+\gamma^2)$, where $A=b/Z_b(0)$ and multiplicity is included. Let $\Gamma$ denote this signed mark, $\Lambda=|\Gamma|$, $C(s)=\mathbb E e^{i\Gamma s}=\mathbb E\cos(\Gamma s)$ and $L(s)=\mathbb E e^{-s\Lambda}$. For a common positive gain $\kappa$ define
+
+$$
+K_{ij}=C(\kappa(t_j-t_i))\,\frac{\operatorname{tr}(T_i^*T_j)}{d},
+\qquad
+K^E_{ij}=L(\kappa(t_i+t_j))\,\frac{\operatorname{tr}(T_i^*T_j)}{d}.
+$$
+
+Both are positive semidefinite. Their exact features in the complexified Hilbert–Schmidt matrix space with squared norm $\operatorname{tr}(M^*M)/d$ are $e^{i\kappa\Gamma t_i}T_i$ and $e^{-\kappa\Lambda t_i}T_i$, integrated against the corresponding full mark laws. For a uniformly prepared common unit tangent $V$, the inner products of the transported vectors, with the same sampled mark in both observations, yield these Grams because $\mathbb E VV^T=I/d$. Composition of a marked path multiplies the elapsed factors and ordered tangent matrices. The actual simultaneous reflection carries the input and output calibrations by the same ambient isometry and preserves each normal time, leaving both kernels invariant.
+
+For the rational actual direct/folded right join with overlaps $24/25$, $23/41$, and $552/1025$, the clocks agree at $t=\log(1025/552)$. The relative tangent rotation has cosine $1559/1577$ and in dimension three the invariant trace reading is $1565/1577$. Hence the two real-time feature distance squares are determined by the Gram entry $K_{DF}=1565/1577$, giving $\|\Phi_D-\Phi_F\|^2=24/1577$. The Euclidean feature distance square is $L(2\kappa t)\,24/1577>0$. In the rotated plane the fixed unit probe separation is $6/\sqrt{1577}$. The scalar elapsed equivalence and path-dependent frame distinction therefore coexist in an explicitly positive spectral algebra.
+
+These kernels also connect directly to the prime smoothing in the book. Let $P_v(s)$ be the Gaussian-variance-$v$ smoothing of the two-sided prime-power weights at $\pm\log n$, and subtract its pole and gamma contributions under the convention in the composable smoothing windows, obtaining the residual $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$. By the imported RH the frequencies are real. Since $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$, absolute summability of the Poisson law permits integration of this combined residual and gives
+
+$$
+C(s)=-\frac{A}{2}\int_0^\infty e^{-b^2 v/2}R_v(s)\,dv .
+$$
+
+Set $s=\kappa(t_j-t_i)$ in the path Gram. This is an exact link to the same prime-power heat smoothing after the stated background removal, with the geometric transport factor unchanged. The integral is applied to the combined residual, whose absolute control follows from the zero sum and the Poisson normalization.
+
+Both path Grams have exactly the same nullspace. For a coefficient vector $z$, group coincident elapsed times into distinct values $s$, and put $M_s=\sum_{i:t_i=s}z_i T_i$. If the real-time feature combination has squared norm zero, every positive-weight actual zero occurrence obeys $\sum_s e^{i\kappa\gamma s}M_s=0$. For different times, apply the fixed-number Landau formula at $x=\exp(\kappa|s-r|)>1$. By critical-line RH, $\sum_{0<\gamma\le Q}e^{i\kappa\gamma(s-r)}=O_x(Q)$. The positive occurrence count is asymptotic to $Q\log Q/(2\pi)$. Expanding the squared norm and averaging over these occurrences, each distinct-time cross term tends to zero, whereas the diagonal terms give $\sum_s\|M_s\|^2$. Thus every $M_s=0$. For the Euclidean feature combination, divide the equation $\sum_s e^{-\kappa\lambda s}M_s=0$ by its least-time factor and let the unbounded actual ordinate tend to infinity. This forces the least-time coefficient to vanish, and induction gives all $M_s=0$. The converse for each Gram is immediate. Their ranks are consequently the sums, over distinct clock groups, of the complex dimensions of the spans of their transport matrices. In particular the full cosine satisfies $|C(\ell)|<1$ at every nonzero real lag, since equality would force all signed phases to coincide, contradicting the fixed-number Landau mean.
+
+A finite occurrence-height certificate uses $N_+(Q)$ and any upper bound $D_Q$ for the largest modulus of a distinct-time phase sum divided by $N_+(Q)$, for example from [the sharp-cutoff Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff). If there are $j$ distinct clocks, the unweighted positive-ordinate Gram has diagonal one and off-diagonal modulus at most $D_Q$. Using the off-diagonal row-sum estimate gives
+
+$$
+z^*Kz\ \ge\ \frac{A N_+(Q)}{b^2+Q^2}\,[1-(j-1)D_Q]\sum_s\|M_s\|_{\rm HS}^2
+$$
+
+when the bracket is positive, where the Hilbert–Schmidt norms use the divided-by-$d$ squares. The inequality retains only the positive signed occurrences up to $Q$. The fixed-number estimates ensure that for every fixed distinct-time set some finite $Q$ makes the bracket positive. A separately verified least nonzero singular value of the transport-column map in each group gives the corresponding coefficient-space bound. This keeps timing separation and frame-calibration conditioning quantitative.
+
+If the full signed zero law is truncated and renormalized, with omitted probability $\epsilon_Q$, every entry of either Gram changes by at most $2\epsilon_Q$, because the integrands have modulus at most one. Both truncated matrices remain positive semidefinite as finite feature sums. The weighted tail is $O(\log Q/Q)$ for fixed Poisson width by zero counting and partial summation. For the equal-clock direct/folded real-time example the spectral factor is exactly one on every retained zero, so normalized spectral truncation makes no change to the value $1565/1577$. The route-to-preparation map, shared calibration, and carried mark specify which of these spectral and geometric comparisons is measured.
+
+There is a sharp leading uniform real-time separation coefficient in the original occurrence law. For $j\ge2$ distinct effective times $b_i=\kappa t_i$ of span at most a fixed $B$, let $\delta=\min_{i\ne k}|b_i-b_k|\downarrow0$, and keep $j,B$ fixed. Define $\beta(u)=(\sin(u/2)/(u/2))^2$ and $\tau(x)=(1-|x|)_+$. Then $\beta(u)=\int_{-1}^1\tau(x)e^{iux}dx$ and $0\le\beta\le1$, $u^2\beta(u)\le4$. For the unnormalized smooth zero sum $Q_H(\nu)=\sum_\gamma\beta(\gamma/H)\cos(\nu\gamma)$, the original Poisson feature Gram on distinct times obeys the positive-form inequality
+
+$$
+[C(b_i-b_k)]\succeq\frac{A}{b^2+4H^2}[Q_H(b_i-b_k)].
+$$
+
+Indeed each occurrence has weight at least $A\beta(\gamma/H)/(b^2+4H^2)$ by the displayed scalar bound. This also applies to Hilbert-valued grouped coefficients.
+
+The even explicit formula gives an exact local prime dictionary. For $H>1/\log2$ and $\nu>1/H$ take the test $h(t)=\beta(t/H)\cos(\nu t)$. With Fourier transform $\hat h(v)=\int h(t)e^{-ivt}dt$ one has $\hat h(v)=\pi H[\tau(H(v-\nu))+\tau(H(v+\nu))]$. The test is entire and quadratically decreasing on each fixed horizontal strip, and $\hat h(0)=0$. Inserting the integral representation of the real digamma term in the explicit formula, the constant part vanishes. Its oscillatory part is $-(2\pi)^{-1}\int_0^\infty e^{-u/4}\hat h(u/2)/(1-e^{-u})\,du$. The absolute interchange is controlled by $\int |h(t)|(1+\log(2+|t|))dt<\infty$, using $1-\cos(ut/2)\le\min(2,u^2t^2/8)$ near $u=0$. Substitution in the remaining integral yields the exact formula
+
+$$
+Q_H(\nu)=2\beta(i/(2H))\cosh(\nu/2)
+-\int_{-1}^1\tau(v)\frac{e^{-(\nu+v/H)/2}}{1-e^{-2(\nu+v/H)}}\,dv
+-H\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\tau(H(\log n-\nu)).
+$$
+
+On the diagonal the prime term vanishes for the indicated $H$. Stirling's formula gives the archimedean weight $\operatorname{Re}\psi(1/4+it/2)-\log\pi=\log(|t|/(2\pi))+O(t^{-2})$ at infinity, with integrable difference near zero as well. Using $\int\beta=2\pi$ in the scaled logarithmic integral gives $Q_H(0)=H\log H+O(H)$. Choose $H=(1+\eta)/\delta$ with $\eta=(\log(1/\delta))^{-1/2}$. Every off-diagonal positive lag has $\nu-1/H\ge\eta/H$, so the pole contribution is bounded on the fixed horizon, the digamma integral is $O_B(H/\eta)$, and the prime sum is $O_B(H)$ because only $n\le e^{B+1}$ contribute. The off-diagonal operator norm is $o(H\log H)$ at fixed $j,B$. Hence
+
+$$
+\lambda_{\min}[C(b_i-b_k)]\ge (A/4-o(1))\,\delta\log(1/\delta).
+$$
+
+The coefficient $A/4$ is sharp as a constant valid for every fixed finite $j$. Take equally spaced effective times and the book's cusp $C(t)=1-(A/2)|t|\log(1/|t|)+o(|t|\log(1/|t|))$. For $u_0=u_j=0$, $u_k=(-1)^k$ for $1\le k<j$, let $z_k=u_k-u_{k-1}$. This vector sums to zero, has squared norm $4j-6$, and $-\sum_{k,l}\bar z_k|k-l|z_l=2(j-1)$ by summing the cuts between successive indices. Its Rayleigh leading coefficient is $A(j-1)/(4j-6)$, tending to $A/4$ as $j$ increases. Such equally spaced positive clock differences can be realized by repeating a shrinking rational acute normal arc and its reverse at a fixed ordinary waist point. Each backtrack has identity coherent transport and exact rational-overlap total delay, so the same sharpness example exists on the actual path carrier. The bound concerns grouped transport norm, with a separate finite singular-value factor for coefficient-space conditioning as above.
+
+For a fixed nonzero lag $\nu$, as $H$ grows the last sum contains exactly its prime-power resonance if $e^\nu$ is a prime power, and otherwise vanishes once the window isolates the lag. For actual rational normal clocks $e^{\nu}=X^{p/q}$ with reduced positive rational $X>1$ and reduced rational gain $p/q>0$. This is a prime-power integer exactly when $X$ is an integer power of a single prime whose exponent is divisible by $q$. This follows by integer prime valuations after raising to power $q$. Thus the exact multiplicative clocks carry an arithmetic resonance dictionary for the smooth observed Gram. This is the same full RH occurrence law on the specified path features.
+
+## Persistent zero marks selected by the actual scalar route equality {#ou-normal-mark-persistence}
+
+`ARGUED` Use an actual normal-clock additive two-leg join with positive times $t_1,t_2$. There is an ordinary rational chart witness with exactly equal leg times. At $A,B$ choose direction $i$ and angular spinor coordinates
+
+$$
+(x_A,y_A)=(20013224,10642257)/22666865,\quad
+(x_B,y_B)=(3904,2697)/4745.
+$$
+
+At $C$ take $(x_C,y_C)=(231,160)/281$ and direction $(287,24,24)/289$. Let $a=4745/4777$, $s=552/4777$, so $a^2+s^2=1$. The cleared normals $n_X=(-h_X,M_X v_X)$ have squared norm two. Exact rational arithmetic gives $N_A\cdot N_B=N_B\cdot N_C=a$ and $N_A\cdot N_C=a^2$. The difference $n_C-a n_B=(0,0,s,s)$ is pure angular at $B$, and the other leg is meridional. All three endpoint $|h_X|<1/2$, so normalizing positive chord combinations on the acute great-circle arcs keeps their first unit-normal coordinate below $1/2$ in absolute value, within the regular belt. The inverse-Gauss routes are actual body paths meeting in a metric right angle. Their two exact leg times are $t=\log(4777/4745)$ and the direct time is $2t$.
+
+Use the actual full absolute zero-ordinate Poisson law $\mu$ for the marginal of each of two leg preparations $\Lambda_1,\Lambda_2$ and the direct preparation $\Lambda$. Allow any coupling of the two leg marks. Fix $\kappa>0$, put $b=\kappa t_1$, $c=\kappa t_2$ and write $L(d)=\mathbb E e^{-d\Lambda}$. The positive direct amplitude is $L(b+c)$, while the folded amplitude is $\mathbb E e^{-b\Lambda_1-c\Lambda_2}$. Let $w=b/(b+c)$ and $h(z)=e^{-(b+c)z}$. The unchanged marginal laws give their difference exactly as
+
+$$
+D=L(b+c)-\mathbb E e^{-b\Lambda_1-c\Lambda_2}
+=\mathbb E[w h(\Lambda_1)+(1-w)h(\Lambda_2)-h(w\Lambda_1+(1-w)\Lambda_2)].
+$$
+
+Strict convexity gives $D\ge0$, with equality exactly when $\Lambda_1=\Lambda_2$ almost surely. On the equal-leg witness this also reads $D=\frac12\mathbb E(e^{-b\Lambda_1}-e^{-b\Lambda_2})^2$. Independent nondegenerate marginal draws give a strictly positive deficit. The positive scalar once/twice equivalence at a single additive join therefore identifies persistence of the absolute ordinate in this calibrated instrument. For any positive $M,d$, on the event $\Lambda_i\le M$ the convexity bound $h''\ge(b+c)^2 e^{-(b+c)M}$ gives a Jensen gap at least $(bc/2)e^{-(b+c)M}(\Lambda_1-\Lambda_2)^2$. It follows that
+
+$$
+\Pr(|\Lambda_1-\Lambda_2|\ge d)\le
+2\mu((M,\infty))+\frac{2D e^{(b+c)M}}{bc d^2}.
+$$
+
+The actual Poisson tail is $O(\log M/M)$ at fixed width. This provides a finite precision test without a minimum spacing assumption on the zeros. Conversely a persistent mark gives multiplicative scalar amplitude at every additive normal-clock join.
+
+With the absolute persistence established, write the signed spectral marks $\Gamma_i=S_i\Lambda$, $S_i\in\{-1,+1\}$. On the equal-leg witness take $b=\kappa t$. The folded cosine minus the direct cosine equals
+
+$$
+D_R=\mathbb E[\cos(b\Gamma_1+b\Gamma_2)-\cos(2b\Lambda)]
+=2\mathbb E[1_{S_1\ne S_2}\sin^2(b\Lambda)].
+$$
+
+The cosine equality forces signed persistence at one gain for which every support ordinate satisfies $b\lambda\notin\pi\mathbb Z$. The excluded gains form a countable set. Two calibrated gains with irrational ratio and the same coupled preparation also suffice, since no positive ordinate can resonate at both. Agreement of the real-time scalar phases then holds on each record at arbitrary additive joins. A resonant atom can carry opposite signs without changing this one cosine. The positive Euclidean test and the signed dephased comparison establish separate aspects of the calibrated mark coupling.
+
+Full isolated reset equality can also be tested by three exact population expectations of a single rational pair score. For oriented frames in $SO(3)$ use $s(g,h)=(1+\operatorname{tr}(g^Th))/4\in[0,1]$ and $k_\eta=(1-\eta)s/(1-\eta s)$ for rational $0<\eta<1$. The score is invariant under common orthogonal registrations and rational on rational rotations. For a one-reset law $\nu$ and its two-reset convolution $\nu*\nu$, take independent pairs $X,X'\sim\nu$, $Y,Y'\sim\nu*\nu$, and form
+
+$$
+D_\eta=\mathbb E k_\eta(X,X')+\mathbb E k_\eta(Y,Y')-2\mathbb E k_\eta(X,Y).
+$$
+
+Put $v(g)=(1,\operatorname{vec}g)/2$, a real unit vector with $v(g)\cdot v(h)=s(g,h)$. Uniform geometric expansion expresses $D_\eta$ as $(1-\eta)\sum_{r\ge1}\eta^{r-1}\|\int v(g)^{\otimes r}\,d(\nu-\nu*\nu)(g)\|^2$. Therefore it is nonnegative, and zero forces equality of all coordinate polynomial moments. These polynomials separate points on the compact group, so Stone–Weierstrass gives equality of the two measures. The converse follows directly. With generating support the idempotent reset is full Haar by the preceding contractive projection proof. On the coherent signed unit-quaternion group the same argument uses $s=(1+g\cdot h)/2$ and $v(g)=(1,g)/\sqrt2$, retaining the central sign. The pair score is a full-population criterion. A finite number of polynomial moments alone cannot identify Haar idempotence, since a positive Haar density perturbation $1+\epsilon\chi_l$ at an unmeasured irreducible degree leaves the lower polynomial moments unchanged while its convolution multiplier is nonidempotent. The rational score tests all degrees through its convergent expansion.
+
+Together with the conditional two-time normal-elapsed mode test, these give exact observable conditions selecting the carried mark, isolated Haar refresh and marked rate within the stated actual body frame dynamics. The path's actual noncommuting tangent transport remains an observable of the same registered experiment.
+
+## An actual signed central transfer at equal-clock block epochs {#ou-actual-central-transfer}
+
+`ARGUED` Use the two rational waist routes of the [coherent loop experiment](appendix-a-hopf-fiber-clocks.md#ou-waist-central-refinement), with common prescribed elapsed normal-clock duration $\tau>0$. Their endpoint positions, scalar elapsed times and terminal projected tangent frame agree. Let the carried coherent central state be $\sigma\in\{-1,1\}$. A path of central sign $\chi$ updates it by $\sigma\mapsto\chi\sigma$. Conditional on a persistent absolute ordinate $\Lambda$ of the full critical-zero Poisson occurrence law, specify the probability of the negative loop by
+
+$$
+p_\Lambda=\tfrac12(1-e^{-\kappa\Lambda\tau}),\qquad \kappa>0.
+$$
+
+This is the unique negative-loop probability giving the calibrated one-block signed amplitude $e^{-\kappa\Lambda\tau}$. Independently choose the loops at successive blocks conditional on the same $\Lambda$. With the initial central state fair, its conditional transfer matrix has diagonal $1-p_\Lambda$ and off-diagonal $p_\Lambda$, with eigenvalues $1,e^{-\kappa\Lambda\tau}$. It is symmetric, stochastic and positive. Conditioning on the shared cut state gives a squared conditional norm for site reflection forms, and its positive matrix gives the link form. Integrating over the persistent mark preserves positivity. The signed correlation at block epochs is
+
+$$
+\mathbb E[\sigma_0\sigma_n]=\mathbb E e^{-\kappa n\tau\Lambda}=L_{\mathrm{RH}}(\kappa n\tau).
+$$
+
+The nonnegative spectral logarithm of this transfer has energy $\kappa\Lambda$ on the sign mode. Its reconstructed unitary cosine gives the full signed RH cosine law at all real spectral times. At unbounded heights the direct-integral logarithm is generally unbounded. The calibrated selection law, persistent mark, common signed reference and block epochs specify this physical preparation. Positivity above concerns its block-cut observation algebra. Actual positions inside the prescribed routes require an additional reversible bridge law and cut positivity tests.
+
+For the Regge shared-cut sector experiment choose the calibrated relative sign $Q_n=S_1(z_n)\operatorname{sgn}T_n$ equal to the carried central state $\sigma_n$ by a common signed reference at the chosen seam winding. Use fresh conditionally independent native midpoints and Regge local slice emissions given $(\sigma_n,\Lambda)$, with the native signed sectors uniform. The local slice law retains the earlier Regge cut positivity and the repeated block forms are then positive by conditional integration. Its relative seam correlation is exactly $L_{\mathrm{RH}}(\kappa n\tau)$. In fixed curved sectors $T_n=t_*S_1(z_n)Q_n$, $t_*=(31+3/\sqrt{10})/32$, so the calibrated trace product $\mathbb E[(S_1(z_0)T_0)(S_1(z_n)T_n)]$ is $t_*^2 L_{\mathrm{RH}}(\kappa n\tau)$. The uncalibrated trace product has mean zero for $n\ge1$ with the specified fresh balanced native signs.
+
+A matched Wilson matrix comparison of two sectors differing by the prescribed flat center twist and using the same underlying curved links gives $H_sH_{\mathrm{ref}}^{-1}=\chi I$ on the selected winding under this registration. Both matrices require the same based spin frame. The actual negative waist loop is contractible in the regular band, and a flat relative central character gives $+1$ on contractible loops. Global identification with that character is therefore obstructed. The finite selected signed experiment specifies a curvature-sensitive geometric bit that can be registered to the relative Regge seam. At every block the center-only transfer preserves all even representations of the Spin fiber and multiplies odd ones by $e^{-\kappa\Lambda\tau}$. A full Haar refresh at the same odd eigenvalue also changes nonconstant even modes, and an adjoint matrix coefficient detects this difference.

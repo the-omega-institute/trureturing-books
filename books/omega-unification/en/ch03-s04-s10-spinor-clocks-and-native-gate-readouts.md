@@ -1,4 +1,4 @@
-# 3.4.1.1.10 Spinor Clocks and Native Gate Readouts {#spinor-ou-order-erased-spinor-gap}
+# D.7 Spinor Clocks and Native Gate Readouts {#spinor-ou-order-erased-spinor-gap}
 
 Can one clock-only spinor fit both orders of the legs?
 
@@ -187,7 +187,7 @@ $$
 
 The axis varies with scale while $U$ stays continuous at zero. Since $n(2u)=n(u)$, the equal split holds exactly for the spinors. The product in the $1:2$ split has the same real part $\cos(3u)$ as the direct reading. Both tests thus agree in their real parts and squared real parts at every duration. Yet $U(T)$ and $U(2^{-1/4}T)$ rotate about $i,-j$ respectively, giving chord distance $2\sin T\sin(2^{-1/4}T)>0$ between their two product orders. A continuous record of the entire rotation action can be lifted with its signs along the interval once the lift at the identity has been chosen. This recovery uses the full rotation reading.
 
-## 3.4.1.1.10.1 How do shared-endpoint readings recover the endpoint law and its coupling to displacement? {#spinor-ou-native-random-clock-moments}
+## D.7.1 How do shared-endpoint readings recover the endpoint law and its coupling to displacement? {#spinor-ou-native-random-clock-moments}
 
 `ARGUED` Allow a run to produce a random spinor. Use gate words from §38.18 to implement left multiplications $z\mapsto qz$, start at the identity, and take independent jumps at Poisson times of rate $\lambda>0$. Each word is a prepared operation and the rate is measured in geometric clock time. The first clock samples its jump uniformly from $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$. The second samples uniformly from the other $16$ Hurwitz units $(\pm1\pm i\pm j\pm k)/2$. Both clocks obey exact independent convolution at every split. The [native gate generators and their quotient group](ch03-s04-poisson-preparations-and-clock-readouts.md) give the finite group used by these operations.
 
@@ -290,7 +290,7 @@ $$
 
 The bounds give the same error exponent $\lim_{N\to\infty}-N^{-1}\log P_{\rm err}^*(N)=-\log p$. [Derivation of the two-copy states and the symmetry test for a reused gate](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290445116)
 
-## 3.4.1.1.10.2 Which native or rational inputs identify a random bilateral gate? {#spinor-ou-bilateral-gate-shared-inputs}
+## D.7.2 Which native or rational inputs identify a random bilateral gate? {#spinor-ou-bilateral-gate-shared-inputs}
 
 `ARGUED` To test the bilateral action of §38.18, draw a gate $g:z\mapsto Lz\bar R$ and reuse it on two known inputs. Write $H$ for the $24$ Hurwitz units. The group $\mathcal G=(H\times H)/\{\pm(1,1)\}$ has $288$ distinct actions. Read signed endpoints. Simultaneously reversing $L,R$ gives the same action. In each record use an input pair $(1,a)$ with $a=i,j,k$ and redraw the gate between records. Write $C_a:z\mapsto az\bar a$. An action fixing $1$ must be a conjugation. Fixing $a$ as well forces the conjugating factor into $\{\pm1,\pm a\}$. Thus a specified output pair in the orbit has precisely two possible gates. If $p(g)$ is a gate mass, the probability of observing the output pair predicted by $g$ is $S_a(g)=p(g)+p(gC_a)$.
 
