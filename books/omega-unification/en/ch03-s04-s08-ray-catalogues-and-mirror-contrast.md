@@ -425,6 +425,25 @@ $$
 $$
 The guides supply the force and regulate the speed. The moving clocks themselves record this difference. Spacetime curvature vanishes throughout the accelerated-laboratory model.
 
+<a id="mirror-s-arc-local-speed-reunion"></a>
+
+**How can clocks regulated at constant local speed meet at one event?** `MODEL / ARGUED` Keep the equal-split Taiji S-arc and outer circle with their return guides. Put $n(y)=1+ay/c^2$, $0<\eta=|a|R/c^2<1$. Each closed route has length $\ell=2\pi R$. If stationary clocks and rulers along the guide measure a fixed speed $w=\beta c$, then $dt=d\ell/(wn)$ and the traveling clock accrues $d\tau=\sqrt{1-\beta^2}\,d\ell/w$. At equal local speed, each traveler therefore displays the same elapsed time at its own crossing of the finish line. The single station clock at the start, $y=0$, records the two crossings at different times $\ell A/w,\ell B/w$. The respective arclength means of $1/n$ on the outer and inner routes are
+$$
+A=(1-\eta^2)^{-1/2},\qquad B=(1-\eta^2/4)^{-1/2}.
+$$
+Both follow from the circle average $(2\pi)^{-1}\int_0^{2\pi}(1+z\sin\theta)^{-1}\,d\theta=1/\sqrt{1-z^2}$. The upper and lower inner semicircles together have vertical amplitude $R/2$. The ratio of the two departure-to-crossing intervals on the same station clock calibrates $k=A/B>1$. [Rindler metric and guides](#mirror-s-arc-rindler-reunion)
+
+Keep the outer local speed at $w$. One option is to send the inner traveler at the same $w$ and let it stop and wait at the station after returning. With an ideal instantaneous stop, proper time during the wait equals the interval on the station clock. A second option is to set the inner local speed to $w/k$ throughout. It then arrives just as the outer traveler crosses the line. Both protocols give the same final reunion event at $t=\ell A/w$. The excess elapsed time of the inner clock over the outer one in each protocol is
+$$
+\Delta\tau_{\rm wait}=\frac{\ell}{w}(A-B),\qquad
+\Delta\tau_{\rm slow}=\frac{\ell}{w}\left[\sqrt{k^2-\beta^2}-\sqrt{1-\beta^2}\right].
+$$
+Both are strictly positive. The bracket in the second expression increases strictly with $\beta$ from its limit $k-1$ at zero to $\sqrt{k^2-1}$ at one. The first bracket is $B(k-1)>k-1$. Thus the ordering of the two time advantages reverses with speed precisely when $B^2(k-1)<k+1$. `CERT` At $\eta=1/2$, one has $k=\sqrt5/2,\ B=4/\sqrt{15}$, and the crossover speed satisfies
+$$
+\beta_*^2=1-\frac14\left[(k+1)/B-B(k-1)\right]^2,\qquad \beta_*\simeq0.26431536.
+$$
+The waiting traveler accumulates more proper time below this speed, and the uniformly slower traveler accumulates more above it. Comparing the traveling clocks requires only the final reunion.
+
 <a id="mirror-s-arc-reunion-gyroscope"></a>
 
 **Can two clocks on different Taiji arcs reunite with the same velocity and elapsed time, carrying gyroscopes a quarter-turn apart?** `MODEL` In one inertial laboratory in flat Minkowski spacetime, travel at constant speed $0<v<c$ along the [outer semicircle and inner S-arc](#mirror-s-arc-octant-clock-grid). Going left to right, the outer arc bends upward, and the inner arc has an upper left and a lower right arm. Return along the lower semicircle for the outer route. For the inner route, follow the reflection of its outgoing path across the vertical midline, now going right to left. Both round trips have length $2\pi R$. Both clocks have the same upward velocity at departure and reunion, giving a common instantaneous rest frame for comparing two initially aligned torque-free gyroscopes at the same event. Put $\gamma=(1-v^2/c^2)^{-1/2}$. Both clocks accumulate proper time $2\pi R/(\gamma v)$.
