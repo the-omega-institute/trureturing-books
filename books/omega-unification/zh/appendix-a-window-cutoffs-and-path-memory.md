@@ -4,7 +4,7 @@
 
 ## 截断零点谱在临界带宽附近的误差 {#ou-app-window-tail}
 
-**开临界带之外的一个素数幂权重。** 设 $L_2(z)=\zeta(z)(1-2^{-z})$ 为模 $2$ 的主特征 $L$ 函数。附加因子在开临界带内处处非零，所以两套零点连重数也相同。由经典 RH，在任一共同滞后与同一谱宽 $\eta>0$ 下，用开临界带零点作归一化的中心泊松读数，两者完全一致。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [正滞后的显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+**开临界带之外的一个素数幂权重。** 设 $L_2(z)=\zeta(z)(1-2^{-z})$ 为模 $2$ 的主特征 $L$ 函数。附加因子在开临界带内处处非零，所以两套零点连重数也相同。经典黎曼猜想的冻结定理给出这些共同零点的形式 $\rho=1/2+i\gamma$。因此两源在相同滞后和相同谱宽 $\eta>0$ 下，给出同一归一化的中心泊松读数。[经典黎曼猜想的冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [正滞后的显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
 `MODEL` 取 $p_0=(4+2i+2j+k)/5$、$p_1=ip_0i^*$、$p_2=kp_0k^*=jp_1j^*$。从 $p_0$ 到 $p_2$ 可走直达短弧，也可经 $p_1$ 走两条正交短弧。固定 $u=(1+i+j+k)/2$，以 $G(q)=uqu^*$ 的 Hopf 向量 $G(q)kG(q)^*$ 在 $k$ 轴及其正交补上的平方投影作为记忆读数。两路都以 $p_2$ 为终点，读数都是 $(9/25,16/25)$。两路取相同的恒定速度，另行选定共同的仿射时长标定，使直达窗心为 $\log 8$，折路窗心为 $\log 6$。 [原生半转的直折三角形](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias)
 
@@ -49,7 +49,13 @@ $$
 
 记 $F_\Gamma(t)=Z_\Gamma^{-1}\sum_{0<\gamma\le\Gamma}m_\gamma\cos(\gamma t)/\gamma^2$，其中 $t$ 为总相位时间。折路每段用一半固有时，两种未归一化返回振幅分别为 $F_\Gamma(t)$ 和 $F_\Gamma(t/2)^2$。若制备仅保留一对共轭零点，并以 $14.134724\le\gamma\le14.134726$ 为输入，则在 $t=0.01$ 时直达减折路的振幅差为 $-\sin^2(\gamma t/2)$，介于 $-0.0050$ 与 $-0.0049$ 之间。任意固定非空截断在充分短时也给出负差。
 
-令 $D_\Gamma(t)=F_\Gamma(t)-F_\Gamma(t/2)^2$，$Z=\lim_{\Gamma\to\infty}Z_\Gamma$。全谱在短时给出相反的差 $D_\infty(t)\sim t\log2/(4Z)$。若 $\Gamma t/L\to\lambda>0$，则 $ZD_\Gamma(t)/t\to(\log2)/4-1/(2\pi\lambda)$。因此等长两段的首项判别阈值为 $\lambda_*=2/(\pi\log2)\approx0.91845$。这里尾部估计使用谐波 $1-2\cos(v/2)+\cos v$，而两个单段亏损的乘积只贡献 $O(t^2L^2)$。在 $\Gamma t=\lambda_*(L+\kappa\log L+O(1))$ 的尺度上，固定 $\kappa\ne1$ 时最终符号与 $\kappa-1$ 相同。以全部初始试验为分母记录各次投影均成功的比例，短时概率差亦有同一符号。[推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298714079)
+令 $D_\Gamma(t)=F_\Gamma(t)-F_\Gamma(t/2)^2$，$Z=\lim_{\Gamma\to\infty}Z_\Gamma$。全谱在短时给出相反的差 $D_\infty(t)\sim t\log2/(4Z)$。若 $\Gamma t/L\to\lambda>0$，则 $ZD_\Gamma(t)/t\to(\log2)/4-1/(2\pi\lambda)$。因此等长两段的首项判别阈值为 $\lambda_*=2/(\pi\log2)\approx0.91845$。这里尾部估计使用谐波 $1-2\cos(v/2)+\cos v$，而两个单段亏损的乘积只贡献 $O(t^2L^2)$。在 $\Gamma t=\lambda_*(L+\kappa\log L+O(1))$ 的尺度上，固定 $\kappa\ne1$ 时最终符号与 $\kappa-1$ 相同。若把所有初始试验作为分母，比较每条路线通过全部投影的概率，短时差也有这个符号。[推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298714079)
+
+**共用起点的两次保真度读数（模型内算例）。** 在折路到达转角的同一个坐标时刻比较两路的前缀。以一段弧长除以光速为时间单位，直达路仍在等待，两路此时的固有时依次为 $5/3$ 和 $4/3$。令相干钟的相位时间随固有时按 $3q/5$ 的比例增长，得到时延 $q$ 和 $4q/5$。从同一全谱初态分别制备出发态和两个前缀态，每个带符号模的权重为 $m_\gamma/(2Z\gamma^2)$。在 $|\gamma|\le 12/(5q)$ 内选一个正交投影，两对状态共用它。要求三种制备各有至少一半的接受概率，读数为每对两次都接受后归一化态的平方重叠。
+
+设 $a_1=1$、$a_2=4/5$。从各带内前缀态扣除沿带内出发态的分量，再除以对应全谱缺差（$1$ 减平方重叠）的平方根。在零点计数公式中令 $u=q\gamma$，截取频带后得到 $0\le u\le12/5$ 的积分。全谱归一化使用 $1-\cos(a_i u)$ 的权重，其除以 $u^2$ 后在零点附近有界、在无穷远可积。由此两条余量的归一化 Gram 矩阵随 $q\downarrow0$ 趋于 $B$。若令 $f_i(u)=(e^{ia_i u}-1)/(u\sqrt{a_i})$，则 $B_{ij}=\pi^{-1}\int_0^{12/5}\Re(\overline{f_i(u)}f_j(u))\,du$。分部积分可用 $J(s)=s\operatorname{Si}(sR)-(1-\cos(sR))/R$、$R=12/5$ 计算各元，$B_{ij}=[J(a_i)+J(a_j)-J(|a_i-a_j|)]/(\pi\sqrt{a_i a_j})$，其中 $\operatorname{Si}(v)=\int_0^v(\sin u)/u\,du$。区间复算给出 $B_{12}\simeq0.59637448$，两个对角元约为 $0.65481$ 和 $0.55298$，各自超过 $1/2$，所以分别标定时各对都能精确保留。共用投影还须控制余量的线性组合。记第 $i$ 个前缀的接受概率为 $r_i$。完全保真时，投影后去掉所接受起点的方向，归一化余量的范数平方就是 $r_i$。由于两个输入前缀都趋近出发态，二者的接受概率之差趋于零。输出端的归一化余量范数均至少为 $1/\sqrt{2}$，两者的范数之差趋于零，因而第一条乘 $3$ 减第二条乘 $4$ 的范数平方下极限至少为 $1/2$。正交投影与去除出发方向的操作都不放大范数，而带内同一组合的极限平方范数小于 $0.428$，故共用投影无法同时精确保留两项。
+
+保留整个频带的谱投影仍能辨路。记 $b(q)=q\log(1/q)/(2Z)$。当 $q$ 充分小时，即使两个时延各偏离至多 $q/20$，且每个平方重叠读数各有至多 $b(q)/100$ 的绝对误差，直达路的报告缺差仍比折路大 $b(q)/16$ 以上。事实上，在归一化时延 $a$ 的这个闭区间上，零点计数渐近式给整带缺差 $b(q)\,2J(a)/\pi+O(q)$，余项一致。由于 $J'(a)=\operatorname{Si}(aR)>0$，噪声前的最差首项差由 $a=19/20,17/20$ 取得，其系数在 $(0.10641304,0.10641306)$ 内。取 $q$ 充分小可把两项余差之和控制在 $b(q)/100$ 内，再扣除两次报告误差便得上述界。两路仍有相同的终点旋量、到达事件和总固有时。[数值系数的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7320470020) · [联合带宽、误差界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7307680602)
 
 `ARGUED` 有限谱也可以重新配重以保留指定读数。取经典 RH 给出的实纵坐标，按重数用 $H(\gamma)=(3\varepsilon/4)\operatorname{sinc}^4(\varepsilon\gamma/4)$ 归一化成概率律 $\mu$，其中 $\varepsilon=1/64$、$\operatorname{sinc} u=\sin(u)/u$，并合并共轭纵坐标。令 $\ell_x=\log 4-\varepsilon/2+x\varepsilon/4$，取 $f_x(\gamma)=\sin(\gamma/2)\sin((\ell_x-1/2)\gamma)$，$x=0,1$。这两个载波的均值各由时延 $\ell_x-1$ 与 $\ell_x$ 的余弦读数给出。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [配对谐波读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-paired-harmonic-memory)
 
@@ -961,7 +967,7 @@ $$
 
 ## 三个带标签均值的有向面积 {#ou-app-labelled-common-delay-area}
 
-`MODEL / CERT` 沿用经典 RH 与[素数幂扫描所用的四次窗](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，取 $B=1/16$，给满足 $|\gamma|\le T$ 的带符号零点按重数赋权 $h(\gamma)=(3B/4)\operatorname{sinc}^4(B\gamma/4)$。记总权重为 $Z_T$，余弦加权和为 $V_T(s)=\sum_{|\gamma|\le T}h(\gamma)\cos(\gamma s)$，完整谱的总权重记为 $Z_\infty$。在直达弧和正交折路的终点相同的算例中，给两路分别指定制备权重 $h(\gamma)(1-\sigma\sin(B\gamma)/2)$，其中 $\sigma=+1$ 对应直达弧，$\sigma=-1$ 对应折路。这个指定是仪器假设。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [正交转弯与续接路径](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-continuations)
+`MODEL / CERT` 由经典黎曼猜想的冻结定理，全部非平凡零点可写成 $\rho=1/2+i\gamma$。沿用素数幂扫描所用的四次窗，取 $B=1/16$，给满足 $|\gamma|\le T$ 的带符号零点按重数赋权 $h(\gamma)=(3B/4)\operatorname{sinc}^4(B\gamma/4)$。记总权重为 $Z_T$，余弦加权和为 $V_T(s)=\sum_{|\gamma|\le T}h(\gamma)\cos(\gamma s)$，完整谱的总权重记为 $Z_\infty$。在直达弧和正交折路的终点相同的算例中，给两路分别指定制备权重 $h(\gamma)(1-\sigma\sin(B\gamma)/2)$，其中 $\sigma=+1$ 对应直达弧，$\sigma=-1$ 对应折路。这个指定是仪器假设。[经典黎曼猜想的冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [素数幂扫描所用的四次窗](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [正交转弯与续接路径](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-continuations)
 
 每种归一化制备分别读取 $\mathbb E e^{i\gamma t}$ 的实部与虚部。在所有信号送入共同的仿射探测器之前，只对第二个参考的谱均值施加标定的 $\pi$ 相移，第一个参考与路线制备均采用零附加相位。三个带标签的均值依次为 $(u,0),(-u,0),(u,\sigma v)$。这里 $u=V_T(t)/Z_T$，$v=[V_T(t+B)-V_T(t-B)]/(4Z_T)$，三次读数共用 $t=\log 2+Bx$、截高 $T$ 及探测映射 $y\mapsto Ay+b$。若 $\det A>0$，以第二点为原点取两条差向量，行列式为 $2u\sigma v\det A$。只保留任意两个带标签的读数时，取两路的滞后和截高相同时，两条差向量互为镜像，可用旋转配齐，再用平移配齐起点。整个三点算例允许两条候选路线各自拟合滞后、截高、探测矩阵和平移。
 

@@ -78,6 +78,16 @@ D_-(\tau)=\log_\Lambda4+
  \qquad \tau\downarrow0 .
 $$
 
+The threshold may also depend on the window length. Fix $0<\rho<1$ and take positive $\tau=\tau(M)$ with $\tau\to0$ and $T=\tau\log M\to\infty$. Let $N^-_s(M,\tau)$ count the integer half-lengths $M\le n<2M$ with $E_s(n)<\tau\log n$. For every such threshold sequence, as integers $M\to\infty$,
+
+$$
+\log N^-_s(M,\tau)
+ =(\log_\Lambda4)\log M+\frac{T}{d_4}\log(1/\tau)
+   +o_\rho\!\bigl(T\log(1/\tau)\bigr)
+$$
+
+with the remainder divided by $T\log(1/\tau)$ tending to zero uniformly over integer starts $s\ge0$.
+
 There is also a constant $B_\rho$ depending only on $\rho$ such that for each fixed $B\ge B_\rho$,
 
 $$
@@ -160,16 +170,28 @@ Let $C$ be the joint occupancy compression and $C_0$ its block-diagonal part. Bo
 
 A singleton has $S(T)=\log2>d_4$. An outer pair in $BAAB$ has $S(T)=2h((1-a_5)/2)\ge d_4$, since $a_5=(1+q)/2\le a_4=2/\sqrt{4+\rho^2}$. Indeed, for $x=\rho^2\le1$ we have $1-q=2x/[\sqrt{1+2x}(1+\sqrt{1+2x})]\ge x/4$, while convexity gives $a_4\ge1-x/8$. The two-site bound of O.2.8 gives $d_4<\log2$. Kernel-free slices are independent of the exterior and add either $d_4$ or $\log2$. Thus each surviving step preceded by $R$ detachments contributes at least $d_4-\omega_\rho(R)$ before rotation. Other surviving steps still contribute at least $g_\rho>0$ by (3).
 
-Order the $j$ surviving positions from coarse to fine, grouping consecutive surviving positions together whenever their indices differ by at most $R$. Let $t$ count the groups. Except for the first group and a bounded number of starts in the omitted end levels, every group starts after at least $R$ detachments. Sum the starting increments, bound all remaining increments below by zero, and sum the absolute rotation errors. For $E_s(n)<\tau\log n$, at fixed sufficiently large $R$, this bound and (2) give
+Order the $j$ surviving positions from coarse to fine, grouping successive positions when their indices differ by at most $R$. Let $t$ count the groups and fix $R$ large enough that $d_R=d_4-\omega_\rho(R)>0$. Except for the first group and a bounded number of starts in the omitted end levels, each group starts after at least $R$ detachments. Each such start costs at least $d_R$, all other unrotated increments are nonnegative, and the absolute rotation errors sum to a constant. Bound (2) also charges at least $g_\rho$ per surviving step up to a constant total error. Put $T=\tau\log M$. Since $\tau\log n\le T+\tau\log2$, every midpoint below threshold satisfies, for $0<\tau\le1$,
 
 $$
-t/K\le p_R+O_{\rho,R}(1/K),\quad p_R=\frac{\tau\log\Lambda}{d_4-\omega_\rho(R)},
-\qquad j/K\le \tau\log\Lambda/g_\rho+O_\rho(1/K).
+t\le T/d_R+O_{\rho,R}(1),\qquad j\le T/g_\rho+O_\rho(1).
 $$
 
-For $1\le t\le j$, choose the $t$ starting positions, an ordered composition of $j$ into $t$ positive parts, and the internal spacings. This bounds the number of position sets by $\binom Kt\binom{j-1}{t-1}R^{j-t}$. At fixed positions there are at most $4^{K-j}13^j$ branch choices. The case $j=t=0$ gives at most $4^K$. Fix $\rho,R$ and take $\tau$ small. Summing over $j,t$ gives an upper exponential rate per step at most $\log4+h(p_R)+O_{\rho,R}(\tau)$, using $\binom{j-1}{t-1}\le2^j$ and the bounded number of tile roots per window. First let $M\to\infty$, then $\tau\downarrow0$ using $h(p)=p\log(1/p)+O(p)$, and finally $R\to\infty$. Dividing by $\log\Lambda$ to convert to the physical exponent gives the upper coefficient $1/d_4$.
+For $1\le t\le j$, choose the group starts, an ordered composition of $j$ into $t$ parts, each internal spacing of at most $R$, and the child indices. This gives at most $\binom Kt\binom{j-1}{t-1}R^{j-t}13^j4^{K-j}$ words per root. No groups give at most $4^K$ words. Take integer upper bounds $U=T/d_R+O_{\rho,R}(1)$ and $J=T/g_\rho+O_\rho(1)$, including rounding up. A window meets boundedly many root tiles. The double sum has at most $(J+1)^2$ terms and the composition count is at most $2^j$. For $1\le U<K/2$ we have $\binom Kt\le(eK/U)^U$ for all $t\le U$. Hence the finite-window bound is
 
-For the reverse bound, enter $A$ in two steps in a whole tile of the window and put $k=K-2$. Choose $j$ positions to use index $6$ in $R(A)$ and use any of $2,4,8,10$ elsewhere. All choices return to $A$. Index $6$ is the middle of the $BAB$ left between $C$ bonds $3,9$, so it adds exactly $d_4$. Each of the four detached choices adds zero. Including the bounded end and rotation errors, every one of these $\binom kj4^{k-j}$ distinct physical midpoints has $E_s(n)=j d_4+O_\rho(1)$. The $BAB$ component has no kernel. Its unrotated sign is a direct summand orthogonal to every coarse seed, so the slice has zero covariance with the whole components on its side. Thus the fine entropy minus the coarse entropy is $d_4$ up to that level’s rotation error for every coarse state. These differences telescope even for consecutive choices of index $6$, with a summable total rotation error. Fix $0<\xi<1$ and use $j=\lfloor(1-\xi)\tau k\log\Lambda/d_4\rfloor$. At every sufficiently small fixed $\tau$ these words lie strictly below threshold throughout all sufficiently large windows. Stirling's formula gives lower coefficient $(1-\xi)/d_4$ as $\tau\downarrow0$. Sending $\xi\downarrow0$ gives equality.
+$$
+\log N^-_s(M,\tau)\le K\log4+U\log(eK/U)
+     +O_{\rho,R}(T+1)+O(\log(J+1)).
+$$
+
+For the moving threshold $T\to\infty$ and $T=o(K)$ since $K=\log_\Lambda M+O(1)$. At fixed $R$, $U/T\to1/d_R$ and $\log(eK/U)=\log(1/\tau)+O_{\rho,R}(1)$. Subtracting $K\log4$ and dividing by $T\log(1/\tau)$ gives limsup at most $1/d_R$. Even when $T$ grows slowly, rounding the group bound by a bounded amount costs only $O_{\rho,R}(\log(1/\tau))$ in the log count. Letting $R\to\infty$ bounds the limsup by $1/d_4$.
+
+For the lower bound enter $A$ through two steps in one whole tile of the window and put $k=K-2$. Choose $j$ positions for index $6$ and use any of $2,4,8,10$ elsewhere. All choices return to $A$. The middle $A$ splits a kernel-free $BAB$ whose local modes are independent of the whole components on the chosen side. It adds exactly $d_4$ before rotation for every coarse state. Each of the four detachments adds zero, so the increments telescope even for consecutive choices of index $6$. Including the bridge, end levels and rotations, all $\binom kj4^{k-j}$ distinct midpoint entropies differ from $j d_4$ by at most $C_\rho$. Take $j=\lfloor(T-C_\rho-1)/d_4\rfloor$. It is eventually positive when $T\to\infty$, and every witness satisfies $E_s(n)<T\le\tau\log n$. By $\binom kj\ge(k/j)^j$,
+
+$$
+\log N^-_s(M,\tau)\ge k\log4+j\log(k/j)-j\log4 .
+$$
+
+Here $j/T\to1/d_4$, $\log(k/j)=\log(1/\tau)+O_\rho(1)$, and $k\log4=(\log_\Lambda4)\log M+O(1)$. Both bounds are uniform in $s$, proving the moving-threshold expansion. It also gives the small-threshold coefficient of $D_-$ above. Indeed, for any sequence $\tau_i\downarrow0$ choose $M_i$ successively large enough that $\tau_i\log M_i\ge i$ and the fixed-threshold quantity $\log N^-_s(M_i,\tau_i)/\log M_i$ differs from $D_-(\tau_i)$ by less than $\tau_i\log(1/\tau_i)/i$. Apply the finite-window expansion along these windows and divide by $\log M_i$.
 
 For fixed $B$, the condition $E_s(n)\le B$ forces $j\le(B+C_\rho)/g_\rho$. For each root the choices of positions and indices give at most $\binom Kj13^j4^{K-j}$ words. Summing over these $j$ bounds the count by $4^K$ times a polynomial in $K$ depending on $\rho,B$. For the lower count set $j=0$ in the construction. It supplies $4^{K-2}$ midpoints with entropy at most $B_\rho=C_\rho+2\log2$. Using $\log M=K\log\Lambda+O(1)$ gives the fixed-threshold exponent uniformly over starts.
 
@@ -180,19 +202,21 @@ Finally apply the two-site resolvent of O.2.7 at the physical midpoint bond. Its
 **Manual derivation.** Use the coefficient $b_*=\log2/\log\Lambda$, physical midpoint entropy $E_s(n)$ and upper counting exponent $D_+$ of this section. For each fixed $0<\rho<1$, as $\tau\downarrow0$,
 
 $$
-D_+(b_*-\tau)=\left(\frac2\Delta+o_\rho(1)\right)\tau\log(1/\tau),
+D_+(b_*-\tau)=\frac{2\tau}{\Delta}\left[\log\!\left(\frac{\Delta}{\tau\log\Lambda}\right)+1\right]+O_\rho(\tau^{1+\zeta}),
 \qquad \Delta=2\bigl[\log2-h_{\rm bin}((1-\alpha)/2)\bigr],
 \quad\alpha=\frac{\rho}{\sqrt{1+2\rho^2}}.
 $$
 
-Here $h_{\rm bin}$ is binary entropy in natural units. The length limit at each fixed threshold is uniform in the start and precedes $\tau\downarrow0$. The stationary measures attaining $e_\rho=b_*$ are exactly the mixtures of the two periodic orbit measures identified below. Each has entropy rate zero. For any fixed $H\ge0$ there is a finite $p_{\rho,H}$ such that for all sufficiently large $M$, uniformly over $s$,
+Here $h_{\rm bin}$ is binary entropy in natural units and $\zeta=\zeta_\rho>0$ is specified below. The length limit at each fixed threshold is uniform in the start and precedes $\tau\downarrow0$. The stationary measures attaining $e_\rho=b_*$ are exactly the mixtures of the two periodic orbit measures identified below. Each has entropy rate zero. Put $U=\log M$ and let $S_s(M,H)$ count the integer half-lengths $M\le n<2M$ with $E_s(n)>b_*\log n-H$. For fixed $0<\rho<1$ there exist $H_0,\varepsilon_\rho>0$ such that for all sufficiently large $M$ and all $H_0\le H\le\varepsilon_\rho U$,
 
 $$
-\#\{M\le n<2M:E_s(n)\ge b_*\log n-H\}
- =O_{\rho,H}\bigl((1+\log M)^{p_{\rho,H}}\bigr).
+\log S_s(M,H)=\frac{2H}{\Delta}\left[\log\!\left(\frac{\Delta U}{H\log\Lambda}\right)+1\right]
+       +O_\rho\!\left(H(H/U)^\zeta+\log U\right).
 $$
 
-**Entropy loss per marked step.** Use the buffer, component sign $D_k^{\rm model}$, normalized kernel embedding $B_k$, and coarse pure sign $\Sigma_{k+1}$ of O.2.8. The unrotated fine sign is $X_k=D_k^{\rm model}+B_k\Sigma_{k+1}B_k^*$. The physical entropy differs from the bottom model entropy by $O_\rho(1)$ in absolute value, by the trace-norm comparison of their sign cross blocks and the $1$-Lipschitz entropy function. The rotated and unrotated fine entropies differ by at most $48\epsilon_k$, with $\sum_k\epsilon_k<\infty$. Omitting fixed end levels costs a constant. Indices start at zero. In each $R(X)$ mark every child bond of type $A$. For $X=B,C$ also mark the two outer $B$ children at indices $1,|R(X)|-2$. Write $V(w)$ for the number of marks in a $K$-step address $w$. For some $\Delta_\rho>0$,
+The error is uniform in the start and the tolerance. The same bounds hold with equality included. At each fixed nonnegative tolerance the count grows at most polylogarithmically in $M$.
+
+**Entropy loss per marked step.** Use the buffer, component sign $D_k^{\rm model}$, normalized kernel embedding $B_k$, and coarse pure sign $\Sigma_{k+1}$ of O.2.8. The unrotated fine sign is $X_k=D_k^{\rm model}+B_k\Sigma_{k+1}B_k^*$. The physical entropy differs from the bottom model entropy by $O_\rho(1)$ in absolute value, by the trace-norm comparison of their sign cross blocks. For a singular value $z$ of such a block the entropy contribution is $\varphi(z)=h_{\rm bin}((1-\sqrt{1-z^2})/2)$ with $|\varphi'(z)|\le1$, as proved in O.2.8. The rotated and unrotated fine entropies differ by at most $48\epsilon_k$, with $\sum_k\epsilon_k<\infty$. Omitting fixed end levels costs a constant. Indices start at zero. In each $R(X)$ mark every child bond of type $A$. For $X=B,C$ also mark the two outer $B$ children at indices $1,|R(X)|-2$. Write $V(w)$ for the number of marks in a $K$-step address $w$. For some $\Delta_\rho>0$,
 
 $$
 E_s(n)\le K\log2-\Delta_\rho V(w)+O_\rho(1),
@@ -215,15 +239,7 @@ $$
 
 The two diagonal blocks have entropies $\log2$ and the coarse cut entropy. Thus the marked outer $B$ steps add at most $\log2-\alpha^2/4$. Every other cut satisfies the $\log2$ increment bound in O.2.8, proving the claimed bound with $\Delta_\rho=\min\{\log2-2h_{\rm bin}(3/28),\alpha^2/4\}>0$.
 
-**Counting words with few marks.** Give each marked edge weight $z$ and each remaining edge weight one. Counting indexed letters, with parent rows and child columns in order $A,B,C$, gives
-
-$$
-T(z)=\begin{pmatrix}7z&4&2\\6z&1+2z&2\\4z&2z&1\end{pmatrix}.
-$$
-
-Given root parity, indexed choices uniquely determine all later parities, so the weighted count is the corresponding entry of $T(z)^K\boldsymbol1$. Set $z=u^2$, $0<u\le1/4$, and $v=(8,1,u)^{\mathsf T}$. The three entries of $T(u^2)v$ are $56u^2+4+2u,\ 1+2u+50u^2,\ u+34u^2$, giving $T(u^2)v\le(1+60u)v$. Since $\boldsymbol1\le v/u$, the number from each root with $V(w)\le j$ is at most $8u^{-1-2j}\exp(60Ku)$. A physical window meets boundedly many root tiles. At threshold $b_*\log n-H$ the number of marks is bounded by a fixed nonnegative integer $J_{\rho,H}$. Taking $u=1/K$ gives the stated polylogarithmic bound with $p_{\rho,H}=2J_{\rho,H}+1$.
-
-For a stationary measure $\mu$ attaining $b_*$, average the wordwise deficit inequality under $\mu$ and divide by $K\log\Lambda$. This gives $\mu\{\text{marked edge}\}=0$. Every word can first be realized through the two-edge bridge from a whole physical tile, using the uniform finite-window approximation of this section, with only boundedly many extra marks. No unmarked edge enters $A$, so stationarity gives $A$ zero mass. Among $B,C$ the unmarked transitions are $B\to B,B\to C,C\to C$. Balance of stationary flow gives $B\to C$ zero mass. Each remaining loop has one index, the central $5$ in $R(B)$ or the central $3$ in $R(C)$. Each flips parity and hence gives one period-two orbit. The $C$ orbit splits an isolated dimer at every step. On the $B$ orbit, index $5$ lies between $C$ indices $3,7$, whose attachment deletions leave exactly one $B$ bond. This orbit also gains $\log2$ per level with bounded total rotation error. Both attain $b_*$, proving the classification.
+**Maximizing stationary measures.** For a stationary measure $\mu$ attaining $b_*$, average the wordwise deficit inequality under $\mu$ and divide by $K\log\Lambda$. This gives $\mu\{\text{marked edge}\}=0$. Every word can first be realized through the two-edge bridge from a whole physical tile, using the uniform finite-window approximation of this section, with only boundedly many extra marks. No unmarked edge enters $A$, so stationarity gives $A$ zero mass. Among $B,C$ the unmarked transitions are $B\to B,B\to C,C\to C$. Balance of stationary flow gives $B\to C$ zero mass. Each remaining loop has one index, the central $5$ in $R(B)$ or the central $3$ in $R(C)$. Each flips parity and hence gives one period-two orbit. The $C$ orbit splits an isolated dimer at every step. On the $B$ orbit, index $5$ lies between $C$ indices $3,7$, whose attachment deletions leave exactly one $B$ bond. This orbit also gains $\log2$ per level with bounded total rotation error. Both attain $b_*$, proving the classification.
 
 **The step following an isolated dimer.** Read the address from coarse to fine. Call child indices $3,5,7$ of parent $B$ and index $3$ of parent $C$ regular. All other steps are irregular. A regular step splits an isolated dimer and adds exactly $\log2$ before rotation. Suppose an irregular step at fine level $k$ follows a regular step at $k+1$. Let $g,g'$ be the two seeds of that coarser dimer. They form an isolated signed exchange in $X_{k+1}$. In $\Sigma_{k+1}$ the exact exchange acts on $E_{k+1}e_g,E_{k+1}e_{g'}$. Each vector has the parity of its seed, and the planes for the two seeds are orthogonal. Rotate them back within these planes to $e_g,e_{g'}$ by an orthogonal $J$ with $\operatorname{rank}(J-I)\le4$ and $\|J-I\|\le\epsilon_{k+1}$. Thus $\|J\Sigma_{k+1}J^*-\Sigma_{k+1}\|_1\le8\epsilon_{k+1}$. Lifting this difference into $X_k$ by $B_k$ costs at most the same trace norm. The entropy Lipschitz bound on the sign cross block shows that correcting the coarse sign changes the **increment** by at most $16\epsilon_{k+1}$, accounting for the coarse and fine entropies. The fine rotation independently costs at most $48\epsilon_k$. These errors are summable even for a nonlocal remaining coarse sign.
 
@@ -231,18 +247,31 @@ The parent is now $B$ or $C$. Its $A$ attachments at indices $2,4,6,8$ for $B$, 
 
 At an extreme $A$ the slice is an outer pair. Its three-dimensional sign compression with $B_ke_{g'}$ has bond magnitudes $a_5=(1+q)/2$ and $\alpha$, with the remaining coupling zero. Its increment is $2h_{\rm bin}((1-t)/2)$ where $t^2=a_5^2+\alpha^2=1-(1-q)^2/4$. This is smaller than the singleton increment. Indeed $q>1/\sqrt3$ gives $t>31/32$, so $2h_{\rm bin}((1-t)/2)\le(1+\log64)/32<(\log2)/3$. Meanwhile $\log2-h_{\rm bin}((1-x)/2)=\sum_{j\ge1}x^{2j}/[2j(2j-1)]\le x^2\log2$ and $\alpha^2<1/3$, so the singleton increment is at least $(\log2)/3$. Thus an irregular step immediately following a regular step loses at least $\Delta$, up to the summable two-level errors above.
 
-**Runs of irregular steps.** Let $j$ count irregular steps and $t$ their maximal consecutive runs. The only unmarked irregular steps go from $A$ to $B,C$. Except at the first step, each such source $A$ was reached through a marked edge on the preceding step, so $j\le2V(w)+1$. Except for a possible initial run and a bounded number of starts in the omitted end levels, every run starts just after a regular step. Its first step costs the deficit $\Delta$, and all remaining unrotated increments are at most $\log2$. Thus for $E_s(n)\ge(b_*-\tau)\log n$,
+**The cost of a run.** In a $K$-edge word, separate the regular steps from the maximal runs of irregular ones. For a run of length $\ell$ between two regular steps, let $v$ count marked edges after its first edge, and set $I=1$ if the first child is $A$, zero otherwise. An unmarked irregular edge has source $A$ and can be assigned to the preceding marked edge that entered $A$. Consequently $\ell-1\le2v+I$. At the first edge the calculation above gives deficit $\Delta$ for an outer $B$, and at least $\Delta+\eta$ for an $A$, with some $\eta=\eta_\rho>0$. This follows from the strict slice comparison for an extreme $A$ and from the full deficit $\log2$ for a detached $A$. Each of the $v$ later marks costs at least $g=\Delta_\rho$. With $\kappa=\min(g/2,\eta)$ the run costs at least $\Delta+\kappa(\ell-1)$. A leading or trailing run, or a word that consists of a single irregular run, costs at least $g(\ell-1)_+/2$ by counting marks. For an empty end run use cost zero. These lower costs can be added. Each level contributes its own deficit once, the correction from the preceding level at most once, and the omitted end levels affect a bounded number of edges. Thus the sum of the stated costs is at most $b_*\log n-E_s(n)+O_\rho(1)$, uniformly over the physical realizations.
+
+**Counting by the deficit.** Weight each run by $e^{-t c}$ for its stated lower cost $c$, and each regular edge by one. Put $w=e^{-t\Delta}$. An internal run starts and ends at $B$ or $C$. At length one its only possibilities are the two outer $B$ indices from either parent. Together with the single regular edges these give the displayed part of the matrix of weights, with source and target ordered as $B,C$,
 
 $$
-j\le O_\rho(\tau K+1),\qquad
-t\le \frac{\tau K\log\Lambda}{\Delta}+O_\rho(1).
+N(t)=\begin{pmatrix}1+2w&2\\ 2w&1\end{pmatrix}
+       +O_\rho(w e^{-t\kappa})\qquad(t\ge t_0).
 $$
 
-For $j,t\ge1$ there are at most $\binom Kt$ choices of run starts, $\binom{j-1}{t-1}$ compositions specifying their lengths, and $13^j$ choices of their indices, allowing invalid choices in the upper bound. The complement consists of at most $t+1$ regular stretches. Each regular path uses just the $B$ loop of index $5$, the $C$ loop of index $3$, and the one-way switch $B\to C$ of index $3$ or $7$. Thus each stretch can switch at most once. Given the root type, selecting at most $t+1$ switch positions and either index at each determines all regular steps. This adds a factor at most $\sum_{a=0}^{t+1}\binom Ka2^a$. There are $O(K+1)$ wholly regular words. For sufficiently small fixed $\tau$, sum over all admissible $j,t$. Using $\binom{j-1}{t-1}\le2^j$, the bounded number of roots per window, and $\binom Ki\le\exp(Kh_{\rm bin}(i/K))$ gives upper rate per step at most $2h_{\rm bin}(\tau\log\Lambda/\Delta)+O_\rho(\tau)$. Dividing by $\log\Lambda$ and using $h_{\rm bin}(x)=x\log(1/x)+O(x)$ gives upper coefficient $2/\Delta$.
+There are at most $13^\ell$ indexed runs at length $\ell$, giving the entrywise remainder by a geometric sum for $t_0$ large. The sums over both end runs are bounded uniformly for $t\ge t_0$ by the same argument with their end cost. For $u=(1,\sqrt w)^{\mathsf T}$ the matrix satisfies $N(t)u\le[1+2\sqrt w+O_\rho(w+\sqrt w\,e^{-t\kappa})]u$ entrywise, and $\boldsymbol1\le w^{-1/2}u$. Use a matrix factor for each single regular edge or whole internal run. Summing all products with at most $K$ factors gives an upper bound even when lengths or adjacencies are incompatible. The multiplicative cost outside the matrix power is at most $O_\rho((K+1)w^{-1/2})$, including the bounded number of physical root tiles and the words with no regular step.
 
-**Witnesses with alternating switches.** In a whole tile of each sufficiently large window take two steps to $C$. Select any $2j$ even positions among the remaining $k=K-2$ steps, numbering them from one. In order, alternate $C\to B$ by index $1$ with $B\to C$ by index $3$, using the central loop of the current type everywhere else. At least one regular step precedes the first switch and separates consecutive switches. Each $B\to C$ switch is regular, and each $C\to B$ switch is an outer $B$ following a regular step. Its deficit is exactly $\Delta$ up to the summable rotation errors. The $\binom{\lfloor k/2\rfloor}{2j}$ distinct physical midpoints therefore satisfy $E_s(n)=K\log2-j\Delta+O_\rho(1)$ uniformly, with the two-edge bridge affecting only boundedly many end levels. Fix $0<\xi<1$ and take $j=\lfloor(1-\xi)\tau k\log\Lambda/\Delta\rfloor$. For sufficiently small fixed $\tau$ all such words lie strictly above threshold for all sufficiently large $M$. Stirling's formula gives lower exponent $h_{\rm bin}(4(1-\xi)\tau\log\Lambda/\Delta)/(2\log\Lambda)$. Letting $\tau\downarrow0$ and then $\xi\downarrow0$ gives the matching coefficient $2/\Delta$.
+Any midpoint at or above $b_*\log n-H$ thus has weight at least $e^{-t(H+C_\rho)}$. Take $t=(2/\Delta)\log(\Delta K/H)$, choosing $\varepsilon_\rho$ small enough that $t\ge t_0$. Then $K\sqrt w=H/\Delta$, $t=O_\rho(\log K)$ and $\zeta=\min(1,2\kappa/\Delta)>0$. Taking logarithms gives
 
-For each fixed $j\ge0$ the same construction gives at least a constant times $(\log M)^{2j}$ half-lengths in every sufficiently large window with $E_s(n)\ge b_*\log n-j\Delta-C_\rho$, using one constant independent of $j$. The optimal polylogarithmic power at a given additive tolerance remains open. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
+$$
+\log S_s(M,H)\le \frac{2H}{\Delta}\left[\log(\Delta K/H)+1\right]
+       +O_\rho\!\left(H(H/K)^\zeta+\log K\right).
+$$
+
+In particular at any smaller fixed tolerance, including equality, monotonicity gives a polylogarithmic upper bound from the one at $H_0+1$.
+
+**Witnesses with alternating switches.** In a whole tile use two edges to reach $B$. In the remaining $k=K-2$ steps select any $b=2a+1$ positions. Starting at $B$, alternate $B\to C$ of index $3$ or $7$ with $C\to B$ of index $1$ or $5$. At all other positions take the current central loop. Each $B\to C$ is regular. Even when the switches are adjacent, every return to $B$ follows either this regular switch or the regular $C$ loop. Thus just the $a$ returns lose $\Delta$ each up to summable errors. The $2^b\binom kb$ distinct midpoints have $b_*\log n-E_s(n)\le a\Delta+C'_\rho$ with one uniform constant.
+
+Take $a=\lfloor(H-C'_\rho-1)/\Delta\rfloor$. Increasing $H_0$ and shrinking $\varepsilon_\rho$ gives $1\le b\le k/2$ and every witness lies strictly above threshold. Stirling's formula for $b!$ and $\sum_{i<b}\log(1-i/k)=O(b^2/k)$ give $\log(2^b\binom kb)=b[\log(2k/b)+1]+O(b^2/k+\log(b+1))$. Substituting $b=2H/\Delta+O_\rho(1)$ costs $O_\rho(\log K)$ in the main term. With $K=U/\log\Lambda+O(1)$ this gives the matching lower estimate. At any fixed $a\ge0$ the construction gives at least a constant times $(\log M)^{2a+1}$ witnesses at tolerance $a\Delta+C'_\rho+1$, including one freely located switch for $a=0$.
+
+The tolerance at relative threshold $(b_*-\tau)\log n$ lies between $\tau U$ and $\tau(U+\log2)$. Applying the finite-window bounds at both values, dividing by $U$ and taking the fixed-$\tau$ length limit gives the stated expansion of $D_+$. For $\tau\to0$ with $\tau U\to\infty$ the leading term of the log count is $(2/\Delta)\tau U\log(1/\tau)$, also uniformly in the start. For fixed large $H$ the upper and lower limits of $\log S_s(M,H)/\log U$ lie within $O_\rho(1)$ of $2H/\Delta$. The optimal power at a specified finite tolerance remains open. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-strong-modulation-coefficient title="The Typical Midpoint Entropy Coefficient at Strong Modulation"}

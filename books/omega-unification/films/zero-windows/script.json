@@ -22,6 +22,7 @@
  "scenes": [
   {
    "id": "ground",
+   "chapter": {"zh": "临界线与单位圆", "en": "The critical line and the unit circle"},
    "name": "THE GROUND",
    "lead": 1.5,
    "tail": 0.5,
@@ -108,6 +109,7 @@
   },
   {
    "id": "phases",
+   "chapter": {"zh": "相位抵消与碰撞", "en": "Phase cancellation and collisions"},
    "name": "PHASES FALL SHORT",
    "lead": 0.5,
    "tail": 0.5,
@@ -184,6 +186,7 @@
   },
   {
    "id": "window",
+   "chapter": {"zh": "候选零点窗", "en": "Candidate zero windows"},
    "name": "ZERO 11431",
    "lead": 0.5,
    "tail": 0.5,

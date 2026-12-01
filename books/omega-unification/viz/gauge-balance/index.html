@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//BALANCE · Thresholds and Spectral Balance">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//BALANCE · 阈值与谱配平</title>
+<meta name="description" content="四张卡，各演示第 4–6 章的一则手算：投影 c = (1, −3, 2) 下完整多重态与重矢量的贡献为零而轻场斜率留下 −2/5；双重态先开启时留下 ln(m_C/m_H)/(5π)；左右迹权相等时三条迹同为 2；等深势 x(x − 1)² 的两阱同深、势垒 4/27 在 x = 1/3。 Four cards, one hand computation of chapters 4–6 each: under the projection c = (1, −3, 2) complete multiplets and heavy vectors give zero while the light slope leaves −2/5; a doublet that opens first leaves ln(m_C/m_H)/(5π); equal left and right trace weights put all three traces at 2; the equal-depth potential x(x − 1)² has two wells at depth 0 and the barrier 4/27 at x = 1/3.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="gauge-balance">
+<div class="app lab" id="app">
+<header class="top">
+  <div class="brand">
+    <a class="crumb" href="../"><span class="zh">◂ 第 4、5、6 章</span><span class="en">◂ Ch. 4, 5, 6</span></a>
+    <h1 class="logo" data-text="OMEGA//BALANCE">OMEGA<span>//</span>BALANCE</h1>
+    <div class="tagline"><span class="zh">阈值与谱配平 · <em>完整多重态在投影中抵消，左右迹只在等权时配平，两阱只在等深时同为零。</em></span><span class="en">Thresholds and spectral balance · <em>complete multiplets cancel under the projection, left and right traces balance only at equal weights, and two wells share one depth.</em></span></div>
+  </div>
+  <div class="status"><span class="pill" id="scenePill">—</span><span class="pill" id="keyPill">—</span><div class="langs" role="group" aria-label="Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div></div>
+</header>
+<aside class="col deck" id="rail" aria-label="实验卡与玩法" data-aria-en="Experiments and how to play">
+  <section class="panel sec">
+    <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">4</span></h2>
+    <div class="presets cards" id="presets">
+      <button class="preset" data-preset="blind-threshold" aria-pressed="false"><span class="code">c·v = 0</span><span class="cn zh">共同阈值：多重态抵消</span><span class="cn en">Common threshold: multiplets cancel</span></button>
+      <button class="preset" data-preset="split-threshold" aria-pressed="false"><span class="code">m<sub>C</sub> &gt; m<sub>H</sub></span><span class="cn zh">分裂阈值：留下位移</span><span class="cn en">Split threshold: a shift remains</span></button>
+      <button class="preset" data-preset="trace-balance" aria-pressed="false"><span class="code">W<sub>L</sub> = W<sub>R</sub></span><span class="cn zh">迹配平：三条迹同为 2</span><span class="cn en">Trace balance: all three at 2</span></button>
+      <button class="preset" data-preset="equal-depth" aria-pressed="false"><span class="code">u = x(x − 1)²</span><span class="cn zh">等深双阱与势垒 4/27</span><span class="cn en">Equal-depth wells, barrier 4/27</span></button>
+    </div>
+    <p class="note" id="presetNote"></p>
+  </section>
+  <section class="panel sec">
+    <h2><span class="zh">怎么玩</span><span class="en">How to play</span></h2>
+    <p class="note"><span class="zh">每张卡只变一个量，时间轴推动它：共同权重 w、三重态阈值、右手迹权或场 x。也可以直接在舞台上拖动琥珀标记。舞台右上角的按钮与右栏的旋钮只改本卡。</span><span class="en">Each card varies one quantity, and the rail moves it: the common weight w, the triplet threshold, the right-handed trace weight or the field x. You can also drag the amber mark on the stage. The button at the top right of the stage and the dials on the right change the current card only.</span></p>
+  </section>
+</aside>
+<main class="center">
+  <div class="stage" id="stage" data-thumb aria-label="第 4–6 章的四则手算：投影的带号分量与和、阈值位移、三条规范动能迹与等深势；琥珀只标当前的量" data-aria-en="Four hand computations of chapters 4–6: the signed parts of a projection and their sum, a threshold shift, three gauge kinetic traces and the equal-depth potential; amber marks the current quantity only">
+    <canvas class="fill" id="cv"></canvas><div class="scan"></div><div class="vig"></div>
+    <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+    <div class="hud-tl" id="hudTl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
+    <div class="hud-tr" id="hudTr"><button type="button" class="chip" id="stageAct">—</button></div>
+    <div class="hud-bl" id="legend"></div>
+  </div>
+  <div class="tour" id="tour"><button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button><div class="what"></div><button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button></div>
+  <div class="strip">
+    <section class="panel"><div class="head"><h2 id="plotTitle"></h2><span id="plotMeta"></span></div><canvas id="plot" aria-label="条带小图：沿时间轴什么在变" data-aria-en="Strip plot: what changes along the rail"></canvas></section>
+  </div>
+</main>
+<aside class="col side" id="evidence" aria-label="旋钮、读数与依据" data-aria-en="Dials, readouts and evidence">
+  <button class="chip" id="infoBtn" type="button"><span class="zh">理论接口 · 这不是证明</span><span class="en">Theory interface · not a proof</span></button>
+  <section class="panel sec" id="ctlPanel">
+    <h2><span class="zh">本卡的旋钮</span><span class="en">Dials of the card</span><span class="aside" id="ctlAside">—</span></h2>
+    <div class="grp" data-scene="blind">
+      <div class="ctl"><span class="lab"><span class="zh">多重态的指标向量 v</span><span class="en">Index vector v of the multiplet</span></span><div class="chips" id="multiChips" role="group" aria-label="多重态" data-aria-en="Multiplet"><button class="chip" data-multi="family" aria-pressed="false"><span class="zh">完整家族 (1, 1, 1)</span><span class="en">Complete family (1, 1, 1)</span></button><button class="chip" data-multi="neutral" aria-pressed="false"><span class="zh">中性矢量 (0, 2, 3)</span><span class="en">Neutral vector (0, 2, 3)</span></button><button class="chip" data-multi="charged" aria-pressed="true"><span class="zh">带荷矢量 (5, 3, 2)</span><span class="en">Charged vector (5, 3, 2)</span></button><button class="chip" data-multi="light" aria-pressed="false"><span class="zh">轻场斜率 b</span><span class="en">Light slope b</span></button></div></div>
+      <div class="field"><label for="fW"><span class="zh">共同权重 w</span><span class="en">Common weight w</span><small class="zh">或拖动琥珀节点</small><small class="en">or drag the amber node</small></label><output id="oW" for="fW">—</output><input type="range" id="fW" min="0" max="3" step="0.01" value="1"></div>
+    </div>
+    <div class="grp" data-scene="split" hidden>
+      <div class="field"><label for="fEll"><span class="zh">三重态阈值（对数刻度）</span><span class="en">Triplet threshold (log scale)</span><small class="zh">或拖动琥珀竖线</small><small class="en">or drag the amber line</small></label><output id="oEll" for="fEll">—</output><input type="range" id="fEll" min="0" max="4.605170185988092" step="0.01" value="0"></div>
+    </div>
+    <div class="grp" data-scene="trace" hidden>
+      <div class="field"><label for="fWR"><span class="zh">右手迹权 W<sub>R</sub></span><span class="en">Right-handed weight W<sub>R</sub></span><small class="zh">或拖动琥珀把手</small><small class="en">or drag the amber handle</small></label><output id="oWR" for="fWR">—</output><input type="range" id="fWR" min="0" max="2" step="0.01" value="1"></div>
+      <p class="note"><span class="zh">左手迹权固定为 W<sub>L</sub> = 1；本卡不含 H 与 C 两个部门。</span><span class="en">The left-handed weight stays at W<sub>L</sub> = 1; this card leaves out the H and C sectors.</span></p>
+    </div>
+    <div class="grp" data-scene="depth" hidden>
+      <div class="field"><label for="fX"><span class="zh">场 x = 2s/v²</span><span class="en">Field x = 2s/v²</span><small class="zh">或拖动琥珀探针</small><small class="en">or drag the amber probe</small></label><output id="oX" for="fX">—</output><input type="range" id="fX" min="0" max="1.5" step="0.001" value="0.333"></div>
+      <div class="ctl"><span class="lab"><span class="zh">对照：标准模型树级势 (x − 1)²</span><span class="en">Compare: the Standard Model tree potential (x − 1)²</span></span><div class="chips" id="smChips" role="group" aria-label="对照标准模型" data-aria-en="Compare the Standard Model"><button class="chip" data-sm="off" aria-pressed="true"><span class="zh">不显示</span><span class="en">Hidden</span></button><button class="chip" data-sm="on" aria-pressed="false"><span class="zh">显示</span><span class="en">Shown</span></button></div></div>
+    </div>
+  </section>
+  <section class="panel sec" id="readouts" aria-live="polite">
+    <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+    <dl class="ro">
+      <div class="key"><dt id="roKeyL">—</dt><dd><b><output id="roKey">—</output></b><span id="roKeySub"></span></dd></div>
+      <div id="roRow1"><dt id="roL1">—</dt><dd><output id="roV1">—</output></dd></div>
+      <div id="roRow2"><dt id="roL2">—</dt><dd><output id="roV2">—</output></dd></div>
+      <div id="roRow3"><dt id="roL3">—</dt><dd><output id="roV3">—</output></dd></div>
+      <div id="roRow4"><dt id="roL4">—</dt><dd><output id="roV4">—</output></dd></div>
+      <div id="roRow5"><dt id="roL5">—</dt><dd><output id="roV5">—</output></dd></div>
+    </dl>
+    <p class="note" id="roNote"></p>
+  </section>
+  <section class="panel sec" id="basis">
+    <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+    <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面现算：c·v 与 L + R 用小整数分数精确算出（三个重多重态 c·v = 0，轻场斜率 c·b = −2/5，L + R = (2, 2, 2)，双重态与三重态的斜率投影 −2/5 与 +2/5）；随时间轴变化的分量、迹、位移、势能与斜率按双精度实时计算。这是数值演示，不是证明。</span><span class="en">Computed by the page: c·v and L + R in exact fractions of small integers (c·v = 0 for the three heavy multiplets, c·b = −2/5 for the light slope, L + R = (2, 2, 2), slope projections −2/5 for the doublet and +2/5 for the triplet); the parts, traces, shifts, potentials and slopes that move with the rail are computed live in double precision. This is a numerical illustration, not a proof.</span></span></div>
+    <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">手工推导（第 4.1、5.1、6.2 节）：c·(1, 1, 1) = 1 − 3 + 2 = 0，c·(0, 2, 3) = 0 − 6 + 6 = 0，c·(5, 3, 2) = 5 − 9 + 4 = 0，c·b = 41/10 + 95/10 − 140/10 = −2/5，所以 dC/d log μ = −c·b/(2π) = 1/(5π)；只有双重态开启时额外斜率投影为 (1, −3, 2)·(3/10, 1/2, 0)/3 = −2/5，三重态 (1, −3, 2)·(1/5, 0, 1/2)/3 = +2/5，两者都开启后相消，留下 log(m<sub>C</sub>/m<sub>H</sub>)/(5π)；弱减色与超荷减色两道线性方程给出 W<sub>L</sub> = W<sub>R</sub>（另一条 W<sub>H</sub> = W<sub>C</sub> 不在本页）；U₀(s) = (m<sub>H</sub>²/v⁴)·s(s − v²/2)² = (m<sub>H</sub>²v²/8)·x(x − 1)²，x = 2s/v²，u′(x) = (x − 1)(3x − 1)，两阱 x = 0、1 处 u = 0，势垒在 x = 1/3、高 4/27。<br>文献结果，未在本书形式化：最小标准模型一圈斜率 b = (41/10, −19/6, −7)（超荷按大统一归一化）；输入 m<sub>H</sub> = 125.25 GeV、v = 246.22 GeV。</span><span class="en">Derived by hand (sections 4.1, 5.1, 6.2): c·(1, 1, 1) = 1 − 3 + 2 = 0, c·(0, 2, 3) = 0 − 6 + 6 = 0, c·(5, 3, 2) = 5 − 9 + 4 = 0 and c·b = 41/10 + 95/10 − 140/10 = −2/5, so dC/d log μ = −c·b/(2π) = 1/(5π); while only the doublet is open the extra slope projection is (1, −3, 2)·(3/10, 1/2, 0)/3 = −2/5, the triplet gives (1, −3, 2)·(1/5, 0, 1/2)/3 = +2/5, and once both are open they cancel, leaving log(m<sub>C</sub>/m<sub>H</sub>)/(5π); the weak-minus-color and hypercharge-minus-color equations give W<sub>L</sub> = W<sub>R</sub> (the second law, W<sub>H</sub> = W<sub>C</sub>, is not on this page); U₀(s) = (m<sub>H</sub>²/v⁴)·s(s − v²/2)² = (m<sub>H</sub>²v²/8)·x(x − 1)² with x = 2s/v², u′(x) = (x − 1)(3x − 1), u = 0 at the wells x = 0 and 1, and the barrier sits at x = 1/3 with height 4/27.<br>Literature results, not formalized in this book: the one-loop slopes of the minimal Standard Model, b = (41/10, −19/6, −7) (hypercharge in grand-unified normalization); the inputs m<sub>H</sub> = 125.25 GeV and v = 246.22 GeV.</span></span></div>
+    <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">本页的读法与画法：共同权重 w 是一个可以自由放缩的阈值权（多重态各分量质量相同，所以共用一个权），轻场斜率也乘同一个 w，只为放在同一条轴上比较；分裂阈值卡用一圈阶跃阈值近似，两个质量都高于跑动起点，横轴是对数能标，质量比到 100 为止是画面的选择；迹配平卡把左手迹权固定为 1，不含 H、C；第 5 章的谱迹生成律本身是该章提出的假设；等深条件是第 6.4 节施加的假设，页面只画树级势（该节指出一圈修正会使等深泛泛破缺），只取 x ≥ 0；拉力箭头的长度按 −u′(x) 线性放缩。</span><span class="en">Readings and drawing conventions of this page: the common weight w is a threshold weight scaled freely (the components of a multiplet share one mass and so one weight), and the light slope is multiplied by the same w only to compare them on one axis; the split-threshold card uses the one-loop step-threshold approximation with both masses above the starting scale, its axis is the logarithm of the scale, and stopping at a mass ratio of 100 is a choice of the picture; the trace-balance card fixes the left-handed weight at 1 and leaves out H and C; the trace-generation law of chapter 5 is itself a hypothesis put forward there; the equal-depth condition is a hypothesis imposed in section 6.4, and the page draws the tree-level potential only (that section notes that one-loop corrections split the depths in general) for x ≥ 0; the length of the pull arrow scales linearly with −u′(x).</span></span></div>
+    <div class="lean open"><span class="ok">OPEN</span><span><span class="zh">开放问题（第 6 章收官问题）：规范阈值、希格斯自耦合与电弱标度的第一性原理起源，包括从配分函数内生阈值与匹配处方，在书中尚未解决。本页只演示给定这些假设后的手算。</span><span class="en">Open (the closing problem of chapter 6): the first-principles origin of the gauge thresholds, the Higgs self-coupling and the electroweak scale, including thresholds and matching rules derived from the partition function, is not settled in the book. This page only shows the hand computations once those hypotheses are given.</span></span></div>
+  </section>
+</aside>
+<footer class="rail"><div class="transport"><button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button><button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button><span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed"><button class="chip" data-speed="0.5" aria-pressed="false">0.5×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2" aria-pressed="false">2×</button></span></div><div class="clock"><span class="tau" id="tau"></span><input type="range" id="now" min="0" max="3" step="any" value="1" aria-label="时间轴：本卡变化的量（共同权重、三重态阈值、右手迹权或场 x）" data-aria-en="Rail: the quantity the card varies (the common weight, the triplet threshold, the right-handed weight or the field x)"></div><div class="keys"><kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">一步</span><span class="en">one step</span> · <span id="hint"></span></div></footer>
+</div>
+<div class="drawer" id="drawer" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 四则手算</span><span class="en">Theory interface · four hand computations</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
+  <div class="zh">
+    <p class="lede">这是数值演示，不是证明。四张卡各取第 4–6 章的一则手算，每张只让一个量沿时间轴变化，看哪些读数随之改变、哪些不变。本页没有引用冻结的 Lean 定理：精确分数与实时数值标 NUM，章节的手工推导与文献输入标 ARGUED，读法、画法与章节的假设标 MODEL，第 6 章的收官问题标 OPEN。</p>
+    <ol>
+      <li><b>共同阈值（第 4.1 节）。</b>投影 c = (1, −3, 2) 把 C(μ) = α₁⁻¹ − 3α₂⁻¹ + 2α₃⁻¹ 的一圈斜率读成 c·v。完整家族 (1, 1, 1)、中性重矢量 (0, 2, 3) 与带荷重矢量 (5, 3, 2) 都给 c·v = 0：只要多重态各分量共用一个阈值权 w，三项带号贡献加起来恒为零。标准模型轻场斜率 b = (41/10, −19/6, −7) 给 c·b = −2/5。</li>
+      <li><b>分裂阈值（第 4.1 节）。</b>完整标量 5 的弱双重态先在 m<sub>H</sub> 开启、色三重态后在 m<sub>C</sub> 开启时，中间一段的额外斜率投影是 −2/5，使 C 以 1/(5π) 的斜率上升；三重态开启后投影 +2/5 与之相消，留下位移 log(m<sub>C</sub>/m<sub>H</sub>)/(5π)。等质量时位移为零。</li>
+      <li><b>迹配平（第 5.1 节）。</b>左手双重态套组 L = (2/5, 2, 1) 与互补右手套组 R = (8/5, 0, 1) 合成 L + R = (2, 2, 2)。固定 W<sub>L</sub> = 1，三条迹 2/5 + 8/5·W<sub>R</sub>、2、1 + W<sub>R</sub> 只在 W<sub>R</sub> = 1 时同为 2；弱减色等于 W<sub>L</sub> − W<sub>R</sub>，超荷减色等于 3/5·(W<sub>R</sub> − W<sub>L</sub>)。</li>
+      <li><b>等深双阱（第 6.2、6.4 节）。</b>最小等深势 U₀(s) = (m<sub>H</sub>²/v⁴)·s(s − v²/2)² 在 x = 2s/v² 下写成 (m<sub>H</sub>²v²/8)·x(x − 1)²。两阱 x = 0 与 x = 1 同深为零，势垒在 x = 1/3、高 4/27，物理高度 (m<sub>H</sub>²v²/8)·4/27 ≈ 1.761 × 10⁷ GeV⁴。</li>
+    </ol>
+    <p class="lede refs">书中：<a href="../../zh/ch04-gauge-crossings-and-monotone-barriers.html#sec-ou-ch04-s01" target="_top">第 4.1 节 三力缺口与投影</a> · <a href="../../zh/ch05-kinetic-trace-and-uv-ceilings.html#sec-ou-ch05-s01" target="_top">第 5.1 节 谱迹生成律与配平律</a> · <a href="../../zh/ch06-higgs-portals-and-electroweak-scale.html#sec-ou-ch06-s02" target="_top">第 6.2 节 等深真空的手算</a> · <a href="../../zh/ch06-higgs-portals-and-electroweak-scale.html#sec-ou-ch06-s04" target="_top">第 6.4 节 等深电弱真空</a></p>
+  </div>
+  <div class="en">
+    <p class="lede">This is a numerical illustration, not a proof. Each of the four cards takes one hand computation of chapters 4–6 and lets one quantity move along the rail, to show which readings change with it and which do not. The page cites no frozen Lean theorem: exact fractions and live numbers are marked NUM, the hand derivations and literature inputs of the chapters ARGUED, the readings, drawing conventions and hypotheses of the chapters MODEL, and the closing problem of chapter 6 OPEN.</p>
+    <ol>
+      <li><b>Common threshold (section 4.1).</b> The projection c = (1, −3, 2) reads the one-loop slope of C(μ) = α₁⁻¹ − 3α₂⁻¹ + 2α₃⁻¹ as c·v. The complete family (1, 1, 1), the neutral heavy vector (0, 2, 3) and the charged heavy vector (5, 3, 2) all give c·v = 0: as long as the components of a multiplet share one threshold weight w, their three signed parts add up to zero. The light slope of the Standard Model, b = (41/10, −19/6, −7), gives c·b = −2/5.</li>
+      <li><b>Split threshold (section 4.1).</b> When the weak doublet of a complete scalar 5 opens first, at m<sub>H</sub>, and the color triplet later, at m<sub>C</sub>, the extra slope projection in between is −2/5, so C rises with slope 1/(5π); once the triplet opens its projection +2/5 cancels it, and the shift log(m<sub>C</sub>/m<sub>H</sub>)/(5π) remains. Equal masses leave no shift.</li>
+      <li><b>Trace balance (section 5.1).</b> The left-handed doublet set L = (2/5, 2, 1) and the complementary right-handed set R = (8/5, 0, 1) make L + R = (2, 2, 2). With W<sub>L</sub> = 1 fixed, the three traces 2/5 + 8/5·W<sub>R</sub>, 2 and 1 + W<sub>R</sub> all equal 2 only at W<sub>R</sub> = 1; weak minus color is W<sub>L</sub> − W<sub>R</sub>, and hypercharge minus color is 3/5·(W<sub>R</sub> − W<sub>L</sub>).</li>
+      <li><b>Equal-depth wells (sections 6.2 and 6.4).</b> The minimal equal-depth potential U₀(s) = (m<sub>H</sub>²/v⁴)·s(s − v²/2)² becomes (m<sub>H</sub>²v²/8)·x(x − 1)² with x = 2s/v². The wells x = 0 and x = 1 are both at depth 0, and the barrier sits at x = 1/3 with height 4/27, a physical height of (m<sub>H</sub>²v²/8)·4/27 ≈ 1.761 × 10⁷ GeV⁴.</li>
+    </ol>
+    <p class="lede refs">In the book: <a href="../../en/ch04-gauge-crossings-and-monotone-barriers.html#sec-ou-ch04-s01" target="_top">Section 4.1, the coupling gap and the projection</a> · <a href="../../en/ch05-kinetic-trace-and-uv-ceilings.html#sec-ou-ch05-s01" target="_top">Section 5.1, trace generation and the balance laws</a> · <a href="../../en/ch06-higgs-portals-and-electroweak-scale.html#sec-ou-ch06-s02" target="_top">Section 6.2, the hand check of equal-depth vacua</a> · <a href="../../en/ch06-higgs-portals-and-electroweak-scale.html#sec-ou-ch06-s04" target="_top">Section 6.4, equal-depth electroweak vacua</a></p>
+  </div>
+</div></div>
+<script src="main.js"></script>
+</body>
+</html>
