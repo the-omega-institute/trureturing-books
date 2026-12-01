@@ -532,3 +532,39 @@ $$
 记 $A=\sqrt{1-s^2\sin^2 d}$，导数比为 $\Phi'/\Delta'=\frac{s}{2rc}(1+\cos d/A)$。其中 $\cos d/A$ 的导数为 $-c^2\sin d/A^3<0$。两读数在 $d=0$ 都为零，且 $\Delta'>0$，故 $\Phi/\Delta$ 是递减导数比关于 $\Delta'$ 的加权平均。从 $\tan b/r$ 到 $(\pi/2)(1-c)/(2r((\pi/2)s-b))$，该比值严格递减。$d$ 趋零时，两项均按三次消失，$\Phi=cs^2d^3/3+O(d^5)$、$\Delta=rsc^2d^3/3+O(d^5)$。
 
 取 S 分界弧端点 $(u,w)=(1/8,\sqrt3/8)$ 与 $(3/8,\sqrt3/8)$。其底空间单位方向点积为 $27/35$，故 $\tan d=2\sqrt6/9$。相位为 $\arctan(2\sqrt3/9)-\arctan(2\sqrt6/9)/\sqrt2$，区间积分将其夹在 $0.0149430072310882017639$ 与 $0.0149430072310882017641$ 弧度之间。反向绕行使相位变号。在以圆球底空间为空间的静态积度量下，若两路共同速度为 $0<v<1$，则坐标时与固有时之差的大小分别为 $\Delta/v$ 与 $\sqrt{1-v^2}\Delta/v$。这些弧长采用底空间的圆度量。此处若使用平面零 $\pi$ 弧长钟，需要换算度量。
+
+### 平面钟与圆球钟的同到达比较 {#ou-taiji-planar-round-clock}
+
+`ARGUED` 以 $(u,w)=(1+\cos\theta,\sin\theta)/4$ 参数化 S 分界弧的上半段，其中 $0\le\theta\le\pi$。在图册 $z=(e^{i\theta}-1)/2$ 中，平面弧长微元为 $d\ell_P=d\theta/4$。在半径 $r$ 的圆球底空间，立体投影给出 $d\ell_B=2r|dz|/(1+|z|^2)$。精确换算与小圆上递增的经度分别为
+
+$$
+\frac{d\ell_B}{d\ell_P}=\frac{8r}{3-\cos\theta},
+\qquad \varphi(\theta)=2\arctan\!\left(\sqrt2\tan\frac{\theta}{2}\right),
+$$
+
+且由连续性取 $\varphi(\pi)=\pi$。倍率从 $4r$ 降至 $2r$。单位 $S^3$ 黎曼浸没取 $r=1/2$。圆球恒速使 $\varphi$ 随钟时线性变化。若平面速度恒为 $v_P>0$，则圆球速度为 $V(\theta)=8rv_P/(3-\cos\theta)$。
+
+取静态积度量 $-dt^2+g_B$ 下的固有时泛函，其中 $g_B$ 为圆球空间度量，光速为 $1$。小圆路线保持平面恒速，且圆球速度始终小于 $1$。另一旅者走同端点的较短大圆弧，以恒定圆球速度在同一坐标时刻 $T$ 到达。记两路圆球弧长为 $L_a,L_g$。小圆路的平均速度为 $L_a/T$，且 $L_g<L_a$。由 $g(v)=\sqrt{1-v^2}$ 的凹性与严格递减性，
+
+$$
+\tau_a/T=\mathbb E g(V)\le g(L_a/T)<g(L_g/T)=\tau_g/T.
+$$
+
+对上半弧内部的平面对称区间 $[\theta_0-\eta,\theta_0+\eta]$，记 $\omega=4v_P$、$V_0=V(\theta_0)<1$、$C=r\varphi'(\theta_0)^3/(6\sqrt2)$。于是 $T=2\eta/\omega$，子弧公式给出 $L_a-L_g=C\eta^3+O(\eta^5)$。按 $\theta$ 均匀平均，有 $\operatorname{Var}V=V'(\theta_0)^2\eta^2/3+O(\eta^4)$。在平均速度处展开 $g$，用到 $g'=-v/\sqrt{1-v^2}$、$g''=-(1-v^2)^{-3/2}$。对称区间的平均展开只有偶次项，故固定 $V_0<1$ 时，
+
+$$
+\tau_g-\tau_a
+=\left(\frac{V_0C}{\sqrt{1-V_0^2}}
++\frac{V'(\theta_0)^2}{3\omega(1-V_0^2)^{3/2}}\right)\eta^3+O(\eta^5).
+$$
+
+首项来自大圆路缩短的弧长。第二项来自平面恒速制备所引起的圆球速度变化。
+
+有限子弧也可分开计算两项。令 $\mu=L_a/T$、$v_g=L_g/T$、$\Delta=L_a-L_g$、$\sigma^2=\operatorname{Var}V$、$m=\min V$、$M=\max V$。于是
+
+$$
+\tau_g-\tau_a=\Delta\,\frac{\mu+v_g}{g(\mu)+g(v_g)}+D,\qquad
+\frac{T\sigma^2}{2(1-m^2)^{3/2}}\le D\le\frac{T\sigma^2}{2(1-M^2)^{3/2}} .
+$$
+
+这里 $D=T[g(\mu)-\mathbb E g(V)]$。在 $\mu$ 处使用带积分余项的泰勒公式，以 $-g''$ 在 $[m,M]$ 的最小值和最大值夹住凹性损失。有限区间 $[\theta_a,\theta_b]$ 上的二阶矩可由 $\bigl(\sin\theta/(3-\cos\theta)\bigr)'=8/(3-\cos\theta)^2-3/(3-\cos\theta)$ 求得。上半弧内部的两项贡献均为正。
