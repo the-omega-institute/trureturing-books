@@ -173,7 +173,11 @@ $$
 $$
 0\le K_Q-\frac{\Delta_Q}{G}\le C'(m^2-m\eta+\eta^2).
 $$
-此界对 $Q\ge4096$ 一致，包括 $Q=\infty$，也允许正角距 $G$ 任意趋近零。得分绝对误差的判别半径严格小于 $\Delta_Q/2$，达到等号时最近两类可共报得分中点。由前述导数尾项，$|K_Q-K_\infty|=O(Q^{-2}\log Q)$。素数窗使用经典 RH 的冻结声明，球面提升、取向登记和投影到时延的换算由模型给定。 [原得分差推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298470481) · [Landau 估计与截止证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298792066)
+此界对 $Q\ge4096$ 一致，包括 $Q=\infty$，也允许正角距 $G$ 任意趋近零。
+
+当 $m\le1/16$ 时，同一界适用于任意 $m\le M<\pi/2$。以主素数项斜率 $q_0$ 为单位，背景在 $[-1,1]$ 的斜率贡献小于 $0.07025$，$Q\ge4096$ 的截止贡献小于 $0.08457$。背景估计将 $B(u)$ 展为实指数之和，逐项计算两三角窗的复指数矩。因此 $|R_Q'/q_0-1|<31/200$。把使斜率最大的轴与 $\phi=\pi/2$ 比较，得 $\sin\phi\ge169/231>\sin(\pi/4+1/32)$。于是 $\phi$ 和 $\pi-\phi$ 都在正折线区间的中点 $(m+M)/2$ 之上。两侧折线的最近得分都在内端点取得，直达得分在其区间递增。仍可用相邻区间的两个积分控制整个范围内的类间得分差。 [斜率估计、区间复算与端点比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298977368)
+
+得分绝对误差的判别半径严格小于 $\Delta_Q/2$，达到等号时最近两类可共报得分中点。由前述导数尾项，$|K_Q-K_\infty|=O(Q^{-2}\log Q)$。素数窗使用经典 RH 的冻结声明，球面提升、取向登记和投影到时延的换算由模型给定。 [原得分差推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298470481) · [Landau 估计与截止证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298792066)
 
 **同一高度带上的矩形窗与三角窗（手工推导）。** 在固定的霍普夫标架中，把从极轴 $e_3$ 转到赤道点 $e_1$ 的四分之一大圆弧，与继续沿正交方向转到 $e_2$ 的折线相比。两个终点的极轴及其正交补投影权重都是 $(0,1)$。若仪器独立标定赤道方位 $\phi$ 的标称失谐为 $z_0=2\pi+4\phi$，两条路径便分别对应 $2\pi$ 与 $4\pi$。[第 3.1 节的冻结声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
