@@ -140,6 +140,18 @@ $$
 
 Indeed $\int_0^1u\,du=1/2$ and $u\log(1/u)$ is integrable. Compared at the same gain, the equiweighted multiplet gives half the axial coefficient. Doubling $\kappa$ in this multiplet preparation matches the axial leading coefficient. The complete rotation response still depends on which preparation is used.
 
+`MODEL / ARGUED` Can this paired-zero instrument read the order of the two calibrated corner transports? Suppose an unknown reduced word $W$ has length at most $d\ge1$. Compare it with each candidate $V$ by applying the inverse reference transport in the same frame and measuring $K(V^{-1}W)$. A correct candidate gives $1$. For a different word the relative principal angle is at least $a_d=2\arcsin(17^{-d})$, by the integer quaternion separation. Reading each arm separately can lose the order, as the example of $AB$ and $BA$ below shows. [Recovering the two-corner word from its frame](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-corner-decoding)
+
+Define $m_d=\min_{a_d\le\theta\le\pi}(1-K(\theta))$. The $j=\pm1$ modes give the explicit bound $m_d\ge4c\,17^{-2d}$. At fixed positive gain the full paired-zero multiplet gives a stronger asymptotic. With $C=A_{\rm P}\kappa/4$ as above,
+$$
+m_d\sim 2C\,d\log(17)\,17^{-d}.
+$$
+Indeed the loss is strictly positive away from zero. Near zero it is asymptotic to $C\theta\log(1/\theta)$, whose leading term is increasing there. Bounding the loss above at $a_d$ and below on $[a_d,\pi]$ gives the claimed equivalent. This minimizes over all angles in the interval, and supplies a lower bound for the actual catalogue. At fixed finite height keep whole multiplets, with positive probability of at least one $L\ge1$. This retains both $j=\pm1$ with positive weight, giving a strictly positive loss throughout $(0,\pi]$. Then $\mathbb E j^2>0$ and the corresponding minimum satisfies $m_d\sim 2\mathbb E j^2\,17^{-2d}$ by Taylor expansion.
+
+For words of length at most one, the empty word and four letters give exactly three nonzero relative angles, $\phi=2\arctan(1/4)$, $2\phi$ and $2\arccos(16/17)$. The last comes from the inner product $16/17$ of lifts on different axes. Calibrating the losses at these three angles gives the exact catalogue minimum.
+
+For a detector with click probability $(1-K)/2$ and independent repeats on each comparison, a correct reference never clicks. Retain every candidate with zero clicks after $r$ trials. There are $M=2\cdot3^d-1$ reduced words including the empty one. A union bound puts the probability of retaining any wrong one at most $(M-1)\exp(-r m_d/2)$. For a fixed error target, $O(17^d)$ trials **per reference** suffice in the full preparation, with $O(d\,17^{2d})$ sufficient at fixed finite cutoff. These guarantees use the specified detector without background clicks. The constants depend on the gain and the preparation.
+
 ### Does folding the actual zero ordinates at the principal angle preserve positive definiteness? {#periodic-ou-finite-zero-angle-fold}
 
 `MODEL` Retain the positive zeta ordinates through a finite height and combine repetitions into weights $w_j>0$. The [frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) fixes the real part of the zeros. Their ordinates $\gamma_j$ and the chosen gain $g>0$ give the distinct frequencies $\lambda_j=g\gamma_j$. Feed the principal angle $\theta(t)=\arccos(\cos t)$ of a rotation about one fixed axis into the unrounded spectrum. The response $K(t)=c+\sum_jw_j\cos(\lambda_j\theta(t))$ is periodic and agrees with the original cosine sum, including its constant $c$, throughout $|t|\le\pi$.

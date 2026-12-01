@@ -51,7 +51,7 @@ $$
 
 **用素数 $5$ 的两次窗读数辨路（模型内算例）。** 沿最短弧连接 $i\to k$ 与 $i\to j\to k$ 各自的相邻顶点。两路以同一恒定速率行进，允许瞬时转弯，每条边的时延为 $\log2$。取 $n=(i+2j+2k)/3$，两路到达 $k$ 时给出相同的霍普夫投影平方 $\langle qkq^*,n\rangle^2=4/9$。分别在到达时和共同续行 $k\to i$ 后取一次窗读数，两次都加上 $\log(5/4)$。直达路线的标称中心依次为 $\log(5/2),\log5$，折线路线则为 $\log5,\log10$。
 
-取峰值为一的三次样条 $F_4$，窗半宽为 $d=(4/5)\log(11/10)$，每次中心可独立漂移至多 $d/4$。窗连同漂移在指数坐标中至多伸展 $11/10$ 倍。两端的窗内没有素数幂，$11$ 恰可落在末窗的零值边界上。中间的窗只读到素数 $5$。以经典 RH 为输入，在实际窗心计算连续背景积分，从该积分中减去按重数计入正负纵坐标的加权余弦和，得到素数幂加权分数 $A(c)=\int F_4((u-c)/d)\,d\mu(u)$，其中 $\mu$ 在 $\log m$ 的质量为 $\Lambda(m)/\sqrt m$。 [经典 RH 的冻结声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [全谱标定与样条窗](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+取峰值为一的三次样条 $F_4$，窗半宽为 $d=(4/5)\log(11/10)$，每次中心可独立漂移至多 $d/4$。窗连同漂移在指数坐标中至多伸展 $11/10$ 倍。两端的窗内没有素数幂，$11$ 恰可落在末窗的零值边界上。中间的窗只读到素数 $5$。在实际窗心计算连续背景积分。由冻结的临界线定理，每个非平凡零点可写成 $1/2+i\gamma$，故零点和可用有符号纵坐标作指标。从该积分中减去按重数计入正负纵坐标的加权余弦和，得到素数幂加权分数 $A(c)=\int F_4((u-c)/d)\,d\mu(u)$，其中 $\mu$ 在 $\log m$ 的质量为 $\Lambda(m)/\sqrt m$。 [经典 RH 的冻结声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [全谱标定与样条窗](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
 设每组有序记录在背景校正后共用未知偏置 $q$ 与增益 $g\in[g_0,2g_0]$，其中 $g_0>0$。校正分数乘以 $g$ 再加 $q$，观察者只收到这两个有序分数。用第二次读数减第一次，偏置消去，正号判作直达，负号判作折线。令 $m=(23/32)g_0\log5/\sqrt5$，其中 $23/32$ 是漂移区间上最小的窗值。无噪声差值的绝对值至少为 $m$。两次读数的绝对误差若各小于 $m/2$，差值保号。在 $m/2$ 处，无偏置的两组记录 $(0,m)$ 与 $(m,0)$ 可同时移到同一个中点。
 
@@ -196,7 +196,7 @@ $$
 
 ### 在最后一个可达素数附近，三点读数能容忍多大的钟差？ {#jump-native-clock-offset-three-readings}
 
-`MODEL` 固定 $N$，用[$N$ 个三角回路的主转角扫描显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)。记每个设置可达的最大延迟为 $S=g\min\{\pi,N\arctan(\sinh(T/(4KN)))\}$。要检验 $s_0=\log m$ 处的孤立斜率跳跃 $J=\eta\Lambda(m)/(Z\sqrt m)$，依次设定三个延迟 $s_0-d,s_0,s_0+d$。三个延迟共用未记录的钟差 $u\in[-\tau,\tau]$。设 $0\le\tau<d$、$0<s_0-d-\tau$、$s_0+d+\tau\le S$，且扩大后的区间以对数为坐标时仅含待测素数幂。要在两侧取点，尤其必须有 $2\tau<S-s_0$。
+`MODEL` 固定 $N$，用[$N$ 个三角回路的主转角扫描显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)。记每个设置可达的最大延迟为 $S=g\min\{\pi,N\arctan(\sinh(T/(4KN)))\}$。要检验 $s_0=\log m$ 处的孤立斜率跳跃 $J=\eta\Lambda(m)/(Z\sqrt m)$，依次设定三个延迟 $s_0-d,s_0,s_0+d$。三个延迟共用未记录的钟差 $u\in[-\tau,\tau]$。设 $0\le\tau<d$、$0<s_0-d-\tau$、$s_0+d+\tau\le S$，且扩大后的区间以对数为坐标时仅含待测素数幂。要在两侧取点，尤其必须有 $2\tau<S-s_0$。
 
 比较局部空窗与含指定原子的窗口。两种模型均按实际延迟使用已知的阿基米德强迫项 $B(s)=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$，两个齐次解 $e^{\pm\eta s}$ 的系数可以自由取值。对三个读数使用系数为 $Q=(1,-2\cosh(\eta d),1)$ 的线性泛函。空窗在钟差 $u$ 下给出
 $$

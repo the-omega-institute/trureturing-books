@@ -160,6 +160,46 @@ $$
 
 All three averaged channels coincide, also after tensoring with any ancilla's identity channel. Thus every one-call protocol with known preparation and readout fails to recover the category universally. Mixtures of these coset-uniform laws give arbitrary category laws $c$ with the same averaged channel, so arbitrarily many independent draws queried once each cannot determine $c$. Exact category readout therefore requires exactly two calls in this ideal model retaining the same endpoint within a trial.
 
+**Three ordinary calls identify all twelve native rays exactly.** `ARGUED` In the ideal model above, the minimum number of calls needed to identify any deterministic native projective Hurwitz endpoint is exactly three. Three parallel calls suffice. The lower bound allows arbitrary ancillas and adaptive known preparation, processing and measurement, with ordinary qubit-channel calls in fixed ordered slots, each applying the same unknown $U(q)$ to one designated qubit.
+
+First construct a pure three-call probe. On the three queried qubits, let $P$ be the orthogonal projection onto
+
+$$
+S=\operatorname{Sym}^3(\mathbb C^2)
+\oplus\bigl(\lvert\psi^-\rangle_{12}\otimes\mathbb C^2\bigr).
+$$
+
+The two blocks are symmetric and antisymmetric, respectively, on the first two qubits, so they are orthogonal, with dimensions $4$ and $2$. Both are invariant under $U^{\otimes3}$, so $P$ has rank six. Choose a known orthonormal basis $s_1,\ldots,s_6$ of $S$ and prepare a purification with a six-dimensional ancilla
+
+$$
+\lvert\Omega\rangle=\frac1{\sqrt6}\sum_{j=1}^6
+\lvert s_j\rangle\otimes\lvert j\rangle_A,\qquad
+\operatorname{tr}_A\lvert\Omega\rangle\langle\Omega\rvert=P/6.
+$$
+
+Choose a unit Hurwitz representative of each ray and represent its channel by D.6's $U(q)\in\mathrm{SU}(2)$. Three parallel calls produce $\lvert\Omega_q\rangle=(U(q)^{\otimes3}\otimes I_A)\lvert\Omega\rangle$. Put $V=U(q)^\dagger U(q')$ and $t=\operatorname{tr}V$. If $V$ has eigenvalues $z,z^{-1}$, its symmetric cube has trace $z^3+z+z^{-1}+z^{-3}=t^3-2t$. The singlet is invariant under $V\otimes V$, so the second block has trace $t$, giving
+
+$$
+\langle\Omega_q\mid\Omega_{q'}\rangle
+=\frac{\operatorname{tr}(PV^{\otimes3})}{6}
+=\frac{t^3-t}{6}.
+$$
+
+For distinct native rays, the relative Hurwitz unit $q^{-1}q'$ is noncentral, with real part $0$ or $\pm1/2$. Thus $t=2\operatorname{Re}(q^{-1}q')\in\{0,\pm1\}$ and the overlap vanishes. The same representative gives $t=2$ and overlap one. Hence the twelve output states are orthogonal, and the known projective measurement onto these twelve states and their orthogonal complement identifies the endpoint exactly. Replacing $q$ by $-q$ changes only the sign of the output vector. Any overall unitary phase likewise becomes an overall phase of the three-call output, leaving the projective label unchanged.
+
+For the two-call lower bound, purify the known operations, retain outcome records and environments, and defer readout. In any branch that stops early, use known controlled swaps to route the remaining calls to dummy qubits, which are discarded at the end. This pads every deterministic protocol using at most two calls to two fixed ordered ordinary call slots while preserving its observed output. The swapped systems and routing are known, and every slot always calls $U$, so this padding requires no controlled unknown $U$. Write the unit quaternion as $q=q_0+q_1i+q_2j+q_3k$. The matrix $U(q)$ is linear in these four real coordinates, and each slot contributes one linear factor. The final pure dilation therefore has the form
+
+$$
+\lvert\Psi_q\rangle
+=\sum_{0\le a\le b\le3}q_aq_b\lvert v_{ab}\rangle,
+\qquad
+\dim\operatorname{span}\{\lvert\Psi_q\rangle\}\le\binom52=10,
+$$
+
+with ten coefficient vectors fixed by the protocol. Perfectly distinguishable observed outputs have mutually orthogonal supports, so any purifications of them are mutually orthogonal too. Twelve labels would therefore require twelve nonzero orthogonal pure vectors, contradicting the dimension bound of ten. This proves the two-call impossibility with arbitrary ancillas and adaptive known operations.
+
+For a random native-ray law, retain the same draw across all three calls within each ideal trial. The measurement returns that trial's full ray label with certainty. Fresh independent draws across trials then give label frequencies estimating the complete twelve-ray law. This extends the preceding cyclic-class readout to the full endpoint. The resource count belongs to the stated ideal channel model, with hardware realization requiring experimental validation of preparation, control and detection.
+
 This real random-ray carrier cannot be replaced by arbitrary CPTP processes. The qubit reset channel $\mathcal E(\sigma)=\lvert0\rangle\langle0\rvert\operatorname{tr}\sigma$ has normalized Choi state $\lvert0\rangle\langle0\rvert\otimes I_2/2$ and purity $1/2$. The completely depolarizing channel has Choi state $I_4/4$ and purity $1/4$. Every unitary Choi vector has both marginals $I_2/2$, so both channels have acceptance $1/4$ against every unitary Choi projector. The twelve-reference inverse returns $I_4/4$ for both and cannot measure arbitrary process purity. For the classical unitary mixtures here, the Choi matrix in the $J(e_a)$ basis is exactly the real matrix $\rho$, which is why the purity formula applies.
 
 **Independent means still compose.** `ARGUED` Take quaternion coordinate basis $e_0=1,e_1=i,e_2=j,e_3=k$, let $L_a$ be the real matrix of left multiplication by $e_a$, and set $C=\operatorname{diag}(1,-1,-1,-1)$. For second moments $R,S$ realizable by random rays define
