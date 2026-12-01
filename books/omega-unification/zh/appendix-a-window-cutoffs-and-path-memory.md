@@ -4,7 +4,7 @@
 
 ## 截断零点谱在临界带宽附近的误差 {#ou-app-window-tail}
 
-**开临界带之外的一个素数幂权重。** 设 $L_2(z)=\zeta(z)(1-2^{-z})$ 为模 $2$ 的主特征 $L$ 函数。附加因子在开临界带内处处非零，所以两套零点连重数也相同。由经典 RH，在任一共同滞后与同一谱宽 $\eta>0$ 下，用开临界带零点作归一化的中心泊松读数，两者完全一致。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [正滞后的显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+**开临界带之外的一个素数幂权重。** 设 $L_2(z)=\zeta(z)(1-2^{-z})$ 为模 $2$ 的主特征 $L$ 函数。附加因子在开临界带内处处非零，所以两套零点连重数也相同。经典黎曼猜想的冻结定理给出这些共同零点的形式 $\rho=1/2+i\gamma$。因此两源在相同滞后和相同谱宽 $\eta>0$ 下，给出同一归一化的中心泊松读数。[经典黎曼猜想的冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [正滞后的显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
 `MODEL` 取 $p_0=(4+2i+2j+k)/5$、$p_1=ip_0i^*$、$p_2=kp_0k^*=jp_1j^*$。从 $p_0$ 到 $p_2$ 可走直达短弧，也可经 $p_1$ 走两条正交短弧。固定 $u=(1+i+j+k)/2$，以 $G(q)=uqu^*$ 的 Hopf 向量 $G(q)kG(q)^*$ 在 $k$ 轴及其正交补上的平方投影作为记忆读数。两路都以 $p_2$ 为终点，读数都是 $(9/25,16/25)$。两路取相同的恒定速度，另行选定共同的仿射时长标定，使直达窗心为 $\log 8$，折路窗心为 $\log 6$。 [原生半转的直折三角形](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias)
 
@@ -961,7 +961,7 @@ $$
 
 ## 三个带标签均值的有向面积 {#ou-app-labelled-common-delay-area}
 
-`MODEL / CERT` 沿用经典 RH 与[素数幂扫描所用的四次窗](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，取 $B=1/16$，给满足 $|\gamma|\le T$ 的带符号零点按重数赋权 $h(\gamma)=(3B/4)\operatorname{sinc}^4(B\gamma/4)$。记总权重为 $Z_T$，余弦加权和为 $V_T(s)=\sum_{|\gamma|\le T}h(\gamma)\cos(\gamma s)$，完整谱的总权重记为 $Z_\infty$。在直达弧和正交折路的终点相同的算例中，给两路分别指定制备权重 $h(\gamma)(1-\sigma\sin(B\gamma)/2)$，其中 $\sigma=+1$ 对应直达弧，$\sigma=-1$ 对应折路。这个指定是仪器假设。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [正交转弯与续接路径](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-continuations)
+`MODEL / CERT` 由经典黎曼猜想的冻结定理，全部非平凡零点可写成 $\rho=1/2+i\gamma$。沿用素数幂扫描所用的四次窗，取 $B=1/16$，给满足 $|\gamma|\le T$ 的带符号零点按重数赋权 $h(\gamma)=(3B/4)\operatorname{sinc}^4(B\gamma/4)$。记总权重为 $Z_T$，余弦加权和为 $V_T(s)=\sum_{|\gamma|\le T}h(\gamma)\cos(\gamma s)$，完整谱的总权重记为 $Z_\infty$。在直达弧和正交折路的终点相同的算例中，给两路分别指定制备权重 $h(\gamma)(1-\sigma\sin(B\gamma)/2)$，其中 $\sigma=+1$ 对应直达弧，$\sigma=-1$ 对应折路。这个指定是仪器假设。[经典黎曼猜想的冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [素数幂扫描所用的四次窗](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [正交转弯与续接路径](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-continuations)
 
 每种归一化制备分别读取 $\mathbb E e^{i\gamma t}$ 的实部与虚部。在所有信号送入共同的仿射探测器之前，只对第二个参考的谱均值施加标定的 $\pi$ 相移，第一个参考与路线制备均采用零附加相位。三个带标签的均值依次为 $(u,0),(-u,0),(u,\sigma v)$。这里 $u=V_T(t)/Z_T$，$v=[V_T(t+B)-V_T(t-B)]/(4Z_T)$，三次读数共用 $t=\log 2+Bx$、截高 $T$ 及探测映射 $y\mapsto Ay+b$。若 $\det A>0$，以第二点为原点取两条差向量，行列式为 $2u\sigma v\det A$。只保留任意两个带标签的读数时，取两路的滞后和截高相同时，两条差向量互为镜像，可用旋转配齐，再用平移配齐起点。整个三点算例允许两条候选路线各自拟合滞后、截高、探测矩阵和平移。
 

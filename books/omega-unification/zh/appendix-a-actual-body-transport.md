@@ -198,9 +198,9 @@ $$
 
 实际体已有另外两项正比较结果。[实际法线时间标架上的 RH 能量](appendix-a-actual-normal-frame-dynamics.md#ou-marked-normal-frame-rh)保持实际水平输运及其累积法线时钟，另外选择速率 $\kappa\lambda$ 的条件 Haar 刷新，并以一次／两次历时模式测试刻画该速率。[正路径 Gram](appendix-a-actual-normal-frame-dynamics.md#ou-normal-path-rh-gram)将共同标记、实际输运矩阵与路径钟接入完整素数幂热平滑，给出精确时钟／输运零空间及定量分离。这些已得结果保留其指定动力学与标定条件。此处分类使用同一原 64 地址、原高度准备、原逐指令钟和持久倾斜核；刷新没有加入这个核。尚需建立的是这个原过程与上述实际体动力学或特征之间同时保持路径、联络、反射、概率、准备和时钟的交织，并导出物理权重与增益选择。预测状态分类本身不提供该交织，也不改变[四项零拟合物理导出](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-4)的未完成状态。
 
-### 有限条件零点频率读数恢复固有时 {#ou-actual-body-finite-frequency-clock}
+### 从有限个零点频率读数恢复固有时 {#ou-actual-body-finite-frequency-clock}
 
-`ARGUED` 固定一条正则弧体子午线，把 RH 作为输入并选有限个实临界线零点纵坐标 $\Gamma$。规定有符号报告高度属于固定区间上的实空间 $V=\operatorname{span}\{1,\cos(\gamma t),\sin(\gamma t):\gamma\in\Gamma\}$，维数记为 $d$。这给出预先限定的有限频率高度模型。高度为 $z$ 时，圆盘半径为 $\sqrt{1-z^2}$，沿正则子午线的弧体速度平方为 $z'^2/[8(1-z^2)]$。
+`ARGUED` 经典黎曼猜想的冻结定理给出每个非平凡零点的形式 $\rho=1/2+i\gamma$。固定一条正则弧体子午线，从这些实纵坐标中取有限集 $\Gamma$。规定有符号报告高度属于固定区间上的实空间 $V=\operatorname{span}\{1,\cos(\gamma t),\sin(\gamma t):\gamma\in\Gamma\}$，维数记为 $d$。这给出预先限定的有限频率高度模型。高度为 $z$ 时，圆盘半径为 $\sqrt{1-z^2}$，沿正则子午线的弧体速度平方为 $z'^2/[8(1-z^2)]$。[经典黎曼猜想的冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 若完整计时报告处处相差至多 $\delta$，则两高度平方相差至多 $2\delta$。在固定的解析空间内，两个上确界范数为一的函数之积，其上确界范数有严格正下界。单位球面紧，两个非零解析函数的乘积无法恒为零。此固定空间上的求导也有界。将这两点用于 $f=z_1+z_2$、$g=z_1-z_2$，得到 $\|z_1'^2-z_2'^2\|_\infty=O(\delta)$。保持与尖点的距离和固定亚光速余量后，固有时之差为 $O(\delta)$。若允许将固定非恒定零端点波形 $f$ 作小比例缩放，零高度与 $af$ 的圆盘差为 $a^2$ 阶，固有时差为 $a^2\int(f')^2/16+O(a^4)$，取到线性阶。[固定频率的时钟界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305531519)
 
@@ -214,7 +214,7 @@ $$
 
 只取一个正纵坐标 $\gamma$ 时，令时长 $L=2\pi/\gamma$，取半角正切 $p=0,1/2,1,2,-1$ 的五个时刻，末项用相位 $3\pi/2$。各基取值行为 $(1,(1-p^2)/(1+p^2),2p/(1+p^2))$。三行矩阵的最小绝对行列式为 $6/25$，由于 Frobenius 范数平方为六，其最小奇异值至少为 $2/25$。在前四个时刻，$f=-1+\cos(\gamma t)+\sin(\gamma t)$ 与 $g=-4/5+\sin(\gamma t)$ 分别在互补的两对时刻为零。高度 $a(f+g)$ 和 $a(g-f)$ 的四个圆盘报告与有符号首末端点相同，固有时差却为 $-\pi\gamma a^2/4+O(a^4)$。[单纵坐标的精确重放](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305713452)
 
-若实验可从增长的截断 $\Lambda$ 以下选一个实际纵坐标，固有时误差会换阶。以腰部静止报告为基准，对单频高度给定一致的 $C^{3,1}$ 预算。在 $\min(\Lambda,\delta^{-1/8})$ 增长时，圆盘差为 $\delta$ 的最大固有时亏损阶为 $\min(\Lambda^2\delta,\delta^{3/4})$。高度振幅为 $O(\sqrt\delta)$。对充分高的频率，用一个完整周期可把导数界为 $O(\Lambda\sqrt\delta)$，四点插值同时给出 $O(\delta^{3/8})$。取高度 $a[\cos(\gamma(t-L/2))-\cos(\gamma L/2)]$ 达到这一阶。这里 $a$ 的阶为 $\sqrt\delta$，$\gamma$ 与 $\min(\Lambda,c_0a^{-1/4})$ 同阶，固定正数 $c_0$ 充分小。在 RH 输入下，经典零点计数保证这样的实际纵坐标存在。两有符号端点都在腰部，固有时亏损渐近于 $La^2\gamma^2/32$。[实际零点截断估计](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305897123)
+若实验可从增长的截断 $\Lambda$ 以下选一个实际纵坐标，固有时误差会换阶。以腰部静止报告为基准，对单频高度给定一致的 $C^{3,1}$ 预算。在 $\min(\Lambda,\delta^{-1/8})$ 增长时，圆盘差为 $\delta$ 的最大固有时亏损阶为 $\min(\Lambda^2\delta,\delta^{3/4})$。高度振幅为 $O(\sqrt\delta)$。对充分高的频率，用一个完整周期可把导数界为 $O(\Lambda\sqrt\delta)$，四点插值同时给出 $O(\delta^{3/8})$。取高度 $a[\cos(\gamma(t-L/2))-\cos(\gamma L/2)]$ 达到这一阶。这里 $a$ 的阶为 $\sqrt\delta$，$\gamma$ 与 $\min(\Lambda,c_0a^{-1/4})$ 同阶，固定正数 $c_0$ 充分小。黎曼–冯·曼戈尔特公式保证每个充分大的二倍区间 $[Y/2,Y]$ 内都有实际零点纵坐标。两有符号端点都在腰部，固有时亏损渐近于 $La^2\gamma^2/32$。[实际零点截断估计](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305897123)
 
 ## 短正交双路的实际边界输运 {#ou-actual-body-holonomy}
 
