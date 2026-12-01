@@ -68,6 +68,7 @@
   - [十九站高斯壳的壁点源](appendix-a-gaussian-wall-source.md)
   - [原生门的有理输入与精确直角](appendix-a-rational-orthogonal-gates.md)
   - [原生门路径的标定与时钟](appendix-a-native-gate-calibration-and-clocks.md)
+  - [原生门的标架回返检验](appendix-a-native-frame-return-tests.md)
   - [霍普夫纤维的原生门计时](appendix-a-hopf-fiber-clocks.md)
   - [实际圆弧体注册与切标架输运](appendix-a-actual-body-transport.md)
   - [极小圆弧体上的边界输运与时钟](appendix-a-arc-body-transport.md)

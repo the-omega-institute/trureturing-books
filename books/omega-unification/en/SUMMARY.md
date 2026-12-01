@@ -68,6 +68,7 @@
   - [A wall-site source on the nineteen-site Gaussian shell](appendix-a-gaussian-wall-source.md)
   - [Rational Inputs and Exact Right Turns of Native Gates](appendix-a-rational-orthogonal-gates.md)
   - [Calibration and Clocks for Native Gate Paths](appendix-a-native-gate-calibration-and-clocks.md)
+  - [Native gate frame return tests](appendix-a-native-frame-return-tests.md)
   - [Timing the Hopf fiber with native gates](appendix-a-hopf-fiber-clocks.md)
   - [Actual Arc-Body Registration and Tangent Transport](appendix-a-actual-body-transport.md)
   - [Boundary transport and clocks on the minimal arc body](appendix-a-arc-body-transport.md)
