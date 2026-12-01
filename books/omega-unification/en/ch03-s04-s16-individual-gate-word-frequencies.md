@@ -418,6 +418,50 @@ For $d\ge2$, strict concavity of cosine on $[0,\pi/2]$ gives $h>r$. [Gap to the 
 
 These identities use product Haar measure. For a finite zero window, the earlier joint-law estimate for the three words uses classical RH. Under either phase law, conditioning a source-phase label on the three words reproduces its report law. Both optimizations can therefore use the same class of rules. Each fixed rule has a $[0,1]$-valued payoff on the three words, so total variation error $\epsilon$ changes each optimum by at most $\epsilon$. Resolving the quadratic term requires only $\epsilon=o((n-2)^2s^2)$. [Finite-window calibration](#ou-poisson-word-height-sign-calibration)
 
+### The Exact Parity Frontier for Two Haar Coordinates {#ou-poisson-word-two-axis-parity-frontier}
+
+`ARGUED` Take two independent Haar phases with $N=2^d\ge4$ folded bins per axis. Prescribe the two adjacent-bin offsets independently as $0<x<1$ and $0<y\le1/2$. In the six-prime model a single height shift determines all six offsets. Here the encoding table has just two coordinates. Under the equal-prior forward-word decision rule, put $u_N=N/[2(N-1)]$ and $y_c=N/(3N-4)$. Parity $P(i,j)=(-1)^{i+j}$ is optimal among deterministic Boolean tables exactly when $x\le x_*(y)$, where
+
+$$
+x_*(y)=
+\begin{cases}
+u_N,&0<y\le y_c,\\[2pt]
+\dfrac{y(N-2)}{(2N-3)y-1},&y_c<y\le1/2 .
+\end{cases}
+$$
+
+On this region, put $r=2(1-1/N)$. The one-axis parity correlations are $1-rx$ and $1-ry$, so the optimal accuracy is $[3-(1-rx)(1-ry)]/4$. For $x<x_*(y)$ the only optimal tables are $\pm P$.
+
+View the bins as a path with graph Laplacian $L$ and vertex degrees $\deg i$. The transition for offset $s$ is $K_s=I-sL/2$. Conjugating by the diagonal matrix $S_{ii}=(-1)^i$ gives $B_s=SK_sS=D_s+sL/2$, where $D_s$ is diagonal with $(D_s)_{ii}=1-s\deg i$. For a table $f$, slice $g=fP$ at each second coordinate $j$. Let $c_j$ count the edges where the slice $g_j$ changes sign, and put $z_j=(g_{j+1}-g_j)/2$. Write $R(f)=\mathbb E[f(V_+)f(V_-)]$. Expand the tensor product using $B_y=D_y+yL/2$. Since $g_j^\top Lg_j=4c_j$ and each sign squares to one, the correlation excess is
+
+$$
+E=N^2[R(f)-R(P)]
+=2x\sum_{j=0}^{N-1}(1-y\deg j)c_j
++2y\sum_{j=0}^{N-2}z_j^\top B_xz_j .
+$$
+
+The gain in accuracy over parity is $-E/(4N^2)$. For $0<x\le1/2$, $D_x$ is nonnegative with positive endpoint entries, and the kernel of $L$ consists of the constants. Thus $B_x$ is positive definite. Since $D_y$ is nonnegative, equality forces all slices to agree, and the positive weight of the first slice forces $c_0=0$.
+
+For $x>1/2$, split the nonzero entries of $z_j$ into maximal runs of one sign. For a run of length $\ell$ containing $e$ path endpoints, the diagonal entries sum to $\ell(1-x)+xe/2$ and each of the $\ell-1$ internal edges contributes $-x$. The run therefore contributes $\ell(1-2x)+x(1+e/2)$. Touching runs of opposite signs give an additional positive cross term. Put
+
+$$
+h=N-2(N-1)x,\qquad t=(N-2)(1-2x)+x,\qquad H=x(1-2y)+yt .
+$$
+
+A full run contributes $h$. For fixed $e$ the contribution decreases with length. An interior run therefore costs at least $t$ (length $N-2$), and a run meeting just one endpoint costs at least $(t+h)/2$ (length $N-1$). A run has $2-e$ boundaries inside the path. For $h\ge0$ each of the three minima is at least $(2-e)\min(0,t)/2$. Each boundary accounts for a sign change in at least one of the two slices. At a boundary shared by opposite runs both slices change sign. Hence for $h\ge0$ we have $z_j^\top B_xz_j\ge\frac12\min(0,t)(c_j+c_{j+1})$. In the resulting lower bound for $E$, the coefficient of $c_j$ is $2a$ in the interior and $x+a$ at an endpoint, where $a=\min\{x(1-2y),H\}$.
+
+Thus $h\ge0$ and $H\ge0$ suffice. A table witnesses each constraint. Reading only first-axis parity, $f(i,j)=(-1)^i$, gives $E=2y(N-1)h$. For the other table start with $g\equiv1$ and reverse $I_*=\{1,\ldots,N-2\}$ in a single interior slice. This produces two sign changes in that slice and a difference run of length $N-2$ on each side, giving $E=4H$. Failure of either constraint gives a strict improvement. Since $H=y(N-2)+[1-(2N-3)y]x$ and $H|_{x=u_N}=[N-(3N-4)y]/[2(N-1)]$, the intersection of the two constraints gives the stated frontier. For fixed $y,f$ the excess $E$ is affine in $x$. For $f\ne\pm P$ it is positive at $x=1/2$ and nonnegative at $x=x_*(y)$, hence positive in between.
+
+The Boolean optimum can extend beyond the positive-semidefinite tensor certificate. Put $Q=B_x\otimes B_y-D_x\otimes D_y$. For sign tables $E=g^\top Qg$, so $Q\succeq0$ suffices. For example, with $N=4$ and $y=1/4$, parity is still optimal at $x=2/3$. There the first witness, $g=\mathbf1\otimes p$ with $p_j=(-1)^j$, has $E=0$ but $Qg=(y/2)D_x\mathbf1\otimes Lp\ne0$. A positive-semidefinite matrix annihilates every vector on which its quadratic form vanishes, so the certificate fails at this point.
+
+**Ties on the frontier.** Take $x=x_*(y)$ and count cuts up to exchange of the two labels.
+
+- For $y<y_c$, we have $h=0$ and $a>0$. Equality forces each slice to be constant. Conversely, two constant slices have either zero difference or a full run, both of cost zero. Choosing their signs independently gives $2^{N-1}$ cuts, including $8$ for $N=4$ and $y<1/2$.
+- For $y_c<y\le1/2$, we have $h>0$ and $H=0$, and the first and last slices must be constant. Any run meeting a path endpoint gives a strict inequality, so the only possible nonzero difference is a single run on all of $I_*$. Fix the first slice to be positive. Each interior slice is then all positive or reversed on $I_*$. If $y<1/2$, then $t<0$ and equality requires every sign change to be counted at a run boundary. Two consecutive reversed slices would have sign changes and zero difference. Thus the selected interior slices are nonadjacent, and every such choice attains equality. On the path of $N-2$ interior slices, counting by whether the last slice is selected gives $F_N$ cuts, with $F_1=F_2=1$. If $y=1/2$, then $t=0$ and consecutive reversals are allowed, giving $2^{N-2}$ cuts.
+- At $y=y_c$, we have $h=H=0$. Every nonzero run must have the maximum length for its endpoint count, so it covers $I_*$ and may extend to either or both endpoints. The first and last slices are constant, hence each slice has a common sign on $I_*$. Record two bits telling whether the left and right endpoints differ from this sign. When the interior sign flips, an endpoint that flips must move in the same direction, taking its bit from $0$ to $0$. An endpoint that stays fixed toggles its bit. Each end thus allows $0\to0,0\to1,1\to0$ independently, and the run boundaries account for every slice sign change. When the interior sign holds, the two slices are identical. For $N\ge8$ we have $t<0$, so such a pair must have zero sign changes and only state $00$ can hold. For $N=4$ we have $y_c=1/2$ and $t=0$, so all four states can hold.
+
+Fix the sign of the first slice. Both endpoint slices have state $00$. Let $M=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$ and let $E_{00}$ be the four-state matrix whose only nonzero entry is a one on the diagonal at state $00$. The crossover count is $(T^{N-1})_{00,00}$ with $T=M\otimes M+E_{00}$ for $N\ge8$, or $T=M\otimes M+I_4$ for $N=4$. The two summands count a flip and a hold of the interior sign, so they distinguish those choices even when the endpoint bits agree. The crossover gives $25$ cuts for $N=4$. For $N=8$ the frontier counts at $y=1/4,2/5,9/20,1/2$ are $128,2356,21,64$, respectively. [Two-coordinate parity frontier and counts](https://github.com/the-omega-institute/trureturing-books/issues/4818)
+
 ### Testing Stability with Symmetric Readings {#ou-poisson-word-symmetric-stability}
 
 `ARGUED` Compare the three words at $\gamma-h$, $\gamma$, and $\gamma+h$. For a single phase displacement $s$, set $r=\operatorname{dist}(s,\mathbb Z)$. Their Haar agreement probability is
