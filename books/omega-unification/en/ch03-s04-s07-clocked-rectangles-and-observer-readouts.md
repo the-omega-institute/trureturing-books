@@ -559,6 +559,24 @@ Since $J'(b)=2(1-\cos b)/(\pi b^2)$ vanishes only at isolated points, $J$ increa
 
 `CERT` Evaluate $\operatorname{Si}$ with $128$-bit ball arithmetic and bisect $[0,128]$, verifying on which side of the target each interval for $J(b)$ lies. This gives $1.69957004<b_{1/2}<1.69957005$, $5.33147663<b_{0.9}<5.33147664$ and $13.02469127<b_{0.95}<13.02469128$. For example, taking $T=c^{-2}$ and $g=1$ in the respective measurement units retains about $15.81\%$ of the full signal for the relative transport angle of the mirrored routes, and about $7.94\%$ for their quarter-route chord. These fractions are $J(1/2)$ and $J(1/4)$, respectively.
 
+`ARGUED` The same three-delay measurement distinguishes the edge of the triangular window from a prime-power frequency. Put $D_t(s)=F(t+s)+F(t-s)-2F(t)$ and define
+$$
+K_v(s)=\sum_{\gamma>0}\cos(v\gamma)\frac{1-\cos(s\gamma)}{\gamma^2},
+\qquad A(v)=e^{-|v|/2}\Lambda(e^{|v|})\quad(v\ne0),
+$$
+with $\Lambda(x)=0$ for nonintegral $x$. For fixed $v\ne0$, Landau’s formula on the frozen critical line gives the cumulative cosine sum $-A(v)T/(2\pi)+O_v(\log(2+T))$. Integrating against $k_s$ as above gives $K_v(s)=-A(v)s/4+O_v(s^2\log(1/s))$ for $s\downarrow0$. The factor $1/4$ comes from $\int_0^\infty k_s(y)\,dy=\pi s/2$.
+
+At the window edge $t=\eta$, the product-to-sum identity gives
+$$
+D_\eta(s)-[1-F(s)]=\frac{4}{\eta Z}\,[K_{2\eta}(s)-K_\eta(s)] .
+$$
+Both $e^\eta$ and $e^{2\eta}$ lie strictly between $1$ and $2$. Hence the edge difference agrees with the central deficit through its $s\log(1/s)$ and $s$ terms. At each fixed $t>\eta$, expanding the same cosine product instead gives
+$$
+\lim_{s\downarrow0}\frac{D_t(s)}s
+=\frac{2}{\eta Z}\left[A(t)-\frac{A(t+\eta)+A(t-\eta)}2\right].
+$$
+Thus at $t=\log8$ the limiting slope is $2\log 2/(\eta Z\sqrt 8)$, while at $t=\log6$ it vanishes. A centered difference of the signed mean at three delays eliminates the smooth background to first order. The positive prime-power residue at $8$ and the logarithmic term at the edge have different small-delay scales.
+
 ## 3.4.1.1.7.7 What survives when the addresses are erased? {#clock-ou-unlabeled-native-return-histogram}
 
 `ARGUED` Suppose the observer retains only the multiset of all $64$ exact return readings taken once per address. For the four tetrahedral triples $v_i$ form $M_{ij}=v_i^\mathsf{T}O_qv_j$. From the centered values $8b-5$ one obtains the unordered magnitudes of these $16$ entries with a known fourfold repetition. Away from a finite union of exceptional linear sections of the rotation group, the multiset determines the rotation up to independent proper cube rotations on its left and right, and transposition.
