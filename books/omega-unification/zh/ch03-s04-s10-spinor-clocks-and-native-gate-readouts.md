@@ -121,6 +121,24 @@ $$
 
 再用上式反演便恢复输出的完整律。
 
+**两次普通调用精确读出循环类。** `MODEL` 复用 [D.6 的 Bell 实现](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout)，令 $P_a=-\mathrm i U(e_a)$ 为其虚轴 $(e_0,e_1,e_2)=(i,j,k)$ 对应的已知 Pauli 控制，其中 $\mathrm i$ 为复数单位。每次理想试验中保留同一个抽样端点酉 $U=U(q)$（允许整体相位），作两次普通量子比特信道调用。
+`ARGUED` 制备 $(P_0\otimes I)\lvert\psi^-\rangle$，其中 $\lvert\psi^-\rangle=(\lvert01\rangle-\lvert10\rangle)/\sqrt2$，再分别对两比特调用 $U$。单重态恒等式 $(U\otimes U)\lvert\psi^-\rangle=\det(U)\lvert\psi^-\rangle$ 给出
+
+$$
+(U\otimes U)(P_0\otimes I)\lvert\psi^-\rangle=\det(U)(UP_0U^\dagger\otimes I)\lvert\psi^-\rangle.
+$$
+
+在原生类 $r$ 上，$UP_0U^\dagger=s_0P_r$。三态 $(P_r\otimes I)\lvert\psi^-\rangle$ 是正交 Bell 态，因为其内积为 $\operatorname{tr}(P_r^\dagger P_t)/2=\delta_{rt}$；符号与整体相位不影响 Bell 标签，故标签以概率一给出 $r$。
+跨试验独立抽取新射线，类别频率估计 $c_r$。这里两次调用计量的是理想单次试验的查询资源；总体概率另由重复抽样估计。对未知 $U$ 的相干受控调用属于普通信道访问定义之外的资源。
+
+`ARGUED` 一次调用的下界来自射影 Pauli／Klein 四元子群 $K$。令 $V_r$ 代表循环类 $r$，在陪集 $[V_r]K$ 的四条射线上均匀抽样，类别恒为 $r$。写 $X=x_0I+\sum_a x_a\sigma_a$；Pauli 共轭保留标量项，各 Pauli 项在四项平均中抵消，故
+
+$$
+\begin{aligned}\mathcal T(X):=\frac14\sum_{P\in\{I,\sigma_x,\sigma_y,\sigma_z\}}PXP&=\operatorname{tr}(X)I/2,\\ V_r\mathcal T(X)V_r^\dagger&=\operatorname{tr}(X)I/2.\end{aligned}
+$$
+
+三个平均信道完全相同，张量任意辅助系统的恒等信道后仍相同，因而任何已知制备与读出的一次调用协议都不能普遍恢复类别。这些陪集均匀律的混合可有任意类别律 $c$，平均信道仍相同；即使任意多次独立抽样、每个样本只调用一次，也不能确定 $c$。因此，在同一端点保留于试验内的理想访问模型中，精确类别读出的最少调用数恰为二。
+
 这里的实随机射线载体不能换成任意 CPTP 过程。量子比特重置信道 $\mathcal E(\sigma)=\lvert0\rangle\langle0\rvert\operatorname{tr}\sigma$ 的归一化 Choi 态为 $\lvert0\rangle\langle0\rvert\otimes I_2/2$，纯度为 $1/2$；完全退极化信道的 Choi 态为 $I_4/4$，纯度为 $1/4$。每个酉 Choi 向量的两边边缘态都是 $I_2/2$，故这两个过程对全部酉 Choi 投影的接受率都为 $1/4$。十二参考反演对两者都返回 $I_4/4$，不能据此宣称测得任意过程的纯度。对本段经典酉混合，$J(e_a)$ 基中的 Choi 矩阵恰为实矩阵 $\rho$，上述纯度公式才适用。
 
 **独立均值仍可复合。** `ARGUED` 取四元数坐标基 $e_0=1,e_1=i,e_2=j,e_3=k$，令 $L_a$ 为左乘 $e_a$ 的实矩阵，$C=\operatorname{diag}(1,-1,-1,-1)$。对可由随机射线实现的二阶矩 $R,S$ 定义

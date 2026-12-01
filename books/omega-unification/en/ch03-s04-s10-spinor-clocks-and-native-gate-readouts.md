@@ -121,6 +121,24 @@ $$
 
 Applying the inverse above recovers the full output law.
 
+**Two ordinary calls read the cyclic class exactly.** `MODEL` Reuse [D.6's Bell realization](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout), with known Pauli controls $P_a=-\mathrm i U(e_a)$ for the imaginary axes $(e_0,e_1,e_2)=(i,j,k)$, where $\mathrm i$ is the complex unit. In each ideal trial retain the same sampled endpoint unitary $U=U(q)$, up to phase, across two ordinary qubit-channel calls.
+`ARGUED` Prepare $(P_0\otimes I)\lvert\psi^-\rangle$, where $\lvert\psi^-\rangle=(\lvert01\rangle-\lvert10\rangle)/\sqrt2$, and apply $U$ to each qubit. The singlet identity $(U\otimes U)\lvert\psi^-\rangle=\det(U)\lvert\psi^-\rangle$ gives
+
+$$
+(U\otimes U)(P_0\otimes I)\lvert\psi^-\rangle=\det(U)(UP_0U^\dagger\otimes I)\lvert\psi^-\rangle.
+$$
+
+In native class $r$, $UP_0U^\dagger=s_0P_r$. The three states $(P_r\otimes I)\lvert\psi^-\rangle$ are orthogonal Bell states, since their inner products are $\operatorname{tr}(P_r^\dagger P_t)/2=\delta_{rt}$. Sign and global phase leave the Bell label unchanged, so it gives $r$ with certainty.
+Fresh independent rays across trials give category frequencies estimating $c_r$. Each ideal trial uses two calls. Repeated sampling estimates the population probabilities. Coherently controlled calls to unknown $U$ are outside the definition of ordinary channel access.
+
+`ARGUED` For the one-call lower bound, let $K$ be the projective Pauli/Klein four subgroup. Choose a representative $V_r$ of cyclic class $r$ and sample uniformly on the four rays of $[V_r]K$, whose category is always $r$. Write $X=x_0I+\sum_a x_a\sigma_a$. Pauli conjugation preserves the scalar term and cancels every Pauli term in the four-term average, so
+
+$$
+\begin{aligned}\mathcal T(X):=\frac14\sum_{P\in\{I,\sigma_x,\sigma_y,\sigma_z\}}PXP&=\operatorname{tr}(X)I/2,\\ V_r\mathcal T(X)V_r^\dagger&=\operatorname{tr}(X)I/2.\end{aligned}
+$$
+
+All three averaged channels coincide, also after tensoring with any ancilla's identity channel. Thus every one-call protocol with known preparation and readout fails to recover the category universally. Mixtures of these coset-uniform laws give arbitrary category laws $c$ with the same averaged channel, so arbitrarily many independent draws queried once each cannot determine $c$. Exact category readout therefore requires exactly two calls in this ideal model retaining the same endpoint within a trial.
+
 This real random-ray carrier cannot be replaced by arbitrary CPTP processes. The qubit reset channel $\mathcal E(\sigma)=\lvert0\rangle\langle0\rvert\operatorname{tr}\sigma$ has normalized Choi state $\lvert0\rangle\langle0\rvert\otimes I_2/2$ and purity $1/2$. The completely depolarizing channel has Choi state $I_4/4$ and purity $1/4$. Every unitary Choi vector has both marginals $I_2/2$, so both channels have acceptance $1/4$ against every unitary Choi projector. The twelve-reference inverse returns $I_4/4$ for both and cannot measure arbitrary process purity. For the classical unitary mixtures here, the Choi matrix in the $J(e_a)$ basis is exactly the real matrix $\rho$, which is why the purity formula applies.
 
 **Independent means still compose.** `ARGUED` Take quaternion coordinate basis $e_0=1,e_1=i,e_2=j,e_3=k$, let $L_a$ be the real matrix of left multiplication by $e_a$, and set $C=\operatorname{diag}(1,-1,-1,-1)$. For second moments $R,S$ realizable by random rays define

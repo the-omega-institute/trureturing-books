@@ -783,6 +783,8 @@ $$
 
 `MODEL` 取经区间认证的非平凡零点，其正纵坐标 $\gamma$ 接近 $14.134725$。经典黎曼猜想的冻结定理给出 $\rho=1/2+i\gamma$。把凯莱相位 $(\rho-1)/\rho$ 的正实部平方根用作相对半角标定，得到 $c=\arctan(1/(2\gamma))$ 和 $g=2/(4\gamma^2+1)$。此时上述同钟制备的四针体对角读数仍完全相同，遗漏的坐标针读数差介于 $0.00249$ 与 $0.00250$。把零点标签用作角度是给定的仪器标定。[认证高度区间](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings) · [经典黎曼猜想的冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
+相同标架若能跨多次相干调用保持，可用[未知高度的返回判别](appendix-a-two-shape-tangent-clocks.md#ou-untagged-coherent-hopf-returns)定量比较同一条路径与折线路径。
+
 再让参考制备固定为 $p=1$，连续观察所有针的点积，并在开始时标定 $w$ 的正号。在 $-1<t<1$ 上令 $b(t)=e^{-1/t^2}$，取 $b(0)=0$。两条单位旋子路径均写成 $q=w+\sqrt{1-w^2}\,i$，第一条取 $w=b(t)$，第二条在 $t\le0$ 取 $b(t)$，在 $t>0$ 取 $-b(t)$。两条路径均光滑，并在每一时刻给出完全相同的逐针点积，却在 $t>0$ 给出不同的有符号得分 $(1+w)/2$。若额外要求 $w$ 在一个连通时间区间内实解析，并在某一非零读数处标定符号，则解析恒等定理使整条路径的符号延拓唯一。实际仪器能否满足这种约束，需要独立论据。
 
 **共同空间、观测截面与作用类。** 取 $M=\mathbb R_t\times\mathrm{Sp}(1)$，后者用 $q=(1+jz)/\sqrt{1+|z|^2}$ 标定为 §38.18 的 Clifford--Hopf 单位旋子，度规为 $-dt^2+g_{a,b}$，其中
