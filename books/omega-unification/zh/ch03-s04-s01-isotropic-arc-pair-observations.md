@@ -99,6 +99,16 @@ $$
 
 上述比较把两条路线按行程比例对齐。若允许重新调钟，即使共用同一根轴，整段连续记录也可以相同。取 $n=(a,0,c)$，其中 $a>0>c$、$a^2+c^2=1$。直达信号为 $D(t)=a\cos(\pi t/2)+c\sin(\pi t/2)$，折行在前半程给出 $B(t)=a\cos(\pi t)$，后半程给出 $c\sin(\pi(t-1/2))$。两者都从 $a$ 严格递减至 $c$，因此唯一的递增调钟 $\phi=D^{-1}\circ B$ 使两路处处相合。这个钟在两端的相对速率趋于零。若要求调钟 $\psi$ 绝对连续、固定两个端点且 $\psi'\ge m>0$ 几乎处处成立，则最小的最大读数差在 $m\downarrow0$ 时为 $m^2\max(c^2/a,a^2/|c|)/8+O(m^4)$。从起点以最小速率走到与 $\phi$ 相交，居中跟随 $\phi$，再以最小速率抵达终点，就能取得所需的两端误差界。取 $(a,c)=(4/5,-3/5)$，二次项的系数为 $2/15$。 [连续调钟与速率下界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290750049)
 
+**路长固定时改钟。** 在半径 $R$ 的静态圆球上，令八分体折路使用坐标时长 $T$，原恒速为 $v_0=\pi R/T<c_{\rm light}$。把行程比例钟改为 $t+\epsilon\eta(t)$，光滑函数 $\eta$ 在两端和转折时刻为零。记 $\beta=v_0/c_{\rm light}$。总固有时损失为
+
+$$
+ \tau_0-\tau_\epsilon
+ =\frac{T\beta^2}{2(1-\beta^2)^{3/2}}\,
+   \epsilon^2\int_0^1|\eta'(t)|^2\,dt+O_\eta(|\epsilon|^3).
+$$
+
+速度为 $v_0(1+\epsilon\eta')$。由于 $\int_0^1\eta'=0$，固有时积分的一阶项消失。固定直达弧的比例钟后，全程位置读数的两个镜像最坏方向可以有一阶响应。只在 $t=0.2834364\ldots$ 附近使 $\eta=1$，并使其支撑避开其余接触时刻，一个最小值下降 $0.6414260\ldots\,\epsilon+O(\epsilon^2)$，另一个仍为原值。对一阶变分非零的固定改钟形状，两个最小值之差因此按固有时损失的平方根变化。 [改钟、接触导数与锐能量界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295828284)
+
 两路端点相同、钟读数相等时，输运是否还会有差别？在单位二球面上从 $e_1$ 朝 $e_2$ 走张角 $a$，再朝 $e_3$ 正交转弯，走张角 $b$，其中 $0<a,b\le\pi/2$。折行与最短直达弧的共同端点为 $v=(\cos a\cos b,\sin a\cos b,\sin b)$。输运标架包含端点法向，将两路旋转 $D,B$ 作为四元数制备，读取[相容卦门的条件方差](ch03-s04-poisson-preparations-and-clock-readouts.md)。相对旋转 $D^{-1}B$ 绕 $e_1$ 正向转动球面盈量 $\phi$，满足 $\tan(\phi/2)=\tan(a/2)\tan(b/2)$。两段均为锐角时，[对数时钟](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)在直达与折行两路给出相同读数。
 
 `ARGUED` 在上述标架中，记 $c=\cos a$、$k=\cos b$、$p=\sin a$、$q=\sin b$ 及 $A=1+ck$。两份平方矩阵的第一列相同，第一行的两个横向差值绝对值均为 $p^2q^2$。由 $D_{23}=D_{32}=-pkq/A$、$B_{23}=-pq$、$B_{32}=0$，其余两项非对角差值的绝对值依次为 $p^2q^2(1-k^2/A^2)$ 和 $p^2q^2 k^2/A^2$。各行范数相等，给出剩余的对角差值。因此最大逐项差值为 $h=p^2q^2$。$D,B$ 的对应项同时非零时同号。偶行、列符号变换无法增大它们的 Frobenius 内积，因而这些符号下的最小距离平方为
