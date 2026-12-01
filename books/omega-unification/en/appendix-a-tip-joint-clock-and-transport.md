@@ -160,3 +160,29 @@ $$
 The constants are uniform in the speed range. For the upper bound, use the square root of the nonnegative part of the estimated length squared and the exact monotone arclength map on the interval. After multiplying by $c^2$, the difference of the squared clock readings has error at most $c^2[2(\mathcal T+\tau)\eta+2\eta^2]$. Dividing by the true length gives an error $O(c^2\eta/v_*)$ when $\gamma^2 c^2\eta/v_*$ is small. The derivative of the exact arclength in the radial ratio is bounded above and below by positive constants times $\gamma^{-2}$, giving the claimed error. For errors beyond this regime, the interval diameter bounds the error.
 
 For the lower bound, choose two radial ratios separated by a small constant times $\min\{1,\gamma^2 c^2\eta/v_*\}$. Choose their speeds so that $\mathcal T$ is the same, first taking an interior speed and then scaling the second speed by the ratio of the two lengths. This stays in the prescribed range for large $\gamma$, since the lengths differ only at second order. Their proper times differ by the difference of their squared lengths divided by the product of $c^2$ and the sum of their proper times. The common coordinate duration and the bound $2v_*\le c/2$ make this difference $O(v_*/c^2)$ times the length difference, so the two proper-time reports may coincide. Any estimator incurs at least half the chosen separation on one of the two pairs. With exact speed available one can use the coordinate clock alone via $\ell=v\mathcal T$. The loss above comes from inferring the speed jointly with length at low speed.
+
+## Length inversion with a noisy normal-overlap calibration {#ou-body-intrinsic-tip-noisy-overlap}
+
+Suppose the true normal angle is allowed to vary in a continuous band $[\epsilon_0,2\epsilon_0]$ around a small scale chosen using the Cayley calibration. Let the positive end overlap $w=\cos^3\epsilon$ and the actual length be reported with errors bounded by $\eta_w$ and $\eta_\ell$. For radial ratio in a fixed compact subinterval of the open admissible range with nonempty interior, the jointly observed deterministic minimax error has order
+
+$$
+\min\{1,\epsilon_0^{-2}\eta_\ell+\epsilon_0^{-3}\eta_w\}.
+$$
+
+The exact smooth arclength has $\partial_t\ell\asymp\epsilon_0^2$ and $\partial_\epsilon\ell\asymp1$ on this band. The overlap derivative satisfies $-\partial_\epsilon w\asymp\epsilon_0$. Clip the reported overlap to its band, invert it for the angle, and use the corresponding exact monotone arclength map. The angle error is $O(\eta_w/\epsilon_0)$, and hence the induced length error is $O(\eta_w/\epsilon_0)$. Inverting the length gives the upper bound, using the interval diameter for large errors.
+
+For the length-noise lower bound, keep the overlap fixed and vary the radial ratio by a sufficiently small constant times $\min\{1,\epsilon_0^{-2}\eta_\ell\}$. For the overlap-noise lower bound, keep the length fixed by the implicit function theorem near the middle of the angle band. The angle then changes with derivative in the ratio of order $\epsilon_0^2$, so the overlap difference is at most a constant times $\epsilon_0^3$ times the ratio difference. Varying the ratio by a sufficiently small constant times $\min\{1,\epsilon_0^{-3}\eta_w\}$ can produce the same joint report. The larger of the two lower bounds matches the sum up to a constant.
+
+At scale $\epsilon_0\asymp\gamma^{-1}$ the overlap readout amplifies noise by order $\gamma^3$, while a directly measured angle amplifies its own noise by order $\gamma^2$. This compares two calibration instruments on a continuous neighborhood. If the ordinate label is supplied exactly, the earlier fixed-calibration inversion applies.
+
+## Rational calibration on a fixed normal great circle {#ou-body-intrinsic-tip-rational-overlap}
+
+For the continuous calibration band of the preceding experiment, require the end normal to be an exact rational unit vector on the great circle in a fixed registered coordinate plane. Let the reported overlap be its inner product with that axis. To keep overlap error at most $\epsilon_0^3\delta$ uniformly across the band for small $\delta>0$, the least worst-case primitive common denominator has order
+
+$$
+\epsilon_0^{-2}\delta^{-2}.
+$$
+
+Indeed write the true end angle as $\theta$, with $\cos\theta=w$ and set $\beta=\cot(\theta/2)$. This inverse half-angle parameter ranges over an interval whose width and endpoints are all of order $\epsilon_0^{-1}$. The overlap is $(\beta^2-1)/(\beta^2+1)$ and its derivative in $\beta$ is of order $\epsilon_0^3$. Thus the required overlap accuracy is equivalent, up to constants, to approximating $\beta$ within $\delta$. For the upper bound, use a rational $q/p$ by rounding $p\beta$, with $p$ of order $\delta^{-1}$. The rational unit vector has coordinates $(q^2-p^2,2pq)/(q^2+p^2)$. Reducing the fraction can only lower the common denominator, so it is at most of order $\epsilon_0^{-2}\delta^{-2}$.
+
+For the lower bound, take an integer in the interior of the parameter interval and choose a target just above it by a sufficiently large constant times $\delta$. Any qualifying approximant is strictly above the integer and within a constant times $\delta$ of it. Since a reduced fraction $q/p$ strictly above an integer is at least $1/p$ away, $p$ is bounded below by a constant times $\delta^{-1}$. Its numerator is of order $p/\epsilon_0$. For a reduced parameter, the three integers $q^2-p^2,2pq,q^2+p^2$ have common factor at most two, so the primitive denominator has the claimed lower bound. For this one-plane encoding the primitive integer squared norm is the square of the denominator. The bound is uniform over the continuous band used for calibration error, while an individual known ordinate may admit a smaller denominator.
