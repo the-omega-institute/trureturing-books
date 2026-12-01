@@ -126,6 +126,19 @@ $$
 
 例如 $u=\log2$ 时，积分遍历全部中点给 $16\log2/15$，固定中点则给 $16(\log2)^2/9$。两种制备的起点、终点和按二次变差计量的原生钟时均相同。读数差异来自中点筛选改变了面积分布。这里按指定的布朗桥概率取相位平均；扩散时长与光在导路上的传播时长分别计量。[莱维的条件面积公式，§1.3](https://digicoll.lib.berkeley.edu/record/112755/files/math_s2_article-14.pdf)
 
+<a id="ou-native-pinned-midpoint-diffusion-axes"></a>
+
+**在哪两个方向标记中点能恢复扩散主轴？** `MODEL` 在[平面随机桥实验](#ou-native-bridge-free-pinned-cut)中，取已标定的扩散时长和增益。原生钟与无条件面积相位给出 $\operatorname{tr}\Sigma$ 和 $d=\det\Sigma$。记 $S=\Sigma^{-1}$、$\tau=\operatorname{tr}S=(\operatorname{tr}\Sigma)/d$，并令 $Q(x)=x^{\mathsf T}Sx$。在物理位置 $x$ 固定中点时，相位的总体均值为正，等于 $C(x)=F(u)^2\exp(-(a-1)Q(x)/h)$，其中 $a=u\coth u>1$。所以 $Q(x)=-h\log(C(x)/F(u)^2)/(a-1)$。
+
+`ARGUED` 在同一物理半径 $L>0$ 处标记 $x=L(\cos\theta,\sin\theta)$。写 $S_{11}=\tau/2+p$、$S_{22}=\tau/2-p$、$S_{12}=q$，就有 $Q(x)/L^2-\tau/2=p\cos(2\theta)+q\sin(2\theta)$。两组等权读数若相隔角 $\beta$，其观测矩阵的奇异值为 $\sqrt{1\pm|\cos(2\beta)|}$。平面等腿直角模板的一条边与直达对角线给出条件数为一的最优方向 $0,\pi/4$，在两条导轨上各取距原点 $L$ 的位置即可。对有限球面原生直角，若两边的端点内积同为 $s\in(0,1)$，直达对角线的端点内积为 $s^2$，则起点处边与对角线的单位切向量内积为 $(s-s^3)/(\sqrt{1-s^2}\sqrt{1-s^4})=s/\sqrt{1+s^2}$。将这两个方位用于切平面实验，实际夹角为 $\beta=\arctan(1/s)$，条件数为 $1/s$，两腿缩短时趋于一。记 $y_\theta=Q(x)/L^2-\tau/2$。平面最优设置直接给出 $p=y_0$、$q=y_{\pi/4}$。取有限球面方位时，$p=y_0$、$q=(y_\beta-y_0\cos(2\beta))/\sin(2\beta)$。两种反演都确定 $\Sigma=d(\tau I-S)$，当本征值不同时也确定主轴。单一方向的读数及已有谱在关于该方向的镜像反射下相同。与之正交的方向只给出原有去迹读数的相反数。例如 $S_{11}=S_{22}=2$、$S_{12}=\pm1$ 的两种矩阵沿任一坐标轴都给出 $Q/L^2=2$，沿正向对角线则分别给出 $3,1$。
+
+若筛选的接受概率为正，只依赖中点位置，并且只接受 $|r-x|\le\delta$ 内的记录，对接受后的总体均值作同样的对数反演，记所得为 $\widehat Q$。它介于圆盘内 $Q(r)$ 的最大值和最小值之间，故 $|\widehat Q-Q(x)|\le\|S\|(2L\delta+\delta^2)$，其中 $\|S\|$ 是最大本征值。完整接受以 $x$ 为圆心的圆孔，则总体偏差满足更强的界
+$$
+-\frac{2(a+1)|Sx|^2}{h}\,\delta^2
+\ \le\ \widehat Q-Q(x)\ \le\ \|S\|\delta^2 .
+$$
+中点密度正比于 $\exp(-Q(r)/h)$。在圆孔中将 $v=r-x$ 与 $-v$ 配对，记 $D=v^{\mathsf T}Sv$、$B=2v^{\mathsf T}Sx$ 及 $J(t)=\int_{|v|\le\delta}e^{-tD/h}\cosh(tB/h)\,dv$。偏差恰为 $-h\log(J(a)/J(1))/(a-1)$。以正的被积函数为权，$J$ 的对数导数是 $-D/h+(B/h)\tanh(tB/h)$ 的加权平均。对 $1\le t\le a$，它介于 $-\|S\|\delta^2/h$ 与 $4t|Sx|^2\delta^2/h^2$ 之间，积分即得上式。主轴未知时可取 $|Sx|\le\|S\|L$。若迹与行列式精确，两处二次型读数的绝对误差都至多为 $E$，则在最优方向上有 $\|\widehat\Sigma-\Sigma\|\le d\sqrt2 E/L^2$。相位总体均值的有限样本估计还会引入抽样误差。
+
 <a id="ou-native-bridge-polygon-area-spectrum"></a>
 
 **只保存有限个路径切片，从第几帧起能看到有向面积？** 对[布朗桥的面积相位](#ou-native-brownian-bridge-area)，在 $n$ 个等长时段的端点保留位置，将相邻位置用直线连接。$n$ 段闭路有 $n-1$ 个内部观测时刻。把协方差白化为单位矩阵，有向面积的频率变为 $\lambda=|g\gamma|\sqrt{\det\Sigma}$。写 $z=\lambda T/2$、$h=T/n$。这份多边形记录的平均相位为
