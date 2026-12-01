@@ -708,6 +708,20 @@ An interval reading yields a set of candidates. If its lower endpoint is $\ell>0
 
 For example, the closest competitor to $n=8$ in this one-coefficient experiment is the prime $719$. The gap is about $0.00049659700189046$. With an absolute error of either sign, the sharp radius for distinguishing $8$ from all other labels is half the gap, about $0.00024829850094523$. Below it the nearest coefficient identifies $8$ correctly. At equality the midpoint is attainable from either label. Beyond $1024$ the envelope is already below $0.434$, while $B(8)>0.490$. Enumerating the $198$ prime powers from $2$ to $1024$ and including the zero coefficient gives a gap greater than $0.0013895$ for every competitor except $719$. To reproduce the comparison with rational intervals, write $p=2^kx$ with $1\le x<2$ and set $z=(x-1)/(x+1)$. Use the first $18$ terms of $\log x=2\sum_{j\ge0}z^{2j+1}/(2j+1)$. The tail is at most $2z^{37}/(37(1-z^2))$. Apply the same expansion at $x=2$ for $\log2$, and bound $10^{20}\sqrt n$ between consecutive integers. At finite height the error allowance must cover truncation bias. Observing coefficients on other routes can further restrict the candidates.
 
+<a id="ou-native-joint-prime-clock"></a>
+
+**How much error can a second optical path tolerate in the same observation?** `ARGUED` In the [single-route identification example](#ou-native-prime-clock-label), take $X=e^u=2$. The ideal coefficients in route order $2,3,\sqrt2$ are $V(2)=(\log2,\log2/\sqrt2,0)$. Give each coefficient a separate absolute error allowance $\eta$, with all combinations in the error box admissible. If both integer routes have positive coefficients, $X^2$ and $X^3$ are prime powers. The identity $(X^2)^3=(X^3)^2$ and unique factorization give $X=m=p^k$, an integer prime power. Then
+$$
+b_2=\frac{2\log p}{m},\qquad b_3=\frac{2\log p}{m^{3/2}},\qquad u=2\log(b_2/b_3).
+$$
+The Gelfond–Schneider theorem makes $m^{\sqrt2}$ transcendental, so the third coefficient vanishes. Taking the ratio cancels $\log p$.
+
+Among all other central scales, $X=3$ gives the closest vector to $V(2)$ in maximum coordinate distance. If either integer-route signal vanishes, the discrepancy is at least $\log2/\sqrt2$. With both signals present and $m\ge4$, we have $b_3\le2\log m/m^{3/2}\le\log4/4$, since the envelope decreases on this range. The remaining candidate $m=3$ gives absolute discrepancies of about $0.0392610$ and $0.0672730$ in the two coordinates. Thus the sharp error radius for identifying $X=2$ is
+$$
+\eta_*=\frac12\left(\frac{\log2}{\sqrt2}-\frac{2\log3}{3\sqrt3}\right)\simeq0.0336365 .
+$$
+For $\eta<\eta_*$ the target box is disjoint from every competitor's box. At equality the midpoint of $V(2)$ and $V(3)$ is compatible with both. The radius is about $135.47$ times the allowance using $b_3$ alone in this example. For an actual detuning scan, propagate measurement and finite-height errors into the coefficients first. Sharpness here refers to the resulting model with independently variable coefficient errors.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
