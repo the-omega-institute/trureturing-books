@@ -123,13 +123,9 @@ By continuity and the central equality-frame characterization, every maximizing 
 
 `ARGUED` Even when fiber length varies over the base, one native gate can test whether the three-dimensional timing metric is round. Fix the preceding base scale $a$ and the standard Hopf horizontal distribution. Replace the vertical scale $b$ by $f(H(q))>0$ for a smooth function on the base, where $H(q)=qi\bar q$. For a native gate $F(q)=Lq\bar R$, its differential acts in body coordinates by $u\mapsto Ru\bar R$. On each of the $64$ native gates, $Ri\bar R$ is one of $\pm j,\pm k$. The rotation thus takes the source vertical axis to a target horizontal axis and one source horizontal axis to the target vertical axis.
 
-At $q$ the three metric singular values of the differential, in no prescribed order, are $a/f(H(q)),\, f(H(F(q)))/a,\,1$. The remaining matched axes are horizontal at both ends. Let $C_F$ be the least constant for which every piecewise smooth curve $\sigma$ satisfies $C_F^{-1}\ell(\sigma)\le\ell(F\sigma)\le C_F\ell(\sigma)$. Since $F$ is bijective and $H$ is onto, integrating the three stretch bounds and testing shrinking arcs in extremal directions gives
+At $q$ the source fiber direction is stretched by $a/f(H(q))$, the horizontal direction sent to the target fiber by $f(H(F(q)))/a$, and the remaining horizontal direction by $1$. Let $C_F$ be the least constant such that $C_F^{-1}\ell(\sigma)\le\ell(F\sigma)\le C_F\ell(\sigma)$ for every piecewise smooth curve $\sigma$. Integrating along the curve gives the upper bound. Both $H$ and $H\circ F$ are onto, so shrinking probe arcs approach the stretch factors at the largest and smallest fiber scales. Thus $C_F=\max\{(\max f)/a,\,a/(\min f)\}$.
 
-$$
-C_F=\max\!\left\{\frac{\max f}{a},\,\frac{a}{\min f}\right\}.
-$$
-
-Thus any one native gate that preserves timing to within a factor $C$ on all inputs and arbitrarily short arcs gives $a/C\le f\le Ca$ everywhere on the base. Conversely, this bound gives the same length bound for every native gate. Exact length preservation for one gate on all curves already forces $f\equiv a$. A closed loop tested at a single base point can measure the fiber scale there. The global criterion requires varying the input and probe direction.
+A single gate preserves timing within a factor $C$ at every starting point, for arbitrarily short probe arcs in every tangent direction, exactly when $a/C\le f\le Ca$ on the entire base. Under this condition all native gates satisfy the same length bound. In particular, one gate preserving length everywhere forces $f\equiv a$. The vertical half of the mixed circuit above can resolve the fiber scale at its starting base point. The global test also requires varying the starting point and probe direction.
 
 ## Shrinking a three-gate circuit {#ou-fiber-clock-shrinking}
 
@@ -316,6 +312,12 @@ A native word that must preserve the Hopf reading pointwise for all inputs has c
 
 If the detector instead averages the signed output vectors over a random choice of words, the smallest operator error is $(\cos a+\sin a-1)/\sqrt2$. Every Hurwitz output $(w,x,y,z)$ of input $1$ satisfies $w+x\le1$. The perpendicular projection of the target onto $w+x=1$ lies on the edge from $1$ to $i$. Mixing the two corresponding right multiplications realizes that projection with the same error for every unit input. A detector that divides the averaged vector by its norm can even reproduce the target direction exactly on every input. Choose the two words with probabilities proportional to $\cos a$ and $\sin a$. The retained norm is then $1/(\cos a+\sin a)$, the greatest possible when the mean must point in the exact target direction for input $1$. Recording this norm distinguishes directional agreement from exact action on each spinor.
 
+### Approximating a fiber phase with native words under Hopf observation {#ou-fiber-phase-hopf-direction-errors}
+
+The single-word and randomized simulations above read signed spinors. Here the target is still right multiplication $T_a$, and each record yields a Hopf direction. The input is uniform over the $24$ Hurwitz spinors, and the word is sampled independently.
+
+The numerical example below uses the [four-center preparation in Chapter 14](ch14-624-channels-and-memory-rank.md). The short-time error uses its [real-part cusp](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) and [signed slope](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-paired-ordinate-sine-derivative).
+
 `MODEL` Averaging the Hopf directions on individual records gives another test of an attempted continuous fiber phase. Use all $24$ Hurwitz input spinors $q$ equally often, with a random native word $W$ chosen independently of the input. Write $h_n(q)=qn\bar q$. Record two correlations,
 
 $$
@@ -345,6 +347,10 @@ For a fixed nonzero ordinate $\gamma$, $F(t)=e^{i\gamma t}$ has $u/b\to0$. The o
 `ARGUED` For the input-frame average used above, how many different native preparations are necessary? Overall spinor sign does not change its rotation, so combine antipodal inputs from the $24$ Hurwitz units into $12$ rays. Suppose the average of $R_q^T M R_q$ is required to equal $(\operatorname{tr} M)I_3/3$ for every real matrix $M$. Then **every one of the twelve rays must have weight $1/12$**. Each ray acts on coordinates by one of three cyclic permutations with one of four sign patterns of product $1$. The tests on diagonal matrix units require total weight $1/3$ in each permutation. For an off-diagonal matrix unit each permutation contributes to its own entry. Its sign is a product of two signs, equal to the third sign. The tests therefore require three vanishing weighted sign sums in each permutation. Inverting these sums together with the total weight gives four equal probabilities within that permutation.
 
 This calibration has a sharp finite tolerance. If every matrix-unit test is accurate to $\eta$ in each entry, every ray probability differs from $1/12$ by at most $\eta$. Indeed each probability is one quarter of the permutation weight plus its three appropriately signed sums, all four terms enclosed to accuracy $\eta$. Omitting one ray therefore costs at least $1/12$ in some tested entry. The bound is attained by leaving the other three weights in its permutation unchanged and distributing the missing mass equally among the eight rays of the other two permutations. This minimum concerns a single distribution that calibrates the entire conjugation average.
+
+### Calibration on real spinor rays {#ou-fiber-real-spinor-ray-calibration}
+
+[Calibration on real spinor rays](appendix-a-native-frame-return-tests.md#ou-return-real-spinor-ray-calibration).
 
 ## Recovering a relative phase through a hidden native word {#ou-fiber-hidden-native-phase}
 
@@ -538,7 +544,9 @@ hidden stationary age, finite records and unbounded elapsed time.
 
 Raw-clock histories concern the persistent spectral mark along one random path. The next experiment uses fresh copies of one calibrated input and known continuations to identify an unknown gate action.
 
-<a id="ou-four-projective-continuation-readings"></a>[Identifying a gate action from four scalar readings](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings).
+<a id="ou-fiber-timed-native-corner-probe"></a>[Shutter timing for one intermediate Hopf reading](appendix-a-native-gate-calibration-and-clocks.md#ou-native-path-shutter-corner-probe).
+
+<a id="ou-four-projective-continuation-readings"></a>[Identifying a gate action from four scalar readings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings).
 
 ## How do three native right-corner phases determine one Hopf axis? {#ou-fiber-three-scale-corner-axis}
 
@@ -756,7 +764,7 @@ If every cosine in the complete reported spectrum is within $\eta$ of its sorted
 
 A single right join can give exactly the same passage bits as the identity. Divide the three norm-$25$ quaternions $25,\ 20+15i,\ 16+12i+15j$ by $25$ to obtain $x,y,z$ on round unit $S^3$. The two short legs and the direct arc have overlaps $u=v=4/5$ and $w=16/25=uv$. The join is orthogonal and the two logarithmic book clocks both read $-K_0\log(16/25)$. The Gram formula gives a transport fidelity loss of $1/82$. In the common left-trivialized frame, folded transport followed by inverse direct transport has rotor proportional to $9+k$. Align that frame's $i,j,k$ with the three coordinate axes of the gate cube and use the relative rotor $X=(9+k)/\sqrt{82}$ as the gate seed. Compare it with the seed $X=1$. Their nearest-node angles are $\tau=2\arctan(1/9)$ and zero. For the former seed all eight self-match cosines are $121/123$, and every other turn is at least $\gamma-\tau$. Fix $\delta=\arccos(49/50)$. Since $121/123>49/50$ and $\tau,\delta<\delta_0<\gamma/2$, both seeds pass exactly the eight labels with $u_a=-u_b$. [Gram formula for direct and folded transport](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit-transport)
 
-The labelled passage bits coincide, so the acceptance probabilities are exactly equal under any shared address weights. The frozen critical-line theorem [@thm-ou-ch03-imported-rh] puts all nontrivial zeros on the critical line. Fixing the seed and tolerance before sampling zeros with analytic multiplicity gives the existing depth-one weight $(1+O(1/\log T))/64$ per label, with $T$ now the zero-height cutoff. The recovered $\tau$ is an $\mathrm{SO}(3)$ angle. The geodesic distance on unit $S^3$ to the closer of the two lifts of the nearest node is $\tau/2$. The radius of the planar S-divider arc has its own length calibration. Applying this comparison to routes with one or two right joins on the minimal arc body requires corresponding paths and endpoint frames in the body's actual metric and connection. Converting the book reading to physical elapsed time also requires a speed law and clock calibration along those paths. [Six-prime law for fixed gate words](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words) · [Routes with one and two right turns](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram) · [Connection on the actual body boundary](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)
+The labelled passage bits coincide, so the acceptance probabilities are exactly equal under any shared address weights. The frozen critical-line theorem [@thm-ou-ch03-imported-rh] puts all nontrivial zeros on the critical line. Fixing the seed and tolerance before sampling zeros with analytic multiplicity gives the existing depth-one weight $(1+O(1/\log T))/64$ per label, with $T$ now the zero-height cutoff. The recovered $\tau$ is an $\mathrm{SO}(3)$ angle. The geodesic distance on unit $S^3$ to the closer of the two lifts of the nearest node is $\tau/2$. The radius of the planar S-divider arc has its own length calibration. On the actual arc body, the registered waist comparison gives an equal-time example with one and two right joins. [Six-prime law for fixed gate words](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words) · [Routes with one and two right turns](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram) · [Connection on the actual body boundary](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport) · [Waist routes on the actual boundary](appendix-a-arc-body-transport.md#ou-waist-one-two-right-joins)
 
 ### Can dot products from several axes recover the sign? {#ou-fiber-scalar-triad}
 
@@ -772,7 +780,7 @@ Give the unit needles positive weights $a_n>0$ summing to $1$, and put $D=\sum_n
 
 Each needle measures the return dot product in a chosen direction. With the eight labelled native readings also available, one additional needle can distinguish loop rotations that give the same native readings. The admissible angular error depends on whether the two routes share a mounting or use separate mountings. [Choice and mounting tolerance of the ninth probe](appendix-a-arc-body-transport.md#ou-native-tangent-probe-calibration)
 
-At a calibrated relative half-angle $0<c\le\pi/6$, do matching readings in a few directions determine the whole directional response? Use the [common clock for two orthogonal-axis rotations](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock). Write the endpoint of the two-leg route as $q=e^{dU}$, where each leg has length $a$ and $d=\arccos(\cos^2a)$. The direct route follows the resultant axis to $p=e^{2aU}$. At the same speed both routes cover length $2a$ in the same time. As $a$ increases from zero to $\pi/4$, the relative half-angle $c=2a-d$ increases strictly from zero to $\pi/6$. Rotating both paths together changes their relative axis while preserving the clock and $c$. The probe frame stays fixed when comparing these preparations.
+At a calibrated relative half-angle $0<c\le\pi/6$, do matching readings in a few directions determine the whole directional response? Use the [common clock for two orthogonal-axis rotations](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-native-orthogonal-turn-clock). Write the endpoint of the two-leg route as $q=e^{dU}$, where each leg has length $a$ and $d=\arccos(\cos^2a)$. The direct route follows the resultant axis to $p=e^{2aU}$. At the same speed both routes cover length $2a$ in the same time. As $a$ increases from zero to $\pi/4$, the relative half-angle $c=2a-d$ increases strictly from zero to $\pi/6$. Rotating both paths together changes their relative axis while preserving the clock and $c$. The probe frame stays fixed when comparing these preparations.
 
 `ARGUED` Write $\bar p q=\cos c+\sin c\,u$ for a unit imaginary axis $u$. Set $P=uu^\mathsf T$ and $g=2\sin^2c$. Then $d_n=1-g+g\,n^\mathsf T P n$. The whole directional response determines the projector $P$, hence the unoriented axis. When the relative axes are $i$ and $j$, all four body-diagonal needles give $1-2g/3$ in both preparations. The reading along $i$ is $1$ in the first and $1-g$ in the second.
 
@@ -783,6 +791,8 @@ Normalize $(1,1,1),(1,-1,1),(-1,1,1),(7,1,5)$ to obtain four needles. The first 
 For the four-needle design, the row Gram matrix is $G_{rs}=(n_r\cdot n_s)^2-1/3$. Substitution gives $G-I/16$ positive definite, so the smallest singular value of $A_N$ on the orthogonal complement of $K$ exceeds $1/4$. For a difference $D=P-P'$ of two fixed-axis projectors, $|\langle D,K\rangle|=3|D_{33}|\le3\|D\|_{\rm F}/\sqrt2$ and $\|K\|_{\rm F}=\sqrt6$. The distance of $D$ from the kernel is therefore at least $\|D\|_{\rm F}/2$. If the Euclidean distance between two four-needle reports is $\delta$, the projectors differ by at most $8\delta/g$ in Frobenius norm and readings in any additional direction differ by at most $4\sqrt2\,\delta$. If the axis can vary randomly and only means are retained, the four readings coincide for a fixed $k$ axis and a preparation choosing $i$ and $j$ with equal probability. The second moments differ by $-K/2$. The readings along $k$ differ by $g$.
 
 `MODEL` Take the certified nontrivial zero with positive ordinate $\gamma$ near $14.134725$. The frozen Riemann Hypothesis theorem gives $\rho=1/2+i\gamma$. Calibrate the relative half-angle with the square root of the Cayley phase $(\rho-1)/\rho$ having positive real part. This gives $c=\arctan(1/(2\gamma))$ and $g=2/(4\gamma^2+1)$. The two equal-clock preparations still agree exactly on the four body diagonals. The omitted coordinate needle distinguishes them by between $0.00249$ and $0.00250$. Using the zero label as an angle is a specified instrument calibration. [Certified height window](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings) · [Frozen Riemann Hypothesis theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+When the mounting persists across coherent calls, [return discrimination at an unknown height](appendix-a-two-shape-tangent-clocks.md#ou-untagged-coherent-hopf-returns) quantifies how many calls distinguish the direct route from the broken route.
 
 Now fix the reference preparation $p=1$, observe every needle's dot product continuously, and calibrate the positive sign of $w$ at the start. On $-1<t<1$ put $b(t)=e^{-1/t^2}$, with $b(0)=0$. Use $q=w+\sqrt{1-w^2}\,i$ for both paths. The first has $w=b(t)$ throughout. The second takes $b(t)$ for $t\le0$ and $-b(t)$ for $t>0$. Both paths are smooth and give identical dot products on every needle at every time, yet their signed scores $(1+w)/2$ differ for $t>0$. If $w$ is additionally real analytic on a connected time interval and its sign is calibrated at a nonzero reading, the identity theorem gives a unique continuation of the sign along the path. Applying that restriction to an instrument requires independent evidence.
 
@@ -977,18 +987,11 @@ See [Boundary registration and native stationary observations](appendix-a-actual
 
 See [Geometric reflection and native path pairings](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection).
 
-## The actual boundary transport of a short orthogonal pair {#ou-actual-body-holonomy}
+## Normal transport on the actual boundary
 
-See [The actual boundary transport of a short orthogonal pair](appendix-a-actual-body-transport.md#ou-actual-body-holonomy).
+For a direct and a folded path with the same starting point, compare boundary transport, its rotor representation, the clock reading, and the Gram deficit.
 
-## Bilateral rational rotors for the actual normal connection {#ou-body-normal-bilateral-rotor}
-
-See [Bilateral rational rotors for the actual normal connection](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor).
-
-## Exact right-join normal clocks on actual arc paths {#ou-body-normal-right-join}
-
-See [Exact right-join normal clocks on actual arc paths](appendix-a-actual-body-transport.md#ou-body-normal-right-join).
-
-## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
-
-See [The Gram determinant measures direct and folded tangent transport](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit).
+- <a id="ou-actual-body-holonomy"></a>[The actual boundary transport of a short orthogonal pair](appendix-a-actual-body-transport.md#ou-actual-body-holonomy)
+- <a id="ou-body-normal-bilateral-rotor"></a>[Bilateral rational rotors for the actual normal connection](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor)
+- <a id="ou-body-normal-right-join"></a>[Exact right-join normal clocks on actual arc paths](appendix-a-actual-body-transport.md#ou-body-normal-right-join)
+- <a id="ou-s3-transport-gram-deficit"></a>[The Gram determinant measures direct and folded tangent transport](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)

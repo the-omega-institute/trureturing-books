@@ -419,6 +419,133 @@ concerns continuous paths and cannot be applied directly to these jump paths.
 Classical RH remains the proved input [@thm-ou-ch03-imported-rh]; these probability deductions for the specified native process
 add neither a physical identification nor a new Lean-verified statement.
 
+<a id="ou-native-registered-body-reflection-detail"></a>
+
+**Reversal and a negative two-time pairing on the actual registered body.** `ARGUED`
+Collapsing the future tip hides some instructions. Does it also hide the obstruction to ordinary elapsed-time reversal?
+The following exact conclusions answer this for the same process.
+Use the [actual full-imaginary-space boundary and geometric dependencies](appendix-a-actual-body-transport.md#ou-boundary-body-reflection-dependencies),
+and put $Y(t)=\rho(X(t))\in K$, $P_\alpha^Y=\rho_*P_\alpha$, with registration applied pointwise to paths.
+Retain the original 64 addresses, multiplicities, strict signed guard $0<u<1$, raw duration $\tau=-\log u$,
+finite strictly positive weights (Borel on the real carrier), one finite persistent mark $z=\kappa\lambda$ per path,
+and the original conditional instruction composition.
+Allow $\kappa=0$, any component probability $\alpha$ with orbit/mark correlations, hidden marks,
+no uniform duration floor and $J_\alpha=\infty$.
+The rational-unit preparation and the separately specified real/Haar preparations use this argument on their respective carriers;
+no rational preparation on other square classes is added.
+Reflection is still ordinary time reflection $\Theta Y(t)=Y((-t)-)$, without geometric $F$.
+With the same $e_\alpha=\alpha\{i:O\subset\mathcal E\}$,
+
+$$
+P_\alpha^Y=\Theta_*P_\alpha^Y\ \Longleftrightarrow\ e_\alpha=1,
+\qquad
+\|P_\alpha^Y-\Theta_*P_\alpha^Y\|_{\mathrm{TV}}=1-e_\alpha,
+\quad \|P-Q\|_{\mathrm{TV}}=\sup_B|P(B)-Q(B)|.
+$$
+
+Moreover, for every $\alpha$ and every $T>0$ there are distinct $s,t\in(0,T)$,
+a real polynomial $p$ of the actual ambient coordinates $(U,W_1,W_2,W_3)$ and a real number $c$ such that
+
+$$
+F=p(Y_s)-c\,p(Y_t),\qquad
+Q_\alpha^Y(F):=\mathbb E_{P_\alpha^Y}[\overline{F(\Theta Y)}F(Y)]<0.
+$$
+
+We prove the complete-path event and finite-cylinder statements separately.
+
+**A path event reading only uncollapsed intervals.** Define $\mathscr S_K$ as follows.
+For every complete maximal constant interval whose current body state is $b\ne C$ and whose next body state is $c\ne C$,
+its length must equal $\tau(\rho^{-1}b,\rho^{-1}c)=-\log|q_b\cdot q_c|$, using unit ray representatives.
+On these intervals of the forward process, the neighboring preimages form an already legal edge;
+the absolute value decodes its positive overlap and admits no negative-overlap edge.
+The event puts no condition on lengths of $C$ intervals: one such interval can merge several invisible instructions within the tip.
+Uncollapsed fibers are singletons and a legal edge changes its complete ray.
+Thus every tested uncollapsed interval is exactly one raw source-holding interval, and $P_\alpha^Y(\mathscr S_K)=1$.
+
+This is a body-path measurable event. Every compact window has finitely many raw jumps and hence finitely many visible jumps.
+Every nonempty constant open interval contains a rational time; rational readings recover its endpoints, length and successor
+by rational suprema and infima. For example, for rational $r$ inside it, the right endpoint is the supremum of those rational $a>r$
+for which $Y(v)=Y(r)$ at every $v\in[r,a)\cap\mathbb Q$; use the analogous formula on the left.
+Limits of rational readings after the right endpoint give its successor.
+Enumeration by rational times, with duplicates removed, recovers all complete intervals.
+These operations and the uncollapsed inverse are Borel, so imposing the displayed equalities on all such intervals is measurable.
+Incomplete or infinite intervals are not tested. Under the stipulated component laws, finite-chain irreducibility
+gives recurrent visits to uncollapsed points, so a run of hidden instructions within the tip also terminates almost surely.
+
+On every nonexceptional component, the uncollapsed path $Ly\to Lq\to Lz$ proved in the body page recurs almost surely,
+with $\tau(Ly,Lq)\ne\tau(Lq,Lz)$.
+The forward central interval holds $\rho(Lq)$ for length $\tau(Lq,Lz)$.
+After reversal its successor is $\rho(Ly)$, so $\mathscr S_K$ requires the different length $\tau(Lq,Ly)$.
+Consequently $\Theta_*P_i^Y(\mathscr S_K)=0$.
+On $\mathcal E$, the existing full-ray reversal proof gives the reversible stationary law of constant duration $\ell=\log2$.
+Pointwise deterministic registration preserves its reversal invariance, including when tip intervals merge.
+Thus $\Theta_*P_\alpha^Y(\mathscr S_K)=e_\alpha$.
+This event gives the total variation lower bound $1-e_\alpha$.
+The common reversible exceptional submeasure of mass $e_\alpha$ gives the matching upper bound and the stated equivalence.
+The event reads no mark, orbit label, address or direction within the tip; arbitrary hidden-component mixtures cannot cancel the obstruction.
+
+**Localizing a body reading in the original preparation.** Retain $\delta(O)=\min T_O>0$ and
+$B_n=\{O:\delta(O)\ge1/n\}$ from the full-ray proof.
+The finite legal-overlap formulas make these Borel orbit invariants, and $B_n$ increases to all orbits.
+Choose $\alpha(B_n)>0$, put $\epsilon=1/n$, use the continuous body reading $k$ above, and define
+
+$$
+h(b)=\begin{cases}
+1_{B_n}(O(\rho^{-1}b))\,k(b),&b\ne C,\\
+0,&b=C.
+\end{cases}
+$$
+
+This is a bounded Borel body reading. Since $k(C)=0$, its pullback is exactly
+$1_{B_n}(O(x))k(\rho x)$ on every ray, including inputs from different orbits registered at the same tip.
+It vanishes along the whole path in every unselected component, without changing or conditioning the physical preparation.
+In the epoch expressions below, abbreviate $k(\rho x)$ to $k(x)$.
+For selected components and $0\le u<\epsilon$, the preceding stationary phase calculation crosses at most one raw instruction and gives
+
+$$
+\begin{aligned}
+R_h(u)&=\mathbb E[h(Y_0)h(Y_u)]=A-bu,\\
+A&=\int_{B_n}\pi_O(k^2)\,\alpha(di)>0,\\
+b&=\int_{B_n}\frac{\mathbb E_{Q_i}(k(x_1)-k(x_0))^2}{2m_i}\,\alpha(di)>0.
+\end{aligned}
+$$
+
+Strict positivity follows from the positive edge energy of $k$ on every orbit.
+The bounds $0\le k\le1$ and $m_i\ge\epsilon$ give $b\le1/(2\epsilon)<\infty$.
+An invisible tip-to-tip edge contributes zero increment; a merged body interval is never substituted for one raw instruction.
+Only bounded local intensity is integrated, even if the global intensity diverges.
+In any $(0,T)$ choose distinct sufficiently small positive $s,t$ with $2\max(s,t)<\epsilon$ and $A-2bt>0$.
+Stationarity gives reflection determinant $-b^2(s-t)^2$, so $c=(A-b(s+t))/(A-2bt)$ yields
+
+$$
+Q_\alpha^Y\bigl(h(Y_s)-c h(Y_t)\bigr)
+=-\frac{b^2(s-t)^2}{A-2bt}<0.
+$$
+
+Finally replace this actual body reading by a coordinate polynomial.
+The time-cut marginal $\mu_K$ is a Borel probability on compact $K$, including for rational-unit-supported preparations.
+Continuous real functions are dense in $L^2(\mu_K)$.
+Ambient coordinates separate points of $K$ and their algebra contains constants, so Stone–Weierstrass makes coordinate polynomials
+uniformly dense in the continuous functions.
+Take real polynomials $p_j\to h$ in this $L^2$ space, and put $F_j=p_j(Y_s)-c p_j(Y_t)$.
+Stationarity bounds the error on each of the forward and reflected sides by $(1+|c|)\|p_j-h\|_2$.
+Cauchy–Schwarz bounds $Q(F_j)-Q(F)$ by these errors times a sum of bounded $L^2$ norms.
+Hence $Q(F_j)\to Q(F)<0$, and some finite-degree polynomial supplies the required witness.
+The degree, test times and negative magnitude may depend on $\alpha$; there is no uniform experimental resolution or degree bound here.
+
+On the rational Hurwitz exception, the original $h_H$ is exactly the past-tip indicator, since that tip has preimage $[1]$ alone.
+Thus the existing explicit value $Q(4h_H(Y_{\ell/8})-5h_H(Y_{\ell/4}))=-e_H/24$ holds unchanged.
+Other square classes in the real exception are covered by the general $k$ argument, including invisible tip-to-tip edges.
+The original three rational preparations retain their stated $e$ and $1-e$ formulas.
+The three real Haar suspensions still have $e=0$, so their complete forward and reversed body path laws are mutually singular.
+This infinite-path statement asserts neither singularity in every finite window or sparse sampling nor a finite-record discrimination rate.
+If $e<1$, rational-time cylinders generate the path measurable structure, so some finite deterministic-time body cylinder law fails reversal invariance.
+The determinant vanishes for a chosen zero-edge-energy reading or $s=t$;
+the algebra of readings constant along paths still has $Q(F)=\mathbb E|F|^2$.
+The full body algebra always contains the positive-energy reading constructed above and fails ordinary OS positivity even when $e=1$.
+These are written deductions on the existing `MODEL`; classical RH remains the proved frozen input [@thm-ou-ch03-imported-rh].
+The [four zero-fit physical derivations](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-4) remain at $0/4$.
+
 **Which filters of the actual elapsed arc clock preserve positivity?** Keep a symmetric nonnegative edge kernel $A$ on a finite state space and symmetric positive edge durations $\tau_{xy}$. For a real function $f$ on positive elapsed times, form the unnormalized two-instruction kernel
 
 $$

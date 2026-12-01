@@ -158,11 +158,25 @@ Dividing by $t$ gives the limit $8\sqrt2\sin^2(\lambda S/(16K))$. Taking $\lambd
 
 `ARGUED` Every pair in the class of $576$ has the same rational angular restriction as the gates $30030,14$. The $24$ proper rotations of the cube permute transitively the $24$ ordered pairs of vertices at distance $2$. A rotation fixing one vertex cyclically permutes its three distance-$2$ neighbors. Choose the left and right rotations independently to carry the reference pair of trigrams to the prescribed ones. If their unit quaternion lifts are $p,r$, the isometry $q\mapsto pq\bar r$ intertwines both gates and preserves the three sphere distances. The coordinate quarter turns have lifts proportional to $1+i$ and $1+j$ and generate the cube rotations, so the isometry and its inverse preserve rational projective inputs. For the $64$ repetitions, the right corner requires angular length $\pi/2$. Thus throughout all $640$ pairs, every nondegenerate exact right turn with equal legs and rational projective input has common leg length strictly greater than $\arccos(1/3)$. The hypothesis on the product is equality on every spinor. Equality at a single chosen input or after Hopf projection gives a different condition.
 
+`ARGUED` Two nonparallel oriented Hopf axes at the endpoint erase the common sign. Comparing these readings on all inputs gives $384$ further two-gate words with a unique native single-gate match, each satisfying $GF=-H$. The left and right Hamming distances are $(2,0)$ or $(0,2)$. Distance $0$ gives the negative of a native factor, while distance $2$ gives a positive native factor. Each case has $24\cdot8$ ordered pairs.
+
+On the unit spinor sphere modulo sign, the short-arc angle is $\arccos|x\cdot y|$. Among these $384$ words, the shortest common leg of a nondegenerate equal-leg right turn is $\arccos((1+X_*)/4)\simeq0.877733$ radians, where $X_*$ is the root of $X^3-5X^2+51X-71=0$ in $(1,\sqrt{3})$. Independent left and right cube rotations and quaternion conjugation reduce all these ordered pairs to address $1$ followed by $6$, with single-gate address $3003$. Equal legs require signed overlaps that are equal or opposite.
+
+For the reference word, take $t=q(-i-j-k)\bar q$. The leg overlaps are $(1-t_i-t_j-t_k)/4$ and $(1-t_i+t_j+t_k)/4$, and the signed start-to-end overlap is $(-1-t_i+t_j-t_k)/4$. When the signed leg overlaps agree, write $t=(-X,Y/\sqrt2,-Y/\sqrt2)$, so $X^2+Y^2=3$ and $s=(1+X)/4$. Perpendicular tangents at the corner require a start-to-end overlap of $s^2$, giving $4\sqrt2Y=X^2-2X+5$. Squaring gives $(X+1)(X^3-5X^2+51X-71)=0$. The cubic is strictly increasing and takes opposite signs at $1$ and $\sqrt3$. The positive choice of $Y$ satisfies the unsquared equation, so the root realizes a right turn. The other root $X=-1$ gives $s=0$. If the leg overlaps are opposite, then $t_i=1$. With $U=t_j-t_k$, the start-to-end overlap minus the product of the leg overlaps is $-(U-2)^2/16$. Its vanishing again makes both leg overlaps zero. The other possible common leg angle is therefore $\pi/2$. A rational projective input gives rational $X$. The cubic has no rational root, so $\pi/2$ is the only angle for those preparations.
+
+The bound is also attained with a preparation on the Clifford torus. A quarter turn of the left frame about $k$ gives the word $2,3$ and the single gate $1001$. The target vector becomes $t'=(-Y/\sqrt2,-X_*,-Y/\sqrt2)$. Choose a unit vector $u$ in $i^\perp$ with $u\cdot t'=-1$. The projection of $t'$ into that plane has length greater than $1$, so this is possible. The preparation rotation sends $i$ to $u$ and $(-i-j-k)/\sqrt3$ to $t'/\sqrt3$. The vector pairs have the same Gram matrix and both span a plane, so the map extends to a proper rotation. Either unit spinor lift has $i\cdot(qi\bar q)=0$, placing it on the Clifford torus.
+
+The endpoint readouts agree. At the same constant speed $v$, the broken route takes $2a/v$ and the direct route takes $\arccos(\cos^2a)/v$. Their difference strictly increases with the common leg angle $a\in(0,\pi/2]$ and has minimum approximately $0.605139/v$ at the preparation just constructed. The clock measures shortest arcs in the sign quotient. The torus condition applies to the initial state. A quarter-circle example uses only half-units. Starting at $(1+i-j-k)/2$, gates $1,6$ give $(1-i-j+k)/2$ and $(1+i+j+k)/2$, in that order. Gate $3003$ gives the antipode of the last state. The three states of the broken route are pairwise orthogonal, so the respective times are $\pi/v$ and $\pi/(2v)$.
+
 **How a repeated gate moves between ticks.** `MODEL` Run the left and right rotors of a native gate from the identity to their positive-real representatives at constant angular rates within one tick. Write the rotors as $e^{\pi e/3},e^{\pi f/3}$ for unit pure imaginary quaternions $e,f$. Set $U(\phi)q=e^{\phi e/2}q e^{-\phi f/2}$ and $\theta=2\pi/3$. The inverse of $F=U(\theta)$ is another native gate, and $F^{-1}=F^2$. In a repetition each tick takes half the total time $T$. At time $tT$ the paths are $U(-\theta t)x$ and $U(2\theta t)x$. The repetition continues along the same circle across the tick boundary. The right angle above belongs to the short great-circle arcs between gate endpoints. The pulses here traverse a small circle, with the repeated gate running at twice the speed of the single gate. The Taiji S-arc and outer semicircle can share a clock at the same speed because their lengths agree. Here separate speed settings make the external clocks agree. [The Taiji S-arc constant-rate law](https://github.com/the-omega-institute/trureturing-books/blob/233ff1a0bf2e1174a98c7ea444cc83d6c22c5e1e/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L75)
 
 `ARGUED` The map $U(\phi)$ fixes the plane $eq=qf$ and rotates the orthogonal plane $eq=-qf$ through $\phi$. If the three gate endpoints $x,Fx,F^2x$ are pairwise orthogonal, the squared norm of $x$ in the rotating plane is $m=2/3$, since $\langle x,Fx\rangle=1-m+m\cos(2\pi/3)=0$. The signed inner product of the two paths at equal times is therefore $c(t)=(1+2\cos(2\pi t))/3$. At a chosen exposure time, select unit axes $n,u$ in advance and take one reading $u\cdot(qn\bar q)$. Its largest gap between the paths is $2\sqrt{1-c(t)^2}$. The relative spinor turns the Hopf direction through at most $2\arccos|c(t)|$. Pointing the probe perpendicular to the relative rotation axis and reading along the difference of the two outputs attains the bound. The midpoint gap is $4\sqrt2/3$, and only $t=1/3,2/3$ reach $2$. With exact preparation and timing, the two reports are disjoint at an optimal exposure when each absolute reading error is below $1$. At error $1$ both can report zero.
 
 `CERT` For the Clifford divider input $x=(1,1,1,-1)/2$, the word $(1,1)$ and gate $30030$ both end at $(1,-1,1,1)/2$. At $T/3$ the common known change of frame $U(\theta/3)$ cancels the single gate's phase, leaving $x$ and $Fx=(1,1,-1,1)/2$. Since $\bar x Fx=k$, the setting $n=i,u=-k$ reads $1,-1$. The change of frame can be absorbed into the two calibrated probe axes. When the endpoint calibration supplies only the common ray, an exposure at $T/4$ with $n=j,u=i$ gives the shortest compatible word length for the two-gate record. The two-gate spinor is $(3,5,-1,-1)/6$ with reading $-1/9$. Every native single gate has spinor displacement at most $\pi/6$ at that time, so its initial Hopf direction $i$ turns by at most $\pi/3$ and its reading is at least $1/2$. Absolute error below $11/36$ on each report still excludes every native single gate. The endpoint excludes the empty word. This conclusion uses the short generator for each tick. If a single tick can use $U(2\theta t)$, it reproduces the entire continuous record.
+
+An instrument that averages over the entire pulse can also recover the minimum word length by combining that mean with the endpoint reading. Keep the input $x$ fixed and at the common final time $T$ record the two directed axes $(H_i,H_k)$, where $H_n(q)=qn\bar q$. Equality of both readings identifies the terminal spinor up to sign. Applying each gate $d\mid30030$ to $x$ gives exactly eight single gates with the same projective endpoint as $(1,1)$. Their addresses are $6,22,35,39,143,910,1155,30030$. Run each gate with its short generator as above and take the uniform time average of $k\cdot H_i(q)$ with fixed axes. All eight single gates give $-1/3-\sqrt3/\pi$. The repeated gate gives $-1/3+\sqrt3/(2\pi)$. The exact endpoint report admits a one-gate word. With the mean added, the shortest compatible word has length two. The classes stay disjoint when the absolute error bound on each mean is below $3\sqrt3/(4\pi)$. At equality both can report the midpoint of the two means.
+
+For the calculation, let $s$ be the conjugation angle measured from the middle of each exposure. The quaternion exponent uses $s/2$, so the angular half-widths are $\pi/3$ for one tick and $2\pi/3$ for two. The two outer factors in $R_{U(s)q}=R_{e^{se/2}}R_qR_{e^{-sf/2}}$ each contain a constant and first harmonics. Symmetric exposure retains only the even part $A+B\cos s+C\cos 2s$ of the scalar reading. Use the cosine values $1,13/14,1/2$, all within both windows, with corresponding $\sin|s|/\sqrt3$ equal to $0,3/14,1/2$. Averaging the quaternion readings at opposite angles gives $(-7/9,-41/49,-1)$ for each single gate and $(1,359/441,-1/9)$ for the repeated gate. Interpolation using $\cos 2s=2\cos^2s-1$ yields the coefficients $(-1/3,-8/9,4/9)$ and $(-1/3,8/9,4/9)$. For each window of half-width $h$, weight those coefficients by $1,\sin(h)/h,\sin(2h)/(2h)$ and sum to obtain its mean. This angle calibration describes the small-circle pulses. The right angle belongs to the great-circle legs joining the gate endpoints.
 
 The two-to-one identities test each component separately. [Calibration and clocks for native gate paths](appendix-a-native-gate-calibration-and-clocks.md) uses words that mix the components to test the frame and compare elapsed times.
 
@@ -445,7 +459,9 @@ $$
 
 Every native gate is an isometry of the spinor sphere, so the preparation cap reaches an endpoint cap of radius $\alpha$. Rotating the endpoint about an axis perpendicular to the needle can turn the needle by $2\alpha$ along any chosen great circle for a spinor displacement of $\alpha$ within the range up to the antipode. Varying the displacement fills the cap. Analyzer and readout errors can extend it along the same great circle. The possible records for each gate thus fill the cap of radius $\min(\pi,2\alpha+\beta+\eta)$ around its nominal direction. At the stated threshold the great-circle midpoint of a closest pair is attainable for both. This decoding experiment assumes an input action from the specified single-gate dictionary. The intermediate path and its timing require their own observations even after the address has been identified.
 
-<a id="sec-ou-four-projective-gate-readings"></a>[Identification from four scalar readings](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings).
+When both routes reach the same projective endpoint, a reading taken in transit can still reveal the turn. [Shutter error and the chord for each probe axis](appendix-a-native-gate-calibration-and-clocks.md#ou-native-path-shutter-corner-probe).
+
+<a id="sec-ou-four-projective-gate-readings"></a>[Identification from four scalar readings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings).
 
 ## Approximating a fiber phase on all inputs {#sec-ou-native-fiber-approximation}
 
@@ -629,116 +645,9 @@ Bandwidth two supplies both highest spins and bandwidth three supplies spin six,
 
 Run `python3 books/omega-unification/replay/native-summed-moment-rank.py` from the repository root to recover the two finite-bandwidth ranks.
 
-### Recovering the Common Conjugacy Class from Traces {#ou-s3-native-common-conjugacy}
-
-`ARGUED` The two relative rotations $d,e$ share one frame and obey $e=g^{-1}dg$, so their rotation angles agree. Consider an ordered pair $(r_1,r_2)$ with common rotation angle $0<\theta<\pi/2$ and separation $0<\alpha<\pi$ between its oriented axes. The bisector and the oriented normal to the plane of the axes define a frame. When two pairs have the same $\theta$ and $\alpha$, aligning these two frame axes aligns both rotation axes at once. Thus $\theta,\alpha$ determine the common conjugacy class.
-
-Put $c=\cos(\theta/2)$ and $s=\sin(\theta/2)$. The inner product of the two positive-scalar quaternion lifts is $b=c^2+s^2\cos\alpha\ge\cos\theta>0$. This is also the scalar part of the positive-scalar lift of the relative product $r_1^{-1}r_2$. The trace $4c^2-1$ of a single rotation and the relative-product trace $T=4b^2-1$ therefore determine $\theta$ and $\alpha$. The axis overlap is
-
-$$
-\cos\alpha=\frac{b-c^2}{s^2}.
-$$
-
-The rational loops give $c=562/625$ and $b=14302/15625$, hence $\cos\alpha=662/1187$. At fixed $\theta$, two allowed product traces $T,T'$ and their corresponding axis overlaps give the exact error gain
-
-$$
-\frac{|\cos\alpha-\cos\alpha'|}{|T-T'|}
-=\frac{1}{4(b+b')s^2}\qquad (T\ne T').
-$$
-
-As $\theta\to0$, the gain is uniformly asymptotic to $1/(2\theta^2)$ because $b,b'$ tend uniformly to one. The axis overlap is a recoverable invariant whose contribution to the trace is suppressed to second order as the rotation arc shrinks.
-
-The two traces identify all nonparallel axis pairs precisely for $0<\theta\le\pi/2$. For $\theta>\pi/2$, the value $b$ ranges over $(\cos\theta,1)$. When $0<|b|<-\cos\theta$, both signs give valid axis overlaps and the same product trace. At $\theta=2\pi/3$, for example, the overlaps $-1/6$ and $-1/2$ both give $T=-15/16$. An additional reading $T_+=\operatorname{tr}(r_1r_2)$ uses the forward product, whose lifted scalar part is $c^2-s^2\cos\alpha$. Subtracting the two product traces gives, for any $0<\theta<\pi$,
-
-$$
-\cos\alpha=\frac{T-T_+}{4\sin^2\theta}.
-$$
-
-Once the single-rotation trace gives $\theta$, this signed trace difference recovers the common conjugacy class over the full angle range.
-
-**Keeping only the signed trace difference.** Write $a=\cos^2(\theta/2)\in[A,B]\subset(0,1)$ and $x=\cos\alpha\in[-1,1]$. Divide the signed difference by $16$ to obtain $a(1-a)x$. Suppose the single-rotation trace has error at most $\varepsilon_s$ and each product trace has error at most $\varepsilon$. Set $\eta=\varepsilon_s/2$ and $\nu=\varepsilon/4$. Let $r_0,r_1$ be the smallest and largest values of $|a-1/2|$ on $[A,B]$. Set $m=1/4-r_1^2$ and $M=1/4-\max(r_0,r_1-\eta)^2$. For the single trace and the compressed difference, the exact minimax error in $x$ is
-
-$$
-\begin{cases}
-\tfrac12\!\left(1-\dfrac{m-\nu}{M}\right), & \nu\le m,\\[4pt]
-\min\!\left(1,\dfrac{\nu}{2m}\right), & \nu\ge m.
-\end{cases}
-$$
-
-Two states can share a report exactly when their angle parameters differ by at most $\eta$ and their normalized differences differ by at most $\nu$. For fixed weights $q\le Q$ of the form $a(1-a)$, the widest compatible pair puts overlap one on the smaller weight and gives the other overlap $\max(-1,(q-\nu)/Q)$. When $\nu\le m$, the optimal smaller weight is $m$, paired with the largest accessible weight $M$. When $\nu\ge m$, a pair at the same angle with weight $m$ attains the bound. The midpoint of the feasible overlap range attains half the widest gap. Even with exact product traces, angle uncertainty gives positive error for the compressed difference whenever $M>m$. [Exact risk and attaining pairs](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288409481)
-
-Suppose the two pairs have common angles $\theta,\theta'$ with $\theta+\theta'<\pi$. Under any common registration, the separations $\eta_1,\eta_2$ between corresponding axes satisfy $\eta_1+\eta_2\ge|\alpha-\alpha'|$. Aligning the bisectors and oriented normals gives $\eta_1=\eta_2=|\alpha-\alpha'|/2$. The angular distance $\delta$ between corresponding rotations satisfies $\sin^2(\delta/4)=\sin^2((\theta-\theta')/4)+ss'\sin^2(\eta/2)$, with $s'=\sin(\theta'/2)$. This follows from the inner product of the lifts, which is at least $\cos((\theta+\theta')/2)>0$. Hence $\delta$ increases with $\eta$, and the bisector registration minimizes the larger of the two angular distances. Its minimum is
-
-$$
-4\arcsin\sqrt{\sin^2((\theta-\theta')/4)+ss'\sin^2((\alpha-\alpha')/4)}.
-$$
-
-In particular, for equal rotation angles and two fixed, distinct axis separations, the registered angular distance is of order $\theta$, while the difference of product traces is of order $\theta^2$. The same pair of loops thus gives a direct comparison between geometric displacement and its attenuation in the trace projection.
-
-Suppose the common angle is known only to lie in an interval $0<\theta_-\le\theta\le\theta_+<\pi/2$. Write $u=\sin^2(\theta/2)\in[u_-,u_+]$ and $v=1-\cos\alpha\in[0,2]$. The single-rotation trace is $3-4u$ and the relative-product trace is $4(1-uv)^2-1$, with raw error bounds $\varepsilon_s,\varepsilon_r$, respectively. Put $\eta=\varepsilon_s/2$, $\kappa=\varepsilon_r/2$, $F(z)=(1-\sqrt{(1-z)^2+\kappa})_+$ and $M(u)=\min(u+\eta,u_+)$. With $u_0=\max(u_-,u_+-\eta)$, the exact minimax error for the axis overlap is
-
-$$
-1-\frac12\min\left\{\frac{F(2u_-)}{M(u_-)},\,\frac{F(2u_0)}{u_+}\right\}.
-$$
-
-Two models can share a report when their $u$ values differ by at most $\eta$ and their squared relative quaternion scalar parts differ by at most $\kappa$. For the model with the larger $v$ and angle parameter $u$, the least compatible $v'$ in the other model is $F(uv)/M(u)$. Monotonicity and the Lipschitz bound for $F$ let the worst difference reach $v=2$. The remaining ratio attains its minimum at an endpoint where the denominator is affine, and is nondecreasing where the denominator is constant. The two endpoints give the formula above. The midpoint of the compatible overlap extremes achieves the error bound. Two models with a shared report give the matching lower bound. Nonparallel axes can approach the same supremum.
-
-Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Use Cayley calibration $u(\gamma)=1/(4\gamma^2+1)$ on the height window $[H,rH]$ with $r>1$. Let $\varepsilon_s=A/H^2$ and $\varepsilon_r=B/H^2$. As $H$ increases, the expression tends to
-
-$$
-1-\frac{(1/(2r^2)-B/4)_+}{2\min(1/(4r^2)+A/2,\,1/4)}.
-$$
-
-The limit is the same when the heights are restricted to actual zeros in the window and the axes remain continuously preparable. The zero count makes the scaled height grid dense in the limit. Approaching the two heights from the feasible side and recomputing the smaller axis difference at their actual calibrated values preserves both trace error bounds. [Exact interval, matching pair, and zero-window limit](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7287992745)
-
-### Optimal Common Registration Near a Half-Turn {#ou-s3-native-full-angle-registration}
-
-`ARGUED` When $\theta+\theta'$ exceeds $\pi$, the quaternion lifts of corresponding rotations can have a negative inner product. The rotation distance uses the absolute value of that product. Let the two ordered pairs still have common angles $\theta,\theta'\in(0,\pi]$ and oriented axis separations $\alpha,\alpha'\in(0,\pi)$. A half-turn axis can be given either orientation. Put $a=\cos(\theta/2)\cos(\theta'/2)$, $b=\sin(\theta/2)\sin(\theta'/2)$ and $\gamma=|\alpha+\alpha'-\pi|$. The smallest possible maximum rotation distance under a common registration is $2\arccos(\max(m_{\mathrm{same}},m_{\mathrm{mixed}}))$, where
-
-$$
-\begin{aligned}
-m_{\mathrm{same}}&=a+b\cos(|\alpha-\alpha'|/2),\\
-m_{\mathrm{mixed}}&=
-\begin{cases}
-b-a, & a\ge b\sin^2(\gamma/2),\\
-b\cos(\gamma/2)\sqrt{1-\dfrac{a^2}{b^2\sin^2(\gamma/2)}},
-& a<b\sin^2(\gamma/2).
-\end{cases}
-\end{aligned}
-$$
-
-Let $u_i$ and $v_i$ be the axes in the first and second pairs, and write $U$ for their common registration. Minimizing the larger rotation distance amounts to maximizing the smaller of the two absolute quaternion inner products $\min_i|a+b\,u_i\cdot Uv_i|$. Each absolute value is the greater of its two signed values. We can fix the two signs, maximize over registrations, and then compare the four sign choices.
-
-With two positive signs, aligning the bisectors attains $m_{\mathrm{same}}$. With two negative signs, reversing both axes in the second pair preserves their separation $\alpha'$. This gives the same cosine term with offset $-a$, yielding a value at most $m_{\mathrm{same}}$. With one negative sign, reverse only its corresponding axis, giving a separation of $\pi-\alpha'$. Let $t,s$ be the resulting axis mismatches for the negative and positive terms. The spherical triangle inequality gives $t+s\ge\gamma$. Placing both axis pairs on the same oriented great circle realizes any nonnegative split with $t+s=\gamma$. If the sum is larger, there is a split on this boundary with both mismatches weakly decreased. It therefore suffices to maximize
-
-$$
-\min\{ -a+b\cos t,\ a+b\cos(\gamma-t)\},
-\qquad 0\le t\le\gamma .
-$$
-
-The first term decreases and the second increases. If $a\ge b\sin^2(\gamma/2)$, the first term is already at most the second at $t=0$, and the maximum is $b-a$. Otherwise the terms meet at the maximum, where $\sin(\gamma/2-t)=a/(b\sin(\gamma/2))$. Substitution into the first term gives the second case above. Exchanging the negative and positive labels leaves the maximum unchanged.
-
-For example, take $2\arccos(1/5)$ as the common angle in both pairs, with axis separations $\pi/3$ and $2\pi/3$. Then $m_{\mathrm{same}}=(1+12\sqrt3)/25$ and $m_{\mathrm{mixed}}=23/25$, so the optimal maximum distance is $2\arccos(23/25)$. When the two common angles sum to less than $\pi$, $a>b$ gives a negative mixed-sign score, and the formula recovers the bisector registration.
-
-If either common angle is a half-turn, $a=0$. Reversing either axis in that pair exchanges the two scores and preserves the optimal distance. When $\theta=\theta'=\pi$, the distance reduces to $\min\{|\alpha-\alpha'|,|\alpha+\alpha'-\pi|\}$. The common conjugacy class of an ordered pair of half-turns therefore retains only the smaller angle between the unoriented axes.
-
-### Reading both product traces {#ou-s3-native-two-product-traces}
-
-`ARGUED` Put $u=\sin^2(\theta/2)$, $x=\cos\alpha$ and $h=ux$. The relative and forward product traces are $T_\pm=4(1-u\pm h)^2-1$. If $0<u_-\le u\le u_+<1/2$ and each product trace has absolute error $\varepsilon$, the exact minimax error for $x$ is
-
-$$
-\min\!\left\{1,\frac{\varepsilon}{8u_-(1-u_-)}\right\}.
-$$
-
-Factoring the trace differences at the midpoints of two model states gives a weighted bound for $\Delta h-(\bar h/\bar u)\Delta u$. Recovering the ratio $h/u$ introduces the harmonic mean of the two angle parameters in the denominator. Its product with $1-\bar u$ is at least $u_-(1-u_-)$, yielding the global bound. At $u=u_-$, opposite axis overlaps can share the midpoint of both product traces, and their single-rotation traces agree exactly. This gives the same worst-case error with an exact angle calibration. Using the zero locations from [@thm-ou-ch03-imported-rh], calibrate $u(\gamma)$ to the actual zeros in $[H,rH]$ and set $\varepsilon=B_0/H^2$. The error tends to $\min(1,B_0r^2/2)$. The attaining pair uses just the common calibrated angle of the largest actual ordinate in the window. [Matching pair and actual-zero limit](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288125390)
-
-For general $0<\theta<\pi$, write $a=\cos^2(\theta/2)\in[A,B]\subset(0,1)$. The two exact product traces give $ah$ and $a^2+h^2$. They determine the sign of $h$ and the unordered pair $\{a,|h|\}$. If $a$ and $p=|h|$ both belong to the allowed interval and $a+p\le1$, interchanging them gives a second candidate, with absolute axis overlap changing from $p/(1-a)$ to $a/(1-p)$. If a single-rotation trace has error bound $\varepsilon_s$, the two candidates can share a report only if $|p-a|\le\varepsilon_s/2$. Use $\varepsilon_s=+\infty$ when only the product traces are read. When $A\ge1/2$ the error is zero. When $A<1/2$, the largest ambiguity occurs at $a=A$ and
-
-$$
-p_*=\min\!\left(B,A+\varepsilon_s/2,1-\sqrt{A(1-A)}\right),
-$$
-
-giving exact minimax error $\tfrac12[p_* /(1-A)-A/(1-p_*)]$. Holding $p-a$ fixed makes the overlap gap decrease with $a$. At $a=A$, a one-variable stationary point and the interval endpoints determine the largest gap. [Interchange ambiguity and midpoint witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288254371)
+- <a id="ou-s3-native-common-conjugacy"></a>[Recovering the Common Conjugacy Class from Traces](appendix-a-native-frame-return-tests.md#frame-ou-s3-native-common-conjugacy)
+- <a id="ou-s3-native-full-angle-registration"></a>[Optimal Common Registration Near a Half-Turn](appendix-a-native-frame-return-tests.md#frame-ou-s3-native-full-angle-registration)
+- <a id="ou-s3-native-two-product-traces"></a>[Reading both product traces](appendix-a-native-frame-return-tests.md#frame-ou-s3-native-two-product-traces)
 
 ### One Open Set Works at Every Integer Bandwidth {#ou-s3-native-all-bandwidth-open-set}
 
@@ -975,19 +884,7 @@ By the critical-line theorem and equidistribution of the ordinates, the height-$
 
 ## Exact Equal-Weight Cubature at One Native Clock Time {#ou-s3-native-equal-weight-existence}
 
-`ARGUED` For the unrounded rational loop pair and the fixed algebraic rounded pair, put $B=2L$ with $L\ge1$. Existing positive rational cubature integrates $V_B$ exactly at one prefix depth $n=O(\log(L+1))$. The rational pair uses a construction over $\mathbb Q$. The rounded construction uses all eight embeddings of its totally real degree-eight field and three Galois convolution steps to obtain rational weights. Here $n$ is the final prefix depth. Let $K$ be the corresponding number field, and fix a positive integer $D$ such that multiplying either generator matrix by $D$ makes its entries algebraic integers.
-
-Take a basis of monomials in the rotation entries that includes the constant $1$. Expand the nonconstant evaluations in a fixed integral basis of $K$ to obtain rational moment equations, keeping a normalization row of ones. Eliminate support points by moving the weights along rational affine dependencies until a weight reaches zero. The remaining support is affinely independent and has size $s\le 1+k(d_B-1)$, where $k=[K:\mathbb Q]$ and $d_B=\dim V_B$. Thus $s=O(L^3)$. Select $s$ independent rows including normalization. Multiply each nonconstant row of degree $b_i\ge1$ by $D^{nb_i}$ to obtain an integer matrix $A$. Every native word is a rotation under every embedding. Thus the integer coordinates in that row have absolute value at most $C_K D^{nb_i}$, where $C_K$ depends only on the fixed integral basis and embedding matrix.
-
-The least common denominator of Haar moments of integer-coefficient polynomials in the rotation entries of degree at most $j\ge1$ is $H_j=\operatorname{lcm}(1,\ldots,j+1)/2$. Put $H_B^{(D)}=\prod_{p\nmid D}p^{v_p(H_B)}$. The integral-basis coordinates of a rational Haar moment are that rational number times the integer coordinates of $1$. Since $v_p(H_{b_i})\le\lfloor\log_p(b_i+1)\rfloor\le b_i$, the scaling factor $D^{nb_i}$ clears the entire denominator at each $p\mid D$ when $n\ge1$. The remaining denominator divides $H_B^{(D)}$, and the normalization row has right-hand side $1$. By Cramer’s rule, $N=H_B^{(D)}|\det A|$ makes every positive weight times $N$ a positive integer. Repeating each node that many times gives exactly $N$ list entries. Hadamard’s inequality yields
-
-$$
-N\le H_B^{(D)}s^{s/2}C_K^{s-1}D^{n\sum_{i=1}^{s-1}b_i}.
-$$
-
-Thus both loop pairs admit exact equal-weight cubature of $V_{2L}$ at one clock time with $\log N=O(L^4\log(L+1))$. The localized common denominator $H_{2L}^{(D)}$ must divide $N$. For the two specified models the integer-valued binomials give stronger asymptotic lower bounds on $\log N$, namely $2L\log L-O(L)$ for the rational loops and $\tfrac{1}{4} L\log L-O_{K,D}(L)$ for the fixed rounded loops. Here $N$ counts all prefixes with repetition. [Denominator tests on the same prefix list](#ou-s3-native-padic-binomial)
-
-A zero ordinate can select each complete route in the equal-weight list. Let $w$ be a length-$n$ prefix from the list. For either same-clock loop pair, the three routes $wgg,wgh,whg$ share this prefix and have complete length $d=n+2$. The condition $\log T\ge C2^{n+2}$ suffices to find a representative ordinate through height $T$ for every such binary word. Applying the whole-word total variation bound to a single word gave the sufficient condition $\log T\ge C_0 4^{n+2}$. The improvement comes from the first-prime binary selector. The equal duration of the two loops follows from their geometric construction. [Zero heights for individual native words](#ou-s3-native-single-word-zero-height) · [Positive rational cubature for rounded loops](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-positive-rational-cubature)
+`ARGUED` For the rational loop pair and the fixed rounded pair, repetition of prefixes gives an equal-weight list integrating $V_{2L}$ exactly at one clock time, with $\log N=O(L^4\log(L+1))$. [From rational weights to an equal-weight prefix list at the same clock time](appendix-a-native-gate-calibration-and-clocks.md#ou-s3-native-equal-weight-existence-derivation)
 
 ## Zero Heights for Individual Native Words {#ou-s3-native-single-word-zero-height}
 
