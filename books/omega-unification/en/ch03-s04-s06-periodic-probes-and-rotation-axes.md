@@ -431,6 +431,17 @@ To prove sharpness, allow two kinds of moves. Charge $\epsilon$ for one rotation
 
 For a target of angle $\theta$, the cost is the least of $L\theta$, $\epsilon+L|\theta-\alpha|$, $2\epsilon+L(\theta-2\alpha)_+$ and $3\epsilon$, where $x_+=\max(x,0)$. Conjugation preserves the allowed class and the angular distance, so the unrestricted moves can be moved past the class moves and combined at no extra cost. The sets reachable in zero through three class moves have respective angle ranges $\{0\},\{\alpha\},[0,2\alpha],[0,\pi]$. Distances to these sets are attained by matching the target axis. For $\theta\le2\alpha$ the cost is bounded by both $L\pi$ and $2\epsilon$. Above $2\alpha$ it increases weakly to its value at $\pi$. There the one-move cost is dominated by the zero-move cost if $\epsilon\ge L\alpha$, and by the two-move cost otherwise. A half-turn realizes the displayed maximum. This gives a sharp comparison between angular sensitivity and the error assigned to treating one broken route as interchangeable with its shortcut.
 
+`MODEL` For a quantitative check using the native frames, align the initial rotation axis with a coordinate axis and choose a fresh uniform tetrahedral conjugation for each substitution. Each relative rotation has angle $\alpha$ and its axis is uniform among the six signed coordinate axes. Let $P$ average the resulting action on functions of a unit tangent vector. Write $c_1=\cos\alpha$. Linear directional readings have eigenvalue $\lambda_1=(1+2c_1)/3$. Indeed the mean rotation matrix is scalar by the coordinate half turns and cyclic permutation, and its trace is $1+2c_1$.
+
+For a quadratic reading $e^{\mathsf T}Xe$, take $X$ symmetric and traceless to remove the constant. On diagonal traceless matrices $P$ has eigenvalue $\lambda_d=c_1^2$. For example its first diagonal entry is $[(1+2c_1^2)X_{11}+(1-c_1^2)(X_{22}+X_{33})]/3=c_1^2X_{11}$. On off-diagonal matrices the eigenvalue is $\lambda_o=(2c_1+2c_1^2-1)/3$. For an $xy$ term, rotation about $x$ or $y$ supplies $c_1$ and rotation about $z$ supplies $\cos(2\alpha)$ after averaging the two signs. The angle enclosure gives $\lambda_1\in(0.57786,0.57787)$, $\lambda_d\in(0.13453,0.13455)$ and $\lambda_o\in(0.00088,0.00090)$. Independent repetitions raise each of these eigenvalues to the corresponding power.
+
+For a real reading $f$ of degree at most two, prepare $e$ uniformly on the unit two-sphere and draw the native rotation $R$ independently as above. The three nonconstant subspaces are orthogonal in the spherical mean. Expanding the square gives
+$$
+\mathbb E\,|f(Re)-f(e)|^2\ \ge\ 2(1-\lambda_1)\operatorname{Var}(f(e)),\qquad
+0.84427<2(1-\lambda_1)<0.84428 .
+$$
+Linear readings attain equality. A small mean squared change under this specified ensemble therefore bounds how much any such low-degree frame reading can vary across directions.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the [isotropic multiplet cusp](#periodic-ou-periodic-so3-extension) gives
