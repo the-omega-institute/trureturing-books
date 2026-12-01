@@ -225,6 +225,36 @@ The bound is attained by $q_\sigma=cj+\sqrt{s^2-\xi^2}\,T-\sigma\xi k$. Reflecti
 
 `MODEL` One can also calibrate the signed reading $y$ to a prime-window center $t(y)=\log[(19683/2401)(1+y/64)]$. On the positive axis read $W(y)=\sum_{n\ge2}\Lambda(n)K(\log n-t(y))/\sqrt n$. The kernel takes the value $K(v)=(1-(16(e^v-1))^2)^6$ on $15/16\le e^v\le17/16$ and vanishes elsewhere. For $-1\le y\le1$ only $8=2^3$ lies in the window, and the weighted reading decreases strictly with $y$. `CERT` For the reflected pair at $(\cos r,\sin r)=(99/101,20/101)$, the readings before error are $y=\pm324/6565$. The corresponding windows give values that differ by $0.012192358$ to $0.012192359$ in the original weighted units. The exact final-state collision at the critical cap $r=\theta$ gives the same window center. By the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), every nontrivial zero has the form $\rho=1/2+i\gamma$ with $\gamma\in\mathbb R$. The normalized factor $e^{(\rho-1/2)t}=e^{i\gamma t}$ in the explicit formula is therefore a pure phase. Direct summation on the prime side gives the numerical bound, and boundary transport follows independently from the geometry. Calibrating this instrument's reading to the window center is a physical input. [Transport, sharpness, and prime-power replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306091657)
 
+### Single-port clicks with a hidden gate address {#ou-transport-hidden-port-clicks}
+
+`MODEL` In calibrated orthonormal coordinates with initial normal $e_1$, compare a spherical right-corner path with legs $rx,x$ to the short arc joining its endpoints, with $r>0$ fixed and $x\downarrow0$. Square the entries of each transport matrix to obtain conditional transition probabilities, with input in the columns and output in the rows. Each block draws two independent uniform cyclic permutations, one relabelling inputs and one relabelling outputs. Preparations within a block are independent given that address. For each preparation the observer chooses an input and records one categorical output. Each new block draws a fresh address. A single click is uniform on both routes. If all nine probabilities at one address are observed exactly, the broken table has a zero entry and the direct table has positive entries throughout. [Exact transport tables](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304783614)
+
+`ARGUED` For a block of $m$ clicks put $H_m^2=1-\sum_y\sqrt{P_D(y)P_B(y)}$. When two clicks show different cyclic offsets, they reveal that a rare transition occurred. With three or more clicks, a record with one anomalous offset also reveals the direction of the transition through the majority offset. Each direction has leading probability $(1+r^2)x^2/3$. The direct-minus-broken differences in the two directions are $5r^2x^4/12$ and $-7r^2x^4/12$. Two clicks square their sum, while three or more allow the squared differences to be added. A rare record of mass $q$ with difference $\delta=o(q)$ contributes $\delta^2/(8q)$ to leading order. The resulting coefficient per click is
+
+$$
+\lim_{x\downarrow0}\frac{H_m^2}{m x^6}
+=\frac{r^4}{192(1+r^2)}
+\begin{cases}1,&m=2,\\37,&m\ge3.\end{cases}
+$$
+
+Here $m$ is fixed. The input may be any deterministic function of previous clicks. Independent blocks therefore require order $x^{-6}$ total clicks for fixed nontrivial discrimination. [Fixed-length block calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304887337)
+
+Now hold the address for $L$ observations at each input, with $Lx^2\to c>0$. Estimate the common offset from the modal output-minus-input value and test whether three specified cyclic transitions have all occurred. This gives
+$$
+\liminf_{x\downarrow0}\frac{H_{\rm block}^2}{3Lx^4}\ \ge\
+\frac{r^2}{24}(1-e^{-cr^2})(1-e^{-c}).
+$$
+On the direct route the two stronger directions are each seen at least once with limiting probabilities $1-e^{-cr^2}$ and $1-e^{-c}$. The weak direction appears with probability $cr^2x^2/4+o(x^2)$ per block. The broken route lacks the third transition. Even given the address, the conditional total variation per click is at most $\sin^2(rx)\sin^2x$. Coupling the outputs as long as their histories agree shows that $N=o(x^{-4})$ clicks have vanishing total variation. Thus order $x^{-4}$ total clicks is both sufficient and necessary for fixed nontrivial discrimination in this experiment. [Inverse-square address duration and sample size](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304958627)
+
+For equal legs $r=1$, the complete block gives an explicit coefficient. Put $u=1-e^{-2c}$ and $s=2c/(e^{2c}-1)$, and let $K=1+\operatorname{Binomial}(2,s)$ with $J\mid K\sim\operatorname{Binomial}(K,1/2)$. When all three undirected edges are observed, the weak edge occurs once to leading order. The other two counts approach Poisson variables of mean $2c$, with a conditional probability $s$ of a singleton given occupancy. Of the $K$ singleton edges, $J$ have the orientation available to the broken path. The leading probability ratio of the record is then $P_B/P_D=4J/K$. Consequently
+$$
+\lim_{x\downarrow0}\frac{H_{\rm block}^2}{3Lx^4}
+=\frac{u^2}{12}\,\mathbb E[(1-2\sqrt{J/K})^2].
+$$
+At $c=1/4,1,3$ the retained fractions of the calibrated uniform-input coefficient $1/12$ are $7.7823\%,57.1172\%,98.2811\%$, respectively. Taking the small-arc limit first and then increasing $c$ brings the fraction to one. [Equal-leg limit and finite counts](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7305023713)
+
+`MODEL` Suppose the detector independently reports either wrong port with probability $q$ each at every click. A transition of probability $p$ is then recorded with probability $q+(1-3q)p$. At fixed $c>0$ and $0\le q\le q_0<1/3$, the squared Hellinger distance per click in the complete equal-leg block has order $x^8/(q+x^4)$. A fixed positive error floor therefore raises the total click count to order $x^{-8}$. When $q/x^4\to\lambda<\infty$ the coefficient above becomes $u^2\mathbb E[(\sqrt{\lambda+1/4}-\sqrt{\lambda+J/K})^2]/3$, recovering the zero-background coefficient at $\lambda=0$. [Independent background and its limiting coefficient](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7305278182)
+
 ## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit-transport}
 
 `ARGUED` On round unit $S^3$ in the quaternions, take three unit points $x,y,z$ with nonantipodal consecutive pairs and nonantipodal endpoints. Write $u=x\cdot y$, $v=y\cdot z$, $w=x\cdot z$. Compare actual shortest-arc Levi-Civita transport from $x$ to $z$, directly and via $y$, in the common left-trivialized tangent frames. For projective fidelity of their unit rotation spinors, the exact loss is

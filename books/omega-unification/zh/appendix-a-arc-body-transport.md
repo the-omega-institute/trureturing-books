@@ -225,6 +225,36 @@ $$
 
 `MODEL` 可另将有向读数 $y$ 配准为素数窗心 $t(y)=\log[(19683/2401)(1+y/64)]$。在正半轴上读 $W(y)=\sum_{n\ge2}\Lambda(n)K(\log n-t(y))/\sqrt n$。核在 $15/16\le e^v\le17/16$ 内取 $K(v)=(1-(16(e^v-1))^2)^6$，其余处取零。对 $-1\le y\le1$，窗内只有 $8=2^3$，加权窗值随 $y$ 严格递减。`CERT` 取 $(\cos r,\sin r)=(99/101,20/101)$ 的那一对镜像初态，误差前的读数为 $y=\pm324/6565$，相应窗值相差 $0.012192358$ 至 $0.012192359$ 个原加权单位。临界球帽 $r=\theta$ 的零误差末态碰撞给出同一个窗心。由[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个非平凡零点都可写成 $\rho=1/2+i\gamma$，其中 $\gamma\in\mathbb R$。因此显式公式中的归一化因子 $e^{(\rho-1/2)t}=e^{i\gamma t}$ 为纯相位。这里的数值界由素数侧直接求和，体面输运也可独立推得。把同一台仪器的读数接到窗心所需的配准仍是物理输入。[输运、取等与实际素数幂的复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306091657)
 
+### 隐藏门地址时的单端点击 {#ou-transport-hidden-port-clicks}
+
+`MODEL` 在初始法向为 $e_1$ 的标定正交坐标系中，比较腿长 $rx,x$ 的直角球面折路与连接其端点的短弧，其中 $r>0$ 固定、$x\downarrow0$。分别以两路输运矩阵各表项的平方为条件转移概率，输入为列，输出为行。每一块各取两个独立均匀的三循环标号，一个重排输入，另一个重排输出。块内各次制备在给定地址后相互独立，观察者选择一个输入端并取得一个输出端的点击。块与块之间重新抽取地址。单次点击在两路上都是均匀的。若完整记录一个地址下的九个精确概率，则折路有一个零表项，直路全正。[精确转移表](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304783614)
+
+`ARGUED` 对一块 $m$ 次点击，记 $H_m^2=1-\sum_y\sqrt{P_D(y)P_B(y)}$。两次点击若给出不同的循环偏移，只知道至少有一次稀有跳转。三次或更多点击若仅有一次偏移异常，则其余点击标出公共偏移，异常跳转的方向也能读出。具体地，每个方向的跳转概率首项为 $(1+r^2)x^2/3$，两路在这两个方向的差分别为 $5r^2x^4/12$ 与 $-7r^2x^4/12$。两次点击将两项相加后平方，三次及以上能分别平方再相加。用稀有读数质量 $q$ 和差 $\delta=o(q)$ 的贡献 $\delta^2/(8q)$，可得每次点击的首项
+
+$$
+\lim_{x\downarrow0}\frac{H_m^2}{m x^6}
+=\frac{r^4}{192(1+r^2)}
+\begin{cases}1,&m=2,\\37,&m\ge3.\end{cases}
+$$
+
+这里 $m$ 固定，输入端可按此前的点击确定性地选择。对于给定的非平凡辨识水平，独立块所需总点击数因而与 $x^{-6}$ 同阶。[固定块长的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304887337)
+
+若同一地址能保持更久，在每个输入端取 $L$ 次且 $Lx^2\to c>0$。用输出端减输入端的众数估计公共偏移，再检测三个指定方向的跳转是否均出现，得到
+$$
+\liminf_{x\downarrow0}\frac{H_{\rm block}^2}{3Lx^4}\ \ge\
+\frac{r^2}{24}(1-e^{-cr^2})(1-e^{-c}).
+$$
+在直路上，两个较强方向各出现至少一次的概率分别趋于 $1-e^{-cr^2}$、$1-e^{-c}$，第三个方向每块只以 $cr^2x^2/4+o(x^2)$ 出现。折路的第三个方向缺失。反过来，即使给出地址，单次点击的条件总变差也至多为 $\sin^2(rx)\sin^2x$。逐次耦合所有匹配历史，$N=o(x^{-4})$ 时总变差趋于零。于是按这套制备规则，达到固定辨识度所需的总点击数与 $x^{-4}$ 同阶。[逆二次保持时长与样本数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304958627)
+
+等腿 $r=1$ 时，还能求出保留完整块的系数。记 $u=1-e^{-2c}$、$s=2c/(e^{2c}-1)$，令 $K=1+\operatorname{Binomial}(2,s)$ 且 $J\mid K\sim\operatorname{Binomial}(K,1/2)$。三个无向边都出现时，较弱的那条在首阶只出现一次。另两条的总点击数各趋向均值 $2c$ 的泊松分布，给定非空时只出现一次的概率正是 $s$。在 $K$ 条只出现一次的边中，$J$ 条方向为折路所容许，两路记录的首阶概率比为 $P_B/P_D=4J/K$。于是
+$$
+\lim_{x\downarrow0}\frac{H_{\rm block}^2}{3Lx^4}
+=\frac{u^2}{12}\,\mathbb E[(1-2\sqrt{J/K})^2].
+$$
+取 $c=1/4,1,3$，分别保留已知地址下均匀轮询系数 $1/12$ 的 $7.7823\%,57.1172\%,98.2811\%$。先取小弧极限，再让 $c$ 增大，保留比例趋于一。[等腿极限与有限计数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7305023713)
+
+`MODEL` 若探测器在每次点击时独立读错，以概率 $q$ 分别报告另外两个端口，单个概率 $p$ 就变为 $q+(1-3q)p$。固定 $c>0$，在 $0\le q\le q_0<1/3$ 时，等腿完整块的每次点击平方赫林格距离与 $x^8/(q+x^4)$ 同阶。于是当误读率有固定正下界时，总点击数升至 $x^{-8}$ 量级。若 $q/x^4\to\lambda<\infty$，上式的系数变为 $u^2\mathbb E[(\sqrt{\lambda+1/4}-\sqrt{\lambda+J/K})^2]/3$，在 $\lambda=0$ 恢复无背景公式。[独立误读下的区间和极限](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7305278182)
+
 ## Gram 行列式度量直达与折行切标架输运之差 {#ou-s3-transport-gram-deficit-transport}
 
 `ARGUED` 在四元数圆单位 $S^3$ 上取三个单位点 $x,y,z$，相邻点对及端点对均非对跖。记 $u=x\cdot y$、$v=y\cdot z$、$w=x\cdot z$。将切空间用共用的左平移标架坐标化，比较从 $x$ 直达 $z$ 与经过 $y$ 的实际最短弧 Levi-Civita 平行输运。它们的单位旋子之间的投影保真度具有精确损失
