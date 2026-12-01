@@ -280,6 +280,29 @@ $$
 $$
 下界排除了跳跃集中在单一位置。复算时，将每个表列纵坐标包在半径 $3\cdot10^{-9}$ 的区间内，用 $112$ 位球运算累加四个余弦，并在窗的每一半上用带误差界的求积法计算已知强迫项。计入尾界后，上述四个区间依次落在 $(0.00026954,0.00042208)$、$(1.43425,1.52408)$、$(-0.010781,-0.008643)$、$(-0.032331,-0.025926)$ 内。显示的乘积界使用舍入前的区间。此次求和只用光滑强迫项和零点目录。从素数幂独立算出的乘积差约为 $0.0002286250$。在 $T=5000$ 时同一包围法所得区间仍含零。[Odlyzko 前十万个零点及纵坐标精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+### 在谱测量前平均转角读数，会改变所需的零点高度吗？ {#jump-native-shutter-prime-bandwidth}
+
+`MODEL` 在[定宽快门实验](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-corner-shutter)中，令 $R$ 为同步取得的两种原生卦址回返值之差，停在首末端点时为零。固定实际宽度 $W$ 和增益 $g>0$，使快门覆盖整段行程。上文两种已标定的段内钟律都给出行程用时 $T=4Kt^2+O(t^6)$ 和快门平均延迟 $m=\langle gR\rangle=(8Kg/W)t^3+O(t^5)$，其中 $t$ 为转角半角参数。取 $p=2,3$，记 $s_p=\log p$、$b_p=\log p/\sqrt p$。沿用前一实验成对目录的算术单位，固定半宽 $\eta>0$，
+$$
+ Y_H(s)=2\sum_{0<\gamma\le H}\frac{\cos(s\gamma)}{\eta^2+\gamma^2},\qquad
+ D_{p,H}(h)=Y_H(s_p+h)+Y_H(s_p-h)-2Y_H(s_p).
+$$
+第一种读法先作谱测量再对快门取均值，得 $I=\langle D_{p,H}(gR)\rangle$。第二种读法直接求 $II=D_{p,H}(m)$。若随机采集，则各设置的条件均值按所保留的泊松归一化常数换算为 $Y_H$，曝光时刻独立于所取纵坐标。直达路线在两种读法中都给零。
+
+`ARGUED` 使用已有的截断轮廓 $J(z)=(2/\pi)\int_0^z(1-\cos u)u^{-2}\,du$。当 $h\downarrow0$，对 $H\ge1$ 一致有
+$$
+ D_{p,H}(h)=b_p h J(Hh)+O_{p,\eta}(h^2\log(2+1/h)).
+$$
+三点差为 $-4\sum_{\gamma\le H,\,\gamma>0}\cos(s_p\gamma)(1-\cos(h\gamma))/(\eta^2+\gamma^2)$。由冻结临界线定理，Landau 公式给出以 $\cos(s_p\gamma)$ 加权的正纵坐标累计和 $-b_p x/(2\pi)+O_p(\log(2+x))$。令 $f(u)=(1-\cos u)/u^2$，对 $h^2 f(hx)x^2/(\eta^2+x^2)$ 作分部求和，其余项连同截断端点都受上式控制，因为 $|f'(u)|$ 在 $u<1$ 时为 $O(u)$、在 $u>1$ 时为 $O(u^{-2})$。在主积分中把有理因子换成一，只产生 $O_\eta(h^2)$ 误差。[冻结临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Landau 定频公式，式 (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
+
+全谱下两种读数都渐近于 $b_pm$。要在截断后保留这个系数，第一种读法要求 $Ht\to\infty$，第二种则要求 $Ht^3\to\infty$。在第一种读法中，沿运动部分有正比例的采样时刻给出 $t$ 阶的延迟。以 $v$ 表示腿内已经过的时间比例，$gR/t$ 在两腿上分别几乎处处趋于 $4g f_0(v)$ 与 $4g(1-f_0(v))$，其中 $f_0(v)=v$ 或 $\sqrt v$。当 $Ht\to\infty$ 时，由有界收敛得到完整系数。若 $Ht$ 有有界子列，则在该子列上 $J(HgR)$ 一致小于一。停驻端点贡献为零。对第二种读法，只须在 $h=m$ 处代入一次。例如 $H=t^{-2}$ 时有
+$$
+ I\sim b_pm,\qquad II\sim \frac{b_p}{\pi}\,H m^2 ,
+$$
+因为零附近 $J(z)=z/\pi+O(z^3)$。这时两种读数的阶分别为 $t^3$ 与 $t^4$。
+
+`CERT` 取 $\eta=g=K=W=1$，每腿内匀角速，$t=1/32$、$H=1024$。截断内的 $668$ 个正纵坐标在 $p=2$ 时给出 $0.788<I/(b_2m)<0.790$、$0.0791<II/(b_2m)<0.0792$。在 $p=3$ 时，对应区间为 $(0.770,0.772)$ 和 $(0.0786,0.0787)$。这些都是有限谱的数值。复算时，对每个表列纵坐标取 $3\cdot10^{-9}$ 的误差半径，令 $\ell=2\arctan t$、$R_j=4t/(1+t^2)^2$。将大圆插值积分，得 $m=TR_j(1+\sin\ell/\ell)/(4\cos^2(\ell/2))$。计算 $I$ 时在每腿的 $v\in[0,1]$ 上取 $1024$ 个中点小区间。二次型 $R=2w(x-y)$ 的算子范数为 $\sqrt2$，故 $|R'|\le2\sqrt2\,\ell$、$|R''|\le4\sqrt2\,\ell^2$。每个余弦均值的中点积分误差至多为 $\ell^2(8\gamma^2+4\sqrt2\,\gamma)/(24\cdot1024^2)$，随后乘以该纵坐标的谱系数和运动时间占比 $T/W$。[Odlyzko 零点目录及纵坐标精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
 ### 一个额外宽度能否认证候选跳跃已列全？ {#jump-native-positive-support-certificate}
 
 `MODEL` 固定整圈延迟格的同一格、时钟增益和原点。对每个准备宽度 $h$ 分别扣除平滑项和格外贡献，用该宽度自己的 $h/Z_h$ 换算跳跃质量。这样两侧的残差给出同一份正质量在 $e^{\pm h x}$ 下的矩，其中 $x$ 用同一个原点计量。取基本宽度 $\eta>0$，记 $z=e^{\eta x}\in[A,B]$，$0<A<B$，令 $\mu$ 为该坐标下的有限正测度。宽度 $k\eta$ 提供 $M_{\pm k}=\int z^{\pm k}\,d\mu$。算术实验中的共同质量为 $b_m=\Lambda(m)/\sqrt m$。[整圈格上的宽度归一化与两点反演](#jump-native-four-moment-inverse)

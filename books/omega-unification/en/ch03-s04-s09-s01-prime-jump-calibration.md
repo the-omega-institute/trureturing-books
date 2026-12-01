@@ -280,6 +280,29 @@ $$
 $$
 The lower bound excludes a single jump location. To reproduce it, enclose each tabulated ordinate within $3\cdot10^{-9}$, sum its four cosines with $112$-bit ball arithmetic, and integrate the known forcing on each half of the window with validated quadrature. After the tail enlargement, the four intervals in the order above lie respectively inside $(0.00026954,0.00042208)$, $(1.43425,1.52408)$, $(-0.010781,-0.008643)$ and $(-0.032331,-0.025926)$. The displayed product uses the unrounded intervals. Only the smooth forcing and zero catalogue enter the calculation. The independently known prime-power product difference is about $0.0002286250$. At $T=5000$ this enclosure spans zero. [Odlyzko's first 100,000 zeros and ordinate error](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+### Does averaging the corner reading before the spectral measurement change the required zero height? {#jump-native-shutter-prime-bandwidth}
+
+`MODEL` In the [fixed-width shutter experiment](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-corner-shutter), let $R$ be the simultaneous difference of the two native gate returns, equal to zero while the endpoints are parked. Fix the actual width $W$, gain $g>0$ and a shutter covering the whole transit. The two calibrated schedules there give a run of duration $T=4Kt^2+O(t^6)$ and a shutter-mean delay $m=\langle gR\rangle=(8Kg/W)t^3+O(t^5)$, where $t$ is the corner half-angle parameter. At $p=2,3$ put $s_p=\log p$, $b_p=\log p/\sqrt p$. Use the paired catalogue in arithmetic units from the preceding experiment, now with fixed half-width $\eta>0$,
+$$
+ Y_H(s)=2\sum_{0<\gamma\le H}\frac{\cos(s\gamma)}{\eta^2+\gamma^2},\qquad
+ D_{p,H}(h)=Y_H(s_p+h)+Y_H(s_p-h)-2Y_H(s_p).
+$$
+One display averages the spectral readings to give $I=\langle D_{p,H}(gR)\rangle$. A second measures $II=D_{p,H}(m)$. With a randomized acquisition, the conditional mean at each setting uses its retained Poisson normalizer to produce $Y_H$, and the shutter time is sampled independently of the ordinate. The direct route gives zero in both displays.
+
+`ARGUED` Use the existing cutoff profile $J(z)=(2/\pi)\int_0^z(1-\cos u)u^{-2}\,du$. Uniformly in $H\ge1$, as $h\downarrow0$,
+$$
+ D_{p,H}(h)=b_p h J(Hh)+O_{p,\eta}(h^2\log(2+1/h)).
+$$
+Indeed the trigonometric difference is $-4\sum_{\gamma\le H,\,\gamma>0}\cos(s_p\gamma)(1-\cos(h\gamma))/(\eta^2+\gamma^2)$. On the frozen critical line Landau's formula weights the positive count by $\cos(s_p\gamma)$, giving cumulative sum $-b_p x/(2\pi)+O_p(\log(2+x))$. Partial summation against $h^2 f(hx)x^2/(\eta^2+x^2)$, with $f(u)=(1-\cos u)/u^2$, controls the error including the cutoff endpoint, since $|f'(u)|=O(u)$ below one and $O(u^{-2})$ above one. Replacing the rational factor by one in the main integral costs $O_\eta(h^2)$. [Frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Landau's fixed-frequency formula, equation (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
+
+For the full spectrum both displays are asymptotic to $b_pm$. To retain that coefficient under truncation, the first display requires $Ht\to\infty$, and the second requires $Ht^3\to\infty$. In the first case the shutter samples a nonzero fraction of the moving route at delays of order $t$. On that route $gR/t$ tends almost everywhere to $4g f_0(v)$ on the first leg and $4g(1-f_0(v))$ on the second, with $f_0(v)=v$ or $\sqrt v$ for local time fraction $v$. Bounded convergence gives the full coefficient for $Ht\to\infty$. A bounded subsequence of $Ht$ keeps $J(HgR)$ uniformly below one. The parked endpoints contribute zero. For the second display apply the same formula just once at $h=m$. For example $H=t^{-2}$ gives
+$$
+ I\sim b_pm,\qquad II\sim \frac{b_p}{\pi}\,H m^2 ,
+$$
+since $J(z)=z/\pi+O(z^3)$ near zero. Here the two readouts scale as $t^3$ and $t^4$, respectively.
+
+`CERT` Fix $\eta=g=K=W=1$, use constant angular speed within each leg and take $t=1/32$, $H=1024$. The $668$ positive ordinates in range yield $0.788<I/(b_2m)<0.790$ and $0.0791<II/(b_2m)<0.0792$ at $p=2$. At $p=3$ the corresponding intervals are $(0.770,0.772)$ and $(0.0786,0.0787)$. These are finite-spectrum values. To reproduce them, take each tabulated ordinate within $3\cdot10^{-9}$ and use $\ell=2\arctan t$, $R_j=4t/(1+t^2)^2$. Integration of the spherical interpolation gives $m=TR_j(1+\sin\ell/\ell)/(4\cos^2(\ell/2))$. For $I$, use $1024$ midpoint panels per leg in $v\in[0,1]$. The quadratic form $R=2w(x-y)$ has operator norm $\sqrt2$, so $|R'|\le2\sqrt2\,\ell$ and $|R''|\le4\sqrt2\,\ell^2$. The midpoint error per cosine mean is therefore at most $\ell^2(8\gamma^2+4\sqrt2\,\gamma)/(24\cdot1024^2)$ before multiplying by the spectral coefficient and the transit fraction $T/W$. [Odlyzko's catalogue and ordinate accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
 ### Can one extra width certify that a list of jumps is complete? {#jump-native-positive-support-certificate}
 
 `MODEL` Keep the same whole-lap delay cell, clock gain and origin. At each preparation width $h$, subtract the calibrated smooth and exterior contributions and divide the jump heights by that width's own $h/Z_h$. The two residual combinations then give moments of the same positive masses against $e^{\pm h x}$, with $x$ measured from the common origin. Fix $\eta>0$, write $z=e^{\eta x}\in[A,B]$ with $0<A<B$, and let $\mu$ be the finite positive measure in this coordinate. Width $k\eta$ supplies $M_{\pm k}=\int z^{\pm k}\,d\mu$. In the arithmetic experiment the shared masses are $b_m=\Lambda(m)/\sqrt m$. [Whole-lap normalization and two-node inversion](#jump-native-four-moment-inverse)
