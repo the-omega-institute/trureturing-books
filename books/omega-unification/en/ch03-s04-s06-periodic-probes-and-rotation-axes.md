@@ -283,6 +283,16 @@ To count every turn, write the equation for $y=D'$ as $y''-\eta^2y=(\eta/Z)B'(s)
 
 The maximal interval of strict increase starting at zero is $[0,s_1]$. Over the entire $[0,\log 2]$ the same reading $D=1$ occurs at exactly three delays, in $(0.06377,0.06378)$, $(0.31518,0.31519)$ and $(0.58885,0.58886)$. Substitution in $E$ gives opposite signs for $D-1$ at each pair of endpoints. At known gain $g$ these delays represent three distinct arc lengths whenever all three lie in the instrument's range. The timing information in a single loss reading depends on the observation interval.
 
+`ARGUED` Does the threefold ambiguity of a single spectral loss allow a direct route and two orthogonal legs to have equal raw clock readings? Keep the half-width full spectrum and let $u\ge v>0$ be the chord delays of the two acute spherical legs at one common gain $g$. Write $w$ for the direct chord delay and $L=\log2$. If $w\le L$, the separately recorded leg losses satisfy the uniform bound
+$$
+D(u)+D(v)-D(w)>0.49\,v.
+$$
+Indeed $w^2=u^2+v^2-u^2v^2/(2g^2)$, and acuteness gives $u\le w\le\sqrt{u^2+v^2}$. In particular $w-u\le(\sqrt2-1)v$.
+
+For $u\le1/8$, all three delays lie below $0.18$. On this interval $D''=-F/4+B/(2Z)<0$, using $|F|\le1$ and $B(s)\le B(0.18)<-Z/2$. Concavity from $D(0)=0$ gives $D(u)+D(v)\ge(u+v)D(w)/w$ and $D(w)/w\ge D(0.18)/0.18$. The gap exceeds $3.89v$ by substitution. For $v\le1/8\le u$, the slope $y=D'$ is less than $5$ on $[1/8,L)$. Both endpoint slopes, using the left slope at $L$, are below $5$, and a positive interior maximum would contradict $y''-y/4=B'/(2Z)>0$. Thus the gap is at least $[8D(1/8)-5(\sqrt2-1)]v>7.48v$. Finally, for $v\ge1/8$ the two turns and the endpoint bounds give $0.85845<D(t)<1.37523$ throughout $[1/8,L]$. The gap exceeds $2(0.85845)-1.37523>0.49L\ge0.49v$.
+
+In the same geometry the logarithmic time adds exactly. The bound applies when the detector records one raw loss on each leg and adds them. If all three losses have absolute errors at most $\epsilon$, even the sign of the measured excess is guaranteed when $3\epsilon\le0.49v$. A leg of zero delay gives exact equality.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the preceding cusp gives
