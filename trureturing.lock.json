@@ -1023,6 +1023,14 @@
       "line": 24,
       "signature": "theorem smul {f : ℝ → ℂ} (hf : PositiveDefinite f) {a : ℝ} (ha : 0 ≤ a) : PositiveDefinite (fun t => (a : ℂ) * f t)"
     },
+    "D5/S3/Analytic/Fourier/XiThetaTransform.source_theta_fourier_eq_xi": {
+      "module": "D5/S3/Analytic/Fourier/XiThetaTransform",
+      "name": "D5.S3.Analytic.Fourier.XiThetaTransform.source_theta_fourier_eq_xi",
+      "kind": "theorem",
+      "statement_id": "sha256:ad642c32b50c25659cd9e077685ca55c9171f3a83a16f1b5d0f7c96f0ae7797d",
+      "line": 268,
+      "signature": "theorem source_theta_fourier_eq_xi (z : ℂ) : (∫ x : ℝ, (sourceThetaKernel x : ℂ) * Complex.exp (Complex.I * z * (x : ℂ))) = xiReading ((1 / 2 : ℂ) + Complex.I * z)"
+    },
     "D5/S3/Analytic/GoldenTomography/CauchyFeatureRightInverse.cauchy_feature_right_inverse": {
       "module": "D5/S3/Analytic/GoldenTomography/CauchyFeatureRightInverse",
       "name": "D5.S3.Analytic.GoldenTomography.CauchyFeatureRightInverse.cauchy_feature_right_inverse",
@@ -32710,6 +32718,14 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Zeros/Jensen/SourceThetaMomentBounds.source_theta_gaussian_bound": {
+      "module": "D5/S3/Zeros/Jensen/SourceThetaMomentBounds",
+      "name": "D5.S3.Zeros.Jensen.SourceThetaMomentBounds.source_theta_gaussian_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:f262dded0bf2fac41a898970a144096a53aeb9f1c2c0a2845ecbb04b29da9a3c",
+      "line": 138,
+      "signature": "theorem source_theta_gaussian_bound (x : ℝ) : 0 < sourceThetaKernel x ∧ sourceThetaKernel x ≤ (∑' n, thetaMajorant n) * Real.exp (-x ^ 2)"
     },
     "D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization.FixedLineLocalization": {
       "module": "D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization",

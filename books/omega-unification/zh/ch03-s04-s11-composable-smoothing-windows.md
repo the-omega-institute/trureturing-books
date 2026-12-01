@@ -98,6 +98,21 @@ $$
 
 这里每个时钟保留其自身的指数矩。下确界的锐性针对包络中的二次项。若仪器只校准均值为零而允许偏斜，Jensen 不等式给出的下确界会降到 $L^2$。令 $S$ 以概率 $v/(R^2+v)$ 取 $-R$，否则取 $v/R$，即可保持均值零和方差 $v$，又使正部二阶矩趋于 $L^2$。所以在固定方差时，读取位移的符号对称性本身就增强了由 RH 点态界推出的平滑估计。
 
+若仪器还标定了 $\mathbb E e^{|S|}\le2$，则 $S<-L$ 的部分对二次项造成的损失至多 $2\sup_{s\ge L}s^2e^{-s}$。因此对每个 $0<c<1/48$，在充分大的 $L$ 上，耗散项可一致加强为 $c(L^2+v)$。这里还有一个关于标定误差的问题。设两台钟的偏移分布相距至多 $\varepsilon$（总变差），去掉公共部分后，各剩余测度的质量至多为 $\varepsilon$。柯西–施瓦茨不等式把各自的半指数积分压在 $\sqrt{2\varepsilon}$ 以下，因而首项系数 $M\mathbb E e^{S/2}$ 相差至多 $M\sqrt{2\varepsilon}$。即使仪器精确记录所有带标签的零点读数和前四阶矩，平方根指数仍可达到。
+
+### 指数矩标定下的费耶尔系数 {#ou-fejer-exponential-clock-stability}
+
+`ARGUED` 在对数时间上施加对称随机偏移 $S$。记 $\beta=1/2$，$M$ 为第一李质量。规定 $\alpha\ge\beta$、$B>1$ 和 $\mathbb E e^{\alpha|S|}\le B$。若两个偏移分布的总变差为 $\tau>0$，则删去公共测度后，每个余量的质量都是 $\tau$，其 $\alpha$ 指数积分至多 $B-1+\tau$。取 $p=\beta/\alpha$，赫尔德不等式给出 $\int e^{\beta|s|}\,d\mu_{\rm res}\le (B-1+\tau)^p\tau^{1-p}$，$p=1$ 时直接用标定上界。由对称性，半指数积分等于双曲余弦积分。用 $1\le\cosh(\beta s)\le(1+e^{\beta|s|})/2$，得到两个首项系数的差的绝对值至多为
+$$
+\frac M2\big[(B-1+\tau)^p\tau^{1-p}-\tau\big].
+$$
+
+为什么再读取临界线上每个零点的相位均值也不能改善这个指数？取归一化的正偶雅可比 theta 密度 $\Theta$。其高斯上界保证各阶指数矩有限，复傅里叶恒等式经归一化给出 $T(z)=\mathbb E e^{z\Theta}=\xi(1/2+z)/\xi(1/2)$。由 [@thm-ou-ch03-imported-rh]，每个带号非平凡零点纵坐标处有 $T(i\gamma)=0$。[冻结的傅里叶恒等式](lean:D5/S3/Analytic/Fourier/XiThetaTransform.source_theta_fourier_eq_xi) · [冻结的正性与高斯上界](lean:D5/S3/Zeros/Jensen/SourceThetaMomentBounds.source_theta_gaussian_bound)
+
+记 $\sigma_r$ 为在 $\pm r$ 各半取值的分布。取 $r_j=2j\log 2$、$q=2^{-2\alpha}$、$K=\mathbb E e^{\alpha|\Theta|}$、$\lambda=\min(1,B-1)/(64K)$ 和 $t_j=\lambda q^{5j}$。在一台固定参考钟中，对所有 $j\ge1$ 放入 $t_j\Theta*(126\sigma_0+50\sigma_{2r_j})$，余量以 $\alpha$ 指数矩至多 $1+(B-1)/2$ 的对称窄高斯填满。这里卷积表示独立加上所选移位。第 $j$ 台比较钟只将第 $j$ 份换成 $t_j\Theta*(175\sigma_{r_j}+\sigma_{5r_j})$。参考钟的 theta 总质量为 $176\lambda q^5/(1-q^5)<1$。旧成分与一次替换后的新增成分，其指数积分合计至多为 $\lambda K(126q^5/(1-q^5)+50q^3/(1-q^3)+175q^4+1)<32\lambda K$，因为 $q\le1/2$。故两台钟均满足标定上界。
+
+两分布相距至多 $176t_j$。移位系数 $(-126,175,-50,1)$ 在半径 $(0,1,2,5)$ 上消去零、二、四次幂，奇次矩由对称性消去。卷积保留这些矩等式，公共因子 $T(i\gamma)$ 使全部带标签读数相同。令 $P_j(z)=\cosh(5r_jz)-50\cosh(2r_jz)+175\cosh(r_jz)-126$，则首项系数之差为 $Mt_jT(\beta)P_j(\beta)$。当 $j\to\infty$ 时，$P_j(\beta)\sim 2^{5j}/2$ 且 $t_j2^{5j}=\lambda^p t_j^{1-p}$。对充分小的 $\varepsilon$，取第一个满足 $176t_j\le\varepsilon$ 的尺度，则 $q^5\varepsilon<176t_j\le\varepsilon$。因此在总变差上限 $\varepsilon$ 下，系数差的最大可能量级为 $\varepsilon^{1-p}$。在临界点 $\alpha=\beta$，任意小的总变差仍容许一个固定正量级的差。例如 $\alpha=1,j=1$ 时，差精确为 $161M\lambda T(1/2)/65536$。[移位构造与系数计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304870722)
+
 ## C.10.2 独立细分下的窗口斜率 {#ou-window-slope-subdivision}
 
 `ARGUED` 缺口对窗口中心最初的响应还能检验独立正交细分。令 $F_S(L)=\mathbb E[(L+S)_+^2]$，$S$ 对称，$\mathbb E S^2=v>0$。正部平方的导数为 $2x_+$，其 Lipschitz 常数为 $2$，故
