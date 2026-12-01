@@ -463,6 +463,29 @@ python3 books/omega-unification/replay/native-long-wall-zero-word-certificate.py
 python3 books/omega-unification/replay/native-long-wall-acute-guard-certificate.py
 ~~~
 
+### 高标记下离开主导连接轴的时间 {#ou-native-rational-wall-high-mark-escape}
+
+`MODEL` 把每条合格长壁边的正有符号重叠取 $s$ 次幂作为权重，并在各顶点归一化。固定起点的主导坐标平方 $a\in(1/2,25/32)$。只要游走还在该轴，两条轴向边的重叠都是 $C/25$，其中 $C=32a-7$。令 $B=32(1-a)-7$、$r=B/C$、$K=32(1-a)/B$。横向相位为 $\phi$ 时，两条横轴与主轴的重叠比分别为 $b_c(\phi)=(32(1-a)\cos^2\phi-7)_+/C$ 及 $b_s(\phi)=(32(1-a)\sin^2\phi-7)_+/C$。当前一步离开该线的条件概率为
+$$
+h_s(\phi)=\frac{b_c(\phi)^s+b_s(\phi)^s}{1+b_c(\phi)^s+b_s(\phi)^s}.
+$$
+
+`ARGUED` 给定下一步仍在原轴，两种轴向转动等概率。均匀相位下的平均离轴概率为 $\mu_s\sim 2r^s/\sqrt{\pi Ks}$。分子两项各有两个峰，把峰移到零后对数剖面为 $\log r-K\phi^2+O(\phi^4)$。四个高斯积分给出系数，分母与一的差一致为 $O(r^s)$。
+
+对称相位算子 $Pf(\phi)=(f(\phi+\theta)+f(\phi-\theta))/2$ 在 Fourier 频率 $k$ 的特征值为 $\cos(k\theta)$，其中 $e^{i\theta}=(-7+24i)/25$。迹 $2\cos\theta=-14/25$ 排除单位根。取最邻近的整数 $m$，由非零对数线性式 $k\log(e^{i\theta})-2m\log(-1)$ 的下界得 $1-\cos(k\theta)\ge c|k|^{-2A}$。固定整数 $j>2A+1$。当 $s$ 充分大，$h_s$ 到 $j$ 阶的导数都为 $O(r^s s^j)$。逐 Fourier 系数除以 $1-\cos(k\theta)$，得到 Poisson 解 $(I-P)g_s=h_s-\mu_s$ 及 $\|g_s\|_\infty=O(r^s s^j)$。[Baker 与 Wüstholz 的对数线性式下界](https://doi.org/10.1515/crll.1993.442.19)
+
+考虑无吸收的相位游走，在 $N=\lfloor t/\mu_s\rfloor$ 步内加总中心化离轴概率。Poisson 方程把和写为望远镜项及鞅，后者总方差为 $O(N\|g_s\|_\infty^2)=o(1)$。概率平方和至多为 $N\|h_s\|_\infty^2=o(1)$。因此生存因子乘积的期望一致趋于 $e^{-t}$。首次离轴步数 $T_s$ 满足 $\mu_s T_s\Longrightarrow\mathrm{Exp}(1)$。把一致尾界用在连续的 $\lfloor1/\mu_s\rfloor$ 步区块上，还得到 $\mathbb E T_s\sim\mu_s^{-1}$。临界线冻结定理 [@thm-ou-ch03-imported-rh] 给出实际正纵坐标，固定正标定下的 $s=\kappa\gamma$ 也满足这些极限。
+
+若轴线含坍缩尖点，从距离尖点固定整数 $k\ge1$ 处出发，先离轴再到尖点的概率渐近为 $k\sqrt{2\mu_s}$。改用反号的 Poisson 正确子 $(I-P)g_s=\mu_s-h_s$。函数 $e^{-\omega_\pm k}(1+g_s(k))$ 在尖点归一为一后，可夹逼尖点吸收概率。这里 $\cosh\omega_\pm=(1-\mu_s(1\pm\epsilon_s))^{-1}$。提出指数因子后，余量一致为 $\mu_s-\mu_s(1\pm\epsilon_s)+o(\mu_s)$。误差由 $O((\sqrt{\mu_s}+\|h_s\|_\infty)\|g_s\|_\infty+\mu_s\|h_s\|_\infty)$ 控制。令 $\epsilon_s$ 慢于相对误差趋零，得到两侧界。由于 $\|g_s\|_\infty=o(\sqrt{\mu_s})$，展开两侧界便给出所述首项。
+
+给定先离轴，取单步折扣 $z=e^{-t\mu_s}$ 来读离轴时间。尖点变换 $u_z$ 的同一夹逼使用均值 $\mu_z=1-z+z\mu_s$，故 $1-u_z\sim k\sqrt{2\mu_z}$。若 $V_z$ 为运行步数的折扣和期望、$w_z$ 为离轴变换，则 $1-u_z-w_z=(1-z)V_z$。在停止步前使用 Poisson 望远镜，得 $w_z=z\mu_s V_z+O(\|g_s\|_\infty)$。替换误差由 $(1-z)V_z\le1$、折扣离轴质量至多一及尖点邻点的访问次数期望至多二闭合。故 $w_z/w_1\to(1+t)^{-1/2}$。缩放后的条件离轴时间趋于形状 $1/2$、速率一的 Gamma 分布。
+
+`CERT` 尖点代表 $A_{-j}(1)$ 的缩放坐标为 $(-31,0,17)/25$，主导平方为 $a=961/1250$，且 $r=83/3667$、$K=4624/249$。一次合格的 $+i$ 步给出距尖点一步的离尖点起点。从仓库根目录运行以下有理复算。
+
+~~~sh
+python3 books/omega-unification/replay/native-long-wall-escape-certificate.py
+~~~
+
 ### 保留全部卦门对称，有限次检验还能决定全局平坦性吗？ {#ou-app-native-finite-frame-symmetry}
 
 `ARGUED` [单三角形判据](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias)使用了**所有**左右平移下的不变性。如果只要求 §38.18 的有限原生门群对称，则任何有限条指定的大圆弧都允许一个解析反例。令 $\mathcal P$ 为这些弧所在的二维线性平面及其全部原生门像组成的有限集。在单位旋量球上定义

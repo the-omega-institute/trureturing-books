@@ -463,6 +463,29 @@ Run the exact guard and transition checks from the repository root.
 python3 books/omega-unification/replay/native-long-wall-acute-guard-certificate.py
 ~~~
 
+### High-mark escape from a dominant connector axis {#ou-native-rational-wall-high-mark-escape}
+
+`MODEL` Give each eligible long-wall edge weight equal to its positive signed overlap raised to $s$, and normalize at each vertex. Hold the starting dominant squared coordinate $a$ fixed in $(1/2,25/32)$. While the walk stays on this axis, the two axial edges have overlap $C/25$ with $C=32a-7$. Put $B=32(1-a)-7$, $r=B/C$, and $K=32(1-a)/B$. The off-axis to axial overlap ratios are $b_c(\phi)=(32(1-a)\cos^2\phi-7)_+/C$ and $b_s(\phi)=(32(1-a)\sin^2\phi-7)_+/C$ at transverse phase $\phi$. The conditional probability of leaving the line is
+$$
+h_s(\phi)=\frac{b_c(\phi)^s+b_s(\phi)^s}{1+b_c(\phi)^s+b_s(\phi)^s}.
+$$
+
+`ARGUED` Conditional on staying on the line for another step, the signs of the axial rotation are equally likely. The mean hazard $\mu_s$ over uniform phase satisfies $\mu_s\sim 2r^s/\sqrt{\pi Ks}$. Each of the two numerator terms has two maxima with local log profile $\log r-K\phi^2+O(\phi^4)$ after translating the maximum to zero. The four Gaussian integrals give the coefficient. The denominator differs uniformly from one by $O(r^s)$.
+
+The symmetric phase operator $Pf(\phi)=(f(\phi+\theta)+f(\phi-\theta))/2$ has eigenvalue $\cos(k\theta)$ at Fourier frequency $k$, with $e^{i\theta}=(-7+24i)/25$. Its trace $2\cos\theta=-14/25$ precludes a root of unity. The nonzero linear form $k\log(e^{i\theta})-2m\log(-1)$ for the nearest integer $m$ gives $1-\cos(k\theta)\ge c|k|^{-2A}$ by the lower bound for linear forms in logarithms. Fix an integer $j>2A+1$. For sufficiently large $s$, all derivatives of $h_s$ through order $j$ are bounded by $O(r^s s^j)$. Fourier division by $1-\cos(k\theta)$ gives the Poisson solution $(I-P)g_s=h_s-\mu_s$ and $\|g_s\|_\infty=O(r^s s^j)$. [Baker and Wüstholz, linear forms in logarithms](https://doi.org/10.1515/crll.1993.442.19)
+
+Sum the centered hazards on the unkilled phase walk through $N=\lfloor t/\mu_s\rfloor$ steps. The Poisson equation expresses the sum as a telescoping term and a martingale with total variance $O(N\|g_s\|_\infty^2)=o(1)$. The sum of squared hazards is at most $N\|h_s\|_\infty^2=o(1)$. The expected product of the survival factors therefore tends to $e^{-t}$ uniformly in the starting phase. This gives $\mu_s T_s\Longrightarrow\mathrm{Exp}(1)$ for the first nonaxial move $T_s$. Applying the uniform tail bound on successive blocks of length $\lfloor1/\mu_s\rfloor$ also gives $\mathbb E T_s\sim\mu_s^{-1}$. These limits hold along $s=\kappa\gamma$ at positive calibration, with actual positive ordinates supplied by [@thm-ou-ch03-imported-rh].
+
+On an axis line containing the collapsed tip, start at fixed integer distance $k\ge1$ from it. The probability of nonaxial exit before reaching the tip is asymptotic to $k\sqrt{2\mu_s}$. To see this, use the opposite Poisson corrector $(I-P)g_s=\mu_s-h_s$. The functions $e^{-\omega_\pm k}(1+g_s(k))$, normalized to one at the tip, compare with the probability of tip absorption. Here $\cosh\omega_\pm=(1-\mu_s(1\pm\epsilon_s))^{-1}$. After removing the exponential factor the residual is $\mu_s-\mu_s(1\pm\epsilon_s)+o(\mu_s)$ uniformly in the index. The error bound follows from $O((\sqrt{\mu_s}+\|h_s\|_\infty)\|g_s\|_\infty+\mu_s\|h_s\|_\infty)$. Taking $\epsilon_s\downarrow0$ slower than the relative error gives the two bounds, and $\|g_s\|_\infty=o(\sqrt{\mu_s})$ leaves the stated first term.
+
+For the exit time conditional on exiting first, discount one step by $z=e^{-t\mu_s}$. The same comparison for the tip transform $u_z$ uses the mean $\mu_z=1-z+z\mu_s$, so $1-u_z\sim k\sqrt{2\mu_z}$. If $V_z$ is the expected discounted number of running steps and $w_z$ is the exit transform, then $1-u_z-w_z=(1-z)V_z$. The Poisson equation with the stopped walk gives $w_z=z\mu_s V_z+O(\|g_s\|_\infty)$. To bound this replacement error, telescope the corrector and use $(1-z)V_z\le1$, total discounted exit mass at most one, and at most two expected visits to the neighbor of the tip. Hence $w_z/w_1\to(1+t)^{-1/2}$. The scaled conditional exit time has the gamma limit of shape $1/2$ and rate one.
+
+`CERT` The tip representative $A_{-j}(1)$ has scaled coordinates $(-31,0,17)/25$, dominant square $a=961/1250$, $r=83/3667$ and $K=4624/249$. One allowed $+i$ move gives an off-tip start at distance one. Run the rational check from the repository root.
+
+~~~sh
+python3 books/omega-unification/replay/native-long-wall-escape-certificate.py
+~~~
+
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-app-native-finite-frame-symmetry}
 
 `ARGUED` The [single-triangle criterion](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias) assumes invariance under **all** left and right translations. Requiring the finite native gate symmetries of §38.18 allows an analytic counterexample on any prescribed finite set of great-circle arcs. Let $\mathcal P$ contain their two-dimensional linear planes and all images of these planes under the native gate group. On the unit spinor sphere put
