@@ -158,6 +158,8 @@ Suppose the instrument reports $\sqrt B,\sqrt{A_{\max}}$ with absolute length er
 
 With the fixed label $A_+$, the function $A_+-B=J+D/2$ at fixed $B=b$ is strictly convex. Its derivative is negative at the waist and positive at a fixed point farther into the half-band. The unique minimum is at $s_b=\sqrt b\,K_m''(0)/(2^{5/2}G''(0))+O(b^{3/2})$, obtained by expanding the derivatives of the even $J$ and odd $D$ at the waist. There are equal readings on the two sides of the minimum. At fixed $B$ the leg length increases strictly with $s>0$ because $B_\ell>0$ and $B_s=-K_t'(s)\ell^4/3+O(\ell^6s)<0$. The two locations consequently give different calibrated heights.
 
+With $B=b$ fixed, the largest exact height ambiguity can also be computed. Let $\ell_0=\ell(0,b)$ and $H=K_m''(0)$. As a common reading rises from the minimum to the waist value, the left position decreases and the right position increases. The farthest pair is the waist and its matching point on the other branch. Dividing the change of $J+D/2$ from its waist value by $s$ and expanding gives $s_2=\ell_0 H/(2G''(0))+O(\ell_0^3)$. The implicit branch at fixed $b$ gives $\ell(s,b)-\ell_0=K_t''(0)\ell_0^3s^2/24+O(\ell_0^3s^4+\ell_0^5s^2)$. Since $dt/d\ell=-\ell^{-2}+O(1)$, the largest height difference is $K_t''(0)H^2\ell_0^3/[96G''(0)^2]+O(\ell_0^5)$.
+
 The report $B$ alone can still distinguish prescribed heights that are far enough apart. For the regular band $|s|\le U$ and fixed $\ell$ its range is exactly $[B(U,\ell),B(0,\ell)]$. Fix the greater height $t_2$ and let $t_*$ be the height of the short-leg root of $B(U,\ell(t_*))=B(0,\ell(t_2))$. For $t_1<t_2$ an exact common report is possible precisely when $t_2-t_1\le t_2-t_*$, where
 
 $$
