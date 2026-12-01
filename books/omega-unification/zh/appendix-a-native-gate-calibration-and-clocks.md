@@ -632,6 +632,33 @@ $$
 
 `ARGUED` 精确恢复可推广至任意已知带符号单位制备。对原生门 $q=u_ap\bar u_b$，若 $h_i(q)=h_i(p)$，则 $r=\bar p q=w+xi$。由 $ru_b=\bar p u_ap$ 的实部得 $w-b_1x=1$。单位圆与正重叠 $w>0$ 迫使 $r=1$。移动弧的 $p,q$ 在右乘的复数域 $\mathbb R+\mathbb R i$ 上线性独立。霍普夫读数相同的另一候选形如 $qc$，其中 $c$ 是单位右相位。两个短弧中点同读给出 $p+qc=(p+q)d$，非零复数 $d$ 吸收了归一化因子。线性独立迫使 $c=d=1$。从已知制备逐段递推即可恢复带符号轨迹。若测量体对角轴 $(i+j+k)/\sqrt3$，制备 $1$ 上的地址 $165$ 与 $455$ 产生不同的正重叠端点，但两条弧上的霍普夫读数各处相同。若用零点谱制备这些门词，还须以经典 RH 为输入，并验证制备规则能够依序实现这些地址。[任意制备的推导、独立复核与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300298124)
 
+### 两处局部直角的时钟与输运联合读数 {#ou-two-local-right-turn-transport}
+
+`ARGUED` 在带符号单位旋子球 $S^3$ 上，设三段角长 $a_i\in(0,\pi/2)$，记 $s_i=\cos a_i$、$t_i=\sin a_i$。令 $g=q_0\cdot q_3$、$d=\arccos g$、$r=g-s_1s_2s_3$，并记 $D=\det(q_0,q_1,q_2,q_3)$。当两处相邻转角为直角时，首末余向量 $q_0-s_1q_1$ 和 $q_3-s_3q_2$ 都垂直于中间平面。在由 $q_1,q_2$ 和环境定向确定的正交补内，其有向夹角 $\theta$ 满足
+
+$$
+\left(\frac{r}{t_1t_3},\frac{D}{t_1t_2t_3}\right)=(\cos\theta,\sin\theta).
+$$
+
+固定腿长时，取中间平面的正交标架、归一化的首端余向量及其正向补向量，即可按该对读数恢复四个顶点。每个单位圆点对应一个有序 $SO(4)$ 轨道。对数钟相等时 $r=0$，而 $|D|$ 最大。$D=0$ 时路线恰为秩三，$r=\pm t_1t_3$。
+
+沿三段前进，再沿直接短弧返回，采用上一节的横向交换读数 $\chi$。全区间的精确式为
+
+$$
+\chi=\frac{D}{2\sin d}\left(1+\frac{r}{(1+s_1)(1+s_3)}\right).
+$$
+
+为计算该读数，写 $J_i=(q_{i-1}+q_i)q_i^\top/(1+s_i)$，逐段输运为 $I-J_i$。设线性泛函 $\mathcal L(ab^\top)=\det(q_0,q_3,b,a)$。直接回程沿 $q_0+q_3$ 的修正在 $\mathcal L$ 中消失，故 $2\sin d\,\chi=\mathcal L[(I-J_3)(I-J_2)(I-J_1)]$。令 $A=1+s_1$、$B=1+s_2$、$C=1+s_3$。展开后 $-J_2,J_2J_1,J_3J_1,-J_3J_2J_1$ 的收缩依次为 $D/B,s_2D/B,(g+s_2s_3)D/(AC),-s_2s_3D/C$，其余项含重复列。求和即得公式。由于 $|r|\le t_1t_3<(1+s_1)(1+s_3)$，$\chi$ 与 $D$ 同号。已知 $r$ 时，$\chi$ 的一位符号就区分两种镜像，有向体积为零时只剩一种。
+
+短等长弧给出反演误差的精确量级。令 $0<a_1=a_2=a_3=a\le\pi/6$，记 $s=\cos a,t=\sin a$ 及 $(x,y)=(\cos\theta,\sin\theta)$。有 $g=s^3+t^2x$ 和 $\chi=t^2 f_a(x)y$，其中
+
+$$
+f_a(x)=\frac{1+[(1-s)/(1+s)]x}{2\sqrt{(\rho-x)(1+s^3+t^2x)}},\qquad
+\rho=\frac{1+s+s^2}{1+s}.
+$$
+
+在该角长范围内，$f_a$ 有统一正下界，$f_a,f_a'$ 一致有界。先用 $g$ 求 $x$，再用 $\chi$ 求 $y$，得到读数对的距离与 $t^2$ 倍单位圆弦距同阶。$g$ 有统一正下界，故以直接对数钟替代 $g$ 仍有同一阶。反演增益为 $a^{-2}$ 量级，取相同的 $x$ 和相反的非零 $y$ 即达到该量级。[四段路径的 Gram 计算](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+
 ## 同一原生钟时的有理求积 {#ou-app-exact-native-prefix-cubature}
 
 这里的前缀、闭路时钟和标架分布沿用[同钟原生前缀标定](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-prefix-calibration)。 [两步混合](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)给出有理闭路对 $g,h$、平均算子 $P$、两步范数 $q$ 与覆盖指数 $\beta$。[有限标架检验](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-common-frame)给出带限空间的矩条件。
