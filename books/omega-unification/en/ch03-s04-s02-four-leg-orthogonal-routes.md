@@ -647,6 +647,26 @@ For leg lengths $\theta_j<\pi/2$ of sum $L$, the achievable lifted endpoint dist
 
 The inverse cost function $g(x)=\arccos(e^{-x})$ is increasing and concave. Any vector of leg costs summing to $t$ therefore has total length at most $N g(t/N)$. Interpolate the cost vector of a shortest route linearly towards equal costs. Concavity and the fixed total imply that the sum of lengths increases monotonically, while the largest leg length decreases. The interval of achievable endpoint distances can only expand, so the prescribed $d$ remains attainable throughout. At the equal-cost endpoint the upper length bound is realized. This gives all intermediate lengths with the same time and budget.
 
+<a id="ou-native-fresnel-midcut"></a>
+
+**Does summing amplitudes at a cut identify each equal-time route?** `MODEL` Take the [native right corner](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) with $0<t<1$. Its direct arc and two equal legs have the same signed endpoints and total logarithmic time $T=4K\operatorname{artanh}(t^2)$. At half time the direct arc has $x=y$, whereas the junction is $(1,t,-t,-t^2)/(1+t^2)$. Give the transverse coordinate $Y=L(x-y)/\sqrt2$ a calibrated length scale $L>0$. The two routes specify candidate cut positions $0$ and $d=\sqrt2 Lt/(1+t^2)$, with both outer endpoints at $Y=0$. Assign an auxiliary one-dimensional free propagator of mass $M>0$ to this coordinate. This choice supplies the action for the probe.
+
+`ARGUED` For duration $s$, the free kernel is $\mathcal K_s(v,u)=\sqrt{M/(2\pi i\hbar s)}\,\exp[iM(v-u)^2/(2\hbar s)]$. Integration over the complete midpoint cut reproduces the direct kernel,
+$$
+ \int_{\mathbb R}\mathcal K_{T/2}(0,Y)\mathcal K_{T/2}(Y,0)\,dY=\mathcal K_T(0,0).
+$$
+The integral has its Fresnel value, obtained by inserting $e^{-\epsilon Y^2}$ and sending $\epsilon\downarrow0$. With $a=\hbar T/(4M)$ the integrand is proportional to $e^{iY^2/(2a)}$. Its phase at $d$ relative to its phase at $0$ is $e^{i\chi}$ with $\chi=d^2/(2a)$, so these two individual contributions have equal phase precisely for $\chi\in2\pi\mathbb Z$. A single integrand value still carries one extra inverse-length factor before the cut measure is applied. [Finite quadratic path composition in *Quantum Geometry*, Appendix E.8.3.4](https://github.com/the-omega-institute/trureturing-books/blob/f1cdc410fe2b6d0b385bdfb1341841a8aa209745/books/quantum-geometry/en/appendix-e-s08-s03-orbits-and-structure.md#L239)
+
+To compare finite selections, insert a Gaussian amplitude transmission $e^{-(Y-c)^2/(2\sigma^2)}$ at the cut and call the integrated amplitude $A_c$. Use the same coherent input, endpoint readout, calibrated gain and width in both runs, moving only the aperture center. Integrate the transmitted amplitude before squaring. Completing the square gives
+$$
+ \frac{A_d}{A_0}=\exp\!\left(\frac{i d^2}{2(a-i\sigma^2)}\right),
+ \qquad \frac{|A_d|^2}{|A_0|^2}
+   =\exp\!\left(-\frac{d^2\sigma^2}{a^2+\sigma^4}\right).
+$$
+For $d>0$ every finite positive width gives a ratio below one, even when the two point phases agree. The smallest intensity ratio occurs at $\sigma^2=a$ and equals $e^{-\chi}$. As the corner shrinks, $d$ and $\sqrt a$ both have order $t$, and $\chi\to ML^2/(\hbar K)$. An aperture matched to $\sqrt a$ therefore retains the limiting ratio $\exp[-ML^2/(\hbar K)]$, whereas a fixed $\sigma>0$ gives $1-(2L^2/\sigma^2)t^2+O(t^4)$. These formulas use point endpoints. Finite input and output localization widths small compared with $\sqrt a$ give the corresponding point limit as the corner shrinks. The unrestricted cut still obeys the exact composition above.
+
+`CERT` At $t=1/2$ with $M=L=\hbar=K=1$, $d^2=8/25$ and $\chi=8/[25\log(5/3)]$. At the matched width the intensity ratio lies between $0.53449$ and $0.53450$. This can also be checked by direct complex integration on $|Y|\le |c|+20\sigma$ for each of $c=0,d$. After removing the common kernel prefactor, the absolute tail is bounded by $2\sigma e^{-200}/20$.
+
 ## Locating the right junction from timing and orientation {#ou-timed-right-junction-location}
 
 `ARGUED` What does a constant-speed detector learn about a single exact right replacement? Fix the initial and terminal spinor lifts $p,r$ at acute distance $c>0$. Let a right route through $q$ have acute leg lengths $0<a,b<\pi/2$ and total length $L$. If both routes move at the same known speed $v>0$ without waiting, their arrival-time difference is $(L-c)/v$. Their logarithmic costs agree. In the continuous spinor model the complete timing window and the inverse formula are
