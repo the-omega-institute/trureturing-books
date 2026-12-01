@@ -132,6 +132,20 @@ $$
 
 Since $G$ is finite, its complement is a finite union of projective hyperplanes and is Haar null. The domain $\mathcal D$ is $G$-invariant and $\rho$ is injective there, so transporting the native chain by this bijection gives an almost-everywhere Markov factor on $\rho(\mathcal D)$; the same map retains each legal edge's raw duration and every finite sum. Global tip failure is not an almost-everywhere Haar no-go; the full-support rational law cannot discard these positive-mass fibers. This construction also does not supply closure of the original selected two-dimensional blind plane.
 
+### Reflection classes under the meridian ternary comparison {#ou-actual-body-meridian-heap-classes}
+
+`ARGUED` On a fixed regular meridian let $q(\theta)=e^{i\theta}$ and apply the Omega ternary comparison $[x,y,z]=xy^{-1}z$. Center the three angles at the waist, writing $u,v,w$, and assume $|u|+|v|+|w|<\pi/4$ so every compared output stays in the regular meridian. The output coordinate is $u-v+w$. A common reflection of all three inputs negates that output. Separate input reflection classes determine a unique output class precisely when at most one of $u,v,w$ is nonzero. Indeed requiring $(s_1u-s_2v+s_3w)^2$ to be constant over the eight sign patterns forces its three distinct pair-sign coefficients $-2uv,2uw,-2vw$ to vanish.
+
+The simultaneous-reflection-invariant squares and pair products do determine the output through
+$$
+(u-v+w)^2=u^2+v^2+w^2-2uv+2uw-2vw.
+$$
+A fixed finite spectral height space can recover the odd Hopf height products from disk measurements. For the angular products use $u=-\arcsin Z/2$ for height $Z$, and multiply the recovered $Z_iZ_j/4$ by the two even factors $\arcsin(Z_i)/Z_i$ and $\arcsin(Z_j)/Z_j$ with their limiting values at zero. On a compact regular band these factors are Lipschitz in the corresponding squared heights. Thus a linear kernel error gives a linear error in the squared ternary output, with square-root resolution for its absolute angle at the waist. [Meridian reflection and correlations](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306998908)
+
+For positive input magnitudes $a,b,c$, the four candidate output magnitudes are $a+b+c$, $|a+b-c|$, $|a-b+c|$ and $|-a+b+c|$. The latter three squared differences are $4a(b-c)$, $4b(a-c)$ and $4c(a-b)$. There are four distinct classes when the magnitudes are pairwise distinct, three when exactly two agree and two when all agree. The minimum squared separation also includes the gaps to the largest value, namely $4a(b+c)$, $4b(a+c)$ and $4c(a+b)$. An error below half the minimum gap preserves the nearest label. [Class count and separation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7307074622)
+
+The common reflection formula used the one-meridian carrier. In the full-imaginary-spindle analogue, the ordinary rays $2+i$, $1+i$, $1+j$ give ternary output $3-i+3j-k$. Its reflection is proportional to $11-3i+9j-3k$. Reflecting the inputs first gives the output $3+i+3j+k$. The two output directions are distinct even in the reflection quotient, since actual reflection preserves the oriented imaginary direction. [Exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306998908)
+
 ### Geometric reflection and native path pairings {#ou-boundary-native-geometric-reflection}
 
 **Does geometric $F$ lift to the required projective state?** `ARGUED` On the full projective carrier there is no involution $J$ satisfying $\rho J=F\rho$. Since $F$ sends the future tip to the past tip and the latter has only the scalar ray $[1]$ as its inverse image, $J$ would send every pure-imaginary ray to $[1]$. The distinct inputs $[i],[j]$ already contradict injectivity of an involution. This proof applies to the original rational unit rays, all rational rays and real projective space. It is a set-theoretic obstruction for the stipulated global registration and tip swap.
