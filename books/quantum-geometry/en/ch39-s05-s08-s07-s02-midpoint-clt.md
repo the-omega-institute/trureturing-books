@@ -130,4 +130,32 @@ All bounds are uniform in the start. In each retained tile the conditional sampl
 For $L\ge K/2$, the tile estimate compares $(S_L-\mu L)/(\sigma\sqrt L)$ to $\Phi$. The scale change to $\sqrt K$ changes the normal distribution function by $O(i/K)$ uniformly in its argument, using boundedness of $|x|\Phi'(x)$. The center change and the deterministic comparison (4) shift the normalized variable by at most $C_\rho(1+i)/\sqrt K$. Bounding the distribution of a pointwise perturbed variable between the two shifted distributions and using the bounded normal density gives a conditional error $C_\rho(1+i)/\sqrt K$ for $(E_s(n)-\mu K)/(\sigma\sqrt K)$. The total weight of $L<K/2$ is exponentially small. Summing by (10) gives $C_\rho/\sqrt K$.
 
 For the second moment, (8) and (10) give mean $O_\rho(1)$ and second moment $K\sigma^2+O_\rho(1)$ for the mixture of $S_L-\mu K$. The mean within depth $L$ is $-\mu i+O_\rho(1)$, and its conditional variance is $L\sigma^2+O_\rho(1)$. The difference in (4) has bounded $L^2$ norm under the mixture, so by Cauchy–Schwarz the physical second moment differs by $O_\rho(\sqrt K)$ and its mean is still $O_\rho(1)$. These bounds also imply $E_s(n)/\log n\to\mu/\log\Lambda$ in probability uniformly over starts. The density limit in O.2.7 identifies this with $c(\rho)$. Finally, $\log n=K\log\Lambda+O(1)$ and $E_s(n)=O_\rho(K)$ give a uniform pointwise difference $O_\rho(K^{-1/2})$ upon changing the normalization and center to those in (1). The same change preserves the second-moment limit. This proves (1) and the variance claim. The bounded physical error leaves the order-one fluctuation law and any phase-dependent bounded term in the mean open. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]
+
+### How does the variance depend on the hopping ratio?
+
+The mean coefficient $c(\rho)$ and variance coefficient $V_\rho$ extend continuously to $0\le\rho\le1$ when the chain-length limit is taken first. In particular, both one-sided variance limits retain the strictly positive lower bound $\pi_A b_0^2/(2\Lambda^4\log\Lambda)$ of (9).
+
+To see continuity, fix one first-return word and follow its two boundary responses from the mark. For each $t>1$, set $u=t^{-2}$. The five rational updates in O.2.7.1 have denominators at least $1-u$ throughout $0\le\rho\le1$ and $0\le z\le1$, since $a^2+A_0=1-b^2\le1$ in that section's notation. The same bound holds for the two-site $BAB$ reset denominator $1-ua_4^2$. The incoming responses after the mark are fixed. Induction therefore extends each finite history continuously to both endpoints. The one- and two-site logarithmic losses are bounded in absolute value by $-\log(1-t^{-2})$, integrable on $(1,\infty)$. The kernel-free slice contributions are continuous by continuity of the binary entropy, including pure occupancies. Thus its total reward $R_\rho$ is continuous for this return word. [Scalar updates and slice integrals in Appendix O.2.7.1](ch39-s05-s08-s07-s01-midpoint-coefficient.md)
+
+The word probabilities $\Lambda^{-T}$ and exponential tail of $T$ are independent of $\rho$. Since $|R_\rho|\le b_0T$, the sums for $\mathbb E R_\rho$, $\mathbb E(TR_\rho)$ and $\mathbb E R_\rho^2$ converge uniformly on $[0,1]$. Truncating to $T\le d$ discards at most $C(d+1)^2\theta_0^d$ from any of these moments, for constants $C<\infty$, $\theta_0<1$ independent of $\rho$. In (6) the denominator is fixed as well. The stationary frequency of the marked transition is $\pi(A,0)/\Lambda$, and consecutive marks delimit independent cycles of mean length $\mathbb ET$, so $\mathbb ET=\Lambda/\pi(A,0)$. Formula (6) now gives the two continuous extensions, using $c(\rho)=\mu/\log\Lambda$.
+
+At $\rho\downarrow0$ a single indexed step contributes exactly $b_0$ in the limit if its child is $B$ or $C$, and zero if it is $A$. Indeed $A_0\to0$, $a,a_4\to1$ in the slice formulas, so the singleton increment tends to $b_0$, the pair and the middle $BAB$ increments to zero. The isolated dimers and outer $BAB$ bonds contribute $b_0$ throughout. This reduces the endpoint variance to the fluctuations of a child-type count. The parent-to-child count matrix and its tilted characteristic polynomial are
+$$
+M=\begin{pmatrix}7&4&2\\6&3&2\\4&2&1\end{pmatrix},\qquad
+P(x,z)=\det\!\bigl(xI-M\operatorname{diag}(1,z,z)\bigr)
+=x^3-(7+4z)x^2-(4z+z^2)x-z^2 .
+$$
+Let $x(t)$ be the positive Perron root at $z=e^t$, so $x(0)=\Lambda$. The type transition is $D_w^{-1}MD_w/\Lambda$ with $D_w=\operatorname{diag}(w_A,w_B,w_C)$. Weighting each visit to $B,C$ by $e^t$ therefore gives limiting log moment per step $\log x(t)-\log\Lambda$. The eigenvalue is simple and isolated near $t=0$. Its spectral projection gives a bounded analytic prefactor nonzero at zero. Differentiating twice gives the limiting variance per step. Equivalently, the same bounded-reward path at $\rho=0$ has the first-return moment formula (6). Thus
+$$
+c(0^+)=\frac{b_0}{\log\Lambda}\frac{x'(0)}{\Lambda},\qquad
+V_{0^+}=\frac{b_0^2}{\log\Lambda}
+\left[\frac{x''(0)}{\Lambda}-\left(\frac{x'(0)}{\Lambda}\right)^2\right].
+$$
+For a numerical check, put $l=\Lambda$, $d=3l^2-22l-5$ and $v=x'(0)=(4l^2+6l+2)/d$. Implicit differentiation of $P(x(t),e^t)=0$ gives
+$$
+x''(0)=\frac{4l^2+8l+4+(16l+12)v-(6l-22)v^2}{d}.
+$$
+These expressions give $c(0^+)\approx0.10850868$ and $V_{0^+}\approx0.04486459$ in natural-log units.
+
+At $\rho\uparrow1$, the limits are given by the same first-return law with $q=1/\sqrt3$, $A_0=1/3$ and $a_4=2/\sqrt5$ in its slice rewards. The return words $4$ and $3344$ still collect $0$ and $2b_0$, respectively. This is an iterated limit of coefficients measured on the physical chains at fixed $0<\rho<1$. At exactly $\rho=1$ all microscopic hoppings equal one, and the physical comparison used for the CLT assumes fixed $0<\rho<1$. At exactly $\rho=0$ only the disjoint $C$ bonds hop. For example, on $2n$ sites containing $k$ such bonds one half-filled ground state occupies each negative-energy dimer mode and any $n-k$ isolated site orbitals. In this state the physical midpoint entropy equals $b_0$ if a $C$ dimer crosses the cut and zero otherwise, uniformly in chain length.
 :::
