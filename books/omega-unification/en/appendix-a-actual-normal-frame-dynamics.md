@@ -371,3 +371,22 @@ $$
 $$
 
 The two limits are reversible for the normal-time stationary base law and conditional signed Haar. They give nonnegative ordinary chronological reflection pairings in the stationary limit. For the fundamental signed mode their additional energy is $\kappa\lambda$. The full persistent RH occurrence law then gives the exact Euclidean factor $\mathbb E e^{-\kappa\Lambda t}$ and its reconstructed real-time cosine after removing geometric energy. The Brownian and jump modes have different higher representation energies. The specified mark-dependent variance and burst intensity are preparation laws. The actual normal metric and logarithmic overlap clock determine the geometric transport of every implemented path. Both constructions use diverging physical path variation as resolution increases. For example, at fixed finite mark the Brownian loops have length of order $r$ per loop, elapsed time of order $r^4$, and total elementary count of order $r^{-6}$ over a fixed positive vertical time. A finite fixed physical arclength rate cannot implement this same vertical limit.
+
+## Stability of measured one-step and two-step clock agreement {#ou-rh-mark-persistence-stability}
+
+Let $\Lambda_1,\Lambda_2$ have the same full RH height occurrence law $\mu$, with any coupling. The measured one-step and two-step gap at positive logged calibration $c$ is
+\[
+G(c)=\mathbb E e^{-2c\Lambda_1}-\mathbb E e^{-c(\Lambda_1+\Lambda_2)}
+=\tfrac12\mathbb E(e^{-c\Lambda_1}-e^{-c\Lambda_2})^2.
+\]
+Exact agreement forces $\Lambda_1=\Lambda_2$ almost surely. To measure approximate agreement in rate rather than in exponential coordinates, use $D=\mathbb E\min(1,|\Lambda_1-\Lambda_2|)$. The full Poisson-weighted law has $\mu(\Lambda>R)\asymp \log R/R$. The Riemann–von Mangoldt count with multiplicities also gives mass at least a constant times $\log R/R^2$ to every interval of a sufficiently large fixed length within $[R,2R]$.
+
+At one fixed $c>0$, $G(c)\le\epsilon$ implies $D=O(\log\log(1/\epsilon)/\log(1/\epsilon))$. On both rates at most $R$ apply the inverse exponential, with Lipschitz constant $e^{cR}/c$, and use Cauchy–Schwarz. The remaining mass is bounded by $2\mu(\Lambda>R)$. Take $R=\log(1/\epsilon)/(4c)$. For sharpness exchange equal masses of order $\log R/R$ between $[R,2R]$ and $[3R,4R]$ and leave the remaining mass on the diagonal. The scalar gap is at most the exchanged mass times $e^{-2cR}$, while the exchanged rates are more than one unit apart.
+
+When all calibrated gaps for the same latent coupling are bounded by $\epsilon$, finitely many dyadic calibrations already give the sharper estimate
+\[
+D=O\big(\epsilon^{1/3}\log^{2/3}(1/\epsilon)\big).
+\]
+For $h\le\min(\Lambda_1,\Lambda_2)<2h$, the clipped rate difference is at most $C h|e^{-\Lambda_1/h}-e^{-\Lambda_2/h}|$. Use Cauchy–Schwarz with the mass of this dyadic range and $G(1/h)$, then sum the resulting $O(\sqrt{\epsilon h\log(2h)})$ over $h\le R$. The remainder is $O(\log R/R)$. Balance at $R\asymp(\log(1/\epsilon)/\epsilon)^{1/3}$. For the matching lower, partition $[R,2R]$ into cells of fixed length and exchange equal masses between two fixed-width separated intervals within each. The total exchanged mass is of order $\log R/R$. The two rates differ by at most a fixed constant, so uniformly for all $c>0$ the exponential difference is at most $Cce^{-cR}\le C/R$. Hence the clock gaps are $O(\log R/R^3)$, and the clipped rate discrepancy attains the stated order.
+
+Unequal logged leg calibrations $c,d>0$ also enforce exact persistence for any coupling of the same marginals. Put $X_i=e^{-c\Lambda_i}$ and $\Phi(x)=x^{1+d/c}/(1+d/c)$. The directed gap $\mathbb E e^{-(c+d)\Lambda_1}-\mathbb E e^{-c\Lambda_1-d\Lambda_2}$ equals the expected strictly convex divergence $\Phi(X_1)-\Phi(X_2)-\Phi'(X_2)(X_1-X_2)$. The dyadic estimates carry over to any fixed positive ratio $d/c$ by integrating the exponential derivatives over the first unit of rate difference. The bounded-distance swaps above have directed gaps $O(\log R/R^3)$ uniformly over both positive calibrations, so measuring all such pairs at the same accuracy preserves the sharp order.
