@@ -632,3 +632,32 @@ $$
 Conjugation sends $b$ to $Qb$ for a laboratory rotation $Q$. The derivative at zero is an invariant linear functional on the three-dimensional rotation representation, so it vanishes. The invariant Hessian is a scalar multiple of the identity, as follows by testing coordinate half-turns and cyclic permutations. Therefore every such smooth observable changes by at most order $\epsilon^6$ at the axial zero, and the trace deficit has a nonzero coefficient at that order.
 
 The rotation angle is also a conjugacy invariant and changes by order $\epsilon^3$. In the same local coordinates it is exactly $\|b\|$, with a nondifferentiable point at zero. If the instrument outputs a trace with absolute error at most $\eta$, inverting the trace to report the angle near identity allows error of order $\sqrt\eta$. The exact deficit is monotone in the angle, and at zero the adverse trace error $\eta$ corresponds to an angle of order $\sqrt\eta$. Thus the angle need not carry first-order directional information even when it can be measured directly. A joint reference as in the preceding experiment gives a smooth observable linear in the skew vector by keeping a relative direction.
+
+## Four forward traces recover small rotations {#ou-body-intrinsic-tip-one-sided-trace}
+
+The four native references also give a local inverse using a single trace for each reference. Let $R$ have angle $\vartheta$ near zero, with axis $n$ and skew vector $v=\sin\vartheta\,n$. For the four references $U_j$ of angle $2\pi/3$, put $m_j=\operatorname{tr}(U_j^\mathsf T R)$. Rodrigues' formula gives
+
+$$
+m_j=\sqrt3\,u_j\cdot v
++\tfrac12(1-\cos\vartheta)\bigl(3(u_j\cdot n)^2-1\bigr).
+$$
+
+Each reference has trace zero, and the symmetric and antisymmetric contributions in this formula sum separately to zero over the four axes. The map into the sum-zero report space is therefore smooth near $v=0$. Its derivative has first term $\sqrt3\,u_j\cdot v$, whose matrix has three singular values equal to $2$. The inverse function theorem gives a smooth local inverse from that report space. Three forward traces also have a local inverse, since any three of the four directions are linearly independent.
+
+On the set $\|v\|\le r$ of rotations near the identity, with each forward trace error at most $\eta$, the four-reference deterministic minimax Euclidean error has lower bound $\eta$ for $\eta\le r$. Choose opposite skew vectors along one coordinate axis with norm $\eta$. Their symmetric report terms agree, and each trace difference has magnitude $2\eta$, so the report boxes meet. For the upper bound, project the four reported values onto the sum-zero space and apply the smooth local inverse. The projection does not increase Euclidean error, which is at most $2\eta$. The inverse derivative has operator norm at most $(1+O(r))/2$ throughout this range and a slightly enlarged neighborhood, yielding upper bound $(1+O(r))\eta$ for sufficiently small $\eta$ relative to $r$. Thus in the small-rotation regime the first-order reconstruction constant is one per unit of forward trace error.
+
+The first-order minimax constant with three forward traces is $\sqrt3$. Let $A_3$ be the derivative consisting of three rows $\sqrt3\,u_j^\mathsf T$. The inverse cube calculation for the paired contrasts gives $\|A_3^{-1}\|_{\infty\to2}=\sqrt3$. Applying the smooth inverse gives an upper bound $(\sqrt3+O(r))\eta$ in the same range. For the lower bound take the opposite skew vectors $\pm A_3^{-1}(\eta\mathbf 1)$. The even terms in the trace formula agree and the two linear terms differ by $2\eta\mathbf 1$, so the reports can coincide. The three exact traces also determine the fourth by the sum-zero identity.
+
+## Exact angular range of the four forward traces {#ou-body-intrinsic-tip-forward-trace-aperture}
+
+Let $R$ be conjugation by the unit quaternion $q=c+x$ with $c>0$, so its rotation angle is $\vartheta=2\arccos c$. For the four references of the preceding experiment, write $h_j=(1+\sqrt3\,u_j)/2$ for their quaternion factors. These four vectors are an orthonormal basis of the ambient quaternion space. The relative trace formula gives
+
+$$
+1+m_j=4\langle h_j,q\rangle^2,\qquad
+q=\frac12\sum_{j=1}^4\sqrt{1+m_j}\,h_j
+\quad\text{if}\quad \vartheta\le\pi/3 .
+$$
+
+Indeed $\langle h_j,q\rangle=(c+\sqrt3\,u_j\cdot x)/2$ and $\vartheta\le\pi/3$ implies $c\ge\sqrt3\|x\|$. The four coordinates are nonnegative and can be recovered by their positive square roots. This gives injectivity on the entire closed angular ball of radius $\pi/3$. Every larger angular ball contains distinct rotations with the same four forward traces. At $q_*=(\sqrt3-u_1)/2$ the angle is $\pi/3$ and the first coordinate in the reference basis is zero. The unit seeds $\sqrt{1-d^2}\,q_*\pm d h_1$, for arbitrarily small positive $d$, have identical squared reference coordinates and are both in any larger ball. Their scalar coordinates are positive, so the two seeds represent different rotations.
+
+At this limiting angular radius the inversion has sharp Euclidean noise order $\sqrt\eta$ for bounded error at most $\eta$ in each trace. Taking nonnegative square roots of the clipped reports gives an upper bound of this order, and normalizing the resulting quaternion preserves the order. For a lower bound use $q_*$ and the positive perturbation $\sqrt{1-d^2}\,q_*+d h_1$. Its scalar coordinate is at least that of $q_*$ for small $d$, so both lie in the closed angular ball. Every trace changes by at most $4d^2$, while the quaternion distance has order $d$. Taking $d$ of order $\sqrt\eta$ gives two seeds whose report boxes intersect. On each fixed smaller ball the reference coordinates have a positive lower bound, so the inverse is Lipschitz in the reports there.
