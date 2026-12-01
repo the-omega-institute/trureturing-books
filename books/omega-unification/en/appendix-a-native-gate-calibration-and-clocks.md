@@ -530,7 +530,7 @@ With fixed ordered leg lengths, the sign of $\chi$ distinguishes the two mirror 
 
 ## Exact native resolution under a small axial calibration error {#ou-native-cayley-balance-sensitivity}
 
-`ARGUED` The two nominal rotations are the identity and the half-turn about $i$. Keep cap radii $r_1=\alpha-t$ and $r_2=\pi-\alpha-t$, and let the second center vary through all signed axial shifts in $[-\varepsilon,\varepsilon]$. Use two native transverse probes $j,k$. This calibration interval arises from $|\log R|\le\eta$ by $\varepsilon=\pi\tanh\eta$ in the same-clock S-arc comparison. The unit Cayley radius under the classical RH input gives the nominal half-turn. [Calibration and the enlarged-ball bound](https://github.com/the-omega-institute/trureturing-books/pull/4940)
+`ARGUED` The two nominal rotations are the identity and the half-turn about $i$. Keep cap radii $r_1=\alpha-t$ and $r_2=\pi-\alpha-t$, and let the second center vary through all signed axial shifts in $[-\varepsilon,\varepsilon]$. Use two native transverse probes $j,k$. This calibration interval arises from $|\log R|\le\eta$ by $\varepsilon=\pi\tanh\eta$ in the same-clock S-arc comparison. For a nontrivial zeta zero, the [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives $R=1$ and calibrates the nominal half-turn. [Calibration and the enlarged-ball bound](https://github.com/the-omega-institute/trureturing-books/pull/4940)
 
 Let $B=\cos(r_2/2)$, $h=\sin r_1$, $K=\cos r_1$, $\kappa=1+1/\sqrt2$, and $u=\varepsilon/2$. Let $a_+(b)$ be the positive root of $2ba-h=(1-b^2-a^2)/\sqrt2$, and put
 
@@ -587,7 +587,7 @@ The switch slopes in $\varepsilon$ for the union and the enlarged ball are $(\co
 
 For $z=1/2+x+\mathrm{i}T$ with $T>0$ and $|x|\le1/2$, use $R=|(z-1)/z|$. Use the signed center displacement $\delta\phi=-\pi x/(T^2+x^2+1/4)$ in the chosen axis orientation. At known height, the angular error gain near the critical line is $(T^2+1/4)/\pi$ for the inverse. For an unknown height, a nonzero offset can admit a continuum of $(T,x)$ pairs. [Critical-line calibration and its inverse](ch03-s04-poisson-preparations-and-clock-readouts.md)
 
-For $0<\theta=|\delta\phi|\le\pi/2$, the half-turn report and one displaced report have clean box distance $\sin\theta$ in the native axes. The two symmetric displacements have distance $2\sin\theta$. Their closed common-radius error boxes first intersect at radii $\sin\theta/2$ and $\sin\theta$, respectively. For fixed nonzero $x$ both scales decay as $T^{-2}$. At the conditional RH zero inputs, $x=0$ gives the reference half-turn exactly.
+For $0<\theta=|\delta\phi|\le\pi/2$, the half-turn report and one displaced report have clean box distance $\sin\theta$ in the native axes. The two symmetric displacements have distance $2\sin\theta$. Their closed common-radius error boxes first intersect at radii $\sin\theta/2$ and $\sin\theta$, respectively. For fixed nonzero $x$ both scales decay as $T^{-2}$. For the zero inputs the same arithmetic theorem gives $x=0$, yielding the reference half-turn exactly under this calibration.
 
 ## Rational cubature at one native clock time {#ou-app-exact-native-prefix-cubature}
 

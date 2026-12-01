@@ -530,7 +530,7 @@ $$
 
 ## 小轴向校准误差下的原生探针精确分辨率 {#ou-native-cayley-balance-sensitivity}
 
-`ARGUED` 两个名义旋转分别为恒等旋转和绕 $i$ 轴的半转。保持球半径 $r_1=\alpha-t$ 和 $r_2=\pi-\alpha-t$，让第二个球心沿轴在带符号的区间 $[-\varepsilon,\varepsilon]$ 内移动。使用原生横向探针 $j,k$。在同钟 S 弧比较中，对数半径误差 $|\log R|\le\eta$ 给出 $\varepsilon=\pi\tanh\eta$。以经典黎曼猜想为条件输入时，单位 Cayley 半径给出名义半转。[校准与扩大球下界](https://github.com/the-omega-institute/trureturing-books/pull/4940)
+`ARGUED` 两个名义旋转分别为恒等旋转和绕 $i$ 轴的半转。保持球半径 $r_1=\alpha-t$ 和 $r_2=\pi-\alpha-t$，让第二个球心沿轴在带符号的区间 $[-\varepsilon,\varepsilon]$ 内移动。使用原生横向探针 $j,k$。在同钟 S 弧比较中，对数半径误差 $|\log R|\le\eta$ 给出 $\varepsilon=\pi\tanh\eta$。对 ζ 函数非平凡零点，[冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) 给出 $R=1$，从而标定名义半转。[校准与扩大球下界](https://github.com/the-omega-institute/trureturing-books/pull/4940)
 
 令 $B=\cos(r_2/2)$、$h=\sin r_1$、$K=\cos r_1$、$\kappa=1+1/\sqrt2$、$u=\varepsilon/2$。以 $a_+(b)$ 记 $2ba-h=(1-b^2-a^2)/\sqrt2$ 的正根，定义
 
@@ -587,7 +587,7 @@ $$
 
 对于 $z=1/2+x+\mathrm{i}T$，令 $T>0$ 且 $|x|\le1/2$，取 $R=|(z-1)/z|$。在所选轴取向下，带符号的球心偏移为 $\delta\phi=-\pi x/(T^2+x^2+1/4)$。高度已知时，临界线附近反演的角误差增益为 $(T^2+1/4)/\pi$。高度未知时，同一非零偏移可容许连续多组 $(T,x)$。[临界线的校准与反演](ch03-s04-poisson-preparations-and-clock-readouts.md)
 
-对于 $0<\theta=|\delta\phi|\le\pi/2$，半转读数和单个偏移读数在原生轴上的无误差盒距为 $\sin\theta$。正负对称的两组偏移读数之盒距为 $2\sin\theta$。两种比较中，分别给读数加同半径闭误差盒，首次相交的半径为 $\sin\theta/2$ 和 $\sin\theta$。固定非零 $x$ 时，两种尺度都按 $T^{-2}$ 衰减。在黎曼猜想的条件输入零点处，$x=0$ 精确给出基准半转。
+对于 $0<\theta=|\delta\phi|\le\pi/2$，半转读数和单个偏移读数在原生轴上的无误差盒距为 $\sin\theta$。正负对称的两组偏移读数之盒距为 $2\sin\theta$。两种比较中，分别给读数加同半径闭误差盒，首次相交的半径为 $\sin\theta/2$ 和 $\sin\theta$。固定非零 $x$ 时，两种尺度都按 $T^{-2}$ 衰减。对零点输入，同一算术定理给出 $x=0$，从而在此标定下精确获得基准半转。
 
 ## 同一原生钟时的有理求积 {#ou-app-exact-native-prefix-cubature}
 
