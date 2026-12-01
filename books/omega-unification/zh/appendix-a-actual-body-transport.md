@@ -190,7 +190,7 @@ $$
 
 在 $v_j<U$ 时，分量过程本身也在 $(U/v_j)^s$ 尺度上按 Skorokhod $J_1$ 拓扑收敛。采用右卷积坐标，令 $K$ 为严格较强地址生成的子群。较强步在各陪集内游走，以至少常数倍 $(C/U)^s$ 的速率混匀，其中 $C$ 是最小的较强重叠。这来自生成树与谱下界 $-1/2$。临界增量在独立 Bernoulli 时刻出现，每步概率渐近于 $(v_j/U)^s$ 的某个正倍数。较弱步在任何有界缩放步数区间内消失。将每个临界增量在当前陪集的均匀律上平均，得到生成元为 $-L_j|_{K_{j-1}}/m_U$ 的连续时间极限，此处限制表示压缩。几何等待时间趋于对应的泊松到达时间。在有界缩放区间，混匀误差的概率由临界速率除以较强混匀速率控制。固定非自由起点的稳定子通过共轭保持较强子群及临界权，生成元故可下降到实际轨道的分量图，各分量按所含状态数加权。
 
-固定正标定 $s=\kappa\gamma$，沿无界的正零点纵坐标取纯幂模型时，重叠层 $v_j$ 的缩放地址时间为 $\exp[\kappa\gamma\log(U/v_j)]$。`D5.S3.Zeros.GRH` 中的冻结定理 `riemannHypothesis` 给出零点的临界线位置。[临界线冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+固定正标定 $s=\kappa\gamma$，沿无界的正零点纵坐标取纯幂模型时，重叠层 $v_j$ 的缩放地址时间为 $\exp[\kappa\gamma\log(U/v_j)]$。`D5.S3.Zeros.GRH` 中的冻结定理 `riemannHypothesis` 给出零点的临界线位置。[临界线冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) 反足接通阈值给出精确的回返曲线。[三个谱带的比较](appendix-h-native-reflection-and-elapsed-time.md#ou-boundary-native-acute-three-bands)
 
 ### 边界注册与原生平稳观测 {#ou-boundary-native-observation}
 
