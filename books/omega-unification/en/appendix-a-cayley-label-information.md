@@ -123,6 +123,34 @@ $$
 $$
 Since $D(h)\sim Ch\log(1/h)$, these three choices give successively smaller order responses with identical individual gain laws. If the apparatus shares the ordinate with probability $\rho$ and draws independently otherwise, its joint factor divided by $D(h)^2$ tends to $1+c$ whenever $\rho/D(h)\to c<\infty$. Writing $J(h)=2D(h)-D(2h)/2$, the two contributions have equal weight at $\rho_*(h)=D(h)^2/[J(h)+D(h)^2]\sim D(h)$.
 
+### How precisely can repeated order measurements resolve a short arc? {#ou-native-order-sampling-time}
+
+Use the [common-ordinate gain](#ou-native-spectral-order-deficit) and fix $g>0$. In each record run $AB$ and $BA$ in succession with the same ordinate and read their relative lift exactly. Draw the next ordinate independently. Put $h=g\alpha$ and write the measured loss as $2uY$ with $Y=\sin^4(h\Gamma/2)$. Each loop costs $4\tau$, so one comparison costs $16\tau$. Serial acquisition and exact readout are `MODEL` choices.
+
+For the centered Poisson preparation let $C$ be the coefficient in $D(h)\sim Ch\log(1/h)$. Expanding the fourth power gives $\mathbb EY=[4D(h)-D(2h)]/8$. The coefficients of $D(h),D(2h),D(3h),D(4h)$ in $\mathbb EY^2$ are $(56,-28,8,-1)/128$. Consequently
+$$
+\mathbb EY\sim \tfrac14 Ch\log(1/h),\qquad
+\operatorname{Var}Y\sim\tfrac{5}{32}Ch\log(1/h).
+$$
+
+Fix total time $S>0$. With the geometric path time as the only cost, $N=\lfloor S/(16\tau)\rfloor$ independent comparisons fit. For their sample mean $\bar Y_N$, substitution of $\tau\sim2Kt^2$ and $h\sim2gt^2$ gives
+$$
+\frac{\operatorname{Var}\bar Y_N}{(\mathbb EY)^2}\sim\frac{20K}{CSg\log(1/t)}.
+$$
+The same relative variance holds for the measured loss $2uY$. The relative error tends to zero in probability. The centered sum divided by $\sqrt{N\operatorname{Var}Y}$ converges in law to a standard normal, since each centered observation is bounded by one in absolute value and $N\operatorname{Var}Y\to\infty$.
+
+If each comparison also takes a fixed preparation time $d>0$, then $N=\lfloor S/(16\tau+d)\rfloor$ stays bounded. Whenever at least one acquisition fits for all sufficiently small $t$, the sample mean divided by its positive expectation tends to zero in probability. To see this, use one fixed finite list of sampled ordinates for all $t$. Every ordinate on the list is finite, so its $Y$ is $O_\Gamma(h^4)$, while the ensemble mean has order $h\log(1/h)$. The normalized sample mean has expectation one at every such $t$.
+
+### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
+
+`MODEL` In the native right-corner order test, suppose the apparatus can multiply each loop's calibrated angle by its own known gain while preserving its axis, and can reuse the same pair of signed ordinates $(\Gamma_1,\Gamma_2)$ for both orders. Divide the mean lift deficit by the positive geometric factor from the preceding calculation. With effective angle scales $h,k$ this gives $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$, where $X_h(x)=1-\cos(hx)$. The single-channel calibrations give $D_j(h)=\mathbb E X_h(\Gamma_j)$. [Spectral order deficit](#ou-native-spectral-order-deficit) · [Order of two native right corners](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
+
+`ARGUED` With both scales independently variable over all positive values, these observations determine the joint law of $(|\Gamma_1|,|\Gamma_2|)$. Indeed $1-D_1(h)-D_2(k)+B(h,k)=\mathbb E[\cos(h\Gamma_1)\cos(k\Gamma_2)]$. By even reflection and continuity this gives the characteristic function on the whole plane of the pair obtained by multiplying the two magnitudes by independent fair signs. Uniqueness of characteristic functions then recovers the law of the magnitudes by taking absolute values. Conversely, every such scan is a function of this magnitude law. Even with centered signed marginals, one fair sign shared across the two coordinates and two opposite fair signs give identical scans on the same positive magnitude pair.
+
+For a known common support $0<g_1<\cdots<g_m$ of magnitudes with both marginal tables known, take $0<\tau<\pi/g_m$. Sample the mixed readings at $(h,k)=(j\tau,l\tau)$ for $1\le j,l<m$. The cosine table including its known marginal row and column is $C=VPV^\mathsf T$, where $P$ is the joint mass table and $V_{ji}=\cos(j\tau g_i)$ for $0\le j<m$. Chebyshev polynomials of degrees $0,\dots,m-1$ evaluated at the distinct $\cos(\tau g_i)$ form an invertible matrix. Thus $P=V^{-1}CV^{-\mathsf T}$. There are $(m-1)^2$ mixed readings. Fewer fixed scalar readings of this form leave a nonzero kernel on the space of perturbations of $P$ with zero row and column sums, which has dimension $(m-1)^2$. A sufficiently small perturbation of a strictly positive table in either direction preserves positivity.
+
+`CERT` A diagonal scan can miss the direction of dependence at every gain. Condition the centered Poisson preparation of half-width $1/2$ on the first three positive magnitudes $g_i$ of the zeros. Normalize $p_i\propto(1/4+g_i^2)^{-1}$. Let $T_{12}=T_{23}=T_{31}=1$, put $-1$ at the reversed indices and zero on the diagonal. The two tables $pp^\mathsf T\pm\varepsilon T$ with $\varepsilon=\min_{i<j}(p_i p_j)/2$ are positive and have the same marginals. Fair signs preserve the centered single-channel laws. At $h=k$, antisymmetry gives $X_h^\mathsf T T X_h=0$, writing $X_h=(X_h(g_i))_i$. At $h=\pi/g_1$ and $k=\pi/g_2$, the plus-minus difference in normalized readings is $2\varepsilon X_h^\mathsf T T X_k\in(0.025230,0.025232)$ by $192$-bit interval evaluation of the three ordinates and their cosines. This experiment distinguishes which channel carries which magnitude even though it has no access to the signs.
+
 ### Can a single gain distinguish all zero ordinates? {#ou-cayley-full-spectrum-gain}
 
 `ARGUED` Let $S$ contain the signed principal half-angles $\pm\arctan(1/(2\gamma))$ for all distinct positive zero ordinates $\gamma$, together with their unique accumulation point $0$. Including $0$ allows comparison with the limiting readings of arbitrarily high zeros. For $0<t<1$, the exact real reading $X+tY$ distinguishes every ordered pair in $S^2$ except at the following gains:

@@ -220,6 +220,27 @@ $$
 
 The coefficient follows from $u_C''(0)=f'(u_0)/f_0$, $\varphi'(0)=1/f_0$, $f'=-\sin w$ and $\cos w_0-\sqrt2 f_0=1/\sqrt2$. The remainder is uniform on compact regular symmetric bands because the expression is smooth, even in $t$ and odd in $u_0$. Thus at nonzero $u_0$ the projected normal component is nonzero at sufficiently short $t>0$. At $B$ the actual departing body tangents are orthogonal, but the normal endpoint defect is $(N_A-aN_B)\cdot(N_C-bN_B)=\sin(\sqrt2 r)(e\cdot N_C)\ne0$, where $a=N_A\cdot N_B$, $b=N_B\cdot N_C$. This gives a nonzero normal log-clock defect on true off-waist geodesic orthogonal joins. The actual inverse-Gauss angular leg has the projected normal component exactly zero by its route prescription. The uniqueness of the normal clock on the stated route family therefore identifies the geometric registration required by its scalar equality.
 
+## The actual waist retains coherent loop signs under rational subdivision {#ou-waist-central-refinement}
+
+`ARGUED` On the reflection-fixed waist of the regular three-dimensional minimal-arc body the normal is $v\in S^2$, the metric radius is $f_0=(\sqrt2-1)/2$, and $f'(0)=0$. A minor angular great-circle arc is a true geodesic on the body. It even minimizes length among boundary paths. For two waist endpoints at spherical distance $\delta\le\pi$, any competing path reaching maximal radial distance $U$ has length at least $\sqrt{4U^2+f(U)^2\delta^2}$ by the integral triangle inequality applied to radial and angular variations. The bounds $f_0-f(U)\le U^2/\sqrt2$ and $\sqrt2 f_0\pi^2<4$ make this strictly greater than $f_0\delta$ when $U>0$, with the same radial lower bound at a tip. Along the waist arc the coherent transport about imaginary unit axis $e$ for angle $\theta$ has left factor $\exp(e\theta/2)$ and conjugate right factor. Here the ambient minimal normal-plane rotations give the exact induced Levi-Civita transport of the arc.
+
+Start at $i$ on the great circle through $j$. Put $\alpha=\arccos(3/5)$ and $\beta=\pi-2\alpha$. Each of $\alpha,\beta$ is acute, with cosine-sine pairs $(3/5,4/5)$ and $(7/25,24/25)$. The three directed segments of lengths $\alpha,\alpha,\beta$ make one half-circle and all their vertices are rational. Use a second half-circle with the same ordered angular lengths, either in the original orientation or in the opposite orientation. Both six-edge paths end at $i$ with the same terminal projected tangent frame (the identity). All ordinary rational projective registrations $[1+v]$ are exact. The first full circle has coherent signed pair $(-1,-1)$, while the reverse half preparation has $(1,1)$. Their normal clock lists are
+
+$$
+[\log(5/3),\log(5/3),\log(25/7)]^2,
+$$
+
+with total $2\log(625/63)$. Their corresponding intrinsic arc lengths agree and their total length is $2\pi f_0$. The coherent unit-quaternion left transport along any waist path has speed half its angular speed. Reaching $-1$ from $1$ on that unit three-sphere requires length at least $\pi$, so this example attains the smallest intrinsic waist length of a path with coherent sign $-1$. Reflection and reversal preserve the central observations.
+
+More generally a closed waist word with $k$ acute normal arcs of angles $\theta_j$ and central sign $-1$ must satisfy $\sum_j\theta_j\ge2\pi$ and $k\ge5$. Convexity of $-\log\cos\theta$ gives the exact bound
+
+$$
+\tau=\sum_{j=1}^k-\log\cos\theta_j
+\ \ge\ k[-\log\cos(2\pi/k)]\ >\ \frac{2\pi^2}{k}.
+$$
+
+For even $k\ge6$ the infimum is attained in the limit by rational matched preparations. Partition a half-circle into $k/2$ angles approaching $2\pi/k$ with rational intermediate directions and exact antipodal endpoint, then use the two respective orientations of the second half-circle. This retains the paired sign observations and approaches the displayed bound. The cumulative log clock can tend to zero as the matched words are refined while the coherent sign difference and length $2\pi f_0$ remain fixed. In fact any rational refinement along the same arcs with maximal angle $\epsilon\le1/2$ has $\tau\le\epsilon\sum_j\theta_j$. The finite edge list is part of the logarithmic clock protocol. The independently specified arclength rate law holds throughout each arc. A continuous-time sign observation on the refined paths needs a time law that controls their sampling, such as the quadratic-variation time of the horizontal diffusion construction.
+
 ## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
 
 See the corresponding appendix section on [The Gram determinant measures direct and folded tangent transport](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit-transport).
