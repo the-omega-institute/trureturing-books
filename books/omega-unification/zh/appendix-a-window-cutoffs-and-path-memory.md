@@ -592,9 +592,9 @@ $$
 
 `MODEL / CERT` 沿用经典 RH 与[素数幂扫描所用的四次窗](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，取 $B=1/16$，给满足 $|\gamma|\le T$ 的带符号零点按重数赋权 $h(\gamma)=(3B/4)\operatorname{sinc}^4(B\gamma/4)$。记总权重为 $Z_T$，余弦加权和为 $V_T(s)=\sum_{|\gamma|\le T}h(\gamma)\cos(\gamma s)$，完整谱的总权重记为 $Z_\infty$。在直达弧和正交折路的终点相同的算例中，给两路分别指定制备权重 $h(\gamma)(1-\sigma\sin(B\gamma)/2)$，其中 $\sigma=+1$ 对应直达弧，$\sigma=-1$ 对应折路。这个指定是仪器假设。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [正交转弯与续接路径](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-continuations)
 
-在探测前施加标定的 $\pi$ 相移。未调制的参考均值、相移后的参考均值和路线制备均值依次为 $(u,0),(-u,0),(u,\sigma v)$。这里 $u=V_T(t)/Z_T$，$v=[V_T(t+B)-V_T(t-B)]/(4Z_T)$，三次读数共用 $t=\log 2+Bx$、截高 $T$ 及探测映射 $y\mapsto Ay+b$。若 $\det A>0$，以第二点为原点取两条差向量，行列式为 $2u\sigma v\det A$。只保留任意两个带标签的读数时，取两路的滞后和截高相同时，两条差向量互为镜像，可用旋转配齐，再用平移配齐起点。整个三点算例允许两条候选路线各自拟合滞后、截高、探测矩阵和平移。
+每种归一化制备分别读取 $\mathbb E e^{i\gamma t}$ 的实部与虚部。只对第二个参考施加标定的 $\pi$ 相移，第一个参考与路线制备均采用零附加相位。三个带标签的均值依次为 $(u,0),(-u,0),(u,\sigma v)$。这里 $u=V_T(t)/Z_T$，$v=[V_T(t+B)-V_T(t-B)]/(4Z_T)$，三次读数共用 $t=\log 2+Bx$、截高 $T$ 及探测映射 $y\mapsto Ay+b$。若 $\det A>0$，以第二点为原点取两条差向量，行列式为 $2u\sigma v\det A$。只保留任意两个带标签的读数时，取两路的滞后和截高相同时，两条差向量互为镜像，可用旋转配齐，再用平移配齐起点。整个三点算例允许两条候选路线各自拟合滞后、截高、探测矩阵和平移。
 
-在 $x\in[29/64,37/64]$、$T\ge8192$（含完整谱）内，以四次窗测试上述扫描中的显式公式时只取到素数 $2$，并给出 $u<0<v$。例如 $x=1/2$ 且取完整谱时，$-Z_\infty u$ 在 $(0.0650,0.0654)$ 内，$Z_\infty v$ 在 $(0.0325,0.0328)$ 内，故直达弧的行列式为负。若探测矩阵的最小奇异值至少为 $g>0$，三次读数合计的 Frobenius 误差低于 $0.017g/Z_\infty$ 时，在上述整个范围内均可按行列式定向判别。[素数窗围界与锐误差半径](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7300442495)
+取 $x\in[29/64,37/64]$，先对完整谱使用四次窗的显式公式：中心为 $t$ 和 $t-B$ 的窗只含 $\log 2$ 处的素数幂原子，中心为 $t+B$ 的窗内没有原子。再对略去的带符号纵坐标的总权重作界，便有 $u<0<v$，对每个 $T\ge8192$ 及完整谱均成立。例如 $x=1/2$ 且取完整谱时，$-Z_\infty u$ 在 $(0.0650,0.0654)$ 内，$Z_\infty v$ 在 $(0.0325,0.0328)$ 内，故直达弧的行列式为负。若探测矩阵的最小奇异值至少为 $g>0$，三次读数合计的 Frobenius 误差低于 $0.017g/Z_\infty$ 时，在上述整个范围内均可按行列式定向判别。[素数窗围界与锐误差半径](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7300442495)
 
 ## 固定时滞恢复高度的局部检验常数 {#ou-app-fixed-lag-local-testing}
 
