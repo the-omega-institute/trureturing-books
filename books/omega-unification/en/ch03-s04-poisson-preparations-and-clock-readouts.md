@@ -777,6 +777,19 @@ If the input log-scale standard deviation is $\sigma_T$, then $s=T\sigma_T$. Eve
 
 On the same $T=10000$ table, summing the $10142$ positive ordinates with half-width $3\cdot10^{-9}$ at $s=0,1,3,10$ gives central normalized readings of $1.17710,0.61482,0.20907,0.05994$, respectively, rounded to five decimal places. These differences arise by attenuating the same cosine components.
 
+<a id="ou-native-jitter-spectrum-aperture"></a>
+
+**Can scanning an entire resonance identify an unknown jitter law?** `MODEL` In the [common timing-jitter experiment](#ou-native-jitter-prime-clock), allow any law of $J$ with $\mathbb E|J|<\infty$, and denote its characteristic function by $\phi(\omega)=\mathbb E e^{i\omega J}$. Take the same known center $\log2$ and count normalization. Assume exact height-limit data $P(w)$ at every real detuning $w$.
+
+`ARGUED` For the nominal offset $w+J$, partial summation at the fixed center gives a remainder $O((1+|w+J|)\log T/T)$. Its expectation vanishes in the height limit. Writing each sinc as a Fourier integral on a uniform interval and changing variables gives
+$$
+P(w)=\int_{\mathbb R} e^{i\omega w} h(\omega)\phi(\omega)\,d\omega,\qquad
+h(\omega)=\frac{b_2}{4}\mathbf1_{|\omega|<2}+\frac{b_3}{6}\mathbf1_{|\omega|<3}.
+$$
+Uniqueness of the Fourier transform on $L^1$ recovers $h\phi$ almost everywhere. Continuity of characteristic functions then determines $\phi$ throughout $[-3,3]$. Distinct jitter laws can give exactly the same full profile. Choose a nonzero real even smooth frequency function compactly supported in $3<|\omega|<4$. Its inverse transform $q$ is real, rapidly decreasing and has $\int q=0$. With the positive density $p_0(x)=2/[\pi(1+x^2)^2]$, the two laws $p_0\pm\varepsilon q$ stay nonnegative for sufficiently small $\varepsilon>0$ and have finite first absolute moment. They agree on every reading. If the jitter law is known to have compact support, its characteristic function is entire, so the exact interval data determine the entire law by analytic continuation.
+
+Concatenating paths offers another way to extend the observed frequency range. Traverse route $2$ serially $n$ times, holding the same $J$ throughout each trial. For this single concatenated path subtract two from the mean energy and multiply by $2\pi N(T)/T$. The accumulated phase selects the prime power $2^{2n}$, with coefficient $b_{2n}=2\log2/2^n$. Its frequency weight is $b_{2n}/(4n)$ on $|\omega|<2n$. All positive integers $n$ together recover the full characteristic function. The cost is explicit. Dividing the reconstructed Fourier density by the weight multiplies its error inside the band by $4n/b_{2n}$. This factor uses frequency-domain error. Measurement errors in the detuning curve require their own propagation.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
