@@ -225,6 +225,23 @@ $$
 
 此值在中心外为零，在 $g=1,-1$ 时分别为 $1,-1$，所以十二个射影标签仍给出十二个正交纯态。对这些已知态的投影测量精确识别端点。由此，在保留同一个端点、已知输入制备与输出测量的理想普通信道模型中，三次并行调用所需的辅助系统恰为一个比特。
 
+对三个被查询比特与任意有限辅助系统 $A$ 上的归一化纯探针 $\lvert\psi\rangle$，令 $R=\operatorname{tr}_A\lvert\psi\rangle\langle\psi\rvert$ 为被查询比特的约化密度矩阵。在上述分解中写 $U^{\otimes3}=\bigoplus_\alpha(I_{M_\alpha}\otimes D_\alpha)$，其中 $D_\alpha=\alpha U$，$M_\alpha$ 是重数空间，$\Pi_\alpha$ 是对应等型块的正交投影。先把 $R$ 压缩到该块，再对重数空间取部分迹，定义
+
+$$
+R_\alpha=\operatorname{tr}_{M_\alpha}(\Pi_\alpha R\Pi_\alpha),\qquad
+f(g)=\operatorname{tr}(R U^{\otimes3}(g))
+=\sum_\alpha\operatorname{tr}(R_\alpha D_\alpha(g)).
+$$
+
+输出内积为 $f(q^{-1}q')$，所以十二个射影标签的 Gram 矩阵为单位阵，当且仅当 $f(\pm1)=\pm1$ 且 $f$ 在中心外为零。有限群矩阵系数的正交关系给出
+
+$$
+R_\alpha=\frac2{24}\sum_{g\in H}f(g)D_\alpha(g)^\dagger
+=\frac2{24}\bigl(I_2+(-1)(-I_2)\bigr)=\frac{I_2}{6}.
+$$
+
+反之，若三个 $R_\alpha$ 均为 $I_2/6$，则 $f(g)=t(g)(1+\chi(g)+\bar\chi(g))/6=(t(g)^3-t(g))/6$，恰好满足上述 Gram 条件。
+
 对随机原生射线律，每次理想试验保留同一个抽样端点跨越三次调用，测量便以概率一给出该次的完整射线标签。跨试验独立重抽后，标签频率估计十二条射线的完整概率律。这个结论将前面的循环类读出扩展为完整端点读出，资源计数属于上述理想信道模型，硬件实现另需制备、控制与探测的实验验证。
 
 这里的实随机射线载体不能换成任意 CPTP 过程。量子比特重置信道 $\mathcal E(\sigma)=\lvert0\rangle\langle0\rvert\operatorname{tr}\sigma$ 的归一化 Choi 态为 $\lvert0\rangle\langle0\rvert\otimes I_2/2$，纯度为 $1/2$；完全退极化信道的 Choi 态为 $I_4/4$，纯度为 $1/4$。每个酉 Choi 向量的两边边缘态都是 $I_2/2$，故这两个过程对全部酉 Choi 投影的接受率都为 $1/4$。十二参考反演对两者都返回 $I_4/4$，不能据此宣称测得任意过程的纯度。对本段经典酉混合，$J(e_a)$ 基中的 Choi 矩阵恰为实矩阵 $\rho$，上述纯度公式才适用。

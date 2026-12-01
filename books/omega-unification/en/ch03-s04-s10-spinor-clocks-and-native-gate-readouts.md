@@ -225,6 +225,23 @@ $$
 
 This is zero off the center and equals $1,-1$ at $g=1,-1$, respectively. Hence the twelve projective labels still give twelve orthogonal pure states, and projection onto these known states identifies the endpoint exactly. One ancillary qubit is therefore necessary and sufficient for three parallel calls in the ideal ordinary-channel model with the same retained endpoint, known input preparation and known output measurement.
 
+For a normalized pure probe $\lvert\psi\rangle$ on the three queried qubits and any finite ancilla $A$, let $R=\operatorname{tr}_A\lvert\psi\rangle\langle\psi\rvert$ be the reduced density matrix of the queried qubits. Write the decomposition above as $U^{\otimes3}=\bigoplus_\alpha(I_{M_\alpha}\otimes D_\alpha)$, where $D_\alpha=\alpha U$, $M_\alpha$ is the multiplicity space, and $\Pi_\alpha$ is the orthogonal projection onto the corresponding isotypic block. Compress $R$ to that block, then take the partial trace over the multiplicity space to define
+
+$$
+R_\alpha=\operatorname{tr}_{M_\alpha}(\Pi_\alpha R\Pi_\alpha),\qquad
+f(g)=\operatorname{tr}(R U^{\otimes3}(g))
+=\sum_\alpha\operatorname{tr}(R_\alpha D_\alpha(g)).
+$$
+
+The output inner product is $f(q^{-1}q')$, so the Gram matrix for the twelve projective labels is the identity exactly when $f(\pm1)=\pm1$ and $f$ vanishes off the center. Finite-group matrix coefficient orthogonality gives
+
+$$
+R_\alpha=\frac2{24}\sum_{g\in H}f(g)D_\alpha(g)^\dagger
+=\frac2{24}\bigl(I_2+(-1)(-I_2)\bigr)=\frac{I_2}{6}.
+$$
+
+Conversely, if all three $R_\alpha$ equal $I_2/6$, then $f(g)=t(g)(1+\chi(g)+\bar\chi(g))/6=(t(g)^3-t(g))/6$, which satisfies precisely these Gram conditions.
+
 For a random native-ray law, retain the same draw across all three calls within each ideal trial. The measurement returns that trial's full ray label with certainty. Fresh independent draws across trials then give label frequencies estimating the complete twelve-ray law. This extends the preceding cyclic-class readout to the full endpoint. The resource count belongs to the stated ideal channel model, with hardware realization requiring experimental validation of preparation, control and detection.
 
 This real random-ray carrier cannot be replaced by arbitrary CPTP processes. The qubit reset channel $\mathcal E(\sigma)=\lvert0\rangle\langle0\rvert\operatorname{tr}\sigma$ has normalized Choi state $\lvert0\rangle\langle0\rvert\otimes I_2/2$ and purity $1/2$. The completely depolarizing channel has Choi state $I_4/4$ and purity $1/4$. Every unitary Choi vector has both marginals $I_2/2$, so both channels have acceptance $1/4$ against every unitary Choi projector. The twelve-reference inverse returns $I_4/4$ for both and cannot measure arbitrary process purity. For the classical unitary mixtures here, the Choi matrix in the $J(e_a)$ basis is exactly the real matrix $\rho$, which is why the purity formula applies.
