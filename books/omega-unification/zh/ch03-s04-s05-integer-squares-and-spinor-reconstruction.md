@@ -214,7 +214,100 @@ $$
 $$
 其中 $1/\log H$ 量级的项来自素数幂 $13$。保持几何路线，将谱时间尺度减半，时延便为 $(\log13)/2$。其指数为 $\sqrt{13}$，对应的素数幂权重为零，相位距离平方的均值为 $2+O(H^{-1})$。
 
+`MODEL` 计时器各自带有偏移时，可以用同一条路线的终点给接缝提供相位参考。两条路线的真实终点时刻同为 $T$，首段时差为 $v=t_i-t_j=\log13$。在一次零点抽样中，设第 $r$ 条路线从接缝至终点一直带有同一个偏移 $B_r$。记实测的两个单位相位为 $J_r=e^{i\Gamma(t_r+B_r)}$、$E_r=e^{i\Gamma(T+B_r)}$。
+
+`ARGUED` 四个相位给出逐次恒等式
+$$
+(J_i\overline{J_j})\,\overline{E_i}E_j=e^{i\Gamma v}.
+$$
+因此即使偏移随抽取的纵坐标而变，只要同路两次读数共用偏移，就能恢复上式中的素数读数。这个操作需要记录终点与接缝的相对相位。
+
+`MODEL` 单看接缝会得到怎样的结果？设 $\delta>0$ 固定，两路偏移各自在 $[-\delta,\delta]$ 上均匀分布，且与 $\Gamma$ 独立。以概率 $\theta$ 给两路同一个偏移，其余时候两路独立抽取。
+
+`ARGUED` 给定 $\Gamma=\gamma$，相对偏移的平均相位为 $\theta+(1-\theta)\operatorname{sinc}^2(\delta\gamma)$，其中 $\operatorname{sinc}(x)=\sin(x)/x$，在零处取一。由于 $N(U)=O(U\log(2+U))$，将纵坐标按倍增区间分组可得 $\sum_{\gamma>0}\operatorname{sinc}^2(\delta\gamma)<\infty$，和按重数计。因此
+$$
+\begin{aligned}
+\mathbb E_H\Re(E_i\overline{E_j})&=\theta+O_\delta(1/N(H)),\\
+\mathbb E_H|J_i-J_j|^2&=2+\theta\,\frac{H\log13}{\pi N(H)\sqrt{13}}+O_\delta(H^{-1}).
+\end{aligned}
+$$
+第二式对共享偏移部分应用固定时延的兰道公式。完全独立的偏移会把首个素数修正压到误差量级。终点的实部读数落在 $[-1,1]$，用 $m$ 次独立记录取平均来估计 $\theta$，均方误差为 $O_\delta(m^{-1}+N(H)^{-2})$。该估计针对这里指定的偏移抽样规则。
+
 `ARGUED` 此实验还受到弧长限制。若两条腿的弧角都为正且至多为 $\ell<\pi/2$，钟按 $-K\log(\text{重叠量})$ 读数，$K>0$ 固定，那么两条路线的首段时间之差的绝对值严格小于 $-K\log\cos\ell$。对固定几何路线，出现素数幂项要求谱时延至少为 $\log2$。因此附加增益 $g>0$ 须满足 $g>\log2/(-K\log\cos\ell)$。在缩小圆弧时，右端渐近等于 $2\log2/(K\ell^2)$。这一必要界针对固定时延公式中的素数项。即使在更小的时延处，两个接缝的相位也可以不同。
+
+`ARGUED` 用同样的原生门缩小两段弧，能逼近多小的增益？固定素数幂 $Q\ge2$。若两条路线以相反顺序经过弧角 $0<h<\ell<\pi/2$ 的两段，首段时差为
+$$
+\Delta=K\log(\cos h/\cos\ell)=K\int_h^\ell \tan x\,dx .
+$$
+`ARGUED` 将谱增益校准为 $g=\log Q/\Delta$，两个接缝在谱钟上的时差就恰为 $\log Q$。区间上有 $1\le\tan(x)/x\le\tan(\ell)/\ell$，故 $\Delta=\tfrac K2(\ell^2-h^2)(1+O(\ell^2))$，此估计也适用于两段弧长趋近的情形。若 $h/\ell\to r<1$，就有 $g\ell^2\to 2\log Q/[K(1-r^2)]$。若 $h/\ell\to1$，则这一乘积趋于无穷。两段恰好等长时，任何增益下首段时差都为零。
+
+`ARGUED` 上面的两条原生半周门指令即可逼近最小渐近系数。记 $(A_t,B_t)=((1-t^2)/(1+t^2),2t/(1+t^2))$。取 $u=1/n$、$v=1/n^2$、$n\ge3$，制备
+$$
+p_n=(A_vA_u,B_vA_u,A_vB_u,B_vB_u).
+$$
+这是满足 $wz=xy$ 的有理单位旋量。以 $i$ 共轭使最后两个坐标变号，重叠量为 $A_u^2-B_u^2=\cos(4\arctan u)$。以 $j$ 共轭则得 $\cos(4\arctan v)$。两种顺序到达同一终点，两个接缝均成直角，两段弧角 $\ell_n=4\arctan u$、$h_n=4\arctan v$ 在两条路线上互换。随 $n$ 增大，$h_n/\ell_n\to0$，且 $g_n\ell_n^2\to 2\log Q/K$。取 $Q=2$ 即可逼近上一段下界的渐近系数。这个构造固定门指令，对每次制备分别校准增益。
+
+### 增益固定时，零点目录需要覆盖多高？ {#square-ou-fixed-gain-zero-height}
+
+`MODEL` 对上面的两条原生路线固定 $g,K>0$。每次比较都从高度 $H$ 以下的 $N(H)$ 个正零点纵标中按重数等权抽取，两条路线共用所抽到的 $\gamma$。置 $d=gK\log(\cos h/\cos\ell)$、$s=Hd$。两条路线的终端计时相同，接缝处两个单位复相位之间的平均平方距离为 $D_H(d)=2-2\mathbb E_H\cos(d\gamma)$。
+
+`ARGUED` 记 $L_H=\log(H/(2\pi))-1$、$\operatorname{sinc}(s)=\sin(s)/s$、$\operatorname{Si}(s)=\int_0^s\operatorname{sinc}(v)\,dv$。$\operatorname{sinc}(s)$ 与 $\operatorname{Si}(s)/s$ 在零处的连续延拓值均为 $1$。当 $H\to\infty$ 时，对所有实数 $s$ 一致地有
+$$
+\mathbb E_H\cos(s\gamma/H)=\operatorname{sinc}(s)+
+\frac{\operatorname{sinc}(s)-\operatorname{Si}(s)/s}{L_H}
++O\!\left(\frac{1+|s|}{H}\right).
+$$
+从 Riemann–von Mangoldt 计数中减去 $x(\log(x/(2\pi))-1)/(2\pi)$，其在 $x=0$ 处延拓为零。余项为 $O(\log(2+x))$。对 $\cos(sx/H)$ 分部积分，在未归一化的和中产生 $O((1+|s|)\log(2+H))$ 的误差。令 $u=x/H$，光滑主项用到 $\int_0^1\cos(su)\log u\,du=-\operatorname{Si}(s)/s$。除以 $N(H)=HL_H/(2\pi)+O(\log H)$ 即得展开式。[零点计数误差](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+`ARGUED` 当 $H\to\infty$ 且 $\ell\to0$ 时，若 $Hd\to0$，接缝平均平方距离趋于 $0$。若 $Hd\to c\in(0,\infty)$，则趋于 $2-2\operatorname{sinc}(c)$。若 $Hd\to\infty$，则趋于 $2$。最后一种情形仍有 $s/H=d\to0$，故误差趋于零。在 $s\to0$ 时，对同一计数积分 $u^2$ 并展开余弦，得 $D_H(d)=s^2[1/3+2/(9L_H)+O(H^{-1}+s^2)]$。在上面的有理原生族中，$d\sim8gK/n^2$。因此取 $H/n^2\to\tau>0$ 时，$D_H(d)\to2-2\operatorname{sinc}(8gK\tau)$。
+
+这里的主项来自时延趋零时的零点计数。[素数幂时延的失谐计算](#square-ou-native-prime-detuning)给出了频率窗以非零素数幂时延为中心时的修正项。
+
+`ARGUED` 对不等长的两段弧，交换取极限的次序会改变结果。在 $H$ 固定时先收缩两段弧，所得极限为零。对每组固定的不等长弧先令 $H\to\infty$，由书中经典临界线定理与固定频率的 Landau 估计得到 $2$，再收缩弧时仍为 $2$。
+
+`CERT` 取 $H=300$、$s=\pi$ 作有限高度核验，用 $128$ 位区间计算其中 $138$ 个正零点的贡献，得到 $2.39940<D_H(\pi/H)<2.39941$。[固定频率的 Landau 估计](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) · [冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+### 接缝信号中的素数项能分辨多小的增益偏移？ {#square-ou-native-prime-detuning}
+
+`MODEL` 固定[相隔 $v=\log13$ 的两个原生接缝](#square-ou-native-prime-thirteen)。设实际增益等概率地取 $1+s/(Hv)$ 或 $1-s/(Hv)$，与抽取的纵坐标独立。当 $H>|s|/v$ 时两种增益都为正。两种设置下相位差的余弦取平均，便得到 $\cos(v\gamma)\cos(s\gamma/H)$。这里 $s$ 可调，频率偏移 $s/H$ 对应相对增益偏移 $s/(Hv)$。
+
+`ARGUED` 在高度 $H$ 内等权抽样，记两种增益平均后的接缝相位距离平方的均值为 $M_H(s)$。令 $a=\log13/(2\pi\sqrt{13})$，则
+$$
+M_H(s)=2+\frac{2aH}{N(H)}\frac{\sin s}{s}
++O\!\left(\frac{1+|s|}{H}\right),
+$$
+其中比值在 $s=0$ 处取一。固定时延的兰道余弦和在高度 $U$ 处等于 $-aU+O(\log(2+U))$。将其带余弦权重的计数测度乘以 $\cos(sU/H)$ 并作分部积分。线性项的积分为 $-aH\sin(s)/s$，端点误差为 $O(\log(2+H))$，乘子导数的绝对值积分至多为 $|s|$。再除以 $N(H)$ 即得此界。领先的素数项在 $s=\pi$ 处第一次为零，在 $(\pi,2\pi)$ 上变号。
+
+`MODEL` 若在窗边逐渐减小抽样权重，响应也会改变。使高度不超过 $H$ 的每一重正零点权重正比于 $w(\gamma/H)=2(1-\gamma/H)$，记 $N_w(H)=\sum_{0<\gamma\le H}w(\gamma/H)$。
+
+`ARGUED` 由 $N_w(H)=(2/H)\int_0^H N(u)\,du$ 及正纵坐标计数公式，$N_w(H)\sim N(H)$。对应均值 $M_{w,H}$ 满足
+$$
+\frac{N_w(H)}{2aH}(M_{w,H}(s)-2)
+=\frac{2(1-\cos s)}{s^2}+O\!\left(\frac{(1+|s|)\log(2+H)}H\right).
+$$
+领先函数就是 $\int_0^1 2(1-u)\cos(su)\,du$，在零点取值一。乘子 $w(u)\cos(su)$ 的总变差至多为 $2+2|s|$，因此仍可使用固定中心频率下的余项估计。该领先项恒非负，在 $2\pi$ 处首次为零。两种窗在各自的零点处仍允许出现由上述误差界控制的有限高度残差。
+
+### 固定谱钟时，哪些时差能由有理旋量精确给出？ {#square-ou-rational-clock-ratios}
+
+`ARGUED` 沿用[两条半周共轭路线](#square-ou-native-prime-thirteen)，限定 $wz=xy$。固定单位增益与 $K=1$，给定有理数 $Q>1$。要用有理单位旋量实现时差 $\log Q$，并使两个首段重叠满足 $0<a<b<1$，可以对一个正有理数 $X$ 作如下检验。记 $c=(Q-1)/(Q+1)$。制备存在，当且仅当存在 $X$ 使 $1+X^2$ 和 $X^2+c^2$ 均为有理数的平方，且 $X^2\ne c$。
+
+为说明这个检验，取 $(U,u)=(w+z,y-x)$、$(V,v)=(w-z,x+y)$。由单位范数和 $wz=xy$，两对坐标都在有理单位圆上。首段重叠满足 $a=UV-uv$、$b=UV+uv$，故 $UV>0$、$uv>0$。令 $X=|u/U|$、$Y=|v/V|$，便得 $XY=c$。两对圆坐标给出 $1+X^2=1/U^2$ 和 $X^2+c^2=X^2/V^2$。若 $X=Y$，两对圆坐标的内积 $b$ 为一，与正弧长条件相悖。
+
+反过来，令 $Y=c/X$。两个平方条件保证单位向量 $(U,u)=(1,X)/\sqrt{1+X^2}$ 与 $(V,v)=(1,Y)/\sqrt{1+Y^2}$ 均为有理向量。取
+$$
+(w,x,y,z)=\tfrac12(U+V,\ v-u,\ v+u,\ U-V).
+$$
+直接展开即得单位范数与 $wz=xy$。因为 $XY=c<1$ 且 $X\ne Y$，重叠满足 $0<a<b<1$，且 $b/a=(1+c)/(1-c)=Q$。两种原生门顺序仍到达同一终点，直接弧和两条折线的总钟时相同。
+
+`CERT` 三个制备的有理重叠量如下。
+
+| $Q$ | $X$ | $Y$ | $a$ | $b$ |
+|---:|---:|---:|---:|---:|
+| $13$ | $8/15$ | $45/28$ | $60/901$ | $780/901$ |
+| $16$ | $56/33$ | $495/952$ | $3696/69745$ | $59136/69745$ |
+| $23$ | $105/208$ | $572/315$ | $5460/152149$ | $125580/152149$ |
+
+三行沿用同一个谱钟，靠改变有理制备得到三个不同的时差。零点余弦和的兰道权重为 $\Lambda(Q)/\sqrt Q$。时差 $\log16$ 取素数幂权重 $(\log2)/4$，时差 $\log23$ 取 $(\log23)/\sqrt{23}$。
 
 ## D.6.2 用保留地址的门读数重建旋子 {#square-ou-native-return-tomography}
 
