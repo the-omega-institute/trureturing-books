@@ -309,6 +309,19 @@ $$
 
 三行沿用同一个谱钟，靠改变有理制备得到三个不同的时差。零点余弦和的兰道权重为 $\Lambda(Q)/\sqrt Q$。时差 $\log16$ 取素数幂权重 $(\log2)/4$，时差 $\log23$ 取 $(\log23)/\sqrt{23}$。
 
+### 三组接缝读数能校准同一个谱增益吗？ {#square-ou-three-prime-gain}
+
+在[三组有理制备](#square-ou-rational-clock-ratios)中分别取 $Q=13,16,23$，保持几何路线固定，给谱钟施加同一个正增益 $g$。记 $M_Q(H,g)$ 为两个接缝的平均平方相位距离，所用纵坐标从高度不超过 $H$ 的正零点中按重数等权抽取，两路共用。固定 $g$ 后，[固定频率的兰道公式](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics)给出归一化系数
+$$
+W_Q(g)=\lim_{H\to\infty}\frac{\pi N(H)}{H}\bigl(M_Q(H,g)-2\bigr)
+=\frac{\Lambda(Q^g)}{\sqrt{Q^g}},
+$$
+其中在正整数素数幂以外令 $\Lambda$ 为零。三个系数同时为正，当且仅当 $g$ 是正整数。
+
+若三者都为正，则 $13^g,16^g,23^g$ 都是整数。由素因子分解唯一性，$\log13,\log16,\log23$ 在有理数上线性无关。若 $g$ 为无理数，$1,g$ 也在有理数上无关。将六指数定理用于这两组数，它们两两乘积的六个指数值中必有一个是超越数；然而这六个数在此情形下全是整数。因此 $g=m/n$ 为最简正分数。写 $13^{m/n}=k$ 得 $k^n=13^m$，比较素因子 $13$ 的次数即知 $n=1$。反过来，任意正整数增益都将三者送到整数素数幂。这里使用的经典数论输入见 [Waldschmidt 的六指数定理，第 10 定理](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SurveyTrdceEllipt2006.pdf)。
+
+当 $g=m$ 为正整数时，$W_{13}/W_{23}=(\log13/\log23)(23/13)^{m/2}$ 随 $m$ 严格增加，故两个系数之比便可读出是哪一个整数。已知增益为正整数时，以两路有限高度的精确均值修正代入此比值估计 $m$，高度充分大时取最近整数即可恢复 $m$。以 $g=1/2$ 作对照时，只有 $16$ 这一路给出正系数，数值为 $(\log2)/2$。这些判据比较固定增益下的极限系数。在有限高度，均值还含有截断余项。
+
 ### 同一精确时差能否由无穷多个有理制备实现？ {#square-ou-rational-clock-doubling}
 
 `ARGUED` 固定 $c=(Q-1)/(Q+1)$，取满足[双平方判据](#square-ou-rational-clock-ratios)的正斜率 $X$。记 $x=X^2$、$D=2X\sqrt{x+1}\sqrt{x+c^2}$，置

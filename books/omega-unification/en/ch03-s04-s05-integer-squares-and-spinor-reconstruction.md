@@ -309,6 +309,19 @@ Expansion gives unit norm and $wz=xy$. Since $XY=c<1$ and $X\ne Y$, the overlaps
 
 The three preparations use the same spectral clock and give three distinct lags. The Landau arithmetic weight in the zero cosine sum is $\Lambda(Q)/\sqrt Q$. The lag $\log16$ gives the prime-power weight $(\log2)/4$, whereas $\log23$ gives $(\log23)/\sqrt{23}$.
 
+### Can three junction readings calibrate a shared spectral gain? {#square-ou-three-prime-gain}
+
+Use the [three rational preparations](#square-ou-rational-clock-ratios) with $Q=13,16,23$, holding their geometry fixed and applying the same positive spectral gain $g$ to each. Let $M_Q(H,g)$ be the mean squared phase distance between the two junctions on a single ordinate drawn uniformly, with multiplicity, from positive zeros through height $H$. For each fixed $g$, the [fixed-frequency Landau formula](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) gives the normalized coefficient
+$$
+W_Q(g)=\lim_{H\to\infty}\frac{\pi N(H)}{H}\bigl(M_Q(H,g)-2\bigr)
+=\frac{\Lambda(Q^g)}{\sqrt{Q^g}},
+$$
+where $\Lambda$ is extended by zero off positive integer prime powers. All three coefficients are positive exactly when $g$ is a positive integer.
+
+If all three are positive, then $13^g,16^g,23^g$ are integers. Unique factorization makes $\log13,\log16,\log23$ linearly independent over the rationals. If $g$ were irrational, $1,g$ would also be independent over the rationals. The six exponentials theorem applied to these two sets would make at least one of the six exponentials of their pairwise products transcendental, while all six here are integers. Thus $g=m/n$ is a positive fraction in lowest terms. Writing $13^{m/n}=k$ gives $k^n=13^m$, and comparison of the powers of $13$ forces $n=1$. Conversely, every positive integer gain takes all three bases to integer prime powers. The classical input is stated in [Waldschmidt, Theorem 10](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SurveyTrdceEllipt2006.pdf).
+
+At positive integer gain $m$, the ratio $W_{13}/W_{23}=(\log13/\log23)(23/13)^{m/2}$ increases strictly with $m$ and identifies the integer. Given this integer-gain promise, substituting the two exact finite-height mean corrections in the ratio gives an estimate of $m$ that rounds to the correct integer for all sufficiently large $H$. At the control gain $g=1/2$ only the $16$ channel has a positive coefficient, equal to $(\log2)/2$. These criteria compare limiting coefficients at a fixed gain. A finite-height mean also contains its truncation error.
+
 ### Can the same exact lag occur for infinitely many rational preparations? {#square-ou-rational-clock-doubling}
 
 `ARGUED` Keep $c=(Q-1)/(Q+1)$ and a positive slope $X$ satisfying the [two-square test](#square-ou-rational-clock-ratios). Write $x=X^2$, $D=2X\sqrt{x+1}\sqrt{x+c^2}$ and form
