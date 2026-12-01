@@ -757,6 +757,81 @@ $$
 
 This determines the optimal asymptotic leading coefficient, with finite-$T$ deviation controlled by $O(e_T)$. The call queries an already constructed $H$, whose construction still uses three independently sampled slots and the label synthesis or inverse access specified above. The calibrated vectors describe probability bias in a registered frame. Relating them to actual arc tangents and physical clocks requires a path and elapsed-time model.
 
+**Sharp budget for repeated ordinary calls.** `ARGUED` Fix a positive admissible $\lambda$ as above. The unknown setting $h\in\{0,1\}$ stays the same across calls. Each ordinary call draws a fresh independent $H$, with independent sampling in its three slots. The budget $n$ counts ordinary calls to already constructed composites under the ideal access and construction assumptions above. Allow arbitrary ancillas, entanglement across calls, adaptive operations and stopping rules using at most $n$ calls. Let $p_n(T)$ be the optimal equal-prior success probability and put
+
+$$
+\epsilon_T=\frac{\lambda^3}{8}a_T^3,\qquad
+\Psi_{T,h}=\Lambda_{h\epsilon_T}\otimes\mathcal D,\qquad
+\Lambda_\epsilon(A)=\frac{\operatorname{Tr}(A)}2I_2+
+\epsilon\frac{\sigma_2\operatorname{Tr}(\sigma_2A)}2.
+$$
+
+For sufficiently large $T$, $0<\epsilon_T<1$. This pair of surrogate channels is exactly equivalent to the classical experiment of $n$ independent signs $B_i\in\{\pm1\}$ with $\Pr_h(B_i=1)=(1+h\epsilon_T)/2$. Every adaptive policy's final state is obtained by applying a channel independent of $h$ to this same sign sequence. Preparing a product of left $P_+$ and a fixed right state, then measuring left $\sigma_2$ on each call, directly recovers the sign. Consequently
+
+$$
+\begin{aligned}
+p_n^{\mathrm{sur}}(T)&=\frac12\left[1+\operatorname{TV}\left(\operatorname{Bin}(n,1/2),
+\operatorname{Bin}(n,(1+\epsilon_T)/2)\right)\right],\\
+|p_n(T)-p_n^{\mathrm{sur}}(T)|&\le Cne_T.
+\end{aligned}
+$$
+
+The constant $C$ is independent of $n$, the policy and the ancillary dimension. Under each hypothesis, the trace-norm distance between the final states of an actual policy and the same surrogate policy is also at most $Cne_T$. Writing $\Phi$ for the standard normal distribution function, as $T\to\infty$ we have
+
+$$
+p_n(T)\longrightarrow
+\begin{cases}
+1/2,&n\epsilon_T^2\to0,\\
+\Phi(\sqrt\tau/2),&n\epsilon_T^2\to\tau\in(0,\infty),\\
+1,&n\epsilon_T^2\to\infty.
+\end{cases}
+$$
+
+For fixed $0<\delta<1/2$, the minimum number of ordinary calls giving equal-prior average error at most $\delta$ satisfies
+
+$$
+n_{\min}(T,\delta)\sim\frac{4[\Phi^{-1}(1-\delta)]^2}{\epsilon_T^2}
+=\frac{256[\Phi^{-1}(1-\delta)]^2}{\lambda^6a_T^6}
+\sim\frac{256[\Phi^{-1}(1-\delta)]^2}{\lambda^6}(\log T)^6.
+$$
+
+**Proof.** The preceding full process law controls the two channels individually. Both sides of the baseline average to $\mathcal D$, the zero rotation block gives $\Psi_{T,0}$, and the rank-one block gives $\Psi_{T,1}$. The trace-norm estimate on each signed unitary term therefore gives
+
+$$
+\sup_{A,\omega}\|((\Phi_{T,h}-\Psi_{T,h})\otimes\operatorname{id}_A)(\omega)\|_1
+\le Ce_T\qquad(h=0,1),
+$$
+
+where the supremum runs over all ancillas and extended input states. For a common simulator, let $M_b$ measure $\sigma_2$, prepare $P_{bs}$ when the result is $s$, and apply $\mathcal D$ on the right. Mixing these two fixed maps with a sign $b$ of mean $h\epsilon_T$ gives exactly $\Psi_{T,h}$. Substitute this simulation into any policy in order. Conditional on all $n$ independent signs, its initial state, measurements, records and later operations are independent of $h$. Pad a stopped policy with unused signs. This proves the upper bound by the same classical experiment for every policy. On input $P_+$ the output sign is $b$, so fixed preparation and readout attain the bound. The sequence likelihood ratio depends only on the positive-sign count, and conditional on the count the sequence is uniform under both hypotheses. Thus the count retains all discrimination information, giving the binomial formula. This is a direct instance of environment-parametrized and environment-seizable channels in [Wilde, Berta, Hirche and Kaur, §VII.2, Definition 36 and Theorem 37](https://arxiv.org/html/1808.01498#S7.SS2).
+
+Replace actual calls by surrogate calls one at a time. The quantum state and classical record before each replacement can be included in the ancilla, the displayed bound controls that replacement, and later operations contract trace norm. The triangle inequality gives $Cne_T$ under each hypothesis, and the binary discrimination formula gives the success bound. Zero counting also gives
+
+$$
+\frac{e_T}{\epsilon_T^2}=O_\lambda\!\left(\frac{(\log T)^7}{T}\right)\longrightarrow0.
+$$
+
+Thus the hybrid error vanishes when $n\epsilon_T^2$ is bounded. For a finite positive limit, write $S_n=\sum_iB_i$. The likelihood ratio is $\prod_i(1+\epsilon_TB_i)$. The optimal equal-prior test chooses $h=1$ above the following threshold, with arbitrary randomization at equality,
+
+$$
+\frac{S_n}{\sqrt n}\ge
+-\frac{\sqrt n\log(1-\epsilon_T^2)}{\log((1+\epsilon_T)/(1-\epsilon_T))}
+\longrightarrow\frac{\sqrt\tau}{2}.
+$$
+
+Under either hypothesis, $(S_n-nh\epsilon_T)/\sqrt{n(1-h^2\epsilon_T^2)}$ tends to the standard normal law. The signs within each row are independent, centered third absolute moments are uniformly bounded, and variances tend to one. Hence [Berry's normal approximation bound](https://doi.org/10.1090/S0002-9947-1941-0003498-3) gives a uniform distribution-function error $O(n^{-1/2})$, and the tie probability at the threshold vanishes. Both conditional errors tend to $1-\Phi(\sqrt\tau/2)$.
+
+At the zero limit, the sign product law has $\chi^2$ divergence $(1+\epsilon_T^2)^n-1$ relative to the fair product law. Since $\operatorname{TV}\le\sqrt{\chi^2}/2$, success tends to $1/2$, including bounded $n$.
+
+The midpoint test $S_n\ge n\epsilon_T/2$ also bounds either surrogate error by $\exp(-n\epsilon_T^2/8)$ using [Hoeffding's bounded-sum inequality](https://doi.org/10.1080/01621459.1963.10500830). If $n\epsilon_T^2\to\infty$, fix $M>0$ and apply Pauli readout with the likelihood test to just the first $\lfloor M/\epsilon_T^2\rfloor$ calls. Its actual success has lower limit at least $\Phi(\sqrt M/2)$. Letting $M\to\infty$ gives the third regime without requiring $ne_T\to0$ for the full budget.
+
+For fixed $\delta$, put $c_\delta=4[\Phi^{-1}(1-\delta)]^2$, take $0<\eta<c_\delta$, and set the integer budgets $n_\pm=\lfloor(c_\delta\pm\eta)/\epsilon_T^2\rfloor$. Apply the finite limit at these two budgets. The smaller budget cannot reach the target, and fixed Pauli readout with the likelihood test attains it at the larger budget. Optimal success is monotone in the call cap, so $n_-<n_{\min}(T,\delta)\le n_+$ for sufficiently large $T$. Letting $\eta\downarrow0$ proves the minimum-call asymptotic.
+
+For $\delta\ge1/2$, zero calls suffice. For $\delta=0$, no finite budget suffices at any finite $T$ with eligible zeros. Each conditional sign probability is at least $(1-2/\pi)/2>0$, so the two settings have the same support of finite slot records and hence a common composite-label support after the same finite multiplication. Their finite independent product laws have total variation strictly below one, and every call policy is common post-processing of these labels.
+
+If all calls instead retain one sampled composite label, the same post-processing argument bounds success at every budget by $1/2+\operatorname{TV}(\mathcal L_{T,0}(H),\mathcal L_{T,1}(H))/2=1/2+O(a_T^3)$. The sharp budget here uses a fresh draw on each call.
+
+[Appendix A's calibrated cubic-moment estimation](appendix-a-cayley-label-information.md#ou-folded-prime-three-partitions) also has a sixth-power logarithmic scale. The common simulator here supplies the converse for arbitrary adaptive quantum probes and the exact Gaussian constant.
+
 **An observable obstruction from a shared ordinate.** Now all three slots use one $\Gamma$, with all $18$ offsets still independent. Choose the quotient generator so that $c(u_s)=s_1s_2s_3\in\{\pm1\}\subset\mathbb Z/3$. Reversing both class names leaves the result unchanged. For one side $J$, put
 
 $$

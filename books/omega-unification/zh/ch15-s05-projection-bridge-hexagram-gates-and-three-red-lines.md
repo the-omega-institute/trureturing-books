@@ -757,6 +757,81 @@ $$
 
 这确定了最优渐近首项，有限 $T$ 的偏差由 $O(e_T)$ 控制。一次调用针对已构造的 $H$，构造仍使用三个独立抽样槽及上述标签合成或逆访问。相位校准给出的是概率偏差在注册坐标中的方向。把它们与实际圆弧切向及物理钟时联系起来，还需指定路径和经过时间模型。
 
+**重复普通调用的尖锐预算定理。** `ARGUED` 固定上述正的可行 $\lambda$。未知设置 $h\in\{0,1\}$ 在全部调用中保持相同，每次普通调用都重新独立抽取一个 $H$，其内部三个槽也独立。预算 $n$ 计数对已构造复合过程的普通调用，沿用上述理想访问与构造条件。允许任意辅助系统、跨调用纠缠、自适应操作以及最多 $n$ 次调用的停止规则。记 $p_n(T)$ 为等先验最优成功率，并令
+
+$$
+\epsilon_T=\frac{\lambda^3}{8}a_T^3,\qquad
+\Psi_{T,h}=\Lambda_{h\epsilon_T}\otimes\mathcal D,\qquad
+\Lambda_\epsilon(A)=\frac{\operatorname{Tr}(A)}2I_2+
+\epsilon\frac{\sigma_2\operatorname{Tr}(\sigma_2A)}2.
+$$
+
+对充分大的 $T$，$0<\epsilon_T<1$。这对替代信道与 $n$ 枚独立符号 $B_i\in\{\pm1\}$ 的经典实验精确等价，其中 $\Pr_h(B_i=1)=(1+h\epsilon_T)/2$。每个自适应策略的最终态都是同一符号序列经与 $h$ 无关的信道所得。每次制备左侧 $P_+$ 与固定右侧态的乘积，再测量左侧 $\sigma_2$，直接取得这枚符号。因而
+
+$$
+\begin{aligned}
+p_n^{\mathrm{sur}}(T)&=\frac12\left[1+\operatorname{TV}\left(\operatorname{Bin}(n,1/2),
+\operatorname{Bin}(n,(1+\epsilon_T)/2)\right)\right],\\
+|p_n(T)-p_n^{\mathrm{sur}}(T)|&\le Cne_T.
+\end{aligned}
+$$
+
+常数 $C$ 与 $n$、策略及辅助维数无关。同一实际策略与替代策略在每个假设下的最终态迹范数距离也至多为 $Cne_T$。以 $\Phi$ 表示标准正态分布函数，当 $T\to\infty$ 时有
+
+$$
+p_n(T)\longrightarrow
+\begin{cases}
+1/2,&n\epsilon_T^2\to0,\\
+\Phi(\sqrt\tau/2),&n\epsilon_T^2\to\tau\in(0,\infty),\\
+1,&n\epsilon_T^2\to\infty.
+\end{cases}
+$$
+
+固定 $0<\delta<1/2$，使等先验平均错误率至多为 $\delta$ 的最少普通调用数满足
+
+$$
+n_{\min}(T,\delta)\sim\frac{4[\Phi^{-1}(1-\delta)]^2}{\epsilon_T^2}
+=\frac{256[\Phi^{-1}(1-\delta)]^2}{\lambda^6a_T^6}
+\sim\frac{256[\Phi^{-1}(1-\delta)]^2}{\lambda^6}(\log T)^6.
+$$
+
+**证明。** 前面的完整过程律分别给出两个信道的控制。基线的左右平均均为 $\mathcal D$，零旋转块对应 $\Psi_{T,0}$，秩一块对应 $\Psi_{T,1}$。逐个有符号酉项的迹范数估计于是给出
+
+$$
+\sup_{A,\omega}\|((\Phi_{T,h}-\Psi_{T,h})\otimes\operatorname{id}_A)(\omega)\|_1
+\le Ce_T\qquad(h=0,1),
+$$
+
+其中上确界取遍所有辅助系统及扩展输入态。为实现共同模拟器，令 $M_b$ 测量 $\sigma_2$，在结果为 $s$ 时制备 $P_{bs}$，并在右侧应用 $\mathcal D$。以均值为 $h\epsilon_T$ 的符号 $b$ 混合这两个固定映射，恰得 $\Psi_{T,h}$。逐次代入任意策略，给定全部 $n$ 枚独立符号后，其初态、测量、记录与后续操作均与 $h$ 无关。提前停止的策略可补入未使用符号。这证明了对全部策略的共同经典实验上界。输入 $P_+$ 时输出符号就是 $b$，所以固定制备与读出达到该上界。序列似然比只依赖正号数，且给定计数后序列在两种假设下均匀分布，故计数保留完整判别信息，得到二项分布公式。这是[Wilde、Berta、Hirche 与 Kaur，§VII.2，定义 36 及定理 37](https://arxiv.org/html/1808.01498#S7.SS2)中环境参数化与环境可提取信道方法的直接实例。
+
+逐次把实际调用换成替代调用。每一步此前的量子态与经典记录都可并入辅助系统，上式控制该步的差，后续操作收缩迹范数。三角不等式给出每个假设下的 $Cne_T$ 界，二元判别公式再给出成功率界。零点计数还给出
+
+$$
+\frac{e_T}{\epsilon_T^2}=O_\lambda\!\left(\frac{(\log T)^7}{T}\right)\longrightarrow0.
+$$
+
+所以 $n\epsilon_T^2$ 有界时，混合误差趋于零。为求有限正极限，写 $S_n=\sum_iB_i$。似然比为 $\prod_i(1+\epsilon_TB_i)$，等先验最优检验在下列阈值以上选择 $h=1$，等号处可随机判定
+
+$$
+\frac{S_n}{\sqrt n}\ge
+-\frac{\sqrt n\log(1-\epsilon_T^2)}{\log((1+\epsilon_T)/(1-\epsilon_T))}
+\longrightarrow\frac{\sqrt\tau}{2}.
+$$
+
+两种假设下，$(S_n-nh\epsilon_T)/\sqrt{n(1-h^2\epsilon_T^2)}$ 均趋于标准正态。各行变量独立，中心化三阶绝对矩一致有界，方差趋于一，所以 [Berry 的正态逼近界](https://doi.org/10.1090/S0002-9947-1941-0003498-3)给出 $O(n^{-1/2})$ 的一致分布函数误差，阈值处的平局概率也趋于零。两种条件错误率均趋于 $1-\Phi(\sqrt\tau/2)$。
+
+在零极限，符号乘积律相对于公平乘积律的 $\chi^2$ 散度为 $(1+\epsilon_T^2)^n-1$，且 $\operatorname{TV}\le\sqrt{\chi^2}/2$，故成功率趋于 $1/2$，这也覆盖有界 $n$。
+
+中点检验 $S_n\ge n\epsilon_T/2$ 的每种替代错误率还由 [Hoeffding 的有界和不等式](https://doi.org/10.1080/01621459.1963.10500830)控制在 $\exp(-n\epsilon_T^2/8)$ 以内。当 $n\epsilon_T^2\to\infty$ 时，任取固定 $M>0$，仅对前 $\lfloor M/\epsilon_T^2\rfloor$ 次调用采用 Pauli 读出及似然检验，其实际成功率的下极限至少为 $\Phi(\sqrt M/2)$。再令 $M\to\infty$，得到第三种极限，无需假设全预算满足 $ne_T\to0$。
+
+固定 $\delta$ 时，取 $c_\delta=4[\Phi^{-1}(1-\delta)]^2$、$0<\eta<c_\delta$ 及整数预算 $n_\pm=\lfloor(c_\delta\pm\eta)/\epsilon_T^2\rfloor$。在这两个预算分别应用有限极限。较小预算达不到目标，较大预算由固定 Pauli 读出及似然检验达到。最优成功率随预算单调，故对充分大的 $T$，$n_-<n_{\min}(T,\delta)\le n_+$。令 $\eta\downarrow0$ 即得最少调用数渐近式。
+
+若 $\delta\ge1/2$，零次调用已足够。若 $\delta=0$，对每个有可抽取零点的有限 $T$，任何有限预算都不足。事实上每个条件符号概率至少为 $(1-2/\pi)/2>0$，两个设置的有限槽记录具有相同支集，经过同一有限乘法后复合标签仍有共同支集。其任意有限独立乘积律的总变差严格小于一，而任意调用策略都是这些标签的共同后处理。
+
+若全部调用保留同一个抽样复合标签，同样的后处理论证直接把所有预算的成功率界在 $1/2+\operatorname{TV}(\mathcal L_{T,0}(H),\mathcal L_{T,1}(H))/2=1/2+O(a_T^3)$。本定理的尖锐预算使用每次重新抽样。
+
+[附录 A 的校准三阶矩估计](appendix-a-cayley-label-information.md#ou-folded-prime-three-partitions)也出现六次对数尺度，这里的共同模拟器进一步给出任意自适应量子探测的下界与精确高斯常数。
+
 **共用纵坐标的可检验阻碍。** 现在三个槽共用一枚 $\Gamma$，全部 $18$ 个偏移仍独立。选定商生成元使 $c(u_s)=s_1s_2s_3\in\{\pm1\}\subset\mathbb Z/3$，同时反转两个类的名称不改变结果。对一侧 $J$ 记
 
 $$
