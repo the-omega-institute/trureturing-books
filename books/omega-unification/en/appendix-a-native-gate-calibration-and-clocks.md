@@ -504,6 +504,33 @@ With fixed ordered leg lengths, the sign of $\chi$ distinguishes the two mirror 
 
 [Endpoint tangent calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299256624) · [Frame transport calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299254770)
 
+### Joint clock and transport readings for two local right angles {#ou-two-local-right-turn-transport}
+
+`ARGUED` On the signed unit rotor sphere $S^3$, let the three leg angles be $a_i\in(0,\pi/2)$, with $s_i=\cos a_i$ and $t_i=\sin a_i$. Put $g=q_0\cdot q_3$, $d=\arccos g$, $r=g-s_1s_2s_3$, and $D=\det(q_0,q_1,q_2,q_3)$. When both local turns are right, the endpoint residuals $q_0-s_1q_1$ and $q_3-s_3q_2$ are perpendicular to the middle plane. Their oriented angle $\theta$ in the complement, oriented by $q_1,q_2$ and the ambient orientation, satisfies
+
+$$
+\left(\frac{r}{t_1t_3},\frac{D}{t_1t_2t_3}\right)=(\cos\theta,\sin\theta).
+$$
+
+For fixed leg lengths, an orthonormal frame for the middle plane, the normalized initial residual and its positive complement recover all four vertices from these readings. Each point of the unit circle corresponds to one ordered $SO(4)$ orbit. At clock agreement, $r=0$ and $|D|$ is maximal. When $D=0$, the route has rank three and $r=\pm t_1t_3$.
+
+Transport along the three legs and return along the direct short arc. For the transverse exchange reading $\chi$ of the preceding section, the exact formula throughout this family is
+
+$$
+\chi=\frac{D}{2\sin d}\left(1+\frac{r}{(1+s_1)(1+s_3)}\right).
+$$
+
+To compute it, write $J_i=(q_{i-1}+q_i)q_i^\top/(1+s_i)$ so that transport along leg $i$ is $I-J_i$. Define the linear functional $\mathcal L(ab^\top)=\det(q_0,q_3,b,a)$. The direct return correction lies along $q_0+q_3$ and vanishes in $\mathcal L$, so $2\sin d\,\chi=\mathcal L[(I-J_3)(I-J_2)(I-J_1)]$. With $A=1+s_1$, $B=1+s_2$, $C=1+s_3$, the terms $-J_2,J_2J_1,J_3J_1,-J_3J_2J_1$ contribute $D/B,s_2D/B,(g+s_2s_3)D/(AC),-s_2s_3D/C$, respectively. All other terms have repeated columns. Summing gives the formula. Since $|r|\le t_1t_3<(1+s_1)(1+s_3)$, $\chi$ has the same sign as $D$. Given $r$, its sign distinguishes the two mirror routes. At zero volume there is just one orbit for each $r$.
+
+For short equal legs the inverse error has a definite order. Take $0<a_1=a_2=a_3=a\le\pi/6$, set $s=\cos a,t=\sin a$, and write $(x,y)=(\cos\theta,\sin\theta)$. Then $g=s^3+t^2x$ and $\chi=t^2 f_a(x)y$, where
+
+$$
+f_a(x)=\frac{1+[(1-s)/(1+s)]x}{2\sqrt{(\rho-x)(1+s^3+t^2x)}},\qquad
+\rho=\frac{1+s+s^2}{1+s}.
+$$
+
+On this angle range $f_a$ has a uniform positive lower bound, and $f_a,f_a'$ are uniformly bounded. Recovering $x$ from $g$ and then $y$ from $\chi$ shows that the distance between reading pairs is of the same order as $t^2$ times the unit circle chord. The endpoint overlap is bounded away from zero, so the direct logarithmic clock has the same order in place of $g$. The inverse gain is of order $a^{-2}$, attained in order by keeping $x$ fixed and reversing a nonzero $y$. [Four-leg Gram calculation](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+
 ## Rational cubature at one native clock time {#ou-app-exact-native-prefix-cubature}
 
 The prefixes, loop clock and frame distribution come from [equal-clock native prefix calibration](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-prefix-calibration). [Two-step mixing](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing) specifies the rational loop pair $g,h$, their averaging operator $P$, the two-step norm $q$, and the covering exponent $\beta$. The [finite common-frame test](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-common-frame) gives the moment conditions for the band-limited space.
