@@ -410,7 +410,7 @@ $$
 取 $K_\rho\ge6/c_\rho$，则 $N\ge K_\rho e^u$ 时，$p_{N,s}(\varepsilon)$ 介于 $(c_\rho/2)e^{-u}$ 和 $(C_\rho+1/K_\rho)e^{-u}$ 之间，取对数即得结论。偶数链的能级正负成对且零能级缺席，因此半填充占据的负能级中，落在 $[-\varepsilon,0)$ 的比例也为 $p_{N,s}(\varepsilon)$。
 :::
 
-对平面斑块，[附录 O.2.2](ch39-s05-s08-s02-maximal-entropy.md#sec-ch39-s05-s08-s02-maximal-entropy) 的邻近图态用独立于切口的统一局域规则，在子瓦片切口上实现 $\Theta(R_n^{D_F})$ 熵与谱隙 $1$。下文 [@rem-ch39-p2e-tribonacci-half-filled-interval] 给出半填充跃迁链的区间熵上界。更严格的相互作用条件与半填充熵的精确增长仍见 [@prob-ch39-p2e-fractal-horizon]。
+对平面斑块，[附录 O.2.2](ch39-s05-s08-s02-maximal-entropy.md#sec-ch39-s05-s08-s02-maximal-entropy) 的邻近图态用独立于切口的统一局域规则，在子瓦片切口上实现 $\Theta(R_n^{D_F})$ 熵与谱隙 $1$。下文 [@rem-ch39-p2e-tribonacci-half-filled-interval] 给出半填充跃迁链的区间熵上界，并证明在 $2n$ 个格点的链中，中点熵超过任意固定阈值的半链长 $n$ 占自然密度一。更严格的相互作用条件、中点熵的精确增长阶及其是否沿全体长度趋于无穷仍见 [@prob-ch39-p2e-fractal-horizon]。
 
 下面的全序列收敛定理只需 [@thm-ch39-p2e-tribonacci-prefix-log-refutation] 中构造的实际前缀：奇数层的正电荷无界，因而可使完整逆矩阵的一个条目充分大。
 
@@ -578,7 +578,270 @@ $$
 
 端点由连续性给出。于是 $S(I)\le2\|Y\|_1\le12bk$。局部逆矩阵界给出 $\log(2/\delta)\le\log(2\ell)+C_0\log(1/\rho)[\log(\ell+2)]^2$，故 $S(I)=O_\rho([\log(\ell+2)]^2)$。
 
-奇数区间可去掉一个端点，按次可加性，原熵至多为剩下的偶数区间熵加 $\ln 2$。单点已由上面的计算处理，空区间和全链的熵都为零。最后，纯态给出 $S(I)=S(I^c)$，而补集由两个可能为空的端段 $L,R$ 组成，故 $S(I^c)\le S(L)+S(R)$。两段长度各至多 $N-|I|$，结合直接按 $|I|$ 得到的界，即得所述较小侧长度的统一上界。半填充熵是否会随较小侧长度而无界，以及其精确增长阶，仍见 [@prob-ch39-p2e-fractal-horizon]。
+奇数区间可去掉一个端点，按次可加性，原熵至多为剩下的偶数区间熵加 $\ln 2$。单点已由上面的计算处理，空区间和全链的熵都为零。最后，纯态给出 $S(I)=S(I^c)$，而补集由两个可能为空的端段 $L,R$ 组成，故 $S(I^c)\le S(L)+S(R)$。两段长度各至多 $N-|I|$，结合直接按 $|I|$ 得到的界，即得所述较小侧长度的统一上界。
+
+**中点熵。** 上界允许熵随链长增长。要证明实际开链确实能达到任意高的熵，可以在切口两侧各取一小段，累加负能投影在两段之间的矩阵元平方。只要这部分贡献足够大，就能给出有限链中点切口纠缠熵的下界。
+
+固定 $0<\rho<1$，记 $E_s(n)$ 为起点 $s$、长度 $2n$ 的实际开链在半填充时左侧 $n$ 个站点的熵。对每个有限 $M$，有
+
+$$
+\lim_{L\to\infty}\sup_{s\ge0}
+\frac{1}{L}\#\{1\le n\le L:E_s(n)\le M\}=0.
+$$
+
+因此，在每个起点（包括原词前缀的 $s=0$），在 $2n$ 个格点的链中，中点熵超过任意固定阈值的半链长 $n$ 占自然密度一。这排除了对实际半填充开链的统一面积律上界。
+
+**替代词的奇偶相位。** 令 $X$ 为每个有限子词都出现在 $W$ 中的双向词的集合，左移为 $(Tx)_j=x_{j+1}$。取附录 O.2.5 的 $\tau=\sigma^4$，三个像为 $ABACABAABACAB$、$ABACABAABAC$、$ABACABA$，长度分别为 $13,11,7$。三像都含三个字母，故 $\tau$ 本原。其语言恰为 $W$ 的有限子词语言，因为 $\tau^k(A)$ 是趋于 $W$ 的前缀，且每个 $\tau^k(a)$ 都出现在 $\tau^{k+1}(A)$ 中。本原替代的标准定理给出双向壳层 $X$ 的唯一不变概率测度 $\mu$ 和对起始位置一致的柱集频率。$W$ 有双向延拓 $w\in X$，因为每个前缀都在 $W$ 中任意远处重现，取这些出现位置的平移并作对角极限即可。参见 [Queffélec，替代动力系统](https://doi.org/10.1007/BFb0081894) 与 [Damanik，命题 2.8 与定理 2.21](https://arxiv.org/abs/math/0509197)
+
+把字母扩充为 $(a,p)$，其中 $p\in\{0,1\}$。若 $\tau(a)=a_0\cdots a_{\ell-1}$，其带标记的像在第 $i$ 位写 $(a_i,p+i\bmod 2)$。三个像均为奇长，故相邻父字母起始标记相反时，展开后标记仍逐位交替。对 $A,B$ 的两个像，$A,B,C$ 各在偶位和奇位出现。例如 $B$ 出现在第 $1,8$ 位，$C$ 出现在第 $3,10$ 位，$A$ 出现在第 $0,7$ 位，均从零计数。$C$ 的像含带标记的 $A$，因此平方替代的每个像都含全部六个字母。这个带标记替代与整体翻转奇偶标记交换。每个 $W$ 的有限子词都出现在某个 $\tau^k(A)$ 中，所以它的两种交替标记都合法。反过来，带标记语言只含这两种标记。于是新的双向壳层是 $X\times\{0,1\}$，移位为 $(x,p)\mapsto(Tx,1-p)$。
+
+本原性给出这个带标记系统的唯一遍历性。任何 $T^2$ 不变概率测度 $\nu$ 都可在相位 $0$ 放置半份 $\nu$，在相位 $1$ 放置半份 $T_*\nu$，得到带标记移位的不变测度。因此 $\nu$ 唯一，且必为 $\mu$。特别地，$\mu$ 对 $T^2$ 遍历。
+
+**整轴投影的跨切口平方和。** 在 $\ell^2(\mathbb Z)$ 上定义
+
+$$
+(H_x\psi)_j=t_{x_{j-1}}\psi_{j-1}+t_{x_j}\psi_{j+1},
+\qquad (t_A,t_B,t_C)=(\rho^2,\rho,1).
+$$
+
+这是范数至多为 $2$ 的自伴算子。所有键为正，故零能递推由两个相邻分量唯一决定，并有 $\dim\ker H_x\le2$。记 $K_x=1_{\{0\}}(H_x)$。算子 $H_x$ 随 $x$ 强连续，因为在有限支撑向量上只读取有限个键，且范数一致有界。核投影与符号算子的矩阵元都可测，可用一致有界的连续函数逐点逼近相应的谱函数，再用谱定理取极限。若 $Re_j=e_{j+1}$，则 $H_{Tx}=R^*H_xR$。因此 $K_x$ 的各对角元有相同的期望 $a\ge0$。由 Tonelli 定理，$\sum_{j\in\mathbb Z}a=\int\operatorname{Tr}K_x\,d\mu(x)\le2$。这迫使 $a=0$。由于 $K_x$ 是正投影，其对角元几乎处处全为零，故 $K_x=0$ 在一个 $T$ 不变的满测集上成立。
+
+在此满测集上，$S_x=\operatorname{sgn}(H_x)$ 是自伴酉算子。交替站点符号 $D$ 给出 $DH_xD=-H_x$，故 $S_x$ 只连接不同奇偶的站点。按奇、偶子空间的顺序，
+
+$$
+S_x=\begin{pmatrix}0&U_x^*\\ U_x&0\end{pmatrix},
+\qquad U_x:\ell^2(2\mathbb Z+1)\longrightarrow\ell^2(2\mathbb Z)
+\ \text{为酉算子}.
+$$
+
+分别用 $e_{2m+1}$、$e_{2m}$ 将这两个空间以 $m\in\mathbb Z$ 编号。物理切口 $j<0$ 与 $j\ge0$ 在两套编号中都对应投影 $q=1_{\{m\ge0\}}$。暂略去下标 $x$，记 $A=qUq$、$B=(1-q)Uq$、$C=qU(1-q)$。整轴负能投影是 $P_{-,x}=(1-S_x)/2$，所以其从左半轴到右半轴的矩阵元平方和为 $(\|B\|_2^2+\|C\|_2^2)/4$，其中 $\|\cdot\|_2^2$ 为 Hilbert–Schmidt 范数平方，允许取无穷。两项都有限的事件 $\mathcal F$ 可测，因为范数平方是有限矩阵元平方和的单调极限。
+
+在 $\mathcal F$ 上，酉性给出 $1-A^*A=B^*B$、$1-AA^*=CC^*$，这里 $1$ 是 $q$ 子空间的恒等算子。两缺陷为迹类，故 $A^*$ 是模紧算子的双侧逆，$A$ 为 Fredholm。极分解把 $(\ker A)^\perp$ 酉同构到 $(\ker A^*)^\perp$，并将两缺陷在这些子空间上的限制配对，故迹差只剩两个核的维数差。
+
+$$
+\begin{aligned}
+k(x)&=\|B_x\|_2^2-\|C_x\|_2^2\\
+&=\operatorname{Tr}(1-A_x^*A_x)-\operatorname{Tr}(1-A_xA_x^*)\\
+&=\dim\ker A_x-\dim\ker A_x^*=\operatorname{ind}A_x\in\mathbb Z .
+\end{aligned}
+$$
+
+这给出可测的整数指标。[Avron、Seiler 与 Simon，命题 2.4 与式 (2.16) 的酉压缩指标公式](https://arxiv.org/abs/physics/9803014)
+
+在上述编号下，$R$ 将偶站点 $2m$ 送到奇站点 $2m+1$，并将奇站点 $2m+1$ 送到偶站点 $2(m+1)$。所以 $U_{Tx}=U_x^*S_+$，其中 $S_+e_m=e_{m+1}$ 是编号空间的移位。其矩阵元为 $(U_{Tx})_{ij}=\overline{(U_x)_{j+1,i}}$。在 $B_{Tx}$ 中，$i<0,\ j\ge0$，故转置回 $U_x$ 后只取 $C_x$ 中编号至少为 $1$ 的行。在 $C_{Tx}$ 中，$i\ge0,\ j<0$，故转置回去取 $B_x$ 的全部行并加上第 $0$ 行的右半部分。于是 $\mathcal F$ 在 $T$ 下不变。两块平方和相减时，漏掉和添入的部分合起来正好是 $U_x$ 第 $0$ 行的平方和：
+
+$$
+k(Tx)=-k(x)-\sum_{i\in\mathbb Z}|(U_x)_{0i}|^2=-k(x)-1 .
+$$
+
+所以 $k(T^2x)=k(x)$。若 $\mu(\mathcal F)>0$，$T^2$ 的遍历性给出 $\mu(\mathcal F)=1$，并迫使可测整数 $k$ 几乎处处取同一个值。上式要求这个常数等于 $-1/2$，矛盾。于是整轴负能投影的跨切口平方和几乎处处无穷。
+
+**有限链与长度密度。** 在有限链上，沿用上面的 $C_I$ 和 $Y$。由 $-\log u\ge1-u$ 及端点连续性，$h(u)\ge2u(1-u)$，故
+
+$$
+S(I)\ge2\operatorname{Tr}\bigl(C_I(1-C_I)\bigr)
+=2\|Y\|_2^2.
+$$
+
+固定 $M$。对上述满测集中的 $x$，可选 $r$ 使整轴负能投影在站点 $[-r,-1]$ 与 $[0,r-1]$ 之间的矩阵元平方和严格大于 $M/2$。存在 $b\ge r$，使所有在键区间 $[-b,b-1]$ 上与 $x$ 相符、站点为 $[-n,n-1]$ 且 $n>b$ 的开链都保持这个严格不等式。否则，可对每个 $b$ 取一条反例，将链外算子延拓为零。这列有界自伴算子在每个有限支撑向量上最终与 $H_x$ 相同，由统一范数界可得强收敛。由于 $K_x=0$，负能谱投影也强收敛到 $P_{-,x}$。链外补零只添零能态，不影响负能投影。固定的 $r\times r$ 子块平方和因此收敛，和严格不等式矛盾。有限链的负能投影正是半填充所用的投影，故这个柱集的每次合格出现都保证 $E_s(n)>M$。[Teschl，《Mathematical Methods in Quantum Mechanics》，引理 6.36 与 6.39](https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe.pdf)
+
+这些柱集的并覆盖满测集。柱集只有可数个，所以给定 $\varepsilon>0$，可取有限并 $\mathcal C$，使 $\mu(\mathcal C)>1-\varepsilon$。设 $b_0$ 为所选柱集的最大半宽。中点对齐后，实际有限链站点是 $[-n,n-1]$，键 $j$ 取自 $w_{s+n+j}$，故当 $n>b_0$ 且 $T^{s+n}w\in\mathcal C$ 时，$E_s(n)>M$。$1_{\mathcal C}$ 连续，唯一遍历性给出的平均访问频率对起点一致收敛到 $\mu(\mathcal C)$。至多 $b_0$ 个初始长度另计，故低熵长度的比例对起点取上确界后，其上极限至多为 $\varepsilon$。令 $\varepsilon$ 趋于零即得所述极限。
+
+半填充中点熵的精确增长阶，以及它是否沿全体长度趋于无穷，仍待确定。附录 O.2.3 指定的稀疏偶长度 $N_j$ 上是否发散，也仍是开放问题。[@prob-ch39-p2e-fractal-horizon]
+
+下一段利用近零能模式计数把这个上界收紧到较小一侧长度的对数。[@rem-ch39-p2e-tribonacci-log-interval-entropy]
+:::
+
+::: {.remark #rem-ch39-p2e-tribonacci-log-interval-entropy title="半填充区间熵的统一对数上界"}
+**手工推导。** 在实际 Tribonacci 开链的半填充基态中，即使零能谱距离随链长以超反幂速度缩小，空间切口的纠缠仍至多按较小侧长度的对数增长。沿用 [@rem-ch39-p2e-tribonacci-half-filled-interval] 的跃迁、站点张量积与熵定义。对每个固定 $0<\rho<1$，存在有限常数 $C_\rho$，使任意偶数 $N\ge2$、任意起点 $s\ge0$ 的实际开链以及任意连续站点区间 $I$ 都满足
+
+$$
+S(I)\le C_\rho\log(2+\min\{|I|,N-|I|\}).
+$$
+
+以下用局部近零能模式的计数控制距切口较近的站点，再用虚轴格林函数控制较远的站点。所有对数均为自然对数。
+
+**长度与能量尺度。** 记 $\Lambda=\beta^4$、$a_\rho=2\log(1/\rho)/(\log\Lambda)^2>0$。对有限实际开链 $H_A$（连续站点区间 $A$ 上删去外部键所得的主子矩阵），记 $n_A(\varepsilon)$ 为绝对能量不超过 $\varepsilon$ 的本征值数，计入重数。由 [@rem-ch39-p2e-tribonacci-near-zero-mode-fraction]，存在 $\varepsilon_0(\rho)\in(0,1)$ 与 $C_\rho'>0$，使对每个非空 $A$、每个 $0<\varepsilon<\varepsilon_0(\rho)$，
+
+$$
+n_A(\varepsilon)\le C_\rho' |A|
+ \exp\!\left(-\sqrt{\log(1/\varepsilon)/a_\rho}\right)+1.
+$$
+
+此计数上界包含奇数长度和单站点；加一项尤其容纳奇长链的零模。空块的计数和迹均为零。这里所用的上界对任意长度成立。该近零能计数结果中的双侧相对尺度估计才需要 $|A|\ge K_\rho\exp(\sqrt{\log(1/\varepsilon)/a_\rho})$。另一方面，由 [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic]，存在 $B_\rho>0$ 与长度阈值，使每个充分长的偶数站点块 $B$ 的谱距离 $\delta_B=\min_{\lambda\in\operatorname{Spec}H_B}|\lambda|>0$ 满足
+
+$$
+\log(1/\delta_B)\ge a_\rho(\log|B|)^2-B_\rho\log|B|.
+$$
+
+长度阈值和常数对起点一致。把块的站点次序倒转只产生置换相似矩阵，故两条估计也适用于倒转次序的实际块。
+
+选取常数 $D_\rho>1+B_\rho/(2a_\rho)$，并定义整数尺度 $j$ 上的能量和偶数长度
+
+$$
+T_j=e^{-a_\rho j^2},\qquad m_j=2\left\lceil e^{j+D_\rho}/2\right\rceil .
+$$
+
+存在只依赖 $\rho$ 的整数 $j_0\ge1$，使每个 $j\ge j_0$ 的 $m_j$ 都超过上述长度阈值。函数 $x\mapsto a_\rho x^2-B_\rho x$ 在 $x\ge j+D_\rho$ 时递增，对充分大的 $j$ 有
+
+$$
+a_\rho(j+D_\rho)^2-B_\rho(j+D_\rho)\ge a_\rho(j+1)^2.
+$$
+
+因为两边之差关于 $j$ 的一次项系数为 $2a_\rho(D_\rho-1)-B_\rho>0$。增大 $j_0$ 后，每个长度为 $m_j$ 的实际偶数块都满足 $\delta_B\le T_{j+1}$。
+
+**从计数到迹范数。** 取固定 $0<\varepsilon_*<\varepsilon_0(\rho)/2$，再令 $T_{j_0}<\varepsilon_*$。对任何连续区间 $A$，包括短块和奇长块，有
+
+$$
+\operatorname{Tr}\!\left[T_j(H_A^2+T_j^2)^{-1/2}\right]
+\le C_\rho''(1+|A|e^{-j}),\qquad j\ge j_0.
+$$
+
+逐个本征值 $\lambda$ 求和即可证明。$|\lambda|\le T_j$ 的部分由 $n_A(T_j)$ 控制。在能壳 $2^kT_j<|\lambda|\le2^{k+1}T_j$ 中，$k\ge0$，只需计入满足 $|\lambda|\le\varepsilon_*$ 的能级。这些壳的上端小于或等于 $2\varepsilon_*<\varepsilon_0(\rho)$，且单项权重至多 $2^{-k}$。由 $\sqrt{j^2-d}\ge j-\sqrt d$（$0\le d\le j^2$），每个这样的壳贡献至多
+
+$$
+2^{-k}\!\left[C_\rho' |A|e^{-j}
+ \exp\!\left(\sqrt{(k+1)\log 2/a_\rho}\right)+1\right].
+$$
+
+乘于 $|A|e^{-j}$ 的级数收敛，因为 $-k\log 2+\sqrt{(k+1)\log 2/a_\rho}$ 的一次负项支配平方根项。其余 $|\lambda|>\varepsilon_*$ 的能级贡献至多 $|A|T_j/\varepsilon_*$，而 $e^jT_j$ 对 $j\ge j_0$ 有界。因此上述迹估计成立，常数与 $A$ 的起点、长度、奇偶性无关。
+
+全链 $H$ 为实对称可逆矩阵，$\|H\|\le2$。记 $G(t)=(H-it)^{-1}$（$t>0$），此处 $\operatorname{Re}G=(G+G^*)/2=H(H^2+t^2)^{-1}$，因 $G$ 对称也等于逐元素实部。对虚轴正半轴上的积分区间 $\mathcal B\subset(0,T]$，定义
+
+$$
+F_{\mathcal B}=\frac{2}{\pi}\int_{\mathcal B}\operatorname{Re}G(t)\,dt,
+\qquad \operatorname{sgn}H=\frac{2}{\pi}\int_0^\infty\operatorname{Re}G(t)\,dt.
+$$
+
+在非零能级 $\lambda$ 上，后一个积分为 $\operatorname{sgn}\lambda$。前一个积分的绝对值至多 $(2/\pi)\arctan(T/|\lambda|)$，在 $\lambda=0$ 时被积函数为零。令 $\theta=\arctan(T/|\lambda|)\in[0,\pi/2]$，从正弦函数的凹性得 $(2/\pi)\theta\le\sin\theta$。于是
+
+$$
+F_{\mathcal B}^2\le T^2(H^2+T^2)^{-1}.
+$$
+
+设 $J_A$ 为 $A$ 的坐标包含映射，$Q_A=J_AJ_A^*$。对任何与 $A$ 不交的站点集合 $E$ 及其坐标投影 $Q_E$，用伴随、收缩投影与上述算子不等式比较 Gram 矩阵，得到
+
+$$
+\|Q_A F_{\mathcal B}Q_E\|_1
+\le\|F_{\mathcal B}J_A\|_1
+\le\|T G(T)J_A\|_1.
+$$
+
+最后一步是因为 $(F_{\mathcal B}J_A)^*F_{\mathcal B}J_A\le (TG(T)J_A)^*TG(T)J_A$，逐个比较本征值、取平方根并求和即可。
+
+孤立 $A$ 后，记 $G_A(T)=(H_A-iT)^{-1}$，令 $b_A$ 为联接 $A$ 与外部的物理键数。格林函数恒等式给出
+
+$$
+G(T)J_A-J_A G_A(T)
+=-G(T)(HJ_A-J_AH_A)G_A(T).
+$$
+
+括号中的矩阵每条跨键只贡献一个秩一项，故该差的秩至多 $b_A$。由奇异值的极小极大原理，相差秩至多 $b_A$ 的两个矩阵 $X,Y$ 满足 $s_{k+b_A}(X)\le s_k(Y)$（按降序计，超出维数补零），这可在极小极大中与差矩阵的核相交得到。再用 $\|TG(T)J_A\|\le1$，将至多 $b_A$ 个较大的奇异值各按 $1$ 计，有
+
+$$
+\|Q_A F_{\mathcal B}Q_E\|_1
+\le b_A+\operatorname{Tr}\!\left[T(H_A^2+T^2)^{-1/2}\right].
+$$
+
+特别地，$A$ 若为长度不超过 $m_j$ 的近端区间，则 $b_A\le2$、$m_je^{-j}\le e^{D_\rho}+2e^{-j}$。当 $T=T_j$ 时，任何上端不超过 $T_j$ 的积分区间在这些行上的跨切口迹范数都至多为依赖 $\rho$ 的常数。
+
+**跨一个物理切口的远端质量。** 在全链上任取一个实际键作为切口，把两侧分别记为供给侧 $L$ 与接收侧 $R$，并把 $R$ 的站点从切口向物理端点重新编号为 $0,\ldots,d-1$，内部跃迁记为 $b_i>0$（$0\le i<d-1$）。两侧之间唯一的跃迁记为 $c>0$，切口处 $L$ 的端点记为 $e$。以 $G_{RL}$ 表示全链 $G(t)$ 从 $L$ 到 $R$ 的块，由 $(H-it)G(t)=1$ 的对应块方程，
+
+$$
+G_{RL}=-c(H_R-it)^{-1}e_0 e_e^*G_{LL}.
+$$
+
+其中 $e_0,e_e$ 为相应单位坐标向量。故 $G_{RL}$ 至多秩一，且 $\|G_{RL}\|_1=\|G_{RL}\|\le1/t$。它的接收向量是孤立侧的端点格林函数列 $(H_R-it)^{-1}e_0$ 的标量倍数。
+
+为计算该列的相对尾部质量，取对角相位矩阵 $U=\operatorname{diag}((-i)^r)_{r=0}^{d-1}$。因为 $(H_R-it)^{-1}=i(t+iH_R)^{-1}$，而 $U^*(t+iH_R)U$ 的对角元为 $t$、上邻元为 $+b_r$、下邻元为 $-b_r$，可将该列写成 $iUv$，其中实向量 $v$ 满足
+
+$$
+\begin{aligned}
+tv_0+b_0v_1&=1,\\
+b_{r-1}v_{r-1}&=tv_r+b_rv_{r+1},\qquad 1\le r<d.
+\end{aligned}
+$$
+
+约定 $b_{d-1}=0$、$v_d=0$（$d=1$ 时首式即 $tv_0=1$）。从末站取正值 $v_{d-1}$，向前代入第二式得所有站点的值为正，再用首式左端的正值作归一化，使首式右端恰为 $1$。这也能处理靠近物理端点的短侧。定义
+
+$$
+\Phi_r=t\sum_{k=r}^{d-1}v_k^2
+=(tv_r+b_rv_{r+1})v_r.
+$$
+
+右边的恒等式来自对第二式乘以 $v_r$ 后从 $r+1$ 到末站求和，使用末端条件消去边界项，再加上 $tv_r^2$。若 $r\ge1$，右边也等于 $b_{r-1}v_{r-1}v_r$。
+
+设 $B=[p,q]$ 为接收侧中一个偶数站点块，$0\le p<q<d-1$，令 $\Pi=\prod_{r=p}^{q-1}b_r$、$B^\circ=[p+1,q-1]$。对任意子块 $[r,z]$ 写
+
+$$
+D_{[r,z]}(t)=\det(t+iH_{[r,z]}),\qquad
+D_\varnothing(t)=1,\qquad D_{[r,r]}(t)=t.
+$$
+
+按第一行展开三对角行列式，两个相邻非对角元的乘积为 $-b_r^2$，所以递推为 $D_{[r,z]}(t)=tD_{[r+1,z]}(t)+b_r^2D_{[r+2,z]}(t)$（$r<z$）。因此这些行列式是具有非负系数的多项式，$t>0$ 时严格为正。令 $D_B=D_{[p,q]}$。把接收向量的递推从 $q$ 逐步向前应用到 $p$，得到
+
+$$
+\begin{pmatrix}tv_p+b_pv_{p+1}\\v_p\end{pmatrix}
+=\frac{1}{\Pi}
+\begin{pmatrix}
+D_{[p,q]}(t)&D_{[p,q-1]}(t)\\
+D_{[p+1,q]}(t)&D_{[p+1,q-1]}(t)
+\end{pmatrix}
+\begin{pmatrix}v_q\\b_qv_{q+1}\end{pmatrix}.
+$$
+
+具体地，每退一站的矩阵是 $b_r^{-1}\begin{pmatrix}t&b_r^2\\1&0\end{pmatrix}$，作用于列 $(tv_{r+1}+b_{r+1}v_{r+2},v_{r+1})^{\mathsf T}$，而末站列是 $(tv_q+b_qv_{q+1},v_q)^{\mathsf T}$。乘积的系数满足上述行列式递推，初值由单站点与空块给出，所以公式成立。所有项非负，第一行保留第一项、第二行保留第二项，两式相乘并用 $\Phi_{q+1}=b_qv_qv_{q+1}$，得到
+
+$$
+\Phi_p\ge
+\frac{D_B(t)D_{B^\circ}(t)}{\Pi^2}\Phi_{q+1}.
+$$
+
+在 $t=0$ 时，偶数路径的递推每次只能选取一对相邻站点。$D_B(0)$ 与 $D_{B^\circ}(0)$ 的键乘积分别取 $p,p+2,\ldots,q-1$ 与 $p+1,p+3,\ldots,q-2$ 上的平方跃迁，所以 $D_B(0)D_{B^\circ}(0)=\Pi^2$，其中二站点块的内块为空。由多项式系数非负，有 $D_{B^\circ}(t)\ge D_{B^\circ}(0)>0$。偶数块的非零能级以 $\pm\lambda$ 配对，正能级中最小者为 $\delta_B$，故
+
+$$
+\frac{\Phi_{q+1}}{\Phi_p}
+\le\frac{D_B(0)}{D_B(t)}
+=\prod_{\lambda>0,\ \lambda\in\operatorname{Spec}H_B}
+ \frac{\lambda^2}{\lambda^2+t^2}
+\le\frac{1}{1+t^2/\delta_B^2}.
+$$
+
+乘积按重数计。现在令 $p=0$，取 $B$ 为切口起算的首个 $m_j$ 站点，$q=m_j-1$，假定其后还有接收站点。由于 $\Phi_{q+1}/\Phi_0$ 正是接收列尾部平方范数相对于整列平方范数之比，尾部坐标投影 $Q_{\mathrm{tail}}$ 满足
+
+$$
+\|Q_{\mathrm{tail}} G_{RL}\|_1
+\le \frac{1}{t}\sqrt{\frac{\Phi_{q+1}}{\Phi_0}}
+\le\frac{\delta_B}{t^2}.
+$$
+
+这里用了秩一因式分解，且 $iU$ 为酉矩阵并保持各坐标的绝对值。若首块后没有站点，远端投影为零。因为全链是实对称的，跨切口的 $\operatorname{Re}G$ 块为该复矩阵块与其逐元素共轭的平均，迹范数不超过上述界。将尾部再限制到任意站点子集只会缩小迹范数。
+
+**积分求和。** 先对非空且非全链的连续区间 $I$ 给出按 $\ell=|I|$ 计的上界。其补集由至多两个端段 $E$ 构成，对每个非空 $E$ 分别取它与 $I$ 邻接的物理键为切口，令供给侧为 $L=E$，接收侧 $R$ 为切口另一侧的整段链。每次将接收行限制在 $I$，故只考虑至多两个跨切口块。记
+
+$$
+J=\max\{j_0,\lceil\log(2+\ell)\rceil\}.
+$$
+
+对每个 $j_0\le j<J$，在积分带 $\mathcal B=[T_{j+1},T_j]$ 上将 $I$ 的接收行分成自切口起的前 $\min\{\ell,m_j\}$ 站点 $A$ 和其余行。近端行由上面的迹估计直接控制整带积分，贡献 $O_\rho(1)$。若有远端行，则首个 $m_j$ 站点形成实际偶数块 $B$，其 $\delta_B\le T_{j+1}$。远端行用上面的格林函数界积分，忽略共同的 $2/\pi$ 因子，贡献至多
+
+$$
+\int_{T_{j+1}}^{T_j}\frac{\delta_B}{t^2}\,dt
+=\delta_B(1/T_{j+1}-1/T_j)\le1.
+$$
+
+若从右端切口向左计数，用倒转后的块次序，谱距离保持不变。每个积分带合计至多两个切口的常数贡献。
+
+最低段 $(0,T_J]$ 直接取 $A=I$、$E=I^c$，用 $b_I\le2$ 及 $\ell e^{-J}\le1$ 得到常数迹范数界。最高段 $[T_{j_0},\infty)$ 中，每个切口的 $G_{RL}$ 秩至多一，故 $\operatorname{Re}G$ 的该块秩至多二。又有 $\|\operatorname{Re}G(t)\|\le\|H\|/t^2\le2/t^2$。所以每个切口的积分迹范数至多 $(2/\pi)\int_{T_{j_0}}^\infty 4/t^2\,dt=8/(\pi T_{j_0})$，仅依赖固定的 $\rho$。用迹范数的三角不等式合并所有频段，得到
+
+$$
+\|Q_I(\operatorname{sgn}H)Q_{I^c}\|_1
+\le C_\rho'''(1+J-j_0).
+$$
+
+全链偶数且可逆，故 $P_-=(1-\operatorname{sgn}H)/2$。由于 $Q_IQ_{I^c}=0$，由 [@rem-ch39-p2e-tribonacci-half-filled-interval] 的熵不等式 $S(I)\le2\|Q_IP_-Q_{I^c}\|_1$ 可知 $S(I)=O_\rho(\log(2+\ell))$。这一推导直接覆盖奇数区间与单站点。
+
+全态纯，故 $S(I)=S(I^c)$。把补集写成两个可能为空的端段 $L,R$，由次可加性 $S(I^c)\le S(L)+S(R)$，每段长度至多 $N-\ell$。将两段各自的对数上界与按 $\ell$ 计的界取较小者，吸收至多二倍的常数，即得按 $\min\{\ell,N-\ell\}$ 计的统一上界。空区间、全链以及空端段的熵均为零。全部常数及尺度阈值只依赖固定的 $\rho$。精确增长阶还需要相应的下界论证，见 [@prob-ch39-p2e-fractal-horizon]。
 :::
 
 至此，我们可以把本节审视的全部八项概念汇总在一张无折行认识论总表之中，使每一环的形式内核、文献依托与诠释边界清晰对齐：
@@ -592,6 +855,6 @@ $$
 | **5. 克利福德线—面分解** | 三次闵可夫斯基实线性坐标嵌入 $E_\parallel^1 \oplus E_\perp^2$ 与内部复平面缩放旋子 $\beta_3^{-1/2}(\cos\vartheta + B_\perp\sin\vartheta)$ | `MODEL`（需显式声明基与度规，观察者线—面词典见 [@rem-ch39-p2e-unification-model]） |
 | **6. 自指收缩尺度对照** | 正实轴余弦端点 $\cos\theta^* = \theta^*$ [`rational_inverse_endpoint`](lean:D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint) 与三阶共轭范数 $|\alpha| = \beta_3^{-1/2}$ [`tribonacci_secondary_root_mul_conjugate`](lean:D5/S3/Constants/Irrationality/TribonacciTraceLattice.tribonacci_secondary_root_mul_conjugate) | `LEAN ✓`（各自端点与恒等式）+ `文献结果`（$\theta^*$ 超越性）+ `NUM`（$\approx 0.234\%$ 数值邻近，严格不等）+ `MODEL`（$\psi=\psi(\psi)$ 母题，[@ex-ch39-p2e-pisot-dottie-numerics]） |
 | **7. 跨切口编码纠缠秩** | 跨切口条件 $\tau(x)+\iota(y)<K$ 下的可达页秩充要矩形 $1 \le r_b \le R_b$ 与最大页熵 $\ln R_b$ [`complete_original_direct_rank_entropy`](lean:D5/S3/Quantum/Entanglement/KBonacciDirectRankEntropy.complete_original_direct_rank_entropy)（[@thm-ch39-p2e-direct-encoder-ranks]）及谱阻塞 [`actual_encoder_spectral_obstruction`](lean:D5/S3/Quantum/Entanglement/KBonacciDirectSupportObstruction.actual_encoder_spectral_obstruction) | `LEAN ✓`（秩等于 $K$ 仅在 $K \le R_b$ 时条件可达，非普适恒等）+ `NUM`（如 $R_0=6, R_1=5$）+ `文献结果`（黄金链与里德堡实验，[@rem-ch39-p2e-rydberg-anyon-literature]） |
-| **8. 平稳核、逃逸对与熵** | 有向重置链帕里平稳律 [`parry_stationary_law`](lean:D5/S3/TotalVariation/ParryResetLaw.parry_stationary_law)（[@thm-ch39-p2e-parry-escape-laws]）、实际双向律与柱集（[@thm-ch39-p2e-native-bilateral-parry-law]）、边界柱集不等式 [`parry_boundary_cylinder_bound`](lean:D5/S3/TotalVariation/ParryBoundaryCylinderBound.parry_boundary_cylinder_bound) 与有限逃逸对判据 [`lowersEscape_iff_uniqueCaptureCount_pos`](lean:D5/S3/ConceptDynamics/InformationEscape/ExactRate.lowersEscape_iff_uniqueCaptureCount_pos) | 所引的概率律与计数+ [@thm-ch39-p2e-parry-ks-entropy]（同一无符号律的 KS 上界与达到性）+ [@thm-ch39-p2e-parry-ks-maximizer]（最大熵测度唯一性）+ `文献结果`（拓扑熵识别与首次回归阿布拉莫夫公式，[@rem-ch39-p2e-abramov-literature]）+ `手工推导`（一维熵上界、平面贝尔对、独立于切口的图态，强 $C$ 键填充处的谱隙与一维面积律上界，以及半填充跃迁链的区间熵对数平方上界和奇数区间下界，[@rem-ch39-p2e-tribonacci-half-filled-interval]）+ `OPEN`（首项系数是否存在及其数值、更严格的相互作用、半填充熵是否无界及其精确增长阶、其他填充的空间纠缠、一般 $K\ge4$ 非各向同性皮索窗与面积律失效判据，[@prob-ch39-p2e-fractal-horizon]） |
+| **8. 平稳核、逃逸对与熵** | 有向重置链帕里平稳律 [`parry_stationary_law`](lean:D5/S3/TotalVariation/ParryResetLaw.parry_stationary_law)（[@thm-ch39-p2e-parry-escape-laws]）、实际双向律与柱集（[@thm-ch39-p2e-native-bilateral-parry-law]）、边界柱集不等式 [`parry_boundary_cylinder_bound`](lean:D5/S3/TotalVariation/ParryBoundaryCylinderBound.parry_boundary_cylinder_bound) 与有限逃逸对判据 [`lowersEscape_iff_uniqueCaptureCount_pos`](lean:D5/S3/ConceptDynamics/InformationEscape/ExactRate.lowersEscape_iff_uniqueCaptureCount_pos) | 所引的概率律与计数+ [@thm-ch39-p2e-parry-ks-entropy]（同一无符号律的 KS 上界与达到性）+ [@thm-ch39-p2e-parry-ks-maximizer]（最大熵测度唯一性）+ `文献结果`（拓扑熵识别与首次回归阿布拉莫夫公式，[@rem-ch39-p2e-abramov-literature]）+ `手工推导`（一维熵上界、平面贝尔对、独立于切口的图态，强 $C$ 键填充处的谱隙与一维面积律上界，以及半填充跃迁链的区间熵对数上界（[@rem-ch39-p2e-tribonacci-log-interval-entropy]）、奇数区间下界和中点熵在偶数链长中的密度一发散，[@rem-ch39-p2e-tribonacci-half-filled-interval]）+ `OPEN`（首项系数是否存在及其数值、更严格的相互作用、半填充中点熵的精确增长阶及其是否沿全体长度趋于无穷、其他填充的空间纠缠、一般 $K\ge4$ 非各向同性皮索窗与面积律失效判据，[@prob-ch39-p2e-fractal-horizon]） |
 
 当我们在[§35.6.7 的综合实验室](ch39-s05-s09-entanglement-entropy-sandtable.md)中把阶数从 $K = 2$ 拨向 $K = 3$ 再继续上推时，自指扩表语法的多切面几何结构便清清楚楚地浮现出来：$K = 2$ 时内部收缩空间还只是一条实轴线段；跨入 $K = 3$ 的瞬间，复共轭根在二维正交平面上旋出三支精确自覆盖、平面边界零测的劳齐分形内窗；而在每一个阶数上，已被 Lean 内核锁定的离散计数、多项式根圆盘、细化超度量、可达纠缠秩矩形与帕里平稳核构成了坚硬的绿色骨架，支撑起周围明确标界的经典文献、数值实验与跨学科几何诠释。穿越这座离散自指沙盘之后，让我们步入本章收官节 [§35.7 `trureturing` 的“黄金切投”形式原语与灵魂—遗迹吸引子的几何诠释](coda-s03-golden-cut-observers.md)，在闵可夫斯基切投模型集与有界间隙环面回归中完成第三十五章的合拢，随后迈入[第三十六章](ch38-observer-memory-pointer-and-ontological-qram.md)的梦境量子擦除与本体 QRAM 架构。
