@@ -42,6 +42,8 @@ $$
 
 换用代表元 $ax,by,cz$，其中 $a,b,c\in\mathbb Q^\times$，只会把输出乘以 $ac/b$，所以该运算无歧义。它通过反演投影、计算射影乘积、重新编码实现，不是对十二个数逐项作乘法。这一完整射影观测没有上述 $qK$ 商的代表元障碍。
 
+`ARGUED` 在原生端点上，[锐参考预算](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-sharp-native-reference-budget)给出何时能精确解码 Hurwitz 单位群 $H$ 的射影群 $H/\{\pm1\}$，再以 $xy^{-1}z$ 精确复合。任意非空固定精确观测子集的记录类能承载这一三元运算，当且仅当记录映射单射。充分性由解码给出。若不同 $x,y$ 记录相同，选一条已测参考 $s$，左乘 $sx^{-1}$ 会把它们送到 $s$ 与 $sx^{-1}y\ne s$。前者对 $s$ 的保真度唯一等于 $1$，所以输出记录不同，与运算能下降到记录类矛盾。只保留端点时钟已有具体歧义。取 $u=(1+i+j+k)/2$，则 $u,u^{-1}$ 的 $|\operatorname{Re}|$ 都为 $1/2$，时钟均为 $\log2$。原生地址 $30$ 的 $q\mapsto uqu$ 取 $L=u,R=u^{-1}$，把两者分别送到 $-1,u$，对参考 $1$ 的保真度成为 $1,1/4$。[D.6 的 Bell 过程实现](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout)提供这些平方比较的制备与控制契约。
+
 群的消去律给出 $[x,x,z]=z$、$[x,z,z]=x$；结合律给出 $[[x,y,z],u,v]=[x,y,[z,u,v]]=xy^{-1}zu^{-1}v$。这证明法则 I。解码后的 $\kappa(x,y)=\operatorname{tr}(P_xP_y)$ 为有理数，取值在 $[0,1]$，对称且恰在两射线相同时等于一，在 $1,i$ 处达到零。任意非零四元数的左右乘法都是欧氏相似变换，故两侧迁移保持 $\kappa$。对任意有限有理系数 $c_j$，
 
 $$
