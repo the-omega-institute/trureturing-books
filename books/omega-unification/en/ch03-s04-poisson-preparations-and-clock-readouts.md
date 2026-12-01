@@ -678,6 +678,20 @@ $$
 
 Commensurate reflector distances can conceal nonzero shear. Suppose every $2r_j$ on every axis is an integer multiple of $P>0$. Put $T_x(t)=t+\epsilon\sin(2\pi t/P)$ with $0<|\epsilon|<P/(2\pi)$, and set $a_x=1/T_x'$, $a_y=a_z=1$. All the measured axial echo maps are $t\mapsto t+2r_j$, and all their frequency ratios are one. Yet $a_x'/a_x$ is nonzero at generic times and differs from the other two rates. The mirror coordinates and the source clock units are fixed in this example.
 
+<a id="ou-native-prime-clock-scan-inverse"></a>
+
+**Which optical path produced a prime-power correction seen only in the total energy?** Use the [detuning readings](#ou-native-echo-prime-detuning) with fixed central scale $u$ and equal zero-height weights. Let $P(v)$ be the leading coefficient after the height limit and write $b_c=2\Lambda(e^{cu})e^{-cu/2}$. Thus $P(v)=\sum_{c\in\{2,3,\sqrt2\}} b_c\operatorname{sinc}(cv)$.
+
+`ARGUED` Three settings recover the coefficients. At $v=\pi$ the two integer-route kernels both vanish. At $v=\pi/2$ only the $c=3$ kernel is nonzero among the two integer routes. After accounting for the irrational route, compute
+$$
+b_{\sqrt2}=\frac{P(\pi)}{\operatorname{sinc}(\sqrt2\pi)},\qquad
+b_3=-\frac{3\pi}{2}\left[P(\pi/2)-b_{\sqrt2}\operatorname{sinc}(\pi/\sqrt2)\right],
+\qquad b_2=P(0)-b_3-b_{\sqrt2}.
+$$
+The denominator is nonzero since $\sqrt2$ is irrational. If each $P$ reading has absolute error at most $\epsilon$, write $e=\epsilon/|\operatorname{sinc}(\sqrt2\pi)|$. The errors in $b_{\sqrt2},b_3,b_2$ are at most $e$, $f=(3\pi/2)(\epsilon+|\operatorname{sinc}(\pi/\sqrt2)|e)$ and $\epsilon+e+f$, respectively. A bound used with finite-height data must include their systematic truncation error.
+
+Only certain combinations of nonzero coefficients are possible. Write $X=e^u>1$. If $X^2=p^a$, then $X^3=p^{3a/2}$ is a prime power exactly when $a$ is even. If $X^3=p^a$, the corresponding condition for $X^2$ is $3\mid a$. Whenever either integer route resonates, $X$ is algebraic and the Gelfond–Schneider theorem makes $X^{\sqrt2}$ transcendental. Thus precisely five resonance patterns are possible. The scales $u=1,(\log2)/2,(\log2)/3,\log2,(\log2)/\sqrt2$ realize, respectively, no resonant route, only $2$, only $3$, both $2$ and $3$, and only $\sqrt2$.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
