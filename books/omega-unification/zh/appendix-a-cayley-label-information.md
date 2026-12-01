@@ -1,4 +1,4 @@
-# 有限凯莱标签的最小互信息
+# D.10 有限凯莱标签的最小互信息
 
 一次直达实验按李质量抽取一个带符号角 $\theta_i$。把实验限制到指定的共轭零点对并重新归一化，记各角的概率为 $w_i$。两段实验各自使用同一组概率，第一段走 $\theta_I/2$，第二段走 $\theta_J/2$。只观测相加后的总角。给定允许的总变差距离 $\varepsilon\in[0,1]$，两次标签选择最少须保留多少互信息？下文用自然对数，互信息的单位为纳特。[第三章的凯莱相位实验](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations)
 

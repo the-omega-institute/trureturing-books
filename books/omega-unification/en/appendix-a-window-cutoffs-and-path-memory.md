@@ -1,4 +1,4 @@
-# Spectral Cutoffs and Three-Time Path Memory {#ou-app-window-derivations}
+# D.9 Spectral Cutoffs and Three-Time Path Memory {#ou-app-window-derivations}
 
 The [smoothing-window experiments](ch03-s04-s11-composable-smoothing-windows.md#window-composable-prime-windows) compare a gate word and its reversal. This appendix derives the error from a finite spectral cutoff and the number of independent records needed to distinguish two label clocks at a path junction.
 
@@ -61,6 +61,172 @@ Use the same height-dependent probability $r=3/4+f_1/4$ for both preparations. A
 
 As in Stepanov's construction of high-multiplicity zeros, first make the low-order moments vanish and then check the first surviving term. Frozen classical RH supplies the real frequencies in the [positive-delay explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes). For the difference between preparations, restricting to $|\gamma|\le T$ ($T\ge2$) leaves a zero tail of $O_w(h^5\log(2+T)/T)$ in units multiplied by $M$, since the kernel spectrum decays as $|\gamma|^{-7}$ and the shift factor is at most $h^5|\gamma|^5/30$. Identifying the directed delays of actual orthogonal routes with these preparation laws requires an independent calibration. [Stepanov construction](https://github.com/the-omega-institute/riemann-hypothesis-book/blob/7fe3e8cd6906a12c5dc4158d5c8e7842cc2cda0c/books/riemann-hypothesis/zh/ch03-differentiating-integers.md#sec-ch03-stepanov) · [Exact differences, leading term and executable check](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7289641772)
 
+## Calibrating arithmetic scores across the projective seam
+
+Scores from one triangular window can distinguish direct and folded arcs with the same projective reading. Find the threshold at the worst report, then bound the errors from the zero cutoff and the reference measurements.
+
+### Three-label score thresholds across the projective seam {#ou-wrapped-fold-algebraic-score}
+
+**Hand derivation.** Use the [phase bands and native comparators in the main text](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-fold-overlap-vertical-margin). Set $F=(\pi-D-\eta)/2$. When $F\le\epsilon<u$, it suffices to check the three-label reports $\theta\in T=[\pi-D-\epsilon,\eta+\epsilon]$ and their reflections. The three physical phase intervals are
+$$
+I_0=[\max(-\eta,\theta-\epsilon),\eta],\qquad
+I_+=[u,\min(D,\theta+\epsilon)],\qquad
+I_-=[-D,\min(-u,\theta+\epsilon-\pi)].
+$$
+A report shared by just the two folds has normalized half-gap at least $b\sin u$ with the sine comparator. An ordinary direct–fold overlap has half-gap $H_{\rm df}$ from the nearest phases $\eta,u$. The wrapped three-label reports also admit this pair, so their optimum is at most $H_{\rm df}<b\sin u$.
+
+At fixed $\theta$, the slope $d$ maps each phase interval to a score interval. For each score order take the smaller of the two adjacent gaps and maximize over the slope diamond. Denote half the resulting gap by $H(\theta)$. Sine gives a positive gap, so a maximizing slope can lie on the boundary. Write each edge as $d=(\sigma_x a(1-s),\sigma_y bs)$ for $0\le s\le1$ and $\sigma_x,\sigma_y=\pm1$. Put $\rho(s)=\sqrt{a^2(1-s)^2+b^2s^2}$.
+
+For a short arc with unit endpoints $P,Q$, a nonzero direction $z$ lies in the arc when $\det(P,z)\ge0$, $\det(z,Q)\ge0$ and $(P+Q)\cdot z\ge0$. The last test also handles $P=Q$. Each upper score endpoint is therefore the maximum of the two endpoint scores and $\rho(s)$ when $d$ passes the direction test. For the lower endpoint use the minimum and include $-\rho(s)$ when $-d$ passes.
+
+For one report the direction tests and endpoint score comparisons split $s$ at linear breakpoints. On each piece the adjacent gaps have the form $A+Bs+C\rho(s)$. Evaluating the smaller gap at segment endpoints, branch crossings and stationary points gives $H(\theta)$. Crossing and stationary equations reduce to at most quadratic equations after squaring, with candidate roots checked in the original equations. When $\epsilon=F$, $T$ is a point and these steps give the exact threshold.
+
+To cover all of $T$, split at changes of clipping and set $w=\tan(\theta/2)$. After clearing positive denominators, the direction, gap and radius conditions are polynomial. For each report $w$ require a slope on some edge and a score order whose eligible endpoint and extremal scores give adjacent intervals at least $2h$ apart. With real algebraic sines and cosines for the endpoints and shifts, real quantifier elimination finds the largest such $h$. This equals $H_*=\min_T H(\theta)$. Continuous interval endpoints give an attained minimum. The exact score condition is $\delta<D_QH_*$, with a shared score at equality in a worst report.
+
+For instance take $\eta=\pi/12$, $m=M=5\pi/12$, and $\epsilon=F=5\pi/24$. In units of the same $D_Q$, the optimal half-gap is about $0.08342298$, and the sine comparator gives about $0.07590079$. The maximizing slope uses both components. [Piecewise equations, quantifier elimination and the closed example](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303318792)
+
+### Bounding the score threshold with a finite report grid and zero cutoff {#ou-wrapped-fold-margin-certificate}
+
+**Hand derivation.** Under the short-arc conditions above, $T$ and all phase intervals are nonempty. Take a finite grid in $T$ with covering radius $r$. Compute each grid value of $H(\theta)$ within error $e$ and write $\widehat H$ for the smallest computed value. Then
+$$
+H_{\rm lo}=\max(0,\widehat H-e-2a\sin(r/2))\ \le H_*\le\
+H_{\rm hi}=\widehat H+e.
+$$
+Moving the report angle by $t$ moves each phase interval endpoint by at most $t$. Clamp an original phase to the new closed interval. The two unit phase vectors have chord distance at most $2\sin(t/2)$. Each slope has Euclidean norm at most $a$, so every upper or lower score endpoint changes by at most $2a\sin(t/2)$. Each adjacent half-gap has the same bound, which is preserved when optimizing over score orders and slopes. For a uniform grid containing both ends, $r$ is half the mesh spacing. A singleton interval has $r=0$.
+
+In the [same triangular-window experiment](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-fold-overlap-vertical-margin), let $D_Q=R_Q(2)-R_Q(-2)$, and let $D_\infty$ denote the same difference using all zeros. The window constants $M,S,d,g$ are positive. Set readings at $|\gamma|>Q$ to zero, using the original sampling distribution and the same normalization $MS$. The real part of every nontrivial zero is $1/2$ by the [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis). For $Q\ge4096$ and $Q>Y$, partial summation with the positive-ordinate count $N_+(t)\le t\log t$ gives $\sum_{\gamma>Q}\gamma^{-4}\le4Q^{-3}((\log Q)/3+1/9)$. The product of the two squared sinc windows is at most $16/(d^2g^2|\gamma-Y|^4)$. Count both signs of the ordinates and bound the absolute difference of the two endpoint cosines by $2$ to obtain
+$$
+|D_\infty-D_Q|\le E_Q=
+\frac{256}{MS\,d^2g^2(1-Y/Q)^4Q^3}
+\left(\frac{\log Q}{3}+\frac19\right).
+$$
+This bound applies to the two fixed lags and is of order $O(\log Q/Q^3)$.
+
+Let $c>0$ be the established lower secant slope for this experiment. The full-spectrum threshold $D_\infty H_*$ lies in
+$$
+[\max(4c,D_Q-E_Q)H_{\rm lo},\ (D_Q+E_Q)H_{\rm hi}].
+$$
+The truncated threshold lies in $[D_QH_{\rm lo},D_QH_{\rm hi}]$. A score error strictly below the corresponding lower endpoint allows classification for all admissible reports. At or above the upper endpoint a shared report and score are possible. [Derivation of the grid and fixed-lag tail bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303685903)
+
+### The decision threshold with two noisy reference scores {#ou-wrapped-fold-noisy-references}
+
+**Derivation within the model.** Keep the three phase bands. Choose a slope after seeing the projective line report and before reading the arithmetic scores. The click probability is $p=1/2+d_x\cos\phi+d_y\sin\phi$. The same triangular window gives no-click and click reference means $A$ and $A+D$, and route mean $A+Dp$. The instrument reports all three means, each with an independently admissible error of at most $\delta$. Let $A$ lie in an interval of radius $\beta$ and let $D$ range independently over $[D_-,D_-+w]$, where $D_->0$. An unbounded offset has $\beta=\infty$.
+
+For $0\le p<q\le1$, two candidate routes can give the same three scores exactly when
+$$
+D_-(q-p)\le 2\delta+x_0+p\min(w,2\delta-x_0),
+\qquad x_0=\min(2\beta,2\delta).
+$$
+Compare two parameter choices and put $x=A-A'$ and $s=D-D'$. The reference scores require $|x|\le x_0$ and $|x+s|\le2\delta$. For $s\le0$ we have $x+ps\le x_0$. For $s\ge0$ we have $s\le\min(w,2\delta-x)$, and the resulting upper bound is nondecreasing in $x$. The route mean difference $x+ps-D'(q-p)$ must be at least $-2\delta$, so $D'\ge D_-$ gives the necessary bound. To attain the bound, take $x=x_0$, $s=\min(w,2\delta-x_0)$ and $D'=D_-$. If the inequality holds, all three mean differences for this choice lie in $[-2\delta,2\delta]$. Their coordinatewise midpoints give a shared report.
+
+For a fixed projective report and slope, check the nearest endpoints of adjacent ordered probability intervals. If $\beta\ge\delta$, ambiguity reduces to $D_-(q-p)\le4\delta$. Optimizing over slopes and reports in the wrapped range gives the strict condition $\delta<D_-H_*/2$, with a shared report at equality. With known gain $D$, the strict condition at any offset radius is $\delta+\min(\beta,\delta)<DH_*$. Knowing the offset as well recovers $\delta<DH_*$.
+
+For full-spectrum calibration, center the offset interval at $A_Q=R_Q(-2)$. The tail at one fixed lag contains one cosine, so $|A_\infty-A_Q|\le E_Q/2$. The [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) locates the zeros in the spectral sum. The same zero count and normalization as above then enclose the calibration with $\beta=E_Q/2$, $D_-=\max(4c,D_Q-E_Q)$ and $D_-+w=D_Q+E_Q$. The shared-report construction applies to the rectangle model with independently variable offset and gain. If a joint feasible set is available, take both parameter choices from that set and test whether all three absolute differences can be at most $2\delta$. With fixed probabilities and a polytope of feasible parameters, this is a linear feasibility test. [Derivation, equality witnesses and exact examples](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304336604)
+
+The two fixed-lag tails also give intervals for the two reference means themselves. Put $B=A+D$ and $B_Q=R_Q(2)$. Let $A$ and $B$ vary in intervals of radius $\beta$ centered at $A_Q$ and $B_Q$, respectively. This model preserves the constraint $D=B-A$ between offset and gain. Taking $\beta=E_Q/2$ encloses both full-spectrum means. For $D_Q=B_Q-A_Q>2\beta$, write $h=q-p$ and $X=2\min(\beta,\delta)$. Subject to both reference readings being shared, the largest route mean difference is $-h(D_Q-2\beta)+(1-h)X$. It is attained by $A=A_Q+\beta$, $A'=A-X$, $B'=B_Q-\beta$ and $B=B'+X$. This maximum is at most $2\delta$, so a shared report exists exactly when it is at least $-2\delta$.
+
+Use the worst adjacent probability gap $2H_*$ in this criterion. For $\delta\ge\beta$, strict classification requires $\delta+\beta<D_QH_*$. For $\delta\le\beta$, it requires $\delta<H_*(D_Q-2\beta)/(2(1-H_*))$. The two conditions agree at $\delta=\beta$. Equality allows a shared report. The classification guarantee applies to the full-spectrum calibration, with equality witnesses constructed within the stated reference intervals. [Exact separation under two reference intervals](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304416888)
+
+The worst-case thresholds in both calibration models also hold when the observer reads the references before choosing a slope. In each equality construction the midpoint reference reports are independent of the slope and of $p,q$. Presenting this common pair fixes the chosen slope. If its adjacent probability intervals admit a shared report, the midpoint of the two route means gives the third common reading. Any finite number of repeated reference readings can repeat the same midpoints, so the threshold also holds when the errors on successive readings are independently admissible. [Shared-report witness for adaptive comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304992485)
+
+### How many reference readings does common drift require? {#ou-wrapped-fold-common-offset}
+
+**Derivation within the model.** Choose a native comparator after the projective line report. The route has click probability $p=1/2+d_x\cos\phi+d_y\sin\phi$. The instrument adds one unknown real bias to the no-click reference, click reference and route means. Absorb the original no-click mean into this bias. The three ideal readings are $A,A+D,A+pD$, where $A$ is any real number and $D\in[L,U]$ with $0<L\le U$. Residual errors in the three reports can vary independently and have respective absolute bounds $\delta_0,\delta_1,\delta_R$.
+
+A route reading alone can be shared by adjusting the common bias. With just the no-click reference, the ideal difference between route and reference lies in $[Lp,Up]$, with error at most $\delta_0+\delta_R$. Two states with $p<q$ share a report exactly when $Lq-Up\le2(\delta_0+\delta_R)$. With just the click reference, subtract the route from the reference to get $L(1-p)-U(1-q)\le2(\delta_1+\delta_R)$. Choose a common difference in the interval intersection and use the free bias to fix one common reference reading. This gives a shared report in the original two readings. With $[L,U]=[1,2]$, $p=2/5$ and $q=3/5$, either single reference allows a shared report even at zero error. The difference of the two exact references gives $D$ and separates the pair.
+
+With both references, let $h=q-p$, $t_i=2\delta_i$, $a=t_0+t_R$, $b=t_1+t_R$ and $T=\min(U-L,t_0+t_1)$. Compare two gains $D,D'$ and write $s=D-D'$ and $r=pD-qD'$. A shared report requires the relative bias to lie in three intervals centered at $0,-s,-r$ with radii $t_0,t_1,t_R$. Three closed intervals on a line have a common point when they intersect pairwise. The tests are
+$$
+|s|\le t_0+t_1,\qquad |r|\le a,\qquad |r-s|\le b .
+$$
+Such a gain pair exists exactly when
+$$
+hL\le
+\begin{cases}
+\min(a+pT,\ (1-p)a+pb),& a\le b,\\
+\min(b+(1-q)T,\ qb+(1-q)a),& b\le a .
+\end{cases}
+$$
+In the first case, if $hL\le a$, use gain $L$ for both states. For $hL>a$, we need $s>0$, and $r\ge-a$ and $r-s\ge-b$ require $ps\ge hL-a$ and $(1-p)s\le b-hL$. Together with $s\le T$ these give the first row. When the criterion holds, take $D'=L$ and $s=(hL-a)/p$. Then $r=-a$ and $r-s\ge-b$. Choose a relative bias in the threefold intersection and take the coordinatewise midpoints of the two ideal readings. Exchanging the references and replacing the probabilities by $1-q,1-p$ gives the second row.
+
+Increasing the smaller probability or decreasing the larger one makes a shared report easier, so only the nearest endpoints of adjacent probability intervals matter. For one error bound $\delta$ on all three reports, the condition with two references is $hL\le4\delta$, independent of $U-L$. In the three phase bands above, the best minimum adjacent gap at the worst report is $2H_*$. Strict classification therefore requires $\delta<LH_*/2$, with a shared report at equality.
+
+For the full-spectrum readings of the same triangular window, take $L=\max(4c,D_Q-E_Q)$ and $U=D_Q+E_Q$. The real parts of the nontrivial zeros in the sum are given by the [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis). The common-drift model takes its gain interval from the same normalization and cutoff bound above. [Derivation and exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305963790)
+
+### Recovering the exact probability interval from three readings {#ou-common-offset-probability-inversion}
+
+Let $z_0,z_1,z_R$ be the two reported references and the route score. Set $u=z_R-z_0$, $v=z_1-z_R$ and $z=u+v$. The two differences determine the report up to common translation. Write $x=pD$ and $y=(1-p)D$, and put
+$$
+\begin{aligned}
+x_0&=\max(0,u-\delta_0-\delta_R),& x_1&=u+\delta_0+\delta_R,\\
+y_0&=\max(0,v-\delta_1-\delta_R),& y_1&=v+\delta_1+\delta_R,\\
+d_0&=\max(L,z-\delta_0-\delta_1),& d_1&=\min(U,z+\delta_0+\delta_1).
+\end{aligned}
+$$
+The common bias must lie in three error intervals centered at $z_0,z_R-x,z_1-x-y$. Pairwise intersection is equivalent to $x\in[x_0,x_1]$, $y\in[y_0,y_1]$ and $d_0\le x+y\le d_1$. Thus all three written intervals must be nonempty, and $[x_0+y_0,x_1+y_1]$ must intersect $[d_0,d_1]$.
+
+When these conditions hold, set
+$$
+(x_-,y_+)=(\max(x_0,d_0-y_1),\min(y_1,d_1-x_0)),\qquad
+(x_+,y_-)=(\min(x_1,d_1-y_0),\max(y_0,d_0-x_1)).
+$$
+The first point simultaneously attains the smallest $x$ and largest $y$. If $x_-=x_0$, its coordinate sum is $\min(x_0+y_1,d_1)\ge d_0$. Otherwise $y_+=y_1$ and the sum is $d_0$. Swapping coordinates verifies the second point. The exact interval for $p=x/(x+y)$ is therefore $[x_-/(x_-+y_+),\,x_+/(x_++y_-)]$. Both endpoints are attained, and the segment between the two points gives every intermediate probability.
+
+Intersect this interval with each route's probability interval for the given projective report and comparator. One nonempty intersection identifies the route. Two nonempty intersections mean the same three scores are compatible with both routes. If every intersection is empty, the report is incompatible with the model. For example, let $z_0=0,z_1=1,z_R=1/4$ with known $D=1$, $\delta_0=0$ and $\delta_1=\delta_R=1/16$. The exact interval is $[3/16,5/16]$. Dropping the constraint $x+y=1$ widens it to $[3/17,1/3]$. [Closed inverse and exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306276657)
+
+In the calibration model with $p$ free to range over $[0,1]$, put $c_*=\min(a,b)$ and $m_*=\min(T,|a-b|)$. The largest probability gap compatible with one triple of readings is
+$$
+J=\min\{1,(c_*+m_*)/(L+m_*)\}.
+$$
+For a fixed gap $h=q-p$, the right side of the shared-report condition is $a+pm_*$ when $a\le b$, maximized at $p=1-h,q=1$. When $b\le a$, it is $b+(1-q)m_*$, maximized at $p=0,q=h$. Both give $(L+m_*)h\le c_*+m_*$. For $J>0$, the earlier midpoint construction gives a shared report at $h=J$. For $J=0$, every nonempty interval is a singleton. Thus the largest compatible interval has length $J$. Estimating by its midpoint gives worst-case absolute error $J/2$. A report shared by probabilities a distance $J$ apart forces at least that much error for every estimator. For equal error budgets $\delta$, the exact worst-case error is $\min(1/2,2\delta/L)$. The route-specific phase intervals further constrain the admissible probabilities. [Sharp error and attainment](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306627380)
+
+### Phase resolution after choosing an oriented lift {#ou-signed-arc-phase-threshold}
+
+**Derivation within the model.** Keep the transverse Hopf circle and registered frame. The projective line report gives angle $\theta$ and the calibrated orientation selects a lift. The true phase lies in $I=[\theta-\epsilon,\theta+\epsilon]$, with $0<2\epsilon<\pi$. The line gives the same report for two opposite lifts. On the Taiji S arc, equal tangents at reflected points also hide the sign of arclength. [Tangent readings in *Quantum Geometry*, §38.18.2](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+Set $v(\phi)=(\cos\phi,\sin\phi)$ and $t(\phi)=(-\sin\phi,\cos\phi)$. Mix the two native comparisons and their complements by absolute slope weights, with $|d_x|/a+|d_y|/b\le1$, $a=1/2$ and $b=1/4$. Fill any remaining weight with a fair bit. Each chosen comparator gives $p_d(\phi)=p_0+d\cdot v(\phi)$, with baseline $p_0$ fixed by the mixture. The difference of two probabilities cancels that baseline. For equal residual bounds $\delta$ on the two references and one route score, use the exact ambiguity condition $L|p_d(\phi)-p_d(\psi)|\le4\delta$ from above.
+
+For target gap $0<h\le2\epsilon$, put $\nu=\epsilon-h/2$, $P=t(\theta-\nu)$ and $Q=t(\theta+\nu)$. Define
+$$
+M=\min_{x\in[P,Q]}\max(a|x_x|,b|x_y|).
+$$
+One optimal slope distinguishes every pair in $I$ at separation at least $h$ exactly when $\delta<(L/2)\sin(h/2)M$. At equality every slope allows a shared report from a pair separated by exactly $h$.
+
+The probability difference for an ordered pair with gap $\Delta$ and midpoint angle $m$ is $2\sin(\Delta/2)d\cdot t(m)$. If the inner product has a zero in the midpoint interval at gap $h$, a pair has equal probabilities. Otherwise reverse the slope if needed to make the inner product positive. It is then concave in $m$, with its minimum at $P$ or $Q$. Larger gaps shrink the midpoint interval and increase $\sin(\Delta/2)$, so the smallest probability difference occurs at gap $h$. A slope along $t(\theta)$ gives a positive gap. Bilinear minimax on the slope diamond and the segment $[P,Q]$ gives optimum gap $2\sin(h/2)M$. To compute $M$, check the segment ends and its intersections with $ax_x=\pm bx_y$.
+
+At $\theta=0$, pure sine gives $M=b\cos\nu$, whereas pure cosine gives equal readings for reflected phases. For fixed $\epsilon$, the sine threshold is $(Lb\cos\epsilon)h/4+O(h^2)$ as $h$ shrinks. At $\theta=\arctan(b/a)$ the two weighted coordinates agree in magnitude at the chord midpoint. A mixed slope along $t(\theta)$ attains $M=ab\cos\nu/\sqrt{a^2+b^2}$. The gain lower bound $L$ comes from the same fixed arithmetic window above. [Phase threshold and the equality construction](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307298791)
+
+### Resolving the lift and the local phase with one comparator {#ou-joint-lift-and-phase-threshold}
+
+**Derivation within the model.** When orientation remains to be measured, the phase may lie in $I$ or $I+\pi$. A successful comparator distinguishes every pair on opposite lifts and every pair separated by at least $h$ within a lift. Keep the slope diamond, two reference readings and equal residual bounds from above. Put $k=\sin(h/2)$ and, for $\sigma=\pm1$, define
+$$
+C_\sigma=\operatorname{conv}\{v(\theta-\epsilon),v(\theta+\epsilon),
+  \sigma k\,t(\theta-\nu),\sigma k\,t(\theta+\nu)\},\qquad
+M_\sigma=\min_{x\in C_\sigma}\max(a|x_x|,b|x_y|).
+$$
+The exact decision condition is $\delta<(L/2)\max(M_+,M_-)$.
+
+A zero of $d\cdot v$ in $I$ gives a shared report from the opposite lifts of that phase. Otherwise complement the comparator if needed to make $d\cdot v$ positive on $I$. The least probability gap across the lifts is twice its minimum, attained by the two lifts of the same endpoint. Within one lift, a zero of $d\cdot t$ in the gap-$h$ midpoint interval gives an exact collision at gap $h$. Otherwise take its constant sign $\sigma$ and use the two tangent endpoints as above. The joint minimum probability gap is twice the least of these four dot products. Bilinear minimax for each sign on the hull and the slope diamond gives the stated bound. At equality, a minimizing cross-lift pair or a pair at gap $h$ in one lift admits a shared report.
+
+Write $\alpha$ for the slope angle relative to $\theta$. After choosing the positive sign of $d\cdot v$, strict separation across the lifts requires $|\alpha|<\pi/2-\epsilon$. Keeping the tangent inner product strictly of one sign requires $|\alpha|>\nu$ in this range. The two conditions are compatible exactly when $\epsilon+\nu<\pi/2$. At and above the boundary, every slope has one of the two exact collisions.
+
+For $\theta=0$ and $\epsilon+\nu<\pi/2$, take the first-quadrant slope of length $r=(\cos\alpha/a+\sin\alpha/b)^{-1}$. The two half-gaps are $r\cos(\alpha+\epsilon)$ and $rk\sin(\alpha-\nu)$. As functions of $\tan\alpha$, the first strictly decreases and the second strictly increases. Equalizing them gives
+$$
+M_+=M_-=\frac{k\cos(\epsilon+\nu)}
+ {(\sin\epsilon+k\cos\nu)/a+(\cos\epsilon+k\sin\nu)/b}.
+$$
+Use the gain lower bound of the same fixed arithmetic window. [Joint decision threshold and equality witnesses](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307504190)
+
+### Resolution measured by shorter circular distance {#ou-native-circular-resolution}
+
+Now require distinction of pairs in the two allowed arcs whose shorter circular distance is at least $h$, with $0<h\le\pi$. The least cross-lift score gap is attained at the two opposite lifts of one endpoint. Their circular distance is $\pi$, so removing cross-lift pairs at distances below $h$ leaves the least gap unchanged. A zero of $d\cdot v$ also gives an eligible antipodal pair.
+
+Thus for $h\le2\epsilon$, the circular-distance threshold is exactly the four-point hull bound above. For $2\epsilon<h\le\pi$, only cross-lift pairs reach the target distance. Write $V_\pm=v(\theta\pm\epsilon)$. The weighted norm on their segment gives the constant threshold
+$$
+\delta<\frac{L}{2}\min_{x\in[V_-,V_+]}\max(a|x_x|,b|x_y|).
+$$
+At equality an antipodal pair gives a shared report. For $\theta=0$, pure cosine gives the threshold $(L/2)a\cos\epsilon$ once $h$ exceeds $2\epsilon$. At $h=2\epsilon$, the endpoints of one lift must still be distinguished. The four-point minimum is $\sin\epsilon\cos\epsilon/(2\sin\epsilon/a+\cos\epsilon/b)$, strictly below $a\cos\epsilon$. The threshold therefore jumps immediately to the right of $2\epsilon$. [Full circular threshold and endpoint construction](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307864978)
+
 ## Fejér phase shutters that narrow with height {#ou-app-height-dependent-fejer-shutters}
 
 `MODEL` A fixed window can suppress direction differences between nearby duration bins. When the phase shutter instead narrows with zero height, the Landau sum distinguishes two shutters whose angular resolution increases with zero height. By [@thm-ou-ch03-imported-rh], every nontrivial zero has real part $1/2$. Take the positive ordinates $\gamma\le T$ with analytic multiplicity, giving each occurrence equal initial weight. Fix a prime $p$, set $\theta_\gamma=\gamma\log p$, and read the clock $b_\gamma=\gamma/(\gamma^2+1/4)$. In the height octave $[2^k,2^{k+1})$ take $M=\max(1,\lfloor c\log(2^k)\rfloor)$. At each height draw an independent angular offset $U$ on the circle from the degree-$M$ Fejér kernel normalized to integral one. Keep the record if $\cos(\theta_\gamma+U)>0$. Write $B_0(T)$ for the population mean clock reading before selection and $B_+(T)$ for its mean conditioned on acceptance. If $0<c<2/\log p$, then
@@ -73,6 +239,36 @@ $$
 `ARGUED` At the prime $3$ the limit is $-\pi A\approx-0.3662041$. With the squared Fejér kernel normalized to integral one, $0<c<1/\log p$ gives the same limit with remainder $O_{p,c}(1/\log T)$. The difference comes from the odd harmonics of the sign. The ordinary kernel multiplies term $m$ by $(1-m/(M+1))_+$, where $x_+=\max(x,0)$. Apply the uniform Landau formula at $p^m$ on each octave with lower endpoint $V$, including the final interval cut off at $T$. The prime term carries a factor $r^m$. The largest harmonic is $M$ for the ordinary kernel and $2M$ for the squared kernel. In the stated ranges of $c$, the factor $p^{m/2}$ leaves enough room to absorb the logarithms and sum all harmonic errors on this interval into $O_{p,c}(V^{1-\eta})$ for some $\eta>0$. The identity $\sum_{m\ {\rm odd}}(-1)^{(m-1)/2}r^m/m=\arctan r$ gives the leading coefficient, and the linear loss in the multiplier gives $D$. Write $n=M+1$ and $u_j=(1-|j|/n)_+$. The squared-kernel multiplier is the normalized autocorrelation $J_m=\sum_j u_j u_{j-m}/\sum_j u_j^2$. Express $u_j-u_{j-m}$ as a sum of $m$ first differences and apply Cauchy–Schwarz. Substituting $\sum_j(u_{j+1}-u_j)^2=2/n$ and $\sum_j u_j^2=(2n^2+1)/(3n)$ gives $0\le1-J_m\le3m^2/(2(M+1)^2+1)$, so its loss begins at second order. Partial summation against $b_\gamma$ then yields the two clock remainders. [Uniform Landau formula, Lemma 1](https://arxiv.org/abs/math/0405459) · [Clock shifts for the two angular noise laws](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297275307)
 
 The shutter width determines which harmonics enter the average. The next calculation holds the readout functions fixed and changes how two heights are drawn to recover the height distribution from covariance.
+
+## Detecting negative reflection with a finite number of exposures {#ou-tilted-zero-reflection-shutters}
+
+Use the [tilted zero clock](appendix-a-transfer-spectrum.md#ou-same-tilt-zero-reflection) $G_r(t)=\sum_j p_j e^{-h_jt}\cos(rh_jt)$, where the distinct absolute zero heights $h_j$ are in increasing order and $p_j$ is the probability at each height. The reflection matrix evaluates this clock at the sum of each pair of exposure times.
+
+What changes if the same clock tilts toward real time? Take slope $r>0$, set the Euclidean clock rate to one, and write $G_r(t)=\Re L((1+ir)t)$. Let $h_1<h_2$ be the two lowest distinct absolute zero ordinates and let $p_1$ be the total probability of the lowest level. Using the same slope on both sides of the reflection can give a negative diagonal entry at a single time $t/2$. Set $t=(2k+1)\pi/(rh_1)$. The lowest level contributes $-p_1e^{-h_1t}$ and the remaining levels contribute at most $(1-p_1)e^{-h_2t}$ in absolute value. The lowest level determines the sign once $(h_2-h_1)t>\log((1-p_1)/p_1)$. At the same complex times $z_j=(1+ir)t_j$, conjugating one argument makes $L(\bar z_i+z_j)$ the Gram matrix of the vectors $(\sqrt{p_\lambda}e^{-\lambda z_j})_\lambda$. Both pairings use the same actual zero spectrum.
+
+At small tilt, the negative diagonal is difficult to resolve. Define $N(r)=\sup_{t\ge0}[-G_r(t)]_+$. Write $x=r h_1t$. The lowest level has its deepest negative excursion at $x_r=\pi/2+\arctan r$, with depth $p_1r e^{-x_r/r}/\sqrt{1+r^2}$. Choose $\pi h_1/(2h_2)<\beta<\pi/2$. For $x\ge\beta$, the remaining levels contribute at most $(1-p_1)\exp[-h_2\beta/(h_1r)]$, of smaller order than this depth. For $x\le\beta$, the lowest cosine is at least $\cos\beta>0$, so its contribution dominates the tail beyond a sufficiently large fixed time. On the remaining bounded time interval, $|G_r(t)-L(t)|\le r/e$ follows from $ye^{-y}\le1/e$, and $L(t)$ has a strictly positive lower bound. Hence $N(r)\sim(p_1/e)r\exp[-\pi/(2r)]$. For the [zero weights used in local prime-power recovery](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery), $p_1\approx0.21644665$. At $x_r$ the reading is approximately $-3.47619\times10^{-8}$ for $r=1/8$ and $-6.04854\times10^{-14}$ for $r=1/16$. Both values include an error bound for the omitted zeros. [All-time estimate and interval bounds on the spectral tail](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297727536)
+
+Can the tilt be detected while all three raw readings are positive? **ARGUED.** Fix the spacing $d>0$ between observations. Set $u=2s$. The same-sign reflection matrix for times $s,s+d$ has entries $A=G_r(u)$, $B=G_r(u+d)$ and $C=G_r(u+2d)$. Write $g=h_2-h_1$ and let $p_2$ be the total mass at the second distinct height. The infimum of spectral times for which $AC-B^2$ is negative is
+
+$$
+u_c+o(1),\qquad u_c=\frac{2\log(1/r)+\log\!\left[p_2(1-e^{-gd})^2/(p_1(h_1d)^2)\right]}{g},\qquad r\downarrow0 .
+$$
+
+Divide reading $k$ by its lowest-level decay factor $p_1e^{-h_1(u+kd)}$, for $k=0,1,2$. The lowest level contributes exactly $-\sin^2(rh_1d)$ to the normalized determinant. Near $u=u_c+O(1)$ the cross term from the two lowest levels is $(p_2/p_1)e^{-gu}[(1-e^{-gd})^2+o(1)]$. The two terms balance at a time that grows only as $\log(1/r)$. All three entries remain positive in this window. When $AC<B^2$, the smallest entrywise correction admitting a real positive semidefinite matrix is $(B^2-AC)/(A+2B+C)$. Raising both diagonal entries and lowering the off-diagonal entry by that amount attains the bound. For $d=1/h_1$ and $r=1/16$, readings at $s\approx0.23546938$ and $s+d$ give an entrywise distance of about $3.31833\times10^{-8}$. [First negative determinant and the full-spectrum calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298048267)
+
+Which spectral levels set the attainable precision with $m$ equally spaced observations? Fix $m\ge2$ and $d>0$, and put $z_j=e^{-h_jd}$. Let $P_m$ be the real polynomial of degree less than $m$ that vanishes at $z_1,\ldots,z_{m-1}$ and equals one at $z_m$. Its coefficients specify a linear combination of the observations. Write $g_m=h_m-h_1$ and $b=h_1d z_1P'_m(z_1)$. The infimum of spectral times at which the reflection matrix ceases to be positive semidefinite is
+
+$$
+u_m+o(1),\qquad u_m=\frac{2\log(1/r)+\log[p_m/(p_1 b^2)]}{g_m}.
+$$
+
+At $r=0$ the polynomial cancels the lowest $m-1$ levels. A small tilt moves the lowest node to $z_1e^{-irh_1d}$. Its simple root leaves a first-order imaginary part whose square makes a negative second-order contribution to the same-sign reflection form. This competes with the positive mass at the $m$th height. At $u=u_m+y$ with fixed $y>0$, the smallest entrywise distance to positive semidefinite readings is asymptotic to $p_me^{-h_m u}(e^{g_my}-1)/P_m(-1)^2$. The denominator is the squared sum of the absolute coefficients of $P_m$. It accounts for the amplification of measurement error by the linear combination. For the actual zero heights, the entrywise distances with two, three and four observations decay as powers of $r$ with exponents approximately $6.10457$, $4.59922$ and $3.73537$, respectively. [Interpolation argument and three matrices from actual zeros](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298227612)
+
+`CERT` Can an extra shutter let the entire measurement finish earlier? Set $r=1/16$ and $d=1/h_1$, and allow an absolute error of $3\times10^{-8}$ in each spectral reading after calibration for gate gain. The two-time experiment first guarantees a negative direction in every admissible report matrix at a value of $u$ between $0.45108876$ and $0.45109176$. The three-time interval is $0.15952<u<0.159533$. The last exposure occurs at $u/2+(m-1)d$, so three times bring the finish forward from about $0.29629$ to $0.22126$ spectral time units. All five individual readings are positive there. Before each lower endpoint, one alternating-sign perturbation gives a positive definite report. At the three-time upper endpoint, a fixed linear combination has a negative margin exceeding the total allowed reading error. A native gate clock also needs a spectral time calibration. For the Tai gate $q\mapsto vqv$ with $v=(1+i+j+k)/2$, the same-sign experiment at $2d,3d,4d$ tolerates an additional common bias of magnitude $7\times10^{-8}$ if each step is calibrated to $d$ and the detector retains the sum of the phases at the shared height. [Full-spectrum coverage of early times, native gate schedule and error calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7300362850)
+
+`ARGUED / CERT` At native address 30, the equally spaced clock can use a common phase reference for exposures at $2d,3d,4d$. Allow an absolute bias of at most $7\times10^{-8}$ and an absolute error of at most $3\times10^{-8}$ in each of the five normalized readings. The critical common phase half-width for retaining a negative direction in every report lies between $0.00844789042$ and $0.00844789046$ radians. For exposures at steps $n_i,n_j$, the phases at the shared zero height $h$ sum to $(n_i+n_j)dh/16$. Add one common offset $\phi$ to each pair sum, giving the ideal reading $H_{ij}=\sum_h p_h e^{-(n_i+n_j)dh}\cos((n_i+n_j)dh/16+\phi)$. A single three-by-three determinant at the worst phase then controls the test. Using the Lipschitz bound $|\Delta G_k|\le\delta L(kd)$ separately on each reading, with $L(kd)=\sum_j p_j e^{-h_jkd}$, gives a conservative certified half-width of about $2.08\times10^{-6}$ radians. [Common phase, earliest integer shutter and full-spectrum calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301004774)
+
+For three exposures, each of the six ports of the symmetric matrix gives a raw ADC report $g_{ij}(H_{ij}+b)+\eta_{ij}$, where $H_{ij}$ is the ideal reading and $g_{ij}$ is the product of the two projection amplitudes. The common bias before attenuation satisfies $|b|\le7\times10^{-8}$. The six port errors after attenuation can vary independently within $|\eta_{ij}|\le3\times10^{-8}$. Start at the unit quaternion $q_0=1$ and iterate $q\mapsto vqv$ at address 30. For the unit quaternion $q_n$, use the squared norm $\kappa_+(q_n)$ of its projection onto $\operatorname{span}_{\mathbb R}\{1,i\}$ and take the positive square root for each endpoint amplitude. The resulting powers at steps 1 through 4 are $1/2,1/2,1,1/2$. Exposing at steps 1, 2 and 4 therefore gives $g_{ij}=1/2$ at all six ports, doubling each port error after calibration. The $2d,3d,4d$ schedule then admits a positive definite report even at zero phase and with both ports at delay $6d$ exact. Exposing at $d,2d,4d$ instead gives a critical common phase half-width between $0.194564$ and $0.194567$ radians for retaining a negative direction. This is the earliest possible last exposure among triples of distinct nonnegative integer times in units of $d$. [Raw port errors, projection gains and the earliest schedule](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302184738)
 
 ## Recovering positive-height probabilities from signed covariances {#ou-app-two-axis-weight-recovery}
 
@@ -113,6 +309,26 @@ Using these certified intervals as inputs, compare each target with the sums of 
 For the first Li preparation, simplicity of the first $128$ zeros gives $p_j=1/[W(g_j^2+1/4)]$ for $1\le j\le128$, where $W=1+\gamma_E/2-\log(4\pi)/2$. Take $T=10^7$ and $\eta\le10^{-6}$. In the first-weight formula, for $B_{12},B_{13},B_{23}$ use $d=3.98881,2.89849,1.03688$, respectively, to compute their individual error bounds $\eta+8/(T^2d^2)$. Decrease both numerator amplitudes by their error bounds and increase the denominator amplitude by its bound to give a positive lower bound for $\widehat p_1$. Reverse the endpoints for an upper bound. Evaluating these endpoints with the ordinate intervals above at $128$-bit precision gives $|\widehat p_1-p_1|<1.42\times10^{-5}$. For $2\le j\le128$, estimate each weight by $\widehat p_j=\widehat B_{1j}/(2\widehat p_1)$. For the $B_{1j}$ errors, use the common lower gap $d=0.00036042417546$ and insert the resulting $\epsilon=\eta+8/(T^2d^2)$ into $|\widehat p_j-p_j|\le(\epsilon/2+p_j|\widehat p_1-p_1|)/\widehat p_1$. With the unrounded interval for the first weight and $p_j\le p_2$, each error is below $1.02\times10^{-5}$.
 
 If the first three weights have no common positive lower bound, two sequences of preparations can give arbitrarily close readings while their probability laws stay far apart. Start with masses $q,1-q$ on just the first two heights, where $0<q<1/2$. Swapping the weights preserves every signed covariance because the two-point covariance block is $q(1-q)$ times the outer product of the difference between the two reading vectors with itself. Multiply each law by $1-\delta$ and add the same tail of mass $\delta$, positive at every remaining height. Boundedness of sine and cosine makes the difference of the covariance curves tend uniformly to zero as $\delta\downarrow0$, while the total variation distance between the laws tends to $1-2q$.
+
+### Four power readings at a registered height bin {#ou-registered-height-four-shutters}
+
+The prime-$2$ height estimate comes from the [sharp-cutoff Landau sum in Appendix C](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff).
+
+**Four powers from a registered height bin (worked example).** The direct arc $e_3\to e_2$ and the broken arc $e_3\to e_1\to e_2$ both give endpoint shares $(0,1)$ on the polar axis and its complement. Independently calibrate the two routes to the rising and falling weights $w_+(u)=2u$ and $w_-(u)=2(1-u)$. Take $H=2^{64}$. At prime $2$, the signed sums at $2H$ and $5H/2$ have a main-term difference larger than their combined error. Thus there is a first ordinate above $2H$ in that band. Let $b$ be its ceiling and register the absolute height of the bin $(a,b]=(b-5,b]$. Put $U=b+1/2$, $L=U-H$, $m=(a+b)/2$, $\alpha=\log 2$ and $a_2=\alpha/(2\pi\sqrt2)$.
+
+Average the inclusive cutoff $\mathbf1_{\gamma\le q}$ over $q$ uniform on each of $[a-1/2,a]$, $[m-1/4,m+1/4]$ and $[b,U]$ to get shutters $G_0,G_1,G_2$. Put $u_\gamma=(\gamma-H)/L$. Count positive ordinates with analytic multiplicity $m_\gamma$ and read the power
+$$
+P_{w,k}(z)=\left|-\frac{1}{a_2L}\sum_{H<\gamma\le U}m_\gamma w(u_\gamma)G_k(\gamma)e^{i\alpha\gamma+iz(u_\gamma-1/2)}\right|^2 .
+$$
+
+The two shutter increments have support centers $c_1=m-11/8$ and $c_2=m+11/8$ with half-width $13/8$. For $j=1,2$ choose $z_j^*\in[-2\pi,2\pi]$ so that $C(z_j^*)e^{i\alpha c_j}$ is real, where $C(z)=\int_0^1 2(1-t)e^{izt}\,dt$. This puts the switched ordinates of each increment in a single half-plane for its real projection, with an angular margin. If the two detuning magnitudes $|z_1^*|$ and $|z_2^*|$ differ by less than $1/4$, increase the larger magnitude by $1/4$, breaking ties arbitrarily. Call the resulting settings $z_1,z_2$ and let $D_0=\big||C(z_1)|^2-|C(z_2)|^2\big|$. At setting $j$ read only shutters $j-1,j$, giving reports $Y_{j,-},Y_{j,+}$.
+
+Within each candidate explanation, the four reports share a positive gain $g$ and an additive background. Each pair shares an actual detuning within $1/64$ of its scheduled value. Each report may have extra detuning drift at most $d$ and additive error at most $g\eta$. The two pairs supply both the shutter contrast and the gain calibration.
+$$
+S=D_0L\,\frac{\max_j|Y_{j,+}-Y_{j,-}|}{|Y_{1,-}-Y_{2,-}|}.
+$$
+
+Under the error budget $\eta+(101/100)d\le1/(5L)$, the classical critical-line result [@thm-ou-ch03-imported-rh] and the signed cutoff estimate in Appendix C give a nonzero observed denominator. The rising weight then gives $S>8/13$ and the falling weight gives $S<41/74$. The threshold $3/5$ distinguishes the paths with independently fitted calibrations. The rising weight is near $2$ on the six-unit support where the shutters differ, while the falling weight there is at most $12/L$. [Finite-height estimates and independent calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299824208)
 
 ## Two-axis readings with positive-ordinate Li weights {#ou-app-li-two-axis}
 
@@ -264,7 +480,7 @@ A=\frac{\pi}{2}\sqrt{-\lim_{h\downarrow0}
 \frac{D(2h)-2D(h)}{h^2\log^2h}} .
 $$
 
-To obtain both coefficients, work near each center in an interval containing no other prime-power logarithm. The integrated explicit formula gives $F(a+h)=f(h)+2A\sinh(h/2)\mathbf1_{h>0}$ for real analytic $f$. Positive frequency support fixes the sign in the Hilbert transform for the sine reading, giving $S(a+h)=s(h)+(2A/\pi)\sinh(h/2)\log|h|$ with real analytic $s$. Subtract the value of the analytic factor at $h$ in the numerator of the local integral. The remaining divided difference is analytic, and integrating the kernel $1/[\pi(h-v)]$ on a positive half-interval supplies the logarithm. In the far part, subtracting the constant term of the kernel gives an increment with integrable bound $O(|v|^{-2})$. [Explicit formula for the cosine slope jump](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery)
+To obtain both coefficients, work near each center in an interval containing no other prime-power logarithm. In the integrated explicit formula, multiplying the arithmetic hinge in $U(e^{a+h})$ by $e^{-(a+h)/2}/M$ gives $F(a+h)=f(h)+2A\sinh(h/2)\mathbf1_{h>0}$ for real analytic $f$. Positive frequency support fixes the sign in the Hilbert transform for the sine reading, giving $S(a+h)=s(h)+(2A/\pi)\sinh(h/2)\log|h|$ with real analytic $s$. Subtract the value of the analytic factor at $h$ in the numerator of the local integral. The remaining divided difference is analytic, and integrating the kernel $1/[\pi(h-v)]$ on a positive half-interval supplies the logarithm. In the far part, subtracting the kernel at $h=0$ gives a power series near $h=0$ with an integrable $O(|v|^{-2})$ bound on the increment. [Integrated explicit formula](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) · [Cosine slope jump](ch03-s04-s09-s01-prime-jump-calibration.md#jump-local-prime-power-recovery)
 
 In the symmetric difference the doubled-delay knot contributes $-B\sinh h$. The odd term involving $S(a)h\log|h|$ in the squared sine mean cancels. Adding the squares from the two sides gives
 
@@ -275,6 +491,98 @@ $$
 Doubling $h$ and subtracting twice the original expression changes the leading logarithmic coefficient to $-4(A/\pi)^2$. Since $A\ge0$, the nonnegative square root recovers the weight. If $a=\log(p^k)/2$, then $B=\log p/(M p^{k/2})$. Odd $k$ gives $A=0$ and even $k$ gives $A=\log p/(M p^{k/4})$. At $a=\log2$ the limit of $[D(2h)-2D(h)]/(h^2\log^2h)$ is approximately $-45.6308527023$.
 
 In the order $a-2h,a-h,a,a+h,a+2h$, the coefficients of the readings in $D(2h)-2D(h)$ are $(1,-2,2,-2,1)$. If each reading has absolute error at most $\eta$, the worst-case absolute error in this combination is exactly $8\eta$, attained by errors of magnitude $\eta$ with the coefficient signs. Thus $\eta=o(h^2\log^2h)$ suffices to preserve both limits. For the cutoff $G\le H$ with renormalization, put $\tau=\Pr(G>H)$. For $X=\sin(tG)$ and an independent copy $X'$, $\operatorname{Var}(X)=\mathbb E[(X-X')^2/2]$. The integrand lies in $[0,2]$. The truncated pair law is the full pair law conditioned on both draws satisfying the cutoff, an event of probability $(1-\tau)^2$. Thus each $C_{11}$ reading changes by at most $2[1-(1-\tau)^2]\le4\tau$. The Li tail mass is $O(\log H/H)$, so $H=h^{-2}$ gives a cutoff error per reading of $O(h^2\log(1/h))=o(h^2\log^2h)$. A fixed height cutoff gives a smooth trigonometric sum whose local differences lose the nonzero limits above. [Five-delay expansion and numerical example](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296011339)
+
+## Variance from finitely many equally spaced cosine readings {#ou-app-finite-cosine-variance}
+
+With a shared height, the chapter's signed probe reads $\mathbb E\sin^2(tG)$. With independent draws, it reads $(\mathbb E\sin(tG))^2$. `ARGUED` Put $X_t=\sin(tG)/t$. Then $|X_t|\le G$ and $|X_t-G|\le t^2G^3/6$. The first inequality gives convergence of the variance by dominated convergence. The second gives $|\mathbb E X_t^2-\mathbb E G^2|\le t^2M_4/3$. The squared means also differ by at most $t^2M_4/3$, since $\mathbb E G\,\mathbb E G^3\le M_4$. Their sum gives the finite-gain error in the chapter. [The signed probe and the cosine readings](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-cosine-variance-alias)
+
+At prescribed centers, write $A(\mu)$ for the cosine-reading vector of a law $\mu$ and $V(\mu)$ for its variance. Allow a report error of at most $\eta\ge0$ in each coordinate. The laws compatible with a report $y$ satisfy $\|A(\mu)-y\|_\infty\le\eta$. Use the midpoint of the infimum and supremum of their variances. Two laws can give a common report exactly when their reading vectors are at distance at most $2\eta$, in which case the midpoint of the two vectors is one such report. The optimal worst-case error at these centers is therefore
+
+$$
+\frac12\sup_{\|A(\mu)-A(\nu)\|_\infty\le2\eta}|V(\mu)-V(\nu)|,
+$$
+
+where both laws obey the support and moment constraints. If the centers have $d$ distinct nonzero absolute values, each law can be replaced by one with at most $d+4$ atoms. Preserve the expectations of the $d$ cosines and of $G,G^2,G^4$. The resulting expectation in $d+3$ dimensions lies in the convex hull of the value vectors. If it lies on the relative boundary of the closed hull, a supporting hyperplane gives a nonnegative linear gap with zero expectation, so the values lie almost surely in that face. Reduce the dimension until the expectation lies in the relative interior and apply Carathéodory's theorem.
+
+### Upper and lower bounds for general positive heights {#ou-app-cosine-positive-rate}
+
+`ARGUED` Write $M_2=247$ and $M_4=73653$. Estimate the second moment by $2(1-A_1)/h^2$. The fourth-order Taylor bound for cosine gives an error of at most $M_4h^2/12$. For the mean, use the periodic folded function $F_h(x)=\operatorname{dist}(x,(2\pi/h)\mathbb Z)$. It equals $x$ on $[0,\pi/h]$ and lies between $0$ and $x$ on the positive axis. Its absolutely convergent cosine expansion is
+
+$$
+F_h(x)=\frac{4}{\pi h}\sum_{j\ge1,\ j\ \mathrm{odd}}\frac{1-\cos(jhx)}{j^2}.
+$$
+
+Truncating at harmonic $N$ and substituting $A_j$ bounds the mean error by $M_4(h/\pi)^3+8/(\pi Nh)$. The first term bounds $\mathbb E[G\,\mathbf 1_{G>\pi/h}]$. The second uses $\sum_{j>N}j^{-2}\le1/N$. Clip the estimated mean to $[0,\sqrt{M_2}]$. Squaring then increases its error by a factor of at most $2\sqrt{M_2}$. With $h=N^{-1/3}/8$, the second-moment and squared-mean bounds give a variance error of at most $900N^{-2/3}$. The coefficient obtained by substitution is below $882.071$.
+
+The lower bound must cover every $h$ the estimator could choose. Set $s=(2\pi/h)\max(1,\lceil h/(2\pi)\rceil)$ and $p=(1+s)^{-4}$. The laws $\delta_1$ and $(1-p)\delta_1+p\delta_{1+s}$ agree at every grid point and each has fourth moment at most $2$. Since $1\le s\le(1+2\pi)/\min(1,h)$, half the variance gap, $p(1-p)s^2/2$, is at least
+
+$$
+\frac{15}{512(1+2\pi)^2}\min(1,h^2).
+$$
+
+For small $h$, use a positive kernel concentrated near $\theta=0$. Set $m=\max(2,N,\lceil1/h\rceil)$, $K=4m$, and $Q(\theta)=|\sum_{r=0}^{m-1}e^{ir\theta}|^6$. Integrate over $[-\pi,\pi]$ with measure $d\theta/(2\pi)$, and put $D=\int Q$ and $J=Q/D$. The Fourier coefficients of $J$ are nonnegative and symmetric, with degree $3(m-1)$. Both $J(1+\cos K\theta)$ and $J(1-\cos K\theta)$ are probability densities. Their cosine moments of orders $0$ through $N$ agree because the lowest modulated frequency is $m+3>N$. Push the laws forward by $G=|\theta|/h$ and mix each equally with the same point mass $\delta_b$, where $b=1$ or $2$. The continuous part assigns zero mass to height zero.
+
+For the moment bounds, the geometric sum has modulus at most $\min(m,\pi/|\theta|)$ and at least $2m/\pi$ on $|\theta|\le1/m$. This gives $(2/\pi)^6m^5/\pi\le D\le m^5$. Integrating in two pieces split at $|\theta|=\pi/m$ gives $\int\theta^4 J\le(6\pi^{11}/320)m^{-4}<5600m^{-4}$. The fourth moments of the mixtures are at most $8+5600/(mh)^4\le5608$, and the second moments are at most $\sqrt{5608}<247$.
+
+Write $I_r=\int|\theta|^rJ\cos K\theta$ and $J_1=\int|\theta|J$. Let $\Delta_b$ be the variance under positive modulation minus that under negative modulation. Expanding the squared means gives $\Delta_b=I_2/h^2-(b+J_1/h)I_1/h$, so $|\Delta_2-\Delta_1|=|I_1|/h$. The nonconstant Fourier coefficients of $|\theta|$ equal $-2/(\pi j^2)$ at odd frequencies $j$ and vanish at even frequencies. In the convolution at even frequency $K$, the nonzero contributions have the same sign and come from odd coefficients of $J$, with $|j|\le7m$ for the frequencies of $|\theta|$. The sum of the odd coefficients of $J$ is $(J(0)-J(\pi))/2$, with $J(0)\ge m$ and $J(\pi)\le J(0)/m^6$. Hence $|I_1|\ge(1-1/64)/(49\pi m)$. For at least one of the two values of $b$, the absolute variance gap is at least $|I_1|/(2h)$. The common report forces a worst-case error of at least $(1-1/64)/(196\pi mh)$. For $h\ge N^{-1/3}$ use the period construction. Otherwise $mh\le2N^{2/3}$ and the positive kernel supplies the bound. Each branch gives a coefficient greater than $0.00055$.
+
+Take $N=m=4$, $h=1/4$ and $b=2$ to compute the two laws explicitly. The autocorrelation of the coefficients of $(1+z+z^2+z^3)^3$ at lags $0$ through $9$ is $(580,546,456,336,216,120,56,21,6,1)$. Divide by $580$ for $\widehat J_j$ and reflect for negative indices. Both laws give readings $(\widehat J_j+\cos(j/2))/2$ for $j=1,\ldots,4$. Use the coefficients of $|\theta|$ above and the nonconstant coefficients $2(-1)^j/j^2$ of $\theta^2$ to compute the two variances, approximately $0.605581787980$ and $0.484976175261$. For the replay, use $\int|\theta|J=\pi/2+\sum_{j\ne0}\widehat J_j\widehat{|\theta|}_j$, and use the constant term $\pi^2/3$ in the corresponding sum for $\int\theta^2J$. For $I_r$, take the coefficients at frequencies $16-j$.
+
+### Support separated from zero {#ou-app-cosine-support-gap}
+
+`ARGUED` Suppose $G\ge a>0$. Let $Y$ be the sum of $k\ge1$ independent uniform variables on $[-a/k,a/k]$. Put $T=\pi/h-a$. For $a\le g\le T$, we have $F_h(g+Y)=g+Y$, with mean $g$ over $Y$. For any $g\ge a$, $0\le F_h(g+Y)\le g+Y$. Take $Y$ independent of $G$. When $T>0$, the bias after averaging is at most $\mathbb E[G\mathbf 1_{G>T}]\le M_4/T^3$. The average changes the estimator coefficients. With $\operatorname{sinc}x=\sin(x)/x$ and $\operatorname{sinc}0=1$, it multiplies the $j$th cosine term by $\operatorname{sinc}(ajh/k)^k$, so the original $A_j$ suffice. The first $N$ harmonics of the expansion with constant term $\pi/(2h)$ give
+
+$$
+b_N=\frac{\pi}{2h}-\frac{4}{\pi h}
+\sum_{1\le j\le N,\ j\ \mathrm{odd}}
+\frac{\operatorname{sinc}(ajh/k)^k A_j}{j^2}.
+$$
+
+Choose $k=\lceil2\log_2N\rceil$ and $h=2k/(aN)$ for $N\ge16$. The inequality $ah=2k/N\le(4\log_2 N+2)/N\le9/8<\pi/2$ gives $T\ge\pi/(2h)$. At $j>N$ the multipliers have magnitude at most $2^{-k}$. The mean error is therefore at most $M_4/T^3+4\cdot2^{-k}/(\pi Nh)$. Estimate the second moment from the first reading and clip the mean as before to obtain the uniform variance bound
+
+$$
+\frac{M_4h^2}{12}+2\sqrt{M_2}\left(\frac{M_4}{T^3}+\frac{4\cdot2^{-k}}{\pi Nh}\right).
+$$
+
+The leading term is $O(h^2)$, giving $O((\log N)^2/N^2)$. With $a=14$, $N=2^{32}$, and $k=64$, the rational bounds $\pi>3$ and $\sqrt{247}<16$ give an error below $3\times10^{-14}$. For the same $N$, the lower bound for general positive support exceeds $10^{-10}$. Classical RH places the zeros on the critical line. Analyticity of $\zeta$ near $1/2$ and isolation of its zeros give some $a>0$. The certified enclosure of the first positive ordinate permits $a=14$. [@thm-ou-ch03-imported-rh] · [Positive-ordinate certificate](#ou-app-two-axis-weight-recovery)
+
+### Quarter-turn phases and arbitrarily large spacings {#ou-app-cosine-quarter-phase}
+
+`ARGUED` The actual positive ordinates form an unbounded discrete set. On that set, the function $\gamma$ is outside the linear span of $1,\gamma^2,\gamma^4$ and finitely many cosines from a fixed grid. Along an unbounded sequence of ordinates, divide successively by $\gamma^4$, $\gamma^2$, and $\gamma$ to rule out a linear identity. Thus some signed vector $q$ on finitely many ordinates annihilates those functions and has $\sum_\gamma\gamma q_\gamma\ne0$. Indeed, if every finite set admitted a linear representation of $\gamma$, take a finite evaluation matrix of maximal rank and add one row at a time. Every added row would satisfy the same linear identity on the full support. The fixed Gaussian law has strictly positive mass at each ordinate, so adding and subtracting a sufficiently small $\varepsilon q$ preserves positivity, total mass, the cosine readings, and both even moments. With original mean $\mu_1>0$, the absolute variance difference is $4\varepsilon\mu_1|\sum_\gamma\gamma q_\gamma|>0$.
+
+Now suppose that in every finite integer relation $\sum_i k_i\gamma_i=0$, the coefficient sum lies in $4\mathbb Z$. Choose $K\ge1$ and prescribe target phases $\pi/2-\gamma/K$ on the finite set $\gamma\le R=K^2$. The continuous Kronecker theorem describes the orbit closure by the phase vectors that satisfy all integer relations. The condition modulo $4$ puts these target phases in the closure. The positive-time orbit has the same closure, and recurrence on the compact torus permits arbitrarily large positive times. We can therefore choose $h$ before observing any readings so that $\cos(h\gamma)$ is within $K^{-4}$ of $\sin(\gamma/K)$ on this finite set.
+
+Use $KA_1$ and $K^2(1+A_2)/2$ to estimate the first and second moments, using $\cos^2 u=(1+\cos2u)/2$ for the second. The Taylor and phase errors on the finite set contribute at most $(1+\sqrt{M_2M_4}/6)K^{-2}$ and $(2+M_4/3)K^{-2}$. The tail probability is at most $M_4/R^4$, with first- and second-moment tails at most $M_4/R^3$ and $M_4/R^2$. Thus the tail adds at most $M_4/R^3+KM_4/R^4$ and $M_4/R^2+K^2M_4/R^4$ to the two errors. After clipping the mean and squaring it, the variance error is uniformly $O(K^{-2})$ across all allowed weights. For $K=2^{20}$, the bound is below $4.4\times10^{-8}$ provided the selected $h$ meets the finite-set tolerance. An error of at most $\eta$ in each of the two reports adds at most $(K^2/2+2\sqrt{M_2}K)\eta$ to the bound.
+
+For any fixed full-support Gaussian weights $p_\gamma>0$, let $S_v(h)=\sum_\gamma p_\gamma\sin(h\gamma)$. The same condition modulo $4$ lets the Kronecker theorem approximate the constant phase $\pi/2$ on any finite set. Taking the omitted mass to zero yields $\sup_{h>0}S_v(h)=1$. Conversely, for a relation violating the condition, let $d=\operatorname{dist}(\sum_i k_i,4\mathbb Z)>0$ and let $u_i\in[-\pi,\pi]$ be the principal residue of $h\gamma_i-\pi/2$. Then $|\sum_i k_i u_i|\ge\pi d/2$. The inequality $1-\cos u_i\ge2u_i^2/\pi^2$ and weighted Cauchy–Schwarz give, for every $h$,
+
+$$
+1-S_v(h)\ge\frac{d^2}{2\sum_i k_i^2/p_{\gamma_i}}>0.
+$$
+
+The condition modulo $4$ is thus equivalent to the sine component of the full-support Gaussian reading approaching $1$ arbitrarily closely. The [phase-support argument](#ou-app-li-two-axis-rank) gives at least three distinct phases for each $h>0$, implying $S_v(h)<1$. Continuity and $S_v(0)=0$ give a positive minimum of $1-S_v$ on every $[0,H]$. This bound is for the sine deficit. A relation violating the condition also falls short of establishing a positive variance error. For example, on the synthetic support $\{1,3\}$, the coefficient sum of $3\cdot1-3=0$ is $2$, but $h=\pi/3$ gives $A_1=3p/2-1$, recovering the mass $p$ at height $1$ and the variance exactly.
+
+`CERT` Take the book's eight ordinate intervals of radius $10^{-6}$. Write their centers as the integer vector $c$ in units of $10^{-6}$. Then $10^6|\sum_i k_i\gamma_i|\ge|k\cdot c|-\|k\|_1$. For vectors with $\|k\|_1\le17$ and coefficient sum indivisible by $4$, this integer lower bound has minimum $14$, excluding all $50{,}170{,}384$ such vectors. To replay, split $k$ into two groups of four and bin the right group by norm and coefficient sum modulo $4$. Sort each bin by its dot product with the corresponding part of $c$. For every left group, count every entry in each admissible bin and use binary search to find the dot product closest to the negative left dot product. Extending the norm bound to $18$ gives the vector $(-3,-2,-1,4,1,2,-4,1)$, whose interval $[-12,24]\times10^{-6}$ contains zero. The full-spectrum condition requires evidence beyond this finite table. [The eight input enclosures](https://github.com/the-omega-institute/trureturing-books/blob/6c7e8b2d7555bc553d444a4fb603d6e35acbc50a/books/omega-unification/en/appendix-a-transfer-spectrum.md#L321)
+
+::: {.problem #prob-ou-cosine-variance-budget title="Variance recovery on actual positive ordinates with finite time and precision"}
+Given $0<h\le H$ and error at most $\eta$ in each cosine report, how does the optimal worst-case variance error depend on $N,H,\eta$ for variable weights on the actual positive ordinates under the two raw moment bounds? The full-spectrum condition modulo $4$ would give a zero infimum of the worst-case error over unrestricted spacings with two exact readings. [Research question on orthogonal axes and preparations with common marginals](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290611564)
+:::
+
+### Moment bounds for the fixed Gaussian window {#ou-app-cosine-gaussian-moments}
+
+`ARGUED` At $v=1/64$ write $Z_r=\sum_{\gamma>0}n_\gamma\gamma^r e^{-\gamma^2/128}$ for $r=0,2,4$. Classical RH supplies the location $1/2+i\gamma$. Grouping adjacent terms of the alternating eta series in positive pairs gives $\zeta(1/2)\ne0$. For the even test function $f_r(x)=x^re^{-x^2/128}$, use the transform $\widehat f_r(u)=\int_{\mathbb R} f_r(x)e^{-iux}\,dx$. The Guinand–Weil explicit formula for this Gaussian test gives
+
+$$
+\begin{aligned}
+Z_r &= f_r(i/2)+\frac{1}{2\pi}\int_0^\infty
+       f_r(x)\bigl(\operatorname{Re}\psi(1/4+ix/2)-\log\pi\bigr)\,dx\\
+    &\quad-\frac{1}{2\pi}\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\widehat f_r(\log n),
+\end{aligned}
+$$
+
+where $\psi=\Gamma'/\Gamma$. Setting $r=0$ and multiplying the test by $\cos(tx)$ gives the half-spectrum sum $Z_0(t)=\sum_{\gamma>0}n_\gamma e^{-\gamma^2/128}\cos(t\gamma)$, with $Z_0(0)=Z_0$. The chapter subtracts the full-spectrum pole and gamma terms from the prime reading, giving the residual $R_v(t)=-2Z_0(t)$. At $t=0$ it is approximately $-0.50022771753570884$. The factor $-2$ cancels in the normalized readings $A_j=R_v(jh)/R_v(0)=Z_0(jh)/Z_0(0)$. The Gaussian window's second and fourth moments are $Z_2/Z_0$ and $Z_4/Z_0$. [@thm-ou-ch03-imported-rh] · [Guinand–Weil explicit formula, Proposition 5](https://doi.org/10.1007/s00209-021-02820-9)
+
+`CERT` For the replay, enumerate $p^\ell\le4096$ and use the trapezoidal sum on $[0,96]$ with spacing $1/64$, evaluating $\psi$ in 180-bit Arb arithmetic. The transforms are $\sqrt{128\pi}\,e^{-32u^2}$ times $1$, $64-(64u)^2$, and $(64u)^4-384(64u)^2+3\cdot64^2$, respectively. Continue the real part of the gamma term to the average of $\psi(1/4\pm ix/2)$ in the strip $|\operatorname{Im}x|\le1/4$. The series for $\psi$ bounds the modulus of this average minus $\log\pi$ by $14+|\operatorname{Re}x|$. The sum of the absolute integrals along the two strip boundaries is below $10^{10}$ for each integrand, giving an infinite trapezoidal error at most $10^{10}/(e^{32\pi}-1)$. For the omitted real-axis nodes and the half weight at the last node, the decreasing envelope $(14+x)x^4e^{-x^2/128}$ gives a half-line error below $10^{-21}$ by its tail integral and first term. Shifting the transform integral down by $16i$ gives $|\widehat f_r(u)|\le10^9e^{-16u}$ for $u\ge0$. Bound the prime-power tail by $10^9\int_{4096}^\infty(\log x)x^{-33/2}\,dx<10^{-45}$. Enlarging each $Z_r$ enclosure by $10^{-18}$ covers these errors and gives $0.2501138587678544<Z_0<0.2501138587678545$, $246.2171069434733<Z_2/Z_0<246.2171069434734$, and $73652.251473549440<Z_4/Z_0<73652.251473549442$. [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/) · [Infinite trapezoidal rule on the real line, Theorem 5.1](https://doi.org/10.1137/130932132)
 
 ## Zero Heights for Individual Native Words {#ou-s3-native-single-word-zero-height-proof}
 

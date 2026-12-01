@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "32953274aecf7f651daafa63db9d0ed7184fd783",
-  "pinned_at": "2026-12-01T07:48:13Z",
+  "commit": "604ffb5035568927f89131341c57e54017fc93df",
+  "pinned_at": "2026-12-01T09:32:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15211,6 +15211,39 @@
       "axioms": [
         "Classical.choice",
         "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/IntegralClockGap.mixed_gram_ratio_gap": {
+      "module": "D5/S3/Quantum/AURICOmega/IntegralClockGap",
+      "name": "D5.S3.Quantum.AURICOmega.IntegralClockGap.mixed_gram_ratio_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:6c838899056a71c4f92803ab92524e6f1ba0f4cb57a248edeb4b17cb494f1698",
+      "line": 103,
+      "signature": "public theorem mixed_gram_ratio_gap (n u v w : Nat) (hu : Nat.le u n.succ.succ) (hv : Nat.le v n.succ.succ) (hne : Not (Eq (u.mul v) (n.succ.succ.succ.mul w))) : let N",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/IntegralClockGap.mixed_gram_ratio_gap_eq_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/IntegralClockGap",
+      "name": "D5.S3.Quantum.AURICOmega.IntegralClockGap.mixed_gram_ratio_gap_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:6c838899056a71c4f92803ab92524e6f1ba0f4cb57a248edeb4b17cb494f1698",
+      "line": 127,
+      "signature": "public theorem mixed_gram_ratio_gap_eq_iff (n u v w : Nat) (hu : Nat.le u n.succ.succ) (hv : Nat.le v n.succ.succ) : let N",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/IntegralClockGap.mixed_gram_ratio_gap_eq_iff_overlaps": {
+      "module": "D5/S3/Quantum/AURICOmega/IntegralClockGap",
+      "name": "D5.S3.Quantum.AURICOmega.IntegralClockGap.mixed_gram_ratio_gap_eq_iff_overlaps",
+      "kind": "theorem",
+      "statement_id": "sha256:6c838899056a71c4f92803ab92524e6f1ba0f4cb57a248edeb4b17cb494f1698",
+      "line": 214,
+      "signature": "public theorem mixed_gram_ratio_gap_eq_iff_overlaps (n u v w : Nat) (hu : Nat.le u n.succ.succ) (hv : Nat.le v n.succ.succ) : let N",
+      "axioms": [
         "propext"
       ]
     },
@@ -30442,6 +30475,14 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Weil/Analytic/NymanRieszHalflineRate.halfline_rate_fixed_damping": {
+      "module": "D5/S3/Weil/Analytic/NymanRieszHalflineRate",
+      "name": "D5.S3.Weil.Analytic.NymanRieszHalflineRate.halfline_rate_fixed_damping",
+      "kind": "theorem",
+      "statement_id": "sha256:c821397061fa91bf9ae1fc0c12126f3d653d193cdc31d48536be43f50364b6c8",
+      "line": 422,
+      "signature": "theorem halfline_rate_fixed_damping {e b : ℝ} (he : e ≤ 1 / 4) (hb : 0 < b) (hbe : b < e) : MemLp (infinite e) 2 positiveMeasure ∧ ∃ K : ℝ, 0 < K ∧ ∀ X : ℝ, 0 < X → MemLp (weighted e X) 2 positiveMeasure ∧ Integrable (fun x => ‖infinite e x - weighted e X x‖ ^ 2) positiveMeasure ∧ (∫ x in Ioi (0 : ℝ), ‖infinite e x - weighted e X x‖ ^ 2) ≤ K * X ^ (-2 * b)"
     },
     "D5/S3/Weil/Analytic/NymanZetaReflectionBound.zeta_reflection_norm_le": {
       "module": "D5/S3/Weil/Analytic/NymanZetaReflectionBound",
