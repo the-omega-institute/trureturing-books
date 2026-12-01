@@ -2,6 +2,7 @@
 """Replay the integer certificates for six registered rotation traces."""
 
 from itertools import combinations, product
+from math import gcd
 
 
 NATIVE = tuple(
@@ -42,15 +43,7 @@ def multiply(left, right):
     )
 
 
-def replay():
-    gi = (-7, 24, 0, 0)
-    gj = (-7, 0, 24, 0)
-    gk = (-7, 0, 0, 24)
-    references = (
-        (1, 0, 0, 0), (0, 1, 0, 0), (1, -1, -1, 1), (1, -1, 1, 1),
-        multiply(gi, gj), multiply(gi, gk),
-    )
-    assert references[-2:] == ((49, -168, -168, 576), (49, -168, -576, -168))
+def check_six(references):
     determinants = [dot(normal(rows[:3]), rows[3]) for rows in combinations(references, 4)]
     assert len(determinants) == 15 and all(determinants)
 
@@ -63,6 +56,19 @@ def replay():
             normal(tuple(references[i] for i in second)),
         ))
     assert len(products) == 10 and all(products)
+    return determinants, products
+
+
+def replay():
+    gi = (-7, 24, 0, 0)
+    gj = (-7, 0, 24, 0)
+    gk = (-7, 0, 0, 24)
+    references = (
+        (1, 0, 0, 0), (0, 1, 0, 0), (1, -1, -1, 1), (1, -1, 1, 1),
+        multiply(gi, gj), multiply(gi, gk),
+    )
+    assert references[-2:] == ((49, -168, -168, 576), (49, -168, -576, -168))
+    determinants, products = check_six(references)
     print("Nonzero four-row determinants:", determinants)
     print("Nonzero complementary triple normal products:", products)
 
@@ -86,5 +92,45 @@ def replay():
     print("Remaining five-native subsets with an orthogonal split:", orthogonal)
 
 
+def primitive_word(word):
+    coordinates = {
+        axis: tuple(int(i == axis) for i in range(3))
+        for axis in range(3)
+    }
+    value = (1, 0, 0, 0)
+    for sign, axis in word:
+        signed_letter = (-7, *(sign * 24 * entry for entry in coordinates[axis]))
+        value = multiply(value, signed_letter)
+    divisor = gcd(*value)
+    sign = 1 if value[0] > 0 else -1
+    return tuple(sign * entry // divisor for entry in value)
+
+
+def replay_corruption():
+    words = (
+        ((-1, 0), (-1, 1)),
+        ((-1, 0), (-1, 2)),
+        ((-1, 0), (+1, 1), (-1, 2)),
+        ((-1, 2), (-1, 0), (+1, 2)),
+    )
+    connectors = tuple(map(primitive_word, words))
+    assert connectors == (
+        (49, 168, 168, 576), (49, 168, -576, 168),
+        (14167, -2856, -5208, -2856), (4375, -12648, 8064, 0),
+    )
+    references = (
+        (1, 0, 0, 0), (0, 1, 0, 0),
+        (1, -1, -1, 1), (1, -1, 1, 1),
+        *connectors,
+    )
+    checked = 0
+    for subset in combinations(references, 6):
+        check_six(subset)
+        checked += 1
+    assert checked == 28
+    print("Six-reference subsets surviving one arbitrary corrupted report:", checked)
+
+
 if __name__ == "__main__":
     replay()
+    replay_corruption()
