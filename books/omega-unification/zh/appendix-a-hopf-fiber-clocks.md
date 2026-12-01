@@ -235,6 +235,47 @@ $$
 
 在初始基点，原来 $d\ell=0$，新的 $d\ell=-2c\,ds/R$。这一差异有独立读数：在 $(R/8,0)$ 走完一整圈纤维，周长与初始纤维周长之比从一变为 $1/(1+c/4)$。因此这组有限的直角及镜像路径，即使记录全程速率与闭路相位，仍容许不同的纤维长度梯度。直接改变基点测量纤维周长可以区分它们。
 
+## 同一球面报告怎样选坐标标架和探针？ {#ou-fiber-antipodal-optimal-observation}
+
+### 对径报告的最优三坐标标架 {#ou-fiber-antipodal-optimal-frame}
+
+取对径方向 $n,-n$ 的两个球冠，半径为 $\alpha-t,\pi-\alpha-t$。写 $s=\sin\alpha$。使用等误差单位，且 $\sin t\le1/\sqrt3$ 时，固定标架的盒距除以 $2\sin t$ 等于 $s/h_*(n,s)$，其中 $h_*$ 是立方盒上满足 $0\le n\cdot w\le s\|w\|_2$ 的最大高度。 [固定标架的精确距离](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295924532)
+
+固定 $0\le h\le1$，各标架的盒切片都有顶点。若 $M_n(h)$ 是切片上的最大平方长度，则 $R_n(h)=\sqrt{M_n(h)-2}$ 是顶点未饱和坐标的最大绝对值。取所有标架的最小值，得到
+
+$$
+R_{\min}(h)=\min\{h,\ |\sqrt2h-1|,\ R_{\rm body}(h)\},
+\qquad
+R_{\rm body}(h)=
+\begin{cases}
+\sqrt3h,&h\le1/\sqrt3,\\
+2-\sqrt3h,&h\ge1/\sqrt3.
+\end{cases}
+$$
+
+三个候选分别由坐标轴、面对角、体对角实现。检验全局下界时，把 $n$ 的坐标符号和次序固定为 $a\ge b\ge c\ge0$。若切片经过盒角，$R_n(h)=1$。其余情况按高于切片的盒角数分类。若有一个，平行于第三坐标的交边给出 $R_n(h)\ge2-\sqrt3h$。若有两个，穿过切片的横向盒边给出 $(1-R_n(h))/\sqrt2\le h\le(1+R_n(h))/\sqrt2$。若有三个或四个，平行于第一坐标的交边给出 $R_n(h)\ge h$。 [交边不等式与退化切片](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296531560)
+
+令 $F(h)=h/\sqrt{2+R_{\min}(h)^2}$。三个候选标架的高度与最长长度之比均严格增加，所以 $F$ 也严格增加。取 $h_s$ 为 $F(h_s)=s$ 的解，若 $s>F(1)$ 则取 $h_s=1$。每个标架都在高度 $h_s$ 取得一个锥内盒点，选对称标架则其最大高度恰为 $h_s$。因此最佳盒距为 $2s\sin t/h_s$。随 $s$ 增加，依次可选坐标轴、面对角、体对角、坐标轴。切换值为 $F(\sqrt2-1)$、$F(3/(\sqrt3+\sqrt2))$ 和 $F(1)$。在切换值处两侧的标架均取等。面对角的全角域公式另由允许弦长的两端比较得到。 [面对角全角域](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296481758)
+
+### 同钟太极路径的最优探针倾角 {#ou-fiber-taiji-optimal-probe-tilt}
+
+`MODEL` 《量子几何》§38.18 中，内 S 弧与外半圆等长，同速时钟量相同。以经典 RH 提供凯莱单位模，并取该节的霍普夫联络，两个终点旋子相差右乘 $-i$。按序右乘 $\bar g_1,\bar g_2$ 即实现，因为 $g_2g_1=i$。读出 $i$ 方向时两端同报，读出 $j$ 方向时两端对径。令 $n=H_j(q)$、$l=H_i(q)$。同一探针从 $j$ 朝 $i$ 转过 $\lambda\nu/2$，得到两个名义方向 $\pm n\cos(\lambda\nu/2)+l\sin(\lambda\nu/2)$。保持两个制备半径 $\alpha-\nu/2,\pi-\alpha-\nu/2$ 不变，其中 $0\le\lambda<1$。 [两路径与两门实现](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264712398)
+
+在 $C=\{p_0\in S^2:n\cdot p_0=\cos\alpha\}$ 中取极限接触点，令 $H(p_0)=\max\{n\cdot w:p_0\cdot w=0,\|w\|_\infty\le1\}$。完整盒距的一次系数为
+
+$$
+\lim_{\nu\downarrow0}\frac{D_3(\nu,\lambda)}{\nu}
+=\min_{p_0\in C}\frac{s-\lambda l\cdot p_0}{H(p_0)}.
+$$
+
+两球冠约束给出沿 $n$ 的这个首阶间隙，单位球约束要求相近报告的差为切向。沿最优切向按相反方向移动两份报告，位移尺度为 $\nu$。归一化并让角约束的余量趋零，便可达到此系数。若只取含 $n,l$ 的两个平面坐标，首阶系数是 $(1-\lambda)s/\|n\|_1$。在投影接触弦的内点沿 $n$ 的坐标符号移两份报告，再取内点趋向弦端，即可达成。 [固定角预算的上下界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296639991)
+
+一个可解的标架取 $n=(a,b,0)$、$l=(b,-a,0)$，$a>b>0$ 且 $a^2+b^2=1$。若 $\tan\alpha\le\min(b/a,(a-b)/\sqrt{1+(a+b)^2})$ 且 $0<\alpha<\pi/2$，完整系数的唯一最优值在 $\lambda_*=sb/(a\cos\alpha)$ 达到。写接触点为 $p_0=n\cos\alpha+s(xl+y e_3)$，则 $x^2+y^2=1$。消去切向盒向量的第一坐标，另外两个坐标可取完整的单位盒。令 $A=a\cos\alpha,B=sb,u=|x|$，对 $x$ 的符号取小值，得分子 $A-|B-A\lambda|u-B\lambda u^2$，分母为 $u+a\sqrt{1-u^2}$。最优 $u>0$。该分子逐点严格增加至 $\lambda=B/A$，随后严格减小，因此完整系数亦然。
+
+例如 $a=4/5,b=3/5,s=4/(5\sqrt{177})$ 时，$\lambda_*=3/\sqrt{4409}\approx0.04518$。从零开始增加倾角时，完整三坐标的系数上升，两个平面坐标的系数下降。两种报告都使用同一角预算。 [唯一最优值与算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296701999)
+
+只许共同原生门字时，读出的探针是 $\bar B jB$，其中 $B$ 为右 Hurwitz 因子。它只取带符号坐标轴，而左因子的伴随保持等误差盒。由此探针给出同报或对径。若另有原生标定使 $q$ 本身为 Hurwitz 单位，最佳原生标架为轴向。以 $s=1/2$ 为例，其系数是 $\sqrt6/4$。可另选几何标架时，面对角的全局最优系数是 $1/\sqrt2$。中间倾角需独立的探针标定。 [共同原生门字的换轴范围](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296867001)
+
 ## 用原生门串实现连续纤维相位 {#ou-fiber-phase-native-word-readouts}
 
 `MODEL` 对于 $0\le a\le\pi/2$，$64$ 个原生门能以多大精度实现连续纤维相位 $T_a(q)=q(\cos a+i\sin a)$？允许任意长的门串，用带符号旋子上的实算子范数衡量误差。最佳单一门串的误差为 $2\sin(\min(a,\pi/2-a)/2)$。输入 $1$ 时，每串门输出一个赫尔维茨单位元。这 $24$ 个单位元分为 $8$ 个带符号的坐标单位元 $\{\pm1,\pm i,\pm j,\pm k\}$ 和 $16$ 个半整单位元 $(\pm1\pm i\pm j\pm k)/2$，后式的四个符号独立选取。全部 $24$ 个可能输出与 $\cos a+i\sin a$ 的内积至多为 $\max(\cos a,\sin a)$。当 $0\le a\le\pi/4$ 时，恒等变换使误差最小。当 $\pi/4\le a\le\pi/2$ 时，右乘 $i$ 使误差最小。在 $a=\pi/4$ 处，两者在每个单位旋子上的误差都是 $2\sin(\pi/8)$。依次施加门 $1$ 和 $330$ 即实现右乘 $i$。
