@@ -332,6 +332,65 @@ $$
 
 其中二次项来自恰有两位相异。源相位参考的最优中心割相对完整校准损失 $4s^2\sum_{p<q}\lambda_p\lambda_q+O(s^3)$，故只读前向词相对中心割再损失同样的量。这些系数取自折叠 Haar 校准。有限零点窗的误差由前文另用经典 RH 估计。[完整校准与有限窗估计](#ou-poisson-word-height-sign-calibration)
 
+### 折叠格的转移谱与小偏移的最优奇偶编码 {#ou-poisson-word-folded-bin-spectrum}
+
+`ARGUED` 在六个独立 Haar 相位下，沿用等符号先验、只读 $V_+$ 的编码器和可见源词 $U$ 的判决器。取深度 $d\ge1$、$n=2^{d+1}$、$N=n/2$。先对 $U$ 平均，则 $V_+$ 的每个折叠坐标均匀取 $0,\ldots,N-1$。固定素数 $p$，从正向相位退到负向相位要走 $2n\lambda_p s=a_p+\beta_p$ 个原格，其中 $a_p$ 为整数、$0\le\beta_p<1$。给定正向折叠格 $u$，两个原格 $u,n-1-u$ 等可能，格内位置均匀。平移后分别有比例 $1-\beta_p,\beta_p$ 的位置退过 $a_p,a_p+1$ 格。将 $k$ 先模 $n$ 化到 $0,\ldots,n-1$，再取 $b(k)=\min(k,n-1-k)$。两块原格互为镜像，故条件转移算子为
+
+$$
+A_j h(u)=\tfrac12[h(b(u+j))+h(b(u-j))],\qquad
+K_p=(1-\beta_p)A_{a_p}+\beta_p A_{a_p+1}.
+$$
+
+在端点，$b(-1)=0$、$b(N)=N-1$，越过折返点仍可读到原格。将 $\phi_\ell(u)=\cos(2\pi\ell(u+1/2)/n)$ 按 $b$ 延拓，得到原来的周期余弦。由余弦加法公式，$A_j\phi_\ell=\cos(2\pi\ell j/n)\phi_\ell$。圆周傅里叶正交性给出折叠格上的 $N$ 个正交基函数（DCT-II），其中 $0\le\ell<N$。由独立性，整词算子 $K=\bigotimes_p K_p$ 的特征值是各坐标特征值的乘积。在所有模态指标上取最小值得
+
+$$
+\begin{aligned}
+\eta_{p,\ell}&=(1-\beta_p)\cos(2\pi\ell a_p/n)+\beta_p\cos(2\pi\ell(a_p+1)/n),\\
+\mu_{\boldsymbol\ell}&=\prod_p\eta_{p,\ell_p},\qquad m=\min_{\boldsymbol\ell}\mu_{\boldsymbol\ell}.
+\end{aligned}
+$$
+
+在均匀词的内积下，$\langle f,Kf\rangle=\mathbb E[f(V_+)f(V_-)]$。由前一节的判决规则，确定性符号编码 $f$ 的成功率为 $(3-\langle f,Kf\rangle)/4$。因 $\|f\|=1$，有 $P_{\rm word}\le(3-m)/4$，取等当且仅当最低特征空间含有逐点取值为 $\pm1$ 的函数。私有随机信道是确定性编码表的混合，贝叶斯成功率的凸性给出同一最优值。当 $d\ge2$、各 $a_p=0$ 且 $0<\beta_p<1/2$ 时，每个坐标的特征值均为正且随 $\ell$ 严格递减。唯一最低模态在各坐标都取 $\ell=N-1$，而 $|\phi_{N-1}(u)|=|\sin(\pi(u+1/2)/N)|$ 随格而变。它的乘积无法缩放为符号编码，故上界严格。[前向词的判决规则](#ou-poisson-word-forward-two-label-spectrum)
+
+现在设各 $a_p=0$、$0<\beta_p<1$。每个改变的坐标只走一条邻边。记改变数为 $J$，格编号的总奇偶性为 $P(u)=(-1)^{\sum_p u_p}$，置 $g=fP$。割权 $C(f)=\Pr[f(V_+)\ne f(V_-)]$ 满足
+
+$$
+C(f)-C(P)=\mathbb E\!\left[(-1)^J\mathbf 1_{\{g(V_+)\ne g(V_-)\}}\right].
+$$
+
+从 $V_+$ 出发，依固定次序把坐标换成 $V_-$ 的值。若 $J$ 为偶数而两端的 $g$ 不同，路径至少跨过一条使 $g$ 变号的边。固定这样一条沿坐标 $i$ 的有向边，其余坐标在该步的值记为 $x_j$。坐标 $i$ 走指定方向的质量为 $\beta_i/(2N)$。记 $\deg(x)$ 为格的邻格数（端点为一，内部为二）。其余坐标 $j$ 在指定端取 $x$ 且发生改变的质量为 $c_j(x)=\beta_j\deg(x)/(2N)$，保持的质量为 $h_j(x)=1/N-c_j(x)$。每条邻边的两个方向等重，故无论该步取的是起点值还是终点值，这两个质量都适用。
+
+只改变 $i$ 给该边带来的损失为 $w=\beta_i\prod_{j\ne i}h_j(x_j)/(2N)>0$。偶数步路径要经过该边，还须有奇数个其他坐标改变。按独立性，这些路径的总质量除以 $w$，恰为在奇数子集上求和的 $\prod_{j\in S}c_j(x_j)/h_j(x_j)$。令 $t_j=\max_x c_j(x)/h_j(x)$，则 $N\ge3$ 时 $t_j=\beta_j/(1-\beta_j)$，$N=2$ 时 $t_j=\beta_j/(2-\beta_j)$。因此一个充分条件是对每个 $i$ 都有
+
+$$
+\sum_{\substack{S\subseteq\{j:j\ne i\}\\ |S|\ {\rm odd}}}\prod_{j\in S}t_j<1.
+$$
+
+若 $g$ 非常数，格点图的连通性保证至少有一条边使它变号。在所有这样的有向边上求和，单步损失便严格大于偶数步增益。故最优编码只有 $\pm P$。任何一行随机的私有信道都会混入两张只差一行的表，两张不可能同时最优。例如 $0<s<1/(14n\max_p\lambda_p)$ 就足够，此时五个其他坐标各有 $t_j\le1/6$，奇数子集之和至多为 $5/6+10/6^3+1/6^5<1$。
+
+各坐标独立地以概率 $\rho_p=\beta_p(1-1/N)=2(n-2)\lambda_p s$ 改变。完整校准在 $J>0$ 时区分两词，奇偶编码在 $J$ 为奇数时区分两词。在奇偶编码最优的区间内，两者成功率之差恰为正偶数次改变的概率的一半。固定深度并令 $s\downarrow0$，恰有两个坐标改变给出首项
+
+$$
+P_{\rm full}-P_{\rm word}=\tfrac12\Pr[J\in\{2,4,6\}]
+=2(n-2)^2s^2\sum_{p<q}\lambda_p\lambda_q+O_d(s^3).
+$$
+
+直接读取源相位时，偏移充分小则每个源词的中心割都最优。源格的平均邻格数为 $2-2/N$，故前文的 $e_p$ 对源格平均为 $\bar e_p=(n-2)\lambda_p s$。源格独立，故对中心割损失取平均得 $P_{\rm full}-P_{\rm phase}=[1-2\prod_p(1-\bar e_p)+\prod_p(1-2\bar e_p)]/2$。其二次项系数恰为只读前向词时的一半。[源相位中心割](#ou-poisson-word-height-reference-two-label-cut)
+
+深度至少为二时，谱上界的差距从一次项开始。令 $r=2(1-1/N)$、$h=1+\cos(\pi/N)$。在上述显式区间内，奇偶编码的相关为 $\prod_p(1-r\beta_p)$，而 $m=\prod_p(1-h\beta_p)$。两者给出
+
+$$
+\begin{aligned}
+\frac{3-m}{4}-P_{\rm word}
+&=\tfrac14\left[\prod_p(1-r\beta_p)-\prod_p(1-h\beta_p)\right]\\
+&=\tfrac14(h-r)\sum_p\beta_p+O_d(s^2).
+\end{aligned}
+$$
+
+当 $d\ge2$ 时，余弦在 $[0,\pi/2]$ 上严格凹，故 $h>r$。[谱上界的差距](https://github.com/the-omega-institute/trureturing-books/issues/4755#issuecomment-7295658025)
+
+以上等式均取乘积 Haar 律。有限零点窗另用基于经典 RH 的三词联合律估计。在任一相位律下，把源相位标签按三词取条件分布即可重现原报告。因此两种相位律可在同一组规则上求最优。每个固定规则在三词上的成功收益取值于 $[0,1]$，故联合律的总变差误差 $\epsilon$ 至多使每个最优值改变 $\epsilon$。分辨二次项只需 $\epsilon=o((n-2)^2s^2)$。[有限窗校准](#ou-poisson-word-height-sign-calibration)
+
 ### 用对称读数检验整词稳定性 {#ou-poisson-word-symmetric-stability}
 
 `ARGUED` 比较 $\gamma-h$、$\gamma$ 和 $\gamma+h$ 的三个门词。对单个相位偏移 $s$，令 $r=\operatorname{dist}(s,\mathbb Z)$。三个读数的 Haar 一致率为
