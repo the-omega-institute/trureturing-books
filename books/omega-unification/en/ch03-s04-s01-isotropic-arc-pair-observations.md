@@ -77,6 +77,10 @@ $$
 $$
 With one continuation, the Frobenius norm of the difference of the matrices is exactly $\sin^2d/2$ times that of the incoming projectors. With two continuations at the blind angle above, $B^2=2A^2$ and this gain drops to zero.
 
+`ARGUED` For a mixture of incoming lines, the blind setting can erase a difference in the entire final position law. Choose a unit analyzer $n\in v^\perp$ and take the two line densities $1\pm P_2(n\cdot t)$ relative to uniform area, where $P_2(z)=(3z^2-1)/2$. The latitude average multiplies this degree-two component by $P_2$ at its latitude. The two successive latitudes are $0$ and $A/\sqrt{A^2+B^2}=1/\sqrt3$, so both preparations have a uniform final direction $X/\|X\|$.
+
+Read the unit tangent $U$ at the final endpoint $V$ and form the projector $Q=VV^{\mathsf T}+UU^{\mathsf T}$. The last arc rotates within its plane, so $Qv=\cos^2d\,v+\cos d\sin d\,E$. This vector recovers $E$ without a midway shutter. An operator norm error at most $\eta$ in $Q$ gives a Euclidean error at most $\eta/(\cos d\sin d)$ in the recovered vector. For the two preparations above, the population means of $P_2(n\cdot E)$ are $-1/10$ and $1/10$. The full plane law recovers any unoriented incoming line law because the first circle average has a nonzero multiplier $P_{2m}(0)=(-1)^m4^{-m}\binom{2m}{m}$ on each even spherical-harmonic degree.
+
 A fourth-degree reading recovers the incoming line (`ARGUED`). Put $r_*^2=A^2+B^2$ and $P_4(z)=(35z^4-30z^2+3)/8$. On the unit probe sphere in $v^\perp$ record $F_t(n)=3r_*^4\mathbb E[P_4(n\cdot X/r_*)]$. Averaging on the two circles contributes factors $P_4(A/r_*)$ and $P_4(0)$ in turn, since the second and fourth cosine moments on a circle are $1/2$ and $3/8$. At the blind angle this gives $F_t(n)=K\,3P_4(n\cdot t)$, with $K=-7r_*^4/48$. In $L^2$ for normalized area, the two unit kernels $3P_4(n\cdot t)$ and $3P_4(n\cdot s)$ have inner product $P_4(t\cdot s)$. The same latitude average followed by polar integration gives this identity. The exact forward gain between distinct incoming lines is therefore
 $$
 \frac{\|F_t-F_s\|_2}{\|P_t-P_s\|_{\rm F}}
