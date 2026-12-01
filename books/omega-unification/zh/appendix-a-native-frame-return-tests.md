@@ -319,6 +319,24 @@ $$
 
 `CERT` 固定 $a=(16,21,12)/29$ 时，改用无量纲算子误差 $\Delta=\lVert R_bR_a-T\rVert_{\mathrm{op}}=2\sin(\delta/2)$。其下确界满足 $\Delta_*^2=2-41\sqrt{1683}/841$。使 $\Delta\le2\Delta_*$ 的第二轴最小高度为 $1477$，在该高度唯一达标的是 $(181,-1332,612)/1477$。复算由 $g=(5,-37,17)$ 给出 $\Delta^2=4-(41+g\cdot b)^2/1682$，使用有理区间把达标轴限制在距 $g/\sqrt{1683}$ 小于 $1/400$ 的球冠，再逐分母检验整平方与误差门槛。这里固定第一轴并使用算子范数。空间角换算成历时还须指定钟律。 [公开的定向筛法、整数门槛与见证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301577583)
 
+### 保留全部卦门对称，有限次检验还能决定全局平坦性吗？ {#ou-app-native-finite-frame-symmetry}
+
+`ARGUED` [单三角形判据](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias)使用了**所有**左右平移下的不变性。如果只要求 §38.18 的有限原生门群对称，则任何有限条指定的大圆弧都允许一个解析反例。令 $\mathcal P$ 为这些弧所在的二维线性平面及其全部原生门像组成的有限集。在单位旋量球上定义
+
+$$
+f(q)=c\prod_{P\in\mathcal P}\|\operatorname{pr}_{P^\perp}q\|^2 .
+$$
+
+每个原生门正交地置换这些平面，故 $f$ 在门群下不变。它沿所有测试弧为零，而有限个真平面不能覆盖整个球，所以可选 $c>0$ 使 $\max f=M$，其中 $M>1$ 任取。
+
+在左平移坐标中，给平坦联络 $\nabla^0$ 加上双线性张量 $f(q)[X,Y]$，得到 $\nabla^f$。每个双侧旋转对左坐标施加同一个保括号旋转，因此全部原生门仍保持该联络。叉积形式的附加项保持度量，并因 $[X,X]=0$ 而保留所有带原参数的大圆测地线。沿预先选择的每一条弧，$\nabla^f$ 的标架输运与 $\nabla^0$ 逐点相同。对左不变场，其曲率却为
+
+$$
+R^f(X,Y)Z=(Xf)[Y,Z]-(Yf)[X,Z]+f(f-1)[[X,Y],Z].
+$$
+
+在 $f=M$ 的最大点前两项消失，后一项的系数是 $M(M-1)$，可任意大。故即使给出所有原生门的对称、相同的大圆速率、相同的对数钟及有限次理想标架检验，仍须另外约束联络的空间变化，才可从这些局部观测推出全局平坦性。
+
 ## 实旋子射线上的标定 {#ou-return-real-spinor-ray-calibration}
 
 `ARGUED` 若探测器只能比较实旋子射线 $[q]=\{q,-q\}$，哪些制备可以检验双侧标架？采用[原生门标定的三条混合四门回路](appendix-a-native-gate-calibration-and-clocks.md#ou-protocol-four-body-diagonals)及其[第四条体对角线回路与双侧反演式](appendix-a-native-frame-return-tests.md#ou-native-four-word-bilateral-bound)。所有负分量门共用同一个双侧坐标变换，正分量门沿用参考标定。取三个独立标定的初态
