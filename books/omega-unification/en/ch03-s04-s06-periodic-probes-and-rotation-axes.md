@@ -361,6 +361,23 @@ Choose the rational starting coordinate $A=qe^{-\tau}=q(4q-1)/(4q+1)$. Then $q-1
 
 `ARGUED` Transport can be compared on the same preparations by replaying the oriented loop from the common base, along the broken route and back along the direct route. Within each fixed preparation every replay acts about the same tangent-frame axis. The round Levi-Civita angle per replay is the spherical excess $\alpha=2\arctan x$ of the equal-leg right triangle. Hence the accumulated angle $M\alpha$ tends to $S/2$, using $\alpha/\tau\to1$. The restriction on $S$ keeps that limit inside the principal-angle interval. For the reference Hopf connection and orientation of the linked calculation, the loop integral is $J=(2/3)\ell^3+O(\ell^5)$. Since $\tau\sim\ell^2/2$, the accumulated integral $MJ$ tends to zero. The acquisition time $S$ is measured separately along each route in the comparison. The additional return arc belongs to the separate loop-transport measurement. This family gives the endpoint, elapsed time, two counting protocols and two transports for the same sequence of shrinking native corners.
 
+`ARGUED` What changes if the instrument counts only primes? Set $Q_A(t)=\sum_{A<p\le B}(\log p)/p$ where $B=Ae^t$. The contribution of higher powers has an expansion uniform in $B\ge A$ as $A\to\infty$,
+$$
+P_A(t)-Q_A(t)=A^{-1/2}-B^{-1/2}
++\tfrac12(A^{-2/3}-B^{-2/3})+O(A^{-3/4}\log^2 A).
+$$
+In particular, for fixed $t>0$, $\sqrt A(P_A(t)-Q_A(t))\to1-e^{-t/2}$. Both carried counters have the same smooth time limit. Their leading difference measures the prime squares.
+
+Indeed $\theta(y)=\sum_{p\le y}\log p=y+O(\sqrt y\log^2y)$. This follows from the frozen estimate for $\psi$ above, since primes $p\le\sqrt y$ each contribute at most $\log y$ to $\psi(y)-\theta(y)$. For $k=2,3$, summation by parts gives
+$$
+\sum_{p>y}\frac{\log p}{p^k}
+=-\frac{\theta(y)}{y^k}+k\int_y^\infty\frac{\theta(v)}{v^{k+1}}\,dv
+=\frac{y^{1-k}}{k-1}+O(y^{1/2-k}\log^2 y).
+$$
+Take $y=A^{1/k}$. For $k\ge4$, sum over all exponents first. Each prime $p\le A^{1/4}$ contributes at most $2\log p/A$ from powers above $A$. Above $A^{1/4}$ each prime contributes at most $2\log p/p^4$. Summing these bounds over integers gives $O(A^{-3/4}\log A)$. Subtract the tail at $B$ from the tail at $A$ to obtain the window expansion, with the error uniform for $B\ge A$.
+
+At the native junction $q=4^m$ above, the prime-only counter gives zero on every individually reset arc because the only integer it could record is composite. A junction centered at a genuine prime can instead greatly amplify the reset reading. Let $p$ increase through primes, take $A=p-1/2$ and give each exposure time $t=\log(p/A)$. Its window contains just $p$. With $N=\lfloor S/t\rfloor$ and $S>0$ fixed, the reset total is $N\log p/p\sim2S\log p$, whereas the continuously carried total tends to $S$. This latter construction uses freely chosen exposure times. It quantifies the difference between a smooth count over a carried window and repeatedly reading a single prime.
+
 For the unmodified loss $D$, the first prime gives a sharp local maximum at $s=\log2$. The smooth solution gives $4.87136<D'(\log2-)<4.87137$. Subtracting $\log2/(2Z\sqrt2)$ gives $-5.73947<D'(\log2+)<-5.73945$. Both one-sided slopes were enclosed with $200$-bit interval arithmetic. The smooth local maximum already found before $\log2$ and this prime-power maximum have different signatures in a delay scan.
 
 `CERT` The positive excess before the first prime can change sign when the gain is increased. Keep the same two native half-turn words and fix the rational input $t=5/6$. Now $\cos\ell=11/61$, the leg delay is $u=10g/\sqrt{61}$ and the direct delay is $ku$ with $k=\sqrt{72/61}$. The paths, their logarithmic times, and their reference Hopf transport all stay fixed as the detector gain $g$ varies. In particular the signed integral above satisfies $1.26329<J<1.26330$ throughout.
