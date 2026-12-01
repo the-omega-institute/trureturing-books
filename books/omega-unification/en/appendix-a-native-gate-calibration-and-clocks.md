@@ -2,6 +2,25 @@
 
 A native gate acts on a unit quaternion spinor. Of the $4096$ ordered pairs of native gates, $640$ agree on every input with a single gate. The [right-turn construction and pair classification](appendix-a-rational-orthogonal-gates.md#sec-ou-rational-orthogonal-gates) give the gate convention and the integer example used below. A return test applies a word expected to close and measures the discrepancy at its endpoint. <a id="ou-native-right-corner-order"></a>[Comparing two right-corner loops](appendix-a-cayley-label-information.md#ou-native-corner-holonomy) gives identical clock readings and a nonzero frame rotation.
 
+## Rational bounds for the twelve frame rates {#ou-fixed-sample-rational-data}
+
+For the [binary frame experiment](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-binary-trial-count), the ordered rates satisfy $a_i/10^{26}<p_i<(a_i+1)/10^{26}$. The lower and upper sample sizes are $n=4{,}582{,}255{,}514$ and $n+1$. At the upper sample size a report count equal to the $i$th boundary assigns the lower of the two adjacent frames with probability $u_i/2^{32}$. The cumulative probability of a decision on the lower side of this boundary is $\Pr(S<k_i)+(u_i/2^{32})\Pr(S=k_i)$ for $S\sim\operatorname{Bin}(n+1,p)$. Subtract consecutive cumulative probabilities to obtain each frame's success rate. For the lower bound the adjacent weighted likelihoods are equal at every listed boundary, so the Bayes success is independent of which side receives a tie.
+
+| Frame rank $i$ | $a_i$ | Boundary at $n$ | Boundary at $n+1$ | $u_i$ |
+|---:|---:|---:|---:|---:|
+| 1 | 37474286621219397570872910 | 1717221462 | 1717221462 | 3314735365 |
+| 2 | 37478702370317716941444624 | 1717423805 | 1717423805 | 3807099708 |
+| 3 | 37490859397344857613443064 | 1717980874 | 1717980874 | 2109923279 |
+| 4 | 37494254005459643023191109 | 1718136732 | 1718136733 | 38961684 |
+| 5 | 37496890253139004496988327 | 1718265484 | 1718265484 | 3929160984 |
+| 6 | 37499497517018848936441269 | 1718399238 | 1718399238 | 3070147203 |
+| 7 | 37502347115601627953650779 | 1718557969 | 1718557969 | 2199389337 |
+| 8 | 37505819920326644054481727 | 1718707129 | 1718707129 | 3863121874 |
+| 9 | 37509066676868855308884098 | 1718865303 | 1718865300 | 483262872 |
+| 10 | 37512514303326691079549220 | 1719038403 | 1719037667 | 2222614806 |
+| 11 | 37516308822314906852589541 | 1719185043 | 1719178242 | 3214909028 |
+| 12 | 37519452997061806168463326 | — | — | — |
+
 ## Calibrating the two gate components
 
 `CERT` Does checking every native two-to-one gate identity on every input calibrate transport along longer paths? Give each gate the sign $\sigma\in\{-1,1\}$ obtained by multiplying the six imaginary signs of its left and right trigrams. Join the two instructions and their replacing gate by edges for every valid identity. Among all $64^2$ ordered gate pairs, the $640$ identities give two connected components, each containing $32$ gates and $320$ identities, one for each value of $\sigma$. To reproduce the count, multiply the quaternion pairs. For $H_a$ followed by $H_b$, compare $(L_bL_a,R_bR_a)$ with each native pair, allowing a simultaneous sign change. From any address the resulting edges reach precisely the addresses with the same sign.

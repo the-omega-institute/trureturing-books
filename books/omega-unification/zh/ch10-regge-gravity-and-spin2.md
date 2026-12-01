@@ -238,7 +238,7 @@ $$
 
 ### 10.2.1 守恒源极点、两螺旋度与十种时间切片的反射正性 {#sec-ch10-propagator-slices}
 
-精确展开中点傅里叶（Fourier）符号并作舒尔消元后，重非度量块仅从 $O(|k|^4)$ 起修正度量动能。施加四维规范固定函数 $F(h) = h k^\sharp - \tfrac{1}{2}k\operatorname{tr}_g(h)$ 并加入 $2\|F(h)\|_g^2/20$，二次型化为标准菲尔茨—泡利（Fierz–Pauli）张量 $k^2\bigl(h:h - \tfrac{1}{2}(\operatorname{tr}_g h)^2\bigr)/20$。由此得到任意有界守恒源 $(T, S)$ 的长波传播子首项（[守恒源长波核证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-conserved-source.py)）：
+下文的带符号极点和静态势核均沿用上述线性源耦合，采用平方边长的 Hessian $K=-D^2(S_R/\sqrt5)$。精确展开其中点傅里叶（Fourier）符号并作舒尔消元后，重非度量块仅从 $O(|k|^4)$ 起修正度量动能。施加四维规范固定函数 $F(h) = h k^\sharp - \tfrac{1}{2}k\operatorname{tr}_g(h)$ 并加入 $2\|F(h)\|_g^2/20$，二次型化为标准菲尔茨—泡利（Fierz–Pauli）张量 $k^2\bigl(h:h - \tfrac{1}{2}(\operatorname{tr}_g h)^2\bigr)/20$。对一对有界守恒边源，分别以 $T$ 和 $S$ 表示它们在傅里叶动量 $-k$ 和 $k$ 处诱导的度量应力。把中点坐标下的源配对限制在度量扰动 $\delta q_e=e^{\mathsf T}he$ 上，就得到这两个应力。求逆给出下式的长波传播子。[守恒源长波核证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-conserved-source.py)
 
 $$
 \frac{20}{k^2}\!\left(T:S - \frac{1}{2}\operatorname{tr}_g T\,\operatorname{tr}_g S\right) + O(1), \qquad k^2 = k^{\mathsf T} g^{-1} k.
@@ -252,30 +252,11 @@ $$
 
 它在物理源空间上严格半正定且秩恰为 $2$；绕传播轴转动角度 $\theta$ 时，双分量 $(T^{11} - T^{22}, 2T^{12})$ 以二倍角 $2\theta$ 旋转，正好给出两个正留数的**无质量自旋二洛伦兹螺旋度 $\pm 2$**。在静态单位质量密度源下，分子取 $1/2$，于该归一化下给出静态势核 $10/|p|^2$（实空间 $10/(4\pi r)$）。这一计算确认了：只要给定欧氏雷吉作用，长波线性极限确实承载两个自旋二自由度。
 
+附录从平方边内积推导裸高斯场的留数，并用三层守恒源检验几何反射。 [平方边内积与时间反射](appendix-h-regge-edge-norm.md#ou-regge-tt-edge-norm)
+
 要检验两个横向无迹（TT）偏振的极点留数是否相等，固定镜面与横向方向。设各尺度的守恒源交换 $G(w)=\gamma E(-1+\gamma w)$ 由反射偶接触项与谱项 $\int_{[0,\infty)}\gamma\,d\nu(u)/(1-u+\gamma uw)$ 组成，其中 $\gamma\downarrow0$，$\nu$ 是有限半正定矩阵测度，接触项在平方频率中至多为仿射，因而在 $w$ 中也是如此。对 $u>0$ 令 $x=(1-u)/(\gamma u)$。记 $L$ 为 $G$ 在 $\pm3i$ 的仿射插值。对 $f_x(w)=1/(x+w)$，按有向差 $(\delta_0 f)(a,b)=f(b)-f(a)$ 取 $3i$ 与 $-3i$ 处的值之差，再除以 $6i$，得斜率 $-1/(x^2+9)$，故插值式为 $(x-w)/(x^2+9)$。[《OMEGA 数学》§9.2 的零阶上边缘](https://github.com/the-omega-institute/trureturing-books/blob/af3f5e04e7c13c6cad271f0374e5ada7c871e6f4/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#L70)
 
-扣除 $L$ 时，仿射项与 $u=0$ 的常数贡献同时消去。对其余谱核作上述减法即得
-
-$$
-H(w)=\frac{G(w)-L(w)}{w^2+9}=\int_{\mathbb R}\frac{d\rho(x)}{x+w},
-$$
-
-其中 $\rho$ 是在 $u>0$ 处用 $1/[u(x^2+9)]$ 加权后推到 $x$ 的谱测度。权因子为正，且在每个固定尺度上随 $u\downarrow0$ 趋零。写 $-isH(-is)=R_s+iI_s$，其中 $R_s,I_s$ 为厄米分量。$R_2-R_1$ 的谱核是 $3x^2/[(1+x^2)(4+x^2)]$。由恒等式
-
-$$
-H(w)-R_1/w+I_1=-\frac{1+w^2}{w}\int_{\mathbb R}\frac{x\,d\rho(x)}{(x+w)(1+x^2)}
-$$
-
-和柯西–施瓦茨不等式可定量控制余项。对每个非实频率 $w$，左端的算子范数至多为 $C(w)\sqrt{\operatorname{tr}R_1\,\operatorname{tr}(R_2-R_1)}$，其中对所有尺度都适用的最小常数是
-
-$$
- C(w)=\frac{|1+w^2|}{\sqrt{3}\,|w|}
-       \frac{|w+2i|+|w-2i|}{2|\Im w|}.
-$$
-
-为求这个常数，令 $w=a+ih$。把余项核的模除以两个读数核的几何平均，在 $x\ne0$ 处得到 $|1+w^2|\sqrt{x^2+4}/(\sqrt{3}|w|\,|x+w|)$；在 $x=0$ 处余项核为零。谱的正性使积分的算子范数受核的模对迹测度的积分控制，再对两个读数核用柯西–施瓦茨不等式即可。比值 $\sqrt{x^2+4}/|x+w|$ 是将向量 $(x+a,h)$ 映到 $(x,2)$ 的矩阵 $M=\left(\begin{smallmatrix}1&-a/h\\0&2/h\end{smallmatrix}\right)$ 在该方向上的伸长率。这些方向在实射影直线上稠密。由 $M^{\mathsf T}M$ 的迹与行列式，最大奇异值为 $(|w+2i|+|w-2i|)/(2|h|)$。
-
-每个非零有限 $x$ 在 $1+\gamma x>0$ 时都给出锐性见证：在 $u=(1+\gamma x)^{-1}$ 放置质量 $u(x^2+9)Q$，其中 $Q$ 是秩一正交投影，滤波后即得单位迹原子。这样可逐个实现上述方向的比值，因而非实紧集上的最优常数就是 $C$ 在其上的最大值。在虚轴上，伸长率的平方为 $(x^2+4)/(x^2+h^2)$。当 $0<|h|<2$ 且 $|h|\ne1$ 时令非零 $x\to0$，当 $|h|>2$ 时令 $x\to+\infty$；当 $|h|=2$ 时任一可取的非零原子都达到等号。在 $w=\pm i$ 处余项恒为零。
+扣除仿射项后，$H(w)=(G(w)-L(w))/(w^2+9)$。由核函数计算可得正谱表示及其锐误差界。 [横向无迹通道在非实频率处的锐误差界](appendix-h-regge-edge-norm.md#ou-regge-tt-nonreal-bound)
 
 令 $P$ 为双 TT 投影，$b>0$。目标 $bP/w$ 的插值为 $-bwP/9$，相应的 $H$ 为 $bP/(9w)$。因此，允许扣除仿射项时，$G$ 在非实域局部一致趋于 $bP/w$ 的充要条件是 $R_1\to bP/9$、$I_1\to0$ 且 $\operatorname{tr}(R_2-R_1)\to0$。插值及在 $-i,-2i$ 处求值给出必要性。用误差界并从 $G$ 扣除 $L+bwP/9$，即得充分性。
 
@@ -312,7 +293,7 @@ $$
 \frac{\langle XX\rangle_E}{s}=-\frac{3a}{2}+9b+9\int_{(0,u_*]}\frac{s}{s+u}\,d\rho_0(u)+O(s).
 $$
 
-即使正质量谱在零处累积，积分也由支配收敛趋于零。因此完整曲率协方差的普通正性要求 $b\ge a/6$。仍须从格点缩放导出满足 Bianchi 恒等式的曲率协方差，并检验分离点外尔协方差的时间反射正性。
+即使正质量谱在零处累积，积分也由支配收敛趋于零。因此完整曲率协方差的普通正性要求 $b\ge a/6$。短边与长边的平方长度扰动按 $3:1$ 加权时，谱旋转后的裸高斯场给出一个算例。由二十五个截面差分式重建的线性化 Riemann 曲率协方差在两个插入端都满足微分 Bianchi 恒等式，对严格支撑在正时侧的曲率检验函数（包括只检验 Weyl 分量的函数）满足时间反射正性。这一归一化给出 $a=20$、$b=20/3=a/3$，满足上述下界。对含物质耦合的完整手征–雷吉相互作用理论，其缩放极限中的 Bianchi 恒等式与分离点 Weyl 协方差的时间反射正性仍待验证。[曲率重建与反射正性](appendix-h-regge-edge-norm.md#ou-regge-tt-edge-norm)
 
 在平直手征–雷吉原胞中，取两个同一时间片内的铰链曲率读数。令 $e_i$ 为坐标基，$h=e_1+e_2$，$x=vh-ue_3$，$y=wh-ue_4$，$g_0=I-\mathbf1\mathbf1^{\mathsf T}/5$。计算取三条有限支撑亏角行 $R_i$ 的主符号 $P_3=xx^{\mathsf T}$、$P_4=yy^{\mathsf T}$、$P_{34}=(x+y)(x+y)^{\mathsf T}$ 为输入，并取它们与几何删除列 $v_0$ 配对的首项为 $20\operatorname{tr}(P_i g_0)$。令 $J=3(R_3+R_4)-4R_{34}$。标量 Laurent 符号可交换，所以 $L_3=(R_3v_0)J-(Jv_0)R_3$ 和 $K=(R_3v_0)R_4-(R_4v_0)R_3$ 都消去 $v_0$。记 $\alpha=x^{\mathsf T}g_0x$、$\beta=x^{\mathsf T}g_0y$、$\gamma=y^{\mathsf T}g_0y$、$\Delta=\alpha\gamma-\beta^2$，并令 $U=xy^{\mathsf T}+yx^{\mathsf T}$。$J$ 的主符号为 $-P_3-P_4-4U$，代入即得 $L_3,K$ 的主应力 $S,T$：
 
@@ -340,11 +321,15 @@ $$
 
 在无限裸交叉链上，投影动量为 $(t+s,t+s,t-s,t-s)$，精确动能为 $K=(12-2T^2-TV)/20$，其中 $T=2\cos t$、$V=2\cos s$。当 $|V|<2$ 时，时间特征根 $a=(-V+\sqrt{V^2+96})/4$、$b=(-V-\sqrt{V^2+96})/4$ 满足 $a>2$、$b<-2$。两点函数为 $C_n=c x^{|n|}+d y^{|n|}$，其中 $c,d>0$、$0<x<1$、$-1<y<0$。在偶数片上取两步传递，两支的传递本征值 $x^2,y^2$ 均为正。令格距 $\ell\to0$，固定物理横向动量 $p\ne0$，取 $s=\ell p$，沿偶数片使 $\ell|n|\to\tau$，则 $\ell C_n\to(\sqrt5/|p|)\exp(-|p|\tau/\sqrt5)$。在 $V=2$ 和 $V=-2$，根对 $(a,b)$ 分别为 $(2,-3)$ 和 $(3,-2)$。各端点的无质量传递因子落在单位圆上，未投影协方差因而奇异。
 
+原始切片 $n=x_1-x_2=0$ 上的三层边源检验的是经谱旋转的完整裸高斯场。上面的转移算子分解适用于所述的非负局域权重。[三层边源的反射见证](appendix-h-regge-edge-norm.md#ou-regge-geometric-three-layer)
+
 反射正性也可以直接用格上的一组尺子检验。取时间 $n=y_1-y_2$，在每一片对步长 $(1,1,0,0)$ 的边平方长度扰动求和，再取相邻三片的二阶差分。对每个铰链放一个伯努利标记，并把共轭二次作用的两支负逆等权平均。在三十周期格上，用十二个连续的正侧差分作源，反射矩阵在每个 $0<\eta\le1/250$ 都有六个正方向和六个负方向，其中 $\eta$ 是角亏方差项的系数。原系数约为 0.0036932，落在这个区间内。即使只看这些守恒边源，这一具体传播核也无法给所选时间切片定义正的反射内积。直接读一个同片三角铰链的角亏，在十六周期格也得到严格的负反射量。格上的五个生成向量可任意置换，因而十种相邻层原始时间切片都能读到相应负方向。[有限格的反射矩阵与惯性复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b84ff28160734a6bfe71fa378b9d1808cfd3d9fa/experiments/ch39-omega-research/replay/ch39-regge-reflection-inertia.py) · [角亏复算](https://github.com/the-omega-institute/trureturing-experiments/blob/127310b717a4a17ad14b7f998c28743b83d38d55/experiments/ch39-omega-research/replay/ch39-regge-hinge-time-reflection.py) · [十种切片的整数等距](https://github.com/the-omega-institute/trureturing-experiments/blob/35748ba7e5b2ae9157bebc8ce8c3ff90c0b2dd3c/experiments/ch39-omega-research/replay/ch39-regge-ten-reflection-sources.py)
 
 交叉扇区定义在对角时间 $n=\sum_i x_i$ 与横向坐标 $m=x_1+x_2-x_3-x_4$ 同奇偶的棋盘子格上。固定 $m$ 的半片映射 $(n,m)\mapsto(1-n,m)$ 将格点送出该子格。横向动量 $s$ 和 $s+\pi$ 表示同一切片动量，且 $C_n(s+\pi)=(-1)^n C_n(s)$。因此 $y(s)=-x(s+\pi)$，两步传递谱保持不变。令 $H_{ij}(s)=C_{i+j+1}(s)$、$D_{ij}=(-1)^i\delta_{ij}$，则 $H(s+\pi)=-D H(s)D$，所以动量代表换成 $s+\pi$、源相应换成 $Df$ 时，二次型变号。裸核在 $s=\pi/2$ 的八片周期链上，两种动量代表的首个 $2\times2$ 块均为对角元零、非对角元 $5/6$。两处都用同一固定源 $(1,-1)$ 时，两次读数均为 $-5/3$。[八片固定横坐标计算 `verify`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-cross-transfer.py#L9)
 
 枚举剖分与度量的 $240$ 阶点群可知，保持该扇区并反转 $n$ 的格点对合分为两类。站点型 $(n,m)\mapsto(c-n,m)$，其中 $c$ 为偶数。PT 型 $(n,m)\mapsto(c-n,d-m)$，其中 $c\equiv d\pmod 2$。在站点型反射下，裸雷吉交叉扇区对每个 $0<s<\pi$ 都反射正。取时间周期为偶数 $N$、横向反周期长度 $M$ 为四的倍数的棋盘子格。设标量协方差 $C$ 平移不变，满足 $C(\Delta n,\Delta m+M)=-C(\Delta n,\Delta m)$，且分别关于时间和横向位移为偶。半片 PT 反射可选取原点写成 $(n,m)\mapsto(1-n,d-m)$，其中 $d$ 为奇数。取正半边 $1\le n\le N/2$ 和它模 $N$ 的反射像。反射正性成立当且仅当 $C$ 在每个模 $N$ 非零的时间间隔处为零。切片动量没有自共轭模式，改变构成实值检验的复模式的相位可使反射型变号，因此反射正性迫使每个反射傅里叶块为零。正半边给出的时差 $n+n'-1$ 遍历模 $N$ 的所有非零剩余类。
+
+在约化棋盘上，只在两点放置源就能分辨这两种格点反射。在 $(n,m)=(2,2)$ 与 $(2,-2)$ 放置符号相反的单位权重，两个方向均取周期边界。在 $8\times8$ 盒上，裸交叉偏振的反射配对除以普通方差，对站点反射 $(n,m)\mapsto(-n,m)$ 为 $19/51$，对兼有空间反转的半片反射 $(n,m)\mapsto(1-n,1-m)$ 为 $-13/51$（`NUM`）。两个周期共同趋于无穷时，采用裸符号 $K$ 或修正符号 $K'$ 的投影交叉协方差都保留这两个符号（`ARGUED`）。[有限盒与无限体积的计算](appendix-a-regge-stability.md#ou-regge-two-point-cross-source)
 
 裸雷吉交叉扇区的第二模式在长波极限的能隙为 $\operatorname{arcosh}(3/2)$。修正符号 $K'=(6+V^2)/10-VT/4$ 消去该模式，在棋盘子格上保持局域性及长波主项 $t^2/2+s^2/10$。当 $0<|V|<2$ 时，唯一的时间特征根为 $T=2(6+V^2)/(5V)$，在 $|V|=2$ 时到达无质量端点 $T=V$。当 $V=0$（$s=\pi/2$）时，所有时间动量上均有 $K'=3/5$，其逆只有时间接触项，时间特征方程没有有限根。[反射分类与第二模式的消去](https://github.com/the-omega-institute/trureturing-experiments/blob/0987c3cc83f40918fedaa72d271eab91cb526646/experiments/ch39-omega-research/replay/%E4%BA%A4%E5%8F%89%E6%89%87%E5%8C%BA%E8%B4%9F%E6%AF%94%E7%8E%87%E6%94%AF%E7%9A%84%E8%A7%84%E8%8C%83%E6%9C%AC%E6%80%A7%E4%B8%8E%E5%AF%B9%E8%A7%92%E5%88%87%E7%89%87%E5%8F%8D%E5%B0%84%E5%88%86%E7%B1%BB.md) · [精确复算 `point_group`、`check_chains`、`check_checkerboard`、`check_modified`](https://github.com/the-omega-institute/trureturing-experiments/blob/0987c3cc83f40918fedaa72d271eab91cb526646/experiments/ch39-omega-research/replay/ch39-cross-branch-reflection-classification.py)
 

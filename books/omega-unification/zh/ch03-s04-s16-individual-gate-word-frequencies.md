@@ -683,6 +683,14 @@ $$
 
 固定首片的符号后，首末状态均为 $00$。令 $M=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$，$E_{00}$ 为四阶矩阵，仅状态 $00$ 的对角元为一，其余为零。交叉点的割数为 $(T^{N-1})_{00,00}$，其中 $T=M\otimes M+E_{00}$（$N\ge8$），或 $T=M\otimes M+I_4$（$N=4$）。两项分别计内部符号翻转和保持，故即使偏离位相同也能区分这两种选择。$N=4$ 的交叉点有 $25$ 个割。$N=8$ 时，随 $y$ 依次取 $1/4,2/5,9/20,1/2$，边界上分别有 $128,2356,21,64$ 个割。[双坐标奇偶割的边界与计数](https://github.com/the-omega-institute/trureturing-books/issues/4818)
 
+### 识别原生标架需要多少次二值报告？ {#ou-native-frame-binary-trial-count}
+
+`MODEL` 在十二个 Hurwitz 射线标架中固定一个未知标架。每次独立试验都从按重数排列的前 128 个正虚部黎曼零点中均匀抽一个，按六素数 $(2,3,5;7,11,13)$ 制备的相关偏移律重新抽取偏移量。在这次试验中连续两次使用同一个深度为一的门字。初始射线与随后两条射线两两正交时记一，否则记零。解码者只看到这些比特。[偏移分布与十二个事件概率](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301666970)
+
+`CERT` 要让随机化解码规则对**每个**标架的识别成功率均达到 $19/20$，最小的固定试验次数是 **4,582,255,515**。将事件概率从小到大记为 $p_1<\cdots<p_{12}$。标架为 $i$ 时，报告一的次数 $S$ 服从参数为 $(n,p_i)$ 的二项分布。给定 $S$ 后，比特的出现顺序在各标架下服从相同的分布。
+
+先取 $n=4{,}582{,}255{,}514$，用所引证书中的十一个递增整数 $k_i$ 划分计数。令 $w_1=1$，取 $w_{i+1}/w_i=(p_i/p_{i+1})^{k_i}((1-p_i)/(1-p_{i+1}))^{n-k_i}$。相邻两项的加权似然在 $k_i$ 处相等，较大指标相对于较小指标的似然比随 $S$ 递增。这些分界因而给出归一化权重下的贝叶斯最优规则。其平均成功率低于 $19/20$，差额超过 $6.43\times10^{-12}$。这也给出了该次数及更少次数下所有解码规则的最差标架成功率上界。在所称最小次数，改用第二组十一个分界，按给定概率随机判定落在边界的记录，各标架的成功率都比 $19/20$ 高出至少 $9.99\times10^{-13}$。两个界均由二项概率的区间运算验证。[分界、边界判定概率与可运行证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301782352) [固定样本识别率的区间证书](appendix-a-native-gate-calibration-and-clocks.md#ou-fixed-sample-rational-data)
+
 ### 用对称读数检验整词稳定性 {#ou-poisson-word-symmetric-stability}
 
 `ARGUED` 比较 $\gamma-h$、$\gamma$ 和 $\gamma+h$ 的三个门词。对单个相位偏移 $s$，令 $r=\operatorname{dist}(s,\mathbb Z)$。三个读数的 Haar 一致率为
@@ -796,6 +804,19 @@ $$
 在这 128 个纵坐标的经验分布下，令 $M_{ef}=\mathbb E[f_e(\theta)\operatorname{sgn}(f_f(\theta))]$，解得 $u=M^{-1}L$。九档编码器以 $|u_e|/\|u\|_1$ 的概率选边 $e$，将半圆符号乘以 $\operatorname{sgn}(u_e)$ 后与 $2Y-1$ 比较，一致时报告一。此编码器需要 **58,852,383** 次。三个计数都固定相应的编码器，并允许解码器随机化。区间证书表明，少一次试验时，贝叶斯成功率上界低于 95%。达到所列次数时，随机阈值解码器对每个标架的成功率均超过 95%。有限样本计算使用工作精度为 160 位的 Arb 零点包络。高度 284 以下共有 128 个零点，前 128 个互不相交的包络各含一个零点，第 129 个包络在 284 以上。[零点包络、区间计算与二项分布证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302775271)
 
 `ARGUED` 由临界线定理 [@thm-ou-ch03-imported-rh]、附录 C.1 的尖截断陆道估计和 Weyl 判据，按解析重数计入 $0<\gamma\le T$ 的六素数相位趋于联合 Haar 分布。固定六档编码器的半圆边界在 Haar 测度下为零，因而其十二个报告概率收敛到上述 Haar 值。相邻两个试验数处的证书都有严格余量，所以对充分大的 $T$，固定六档编码器对每个标架达到 95% 识别率所需的最少试验数恰为 **32,502,550**。具体起始高度仍待求出。[尖截断的陆道和](appendix-c.md#尖截断的陆道和)
+
+### 在同一个比特中读取素数平方信号与标架 {#ou-hidden-prime-square}
+
+`MODEL` 按解析重数从 $g\le T$ 的正高度黎曼 ζ 零点中均匀取样，用未知 Hurwitz 标架 $O$ 制备六素数原生门。正交事件 $Y$ 指起始射线与同一枚一层门连续两次作用后的两条射线三者两两正交。每次曝光重新抽取[原生标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301666970)规定的联合门偏移，得到 $\Pr(Y=1\mid g,O)=3/8-c\langle O,f(g)\rangle$，其中 $c=1/(18\pi^2)$，$f_{ji}(g)=\cos(g\log(p_i/q_j)+a_i-b_j)$，$(p_i)=(2,3,5)$、$(q_j)=(7,11,13)$，使用该标定的固定偏置。给定 $g$ 后，私有设置与符号抽样独立于门的随机性。跨试验固定标架 $O$ 与协议 $j$。每次独立试验由发送端等概率私下选择两种报告之一。第一种把正交事件 $Y$ 与条件均值为 $F=\sum L_{ji}f_{ji}(g)$ 的私有符号比较，其中 $f_{ji}$ 是包含预设偏移的左右相位差的余弦，$21L$ 的三行是 $(2,1,0),(6,1,0),(10,1,0)$。按权重选择一条边生成符号，与 $2Y-1$ 同号时发送一。第二种以 $(1+\cos(g\log4))/2$ 的概率发送一，其对照为公平抛币。接收端知道高度上界和两种协议，每次只收到一个比特，设置编号保留在发送端。[六档相位传感器](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302055617)
+
+`ARGUED` 用 $j=0,1$ 表示公平抛币和按相位报告。十二个标架对应 $k_O=21\langle O,L\rangle=-11,-9,\ldots,11$，并令 $c=1/(18\pi^2)$、$L_T=T/(2\pi N(T))$。$N(T)>0$ 是 $0<g\le T$ 的正高度零点数，计入解析重数。由引入的 RH 定理 [@thm-ou-ch03-imported-rh] 可把尖截断和化为相位和，从而得到
+$$
+p_{O,j}(T)=\frac12-\frac{ck_O}{84}-j\frac{\log2}{8}L_T+
+O\!\left(\frac{\log^2(3T)}{N(T)}\right).
+$$
+$F$ 与 $F f_{ji}$ 的每个非常数频率的素因子指数之和都为零。向量 $\mathbb E[Ff]$ 的常数贡献只有 $L/2$，故尖截断公式给出标架分支所写的误差项。按相位报告时，$4=2^2$ 贡献 $\Lambda(4)/\sqrt4=(\log2)/2$。不同标架的极限概率之间有固定正间距，而这个指定的算术信号所引起的概率变化按 $L_T$ 衰减。[尖截断公式](https://github.com/the-omega-institute/trureturing-books/blob/962af14dc6591f63e3f6f1f86672ea3a287713d5/books/omega-unification/en/appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+在这个实验中，若要对每个标架和两种读出方式都以至少 95% 概率**同时判对两项标签**，最少固定独立试验数满足 $n_{95}(T)L_T^2\to360.39898374\ldots$。令 $a=(\log2)/8$、$\sigma_*^2=1/4-(c/84)^2$。令 $T\to\infty$，记 $\Phi$ 为标准正态分布函数。当 $nL_T^2\to u$ 且 $0<u<\infty$，最优的最坏情形识别率趋于 $\Phi(a\sqrt u/(2\sigma_*))$。对每个固定标架，区分两个伯努利分布的似然比阈值与两参数中点在频率尺度上相差 $O(L_T^2)$。二项分布的中心极限定理给出两种假设下相同的渐近识别率。$|k_O|=1$ 的标架达到最大的极限方差，其等先验二元检验给出上界。为达到该界，先从十二个极限概率中选最近的一个以判定标架，再用所选标架在有限高度下两项实际报告概率的中点判别报告方式；固定的标架间距使第一步的误差趋零。反解极限识别率就得到试验数常数。`CERT` 在前 128 个正高度零点上，按相位报告对每个标架的最终概率都产生 $-0.0306499034781644\ldots$ 的偏移。用区间算术核算，全部二十四个概率两两不同，最小间距为 $0.00000133154538481955\ldots$。[证明与有限高度复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303037933)
 
 ### 为指定门词匹配目标高度 {#ou-poisson-word-target-heights}
 
