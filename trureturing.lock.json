@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "604ffb5035568927f89131341c57e54017fc93df",
-  "pinned_at": "2026-12-01T08:36:17Z",
+  "pinned_at": "2026-12-01T09:32:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15211,6 +15211,39 @@
       "axioms": [
         "Classical.choice",
         "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/IntegralClockGap.mixed_gram_ratio_gap": {
+      "module": "D5/S3/Quantum/AURICOmega/IntegralClockGap",
+      "name": "D5.S3.Quantum.AURICOmega.IntegralClockGap.mixed_gram_ratio_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:6c838899056a71c4f92803ab92524e6f1ba0f4cb57a248edeb4b17cb494f1698",
+      "line": 103,
+      "signature": "public theorem mixed_gram_ratio_gap (n u v w : Nat) (hu : Nat.le u n.succ.succ) (hv : Nat.le v n.succ.succ) (hne : Not (Eq (u.mul v) (n.succ.succ.succ.mul w))) : let N",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/IntegralClockGap.mixed_gram_ratio_gap_eq_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/IntegralClockGap",
+      "name": "D5.S3.Quantum.AURICOmega.IntegralClockGap.mixed_gram_ratio_gap_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:6c838899056a71c4f92803ab92524e6f1ba0f4cb57a248edeb4b17cb494f1698",
+      "line": 127,
+      "signature": "public theorem mixed_gram_ratio_gap_eq_iff (n u v w : Nat) (hu : Nat.le u n.succ.succ) (hv : Nat.le v n.succ.succ) : let N",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/IntegralClockGap.mixed_gram_ratio_gap_eq_iff_overlaps": {
+      "module": "D5/S3/Quantum/AURICOmega/IntegralClockGap",
+      "name": "D5.S3.Quantum.AURICOmega.IntegralClockGap.mixed_gram_ratio_gap_eq_iff_overlaps",
+      "kind": "theorem",
+      "statement_id": "sha256:6c838899056a71c4f92803ab92524e6f1ba0f4cb57a248edeb4b17cb494f1698",
+      "line": 214,
+      "signature": "public theorem mixed_gram_ratio_gap_eq_iff_overlaps (n u v w : Nat) (hu : Nat.le u n.succ.succ) (hv : Nat.le v n.succ.succ) : let N",
+      "axioms": [
         "propext"
       ]
     },

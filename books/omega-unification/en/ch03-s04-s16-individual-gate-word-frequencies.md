@@ -524,7 +524,7 @@ Take $w=(1,1,0,0,0,0)$. The triple $(v,v,w)$ and its swap $(v,w,v)$ both have po
 
 This synthetic triple law fixes the order of the error that joint total variation alone can tolerate while guaranteeing unique parity up to relabeling. For actual zero windows the preceding RH-based calibration still gives uniqueness whenever $\epsilon<\beta_{13}/(40000N^6)$. A guarantee at errors of larger order would require additional arithmetic information about the sample, such as bounds on each table’s change in accuracy relative to parity that account for count imbalances between swapped triples.
 
-Theorem [@thm-ou-ch03-imported-rh] places every nontrivial zero on the critical line. For a height window satisfying the conditions above, let $\kappa=1-h\beta_{13}$ be the spectral margin of the exceptional coordinate. For an absolute constant $C$, the bandwidth condition
+[@thm-ou-ch03-imported-rh] places every nontrivial zero on the critical line. For a height window satisfying the conditions above, let $\kappa=1-h\beta_{13}$ be the spectral margin of the exceptional coordinate. For an absolute constant $C$, the bandwidth condition
 
 $$
 H\ge \frac{CN}{\beta_{13}(\kappa+1/N)}
