@@ -383,6 +383,18 @@ The equal lengths cancel the background. For a square-integrable perturbation th
 
 Even a scan over the entire plane has no uniform inverse error bound in $L^2$. Take a nonzero real smooth compactly supported envelope $\chi$ and put $q_k(x)=\chi(x)\cos(kx_1)$. Then $\|q_k\|_2\to\|\chi\|_2/\sqrt2$ while $\|Mq_k\|_2\to0$. For fixed $\xi$, projecting the weighted arclength $e^{-i\xi\cdot x}d\ell$ of each semicircle onto its horizontal diameter gives an integrable density, including at its square-root endpoint singularities. The Riemann–Lebesgue lemma gives $\widehat\mu(\xi\pm k e_1)\to0$. Applying dominated convergence to the modulated copies of $\widehat\chi$ and using Plancherel's identity proves the limit for the clock difference. A background $L_0>\|\chi\|_\infty$ keeps every rate field positive. These conclusions concern clocks carried along the prescribed arcs in the translated planar apparatus.
 
+<a id="mirror-s-arc-reunion-clock-field"></a>
+
+**Which regional rate difference disappears when only the clock at reunion is read?** `MODEL` On the two planar paths of the [constant-speed reunion](#mirror-s-arc-reunion-gyroscope), read the accumulated [passive clock field](#mirror-s-arc-fixed-clock-field), $T=v^{-1}\int L\,d\ell$. Fix the endpoints and radius $R$, with positive $x$ to the right and positive $y$ upward. Take $L=a+bx+cy+dx^2+exy+fy^2$ positive throughout the disk. On the inner outward leg the upper left arm has radius $pR$ and the lower right arm has radius $(1-p)R$. Return along the reflection across the vertical midline. On the outer path go out on the upper semicircle and return on the lower one.
+
+`ARGUED` For all $0<p<1$ the completed round trips give
+$$
+v(T_{\rm out}-T_{\rm in})=\pi R^3 p(1-p)(d+3f)+4R^2(1-2p)c.
+$$
+The inner legs are reflections of one another under $x\mapsto-x$, so all terms odd in $x$ cancel. The full outer circle has zero height moment. The inner route covers two upper arms of radius $pR$ and two lower arms of radius $(1-p)R$, for total height moment $4R^2(2p-1)$. The even quadratic terms are invariant under both axial reflections, giving twice their one-way difference. The split $p=1/2$ determines $d+3f$. Any unequal split then determines $c$. All splits have equal readings precisely when $c=0$ and $d+3f=0$.
+
+For example, take $L=1+\epsilon xy/R^2$ with $0<|\epsilon|<2$. Every split gives the same completed round-trip readings as the uniform field. Record the clocks also at the first meeting on the far side. The outward difference, outer minus inner, is $2\epsilon R p(1-p)/v$, and the return difference is its negative. A measured difference at the intermediate event therefore cancels exactly at reunion for this one field.
+
 <a id="mirror-s-arc-reunion-gyroscope"></a>
 
 **Can two clocks on different Taiji arcs reunite with the same velocity and elapsed time, carrying gyroscopes a quarter-turn apart?** `MODEL` In one inertial laboratory in flat Minkowski spacetime, travel at constant speed $0<v<c$ along the [outer semicircle and inner S-arc](#mirror-s-arc-octant-clock-grid). Going left to right, the outer arc bends upward, and the inner arc has an upper left and a lower right arm. Return along the lower semicircle for the outer route. For the inner route, follow the reflection of its outgoing path across the vertical midline, now going right to left. Both round trips have length $2\pi R$. Both clocks have the same upward velocity at departure and reunion, giving a common instantaneous rest frame for comparing two initially aligned torque-free gyroscopes at the same event. Put $\gamma=(1-v^2/c^2)^{-1/2}$. Both clocks accumulate proper time $2\pi R/(\gamma v)$.
