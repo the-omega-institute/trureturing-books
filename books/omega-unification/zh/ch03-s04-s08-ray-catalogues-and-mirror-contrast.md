@@ -411,6 +411,21 @@ $$
 
 例如取 $L=1+\epsilon xy/R^2$，$0<|\epsilon|<2$。所有分点的整圈读数都与均匀钟场相同。若在中途两路第一次相遇时也保存读数，去程的外路减内路为 $2\epsilon R p(1-p)/v$，返程则为其相反数。这个同一钟场给出了可测的中途差异，以及重逢计时对这项差异的精确抵消。
 
+<a id="mirror-s-arc-rindler-reunion"></a>
+
+**加速实验室中的两只钟何时给出不同的读数？** `MODEL` 在平直时空的林德勒坐标中取度规 $ds^2=-c^2(1+ay/c^2)^2dt^2+dx^2+dy^2$，其中 $a$ 为 $y=0$ 处实验室沿 $y$ 轴的有符号固有加速度，$t$ 是该处静止钟的时间。沿既定导轨保持坐标速率 $d\ell/dt=v$。位于 $y$ 的静止观察者只需把当地速率调为 $v/(1+ay/c^2)$。设 $\epsilon=aR/c^2,\ \beta=v/c,\ \gamma=(1-\beta^2)^{-1/2}$，取 $0<\beta<1$ 且 $|\epsilon|<1-\beta$，整条导轨都满足类时条件。内路取等分 S 弧，向上弯的左臂和向下弯的右臂各有半径 $R/2$，回程沿其关于竖直中线的镜像。外路沿半径 $R$ 的上半圆去、下半圆回。两只钟分别在 $t=\pi R/v$ 的远端和 $t=2\pi R/v$ 的起点相遇。[闭路几何与速度](#mirror-s-arc-reunion-gyroscope) · [林德勒坐标与静止观察者](https://pup-assets.imgix.net/onix/images/9780691207391/9780691207391.pdf#page=42)
+
+`ARGUED` 令 $F(z)=\sqrt{(1+z)^2-\beta^2}$，$G(z)=[F(z)+F(-z)]/2$。运动钟沿导轨积累的固有时间为 $d\tau=F(ay/c^2)d\ell/v$。远端相遇时，外路钟减内路钟的读数为 $(R/v)\int_0^\pi[F(\epsilon\sin\theta)-G(\epsilon\sin\theta/2)]\,d\theta$，在固定 $\beta$ 下等于 $(R/v)[2\gamma\epsilon+O(\epsilon^2)]$。回到起点时两钟的差为
+$$
+\Delta\tau=\frac{2R}{v}\int_0^\pi[G(\epsilon\sin\theta)-G(\epsilon\sin\theta/2)]\,d\theta
+=-\frac{R}{v}\left[\frac{3\pi}{8}\beta^2\gamma^3\epsilon^2+O(\epsilon^4)\right].
+$$
+因此回程消除了加速度的一阶项。对于任一允许的非零 $\epsilon$，外路钟在最后相遇时积累的固有时间严格较少。事实上 $F''(z)=-\beta^2/F(z)^3$，所以 $G'(0)=0$ 且 $G$ 在正半轴的允许区间严格递减。令 $u=|\epsilon|$，在 $[-u,u]$ 上以端值界住 $-F''$，积分两次再用 $\int_0^\pi\sin^2\theta\,d\theta=\pi/2$，可得有限场强下的读数范围
+$$
+\frac{3\pi R\beta^2 u^2}{8vF(u)^3}\ \le\ -\Delta\tau\ \le\ \frac{3\pi R\beta^2 u^2}{8vF(-u)^3}.
+$$
+导轨施力并控制速率，沿途的运动钟直接记录上述时差。这里的曲率恒为零，整个效应可在加速实验室内产生。
+
 <a id="mirror-s-arc-reunion-gyroscope"></a>
 
 **两只钟走不同的太极弧，能否以相同速度重逢、读数相同，而携带的陀螺相差一个直角？** `MODEL` 在平直闵可夫斯基时空的同一惯性实验室里，以恒定速率 $0<v<c$ 走[外半圆与内侧 S 弧](#mirror-s-arc-octant-clock-grid)。从左向右外弧向上，内弧先向上、再向下。外弧随后沿下半圆从右回到左。S 弧的返程走去程关于竖直中线的镜像，从右向左。两条回路均长 $2\pi R$，出发和重逢时两只钟的速度都竖直向上，故在同一事件有同一瞬时静止系，可以直接比较两支初始对齐的无力矩陀螺。取 $\gamma=(1-v^2/c^2)^{-1/2}$，两只钟积累的固有时相同，均为 $2\pi R/(\gamma v)$。
