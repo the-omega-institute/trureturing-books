@@ -597,7 +597,7 @@ The connectivity bound $B\ge1/2$ covers the last joining level. Before it the ge
 
 ### Return curves on a free orbit with all three bands {#ou-boundary-native-acute-three-band-return}
 
-`ARGUED` Suppose the three occupied levels, in decreasing order $U,V,B$, give the subgroup chain $1<C_3<D<G$, with $D$ a twisted diagonal $A_4$. The top layer consists of one inverse pair. Its components are triangles, so at fixed time $\tau$ the return tends to $1/3+(2/3)e^{-3\tau/2}$ in both the signed and projective representations.
+`ARGUED` Suppose that adding the overlap layers $U,V,B$, in decreasing order, gives the three decreases in component count and the subgroup chain $1<C_3<D<G$, with $D$ a twisted diagonal $A_4$. The top layer consists of one inverse pair. Its components are triangles, so at fixed time $\tau$ the return tends to $1/3+(2/3)e^{-3\tau/2}$ in both the signed and projective representations.
 
 At $V$ the four $C_3$ components within each $D$ component form the natural four-point carrier of $A_4$. Its stabilizer of one point cycles the other three. Each of the $r$ critical addresses outside $C_3$ always leaves its current component, so the compressed adjacency has off-diagonal weight $r/3$. The counting Laplacian has eigenvalue $4r/3$ with multiplicity three in each $D$ component. The top row multiplicity is two, giving return limit $1/12+(1/4)e^{-2r\tau/3}$ at time $\tau(U/V)^s$ in both representations.
 
