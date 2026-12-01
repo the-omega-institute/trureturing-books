@@ -474,7 +474,7 @@ Even with the first nine complex moments of $\theta(t)=(t-g_*)\log 2$ known exac
 
 **Recovering window mass from one band-limited reading (written argument and interval check, ARGUED / CERT).** The nine complex moments allow exterior mass to move between heights. An independently calibrated catalogue lets us give three exterior zeros the same deficit and read the window mass from a single smoothed measurement. Set $g_1=\gamma_{11421}$, $g_2=\gamma_{11441}$, and $g_3=\gamma_{11442}$, and restrict the candidate law $p$ to $W\cup\{g_1,g_2,g_3\}$. For $I\subseteq\{1,2,3\}$, let $V_I$ consist of $W\cup\{g_i:i\in I\}$ and its reflected heights. Use $f_t(u)=e^{itu}$ with the inner product on $[-B/2,B/2]$ given by $du/B$. Let $H_I(t)$ be the squared norm of the orthogonal projection of $f_t$ onto the span of $\{f_h:h\in V_I\}$. Exponentials at distinct frequencies are linearly independent, since successive derivatives at zero give a Vandermonde system. The Gram matrix $G_I=(\operatorname{sinc}(B(h-k)/2))_{h,k\in V_I}$ is invertible, and $H_I(t)=v_I(t)^{\mathsf T}G_I^{-1}v_I(t)$ with $v_I(t)_h=\operatorname{sinc}(B(t-h)/2)$. The function $H_I$ is even, takes values in $[0,1]$ on the real axis, and equals $1$ on $V_I$. Convolving the two frequency intervals of half-width $B/2$ gives half-width $B$.
 
-At the left exterior point, each factor of the product deficit $1-H_0(g_1)$ uses $\operatorname{sinc}(B(g_1-h)/76)$ with $h\in V_{\varnothing}$. The deficit is about $3.44931\times10^{-56}$. The empty-subset Gram projection has deficit $1-H_{\varnothing}(g_1)\approx1.46185\times10^{-32}$, a factor of about $4.23808\times10^{23}$ larger. To equalize the three exterior deficits, write $c_I=(1-H_I(g_j))_{j=1}^3$ and form $C=[c_{\varnothing},c_{\{3\}},c_{\{1,3\}}]$. For $\mathbf 1=(1,1,1)^{\mathsf T}$, solve $u=C^{-1}\mathbf 1$ and take $d=1/(\mathbf 1^{\mathsf T}u)$ and $\alpha=du$. Evaluation with the stated zero indices and sinc matrices gives an invertible $C$ and positive weights of approximately $(1.15057\times10^{-8},5.20949\times10^{-5},0.999947894)$. The common deficit satisfies $1.75427\times10^{-38}<d<1.75429\times10^{-38}$. Solving $C^{\mathsf T}\ell=d\mathbf 1$ gives $\ell^{\mathsf T}\mathbf 1=1$. The scaled slack $(d-\ell^{\mathsf T}c_I)/10^{-34}$ is greater than $0.00017$ at each of the other five columns. Any convex mixture of the eight projections with equal exterior deficits therefore has common deficit at most $d$. Equality forces the three stated columns and their unique weights.
+At the left exterior point, each factor of the product deficit $1-H_0(g_1)$ uses $\operatorname{sinc}(B(g_1-h)/76)$ with $h\in V_{\varnothing}$. The deficit is about $3.44931\times10^{-56}$. The empty-subset Gram projection has deficit $1-H_{\varnothing}(g_1)\approx1.46185\times10^{-32}$, a factor of about $4.23808\times10^{23}$ larger. To equalize the three exterior deficits, write $c_I=(1-H_I(g_j))_{j=1}^3$ and form $C=[c_{\varnothing},c_{\{3\}},c_{\{1,3\}}]$. For $\mathbf 1=(1,1,1)^{\mathsf T}$, solve $u=C^{-1}\mathbf 1$ and take $d=1/(\mathbf 1^{\mathsf T}u)$ and $\alpha=du$. Evaluation with the stated zero indices and sinc matrices gives an invertible $C$ and positive weights of approximately $(1.15057\times10^{-8},5.20949\times10^{-5},0.999947894)$. The common deficit satisfies $1.75427\times10^{-38}<d<1.75429\times10^{-38}$. Solving $C^{\mathsf T}\ell=d\mathbf 1$ gives $\ell^{\mathsf T}\mathbf 1=1$. The scaled slack $(d-\ell^{\mathsf T}c_I)/10^{-34}$ is greater than $0.00017$ at each of the other five columns. Any convex mixture of the eight projections with equal exterior deficits therefore has common deficit at most $d$. Equality forces the three stated columns and their unique weights. [Outward-rounded enclosures for 23 zeros and both replays](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7312629776)
 
 On these 22 heights the mixed response $H=\sum_I\alpha_IH_I$ obeys $\mathbb E_p H=1-d(1-p(W))$. With absolute reading error at most $\epsilon$, the optimal worst-case error is exactly $\min(1/2,\epsilon/d)$. Clipping the inverse to $[0,1]$ or reporting the constant $1/2$ gives the upper bound. For the lower bound take two window masses whose readings differ by $\min(2\epsilon,d)$ and use the midpoint as a common report. If the catalogue admits $\gamma_{11443}$, its deficit is about $2.56316\times10^{-33}$. Move mass $10^{-3}$ to $g_1$ in one preparation and $10^{-3}d/(1-H(\gamma_{11443}))$ to $\gamma_{11443}$ in the other. Subtract the corresponding in-window weights using the half-angle interpolation above. Both preparations have positive in-window weights and agree exactly in the nine complex moments and the mixed reading. Their window masses differ by about $0.0009999932$. Thus window mass is constant on every equal-reading class in the calibrated catalogue. An enlarged catalogue can contain different window masses in the same class.
 
@@ -567,6 +567,39 @@ Every pair satisfies $d^2s^2\le36$. Split the $N$ trials equally between $(0,2)$
 For phase completion on an equally spaced grid, take $q=h$ and $m=5h/2$, so $x_i=14hi$. If $\sqrt{Q_{ij}}$ are prescribed transition probabilities between six unit vectors in one complex Hilbert space, their Gram matrix $G$ must be positive semidefinite and satisfy $|G_{ij}|^4=Q_{ij}$. Let $\Phi(G)$ be the largest absolute principal argument $|\arg(G_{0i}G_{ij}G_{j0})|$ over the ten triangles $1\le i<j\le5$ anchored at probe zero. Measure the raw entry error by $E(G)=\max_{i<j}\bigl||G_{ij}|^4-Q_{ij}\bigr|$.
 
 The Taylor coefficient matrix of $\sqrt{K(14s,14t)/K(0,0)}$ through degree five in each variable has ordered elimination pivots $p_0,\ldots,p_5$. From the full zeta spectrum, interval calculation gives $p_5+p_1p_4+p_2p_3$ between $-0.000209389313545$ and $-0.000209389313544$. Under the phase cap $h^{7/2}$, scaling and elimination with the real Taylor pivots bound the final diagonal entry of a putative limiting Gram matrix above by this negative number. The argument gives positive constants $c_Q,c_\phi,h_0$ such that, for $0<h<h_0$, every Hermitian positive semidefinite $G$ with unit diagonal and $E(G)\le c_Q h^{10}$ has $\Phi(G)\ge c_\phi h^3$. Hence as $h\downarrow0$ the cap $\Phi(G)\le h^{7/2}$ excludes a completion even for $E(G)=o(h^{10})$. An exact completion at the cubic phase scale is an open question for this grid. [Phase bound and independent interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272348394)
+
+### Optimal positive phase compression at small bandwidth {#ou-appa-li-cayley-positive-compression}
+
+**Hand derivation.** Let $\mu$ be an even probability measure with infinite support in $[-1,1]$. One example is the limiting frequency law of a high Li–Cayley tail under classical RH. For $b>0$ use the operator $K_{\mu,b}$ on $L^2[-1/2,1/2]$ with kernel $\int e^{\mathrm{i}b(x-y)u}\,d\mu(u)$. Approximate it by $K_{\nu,b}$, where $\nu$ is a probability measure on at most $m$ nodes in $[-1,1]$ with nonnegative weights. The nodes and weights may depend on $b$. Write $h_m(\mu)$ for the squared norm of the monic degree-$m$ orthogonal polynomial and $H_k$ for the operator with kernel $(x-y)^k$. Then
+
+$$
+\lim_{b\downarrow0}b^{-2m}\inf_\nu\|K_{\mu,b}-K_{\nu,b}\|_{\rm op}
+=\frac{h_m(\mu)}{(2m)!}
+\min_{c_1,\ldots,c_{m-1}\in\mathbb R}
+\left\|H_{2m}+\sum_{j=1}^{m-1}c_jH_{2j}\right\|_{\rm op}.
+$$
+
+An $m$-point Gaussian rule matches moments up to degree $2m-1$, so its error is $O(b^{2m})$. For any family with that order of error, expand the kernel through degree $2m-1$. The operators $H_k$ in this finite sum are linearly independent because a zero continuous kernel vanishes everywhere. Coefficient extraction on their span is bounded in the operator norm. It follows that the moment differences of degree $k<2m$ are $O(b^{2m-k})$. The probability measures with at most $m$ atoms form a weakly compact set, and any limit matches the first $2m-1$ moments of $\mu$. Fewer than $m$ nodes would contradict the strictly positive $\mu$ integral of the squared monic node polynomial. With $m$ nodes, the node polynomial is orthogonal to all polynomials of degree below $m$ by moment matching. Its roots and the weights therefore give the unique $m$-point Gaussian rule. The degree-$2m$ moment difference tends to $h_m(\mu)$, by evaluating the square of this monic polynomial.
+
+For a lower bound on the constant, divide the error kernel by $b^{2m}$ and take a subsequence of the bounded rescaled coefficients. The highest coefficient is $(-1)^m h_m(\mu)/(2m)!$ and the constant term is zero because both measures have mass one. Averaging with the reflection of the time coordinate removes the odd coefficients and cannot increase the operator norm. For attainment, vary the nodes and weights near the Gaussian rule. The Jacobian of the moments of degrees $0,\ldots,2m-1$ is invertible. A polynomial of degree below $2m$ annihilating its columns would have double zeros at all $m$ distinct nodes, by positivity of the weights and Hermite interpolation. Fixing the mass therefore allows independent changes in the other moments. Changes of size $b^{2m-2j}$ realize any prescribed lower even coefficients in the limit. The nodes stay internal, the weights stay positive, and symmetry of the moments gives a symmetric fitted measure. The minimum is attained and positive by finite-dimensional norm equivalence.
+
+For $m=1$, the sharp constant is $h_1(\mu)(1/24+1/(8\sqrt5))$. In the even block of $H_2$, the matrix on the constant and the degree-two normalized Legendre polynomial has diagonal entries $1/6,0$ and off-diagonal entry $1/\sqrt{180}$. The odd eigenvalue is $-1/6$. For $m\ge2$, moving the nodes strictly improves the fixed Gaussian rule's leading constant. The kernel of $H_{2m}$ is positive away from the diagonal. Its largest positive eigenvalue is simple, with a positive eigenfunction, and strictly dominates the other eigenvalues in modulus. This follows by applying the absolute-value inequality to its quadratic form, with equality only at functions of constant sign. Differentiating the largest eigenvalue along $-H_{2m-2}$ gives a strictly negative derivative.
+
+For $m=2$ put $t=1/10+c_1/6$. On degrees $0,2,4$, the diagonal of $H_4+c_1H_2$ is $(t-1/30,1/30,0)$ and its off-diagonal entries in positions $(0,2)$ and $(0,4)$ are $(6t+4/35)/\sqrt{180}$ and $1/210$. The remaining even off-diagonal entry is zero. The odd block on degrees $1,3$ has diagonal $(-t,0)$ and off-diagonal entry $-1/(10\sqrt{21})$. The minimizing $t$ is the unique root in $(0,1/1000)$ of
+
+$$
+264600t^3-34020t^2+1596t-1=0 .
+$$
+
+At that value the even block has eigenvalues $t$ and $\pm\sqrt{1/(1323000t)}$, and the odd block has strictly smaller norm. The extremal even eigenvalues both increase with $t$ near the root. For the negative eigenvalue $\lambda$, its derivative has the sign of $1+2BB'/(\lambda-1/30)$, with $B=(6t+4/35)/\sqrt{180}$ and $2BB'<1/30$ there. The positive eigenvalue has positive derivative by the same formula. The two norm branches have opposite slopes at their intersection, so convexity gives the global minimum. Dividing the resulting norm by $4!$ gives approximately $0.001437408310$, to be multiplied by $h_2(\mu)$.
+
+**Restriction to actual zeros.** Assume classical RH. For a fixed integer $r\ge1$, put $p=2r-1$. The tail law $\mu_T$ gives the same mass proportional to $(\gamma^2+1/4)^{-r}$ to each of the two frequencies $u=\pm Ta(\gamma)$ for every positive zero ordinate $\gamma>T$, counting multiplicity, where $a(t)=2\arctan(1/(2t))$. Normalize over both signs. Let $b=n/T$ and take $T\to\infty$ and $b\to0$. The Riemann–von Mangoldt formula and Stieltjes integration by parts give $\int u^{2j}\,d\mu_T\to p/(p+2j)$ for every fixed $j$. Indeed the unnormalized moment is asymptotic to $T^{-p}\log T/[\pi(p+2j)]$, obtained by inserting the smooth counting density and changing variable to $T/t$. Odd moments vanish. The limiting probability law $\mu_\infty$ has density $(p/2)|u|^{p-1}$ on $[-1,1]$ and positive fixed-degree moment Gram determinants.
+
+Apply the moment fit at each $T$ to the moments of $\mu_T$ itself. Its degree-$m$ Gauss polynomial and weights converge to those of $\mu_\infty$, by the positive Gram determinants, simple interior roots and the Vandermonde formula for the weights. In the moment Jacobian near the limiting rule the weighted Hermite columns are independent. The inverse function theorem at that limiting rule gives one neighborhood on which the inverse derivative is bounded. Therefore the lower even moment changes used in the optimal fit can be made uniformly for all large $T$, while retaining symmetry, positive weights and separated internal nodes. The top moment difference tends to $h_m(\mu_\infty)$. For the lower bound on any sequence with error $O(b^{2m})$, the bounded coefficient extraction is independent of $T$, and a weak limit of the fitted measures must be the Gaussian rule of $\mu_\infty$. The same reflection argument then gives the displayed constant with $\mu_\infty$. Both arguments use the current moments and require no rate for the convergence of the low-order moments.
+
+The counting formula guarantees at least one zero in every interval of sufficiently large fixed length at high ordinate. Each fitted nonzero frequency is uniformly away from zero and from the endpoints, so it has a genuine frequency on the same sign branch within $O(T^{-1})$. For $m=2k$, replace the $k$ positive nodes with such frequencies and use their negatives as the other nodes. Match even moments through degree $2k-2$ against the fitted continuous rule by changing the total pair weights. The squared nodes have separated limits, giving a uniformly bounded inverse for their Vandermonde matrix. The weights therefore change by $O(T^{-1})$ and remain positive. All even moments of degree below $d=m$ agree, and odd moments vanish. For $m=2k+1$, put $d=m+1$. Replace the central zero by a single positive actual frequency $u_*$ satisfying $0<u_*\le b^{d-1}/T$, possible because the ordinates are unbounded. Use signed pairs for the other nodes. The squared-node Vandermonde matrix including $u_*^2$ has a uniformly bounded inverse, so matching even moments through degree $2k$ again changes weights by $O(T^{-1})$. The odd part from the unpaired node has kernel bounded by $b u_*\le b^d/T$.
+
+In both cases the unmatched even moments of any degree $\ell$ differ by $O((1+\ell)/T)$, using the uniform node and weight bounds and the derivative bound for $u^\ell$ on $[-1,1]$. Summing the Taylor series from degree $d$ gives extra operator error $O(b^d/T)$. Thus $Tb^{2m-d}\to\infty$ makes the extra error $o(b^{2m})$, and the actual-zero restriction preserves the same leading constant.
 
 ### The ordered two-reading moment image of a fixed four-spectrum cutoff {#sec-ou-appa-ordered-gravity-clock}
 
@@ -670,94 +703,7 @@ For every $L>L_0$, a mixture of the profiles $\ell_i$ and $1-X_i$ gives a strict
 
 ### Squared projections of two orthogonal rotations {#sec-ou-appa-squared-orthogonal-projections}
 
-`ARGUED` Use the fixed-axis sampling model of the four-phase example. Write $\delta\mathbb E$ for shared minus independent. For a unit vector $w$, set $Q_w=ww^{\mathsf T}-I/3$. [The four-phase example](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-four-phase-squared-probe)
-
-$$
-(n^{\mathsf T}Rv)^2=\frac13+\operatorname{tr}(Q_n RQ_vR^{\mathsf T}).
-$$
-
-A real symmetric $3\times3$ matrix has six coordinates, and the zero-trace constraint leaves five dimensions. The $Q_{e_i}$ span the diagonal part of this space. Subtracting $(Q_{e_i}+Q_{e_j})/2$ from $Q_{(e_i+e_j)/\sqrt2}$ gives each off-diagonal direction. Thus every squared gap vanishes exactly when the operator $B(U)=\delta\mathbb E[RUR^{\mathsf T}]$ vanishes on this space.
-
-Use the Hilbert–Schmidt inner product $\langle A,B\rangle=\operatorname{tr}(A^*B)$ on the complexified space. Set $u_x=(e_y-i e_z)/\sqrt2$ and $u_y=(e_z-i e_x)/\sqrt2$. A rotation about axis $j$ through $\theta$ multiplies $u_j$ by $e^{i\theta}$, so the unit tensors
-
-$$
-E^j_2=u_j\otimes u_j,\qquad
-E^j_1=\frac{e_j\otimes u_j+u_j\otimes e_j}{\sqrt2}
-$$
-
-acquire factors $e^{2i\theta}$ and $e^{i\theta}$, respectively. Their conjugates give modes $-2,-1$, and normalizing $Q_{e_j}$ gives mode zero. The first arm acts on $E^x_\ell$ and the second acts on the component along $E^y_k$. This gives
-
-$$
-\langle E^y_k,B(E^x_\ell)\rangle
-=\langle E^y_k,E^x_\ell\rangle
-\bigl[m(kb+\ell a)-m(kb)m(\ell a)\bigr].
-$$
-
-Matching marginals make the bracket zero whenever either index is zero. For $|k|,|\ell|\in\{1,2\}$, expanding with $\langle u\otimes v,p\otimes q\rangle=\langle u,p\rangle\langle v,q\rangle$ gives
-
-$$
-\bigl|\langle E^y_k,E^x_\ell\rangle\bigr|=
-\begin{cases}
-1/4,& |k|=|\ell|=2,\\
-1/2,& \min(|k|,|\ell|)=1.
-\end{cases}
-$$
-
-All sixteen overlaps are nonzero. Thus $B$ vanishes exactly when the sixteen mixed harmonic differences vanish individually. The matrix-element formula also covers zero gain or an almost surely constant angle modulo $2\pi$ in either arm, in which case all differences vanish. Agreement can also occur with two varying phases. Give equal weight to $X=2\pi j/15$ for $j=0,\ldots,14$ and take $(a,b)=(1,3)$. At integer frequencies $m(t)$ is nonzero only when $15\mid t$. Across the sixteen index pairs, $3k+\ell$ is nonzero with absolute value below $15$, as are the marginal frequencies $3k$ and $\ell$. All differences therefore vanish, and $m(a)=m(b)=0$ shows that both phases vary.
-
-The overlap coefficients also bound propagation of errors in the complex harmonics. Suppose each required $m(t)$ is approximated by a number in the unit disk with absolute error at most $\epsilon$. Each $d_{k,\ell}$ then has error at most $3\epsilon$. The sum of the squared overlap magnitudes is $4/16+12/4=13/4$, so the operator estimate has Frobenius norm error at most $3\epsilon\sqrt{13/4}$. Since $\|Q_w\|_{\mathrm F}^2=2/3$, the estimated difference in mean squared projections for any unit probe pair has absolute error at most $\sqrt{13}\epsilon$.
-
-On the short-arc interval in the main text, take an independent copy $X'$ of $X$. Twice the signed $xy$ gap is the expectation of $(\sin(bX)-\sin(bX'))(\sin(aX)-\sin(aX'))$. The product is nonnegative and is strictly positive whenever $X\ne X'$, which has positive probability for a nonconstant $X$.
-
-Write $c_1,s_1$ for the cosine and sine of the first angle and $c_2,s_2$ for those of the second. For each pair the replay uses
-
-$$
-R=\begin{pmatrix}
-c_2 & s_2s_1 & s_2c_1\\
-0 & c_1 & -s_1\\
--s_2 & c_2s_1 & c_2c_1
-\end{pmatrix}.
-$$
-
-The first-arm pairs $(c_1,s_1)$ in the four-phase example are $(1,0),(0,1),(-1,0),(0,-1)$ in order. The second arm has $s_2=0$ and the sequence $1,-1,1,-1$ for $c_2$. In the shared mean, rows separated by $\pi$ cancel terms involving $c_1,s_1$, and the remaining terms also average to zero. The product of the two arm means gives the independent mean and is the zero matrix. The probe in the table gives $50n^{\mathsf T}Rv=(18+32c_2)c_1+24(c_2-1)s_1$. For the radial probe, $n^{\mathsf T}Rv=c_1c_2$. Using $\cos^2\theta=(1+\cos2\theta)/2$ cancels the single-arm terms. The difference in mean squared radial projections is $\tfrac14\operatorname{Cov}(\cos(2aX),\cos(2bX))$, one quarter of the signed $zz$ gap at doubled real gains under the same law of $X$.
-
-The radial directions can also be rotated by fixed offsets. Take $v_\phi=R_x(-\phi)e_z$ and $n_\psi=R_y(\psi)e_z$, with $\phi,\psi\in\{0,\pi/4\}$. The signed projection is $\cos(aX_1-\phi)\cos(bX_2-\psi)$. Write $S_{ij}$ for the difference in mean squared projections at $\phi=i\pi/4$ and $\psi=j\pi/4$, where $i,j\in\{0,1\}$. At doubled angles the offset $0$ selects a cosine and the offset $\pi/4$ selects a sine. This gives
-
-$$
-d_{2,2}=4\bigl[(S_{00}-S_{11})+i(S_{01}+S_{10})\bigr].
-$$
-
-Use the four-factor acceptance law with the center label erased. Set $X=\gamma$ with its sign retained and take equal gains $a=b=\omega/2$. For this same normalized law the bounds $|m(\omega)|<1.14\times10^{-9}$ and $|m(2\omega)|>0.00867$ give $|d_{2,2}|>0.00866$. By the identity, the largest absolute difference among the four preset probes is at least $|d_{2,2}|/(8\sqrt2)$.
-
-For the unshifted radial probe, write $r_j=\operatorname{Re}m(j\omega)$. Both doubled-angle responses are $\cos(\omega X)$, so the shared-minus-independent gap is
-
-$$
-S_{00}=\frac14\operatorname{Var}(\cos(\omega X))
-=\frac{1+r_2-2r_1^2}{8}.
-$$
-
-The bounds $|m(\omega)|<1.14\times10^{-9}$ and $|m(2\omega)|\le0.00869$ give $0.12391374<S_{00}<0.1260863$. For the same normalized law, the chapter gives $0.74799<L<0.74801$ for the orthogonal-loop mean $L=(3-4r_1+r_2)/4$. Substituting into $S_{00}=L/2-1/4+r_1/2-r_1^2/4$ gives $0.1239949994<S_{00}<0.1240050006$.
-
-The Fourier support at frequency zero, which supplies the acceptance normalization, excludes $\log 2$, as does the support at $\omega$. Omitting just the $\log 2$ term from the explicit formula with the denominator held fixed changes only $r_2$. The full $S_{00}$ minus the value with that term omitted is half the prime-2 contribution to $L$, between $-0.001005$ and $-0.000995$. The radial interval uses only real parts. Other offsets can involve imaginary parts. Independent enclosures from the finite zero sum and the prime-power formula, each of width at most $10^{-5}$ for both components of $d_{2,2}$, still require rigorous bounds on the pole, gamma, and truncation errors with the same normalization. [Four-factor acceptance and orthogonal-loop bounds](ch03-s04-s04-prime-frequency-clock-filters.md)
-
-Reverse the rotations while keeping each record's two angles fixed. With $J=\operatorname{diag}(-1,-1,1)$, we have $J R_x^{\mathsf T}J=R_x$ and $J R_y^{\mathsf T}J=R_y$ at every angle. The reversed rotation is therefore $JR^{\mathsf T}J$. Its difference in mean squared projections for $n,v$ equals the forward difference for analyzer $Jv$ and source $Jn$. Agreement across the full family of probes is invariant under reversal. The difference for a fixed probe can change.
-
-For example, give $X=\pm1$ equal weights, use gain $\delta=\arctan(3/4)$ on both arms, and fix source $e_y$. Write $\sigma_1,\sigma_2$ for the two signs. The forward output is $(9\sigma_1\sigma_2/25,4/5,12\sigma_1/25)$, and the reversed output is $(0,4/5,3\sigma_1/5)$. Along $n=(e_x+e_y)/\sqrt2$, the forward mean squared projections are $841/1250$ under sharing and $481/1250$ under independent redraws, with difference $36/125$. The reversed output depends only on the first-arm marginal and both means along this direction are $8/25$.
-
-If implementation is restricted to Hurwitz conjugations in a fixed Hopf frame, a trace obstruction rules out these pairs of phases on each arm. The three-dimensional conjugations from the twenty-four Hurwitz units are the identity, coordinate half-turns and one-third turns about body diagonals, with traces $3,-1,0$. The two branches on each arm differ by $2\delta$, so their relative matrix has trace $1+2\cos(2\delta)=39/25$. Common pre- and post-rotations of an arm only conjugate the relative matrix and preserve its trace. [Bilateral Hurwitz gate words](https://github.com/the-omega-institute/trureturing-books/blob/b854253540b163efc0aa7c016d10143e58cc9bcb/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
-
-**A finite-window bound attained on two points.** Let $p_i>0$ be the probability of $x_i$ in a finite window and put $f_{ij}=(n^{\mathsf T}R_y(bx_j)R_x(ax_i)v)^2$. The shared-minus-independent gap is
-
-$$
-\delta\mathbb E[(n^{\mathsf T}Rv)^2]
-=\sum_{i<j}p_i p_j(f_{ii}+f_{jj}-f_{ij}-f_{ji}).
-$$
-
-Since $f_{ij}\in[0,1]$, the absolute gap is at most $1-\sum_i p_i^2$. Every positive-weight window on two points $x_1<x_2$ can attain this bound. Choose $a=\pi/[2(x_2-x_1)]$, $b=2a$, $u=(0,1,1)/\sqrt2$, $v=R_x(-ax_1)u$ and $n=R_y(bx_1)u$. After canceling the first phase offsets, the signed readings have rows $(1,0)$ and $(0,-1)$. The mean squared projection is $1$ under sharing and $p_1^2+p_2^2$ under independent redraws. The signed means for this probe both equal $p_1-p_2$.
-
-**Projective readout of half-turns.** Give the two phases equal weight and conjugate first by the rational unit quaternion $1$ or $i$, then by $1$ or $j$. With source $v=e_z$, the pairs $(1,1),(1,j),(i,1),(i,j)$ give $e_z,-e_z,-e_z,e_z$, respectively. Sharing selects the first and last pairs, while independent redraws weight all four equally. The signed $z$ component therefore has mean $1$ under sharing and $0$ under independent redraws. The pure imaginary quaternions $k,-k$ represent the two directed Hopf outputs. The nonzero integer factors $1,-1$ give $1k=(-1)(-k)$, so the outputs define the same line under $\operatorname{RayEquiv}$. For this source, any fixed analyzer $n$ gives the same squared projection $(n^{\mathsf T}e_z)^2$ for all four pairs. [Signed integer ray equivalence in OMEGA MATH](https://github.com/the-omega-institute/trureturing-books/blob/b854253540b163efc0aa7c016d10143e58cc9bcb/books/omega-math/en/ch03-canonical-ternion-manifold.md#thm-ch03-quaternion-norm-and-heap-laws)
-
-In a second setting, change both the source and the analyzer to $v=n=(e_x+e_y)/\sqrt2$. In the same pair order, the outputs are $v,w,-w,-v$, where $w=(-e_x+e_y)/\sqrt2$ is orthogonal to $v$. The signed projections are $1,0,0,-1$, so the mean squared projections are $1$ under sharing and $1/2$ under independent redraws.
+A fixed-axis squared probe compares two rotations driven by one shared height with two rotations driven by independent heights. [Squared-projection derivation and examples](appendix-a-cayley-label-information.md#ou-cayley-squared-orthogonal-projections)
 
 ### Energy-gap powers and means for a filled band {#ou-appa-filled-band-gap-power}
 

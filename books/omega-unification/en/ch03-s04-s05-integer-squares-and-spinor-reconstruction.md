@@ -134,6 +134,181 @@ $$
 
 Indeed each squared difference is bounded by $|p-p^0|$ and also by $(p-p^0)^2/p^0$. The reciprocals of the four right probabilities sum to $16/[(1-X^2)(1-Y^2)]$. At fixed acute $a,b$ the exact linear sensitivity is $D/|\delta|\to1/(2\sin a\sin b)$ as $\delta\to0$. This factor grows when the legs shrink. The uniform square-root exponent is sharp if the side lengths can vary. Set $X=Y=1-2t$ with $0<t<1/2$ and choose $\delta=-4t^2$. The measured table stays nonnegative for all sufficiently small $t$, while its $--$ entry falls from $t^2$ to zero. Consequently $D\geq t=\sqrt{|\delta|}/2$. The two error laws describe the same inverse problem under different control of the leg lengths.
 
+### Can projected areas locate the junction of two orthogonal legs? {#square-ou-gnomonic-junction-area}
+
+`MODEL` Fix a unit spinor $p$ and an oriented orthonormal frame on $p^\perp$, obtained by left translation of the body frame. In the hemisphere $p\cdot z>0$ put $C_p(z)=z/(p\cdot z)-p$. This central projection sends a short great-circle arc to a straight segment because its plane intersects the affine chart in a line. Let $X=C_p(q)$ be the junction and $Y=C_p(r)\ne0$ the endpoint. Along the projected route an instrument accumulates $m_n=\tfrac12\int n\cdot(x\times dx)$ for each calibrated unit direction $n$. The straight route from $0$ to $Y$ gives zero. Along $0,X,Y$ the reading is $n\cdot A$ with $A=X\times Y/2$. This integral measures signed area in the chosen chart. [Timing and orientation at a right junction](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-timed-right-junction-location)
+
+`ARGUED` The spherical tangents toward $p,r$ at $q$ are orthogonal precisely when $p\cdot r=(p\cdot q)(q\cdot r)$. Substituting $q=(p+X)/\sqrt{1+|X|^2}$ and the analogous formula for $r$ gives $X\cdot Y=|X|^2$. The overlap identity also makes the positive clock $-K\log(p\cdot r)$, $K>0$, additive across the junction. Take the four body diagonals $n_j$ with signs $(+++),(+--),(-+-),(--+)$ divided by $\sqrt3$. Since $\sum_jn_jn_j^\mathsf T=4I/3$, the readings $m_j=m_{n_j}$ give $A=\tfrac34\sum_jm_jn_j$. At least one has $|m_j|\ge |A|/\sqrt3$.
+
+The component of $X$ perpendicular to $Y$ is $b=2Y\times A/|Y|^2$. Writing $X=b+\lambda Y$ in the right-angle identity gives $\lambda(1-\lambda)=|b|^2/|Y|^2$. Thus $A\cdot Y=0$ and $|A|\le |Y|^2/4$. Conversely, any $A$ satisfying these two constraints gives all its junctions by
+$$
+\lambda_\pm=\frac{1\pm\sqrt{1-16|A|^2/|Y|^4}}2,\qquad X_\pm=b+\lambda_\pm Y,\qquad q_\pm=\frac{p+X_\pm}{\sqrt{1+|X_\pm|^2}} .
+$$
+For $0<|A|<|Y|^2/4$ both junctions give the prescribed area and the same total clock. At maximum area the branches meet. At zero area one leg collapses and $X$ equals $0$ or $Y$. The first-leg reading $T_1=\tfrac K2\log(1+\lambda|Y|^2)$ selects the junction uniquely. These possibilities describe spherical arcs in the chart. Realization by a specified word of the 64 gates requires its own reachability check.
+
+`CERT` For $p=(1,0,0,0)$ and $r=(2,0,6,9)/11$, consider $q_1=(2,4,2,1)/5$ and $q_2=(13,26,38,44)/65$. The pairs of overlaps $(p\cdot q_i,q_i\cdot r)$ are $(2/5,5/11)$ and $(1/5,10/11)$, both with product $2/11$. With $Y=(0,3,9/2)$ the two areas are both $A=(3/2,-9/2,3)$, giving $\sqrt{3}(m_1,m_2,m_3,m_4)=(0,3,-9,6)$. The first diagonal sees zero on all three routes. The other three distinguish the direct route from either broken route. The common total time is $K\log(11/2)$, while the two first-leg times are $K\log(5/2)$ and $K\log5$.
+
+### Can the native gate orbit select the junction from its two area reconstructions? {#square-ou-gnomonic-native-branch}
+
+`ARGUED` Take the [rational half-turn corner](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) at $p=(1,t,t,t^2)/(1+t^2)$, with junction $C_i p$ and endpoint $r=C_k p$. Its successive overlaps are $a=(1-t^2)/(1+t^2)$ and its end-to-end overlap is $a^2$. In the [signed-area reconstruction](#square-ou-gnomonic-junction-area), the chart vectors of the junction and endpoint satisfy $|X|^2=a^{-2}-1$ and $|Y|^2=a^{-4}-1$. Thus the actual junction has longitudinal fraction $\lambda=|X|^2/|Y|^2=a^2/(1+a^2)$. The second candidate has fraction $1-\lambda$ and overlap with $p$ equal to
+$$
+b=\frac1{\sqrt{1+(1-\lambda)|Y|^2}}=\frac{a^2}{\sqrt{1-a^2+a^4}}.
+$$
+
+For $t=1/n$ with any integer $n\ge2$, $b=(n^2-1)^2/\sqrt{n^8+14n^4+1}$. At $n=2$ the radicand is $481$, between $21^2$ and $22^2$. For $n\ge3$ let $m=n^4$. Then $(m+6)^2<m^2+14m+1<(m+7)^2$ since $2m>35$. Hence $b$ is irrational. The left and right trigram rotors in the 64 native gates have rational quaternion coordinates. Multiplication and conjugation preserve rational coordinates, so every finite native word applied to this $p$ gives a rational spinor, whose overlap with $p$ is rational. The area data admit exactly one junction on this orbit, realized by $C_i p$. The sign change of a spinor also preserves rationality.
+
+The numerical separation still shrinks. Writing $D=1-a^2+a^4$ gives $a-b=a(1-a^2)^2/[\sqrt D(\sqrt D+a)]\sim8t^4$ as $t\downarrow0$. If the first overlap is measured with absolute error at most $e$, the two candidate intervals are disjoint exactly when $2e<a-b$. Thus the rational orbit supplies exact information about this family. A meter used to distinguish the two continuum candidates has a separate precision requirement.
+
+### Can parallel transport distinguish the two junctions with equal projected area? {#square-ou-area-branches-round-transport}
+
+`ARGUED` In the [projected-area reconstruction](#square-ou-gnomonic-junction-area), keep the endpoints and a nonzero area strictly below the maximum. Both candidates lie in the same great two-sphere through the endpoints, since their chart coordinates lie in the plane spanned by $b,Y$. Follow each broken route and return along the direct arc. Compare the magnitudes $E_i$ of the two Levi-Civita return angles using a tangent probe in that two-sphere. Put $c=p\cdot r$, $R=|Y|$, and $u_i=p\cdot q_i=(1+R^2\lambda_i)^{-1/2}$, where $0<\lambda_1<1/2$ and $\lambda_2=1-\lambda_1$. For the second leg $q_i\cdot r=c/u_i$. The round transport formula $\tan(E_i/2)=\tan(a_i/2)\tan(b_i/2)$ for leg angles $a_i,b_i$ gives $\cos E_i=(u_i+c/u_i)/(1+c)$. [Parallel transport on a spherical right triangle](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
+
+The smaller chart parameter always gives the larger return angle. Indeed $c=(1+R^2)^{-1/2}$ and $(u_1u_2)^{-2}=1+R^2+R^4\lambda_1\lambda_2$, so $u_1u_2<c$ while $u_1>u_2$. Consequently
+$$
+\cos E_2-\cos E_1=\frac{(u_1-u_2)(c/(u_1u_2)-1)}{1+c}>0 .
+$$
+For the rational example above the cosines are $47/65$ and $61/65$. A return-angle reading selects the branch with the endpoints and projected-area readings alone. At zero projected area both collapsed routes have trivial return transport, while the first-leg clock still distinguishes the two endpoint markers.
+
+On short routes the two measurements have different resolution requirements. Hold $\lambda=\lambda_1\in(0,1/2)$ fixed as $R\downarrow0$, put $\alpha=1-2\lambda$, $\beta=\lambda(1-\lambda)$, and denote the absolute gaps between the branches by $\Delta$. Then
+$$
+\frac{\Delta T_1}{K}\sim\frac{\alpha R^2}{2},\qquad
+\Delta E\sim\frac{\alpha\sqrt\beta\,R^4}{4},\qquad
+\Delta(\cos E)\sim\frac{\alpha\beta R^6}{8}.
+$$
+The clock gap follows from $\Delta T_1/K=\log(u_1/u_2)$. In the cosine gap the factors $u_1-u_2$ and $c/(u_1u_2)-1$ are asymptotic to $\alpha R^2/2$ and $\beta R^4/2$. Both angles have leading term $\sqrt\beta\,R^2/2$ by the half-angle formula. Dividing the cosine gap by the sine of an intermediate angle gives the angle gap. For either instrument, absolute error strictly below half its own gap separates the two predicted readings.
+
+### Can a spatially weighted area distinguish the two junctions? {#square-ou-weighted-junction-area}
+
+`MODEL` Keep the endpoints and the nonzero oriented area of the [gnomonic right-corner reconstruction](#square-ou-gnomonic-junction-area). In the chart the route runs from $0$ through $X$ to $Y$. The two candidate junctions are $X=b+\lambda Y$ and $X'=b+(1-\lambda)Y$, with $b\perp Y$. For a unit normal $n$ in the calibrated tangent frame write $m_n=n\cdot(X\times Y)/2$, the same for both candidates. Consider a detector whose area response at chart position $z$ is multiplied by a known real sensitivity $f(z)$. Its reading along the route is
+$$
+I_{n,f}=\tfrac12\int f(z)\,n\cdot(z\times dz)
+=m_n\int_0^1 f((1-s)X+sY)\,ds .
+$$
+The first segment is radial, so its contribution vanishes. On the second, $z\times dz=(X\times Y)\,ds$. The direct arc has zero reading. This assumes the instrument can weight the path as it is traversed.
+
+`ARGUED` Let $L>0$ bound the change in sensitivity per unit Euclidean chart distance. Compare the two route integrals at the same $s$. Their sample positions are $(1-s)|X-X'|$ apart, giving
+$$
+\sup_{\operatorname{Lip}(f)\le L}|I_{n,f}(X)-I_{n,f}(X')|
+=\frac{L}{2}|m_n|\,|1-2\lambda|\,|Y|.
+$$
+Equality follows from $f(z)=L z\cdot Y/|Y|$. Its reading is $m_n L|Y|(1+\lambda)/2$, so a channel with $m_n\ne0$ determines the longitudinal fraction directly. This choice of weight needs only the known endpoint direction. The four native diagonal reference axes include at least one with $|m_n|\ge|X\times Y|/(2\sqrt3)$, by their frame identity.
+
+If any normal can be selected, take it along $X\times Y$. The largest reading gap for this sensitivity budget is then $L|Y|^3|1-2\lambda|\sqrt{\lambda(1-\lambda)}/4$. Here $|X\times Y|=|Y|^2\sqrt{\lambda(1-\lambda)}$ follows from the right-corner condition. With the endpoints and area known exactly, absolute error $\sigma$ on this additional reading distinguishes the two branches precisely when its gap exceeds $2\sigma$. If the maximum gap is at most $2\sigma$, even taking multiple such readings with separate bounded errors permits a common report at every setting. The cubic dependence on $|Y|$ holds for fixed shape and fixed sensitivity gradient.
+
+### Can a native junction give an exact prime-power clock lag? {#square-ou-native-prime-thirteen}
+
+`CERT` Consider the [two native half-turn conjugations](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) $C_i,C_j$ on the rational unit spinor
+$$
+p=(1271,341,1189,319)/1802 .
+$$
+Its numerator is $(41\cdot31,11\cdot31,41\cdot29,11\cdot29)$, with $41^2+11^2=31^2+29^2=1802$. Write its coordinates as $(w,x,y,z)$. Both orders reach $C_k p$, and $wz=xy$ makes the shorter arcs meet at right angles at both candidate junctions. The successive overlaps in the route through $C_i p$ are $a=60/901$ and $b=780/901$. In the route through $C_j p$ they are $b,a$, and the direct overlap is $ab$.
+
+`MODEL` With spectral time calibrated to minus the logarithm of the overlap, all three routes reach the same endpoint at time $-\log(ab)$. Their two intermediate readings occur at times $t_i=-\log a$ and $t_j=-\log b$, separated by exactly $\log13$.
+
+`MODEL` Sample one positive zero ordinate $\Gamma$ uniformly through height $H$, counting multiplicities, and use it for both route records. The relative endpoint phase is one in every record. At the junctions the squared phase distance equals $2-2\cos(\Gamma\log13)$.
+
+`ARGUED` With $N(H)$ the count used in the preparation, the [classical critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) and the [fixed-lag Landau formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) yield
+$$
+\mathbb E_H|e^{i\Gamma t_i}-e^{i\Gamma t_j}|^2
+=2+\frac{H\log13}{\pi N(H)\sqrt{13}}+O(H^{-1}).
+$$
+The term of order $1/\log H$ comes from the prime power $13$. Halving the spectral time scale preserves the geometry and changes the lag to $(\log13)/2$. Its exponential is $\sqrt{13}$, where the prime-power weight vanishes. The corresponding mean squared distance is $2+O(H^{-1})$.
+
+`MODEL` An endpoint can supply a phase reference when each route has its own clock offset. Both routes have true arrival time $T$, and their first-leg times differ by $v=t_i-t_j=\log13$. On a single zero draw, let $B_r$ be the same offset at the junction and the endpoint of route $r$. Write the two measured unit phases as $J_r=e^{i\Gamma(t_r+B_r)}$ and $E_r=e^{i\Gamma(T+B_r)}$.
+
+`ARGUED` The four phases satisfy the record-by-record identity
+$$
+(J_i\overline{J_j})\,\overline{E_i}E_j=e^{i\Gamma v}.
+$$
+This recovers the prime readout above even if the offsets depend on the sampled ordinate, provided each route keeps its offset through both readings. The operation requires the relative phases at the junctions and at the endpoints.
+
+`MODEL` What does the junction alone measure? Fix $\delta>0$, give each offset the uniform law on $[-\delta,\delta]$, and take the offset pair independently of $\Gamma$. With probability $\theta$ both routes receive one common offset. Otherwise they draw independently.
+
+`ARGUED` Conditional on $\Gamma=\gamma$, the mean relative offset phase is $\theta+(1-\theta)\operatorname{sinc}^2(\delta\gamma)$, where $\operatorname{sinc}(x)=\sin(x)/x$ with value one at zero. Since $N(U)=O(U\log(2+U))$, summation over dyadic intervals gives $\sum_{\gamma>0}\operatorname{sinc}^2(\delta\gamma)<\infty$ with multiplicity. Hence
+$$
+\begin{aligned}
+\mathbb E_H\Re(E_i\overline{E_j})&=\theta+O_\delta(1/N(H)),\\
+\mathbb E_H|J_i-J_j|^2&=2+\theta\,\frac{H\log13}{\pi N(H)\sqrt{13}}+O_\delta(H^{-1}).
+\end{aligned}
+$$
+The second line uses the fixed-lag Landau formula for the common-offset part. Fully independent offsets suppress the leading prime correction to the scale of the remainder. The real endpoint reading lies in $[-1,1]$. Its average over $m$ independent records estimates $\theta$ with mean squared error $O_\delta(m^{-1}+N(H)^{-2})$ under the specified sampling rule.
+
+`ARGUED` There is a size constraint on this experiment. If both positive leg angles are at most $\ell<\pi/2$ and the clock reads $-K\log(\text{overlap})$ for fixed $K>0$, the difference between first-leg times is strictly below $-K\log\cos\ell$. For a fixed geometry a prime-power term requires a spectral lag at least $\log2$. A further gain $g>0$ must therefore satisfy $g>\log2/(-K\log\cos\ell)$, whose right side is asymptotic to $2\log2/(K\ell^2)$ as $\ell$ shrinks. This necessary bound concerns the prime term in the fixed-lag formula. The two intermediate phases can differ at smaller lags as well.
+
+`ARGUED` How closely can the same native gates approach the gain bound as the arcs shrink? Fix a prime power $Q\ge2$. For two positive leg angles $h<\ell<\pi/2$ in opposite orders, the first-leg clock difference is
+$$
+\Delta=K\log(\cos h/\cos\ell)=K\int_h^\ell \tan x\,dx .
+$$
+`ARGUED` Calibrate the spectral gain to $g=\log Q/\Delta$. The lag seen by the two junctions is then exactly $\log Q$. Since $1\le\tan(x)/x\le\tan(\ell)/\ell$ on this interval, $\Delta=\tfrac K2(\ell^2-h^2)(1+O(\ell^2))$, even when the two leg lengths approach one another. For $h/\ell\to r<1$, this gives $g\ell^2\to 2\log Q/[K(1-r^2)]$. When $h/\ell\to1$, the product diverges. Equal legs have zero clock difference at every gain.
+
+`ARGUED` The least asymptotic coefficient is accessible with the two native half-turn words above. Write $(A_t,B_t)=((1-t^2)/(1+t^2),2t/(1+t^2))$. Take $u=1/n$, $v=1/n^2$, $n\ge3$, and prepare
+$$
+p_n=(A_vA_u,B_vA_u,A_vB_u,B_vB_u).
+$$
+This is a rational unit spinor satisfying $wz=xy$. Conjugation by $i$ reverses the last two coordinates, giving overlap $A_u^2-B_u^2=\cos(4\arctan u)$. Conjugation by $j$ gives $\cos(4\arctan v)$. The two orders have the same endpoint, with right corners and leg angles $\ell_n=4\arctan u$ and $h_n=4\arctan v$ in opposite orders. As $n$ grows, $h_n/\ell_n\to0$ and $g_n\ell_n^2\to 2\log Q/K$. Taking $Q=2$ reaches the limiting coefficient in the preceding bound. This construction fixes the gate words and recalibrates the gain for each preparation.
+
+### How high must the zero catalogue reach at fixed gain? {#square-ou-fixed-gain-zero-height}
+
+`MODEL` Hold $g,K>0$ fixed for the two native routes above. In each comparison use the same positive zero ordinate $\gamma$, drawn uniformly among the $N(H)$ occurrences through $H$, with multiplicity. Set $d=gK\log(\cos h/\cos\ell)$ and $s=Hd$. The terminal clocks agree. At the junction the mean squared distance between the two unit complex phases is $D_H(d)=2-2\mathbb E_H\cos(d\gamma)$.
+
+`ARGUED` Write $L_H=\log(H/(2\pi))-1$, $\operatorname{sinc}(s)=\sin(s)/s$ and $\operatorname{Si}(s)=\int_0^s\operatorname{sinc}(v)\,dv$. Both $\operatorname{sinc}(s)$ and $\operatorname{Si}(s)/s$ extend to $1$ at zero. As $H\to\infty$ the following error bound holds uniformly for real $s$.
+$$
+\mathbb E_H\cos(s\gamma/H)=\operatorname{sinc}(s)+
+\frac{\operatorname{sinc}(s)-\operatorname{Si}(s)/s}{L_H}
++O\!\left(\frac{1+|s|}{H}\right).
+$$
+In the Riemann–von Mangoldt count, subtract $x(\log(x/(2\pi))-1)/(2\pi)$, extended by zero at $x=0$. The remainder is $O(\log(2+x))$. Integration by parts against $\cos(sx/H)$ costs $O((1+|s|)\log(2+H))$ in the unnormalized sum. With $u=x/H$, the smooth integral uses $\int_0^1\cos(su)\log u\,du=-\operatorname{Si}(s)/s$. Dividing by $N(H)=HL_H/(2\pi)+O(\log H)$ gives the expansion. [Zero-count discrepancy](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+`ARGUED` As $H\to\infty$ and $\ell\to0$, the junction distance squared tends to $0$ if $Hd\to0$, to $2-2\operatorname{sinc}(c)$ if $Hd\to c\in(0,\infty)$, and to $2$ if $Hd\to\infty$. In the last regime $s/H=d\to0$, so the error still vanishes. For $s\to0$, integrating $u^2$ against the same count and expanding the cosine yields $D_H(d)=s^2[1/3+2/(9L_H)+O(H^{-1}+s^2)]$. In the rational native family above, $d\sim8gK/n^2$. Hence a cutoff with $H/n^2\to\tau>0$ gives $D_H(d)\to2-2\operatorname{sinc}(8gK\tau)$.
+
+Here the main sinc profile comes from the zero count at a lag approaching zero. The nearby [prime-power detuning calculation](#square-ou-native-prime-detuning) instead centers the frequency window at a nonzero prime-power lag.
+
+`ARGUED` The order of the two limits matters for unequal legs. Shrinking them at fixed $H$ first gives zero. At each fixed unequal pair, taking $H\to\infty$ first gives $2$ by the fixed-frequency Landau estimate on the book's classical critical line, and the subsequent shrinking limit is still $2$.
+
+`CERT` For a finite-height check, at $H=300$ and $s=\pi$, the $138$ positive ordinates give $2.39940<D_H(\pi/H)<2.39941$ by $128$-bit interval evaluation. [Fixed-frequency Landau estimate](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) · [Frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+### How much gain detuning resolves the prime in the junction signal? {#square-ou-native-prime-detuning}
+
+`MODEL` Keep the [two native junctions separated by $v=\log13$](#square-ou-native-prime-thirteen). Suppose the actual gain is equally likely to be $1+s/(Hv)$ or $1-s/(Hv)$, independently of the selected ordinate. Both gains are positive for $H>|s|/v$. Their average converts the cosine of the spectral phase difference into $\cos(v\gamma)\cos(s\gamma/H)$. Here $s$ is adjustable, and a frequency shift of $s/H$ corresponds to a relative gain shift of $s/(Hv)$.
+
+`ARGUED` For uniform sampling through $H$, let $M_H(s)$ denote the mean squared junction phase distance after averaging both gains. Put $a=\log13/(2\pi\sqrt{13})$. Then
+$$
+M_H(s)=2+\frac{2aH}{N(H)}\frac{\sin s}{s}
++O\!\left(\frac{1+|s|}{H}\right)
+$$
+with the ratio set to one at $s=0$. Indeed the fixed-lag Landau sum through $U$ is $-aU+O(\log(2+U))$. Multiply its counting measure, with cosine weights, by $\cos(sU/H)$ and integrate by parts. The linear term integrates to $-aH\sin(s)/s$. The endpoint error is $O(\log(2+H))$ and the derivative of the multiplier has total absolute integral at most $|s|$. Division by $N(H)$ gives the estimate. The first zero of the leading prime term is at $s=\pi$, and its sign reverses on $(\pi,2\pi)$.
+
+`MODEL` A window taper changes the response. Give each positive occurrence through $H$ weight proportional to $w(\gamma/H)=2(1-\gamma/H)$ and write $N_w(H)=\sum_{0<\gamma\le H}w(\gamma/H)$.
+
+`ARGUED` Since $N_w(H)=(2/H)\int_0^H N(u)\,du$, the positive-zero count gives $N_w(H)\sim N(H)$. The corresponding mean $M_{w,H}$ satisfies
+$$
+\frac{N_w(H)}{2aH}(M_{w,H}(s)-2)
+=\frac{2(1-\cos s)}{s^2}+O\!\left(\frac{(1+|s|)\log(2+H)}H\right).
+$$
+The leading function equals $\int_0^1 2(1-u)\cos(su)\,du$, with value one at zero. The multiplier $w(u)\cos(su)$ has total variation at most $2+2|s|$, so the same fixed-center remainder applies. The leading term stays nonnegative and first vanishes at $2\pi$. At either window’s zero, the error bounds still permit a finite-height residual.
+
+### Which clock lags can rational spinors realize at fixed gain? {#square-ou-rational-clock-ratios}
+
+`ARGUED` Keep the [two half-turn conjugation routes](#square-ou-native-prime-thirteen) on the locus $wz=xy$. Fix unit gain and $K=1$, and take a rational $Q>1$. A rational unit spinor realizes the lag $\log Q$ with first-leg overlaps $0<a<b<1$ exactly when the following test has a solution. Put $c=(Q-1)/(Q+1)$. There must be a positive rational $X$ such that $1+X^2$ and $X^2+c^2$ are rational squares and $X^2\ne c$.
+
+To see this, set $(U,u)=(w+z,y-x)$ and $(V,v)=(w-z,x+y)$. The unit norm and $wz=xy$ put both coordinate pairs on the rational unit circle. The first-leg overlaps are $a=UV-uv$ and $b=UV+uv$, so $UV>0$ and $uv>0$. Their absolute slopes $X=|u/U|$ and $Y=|v/V|$ satisfy $XY=c$. The two circle equations give $1+X^2=1/U^2$ and $X^2+c^2=X^2/V^2$. Equal slopes would give the two circle vectors dot product $b=1$, whereas both legs have positive length.
+
+Conversely, put $Y=c/X$. The square conditions make both unit vectors $(U,u)=(1,X)/\sqrt{1+X^2}$ and $(V,v)=(1,Y)/\sqrt{1+Y^2}$ rational. Set
+$$
+(w,x,y,z)=\tfrac12(U+V,\ v-u,\ v+u,\ U-V).
+$$
+Expansion gives unit norm and $wz=xy$. Since $XY=c<1$ and $X\ne Y$, the overlaps satisfy $0<a<b<1$, and their ratio is $(1+c)/(1-c)=Q$. Both native gate orders still reach the same endpoint, and their total clock times agree with the direct arc.
+
+`CERT` The three preparations give the following exact rational overlaps.
+
+| $Q$ | $X$ | $Y$ | $a$ | $b$ |
+|---:|---:|---:|---:|---:|
+| $13$ | $8/15$ | $45/28$ | $60/901$ | $780/901$ |
+| $16$ | $56/33$ | $495/952$ | $3696/69745$ | $59136/69745$ |
+| $23$ | $105/208$ | $572/315$ | $5460/152149$ | $125580/152149$ |
+
+The three preparations use the same spectral clock and give three distinct lags. The Landau arithmetic weight in the zero cosine sum is $\Lambda(Q)/\sqrt Q$. The lag $\log16$ gives the prime-power weight $(\log2)/4$, whereas $\log23$ gives $(\log23)/\sqrt{23}$.
+
 ## D.6.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
 
 `ARGUED` What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus

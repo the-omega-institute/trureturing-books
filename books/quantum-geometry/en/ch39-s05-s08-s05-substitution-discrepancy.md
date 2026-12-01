@@ -452,7 +452,36 @@ $$
 2E(m)\ge8k(k+1)-2\varepsilon k^2-O(k).
 $$
 
-For $M\ge2$, choose the least $k$ with $H_k\ge M$. Then $M\le H_k<149M$, and the length recurrence above gives $\log H_k=8k\log\beta+O(1)$. Choose $\varepsilon>0$ so that $c(8\log\beta)^2<4-\varepsilon$. For sufficiently large $M$, every remaining $m\le M$ satisfies $E(m)\ge(4-\varepsilon)k^2-O(k)\ge c(\log(m+2))^2$. Taking $\delta=\min\{1/2,\gamma_\varepsilon/(8\log\beta)\}>0$ bounds the exceptional count by $O_c(M^{1-\delta})$. Randomness serves only to count offsets within blocks, and the resulting exceptional set of lengths is deterministic for the fixed actual word. See [@prob-ch39-p2e-tribonacci-exact-length-lower-bound].
+For $M\ge2$, choose the least $k$ with $H_k\ge M$. Then $M\le H_k<149M$, and the length recurrence above gives $\log H_k=8k\log\beta+O(1)$. Choose $\varepsilon>0$ so that $c(8\log\beta)^2<4-\varepsilon$. For sufficiently large $M$, every remaining $m\le M$ satisfies $E(m)\ge(4-\varepsilon)k^2-O(k)\ge c(\log(m+2))^2$. Taking $\delta=\min\{1/2,\gamma_\varepsilon/(8\log\beta)\}>0$ bounds the exceptional count by $O_c(M^{1-\delta})$. Randomness serves only to count offsets within blocks, and the resulting exceptional set of lengths is deterministic for the fixed actual word.
+
+**Manual derivation.** At every sufficiently large exact length, $E(m)$ has squared-logarithmic order. In fact,
+
+$$
+\liminf_{m\to\infty}\frac{E(m)}{(\log(m+2))^2}
+ \ \ge\ \frac{1}{48(\log\beta)^2}.
+$$
+
+To keep a charge difference when extending two intervals to a prescribed length, we use two suffixes of equal length followed by the same word. Set $\theta=\sigma^{12}$. The last fourteen letters of $\theta(A)$ and $\theta(C)$ are respectively $A P_A$ and $C P_C$, where
+
+$$
+P_A=\mathtt{ABACABABACABA},\qquad P_C=\mathtt{ABABACABAABAC}.
+$$
+
+These endings follow by applying $\sigma(A)=AB,\ \sigma(B)=AC,\ \sigma(C)=A$ twelve times, keeping the last fourteen letters after each substitution. Both $P_X$ have letter counts $(7,4,2)$ in the order $A,B,C$. Counting with signs $+,-,+,\ldots$ instead gives $(7,-4,-2)$ for $P_A$ and $(3,-2,0)$ for $P_C$.
+
+For $X=A,C$, start with the empty suffix $V_0^X$ and put $V_{j+1}^X=V_j^X\theta^j(P_X)$. Since $\theta(X)$ ends in $X P_X$, induction makes $V_j^X$ a suffix of $\theta^j(X)$. The ordinary letter counts of the two $P_X$ agree, so $t_j=|V_j^A|=|V_j^C|$. All three $\theta^j$ letter images have odd length. Thus each appended word consists of thirteen odd-length blocks and $t_j\equiv j\pmod2$.
+
+The complete-block charge formula above at level $n=3j$ gives $F(\theta^j(Y))=2-(-1)^j d_{3j}(Y)$, with $d_{3j}=(0,1,6j+2)$. The difference of the signed count vectors is $(4,-2,-2)$. It has sum zero and dot product $-12j-6$ with $d_{3j}$. Concatenating the odd-length blocks therefore gives
+
+$$
+F(\theta^j(P_A))-F(\theta^j(P_C))=(-1)^j(12j+6).
+$$
+
+In the suffixes this difference is multiplied by $(-1)^{t_j}=(-1)^j$. Starting from zero and summing the increments $12j+6$ gives $F(V_j^A)-F(V_j^C)=6j^2$.
+
+Fix $m\ge t_j$. Choose $L\ge j$ so large that $|\theta^L(A)|\ge m-t_j$. The letters at the ends of $\theta(A),\theta(C)$ are $A,C$, respectively, so $\theta^L(X)$ ends in $\theta^j(X)$ for $X=A,C$. Both $AA$ and $CA$ occur in the prefix $\sigma^4(A)=\mathtt{ABACABAABACAB}$. Since $W=\theta^L(W)$, each of the two suffixes $V_j^X$ occurs immediately before a copy of $\theta^L(A)$ in $W$. Append the first $m-t_j$ letters of that copy to each suffix. The appended charge has the same initial sign in both intervals. Their length-$m$ charges still differ by $6j^2$, so at least one has absolute value at least $3j^2$.
+
+Indeed the witnesses can be placed in every interval of $O(m)$ letters in the following precise sense. Choose $j$ maximal with $|\theta^j(A)|\le m$ and take $L=j+1$ in the construction. Every $\sigma^5(Y)$ starts with $\sigma^4(A)$. Each block in $W=\theta^{j+1}\sigma^5(W)$ therefore contains both witnesses and has length at most $|\sigma^{12j+17}(A)|\le C_1m$ for an absolute $C_1$, by the length recurrence and the fact that $A$ has a longest image at every level. Every interval of $\lceil 2C_1m\rceil$ letters contains a complete block. From $|\theta^j(A)|\le m<|\theta^{j+1}(A)|$ we have $j=\log m/(12\log\beta)+O(1)$, proving the bound. The preceding almost-everywhere estimate gives a larger coefficient outside its exceptional set. [Upstream question](https://github.com/the-omega-institute/trureturing/issues/30692)
 
 The bond-word prefix length $m_n$ cannot be identified directly with the specified even site count $N_j$.
 
@@ -465,6 +494,6 @@ Hermisson's discussion of multi-letter substitutions with marginal renormalizati
 [@thm-ch39-p2e-tribonacci-prefix-log-refutation] rules out using the uniform logarithmic interval bound as a premise for an inverse-matrix estimate. [@thm-ch39-p2e-tribonacci-uniform-log-squared] supplies control of alternating charge on the actual word, uniformly over starts. Together with the finite-product identity above, it provides a combinatorial input for analyzing hopping ratios. Estimating the full-inverse mass on actual odd repeated windows gives the parameter-uniform bound $73728/N_j$ for the specified prefixes. See [@ex-ch39-p2e-tribonacci-prefix-rate]. At an arbitrary start, the bidiagonal inverse relates the spectral distance to the maximum signed charge among odd-length intervals starting at locally even bonds. For fixed $0<\rho<1$, the sharp asymptotic shows that the zero-energy spectral distance decays faster than any inverse power. The length of the internal interval is free to vary, while $E(m)$ above prescribes an exact length $m$. See [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic]. At half filling, the alternating-charge bound controls the local inverse on an even interval. This in turn controls the spatial compression of the full negative-energy projection and gives a squared-logarithmic interval entropy bound. [@rem-ch39-p2e-tribonacci-half-filled-interval] The relation between the spatial cut of the chain and its internal window remains to be established. At half filling, the half-lengths $n$ for which the midpoint entropy of the $2n$-site chain exceeds any fixed threshold have natural density one, uniformly over starts. At every start a subsequence has bounded midpoint entropy. [@rem-ch39-p2e-tribonacci-bounded-midpoints] At typical half-lengths the midpoint entropy has logarithmic order. [@rem-ch39-p2e-tribonacci-typical-midpoint-order] Stationary moments determine the typical coefficient. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient] [@prob-ch39-p2e-fractal-horizon]
 :::
 
-::: {.problem #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="Exact-Length Alternating-Charge Lower Bound for the Actual Tribonacci Word"}
-For the actual Tribonacci word $W$ and weights $w$ fixed in this section, let $E(m)=\sup_{s\in\mathbb N}|F(W_{[s,s+m)})|$. Do there exist $c>0$ and $m_\ast\in\mathbb N$ such that $E(m)\ge c(\log(m+2))^2$ for every $m\ge m_\ast$? The power-saving count above still permits infinitely many exceptional lengths, leaving the eventual lower bound at every length open. [Upstream question](https://github.com/the-omega-institute/trureturing/issues/30692)
+::: {.problem #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="The Sharp Lower Coefficient at Exact Tribonacci Lengths"}
+What is the exact value of $\liminf_{m\to\infty}E(m)/(\log(m+2))^2$? The suffix construction gives the lower bound $1/[48(\log\beta)^2]$, while the exact cutoff maxima give limsup $1/[8(\log\beta)^2]$.
 :::

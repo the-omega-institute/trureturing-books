@@ -46,6 +46,10 @@ $$
 的实际正黎曼零点。
 :::
 
+::: {.viz src="phase-readouts" preset="quaternion-axes" height="500"}
+转动第二根虚轴，观察两轴张成的平行四边形。两轴垂直时，面积的平方为 $16/25$；两轴平行时它降到零。
+:::
+
 若观察者只保留单位四元数的对跖类，可在同一实四维框架中记下秩一投影 $P_a=aa^{\mathsf T}$。这把《量子几何》§38.18 的双轴霍普夫读出接到双钟的比较量上。以 $e=\mathbf 1$ 为共同参照，三个两两读数 $\operatorname{tr}(P_eP_U)$、$\operatorname{tr}(P_eP_V)$、$\operatorname{tr}(P_UP_V)$ 分别是 $x^2,y^2,z^2$。它们来自同一个弗罗贝尼乌斯格拉姆核，且三重读数
 
 $$

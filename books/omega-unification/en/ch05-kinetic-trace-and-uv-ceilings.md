@@ -23,13 +23,13 @@ $$
 S_X(u) \;:=\; \sum_{i \in X} e^{-u y_i}, \qquad M_{1,X}(u) \;:=\; -\frac{\mathrm{d}S_X}{\mathrm{d}u} \;=\; \sum_{i \in X} y_i e^{-u y_i}.
 $$
 
-Demanding that these four sectors (plus any complete families) generate three equal positive gauge kinetic traces at a given cutoff eliminates the common vector via weak-minus-color and hypercharge-minus-color projections, uniquely forcing the **trace-balance laws**
-
-$$
-W_L \;=\; W_R, \qquad W_H \;=\; W_C,
-$$
+Demanding that these four sectors (plus any complete families) generate three equal positive gauge kinetic traces at a given cutoff eliminates the common vector via weak-minus-color and hypercharge-minus-color projections, uniquely forcing the **trace-balance laws** $W_L \;=\; W_R, \qquad W_H \;=\; W_C$,
 
 where $W_X = S_X(u)$ denotes the total thermal weight of sector $X$ at that cutoff.
+:::
+
+::: {.viz src="gauge-balance" preset="trace-balance" height="500"}
+Fix the left-handed weight at $W_L=1$ and vary the right-handed weight $W_R$. When the weights agree, the three combined traces each read $2$. [Watch the chapter film](ch05-04-perturbative-uv-ceilings.md#watch-kinetic-trace-ceiling).
 :::
 
 How many zeta-zero heights can rule out the bare trace ratio $5/3:1:1$? On the nineteen-site shell, each of the five Weyl fields propagates with its own hypercharge, with all spectra in the same energy units. Give each field a nonnegative heat-time measure of freely chosen mass, fixed across the selected heights, and require the heat traces to be finite. For any choice of up to three distinct positive zero heights and any $\varepsilon>0$, one can choose measures for those heights that balance the traces, with each field carrying positive mass and all mass in $0<t<\varepsilon$. Now take the positive zeros numbered 1,500,028, 2,346,292, 2,346,312 and 4,000,011, chosen from the spectra. Simultaneous balance there is impossible if even one field has positive mass at positive heat times. A linear combination across the four heights cancels the spectral moments of orders zero through two, leaving every field’s positive-time contribution with the same strict sign. Four is therefore the minimum number of heights that can exclude balance in this class. Connecting these bare traces to physical couplings still requires a common action that fixes the spectral weights across heights. [Four-height interval certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/cc24e7dcb7f17143a7f7fdabf80d583505c22e39/experiments/ch39-omega-research/replay/ch39-four-height-field-trace-barrier.py)

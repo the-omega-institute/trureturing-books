@@ -1,6 +1,6 @@
 # 附录 A 复算仓库结构、核心脚本与证书索引
 
-本附录完整索引本书五卷十五章所依赖的上游研究与复算目录 [`experiments/ch39-omega-research/`](https://github.com/the-omega-institute/trureturing-experiments/tree/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research)（归档于组织实验库 [`the-omega-institute/trureturing-experiments`](https://github.com/the-omega-institute/trureturing-experiments)，本书固定快照提交 `ba0ac9539cdb641744054bf3a0398494f4cba1c8`）。
+本附录完整索引本书五卷十五章所依赖的上游研究与复算目录 [`experiments/ch39-omega-research/`](https://github.com/the-omega-institute/trureturing-experiments/tree/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research)（归档于组织实验库 [`the-omega-institute/trureturing-experiments`](https://github.com/the-omega-institute/trureturing-experiments)，本书固定快照提交 `ba0ac9539cdb641744054bf3a0398494f4cba1c8`）。[第一章的球壳实验与影片](ch01-behrend-shell-and-frequencies.md)演示整数证书所比较的最近点对。
 
 A.1–A.5 介绍上游复算目录、独立 Lean 4 整数压缩证书与静态源标定、分章复算脚本、复现规程及临界弦长边束计数；A.6–A.12 涵盖味背景定向、五荷输运树、希格斯标架误差、磁通读数与有限相位窗；独立子节 [A.13](appendix-a-gaussian-wall-source.md) 与 [A.14](appendix-a-gaussian-shell-bond-currents.md) 集中收录十九站高斯壳壁点源、键流反演与逐站四次连通矩证书。旋量霍普夫输运归入 [附录 G](appendix-g.md)，雷吉稳定域与转移谱反射正性归入 [附录 H](appendix-h.md)，路径记忆与凯莱互信息归入 [附录 D](appendix-d.md)；术语总账、已知物理全景匹配与冻结统计见 [附录 B](appendix-b.md)（[§B.4](appendix-b.md#sec-ou-appb-live-stats)、[§B.5](appendix-b-known-physics-atlas.md)）。
 

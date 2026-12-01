@@ -45,6 +45,10 @@ $$
 
 :::
 
+::: {.viz src="phase-readouts" preset="quaternion-axes" height="500"}
+Turn the second imaginary axis and watch the parallelogram it spans with the first. Its squared area reaches $16/25$ at a right angle and vanishes when the axes align.
+:::
+
 If an observer retains only the antipodal class of each unit quaternion, write $P_a=aa^{\mathsf T}$ for its rank-one projector in a common real four-dimensional frame. This connects the two-axis Hopf readout in Quantum Geometry §38.18 to the dual-clock comparison. With $e=\mathbf 1$ as the common reference, the pairwise readings $\operatorname{tr}(P_eP_U)$, $\operatorname{tr}(P_eP_V)$ and $\operatorname{tr}(P_UP_V)$ are $x^2,y^2,z^2$, respectively. They come from one Frobenius Gram kernel. The triple reading
 
 $$

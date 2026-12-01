@@ -772,13 +772,13 @@ A pair of transparent hand checks shows both how [@thm-ou-ch06-schur-minimum] ce
    Comparing term-by-term against the Standard Model tree potential $V_{\mathrm{SM}}(v + h) = \frac{1}{2}m_H^2 h^2 + \frac{m_H^2}{2v}h^3 + \frac{m_H^2}{8v^2}h^4$, the third derivative $U_0'''(v) = 9m_H^2/v$ is **identically $3\times$** the Standard Model value and the fourth derivative $U_0^{(4)}(v) = 39m_H^2/v^2$ is **identically $13\times$**, with zero free parameters to soften the prediction.
 :::
 
+::: {.viz src="gauge-balance" preset="equal-depth" height="500"}
+Move the probe between the two degenerate vacua. With $x=2s/v^2$ and energy in units of $m_H^2v^2/8$, the minima lie at $x=0,1$ and the barrier between them at $x=1/3$.
+:::
+
 ## 6.3 The Heat-Kernel Portal $P_t = e^{-tK/d}$ and Parameter-Free Species-Response Tests {#sec-ou-ch06-s03}
 
-Because uniform common portals fail in the high-inertia 172-layer regime, the most canonical geometric ansatz weights both leading and common portals by the shell's own **heat kernel**:
-
-$$
-P_t \;=\; \exp\!\left(-\frac{tK}{d}\right), \qquad F \;=\; f P_t, \qquad B \;=\; b P_t \qquad (p_i = e^{-t e_i},\; e_i = x_i/d).
-$$
+Because uniform common portals fail in the high-inertia 172-layer regime, the most canonical geometric ansatz weights both leading and common portals by the shell's own **heat kernel**: $P_t \;=\; \exp\!\left(-\frac{tK}{d}\right), \qquad F \;=\; f P_t, \qquad B \;=\; b P_t \qquad (p_i = e^{-t e_i},\; e_i = x_i/d)$.
 
 For any positive Hermitian common portal $B \succeq 0$ with operator norm $B_* = \|B\|_{\mathrm{op}}$ and mass-weighted mean $\bar{b} = \sum_i y_i(1 - l_i) B_{ii} / \sum_i y_i(1 - l_i)$, joint matching requires $B_*/\bar{b} > 2.15$. This cleanly partitions diffusion time $t$:
 

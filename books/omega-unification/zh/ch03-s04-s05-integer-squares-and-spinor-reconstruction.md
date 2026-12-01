@@ -134,6 +134,181 @@ $$
 
 事实上，每个平方差既不超过 $|p-p^0|$，也不超过 $(p-p^0)^2/p^0$。四个直角概率的倒数之和为 $16/[(1-X^2)(1-Y^2)]$。固定锐角 $a,b$，令 $\delta\to0$，得到精确线性灵敏度 $D/|\delta|\to1/(2\sin a\sin b)$。两腿收缩时这个因子会增大。若允许边长变化，一致的平方根指数就是最优的。取 $X=Y=1-2t$、$0<t<1/2$，并令 $\delta=-4t^2$。对充分小的 $t$，实测概率表仍非负，而其 $--$ 项由 $t^2$ 降为零。故 $D\geq t=\sqrt{|\delta|}/2$。这两种误差律对应同一反演问题中对腿长的不同控制条件。
 
+### 投影面积能否定位两段正交弧的接缝？ {#square-ou-gnomonic-junction-area}
+
+`MODEL` 固定单位旋子 $p$，将本体标架左平移到 $p^\perp$，得到定向正交标架。在半球 $p\cdot z>0$ 内取中心投影 $C_p(z)=z/(p\cdot z)-p$。短大圆弧所在的平面与仿射图面交于直线，故大圆弧投影为线段。记接缝为 $X=C_p(q)$，终点为 $Y=C_p(r)\ne0$。假定仪器沿投影路径累积各已校准单位方向 $n$ 的读数 $m_n=\tfrac12\int n\cdot(x\times dx)$。从 $0$ 直达 $Y$ 的读数为零。沿 $0,X,Y$ 的读数为 $n\cdot A$，其中 $A=X\times Y/2$。这个积分测量的是选定图面内的有向面积。[直角接缝的计时与定向](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-timed-right-junction-location)
+
+`ARGUED` 在 $q$ 处朝向 $p,r$ 的球面切向量正交，当且仅当 $p\cdot r=(p\cdot q)(q\cdot r)$。代入 $q=(p+X)/\sqrt{1+|X|^2}$ 以及 $r$ 的同类表达式，得到 $X\cdot Y=|X|^2$。内积的乘法律也使正时钟 $-K\log(p\cdot r)$（$K>0$）在接缝两侧可加。选取四条本体对角方向 $n_j$，即 $(+++),(+--),(-+-),(--+)$ 所示的符号向量除以 $\sqrt3$。由 $\sum_jn_jn_j^\mathsf T=4I/3$，四个读数 $m_j=m_{n_j}$ 给出 $A=\tfrac34\sum_jm_jn_j$，且至少有一个满足 $|m_j|\ge |A|/\sqrt3$。
+
+$X$ 垂直于 $Y$ 的分量是 $b=2Y\times A/|Y|^2$。在直角恒等式中置 $X=b+\lambda Y$，得 $\lambda(1-\lambda)=|b|^2/|Y|^2$。所以 $A\cdot Y=0$ 且 $|A|\le |Y|^2/4$。反过来，对满足这两个条件的任何 $A$，全部接缝可写为
+$$
+\lambda_\pm=\frac{1\pm\sqrt{1-16|A|^2/|Y|^4}}2,\qquad X_\pm=b+\lambda_\pm Y,\qquad q_\pm=\frac{p+X_\pm}{\sqrt{1+|X_\pm|^2}} .
+$$
+当 $0<|A|<|Y|^2/4$ 时，两处接缝给出的面积与总计时完全相同。面积取最大值时两支重合。面积为零时一段弧退化，$X$ 为 $0$ 或 $Y$。补记首段时间 $T_1=\tfrac K2\log(1+\lambda|Y|^2)$ 即可唯一选定接缝。这里的两支描述图面所对应的球面弧。要用指定的 64 门字实现它们，还需核对该门字的可达性。
+
+`CERT` 取 $p=(1,0,0,0)$、$r=(2,0,6,9)/11$，考察 $q_1=(2,4,2,1)/5$ 与 $q_2=(13,26,38,44)/65$。两对内积 $(p\cdot q_i,q_i\cdot r)$ 分别是 $(2/5,5/11)$ 和 $(1/5,10/11)$，乘积均为 $2/11$。此时 $Y=(0,3,9/2)$，两条折线的面积都是 $A=(3/2,-9/2,3)$，四个读数满足 $\sqrt{3}(m_1,m_2,m_3,m_4)=(0,3,-9,6)$。第一条对角方向在三条路线上均读零。其余三个方向都能分辨直达与折线。总计时均为 $K\log(11/2)$，两条折线的首段时间分别是 $K\log(5/2)$、$K\log5$。
+
+### 已知原生门轨道，能从面积重建的两个接缝中选出哪一个？ {#square-ou-gnomonic-native-branch}
+
+`ARGUED` 取[有理半周转动直角](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)，起点为 $p=(1,t,t,t^2)/(1+t^2)$，接缝为 $C_i p$，终点为 $r=C_k p$。两段重叠量均为 $a=(1-t^2)/(1+t^2)$，首尾重叠量为 $a^2$。在[有向面积重建](#square-ou-gnomonic-junction-area)中，接缝和终点的投影向量满足 $|X|^2=a^{-2}-1$、$|Y|^2=a^{-4}-1$。实际接缝在终点方向的投影比例为 $\lambda=|X|^2/|Y|^2=a^2/(1+a^2)$。另一个候选接缝的比例为 $1-\lambda$，它与 $p$ 的重叠量等于
+$$
+b=\frac1{\sqrt{1+(1-\lambda)|Y|^2}}=\frac{a^2}{\sqrt{1-a^2+a^4}}.
+$$
+
+对任意整数 $n\ge2$，取 $t=1/n$，得 $b=(n^2-1)^2/\sqrt{n^8+14n^4+1}$。在 $n=2$ 时，根号内的 $481$ 介于 $21^2$ 与 $22^2$ 之间。在 $n\ge3$ 时，令 $m=n^4$，由 $2m>35$ 得 $(m+6)^2<m^2+14m+1<(m+7)^2$。故 $b$ 为无理数。64 个原生门的左右八卦旋子均有有理四元数坐标。四元数乘法和共轭保持坐标有理，因此从此 $p$ 出发执行任何有限原生门序列，所得旋量与 $p$ 的重叠量必为有理数。面积数据在这条轨道上只容许一个接缝，确由 $C_i p$ 达到。旋量整体变号也保持有理性。
+
+两候选的数值间隔仍会缩小。记 $D=1-a^2+a^4$，则 $a-b=a(1-a^2)^2/[\sqrt D(\sqrt D+a)]\sim8t^4$，其中 $t\downarrow0$。若首段重叠量的绝对测量误差至多为 $e$，两候选的读数区间互不相交，当且仅当 $2e<a-b$。因而，有理轨道在这个族上提供了精确辨识依据。若用仪表区分连续空间里的两个候选，还需达到相应精度。
+
+### 平行输运能否区分投影面积相同的两处接缝？ {#square-ou-area-branches-round-transport}
+
+`ARGUED` 在[投影面积重建](#square-ou-gnomonic-junction-area)中固定两个端点，并令面积非零且严格小于最大值。两个候选接缝的图面坐标都在 $b,Y$ 张成的平面内，故它们与端点同在一个大二球面上。分别沿折线前行，再沿直达弧返回，在该二球面的切平面内用切向探针读取 Levi-Civita 返回转角的大小 $E_i$。记 $c=p\cdot r$、$R=|Y|$、$u_i=p\cdot q_i=(1+R^2\lambda_i)^{-1/2}$，其中 $0<\lambda_1<1/2$、$\lambda_2=1-\lambda_1$。第二段的内积为 $q_i\cdot r=c/u_i$。若两段弧长为 $a_i,b_i$，圆球面的输运公式 $\tan(E_i/2)=\tan(a_i/2)\tan(b_i/2)$ 给出 $\cos E_i=(u_i+c/u_i)/(1+c)$。[球面直角三角形上的平行输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
+
+图面参数较小的一支总有较大的返回转角。事实上，$c=(1+R^2)^{-1/2}$ 且 $(u_1u_2)^{-2}=1+R^2+R^4\lambda_1\lambda_2$，因此 $u_1u_2<c$，而 $u_1>u_2$。于是
+$$
+\cos E_2-\cos E_1=\frac{(u_1-u_2)(c/(u_1u_2)-1)}{1+c}>0 .
+$$
+上面的有理算例给出两个余弦值 $47/65$、$61/65$。已知端点和投影面积时，补测返回转角即可选定接缝。投影面积为零时，两条退化折线的返回转角均为零，此时首段时钟仍能区分位于两个端点的标记。
+
+短弧上，两种观测所需的分辨率不同。令 $R\downarrow0$，固定 $\lambda=\lambda_1\in(0,1/2)$，置 $\alpha=1-2\lambda$、$\beta=\lambda(1-\lambda)$，用 $\Delta$ 表示两支读数差的绝对值。此时
+$$
+\frac{\Delta T_1}{K}\sim\frac{\alpha R^2}{2},\qquad
+\Delta E\sim\frac{\alpha\sqrt\beta\,R^4}{4},\qquad
+\Delta(\cos E)\sim\frac{\alpha\beta R^6}{8}.
+$$
+首段钟差满足 $\Delta T_1/K=\log(u_1/u_2)$。余弦差中的两个因子 $u_1-u_2$、$c/(u_1u_2)-1$ 分别等价于 $\alpha R^2/2$、$\beta R^4/2$。半角公式给出两个转角共有的首项 $\sqrt\beta\,R^2/2$。以两角之间某个角的正弦除余弦差，即得角差。对每种读数，若仪器的绝对误差严格小于对应差值的一半，两支的预测读数便可区分。
+
+### 给面积读数加上空间权重，能区分两个接缝吗？ {#square-ou-weighted-junction-area}
+
+`MODEL` 固定[中心投影直角重建](#square-ou-gnomonic-junction-area)的首尾端点和非零有向面积。在投影坐标中，路线从 $0$ 经 $X$ 到 $Y$。两个候选接缝为 $X=b+\lambda Y$ 与 $X'=b+(1-\lambda)Y$，其中 $b\perp Y$。在校准的切标架中取单位法向 $n$，令 $m_n=n\cdot(X\times Y)/2$。两候选的 $m_n$ 相同。设探测器在投影位置 $z$ 的面积响应乘以已知的实灵敏度 $f(z)$。沿路线得到的读数为
+$$
+I_{n,f}=\tfrac12\int f(z)\,n\cdot(z\times dz)
+=m_n\int_0^1 f((1-s)X+sY)\,ds .
+$$
+第一段沿径向，贡献为零。第二段满足 $z\times dz=(X\times Y)\,ds$。直达弧的读数为零。这里假设仪器能在行进过程中按位置给路线加权。
+
+`ARGUED` 以 $L>0$ 限定每单位投影坐标欧氏距离上的灵敏度变化。在两个路线积分中比较同一 $s$，取样位置相距 $(1-s)|X-X'|$。于是
+$$
+\sup_{\operatorname{Lip}(f)\le L}|I_{n,f}(X)-I_{n,f}(X')|
+=\frac{L}{2}|m_n|\,|1-2\lambda|\,|Y|.
+$$
+取 $f(z)=L z\cdot Y/|Y|$ 即达到等号。其读数为 $m_n L|Y|(1+\lambda)/2$，所以一条 $m_n\ne0$ 的通道即可直接给出接缝在终点方向的投影比例。选择此权重只需知道终点方向。由四条原生对角参考轴的标架恒等式，其中至少有一条满足 $|m_n|\ge|X\times Y|/(2\sqrt3)$。
+
+若法向可任意选择，可令其沿 $X\times Y$。在上述灵敏度限制下，两候选的最大读数差为 $L|Y|^3|1-2\lambda|\sqrt{\lambda(1-\lambda)}/4$。这里用到了直角条件给出的 $|X\times Y|=|Y|^2\sqrt{\lambda(1-\lambda)}$。当端点和面积已经精确给定，附加读数的绝对误差至多为 $\sigma$ 时，所选通道能区分两支，当且仅当其读数差超过 $2\sigma$。若最大差至多为 $2\sigma$，即使采用多个此类设置，只要每路分别容许这个误差，两支就可以在每个设置上给出同一报告。这里对 $|Y|$ 的三次依赖对应固定的形状和灵敏度梯度上限。
+
+### 原生门路线的接缝能给出精确的素数幂时延吗？ {#square-ou-native-prime-thirteen}
+
+`CERT` 对有理单位旋量
+$$
+p=(1271,341,1189,319)/1802
+$$
+施行[两个原生半周共轭](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) $C_i,C_j$。分子为 $(41\cdot31,11\cdot31,41\cdot29,11\cdot29)$，且 $41^2+11^2=31^2+29^2=1802$。记坐标为 $(w,x,y,z)$。两种顺序都到达 $C_k p$。由 $wz=xy$，两个候选接缝处的短弧均成直角。先经 $C_i p$ 的路线，连续两段的重叠量为 $a=60/901$、$b=780/901$。先经 $C_j p$ 时顺序为 $b,a$，直接从首至尾的重叠量为 $ab$。
+
+`MODEL` 取重叠量的负对数为谱时间，三条路线到终点的时刻都为 $-\log(ab)$。两个接缝的读数时刻分别为 $t_i=-\log a$ 与 $t_j=-\log b$，恰好相差 $\log13$。
+
+`MODEL` 在高度不超过 $H$ 的正零点纵坐标中按重数等权抽取一个 $\Gamma$，两条路线的记录共用它。每次记录中，终点相对相位都是一。两个接缝相位的距离平方为 $2-2\cos(\Gamma\log13)$。
+
+`ARGUED` 设 $N(H)$ 是制备所用的计数，由[经典临界线定理](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)和[固定时延的兰道公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)可得
+$$
+\mathbb E_H|e^{i\Gamma t_i}-e^{i\Gamma t_j}|^2
+=2+\frac{H\log13}{\pi N(H)\sqrt{13}}+O(H^{-1}).
+$$
+其中 $1/\log H$ 量级的项来自素数幂 $13$。保持几何路线，将谱时间尺度减半，时延便为 $(\log13)/2$。其指数为 $\sqrt{13}$，对应的素数幂权重为零，相位距离平方的均值为 $2+O(H^{-1})$。
+
+`MODEL` 计时器各自带有偏移时，可以用同一条路线的终点给接缝提供相位参考。两条路线的真实终点时刻同为 $T$，首段时差为 $v=t_i-t_j=\log13$。在一次零点抽样中，设第 $r$ 条路线从接缝至终点一直带有同一个偏移 $B_r$。记实测的两个单位相位为 $J_r=e^{i\Gamma(t_r+B_r)}$、$E_r=e^{i\Gamma(T+B_r)}$。
+
+`ARGUED` 四个相位给出逐次恒等式
+$$
+(J_i\overline{J_j})\,\overline{E_i}E_j=e^{i\Gamma v}.
+$$
+因此即使偏移随抽取的纵坐标而变，只要同路两次读数共用偏移，就能恢复上式中的素数读数。这个操作需要记录终点与接缝的相对相位。
+
+`MODEL` 单看接缝会得到怎样的结果？设 $\delta>0$ 固定，两路偏移各自在 $[-\delta,\delta]$ 上均匀分布，且与 $\Gamma$ 独立。以概率 $\theta$ 给两路同一个偏移，其余时候两路独立抽取。
+
+`ARGUED` 给定 $\Gamma=\gamma$，相对偏移的平均相位为 $\theta+(1-\theta)\operatorname{sinc}^2(\delta\gamma)$，其中 $\operatorname{sinc}(x)=\sin(x)/x$，在零处取一。由于 $N(U)=O(U\log(2+U))$，将纵坐标按倍增区间分组可得 $\sum_{\gamma>0}\operatorname{sinc}^2(\delta\gamma)<\infty$，和按重数计。因此
+$$
+\begin{aligned}
+\mathbb E_H\Re(E_i\overline{E_j})&=\theta+O_\delta(1/N(H)),\\
+\mathbb E_H|J_i-J_j|^2&=2+\theta\,\frac{H\log13}{\pi N(H)\sqrt{13}}+O_\delta(H^{-1}).
+\end{aligned}
+$$
+第二式对共享偏移部分应用固定时延的兰道公式。完全独立的偏移会把首个素数修正压到误差量级。终点的实部读数落在 $[-1,1]$，用 $m$ 次独立记录取平均来估计 $\theta$，均方误差为 $O_\delta(m^{-1}+N(H)^{-2})$。该估计针对这里指定的偏移抽样规则。
+
+`ARGUED` 此实验还受到弧长限制。若两条腿的弧角都为正且至多为 $\ell<\pi/2$，钟按 $-K\log(\text{重叠量})$ 读数，$K>0$ 固定，那么两条路线的首段时间之差的绝对值严格小于 $-K\log\cos\ell$。对固定几何路线，出现素数幂项要求谱时延至少为 $\log2$。因此附加增益 $g>0$ 须满足 $g>\log2/(-K\log\cos\ell)$。在缩小圆弧时，右端渐近等于 $2\log2/(K\ell^2)$。这一必要界针对固定时延公式中的素数项。即使在更小的时延处，两个接缝的相位也可以不同。
+
+`ARGUED` 用同样的原生门缩小两段弧，能逼近多小的增益？固定素数幂 $Q\ge2$。若两条路线以相反顺序经过弧角 $0<h<\ell<\pi/2$ 的两段，首段时差为
+$$
+\Delta=K\log(\cos h/\cos\ell)=K\int_h^\ell \tan x\,dx .
+$$
+`ARGUED` 将谱增益校准为 $g=\log Q/\Delta$，两个接缝在谱钟上的时差就恰为 $\log Q$。区间上有 $1\le\tan(x)/x\le\tan(\ell)/\ell$，故 $\Delta=\tfrac K2(\ell^2-h^2)(1+O(\ell^2))$，此估计也适用于两段弧长趋近的情形。若 $h/\ell\to r<1$，就有 $g\ell^2\to 2\log Q/[K(1-r^2)]$。若 $h/\ell\to1$，则这一乘积趋于无穷。两段恰好等长时，任何增益下首段时差都为零。
+
+`ARGUED` 上面的两条原生半周门指令即可逼近最小渐近系数。记 $(A_t,B_t)=((1-t^2)/(1+t^2),2t/(1+t^2))$。取 $u=1/n$、$v=1/n^2$、$n\ge3$，制备
+$$
+p_n=(A_vA_u,B_vA_u,A_vB_u,B_vB_u).
+$$
+这是满足 $wz=xy$ 的有理单位旋量。以 $i$ 共轭使最后两个坐标变号，重叠量为 $A_u^2-B_u^2=\cos(4\arctan u)$。以 $j$ 共轭则得 $\cos(4\arctan v)$。两种顺序到达同一终点，两个接缝均成直角，两段弧角 $\ell_n=4\arctan u$、$h_n=4\arctan v$ 在两条路线上互换。随 $n$ 增大，$h_n/\ell_n\to0$，且 $g_n\ell_n^2\to 2\log Q/K$。取 $Q=2$ 即可逼近上一段下界的渐近系数。这个构造固定门指令，对每次制备分别校准增益。
+
+### 增益固定时，零点目录需要覆盖多高？ {#square-ou-fixed-gain-zero-height}
+
+`MODEL` 对上面的两条原生路线固定 $g,K>0$。每次比较都从高度 $H$ 以下的 $N(H)$ 个正零点纵标中按重数等权抽取，两条路线共用所抽到的 $\gamma$。置 $d=gK\log(\cos h/\cos\ell)$、$s=Hd$。两条路线的终端计时相同，接缝处两个单位复相位之间的平均平方距离为 $D_H(d)=2-2\mathbb E_H\cos(d\gamma)$。
+
+`ARGUED` 记 $L_H=\log(H/(2\pi))-1$、$\operatorname{sinc}(s)=\sin(s)/s$、$\operatorname{Si}(s)=\int_0^s\operatorname{sinc}(v)\,dv$。$\operatorname{sinc}(s)$ 与 $\operatorname{Si}(s)/s$ 在零处的连续延拓值均为 $1$。当 $H\to\infty$ 时，对所有实数 $s$ 一致地有
+$$
+\mathbb E_H\cos(s\gamma/H)=\operatorname{sinc}(s)+
+\frac{\operatorname{sinc}(s)-\operatorname{Si}(s)/s}{L_H}
++O\!\left(\frac{1+|s|}{H}\right).
+$$
+从 Riemann–von Mangoldt 计数中减去 $x(\log(x/(2\pi))-1)/(2\pi)$，其在 $x=0$ 处延拓为零。余项为 $O(\log(2+x))$。对 $\cos(sx/H)$ 分部积分，在未归一化的和中产生 $O((1+|s|)\log(2+H))$ 的误差。令 $u=x/H$，光滑主项用到 $\int_0^1\cos(su)\log u\,du=-\operatorname{Si}(s)/s$。除以 $N(H)=HL_H/(2\pi)+O(\log H)$ 即得展开式。[零点计数误差](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+`ARGUED` 当 $H\to\infty$ 且 $\ell\to0$ 时，若 $Hd\to0$，接缝平均平方距离趋于 $0$。若 $Hd\to c\in(0,\infty)$，则趋于 $2-2\operatorname{sinc}(c)$。若 $Hd\to\infty$，则趋于 $2$。最后一种情形仍有 $s/H=d\to0$，故误差趋于零。在 $s\to0$ 时，对同一计数积分 $u^2$ 并展开余弦，得 $D_H(d)=s^2[1/3+2/(9L_H)+O(H^{-1}+s^2)]$。在上面的有理原生族中，$d\sim8gK/n^2$。因此取 $H/n^2\to\tau>0$ 时，$D_H(d)\to2-2\operatorname{sinc}(8gK\tau)$。
+
+这里的主项来自时延趋零时的零点计数。[素数幂时延的失谐计算](#square-ou-native-prime-detuning)给出了频率窗以非零素数幂时延为中心时的修正项。
+
+`ARGUED` 对不等长的两段弧，交换取极限的次序会改变结果。在 $H$ 固定时先收缩两段弧，所得极限为零。对每组固定的不等长弧先令 $H\to\infty$，由书中经典临界线定理与固定频率的 Landau 估计得到 $2$，再收缩弧时仍为 $2$。
+
+`CERT` 取 $H=300$、$s=\pi$ 作有限高度核验，用 $128$ 位区间计算其中 $138$ 个正零点的贡献，得到 $2.39940<D_H(\pi/H)<2.39941$。[固定频率的 Landau 估计](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) · [冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+### 接缝信号中的素数项能分辨多小的增益偏移？ {#square-ou-native-prime-detuning}
+
+`MODEL` 固定[相隔 $v=\log13$ 的两个原生接缝](#square-ou-native-prime-thirteen)。设实际增益等概率地取 $1+s/(Hv)$ 或 $1-s/(Hv)$，与抽取的纵坐标独立。当 $H>|s|/v$ 时两种增益都为正。两种设置下相位差的余弦取平均，便得到 $\cos(v\gamma)\cos(s\gamma/H)$。这里 $s$ 可调，频率偏移 $s/H$ 对应相对增益偏移 $s/(Hv)$。
+
+`ARGUED` 在高度 $H$ 内等权抽样，记两种增益平均后的接缝相位距离平方的均值为 $M_H(s)$。令 $a=\log13/(2\pi\sqrt{13})$，则
+$$
+M_H(s)=2+\frac{2aH}{N(H)}\frac{\sin s}{s}
++O\!\left(\frac{1+|s|}{H}\right),
+$$
+其中比值在 $s=0$ 处取一。固定时延的兰道余弦和在高度 $U$ 处等于 $-aU+O(\log(2+U))$。将其带余弦权重的计数测度乘以 $\cos(sU/H)$ 并作分部积分。线性项的积分为 $-aH\sin(s)/s$，端点误差为 $O(\log(2+H))$，乘子导数的绝对值积分至多为 $|s|$。再除以 $N(H)$ 即得此界。领先的素数项在 $s=\pi$ 处第一次为零，在 $(\pi,2\pi)$ 上变号。
+
+`MODEL` 若在窗边逐渐减小抽样权重，响应也会改变。使高度不超过 $H$ 的每一重正零点权重正比于 $w(\gamma/H)=2(1-\gamma/H)$，记 $N_w(H)=\sum_{0<\gamma\le H}w(\gamma/H)$。
+
+`ARGUED` 由 $N_w(H)=(2/H)\int_0^H N(u)\,du$ 及正纵坐标计数公式，$N_w(H)\sim N(H)$。对应均值 $M_{w,H}$ 满足
+$$
+\frac{N_w(H)}{2aH}(M_{w,H}(s)-2)
+=\frac{2(1-\cos s)}{s^2}+O\!\left(\frac{(1+|s|)\log(2+H)}H\right).
+$$
+领先函数就是 $\int_0^1 2(1-u)\cos(su)\,du$，在零点取值一。乘子 $w(u)\cos(su)$ 的总变差至多为 $2+2|s|$，因此仍可使用固定中心频率下的余项估计。该领先项恒非负，在 $2\pi$ 处首次为零。两种窗在各自的零点处仍允许出现由上述误差界控制的有限高度残差。
+
+### 固定谱钟时，哪些时差能由有理旋量精确给出？ {#square-ou-rational-clock-ratios}
+
+`ARGUED` 沿用[两条半周共轭路线](#square-ou-native-prime-thirteen)，限定 $wz=xy$。固定单位增益与 $K=1$，给定有理数 $Q>1$。要用有理单位旋量实现时差 $\log Q$，并使两个首段重叠满足 $0<a<b<1$，可以对一个正有理数 $X$ 作如下检验。记 $c=(Q-1)/(Q+1)$。制备存在，当且仅当存在 $X$ 使 $1+X^2$ 和 $X^2+c^2$ 均为有理数的平方，且 $X^2\ne c$。
+
+为说明这个检验，取 $(U,u)=(w+z,y-x)$、$(V,v)=(w-z,x+y)$。由单位范数和 $wz=xy$，两对坐标都在有理单位圆上。首段重叠满足 $a=UV-uv$、$b=UV+uv$，故 $UV>0$、$uv>0$。令 $X=|u/U|$、$Y=|v/V|$，便得 $XY=c$。两对圆坐标给出 $1+X^2=1/U^2$ 和 $X^2+c^2=X^2/V^2$。若 $X=Y$，两对圆坐标的内积 $b$ 为一，与正弧长条件相悖。
+
+反过来，令 $Y=c/X$。两个平方条件保证单位向量 $(U,u)=(1,X)/\sqrt{1+X^2}$ 与 $(V,v)=(1,Y)/\sqrt{1+Y^2}$ 均为有理向量。取
+$$
+(w,x,y,z)=\tfrac12(U+V,\ v-u,\ v+u,\ U-V).
+$$
+直接展开即得单位范数与 $wz=xy$。因为 $XY=c<1$ 且 $X\ne Y$，重叠满足 $0<a<b<1$，且 $b/a=(1+c)/(1-c)=Q$。两种原生门顺序仍到达同一终点，直接弧和两条折线的总钟时相同。
+
+`CERT` 三个制备的有理重叠量如下。
+
+| $Q$ | $X$ | $Y$ | $a$ | $b$ |
+|---:|---:|---:|---:|---:|
+| $13$ | $8/15$ | $45/28$ | $60/901$ | $780/901$ |
+| $16$ | $56/33$ | $495/952$ | $3696/69745$ | $59136/69745$ |
+| $23$ | $105/208$ | $572/315$ | $5460/152149$ | $125580/152149$ |
+
+三行沿用同一个谱钟，靠改变有理制备得到三个不同的时差。零点余弦和的兰道权重为 $\Lambda(Q)/\sqrt Q$。时差 $\log16$ 取素数幂权重 $(\log2)/4$，时差 $\log23$ 取 $(\log23)/\sqrt{23}$。
+
 ## D.6.2 用保留地址的门读数重建旋子 {#square-ou-native-return-tomography}
 
 `ARGUED` 如果两个制备从未对齐坐标符号，应怎样比较？在每个六爻地址上用新制备的副本读出 $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$，保留地址标签。这里 $\ell,r\in\{\pm1\}^3$ 为两个虚部符号三元组，$O_q$ 表示旋子 $q$ 的共轭作用在纯虚四元数上给出的正旋转。重叠等于两个单位四元数 $(1+\ell)/2$ 与 $q(1+r)\bar q/2$ 的点积。因此

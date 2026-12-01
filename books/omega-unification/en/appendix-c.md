@@ -1,6 +1,6 @@
 # Appendix C An Explicit Constant for the Fixed Haar Window
 
-Let $W$ be the fixed four-phase acceptance region of Chapter 2. Let $A_W(T)$ count its accepted positive zero ordinates through height $T$, with multiplicity. Section C.2 gives $|A_W(T)-cm(T)|<4.65T$ for every $T\ge1$, with $c=1/(4\pi^2)$ and $m(T)=T(\log(T/(2\pi))-1)$ (PROVED / CERT).
+Let $W$ be the fixed four-phase acceptance region of Chapter 2. Let $A_W(T)$ count its accepted positive zero ordinates through height $T$, with multiplicity. Section C.2 gives $|A_W(T)-cm(T)|<4.65T$ for every $T\ge1$, with $c=1/(4\pi^2)$ and $m(T)=T(\log(T/(2\pi))-1)$ (PROVED / CERT). [The two-clock experiment and film in Chapter 2](ch02-quaternion-clocks-and-haar-zeros.md) introduce the clocks used for the Haar-window count.
 
 The directional Vaaler and flow-line Beurling estimates give $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T<0.059273$ (sharpening $<0.060$ and proving the leading longitudinal error constant). The all-height constant applies to [partial summation in Chapter 12](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate) for every $H\ge1$. [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013) · [#3645](https://github.com/the-omega-institute/trureturing-books/issues/3645#issuecomment-7256352925)
 
