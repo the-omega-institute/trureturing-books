@@ -234,6 +234,24 @@ $$
 
 出界时用两个单位相位之差至多为二。固定 $\lambda,T$，让帧数 $n=m\ge2$，加入平面多边形的有限帧偏差后，总误差为 $O(1/m)$。沿单条记录仍可出现同向偏移；这里用的是指定布朗桥在每帧下的条件反射对称性。
 
+<a id="ou-native-hopf-full-poisson-spectrum"></a>
+
+**同一套球面导路能否逼近全部零点纵坐标上的平均相位？** `MODEL` 固定桥时长 $T>0$、已标定增益 $g\ne0$ 和泊松宽度 $w>0$。独立于随机桥抽取带符号的零点纵坐标 $\Gamma=\gamma$，每个纵坐标的归一化权重正比于 $(w^2+\gamma^2)^{-1}$，两种符号及重数均计入。[书中冻结的经典 RH 声明](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出临界线上的纵坐标。对所有标签使用相同的球极投影尺度 $\rho$ 与 $n$ 个时间段。记 $\delta=2\rho^2$，将 $|g\gamma|/\delta$ 舍入最近整数 $m_\gamma$，等距时采用固定规则。读出纤维回返 $P_{\rho,n}$ 的 $\operatorname{sgn}(g\gamma)m_\gamma$ 次幂。目标是总体均值 $\mathbb E_\Gamma F(T|g\Gamma|/2)$，其中 $F(z)=z/\sinh z$、$F(0)=1$。
+
+`ARGUED` 对每个标签，[逐边相位误差界](#ou-native-hopf-polygon-martingale)将读数均值与平面多边形均值 $F_n(Tm_\gamma\delta/2)$ 的差控制在 $\sqrt7\,m_\gamma\rho^4T^2+8e^{-1/(\delta T)}$ 内。随机桥的反射对称使两个符号对应的均值均为实数，零次幂精确等于一。频率舍入的代价至多为 $\delta\,\mathbb E|A_n|/2$，其中 $A_n$ 是多边形面积。给定节点，各小段的平均有向面积等于其弦段的有向面积。小段扣除线性插值后的桥波动均值为零，反射又使波动自身的面积变号。因此，对连续面积 $A$ 有 $A_n=\mathbb E(A\mid\text{节点})$。把[两个面积特征函数](#ou-native-bridge-polygon-area-spectrum)在零点展开，取其方差之差得
+$$
+\mathbb E(A-A_n)^2=\frac{T^2}{12}\left(\frac3n-\frac2{n^2}\right),\qquad
+\mathbb E|A_n|\le T/\sqrt{12}.
+$$
+
+对总体均值可以给出频率一致的界。设 $n\ge4$、$0<z\le\sqrt n$，记 $x=z/n$。由多边形公式，$F_n/F=(1-x^2)^{-n/2}\sinh(z)/\sinh(n\operatorname{artanh}x)\le\exp(2z^2/(3n))$。凸性给出 $0\le y\le1$ 时 $e^{2y/3}-1\le y$，又有 $z^2 F(z)\le6$，故在这一区间 $0\le F_n-F\le6/n$。若 $z\ge\sqrt n$，由关于 $n$ 的单调性，$F_n\le F_3=(1+z^2/27)^{-1}\le27/n$。至此覆盖全部频率。
+
+记 $\epsilon=\delta T$。取 $0<\epsilon<1$，固定 $g,T$，对于 $|\gamma|\le Y$ 的标签，逐边估计中依赖频率的项至多为常数乘 $\epsilon(1+|\gamma|)$。其余标签的相位误差至多为二。用泊松权重对 $N(Y)=O(Y\log Y)$ 分部求和，截断一阶绝对矩为 $O(1+\log^2Y)$，尾部权重为 $O((1+\log Y)/Y)$。取 $Y=1/\epsilon$，两个全谱总体均值的绝对差满足
+$$
+O_{T,g,w}\left(\epsilon(1+\log^2(1/\epsilon))+\frac1n\right).
+$$
+谐波量程有限的仪器可以只保留 $|\gamma|\le Y$，所需幂次的绝对值至多为 $\lceil|g|Y/\delta\rceil$，并计入舍弃的尾部权重。覆盖任意高纵坐标需要无上界的谐波阶数。每次取幂作用于已经测得的纤维相位，实现导路本身另有门数代价。[泊松尾部与截断矩](appendix-a-cayley-label-information.md#ou-native-right-paired-ordinate-sign-tag)
+
 正交拼接只在固定容差内成立时，读数还有多少自由度？取 $x=-\log\cos a$，将读数记为 $f(x)$，要求 $f(0)=0$ 且 $f\ge0$。若对所有 $x,y\ge0$ 均有 $|f(x+y)-f(x)-f(y)|\le\varepsilon$，则存在唯一的 $K\ge0$，使 $|f(x)-Kx|\le\varepsilon$ 处处成立。数列 $2^{-n}f(2^nx)$ 的相邻差由 $\varepsilon/2^{n+1}$ 包络，其极限可加且非负，因而为线性函数。取 $f(x)=Kx+\varepsilon(1-e^{-x})$，其误差在极限达到这一界。[Hyers 的稳定性论证](https://doi.org/10.1073/pnas.27.4.222)
 
 标定范围有界时，锐常数随之改变。若只在 $x+y\le L$ 上已知同一误差界，其中 $L>0$，则在 $[0,L]$ 上有 $|f(x)-xf(L)/L|\le2\varepsilon$。对 $0\le r<L$，把 $nL+r$ 处的函数值延拓为 $nf(L)+f(r)$。相加后越过 $L$ 的整数倍时，按距 $L$ 的余量切分其中一个加数，即可两次应用原误差界。延拓所得非负函数的拼接误差至多为 $2\varepsilon$，极限斜率为 $f(L)/L$。取 $L=\varepsilon=1$，对 $x>0$ 令 $f(x)=2\lceil Mx\rceil-1$，其中 $M$ 为正整数，另令 $f(0)=0$。其拼接误差至多为一。在略大于 $1-1/M$ 处，与端点标定之差可随 $M$ 增大逼近二。若可用全范围选择斜率，最小一致误差的锐界为 $\varepsilon$。这些结论都要求误差界在相应连续范围内的所有双弧组合上一致成立。 [有限范围内的拟合](#ou-clock-free-finite-calibration)
