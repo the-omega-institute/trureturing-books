@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "89d1d6516bfe7750b9a38807d1704698a3da42e0",
-  "pinned_at": "2026-12-01T08:01:29Z",
+  "commit": "604ffb5035568927f89131341c57e54017fc93df",
+  "pinned_at": "2026-12-01T08:36:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",

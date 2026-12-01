@@ -76,9 +76,9 @@ $$
 
 ### 边界注册与原生平稳观测 {#ou-boundary-native-observation}
 
-沿用[转移谱附录的全有理单位球扩展](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection)中的完整 64 地址核 $P$、群 $G$、全支撑高度律 $\mu$ 及归一化常数 $Z$，以及该处的实 Haar 准备。以下检验这些既定过程经上面注册后的观测，不改变其权重或准备。
+沿用[转移谱附录的全有理单位球扩展](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection)中的完整 64 地址核 $P$、群 $G$、全支撑高度律 $\mu$ 及归一化常数 $Z$，以及该处的实 Haar 准备。以下检验这些既定过程经上面注册后的观测，不改变其权重或准备。保留地址与原始钟所需的最粗状态是射影相等，完整必要性与充分性见[守卫下的返回层析](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state)。擦去地址后，每个更粗状态的联合端点／总时长障碍及平稳过去–未来钟相关，见[转移核的原始总时长证明](appendix-a-transfer-spectrum.md#ou-raw-duration-coarsening)。
 
-**边界注册何时保留转移律？** `ARGUED` 沿用上面的极小圆弧体注册 $\rho$，先在整个虚部空间的推广上检验全部 64 地址核。一个商转移必须满足强可集总性：同一注册纤维内任意 $x,v$ 对每个边界事件 $D$ 都有 $P^n(x,\rho^{-1}D)=P^n(v,\rho^{-1}D)$。对每个严格正锐角权重及每个有限 $n\ge1$，现有全有理核都不满足这个条件。
+**擦去地址后的边界转移。** `ARGUED` 沿用上面的极小圆弧体注册 $\rho$，先在整个虚部空间的推广上检验全部 64 地址核。求和后的商转移必须满足强可集总性：同一注册纤维内任意 $x,v$ 对每个边界事件 $D$ 都有 $P^n(x,\rho^{-1}D)=P^n(v,\rho^{-1}D)$。对每个严格正锐角权重及每个有限 $n\ge1$，现有全有理核都不满足这个条件。
 
 取同为模平方类一的有理单位旋量
 
@@ -122,15 +122,21 @@ $$
 
 **有限轨道与 Haar 的必要例外。** 在已有 $H/\{\pm1\}$ 的十二射线上，只有 $[i],[j],[k]$ 被合并。由任一虚轴单位出发，锐角输出恰为相应轴坐标 $+1/2$ 的八个半单位，内积全为 $1/2$。每个输出有三个地址：在 $A=yB\bar i$ 中要求 $\operatorname{Re}A=1/2$，化为三个独立符号之和等于一，恰有三解；$j,k$ 由循环置换相同。故三个合并输入的射影输出律都在八个普通八分体射线上均匀，每点概率 $1/8$，与正权重无关。其他纤维为单点，故此有限载体的求和核可强集总，包括其所有有限次幂。它适用于[已有的十二参考射线等权准备](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-return-tomography)，也适用于均匀选取 64 地址所诱导的不同准备。前者每条射线质量为 $1/12$；后者由已有 Hamming 重数给出四条轴射线各 $1/8$、八条八分体射线各 $1/16$。两种准备均予保留。个别地址仍不下降，且 $F([(1+i+j+k)/2])=[3+i+j+k]$ 不在这十二射线内，故可集总性不提供 $F$ 闭合。
 
+这个有限 $H$ 轨道上每条合法边的时长均为 $\log2$，所以其擦去地址后的联合端点／总时长律也通过注册，$n$ 步的总时长恒为 $n\log2$。[全有理钟障碍](appendix-a-transfer-spectrum.md#ou-raw-duration-coarsening)需要另一个轨道中的 $v$；保留地址的最粗细化结论则仍适用于有限载体。
+
 实 Haar 的边界又不同。先取反足射线，因为 $g(-q)=-g(q)$ 且内积权重相同，核可通过这一步。再取
 
 $$
 \mathcal D=\{[q]:\operatorname{Re}(gq)\ne0\text{ 对每个 }g\in G\}.
 $$
 
-$G$ 有限，所以其补集是有限个射影超平面的并，Haar 测度为零。$\mathcal D$ 对 $G$ 不变，而 $\rho$ 在其上单射，故原生链经此一一映射确实给出 $\rho(\mathcal D)$ 上几乎处处的 Markov 因子。全局尖端失败不构成 Haar 几乎处处的不可能性；有理全支撑律却不能丢弃这些正质量纤维。这里也未赋予选定二维盲平面以原本没有的闭合性。
+$G$ 有限，所以其补集是有限个射影超平面的并，Haar 测度为零。$\mathcal D$ 对 $G$ 不变，而 $\rho$ 在其上单射，故原生链经此一一映射确实给出 $\rho(\mathcal D)$ 上几乎处处的 Markov 因子；同一映射保留各合法边的原始时长及每个有限总时长。全局尖端失败不构成 Haar 几乎处处的不可能性；有理全支撑律却不能丢弃这些正质量纤维。这里也未赋予选定二维盲平面以原本没有的闭合性。
 
 ### 几何反射与原生路径配对 {#ou-boundary-native-geometric-reflection}
+
+**几何 $F$ 能提升到所需射影状态吗？** `ARGUED` 在完整射影载体上，不存在满足 $\rho J=F\rho$ 的对合 $J$。因为 $F$ 将未来尖端送到过去尖端，而后者的逆像只有标量射线 $[1]$，所有纯虚射线都必须被 $J$ 送到 $[1]$。至少 $[i],[j]$ 是不同输入，与对合的单射性矛盾。证明同时适用于原有理单位射线、所有有理射线和实射影载体；它是对指定全局注册与尖端交换的集合论障碍。
+
+普通域上的既有公式 $F(a+b)=B+ab$ 仍是所有有理普通射线的对合，$a>0,B>0$；它只是不在未塌缩的完整射影空间上延伸成该尖端交换。原有理单位射线还须满足反射后仍属平方类一，即由 $N(Fq)=BN(q)$ 要求 $B$ 为有理平方。上面的 $(2+i+2j)/3$ 已违反此条件。此全局结论不排除实际 $F$ 闭合的普通子域，亦不改变前述 Haar 几乎处处因子或各共同锐角边的精确钟相等条件。
 
 `ARGUED` 保留上述实际准备律，几何 $F$ 的一时刻分布已可精确检验。定义整个实边界上的有界读数
 
@@ -171,16 +177,16 @@ $$
 
 ## 短正交双路的实际边界输运 {#ou-actual-body-holonomy}
 
-见专题附录中的[短正交双路的实际边界输运](appendix-a-arc-body-transport.md#ou-actual-body-holonomy)。
+见专题附录中的[短正交双路的实际边界输运](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)。
 
 ## 实际法线联络的双侧有理旋子 {#ou-body-normal-bilateral-rotor}
 
-见专题附录中的[实际法线联络的双侧有理旋子](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor)。
+见专题附录中的[实际法线联络的双侧有理旋子](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)。
 
 ## 实际圆弧路径上的精确法线正交接合时钟 {#ou-body-normal-right-join}
 
-见专题附录中的[实际圆弧路径上的精确法线正交接合时钟](appendix-a-arc-body-transport.md#ou-body-normal-right-join)。
+见专题附录中的[实际圆弧路径上的精确法线正交接合时钟](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)。
 
 ## Gram 行列式度量直达与折行切标架输运之差 {#ou-s3-transport-gram-deficit}
 
-见专题附录中的[Gram 行列式度量直达与折行切标架输运之差](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit)。
+见专题附录中的[Gram 行列式度量直达与折行切标架输运之差](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit-transport)。
