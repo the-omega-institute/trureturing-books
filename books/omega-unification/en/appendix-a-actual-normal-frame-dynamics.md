@@ -214,6 +214,34 @@ Two different mechanisms can give the same positive deficit. Fix $c>0$. Persiste
 
 The compact delay range matters. As $s_1=s_2\downarrow0$, bounded convergence gives $\rho/r\to1$ for every fixed coupling, including independent marks with positive clipped mismatch. For the full absolute RH law, the smallest ordinate $\lambda_0$ has mass $p_0>0$, and bounded convergence gives $e^{\lambda_0u}L(u)\to p_0$ as $u\to\infty$. Persistent marks with $s_2=ks_1$ for fixed $k>0$, $k\ne1$, then satisfy $\rho/r\to1$ as $s_1\to\infty$ despite $|s_1-s_2|\to\infty$.
 
+`ARGUED` **One reference shift per route distinguishes the mechanisms.** Retain the preceding population model and additionally assume that $L$ is known and an additive delay $d>0$, independently calibrated in effective units, can be applied to each route, keeping its detector amplitude, mark marginal and geometry fixed. Each shifted trial multiplies the original response by $e^{-d\Lambda_i}$ using that trial's retained mark. Individual samples need not be shared across experimental settings, but the preparation must be reproducible. A commanded route-time shift under unknown gain requires a different calibration. The three baseline readings are the two squared norms and their cross moment, and two added scalar squared norms give
+
+$$
+Q_i(d)=\mathbb E\|e^{-d\Lambda_i}Z_i\|_{\rm HS}^2=a_i^2L(2s_i+2d),\qquad
+\frac{Q_i(d)}{Q_i(0)}=R_d(s_i),\qquad
+R_d(s)=\frac{L(2s+2d)}{L(2s)}.
+$$
+
+By the continuous strictly positive second derivative of $h=\log L$ established above, for every $s>0$ we have
+
+$$
+\frac{d}{ds}\log R_d(s)
+=2\int_{2s}^{2s+2d}h''(u)du>0.
+$$
+
+Thus each ratio uniquely determines $s_i$ within its range, recovering $\kappa_i=s_i/t_i$ and $a_i=\sqrt{Q_i(0)/L(2s_i)}$. The sharp ceiling then gives the exact persistence test
+
+$$
+\frac{\rho}{r}=C(s_1,s_2)
+=\frac{L(s_1+s_2)}{\sqrt{L(2s_1)L(2s_2)}}
+\quad\Longleftrightarrow\quad
+\Lambda_1=\Lambda_2\ \text{almost surely},
+$$
+
+whether or not $s_1=s_2$. If $0<a\le s,\widehat s\le b<\infty$, put $m_d=\min_{u\in[2a,2b+2d]}h''(u)>0$. The derivative above is at least $4dm_d$, so $|\log R_d(\widehat s)-\log R_d(s)|\le\eta$ implies $|\widehat s-s|\le\eta/(4dm_d)$.
+
+Two added readings are minimal within this experiment family. Fix $c>0$. Nondegeneracy gives $J=L(c)^2/L(2c)\in(0,1)$. Model A uses persistent marks with $s_1=c$ and $s_2=c+e$. For sufficiently small $e>0$, continuity and strict log-convexity give $J<C(c,c+e)<1$. Model B has both delays equal to $c$ and mixes the diagonal coupling with independent marks, with diagonal weight $\theta=(C(c,c+e)-J)/(1-J)\in(0,1)$. Its normalized reading is also $C(c,c+e)$. The positive independent component and nondegenerate marginal make its marks nonpersistent. For any common positive baseline squared norms $q_i$, choose $a_i=\sqrt{q_i/L(2s_i)}$ in each model. Both squared norms and the baseline cross moment $rC(c,c+e)\sqrt{q_1q_2}$ then agree. Route 1 also gives the same $Q_1(x)=q_1L(2c+2x)/L(2c)$ in both models for every added effective delay $x>0$, so even arbitrarily many extra norm readings on that route cannot suffice. Swapping route labels gives the route 2 obstruction. Since the $q_i$ are arbitrary and $C$ is symmetric, the same obstruction holds when the route for the sole added measurement is chosen after the baseline readings. The minimum counts population marginal squared norms in this experiment family.
+
 These kernels also connect directly to the prime smoothing in the book. Let $P_v(s)$ be the Gaussian-variance-$v$ smoothing of the two-sided prime-power weights at $\pm\log n$, and subtract its pole and gamma contributions under the convention in the composable smoothing windows, obtaining the residual $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$. By the imported RH the frequencies are real. Since $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$, absolute summability of the Poisson law permits integration of this combined residual and gives
 
 $$
