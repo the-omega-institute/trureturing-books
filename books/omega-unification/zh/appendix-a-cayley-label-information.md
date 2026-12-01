@@ -247,7 +247,7 @@ $$
 
 ### 三个限速设置能否测出一个孤立零点的权重？ {#ou-corner-three-cap-test}
 
-固定圆弧大小及增益，进行[限速扫描](#ou-corner-speed-cap-scan)。用标定后的 $p=k_h(H)$ 作阈值坐标，置 $V=k_h(F_h)$。由于 $k_h$ 在 $[0,\pi/h]$ 上递增，该设置下的归一化平均读数为 $J_h(p)=\mathbb E\min(V,p)$。取 $0<d<p$ 且 $p+d<k_h(\pi/h)$，依次用 $H=k_h^{-1}(p-d),k_h^{-1}(p),k_h^{-1}(p+d)$ 设定三个实际限速。则
+`ARGUED` 固定圆弧大小及增益，进行[限速扫描](#ou-corner-speed-cap-scan)。用标定后的 $p=k_h(H)$ 作阈值坐标，置 $V=k_h(F_h)$。由于 $k_h$ 在 $[0,\pi/h]$ 上递增，该设置下的归一化平均读数为 $J_h(p)=\mathbb E\min(V,p)$。取 $0<d<p$ 且 $p+d<k_h(\pi/h)$，依次用 $H=k_h^{-1}(p-d),k_h^{-1}(p),k_h^{-1}(p+d)$ 设定三个实际限速。则
 $$
 B_h(p,d)=\frac{2J_h(p)-J_h(p-d)-J_h(p+d)}d
 =\mathbb E\left(1-\frac{|V-p|}d\right)_+ .
@@ -285,9 +285,9 @@ $3n$ 个独立读数的联合亲和度为各自亲和度之积。若 $n\rho^2/(\
 
 ### 被整圈折叠的一个高度，需要几个增益设置才能辨认？ {#ou-corner-folded-height-gains}
 
-在尺度 $h$ 上进行[限速扫描](#ou-corner-speed-cap-scan)，读到的是折叠高度 $f_T(x)=\operatorname{dist}(x,T\mathbb Z)$，其中 $x=|\Gamma|$、$T=2\pi/h$。设仪器能保存同一次制备，在其上比较不同增益。例如，对一个保存的样本理想扫描限速，读数正比于 $k_h(\min(f_T(x),H))$。上升段在 $H=f_T(x)$ 处结束，两端特例分别是信号恒为零和在 $T/2$ 处达到饱和。这种联合读取是仪器假设。
+`MODEL` 在尺度 $h$ 上进行[限速扫描](#ou-corner-speed-cap-scan)，读到的是折叠高度 $f_T(x)=\operatorname{dist}(x,T\mathbb Z)$，其中 $x=|\Gamma|$、$T=2\pi/h$。设仪器能保存同一次制备，在其上比较不同增益。例如，对一个保存的样本理想扫描限速，读数正比于 $k_h(\min(f_T(x),H))$。上升段在 $H=f_T(x)$ 处结束，两端特例分别是信号恒为零和在 $T/2$ 处达到饱和。这种联合读取是仪器假设。
 
-对 $x,y\ge0$，第 $i$ 路读数相同，当且仅当 $y-x\in T_i\mathbb Z$ 或 $y+x\in T_i\mathbb Z$。若 $T_1/T_2$ 为无理数，两路选择同一个符号就只能有 $x=y$。选择相反符号时，所有相异候选对恰为
+`ARGUED` 对 $x,y\ge0$，第 $i$ 路读数相同，当且仅当 $y-x\in T_i\mathbb Z$ 或 $y+x\in T_i\mathbb Z$。若 $T_1/T_2$ 为无理数，两路选择同一个符号就只能有 $x=y$。选择相反符号时，所有相异候选对恰为
 $$
 \left\{\tfrac12|kT_1-\ell T_2|,\ \tfrac12|kT_1+\ell T_2|\right\},\qquad k,\ell\in\mathbb Z,\quad k\ell\ne0 .
 $$
