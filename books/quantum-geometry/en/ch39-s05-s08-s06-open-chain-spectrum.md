@@ -839,6 +839,8 @@ $$
 The full chain is even and invertible, so $P_-=(1-\operatorname{sgn}H)/2$. Since $Q_IQ_{I^c}=0$, the entropy inequality $S(I)\le2\|Q_IP_-Q_{I^c}\|_1$ of [@rem-ch39-p2e-tribonacci-half-filled-interval] gives $S(I)=O_\rho(\log(2+\ell))$. This argument directly covers odd intervals and single sites.
 
 The full state is pure, so $S(I)=S(I^c)$. Write the complement as two possibly empty end segments $L,R$. By subadditivity, $S(I^c)\le S(L)+S(R)$, and both segments have length at most $N-\ell$. Combining their logarithmic bounds with the bound in $\ell$ and absorbing a factor of at most two into the constant gives the uniform bound in $\min\{\ell,N-\ell\}$. Empty intervals, the full chain, and empty end segments have zero entropy. All constants and scale thresholds depend only on the fixed $\rho$. Determining sharp growth requires corresponding lower bounds, as discussed in [@prob-ch39-p2e-fractal-horizon].
+
+Every sufficiently long actual even chain has a cut in its middle third that attains this logarithmic order. [@rem-ch39-p2e-tribonacci-log-entropy-lower]
 :::
 
 We can now gather all eight concepts into a single line-break-free epistemic alignment table so that the formal core, classical literature, numerical evaluations, and interpretive boundaries of every link stand side by side:
