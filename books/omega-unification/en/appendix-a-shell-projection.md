@@ -130,4 +130,18 @@ The minimum cell bounds exceed $0.2306,0.0661,0.0266,0.0671,0.0430$, respectivel
 
 `MODEL` A physical proper-time window $Q^{-2}\le\tau\le2Q^{-2}$ would map to $m_*^2/Q^2\le t\le2m_*^2/Q^2$ **if** the squared mass operator were $m_*^2L_q$ with a specified mass scale $m_*$. The preceding sign test applies to that choice and to these two candidates. The induced-gravity calculation uses physical masses and signed species weights, making its curvature integrals sensitive to cancellations. Predicting the Newton constant would also require the mass assignment, field weights and cutoff calibration entering those integrals. [Proper-time calibration and the physical mass spectrum](ch11-parent-spectrum-calibration.md)
 
+Can averaging charge sectors hide the zero background at several observation times? Use unit edge weights as above, let $D_q(t)=K_{q,2}(t)-K_{q,1}(t)$, and form $D_w(t)=\sum_q w_qD_q(t)$ with $w_q\ge0$, $\sum_q w_q=1$. The weights are the same at both backgrounds and every time. At any one positive time both signs occur among the charges, so an appropriate mixture can cancel that reading.
+
+`CERT` Two specified times exclude simultaneous cancellation for every such mixture. Put $u_q=D_q(1/4)$ and $v_q=D_q(1/2)$. Evaluating the ten enclosed spectra shows that $(11u_q-7v_q)/18$ exceeds $0.0002356$ in every sector. The sharp bound on $\max(|D_w(1/4)|,|D_w(1/2)|)$ lies in $(0.00023690,0.00023691)$. To reproduce it, choose $\alpha=(v_6-v_{-3})/(v_6-v_{-3}+u_6-u_{-3})$. The linear functional $(u,v)\mapsto\alpha u-(1-\alpha)v$ has dual norm one since $\alpha\in(0.61109,0.61110)$. Its minimum over the five points occurs at both $q=-3$ and $q=6$, as direct substitution into the enclosed spectra verifies. The segment between those two points meets $v=-u$ with weight
+$$
+\beta=\frac{u_6+v_6}{u_6+v_6-u_{-3}-v_{-3}}\in(0.59705,0.59706)
+$$
+on charge $-3$. At this mixture the maximum norm equals the functional, attaining the lower bound.
+
+A different choice of times admits exact simultaneous cancellation with every weight strictly positive. Form a matrix whose rows are $D_q(1/2),D_q(1),D_q(2),1$, with columns indexed by $q$. Solve twice for right-hand side $(0,0,0,1)^\mathsf T$, omitting first the charge-$2$ column and then the charge-$1$ column. The two determinants lie in $(-1.200,-1.198)\times10^{-5}$ and $(-1.753,-1.751)\times10^{-4}$, respectively. Insert a zero at the omitted charge and average the two solutions. In order $(1,2,-3,-4,6)$, the resulting weights, each shown within $10^{-7}$, are
+$$
+(0.00435966,\ 0.00029841,\ 0.50690355,\ 0.04201444,\ 0.44642394).
+$$
+The exact averaged solution cancels all three readings. These weights describe an instrument that mixes charge channels. Using them in the gravitational heat integral would require a physical derivation of the species content and its signed coefficients.
+
 Continue with [the index of replay scripts and certificates](appendix-a.md#sec-ou-appa-script-index).
