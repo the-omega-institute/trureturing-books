@@ -57,6 +57,7 @@
 - [附录 C 固定哈尔窗计数的显式常数](appendix-c.md)
   - [C.6 零点实部权重与频率相位抵消](ch03-s02-real-part-weights-and-phase-cancellation.md)
   - [C.7 泊松制备与时钟读数](ch03-s04-poisson-preparations-and-clock-readouts.md)
+    - [两条比较读数恢复有限带符号 Hopf 输运](ch03-s04-s01-finite-signed-hopf-grid.md)
   - [C.8 素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)
   - [C.9 零点谱读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
     - [C.9.7 素数幂跳跃的时钟标定](ch03-s04-s09-s01-prime-jump-calibration.md)
