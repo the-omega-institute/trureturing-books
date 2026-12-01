@@ -92,67 +92,34 @@ The optimal uniform coefficient remains open. Estimates beyond the results in th
 
 ## Tetrahedra sharing a triangular face {#sec-appe-round-tetrahedra-common-face}
 
-**Manual derivation.** For $m\ge1$, let $F_m$ have a triangle $012$ and $m$ further vertices, each joined to $0,1,2$, with no edges between these further vertices. The $m$ tetrahedra have the same three shared edge gains. Write $C(F_m)=\sup_{e>0}R/e$, using the maximum defect of all triangles, and let $C_{\rm flat}(F_m)$ restrict the supremum to assignments with identity holonomy on $012$. Then
-
+**Manual derivation.** Let $F_m$ consist of a triangle $012$ and $m$ private apices, each joined to all three vertices of the triangle. Let $e$ be the largest triangle defect, $R$ the minimum worst-edge radius, and $C(F_m)=\sup_{e>0}R/e$ for round unit-quaternion gains. For every finite $m$, $C(F_m)<1$, and
 $$
- C(F_m)<1,\qquad C_{\rm flat}(F_m)<\tfrac34\quad(m<\infty),\qquad
- \lim_{m\to\infty} C(F_m)=1,\qquad
- \lim_{m\to\infty} C_{\rm flat}(F_m)=\tfrac34 .
+ 1-C(F_m)=\Theta(m^{-1/2})\qquad(m\to\infty).
 $$
+A book with 36 pages already gives $R/e\ge2/3$, above the sharp single-tetrahedron coefficient $c_*$.
 
-Fix $x_0=1$ by common left multiplication. For shared potentials $x_i$ put $h_i=x_i g_{i,i+1}x_{i+1}^{-1}$, with indices modulo three. At a private apex $a$ the three preferred centers are $c_i=x_i g_{ia}$, and the corresponding triangle cosines are $\operatorname{Re}(h_i c_{i+1}c_i^{-1})$. The best minimum apex cosine equals $\operatorname{dist}(0,\operatorname{conv}\{c_0,c_1,c_2\})$. Indeed, for every unit $z$ the closest hull point $p$ gives $\min_i z\cdot c_i\le z\cdot p\le |p|$. When $p\ne0$, the choice $p/|p|$ attains this value because $(c_i-p)\cdot p\ge0$. When $p=0$, choose a unit vector perpendicular to the three centers in $\mathbb R^4$. Each apex can be fitted independently once the shared potentials are chosen.
+Gauge the gain on every spoke incident to vertex $0$ to the unit quaternion, and fix the potential $x_0=1$. Write $g_{12}=A=\exp(I\phi)$, with $\phi\le e$. For fixed shared potentials $x_1,x_2$, a page $a$ has centers $c_0=1$, $c_1=x_1g_{1a}$, $c_2=x_2g_{2a}$. Its best minimum apex cosine equals the distance $d_a$ from $0$ to their real convex hull. Indeed, if $v$ is the nearest hull point, any unit $z$ satisfies $\min_i z\cdot c_i\le z\cdot v\le\|v\|$. For $v\ne0$, the projection inequality gives equality at $z=v/\|v\|$. For $v=0$, take $z$ perpendicular to all three centers in $\mathbb R^4$. Each private apex can be fitted independently.
 
-**Strict bounds for finite $m$.** Let $\phi$ be the shared holonomy angle and choose its cube root $q$ of angle $\phi/3$. The recursion $x_{i+1}=q^{-1}x_i g_{i,i+1}$ gives three residuals $h_i=q$ and returns to $x_0=1$. The shared errors are at most $\pi/3$.
+**Two angles force radius $\pi/2$.** Fix $A=I$ and a single real plane $P=\operatorname{span}\{I,J\}$ in imaginary quaternion space, with $I,J$ orthonormal. Choose $g_{1a},g_{2a}$ independently on its unit circle. All triangle cosines are zero. Indeed $\operatorname{Re}I=\operatorname{Re}g_{1a}=\operatorname{Re}g_{2a}=0$, and $\operatorname{Re}(I g_{2a}g_{1a}^{-1})=0$ because the three imaginary vectors are coplanar.
 
-**An absolute radius bound for $m$ pages.** There is a universal $c>0$ such that $R\le\pi/2-c/\sqrt m$ for every assignment on $F_m$. Fix $x_0=1$. Take independent uniformly distributed $x_1,x_2$ on the unit quaternion sphere and consider a single page. Its centers $c_1,c_2$ are independent uniform points by right invariance, and $c_0$ is fixed. Let $\theta=d(c_0,c_1)$ and $Z$ be the Euclidean distance of $c_2$ from the real plane spanned by $c_0,c_1$, which has dimension two almost surely. Conditional on $c_1$, $Z^2$ is uniform on $[0,1]$. In orthonormal coordinates adapted to this plane, the parametrization $(\cos t\cos a,\cos t\sin a,\sin t\cos b,\sin t\sin b)$ has volume density proportional to $\sin t\cos t$, with $0\le t\le\pi/2$ and $Z=\sin t$. Also $\theta$ has density $2\sin^2\theta/\pi$ on $[0,\pi]$, so $\mathbb E[(\sin\theta)^{-2}]=2$. The volume $V$ of the parallelepiped on the three centers therefore satisfies
+For any shared trial, the possible centers $c_1,c_2$ range over the unit circles of the real planes $P_1=x_1P$, $P_2=x_2P$ in $\mathbb R^4$. If the planes have nonzero intersection, take opposite unit centers in it. Otherwise $P_1\oplus P_2=\mathbb R^4$. Decompose $-1=v_1+v_2$ with $v_i\in P_i$ and choose $c_i=v_i/\|v_i\|$ whenever $v_i\ne0$. A zero summand allows any center on its circle. In either case $0\in\operatorname{conv}\{1,c_1,c_2\}$, so this page costs $\pi/2$.
 
+For $n^2$ pages, take all ordered pairs from the regular $n$-gon on that same unit circle. Rounding the preceding two gains to the nearest vertices moves each center by round distance at most $\pi/n$. Every apex potential for the rounded page fits the original page with at most $\pi/n$ additional error. Thus $R\ge\pi/2-\pi/n$ while $e=\pi/2$. With $n=6$ this gives the stated 36-page bound. Taking $n=\lfloor\sqrt m\rfloor$ and duplicating pages gives $C(F_m)\ge1-2/\lfloor\sqrt m\rfloor$. A countable dense set of angle pairs forces radius $\pi/2$ by the same approximation.
+
+**A uniform gap for finite $m$.** Put $q=\exp(I\phi/3)$ and first choose $x_1=q^{-1}$, $x_2=q$. The three cyclic shared residuals $h_i=x_i g_{i,i+1}x_{i+1}^{-1}$ (indices modulo three) all equal $q$. The perpendicular apex choices give $R\le\pi/2$. For any prescribed $e\in(\pi/2,\pi]$, append to the preceding grids the page $g_{1a}=\exp(Ie)$, $g_{2a}=1$. Its three apex defects are $e,0,e-\pi/2$, so the supremum of the absolute radius over all finite books of that defect is $\pi/2$. Each apex face gives $d(c_i,h_ic_{i+1})\le e$, so the centers have pairwise distances at most $s=e+\phi/3$. If $s\le2\pi/3$, every convex combination with weights $\lambda_i$ has squared norm at least $\cos s+(1-\cos s)\sum_i\lambda_i^2\ge(1+2\cos s)/3$. Since $U(s)\ge s/2$, including the shared errors $\phi/3\le s/2$, this gives
 $$
- V=\sin\theta\,Z,\qquad
- \Pr(V<\varepsilon)\le\mathbb E\!\left[\frac{\varepsilon^2}{\sin^2\theta}\right]
- =2\varepsilon^2 .
+ R\le U(s)=\arccos\sqrt{(1+2\cos s)/3}
+           =\arcsin\!\left(\frac{2}{\sqrt3}\sin(s/2)\right).
 $$
+In particular $R\le U(4e/3)$ for $0<e\le\pi/2$. The function $U$ is strictly convex, since for $b=2/\sqrt3$ its second derivative is $b(b^2-1)\sin(s/2)/(4(1-b^2\sin^2(s/2))^{3/2})>0$ in the interior. As $U(0)=0$ and $U(2\pi/3)=\pi/2$, the ratio $U(4e/3)/e$ increases strictly to $1$.
 
-Let $\sigma_1\ge\sigma_2\ge\sigma_3$ be the singular values of the matrix with columns $c_0,c_1,c_2$. Their product is $V$ and their squares sum to $3$. Hence $\sigma_1\sigma_2\le3/2$. Every convex weight vector has norm at least $1/\sqrt3$, so the hull distance, and thus the best apex cosine, is at least $2V/(3\sqrt3)$.
+Perturb $x_1,x_2$ independently and uniformly in round caps of radius $\delta=\pi/24$ around the equal-thirds choice. Each cap has normalized volume $p=(\delta-\sin\delta\cos\delta)/\pi$, and every shared error remains at most $\pi/3+2\delta=5\pi/12$. If $d_a\le t\le1/8$, choose convex weights giving hull norm at most $t$. Since $t\ge\lambda_0-(\lambda_1+\lambda_2)$, at least one of $\lambda_1,\lambda_2$ is at least $(1-t)/4>1/8$. Projecting the convex combination orthogonally to the span of $1$ and the other center puts the selected center within Euclidean distance $8t$ of that span. Conditional on the other shared frame, this center is uniform on a cap of volume $p$. For uniform measure on $S^3$ the squared distance to a fixed real two-plane is uniform on $[0,1]$, by polar coordinates in the plane and its orthogonal complement. A span of smaller dimension can be enlarged to a two-plane. Taking both choices of center gives $\Pr(d_a\le t)\le128t^2/p$.
 
-Around the two equal-thirds shared potentials take round balls of radius $\pi/24$, each of normalized volume $b>0$. Inside their product the shared errors are at most $\pi/3+2(\pi/24)=5\pi/12$. The product has probability $b^2$. With $\varepsilon=b/(2\sqrt m)$, the union of all page events $V<\varepsilon$ has probability at most $2m\varepsilon^2=b^2/2$. Some pair of shared potentials in the product thus has $V\ge\varepsilon$ on every page, even though the pages use the same random pair. Fitting the apexes independently and using $\arccos u\le\pi/2-u$ for $0\le u\le1$ proves the bound with $c=\min\{\pi/12,b/(3\sqrt3)\}$. At the critical defect $e=\pi/2$ this gives $R/e\le1-2c/(\pi\sqrt m)$.
-
-For $0<e<\pi/2$, normalize the spokes at $0$ and put $g_{12}=A=\exp(I\phi)$, with $\phi\le e$. At $x_1=x_2=1$ an apex has centers $1,y_1,y_2$ with $\operatorname{Re}y_j\ge\cos e$ and $d(y_1,Ay_2)\le e$. Its radius is at most $e$. Equality would require a convex combination with real part $\cos e$ and imaginary part zero. Only $y_1,y_2$ can occur, both with real part $\cos e$ and opposite imaginary parts of equal length. Then $d(y_1,y_2)=2e<\pi$. Equality in $d(y_1,y_2)\le d(y_1,Ay_2)+\phi\le2e$ forces $\phi=e$ and $Ay_2$ to be the unique midpoint $1$. Thus $y_1=A$, $y_2=A^{-1}$.
-
-**A uniform fit for a fixed acute defect bound.** For every $0<E<\pi/2$ there exists $\delta(E)>0$ such that every $F_m$ assignment with defect at most $E$ satisfies $R\le E-\delta(E)$, independently of $m$. In the hub gauge, a common conjugation allows $A=g_{12}=\exp(I\phi)$ to use one fixed imaginary unit $I$, with $0\le\phi\le E$. Consider the compact set of all single-page data $(\phi,y_1,y_2)$ with $\operatorname{Re}y_i\ge\cos E$ and $d(y_1,Ay_2)\le E$. At $x_1=x_2=1$, the only data for which the apex requires radius $E$ are $\phi=E$, $y_1=\exp(IE)$, $y_2=\exp(-IE)$, by the midpoint argument above.
-
-Put $s=\tfrac12\sin E$. The subset where $\operatorname{Im}y_1\cdot I>s$ and $\operatorname{Im}y_2\cdot I<-s$ is an open neighborhood of this exceptional point. Set $x_1=\exp(-It)$ and $x_2=\exp(It)$. Throughout this neighborhood the apex potential $1$ gives both moved centers real parts at least $\cos E\cos t+s\sin t>\cos E$ for every sufficiently small $t>0$. On the compact complement, continuity of the minimum apex radius gives an initial gap $\delta_0>0$ below $E$. Moving the shared potentials increases that radius by at most $t$. Choose one such $t<\min(\delta_0/2,E/3)$. The shared errors are $t,|\phi-2t|,t$, with maximum at most $\max(2t,E-2t)<E$. These three uniform margins give $\delta(E)$ for all possible pages together.
-
-To control small defects, three unit centers at pairwise distances at most $t<2\pi/3$ have hull distance at least $\sqrt{(1+2\cos t)/3}$. Expand the squared norm of any convex combination with weights $\lambda_i$ and use $\sum_i\lambda_i^2\ge1/3$. Their radius is consequently at most
-
+Set $t_m=\sqrt{p/(256m)}$. With probability at least $1/2$ all $m$ hull distances exceed $t_m$, by the union bound. The shared cosines are at least $\cos(5\pi/12)>t_m$, so $R\le A_m=\arccos t_m$ for every assignment. The two radius bounds meet at
 $$
- U(t)=\arcsin\!\left(\frac{2}{\sqrt3}\sin(t/2)\right).
+ e_m=\tfrac34\arccos\!\left((3t_m^2-1)/2\right),\qquad U(4e_m/3)=A_m .
 $$
-
-In the equal-thirds fit, $d(c_i,h_i c_{i+1})\le e$ gives $d(c_i,c_{i+1})\le e+\phi/3\le4e/3$. Thus $\limsup_{e\downarrow0} R/e\le 4/(3\sqrt3)<1$. When the shared face is flat one may take all $h_i=1$, giving $R\le U(e)$ for $e<2\pi/3$. The ratio $U(e)/e$ strictly increases from $1/\sqrt3$ to $3/4$. Indeed $U(0)=0$, and with $b=2/\sqrt3$ one has $U''(e)=b(b^2-1)\sin(e/2)/(4(1-b^2\sin^2(e/2))^{3/2})>0$. For $e\ge2\pi/3$ use $R<\pi/2$. For either class the positive-defect ratio is continuous on the compact set of gains with defect bounded away from zero. Combined with the small-defect estimates, the pointwise strict bounds yield the asserted strict bounds on each fixed finite graph.
-
-**Pages forcing the coefficient $1$.** Fix the shared gains $g_{01}=g_{02}=1$, $g_{12}=I$ once for the entire graph. Given any trial $x_1,x_2$ whose shared errors are all below $\pi/2$, write $h_i=a_i(1+u_i)$ with $a_i>0$ real and $u_i$ imaginary. The product $h_0h_1h_2$ has real part zero. Quaternion multiplication gives
-
-$$
- 1=S+D,\qquad S=\sum_{i<j}u_i\cdot u_j,\qquad D=\det[u_0,u_1,u_2].
-$$
-
-Let $V=[u_0,u_1,u_2]$, let $H$ have zero diagonal and off-diagonal entries $1/2$, and set $B=VHV^T$. Then $\operatorname{tr} B=S$, $\det B=D^2/4$, and $H$ has eigenvalues $1,-1/2,-1/2$. If $V$ is singular, $\operatorname{tr} B=1$ and $B$ has at most one positive eigenvalue by its quadratic form, so its largest eigenvalue is at least $1$. If $V$ is invertible, congruence gives eigenvalues $\lambda,-\mu,-\nu$ with $\lambda,\mu,\nu>0$. If $\lambda<1$, then
-
-$$
- 1=S+D\le\lambda-\mu-\nu+2\sqrt{\lambda\mu\nu}
- \le\lambda+2(\sqrt\lambda-1)\sqrt{\mu\nu}<1 .
-$$
-
-Thus there is a unit imaginary $J$ with $J^TBJ\ge1$. Put $p_i=-u_i\cdot J$ and choose the sign of $J$ so $\sum_i\arctan p_i\ge0$. The real part of the ordinary complex product $\prod_i(1+\mathrm i p_i)$ equals $1-\sum_{i<j}p_i p_j=1-J^TBJ\le0$. Since the sum of the three principal arguments is in $[0,3\pi/2)$, it is at least $\pi/2$. Hence $b_i=\pi/2+\arctan p_i$ lie in $(0,\pi)$ and sum to at least $2\pi$. Take $\beta_i=2\pi b_i/\sum_j b_j$ and put
-
-$$
- c_0=1,\qquad c_1=\exp(J\beta_0),\qquad
- c_2=\exp(J(\beta_0+\beta_1)),\qquad g_{ia}=x_i^{-1}c_i .
-$$
-
-The consecutive circular gaps $\beta_i\le b_i<\pi$ sum to $2\pi$, so the hull of the three centers contains zero. Their best apex radius at this trial is $\pi/2$. Each new triangle has cosine $a_i(\cos\beta_i+p_i\sin\beta_i)\ge0$, since $0\le\beta_i\le\pi/2+\arctan p_i$. The shared face itself has defect exactly $\pi/2$.
-
-For $0<\eta<1/2$, take an $\eta/2$-net with centers in the compact set of trials whose shared errors are at most $r=\pi/2-\eta$. Use the maximum of the two round distances on $S^3\times S^3$. A maximal separated set suffices and has $O(\eta^{-6})$ points by packing disjoint product balls of radius $\eta/4$. Add one page just constructed for each net center. Changing trial by at most $\eta/2$ changes its page's optimal apex radius by at most $\eta/2$ by the triangle inequality. Consequently every trial in the set encounters a page costing at least $\pi/2-\eta/2$, and every trial outside already costs more than $r$ on a shared edge. The resulting finite graph has $e=\pi/2$ and $R\ge r$. Duplicating pages preserves both $e$ and $R$, so $C(F_m)$ tends to $1$, with $1-C(F_m)=O(m^{-1/6})$.
+For $0<e\le e_m$ use the increasing ratio $U(4e/3)/e$. For $e\ge e_m$ use the decreasing ratio $A_m/e$. Thus $C(F_m)\le A_m/e_m<1$. Since $A_m=\pi/2-t_m+O(t_m^3)$ and $e_m=\pi/2-(3\sqrt3/4)t_m^2+O(t_m^4)$, the gap is at least $(2/\pi)t_m+O(t_m^2)$. Together with the two-angle grid this proves the asserted order over all positive defects.
 
 **A flat shared face at prescribed defect.** Set all three shared gains to $1$. At every fixed $0<e<2\pi/3$ the largest radius over finite books of defect exactly $e$ is $U(e)$, and some finite book attains it. Four pages suffice for $e\le\pi/2$. For each $2\pi/3\le e\le\pi$ the supremum is $\pi/2$, approached as the number of pages grows.
 
@@ -180,3 +147,5 @@ For each remaining shared choice, we construct a page whose center centroid has 
 At least two $h_i$ differ from $1$, because their product is $1$ and the shared choice differs from the identity. Those two faces have strict slack since $k<0$ and $a_i<1$. At the common vertex $j$ of their shared edges, the projection of the sum of the other two centers onto $c_j^\perp$ has squared norm $2+2k-4k^2=2(1-k)(1+2k)>0$. Move $c_j$ slightly against this projection on the unit sphere. Its two affected face cosines retain their slack, and the centroid norm strictly decreases from $s_k$. Now fix the resulting gains on this page. By continuity it requires radius greater than $U(e)$ throughout a neighborhood of the chosen shared trial. The compact complement of the identity neighborhood has a finite subcover by such pages. Together with the twelve pages at the identity they give a finite book of defect exactly $e$ attaining $U(e)$. The number needed in this compactness argument may depend on $e$.
 
 At and above $e_*=2\pi/3$, use a finite net of normalized shared choices. At a net point choose a unit imaginary $J$ with all $w_i\cdot J\le0$. For three independent $w_i$ solve $w_i\cdot J'=-1$ and normalize. Otherwise take a normal to their span. Give this net point one page with $c_j=\exp(2\pi jJ/3)$ and $g_{ja}=x_j^{-1}c_j$ for $j=0,1,2$. Its centers sum to zero, and each face cosine is $-a_i/2-(\sqrt3/2)w_i\cdot J\ge-1/2$. At its net point this page requires radius $\pi/2$. For an $\varepsilon$-net in the maximum round metric on $S^3\times S^3$, the nearest page requires at least $\pi/2-\varepsilon$ at every trial by the triangle inequality. Add the page with three gains $(1,\exp(Ie),1)$ to make the defect exactly $e\in[e_*,\pi]$. Every fixed finite book satisfies $R<\pi/2$, so in this range the limiting radius is strictly above each finite-book value. At $e=e_*$ the resulting ratios tend to $3/4$.
+
+Thus the sharp flat-face coefficient over all finite books is $3/4$. For each fixed $m$ its coefficient is strictly smaller. Indeed $U(e)/e$ increases to $3/4$ as $e\uparrow2\pi/3$, and at or above that endpoint the uniform absolute bound $A_m<\pi/2$ applies. Taking the smaller of the two radius bounds already gives a strict ratio gap near the endpoint.
