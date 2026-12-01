@@ -647,7 +647,7 @@ $$
 
 这些柱集的并覆盖满测集。柱集只有可数个，所以给定 $\varepsilon>0$，可取有限并 $\mathcal C$，使 $\mu(\mathcal C)>1-\varepsilon$。设 $b_0$ 为所选柱集的最大半宽。中点对齐后，实际有限链站点是 $[-n,n-1]$，键 $j$ 取自 $w_{s+n+j}$，故当 $n>b_0$ 且 $T^{s+n}w\in\mathcal C$ 时，$E_s(n)>M$。$1_{\mathcal C}$ 连续，唯一遍历性给出的平均访问频率对起点一致收敛到 $\mu(\mathcal C)$。至多 $b_0$ 个初始长度另计，故低熵长度的比例对起点取上确界后，其上极限至多为 $\varepsilon$。令 $\varepsilon$ 趋于零即得所述极限。
 
-每个起点都有中点熵有界的半链长子序列。[@rem-ch39-p2e-tribonacci-bounded-midpoints] 典型半链长的中点熵增长阶仍待确定。附录 O.2.3 指定的稀疏偶长度 $N_j$ 上是否发散，也仍是开放问题。[@prob-ch39-p2e-fractal-horizon]
+每个起点都有中点熵有界的半链长子序列。[@rem-ch39-p2e-tribonacci-bounded-midpoints] 典型半链长的中点熵增长阶仍待确定。在附录 O.2.3 指定的偶长度 $N_j$ 上，替代次数 $j$ 为偶数时中点熵按对数阶增长，为奇数时有界。[@rem-ch39-p2e-tribonacci-prefix-midpoint-parity][@prob-ch39-p2e-fractal-horizon]
 
 下一段利用近零能模式计数把这个上界收紧到较小一侧长度的对数。[@rem-ch39-p2e-tribonacci-log-interval-entropy]
 :::
