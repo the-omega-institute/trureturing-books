@@ -605,6 +605,8 @@ The least limiting reference time for a fraction $0<f<1$ of the ceiling is $4K\a
 
 At fixed replay count $n\ge0$ the gap is asymptotic to $4(2n+1)t^4$. If $S(t)\to0$ and $S(t)/(Kt^2)\to\infty$, the optimal gap is asymptotic to $S(t)t^2/K$. A positive fixed budget yields a gap of order $t^2$ and the absolute trace error must still be less than half the actual gap for guaranteed discrimination. Counting whole sides matters to the clock bound. If arbitrary intermediate preparations are allowed and the clock restarts at each subdivision, splitting an arc of length $\ell$ into $M$ equal parts charges $-KM\log\cos(\ell/M)\to0$ while its total parallel transport stays the same.
 
+### What does a fixed number of calls to the unknown route resolve? {#ou-unknown-route-call-budget}
+
 `MODEL / ARGUED` Suppose each call traverses the same unknown route and closes it by the common direct return. A call costs $\tau$ and implements either $I$ or $H$. Keep the frame through $m$ successive calls, read one bit and reset before the next record. The direct route always succeeds and the broken route succeeds with probability $\cos^2(m\theta/2)$. For predetermined record lengths $m_i$ using at most $B$ calls, the optimal equal-prior error is exactly $\tfrac12\prod_i\cos^2(m_i\theta/2)$. When $B\theta\le\pi$, one record using the whole budget is optimal. Indeed $0\le\cos(x+y)\le\cos x\cos y$ for $x,y\ge0$ and $x+y\le\pi/2$, so successive records can be combined.
 
 If $t\to0$ with available scalar time $B\tau\to S<\infty$, the optimal average error tends to
