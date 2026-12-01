@@ -433,6 +433,25 @@ K_{11}=(3S-D_1)/2,\quad K_{22}=(3S-D_2)/2,\quad K_{12}=S-D_{45}/2 .
 $$
 Adding $(\gamma^2-1)\boldsymbol g\boldsymbol g^\mathsf T$ recovers all three in-plane tidal components $R_{\hat0 i\hat0 j}=H_{ij}$ under the curvature convention of the two-speed experiment. With only the two axial orientations, the mixed curvature $H_{12}$ can vary without affecting either full-loop limit. At fixed speed a $C^4$ lapse gives truncation errors of order $R$ and $R^2$ for the normalized intermediate and full-loop readings, respectively. [A general clock protocol for measuring the gravitational field](https://doi.org/10.1103/PhysRevD.98.024032)
 
+<a id="mirror-s-arc-finite-radii-rms"></a>
+
+**Can a finite set of shrinking arcs constrain the regional rate when every clock reading has an error allowance?** `MODEL` In the section of the [two-speed nested-radius experiment](#mirror-s-arc-two-speed-all-radii), assume $L\le N\le U$ with $L>\beta_2>\beta_1$, and $|F_i''|\le H_i$ for $F_i(y)=\sqrt{N(y)^2-\beta_i^2}$. At $r_j=R/2^j$ measure only $j=0,\ldots,m-1$. Suppose the true absolute clock difference is bounded by $\eta_i$ seconds on every measured circle. Adding instrumental error to an observed absolute difference gives such a bound.
+
+`ARGUED` With uniform angle $\Theta$, set $A_i(r)=\mathbb E F_i(r\sin\Theta)$. Convert each clock difference into $A_i(r_j)-A_i(r_{j+1})$ and sum. Symmetry cancels the linear term at the smallest radius, giving
+$$
+|A_i(R)-F_i(0)|\le e_i,\qquad
+e_i=\frac{v_i\eta_i}{2\pi R}(2^m-1)+\frac{H_i(R/2^m)^2}{4}.
+$$
+At fixed clock resolution, each smaller step amplifies the normalized reading error in the first term. The second term decreases with the final radius.
+
+Write $\delta=\beta_2^2-\beta_1^2$, $M=\sqrt{(L^2-\beta_1^2)/(L^2-\beta_2^2)}$ and $\kappa=\delta/(U^2-\beta_2^2)^{3/2}$. For $Y=F_1(R\sin\Theta)$ the function linking the two speeds is $f(z)=\sqrt{z^2-\delta}$, with $f'\le M$ and $-f''\ge\kappa$. Thus
+$$
+\mathbb E\!\left[(N(R\sin\Theta)-1)^2\right]
+\le \operatorname{Var}(Y)+e_1^2
+\le \frac{2(Me_1+e_2)}{\kappa}+e_1^2 .
+$$
+The first step uses the derivative bound of one for recovering $N=\sqrt{Y^2+\beta_1^2}$ from $Y$. Strong concavity gives $\kappa\operatorname{Var}(Y)/2\le f(\mathbb E Y)-\mathbb E f(Y)$, and the two mean bounds control the right side. The resulting mean-square rate difference is weighted by uniform angle on the outer circle. If $\eta_i=O(\eta)$ with the other scales and positive derivative bounds fixed, balancing the two terms gives a final dyadic radius of order $\eta^{1/3}$ and a root-mean-square error bound of order $\eta^{1/3}$.
+
 <a id="mirror-s-arc-translated-clock-field"></a>
 
 **Can translations of one arc pair identify a spatial clock field with the split, radius and orientation fixed?** `MODEL` In the [fixed-endpoint clock experiment](#mirror-s-arc-fixed-clock-field), take radius $R>0$, split $p=1/2$, an upper outer semicircle, an upper left S-arm and a lower right S-arm. Translate the apparatus to all centers $a$ in the plane at the same reference arc speed $v$. Write the rate as a constant background $L_0$ plus a perturbation $q\in L^2(\mathbb R^2)$. Let $\mu$ be outer arclength measure minus S-arclength measure. Multiplying the clock difference by $v$ gives
