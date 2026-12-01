@@ -181,8 +181,7 @@ $$
 单位种子态上相对旋子的标量保真度为 $\kappa=(1-d_H/2)^2$。设 $H=\{r\equiv1\bmod16\}$，$K=\{r\equiv1\bmod4\}$，则 $\kappa=1_H+\tfrac14 1_{K^{\mathrm c}}$。记 $S$ 为模 $16$ 的六个除主特征和 $\chi_4$ 以外的特征之和。正交性给出 $S=8\,1_H-1-\chi_4$，从而
 
 $$
-\kappa=\frac14+\frac18S,\qquad
-\kappa^2=\frac5{32}+\frac3{32}\chi_4+\frac18S.
+\kappa=\frac14+\frac18S,\qquad \kappa^2=\frac5{32}+\frac3{32}\chi_4+\frac18S.
 $$
 
 奇偶特征 $\chi_4$ 在保真度均值中精确相消，在二阶矩中保留。用同一平滑算术权重取平均，均值相对 $1/4$ 的偏差至多为 $\sqrt6/8$ 乘相应六项 $W_\chi/W_0$ 的欧氏范数，其中各特征提升到模 $128$。上节的权重界给出 $O(X^{-1/2})$。在 $X=4096$，有理区间把均值偏差夹在 $-0.001568299$ 和 $-0.001568298$ 之间。 [剩余类登记与保真度矩](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309212408)
