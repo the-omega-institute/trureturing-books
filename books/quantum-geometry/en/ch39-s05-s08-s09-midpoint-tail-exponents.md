@@ -231,7 +231,7 @@ $$
  (l+2(a+d_1+g)).
 $$
 
-For $CABAC$ the four sorted lists are $(0),(0,0,2,4,4),(0,2,2,4,4,8),(2)$. Substituting the other six displayed words gives lists coordinatewise greater than or equal to these, with at least one strict coordinate in each word. For example $BABAC$ gives $(0),(0,0,2,4,4),(2,2,4,4,6,8),(4)$. Since $0<\rho<1$, the denominator divided by $A B_1 C_1$ is largest for $CABAC$ at every $w>0$. Thus the six-site $CABAC$ entry gives the sharp lower bound.
+For $CABAC$ the four sorted lists are $(0),(0,0,2,4,4),(0,2,2,4,4,8),(2)$. Substituting the other six displayed words gives lists coordinatewise greater than or equal to these, with at least one strict coordinate in each word. For example $BABAC$ gives $(0),(0,2,2,4,4),(2,2,4,4,6,8),(4)$. Since $0<\rho<1$, the denominator divided by $A B_1 C_1$ is largest for $CABAC$ at every $w>0$. Thus the six-site $CABAC$ entry gives the sharp lower bound.
 
 For $n\ge4$ each tail contains at least three sites. At its endpoint the variance of $\lambda^2$ is the squared product of the first two hoppings from that endpoint, at least $\rho^8$, because $H_{\rm tail}^2$ maps that coordinate to itself and the site two steps away. The support of $\lambda^2$ lies in $[0,4]$. On $1\le t\le2$, Taylor's inequality for $(t^2+x)^{-1}$ strengthens Jensen by at least $\rho^8/(t^2+4)^3$ in $u/t$ and $v/t$. The Schur denominator increases strictly with $t/u,t/v$. By continuity on this compact $t$-interval and the finite set of local hopping words the integrated lower bound improves by a positive amount depending only on $\rho$. This separates all longer chains and proves the equality classification.
 
