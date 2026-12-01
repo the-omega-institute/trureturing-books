@@ -1,6 +1,6 @@
 # H.1 雷吉稳定域与四引力子检验
 
-本附录首先证明裸四维雷吉晶格的动能海森矩阵秩和谱旋转高斯协方差的存在，并构造违反对角站点反射正性的有限支撑向量源。接着补足[第 10.2.2 节](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear)中有限速率模型的合流读数证明，随后承接[第 10.3.6 节](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization)的局部参数矩形、完整动量区、零移位稳定带与在壳散射检验。
+本附录首先证明裸四维雷吉晶格的动能海森矩阵秩和谱旋转高斯协方差的存在，并构造违反对角站点反射正性的有限支撑向量源。接着补足[第 10.2.2 节](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear)中有限速率模型的[速率矩与合流读数证明](appendix-h-regge-volume-readings.md)，随后承接[第 10.3.6 节](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization)的局部参数矩形、完整动量区、零移位稳定带与在壳散射检验。
 
 ## 裸四维晶格的谱旋转高斯与站点反射 {#ou-regge-infinite-gaussian-reflection}
 
@@ -61,58 +61,16 @@ for result in results:
     assert result["Einf"] < r["arb"]("-0.100")
 ```
 
-## 共用速率边缘的七项体积辨号 {#sec-ou-appa-regge-seven-reading-bound}
+## 有限体积读数与曲率辨号
 
-取径向幂 $k=1$。体积为 $v=V$，形状 $T=S_R/\sqrt V$ 取 $-1,2$，倾斜前的边缘概率为 $2/3,1/3$。两支耦合为 $\beta_\pm=\pm h$，共用 $U$ 的概率边缘，支撑合计至多三槽且 $0\le U\le D<\infty$。槽内的形状概率允许随支别和 $h$ 改变。补偿速率为 $7/2+h^2U$，裸速率为 $7/2+h^2(1+U)$。记 $t=b+7/2>0$、$s=t^{-1/2}$、$z=h\sqrt v$、$w=z^2$，于是
+关于体积的反问题随观测条件而变。各情形的假设与锐界见[附录 H.1.1](appendix-h-regge-volume-readings.md)。
 
-$$
-H_\pm(z)=\mathbb E_\pm e^{\pm Tz-(1+U)z^2},\qquad
-Z_\pm(b)=\int_0^\infty e^{-tv}H_\pm(h\sqrt v)\,dv,\qquad
-m_\pm=-\partial_b\log Z_\pm .
-$$
-
-在任一固定区间 $0<a\le s\le A<\infty$，取排序后的七节点 $s_1\le\cdots\le s_7$。记录 $G_\pm(s)=t m_\pm(b)$ 的 Newton 前缀差商 $[s_1,\ldots,s_{r+1}]G_\pm$，$r=0,\ldots,6$。重复节点取合流值。所有节点相同时，七项是 $G_\pm^{(r)}(s_1)/r!$。它们也可从同一平移的均值及其前六阶平移导数作可逆的三角换算。
-
-**统一十一阶下界（手工推导，`ARGUED`）。** 记 $A_\pm(w),B_\pm(w)$ 为 $T=-1,2$ 条件下的 $U$ 拉普拉斯变换，横线为两支平均，$a_0=(A_+-A_-)/2$。因共用速率边缘，$(B_+-B_-)/2=-2a_0$，直接展开得
-
-$$
-H_+(z)-H_-(z)=\frac43 e^{-w}\left[\sinh z\bigl(\cosh z\,\bar B-\bar A\bigr)+(\cosh z-\cosh 2z)a_0\right].
-$$
-
-令 $W$ 为均值 $4/[\pi^2(2i-1)^2]$（$i\ge1$）的独立指数变量之和。均值之和有限，且在足够小的 $\sigma>0$ 下，各正指数矩之积不超过 $\exp(2\sigma\sum_i4/[\pi^2(2i-1)^2])$。由此及双曲余弦乘积知 $\mathbb E e^{-wW}=1/\cosh\sqrt w$，在原点附近解析。若 $U_A,U_B$ 服从两列平均条件律且 $W$ 独立于 $U_A$，则 $\cosh z\,\bar B-\bar A=\cosh z\sum_{j\ge1}(-1)^{j+1}\Delta_j w^j/j!$，其中 $\Delta_j=\mathbb E(U_A+W)^j-\mathbb E U_B^j$。[双曲余弦乘积](https://dlmf.nist.gov/4.36.E2)
-
-把共有节点补作 $u_1\le u_2\le u_3$，取 $P(u)=(u-u_1)(u-u_2)^2(u-u_3)^2=\sum_{j=0}^5p_j u^j$。$P(U_B)=0$，而给定 $U_A=u$ 时，$P(u+W)\ge W q(W)^2$，其中 $q$ 是首一二次多项式。用《OMEGA 数学》§8.1 的柯西卷积取 $\cosh\sqrt w$ 的逆，得到 $W$ 的零至五阶矩 $\mu_j=(1,1/2,5/12,61/120,277/336,50521/30240)_j$。在权 $W$ 下对 $1,W$ 正交的首一二次式为 $q_*(W)=W^2-505W/203+4289/4060$，故 $\sum_{j=1}^5p_j\Delta_j\ge\mathbb E[Wq_*(W)^2]=601649/3836700$。比较非恒定系数的绝对值总和，得
-
-$$
-\max_{1\le j\le5}|\Delta_j|\ge d,\qquad d=\frac{601649}{3836700\bigl((1+D)^5-D^5\bigr)} .
-$$
-
-写 $a_0(w)=\alpha_1 w+\alpha_2 w^2+O(w^3)$。设 $f(u)=e^{-uw}$，Newton 插值给 $a_0=\alpha_1 f_1+\alpha_2 f_2$，其中 $f_1=-[u_1,u_2]f+(u_1+u_2)[u_1,u_2,u_3]f$、$f_2=2[u_1,u_2,u_3]f$。这是因为两条件律半差的总质量为零，一、二阶矩分别为 $-\alpha_1,2\alpha_2$。合流时按连续性延拓。对差商使用凸组合上的导数平均，可得 $|f_1|\le |w|(1+D|w|)e^{D|w|}$、$|f_2|\le |w|^2e^{D|w|}$。
-
-配分积分换元 $y=tv$ 得 $Q_\pm(\eta)=t Z_\pm(b)=\int_0^\infty e^{-y}H_\pm(\eta\sqrt y)\,dy$，其中 $\eta=hs$。复圆 $|\eta|\le R=\min(1/8,1/(2\sqrt{1+D}))$ 上，被积函数由 $e^{-5y/8+1/8}$ 支配，这来自 $\sqrt y\le(y+1)/2$。于是 $|Q_\pm|<2$，一次项为零。在 $|\eta|\le\rho=R/3$，柯西估计给 $|Q_\pm-1|\le1/3$。令 $C_0=\int_0^1[(1-\tau)Q_-+\tau Q_+]^{-1}\,d\tau$，则 $\log Q_+-\log Q_-=C_0(Q_+-Q_-)$、$|C_0|\le3/2$ 且 $C_0=1+O(\eta^2)$。逐项积分将 $z^n$ 的系数乘以 $\Gamma(1+n/2)$，再施以 $(\eta/2)\partial_\eta$ 得 $G_+-G_-$。这里射流为形式运算，积分与导数的交换另由指数余裕保证。[《OMEGA 数学》§8.1 的射流微积分律](https://github.com/the-omega-institute/trureturing-books/blob/fee8e95ed091e9826ecc9bc1bb06603405b01551/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-dfinite-calculus-laws)
-
-取 $N=(3,4,5,6,7,9,11)$。核差写成五个奇列（乘 $\Delta_j$）与两个偶列（乘 $\alpha_i$），再加一个十三阶起的余列。奇列为 $(4/3)e^{-w}\sinh z\cosh z\,(-1)^{j+1}w^j/j!$，偶列为 $(4/3)e^{-w}(\cosh z-\cosh 2z)f_i$。其首项次数为 $n\in N$，奇列系数 $\ell_{2j+1}=4(-1)^{j+1}/(3j!)$，偶列系数 $\ell_{2i+2}=-2$。每列下一可能次数至少是 $n+2$，这一性质在积分及乘 $C_0$ 后保留。七列积分乘 $C_0$ 后的模各不超过一。具体地，记 $I_j=j!(8/5)^{j+1}$，奇列上界为 $2(8/7)I_j/(64^j j!)$，偶列上界为 $4(8/7)(I_1+I_2/4)/64$ 和 $4(8/7)I_2/64^2$。这些界使用 $R^2\le1/64$、$DR^2\le1/4$ 与 $e^{1/8}\le8/7$。从原核差积分的奇部扣去五列，余列积分乘 $C_0$ 的模至多 $B_* = 6+\sum_{j=1}^5(D^j+\sum_{i=0}^j\binom ji D^{j-i}\mu_i)$。
-
-将 $q_n=(n/2)\ell_n\Gamma(1+n/2)$ 写入采样矩阵 $K_{rn}=q_n[s_1,\ldots,s_{r+1}]s^n$。对互异节点，先由逐点取值变成 Newton 差商，即把行列式除以普通 Vandermonde。取值矩阵先逐行提出 $s_i^3$，剩下幂次 $0,1,2,3,4,6,8$。对节点多项式 $\prod_i(x-s_i)$ 取余，$x^8$ 的五次系数为 $-e_1 e_2+e_3$，其中 $e_j$ 为节点的初等对称多项式。末两列在次数五、六上的行列式因此为 $e_1e_2-e_3$。合流值由连续延拓给出，故
-
-$$
-\left|\det K\right|=\left(\prod_{n\in N}|q_n|\right)\left(\prod_{i=1}^7s_i^3\right)(e_1e_2-e_3)
-\ge112a^{24}\prod_{n\in N}|q_n| .
-$$
-
-这里 $e_1e_2-e_3=\sum_{i\ne j}s_i^2s_j+2e_3$，含 $42+70$ 个正单项式（计重）。记 $C_K=\max_{n\in N,\ 0\le r\le\min(n,6)}|q_n|\binom nr A^{n-r}$。差商的导数平均界给 $|K_{rn}|\le C_K$，故 $J=7\cdot6!C_K^6/(112a^{24}\prod_n|q_n|)$ 上界 $\|K^{-1}\|_\infty$。
-
-置 $S=\max(1,A)$。若 $F$ 在 $|\eta|\le\rho$ 上模由 $B$ 控制且从 $m$ 阶起，令 $2hS/\rho\le1/2$。对 $(\eta/2)F'(\eta)$ 代入 $\eta=hs$ 所取的任何前缀差商，逐项用 $\binom kr A^{k-r}\le 2^kS^k$ 与 $\sum_{j\ge0}(m+j)x^j\le2m+2$（$0\le x\le1/2$），得到上界 $B(m+1)(2hS/\rho)^m$。将各列首项扣除，设 $E=\sum_{n\in N}(n+3)(2S/\rho)^{n+2}$、$M=14 B_*(2S/\rho)^{13}$，七项差向量即为 $(K+\mathcal E)\xi+\mathcal R$，其中 $\xi=(h^3\Delta_1,h^4\alpha_1,h^5\Delta_2,h^6\alpha_2,h^7\Delta_3,h^9\Delta_4,h^{11}\Delta_5)$，$\|\mathcal E\|_\infty\le Eh^2$、$\|\mathcal R\|_\infty\le Mh^{13}$。若
-
-$$
-0<h\le h_0=\min\left(10^{-3},\frac{\rho}{4S},(2JE)^{-1/2},\sqrt{\frac{d}{4JM}},\sqrt{\frac{3}{2D}}\right),
-$$
-
-其中 $D=0$ 时去掉末项，则速率在 $[15/8,5]$，且 $\|\xi\|_\infty\ge d h^{11}$。矩阵扰动至多耗去半个逆矩阵下界，余列至多再耗去 $d h^{11}/(4J)$。七项差的最大模因而至少为 $c h^{11}$，可取 $c=d/(4J)$。例如 $D=4$、$[a,A]=[1/8,1/2]$，用 $1<\sqrt\pi<2$ 外包系数可取 $h_0=10^{-32}$、$c=7\cdot 10^{-38}$。误差预算适用于差商读数本身。互异平移的逐点值经可逆换算给出这些差商，换算会随节点间距缩小放大独立点值误差。
-
-**阶数与读数数目的锐性。** 当 $D\ge4$，令 $U=(0,2,4)$，两支先用同一联合律，给 $T=-1,2$ 的两列条件质量分别取 $(1298147,3175826,303947)/4777920$ 与 $(701207,3175226,901487)/4777920$。各槽以 $c_{-1}=0,c_0=1$ 和 $(n+1)c_{n+1}=Tc_n-2(1+U)c_{n-1}$ 展开。所得核差至十阶为零，十一阶系数为 $526730341/9030268800$。这给出任意固定七项设计的 $O(h^{11})$ 见证。四个低奇系数（二支核差的三、五、七、九次项）对两列平均律各前两个质量的雅可比行列式为 $-20224/1215$。$\alpha_1,\alpha_2$ 对第一列前两个半差质量的雅可比为 $-8$，第二列半差取第一列的 $-2$ 倍以共用速率律。
-
-把这六个独立系数按各自首项次数 $n$ 改写为 $h^{11-n}$ 乘自由参数。固定任何六节点，六项差商除以 $h^{11}$ 后在 $h=0$ 解析延拓为仿射映射。其线性部分的列为 $s^n$ 的六项差商乘非零常数，$n=3,4,5,6,7,9$。提出每个节点的立方后，幂次为 $0,1,2,3,4,6$。对六节点多项式取余，$x^6$ 的五次系数为 $\sum_{i=1}^6 s_i$，故该差商矩阵可逆，含合流情形。隐函数定理令六项完全相合，且条件质量随 $h\to0$ 回到严格正的见证。于是七项判据适用于所有充分小的耦合，六项设计在同一类中可发生精确重合。固定形状边缘、等模反号和 $h^2$ 槽距界是此计算的输入。整个千分之一耦合窗的保号、不同模长和边缘的比较，以及实际 $4^4$ 周期格的径向幂 $1920$ 与连续形状律的桥接仍待确定。
+- <a id="sec-ou-regge-rate-mean-variance"></a>[六点体积均值固定时的裸速率均值与方差](appendix-h-regge-volume-readings.md#sec-ou-regge-rate-mean-variance)
+- <a id="ou-regge-single-rate-coupling-stability"></a>[单速率下带号曲率的稳定性](appendix-h-regge-volume-readings.md#ou-regge-single-rate-coupling-stability)
+- <a id="sec-ou-appa-regge-seven-reading-bound"></a>[共用速率边缘的七项体积辨号](appendix-h-regge-volume-readings.md#sec-ou-appa-regge-seven-reading-bound)
+- <a id="sec-ou-appa-regge-narrowest-band"></a>[两支各选速率边缘时的六点最窄重合带](appendix-h-regge-volume-readings.md#sec-ou-appa-regge-narrowest-band)
+- <a id="sec-ou-appa-regge-distant-reference"></a>[远端参考下的合流配分读数](appendix-h-regge-volume-readings.md#sec-ou-appa-regge-distant-reference)
+- <a id="sec-ou-appa-regge-exact-span"></a>[固定两端速率的六点辨号](appendix-h-regge-volume-readings.md#sec-ou-appa-regge-exact-span)
 
 ## 三角平面能读出多少四维曲率？ {#ou-regge-sectional-curvature-rank}
 
@@ -403,6 +361,12 @@ $$
 $$
 
 硬选择 $Q=\pm1$ 给出两个相反配准。所述射影校准下，一个可测相对符号数据即足以确定所有缝符号通道。缝输运反差及联合权重明确给出此相互作用。各边缘律与射影圆弧几何仍留下其系数待定。
+
+在重复的共切口实验中，用[两条有理腰部环路](appendix-a-actual-body-transport.md#ou-waist-central-refinement)携带中心状态 $\sigma_n$，其共同法线钟时长为 $\tau=2\log(625/63)$。取持续的绝对纵坐标 $\Lambda$，服从全体临界零点的 Poisson 出现律，记 $L_{\mathrm{RH}}(u)=\mathbb E e^{-u\Lambda}$。给定 $\Lambda$，初态 $\sigma_0$ 等概率取 $\pm1$，各次环路独立以概率 $(1-e^{-\kappa\Lambda\tau})/2$ 翻转中心状态，其中 $\kappa>0$。
+
+给定 $\Lambda$ 与整条中心状态路径后，各块独立进行联合抽样。第 $n$ 块先从原生平稳律均匀抽取带符号中点 $z_n$，再选扇区 $s=\sigma_n S(z_n)$，从该扇区的归一化 Regge 律抽取局部切片。于是八个扇区在每个给定中心状态下仍等概率，且 $\operatorname{sgn}T_n=\sigma_n S_1(z_n)$，故 $Q_n=\sigma_n$。点切时给定共享的 $\Lambda,\sigma_n,z_n$ 和 Regge 缝变量 $b_n$，用上述镜像半权重得到条件范数平方。链切时给定 $\Lambda$，将两半历程分别按相邻中心状态平均，其反射形式由特征值为 $1,e^{-\kappa\Lambda\tau}$ 的对称转移矩阵给出。对持续标记积分保留两种块切口的正性。
+
+于是 $\mathbb E[Q_0 Q_n]=L_{\mathrm{RH}}(\kappa n\tau)$。在固定曲联络扇区，写 $t_*=(31+3/\sqrt{10})/32$，则 $S_1(z_n)T_n=t_*\sigma_n$，校准迹的乘积期望为 $t_*^2 L_{\mathrm{RH}}(\kappa n\tau)$。当 $n\ge1$ 时，两块公平原生符号的条件乘积期望为零，因此 $\mathbb E[T_0 T_n]=0$。
 
 ## 牛顿定标与标量单极 {#ou-regge-lens-monopole}
 

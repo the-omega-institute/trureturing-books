@@ -454,7 +454,35 @@ $$
 
 For given $P,Q$, each distinct real root in the open interval gives one positive solution through $u=P(1-t)/A_2,\ v=Pt/B_2$, and these exhaust the solutions. In the independent coordinates $(P,t)$, a differentiable action $F(P,Q)$ has partial derivatives $F_P+2PRF_Q$ and $2P^2(a+b)(t-t_0)F_Q$. At $t=t_0$ only the first must vanish. This is precisely the multiplier $k\simeq2.10215$ found above. At any multiplier in the required window, joint stationarity is therefore equivalent to $F_P=F_Q=0$ at the observed moments. Even when the action selects a unique pair of readings, the scales can admit two solutions. As an independent example, take one odd mode and two even modes, each of unit shape and weight. In dimensionless units, $(P-5)^2+(Q-9)^2$ has exactly two isolated global minima at $(u,v)=(1,2),(7/3,4/3)$, giving $k^2=2,4/7$. [Derivation of the inverse and rational example](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7245473111)
 
-A sixth moment $W=A_6u^3+B_6v^3$ separates the two minima in this example, giving $17$ and $157/9$, respectively. For the flagship field table, the normalized fourth and sixth moments can also be combined into a single reading that is monotone over the entire interval. Set $c=A_6/A_2^3$, $e=B_6/B_2^3$, $M=e-c$, and $J_6=W/P^3=c(1-t)^3+et^3$. Choose $\lambda_* = 3(c+e)/(2(a+b))$ to equalize the endpoint slopes of $G=\lambda_*R-J_6$. Then
+If the two moments share an unknown positive gain, one controlled preparation can recover the scales (hand derivation, ARGUED). At the same zero, phase, and field table, measure $Y_0=gP$ and $Y_2=gQ$. Then multiply only the even-sector squared masses by a known $\chi>1$ and measure $Y_1=g(A_2u+\chi B_2v)$. The three readings must have the same multiplicative gain $g$ after conversion to fixed units, and the extra preparation must preserve $u$. Then $Y_1/Y_0=1+(\chi-1)t$. A strictly positive report has exactly one positive solution if and only if $1<Y_1/Y_0<\chi$. Recover $t$ from the ratio and use $Q=P^2R(t)$ to obtain
+
+$$
+P=\frac{Y_2}{Y_0R(t)},\qquad
+u=\frac{P(1-t)}{A_2},\qquad v=\frac{Pt}{B_2},\qquad
+d=(\bar M^2/u)^{1/4},\qquad k=\sqrt{v/u},\qquad g=Y_0/P.
+$$
+
+For the unit-shape example with one odd mode and two even modes, the report is $(Y_0,Y_1,Y_2)=(5,9,9)$ at $\chi=2$. The ratio gives $t=4/5$, and substitution gives $(u,v,g)=(1,2,1)$. If the gain can vary independently between preparations, the first two moments allow a continuum of scales. For example, $(u,v)=(9/5,9/5)$ with gain $25/27$ at baseline and $1$ in the extra preparation produces exactly the same three readings.
+
+Suppose each log reading has an error of at most $\eta$. Two multipliers, each with freely fitted scale and gain, can produce a common report exactly when their values of $\log(Y_1/Y_0)$ differ by at most $4\eta$. The two second-moment errors can have opposite signs, and the remaining scale freedom can match the fourth-moment reading. Put $r=t/(1-t)$. At a fixed ratio $\sqrt E>1$ between the multipliers, the two log ratios differ by
+
+$$
+\log\!\left(1+\frac{(\chi-1)(E-1)r}{(1+\chi r)(1+Er)}\right).
+$$
+
+For $r,Er\in[L,U]$, the fraction increases up to its maximum and decreases thereafter. The hardest pair to distinguish occurs at $r=L$ or $r=U/E$. At $\chi=E=2$ and $[L,U]=[1,4]$, the two differences are $\log(10/9)$ and $\log(27/25)$. This ratio of multipliers is always distinguishable for $\eta<\tfrac14\log(27/25)$, and equality allows a common report. Reading an absolute scale requires repeatable control of the even-sector multiplier, a fixed field table, and a shared gain. These are inputs to the observation model. The dynamics must still select the flagship vacuum.
+
+With a known gain, the sixth moment $W=A_6u^3+B_6v^3$ separates the two minima in this example. Their readings are $17$ and $157/9$. Can the three moments still identify the scales when the instrument multiplies all of them by the same unknown positive gain $g$?
+
+**Three-moment inversion with an unknown common gain (direct calculation).** Use the same unit-shape example with one odd mode and two even modes. Write $x=v/u=k^2$ and $Y_j=g u^j(1+2x^j)$ for $j=1,2,3$. The ratio
+$$
+\frac{Y_1Y_3}{Y_2^2}=1+\frac{2x(x-1)^2}{(1+2x^2)^2}
+$$
+cancels both $g$ and $u$. Given positive reports, each positive root of the ratio equation gives one solution. Recover $u=(Y_2/Y_1)(1+2x)/(1+2x^2)$, then $g=Y_1/[u(1+2x)]$ and $v=xu$. For $(Y_1,Y_2,Y_3)=(5,9,17)$, clearing denominators gives $(x-2)(8x^3-65x^2+40x-1)=0$. The cubic changes sign across each of $(1/40,1/30)$, $(1/2,3/4)$, and $(7,8)$. There are exactly four positive scale pairs, with $x$ approximately $0.02610,0.64219,2,7.45671$. All four give the same three reports.
+
+In log coordinates this is a linear contrast with coefficients $(1,-2,1)$. Its kernel consists precisely of a common offset and a shift proportional to the moment index. If each log error is at most $\epsilon$ in magnitude, the contrast error is at most $4\epsilon$, attained by alternating signs. To invert for $x$ with an error bound, first restrict to a branch where the slope stays away from zero, then use its minimum absolute slope. Thus the three moments separate the two calibrated candidates, while with a free gain the same exact report can agree with distinct absolute denominators $d$.
+
+For the flagship field table with a known gain, the normalized fourth and sixth moments can also be combined into a single reading that is monotone over the entire interval. Set $c=A_6/A_2^3$, $e=B_6/B_2^3$, $M=e-c$, and $J_6=W/P^3=c(1-t)^3+et^3$. Choose $\lambda_* = 3(c+e)/(2(a+b))$ to equalize the endpoint slopes of $G=\lambda_*R-J_6$. Then
 
 $$
 G'(t)=\kappa+3Mt(1-t),\qquad
