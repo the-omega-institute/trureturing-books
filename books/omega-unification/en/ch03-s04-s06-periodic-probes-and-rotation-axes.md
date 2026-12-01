@@ -378,6 +378,16 @@ Take $y=A^{1/k}$. For $k\ge4$, sum over all exponents first. Each prime $p\le A^
 
 At the native junction $q=4^m$ above, the prime-only counter gives zero on every individually reset arc because the only integer it could record is composite. A junction centered at a genuine prime can instead greatly amplify the reset reading. Let $p$ increase through primes, take $A=p-1/2$ and give each exposure time $t=\log(p/A)$. Its window contains just $p$. With $N=\lfloor S/t\rfloor$ and $S>0$ fixed, the reset total is $N\log p/p\sim2S\log p$, whereas the continuously carried total tends to $S$. This latter construction uses freely chosen exposure times. It quantifies the difference between a smooth count over a carried window and repeatedly reading a single prime.
 
+`ARGUED` The same divergence at genuine primes is attainable with rational native spinors over a range of starting coordinates. For any prime $p\ge5003$ put $n=\lceil\sqrt p\rceil$, $r=1/(2n)$ and use the native right corner above. Its per-leg counter multiplier is $v=e^\tau=(4n^2+1)/(4n^2-1)$. The exact set of $A$ for which $p$ is the only integer in the full window and falls on the first leg is
+$$
+\max(p-1,p/v)\le A<\min(p,(p+1)/v^2).
+$$
+The first lower bound excludes $p-1$ under the half-open convention, and the second includes $p$ by the first endpoint. The two upper bounds exclude a start at $p$ and exclude the next integer from the full window.
+
+In particular the whole interval $p-3/8\le A\le p-1/8$ works. On it, $(p-3/8)(v-1)>3/8$ follows from $n<\sqrt p+1$ and $p>6\sqrt p+15/4$. Also $p(v^2-1)=16pn^2/(4n^2-1)^2\le(1-1/(4n^2))^{-2}<9/8$. Thus even the smaller first endpoint exceeds $p$ and the larger final endpoint is below $p+1$. As $p$ increases, $p(v-1)\to1/2$ and $p(v^2-1)\to1$, so the width of the exact interval tends to $1/2$.
+
+Repeat the two-route comparison $M=\lfloor S/(2\tau)\rfloor$ times as for the powers of four. Since $p\tau\to1/2$, a reset on every recorded arc gives direct and broken totals asymptotic to $S\log p$ and $2S\log p$. The counter carrying its coordinate through the acquisition tends to $S$ on both routes, uniformly for these starting coordinates. The spinors are rational at every $p$. In particular the divergence persists with an absolute starting-coordinate tolerance of $1/8$ about $p-1/4$.
+
 For the unmodified loss $D$, the first prime gives a sharp local maximum at $s=\log2$. The smooth solution gives $4.87136<D'(\log2-)<4.87137$. Subtracting $\log2/(2Z\sqrt2)$ gives $-5.73947<D'(\log2+)<-5.73945$. Both one-sided slopes were enclosed with $200$-bit interval arithmetic. The smooth local maximum already found before $\log2$ and this prime-power maximum have different signatures in a delay scan.
 
 `CERT` The positive excess before the first prime can change sign when the gain is increased. Keep the same two native half-turn words and fix the rational input $t=5/6$. Now $\cos\ell=11/61$, the leg delay is $u=10g/\sqrt{61}$ and the direct delay is $ku$ with $k=\sqrt{72/61}$. The paths, their logarithmic times, and their reference Hopf transport all stay fixed as the detector gain $g$ varies. In particular the signed integral above satisfies $1.26329<J<1.26330$ throughout.
