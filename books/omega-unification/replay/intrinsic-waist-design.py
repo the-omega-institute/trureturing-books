@@ -440,6 +440,30 @@ def verify_intrinsic_cap():
     print("Certified the quartic normal-readout coefficient and the equal-time contribution")
 
 
+def verify_latitude_obstruction_example():
+    cosine = Interval.cast(Fraction(4, 5))
+    sine = Interval.cast(Fraction(3, 5))
+    radius = MERIDIAN * cosine - HALF
+    effective_radius = radius / cosine
+    x = Interval.cast(Fraction(24, 25))
+    s = Interval.cast(Fraction(7, 25))
+    meridian = MERIDIAN * (x + s)
+    angular = effective_radius * (1 + (x - s).square()).sqrt()
+    fold = (
+        (MERIDIAN.square() * x.square() + effective_radius.square() * s.square()).sqrt()
+        + effective_radius
+        + (MERIDIAN.square() * s.square() + effective_radius.square() * x.square()).sqrt()
+    )
+    assert meridian.low > angular.high > 0
+    assert (meridian.square() + angular.square()).sqrt().high < fold.low
+    margin = meridian + angular - fold
+    assert Interval.cast(Fraction("0.00168")).high < margin.low
+    assert margin.high < Interval.cast(Fraction("0.00169")).low
+    latitude_bias = sine / (2 * (MERIDIAN / radius + ONE / cosine))
+    assert latitude_bias.low > 0
+    print("Certified a strict tangent bracket at nonzero latitude and a nonzero latitude obstruction")
+
+
 def main():
     # If c>=2 or b is outside [1/2,2], maximize over the third leg directly.
     outside = Interval.cast(Fraction(2, 5)) / (12 * Interval.cast(3).sqrt())
@@ -453,6 +477,7 @@ def main():
     print("Maximum localization:", aligned_cells, "aligned cells and", opposite_cells, "opposite cells")
     verify_unique()
     verify_intrinsic_cap()
+    verify_latitude_obstruction_example()
 
 
 if __name__ == "__main__":

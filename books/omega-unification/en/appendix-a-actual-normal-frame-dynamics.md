@@ -295,6 +295,31 @@ C_*\gamma^{-2}-(B_{\mathrm{body}}+\kappa P_\perp)\gamma^{-4}+O(\gamma^{-6}).
 $$
 Relative to the ideal normal readout, the actual readout retains its fourth-order advantage exactly when $\kappa<(B_*-B_{\mathrm{body}})/P_\perp$ at this order. The crossover is in $(0.02710385,0.02710387)$. This quantifies the resolution lost when the common linear readout axis is perturbed.
 
+### The obstruction to tilted joins away from the waist {#ou-body-intrinsic-nonwaist-obstruction}
+
+`ARGUED` Consider shrinking intrinsic three-leg routes converging to a regular latitude $\lambda_0$ of the body. Require both joins to be right in the actual and round normal metrics, and require the endpoint normal overlap to be the full product of the three consecutive overlaps. If the leading middle leg is angular and both leading outer legs have nonzero meridional components, then $\lambda_0=0$. A strictly feasible tangent length bracket alone can occur away from the waist, so it is necessary to retain both right-join equations beyond their tangent limits.
+
+The actual and normal metrics have the forms $a_i^2d\lambda^2+r_i(\lambda)^2g_{S^2}$, with $(a_1,r_1)=(h,h\cos\lambda-1/2)$ and $(a_2,r_2)=(1,\cos\lambda)$. At the first join vertex $B$, use angular geodesic coordinates on the unit sphere and write $(\delta_A,y_A)$ and $(\delta_C,y_C)$ for the latitude and angular increments toward $A,C$. Use a scale $\epsilon$ with $\delta_A/\epsilon$ tending to a nonzero limit, $\delta_C=o(\epsilon)$ and $|y_C|/\epsilon$ tending to a positive limit. Both right conditions imply $y_A\cdot y_C=o(\epsilon^2)$.
+
+Let $k_i=a_i^2/r_i^2$ and $\Gamma_i=-r_i r_i'/a_i^2$. For the logarithm of a geodesic with coordinate increment $(\delta,y)$, the latitude component is $\delta+\Gamma_i|y|^2/2+O(\epsilon^3)$ and the angular component is $y+(r_i'/r_i)\delta y+O(\epsilon^3)$. Divide each right-join inner product by $r_i^2$ and subtract the normal equation from the actual one. The common leading angular dot product cancels. Its correction is $o(\epsilon^3)$ by the leading right angle. Since $\delta_C=o(\epsilon)$, the remaining relation is
+$$
+0=(k_1-k_2)\delta_A\delta_C
+  +\tfrac12(k_1\Gamma_1-k_2\Gamma_2)\delta_A|y_C|^2+o(\epsilon^3).
+$$
+Dividing by $\delta_A$, and using $k_1>k_2$, yields
+$$
+\delta_C=-\frac{\sin\lambda_0}{2(h/r_1(\lambda_0)+\sec\lambda_0)}|y_C|^2+o(\epsilon^2).
+$$
+At the other join $C$ the same computation applies with the nonzero meridional outer leg toward $D$ and the middle step toward $B$. The angular length $|y_C|$ is the same in either direction. The latitude increment changes sign, while the coefficient on the right has the same limit. Adding the two equations forces $\sin\lambda_0=0$, so the limiting regular latitude is the waist.
+
+For an explicit tangent comparison, take $\cos\lambda_0=4/5$, $\sin\lambda_0=3/5$, and three equal leading normal lengths with $x=24/25$, $s=7/25$. Replace the waist angular metric scale by $R_{\mathrm{eff}}=r_1(\lambda_0)/\cos\lambda_0$. The same tangent formulas give $M>U>0$ and $\sqrt{M^2+U^2}<T<M+U$, with upper margin in $(0.00168,0.00169)$. The replay verifies this bracket. The nonzero cubic obstruction shows why these tangent lengths do not lift to simultaneous right joins at that latitude.
+
+At every fixed nonzero regular latitude the leading design must therefore have one pure meridional leg and two pure angular legs if its transverse coefficient is nonzero. If the middle leg has a meridional component, the difference of the two tangent inner products makes both outer legs angular. Their mutual normal orthogonality then makes the middle leg purely meridional. If the middle leg is angular, the obstruction gives a purely angular outer leg, so normal orthogonality makes the remaining leg purely meridional. For the positive angular lengths $X>Y$ and meridional length $M$, the tangent length inequality still gives $M\le(\sqrt X-\sqrt Y)^2$, irrespective of order. Put $s=\sqrt{Y/X}$, $m=M/X$ and $e_{\mathrm{eff}}=R_{\mathrm{eff}}/h$. The curvature-calibrated leading coefficient is
+$$
+\frac{e_{\mathrm{eff}}m s^2}{8(1+s^4+e_{\mathrm{eff}}^2m^2)^{3/2}}.
+$$
+It increases in $e_{\mathrm{eff}}$ throughout the allowed range since $1+s^4>2e_{\mathrm{eff}}^2m^2$. The waist maximizes $e_{\mathrm{eff}}$. Thus the pure-leg coefficient at nonzero regular latitude is at most the meridian-middle waist bound $0.00209486$. The larger tilted optimum over families approaching a regular point can occur only at the waist.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.

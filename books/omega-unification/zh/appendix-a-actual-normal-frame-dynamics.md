@@ -295,6 +295,31 @@ C_*\gamma^{-2}-(B_{\mathrm{body}}+\kappa P_\perp)\gamma^{-4}+O(\gamma^{-6}).
 $$
 相对于理想法向读数，在四阶保有实际读数优势的充要条件为 $\kappa<(B_*-B_{\mathrm{body}})/P_\perp$。临界值落在 $(0.02710385,0.02710387)$。这给出了共同线性读数轴偏移时损失的分辨率。
 
+### 腰部以外的倾斜接合障碍 {#ou-body-intrinsic-nonwaist-obstruction}
+
+`ARGUED` 考虑收缩到弧体某个正则纬度 $\lambda_0$ 的内在三腿路线。要求两个接合在实际度量和圆法向度量下都正交，且端点法向重叠恰为三次相邻重叠的乘积。若首阶中腿为角向，且两条首阶外腿的经向分量都非零，则 $\lambda_0=0$。腰部以外仍可在切空间得到严格长度夹逼，因此须将两组正交方程保留到切空间首阶之外。
+
+实际与法向度量都具有形式 $a_i^2d\lambda^2+r_i(\lambda)^2g_{S^2}$，其中 $(a_1,r_1)=(h,h\cos\lambda-1/2)$ 与 $(a_2,r_2)=(1,\cos\lambda)$。在首个接合顶点 $B$，取单位球上的角向测地坐标，把朝向 $A,C$ 的经纬增量写作 $(\delta_A,y_A)$ 和 $(\delta_C,y_C)$。取尺度 $\epsilon$，使 $\delta_A/\epsilon$ 趋于非零值，$\delta_C=o(\epsilon)$，且 $|y_C|/\epsilon$ 趋于正值。两组正交条件给出 $y_A\cdot y_C=o(\epsilon^2)$。
+
+记 $k_i=a_i^2/r_i^2$ 和 $\Gamma_i=-r_i r_i'/a_i^2$。对坐标增量 $(\delta,y)$ 的测地对数，纬度分量是 $\delta+\Gamma_i|y|^2/2+O(\epsilon^3)$，角向分量是 $y+(r_i'/r_i)\delta y+O(\epsilon^3)$。分别将正交内积除以 $r_i^2$，再以实际方程减法向方程。公共的首阶角向内积抵消。由首阶正交，其修正为 $o(\epsilon^3)$。因为 $\delta_C=o(\epsilon)$，余下关系为
+$$
+0=(k_1-k_2)\delta_A\delta_C
+  +\tfrac12(k_1\Gamma_1-k_2\Gamma_2)\delta_A|y_C|^2+o(\epsilon^3).
+$$
+除以 $\delta_A$，并用 $k_1>k_2$，得到
+$$
+\delta_C=-\frac{\sin\lambda_0}{2(h/r_1(\lambda_0)+\sec\lambda_0)}|y_C|^2+o(\epsilon^2).
+$$
+在另一接合 $C$，对朝向 $D$ 的非零经向外腿和朝向 $B$ 的中腿反向步做同一计算。两方向的角向长度 $|y_C|$ 相同。纬度增量反号，右侧系数极限相同。相加迫使 $\sin\lambda_0=0$，故正则极限纬度只能在腰部。
+
+一个切空间比较取 $\cos\lambda_0=4/5$、$\sin\lambda_0=3/5$、三条相等的首阶法向腿长，以及 $x=24/25$、$s=7/25$。把腰部角向尺度替换为 $R_{\mathrm{eff}}=r_1(\lambda_0)/\cos\lambda_0$。同一组切空间公式给出 $M>U>0$ 与 $\sqrt{M^2+U^2}<T<M+U$，上界余量落在 $(0.00168,0.00169)$。重放验证了夹逼。非零的三次障碍说明这些切空间长度在该纬度无法提升为两组同时正交的接合。
+
+因此，在任一固定非零正则纬度，若横向系数非零，其首阶设计必有一条纯经向腿和两条纯角向腿。若中腿有经向分量，两种切空间内积之差使外腿都是角向。外腿的法向正交进一步使中腿成为纯经向。若中腿是角向，上述障碍使一条外腿成为纯角向，法向正交再使剩余外腿成为纯经向。设角向长度 $X>Y$，经向长度 $M$ 为正。不论腿序，切空间等长条件仍给出 $M\le(\sqrt X-\sqrt Y)^2$。置 $s=\sqrt{Y/X}$、$m=M/X$ 和 $e_{\mathrm{eff}}=R_{\mathrm{eff}}/h$。曲率标定后的首阶系数是
+$$
+\frac{e_{\mathrm{eff}}m s^2}{8(1+s^4+e_{\mathrm{eff}}^2m^2)^{3/2}}.
+$$
+因为 $1+s^4>2e_{\mathrm{eff}}^2m^2$，它在允许范围内沿 $e_{\mathrm{eff}}$ 增大。腰部使 $e_{\mathrm{eff}}$ 最大。因此非零正则纬度的纯腿首阶系数至多为腰部经向中腿界 $0.00209486$。在趋近正则点的构造中，较大的倾斜最优值只能出现在腰部。
+
 ## 有理法线输运与实际累积几何扩散时钟 {#ou-actual-normal-frame-diffusion}
 
 `MODEL` 取正则体边界带 $[-L,L]\times S^{d-1}$，其中 $0<L<\pi/(4\sqrt2)$、边界维数 $d=2,3$。实际度规为 $du^2+f(u)^2g_S$，$f=(\sqrt2\cos(\sqrt2u)-1)/2$。记 $m=d-1$、$p(u)=f(u)^m$。三维时有向标架可表示为环境 $F\in SO(4)$，首列 $F e_0=N(u,v)$，其余列为有向切标架。法线为 $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$，精确法线旋转在 $S=\operatorname{diag}(-1,1,1,1)$ 下满足 $C(SP,SN)=SC(P,N)S^T$。
