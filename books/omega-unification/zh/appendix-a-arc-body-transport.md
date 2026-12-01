@@ -139,3 +139,36 @@ $$
 在精确整数载体上，取 $X,Y,Z$ 具有共同的模平方 $N>0$，置 $U=X\cdot Y$、$V=Y\cdot Z$、$W=X\cdot Z$，且 $N+U,N+V,N+W>0$。上式的分子及分母分别清分母为 $N^3+2UVW-N(U^2+V^2+W^2)$ 和 $2(N+U)(N+V)(N+W)$。未归一化整数转子为 $\overline{(N+\bar X Y)(N+\bar Y Z)}$ 与 $\overline{N+\bar XZ}$。例如 $X=(65,0,0,0)$、$Y=(39,52,0,0)$、$Z=(15,20,36,48)$ 给出 $u=3/5$、$v=5/13$、$w=3/13$ 及损失 $1/10$。加性钟读数相等时，投影旋子仍可区分两路输运。此比较采用上述圆球联络及共用端点标架。
 
 相关实 Bloch 三角形旋子恒等式见钉版形式化 [ShortestGateHolonomy](https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.lean) 中的 `triangle_gram` 与 `shortest_gate_triangle_holonomy`。
+
+## 固定法向钟读数时最大的输运差 {#ou-body-fixed-normal-clock-transport}
+
+`ARGUED` 对锐角法向直角三角形，记 $u=N_A\cdot N_B$、$v=N_B\cdot N_C$、$w=N_A\cdot N_C=uv$。用逆 Gauss 映射把三条最短法向弧拉回正则边界。以 $J$ 表示直达和折线路径在同一终点标架中的主值相对切向转角，以 $\delta=\sin^2(J/2)$ 表示投影保真度损失。每条实际路径上的输运与对应的法向弧输运相同，故可在法向球面使用上面的 Gram 公式。
+$$
+\delta=\frac{(1-u)(1-v)}{2(1+w)}
+       =\frac{1+w-u-v}{2(1+w)}.
+$$
+
+共同法向钟读数为 $\tau=-\log w$。固定它即固定 $w$，算术–几何平均不等式给出 $u+v\ge 2\sqrt w$，等号要求平衡分配 $u=v=\sqrt w$。保真度损失和转角的锐界为
+$$
+\delta\le\frac{(1-\sqrt w)^2}{2(1+w)},\qquad
+|J|\le 2\arctan\frac{1-\sqrt w}{1+\sqrt w}.
+$$
+
+实际正则弧体上的经向与纬向直角接合可以实现每种分配 $w<u<1$、$v=w/u$。在法向坐标 $N=(\sin\lambda,\cos\lambda\,v_0)$ 中，令 $N_A=(\sin(\alpha/2),\cos(\alpha/2),0,0)$、$N_B=(-\sin(\alpha/2),\cos(\alpha/2),0,0)$，其中 $\alpha=\arccos u$。取 $N_C=vN_B+\sqrt{1-v^2}(0,0,1,0)$。两条折线腿在 $B$ 的切向分别是经向和纬向，且两条弧都留在 $|N_0|<1/\sqrt2$。直达法向角为锐角，最短弧的两个正弦插值系数均在 $[0,1]$ 中。两端点的第一坐标反号，直达弧也留在同一个正则带。固定同一钟读数既能实现最大损失，也能实现任意小的正损失。
+
+仅用原生字母构成的闭门串无法实现上述非退化锐角接合的相对输运。其归一化环境映射为 $Z\mapsto aZ\bar b$，其中 $a,b$ 是 Hurwitz 单位。若它固定配准的基点法向 $N_B$，则 $a=N_Bb\overline{N_B}$。在左平凡化的切标架 $Z=N_BY$ 中，它作用为 $Y\mapsto bY\bar b$。Hurwitz 单位的实部属于 $\{0,\pm1/2,\pm1\}$，故该切向转角的余弦属于 $\{-1,-1/2,1\}$。锐角法向三角形满足 $0<\cos J<1$，因为两条锐角法向腿的角长 $\alpha,\beta$ 给出 $\tan(|J|/2)=\tan(\alpha/2)\tan(\beta/2)$。在检验字面整除之前，这个障碍已经适用于归一化的 64 字母门系。[双侧模 4 门编码](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)
+
+对正零点 $\rho=1/2+i\gamma$ 使用经典 RH 的临界线结论。$(\rho-1)/\rho$ 实部为正的平方根是 $(\gamma+i/2)/\sqrt{\gamma^2+1/4}$。用该平方根的实部给定法向重叠 $w_\gamma$，由此为谱标签指定几何钟。沿着虚部递增的零点，
+$$
+\tau_\gamma=\frac1{8\gamma^2}+O(\gamma^{-4}),\qquad
+|J|_{\max}=\frac1{16\gamma^2}+O(\gamma^{-4}),\qquad
+\delta_{\max}=\frac1{1024\gamma^4}+O(\gamma^{-6}).
+$$
+法向钟坐标在反射下不变。转角在共同钟读数的尺度上区分输运，投影保真度则把这种差异变成二次损失。[冻结的经典 RH 陈述](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+当 $\gamma$ 足够大时，也可以把这组平衡间隔的折线路径接合点置于腰部。记 $\alpha=\arccos\sqrt{w_\gamma}$、$r_0=(\sqrt2-1)/2$。经纬截面的逆 Gauss 度量为 $d\lambda^2/2+r(\lambda)^2d\varphi^2$，其中 $r(\lambda)=(\sqrt2\cos\lambda-1)/2$。从腰部沿经向和赤道分别走法向角 $\alpha$，实际弧体的两腿总长为 $\alpha(1/\sqrt2+r_0)$。直达法向弧上的正弦插值在 $C^1([0,1])$ 中给出 $\lambda(t)=(1-t)\alpha+O(\alpha^3)$ 和 $\varphi(t)=t\alpha+O(\alpha^3)$。由 $r(\lambda)=r_0+O(\alpha^2)$，两条实际路径的长度之差为
+$$
+L_{\rm fold}-L_{\rm direct}=
+\frac{1/\sqrt2+r_0-\sqrt{1/2+r_0^2}}{2\sqrt2\,\gamma}+O(\gamma^{-3}).
+$$
+首项系数为正。即使两条路径的法向钟读数相同，以同一恒定实际弧长速度遍历时也需要不同的时长。

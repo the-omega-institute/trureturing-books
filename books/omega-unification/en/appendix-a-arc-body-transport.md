@@ -139,3 +139,36 @@ $$
 For an exact integer carrier, let $X,Y,Z$ have common squared norm $N>0$ and set $U=X\cdot Y$, $V=Y\cdot Z$, $W=X\cdot Z$, with $N+U,N+V,N+W>0$. In the formula above replace the numerator and denominator by $N^3+2UVW-N(U^2+V^2+W^2)$ and $2(N+U)(N+V)(N+W)$. The raw integer rotors are $\overline{(N+\bar X Y)(N+\bar Y Z)}$ and $\overline{N+\bar XZ}$. For example $X=(65,0,0,0)$, $Y=(39,52,0,0)$, $Z=(15,20,36,48)$ give $u=3/5$, $v=5/13$, $w=3/13$ and loss $1/10$. The two route transports are distinguished by their projective rotation spinors even when the additive clock values coincide. This comparison concerns the stated round connection and the common endpoint frames.
 
 For the related real Bloch-triangle rotor identity, the pinned formalization gives `triangle_gram` and `shortest_gate_triangle_holonomy` in [ShortestGateHolonomy](https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.lean).
+
+## Largest transport difference at a fixed normal clock {#ou-body-fixed-normal-clock-transport}
+
+`ARGUED` For an acute normal right triangle, put $u=N_A\cdot N_B$, $v=N_B\cdot N_C$ and $w=N_A\cdot N_C=uv$. Pull the three shortest normal arcs back to the regular boundary by the inverse Gauss map. Let $J$ be the principal relative tangent rotation angle of the direct and folded routes in their common endpoint frame, and let $\delta=\sin^2(J/2)$ be the projective fidelity loss. Each actual transport step equals transport along the corresponding normal arc, so the Gram formula above applies on the normal sphere.
+$$
+\delta=\frac{(1-u)(1-v)}{2(1+w)}
+       =\frac{1+w-u-v}{2(1+w)}.
+$$
+
+The common normal clock is $\tau=-\log w$. Fixing it fixes $w$, and the arithmetic–geometric mean inequality gives $u+v\ge 2\sqrt w$. Equality requires the balanced split $u=v=\sqrt w$. The sharp fidelity loss and angle bounds are
+$$
+\delta\le\frac{(1-\sqrt w)^2}{2(1+w)},\qquad
+|J|\le 2\arctan\frac{1-\sqrt w}{1+\sqrt w}.
+$$
+
+Every split $w<u<1$, $v=w/u$ occurs on the actual regular body with a meridian–angular right join. In normal coordinates $N=(\sin\lambda,\cos\lambda\,v_0)$, take $N_A=(\sin(\alpha/2),\cos(\alpha/2),0,0)$ and $N_B=(-\sin(\alpha/2),\cos(\alpha/2),0,0)$, where $\alpha=\arccos u$. Set $N_C=vN_B+\sqrt{1-v^2}(0,0,1,0)$. The folded tangents at $B$ are meridional and angular. Both folded arcs stay in $|N_0|<1/\sqrt2$. On the direct shortest arc, the sine interpolation coefficients each lie in $[0,1]$ since the direct normal angle is acute. The endpoint first coordinates have opposite signs, so the direct arc stays in the same belt. This realizes the maximal loss and arbitrarily small positive losses at each fixed clock.
+
+A closed literal native gate word cannot implement the relative transport of any of these nondegenerate acute joins. Its normalized ambient map is $Z\mapsto aZ\bar b$ with $a,b$ Hurwitz units. If it fixes the registered base normal $N_B$, then $a=N_Bb\overline{N_B}$. In the left-trivialized tangent frame $Z=N_BY$, it acts by $Y\mapsto bY\bar b$. A Hurwitz unit has scalar part in $\{0,\pm1/2,\pm1\}$, so the cosine of this tangent angle lies in $\{-1,-1/2,1\}$. The acute normal triangle instead gives $0<\cos J<1$, since $\tan(|J|/2)=\tan(\alpha/2)\tan(\beta/2)$ for the two acute normal leg angles $\alpha,\beta$. This obstruction applies to the normalized 64-letter alphabet even before imposing literal divisibility. [Bilateral mod-4 gate encoding](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)
+
+Use the critical-line conclusion of classical RH for a positive zero $\rho=1/2+i\gamma$. The square root of $(\rho-1)/\rho$ with positive real part is $(\gamma+i/2)/\sqrt{\gamma^2+1/4}$. Choose its real part as the normal overlap $w_\gamma$. This assigns a geometric clock to the spectral label. Along zeros of increasing ordinate,
+$$
+\tau_\gamma=\frac1{8\gamma^2}+O(\gamma^{-4}),\qquad
+|J|_{\max}=\frac1{16\gamma^2}+O(\gamma^{-4}),\qquad
+\delta_{\max}=\frac1{1024\gamma^4}+O(\gamma^{-6}).
+$$
+The clock coordinate is reflection invariant. The angle distinguishes transport at the scale of the common clock, and taking projective fidelity turns that difference into a quadratic loss. [Frozen classical RH statement](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+At these balanced gaps the folded route can join at the waist for all sufficiently large $\gamma$. Put $\alpha=\arccos\sqrt{w_\gamma}$ and $r_0=(\sqrt2-1)/2$. The inverse-Gauss metric in the meridian–angular section is $d\lambda^2/2+r(\lambda)^2d\varphi^2$, with $r(\lambda)=(\sqrt2\cos\lambda-1)/2$. From the waist, the two legs traverse normal angle $\alpha$ along the meridian and equator respectively. Their body length sum is $\alpha(1/\sqrt2+r_0)$. Sine interpolation on the direct normal arc gives $\lambda(t)=(1-t)\alpha+O(\alpha^3)$ and $\varphi(t)=t\alpha+O(\alpha^3)$ in $C^1([0,1])$. Since $r(\lambda)=r_0+O(\alpha^2)$, the two body lengths differ by
+$$
+L_{\rm fold}-L_{\rm direct}=
+\frac{1/\sqrt2+r_0-\sqrt{1/2+r_0^2}}{2\sqrt2\,\gamma}+O(\gamma^{-3}).
+$$
+The coefficient is positive. Traversal at the same constant actual arclength speed gives different durations even when the normal clocks agree.
