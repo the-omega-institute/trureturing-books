@@ -213,6 +213,18 @@ $$
 
 [首末切向的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299256624) · [标架回转的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299254770)
 
+### 同一正法线钟下的有向分辨 {#ou-mirror-normal-loop-probe}
+
+`ARGUED` 闭路的逐边钟相同，末态仍可能被一根有向探针分开。取法线 $N=(1,7,0,0)/\sqrt{50}$、$P=(7,49,24,32)/(9\sqrt{50})$、$Q=(7,49,-32,24)/(9\sqrt{50})$。把短弧 $N\to P\to Q\to N$ 和它的 $k$ 坐标镜像沿逆 Gauss 图拉回体面。三段法线内积依次为 $7/9,49/81,7/9$，整段留在正则带。逐边双侧旋子相乘后固定 $T=(7,-1,0,0)/\sqrt{50}$，在 $j,k$ 平面旋转 $\pm\theta$，其中 $(\cos\theta,\sin\theta)=(63/65,16/65)$。因此同一 $j$ 初态在两路有相同的逐边法线钟和姿态钟，末态的 $k$ 分量却相反。
+
+在每一路，允许未知单位切向 $q$ 落在同一个球帽 $\langle j,q\rangle\ge\cos r$，其中 $0\le r\le\theta$。所有逐边姿态内积仍在 $(0,1)$。两类可分别选取未知初态。固定的 $k$ 探针将两类理想读数各自限制在 $[\sin(\theta-r),1]$ 和 $[-1,-\sin(\theta-r)]$。镜像初态 $\cos r\,j\mp\sin r\,k$ 给出这两个最近端点，同时有相同的逐边双钟。它们的末态差仅沿 $k$，所以任何单个线性单位探针的最坏间距都至多为 $2\sin(\theta-r)$。按每份报告的绝对误差计，误差小于 $\sin(\theta-r)$ 时可严格分辨，取等时两路可共报中点。取 $(\cos r,\sin r)=(99/101,20/101)$，这个锐误差半径为 $324/6565$。在 $r=\theta$，两个最坏初态给出相同的完整末态与逐边双钟。
+
+在临界球帽 $r=\theta$，若每份末态读数容许绝对误差 $\epsilon$，一次有向初姿参考可以恢复路线的分辨。记 $c=\cos\theta$、$s=\sin\theta$，把每路真实初态写为 $q_\sigma=t_\sigma T+x_\sigma j+z_\sigma k$，其中 $x_\sigma\ge c$、$\sigma=\pm1$。末态读数是 $\sigma s x_\sigma+c z_\sigma$。当 $0\le\epsilon<cs$，末态共报要求 $z_--z_+\ge2\xi$，其中 $\xi=s-\epsilon/c$。两初态的球面角距至少为 $2\arcsin\xi$。两有向纬角 $\arcsin z_\sigma$ 的差也至少为此值，因为给定正弦值之差时，以零为中心的区间使反正弦增量最小。
+
+取 $q_\sigma=cj+\sqrt{s^2-\xi^2}\,T-\sigma\xi k$ 即达到界。镜像保持每段的两种时钟，末态读数 $\pm\epsilon$ 可共报零。因此单次有向纬角参考可保证判路，当且仅当每份角误差 $\eta<\arcsin(s-\epsilon/c)$。完整初姿采用球面角误差时有相同阈值。$\epsilon=0$ 给出锐角误差界 $\theta$。无向极角在取等对上相同。若 $\epsilon\ge cs$，取 $z_+=z_-=0$，两路可用同一个初姿共报。 [取等构造与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7307315570)
+
+`MODEL` 可另将有向读数 $y$ 配准为素数窗心 $t(y)=\log[(19683/2401)(1+y/64)]$。在正半轴上读 $W(y)=\sum_{n\ge2}\Lambda(n)K(\log n-t(y))/\sqrt n$。核在 $15/16\le e^v\le17/16$ 内取 $K(v)=(1-(16(e^v-1))^2)^6$，其余处取零。对 $-1\le y\le1$，窗内只有 $8=2^3$，加权窗值随 $y$ 严格递减。`CERT` 取 $(\cos r,\sin r)=(99/101,20/101)$ 的那一对镜像初态，误差前的读数为 $y=\pm324/6565$，相应窗值相差 $0.012192358$ 至 $0.012192359$ 个原加权单位。临界球帽 $r=\theta$ 的零误差末态碰撞给出同一个窗心。由[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个非平凡零点都可写成 $\rho=1/2+i\gamma$，其中 $\gamma\in\mathbb R$。因此显式公式中的归一化因子 $e^{(\rho-1/2)t}=e^{i\gamma t}$ 为纯相位。这里的数值界由素数侧直接求和，体面输运也可独立推得。把同一台仪器的读数接到窗心所需的配准仍是物理输入。[输运、取等与实际素数幂的复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306091657)
+
 ## Gram 行列式度量直达与折行切标架输运之差 {#ou-s3-transport-gram-deficit-transport}
 
 `ARGUED` 在四元数圆单位 $S^3$ 上取三个单位点 $x,y,z$，相邻点对及端点对均非对跖。记 $u=x\cdot y$、$v=y\cdot z$、$w=x\cdot z$。将切空间用共用的左平移标架坐标化，比较从 $x$ 直达 $z$ 与经过 $y$ 的实际最短弧 Levi-Civita 平行输运。它们的单位旋子之间的投影保真度具有精确损失
@@ -267,3 +279,24 @@ L_{\rm fold}-L_{\rm direct}=
 \frac{1/\sqrt2+r_0-\sqrt{1/2+r_0^2}}{2\sqrt2\,\gamma}+O(\gamma^{-3}).
 $$
 首项系数为正。即使两条路径的法向钟读数相同，以同一恒定实际弧长速度遍历时也需要不同的时长。
+
+### 从输运恢复法向钟的误差 {#ou-body-normal-clock-transport-inverse}
+
+`ARGUED` 对平衡分段 $u=v=\sqrt w$，记 $\tau=-\log w$，并取 $J\ge0$ 的取向。相对输运的两个读数为
+$$
+S(\tau)=\sin J=\tanh(\tau/2),\qquad
+D(\tau)=\sin^2(J/2)=\frac{1-\operatorname{sech}(\tau/2)}{2}.
+$$
+在 $0\le\tau\le H$ 内，对绝对误差至多 $\xi$ 的单条标量报告，最优估计为相容钟区间的中点。对任一读数 $Z$，记 $G_Z=Z^{-1}$、$d_Z=\min(2\xi,Z(H))$。最坏误差是 $G_Z$ 在宽度为 $d_Z$ 的读数区间上的最大增量的一半。令报告等于这两个端点读数的中点，便达到下界。
+
+对有符号正弦，$G_S(s)=2\operatorname{artanh}s$ 为凸函数，故最坏区间在上端。精确误差是 $[H-G_S(S(H)-d_S)]/2$。固定 $H>0$ 时，其值为 $2\cosh^2(H/2)\xi+O(\xi^2)$。对保真度，$G_D(d)=2\operatorname{arcosh}(1/(1-2d))$。其导数先降至唯一最小值再升高，因为 $D'(\tau)=\operatorname{sech}(\tau/2)\tanh(\tau/2)/4$。所以 $G_D$ 的最大增量在值域端点取得。若读数区间跨过导数最小点，区间滑动时其增量的导数递增，故内部不会有更大的最大值。精确误差为
+$$
+\frac12\max\{G_D(d_D),\ H-G_D(D(H)-d_D)\}.
+$$
+$\xi$ 足够小时，下端控制损失，给出 $\sqrt{8\xi}+O(\xi^{3/2})$。零点附近的二次保真度由此只给出平方根阶反演误差，有符号正弦在该处具有有限的局部误差增益。
+
+分段未知时，仅凭两个输运读数只能对钟给出下界。固定任意 $w$，非退化分段能取得从任意小的正值到平衡最大值的全部幅度。若精确的有符号幅度为非零值 $s$，则当区间 $[2\operatorname{artanh}s,H]$ 非空时，其中每个钟值在此模型内均可行。
+
+若共同钟已独立测得，保真度也确定无序分段。固定 $w$，记 $s_w=\sqrt w$、$A_w=2(1+w)$。$u,v$ 是乘积为 $w$、和为 $1+w-A_w\delta$ 的两根。令 $q=\delta_{\max}-\delta$，则失衡幅度为 $|u-v|=\sqrt{4s_w A_w q+A_w^2q^2}$。其斜率在正 $q$ 区间递减，所以误差为 $\xi$ 时，最宽的相容失衡区间从平衡端点开始。记 $d=\min(2\xi,\delta_{\max})$，则失衡幅度的精确极小极大误差是 $\sqrt{4s_w A_w d+A_w^2d^2}/2$。这给出两腿接近平衡程度的锐平方根证书。交换两腿标签保持两个报告标量。
+
+对上述 Cayley 重叠 $w_\gamma$，连续标定满足 $d\tau_\gamma/d\gamma=-1/[\gamma(4\gamma^2+1)]$。沿标定曲线，有符号正弦的导数为 $-1/(8\gamma^3)+O(\gamma^{-5})$，保真度的导数为 $-1/(256\gamma^5)+O(\gamma^{-7})$。所以固定大的 $\gamma$，对原始读数的无穷小误差，虚部的局部反演增益分别渐近于 $8\gamma^3$、$256\gamma^5$。这些导数增益针对指定的连续标定，谱标签把可用虚部限制在零点集合中。
