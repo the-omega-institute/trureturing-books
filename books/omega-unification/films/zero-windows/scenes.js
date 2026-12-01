@@ -18,7 +18,7 @@
      collide  LandauLeftVertical.norm_left_vertical_integral and LandauRightVertical.norm_right_vertical_integral
               (LEAN, unconditional); joining them with the top edge into the envelope is reported in prose by the
               chapter (argued); RHLogarithmicCollisionLimit.harmonic_zeta_collision_limit (LEAN, with frozen RH supplied and with the Landau
-              envelope): s_n E_n / (η_n W^{2n}) → 1/√π; 1/√π and the Gaussian shape are computed (shape schematic).
+              envelope and the scale conditions in §3.3): s_n E_n / (η_n W^{2n}) → 1/√π; 1/√π and the Gaussian shape are computed (shape schematic).
      window   zero #11431 in its 19-zero window, chapter 3.4.1: Δ ∈ (1.6812114283, 1.6812114285)·10⁻⁶, rank 1 of
               3,000 centres, runner-up #11628 35.60× worse, diagonal share 94.62 %, extra-pair cap 23.657017 % and
               4/(12 + 2√6), radii 111521 / 111532 (160-bit Arb certificates, copied; closed forms recomputed here).
@@ -404,7 +404,10 @@ SCENES.collide = S => {
   zwRich([['s_n E_n(η_n) / (η_n W(T_n)²ⁿ)', C.white], ['  →  ', C.dim], ['1/√π', C.lean]], 860, 260, { size: 34, fam: F.math, a: ca });
   zwRich([['1/√π = ', C.white], [(1 / Math.sqrt(Math.PI)).toFixed(10) + '…', C.cyan], ['   NUM', C.cyan]], 860, 312, { size: 26, fam: F.math, a: ca * at(S, 3, 0.6, 2.5) });
   zwLean(860, 360, ZW_LEAN.collide, ca * Q(S, 3, 'Lean checks', 0.6), { size: 18, last: true });
-  txt('given the Landau envelope · 给定兰道包络', 860, 398, { size: 20, fam: F.zh, w: 700, c: C.dim, a: ca * Q(S, 3, 'Lean checks', 0.6) });
+  const conditionsAlpha = ca * Q(S, 3, 'Lean checks', 0.6);
+  txt('Landau envelope + scale conditions (§3.3) · 兰道包络与尺度条件（§3.3）', 860, 398, { size: 20, fam: F.zh, w: 700, c: C.dim, a: conditionsAlpha });
+  txt('Tₙ → ∞,  ηₙ > 0 eventually · 最终为正', 860, 430, { size: 20, fam: F.zh, w: 700, c: C.dim, a: conditionsAlpha });
+  txt('(log Tₙ)²/n → 0,  ηₙ/sₙ → 0,  ηₙ log Tₙ → ∞', 860, 458, { size: 20, fam: F.math, w: 700, c: C.dim, a: conditionsAlpha });
   /* the Gaussian shape e^{−x²}/√π, peak 1/√π, with a narrow hard band */
   const gx0 = 880, gx1 = 1760, gy0 = 790, gh = 300, GX = x => (gx0 + gx1) / 2 + x / 3 * (gx1 - gx0) / 2, GY = v => gy0 - v / (1 / Math.sqrt(Math.PI)) * gh;
   const sa = ca * Q(S, 3, 'near-collision', 1.0);
