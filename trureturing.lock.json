@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "32953274aecf7f651daafa63db9d0ed7184fd783",
-  "pinned_at": "2026-12-01T06:39:01Z",
+  "pinned_at": "2026-12-01T07:48:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -13890,6 +13890,19 @@
       "statement_id": "sha256:3cefd297fc5f427643857ba072098fbab364731b7df7905ca4df6052968cc3a8",
       "line": 35,
       "signature": "theorem result (m : ℕ) (L : Fin m → ℝ) (hL : ∀ i, 0 ≤ L i) (hbal : ∀ i, 2 * L i ≤ ∑ j, L j) : ∃ v : Fin m → ℂ, (∀ i, ‖v i‖ = L i) ∧ ∑ i, v i = 0"
+    },
+    "D5/S3/Geometry/ProjectionRange/TwoVectorWidth.two_vector_width": {
+      "module": "D5/S3/Geometry/ProjectionRange/TwoVectorWidth",
+      "name": "D5.S3.Geometry.ProjectionRange.TwoVectorWidth.two_vector_width",
+      "kind": "theorem",
+      "statement_id": "sha256:1d7f3bf1b5c186ba023ad12d4ad2638649d71b87b486d8e924c36166e825f2f8",
+      "line": 140,
+      "signature": "theorem two_vector_width (u v : E) : let width",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/Rauzy/TribonacciInterior.rauzyFractal_interior_nonempty": {
       "module": "D5/S3/Geometry/Rauzy/TribonacciInterior",
