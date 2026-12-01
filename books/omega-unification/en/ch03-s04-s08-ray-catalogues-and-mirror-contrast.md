@@ -542,6 +542,18 @@ The left side is the operator norm of a self-adjoint difference. In the two-bran
 
 Suppose the readout axis is oriented exclusively by the signed units $h$ reachable from $1$ in §38.18, by taking $h\mathbf i\bar h$. The $24$ units give only three unoriented coordinate axes. Conjugation preserves real part and the Hurwitz units, whose purely imaginary members are $\pm\mathbf i,\pm\mathbf j,\pm\mathbf k$. All six belong to the orbit. Reversing cuts in these bases always gives zero endpoint contrast. The additional calibrated oblique axis in the example gives a detectable contrast. Now insert the same positive $90^\circ$ rotation about the third axis between the two measurements. With $n$ along the first axis, $m$ along the second and input $r=n$, measuring $n$ first leaves $m$ at the endpoint, while the reverse order leaves the zero vector. A detector along $m$ gives $1$ and $1/2$, respectively. The intervening evolution therefore also requires calibration. [Signed orbit of the native gates](#mirror-octant-native-endpoint-length)
 
+<a id="mirror-s-arc-retained-clock-angle"></a>
+
+**Can an observer calibrate the arc parameter by retaining both outcomes?** `MODEL` In the [two-axis readout](#mirror-s-arc-ordered-luders-cuts), retain the sign from each ideal projective measurement, with identity evolution between them and a calibrated positive direction for each detector. Use the [arc parameter](#mirror-s-arc-rational-equatorial-budget) to specify the angle between the Bloch axes, setting $q=n\cdot m=(1-\nu^2)/(1+\nu^2)$ and $r=|n\times m|=2\nu/(1+\nu^2)$ for $0\le\nu\le1$.
+
+`ARGUED` Write $u$ for the input Bloch vector. The first sign $s\in\{-1,+1\}$ occurs with probability $(1+s\,n\cdot u)/2$ and leaves the conditional Bloch vector $sn$. The conditional probability for the second sign $t$ is $(1+stq)/2$. Multiplication and summation over unequal signs give a disagreement probability independent of the input,
+$$
+p=\Pr(s\ne t)=\frac{1-q}{2}=\frac{\nu^2}{1+\nu^2}.
+$$
+Measuring the same oriented axis twice gives $p=0$. At $\nu=1/3$ one has $p=1/10$. Reset independently for $N$ pairs, retain both signs from each pair, and use the first disagreement to detect the changed axis. The miss probability is $(9/10)^N$, about $0.05233$ after $28$ pairs and $0.04710$ after $29$. This calculation assumes accurate records.
+
+The disagreement rate also predicts the endpoint gaps from the preceding experiment with unread markers. Since $q=1-2p$ and $r=2\sqrt{p(1-p)}$, the maximum probability change from omitting the second mark is $\sqrt{p(1-p)}$. Exchanging the marks gives $(1-2p)\sqrt{p(1-p)}$. Separate preparations with both signs retained and with only the endpoint read can test these predictions against one another. Here $q$ directly measures the cosine of an angle between axes. A clock calibration additionally requires a specified trajectory and speed.
+
 <a id="mirror-s-arc-fractran-click-memory"></a>
 
 **A divisibility rule can reproduce a click rate. What correlations would two clicks reveal?** `MODEL` Take the rational unit vector $(3/5,4/5)$ and prescribe its first squared coordinate $9/25$ as the click rate. A scalar controller adds $9$ to its residue each tick. On reaching $25$ it subtracts $25$ and records a click. Any block of $25$ ticks contains nine clicks, whatever the initial residue. A click leaves a residue of at most $8$, which reaches at most $17$ on the next tick, so adjacent ticks never both click.
