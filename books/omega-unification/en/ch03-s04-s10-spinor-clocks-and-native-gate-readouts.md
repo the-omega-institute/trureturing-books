@@ -436,3 +436,23 @@ $$
 The second column has the same inverse. The choices $a=1/4$ and $a=1$ allow nonzero invisible redistributions. With $a=1/2$, clip $y_i,z_i$ to $[0,T]$. Invert the clipped part with parity difference $T$ and the residual part with parity difference $0$. The worst clipped part occurs at vertices of the two $[0,T]^3$ cubes and has TV at most $4T$. The two residuals in each row have absolute values summing to at most $\delta-T$. Checking the vertices of the three diamonds bounds the residual TV by $4(\delta-T)$, so the address TV is at most $4\delta$. Taking $T=t$ and all three $y_i=z_i=t$ gives the same inverse column $(5t,-t,-t,-t)/2$ twice and attains factor $4$.
 
 The weight $a=1/2$ is uniquely optimal within this family of mixtures with a common baseline. Normalize the maximum report TV to $1$ and take $T=1$. For invertible $a<1/2$, set all $y_i=z_i=1$. The inverse gives address TV greater than $4$. For $1/2<a<1$, take both columns to be $(1,1,0)$ to get the same strict lower bound. With arbitrary parity masses, equal mixing lowers the sharp factor from $5$ for three pure registrations to $4$ for three mixed settings. For laws of equal parity mass, the respective sharp factors are $3$ and $4$. [Mixture inversion, optimal weight, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7311075311)
+
+### How can we test any three mixtures of registrations? {#spinor-ou-general-mixed-residue-settings}
+
+`ARGUED / CERT` For each setting, draw the internal registration independently of the address. Let the three rows of $P$ give the probabilities on the four registrations. Retain the difference columns $e,f$, each summing to $T\ge0$. The three reports yield $Pe,Pf$ and $T$. Form $H$ with an all-ones first row followed by the rows of $P$. If $H$ is singular, use a nonzero kernel vector for the first difference column and zero for the second to obtain identical reports. If $H$ is invertible, write $L(t,w)=H^{-1}(t,w)^{\mathsf T}$.
+
+Normalize the maximum report total variation to $1$. Clip each entry of $Pe,Pf$ to $[0,T]$. The clipped columns lie in a cube scaled by $T$, and the two residuals in each row have absolute values summing to at most $1-T$. Thus only the vertices for $T=1$ and $T=0$ need to be compared. Let $\mathcal D=\{(1,0),(-1,0),(0,1),(0,-1)\}$. The two maxima are
+
+$$
+\begin{aligned}
+C_1&=\max_{w\in\{0,1\}^3}\|L(1,w)\|_1,\\
+C_0&=\frac12\max_{(y_i,z_i)_{i=1}^3\in\mathcal D^3}
+       \bigl(\|L(0,y)\|_1+\|L(0,z)\|_1\bigr).
+\end{aligned}
+$$
+
+Both endpoint maximizers can be scaled to differences of strictly positive probability laws. The sharp factor is $C(P)=\max(C_1,C_0)$ for arbitrary parity masses and $C_0$ for equal parity masses.
+
+Suppose each setting draws uniformly from its own nonempty registration support. Repeated supports make $H$ singular. Choosing three distinct supports from the 15 possible supports gives 455 unordered designs, of which 232 are invertible. Exact rational evaluation of the 8 cube vertices and 64 diamond-product vertices gives minimum factor $4$, attained by four designs. In each, a common registration is paired at equal weights with each of the other three. For arbitrary probabilities, at most one entry per row exceeds $1/2$, so some column $j$ has all entries at most $1/2$. Take both difference columns to be $-2$ at that coordinate and $1$ elsewhere. The address total variation is $5$ and the maximum report total variation is at most $2$. Thus the optimum for arbitrary probability rows lies between $5/2$ and $4$. [Vertex proof and exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312498727)
+
+Let $D_P$ be the maximum report total variation, $\mu_X$ the address law of the smoothed prime powers modulo $16$, and $U$ the uniform law. Stochastic contraction and finite inversion give $D_P(\mu_X,U)\le\operatorname{TV}(\mu_X,U)\le C(P)D_P(\mu_X,U)$. The seven nontrivial characters modulo $16$ lift to distinct nonprincipal characters modulo $128$. Character orthogonality and Cauchy–Schwarz yield $\operatorname{TV}(\mu_X,U)\le E_X/2$. The explicit formula in the appendix applies the frozen classical RH and Dirichlet GRH theorems to obtain $E_X=O(X^{-1/2})$. The matrix inversion uses the calibrated finite signed readout. [Smoothed prime powers and their remainder](appendix-a-native-gate-calibration-and-clocks.md#ou-smoothed-prime-power-native-scheduling)

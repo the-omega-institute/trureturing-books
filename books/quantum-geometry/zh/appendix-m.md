@@ -97,7 +97,7 @@ $$
 \end{aligned}
 $$
 
-第一项的 $\epsilon$ 系数为 $4\partial_a\log\Xi(ia)=4\pi\sum_{\gamma\in\mathcal Z}m_\gamma P_a(\gamma)$，可在乘积中逐项求导。第二项中，单个重数为 $m$ 的零点令 $t=\gamma+2\epsilon u$，由支配收敛和分部积分得到系数
+第一项的 $\epsilon$ 系数为 $4\partial_a\log\Xi(ia)=4\pi\sum_{\gamma\in\mathcal Z}m_\gamma P_a(\gamma)$，可在乘积中逐项求导。第二项中，取尺度 $2\epsilon$ 和深度 $1$。[单零点亏损的一致局部化](lean:D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit.poisson_deficit_localization)给出重数为 $m$ 的零点对系数的贡献，[深度为一的亏损积分](lean:D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit.endpoint_deficit_mass)给出它的闭式
 $2P_a(\gamma)\int_{\mathbb R}[1-(u^2/(1+u^2))^m]\,du=4\pi m c_m P_a(\gamma)$。
 有限多个不同纵坐标的系数相加。每对不同纵坐标中，$t$ 至少离其中一个有两者间距的一半，因而该因子的亏损为 $O(\epsilon^2)$，与另一因子亏损相乘再积分为 $O(\epsilon^3)$。
 

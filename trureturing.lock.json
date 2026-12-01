@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ddd7919dc8c5c9963f5a4fe2004d9785031e1d3c",
-  "pinned_at": "2026-12-01T13:25:09Z",
+  "commit": "8a5f3e72049ce3567c5f61062104bf531ddaeecd",
+  "pinned_at": "2026-12-01T13:47:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1114,7 +1114,7 @@
       "module": "D5/S3/Analytic/OriginalHalfBinomialIntegral",
       "name": "D5.S3.Analytic.OriginalHalfBinomialIntegral.b_le_one",
       "kind": "theorem",
-      "statement_id": "sha256:60d38eaca300529aec21cb61b7f4d861c7f369512f0b094c97bc603dc98133c0",
+      "statement_id": "sha256:d91193fa12c01b0f0b5953609cdb3a15e0f916e25c9c7a0659c884ed6031d95f",
       "line": 31,
       "signature": "theorem b_le_one (n : ℕ) : b n ≤ 1"
     },
@@ -1122,7 +1122,7 @@
       "module": "D5/S3/Analytic/OriginalHalfBinomialIntegral",
       "name": "D5.S3.Analytic.OriginalHalfBinomialIntegral.b_nonneg",
       "kind": "theorem",
-      "statement_id": "sha256:60d38eaca300529aec21cb61b7f4d861c7f369512f0b094c97bc603dc98133c0",
+      "statement_id": "sha256:d91193fa12c01b0f0b5953609cdb3a15e0f916e25c9c7a0659c884ed6031d95f",
       "line": 29,
       "signature": "theorem b_nonneg (n : ℕ) : 0 ≤ b n"
     },
@@ -1130,7 +1130,7 @@
       "module": "D5/S3/Analytic/OriginalHalfBinomialIntegral",
       "name": "D5.S3.Analytic.OriginalHalfBinomialIntegral.binomial_hasSum",
       "kind": "theorem",
-      "statement_id": "sha256:60d38eaca300529aec21cb61b7f4d861c7f369512f0b094c97bc603dc98133c0",
+      "statement_id": "sha256:d91193fa12c01b0f0b5953609cdb3a15e0f916e25c9c7a0659c884ed6031d95f",
       "line": 76,
       "signature": "theorem binomial_hasSum (u : ℝ) (hu0 : 0 ≤ u) (hu1 : u < 1) : HasSum (fun n : ℕ => b n * u ^ n) (1 / Real.sqrt (1 - u))"
     },
@@ -1444,6 +1444,32 @@
       "statement_id": "sha256:cb5b35f3f879e3dcc08e75396f59afd4bb6a44b7058176a70ff34c2ff88285da",
       "line": 40,
       "signature": "lemma xiReading_eq_zero_iff_nontrivial (rho : ℂ) : xiReading rho = 0 ↔ Zeta23.IsNontrivialZero rho"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit.endpoint_deficit_mass": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.SingleZeroDeficit.endpoint_deficit_mass",
+      "kind": "theorem",
+      "statement_id": "sha256:31f8ac6e3284a03f0a36a0ef5216f3941cc682d731166312c8262466bb2fde51",
+      "line": 239,
+      "signature": "theorem endpoint_deficit_mass (m : ℕ) : (∫ u : ℝ, deficit m 1 u) = 2 * Real.pi * m * b m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit.poisson_deficit_localization": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.SingleZeroDeficit.poisson_deficit_localization",
+      "kind": "theorem",
+      "statement_id": "sha256:31f8ac6e3284a03f0a36a0ef5216f3941cc682d731166312c8262466bb2fde51",
+      "line": 158,
+      "signature": "theorem poisson_deficit_localization (a : ℝ≥0) (ha : 0 < a) (γ : ℝ) (m : ℕ) : (∀ r ∈ Icc (0 : ℝ) 1, Integrable (deficit m r) ∧ ∀ h : ℝ, 0 < h → Integrable (fun t : ℝ => deficit m r ((t - γ) / h) * cauchyPDFReal 0 a t)) ∧ TendstoUniformlyOn (fun h r : ℝ => h⁻¹ * ∫ t : ℝ, deficit m r ((t - γ) / h) * cauchyPDFReal 0 a t) (fun r : ℝ => cauchyPDFReal 0 a γ * ∫ u : ℝ, deficit m r u) (𝓝[>] (0 : ℝ)) (Icc (0 : ℝ) 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Stieltjes/NoisyFirstAtom.noisy_first_atom_enclosure": {
       "module": "D5/S3/Analytic/Stieltjes/NoisyFirstAtom",
@@ -6190,7 +6216,7 @@
       "module": "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments",
       "name": "D5.S3.Estimation.DecisionRisk.OctaveSelectorMoments.noisy_octave_decoder",
       "kind": "theorem",
-      "statement_id": "sha256:f4cd1ac06922bf9cdde5110f93c3ddab2e9fae22064ceb1d2442fc5f56733f8f",
+      "statement_id": "sha256:b2e924babce804f3f9719fddb2c12d62480ce61f40ffe4665704dff036f55050",
       "line": 483,
       "signature": "theorem noisy_octave_decoder (η x y : ℝ) (hn : 0 ≤ η ∧ η < 1/2) : (∃ (t : Selector) (p₀ p₁ : ℝ), Admissible t ∧ 0≤p₀ ∧ p₀≤p₁ ∧ p₁≤1 ∧ channelRead η p₀ p₁ (2*moment 0 t)=1/2 ∧ channelRead η p₀ p₁ (24/7*moment 2 t)=1/2+x ∧ channelRead η p₀ p₁ (160/31*moment 4 t)=1/2+y) ↔ ∃ m ∈ Ioo (0:ℝ) 1, MomentRegion m (m+x/maxWidth η m) (m+y/maxWidth η m)",
       "axioms": [
@@ -6203,7 +6229,7 @@
       "module": "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments",
       "name": "D5.S3.Estimation.DecisionRisk.OctaveSelectorMoments.octave_selector_moments",
       "kind": "theorem",
-      "statement_id": "sha256:f4cd1ac06922bf9cdde5110f93c3ddab2e9fae22064ceb1d2442fc5f56733f8f",
+      "statement_id": "sha256:b2e924babce804f3f9719fddb2c12d62480ce61f40ffe4665704dff036f55050",
       "line": 209,
       "signature": "theorem octave_selector_moments (q z : ℝ) : (∃ t : Selector, Admissible t ∧ moment 0 t = 1/4 ∧ moment 2 t = 7/24*q ∧ moment 4 t = 31/160*z) ↔ 19/56 ≤ q ∧ q ≤ 37/56 ∧ lower q ≤ z ∧ z ≤ 1-lower (1-q)",
       "axioms": [
@@ -6216,7 +6242,7 @@
       "module": "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments",
       "name": "D5.S3.Estimation.DecisionRisk.OctaveSelectorMoments.octave_selector_variable_moments",
       "kind": "theorem",
-      "statement_id": "sha256:f4cd1ac06922bf9cdde5110f93c3ddab2e9fae22064ceb1d2442fc5f56733f8f",
+      "statement_id": "sha256:b2e924babce804f3f9719fddb2c12d62480ce61f40ffe4665704dff036f55050",
       "line": 333,
       "signature": "theorem octave_selector_variable_moments {m : ℝ} (hm : m ∈ Ioo 0 1) (q z : ℝ) : (∃ t : Selector, Admissible t ∧ moment 0 t=m/2 ∧ moment 2 t=7/24*q ∧ moment 4 t=31/160*z) ↔ MomentRegion m q z",
       "axioms": [
