@@ -546,7 +546,7 @@ Raw-clock histories concern the persistent spectral mark along one random path. 
 
 <a id="ou-fiber-timed-native-corner-probe"></a>[Shutter timing for one intermediate Hopf reading](appendix-a-native-gate-calibration-and-clocks.md#ou-native-path-shutter-corner-probe).
 
-<a id="ou-four-projective-continuation-readings"></a>[Identifying a gate action from four scalar readings](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings).
+<a id="ou-four-projective-continuation-readings"></a>[Identifying a gate action from four scalar readings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings).
 
 ## How do three native right-corner phases determine one Hopf axis? {#ou-fiber-three-scale-corner-axis}
 

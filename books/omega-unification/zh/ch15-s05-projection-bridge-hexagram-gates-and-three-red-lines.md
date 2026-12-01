@@ -302,6 +302,12 @@ $$
 
 `ARGUED` 按第 3 章的尖截断抽样律，从满足 $0<\gamma\le T$ 的 $\zeta$ 函数的非平凡零点中抽取一个纵坐标 $\gamma$。按解析重数计数，每次出现等权。用同一个 $\gamma$ 确定六个素数相位，再逐拍倍增这些相位得到门字。取充分大的固定常数 $C$。当 $\log T\ge C2^d$ 时，第 3 章以冻结的 RH 定理为临界线依据，得到相对于 Haar 门字概率的误差 $O(2^d/\log T)$，该相对误差界对门字和深度一致。对终点落入任一非空可达集合的全部门字求和，该集合的概率具有相同的相对误差。所得终点律与 Haar 终点律的总变差距离为 $O(2^d/\log T)$。选取 $d=\lfloor\tfrac12\log_2\log T\rfloor$，在上述三种终点约定下，到各自均匀分布的距离都是 $O((\log T)^{-1/2})$。[@thm-ou-ch03-imported-rh] · [尖截断下单个门字的频率](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
 
+`ARGUED / CERT` 有限零点窗里，射影分布可以固定，同时消掉带符号门的零迹偏差。这里另取前十二个素数，将同一纵标 $\gamma$ 的 $\operatorname{sgn}\cos(\gamma\log p)$ 每三位分给 $L_1,R_1,L_2,R_2$。冻结的经典 RH 给出归一化相位 $p^{\rho-1/2}=e^{i\gamma\log p}$。两拍终态为 $T(x)=(L_2L_1)x\overline{R_2R_1}$。零迹意味着至少一侧乘积纯虚。对那一侧将两旋子逆序共轭，便把 $T$ 变为 $-T$，同时保持原生地址集合。整数枚举得到 63 个这样的反号对。实际零点在前 512 枚中只呈现了 47 对的两侧，第 1709 枚时为 62 对。第 1710 枚首次补齐，截断高度可取 $2208$。只出现一侧的对无法用逐项严格正权配平。
+
+设 $N=1710$，一对两侧各有 $a,b$ 个样本。分别赋每个样本 $(a+b)/(2Na)$ 和 $(a+b)/(2Nb)$，其余样本仍取 $1/N$。每对总质量维持 $(a+b)/N$，而两侧质量相等。由三角不等式，每对两侧的总质量改变量的绝对值之和至少为 $|a-b|/N$。所给权逐对取等，达到最小总变差 $151/1710$。最后补齐的一对两侧计数为 $1$ 与 $11$，迫使全窗权重的最大最小之比至少为 $11$，上述权恰好取到。由于只在中心对内搬移质量，固定输入的 Hopf 读数及其他换号偶读数保留原分布。权重按实际目录选定。要应用于同一弧体上一次与两次正交，仍须在共同联络和端架下验证两路提升相差中心符号，并独立核对沿程钟时。[零点区间、配平和最优性复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7315388308)
+
+换一种制备限制，能看清单个迹读头遗漏了多少信息。仍以 $4096$ 个等概率两拍地址给出的门分布为目标，只准正零点的权重随高度不增。前 $3870$ 个零点首次足以精确配回全部六个带符号迹档。即使在这些制备中使完整门分布的总变差最小，最小值仍为 $4777109/28409856$，而达到它的门分布还有 $13$ 个独立变化方向。识别整体反号之后仍有 $12$ 个方向。计算中，最优权只能由 $21$ 个均匀前缀混合而成，七个独立等式留下 $14$ 个谱权自由度；其中一个在推到完整门分布时消失，另一个在识别反号时消失。[前缀对偶、有理内点与整数矩阵秩](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7314869915)
+
 `ARGUED` §15.5.2 的无原点弧等价还可用于比较同一门字的连续两次作用。按 Haar 律抽取一次门字，记其终点作用为 $F(x)=gx\bar h$，从固定的原生输入射线 $x$ 出发，原样施行整个门字两次。由于 $F$ 是等距变换，按归一化内积平方计算的两段弧 $(x,F(x))$ 与 $(F(x),F^2(x))$ 的保真度总相等。按流群定义，$(a,b)\sim_\Omega(c,d)$ 在射线群中等价于 $ab^{-1}d=c$，也即 $ba^{-1}=dc^{-1}$。令 $E_x=F(x)x^{-1}=g(xhx^{-1})^{-1}$，则 $E_{F(x)}=gE_xg^{-1}$。因此历次定向增量全相等，当且仅当 $g$ 与 $xhx^{-1}$ 在 $A_4$ 中交换，等价地，$h$ 与 $x^{-1}gx$ 交换。对固定输入，64 个单门中恰有 16 个满足条件（`NUM`，直接枚举）。每个左字母可配合绕共轭后同一条体对角线的两个右字母。对深度 $d\ge1$，置 $z=(-1/2)^d$。由三阶商群，单边分布落在 Klein 四元群的概率为 $u=(1+2z)/3$，由上表，单位元的概率为 $e=u/4$。其余三阶元素的概率在四条体对角线上均分。以 $x$ 作共轭保持此分布。交换的有序对可含一个或两个单位元、由两个非平凡二阶元组成，或由同轴的三阶元组成。加总这三类便得到定向增量相等的 Haar 概率
 
 $$
@@ -329,6 +335,105 @@ OmegaMath 的有理射线等价要求两个非零整坐标代表元有共同的�
 `ARGUED` 对每种稳定子，将每个原生射线对 $(g,h)$ 在十二种输入上的读数列成一行，合并完全相同的行。一个候选行集合在无需继续制备时即可区分，当且仅当它至多含一行。在 $k$ 次内可区分，当且仅当存在某个输入，使按回答划分的每个子集都可在 $k-1$ 次内区分。`NUM` 在精确响应矩阵上执行此递推，得到表中的下界。在加倍的四元数坐标中，固定制备 $(1,1,1,-1),(1,1,1,1),(2,0,0,0)$ 就能达到全部三次制备的下界。再加上 $(1,1,-1,-1),(1,1,-1,1)$，即可达到两种五次制备的下界。对于只需一次制备的情形，十二种原生输入均可使用。[精确响应矩阵、最优固定输入与自适应下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298888291)
 
 `ARGUED` 若在 144 个射线映射上取均匀先验，则每个探测器的各可见映射也等概率，因为它们各自的原像个数相同。在尖截断零点律下，对相应终点的原像概率求和即可得到各可见映射的概率。
+
+### 三次普通调用识别完整双侧过程 {#ou-bilateral-process-three-calls}
+
+`ARGUED` 对 64 个初等门和全部 144 个原生射影双侧过程，精确识别所需的普通四能级信道调用数都恰为三。恰用三次并行调用时，最小辅助维数都为四。沿用 [D.6 的 Choi 编码](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout)，以单位 Hurwitz 四元数 $a,b$ 定义
+
+$$
+W(a,b)=U(a)\otimes\overline{U(b)},\qquad
+\mathcal W_{a,b}(\rho)=W(a,b)\rho W(a,b)^\dagger,\qquad
+W(a,b)J(q)=J(aq\bar b).
+$$
+
+每次调用在整个复空间 $\mathbb C^2\otimes\mathbb C^2$ 上作用，输入可与辅助系统纠缠。每次试验保留同一个未知过程，允许任意已知制备、控制与测量。调用槽位具有固定次序，访问资源就是普通 $\mathcal W_{a,b}$ 调用。左右标签可独立取遍各自的候选集。两个酉矩阵定义同一信道，当且仅当它们相差整体相位。非零简单张量的两个因子在标量以外唯一，而 $U(a),U(b)\in\mathrm{SU}(2)$ 的标量歧义各为 $\pm1$，故不同射影对 $([a],[b])$ 给出不同信道，共 $12^2=144$ 个。种子终点 $[a\bar b]$ 不确定整个过程，例如八个 $a=b$ 的初等门都把种子送回 $1$。
+
+先排除至多两次调用。按 [D.7 的纯化与填充论证](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition)，保留记录与环境，将提前停止的分支用已知受控交换路由到虚设四能级系统，填满两个普通调用槽位。无需受控未知门。$U(a)$ 在 $a$ 的四个实坐标上线性，$\overline{U(b)}$ 在 $b$ 的四个实坐标上线性，故末态为
+
+$$
+\lvert\Psi_{a,b}\rangle=
+\sum_{0\le i\le j\le3}\sum_{0\le k\le\ell\le3}
+a_i a_j b_k b_\ell\lvert v_{ij,k\ell}\rangle,\qquad
+\dim\operatorname{span}\{\Psi_{a,b}\}\le10\cdot10=100<144.
+$$
+
+系数向量只由协议决定。初等门的 $a=(1,s_1,s_2,s_3)/2$ 与 $b=(1,t_1,t_2,t_3)/2$ 各有独立符号 $s_i,t_i\in\{\pm1\}$。用 $s_i^2=t_i^2=1$ 化简后，每侧只剩七个次数至多为二的无平方因子单项式 $1,s_1,s_2,s_3,s_1s_2,s_1s_3,s_2s_3$，所以此时末态张成维数至多 $7^2=49<64$。精确可辨识的输出支撑两两正交，其纯化也正交。这两个维数界均容不下全部非零标签态，下界涵盖任意辅助系统和有序自适应已知操作。
+
+三次并行调用后，已知线路置换给出
+
+$$
+W(a,b)^{\otimes3}\cong U(a)^{\otimes3}\otimes\overline{U(b)}^{\otimes3}.
+$$
+
+在左侧三个比特上使用 [D.7 的单辅助比特探针](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition)，在右侧使用该探针及其读出的复共轭。令 $K(g)=((\operatorname{tr}U(g))^3-\operatorname{tr}U(g))/6$。两侧联合输出的重叠为 $K(a^{-1}a')\overline{K(b^{-1}b')}$。D.7 给出 $K$ 在中心外为零，在 $\pm1$ 处为 $\pm1$，因此联合测量精确恢复两个射影标签。两个辅助比特给出辅助维数 $2\cdot2=4$。
+
+再证三次并行调用的辅助下界。记 24 元带符号单位群为 $H$，$H/\{\pm1\}\cong A_4$。初等八卦旋子的射影集合 $S$ 是循环类商 $r\colon A_4\to\mathbb Z/3\mathbb Z$ 的两个非零陪集。对任意 $g\in A_4$，可选 $c\in\{1,2\}$ 使 $c+r(g)\in\{1,2\}$。任取 $r(x)=c$ 就有 $x,xg\in S$，故 $S^{-1}S=A_4$。左右独立选择给出全部 144 个相对类。
+
+对纯联合探针 $\lvert\psi\rangle$，令 $R=\operatorname{tr}_A\lvert\psi\rangle\langle\psi\rvert$ 为六个被查询比特的约化态，并置
+
+$$
+V(g,h)=U(g)^{\otimes3}\otimes\overline{U(h)}^{\otimes3},\qquad
+f(g,h)=\operatorname{tr}(RV(g,h)).
+$$
+
+只在初等集合上精确识别就迫使 $f$ 在四个中心对以外为零，因为所有非平凡相对射影类均已出现，换取带符号提升只改变重叠的符号。中心上 $f(\epsilon,\nu)=\epsilon\nu$，其中 $\epsilon,\nu\in\{\pm1\}$，因为每侧均调用三次。D.7 给出 $U^{\otimes3}\cong U^{\oplus2}\oplus\chi U\oplus\bar\chi U$，其中 $\chi$ 是循环商的非平凡三阶特征。因而 $V$ 的不可约块为四维的
+
+$$
+D_{\alpha\beta}(g,h)=\alpha(g)U(g)\otimes\overline{\beta(h)U(h)},
+\qquad \alpha,\beta\in\{1,\chi,\bar\chi\}.
+$$
+
+设 $M_{\alpha\beta}$ 为重数空间，$\Pi_{\alpha\beta}$ 为等型投影。按 D.7 压缩并取重数空间的部分迹，定义 $R_{\alpha\beta}=\operatorname{tr}_{M_{\alpha\beta}}(\Pi_{\alpha\beta}R\Pi_{\alpha\beta})$。中心上 $D_{\alpha\beta}(\epsilon,\nu)=\epsilon\nu I_4$，故在 $H\times H$ 上作矩阵系数反演，得到
+
+$$
+R_{\alpha\beta}=\frac4{576}\sum_{g,h\in H}
+f(g,h)D_{\alpha\beta}(g,h)^\dagger
+=\frac4{576}\sum_{\epsilon,\nu\in\{\pm1\}}I_4
+=\frac{I_4}{36}.
+$$
+
+当 $\alpha,\beta\in\{\chi,\bar\chi\}$ 时重数为一，故该部分迹不增加秩。若辅助维数为 $d_A$，纯联合探针满足 $\operatorname{rank}R\le d_A$，压缩又不增加秩，因而 $4=\operatorname{rank}R_{\alpha\beta}\le d_A$。固定 POVM 若精确区分混合探针的各输出，正分解中每个有正权的纯分量对所有标签也具有同样的确定结果，因为错误结果的概率非负。故混合探针也满足下界，固定后处理可拉回为输出 POVM。于是两个候选集的最小辅助维数均恰为四。
+
+此辅助下界限于恰用三次并行调用。若用标签频率估计随机过程律，每次试验内保留一次抽样，跨试验独立重抽。上述资源结论属于理想访问模型，不给出硬件运行时间或性能界。
+
+### 零至三次调用的最优最坏情形成功率 {#ou-bilateral-process-minimax-success}
+
+`ARGUED` 在上述理想访问模型中，令 $p_k$ 为至多 $k$ 次普通调用识别准确过程标签的最优最坏情形成功率。每次试验始终保留同一个未知过程，允许有序自适应已知操作与任意有限辅助系统。概率取自协议的测量随机性，再对承诺标签取最小值，与过程标签的抽样律及硬件噪声分开。精确值为
+
+| 候选数 $N$ / 普通调用数 $k$ | $0$ | $1$ | $2$ | $3$ |
+| --- | --- | --- | --- | --- |
+| $64$ | $1/64$ | $1/4$ | $49/64$ | $1$ |
+| $144$ | $1/144$ | $1/9$ | $25/36$ | $1$ |
+
+对任一协议作上述纯化与槽位填充，并将最终读出拉回纯化输出上的 POVM $\{E_x\}_{x=1}^N$。设 $P$ 投影到全部单位输出 $\lvert\Psi_x\rangle$ 的共同张成空间，$d=\operatorname{tr}P$。由 $\lvert\Psi_x\rangle\langle\Psi_x\rvert\le P$ 及 $\sum_xE_x=I$，
+
+$$
+\min_x\langle\Psi_x\rvert E_x\lvert\Psi_x\rangle
+\le\frac1N\sum_x\operatorname{tr}\bigl(E_x\lvert\Psi_x\rangle\langle\Psi_x\rvert\bigr)
+\le\frac{\operatorname{tr}P}{N}.
+$$
+
+均匀先验在此只用于上界。零次调用时 $d=1$。一次调用时每侧有四个线性坐标，故 $d\le4^2=16$。两次调用时上节给出 $d\le49$ 或 $100$，得到表中全部非平凡上界。
+
+达到上界的探针与测量均可固定并行实施。将十二条原生射线按上述循环商分成三个四元类，初等集合取其中两个非零类。令 $m=2$ 或 $3$，每侧标签数为 $N_0=4m$，双侧 $N=N_0^2$。一次调用在每侧以 Bell 态 $\Phi$ 为探针，右侧取复共轭。D.6 的归一化 Choi 向量在每个类内组成四维正交基，故这 $m$ 组基的投影和为 $mI_4$，局部紧框架秩为四。
+
+两次并行调用在每侧的两个被查询比特上取下列约化态的任一纯化，右侧连同读出取复共轭，
+
+$$
+R=\alpha P_{\mathrm{singlet}}+\frac{1-\alpha}{3}P_{\mathrm{sym}},\qquad
+\alpha=\frac1{3m+1}.
+$$
+
+单态与对称不可约块的维数分别为一与三，权重在初等集合上为 $1/7,6/7$，在完整集合上为 $1/10,9/10$。相对酉矩阵的迹为 $t$ 时，两块的特征标分别为 $1,t^2-1$，所以局部输出内积为 $\alpha+(1-\alpha)(t^2-1)/3$。原生坐标给出同类不同标签的 $t=0$，异类标签的 $t=\pm1$。因此 Gram 矩阵的对角元为一，同类非对角元为 $u=(4\alpha-1)/3$，异类元为 $\alpha$。各类内坐标和为零的子空间上，特征值 $1-u=4(1-\alpha)/3$ 的重数为 $3m$。在归一化类常数向量上，矩阵的每个元素均为 $4\alpha$，故其谱为 $4m\alpha$ 及 $m-1$ 个零。两个非零特征值均为 $4m/(3m+1)$，局部输出构成秩 $d_0=3m+1$ 的紧框架。
+
+对以上任一局部单位紧框架 $\{\lvert v_x\rangle\}_{x=1}^{N_0}$，记其支撑投影为 $P_0$，则固定测量可取
+
+$$
+\sum_x\lvert v_x\rangle\langle v_x\rvert=\frac{N_0}{d_0}P_0,\qquad
+E_x=\frac{d_0}{N_0}\lvert v_x\rangle\langle v_x\rvert+\frac{I-P_0}{N_0}.
+$$
+
+这些正算子之和为 $I$，每个标签的成功率都为 $d_0/N_0$。左右探针和测量取乘积，一次调用得到 $16/N$，两次得到 $(7/8)^2=49/64$ 或 $(10/12)^2=25/36$。零次调用均匀猜测达到 $1/N$，三次调用用上节的精确识别方案达到一。
 
 ::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" preset="hexagram-mod4-gates-and-red-lines" height="540"}
 **64 卦双侧旋子 $\Omega\text{-FRACTRAN}$ 模 4 整除门 `8 + 24 + 32 = 64` 精确分裂实验卡（`hexagram-mod4-gates-and-red-lines`）。** 转动向量球标示中心青色恒等落点 `1 · κ = 1`（`8` 门八纯卦 $d_H = 0$ 通过）、外圈六枚紫色坐标轴极点 `i、j、k · κ = 0`（`24` 门双爻变 $d_H = 2$ 紫色实线箭头 `PASS`，默认静帧展示 `乾 · 震` 落于 `(0, 0, 0, 1) ∈ ℤ⁴`）与内层品红色半整数立方壳 `(±½, ±½, ±½, ±½) · κ = 1/4`（拖动琥珀色当前门手柄或时间轴遍历 `32` 门奇变卦时呈品红色虚线箭头与圆环 `BLOCKED`，锚定 [@thm-ou-ch15-omega-axiom-free-anchors] 与 [@thm-ou-ch15-rh-bridge-robin-wilson-anchors]）。
