@@ -293,6 +293,52 @@ The distinction between joint draws and separate mean curves matters even with t
 
 On any bounded height interval the continuous injective joint map has a continuous inverse on its image. Over unbounded heights, take $x=mT_1$. Simultaneous pigeonholing of the fractional parts of $jT_1/T_2$ and $jT_1/T_3$ for $0\le j\le Q^2$ into $Q^2$ equal boxes gives $1\le m\le Q^2$ with $f_{T_i}(x)\le T_i/Q$ for $i=2,3$ and $f_{T_1}(x)=0$. As $Q$ grows these $m$ must become unbounded since no positive $mT_1$ is a multiple of $T_2$. Heights arbitrarily far from zero can therefore produce joint readings arbitrarily close to its reading.
 
+### How accurately must three folded readings be measured on a bounded height range? {#ou-folded-height-stability}
+
+`MODEL` Use the [joint acquisition on one stored ordinate](#ou-corner-folded-height-gains). In a fixed height unit choose periods $T_1=1$, $T_2=\sqrt2$ and $T_3=\sqrt3$. Write $f_T(x)=\operatorname{dist}(x,T\mathbb Z)$. Suppose a single reported triple fits two heights $0\le x\le y\le H$ with absolute error at most $\varepsilon$ per reported folded height. Then
+$$
+16H\varepsilon\le1\quad\Longrightarrow\quad y-x\le2\varepsilon.
+$$
+In fact, throughout this precision range the largest difference between the two exact folded readings equals $y-x$.
+
+`ARGUED` To prove this, put $r=\max_i|f_{T_i}(y)-f_{T_i}(x)|\le2\varepsilon$. Each fold is 1-Lipschitz, so $r\le y-x$. For a single period its reading difference equals $\min\{f_T(y-x),f_T(y+x)\}$. Indeed, take representatives of $x,y$ up to reflection on $[0,T/2]$. The distance between these representatives is at most either their sum or $T$ minus that sum. If $y-x>r$, at least two of the three channels use the same sign to attain this minimum. For these channels some $z\in\{y-x,y+x\}$ is within $r$ of both $b=mT_i$ and $c=nT_j$. Since $z>r$, both multiples are positive. Their squares are distinct integers and $|b-c|\le2r$. Since $r<y-x$, both multiples are at most $z+r<2y\le2H$. Hence $r>0$ and $1\le |b^2-c^2|<8Hr$, contradicting $r\le2\varepsilon$ under the stated condition. Equality $16H\varepsilon=1$ is included.
+
+The leading constant $1/16$ in the large-$H$ error tolerance is sharp for unrestricted heights. Take $M+N\sqrt2=(3+2\sqrt2)^k$ for $k\ge1$, put $s=(M+N\sqrt2)/2$, and choose $x=(s-\sqrt3)/2$, $y=(s+\sqrt3)/2$, $H=y$. Their separation stays $\sqrt3$. Their readings in the third channel agree because the two heights differ by exactly one of its periods. In each of the other two channels the sum $s$ is within $1/[2(M+N\sqrt2)]$ of a period multiple, since $M^2-2N^2=1$. It follows that $\limsup Hr\le1/8$. For this separated pair $r<y-x$ for large $k$, so $1<8Hr$ gives $Hr\to1/8$. The coordinatewise midpoint of the two triples fits both at error $r/2$, with $H r/2\to1/16$. The uniform bound applies to every zeta height in $[0,H]$. Sharpness here concerns arbitrary real inputs to the detector.
+
+### Can two prime gains detect whether the channels shared one zero? {#ou-folded-prime-channel-covariance}
+
+`MODEL` Set the periods of the [folded-height readout](#ou-corner-folded-height-gains) to $T_p=2\pi/\log p$ for distinct primes. A channel returns $f_{T_p}(X)$, and hence gives $C_{p,k}=\cos(k X\log p)$ at every positive integer harmonic $k$. Reflection and adding whole periods preserve this cosine. The periods for $2,3,5$ are pairwise incommensurable by unique factorization. For this experiment choose $X$ uniformly among positive zero ordinates through $H$, counting multiplicities. Reusing the same draw across channels and redrawing independently give identical marginal distributions.
+
+`ARGUED` Let $N(H)$ be the number of occurrences and $b_H=H/(2\pi N(H))\sim1/\log H$. The book’s [classical critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) and the [fixed-frequency Landau formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) give, for fixed $p,k$,
+$$
+\mathbb E C_{p,k}=-b_H(\log p)p^{-k/2}+O_{p,k}(H^{-1}).
+$$
+Indeed the sum of cosines at fixed nonzero lag $v$ has linear term $-H\Lambda(e^{|v|})/(2\pi e^{|v|/2})$ and error $O_v(\log(2+H))$. Here $v=k\log p$. Dividing by $N(H)$ gives the displayed estimate.
+
+For distinct $p,q$ and fixed positive $k,\ell$, the product of the two cosines from a shared draw is half the sum of cosines at $k\log p+\ell\log q$ and $k\log p-\ell\log q$. Neither frequency vanishes. Exponentiating the absolute value gives a number with nonzero valuations at both $p$ and $q$, so its prime-power weight vanishes. The shared raw product therefore has mean $O_{p,q,k,\ell}(H^{-1})$. Subtracting the product of the two marginals yields
+$$
+\operatorname{Cov}(C_{p,k},C_{q,\ell})
+=-b_H^2(\log p)(\log q)p^{-k/2}q^{-\ell/2}
++O_{p,q,k,\ell}(H^{-1}).
+$$
+For independent draws the covariance is exactly zero. At $p=2,q=3,k=\ell=1$ the shared covariance divided by $b_H^2$ tends to $-(\log2)(\log3)/\sqrt6$.
+
+Across $n$ independent records, estimate the covariance by the sample mean of the product minus the product of the two sample means. Each of the three sample means has fluctuations $O_{\Pr}(n^{-1/2})$, since the observations are bounded by one in absolute value. The same bound holds for the covariance estimate by the triangle inequality. Thus $n/(\log H)^4\to\infty$ suffices for the estimate divided by $b_H^2$ to converge in probability to its stated shared or independent limit. The acquisition rule and the choice of height window enter this statistical test.
+
+### Can three prime channels recover which zero draws were shared? {#ou-folded-prime-three-partitions}
+
+`MODEL` Take three distinct primes $p_i$ and fixed positive integer harmonics $k_i$. Before each record, draw a partition of the three channels. Each block independently draws one positive zero ordinate uniformly through height $H$, counting multiplicity. All channels in that block use its draw $X$. Write $V_i=\cos(k_i X\log p_i)$, $Z_i=V_i-\mu_i$ with the calibrated marginal mean $\mu_i$, and $A_i=p_i^{-k_i/2}\log p_i$. This experiment reads all three channels in one record. The four-leg clock in Appendix G.5.2 recovers its partition law by varying a terminal phase. [Two-channel prime calibration](#ou-folded-prime-channel-covariance) · [Four-leg partition experiment](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+`ARGUED` Let $C_{ij}$ and $D$ be the exact centered pair and triple moments when all three channels share one draw. Put $b_H=H/(2\pi N(H))$. The single-channel means are $\mu_i=-b_H A_i+O(H^{-1})$. Every shared raw product on two or three distinct channels is $O(H^{-1})$. In the product-to-sum expansion each signed frequency has at least two nonzero prime valuations after exponentiation, so Landau's prime-power term vanishes. Centering therefore gives
+$$
+ C_{ij}=-b_H^2 A_i A_j+O(H^{-1}),\qquad D=-2b_H^3 A_1 A_2 A_3+O(H^{-1}) .
+$$
+Indeed the centered triple is the raw triple minus the three marginal-mean times raw-pair terms, plus $2\mu_1\mu_2\mu_3$. All four calibrations are nonzero for sufficiently large $H$.
+
+For the unknown preparation set $r_{ij}=\mathbb E(Z_iZ_j)/C_{ij}$ and $t=\mathbb E(Z_1Z_2Z_3)/D$. A singleton block contributes its zero marginal mean to the conditional triple moment. Thus $t$ is exactly the probability that all three share one draw, and $r_{ij}$ is the probability that $i,j$ share a block. The probabilities of the three single-pair partitions are $r_{ij}-t$, and the probability of three singleton blocks is $1-\sum_{i<j}r_{ij}+2t$. These five probabilities are nonnegative exactly when $\max(0,(\sum_{i<j}r_{ij}-1)/2)\le t\le\min_{i<j}r_{ij}$. Choosing one pair uniformly gives all $r_{ij}=1/3$ and $t=0$. Sharing all draws with probability $1/3$ and using three independent draws otherwise gives the same pair statistics and $t=1/3$.
+
+With known calibration and $n=n(H)\to\infty$ independent records, the empirical centered triple divided by $D$ estimates $t$ consistently exactly when $n b_H^6\to\infty$, equivalently $n/(\log H)^6\to\infty$. Each pair ratio similarly needs $n b_H^4\to\infty$. To see the sampling cost, use $\cos^2 x=(1+\cos 2x)/2$. For each partition the single active prime terms vanish in the limit and the mixed terms vanish by Landau within each block and independence across blocks. As $\mu_i\to0$, the triple product has limiting variance $1/8$ and each pair product has limiting variance $1/4$. The bounded independent observations in each row satisfy the central limit theorem as $H$ varies. Their sample means thus fluctuate on the scale $n^{-1/2}$, which must be small compared with the respective calibration. These thresholds apply to the moment-ratio estimators with known marginal means.
+
 ### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` In the native right-corner order test, suppose the apparatus can multiply each loop's calibrated angle by its own known gain while preserving its axis, and can reuse the same pair of signed ordinates $(\Gamma_1,\Gamma_2)$ for both orders. The mean lift deficit has geometric coefficient $u/2$, where $u=1-a^4>0$. Divide by $u/2$ to obtain the normalized reading. With effective angle scales $h,k$ this gives $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$, where $X_h(x)=1-\cos(hx)$. The single-channel calibrations give $D_j(h)=\mathbb E X_h(\Gamma_j)$. [Spectral order deficit](#ou-native-spectral-order-deficit) · [Order of two native right corners](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
