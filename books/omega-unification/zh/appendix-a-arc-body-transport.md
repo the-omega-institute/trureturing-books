@@ -254,7 +254,7 @@ $$
 \frac{g_T(U,V)}{\epsilon^4}\ \ge\ \frac{25r^2}{9288}.
 $$
 
-其中四阶来自球面几何。每个表项差都有展开 $a_2x^2+a_3x^3+a_4x^4+O_r(x^5)$，因为两条路线在零尺度的输运和一阶变化相同。余项在端架的紧空间上一致。固定端架时，迹差为 $W=(1-\cos(rx))(1-\cos x)$，逐项平方的最大差 $g(x)$ 满足 $\liminf_{x\downarrow0}g(x)/W\ge2/3$。若 $g_T/\epsilon^4$ 有界，三个不同尺度上的插值迫使端架极限处的 $a_2,a_3$ 逐项为零，故某项的 $|a_4|\ge r^2/6$。在三个极限节点上，从 $y^2(\alpha+\beta y+\chi y^2)$ 恢复 $\chi$ 的插值权重为 $24,-648/25,12$，其绝对值之和为 $1548/25$。这就给出上式。对齐原坐标轴时最大表项差为 $\sin^2(rx)\sin^2x$，从而达到四阶量级。[固定端架的迹估计](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302684140) · [三高度推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302855401)
+其中四阶来自球面几何。每个表项差都有展开 $a_2x^2+a_3x^3+a_4x^4+O_r(x^5)$，因为两条路线在零尺度的输运和一阶变化相同。余项在端架的紧空间上一致。用两条内禀输运矩阵的迹差 $W=\operatorname{tr}D-\operatorname{tr}B=(1-\cos(rx))(1-\cos x)$ 归一化。固定输入和输出端架后，所报告的矩阵逐项平方最大差 $g(x)$ 满足 $\liminf_{x\downarrow0}g(x)/W\ge2/3$。若 $g_T/\epsilon^4$ 有界，三个不同尺度上的插值迫使端架极限处的 $a_2,a_3$ 逐项为零，故某项的 $|a_4|\ge r^2/6$。在三个极限节点上，从 $y^2(\alpha+\beta y+\chi y^2)$ 恢复 $\chi$ 的插值权重为 $24,-648/25,12$，其绝对值之和为 $1548/25$。这就给出上式。固定 $r$ 并取 $x$ 足够小使两腿均为锐角时，对齐原坐标轴所得最大逐项平方差为 $\sin^2(rx)\sin^2x$，从而达到四阶量级。[固定端架的迹估计](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302684140) · [三高度推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302855401)
 
 若读数精确，三个高度也可以靠得很近。在足够高的三个互异高度处，共用一对端架总会留下平方表项差。初始切面至多包含输入标架的两条坐标轴线。如果三个高度都看不出差异，就有两个高度共用同一条切轴；对应的输出线也须相同，因而 $M_i^\top M_j$ 须固定一条切轴。设 $x$ 是两尺度中较大者，$d>0$ 是其差。相对中点四元数的法向分量满足 $|X_{ij}|=r(2x-d)d/8+O_r(x^2d)$。中点输运关于尺度解析，且两尺度相等时相对旋转为恒等，所以余项带因子 $d$。首项至少为 $rxd/8$，故在充分小的互异尺度上 $X_{ij}\ne0$，排除了共同切轴。
 
