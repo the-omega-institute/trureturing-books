@@ -301,3 +301,18 @@ $$
 Indeed the sum of the two fiber angles is $2\pi R^2/(1+R^2)$, and $|\delta|<1/2$ with $|\gamma|\ge1$ gives $|\alpha|<\pi$. At known height let $B=\gamma^2+1/4$ and $s=\alpha/(2\pi)$. Rationalizing the quadratic root gives $\delta=2Bs/(1+\sqrt{1-4Bs^2})$, including $s=0$. For the centered test point $\rho=1/4+2i$, the detector reads $\alpha=-8\pi/69$ and this inverse gives $\delta=-1/4$. Near the critical line, an angular error converts into a real-part error with factor $B/(2\pi)$. By the frozen critical-line theorem [@thm-ou-ch03-imported-rh], every nontrivial zero in this range has $\delta=0$, so its mirrored readings multiply to one. Comparing different heights therefore requires accounting for the height-dependent precision of this geometric calibration.
 
 [Continue with the full Cayley preparation and its Hopf readout.](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-signed-hopf-cayley-preparation)
+
+## A stronger integer gap on the ordinary rational normal chart {#ou-orthogonal-normal-chart-integer-gap}
+
+`ARGUED` Use a common positive denominator $D$ for the three ordinary rational chart registrations. Each integer normal has form $a=(Y-X,b)$, with $X,Y$ positive integers, $X^2+Y^2=D^2$ and $b\cdot b=(X+Y)^2$ in two or three transverse coordinates. Its squared norm is $N=2D^2$. For distinct, pairwise acute normal vertices $a,b_0,c$, put $U=a\cdot b_0$, $V=b_0\cdot c$, $W=a\cdot c$, $P=UV$, $R=NW$. The exact folded-minus-direct normal-clock difference is $\log(R/P)$. All three overlaps lie between 1 and $N-1$.
+
+The formal integer mixed-Gram gap allows the extreme pattern $U=V=N-1,W=N-2$ on a general integer shell. The ordinary body chart excludes that pattern. The first coordinates of all registered normals have parity $D$. If that pattern occurred, $a-b_0$ and $c-b_0$ would have squared norms two and mutual dot zero. Their first coordinates must vanish by parity. In at most three transverse coordinates, two vectors supported on exactly two coordinates with entries $\pm1$ and mutual dot zero must share their support. A signed coordinate permutation puts them at $(1,1,0),(1,-1,0)$. Equal norms force the first two transverse coordinates of $b_0$ to be $(-1,0)$ in this permutation. Its remaining transverse coordinate $z$ would then give the integer transverse length $m=X+Y$ with $m^2-z^2=1$. Factoring forces $m=1$, contradicting $m>D$.
+
+Let $t=\lceil2\sqrt{N-1}\rceil$ and $Q=\lfloor(2N-t)^2/4\rfloor$. If $|P-R|=1$, put $i=N-U$, $j=N-V$. Then $ij\equiv\pm1\pmod N$. The excluded corner is the only possibility with $ij=1$. Hence $ij\ge N-1$ and $i+j\ge t$. The arithmetic mean bound gives $4P\le(2N-i-j)^2\le(2N-t)^2$, so $P\le Q$. If $|P-R|\ge2$, write $N=2h$, $h\ge4$. The bound $t\le h+2$ gives $(2N-t)^2-2(N-1)^2\ge h(h-4)+2\ge2$. Since an integer square is 0 or 1 modulo 4, $2Q>(N-1)^2\ge P$. In all cases $P\ne R$ yields the exact certificate
+
+$$
+Q|P-R|\ge\min(P,R),\qquad
+|\log(R/P)|\ge\log(1+1/Q).
+$$
+
+Here $Q\le(N-\sqrt{N-1})^2$, strengthening the unconstrained shell bound. Equality is realized at $D=5$ by normals $a=(1,2,3,6)$, $b_0=(1,0,0,7)$, $c=(1,-3,2,6)$, where $N=50,U=V=43,W=37$ and $R/P=1850/1849$. Each is registered by $X=3,Y=4$ and a length-seven integer transverse vector. More generally if $m^2=2D^2-1$ and $2m-1=r^2+s^2$ for integers $r,s$, these registered examples have the form $b_0=(1,0,0,m)$, $a=(1,r,s,m-1)$, $c=(1,-s,r,m-1)$, with $X=(m-1)/2,Y=(m+1)/2$. For them $P=(N-m)^2$, $R=P+1$, and the integer bound is attained. The shells $D=5,29,169,985$ admit such examples. This certificate uses ordinary rational normalized chart data. The rational projective waist examples can have irrational normalized spinor coordinates and require their own denominator convention.

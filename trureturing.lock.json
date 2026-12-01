@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "92ac836308205148ae548aa67088924c3cd25dc8",
-  "pinned_at": "2026-12-01T20:24:42Z",
+  "commit": "93394d06a301dd998426a4ae852714d756ead3f8",
+  "pinned_at": "2026-12-01T22:13:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14126,6 +14126,84 @@
       "statement_id": "sha256:543186071db0cc0eef579cbd4969a4847cf4e44ff72fca5e2b0079c21d4973b2",
       "line": 155,
       "signature": "theorem native_coincidence_iff (length : Option ℕ) (a : ℝ) (ha : 0<a) (hb : a<Real.pi/4) : coincides length (Real.tan a) ↔ a=Real.pi/8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.equal_setting_gap": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap",
+      "name": "D5.S3.Geometry.WrappedGyroscope.CayleySharedLegGap.equal_setting_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:5e41ae46a9e548db85c0f00ced7ebd87fb9e5e40233b21ec82c75861aef62b0d",
+      "line": 119,
+      "signature": "theorem equal_setting_gap (p : ℚ) : outerEndpoint p⁻¹ p⁻¹ p⁻¹-twoEndpoint p⁻¹ p⁻¹ p⁻¹ false = 8*p^2/(p^2+1)^3 ∧ ∀ q : ℚ, p^2≤q^2 → 8/(q^2+1) ≤ 8-q^4*(outerEndpoint q⁻¹ q⁻¹ q⁻¹-twoEndpoint q⁻¹ q⁻¹ q⁻¹ false) ∧ 8-q^4*(outerEndpoint q⁻¹ q⁻¹ q⁻¹-twoEndpoint q⁻¹ q⁻¹ q⁻¹ false) ≤ 24/(p^2+1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.shared_leg_criterion": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap",
+      "name": "D5.S3.Geometry.WrappedGyroscope.CayleySharedLegGap.shared_leg_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:5e41ae46a9e548db85c0f00ced7ebd87fb9e5e40233b21ec82c75861aef62b0d",
+      "line": 56,
+      "signature": "theorem shared_leg_criterion (a b c : ℚ) (same : Bool) (ha : 0<a) (ha' : a≤1) (hb : 0<b) (hc : c≠0) : outerEndpoint a b c-twoEndpoint a b c same = -cayleySin c*(cayleyCos a*cayleySin b+(if same then 1 else -1)*cayleySin a) ∧ middleEndpoint a b c-twoEndpoint a b c same = -(cayleyCos b+(if same then 1 else -1))*cayleySin a*cayleySin c ∧ middleEndpoint a b c ≠ twoEndpoint a b c same ∧ (outerEndpoint a b c=twoEndpoint a b c same ↔ same=false ∧ cayleySin a=cayleyCos a*cayleySin b) ∧ (outerEndpoint a b c=twoEndpoint a b c same → AreaOneTriangle)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation.odd_quarter_turn_antipodes": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation",
+      "name": "D5.S3.Geometry.WrappedGyroscope.TwoSpeedSeparation.odd_quarter_turn_antipodes",
+      "kind": "theorem",
+      "statement_id": "sha256:92392f2678e003892e3c9442716c5036a1766731e7dbcd567c4fe8c96de216dd",
+      "line": 83,
+      "signature": "theorem odd_quarter_turn_antipodes (g η : ℝ) (hturn : ∃ k : ℤ, 2 * η = (2 * (k : ℝ) + 1) * π) : (∀ δ, readout δ g η - readout δ (g + 2) η = (π : Real.Angle)) ∧ IsLeast (Set.range fun δ : ℝ => separation δ g 2 η) (π / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation.two_speed_minimax": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation",
+      "name": "D5.S3.Geometry.WrappedGyroscope.TwoSpeedSeparation.two_speed_minimax",
+      "kind": "theorem",
+      "statement_id": "sha256:92392f2678e003892e3c9442716c5036a1766731e7dbcd567c4fe8c96de216dd",
+      "line": 42,
+      "signature": "theorem two_speed_minimax (g h η : ℝ) : IsLeast (Set.range fun δ : ℝ => separation δ g h η) (dist ((h * η : ℝ) : Real.Angle) 0 / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/WaistSpinGap.equal_radius_angle_order": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/WaistSpinGap",
+      "name": "D5.S3.Geometry.WrappedGyroscope.WaistSpinGap.equal_radius_angle_order",
+      "kind": "theorem",
+      "statement_id": "sha256:91c653c50acfe493f4680efe7eba0c98f1fb6f5f808a3ace954597d327139f50",
+      "line": 28,
+      "signature": "theorem equal_radius_angle_order (s t : ℝ × ℝ) (sx : 0<s.1) (tx : 0<t.1) (sy : 0≤s.2) (ty : 0≤t.2) (radius : s.1^2+s.2^2=t.1^2+t.2^2) : spinAngle t < spinAngle s ↔ s.1-s.2 < t.1-t.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/WaistSpinGap.waist_spin_strict": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/WaistSpinGap",
+      "name": "D5.S3.Geometry.WrappedGyroscope.WaistSpinGap.waist_spin_strict",
+      "kind": "theorem",
+      "statement_id": "sha256:91c653c50acfe493f4680efe7eba0c98f1fb6f5f808a3ace954597d327139f50",
+      "line": 241,
+      "signature": "theorem waist_spin_strict (a b c p q : ℝ) (same : Bool) (ha : 0<a) (hb : 0<b) (hc : 0<c) (lengths : p+q=a+b+c) (angles : p<π/2 ∧ q<π/2) (sameEndpoint : cos (2*p)*cos (2*q) = cos (2*a)*cos (2*b)*cos (2*c) + (if same then 1 else -1)*sin (2*a)*sin (2*c)) : spinAngle (twoSpin a b c same) < spinAngle (oneSpin p q)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
