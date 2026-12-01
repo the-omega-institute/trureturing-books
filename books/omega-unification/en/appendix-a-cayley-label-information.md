@@ -100,6 +100,23 @@ It is positive at arbitrarily small rational scales. The fifth power comes from 
 
 [Repeating and reordering loops at fixed elapsed time](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders) gives the frame-angle bounds for repeated blocks and arbitrary orderings.
 
+### Can fixed native triangle gates retain a fourth-order signal when their order is exchanged? {#ou-native-equilateral-order-four}
+
+`MODEL` Place the spinor at $q=w+\rho i$, with $w,\rho>0$ and $w^2+\rho^2=1$. Join successive signed gate outputs by shorter geodesics on the unit round $S^3$ and transport the same calibrated tangent frame by the Levi–Civita connection. For $u,v\in\{\pm1\}$ choose the elementary address with identical left and right triples $(1,u,v)$. It conjugates by $L=(1+i+uj+vk)/2$. For example, the two triples $+++$ and $++-$ used on both sides give addresses $30030$ and $462$. Three repetitions of either gate return to $q$ since $L^3=-1$. The $120^\circ$ rotation about $(1,u,v)$ permutes $i,uj,vk$ cyclically. Hence the vertices, in one of the two cyclic orders, are $w+\rho i,w+\rho uj,w+\rho vk$. All edges have overlap $w^2=\cos h$. For a different left and right rotor, the gate moves $1$ a positive distance. As there are finitely many gates, only conjugations can give shrinking first edges along this preparation as $\rho\to0$. The eight conjugation addresses occur in inverse pairs, one pair for each of these four triangles. Rational choices $0<t<1$ with $(w,\rho)=((1-t^2)/(1+t^2),2t/(1+t^2))$ realize arbitrarily small positive edges.
+
+`ARGUED` A unit normal at $q$ to the great two-sphere of such a triangle is
+$$
+n_{uv}=\frac{(-\rho,w,uw,vw)}{\sqrt{1+2w^2}} .
+$$
+It is perpendicular to all three vertices. For two distinct triangles, write $s$ for the inner product of the displayed normals. If the sign pairs differ in one position, $s=1/(1+2w^2)$. If both signs differ, $s=(1-2w^2)/(1+2w^2)$. The smaller angles between the unoriented normal lines therefore approach $\arccos(1/3)$ as $h\to0$. In each great two-sphere, the spherical cosine law gives the interior angle $\arccos(\cos h/(1+\cos h))$. Parallel transport fixes the normal and rotates its orthogonal tangent plane through the spherical excess of magnitude $\theta=3\arccos(\cos h/(1+\cos h))-\pi$.
+
+Run two distinct triangles in orders $AB$ and $BA$. Both return to $q$ with six identical edge times $-K\log(\cos h)$ for $K>0$. Every fixed Abelian holonomy agrees in both orders. Even the principal frame angles of the two completed paths agree since the products are conjugate. Compare their final frames to each other in the same tangent space. Since $0<\theta<\pi/2$, the commutator stays on the principal branch. Its relative frame angle is
+$$
+\kappa=4\arcsin\!\left(\sin^2(\theta/2)\sqrt{1-s^2}\right)
+=\frac{\sqrt2}{8}\,h^4+O(h^6).
+$$
+Indeed $\theta=\sqrt3\,h^2/4+O(h^4)$ and $\sqrt{1-s^2}=2\sqrt2/3+O(h^2)$. Thus the relative frame distinguishes the two histories at fourth order even when the endpoint and every scalar clock reading coincide. The two types of triangle pair separate at the next order. With $c=\cos h$, their axial sines in the order given above are $2\sqrt{c(1+c)}/(1+2c)$ and $2\sqrt{2c}/(1+2c)$. Subtracting gives $\kappa_2-\kappa_1=h^6/(32\sqrt2)+O(h^8)$. The construction varies the prepared spinor while keeping the gate addresses fixed.
+
 ### Can a zero-ordinate gain reveal the order of two corner loops? {#ou-native-spectral-order-deficit}
 
 For the [two right-corner loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order), the common arc parameter is $0<t<1$. Each loop rotates the transported frame by an angle of magnitude $\alpha=2\arctan(t^2)$. The two oriented axes have inner product $-a^2$ with $a=(1-t^2)/(1+t^2)$. As a `MODEL`, let the apparatus multiply each single-loop rotation angle $\alpha$ by one common signed zero ordinate $\Gamma$. Use the full centered Poisson preparation based on the book's frozen classical RH input. The clock still records the same elapsed times in the two orders. The new assumption concerns how the instrument acts on the tangent frame. Put $u=1-a^4$ and denote the scalar part of the relative unit-quaternion lift by $W$. The vertices come from the [rational half-turn construction](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner). Applying the [common-ordinate commutator formula](ch03-s04-s04-prime-frequency-clock-filters.md) to these moving axes gives
