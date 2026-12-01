@@ -621,6 +621,18 @@ $$
 
 将两路均值相减，选择器 $t$ 的系数恰为 $P(x)=(x^2-4/9)(x^2-9/16)(x^2-25/36)$。由于 $0\le t\le1$，$\int Pt\ge\int\min(P,0)=-23815/13934592$，积分区间均为 $[1/2,1]$。若四项偶数矩都匹配，代入前式会给出 $\int Pt=-157871/84602880$。所以折行的 $W$ 均值比直达至少大 $61973/394813440$。取 $t=\mathbf 1_{\{P<0\}}$ 即达到此读数的下界。这个常数属于极限倍频程。正、负部分的积分在有限倍频程中趋于各自的极限，因此充分高的倍频程也保有正间隔。[八阶分离多项式与精确积分](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302057968)
 
+### 未知标架下的相干霍普夫返回 {#ou-untagged-coherent-hopf-returns}
+
+`MODEL` 让直达和正交折行都接上直达输运的逆算符。对二分量旋量，直达返回是恒等算符。取 [@thm-ou-ch03-imported-rh] 的正纵坐标 $\gamma$，以单位霍普夫底球上角长为 $2\alpha,2\beta$ 的两条正交大圆弧为两边，按 $\tan\alpha=\tan\beta=1/\gamma$ 标定两边。水平提升的两段四元数之积在标量轴和竖直轴上的坐标分别是 $\cos\alpha\cos\beta$ 和 $\sin\alpha\sin\beta$。直达提升选取正实相位，所以折行相对它的纤维角满足 $\tan\theta=\tan\alpha\tan\beta$。相应的二分量左乘算符 $U$ 有特征值 $e^{\pm i\theta}$，其中 $\theta=\arctan(\gamma^{-2})$。同一个未知装配标架和同一个未知高度贯穿全部调用。已知支撑是 $[T,2T)$ 的 $M$ 个相异高度 $\gamma_j$，每次调用将同一正向返回算符施于所选旋量，分路可受相干控制。调用之间可使用与未知参数无关的酉操作、辅助旋量及已标定的实振幅。[返回算符的标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7306410648)
+
+`ARGUED` 若每个高度和每种装配方向都要求零误差，所需的最少调用次数 $n_0$ 在充分大 $T$ 时满足
+$$
+\frac{((2M)!)^{1/(2M)}}{(\prod_j\theta_j)^{1/M}}\le n_0\le\sum_j\left\lceil\frac{\pi}{2\theta_j}\right\rceil,\qquad \theta_j=\arctan(\gamma_j^{-2}).
+$$
+固定一根空间轴，以有号角 $t$ 参数化返回。将中途测量纯化后，最终态与零角最终态的重叠实部是次数至多 $n$ 的三角多项式 $f$。它满足 $|f|\le1$、$f(0)=1$。轴向可以反转，故完美判别要求 $f(\pm\theta_j)=0$。在这 $2M$ 个根处作实插值，并用 Bernstein 不等式 $\|f^{(2M)}\|_\infty\le n^{2M}$，即得下界。对上界，单态的一枚旋量经 $k$ 次返回后，与原态的重叠为 $\operatorname{tr}(U^k)/2=\cos(k\theta_j)$。对充分大 $T$，有 $0<\theta_j<\pi/2$，故 $d_j=\lceil\pi/(2\theta_j)\rceil\ge2$。相干选择两条分路，一条把全部 $d_j$ 次用在这枚旋量上，另一条只用 $d_j-2$ 次，并把余下两次分给一个辅助单态的两枚旋量。$U\otimes U$ 保持辅助单态，两条分路的重叠分处零的两侧或取零，因此可调出零重叠。每个候选高度各准备一组，联合投影到恒等情形的初态。实际高度对应的因子必为零，故精确判别的代价为 $\Theta(MT^2)$。
+
+若两路先验各半，只要求对每个高度、每个标架成功率至少 $3/4$，取 $a=\arctan((2T)^{-2})$、$b=\arctan(T^{-2})$，令 $d$ 为最接近 $\pi/(a+b)$ 的整数。在两个单态中各选一枚旋量调用 $d$ 次，两组均返回单态才判为直达。折行的误判概率是 $\cos^4(d\theta)$。取遍 $[a,b]$ 中所有相位得到的统一成功率下界趋于 $1-\cos^4(\pi/5)/2>0.7858$。即使已知高度，单次调用的态重叠实部也至少为 $\cos\theta$。逐次替换恒等调用，用射影角三角不等式得两最终纯态的射影角至多为 $n\theta$。等先验成功率 $3/4$ 要求迹距离至少为 $1/2$，即射影角至少为 $\pi/6$，故此时的代价为 $\Theta(T^2)$。例如 $[600,1200)$ 有 472 个相异正纵坐标，完美判别的上述下界和上界分别为 276422871 和 632140945 次，双单态实验只用 1809558 次。[472 个高度的逐项区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7319569168) · [书面推导与三个倍频程的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7307493572)
+
 ## 方差校准下一段与两段带符号弧时的分辨 {#ou-signed-orthogonal-noise-boundary}
 
 `ARGUED` 沿用[一段与两次正交读数](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-native-gates)的共同恒速标定。设两腿的归一化长度为 $\ell_1,\ell_2>0$，记 $A=\ell_1+\ell_2$、$D=|\ell_1-\ell_2|$、$S=A^2$、$\Delta=A^2-D^2=4\ell_1\ell_2$。短弧尺度为 $\epsilon$ 时，一段读数公平取 $\pm\epsilon A$。两次正交读数在共同换号下对称，其绝对值以概率 $1-q$ 取 $\epsilon A$，以概率 $q$ 取 $\epsilon D$，其中 $q$ 为两次结果异号的概率。仪器加独立高斯噪声，方差为 $1+\delta\epsilon^2$，$\delta\in[-c,c]$ 未知。两种假设各自在所有允许校准上满足同一目标误判率。
