@@ -672,6 +672,27 @@ In particular the least clock cost for a prescribed principal angle $0<A\le\pi$ 
 
 The earlier single-triangle bound uses the direct-arc cost $U=L/2$ and gives $\arccos(1/\cosh(U/(2K)))=f(L)$. Here it supplies the one-loop input to the optimization over $N$ loops. With rational half-angle controls, exact clock budgets form a countable set, since $e^{-T/(2K)}$ is a product of rational leg cosines. The rational choice $t=1/2$ attains the one-loop maximum at $L=4K\log(5/3)$. [Single-triangle frame angle](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
 
+### How closely does a large measured angle constrain each loop clock? {#clock-ou-finite-clock-near-equality}
+
+`MODEL` In the [finite triangle scan](#clock-ou-native-right-loop-frame-budget), write $r_i=-\log\cos a_i$, $s_i=-\log\cos b_i$ for the two legs. The loop costs $L_i=2K(r_i+s_i)$. Put $X=T/(4K)$, $x_i=L_i/(4K)$, $v_i=(r_i-s_i)/2$, and $\mu=X/N$ for $N\ge2$. Thus $\sum_i x_i=X$ and $|v_i|\le x_i$. With $\psi(x)=f(4Kx)=\arctan(\sinh x)$, suppose $S=N\psi(\mu)\le\pi$. If the measured principal angle guarantees $A\ge S-\epsilon$, then the cost and imbalance $(x,v)$ of any one loop obey
+$$
+ \arccos\frac{\cosh v}{\cosh x}+(N-1)\psi\!\left(\frac{X-x}{N-1}\right)\ge S-\epsilon.
+$$
+The first term is that loop's spherical excess. The second is the largest angle sum allowed for the other loops by concavity. Both terms are attained together when we keep the prescribed legs, give the other loops equal costs and equal legs, and align the normals. The sum is at most $S\le\pi$. The displayed region is therefore sharp for a measured lower bound, with zero-length legs understood by closure. [Leg clocks and spherical excess](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-rational-lag-rank)
+
+`ARGUED` The same measurement bounds all the deviations by
+$$
+ \sum_i\left[\frac{(x_i-\mu)^2(x_i+2\mu)}{6\cosh^2 X}
+      +\frac{v_i^2}{2\sinh x_i}\right]\le\epsilon ,
+$$
+where the second summand is zero when $x_i=0$. Since $-\psi''(x)=\sinh(x)/\cosh^2(x)\ge x/\cosh^2 X$ on $[0,X]$, the function $\psi(x)+x^3/(6\cosh^2 X)$ is concave. Its tangent at $\mu$ gives the first term after summation. For the leg term, write $\Phi_i$ for the loop angle. Then $(\cosh v_i-1)/\cosh x_i=\cos\Phi_i-\cos \psi(x_i)\le(\psi(x_i)-\Phi_i)\tanh x_i$. Use $\cosh v_i-1\ge v_i^2/2$ and add both losses, using $A\le\sum_i\Phi_i$.
+
+At small total time with fixed even $N$, choose balanced, aligned loops of alternating cost $x_i=(1\pm c)\mu$ for fixed $0<c<1$. The expansion $\psi(x)=x-x^3/6+O(x^5)$ gives $S-A=Nc^2\mu^3/2+O(N\mu^5)$. Thus $A/S\to1$ can coexist with a fixed fractional error in every loop's time. In fact $N^{-1}\sum_i[(x_i-\mu)/\mu]^2\le 3\cosh^2(X)\epsilon/(N\mu^3)$. The mean squared relative cost error tends to zero if $\epsilon=o(N\mu^3)$ and $X$ stays bounded. Above the principal-angle cap, $S>\pi$, even exact $A=\pi$ allows unequal loop costs. A small unequal perturbation of equal costs keeps $\sum_i \psi(x_i)>\pi$, and varying the leg ratios with aligned normals brings the sum continuously down to $\pi$.
+
+`CERT` For $K=1$, $N=3$, $T=12$ and $\epsilon=0.001$ radian, the sharp endpoints for each loop cost are approximately $3.79225810$ and $4.20811941$. They are obtained by setting $v=0$ in the first inequality and bisecting on each side of $x=1$. If the chosen loop costs exactly $4$, its two leg durations differ by at most $2\operatorname{arcosh}[\cosh(1)\cos(\psi(1)-0.001)]$, approximately $0.09693177$.
+
+The [orientation-loss bound](#clock-ou-finite-loop-orientation-loss) controls the remaining loss from unequal loop normals.
+
 `MODEL / ARGUED` Suppose the instrument sets the delay of the [explicit-formula readout](#clock-ou-native-rectangle-prime-slopes) to $s=gA$, where $g>0$ is calibrated and $A\in[0,\pi]$ is the principal frame angle after $N$ triangular returns. By the frozen classical Riemann hypothesis theorem, the nontrivial zeros used in this readout lie on the critical line. The formula gives a derivative jump at $s=\log m$ of size $\eta\Lambda(m)/(Z\sqrt m)$ for each prime power $m$. Varying the leg ratio at fixed cost reaches every positive angle up to the maximum just computed. Hence the least clock budget per setting for reaching the jump is
 $$
  T_m=4KN\operatorname{arsinh}\!\left(\tan\frac{\log m}{gN}\right),
@@ -681,7 +702,9 @@ To bracket the jump on both sides one needs $\log m<g\pi$ and a budget strictly 
 
 For fixed $g,m$ in the interior, put $x=\log m/g$. Expanding the inverse clock gives $T_m=4Kx+2Kx^3/(3N^2)+O(N^{-4})$. At unit gain, three suitably timed returns can bracket the jump at $\log 23$, while $\log29>\pi$ exceeds the delay range for any number of returns. This last boundary comes from the instrument's principal-angle setting. [Frozen classical RH declaration](https://github.com/the-omega-institute/trureturing/blob/8a5f3e72049ce3567c5f61062104bf531ddaeecd/D5/S3/Zeros/GRH.lean#L18)
 
-`MODEL / ARGUED` The net rotation can also reveal an error in the orientation of the loops. Work below the principal-angle cap, so $U=Nf(T/N)\le\pi$. In a common frame let $\beta_j$ be the measured angle of loop $j$, and let $\alpha_j$ be the net angle after the first $j$ loops, with $\alpha_0=0$. Set $\delta_j=\alpha_{j-1}+\beta_j-\alpha_j$. Each $\delta_j$ is nonnegative by the triangle inequality. Their sum is $\sum_j\beta_j-\alpha_N\le U-\alpha_N$. The individual clock and shape losses can therefore use part of the same deficit budget.
+<a id="clock-ou-finite-loop-orientation-loss"></a>
+
+`MODEL / ARGUED` The net rotation can also reveal an error in the orientation of the loops. Work below the principal-angle cap, so $U=N\arctan(\sinh(T/(4KN)))\le\pi$. In a common frame let $\beta_j$ be the measured angle of loop $j$, and let $\alpha_j$ be the net angle after the first $j$ loops, with $\alpha_0=0$. Set $\delta_j=\alpha_{j-1}+\beta_j-\alpha_j$. Each $\delta_j$ is nonnegative by the triangle inequality. Their sum is $\sum_j\beta_j-\alpha_N\le U-\alpha_N$. The individual clock and shape losses can therefore use part of the same deficit budget.
 
 When $\alpha_{j-1}>0$, let $u$ denote the oriented rotation axis of the preceding product and $v$ that of the next loop. In the same frame their weighted disagreement is measured exactly by three angles,
 $$
@@ -694,7 +717,7 @@ For two equal-cost isosceles loops with the same angle $\phi$ and oriented norma
 
 `MODEL / ARGUED` How much does it cost for a transported frame to return with the opposite spin lift? Take the initial spin frame as reference and lift each triangular holonomy continuously from a triangle of zero size. A coherent reference branch with controlled relative phase can detect the sign. A continuous record of the rotation path in a fixed frame trivialization also determines it. For a specified unit quaternion $q$, put $D(q)=2\arccos(\operatorname{Re}q)$. This is twice its round distance from $1$ in $SU(2)$. The two lifts of a spatial rotation of principal angle $\alpha$ have distances in these units $\alpha$ and $2\pi-\alpha$. A negative central lift records the nontrivial frame loop over a contractible base loop. A [closed projective path of preparation states](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-projective-clock-sign) has its own lift sign.
 
-With total logarithmic clock budget $T$ charged on complete triangle sides and at most $N\ge1$ freely oriented returns, $q$ is attainable exactly when $D(q)\le Nf(T/N)$. Indeed the distance of a product is at most the sum of its individual rotation angles. For $D(q)>0$ in the attainable range, orient $N$ equal isosceles loops about the axis of $q$, each through $D(q)/N$. Choose any axis for $q=-1$. These lifts multiply to $q$, and the empty route reaches $1$. Consequently the least clock cost is $4KN\,\operatorname{arsinh}(\tan(D(q)/N))$ for $0<D(q)<N\pi/2$. Each positive acute triangle has angle strictly less than $\pi/2$.
+With total logarithmic clock budget $T$ charged on complete triangle sides and at most $N\ge1$ freely oriented returns, $q$ is attainable exactly when $D(q)\le N\arctan(\sinh(T/(4KN)))$. Indeed the distance of a product is at most the sum of its individual rotation angles. For $D(q)>0$ in the attainable range, orient $N$ equal isosceles loops about the axis of $q$, each through $D(q)/N$. Choose any axis for $q=-1$. These lifts multiply to $q$, and the empty route reaches $1$. Consequently the least clock cost is $4KN\,\operatorname{arsinh}(\tan(D(q)/N))$ for $0<D(q)<N\pi/2$. Each positive acute triangle has angle strictly less than $\pi/2$.
 
 Thus a spatial frame can return exactly to the identity with signed lift $-1$ in five loops, at a minimum five-loop clock cost of $20K\,\operatorname{arsinh}(\tan(2\pi/5))$. The [four-octant example](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes) reaches the same sign with sides of length $\pi/2$ and infinite logarithmic cost. With arbitrarily many loops the cost decreases towards $8\pi K$, the infimum from the inverse clock formula. The attainability statement uses continuously tunable angles and axes. Using only the [two fixed corner transports](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-corner-decoding), no finite word reaches $-1$. Every word with identity spatial rotation reduces to the empty word and lifts to $+1$.
 
@@ -745,7 +768,7 @@ At target log time $t>0$ run $m=\lfloor t/\tau_M\rfloor$ cycles. The actual time
 
 ### How many zero-spectrum readings resolve a shrinking arc? {#clock-ou-tent-cusp-route-sampling}
 
-`ARGUED` Use the signed triangular-window preparation above with $\eta=1/20$, total mass $Z$, and characteristic function $F$. The frozen critical-line theorem places each nontrivial zero at $1/2+i\gamma$, where $\gamma$ is its ordinate. For $s\downarrow0$ the full spectrum satisfies
+`ARGUED` Use the [signed triangular-window preparation](appendix-a-two-shape-tangent-clocks.md#ou-three-exposure-signed-tent) with $\eta=1/20$, total mass $Z$, and characteristic function $F$. The frozen critical-line theorem places each nontrivial zero at $1/2+i\gamma$, where $\gamma$ is its ordinate. For $s\downarrow0$ the full spectrum satisfies
 $$
 1-F(s)=\frac{s}{\eta Z}
  \left[\log(1/s)+1-\gamma_{\rm E}-\log(2\pi)\right]
@@ -820,7 +843,7 @@ V_t(6p_d+8p_e+2p_l+2p_r)+o(q).
 $$
 The variance retains the all-shared leading coefficient precisely when $q=o(v(s))$. It stays of order $v(s)$ precisely when $q=O(v(s))$, since each unit of failure probability contributes between $2V_t+o(1)$ and $8V_t+o(1)$. Preserving the outer pair alone produces four times the limiting variance of preserving either adjacent pair alone.
 
-`ARGUED` Can the five partition probabilities be recovered from measurements? Keep their law fixed across the following calibrated probes. At the previously isolated delay $s_*$ with $F(s_*)=0$, measure the mean of $e^{is_*(\Gamma_j-\Gamma_i)}$ for each pair. Call it $\ell_{ij}$. The linked case contributes one and the independent case contributes $|F(s_*)|^2=0$, so $\ell_{ij}$ is the probability that slots $i,j$ share a draw. Let $a$ be the probability that all three share. Pair measurements alone allow every value in
+`ARGUED` Can the five partition probabilities be recovered from measurements? Keep their law fixed across the following calibrated probes. At the [calibrated delay $s_*$ with $F(s_*)=0$](appendix-a-two-shape-tangent-clocks.md#ou-three-exposure-calibrated-zero), measure the mean of $e^{is_*(\Gamma_j-\Gamma_i)}$ for each pair. Call it $\ell_{ij}$. The linked case contributes one and the independent case contributes $|F(s_*)|^2=0$, so $\ell_{ij}$ is the probability that slots $i,j$ share a draw. Let $a$ be the probability that all three share. Pair measurements alone allow every value in
 $$
 \max\!\left(0,\frac{\ell_{12}+\ell_{13}+\ell_{23}-1}{2}\right)
  \le a\le \min(\ell_{12},\ell_{13},\ell_{23}).
@@ -831,7 +854,7 @@ A joint phase measurement supplies the missing value. Write $f=|F(2s_*)|^2$ and 
 $$
 H=a+(\ell_{13}-a)f,\qquad a=\frac{H-\ell_{13}f}{1-f}.
 $$
-The doubled-delay enclosure above gives $f<0.00223$. In this model the three pair means and one joint mean thus determine all five probabilities, including intentional three-way sharing despite accidental coincidences between independently drawn ordinates.
+The [doubled-delay enclosure](appendix-a-two-shape-tangent-clocks.md#ou-three-exposure-doubled-delay) gives $f<0.00223$. In this model the three pair means and one joint mean thus determine all five probabilities, including intentional three-way sharing despite accidental coincidences between independently drawn ordinates.
 
 ### How do background clicks affect discrimination of two connections? {#clock-ou-rotation-background-clicks}
 

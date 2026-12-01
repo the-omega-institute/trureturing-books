@@ -60,6 +60,12 @@ $$
 
 `MODEL` 同样十二项对比，若输出轴可随输入切换，误差还可以降低。将初始输出标架绕 $z$ 轴转 $\pi/8$，前两个四面体输入使用这个标架，后两个使用它绕 $x$ 轴半转得到的三轴。`CERT` 两枚原生右卦旋子的乘积 $[(1+i+j+k)/2][(1+i-j+k)/2]=i$ 实现这个半转。重新给轴定向后，两组相差 $\pi/4$。`ARGUED` 记前后两组输入重心坐标的绝对值之和分别为 $A,B$。最大化输出方向和误差符号，得到增益平方 $3(A^2+B^2)+2(1+\sqrt2)AB$，其中 $1+\sqrt2$ 是两个旋转标架的立方体符号顶点之间的最大内积。在输入球上，这个量在 $A=B=1$ 时达到最大。因此这套按输入切换的标定将最坏误差从 $2\sqrt3\,\eta$ 降为 $\sqrt{8+2\sqrt2}\,\eta\approx3.29066\eta$。[等号输入、物理读数与标架计算](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7287335593)
 
+若闭路随素数相位变化，有限个实际零点上的报告何时能决定整个旋转场？取两个相位 $x=\gamma\log2$、$y=\gamma\log3$。由冻结的经典 RH [@thm-ou-ch03-imported-rh]，它们是 $2^{\rho-1/2}$ 与 $3^{\rho-1/2}$ 的辐角。`MODEL` 在同一已配准标架中，要求每个候选旋转矩阵的条目只含 $\Lambda=[-d,d]^2\cap\mathbb Z^2$ 中的傅里叶频率。例如，绕第三轴转过 $x$ 再与绕第一轴转过 $y$ 的旋转相乘，只需 $d=1$。在每枚零点，两次曝光依次读出候选 $U$ 与 $R_hU$，其中 $R_h$ 是两候选共用的同一枚带标签原生右卦的主动旋转。每次曝光都用同一组八个带标签的右卦探针。对曝光对象 $W$ 和探针 $p$，原始通道为 $b+g\operatorname{tr}(R_p W)/3$。每个候选在两次曝光间保持右手标架固定，每次曝光可各自重设八道共用的偏置 $b$ 和增益 $g\ge g_0>0$。记 $\delta_j$ 为两份理想预测在第 $j$ 枚零点十六道对应读数之差的最大绝对值。取 $F_{jk}=e^{ik\cdot(x_j,y_j)}$，令 $\lambda$ 为 $F^*F/N$ 的最小特征值。若 $\lambda>0$，整个相位平面上的算子距离至多为 $270(2d+1)(\sum_j\delta_j^2/N)^{1/2}/(g_0\sqrt\lambda)$。对任意单位左右向量，矩阵差的该分量都是一个三角多项式。样本均方至少是傅里叶系数平方和的 $\lambda$ 倍，逐点值至多是系数欧氏长度的 $2d+1$ 倍，这就把逐零点的旋转误差传到了全相位。[原生控制的统一误差界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312594910)
+
+`CERT` 在 $d=1$ 时，前九个实际正零点已给出满秩的九列采样矩阵，两份旋转场在这些曝光上完全同读便处处相同。此时 $0.0009501501<\lambda<0.0009501577$。把目录扩到前六十四个零点后，$0.2556439265<\lambda<0.2556439341$，误差界中的采样因子 $3/\sqrt\lambda$ 从不足 $97.326$ 降至不足 $5.934$。若实验预算仍为九枚，改选序号 $20,22,67,122,126,148,171,214,253$，同一采样因子小于 $3.437$。二维离散傅里叶网格可使这一因子等于三。实际零点相位可任意接近该网格，但两个素数对数之比无理，使任意九个实高度都不能给出完全正交的九行。[固定预算的选点与正交障碍](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312654516)
+
+允许一般解析旋转场时，可以令转角正比于 $\prod_j[1-\cos(x-x_j)]$，使所有样点均为恒等旋转，并在目录之外达到半转。[实际零点的正定证书、原生误差界与解析反例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312477997)
+
 四中心制备上的时钟统计量能否分辨单个素数的贡献？取[第 14 章](ch14-624-channels-and-memory-rank.md)的 $33:3:1:2$ 中心概率、同一宽度 $a=10^{-5}$ 的正负谱泊松律，以及频率 $\omega=\theta_{724}-\theta_{244}$。令 $h=\omega/2$。对中心为 $u$、正负纵坐标为 $\gamma$ 的记录，给 $e^{it\gamma}$ 乘以权重 $2[\cosh(ah)-\cos(h(\gamma-u))]$。记对两次抽样取平均所得的复数为 $D(t)$。选择这一附加时钟读出是 `MODEL` 输入。
 
 时钟因子抵消了泊松分母的两个极点。以 $s$ 为角频率变量，所得检验函数的傅里叶变换支撑于 $[t-h,t+h]$。其窗口为 $W(x)=\sinh(a(h-|x|))/a$（$|x|\le h$），其余处为零。对单个中心，在乘以 $a/Z_a(u)$ 之前，素数幂 $n$ 的贡献为 $-\Lambda(n)W(\log n-t)e^{-iu(\log n-t)}/\sqrt n$。取 $t=\omega$ 时，支撑严格位于零与 $\log2$ 之间，素数和为空，$|D(\omega)|<1.68\times10^{-18}$。取 $t=2\omega$ 时，支撑包含 $\log2$ 并在 $\log3$ 之前结束。此时唯一的素数项约为 $(1.649906-2.858914i)\times10^{-12}$，极点与伽马因子的合计背景模长小于 $3.1\times10^{-18}$。`CERT` 计算还直接求和了编号 $8000$ 至 $15000$ 的正零点，并用 RH 全谱归一化包住其余所有正负高度的贡献。[吉南–韦伊显式公式，命题 5](https://doi.org/10.1007/s00209-021-02820-9)
@@ -377,6 +383,8 @@ $$
 
 若只问三支规范耦合是否相交，两只钟的相位仍须能从读数中恢复。固定第 $35$ 枚实际零点的参考塔和上述物质模型，在 $-0.45\le w\le-0.40$、$10^{15}\le Q/\mathrm{GeV}\le10^{16}$ 的整个参数窗内寻找交点。设对目标相位只读取完整的复谐波 $Z_1^{a_j}Z_2^{b_j}$，其中 $a_j,b_j$ 为整数。仅据这些读数就能对环面上的每一组目标相位正确判定窗内有无交点，当且仅当指数行 $(a_j,b_j)$ 生成 $\mathbb Z^2$。生成全格时，读数的整数次幂及其乘积可恢复两只钟，上述 $27$ 与 $41$ 给出的两行正是一组基。若只生成真子群，则存在保持所有读数不变的相位平移。结合字符格推导和模型的区间证书，总能选到由这种平移相连的两组目标相位，其中一组在窗内有交点，另一组在整个窗内都无交点。 [字符格推导与全窗区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/e97d5cb96b9bcaff2e21927c1d6caf51b13eb349/experiments/ch39-omega-research/replay/%E5%88%A4%E5%AE%9A%E5%85%A8%E7%9B%B8%E4%BD%8D%E7%8E%AF%E9%9D%A2%E7%9A%84%E8%A7%84%E8%8C%83%E4%BA%A4%E7%82%B9%E6%81%B0%E9%9C%80%E7%94%9F%E6%88%90%E6%95%B4%E4%B8%AA%E5%8F%8C%E9%92%9F%E5%AD%97%E7%AC%A6%E6%A0%BC.md)
 
+<a id="ou-prime-frequency-triangular-window"></a>
+
 `ARGUED` 平滑之后，[旋子三角形](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)两路输运的读数能分辨素数幂吗？记两路在切平面上的非零相对转角为 $E$，令 $K=1-\cos E$。由[已冻结的经典黎曼猜想定理](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18)，每个非平凡零点均可写作 $1/2+i\gamma$。取 $\eta=1/20$、$g(x)=(1-|x|/\eta)_+$，令
 $$
 H(y)=\int_{\mathbb R}g(x)e^{ixy}\,dx=\eta\,\operatorname{sinc}^2(\eta y/2),\qquad Z=\sum_\gamma H(\gamma),
@@ -392,6 +400,8 @@ $$
 R(t)=-\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\,g(\log n-t).
 $$
 在 $t=\log4,\log6,\log8$ 三处，余量依次为 $-(\log2)/2$、$0$、$-(\log2)/\sqrt8$。三个中心与其他整数对数的距离都至少为 $\log(9/8)>2\eta$。若三个延迟共有一个加性偏差 $\Delta$，且 $|\Delta|<\eta$，则两处非零余量同乘 $1-|\Delta|/\eta$，其比值仍为 $\sqrt2$，$\log6$ 的对照值仍为零。两个未经缩放的探测器均方之和在三个窗口都等于 $2K$。素数幂的信息由二者之差经上述背景扣除后读出。[吉南–韦伊显式公式，命题 5](https://doi.org/10.1007/s00209-021-02820-9)
+
+<a id="ou-prime-frequency-background-kernel"></a>
 
 `ARGUED` 尚未扣除背景时，读数能区分这些窗口吗？对 $t>\eta$，令 $S(t)=\sum_\gamma H(\gamma)\cos(t\gamma)$、$A(x)=e^{-x/2}/(1-e^{-2x})$。此处背景的显式表达式为
 $$

@@ -123,13 +123,9 @@ $$
 
 `ARGUED` 去掉纤维长度处处相同的假设，单门仍可检验三维计时是否轮圆。固定上述基球尺度 $a$ 和标准霍普夫水平分布，在每条纤维上用 $f(H(q))>0$ 代替竖直尺度 $b$，其中 $H(q)=qi\bar q$，$f$ 在基球上光滑。给定一个原生门 $F(q)=Lq\bar R$，其微分在体坐标中为 $u\mapsto Ru\bar R$。对全部 $64$ 个原生门，$Ri\bar R$ 均为 $\pm j$ 或 $\pm k$，故这个旋转把源竖直轴送到目标水平轴，也把一个源水平轴送到目标竖直轴。
 
-在任一 $q$ 处，微分相对于这两个度量的三个奇异值，无序写为 $a/f(H(q)),\, f(H(F(q)))/a,\,1$。其余一根对应轴在两端都是水平的。令 $C_F$ 为使所有分段光滑曲线 $\sigma$ 都满足 $C_F^{-1}\ell(\sigma)\le\ell(F\sigma)\le C_F\ell(\sigma)$ 的最小常数。因为 $F$ 为双射而 $H$ 满射，积分上述三个倍率并在取极值的点沿相应方向缩短试探弧，得到
+在任一 $q$ 处，源纤维方向的长度倍率为 $a/f(H(q))$，送到目标纤维的水平方向倍率为 $f(H(F(q)))/a$，其余水平方向倍率为 $1$。设 $C_F$ 是所有分段光滑曲线 $\sigma$ 的最小双侧长度界，即 $C_F^{-1}\ell(\sigma)\le\ell(F\sigma)\le C_F\ell(\sigma)$。沿曲线积分给出上界。由于 $H$ 和 $H\circ F$ 都满射，取渐短的探测弧可以分别实现最大、最小纤维尺度对应的极限倍率，故 $C_F=\max\{(\max f)/a,\,a/(\min f)\}$。
 
-$$
-C_F=\max\!\left\{\frac{\max f}{a},\,\frac{a}{\min f}\right\}.
-$$
-
-因此任取一个原生门，若它在所有输入及任意短弧上将时间保持到因子 $C$ 内，在全基球上便有 $a/C\le f\le Ca$。反过来，这一界保证每个原生门都满足同样的长度界。特别地，只需一个门在所有曲线上精确保长就有 $f\equiv a$。只在一个起点测试闭合回路能测到该处的纤维尺度；上述全局判据要求可以改变起点和试探方向。
+单门在每个起点、每个切向方向的任意短探测弧上将时间保持到因子 $C$ 内，当且仅当全基球上 $a/C\le f\le Ca$。满足这一界时，全部原生门都满足相同的长度界。特别地，单门处处精确保长便给出 $f\equiv a$。上节的混合闭路可由竖直半圈的用时测出起点处的纤维尺度。全局判据还需改变起点与试探方向。
 
 ## 收缩的三门闭路 {#ou-fiber-clock-shrinking}
 
@@ -316,6 +312,12 @@ $B(X)/2$ 的模平方为 $a^2+b^2+c^2+d(a+b+c)+d^2$。模二为 $r+rd+d$，其�
 
 如果探测器对随机抽取门串所得的带符号输出向量求平均，最小的算子误差为 $(\cos a+\sin a-1)/\sqrt2$。输入 $1$ 的每个赫尔维茨输出 $(w,x,y,z)$ 都满足 $w+x\le1$。将目标垂直投影到 $w+x=1$ 上，投影落在连接 $1$ 与 $i$ 的边内。混合相应的两种右乘，在每个单位输入上均可实现这一投影对应的误差。探测器若再用平均向量的模作归一化，便可对每个输入精确复现目标方向。让两串门的概率分别正比于 $\cos a$ 和 $\sin a$ 即可。此时保留的模为 $1/(\cos a+\sin a)$，这是输入 $1$ 时要求平均向量沿目标方向所能保留的最大值。同时记录这个模，即可分辨方向一致与逐个旋子上作用相同。
 
+### 原生门串在霍普夫观测下的相位逼近 {#ou-fiber-phase-hopf-direction-errors}
+
+上文的单串与随机模拟读出带符号旋子。这里仍以右乘 $T_a$ 为目标，改为逐条读取霍普夫方向。输入在 $24$ 个赫尔维茨旋子上均匀分布，门串独立于输入抽取。
+
+下文的数值例采用[第 14 章的四中心制备](ch14-624-channels-and-memory-rank.md)。短时误差用到这套制备的[实部尖点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)和[带符号斜率](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-paired-ordinate-sine-derivative)。
+
 `MODEL` 逐条记录读取霍普夫方向再求平均，可以进一步检验原生门串对连续纤维相位的模拟。以相等频率制备全部 $24$ 个赫尔维茨输入旋子 $q$，独立于输入随机抽取原生门串 $W$。写 $h_n(q)=qn\bar q$，读取两项相关量，
 
 $$
@@ -345,6 +347,10 @@ $$
 `ARGUED` 上述输入标架平均至少需要多少种不同的原生制备？旋子整体变号不改变其旋转，因此将 $24$ 个赫尔维茨单位元中的对跖点合并为 $12$ 条射线。若对每个实矩阵 $M$ 都要求 $R_q^T M R_q$ 的平均为 $(\operatorname{tr} M)I_3/3$，则**十二条射线的权重必须全部等于 $1/12$**。每条射线在坐标上施加三种循环置换之一，并附上四种乘积为 $1$ 的符号模式之一。以对角矩阵单位测试，得到每种置换的总权重为 $1/3$。对于一个非对角矩阵单位，各置换分别向不同的矩阵元贡献数值，符号则是两个符号的乘积，等于第三个符号。故每种置换内的三个带符号权重和都必须为零。把它们连同总权重一起反演，得到该置换内的四项等概率。
 
 这项标定还给出锐利的有限误差界。若所有矩阵单位测试的每个矩阵元都准确到 $\eta$，则每条射线的概率与 $1/12$ 之差至多为 $\eta$。这是因为每个概率等于该置换的总权重与三个带相应符号的权重和相加后除以四，四项的误差各不超过 $\eta$。因此，遗漏一条射线必使某个受测矩阵元出现至少 $1/12$ 的误差。在同组其余三条射线上保留原权重，把缺失质量均分给另外两组的八条射线，正好达到这个界。此处的最少制备数针对用同一分布标定整个共轭平均的要求。
+
+### 实旋子射线上的标定 {#ou-fiber-real-spinor-ray-calibration}
+
+[实旋子射线的三轴标定与复算](appendix-a-native-frame-return-tests.md#ou-return-real-spinor-ray-calibration)。
 
 ## 通过隐藏原生门字恢复相对相位 {#ou-fiber-hidden-native-phase}
 
@@ -536,6 +542,8 @@ $$
 将上述历元后验延至源保持切口，分别处理已观测年龄、隐藏平稳年龄、有限记录与无限流逝时间。
 
 原始钟历史考察的是同一随机路径上的持久谱标记。接下来改用同一标定输入的独立副本和已知续接词，辨认未知门作用。
+
+<a id="ou-fiber-timed-native-corner-probe"></a>[途中一次霍普夫读数可分辨的快门误差](appendix-a-native-gate-calibration-and-clocks.md#ou-native-path-shutter-corner-probe)。
 
 <a id="ou-four-projective-continuation-readings"></a>[用四项标量读数辨认门作用](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings)。
 
@@ -771,7 +779,7 @@ $$
 
 这些针可分别旋转标定方向，记录每根针的回返点积。若实验同时保留八个带标签的原生读数，额外一根针可分辨原生读数相同的不同闭路旋转。两路共用一套安装与分别安装时，可容许的方向误差不同。[第九探针的选择与安装误差](appendix-a-arc-body-transport.md#ou-native-tangent-probe-calibration)
 
-固定相对半角 $0<c\le\pi/6$ 后，还可以问相同的几点读数能否确定整条方向响应。采用[两段正交轴旋转的同钟标定](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock)，把折线末端写作 $q=e^{dU}$，其中两腿各长 $a$、$d=\arccos(\cos^2a)$。直弧沿同一合成轴行进至 $p=e^{2aU}$。两路同速走完相同弧长 $2a$，而相对半角 $c=2a-d$ 随 $a$ 从零增至 $\pi/4$ 严格增至 $\pi/6$。把整对路径共同旋转，可以在保持时钟与 $c$ 的同时改变相对轴。探针标架在比较这些制备时固定。
+固定相对半角 $0<c\le\pi/6$ 后，还可以问相同的几点读数能否确定整条方向响应。采用[两段正交轴旋转的同钟标定](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-native-orthogonal-turn-clock)，把折线末端写作 $q=e^{dU}$，其中两腿各长 $a$、$d=\arccos(\cos^2a)$。直弧沿同一合成轴行进至 $p=e^{2aU}$。两路同速走完相同弧长 $2a$，而相对半角 $c=2a-d$ 随 $a$ 从零增至 $\pi/4$ 严格增至 $\pi/6$。把整对路径共同旋转，可以在保持时钟与 $c$ 的同时改变相对轴。探针标架在比较这些制备时固定。
 
 `ARGUED` 写 $\bar p q=\cos c+\sin c\,u$，其中 $u$ 为单位虚轴。令 $P=uu^\mathsf T$、$g=2\sin^2c$，则 $d_n=1-g+g\,n^\mathsf T P n$。全方向读数确定投影矩阵 $P$，即无向轴。若 $\bar p q$ 的轴分别沿 $i$ 和 $j$，四条体对角针均给出 $1-2g/3$，沿 $i$ 的读数却分别为 $1$ 和 $1-g$。
 
@@ -782,6 +790,8 @@ $$
 四针的行 Gram 矩阵是 $G_{rs}=(n_r\cdot n_s)^2-1/3$。直接代入给出 $G-I/16$ 正定，因此 $A_N$ 在 $K$ 的正交补上的最小奇异值大于 $1/4$。两根确定轴的差 $D=P-P'$ 有 $|\langle D,K\rangle|=3|D_{33}|\le3\|D\|_{\rm F}/\sqrt2$，且 $\|K\|_{\rm F}=\sqrt6$，故 $D$ 到核的距离至少为 $\|D\|_{\rm F}/2$。若两组四针报告的欧氏距离为 $\delta$，投影矩阵的 Frobenius 距离至多 $8\delta/g$，任意新方向上的原始读数差至多 $4\sqrt2\,\delta$。若每次制备的轴可以随机变化而仪器只保存均值，则四针同报还允许一个确定轴沿 $k$，另一制备在 $i,j$ 两轴间等概率选取。两者的二阶矩之差为 $-K/2$，沿 $k$ 的读数相差 $g$。
 
 `MODEL` 取经区间认证的非平凡零点，其正纵坐标 $\gamma$ 接近 $14.134725$。经典黎曼猜想的冻结定理给出 $\rho=1/2+i\gamma$。把凯莱相位 $(\rho-1)/\rho$ 的正实部平方根用作相对半角标定，得到 $c=\arctan(1/(2\gamma))$ 和 $g=2/(4\gamma^2+1)$。此时上述同钟制备的四针体对角读数仍完全相同，遗漏的坐标针读数差介于 $0.00249$ 与 $0.00250$。把零点标签用作角度是给定的仪器标定。[认证高度区间](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings) · [经典黎曼猜想的冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+相同标架若能跨多次相干调用保持，可用[未知高度的返回判别](appendix-a-two-shape-tangent-clocks.md#ou-untagged-coherent-hopf-returns)定量比较同一条路径与折线路径。
 
 再让参考制备固定为 $p=1$，连续观察所有针的点积，并在开始时标定 $w$ 的正号。在 $-1<t<1$ 上令 $b(t)=e^{-1/t^2}$，取 $b(0)=0$。两条单位旋子路径均写成 $q=w+\sqrt{1-w^2}\,i$，第一条取 $w=b(t)$，第二条在 $t\le0$ 取 $b(t)$，在 $t>0$ 取 $-b(t)$。两条路径均光滑，并在每一时刻给出完全相同的逐针点积，却在 $t>0$ 给出不同的有符号得分 $(1+w)/2$。若额外要求 $w$ 在一个连通时间区间内实解析，并在某一非零读数处标定符号，则解析恒等定理使整条路径的符号延拓唯一。实际仪器能否满足这种约束，需要独立论据。
 
@@ -976,18 +986,11 @@ $$
 
 见[几何反射与原生路径配对](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection)。
 
-## 短正交双路的实际边界输运 {#ou-actual-body-holonomy}
+## 实际边界上的法线输运
 
-见[短正交双路的实际边界输运](appendix-a-actual-body-transport.md#ou-actual-body-holonomy)。
+同一起点出发的直达与折行路径，可以依次比较边界输运、旋子表示、时钟和 Gram 亏损。
 
-## 实际法线联络的双侧有理旋子 {#ou-body-normal-bilateral-rotor}
-
-见[实际法线联络的双侧有理旋子](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor)。
-
-## 实际圆弧路径上的精确法线正交接合时钟 {#ou-body-normal-right-join}
-
-见[实际圆弧路径上的精确法线正交接合时钟](appendix-a-actual-body-transport.md#ou-body-normal-right-join)。
-
-## Gram 行列式度量直达与折行切标架输运之差 {#ou-s3-transport-gram-deficit}
-
-见[Gram 行列式度量直达与折行切标架输运之差](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)。
+- <a id="ou-actual-body-holonomy"></a>[短正交双路的实际边界输运](appendix-a-actual-body-transport.md#ou-actual-body-holonomy)
+- <a id="ou-body-normal-bilateral-rotor"></a>[实际法线联络的双侧有理旋子](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor)
+- <a id="ou-body-normal-right-join"></a>[实际圆弧路径上的精确法线正交接合时钟](appendix-a-actual-body-transport.md#ou-body-normal-right-join)
+- <a id="ou-s3-transport-gram-deficit"></a>[Gram 行列式度量直达与折行切标架输运之差](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)
