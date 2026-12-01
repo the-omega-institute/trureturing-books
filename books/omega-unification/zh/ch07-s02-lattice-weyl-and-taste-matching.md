@@ -233,6 +233,29 @@ $N_t$ 为奇数时，唯一剩下的是 $p=\pi$。用 $\gamma_5$ 识别 $C$ 的�
 
 上文的方格标架坐标域在周期自旋条件下允许时间—空间混合方格有曲率，并给出体积一致的局域测度。能否把体积一致的局域性推广到自由轨道的一个全维邻域或整个小方格域，仍是开放问题。
 
+`ARGUED` **完整物理群的一般物质表示判据。** 对 $G=S(U(3)\times U(2))$ 的有限维酉表示 $R$，厄米 Wilson 核 $H_{-1,R}$ 取质量 $-1$。当且仅当下列条件成立，才存在一个依赖于表示且与体积无关的正的方格缺陷阈值，使任意体积在此阈值下的每个扇区上，正谱子空间 $\operatorname{Ran}\mathbf1_{(0,\infty)}(H_{-1,R})$ 的行列式线丛都有光滑、对站点规范群等变的单位截面
+
+$$
+ \det R=1,\qquad \operatorname{Tr}\!\left(dR(X)^3\right)=0
+ \quad (X\in\mathfrak g).
+$$
+
+记有限四维周期格为 $\Gamma=\mathbb Z^4/\Lambda$，其中周期格 $\Lambda$ 满秩，对应平坦欧氏四维环面 $T_\Lambda=\mathbb R^4/\Lambda$。Wilson 参数取 $1$，核取周期自旋边界，也允许沿 $\Lambda$ 采用各物质分量共用的固定标量边界特征标。扇区指容许链场域的连通分支，方格缺陷取算子范数。一个充分的条件是 $S_E<1/(5L)$，其中 $S_E$ 为定义表示 $E=C\oplus V$ 中六个坐标平面各自的方格最大缺陷之和，$S_R$ 为表示 $R$ 中的相应和。$L\ge1$ 为 $R$ 的各不可约成分出现在 $E,E^*$ 张量积中所需因子数的共同上界。由忠实性与 Peter–Weyl 定理，这样的 $L$ 存在。
+
+沿 $\operatorname{Hom}(\Lambda,U(1))$ 将共用特征标连续变形至平凡特征标。沿途每个方格的标量平行移动之积都是一，方格缺陷不变，且 $H_{-1,R}^2\ge(1-5S_R)I>0$ 保持严格谱隙，沿此同伦可识别两端的等变行列式线丛。以下指标论证取周期自旋边界。所得单位截面给出有限体积相位。行列式线丛的 Kato 联络仍可能有曲率，相应测度流的体积一致局域性仍需估计。[共用标量边界特征标与 Wilson 谱隙](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
+
+为看清三次条件的整数信息，令 $u=c_1(C)=-c_1(V)$、$b=c_2(C)$、$c=c_2(V)$、$d=c_3(C)$。色块的行列式映射给出底为 $BU(1)$、纤维为 $BSU(3)\times BSU(2)$ 的纤维化。$b,c,d$ 的单项式限制到纤维后构成整系数基，由 Leray–Hirsch 定理得到 $H^*(BG;\mathbb Z)=\mathbb Z[u,b,c,d]$。在 $c_1(R)=0$ 时，三次迹消失推出 $c_3(R)=0$。写 $c_2(R)=A u^2+B b+C' c$。由 Cartan 公式及模二恒等式 $\operatorname{Sq}^2c_i=c_1c_i+(i-1)c_{i+1}$，$\operatorname{Sq}^2$ 将 $u^2,b,c$ 分别送到 $0,ub+d,uc$，在 $c_2(R)$ 上的值为 $c_1(R)c_2(R)+c_3(R)=0$。[Joe Davighi、Ben Gripaios 与 Nakarin Lohitsiri，*Global anomalies in the Standard Model(s) and Beyond*，arXiv:1910.11277v3，第 3 节式 (3.16) 与第 4.3 节式 (4.32)](https://arxiv.org/pdf/1910.11277v3)
+
+由各单项式独立，$B,C'$ 均为偶数。三个实表示的复化 $C\oplus C^*$、$V\oplus V^*$、$\det C\oplus(\det C)^*$ 的第二 Chern 类分别为 $2b-u^2$、$2c-u^2$、$-u^2$。取它们的整数虚组合并加上平凡表示，即可在秩及六次以内的 Chern 特征上匹配 $R$。由奇偶性，Atiyah–Hirzebruch 谱序列退化，因此复 $K^0(BG)$ 的骨架滤过在这些次数的分次商均无挠。逐次利用各商可知，上述差属于至少八次滤过。因此在维数至多六的测试空间上，任意 $G$ 丛的 $R$ 类在整数 $K$ 理论中等于某个虚实丛的复化。
+
+逐项展开张量积之差得 $\|R(g)-I\|\le L\|E(g)-I\|$，曲率也有相同的微分上界。四轴细分的副本旋转直接作用于 $R$ 空间上的酉移位，保持各坐标平面的方格交换子界，故旋转途中仍有 $5S_R<1$。随后的链场插值在 $E$ 中取相对链矩阵的主对数。小本征角界保证主对数的总迹为零，插值沿 $G$ 中的链进行，再对这些链施加 $R$。横向方格估计在整个插值中保持 $S_E<1/(5L)$，故 $5S_R\le5LS_E<1$。完整四轴细分会收缩 $S_E$，反复进行，直至每个定义表示方格的缺陷不超过 $\epsilon$，且 $\epsilon\le10^{-15}$、$180\cdot10^9L\epsilon<1$。[一般表示的四轴细分同伦](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301986828) · [副本旋转与横向估计](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300243160)
+
+立方胞投影保留三秩与二秩的分解。锚点的极分解标架将站点的联合定向体积送到彼此接近的行列式单位向量。取顶点权重平方加权和并归一化，得到单位截面 $d$。在格边上只有两个端点有贡献，边传输的行列式为一，故两端平行标架给出同一体积，$d$ 沿每条格边平行。写 $\nabla^0_{\det}d=\omega d$，从两个块分别减去 $\omega I/5$。所得 $G$ 联络保留全部边传输，在 $R$ 中每面曲率乘面积至多为 $6\cdot10^9L\epsilon$。滑向任意精细的真实采样时，始终有 $5S_R\le180\cdot10^9L\epsilon<1$。
+
+记 $X$ 为弱场空间，将站点群 $K=G^\Gamma$ 分块对角嵌入 $P=SU(5|\Gamma|)$，在 $P$ 上以左乘自由作用。取 $(X\times P)/K$ 的有限 CW 模型的二维骨架 $Z$，重建的 $G$ 丛以 $Z\times T_\Lambda$ 为底，底空间维数至多为六。紧参数 Wilson 比较在 $K^0(Z)$ 中将相对质量指标与连续族指标识别起来。对斜周期格，将矩形覆盖上的同伦限制于不变子空间。周期自旋边界下，实系数类给出的四元数手性指标有平凡复行列式。细分时添入的重副本和质量比较的正质量端点都可变形至常值手性块，其正谱行列式由各站两份 $R$ 纤维的行列式给出，因 $\det R=1$ 而平凡。因此这些辅助块保留原来的行列式线丛。限制到 $Z$ 能检测整系数第一 Chern 类，故该类在 $Z$ 上消失即给出整个商上的单位截面。将其圆值相位提升并在单连通的 $P$ 上取 Haar 平均，便在 $X$ 上得到光滑等变单位截面。整代表示 $W=E\oplus(\Lambda^2E)^*$ 的构造采用相同的质量比较与下降，在按 $W$ 计量的较宽域 $S_W<1/5$ 上成立。[整代表示、紧参数质量比较与等变下降](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
+
+反过来，自由场的常规范群在行列式上按 $(\det R)^{2|\Gamma|}$ 作用，连通群的非平凡特征标在取此正整数次幂后仍非平凡。若三次迹非零，选取整数环面方向，记电荷 $q$ 的重数为 $M_q$，使其满足 $\sum M_q q^3\ne0$。取参数二维环面与单位平坦四维环面 $\mathbb R^4/\mathbb Z^4$ 的乘积，在后者取周期自旋边界。取第一 Chern 类为 $h=ds_0\,dx_0+ds_1\,dx_1+dx_2\,dx_3$ 的线丛，各一次形式按整系数归一化。该丛在每个固定站点的参数空间上限制为平凡丛。对其光滑联络作步长 $a=1/N$ 的边采样，得到任意细的真实规范链族，方格误差为 $O(N^{-2})$。平坦纤维上 $\widehat A=1$，由族指标定理的上同调公式与 Wilson 质量比较，正谱行列式第一 Chern 数的绝对值为 $|\int\sum M_q(qh)^3/6|=|\sum M_q q^3|$。在上述磁通扇区上，每个充分细的网格均有这一障碍。[表示判据与磁通环面检验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301986828) · [M. F. Atiyah 与 I. M. Singer，*The Index of Elliptic Operators: IV*，*Annals of Mathematics* 第 93 卷（1971 年），第 3 节分析族指标与拓扑族指标的比较](https://doi.org/10.2307/1970756)
+
 在四维周期盒上取周期自旋边界与 $r=m=1$，只打开残余弱 $SU(2)$ 联络。令 $U_1=U_2=aI+ib\sigma_1$、$U_3=U_4=aI+ib\sigma_2$，其中 $a^2+b^2=1$、$3/4\le a\le1$。零动量处，每条链对 Wilson 标量贡献 $1-a$，弱二重态的厄米核为
 $$
 H(0)=\gamma_5\bigl((3-4a)I+i\sqrt2\,b(X+Y)\bigr),\qquad X=\frac{\gamma_1+\gamma_2}{\sqrt2}\otimes\sigma_1,\quad Y=\frac{\gamma_3+\gamma_4}{\sqrt2}\otimes\sigma_2.

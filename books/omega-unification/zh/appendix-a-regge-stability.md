@@ -491,6 +491,37 @@ $$
 
 记 $E:\mathbb R^m\to\mathbb R^4$ 为固定的周期分配，按需重复素数相位坐标，并在恒等周期处填零。于是 $\|Eu\|_\infty=\|u\|_\infty$。由上述方向极限，$\epsilon^d Z_0(\epsilon,wEu)$ 局部一致收敛到一个正函数。在恒等元附近，由固定扇区的上界有 $\epsilon^d Z_0(\epsilon,wEu)\le C(1+\|u\|_\infty^4)^{-d}$。由盒子上界，在恒等元附近的环带 $R<\|u\|_\infty\le2R$ 上，当 $R\ge1$ 时，$\epsilon^d Z_0(\epsilon,wEu)$ 对重标度测度 $w^{-m}\mu_T(w\,\cdot)$ 的积分至多为 $C'R^{m-4d}$。远离恒等元的角度上配分函数一致有界。因此平均配分函数渐近于 $C_E\epsilon^{-(d-m/4)}$，正常数取决于周期分配。固定 $T$ 时将 $\epsilon$ 换为 $(1+t)\epsilon$，权重便乘以 $e^{-t\epsilon V}$。取两配分函数之比得到 Gamma 律的 Laplace 变换。取 $t=-1/2$ 时的比值控制全部矩。[算术方盒估计与平均体积律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300778515)
 
+### 由多个体积恢复共同的整数时钟关系 {#ou-regge-volumes-integer-clocks}
+
+`ARGUED` 制备平坦模型的 $n$ 个副本，均采用上文匹配曲率耦合的仿射作用、相同的平方边长、形状与场积分测度，以及同一 $\epsilon=\Gamma-\Gamma_c>0$。令 $J$ 为上文的共同生成元。第 $i$ 个副本的四个周期矩阵均为 $\exp(J\gamma\log x_i)$，其中 $x_i=\prod_jp_j^{A_{ij}}$，各 $p_j$ 是 $\{2,3,5,7,11,13\}$ 中互异的素数，$A$ 的每行均为非零整数行。从 $0<\gamma\le T$ 的非平凡 $\zeta$ 零点纵坐标中均匀抽取一个供所有副本共用，每个按解析重数计入的零点等权。给定周期后，各副本的场、形状与尺度按乘积测度独立积分。先按零点抽样律对未归一化权重的乘积求平均，再将所得测度归一化。
+
+令 $d=12803/4$、$r=\operatorname{rank}_{\mathbb Q}A$。取联合极限 $\epsilon\downarrow0$、$T\to\infty$，且 $\epsilon^{1/4}\log T\to\infty$。缩放体积 $X_i=\epsilon V_i$ 的极限总和服从形状 $nd-r/4$、速率一的 Gamma 律，与各体积占比的向量独立。若全部副本共用同一载频，任意两个不同副本的极限体积均呈正协方差。给定缩放角度后两者独立，而其条件均值从原点处的 $d$ 随远离原点趋于零。若各副本独立抽取零点，得到的极限体积相互独立。
+
+在所有行生成的整数格中取一组基，记第 $i$ 行的坐标为 $D_i$。令 $G(v)$ 为四个周期均取角度 $\epsilon^{1/4}v$ 时 $\epsilon^d Z_0$ 的单副本正极限。联合 Laplace 变换为 $C(\mathbf1+t)/C(\mathbf1)$，其中
+
+$$
+ C(c)=\int_{\mathbb R^r}\prod_{i=1}^n c_i^{-d}G(D_i u/c_i^{1/4})\,\frac{du}{(2\pi)^r}.
+$$
+
+第三章的冻结经典 RH 定理给出 $\rho=\tfrac12+i\gamma$，故尖截断 Landau 公式中的 $x^\rho/\sqrt x$ 在 $x>1$ 时等于相位 $e^{i\gamma\log x}$。对素数角施加带宽 $H\asymp\log T$ 的平方 Fejér 平滑后，密度相对于归一化 Haar 测度一致为 $1+O(1/\log T)$。令 $L$ 为以上述格基为行的矩阵，则 $A=DL$。基角映射 $\theta\mapsto L\theta$ 由满行秩知为满射，将 Haar 测度推为 Haar 测度，因而在基角环面上保持同一密度估计。 [@thm-ou-ch03-imported-rh] · [六素数尖截断抽样](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+记 $\mu_T$ 为未平滑的基角经验测度，$Y$ 为平滑位移经 $L$ 推前所得的随机位移。按环面距离，$\mathbb E\operatorname{dist}(Y_i,0)=O_L(H^{-1})$，且 $\Pr(\|Y\|_\infty\le C_L/H)\ge c_L>0$。在小位移事件上，任意基角盒 $Q$ 都移入沿各轴加宽 $C_L/H$ 的盒，故由平滑密度上界得到 $\mu_T(Q)\ll_L\prod_j(\ell_j+H^{-1})$，其中 $\ell_j$ 是 $Q$ 的边长。逐坐标平移时，盒的成员资格只在当前坐标的两个边界条带内改变，条带宽度为 $O(\operatorname{dist}(Y_i,0))$。用盒子质量上界控制条带，再对位移取平均，得到
+
+$$
+\left|\mu_T(Q)-(\mu_T*\operatorname{law}(Y))(Q)\right|
+=O_L\!\left(H^{-1}\sum_i\prod_{j\ne i}(\ell_j+H^{-1})\right).
+$$
+
+当 $\ell_j\asymp w=\epsilon^{1/4}$ 时，除以 $w^r$ 后，去平滑误差为 $O_L((wH)^{-1})$，平滑密度误差为 $O(1/\log T)$。两者均趋于零，故对 $\mathbb R^r$ 中任一固定盒 $Q_0$，有 $w^{-r}\mu_T(wQ_0)\to |Q_0|/(2\pi)^r$。单副本制备可在四个周期上使用多至四种不同的素数相位，沿用同一尖截断盒估计。 [单副本制备](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300778515)
+
+有效行生成 $\mathbb Z^r$，联合相位映射有整数左逆。在恒等元附近的重标度二倍环带上，至少一个 $|D_i u|$ 与环带半径 $R$ 同阶。固定扇区估计使这一因子按 $O(R^{-4d})$ 衰减，其余因子有界，盒子上界给出的重标度质量为 $O(R^r)$，故环带的积分上界 $O(R^{r-4d})$ 可求和。离开恒等元的固定邻域后，至少一个副本的周期角与恒等元保持正距离，重标度后的贡献为 $O(\epsilon^{d-r/4})$。齐次性给出总量的 Gamma 律。按总量作指数倾斜只会伸缩整个向量，因此总量与占比独立。
+
+在同一联合极限律中保留任意 $r$ 个副本 $B$，测量 $H_B=\lim_{s\to\infty}(1+s)^{(n-r)d}\mathbb E\exp(-s\sum_{i\notin B}X_i)$。若所留行组成可逆方阵，换元 $v=D_Bu$ 得到同一个正常数除以 $|\det D_B|$。若 $D_B$ 奇异，处处为正的极限被积函数只通过 $D_Bu$ 依赖于 $u$，因此在 $\ker D_B$ 的每个平移陪集上为常数。沿非零核及其正交补应用 Fubini 定理，得到无穷积分。由 Fatou 引理得 $H_B=+\infty$。各最大子式的最大公因数为一，这些读数因此确定它们的绝对值。
+
+对有标签的副本，恢复的是各行在其生成格的一组基下的坐标。其不确定性恰好是各行独立变号与共同的 $GL(r,\mathbb Z)$ 换基。用 Cauchy–Binet 公式，从最大子式的平方即可恢复实列空间正交投影的所有主子式。无弦环上的主子式将非零矩阵元的符号确定到顶点变号。对应的列空间由此相等到行变号，且两边的行都生成 $\mathbb Z^r$，故实换基矩阵为整数幺模矩阵。反过来，在单个副本内用同一 $SU(2)$ 元素共轭四个周期矩阵，可同时反转四个角度，故 $G(-v)=G(v)$。在 $C(c)$ 中作幺模换元的雅可比行列式绝对值为一。因此这两种变换都保持联合极限律。原格在素数坐标中的嵌入及所用素数的标签仍无法确定。例如只用素数 $2$ 时，指数列 $(2,4)^{\mathsf T}$ 和 $(3,6)^{\mathsf T}$ 在各自的生成格中都给出 $D=(1,2)^{\mathsf T}$。
+
+取 $(x_1,x_2,x_3)=(2,3,6)$ 或 $(2,3,18)$，单独制备任意一对副本，所得的两个体积极限都独立且分布相同。三副本总量的形状也同为 $3d-1/2$。在首个三副本制备中，三种保留对的读数相等，第二个制备则有 $H_{\{1,3\}}/H_{\{1,2\}}=1/2$。记 $z_x=e^{i\gamma\log x}$，定义圆群的三元运算为 $[a,b,c]=ab^{-1}c$。圆群相乘实现输运 $[z_x,1,z_y]=z_{xy}$，复合载频无需在该频率具有 von Mangoldt 谱线。这里的周期注册和各扇区权重均由制备给定。 [共用零点](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301875984) · [子式读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301927157) · [等价分类](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301975190)
+
 ## 在壳迹权重对读数误差的锐界 {#sec-ou-regge-trace-readout-tolerance}
 
 沿用第十章的极点算例，固定展宽 $\gamma=3/10$。滤波谱支撑在 $x>-b$，其中 $b=10/3$。令最后一项读数满足 $|e^*I_2e+2/5|\le\varepsilon$，记 $W=e^*\rho(\{0\})e$。定义正测度及其矩
