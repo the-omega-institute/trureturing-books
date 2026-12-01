@@ -418,6 +418,21 @@ If the ideal invariant phases of two candidates have angular separation $L\in[0,
 
 If the origin has bounded curvature $|\chi''|\le A$, the linear interpolation remainder bounds the additional invariant phase by $K=qAT^2r(1-r)/2$. Quadratic origins attain every value from $-K$ to $K$ and still allow an arbitrary affine term. The critical radius thus becomes $(L-2K)_+/(4q)$. Exact timing ratios matter. For irrational $r$ and an unbounded slope, adding $k$ turns at the last exposure after aligning the endpoints rotates the middle phase by $2\pi kr$. These angles are dense on the circle. For any prescribed pair of transports, every positive raw error radius then allows a common record.
 
+`ARGUED` A finite scan also bounds the probability of equal ordinates. Put $D_0=\Pr(\Gamma_1=\Gamma_2)$ and take the triangularly weighted average of the ideal mean curve,
+$$
+J_R=\frac{2}{R}\int_0^R(1-s/R)\operatorname{Re}G(s)\,ds .
+$$
+For a difference $d$ the integral gives $\operatorname{sinc}^2(Rd/2)$. Equal ordinates contribute one, and every other contribution lies between zero and $\min(1,4/(R^2d^2))$. For each of the first $98625$ positive ordinates, let $g_j$ bound its distance to any other distinct signed ordinate from below. Subtract the tabulation errors at both endpoints of each neighboring gap. At the first positive ordinate use its negative partner on the left. At the last one use one extra table row on the right. The negative ordinates have the same gap bounds.
+
+Condition on the first ordinate. If it lies in the tabulated range and the second draw differs, the kernel is at most $4/(R^2g_j^2)$. Above the cutoff in absolute height the kernel is at most one, and the first draw has marginal probability at most $U(T_0)/(Z_0+U(T_0))$ there. Thus every fixed joint law with the stated marginals satisfies
+$$
+0\le J_R-D_0
+\le\frac{U(T_0)}{Z_0+U(T_0)}
++\frac{4}{R^2Z_0}\sum_{j=1}^{98625}\frac{2H(\gamma_j)}{g_j^2}
+<0.002138+\frac{1.969}{R^2}.
+$$
+To enclose the right side, assign each tabulated ordinate an interval of radius $3\times10^{-9}$ and take the smaller lower bound for its two neighboring gaps. The least tabulated gap exceeds $0.01470146$, and the sum uses the individual $g_j$ for each row. For example, a scan to $R=100$ places the coincidence probability in $[J_R-0.002335,J_R]$. This bounds the bias from finite scan length. Sampling error in estimating $G$ depends on the experimental preparation. [Odlyzko’s zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
 ## 3.4.1.1.7.7 What survives when the addresses are erased? {#clock-ou-unlabeled-native-return-histogram}
 
 `ARGUED` Suppose the observer retains only the multiset of all $64$ exact return readings taken once per address. For the four tetrahedral triples $v_i$ form $M_{ij}=v_i^\mathsf{T}O_qv_j$. From the centered values $8b-5$ one obtains the unordered magnitudes of these $16$ entries with a known fourfold repetition. Away from a finite union of exceptional linear sections of the rotation group, the multiset determines the rotation up to independent proper cube rotations on its left and right, and transposition.
