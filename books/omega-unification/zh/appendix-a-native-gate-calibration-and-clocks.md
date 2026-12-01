@@ -181,44 +181,18 @@ $$
 单位种子态上相对旋子的标量保真度为 $\kappa=(1-d_H/2)^2$。设 $H=\{r\equiv1\bmod16\}$，$K=\{r\equiv1\bmod4\}$，则 $\kappa=1_H+\tfrac14 1_{K^{\mathrm c}}$。记 $S$ 为模 $16$ 的六个除主特征和 $\chi_4$ 以外的特征之和。正交性给出 $S=8\,1_H-1-\chi_4$，从而
 
 $$
-\kappa=\frac14+\frac18S,\qquad
-\kappa^2=\frac5{32}+\frac3{32}\chi_4+\frac18S.
+\kappa=\frac14+\frac18S,\qquad \kappa^2=\frac5{32}+\frac3{32}\chi_4+\frac18S.
 $$
 
 奇偶特征 $\chi_4$ 在保真度均值中精确相消，在二阶矩中保留。用同一平滑算术权重取平均，均值相对 $1/4$ 的偏差至多为 $\sqrt6/8$ 乘相应六项 $W_\chi/W_0$ 的欧氏范数，其中各特征提升到模 $128$。上节的权重界给出 $O(X^{-1/2})$。在 $X=4096$，有理区间把均值偏差夹在 $-0.001568299$ 和 $-0.001568298$ 之间。 [剩余类登记与保真度矩](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309212408)
 
-### 保留变爻奇偶时的最优登记平均 {#ou-native-parity-registration-averaging}
+<a id="ou-native-parity-registration-averaging"></a>
 
-对素数幂抽样所得的模 $16$ 余数 $r$，独立选取 $j=0,1,2,3$，以 $5^jr$ 查门址。登记概率为 $\nu_j$，每次都保留模 $4$ 的变爻奇偶。平均保真度函数在 $r=5^{-j}$ 处等于 $\nu_j$，在奇数变爻壳上恒等于 $1/4$。减去 $1/4$ 后得到函数 $g$，在偶壳的四个余数上依次取 $\nu_j-1/4$，其余为零。因此 $g$ 与主特征、$\chi_4$ 均正交。
+[保留变爻奇偶的登记平均](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-native-parity-registration-averaging-details)
 
-给定任一门址分布，记 $\mathcal E$ 为其六个非主、非奇偶特征期望的欧氏范数。对平滑素数幂权重，各项期望为 $W_\chi/W_0$。平均保真度相对 $1/4$ 的偏差至多是 $\mathcal E\,\sqrt{(\sum_j\nu_j^2-1/4)/8}$。这是均匀内积下 $g$ 的范数乘以门址分布的六模态范数。在八个模 $16$ 余数上取概率 $(1+\varepsilon g(r))/8$，对任意充分小的非零实数 $\varepsilon$ 都能取等。只允许 $k$ 个登记时，由 $\sum_j\nu_j^2\ge1/k$ 得到最小的普适系数
+<a id="ou-native-joint-registration-averaging"></a>
 
-$$
-\sqrt{\frac{4-k}{32k}},\qquad 1\le k\le4.
-$$
-
-任取 $k$ 个互异登记并等权即可达到这个系数。用四个登记等权，均值逐点等于 $1/4$，对每个有限 $X$ 都成立。其余固定登记的实际算术权重误差为 $O(X^{-1/2})$，由本节已用到的冻结经典 RH 与狄利克雷 GRH 给出。若事先知道门址分布，四个单独登记的均值的平均恰为 $1/4$，用其中的最小值和最大值作两点配权也可精确达到 $1/4$。
-
-对一次随机登记后的保真度先平方再平均。四个等权登记下，这个二阶矩相对 $5/32$ 的偏差仍为 $(3/32)\mathbb E[\chi_4(r)]$。如果两个矩都要对任意门址权重达成均匀登记值，则登记分布的七个非主特征期望必须全为零，因为两个矩合起来含有全部七个模态。特征反演于是要求在模 $16$ 的八个单位上等权。这里的乘法只改变算术样本查到的门址，均值和二阶矩都是单位种子态的门址统计。 [登记平均的锐界与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309900369)
-
-### 有向标量与平方保真度的联合登记 {#ou-native-joint-registration-averaging}
-
-在单位种子上，有向标量部 $\sigma=1-d_H/2$ 在一爻变和三爻变两壳上分别为 $1/2$ 和 $-1/2$。平方保真度 $\kappa=\sigma^2$ 在两壳上相同。沿用独立登记 $r\mapsto5^jr$，令 $e_j=\nu_j-1/4$。登记平均后，$(\sigma,\kappa)$ 减去均匀基准 $(1/4,1/4)$，在 $5^{-j}$ 处得到 $(e_j,e_j)$，在 $3\cdot5^{-j}$ 处得到 $(-e_j,0)$。
-
-两列都与主特征及 $\chi_4$ 正交。记 $D^2=(\sum_j\nu_j^2-1/4)/8$，均匀内积下的 Gram 矩阵与最大特征值为
-
-$$
-D^2\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
-\lambda_{\max}=D^2\frac{3+\sqrt5}{2}.
-$$
-
-因此二元均值偏差的欧氏范数至多为 $\tfrac{1+\sqrt5}{2}D\mathcal E$，其中 $\mathcal E$ 沿用前面的六个特征期望范数。取最大特征值方向对应的实线性读数 $f$，使门址概率为 $(1+\varepsilon f(r))/8$，便能取等。取充分小的非零实数 $\varepsilon$ 以保证概率非负。若登记至多有 $k$ 个，其中 $1\le k\le4$，则在任意 $k$ 个互异登记上等权使 $D=\sqrt{(4-k)/(32k)}$ 达到最小值。
-
-用 $\Lambda(m)(1-m/X)$ 对奇素数幂 $m\le X$ 加权并归一化，其中 $X>3$。这六个模态属于模 $128$ 的非主谱，因此 $\mathcal E\le E_X=O(X^{-1/2})$。前述估计使用 Ethan S. Lee 第 4 节式 (22) 前的积分显式公式，冻结的经典 RH 控制主特征的 $\zeta$ 项，冻结的狄利克雷 GRH 控制非主特征项。 [平滑权重的归一化与余项](https://github.com/the-omega-institute/trureturing-books/blob/c52de86154cad97450819d0bf852782fa3c80bbf/books/omega-unification/zh/appendix-a-native-gate-calibration-and-clocks.md#ou-smoothed-prime-power-native-scheduling)
-
-若事先知道门址分布，记 $M=\mu(K)$，$x_j=\mu(5^{-j})-M/4$，$y_j=\mu(3\cdot5^{-j})-(1-M)/4$。四个单独登记的偏差 $(x_j-y_j,x_j)$ 的等权平均为零。由平面凸包定理，至多三个登记就能同时配平两项。取 $M=1/2$，$64x=(3,-1,-1,-1)$，$64y=(1,2,-2,-1)$，八个概率全为正，四条偏差向量的任意一对都不共线。这时至少需要三个登记，权重 $(4,5,7,0)/16$ 精确配平。 [联合均值的锐界及三登记见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310247896)
-
-保留登记编号并记录有向标量的四类频率，还可以从[三个登记恢复模 $16$ 的门址分布](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-signed-residue-law)。
+[有向标量与平方保真度的联合登记](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-native-joint-registration-averaging-details)
 
 ## 累积误差与路径用时
 
