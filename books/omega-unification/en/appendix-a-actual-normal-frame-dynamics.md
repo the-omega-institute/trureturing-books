@@ -117,3 +117,32 @@ Write $M=1/10$ for the first-order actual meridional displacement divided by $\e
 In the static product spacetime with light speed one, traverse both routes at the same constant arclength speed $0<v_0<1$. Their coordinate and proper durations agree since their actual lengths agree. Their normal endpoint clocks agree as well. The antisymmetric transverse analyzer from the round normal sphere can be used in their common ambient tangent frame. It vanishes on the one-join route, while its magnitude on the three-leg route is $|\det(N_A,N_B,N_C,N_D)|/(2\sin d)>0$, where $d=\arccos w$. The three residual normal directions give a nonzero determinant. The clock and duration equalities therefore leave a measurable difference of actual transport. [Transverse triangle and three-leg analyzer](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
 
 If the positive classical RH zero has ordinate $\gamma$, the Cayley overlap $w_\gamma$ can be imposed exactly for all sufficiently large $\gamma$. The product of the three leg cosines decreases continuously from one on a small positive interval. Choosing the unique $\epsilon$ at $w=w_\gamma$ gives the scale of order $\gamma^{-1}$ and the transverse analyzer of order $\gamma^{-2}$. This uses the zero ordinate as the input to the specified calibration. [Frozen classical RH statement](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+### A near-waist threshold for equal travel times {#ou-body-equal-speed-threshold}
+
+`ARGUED` In the three-leg construction let the normal angles be $X\epsilon/r_0,\sqrt2M\epsilon,Y\epsilon/r_0$, where $M,X,Y>0$. The three actual lengths divided by $\epsilon$ tend to $X,M,Y$. For a competing one-join route using two shortest normal arcs, an actual right join and a normal right join require one angular tangent at the join. If the route has the same actual length, its intermediate point and both arcs stay within $O(\epsilon)$ of the waist. In the tangent-plane limit, write $U=\sqrt{X^2+Y^2}$ for the overall angular displacement in actual length units. The angular leg has length $x\in[0,U]$, and the right condition fixes the other leg length to $\sqrt{M^2+U^2-x^2}$. This follows by resolving the angular displacement into its two orthogonal components.
+
+The largest one-join length in this limit is $\sqrt{2(M^2+U^2)}$ for $M\le U$, and $M+U$ for $M>U$. In the first case, subtracting $(M+X+Y)^2$ from the square of the maximum gives $(M-X-Y)^2-4XY$. Thus the ideal one-join lengths straddle the three-leg length when $M<(\sqrt X-\sqrt Y)^2$. The explicit angular family above and continuity then give an actual match for every sufficiently small $\epsilon>0$. When $M>(\sqrt X-\sqrt Y)^2$, the tangent maximum is strictly smaller than the three-leg length. The first-order inverse-Gauss length expansion is uniform for corners within $O(\epsilon)$, so an actual match is impossible for all sufficiently small $\epsilon>0$. This includes $M>U$, because $M+U<M+X+Y$.
+
+At the critical triple $X=4,Y=M=1$, the tangent maximum and the three-leg sum both equal $6$. The next term gives a match even at this boundary. Use local normal coordinates $(u,y)=(N_0,(N_2,N_3))$ near the waist normal $i$. The quadratic part of the inverse-Gauss metric, evaluated on velocity $(\dot u,\dot y)$, is
+$$
+g_2=\tfrac12u^2\dot u^2-\tfrac{r_0}{2}u^2|\dot y|^2
+    +2r_0^2u(y\cdot\dot y)\dot u+r_0^2(y\cdot\dot y)^2 .
+$$
+Indeed $\lambda=\arcsin u$, the component of the unit angular direction in the $j,k$ plane is $y/\sqrt{1-u^2}$, and the radius is $(\sqrt{2(1-u^2)}-1)/2$. Let $g_0$ be the constant metric part. For two endpoint coordinates $\epsilon z_i+\epsilon^3 z_{i,3}+O(\epsilon^5)$, write $d=z_2-z_1$, $d_3=z_{2,3}-z_{1,3}$. The coefficient of $\epsilon^3$ in the actual length is
+$$
+\frac{g_0(d,d_3)+\tfrac12\int_0^1g_2(z_1+td;d,d)\,dt}{\sqrt{g_0(d,d)}}.
+$$
+The sine interpolation moves the local normal coordinates by a cubic correction to their straight interpolation. Its velocity contributes only the displayed endpoint term because the leading velocity is constant.
+
+For the alternative one-join route use the preceding exact corner formula with $E=((12+2\sqrt2)/17)j+((-3+8\sqrt2)/17)E_k$, where $E_k=(0,-N_{D,3}/f,0,N_{D,1}/f)$. This is angular at $N_D$ and gives $x=3$ in the tangent limit. Expanding the four endpoints and that corner to third order in the length formula gives the cubic coefficients $-5(1+\sqrt2)/4$ for the three-leg sum and $1037/36+223\sqrt2/12$ for the one-join sum. The latter exceeds the former by $541/18+119\sqrt2/6$. An angular setting below the tangent maximum yields a smaller actual length for small $\epsilon$. Continuity gives an exact match at this critical triple as well.
+
+### Rational normal registration while matching lengths {#ou-body-rational-corner-registration}
+
+`ARGUED` The corner family has a rational projective formula. Take rational lifts $A=(a_0,a)$ and $D=(d_0,d)$ of the endpoint normals, with imaginary vectors $a,d$. Choose a nonzero rational angular vector $e$ with $d\cdot e=0$. Put $B=a\cdot d$, $P=a\cdot e$, $T=e\cdot e$, $U_d=d\cdot d$, and $H=B^2T+P^2U_d$. In the small-angle matching region take $B,P>0$. A lift of the angular-final-leg corner is
+$$
+K=(d_0H,\ B^2T d+B P U_d e).
+$$
+In fact $A\cdot K=H(A\cdot D)$ and $K\cdot K=H(K\cdot D)$. These identities give $(A\cdot K)(K\cdot D)=(A\cdot D)(K\cdot K)$ and $d_0(K\cdot K)=K_0(K\cdot D)$. After normalization the first is the exact normal right-join and clock equality. The second makes the final leg angular at the corner, so the actual right join survives inverse Gauss.
+
+The same formula applies with a real angular vector and agrees with the preceding positive small-angle corner. Since the strict length bracket is open, the three-leg construction can first use rational unit normals by choosing rational sine–cosine pairs for the outer angles and half the central angle. The actual length match then has some real angular direction with positive $P$. In a rational basis of $d^\perp$, approximate its slope by rational fractions of denominator $q$. A continued-fraction subsequence gives slope error $O(q^{-2})$ when the slope is irrational. The formula for $K$ is homogeneous of degree two in $e$. Clearing the fixed endpoint denominators yields an integer lift of height $O(q^2)$ on the subsequence. Smoothness of the short actual arclengths gives mismatch $O(q^{-2})$, while every rational normal corner preserves the two right-join conditions and the common normal clock exactly.
