@@ -539,6 +539,18 @@ T_{j+1}=\left(\cos(\lambda h_*)-\frac{\sin(\lambda h_*)}{\sin h_*}\operatorname{
 $$
 At $256$-bit interval precision, $4(\operatorname{Re}T_{10})^2-1$ lies in $(2.87150303,2.87150305)$ at $\lambda=1/4$ and in $(2.87212506,2.87212509)$ at $\lambda=3/4$. The intervals are disjoint. Together with the proof at all steps below $h_*$, this makes $h_*$ the smallest equal leg length at which any closed loop of the 64 gates on the signed unit sphere distinguishes at least one complementary pair by its total rotation angle. Both the allowed routes and the specified observable enter this minimum.
 
+The same word at the critical step distinguishes every distinct interior complementary pair. Put $h=h_*$, $C=\cos h$, and reparametrize $0\le\lambda\le1$ by
+$$
+z=\frac{\sin(\lambda h)}{\sin(\lambda h)+\sin((1-\lambda)h)},\qquad y=z(1-z).
+$$
+The denominator is positive and the numerator after differentiation is $h\sin h>0$. Thus $z$ increases strictly from zero to one, and exchanging parameters sends $z$ to $1-z$. The preceding leg rotor can also be written as $(1-(1-C)z-z\operatorname{Im}w_j)/N$, where $N^2=1-2(1-C)y$. Let $P(z)$ be the real part of the product of the ten numerators in the given order of composition. Multiplication along the word in $\mathbb Q(\sqrt2)[z]$ and antisymmetry of $P(z)-P(1-z)$ give
+$$
+P(z)-P(1-z)=y^2(1-2z)
+\left(\frac{-17+12\sqrt2}{8}+\frac{181-128\sqrt2}{8}y+
+\frac{-1731+1224\sqrt2}{32}y^2\right).
+$$
+All three coefficients in parentheses are strictly negative, as follows by squaring the positive quantities being compared. To pass from rotor real parts to principal frame angles, their signs also matter. The total rotor is $1$ at $\lambda=0$, and at $\lambda=1$ the leg product telescopes to $1$. The spherical distance of the product from these endpoint rotors is at most $10\lambda h$ and $10(1-\lambda)h$, respectively. Each factor differs from the corresponding endpoint factor by at most the parameter change times $h$, and multiplication on either side is isometric. Thus the rotor lies within $5h<\pi/2$ of $1$ and has positive real part throughout. The normalizing denominator $N^{10}$ is common. For every $0<\lambda<1$ with $\lambda\ne1/2$ the two principal frame angles differ. The same word attains the smallest distinguishing step for each such pair.
+
 ## 3.4.1.1.7.5 When does linearization amplify an error? {#clock-ou-native-word-error-transport}
 
 `ARGUED` On two inputs to the same native word, multiplication by the left and right unit rotors preserves the real inner product exactly. Both spherical distance and projective distance after sign identification are therefore preserved. If a new error enters each diagonal instruction in the preceding experiment, the outcome depends on correlations. Let $G_j$ be the intended spatial rotation and execute $\exp(\epsilon[Z_j]_\times)G_j$, where $[z]_\times v=z\times v$. Write $P=G_m\cdots G_1$ for the intended product and $\widehat P$ for the realized product. For fixed word length and bounded perturbations, transport each error direction to the terminal frame by the rest of the program to obtain
