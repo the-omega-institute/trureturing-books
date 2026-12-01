@@ -303,6 +303,57 @@ $$
 
 For a single estimate under absolute error, the interval midpoint $1/2$ attains the smallest worst-case error $\cos(\beta/2)/2$. Opposite base directions determine the score $1/2$. Identical directions allow every score from zero to one. If a separate calibration establishes $\langle p,q\rangle\ge m\ge0$, put $M=\cos(\beta/2)\ge m$. The endpoints then become $(1+m)/2,(1+M)/2$ and the smallest worst-case error falls to $(M-m)/4$. For nearby preparations this identifies the additional information needed to obtain a correspondingly small error from one direction: proximity of the signed lifts must also be established.
 
+### Which seeds let a bilateral gate continue along the same oriented great circle? {#ou-bilateral-gate-continuation-fibers}
+
+`ARGUED` Write the eight signed body diagonals as unit imaginary quaternions $u_a=(\pm i\pm j\pm k)/\sqrt3$. With $\alpha=\pi/3$, the normalized trigram factor is $r_a=e^{\alpha u_a}=(1+\sqrt3\,u_a)/2$. Starting at any unit seed $X\in S^3$, traverse the two factors of the gate as oriented great-circle arcs. Put $P=r_aX$, $u=\bar X u_aX$ and $v=-u_b$. The first leg is $Xe^{tu}$ and the second is $Pe^{tv}$, each for $0\le t\le\alpha$, ending at $Q=r_aX\bar r_b$. These lengths come from the product factorization. A compiled gate clock or a planar S-arc would require a separate calibration. [Bilateral gates in §15.5.3](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)
+
+At $P$ the incoming and outgoing unit velocities are $Pu$ and $Pv$. The turn angle $\theta\in[0,\pi]$ therefore satisfies $\cos\theta=\zeta=u\cdot v=u_a\cdot H_v(X)$, where $H_v(X)=Xv\bar X$. Extending the first leg another $\alpha$ gives the heap continuation $Q_*=P\bar XP=r_a^2X$. With the seed and the continuation as respective references, the real parts of $\bar XQ=e^{\alpha u}e^{\alpha v}$ and $\bar Q_*Q=e^{-\alpha u}e^{\alpha v}$ give the signed overlaps
+
+$$
+s=\langle X,Q\rangle=\frac{1-3\zeta}{4},\qquad
+s_*=\langle Q_*,Q\rangle=\frac{1+3\zeta}{4}.
+$$
+
+The signed AXIOM-Ω scores for the two references are $(1+s)/2$ and $(1+s_*)/2$. Squaring the overlaps gives the projective fidelities. Their difference determines the turn angle in the round metric.
+
+$$
+F=\kappa(X,Q)=\frac{(1-3\zeta)^2}{16},\qquad
+F_*=\kappa(Q_*,Q)=\frac{(1+3\zeta)^2}{16},\qquad
+\theta=\arccos\!\left(\tfrac43(F_*-F)\right).
+$$
+
+With absolute fidelity errors at most $\epsilon,\epsilon_*$ respectively, the estimate $\hat\zeta=\tfrac43(\hat F_*-\hat F)$ has absolute error at most $\Delta=\tfrac43(\epsilon+\epsilon_*)$. Applying arccosine to the right and left endpoints of $[\hat\zeta-\Delta,\hat\zeta+\Delta]\cap[-1,1]$ gives lower and upper bounds on the turn. Same-oriented continuation occurs exactly at $\zeta=1$, where $Q=Q_*$ and $s=-1/2$. The endpoint is orthogonal to the seed exactly at $\zeta=1/3$, a turn of $\arccos(1/3)$. At $X=1$ we have $\zeta=2d_H(a,b)/3-1$, so the two conditions select the $8$ gates with $d_H=3$ and the $24$ with $d_H=2$, respectively.
+
+Conjugating the right factor selects the source axis $v=-u_b$, so the height read along the original axis is $u_a\cdot H_{u_b}(X)=-\zeta$. For example, take $u_a=v=(i+j+k)/\sqrt3$. The seeds $1$ and $i$ have the same fixed-axis reading $H_i(X)=i$. Conjugation by $i$ reverses $j,k$, so the two values of $\zeta$ are $1,-1/3$. Both seeds give $F=1/4$. Their signed overlaps $s$ are $-1/2,+1/2$ and their continuation fidelities $F_*$ are $1,0$.
+
+Choose unit quaternions $A,B$ with $u_a=Ai\bar A$ and $v=Bi\bar B$. Writing $Y=\bar AXB=y_0+y_1i+y_2j+y_3k$ gives $\zeta=i\cdot(Yi\bar Y)=y_0^2+y_1^2-y_2^2-y_3^2$. In these coordinates the plane weights $\kappa_+(Y),\kappa_-(Y)$ of §15.5.3 are the squared radii. They determine the preimage of each latitude.
+
+$$
+y_0^2+y_1^2=(1+\zeta)/2,\qquad y_2^2+y_3^2=(1-\zeta)/2.
+$$
+
+For $-1<\zeta<1$ the preimage is a product of circles. Zero seed overlap gives the torus with radii $(\sqrt{2/3},\sqrt{1/3})$. Orthogonal leg tangents give $\zeta=0$, the equal-radius Clifford torus. At the poles $\zeta=\pm1$ the products reduce to the two Hopf core circles. The positive pole gives continuation and the negative pole gives retracing. The level $F=1/4$ comprises the continuation circle and the torus with radii interchanged, $(\sqrt{1/3},\sqrt{2/3})$.
+
+Fix the gate and draw $X$ from normalized Haar measure. Rotation invariance makes $H_v(X)$ uniform on the unit two-sphere. A strip of height $d\zeta$ has area $2\pi\,d\zeta$, so $\zeta$ is uniform on $[-1,1]$ and $s$ on $[-1/2,1]$. For $F=t$, the roots $s=\pm\sqrt t$ that lie in this interval give $\zeta=(1\mp4\sqrt t)/3$, respectively. For $t\ge0$, the CDF is the length of its intersection with $[-\sqrt t,\sqrt t]$ divided by $3/2$. Hence
+
+$$
+\Pr(F\le t)=
+\begin{cases}
+0 & t<0,\\
+4\sqrt t/3 & 0\le t\le 1/4,\\
+(1+2\sqrt t)/3 & 1/4<t<1,\\
+1 & t\ge1.
+\end{cases}
+$$
+
+The roots coincide at $t=0$. At $t=1/4$ the negative root reaches $-1/2$. Beyond that point only the positive root survives, reaching $1$ at $t=1$. This law assumes Haar seeds. Sampling seeds from Riemann zeros would require its own distributional argument.
+
+Across the $64$ gates, continuation requires $H_v(X)=u_a$. Given one solution $X_0$, the solutions form the great circle $X_0e^{tv}$ because the unit quaternions commuting with $v$ are precisely $e^{tv}$. Simultaneously reversing source and target gives two gate labels on the same circle. Choose one orientation on each of the four source diagonals. Each source axis defines its own Hopf fibration, in which the eight signed targets select eight disjoint fibers. If fibers from different families meet at $X$, their tangent lines $\mathbb R Xv$ and $\mathbb R Xv'$ make angle $\arccos(1/3)$. Thus all $32$ circles are distinct.
+
+A meeting specifies the images of two nonparallel signed axes. Those axes and their cross product determine a proper rotation uniquely from their images, so distinct circles meet in at most one projective point. For each dot product $+1/3$ or $-1/3$ there are $8\cdot3=24$ ordered pairs of signed diagonals. The $3!\,2^2=24$ proper signed coordinate permutations of the cube act freely on each set, since a rotation fixing a pair is the identity. The action is therefore transitive. Every compatible pair of axis correspondences is realized by exactly one cube rotation.
+
+Conversely, each cube rotation selects one target for each of the four source axes, so four circles pass through it. Conjugation sends $X$ and $-X$ to the same rotation, and these are its two lifts. The $24$ projective nodes thus lift to $48$ signed seeds on $S^3$. Transitivity on the eight signed diagonals gives $24/8=3$ projective nodes (six signed points) per circle. Each node contributes three other circles, all distinct across the three nodes. Each circle meets nine others, giving $32\cdot9/2=144$ intersecting pairs. A seed off the circles, on just one circle, or at a node admits $0,2,8$ same-oriented gate labels, respectively.
+
 ### Can dot products from several axes recover the sign? {#ou-fiber-scalar-triad}
 
 `ARGUED` Let two preparations rotate identical sets of reference needles. Each needle reports only the dot product $d_n=H_n(p)\cdot H_n(q)$ of its two final directions. Write the relative spinor as $\bar p q=w+v$ with imaginary part $v$. Quaternion conjugation gives $d_n=2w^2-1+2(v\cdot n)^2$. For two orthogonal needles $i,j$, put $A=(1+d_i)/2,\ B=(1+d_j)/2$. The attainable values of $t=w^2$ fill precisely
