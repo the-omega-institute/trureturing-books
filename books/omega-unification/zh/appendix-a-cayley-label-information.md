@@ -349,7 +349,7 @@ $$
 
 ### 哪些素数幂能校准等时两路的正向窗口？ {#ou-native-right-window-prime-calibration}
 
-`MODEL` 在中心泊松半宽 $\eta=1/2$ 下，[正向窗口](#ou-native-right-rare-sign-window)报告 $J=\mathbf1_I(\Gamma)$，其中 $I=[a/t,b/t]$、$a=\pi/4$、$b=3\pi/4$、$t=g\Phi_n>0$。可在总体上测量命中率 $p=\mathbb EJ$ 与带符号的矩 $m=\mathbb E[J\sin(t\Gamma)]$。按正向参考制备，对 $JY$ 取样本均值即可估计后者。冻结的经典 RH 定理给出显式公式所用的临界线纵标。[临界线定理](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) · [中心余弦均值的有限素数幂公式](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-spectral-clock-corners)
+`MODEL` 在中心泊松半宽 $\eta=1/2$ 下，[正向窗口](#ou-native-right-rare-sign-window)报告 $J=\mathbf1_I(\Gamma)$，其中 $I=[a/t,b/t]$、$a=\pi/4$、$b=3\pi/4$、$t=g\Phi_n>0$。可在总体上测量命中率 $p=\mathbb EJ$ 与带符号的矩 $m=\mathbb E[J\sin(t\Gamma)]$。按正向参考制备，对 $JY$ 取样本均值即可估计后者。由冻结的经典 RH 定理 [@thm-ou-ch03-imported-rh]，显式公式中的每个非平凡零点都可写为 $\rho=1/2+i\gamma$。[中心余弦均值的有限素数幂公式](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-spectral-clock-corners)
 
 `ARGUED` 固定角频宽 $B>0$。用单位质量核 $K_B(u)=3B\operatorname{sinc}^4(Bu/4)/(8\pi)$ 平滑示性函数，令 $S=K_B*\mathbf1_I$，其中 $\operatorname{sinc}v=\sin(v)/v$ 在零处取连续延拓。两个平滑读数 $p_B=\mathbb E S(\Gamma)$ 与 $m_B=\mathbb E[S(\Gamma)\sin(t\Gamma)]$ 满足
 $$
