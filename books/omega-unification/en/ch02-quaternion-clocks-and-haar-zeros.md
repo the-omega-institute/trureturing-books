@@ -209,6 +209,22 @@ The **signed** pair $(x,z)$ determines the entire word. Its least common denomin
 
 If the detector identifies $(x,z)$ with $(-x,-z)$ but retains both magnitudes and their relative sign, it leaves exactly two possible reduced words for every nonempty input. The half-turn about $j$ fixes the preparation and interchanges each generator with its inverse under conjugation. It sends the output to $(-x,y,-z)$ and preserves the order of the letters. At least one of $x,z$ is nonzero, so both signed reports occur and their decoded words are distinct. The empty word gives the single report $(0,0)$.
 
+### Can one signed scalar recover the loop word? {#ou-norm17-single-scalar-code}
+
+`MODEL` For the oriented preparation $R_Wj=(x,y,z)$ above, use the calibrated linear reading $s_\lambda=x+\lambda z$. Since $x,z$ are rational, the fixed slope $\lambda=\sqrt2$ maps distinct signed coordinate pairs to distinct scalars. The two-coordinate decoder therefore identifies every finite reduced word from this exact real reading. A magnitude-only instrument loses traversal direction. For example, the forward and inverse single loops about $i$ both have $x=0$ and give $z=\pm8/17$. [Discrimination by two coordinates](#ou-norm17-coordinate-clock-and-word)
+
+`ARGUED` Fix a depth bound $d\ge1$ and set $H=17^d$. After multiplication by $17$, each one-loop rotation matrix has off-diagonal entries $0$ or $\pm8$. Starting at $j$, induction shows that $U=Hx/8$ and $V=Hz/8$ are integers. For distinct pairs let $m,n$ be the differences of these two integers. Their algebraic norm $m^2-2n^2$ is a nonzero integer. A chord of the unit disk has length at most $2$, giving $|m-\sqrt2n|\le\sqrt3 H/4$. The separation of the signed fixed-slope readings therefore satisfies
+$$
+|\Delta s_{\sqrt2}|=\frac8H|m+\sqrt2n|\ge\frac{32}{\sqrt3 H^2}.
+$$
+If the actual slope differs from $\sqrt2$ by at most $\beta$ and the additive readout error is at most $\eta$, the error against the ideal reading is at most $\eta+\beta$ because $|z|\le1$. When their sum is strictly below $16/(\sqrt3 H^2)$, the nearest ideal reading in the finite catalogue recovers the word.
+
+A single rational reading can also be designed for the given depth. Set $K=\lfloor H/8\rfloor$, $M=2K+1=(H+3)/4$ and $\lambda=1/M$. The scaled ideal reading is
+$$
+\frac{HM}{8}s_{1/M}=MU+V,\qquad -K\le V\le K.
+$$
+If the calibration and readout errors at this slope satisfy $\eta+\beta<4/(HM)$, round the scaled reading to an integer $c$. Its residue modulo $M$ in $[-K,K]$ gives $V$, and $(c-V)/M$ gives $U$. For example, at $d=1$ one has $M=5$. The four single loops read $\pm8/17,\pm8/85$, and the empty word reads zero. The forward Euclidean gains for coordinate perturbations are $\sqrt3$ and $\sqrt{1+M^{-2}}$, respectively. The inverse precision depends on the depth. The last bound is a sufficient finite-height contract for direct integer rounding. [AXIOM-Ω finite-height precision contract](https://github.com/the-omega-institute/trureturing-books/blob/412bf0c6be8745920f4dda695df3bff0b45d7461/books/omega-math/en/ch01-axiom-omega-and-cic.md)
+
 ### How do exact frame returns and angular-window returns compare? {#ou-norm-seventeen-random-frame-returns}
 
 `MODEL` Start at the identity frame. At each step choose independently and uniformly one of the two native right-corner loops and its traversal direction, giving spatial rotations $A,A^{-1},B,B^{-1}$. Every loop returns to its base point and costs the same logarithmic clock time $\tau=-4K\log(3/5)$. Let $\alpha_m\in[0,\pi]$ be the principal angle of the net frame after $m$ loops, at time $m\tau$. We measure the return of the frame. [Two native frame loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-corner-haar-gap)
