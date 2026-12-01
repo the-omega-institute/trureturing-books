@@ -211,3 +211,38 @@ $$
 固定小 $\tau>0$，取 $j=\lfloor \tau K\log\Lambda/(2\log2)\rfloor$，则对充分大的 $M$，这些半链长满足严格不等式 $E_s(n)>(b_*-\tau)\log n$。由 Stirling 公式，计数指数至少为 $h_{\rm bin}(\tau\log\Lambda/\log2)/(2\log\Lambda)$，给出所需的 $\Omega_\rho(\tau\log(1/\tau))$。对固定整数 $j\ge0$，同一构造给出常数 $C_\rho$，使每个充分大窗都至少有常数倍 $(\log M)^j$ 个半链长满足 $E_s(n)\ge b_*\log n-j\log2-C_\rho$。固定加性窗的最优多对数幂仍待确定。[@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
 
 :::
+
+::: {.remark #rem-ch39-p2e-tribonacci-strong-modulation-coefficient title="强调制极限下的典型中点熵系数"}
+**手工推导。** 先固定 $0<\rho<1$ 取实际开链的长度极限，得到本节的地址泛函 $e_\rho(\mu)$ 和典型系数 $c(\rho)$，再令 $\rho\downarrow0$。记 $F(\mu)$ 为一个平稳地址步的**子键**为 $B$ 或 $C$ 的概率，$b_*=\log2/\log\Lambda$，$P_*=1-1/(v\cdot w)$，$v\cdot w=2-\beta^{-1}+\beta^{-3}$。则
+
+$$
+-C\rho^2\ \le\ e_\rho(\mu)-b_*F(\mu)
+ \ \le\ C\rho^2\log(1/\rho),\qquad
+c(\rho)-b_*P_*=\Theta\!\bigl(\rho^2\log(1/\rho)\bigr)>0
+$$
+
+对所有充分小的正 $\rho$ 成立，第一个估计对所有平稳测度一致。第二式确定了典型修正的符号与量级。原链在 $\rho=0$ 时的基态选择属于另一个问题。[@rem-ch39-p2e-tribonacci-midpoint-tail-exponents] [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]
+
+记 $h$ 为二元熵，沿用低熵端证明中的 $q,\alpha,a_4$，并记 $a_5=(1+q)/2$。切断的 $A$ 键熵增为零，分割二聚体或 $BAB$ 的外侧 $B$ 键贡献 $\log2$，分割 $BAB$ 的中央 $A$ 键贡献 $H_4=2h((1-a_4)/2)$。对于五站点组分 $BAAB$，低熵端证明的条件熵下界与切出部分的边缘熵上界给出 [@rem-ch39-p2e-tribonacci-midpoint-low-endpoint]
+
+$$
+\begin{aligned}
+2h((1-\alpha)/2)-\log2
+ &\le \Delta S_{B,\;BAAB}\le\log2,\\
+2h((1-\sqrt{a_5^2+\alpha^2})/2)
+ &\le \Delta S_{A,\;BAAB}\le 2h((1-a_5)/2).
+\end{aligned}
+$$
+
+实际的有限链与模型底层的熵相差 $O_\rho(1)$。各层旋转的熵误差绝对值可求和，所以对长度 $K$ 的地址，逐层相加再除以 $K\log\Lambda$，这些误差在固定 $\rho$ 时消失。通过本节的两步连接和对每个地址一致的有限窗近似，可以按任一平稳测度平均上述逐词界。外侧 $B$ 的亏量至多为 $2[\log2-h((1-\alpha)/2)]=\alpha^2+O(\alpha^4)$。所有 $A$ 增量非负，且至多为 $H_4$ 和 $2h((1-a_5)/2)$ 中的较大者。两者均为 $O(\rho^2\log(1/\rho))$，由 $1-a_i=O(\rho^2)$ 和 $h(t)=t\log(1/t)+O(t)$ 得到。这证明第一组一致界。
+
+典型地址测度 $\Pi$ 与 $\rho$ 无关。字母类型的平稳质量为 $v_Xw_X/(v\cdot w)$，其中 $v=(1,\beta^{-1},\beta^{-2})$、$w=(1,\beta-1,\beta^{-1})^{\mathsf T}$。三种类型的未归一化质量之和为 $v\cdot w=1+\beta^{-1}(\beta-1)+\beta^{-3}=2-\beta^{-1}+\beta^{-3}$。因 $v_Aw_A=1$，故 $F(\Pi)=1-1/(v\cdot w)=P_*$。在 $R(A)$ 中选下标 $6$ 恰好切开两个 $C$ 键 $3,9$ 间剩余的 $BAB$ 的中央 $A$。这一事件有固定平稳概率 $p_6=\Pi(X=A,i=6)=1/[\Lambda(v\cdot w)]>0$。展开得 $(1-a_4)/2=\rho^2/16+O(\rho^4)$，从而 $H_4=(\rho^2/4)\log(1/\rho)+O(\rho^2)$。于是
+
+$$
+\bigl(c(\rho)-b_*P_*\bigr)\log\Lambda
+\ \ge\ p_6 H_4-\alpha^2-O(\alpha^4).
+$$
+
+结合一致上界即得典型修正的正号及量级，其精确首项常数仍待确定。
+
+:::
