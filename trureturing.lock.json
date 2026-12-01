@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a93ac745c3afb58d6ec61d9a0a8ba002948f43b7",
-  "pinned_at": "2026-11-30T20:58:55Z",
+  "commit": "32953274aecf7f651daafa63db9d0ed7184fd783",
+  "pinned_at": "2026-12-01T07:48:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1385,6 +1385,19 @@
       "line": 124,
       "signature": "theorem elliptic_hyperbolic_reflection_trichotomy (delta gamma : ℝ) : (Matrix.trace (hyperbolicGenerator delta) = 0 ∧ Matrix.det (hyperbolicGenerator delta) = -(delta ^ 2) ∧ hyperbolicGenerator delta * hyperbolicGenerator delta = !![delta ^ 2, 0; 0, delta ^ 2]) ∧ (Matrix.trace neutralGenerator = 0 ∧ Matrix.det neutralGenerator = 0 ∧ neutralGenerator * neutralGenerator = 0) ∧ (Matrix.trace (ellipticGenerator gamma) = 0 ∧ Matrix.det (ellipticGenerator gamma) = gamma ^ 2 ∧ ellipticGenerator gamma * ellipticGenerator gamma = !![-(gamma ^ 2), 0; 0, -(gamma ^ 2)])"
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.HalfPlanePoissonEnergy.cauchy_poisson_energy",
+      "kind": "theorem",
+      "statement_id": "sha256:9734345b55cf7c27d79b1d1cd695df6733b2f4843617806e1d2403a9eed1e43f",
+      "line": 310,
+      "signature": "theorem cauchy_poisson_energy (a : NNReal) (ha : 0 < a) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f {z : ℂ | 0 < z.im}) (hc : ContinuousOn f {z : ℂ | 0 ≤ z.im}) (hbound : ∀ z : ℂ, 0 ≤ z.im → ‖f z‖ ≤ 1) : (∫ t : ℝ, ‖1 - f (t : ℂ)‖ ^ 2 ∂cauchyMeasure 0 a) = 2 * (1 - (f (I * (a : ℝ))).re) - (∫ t : ℝ, (1 - ‖f (t : ℂ)‖ ^ 2) ∂cauchyMeasure 0 a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/ShiftedPoissonSemigroup.xiReading_eq_zero_iff_nontrivial": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ShiftedPoissonSemigroup",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.ShiftedPoissonSemigroup.xiReading_eq_zero_iff_nontrivial",
@@ -1473,6 +1486,19 @@
       "line": 47,
       "signature": "theorem first_distinguishing_precision (p : Nat) (x y : Int) (hp : p.Prime) (hxy : x ≠ y) : IsLeast {k : Nat | precisionReading p k x ≠ precisionReading p k y} (padicValInt p (x - y) + 1)"
     },
+    "D5/S3/Arith/Congruence/RationalTangentPanel.sharp_panel_size": {
+      "module": "D5/S3/Arith/Congruence/RationalTangentPanel",
+      "name": "D5.S3.Arith.Congruence.RationalTangentPanel.sharp_panel_size",
+      "kind": "theorem",
+      "statement_id": "sha256:909b23460a07bac319fb915600d5676b58dcdfd3eac372222393dde324af9159",
+      "line": 172,
+      "signature": "theorem sharp_panel_size {n : ℕ} (w : Fin n → ℕ) (a b : Fin n → ℤ) (r : ℕ) (hr : 0<r) (circle : ∀ i, (a i)^2+(b i)^2=(r:ℤ)^2) (re : ∑ i, (w i:ℤ)*(harmonic (a i) (b i)).1=0) (im : ∑ i, (w i:ℤ)*(harmonic (a i) (b i)).2=0) : (2304:ℤ) ∣ panelCount w ∧ (let weights : Fin 3 → ℕ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Arith/ExponentExchange/PrefixNormalForm.exists_antitone_exponent_form": {
       "module": "D5/S3/Arith/ExponentExchange/PrefixNormalForm",
       "name": "D5.S3.Arith.ExponentExchange.PrefixNormalForm.exists_antitone_exponent_form",
@@ -1547,7 +1573,7 @@
       "name": "D5.S3.Arith.Robin.CompleteMertensPeak.U",
       "kind": "def",
       "statement_id": "sha256:fa04d2b70636efd7884eeb9bbe14346e9ffe934b308b2d38aad941b1cb4e9f08",
-      "line": 43,
+      "line": 53,
       "signature": "def U (t : ℝ) : ℝ"
     },
     "D5/S3/Arith/Robin/CompleteMertensPeak.finite_mertens_peak_of_signed_endpoint": {
@@ -1555,7 +1581,7 @@
       "name": "D5.S3.Arith.Robin.CompleteMertensPeak.finite_mertens_peak_of_signed_endpoint",
       "kind": "theorem",
       "statement_id": "sha256:fa04d2b70636efd7884eeb9bbe14346e9ffe934b308b2d38aad941b1cb4e9f08",
-      "line": 704,
+      "line": 722,
       "signature": "theorem finite_mertens_peak_of_signed_endpoint (hLay : ∀ t : ℝ, 2 ≤ t → Q t = Chebyshev.psi t / t - (∑ n ∈ Finset.Ioc 0 ⌊t⌋₊, ArithmeticFunction.vonMangoldt n / (n : ℝ)) + log t - 1 - eulerMascheroniConstant) {A B : ℝ} (hA : 10000 ≤ A) (hAB : A ≤ B) (htailLower : -(1 / (2 * sqrt A)) < Q B - (∫ u in Ioi B, psiErrorKernel u * QuotientIntegralBudget.weightEnvelope u) / QuotientIntegralBudget.weightEnvelope B) (hpeak : sqrt A * (4 * (log A) ^ 2 / (1 + log A) + 9) < U A) : ∃ t ∈ Icc A B, let N"
     },
     "D5/S3/Arith/Robin/ElevenSmooth.robin_eleven_smooth": {
@@ -7996,6 +8022,19 @@
       "line": 82,
       "signature": "theorem nonneg_of_discrim_le_zero {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R} (ha : 0 < a) (hd : discrim a b c ≤ 0) (x y : R) : 0 ≤ a * x ^ 2 + b * x * y + c * y ^ 2"
     },
+    "D5/S3/Geometry/AngularReadouts/AngularCollisionThreshold.collision_threshold": {
+      "module": "D5/S3/Geometry/AngularReadouts/AngularCollisionThreshold",
+      "name": "D5.S3.Geometry.AngularReadouts.AngularCollisionThreshold.collision_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:e809c73655db7f08cde2de4be72fd2187fb585914bf9cc0f59cb85bd02e71c27",
+      "line": 69,
+      "signature": "theorem collision_threshold {ι : Type*} (A B : ι → ℝ) (S : ℝ) (hA : ∀ i, 0<A i) (hS : IsLUB (range (fun i => B i/A i)) S) : IsGLB (collisions A B) (angle S) ∧ (∀ i E, E ∈ Icc 0 π → (reading (A i) (B i) E < cos E ↔ E < angle (B i/A i)) ∧ (reading (A i) (B i) E = cos E ↔ E = angle (B i/A i))) ∧ (∀ i, reading (A i) (B i) (angle S) = cos (angle S) ↔ B i/A i=S) ∧ ((¬∃ i, B i/A i=S) → (∀ i, reading (A i) (B i) (angle S) < cos (angle S)) ∧ ∀ ε>0, ∃ E ∈ collisions A B, angle S<E ∧ E<angle S+ε) ∧ (0<S → angle S=arctan (1/S))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/BooleanRotationCodebook.finite_codebook_lower_bound": {
       "module": "D5/S3/Geometry/BooleanRotationCodebook",
       "name": "D5.S3.Geometry.BooleanRotationCodebook.finite_codebook_lower_bound",
@@ -13852,6 +13891,19 @@
       "line": 35,
       "signature": "theorem result (m : ℕ) (L : Fin m → ℝ) (hL : ∀ i, 0 ≤ L i) (hbal : ∀ i, 2 * L i ≤ ∑ j, L j) : ∃ v : Fin m → ℂ, (∀ i, ‖v i‖ = L i) ∧ ∑ i, v i = 0"
     },
+    "D5/S3/Geometry/ProjectionRange/TwoVectorWidth.two_vector_width": {
+      "module": "D5/S3/Geometry/ProjectionRange/TwoVectorWidth",
+      "name": "D5.S3.Geometry.ProjectionRange.TwoVectorWidth.two_vector_width",
+      "kind": "theorem",
+      "statement_id": "sha256:1d7f3bf1b5c186ba023ad12d4ad2638649d71b87b486d8e924c36166e825f2f8",
+      "line": 140,
+      "signature": "theorem two_vector_width (u v : E) : let width",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Rauzy/TribonacciInterior.rauzyFractal_interior_nonempty": {
       "module": "D5/S3/Geometry/Rauzy/TribonacciInterior",
       "name": "D5.S3.Geometry.Rauzy.TribonacciInterior.rauzyFractal_interior_nonempty",
@@ -14556,6 +14608,19 @@
       "line": 54,
       "signature": "theorem quadratic_closure_iff (P L : E →ₗ[ℝ] E) (B : E →ₗ[ℝ] E →ₗ[ℝ] E) (hP : ∀ x, P (P x) = P x) : (∃ f : E → E, ∀ x, P (vectorField L B x) = f (P x)) ↔ (∀ b, P b = 0 → P (L b) = 0) ∧ (∀ b, P b = 0 → P (B b b) = 0) ∧ (∀ a b, P a = a → P b = 0 → P (B a b + B b a) = 0)"
     },
+    "D5/S3/Observer/Tomography/AdaptiveQuarterObserver.trace_identifies": {
+      "module": "D5/S3/Observer/Tomography/AdaptiveQuarterObserver",
+      "name": "D5.S3.Observer.Tomography.AdaptiveQuarterObserver.trace_identifies",
+      "kind": "theorem",
+      "statement_id": "sha256:b2ebc1082dae17056b63a9b436ff845fb4d750a4ffacb26cdf4406283af37daf",
+      "line": 113,
+      "signature": "theorem trace_identifies (x y z w c s c' s' : K) (h : Trace x y z w c s) (h' : Trace x y z w c' s') : c=c' ∧ s=s'",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Observer/Tomography/FiniteRankConcentrationModeBound.finite_rank_concentration_mode_bound": {
       "module": "D5/S3/Observer/Tomography/FiniteRankConcentrationModeBound",
       "name": "D5.S3.Observer.Tomography.FiniteRankConcentrationModeBound.finite_rank_concentration_mode_bound",
@@ -14762,41 +14827,52 @@
       "module": "D5/S3/PrimeForms/Crossing/CrossingNormForm",
       "name": "D5.S3.PrimeForms.Crossing.CrossingNormForm.Qform",
       "kind": "def",
-      "statement_id": "sha256:d56f376192e4a6271921a68c667dbf2fd4cc76722878a78450bb3efc937225a7",
-      "line": 15,
-      "signature": "def Qform (t P Q : ℤ) : ℤ"
+      "statement_id": "sha256:b6dd3ca81b329df73281e65f85b1091d5f1122d682229984e69071d9ff8b62b4",
+      "line": 20,
+      "signature": "def Qform (t p q : Int) : Int",
+      "axioms": []
     },
     "D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_discriminant": {
       "module": "D5/S3/PrimeForms/Crossing/CrossingNormForm",
       "name": "D5.S3.PrimeForms.Crossing.CrossingNormForm.Qform_discriminant",
       "kind": "theorem",
-      "statement_id": "sha256:d56f376192e4a6271921a68c667dbf2fd4cc76722878a78450bb3efc937225a7",
-      "line": 28,
-      "signature": "theorem Qform_discriminant (t : ℤ) : (2 * t + 1) ^ 2 - 4 * (t ^ 2 + t + 1) = -3"
+      "statement_id": "sha256:b6dd3ca81b329df73281e65f85b1091d5f1122d682229984e69071d9ff8b62b4",
+      "line": 52,
+      "signature": "theorem Qform_discriminant (t : Int) : Eq (formDiscriminant (mixedMagnitude t) (lastCoefficient t)) eisensteinDiscriminant",
+      "axioms": [
+        "propext"
+      ]
     },
     "D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_eq_eisNorm": {
       "module": "D5/S3/PrimeForms/Crossing/CrossingNormForm",
       "name": "D5.S3.PrimeForms.Crossing.CrossingNormForm.Qform_eq_eisNorm",
       "kind": "theorem",
-      "statement_id": "sha256:d56f376192e4a6271921a68c667dbf2fd4cc76722878a78450bb3efc937225a7",
-      "line": 22,
-      "signature": "theorem Qform_eq_eisNorm (t P Q : ℤ) : Qform t P Q = eisNorm (P - (t + 1) * Q) Q"
+      "statement_id": "sha256:b6dd3ca81b329df73281e65f85b1091d5f1122d682229984e69071d9ff8b62b4",
+      "line": 28,
+      "signature": "theorem Qform_eq_eisNorm (t p q : Int) : Eq (Qform t p q) (eisNorm (shear t p q) q)",
+      "axioms": [
+        "propext"
+      ]
     },
     "D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_range_eq_eisNorm": {
       "module": "D5/S3/PrimeForms/Crossing/CrossingNormForm",
       "name": "D5.S3.PrimeForms.Crossing.CrossingNormForm.Qform_range_eq_eisNorm",
       "kind": "theorem",
-      "statement_id": "sha256:d56f376192e4a6271921a68c667dbf2fd4cc76722878a78450bb3efc937225a7",
-      "line": 36,
-      "signature": "theorem Qform_range_eq_eisNorm (t : ℤ) : Set.range (fun p : ℤ × ℤ => Qform t p.1 p.2) = Set.range (fun p : ℤ × ℤ => eisNorm p.1 p.2)"
+      "statement_id": "sha256:b6dd3ca81b329df73281e65f85b1091d5f1122d682229984e69071d9ff8b62b4",
+      "line": 65,
+      "signature": "theorem Qform_range_eq_eisNorm (t n : Int) : Omega.Iff (Omega.Exists (fun p : Int => Omega.Exists (fun q : Int => Eq (Qform t p q) n))) (Omega.Exists (fun x : Int => Omega.Exists (fun y : Int => Eq (eisNorm x y) n)))",
+      "axioms": [
+        "propext"
+      ]
     },
     "D5/S3/PrimeForms/Crossing/CrossingNormForm.eisNorm": {
       "module": "D5/S3/PrimeForms/Crossing/CrossingNormForm",
       "name": "D5.S3.PrimeForms.Crossing.CrossingNormForm.eisNorm",
       "kind": "def",
-      "statement_id": "sha256:d56f376192e4a6271921a68c667dbf2fd4cc76722878a78450bb3efc937225a7",
+      "statement_id": "sha256:b6dd3ca81b329df73281e65f85b1091d5f1122d682229984e69071d9ff8b62b4",
       "line": 18,
-      "signature": "def eisNorm (x y : ℤ) : ℤ"
+      "signature": "def eisNorm (x y : Int) : Int",
+      "axioms": []
     },
     "D5/S3/PrimeForms/GaussianIntegers/GaussianIntegerNorm.gaussian_integer_mul_conj_eq_sq_add_sq": {
       "module": "D5/S3/PrimeForms/GaussianIntegers/GaussianIntegerNorm",
@@ -31542,7 +31618,7 @@
       "name": "D5.S3.Weil.ZeroData.ActualReciprocalSquareBounds.actual_complex_pairWeight_hasSum",
       "kind": "theorem",
       "statement_id": "sha256:1c3416ed0d204411540d4b911935ddc310a3a8647f468d22d94a4f6b2696a5b1",
-      "line": 146,
+      "line": 148,
       "signature": "theorem actual_complex_pairWeight_hasSum : HasSum (fun n : ℕ => (actualData.multiplicity n : ℂ) * (1 / (actualData.zero n * (1 - actualData.zero n)))) (firstLiMass : ℂ)"
     },
     "D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_height_gt_ten": {
@@ -31550,7 +31626,7 @@
       "name": "D5.S3.Weil.ZeroData.ActualReciprocalSquareBounds.actual_height_gt_ten",
       "kind": "theorem",
       "statement_id": "sha256:1c3416ed0d204411540d4b911935ddc310a3a8647f468d22d94a4f6b2696a5b1",
-      "line": 789,
+      "line": 796,
       "signature": "theorem actual_height_gt_ten (rho : ℂ) (hrho : IsNontrivialZero rho) : 10 < |rho.im|"
     },
     "D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one": {
@@ -31558,7 +31634,7 @@
       "name": "D5.S3.Weil.ZeroData.ActualReciprocalSquareBounds.firstLiMass_lt_one",
       "kind": "theorem",
       "statement_id": "sha256:1c3416ed0d204411540d4b911935ddc310a3a8647f468d22d94a4f6b2696a5b1",
-      "line": 130,
+      "line": 132,
       "signature": "theorem firstLiMass_lt_one : firstLiMass < 1"
     },
     "D5/S3/Weil/ZeroData/CumulativeRvmError.cumulative_rvm_error": {
