@@ -434,6 +434,18 @@ The four directions on the positive branch form the rectangle above. The four pr
 
 `MODEL` Measure the signed components of both rotated body axes along the oriented laboratory axis $k$. The magnitude of $(H_i)_k$ is either $bA$ or $A$, which identifies the branch, and its sign gives $-t$. The sign of $(H_j)_k$ gives $s$. For the rational $Q=13$ preparation above, $(a,b,A,D)=(60,780,899,451)/901$. Reversing the sign of $z$ alone switches rows. Using the calibrated signed return on a fresh copy for each labeled native address, the reconstruction below gives these components as $8\,\operatorname{mean}_{\ell,r} b_{\ell r}\ell_k r_i$ and $8\,\operatorname{mean}_{\ell,r} b_{\ell r}\ell_k r_j$, respectively. The clocks supply the overlaps, the spatial projections use the specified axes and frame, and a physical measurement requires a calibrated detector response to direction and sign.
 
+`ARGUED` If both component readings have error at most $\varepsilon$ and the clocks $a,b$ are exact, how accurately do the detectors have to be calibrated? The sharp threshold for recovering all eight preparations is
+$$
+r_*=\sqrt{1-b^2}\min\{a,(1-a)/2\}.
+$$
+Every reading with $\varepsilon<r_*$ determines one preparation. At $\varepsilon=r_*$ a reading can fit two. This error is measured on each reconstructed component in the chosen laboratory frame.
+
+On the two branches the absolute second component is respectively $D$ and $aD$. Its magnitude gives the branch when $\varepsilon<(1-a)D/2$. Its sign gives $s$ when $\varepsilon<aD$, and the first component gives $-t$ since its magnitude is at least $bA>aD$. For sharpness, the closest two centres on a single branch have $\ell^\infty$ separation $2aD$, attained by reversing $s$ on the negative branch at fixed $t$. Across the two branches, matching both signs gives coordinate gaps $(1-b)A$ and $(1-a)D$. The latter is larger since $a<b$, and every choice of signs has at least that separation in its second component. The midpoint of a closest pair is consistent with both candidates at half their separation. The limiting ambiguity switches at $a=1/3$ from a sign on the negative branch to the choice of branch.
+
+`CERT` For $Q=13$ the threshold is $27060/811801$ per component.
+
+`ARGUED` For a device that reconstructs components from the 64 labeled returns, a uniform bound $\delta$ on each return gives the sufficient component bound $8\delta$ by the signed averages above.
+
 ### Can three junction readings calibrate a shared spectral gain? {#square-ou-three-prime-gain}
 
 `MODEL` Use the [three rational preparations](#square-ou-rational-clock-ratios) with $Q=13,16,23$, holding their geometry fixed and applying the same positive spectral gain $g$ to each. Let $M_Q(H,g)$ be the mean squared phase distance between the two junctions on a single ordinate drawn uniformly, with multiplicity, from positive zeros through height $H$.
