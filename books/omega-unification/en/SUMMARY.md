@@ -60,6 +60,7 @@
   - [C.6 Zero Real-Part Weights and Phase Cancellation](ch03-s02-real-part-weights-and-phase-cancellation.md)
   - [C.7 Poisson Preparations and Clock Readouts](ch03-s04-poisson-preparations-and-clock-readouts.md)
     - [Finite Signed Hopf Transport from Two Comparisons](ch03-s04-s01-finite-signed-hopf-grid.md)
+    - [C.7.2 Orthogonal Gate Paths and Endpoint Readouts](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md)
   - [C.8 Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md)
   - [C.9 Zero-Spectrum Readouts and Prime Smoothing](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
     - [C.9.7 Clock Calibration from Prime-Power Jumps](ch03-s04-s09-s01-prime-jump-calibration.md)
