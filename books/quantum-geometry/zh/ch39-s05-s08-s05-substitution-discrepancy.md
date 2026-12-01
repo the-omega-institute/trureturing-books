@@ -452,7 +452,36 @@ $$
 2E(m)\ge8k(k+1)-2\varepsilon k^2-O(k).
 $$
 
-对 $M\ge2$，取满足 $H_k\ge M$ 的最小 $k$。于是 $M\le H_k<149M$，并由上面的长度递推知 $\log H_k=8k\log\beta+O(1)$。选 $\varepsilon>0$ 使 $c(8\log\beta)^2<4-\varepsilon$。充分大的 $M$ 下，对上述未被除去的所有 $m\le M$，有 $E(m)\ge(4-\varepsilon)k^2-O(k)\ge c(\log(m+2))^2$。取 $\delta=\min\{1/2,\gamma_\varepsilon/(8\log\beta)\}>0$，异常长度数便为 $O_c(M^{1-\delta})$。这里的随机性仅用于计数块内偏移，得到的是固定实际词的确定长度集合。见 [@prob-ch39-p2e-tribonacci-exact-length-lower-bound]。
+对 $M\ge2$，取满足 $H_k\ge M$ 的最小 $k$。于是 $M\le H_k<149M$，并由上面的长度递推知 $\log H_k=8k\log\beta+O(1)$。选 $\varepsilon>0$ 使 $c(8\log\beta)^2<4-\varepsilon$。充分大的 $M$ 下，对上述未被除去的所有 $m\le M$，有 $E(m)\ge(4-\varepsilon)k^2-O(k)\ge c(\log(m+2))^2$。取 $\delta=\min\{1/2,\gamma_\varepsilon/(8\log\beta)\}>0$，异常长度数便为 $O_c(M^{1-\delta})$。这里的随机性仅用于计数块内偏移，得到的是固定实际词的确定长度集合。
+
+**手工推导。** 在每个充分大的指定长度上，$E(m)$ 都具有平方对数阶。具体地，
+
+$$
+\liminf_{m\to\infty}\frac{E(m)}{(\log(m+2))^2}
+ \ \ge\ \frac{1}{48(\log\beta)^2}.
+$$
+
+为把两个区间延长到指定长度并保留电荷差，取两个等长后缀，在两者右侧接上相同的词。令 $\theta=\sigma^{12}$。$\theta(A)$ 与 $\theta(C)$ 的最后十四个字母分别为 $A P_A$ 与 $C P_C$，其中
+
+$$
+P_A=\mathtt{ABACABABACABA},\qquad P_C=\mathtt{ABABACABAABAC}.
+$$
+
+按 $\sigma(A)=AB,\ \sigma(B)=AC,\ \sigma(C)=A$ 替换十二次，每步保留末尾至多十四个字母，即可得到这两个末段。按 $A,B,C$ 排列，两个 $P_X$ 的字母计数都是 $(7,4,2)$。若从左起依次以 $+,-,+,\ldots$ 计数，则 $P_A$ 得 $(7,-4,-2)$，$P_C$ 得 $(3,-2,0)$。
+
+对 $X=A,C$，从空后缀 $V_0^X$ 出发，取 $V_{j+1}^X=V_j^X\theta^j(P_X)$。由 $\theta(X)$ 的末段是 $X P_X$，归纳可知 $V_j^X$ 是 $\theta^j(X)$ 的后缀。两个 $P_X$ 的普通字母计数相同，故 $t_j=|V_j^A|=|V_j^C|$。三个字母的 $\theta^j$ 像长均为奇数，每次追加的词由十三个奇长块组成，因此 $t_j\equiv j\pmod2$。
+
+上文的完整块电荷公式在 $n=3j$ 时给出 $F(\theta^j(Y))=2-(-1)^j d_{3j}(Y)$，其中 $d_{3j}=(0,1,6j+2)$。两行带符号计数之差为 $(4,-2,-2)$，其分量之和为零，与 $d_{3j}$ 的内积为 $-12j-6$。依次拼接奇长块得
+
+$$
+F(\theta^j(P_A))-F(\theta^j(P_C))=(-1)^j(12j+6).
+$$
+
+把词追加到后缀时，此差还要乘 $(-1)^{t_j}=(-1)^j$。从零开始累加 $12j+6$，得 $F(V_j^A)-F(V_j^C)=6j^2$。
+
+给定 $m\ge t_j$，取 $L\ge j$ 使 $|\theta^L(A)|\ge m-t_j$。由于 $\theta(A),\theta(C)$ 的末字母分别为 $A,C$，$\theta^L(X)$ 以 $\theta^j(X)$ 结尾。实际前缀 $\sigma^4(A)=\mathtt{ABACABAABACAB}$ 同时含有 $AA$ 和 $CA$。由 $W=\theta^L(W)$，两个后缀 $V_j^X$ 在 $W$ 中各有一处紧接着 $\theta^L(A)$。在两者右侧各接上该块的前 $m-t_j$ 个字母。追加部分的首项符号相同，故两个长 $m$ 区间的电荷仍相差 $6j^2$，其中至少一个的绝对值达到 $3j^2$ 或更大。
+
+这两个见证也出现在每个足够长的局部窗口内。取使 $|\theta^j(A)|\le m$ 的最大 $j$，在构造中令 $L=j+1$。每个 $\sigma^5(Y)$ 都以 $\sigma^4(A)$ 开头，故 $W=\theta^{j+1}\sigma^5(W)$ 的每个块都含有这两个见证。由长度递推及 $A$ 在每层的像长均为最大，块长至多为 $|\sigma^{12j+17}(A)|\le C_1m$，其中 $C_1$ 是绝对常数。每个长 $\lceil 2C_1m\rceil$ 的区间都含有一个完整块。由 $|\theta^j(A)|\le m<|\theta^{j+1}(A)|$ 得 $j=\log m/(12\log\beta)+O(1)$，从而得到所述下界。前面的几乎处处估计在例外集合之外给出更大的下界系数。[上游问题](https://github.com/the-omega-institute/trureturing/issues/30692)
 
 $m_n$ 是键序列的前缀长度，不能直接等同于前面指定的偶数格点数 $N_j$。
 
@@ -465,6 +494,6 @@ Hermisson 对多字母替代的边缘重整化特征值与无穷动力学指数�
 [@thm-ch39-p2e-tribonacci-prefix-log-refutation] 排除了把该统一对数区段界当作逆矩阵估计前提的路线。[@thm-ch39-p2e-tribonacci-uniform-log-squared] 提供的是实际词上、对起点一致的交替电荷控制；结合前面的有限乘积恒等式，它可作为分析跃迁比值的组合输入。用实际奇数重复窗口估计完整逆矩阵的质量，可得指定前缀的参数一致界 $73728/N_j$。见 [@ex-ch39-p2e-tribonacci-prefix-rate]。对任意起点，双对角逆把谱距离联系到链内从局部偶数键起始的奇长区段的最大带符号交替电荷。对固定 $0<\rho<1$，其锐渐近式表明零能谱距离衰减快于任意反幂。这里允许选择链内区段的长度，而上文的 $E(m)$ 先固定精确长度 $m$。见 [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic]。半填充时，[@rem-ch39-p2e-tribonacci-half-filled-interval] 用交替电荷界控制偶数区间的局部逆矩阵，再估计全链负能投影的空间压缩，得到区间熵的对数平方上界。该链的空间切口与内部窗的关系仍须建立。对每个固定阈值，在 $2n$ 个格点的半填充链中，中点熵超过该阈值的半链长 $n$ 占自然密度一，且对起点一致。每个起点都存在中点熵有界的子序列。[@rem-ch39-p2e-tribonacci-bounded-midpoints] 典型半链长的中点熵为对数阶。[@rem-ch39-p2e-tribonacci-typical-midpoint-order] 典型首项系数见 [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]，其他问题见 [@prob-ch39-p2e-fractal-horizon]。
 :::
 
-::: {.problem #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="实际 Tribonacci 词的逐长度交替电荷下界"}
-对本节的实际 Tribonacci 词 $W$ 和权重 $w$，令 $E(m)=\sup_{s\in\mathbb N}|F(W_{[s,s+m)})|$。是否存在 $c>0$ 与 $m_\ast\in\mathbb N$，使每个 $m\ge m_\ast$ 都满足 $E(m)\ge c(\log(m+2))^2$？上面的幂次节省计数仍允许异常长度集合无限，因而逐长度问题尚未解决。[上游问题](https://github.com/the-omega-institute/trureturing/issues/30692)
+::: {.problem #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="实际 Tribonacci 词逐长度下界的最优系数"}
+$\liminf_{m\to\infty}E(m)/(\log(m+2))^2$ 的确切值是多少？后缀构造给出下界 $1/[48(\log\beta)^2]$，而截止长度内的精确极值给出上极限 $1/[8(\log\beta)^2]$。
 :::
