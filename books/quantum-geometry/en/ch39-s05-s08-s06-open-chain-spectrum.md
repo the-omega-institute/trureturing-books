@@ -301,7 +301,7 @@ All logarithms are natural. Both the error constant and the length threshold can
 $$
 \begin{aligned}
 \bigl|(C^{-1})_{ij}\bigr|
-&=\frac{\prod_{r=j}^{i-1}t_{2r+1}}{\prod_{r=j}^i t_{2r}}\
+&=\frac{\prod_{r=j}^{i-1}t_{2r+1}}{\prod_{r=j}^i t_{2r}}\\
 &=\rho^{-F(W_{[s+2j,s+2i+1)})},
 \qquad 0\le j\le i<N/2.
 \end{aligned}
