@@ -345,14 +345,14 @@ For front and middle insertions, reading $3$ is the state following the first ga
 
 ### Do three matching Hopf readings determine transport on a small arc? {#clock-ou-mirrored-right-arcs}
 
-On the round unit $S^3$, take the short great-circle arc from $1$ to $Q=e^{jc}$ with $0<c<\pi/2$. Its midpoint is $M=e^{jc/2}$. Consider two broken routes with respective midpoints
+`MODEL` On the round unit $S^3$, take the short great-circle arc from $1$ to $Q=e^{jc}$ with $0<c<\pi/2$. Its midpoint is $M=e^{jc/2}$. Consider two broken routes with respective midpoints
 $$
 U_\pm=M e^{\pm i\beta},\qquad \cos h=\sqrt{\cos c},\qquad
 \cos\beta=\frac{\cos h}{\cos(c/2)},\quad 0<\beta<\pi/2 .
 $$
 Both legs of each route have length $h$ because the real inner products of $U_\pm$ with the endpoints equal $\cos h$. Since $\cos c=\cos^2h$, the spherical cosine law makes each corner a right angle. The Hopf readout $H(q)=qi\bar q$ gives $H(U_+)=H(M)=H(U_-)$. At fractions $0,1/2,1$ of each route’s own arclength the three projected samples agree point by point. At common speed $v$, both broken routes take time $2h/v$ and the direct route takes $c/v$.
 
-Use Levi-Civita transport for the round metric. All four vertices lie on the great two-sphere cut out by $\operatorname{span}_{\mathbb R}\{1,j,Mi\}$. The two triangles with the direct route as common edge are reflections with the same area $E$ and opposite orientations. In the spherical half-area formula the absolute determinant of the three unit vertices in that three-dimensional space is $1-\cos^2 h$. The denominator is $1+2\cos h+\cos c=(1+\cos h)^2$, giving $\tan(E/2)=\tan^2(h/2)$. The normal to the great two-sphere is parallel along the loop. The area formula for parallel transport on the unit sphere therefore gives the relative rotation angle of the frames transported along the two broken paths,
+`ARGUED` Use Levi-Civita transport for the round metric. All four vertices lie on the great two-sphere cut out by $\operatorname{span}_{\mathbb R}\{1,j,Mi\}$. The two triangles with the direct route as common edge are reflections with the same area $E$ and opposite orientations. In the spherical half-area formula the absolute determinant of the three unit vertices in that three-dimensional space is $1-\cos^2 h$. The denominator is $1+2\cos h+\cos c=(1+\cos h)^2$, giving $\tan(E/2)=\tan^2(h/2)$. The normal to the great two-sphere is parallel along the loop. The area formula for parallel transport on the unit sphere therefore gives the relative rotation angle of the frames transported along the two broken paths,
 $$
 2E=4\arctan\!\bigl(\tan^2(h/2)\bigr)=\tfrac12c^2+O(c^4).
 $$
