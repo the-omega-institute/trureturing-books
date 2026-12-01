@@ -304,6 +304,20 @@ $$
 $$
 更一般地，置 $Y_t=Z_{ht}-Z_0$。任取有限多个可正可负的时刻 $s,t$，全谱格拉姆矩阵元 $\langle Y_s,Y_t\rangle/[A hL]$ 趋于 $(|s|+|t|-|s-t|)/2$。固定频带后，矩阵元除以 $\mu_2h^2$ 则趋于 $st$。两式都来自 $D(hs)+D(ht)-D(h(t-s))$。这些量是指定仪器的二阶矩。若要解释为物理输运，还需要给出三次测量如何共用零点的测量规律。
 
+重复采集多少次才能分辨钝角？每次采集在 $0,h,2h$ 三个时刻共用一个纵坐标，$m$ 次采集之间独立抽取。置 $c=\cos(h\Gamma)$、$X=1-c$、$Y=2c(1-c)$，用横线表示样本均值。当 $\bar X>0$ 时，样本夹角余弦为 $\bar Y/(2\bar X)$。若在 $h\downarrow0$ 时反复使用同一组有限多个纵坐标，样本余弦几乎必然趋于 $1$。它是这些 $c$ 以 $1-c$ 为权的平均，而每个抽到的非零纵坐标在足够小的正 $h$ 下都有 $1-c>0$。
+
+`ARGUED` 全谱总体的夹角余弦从负侧趋于零。为测出它的符号，令 $m=m(h)$，并记 $C=A/2$、$L=\log(1/h)$。由短时延尖点和余弦积化和差式，
+$$
+\begin{aligned}
+\mathbb E X&=D(h)\sim ChL,& \mathbb E Y&=D(2h)-2D(h)\sim-2Ch\log2,\\
+\mathbb E X^2&=2D(h)-D(2h)/2,&
+\mathbb E Y^2&=6D(h)-4D(2h)+2D(3h)-D(4h)/2.
+\end{aligned}
+$$
+于是 $X,Y$ 的方差分别渐近于 $ChL$ 和 $2ChL$。$\bar X$ 的相对均方误差趋于零当且仅当 $mhL\to\infty$。对 $\bar Y$，相应条件为 $mh/L\to\infty$。两种测量所需的采集次数因而相差一个 $L^2$ 量级的因子。
+
+若 $mhL\to\infty$ 且 $mh/L\to\kappa\in[0,\infty)$，那么样本分子为负的概率趋于 $\Phi(\sqrt{2C\kappa}\,\log2)$，其中 $\Phi$ 是标准正态分布函数。中心化的 $Y-\mathbb EY$ 有界，总方差 $m\operatorname{Var}Y$ 发散，故可对三角阵列用中心极限定理。当 $mh/L\to\infty$ 时，由切比雪夫不等式，该概率趋于一。这说明在同一组光滑相位轨迹上细化读数与独立增加谱记录数，对测得的夹角有不同影响。
+
 若仪器只保留有限高度的零点，缩短时延后还能读到上述尖点吗？在同一泊松混合中，只接收 $|\Gamma|\le H$ 的记录并重新归一化。设实际时延为 $tU$，速率 $U$ 与纵坐标独立，分布固定，满足 $0<m\le U\le M$ 和 $\mathbb E U=1$。记 $D_H^U(t)=\mathbb E[1-\cos(tU\Gamma)\mid |\Gamma|\le H]$。固定一个能接收到记录的 $H$，则首项为 $t^2\mathbb E[U^2]\mathbb E[\Gamma^2\mid |\Gamma|\le H]/2$。若 $t\to0$ 且 $H|t|\to\lambda\in(0,\infty)$，主系数随可见频带而变，
 
 $$
