@@ -626,6 +626,17 @@ $$
 $$
 At $u_*=\log2$ and $v=\pi/2$ the right side is $(4+8/(9\sqrt2))\log2/\pi^2>0$. Equal weights gave a negative leading correction at the same setting. With triangular weights the contributions of $4,8$ first vanish together at $|v|=2\pi$. For the same 10142 ordinates at $T=10000$, the weighted energies at $v=0,\pi/2,2\pi$ are $6.200107,6.053992,5.998648$ to six decimal places. The last value illustrates the finite-height error even at a zero of the nonnegative asymptotic coefficient. Smoothing here changes the weights of the recorded ordinates on the same paths with the same endpoints.
 
+<a id="ou-native-right-bend-redshift-potential"></a>
+
+**Does exact multiplication along a right turn determine regional clock rates?** On a small convex patch of the unit sphere assign the factor $C(A,B)=\cos d(A,B)>0$ to a short arc. A right angle at $B$ gives $C(A,C)=C(A,B)C(B,C)$. Yet $C(A,B)C(B,A)=\cos^2d(A,B)<1$ for distinct endpoints. For an endpoint rate ratio $L(A)/L(B)$ every out-and-back product would be one. The spherical factor gives an additive clock reading $-K\log C$ on orthogonal legs. Identifying it with a [frequency transfer between regional clocks](#ou-native-redshift-relay-sphere) requires further observations.
+
+`MODEL` Calibrate a reversible **oriented** reading. Let $\alpha$ be a continuously differentiable one-form on the spatial region, and assign $\exp(\int_c\alpha)$ to each path $c$. Reversing the path takes the reciprocal, so one orientation of each triangle suffices. In a plane, $\alpha=kx\,dy$ has exact reverse reciprocity but gives loop factor $e^{kh^2/2}$ on a positively oriented coordinate right triangle of leg $h$. At $B$ take orthogonal unit tangents $e,f$. Follow their short geodesics through distance $h$ to $A,C$ and join the outer endpoints by a short geodesic. Orient the boundary consistently with $(e,f)$. Stokes' formula gives
+$$
+\log R_{\partial\triangle}=\oint_{\partial\triangle}\alpha
+=\tfrac12h^2(d\alpha)_B(e,f)+o(h^2).
+$$
+`ARGUED` If the difference in log transfer between broken and direct paths is $o(h^2)$ at every point and in every orthogonal plane, all components of $d\alpha$ vanish. On a simply connected region $\alpha=df$. Taking $L=e^{-f}$ gives the factor $L(A)/L(C)$ on every path, with its overall scale fixed by a single rate calibration. For a cylinder with angular coordinate $\theta\bmod2\pi$, take $\alpha=k\,d\theta$ with $k\ne0$. Every small right-triangle comparison gives one, while one winding around the cylinder gives $e^{2\pi k}$. Extending local agreement to the entire region therefore requires control of noncontractible loops. This inference uses the stipulated oriented integral. Proper time on a physical clock also depends on its worldline.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
