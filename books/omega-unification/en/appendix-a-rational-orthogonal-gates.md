@@ -461,7 +461,7 @@ Every native gate is an isometry of the spinor sphere, so the preparation cap re
 
 When both routes reach the same projective endpoint, a reading taken in transit can still reveal the turn. [Shutter error and the chord for each probe axis](appendix-a-native-gate-calibration-and-clocks.md#ou-native-path-shutter-corner-probe).
 
-<a id="sec-ou-four-projective-gate-readings"></a>[Identification from four scalar readings](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings).
+<a id="sec-ou-four-projective-gate-readings"></a>[Identification from four scalar readings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings).
 
 ## Approximating a fiber phase on all inputs {#sec-ou-native-fiber-approximation}
 

@@ -956,5 +956,5 @@ There is also a finite-band distinction between one latitude and two. A hemisphe
 Continue with [the spherical clock law](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-positive-right-clock).
 
 - <a id="ou-labeled-gate-spinor-readout"></a>[Spinor Readout with Labeled Gates](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-labeled-gate-spinor-readout)
-- <a id="ou-three-common-calibrations"></a>[Three Calibrated Frames for Squared Readings](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-three-common-calibrations)
-- <a id="ou-three-common-frames-near-identity"></a>[Error amplification near the identity](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-three-common-frames-near-identity)
+- <a id="ou-three-common-calibrations"></a>[Three Calibrated Frames for Squared Readings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-three-common-calibrations)
+- <a id="ou-three-common-frames-near-identity"></a>[Error amplification near the identity](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-common-frames-near-identity)

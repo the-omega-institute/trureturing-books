@@ -461,7 +461,7 @@ $$
 
 两条路线到达同一射影端点时，一次途中测量仍可能辨出转角。[快门误差与各探针轴的弦距](appendix-a-native-gate-calibration-and-clocks.md#ou-native-path-shutter-corner-probe)。
 
-<a id="sec-ou-four-projective-gate-readings"></a>[利用四项标量读数辨认门作用](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings)。
+<a id="sec-ou-four-projective-gate-readings"></a>[利用四项标量读数辨认门作用](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings)。
 
 ## 在所有输入上逼近纤维相位 {#sec-ou-native-fiber-approximation}
 
