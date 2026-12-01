@@ -320,6 +320,28 @@ $$
 $$
 It increases in $e_{\mathrm{eff}}$ throughout the allowed range since $1+s^4>2e_{\mathrm{eff}}^2m^2$. The waist maximizes $e_{\mathrm{eff}}$. Thus the pure-leg coefficient at nonzero regular latitude is at most the meridian-middle waist bound $0.00209486$. The larger tilted optimum over families approaching a regular point can occur only at the waist.
 
+### The middle leg lies exactly on the waist {#ou-body-intrinsic-waist-middle-rigid}
+
+`ARGUED` For a shrinking tilted family satisfying the two pairs of right joins above, both vertices of its angular middle leg have latitude zero at every sufficiently small scale. Here both leading outer legs have nonzero meridional components, and the middle angular length is nonzero at leading order. Full normal orthogonality then gives nonzero leading angular components for both outer legs as well.
+
+Write the middle endpoint latitudes as $\lambda_B,\lambda_C$, their difference as $\Delta=\lambda_C-\lambda_B$, and their angular separation as $\beta$. The previous obstruction gives $\lambda_B,\lambda_C\to0$. The leading angular direction of the middle leg gives $\Delta=o(\beta)$. In each of the two metrics, the angular projection of the short geodesic follows the same angular great circle by reflection symmetry and conservation of angular momentum. Let $t$ run from zero to one along this circle at constant angular coordinate speed. The geodesic latitude graph satisfies
+$$
+\lambda_{tt}=\beta^2\frac{r_i r_i'}{a_i^2}
+               +2\frac{r_i'}{r_i}\lambda_t^2.
+$$
+Put $L=|\lambda_B|+|\lambda_C|$ and $d_1=R/h$, $d_2=1$, which are the negatives of the derivatives at zero of $r_i r_i'/a_i^2$. The two endpoint derivatives of the graph obey
+$$
+\begin{aligned}
+P_i^B&=\Delta+\beta^2d_i(\lambda_B/2+\Delta/6)+o(\beta^2L),\\
+P_i^C&=\Delta-\beta^2d_i(\lambda_B/2+\Delta/3)+o(\beta^2L).
+\end{aligned}
+$$
+For the remainder, the graph boundary problem depends analytically on $\beta^2,\lambda_B,\lambda_C$ near zero by shooting, since at zero the derivative of terminal latitude with respect to initial slope is one. It is odd under simultaneous reversal of both endpoint latitudes. At $\beta=0$ integration gives $\lambda_t$ proportional to $r_i(\lambda)^2$, and $r_i'/r_i=O(L)$ along this solution, giving $\Delta+O(L\Delta^2)$ at both endpoints. The linearization in the endpoint latitudes solves $\lambda_{tt}+\beta^2d_i\lambda=0$. Its endpoint derivatives give the displayed coefficients with remainder $O(\beta^4L)$. The nonlinear terms that also vanish at $\beta=0$ are $O(\beta^2 L^3)$ by oddness and analyticity. These bounds give the stated remainders even when the endpoint latitudes are much smaller than the angular scale.
+
+At each join, divide the actual and normal geodesic inner products by their angular speed products and their respective squared angular radii. The common angular cosine cancels. The two remaining equations are $K_B P_1^B=P_2^B$ and $K_C P_1^C=P_2^C$. Each $K_j$ is the ratio of the squared meridional-to-angular metric factors times the ratio of the actual and normal outer latitude slopes per unit angular displacement at that join. The outer slopes have the same nonzero first-order ratio in the latitude and angular coordinates, so both $K_j$ tend to $h^2/R^2$. The reversal of the middle direction at $C$ contributes the same sign to both metrics.
+
+If $L>0$ along a sequence of shrinking routes, the first equality and $K_B-1>0$ give $\Delta=O(\beta^2L)$. Divide the two equalities by $K_B-1$ and $K_C-1$ respectively, and subtract to remove $\Delta$. Both coefficients $(K_jd_1-1)/(K_j-1)$ tend to $(h/R+1)^{-1}>0$. The result forces $\lambda_B=o(L)$ and hence $\lambda_C=o(L)$, a contradiction. This proves exact waist registration of the middle leg. There the two normal outer residuals in the complement of the middle plane recover the tilted construction above.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.
