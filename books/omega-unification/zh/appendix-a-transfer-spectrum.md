@@ -206,6 +206,8 @@ $$
 
 **边界观测的商转移。** [注册纤维上的完整证明](appendix-a-hopf-fiber-clocks.md#ou-boundary-native-observation)给出：对每个严格正锐角权重和每个有限 $n\ge1$，此全有理核 $P^n$ 不可强集总，且所述全支撑平稳律的边界观测非 Markov；同处保留十二条 Hurwitz 射线的可集总例外及实 Haar 准备的几乎处处 Markov 因子。
 
+`ARGUED` 保留地址、实际锐角守卫与正原始时长时，同处证明 $\ker\rho$ 的最粗逐点细化是反足等价，即射影相等；已有返回层析及十二参考可读取它。擦去地址后，对每个 $n\ge1$ 及每个 $\sigma=\phi\circ\rho$，联合下一端点／总原始时长律仍不能通过此粗状态：$x=i$ 的全部 $n$ 步时长为 $n\log2$，而 $v=(3i+4j)/5$ 有正概率为 $n\log(50/49)$。该处的条件方差恒等式还证明，在原平稳可逆准备下给定 $\sigma(X_0)$ 的过去、未来块钟相关。这是该全有理准备的结论；有限 Hurwitz 轨道的确定时长及不变 Haar 余零域的单射注册保留其联合因子例外。
+
 **零点谱钟与正 Euclidean 伴随读数。** 沿用完整含重数带符号 Poisson 零点律。由导入的 RH 定理 `D5.S3.Zeros.GRH.riemannHypothesis`，其支撑给出实际临界线上的非平凡零点。以 $p_\lambda$ 表示绝对虚部 $\lambda>0$ 的汇总概率，故 $\sum_\lambda p_\lambda=1$。其标定后的实时间余弦读数为 $C(t)=\sum_\lambda p_\lambda\cos(\lambda t)$。它不能直接作为正时间上的反射正 Euclidean Hankel 核 $C(s+t)$。事实上由绝对收敛与余弦的初等长区间积分，
 
 $$
@@ -226,6 +228,8 @@ $$
 一种联合原生模型取固定增益 $\kappa>0$ 及分块转移 $T=P^2$。在乘积 Hilbert 空间上，$T\otimes e^{-a\kappa H_\Gamma}$ 为正，且在谱支撑上的能量为 $\mathsf H\otimes I+I\otimes\kappa H_\Gamma$。另一种联合模型在整条路径上保留同一零点虚部，以实际对数内积钟 $\tau(X,Y)=-\log((X\cdot Y)/N)$ 重加权每条锐角边。对于绝对虚部 $\lambda$，将 $w(u)$ 替换为 $w(u)e^{-\kappa\lambda\tau(X,Y)}$。由于此权重仅依赖内积，条件原生转移 $P_\lambda$ 仍在各轨道对称且已归一化。沿用完整谱概率及轨道测度，扩大后的持久谱标签载体具有自伴压缩 $\bigoplus_\lambda P_\lambda$。两指令的正转移为 $\bigoplus_\lambda P_\lambda^2$，反射配对为各标签上的和 $\sum_\lambda p_\lambda\|P_\lambda g_\lambda\|^2$。隐藏标签的观测也保持非负。Pell 轨道上各条件类反差在分块前仍有特征值 $-1/2$，分块后为 $1/4$。两种构造明确指定了谱与路径的耦合。将重构分块时间物理认同为可变边时长之和，还需进一步构造其时间演化。
 
 `ARGUED` 这个已有的正持久谱耦合也保留[上述 $x,v,D_n$ 的支撑障碍](appendix-a-hopf-fiber-clocks.md#ou-boundary-native-observation)。每个有限 $\lambda$ 上的 $w(u)e^{-\kappa\lambda\tau}$ 都严格正，所以对每个有限 $n$，同一 $D_n$ 仍满足 $P_\lambda^n(x,\rho^{-1}D_n)>0$、$P_\lambda^n(v,\rho^{-1}D_n)=0$。若标签可见，对每个有正谱概率的固定标签应用上述条件方差证明。若标签隐藏，在平稳隐藏空间 $(q,\lambda)$ 上保留原乘积律 $\mu(q)p_\lambda$，转移为 $T=\bigoplus_\lambda P_\lambda^n$，观测仅为 $\rho(q)$。给定 $(q,\lambda)$ 的两侧概率为 $r(q,\lambda)=P_\lambda^n(q,\rho^{-1}D_n)$，同一条件方差恒等式仍成立，并由 $x$ 上为正、$v$ 上为零而严格正。因 $0\le r,r^2\le1$ 且 $\sum p_\lambda=1$，全部混合期望绝对收敛，任何尾部误差都至多为该尾的谱质量；未作零点截断，也未重抽持久标签。RH 在这里仍是已证明的 [@thm-ou-ch03-imported-rh]，其冻结记录采用 `Classical.choice`、`Quot.sound`、`propext` 三个标准公理。新支撑与条件方差论证是书面推导；正谱磨光没有消除被尖端注册隐藏的轨道信息。
+
+同样，令 $r_{n,\lambda}(q)=\Pr_\lambda(S_n=n\log(50/49)\mid X_0=q)$，则每个有限标签上均有 $r_{n,\lambda}(x)=0<r_{n,\lambda}(v)$，因为重加权不删除任何合法边。可见标签时，前述原始钟条件方差在每个正概率标签上严格正；隐藏标签时，它是在 $\mu(q)p_\lambda$ 上给定 $\sigma(q)$ 的 $r_{n,\lambda}(q)$ 之方差，亦严格正。因此完整持久 RH 重加权保留每个粗于 $\rho$ 的状态的联合端点／总时长障碍。$0\le r_{n,\lambda}\le1$ 保证无限标签混合收敛。射影相等保留每条已给地址的几何后继与时长；当前射线本身并不确定隐藏持久标签的预测律。几何 $F$ 在这个未塌缩的完整射影载体上也没有通过 $\rho$ 的对合提升，证明见[尖端纤维检验](appendix-a-hopf-fiber-clocks.md#ou-boundary-native-geometric-reflection)；普通域的有理公式及其平方类限制保持原有范围。
 
 **实际总弧钟的哪些筛选保持正性？** 在有限状态空间上取对称非负边核 $A$ 及对称正边时长 $\tau_{xy}$。对正总时长上的实函数 $f$，构造未归一化两指令核
 
@@ -248,7 +252,7 @@ $$
 
 最后一期望使用块历元下 $\|f\|^2=2,\langle f,P_\lambda^2 f\rangle=1/2$。取不同正测试时刻 $s,t$ 且 $2\max(s,t)<m/2$，Hankel 行列式为 $R_\lambda(2s)R_\lambda(2t)-R_\lambda(s+t)^2=-(3/(2a_\lambda))^2(s-t)^2<0$。因观测在反向下为偶，这是实际负 Euclidean 反射检验。混合各标签平稳时间律时同样成立，因 $a_\lambda\ge m$，平均斜率有限且严格负。在持久标签模型中，对一个状态的全部锐角出指令有 $a_\lambda=2\sum_e\tau_e w_e e^{-\kappa\lambda\tau_e}/\sum_e w_e e^{-\kappa\lambda\tau_e}$。其导数为 $-2\kappa\operatorname{Var}_\lambda(\tau_e)<0$，因为轨道上存在不同锐角内积。因此用于分块能量标定的平均时长也严格依赖谱标签。
 
-**几何认同的 Haar 与选定射线约束。** 上述全有理平稳律无法实现全部标量 Omega Haar 矩。在实归一化 Haar 实现中，$k(q)=(\operatorname{Re}q)^2$ 的任意非负整数阶矩为 $C_j/4^j$，其中 $C_j$ 是 Catalan 数。其分布无原子，因为任一等值面是有限个纬面或极点的并，表面测度为零。可数支撑概率的标量分布必有原子 $s$。在 $[0,1]$ 上多项式 $[1-(x-s)^2]^n$ 值介于零一之间，点态趋于 $s$ 的指示函数。全部矩相等意味着这些多项式的期望相等，取极限得原子质量相等，矛盾。在有理状态时这些多项式的系数也是有理数。对有理射线的齐次标量读数障碍仍成立。在实单位球上，实际归一化 Haar 测度通过各正交门作变量代换并与逆门配对而为原生对称内积权重的平稳测度，偶分块正性证明可扩展到该实载体。
+**几何认同的 Haar 与选定射线约束。** 上述全有理平稳律无法实现全部标量 Omega Haar 矩。在实归一化 Haar 实现中，$k(q)=(\operatorname{Re}q)^2$ 的任意非负整数阶矩为 $C_j/4^j$，其中 $C_j$ 是 Catalan 数。其分布无原子，因为任一等值面是有限个纬面或极点的并，表面测度为零。可数支撑概率的标量分布必有原子 $s$。在 $[0,1]$ 上多项式 $[1-(x-s)^2]^n$ 值介于零一之间，点态趋于 $s$ 的指示函数。全部矩相等意味着这些多项式的期望相等，取极限得原子质量相等，矛盾。在有理状态时这些多项式的系数也是有理数。对有理射线的齐次标量读数障碍仍成立。实载体的权重 $w$ 取有限、严格正的 Borel 函数，以定义可测转移核。在实单位球上，实际归一化 Haar 测度通过各正交门作变量代换并与逆门配对而为这些原生对称内积权重的平稳测度，偶分块正性证明可扩展到该实载体。
 
 上述既定有理高度律与实 Haar 律均有 $\mathbb E k=1/4$，而 $\mathbb E(k\circ F)=3/4$；[几何反射的原生路径检验](appendix-a-hopf-fiber-clocks.md#ou-boundary-native-geometric-reflection)给出这两个均值的 $G$ 不变性证明，以及全支撑有理律下固定两指令链路配对 $-\|Ph\|^2<0$（$h=k-1/2$）和持久 RH 标签扩展的完整论证。普通时间指标的链路反射正性仍由本节证明。
 
