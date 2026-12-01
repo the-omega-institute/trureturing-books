@@ -599,6 +599,36 @@ $$
 
 After division by $BDN(q)N(p)>0$ this is the exact change of projective fidelity. Along a meridian the direction factor vanishes. For noncollinear imaginary directions the overlap is preserved precisely when the two positive radial ratios are reciprocal. Its increase or decrease follows from the first factor. The actual Euclidean boundary metric has a different transverse scale: put $x=\cos\theta$, $y=\sin\theta$ and $r(\theta)=(\cos\theta+\sin\theta-1)/2$. Since $U'^2+r'^2=1/2$, the induced line element is $d\theta^2/2+r(\theta)^2d\Omega_V^2$, where $d\Omega_V^2$ is the unit direction-sphere metric. It is invariant under $\theta\mapsto\pi/2-\theta$. The meridian factor implements constant geometric arc speed for constant angular speed. The round spinor line element has transverse factor $\sin^2\theta$, which generally differs across the reflection. The two exact metric readings specify the geometric condition for an actual path-clock registration.
 
+**Which native actions descend through this quotient?** `ARGUED` Write $\rho$ for the boundary registration above, and let $E=\mathbb R1\oplus V$, with $\dim V\ge2$. An orthogonal automorphism $L$ of $E$ makes $\rho L$ constant on the collapsed fiber $\mathbb P(V)$ exactly when $L(V)=V$. Indeed an invertible linear map sends distinct rays to distinct rays, so the whole image of $\mathbb P(V)$ cannot lie in an ordinary singleton fiber. It must remain in the collapsed fiber, and equal dimension gives equality. Conversely, preserving the sole nonsingleton fiber respects the equivalence relation. Orthogonality makes this equivalent to preserving the scalar ray. For a native operator initially defined on all quaternions, applying this criterion to a selected $E$ also requires $L(E)=E$.
+
+Put $S=\{(1+\alpha_1i+\alpha_2j+\alpha_3k)/2:\alpha_j=\pm1\}$. On the whole-imaginary-space analogue, a native word endpoint $L(q)=Aq\bar B$, $A,B\in H$, descends exactly when
+
+$$
+L(1)=A\bar B=\pm1,\qquad A=\pm B,\qquad L=\pm\operatorname{Ad}_B.
+$$
+
+Here $H=Q_8\cup\{(\pm1\pm i\pm j\pm k)/2\}$ is the existing Hurwitz unit group, with $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$. For $s=(1+i+j+k)/2$, the relations $s^3=-1$ and $sQ_8s^{-1}=Q_8$ give the three cosets $Q_8,Q_8s,Q_8s^2$ and their 24 elements. Native words generate all of $G=(H\times H)/\{\pm(1,1)\}$: ratios of two letters with a common second factor give $(u\bar v,1)$. The Hamming-distance-two ratios generate $Q_8$, while $u=s,v=\bar s$ gives $s^2$, where $s=(1+i+j+k)/2$ and $s^3=-1$. These ratios therefore generate $H$, and the same argument applies on the right. Conjugation $H\to\mathrm{SO}(3)$ has kernel exactly $\{\pm1\}$; its image consists of the four even sign changes from $Q_8$ and the three cyclic coordinate permutations from $s$. Thus exactly 24 signed word operators, or 12 projective actions, descend on the full-imaginary boundary. They act as $(U,W)\mapsto(U,R_BW)$, preserve the boundary metric above, fix both tips, and commute with $F$ because they preserve the scalar coordinate and imaginary squared norm. Since $F$ exchanges the tips, it is not one of these native actions.
+
+For a single address both factors belong to $S$ and have scalar part $1/2$, excluding $A=-B$. Precisely the **8 of 64** letters with $A=B$ descend on this larger boundary. On the original selected $V=\operatorname{span}(i,j)$ one additionally needs $R_B(V)=V$. In the even-sign cyclic-permutation group, both nontrivial coordinate cycles move the $k$-axis. Only the four diagonal rotations $\operatorname{Ad}(Q_8)$ preserve the plane. The selected spindle therefore has 8 signed compatible word operators, or 4 projective actions; each equal-factor single letter is a nontrivial three-cycle, so **0 of 64** single letters qualifies globally. Even a word with a compatible net endpoint can have intermediate instructions leaving the selected plane. This classification changes neither the full alphabet nor its instruction paths.
+
+**When does the same addressed clock survive reflection?** For a positive conjugation representative $L=\operatorname{Ad}_B$, write an ordinary ray as $q=a+b$, with $a>0$, $D=b\cdot b>0$, $N=a^2+D$, and $c=b\cdot R_Bb/D$. Applying the existing $F$ overlap formula to $q,Lq$ gives the raw normalized signed overlaps
+
+$$
+u=\frac{a^2+Dc}{N},\qquad u_F=\frac{D+a^2c}{N},\qquad
+u_F-u=\frac{(D-a^2)(1-c)}{N}.
+$$
+
+When both edges belong to the actual acute domain $0<u,u_F<1$, injectivity of $-\log u$ makes clock equality equivalent to $D=a^2$ or $c=1$. The latter means $R_Bb=b$: a fixed edge of overlap one, excluded by the acute rule. The exact equality domain for nontrivial common-acute edges is therefore the waist. Every nonidentity such conjugation has moved directions with $0<c<1$, arbitrarily near a fixed axis; choosing unequal scalar and imaginary magnitudes there gives two acute edges with unequal clocks. The real projective waist contains every direction; the rational projective waist includes points such as $[1+i]$, but contains no rational unit spinor, since that would require rational $a$ with $a^2=1/2$. Although $F$ preserves rational rays, it need not preserve the subset admitting rational unit normalization.
+
+Clock inequality also occurs with rational unit states on both sides. Take address $30030$, conjugation by $s$, with $q=(3+4i)/5$ and $Lq=(3+4j)/5$. The positive unit representatives of their reflected rays are $(4+3i)/5$ and $(4+3j)/5$. Hence
+
+$$
+u=9/25,\qquad u_F=16/25,\qquad
+\tau=\log(25/9),\qquad \tau_F=\log(25/16).
+$$
+
+All four points lie in the selected $i,j$ plane; this local edge example does not make the address a global plane-preserving action. The ordinary formula is not evaluated at the tips: positive conjugation fixes a scalar input with overlap one, whereas distinct pure-imaginary directions can have positive acute duration although both registered endpoints are the future tip. The operator $-\operatorname{Ad}_B$ has the same projective endpoint action as the positive representative but reverses the raw signed overlap, so the two cannot be interchanged in the acute clock. A word endpoint also does not determine the sum of its instruction clocks. The boundary-metric isometry, signed overlap, word endpoint and summed instruction clock thus have distinct scopes; descent of the complete weighted kernel is tested [below for the stationary observation](#ou-boundary-native-observation).
+
 The finite connector group has an intrinsic arithmetic limit. Every rational projective similarity has a positive rational squared-norm multiplier, so any finite alphabet of such maps and their inverses can change squared-norm class only by an element of a finite subgroup generated by those classes. The actual boundary reflection has multiplier $[B]$ varying with direction. On rational unit inputs this realizes infinitely many classes even for the two-coordinate blind plane. For any nonzero small rational vector $t\in V$, the unit spinor
 
 $$
@@ -608,6 +638,101 @@ $$
 has positive scalar and imaginary norm-square class $[t\cdot t]$. Rescaling $t$ rationally preserves its class. The classes of $m^2+1$ for positive integers $m$ are infinite: otherwise let $m$ be the product of the finitely many primes in their square-free representatives. Then $m^2+1$ is coprime to them and would be a square, contrary to $m^2<m^2+1<(m+1)^2$. For example $q=(2+i+2j)/3$ is rational unit and has reflected ray $[5+2i+4j]$ of norm-square class five. The native alphabet preserves every class, and the binary-octahedral half-beat extension with multipliers one and two cannot reach this ray from that input. The exact nonlinear rational reflection supplies the full directional rule on the glued boundary. Its compositional kernel identities have integer polynomial formulations suitable for the strict Omega arithmetic ledger.
 
 The homogeneous quadratic degree is minimal for a polynomial ray representative on the ordinary domain when $\dim V\ge2$. The coordinates $(B,ab_1,\ldots,ab_d)$ have no common polynomial factor, since the greatest common divisor of the last entries is $a$ and $B$ is independent of $a$. Any polynomial tuple representing the same ray on the rational open domain has all corresponding two-by-two minors zero identically, by polynomial identity on a Zariski-dense set. It is therefore a polynomial multiple of this relatively prime tuple, which forces its degree to be at least two and forces it to vanish on the scalar tip. This gives an exact arithmetic reason for the separate tip rule.
+
+### Boundary registration and native stationary observations {#ou-boundary-native-observation}
+
+Retain the full 64-address kernel $P$, group $G$, full-support height law $\mu$ and normalization $Z$ from the [full rational unit sphere extension in the transfer-spectrum appendix](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection), together with its real Haar preparation. We test the observations of these specified processes through the registration above, keeping their weights and preparations.
+
+**When does boundary registration retain the transition law?** `ARGUED` Use the minimal-arc registration $\rho$ above, first on the whole-imaginary-space analogue with the full 64-address kernel. A quotient transition requires strong lumpability: for any $x,v$ in one registration fiber and every boundary event $D$, one must have $P^n(x,\rho^{-1}D)=P^n(v,\rho^{-1}D)$. The existing full rational kernel fails this condition for every strictly positive acute weight and every finite $n\ge1$.
+
+Take rational unit spinors of the same squared-norm class one,
+
+$$
+x=i,\qquad v=(3i+4j)/5,\qquad
+A=(1+i+j+k)/2,\qquad B=(1+i+j-k)/2.
+$$
+
+Both inputs register as the future tip $C$. The actual address $g(q)=Aq\bar B$ gives
+
+$$
+x\longmapsto y=(1+i+j-k)/2\longmapsto z=(1+i+j+k)/2,
+\qquad x\cdot y=y\cdot z=1/2.
+$$
+
+Every native word has its left and right factors in $H=\{\pm1,\pm i,\pm j,\pm k\}\cup\{(\pm1\pm i\pm j\pm k)/2\}$, so every state reachable from $x$ belongs to $H$. Since $v\notin H$, a word sending $v$ into $H$ would put $v$ in $H$ on applying its inverse, a contradiction. Both $y,z$ are ordinary boundary rays, with unit fibers $\{\pm y\}$ and $\{\pm z\}$. The inverse letter $g^{-1}$ is in the actual alphabet, and the return edge $y\to x$ also has overlap $1/2$. For odd $n$, prepend $(n-1)/2$ copies of $x\to y\to x$ and finish at $y$; for even $n\ge2$, prepend $(n-2)/2$ copies and finish with $x\to y\to z$. Every edge probability is strictly positive. Taking $D_n$ to be $\{\rho(y)\}$ or $\{\rho(z)\}$, respectively, gives
+
+$$
+P^n(x,\rho^{-1}D_n)>0,\qquad P^n(v,\rho^{-1}D_n)=0.
+$$
+
+This is a complete support obstruction at every finite block length, independent of the weight values or missing square classes. The original selected spindle with $V=\operatorname{span}(i,j)$ has an earlier domain failure: $y$ already has a nonzero $k$ coordinate.
+
+The obstruction also applies to the specified stationary initial law. Put $T=P^n$, and let $Q$ be conditional expectation onto the $\rho$-measurable functions in $L^2(\mu)$. Reversibility gives the exact operator identity
+
+$$
+QT^2Q-(QTQ)^2=QT(I-Q)TQ=((I-Q)TQ)^*((I-Q)TQ).
+$$
+
+For $f=1_{\rho^{-1}D_n}=Qf$, its quadratic form is $\|(I-Q)Tf\|^2>0$: the values of $Tf$ differ at $x,v$ in the same fiber, and both points have positive mass. Equivalently, for the two-sided stationary hidden chain $X$, put $Y_j=\rho(X_{jn})$ and $r(q)=Tf(q)$. Conditional on $X_0$, the hidden past and future are independent; reversibility makes both conditional event probabilities equal to $r(X_0)$. Hence
+
+$$
+\begin{aligned}
+&\mathbb E[1_{D_n}(Y_{-1})1_{D_n}(Y_1)\mid Y_0=C]
+-\mathbb E[1_{D_n}(Y_1)\mid Y_0=C]^2\\
+&\hspace{2em}=\operatorname{Var}_\mu(r(X_0)\mid Y_0=C)>0.
+\end{aligned}
+$$
+
+A Markov observation would make past and future conditionally independent given the current observation, forcing this difference to vanish; in operator form its two-step transition would be the square of its one-step transition. The existing full-support stationary rational boundary observation is therefore non-Markov at every finite sampling block. This conclusion concerns the specified preparation and does not exclude every other initial law.
+
+**Necessary finite-orbit and Haar exceptions.** On the existing twelve rays $H/\{\pm1\}$, only $[i],[j],[k]$ are merged. From each imaginary axial unit, the acute outputs are the eight half-units with that axis coordinate $+1/2$, all of overlap $1/2$. Each output has three addresses: in $A=yB\bar i$, the condition $\operatorname{Re}A=1/2$ reduces to three independent signs summing to one, with exactly three solutions; cyclic permutation gives $j,k$. Thus the three merged inputs all have the uniform projective output law on the eight ordinary octant rays, each of probability $1/8$, independently of the positive weight. Every other fiber is a singleton, so the summed kernel on this finite carrier is strongly lumpable, as are all its finite powers. This applies both to the [existing uniform twelve-reference preparation](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-return-tomography) and to the distinct preparation induced by uniformly choosing 64 addresses. The former gives each ray mass $1/12$; the latter gives each of the four axial rays mass $1/8$ and each of the eight octant rays mass $1/16$, by the existing Hamming multiplicities. Both preparations are retained. This does not make every individual address descend, and $F([(1+i+j+k)/2])=[3+i+j+k]$ lies outside the twelve rays, so lumpability supplies no $F$-closure.
+
+The real Haar boundary has a different exception. First pass to antipodal rays: the kernel descends because $g(-q)=-g(q)$ and the overlap weights agree. Now take
+
+$$
+\mathcal D=\{[q]:\operatorname{Re}(gq)\ne0\text{ for every }g\in G\}.
+$$
+
+Since $G$ is finite, its complement is a finite union of projective hyperplanes and is Haar null. The domain $\mathcal D$ is $G$-invariant and $\rho$ is injective there, so transporting the native chain by this bijection gives an almost-everywhere Markov factor on $\rho(\mathcal D)$. Global tip failure is not an almost-everywhere Haar no-go; the full-support rational law cannot discard these positive-mass fibers. This construction also does not supply closure of the original selected two-dimensional blind plane.
+
+### Geometric reflection and native path pairings {#ou-boundary-native-geometric-reflection}
+
+`ARGUED` Keeping the actual preparations above gives an exact one-time test of geometric $F$. Define the bounded reading on the entire real boundary by
+
+$$
+k(\rho([a+b]))=\frac{a^2}{a^2+b\cdot b},\qquad h=k-1/2.
+$$
+
+The reading $k$ is one at the past tip and zero at the future tip, so it respects the collapsed fiber. The existing norm identity for $F$, together with its separate tip swap, gives $k\circ F=1-k$ and $h\circ F=-h$ globally. Left multiplication by $1,i,j,k$ belongs to $G$ and permutes the four squared coordinates. Both the existing rational height law and real Haar law are $G$-invariant, so the four squared-coordinate means agree and sum to one. Consequently
+
+$$
+\mathbb E_\mu k=1/4,\qquad \mathbb E_\mu(k\circ F)=3/4.
+$$
+
+This follows from $G$-invariance, not from native stationarity alone. Thus $\rho_*\mu$ is not $F$-invariant; no alternative $F$-symmetric measure has been substituted. The rational law gives a direct tip check as well: $\{\pm1\}$ has mass $2/Z$, whereas the future tip contains the six imaginary axial units of total mass $6/Z$ and further positive-mass points such as $(3i+4j)/5$. Its mass is therefore strictly greater than $6/Z$. Both tips are null for real Haar measure.
+
+In transfer-operator expressions, $h$ denotes its pullback $h\circ\rho$ to unit quaternions.
+
+**Inserting geometric $F$ into the existing link reflection.** For the two-instruction path $Y_j=\rho(X_{2j})$, define the candidate transformation $(\Theta_FY)_j=F(Y_{1-j})$ on the ambient real boundary path space, and take the single future observable $\mathcal O(Y)=h(Y_1)$. This requires $h$ on the whole boundary, including points to which $F$ may send the rational-unit support. The definition does not assert that $\Theta_F$ preserves the native path law. Using $h\circ F=-h$ and the existing stationary self-adjoint $P$ gives
+
+$$
+\mathbb E[\overline{\mathcal O(\Theta_FY)}\mathcal O(Y)]
+=-\langle h,P^2h\rangle_\mu=-\|Ph\|_\mu^2
+\le-\mu(\{1\})/16<0.
+$$
+
+The strict bound comes from the actual scalar orbit. At $1$, addresses of Hamming distance zero, two and three have overlaps $1,0,-1/2$, respectively, and are excluded by the acute rule. Exactly 24 distance-one addresses are admitted, all of overlap $1/2$ and with output scalar square $1/4$. Hence $Ph(1)=-1/4$ for every positive $w$, and the existing full-support rational law has $\mu(\{1\})=1/Z>0$. The reading $h$ vanishes on the waist, but this preparation is not confined to it. Ordinary time-index reflection gives the opposite sign, $+\|Ph\|^2$, and the existing two-instruction link reflection positivity remains valid.
+
+The same strict negative bound extends to the [persistent RH-mark coupling specified in the transfer-spectrum appendix](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection) under its full hypotheses: fixed $\kappa>0$, finite absolute ordinates, the original probabilities $p_\lambda$, the same rational orbit measure, strictly positive reweighting, and the conditional instruction-by-instruction path composition by $P_\lambda$. The scalar outputs are unchanged, so $P_\lambda h(1)=-1/4$, and hiding the mark gives geometric pairing
+
+$$
+-\sum_\lambda p_\lambda\|P_\lambda h\|_\mu^2
+\le-\mu(\{1\})/16<0.
+$$
+
+Since $|h|\le1/2$ and each $P_\lambda$ is a contraction, the sum is dominated by $\sum p_\lambda/4$. When the mark is visible, the same mark-independent observable is already negative. This geometric candidate therefore differs from the existing positive OS reflection. It neither invalidates ordinary time reflection nor adds a geometric boundary clock or physical-time law to the model.
+
+For continuous physical-time position paths, the [full position-algebra criterion](appendix-a-transfer-spectrum.md#ou-actual-position-os-obstruction) gives a separate result under local absolute continuity and its other stated hypotheses. This exact fixed two-instruction pairing uses no continuity or velocity hypothesis.
 
 ## The actual boundary transport of a short orthogonal pair {#ou-actual-body-holonomy}
 
@@ -683,6 +808,47 @@ $$
 The $E,G$ coefficients of $LRT$ are $-980/2601,-20/51$, whereas those of $RLT$ are swapped. Thus the actual tangent holonomies of these specified paths through rational registered endpoints do not commute. The endpoint heap augments to a path transport with an exact rational bilateral action and quantitatively convergent metric connection. The actual body transport still depends on the path, as also witnessed by the prescribed meridian–latitude rectangle.
 
 For the literal native 64 Hurwitz letters the normalized bilateral factors have half-integer entries. The normalized half-beat connectors on either side have entries in $\mathbb Z[1/2,\sqrt2]$, as does the diamond Householder. Every finite word in these maps has an orthogonal representative with entries in the same ring. Its rational entries must lie in $\mathbb Z[1/2]$ because $\sqrt2$ is irrational. Yet the first normal triangle above sends the unit tangent input $E$ to $(14,-2,49,0)/51$, which has nondyadic rational entries. Since both the target and each word's normalized output have unit norm, equality of their rays would require equality up to sign. Thus this single exact body holonomy reading cannot be implemented by any word of the given fixed alphabet, even when the word is selected using the input. The state-dependent rational bilateral factors give an explicit extension to realize it.
+
+## Exact right-join normal clocks on actual arc paths {#ou-body-normal-right-join}
+
+`ARGUED` The Gauss map of the regular body boundary has meridional scale $\sqrt2$ and angular scale $M/(\sqrt2 r)$. Indeed its normal is $N=(-h,Mv)/\sqrt2$, and differentiation in signed meridian arclength gives $h'=-\sqrt2 M$, $M'=\sqrt2 h$, hence $N'=(M,hv)$, which is $\sqrt2$ times the unit meridian tangent. In an angular unit direction, the derivative scales by $M/(\sqrt2 r)$. Therefore the meridian and angular orthogonal splitting is preserved by the normal map, with distinct scale factors.
+
+For acute normal pairs define the nonlinear registered clock $\tau_N(X,Y)=-\log(N(X)\cdot N(Y))$. The actual reflection acts orthogonally on the normal, so this clock is reflection invariant. With rational cleared normals its overlap is rational. If two shortest normal great-circle arcs meet orthogonally at $N_B$ and have acute lengths $\alpha,\beta$, then $N_A=\cos\alpha\,N_B+\sin\alpha\,e$, $N_C=\cos\beta\,N_B+\sin\beta\,f$, where $e,f$ are orthogonal unit tangent vectors. Thus $N_A\cdot N_C=\cos\alpha\cos\beta$ and
+
+$$
+\tau_N(A,C)=\tau_N(A,B)+\tau_N(B,C).
+$$
+
+If the normal tangents at $B$ are respectively meridional and angular, the two inverse-Gauss paths meet orthogonally in the induced body metric as well. Provided their normal arcs lie within the regular belt, both the folded path and direct inverse-Gauss arc have the exact bilateral transport of the preceding construction. The scalar equality compares their normal-endpoint clocks. Actual shortest body geodesic length and path transport remain separate geometric observables.
+
+For rational endpoints take cleared normals
+
+$$
+n_A=(-1,7,0,0)/5,\quad n_B=(1,7,0,0)/5,\quad n_C=(23,161,144,192)/205 .
+$$
+
+The last point has $h=-23/205$, $M=289/205$, $x=133/205$, $y=156/205$, and rational unit direction $(161,144,192)/289$. All three cleared normals have squared norm two. Their unit-normal dots are $24/25$, $23/41$, and $552/1025=(24/25)(23/41)$, respectively for $AB,BC,AC$. The initial normal tangent from $B$ to $C$ is angular because $n_C\cdot(7,-1,0,0)=0$, while $AB$ is meridional. Their shortest normal arcs stay in the regular belt. The absolute first coordinate at the endpoints is at most $1/(5\sqrt2)$ and all adjacent dots are positive, so normalizing a positive chord combination gives an absolute first coordinate at most $1/5<1/\sqrt2$. Thus these are actual body paths with a true orthogonal folded join and exact log-clock identity $\log(25/24)+\log(41/23)=\log(1025/552)$.
+
+Along the loop $B\to C\to A\to B$, write $L=C(N_B,N_A)C(N_A,N_C)C(N_C,N_B)$. Exact rational multiplication in the tangent directions $T=(7,-1,0,0)/5$ and $E=(0,0,3/5,4/5)$ gives
+
+$$
+LT=\frac{1559}{1577}T+\frac{336}{1577}E,\qquad
+LE=-\frac{168}{1577}T+\frac{1559}{1577}E .
+$$
+
+The perpendicular tangent direction is fixed. In the orthonormal frame $(T/\sqrt2,E)$, the signed angle has cosine $1559/1577$ and sine $168\sqrt2/1577$. The scalar once/twice time equality and the nonzero route-dependent actual holonomy therefore coexist. A signed transport reading distinguishes the folded and direct normal-clock routes without changing their common clock or their reflected equality.
+
+The normal clock's exact orthogonal condition follows from the unequal Gauss scales. For nonzero actual body-orthogonal tangents $(p,v)$ and $(q,w)$ in the meridian–angular orthonormal splitting, $pq+v\cdot w=0$. Their Gauss images have inner product $2pq+(M^2/(2r^2))v\cdot w$. Since $M=2r+1$, the two scales are unequal, and this last product vanishes exactly when $pq=0$. For nondegenerate acute inverse-Gauss joins, additivity of the normal clock is equivalent to normal orthogonality, so $pq=0$ is also its exact condition among actual metric right joins. In the two-dimensional section one leg must be meridional and the other angular. In the three-dimensional boundary both may be angular. For any such nondegenerate normal right triangle with leg overlaps $a,b\in(0,1)$, write $s=\sqrt{1-a^2},t=\sqrt{1-b^2}$ and the normal endpoints as $N_A=aN_B+se$, $N_C=bN_B+tf$, $e\perp f$. Direct multiplication of the three plane rotations shows that the closed tangent map at $B$ sends $e$ to $((a+b)e-stf)/(1+ab)$ and $f$ to $(ste+(a+b)f)/(1+ab)$. It fixes their tangent perpendicular. One way to verify the first formula is to use $C(N_C,N_B)e=e$, $C(N_A,N_C)e=e-s(N_A+N_C)/(1+ab)$, and then apply $C(N_B,N_A)$. The second follows by orthogonality and determinant one. Hence the rotation never vanishes for strictly positive leg lengths. The explicit example has direct-versus-folded operator separation $6/\sqrt{1577}$, attained by a unit tangent in the rotated plane. With equal-radius closed vector-report error balls the two readings are distinguishable precisely when the radius is below $3/\sqrt{1577}$. For an isotropically prepared common unit tangent in dimension three, the mean normalized inner product of the two outputs is the normalized trace $(1+2(1559/1577))/3=1565/1577$. These readings are invariant under simultaneous actual reflection.
+
+A universal scalar clock of intrinsic distance alone fails much more generally on actual geodesic right joins. In the two-dimensional regular meridian-angular section the metric $du^2+f(u)^2d\varphi^2$ has Gaussian curvature $K(u)=2+1/f(u)$, nonconstant on an open region. Two equal-length orthogonal minimizing geodesic legs of length $\rho$ at a base point $p$ in a strongly convex regular neighborhood have opposite-end distance $c_p(\rho)$ with
+
+$$
+c_p(\rho)^2=2\rho^2-\frac{K(p)}{3}\rho^4+O(\rho^5).
+$$
+
+For completeness, normal coordinates at $p$ give endpoint coordinates $x=\rho e_1$, $y=\rho e_2$ and metric $g_{ij}(z)=\delta_{ij}-R_{ikjl}(p)z^kz^l/3+O(|z|^3)$. The minimizing chord has acceleration $O(\rho^3)$ because its speed is $O(\rho)$ and the Christoffel symbols are $O(\rho)$, so its positions and velocities differ from the Euclidean segment by $O(\rho^3)$. The Euclidean energy cross term vanishes by fixed endpoints, and the curvature term on the linear chord is the constant $-K(p)|x\wedge y|^2/3=-K(p)\rho^4/3$. The cubic metric remainder contributes $O(\rho^5)$, proving the distance expansion.
+
+Suppose a common finite real-valued function $A(d)$ of distance satisfies $A(c)=A(a)+A(b)$ at every sufficiently short actual geodesic right join in that region. No continuity or analyticity of $A$ is required. Choose two regular base points of different curvatures and a path joining them within a patch with a continuously varying orthonormal frame and a common convex radius. For all sufficiently small positive $\rho$, their equal-leg opposite-end distances $c_1(\rho),c_2(\rho)$ differ by the curvature expansion. Moving the base along the patch realizes every distance between them by continuity. At all these distances $A$ must equal $2A(\rho)$, so $A$ is constant on the entire interval. The midpoint $m(\rho)=(c_1(\rho)+c_2(\rho))/2$ is continuous, positive for $\rho>0$, and tends to zero as $\rho\downarrow0$. The intermediate-value theorem shows that every sufficiently small positive $d$ occurs as such a midpoint, interior to its interval of constancy. Thus $A$ is locally constant at every point of a full connected positive interval, and consequently constant there. Taking legs and their opposite-end distance inside that interval forces the constant to equal twice itself, hence to be zero. The curvature-dependent normal clock constructed above has explicit registered endpoint dependence and a specified path family, which is how it achieves the exact scalar equivalence.
 
 ## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
 
