@@ -429,3 +429,20 @@ $\xi$ 足够小时，下端控制损失，给出 $\sqrt{8\xi}+O(\xi^{3/2})$。�
 以半长为 $r$ 的弧上三个独立均匀端点作参考，对三项谐波的平均逐坐标中心化并用其上确界归一。取正负两种倾斜密度，强度 $0<c<1$，三组成对边缘均保持原样。全失败率分别为 $(8+c)r^6/45+O(r^8)$ 和 $(8-c)r^6/45+O(r^8)$，两率之比趋于 $(8+c)/(8-c)$。对于保持交换、共同转动与反射对称的固定光滑读数，低于六阶的项都由成对边缘决定。若制备之初选定一个端点，可保留四阶三点项。在已可交换的制备上事后指定端点，两种读法的期望仍与循环平均一致。[圆弧上的三体谐波、锐六阶与读数比](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7313124445)
 
 在预先指定端点的实验中，制备时让首两点对称，并给第三点一个固定角色。参考角独立均匀分布于 $[-r,r]$，其中 $0<r\le\pi/8$。令 $m=\sin(4r)/(4r)$、$U(t)=\sin(2t)/\sin(2r)$、$V(t)=(m-\cos(4t))/(1-\cos(4r))$。由于 $U,V$ 均值均为零，密度 $1\pm c\,U(\theta_1)U(\theta_2)V(\theta_3)$ 保持每一组两点边缘。令 $d_{ij}=2\kappa_{ij}-1$，用同组三点的三个平方重叠可读得 $H=2d_{13}d_{23}-d_{12}=\cos(2\theta_1+2\theta_2-4\theta_3)$。两种制备的 $H$ 均值相差 $(256c/405)r^4+O(cr^6)$。共同转动整段圆弧保持 $H$。 [指定端点的制备与有限半径计算](https://github.com/the-omega-institute/trureturing-experiments/blob/5b049cc3516ea81048b80bd61104cfddfff0c96e/experiments/ch39-omega-research/replay/ch39-labelled-circle-arcs.md)
+
+## 太极子弧的霍普夫相位与超长 {#ou-taiji-subarc-holonomy-excess}
+
+`ARGUED` 采用单位 $S^3$ 的定轴霍普夫联络与[太极 S 分界弧](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)。在图册 $z=2u-1+2iw$ 中，上半弧满足 $|z|^2+\operatorname{Re}z=0$。逆立体投影把它送到余纬 $b=\pi/4$ 的小圆。若用 Cayley 标定，经典 RH [@thm-ou-ch03-imported-rh] 通过 $|(\rho-1)/\rho|=1$ 给出单位图册尺度。
+
+一般取余纬 $0<b<\pi/2$、半经度跨度 $0<d<\pi/2$ 的小圆子弧。记 $c=\cos b$、$s=\sin b$。沿较短大圆弧返回并闭合，返回弧所在过球心的平面给出经度 $\varphi$ 处的余纬 $\tan b_g(\varphi)=\tan b\cos d/\cos\varphi$。按图册定向，霍普夫曲率为单位立体角形式的一半。顺时针绕行时，水平提升给出正相位 $\Phi$。以半径 $r$ 的圆球底空间度量路径长度，单位 $S^3$ 的黎曼浸没有 $r=1/2$。于是
+
+$$
+\Phi=\arctan(c\tan d)-cd,\qquad
+\Delta=2r\bigl(sd-\arcsin(s\sin d)\bigr),
+$$
+
+其中 $\Delta$ 为小圆弧比返回弧多出的长度。两弧之间积分曲率得 $\Phi=\tfrac12\int_{-d}^d(\cos b_g-c)\,d\varphi$。以 $\sin\varphi$ 换元，第一项为 $\arcsin(\sin d/\sqrt{1+\tan^2 b\cos^2d})=\arctan(c\tan d)$。端点单位方向的点积为 $1-2s^2\sin^2 d$，故较短返回弧长为 $2r\arcsin(s\sin d)$。
+
+记 $A=\sqrt{1-s^2\sin^2 d}$，导数比为 $\Phi'/\Delta'=\frac{s}{2rc}(1+\cos d/A)$。其中 $\cos d/A$ 的导数为 $-c^2\sin d/A^3<0$。两读数在 $d=0$ 都为零，且 $\Delta'>0$，故 $\Phi/\Delta$ 是递减导数比关于 $\Delta'$ 的加权平均。从 $\tan b/r$ 到 $(\pi/2)(1-c)/(2r((\pi/2)s-b))$，该比值严格递减。$d$ 趋零时，两项均按三次消失，$\Phi=cs^2d^3/3+O(d^5)$、$\Delta=rsc^2d^3/3+O(d^5)$。
+
+取 S 分界弧端点 $(u,w)=(1/8,\sqrt3/8)$ 与 $(3/8,\sqrt3/8)$。其底空间单位方向点积为 $27/35$，故 $\tan d=2\sqrt6/9$。相位为 $\arctan(2\sqrt3/9)-\arctan(2\sqrt6/9)/\sqrt2$，区间积分将其夹在 $0.0149430072310882017639$ 与 $0.0149430072310882017641$ 弧度之间。反向绕行使相位变号。在以圆球底空间为空间的静态积度量下，若两路共同速度为 $0<v<1$，则坐标时与固有时之差的大小分别为 $\Delta/v$ 与 $\sqrt{1-v^2}\Delta/v$。这些弧长采用底空间的圆度量。此处若使用平面零 $\pi$ 弧长钟，需要换算度量。
