@@ -349,6 +349,19 @@ $$
 
 在同一余弦乘积律下，一次和两次正交可以有相同的端点、路长和时钟读数。取 $0<b<\pi/4$，设 $x=2\arctan(\sin 2b)$、$a=x/2+b$。让两段取角长 $(a,a)$，三段取 $(x,b,b)$。两条路线总角长都是 $x+2b$。由 $1-\cos x=\sin x\sin 2b$ 得 $\cos^2a=\cos x\cos^2 b$，所以也有相同的首末内积。可将两路旋到同一对端点。按[静态乘积时空](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)取同一恒速，允许在接缝改变方向，两路便同时到达且累积同一固有时。
 
+`ARGUED` 在极小圆弧体的正则边界上固定起点 $A$，记 $N$ 为 Gauss 法线。在 $N(A)\cdot N(q)>0$ 的区域取钟势 $\Theta(q)=-\log(N(A)\cdot N(q))$。沿任意留在该区域的分段光滑路线 $\gamma$，法线钟读数是线积分 $\int_\gamma d\Theta=\Theta(\gamma_{\rm end})-\Theta(\gamma_{\rm start})$。因此同端点的各路线共享累计读数，而局部钟速 $\dot\Theta=-N(A)\cdot dN(\dot\gamma)/(N(A)\cdot N(\gamma))$ 随所在点和运动方向变化。逆向段可给出负增量。这个等价关系使用带符号的端点钟势。
+
+在上面法线球的一次与两次正交算例中，沿每条法线球短弧以共同的恒定法线角速度 $\nu>0$ 行进。取足够小的 $b$ 时可将两条路线放入同一正则带，并经逆 Gauss 映射送到实际弧体。写本段法线为 $N(\gamma)=P\cos s+U\sin s$，其中 $s$ 从零走到腿角 $a_i$，$P$ 是起始法线，$U$ 是单位起始切向。登记顶点间的余弦乘积律给出末端重叠 $(N(A)\cdot P)\cos a_i$，因此 $N(A)\cdot U=0$。代入便得重叠 $(N(A)\cdot P)\cos s$ 和局部钟速 $\nu\tan s$。它在每次接合之后从零开始，两个总读数仍同为 $-\log H$，参考时间同为 $S/\nu$。
+
+以同一参考钟积分钟速平方，单段贡献为 $\nu(\tan a_i-a_i)$。因此两次接合与一次接合的钟速平方积分之差为
+$$
+\nu(\tan x+2\tan b-2\tan a)
+=\frac{4\nu v^3(1+v^2)}{(1-v^2)^2}>0,\qquad v=\tan b.
+$$
+这里用到了 $\tan(x/2)=2v/(1+v^2)$、$a=x/2+b$ 和两条路线相同的总法线角 $S$。累计等值保留了钟势差，平方积分仍能分辨局部走时剖面。
+
+`MODEL` 区域间的物理比钟另由时空度规定义。若静态模型的度规为 $-c^2\mathcal N(q)^2dt^2+g_{\rm body}$，其中 $\mathcal N(q)>0$，同一静态坐标下两地静止钟的速率分别为各地的 $\mathcal N(q)$。运动钟沿各自的类时世界线积分 $d\tau/dt=\sqrt{\mathcal N(q)^2-\|\dot q\|_{g_{\rm body}}^2/c^2}$。法线钟势给出一个端点等价类。把它解释为物理比钟读数，需要另外给出度规和钟的耦合。[两条路线的抵达时刻与固有时](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)
+
 若把两条路线都沿同一最短弧闭合，再撤去实验室方向标记，仍可读三根正交切向的初末内积平均，即闭路输运迹的三分之一。更一般地，两腿 $p,q$ 和三腿 $x,y,z$ 可各取正锐角，保持相同总长 $s$ 和余弦积 $H$。给定三腿，存在匹配的两腿恰当 $s<\pi$ 且 $\max(0,\cos s)<H\le\cos^2(s/2)$，因为 $2H=\cos s+\cos(p-q)$。以 $A_1,A_2$ 表示一转、二转的主回转角。球面直角三角形的半超额满足 $\tan(H_{uv}/2)=\tan(u/2)\tan(v/2)$。三腿扇形分解所得两条回转轴互相垂直，旋子乘积的实部就是两个半超额余弦之积。因而两路分别满足 $\cos^2(A_j/2)=2\prod_{v\in I_j}\cos^2(v/2)/(1+H)$，其中 $I_1=(0,p,q)$、$I_2=(x,y,z)$。
 
 全部可匹配的正三腿都有 $A_1>A_2$。将三腿按长短排序，保持总长和余弦积，从最短腿为零的边界向内增加它。中、长腿由这两个约束确定。沿途 $\sum_v\log\cos(v/2)$ 严格上升，因为函数 $t\mapsto t/(1+\sqrt{1+t^2})$ 在 $t=\tan v>0$ 上严格凹。于是三腿路线的初末内积平均也严格较大。对于上面的 $(a,a)$ 与 $(x,b,b)$，$b\downarrow0$ 时，主角差的首项为 $(9-\sqrt{33})b^2/2$，内积平均差的首项为 $4b^4$。按同一正零点高度 $\gamma$ 选 $b=\arctan(\log 2/\gamma)$，两路的算术钟均读 $\cos(-\gamma\log H)$。在第一枚正零点处，初末内积平均仍相差约 $2.28836\times10^{-5}$。选腿规则是实验接线，回转计算使用本节的圆联络。[全参数不等式与逐边输运](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304486775) · [小弧展开与实际零点读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304397721)
