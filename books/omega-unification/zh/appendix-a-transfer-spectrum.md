@@ -241,6 +241,10 @@ $$
 
 此和在开右半平面给出解析函数，由可和概率权重延至连续边界值。在时间 $it$ 处的实部即为 $C(t)$。等价地，在平方可和谱空间上取正乘法 Hamiltonian $H_\Gamma(\lambda)=\lambda$ 及坐标 $\sqrt{p_\lambda}$ 的向量，其实时酉关联的实部为 $C(t)$。正能量处方给出了这一指定谱观测的精确时间延拓。
 
+### 同斜率的零点谱反射 {#ou-same-tilt-zero-reflection}
+
+将同一只钟按正斜率 $r$ 向实时方向倾斜，一端取共轭时的反射矩阵仍是 Gram 矩阵。两端使用同号斜率时，最低层可使反射读数出现负值。[零点谱的证据与有限曝光](appendix-a-window-cutoffs-and-path-memory.md#ou-tilted-zero-reflection-shutters)
+
 一种联合原生模型取固定增益 $\kappa>0$ 及分块转移 $T=P^2$。在乘积 Hilbert 空间上，$T\otimes e^{-a\kappa H_\Gamma}$ 为正，且在谱支撑上的能量为 $\mathsf H\otimes I+I\otimes\kappa H_\Gamma$。另一种联合模型在整条路径上保留同一零点虚部，以实际对数内积钟 $\tau(X,Y)=-\log((X\cdot Y)/N)$ 重加权每条锐角边。对于绝对虚部 $\lambda$，将 $w(u)$ 替换为 $w(u)e^{-\kappa\lambda\tau(X,Y)}$。由于此权重仅依赖内积，条件原生转移 $P_\lambda$ 仍在各轨道对称且已归一化。沿用完整谱概率及轨道测度，扩大后的持久谱标签载体具有自伴压缩 $\bigoplus_\lambda P_\lambda$。两指令的正转移为 $\bigoplus_\lambda P_\lambda^2$，反射配对为各标签上的和 $\sum_\lambda p_\lambda\|P_\lambda g_\lambda\|^2$。隐藏标签的观测也保持非负。Pell 轨道上各条件类反差在分块前仍有特征值 $-1/2$，分块后为 $1/4$。两种构造明确指定了谱与路径的耦合。将重构分块时间物理认同为可变边时长之和，还需进一步构造其时间演化。
 
 `ARGUED` 这个已有的正持久谱耦合也保留[上述 $x,v,D_n$ 的支撑障碍](appendix-a-actual-body-transport.md#ou-boundary-native-observation)。每个有限 $\lambda$ 上的 $w(u)e^{-\kappa\lambda\tau}$ 都严格正，所以对每个有限 $n$，同一 $D_n$ 仍满足 $P_\lambda^n(x,\rho^{-1}D_n)>0$、$P_\lambda^n(v,\rho^{-1}D_n)=0$。若标签可见，对每个有正谱概率的固定标签应用上述条件方差证明。若标签隐藏，在平稳隐藏空间 $(q,\lambda)$ 上保留原乘积律 $\mu(q)p_\lambda$，转移为 $T=\bigoplus_\lambda P_\lambda^n$，观测仅为 $\rho(q)$。给定 $(q,\lambda)$ 的两侧概率为 $r(q,\lambda)=P_\lambda^n(q,\rho^{-1}D_n)$，同一条件方差恒等式仍成立，并由 $x$ 上为正、$v$ 上为零而严格正。因 $0\le r,r^2\le1$ 且 $\sum p_\lambda=1$，全部混合期望绝对收敛，任何尾部误差都至多为该尾的谱质量；未作零点截断，也未重抽持久标签。RH 在这里仍是已证明的 [@thm-ou-ch03-imported-rh]，其冻结记录采用 `Classical.choice`、`Quot.sound`、`propext` 三个标准公理。新支撑与条件方差论证是书面推导；正谱磨光没有消除被尖端注册隐藏的轨道信息。
@@ -685,13 +689,10 @@ $f$ 关于每个整数都是奇函数。正转移时，以 $p\mapsto 2-q-p$ 反�
 
 一次有标定的均值读数即可分开这对色散。取正转移 $q=1/2$，二次项的平均能差为 $1/2$，而 $\int_0^1 p^3(1-p)^3\,dp=1/140$。由反周期延拓和单位带的中点对称性，$\mathbb E[f(P+1/2)-f(P)]=-4\int_{1/2}^1 f(p)\,dp=-1/70$。两条色散的均值分别为 $17/35$ 和 $18/35$。绝对误差严格小于 $1/70$ 时，两种报告落在阈值 $1/2$ 的两侧。[占据带能差的原始推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296622062)
 
-## 十九站高斯壳的键流与通量反演 {#sec-ou-appa-shell-flux-current}
+## 十九站高斯壳的键流与通量反演
 
-十九站点壳的计算见[十九站高斯壳的键流与通量反演](appendix-a-shell-projection.md#sec-ou-appa-shell-flux-current-shell)。
-
-### 逐站四次耦合的连通四阶读数 {#sec-ou-appa-shell-site-cumulants}
-
-十九站点壳的计算见[逐站四次耦合的连通四阶读数](appendix-a-shell-projection.md#sec-ou-appa-shell-site-cumulants-shell)。
+- <a id="sec-ou-appa-shell-flux-current"></a>[十九站高斯壳的键流与通量反演](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-flux-current)
+- <a id="sec-ou-appa-shell-site-cumulants"></a>[逐站四次耦合的连通四阶读数](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-site-cumulants)
 
 ## 三个电荷的一步与两步轻模空间共用一个酉变换 {#sec-ou-appa-three-charge-transport}
 

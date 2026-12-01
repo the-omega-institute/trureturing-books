@@ -76,6 +76,7 @@
   - [有限凯莱标签的最小互信息](appendix-a-cayley-label-information.md)
   - [雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
   - [有限温转移谱的辨识与误差](appendix-a-transfer-spectrum.md)
+  - [十九站高斯壳的键流与通量反演](appendix-a-gaussian-shell-bond-currents.md)
   - [实际法线时间与相干标架动力学](appendix-a-actual-normal-frame-dynamics.md)
 - [附录 B 受控术语词典、六层证据总账与实时形式化统计](appendix-b.md)
   - [惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)
