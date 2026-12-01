@@ -544,6 +544,26 @@ $$
 
 这两式给出首阶系数的反演尺度。距 $t=0$ 极端系数的差为 $e\downarrow0$ 时，有 $t\asymp e/\log(1/e)$。距 $t=t_0$ 公共系数的差为 $e$ 时，有 $t_0-t\asymp e^2$。系数与 $C_0$ 的差的符号保留折点支。上述反演先固定等时族的 $t$，再使 Cayley 尺度趋零。
 
+### 从行程时长的二阶项恢复尖点径向比 {#ou-body-intrinsic-tip-length-ratio}
+
+`ARGUED` 在精确等法向角构造中，取正极限纬度 $a,b$，其中 $b=a+1$，且 $t=a/b$ 落在 $(0,\sqrt2-1)$。当连续法向角指定为 $\epsilon$ 时，一次与两次接合路线的共同实际弧长满足
+
+$$
+\ell(\epsilon,t)=h\epsilon+\frac{a+b}{2\rho_0}\epsilon^2+O_t(\epsilon^3),\qquad
+a+b=\frac{1+t}{1-t}.
+$$
+
+中腿的缩放径向位移为 $M(\epsilon)=1+O_t(\epsilon^2)$。射击构造光滑依赖尺度，中腿的参考为经向，故其缩放角向位移为 $O_t(\epsilon)$。一条法向腿的球面纬度余弦律给出，其余弦等于纬度差的余弦，加上端点纬度余弦的乘积乘以角向余弦相对一的缺陷。对此中腿，后一缺陷是 $O_t(\epsilon^4)$。因其规定法向角是 $\epsilon$，法向纬度差为 $\epsilon+O_t(\epsilon^3)$。由径向长度展开，中腿实际长度是 $h\epsilon+O_t(\epsilon^3)$。由实际正交，两条外腿的缩放径向位移均为 $O_t(\epsilon^2)$。它们在缩放法向度量中的极限角向长度各为一，因此在实际长度中给出 $a\epsilon^2/(2\rho_0)$ 和 $b\epsilon^2/(2\rho_0)$ 两项。合并即得展开式。
+
+端点法向钟经 $\epsilon=\arccos(w^{1/3})$ 确定该角。以大的 RH 正零点纵坐标给出 Cayley 重叠时，行程长度为
+
+$$
+\ell(\gamma,t)=\frac{h}{\sqrt{12}\gamma}
++\frac{1+t}{24\rho_0(1-t)}\gamma^{-2}+O_t(\gamma^{-3}).
+$$
+
+二阶系数严格递增，其导数为 $1/[12\rho_0(1-t)^2]$。弧长报告的绝对误差若为 $\eta$，推得的二阶系数改变量至多为 $\gamma^2\eta$。在所允许的 $t$ 区间的任一紧子区间，若规定标定与公共速度精确，反演误差为 $O(\gamma^2\eta+\gamma^{-1})$。两种竞争折点符号的弧长精确相同。余下符号可由前式的带符号实际输运读数恢复。
+
 ## 有理法线输运与实际累积几何扩散时钟 {#ou-actual-normal-frame-diffusion}
 
 `MODEL` 取正则体边界带 $[-L,L]\times S^{d-1}$，其中 $0<L<\pi/(4\sqrt2)$、边界维数 $d=2,3$。实际度规为 $du^2+f(u)^2g_S$，$f=(\sqrt2\cos(\sqrt2u)-1)/2$。记 $m=d-1$、$p(u)=f(u)^m$。三维时有向标架可表示为环境 $F\in SO(4)$，首列 $F e_0=N(u,v)$，其余列为有向切标架。法线为 $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$，精确法线旋转在 $S=\operatorname{diag}(-1,1,1,1)$ 下满足 $C(SP,SN)=SC(P,N)S^T$。

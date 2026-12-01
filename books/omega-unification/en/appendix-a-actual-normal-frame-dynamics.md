@@ -542,6 +542,26 @@ $$
 
 These laws describe the inverse resolution of the limiting coefficient. A coefficient difference $e\downarrow0$ from the extreme at $t=0$ gives $t\asymp e/\log(1/e)$. A difference $e$ from the common value at $t=t_0$ gives $t_0-t\asymp e^2$. The branch sign is retained by the signed difference from $C_0$. These inversions refer to the limiting coefficients of an equal-time family with fixed $t$ before taking the Cayley scale to zero.
 
+### Recovering the tip scale ratio from the second travel-time term {#ou-body-intrinsic-tip-length-ratio}
+
+`ARGUED` Use the exact equal-normal-angle construction with positive limiting latitudes $a,b$, where $b=a+1$ and $t=a/b$ lies in $(0,\sqrt2-1)$. At prescribed consecutive normal angle $\epsilon$, the common actual arclength of the one- and two-join routes satisfies
+
+$$
+\ell(\epsilon,t)=h\epsilon+\frac{a+b}{2\rho_0}\epsilon^2+O_t(\epsilon^3),\qquad
+a+b=\frac{1+t}{1-t}.
+$$
+
+The middle leg has scaled radial displacement $M(\epsilon)=1+O_t(\epsilon^2)$. In the shooting construction its scaled angular displacement is $O_t(\epsilon)$ by smooth dependence and the meridional reference. For a normal edge the spherical cosine law in latitude gives its cosine as the cosine of its latitude difference plus the product of the endpoint latitude cosines times the defect of the angular cosine from one. The latter defect is $O_t(\epsilon^4)$ for this middle edge. Since its prescribed normal angle is $\epsilon$, the normal latitude difference is $\epsilon+O_t(\epsilon^3)$. The middle actual length is $h\epsilon+O_t(\epsilon^3)$ by the radial length expansion. Each outer leg has scaled radial displacement $O_t(\epsilon^2)$ by actual orthogonality. Their limiting angular lengths in the scaled normal metric are one each, giving the two terms $a\epsilon^2/(2\rho_0)$ and $b\epsilon^2/(2\rho_0)$ in the actual length. This proves the expansion.
+
+The endpoint normal clock fixes the angle through $\epsilon=\arccos(w^{1/3})$. At the Cayley overlap of a large positive RH ordinate the travel length is
+
+$$
+\ell(\gamma,t)=\frac{h}{\sqrt{12}\gamma}
++\frac{1+t}{24\rho_0(1-t)}\gamma^{-2}+O_t(\gamma^{-3}).
+$$
+
+The second coefficient is strictly increasing, with derivative $1/[12\rho_0(1-t)^2]$. An arclength report with absolute error $\eta$ changes the inferred second coefficient by at most $\gamma^2\eta$. On each compact subinterval of the admitted $t$ range, the inverse thus has error $O(\gamma^2\eta+\gamma^{-1})$ when the prescribed calibration and common speed are exact. The two competing corner signs share this arclength exactly. The signed actual transport recovers the remaining sign by the preceding formula.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.
