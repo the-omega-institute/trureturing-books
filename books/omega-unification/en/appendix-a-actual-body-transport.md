@@ -78,6 +78,51 @@ The homogeneous quadratic degree is minimal for a polynomial ray representative 
 
 Retain the full 64-address kernel $P$, group $G$, full-support height law $\mu$ and normalization $Z$ from the [full rational unit sphere extension in the transfer-spectrum appendix](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection), together with its real Haar preparation. We test the observations of these specified processes through the registration above, keeping their weights and preparations. The coarsest state retaining addresses and raw clocks is projective equality; see [guarded return tomography](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state) for necessity and sufficiency. With addresses erased, the [raw summed-duration proof for the transfer kernel](appendix-a-transfer-spectrum.md#ou-raw-duration-coarsening) establishes the joint endpoint/duration obstruction for every coarser state and the stationary past/future clock dependence.
 
+<a id="ou-boundary-native-endpoint-limit"></a>
+
+**Endpoint observations and continuous body paths.** `ARGUED` The [finite-range proof](appendix-a-transfer-spectrum.md#ou-native-endpoint-continuous-limit)
+applies to the static endpoint reading $\rho$, with $M=144$ in the induced Euclidean metric of one fixed actual boundary.
+For the full native alphabet use the whole-imaginary-space boundary analogue. On the original spindle with
+$V=\operatorname{span}(i,j)$, every registered endpoint must lie in $\mathbb P(\mathbb R1\oplus V)$;
+the full alphabet cannot be assumed to preserve that domain. Further tip collapse cannot increase the path's range.
+Prescribed continuous arcs can visit infinitely many points between fixed endpoints. An added arc phase,
+an accumulated clock or a history reading falls outside this static endpoint observation.
+
+To transfer the conclusion to interpolants $\widetilde Y_n$ in the same metric target, a precise sufficient condition is,
+for every finite list of times,
+
+$$
+\max_{0\le j\le k}d\bigl(\widetilde Y_n(t_j),Y_n(t_j)\bigr)
+\xrightarrow{\Pr}0.
+$$
+
+A discrepancy tending to zero uniformly in probability on bounded intervals is stronger than needed here.
+For $k=M$, the test function in that proof satisfies
+$|\Phi(\widetilde Y_n(t_0),\ldots)-\Phi(Y_n(t_0),\ldots)|\le\min(1,2\max_j d(\widetilde Y_n(t_j),Y_n(t_j)))$.
+Its expectation tends to zero: it is at most $2\delta$ when the maximum discrepancy is at most $\delta$,
+and at most one on the complementary event, whose probability tends to zero.
+Take the limit superior in $n$, then let $\delta\downarrow0$.
+If the interpolants' joint finite-dimensional distributions converge to a continuous process, the same dense-time
+proof makes that limit a random constant, without first assuming an endpoint limit. Prescribing arcs does not ensure this discrepancy vanishes.
+
+One-time marginals alone do not suffice. A fair bit $B$ held constant and a path jumping from $B$ to $1-B$ at $T/2$
+have the same fair-bit marginal at every time but different joint laws. The two-value jump path itself shows why
+continuity is needed; constant paths alternating between zero and one with $n$ show that finite range need not give convergence.
+A random constant law is permitted. This classifies limits conditional on continuity; it does not require continuous
+endpoint diffusion for physical unification.
+
+The existing [tunable rational waist connectors](appendix-a-actual-normal-frame-dynamics.md#ou-waist-log-diffusion) and
+[normal-frame diffusion](appendix-a-actual-normal-frame-dynamics.md#ou-actual-normal-frame-diffusion) give separate positive constructions
+by changing connectors or meshes, without this uniform native-orbit bound.
+The [dense action with one extra gate](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate) supplies approximation
+in an extended alphabet; a prescribed finite word does not establish the actual program's rule selection.
+The [definition of the broader rational ISA](https://github.com/the-omega-institute/trureturing-books/blob/481e2ab7b24d43fee6d719fdbc2fc1406a67c0c5/books/quantum-geometry/en/ch38-s14-omega-fractran-observer-rational-isa.md?plain=1#L152)
+selects the first lattice-closing rule at each beat and halts when none closes; using it must preserve both rules.
+An enlarged process, encoded trace or added arc phase is not thereby identified with the original persistent law.
+Classical RH remains the proved input [@thm-ou-ch03-imported-rh]. This written deduction on the specified `MODEL`
+leaves the original-process/body intertwiner, physical weights and gain selection, and the
+[four zero-fit physical derivations](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#prob-ou-ch15-three-unclosed-red-lines) unresolved.
+
 **Boundary transitions after erasing addresses.** `ARGUED` Use the minimal-arc registration $\rho$ above, first on the whole-imaginary-space analogue with the full 64-address kernel. A summed quotient transition requires strong lumpability: for any $x,v$ in one registration fiber and every boundary event $D$, one must have $P^n(x,\rho^{-1}D)=P^n(v,\rho^{-1}D)$. The existing full rational kernel fails this condition for every strictly positive acute weight and every finite $n\ge1$.
 
 Take rational unit spinors of the same squared-norm class one,

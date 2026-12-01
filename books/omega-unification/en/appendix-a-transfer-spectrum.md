@@ -204,6 +204,46 @@ The one-instruction obstruction persists on this carrier. The full $G$ orbit of 
 
 For the two-instruction model the reconstructed space is the closure of the range of $P$ in the weighted direct sum. Diagonalize on each finite orbit and retain the eigenvectors of $P^2$ with eigenvalues $\lambda>0$. For any fixed block duration $a$, define energy $-a^{-1}\log\lambda$ on these modes. The domain consists of vectors whose energy-weighted coefficients are square summable. This densely defined diagonal Hamiltonian is self-adjoint and nonnegative, and multiplication by the unit phases $e^{it\log\lambda/a}$ gives its real-time unitary group, even if the nonzero eigenvalues accumulate at zero. The construction also restricts to any nonempty union of full native orbits, with the same height prescription after normalization. To identify the original chosen meridians of $\mathcal B_\Omega$ with these paths requires a map preserving their domain and connections, and a derivation of the physical duration and weight. The height exponent six is a specified measure choice in this existence result.
 
+<a id="ou-native-endpoint-continuous-limit"></a>
+
+**Continuous limits of finite endpoint ranges.** `ARGUED` Fix a metric space $(E,d)$ and $I=[0,T]$, $T>0$.
+Let random paths $Y_n:I\to E$ satisfy $|Y_n(I)|\le M$ almost surely, for one positive integer $M$
+independent of $n$ and the sample; the finite ranges may vary between paths.
+If all joint finite-dimensional distributions converge weakly to a process $Y$ with almost surely continuous paths,
+then $Y(t)=C$ simultaneously for all $t\in I$, almost surely, for an $E$-valued random variable $C$.
+This conditional conclusion asserts neither convergence nor tightness, and needs no uniform separation of values.
+
+For the proof, at any fixed $M+1$ times use the bounded continuous function
+
+$$
+\Phi(x_0,\ldots,x_M)=\min\!\left(1,\min_{i<j}d(x_i,x_j)\right).
+$$
+
+The tuple from every $Y_n$ has a repeated value, so $\mathbb E\Phi=0$; joint weak convergence preserves this expectation.
+Since $\Phi\ge0$, the limiting tuple also has a repeated value almost surely. Take the countable dense set
+$D=(\mathbb Q\cap I)\cup\{0,T\}$ and discard the null exceptions for all its $M+1$ tuples at once.
+Then $|Y(D)|\le M$. On the same probability-one event, continuity gives
+$Y(I)\subseteq\overline{Y(D)}=Y(D)$, since a finite set is closed.
+If the path left $Y(0)$, the continuous function $t\mapsto d(Y(t),Y(0))$ would take every value
+in a nondegenerate interval, contradicting the finite range. Thus the path is constant, with a possibly random law.
+
+In the native `MODEL` on the rational or real unit carrier, every signed path stays in $Gq_0$, with at most 288 states.
+Since $G$ contains $q\mapsto-q$ and no nonzero state is fixed by it, an antipodal static reading has at most 144 values.
+For each $n$, allow a random initial state and persistent mark $z_n$, with preparations varying with $n$,
+compose the [original conditional kernel](#ou-native-persistent-posterior) instruction by instruction, and use an observation $f_n(q,z_n)\in E$
+fixed throughout that path to define
+
+$$
+Y_n(t)=f_n(q_{n,N_n(t)},z_n),\qquad N_n(t)\in\mathbb N_0.
+$$
+
+Each sampling index is finite and may depend on the path; endpoint time changes, blocking and stopping select endpoints.
+Keep the actual signed acute guard $0<q\cdot g_aq<1$, without admitting negative overlaps or resampling the persistent mark.
+Use $M=288$ for a general static reading, or $M=144$ if $f_n(-q,z)=f_n(q,z)$; further body collapse can only reduce the bound.
+Every continuous joint finite-dimensional limit of these readings is therefore a random constant, even after mixing
+preparations and marks. The proof needs no stationarity, Markov observation, irreducibility or spectral moment.
+The scope for actual body paths and interpolation is given in the [boundary endpoint-limit discussion](appendix-a-actual-body-transport.md#ou-boundary-native-endpoint-limit).
+
 **The quotient transition of the boundary observation.** The [complete registration-fiber proof](appendix-a-actual-body-transport.md#ou-boundary-native-observation) shows that for every strictly positive acute weight and finite $n\ge1$, this full rational kernel $P^n$ fails strong lumpability and the boundary observation of the specified full-support stationary law is non-Markov. The same proof retains the lumpable twelve-Hurwitz-ray exception and the almost-everywhere Markov factor for the real Haar preparation. With addresses and the actual acute raw clocks retained, the coarsest refinement is projective equality, by the complete [guarded return tomography argument](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state).
 
 <a id="ou-raw-duration-coarsening"></a>
