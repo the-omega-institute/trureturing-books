@@ -232,6 +232,155 @@ $$
 $z\mapsto z+c$、$w(u)\mapsto w(u)u^{-c}$ 校准歧义仍如原历元论证。
 源保持切口没有改变原有几何、连续端点极限或最近端点反射检验的观测合同。
 
+<a id="ou-native-source-holding-reflection-detail"></a>
+
+**源保持原始钟的反演与全射线反射形式。** `ARGUED`
+在[原始钟的平稳准备](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations)中，
+每条指令完成之前始终读其源射线。这个完整射线过程的普通用时反演恰在准备集中于
+[恒时长例外 $\mathcal E$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure)时成立。
+然而，包括这些可逆例外在内，每个指定的平稳分量概率都在完整射线柱代数上有严格负的
+OS 配对，且两个正时刻的读数已足够。问题在于保持区间归属哪一个端点，以及实际时间切口所见的区间长度。
+
+保持时间与后继方向的依赖是半 Markov 反演理论中的既有问题，参见 Ertel、van der Meer 与 Seifert，
+[*Operationally Accessible Uncertainty Relations for Thermodynamically Consistent Semi-Markov Processes*, §II.5](https://arxiv.org/html/2111.13113#S2.SS5)
+的方向—时间独立性条件。以下直接证明此原生过程的精确结论，包含原子时长及隐藏标记混合，不借用该文连续密度表述的未核对推广。
+
+沿用全部 64 地址及重数、带符号守卫 $0<u<1$、有限严格正权重、每条路径上的有限标记值
+$z=\kappa\lambda$（保留完整可数谱混合）和原逐指令条件复合律；实载体的权重为 Borel 函数。
+以 $i=(O,\lambda)$、$m_i=m_O(z)$、$\delta(O)=\min T_O>0$ 表示既有分量数据，
+$p_i(x,y)$ 为擦去地址后的完整射线历元核，$\pi_O$ 为轨道上均匀射线律。
+逆地址使 $p_i$ 对称，完整时长直方图在轨道上恒定，故在 $P_i$ 的时间切口，
+源射线律也为 $\pi_O$：每个源点的总长度偏置恰为同一 $m_i$。
+取任意分量概率 $\alpha(di)$，允许轨道与标记相关，记 $P_\alpha=\int P_i\alpha(di)$。
+不假设 $J_\alpha=\int m_i^{-1}\alpha(di)$ 有限，也不假设跨轨道的统一时长下界。
+
+这里反射为 $(\Theta X)(t)=X(-t)$，不插入空间反射 $F$。
+完整射线未来柱代数包含任意有限个正时刻射线的所有有界 Borel 函数；
+OS 正性指其上每个 $F$ 都有 $Q_\alpha(F)=\mathbb E_{P_\alpha}[\overline{F(\Theta X)}F(X)]\ge0$。
+每个确定时刻为历元的概率在各分量上为零，混合后仍为零。
+若在右连续、有左极限的路径空间上定义反射，则用 $X((-t)-)$；它与上述约定给出相同的确定时刻柱律。
+以下全路径的全变差也采用这个右连续版本。
+每个合法地址都改变完整射线，否则绝对重叠为一，违反守卫。
+相邻合法射线因而给出时长
+$\tau(x,y)=-\log|q_x\cdot q_y|$，其中 $q_x,q_y$ 为单位代表。
+绝对值只解码已合法的正重叠，不增加负重叠边。
+
+**反演的精确分类。** 令 $\mathscr S$ 为这样的双侧射线路径事件：每个保持 $x_n$ 的完整区间，
+其长度为 $L_n=\tau(x_n,x_{n+1})$。
+各路径在紧时间窗内只有有限次真实跳跃，故稠密有理时刻的完整射线读数恢复这些区间、相邻射线及长度；
+$\mathscr S$ 因而为可测事件，且 $P_\alpha(\mathscr S)=1$。
+反演后同一区间的后继是 $x_{n-1}$，所以反演路径满足 $\mathscr S$ 恰要求
+$L_n=\tau(x_n,x_{n-1})=L_{n-1}$ 对每个 $n$ 成立。
+在 $\mathcal E$ 外，[原条件时长律](#ou-native-persistent-posterior-detail)为含至少两个正概率值的独立同分布律。
+全部未来完整时长相等的概率为零：若各值概率为 $a_j$，前 $N$ 条相等的概率为
+$\sum_j a_j^N\to0$。平稳切口只将当前边按其长度偏置；后续完整指令仍服从原条件律。
+故 $\Theta_*P_i(\mathscr S)=0$ 在例外外成立。
+在 $\mathcal E$ 上全部时长为 $\ell=\log2$，核与标记无关且可逆；
+反向排列平稳历元射线并令均匀相位 $r\mapsto\ell-r$ 保持 $P_i$。
+写 $e_\alpha=\alpha\{i:O\subset\mathcal E\}$，即得
+
+$$
+P_\alpha=\Theta_*P_\alpha\quad\Longleftrightarrow\quad e_\alpha=1,
+\qquad
+\|P_\alpha-\Theta_*P_\alpha\|_{\mathrm{TV}}=1-e_\alpha,
+\quad \|P-Q\|_{\mathrm{TV}}:=\sup_B|P(B)-Q(B)|.
+$$
+
+全变差下界由 $\mathscr S$ 给出，因为 $\Theta_*P_\alpha(\mathscr S)=e_\alpha$；
+上界由两律共有的、质量为 $e_\alpha$ 的例外子测度给出。
+该事件不读标记，因此隐藏标记、显示标记及分量混合均有同一结论。
+有理时刻柱集生成这些路径的可测结构，故非反演不变性也必在某个有限柱律上出现。
+精确全变差公式针对完整无限路径，并不声称每个有限窗口或每种稀疏采样都奇异，亦不给出有限记录的判别速率。
+
+**没有统一时长下界时的负柱函数。** 对任一有界实射线读数 $f$，在固定分量及
+$0\le u<\delta(O)$ 上至多跨过一次跳跃。相位积分中，跨过下一历元的区间长度恰为 $u$，故
+
+$$
+\begin{aligned}
+\mathbb E_{P_i}(f(X_u)-f(X_0))^2
+&=\frac{u}{m_i}\mathbb E_{Q_i}(f(x_1)-f(x_0))^2,\\
+R_i^f(u):=\mathbb E_{P_i}[f(X_0)f(X_u)]
+&=\pi_O(f^2)-\frac{u}{2m_i}\mathbb E_{Q_i}(f(x_1)-f(x_0))^2.
+\end{aligned}
+$$
+
+第二式仅用平稳性把平方增量展开，不要求源保持路径本身反演不变或为 Markov 过程。
+为得到同一个混合律上的检验，令 $B_n=\{O:\delta(O)\ge1/n\}$。
+有限合法重叠公式使 $\delta$ 为完整当前射线可读的 Borel 不变量；$B_n$ 递增覆盖全部轨道。
+选 $\alpha(B_n)>0$，置 $\epsilon=1/n$。
+十个投影坐标 $\phi_{ab}([q])=q_aq_b$（单位 $q$，$0\le a\le b\le3$）分离完整射线。
+每条合法边都改变至少一个坐标，所以至少一个 $\phi=\phi_{ab}$ 满足
+
+$$
+\begin{aligned}
+A&=\int_{B_n}\pi_O(\phi^2)\,\alpha(di)>0,\\
+b&=\int_{B_n}\frac{\mathbb E_{Q_i}(\phi(x_1)-\phi(x_0))^2}{2m_i}\,\alpha(di)>0.
+\end{aligned}
+$$
+
+取 $h(x)=1_{B_n}(O(x))\phi(x)$。这是原律中的当前射线观测，不是另行条件化的物理准备。
+在 $B_n$ 外它沿整条路径为零；在 $B_n$ 上 $m_i\ge\epsilon$，故
+$b\le2\|\phi\|_\infty^2/\epsilon<\infty$。
+积分上述恒等式得到 $R_h(u)=A-bu$，$0\le u<\epsilon$。
+这个步骤只积分有界局部强度，适用于 $J_\alpha=\infty$，无需交换发散的全局导数与积分。
+
+给定任意未来窗口 $(0,T)$，选不同的正时刻 $s,t<T$，足够小使
+$2\max(s,t)<\epsilon$ 且 $R_h(2t)>0$。
+由平稳性，$h(X_s),h(X_t)$ 的普通反射矩阵及其行列式为
+
+$$
+H=\begin{pmatrix}A-2bs&A-b(s+t)\\A-b(s+t)&A-2bt\end{pmatrix},
+\qquad \det H=-b^2(s-t)^2<0.
+$$
+
+因此实际两时刻柱函数
+$F=h(X_s)-R_h(s+t)h(X_t)/R_h(2t)$ 满足
+$Q_\alpha(F)=\mathbb E_{P_\alpha}[\overline{F(\Theta X)}F(X)]=\det H/R_h(2t)<0$。
+上述负性甚至在完整连续射线柱代数和投影坐标多项式柱代数中成立。
+确实，时间切口边际是紧空间 $\mathbb{RP}^3$ 上的 Borel 概率，有理支撑情形也如此。
+连续函数在其 $L^2$ 中稠密，而投影坐标分离点且含常数，Stone–Weierstrass 定理使其多项式一致稠密于连续函数。
+故可用这些多项式逼近 $h$，取该 $L^2$ 范数。平稳性给出各正、负测试时刻相同的逼近误差；
+Cauchy–Schwarz 不等式使有限个反射乘积收敛，足够好的有限次逼近仍有严格负配对。
+这个论证不要求跳跃路径连续。
+
+**可逆例外也有显式负值。** 在有理单位载体上，例外为十二条 Hurwitz 射线。
+置 $h_H(x)=1_{\{x=[1]\}}$，它在其他原生轨道上为零。
+若该轨道的时间质量为 $e_H>0$，均匀源律及恒时长 $\ell$ 给出
+$R_H(u)=(e_H/12)(1-u/\ell)$，$0\le u<\ell$：一次合法跳跃必离开 $[1]$。
+取 $s=\ell/8,t=\ell/4$，则
+
+$$
+Q_\alpha\bigl(4h_H(X_s)-5h_H(X_t)\bigr)=-\frac{e_H}{24}.
+$$
+
+Hurwitz 单独准备因而给出 $-1/24$，尽管其路径可逆且标记可擦去。
+对原有理高度律，三种准备的精确例外时间质量分别为
+
+$$
+e_{\mathrm{comp}}=\frac{24}{Z},\qquad
+e_{\mathrm{Palm}}=\frac{24\ell}{ZM_\mu},\qquad
+e_{\mathrm{mark}}=\frac{24\ell}{Z}\sum_\lambda\frac{p_\lambda}{B_\mu(\kappa\lambda)}.
+$$
+
+这些数均严格介于零一之间，因为非例外轨道亦有正质量，且所有准备密度有限、严格正。
+上述显式负值依次为 $-1/Z$、$-\ell/(ZM_\mu)$ 及
+$-(\ell/Z)\sum_\lambda p_\lambda/B_\mu(\kappa\lambda)$；全路径反演距离分别为 $1-e$。
+实载体例外有 24 条射线，在另行指定的 Haar 准备中为零测，三种绝对连续悬挂均有 $e=0$。
+它们的正、反完整路径律因而互相奇异；其 OS 负性由 $B_n$ 的正质量局部化证明，不能用 Haar 零测的 Hurwitz 原子代替。
+
+对一般局部化读数，斜率为零恰当条件是几乎每个选定分量上每条合法边的读数差为零；
+[锐角连通性](appendix-a-actual-body-transport.md#ou-boundary-full-acute-orbits)使之等价于轨道常值。
+轨道不变量及单独可见的持久标记沿各路径恒定，其代数有 $Q(F)=\mathbb E|F|^2$。
+行列式在此零能量情形或 $s=t$ 时为零；完整射线代数总能选出上述 $b>0$ 的读数。
+所以结论不排除更小代数的正性。单一有限标记、隐藏标记或 $\kappa=0$ 均不改变这些几何支撑与负性论证；
+零权重或删去边的无限倾斜极限则已改变前提。
+
+本段计算使用平稳源保持准备；零年龄的历元起始实验仍是另一实验。
+两指令历元的 $P_\lambda^2$ 链路正性使用其 Markov 切口；下述 Pell 最近端点观测使用反向不变的块中点约定。
+两者都不把出边相关的源保持区间变成普通用时上的正反射形式。
+[真实位置的局部绝对连续判据](#ou-actual-position-os-obstruction-detail)适用于连续路径，不能直接用于这里的跳跃路径。
+经典 RH 仍为 [@thm-ou-ch03-imported-rh] 的已证输入；这里对指定原生过程的概率推导不增加物理认同或新的 Lean 验证声明。
+
 **实际总弧钟的哪些筛选保持正性？** 在有限状态空间上取对称非负边核 $A$ 及对称正边时长 $\tau_{xy}$。对正总时长上的实函数 $f$，构造未归一化两指令核
 
 $$

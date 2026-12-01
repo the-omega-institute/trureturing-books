@@ -60,6 +60,12 @@ How should the 12 signed contrasts be calibrated to predict other input and outp
 
 `MODEL` The same twelve contrasts can yield a smaller error if their output axes depend on the input. Rotate the initial output frame through $\pi/8$ about $z$. Use this frame for the first two tetrahedral inputs and its image under a half turn about $x$ for the last two. `CERT` Two native right-trigram rotors implement this half turn, since $[(1+i+j+k)/2][(1+i-j+k)/2]=i$. Up to axis signs, the frames differ by $\pi/4$. `ARGUED` Let $A$ and $B$ be the sums of the absolute barycentric coordinates for the first and last input pairs. Maximizing over the output direction and the error signs gives a squared gain of $3(A^2+B^2)+2(1+\sqrt2)AB$. Here $1+\sqrt2$ is the largest inner product of sign vectors from the two rotated frames. The maximum on the input ball occurs at $A=B=1$. Switching frames reduces the worst error from $2\sqrt3\,\eta$ to $\sqrt{8+2\sqrt2}\,\eta\approx3.29066\eta$ for this layout. [Extremal input, physical contrasts and frame calculation](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7287335593)
 
+When a loop depends on the prime phases, can observations at finitely many actual zeros determine its entire rotation field? Take the phases $x=\gamma\log2$ and $y=\gamma\log3$. By the frozen classical RH theorem [@thm-ou-ch03-imported-rh], they are the arguments of $2^{\rho-1/2}$ and $3^{\rho-1/2}$. `MODEL` In one registered frame, suppose the entries of each candidate rotation matrix have Fourier frequencies in $\Lambda=[-d,d]^2\cap\mathbb Z^2$. For example, the product of a rotation through $x$ about the third axis and a rotation through $y$ about the first requires only $d=1$. At each zero the two exposures read the candidate $U$ and then $R_hU$, where $R_h$ is the active rotation of one labeled native right trigram shared by both candidates. Both exposures use the same eight labeled right-trigram probes. For an exposed rotation $W$ and probe $p$, the raw channel reads $b+g\operatorname{tr}(R_p W)/3$. Each candidate keeps its right-handed frame fixed across the two exposures. Within each exposure the eight channels share an offset $b$ and a gain $g\ge g_0>0$, both of which may reset. Let $\delta_j$ be the largest absolute difference between corresponding ideal predictions across the sixteen channels at zero $j$. Set $F_{jk}=e^{ik\cdot(x_j,y_j)}$ and let $\lambda$ be the smallest eigenvalue of $F^*F/N$. If $\lambda>0$, the operator distance everywhere on the phase plane is at most $270(2d+1)(\sum_j\delta_j^2/N)^{1/2}/(g_0\sqrt\lambda)$. For any unit left and right vectors, the corresponding component of the matrix difference is a trigonometric polynomial. Its sample mean square is at least $\lambda$ times the sum of squared Fourier coefficients. Its pointwise magnitude is at most $2d+1$ times their Euclidean norm, transferring the error at the observed zeros to all phases. [Uniform error bound with the native control](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312594910)
+
+`CERT` For $d=1$, the first nine actual positive zeros already give a sampling matrix with nine independent columns. Two fields that agree on these exposures coincide everywhere. Here $0.0009501501<\lambda<0.0009501577$. With the first sixty-four zeros, $0.2556439265<\lambda<0.2556439341$, improving the bound on the sampling factor $3/\sqrt\lambda$ from $97.326$ to $5.934$. With the budget held at nine zeros, choosing indices $20,22,67,122,126,148,171,214,253$ bounds the same sampling factor by $3.437$. A two-dimensional discrete Fourier grid gives factor three. The actual zero phases can approximate this grid arbitrarily closely, while the irrational ratio of the prime logarithms prevents any nine real heights from giving nine exactly orthogonal rows. [Fixed-budget selection and the obstruction to orthogonality](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312654516)
+
+For general analytic fields, a rotation angle proportional to $\prod_j[1-\cos(x-x_j)]$ can give the identity at every sampled point and attain a half-turn elsewhere. [Positive definiteness at actual zeros, native error bound and analytic counterexample](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312477997)
+
 Can a clock statistic on the four-center preparation distinguish an individual prime contribution? Use the $33:3:1:2$ center probabilities of [Chapter 14](ch14-624-channels-and-memory-rank.md), the same signed Poisson laws of width $a=10^{-5}$ and the frequency $\omega=\theta_{724}-\theta_{244}$. Put $h=\omega/2$. On a record with center $u$ and signed ordinate $\gamma$, weight $e^{it\gamma}$ by $2[\cosh(ah)-\cos(h(\gamma-u))]$. Write $D(t)$ for its complex mean, averaging over both draws. The choice of this additional clock readout is a `MODEL` input.
 
 Multiplication by the clock factor cancels the two poles in the Poisson denominator. With angular Fourier variable $s$, the resulting test has support $[t-h,t+h]$. Its window is $W(x)=\sinh(a(h-|x|))/a$ for $|x|\le h$ and zero elsewhere. For one center, before multiplying by $a/Z_a(u)$, the prime-power term at $n$ is $-\Lambda(n)W(\log n-t)e^{-iu(\log n-t)}/\sqrt n$. At $t=\omega$ the support lies strictly between zero and $\log2$, so the prime sum is empty and $|D(\omega)|<1.68\times10^{-18}$. At $t=2\omega$ it contains $\log2$ and ends below $\log3$. The sole prime term then gives $(1.649906-2.858914i)\times10^{-12}$ to the digits shown. The combined pole and gamma background has magnitude below $3.1\times10^{-18}$. The `CERT` calculation also sums positive ordinates numbered $8000$ through $15000$ directly and bounds all omitted signed ordinates using the full RH normalization. [Guinand–Weil explicit formula, Proposition 5](https://doi.org/10.1007/s00209-021-02820-9)
@@ -79,6 +85,74 @@ To see the bandwidth constraint, apply Bernstein's inequality repeatedly to $2Q-
 For the label-erased detector of minimum degree $4$ on the step $d=\omega/8$, only its overall scale can change. Denote the four-factor probability above by $Q_0$ and its maximum over the real clock phase by $M$. The most efficient admissible probability in this class is $Q_0/M$. Averaging this gate gives an acceptance probability between $3.35\times10^{-12}$ and $3.37\times10^{-12}$, or between $8.70\%$ and $8.74\%$ of that of the preceding labeled detector. Rescaling cancels upon conditioning, so the accepted records have the same clock harmonics.
 
 To bound $M$, use the phase variable $d\gamma$ and sample one circle on an equally spaced grid of $8192$ points. Since $2Q_0-1$ has degree $4$ and modulus at most one, Bernstein's inequality gives $|Q_0''|\le8$ in this variable. At a maximum the first derivative vanishes. The largest grid value is thus within $4(\pi/8192)^2$ of the maximum, giving $0.509520<M<0.509522$. This `CERT` concerns the specified step and degree. [Bernstein's derivative bound](https://doi.org/10.1017/S1446788700038052)
+
+Compact Fourier support can also calibrate the inputs to the clock. To locate a zero, design a test that can be positive only inside the target interval. A positive sum over the spectrum forces a zero inside. A second kind of window, nonnegative everywhere and bounded below at low heights, checks whether any zeros were missed or counted with too little multiplicity.
+
+::: {.example #ex-ou-first-two-ordinates-prime-certificate title="Calibrating the first two positive ordinates with nine prime powers"}
+`ARGUED` Write $S(H)=\sum_{\gamma>0}m_\gamma H(\gamma)$, where $\gamma$ runs over distinct positive ordinates and $m_\gamma$ is the analytic multiplicity. Classical RH in [@thm-ou-ch03-imported-rh] places all nontrivial zeros on the critical line. The alternating series gives $\eta(1/2)\ge 1-1/\sqrt2>0$. The relation $\eta(s)=(1-2^{1-s})\zeta(s)$ then rules out ordinate $0$. For the even tests below use $\widehat H(x)=\int_{\mathbb R}H(u)e^{-ixu}\,du$. The Guinand–Weil formula combines the conjugate halves of the spectrum as
+
+$$
+\begin{aligned}
+2S(H)={}&2H(i/2)+\frac{1}{2\pi}\int_{\mathbb R}H(u)D(u)\,du\\
+&-\frac{1}{\pi}\sum_{n=p^k,\ k\ge1}
+ \frac{\log p}{\sqrt n}\,\widehat H(\log n),\\
+D(u)={}&\operatorname{Re}\psi(1/4+iu/2)-\log\pi,
+\qquad \psi=\Gamma'/\Gamma .
+\end{aligned}
+$$
+
+Carneiro, Chandee and Milinovich use the Fourier convention $e^{-2\pi ixu}$ in *Bounding $S(t)$ and $S_1(t)$ on the Riemann Hypothesis*. After conversion to angular frequency, evenness pairs the two pole terms and the positive and negative frequencies in the prime sum. Chapter 3 supplies the frozen critical-line theorem. D.9 uses the integrated explicit formula. [arXiv:1309.1526v1 (2013), Lemma 5](https://arxiv.org/abs/1309.1526v1) · [The integrated explicit formula in D.9](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-prime-two)
+
+Take $(L_1,U_1)=(14.134725139,14.134725145)$ and $(L_2,U_2)=(21.022039636,21.022039642)$. Set $\operatorname{sinc}(z)=\sin(z)/z$ with value $1$ at $0$. Let $d_1,\ldots,d_{17}$ be the exact decimal design coefficients listed in the replay program. The localization and counting windows are
+
+$$
+\begin{aligned}
+H_j(u)&=P_j(u^2)\operatorname{sinc}(17u/650)^{104},\qquad j=1,2,\\
+P_j(y)&=(y-L_j^2)(U_j^2-y)\prod_{k\ne j}(y-d_k^2)^2,\\
+H_C(u)&=\sum_{j=-23}^{23}\operatorname{sinc}(17(u-j)/50)^8 .
+\end{aligned}
+$$
+
+On the positive axis $H_j$ is nonpositive outside its box and vanishes at both endpoints. A positive $S(H_j)$ therefore requires a positive contribution from the open box. All three even windows are entire, real-valued on the real axis, and decay at least as fast as $|u|^{-8}$ in every fixed horizontal strip. They satisfy the test-function hypotheses of Lemma 5. The design decimals help suppress contributions from outside the boxes. The proof uses them solely as polynomial coefficients. The replay takes these rationals and evaluates the prime-power, pole, and gamma terms of the formula. [Design coefficients and complete replay program](../assets/first-two-ordinates-prime-certificate.py)
+
+The Fourier transform of $\operatorname{sinc}(cu)^M$ is a convolution of $M$ rectangles. With $B=Mc$ and $x_+=\max(x,0)$ it is
+
+$$
+F(x)=\frac{2\pi}{(2c)^M(M-1)!}
+  \sum_{k=0}^{M}(-1)^k\binom{M}{k}(x+B-2ck)_+^{M-1}.
+$$
+
+Writing $P_j(y)=\sum_r q_{j,r}y^r$ gives $\widehat H_j=\sum_r(-1)^r q_{j,r}F^{(2r)}$, with derivatives up to order $68$. The shifts in the counting window multiply $F(x)$ by $1+2\sum_{j=1}^{23}\cos(jx)$. Both operations preserve the support bound $B=68/25$. Since $\log13<B<\log16$, the prime sum contains only $2,3,4,5,7,8,9,11,13$.
+
+The counting window is nonnegative on the whole real axis. For $0\le u\le21.1$, the nearest integer to $u$ and its two neighbors on each side all occur in the sum. The five offsets have absolute value at most $2.5$. From $\operatorname{sinc}(x)\ge1-x^2/6$ and $\log(1-r)\ge-r/(1-r)$ we get $\operatorname{sinc}(0.34x)^8\ge e^{-0.176x^2}$ for $|x|\le2.5$. Write $d$ for the offset from the nearest integer. Pair the offsets $d\pm1$ and $d\pm2$ and use $\cosh\ge1$ and $d^2\le1/4$ to get
+
+$$
+H_C(u)\ge m=e^{-0.176/4}\bigl(1+2e^{-0.176}+2e^{-4(0.176)}\bigr).
+$$
+
+`CERT` Evaluate the finite sums in $448$-bit Arb/Acb ball arithmetic. The integral uses a grid of spacing $h=1/80$ and a positive-axis cutoff $R=256$ for localization and $R=80$ for counting, with half weight at the origin. Let $f(z)=H(z)D(z)$, extending $D$ as the average of $\psi(1/4\pm iz/2)$ minus $\log\pi$. In $|\operatorname{Im}z|\le1/4$, the relations $\psi(w)=\psi(1+w)-1/w$ and $\psi(1+w)=-\gamma_{\mathrm E}+\sum_{n\ge1} w/[n(n+w)]$ give $|D(z)|\le12+|\operatorname{Re}z|$. Also $|\operatorname{sinc}(cz)|\le e^{c/4}\min(1,1/(c|\operatorname{Re}z|))$, using the first branch when the real part vanishes.
+
+Split each boundary integral at distance $V=1/c$ from the window center and call the resulting bound for $\int |f|$ on either boundary $L$. For the localization windows, each quadratic factor is bounded in modulus by $x^2+70^2+1/16$. For each shifted counting term, bound the gamma factor by $35+|x-j|$. Bound the omitted real grid points by integrating the corresponding decreasing power bounds, giving a tail bound $T$. For localization, $|P_j(x^2)|\le |x|^{68}$ when $|x|\ge R$. For counting, each shift is at least $R-23$ from either cutoff. After shifting the contour, the $\ell$-th nonzero Poisson summation frequency contributes at most $Le^{-2\pi|\ell|/(4h)}$. Thus we enlarge each end of the finite ball for $S(H)$ by $(2L/(e^{40\pi}-1)+T)/(4\pi)$. Download the program and run it with Python and the indicated Python-FLINT version to recover the enclosures below. [Replay program](../assets/first-two-ordinates-prime-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/) · [FLINT 3.6.0](https://github.com/flintlib/flint/releases/tag/v3.6.0)
+
+| Spectral sum | Enclosure |
+| --- | --- |
+| $S(H_1)$ | $[3.18528,3.18530]\times10^{88}$ |
+| $S(H_2)$ | $[1.14831,1.14837]\times10^{85}$ |
+| $S(H_C)$ | $[9.37738081,9.37738144]$ |
+| $S(H_2)$ with only $B$ changed to $2.56$ | $[-3.50159,-3.50155]\times10^{88}$ |
+
+Both localization sums are positive, and the counting sum is less than $3m$, where $3m>10.52584804$. Thus $(0,21.1]$ contains exactly two zeros counted with analytic multiplicity. Each open box contributes one, in order, establishing the first two positive ordinates and their simplicity. Reducing the second localization window's half-bandwidth to $2.56<\log13$ while keeping its polynomial and exponent gives a strictly negative sum. These parameters fail the positive-sum test for the second box.
+
+`MODEL` Fix a unit source $v$, a unit analyzer $n$, and the two rotation axes in a common right-handed frame. Rotate first about $x$ by $\alpha(\gamma_1)$, then about $y$ by $\alpha(\gamma_2)$, with $\alpha(\gamma)=2\arctan(1/(2\gamma))$. The specified readout is $n\cdot R_y(\alpha(\gamma_2))R_x(\alpha(\gamma_1))v$. Replace the ordinates by the box centers $14.134725142$ and $21.022039639$. Then $|\alpha'(\gamma)|=1/(\gamma^2+1/4)$. Putting each lower endpoint in the denominator and multiplying by the half-width $3\times10^{-9}$ gives angular errors below $1.50\times10^{-11}$ and $6.79\times10^{-12}$ radians. For two rotations about the same axis with angle difference $\delta$, the operator norm of their difference is $2|\sin(\delta/2)|\le|\delta|$, the length of a chord in the perpendicular plane. Replace one factor at a time. The other factors have norm one, so the absolute error in the directed projection is below $2.18\times10^{-11}$. [The same angle convention for conjugate labels](appendix-a-cayley-label-information.md#ou-cayley-four-label-information)
+
+This budget covers ordinate substitution alone. With $v=n=e_z$ in the appendix's half-turn example, the directed projections onto $e_z$ are $+1$ and $-1$. The corresponding pure imaginary quaternions $k$ and $-k$ belong to the same `RayEquiv` class, which allows signed integer proportionality. [The four half-turn choices and their projective readout](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
+
+The ternary transport and rational fidelity kernel in *Omega Math* §1.3 have their own definitions. In *Quantum Geometry* §38.18, the one-axis Hopf readout is $H_n(q)=qn\bar q$ for a unit rotor $q$ and a unit pure imaginary axis $n$. Let $T_n$ be the circle of unit rotors commuting with $n$. The fiber through $q$ is the right-multiplication orbit $qT_n$, a left coset of $T_n$. Using the two angles for arc-route equivalence, a common constant-rate S-arc clock, or bilateral native gates still requires the corresponding joint preparation and transport connection, along with calibration of the clock and the angles reachable by the native gates. Instrument error requires observations.
+:::
+
+::: {.problem #prob-ou-first-two-ordinates-smaller-band title="Can eight prime powers suffice?"}
+Can both localization windows and the counting window have half-bandwidth strictly below $\log13$ while certifying the same two open boxes and exactly two zeros with multiplicity in $(0,21.1]$? In that bandwidth the prime sum can use at most $2,3,4,5,7,8,9,11$.
+:::
 
 A linear transport equation can retain information that a sum of tangent increments loses. On each accepted ordinate of the label-erased gate, set $\theta=\omega\gamma/2$. Take two unit quaternions $U=\cos\theta+\mathbf n\sin\theta$ and $V=\cos\theta+\mathbf k\sin\theta$ with fixed unit imaginary axes. Their separate traces in the defining complex representation depend only on $\theta$. Their ordered product $K=UVU^{-1}V^{-1}$ also probes $c=\mathbf n\cdot\mathbf k$. Quaternion multiplication gives $1-\operatorname{Re}K=2(1-c^2)\sin^4\theta$. Treating the four tangent increments as an ordinary sum gives zero for every choice of axes. Multiplication on the left by a fixed quaternion, however, is a linear map on four real coordinates, and ordered composition reproduces the exact result.
 
@@ -377,6 +451,8 @@ With the zeros on the critical line, the smoothed explicit formula also recovers
 
 Even deciding whether the three gauge couplings cross requires enough information to recover both clock phases. Fix the reference tower at the actual ordinate of zero 35 and use the matter model above. Search the full parameter window $-0.45\le w\le-0.40$, $10^{15}\le Q/\mathrm{GeV}\le10^{16}$. Suppose the only readings of the target phases are the full complex harmonics $Z_1^{a_j}Z_2^{b_j}$ with integer exponents. A decision rule based only on these readings gives the correct answer throughout the target phase torus if and only if the exponent rows $(a_j,b_j)$ generate $\mathbb Z^2$. When they do, products of integer powers of the readings recover both clocks. The rows supplied by 27 and 41 above form such a basis. When the rows generate a proper subgroup, some phase translations preserve every reading. The character-lattice argument and the interval certificates for this model then give two points of the phase torus related by such a translation, one with a crossing in the window and one with none anywhere in it. [Character-lattice argument and interval certificates for the full window](https://github.com/the-omega-institute/trureturing-experiments/blob/e97d5cb96b9bcaff2e21927c1d6caf51b13eb349/experiments/ch39-omega-research/replay/%E5%88%A4%E5%AE%9A%E5%85%A8%E7%9B%B8%E4%BD%8D%E7%8E%AF%E9%9D%A2%E7%9A%84%E8%A7%84%E8%8C%83%E4%BA%A4%E7%82%B9%E6%81%B0%E9%9C%80%E7%94%9F%E6%88%90%E6%95%B4%E4%B8%AA%E5%8F%8C%E9%92%9F%E5%AD%97%E7%AC%A6%E6%A0%BC.md)
 
+<a id="ou-prime-frequency-triangular-window"></a>
+
 `ARGUED` Can the two transports around the [spinor triangle](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes) resolve a prime power after smoothing? Write $E$ for their nonzero relative tangent-plane angle and $K=1-\cos E$. Use the [frozen classical RH theorem](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18) to write each nontrivial zero as $1/2+i\gamma$. Take $\eta=1/20$, $g(x)=(1-|x|/\eta)_+$ and
 $$
 H(y)=\int_{\mathbb R}g(x)e^{ixy}\,dx=\eta\,\operatorname{sinc}^2(\eta y/2),\qquad Z=\sum_\gamma H(\gamma),
@@ -392,6 +468,8 @@ $$
 R(t)=-\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\,g(\log n-t).
 $$
 At $t=\log4,\log6,\log8$, the three residuals are $-(\log2)/2$, $0$ and $-(\log2)/\sqrt8$. Indeed the nearest other integer log at any of the three centers is at least $\log(9/8)>2\eta$ away. A common additive timing offset $\Delta$ with $|\Delta|<\eta$ multiplies both nonzero residuals by $1-|\Delta|/\eta$, so their ratio stays $\sqrt2$ and the $\log6$ control stays zero. The sum of the two unscaled detector means remains $2K$ on all three windows. Their difference contains the prime-power information after the stated background subtraction. [Guinand–Weil formula, Proposition 5](https://doi.org/10.1007/s00209-021-02820-9)
+
+<a id="ou-prime-frequency-background-kernel"></a>
 
 `ARGUED` Are the prime-power windows distinguishable before background subtraction? For $t>\eta$, let $S(t)=\sum_\gamma H(\gamma)\cos(t\gamma)$ and $A(x)=e^{-x/2}/(1-e^{-2x})$. The explicit background here is
 $$
