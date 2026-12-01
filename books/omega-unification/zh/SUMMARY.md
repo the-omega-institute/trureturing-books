@@ -81,6 +81,7 @@
   - [G.6 原生门的有理输入与精确直角](appendix-a-rational-orthogonal-gates.md)
   - [G.7 原生门路径的标定与时钟](appendix-a-native-gate-calibration-and-clocks.md)
     - [G.7.1 原生门的标架回返检验](appendix-a-native-frame-return-tests.md)
+    - [用两项或三项时钟谐波读取两个 CKM 概率](appendix-a-native-ckm-clock-harmonics.md)
   - [G.8 霍普夫纤维的原生门计时](appendix-a-hopf-fiber-clocks.md)
   - [G.9 实际圆弧体注册与切标架输运](appendix-a-actual-body-transport.md)
   - [G.10 极小圆弧体上的边界输运与时钟](appendix-a-arc-body-transport.md)
