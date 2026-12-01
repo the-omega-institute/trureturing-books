@@ -1,4 +1,4 @@
-# 霍普夫纤维的原生门计时
+# G.8 霍普夫纤维的原生门计时
 
 在霍普夫投影下，同一根纤维上的旋子共享一个基球读数。第三章的球面钟给出立体投影图上的长度密度 $c/(1+|z|^2)$。这里固定标准水平分布，再沿指定的旋子弧测量用时。[返回第三章的计时实验](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-fiber-clock-readouts)。
 

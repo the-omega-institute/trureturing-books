@@ -1,4 +1,4 @@
-# CM Prime Errors, Explicit Formulas, and Weil Positivity
+# I.3 CM Prime Errors, Explicit Formulas, and Weil Positivity
 
 [The Hecke frontier](appendix-b-hecke-frontier.md#sec-ou-appb-cubic-hecke) induces a nontrivial order-three class character of $K=\mathbb Q(\sqrt{-23})$ to the two-dimensional standard representation $\rho$ of $S_3$. Here we retain its power traces $b_\rho(p,m)$ on inertia invariants and express the same zero-control obstruction through prime errors, a smoothed explicit formula, and a Weil quadratic form. This continues [the compact proof's arithmetic interface](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge). All new analysis is manual (`ARGUED`); it does not extend the established Dirichlet GRH to these irreducible CM factors.
 

@@ -265,7 +265,7 @@ Pushing Section 10.3.5 to the full Brillouin zone, the nonlinear cubic vertex, a
 
 ## 10.3.7 Five-Variable Parameter-Rectangle Certificates, Exact Four-Graviton Einstein–Hilbert Vertex, Coordinate-Time Reduced Reflection Positivity, and $\alpha = 2$ Exclusion Neighborhoods {#sec-ou-ch10-two-rectangle-four-graviton-and-reduced-rp}
 
-Two parameter rectangles around the zero-shift witnesses are temporally stable across the Brillouin zone. [Appendix A’s parameter-rectangle certificates](appendix-a-regge-stability.md#regge-stability-rectangles) gives the exact certificates, the four-graviton vertex, and the conditions for reduced reflection positivity.
+Two parameter rectangles around the zero-shift witnesses are temporally stable across the Brillouin zone. [Appendix H.1’s parameter-rectangle certificates](appendix-a-regge-stability.md#regge-stability-rectangles) gives the exact certificates, the four-graviton vertex, and the conditions for reduced reflection positivity.
 
 ## 10.3.8 Global Euclidean Conformal Inertia, Connected Zero-Shift Band, Global $\alpha = 2$ Exclusions, and On-Shell Four-Graviton Exchange {#sec-ou-ch10-global-ghp-band-alpha2-and-klt}
 
@@ -311,7 +311,7 @@ $$
 
 Here $\delta^{(4)}$ is the fourth derivative of the one-dimensional delta distribution. At $y=t-(t\cdot n)n$, the spatial derivative factor is $1/(2\pi|y|^3)$ and $t\cdot y=|y|^2>0$. Smearing the two observables on the positive side of the mirror, with their reflected separation near this displacement, therefore yields a nonzero mixed pairing. Reflection positivity would require every zero-norm smear to have zero pairing with all other smears. Changing the scalar autocovariance alone cannot remove this obstruction. The Regge–shell measure still has to yield the actual mixed curvature kernel, whose reflection positivity must be checked, and an interacting Lorentzian continuum limit must be established.
 
-The full-zone tests determine the Euclidean conformal inertia and the zero-shift stability band, and give exclusion conditions on the shifted background. [Appendix A’s full-zone stability tests](appendix-a-regge-stability.md#regge-global-stability) also gives the leading on-shell four-graviton identity and its finite-spacing corrections.
+The full-zone tests determine the Euclidean conformal inertia and the zero-shift stability band, and give exclusion conditions on the shifted background. [Appendix H.1’s full-zone stability tests](appendix-a-regge-stability.md#regge-global-stability) also gives the leading on-shell four-graviton identity and its finite-spacing corrections.
 
 | Audit Axis | Benchmark (#11366 vs #11431 or Window Extremum) | Established Model-Internal Result or Bound | Remaining First-Principles Gap |
 | --- | --- | --- | --- |

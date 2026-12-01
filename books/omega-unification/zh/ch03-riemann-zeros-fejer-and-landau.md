@@ -179,7 +179,7 @@ $$
 =\left(\frac{8}{11}\right)=-1,
 $$
 
-因为模 $11$ 的非零平方为 $1,3,4,5,9$。这不是原定理的反例，而是删去因子 $11$ 后保留其结论的反例。紧凑版的 [`thetaProducts_normal_form`](lean:D5/S3/Zeros/GRH/New/Curve/ThetaProducts.thetaProducts_normal_form)、[`Data.exists_isFrobPacking`](lean:D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_isFrobPacking) 与 [`IsMarked.hasType_markOperator`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/MarkedPrimeType.lean#L22) 实际调用了这条 $13$ 下界；前两条链接本库冻结声明，最后一条为外部源码依据（`EXT-LEAN`）。 在这一惯性情形，[附录 B 的局部系数界](appendix-b-inert-theta-coefficients.md#thm-ou-ch03-inert-theta-coefficients)在所列导数整性、稀疏性和缩放假设下涵盖 $p=11$ 的指数 $e=2$ 系数估计。对满足所列条件的 CM 数据，[同一附录的紧凑正规形](appendix-b-inert-theta-coefficients.md#thm-ou-appb-inert-normal-form)给出共同形式参数及首个保留系数的单位性。深度对和标记素数算子仍需各自的下界。
+因为模 $11$ 的非零平方为 $1,3,4,5,9$。这不是原定理的反例，而是删去因子 $11$ 后保留其结论的反例。紧凑版的 [`thetaProducts_normal_form`](lean:D5/S3/Zeros/GRH/New/Curve/ThetaProducts.thetaProducts_normal_form)、[`Data.exists_isFrobPacking`](lean:D5/S3/Zeros/GRH/New/Curve/DepthPairs.exists_isFrobPacking) 与 [`IsMarked.hasType_markOperator`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/MarkedPrimeType.lean#L22) 实际调用了这条 $13$ 下界；前两条链接本库冻结声明，最后一条为外部源码依据（`EXT-LEAN`）。 在这一惯性情形，[附录 I.1 的局部系数界](appendix-b-inert-theta-coefficients.md#thm-ou-ch03-inert-theta-coefficients)在所列导数整性、稀疏性和缩放假设下涵盖 $p=11$ 的指数 $e=2$ 系数估计。对满足所列条件的 CM 数据，[同一附录的紧凑正规形](appendix-b-inert-theta-coefficients.md#thm-ou-appb-inert-normal-form)给出共同形式参数及首个保留系数的单位性。深度对和标记素数算子仍需各自的下界。
 
 一种排除该反例的充分选择，是把几何模数与选择 $d$ 的模数分开：保留 $N_0=1680$，另要求 $d\equiv9239\pmod{18480}$。手工同余计算给出 $d\equiv839\pmod{1680}$ 与 $d\equiv-1\pmod{11}$，因此 $11$ 在 $K$ 中分裂。[附录 B.2.3](appendix-b.md#sec-ou-appb-twist-noncancellation)将无零扭曲选择定理用于这个单位类，并核对 $11$ 处的 Euler 因子：同一枚辅助素数兼顾分裂修补，以及指定半条带上全部模 $1680$ 特征的不抵消。这一手工组合仍需在新参数下保留或重证 [@thm-ou-appb-frobenius-depth] 的六份系数下界及其十二份射流消费者，以及所需余项模数上的单侧上界；仅由 $\varphi(18480)=3840$ 与 $\varphi(1680)=384$，推不出十倍代码缩减或已经验证的替代证明。
 
@@ -209,7 +209,7 @@ $$
 
 上述 `CharacterLiftNorm.lean` 中的 `LValueData.inner_trivialLift_self_eq_L` 在规定的特征与偶数目标秩下，把来自 $U(1)$ 的提升范数平方写为整数点 $k>1$ 处的 CM 域 Hecke $L$-值及显式因子；这类特殊值恒等式没有给出一般 Hecke $L$-函数的全部零点位置。因此，theta 提升的 Gram 正性与算术体积控制已有明确机制，但仍不构造以黎曼零点为谱的自伴算子，也不单独构成独立的人类可读 RH 证明。一般 Dedekind、Hecke、Artin GRH 与零点单重性仍各需新的论证。
 
-**Hecke 特殊值与 Hecke GRH 的边界。** 提升范数公式使用权重为 $-(a_\tau+k)$、$a_\tau\ge0$、$k>1$ 的角色，不能直接换成无穷处平凡的有限阶角色。虚二次域上经范数拉回的角色可分解为两个本原 Dirichlet 因子，因此包括二次 $\zeta_K$ 在内的这些特例由 Dirichlet GRH 覆盖；非共轭不变角色则给出不可约的二面体型表示。[附录 B 的完整推导](appendix-b-hecke-frontier.md)保留范数公式的归一化、分歧 Euler 因子与下降条件，说明为何一般 Hecke/Dedekind/Artin GRH 和零点单重性仍需新的论证。
+**Hecke 特殊值与 Hecke GRH 的边界。** 提升范数公式使用权重为 $-(a_\tau+k)$、$a_\tau\ge0$、$k>1$ 的角色，不能直接换成无穷处平凡的有限阶角色。虚二次域上经范数拉回的角色可分解为两个本原 Dirichlet 因子，因此包括二次 $\zeta_K$ 在内的这些特例由 Dirichlet GRH 覆盖；非共轭不变角色则给出不可约的二面体型表示。[附录 I.2 的完整推导](appendix-b-hecke-frontier.md)保留范数公式的归一化、分歧 Euler 因子与下降条件，说明为何一般 Hecke/Dedekind/Artin GRH 和零点单重性仍需新的论证。
 
 ### 3.1.2 经典 $\zeta$ 特化仍保留二次素数权重 {#sec-ou-3-1-2-prime-error}
 
@@ -295,7 +295,7 @@ $$
 记 $c = 1/(2\pi)$。在第一款中，黎曼—冯·曼戈尔特计数渐近式给出充分大 $T$ 时上段 $(3T/4, T]$ 的计数至少为 $cT\log T / 8$，且该段内 $a_\gamma \ge m_\gamma / (2T)$，结合总质量界 $W(T) \le c(\log T)^2$ 与下段质量下界 $W(T/2) \ge c(\log T)^2 / 16$，知下段与上段的归一化权重分别至少为 $1/16$ 与 $1/(16\log T)$、段间频差至少为 $T/4$。仅保留跨段有序对即得 $P_2(T) \ge T^2 / (4096\log T) > 0$；又因全部正纵坐标不超过 $T$，恒有 $P_4(T) \le T^2 P_2(T)$，两式相除即得 $P_4(T)/P_2(T)^2 \le 4096\log T$。在第二款中，令截断高度 $X := 1/|t| \in [L, T]$。因为 $X^2 t^2 = 1$，四阶余项界对截断和 $Z_X(t)$ 给出 $1 - |Z_X(t)| \ge 1/(32768\log X)$；将全和 $Z_T(t)$ 按高度 $X$ 拆为保留项与尾项并施三角不等式得 $W(T)(1 - |Z_T(t)|) \ge W(X)(1 - |Z_X(t)|)$，代入 $W(X) \ge c(\log X)^2/16$ 与 $W(T) \le c(\log T)^2$ 即得所述亏损下界。完整证明由 Lean 内核检查。
 :::
 
-在有限模型里，正权平方读数还约束可用的求积节点。[附录 B 的 Weil 矩算例](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-weil-model-nodes)。 为了把相位亏损的控制一路推过中间时间 $b/\log T$ 直到对数时间 $\log T$，必须把兰道（Landau）有限矩形围道上的 $-\zeta'(s)/\zeta(s)$ 积分误差一项项钉牢。下面这条 Lean 4 冻结定理**完全不依赖 RH**，无条件给出有限兰道围道左、右两条竖边的显式范数上界：
+在有限模型里，正权平方读数还约束可用的求积节点。[附录 I.3 的 Weil 矩算例](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-weil-model-nodes)。 为了把相位亏损的控制一路推过中间时间 $b/\log T$ 直到对数时间 $\log T$，必须把兰道（Landau）有限矩形围道上的 $-\zeta'(s)/\zeta(s)$ 积分误差一项项钉牢。下面这条 Lean 4 冻结定理**完全不依赖 RH**，无条件给出有限兰道围道左、右两条竖边的显式范数上界：
 
 ::: {.theorem #thm-ou-ch03-landau-vertical title="有限兰道围道左、右竖边积分的显式上界" lean="D5/S3/Weil/ZetaExplicit/LandauLeftVertical.norm_left_vertical_integral D5/S3/Weil/ZetaExplicit/LandauRightVertical.norm_right_vertical_integral"}
 以下两条估计无条件成立（不预设 RH）：
@@ -917,7 +917,7 @@ $$
 等号恰在 $x = y \approx 0.280498$、$z = 6^{1/4}x \approx 0.439003$、其余十六项归零时取到。闭带指示核在 $\Delta \le \eta < \Delta_2$ 取 $q=1$。三角核下的最大份额在 $\eta=\Delta_2$ 取得，因为此时 $q$ 最大，而第二处间距恰落在核的零点上。若改用等权 $x=y=z=1/19$，闭带额外项为 $4/19^4$，占据对角为 $703/19^4$，所以额外项占总和的 $4/707$。
 :::
 
-全谱泊松核把中心与宽度变成抽取零点的概率。[泊松制备与时钟读数](ch03-s04-poisson-preparations-and-clock-readouts.md)给出其归一化，并比较单中心与多中心的夸克味和时钟检验。
+全谱泊松核把中心与宽度变成抽取零点的概率。[附录 C.7 泊松制备与时钟读数](ch03-s04-poisson-preparations-and-clock-readouts.md)给出其归一化，并比较单中心与多中心的夸克味和时钟检验。
 
 <a id="sec-ou-3-4-next-window"></a>
 
@@ -985,7 +985,7 @@ $$
 
 - **有限精度。** 对任意有限阶数和正误差容限，都可在任意给定高度以上选十九枚互异的实际零点作替换，保留各自对应的原权重，使所有相位对读数同时落入容限。作为对照，单用 $\log 2$ 时钟，前十八个精确复矩也容许将质量全部移到任意高处。读到第十九个矩可固定各相位及其总权，而相差整数个周期 $2\pi/\log 2$ 的高度给出同一相位。[单钟论证与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262214746)
 
-  加入随高度变化的读数后，可以分别问窗口内共有多少质量、其中一枚零点至少占多少。若制备允许重新分配全谱正权，完整的固定带宽扫描加上任意预定的有限组复矩也可精确同读，而十九点窗的总质量不同。有限支撑参考则可由精确全扫描辨识。在允许高斯因子的配对整函数类中，另可移动零点并保持两处振幅和导数及核矩阵不变。[附录 A 的零点质量与核读数](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+  加入随高度变化的读数后，可以分别问窗口内共有多少质量、其中一枚零点至少占多少。若制备允许重新分配全谱正权，完整的固定带宽扫描加上任意预定的有限组复矩也可精确同读，而十九点窗的总质量不同。有限支撑参考则可由精确全扫描辨识。在允许高斯因子的配对整函数类中，另可移动零点并保持两处振幅和导数及核矩阵不变。[附录 H.2 的零点质量与核读数](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
 
 - **固定层位的方位辨识。**（`ARGUED`）取三个临界线上的合成高度 $g=(1/2,1,3/2)$，每层重数为一。按 [@thm-ou-ch03-fejer-gap] 的凯莱映射，令 $x_j=(1+4g_j^2)^{-1}$，则轴向坐标为 $1-2x_j$，横向半径为 $4g_jx_j$。第二次转动可在各层独立改变单位相位 $u_j$，轴向坐标和由它们计算的配对 Li 型和均保持原值。在同一校准坐标系中对两条横轴分别施加增益 $x_j^k/(4g_j)$，再逐层求和，得到复读数 $M_k=\sum_j x_j^{k+1}u_j$。只读精确的 $M_0$ 时，后两层总权为 $3/10$，第一层权为 $1/2$，故 $|u_1-v_1|\le6/5$。后两层的相位弦都取长度 $2$，反向抵消第一层的相位弦，即达此界。
 

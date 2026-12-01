@@ -1,4 +1,4 @@
-# 原生门的有理输入与精确直角 {#sec-ou-rational-orthogonal-gates}
+# G.6 原生门的有理输入与精确直角 {#sec-ou-rational-orthogonal-gates}
 
 在[时钟实验](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)中，两枚连续的原生门可以使单位旋子球面上的路径转过直角。若初始旋子必须有有理齐次代表，哪些直角仍可实现？
 

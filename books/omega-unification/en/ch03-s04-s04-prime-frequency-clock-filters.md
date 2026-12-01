@@ -1,4 +1,4 @@
-# 3.4.1.1.4 Prime Frequencies and Clock Filtering
+# C.8 Prime Frequencies and Clock Filtering
 
 A [four-center Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md) supplies the center and zero ordinate used in this calculation. The choice of when to erase the center label determines which acceptance probabilities the detector can use.
 

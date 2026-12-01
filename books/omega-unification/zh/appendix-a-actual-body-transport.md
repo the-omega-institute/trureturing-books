@@ -1,4 +1,4 @@
-# 实际圆弧体注册与切标架输运
+# G.9 实际圆弧体注册与切标架输运
 
 ## 极小圆弧体的全局有理射影反射 {#ou-revolved-projective-reflection}
 

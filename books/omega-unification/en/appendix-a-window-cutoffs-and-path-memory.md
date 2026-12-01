@@ -1,4 +1,4 @@
-# Spectral Cutoffs and Three-Time Path Memory {#ou-app-window-derivations}
+# D.9 Spectral Cutoffs and Three-Time Path Memory {#ou-app-window-derivations}
 
 The [smoothing-window experiments](ch03-s04-s11-composable-smoothing-windows.md#window-composable-prime-windows) compare a gate word and its reversal. This appendix derives the error from a finite spectral cutoff and the number of independent records needed to distinguish two label clocks at a path junction.
 

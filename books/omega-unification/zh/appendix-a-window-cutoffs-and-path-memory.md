@@ -1,4 +1,4 @@
-# 谱截断与三时刻路径记忆 {#ou-app-window-derivations}
+# D.9 谱截断与三时刻路径记忆 {#ou-app-window-derivations}
 
 [平滑窗口的实验设置](ch03-s04-s11-composable-smoothing-windows.md#window-composable-prime-windows)使用同一组原生门比较正序与逆序。本附录推导有限带宽的误差，并计算在折路顶点采样时区分两台标签钟所需的记录数。
 
