@@ -194,6 +194,27 @@ $$
 
 为见锐性，在 $0\le x\le h$ 令 $f_*(\pm x)=-\delta+(2\delta/h+Lh/2)x-Lx^2/2$。由于 $h\le2\sqrt{\delta/L}$，曲线从 $-\delta$ 单调升至 $\delta$。若 $h<w$，到达 $h$ 时斜率恰为零，可将其延拓为常数 $\delta$。整个区间内 $|f_*|\le\delta$，而中心的导数跳跃恰为 $Lh+4\delta/h$。两条曲线 $\pm f_*$ 都允许每点读数为零，迫使任何估计器至少承担这个误差。给两条曲线同时加上同一斜率足够大的 $c|x|$，也可使两个待估高度都为正。这一锐界使用可独立变化的局部背景。若已知完整素数谱或显式公式中的背景，还可使用那些额外约束。
 
+### 四次整圈采样能定位两个格点之间的素数幂吗？ {#jump-native-lap-grid}
+
+`MODEL` 固定原生直角回路的两腿半角参数为 $t=1/2$。正走、反走一整圈都增加钟时 $\tau=4K\log(5/3)$。设仪器以已标定的增益 $g>0$ 将**累计钟时**换算为延迟，原点已知，每次试验从零中心泊松制备中取一个带符号纵坐标 $\Gamma$，走完 $k$ 圈一直保留它。$g\Gamma k\tau$ 的余弦均值为 $F_\eta(kd)$，其中 $d=g\tau$。这个接法使遍历方向和末端标架都不影响采样时刻。取四个连续格点 $s_{j-1},s_j,s_{j+1},s_{j+2}$，$s_k=kd$，$s_{j-1}>0$。设宽度 $\eta>0$、光滑强迫项均已标定，两项局部齐次解的系数未知。在两个窗口的并集 $(s_{j-1},s_{j+2})$ 内，扣除已知邻近跳跃后只余一枚，高度 $J>0$、位置 $s_j+x$，$0\le x\le d$。[原生回路钟时](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget) · [冻结临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [配对零点的素数幂显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+`ARGUED` 记 $D=\eta d$。分别以 $s_j,s_{j+1}$ 为中心对三点施加系数 $(1,-2\cosh D,1)$，减去已标定强迫项的响应。以 $F_\eta$ 为单位，在中心 $s_k$ 须加上 $(\eta/Z)\int_{-d}^d W_d(u)B(s_k+u)\,du$，其中光滑强迫项 $B$ 和窗函数 $W_d$ 取自上引显式公式。双曲正弦帽核给出两个差值 $U=J\sinh(D-\eta x)/\eta$、$V=J\sinh(\eta x)/\eta$。于是
+$$
+ P=U+e^D V,\qquad M=U+e^{-D}V,\qquad
+ x=\frac{\log(P/M)}{2\eta},\qquad J=\frac{\eta\sqrt{PM}}{\sinh D}.
+$$
+事实上 $P,M=(J\sinh D/\eta)e^{\pm\eta x}$，在闭格两端也均为正。每三个连续原始值只给一个消去齐次项的差值。对一个内点，改变位置再调整高度可以保持这个差值，两个自由的齐次系数可补齐三点原始读数。若格距或绝对原点未知，圈数本身不足以给跳跃赋予绝对对数坐标。
+
+若每个原始读数的绝对误差至多为 $\delta$，令
+$$
+ r=\frac{2\eta\cosh D\,(1+e^D)\delta}{J\sinh D}.
+$$
+当 $r<1$ 时，代入有误差的四个值，得到 $|\widehat x-x|\le\operatorname{artanh}(r)/\eta$、$|\widehat J/J-1|\le r$。确实，$P$ 的原始误差系数为 $(1,-e^{-D},-e^{2D},e^D)$，$M$ 的系数将 $D$ 换成 $-D$。结合 $0\le x\le d$，二者的相对误差均至多为 $r$。若事前只知跳高下界，可在这个充分界中用它代替 $J$。
+
+`CERT` 取 $gK=1/16$、$\eta=4$，则 $4d=\log(5/3)$。由于 $(5/3)^5<2^4<(5/3)^6$ 且 $(5/3)^7<3^4$，第四至第七圈之间只含 $\log2$。正整数圈没有一次恰好落在正整数的对数上，否则 $(5/3)^k$ 会是整数的四次幂。代入 $e^{4x}=2^4(3/5)^5=3888/3125$，得到 $P/J=2592/15625$、$M/J=625/5832$。四个样本恢复第五、第六圈之间的 $\log2$ 以及其跳高，在显式公式中该高度为 $\eta\log2/(Z\sqrt2)$。
+
+`ARGUED` 单个跳跃需要独立的隔离依据。若一格内有若干正跳跃 $(x_a,J_a)$，对这一格两侧全部格点，其贡献只通过 $\sum_a J_a e^{\pm\eta x_a}$ 进入。逐项取因果解即可看出这点：在跳跃之前取零，之后取 $J_a\sinh(\eta(s-s_j-x_a))/\eta$。例如 $d/4,3d/4$ 处各一个高度 $J_0$ 的跳跃，与 $d/2$ 处一个高度 $2J_0\cosh(D/4)$ 的跳跃，在所有整数圈读数上完全相同。连续延迟扫描可分开这三个位置。这个反例属于允许任意局部跳跃的模型，素数幂目录可独立检验给定格窗内有几枚跳跃。
+
 ### 在最后一个可达素数附近，三点读数能容忍多大的钟差？ {#jump-native-clock-offset-three-readings}
 
 `MODEL` 固定 $N$，用[$N$ 个三角回路的主转角扫描显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)。记每个设置可达的最大延迟为 $S=g\min\{\pi,N\arctan(\sinh(T/(4KN)))\}$。要检验 $s_0=\log m$ 处的孤立斜率跳跃 $J=\eta\Lambda(m)/(Z\sqrt m)$，依次设定三个延迟 $s_0-d,s_0,s_0+d$。三个延迟共用未记录的钟差 $u\in[-\tau,\tau]$。设 $0\le\tau<d$、$0<s_0-d-\tau$、$s_0+d+\tau\le S$，且扩大后的区间以对数为坐标时仅含待测素数幂。要在两侧取点，尤其必须有 $2\tau<S-s_0$。
