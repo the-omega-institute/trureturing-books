@@ -205,6 +205,22 @@ $$
 $$
 For fixed positive gain the mean cost diverges logarithmically as the arcs shrink. If the apparatus may instead choose $g(t)>0$ with $h\to0$ and $\limsup\mathbb EQ\le P$, its limiting upper bound for $\mathbb E(1-W)/(u\tau)$ is $P/(8\log2)$. For $P>0$ this value is attained asymptotically by taking $g(t)\sim PK/[4C(\log2)\log(1/\alpha)]$, since $\tau/\alpha\to K$. Here $P$ bounds the expected integrated cost of one comparison. Dividing that cost by its duration would give a rate budget.
 
+### How does recording the lift at each step change the cost? {#ou-corner-signed-actuator}
+
+`MODEL` Keep the prescribed $SO(3)$ rotation on every loop, the duration $4\tau$ of each loop and the integral of squared angular speed from the [actuator experiment](#ou-corner-quadratic-control). Use the angular metric on $SU(2)$ in which the lift of a rotation through $x$ along a fixed axis has period $4\pi$. Denote the programmed lifts of the two rotations by $A$ and $B$, with angles $x,y$. The same two lifts are used in both orders. Changing a loop's winding can multiply its programmed lift by a central sign. Write $r=\operatorname{dist}(x,4\pi\mathbb Z)$, $s=\operatorname{dist}(y,4\pi\mathbb Z)$, and $d(z)=\min(z,2\pi-z)$ for $0\le z\le2\pi$.
+
+`ARGUED` There are three ways to specify the signed readings. When only the relative commutator is fixed, the two signs may be chosen separately. When the signed products $AB$ and $BA$ are both fixed, any sign change must be made on both factors since either product acquires the product of the two signs. Recording the signed intermediate endpoint in each order fixes each factor individually. By constant-speed shortest lifts the respective minimum costs for all four loops are
+$$
+Q_{\rm rel}=\frac{d(r)^2+d(s)^2}{2\tau},\qquad
+Q_{\rm end}=\frac{\min\{r^2+s^2,(2\pi-r)^2+(2\pi-s)^2\}}{2\tau},
+\qquad Q_{\rm step}=\frac{r^2+s^2}{2\tau}.
+$$
+The joint flip saves cost exactly when $r+s>2\pi$. At $(r,s)=(\pi/2,3\pi/2)$, fixing the two signed products costs $5\pi^2/(4\tau)$, while the commutator costs $\pi^2/(4\tau)$. If $r=s$, the two optima agree for every record.
+
+For equal gains $x=y=h\Gamma$, write $C=\eta/(2Z)$ as above. The distance to $4\pi\mathbb Z$ is twice the distance of $x/2$ to $2\pi\mathbb Z$. Scaling the preceding folded integral gives $\int_0^\infty \operatorname{dist}(x,4\pi\mathbb Z)^2\,dx/x^2=4\pi\log2$. With $h\downarrow0$ the mean cost is consequently asymptotic to $8C(\log2)(h/\tau)\log(1/h)$ for stepwise signed readings, twice the cost for the two signed products.
+
+If the gains are $h\Gamma_1,h\Gamma_2$ with independent draws from the same centered law, the two signed products instead require the full stepwise leading cost. To see this, the scaled saving $2\tau(Q_{\rm step}-Q_{\rm end})$ equals $4\pi(r+s-2\pi)_+$. The positive part is at most $\min(r,s)$ and vanishes unless $r\ge\pi$ or $s\ge\pi$. Here $\Pr(r\ge\pi)=O(h\log(1/h))$ by the Poisson tail, while $\mathbb Er\to0$ by bounded convergence. Independence bounds the expected positive part by $2\Pr(r\ge\pi)\mathbb Er=o(h\log(1/h))$. Thus the phase information retained by the apparatus and the coupling of its gains both affect its leading control cost.
+
 ### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` In the native right-corner order test, suppose the apparatus can multiply each loop's calibrated angle by its own known gain while preserving its axis, and can reuse the same pair of signed ordinates $(\Gamma_1,\Gamma_2)$ for both orders. Divide the mean lift deficit by the positive geometric factor from the preceding calculation. With effective angle scales $h,k$ this gives $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$, where $X_h(x)=1-\cos(hx)$. The single-channel calibrations give $D_j(h)=\mathbb E X_h(\Gamma_j)$. [Spectral order deficit](#ou-native-spectral-order-deficit) · [Order of two native right corners](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
