@@ -551,6 +551,21 @@ P(z)-P(1-z)=y^2(1-2z)
 $$
 All three coefficients in parentheses are strictly negative, as follows by squaring the positive quantities being compared. To pass from rotor real parts to principal frame angles, their signs also matter. The total rotor is $1$ at $\lambda=0$, and at $\lambda=1$ the leg product telescopes to $1$. The spherical distance of the product from these endpoint rotors is at most $10\lambda h$ and $10(1-\lambda)h$, respectively. Each factor differs from the corresponding endpoint factor by at most the parameter change times $h$, and multiplication on either side is isometric. Thus the rotor lies within $5h<\pi/2$ of $1$ and has positive real part throughout. The normalizing denominator $N^{10}$ is common. For every $0<\lambda<1$ with $\lambda\ne1/2$ the two principal frame angles differ. The same word attains the smallest distinguishing step for each such pair.
 
+How sensitive is the critical loop near a flat parameter or near the torsion-free parameter? Let $\Theta(\lambda)$ be the principal angle of its frame rotation. For $\xi=\lambda\downarrow0$, put $m_b=\lVert\sum_j\operatorname{Im}(\bar v_jv_{j+1})\rVert/\sin h$ and $m_s=\lVert\sum_j\operatorname{Im}(v_{j+1}\bar v_j)\rVert/\sin h$. Differentiating the leg rotors at zero gives the sum of their body-coordinate axes times $-h$ as the first-order imaginary part of the product. At one the full product telescopes to $1$. Each differentiated term is conjugated by the preceding steps, giving the spatial axes up to a common change of frame at the starting point. Hence
+$$
+|\Theta(\lambda)-\Theta(1-\lambda)|=k_0\,\xi+O(\xi^2),\qquad k_0=2h|m_b-m_s|.
+$$
+The two axis-sum norms for the critical word are approximately $3.16920073,3.15533940$, giving $0.00814908<k_0<0.00814910$.
+
+Now take $\xi=|2\lambda-1|\downarrow0$. Write $J(y)$ for the quadratic after $y^2(1-2z)$ above, $N_0=\sqrt{(1+C)/2}$, and $\sigma_0=\operatorname{Re}T_{10}(1/2)$. Using $z'(1/2)=h\cot(h/2)/2$ and the angle conversion $\Theta=2\arccos(\operatorname{Re}T_{10})$ gives
+$$
+|\Theta(\lambda)-\Theta(1-\lambda)|=k_m\,\xi+O(\xi^3),\qquad
+k_m=\frac{h\cot(h/2)|J(1/4)|}{16N_0^{10}\sqrt{1-\sigma_0^2}} .
+$$
+Here $\sigma_0$ lies in $(0.97068,0.97070)$ and $0.00246814<k_m<0.00246815$. The signed difference is odd about the midpoint, so the remainder starts at cubic order.
+
+`MODEL` For a given parameter pair, preset an angular reference to the prediction of the first connection, and feed the absolute angular mismatch to the comparator. Use the preceding ideal triangular-window detector at fixed gain $g>0$, with one shared signed ordinate per trial and independent preparations across trials. To obtain at least one click with probability at least $1-\alpha$ under the other connection, the required trial count is asymptotic to $2\eta Z\log(1/\alpha)/(gk\,\xi\log(1/\xi))$, with $k=k_0$ or $k_m$. The constant combines the angular sensitivity of the critical word with the full-spectrum cusp obtained using the frozen critical-line result.
+
 ## 3.4.1.1.7.5 When does linearization amplify an error? {#clock-ou-native-word-error-transport}
 
 `ARGUED` On two inputs to the same native word, multiplication by the left and right unit rotors preserves the real inner product exactly. Both spherical distance and projective distance after sign identification are therefore preserved. If a new error enters each diagonal instruction in the preceding experiment, the outcome depends on correlations. Let $G_j$ be the intended spatial rotation and execute $\exp(\epsilon[Z_j]_\times)G_j$, where $[z]_\times v=z\times v$. Write $P=G_m\cdots G_1$ for the intended product and $\widehat P$ for the realized product. For fixed word length and bounded perturbations, transport each error direction to the terminal frame by the rest of the program to obtain
