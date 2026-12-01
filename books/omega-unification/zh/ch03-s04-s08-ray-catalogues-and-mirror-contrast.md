@@ -414,6 +414,25 @@ $$
 
 单一速率在全部半径上都等时，仍容许真正的潮汐曲率。固定 $\beta_1$，取非零且充分小的 $h$，令 $a=\sqrt{1-\beta_1^2}$ 以及 $N(y)=\sqrt{\beta_1^2+(a+hy)^2}$，在整个截面保持 $a+hy>0$。积累率便是 $a+hy$，对每一圆周的平均都为 $a$；然而 $N''(0)=\beta_1^2h^2>0$。第二种速率检验的正是第一种速率的这些相同读数所未决定的空间变化。
 
+<a id="mirror-s-arc-planar-tidal-clock"></a>
+
+**只有一个速率时，旋转导轨和保留中途读数能否辨认潮汐曲率？** `MODEL` 在[双速实验](#mirror-s-arc-two-speed-curvature)中允许光滑静态钟速 $N(x,y)$ 依赖两个平面坐标，空间度量仍为欧氏度量。固定坐标速率 $0<v<c$，于中心归一化 $N(0)=1$。记 $\boldsymbol g=\nabla N(0),\ H=\nabla^2N(0)$，以及 $K=H-(\gamma^2-1)\boldsymbol g\boldsymbol g^\mathsf T$。设等分太极弧的直径方向为单位向量 $t$，逆时针转过直角为 $n$，外弧去程朝 $n$ 弯。对于不同半径的实验，各自在对端首次相遇和最后重逢时记录外钟读数减内钟读数。定义相应极限
+$$
+B_t=\lim_{R\downarrow0}\frac{v\Delta\tau_{\rm far}}{2\gamma R^2},\qquad
+D_t=\lim_{R\downarrow0}\frac{8v\Delta\tau_{\rm loop}}{\pi\gamma R^3}.
+$$
+
+`ARGUED` 去程弧长测度之差的一阶矩为 $2R^2 n$。整圈则是外圆减去两个半径 $R/2$、圆心为 $\pm Rt/2$ 的圆，其奇数阶矩全部为零。在 $(t,n)$ 基底，二阶矩矩阵是 $\pi R^3\operatorname{diag}(1,3)/4$。对沿途积累率 $\sqrt{N^2-\beta^2}$ 展开，其中心梯度为 $\gamma\boldsymbol g$，黑塞矩阵为 $\gamma K$。于是
+$$
+B_t=\boldsymbol g\cdot n,\qquad D_t=3\operatorname{tr}K-2t^\mathsf T Kt.
+$$
+取 $t=e_1,e_2,(e_1+e_2)/\sqrt2$，依次将整圈读数记为 $D_1,D_2,D_{45}$。令 $S=(D_1+D_2)/4$，则
+$$
+\boldsymbol g=(-B_{e_2},B_{e_1}),\qquad
+K_{11}=(3S-D_1)/2,\quad K_{22}=(3S-D_2)/2,\quad K_{12}=S-D_{45}/2 .
+$$
+加回 $(\gamma^2-1)\boldsymbol g\boldsymbol g^\mathsf T$ 就得到平面内全部三个潮汐分量 $R_{\hat0 i\hat0 j}=H_{ij}$，曲率符号约定同双速实验。若只测两个坐标轴方向，纯混合曲率 $H_{12}$ 可以改变而不影响这两个整圈极限。固定速率时，四次连续可微的 $N$ 使已归一化的中途和整圈读数分别有 $O(R)$ 和 $O(R^2)$ 的截断误差。[用钟测量引力场的更一般方案](https://doi.org/10.1103/PhysRevD.98.024032)
+
 <a id="mirror-s-arc-translated-clock-field"></a>
 
 **分点、半径和朝向都固定，只平移圆弧体，能辨认空间钟速吗？** `MODEL` 取[固定端点的钟场实验](#mirror-s-arc-fixed-clock-field)，设半径 $R>0$，分点 $p=1/2$，外半圆向上，S 弧左臂向上、右臂向下。将整个装置平移到平面上各个中心 $a$，保持参考弧速 $v$。设钟速为常数背景 $L_0$ 加局部扰动 $q\in L^2(\mathbb R^2)$。记 $\mu$ 为外弧的弧长测度减去 S 弧的弧长测度，$M q(a)$ 为两路钟差乘以 $v$。于是
