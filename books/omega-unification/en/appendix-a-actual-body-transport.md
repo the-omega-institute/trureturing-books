@@ -132,6 +132,27 @@ $$
 
 Since $G$ is finite, its complement is a finite union of projective hyperplanes and is Haar null. The domain $\mathcal D$ is $G$-invariant and $\rho$ is injective there, so transporting the native chain by this bijection gives an almost-everywhere Markov factor on $\rho(\mathcal D)$; the same map retains each legal edge's raw duration and every finite sum. Global tip failure is not an almost-everywhere Haar no-go; the full-support rational law cannot discard these positive-mass fibers. This construction also does not supply closure of the original selected two-dimensional blind plane.
 
+<a id="ou-native-stationary-mark-memory"></a>
+
+**Persistent-mark memory remains with the complete ray retained.** `ARGUED` The Haar factor above concerns a fixed conditional kernel. Hiding the original persistent mark also requires the [exact predictive-state classification](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure), with exception set $\mathcal E$. In the original stationary product preparation $\bar\mu(x)p_\lambda$, $x$ is the uncollapsed complete ray and $\bar\mu$ is the projective image of the original unit preparation. Conditional on the mark, the transition is reversible under this law. Although $x_j$ and $\lambda$ are independent at each individual epoch, the full ray sequence fails every finite-order Markov property on the nonexceptional part.
+
+To prove this, put $t_*=\min T_O$ and $r_z=\Pr_z(\tau=t_*)$ on a nonexceptional native orbit. The [orbit-constant duration law](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior) gives
+
+$$
+\frac{d}{dz}\log r_z=m_O(z)-t_*>0.
+$$
+
+Another duration has positive probability, giving strictness. At least two distinct supported marks therefore make $r_{\kappa\lambda}$ have positive variance. Now condition on any finite legal full-ray segment $h=(x_0,\ldots,x_k)$, with mark posterior $\pi_h$. Every mark gives the segment strictly positive likelihood, so this posterior retains the entire original support. Given the segment and mark, the past before the segment and the future after it are independent, by factorization of the hidden Markov chain. Inverse gates preserve the original overlap and duration. Reversibility therefore makes both conditional probabilities that the immediately preceding or following duration equals $t_*$ equal to $r_z$. Writing these events as $E_-,E_+$ and conditioning over the mark gives
+
+$$
+\operatorname{Cov}(1_{E_-},1_{E_+}\mid h)
+=\operatorname{Var}_{\pi_h}(r_{\kappa\lambda})>0.
+$$
+
+Both events are recovered from adjacent complete rays without address labels; the segment determines the orbit and $t_*$. If the ray sequence were $m$th-order Markov, then conditioning on a segment of at least $m$ states would make the next ray independent of the earlier past, forcing this covariance to vanish. A single current ray has $\pi_h=p$ and already disproves first-order closure. Thus the inference that epochwise independence of ray and mark allows multiplication of the prior-averaged kernel to recover the original persistent path law is false. The prior average supplies the stationary one-time conditional transition.
+
+Under the rational height law, every nonexceptional ray and legal finite segment has positive mass, so this is an actual failure for the original preparation. Under the real Haar product law, the same factorization holds for almost every current ray and its conditional legal segments, and the finite exception is null. The bounds $0\le r_z\le1$ control every infinite mark sum. On $\mathcal E$ all conditional kernels coincide, and the ray process on a blind-only preparation is Markov. This non-Markov conclusion uses the specified stationary reversible product preparation. A known fixed mark, or another preparation in which the visible invariant orbit determines the mark, has different hypotheses and is not excluded.
+
 ### Geometric reflection and native path pairings {#ou-boundary-native-geometric-reflection}
 
 **Does geometric $F$ lift to the required projective state?** `ARGUED` On the full projective carrier there is no involution $J$ satisfying $\rho J=F\rho$. Since $F$ sends the future tip to the past tip and the latter has only the scalar ray $[1]$ as its inverse image, $J$ would send every pure-imaginary ray to $[1]$. The distinct inputs $[i],[j]$ already contradict injectivity of an involution. This proof applies to the original rational unit rays, all rational rays and real projective space. It is a set-theoretic obstruction for the stipulated global registration and tip swap.
@@ -174,6 +195,26 @@ $$
 Since $|h|\le1/2$ and each $P_\lambda$ is a contraction, the sum is dominated by $\sum p_\lambda/4$. When the mark is visible, the same mark-independent observable is already negative. This geometric candidate therefore differs from the existing positive OS reflection. It neither invalidates ordinary time reflection nor adds a geometric boundary clock or physical-time law to the model.
 
 For continuous physical-time position paths, the [full position-algebra criterion](appendix-a-transfer-spectrum.md#ou-actual-position-os-obstruction) gives a separate result under local absolute continuity and its other stated hypotheses. This exact fixed two-instruction pairing uses no continuity or velocity hypothesis.
+
+The actual body already has two positive comparison results. [RH energy on actual normal-time frames](appendix-a-actual-normal-frame-dynamics.md#ou-marked-normal-frame-rh) keeps actual horizontal transport and its accrued normal clock, adds a selected conditional Haar refresh of rate $\kappa\lambda$, and characterizes that rate through one/two-time mode tests. The [positive path Grams](appendix-a-actual-normal-frame-dynamics.md#ou-normal-path-rh-gram) combine a common mark, actual transport matrices and path clocks with the complete prime-power heat smoothing, giving exact clock/transport nullspaces and quantitative separation. These results retain their specified dynamics and calibration conditions. The present classification uses the same original 64-address process, height preparation, instruction clock and persistent tilt kernel; refresh has not been added to that kernel. The remaining task is an intertwiner from this original process to those actual-body dynamics or features that preserves paths, connection, reflection, probabilities, preparation and clock together, and derives physical weight and gain selection. Predictive-state classification does not supply that intertwiner or change the unfinished status of the [four physical derivations without fitting](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-4).
+
+### Clock recovery from finitely many conditional zero-frequency readings {#ou-actual-body-finite-frequency-clock}
+
+`ARGUED` Fix a regular spindle meridian and a finite set $\Gamma$ of real critical-line ordinates under the RH input. Take the signed report height from the fixed real space $V=\operatorname{span}\{1,\cos(\gamma t),\sin(\gamma t):\gamma\in\Gamma\}$, of dimension $d$, on a fixed interval. This is the model with a prescribed finite spectral height. The disk radius is $\sqrt{1-z^2}$ for height $z$, and the regular meridian speed squared is $z'^2/[8(1-z^2)]$.
+
+If two complete timed report histories differ by $\delta$, then their squared heights differ by at most $2\delta$. In the fixed analytic space there is a positive lower bound on $\|fg\|_\infty$ for pairs of sup-norm unit functions. The unit spheres are compact and a product of two nonzero analytic functions cannot vanish identically. Differentiation is bounded on the fixed space. Applying these facts to $f=z_1+z_2$ and $g=z_1-z_2$ gives $\|z_1'^2-z_2'^2\|_\infty=O(\delta)$. With a fixed tip exclusion and a subluminal speed margin, the proper times therefore differ by $O(\delta)$. The linear order is attained by comparing zero height with a small multiple $af$ of a fixed nonconstant waveform with zero endpoints, when that scaling is allowed. The disk difference has order $a^2$, and the clock difference is $a^2\int(f')^2/16+O(a^4)$. [Fixed-frequency clock bound](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305531519)
+
+There is a finite observation version. Write $\Phi(t)$ for a basis evaluation vector of $V$. Choose $2d-1$ times so that every $d$ evaluation vectors are independent. This holds generically because every such evaluation determinant is a nonzero analytic function of its time tuple. Let $\sigma$ be the least singular value among the $d$-row matrices. For a function with coefficient vector $c_f$, at least $d$ sampled values obey $|f(t_j)|\ge\sigma\|c_f\|_2/\sqrt d$. The two large-value index sets for $f,g$ intersect, so
+$$
+\|c_f\|_2\|c_g\|_2\le(d/\sigma^2)\max_j|f(t_j)g(t_j)|.
+$$
+For the height sum and difference this controls both $z_1^2-z_2^2$ and $z_1'^2-z_2'^2$ throughout the interval from sampled disk differences. It gives the same linear proper-time bound, and exact samples recover the height up to the global reflection. [Finite magnitude observations](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305579379)
+
+For generic fixed schedules with $2d-2$ times and $d\ge2$, even the clock can be ambiguous. Split the times into two lists of $d-1$. The signed minors of each evaluation matrix give nonzero null functions $f,g$. The two heights $a(f+g)$ and $a(f-g)$ have identical sampled magnitudes but a clock difference $-a^2\int f'g'/4+O(a^4)$. The integral is a nonzero analytic function of the lists. On coincident full-rank lists it equals $\int(f')^2>0$. Thus it is nonzero for generic distinct lists. This lower bound allows both sufficiently small coefficient profiles and leaves signed endpoint values free. [Generic fixed-schedule lower bound](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305606600)
+
+For one positive ordinate $\gamma$, take duration $L=2\pi/\gamma$ and the five times with half-angle tangent $p=0,1/2,1,2,-1$, using phase $3\pi/2$ for the last. The basis rows are $(1,(1-p^2)/(1+p^2),2p/(1+p^2))$. The smallest absolute three-row determinant is $6/25$, and the least singular value is at least $2/25$ since the squared Frobenius norm is six. At the first four times, $f=-1+\cos(\gamma t)+\sin(\gamma t)$ and $g=-4/5+\sin(\gamma t)$ vanish on complementary pairs. The heights $a(f+g)$ and $a(g-f)$ have identical four disk reports and both signed endpoints, but their clock difference is $-\pi\gamma a^2/4+O(a^4)$. [Exact one-ordinate replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305713452)
+
+The clock error changes when the experiment may select an actual ordinate below a growing cutoff $\Lambda$. Compare one-frequency heights with the stationary waist and fix a uniform $C^{3,1}$ budget. The maximum clock deficit for disk discrepancy $\delta$ has order $\min(\Lambda^2\delta,\delta^{3/4})$ as $\min(\Lambda,\delta^{-1/8})$ grows. The height amplitude is $O(\sqrt\delta)$. The oscillatory derivative is bounded both by $O(\Lambda\sqrt\delta)$, using a full period for each sufficiently high frequency, and by the four-point interpolation bound $O(\delta^{3/8})$. A matching profile uses $a[\cos(\gamma(t-L/2))-\cos(\gamma L/2)]$ with $a$ of order $\sqrt\delta$ and an actual ordinate $\gamma$ comparable to $\min(\Lambda,c_0a^{-1/4})$ for sufficiently small fixed $c_0>0$. The classical zero count guarantees such an ordinate under the RH input. Both signed endpoints are at the waist, and the clock deficit is asymptotic to $La^2\gamma^2/32$. [Actual-zero cutoff estimate](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305897123)
 
 ## The actual boundary transport of a short orthogonal pair {#ou-actual-body-holonomy}
 
@@ -219,6 +260,42 @@ e\cdot N_C=\sin(\sqrt2u_C-w_0)+\sin w_0\cos(\sqrt2u_C)(1-\cos\varphi)
 $$
 
 The coefficient follows from $u_C''(0)=f'(u_0)/f_0$, $\varphi'(0)=1/f_0$, $f'=-\sin w$ and $\cos w_0-\sqrt2 f_0=1/\sqrt2$. The remainder is uniform on compact regular symmetric bands because the expression is smooth, even in $t$ and odd in $u_0$. Thus at nonzero $u_0$ the projected normal component is nonzero at sufficiently short $t>0$. At $B$ the actual departing body tangents are orthogonal, but the normal endpoint defect is $(N_A-aN_B)\cdot(N_C-bN_B)=\sin(\sqrt2 r)(e\cdot N_C)\ne0$, where $a=N_A\cdot N_B$, $b=N_B\cdot N_C$. This gives a nonzero normal log-clock defect on true off-waist geodesic orthogonal joins. The actual inverse-Gauss angular leg has the projected normal component exactly zero by its route prescription. The uniqueness of the normal clock on the stated route family therefore identifies the geometric registration required by its scalar equality.
+
+## The actual waist retains coherent loop signs under rational subdivision {#ou-waist-central-refinement}
+
+`ARGUED` On the reflection-fixed waist of the regular three-dimensional minimal-arc body the normal is $v\in S^2$, the metric radius is $f_0=(\sqrt2-1)/2$, and $f'(0)=0$. A minor angular great-circle arc is a true geodesic on the body. It even minimizes length among boundary paths. For two waist endpoints at spherical distance $\delta\le\pi$, any competing path reaching maximal radial distance $U$ has length at least $\sqrt{4U^2+f(U)^2\delta^2}$ by the integral triangle inequality applied to radial and angular variations. The bounds $f_0-f(U)\le U^2/\sqrt2$ and $\sqrt2 f_0\pi^2<4$ make this strictly greater than $f_0\delta$ when $U>0$, with the same radial lower bound at a tip. Along the waist arc the coherent transport about imaginary unit axis $e$ for angle $\theta$ has left factor $\exp(e\theta/2)$ and conjugate right factor. Here the ambient minimal normal-plane rotations give the exact induced Levi-Civita transport of the arc.
+
+Start at $i$ on the great circle through $j$. Put $\alpha=\arccos(3/5)$ and $\beta=\pi-2\alpha$. Each of $\alpha,\beta$ is acute, with cosine-sine pairs $(3/5,4/5)$ and $(7/25,24/25)$. The three directed segments of lengths $\alpha,\alpha,\beta$ make one half-circle and all their vertices are rational. Use a second half-circle with the same ordered angular lengths, either in the original orientation or in the opposite orientation. Both six-edge paths end at $i$ with the same terminal projected tangent frame (the identity). All ordinary rational projective registrations $[1+v]$ are exact. The first full circle has coherent signed pair $(-1,-1)$, while the reverse half preparation has $(1,1)$. Their normal clock lists are
+
+$$
+[\log(5/3),\log(5/3),\log(25/7)]^2,
+$$
+
+with total $2\log(625/63)$. Their corresponding intrinsic arc lengths agree and their total length is $2\pi f_0$. The coherent unit-quaternion left transport along any waist path has speed half its angular speed. Reaching $-1$ from $1$ on that unit three-sphere requires length at least $\pi$, so this example attains the smallest intrinsic waist length of a path with coherent sign $-1$. Reflection and reversal preserve the central observations.
+
+More generally a closed waist word with $k$ acute normal arcs of angles $\theta_j$ and central sign $-1$ must satisfy $\sum_j\theta_j\ge2\pi$ and $k\ge5$. Convexity of $-\log\cos\theta$ gives the exact bound
+
+$$
+\tau=\sum_{j=1}^k-\log\cos\theta_j
+\ \ge\ k[-\log\cos(2\pi/k)]\ >\ \frac{2\pi^2}{k}.
+$$
+
+For even $k\ge6$ the infimum is attained in the limit by rational matched preparations. Partition a half-circle into $k/2$ angles approaching $2\pi/k$ with rational intermediate directions and exact antipodal endpoint, then use the two respective orientations of the second half-circle. This retains the paired sign observations and approaches the displayed bound. The cumulative log clock can tend to zero as the matched words are refined while the coherent sign difference and length $2\pi f_0$ remain fixed. In fact any rational refinement along the same arcs with maximal angle $\epsilon\le1/2$ has $\tau\le\epsilon\sum_j\theta_j$. The finite edge list is part of the logarithmic clock protocol. The independently specified arclength rate law holds throughout each arc. A continuous-time sign observation on the refined paths needs a time law that controls their sampling, such as the quadratic-variation time of the horizontal diffusion construction.
+
+## A stronger integer gap on the ordinary rational normal chart {#ou-registered-normal-integer-gap}
+
+`ARGUED` Use a common positive denominator $D$ for the three ordinary rational chart registrations. Each integer normal has form $a=(Y-X,b)$, with $X,Y$ positive integers, $X^2+Y^2=D^2$ and $b\cdot b=(X+Y)^2$ in two or three transverse coordinates. Its squared norm is $N=2D^2$. For distinct, pairwise acute normal vertices $a,b_0,c$, put $U=a\cdot b_0$, $V=b_0\cdot c$, $W=a\cdot c$, $P=UV$, $R=NW$. The exact folded-minus-direct normal-clock difference is $\log(R/P)$. All three overlaps lie between 1 and $N-1$.
+
+The formal integer mixed-Gram gap allows the extreme pattern $U=V=N-1,W=N-2$ on a general integer shell. The ordinary body chart excludes that pattern. The first coordinates of all registered normals have parity $D$. If that pattern occurred, $a-b_0$ and $c-b_0$ would have squared norms two and mutual dot zero. Their first coordinates must vanish by parity. In at most three transverse coordinates, two vectors supported on exactly two coordinates with entries $\pm1$ and mutual dot zero must share their support. A signed coordinate permutation puts them at $(1,1,0),(1,-1,0)$. Equal norms force the first two transverse coordinates of $b_0$ to be $(-1,0)$ in this permutation. Its remaining transverse coordinate $z$ would then give the integer transverse length $m=X+Y$ with $m^2-z^2=1$. Factoring forces $m=1$, contradicting $m>D$.
+
+Let $t=\lceil2\sqrt{N-1}\rceil$ and $Q=\lfloor(2N-t)^2/4\rfloor$. If $|P-R|=1$, put $i=N-U$, $j=N-V$. Then $ij\equiv\pm1\pmod N$. The excluded corner is the only possibility with $ij=1$. Hence $ij\ge N-1$ and $i+j\ge t$. The arithmetic mean bound gives $4P\le(2N-i-j)^2\le(2N-t)^2$, so $P\le Q$. If $|P-R|\ge2$, write $N=2h$, $h\ge4$. The bound $t\le h+2$ gives $(2N-t)^2-2(N-1)^2\ge h(h-4)+2\ge2$. Since an integer square is 0 or 1 modulo 4, $2Q>(N-1)^2\ge P$. In all cases $P\ne R$ yields the exact certificate
+
+$$
+Q|P-R|\ge\min(P,R),\qquad
+|\log(R/P)|\ge\log(1+1/Q).
+$$
+
+Here $Q\le(N-\sqrt{N-1})^2$, strengthening the unconstrained shell bound. Equality is realized at $D=5$ by normals $a=(1,2,3,6)$, $b_0=(1,0,0,7)$, $c=(1,-3,2,6)$, where $N=50,U=V=43,W=37$ and $R/P=1850/1849$. Each is registered by $X=3,Y=4$ and a length-seven integer transverse vector. More generally if $m^2=2D^2-1$ and $2m-1=r^2+s^2$ for integers $r,s$, these registered examples have the form $b_0=(1,0,0,m)$, $a=(1,r,s,m-1)$, $c=(1,-s,r,m-1)$, with $X=(m-1)/2,Y=(m+1)/2$. For them $P=(N-m)^2$, $R=P+1$, and the integer bound is attained. The shells $D=5,29,169,985$ admit such examples. This certificate uses ordinary rational normalized chart data. The rational projective waist examples can have irrational normalized spinor coordinates and require their own denominator convention.
 
 ## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
 
