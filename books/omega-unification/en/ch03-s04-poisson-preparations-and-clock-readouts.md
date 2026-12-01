@@ -825,6 +825,22 @@ Expanding the squares and averaging uses only the real and imaginary parts of $\
 
 Every scalar phase assignment satisfies $X\ge6-4\sqrt2$. Put $a=z_2/z_1$ and $r_3=|1+a|,\ r_4=|1+ia|$. The reverse triangle inequality gives $X\ge(\sqrt2-r_3)^2+(\sqrt2-r_4)^2$. Rationalizing the two squares gives numerators $4(\operatorname{Re}a)^2$ and $4(\operatorname{Im}a)^2$, both with denominators at most $(2+\sqrt2)^2$. Since $|a|=1$, the sum is at least $4/(2+\sqrt2)^2=6-4\sqrt2$. The assignment $(1,1,1,(1+i)/\sqrt2)$ attains the bound, which also holds for every mixture of assignments. A measured phase correlation matrix thus admits a direct test of whether four routes can all be represented by scalar phases on one common circle.
 
+<a id="ou-native-compact-rational-path-integral"></a>
+
+**When do equal-budget arcs define a path integral?** `MODEL` First select two allowed paths at $\nu=0,1/2$, give them one common arrival tick and take rational clock readings $q_0=1,\ q_1=3/5$. Send equal path amplitudes, prescribe action phase $\theta q_j$ on path $j$ and recombine coherently. The bright-port probability is
+$$
+P_+(\theta)=\tfrac12[1+\cos(2\theta/5)].
+$$
+At $\theta=0$ this port fires with certainty, while at $\theta=5\pi/2$ it is dark. Both runs use identical routes, ticks and rational allocations. The specified action phase and recombination readout determine the difference. A continuum path model also requires path weights or a limiting construction. [Feynman's path amplitudes](https://doi.org/10.1103/RevModPhys.20.367)
+
+`ARGUED` The short-time behavior is explicit on a compact circle of circumference $2\pi$. With heat generator $\partial_x^2$, its diagonal heat kernel satisfies
+$$
+K_t(0,0)=\frac1{2\pi}\sum_{n\in\mathbb Z}e^{-tn^2}
+=\frac1{\sqrt{4\pi t}}\sum_{k\in\mathbb Z}e^{-\pi^2 k^2/t}
+\sim (4\pi t)^{-1/2}\quad(t\downarrow0).
+$$
+The first expression expands in circular Fourier modes and the second follows by Poisson summation. At each $t>0$ the midpoint integral $\int K_t(x,z)K_t(z,y)\,dz=K_{2t}(x,y)$ ranges over the entire circle. Recording a particular intermediate point defines a different experiment. Compactness bounds the position range, while the integer frequencies $n$ are unbounded. In this free model the real-time kernel at $s$ is the distributional limit of $K_{\varepsilon+is}$ as $\varepsilon\downarrow0$. At $s=2\pi$, for example, every Fourier multiplier equals one and the kernel is the periodic Dirac delta. [Circle winding and heat-kernel preparations](#ou-native-hopf-winding-heat-sum)
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
