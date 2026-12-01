@@ -151,7 +151,7 @@ $$
 $$
 8\sin^2(\phi/2)=\frac{4h}{(1+c)(1+k)A}.
 $$
-故 $h/2\le \operatorname{dist}^2\le4h$，下界系数在两段同时缩短时逼近，上界在八分球达到。例如 $c=k=3/5$ 时，$h=256/625$，$\operatorname{dist}^2=8/17$。
+故 $h/2\le \operatorname{dist}^2\le4h$，下界系数在两段同时缩短时逼近，上界在八分球达到。例如 $c=k=3/5$ 时，$h=256/625$，$\operatorname{dist}^2=8/17$。 允许分别调整输入端架和输出端架时，单个尺度可以完全掩去差值。任意三个充分高且不同的临界线高度都能严格区分两路。若在每个高倍频程内选择三个高度，使归一化尺度分别趋于 $1/2,5/6,1$，则得到对端架选择一致的四阶下界。[共用端架的判据与估计](appendix-a-arc-body-transport.md#ou-transport-remounted-heights)
 
 将两路同时绕 $e_1$ 旋转，保持仪器坐标轴固定。由双侧符号分类，九个方差相等当且仅当 $B=LDE$，其中 $L,E$ 为偶对角符号矩阵。第一列相同要求 $Lv=E_{11}v$。当 $v_1>0$ 时，若存在非恒等的 $L$，其轴必为端点缺失的横向坐标轴。$D$ 固定该轴，故与 $L$ 对易。相对转角只能为零或 $\pi$，因而读数不可能相等。若 $v_1=0$ 且两个横向分量均非零，另外可选的 $L$ 为绕 $e_1$ 的半转。在 $D$ 的逆共轭下，它成为绕 $v$ 的半转，此时 $E$ 必为绕某一横向坐标轴的半转。两次半转在横平面上对应两次反射，合成角为端点方位 $\beta$ 的两倍，按模 $\pi$ 计。因此九个方差相等恰在 $2\beta=\phi\bmod\pi$，其中 $\beta$ 从 $e_2$ 朝 $e_3$ 量取。若端点落在横向坐标轴上，$D$ 是带符号置换，$\phi>0$ 时两组读数仍可区分，也符合上述判据。
 
@@ -980,7 +980,7 @@ $$
 
 ## 双门时钟等价与霍普夫输运 {#ou-hopf-clock-equivalence}
 
-从相位未知的制备出发，可考察已知门在输出侧与制备侧保持等价的条件。两侧插入方式对应 [泊松制备中的时钟读出](ch03-s04-poisson-preparations-and-clock-readouts.md)。
+从相位未知的制备出发，可考察已知门在输出侧与制备侧保持等价的条件。取已知种子使 $R_{q_*}i$ 的三个坐标绝对值非零且两两不同。在 $t_k=\phi+2\pi k/3$、$k=0,1,2$ 的三处相位，对同一未知双侧门重复[四个带标号的读数设置](appendix-a-hopf-fiber-clocks.md#ou-four-projective-continuation-readings)，其中 $\phi$ 为共有的未知偏移量。所得十二个读数确定相对于该偏移量的常数项与两个一次谐波系数。两侧插入方式对应 [泊松制备中的时钟读出](ch03-s04-poisson-preparations-and-clock-readouts.md)。
 
 [双门时钟等价与霍普夫输运的推导](appendix-a-native-gate-calibration-and-clocks.md#ou-hopf-clock-equivalence-details)
 

@@ -372,6 +372,84 @@ $$
 
 要从首矩中提取单独的素数项，可在给定正纵坐标 $\gamma$ 后独立抽取六个符号，各位的条件均值为 $\cos(\gamma\log p)$，其中 $p=2,3,5,7,11,13$。取 [@thm-ou-ch03-imported-rh] 的临界线零点并按解析重数计数。给定高度的右轴均值含有右侧三个素数的单频项与乘积项。由 Landau 固定参数公式，乘积项在 $2\pi/T$ 缩放的高度和中消失，余项趋于 $w=(\log13)j/(2\sqrt{13})-(\log11)k/(2\sqrt{11})$。这里 $N(T)$ 是截至 $T$ 的正零点总数，按重数计。相同的缩放用于均匀抽取这 $N(T)$ 个高度时的总体均值，乘数为 $L_T=2\pi N(T)/T$，下文每个标签条件下的总体均值也用 $L_T$ 缩放。若擦去左卦，其八个旋转之和为零，这一阶向量随之消失。只记录左卦是否为指定的 $a_0$，对是与否分别赋 $+1,-1$，带符号的缩放首矩趋于 $R_{a_0}R_qw/4$。若将两个类别的缩放条件均值的极限分别取模平方，再按类别概率加权，所得为 $\|R_qw\|^2/7$，因为另外七个左旋转之和恰为 $-R_{a_0}$。记录左卦前两位可使同一平方指标达到 $\|R_qw\|^2/2$。[素数项和带符号首矩](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294007564) · [条件均值的平方增益](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294081712)
 
+### 用平滑素数幂窗比较同钟卦门 {#ou-same-clock-prime-gate-pairings}
+
+看过单侧标签之后，再问两侧怎样配对。如果各次用时一样，两侧各自的标签分布也一样，一项有向读数还能分辨联合制备吗？
+
+**共同钟与读数（`MODEL`）。** 每次都从单位旋子 $1$ 出发。左右标签依次取 $(1,10)$ 与 $(7,13)$，以乘积 $N$ 为门址。按 §38.18.4，用 $2,3,5$ 与 $7,11,13$ 的整除位分出左右两组三爻。整除记 $+1$，否则记 $-1$。对符号三元组 $\sigma$ 取 $u_\sigma=(1+\sigma_1 i+\sigma_2 j+\sigma_3 k)/2$。以有理单位旋子上的三元迁移 $[x,y,z]=xy^{-1}z$ 写，门先作 $[u_L,1,q]$，再将所得旋子 $x$ 送到 $[x,u_R,1]$，于是 $q\mapsto u_Lq\bar u_R$。规定从 $1$ 到门输出沿单位 $S^3$ 的短大圆弧行进，四格共用角速率 $v>0$。此处的钟由给定的圆度量与路径定义。实际圆弧体的固有时和两次正交的折行计时各需相应的路径与度量。[双侧门的整除编码（§38.18.4）](https://github.com/the-omega-institute/trureturing-books/blob/8921a429ca1c47c0f619bc11e22e331286f67668/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4) · [三元比较迁移（§1.3）](https://github.com/the-omega-institute/trureturing-books/blob/8921a429ca1c47c0f619bc11e22e331286f67668/books/omega-math/zh/ch01-axiom-omega-and-cic.md#def-ch01-axiom-omega) · [一次与两次正交（§15.5.2）](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-2)
+
+**四格乘积（`ARGUED`）。** 记 $H_n(q)=qn\bar q$，取固定方向 $d=(i+j)/\sqrt2$。用整坐标 $(2,0,0,0)$ 表示初态时，门公式中待除以 $4$ 的四个坐标均为 $\pm4$，因此四门都可执行。归一化后得到下表，四格实部都是 $1/2$，所以每次用时 $\arccos(1/2)/v=\pi/(3v)$。
+
+| 格 $(a,b)$ | 门址 $N$ | $2q_N$ 的坐标 | $k\cdot H_k$ | $d\cdot H_d$ | $i\cdot H_k$ |
+| --- | ---: | --- | ---: | ---: | ---: |
+| $(0,0)$ | $7$ | $(1,-1,1,-1)$ | $0$ | $-1/2$ | $+1$ |
+| $(0,1)$ | $13$ | $(1,1,-1,-1)$ | $0$ | $-1/2$ | $-1$ |
+| $(1,0)$ | $70$ | $(1,-1,-1,1)$ | $0$ | $1/2$ | $-1$ |
+| $(1,1)$ | $130$ | $(1,1,1,1)$ | $0$ | $1/2$ | $+1$ |
+
+例如在首格，$u_L=(1-i-j-k)/2$、$u_R=(1+i-j-k)/2$，故 $q_7=u_L\bar u_R=(1-i+j-k)/2$，共轭作用将 $k$ 送到 $i$，将 $i+j$ 送到 $-j-k$。其余三格按同一乘法计算。
+
+**配对（`MODEL / ARGUED`）。** 按下文的窗口权 $w_N/Z$ 抽原格 $(a,b)$，其中 $Z$ 是四格权重之和。再独立掷一枚公平位 $F$。正制备执行 $(a\oplus F,b\oplus F)$ 所指的门，负制备执行 $(a\oplus F,b\oplus F\oplus1)$ 所指的门。条件于任一原格，输出的每一侧各自都等权。共同翻位保留 $a+b$ 的奇偶性，额外翻一侧则反转它。记
+
+$$
+Z=w_7+w_{13}+w_{70}+w_{130},\qquad
+D=w_7-w_{13}-w_{70}+w_{130},\qquad M=D/Z .
+$$
+
+正制备的两个对角格各有概率 $(1+M)/4$，两个反对角格各有概率 $(1-M)/4$。负制备交换这两个概率。独立重抽两侧等权边缘的对照中，四格各为 $1/4$。三种制备的两项自投影逐项同分布，第一项恒为 $0$，第二项等概率取 $\pm1/2$。第三项的均值依次是 $M,-M,0$。正权也可能给出 $D=0$，例如四格权按行取 $(1,2,3,4)$，此时三种制备完全同律。
+
+表中的 $H_k$ 只有 $+i,-i$ 两种有向值。在四格内，两者在 `RayEquiv` 下属于同一射影类，逐次平方的 $(i\cdot H_k)^2$ 也恒为 $1$。旋子自身整体换号仍给出同一个 $H_k$。将分析轴从 $i$ 转到 $\cos\theta\,i+\sin\theta\,j$ 时，以上三个有向均值都乘以 $\cos\theta$，在 $\theta=\pi/2$ 时同时为零。
+
+**四个窗口权（`MODEL / ARGUED`）。** 直接使用 $\Lambda(N)$ 会删去 $70,130$ 两格，使翻位前的左边缘集中在一个标签。沿用 §38.18.4 的模 $71$ 同余代表规则，改取最小素数 $p_N\equiv N\pmod{71}$，依次为 $(7,13,283,59)$。设 $b_0=1/3200$，$U$ 是 $[-b_0,b_0]$ 上的均匀密度。令 $\eta$ 为偶的光滑凸起，在 $|x|<b_0/2$ 时正比于 $\exp(-1/(1-(2x/b_0)^2))$，在其余位置为零，积分归一为 $1$。定义
+
+$$
+g=\mathbf1_{[-9b_0,9b_0]}*U^{*8}*\eta,\qquad
+f_p(u)=g(u-\log p),\qquad W(u)=\sum_N f_{p_N}(u).
+$$
+
+$g$ 在 $|u|\le b_0/2$ 等于 $1$，支撑半宽为 $17.5b_0$，积分为 $18b_0$。把 $W$ 中落在 $|u-\log p_N|<18b_0$ 的读数送回门址 $N$，因此门的整除位仍由 $N$ 决定。四个路由区间互不相交。令 $r=18b_0$，用 $[p(1-r),p/(1-r)]$ 外包每段对应的整数范围。枚举 $n\le285$ 的全部素数幂，每段只含代表 $p$，故 $w_N=\sum_{n\ge2}\Lambda(n)f_{p_N}(\log n)/\sqrt n=\log p_N/\sqrt{p_N}$。
+
+**从零点复算同一窗口（`ARGUED`）。** 记 $F_p(z)=\int f_p(u)e^{zu}\,du$、$h_p(t)=\operatorname{Re}F_p(it)$，并用 $w_p$ 表示代表 $p$ 对应的权。经典黎曼猜想给出非平凡零点 $1/2+i\gamma$ 的临界线表示。结合共轭对称和 $\zeta(1/2)\ne0$，对 $f_p$ 使用正半轴的 Guinand–Weil 恒等式得到
+
+$$
+\begin{aligned}
+w_p &= B_p-2\sum_{\gamma>0}m_\gamma h_p(\gamma),\\
+B_p &= \int f_p(u)\left[2\cosh(u/2)-\frac{e^{-u/2}}{1-e^{-2u}}\right]du\\
+&=F_p(1/2)-\sum_{k\ge1}F_p(-1/2-2k).
+\end{aligned}
+$$
+
+这里 $m_\gamma$ 是解析重数。最后一式用伽马项几何级数的首项抵消 $F_p(-1/2)$。只保留 $k\le16$ 时，因支撑上 $u>\log 6$，遗漏项至多为 $(18b_0)6^{-34}/(1-6^{-2})$。参见 [@thm-ou-ch03-imported-rh] · [G.5.2 的光滑测试恒等式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+卷积给出 $h_p(t)=\cos(t\log p)(2\sin(9b_0t)/t)\operatorname{sinc}(b_0t)^8\widehat\eta(t)$，其中 $\operatorname{sinc}(x)=\sin(x)/x$ 按连续性取原点值，$\widehat\eta(t)=\int\eta(u)\cos(tu)\,du$。由 $|\widehat\eta|\le1$，对 $|t|>T>0$ 有 $|h_p(t)|\le2\cdot3200^8/|t|^9$。在临界线上，带重数的双侧第一李质量为 $L=2+\gamma_E-\log(4\pi)$，其中 $\gamma_E$ 是欧拉常数。减掉有限部分后，将剩余质量乘以递减包络在 $T$ 处的值，得到遗漏零点项的统一界
+
+$$
+E_T=\frac{2\cdot3200^8(T^2+1/4)}{T^9}
+\left[L-2\sum_{0<\gamma\le T}\frac{m_\gamma}{\gamma^2+1/4}\right].
+$$
+
+[第一李质量的冻结求和恒等式](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_complex_pairWeight_hasSum)
+
+**区间复算（`CERT`）。** 取 $T=32768$。用 Python-flint 0.9.0 与 FLINT 3.6.0，`arb.zeta_nzeros` 给出正侧含重数计数 $39424$。用 `acb.zeta_zeros` 以 $72$ 位精度、每批至多 $2048$ 项从序号 $1$ 起包围前 $39425$ 个正高度。各区间严格分离，实部均为 $1/2$，最后两个高度分别约为 $32767.37149755632$、$32768.06722190967$，严格夹住截点。不同零点的区间数达到含重数计数，故截内各根均单重。第一李剩余质量落在 $(9.28601846476108,9.28601846476110)\times10^{-5}$，给出 $E_T<5.0340\times10^{-8}$。[FLINT 3.6.0 的零点程序](https://github.com/flintlib/flint/tree/v3.6.0/src/acb_dirichlet) · [Python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/)
+
+有限和用 $112$ 位 Arb 运算。以 `acb.integral` 的绝对与相对容差 $2^{-90}$，对 $j=0,\ldots,24$ 积分 $x^{2j}\exp(1/(x^2-1))$ 从 $0$ 到 $127/128$，剩余端部的积分以 $e^{-16384/255}/128<2^{-98}$ 为上界。每项扩张 $2^{-98}$ 后包围完整的矩 $I_j$。用 $P(z)=\sum_{j=0}^{24}(I_j/I_0)z^j/(2j)!$ 计算 $\widehat\eta(t)$，代入 $z=-(b_0t/2)^2$。对 $F_p(\lambda)$ 用
+
+$$
+F_p(\lambda)=p^\lambda\frac{2\sinh(9b_0\lambda)}{\lambda}
+\left(\frac{\sinh(b_0\lambda)}{b_0\lambda}\right)^8
+\int\eta(u)\cosh(\lambda u)\,du .
+$$
+
+末积分以 $P((b_0\lambda/2)^2)$ 包围。两种多项式求值均加半径 $2^{-70}$，覆盖小于 $512\cdot 6^{50}/50!$ 的泰勒余项，因为所需的余弦与双曲余弦自变量的绝对值均小于 $6$。有限零点端（包含伽马积分余项）的四个球半径均小于 $10^{-16}$，和独立素数端的差均小于 $4\times10^{-14}$。再加遗漏零点项，每格算术总误差小于 $5.04\times10^{-8}$。直接以素数端的 $\log p/\sqrt p$ 作区间运算得到 $Z\approx2.313311003947714$ 及
+
+$$
+0.094824743543422138 < M < 0.094824743543422139 .
+$$
+
+**读数误差（`ARGUED`）。** 若每格权的绝对误差至多 $e$ 且 $Z>4e$，则分子和分母各改变至多 $4e$。把两比值通分，得到均值误差至多 $4e(1+|M|)/(Z-4e)$。代入 $e=5.04\times10^{-8}$，该界小于 $9.6\times10^{-8}$。若报告使用单位旋子及单位轴，且旋子、探针 $k$ 和分析轴 $i$ 的弦误差分别至多 $\eta_q,\eta_k,\eta_i$，则逐项替换给出额外标量误差 $2\eta_q+\eta_k+\eta_i$。例如若方向、制备与均值估计的其余误差合计每份至多 $0.02$，则正制备与独立对照的理想均值差 $M$ 大于四倍每份总误差半径。因此两份报告区间的距离大于两倍该半径。$0.02$ 是给定的误差预算，实际同次制备的计时、探针与联合抽样仍需标定。
+
+### 两次续接读数共用谱高 {#ou-native-continuations-shared-ordinate}
+
 `MODEL / ARGUED` 两次读数共用一个谱高时，即使擦除两个完整门址，点积仍保留球面超额。直接弧和直角折弧从同一旋量水平提升，终态分别写成 $q_D$ 与 $q_D\exp(iE/2)$。由[经典 RH 的临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)，在 $T$ 以下计重数的正纵坐标中均匀抽取 $\gamma$。给定该纵坐标，在每个门内独立抽取均值为 $\cos(\gamma\log p)$ 的六个符号；左右两侧的素数依次为 $(2,3,5)$ 和 $(7,11,13)$。两门也在给定 $\gamma$ 后独立。第一门作用于直接弧，第二门作用于待测路线，取所得两个 Hopf 单位向量的点积。对固定直接标架，极限均值是 $(9/64)\cos E$。在八分体，两个直接弧的均值趋于 $9/64$，直接弧与折弧的均值趋于零。这里独立的是给定谱高后的门抽样；若连纵坐标也各自重抽，两个向量均值的点积趋于零。
 
 若要测小角的一阶信号，可在待测旋量上再加正四分之一转。令 $P,Q,\lambda>0$ 固定，两腿长度为 $P\epsilon,Q\epsilon$，其中 $\epsilon=\lambda\gamma/(\gamma^2+1/4)$。选正向使 $\tan(E_\gamma/2)=\tan(P\epsilon/2)\tan(Q\epsilon/2)$，令直接标架随尺度光滑变化并有极限。在 $T\le\gamma<2T$ 中按重数平均，用同一四分之一转下的直接基线减折弧均值，其 $T^2$ 倍趋于 $9PQ\lambda^2/256$。这是由上述共谱高制备和附加相位得到的响应。[条件门矩、四分之一转与倍频程计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298546612)
@@ -618,6 +696,14 @@ $$
 
 若先固定 $X,\delta$，再从 $0<\operatorname{Im}\rho\le T$ 的零点中按解析重数等权抽样，则经典 RH 六素数地址律为每个深度一地址赋予概率 $(1+O(1/\log T))/64$。将其对通过的 $N$ 个标签求和，通过概率即为 $(N/64)(1+O(1/\log T))$。零点在此选取门标签，几何转角由种子与标签确定。把转角换算成物理时长仍需时钟标定。[第 3 章的六素数门词频率](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
 
+### 对数霍普夫步的有限平稳律 {#ou-log-hopf-stationary-laws}
+
+`ARGUED` 在带符号的单位四元数上，令 $q=z_1+z_2j$，$U=|z_1|^2$。固定 $K>0$ 和步长 $t\ne0$，取 $h(U)=-(K/2)\log U$（$U>0$），并在 $U=0$ 处指定共同的有限值 $h(0)$。要求概率律在每个双侧门及 $F_t(q)=q\exp(ith(U))$ 下分别不变。轮圆 Haar 概率总是平稳。事实上，在 $0<U<1$ 写 $z_1=\sqrt U e^{i\alpha}$、$z_2=\sqrt{1-U}e^{i\beta}$，轮圆度量的三个对角元为 $1/[4U(1-U)],U,1-U$，故体积密度为常数。$F_t$ 固定 $U$，并将两角平移 $(th(U),-th(U))$。两个极端纤维的 Haar 测度为零，双侧门本身是轮圆等距变换。
+
+令 $T$ 为 24 元 Hurwitz 单位群，$B$ 为 48 元二元八面体群。双侧门 $q\mapsto r_aq\bar r_b$ 的两因子都在 $T$ 中，因此保持 $B$ 中的两个 $T$ 陪集。固定右因子，复合一个门与另一个门的逆，可实现左乘 $r_a\bar r_c$。取 $r_c$ 为 $r_a$ 的相反体对角线所对应的因子，得 $r_a^2$。又有 $(1+i+j+k)(1+i-j+k)/4=i$，其中第二因子是某个卦因子的共轭。循环置换 $i,j,k$ 即得左乘 $j,k$，平方可得 $-1$。由 $r_a^3=-1$，左乘 $r_a^2$ 与 $-1$ 也给出左乘 $r_a^{-1}$。八个 $r_a$ 及其负元，连同 $\pm1,\pm i,\pm j,\pm k$，就是 $T$。故两个陪集各自是双侧门的传递轨道。
+
+在 $T$ 上，$U$ 只有 $0,1/2,1$ 三个值。令 $\zeta=e^{i\pi/4}$，则 $B=T\cup T\zeta$，右乘 $\zeta$ 保持 $U$，故另一个陪集也恰有这三个值。圆 $\{e^{i\theta}\}$ 与 $B$ 的交是 $\langle\zeta\rangle$，因为其共轭作用是绕 $i$ 轴的立方体旋转，转角须为 $\pi/2$ 的整数倍。与 $T$ 的交是 $\{\pm1,\pm i\}$。对 $q\in B$，$F_t(q)$ 留在 $B$ 当且仅当 $\exp(ith(U))\in B$。因此，若 $\theta_1=(Kt/2)\log2$ 或 $\theta_0=th(0)$ 有一个不在 $(\pi/4)\mathbb Z$ 中，两个陪集都会有点被送出 $B$，因而没有支撑于 $B$ 的共同平稳概率律。若两角都在 $(\pi/2)\mathbb Z$ 中，每个陪集均被置换，其均匀律各自平稳。其余两角都在 $(\pi/4)\mathbb Z$ 中的情形，至少有一类 $U$ 使点跨越陪集。$F_t$ 在固定 $U$ 上可逆，故它置换 $B$。结合双侧门的传递性，$B$ 上唯一的共同平稳律是 48 点均匀律。[平稳律及例外步长的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310238760)
+
 ### 擦去门地址后，转角谱还能确定哪个旋转？ {#ou-anonymous-gate-turn-spectrum}
 
 `ARGUED` 在同一个固定种子 $X$ 上，让每个有向门各报告一次两段弧在接点的转角。擦去地址，保留全部 $64$ 个值及其重数。若读出的是两项保真度，须先在同一个门内配对，算出 $s_{uv}=4(F_*-F)/3=u\cdot Rv$，再擦去地址。这里 $R=\operatorname{Ad}_X$，目标 $u=u_a$ 和源 $v=-u_b$ 都取遍八个有向单位体对角线组成的集合 $V$。若保留标签，$\sum_{v\in V}vv^{\mathsf T}=(8/3)I$ 给出 $R=(9/64)\sum_{u,v}s_{uv}uv^{\mathsf T}$。在下面的角域内，擦去标签仍可恢复到最近立方体节点的距离。
@@ -672,6 +758,8 @@ $$
 事实上，$v$ 的三个分量的平方分别为 $A-t,B-t,1-A-B+t$。在这个区间任选 $t$，都能取平方根构成一个单位旋子。加入 $k$ 针就得到 $w^2=(1+d_i+d_j+d_k)/4$。
 
 若各单位针的权重 $a_n>0$ 的和为 $1$，定义 $D=\sum_n a_n d_n$ 及 $M=\sum_n a_n nn^\mathsf T$。由上式，估计量 $(1+3D)/4$ 相对 $w^2$ 的偏差等于 $(3/2)v^\mathsf T(M-I/3)v$。对所有旋子精确的充要条件是 $M=I/3$。固定 $|w|$ 时，最大绝对偏差为 $(3/2)(1-w^2)\|M-I/3\|_{\rm op}$，沿绝对特征值最大的特征向量即可达到。
+
+这些针可分别旋转标定方向，记录每根针的回返点积。若实验同时保留八个带标签的原生读数，额外一根针可分辨原生读数相同的不同闭路旋转。两路共用一套安装与分别安装时，可容许的方向误差不同。[第九探针的选择与安装误差](appendix-a-arc-body-transport.md#ou-native-tangent-probe-calibration)
 
 固定相对半角 $0<c\le\pi/6$ 后，还可以问相同的几点读数能否确定整条方向响应。采用[两段正交轴旋转的同钟标定](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock)，把折线末端写作 $q=e^{dU}$，其中两腿各长 $a$、$d=\arccos(\cos^2a)$。直弧沿同一合成轴行进至 $p=e^{2aU}$。两路同速走完相同弧长 $2a$，而相对半角 $c=2a-d$ 随 $a$ 从零增至 $\pi/4$ 严格增至 $\pi/6$。把整对路径共同旋转，可以在保持时钟与 $c$ 的同时改变相对轴。探针标架在比较这些制备时固定。
 

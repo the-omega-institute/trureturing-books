@@ -370,3 +370,22 @@ $$
 $$
 
 两种极限相对于法线时钟平稳基点分布与条件有符号 Haar 均可逆，平稳极限的普通时间反射配对非负。对基本有符号模态，额外能量均为 $\kappa\lambda$。完整持续 RH 零点出现律随即给出精确的欧氏时间因子 $\mathbb E e^{-\kappa\Lambda t}$，去除几何能量后谱重构恢复实时间余弦。扩散与跳跃两种模型的高阶表示能量不同。依标记制定的方差与事件强度属于给定的制备律，实际法线度量和对数重叠时钟确定每条实现路径的几何输运。两种构造随分辨率增加具有发散的物理路径总变差。例如固定有限标记时，Brownian 微闭路每条长为 $r$ 阶，时钟为 $r^4$ 阶，固定正竖直时段的总微边数为 $r^{-6}$ 阶。固定有限物理弧长速率无法实现同一竖直极限。
+
+## 一次与两次时钟读数等价的稳定性 {#ou-rh-mark-persistence-stability}
+
+设 $\Lambda_1,\Lambda_2$ 都服从完整 RH 零点高度出现律 $\mu$，允许任意耦合。正的对数时钟校准量 $c$ 对应以下一次与两次读数的差值
+\[
+G(c)=\mathbb E e^{-2c\Lambda_1}-\mathbb E e^{-c(\Lambda_1+\Lambda_2)}
+=\tfrac12\mathbb E(e^{-c\Lambda_1}-e^{-c\Lambda_2})^2.
+\]
+精确相等迫使 $\Lambda_1=\Lambda_2$ 几乎处处成立。用 $D=\mathbb E\min(1,|\Lambda_1-\Lambda_2|)$ 衡量原速率中的近似相等。完整 Poisson 加权律满足 $\mu(\Lambda>R)\asymp \log R/R$。计入重数的 Riemann–von Mangoldt 计数还表明，$[R,2R]$ 内每个长度为充分大固定常数的区间，其质量至少为常数倍的 $\log R/R^2$。
+
+只给定一个固定校准 $c>0$，若 $G(c)\le\epsilon$，则 $D=O(\log\log(1/\epsilon)/\log(1/\epsilon))$。在两个速率都不大于 $R$ 的事件上使用反指数，Lipschitz 常数为 $e^{cR}/c$，再应用 Cauchy–Schwarz。不在该事件上的质量至多 $2\mu(\Lambda>R)$。取 $R=\log(1/\epsilon)/(4c)$。为达到此量级，在 $[R,2R]$ 和 $[3R,4R]$ 之间交换量级为 $\log R/R$ 的相同质量，其余质量沿对角线耦合。时钟差值至多为交换质量乘上 $e^{-2cR}$，而交换速率相距超过一个单位。
+
+若对同一个潜在耦合，所有校准差值都至多为 $\epsilon$，有限个二倍尺度就给出更强的界
+\[
+D=O\big(\epsilon^{1/3}\log^{2/3}(1/\epsilon)\big).
+\]
+在 $h\le\min(\Lambda_1,\Lambda_2)<2h$ 上，截断后的速率差不超过 $C h|e^{-\Lambda_1/h}-e^{-\Lambda_2/h}|$。由该尺度区间的概率和 $G(1/h)$ 应用 Cauchy–Schwarz，再将 $O(\sqrt{\epsilon h\log(2h)})$ 对 $h\le R$ 的二倍尺度求和。余下尾部为 $O(\log R/R)$。在 $R\asymp(\log(1/\epsilon)/\epsilon)^{1/3}$ 取得平衡。为构造匹配下界，把 $[R,2R]$ 分成固定长度区间，每个区间内在两个彼此分开的固定宽度子区间之间交换相同质量。总交换质量为 $\log R/R$ 量级，速率差有固定上界，因而对所有 $c>0$，指数之差至多为 $Cce^{-cR}\le C/R$。时钟差值为 $O(\log R/R^3)$，截断后的速率差达到所述量级。
+
+对不等的正对数校准 $c,d>0$，相同边缘律的任意耦合也满足精确持续性。令 $X_i=e^{-c\Lambda_i}$、$\Phi(x)=x^{1+d/c}/(1+d/c)$。有向差值 $\mathbb E e^{-(c+d)\Lambda_1}-\mathbb E e^{-c\Lambda_1-d\Lambda_2}$ 等于严格凸散度 $\Phi(X_1)-\Phi(X_2)-\Phi'(X_2)(X_1-X_2)$ 的均值。沿速率差的第一个单位积分指数导数，可将二倍尺度估计推广到任意固定正比例 $d/c$。前述有界距离的交换构造对全部正校准量仍给出 $O(\log R/R^3)$ 的有向差值，故在同一精度下测量所有不等校准对也保持这一锐量级。
