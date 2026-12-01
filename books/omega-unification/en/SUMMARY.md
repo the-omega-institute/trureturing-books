@@ -98,6 +98,7 @@
     - [Rational Arc-Body States and Matched Clocks](appendix-a-rational-arc-clock-classification.md)
   - [G.11 Tangent-Plane Clocks from Two Right Triangles](appendix-a-two-shape-tangent-clocks.md)
   - [G.12 Actual Normal Time and Coherent Frame Dynamics](appendix-a-actual-normal-frame-dynamics.md)
+    - [Recovering Clock Rates from Arrival Proper Time](appendix-a-clock-rate-inversion.md)
     - [Equal-Time Waist Designs](appendix-a-waist-equal-time-designs.md)
     - [G.12.1 Equal-Time Tip Corners and Joint Readouts](appendix-a-tip-joint-clock-and-transport.md)
     - [G.12.2 Endpoint-Axis Classes and Trace Noise](appendix-a-endpoint-axis-and-trace-noise.md)

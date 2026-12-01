@@ -268,7 +268,7 @@ $$
 \lim\frac{Y_i^{(T)}}{Y_0^{(T)}}=r\,\frac{J(rb)}{J(b)},\qquad
 J(b)=\frac2\pi\int_0^b\frac{1-\cos u}{u^2}\,du.
 $$
-按重数配对后，每个正纵坐标 $\gamma$ 的权重正比于 $1/(a^2+\gamma^2)$，其中 $a>0$ 固定。取 $s=g\lambda q_j$，在未归一化的亏量中以 $1/\gamma^2$ 替代该权重因子，误差是 $O(s^2)$，因为 $1-\cos(s\gamma)\le s^2\gamma^2/2$ 且 $\sum_{\gamma>0}1/\gamma^2<\infty$。对剩余和使用零点计数公式的光滑密度 $\log(t/(2\pi))/(2\pi)$。在 $sT$ 趋向正的有限量时，分部积分中的计数余项 $O(\log(2+t))$ 对加权和的贡献为 $O(s^2\log(1/s))$：核可写为 $s^2 f(st)$，$f(u)=(1-\cos u)/u^2$ 在相应紧区间上一阶导数有界。将光滑积分换元 $u=st$，主项为 $s\log(1/s)J(sT)/4$，其余为 $O(s)$。相除时谱权重和制备的共同归一化常数抵消。由 $J(b)\sim b/\pi$ 和 $J(\infty)=1$ 可回到前述两端的比值。[带宽转移积分的推导](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-tent-cusp-route-sampling)
+按重数配对后，每个正纵坐标 $\gamma$ 的权重正比于 $1/(a^2+\gamma^2)$，其中 $a>0$ 固定。取 $s=g\lambda q_j$，在未归一化的亏量中以 $1/\gamma^2$ 替代该权重因子，误差是 $O(s^2)$，因为 $1-\cos(s\gamma)\le s^2\gamma^2/2$ 且 $\sum_{\gamma>0}1/\gamma^2<\infty$。对剩余和使用零点计数公式的光滑密度 $\log(t/(2\pi))/(2\pi)$。在 $sT$ 趋向正的有限量时，分部积分中的计数余项 $O(\log(2+t))$ 对加权和的贡献为 $O(s^2\log(1/s))$：核可写为 $s^2 f(st)$，$f(u)=(1-\cos u)/u^2$ 在相应紧区间上一阶导数有界。将光滑积分换元 $u=st$，主项为 $s\log(1/s)J(sT)/4$，其余为 $O(s)$。相除时谱权重和制备的共同归一化常数抵消。由 $J(b)\sim b/\pi$ 和 $J(\infty)=1$ 可回到前述两端的比值。[带宽转移积分的推导](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-shrinking-arc-counts)
 
 这个比值即使对给定路线也未必随带宽单调。取 $r=\sqrt{117/37}>1$，则 $J'(2\pi)=0$，而 $J'(2\pi r)>0$，所以比值在 $b=2\pi$ 的导数为正。另有 $b\downarrow0$ 与 $b\to\infty$ 两端的极限 $r^2>r$。在两个方向上都观察到正信号时，仅一个比值也能对应不同的有效带宽。
 

@@ -98,6 +98,7 @@
     - [有理弧体状态与等钟输运](appendix-a-rational-arc-clock-classification.md)
   - [G.11 两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
   - [G.12 实际法线时间与相干标架动力学](appendix-a-actual-normal-frame-dynamics.md)
+    - [由到站固有时反演钟速](appendix-a-clock-rate-inversion.md)
     - [腰部等时设计](appendix-a-waist-equal-time-designs.md)
     - [G.12.1 尖点的等时折点与联合读数](appendix-a-tip-joint-clock-and-transport.md)
     - [G.12.2 端点轴等价类与迹噪声](appendix-a-endpoint-axis-and-trace-noise.md)

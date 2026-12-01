@@ -14158,6 +14158,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation.odd_quarter_turn_antipodes": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation",
+      "name": "D5.S3.Geometry.WrappedGyroscope.TwoSpeedSeparation.odd_quarter_turn_antipodes",
+      "kind": "theorem",
+      "statement_id": "sha256:92392f2678e003892e3c9442716c5036a1766731e7dbcd567c4fe8c96de216dd",
+      "line": 83,
+      "signature": "theorem odd_quarter_turn_antipodes (g η : ℝ) (hturn : ∃ k : ℤ, 2 * η = (2 * (k : ℝ) + 1) * π) : (∀ δ, readout δ g η - readout δ (g + 2) η = (π : Real.Angle)) ∧ IsLeast (Set.range fun δ : ℝ => separation δ g 2 η) (π / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation.two_speed_minimax": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation",
+      "name": "D5.S3.Geometry.WrappedGyroscope.TwoSpeedSeparation.two_speed_minimax",
+      "kind": "theorem",
+      "statement_id": "sha256:92392f2678e003892e3c9442716c5036a1766731e7dbcd567c4fe8c96de216dd",
+      "line": 42,
+      "signature": "theorem two_speed_minimax (g h η : ℝ) : IsLeast (Set.range fun δ : ℝ => separation δ g h η) (dist ((h * η : ℝ) : Real.Angle) 0 / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/WrappedGyroscope/WaistSpinGap.equal_radius_angle_order": {
       "module": "D5/S3/Geometry/WrappedGyroscope/WaistSpinGap",
       "name": "D5.S3.Geometry.WrappedGyroscope.WaistSpinGap.equal_radius_angle_order",
