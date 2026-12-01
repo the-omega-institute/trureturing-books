@@ -658,7 +658,7 @@ $$
 :::
 
 ::: {.corollary #cor-ch31-relation-left-limsup title="正比例的相位亏损降低左端点首项" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHWeightedRelationLimsup.signed_window_limsup_le_of_eventually_disjoint_relations"}
-沿用 [@thm-ch31-weighted-phase-limsup] 的实际零点权重，并设 $\mu(r)\ne0$。若存在 $\varepsilon>0$，使每个充分大的 $T$ 都有一族支撑不交的非零整数关系，令 [@thm-ch31-relation-phase-deficit] 的第二个下界至少为 $\varepsilon$，则
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供，因此实际非平凡零点都在临界线上。沿用 [@thm-ch31-weighted-phase-limsup] 的实际零点权重，并设 $\mu(r)\ne0$。若存在 $\varepsilon>0$，使每个充分大的 $T$ 都有一族支撑不交的非零整数关系，令 [@thm-ch31-relation-phase-deficit] 的第二个下界至少为 $\varepsilon$，则
 
 $$
 \limsup_{L\downarrow0}
