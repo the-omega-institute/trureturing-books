@@ -1,0 +1,130 @@
+# G.12.1 尖点的等时折点与联合读数
+
+## 从实际输运恢复尖点径向比 {#ou-body-intrinsic-tip-ratio-inverse}
+
+`ARGUED` 在首阶法向腿长相等的经向中腿尖点族中，将经向位移归一为一，置 $t=a/b$，其中缩放端点纬度满足 $b=a+1$。一次接合取角腿在末端的构造。$0<t<t_0=\sqrt2-1$ 时有严格的切空间长度夹逼。任一 $t$ 与两种折点的首阶法向横向系数都是 $C_0=1/(24\sqrt3)$。用同一端点法向轴读取实际输运，首阶系数为
+
+$$
+C_\pm(t)=C_0\pm\frac{H(t)}{12\sqrt3},\qquad
+H(t)=\left[\frac{1+t}{2(1-t)}-\frac{t\log(1/t)}{(1-t)^2}\right]
+(1+t)\sqrt{2-(1+t)^2}.
+$$
+
+符号区分两种折点方位。系数在每支上唯一确定 $t$，且两支的开值域不交。一次接合的两个首阶法向角可随角向长度条件变化。公共端点法向钟和首阶实际经向长度不足以确定 $t$。
+
+等长匹配固定末腿角长为 $v=1+t$。两个正交角分量给出行列式幅度 $v\sqrt{2-v^2}$。变纬度腿的混合面积项由差值 $D=(a+b)/2-\mu(a,b)$ 给出，即括号内因子。写 $u=T-a$，使 $0\le u\le1$。对正比于 $(a+u)^{-2}$ 的概率权，有 $D=1/2-\mathbb E_a[u]$。沿 $a$ 微分，$\mathbb E_a[u]$ 的导数是 $u$ 与 $-2/(a+u)$ 的协方差，严格为正。两者同为 $u$ 的递增函数，协方差等于两次独立取样中各自差值乘积的期望的一半。故 $D$ 严格下降。另一因子也严格下降，因为其平方是 $1-((1+t)^2-1)^2$。因此 $H$ 从 $1/2$ 严格下降至零，在整个分支上导数为负。
+
+在下端与上端分别展开，得到
+
+$$
+\begin{aligned}
+\tfrac12-H(t)&=t\log(1/t)-t+O(t^2\log(1/t)),\\
+H(t)&=2^{5/4}D(t_0)\sqrt{t_0-t}+O((t_0-t)^{3/2}).
+\end{aligned}
+$$
+
+这两式给出首阶系数的反演尺度。距 $t=0$ 极端系数的差为 $e\downarrow0$ 时，有 $t\asymp e/\log(1/e)$。距 $t=t_0$ 公共系数的差为 $e$ 时，有 $t_0-t\asymp e^2$。系数与 $C_0$ 的差的符号保留折点支。上述反演先固定等时族的 $t$，再使 Cayley 尺度趋零。
+
+## 从行程时长的二阶项恢复尖点径向比 {#ou-body-intrinsic-tip-length-ratio}
+
+`ARGUED` 在精确等法向角构造中，取正极限纬度 $a,b$，其中 $b=a+1$，且 $t=a/b$ 落在 $(0,\sqrt2-1)$。当连续法向角指定为 $\epsilon$ 时，一次与两次接合路线的共同实际弧长满足
+
+$$
+\ell(\epsilon,t)=h\epsilon+\frac{a+b}{2\rho_0}\epsilon^2+O_t(\epsilon^3),\qquad
+a+b=\frac{1+t}{1-t}.
+$$
+
+中腿的缩放径向位移为 $M(\epsilon)=1+O_t(\epsilon^2)$。射击构造光滑依赖尺度，中腿的参考为经向，故其缩放角向位移为 $O_t(\epsilon)$。一条法向腿的球面纬度余弦律给出，其余弦等于纬度差的余弦，加上端点纬度余弦的乘积乘以角向余弦相对一的缺陷。对此中腿，后一缺陷是 $O_t(\epsilon^4)$。因其规定法向角是 $\epsilon$，法向纬度差为 $\epsilon+O_t(\epsilon^3)$。由径向长度展开，中腿实际长度是 $h\epsilon+O_t(\epsilon^3)$。由实际正交，两条外腿的缩放径向位移均为 $O_t(\epsilon^2)$。它们在缩放法向度量中的极限角向长度各为一，因此在实际长度中给出 $a\epsilon^2/(2\rho_0)$ 和 $b\epsilon^2/(2\rho_0)$ 两项。合并即得展开式。
+
+端点法向钟经 $\epsilon=\arccos(w^{1/3})$ 确定该角。以大的 RH 正零点纵坐标给出 Cayley 重叠时，行程长度为
+
+$$
+\ell(\gamma,t)=\frac{h}{\sqrt{12}\gamma}
++\frac{1+t}{24\rho_0(1-t)}\gamma^{-2}+O_t(\gamma^{-3}).
+$$
+
+二阶系数严格递增，其导数为 $1/[12\rho_0(1-t)^2]$。弧长报告的绝对误差若为 $\eta$，推得的二阶系数改变量至多为 $\gamma^2\eta$。在所允许的 $t$ 区间的任一紧子区间，若规定标定与公共速度精确，反演误差为 $O(\gamma^2\eta+\gamma^{-1})$。两种竞争折点符号的弧长精确相同。余下符号可由前式的带符号实际输运读数恢复。
+
+## 行程弧长的三阶修正 {#ou-body-intrinsic-tip-cubic-length}
+
+精确等角族也给出弧长反演的首个有限纵坐标偏差。沿用前节记号，展开至三阶得
+
+$$
+\ell=h\epsilon+\frac{a+b}{2\rho_0}\epsilon^2+D(t)\epsilon^3+O_t(\epsilon^4),
+\qquad D(t)=-\frac h4-\frac{3(a^2+b^2)}{4\rho_0}.
+$$
+
+以中腿首端为缩放角坐标原点，以两条外腿的参考方向 $e_1,e_2$ 为基。中腿末端的角坐标写作 $\epsilon V+O_t(\epsilon^2)$。外端点的法向在接合点单位经向上的切投影为
+
+$$
+\sin(\lambda_{\rm out}-\lambda_{\rm join})
++\sin\lambda_{\rm join}\cos\lambda_{\rm out}(1-\cos\theta)
+=-\epsilon^2/2+O_t(\epsilon^3).
+$$
+
+这里 $\lambda$ 是通常的球面纬度，$\theta$ 是单位二球上的角位移。实际正交给出 $\lambda_{\rm out}-\lambda_{\rm join}=O_t(\epsilon^3)$。乘积 $\sin\lambda_{\rm join}\cos\lambda_{\rm out}$ 的极限为 $-1/2$，且 $\theta=\epsilon/\rho_0+O_t(\epsilon^2)$。在中腿首、末端的法向正交条件中比较经向和角向乘积的三阶项，末端的中腿方向取反，得 $V_1=1/2$ 及 $V_2=1/2$。因此规定中腿法向角为 $\epsilon$ 时，缩放经向位移为 $1-\epsilon^2/4+O_t(\epsilon^3)$。中腿的实际角向速度为 $O_t(\epsilon^3)$，故实际长度到三阶为 $h\epsilon(1-\epsilon^2/4)$。
+
+对任一极限缩放纬度 $T\in\{a,b\}$ 的外腿，规定的法向角给出角位移 $\epsilon/\rho(\epsilon T)+O_t(\epsilon^3)$。实际测地线射击使其纬度与 $\epsilon T$ 的差为 $O_t(\epsilon^3)$。实际径向速度为 $\epsilon^3$ 阶，而实际度量中的角向速度为 $\epsilon^2$ 阶，故径向速度首度在四阶影响弧长。因此外腿长度到三阶为 $\epsilon r(\epsilon T)/\rho(\epsilon T)$。展开该比值得 $T\epsilon^2/(2\rho_0)-3T^2\epsilon^3/(4\rho_0)$。
+
+Cayley 角的展开为 $\epsilon=(\gamma^{-1}-5\gamma^{-3}/72)/\sqrt{12}+O(\gamma^{-5})$。所以规一化行程读数 $R_\gamma=\gamma^2(\ell-h/(\sqrt{12}\gamma))$ 满足
+
+$$
+R_\gamma=\frac{1+t}{24\rho_0(1-t)}+
+\frac{D(t)-5h/6}{12^{3/2}\gamma}+O_t(\gamma^{-2}).
+$$
+
+在允许的 $t$ 范围的任一紧子区间，用前两项反演径向比。当弧长误差至多为 $\eta$ 时，径向比误差为 $O(\gamma^2\eta+\gamma^{-2})$。首项导数有正下界，有限纵坐标修正项的导数为 $\gamma^{-1}$ 阶。也可取比值远离一与无穷的两个纵坐标 $\gamma_1,\gamma_2$，以 $(\gamma_2 R_{\gamma_2}-\gamma_1 R_{\gamma_1})/(\gamma_2-\gamma_1)$ 消除该偏差，保留同阶的模型误差与噪声放大。
+
+只读弧长时，噪声项的阶不能改善。由测地线射击方程和外腿的正极限角速度，扣去首阶项并提取主幂后的精确长度对两个参数光滑。它对 $t$ 的导数在任一固定紧子区间有正的上下界。取两个径向比，使它们的间隔为充分小的常数乘 $\min\{1,\gamma^2\eta\}$，它们可给出相同的带噪弧长报告。任一估计器的最坏误差至少为该间隔的一半。
+
+## 一次接合两支在有限法向角下合并 {#ou-body-intrinsic-tip-finite-fold}
+
+法向角非零时，角向腿后置的一次接合折点在移位的径向比处合并。记 $t_0=\sqrt2-1$。在原切触折点的邻域内，$t<t_{\rm c}(\epsilon)$ 时有两个等长方案，等号时有一个，$t>t_{\rm c}(\epsilon)$ 时没有，其中
+
+$$
+t_{\rm c}(\epsilon)=t_0+\left(\frac32-2\sqrt2\right)\epsilon+O(\epsilon^2).
+$$
+
+记 $S$ 为 $A$ 到 $D$ 的缩放角向弦，以短路线的末腿角向弦 $Q$ 相对于 $S$ 的方向角 $\phi$ 为参数。尺度为零时，法向条件为 $|Q|=|S|\cos\phi=\sqrt2\cos\phi$。实际接合方程解出靠近 $D$ 的折点纬度，规一化的法向方程在 $\phi=0$ 附近解出正角向长度。两式关于各自求解量的导数非零，所以扣除公共径向长度并除以 $\epsilon^2$ 后，竞争路线的长度光滑，首项为 $b\sqrt2\cos\phi/(2\rho_0)$。它在零点的二阶导数严格为负，故最大点位于 $\phi=O(\epsilon)$。在 $\phi=0$ 求值即可取得最大值系数到 $\epsilon$ 阶。
+
+由端点重叠 $\cos^3\epsilon$ 和纬度差 $\epsilon+O(\epsilon^3)$，球面余弦律给出 $|S|=\sqrt2[1-(a+b)\epsilon/2]+O(\epsilon^2)$。当 $\phi=0$ 时首腿趋于经向，末腿法向切投影的经向分量为 $-\epsilon^2|Q|^2/2+O(\epsilon^3)$。首腿从折点出发的经向分量为 $-\epsilon+O(\epsilon^3)$。所以除以尺度平方的法向接合条件为 $|Q|^2-S\cdot Q+\epsilon |Q|^2/2=O(\epsilon^2)$，得到 $|Q|=\sqrt2(1-b\epsilon)+O(\epsilon^2)$。
+
+$A$ 的缩放径向坐标比 $B$ 大 $a\epsilon^2/(8h^2\rho_0^2)+O(\epsilon^3)$，$D$ 的对应坐标比 $C$ 大 $b\epsilon^2/(8h^2\rho_0^2)+O(\epsilon^3)$。两处接合端的实际缩放径向速度均为 $O(\epsilon^3)$，因为中腿的缩放角向速度为 $O(\epsilon)$。在极限纬度 $T$ 积分外腿径向加速度 $\epsilon^2 T|Q|^2/(4h^2\rho_0^2)+O(\epsilon^3)$，即得上述端点位移。同理，竞争折点末腿的缩放径向位移为 $b\epsilon^2/(4h^2\rho_0^2)+O(\epsilon^3)$，这里 $|Q|^2\to2$，首腿的缩放角向速度为 $O(\epsilon)$。用 $h^2=\rho_0^2=1/2$ 和中腿展开式，短路线首腿的缩放径向位移为 $1+(1/4-b)\epsilon^2+O(\epsilon^3)$。因此竞争路线最大弧长的三阶系数为 $h(1/4-b)-3\sqrt2 b^2/(4\rho_0)$。
+
+减去三腿路线长度并除以 $\epsilon^2$，在 $\epsilon=0$ 得 $b(t_0-t)/(2\rho_0)$，在 $t=t_0$ 的 $t$ 导数为 $-b/(2\rho_0)$。该点的 $\epsilon$ 导数为 $h(1/2-b)-3[(\sqrt2-1)b^2-a^2]/(4\rho_0)$。在 $t=t_0$，方括号等于 $1/\sqrt2$，且 $b=1+1/\sqrt2$。由隐函数定理得到所述移位。长度关于 $\phi$ 严格凹，过最大值时局部解数依次为二、一、零。该式适用于角向腿后置。
+
+## 移位阈值下方的实际输运可区分两支折点 {#ou-body-intrinsic-tip-fold-branch}
+
+记 $\Delta=t_{\rm c}(\epsilon)-t>0$，用同一个端点法向轴读取两条竞争路线。设 $\gamma$ 为固定 Cayley 尺度的正纵坐标，$D_0=(a+b)/2-ab\log(b/a)$ 在 $t=t_0$ 处取值。两支的实际输运读数差满足
+
+$$
+\gamma^2|\chi_+-\chi_-|
+=\frac{2^{1/4}D_0}{3\sqrt3}\sqrt{\Delta}\,[1+O(\epsilon+\Delta)].
+$$
+
+在折叠邻域中，当 $\epsilon,\Delta\downarrow0$ 时该式一致成立。两支实际行程弧长精确相同，一次接合的法向球面横向读数均为零。
+
+记 $F(t,\epsilon,\phi)$ 为短路线弧长减长路线弧长后除以 $\epsilon^2$，记其最大值为 $m(t,\epsilon)$。记 $b_0=b$ 在 $t=t_0$ 处的值，则 $m=[b_0/(2\rho_0)+O(\epsilon+\Delta)]\Delta$。在最大点 $\phi_m$ 附近，带积分余项的 Taylor 展开给出 $F=m-A(\phi-\phi_m)^2$，其中 $A$ 光滑且为正，极限值为 $b_0\sqrt2/(4\rho_0)$。取光滑坐标 $v=\sqrt A(\phi-\phi_m)$，两根便为 $v=\pm\sqrt m$。
+
+规一化实际读数 $\gamma^2\chi$ 在这些坐标下光滑。局部输运方程对射击参数光滑，闭环线性项消去，故可提取尺度平方。在极限折点，读数的 $\phi$ 导数绝对值为 $D_0/(6\sqrt3)$。确实，在零尺度的等长曲线上，角向面积因子为 $2\cos\phi\sin\phi$，且折叠点的 $dt/d\phi=0$。沿该曲线带符号的实际输运系数给出所求导数。两根的读数相减消去偶数项，留下关于 $\sqrt m$ 的线性项，余项 $O(m^{3/2})$。于是得到所述展开。
+
+在上述邻域内固定已标定的 $t$，每个报告可有至多 $\eta$ 的加性误差时，保证报告不同恰要求 $2\eta<|\chi_+-\chi_-|$。因此给定精度下，径向比需与移位阈值保持 $\gamma^4\eta^2$ 量级的间隔。
+
+## 共同总时长与三条腿的换钟 {#ou-body-intrinsic-tip-clock-retiming}
+
+平面太极 S 弧律在同一个欧氏速率下相加两段精确的半长。尖点等角实验的三条法向腿各占相同的法向时长份额，采用规定的法向短弧钟或可加的对数重叠钟都如此。在固定实际速度下，三腿实际时长正比于
+
+$$
+\frac{a\epsilon^2}{2\rho_0}+O_t(\epsilon^3),\qquad
+h\epsilon+O_t(\epsilon^3),\qquad
+\frac{b\epsilon^2}{2\rho_0}+O_t(\epsilon^3).
+$$
+
+考虑在单位区间上递增、绝对连续且导数本质下确界为正的换钟，要求两种规一化钟的腿边界对应。把导数的本质上确界除以下确界，定义为速率比。分区间积分可知，速率比至少为各区间平均斜率的最大比。分段仿射换钟取得等号。因此固定 $t$ 时，最小速率比为
+
+$$
+\frac{2h\rho_0}{a\epsilon}+O_t(1)
+=\frac{\sqrt{12}}{a}\gamma+O_t(1).
+$$
+
+换钟与逆换钟的最小对称双 Lipschitz 界，首项为上述首项的三分之一。最大平均斜率趋于三，最小平均斜率为 $3a\epsilon/(2h\rho_0)+O_t(\epsilon^2)$。因此两条路线的端点实际时长和法向时长可以分别精确共报，而对应行程内的钟需要越来越大的速率差。[平面 S 弧等长律](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)

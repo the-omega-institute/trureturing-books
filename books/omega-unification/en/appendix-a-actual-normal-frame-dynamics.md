@@ -517,134 +517,7 @@ $$
 $$
 If each of the two readings has additive error of magnitude at most $\eta$, deterministic separation for the optimal design holds exactly when $2\eta<\chi_{\max}(w)$. The two reports can coincide at equality.
 
-### Recovering the tip scale ratio from actual transport {#ou-body-intrinsic-tip-ratio-inverse}
-
-`ARGUED` In the meridian-middle tip family with equal leading normal lengths, normalize the meridian displacement to one and put $t=a/b$, where the scaled endpoint latitudes satisfy $b=a+1$. Use the once-joined comparison with its angular leg last. Strict tangent bracketing holds for $0<t<t_0=\sqrt2-1$. The leading normal transverse coefficient is $C_0=1/(24\sqrt3)$ for every $t$ and both corner choices. The leading actual coefficient in the same endpoint-normal axis is
-
-$$
-C_\pm(t)=C_0\pm\frac{H(t)}{12\sqrt3},\qquad
-H(t)=\left[\frac{1+t}{2(1-t)}-\frac{t\log(1/t)}{(1-t)^2}\right]
-(1+t)\sqrt{2-(1+t)^2}.
-$$
-
-The sign distinguishes the two corner locations. The coefficient determines $t$ uniquely on either branch, and the two open coefficient ranges are disjoint. The two leading normal angles of the one-join comparison can vary through the angular length condition. The common endpoint normal clock and the leading actual meridian length alone do not determine $t$.
-
-Indeed the length match fixes final angular length $v=1+t$. Its two orthogonal angular components give determinant magnitude $v\sqrt{2-v^2}$. The mixed-area term for the varying-latitude edge is the difference $D=(a+b)/2-\mu(a,b)$, which gives the bracketed factor. Write $u=T-a$ so $0\le u\le1$. Then $D=1/2-\mathbb E_a[u]$ for the probability weight proportional to $(a+u)^{-2}$. Differentiating with respect to $a$ gives the derivative of $\mathbb E_a[u]$ as the covariance of $u$ and $-2/(a+u)$, which is strictly positive. The two factors are increasing functions of $u$, so the covariance is half the positive mean of the product of their differences on two independent draws. Thus $D$ decreases strictly. The other factor decreases strictly since its square is $1-((1+t)^2-1)^2$. Consequently $H$ decreases from $1/2$ to zero, with strictly negative derivative throughout the branch.
-
-For the lower endpoint and the upper endpoint respectively, expansion gives
-
-$$
-\begin{aligned}
-\tfrac12-H(t)&=t\log(1/t)-t+O(t^2\log(1/t)),\\
-H(t)&=2^{5/4}D(t_0)\sqrt{t_0-t}+O((t_0-t)^{3/2}).
-\end{aligned}
-$$
-
-These laws describe the inverse resolution of the limiting coefficient. A coefficient difference $e\downarrow0$ from the extreme at $t=0$ gives $t\asymp e/\log(1/e)$. A difference $e$ from the common value at $t=t_0$ gives $t_0-t\asymp e^2$. The branch sign is retained by the signed difference from $C_0$. These inversions refer to the limiting coefficients of an equal-time family with fixed $t$ before taking the Cayley scale to zero.
-
-### Recovering the tip scale ratio from the second travel-time term {#ou-body-intrinsic-tip-length-ratio}
-
-`ARGUED` Use the exact equal-normal-angle construction with positive limiting latitudes $a,b$, where $b=a+1$ and $t=a/b$ lies in $(0,\sqrt2-1)$. At prescribed consecutive normal angle $\epsilon$, the common actual arclength of the one- and two-join routes satisfies
-
-$$
-\ell(\epsilon,t)=h\epsilon+\frac{a+b}{2\rho_0}\epsilon^2+O_t(\epsilon^3),\qquad
-a+b=\frac{1+t}{1-t}.
-$$
-
-The middle leg has scaled radial displacement $M(\epsilon)=1+O_t(\epsilon^2)$. In the shooting construction its scaled angular displacement is $O_t(\epsilon)$ by smooth dependence and the meridional reference. For a normal edge the spherical cosine law in latitude gives its cosine as the cosine of its latitude difference plus the product of the endpoint latitude cosines times the defect of the angular cosine from one. The latter defect is $O_t(\epsilon^4)$ for this middle edge. Since its prescribed normal angle is $\epsilon$, the normal latitude difference is $\epsilon+O_t(\epsilon^3)$. The middle actual length is $h\epsilon+O_t(\epsilon^3)$ by the radial length expansion. Each outer leg has scaled radial displacement $O_t(\epsilon^2)$ by actual orthogonality. Their limiting angular lengths in the scaled normal metric are one each, giving the two terms $a\epsilon^2/(2\rho_0)$ and $b\epsilon^2/(2\rho_0)$ in the actual length. This proves the expansion.
-
-The endpoint normal clock fixes the angle through $\epsilon=\arccos(w^{1/3})$. At the Cayley overlap of a large positive RH ordinate the travel length is
-
-$$
-\ell(\gamma,t)=\frac{h}{\sqrt{12}\gamma}
-+\frac{1+t}{24\rho_0(1-t)}\gamma^{-2}+O_t(\gamma^{-3}).
-$$
-
-The second coefficient is strictly increasing, with derivative $1/[12\rho_0(1-t)^2]$. An arclength report with absolute error $\eta$ changes the inferred second coefficient by at most $\gamma^2\eta$. On each compact subinterval of the admitted $t$ range, the inverse thus has error $O(\gamma^2\eta+\gamma^{-1})$ when the prescribed calibration and common speed are exact. The two competing corner signs share this arclength exactly. The signed actual transport recovers the remaining sign by the preceding formula.
-
-### The cubic travel-length correction {#ou-body-intrinsic-tip-cubic-length}
-
-The exact equal-angle family also gives the first finite-ordinate bias of the arclength inversion. With the preceding notation, the third-order expansion is
-
-$$
-\ell=h\epsilon+\frac{a+b}{2\rho_0}\epsilon^2+D(t)\epsilon^3+O_t(\epsilon^4),
-\qquad D(t)=-\frac h4-\frac{3(a^2+b^2)}{4\rho_0}.
-$$
-
-Write the angular coordinate of the middle leg's terminal vertex as $\epsilon V+O_t(\epsilon^2)$ in the scaled chart based at its initial vertex, with the two reference outer directions $e_1,e_2$. In the unit meridional direction at a join, the tangential projection of the normal at the outer endpoint is
-
-$$
-\sin(\lambda_{\rm out}-\lambda_{\rm join})
-+\sin\lambda_{\rm join}\cos\lambda_{\rm out}(1-\cos\theta)
-=-\epsilon^2/2+O_t(\epsilon^3).
-$$
-
-Here $\lambda$ is ordinary spherical latitude, $\theta$ is the angular sweep on the unit two-sphere, and actual orthogonality gives $\lambda_{\rm out}-\lambda_{\rm join}=O_t(\epsilon^3)$. The product $\sin\lambda_{\rm join}\cos\lambda_{\rm out}$ tends to $-1/2$, and $\theta=\epsilon/\rho_0+O_t(\epsilon^2)$. The normal right-angle conditions at the initial and terminal middle vertices give $V_1=1/2$ and $V_2=1/2$ by comparing the order-three meridional and angular products, with the middle direction reversed at its terminal vertex. Its normal angle prescribed as $\epsilon$ thus forces the scaled meridional displacement to be $1-\epsilon^2/4+O_t(\epsilon^3)$. The middle leg's actual angular speed has size $O_t(\epsilon^3)$, so its actual length through order three is $h\epsilon(1-\epsilon^2/4)$.
-
-For either outer leg of limiting scaled latitude $T\in\{a,b\}$, the normal angle fixes the angular sweep to $\epsilon/\rho(\epsilon T)+O_t(\epsilon^3)$. Actual geodesic shooting keeps its latitude within $O_t(\epsilon^3)$ of $\epsilon T$. Its actual radial velocity has order $\epsilon^3$ and affects arclength first at order four, since the angular velocity in the actual metric has order $\epsilon^2$. Consequently the outer length through order three is $\epsilon r(\epsilon T)/\rho(\epsilon T)$. Expanding the ratio gives $T\epsilon^2/(2\rho_0)-3T^2\epsilon^3/(4\rho_0)$.
-
-The Cayley angle expands as $\epsilon=(\gamma^{-1}-5\gamma^{-3}/72)/\sqrt{12}+O(\gamma^{-5})$. Hence the measured normalized length $R_\gamma=\gamma^2(\ell-h/(\sqrt{12}\gamma))$ has the expansion
-
-$$
-R_\gamma=\frac{1+t}{24\rho_0(1-t)}+
-\frac{D(t)-5h/6}{12^{3/2}\gamma}+O_t(\gamma^{-2}).
-$$
-
-Inverting the displayed two terms on a compact subinterval of the admitted $t$ range bounds the radial ratio error by $O(\gamma^2\eta+\gamma^{-2})$ for arclength error at most $\eta$. The leading coefficient has derivative bounded below there, and the finite-ordinate correction has bounded derivative of order $\gamma^{-1}$. Alternatively two ordinates $\gamma_1,\gamma_2$ with ratio bounded away from one and infinity cancel the bias in $(\gamma_2 R_{\gamma_2}-\gamma_1 R_{\gamma_1})/(\gamma_2-\gamma_1)$, with the same orders of model error and noise amplification.
-
-The noise term is sharp using length alone. The normalized exact length is smooth in the two parameters after factoring out its leading power, by the geodesic shooting equations and the positive limiting angular speeds. Its derivative in $t$ is bounded above and below on any fixed compact subinterval. Two distinct ratios separated by a sufficiently small constant times $\min\{1,\gamma^2\eta\}$ can then give the same noisy arclength report. Any estimator has worst-case error at least half their separation.
-
-### The finite-angle fold of the competing corners {#ou-body-intrinsic-tip-finite-fold}
-
-The two angular-last comparison corners coalesce at a shifted ratio for nonzero angle. Write $t_0=\sqrt2-1$. Near the tangent corner, there are two equal-length choices for $t<t_{\rm c}(\epsilon)$, one for equality and none for $t>t_{\rm c}(\epsilon)$, with
-
-$$
-t_{\rm c}(\epsilon)=t_0+\left(\frac32-2\sqrt2\right)\epsilon+O(\epsilon^2).
-$$
-
-To compute the shift, let $S$ be the scaled angular chord from $A$ to $D$, and parameterize the short route by the angle $\phi$ of its last scaled angular chord $Q$ relative to $S$. At zero scale the normal condition is $|Q|=|S|\cos\phi=\sqrt2\cos\phi$. The actual join equation solves for the corner latitude near $D$, and the divided normal equation solves for the positive angular length near $\phi=0$. Their derivatives in the solved variables are nonzero, so the competing length is a smooth function after removal of the common radial term and division by $\epsilon^2$. Its leading value is $b\sqrt2\cos\phi/(2\rho_0)$. The maximum stays at $\phi=O(\epsilon)$ by its strictly negative second derivative at zero. Evaluating at $\phi=0$ therefore gives the maximum coefficient through order $\epsilon$.
-
-The endpoint overlap $\cos^3\epsilon$ and endpoint latitude difference $\epsilon+O(\epsilon^3)$ give $|S|=\sqrt2[1-(a+b)\epsilon/2]+O(\epsilon^2)$ by the spherical cosine law. At $\phi=0$, the first leg approaches a meridian, so the radial component of the last leg's normal tangent projection is $-\epsilon^2|Q|^2/2+O(\epsilon^3)$. The first leg departs the corner with radial component $-\epsilon+O(\epsilon^3)$. The divided normal join condition is consequently $|Q|^2-S\cdot Q+\epsilon |Q|^2/2=O(\epsilon^2)$, yielding $|Q|=\sqrt2(1-b\epsilon)+O(\epsilon^2)$.
-
-The scaled radial coordinate of $A$ exceeds that of $B$ by $a\epsilon^2/(8h^2\rho_0^2)+O(\epsilon^3)$, and that of $D$ exceeds that of $C$ by $b\epsilon^2/(8h^2\rho_0^2)+O(\epsilon^3)$. In both cases the actual radial velocity at the join is $O(\epsilon^3)$ in scaled coordinates, since the middle scaled angular velocity is $O(\epsilon)$. Integrating the radial acceleration of an outer leg, $\epsilon^2 T|Q|^2/(4h^2\rho_0^2)+O(\epsilon^3)$ at limiting latitude $T$, gives these endpoint displacements. Applying it at the competing corner gives $b\epsilon^2/(4h^2\rho_0^2)+O(\epsilon^3)$ for the scaled radial displacement on the last leg, where $|Q|^2\to2$ and the first leg's scaled angular velocity is $O(\epsilon)$. As $h^2=\rho_0^2=1/2$, the first short leg has scaled radial displacement $1+(1/4-b)\epsilon^2+O(\epsilon^3)$ by the middle-leg expansion. The third-order term in the maximal competing length is thus $h(1/4-b)-3\sqrt2 b^2/(4\rho_0)$.
-
-Subtract the three-leg length and divide by $\epsilon^2$. At $\epsilon=0$ the result is $b(t_0-t)/(2\rho_0)$, with $t$ derivative $-b/(2\rho_0)$ at $t=t_0$. Its $\epsilon$ derivative there is $h(1/2-b)-3[(\sqrt2-1)b^2-a^2]/(4\rho_0)$. At $t=t_0$ the bracket is $1/\sqrt2$ and $b=1+1/\sqrt2$. The implicit function theorem gives the asserted shift. Strict concavity in $\phi$ yields the local two, one and zero counts by crossing the maximizing level. The formula applies with the angular leg last.
-
-### Transport separates the two corners below the folded threshold {#ou-body-intrinsic-tip-fold-branch}
-
-Let $\Delta=t_{\rm c}(\epsilon)-t>0$ and use the same endpoint-normal axis for both competing routes. With $\gamma$ the positive ordinate fixing the Cayley scale and $D_0=(a+b)/2-ab\log(b/a)$ at $t=t_0$, the difference of the two actual transport readings satisfies
-
-$$
-\gamma^2|\chi_+-\chi_-|
-=\frac{2^{1/4}D_0}{3\sqrt3}\sqrt{\Delta}\,[1+O(\epsilon+\Delta)].
-$$
-
-The formula holds uniformly as $\epsilon,\Delta\downarrow0$ within the fold neighborhood. The two branches share the exact elapsed length, and their once-joined round-normal transverse readings are both zero.
-
-To prove this, let $F(t,\epsilon,\phi)$ be the short-minus-long length divided by $\epsilon^2$, and let $m(t,\epsilon)$ be its maximum. With $b_0=b$ at $t=t_0$, one has $m=[b_0/(2\rho_0)+O(\epsilon+\Delta)]\Delta$. At the maximizing angle $\phi_m$, Taylor expansion with integral remainder writes $F=m-A(\phi-\phi_m)^2$ with smooth positive $A$ taking the value $b_0\sqrt2/(4\rho_0)$ at the limit. The smooth change of coordinate $v=\sqrt A(\phi-\phi_m)$ puts the two roots at $v=\pm\sqrt m$.
-
-The normalized actual reading $\gamma^2\chi$ is smooth in these coordinates. The local transport equation is smooth in the shooting parameters and its closed-loop linear term vanishes, so the squared scale factors out. Its $\phi$ derivative in magnitude at the limiting fold is $D_0/(6\sqrt3)$. Indeed on the zero-scale equal-length curve, the angular area factor is $2\cos\phi\sin\phi$, and $dt/d\phi=0$ at the fold. The derivative thus follows from the signed actual transport coefficient across that curve. Subtracting the values at the two roots cancels the even terms and leaves the linear term in $\sqrt m$ with error $O(m^{3/2})$. This gives the formula.
-
-For fixed calibrated $t$ in this neighborhood, if each report can have additive error up to $\eta$, the reports can be guaranteed distinct exactly when $2\eta<|\chi_+-\chi_-|$. Thus finite precision requires a gap from the shifted threshold on the order of $\gamma^4\eta^2$.
-
-### Equal total duration and the retiming of the three legs {#ou-body-intrinsic-tip-clock-retiming}
-
-The flat Taiji S-arc law adds two exact half-length contributions at the same Euclidean speed. In the equal-angle tip experiment all three normal legs instead occupy equal shares of the normal duration. This holds for either the prescribed normal short-arc clock or the additive logarithmic overlap clock. The intrinsic physical clock at fixed speed assigns those legs durations proportional to
-
-$$
-\frac{a\epsilon^2}{2\rho_0}+O_t(\epsilon^3),\qquad
-h\epsilon+O_t(\epsilon^3),\qquad
-\frac{b\epsilon^2}{2\rho_0}+O_t(\epsilon^3).
-$$
-
-Among increasing absolutely continuous retimings of the unit interval with positive essential infimum of the derivative, match the three leg boundaries under these two normalized clocks. Define the rate ratio as the essential supremum of the derivative divided by its essential infimum. Integration on each of the three intervals forces the rate ratio to be at least the largest ratio of their average slopes. Piecewise affine retiming attains equality. At fixed $t$ the least ratio is therefore
-
-$$
-\frac{2h\rho_0}{a\epsilon}+O_t(1)
-=\frac{\sqrt{12}}{a}\gamma+O_t(1).
-$$
-
-The least symmetric bi-Lipschitz bound on a normalized retiming and its inverse is one third of this leading value. The largest average slope tends to three, while the smallest is $3a\epsilon/(2h\rho_0)+O_t(\epsilon^2)$. A joint endpoint report of physical duration and normal duration can therefore agree exactly while the matched interior clocks require increasing distortion. [The flat S-arc equality](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+A once-joined route with prescribed endpoints and actual arclength can have two corners. [G.12.1 Equal-Time Tip Corners and Joint Readouts](appendix-a-tip-joint-clock-and-transport.md) derives the radial ratio inverse, finite-angle threshold, transport difference and retiming bound.
 
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
@@ -908,3 +781,93 @@ $$
 $$
 
 The middle error divided by $t$ tends to $S_3-S_1S_2$ as $t\downarrow0$ by dominated convergence. For $R>0$, splitting at $\max(X,Y)\le R$ also gives $\operatorname{Var}_\eta(r)\le e^{2t(E+R)}\Delta/t^2+S_3/R$. The exact equality $\Delta=0$ at any positive time forces a point spectral law and a constant rate. These moment estimates hold conditional on a recorded mark or with an explicit finite moment budget. The full untruncated Poisson height mixture has divergent higher moments even for a spatially constant rate proportional to height.
+
+## Exact signed recovery at finite shot counts {#ou-rank-five-rational-native-counts}
+
+Fix a signed frame and use the four rank-five references $1,i,j,k$. At each reference take $K$ independent Bernoulli trials conditional on one retained signed endpoint $g$. The success probabilities are $(1+g_\ell)/2$. The count law gives the integrals of all polynomials of separate degree at most $K$ in the four coordinates. This follows from the tensor Bernstein basis, whose basis functions are the conditional count probabilities.
+
+**Exact ambiguity with rational endpoints.** Fix $x\in[0,1)$ and set $N=4K+1$. In the $(1,i)$ coordinate circle, start with uniform root laws on the cyclic groups of order $N$ and $2N$. Their Fourier coefficients at orders $1$ through $2K$ vanish. Perturb the nodes onto the rational unit circle and retain the same moments by solving for weights. The moment matrix has full row rank because a trigonometric polynomial of degree $2K$ with at least $4K+1$ distinct zeros vanishes identically. Keep the weights outside a full minor fixed. The remaining weights still solve a rational linear system and stay positive by continuity. Averaging with inversion preserves the moments. The two rational root laws $R,S$ can therefore approximate their respective uniform cyclic laws arbitrarily well.
+
+The squares of $\sqrt{x}\,\delta_1+(1-\sqrt{x})R$ and $\sqrt{x}\,\delta_1+(1-\sqrt{x})S$ have the same Fourier coefficients $x$ at orders $1$ through $2K$. Their full signed convolution operators are positive by symmetry of their roots. The four-reference count probabilities on the circle have Fourier degree at most $2K$, so all count probabilities agree exactly. Both outputs have signed fundamental mean $x$. The ideal square laws place a common atom of weight $x$ at the identity and give weight $1-x$ to the respective uniform cyclic laws. Their chord Wasserstein distance is $(1-x)\sin(\pi/(2N))$, obtained by matching the common nodes and moving the remaining mass to the nearest node. The same bound up to a factor of two survives sufficiently small perturbations, because convolution squaring is two-Lipschitz in chord Wasserstein distance. Thus restricting the signed endpoints to rational coordinates preserves ambiguity of order $(1-x)/K$. In the RH preparation $x$ is the calibrated persistent mark readout. The argument about finite counts is valid for every $x$ in its stated range.
+
+**Reachability by the 64 letters.** The eight positive real-part Hurwitz half units form a conjugation-closed set $O$. The chapter's Hamming strata give $OO=H\setminus\{-1\}$. Hence two bilateral letters realize every signed action modulo simultaneous sign except the antipodal action. Three suffice for that action. A positive half unit cubed gives $-1$. Choosing two positive halves whose product is still a positive half, followed by the conjugate of that product, gives $1$ on the other side. Thus all 288 actions are available from the stated 64 letters.
+
+**Recovery on a known native orbit.** For the 24 Hurwitz units $H$ and a known seed $q$, the direct orbit is $F(q)=\{aqb^{-1}:a,b\in H\}$. For each reference $e\in\{1,i,j,k\}$, the corresponding coordinate is $\Re(e^{-1}aqb^{-1})=\Re(b^{-1}e^{-1}aq)$. It runs through at most $24$ values. Lagrange interpolation separately in each coordinate gives exact recovery of any law on this addressed orbit with $K=23$. The stronger finite rank calculation uses all monomials of separate degree at most $K$. For the $288$ distinct endpoints of the rational seed $(2,5,10,20)/23$, at $K=4$ the integer numerator evaluation matrix has full row rank modulo $65521$. The same minor, as a polynomial in the seed coordinates, gives full rank on an open dense set. The dimension bound $4^4<288$ at $K=3$ proves that four shots per reference are necessary for recovery of arbitrary laws on a generic direct orbit. At $q=1$, the corresponding ranks at $K=1,2$ are $16,24$, so two shots per reference suffice and one is insufficient. These counts concern the direct endpoint observation.
+
+**Recovery on the inverse-product support.** The full support of $g h^{-1}$ with $g,h\in F(q)$ is a union of bilateral orbits through $qaq^{-1}$ for $a\in H$ up to the overall sign of a. Generically it has $24+11\cdot288=3192$ points. The identity gives the 24 central-orbit points, while three pure axes and eight positive-scalar half quaternions give the eleven other orbits. Their bilateral stabilizers and mutual intersections are generically trivial: a fixed bilateral isometry preserving each conjugate point would fix the pure space, and a coincidence between two nonparallel axes fails upon varying conjugation within the stabilizer of one axis. For the remaining antiparallel half axes, a coincidence for every conjugation would force an orientation-preserving rotation of the pure space to be its negative identity.
+
+For $(2,5,10,20)/23$ at $K=9$ the integer evaluation matrix on that support has rank 3192 modulo 65521, and its full minor again yields generic recovery. At $K=8$ the support is preserved by every coordinate sign flip, using inversion and even sign flips. Its component that changes sign under any single flip has at least 181 dimensions generically, since the explicit seed has 181 different squared coordinate tuples with all coordinates nonzero. In that component the observable polynomials are $g_0g_1g_2g_3P(g_0^2,g_1^2,g_2^2,g_3^2)$ with each degree of $P$ at most three. The sphere relation in the squared coordinates leaves dimension at most $4^4-3^4=175$, since its multiples by monomials of separate degree at most two vanish. Thus nine shots per reference are necessary and sufficient generically for all laws on this full support. The minimum over the narrower class of probability-square laws may differ.
+
+**Inversion-symmetric outcomes.** For laws invariant under $g\mapsto g^{-1}$, the generic 3192-point support has 1597 inversion classes, including the two self-inverse endpoints. At $K=7$, inversion-even monomials have dimension $8^4/2$ before quotienting by the sphere equation. Its multiples by even monomials of separate degree at most five remove $6^4/2$ dimensions, giving rank at most 1400. For the same rational seed, at $K=8$ the integer evaluation on inversion classes has rank 1597 modulo 65521. Thus eight is the exact generic minimum in this symmetric class. In a genuine positive autocorrelation $UV^{-1}$ with $U,V$ independently sampled from one native law, the Jacobian at root weights proportional to $1+(i^3\bmod101)$ on the lexicographically ordered numerators gives local output dimension at least 276. A common fundamental mean leaves local dimension 275, while the $K=4$ inversion-even readout has affine dimension at most 272. This yields five as a lower bound in the genuine calibrated autocorrelation class, with eight as its upper bound.
+
+The rank computations enumerate the signed Hurwitz units as the eight coordinate vectors of both signs and the sixteen half-coordinate sign vectors. Multiply their numerators, scaled by two, on both sides of $(2,5,10,20)$ and deduplicate the results. For the inverse-product support, multiply every resulting numerator by each conjugate numerator and deduplicate again. The evaluation columns are all monomials with exponents from $0$ through $K$ in each coordinate. Gaussian elimination modulo the prime 65521 suffices, since normalization rescales each column by a nonzero number over the reals. In the symmetric case keep inversion-even columns and one row per inversion pair. For the Jacobian, the column at a root numerator sums the weights of all partner roots whose product with its conjugate lies in the indexed inversion class. Subtract one fixed column from each other column to impose zero total change in root mass. This matrix has modular rank 276.
+
+## Actual microscopic normal loops generate two different signed-frame limits {#ou-actual-microloop-spin-limits}
+
+`MODEL` On a compact regular normal band, retain the actual normal clock $-\log(N\cdot P)$ and the coherent signed frame. For a local oriented tangent plane at $N$, use the actual normal triangle
+
+$$
+N\to P=cN+s u\to Q=cN+s v\to N,\qquad c=\frac{1-r^2}{1+r^2},\quad s=\frac{2r}{1+r^2},
+$$
+
+where $u,v$ are orthogonal unit tangents. All its shortest normal arcs lie in a slightly larger regular band for sufficiently small $r$. The inverse Gauss map supplies the corresponding actual body paths. In the quaternion gauge that sends $N$ to $1$, the chronological left rotor numerator is
+
+$$
+(1+\bar Q)(1+Q\bar P)(1+P)=2[(1+c)^2+s^2 uv].
+$$
+
+Its positive unit normalization is $\exp(uv\,\phi_r)$ with $\phi_r=\arctan(r^2)$. Reversal gives the exact inverse signed factor. Divide each of the three normal great-circle legs into $M$ equal-angle subarcs. Normal-geodesic transport preserves the full signed rotor under subdivision, while its measured elapsed clock becomes
+
+$$
+\tau(r,M)=M[-2\log\cos(\alpha_r/M)-\log\cos(\beta_r/M)],\quad
+\alpha_r=2\arctan r,\quad\beta_r=\arccos(c^2).
+$$
+
+In particular $\tau=(8r^2/M)(1+O(r^2)+O(r^2/M^2))$.
+
+**Continuous signed fiber diffusion.** Use a persistent finite absolute zero mark $\lambda>0$ and a gain $\kappa>0$. At each loop choose one of the three coordinate planes in the current oriented frame and either direction, with probability $1/6$ each. For a diffusivity $D>0$ choose $M=\max(1,\lceil48D/r^2\rceil)$, so $\phi_r^2/(6\tau)\to D$. If $X_j$ are the vector fields of right translation by the unit imaginary quaternions, the transition of any smooth test divided by its loop time satisfies
+
+$$
+\frac{T_r-I}{\tau} f=\frac{\phi_r^2}{6\tau}\sum_{j=1}^3 X_j^2 f+O(\phi_r^4/\tau).
+$$
+
+The embedded quaternion increments have drift and second moment $O(\tau)$ and maximum size $O(\phi_r)$. The stopped-increment second moment is bounded by $C(u+\tau+(u+\tau)^2)$ on intervals of duration $u$. Martingale tightness and the unique compact smooth diffusion with generator $D\sum X_j^2$ give continuous path convergence. At $D=\kappa\lambda/3$ the fundamental signed representation has energy $\kappa\lambda$ because $\sum X_j^2 q=-3q$. Higher irreducibles of degree $m$ have energy $D m(m+2)$.
+
+These paths have exact rational approximations. Choose the horizontal grid and loop vertices in the same rational normal norm class. In the rational-unit chart take $N=(z,\rho v)$, with rational $z$ and $\rho>0$ satisfying $z^2+\rho^2=1$, and rational unit direction $v$. Its actual projective body ray is $[(\rho-z)+(\rho+z)v]$. The sign of $z$ can vary across the band. Dense rational circle and sphere coordinates permit a perturbation of every subdivision vertex by at most $r^8$, retaining the exact rational root. Adjacent coherent signed factors and the log clock are uniformly Lipschitz on the acute compact carrier, so the loop factor and clock errors are $O(Mr^8)=o(\tau)$. Exact reversals give inverse signed factors. Over $O(\tau^{-1})$ loops the cumulative error vanishes. The rational tangent matrices and integer quaternion numerators with positive normalization tags specify the action even on real frame coordinates.
+
+For a moving base, replace the horizontal grid's nominal radial centers by symmetric rational circle pairs within $O(h^5)$ of the original centers, and use the same rational angular rotations. Its mass and conductance approximations have the preceding horizontal limit. Each lifted edge test or clock perturbation changes its generator or drift by $O(h^3)$ since rates are $O(h^{-2})$. The number of horizontal departures in bounded recorded time is $O_{\mathbb P}(1+h^{-2})$: at each departure a radial move of clock at least $c h^2$ has probability bounded below. A compatible signed lift converges by the continuous double-cover path-lifting property. The two rational normal charts $\mathbb Q^4$ and $(\mathbb Q/\sqrt2)^4$ are both dense, but a nonzero vector in one cannot be moved into the other by a rational matrix. Chart compatibility is required at each finite rational edge.
+
+Allocate fraction $\alpha\in(0,1)$ of elapsed time to the horizontal diffusion. After a horizontal edge of recorded duration $\sigma_j$, append $\lfloor(1-\alpha)\sigma_j/(\alpha\tau)\rfloor$ vertical loops with $D=\kappa\lambda/[3(1-\alpha)]$ and $\tau=o(h^2)$. The accumulated rounding-clock loss is $o_{\mathbb P}(1)$ by the departure bound. The vertical choices use the current oriented frame, so their ideal right actions commute with the horizontal left transports and the independent vertical walk. Actual spin and clock errors vanish by the preceding telescoping estimate, and intra-loop displacement is $O(r)$. The time allocation converges uniformly on bounded intervals, giving the actual full continuous position/frame limit with generator
+
+$$
+\alpha\mathcal L_H^N+\frac{\kappa\lambda}{3}\Delta_{\mathrm{Spin}(3)}.
+$$
+
+**A signed Haar jump from actual closed paths.** At each small rational $r$ use the lazy two-triangle word law with mass $1/2$ on the triangle followed by its inverse, and mass $1/12$ on each pair of same-axis same-orientation triangles for the six oriented coordinate choices. The six noncentral increments are $\exp(\pm2\phi_r e_j)$. For small nonzero rational $r$, twice the cosine of $2\phi_r$ is rational strictly between one and two. A finite-order angle would make it a rational algebraic integer, so the rotations generate dense axis circles, hence all of $\mathrm{Spin}(3)$. On any nontrivial irreducible representation the lazy symmetric average has spectrum in $[0,1)$ since a unit eigenvalue would imply a vector invariant under all generators. Consequently sufficiently long finite convolution words tend weakly to signed Haar, by Peter–Weyl. Each sample has the same number of original acute normal arcs.
+
+Choose increasingly well-mixed words and subdivide every constituent normal arc enough that the entire word's recorded clock tends to zero. Round vertices in the compatible rational chart with total spin and clock errors tending to zero. The actual excursion stays $O(r)$. At each fixed finite $\lambda$, insert these independent actual bursts at the next horizontal vertex after arrivals of an independent Poisson process of intensity $\kappa\lambda$ in horizontal time. Keep all arrivals and their order. On bounded time intervals the count is finite almost surely. The added clock and the snap-to-vertex error tend to zero, and the conditional endpoint laws tend to Haar in the compact group metric. The completed-burst path converges in the Skorokhod $J_1$ topology after each burst is represented by its completion jump. The continuously interpolated physical frame has the same deterministic finite-dimensional limits and convergent indexed burst pre/post states and times. The limit has generator
+
+$$
+\mathcal L_H^N+\kappa\lambda(\Pi_{\mathrm{Haar}}-I).
+$$
+
+The two limits are reversible for the normal-time stationary base law and conditional signed Haar. They give nonnegative ordinary chronological reflection pairings in the stationary limit. For the fundamental signed mode their additional energy is $\kappa\lambda$. The full persistent RH occurrence law then gives the exact Euclidean factor $\mathbb E e^{-\kappa\Lambda t}$ and its reconstructed real-time cosine after removing geometric energy. The Brownian and jump modes have different higher representation energies. The specified mark-dependent variance and burst intensity are preparation laws. The actual normal metric and logarithmic overlap clock determine the geometric transport of every implemented path. Both constructions use diverging physical path variation as resolution increases. For example, at fixed finite mark the Brownian loops have length of order $r$ per loop, elapsed time of order $r^4$, and total elementary count of order $r^{-6}$ over a fixed positive vertical time. A finite fixed physical arclength rate cannot implement this same vertical limit.
+
+## Stability of measured one-step and two-step clock agreement {#ou-rh-mark-persistence-stability}
+
+Let $\Lambda_1,\Lambda_2$ have the same full RH height occurrence law $\mu$, with any coupling. The measured one-step and two-step gap at positive logged calibration $c$ is
+\[
+G(c)=\mathbb E e^{-2c\Lambda_1}-\mathbb E e^{-c(\Lambda_1+\Lambda_2)}
+=\tfrac12\mathbb E(e^{-c\Lambda_1}-e^{-c\Lambda_2})^2.
+\]
+Exact agreement forces $\Lambda_1=\Lambda_2$ almost surely. To measure approximate agreement in rate rather than in exponential coordinates, use $D=\mathbb E\min(1,|\Lambda_1-\Lambda_2|)$. The full Poisson-weighted law has $\mu(\Lambda>R)\asymp \log R/R$. The Riemann–von Mangoldt count with multiplicities also gives mass at least a constant times $\log R/R^2$ to every interval of a sufficiently large fixed length within $[R,2R]$.
+
+At one fixed $c>0$, $G(c)\le\epsilon$ implies $D=O(\log\log(1/\epsilon)/\log(1/\epsilon))$. On both rates at most $R$ apply the inverse exponential, with Lipschitz constant $e^{cR}/c$, and use Cauchy–Schwarz. The remaining mass is bounded by $2\mu(\Lambda>R)$. Take $R=\log(1/\epsilon)/(4c)$. For sharpness exchange equal masses of order $\log R/R$ between $[R,2R]$ and $[3R,4R]$ and leave the remaining mass on the diagonal. The scalar gap is at most the exchanged mass times $e^{-2cR}$, while the exchanged rates are more than one unit apart.
+
+When all calibrated gaps for the same latent coupling are bounded by $\epsilon$, finitely many dyadic calibrations already give the sharper estimate
+\[
+D=O\big(\epsilon^{1/3}\log^{2/3}(1/\epsilon)\big).
+\]
+For $h\le\min(\Lambda_1,\Lambda_2)<2h$, the clipped rate difference is at most $C h|e^{-\Lambda_1/h}-e^{-\Lambda_2/h}|$. Use Cauchy–Schwarz with the mass of this dyadic range and $G(1/h)$, then sum the resulting $O(\sqrt{\epsilon h\log(2h)})$ over $h\le R$. The remainder is $O(\log R/R)$. Balance at $R\asymp(\log(1/\epsilon)/\epsilon)^{1/3}$. For the matching lower, partition $[R,2R]$ into cells of fixed length and exchange equal masses between two fixed-width separated intervals within each. The total exchanged mass is of order $\log R/R$. The two rates differ by at most a fixed constant, so uniformly for all $c>0$ the exponential difference is at most $Cce^{-cR}\le C/R$. Hence the clock gaps are $O(\log R/R^3)$, and the clipped rate discrepancy attains the stated order.
+
+Unequal logged leg calibrations $c,d>0$ also enforce exact persistence for any coupling of the same marginals. Put $X_i=e^{-c\Lambda_i}$ and $\Phi(x)=x^{1+d/c}/(1+d/c)$. The directed gap $\mathbb E e^{-(c+d)\Lambda_1}-\mathbb E e^{-c\Lambda_1-d\Lambda_2}$ equals the expected strictly convex divergence $\Phi(X_1)-\Phi(X_2)-\Phi'(X_2)(X_1-X_2)$. The dyadic estimates carry over to any fixed positive ratio $d/c$ by integrating the exponential derivatives over the first unit of rate difference. The bounded-distance swaps above have directed gaps $O(\log R/R^3)$ uniformly over both positive calibrations, so measuring all such pairs at the same accuracy preserves the sharp order.

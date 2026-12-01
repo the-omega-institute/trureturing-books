@@ -46,7 +46,15 @@ The bound is attainable in the following range. In both marginals move mass $e/2
 
 `ARGUED` At equal gain, exchanging $X,Y$ preserves the sum. Even both marginals and the full distribution of the sum can conceal dependence. Start with the independent joint table and choose three distinct labels. Add a small positive mass to each of the three cells on a directed cycle and subtract the same mass from each reverse cell. Every row sum, column sum and unordered pair total stays fixed, yet the joint table now differs from the independent one. This construction applies to the four labels above, all of positive probability.
 
-`MODEL` If the second stage admits a separately adjustable phase gain, read $X+tY$ with $0\le t\le1$. This requires an additional calibration. For the four principal half-angles $X,Y\in\{-A,-B,B,A\}$ of the first two pairs of zeros, put $D=A-B$. Gain $t=1/2$ gives all $16$ distinct ordered readings. Their smallest gap is exactly $D/2$, the greatest attainable over the allowed gains. An absolute angular error strictly below $D/4\approx0.00289476$ radians per record therefore permits decoding both successive labels. Repeated trials can then estimate the entire joint probability table.
+`MODEL` To distinguish the [direct and broken octant routes](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes), keep launch and arrival paired and read the phase difference. The frozen declaration `D5/S3/Zeros/GRH.riemannHypothesis` in [@thm-ou-ch03-imported-rh] puts all nontrivial zeros on the critical line. Choose one such zero $1/2+i\gamma$ and prepare $72$ equally weighted rotations of its unit phase $(8-i\gamma)/(8+i\gamma)$, spaced by $\pi/36$. Register the arrival frame by direct transport. On a correct pair the nominal relative angle is $0$ on the direct route and $\pi/2$ on the broken route. Each route allows its own slip $\delta/2$ with $|\delta|\le\pi/18$. The arrival mount may also turn by $0$ or $\pm2\pi/3$ about the normal aligned with a body diagonal. For paired arrival and launch phases $z_A,z_D$, set $t=z_A\overline{z_D}$. The third harmonic $m=\mathbb E[t^3]$ cancels the mount rotation.
+
+For each of the fixed axes $\alpha=0,\pi/2$, rotate $t$ by $-\alpha/3$. Scale the rotated probability law by an unknown gain $g\in[4/5,1]$ shared by the two axes of that route. Add either of two marker probability laws with third moments $\pm1/4$ and divide by two. The resulting positive measure has total mass $(1+g)/2$. The markers use weights $5/8,3/8$ or $3/8,5/8$ at $1,e^{i\pi/3}$. Read the two $\{0,3\}$ Toeplitz principal minors and sort them within each axis, retaining the axis labels. The determinant $c_0^2-|c_3|^2$ gives the half-range $h_\alpha=g|\operatorname{Re}(e^{-i\alpha}m)|/8$. [Toeplitz positivity for circle moments](lean:D5/S3/Weil/TestFunctions/LiCurvatureCriterion.circle_moment_toeplitz_posSemidef)
+
+`ARGUED` Correct pairs have third-harmonic phases within $\pi/12$ of $1$ on the direct route or $-i$ on the broken route, measured in angle. With at most $1/10$ mismatched mass and arbitrary relative phases on that mass, correct pairs contribute at least $(9/10)(\cos(\pi/12)-\sin(\pi/12))$ to the lower bound on $|\operatorname{Re}m|-|\operatorname{Im}m|$ for the direct route. Wrong pairs can reduce the bound by at most $\sqrt2/10$. The broken route exchanges the axes. Thus $h_0-h_{\pi/2}$ is at least $7\sqrt2/200$ on the direct route and at most $-7\sqrt2/200$ on the broken route. Errors strictly below $7\sqrt2/400$ on each raw minor preserve the sign after sorting.
+
+Draw a launch label uniformly modulo $72$. Independently draw a mismatch flag with probability $f$ and add a cyclic shift to the launch label to obtain the arrival label. For a match or mismatch use shifts $-1,-9$, respectively, on the direct route and $19,3$ on the broken route. Each shift permutes the labels, so their mixture leaves each station marginal uniform and has mismatch mass exactly $f$. With this coupling, the two moments are $x-iy$ and $y-ix$, with $x+y=(1-f)\sqrt6/2$ and $x-y=(1-3f)/\sqrt2$. For $f=1/10$, $|m|^2=73/100$. Thus at $g=4/5$ the mean $((1+g)^2-g^2|m|^2-1/16)/4$ of each minor pair is $27103/40000$, and their half-ranges exchange values across the routes. The entrywise midpoint of the sorted records is reachable by changing each raw minor by exactly $7\sqrt2/400$, assigning the midpoint entries to their respective ports in sorted order. With mismatch mass $1/3$, the same shifts give a common report with zero error. [Pairing construction and sharp bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304373282)
+
+`MODEL` In the four-label experiment, if the second stage admits a separately adjustable phase gain, read $X+tY$ with $0\le t\le1$. This requires an additional calibration. For the four principal half-angles $X,Y\in\{-A,-B,B,A\}$ of the first two pairs of zeros, put $D=A-B$. Gain $t=1/2$ gives all $16$ distinct ordered readings. Their smallest gap is exactly $D/2$, the greatest attainable over the allowed gains. An absolute angular error strictly below $D/4\approx0.00289476$ radians per record therefore permits decoding both successive labels. Repeated trials can then estimate the entire joint probability table.
 
 `ARGUED` Fixing $X$ and taking $Y=A,B$ bounds the smallest gap by $tD$. Exchanging $(A,B)$ with $(B,A)$ also bounds it by $(1-t)D$. The smaller upper bound reaches $D/2$ only at $t=1/2$. To see attainment, order the readings of $2X+Y$ by their coefficients. They form four groups with base terms $-3B,-B,B,3B$. The respective multiples of $D$ added in each group are $\{-3,-2,-1,0\}$, $\{-2,-1,0,1\}$, $\{-1,0,1,2\}$ and $\{0,1,2,3\}$. Within a group the spacing is $D$. Between successive groups it is $2B-2D$. The first two half-angles satisfy $2B>3D$, so division by $2$ gives the claimed gap. At the midpoint of two nearest readings, either label pair incurs exactly $D/4$ error.
 
@@ -164,7 +172,11 @@ The limiting signal sums the jumps of a Poisson random measure, with zero drift.
 $$
 \nu((y,1])=\tfrac a2\cot(b/2)=\frac{a}{2y^{1/4}}\sqrt{1-\sqrt y}.
 $$
-For example, the limiting probability of at least one normalized record exceeding $1/4$ is $1-e^{-a/2}$. The prelimit exceedance count is binomial, and its mean tends to $\nu((1/4,1])=a/2$ since the threshold preimages have zero limiting measure. For $\lambda=1$, $\eta=1/2$, the chapter’s normalization $2Z=2+\gamma_{\rm E}-\log(4\pi)$ puts this probability in $(0.96811,0.96812)$ by interval evaluation. The tail diverges as $y\downarrow0$ and is integrable in $y$ at zero, giving infinitely many jumps with an almost surely finite sum. The $k$th cumulant is $k\int_0^1 y^{k-1}\nu((y,1])\,dy$. With the substitution $v=\sqrt y$, the first three are $a\pi/8,\,5a\pi/64,\,63a\pi/1024$. The first two are the limiting mean and variance of $S_h$ by the same endpoint bounds applied to $f$ and $f^2$. The positive third cumulant distinguishes this law from a Gaussian at critical sampling.
+`ARGUED` For example, the limiting probability of at least one normalized record exceeding $1/4$ is $1-e^{-a/2}$. The prelimit exceedance count is binomial, and its mean tends to $\nu((1/4,1])=a/2$ since the threshold preimages have zero limiting measure.
+
+`CERT` For $\lambda=1$, $\eta=1/2$, the chapter’s normalization $2Z=2+\gamma_{\rm E}-\log(4\pi)$ puts this probability in $(0.96811,0.96812)$ by interval evaluation.
+
+`ARGUED` The tail diverges as $y\downarrow0$ and is integrable in $y$ at zero, giving infinitely many jumps with an almost surely finite sum. The $k$th cumulant is $k\int_0^1 y^{k-1}\nu((y,1])\,dy$. With the substitution $v=\sqrt y$, the first three are $a\pi/8,\,5a\pi/64,\,63a\pi/1024$. The first two are the limiting mean and variance of $S_h$ by the same endpoint bounds applied to $f$ and $f^2$. The positive third cumulant distinguishes this law from a Gaussian at critical sampling.
 
 ### How high must the detector reach to retain the order signal? {#ou-native-order-moving-band}
 
@@ -180,7 +192,7 @@ The fraction increases strictly from zero to one because the integrand is positi
 
 `CERT` Sine-integral evaluation and interval bisection at $192$ bits enclose $R^{-1}(1/2)$ in $(2.64819298,2.64819300)$ and $R^{-1}(0.9)$ in $(9.57514842,9.57514845)$.
 
-At the two extremes one can estimate the actual signal along the moving window. When $hH\to0$, the fourth-order expansion of $Y$ is uniform up to $H$. Partial summation of the positive zero count gives $\sum_{0<\gamma\le H}\gamma^2\sim H^3\log H/(6\pi)$ and hence
+`ARGUED` At the two extremes one can estimate the actual signal along the moving window. When $hH\to0$, the fourth-order expansion of $Y$ is uniform up to $H$. Partial summation of the positive zero count gives $\sum_{0<\gamma\le H}\gamma^2\sim H^3\log H/(6\pi)$ and hence
 $$
 M_H\sim\frac{\eta}{48\pi Z}h^4H^3\log H .
 $$
@@ -243,7 +255,7 @@ The [positive zero count](ch03-s04-poisson-preparations-and-clock-readouts.md#ou
 
 ### Can three speed settings measure the weight of an isolated zero? {#ou-corner-three-cap-test}
 
-Take the [speed scan](#ou-corner-speed-cap-scan) at fixed arc size and gain. Use the calibrated threshold coordinate $p=k_h(H)$ and set $V=k_h(F_h)$. Since $k_h$ increases on $[0,\pi/h]$, the normalized mean at this setting is $J_h(p)=\mathbb E\min(V,p)$. Choose $0<d<p$ with $p+d<k_h(\pi/h)$. Set the three physical speed caps using $H=k_h^{-1}(p-d),k_h^{-1}(p),k_h^{-1}(p+d)$ in turn. Then
+`ARGUED` Take the [speed scan](#ou-corner-speed-cap-scan) at fixed arc size and gain. Use the calibrated threshold coordinate $p=k_h(H)$ and set $V=k_h(F_h)$. Since $k_h$ increases on $[0,\pi/h]$, the normalized mean at this setting is $J_h(p)=\mathbb E\min(V,p)$. Choose $0<d<p$ with $p+d<k_h(\pi/h)$. Set the three physical speed caps using $H=k_h^{-1}(p-d),k_h^{-1}(p),k_h^{-1}(p+d)$ in turn. Then
 $$
 B_h(p,d)=\frac{2J_h(p)-J_h(p-d)-J_h(p+d)}d
 =\mathbb E\left(1-\frac{|V-p|}d\right)_+ .
@@ -257,6 +269,18 @@ $$
 This uses the full centered Poisson preparation at fixed width.
 
 Allow an absolute error at most $\sigma$ in the mean **raw commutator scalar** at each of the three settings. The errors in $B_h$ sum in absolute value to at most $32\sigma/(u h^4d)$ after normalization. If $w_*=2\eta/[Z(\eta^2+H_*^2)]$ is known, rounding the measured contrast divided by $w_*$ returns the multiplicity whenever the sum of the alias bound and the propagated error is below $w_*/2$. With fixed $d$ this holds eventually for $\sigma=o(u h^4)$. For $h=g\alpha$ at fixed $g>0$, one has $u h^4\sim128g^4t^{10}$. To see the effect of a fixed error floor, every raw mean for $H\le H_+$ lies between $1-u h^4H_+^4/8$ and $1$. Once the width of this interval is at most $2\sigma$, its midpoint is an admissible reading for every preparation at every setting in the range. Repeating a reading can reproduce the same error under this deterministic bound.
+
+### A three-scale prediction from prime powers for fixed-length spinor endpoints {#ou-shell-prime-power-ratio}
+
+**`MODEL`** Select a positive zeta zero ordinate $\gamma_n$ with probability $w_n=\gamma_n^{-2}/S_2$, counting multiplicity, where $S_2=\sum_n\gamma_n^{-2}$. At scale $a>0$ prescribe arc length $r=\arctan(a/\gamma_n)$. From a common center on the round unit sphere $S^3$, three independent isotropic tangent directions give three endpoints $q_i$ at this exact distance as a reference law. At each fixed radius put $P_i=q_iq_i^\top$, $A_i=P_i-E P_i$, and $F=\operatorname{tr}(A_1A_2A_3)$. Use the two conditional densities $1\pm cF/\|F\|_\infty$ with the same strength $0<c<1$ at every scale. Integrating out any endpoint preserves the reference pair law. The observable is the product $B=(q_1\cdot q_2)(q_2\cdot q_3)(q_3\cdot q_1)$ on a single triple. Three conditionally independent sign comparisons with positive-sign probabilities $(1+q_i\cdot q_j)/2$ also yield $B$ as their conditional product mean. [Shell response](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312898737)
+
+**`ARGUED`** Write $\Delta_a$ for the difference of the two population means of $B$. At fixed shell radius the difference divided by $2c$ is $g(s)=s^2[(1-s)^2+7s^2/225]/(9-8s)$ with $s=\sin^2r=a^2/(\gamma_n^2+a^2)$. Under the imported RH theorem [@thm-ou-ch03-imported-rh], the centered xi product gives $R(z)=\sum_n(\gamma_n^2+z)^{-1}=\xi^{\prime}(1/2+\sqrt z)/(2\sqrt z\,\xi(1/2+\sqrt z))$. Partial fractions applied to the mean $\sum_n w_n g(s)$ give, at $z=a^2$,
+
+$$
+\frac{S_2\Delta_a}{2c}=\frac{7S_2}{225}+\frac{443}{14400}R(z)-\frac{43z}{1800}R^{\prime}(z)+\frac{29z^2}{450}R^{\prime\prime}(z)-\frac{99}{1600}R(z/9).
+$$
+
+**`CERT`** At $a=6,9,12$ the smallest real part used to evaluate the logarithmic derivatives is $5/2$. The ratio of differences cancels $c$ and the common spectral normalization. Enumerating $p^k\le50{,}000$, adding the real gamma factors, and bounding each Taylor-coefficient tail of order $j=0,1,2$ by $\int_{50{,}000}^{\infty}(\log t)^{j+1}t^{-\sigma}\,dt/j!$ gives $1.227<(\Delta_{12}-\Delta_9)/(\Delta_9-\Delta_6)<1.229$. Direct interval evaluation of xi gives $[1.227798413688,1.227798413690]$. The prescribed map from ordinate to arc length and a common preparation strength are hypotheses of this prediction. [Prime-power calculation and interval replay](https://github.com/the-omega-institute/trureturing-experiments/blob/dcab780a0936f000fbae56a7b45ecb3a59210c07/experiments/ch39-omega-research/replay/ch39-shell-prime-readout.md)
 
 ### How much observation time does a binary order detector need? {#ou-corner-speed-cap-clicks}
 
@@ -281,9 +305,9 @@ For fixed gain $g>0$, $\rho\sim8g^4t^{10}$ and $\tau\sim2Kt^2$. The total actuat
 
 ### How many gain settings resolve a height folded by full turns? {#ou-corner-folded-height-gains}
 
-The [speed scan](#ou-corner-speed-cap-scan) at gain scale $h$ reads the folded height $f_T(x)=\operatorname{dist}(x,T\mathbb Z)$ for $x=|\Gamma|$ and $T=2\pi/h$. Consider a device that can keep one preparation fixed while comparing gains. For example, an ideal sweep of the cap on one stored draw gives a reading proportional to $k_h(\min(f_T(x),H))$. Its increasing part ends at $H=f_T(x)$, including the limiting cases of an identically zero signal and saturation at $T/2$. This is a joint measurement assumption.
+`MODEL` The [speed scan](#ou-corner-speed-cap-scan) at gain scale $h$ reads the folded height $f_T(x)=\operatorname{dist}(x,T\mathbb Z)$ for $x=|\Gamma|$ and $T=2\pi/h$. Consider a device that can keep one preparation fixed while comparing gains. For example, an ideal sweep of the cap on one stored draw gives a reading proportional to $k_h(\min(f_T(x),H))$. Its increasing part ends at $H=f_T(x)$, including the limiting cases of an identically zero signal and saturation at $T/2$. This is a joint measurement assumption.
 
-Two heights $x,y\ge0$ coincide in channel $i$ exactly when $y-x\in T_i\mathbb Z$ or $y+x\in T_i\mathbb Z$. If $T_1/T_2$ is irrational, the same choice of sign in both channels implies $x=y$. With opposite choices the distinct candidates are precisely the pairs
+`ARGUED` Two heights $x,y\ge0$ coincide in channel $i$ exactly when $y-x\in T_i\mathbb Z$ or $y+x\in T_i\mathbb Z$. If $T_1/T_2$ is irrational, the same choice of sign in both channels implies $x=y$. With opposite choices the distinct candidates are precisely the pairs
 $$
 \left\{\tfrac12|kT_1-\ell T_2|,\ \tfrac12|kT_1+\ell T_2|\right\},\qquad k,\ell\in\mathbb Z,\quad k\ell\ne0 .
 $$
@@ -292,6 +316,66 @@ For example, $T_1=2$, $T_2=2\sqrt2$ give the pair $\sqrt2-1,\sqrt2+1$. For each 
 The distinction between joint draws and separate mean curves matters even with three gains. For periods $T_1,T_2,T_3$, start at $x_0>0$ and form the eight heights $x_0+\sum_{i\in S}T_i$, indexed by subsets of $\{1,2,3\}$. Give equal weights to the four even subsets in one preparation and to the four odd subsets in another. Toggling $i$ preserves channel $i$ and pairs the two catalogues. Thus all three separate folded distributions agree. The smallest height occurs only in the even preparation, so the original laws differ. These illustrative preparations use arbitrary labels. For the zeta clock, joint acquisition at three pairwise incommensurable periods recovers the distribution of the actual absolute ordinates, including pair weights. The gain settings supply the required incommensurability.
 
 On any bounded height interval the continuous injective joint map has a continuous inverse on its image. Over unbounded heights, take $x=mT_1$. Simultaneous pigeonholing of the fractional parts of $jT_1/T_2$ and $jT_1/T_3$ for $0\le j\le Q^2$ into $Q^2$ equal boxes gives $1\le m\le Q^2$ with $f_{T_i}(x)\le T_i/Q$ for $i=2,3$ and $f_{T_1}(x)=0$. As $Q$ grows these $m$ must become unbounded since no positive $mT_1$ is a multiple of $T_2$. Heights arbitrarily far from zero can therefore produce joint readings arbitrarily close to its reading.
+
+### How accurately must three folded readings be measured on a bounded height range? {#ou-folded-height-stability}
+
+`MODEL` Use the [joint acquisition on one stored ordinate](#ou-corner-folded-height-gains). In a fixed height unit choose periods $T_1=1$, $T_2=\sqrt2$ and $T_3=\sqrt3$. Write $f_T(x)=\operatorname{dist}(x,T\mathbb Z)$. Suppose a single reported triple fits two heights $0\le x\le y\le H$ with absolute error at most $\varepsilon$ per reported folded height. Then
+$$
+16H\varepsilon\le1\quad\Longrightarrow\quad y-x\le2\varepsilon.
+$$
+In fact, throughout this precision range the largest difference between the two exact folded readings equals $y-x$.
+
+`ARGUED` To prove this, put $r=\max_i|f_{T_i}(y)-f_{T_i}(x)|\le2\varepsilon$. Each fold is 1-Lipschitz, so $r\le y-x$. For a single period its reading difference equals $\min\{f_T(y-x),f_T(y+x)\}$. Indeed, take representatives of $x,y$ up to reflection on $[0,T/2]$. The distance between these representatives is at most either their sum or $T$ minus that sum. If $y-x>r$, at least two of the three channels use the same sign to attain this minimum. For these channels some $z\in\{y-x,y+x\}$ is within $r$ of both $b=mT_i$ and $c=nT_j$. Since $z>r$, both multiples are positive. Their squares are distinct integers and $|b-c|\le2r$. Since $r<y-x$, both multiples are at most $z+r<2y\le2H$. Hence $r>0$ and $1\le |b^2-c^2|<8Hr$, contradicting $r\le2\varepsilon$ under the stated condition. Equality $16H\varepsilon=1$ is included.
+
+The leading constant $1/16$ in the large-$H$ error tolerance is sharp for unrestricted heights. Take $M+N\sqrt2=(3+2\sqrt2)^k$ for $k\ge1$, put $s=(M+N\sqrt2)/2$, and choose $x=(s-\sqrt3)/2$, $y=(s+\sqrt3)/2$, $H=y$. Their separation stays $\sqrt3$. Their readings in the third channel agree because the two heights differ by exactly one of its periods. In each of the other two channels the sum $s$ is within $1/[2(M+N\sqrt2)]$ of a period multiple, since $M^2-2N^2=1$. It follows that $\limsup Hr\le1/8$. For this separated pair $r<y-x$ for large $k$, so $1<8Hr$ gives $Hr\to1/8$. The coordinatewise midpoint of the two triples fits both at error $r/2$, with $H r/2\to1/16$. The uniform bound applies to every zeta height in $[0,H]$. Sharpness here concerns arbitrary real inputs to the detector.
+
+### Can two prime gains detect whether the channels shared one zero? {#ou-folded-prime-channel-covariance}
+
+`MODEL` Set the periods of the [folded-height readout](#ou-corner-folded-height-gains) to $T_p=2\pi/\log p$ for distinct primes. A channel returns $f_{T_p}(X)$, and hence gives $C_{p,k}=\cos(k X\log p)$ at every positive integer harmonic $k$. Reflection and adding whole periods preserve this cosine. The periods for $2,3,5$ are pairwise incommensurable by unique factorization. For this experiment choose $X$ uniformly among positive zero ordinates through $H$, counting multiplicities. Reusing the same draw across channels and redrawing independently give identical marginal distributions.
+
+`ARGUED` Let $N(H)$ be the number of occurrences and $b_H=H/(2\pi N(H))\sim1/\log H$. The book’s [classical critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) and the [fixed-frequency Landau formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) give, for fixed $p,k$,
+$$
+\mathbb E C_{p,k}=-b_H(\log p)p^{-k/2}+O_{p,k}(H^{-1}).
+$$
+Indeed the sum of cosines at fixed nonzero lag $v$ has linear term $-H\Lambda(e^{|v|})/(2\pi e^{|v|/2})$ and error $O_v(\log(2+H))$. Here $v=k\log p$. Dividing by $N(H)$ gives the displayed estimate.
+
+For distinct $p,q$ and fixed positive $k,\ell$, the product of the two cosines from a shared draw is half the sum of cosines at $k\log p+\ell\log q$ and $k\log p-\ell\log q$. Neither frequency vanishes. Exponentiating the absolute value gives a number with nonzero valuations at both $p$ and $q$, so its prime-power weight vanishes. The shared raw product therefore has mean $O_{p,q,k,\ell}(H^{-1})$. Subtracting the product of the two marginals yields
+$$
+\operatorname{Cov}(C_{p,k},C_{q,\ell})
+=-b_H^2(\log p)(\log q)p^{-k/2}q^{-\ell/2}
++O_{p,q,k,\ell}(H^{-1}).
+$$
+For independent draws the covariance is exactly zero. At $p=2,q=3,k=\ell=1$ the shared covariance divided by $b_H^2$ tends to $-(\log2)(\log3)/\sqrt6$.
+
+Across $n$ independent records, estimate the covariance by the sample mean of the product minus the product of the two sample means. Each of the three sample means has fluctuations $O_{\Pr}(n^{-1/2})$, since the observations are bounded by one in absolute value. The same bound holds for the covariance estimate by the triangle inequality. Thus $n/(\log H)^4\to\infty$ suffices for the estimate divided by $b_H^2$ to converge in probability to its stated shared or independent limit. The acquisition rule and the choice of height window enter this statistical test.
+
+### Can three prime channels recover which zero draws were shared? {#ou-folded-prime-three-partitions}
+
+`MODEL` Take three distinct primes $p_i$ and fixed positive integer harmonics $k_i$. Before each record, draw a partition of the three channels. Each block independently draws one positive zero ordinate uniformly through height $H$, counting multiplicity. All channels in that block use its draw $X$. Write $V_i=\cos(k_i X\log p_i)$, $Z_i=V_i-\mu_i$ with the calibrated marginal mean $\mu_i$, and $A_i=p_i^{-k_i/2}\log p_i$. This experiment reads all three channels in one record. The four-leg clock in Appendix G.5.2 recovers its partition law by varying a terminal phase. [Two-channel prime calibration](#ou-folded-prime-channel-covariance) · [Four-leg partition experiment](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+`ARGUED` Let $C_{ij}$ and $D$ be the exact centered pair and triple moments when all three channels share one draw. Put $b_H=H/(2\pi N(H))$. The single-channel means are $\mu_i=-b_H A_i+O(H^{-1})$. Every shared raw product on two or three distinct channels is $O(H^{-1})$. In the product-to-sum expansion each signed frequency has at least two nonzero prime valuations after exponentiation, so Landau's prime-power term vanishes. Centering therefore gives
+$$
+ C_{ij}=-b_H^2 A_i A_j+O(H^{-1}),\qquad D=-2b_H^3 A_1 A_2 A_3+O(H^{-1}) .
+$$
+Indeed the centered triple is the raw triple minus the three marginal-mean times raw-pair terms, plus $2\mu_1\mu_2\mu_3$. All four calibrations are nonzero for sufficiently large $H$.
+
+For the unknown preparation set $r_{ij}=\mathbb E(Z_iZ_j)/C_{ij}$ and $t=\mathbb E(Z_1Z_2Z_3)/D$. A singleton block contributes its zero marginal mean to the conditional triple moment. Thus $t$ is exactly the probability that all three share one draw, and $r_{ij}$ is the probability that $i,j$ share a block. The probabilities of the three single-pair partitions are $r_{ij}-t$, and the probability of three singleton blocks is $1-\sum_{i<j}r_{ij}+2t$. These five probabilities are nonnegative exactly when $\max(0,(\sum_{i<j}r_{ij}-1)/2)\le t\le\min_{i<j}r_{ij}$. Choosing one pair uniformly gives all $r_{ij}=1/3$ and $t=0$. Sharing all draws with probability $1/3$ and using three independent draws otherwise gives the same pair statistics and $t=1/3$.
+
+With known calibration and $n=n(H)\to\infty$ independent records, the empirical centered triple divided by $D$ estimates $t$ consistently exactly when $n b_H^6\to\infty$, equivalently $n/(\log H)^6\to\infty$. Each pair ratio similarly needs $n b_H^4\to\infty$. To see the sampling cost, use $\cos^2 x=(1+\cos 2x)/2$. For each partition the single active prime terms vanish in the limit and the mixed terms vanish by Landau within each block and independence across blocks. As $\mu_i\to0$, the triple product has limiting variance $1/8$ and each pair product has limiting variance $1/4$. The bounded independent observations in each row satisfy the central limit theorem as $H$ varies. Their sample means thus fluctuate on the scale $n^{-1/2}$, which must be small compared with the respective calibration. These thresholds apply to the moment-ratio estimators with known marginal means.
+
+### Did all three readings match one zero in the catalogue? {#ou-folded-prime-catalogue-membership}
+
+`MODEL` Retain the three simultaneous cosine readings from the [prime-channel partition experiment](#ou-folded-prime-three-partitions). For each distinct positive zero height $x\le H$, store the triple $z(x)=(\cos(k_i x\log p_i))_{i=1}^3$ in $S_H$. A height of multiplicity $m$ has drawing probability $m/N(H)$. The instrument accepts a record if its three entries match one catalogue triple. Independent draws can give the same height. An accepted record certifies compatibility with a common draw.
+
+`ARGUED` Let $t$ be the probability of three-way sharing and $s_H$ the largest atom among the three marginal cosine distributions. The exact acceptance probability $a_H$ satisfies
+$$
+t\le a_H\le t+(1-t)\min(1,2s_H).
+$$
+Every other partition has a singleton block. Condition on the two other readings. Each cosine has two signs of inverse phase modulo its period. For a fixed pair of signs, the two arithmetic progressions intersect in at most one real height because their periods have irrational ratio. Simultaneous sign reversal pairs the solutions $x,-x$, leaving at most two distinct positive candidates. The independent singleton matches their predicted cosine values with probability at most $2s_H$. For each marginal, Landau's formula makes every positive-order Chebyshev moment tend to zero. The limit is the atomless arcsine law on $[-1,1]$, so $s_H\to0$ by compactness. For $n$ independent records, the observed acceptance rate differs from $t$ by at most $2s_H+\sqrt{\log(2/\alpha)/(2n)}$ with probability at least $1-\alpha$ for $0<\alpha<1$. Hence $H,n\to\infty$ suffice without a prescribed relative growth rate for exact readings.
+
+`CERT` For a finite catalogue let $g_H$ be the smallest positive separation between distinct values within any one coordinate. If each reading has absolute error at most $\delta$, accept when some catalogue triple lies within $\delta$ in every coordinate. For $2\delta<g_H$ this gives exactly the noiseless decisions, since any matched coordinate differs from its true value by at most $2\delta$. At $H=44$ there are eight positive zeros. With $p_i=2,3,5$ and $k_i=1$, evaluating their cosine coordinates with $192$-bit intervals gives minimum gaps in $(0.04931,0.04932)$, $(0.01066,0.01067)$ and $(0.02292,0.02293)$ respectively. All eight values are distinct in every channel. At $\delta=0.005$ the three-sharing, single-pair and all-independent acceptance probabilities are exactly $1,1/8,1/64$, since the independent block labels must coincide.
+
+`ARGUED` At any fixed finite grid resolution, the actual catalogue eventually meets every box with positive side lengths in $[-1,1]^3$. Indeed the shared-draw catalogue law converges to the product of three arcsine laws. Products of Chebyshev polynomials reduce to the fixed-frequency cosine sums above. Each nonconstant product has expectation tending to zero, by the prime valuations of its active frequencies and Landau's estimate. Polynomial approximation gives weak convergence. Every grid box has positive limiting mass and boundary of measure zero. Thus checking only whether a recorded box contains a catalogue triple eventually accepts every record. Taking cells of diameter smaller than a fixed tolerance also shows that, eventually, every noiseless reading in the cube lies within that tolerance of an actual catalogue triple. The cell frequencies may still differ at finite $H$. The finite-catalogue error margin and the growing-height limit concern different resolutions.
 
 ### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
 
