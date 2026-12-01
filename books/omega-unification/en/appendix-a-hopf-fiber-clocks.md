@@ -112,6 +112,34 @@ For $0<\delta\le U/8$, take the heights $U$ and $U-3\delta$. Their $\delta$-succ
 
 The common-mixture chi-square bound gives relative entropy per record at most $64/7$ times the squared click-probability difference. Adding over independent records and using the two-point testing bound gives worst failure probability at least $\exp(-64(bg)^2/[7V(p')])/4$. Suppose the model admits both lower-bound preparations, the group counts are equal, and the cutoff and conditional laws are fixed, with positive lower bounds on the score contrast $D$ and the admitted gain $b$. Then for any fixed target failure probability $0<\alpha<1/4$, the bounds give sample size of order $U^6/\delta^2$. Application at actual zero heights also uses the classical RH critical-line calibration and the fixed prime-smoothed receiver.
 
+## When can two freely chosen probes attain the finite-gap bound? {#ou-fiber-free-probe-finite-gap}
+
+Read two transverse probes as $Rp,Rq$ from one rotor preparation. Allow both probe directions and the common laboratory frame to vary. The two candidates are rotation-angle balls of radii $\alpha-t,\pi-\alpha-t$ about the identity and a half-turn about $i$. Let $D_{\rm free}$ be the largest clean box distance over the designs. The two geodesics about $i$ give an upper bound of $2\sin t$. When $\alpha$ is outside the multiples of $\pi/4$, every positive gap gives a strictly smaller distance. At fixed $\alpha$ and as $t$ tends to zero,
+
+$$
+2\sin t-D_{\rm free}(\alpha,t)=\Theta(t^2).
+$$
+
+### Finite resolution at a generic angle {#ou-fiber-free-probe-generic-gap}
+
+For both geodesic witnesses to reach the bound, one report tangent at each contact must align with a laboratory axis. If two nonparallel probes align at one contact, they must be orthogonal. Alignment of either probe at the other contact then requires $2\alpha$ to be a multiple of $\pi/2$. At a generic angle, each contact therefore has exactly one saturated entry. Parallel probes give a single spherical direction, and varying the meridian yields a circle of trial displacement directions. Some avoid all coordinate axes. [Strict inequality at finite gaps](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298071457)
+
+For nonparallel probes, let $p$ give the saturated entry at the positive contact. Replace the second boundary lift $a+bi$ by $\sqrt{a^2-u^2}+bi+u\cos\chi\,p+u\sin\chi\,(i\times p)$. Its unchanged $i$ component keeps it on the same ball boundary. Exchanging the candidates allows $\alpha<\pi/2$. The saturated difference changes with quadratic coefficient $\sin\alpha-\cos\alpha\tan((\alpha+t)/2)+\sin(2\chi-\alpha)$. The last term can equal $-1$, making the quadratic coefficient strictly negative. The other entries keep their strict margins. Compactness of the design space gives strict inequality at the maximum for each finite gap.
+
+As $t$ tends to zero, at each contact near-optimal designs still have at most one nearly saturated entry. The axial part of the perturbation is odd in $u$ and the planar part is even. Choosing the sign of $u$ makes the axial change reduce the saturated difference too. Taking $|u|$ to be a sufficiently small fixed multiple of $t$ gives a uniform quadratic deficit. For the other bound, fix probes and a frame attaining linear coefficient one. The transverse rotor components of an optimal report pair differ by $O(t)$. In the saturated coordinate, the two squared-norm coefficients from the ball boundaries have sum tending to $2/\sin\alpha>0$. Completing the square controls the quadratic terms and remainder and gives $D_{\rm free}\ge2\sin t-O(t^2)$. [Both bounds on the quadratic deficit](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298174976)
+
+### Commensurate angles and the singleton endpoint {#ou-fiber-free-probe-commensurate-gap}
+
+At $\alpha=\pi/2$, the native orthogonal probes in the native frame attain $2\sin t$ for every gap. For $\alpha=\pi/4$ or $3\pi/4$, the laboratory plane rotated about $i$ by $\pi/4$ attains this bound at sufficiently small gaps. At $\alpha=t=\pi/4$, the first ball contains only the identity and the second has unit lifts $a+bi+xj+yk$ with $b^2\ge1/2$. For orthogonal probes both aligned to their contact tangent axes, the exact box distance is
+
+$$
+M=\frac{(2+\sqrt2)(\sqrt3-1)}{2}.
+$$
+
+Put $A=|a|$, $B=b^2$, and $S=x^2+y^2$. The maximum over the four planar entries is $\sqrt2[B+\max(y^2+|xy+ab|,x^2+|xy-ab|)]$. Pair the larger absolute cross term with the smaller square. At fixed $A,B$, the minimum over $x^2-y^2$ depends on the order of $A\sqrt B$ and $S/(2\sqrt2)$. Minimizing over $A$ gives their equality. The resulting expression increases with $B$, so $B=1/2$ attains the optimum. The two axial entries have magnitude at most one, and the planar minimum is larger than one. [Exact calculation at the singleton endpoint](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298479126)
+
+As $t$ decreases, the second ball grows and the first still contains the identity. The same rotor pair gives the fixed upper bound $M$. A design with both contact tangents aligned reduces to the orthogonal case above. For other designs, a geodesic witness or a perturbation of a single saturated direction gives strict inequality. Thus the optimum over all designs is strictly below $2\sin t$ for $\arcsin(M/2)<t\le\pi/4$. Exchanging the candidates gives the same interval for $\alpha=3\pi/4$.
+
 ### Height intervals with imperfect reference rays {#ou-fiber-reference-errors}
 
 Keep the shared affine comparator and allow the actual reference fidelities to vary independently in $r_0\in[0,e_0]$ and $r_1\in[1-e_1,1]$, with $0\le e_i\le1/8$. Take $U\ge2$ and put $J=[p(U),p(U/2)]$ for the height band $[U/2,U]$. The reference scores bracket the fold score, so the population ratio $t=(\mu_f-\mu_0)/(\mu_1-\mu_0)$ lies in $(0,1)$. Since $p=(1-t)r_0+tr_1$, the nominal probabilities compatible with $t$ form exactly the interval
