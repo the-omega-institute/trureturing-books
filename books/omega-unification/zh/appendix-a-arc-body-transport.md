@@ -163,6 +163,14 @@ $$
 
 给定 $r\ne t$ 的参照数据，比较另一组相容读数。若两个反增益都至多为 $\Lambda$，则其差的绝对值至多为四项读数误差的极差除以 $\tfrac12|r^2-t^2|\operatorname{sech}^2(\Lambda\max(r,t))$。分母来自对上式积分求导。两组的对数指数和各自的变化都夹在组内误差的最小值与最大值之间，因此共同偏移不进入此界。[增益可辨识性、退化情形与法线误差](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324357184)
 
+`ARGUED` 若真法线稍离反射腰，令 $P_\pm$ 为两组锚坐标和、$P=P_++P_-$、$h=(P_+-P_-)/2=N\cdot1$。对真反增益 $\lambda$，记前式的积分为 $\Psi_y(\lambda)$、左侧为 $D=p-s$。指数和的比值给出精确失配
+$$
+D-\Psi_y(\lambda)=-\frac{2}{\lambda}\operatorname{artanh}(2h/P).
+$$
+无测量噪声、$r\ne t$ 且腰部估计存在时，反增益偏差的符号是 $-\operatorname{sgn}(h)\operatorname{sgn}(r-t)$。单位范数给 $P\ge\sqrt{2-4h^2}$，故当 $|h|<1/2$ 时可用这一下界代替 $P$ 来估计失配的绝对值。只用 $h$ 的界在正锚域的闭包上可取等。
+
+若测量还含四项误差 $e$，令 $E=\operatorname{osc}e+(2/\lambda)\operatorname{artanh}(2|h|/P)$，其中 $\operatorname{osc}e=\max_i e_i-\min_i e_i$。在 $0<\ell<\lambda<\Lambda$ 的标定区间，以上一段的斜率下界 $\kappa=\tfrac12|r^2-t^2|\operatorname{sech}^2(\Lambda\max(r,t))>0$ 计，若 $E<\kappa\min(\lambda-\ell,\Lambda-\lambda)$，则按腰部估计有唯一根，且 $|\widehat\lambda-\lambda|\le E/\kappa$。退化附近可以有 $h\to0$ 而估计误差固定。令 $r\downarrow t$，用两个不同的固定反增益分别生成真归一化法线和腰部方程。两组和之比趋于一，两个反增益仍相差固定值。[离腰失配、噪声界与退化算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324748842)
+
 用直接截断的 $S_H$ 反求时，钟值 $x/H$ 的主偏差是 $2J(x)/(H\log H)$，其中 $J(x)=\int_1^\infty\sin(xv)v^{-2}\,dv$，$|x|<1$。取四锚坐标与 $(e^{s/H},e^{-s/H},1,1)$ 成比例，$s>0$ 固定且充分小。两项相反的钟差使法线弦距误差达到 $1/(H\log H)$ 阶。这里使用冻结的经典黎曼猜想识别第一 Li 分母 $\rho(1-\rho)=\gamma^2+1/4$，尾积分使用正零点计数的显式界。[计数余量、统一逆界与达到截断误差阶的算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322504963)
 
 `ARGUED` 当每个连续子段都满足法线余弦乘积律，且起点和终点都在反射腰上时，路径能在体面上连续转两个直角吗？在四维旋转体的正则边界上，取三条位于正则带的 Gauss 法线球最短大圆弧。记第 $i$ 段的法线球角长为 $a_i$，并设 $0<a_i<\pi/2$。假定每个连续子段的端点内积等于各腿余弦之积。对相邻三个顶点，该规则给出 $q_{i-1}\cdot q_{i+1}=c_i c_{i+1}$。在 $q_i$ 的切面内，入射切向与出射切向的点积正比于 $c_i c_{i+1}-q_{i-1}\cdot q_{i+1}=0$。该内积规则唯一确定法线顶点的 Gram 矩阵，以起点法线 $q_0$ 和依次加入的三个单位残差方向 $e_1,e_2,e_3$ 为正交标架，可写 $q_i=c_iq_{i-1}+s_i e_i$，$c_i=\cos a_i$、$s_i=\sin a_i$。起点在腰时，首坐标轴为 $k_1 e_1+k_2 e_2+k_3 e_3$，其中 $|k|=1$。终点在腰等价于 $c_3c_2s_1k_1+c_3s_2k_2+s_3k_3=0$。法线球上两个正交切向经逆 Gauss 映射后，其内积正比于两个首坐标导数的乘积，因为子午与角向的逆尺度不同。第一折处的导数是 $c_1k_1,k_2$，第二折处是 $-s_2s_1k_1+c_2k_2,k_3$。若两乘积都为零，终点方程便迫使三个 $k_i$ 全为零。因而两条腰内法线腿可以实现一个真实直角，这样的三腿路径至少一处偏离直角。
