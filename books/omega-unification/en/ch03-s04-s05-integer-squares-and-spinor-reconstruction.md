@@ -305,15 +305,23 @@ Expansion gives unit norm and $wz=xy$. Since $XY=c<1$ and $X\ne Y$, the overlaps
 
 The three preparations use the same spectral clock and give three distinct lags. The Landau arithmetic weight in the zero cosine sum is $\Lambda(Q)/\sqrt Q$. The lag $\log16$ gives the prime-power weight $(\log2)/4$, whereas $\log23$ gives $(\log23)/\sqrt{23}$.
 
-Can the same rational preparations give lags $\log2$ or $\log3$ at unit gain? Both are excluded on $wz=xy$. The square test for $Q=2$ has $c=1/3$, and for $Q=3$ it has $c=1/2$. Write $c=1/d$, so $d$ is respectively $3$ or $2$. If a positive rational slope $X$ met the test, $u=dX$ would make $u^2+1$ and $u^2+d^2$ rational squares. It would yield the rational point
+`ARGUED` Can the same rational preparations give lags $\log2$ or $\log3$ at unit gain? Both are excluded on $wz=xy$. The square test for $Q=2$ has $c=1/3$, and for $Q=3$ it has $c=1/2$. Write $c=1/d$, so $d$ is respectively $3$ or $2$. If a positive rational slope $X$ met the test, $u=dX$ would make $u^2+1$ and $u^2+d^2$ rational squares. It would yield the rational point
 $$
 (x,y)=(u^2,u\sqrt{u^2+1}\sqrt{u^2+d^2}),\qquad y^2=x(x+1)(x+d^2).
 $$
-Both curves have rank zero and torsion order eight in Cremona’s tables. For $d=3$ substitute $x=v-3$ to obtain $y^2=v^3+v^2-24v+36$, curve [48a3](https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves/allcurves.00000-09999#L115). For $d=2$, the substitution $x=v-2$ gives $y^2=v^3-v^2-4v+4$, curve [24a1](https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves/allcurves.00000-09999#L35). In the original coordinates the point at infinity and
+`CERT` Both curves have rank zero and torsion order eight in Cremona’s tables. For $d=3$ substitute $x=v-3$ to obtain $y^2=v^3+v^2-24v+36$, curve [48a3](https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves/allcurves.00000-09999#L115). For $d=2$, the substitution $x=v-2$ gives $y^2=v^3-v^2-4v+4$, curve [24a1](https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves/allcurves.00000-09999#L35). In the original coordinates the point at infinity and
 $$
 (0,0),\quad(-1,0),\quad(-d^2,0),\quad(d,\pm d(d+1)),\quad(-d,\pm d(d-1))
 $$
 already account for all eight rational points. Their only positive $x$ is $d$, whereas $u^2$ would be a positive rational square. Neither $2$ nor $3$ is such a square. The obstruction concerns exact lags for rational initial spinors at fixed unit gain. Changing the gain, as in the shrinking-arc construction above, changes that arithmetic condition.
+
+`ARGUED` A 2-isogeny descent gives an independent check of the two table entries. The square conditions above are Euler’s concordant forms with $(M,N)=(1,4),(1,9)$. For $C:y^2=x(x^2+Ax+B)$ the isogenous curve is $C':y^2=x(x^2-2Ax+A^2-4B)$. The descent map sends a nonzero abscissa to its rational square class, the point at infinity to $[1]$, and $(0,0)$ to $[B]$. Its image $I(C)$ satisfies $2^{\mathrm{rank}\,C(\mathbb Q)}=|I(C)|\,|I(C')|/4$. Each class has a signed squarefree representative $D\mid B$. Its covering requires coprime integers $m,e$ with $n^2=Dm^4+Am^2e^2+(B/D)e^4$. [Ono on concordant forms](https://doi.org/10.4064/aa-78-2-101-123) · [Cremona on 2-isogeny descent, §2](https://johncremona.github.io/papers/d2.pdf#page=3)
+
+`ARGUED` On each original curve $B=d^2$, and the abscissas $-1,d$ generate all four possible classes $[\pm1],[\pm d]$. For $d=2$ the isogenous curve is $y^2=x(x-1)(x-9)$. Its real points have nonnegative abscissa, leaving only $D=3$ to test. This class requires $n^2=3m^4-10m^2e^2+3e^4$. If $3\mid me$, the right side is $3$ modulo $9$. If $3\nmid me$, it is $2$ modulo $3$. For $d=3$ the substitution $x=4t,\ y=8s$ takes the isogenous curve $y^2=x(x-4)(x-16)$ to $s^2=t(t-1)(t-4)$. The only remaining class $D=2$ requires $n^2=2m^4-5m^2e^2+2e^4$. The possible residues on the right modulo $8$ are $2,6,7$. Both tests rule out a square. Each dual image therefore has order one, giving rank zero for both original curves.
+
+`CERT` Both curves have good reduction at $5$ and $7$. For each $d$ and each $p=5,7$, counting square roots at $x=0,\ldots,p-1$ and adding the point at infinity gives $\#E_d(\mathbb F_p)=8$.
+
+`ARGUED` Prime-to-$p$ torsion injects under good reduction. The two counts together bound the rational torsion order by a divisor of eight, and the eight displayed points attain the bound. The geometric ratio is $Q=b/a$. Changing the spectral gain to $g$ preserves $Q$ and reports the lag $g\log Q$. For example, the same $Q=16$ preparation reports $\log2$ at $g=1/4$.
 
 ### Which rational lag ratios admit a nondegenerate preparation? {#square-ou-rational-lag-rank}
 
