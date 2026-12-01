@@ -98,9 +98,9 @@ $$
 \end{aligned}
 $$
 
-Termwise logarithmic differentiation of the product shows that the coefficient of $\epsilon$ in the first term is $4\partial_a\log\Xi(ia)=4\pi\sum_{\gamma\in\mathcal Z}m_\gamma P_a(\gamma)$. In the second term, a single zero of multiplicity $m$ contributes
+Termwise logarithmic differentiation of the product shows that the coefficient of $\epsilon$ in the first term is $4\partial_a\log\Xi(ia)=4\pi\sum_{\gamma\in\mathcal Z}m_\gamma P_a(\gamma)$. For the second term, use scale $2\epsilon$ and depth $1$. [Uniform localization of the single-zero deficit](lean:D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit.poisson_deficit_localization) gives the contribution of a zero of multiplicity $m$ to the coefficient. The [deficit integral at depth one](lean:D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit.endpoint_deficit_mass) evaluates it in closed form,
 $2P_a(\gamma)\int_{\mathbb R}[1-(u^2/(1+u^2))^m]\,du=4\pi m c_m P_a(\gamma)$
-to the coefficient. This follows by taking $t=\gamma+2\epsilon u$, using dominated convergence, and integrating by parts. For finitely many distinct ordinates the contributions add. For each pair, at least one distance from $t$ is at least half their separation. The corresponding factor's loss is $O(\epsilon^2)$, whose product with the other loss integrates to $O(\epsilon^3)$.
+by the change of variables $t=\gamma+2\epsilon u$. For finitely many distinct ordinates the contributions add. For each pair, at least one distance from $t$ is at least half their separation. The corresponding factor's loss is $O(\epsilon^2)$, whose product with the other loss integrates to $O(\epsilon^3)$.
 
 For the infinite tail, bound the product loss by the sum of the individual losses, using $1-(1-u)^m\le mu$. Poisson convolution $P_a*P_{2\epsilon}=P_{a+2\epsilon}$ bounds the tail integral divided by $\epsilon$ by $2\pi\sum_{\gamma\,\mathrm{in\ the\ tail}}m_\gamma P_{a+2\epsilon}(\gamma)$. For small $\epsilon$ a constant times the summable $m_\gamma P_a(\gamma)$ dominates each summand. We can therefore take the limit for a finite set of ordinates and then send the cutoff to infinity. Subtract the coefficients at $a=1/2$ and transfer back through Mellin–Plancherel to obtain
 
