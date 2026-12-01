@@ -245,6 +245,19 @@ uniformly over all corner angles. Suppose each raw loss has absolute error at mo
 
 The noise order is necessary for uniform distinction of right corners from fixed alternatives. With the spectrum and gain held fixed, compare a right angle and a small positive fixed cosine $d$. The leg readings agree. Dividing the difference of the direct losses by $h\log(1/h)$ gives the limit $Cg[\sqrt{2(1-d)}-\sqrt2]$. If $\epsilon\ge c h\log(1/h)$ along a subsequence for some $c>0$, choose $d>0$ small enough that this constant has magnitude below $2c$. The two angles then admit identical noisy readings on that subsequence. Under independently bounded channel errors, the right-angle resolution scale is therefore $h\log(1/h)$ for the full spectrum and $h^2$ at fixed finite bandwidth.
 
+`ARGUED` The full spectrum also admits an exactly additive clock near the cusp, before the first prime-power position. Fix centered Poisson width $\eta>0$ with normalization $Z$, and write $D(s)=1-F_\eta(s)$ and $C=\eta/(2Z)$. There are no prime-power atoms on $0<s<\log2$. Restricting the [positive-delay explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) to this open interval gives the classical differential equation
+$$
+D''(s)=-\eta^2F_\eta(s)+\frac{\eta}{Z}\left[2\cosh(s/2)-\frac{e^{-s/2}}{1-e^{-2s}}\right]=-\frac{C}{s}+O(1).
+$$
+Here $|F_\eta|\le1$ and the background term is $e^{s/2}/(2\sinh s)=1/(2s)+O(1)$. Hence $D'(s)-C\log(1/s)$ has a finite right-hand limit at zero and differs from it by $O(s)$. Integrating with $D(0)=0$ and comparing the coefficient with the zero-count cusp expansion gives $D'(s)=C[\log(1/s)+B-1]+O(s)$. Thus some $s_*$ in $(0,\log2)$ makes $D$ strictly increasing on $[0,s_*]$. The differential equation is used on positive delays, with a logarithmically divergent derivative at zero.
+
+For a known gain $g>0$, a full-spectrum loss $z=D(g\sqrt x)$ now determines the squared chord on the range $x<2$ and $g\sqrt x\le s_*$. A positive time unit $K$ fixes the continuous scale that adds exactly under orthogonal concatenation. Here it is
+$$
+H(z)=-K\log\!\left(1-\frac{(D^{-1}(z))^2}{2g^2}\right),\qquad
+H(z)\sim\frac{Kz^2}{2g^2 C^2\log^2(1/z)}\quad(z\downarrow0).
+$$
+Indeed $z\sim Cs\log(1/s)$ implies $\log(1/z)/\log(1/s)\to1$ and then $D^{-1}(z)\sim z/[C\log(1/z)]$. Differentiating at positive losses gives $H'(z)\sim Kz/[g^2C^2\log^2(1/z)]$. Thus the local slope of the calibrated clock in raw loss units tends to zero at a rate fixed by this spectral preparation.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the preceding cusp gives
