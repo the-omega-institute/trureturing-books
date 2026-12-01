@@ -98,6 +98,7 @@
     - [Rational Arc-Body States and Matched Clocks](appendix-a-rational-arc-clock-classification.md)
   - [G.11 Tangent-Plane Clocks from Two Right Triangles](appendix-a-two-shape-tangent-clocks.md)
   - [G.12 Actual Normal Time and Coherent Frame Dynamics](appendix-a-actual-normal-frame-dynamics.md)
+    - [G.12.1 Prime-Shell Calibration and Native Readings of Waist Spins](appendix-g-waist-spin-calibration.md)
 - [Appendix H Discrete Regge Gravity Stability, Four-Graviton Vertices, and Transfer-Spectrum Reflection Positivity](appendix-h.md)
   - [H.1 Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)
     - [The squared-edge inner product and the transverse traceless residue](appendix-h-regge-edge-norm.md)

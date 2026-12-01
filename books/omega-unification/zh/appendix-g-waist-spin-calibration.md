@@ -1,0 +1,85 @@
+# G.12.1 腰面自旋的素数壳标定与原生门读数
+
+## 能否从一批随机输入读出同一个末端夹角？
+
+取另一对能对齐端点且总长相同的球腰路线，沿共同法向比较自旋。一次转弯与两次转弯的单位自旋分别为 $(745+144i)/\sqrt{575761}$、$(756+65i)/\sqrt{575761}$。记任一路的单位自旋为 $e^{i\alpha}$。给定奇素数 $p$，从约分后分母恰为 $p$ 的有理单位四元数中均匀抽一个 $x$。先用路线自旋左乘 $x$，再施加同一已登记的原生双侧门。在同一末态上取两个探针 $(1,1,1,1)/2,(1,-1,1,1)/2$ 的内积平方之积，其期望记为 $M$。[两条球腰路线的标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322491856)
+
+壳的四阶偏差为 $\delta_p=\mathbb E\sum_i x_i^4-1/2$。调和四元 theta 级数与权六新形式 $\eta(2z)^{12}=\sum_{n\ge1}a_n e^{2\pi inz}$ 给出 $\delta_p=(a_p^2-p^5-p^4)/(2p^5(p+1))$。例如 $p=3$ 的壳有 96 个点，直接求和得 $\delta_3=-5/54$。按坐标独立换号消去奇次单项式，再枚举门的两个地址，可得 $M=1/16+(\delta_p/16)\sigma\sin(4\alpha)$。64 个门中，32 个给 $\sigma=0$，另有 16 个给 $+1$、16 个给 $-1$。这些系数来自有理四次式的手算与有限枚举。[四阶矩与门地址的复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322986093)
+
+一次标定已经给出 $Y=\sin(4\alpha)$。若已知相位来自固定的有理平方半径，单看 $Y$ 能否稳定恢复 $X=\cos(4\alpha)$？固定 $N\in\mathbb Q_{>0}$，写 $a,b\in\mathbb Q$、$a^2+b^2=N$，取 $X+iY=(a+ib)^4/N^2$。前述两条路径的整数分子满足 $N=575761$。记 $E_N$ 为这个相位壳可达的全部 $Y$ 值。
+
+::: {.theorem #thm-ou-shell-single-calibration title="单标定的精确解码与镜像极限" lean="D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell.mirror_sequence D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell.inverse_discontinuous"}
+每个壳点都有 $X\ne0$，而且存在同一壳上的有理点列，其读数趋于 $Y$、水平分量趋于 $-X$。存在函数 $f:\mathbb R\to\mathbb R$，使壳上所有相位满足 $f(Y)=X$。每个这样的精确解码器在 $E_N$ 的每一点相对于 $E_N$ 都不连续。
+:::
+
+::: proof
+相同的纵坐标只允许单位圆上两种水平坐标 $X,-X$。若两个同壳有理相位给出镜像，则两个未取四次方的有理相位的乘积经 $N$ 归一化后，有一个有理坐标的平方为 $1/2$，与 $\sqrt2$ 的无理性矛盾。因而每个可达读数决定唯一水平分量。取趋于 $\pi/4$ 的有理 Cayley 旋转作用于 $a-ib$。所得壳点的归一化四次相位趋于 $-X+iY$，而 $X\ne0$，这就排除了相对连续性。
+:::
+
+在给正号的门上，已知 $\delta_p\ne0$ 时，首次读数给出 $\sin(4\alpha)$。若装置还能重放相对自旋 $e^{i\beta}=(180+19i)/181$，第二次读数给出 $\sin(4\alpha+4\beta)$。由 $\sin(4\beta)=438293520/1073283121\ne0$ 可解出 $\cos(4\alpha)$。对两路恢复的单位向量 $v=(\cos4\alpha,\sin4\alpha)$ 作保真比较，$(1+v_1\cdot v_2)/2=(32039/32761)^2$。这也就是沿同一条横向参考线直接量得的末端线平方保真度。[相位标定的有理反演](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7323116393) · [横向参考线的直接计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322331470)
+
+离开共同法向的复平面后，可以把四条坐标轴当作探针一起运输。对单位四元数 $q$，令 $T(q)=\sum_{e\in\{1,i,j,k\}}(qe)^{\otimes4}$。原始四阶张量抹去了每条轴的符号和四轴的次序。一次额外的已知右乘标定能消除多少歧义？
+
+::: {.theorem #thm-ou-waist-quaternion-quartic-frame title="四阶标架的距离与双标定" lean="D5/S3/Geometry/UnitQuaternions/QuaternionQuarticFrame.quartic_frame_law"}
+给定单位四元数 $q,r$，记 $s=\bar q r$，$P(s)=\sum_{j=0}^{3}s_j^4$，$h=2-2\max_j|s_j|$，$k=2-2|s_0|$，$t=s_0^2$。单次测量的平方距离 $A=\|T(q)-T(r)\|_F^2=8(1-P(s))$ 满足 $6h\le A\le16h$。两张量相等当且仅当 $s\in\{\pm1,\pm i,\pm j,\pm k\}$。取 $u=(1+2i+2j)/3$，令 $B=A+\|T(qu)-T(ru)\|_F^2$。则
+$$
+B=8\bigl(2-P(s)-P(\bar u s u)\bigr),\qquad
+\frac89(1-t)(1+35t)\le B\le16(1-t^2)-\frac{16}{3}(1-t)^2 .
+$$
+此外 $\tfrac49k\le B\le32k$，且 $B=0$ 当且仅当 $r=\pm q$。
+:::
+
+::: proof
+每副正交标架的张量范数平方为 $4$。交叉项是两副标架内积的四次方之和，等于 $4P(s)$，因为相对旋转的四列是 $s$ 坐标的带符号置换。这给出单次距离与八个可混淆的符号轴。第二次标定把相对四元数换成 $\bar u s u$。上式的下界对 $t<1$ 严格为正，故只有中心的两个符号还能给出相同的两次读数。
+:::
+
+对上面的两枚平面自旋，代入得 $s=(180-19i)/181$，从而单次张量距离 $\sqrt A=13680/32761$。这是张量的 Frobenius 距离，与前段的末端线保真度使用不同的读数。[有理路径与张量计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324282167)
+
+在相对旋子 $s=(180-19i)/181$ 的这组路线中，未知探针朝向还能用三个四阶矩设置来处理。分别在 $p=3,7,23$ 的本原整壳上均匀取样，三壳权重为 $754236511551/17682836251648$、$385935635950571/1060970175098880$、$629780348455249/1060970175098880$。先形成并共同标定 Hopf 指针 $(X,W)$，两路逐样本保留 $X$，横向分量分别为 $W$ 和 $s^2 W$。此后施加原生双侧门 $(h,k)$，同一探针 $n$ 的拉回为 $\bar h n k$。记 $P_{abc}(n)$ 为三地址 $a,b,c$ 中最大的四阶标量矩绝对差。四分之一转对称性消去方向权重为一、二、三的各项，余下的横向矩为 $\mathbb E W^4=-175392442826/3574557718839$。[三壳的物理标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7325190559)
+
+::: {.theorem #thm-ou-three-native-quartic-margin title="共同未知方向下的最优三门四阶余量" lean="D5/S3/Geometry/UnitQuaternions/NativeQuarticMargin.triple_margin D5/S3/Geometry/UnitQuaternions/NativeQuarticMargin.pair_blind"}
+令 $Q=\|n\|^2$，$g_0=535423030043077792576800/1046952471862851297731608003$。任意三地址都有某个非零实方向使 $P_{abc}(n)\le g_0 Q^2$。对所有实方向均有 $P_{abc}(n)\ge g_0Q^2$，当且仅当三地址的横向线性式类别按四分之一转等价后是 $\{-x+iz,-y,-x-iz\}$ 或 $\{-x+iy,-z,-x-iy\}$，其中 $n=(x,y,z)$。达到界限的无序地址组三元组共有 $256$ 个。任意两地址都有一个非零整数方向，使两个四阶差值同时为零。
+:::
+
+::: proof
+两个获胜类别族都含一对共轭方向和一根轴；对应的四次式给出对所有方向的齐次下界。其余类别组三元组各有一个给出严格上界的整数方向。两族各有 $4\cdot8\cdot4$ 种地址选择。对两地址，四次式的一个线性零因子各给出一个整系数平面；两个过原点的平面有非零整数公共方向。完整证明已经过 Lean 内核检查。
+:::
+
+## 固定相对旋子时的配对次序差
+
+现在固定相对旋子 $s=(180-19i)/181$，看每个地址在同一输入上的两次序差。从八个实部为正的 Hurwitz 半单位中选取左右门旋子 $h,k$，下文以 $g=(h,k)$ 表示地址。令 $G_g(x)=hx\bar k$、$H(x)=xi\bar x$，以 $C_g(x)=\|H(G_g(x))-G_g(H(x))\|^2$ 表示两次序输出的平方弦长。[两路线的共同输入与读数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7326479938)
+
+::: {.theorem #thm-ou-paired-hopf-native-support title="单地址次序差的精确闭区间" lean="D5/S3/Geometry/UnitQuaternions/PairedHopfSupport.paired_range"}
+对固定地址，$D_g(x)=C_g(sx)-C_g(x)$ 在单位自旋 $x$ 上的全部取值恰为闭区间 $[-b_g,b_g]$。写 $a=\bar k h$，则 $b_g=(76/181)\sqrt{a_j^2+a_k^2}$。半宽 $0,76/(181\sqrt2),76/181$ 的地址数依次是 $16,32,16$。
+:::
+
+::: proof
+令 $t=\bar i\bar k i k$。酉乘法保持弦长，故 $D_g(x)=-2\langle\bar s a s-a,xt\bar x\rangle$。第一项的长度是 $(38/181)\sqrt{a_j^2+a_k^2}$，后一个纯单位指针随 $x$ 遍历整个二球面。标量投影取到区间两端及其间每个值。分类两个门旋子的轴向与符号给出三个重数。
+:::
+
+在同一对路线、同一输入和固定的相对旋子 $s=(180-19i)/181$ 下，还可以反推输入自旋。选取四个分别读取两个列向量之两个坐标的地址，保留每项次序差的符号。撤去共同尺度 $76/181$ 和已知的正交行标架后，读数给出输入自旋 $q$ 的旋转在 $j,k$ 平面上的子矩阵 $B$。因此恢复精度取决于从这个平面块能区分哪些自旋。[四地址的物理读数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7326720251)
+
+::: {.theorem #thm-ou-paired-square-plane-block title="平面旋转块的符号歧义与逆误差" lean="D5/S3/Geometry/UnitQuaternions/PairedComplexSquareInverse.plane_block_law"}
+写 $q=a+bi+cj+dk$，令 $z=a+bi$、$w=c+di$。从平面块可读出
+$$
+z^2=\tfrac12[B_{11}+B_{22}+i(B_{21}-B_{12})],\qquad
+w^2=\tfrac12[B_{11}-B_{22}+i(B_{21}+B_{12})].
+$$
+两个右端 $Z,W$ 可实现当且仅当 $|Z|+|W|=1$。原像由两个独立的平方根符号决定，通常有四个自旋，任一分量为零时有两个。对两个自旋，分别选取两分量的最短符号弦长，取平方和的平方根为商距离 $d$，令 $\Delta=\|B-B'\|_F$。全局有 $d^2\le\Delta\le 2\sqrt2\,d$，逆估计的最优 Hölder 指数为 $1/2$。若两个自旋的两个复分量模长均至少为 $m$，其中 $0<m\le1/\sqrt2$，则 $d\le\Delta/(2m)$，且此系数可达。
+:::
+
+::: proof
+代入 $qj\bar q$ 和 $qk\bar q$ 的平面坐标即得两条平方公式。每个平方只留下一个独立的符号选择。又有 $\Delta^2=2(|z^2-z'^2|^2+|w^2-w'^2|^2)$。要估计第一项，把 $|z^2-z'^2|$ 写成 $|z-z'|\,|z+z'|$，第二项同理。在内区，两个因子中较大的至少为 $\sqrt2\,m$。取共同的 $z=\sqrt{1-m^2}$，令另一分量依次为 $m,im$，即可达到内区界。令 $m$ 趋向零，这组例子也给出全局逆估计的指数限制。[平面块的反演与误差计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7326781850)
+:::
+
+## 从原生门读数恢复相对旋转
+
+在次序实验中，对两个次序使用相同输入，将两次的有符号输出相减。记相对旋子为 $s=s_0+u$，门方向为 $\alpha=\operatorname{Im}(\bar k h)$，转动后的指针为 $p$，并记 $R=\operatorname{Ad}_{\bar s}$。配对差为 $D=-2p^\mathsf{T}(R-I)\alpha$，可达半宽为 $b_g=4|u\times\alpha|$。取 $h_0=(1+i+j+k)/2$，共同输入 $1,h_0,\bar h_0$ 将地址指针转至一组正交单位基。因此三次配对差的平方和等于 $b_g^2$。[三种标定制备](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327355737)
+
+要估计轴张量 $uu^\mathsf{T}$，按门方向的实际长度使用平方半宽 $q_g=b_g^2/16$。三个坐标轴各测一次，四个体对角方向各测两次。设另一个旋子的虚部为 $v$，置 $H=uu^\mathsf{T}-vv^\mathsf{T}$。将 $q_g(u)-q_g(v)=|\alpha|^2\operatorname{tr}H-\alpha^\mathsf{T}H\alpha$ 按这十一次观测展开，得
+$$
+\mathbb E(\Delta q_g)^2=\frac{\|H\|_F^2+3(\operatorname{tr}H)^2}{11}.
+$$
+对每单位 $\|H\|_F^2$，最小平方分离度为 $1/11$，转角相同而轴向不同的非平凡旋子可达到此值。任取分配，若轴向与对角的总权重为 $a,d$，分别用三种无迹对角差及三种坐标剪切矩阵取平均，即得这一最小值至多为 $\min(a/3,d/8)\le1/11$。等号要求 $a=3/11,d=8/11$，故十一次是达到最优值的最小等权预算；逐项读取三种输入时共需三十三个配对差。[平方半宽的最优测量分配](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327535687)
+
+保留符号时，两个整行就决定 $R$。在前两行各读三个坐标轴，第三行由前两行的有向叉积给出。在指针限于三个坐标方向的固定实验中，五种标量设置无法分辨全部旋转。将各行按设置数递减排列，第二行至多两种、第三行至多一种。取第二行垂直于本行的测试方向，第三行垂直于自身的测试方向及第二行，再补成正定向标架。同时翻转这两行，所有读数均相同。若 $P$ 为两行的投影，两个不同旋转 $R,S$ 满足 $\|P(R-S)\|_F^2/\|R-S\|_F^2\in[1/2,1]$，因为 $(R-S)(R-S)^\mathsf T$ 是相对转轴正交补上投影的标量倍数。两端均可取到，故按 Frobenius 距离衡量，已标定两行读数的最坏反演因子为 $\sqrt2$。相应旋子仍有整体符号歧义。[有符号原生门的测量设计](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327640147)

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "93394d06a301dd998426a4ae852714d756ead3f8",
-  "pinned_at": "2026-12-01T22:13:58Z",
+  "commit": "f2ebbefe0c7e304b04e4efc5ae71eb56e5677a85",
+  "pinned_at": "2026-12-01T23:07:36Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14132,6 +14132,71 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/NativeQuarticMargin.pair_blind": {
+      "module": "D5/S3/Geometry/UnitQuaternions/NativeQuarticMargin",
+      "name": "D5.S3.Geometry.UnitQuaternions.NativeQuarticMargin.pair_blind",
+      "kind": "theorem",
+      "statement_id": "sha256:f3727ac218c16c70b66fdafe5f935e4c4b0efb6126710225868664aa385d2e35",
+      "line": 515,
+      "signature": "theorem pair_blind (a b : Gate) : ∃ v : Triple ℤ, 0 < mass v ∧ score a (v.1,v.2.1,v.2.2) = 0 ∧ score b (v.1,v.2.1,v.2.2) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/NativeQuarticMargin.triple_margin": {
+      "module": "D5/S3/Geometry/UnitQuaternions/NativeQuarticMargin",
+      "name": "D5.S3.Geometry.UnitQuaternions.NativeQuarticMargin.triple_margin",
+      "kind": "theorem",
+      "statement_id": "sha256:f3727ac218c16c70b66fdafe5f935e4c4b0efb6126710225868664aa385d2e35",
+      "line": 502,
+      "signature": "theorem triple_margin (a b c : Gate) : ((∀ n : Triple ℝ, margin*(mass n)^2 ≤ calibrated a b c n) ↔ wins (formClass a) (formClass b) (formClass c)=true) ∧ (∃ n : Triple ℝ, 0<mass n ∧ calibrated a b c n ≤ margin*(mass n)^2) ∧ Fintype.card OptimalSchedules=256",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PairedComplexSquareInverse.plane_block_law": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PairedComplexSquareInverse",
+      "name": "D5.S3.Geometry.UnitQuaternions.PairedComplexSquareInverse.plane_block_law",
+      "kind": "theorem",
+      "statement_id": "sha256:40df37e13a31dfdf77fee1d5eb4d39e13ea7abfb8ee1a5c0d7ba01ac1aaef7e8",
+      "line": 313,
+      "signature": "theorem plane_block_law (q r : Spin) : BlockLaw q r (block r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PairedHopfSupport.paired_range": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PairedHopfSupport",
+      "name": "D5.S3.Geometry.UnitQuaternions.PairedHopfSupport.paired_range",
+      "kind": "theorem",
+      "statement_id": "sha256:95df0b2e9cd6a9166d9e03a64e1ed098561d0595df17c3761f454a4958ae1450",
+      "line": 236,
+      "signature": "theorem paired_range : (∀ (g : Gate) (d : ℝ), (∀ x : Spin, paired g x = -2*dot (normal g) (pointer g x : Q)) ∧ ((∃ x : Spin, paired g x = d) ↔ d^2 ≤ (76/181)^2*((widthCode g:ℝ)/16))) ∧ (∀ g : Gate, widthCode g=0 ∨ widthCode g=8 ∨ widthCode g=16) ∧ (Finset.univ.filter (fun g : Gate => widthCode g=0)).card=16 ∧ (Finset.univ.filter (fun g : Gate => widthCode g=8)).card=32 ∧ (Finset.univ.filter (fun g : Gate => widthCode g=16)).card=16",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/QuaternionQuarticFrame.quartic_frame_law": {
+      "module": "D5/S3/Geometry/UnitQuaternions/QuaternionQuarticFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.QuaternionQuarticFrame.quartic_frame_law",
+      "kind": "theorem",
+      "statement_id": "sha256:50b29167a9c57aeb833f61f181621fc40f98f660674696ead131223f6587abc4",
+      "line": 350,
+      "signature": "theorem quartic_frame_law (q r : Spin) : FrameLaw q r (profile r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.equal_setting_gap": {
       "module": "D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap",
       "name": "D5.S3.Geometry.WrappedGyroscope.CayleySharedLegGap.equal_setting_gap",
@@ -14152,6 +14217,32 @@
       "statement_id": "sha256:5e41ae46a9e548db85c0f00ced7ebd87fb9e5e40233b21ec82c75861aef62b0d",
       "line": 56,
       "signature": "theorem shared_leg_criterion (a b c : ℚ) (same : Bool) (ha : 0<a) (ha' : a≤1) (hb : 0<b) (hc : c≠0) : outerEndpoint a b c-twoEndpoint a b c same = -cayleySin c*(cayleyCos a*cayleySin b+(if same then 1 else -1)*cayleySin a) ∧ middleEndpoint a b c-twoEndpoint a b c same = -(cayleyCos b+(if same then 1 else -1))*cayleySin a*cayleySin c ∧ middleEndpoint a b c ≠ twoEndpoint a b c same ∧ (outerEndpoint a b c=twoEndpoint a b c same ↔ same=false ∧ cayleySin a=cayleyCos a*cayleySin b) ∧ (outerEndpoint a b c=twoEndpoint a b c same → AreaOneTriangle)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell.inverse_discontinuous": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell",
+      "name": "D5.S3.Geometry.WrappedGyroscope.SingleCalibrationShell.inverse_discontinuous",
+      "kind": "theorem",
+      "statement_id": "sha256:b018e35012d6c1a35501421f3161b5b441612348bcb8c4d908098c33342636c0",
+      "line": 150,
+      "signature": "theorem inverse_discontinuous (N : ℚ) (hN : 0<N) : (∃ f : ℝ → ℝ, Decodes N f) ∧ ∀ (f : ℝ → ℝ), Decodes N f → ∀ a b : ℚ, a^2+b^2=N → ¬ ContinuousWithinAt f (shellReadings N) (measured N a b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell.mirror_sequence": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell",
+      "name": "D5.S3.Geometry.WrappedGyroscope.SingleCalibrationShell.mirror_sequence",
+      "kind": "theorem",
+      "statement_id": "sha256:b018e35012d6c1a35501421f3161b5b441612348bcb8c4d908098c33342636c0",
+      "line": 98,
+      "signature": "theorem mirror_sequence (N a b : ℚ) (hN : 0 < N) (hab : a^2+b^2=N) : horizontal N a b ≠ 0 ∧ ∃ A B : ℕ → ℚ, (∀ k, (A k)^2 + (B k)^2=N) ∧ Tendsto (fun k => (measured N (A k) (B k):ℝ)) atTop (𝓝 (measured N a b:ℝ)) ∧ Tendsto (fun k => (horizontal N (A k) (B k):ℝ)) atTop (𝓝 (-(horizontal N a b:ℝ)))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
