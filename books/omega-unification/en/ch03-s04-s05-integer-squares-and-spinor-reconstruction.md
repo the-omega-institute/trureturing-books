@@ -329,7 +329,7 @@ already account for all eight rational points. Their only positive $x$ is $d$, w
 
 ### Which rational lag ratios admit a nondegenerate preparation? {#square-ou-rational-lag-rank}
 
-Fix a rational $Q>1$ and unit gain on the two native conjugation routes with $wz=xy$. Put $c=(Q-1)/(Q+1)$ and $E_c:y^2=x(x+1)(x+c^2)$. A rational preparation with positive leg lengths realizes $\log Q$ exactly if and only if $E_c$ has positive rank over $\mathbb Q$. In that case infinitely many unordered slope pairs give the lag.
+`ARGUED` Fix a rational $Q>1$ and unit gain on the two native conjugation routes with $wz=xy$. Put $c=(Q-1)/(Q+1)$ and $E_c:y^2=x(x+1)(x+c^2)$. A rational preparation with positive leg lengths realizes $\log Q$ exactly if and only if $E_c$ has positive rank over $\mathbb Q$. In that case infinitely many unordered slope pairs give the lag.
 
 The [square test for the two junctions](#square-ou-rational-clock-ratios) sends a qualifying slope $X$ to the point $(X^2,X\sqrt{X^2+1}\sqrt{X^2+c^2})$. A rational point $P$ on $E_c$ with finite abscissa $x$ is twice a rational point exactly when $x,x+1,x+c^2$ are all rational squares. In particular the point from the slope is a rational double. This is the [halving criterion of Bekker and Zarhin, Theorem 2.1](https://arxiv.org/abs/1702.02255).
 
@@ -341,7 +341,7 @@ The point $(c,c(1+c))$ thus doubles to $(0,0)$ and has order four. The three rat
 
 Conversely, take a rational point $R$ of infinite order. For $n=1,2,\ldots$, each $2nR$ satisfies the three square conditions and has infinite order. Its abscissa is positive, since zero gives a point of order two, and it differs from $c$, where both points have order four. Its positive square root is an admissible slope $X$. At most two curve points share an abscissa, and swapping $X$ and $c/X$ identifies at most two slopes. Thus infinitely many distinct preparations remain even after forgetting that ordering.
 
-How much freedom remains in the endpoint clock when a rational $Q$ is realizable? Choose an infinite-order rational point $R$ on $E_c$ and prepare the consecutive even multiples $2R,4R,\ldots,2NR$. Their endpoint times are dense in $[\log Q,\infty)$. More precisely, the fraction in any fixed time interval tends to the mass of that interval for the density below.
+`ARGUED` How much freedom remains in the endpoint clock when a rational $Q$ is realizable? Let $a,b$ be the leg cosines and write $T=-\log(ab)$ for the total endpoint clock time. Choose an infinite-order rational point $R$ on $E_c$ and prepare the consecutive even multiples $2R,4R,\ldots,2NR$. Their endpoint times are dense in $[\log Q,\infty)$. More precisely, the fraction in any fixed time interval tends to the mass of that interval for the density below.
 
 The real identity component is a circle group. The point $2R$ lies in it and has infinite order, so its consecutive multiples become uniformly distributed with respect to the circle’s normalized invariant measure. The finite points on this component have $x\ge0$. On the two sheets $y=\pm\sqrt{x(x+1)(x+c^2)}$ the invariant length is $|dx/(2y)|$. Consequently the abscissa has limiting density $1/[I_c\sqrt{x(x+1)(x+c^2)}]$ for $x>0$, where $I_c$ is the integral of $1/\sqrt{x(x+1)(x+c^2)}$ over the positive half-line. For the circle group description see [Husemöller, *Elliptic Curves*, Chapter 1](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Husemoller.pdf#page=43).
 
@@ -352,7 +352,9 @@ $$
 $$
 It is positive throughout this interval. In the limiting distribution the fraction within $\eta$ of the lower boundary is asymptotic to $2\sqrt\eta/(I_c\sqrt c)$ as $\eta\downarrow0$. The fraction above $L$ is asymptotic to $4e^{-L/2}/(I_c\sqrt{1-c^2})$ as $L\to\infty$. These fractions describe the specified deterministic sequence of rational preparations, taking the catalogue length $N$ to infinity first. Every preparation preserves the same junction lag and the same relative phase on each common zero draw.
 
-The same rational sequence also predicts a transport reading. On the unit round sphere, close each right route by the reversed direct short arc. Measure the magnitude $E$ of the rotation from Levi-Civita transport in the plane tangent to its great two-sphere. With leg cosines $a,b$, the [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives $\tan(E/2)=\sqrt{(1-a)(1-b)/[(1+a)(1+b)]}$. Writing $v=\log Q$, $a=e^{-(T+v)/2}$ and $b=e^{-(T-v)/2}$ therefore gives
+`MODEL` On the unit round sphere, close each right route by the reversed direct short arc. Suppose the instrument measures the magnitude $E$ of the Levi-Civita rotation in the plane tangent to its great two-sphere.
+
+`ARGUED` For the same rational sequence, with leg cosines $a,b$, the [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives $\tan(E/2)=\sqrt{(1-a)(1-b)/[(1+a)(1+b)]}$. Writing $v=\log Q$, $a=e^{-(T+v)/2}$ and $b=e^{-(T-v)/2}$ therefore gives
 $$
 \cos E=\frac{a+b}{1+ab}=\frac{\cosh(v/2)}{\cosh(T/2)}.
 $$
@@ -365,7 +367,7 @@ $$
 $$
 At the lower end $E^2\sim c(T-v)$ since $\tanh(v/2)=c$. At the upper end $\pi/2-E\sim 2\cosh(v/2)e^{-T/2}$. Substitution in the two clock proportions gives the displayed constants. Thus equal, small angle windows at the two ends collect limiting proportions in the ratio $1/c$ while the junction lag stays fixed.
 
-The exact exclusions for $Q_0=2,3$ leave a question for a finite-height experiment. Can rational preparations approach the corresponding prime reading while the gain stays at one? Take the rational circle slope $X=3/4$ and set $Y_*=(Q_0-1)/[X(Q_0+1)]$, which gives $4/9$ and $2/3$ respectively. The half-angle parameter $t_*=Y_*/(1+\sqrt{1+Y_*^2})$ is $(\sqrt{97}-9)/4$ or $(\sqrt{13}-3)/2$. For its positive continued-fraction convergents $p_j/q_j=t_j$, put
+`ARGUED` The exact exclusions for $Q_0=2,3$ leave a question for a finite-height experiment. Can rational preparations approach the corresponding prime reading while the gain stays at one? Take the rational circle slope $X=3/4$ and set $Y_*=(Q_0-1)/[X(Q_0+1)]$, which gives $4/9$ and $2/3$ respectively. The half-angle parameter $t_*=Y_*/(1+\sqrt{1+Y_*^2})$ is $(\sqrt{97}-9)/4$ or $(\sqrt{13}-3)/2$. For its positive continued-fraction convergents $p_j/q_j=t_j$, put
 $$
 Y_j=\frac{2t_j}{1-t_j^2},\qquad r_j=\frac{1+XY_j}{1-XY_j},\qquad e_j=\log r_j-\log Q_0.
 $$
@@ -503,7 +505,7 @@ Addresses $\{1,6\}$ attain the bound for $1\le G\le\sqrt{U/T}$, and $\{3,22\}$ a
 
 `ARGUED` Every common-gain prediction segment now acquires the same box $[\log h_0,\log h_1]^S$. Its difference with itself is the centred box of radius $\log J$ in $\ell^\infty$. Thus two prediction sets originally at distance $d$ are now at distance $\max(0,d-\log J)$. To attain this distance, take an original closest pair and cancel as much of each coordinate difference as the box permits. For the optimal two addresses at $Q=13$, all eight candidates are uniformly identifiable exactly when $2\varepsilon+\log J<2\rho_2(G)$. Equality admits a common report, including exact log-coordinate readout at the critical gain ratio.
 
-`CERT` For known common gain ($G=1$), the critical $J$ is $466427/452446$, about $1.03090$. For $G\ge\sqrt{U/T}$ it falls to $\sqrt T\approx1.02333$. At either endpoint a pair of preparations can produce identical converted coordinates through admissible channel gains alone. These ratios concern relative gain variations among the measured addresses. The absolute accuracy of the common gain enters through $G$.
+`CERT` For known common gain ($G=1$), the critical $J$ is $466427/452446$, about $1.03090$. For $G\ge\sqrt{U/T}$ it falls to $\sqrt T\approx1.02333$. At each critical ratio two preparations admit the same converted coordinates with zero readout error. For the wide-interval threshold the two candidate explanations can use different admissible common gains, each shared across its own addresses. These ratios concern relative gain variations among the measured addresses. The absolute accuracy of the common gain enters through $G$.
 
 `ARGUED` Two native returns also give a direct measurement of the common gain. On the same principal phase interval write $u_n=\arccos(F_n)/\gamma_1=g b_n$. Choose a pair with all three left signs reversed and all three right signs fixed, such as addresses $1,30$. The bilinear terms have opposite signs at every unit spinor, giving $b_1+b_{30}=5/4$. Thus $\hat g=4(u_1+u_{30})/5$. If each measured $u$ has absolute error at most $\eta$, the worst possible gain error for this estimator is exactly $8\eta/5$, attained by errors of the same sign.
 
@@ -511,7 +513,9 @@ Addresses $\{1,6\}$ attain the bound for $1\le G\le\sqrt{U/T}$, and $\{3,22\}$ a
 
 `ARGUED` Complementary addresses belong to the same pairing class and leave the same twofold ambiguities. Add an address from another class, for example $5$ alongside $1,30$. With exact readings one can now recover the gain and identify the eight candidates from the normalized returns at $1,5$. This three-address design provides a gain formula linear in the converted readings and valid throughout the unit spinor sphere.
 
-`MODEL` At $Q=13$ an instrument that chooses its next address after seeing the preceding reading needs three measurements in the worst case to attain the full catalogue threshold $\rho=196185/1623602$. Each query uses a fresh identically prepared copy and has known absolute error bound $\delta<\rho$. Number the eight candidates from $0$ to $7$ in lexicographic order on $(h,s,t)$, taking $+1$ before $-1$ in each position, with $wz=hxy$.
+`MODEL` Each query uses a fresh identically prepared copy with known absolute error bound $\delta$. The instrument may choose the next address from previously observed returns. The [address-pairing criterion](#square-ou-eight-native-address-pairings) describes which pairs suffice for exact readings.
+
+`CERT` At $Q=13$, three adaptive queries suffice for every $0\le\delta<\rho=196185/1623602$ and are necessary in the worst case over this range. Number the eight candidates from $0$ to $7$ in lexicographic order on $(h,s,t)$, taking $+1$ before $-1$ in each position, with $wz=hxy$.
 
 `CERT` First query address $2$ and retain candidates whose predicted intervals contain the reading. The survivors lie within one of $\{0,6\},\{2,4\},\{1,3,5,7\}$. For either pair address $13$ separates its members. For the four-element set, query address $5$. Its survivors lie within $\{1,5\}$ or $\{3,7\}$, and address $7$ separates either pair.
 

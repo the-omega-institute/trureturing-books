@@ -491,6 +491,57 @@ $$
 
 这里假定平坦时钟没有暗计数，且每次保持同一固定尺度。该尺度的对数因子来自完整零点谱，而球面常数来自正交标架的取样。
 
+## 抹去高度标签后，哪一阶矩还能辨路？ {#ou-clock-untagged-octave-even-moments}
+
+`MODEL` 取一个正零点高度 $\gamma\in[T,2T)$，按解析重数抽样。在临界线输入下，以 $x=T/\gamma$ 表示归一化尺度。零点计数给出极限倍频程密度 $x^{-2}$，支撑为 $[1/2,1]$。固定 $\kappa>0$，令短腿为 $b=\kappa\gamma/(\gamma^2+1/4)$，长腿为 $3b$。直达弧长为 $\arccos(\cos(3b)\cos b)$。乘 $T/\kappa$ 后，两腿的和与差在整段倍频程上一致趋于 $4x,2x$，直达弧一致趋于 $y=\sqrt{10}\,x$。以下矩方程使用这些极限半径。两次正交的边际符号各自公平，符号间的相关性可以依赖高度，故折行半径以概率 $t(x)$ 取 $4x$，以其余概率取 $2x$。读数只保留 $y$。[临界线输入](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [倍频程模型与低阶矩](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301964333)
+
+`ARGUED` 要让第 $2j$ 阶矩相同，折行所选的外半径必须满足
+
+$$
+\int_{1/2}^1 x^{2j-2}t(x)\,dx
+=\frac{10^j-2^{2j}}{4^{2j}-2^{2j}}\int_{1/2}^1x^{2j-2}\,dx.
+$$
+
+在固定二阶矩之后，可以先确定其余两项矩能够取到的全部范围。记 $I=[1/2,1]$，$M_k(t)=\int_I x^kt(x)\,dx$。
+
+::: {.theorem #ou-clock-octave-selector-region title="选择函数的精确矩域" lean="D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments.octave_selector_moments"}
+对任意实数 $q,z$，存在 $t:\mathbb R\to\mathbb R$ 关于限制在 $I$ 上的勒贝格测度几乎处处强可测、几乎处处满足 $0\le t\le1$，且
+
+$$
+(M_0(t),M_2(t),M_4(t))=(1/4,7q/24,31z/160),
+$$
+
+当且仅当 $19/56\le q\le37/56$ 且 $L(q)\le z\le1-L(1-q)$，其中 $L(q)=(15680q^2+280q-1)/8928$。
+:::
+
+对上面的两路，目标点是 $(q,z)=(7/20,13/56)$。在这一横坐标上，下、上界分别为 $1121/4960$ 与 $1179/4960$，故目标点严格在两条曲线之间。
+
+即使控制器只知道 $x$ 是否小于某个阈值，也能同时匹配二、四、六阶矩。令 $F_k(v)=(v^{k-1}-2^{1-k})/(1-2^{1-k})$，并取 $v$ 为 $7(8v^3+12v^2+14v+15)/(31(2v+3))=25/14$ 在 $(1/2,1)$ 内的根。写 $J=F_2(v)-F_4(v)$，在 $x\le v$ 处取 $t=1/2+3(1-F_2(v))/(20J)$，其余处取 $t=1/2-3F_2(v)/(20J)$。数值上 $v\approx0.74870921$，两概率约为 $0.96935790$ 和 $0.03546393$。按两段积分即可核对三项矩。这个阈值比特记录抽到的 $x$ 落在阈值的哪一侧。六个素数相位的符号虽然给出 64 个原生地址，但只用地址选取外半径时，地址与高度的相关性还受相位律约束。[阈值比特](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302269847) · [六素数地址](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302168787)
+
+现在允许编码器在给定 $x$ 时以概率 $t(x)$ 发送比特 $1$。这里 $t$ 可以是任意可容许的可测函数，几乎处处取值于 $[0,1]$，单阈值编码是其中一种选择。以二阶矩的归一化权重积分，发送 $1$ 的质量为 $m=2M_0(t)$。写 $\ell=m/2$，令
+$$
+Q_-(m)=\tfrac87[(1/2+\ell)^3-1/8],\qquad Q_+(m)=\tfrac87[1-(1-\ell)^3],
+$$
+并置 $v=7q/(12m)-\ell^2/12$ 和 $B(m,q)=(160/31)\ell(v^2+\ell^2v/2+\ell^4/80)$。以 $\mathcal R_m$ 表示满足 $Q_-(m)\le q\le Q_+(m)$ 及 $B(m,q)\le z\le 1-B(1-m,1-q)$ 的所有 $(q,z)$。
+
+::: {.theorem #ou-clock-octave-variable-region title="指定选择质量的矩域" lean="D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments.octave_selector_variable_moments"}
+给定 $0<m<1$ 和任意实数 $q,z$，存在可容许选择器 $t$ 使 $(M_0(t),M_2(t),M_4(t))=(m/2,7q/24,31z/160)$，当且仅当 $(q,z)\in\mathcal R_m$。
+:::
+
+令比特以概率 $\eta$ 独立翻转，收到 $0,1$ 后分别以概率 $p_0,p_1$ 选择外半径。此时读数函数是 $D(u)=p_0+(p_1-p_0)[\eta+(1-2\eta)u]$。给定质量 $m$，使基准读数等于 $1/2$ 时的最大斜率为 $w_m=[2(\max(m,1-m)+\eta/(1-2\eta))]^{-1}$。
+
+::: {.theorem #ou-clock-octave-bit-flip-decoder title="有翻转误差时的解码判据" lean="D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments.noisy_octave_decoder"}
+设 $0\le\eta<1/2$，$X,Y$ 为任意实数。存在可容许选择器 $t$ 及 $0\le p_0\le p_1\le1$，使 $D$ 在 $2M_0(t),24M_2(t)/7,160M_4(t)/31$ 的值依次为 $1/2,1/2+X,1/2+Y$，当且仅当存在 $0<m<1$ 使 $(m+X/w_m,m+Y/w_m)\in\mathcal R_m$。
+:::
+
+两路可同时匹配二、四、六阶矩。加入八阶矩后，同一多项式读数的期望对两路有严格间隔。取
+
+$$
+W(y)=-\frac{25y^2}{1728}+\frac{4921y^4}{1244160}-\frac{35y^6}{82944}+\frac{y^8}{65280}.
+$$
+
+将两路均值相减，选择器 $t$ 的系数恰为 $P(x)=(x^2-4/9)(x^2-9/16)(x^2-25/36)$。由于 $0\le t\le1$，$\int Pt\ge\int\min(P,0)=-23815/13934592$，积分区间均为 $[1/2,1]$。若四项偶数矩都匹配，代入前式会给出 $\int Pt=-157871/84602880$。所以折行的 $W$ 均值比直达至少大 $61973/394813440$。取 $t=\mathbf 1_{\{P<0\}}$ 即达到此读数的下界。这个常数属于极限倍频程。正、负部分的积分在有限倍频程中趋于各自的极限，因此充分高的倍频程也保有正间隔。[八阶分离多项式与精确积分](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302057968)
+
 ## 方差校准下一段与两段带符号弧时的分辨 {#ou-signed-orthogonal-noise-boundary}
 
 `ARGUED` 沿用[一段与两次正交读数](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-native-gates)的共同恒速标定。设两腿的归一化长度为 $\ell_1,\ell_2>0$，记 $A=\ell_1+\ell_2$、$D=|\ell_1-\ell_2|$、$S=A^2$、$\Delta=A^2-D^2=4\ell_1\ell_2$。短弧尺度为 $\epsilon$ 时，一段读数公平取 $\pm\epsilon A$。两次正交读数在共同换号下对称，其绝对值以概率 $1-q$ 取 $\epsilon A$，以概率 $q$ 取 $\epsilon D$，其中 $q$ 为两次结果异号的概率。仪器加独立高斯噪声，方差为 $1+\delta\epsilon^2$，$\delta\in[-c,c]$ 未知。两种假设各自在所有允许校准上满足同一目标误判率。
