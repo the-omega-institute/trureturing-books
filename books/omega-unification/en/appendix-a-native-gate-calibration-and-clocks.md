@@ -28,6 +28,92 @@ $$
 
 If two words close, each unit axis maps to itself up to sign. Their inner product is $-1/3$, so its invariance forces the two signs to agree. Two positive signs give the identity rotation. Two negative signs give a half-turn about the common normal. For the first two axes take the normal $(0,1,-1)/\sqrt2$. The formula above gives return distance $\sqrt2$ on the third circuit at every unit input for this half-turn. If all three words close, the three independent axes must carry the same sign. Taking all signs negative would give determinant $-1$, so $R$ is the identity and $u=\pm1$. All gates then act as originally calibrated. Any two distinct body diagonals admit the half-turn just described, making three tests minimal within this family of four-gate commutators. The conclusion assumes the same left multiplication throughout the negative component and a full signed return reading.
 
+<a id="ou-native-cycle-rh-loss"></a>
+
+## RH mean comparison for the finite native cycle
+
+One resettable native input already compares identity with the native conjugation cycle. Does the actual-zero response preserve a positive mean gap, and how much variance does finite-ensemble loss control? The following is a `written deduction / ARGUED`. Use [the response $R_Q$ in the main text](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock), with its full normalization, $Q\ge4096$ including $Q=\infty$, and all secant slopes in $[c,3c]$, where $c=gA_2/(2d^2MS)>0$. Signed zero occurrences, with multiplicity, follow the full Poisson law. Scores outside the cutoff are zero and the denominator remains the full-spectrum $MS$, without conditioning on the cutoff.
+
+Classical RH is a proved input: Levent Alpöge's [frozen theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) puts the actual nontrivial zeros on real part $1/2$, with official axiom record `{Classical.choice, Quot.sound, propext}`. The main text's explicit formula, background, and cutoff estimates provide the secant interface used here. The finite-group and variance deductions below add no Lean verification or strict Omega `axioms=[]` record. Rational preparation nodes do not make the spectral probabilities or $R_Q$ means rational.
+
+### Endpoint loss for both preparations and all equality cases
+
+The [six-direction joint law](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#ch38-native-cycle-finite-loss) uses $H_i(q)=qi\bar q$ and $C(q)=u q\bar u$, $u=(1+i+j+k)/2$. Uniform twelve-projective-state and uniform sixty-four-address preparation are different laws. Put $p=1/3$ or $1/2$, respectively. The scalar $x=H_i(q)\cdot i$ has masses $p/2,1-p,p/2$ at $-1,0,1$. The pair $(x,x(Cq))$ has mass $p/4$ at each of the four endpoint pairs $(\pm1,\pm1)$ and remaining mass $1-p$ at $(0,0)$.
+
+First take any real function $R$ with finite values at these three points. Set
+
+$$
+s=R(0)-R(-1),\quad t=R(1)-R(0),\quad
+\Delta=s+t,\quad h=t-s.
+$$
+
+After subtracting $R(0)$, the readings are $-s,0,t$, with mean $ph/2$ and second moment $p(s^2+t^2)/2$. Only the two opposite-sign endpoint pairs contribute to the loss, so
+
+$$
+D_p^2=\frac{p\Delta^2}{2},\qquad
+V_p=\frac{p\Delta^2}{4}+\frac{p(1-p)h^2}{4}
+=\frac{D_p^2}{2}+\frac{p(1-p)h^2}{4}.
+$$
+
+Thus twelve points give $D_{12}^2=\Delta^2/6$ and $V_{12}=\Delta^2/12+h^2/18$; sixty-four addresses give $D_{64}^2=\Delta^2/4$ and $V_{64}=\Delta^2/8+h^2/16$. Without secant restrictions, $D_p=0$ exactly when $R(1)=R(-1)$, and $V_p=0$ exactly when all three values agree. These statements do not control values between the nodes. If $\Delta=0$ but $h\ne0$, variance is still positive.
+
+Suppose every secant slope of $R$ on $[-1,1]$ lies in $[a,b]$, with $0<a\le b$. Then $s,t\in[a,b]$ and
+
+$$
+\frac{|t-s|}{t+s}\le\frac{b-a}{b+a},\qquad
+\frac12D_p^2\le V_p\le
+\left[\frac12+\frac{1-p}{2}\left(\frac{b-a}{b+a}\right)^2\right]D_p^2.
+$$
+
+The lower bound is equality exactly when $s=t$. For $a<b$, the upper bound is equality exactly when $(s,t)=(a,b)$ or $(b,a)$. For necessity, on $t\ge s$ the ratio $(t-s)/(t+s)$ increases with $t$ and decreases with $s$; the other half is symmetric. When an endpoint secant attains $a$, the function $R(x)-ax$ is nondecreasing with equal endpoints on that half-interval and hence constant throughout it. Apply the same argument to $bx-R(x)$ for an attained upper slope. Thus upper equality means precisely that $R$ is affine on the two half-intervals with slopes $a,b$ in either order. The loss range is $a\sqrt{2p}\le D_p\le b\sqrt{2p}$, with endpoint equality precisely when $R$ is affine on all of $[-1,1]$ with slope $a$ or $b$, respectively. If $a=b$, the whole class consists of affine functions of that slope, and both variance constants equal $1/2$.
+
+For the actual $R=R_Q$, take $a=c,b=3c$ to obtain
+
+$$
+\begin{aligned}
+&2c\le\Delta_Q\le6c,\\
+&\frac12D_{12}^2\le V_{12}\le\frac7{12}D_{12}^2,
+\qquad c\sqrt{2/3}\le D_{12}\le3c\sqrt{2/3},\\
+&\frac12D_{64}^2\le V_{64}\le\frac9{16}D_{64}^2,
+\qquad c\le D_{64}\le3c.
+\end{aligned}
+$$
+
+Every constant is sharp for the stated secant class: a continuous piecewise affine function with slopes $c,3c$ on the two halves attains each upper variance bound, and constant slope $c$ or $3c$ attains the loss endpoints. For the actual analytic response $R_Q$ we use the bounds without asserting attainment of these class extrema or treating it as a band-limited affine function. At the boundary $a=0<b$, the variance upper bound still holds for $D_p>0$; monotonicity makes $D_p=0$ force constancy on the interval. If $a=b=0$, both quantities vanish and their ratio is undefined.
+
+### A conservative rational gain without a zero table
+
+The main text normalizes with $L=\log2$, $g=\log(3/2)/16$, $d=6g$, $Y=16\pi/L$, $A_2=L/\sqrt2$, and $M=1/4+2Y^2+8/d^2$. The full-spectrum mass identity is $S=2+\gamma_{\rm E}-\log(4\pi)$; see [the Poisson mass in the same chapter](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery), where the letter $M$ denotes the present $S$. Only elementary strict bounds are needed below.
+
+In $\log((1+z)/(1-z))=2\sum_{n\ge0}z^{2n+1}/(2n+1)$, substitute $z=1/5,1/3$ to get $\log(3/2)>2/5$ and $L>2/3$. The integral $\int_1^{3/2}dt/t<1/2$ supplies the upper bound. Together with $\sqrt2<3/2$ and $\pi<22/7$, these give
+
+$$
+\frac1{40}<g<\frac1{32},\qquad
+A_2>\frac49,\qquad Y<\frac{528}{7}<76,
+\qquad M<\frac14+2\cdot76^2+\frac{3200}{9}
+=\frac{428681}{36}<12000.
+$$
+
+Positive full-spectrum mass gives $S>0$. Comparing harmonic sums with their integrals gives $\gamma_{\rm E}<1$; $e<3$ and $\pi>3$ give $e^2<9<4\pi$, hence $\log(4\pi)>2$ and $S<1$. Therefore
+
+$$
+c=\frac{A_2}{72gMS}
+>\frac{4/9}{72(1/32)12000}
+=\frac1{60750}>c_*:=\frac1{100000}.
+$$
+
+This conservative rational bound uses the full normalization and is uniform for $Q\ge4096$. It follows from the main text's secant constant, which already includes the cutoff error. It is not an instrument precision obtained by executing spectral sampling.
+
+### The strict error boundary at one fixed input
+
+`MODEL` Retain preparation labels, or reset to known input $q=i$ before each report, using one oriented reference axis and the same score law. Identity and $C$ have ideal scalar inputs $+1,-1$, candidate means $R_Q(1),R_Q(-1)$, and distance $\Delta_Q\ge2c$. Closed absolute-error balls of radius $\varepsilon$ around the two candidate means are disjoint exactly when $2\varepsilon<\Delta_Q$; at equality they share their midpoint. Thus $\varepsilon<c$ is a uniform sharp sufficient radius over the secant class, while $\varepsilon<c_*$ is a conservative choice requiring no zero table. This error is the radius of each candidate mean report. If a difference of two reports is used, its error must instead be added by the triangle inequality.
+
+For mean vectors retaining all preparation labels, use $\|z\|_{2,\mu}^2=\sum_q\mu(q)z_q^2$. The candidate distance is $D_{12}$ or $D_{64}$ above, so the exact conditions for equal-radius candidate balls are $\varepsilon<\Delta_Q/(2\sqrt6)$ and $\varepsilon<\Delta_Q/4$, respectively. Uniform sufficient conditions are $\varepsilon<c/\sqrt6$ and $\varepsilon<c/2$, with boundaries attained by an affine response of slope $c$ and midpoint reports. These are candidate-ball conditions, distinct from a protocol comparing zero residual with nonzero residual.
+
+Input calibration has a separate budget. If each candidate's actual scalar input differs from its ideal input by at most $\eta\in[0,1]$, the actual input stays in $[-2,2]$. If additional score-mean error is at most $\epsilon\ge0$, the $3c$-Lipschitz bound gives total radius at most $\epsilon+3c\eta$. A sufficient budget at the fixed input is $\epsilon+3c\eta<c$; the more conservative $\epsilon+3c\eta<c_*$ also suffices. For vectors, bound the additional error in the same weighted RMS norm and control input error at every label; replace the right side by $c/\sqrt6$ or $c/2$, respectively. This is a sufficient budget, not the exact input-error limit of the particular $R_Q$.
+
+Both uniform twelve-point and uniform sixty-four-address preparation are preserved by $C$. For any common output readout kernel, erasing preparation labels gives exactly the same full output law under identity and $C$. Positive ensemble loss therefore does not imply discrimination from unlabelled pooled samples. The two candidate mean reports at fixed $q=i$ already consume the existing mean-report contract, with no new twelve- or sixty-four-setting sampling schedule. Actual preparation, reset, frame, signed lag control, score law, and achieved errors still require model or experimental premises. The mathematical gap does not establish continuum gravitational dynamics or physical unification.
+
 ## Finite-precision return tests
 
 `ARGUED` How tightly do three finite-precision return readings constrain a frame already calibrated near its reference? Suppose an independent calibration places the principal angle of $R$ in $\beta\in[0,\pi/2]$. Write $E$ for the largest signed spinor chord residual on the three circuits above. Over all rotations with this fixed angle,
@@ -388,6 +474,35 @@ $$
 Their exponent vectors are $(3,3,-3),(2,4,-2),(1,5,-2),(3,4,-2)$. The phases for primes $2,3,5$ are respectively $Q_3/Q_1,\ Q_2Q_3/Q_1^2,\ Q_1^2/(Q_0Q_2)$. The exponents in each expression sum to zero, canceling the shared offset. The three circle distances are bounded respectively by $2\epsilon,4\epsilon,4\epsilon$.
 
 The worst local amplification factor $4$ is the smallest possible under these constraints. For a replay enumerate all $5985$ four-element subsets of the $21$ closed exponent vectors above. Subtract the first selected row from the others. Retain the subsets whose difference determinant has magnitude $1$, exactly those allowing globally unique recovery for arbitrary independent unit phases and a common offset. For each row $r$ of the integer inverse the exponents on the four raw readings are $(-\sum r_j,r)$. Take the sum of their absolute values, then the maximum over the three rows. Four subsets attain the minimum $4$. For sufficiently small independent angular errors the signs of a worst row realize this local amplification.
+
+### Endpoint tangents and frame transport on routes with identical clock readings {#ou-transverse-route-transport}
+
+On the unit rotor sphere $S^3\subset\mathbb R^4$, let the leg lengths be $0<a_i<\pi/2$ and put $s_i=\cos a_i$. Assume that on every contiguous subpath the endpoint inner product equals the product of the leg cosines. First compare endpoint tangents on routes of equal length. Then compare a three-leg route with its first two legs merged to compute the rotation of a full frame.
+
+Under the same cosine product rule, routes with one and two right turns can share endpoints, length, and clock readings. Take $0<b<\pi/4$ and set $x=2\arctan(\sin 2b)$ and $a=x/2+b$. Use leg angles $(a,a)$ and $(x,b,b)$. Both angular lengths are $x+2b$. The identity $1-\cos x=\sin x\sin 2b$ gives $\cos^2a=\cos x\cos^2 b$, so the endpoint inner products agree as well. Rotate the routes into the same pair of endpoints. In the [static product spacetime](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport), let them travel at a common constant speed with changes of direction allowed at the joins. They then arrive together and accumulate the same proper time.
+
+Take the outgoing unit tangent $v$ at the start and the forward unit tangent $w$ on arrival. Project both onto the orthogonal complement of the plane spanned by the endpoints. Its orientation comes from the starting point $q_0$ and the direct unit tangent $n$ toward the endpoint. Read the signed area $D=\det(q_0,n,v,w)$. For endpoint angle $d$, substitute $n=(q_m-\cos d\,q_0)/\sin d$ and expand $v,w$ along their first and last legs to obtain
+
+$$
+D=-\frac{\det(q_0,q_m,q_1,q_{m-1})}{\sin d\,\sin a_1\,\sin a_m}.
+$$
+
+For two legs, both inner entries of the determinant refer to the same corner and $D=0$. For three legs, the successive orthogonal residuals give the numerator magnitude $\sin a_1\sin a_2\sin a_3$. Thus $|D|=\sin a_2/\sin d$ recovers the middle leg. A common orientation-preserving rotation preserves $D$, and a common reflection changes its sign. The experiment measures one tangent at each endpoint and reports a single scalar. For $\cos b=24/25$ and $\sin b=7/25$, the three-leg reading has $|D|\approx0.32514$. Absolute reporting errors below $|D|/2$ on both routes guarantee separation. At that threshold the midpoint is a possible report for either route.
+
+For the frame measurement the original vertices are $q_0,q_1,q_2,q_3$ and the merged route follows $q_0,q_2,q_3$. Put $t=\arccos(s_1s_2)$ and $d=\arccos(s_1s_2s_3)$.
+
+`ARGUED` To recover directional information lost by the endpoint and total clock, start both routes with the same tangent frame at $q_0$. Along each route with successive vertices $v_0=q_0,\ldots,v_m=q_3$, transport this frame forward along each short arc and return directly along the short arc from $q_3$ to $q_0$. Writing $P_{uv}$ for Levi–Civita parallel transport from $u$ to $v$ along the short arc of the unit sphere, the resulting rotation is $F=P_{v_m v_0}\circ P_{v_{m-1}v_m}\circ\cdots\circ P_{v_0v_1}$. Let $n$ denote the initial unit tangent of $q_0q_3$. Choose orthonormal transverse vectors $e,f$ with $e\times f=n$. Take two readings with the input and analyzer exchanged, and halve their difference.
+
+$$
+\chi=\tfrac12(\langle f,Fe\rangle-\langle e,Ff\rangle)
+=\frac{\det(q_0,q_1,q_2,q_3)}{2\sin d}.
+$$
+
+A single turn rotates in a triangular tangent plane containing $n$, so its $\chi$ vanishes. For the three-leg route, split the rotation into two triangular rotations along $q_0q_2$. A right triangle on the unit sphere with legs $A,B$ has spherical excess $H$ with $\tan(H/2)=\sin A\sin B/[(1+\cos A)(1+\cos B)]$. At $q_0$, choose a positive frame $(E_1,E_2,E_3)$ with $E_1$ pointing toward $q_2$ and with the $E_2$ component of $q_1$ negative. Set $\sigma=\operatorname{sgn}\det(q_0,q_1,q_2,q_3)$. The two rotations act successively about $E_3$ and $-\sigma E_2$, with excesses from legs $(a_1,a_2)$ and $(t,a_3)$. Multiply the vector part of their rotor product by twice its scalar part and project onto $n=(s_3\sin t\,E_1+\sigma\sin a_3\,E_3)/\sin d$. This gives $\chi=\sigma\sin a_1\sin a_2\sin a_3/(2\sin d)$. The product of the three perpendicular residual lengths is the absolute determinant.
+
+With fixed ordered leg lengths, the sign of $\chi$ distinguishes the two mirror classes under common orientation-preserving isometries. Allowing a common reflection merges these classes, while $|\chi|$ still distinguishes the two turn counts. For a fixed endpoint reference direction, $F\mapsto\chi$ has gain exactly one in operator norm, and recovering the determinant has gain $2\sin d$. If each route's scalar reading has error at most $\eta$, the two error intervals are disjoint exactly when $2\eta<|\chi|$. For equal legs of length $a$ shrinking to zero, the gap is $a^2/(2\sqrt3)+o(a^2)$. For instance, if each leg has cosine $3/5$, choosing positive orientation for the three successive perpendicular residuals gives $\sin d\,\chi=32/125$. A single turn gives zero.
+
+[Endpoint tangent calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299256624) · [Frame transport calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299254770)
 
 ## Rational cubature at one native clock time {#ou-app-exact-native-prefix-cubature}
 
