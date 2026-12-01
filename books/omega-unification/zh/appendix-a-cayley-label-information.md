@@ -293,6 +293,18 @@ $$
 
 在任一有界闭高度区间上，连续单射的联合映射在其像上有连续逆。若高度无界，取 $x=mT_1$。把 $0\le j\le Q^2$ 对应的 $jT_1/T_2$ 与 $jT_1/T_3$ 的小数部分组成的点放入 $Q^2$ 个等分方格。由抽屉原理，存在 $1\le m\le Q^2$ 使 $f_{T_i}(x)\le T_i/Q$（$i=2,3$），且 $f_{T_1}(x)=0$。随着 $Q$ 增大，这样的 $m$ 必无界，因为正的 $mT_1$ 不会是 $T_2$ 的整数倍。因此任意远的高度仍可能给出任意接近高度零的联合读数。
 
+### 在有界高度范围内，三路折叠读数需要多高精度？ {#ou-folded-height-stability}
+
+沿用[在同一份制备上联合读取三路纵坐标](#ou-corner-folded-height-gains)的模型。固定高度单位，取周期 $T_1=1$、$T_2=\sqrt2$、$T_3=\sqrt3$，记 $f_T(x)=\operatorname{dist}(x,T\mathbb Z)$。假定对每一路折叠高度的报告，绝对误差均至多为 $\varepsilon$。若同一组三个报告值与两个高度 $0\le x\le y\le H$ 都相容，则有
+$$
+16H\varepsilon+16\varepsilon^2<1\quad\Longrightarrow\quad y-x\le2\varepsilon.
+$$
+在这个精度范围内，两个候选的精确读数在三路中的最大差值恰好等于 $y-x$。
+
+令 $r=\max_i|f_{T_i}(y)-f_{T_i}(x)|\le2\varepsilon$。每个折叠映射均为 1-Lipschitz，故 $r\le y-x$。对单个周期，读数之差的绝对值等于 $\min\{f_T(y-x),f_T(y+x)\}$。这是因为取 $x,y$ 模周期并允许反射后的两个代表于 $[0,T/2]$，其距离既不超过两者之和，也不超过 $T$ 减去此和。若 $y-x>r$，三路中至少有两路以相同的符号取得此最小值。于是存在同一个 $z\in\{y-x,y+x\}$，它与整倍数 $b=mT_i$ 和 $c=nT_j$ 都相距至多 $r$。由 $z>r$ 知这两个整倍数都为正。它们的平方是两个不同的整数，而 $|b-c|\le2r$ 且 $b+c\le4H+2r$。因此 $1\le|b^2-c^2|\le8Hr+4r^2$，与精度条件矛盾。
+
+当 $H$ 增大时，对任意高度成立的误差容限，其首项系数 $1/16$ 已经最优。取 $M+N\sqrt2=(3+2\sqrt2)^k$，其中 $k\ge1$，置 $s=(M+N\sqrt2)/2$，并令 $x=(s-\sqrt3)/2$、$y=(s+\sqrt3)/2$、$H=y$。两高度之差恒为 $\sqrt3$，在第三路上恰好相差一个周期，读数相同。由 $M^2-2N^2=1$ 知，两高度之和 $s$ 在第一、二路都与某个整周期相距 $1/[2(M+N\sqrt2)]$，故 $\limsup Hr\le1/8$。对这对分开的高度，下界 $1\le8Hr+4r^2$ 又给出 $Hr\to1/8$。取每路两读数的中点，误差 $r/2$ 就与这两个高度都相容，且 $H r/2\to1/16$。一致误差界适用于 $[0,H]$ 中的每个零点高度。上述最优性是针对仪器可接收任意实高度的情形。
+
 ### 独立扫描两路增益可以还原哪些零点标签？ {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` 在原生直角回路的换序实验中，设仪器可以在保持各自转轴时，对两个回路的标定角各乘以一个已知增益，并在两种次序下复用同一对有符号零点纵坐标 $(\Gamma_1,\Gamma_2)$。将平均提升亏量除以上一节算出的正几何因子，当两路的有效角尺度为 $h,k$ 时，读数为 $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$，其中 $X_h(x)=1-\cos(hx)$。单通道标定给出 $D_j(h)=\mathbb E X_h(\Gamma_j)$。[谱增益换序亏量](#ou-native-spectral-order-deficit) · [两个原生直角回路的次序](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
