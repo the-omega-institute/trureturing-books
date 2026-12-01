@@ -757,7 +757,9 @@ $$
 
 对平滑素数幂地址律 $\mu_X$，以 $U_X(r)=(1+\eta_X\chi_4(r))/8$ 为参照，其中 $\eta_X=W_{\chi_4}/W_0$ 是奇偶特征的期望。两律的奇偶质量相同，$U_X$ 在每个奇偶类内均匀。用三个不同纯登记时，有 $D_P(\mu_X,U_X)\le\operatorname{TV}(\mu_X,U_X)\le3D_P(\mu_X,U_X)$。Parseval 等式与柯西–施瓦茨不等式还给出 $\operatorname{TV}(\mu_X,U_X)\le\bigl(\sum_{\chi\notin\{1,\chi_4\}}|\mathbb E_{\mu_X}\chi|^2\bigr)^{1/2}/2$，其中求和只含模 $16$ 的六个剩余特征。[固定奇偶质量的锐界与参照律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7315081797)
 
-**奇偶质量只能近似配平时的反演。** 对同一对地址律，令 $D$ 为所用设计的最大报告总变差，$t=|T|/D$（当 $D>0$）。三个纯登记的固定 $t$ 锐倍数为 $3+2t$，三个等权配对的固定 $t$ 锐倍数为 $\max\{4-t/2,3+t\}$。后一式来自两个反演列的符号展开。对每一对符号向量，截断后的方形贡献与剩余菱形贡献给出一条关于 $t$ 的直线，逐一比较即可得到折线。两种设计的固定 $t$ 倍数在 $t=2/5$ 相等。若只知 $0\le t\le\tau\le1$，纯登记与等权配对的锐倍数分别是 $3+2\tau$ 和 $4$。每行至多使用两个登记且各自选权时，最优倍数仍是两者的较小值，交点为 $\tau=1/2$。对各行可独立选权重的全部设计，最优倍数的下界为 $\max\{3,(5+3\tau)/2\}$。这些界使用各设计自己的 $D$。两点支撑的证明在同一报告尺度上比较两个端点。若 $C_1\ge5$，反向符号下界给出 $3+2\tau$。其余两点支撑由 $C_0\ge4$ 覆盖。行约化逐项保持这两个下界，因而全概率族只需再比较约化后的三组三点支撑。 [两点支撑的锐界与其余支撑](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7318346244)[精确折线、权重比较与复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7317962620)
+**奇偶质量只能近似配平时的反演。** 对同一对地址律，令 $D$ 为所用设计的最大报告总变差，$t=|T|/D$（当 $D>0$）。三个纯登记的固定 $t$ 锐倍数为 $3+2t$，三个等权配对的固定 $t$ 锐倍数为 $\max\{4-t/2,3+t\}$。后一式由两个反演列的符号展开得到。每对符号向量给出一条关于 $t$ 的直线，其两项来自截断方形和剩余菱形。两种设计的固定 $t$ 倍数在 $t=2/5$ 相等。[固定比例的精确折线](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7317962620)
+
+若只知 $0\le t\le\tau\le1$，所有三行登记概率可独立选择时的最优倍数恰为 $\min\{3+2\tau,4\}$。在 $\tau\le1/2$ 时三个纯登记达到该值，在 $\tau\ge1/2$ 时三个等权配对达到该值。下界比较前面的两个端点。若 $C_1\ge5$，同一符号列在反演立方体上的正反支撑值之和给出 $3+2\tau$。若 $C_0\ge4$，奇偶配平的输入已给出 $4$。行约化保留两个端点的下界。对剩下的三个相异三点支撑，有理数证书覆盖全部 $14,574$ 个闭终端单元，每个单元至少满足一个端点下界。[全概率族的证明与复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7319226084)
 
 若平滑素数幂参照使用估计 $\widehat\eta\in[-1,1]$，记 $\Delta=|\eta_X-\widehat\eta|/2$，$\mathcal E_6$ 为前述六项特征期望的欧氏范数。对三个纯登记，以 $D$ 表示相对于这个估计参照的最大报告总变差，则
 
