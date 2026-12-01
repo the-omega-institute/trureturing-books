@@ -14,6 +14,8 @@ $$
 
 Applying the four gates to the quaternion basis checks the product. For every unit input, the signed AXIOM-Ω score against the expected endpoint falls short of $1$ by $301/20402$. Repeating the mixed circuit $N$ times produces endpoint chord error $2|\sin(N\arccos(9900/10201)/2)|$. This mixed circuit supplies a calibration measurement independent of the table of two-to-one identities.
 
+<a id="ou-protocol-four-body-diagonals"></a>
+
 `ARGUED` Suppose every gate in the negative component has been recalibrated by the same left multiplication $W(q)=uq$ for a unit quaternion $u$. How many mixed circuits of this type determine whether the frame changes any gate action? For a unit body diagonal $n$, set $A=(1+\sqrt3\,n)/2$ and $B=uA\bar u$. In execution order choose the left and right factor pairs $(\bar A,A),(\bar A,\bar A),(A,\bar A),(A,A)$. The gate components alternate negative, positive, negative, positive. After recalibration the right factors still cancel, and the circuit acts by left multiplication by $K=ABA^{-1}B^{-1}$. Write $R(n)=un\bar u$. For any specified signed unit input the chord distance from the final spinor to the initial one is
 
 $$
@@ -150,6 +152,8 @@ For rotation axis $a$ and tested diagonal $n$, Rodrigues' formula gives $n\cdot 
 
 Let $\widehat E$ be the largest of the three reported residuals. If each reported residual has absolute measurement error at most $\delta$, then every true residual is at most $e=\widehat E+\delta$. For exact measurements take $\delta=0$. When $e\le\sqrt2$, the small-angle prior gives $\beta\le\arccos((\sqrt{9-4e^2}-1)/2)$. Its first-order term at small error is $\sqrt{2/3}\,e$. Large angles can reverse the axes. Rotating through $\pi$ about the omitted fourth body diagonal, for example, gives $n\cdot Rn=-7/9$ on all three tested lines and hence $E=2\sqrt2/3$. Using the small-angle inversion on this reading would underestimate the actual rotation.
 
+<a id="ou-native-bilateral-conjugation-example"></a>
+
 `CERT` A bilateral frame $W(q)=uq\bar v$ on the negative component can make all three circuits appear to close on the same input. Take $u=i,v=j$ and keep the original calibration on the positive component. Multiplying the addressed gates gives net left and right factors $(j,j),(-j,-j),(j,j)$ for the three circuits in order. Each acts on every input by conjugation $q\mapsto jq\bar j$. On the ordered basis $1,i,j,k$ the outputs are $1,-i,j,-k$. Testing the two preparations $1,j$ passes every circuit. Adding input $i$ gives chord distance $2$ on each return.
 
 `ARGUED` For arbitrary unit $u,v$ it suffices to test each circuit on three real-linearly independent signed unit inputs. A circuit is an orientation-preserving orthogonal transformation of real four-space. If it fixes three independent inputs, it must also act by the positive sign on their one-dimensional orthogonal complement. Hence the circuit is the identity. Let $K_L,K_R$ be its net left and right factors. Evaluation at $1$ gives $K_L=K_R$. The common factor must commute with every input, so it is $\pm1$.
@@ -239,6 +243,8 @@ $$
 $$
 
 The lower envelope is a concave quadratic in $t$ and takes the value $2/3$ at $t=2$. At $e=\sqrt{2/3}$ a half-turn about a body diagonal attains this root mean square. Thus at the threshold the readings admit a large frame rotation that respects the original gate composition identities. Attributing the chords to a single left frame is the calibration assumption in this inversion.
+
+<a id="ou-native-four-word-bilateral-bound"></a>
 
 `ARGUED` If both frames change, readings on different inputs can prevent cancellation between the two sides. For each of the four words above, measure return chords on the four signed spinors of a real orthonormal basis. Let $D$ be the root mean square of all $16$ chords. The fixed left and right frames have spatial angles $\beta_L,\beta_R\in[0,\pi]$ and act only on the negative component as above. If $D<\sqrt{2/3}$, then for $i=L,R$,
 
@@ -773,7 +779,7 @@ There is an explicit recovery step. Wherever $Xf$ or $Yf$ is nonzero, choose tha
 
 ## Calibration on real spinor rays
 
-Three calibrated rays suffice to test the bilateral frame. [Preparation, stability and replay](appendix-a-hopf-fiber-clocks.md#ou-fiber-real-spinor-ray-calibration)
+Three calibrated rays test the bilateral frame shared by the negative component on the four prescribed mixed commutator circuits. [Preparation, stability and replay](appendix-a-hopf-fiber-clocks.md#ou-fiber-real-spinor-ray-calibration)
 
 ## Approximating a fiber phase with native words under Hopf observation {#ou-native-word-hopf-phase-approximation}
 
