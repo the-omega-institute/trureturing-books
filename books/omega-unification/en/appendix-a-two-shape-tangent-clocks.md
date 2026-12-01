@@ -491,6 +491,57 @@ $$
 
 This calculation assumes a fixed scale on every trial and zero dark counts for the flat clock. The logarithmic factor comes from the full zero spectrum, and the spherical constant comes from sampling the orthogonal frame.
 
+## Which moment distinguishes the routes when the height label is erased? {#ou-clock-untagged-octave-even-moments}
+
+`MODEL` Sample a positive zero ordinate $\gamma\in[T,2T)$ with analytic multiplicity. Under the critical-line input, write $x=T/\gamma$ for the normalized scale. Zero counting gives the limiting octave density $x^{-2}$ on $[1/2,1]$. Take legs in the ratio $3:1$. With the angular clock calibration used here the direct route has scaled radius $y=\sqrt{10}\,x$. Each of the two orthogonal steps has a fair marginal sign. Their dependence may vary with height, so the broken route selects $4x$ with probability $t(x)$ and $2x$ otherwise. Only $y$ is retained in the report. [Critical-line input](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Octave model and low moments](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301964333)
+
+`ARGUED` To match moment $2j$, the selector for the outer radius must satisfy
+
+$$
+\int_{1/2}^1 x^{2j-2}t(x)\,dx
+=\frac{10^j-2^{2j}}{4^{2j}-2^{2j}}\int_{1/2}^1x^{2j-2}\,dx.
+$$
+
+After fixing the second route moment we can describe the whole region for the next two moments. Write $I=[1/2,1]$ and $M_k(t)=\int_I x^kt(x)\,dx$.
+
+::: {.theorem #ou-clock-octave-selector-region title="The exact selector moment region" lean="D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments.octave_selector_moments"}
+For every pair of real numbers $q,z$, there is a function $t:\mathbb R\to\mathbb R$, almost everywhere strongly measurable for Lebesgue measure restricted to $I$, with $0\le t\le1$ almost everywhere for that measure and
+
+$$
+(M_0(t),M_2(t),M_4(t))=(1/4,7q/24,31z/160),
+$$
+
+if and only if $19/56\le q\le37/56$ and $L(q)\le z\le1-L(1-q)$, where $L(q)=(15680q^2+280q-1)/8928$.
+:::
+
+For the two routes above the target is $(q,z)=(7/20,13/56)$. The bounds at this abscissa are $1121/4960$ and $1179/4960$, so the target lies strictly between the two curves.
+
+A controller given a single height threshold bit can match moments two, four and six simultaneously. Let $F_k(v)=(v^{k-1}-2^{1-k})/(1-2^{1-k})$, and choose the root of $7(8v^3+12v^2+14v+15)/(31(2v+3))=25/14$ in $(1/2,1)$. Put $J=F_2(v)-F_4(v)$. Take $t=1/2+3(1-F_2(v))/(20J)$ on $x\le v$ and $t=1/2-3F_2(v)/(20J)$ elsewhere. The cutoff is approximately $0.74870921$ and the two probabilities are approximately $0.96935790$ and $0.03546393$. Integration over the two intervals verifies all three moments. The threshold bit reports the realized height bin. The signs of six prime phases give 64 native addresses, whose association with height is constrained by the phase law when an address alone controls the choice. [Height threshold](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302269847) · [Six-prime addresses](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302168787)
+
+When the controller's height bit can flip, one must choose both the encoder mass and the two output probabilities. For an admissible selector as above write $m=2M_0(t)$ and $\ell=m/2$. Set
+$$
+Q_-(m)=\tfrac87[(1/2+\ell)^3-1/8],\qquad Q_+(m)=\tfrac87[1-(1-\ell)^3],
+$$
+and put $v=7q/(12m)-\ell^2/12$ and $B(m,q)=(160/31)\ell(v^2+\ell^2v/2+\ell^4/80)$. Let $\mathcal R_m$ contain exactly the points $(q,z)$ satisfying $Q_-(m)\le q\le Q_+(m)$ and $B(m,q)\le z\le 1-B(1-m,1-q)$.
+
+::: {.theorem #ou-clock-octave-variable-region title="Moment region at a prescribed selector mass" lean="D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments.octave_selector_variable_moments"}
+For $0<m<1$ and any real $q,z$, there exists an admissible selector $t$ satisfying $(M_0(t),M_2(t),M_4(t))=(m/2,7q/24,31z/160)$ if and only if $(q,z)\in\mathcal R_m$.
+:::
+
+Suppose the bit flips independently with probability $\eta$. On receiving $0$ or $1$, the decoder chooses the outer radius with probability $p_0$ or $p_1$, respectively. The readout function is then $D(u)=p_0+(p_1-p_0)[\eta+(1-2\eta)u]$. At mass $m$ the maximum slope compatible with a baseline reading of $1/2$ is $w_m=[2(\max(m,1-m)+\eta/(1-2\eta))]^{-1}$.
+
+::: {.theorem #ou-clock-octave-bit-flip-decoder title="Decoder criterion for a flipped height bit" lean="D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments.noisy_octave_decoder"}
+Let $0\le\eta<1/2$ and let $X,Y$ be real. There exist an admissible selector $t$ and probabilities $0\le p_0\le p_1\le1$ for which $D$ takes the values $1/2,1/2+X,1/2+Y$ at $2M_0(t),24M_2(t)/7,160M_4(t)/31$, respectively, if and only if some $0<m<1$ satisfies $(m+X/w_m,m+Y/w_m)\in\mathcal R_m$.
+:::
+
+Adding the eighth moment gives a single polynomial reading that always distinguishes the routes. Take
+
+$$
+W(y)=-\frac{25y^2}{1728}+\frac{4921y^4}{1244160}-\frac{35y^6}{82944}+\frac{y^8}{65280}.
+$$
+
+In the broken mean minus the direct mean the coefficient of the selector is $P(x)=(x^2-4/9)(x^2-9/16)(x^2-25/36)$. Since $0\le t\le1$, we have $\int Pt\ge\int\min(P,0)=-23815/13934592$, with integrals over $[1/2,1]$. Matching all four even moments would instead require $\int Pt=-157871/84602880$ by substitution in their four equations. The broken mean of $W$ therefore exceeds the direct mean by at least $61973/394813440$. Taking $t=\mathbf 1_{\{P<0\}}$ attains this bound for the chosen reading. This constant applies to the limiting octave. Convergence of the integrals of the positive and negative parts gives a positive gap on every sufficiently high finite octave as well. [Separating polynomial and exact integrals](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302057968)
+
 ## Separating one signed arc from two with a variance calibration {#ou-signed-orthogonal-noise-boundary}
 
 `ARGUED` Use the shared constant-speed timing convention for the [one-arc and two-step signed readouts](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-native-gates). Let the positive normalized leg lengths be $\ell_1,\ell_2$, and write $A=\ell_1+\ell_2$, $D=|\ell_1-\ell_2|$, $S=A^2$, and $\Delta=A^2-D^2=4\ell_1\ell_2$. At a relative short-arc scale $\epsilon$, one arc has a fair signed report $\pm\epsilon A$. The two-step readout is symmetric under common sign reversal. Its absolute report is $\epsilon A$ with probability $1-q$ and $\epsilon D$ with probability $q$, where $q$ is the probability that the two signs disagree. Add independent Gaussian readout noise of variance $1+\delta\epsilon^2$, with unknown $\delta\in[-c,c]$. Require each hypothesis's error to meet a common target uniformly over its own calibrations.

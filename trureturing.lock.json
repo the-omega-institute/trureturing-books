@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "604ffb5035568927f89131341c57e54017fc93df",
-  "pinned_at": "2026-12-01T09:32:24Z",
+  "commit": "8bc1cfc24b63d5644560be73ea68da610b624680",
+  "pinned_at": "2026-12-01T11:35:22Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -6146,6 +6146,45 @@
       "statement_id": "sha256:21cfbcef33510168535c20f012b8dedf1af2c2703064bedec1e4717ddfffc433",
       "line": 73,
       "signature": "theorem landauer_strict_iff (beta heat entropyChange mutualInfo divergence : Real) (hbalance : beta * heat = -entropyChange + mutualInfo + divergence) (hmutualInfo : 0 <= mutualInfo) (hdivergence : 0 <= divergence) : -entropyChange < beta * heat ↔ 0 < mutualInfo + divergence"
+    },
+    "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments.noisy_octave_decoder": {
+      "module": "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments",
+      "name": "D5.S3.Estimation.DecisionRisk.OctaveSelectorMoments.noisy_octave_decoder",
+      "kind": "theorem",
+      "statement_id": "sha256:f4cd1ac06922bf9cdde5110f93c3ddab2e9fae22064ceb1d2442fc5f56733f8f",
+      "line": 483,
+      "signature": "theorem noisy_octave_decoder (η x y : ℝ) (hn : 0 ≤ η ∧ η < 1/2) : (∃ (t : Selector) (p₀ p₁ : ℝ), Admissible t ∧ 0≤p₀ ∧ p₀≤p₁ ∧ p₁≤1 ∧ channelRead η p₀ p₁ (2*moment 0 t)=1/2 ∧ channelRead η p₀ p₁ (24/7*moment 2 t)=1/2+x ∧ channelRead η p₀ p₁ (160/31*moment 4 t)=1/2+y) ↔ ∃ m ∈ Ioo (0:ℝ) 1, MomentRegion m (m+x/maxWidth η m) (m+y/maxWidth η m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments.octave_selector_moments": {
+      "module": "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments",
+      "name": "D5.S3.Estimation.DecisionRisk.OctaveSelectorMoments.octave_selector_moments",
+      "kind": "theorem",
+      "statement_id": "sha256:f4cd1ac06922bf9cdde5110f93c3ddab2e9fae22064ceb1d2442fc5f56733f8f",
+      "line": 209,
+      "signature": "theorem octave_selector_moments (q z : ℝ) : (∃ t : Selector, Admissible t ∧ moment 0 t = 1/4 ∧ moment 2 t = 7/24*q ∧ moment 4 t = 31/160*z) ↔ 19/56 ≤ q ∧ q ≤ 37/56 ∧ lower q ≤ z ∧ z ≤ 1-lower (1-q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments.octave_selector_variable_moments": {
+      "module": "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments",
+      "name": "D5.S3.Estimation.DecisionRisk.OctaveSelectorMoments.octave_selector_variable_moments",
+      "kind": "theorem",
+      "statement_id": "sha256:f4cd1ac06922bf9cdde5110f93c3ddab2e9fae22064ceb1d2442fc5f56733f8f",
+      "line": 333,
+      "signature": "theorem octave_selector_variable_moments {m : ℝ} (hm : m ∈ Ioo 0 1) (q z : ℝ) : (∃ t : Selector, Admissible t ∧ moment 0 t=m/2 ∧ moment 2 t=7/24*q ∧ moment 4 t=31/160*z) ↔ MomentRegion m q z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Factorization/Automata/ExactPrimeDivisionNoDFAO.no_finite_dfao_for_exact_prime_division": {
       "module": "D5/S3/Factorization/Automata/ExactPrimeDivisionNoDFAO",
@@ -14246,7 +14285,7 @@
       "name": "D5.S3.Observer.AgencyHolonomy.ActionLoopRequiresMemory.policy_change_implies_memory_change",
       "kind": "theorem",
       "statement_id": "sha256:22c0c023e3be721b225c67597244468f3759b7730272a9209e036ccc853f0261",
-      "line": 27,
+      "line": 28,
       "signature": "theorem policy_change_implies_memory_change {Question : Type u} {Memory : Type v} {Action : Type w} (policy : Question -> Memory -> Action) (question : Question) (holonomy : Memory -> Memory) (memory : Memory) (policyChanges : policy question (holonomy memory) ≠ policy question memory) : holonomy memory ≠ memory"
     },
     "D5/S3/Observer/AgencyHolonomy/AnchoredPhaseClassification.anchored_phase_classification": {
