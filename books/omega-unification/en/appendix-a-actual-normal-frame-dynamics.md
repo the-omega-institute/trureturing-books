@@ -393,7 +393,7 @@ Unequal logged leg calibrations $c,d>0$ also enforce exact persistence for any c
 
 ### One averaged calibration and fixed calibration laws {#ou-rh-mark-weighted-calibrations}
 
-The sharp rate estimate can use one weighted average of the measured gaps. Take dyadic heights $h_j=2^j h_0$ with a fixed $h_0\ge2$ below the first height, and write $R=h_J$. The band where the smaller rate is in $[h_j,2h_j)$ contributes at most $C a_j\sqrt{G(1/h_j)}$ to $D$, with $a_j=\sqrt{h_j\log(2h_j)}$. Here and below both clocks use the same random calibration, drawn independently of the latent rate pair.
+`ARGUED` Use the equal-marginal coupling model above. The frozen RH theorem [@thm-ou-ch03-imported-rh] places the zeros on the critical line. The mass lower bound for fixed-width height windows used in the exchange argument also uses the Riemann–von Mangoldt count. The sharp rate estimate can use one weighted average of the measured gaps. Take dyadic heights $h_j=2^j h_0$ with a fixed $h_0\ge2$ below the first height, and write $R=h_J$. The band where the smaller rate is in $[h_j,2h_j)$ contributes at most $C a_j\sqrt{G(1/h_j)}$ to $D$, with $a_j=\sqrt{h_j\log(2h_j)}$. Here and below both clocks use the same random calibration, drawn independently of the latent rate pair.
 
 Choose weights $w_j=a_j/\sum_{i=0}^J a_i$ for $0\le j\le J$, and measure $\bar G_R=\sum_{j=0}^Jw_jG(1/h_j)$. Weighted Cauchy–Schwarz and the tail estimate yield
 

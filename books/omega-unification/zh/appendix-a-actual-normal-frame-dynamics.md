@@ -392,7 +392,7 @@ D=O\big(\epsilon^{1/3}\log^{2/3}(1/\epsilon)\big).
 
 ### 加权合读与固定标定分布 {#ou-rh-mark-weighted-calibrations}
 
-锐误差阶可以用测量差的一个加权均值取得。取二倍尺度 $h_j=2^j h_0$，其中固定的 $h_0\ge2$ 低于首个高度，记 $R=h_J$。当较小速率位于 $[h_j,2h_j)$ 时，该带对 $D$ 的贡献至多为 $C a_j\sqrt{G(1/h_j)}$，其中 $a_j=\sqrt{h_j\log(2h_j)}$。两种时钟在每次测量中共享一次抽取的标定，且抽取独立于潜在速率对。
+`ARGUED` 沿用上节的同边缘耦合模型。冻结的 RH 定理 [@thm-ou-ch03-imported-rh] 给出零点在临界线上的位置。交换构造所用的固定宽度高度窗质量下界还使用 Riemann–von Mangoldt 计数。锐误差阶可以用测量差的一个加权均值取得。取二倍尺度 $h_j=2^j h_0$，其中固定的 $h_0\ge2$ 低于首个高度，记 $R=h_J$。当较小速率位于 $[h_j,2h_j)$ 时，该带对 $D$ 的贡献至多为 $C a_j\sqrt{G(1/h_j)}$，其中 $a_j=\sqrt{h_j\log(2h_j)}$。两种时钟在每次测量中共享一次抽取的标定，且抽取独立于潜在速率对。
 
 令 $w_j=a_j/\sum_{i=0}^J a_i$，只测 $\bar G_R=\sum_{j=0}^Jw_jG(1/h_j)$。加权 Cauchy–Schwarz 不等式与边缘尾界给出
 
