@@ -541,5 +541,5 @@ To identify the spectral variable, put $B_R=Q^\perp\operatorname{sgn}(H)Q^\perp$
 
 Finally $1+2b\cos\theta=((1+d)/2)|1+\xi e^{i\theta}|^2$ for $\xi=2b/(1+d)<1$. The logarithm series gives mean $\log((1+d)/2)$ and first cosine moment $\xi$ for the logarithm of the left side. By translating the angle by $\pi$, the two terms in the binary entropy have equal means. Hence the mean entropy equals $\log 2-\log((1+d)/2)-2b\xi=\log(4/(1+d))-1+d$.
 
-For $r=1,3$, the bounded entropy gives $S_j/\log N_j\to0$. The unscaled entropy limits in those two classes and the midpoint growth rate at typical physical half-lengths remain open. [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity] [@prob-ch39-p2e-fractal-horizon]
+For $r=1,3$, the bounded entropy gives $S_j/\log N_j\to0$. It remains open whether the unscaled entropy converges in either odd class and whether the logarithmic midpoint entropy has a definite leading coefficient at typical half-lengths. [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity] [@prob-ch39-p2e-fractal-horizon]
 :::

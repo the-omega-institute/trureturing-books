@@ -541,5 +541,5 @@ $$
 
 最后，令 $\xi=2b/(1+d)<1$，有 $1+2b\cos\theta=((1+d)/2)|1+\xi e^{i\theta}|^2$。展开对数级数可知，左侧的对数的平均值为 $\log((1+d)/2)$，一阶余弦矩为 $\xi$。将角变量平移 $\pi$，二元熵的两项平均值相等。因此熵的平均值为 $\log 2-\log((1+d)/2)-2b\xi=\log(4/(1+d))-1+d$。
 
-对 $r=1,3$，由熵有界得 $S_j/\log N_j\to0$。这两类未归一化的熵极限，以及典型物理半链长的中点熵增长速率，仍是开放问题。[@rem-ch39-p2e-tribonacci-prefix-midpoint-parity] [@prob-ch39-p2e-fractal-horizon]
+对 $r=1,3$，由熵有界得 $S_j/\log N_j\to0$。这两类未归一化的熵是否收敛，以及典型半链长的对数中点熵是否有确定的首项系数，仍是开放问题。[@rem-ch39-p2e-tribonacci-prefix-midpoint-parity] [@prob-ch39-p2e-fractal-horizon]
 :::
