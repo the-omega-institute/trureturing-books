@@ -435,6 +435,27 @@ The integral is strictly positive. The corrected readings agree exactly when $b_
 
 Testing all pairs from three orthonormal axes gives three equalities precisely when $b_1=b_2=b_3$. For example, $\mathbf b=k(1,1,1)/\sqrt3$ gives exact equality on every one of these right-turn tests while the stationary rate varies along the body diagonal. The equality concerns the corrected readings. Each raw proper time also includes its own speed factor, and both readings can be compared at the same reunion event.
 
+<a id="ou-native-mirror-clock-einstein-hessian"></a>
+
+**What does the sum of the two opposite orders of a right turn measure?** `MODEL` Consider the wider family of stationary spacetimes $g=\Omega(\mathbf x)^2\eta$, where $\eta$ is Minkowski and $\Omega>0$ is three times continuously differentiable. Use one marked optical Cartesian chart. Calibrate at the starting point $p$ by its stationary clock and set $f(\mathbf x)=\Omega(\mathbf x)/\Omega(p)$. Use the schedules of the [right-turn comparison](#ou-native-einstein-right-turn-clock-slice), with $R$ measured in the fixed optical chart. Divide each elapsed proper time by $\Omega(p)T\sqrt{1-v^2/c^2}$ to obtain the route average $M=\int_0^1 f(\mathbf x(u))du$, with $u=t/T$. For orthogonal unit vectors $e,j$, the direct route is $\mathbf x_D=p+Ru(e+j)$. The folded routes start along $e$ and $j$, respectively. With $w=e-j$ and $m(u)=\min(u,1-u)$ their coordinates are $\mathbf x_\pm=\mathbf x_D\pm R m(u)w$.
+
+`ARGUED` From the three reunion clocks form the half-difference $O=(M_+-M_-)/2$ and the mean folded reading minus the direct reading $E=(M_++M_-)/2-M_D$. Expand on either side of the direct route in direction $w$. Since $\int_0^1m\,du=1/4$ and $\int_0^1m^2\,du=1/12$, this gives
+
+$$
+O=\tfrac R4\,df_p(w)+O(R^2),\qquad E=\tfrac{R^2}{24}\,\nabla^2 f_p(w,w)+O(R^3).
+$$
+
+Here $\nabla^2$ denotes ordinary spatial second derivatives in the fixed chart. Since $f(p)=1$, the clock combination
+
+$$
+Q(w)=\lim_{R\to0}\frac{24}{R^2}\left(E-\tfrac43 O^2\right)
+=-\nabla^2(1/f)_p(w,w)
+$$
+
+tests the second derivative of the reciprocal rate. Take $w=e_i+e_j$ and $e_i-e_j$ for $i<j$, reversing the second guide to obtain the plus sign. The six readings determine the entire symmetric matrix. The difference between signs gives four times the corresponding off-diagonal entry. Their half-sum gives a sum of two diagonal entries, and the three such sums determine all three diagonal entries.
+
+Passing all six tests at one point determines the second derivatives there. For example, $\Omega=1+\lambda x_1^3>0$ near the origin with $\lambda\ne0$ passes all six there. Repeating the measurements throughout a connected open region uses $1/f=\Omega(p)/\Omega$. All readings vanish everywhere exactly when $1/\Omega$ is affine in the fixed coordinates. This recovers the form of the [stationary conformal vacuum family](#ou-native-optical-einstein-clock). A prescribed cosmological constant further requires the affine slope to have the correct magnitude, which can be checked by first-order clock measurements. Finite arcs approximate the limits above.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each genuine triangular face compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
