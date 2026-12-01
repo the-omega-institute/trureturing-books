@@ -314,6 +314,40 @@ Negative mass in $\lambda$ occurs only at reference layers. Each interior layer 
 
 With one fewer reading, insert a new layer between each pair of reference layers and between each unoccupied finite endpoint and the nearest reference layer. The half-line always allows one to the right. Place the evaluation columns for $1,w,\ldots,w^p$ before the ordered vacuum-kernel columns. Deleting any mass column leaves $2d-e$ mass columns. A nonzero signed combination of their atoms can change sign at most $2d-e-1$ times, while matching all rows would require at least $2d-e$ derivative zeros. Polynomial interpolation also rules out a null vector with only polynomial coefficients. All the resulting square matrices are invertible, and their determinants have the same sign by continuity on the connected domain of ordered masses. The signed cofactors of the mass columns therefore alternate. Orient them so the negative entries fall on reference layers. A sufficiently small positive multiple preserves every old positive weight, adds positive weights at the new masses, and gives the compensating polynomial through the polynomial columns. This exact identification result concerns a single positive scalar sector. A physical application needs a way to vary the cutoff and constrain the degree of the background independently.
 
+**Total cutoff weight under common rescaling (hand derivation, ARGUED).** One can also fix the mass spectrum and treat the cutoff weights as unknown. Take a known finite set of squared masses $z=m^2/M_P^2\ge0$ and combine the real weights $w_z$ at each mass. Let $\nu$ be a positive measure of the baseline inverse cutoff $y=M_P^2/Q_0^2$, supported on a known compact band $[a,b]\subset(0,\infty)$ with total weight at most $M$. Replace every $y$ by $ty$ for $t\in[u,v]$, with $0<u<v$. In the normalization of [Sec. 11.1](ch11-induced-gravity-and-dark-energy.md#def-ou-ch11-four-layer-vacuum), the vacuum reading $-32\pi^2\rho/M_P^4$ uses $j=2$ and $w_z=g_z$, and the Newton reading $2\pi K$ uses $j=1$ and $w_z=\alpha_z$. Add an unknown real polynomial background $P(t)$ of degree at most $p$ in the chosen channel. Write $H=t^jR_j$ and change the proper-time variable to $tr$. This gives
+
+$$
+H(t)=t^j P(t)+\sum_z w_z\int_{[a,b]}\int_y^\infty r^{-j-1}e^{-ztr}\,dr\,d\nu(y).
+$$
+
+Applying $j-t\,d/dt$ to the induced part gives $\sum_z w_z\int y^{-j}e^{-zty}\,d\nu(y)$. Set $S_\ell=\sum_z w_z z^\ell$, counting the massless layer for $\ell=0$. The exponential jet rule gives the forcing coefficient $f_\ell=(-1)^\ell S_\ell\int y^{\ell-j}d\nu/\ell!$. In the truncated equation, divide the coefficients with $\ell\ne j$ by $j-\ell$. The term with $\ell=j$ instead gives $-f_j t^j\log t$, with a homogeneous term $c_jt^j$ fixed by the raw level. If the total weight is known, the logarithmic contribution can be subtracted first. In a truncation at degree $J\ge j+p$, an unknown logarithmic coefficient requires one more point than ordinary polynomial interpolation. [Formal exponential rule in OMEGA MATH, Sec. 8.1](https://github.com/the-omega-institute/trureturing-books/blob/b0774e5124f2dc7f97983d34a1ee97b5c573bf9a/books/omega-math/en/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-dfinite-calculus-laws)
+
+For the full readings, the finite-order bias can be calibrated directly. Take $n+1$ distinct nodes $t_i\in[u,v]$, with $n>j+p$, and write $L=[t_0,\ldots,t_n]$ and $\sigma(t)=t^j\log t$. Assume $S_j\ne0$. Define $m=n-j$, $q_m(x)=e^{-x}\sum_{k=0}^{m-1}x^k/k!$, and $\ell_i=1/\prod_{k\ne i}(t_i-t_k)$. From the reported readings $\widetilde R_j$, with error at most $\varepsilon$ at each node, form
+
+$$
+\widehat M=\frac{(-1)^{j+1}j!}{S_j}\,\frac{L(t^j\widetilde R_j)}{L\sigma},
+\qquad
+G_n=\frac{j!\sum_i |\ell_i|t_i^j}{|S_j L\sigma|}.
+$$
+
+The divided difference of order $n$ removes $t^jP$ and is a positively weighted integral of the $n$th derivative. Reweight that integral by $t^{-m}$ and normalize it to a probability $\pi$. For $z>0$, differentiate under the integral, substitute $s=ztr$, and use $\int_x^\infty s^{m-1}e^{-s}ds=(m-1)!q_m(x)$. Dividing by $\sigma^{(n)}(t)=(-1)^{m-1}j!(m-1)!t^{-m}$ gives the exact response and error term
+
+$$
+\widehat M=\int_{[a,b]} \kappa_m(y)\,d\nu(y)+e,\qquad |e|\le G_n\varepsilon,
+\qquad
+\kappa_m(y)=\sum_{z>0}\frac{w_z z^j}{S_j}\int q_m(zty)\,d\pi(t).
+$$
+
+Here $G_n$ is the exact linear gain in the maximum norm on raw readings. It is attained by matching the signs of the reading errors to the row weights. Since $1-q_m(x)\le x^m/m!$, the absolute error of $\widehat M$ as an estimate of the total weight is at most $G_n\varepsilon+M\sum_{z>0}|w_z z^j/S_j|(zbv)^m/m!$. When the effective weights at positive masses have one sign, $\kappa_m$ is positive and strictly decreasing. If only the scalar report $\widehat M$ is retained, the compatible total weights are exactly
+
+$$
+[0,M]\cap
+\left[\frac{\widehat M-G_n\varepsilon}{\kappa_m(a)},
+      \frac{\widehat M+G_n\varepsilon}{\kappa_m(b)}\right].
+$$
+
+For any total weight in this interval, a single atom can realize the required response by continuity of $\kappa_m$, and the raw error box realizes all of $[-G_n\varepsilon,G_n\varepsilon]$. For example, in the vacuum channel take one positive layer at $z=1/4$, the cutoff band $[1,3/2]$, and nodes $1,4/3,5/3,2$. The endpoint responses are about $0.691149$ and $0.574965$. With scalar report $1/2$, zero error, and $M=2$, the compatible total weight runs from about $0.723434$ to $0.869618$. For mixed signs use the absolute bias bound. If $S_j=0$, the logarithmic term vanishes in this channel, so one needs a nonzero spectral moment at another order or another channel. Physical calibration still requires a realization of the common rescaling, measurements of the raw readings, and an independent constraint on the background.
+
 **Fixed Newton sampling for a shared cutoff distribution (hand derivation, `ARGUED`).** When every mass layer uses the same unknown cutoff distribution, the vacuum readings first identify ratios of mass squared to cutoff. Fix the external $M_P$ and scan with $Q^2/M_P^2=x/u$. The setting $u>0$ is known. The cutoff multiplier $x$ has probability law $\eta$ on $[a,b]$, where $0<a<b\le1$. The squared mass $z=m^2/M_P^2$ has a finite nonzero positive real-weight spectrum $\sigma$ on $(0,Z]$. Each measure has at most two support points, and the weights in the scan are given by $\eta\otimes\sigma$. The vacuum reading $Y=-32\pi^2\rho/M_P^4$ and Newton reading $N=12\pi K$ each have an independent constant background. Their loop terms use the same minimally coupled real-scalar sector. Given the vacuum curve, any four distinct fixed Newton settings determine both measures and the Newton background. For every three settings fixed in advance, distinct models can match the full vacuum curve and all three Newton readings. Three suffice if the third Newton setting may depend on the vacuum data.
 
 Set $r=z/x$ and combine the weights $x^j\,d\eta\,d\sigma$ at each $r$ to form $P_j$ for $j=1,2$. A change of integration variable gives $-u^3Y'(u)=\int e^{-ur}\,dP_2$ and $-u^2N'(u)=\int e^{-ur}\,dP_1$. Each effective spectrum occupies at most four layers. Any nine distinct vacuum levels determine $P_2$ and the vacuum background, since agreement of the levels leaves at least eight distinct zeros of an exponential difference with at most eight terms. Write $S_m=\int z^m\,d\sigma$ and $X_k=\int x^k\,d\eta$. The two effective spectra give $\int r^m\,dP_j=S_m X_{j-m}$. Starting with $X_0=1$, take ratios at $m=2,3,4$ to recover $X_{-1},X_{-2},X_{-3}$ in turn. On the union of any two candidate supports in $1/x$, interpolating polynomials of degree at most three pick out individual weights and identify $\eta$. The first four moments of $P_2$ then give $S_0,\ldots,S_3$, which identify $\sigma$ by the same interpolation.
