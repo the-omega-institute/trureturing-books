@@ -31,6 +31,10 @@ $$
 在保持流形拓扑不变的前提下，将若干共享内部面的四单纯形替换为互补剖分的局域操作称为四维**帕赫纳（Pachner）移动**（如 $1\to 5$ 与 $2\to 4$ 移动）；比较移动前后的配分概率即可反演裸耦合 $(b, s)$。
 :::
 
+::: {.viz src="curvature-and-vacuum" preset="hinge-deficit" height="500"}
+改变围绕同一铰链的等边四维单纯形数。从四个加到五个时，法截面里原先留下的角隙变为重叠，角亏随之变号。 [观看本章影片](ch10-s03-finite-hinge-loads.md#watch-deficit-angles-and-spin-two)。
+:::
+
 [@def-ou-ch10-regge-action] 立刻揭示一条容易被忽视的识别律：如果只在固定 $(V, K)$ 的条件系综内测量任意外源物质观测量，因子 $\exp[-sV - bK]$ 会在归一化中精确相消——即便测尽该系综内的全部谱数据，$(s, b)$ 仍可任意平移；仅固定总体积时，至少 $s$ 依旧不可辨识。要想真正读出裸牛顿常数 $G$ 与裸宇宙学常数 $\Lambda$，必须跨过不同 $(N_4, N_2)$ 的几何比较配分权重。
 
 ::: {.example #ex-ou-ch10-pachner-and-dual-walks title="两次帕赫纳移动反演裸耦合与全谱物质的六步闭走分辨"}

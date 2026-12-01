@@ -18,6 +18,7 @@
  "scenes": [
   {
    "id": "clocks",
+   "chapter": {"zh": "两根轴的交换子亏量", "en": "The commutator defect"},
    "name": "TWO CLOCKS",
    "lead": 2.4,
    "tail": 0.5,
@@ -87,6 +88,7 @@
   },
   {
    "id": "words",
+   "chapter": {"zh": "从时钟词听出非交换性", "en": "Hearing noncommutativity"},
    "name": "FREE WORDS",
    "lead": 0.5,
    "tail": 0.6,
@@ -156,6 +158,7 @@
   },
   {
    "id": "haar",
+   "chapter": {"zh": "用零点采样哈尔积分", "en": "Sampling Haar integrals with zeros"},
    "name": "ZEROS AS DICE",
    "lead": 0.5,
    "tail": 0.6,
