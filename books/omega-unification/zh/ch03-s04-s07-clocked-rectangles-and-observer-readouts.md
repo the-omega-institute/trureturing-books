@@ -417,6 +417,21 @@ $$
 
 独立、均值为零且满足 $\mathbb E|Z_j|^2=1$ 的局部扰动，使括号中向量的均方长度为 $m$。因此直接两指令程序和四指令程序的一阶均方根角误差分别为 $\sqrt2|\epsilon|$ 和 $2|\epsilon|$。对每步单位有界的扰动，若让 $H_jZ_j$ 总沿同一个单位向量，最坏一阶误差为 $m|\epsilon|$。也可让偶数步的输运后方向成对反向，一阶项便完全抵消。这些读数采用同一线性化，放大、保距或抵消分别取决于误差注入位置与相关性。
 
+### 一阶门误差抵消后留下的二阶转角 {#clock-ou-native-second-order-area}
+
+`ARGUED` 沿用门字模型的输运误差向量 $z_j=H_jZ_j$。设 $\sum_jz_j=0$，记 $E=\sum_j|z_j|^2$。相对误差是有序乘积 $\exp(\epsilon[z_m]_\times)\cdots\exp(\epsilon[z_1]_\times)$。展开乘积及其对数得
+
+$$
+\log(\widehat P P^{-1})=\epsilon^2[B]_\times+O((|\epsilon|\sqrt{mE})^3),
+\qquad B=\frac12\sum_{j>i}z_j\times z_i.
+$$
+
+由于 $\sum_j|z_j|\le\sqrt{mE}$，当 $|\epsilon|\sqrt{mE}$ 充分小时余项界一致。以 $p_0=0$ 和 $p_j=\sum_{i\le j}z_i$ 定义顶点，一阶抵消使误差多边形闭合，其有向面积向量为 $-B$。
+
+当 $m\ge3$，锐界为 $|B|\le(E/4)\cot(\pi/m)$。把多边形投影到垂直于 $B$ 的平面，将平面顶点表示成复数周期序列 $p_j$，Fourier 系数记作 $\widehat p_k$。有向面积为 $(m/2)\sum_k|\widehat p_k|^2\sin(2\pi k/m)$，投影边平方能量为 $4m\sum_k|\widehat p_k|^2\sin^2(\pi k/m)$。每个非常数模的面积与能量之比为 $\cot(\pi k/m)/4$。平面正 $m$ 边形取到最大的绝对比值。反向遍历会反转二阶转轴。若仅有两条互相抵消的误差向量，两次误差旋转恰为互逆。
+
+对正多边形，令 $C$ 绕法向旋转 $\theta=2\pi/m$，$A_0$ 是首条边的误差旋转，角长为 $a=|\epsilon|\sqrt{E/m}$。各条边的误差旋转由 $C$ 的幂共轭得到。由于 $C^m=1$，其有序乘积是 $(C^{-1}A_0)^m$。两轴垂直，充分小的 $a$ 下，净主角为 $m(\beta-\theta)$，其中 $\cos(\beta/2)=\cos(\pi/m)\cos(a/2)$。展开得 $ma^2\cot(\pi/m)/4+O_m(a^4)$。在这项比较中，共同的标量时钟保留用时，标架读数还能保留门序所给的面积方向。
+
 ## 3.4.1.1.7.6 固定对数钟时与固定速率下的标架输运 {#clock-ou-native-right-loop-frame-budget}
 
 `MODEL` 在单位圆度量的旋子三维球面上，以 Levi-Civita 联络输运一个定向切标架。取腿角为 $a,b$ 的正锐角直角路线，与连接其首末顶点的直达短弧比较。在同一校准仪器中，把终端标架作为投影旋子读出。由[球面超量公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)，两标架绕三角形法向的相对转角大小为 $\Phi$，其中 $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$。原生门带标签回返读数差的均方根恰为 $k/\sqrt{8(1+k^2)}$，在两腿收缩时渐近等于 $ab/(4\sqrt8)$。由此，即使一腿和两腿的对数钟时相同，仍可测出标架差异。

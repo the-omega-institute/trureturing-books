@@ -417,6 +417,21 @@ $$
 
 For independent centered local errors with $\mathbb E|Z_j|^2=1$, the expected squared norm of the vector inside the brackets is $m$. Thus the first-order root-mean-square angular errors are $\sqrt2|\epsilon|$ for the direct two-instruction program and $2|\epsilon|$ for a four-instruction program. For perturbations bounded by one at each step, choosing all $H_jZ_j$ along one common unit vector gives the worst first-order error $m|\epsilon|$. For an even number of steps, opposite pairs of transported directions cancel the entire first-order term. All use the same linearization. Amplification, preservation and cancellation depend on where error enters and how the errors are correlated.
 
+### The residual after first-order gate errors cancel {#clock-ou-native-second-order-area}
+
+`ARGUED` Use the transported error vectors $z_j=H_jZ_j$ from the gate-word model. Suppose $\sum_jz_j=0$ and let $E=\sum_j|z_j|^2$. The relative error is the ordered product $\exp(\epsilon[z_m]_\times)\cdots\exp(\epsilon[z_1]_\times)$. Expanding that product and its logarithm gives
+
+$$
+\log(\widehat P P^{-1})=\epsilon^2[B]_\times+O((|\epsilon|\sqrt{mE})^3),
+\qquad B=\frac12\sum_{j>i}z_j\times z_i.
+$$
+
+The remainder is uniform when $|\epsilon|\sqrt{mE}$ is sufficiently small, since $\sum_j|z_j|\le\sqrt{mE}$. With $p_0=0$ and $p_j=\sum_{i\le j}z_i$, the cancellation closes the error polygon. Its vector area is $-B$.
+
+For $m\ge3$ the sharp bound is $|B|\le (E/4)\cot(\pi/m)$. Project the polygon perpendicular to $B$ and write its planar vertices as a periodic complex sequence $p_j$ with Fourier coefficients $\widehat p_k$. The oriented area is $(m/2)\sum_k|\widehat p_k|^2\sin(2\pi k/m)$, and the projected edge energy is $4m\sum_k|\widehat p_k|^2\sin^2(\pi k/m)$. Each nonconstant mode has area-to-energy ratio $\cot(\pi k/m)/4$. A regular planar $m$-gon attains the maximum absolute ratio. Reversing its traversal reverses the second-order rotation axis. For two cancelling error vectors the two error rotations are mutual inverses.
+
+For the regular polygon, let $C$ rotate about its normal through $\theta=2\pi/m$ and let $A_0$ be the first edge's error rotation of angle $a=|\epsilon|\sqrt{E/m}$. Successive edge rotations are conjugates of $A_0$ by powers of $C$. Their ordered product is $(C^{-1}A_0)^m$ since $C^m=1$. The two axes are perpendicular, so its principal angle for sufficiently small $a$ is $m(\beta-\theta)$ with $\cos(\beta/2)=\cos(\pi/m)\cos(a/2)$. Expanding gives $ma^2\cot(\pi/m)/4+O_m(a^4)$. The common scalar clock retains the duration in this comparison. A frame reading retains the area direction supplied by the gate order.
+
 ## 3.4.1.1.7.6 Transported frames at fixed log time and fixed speed {#clock-ou-native-right-loop-frame-budget}
 
 `MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.
