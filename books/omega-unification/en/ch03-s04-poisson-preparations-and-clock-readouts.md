@@ -355,6 +355,23 @@ If both heights have equal weight and the sign goes unrecorded, the result depen
 
 A phase reference supplies an additional reading. For the phase difference $\kappa d$, insert a known quarter-period bias before pairing the heights, with $S$ multiplying the bias as well. The paired reading becomes $\cos(\kappa d+\pi/2)=-\sin(\kappa d)$. For the reflected fields above, choose $d=M_+-M_-$. If $\mathbf b\cdot w\ne0$, this sine reading is nonzero for sufficiently small $R$ and resolves the two models. Multiplication by $i$ after pairing gives $i\cos(\kappa d)$. The protocol uses the signed zero ordinates, their common sampling rule and the point where the reference enters the measurement.
 
+<a id="ou-native-timelike-double-scale"></a>
+
+**If each leg of a turn lasts twice as long in proper time, does the direct clock also read twice as much?** `MODEL` Set $c=1$ in a Lorentzian spacetime of constant sectional curvature $\kappa$. At an event $B$ choose two future unit timelike vectors $U,V$. Define the bend rapidity by $g(U,V)=-\cosh\eta$ and write $k=\cosh(\eta/2)$. An ideal clock travels from $A_h=\exp_B(-hU)$ to $B$ and on to $C_h=\exp_B(hV)$ in proper time $2h$. A second clock measures the direct timelike geodesic duration $d(h)$ between the same events. Repeat with the same two tangents and proper duration $2h$ per leg. Use a convex normal neighborhood throughout, with positive curvature for de Sitter spacetime. The tangents are four-velocities. A right angle in a spatial guide requires a separate calibration.
+
+Put $R=1/\sqrt{|\kappa|}$, with $S=\sinh$, $C=\cosh$ for positive curvature and $S=\sin$, $C=\cos$ for negative curvature. Taking the ambient inner product of the endpoints on the standard quadric gives $C(d(h)/R)=C(h/R)^2+\operatorname{sgn}(\kappa)\cosh\eta\,S(h/R)^2$. The double-angle identity then gives
+$$
+S\!\left(\frac{d(h)}{2R}\right)=k S(h/R),\qquad d(h)=2kh\quad(\kappa=0).
+$$
+
+`ARGUED` A nonzero bend has $k>1$. At $x=h/R>0$, the second derivative of $\operatorname{arsinh}(k\sinh x)$ is $k(1-k^2)\sinh x/(1+k^2\sinh^2x)^{3/2}<0$. That of $\arcsin(k\sin x)$ is $k(k^2-1)\sin x/(1-k^2\sin^2x)^{3/2}>0$. In the latter case use the local principal branch with $2x<\pi/2$ and $k\sin(2x)<1$. Both functions vanish at zero, so
+$$
+d(2h)-2d(h)
+\begin{cases}<0,&\kappa>0,\\=0,&\kappa=0,\\>0,&\kappa<0.\end{cases}
+$$
+
+For small $h$ the difference is $-2\kappa(k^3-k)h^3+O(h^5)$. Flat spacetime already gives a clock difference $d(h)-2h=2(k-1)h$. Comparing the two scales cancels this contribution from the bend. If $\eta=0$, the routes coincide and the difference between scales vanishes for every curvature. This experiment uses travelling clocks. A regional comparison of stationary rates also requires the two observers' worldlines and a protocol for exchanging signals.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
