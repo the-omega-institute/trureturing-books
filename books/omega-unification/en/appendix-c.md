@@ -116,6 +116,24 @@ E_Q(\epsilon)=\operatorname{arcosh}\left(
 $$
 Take the inverse on the scores corresponding to $[C_0,1]$. The frozen classical RH theorem supplies actual critical-line zeros for the prime window. The sphere, horizontal lifts and conversion from the position contrast to lag are specified by the instrument model. [Convexity bound and full derivation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297799161)
 
+<a id="ou-unequal-fold-clock-uncertainty"></a>
+
+**Uncertainty in both clock and prime score (manual derivation).** Keep the unequal-leg model and let the total time $t$ range over $[a,b]$, with $0\le a\le b<\infty$. The total-clock report and the prime score $R_Q(x)$ have absolute errors bounded by $\eta,\epsilon$, respectively. For a feasible report, clip the clock interval to $[a,b]$ to get $[l,u]$. Clip the score interval to $[R_Q(\operatorname{sech}(b/2)),R_Q(1)]$ and invert it to get $[x_-,x_+]$. Since $\cosh(\delta/2)=x\cosh(t/2)$, the compatible interval for $\delta$ is
+$$
+\left[2\operatorname{arcosh}\max\{1,x_-\cosh(l/2)\},\
+2\operatorname{arcosh}\bigl(x_+\cosh(u/2)\bigr)\right].
+$$
+The continuous product fills the interval between the corner values of the rectangle. Restricting it to $[1,\infty)$ gives real $\delta$, and $x\le1$ ensures $\delta\le t$. The interval midpoint minimizes the worst error for that report.
+
+For $Q\ge2^{20}$, set $A_\epsilon(x)=R_Q^{-1}(\min\{R_Q(1),R_Q(x)+2\epsilon\})$ and $t_*=\max\{a,b-2\eta\}$. The global minimax inverse error is
+$$
+E_Q(\eta,\epsilon)
+=\operatorname{arcosh}\!\left(\cosh(b/2)A_\epsilon(\operatorname{sech}(t_*/2))\right).
+$$
+A farthest compatible pair starts at the equal split with total time $t_*$. The other candidate has total time $b$. Two candidates can give a common report precisely when their total times differ by at most $2\eta$ and their scores by at most $2\epsilon$. Fix the candidate with the smaller imbalance. Increasing the other candidate's total time also increases its imbalance at any fixed $x_2$, so take $t_2=\min(b,t_1+2\eta)\ge t_1$ and $x_2=A_\epsilon(x_1)$. Before clipping, the derivative bounds above give $|(\log R_Q')'|<1$, hence $xA_\epsilon'(x)\le A_\epsilon(x)$. Substituting $x_1=\cosh(\delta_1/2)/\cosh(t_1/2)$ into the formula for $\delta_2$ and differentiating gives $d\delta_2/d\delta_1\le1$. The separation is therefore largest at $\delta_1=0$.
+
+At that split $x_1=\operatorname{sech}(t_1/2)$. On the range $t_2=t_1+2\eta$, the product $A_\epsilon(x_1)\cosh(t_2/2)$ is nondecreasing in $t_1$, since $x_1A_\epsilon'(x_1)/A_\epsilon(x_1)\le1$ and $\tanh(t_2/2)\ge\tanh(t_1/2)$. When $t_2=b$ it is nonincreasing in $t_1$, so the maximum occurs at $t_*=t_1$. The coordinatewise midpoint of the two reports gives the matching lower witness. For $a<b$ and errors tending to zero, the leading terms of the squared risk are $2\eta\tanh(b/2)+4\epsilon/[C_b R_Q'(C_b)]$, where $C_b=\operatorname{sech}(b/2)$. Total-clock error and score error both enter the square-root inverse. [Full derivation for the two errors](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298051663)
+
 **Box and tent weights on one height band (manual derivation).** In a fixed Hopf frame, compare the quarter great circle from the pole $e_3$ to the equatorial point $e_1$ with the path that continues through a perpendicular quarter turn to $e_2$. The projection weights onto the polar axis and its orthogonal complement are $(0,1)$ at both endpoints. If the instrument independently calibrates equatorial azimuth $\phi$ to nominal detuning $z_0=2\pi+4\phi$, the two routes correspond to $2\pi$ and $4\pi$, respectively. [Frozen declaration in Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 Take $H=2^{60}$ and $c=3H/2$. On $(H,2H]$ use the box weight $w_B(t)=1$ or the tent weight $w_T(t)=2-4|t-c|/H$, with zero weight outside the band. Both integrate to $H$ over height. For actual detuning $z$, set $x=\exp(\log 2+z/H)$. Coherently sum the weighted positive zeros with multiplicity and read $R_w(z)=-2\pi\,\Re(e^{-izc/H}\sum_{\gamma>0}m_\gamma w(\gamma)x^{1/2+i\gamma})/(H\log 2)$. The center phase reference for this signed reading tracks the actual detuning.
