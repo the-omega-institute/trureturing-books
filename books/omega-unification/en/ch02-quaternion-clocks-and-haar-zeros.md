@@ -231,6 +231,30 @@ Indeed $j\cdot R_P j=(a^2+c^2-b^2-e^2)/17^n$. Every relative word reduces to len
 
 `CERT` Start at $P=1$ and append each of $4\pm i,4\pm k$ except the conjugate of the preceding letter. Keep the smallest displayed fraction from every nonempty level through $2D$. At $D=1,2,3,4$ the respective values of $\sin^2 r_D$ are $1/17,\ 128/83521,\ 128/83521,\ 524288/6975757441$. These can also be checked by taking absolute dot products between every pair of output lines in the original lists of $5,17,53,161$ words. Enlarging the list from $17$ words to $53$ preserves the sharp angular tolerance of about $2.244$ degrees. In both lists one closest pair consists of the words $B^{-1}A^{-1}$ and $A^{-1}B^{-1}$, where $A=(4+i)/\sqrt{17}$ and $B=(4+k)/\sqrt{17}$ act by conjugation.
 
+<a id="ou-norm17-coordinate-clock-and-word"></a>
+
+**Which coordinates of the transported axis carry the clock and the word?** `MODEL / ARGUED` Prepare the signed unit vector $j$ and write $R_Wj=(x,y,z)=(X,Y,Z)/17^n$ for a reduced word of length $n$. The denominator of $y$ in lowest terms is exactly $17^n$. For a nonempty word whose first letter rotates about $i$, its unnormalized rotation matrix gives $X\equiv0\bmod17$. The single-ray calculation above shows that the three numerators cannot all vanish modulo $17$. Since $X^2+Y^2+Z^2=17^{2n}$, both $Y$ and $Z$ must be nonzero modulo $17$. For a first rotation about $k$ the same argument gives $Z\equiv0$ and $X,Y\not\equiv0\bmod17$. At the empty word $y=1$. Thus measuring just $|y|$ gives the reduced length. When every complete loop costs $\tau=4K\log(5/3)$ and no pauses are allowed, the possible elapsed clock readings at this value are exactly $\tau(n+2h)$ for integers $h\ge0$. Each cancelled inverse pair accounts for two laps, and inserting any number of such pairs realizes every listed time.
+
+The **signed** pair $(x,z)$ determines the entire word. Its least common denominator is again $17^n$ by the same residue test. Starting from $(0,1,0)$, each numerator matrix preserves $X\equiv Z\equiv0\bmod8$ and sends $Y$ to $-Y\bmod8$. Indeed the diagonal entries are $15$ or $17$, the middle entry is always $15$, and the off-diagonal entries are $0$ or $\pm8$. Recover $X,Z$ and take the integer square root of $17^{2n}-X^2-Z^2$. Of the two signs, exactly one gives $Y\equiv(-1)^n\bmod8$. This restores the full input to the ray decoder. Of the three possible pairs of signed coordinate readings, $(x,y)$ gives identical readings for the two opposite $i$-turns, and $(y,z)$ does the same for the two inverse $k$-turns.
+
+If the detector identifies $(x,z)$ with $(-x,-z)$ but retains both magnitudes and their relative sign, it leaves exactly two possible reduced words for every nonempty input. The half-turn about $j$ fixes the preparation and interchanges each generator with its inverse under conjugation. It sends the output to $(-x,y,-z)$ and preserves the order of the letters. At least one of $x,z$ is nonzero, so both signed reports occur and their decoded words are distinct. The empty word gives the single report $(0,0)$.
+
+### Can one signed scalar recover the loop word? {#ou-norm17-single-scalar-code}
+
+`MODEL` For the oriented preparation $R_Wj=(x,y,z)$ above, use the calibrated linear reading $s_\lambda=x+\lambda z$. Since $x,z$ are rational, the fixed slope $\lambda=\sqrt2$ maps distinct signed coordinate pairs to distinct scalars. The two-coordinate decoder therefore identifies every finite reduced word from this exact real reading. A magnitude-only instrument loses traversal direction. For example, the forward and inverse single loops about $i$ both have $x=0$ and give $z=\pm8/17$. [Discrimination by two coordinates](#ou-norm17-coordinate-clock-and-word)
+
+`ARGUED` Fix a depth bound $d\ge1$ and set $H=17^d$. After multiplication by $17$, each one-loop rotation matrix has off-diagonal entries $0$ or $\pm8$. Starting at $j$, induction shows that $U=Hx/8$ and $V=Hz/8$ are integers. For distinct pairs let $m,n$ be the differences of these two integers. Their algebraic norm $m^2-2n^2$ is a nonzero integer. A chord of the unit disk has length at most $2$, giving $|m-\sqrt2n|\le\sqrt3 H/4$. The separation of the signed fixed-slope readings therefore satisfies
+$$
+|\Delta s_{\sqrt2}|=\frac8H|m+\sqrt2n|\ge\frac{32}{\sqrt3 H^2}.
+$$
+If the actual slope differs from $\sqrt2$ by at most $\beta$ and the additive readout error is at most $\eta$, the error against the ideal reading is at most $\eta+\beta$ because $|z|\le1$. When their sum is strictly below $16/(\sqrt3 H^2)$, the nearest ideal reading in the finite catalogue recovers the word.
+
+A single rational reading can also be designed for the given depth. Set $K=\lfloor H/8\rfloor$, $M=2K+1=(H+3)/4$ and $\lambda=1/M$. The scaled ideal reading is
+$$
+\frac{HM}{8}s_{1/M}=MU+V,\qquad -K\le V\le K.
+$$
+If the calibration and readout errors at this slope satisfy $\eta+\beta<4/(HM)$, round the scaled reading to an integer $c$. Its residue modulo $M$ in $[-K,K]$ gives $V$, and $(c-V)/M$ gives $U$. For example, at $d=1$ one has $M=5$. The four single loops read $\pm8/17,\pm8/85$, and the empty word reads zero. The forward Euclidean gains for coordinate perturbations are $\sqrt3$ and $\sqrt{1+M^{-2}}$, respectively. The inverse precision depends on the depth. The last bound is a sufficient finite-height contract for direct integer rounding. [AXIOM-Ω finite-height precision contract](https://github.com/the-omega-institute/trureturing-books/blob/412bf0c6be8745920f4dda695df3bff0b45d7461/books/omega-math/en/ch01-axiom-omega-and-cic.md)
+
 ### How do exact frame returns and angular-window returns compare? {#ou-norm-seventeen-random-frame-returns}
 
 `MODEL` Start at the identity frame. At each step choose independently and uniformly one of the two native right-corner loops and its traversal direction, giving spatial rotations $A,A^{-1},B,B^{-1}$. Every loop returns to its base point and costs the same logarithmic clock time $\tau=-4K\log(3/5)$. Let $\alpha_m\in[0,\pi]$ be the principal angle of the net frame after $m$ loops, at time $m\tau$. We measure the return of the frame. [Two native frame loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-corner-haar-gap)
@@ -242,6 +266,14 @@ $$
 p_{2n}\sim\frac3{\sqrt\pi}(3/4)^n n^{-3/2},\qquad p_{2n+1}=0 .
 $$
 In $u=z^2$, the first nonanalytic term at $u=4/3$ is $-6\sqrt{1-3u/4}$. Its binomial coefficients give the stated asymptotic constant. The first two possible return times have $p_2=1/4$ and $p_4=7/64$. The probability of ever returning exactly after departure is $D(1)=1/3$. [Kesten, *Symmetric random walks on groups*, Theorem 3](https://doi.org/10.1090/S0002-9947-1959-0109367-6)
+
+`MODEL / ARGUED` With the clock and final frame both known, how much of the executed route remains undetermined? The clock gives the raw number $m$ of laps. The exact frame, or the calibrated $j$-ray, gives the reduced word $w$ of length $n$. Let $G(z)=\sum_{m\ge0}p_m z^m$ and use the neighboring-vertex hitting function $D(z)$ above. The number of raw histories giving this particular record is
+$$
+C_{m,n}=4^m[z^m]D(z)^nG(z).
+$$
+The walk must first visit the $n$ successive vertices on the tree geodesic to $w$. By tree symmetry and the strong Markov property, each successive first passage has generating function $D$. After reaching $w$ the generating function for being back there is $G$. Multiplying the probability by $4^m$ counts the equiprobable histories. For instance, $C_{n+2,n}=3n+4$ follows from $D(z)=z/4+3z^3/64+O(z^5)$ and $G(z)=1+z^2/4+O(z^4)$. A clock reading of three laps and a final one-letter word leave seven equally likely histories.
+
+Let $N_m$ be the reduced length and $R_m$ the spatial frame after $m$ laps. Write $H$ for Shannon entropy in bits and $s_0=1$, $s_n=4\cdot3^{n-1}$ for $n>0$. Conditioned on its length, the reduced word is uniform among $s_n$ endpoints. Hence $H(R_m)=H(N_m)+\mathbb E\log_2 s_{N_m}$. At positive radius the mean radial increment is $1/2$, while at the root it is $1$. Thus $\mathbb E N_m=m/2+\tfrac12\sum_{j<m}p_j=m/2+3/4+o(1)$ since $G(1)=3/2$. The bound $H(N_m)\le\log_2(m+1)$ gives an endpoint entropy rate of $\tfrac12\log_2 3$ bits per lap, the usual free-group walk value. The raw route supplies two bits per lap, so the mean conditional entropy of the executed labels given the exact clock and frame tends, **per lap**, to $2-\tfrac12\log_2 3\simeq1.2075$ bits. [Gouëzel, Mathéus and Maucourant, *Sharp lower bounds for the asymptotic entropy of symmetric random walks*](https://doi.org/10.4171/GGD/325)
 
 For a fixed detector window $0<\varepsilon<\pi$ and the same identity start,
 $$
