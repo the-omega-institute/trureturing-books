@@ -122,7 +122,7 @@ For a general smooth clock, $\rho\ne1$ still rules out constant speed throughout
 
 ## 3.4.1.1.9.7.5 How do three noisy function values recover a jump height? {#jump-noisy-function-values}
 
-The calibrations above use derivative jump heights. If the instrument reports function values, a known jump center admits a worst-case error calculation. Translate that center to $0$ and take an interval $[-w,w]$ containing no other jump. Let the true curve $f$ be continuous with derivative Lipschitz constant at most $L>0$ on each side. Each reported function value has absolute error at most $\delta>0$. To estimate $H=f'(0+)-f'(0-)$, take
+`ARGUED` The calibrations above use derivative jump heights. If the instrument reports function values, a known jump center admits a worst-case error calculation. Translate that center to $0$ and take an interval $[-w,w]$ containing no other jump. Let the true curve $f$ be continuous with derivative Lipschitz constant at most $L>0$ on each side. Each reported function value has absolute error at most $\delta>0$. To estimate $H=f'(0+)-f'(0-)$, take
 $$
 h=\min(w,2\sqrt{\delta/L}),\qquad
 \widehat H=\frac{Y(h)-2Y(0)+Y(-h)}h .
