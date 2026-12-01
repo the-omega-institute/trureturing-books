@@ -421,7 +421,7 @@ $$
 
 ## 在所有输入上逼近纤维相位 {#sec-ou-native-fiber-approximation}
 
-`MODEL` 对 $0\le a\le\pi/2$，用一个原生门串逼近右乘 $e^{ia}$，在全部单位旋子上的最佳算子误差为 $2\sin(\min(a,\pi/2-a)/2)$。若读出随机门串的平均向量，归一化之前的最佳误差为 $(\cos a+\sin a-1)/\sqrt2$。[纤维相位的构造与霍普夫读出的误差界](appendix-a-hopf-fiber-clocks.md#ou-fiber-phase-native-word-readouts)
+`MODEL` 对 $0\le a\le\pi/2$，用一个原生门串逼近右乘 $e^{ia}$，在全部单位旋子上的最佳算子误差为 $2\sin(\min(a,\pi/2-a)/2)$。若读出随机门串的平均向量，归一化之前的最佳误差为 $(\cos a+\sin a-1)/\sqrt2$。[纤维相位的构造与霍普夫读出的误差界](appendix-a-hopf-phase-and-signed-readouts.md#phase-ou-fiber-phase-native-word-readouts)
 
 ## 单次比较的带宽锐常数 {#ou-s3-native-one-choice-sharp-bandwidth-proof}
 

@@ -69,6 +69,7 @@
   - [Rational Inputs and Exact Right Turns of Native Gates](appendix-a-rational-orthogonal-gates.md)
   - [Calibration and Clocks for Native Gate Paths](appendix-a-native-gate-calibration-and-clocks.md)
   - [Timing the Hopf fiber with native gates](appendix-a-hopf-fiber-clocks.md)
+  - [Native Hopf phases and signed gate readouts](appendix-a-hopf-phase-and-signed-readouts.md)
   - [Boundary transport and clocks on the minimal arc body](appendix-a-arc-body-transport.md)
   - [Tangent-plane clocks from two right triangles](appendix-a-two-shape-tangent-clocks.md)
   - [Spectral Cutoffs and Three-Time Path Memory](appendix-a-window-cutoffs-and-path-memory.md)

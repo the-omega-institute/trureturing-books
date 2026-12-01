@@ -421,7 +421,7 @@ For $D=3,13,29$ the squared distances are $8/9,8/99,4/841$. The numerator is a p
 
 ## Approximating a fiber phase on all inputs {#sec-ou-native-fiber-approximation}
 
-`MODEL` For $0\le a\le\pi/2$, the best operator error when approximating right multiplication by $e^{ia}$ with a single native word on all unit spinors is $2\sin(\min(a,\pi/2-a)/2)$. Reading the mean output vector of a randomized word gives an optimal error of $(\cos a+\sin a-1)/\sqrt2$ before normalization. [Fiber-phase constructions and error bounds for Hopf readouts](appendix-a-hopf-fiber-clocks.md#ou-fiber-phase-native-word-readouts)
+`MODEL` For $0\le a\le\pi/2$, the best operator error when approximating right multiplication by $e^{ia}$ with a single native word on all unit spinors is $2\sin(\min(a,\pi/2-a)/2)$. Reading the mean output vector of a randomized word gives an optimal error of $(\cos a+\sin a-1)/\sqrt2$ before normalization. [Fiber-phase constructions and error bounds for Hopf readouts](appendix-a-hopf-phase-and-signed-readouts.md#phase-ou-fiber-phase-native-word-readouts)
 
 ## The Sharp Bandwidth Constant for One Comparison {#ou-s3-native-one-choice-sharp-bandwidth-proof}
 
