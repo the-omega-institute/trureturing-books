@@ -370,7 +370,9 @@ $$
 
 `CERT` 在半宽 $1/2$ 下，精确公式只需计算到 $e^{3t}$ 的素数幂。取匹配延迟 $t=\log2$，同一抽样上的素数 $2$ 定向相位 $e^{i\Gamma\log2}$ 可为 $Q$ 提供正弦与余弦。原生三角形需取增益 $g=(\log2)/\Phi_n$。素数幂截断为 $8$，端点 $8$ 的贡献为零。有限公式给出 $0.34380<p_Q<0.34381$ 与 $0.44032<m_Q/p_Q<0.44033$。若固定 $g=1$、$n=8$，则 $3t<\log2$，单用背景项即得 $0.17801<p_Q<0.17802$、$0.54913<m_Q/p_Q<0.54914$。此时逐次参考应提供几何延迟 $t$ 所对应的相位。
 
-`ARGUED` 重复两个门字时，什么量会累积？各次遍历之间保留同一输运标架。取仅一个符号相异的两个三角形，必要时将其中一个换成逆门字，使两根定向转轴的内积 $s\to1/3$。记 $C=\cos(\theta/2)$、$S=\sin(\theta/2)$、$\alpha=\arccos(C^2-sS^2)$。两种次序 $AB,BA$ 的四元数积具有相同的标量部 $\cos\alpha$，向量部分别为 $CS(n_A+n_B)\pm S^2(n_A\times n_B)$。异号项垂直于公共项，故两根单位转轴的内积为 $1-2D^2$，其中 $D=S^2\sqrt{1-s^2}/\sin\alpha$。 [既有的直角门序重复方案](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders)
+### 重复两种三角回路次序时，什么量会累积？ {#ou-equilateral-repeated-order-transport}
+
+`ARGUED` 取[等边三角回路的两种次序 $AB$、$BA$](#ou-native-equilateral-order-four)，以 $\theta$ 表示单个三角回路的转角。各次遍历之间保留同一输运标架。取仅一个符号相异的两个三角形，必要时将其中一个换成逆门字，使两根定向转轴的内积 $s\to1/3$。记 $C=\cos(\theta/2)$、$S=\sin(\theta/2)$、$\alpha=\arccos(C^2-sS^2)$。两种次序 $AB,BA$ 的四元数积具有相同的标量部 $\cos\alpha$，向量部分别为 $CS(n_A+n_B)\pm S^2(n_A\times n_B)$。异号项垂直于公共项，故两根单位转轴的内积为 $1-2D^2$，其中 $D=S^2\sqrt{1-s^2}/\sin\alpha$。 [既有的直角门序重复方案](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders)
 
 将每个走完的门字各重复 $m$ 次，相应提升的向量部都乘以 $\sin(m\alpha)/\sin\alpha$，相对提升的标量部为 $1-2D^2\sin^2(m\alpha)$。当 $h$ 足够小时，对每个 $m$ 它均为正。因此两个终态标架的夹角为 $4\arcsin(D|\sin(m\alpha)|)$。由 $\alpha\sim\theta\sqrt{(1+s)/2}$ 与 $D\sim\theta\sqrt{1-s}/(2\sqrt2)$ 可知，任取重复次数，一切重复次数上的角差上确界为 $h^2/2+O(h^4)$。取距 $\pi/(2\alpha)$ 最近的整数即能达到此首项，且 $mh^2\to\sqrt2\pi$。两条路径 $(AB)^m,(BA)^m$ 的终点、逐边计时记录及各自的主转角仍完全相同。
 
