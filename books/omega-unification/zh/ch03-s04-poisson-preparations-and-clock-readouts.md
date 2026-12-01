@@ -344,6 +344,19 @@ $$
 
 若在三根正交坐标轴上逐对检验，三组等式只要求 $b_1=b_2=b_3$。例如取 $\mathbf b=k(1,1,1)/\sqrt3$，所有这些直角检验都精确等价，钟速仍沿体对角线变化。这里相等的是校正读数。原始固有时还包含两只钟各自的运动因子，读出哪一种量可以在同一重逢事件核对。
 
+<a id="ou-native-einstein-three-right-turn-axes"></a>
+
+**哪三组有标记的直角转弯能探测钟速场的每个方向？** `MODEL` 在相同的 $R,T$ 下用三组标架重复[直达与折线路径的钟速比较](#ou-native-einstein-right-turn-clock-slice)。以有向轴对 $(i,j)$ 为起点。§38.18 地址 $30030$ 与 $910$ 的共轭旋子分别为 $(1+i+j+k)/2$、$(1+i-j+k)/2$，将 $(i,j)$ 分别送到 $(j,k)$、$(k,-i)$。这两个门给出导轨的取向，实验还需另行指定导轨所走的时空路径和随行的钟。[原生门的轴向循环](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-gradient)
+
+`ARGUED` 将每组有序轴对的 $e-f$ 排成矩阵 $H$ 的一行。这里三行依次为 $(1,-1,0),(0,1,-1),(1,0,1)$。取 $s=(1,-1,1)^{\mathsf T}$，Gram 矩阵 $HH^{\mathsf T}=I+ss^{\mathsf T}$ 的特征值为 $1,1,4$。在所有等权的三组有向坐标轴直角实验中，最小奇异值 $1$ 已达最优。每行恰有两项非零，绝对值均为一。两行非零位置不同便恰好共用一个坐标，内积为 $\pm1$。三行若占用同样两个坐标，就全在一个平面内。因此总有两行内积 $d$ 满足 $|d|\ge1$。这两行的二阶 Gram 矩阵有较小特征值 $2-|d|$，它给出整个 Gram 矩阵最小特征值的上界。
+
+记各组校正后的钟差为 $\delta_\ell=M_D-M_B$，并取 $\rho=\sqrt2 R|\mathbf b|<1$。由各组的正积分因子，$|\delta_\ell|\ge R|(H\mathbf b)_\ell|/(4(1+\rho)^2)$。于是
+$$
+\|\delta\|_2\ge\frac{R|\mathbf b|}{4(1+\rho)^2},\qquad
+\max_\ell|\delta_\ell|\ge\frac{R|\mathbf b|}{2\sqrt{11}(1+\rho)^2}.
+$$
+第二个界用到 $(HH^{\mathsf T})^{-1}=I-ss^{\mathsf T}/4$。凸函数 $\|H^{-1}y\|_2^2$ 在单位立方体的某个顶点取到最大值。顶点上的值为 $3-(s^{\mathsf T}y)^2/4$，最大值为 $11/4$。对这组三轴，固定 $\mathbf b$ 并令 $R\to0$，最大单项钟差下界的首项系数可达。方向 $(3,1,-1)/\sqrt{11}$ 在三行上的投影都等于 $2/\sqrt{11}$，而各积分因子都趋于 $1/4$。若每项校正钟差的绝对误差至多为 $\epsilon$，最大单项的下界超过 $2\epsilon$ 就足以把这个场的全部可能记录与恒钟速场的全部可能记录区分开。
+
 <a id="ou-native-mirror-clock-einstein-hessian"></a>
 
 **把两段正交弧的顺序对换，两份读数的和还能测出什么？** `MODEL` 考虑更广的定常时空 $g=\Omega(\mathbf x)^2\eta$，其中 $\eta$ 为闵可夫斯基度量，$\Omega>0$ 有三阶连续导数。保持同一套标记的光学直角坐标，在出发点 $p$ 用该点静止钟标定，令 $f(\mathbf x)=\Omega(\mathbf x)/\Omega(p)$。沿用[直角钟实验](#ou-native-einstein-right-turn-clock-slice)的时间表，$R$ 在固定光学坐标中计量。将各路固有时除以 $\Omega(p)T\sqrt{1-v^2/c^2}$，读数为沿路平均 $M=\int_0^1 f(\mathbf x(u))du$。这里 $u=t/T$。取正交单位向量 $e,j$，直达路为 $\mathbf x_D=p+Ru(e+j)$。两条折行路分别先走 $e$、先走 $j$。置 $w=e-j$ 和 $m(u)=\min(u,1-u)$，两路坐标便是 $\mathbf x_\pm=\mathbf x_D\pm R m(u)w$。
