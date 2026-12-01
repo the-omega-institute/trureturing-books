@@ -143,7 +143,7 @@ $$
 F_H(u)=S_H(u)+\frac1{2\pi W}\int_H^\infty\frac{\sin(tu)}{t^2}\log\frac{t}{2\pi}\,dt .
 $$
 
-`ARGUED` 对黎曼–冯·曼戈尔特计数的 $O(\log t)$ 余项分部积分，得全窗的标定误差 $R_H=\sup_{|u|\le1/H}|S(u)-F_H(u)|=O(\log H/H^2)$。有限和的斜率至少为 $\cos(1)\sum_{\gamma\le H}w_\gamma\gamma$，量级为 $\log^2H$。将尾积分的导数在无量纲相位 $1$ 处分段。低相位段给非负贡献，高相位段由分部积分控制，得到整个窗的增量斜率下界 $m_H\ge c\log^2H$，其中常数 $c>0$，且 $H$ 充分大。把读数投影到标定曲线的值域，再逐项反求钟值。四锚法线弦距误差至多为 $(\|e\|_2+2R_H)/(\sqrt2\,m_H)$，其中 $e$ 为四项测量误差。无测量噪声时，补尾后的系统误差上界为 $O(1/(H^2\log H))$。
+`ARGUED` 对黎曼–冯·曼戈尔特计数的 $O(\log t)$ 余项分部积分，得全窗的标定误差 $R_H=\sup_{|u|\le1/H}|S(u)-F_H(u)|=O(\log H/H^2)$。有限和的斜率至少为 $\cos(1)\sum_{\gamma\le H}w_\gamma\gamma$，量级为 $\log^2H$。将尾积分的导数在无量纲相位 $1$ 处分段。低相位段给非负贡献，高相位段由分部积分控制，得到整个窗的增量斜率下界 $m_H\ge c\log^2H$，其中常数 $c>0$，且 $H$ 充分大。把读数投影到标定曲线的值域，再逐项反求钟值。四锚法线弦距误差至多为 $(\|e\|_2+2R_H)/(\sqrt2\,m_H)$，其中 $e$ 为四项测量误差。无测量噪声时，补尾后的系统误差上界为 $O(1/(H^2\log H))$。 例如取 $H=65536$，可仅凭显式计数界证得 $Wm_H>0.18$ 和 $WR_H<9.5\cdot10^{-9}$，所以此模型的无噪声弦距误差小于 $8\cdot10^{-8}$。 [高度 65536 的有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322859624)
 
 用直接截断的 $S_H$ 反求时，钟值 $x/H$ 的主偏差是 $2J(x)/(H\log H)$，其中 $J(x)=\int_1^\infty\sin(xv)v^{-2}\,dv$，$|x|<1$。取四锚坐标与 $(e^{s/H},e^{-s/H},1,1)$ 成比例，$s>0$ 固定且充分小。两项相反的钟差使法线弦距误差达到 $1/(H\log H)$ 阶。这里使用冻结的经典黎曼猜想识别第一 Li 分母 $\rho(1-\rho)=\gamma^2+1/4$，尾积分使用正零点计数的显式界。[计数余量、统一逆界与达到截断误差阶的算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322504963)
 
