@@ -316,6 +316,37 @@ Only the positive side contributes to this probability. On the compact integrati
 
 `CERT` At $n=8$, $g=1$, $\eta=1/2$, the window covers precisely the fourth through eighteenth positive ordinates. Their positive-side mass lies between $0.14631$ and $0.14632$. The absolute conditional signal mean lies between $0.91210$ and $0.91211$.
 
+### Can finite tags fixed before the arc is chosen attain the full-ordinate rate? {#ou-native-right-fixed-ordinate-tags}
+
+`MODEL` Keep one binary signal $Y$ from the [equal-time right-triangle experiment](#ou-native-right-rare-sign-window), with mean $\sigma X$ given the signed ordinate $\Gamma$, where $X=\sin(t\Gamma)$. An encoder reports a label $C$ based on the same draw. Its rule is independent of the unknown orientation, and its randomization is independent of $Y$ given $\Gamma$. For a label $c$ write $p_c=\Pr(C=c)$ and $b_c=\mathbb E[X\mathbf1_{C=c}]$. Omit labels of zero probability. Let $L=\log(1/t)$ and $q=tL$ as $t\downarrow0$.
+
+`ARGUED` The joint probabilities are $(p_c+y\sigma b_c)/2$ for $y=\pm1$. The single-trial Hellinger affinity deficit between the two orientations is therefore
+$$
+\Delta=\sum_{p_c>0}p_c\left(1-\sqrt{1-(b_c/p_c)^2}\right),\qquad
+\tfrac12\sum_{p_c>0} b_c^2/p_c\le\Delta\le\sum_{p_c>0} b_c^2/p_c.
+$$
+With a fixed finite encoder, the smallest active probability $p_*$ is positive and independent of $t$. Since $\sum_c|b_c|\le\mathbb E|X|=O(tL^2)$, we obtain $\Delta\le(\mathbb E|X|)^2/p_*=O(t^2L^4)$. The sign tag attains this order. As the affinity of $N$ independent trials is $(1-\Delta)^N$, consistent recovery with any fixed finite encoder requires $Nt^2L^4\to\infty$, and the sign tag suffices under that condition. A label depending only on $|\Gamma|$ has $b_c=0$ in every cell, giving identical laws at every $t$.
+
+The constant depends on the encoder. For a fixed positive threshold $K$, flag exactly $\Gamma>K$, an event of probability $p$. Its signed mass is $b_1=A(t)/2+O_K(t)$ since the omitted positive ordinates have bounded height, and $b_0=-b_1$. The deficit is asymptotic to $A(t)^2/[8p(1-p)]$, compared with $A(t)^2/2$ for the sign tag. A fixed large $K$ can increase the coefficient while preserving the order in $t$.
+
+For at most $m$ labels, with $m$ fixed but the encoder allowed to vary with $t$, the full-ordinate order $\Delta\asymp q$ holds precisely when, at every sufficiently small $t$, at least one cell has $p_c\asymp q$ and $|b_c|/p_c$ bounded below by a positive constant. The constants are uniform and the selected cell may vary. Indeed the Poisson tail gives $\Pr(|X|>z)\le\min(1,Dq/z)$ for $0<z\le1$ and some constant $D$. Integrating level sets yields $|b_c|\le p_c$ and, for $p_c>Dq$,
+$$
+ |b_c|\le Dq\,[1+\log(p_c/(Dq))].
+$$
+Thus $b_c^2/(p_c q)$ tends to zero both when $p_c/q\to0$ and when $p_c/q\to\infty$. If $\Delta\ge c_0q$, some cell contributes at least $c_0q/m$. Its probability must lie between positive constant multiples of $q$ and its conditional bias must stay bounded away from zero. Conversely such a cell gives the lower bound, and the full-ordinate affinity bounds every encoder from above.
+
+### What can a fixed encoder with finite average message length measure? {#ou-native-right-dyadic-ordinate-tags}
+
+`MODEL` Allow a countable fixed alphabet. Report one symbol for negative ordinates and the bin index $k=\lfloor\log_2\Gamma\rfloor$ for positive ones. These messages admit a binary prefix code. Send $0$ for a negative ordinate and $k+1$ ones followed by a zero for positive bin $k$. Positive zeta ordinates exceed one. For $X=2^k\to\infty$, partial summation of the positive zero count gives
+$$
+ \Pr(X\le\Gamma<2X)\sim\frac{\log X}{8\pi W X}.
+$$
+The expected number of encoded bits is finite since $\sum_{k\ge0}(k+2)(k+1)2^{-k}<\infty$. The longest possible message has no finite bound.
+
+`ARGUED` At the receiver choose $k=\lceil\log_2(\pi/(6t))\rceil$ for the known small lag. In this entire positive bin $t\Gamma$ lies in $[\pi/6,2\pi/3]$, so the oriented conditional sine is at least $1/2$. Its mass is of order $t\log(1/t)$ by the dyadic estimate. A majority of the flagged signals attains the [full-ordinate sample rate](#ou-native-right-rare-sign-window) with an encoder that never changes with the arc.
+
+`CERT` At $\eta=1/2$, $K=64$, the fixed positive tail has mass between $0.18047$ and $0.18048$. Its limiting affinity-deficit coefficient is between $1.69031$ and $1.69033$ times that of the sign tag. For $n=8$ and $g=1$ the dyadic decoder selects $[32,64)$, containing positive ordinates five through fourteen. Their combined positive-side mass is between $0.10437$ and $0.10438$, and their conditional sine mean is between $0.94632$ and $0.94634$. These bounds use the preceding zero-table enclosures and the exact positive-side mass $1/2$.
+
 `ARGUED` What accumulates when the two words are repeated? Keep the same transported tangent frame across all traversals. Orient one of the one-sign-difference triangles by its inverse word if needed so that the two oriented axes have $s\to1/3$. Write $C=\cos(\theta/2)$, $S=\sin(\theta/2)$ and $\alpha=\arccos(C^2-sS^2)$. The two quaternion products for $AB$ and $BA$ have the same scalar part $\cos\alpha$. Their vector parts are $CS(n_A+n_B)\pm S^2(n_A\times n_B)$. The opposite terms are perpendicular to the shared term. Thus their unit axes have inner product $1-2D^2$, where $D=S^2\sqrt{1-s^2}/\sin\alpha$. [Earlier repetition protocols for right-corner words](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders)
 
 After $m$ traversals of each completed word, the vector parts of the lifts are multiplied by $\sin(m\alpha)/\sin\alpha$. The relative scalar part of the lifts is $1-2D^2\sin^2(m\alpha)$. For small $h$ this is positive for every $m$. The angle between the final frames is therefore $4\arcsin(D|\sin(m\alpha)|)$. Since $\alpha\sim\theta\sqrt{(1+s)/2}$ and $D\sim\theta\sqrt{1-s}/(2\sqrt2)$, the supremum of the angle over all repetition counts is $h^2/2+O(h^4)$. Choosing the integer nearest $\pi/(2\alpha)$ attains this leading term, with $mh^2\to\sqrt2\pi$. The endpoints, complete lists of edge clock readings and individual principal rotation angles of $(AB)^m$ and $(BA)^m$ still coincide.
