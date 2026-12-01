@@ -195,6 +195,24 @@ $$
 
 [阅读推导](appendix-a-clock-rate-inversion.md#ou-lapse-finite-budget-order)
 
+## 从有理高度证书标定法线钟阈值 {#ou-certified-cayley-clock-thresholds}
+
+`MODEL / ARGUED` [实际零点标定](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details)用 Cayley 半角作为法线角网格的间距。若仪器只得到有理高度区间 $[A,B]$，且 $0<A\le B$，已冻结的经典 RH [@thm-ou-ch03-imported-rh] 仍给出半角 $h(\gamma)=\arctan(1/(2\gamma))$。令 $e\ge0$ 为 $G$ 读数之差的上限，$p\ge0$ 为整数。归一化读数差先乘共同的 $\nu T$。要让 $p=\lfloor 2e/h(\gamma)\rfloor$ 对所有相容高度成立，充要条件是
+$$
+\frac{p h(A)}2\le e<\frac{(p+1)h(B)}2 .
+$$
+因为 $h$ 递减，左端约束在 $A$ 最强，右端约束在 $B$ 最强。故共同误差限存在恰当 $p[h(A)-h(B)]<h(B)$。
+
+写 $x_A=1/(2A)$、$x_B=1/(2B)$。对 $1-t^2\le(1+t^2)^{-1}\le1$ 积分得到 $x-x^3/3\le\arctan x\le x$，所以可直接用有理数取
+$$
+\frac{p x_A}{2}\le e<\frac{p+1}{2}\left(x_B-\frac{x_B^3}{3}\right).
+$$
+若 $p>0$ 固定且 $B-A$ 有界，这个有理区间的宽度为 $1/(4A)+O(A^{-2})$。在足够细的二进制网格上把下端点向上取整即可得到可行误差限。任一正的 $m/2^d$ 若落在精确区间，都满足 $2^{-d}\le e=O(A^{-1})$。因此所需的最少分母位数为 $\log_2 A+O(1)$。在 $p=0$ 时可取 $e=0$。
+
+取首个正零点的区间 $[14.134724,14.134726]$ 和 $p=2$。有理不等式验证 $3/64$ 在充分区间内。另有 $x_A-x_A^3/3>1/32$ 和 $3x_B/2<1/16$，故精确区间夹在 $1/32$ 与 $1/16$ 之间，分母整除 $32$ 时没有可行值。[正零点证书](appendix-a-transfer-spectrum.md#sec-ou-appa-blind-plane-gram)
+
+若参考角速度 $\nu>0$ 有理，令 $t_0(z)=0$、$t_{k+1}(z)=(t_k(z)+z)/(1-z t_k(z))$。对满足 $k h(A)<\pi/2$ 的非负整数 $k$，正切加法给出 $t_k(z)=\tan(k\arctan z)$。模型的第 $k$ 个速度阈值 $\nu\tan(kh(\gamma))$ 因而夹在两个有理值 $\nu t_k(x_B)$ 与 $\nu t_k(x_A)$ 之间。条件 $k x_A<1$ 可完全用有理数检验，并足以保证递推分母为正。
+
 ## 四锚法线钟的反演与标定 {#ou-four-anchor-normal-clock-calibration}
 
 [实际直角接合与端点法线钟](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
