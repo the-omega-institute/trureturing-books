@@ -909,6 +909,28 @@ For completeness, normal coordinates at $p$ give endpoint coordinates $x=\rho e_
 
 Suppose a common finite real-valued function $A(d)$ of distance satisfies $A(c)=A(a)+A(b)$ at every sufficiently short actual geodesic right join in that region. No continuity or analyticity of $A$ is required. Choose two regular base points of different curvatures and a path joining them within a patch with a continuously varying orthonormal frame and a common convex radius. For all sufficiently small positive $\rho$, their equal-leg opposite-end distances $c_1(\rho),c_2(\rho)$ differ by the curvature expansion. Moving the base along the patch realizes every distance between them by continuity. At all these distances $A$ must equal $2A(\rho)$, so $A$ is constant on the entire interval. The midpoint $m(\rho)=(c_1(\rho)+c_2(\rho))/2$ is continuous, positive for $\rho>0$, and tends to zero as $\rho\downarrow0$. The intermediate-value theorem shows that every sufficiently small positive $d$ occurs as such a midpoint, interior to its interval of constancy. Thus $A$ is locally constant at every point of a full connected positive interval, and consequently constant there. Taking legs and their opposite-end distance inside that interval forces the constant to equal twice itself, hence to be zero. The curvature-dependent normal clock constructed above has explicit registered endpoint dependence and a specified path family, which is how it achieves the exact scalar equivalence.
 
+### Sectional curvature and the fourth-order radial clock error {#ou-body-radial-clock-curvature}
+
+`ARGUED` On the three-dimensional regular boundary of the four-dimensional revolved arc body, keep both angular directions. The embedding above gives the induced metric $du^2+f(u)^2g_{S^2}$, where $u$ is signed meridian arclength and $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2>0$. Differentiating the unit normal above gives principal curvature magnitudes $\sqrt2$ in the meridian direction and $(2f+1)/(\sqrt2 f)$ in both angular directions. The Gauss equation gives the two sectional curvatures
+
+$$
+K_m=2+1/f,\qquad K_t=\tfrac12(2+1/f)^2.
+$$
+
+A section containing the meridian direction has curvature $K_m$. The angular plane has curvature $K_t$. The curvature of any section is $K_m+(K_t-K_m)\xi$, where $\xi$ is the squared area of its unit area element projected onto the angular plane and ranges over $[0,1]$. At the waist the two values are $4+2\sqrt2$ and $12+8\sqrt2$.
+
+Anisotropy rules out a nonzero exact radial clock at a single fixed point. Take sufficiently short equal legs of length $\ell$ and continuously turn their right-angle plane from a meridian section to the angular plane. The two extreme sections have distinct opposite-end distances by the fourth-order curvature term. The intermediate planes realize every distance between them. A distance function additive at every such right angle must equal $2T(\ell)$ throughout each interval. The interval midpoints vary continuously with $\ell$ and tend to zero, so every sufficiently small positive distance is interior to one of the intervals. The distance function is locally constant and hence constant on a whole interval of short distances. Additivity forces that constant to be zero. The argument varies the plane at a single point and needs no continuity of the clock.
+
+From a common vertex take perpendicular geodesic legs of lengths $a,b$ shrinking in a fixed positive ratio. Let $d$ be the direct distance between their ends. For a radial clock $T(\ell)=\alpha\ell^2+\beta\ell^4+o(\ell^4)$ with $\alpha>0$, the preceding normal-coordinate calculation gives
+
+$$
+T(a)+T(b)-T(d)=a^2b^2(\alpha K/3-2\beta)+o(a^2b^2).
+$$
+
+For one radial clock to cover all planes at this point, the optimal quartic coefficient is $\beta=\alpha(K_t+K_m)/12$. The errors at the two curvature extremes are equal in magnitude and opposite in sign, giving the exact worst absolute coefficient $\alpha(K_t-K_m)/6$. At the waist this is $\alpha(4/3+\sqrt2)$. Near the tips $f\to0$ and the worst coefficient diverges.
+
+Subtract the meridian-plane quartic coefficient from the angular-plane coefficient to eliminate the common $\beta$. The difference is $G(u)=\alpha(K_t-K_m)/3$. With $\alpha$ calibrated, this determines $f$ because $K_t-K_m=(2+1/f)/(2f)$ is strictly decreasing in $f$. Along a fixed angular ray, $f$ decreases strictly with $|u|$, so this reading identifies the past–future reflection class. At the waist, $f(0)-f(u)=u^2/\sqrt2+O(u^4)$, and the derivative of $K_t-K_m$ with respect to $f$ is nonzero there. Thus $G(u)-G(0)=Cu^2+O(u^4)$ with $C>0$. The worst error in recovering $|u|$ at the waist is of square-root order. On any closed sub-band away from the waist and tips there is a linear error bound. [Curvature expansion for orthogonal clocks](ch03-s04-poisson-preparations-and-clock-readouts.md)
+
 ## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
 
 `ARGUED` On round unit $S^3$ in the quaternions, take three unit points $x,y,z$ with nonantipodal consecutive pairs and nonantipodal endpoints. Write $u=x\cdot y$, $v=y\cdot z$, $w=x\cdot z$. Compare actual shortest-arc Levi-Civita transport from $x$ to $z$, directly and via $y$, in the common left-trivialized tangent frames. For projective fidelity of their unit rotation spinors, the exact loss is
