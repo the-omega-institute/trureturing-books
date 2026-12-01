@@ -153,6 +153,27 @@ Increasing the smaller probability or decreasing the larger one makes a shared r
 
 For the full-spectrum readings of the same triangular window, take $L=\max(4c,D_Q-E_Q)$ and $U=D_Q+E_Q$. The real parts of the nontrivial zeros in the sum are given by the [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis). The common-drift model takes its gain interval from the same normalization and cutoff bound above. [Derivation and exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305963790)
 
+### Recovering the exact probability interval from three readings {#ou-common-offset-probability-inversion}
+
+Let $z_0,z_1,z_R$ be the two reported references and the route score. Set $u=z_R-z_0$, $v=z_1-z_R$ and $z=u+v$. The two differences determine the report up to common translation. Write $x=pD$ and $y=(1-p)D$, and put
+$$
+\begin{aligned}
+x_0&=\max(0,u-\delta_0-\delta_R),& x_1&=u+\delta_0+\delta_R,\\
+y_0&=\max(0,v-\delta_1-\delta_R),& y_1&=v+\delta_1+\delta_R,\\
+d_0&=\max(L,z-\delta_0-\delta_1),& d_1&=\min(U,z+\delta_0+\delta_1).
+\end{aligned}
+$$
+The common bias must lie in three error intervals centered at $z_0,z_R-x,z_1-x-y$. Pairwise intersection is equivalent to $x\in[x_0,x_1]$, $y\in[y_0,y_1]$ and $d_0\le x+y\le d_1$. Thus all three written intervals must be nonempty, and $[x_0+y_0,x_1+y_1]$ must intersect $[d_0,d_1]$.
+
+When these conditions hold, set
+$$
+(x_-,y_+)=(\max(x_0,d_0-y_1),\min(y_1,d_1-x_0)),\qquad
+(x_+,y_-)=(\min(x_1,d_1-y_0),\max(y_0,d_0-x_1)).
+$$
+The first point simultaneously attains the smallest $x$ and largest $y$. If $x_-=x_0$, its coordinate sum is $\min(x_0+y_1,d_1)\ge d_0$. Otherwise $y_+=y_1$ and the sum is $d_0$. Swapping coordinates verifies the second point. The exact interval for $p=x/(x+y)$ is therefore $[x_-/(x_-+y_+),\,x_+/(x_++y_-)]$. Both endpoints are attained, and the segment between the two points gives every intermediate probability.
+
+Intersect this interval with each route's probability interval for the given projective report and comparator. One nonempty intersection identifies the route. Two nonempty intersections mean the same three scores are compatible with both routes. If every intersection is empty, the report is incompatible with the model. For example, let $z_0=0,z_1=1,z_R=1/4$ with known $D=1$, $\delta_0=0$ and $\delta_1=\delta_R=1/16$. The exact interval is $[3/16,5/16]$. Dropping the constraint $x+y=1$ widens it to $[3/17,1/3]$. [Closed inverse and exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306276657)
+
 ## Fejér phase shutters that narrow with height {#ou-app-height-dependent-fejer-shutters}
 
 `MODEL` A fixed window can suppress direction differences between nearby duration bins. When the phase shutter instead narrows with zero height, the Landau sum distinguishes two shutters whose angular resolution increases with zero height. By [@thm-ou-ch03-imported-rh], every nontrivial zero has real part $1/2$. Take the positive ordinates $\gamma\le T$ with analytic multiplicity, giving each occurrence equal initial weight. Fix a prime $p$, set $\theta_\gamma=\gamma\log p$, and read the clock $b_\gamma=\gamma/(\gamma^2+1/4)$. In the height octave $[2^k,2^{k+1})$ take $M=\max(1,\lfloor c\log(2^k)\rfloor)$. At each height draw an independent angular offset $U$ on the circle from the degree-$M$ Fejér kernel normalized to integral one. Keep the record if $\cos(\theta_\gamma+U)>0$. Write $B_0(T)$ for the population mean clock reading before selection and $B_+(T)$ for its mean conditioned on acceptance. If $0<c<2/\log p$, then
