@@ -330,6 +330,27 @@ It follows that $1-N_{11}=O(\varepsilon^2)$. The comparison with $e_2$ implies $
 
 If the largest discrepancy is $\eta$ in acute angles in radians, then $\varepsilon\le\eta$. The row argument now gives $\arccos N_{11}=O(\eta)$, and the first angle comparison gives $\arccos N_{22}=O(\eta)$. Both diagonal deficits are $O(\eta^2)$, so the same projector identity gives a linear inverse bound. In the rotation witness the first angle discrepancy is $2\arcsin((\sqrt3/2)|\sin\theta|)$, and all other angle discrepancies are $O(|\theta|)$. This gives the sharp linear exponent for angular error.
 
+### Readout equivalence for all native word actions {#sec-ch38-12-memory-native-word-stabilizers}
+
+**Finite projection model (`MODEL`).** For a §38.18 native test word $G(x)=ax\bar b$, write $a=s+A$, $b=t+B$ with $A,B$ pure. Its signed overlap is the normalized quadratic form of $M=(G+G^*)/2=stI-L_A R_B$, where $L_A$ and $R_B$ multiply on the left and right. The readout takes its absolute value. If a factor is scalar, the readout is constant. Otherwise $M$ has two two-dimensional eigenspaces with eigenvalues $st\pm\|A\|\|B\|$ on opposite sides of zero.
+
+**Equivalence test (`ARGUED`).** If a real orthogonal action $H$ preserves readout equality, the signed quotient of $H^*MH$ is constant on each signed fiber of $M$ by continuity. Each fiber on the unit sphere is a product of circles, with one circle at an endpoint. Invariance under the two independent plane rotations makes $H^*MH$ scalar on each plane, with its original spectrum. The assignments are $M$ and $2stI-M$. Both preserve the readout when $st=0$. When $st\ne0$, two original signed quotients $u,-u$ for sufficiently small $u>0$ give different absolute values after the swap, so only $M$ preserves equality.
+
+The test also applies when equality is required on rational projective inputs and their transformed rays are read in the real ambient space. The skew matrices commuting with the rational matrix $M$ solve a rational linear system. Cayley transforms of its rational solutions act on rational rays and are dense in the two independent plane rotations. Their invariance extends from rational rays to real rays by continuity. In the half–half case, normalize the sign of the test word to make $st=1/4$ and transport the rational collision $2/5,-2/5$ to its two axes. The swapped assignment then gives absolute values $1/10,9/10$.
+
+For a native carrier $H(x)=cx\bar d$, conjugation transports the two axes to $\bar c A c,\bar d B d$. Equality of two nonzero operators $L_XR_Y$ requires their factors to be proportional by reciprocal real scalars, since an operator that is both left and right multiplication has a real multiplier. Axis lengths are fixed, so a carrier must preserve each axis up to sign. A coordinate axis has eight Hurwitz units preserving its unoriented line. A body diagonal has six such units, all preserving its orientation. These counts follow from the tetrahedral rotations on the three coordinate axes and the four unoriented body diagonals. Thus the additional sign condition when $st\ne0$ is automatic for native carriers.
+
+| Test word factor types | Signed test words | Signed preserving actions | Projective preserving actions | Preserving one-step letters |
+| --- | ---: | ---: | ---: | ---: |
+| At least one scalar | 46 | 288 | 144 | 64 |
+| Both pure | 18 | 32 | 16 | 0 |
+| One pure and one half-scalar | 96 | 24 | 12 | 0 |
+| Both half-scalar | 128 | 18 | 9 | 4 |
+
+The signed pair count identifies simultaneous negation of the two factors. The projective action count also identifies $H$ with $-H$. The one-step letters have half-scalar factors. Each such factor cyclically permutes the coordinate axes and preserves its own body diagonal, giving the last column. **Finite replay (`CERT`).** Double each Hurwitz factor to enumerate the eight signed coordinate units and the sixteen sign patterns of the half-scalar units as integer tuples. Applying both doubled factors to each coordinate basis vector gives the integer carrier matrix $4H$. With $C=8(M-stI)$, compare $(4H)^\top C(4H)$ with $16C$, also accepting $-16C$ when $st=0$. Integer matrix and quaternion conjugation agree on all 82,944 ordered test and carrier pairs.
+
+Restricting the preparation domain to a single gate orbit can enlarge the stabilizer. On the orbit of $[1]$, the test $x\mapsto ix\bar i$ reads one on the four coordinate rays and zero on the eight half-unit rays. Conjugation by $(1+i+j+k)/2$ preserves those two sets. On the full rational domain, $[1]$ and $[1+i]$ both read one but their conjugated rays read one and zero.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
