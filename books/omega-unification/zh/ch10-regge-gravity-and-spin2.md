@@ -238,7 +238,7 @@ $$
 
 ### 10.2.1 守恒源极点、两螺旋度与十种时间切片的反射正性 {#sec-ch10-propagator-slices}
 
-精确展开中点傅里叶（Fourier）符号并作舒尔消元后，重非度量块仅从 $O(|k|^4)$ 起修正度量动能。施加四维规范固定函数 $F(h) = h k^\sharp - \tfrac{1}{2}k\operatorname{tr}_g(h)$ 并加入 $2\|F(h)\|_g^2/20$，二次型化为标准菲尔茨—泡利（Fierz–Pauli）张量 $k^2\bigl(h:h - \tfrac{1}{2}(\operatorname{tr}_g h)^2\bigr)/20$。由此得到任意有界守恒源 $(T, S)$ 的长波传播子首项（[守恒源长波核证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-conserved-source.py)）：
+下文的带符号极点和静态势核均沿用上述线性源耦合，采用平方边长的 Hessian $K=-D^2(S_R/\sqrt5)$。精确展开其中点傅里叶（Fourier）符号并作舒尔消元后，重非度量块仅从 $O(|k|^4)$ 起修正度量动能。施加四维规范固定函数 $F(h) = h k^\sharp - \tfrac{1}{2}k\operatorname{tr}_g(h)$ 并加入 $2\|F(h)\|_g^2/20$，二次型化为标准菲尔茨—泡利（Fierz–Pauli）张量 $k^2\bigl(h:h - \tfrac{1}{2}(\operatorname{tr}_g h)^2\bigr)/20$。对一对有界守恒边源，分别以 $T$ 和 $S$ 表示它们在傅里叶动量 $-k$ 和 $k$ 处诱导的度量应力。把中点坐标下的源配对限制在度量扰动 $\delta q_e=e^{\mathsf T}he$ 上，就得到这两个应力。求逆给出下式的长波传播子。[守恒源长波核证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-conserved-source.py)
 
 $$
 \frac{20}{k^2}\!\left(T:S - \frac{1}{2}\operatorname{tr}_g T\,\operatorname{tr}_g S\right) + O(1), \qquad k^2 = k^{\mathsf T} g^{-1} k.
@@ -252,30 +252,11 @@ $$
 
 它在物理源空间上严格半正定且秩恰为 $2$；绕传播轴转动角度 $\theta$ 时，双分量 $(T^{11} - T^{22}, 2T^{12})$ 以二倍角 $2\theta$ 旋转，正好给出两个正留数的**无质量自旋二洛伦兹螺旋度 $\pm 2$**。在静态单位质量密度源下，分子取 $1/2$，于该归一化下给出静态势核 $10/|p|^2$（实空间 $10/(4\pi r)$）。这一计算确认了：只要给定欧氏雷吉作用，长波线性极限确实承载两个自旋二自由度。
 
+附录从平方边内积推导裸高斯场的留数，并用三层守恒源检验几何反射。 [平方边内积与时间反射](appendix-h-regge-edge-norm.md#ou-regge-tt-edge-norm)
+
 要检验两个横向无迹（TT）偏振的极点留数是否相等，固定镜面与横向方向。设各尺度的守恒源交换 $G(w)=\gamma E(-1+\gamma w)$ 由反射偶接触项与谱项 $\int_{[0,\infty)}\gamma\,d\nu(u)/(1-u+\gamma uw)$ 组成，其中 $\gamma\downarrow0$，$\nu$ 是有限半正定矩阵测度，接触项在平方频率中至多为仿射，因而在 $w$ 中也是如此。对 $u>0$ 令 $x=(1-u)/(\gamma u)$。记 $L$ 为 $G$ 在 $\pm3i$ 的仿射插值。对 $f_x(w)=1/(x+w)$，按有向差 $(\delta_0 f)(a,b)=f(b)-f(a)$ 取 $3i$ 与 $-3i$ 处的值之差，再除以 $6i$，得斜率 $-1/(x^2+9)$，故插值式为 $(x-w)/(x^2+9)$。[《OMEGA 数学》§9.2 的零阶上边缘](https://github.com/the-omega-institute/trureturing-books/blob/af3f5e04e7c13c6cad271f0374e5ada7c871e6f4/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#L70)
 
-扣除 $L$ 时，仿射项与 $u=0$ 的常数贡献同时消去。对其余谱核作上述减法即得
-
-$$
-H(w)=\frac{G(w)-L(w)}{w^2+9}=\int_{\mathbb R}\frac{d\rho(x)}{x+w},
-$$
-
-其中 $\rho$ 是在 $u>0$ 处用 $1/[u(x^2+9)]$ 加权后推到 $x$ 的谱测度。权因子为正，且在每个固定尺度上随 $u\downarrow0$ 趋零。写 $-isH(-is)=R_s+iI_s$，其中 $R_s,I_s$ 为厄米分量。$R_2-R_1$ 的谱核是 $3x^2/[(1+x^2)(4+x^2)]$。由恒等式
-
-$$
-H(w)-R_1/w+I_1=-\frac{1+w^2}{w}\int_{\mathbb R}\frac{x\,d\rho(x)}{(x+w)(1+x^2)}
-$$
-
-和柯西–施瓦茨不等式可定量控制余项。对每个非实频率 $w$，左端的算子范数至多为 $C(w)\sqrt{\operatorname{tr}R_1\,\operatorname{tr}(R_2-R_1)}$，其中对所有尺度都适用的最小常数是
-
-$$
- C(w)=\frac{|1+w^2|}{\sqrt{3}\,|w|}
-       \frac{|w+2i|+|w-2i|}{2|\Im w|}.
-$$
-
-为求这个常数，令 $w=a+ih$。把余项核的模除以两个读数核的几何平均，在 $x\ne0$ 处得到 $|1+w^2|\sqrt{x^2+4}/(\sqrt{3}|w|\,|x+w|)$；在 $x=0$ 处余项核为零。谱的正性使积分的算子范数受核的模对迹测度的积分控制，再对两个读数核用柯西–施瓦茨不等式即可。比值 $\sqrt{x^2+4}/|x+w|$ 是将向量 $(x+a,h)$ 映到 $(x,2)$ 的矩阵 $M=\left(\begin{smallmatrix}1&-a/h\\0&2/h\end{smallmatrix}\right)$ 在该方向上的伸长率。这些方向在实射影直线上稠密。由 $M^{\mathsf T}M$ 的迹与行列式，最大奇异值为 $(|w+2i|+|w-2i|)/(2|h|)$。
-
-每个非零有限 $x$ 在 $1+\gamma x>0$ 时都给出锐性见证：在 $u=(1+\gamma x)^{-1}$ 放置质量 $u(x^2+9)Q$，其中 $Q$ 是秩一正交投影，滤波后即得单位迹原子。这样可逐个实现上述方向的比值，因而非实紧集上的最优常数就是 $C$ 在其上的最大值。在虚轴上，伸长率的平方为 $(x^2+4)/(x^2+h^2)$。当 $0<|h|<2$ 且 $|h|\ne1$ 时令非零 $x\to0$，当 $|h|>2$ 时令 $x\to+\infty$；当 $|h|=2$ 时任一可取的非零原子都达到等号。在 $w=\pm i$ 处余项恒为零。
+扣除仿射项后，$H(w)=(G(w)-L(w))/(w^2+9)$。由核函数计算可得正谱表示及其锐误差界。 [横向无迹通道在非实频率处的锐误差界](appendix-h-regge-edge-norm.md#ou-regge-tt-nonreal-bound)
 
 令 $P$ 为双 TT 投影，$b>0$。目标 $bP/w$ 的插值为 $-bwP/9$，相应的 $H$ 为 $bP/(9w)$。因此，允许扣除仿射项时，$G$ 在非实域局部一致趋于 $bP/w$ 的充要条件是 $R_1\to bP/9$、$I_1\to0$ 且 $\operatorname{tr}(R_2-R_1)\to0$。插值及在 $-i,-2i$ 处求值给出必要性。用误差界并从 $G$ 扣除 $L+bwP/9$，即得充分性。
 
@@ -312,7 +293,7 @@ $$
 \frac{\langle XX\rangle_E}{s}=-\frac{3a}{2}+9b+9\int_{(0,u_*]}\frac{s}{s+u}\,d\rho_0(u)+O(s).
 $$
 
-即使正质量谱在零处累积，积分也由支配收敛趋于零。因此完整曲率协方差的普通正性要求 $b\ge a/6$。仍须从格点缩放导出满足 Bianchi 恒等式的曲率协方差，并检验分离点外尔协方差的时间反射正性。
+即使正质量谱在零处累积，积分也由支配收敛趋于零。因此完整曲率协方差的普通正性要求 $b\ge a/6$。短边与长边的平方长度扰动按 $3:1$ 加权时，谱旋转后的裸高斯场给出一个算例。由二十五个截面差分式重建的线性化 Riemann 曲率协方差在两个插入端都满足微分 Bianchi 恒等式，对严格支撑在正时侧的曲率检验函数（包括只检验 Weyl 分量的函数）满足时间反射正性。这一归一化给出 $a=20$、$b=20/3=a/3$，满足上述下界。对含物质耦合的完整手征–雷吉相互作用理论，其缩放极限中的 Bianchi 恒等式与分离点 Weyl 协方差的时间反射正性仍待验证。[曲率重建与反射正性](appendix-h-regge-edge-norm.md#ou-regge-tt-edge-norm)
 
 在平直手征–雷吉原胞中，取两个同一时间片内的铰链曲率读数。令 $e_i$ 为坐标基，$h=e_1+e_2$，$x=vh-ue_3$，$y=wh-ue_4$，$g_0=I-\mathbf1\mathbf1^{\mathsf T}/5$。计算取三条有限支撑亏角行 $R_i$ 的主符号 $P_3=xx^{\mathsf T}$、$P_4=yy^{\mathsf T}$、$P_{34}=(x+y)(x+y)^{\mathsf T}$ 为输入，并取它们与几何删除列 $v_0$ 配对的首项为 $20\operatorname{tr}(P_i g_0)$。令 $J=3(R_3+R_4)-4R_{34}$。标量 Laurent 符号可交换，所以 $L_3=(R_3v_0)J-(Jv_0)R_3$ 和 $K=(R_3v_0)R_4-(R_4v_0)R_3$ 都消去 $v_0$。记 $\alpha=x^{\mathsf T}g_0x$、$\beta=x^{\mathsf T}g_0y$、$\gamma=y^{\mathsf T}g_0y$、$\Delta=\alpha\gamma-\beta^2$，并令 $U=xy^{\mathsf T}+yx^{\mathsf T}$。$J$ 的主符号为 $-P_3-P_4-4U$，代入即得 $L_3,K$ 的主应力 $S,T$：
 
@@ -340,11 +321,15 @@ $$
 
 在无限裸交叉链上，投影动量为 $(t+s,t+s,t-s,t-s)$，精确动能为 $K=(12-2T^2-TV)/20$，其中 $T=2\cos t$、$V=2\cos s$。当 $|V|<2$ 时，时间特征根 $a=(-V+\sqrt{V^2+96})/4$、$b=(-V-\sqrt{V^2+96})/4$ 满足 $a>2$、$b<-2$。两点函数为 $C_n=c x^{|n|}+d y^{|n|}$，其中 $c,d>0$、$0<x<1$、$-1<y<0$。在偶数片上取两步传递，两支的传递本征值 $x^2,y^2$ 均为正。令格距 $\ell\to0$，固定物理横向动量 $p\ne0$，取 $s=\ell p$，沿偶数片使 $\ell|n|\to\tau$，则 $\ell C_n\to(\sqrt5/|p|)\exp(-|p|\tau/\sqrt5)$。在 $V=2$ 和 $V=-2$，根对 $(a,b)$ 分别为 $(2,-3)$ 和 $(3,-2)$。各端点的无质量传递因子落在单位圆上，未投影协方差因而奇异。
 
+原始切片 $n=x_1-x_2=0$ 上的三层边源检验的是经谱旋转的完整裸高斯场。上面的转移算子分解适用于所述的非负局域权重。[三层边源的反射见证](appendix-h-regge-edge-norm.md#ou-regge-geometric-three-layer)
+
 反射正性也可以直接用格上的一组尺子检验。取时间 $n=y_1-y_2$，在每一片对步长 $(1,1,0,0)$ 的边平方长度扰动求和，再取相邻三片的二阶差分。对每个铰链放一个伯努利标记，并把共轭二次作用的两支负逆等权平均。在三十周期格上，用十二个连续的正侧差分作源，反射矩阵在每个 $0<\eta\le1/250$ 都有六个正方向和六个负方向，其中 $\eta$ 是角亏方差项的系数。原系数约为 0.0036932，落在这个区间内。即使只看这些守恒边源，这一具体传播核也无法给所选时间切片定义正的反射内积。直接读一个同片三角铰链的角亏，在十六周期格也得到严格的负反射量。格上的五个生成向量可任意置换，因而十种相邻层原始时间切片都能读到相应负方向。[有限格的反射矩阵与惯性复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b84ff28160734a6bfe71fa378b9d1808cfd3d9fa/experiments/ch39-omega-research/replay/ch39-regge-reflection-inertia.py) · [角亏复算](https://github.com/the-omega-institute/trureturing-experiments/blob/127310b717a4a17ad14b7f998c28743b83d38d55/experiments/ch39-omega-research/replay/ch39-regge-hinge-time-reflection.py) · [十种切片的整数等距](https://github.com/the-omega-institute/trureturing-experiments/blob/35748ba7e5b2ae9157bebc8ce8c3ff90c0b2dd3c/experiments/ch39-omega-research/replay/ch39-regge-ten-reflection-sources.py)
 
 交叉扇区定义在对角时间 $n=\sum_i x_i$ 与横向坐标 $m=x_1+x_2-x_3-x_4$ 同奇偶的棋盘子格上。固定 $m$ 的半片映射 $(n,m)\mapsto(1-n,m)$ 将格点送出该子格。横向动量 $s$ 和 $s+\pi$ 表示同一切片动量，且 $C_n(s+\pi)=(-1)^n C_n(s)$。因此 $y(s)=-x(s+\pi)$，两步传递谱保持不变。令 $H_{ij}(s)=C_{i+j+1}(s)$、$D_{ij}=(-1)^i\delta_{ij}$，则 $H(s+\pi)=-D H(s)D$，所以动量代表换成 $s+\pi$、源相应换成 $Df$ 时，二次型变号。裸核在 $s=\pi/2$ 的八片周期链上，两种动量代表的首个 $2\times2$ 块均为对角元零、非对角元 $5/6$。两处都用同一固定源 $(1,-1)$ 时，两次读数均为 $-5/3$。[八片固定横坐标计算 `verify`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-cross-transfer.py#L9)
 
 枚举剖分与度量的 $240$ 阶点群可知，保持该扇区并反转 $n$ 的格点对合分为两类。站点型 $(n,m)\mapsto(c-n,m)$，其中 $c$ 为偶数。PT 型 $(n,m)\mapsto(c-n,d-m)$，其中 $c\equiv d\pmod 2$。在站点型反射下，裸雷吉交叉扇区对每个 $0<s<\pi$ 都反射正。取时间周期为偶数 $N$、横向反周期长度 $M$ 为四的倍数的棋盘子格。设标量协方差 $C$ 平移不变，满足 $C(\Delta n,\Delta m+M)=-C(\Delta n,\Delta m)$，且分别关于时间和横向位移为偶。半片 PT 反射可选取原点写成 $(n,m)\mapsto(1-n,d-m)$，其中 $d$ 为奇数。取正半边 $1\le n\le N/2$ 和它模 $N$ 的反射像。反射正性成立当且仅当 $C$ 在每个模 $N$ 非零的时间间隔处为零。切片动量没有自共轭模式，改变构成实值检验的复模式的相位可使反射型变号，因此反射正性迫使每个反射傅里叶块为零。正半边给出的时差 $n+n'-1$ 遍历模 $N$ 的所有非零剩余类。
+
+在约化棋盘上，只在两点放置源就能分辨这两种格点反射。在 $(n,m)=(2,2)$ 与 $(2,-2)$ 放置符号相反的单位权重，两个方向均取周期边界。在 $8\times8$ 盒上，裸交叉偏振的反射配对除以普通方差，对站点反射 $(n,m)\mapsto(-n,m)$ 为 $19/51$，对兼有空间反转的半片反射 $(n,m)\mapsto(1-n,1-m)$ 为 $-13/51$（`NUM`）。两个周期共同趋于无穷时，采用裸符号 $K$ 或修正符号 $K'$ 的投影交叉协方差都保留这两个符号（`ARGUED`）。[有限盒与无限体积的计算](appendix-a-regge-stability.md#ou-regge-two-point-cross-source)
 
 裸雷吉交叉扇区的第二模式在长波极限的能隙为 $\operatorname{arcosh}(3/2)$。修正符号 $K'=(6+V^2)/10-VT/4$ 消去该模式，在棋盘子格上保持局域性及长波主项 $t^2/2+s^2/10$。当 $0<|V|<2$ 时，唯一的时间特征根为 $T=2(6+V^2)/(5V)$，在 $|V|=2$ 时到达无质量端点 $T=V$。当 $V=0$（$s=\pi/2$）时，所有时间动量上均有 $K'=3/5$，其逆只有时间接触项，时间特征方程没有有限根。[反射分类与第二模式的消去](https://github.com/the-omega-institute/trureturing-experiments/blob/0987c3cc83f40918fedaa72d271eab91cb526646/experiments/ch39-omega-research/replay/%E4%BA%A4%E5%8F%89%E6%89%87%E5%8C%BA%E8%B4%9F%E6%AF%94%E7%8E%87%E6%94%AF%E7%9A%84%E8%A7%84%E8%8C%83%E6%9C%AC%E6%80%A7%E4%B8%8E%E5%AF%B9%E8%A7%92%E5%88%87%E7%89%87%E5%8F%8D%E5%B0%84%E5%88%86%E7%B1%BB.md) · [精确复算 `point_group`、`check_chains`、`check_checkerboard`、`check_modified`](https://github.com/the-omega-institute/trureturing-experiments/blob/0987c3cc83f40918fedaa72d271eab91cb526646/experiments/ch39-omega-research/replay/ch39-cross-branch-reflection-classification.py)
 
@@ -352,7 +337,7 @@ $$
 
 `NUM` 取对角时间，在时间周期、横向反周期的投影 $8\times4$ 棋盘子格上，若高斯处方保留修正作用的混合向量扇区协方差，则两种站点反射均不满足反射正性。所用正侧平方边长观测量的边中点满足 $0<n<4$，其见证边的端点可以落在固定切片 $n=0$ 和 $n=4$。双偶扇区的两个负模也使完整的未旋转投影高斯权无法归一化。[铰链构造与有限盒反射证书](appendix-a-regge-stability.md#ou-regge-ten-sheet-action)
 
-以上站点正性只属于交叉扇区，而且只针对对角时间 $n = \sum_i x_i$。这条切片不在前述 $10$ 种原始切片之内：每个四单纯形沿 $n$ 跨越五层，原始切片上的分解 $T = AA^\dagger$ 在这里不适用。在同一投影动量族上，点式对称 $(12)$、$(34)$ 还分出两个与交叉扇区解耦的螺旋度 $\pm 1$ 向量扇区。其中的度规分量 $u \otimes k_\perp$ 在连续极限只剩接触项；物理螺旋度 $\pm 2$ 位于交叉偏振与正偏振 $u_1 u_1 - u_2 u_2$。两个站点型反射互换这两个向量扇区并满足 $\Theta(12)\Theta = (34)$，所以对任何协方差在这两个点式置换下不变的理论，向量扇区的站点反射型式都是纯非对角的：反射正当且仅当跨面的规范不变关联全部为零。裸雷吉的向量扇区可归一，规范不变行列式 $c = (2T^2 + 7 - 2\sin t\sin s)/25 \ge 1/5$，不含无质量极点；但在每个横向动量上，它都带有两个截断尺度的有隙格点模，能隙满足 $\ln 2 \le E \le \operatorname{arcosh}(3/2)$，二步传递本征值为负。因此它在对角切片的两个站点型反射下不反射正，横向反周期 $8 \times 4$ 盒上的局域见证给出反射期望 $-17/282$。只要共形模的处理不改变向量扇区的协方差，这一结论就与该处理无关；它不涉及长波螺旋度 $\pm 2$ 引力子，也不否定原始切片、其他单纯形作用，或无限体积中 PT 型反射的可能（[向量扇区的反射分类](https://github.com/the-omega-institute/trureturing-experiments/blob/6c0c783f5f6b1a0691611ae65607a3f018d4cebb/experiments/ch39-omega-research/replay/%E8%9E%BA%E6%97%8B%E5%BA%A6%E6%AD%A3%E8%B4%9F%E4%B8%80%E5%90%91%E9%87%8F%E6%89%87%E5%8C%BA%E7%9A%84%E6%A0%BC%E7%82%B9%E6%9C%89%E9%9A%99%E6%A8%A1%E7%A0%B4%E5%9D%8F%E5%AF%B9%E8%A7%92%E5%88%87%E7%89%87%E7%AB%99%E7%82%B9%E5%8F%8D%E5%B0%84%E6%AD%A3%E6%80%A7%E8%80%8C%E6%AD%A3%E5%81%8F%E6%8C%AF%E6%89%80%E5%9C%A8%E6%89%87%E5%8C%BA%E5%9B%A0%E5%90%AB%E5%85%B1%E5%BD%A2%E6%A8%A1%E4%B8%8D%E5%AE%9A.md) · [精确证书](https://github.com/the-omega-institute/trureturing-experiments/blob/6c0c783f5f6b1a0691611ae65607a3f018d4cebb/experiments/ch39-omega-research/replay/ch39-regge-vector-sector-reflection.py)）。正偏振所在的扇区含共形模，二次型不定，高斯权不可归一，反射正性须先指定共形模的处理才有提法。在去掉零动量的整个约化环面上，这一扇区的惯性恒为五正、一负、二零，核恰为规范方向，所以把唯一的负方向作围道旋转在每个非零动量处都良定；取逐顶点的外尔重标度方向作负方向时，这一选择还在零动量处连续，而谱意义下的负本征线在零动量处没有连续延拓。旋转之后仍不反射正：对翻转外尔重标度方向的迹旋转（吉本斯—霍金—佩里共形因子旋转的格点类比）与在平方边长平直度量下取 $\lvert K \rvert$ 的谱旋转，在 $n$ 方向周期为 $8$ 的盒上，横向动量 $s = \pi/6, \pi/4, \pi/3, \pi/2$ 的四个块在两个站点型反射下全部失败；横向反周期 $8 \times 4$ 盒上的局域见证给出反射期望 $-270721840955/3088612034704$（迹旋转）与小于 $-0.137$（谱旋转）。迹旋转的失败在湮灭全部外尔重标度方向的观测量上已经出现，与旋转项无关。两种旋转都是模型选择，结论只涉及投影动量族上的降维理论、对角时间与所检的有限盒（[正偏振扇区的共形围道旋转](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/%E6%AD%A3%E5%81%8F%E6%8C%AF%E6%89%87%E5%8C%BA%E7%9A%84%E5%85%B1%E5%BD%A2%E5%9B%B4%E9%81%93%E6%97%8B%E8%BD%AC%E5%9C%A8%E6%8A%95%E5%BD%B1%E5%8A%A8%E9%87%8F%E6%97%8F%E4%B8%8A%E8%89%AF%E5%AE%9A%E8%80%8C%E4%B8%A4%E7%A7%8D%E6%A0%BC%E7%82%B9%E6%97%8B%E8%BD%AC%E4%B8%8B%E7%9A%84%E5%8D%8F%E6%96%B9%E5%B7%AE%E5%9C%A8%E6%89%80%E6%A3%80%E6%9C%89%E9%99%90%E7%9B%92%E4%B8%8A%E5%AF%B9%E5%AF%B9%E8%A7%92%E5%88%87%E7%89%87%E4%B8%A4%E7%B1%BB%E7%AB%99%E7%82%B9%E5%8F%8D%E5%B0%84%E5%9D%87%E4%B8%8D%E5%8F%8D%E5%B0%84%E6%AD%A3.md) · [精确证书](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/ch39-regge-plus-sector-conformal-rotation.py)）。把对角时间方向取成整条格链后，这一失败并不消失。固定横向动量，反射期望是单位圆上一个实解析函数的平均，有限盒是它的等距求和：迹旋转下被积函数是有理函数，谱旋转下另加一项由负本征投影给出的解析项。在横向长度不超过 $12$ 的全部盒所含的 $12$ 个非零横向动量类上，迹旋转的局域见证在对角时间方向的无限体积中仍给出负期望，并且对一切偶盒长 $N \ge 8$ 有与 $N$ 无关的负上界，例如横向动量 $s = \pi/4$ 时小于 $-0.0566$。谱旋转在 $s = \pi/6, \pi/4, \pi/3, \pi/2$ 四个块上的无限体积值同样为负；盒长介于 $64$ 与各块一个显式门槛之间的情形尚未判定。有限盒上的单个见证未必随盒增大保持：谱旋转下 $s = \pi/3$ 块上的那个局域见证在盒长 $14$ 至 $64$ 以及无限体积中翻为正，该块的失败由另一个局域见证承担。横向方向也取无限体积、横向动量的连续区间与其他旋转仍未判定（[对角时间方向的无限体积](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/%E6%AD%A3%E5%81%8F%E6%8C%AF%E6%89%87%E5%8C%BA%E4%B8%A4%E7%A7%8D%E6%A0%BC%E7%82%B9%E5%85%B1%E5%BD%A2%E5%9B%B4%E9%81%93%E6%97%8B%E8%BD%AC%E5%9C%A8%E5%AF%B9%E8%A7%92%E6%97%B6%E9%97%B4%E6%96%B9%E5%90%91%E5%8F%96%E6%97%A0%E9%99%90%E4%BD%93%E7%A7%AF%E5%90%8E%E5%AF%B9%E6%89%80%E6%A3%80%E6%A8%AA%E5%90%91%E5%8A%A8%E9%87%8F%E4%BB%8D%E4%B8%8D%E5%8F%8D%E5%B0%84%E6%AD%A3%E4%B8%94%E8%BF%B9%E6%97%8B%E8%BD%AC%E4%B8%8B%E7%9A%84%E8%B4%9F%E6%9C%9F%E6%9C%9B%E6%9C%89%E4%B8%8E%E5%AF%B9%E8%A7%92%E6%97%B6%E9%97%B4%E6%96%B9%E5%90%91%E7%9B%92%E9%95%BF%E6%97%A0%E5%85%B3%E7%9A%84%E4%B8%8A%E7%95%8C.md) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-plus-sector-infinite-volume-reflection.py)）。
+以上站点正性只属于交叉扇区，而且只针对对角时间 $n = \sum_i x_i$。这条切片不在前述 $10$ 种原始切片之内：每个四单纯形沿 $n$ 跨越五层，原始切片上的分解 $T = AA^\dagger$ 在这里不适用。在同一投影动量族上，点式对称 $(12)$、$(34)$ 还分出两个与交叉扇区解耦的螺旋度 $\pm 1$ 向量扇区。其中的度规分量 $u \otimes k_\perp$ 在连续极限只剩接触项；物理螺旋度 $\pm 2$ 位于交叉偏振与正偏振 $u_1 u_1 - u_2 u_2$。两个站点型反射互换这两个向量扇区并满足 $\Theta(12)\Theta = (34)$，所以对任何协方差在这两个点式置换下不变的理论，向量扇区的站点反射型式都是纯非对角的：反射正当且仅当跨面的规范不变关联全部为零。裸雷吉的向量扇区可归一，规范不变行列式 $c = (2T^2 + 7 - 2\sin t\sin s)/25 \ge 1/5$，不含无质量极点；但在每个横向动量上，它都带有两个截断尺度的有隙格点模，能隙满足 $\ln 2 \le E \le \operatorname{arcosh}(3/2)$，二步传递本征值为负。因此它在对角切片的两个站点型反射下不反射正，横向反周期 $8 \times 4$ 盒上的局域见证给出反射期望 $-17/282$。只要共形模的处理不改变向量扇区的协方差，这一结论就与该处理无关；它不涉及长波螺旋度 $\pm 2$ 引力子，也不否定原始切片、其他单纯形作用，或无限体积中 PT 型反射的可能（[向量扇区的反射分类](https://github.com/the-omega-institute/trureturing-experiments/blob/6c0c783f5f6b1a0691611ae65607a3f018d4cebb/experiments/ch39-omega-research/replay/%E8%9E%BA%E6%97%8B%E5%BA%A6%E6%AD%A3%E8%B4%9F%E4%B8%80%E5%90%91%E9%87%8F%E6%89%87%E5%8C%BA%E7%9A%84%E6%A0%BC%E7%82%B9%E6%9C%89%E9%9A%99%E6%A8%A1%E7%A0%B4%E5%9D%8F%E5%AF%B9%E8%A7%92%E5%88%87%E7%89%87%E7%AB%99%E7%82%B9%E5%8F%8D%E5%B0%84%E6%AD%A3%E6%80%A7%E8%80%8C%E6%AD%A3%E5%81%8F%E6%8C%AF%E6%89%80%E5%9C%A8%E6%89%87%E5%8C%BA%E5%9B%A0%E5%90%AB%E5%85%B1%E5%BD%A2%E6%A8%A1%E4%B8%8D%E5%AE%9A.md) · [精确证书](https://github.com/the-omega-institute/trureturing-experiments/blob/6c0c783f5f6b1a0691611ae65607a3f018d4cebb/experiments/ch39-omega-research/replay/ch39-regge-vector-sector-reflection.py)）。正偏振所在的扇区含共形模，二次型不定，高斯权不可归一，反射正性须先指定共形模的处理才有提法。在去掉零动量的整个约化环面上，这一扇区的惯性恒为五正、一负、二零，核恰为规范方向，所以把唯一的负方向作围道旋转在每个非零动量处都良定；取逐顶点的外尔重标度方向作负方向时，这一选择还在零动量处连续，而谱意义下的负本征线在零动量处没有连续延拓。旋转之后仍不反射正：对翻转外尔重标度方向的迹旋转（吉本斯—霍金—佩里共形因子旋转的格点类比）与在平方边长平直度量下取 $\lvert K \rvert$ 的谱旋转，在 $n$ 方向周期为 $8$ 的盒上，横向动量 $s = \pi/6, \pi/4, \pi/3, \pi/2$ 的四个块在两个站点型反射下全部失败；横向反周期 $8 \times 4$ 盒上的局域见证给出反射期望 $-270721840955/3088612034704$（迹旋转）与小于 $-0.137$（谱旋转）。迹旋转的失败在湮灭全部外尔重标度方向的观测量上已经出现，与旋转项无关。两种旋转都是模型选择。这组有限盒检验采用对角时间和投影动量族上的降维理论（[正偏振扇区的共形围道旋转](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/%E6%AD%A3%E5%81%8F%E6%8C%AF%E6%89%87%E5%8C%BA%E7%9A%84%E5%85%B1%E5%BD%A2%E5%9B%B4%E9%81%93%E6%97%8B%E8%BD%AC%E5%9C%A8%E6%8A%95%E5%BD%B1%E5%8A%A8%E9%87%8F%E6%97%8F%E4%B8%8A%E8%89%AF%E5%AE%9A%E8%80%8C%E4%B8%A4%E7%A7%8D%E6%A0%BC%E7%82%B9%E6%97%8B%E8%BD%AC%E4%B8%8B%E7%9A%84%E5%8D%8F%E6%96%B9%E5%B7%AE%E5%9C%A8%E6%89%80%E6%A3%80%E6%9C%89%E9%99%90%E7%9B%92%E4%B8%8A%E5%AF%B9%E5%AF%B9%E8%A7%92%E5%88%87%E7%89%87%E4%B8%A4%E7%B1%BB%E7%AB%99%E7%82%B9%E5%8F%8D%E5%B0%84%E5%9D%87%E4%B8%8D%E5%8F%8D%E5%B0%84%E6%AD%A3.md) · [精确证书](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/ch39-regge-plus-sector-conformal-rotation.py)）。把对角时间方向取成整条格链后，这一失败并不消失。固定横向动量，反射期望是单位圆上一个实解析函数的平均，有限盒是它的等距求和：迹旋转下被积函数是有理函数，谱旋转下另加一项由负本征投影给出的解析项。横向周期或反周期、横向长度为偶数 $M\le12$ 的盒共给出 $12$ 个非零横向动量类。在这些类上，迹旋转的局域见证在对角时间方向的无限体积中给出负期望，对各类的所有偶时间周期 $N\ge8$ 也有与 $N$ 无关的负上界。例如，$s=\pi/4$ 块的 $f_1$ 见证给出小于 $-0.0566$ 的一致上界。谱旋转在 $s=\pi/6,\pi/4,\pi/3,\pi/2$ 四个块上的无限体积值也为负。有限盒的负见证覆盖所有偶周期 $8\le N\le64$，以及各块分别从 $N=5118,2368,1246,474$ 起的偶周期。各块在 $64$ 与相应门槛之间的偶周期仍待判定。有限盒上的单个见证未必随盒增大保持：谱旋转下 $s = \pi/3$ 块上的那个局域见证在盒长 $14$ 至 $64$ 以及无限体积中翻为正，该块的失败由另一个局域见证承担。如果迹旋转或其他围道处方尚未指定全晶格协方差，这些降维检验仍无法判定横向无限体积的反射正性（[对角时间方向的无限体积](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/%E6%AD%A3%E5%81%8F%E6%8C%AF%E6%89%87%E5%8C%BA%E4%B8%A4%E7%A7%8D%E6%A0%BC%E7%82%B9%E5%85%B1%E5%BD%A2%E5%9B%B4%E9%81%93%E6%97%8B%E8%BD%AC%E5%9C%A8%E5%AF%B9%E8%A7%92%E6%97%B6%E9%97%B4%E6%96%B9%E5%90%91%E5%8F%96%E6%97%A0%E9%99%90%E4%BD%93%E7%A7%AF%E5%90%8E%E5%AF%B9%E6%89%80%E6%A3%80%E6%A8%AA%E5%90%91%E5%8A%A8%E9%87%8F%E4%BB%8D%E4%B8%8D%E5%8F%8D%E5%B0%84%E6%AD%A3%E4%B8%94%E8%BF%B9%E6%97%8B%E8%BD%AC%E4%B8%8B%E7%9A%84%E8%B4%9F%E6%9C%9F%E6%9C%9B%E6%9C%89%E4%B8%8E%E5%AF%B9%E8%A7%92%E6%97%B6%E9%97%B4%E6%96%B9%E5%90%91%E7%9B%92%E9%95%BF%E6%97%A0%E5%85%B3%E7%9A%84%E4%B8%8A%E7%95%8C.md) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-plus-sector-infinite-volume-reflection.py)）。
 
 守恒源传播子的长波极点要给出牛顿单极，物质顶角须提供非零的常度量应力。记坐标基为 $e_i$，取时间步 $s=e_1-e_2$ 与空间基 $(b_1,b_2,b_3)=(e_1+e_2,e_3,e_4)$。令 $p_j=e^{i\theta_j}$，设 $K(p)$ 是连续的有限维正自伴转移矩阵，具有一个孤立、重数固定的本征值 $k(p)>0$，在三维空间动量的零点连通邻域内实解析且非常数。
 
@@ -402,7 +387,13 @@ $$
 2\sqrt{\operatorname{Var}(J)\operatorname{Var}(\Theta J)}\,\|c\|_1\sum_{\|x\|>R}|c_x|.
 $$
 
-此界趋于零，因此每个满足假设的协方差都有有限支撑的负见证。给定有限组协方差可取共同截断半径，半径可依赖邻域外的方差。应用于具体围道时，仍须核实正则性与上述内积下该源的负号。全动量环面上的高斯测度及连续极限需要各自的证据。
+此界趋于零，因此每个满足假设的协方差都有有限支撑的负见证。给定有限组协方差可取共同截断半径，半径可依赖邻域外的方差。对其他围道处方作同样的延拓，须有满足这些条件的全晶格协方差。
+
+前面按固定横向动量求得的正偏振读数依赖所选的源。对裸四维雷吉作用，谱旋转的模型约定（`MODEL`）是在十五个平方边长坐标 $q$ 的标准欧氏内积下取 $C=|K|^+$，其中 $K=-H$，$H=D_q^2(S_R/\sqrt5)$。这一符号使交叉偏振为正。每个非零动量上，$K$ 恰有十个正、一个负和四个零本征值（`NUM` 与 `ARGUED`）。红外估计（`ARGUED`）表明，趋近零动量时，六个非零本征值的绝对值均与 $|k|^2$ 同阶，另外五个有正的统一下界。因此谱旋转协方差 $|K|^+$ 的奇性在四维可积，每条边在无限晶格上的高斯方差有限。
+
+平移后的守恒源在两个站点反射下的时间平均配对均小于 $-0.100$。[两个站点反射的区间复算](appendix-a-regge-stability.md#ou-regge-double-reflection-interval-replay)
+
+取对角时间 $n=\sum_i x_i$ 和站点反射 $\Theta x=-(13)(24)x$。在这一归一化下，两个向量扇区的边源在一条横向动量固定的时间圆上给出的反射配对（`NUM`）恰为 $-2(1263375/64-8828\sqrt5)<0$。在邻近横向动量上作平滑滤波，再对空间滤波系数作截断（`ARGUED`），可得到一个有限支撑实源。它的全部边端点均在 $1\le n\le7$，对顶点位移不变，且反射配对仍严格为负。这就给出了该无限晶格高斯场违反对角站点反射正性的实例。相互作用测度与晶格间距趋零时的连续极限仍待确定。[全动量谱与七层边源](appendix-a-regge-stability.md#ou-regge-infinite-gaussian-reflection)
 
 ### 10.2.2 共形不稳定、固定体积反例与外曲率剪切检验 {#sec-ch10-conformal-shear}
 
@@ -725,9 +716,9 @@ $$
 
 要看这个阈值为何精确，提出共同的 $e^{-(b+x_1)v}$ 后，两支径向因子的差为 $(4/3)e^{-u^2}\sinh u(e^{-du^2}\cosh u-1)$。三次系数为 $(4/3)(1/2-d)$，在 $d=1/2$ 时首项变为 $-u^5/9$。以 $y=(b+x_1)v$ 换元，$z=h/\sqrt{b+x_1}$。在足够小的复圆上，可用 $e^{-y/2+C\sqrt y}$ 支配积分，所以可逐项积分，再用两支在 $z=0$ 的正配分值选定局部解析对数。若 $d<1/2$，$L$ 的首项为 $(4/3)(1/2-d)\Gamma(5/2)z^3$，大平移时 $L$ 递减。阈值上首项为 $-\Gamma(7/2)z^5/9$。例如 $x_1=2,x_2=5$ 在整个 $0<h\le10^{-3}$ 上都给出严格递增，因而任意五个在参考点左侧的有符号差都无法给出正的统一下界。
 
-**共用相关律与远端参考的五项辨号（手工推导，`ARGUED`）。** 只记录每支相对于同一远端平移 $B$ 的对数配分，比较量便是 $f(b)=L(b)-L(B)$。在任一固定紧窗 $J\subset(-15/8,\infty)$ 内，依次取五个探针 $b_0,\ldots,b_4$，用 $f[b_0,\ldots,b_j]$（$0\le j\le4$）作读数。重复节点用 Hermite 差商。五点全重合时，第 $j$ 项是第 $j$ 阶导数除以 $j!$。若 $B$ 超过只依赖 $J$ 的有限门槛，则在上述 $k=1$、共用同一倾斜前三槽联合律与 $0<h\le10^{-3}$ 的条件下，五项最大绝对值至少为 $c(J)h^{11}$，其中 $c(J)>0$。此界同时覆盖 $L(B)$ 的两种符号和任意探针合流。十一阶可达。对每个固定四项布局，充分小的 $h$ 可使四项精确相合。例如 $J=[-7/4,2201/100]$，可取 $B\ge10^{180}$、$c(J)=2\cdot10^{-108}$。若两支每条差商误差至多 $\eta$，$2\eta<c(J)h^{11}$ 即排除共报。误差预算作用于差商坐标。从五份相近的普通读数计算差商时，还须计入间距的放大。 [合流行列式与正权算例](appendix-a-regge-stability.md#sec-ou-appa-regge-distant-reference)
+**共用相关律与远端参考的五项辨号（手工推导，`ARGUED`）。** 只记录每支相对于同一远端平移 $B$ 的对数配分，比较量便是 $f(b)=L(b)-L(B)$。在任一固定紧窗 $J\subset(-15/8,\infty)$ 内，依次取五个探针 $b_0,\ldots,b_4$，用 $f[b_0,\ldots,b_j]$（$0\le j\le4$）作读数。重复节点用 Hermite 差商。五点全重合时，第 $j$ 项是第 $j$ 阶导数除以 $j!$。若 $B$ 超过只依赖 $J$ 的有限门槛，则在上述 $k=1$、共用同一倾斜前三槽联合律与 $0<h\le10^{-3}$ 的条件下，五项最大绝对值至少为 $c(J)h^{11}$，其中 $c(J)>0$。此界同时覆盖 $L(B)$ 的两种符号和任意探针合流。十一阶可达。对每个固定四项布局，充分小的 $h$ 可使四项精确相合。例如 $J=[-7/4,2201/100]$，可取 $B\ge10^{180}$、$c(J)=2\cdot10^{-108}$。若两支每条差商误差至多 $\eta$，$2\eta<c(J)h^{11}$ 即排除共报。误差预算作用于差商坐标。从五份相近的普通读数计算差商时，还须计入间距的放大。 [合流行列式与正权算例](appendix-h-regge-volume-readings.md#sec-ou-appa-regge-distant-reference)
 
-当两支共用同一套形状与速率的制备时，能否辨号还取决于怎样标定速率带宽。仍取六个平移 $b_j=(j-1/(2j))^2-2$、$\beta_\pm=\pm h$，取 $k=1$，固定 $T=-1,2$ 的边缘概率为 $2/3,1/3$，并设补偿速率为 $7/2+h^2U$，两种形状的速率支撑并集至多三点。在 $0\le U\le D_*$ 内，$D_*\simeq1.944370656$ 是固定制备能同时消去配分核差的三、五、七、九次项的临界带宽。一次项因这组固定的形状边缘概率恒为零。令 $G(h)$ 是制备可随 $h$ 调整时六点均值差的最小无穷范数。两种标定皆有 $G(h)=h^{11}(C_0+C_2h^2+O(h^4))$，其中 $C_0\simeq6.77658\times10^{-8}$。仅限制 $U$ 落在区间内时，最优制备容许最高速率向内移动，$C_2\simeq-2.43259\times10^{-7}$。若两个端点都必须有质量，达到该阶系数的制备在最高速率增加少量 $T=-1$ 的条件质量，$C_2$ 升至约 $-1.30432\times10^{-7}$。比较同一制备的正负两支预测时，若两支各自在每个平移点的绝对误差都小于 $G(h)/2$，仍可辨号。 [临界带宽与两种标定的推导](appendix-a-regge-stability.md#sec-ou-appa-regge-exact-span)
+当两支共用同一套形状与速率的制备时，能否辨号还取决于怎样标定速率带宽。仍取六个平移 $b_j=(j-1/(2j))^2-2$、$\beta_\pm=\pm h$，取 $k=1$，固定 $T=-1,2$ 的边缘概率为 $2/3,1/3$，并设补偿速率为 $7/2+h^2U$，两种形状的速率支撑并集至多三点。在 $0\le U\le D_*$ 内，$D_*\simeq1.944370656$ 是固定制备能同时消去配分核差的三、五、七、九次项的临界带宽。一次项因这组固定的形状边缘概率恒为零。令 $G(h)$ 是制备可随 $h$ 调整时六点均值差的最小无穷范数。两种标定皆有 $G(h)=h^{11}(C_0+C_2h^2+O(h^4))$，其中 $C_0\simeq6.77658\times10^{-8}$。仅限制 $U$ 落在区间内时，最优制备容许最高速率向内移动，$C_2\simeq-2.43259\times10^{-7}$。若两个端点都必须有质量，达到该阶系数的制备在最高速率增加少量 $T=-1$ 的条件质量，$C_2$ 升至约 $-1.30432\times10^{-7}$。比较同一制备的正负两支预测时，若两支各自在每个平移点的绝对误差都小于 $G(h)/2$，仍可辨号。 [临界带宽与两种标定的推导](appendix-h-regge-volume-readings.md#sec-ou-appa-regge-exact-span)
 
 三枚速率、两列各两个自由质量和一枚耦合共八个参数。沿用上面的零点重数论证，碰撞点组来自维数至多十六的模型对。在任一非退化的紧平移区间 $J\subset(-15/8,\infty)$ 上，碰撞条件由解析等式和不等式给出，半解析分层使入射集的闭包也至多十六维。因此，$J$ 的内部中选取十七个互异平移，有开稠密且满测度的点组可从精确读数辨识 $\beta$，其中包含有理点组。对任一这样的点组，在参数闭盒上应用 Łojasiewicz 不等式还得到 $|\beta-\beta'|\le C\|m-m'\|_\infty^\alpha$，其中 $C,\alpha>0$ 依赖布点。此处给出存在性，最少读点、可用的误差常数与实际周期格的相关形状律仍待确定。 [半解析分层与误差界](https://doi.org/10.1007/BF02699126)
 
@@ -901,7 +892,7 @@ $$
 
 在速率与形状独立的模型中，物理耦合满足 $\lvert\beta-\beta'\rvert^3\le 4\lvert u-u'\rvert$。若每个读数的误差至多为 $\varepsilon$，任何误差预算内的拟合与真实模型的读数相距至多 $2\varepsilon$。因此 $u$ 与 $\beta$ 的最坏误差分别为 $O(\varepsilon)$ 与 $O(\varepsilon^{1/3})$，且两阶都是锐的。固定一个容许的补偿速率，比较 $\beta=\pm h$。读数差按 $h^3$ 缩小，而带号立方坐标与物理耦合的差分别为 $2h^3$ 与 $2h$，故允许达到读数差一半的噪声时，两组都能给出相同的观测。[有限差商推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1906#issuecomment-7238707033)
 
-取径向幂 $k=1$，固定充分小的耦合 $+h,-t$（$h,t>0$）。正耦合参照支在补偿速率区间 $[15/8,5]$ 的三个互异内点上赋予严格正权。负耦合竞争支的补偿速率律支撑于同一区间。两支沿用与速率独立的两点形状律，在相同六个平移处读取体积均值。六个均值精确相合时，裸速率均值与方差的最小值由同一四原子律唯一达到，最大值亦然。接近均值极值时，速率律到相应端点律的最大输运距离按缺额的平方根缩小。[端点律与输运误差](appendix-a-regge-stability.md#sec-ou-regge-rate-mean-variance)
+取径向幂 $k=1$，固定充分小的耦合 $+h,-t$（$h,t>0$）。正耦合参照支在补偿速率区间 $[15/8,5]$ 的三个互异内点上赋予严格正权。负耦合竞争支的补偿速率律支撑于同一区间。两支沿用与速率独立的两点形状律，在相同六个平移处读取体积均值。六个均值精确相合时，裸速率均值与方差的最小值由同一四原子律唯一达到，最大值亦然。接近均值极值时，速率律到相应端点律的最大输运距离按缺额的平方根缩小。[端点律与输运误差](appendix-h-regge-volume-readings.md#sec-ou-regge-rate-mean-variance)
 
 若六个体积均值和裸速率均值同时精确相合，裸方差差仍可用来比较两支（手工推导与有理证书，`ARGUED`）。沿用 [附录 A.11](appendix-a.md#sec-ou-appa-regge-rate-mixtures) 的耦合带算例，取 $k=1$，形状 $T=S_R/\sqrt V$ 在 $-1,2$ 上的概率分别为 $2/3,1/3$，与裸速率独立。正支的补偿速率为 $(5/2,7/2,9/2)$，概率为 $(1/5,3/10,1/2)$。正负耦合为 $h>0$ 和 $-t<0$，负支补偿速率律 $\nu$ 支撑于 $I=[l,u]=[15/8,5]$，令 $s=h^3+t^3$。使用联合坐标
 $$
@@ -934,15 +925,15 @@ m_+(b)-m_-(b)=\frac{77}{180}\Gamma(9/2)\,h^7t^{-9/2}
 $$
 余项在 $b\ge-7/4$ 上一致。立方曲率之差是 $2h^3$，即使观察整条半直线上的均值，相关混合的统一误差界也无法取大于 $3/7$ 的 Hölder 指数。把联合律换成相同边缘的乘积，三次项恢复为 $1/3$。实际周期格能否实现这种随 $h^2$ 合流的相关速率仍待确定。 [有限体积读数的适用条件](https://github.com/the-omega-institute/trureturing-books/issues/2020)
 
-若两支可各选速率边缘，六个互异平移上的体积均值可以全部相合。仍取 $k=1$、两点形状边缘与 $\beta_\pm=\pm h$，令补偿速率为 $7/2+h^2U$，两支各用至多三个槽，且 $0\le U\le D$。对充分小的正 $h$，使六项相合的最小 $D$ 由唯一一对联合律达到。两支最高槽相等，低形状 $T=-1$ 只在正支从最低槽分出质量到中槽。对原六个平移，$D_{\min}(h)=0.9+\sqrt{294}/30-\kappa h^2+\chi h^3+O(h^4)$，其中 $\kappa\approx2.32014014849$、$\chi\approx0.05780019593$。因而低于该带宽便排除这一类精确重合（手工推导，ARGUED）。 [最窄带的推导与唯一性](appendix-a-regge-stability.md#sec-ou-appa-regge-narrowest-band)
+若两支可各选速率边缘，六个互异平移上的体积均值可以全部相合。仍取 $k=1$、两点形状边缘与 $\beta_\pm=\pm h$，令补偿速率为 $7/2+h^2U$，两支各用至多三个槽，且 $0\le U\le D$。对充分小的正 $h$，使六项相合的最小 $D$ 由唯一一对联合律达到。两支最高槽相等，低形状 $T=-1$ 只在正支从最低槽分出质量到中槽。对原六个平移，$D_{\min}(h)=0.9+\sqrt{294}/30-\kappa h^2+\chi h^3+O(h^4)$，其中 $\kappa\approx2.32014014849$、$\chi\approx0.05780019593$。因而低于该带宽便排除这一类精确重合（手工推导，ARGUED）。 [最窄带的推导与唯一性](appendix-h-regge-volume-readings.md#sec-ou-appa-regge-narrowest-band)
 
-对共用三槽速率边缘的等模反号比较，还可把七个体积均值读点合流。沿用 $k=1$ 与上述两点形状边缘，取补偿速率 $7/2+h^2U$，其中 $0\le U\le D$。用 $t=b+7/2$、$s=t^{-1/2}$，把读数写成 $tm_\pm(b)$ 关于 $s$ 的前缀差商。在任一固定的正 $s$ 紧区间上，允许节点重合，得到对整个布局一致的十一阶下界 $ch^{11}$，其中 $c>0$ 可计算，$h$ 须充分小。七点全合流时读数是同点的均值与六阶以内导数的三角换算。当 $D\ge4$，十一阶可达到，任意六项设计也可精确重合。此处的噪声预算按差商读数给定。 [七项差商证书与六项重合构造](appendix-a-regge-stability.md#sec-ou-appa-regge-seven-reading-bound)
+对共用三槽速率边缘的等模反号比较，还可把七个体积均值读点合流。沿用 $k=1$ 与上述两点形状边缘，取补偿速率 $7/2+h^2U$，其中 $0\le U\le D$。用 $t=b+7/2$、$s=t^{-1/2}$，把读数写成 $tm_\pm(b)$ 关于 $s$ 的前缀差商。在任一固定的正 $s$ 紧区间上，允许节点重合，得到对整个布局一致的十一阶下界 $ch^{11}$，其中 $c>0$ 可计算，$h$ 须充分小。七点全合流时读数是同点的均值与六阶以内导数的三角换算。当 $D\ge4$，十一阶可达到，任意六项设计也可精确重合。此处的噪声预算按差商读数给定。 [七项差商证书与六项重合构造](appendix-h-regge-volume-readings.md#sec-ou-appa-regge-seven-reading-bound)
 
 **三个共用速率槽的五点辨号（手工推导，`ARGUED`）。** 取任意固定径向幂 $k>0$、$L\ge2$，让两支在 $\beta_\pm=\pm h$ 下共用倾斜前的速率与形状联合律。补偿速率为 $7/2-h^2Y$，其中 $Y\in[-L,L]$ 至多取三个值，形状边缘仍为 $P(T=-1,2)=(2/3,1/3)$。以下只在依赖 $k,L$、与读点无关的充分小 $h>0$ 内成立，并要求 $h\le10^{-3}$、$Lh^2\le3/2$、$b_j\ge-7/4$。四项均值读数可以精确相合，五项则能辨号。同点重复时，读数依次为均值及其平移导数。
 
-五个互异平移写成 $w_j=(b_j+7/2)^{-1}$。令 $D=\sum_j w_j^{-5/2}/\prod_{i\ne j}|w_j-w_i|$。遍历共用联合律，五点最大逐项差的最小值为 $h^{11}(K_k+O_{k,L}(h^2))/D$。[Regge 专题附录](appendix-a-regge-stability.md#sec-ou-appa-regge-seven-reading-bound)给出 $K_k$ 和达到首项的构造。固定读点时，在这类成对比较中，立方曲率的锐局部 Hölder 指数为 $3/11$。若读点间距按 $h^2$ 缩小，原始信号可降至十九阶。$k=1920$ 可代入公式，实际格是否具有这些相关槽与两点形状边缘仍待确定。
+五个互异平移写成 $w_j=(b_j+7/2)^{-1}$。令 $D=\sum_j w_j^{-5/2}/\prod_{i\ne j}|w_j-w_i|$。遍历共用联合律，五点最大逐项差的最小值为 $h^{11}(K_k+O_{k,L}(h^2))/D$。[Regge 专题附录](appendix-h-regge-volume-readings.md#sec-ou-appa-regge-seven-reading-bound)给出 $K_k$ 和达到首项的构造。固定读点时，在这类成对比较中，立方曲率的锐局部 Hölder 指数为 $3/11$。若读点间距按 $h^2$ 缩小，原始信号可降至十九阶。$k=1920$ 可代入公式，实际格是否具有这些相关槽与两点形状边缘仍待确定。
 
-在固定六点 $b_j=(j-1/(2j))^2-2$（$1\le j\le6$）处，这种歧义可持续到 $h=10^{-3}$。两支共用形状与速率各自的边缘，允许槽内形状概率随支别变化。只需三枚补偿速率，跨度小于 $1.9964\cdot10^{-6}$，十二枚条件概率均至少为 $3/2500$，六点均值就能完全相同。仅凭这些均值与两个边缘估计带号立方，最坏绝对误差至少为 $10^{-9}$。 [固定耦合的闭盒证书](appendix-a-regge-stability.md#sec-ou-appa-regge-seven-reading-bound)
+在固定六点 $b_j=(j-1/(2j))^2-2$（$1\le j\le6$）处，这种歧义可持续到 $h=10^{-3}$。两支共用形状与速率各自的边缘，允许槽内形状概率随支别变化。只需三枚补偿速率，跨度小于 $1.9964\cdot10^{-6}$，十二枚条件概率均至少为 $3/2500$，六点均值就能完全相同。仅凭这些均值与两个边缘估计带号立方，最坏绝对误差至少为 $10^{-9}$。 [固定耦合的闭盒证书](appendix-h-regge-volume-readings.md#sec-ou-appa-regge-seven-reading-bound)
 
 回到速率与形状独立、各速率分量共用同一形状律的模型。若首项为偶次 $j$，而首个奇次 $m>j$，固定 $2r-1$ 个读数以消去混合参数后，一个剩余读数在零点折返。再加一个一般读数就能分开两支，因为未归一化权重的两个对数变分方向 $v^{j/2}$ 与 $v^{m/2}$ 在混合切向空间和常数之外仍线性独立。因此一般的 $2r+1$ 个读数足够。对刚得到的格点形状律，某个有限阶的奇次系数必非零。其首现阶数与形状均值决定适用哪一种局部情形。[高阶分支推导](https://github.com/the-omega-institute/trureturing-books/issues/1611#issuecomment-7230292091) · [精确三点算例](https://github.com/the-omega-institute/trureturing-books/issues/1611#issuecomment-7230342324)
 
@@ -952,7 +943,7 @@ $$
 
 在这样的邻近参数处，选取混合雅可比满秩的 $d-1$ 个读数固定，并用隐函数消去混合参数。余下读数的首个变化项为 $a\beta^j$，其中 $a\ne0$，故在零处有严格极值。两侧的值域重叠，原参数的任一开邻域内都有一对异号耦合给出全部相同读数。更少或重复的平移可补足为 $d$ 个互异平移。在偶次首项之后还有奇次项时，$2r+1$ 因此是局部单射的最少读数。
 
-`ARGUED` 在单速率模型中，若已知有界形状律的首个非零奇矩为 $m$ 阶，任取三个互异的正平移即可在零点附近辨别曲率符号。在补偿速率的紧正区间上，带号耦合具有锐误差指数 $1/m$。[反演推导、平移的选取与格点例](appendix-a-regge-stability.md#ou-regge-single-rate-coupling-stability)。
+`ARGUED` 在单速率模型中，若已知有界形状律的首个非零奇矩为 $m$ 阶，任取三个互异的正平移即可在零点附近辨别曲率符号。在补偿速率的紧正区间上，带号耦合具有锐误差指数 $1/m$。[反演推导、平移的选取与格点例](appendix-h-regge-volume-readings.md#ou-regge-single-rate-coupling-stability)。
 
 ::: {.problem #prob-ou-ch10-zero-coupling-sampling title="有限格在零曲率耦合下的局部采样"}
 计算此处形状受限格的相关形状矩，判定零耦合时哪种局部采样门槛适用。

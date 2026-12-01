@@ -310,6 +310,38 @@ For continuous physical-time position paths, the [full position-algebra criterio
 
 The actual body already has two positive comparison results. [RH energy on actual normal-time frames](appendix-a-actual-normal-frame-dynamics.md#ou-marked-normal-frame-rh) keeps actual horizontal transport and its accrued normal clock, adds a selected conditional Haar refresh of rate $\kappa\lambda$, and characterizes that rate through one/two-time mode tests. The [positive path Grams](appendix-a-actual-normal-frame-dynamics.md#ou-normal-path-rh-gram) combine a common mark, actual transport matrices and path clocks with the complete prime-power heat smoothing, giving exact clock/transport nullspaces and quantitative separation. These results retain their specified dynamics and calibration conditions. The present classification uses the same original 64-address process, height preparation, instruction clock and persistent tilt kernel; refresh has not been added to that kernel. The remaining task is an intertwiner from this original process to those actual-body dynamics or features that preserves paths, connection, reflection, probabilities, preparation and clock together, and derives physical weight and gain selection. Predictive-state classification does not supply that intertwiner or change the unfinished status of the [four physical derivations without fitting](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-4).
 
+### A single observation pair and the ternary comparison {#ou-ternary-single-pair-closure}
+
+`ARGUED` Work on the projective rotor group $G=\operatorname{Sp}(1)/\{\pm1\}\cong\mathrm{SO}(3)$, the unit quaternions with only their overall signs identified. Assume the observation equivalence is compatible globally with each of the three slots of the Omega comparison $[x,y,z]=xy^{-1}z$. It is then preserved by arbitrary left and right translations, since fixing the middle slot at the identity gives multiplication.
+
+Suppose an identified pair $x,y$ has relative rotation $h=x^{-1}y$ of principal angle $\alpha>0$. Let $\mathcal C_\alpha$ denote its conjugacy class. For two rotations from this class, the product of their positively oriented angle-$\alpha$ lifts with unit axes $u,v$ has scalar part $\cos^2(\alpha/2)-\sin^2(\alpha/2)u\cdot v$. Its absolute value ranges from $\max(0,\cos\alpha)$ to one. Conjugating the product allows any axis. Thus two factors give exactly the rotations of angle at most $\min(2\alpha,\pi)$. Inductively $k\ge2$ factors give the ball of angle $\min(k\alpha,\pi)$. To increase the number of factors, split an angle at least $\alpha$ along a common axis, and realize a smaller angle by two factors before expanding one of them by induction. The triangle inequality for the rotation angle also gives the necessary upper bound.
+
+The minimum factor count for a relative angle $\beta$ is
+
+$$
+N_\alpha(\beta)=
+\begin{cases}
+0,&\beta=0,\\
+1,&\beta=\alpha,\\
+\max(2,\lceil\beta/\alpha\rceil),&\text{otherwise}.
+\end{cases}
+$$
+
+Every such factor propagates the original identification, so one nontrivial pair makes the full ternary-compatible observation space a single class. For a metric report distance $\ell$, assume $\ell(axb,ayb)\le\ell(x,y)+\varepsilon$ for all $a,b,x,y$. If the seed has $\ell(x,y)\le\delta$, then a jump from $p$ to $pghg^{-1}$ has cost at most $\delta+\varepsilon$, by taking $a=pgx^{-1}$ and $b=g^{-1}$. A pair of relative angle $\beta$ therefore satisfies $\ell(p,q)\le N_\alpha(\beta)(\delta+\varepsilon)$. For vanishing $\alpha$, the condition $(\delta+\varepsilon)/\alpha\to0$ forces the report diameter to tend to zero.
+
+For each prescribed $\beta$ the factor count is attainable by a continuous report metric. With $\theta$ the ordinary rotation-angle distance, define
+
+$$
+d_M(p,q)=\inf_{k\ge0}\bigl(k+M\,\operatorname{dist}_\theta(p^{-1}q,\mathcal C_\alpha^k)\bigr),\qquad
+\mathcal C_\alpha^0=\{1\}.
+$$
+
+Inversion and conjugation preserve these sets. Multiplying a $k$-factor approximation and an $\ell$-factor approximation adds at most their angular errors and their factor counts, giving the triangle inequality. When $\theta(p,q)<1/M$, the zero-factor term is strictly smaller than every positive-factor term, so $d_M=M\theta$ locally and induces the ordinary topology. For a fixed angle $\beta$, the sets with fewer than $N_\alpha(\beta)$ factors are compact and separated from that rotation. Choose $M$ large enough to make all those terms cost at least $N_\alpha(\beta)$ and take $M\alpha\ge1$. This gives seed distance one, $\varepsilon=0$ by bi-invariance, and distance exactly $N_\alpha(\beta)$ at the prescribed angle.
+
+For the actual boundary registration $\rho$, both $[i]$ and $[j]$ register at the future tip. Left multiplication by $-i$ sends them to $[1]$ and $[-k]$, which register at the past and future tips respectively. This left translation is obtained by fixing two slots of the ternary comparison. It separates points in one registration fiber, so the full ternary comparison fails to descend to the actual boundary. Each proposed action on the boundary requires its own descent condition.
+
+Before boundary registration, the twelve native projected attitudes carry the left and right translations of the tetrahedral group $T\cong A_4$. The identity class of a translation-compatible equivalence is a normal subgroup. A half-turn seed normally generates the four-element subgroup, so three classes remain, with relative angle $2\pi/3$ between different classes. A three-cycle seed normally generates the whole group. When the same finite gate group acts on all attitudes, propagating a single pair only touches the two finite orbits through the seed. On a free orbit of size $144$, also before boundary registration, a seed from an element of order two leaves $72$ two-point classes, the maximum number of classes on one orbit containing a nontrivial pair.
+
 ### Clock recovery from a finite set of zeta zero frequencies {#ou-actual-body-finite-frequency-clock}
 
 `ARGUED` The frozen Riemann Hypothesis theorem gives $\rho=1/2+i\gamma$ for every nontrivial zeta zero. Fix a regular spindle meridian and take a finite set $\Gamma$ of these real ordinates. Take the signed report height from the fixed real space $V=\operatorname{span}\{1,\cos(\gamma t),\sin(\gamma t):\gamma\in\Gamma\}$, of dimension $d$, on a fixed interval. This is the model with a prescribed finite spectral height. The disk radius is $\sqrt{1-z^2}$ for height $z$, and the regular meridian speed squared is $z'^2/[8(1-z^2)]$. [Frozen Riemann Hypothesis theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)

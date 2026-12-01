@@ -2,6 +2,25 @@
 
 A native gate acts on a unit quaternion spinor. Of the $4096$ ordered pairs of native gates, $640$ agree on every input with a single gate. The [right-turn construction and pair classification](appendix-a-rational-orthogonal-gates.md#sec-ou-rational-orthogonal-gates) give the gate convention and the integer example used below. A return test applies a word expected to close and measures the discrepancy at its endpoint. <a id="ou-native-right-corner-order"></a>[Comparing two right-corner loops](appendix-a-cayley-label-information.md#ou-native-corner-holonomy) gives identical clock readings and a nonzero frame rotation.
 
+## Rational bounds for the twelve frame rates {#ou-fixed-sample-rational-data}
+
+For the [binary frame experiment](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-binary-trial-count), the ordered rates satisfy $a_i/10^{26}<p_i<(a_i+1)/10^{26}$. The lower and upper sample sizes are $n=4{,}582{,}255{,}514$ and $n+1$. At the upper sample size a report count equal to the $i$th boundary assigns the lower of the two adjacent frames with probability $u_i/2^{32}$. The cumulative probability of a decision on the lower side of this boundary is $\Pr(S<k_i)+(u_i/2^{32})\Pr(S=k_i)$ for $S\sim\operatorname{Bin}(n+1,p)$. Subtract consecutive cumulative probabilities to obtain each frame's success rate. For the lower bound the adjacent weighted likelihoods are equal at every listed boundary, so the Bayes success is independent of which side receives a tie.
+
+| Frame rank $i$ | $a_i$ | Boundary at $n$ | Boundary at $n+1$ | $u_i$ |
+|---:|---:|---:|---:|---:|
+| 1 | 37474286621219397570872910 | 1717221462 | 1717221462 | 3314735365 |
+| 2 | 37478702370317716941444624 | 1717423805 | 1717423805 | 3807099708 |
+| 3 | 37490859397344857613443064 | 1717980874 | 1717980874 | 2109923279 |
+| 4 | 37494254005459643023191109 | 1718136732 | 1718136733 | 38961684 |
+| 5 | 37496890253139004496988327 | 1718265484 | 1718265484 | 3929160984 |
+| 6 | 37499497517018848936441269 | 1718399238 | 1718399238 | 3070147203 |
+| 7 | 37502347115601627953650779 | 1718557969 | 1718557969 | 2199389337 |
+| 8 | 37505819920326644054481727 | 1718707129 | 1718707129 | 3863121874 |
+| 9 | 37509066676868855308884098 | 1718865303 | 1718865300 | 483262872 |
+| 10 | 37512514303326691079549220 | 1719038403 | 1719037667 | 2222614806 |
+| 11 | 37516308822314906852589541 | 1719185043 | 1719178242 | 3214909028 |
+| 12 | 37519452997061806168463326 | — | — | — |
+
 ## Calibrating the two gate components
 
 `CERT` Does checking every native two-to-one gate identity on every input calibrate transport along longer paths? Give each gate the sign $\sigma\in\{-1,1\}$ obtained by multiplying the six imaginary signs of its left and right trigrams. Join the two instructions and their replacing gate by edges for every valid identity. Among all $64^2$ ordered gate pairs, the $640$ identities give two connected components, each containing $32$ gates and $320$ identities, one for each value of $\sigma$. To reproduce the count, multiply the quaternion pairs. For $H_a$ followed by $H_b$, compare $(L_bL_a,R_bR_a)$ with each native pair, allowing a simultaneous sign change. From any address the resulting edges reach precisely the addresses with the same sign.
@@ -733,6 +752,34 @@ Three calibrated rays test the bilateral frame shared by the negative component 
 When each record reports a Hopf direction, axial and transverse correlations can test the phase approximation together. [Optimal errors and calibration for Hopf readouts](appendix-a-hopf-fiber-clocks.md#ou-fiber-phase-hopf-direction-errors)
 
 [Continue with gate actions that agree at one initial state.](appendix-a-rational-orthogonal-gates.md#sec-ou-gate-coincidences)
+
+## Four independent relative phases suffice to distinguish twelve frames {#ou-native-character-visibility}
+
+`MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
+
+Fix one of the twelve Hurwitz ray frames and write $O$ for its signed matrix. On each trial draw a single set of offsets $(v,w)$ independently of $\theta$ and retain it for both applications of the same depth-one word. Use the same correlated density for every frame, with respect to normalized Haar measure,
+
+$$
+1+\frac19\sum_{i,j=0}^{2}\cos(v_i-w_j-a_i+b_j),
+\qquad a=(0,18,57)\pi/32,\quad b=(14,43,13)\pi/32 .
+$$
+
+Let $Y$ record whether the starting ray and its next two arrivals are mutually orthogonal. The conditional probability is
+
+$$
+\Pr(Y=1\mid\theta,O)=\frac38-\frac{1}{18\pi^2}
+\sum_{i,j=0}^{2} O_{ji}\cos(\theta_i-\theta_{3+j}+a_i-b_j).
+$$
+
+Every occupied entry of $O$ gives a nonzero Fourier coefficient. Which linear measurements $H=A\theta\pmod{2\pi}$, with $A$ an integer matrix, preserve a distinct joint law of $(H,Y)$ for every frame? [Six-prime preparation and derivation of the conditional probability](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301666970)
+
+`ARGUED` The least rank is **four**. At rank four the six possibilities for the integer row lattice are obtained by dropping one of the six phases and retaining all integer differences among the other five. For example, a sender can record four differences relative to one of these five clocks.
+
+To see the criterion, let $\Lambda=A^\top\mathbb Z^m$, where $m$ is the number of rows. A torus character survives averaging on the fibers of $H$ exactly when its index belongs to $\Lambda$. A character that is nontrivial on the kernel averages to zero by translation invariance. At rank four the kernel's identity component is a two-torus. The finite component group is the character dual of $\Lambda_{\mathrm{sat}}/\Lambda$, where $\Lambda_{\mathrm{sat}}=(\operatorname{span}_{\mathbb Q}\Lambda)\cap\mathbb Z^6$. For example, doubling the four reference differences gives the component group $(\mathbb Z/2\mathbb Z)^4$ and removes all nine harmonics from the conditional response. For the depth-one event, the only frame-dependent terms are cosines with the nine frequency vectors $e_i-e_{3+j}$, $0\le i,j<3$. Distinct pairs have different frequencies even up to sign. The conditional probabilities thus distinguish frames exactly by the surviving entries of their signed matrices.
+
+Put two phase coordinates in the same block if their difference belongs to $\Lambda$. A left-right pair is visible within a block. Each frame has a cyclic support $j=i+k\pmod3$ with three signs whose product is one. At least two visible pairs on **each** of the three supports are necessary and sufficient. Two signs determine the third. With only one, two frames on that support have identical joint laws. A block containing $a$ left and $b$ right coordinates contributes $ab$ pairs. The within-block differences have rank $r_0=6-\#\{\text{blocks}\}\le\operatorname{rank}A$. Taking differences from one reference coordinate in each block realizes that partition at rank $r_0$. For $r_0\le3$ there are at most four visible pairs. At $r_0=4$, the partitions $4+2$ and $3+3$ allow at most five and four pairs respectively. A $5+1$ partition leaves two pairs on each support. Its internal differences generate the saturated rank-four sum-zero lattice on those five coordinates. Any rank-four row lattice containing it equals it, which proves the classification.
+
+`CERT` Enumeration of the 203 partitions gives the maximum distinguishable frame counts **1, 3, 5, 8, 12** at measurement ranks zero through four. If the decoder can use arbitrarily many independent trials, the best limiting worst-frame success probabilities at those ranks are $1/12,1/8,1/4,1/2,1$. The upper bounds for measurement rank $r$ come from all partitions with $r_0\le r$. Both optima are attained at $r_0=r$. These two statistics measure different properties of the partition into equal laws. In particular, eight distinct laws at rank three still leave a pair of frames indistinguishable. The scope is the Haar experiment. A finite list of exact heights can allow additional recovery by lookup. [Proof, rank table and exhaustive comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301940809)
 
 ## Independent calibration errors and a shared axial drift {#ou-native-independent-and-shared-calibration}
 
