@@ -782,6 +782,14 @@ $$
 
 记边际成功概率为 $R_i$，第 $0$ 个比特与第 $i$ 个比特的协方差为 $C_i$。在共享组内给定 $Y$ 后，有序事件 $01$ 的概率为 $(1-u_0)u_i=a(u_0-u_i)/(id)$。混合两种抽样方式后，得到 $C_i=\kappa[(1-R_0)R_i-(a/d)(R_0-R_i)/i]$。算得 $(R_0,R_1,R_2)=(5/12,13/40,4/15)$，$(C_1,C_2)=(1/320,1/360)$。这两个方程以 $\kappa,\kappa a/d$ 为未知量，系数行列式为 $7/172800$，因此唯一解给出 $\kappa=1/2$、$a=2$。如果 $Y$ 只有一个取值，改变共享概率不会改变任何记录的分布。固定上述三个实测边际概率，再在协方差方程中令 $\kappa=1$，第一式推得 $a=179/88$，第二式却推得 $a=55/27$。同一个孔径无法满足这两式。在相同制备与共享机制下，两个端点的轴向记录分布仍完全相同。[推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7306695560)
 
+为什么两档协方差能标定任意非单点正高度分布？取 $Y$ 的独立同分布副本 $Z$，设 $H(y)=(y+a)(y+a+d)(y+a+2d)$。将两行协方差系数按 $i=1,2$ 排列所得的行列式为
+$$
+\Delta=\frac{(1-R_0)d^2}{2}\,\mathbb E\!\left[\frac{YZ(Y-Z)^2}{H(Y)H(Z)}\right].
+$$
+确实，令 $f(y)=1/(y+a)$，则 $(u_0-u_i)/i=d f u_i$。在 $\Delta$ 中代入，再交换独立副本 $Y,Z$ 取平均。比值 $u_1(y)/u_2(y)=1+d/(y+a+d)$ 给出上式的平方因子。对严格正的非单点分布，两次抽样有正概率取不同值，故 $\Delta>0$。当 $\kappa>0$ 时，先求出 $\kappa$ 和 $\kappa a/d$，两者之比便定出孔径。$\kappa=0$ 时，这对协方差方程只能读出零共享率。[行列式推导与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318021642)
+
+能否只凭三张两位记录表完成同样的工作？实际零点高度给出 $Y=g^2+1/4>0$。在允许 $Y=0$ 的合成校准中，若高度只有一个正取值，期望中的被积项也恒为零。设 $\Pr(Y=y)=q=1-\Pr(Y=0)$，其中 $0<q<1$、$y>0$。此时 $R_i=h/(s+id)$，$s=y+a=dR_1/(R_0-R_1)$、$h=qy=sR_0$。记 $A=\mathbb E[B_0B_1]/(R_0R_1)-1$、$T=\mathbb E[B_0B_1B_2]/(R_0R_1R_2)-1$，其中 $B_i$ 为第 $i$ 位。共享时，指定 $j$ 位同时取一的概率是相应边际乘积的 $q^{1-j}$ 倍，因而 $A=\kappa(q^{-1}-1)$、$T=\kappa(q^{-2}-1)$。若 $\kappa>0$，可由三位同读恢复 $q=A/(T-A)$、$y=h/q$、$a=s-y$ 和 $\kappa=Aq/(1-q)$。例如 $d=1$ 时，两组 $(q,y,a,\kappa)=(1/2,2,2,1/3),(2/3,3/2,5/2,2/3)$ 的三张两位表逐项相同，三位同时取一的概率分别为 $1/60$ 和 $11/720$。[完整记录的识别与逐格复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318319271)
+
 ### 三个素数通道能否恢复零点抽取的共享方式？ {#ou-folded-prime-three-partitions}
 
 `MODEL` 取三个不同素数 $p_i$ 和固定的正整数谐波阶数 $k_i$。每条记录先为三个通道随机抽取一个分区。各块独立地从高度 $H$ 以下的正零点纵标中均匀抽取一个 $X$，按重数计。同块通道共用该次抽取。记 $V_i=\cos(k_i X\log p_i)$，给定校准的边缘均值 $\mu_i$，置 $Z_i=V_i-\mu_i$、$A_i=p_i^{-k_i/2}\log p_i$。这个实验在同一条记录中分别读取三个通道。附录 G.5.2 的四段时钟通过改变终端相位求出其分区分布。[双通道素数校准](#ou-folded-prime-channel-covariance) · [四段时钟的分区实验](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
