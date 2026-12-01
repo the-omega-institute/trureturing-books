@@ -84,6 +84,32 @@ Put $r=x/y$ and remove the common scale $4y$ from the imaginary coordinates. Fro
 
 `CERT` Unequal legs allow an integer input to give an exact right turn. Normalize the homogeneous vector $(-109,25,63,-13)$ and apply gates $30030,14$ in order. Let $a,b$ be the angular lengths of the two short legs and $c$ that of the direct arc. The three inner products give $\cos a=54/73$, $\cos b=50/57$ and $\cos c=(54/73)(50/57)$. The spherical cosine law gives a right angle at the turn. The direct gate $910$ reaches the same spinor.
 
+<a id="ou-native-unequal-altitude-clock-split"></a>
+
+**What do the endpoint overlap and corner height tell us about the two leg clocks?** `ARGUED` Write $u=\cos a,\ v=\cos b$ for the leg cosines of a spherical right turn and $p=uv\in(0,1)$ for the endpoint overlap. In a common spatial frame one can measure the height $h$ of the corner above the direct arc. This is also the distance between the paths when arbitrary continuous monotone retiming is allowed. Put $s=\sin^2h$ and use the calibrated logarithmic readings $T_1=-K\log u,\ T_2=-K\log v$ with $K>0$. [Trace distance and altitude](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-right-trace-distance)
+
+$$
+s_*=\frac{1-p}{1+p},\qquad
+(1-p^2)(s_*-s)=(u-v)^2
+=2p\bigl(\cosh((T_1-T_2)/K)-1\bigr).
+$$
+
+The first equality follows by expanding the height formula $(1-p^2)s=(1-u^2)(1-v^2)$. At fixed $p$, let the larger leg cosine $u$ run from $\sqrt p$ towards $1$ with $v=p/u$. The two real acute legs realize exactly $0<s\le s_*$. Equal legs reach the maximum, and including a zero-length leg adds $s=0$. This interval describes right turns on the round sphere. A specified pair of native gates at rational input can impose additional restrictions. The total clock reading is $U=-K\log p$. The individual readings are $(U-D)/2$ and $(U+D)/2$, where
+$$
+D=|T_1-T_2|=M_p(s_*-s),\qquad
+M_p(t)=2K\operatorname{arsinh}\sqrt{\frac{(1-p^2)t}{4p}} .
+$$
+Exchanging the legs preserves $p,s$, so these two spatial observations determine the readings up to exchange. A separate measurement of the Levi-Civita rotation magnitude $\Phi$ around the same triangle gives a consistency check. From $\tan(\Phi/2)=\tan(a/2)\tan(b/2)$ one obtains $\sin^2\Phi=s\,s_*$. [Parallel transport and the split clock](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
+
+Hold $p$ exact. If two feasible values of $s$ differ by at most $\delta$, where $0<\delta<s_*$, the largest possible difference in recovered $D$ is $M_p(\delta)$. Indeed, $M_p$ is increasing and concave with $M_p(0)=0$, and $s=s_*$, $s'=s_*-\delta$ attain the bound. Near equal legs the worst error in the clock difference is therefore asymptotic to $K\sqrt{(1-p^2)/p}\,\sqrt\delta$. Each sorted leg reading has half this error. For the integer input above, $p=900/1387$, $s=1807337/10023921$ and $s_*=487/2287$. The recovered difference is exactly $K\log(1825/1539)$. At this particular $p$, balance requires the irrational leg cosine $30/\sqrt{1387}$. The continuous spherical model attains the worst error, while the bound also applies to the rational native inputs.
+
+Suppose one also records where the perpendicular foot falls along the direct arc. Let $\lambda$ be its angular distance in radians from the labelled start and $c=\arccos p$ the angular length of the direct arc. The normalized projection gives $u=\cos h\cos\lambda$ and $v=\cos h\cos(c-\lambda)$. The signed difference and its derivative are
+$$
+J=T_1-T_2=K\log\frac{\cos(c-\lambda)}{\cos\lambda},\qquad
+\frac{dJ}{d\lambda}=\frac{K\sin c}{\cos\lambda\cos(c-\lambda)} .
+$$
+For $0<\lambda<c<\pi/2$ the denominator equals $[p+\cos(2\lambda-c)]/2$. Every interior foot occurs in a real spherical right turn by setting $\cos^2h=p/[\cos\lambda\cos(c-\lambda)]$. At fixed $p$, changing the foot reading by at most $\eta$ radians changes the signed clock difference by at most $K\tan(c)\,\eta$. This global Lipschitz constant is sharp. The derivative approaches $K\tan c$ at either endpoint and stays strictly below it inside the arc. At equal legs the foot bisects the arc and the slope is $2K\tan(c/2)$. Reflecting the foot to $c-\lambda$ preserves the height and reverses the sign of $J$. In the integer example $v>u$, hence $\lambda>c/2$ and the first leg takes longer on this clock.
+
 `ARGUED` Both legs can be arbitrarily short at once. Take a homogeneous representative $q=(w,1,1+t,1-t)$ and write $N=q\cdot q$. For $t\ne0$ the right-angle condition reduces to $w^2(3t-4)=-3t^3+2t^2+3t+12$. With $X=112/(3t-4)$ and $Y=3wX$ this gives the elliptic curve
 
 $$
