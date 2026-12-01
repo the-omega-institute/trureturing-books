@@ -704,6 +704,17 @@ $$
 
 Thus $h'=q_a'-q_b'>0$. Throughout the first half $N_{\mathrm{e}}\ge N_{\mathrm{l}}$, with strict inequality on an open interval inside the bump. This idealized midpoint switch distinguishes the two orders. On a small symmetric interval at the midpoint where the lapse profiles agree, both clocks can instead use the same smooth transition in slowness $p=1/v$. If slownesses at reflected positions sum to $1/a+1/b$, the transition preserves both the coordinate duration and the proper-time gap.
 
+Two unit-length cells give a wholly rational instance. Set $c=1$, use slowness $5/3$ in the first cell and $125/117$ in the second, and let the two lapses occur in orders $(39/25,1)$ and $(1,39/25)$. The four values of $F(N,p)=\sqrt{N^2p^2-1}$ form the matrix below, with rows in slowness order and columns in lapse order $1,39/25$.
+
+$$
+\begin{pmatrix}
+4/3 & 12/5\\
+44/117 & 4/3
+\end{pmatrix}.
+$$
+
+Each positive entry squares to the corresponding $N^2p^2-1$. Both routes have coordinate duration $320/117$. Their proper times are $1624/585$ and $8/3$, a gap of $64/585$. At one common constant speed the piecewise-constant model adds one unit-length contribution for each lapse, so exchanging their order preserves the sum.
+
 To measure $N(x)$, repeat the trip along a single route, varying the speed only in a small interval around arclength $x$. Allow instantaneous turns at joins as in the piecewise route model. Choose $x$ in the interior of a smooth leg and a common constant baseline $1/b<p_0<1/a$ for the slowness $p=dt/ds=1/v$. Take a smooth $\psi$ compactly supported in $(-1,1)$ with $\int\psi=0$ and $\int\psi^2=1$. Make one run at $p_0$ and one at each of the two slownesses
 
 $$
