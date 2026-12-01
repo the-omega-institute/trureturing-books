@@ -192,6 +192,62 @@ The right side is positive, since $1-xy-xz-yz>0$ follows from $S<\pi$. Along the
 
 For the stated leg tangents $1/20,1/15,1/3$, the fractions are $P=178752/226565$, $\cos S=144957/226565$, $T_3=1214683/1215951$ and $W/(1+P)^2=163139768464/164281870489$. Exact squared comparisons enclose $T_3-T_2$ between $0.0012785$ and $0.0012787$. The geometric equal-length construction gives the common physical time at a common speed. The common critical-line phase at the same retained zero and logged exposure can therefore coexist with a strict difference in the actual closed tangent transport. [Frozen critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
+### Signed spin measurements at a short common clock {#ou-short-orthogonal-signed-spin-clock}
+
+Fix three positive numbers $A,B,C$, with $C$ maximal, and set $s=A+B+C$, $e=AB+AC+BC$ and $q=A^2B^2+A^2C^2+B^2C^2$. For $s^2\leq 2(A^2+B^2+C^2)$, every sufficiently small scale $t>0$ admits an actual three-leg route of normal leg angles $t(A,B,C)$ and a two-leg route with the same endpoints, normal angle sum, product clock and actual arclength. Each of the three right joins is orthogonal in the induced body metric. Their closed normalized tangent trace difference is $(ABC s/6)t^4+O(t^6)$. Their signed relative spinor is separated from both central signs by a positive multiple of $t^2$.
+
+**Matching normal legs.** Put $P=\cos(tA)\cos(tB)\cos(tC)$ and $S=ts$. For sufficiently small $t$, at fixed sum $S$ the pair product $\cos a_t\cos b_t$ varies over $(\cos S,(1+\cos S)/2]$. This follows from $2\cos a_t\cos b_t=\cos S+\cos(a_t-b_t)$. The triple product exceeds $\cos S$. The remaining condition $P\leq(1+\cos S)/2$ follows from the coefficient $[s^2-2(A^2+B^2+C^2)]/4$ of $t^2$ in the difference. In the boundary case that coefficient is zero and the coefficient of $t^4$ is $-ABC s/3$, using $e^2=q+2ABC s$. Take $a_t\leq b_t$. The common sum and $\sin a_t\sin b_t=P-\cos S$ give $a_t/t\to a$ and $b_t/t\to b$, the ordered roots of $X^2-sX+e$. They satisfy $A<a\leq b<C$. Indeed $C>s/2$ follows from $s^2\leq 2\sum A_i^2<2Cs$, and the polynomial has positive values $BC$ at $A$ and $AB$ at $C$.
+
+**Equal actual arclength.** Choose an orthonormal ambient basis $N_1,V,E_2,E_3$ and put
+
+$$
+N_0=\cos(tA)N_1-\sin(tA)V,\quad N_2=\cos(tB)N_1+\sin(tB)E_2,\quad N_3=\cos(tC)N_2+\sin(tC)E_3.
+$$
+
+Mount the body latitude axis along $K=uV+vE_3$ with $u=\cos\vartheta$, $v=\sin\vartheta$. The middle arc lies on the waist, and its angular tangent makes both triple joins actual right joins. Write $F(\vartheta)=Au+Cv$. A two-leg route with its incoming tangent angular at the join exists on any compact mounting interval where $F<b$. To see this, set $h_0=K\cdot N_0$, $K_0=K-h_0N_0$ and $D=(N_3-PN_0)/\sqrt{1-P^2}$. The pair's middle normal $N'=\cos a_t N_0+\sin a_t W$ has the required endpoint distances and incoming tangent when the unit tangent $W$ satisfies
+
+$$
+W\cdot D=\frac{\cos b_t\sin a_t}{\sqrt{1-P^2}},\qquad W\cdot K_0=h_0\tan a_t.
+$$
+
+Writing $L=\sqrt{a^2+b^2}$, the two right sides converge to $a/L$ and $0$, while $|K_0|\to1$ and $D\cdot K_0\to F/L$. Hence the minimum squared norm solving the two linear equations tends to $a^2/(L^2-F^2)<1$ uniformly on the interval. Adding a vector in their oriented perpendicular tangent direction gives a continuous unit solution. The endpoint overlap $P=\cos a_t\cos b_t$ makes the pair's normal join right. Its angular incoming tangent then makes the actual join right.
+
+At the waist write $\lambda=1/\sqrt2$ and $\mu=\sqrt2 r/M<\lambda$ for the meridian and angular inverse Gauss scales. Let $g(k)=\sqrt{\mu^2+(\lambda^2-\mu^2)k^2}-\mu$. Each leg has heights $O(t)$, so its inverse-Gauss length per unit normal angle tends uniformly to $\mu+g(k)$, where $k$ is the limiting first-coordinate derivative of its unit normal tangent. This uses the meridian normal component $k/\sqrt{1-h^2}$ at latitude height $h$ and the continuous angular scale. The triple's three limiting derivatives are $u,0,v$. The short pair leg has derivative zero in the limit, and the long leg's derivative tends to $F/b$ from its total height increment. The actual length difference divided by $t$ therefore tends uniformly to
+
+$$
+A g(u)+C g(v)-b g(F/b).
+$$
+
+At $\vartheta=0$ the difference is positive by strict convexity of $g$ and $A<b$. Use the bracket ending at $\vartheta_c=\arctan((b-A)/C)$. On this bracket $v<F/b\leq u$ and $F<b$. At its right end $F/b=u$ and the difference is $C[g(v)-(v/u)g(u)]<0$. Its derivative is $-Av[g'(u)-g'(F/b)]-Cu[g'(F/b)-g'(v)]<0$ throughout the bracket. Thus the limiting zero is simple. The exact length difference divided by $t$ is analytic near that limiting zero. Indeed $a_t/t,b_t/t$ have analytic extensions because $b_t-a_t=2\arcsin\sqrt{(1+\cos(ts))/2-P}$ and the quantity under the square root has a positive leading coefficient at degree two or four. After rescaling each of the five minor-arc integrals to a unit interval, its height and its height derivative are analytic in $t$ and $\vartheta$. The initial derivative on the long pair leg, computed from its endpoints, divides by $\sin b_t$, with a removable zero since the endpoints' heights are $O(t)$ and $b_t/t\to b>0$. The inverse Gauss line element is analytic near the waist and has positive argument under its square root. The implicit function theorem gives a locally unique analytic equal-arclength mounting for each sufficiently small $t$. Its arcs lie in the regular belt. The same constant subluminal speed gives equal elapsed and proper times in the stated ultrastatic model.
+
+**Spin resolution.** Write $\Omega_2,\Omega_3$ for the principal rotation angles of the closed tangent maps, so $3T_j=1+2\cos\Omega_j$. The exact pair trace gives $\sin\Omega_2=(P-\cos S)/(1+P)$. For the triple, put $(u_1,u_2,u_3)=(1-\cos(tA),1-\cos(tB),1-\cos(tC))$. The trace numerator gives $1-\cos\Omega_3=[2\sum_{i<j}u_i u_j-3u_1u_2u_3]/[2(1+P)]$. Consequently
+
+$$
+\Omega_2=et^2/2+O(t^4),\qquad \Omega_3=\sqrt q\,t^2/2+O(t^4),\qquad T_3-T_2=ABC s\,t^4/6+O(t^6).
+$$
+
+Choose signed unit lifts $g_2,g_3$ in a common based Spin(3) frame. The absolute inner product of their coordinate vectors is at most $\cos((\Omega_2-\Omega_3)/2)$ because their unit rotation axes have inner product of magnitude at most one. Thus the distance of $R=g_3\bar g_2$ to $\{1,-1\}$ is at least $d=2\sin((\Omega_2-\Omega_3)/4)=(e-\sqrt q)t^2/4+O(t^4)$. The coefficient is positive. For lifts continued from zero angles, the triangle inequality also gives $|R-1|=O(t^2)$.
+
+The common closing chord strengthens this bound. Write $c_i,s_i$ for the triple leg cosines and sines, and $V_0=N_3-PN_0$ for the closing chord's tangent projection at the common start. In the triple's adapted basis, the preceding closed transport formula gives the three axial coordinates of its skew difference as
+
+$$
+2\sin\Omega_3\,n_3=\frac{(s_2s_3(1+c_1),-s_1s_3(1+c_2),s_1s_2(1+c_3))}{1+P},
+$$
+
+where $n_3$ is its unit rotation axis. Indeed the forward tangent block $B$ is upper triangular with $B_{ij}=-s_i s_j\prod_{i<k<j}c_k$ for $i<j$, and the scalar tangent row has $w_j=-s_j\prod_{k<j}c_k$. The closed tangent block is $B-V_0w^\top/(1+P)$. Subtracting its transpose yields the formula. Dotting with $V_0=(s_1c_2c_3,s_2c_3,s_3)$ gives $2\sin\Omega_3\, n_3\cdot V_0=s_1s_2s_3$. The pair axis is perpendicular to $V_0$, which bounds the absolute axis inner product by $\sqrt{1-\kappa^2}$ for $\kappa=s_1s_2s_3/[2\sin\Omega_3\sqrt{1-P^2}]\in(0,1)$. In the quaternion bound one may thus replace $\cos((\Omega_2-\Omega_3)/2)$ by the strictly smaller $\cos(\Omega_2/2)\cos(\Omega_3/2)+\sqrt{1-\kappa^2}\sin(\Omega_2/2)\sin(\Omega_3/2)$.
+
+**Prime-power calibration.** In the coherent measurement model, pair endpoint preparations $g_jm_\gamma,g_2m_\gamma$ with the same right mark $m_\gamma=\exp(i\gamma\tau)$ at their common exposure $\tau$. The critical-line input gives a unit mark. Conditional on the endpoints, measuring independently against quaternion coordinate references $1,i,j,k$ gives two signed binary outcomes with means equal to their registered coordinates. For one output coordinate, there are four reference pairs whose quaternion products with the second reference conjugated contribute to that coordinate. Choose among these four uniformly and multiply the binary product by four and its known sign. The conditional mean is the corresponding coordinate of $(g_jm_\gamma)\overline{g_2m_\gamma}=g_j\bar g_2$. This model requires coherent signed access in the common frame.
+
+For a fixed integer $n>1$, use the three-leg route in the first arm with probability $(1\pm\cos(\gamma\log n))/2$ in the two complementary preparations. Use the two-leg route otherwise. The same signed conditional readout must apply in the pure and mixed settings after conditioning on the chosen route and shared mark. Under that premise, the difference of conditional mean quaternions is $(R-1)\cos(\gamma\log n)$. One coordinate $h$ of $R-1$ has magnitude at least $d/2$. Averaging the corresponding difference over zeros up to height $T$, counted with multiplicity, and multiplying by $-2\pi N(T)/(T h)$ recovers $\Lambda(n)/\sqrt n$ in the fixed-$n$ Landau limit. At fixed cutoff and fixed accuracy, bounded signed products give a sufficient shot count of order $t^{-4}$ for this calibration, since $|h|$ is of order $t^2$. The raw linear calibration by trace uses a denominator of order $t^4$. The finite-height error of the arithmetic limit is inherited from the fixed-$n$ Landau estimate. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+The denominator can be estimated in independent pure-route trials. Write $H=R-1$, $a_*=d/2$, and $c_T$ for the mean of $\cos(\gamma\log n)$ over the zero list. Estimate each coordinate of $H$ using $M_0$ pure trials. Select the largest estimated absolute coordinate, $|\widehat h|$, and report a ratio only if $|\widehat h|\geq a_*/2$. Use fresh $M_1$ trials in each mixed preparation to estimate the contrast $\widehat D$ in this coordinate. Write $h$ for the chosen true coordinate. With probability at least $1-8e^{-M_0\eta^2/32}-2e^{-M_1u^2/64}$, all pure coordinate errors are at most $\eta$ and $|\widehat D-hc_T|\leq u$. The two bounds follow from the signed shot range $[-4,4]$, with the mixed bound conditioned on the pure data. For $0<\eta\leq a_*/4$ the denominator passes the threshold and
+
+$$
+\left|\frac{\widehat D}{\widehat h}-c_T\right|\leq\frac{u+|c_T|\eta}{a_*-\eta}.
+$$
+
+This follows by expanding the ratio error numerator into the mixed contrast error and $-c_T(\widehat h-h)$. In the Landau units $2\pi N(T)/T$, the calibration error is governed by the bounded fixed-$n$ quantity $2\pi N(T)|c_T|/T$, and the mixed error carries the factor $2\pi N(T)/T$. At fixed $n,T$ this calibrated estimator therefore retains the fourth inverse power in $t$ for fixed accuracy and confidence.
+
 ### Sectional curvature and the fourth-order radial clock error {#ou-body-radial-clock-curvature}
 
 `ARGUED` On the three-dimensional regular boundary of the four-dimensional revolved arc body, keep both angular directions. The embedding above gives the induced metric $du^2+f(u)^2g_{S^2}$, where $u$ is signed meridian arclength and $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2>0$. Differentiating the unit normal above gives principal curvature magnitudes $\sqrt2$ in the meridian direction and $(2f+1)/(\sqrt2 f)$ in both angular directions. The Gauss equation gives the two sectional curvatures
