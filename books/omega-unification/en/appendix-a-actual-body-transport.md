@@ -1,4 +1,4 @@
-# Actual Arc-Body Registration and Tangent Transport
+# G.9 Actual Arc-Body Registration and Tangent Transport
 
 ## The global rational projective reflection of the minimal arc body {#ou-revolved-projective-reflection}
 
@@ -175,6 +175,24 @@ Since $|h|\le1/2$ and each $P_\lambda$ is a contraction, the sum is dominated by
 
 For continuous physical-time position paths, the [full position-algebra criterion](appendix-a-transfer-spectrum.md#ou-actual-position-os-obstruction) gives a separate result under local absolute continuity and its other stated hypotheses. This exact fixed two-instruction pairing uses no continuity or velocity hypothesis.
 
+### Clock recovery from finitely many conditional zero-frequency readings {#ou-actual-body-finite-frequency-clock}
+
+`ARGUED` Fix a regular spindle meridian and a finite set $\Gamma$ of real critical-line ordinates under the RH input. Take the signed report height from the fixed real space $V=\operatorname{span}\{1,\cos(\gamma t),\sin(\gamma t):\gamma\in\Gamma\}$, of dimension $d$, on a fixed interval. This is the model with a prescribed finite spectral height. The disk radius is $\sqrt{1-z^2}$ for height $z$, and the regular meridian speed squared is $z'^2/[8(1-z^2)]$.
+
+If two complete timed report histories differ by $\delta$, then their squared heights differ by at most $2\delta$. In the fixed analytic space there is a positive lower bound on $\|fg\|_\infty$ for pairs of sup-norm unit functions. The unit spheres are compact and a product of two nonzero analytic functions cannot vanish identically. Differentiation is bounded on the fixed space. Applying these facts to $f=z_1+z_2$ and $g=z_1-z_2$ gives $\|z_1'^2-z_2'^2\|_\infty=O(\delta)$. With a fixed tip exclusion and a subluminal speed margin, the proper times therefore differ by $O(\delta)$. The linear order is attained by comparing zero height with a small multiple $af$ of a fixed nonconstant waveform with zero endpoints, when that scaling is allowed. The disk difference has order $a^2$, and the clock difference is $a^2\int(f')^2/16+O(a^4)$. [Fixed-frequency clock bound](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305531519)
+
+There is a finite observation version. Write $\Phi(t)$ for a basis evaluation vector of $V$. Choose $2d-1$ times so that every $d$ evaluation vectors are independent. This holds generically because every such evaluation determinant is a nonzero analytic function of its time tuple. Let $\sigma$ be the least singular value among the $d$-row matrices. For a function with coefficient vector $c_f$, at least $d$ sampled values obey $|f(t_j)|\ge\sigma\|c_f\|_2/\sqrt d$. The two large-value index sets for $f,g$ intersect, so
+$$
+\|c_f\|_2\|c_g\|_2\le(d/\sigma^2)\max_j|f(t_j)g(t_j)|.
+$$
+For the height sum and difference this controls both $z_1^2-z_2^2$ and $z_1'^2-z_2'^2$ throughout the interval from sampled disk differences. It gives the same linear proper-time bound, and exact samples recover the height up to the global reflection. [Finite magnitude observations](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305579379)
+
+For generic fixed schedules with $2d-2$ times and $d\ge2$, even the clock can be ambiguous. Split the times into two lists of $d-1$. The signed minors of each evaluation matrix give nonzero null functions $f,g$. The two heights $a(f+g)$ and $a(f-g)$ have identical sampled magnitudes but a clock difference $-a^2\int f'g'/4+O(a^4)$. The integral is a nonzero analytic function of the lists. On coincident full-rank lists it equals $\int(f')^2>0$. Thus it is nonzero for generic distinct lists. This lower bound allows both sufficiently small coefficient profiles and leaves signed endpoint values free. [Generic fixed-schedule lower bound](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305606600)
+
+For one positive ordinate $\gamma$, take duration $L=2\pi/\gamma$ and the five times with half-angle tangent $p=0,1/2,1,2,-1$, using phase $3\pi/2$ for the last. The basis rows are $(1,(1-p^2)/(1+p^2),2p/(1+p^2))$. The smallest absolute three-row determinant is $6/25$, and the least singular value is at least $2/25$ since the squared Frobenius norm is six. At the first four times, $f=-1+\cos(\gamma t)+\sin(\gamma t)$ and $g=-4/5+\sin(\gamma t)$ vanish on complementary pairs. The heights $a(f+g)$ and $a(g-f)$ have identical four disk reports and both signed endpoints, but their clock difference is $-\pi\gamma a^2/4+O(a^4)$. [Exact one-ordinate replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305713452)
+
+The clock error changes when the experiment may select an actual ordinate below a growing cutoff $\Lambda$. Compare one-frequency heights with the stationary waist and fix a uniform $C^{3,1}$ budget. The maximum clock deficit for disk discrepancy $\delta$ has order $\min(\Lambda^2\delta,\delta^{3/4})$ as $\min(\Lambda,\delta^{-1/8})$ grows. The height amplitude is $O(\sqrt\delta)$. The oscillatory derivative is bounded both by $O(\Lambda\sqrt\delta)$, using a full period for each sufficiently high frequency, and by the four-point interpolation bound $O(\delta^{3/8})$. A matching profile uses $a[\cos(\gamma(t-L/2))-\cos(\gamma L/2)]$ with $a$ of order $\sqrt\delta$ and an actual ordinate $\gamma$ comparable to $\min(\Lambda,c_0a^{-1/4})$ for sufficiently small fixed $c_0>0$. The classical zero count guarantees such an ordinate under the RH input. Both signed endpoints are at the waist, and the clock deficit is asymptotic to $La^2\gamma^2/32$. [Actual-zero cutoff estimate](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305897123)
+
 ## The actual boundary transport of a short orthogonal pair {#ou-actual-body-holonomy}
 
 See the corresponding appendix section on [The actual boundary transport of a short orthogonal pair](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport).
@@ -186,6 +204,60 @@ See the corresponding appendix section on [Bilateral rational rotors for the act
 ## Exact right-join normal clocks on actual arc paths {#ou-body-normal-right-join}
 
 See the corresponding appendix section on [Exact right-join normal clocks on actual arc paths](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport).
+
+## Uniqueness of the scalar normal clock on registered orthogonal routes {#ou-normal-clock-selection}
+
+`ARGUED` On the transverse-length chart put $q=(a,b)$ with purely imaginary $b$, $a>0$ and $s>0$ satisfying $b\cdot b=s^2$. The actual Gauss normal numerator is itself an Omega heap expression,
+
+$$
+n(q)=(s(s-a),(a+s)b)=[-s+b,q,1].
+$$
+
+Indeed $(−s+b)\bar q=(s^2-sa)+(a+s)b$. At fixed oriented unit meridian $v=b/s$, the normalized normal is $N=(-1+v)\bar q_{\rm unit}/\sqrt2=\exp((3\pi/4-\theta)v)$, for $q_{\rm unit}=\exp(\theta v)$. This is an affine reversal of the meridian angular coordinate. It preserves both the dot products and the heap arc equivalence on that meridian, including the limits along a specified meridian at its tips. The original half-arc equivalence $1\to[1+v]\to v$ therefore has two equal actual meridian lengths $\pi/(4\sqrt2)$ and two equal normal log clocks $\frac12\log 2$. The full accumulated time for these two legs is $\log 2$. Its single tip-to-tip normal dot is zero, at the boundary of the acute domain. The zero-$\pi$ S-arc rate law compares the summed actual arclengths.
+
+Consider a finite nonnegative function $F(c)$ of acute unit-normal overlap, with exact one-leg versus two-leg scalar additivity on every sufficiently short meridian–waist right join. At a waist point choose one meridian direction and one pure angular direction. Both true geodesic legs are inverse-Gauss arcs. Every pair of normal angles $\alpha,\beta$ in $(0,\rho)$ for sufficiently short $\rho$ is realizable, with adjacent normal overlaps $c_1=\cos\alpha$, $c_2=\cos\beta$ and direct overlap $c_1c_2$. Thus $F(c_1c_2)=F(c_1)+F(c_2)$. Set $G(t)=F(e^{-t})$. On the tested local interval $G(x+y)=G(x)+G(y)$ whenever $x,y$ are admissible. Nonnegativity gives monotonicity by $G(y)-G(x)=G(y-x)$. Subdivision and addition establish the same linear ratio on rational multiples of a reference time. The monotone real squeeze gives $G(t)=k t$, $k\ge0$. The sums of two tested times extend it to the full tested overlap interval $(\cos^2\rho,1)$. Consequently $F(c)=-k\log c$ there. This scalar law extends to acute normal-orthogonal inverse-Gauss joins when the three arcs remain in the regular normal belt.
+
+A clock of this form obeys the specified orthogonal composition. It cannot also satisfy every short collinear meridian subdivision with a positive unit $k$. Equal angular steps would require $F(\cos 2\alpha)=2F(\cos\alpha)=F(\cos^2\alpha)$, but $\cos 2\alpha=2\cos^2\alpha-1<\cos^2\alpha$ for $\alpha>0$. Thus the only such common overlap-only clock is zero. The original same-meridian arclength law is proportional to angular increment, while the normal log clock on a short meridian of length $\ell$ is $-k\log\cos(\sqrt2\ell)\sim k\ell^2$. Both compositions can be registered by the actual body and path record.
+
+Any monotone function of the original raw spinor overlap satisfying the waist right-join equality vanishes locally. At $B=(1+i)/\sqrt2$, take $A=x+yi$ with signed polar difference $\epsilon$ from the waist, and $C=(1+\cos\delta\,i+\sin\delta\,j)/\sqrt2$. The two actual geodesic legs have spinor overlaps $a_s=(x+y)/\sqrt2=\cos\epsilon$ and $b_s=(1+\cos\delta)/2$. The direct and physically reflected direct overlaps are $(x+y\cos\delta)/\sqrt2$ and $(y+x\cos\delta)/\sqrt2$. They are distinct for nonzero small $\epsilon,\delta$ and have arithmetic mean $a_s b_s$. Reflection leaves both legs' scalar overlaps unchanged. Thus a common additive monotone clock is equal at the two direct overlaps and constant between them. Choose $\epsilon=\delta$ and vary this positive parameter continuously toward zero. The midpoints are strictly below one, approach one and by the intermediate-value theorem cover a full interval just below one. Each such point is interior to an interval of constancy. Hence the clock is locally constant everywhere on that connected interval and the additivity forces its constant to zero.
+
+The same holds for any monotone function of the symmetrized spinor overlap $\sqrt{o o_R}$. In that waist join the direct symmetrized overlap $g(a_s,b_s)$ satisfies
+
+$$
+g(a,b)^2=a^2b^2-(1-a^2)(1-b)^2.
+$$
+
+This follows from the direct raw ratios $1\pm(h/M)\tan^2(\delta/2)$ and $(h/M)^2=(1-a^2)/a^2$, $\tan^2(\delta/2)=(1-b)/b$. Every $a,b$ sufficiently close to one below it can be chosen independently as the leg overlaps, and likewise the swapped pair. But $g(a,b)^2-g(b,a)^2=2(1-a)(1-b)(b-a)$. Their additive clock values must coincide because the sum of the two leg readings is the same. Taking $a=1-\epsilon$ and $b=1-2\epsilon$ gives distinct direct overlaps whose continuous midpoints cover an interval just below one. Monotonicity again forces local constancy and then zero.
+
+Even the nonzero normal-log endpoint clock has a precise actual-geodesic scope. Off the waist take $B=(u_0,v)$ and a short meridional leg to $A$ at signed length $r$. Take the other true unit-speed geodesic $C(t)$ initially angular, with $u_C'(0)=0$ and angular great-circle variable $\varphi$ with $\varphi(0)=0$. Clairaut's equation gives $f(u_C)^2\varphi'=f(u_0)$ and $u_C''=f f'\varphi'^2$. Write $w_0=\sqrt2u_0$, $f_0=f(u_0)$, and unit normal meridian tangent $e=(\cos w_0,-\sin w_0 v)$. Then
+
+$$
+e\cdot N_C=\sin(\sqrt2u_C-w_0)+\sin w_0\cos(\sqrt2u_C)(1-\cos\varphi)
+=\frac{\sin w_0}{2\sqrt2 f_0^2}t^2+O(|\sin w_0|t^4).
+$$
+
+The coefficient follows from $u_C''(0)=f'(u_0)/f_0$, $\varphi'(0)=1/f_0$, $f'=-\sin w$ and $\cos w_0-\sqrt2 f_0=1/\sqrt2$. The remainder is uniform on compact regular symmetric bands because the expression is smooth, even in $t$ and odd in $u_0$. Thus at nonzero $u_0$ the projected normal component is nonzero at sufficiently short $t>0$. At $B$ the actual departing body tangents are orthogonal, but the normal endpoint defect is $(N_A-aN_B)\cdot(N_C-bN_B)=\sin(\sqrt2 r)(e\cdot N_C)\ne0$, where $a=N_A\cdot N_B$, $b=N_B\cdot N_C$. This gives a nonzero normal log-clock defect on true off-waist geodesic orthogonal joins. The actual inverse-Gauss angular leg has the projected normal component exactly zero by its route prescription. The uniqueness of the normal clock on the stated route family therefore identifies the geometric registration required by its scalar equality.
+
+## The actual waist retains coherent loop signs under rational subdivision {#ou-waist-central-refinement}
+
+`ARGUED` On the reflection-fixed waist of the regular three-dimensional minimal-arc body the normal is $v\in S^2$, the metric radius is $f_0=(\sqrt2-1)/2$, and $f'(0)=0$. A minor angular great-circle arc is a true geodesic on the body. It even minimizes length among boundary paths. For two waist endpoints at spherical distance $\delta\le\pi$, any competing path reaching maximal radial distance $U$ has length at least $\sqrt{4U^2+f(U)^2\delta^2}$ by the integral triangle inequality applied to radial and angular variations. The bounds $f_0-f(U)\le U^2/\sqrt2$ and $\sqrt2 f_0\pi^2<4$ make this strictly greater than $f_0\delta$ when $U>0$, with the same radial lower bound at a tip. Along the waist arc the coherent transport about imaginary unit axis $e$ for angle $\theta$ has left factor $\exp(e\theta/2)$ and conjugate right factor. Here the ambient minimal normal-plane rotations give the exact induced Levi-Civita transport of the arc.
+
+Start at $i$ on the great circle through $j$. Put $\alpha=\arccos(3/5)$ and $\beta=\pi-2\alpha$. Each of $\alpha,\beta$ is acute, with cosine-sine pairs $(3/5,4/5)$ and $(7/25,24/25)$. The three directed segments of lengths $\alpha,\alpha,\beta$ make one half-circle and all their vertices are rational. Use a second half-circle with the same ordered angular lengths, either in the original orientation or in the opposite orientation. Both six-edge paths end at $i$ with the same terminal projected tangent frame (the identity). All ordinary rational projective registrations $[1+v]$ are exact. The first full circle has coherent signed pair $(-1,-1)$, while the reverse half preparation has $(1,1)$. Their normal clock lists are
+
+$$
+[\log(5/3),\log(5/3),\log(25/7)]^2,
+$$
+
+with total $2\log(625/63)$. Their corresponding intrinsic arc lengths agree and their total length is $2\pi f_0$. The coherent unit-quaternion left transport along any waist path has speed half its angular speed. Reaching $-1$ from $1$ on that unit three-sphere requires length at least $\pi$, so this example attains the smallest intrinsic waist length of a path with coherent sign $-1$. Reflection and reversal preserve the central observations.
+
+More generally a closed waist word with $k$ acute normal arcs of angles $\theta_j$ and central sign $-1$ must satisfy $\sum_j\theta_j\ge2\pi$ and $k\ge5$. Convexity of $-\log\cos\theta$ gives the exact bound
+
+$$
+\tau=\sum_{j=1}^k-\log\cos\theta_j
+\ \ge\ k[-\log\cos(2\pi/k)]\ >\ \frac{2\pi^2}{k}.
+$$
+
+For even $k\ge6$ the infimum is attained in the limit by rational matched preparations. Partition a half-circle into $k/2$ angles approaching $2\pi/k$ with rational intermediate directions and exact antipodal endpoint, then use the two respective orientations of the second half-circle. This retains the paired sign observations and approaches the displayed bound. The cumulative log clock can tend to zero as the matched words are refined while the coherent sign difference and length $2\pi f_0$ remain fixed. In fact any rational refinement along the same arcs with maximal angle $\epsilon\le1/2$ has $\tau\le\epsilon\sum_j\theta_j$. The finite edge list is part of the logarithmic clock protocol. The independently specified arclength rate law holds throughout each arc. A continuous-time sign observation on the refined paths needs a time law that controls their sampling, such as the quadratic-variation time of the horizontal diffusion construction.
 
 ## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
 
