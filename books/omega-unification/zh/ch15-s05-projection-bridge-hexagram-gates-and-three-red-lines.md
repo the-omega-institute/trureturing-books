@@ -125,6 +125,8 @@ $$
   $$
   终态 $\mathbf{q}_2 = [0 : u_x : u_y : u_z]$ 在四维齐次内积下与过去锚严格正交（$\langle\mathbf{q}_0, \mathbf{q}_2\rangle = 0$，对应一维射影闭环的对径极点 $[1:0]$，[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)），在三维空间伴随旋转下完成 $180^\circ$ 相位翻转并闭合成 **`1` 阶未来极点**，触发 `1 ↦ 0'` 写入新记忆帧——在 `MODEL` 物理诠释中，**连续两次空间正交半旋（$\perp^2$）恒等于向前走完一拍结构时间闭合（$\Delta\tau$）**，揭示了相对论量子力学中“一阶空间旋量狄拉克算符平方等于二阶因果演化拉普拉斯算符（$\mathcal{D}^2 = \Delta$）”的零公理几何根源。
 
+给相邻点对作同一个三元搬运，保真度随之保持。若仪器只记录一条路线的某些时刻，判断两路同读还要指定它保留哪些量。`MODEL` 取单位球面直角等腰原胞，每条墙边长 $e$，在直达大圆和经直角的两段大圆上使用标准 Hopf 联络。起点与本路半程各读一次有序双轴。即使每次试验都有未知而固定的实验室方向、双侧卦门与初始纤维相位，两次姿态间的转角仍能读出。它在直路上是 $\arcsin(\sin e/\sqrt2)$，在墙路上是 $e$。用零点的 Cayley 角选定 $e$ 后，若观察者也知道零点编号，两角之差给出仪器的精度尺度。隐藏编号时，同一读数还须同另一条路线在其他谱高的读数作比较。[球面两路的读钟约定与取等构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296401941) · [有限目录中的最小分辨角](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-affine-references)
+
 `ARGUED` 第二段与第一段等长，怎样检验它是否沿同一大圆同向延续？在单位 $S^3$ 的球面度量下，取 $0<\theta<\pi/2$，记 $r(u)=c+su$，其中 $c=\cos\theta$、$s=\sin\theta$。固定已知的首步单位纯虚轴 $u$，两次沿大圆右乘的站点依次为 $1,\ q_1=r(u),\ Q=q_1r(v)$，其中 $v\in S^2$。两段弧长均为 $\theta$，以同一恒速行进时耗时相等。同向延续的参照终点为 $Q_*=q_1^2$。由 $[1,q_1,Q]=\bar q_1 Q=r(v)$，且 $r(u),r(v)$ 的实部同为 $c>0$，流群射线等价 $[1,q_1,Q]\sim_{\mathrm{ray}}q_1$ 恰好要求 $v=u$。平面太极 S 弧的无 $\pi$ 恒速律比较的是两段半圆的总弧长与外半圆弧长。见 [`ORTHO//QUANTUM` §38.18.2](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)。
 
 令 $w=v-u$、$z=\lVert w\rVert^2$，则 $u\cdot w=-z/2$。分别取 $Q$ 与相对旋子 $R=\bar Q_*Q=\overline{r(u)}r(v)$ 的实部平方，得到相对种子与相对延续终点的保真度。
@@ -296,6 +298,35 @@ $$
 对一般 $n\ge16$，使用 $B=c(n),L=c(B)\ge2$。其大于 $B$ 的素因子具有 $c(p)\ge L$，由素数乘积整除 $n$ 的比较，其个数 $s$ 满足 $sL\le B$。这些素数倒数和至多为 $B/((B+1)L)<1/L$。对 $0\le x_i\le1$ 由归纳得初等不等式 $\prod_i(1-x_i)\ge1-\sum_i x_i$，故大素数 Euler 乘积至多为 $(1-B/[L(B+1)])^{-1}<L/(L-1)$。与小素数界 $6L$ 相乘。最后由除数恒等式 $\sigma_1(n)/n=\sum_{d\mid n}1/d$ 及素数指数的有限几何因子，其值不超过合并的 Euler 乘积，同时得到更强的 $(L(B+1)-B)\sigma_1(n)<6nL^2(B+1)$。
 
 为得下界阶，取 $n=(2^j)!,j\ge3$。每个 $d\le2^j$ 整除 $n$，故由二进分块 $\sigma_1(n)/n\ge\sum_{d\le2^j}1/d\ge j/2$。又 $n\le2^{j2^j}$，故 $c(c(n))\le j+c(j)\le2j$。因此在不同素数秩无界的整数上，下界至少为 $c(c(n))/4$。推导全部使用有限因数分解、整数幂、有理求和与初等二进比较。精确算术复查了 $n=16,\ldots,10000$ 及前十六素数秩的 96 个截断例，包括各秩在规定截断处 $2^{-10}$ 的相对误差证书。上述检验与书面证明尚需严格 Omega 核形式化。
+
+## 有限遗漏素数截断与平滑证书 {#ou-finite-omitted-prime-smoothing}
+
+`ARGUED` 保持上述任意秩二进深度界。设 $n\ge16$、$B=c(n)$、$L=c(B)$、$U=6L^2(B+1)/(L(B+1)-B)$，$S$ 为 $n$ 的不同素因子集合。对于整数 $Y\ge1$，保留 $R=\{p\in S:p\le Y\}$ 并遗漏 $O=S\setminus R$。采用两种独立指数行概率律。除数律中指数 $e_p=j$、$0\le j\le v_p(n)$ 的概率正比于 $p^{-j}$。逆 Euler 律中未封顶几何行概率为 $(1-1/p)p^{-j}$、$j\ge0$。对整数 $K\ge0$、$H\ge1$，令 $M=K+H$，在所有低于 $M$ 的截断中，后者可由每行指数封顶于 $M$ 精确表示。公共整数分母 $p^M$ 下的权重为当 $j<M$ 时 $(p-1)p^{M-j-1}$，当 $j=M$ 时为一，行总质量为 $p^M$。任一指数至少为 $M$ 的项其二进深度已至少为 $M$，故封顶保持低于 $M$ 的全部积比较。
+
+写 $W=c(\prod_{p\in S}p^{e_p})$、$V=c(\prod_{p\in R}p^{e_p})$。对 $X=W,V$ 令 $F_X(t)=\Pr(X\le t)$、$A_X(K,H)=H^{-1}\sum_{t=K}^{K+H-1}F_X(t)$。硬截断事件为精确整数比较 $\prod p^{e_p}<2^{t+1}$。定义
+
+$$
+D=1-\prod_{p\in O}(1-\Pr(e_p>0)),\qquad
+J=\sum_{p\in O}(c(p)+1)\mathbb E e_p .
+$$
+
+对保留的阈值 $t$ 及窗口 $[K,K+H-1]$，
+
+$$
+0\le F_V(t)-F_W(t)\le D,\qquad
+0\le A_V(K,H)-A_W(K,H)\le\min(D,J/H).
+$$
+
+确实 $W\ge V$，而遗漏事件 $V\le t<W$ 要求至少一个遗漏指数不为零。独立性使其外包事件质量精确为 $D$。对每个指数向量，长 $H$ 的窗口中被遗漏的阈值数目至多为 $H$ 且至多为 $W-V$。由 $p<2^{c(p)+1}$ 及整数积比较得 $W-V\le\sum_{p\in O}(c(p)+1)e_p$，取平均即得平滑界。两种有限律的各行均为有理数，两差值分别是精确非负整数加权和除以相应指数盒积归一量（窗口再除以 $H$）。非负整数代价 $w$ 在封顶 $M$ 以下的被遗漏阈值的数目为 $\min(w,M)$，故有限层计数与交换两个有限和即给出精确截断缺差恒等式。
+
+当 $O$ 非空时令 $q=\min O$。除数行的非零指数概率 $\Pr(e_p>0)\le1/p$，几何行则等于 $1/p$。除数行不等式源于从有限几何行删末项后乘 $1/p$ 得尾部。两种律的平均指数均不超过未封顶几何均值 $1/(p-1)$，由各指数水平处相同尾比较可得。由于 $\prod_{p\in O}p$ 整除 $n$，故 $\sum_{p\in O}c(p)\le B$ 且 $|O|\le\lfloor B/c(q)\rfloor$。于是
+
+$$
+D\le\frac{\lfloor B/c(q)\rfloor}{q},\qquad
+J\le\frac{B+|O|}{q-1}.
+$$
+
+若 $O$ 为空，两误差均为零。令除数律 $Z_S=\sigma_1(n)/n$、Euler 律 $Z_S=\prod_{p\in S}(1-1/p)^{-1}$，$Z_R$ 为对应保留归一量。前述任意秩证明给出两种 $Z_S<U$。未归一倒数和中的遗漏素数事件质量精确为 $Z_S D=Z_S-Z_R$（全 Euler 和使用未封顶几何律）。故全质量归一比较以 $Z_S$ 为单位的平滑误差至多为 $U\min(D,J/H)$，未归一遗漏质量至多为 $UD$。特别对有理误差容限 $\varepsilon>0$，选择整数 $Y\ge\max(1,\lceil UB/\varepsilon\rceil)$，可使硬与平滑截断以 $Z_S$ 为单位的误差及丢弃质量均不超过 $\varepsilon$。此构造仅使用有限整数分解、幂、求和及有理比较，无需附加素数分布假设。已实际编译的封顶行归一量、任意指数盒质量与层计数恒等式为完整界提供有限算术形式化路径。
 
 现在，在正式迈入全书哲学收官的[终章](coda.md)之前，请打开下方的五卡合一交互三维推理沙盘 **`OMEGA//UNIFY-BRIDGE`**，在同一座工作台内自由切换跨账本奈奎斯特投影桥、四步格拉姆—阿代尔平方根拉锯、无源流群一／二次正交时空等价、三维真太极克利福德—霍普夫 S 弧以及 $64$ 卦双侧模 $4$ 整除门与三红线审计，亲手检验那些零误差闭合的有理齿轮与那三道坦诚矗立的红色边界：
 

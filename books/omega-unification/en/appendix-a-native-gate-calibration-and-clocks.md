@@ -334,6 +334,35 @@ Evaluating the $64$ recalibrated gates at $q$ gives only the signed overlaps $1,
 
 For example, take $\delta=0.01$, $T_{\rm imp}=0.3K$ and $T_{\rm ref}=2K$. The word $(154,1,154)$ is admissible for every such preparation. Its implemented step chords are at most $2\delta$, so its total implemented time is at most $-3K\log(1-2\delta^2)<0.00061K$. Its reference overlaps are at least $5/6-2\delta,2/3-2\delta,1/2-2\delta$, respectively, and its reference time is below $2K$. This word gives endpoint discrepancy at least $0.98$, while every word satisfying both budgets gives discrepancy at most $1.02$.
 
+### The length needed for a closed error to rotate the frame {#ou-closed-error-exact-holonomy}
+
+`ARGUED` Consider the continuous rotation model for transported gate errors. Let $u(t)$ be the laboratory angular perturbation and $R'(t)=[u(t)]_\times R(t)$, with $R(0)=I$. Impose first-order cancellation $\int_0^1 u(t)\,dt=0$. Write $L=\int_0^1|u(t)|\,dt$ for the accumulated angle. For any prescribed terminal principal angle $0<\phi\le\pi$, the least possible $L$ is
+
+$$
+L_{\min}(\phi)=\sqrt{\phi(4\pi+\phi)}.
+$$
+
+Reparameterize by arc length so that minimizing $L$ is equivalent to minimizing the energy $\frac12\int_0^1|u|^2\,dt$. A bounded-energy sequence has weakly convergent controls and uniformly convergent rotations along a subsequence. Its integral equation and endpoint constraints pass to the limit. For a nonidentity terminal rotation, the derivatives of the joint constraints $\int u=0$ and $R(1)$ are onto. Otherwise a nonzero endpoint multiplier would give a constant vector of the form $R(t)R(1)^{-1}b$. Then $u(t)$ lies on its fixed axis and the zero integral forces $R(1)=I$.
+
+The energy multiplier therefore has the form $u=p+R(t)w$ for constant $p,w$. Differentiating gives $u'=p\times u$. A nontrivial closed control must lie perpendicular to $p$ and complete $k$ revolutions, with $|p|=2\pi k$ and $k\ge1$. In this case
+
+$$
+R(t)=\exp(t[p]_\times)\exp(t[u(0)-p]_\times).
+$$
+
+Its terminal rotation has unfolded angle $\sqrt{L^2+4\pi^2k^2}$. To have principal angle $\phi$, the smallest unfolded angle exceeding $2\pi k$ is $2\pi k+\phi$. Minimizing over $k$ gives the bound and a one-revolution control attains it. Conjugating the solution sets the prescribed axis. This argument also bounds every piecewise constant gate-error control. The small-budget maximum angle has leading coefficient $1/(4\pi)$ in $L^2$.
+
+The signed spinor equation $Q'=uQ/2$ has the same constraint derivative argument and rotating minimizers, now with $Q(1)=(-1)^k\exp((u(0)-p)/2)$. For signed angle $\psi=2\arccos\operatorname{Re}Q(1)\in(0,2\pi]$, the minimum length is $\sqrt{\psi(4\pi+\psi)}$. In particular, $Q(1)=-1$ first becomes possible at $L=2\pi\sqrt3$. The two signs yield identical Hopf readings on every axis, while the signed spinor comparison distinguishes them. [The native gate error model](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-word-error-transport)
+
+For a regular polygon of $m\ge3$ equal perturbations and total length $L$, put $A=\exp(p/(2m))$ and $B=\exp(u(0)/(2m))$, where $|p|=2\pi$. The signed product telescopes to $A^m(A^{-1}B)^m$. Perpendicular axes give $\operatorname{Re}(A^{-1}B)=\cos(\pi/m)\cos(L/(2m))$. At fixed $L$, write $S=\sqrt{4\pi^2+L^2}$. The unfolded angle, measured from the full turn, is
+
+$$
+2m\arccos\!\left(\cos(\pi/m)\cos(L/(2m))\right)-2\pi
+=S-2\pi-\frac{\pi^2L^2}{6Sm^2}+O_L(m^{-4}).
+$$
+
+The signed and projective principal angles use their respective branches. The correction describes the convergence of this polygon family. [Independent review and quaternion replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298475679)
+
 ### Closed errors on both sides of a spinor {#ou-bilateral-closed-error-length}
 
 `ARGUED` Let $H(x)=Q_LxQ_R^{-1}$ be a signed bilateral action on the unit quaternions. In the continuous error model let $\dot Q_L=uQ_L/2$ and $\dot Q_R=vQ_R/2$ start at one, with $\int u=\int v=0$ separately. The angular velocity of $H$ is $(L_u-R_v)/2$, where $L_u,R_v$ act by multiplication. The left and right skew matrices are Frobenius-orthogonal since $\operatorname{tr}(L_uR_v)=4\operatorname{Re}(u)\operatorname{Re}(v)=0$. Their norms before dividing by two are $2|u|$ and $2|v|$. The Frobenius length of an allowed control is therefore $\int\sqrt{|u|^2+|v|^2}$.
@@ -362,6 +391,20 @@ Combine the $n$ subarcs of coordinate $L/n$ by a binary tree. Each merger costs 
 For sharpness write $d=L/n$ and $f(x)=\varepsilon dG(x/d)$. Take $G=0$ on $[0,1]$ and $G(z)=(j+2)z-2^{j+1}$ on $[2^j,2^{j+1}]$ for integers $j\ge0$. Convexity gives $0\le G(x+y)-G(x)-G(y)\le G(x+y)-2G((x+y)/2)$. The last expression is at most $x+y$, with equality whenever $x+y\ge2$. This gives an admissible continuous nondecreasing clock attaining the slope difference.
 
 For $\varepsilon>0$, the continuous increasing reading $f(x)=\varepsilon x\log_2(eL/x)$ for $0<x\le L$ has the same defect bound. Its defect divided by $\varepsilon(x+y)$ is the binary entropy of $x/(x+y)$, at most one. Its slope $f(x)/x$ grows unboundedly as $x$ tends to zero. [Subdivision bound and attaining readings](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291740351)
+
+### An explicit amplitude bound for every step count {#ou-closed-error-explicit-polygon-radius}
+
+`ARGUED` Let $m\ge3$, $\sum_jz_j=0$, and $E=\sum_j|z_j|^2>0$. If $0<|\epsilon|\sqrt{mE}\le2^{-21}$, a regular planar $m$-gon of error edges maximizes the principal angle of $\exp(\epsilon[z_m]_\times)\cdots\exp(\epsilon[z_1]_\times)$. Every maximizing sequence is a common rotation of that polygon. This is a sufficient amplitude bound.
+
+Normalize $E=1$ and set $t=\epsilon\sqrt m$. The complex cross-product operator satisfies $\|[z]_\times\|_{\rm op}=|z|$, so the sum of the factor exponent norms is at most $h=|t|\|z\|_2$. Cancellation gives $\|P_t-I\|\le e^h-1-h$. For $|t|\le1/8$ and $\|z\|_2\le2$, the logarithm series gives $\|\log P_t\|\le h^2$. Let $F_t$ be the square of the axis vector of $\log P_t/t^2$, extended holomorphically using the complex bilinear inner product. Then $|F_t|\le16$ on this domain. For $G_t=F_t-F_0$, Cauchy estimates in $t$ and in one or two edge directions of radius $1/2$ give $\|DG_t\|\le512|t|$ and $\|D^2G_t\|\le1024|t|$ on $\|z\|_2\le1$, for $|t|\le1/16$.
+
+The limit is $F_0=|B|^2/m^2$, where $B$ is the vector area of the closed polygon. Project onto the area plane and write $E_1$ for its first positive Fourier mode's edge energy. The normalized area-to-energy coefficient is $C_m=\cot(\pi/m)/(4m)>1/24$. The other planar modes and the perpendicular energy each lose at least $1/32$, from the Fourier coefficient gap $1/[4m\sin(2\pi/m)]\ge1/(8\pi)$. The normalized first mode is a regular polygon at squared edge distance at most $2(1-E_1)$. Taking a nearest regular polygon $r$ and $D=\|z-r\|_2$ gives
+
+$$
+F_0(r)-F_0(z)\ge D^2/1536.
+$$
+
+A cyclic shift followed by the inverse plane rotation fixes $r$. The fixed tangent vectors change only its phase, so rotational invariance makes $r$ stationary on the sphere for both $F_t$ and $F_0$. Thus $DG_t(r)$ is radial. On the straight segment from $r$ to $z$, use $\langle r,z-r\rangle=-D^2/2$ and the derivative bounds to get $|G_t(z)-G_t(r)|\le768|t|D^2$. For $|t|\le2^{-21}$ this is strictly smaller than the area deficit whenever $D>0$. [Explicit constants and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299417376)
 
 ## Clock comparisons on closed routes
 
@@ -589,6 +632,70 @@ If $f$ is nonnegative throughout $S$, then $f^2-\sqrt D\,f$ is at most zero on $
 Both $D$ and $E$ grow cubically with $L$. An even depth $n=(3/\beta)\log L+O(1)$ with a sufficiently large additive constant makes the spectral-gap term at most $1/2$. It then suffices to have $\varepsilon<1/(4D)$. By the zero-word estimate above, taking $\log T$ to be a sufficiently large constant times $L^{3(1+\log 2/\beta)}$ gives this bound.
 
 To compute a depth bound, only the two-step operators on spins $1,\ldots,4L$ are needed. With $\rho_\ell$ the spin-$\ell$ representation, put $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$. Use the two-dimensional complex matrices of the unit quaternions acting on the symmetric power of degree $2\ell$. In the monomial basis the Gram matrix is $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$. All operator entries belong to $\mathbb Q(i)$, so positive definiteness of $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ can be checked by exact principal minors. Once every check passes, the condition can use $s_n=q_*^{\lfloor n/2\rfloor}$. For $L=1$, the rational loops pass all four spin tests with $q_*=97/100$. With $D=34$ and $E=164$, depth $n=354$ gives $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$. Thus at this depth the full word set supplies exact quadrature, and $\varepsilon<1/136$ suffices for the RH sample.
+
+## Spatial curvature from frame comparisons
+
+### Does finite testing determine flatness under all native gate symmetries? {#ou-app-native-finite-frame-symmetry}
+
+`ARGUED` The [single-triangle criterion](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias) assumes invariance under **all** left and right translations. Requiring the finite native gate symmetries of §38.18 allows an analytic counterexample on any prescribed finite set of great-circle arcs. Let $\mathcal P$ contain their two-dimensional linear planes and all images of these planes under the native gate group. On the unit spinor sphere put
+
+$$
+f(q)=c\prod_{P\in\mathcal P}\|\operatorname{pr}_{P^\perp}q\|^2 .
+$$
+
+Each gate acts orthogonally and permutes the planes, so $f$ is gate-invariant. It vanishes on every tested arc. A finite union of proper planes cannot cover the sphere, so choose $c>0$ to give $\max f=M$ for any prescribed $M>1$.
+
+In the left translation frame, add the bilinear tensor $f(q)[X,Y]$ to the flat connection $\nabla^0$, obtaining $\nabla^f$. Each bilateral rotation acts on left coordinates by a single bracket-preserving rotation, so every native gate preserves this connection. The cross-product term preserves the metric and, since $[X,X]=0$, preserves every parametrized great-circle geodesic. Along each chosen arc the frame transport of $\nabla^f$ agrees pointwise with that of $\nabla^0$. Its curvature on left-invariant fields is
+
+$$
+R^f(X,Y)Z=(Xf)[Y,Z]-(Yf)[X,Z]+f(f-1)[[X,Y],Z].
+$$
+
+At a maximum $f=M$ the first two terms vanish, leaving coefficient $M(M-1)$ in the last term, as large as desired. Even with all native gate symmetries, the same great-circle speeds, the same logarithmic clock and finitely many ideal frame comparisons, a deduction of global flatness therefore needs an additional constraint on spatial variation of the connection.
+
+### What do measurements throughout the sphere determine? {#ou-app-spatial-curvature-control}
+
+`ARGUED` What do the metric and parametrized great circles determine if comparisons extend to every point? Let a smooth connection preserve the round metric and have the same parametrized geodesics as $\nabla^0$. Form the difference tensor $A=\nabla-\nabla^0$. The geodesic equation gives $A(X,X)=0$, so polarization makes $A$ alternating in its first two inputs. Metric compatibility also makes $\langle A(X,Y),Z\rangle$ alternating in its last two inputs. This tensor is a three-form. On an oriented three-dimensional tangent space a three-form has just one independent coefficient, so in left coordinates there is a unique smooth real function $f$ with $A(X,Y)=f(q)[X,Y]$. The variable-coefficient family above therefore exhausts these connections.
+
+Take arbitrary orthonormal left-invariant fields $X,Y$ and put $Z=X\times Y$. Substitution in the curvature expression gives
+
+$$
+R^f(X,Y)Y=4f(1-f)X-2(Yf)Z .
+$$
+
+At a given point one infinitesimal orthogonal direction pair suffices to recover the in-plane component $K(q)=\langle R^f(X,Y)Y,X\rangle=4f(q)(1-f(q))$ from frame transport. If this component vanishes at every point, then $f(q)\in\{0,1\}$. Connectedness leaves precisely two global possibilities $f\equiv0,1$, and both give flat transport. This conclusion uses infinitesimal comparisons throughout the sphere.
+
+There is also a stability bound. Suppose $|K(q)|\leq\epsilon<1$ on the entire sphere. The function $f$ cannot cross $1/2$, where $K=1$, and continuity keeps the entire image on one side. Using $(2f-1)^2=1-K$ gives a single $j\in\{0,1\}$ such that
+
+$$
+\sup_q |f(q)-j|\leq \frac{1-\sqrt{1-\epsilon}}2 .
+$$
+
+The constant choice $f=(1-\sqrt{1-\epsilon})/2$ attains the bound. This estimate controls the connection coefficient. Its spatial derivatives also enter the transverse component of the frame rotation above.
+
+How can sampling at different basepoints yield a global bound? Assume $0\leq f\leq1$, let $L>0$ bound its Lipschitz constant in round angular distance, and denote by $\mu$ the average of $K=4f(1-f)$ in normalized spherical volume. A ball of radius $r\in[0,\pi]$ in the unit three-sphere has volume fraction $v(r)=(r-\sin r\cos r)/\pi$. If $f=1/2$ at some point, then $1/4\leq f\leq3/4$ throughout the ball of radius $r_0=\min(\pi,1/(4L))$ around it. Consequently $\mu\geq3v(r_0)/4$. A mean below this threshold forces the whole sphere onto the same side between the two flat branches.
+
+Choose the flat constant $j\in\{0,1\}$ on that side, and let $m=\max_q|f(q)-j|$. In a ball of radius $\min(\pi,m/(2L))$ about a maximizer, $|f-j|\geq m/2$, while $K\geq2|f-j|$. Thus
+
+$$
+\mu\geq m\,v\!\left(\min\!\left(\pi,\frac{m}{2L}\right)\right).
+$$
+
+For fixed $L$, the expansion $v(r)\sim2r^3/(3\pi)$ gives $m=O((L^3\mu)^{1/4})$ as $\mu\to0$. The fourth-root order can be attained. In a small geodesic ball use a fixed smooth radial bump of height $m$ and radius proportional to $m/L$, vanishing outside the ball. A bound on the slope of the normalized profile fixes the required Lipschitz constant. The bump has height at least $m/2$ on a central ball of fixed relative radius, so its mean curvature has order $m^4/L^3$. The bound uses the true spatial mean. Finite sampling also contributes uncertainty.
+
+### Recovering spatial variation from one calibrated plane {#ou-app-horizontal-curvature-recovery}
+
+`ARGUED` If the same left-invariant orthonormal directions $X,Y$ are available at every basepoint, the full **signed** infinitesimal frame response can determine spatial variation as well. Put $Z=X\times Y$, so $[X,Y]=2Z$. Besides the in-plane value $K$, the operator $R^f(X,Y)$ gives
+
+$$
+Xf=-\tfrac12\langle R^f(X,Y)X,Z\rangle,\qquad
+Yf=-\tfrac12\langle R^f(X,Y)Y,Z\rangle,\qquad
+Zf=\tfrac12\{X(Yf)-Y(Xf)\}.
+$$
+
+The first two identities follow from the curvature formula and the third from the bracket of the left-invariant fields. If a second smooth connection $\nabla^g$ gives the same operator on this one plane at every point, then all three directional derivatives of $f-g$ vanish. Hence $g=f+c$ for a constant $c$. The common in-plane component $K=4f(1-f)$ yields $c(1-2f-c)=0$. Thus these data uniquely determine every nonconstant $f$. A constant coefficient has precisely the ambiguity between $f$ and $1-f$, with the two coinciding at $f=1/2$.
+
+There is an explicit recovery step. Wherever $Xf$ or $Yf$ is nonzero, choose that direction $D$. Then $f=(1-(DK)/(4Df))/2$. Starting from such a point, the three recovered derivatives determine the value elsewhere by integration. If $Xf=Yf=0$ everywhere, the bracket makes $f$ constant. This identification uses oriented frame readings and their variation with basepoint. Measuring only unsigned frame angles loses the signs used to obtain the directional derivatives.
 
 ## Calibration on real spinor rays
 

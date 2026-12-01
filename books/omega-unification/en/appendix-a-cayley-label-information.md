@@ -60,6 +60,29 @@ Choosing $t=1/2$ attains this bound. For an absolute gain error at most $0.01$, 
 
 Hold the first label fixed and compare second labels $A,B$. Their centers are $tD$ apart and the interval half-widths sum to $(A+B)\kappa+2\epsilon$. Exchanging $(A,B)$ and $(B,A)$ gives the same sum of half-widths with center separation $(1-t)D$. This proves necessity. For sufficiency take $t=1/2$. In the groups above, every pair of centers separated by $D/2$ has second labels of respective magnitudes $A$ and $B$. All other pairs are at least $D$ apart, since the first two pairs of zeros satisfy $B>2D$. Their combined half-width is at most $2A\kappa+2\epsilon$, which is strictly below $D$ using $\kappa\le1/2$ and $A-B=D$. At equality in the threshold, two nearest closed intervals touch, and their two ordered label pairs fit the same reading.
 
+### How do outer-lag readings recover a law on a finite grid? {#ou-finite-grid-outer-lags}
+
+`ARGUED` Let the labels lie on a known equally spaced grid $0,\ldots,n$, where $n\ge1$. Their weights $w_j$ sum to one and both endpoint weights are positive. Take two sets of pair readings, drawing the two labels independently in each set. Use the original weights in the first and the exponentially tilted weights $r^jw_j/Z$ in the second, where $r>1$ is known and $Z=\sum_{j=0}^n r^jw_j$. The positive-lag probabilities $d_l=\sum_{i=0}^{n-l}w_iw_{i+l}$ and $e_l=Z^{-2}\sum_{i=0}^{n-l}r^{2i+l}w_iw_{i+l}$ for $l>n/2$ suffice to recover every weight. This uses $n$ scalar readings for even spans and $n+1$ for odd spans. [Original derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299293711)
+
+Only the two endpoints contribute to the outermost lag, so $h=d_n=w_0w_n>0$ and $Z=\sqrt{r^nh/e_n}$. Normalize from each end by setting $a_i=w_i/w_0$ and $b_i=w_{n-i}/w_n$, so $a_0=b_0=1$. At lag $l=n-k>n/2$,
+
+$$
+\frac{d_l}{h}=\sum_{i=0}^k a_i b_{k-i},\qquad
+\frac{Z^2e_l}{hr^l}=\sum_{i=0}^k r^{2i}a_i b_{k-i}.
+$$
+
+Work in increasing order of $k$. Subtract the known terms with $1\le i<k$ to leave $b_k+a_k$ and $b_k+r^{2k}a_k$. Subtract these two quantities and divide by $r^{2k}-1>0$ to obtain $a_k$, then solve for $b_k$. Interior weights may vanish.
+
+Write $x=w_0,y=w_n$ and set $A=\sum a_i$, $B=\sum b_i$, $C=\sum r^ia_i$, and $D=\sum r^{n-i}b_i$ over the recovered indices $0\le i<n/2$. If $n=2m+1$, the two groups cover the grid. The equations $Ax+By=1$ and $Cx+Dy=Z$ determine the endpoint weights because $C/A\le r^m<r^{m+1}\le D/B$.
+
+If $n=2m$, the center weight $w_m$ lies between the two groups. Eliminate it from $Ax+w_m+By=1$ and $Cx+r^mw_m+Dy=Z$ to obtain
+
+$$
+Z-r^m=-(r^mA-C)x+(D-r^mB)h/x.
+$$
+
+Both parenthesized coefficients are strictly positive because the left group lies below $m$, the right group lies above $m$, and both endpoint weights are positive. The right side strictly decreases from $+\infty$ to $-\infty$ on $x>0$, so it determines $x$ uniquely. Then $y=h/x$ and total mass gives $w_m$. For even spans, the count is minimal among fixed continuous scalar reading schemes that distinguish all strictly positive laws. These laws form an open $n$-simplex. If a continuous scheme used only $q<n$ readings, padding its output with zeros would give a continuous injection into $\mathbb R^n$ whose image lies in a proper linear subspace. Invariance of domain requires that image to be open.
+
 ### Can a single gain distinguish all zero ordinates? {#ou-cayley-full-spectrum-gain}
 
 `ARGUED` Let $S$ contain the signed principal half-angles $\pm\arctan(1/(2\gamma))$ for all distinct positive zero ordinates $\gamma$, together with their unique accumulation point $0$. Including $0$ allows comparison with the limiting readings of arbitrarily high zeros. For $0<t<1$, the exact real reading $X+tY$ distinguishes every ordered pair in $S^2$ except at the following gains:

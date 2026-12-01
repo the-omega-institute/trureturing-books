@@ -125,6 +125,8 @@ Anchored by [@thm-ou-ch15-omega-axiom-free-anchors] and [@thm-ou-ch15-heap-ortho
   $$
   The state $\mathbf{q}_2 = [0 : u_x : u_y : u_z]$ is strictly orthogonal to $\mathbf{q}_0$ in the 4D homogeneous inner product ($\langle\mathbf{q}_0, \mathbf{q}_2\rangle = 0$, matching the projective antipode $[1:0]$ in [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)), completing a $180^\circ$ spatial adjoint flip into the **`1`-grade future pole** and triggering the `1 ↦ 0'` memory-frame write—exhibiting in `MODEL` how **two successive spatial orthogonal half-turns ($\perp^2$) equal one complete structural time beat ($\Delta\tau$)**, the zero-axiom geometric root of $\mathcal{D}^2 = \Delta$.
 
+Applying the same ternary translation to a pair of adjacent points preserves their fidelity. When an instrument samples only certain points along each route, equality of the records also depends on what it measures. `MODEL` Take a right isosceles triangle on the unit sphere with leg length $e$. Use the standard Hopf connection on the direct great-circle arc and on the two legs meeting at the right angle. Read two ordered axes at departure and halfway along each route's own length. Even with an unknown but fixed laboratory orientation, bilateral gate and initial fiber phase within each trial, the angle between its two attitudes is observable. It equals $\arcsin(\sin e/\sqrt2)$ on the direct arc and $e$ on the wall route. If a zero's Cayley angle sets $e$ and the observer knows its index, the gap between those angles sets the instrument's resolution scale. With the index hidden, an observation from one route must also be compared with observations from the other at different heights. [Clock convention and attainment on the spherical routes](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296401941) · [Minimum angle in a finite catalogue](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-affine-references)
+
 `ARGUED` How can we tell whether a second leg of equal length continues the first along the same oriented great circle? In the spherical metric on the unit $S^3$, write $r(u)=c+su$ with $c=\cos\theta$, $s=\sin\theta$, and $0<\theta<\pi/2$. Fix the known first unit imaginary axis $u$. Two great-circle steps by right multiplication visit $1,\ q_1=r(u),\ Q=q_1r(v)$ with $v\in S^2$. Each leg has length $\theta$, so both take the same time at a common constant speed. The continuation endpoint is $Q_*=q_1^2$. Since $[1,q_1,Q]=\bar q_1 Q=r(v)$ and both factors $r(u),r(v)$ have real part $c>0$, the heap condition $[1,q_1,Q]\sim_{\mathrm{ray}}q_1$ holds exactly when $v=u$. The pi-free constant-rate law for the planar Taiji S-arc compares the combined lengths of its two semicircles with the outer semicircle. See [`ORTHO//QUANTUM` §38.18.2](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2).
 
 Put $w=v-u$ and $z=\lVert w\rVert^2$, so $u\cdot w=-z/2$. Squaring the real parts of $Q$ and of the relative rotor $R=\bar Q_*Q=\overline{r(u)}r(v)$ gives the fidelities to the seed and to the continuation endpoint, respectively.
@@ -296,6 +298,35 @@ To prove the divisor-sum inequality, first let $S$ be any set of primes at most 
 For general $n\ge16$, use $B=c(n)$ and $L=c(B)\ge2$. Its primes larger than $B$ have $c(p)\ge L$, so their number $s$ satisfies $sL\le B$ by the product-divides-$n$ comparison. The sum of their reciprocals is at most $B/((B+1)L)<1/L$. The elementary inequality $\prod_i(1-x_i)\ge1-\sum_i x_i$ for $0\le x_i\le1$, obtained by induction, bounds their Euler product by $(1-B/[L(B+1)])^{-1}<L/(L-1)$. Multiply by the small-prime bound $6L$. Finally the divisor identity $\sigma_1(n)/n=\sum_{d\mid n}1/d$ and finite geometric factors from the prime exponents bound this ratio by the combined Euler product. This also gives the stronger $(L(B+1)-B)\sigma_1(n)<6nL^2(B+1)$.
 
 For the lower order take $n=(2^j)!$, $j\ge3$. Every $d\le2^j$ divides $n$, so $\sigma_1(n)/n\ge\sum_{d\le2^j}1/d\ge j/2$ by dyadic blocks. Also $n\le2^{j2^j}$, hence $c(c(n))\le j+c(j)\le2j$. The lower bound is therefore at least $c(c(n))/4$ along integers of unbounded prime rank. The derivation uses finite factorization, integer powers, rational sums, and the elementary dyadic comparisons throughout. The exact replay checked $n=16,\ldots,10000$ and 96 truncation cases on the first sixteen prime ranks, including a $2^{-10}$ relative-error certificate at the prescribed cutoff for each rank. These checks and the written proof precede strict Omega kernel formalization.
+
+## A finite omitted-prime cutoff and smoothing certificate {#ou-finite-omitted-prime-smoothing}
+
+`ARGUED` Keep the arbitrary-rank binary depth bound above. Let $n\ge16$, $B=c(n)$, $L=c(B)$, and $U=6L^2(B+1)/(L(B+1)-B)$. Let $S$ be the distinct primes dividing $n$. Retain $R=\{p\in S:p\le Y\}$ and omit $O=S\setminus R$ for an integer $Y\ge1$. We use two probability laws on independent exponent rows. In the divisor law the exponent $e_p=j$, $0\le j\le v_p(n)$, has probability proportional to $p^{-j}$. In the inverse Euler law the uncapped geometric probability is $(1-1/p)p^{-j}$ for $j\ge0$. For all cutoffs below $M=K+H$, where $K\ge0$, $H\ge1$ are integers, the latter law is represented exactly by capping each exponent at $M$. Its row weights, in common integer denominator $p^M$, are $(p-1)p^{M-j-1}$ for $j<M$ and one at $j=M$. The row sum is $p^M$. A term with any exponent at least $M$ already has binary depth at least $M$, so this capping preserves all below-$M$ product decisions.
+
+Write $W=c(\prod_{p\in S}p^{e_p})$ and $V=c(\prod_{p\in R}p^{e_p})$. For $X=W,V$ let $F_X(t)=\Pr(X\le t)$ and $A_X(K,H)=H^{-1}\sum_{t=K}^{K+H-1}F_X(t)$. The hard event is the exact integer comparison $\prod p^{e_p}<2^{t+1}$. Define
+
+$$
+D=1-\prod_{p\in O}(1-\Pr(e_p>0)),\qquad
+J=\sum_{p\in O}(c(p)+1)\mathbb E e_p .
+$$
+
+For every retained threshold $t$ and window $[K,K+H-1]$,
+
+$$
+0\le F_V(t)-F_W(t)\le D,\qquad
+0\le A_V(K,H)-A_W(K,H)\le\min(D,J/H).
+$$
+
+Indeed $W\ge V$, and the discarded event $V\le t<W$ requires at least one nonzero omitted exponent. Independence gives its enclosing event mass $D$ exactly. On each exponent vector the number of discarded thresholds in the length-$H$ window is at most both $H$ and $W-V$. The comparison $2^{c(p)+1}>p$ and the integer product bound give $W-V\le\sum_{p\in O}(c(p)+1)e_p$. Averaging proves the displayed smoothing bound. Each row in either finite law is rational, and both differences are exactly nonnegative integer weighted sums divided by the corresponding box product normalizer (and by $H$ for the window). The number of discarded thresholds of a nonnegative integer cost $w$ below a cap $M$ is $\min(w,M)$. Thus finite layer counting and exchanging two finite sums supply the exact cutoff-deficit identity.
+
+For nonempty $O$ put $q=\min O$. The probability of a nonzero exponent satisfies $\Pr(e_p>0)\le1/p$ for divisor rows and equals $1/p$ for geometric rows. The divisor inequality follows because removing the last term from the finite geometric row leaves its tail after multiplying by $1/p$. The mean exponent is no greater than the uncapped geometric mean $1/(p-1)$ for either law, by the same tail comparison at every exponent level. Since $\prod_{p\in O}p$ divides $n$, $\sum_{p\in O}c(p)\le B$ and $|O|\le\lfloor B/c(q)\rfloor$. Therefore
+
+$$
+D\le\frac{\lfloor B/c(q)\rfloor}{q},\qquad
+J\le\frac{B+|O|}{q-1}.
+$$
+
+Both errors vanish if $O$ is empty. Let $Z_S=\sigma_1(n)/n$ for divisor rows, or $Z_S=\prod_{p\in S}(1-1/p)^{-1}$ for Euler rows, and $Z_R$ the retained normalizer in either case. The previous arbitrary-rank proof bounds both $Z_S<U$. The omitted-prime event mass in the unnormalized reciprocal sum is exactly $Z_S D=Z_S-Z_R$ (using the uncapped geometric law for the full Euler sum). The full-mass-normalized cutoff comparison expressed in units $Z_S$ thus has error bounded by $U\min(D,J/H)$, and the unnormalized omitted mass by $UD$. In particular for rational error tolerance $\varepsilon>0$, the integer choice $Y\ge\max(1,\lceil UB/\varepsilon\rceil)$ gives both hard and smoothed errors in units $Z_S$, as well as discarded mass, at most $\varepsilon$. This constructive truncation uses only finite integer factorization, powers, sums and rational comparisons, with no additional prime distribution premise. The compiled capped-row normalizer, arbitrary box mass and layer-count identities give a formal finite arithmetic route toward the complete bound.
 
 Before turning to the philosophical synthesis of the [Coda](coda.md), step into the complete five-card interactive 3D reasoning workbench **`OMEGA//UNIFY-BRIDGE`** below to test every decidable rational gear alongside the three unclosed red lines:
 
