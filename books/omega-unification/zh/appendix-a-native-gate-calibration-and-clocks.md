@@ -154,6 +154,18 @@ $$
 
 ## 累积误差与路径用时
 
+### 固定门数下的最坏闭合误差 {#ou-closed-error-finite-polygon-optimum}
+
+`ARGUED` 固定 $m\ge3$。输运后的角误差向量满足 $\sum_jz_j=0$ 和 $\sum_j|z_j|^2=E>0$。当 $0<|\epsilon|\sqrt E$ 充分小时，$\exp(\epsilon[z_m]_\times)\cdots\exp(\epsilon[z_1]_\times)$ 的最大主角由平面正 $m$ 边形的边序列达到。全部取等序列构成它在共同旋转下的轨道。令 $a=|\epsilon|\sqrt{E/m}$，该转角为
+
+$$
+m\left[2\arccos\big(\cos(\pi/m)\cos(a/2)\big)-2\pi/m\right].
+$$
+
+先归一化 $E=1$。在零和边序列的紧单位球面上，主对数一阶项为零，所以其范数平方除以 $\epsilon^4$ 后可光滑延到 $\epsilon=0$，极限为有向面积向量的范数平方。取正多边形轨道附近的局部截面，将面积轴转到固定法向，再固定平面 Fourier 第一模的相位。以 $E_k$ 表示平面模能量、$E_\perp$ 表示法向能量、$C=\cot(\pi/m)/4$，面积亏量恰为 $CE_\perp+\sum_{k=2}^{m-1}[C-\cot(\pi k/m)/4]E_k$。这些系数均为正。被舍去的各模在截面切空间上的微分无核。若这些模的一阶变化为零，只剩第一模，而能量和相位已固定其实部和虚部变分。因此面积平方在截面上的 Hessian 负定。
+
+有限角目标在共同旋转和门序循环移位下保持不变。对正多边形边序列，一次移位与反向的 $2\pi/m$ 旋转复合后固定该序列。其固定切空间只有共同平面相位的方向。梯度属于该空间，而共同旋转不改变目标，故梯度为零。由隐函数定理，小幅值下正多边形类是附近唯一驻点。紧性及极限目标的取等条件又使所有最大点都落在此邻域。正多边形的有序乘积在小主角分支上给出所示闭式。[二阶面积界](https://github.com/the-omega-institute/trureturing-books/pull/4842) · [推导与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298886889)
+
 `ARGUED` 这些回返测试对一条更长的门路径意味着什么？沿用共同的双侧标架 $W$，设上一段的带误差均方根上界为 $e<\sqrt{2/3}$，由它得到 $\beta_L,\beta_R\le B$。给定一个门词，记 $m$ 为其中负分量门组成的极大连续段数。对每个有符号单位输入，理想末态与重标定末态的弦长至多为
 
 $$
