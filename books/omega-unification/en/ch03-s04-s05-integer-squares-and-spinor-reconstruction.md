@@ -319,6 +319,14 @@ $$
 $$
 already account for all eight rational points. Their only positive $x$ is $d$, whereas $u^2$ would be a positive rational square. Neither $2$ nor $3$ is such a square. The obstruction concerns exact lags for rational initial spinors at fixed unit gain. Changing the gain, as in the shrinking-arc construction above, changes that arithmetic condition.
 
+`ARGUED` A 2-isogeny descent gives an independent check of the two table entries. The square conditions above are Euler’s concordant forms with $(M,N)=(1,4),(1,9)$. For $C:y^2=x(x^2+Ax+B)$ the isogenous curve is $C':y^2=x(x^2-2Ax+A^2-4B)$. The descent map sends a nonzero abscissa to its rational square class, the point at infinity to $[1]$, and $(0,0)$ to $[B]$. Its image $I(C)$ satisfies $2^{\mathrm{rank}\,C(\mathbb Q)}=|I(C)|\,|I(C')|/4$. Each class has a signed squarefree representative $D\mid B$. Its covering requires coprime integers $m,e$ with $n^2=Dm^4+Am^2e^2+(B/D)e^4$. [Ono on concordant forms](https://doi.org/10.4064/aa-78-2-101-123) · [Cremona on 2-isogeny descent, §2](https://johncremona.github.io/papers/d2.pdf#page=3)
+
+`ARGUED` On each original curve $B=d^2$, and the abscissas $-1,d$ generate all four possible classes $[\pm1],[\pm d]$. For $d=2$ the isogenous curve is $y^2=x(x-1)(x-9)$. Its real points have nonnegative abscissa, leaving only $D=3$ to test. This class requires $n^2=3m^4-10m^2e^2+3e^4$. If $3\mid me$, the right side is $3$ modulo $9$. If $3\nmid me$, it is $2$ modulo $3$. For $d=3$ the substitution $x=4t,\ y=8s$ takes the isogenous curve $y^2=x(x-4)(x-16)$ to $s^2=t(t-1)(t-4)$. The only remaining class $D=2$ requires $n^2=2m^4-5m^2e^2+2e^4$. The possible residues on the right modulo $8$ are $2,6,7$. Both tests rule out a square. Each dual image therefore has order one, giving rank zero for both original curves.
+
+`CERT` Both curves have good reduction at $5$ and $7$. For each $d$ and each $p=5,7$, counting square roots at $x=0,\ldots,p-1$ and adding the point at infinity gives $\#E_d(\mathbb F_p)=8$.
+
+`ARGUED` Prime-to-$p$ torsion injects under good reduction. The two counts together bound the rational torsion order by a divisor of eight, and the eight displayed points attain the bound. The geometric ratio is $Q=b/a$. Changing the spectral gain to $g$ preserves $Q$ and reports the lag $g\log Q$. For example, the same $Q=16$ preparation reports $\log2$ at $g=1/4$.
+
 ### Which rational lag ratios admit a nondegenerate preparation? {#square-ou-rational-lag-rank}
 
 Fix a rational $Q>1$ and unit gain on the two native conjugation routes with $wz=xy$. Put $c=(Q-1)/(Q+1)$ and $E_c:y^2=x(x+1)(x+c^2)$. A rational preparation with positive leg lengths realizes $\log Q$ exactly if and only if $E_c$ has positive rank over $\mathbb Q$. In that case infinitely many unordered slope pairs give the lag.
