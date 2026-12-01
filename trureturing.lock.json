@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8a5f3e72049ce3567c5f61062104bf531ddaeecd",
-  "pinned_at": "2026-12-01T13:47:17Z",
+  "commit": "165ded8ce0530f18467e1b917d2051472d741509",
+  "pinned_at": "2026-12-01T14:42:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1449,7 +1449,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.SingleZeroDeficit.endpoint_deficit_mass",
       "kind": "theorem",
-      "statement_id": "sha256:31f8ac6e3284a03f0a36a0ef5216f3941cc682d731166312c8262466bb2fde51",
+      "statement_id": "sha256:4464f4651e20dced023237095955c4aec117ff92fc8ab8726d4fa6986924962b",
       "line": 239,
       "signature": "theorem endpoint_deficit_mass (m : ℕ) : (∫ u : ℝ, deficit m 1 u) = 2 * Real.pi * m * b m",
       "axioms": [
@@ -1462,9 +1462,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.SingleZeroDeficit.poisson_deficit_localization",
       "kind": "theorem",
-      "statement_id": "sha256:31f8ac6e3284a03f0a36a0ef5216f3941cc682d731166312c8262466bb2fde51",
+      "statement_id": "sha256:4464f4651e20dced023237095955c4aec117ff92fc8ab8726d4fa6986924962b",
       "line": 158,
       "signature": "theorem poisson_deficit_localization (a : ℝ≥0) (ha : 0 < a) (γ : ℝ) (m : ℕ) : (∀ r ∈ Icc (0 : ℝ) 1, Integrable (deficit m r) ∧ ∀ h : ℝ, 0 < h → Integrable (fun t : ℝ => deficit m r ((t - γ) / h) * cauchyPDFReal 0 a t)) ∧ TendstoUniformlyOn (fun h r : ℝ => h⁻¹ * ∫ t : ℝ, deficit m r ((t - γ) / h) * cauchyPDFReal 0 a t) (fun r : ℝ => cauchyPDFReal 0 a γ * ∫ u : ℝ, deficit m r u) (𝓝[>] (0 : ℝ)) (Icc (0 : ℝ) 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitOverlap.poisson_deficit_overlap": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitOverlap",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ZeroDeficitOverlap.poisson_deficit_overlap",
+      "kind": "theorem",
+      "statement_id": "sha256:cd6ad652b1e356b326add07d9d245059f09238bcaca659009b4e674878d70019",
+      "line": 131,
+      "signature": "theorem poisson_deficit_overlap {a h : ℝ≥0} (ha : 0 < a) (hh : 0 < h) (γ η : ℝ) (m n : ℕ) {r s : ℝ} (hr : r ∈ Icc (0 : ℝ) 1) (hs : s ∈ Icc (0 : ℝ) 1) : Integrable (fun t : ℝ => deficit m r ((t - γ) / h) * deficit n s ((t - η) / h) * cauchyPDFReal 0 a t) ∧ (∫ t : ℝ, deficit m r ((t - γ) / h) * deficit n s ((t - η) / h) * cauchyPDFReal 0 a t) ≤ 2 * (m : ℝ) * (n : ℝ) * r * s * (h : ℝ) ^ 3 / ((a : ℝ) * ((γ - η) ^ 2 + 4 * (h : ℝ) ^ 2))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -18099,170 +18112,105 @@
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRFockFactorDisjointness.fockWeyl_bicommutant_top",
       "kind": "theorem",
-      "statement_id": "sha256:5b3919ab44c64797aea16bf838c086a689239b1ce92b0019a438827df7835c8d",
-      "line": 206,
-      "signature": "theorem fockWeyl_bicommutant_top (b : HilbertBasis I ℂ H) : Set.centralizer (Set.centralizer (Set.range (weylMap b))) = Set.univ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:ee47414a967ea73353f7e4af78d5660bd79ffff90fce0f7ddd8eb8d18be6b674",
+      "line": 153,
+      "signature": "theorem fockWeyl_bicommutant_top (b : HilbertBasis I ℂ H) : Set.centralizer (Set.centralizer (Set.range (weylMap b))) = Set.univ"
     },
     "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness.fockWeyl_commutant_scalar": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRFockFactorDisjointness.fockWeyl_commutant_scalar",
       "kind": "theorem",
-      "statement_id": "sha256:5b3919ab44c64797aea16bf838c086a689239b1ce92b0019a438827df7835c8d",
-      "line": 128,
-      "signature": "theorem fockWeyl_commutant_scalar (b : HilbertBasis I ℂ H) (T : Fock →L[ℂ] Fock) (hcomm : ∀ z x, T (fockWeyl b z x) = fockWeyl b z (T x)) : ∃ c : ℂ, T = c • (1 : Fock →L[ℂ] Fock)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:ee47414a967ea73353f7e4af78d5660bd79ffff90fce0f7ddd8eb8d18be6b674",
+      "line": 75,
+      "signature": "theorem fockWeyl_commutant_scalar (b : HilbertBasis I ℂ H) (T : Fock →L[ℂ] Fock) (hcomm : ∀ z x, T (fockWeyl b z x) = fockWeyl b z (T x)) : ∃ c : ℂ, T = c • (1 : Fock →L[ℂ] Fock)"
     },
     "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness.fockWeyl_gaussian_avg_eq_vacuumProj": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRFockFactorDisjointness.fockWeyl_gaussian_avg_eq_vacuumProj",
       "kind": "theorem",
-      "statement_id": "sha256:5b3919ab44c64797aea16bf838c086a689239b1ce92b0019a438827df7835c8d",
-      "line": 398,
-      "signature": "theorem fockWeyl_gaussian_avg_eq_vacuumProj (b : HilbertBasis I ℂ H) (F : Finset I) (ψ : Fock) : (Real.pi : ℂ)⁻¹ ^ F.card * (∫ z : F → ℂ, (weight z : ℂ) * ⟪ψ, fockWeyl b (modeEmbed b F z) ψ⟫_ℂ) = (‖vacuumProj F ψ‖ ^ 2 : ℝ)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:ee47414a967ea73353f7e4af78d5660bd79ffff90fce0f7ddd8eb8d18be6b674",
+      "line": 345,
+      "signature": "theorem fockWeyl_gaussian_avg_eq_vacuumProj (b : HilbertBasis I ℂ H) (F : Finset I) (ψ : Fock) : (Real.pi : ℂ)⁻¹ ^ F.card * (∫ z : F → ℂ, (weight z : ℂ) * ⟪ψ, fockWeyl b (modeEmbed b F z) ψ⟫_ℂ) = (‖vacuumProj F ψ‖ ^ 2 : ℝ)"
     },
     "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness.fockWeyl_isFactor": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRFockFactorDisjointness.fockWeyl_isFactor",
       "kind": "theorem",
-      "statement_id": "sha256:5b3919ab44c64797aea16bf838c086a689239b1ce92b0019a438827df7835c8d",
-      "line": 218,
-      "signature": "theorem fockWeyl_isFactor (b : HilbertBasis I ℂ H) : Set.centralizer (Set.centralizer (Set.centralizer (Set.range (weylMap b)))) = Set.range (fun c : ℂ => c • (1 : Fock →L[ℂ] Fock))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:ee47414a967ea73353f7e4af78d5660bd79ffff90fce0f7ddd8eb8d18be6b674",
+      "line": 165,
+      "signature": "theorem fockWeyl_isFactor (b : HilbertBasis I ℂ H) : Set.centralizer (Set.centralizer (Set.centralizer (Set.range (weylMap b)))) = Set.range (fun c : ℂ => c • (1 : Fock →L[ℂ] Fock))"
     },
     "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness.squeezedChar_gaussian_avg": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRFockFactorDisjointness.squeezedChar_gaussian_avg",
       "kind": "theorem",
-      "statement_id": "sha256:5b3919ab44c64797aea16bf838c086a689239b1ce92b0019a438827df7835c8d",
-      "line": 239,
-      "signature": "theorem squeezedChar_gaussian_avg (b : HilbertBasis I ℂ H) (r : I → ℝ) (F : Finset I) : (Real.pi : ℂ)⁻¹ ^ F.card * (∫ z : F → ℂ, (weight z : ℂ) * squeezedChar b r (modeEmbed b F z)) = ∏ i : F, ((Real.cosh (r i))⁻¹ : ℝ)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:ee47414a967ea73353f7e4af78d5660bd79ffff90fce0f7ddd8eb8d18be6b674",
+      "line": 186,
+      "signature": "theorem squeezedChar_gaussian_avg (b : HilbertBasis I ℂ H) (r : I → ℝ) (F : Finset I) : (Real.pi : ℂ)⁻¹ ^ F.card * (∫ z : F → ℂ, (weight z : ℂ) * squeezedChar b r (modeEmbed b F z)) = ∏ i : F, ((Real.cosh (r i))⁻¹ : ℝ)"
     },
     "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness.squeezedChar_infiniteSqueeze": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRFockFactorDisjointness.squeezedChar_infiniteSqueeze",
       "kind": "theorem",
-      "statement_id": "sha256:5b3919ab44c64797aea16bf838c086a689239b1ce92b0019a438827df7835c8d",
-      "line": 189,
-      "signature": "theorem squeezedChar_infiniteSqueeze (b : HilbertBasis I ℂ H) (r : I → ℝ) (hr : Summable (fun i => (r i) ^ 2)) (z : H) : ⟪infiniteSqueeze r hr, fockWeyl b z (infiniteSqueeze r hr)⟫_ℂ = squeezedChar b r z",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:ee47414a967ea73353f7e4af78d5660bd79ffff90fce0f7ddd8eb8d18be6b674",
+      "line": 136,
+      "signature": "theorem squeezedChar_infiniteSqueeze (b : HilbertBasis I ℂ H) (r : I → ℝ) (hr : Summable (fun i => (r i) ^ 2)) (z : H) : ⟪infiniteSqueeze r hr, fockWeyl b z (infiniteSqueeze r hr)⟫_ℂ = squeezedChar b r z"
     },
     "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness.squeezed_excitable_iff_summable_sq": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRFockFactorDisjointness.squeezed_excitable_iff_summable_sq",
       "kind": "theorem",
-      "statement_id": "sha256:5b3919ab44c64797aea16bf838c086a689239b1ce92b0019a438827df7835c8d",
-      "line": 526,
-      "signature": "theorem squeezed_excitable_iff_summable_sq (b : HilbertBasis I ℂ H) (r : I → ℝ) : SqueezedInFockFolium b r ↔ Summable (fun i => (r i) ^ 2)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:ee47414a967ea73353f7e4af78d5660bd79ffff90fce0f7ddd8eb8d18be6b674",
+      "line": 473,
+      "signature": "theorem squeezed_excitable_iff_summable_sq (b : HilbertBasis I ℂ H) (r : I → ℝ) : SqueezedInFockFolium b r ↔ Summable (fun i => (r i) ^ 2)"
     },
     "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness.squeezed_gns_disjoint_of_not_summable_sq": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRFockFactorDisjointness.squeezed_gns_disjoint_of_not_summable_sq",
       "kind": "theorem",
-      "statement_id": "sha256:5b3919ab44c64797aea16bf838c086a689239b1ce92b0019a438827df7835c8d",
-      "line": 541,
-      "signature": "theorem squeezed_gns_disjoint_of_not_summable_sq {A S Y : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] [AddCommGroup S] [Module ℝ S] [NormedAddCommGroup Y] [InnerProductSpace ℂ Y] [CompleteSpace Y] {σ : S →ₗ[ℝ] S →ₗ[ℝ] ℝ} (W : WeylSystem (A",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:ee47414a967ea73353f7e4af78d5660bd79ffff90fce0f7ddd8eb8d18be6b674",
+      "line": 488,
+      "signature": "theorem squeezed_gns_disjoint_of_not_summable_sq {A S Y : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] [AddCommGroup S] [Module ℝ S] [NormedAddCommGroup Y] [InnerProductSpace ℂ Y] [CompleteSpace Y] {σ : S →ₗ[ℝ] S →ₗ[ℝ] ℝ} (W : WeylSystem (A"
     },
     "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness.squeezed_in_fock_folium_iff": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRFockFactorDisjointness.squeezed_in_fock_folium_iff",
       "kind": "theorem",
-      "statement_id": "sha256:5b3919ab44c64797aea16bf838c086a689239b1ce92b0019a438827df7835c8d",
-      "line": 512,
-      "signature": "theorem squeezed_in_fock_folium_iff (b : HilbertBasis I ℂ H) (r : I → ℝ) : SqueezedInFockFolium b r ↔ Summable (fun i => (r i) ^ 2)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:ee47414a967ea73353f7e4af78d5660bd79ffff90fce0f7ddd8eb8d18be6b674",
+      "line": 459,
+      "signature": "theorem squeezed_in_fock_folium_iff (b : HilbertBasis I ℂ H) (r : I → ℝ) : SqueezedInFockFolium b r ↔ Summable (fun i => (r i) ^ 2)"
     },
     "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness.squeezed_in_fock_folium_of_summable_sq": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRFockFactorDisjointness.squeezed_in_fock_folium_of_summable_sq",
       "kind": "theorem",
-      "statement_id": "sha256:5b3919ab44c64797aea16bf838c086a689239b1ce92b0019a438827df7835c8d",
-      "line": 196,
-      "signature": "theorem squeezed_in_fock_folium_of_summable_sq (b : HilbertBasis I ℂ H) (r : I → ℝ) (hr : Summable (fun i => (r i) ^ 2)) : ∃ ψ : Fock, ‖ψ‖ = 1 ∧ ∀ z : H, ⟪ψ, fockWeyl b z ψ⟫_ℂ = squeezedChar b r z",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:ee47414a967ea73353f7e4af78d5660bd79ffff90fce0f7ddd8eb8d18be6b674",
+      "line": 143,
+      "signature": "theorem squeezed_in_fock_folium_of_summable_sq (b : HilbertBasis I ℂ H) (r : I → ℝ) (hr : Summable (fun i => (r i) ^ 2)) : ∃ ψ : Fock, ‖ψ‖ = 1 ∧ ∀ z : H, ⟪ψ, fockWeyl b z ψ⟫_ℂ = squeezedChar b r z"
     },
     "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness.squeezed_not_excitable_of_not_summable_sq": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockFactorDisjointness",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRFockFactorDisjointness.squeezed_not_excitable_of_not_summable_sq",
       "kind": "theorem",
-      "statement_id": "sha256:5b3919ab44c64797aea16bf838c086a689239b1ce92b0019a438827df7835c8d",
-      "line": 531,
-      "signature": "theorem squeezed_not_excitable_of_not_summable_sq (b : HilbertBasis I ℂ H) {r : I → ℝ} (h : ¬ Summable (fun i => (r i) ^ 2)) : ¬ SqueezedInFockFolium b r",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:ee47414a967ea73353f7e4af78d5660bd79ffff90fce0f7ddd8eb8d18be6b674",
+      "line": 478,
+      "signature": "theorem squeezed_not_excitable_of_not_summable_sq (b : HilbertBasis I ℂ H) {r : I → ℝ} (h : ¬ Summable (fun i => (r i) ^ 2)) : ¬ SqueezedInFockFolium b r"
     },
     "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockOccupation.fockExponential_dense_span_of_dense_real": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockOccupation",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRFockOccupation.fockExponential_dense_span_of_dense_real",
       "kind": "theorem",
-      "statement_id": "sha256:208dbbcc6c82d5a7d89a3fc8209318e88c1d15658fbe135059051fb5f9023b45",
+      "statement_id": "sha256:260f3d9a79e37a7cd6e04250435319cae78a84088ec4407769ef1113eee06f62",
       "line": 544,
-      "signature": "theorem fockExponential_dense_span_of_dense_real (b : HilbertBasis I ℂ H) (E : Submodule ℝ H) (hE : Dense (Submodule.span ℂ (E : Set H) : Set H)) : Dense (Submodule.span ℂ (fockExponential b '' (E : Set H)) : Set (BosonFock I))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem fockExponential_dense_span_of_dense_real (b : HilbertBasis I ℂ H) (E : Submodule ℝ H) (hE : Dense (Submodule.span ℂ (E : Set H) : Set H)) : Dense (Submodule.span ℂ (fockExponential b '' (E : Set H)) : Set (BosonFock I))"
     },
     "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockOccupation.fockExponential_inner": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockOccupation",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRFockOccupation.fockExponential_inner",
       "kind": "theorem",
-      "statement_id": "sha256:208dbbcc6c82d5a7d89a3fc8209318e88c1d15658fbe135059051fb5f9023b45",
+      "statement_id": "sha256:260f3d9a79e37a7cd6e04250435319cae78a84088ec4407769ef1113eee06f62",
       "line": 259,
-      "signature": "theorem fockExponential_inner (b : HilbertBasis I ℂ H) (z w : H) : ⟪fockExponential b z, fockExponential b w⟫_ℂ = Complex.exp ⟪z, w⟫_ℂ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem fockExponential_inner (b : HilbertBasis I ℂ H) (z w : H) : ⟪fockExponential b z, fockExponential b w⟫_ℂ = Complex.exp ⟪z, w⟫_ℂ"
     },
     "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockWeyl.fockBasisChange_weyl": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRFockWeyl",
@@ -31687,24 +31635,24 @@
       "module": "D5/S3/Weil/TestFunctions/EvenTestFunctionFiniteInterpolation",
       "name": "D5.S3.Weil.TestFunctions.EvenTestFunctionFiniteInterpolation.even_weilTestFunction_finite_interpolation_unit_support",
       "kind": "theorem",
-      "statement_id": "sha256:5730718528d7168a46d7e7c4c80fc91984818418c0b50b1c673dc10d74733c12",
-      "line": 386,
+      "statement_id": "sha256:18268c9532bc9e7cd9a3e4ceae1f38404a77c0b7d18db01454c4ea721dd3b25e",
+      "line": 328,
       "signature": "theorem even_weilTestFunction_finite_interpolation_unit_support (S : Finset ℂ) (hsep : ∀ ⦃z w : ℂ⦄, z ∈ S → w ∈ S → z ≠ w → z ≠ -w) (a : S → ℂ) : ∃ g : WeilTestFunction, (∀ z : S, fourierLaplace g z.1 = a z) ∧ tsupport (g : ℝ → ℂ) ⊆ Icc (-1) 1"
     },
     "D5/S3/Weil/TestFunctions/EvenTestFunctionFiniteInterpolation.even_weilTestFunction_finite_interpolation_with_radius": {
       "module": "D5/S3/Weil/TestFunctions/EvenTestFunctionFiniteInterpolation",
       "name": "D5.S3.Weil.TestFunctions.EvenTestFunctionFiniteInterpolation.even_weilTestFunction_finite_interpolation_with_radius",
       "kind": "theorem",
-      "statement_id": "sha256:5730718528d7168a46d7e7c4c80fc91984818418c0b50b1c673dc10d74733c12",
-      "line": 353,
+      "statement_id": "sha256:18268c9532bc9e7cd9a3e4ceae1f38404a77c0b7d18db01454c4ea721dd3b25e",
+      "line": 295,
       "signature": "theorem even_weilTestFunction_finite_interpolation_with_radius (S : Finset ℂ) (R : ℝ) (hR : 0 ≤ R) (hbound : ∀ z : S, ‖z.1‖ ≤ R) (hsep : ∀ ⦃z w : ℂ⦄, z ∈ S → w ∈ S → z ≠ w → z ≠ -w) (a : S → ℂ) : ∃ g : WeilTestFunction, (∀ z : S, fourierLaplace g z.1 = a z) ∧ tsupport (g : ℝ → ℂ) ⊆ Icc (-(QuantitativeEvenSeed.quantitativeSeedRadius R)) (QuantitativeEvenSeed.quantitativeSeedRadius R)"
     },
     "D5/S3/Weil/TestFunctions/EvenTestFunctionFiniteInterpolation.fourierLaplace_evenPolynomialDifferential": {
       "module": "D5/S3/Weil/TestFunctions/EvenTestFunctionFiniteInterpolation",
       "name": "D5.S3.Weil.TestFunctions.EvenTestFunctionFiniteInterpolation.fourierLaplace_evenPolynomialDifferential",
       "kind": "theorem",
-      "statement_id": "sha256:5730718528d7168a46d7e7c4c80fc91984818418c0b50b1c673dc10d74733c12",
-      "line": 230,
+      "statement_id": "sha256:18268c9532bc9e7cd9a3e4ceae1f38404a77c0b7d18db01454c4ea721dd3b25e",
+      "line": 172,
       "signature": "theorem fourierLaplace_evenPolynomialDifferential (P : Complex[X]) (psi : WeilTestFunction) (z : Complex) : fourierLaplace (evenPolynomialDifferential P psi) z = P.eval (z ^ 2) * fourierLaplace psi z"
     },
     "D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.powerSum_toeplitz_posSemidef_of_norm_eq_one": {
@@ -31727,8 +31675,8 @@
       "module": "D5/S3/Weil/TestFunctions/FourierLaplaceClosedStripDecay",
       "name": "D5.S3.Weil.TestFunctions.FourierLaplaceClosedStripDecay.closedStripJetBudget_spec",
       "kind": "theorem",
-      "statement_id": "sha256:9c5b206b1b23d0e4218fa1509c631e1d8f926828fa873bda6f889fbd5c6bcd8f",
-      "line": 134,
+      "statement_id": "sha256:86929d543d8688e7d8e9e3eda05904d5f61e1b7fc7eeeaa5f600950c462bee28",
+      "line": 136,
       "signature": "theorem closedStripJetBudget_spec (b : WeilTestFunction) (η : ℝ) (_hη : 0 ≤ η) : 0 ≤ closedStripJetBudget b η ∧ ∀ w : ℂ, |w.im| ≤ η → ‖fourierLaplace b w‖ ≤ closedStripJetBudget b η / (1 + w.re ^ 2)"
     },
     "D5/S3/Weil/TestFunctions/LiCaratheodoryIdentity.li_caratheodory_identity": {
