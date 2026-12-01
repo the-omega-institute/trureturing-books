@@ -346,8 +346,8 @@ SCENES.residues = S => {
   const wR = Q(S, 1, 'a signed power of five', 0.6);
   const wD = Q(S, 1, 'all different', 0.6);
   const w16 = at(S, 2, 0.6);
-  const sh = [Q(S, 2, 'No change lands on 1', 0.6), Q(S, 2, 'one line on 7, 11 or 15', 0.6),
-    Q(S, 2, 'two lines on 5, 9 or 13', 0.6), Q(S, 2, 'all three on 3', 0.6)];
+  const sh = [Q(S, 2, 'With no lines changed, the residue is 1', 0.6), Q(S, 2, 'one changed line gives 7, 11 or 15', 0.6),
+    Q(S, 2, 'two give 5, 9 or 13', 0.6), Q(S, 2, 'three give 3', 0.6)];
   const cnt = Q(S, 3, '8, 24, 24 and 8', 0.6);
   const reg = Q(S, 3, 'Under this registration', 0.6);
   const w4 = at(S, 4, 0.5);

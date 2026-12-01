@@ -169,7 +169,7 @@
      "把每一对登记为模 128 下带符号的 5 的幂；六十四个标签两两不同。"
     ],
     [
-     "Read them modulo 16. No change lands on 1; one line on 7, 11 or 15; two lines on 5, 9 or 13; all three on 3.",
+     "Read them modulo 16. With no lines changed, the residue is 1; one changed line gives 7, 11 or 15; two give 5, 9 or 13; three give 3.",
      "按模 16 读：不变的落在 1；一爻变落在 7、11、15；两爻变落在 5、9、13；三爻全变落在 3。"
     ],
     [
