@@ -609,6 +609,12 @@ $$
 
 `MODEL / ARGUED` 若每次读出的位还独立地以固定概率 $0<\beta<1/2$ 翻转，则错误率趋零的充要条件变为 $B\tau\to\infty$。直达的失败概率是 $\beta$，长 $m$ 的折线记录则为 $\beta+(1-2\beta)\sin^2(m\theta/2)$。后者相对前者的相对熵至多为 $(1-2\beta)^2\sin^4(m\theta/2)/[\beta(1-\beta)]$。由 $\sin^4 u\le u$（$u\ge0$），任意分配的总相对熵均至多为常数乘 $B\theta$，有界钟时因而排除了错误率趋零。若预算趋于无穷，取每条记录的块数最接近 $\pi/\theta$，每条耗时趋于 $4\pi K$。这时独立记录数可趋于无穷，两路的失败概率分别趋于 $\beta$ 和 $1-\beta$，由样本均值即可区分。上述钟时只计算整段路径的输运。
 
+`MODEL / ARGUED` 若实验能将同一条未知路线作用在 $B$ 个联合制备的二能级系统上，还可直接测量联合输出。把一路建模为恒等通道，另一路建模为自旋提升 $U$ 的共轭通道。其本征相位可取为 $\pm\theta/2$。改变提升的整体符号给出同一个通道。以下假定可以在已标定的本征基中联合制备并作最优二元测量，累计输运钟时按各次调用求和为 $B\tau$。这给出了酉通道辨识结果在上述原生夹角上的具体实例。[Acín 的酉算子可辨识性分析](https://arxiv.org/abs/quant-ph/0102064)
+
+设两种路线的先验相等。当 $B\theta<\pi$ 时，$U^{\otimes B}$ 的本征相位在 $[-B\theta/2,B\theta/2]$ 内。两候选纯输出的内积是这些单位复数的凸组合，故其模至少为 $\cos(B\theta/2)$。等权叠加两个极端本征向量即能取到下界。若两个纯输出的内积模为 $c<1$，二者密度矩阵之差的非零本征值为 $\pm\sqrt{1-c^2}$，最优平均错误率为 $(1-\sqrt{1-c^2})/2$。因此 $B\theta<\pi$ 时最优错误率为 $(1-\sin(B\theta/2))/2$。
+
+在 $B_0=\lceil\pi/\theta\rceil$ 次调用时可使两个输出精确正交。记 $v=B_0\theta/2$，两个极端相位的平均值为 $\cos v\le0$。若 $B_0$ 为偶数，中间相位为零，其单位复数为 $1$。若为奇数，取中间的一对相位 $\pm\theta/2$，其平均值为 $\cos(\theta/2)>0$。记这个正数为 $c_0$，将总权重 $c_0/(c_0-\cos v)$ 等分给两端，其余权重分给中间项，两部分相加恰为零。联合输入在这些本征向量上的振幅取对应权重的平方根即可。预算更大时可只用这 $B_0$ 次。例如 $t=1/2$ 时 $\theta=2\arctan(1/4)$，最少需七次调用。所需累计钟时 $B_0\tau$ 在小弧极限趋于 $4\pi K$。
+
 ### 把两种正交次序拼成闭合矩形 {#ou-native-halfturn-rectangle-flux}
 
 在同一组四个顶点上，可以比较[有序三元补角](#ou-native-ternary-rectangle)、[重复绕圈的时钟](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-fixed-time)和[输运的算术扫描](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)。
