@@ -180,7 +180,7 @@ $$
 
 在上述坐标方向下，原生有向门词 $(1,26),(55,10),(26,10)$ 分别实现 $X\to Y,Y\to Z,X\to Z$。其坐标作用分别为 $(x,w,z,y)$、$(-x,-w,z,y)$、$(-w,-x,y,z)$。前两条连接后的带符号作用在任意输入上与第三条精确相等。前两条各自的相邻指令内积为 $t^2+2t,t^2+t$，第三条为 $t^2+t,t^2+t$，在 $t\ge2$ 时均为正且小于 $N$。单个整数作用门的底层置换为三轮换，因为右因子为半整数单位，左乘的偶置换属于双换位子群。相应端点要求保持尾坐标集合，不能由三轮换得到，所以三段的两地址词长均为最小。带符号坐标重标记通过共轭保持整个字母表。将重标记分解为基单位左乘与保持标量坐标的作用，后者为四元数自同构或反自同构。通过这些作用共轭时，可交换并共轭两个旋子因子，保持其标量部分和三个符号幅值。重标记后的门词保有整数前缀及所有内积。
 
-取等时原始整数 Gram 行列式为 $4(N-1)$，单位代表元上的行列式为 $4(N-1)/N^3$。依据[圆输运公式](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)，折行与直达 Levi-Civita 输运的投影保真度损失精确为
+取等时原始整数 Gram 行列式为 $4(N-1)$，单位代表元上的行列式为 $4(N-1)/N^3$。依据[圆输运公式](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit-transport)，折行与直达 Levi-Civita 输运的投影保真度损失精确为
 
 $$
 1-\kappa(F,D)=\frac{1}{(2N-1)^2}.
@@ -256,7 +256,7 @@ $$
 
 ## 原生 Pell 壳上的最小非零输运损失 {#ou-native-pell-gram-minimum}
 
-`ARGUED` 取正 Pell 解 $h^2-2t^2=1$、$h\ge3$，故 $N=h^2=2t^2+1$。考虑 $Y=(1,0,t,t)$ 的整个原生整数前缀轨道，并用 $h$ 归一化。比较其任意有序三元组在圆上的直达与折行最短弧，假定三个原始内积 $U,V,W$ 严格介于 $0,N$ 之间。由 [Gram 输运公式](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)，其损失为
+`ARGUED` 取正 Pell 解 $h^2-2t^2=1$、$h\ge3$，故 $N=h^2=2t^2+1$。考虑 $Y=(1,0,t,t)$ 的整个原生整数前缀轨道，并用 $h$ 归一化。比较其任意有序三元组在圆上的直达与折行最短弧，假定三个原始内积 $U,V,W$ 严格介于 $0,N$ 之间。由 [Gram 输运公式](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit-transport)，其损失为
 
 $$
 \delta(X,Y,Z)=\frac{D}{M},\quad D=N^3+2UVW-N(U^2+V^2+W^2),\quad M=2(N+U)(N+V)(N+W).

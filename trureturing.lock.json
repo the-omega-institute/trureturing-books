@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e38bec90e0cbaa89370ee5f6cd7dfa7c7a6dbf86",
-  "pinned_at": "2026-12-01T08:08:46Z",
+  "commit": "32953274aecf7f651daafa63db9d0ed7184fd783",
+  "pinned_at": "2026-12-01T08:47:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14827,41 +14827,52 @@
       "module": "D5/S3/PrimeForms/Crossing/CrossingNormForm",
       "name": "D5.S3.PrimeForms.Crossing.CrossingNormForm.Qform",
       "kind": "def",
-      "statement_id": "sha256:d56f376192e4a6271921a68c667dbf2fd4cc76722878a78450bb3efc937225a7",
-      "line": 15,
-      "signature": "def Qform (t P Q : ℤ) : ℤ"
+      "statement_id": "sha256:b6dd3ca81b329df73281e65f85b1091d5f1122d682229984e69071d9ff8b62b4",
+      "line": 20,
+      "signature": "def Qform (t p q : Int) : Int",
+      "axioms": []
     },
     "D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_discriminant": {
       "module": "D5/S3/PrimeForms/Crossing/CrossingNormForm",
       "name": "D5.S3.PrimeForms.Crossing.CrossingNormForm.Qform_discriminant",
       "kind": "theorem",
-      "statement_id": "sha256:d56f376192e4a6271921a68c667dbf2fd4cc76722878a78450bb3efc937225a7",
-      "line": 28,
-      "signature": "theorem Qform_discriminant (t : ℤ) : (2 * t + 1) ^ 2 - 4 * (t ^ 2 + t + 1) = -3"
+      "statement_id": "sha256:b6dd3ca81b329df73281e65f85b1091d5f1122d682229984e69071d9ff8b62b4",
+      "line": 52,
+      "signature": "theorem Qform_discriminant (t : Int) : Eq (formDiscriminant (mixedMagnitude t) (lastCoefficient t)) eisensteinDiscriminant",
+      "axioms": [
+        "propext"
+      ]
     },
     "D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_eq_eisNorm": {
       "module": "D5/S3/PrimeForms/Crossing/CrossingNormForm",
       "name": "D5.S3.PrimeForms.Crossing.CrossingNormForm.Qform_eq_eisNorm",
       "kind": "theorem",
-      "statement_id": "sha256:d56f376192e4a6271921a68c667dbf2fd4cc76722878a78450bb3efc937225a7",
-      "line": 22,
-      "signature": "theorem Qform_eq_eisNorm (t P Q : ℤ) : Qform t P Q = eisNorm (P - (t + 1) * Q) Q"
+      "statement_id": "sha256:b6dd3ca81b329df73281e65f85b1091d5f1122d682229984e69071d9ff8b62b4",
+      "line": 28,
+      "signature": "theorem Qform_eq_eisNorm (t p q : Int) : Eq (Qform t p q) (eisNorm (shear t p q) q)",
+      "axioms": [
+        "propext"
+      ]
     },
     "D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_range_eq_eisNorm": {
       "module": "D5/S3/PrimeForms/Crossing/CrossingNormForm",
       "name": "D5.S3.PrimeForms.Crossing.CrossingNormForm.Qform_range_eq_eisNorm",
       "kind": "theorem",
-      "statement_id": "sha256:d56f376192e4a6271921a68c667dbf2fd4cc76722878a78450bb3efc937225a7",
-      "line": 36,
-      "signature": "theorem Qform_range_eq_eisNorm (t : ℤ) : Set.range (fun p : ℤ × ℤ => Qform t p.1 p.2) = Set.range (fun p : ℤ × ℤ => eisNorm p.1 p.2)"
+      "statement_id": "sha256:b6dd3ca81b329df73281e65f85b1091d5f1122d682229984e69071d9ff8b62b4",
+      "line": 65,
+      "signature": "theorem Qform_range_eq_eisNorm (t n : Int) : Omega.Iff (Omega.Exists (fun p : Int => Omega.Exists (fun q : Int => Eq (Qform t p q) n))) (Omega.Exists (fun x : Int => Omega.Exists (fun y : Int => Eq (eisNorm x y) n)))",
+      "axioms": [
+        "propext"
+      ]
     },
     "D5/S3/PrimeForms/Crossing/CrossingNormForm.eisNorm": {
       "module": "D5/S3/PrimeForms/Crossing/CrossingNormForm",
       "name": "D5.S3.PrimeForms.Crossing.CrossingNormForm.eisNorm",
       "kind": "def",
-      "statement_id": "sha256:d56f376192e4a6271921a68c667dbf2fd4cc76722878a78450bb3efc937225a7",
+      "statement_id": "sha256:b6dd3ca81b329df73281e65f85b1091d5f1122d682229984e69071d9ff8b62b4",
       "line": 18,
-      "signature": "def eisNorm (x y : ℤ) : ℤ"
+      "signature": "def eisNorm (x y : Int) : Int",
+      "axioms": []
     },
     "D5/S3/PrimeForms/GaussianIntegers/GaussianIntegerNorm.gaussian_integer_mul_conj_eq_sq_add_sq": {
       "module": "D5/S3/PrimeForms/GaussianIntegers/GaussianIntegerNorm",
