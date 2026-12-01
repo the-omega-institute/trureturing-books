@@ -83,6 +83,96 @@ $$
 
 Both parenthesized coefficients are strictly positive because the left group lies below $m$, the right group lies above $m$, and both endpoint weights are positive. The right side strictly decreases from $+\infty$ to $-\infty$ on $x>0$, so it determines $x$ uniquely. Then $y=h/x$ and total mass gives $w_m$. For even spans, the count is minimal among fixed continuous scalar reading schemes that distinguish all strictly positive laws. These laws form an open $n$-simplex. If a continuous scheme used only $q<n$ readings, padding its output with zeros would give a continuous injection into $\mathbb R^n$ whose image lies in a proper linear subspace. Invariance of domain requires that image to be open.
 
+## Can the native rectangle distinguish the two transported frames? {#ou-cayley-invariant-frame-rectangle}
+
+The [rectangle formed by closing the two gate orders](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-rectangle-flux) specifies the vertices and the two paths compared here.
+
+`MODEL` Keep the native gates, right corners and short great-circle arcs above. Transport a tangent frame along each arc by the bi-invariant connection $\nabla^\lambda_XY=\lambda[X,Y]$ on left-invariant fields $X,Y$. Both gate orders reach $C_kq$ and both agree with the direct arc on the logarithmic clock. Comparing their final frames amounts to measuring transport around the four-edge loop.
+
+`ARGUED` On $q_+=e^{iu}e^{jv}$ write a tangent vector with left coordinates $V$ in the moving frame $W=\operatorname{Ad}_{e^{jv}}V$. The parallel equation $dV=-\lambda[q^{-1}dq,V]$ becomes
+
+$$
+dW=-\lambda[i,W]\,du+(1-\lambda)[j,W]\,dv .
+$$
+
+Start at $(a/2,b/2)$, decrease $v$ by $b$, decrease $u$ by $a$, and return along the remaining edges. Set $A=e^{\lambda ai}$ and $B=e^{(1-\lambda)bj}$. In the $W$ frame the loop acts by conjugation with $A^{-1}BA B^{-1}$, whose real part is $1-2s_+^2$. For $q_-=e^{jv}e^{iu}$ use $\operatorname{Ad}_{e^{iu}}V$ instead. The corresponding real part is $1-2s_-^2$, where
+
+$$
+s_+=\sin(\lambda a)\sin((1-\lambda)b),\qquad
+s_-=\sin((1-\lambda)a)\sin(\lambda b).
+$$
+
+The trace of the frame rotation $H_\pm$ is therefore $4(1-2s_\pm^2)^2-1$. An observer retaining a full frame finds equal transports exactly when $s_\pm^2\in\{0,1\}$. For $0<\lambda<1$ and $0<a,b<\pi/2$, both preparations give a detectable frame difference. In this range at most one of the two gate orders can agree with the direct route on endpoint, logarithmic time and tangent frame together.
+
+Can finitely many squares detect flatness over the entire real parameter family? Set $a=b=h$ with $0<h<\pi/2$. Identity transport around the square reduces to
+
+$$
+\lambda h\in\pi\mathbb Z\quad\text{or}\quad(1-\lambda)h\in\pi\mathbb Z .
+$$
+
+Indeed, if both sines had unit magnitude, their phases would sum to an integer multiple of $\pi$, contrary to the allowed range of $h$. A single scale always misses infinitely many curved connections. For example, $\lambda=m\pi/h$ passes for every integer $m$.
+
+Measure the same connection at $h_1=\pi/(3\sqrt2)$ and $h_2=\pi/(3\sqrt3)$. Both squares return the frame exactly when $\lambda=0$ or $\lambda=1$. If $\lambda h_i$ is an integer multiple of $\pi$ at both scales, their irrational ratio forces $\lambda=0$. Choosing $(1-\lambda)h_i$ twice forces $\lambda=1$. A mixed choice gives $1=3m\sqrt2+3n\sqrt3$ for integers $m,n$, contradicting rational linear independence of $1,\sqrt2,\sqrt3$. Both remaining connections have zero curvature and give equal transport along any two paths with common endpoints on the spinor sphere. Dividing the two lengths $h_i$ by any common positive integer preserves the argument. Thus the two-scale criterion works in arbitrarily small angular neighborhoods with exact frame readings.
+
+Can the two exact readings uniformly exclude large curvature at finite resolution? Fix the two lengths above, take convergents $n/m$ to $\sqrt{2/3}$ and choose $\lambda=3m\sqrt2$. The first square returns its frame exactly. On the second, $|m\sqrt{2/3}-n|<1/m$ gives $|\sin(\lambda h_2)|\leq\pi/m$. Measure departure by the trace defect $E=3-\operatorname{tr}H=16s^2(1-s^2)$. The second reading satisfies $E\leq16\pi^2/m^2$, while the curvature coefficient $|\lambda(\lambda-1)|$ grows without bound as $m$ increases.
+
+If a prior bound $|\lambda|\leq L$ is available, a single square with any $0<h\leq\pi/[4(L+1)]$ gives the following resolution estimate:
+
+$$
+\frac{192}{\pi^4}\lambda^2(1-\lambda)^2h^4
+\ \leq\ E\ \leq\
+16\lambda^2(1-\lambda)^2h^4 .
+$$
+
+Both phase magnitudes are then at most $\pi/4$, giving $|s|\leq1/2$. Apply $2|x|/\pi\leq|\sin x|\leq|x|$ to each factor. An experimental upper bound $\delta$ for $E$ gives $|\lambda(1-\lambda)|\leq\pi^2\sqrt{\delta/192}/h^2$. Maintaining the same curvature resolution as the arcs shrink requires the absolute trace error to decrease at least as fast as $h^4$.
+
+Within $0<\lambda<1$, the measurements can recover the connection parameter itself. Fix unequal lengths $0<b<a<\pi/2$, prepare the two labeled inputs $q_+,q_-$ above, and read both loop traces. Now $0<s_\pm\leq\sin(\lambda\pi/2)\sin((1-\lambda)\pi/2)\leq1/2$, so $E_\pm=16s_\pm^2(1-s_\pm^2)$ determines each positive $s_\pm$ uniquely. Their ratio obeys
+
+$$
+\log\frac{s_+}{s_-}=G(\lambda)-G(1-\lambda),\qquad
+G(z)=\log\frac{\sin(az)}{\sin(bz)} .
+$$
+
+Since $x\cot x$ decreases strictly on $(0,\pi/2)$, we have $G'(z)=a\cot(az)-b\cot(bz)<0$. The right side decreases strictly with $\lambda$ and vanishes at $\lambda=1/2$. One rectangle of known dimensions, two labeled preparations and two trace readings therefore determine the connection uniquely within this interval. Exchanging the preparation labels transforms the answer to $1-\lambda$. At $\lambda=0,1$ every closed-loop frame returns, and separating those two endpoints requires an open-path frame comparison or a torsion measurement.
+
+`ARGUED` When two arc lengths identify the connection parameter, what phase resolution does the instrument need? In the same unit-quaternion model, take a first arc of angular length $h$ along $i$, transport $j$ along it, then follow that direction through a fixed angle $0<b<\pi$. The endpoint is $e^{(1-\lambda)hi}e^{bj}e^{\lambda hi}$. Its signed $j,k$ components divided by $\sin b$ give the phase $(1-2\lambda)h$ modulo $2\pi$. Use first-leg lengths $h=a$ and $h=ra$, with $a,ra\in(0,\pi)$ and $r>0$. Allow an independent angular error of at most $\delta$ in each phase, measured by shortest circular distance.
+
+For two candidate parameters put $x=a|\lambda-\lambda'|/\pi$. Fix an integer $N\ge1$ and consider gaps $1/2\le x\le N+1/2$. The first error radius at which two candidates in this gap band can give the same reported readings is
+$$
+\delta_N=\frac{\pi}{1+r}\min_{1\le n\le N}\|rn\|_{\mathbb Z},
+$$
+where $\|y\|_{\mathbb Z}$ is the distance to the nearest integer. The largest coordinate distance between the true phase records is $2\pi\max(\|x\|_{\mathbb Z},\|rx\|_{\mathbb Z})$. Choose nearest integers $n,m$ to $x,rx$, resolving endpoint ties so $1\le n\le N$. Then $|rn-m|\le(1+r)\max(\|x\|_{\mathbb Z},\|rx\|_{\mathbb Z})$. For equality, choose a minimizing $n$, take $m$ nearest to $rn$, and put $x=(n+m)/(1+r)$. The errors $x-n$ and $rx-m$ are opposites and $|x-n|\le1/[2(1+r)]$, so $x$ lies in the stated band. Each instrument can report the midpoint of the shorter arc between its two possible readings at exactly half the separation.
+
+For $r=\sqrt2$ and $N=12$, checking $n=1,\ldots,12$ gives $n=12,m=17$. The radius is $\pi(17-12\sqrt2)/(1+\sqrt2)\approx0.0383064$ radians. Smaller errors distinguish every pair with a gap in this band. With no upper bound on the parameter gap, even an irrational ratio permits arbitrarily far apart parameters with arbitrarily close phase records. Among $0,r,\ldots,Nr$ modulo one, two of the $N+1$ points have circular spacing at most $1/(N+1)$. For irrational $r$, integer differences giving spacings tending to zero must be unbounded. This error model concerns phases read from signed frame components.
+
+`MODEL` What can three readings resolve when they share an unmarked phase origin? Choose $0<h_1<h_2<h_3<\pi$ and read $(1-2\lambda)h_j+\chi$ modulo $2\pi$. The offset $\chi$ is fixed within one preparation. When fitting two candidate connections, each may have its own value of this unknown offset. Each reading also admits independent angular error up to $\delta$. Put $c=h_3-h_1$, $r=(h_2-h_1)/c$ and $x=c|\lambda-\lambda'|/\pi$. With only two settings, the same report can fit candidates whose phase differences across the baseline differ by a whole number of turns.
+
+`ARGUED` With all three settings and $1/2\le x\le N+1/2$, the first error radius at which distinct candidates can produce identical reports is
+$$
+\delta_N=\frac{\pi}{2}\min_{1\le n\le N}\|rn\|_{\mathbb Z}.
+$$
+In turns, the three differences between the true records are $0,rx,x$ modulo one, up to a common translation. Let $W$ be the length in turns of the shortest circle arc covering those points. Centering this arc at zero gives maximum angular discrepancy $\pi W$, the smallest possible over common translations. Taking a midpoint between the two corresponding phases for each report gives single-reading error radius $\pi W/2$. If $W<1/2$, lift the covering arc to a real interval of length $W$ containing $0,x-n,rx-m$, with integers $n,m$ and $1\le n\le N$. The point $r(x-n)$ lies between $0$ and $x-n$, so $|rn-m|\le W$. For $W\ge1/2$ the same lower bound on $W$ by the minimum integer distance holds immediately. At a minimizing integer $x=n$, the differences at the outer settings coincide and the middle one lies exactly $\|rn\|_{\mathbb Z}$ turns away.
+
+The prescribed gap band therefore determines how to choose the middle arc length. Among $0,r,\ldots,Nr$ on the unit circle the least pairwise distance is at most $1/(N+1)$, with equality exactly for equally spaced points. Taking $r=k/(N+1)$ with $1\le k\le N$ coprime to $N+1$ achieves the optimal radius $\pi/[2(N+1)]$, and accounts for every optimal choice. For $N=12$ and $r=5/13$ the radius is $\pi/26$. The first exact coincidence at a positive gap occurs outside the band at $x=13$. This bound uses one shared phase origin for all three settings in a preparation.
+
+`MODEL` What can two opposite preparations at one arc length recover if the phase origin drifts with length? A forward preparation gives $(1-2\lambda)h+\chi(h)$. Even a drift $\chi(h)=\alpha+\beta h$ permits any change of $\lambda$ to be absorbed into the slope $\beta$. Keep the same $j,k$ analyzer axes and the same second-leg angle $0<b<\pi$, and take the first leg through angle $h$ along $+i$ or $-i$. The two preparations share $\chi(h)$, which can drift freely between arc lengths. The quaternion endpoint formula gives the signed phases $\chi(h)\pm(1-2\lambda)h$. Dividing the forward phase factor by the reversed one cancels the origin and gives $e^{2\mathrm i(1-2\lambda)h}$.
+
+`ARGUED` With circular angular error at most $\delta$ on each raw phase, the quotient phase can have error $2\delta$. If two ideal quotient phases have angular separation $L\le\pi$, the first radius at which the same pair of raw reports can fit both candidates is exactly $L/4$. The quotient separation gives the lower bound. To attain it, target the midpoint of the shorter arc between the quotient phases. Split each candidate’s required correction equally and oppositely between its two raw phases, then align the pairs with their respective common origins. For the flat transports $\lambda=0,1$, both quotients equal $-1$ at $h=\pi/2$. At $h=\pi/4$ they are antipodal and the raw phase ambiguity radius reaches $\pi/4$. Include the Levi-Civita choice $\lambda=1/2$ and the three ideal quotients are $e^{2\mathrm ih},1,e^{-2\mathrm ih}$. The least pairwise separation of three points on a circle is at most $2\pi/3$. Taking $h=\pi/3$ or $2\pi/3$ spaces them equally. Raw angular errors strictly below $\pi/6$ then distinguish all three transports. At equality two candidates can produce identical reports.
+
+`ARGUED` As both arcs shrink, how large a difference reaches an instrument that reads the signed $j,k$ components directly? Allow each reported two-component vector to lie within Euclidean distance $\varepsilon$ of its ideal value. At second-leg angle $b$ the ideal readings lie on a circle of radius $\sin b$. If two transports have quotient phases separated by $L\in[0,\pi]$, the larger of the two raw angular gaps is at least $L/2$ after fitting the common origins. Splitting the discrepancy symmetrically attains this value. The corresponding chord has length $2\sin b\sin(L/4)$. At first overlap each instrument can report the midpoint of its chord, so the least disk radius permitting identical reports is $\sin b\sin(L/4)$.
+
+Give both arcs the same angular length $u$. For $0<u\le\pi/3$ the least pairwise separation among the three quotient phases for $\lambda=0,1/2,1$ is exactly $2u$. The critical uncertainty for distinguishing all three is therefore
+$$
+\varepsilon_3(u)=\sin u\sin(u/2)\sim u^2/2 .
+$$
+For the two flat transports alone, $L=4u$ on $0<u\le\pi/4$, raising the critical uncertainty to $\varepsilon_2(u)=\sin^2 u\sim u^2$. Instrument resolution can thus account for identical reported frame components on very small arcs. Distinguishing all three transports with this experiment requires a two-component uncertainty radius strictly below $\sin u\sin(u/2)$.
+
+`MODEL` How can a transport difference be resolved if the instrument’s phase origin moves between the two reversed preparations? Write $\theta=(1-2\lambda)h$ for the phase at first-leg length $h$. Both signed planar readings have radius $\sin b$. Allow the phase origins in the two preparations to differ by at most $\kappa$, with unknown mean origin. `ARGUED` If $L$ is the shortest angular separation between the ideal quotient phases $2\theta$ of two candidates, their raw planar error disks first allow identical reports at
+$$
+\varepsilon_*=\sin b\,\sin\!\left(\frac{(L-2\kappa)_+}{4}\right),\qquad (y)_+=\max(y,0).
+$$
+The quotient of either candidate can move by up to $\kappa$. Moving the two toward each other attains separation $(L-2\kappa)_+$. Fitting the mean origins and reporting the corresponding chord midpoints then attains the bound. For equal arcs $h=b=u\le\pi/3$, the least $L$ for the two flat transports and the Levi-Civita transport is $2u$. If $\kappa=cu$ with $0\le c<1$, the critical disk radius is asymptotic to $(1-c)u^2/2$. If $\kappa\ge u$, two candidates already permit identical ideal vector readings.
+
 ## Can a scalar clock detect the order of two native right corners? {#ou-native-corner-holonomy}
 
 Use the [rational right corner](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) at $q=(1,t,t,t^2)/(1+t^2)$ with $0<t<1$. Traverse $q,C_iq,C_kq,q$ along short great-circle arcs and call that closed path $A$. Exchanging $i$ and $j$ gives a second path $B$. On each loop the middle corner is right, because the overlaps on the legs are both $a=(1-t^2)/(1+t^2)$ and the direct overlap is $a^2$. Thus both concatenations $AB$ and $BA$ return to $q$ with exactly the same six successive logarithmic times, two copies of $(\tau,\tau,2\tau)$ for $\tau=-K\log a$. Any fixed abelian connection gives the same terminal holonomy for these two concatenations. This includes a fixed Hopf fiber phase. The record of elapsed times also gives the same phases at all six endpoints for a spectral clock using one common zero ordinate.
