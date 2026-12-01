@@ -2,7 +2,7 @@
 
 同一个只读时钟的旋子能同时拟合两种次序吗？
 
-`ARGUED` 在[原生正交方向的连续标定](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock)中，沿坐标轴 $i,j$ 分别走正的急旋子角 $a,b$。从单位元出发，改变两腿次序得到 $Q_\pm=e^{ia}e^{jb},e^{jb}e^{ia}$。两者实部都是 $C=\cos a\cos b$，因此从单位元取直弧都得到时钟 $h=-\log C$。进一步要求一个抹去次序的直达预测同时逼近这两个**带符号端点**，并且预测的实部也等于 $C$。所有这种预测的最小最大弦差是
+`ARGUED` 在[原生正交方向的连续标定](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-native-orthogonal-turn-clock)中，沿坐标轴 $i,j$ 分别走正的急旋子角 $a,b$。从单位元出发，改变两腿次序得到 $Q_\pm=e^{ia}e^{jb},e^{jb}e^{ia}$。两者实部都是 $C=\cos a\cos b$，因此从单位元取直弧都得到时钟 $h=-\log C$。进一步要求一个抹去次序的直达预测同时逼近这两个**带符号端点**，并且预测的实部也等于 $C$。所有这种预测的最小最大弦差是
 
 $$
 d_* = r\sqrt{\frac{2S}{S+\rho}},\qquad
