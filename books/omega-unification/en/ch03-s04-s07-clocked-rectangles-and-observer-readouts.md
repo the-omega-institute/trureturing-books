@@ -529,6 +529,16 @@ Write $g(q)=Lq\bar R$. For $g\in D_h$ one has $|L-qR\bar q|\le\delta=2\sin(h/2)<
 
 If the axes span three dimensions, orientation also matters. Every nonzero scalar triple product of unit axes has magnitude at least $1/\sqrt3$. With zero, one, two, or three diagonals, respectively, the nonzero determinant magnitudes are at least $1,1/\sqrt3,2/3,4/(3\sqrt3)$ by the coordinate signs. Replacing the axes in a triple product one at a time changes it by at most $3(2\delta/\sqrt3)<2/\sqrt3$. Corresponding nonzero determinants therefore have the same sign. The isometry from right to left axes belongs to $SO(3)$, with the orientation free on the orthogonal complement in lower rank. Lift it to a unit quaternion $p$. Then $pR\bar p=L$ simultaneously for all generators. The latitude transport formula now gives equal total angles for complementary parameters on every closed gate path with common leg length $h<h_*$.
 
+`CERT` At the critical step $h=h_*$ itself, a native loop already distinguishes a pair. Put $s=\sqrt2$ and start at the signed state $q=(2+s,-s,s-2,-s)/4$. Execute, in order,
+$$
+(1,1,70,70,1365,6006,39,2730,858,195).
+$$
+Apply the six-prime address convention to compute $v_0=q$, $v_{j+1}=L_jv_j\bar R_j$. Every intermediate vertex belongs to $\tfrac14\mathbb Z[\sqrt2]^4$. All ten consecutive inner products equal $(1+2\sqrt2)/4=1-\delta_*^2/2$ exactly, and $v_{10}=q$. Every leg therefore has length $h_*$, and the total logarithmic time is $-10K\log((1+2\sqrt2)/4)$. For each leg put $w_j=\bar v_jv_{j+1}$ and start the transport recursion at $T_0=1$,
+$$
+T_{j+1}=\left(\cos(\lambda h_*)-\frac{\sin(\lambda h_*)}{\sin h_*}\operatorname{Im}w_j\right)T_j .
+$$
+At $256$-bit interval precision, $4(\operatorname{Re}T_{10})^2-1$ lies in $(2.87150303,2.87150305)$ at $\lambda=1/4$ and in $(2.87212506,2.87212509)$ at $\lambda=3/4$. The intervals are disjoint. Together with the proof at all steps below $h_*$, this makes $h_*$ the smallest equal leg length at which any closed loop of the 64 gates on the signed unit sphere distinguishes at least one complementary pair by its total rotation angle. Both the allowed routes and the specified observable enter this minimum.
+
 ## 3.4.1.1.7.5 When does linearization amplify an error? {#clock-ou-native-word-error-transport}
 
 `ARGUED` On two inputs to the same native word, multiplication by the left and right unit rotors preserves the real inner product exactly. Both spherical distance and projective distance after sign identification are therefore preserved. If a new error enters each diagonal instruction in the preceding experiment, the outcome depends on correlations. Let $G_j$ be the intended spatial rotation and execute $\exp(\epsilon[Z_j]_\times)G_j$, where $[z]_\times v=z\times v$. Write $P=G_m\cdots G_1$ for the intended product and $\widehat P$ for the realized product. For fixed word length and bounded perturbations, transport each error direction to the terminal frame by the rest of the program to obtain
