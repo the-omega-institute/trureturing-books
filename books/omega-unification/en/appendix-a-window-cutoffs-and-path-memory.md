@@ -61,6 +61,98 @@ Use the same height-dependent probability $r=3/4+f_1/4$ for both preparations. A
 
 As in Stepanov's construction of high-multiplicity zeros, first make the low-order moments vanish and then check the first surviving term. Frozen classical RH supplies the real frequencies in the [positive-delay explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes). For the difference between preparations, restricting to $|\gamma|\le T$ ($T\ge2$) leaves a zero tail of $O_w(h^5\log(2+T)/T)$ in units multiplied by $M$, since the kernel spectrum decays as $|\gamma|^{-7}$ and the shift factor is at most $h^5|\gamma|^5/30$. Identifying the directed delays of actual orthogonal routes with these preparation laws requires an independent calibration. [Stepanov construction](https://github.com/the-omega-institute/riemann-hypothesis-book/blob/7fe3e8cd6906a12c5dc4158d5c8e7842cc2cda0c/books/riemann-hypothesis/zh/ch03-differentiating-integers.md#sec-ch03-stepanov) · [Exact differences, leading term and executable check](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7289641772)
 
+## Calibrating arithmetic scores across the projective seam
+
+Scores from one triangular window can distinguish direct and folded arcs with the same projective reading. Find the threshold at the worst report, then bound the errors from the zero cutoff and the reference measurements.
+
+### Three-label score thresholds across the projective seam {#ou-wrapped-fold-algebraic-score}
+
+**Hand derivation.** Use the [phase bands and native comparators in the main text](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-fold-overlap-vertical-margin). Set $F=(\pi-D-\eta)/2$. When $F\le\epsilon<u$, it suffices to check the three-label reports $\theta\in T=[\pi-D-\epsilon,\eta+\epsilon]$ and their reflections. The three physical phase intervals are
+$$
+I_0=[\max(-\eta,\theta-\epsilon),\eta],\qquad
+I_+=[u,\min(D,\theta+\epsilon)],\qquad
+I_-=[-D,\min(-u,\theta+\epsilon-\pi)].
+$$
+A report shared by just the two folds has normalized half-gap at least $b\sin u$ with the sine comparator. An ordinary direct–fold overlap has half-gap $H_{\rm df}$ from the nearest phases $\eta,u$. The wrapped three-label reports also admit this pair, so their optimum is at most $H_{\rm df}<b\sin u$.
+
+At fixed $\theta$, the slope $d$ maps each phase interval to a score interval. For each score order take the smaller of the two adjacent gaps and maximize over the slope diamond. Denote half the resulting gap by $H(\theta)$. Sine gives a positive gap, so a maximizing slope can lie on the boundary. Write each edge as $d=(\sigma_x a(1-s),\sigma_y bs)$ for $0\le s\le1$ and $\sigma_x,\sigma_y=\pm1$. Put $\rho(s)=\sqrt{a^2(1-s)^2+b^2s^2}$.
+
+For a short arc with unit endpoints $P,Q$, a nonzero direction $z$ lies in the arc when $\det(P,z)\ge0$, $\det(z,Q)\ge0$ and $(P+Q)\cdot z\ge0$. The last test also handles $P=Q$. Each upper score endpoint is therefore the maximum of the two endpoint scores and $\rho(s)$ when $d$ passes the direction test. For the lower endpoint use the minimum and include $-\rho(s)$ when $-d$ passes.
+
+For one report the direction tests and endpoint score comparisons split $s$ at linear breakpoints. On each piece the adjacent gaps have the form $A+Bs+C\rho(s)$. Evaluating the smaller gap at segment endpoints, branch crossings and stationary points gives $H(\theta)$. Crossing and stationary equations reduce to at most quadratic equations after squaring, with candidate roots checked in the original equations. When $\epsilon=F$, $T$ is a point and these steps give the exact threshold.
+
+To cover all of $T$, split at changes of clipping and set $w=\tan(\theta/2)$. After clearing positive denominators, the direction, gap and radius conditions are polynomial. For each report $w$ require a slope on some edge and a score order whose eligible endpoint and extremal scores give adjacent intervals at least $2h$ apart. With real algebraic sines and cosines for the endpoints and shifts, real quantifier elimination finds the largest such $h$. This equals $H_*=\min_T H(\theta)$. Continuous interval endpoints give an attained minimum. The exact score condition is $\delta<D_QH_*$, with a shared score at equality in a worst report.
+
+For instance take $\eta=\pi/12$, $m=M=5\pi/12$, and $\epsilon=F=5\pi/24$. In units of the same $D_Q$, the optimal half-gap is about $0.08342298$, and the sine comparator gives about $0.07590079$. The maximizing slope uses both components. [Piecewise equations, quantifier elimination and the closed example](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303318792)
+
+### Bounding the score threshold with a finite report grid and zero cutoff {#ou-wrapped-fold-margin-certificate}
+
+**Hand derivation.** Under the short-arc conditions above, $T$ and all phase intervals are nonempty. Take a finite grid in $T$ with covering radius $r$. Compute each grid value of $H(\theta)$ within error $e$ and write $\widehat H$ for the smallest computed value. Then
+$$
+H_{\rm lo}=\max(0,\widehat H-e-2a\sin(r/2))\ \le H_*\le\
+H_{\rm hi}=\widehat H+e.
+$$
+Moving the report angle by $t$ moves each phase interval endpoint by at most $t$. Clamp an original phase to the new closed interval. The two unit phase vectors have chord distance at most $2\sin(t/2)$. Each slope has Euclidean norm at most $a$, so every upper or lower score endpoint changes by at most $2a\sin(t/2)$. Each adjacent half-gap has the same bound, which is preserved when optimizing over score orders and slopes. For a uniform grid containing both ends, $r$ is half the mesh spacing. A singleton interval has $r=0$.
+
+In the [same triangular-window experiment](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-fold-overlap-vertical-margin), let $D_Q=R_Q(2)-R_Q(-2)$, and let $D_\infty$ denote the same difference using all zeros. The window constants $M,S,d,g$ are positive. Set readings at $|\gamma|>Q$ to zero, using the original sampling distribution and the same normalization $MS$. The real part of every nontrivial zero is $1/2$ by the [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis). For $Q\ge4096$ and $Q>Y$, partial summation with the positive-ordinate count $N_+(t)\le t\log t$ gives $\sum_{\gamma>Q}\gamma^{-4}\le4Q^{-3}((\log Q)/3+1/9)$. The product of the two squared sinc windows is at most $16/(d^2g^2|\gamma-Y|^4)$. Count both signs of the ordinates and bound the absolute difference of the two endpoint cosines by $2$ to obtain
+$$
+|D_\infty-D_Q|\le E_Q=
+\frac{256}{MS\,d^2g^2(1-Y/Q)^4Q^3}
+\left(\frac{\log Q}{3}+\frac19\right).
+$$
+This bound applies to the two fixed lags and is of order $O(\log Q/Q^3)$.
+
+Let $c>0$ be the established lower secant slope for this experiment. The full-spectrum threshold $D_\infty H_*$ lies in
+$$
+[\max(4c,D_Q-E_Q)H_{\rm lo},\ (D_Q+E_Q)H_{\rm hi}].
+$$
+The truncated threshold lies in $[D_QH_{\rm lo},D_QH_{\rm hi}]$. A score error strictly below the corresponding lower endpoint allows classification for all admissible reports. At or above the upper endpoint a shared report and score are possible. [Derivation of the grid and fixed-lag tail bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303685903)
+
+### The decision threshold with two noisy reference scores {#ou-wrapped-fold-noisy-references}
+
+**Derivation within the model.** Keep the three phase bands. Choose a slope after seeing the projective line report and before reading the arithmetic scores. The click probability is $p=1/2+d_x\cos\phi+d_y\sin\phi$. The same triangular window gives no-click and click reference means $A$ and $A+D$, and route mean $A+Dp$. The instrument reports all three means, each with an independently admissible error of at most $\delta$. Let $A$ lie in an interval of radius $\beta$ and let $D$ range independently over $[D_-,D_-+w]$, where $D_->0$. An unbounded offset has $\beta=\infty$.
+
+For $0\le p<q\le1$, two candidate routes can give the same three scores exactly when
+$$
+D_-(q-p)\le 2\delta+x_0+p\min(w,2\delta-x_0),
+\qquad x_0=\min(2\beta,2\delta).
+$$
+Compare two parameter choices and put $x=A-A'$ and $s=D-D'$. The reference scores require $|x|\le x_0$ and $|x+s|\le2\delta$. For $s\le0$ we have $x+ps\le x_0$. For $s\ge0$ we have $s\le\min(w,2\delta-x)$, and the resulting upper bound is nondecreasing in $x$. The route mean difference $x+ps-D'(q-p)$ must be at least $-2\delta$, so $D'\ge D_-$ gives the necessary bound. To attain the bound, take $x=x_0$, $s=\min(w,2\delta-x_0)$ and $D'=D_-$. If the inequality holds, all three mean differences for this choice lie in $[-2\delta,2\delta]$. Their coordinatewise midpoints give a shared report.
+
+For a fixed projective report and slope, check the nearest endpoints of adjacent ordered probability intervals. If $\beta\ge\delta$, ambiguity reduces to $D_-(q-p)\le4\delta$. Optimizing over slopes and reports in the wrapped range gives the strict condition $\delta<D_-H_*/2$, with a shared report at equality. With known gain $D$, the strict condition at any offset radius is $\delta+\min(\beta,\delta)<DH_*$. Knowing the offset as well recovers $\delta<DH_*$.
+
+For full-spectrum calibration, center the offset interval at $A_Q=R_Q(-2)$. The tail at one fixed lag contains one cosine, so $|A_\infty-A_Q|\le E_Q/2$. The [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) locates the zeros in the spectral sum. The same zero count and normalization as above then enclose the calibration with $\beta=E_Q/2$, $D_-=\max(4c,D_Q-E_Q)$ and $D_-+w=D_Q+E_Q$. The shared-report construction applies to the rectangle model with independently variable offset and gain. If a joint feasible set is available, take both parameter choices from that set and test whether all three absolute differences can be at most $2\delta$. With fixed probabilities and a polytope of feasible parameters, this is a linear feasibility test. [Derivation, equality witnesses and exact examples](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304336604)
+
+The two fixed-lag tails also give intervals for the two reference means themselves. Put $B=A+D$ and $B_Q=R_Q(2)$. Let $A$ and $B$ vary in intervals of radius $\beta$ centered at $A_Q$ and $B_Q$, respectively. This model preserves the constraint $D=B-A$ between offset and gain. Taking $\beta=E_Q/2$ encloses both full-spectrum means. For $D_Q=B_Q-A_Q>2\beta$, write $h=q-p$ and $X=2\min(\beta,\delta)$. Subject to both reference readings being shared, the largest route mean difference is $-h(D_Q-2\beta)+(1-h)X$. It is attained by $A=A_Q+\beta$, $A'=A-X$, $B'=B_Q-\beta$ and $B=B'+X$. This maximum is at most $2\delta$, so a shared report exists exactly when it is at least $-2\delta$.
+
+Use the worst adjacent probability gap $2H_*$ in this criterion. For $\delta\ge\beta$, strict classification requires $\delta+\beta<D_QH_*$. For $\delta\le\beta$, it requires $\delta<H_*(D_Q-2\beta)/(2(1-H_*))$. The two conditions agree at $\delta=\beta$. Equality allows a shared report. The classification guarantee applies to the full-spectrum calibration, with equality witnesses constructed within the stated reference intervals. [Exact separation under two reference intervals](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304416888)
+
+The worst-case thresholds in both calibration models also hold when the observer reads the references before choosing a slope. In each equality construction the midpoint reference reports are independent of the slope and of $p,q$. Presenting this common pair fixes the chosen slope. If its adjacent probability intervals admit a shared report, the midpoint of the two route means gives the third common reading. Any finite number of repeated reference readings can repeat the same midpoints, so the threshold also holds when the errors on successive readings are independently admissible. [Shared-report witness for adaptive comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304992485)
+
+### How many reference readings does common drift require? {#ou-wrapped-fold-common-offset}
+
+**Derivation within the model.** Choose a native comparator after the projective line report. The route has click probability $p=1/2+d_x\cos\phi+d_y\sin\phi$. The instrument adds one unknown real bias to the no-click reference, click reference and route means. Absorb the original no-click mean into this bias. The three ideal readings are $A,A+D,A+pD$, where $A$ is any real number and $D\in[L,U]$ with $0<L\le U$. Residual errors in the three reports can vary independently and have respective absolute bounds $\delta_0,\delta_1,\delta_R$.
+
+A route reading alone can be shared by adjusting the common bias. With just the no-click reference, the ideal difference between route and reference lies in $[Lp,Up]$, with error at most $\delta_0+\delta_R$. Two states with $p<q$ share a report exactly when $Lq-Up\le2(\delta_0+\delta_R)$. With just the click reference, subtract the route from the reference to get $L(1-p)-U(1-q)\le2(\delta_1+\delta_R)$. Choose a common difference in the interval intersection and use the free bias to fix one common reference reading. This gives a shared report in the original two readings. With $[L,U]=[1,2]$, $p=2/5$ and $q=3/5$, either single reference allows a shared report even at zero error. The difference of the two exact references gives $D$ and separates the pair.
+
+With both references, let $h=q-p$, $t_i=2\delta_i$, $a=t_0+t_R$, $b=t_1+t_R$ and $T=\min(U-L,t_0+t_1)$. Compare two gains $D,D'$ and write $s=D-D'$ and $r=pD-qD'$. A shared report requires the relative bias to lie in three intervals centered at $0,-s,-r$ with radii $t_0,t_1,t_R$. Three closed intervals on a line have a common point when they intersect pairwise. The tests are
+$$
+|s|\le t_0+t_1,\qquad |r|\le a,\qquad |r-s|\le b .
+$$
+Such a gain pair exists exactly when
+$$
+hL\le
+\begin{cases}
+\min(a+pT,\ (1-p)a+pb),& a\le b,\\
+\min(b+(1-q)T,\ qb+(1-q)a),& b\le a .
+\end{cases}
+$$
+In the first case, if $hL\le a$, use gain $L$ for both states. For $hL>a$, we need $s>0$, and $r\ge-a$ and $r-s\ge-b$ require $ps\ge hL-a$ and $(1-p)s\le b-hL$. Together with $s\le T$ these give the first row. When the criterion holds, take $D'=L$ and $s=(hL-a)/p$. Then $r=-a$ and $r-s\ge-b$. Choose a relative bias in the threefold intersection and take the coordinatewise midpoints of the two ideal readings. Exchanging the references and replacing the probabilities by $1-q,1-p$ gives the second row.
+
+Increasing the smaller probability or decreasing the larger one makes a shared report easier, so only the nearest endpoints of adjacent probability intervals matter. For one error bound $\delta$ on all three reports, the condition with two references is $hL\le4\delta$, independent of $U-L$. In the three phase bands above, the best minimum adjacent gap at the worst report is $2H_*$. Strict classification therefore requires $\delta<LH_*/2$, with a shared report at equality.
+
+For the full-spectrum readings of the same triangular window, take $L=\max(4c,D_Q-E_Q)$ and $U=D_Q+E_Q$. The real parts of the nontrivial zeros in the sum are given by the [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis). The common-drift model takes its gain interval from the same normalization and cutoff bound above. [Derivation and exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305963790)
+
 ## Fejér phase shutters that narrow with height {#ou-app-height-dependent-fejer-shutters}
 
 `MODEL` A fixed window can suppress direction differences between nearby duration bins. When the phase shutter instead narrows with zero height, the Landau sum distinguishes two shutters whose angular resolution increases with zero height. By [@thm-ou-ch03-imported-rh], every nontrivial zero has real part $1/2$. Take the positive ordinates $\gamma\le T$ with analytic multiplicity, giving each occurrence equal initial weight. Fix a prime $p$, set $\theta_\gamma=\gamma\log p$, and read the clock $b_\gamma=\gamma/(\gamma^2+1/4)$. In the height octave $[2^k,2^{k+1})$ take $M=\max(1,\lfloor c\log(2^k)\rfloor)$. At each height draw an independent angular offset $U$ on the circle from the degree-$M$ Fejér kernel normalized to integral one. Keep the record if $\cos(\theta_\gamma+U)>0$. Write $B_0(T)$ for the population mean clock reading before selection and $B_+(T)$ for its mean conditioned on acceptance. If $0<c<2/\log p$, then
