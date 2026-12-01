@@ -392,6 +392,33 @@ If the frame is also implemented by a common rational word with denominator boun
 
 The required register size has an analogous bound. Use the two fixed coordinate probes with one common integer amplitude $H$. Each exact integer output coordinate is divided by $H$ in its normalized report. The antisymmetric difference of four such reports therefore lies in $(2H)^{-1}\mathbb Z$. Relative accuracy on the nonzero fourth-order signal requires $H=\Omega(\gamma^4)$, so the squared integer norm is $\Omega(\gamma^8)$. A common multiple of the four word denominator products makes both coordinate probes integral at every prescribed prefix and gives a polynomial upper bound in $\gamma$.
 
+### The obstruction persists on approaching a geometric tip {#ou-body-intrinsic-tip-tilt-obstruction}
+
+`ARGUED` Near either geometric tip write $t>0$ for the normal latitude measured inward from that tip. The actual metric is $h^2dt^2+r(t)^2g_{S^2}$ with $r(t)=(\cos t+\sin t-1)/2$. The round normal metric is $dt^2+\rho(t)^2g_{S^2}$ with $\rho(t)=\cos(\pi/4-t)$. Consider shrinking intrinsic routes whose vertices tend to this tip and whose normal angles tend to zero. Suppose both joins are exactly right for the actual and normal geodesics and the latter have the full normal overlap product. A nondegenerate tilted leading shape with angular middle leg and nonzero meridional components on both outer legs is impossible, even when the scale of the distance to the tip is smaller than the route's normal-angle scale.
+
+First consider an outer leg whose change in $t$ is bounded below by a constant times the normal-angle scale $\epsilon$, with angular extent $\alpha=O(\epsilon)$. On its actual geodesic the angular momentum $J=r^2\dot\theta$ is constant at unit physical speed, using the unit-sphere angular arclength $\theta$ in the oriented section. Thus
+$$
+\left|\frac{d\theta}{dr}\right|=
+\frac{hJ}{r'(t)r\sqrt{r^2-J^2}}.
+$$
+The projected angular sweep can be taken along the shortest spherical arc. At a fixed radial path, replacing the sweep by that arc with its speed scaled down decreases the length if the original sweep was longer. Here $r'(t)$ stays between two positive constants. If it turned radially, the accumulated change in angle would be bounded below by a constant times $\arccos(J/r_{\max})$. In particular the difference of endpoint radii would be $O(r_{\max}\alpha^2)$, which contradicts its lower bound of order $\epsilon$. Hence the leg is monotone. Integrating the simpler lower bound proportional to $J/r^2$ gives $J\le C\alpha r_A r_B/|t_A-t_B|$ for endpoints $A,B$. Consequently $J/r_j=o(1)$ at either endpoint $j$, and the actual endpoint latitude slope per unit angle has magnitude at least a fixed multiple of $(r_B/r_A)|t_A-t_B|/\alpha$ at $B$. This follows by inverting the Clairaut formula and using $r_B^2-J^2\sim r_B^2$. The normal slope at $B$ is $O(|t_A-t_B|/\alpha)$ by the smooth normal metric. For a tilted leading shape both outer angular extents are nonzero at leading order, since their leading normal legs are mutually orthogonal.
+
+Let $\beta$ be the angular extent of the middle leg $BC$ and $\Delta=t_C-t_B$ with $\Delta=o(\beta)$. Use normalized angular parameter on $[0,1]$ and write $P_B,P_C$ for the actual endpoint derivatives of the middle latitude graph. The corresponding normal endpoint derivatives are $O(|\Delta|+\beta^2)$. This follows from the smooth normal graph equation and bounded coefficients near the tip. At each join cancel the common angular cosine after dividing the actual and normal orthogonality equations by the angular speed products and the squared angular radii. The outer slope estimate and the squared radial-to-angular metric ratios then give
+$$
+|P_B|\le C r_B r_A (|\Delta|+\beta^2),\qquad
+|P_C|\le C r_C r_D (|\Delta|+\beta^2).
+$$
+If the actual middle passes through the tip, the local geodesic condition fails. Indeed, for two equal radii taken close enough to the tip, a connecting angular arc at that radius is shorter than going through the tip whenever its angular extent is small. The two directions of such a passage would be the endpoint angular directions, since the incident geodesics with $J=0$ are radial. The angular graph therefore stays at $t>0$ and satisfies
+$$
+t_{ss}=\beta^2\frac{r r'}{h^2}
+       +2\frac{r'}r t_s^2>0 .
+$$
+Here $s$ is the normalized angular parameter. The shortest actual legs stay in the tip neighborhood because their lengths tend to zero.
+
+Put $r_* =\max(r_B,r_C)$ and $r_o=\max(r_A,r_D)$. Convexity bounds $|\Delta|$ by $\max(|P_B|,|P_C|)$. The latter two estimates give $|\Delta|=O(r_*r_o\beta^2)$ and the same bound for the entire graph's latitude change from its endpoints. Thus $r$ along the graph is comparable to $r_*$. Integrating the positive term in the graph equation then gives $P_C-P_B\ge c\beta^2 r_*$ for a fixed $c>0$. The endpoint estimates bound that difference by $O(r_*r_o\beta^2)$, a contradiction since $r_o\to0$.
+
+If the leading middle leg has a nonzero meridional component, the above Clairaut estimate makes its actual tangent asymptotically radial. Any outer leg with its own leading meridional component has the same property at its join. This contradicts actual orthogonality, so both leading outer legs are purely angular, and normal orthogonality then makes the middle leg purely meridional. The estimate includes an exactly radial leg with zero angular momentum. If the leading middle leg is angular, the preceding contradiction forces at least one purely angular outer leg. Normal orthogonality makes the other one purely meridional. Therefore every nondegenerate leading normal shape at a geometric tip has one meridional and two angular legs. The equal-length optimum of these singular families is left open.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.
