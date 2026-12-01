@@ -211,6 +211,63 @@ At absolute error radius $Amq^{K+1}/2$, the pointwise midpoint of the scans is c
 
 The distribution gap has a lower bound proportional to $1/(K+2)$, while the upper bound on $D_K^\alpha$ decays exponentially for every $\alpha>0$. Even with the common spatial gradient bound, no finite $C$ gives a uniform Hölder estimate $W_1(\mu_1/L,\mu_2/L)\le C D_K^\alpha$ on this class, including the Lipschitz case $\alpha=1$.
 
+### How accurately does a fixed subcritical speed window determine the clock-rate distribution? {#ou-clairaut-speed-log-stability}
+
+`ARGUED` Traverse each route of length $L$ at constant coordinate speed $v$ in the static metric above. For $P_i=\mu_i/L$, the probability $P_i(E)$ is the fraction of arclength spent at rates in $E$. Fix $0<m<M$ and a window $I=[z_0,z_1]$ with $0\le z_0<z_1<m^2$. Dividing the arrival readings throughout the window by the route length gives
+
+$$
+s_i(z)=\frac{v\tau_i(v)}{L}=\int_{[m,M]}\sqrt{\lambda^2-z}\,dP_i(\lambda),
+\qquad z=(v/c)^2,\qquad \delta=\sup_{z\in I}|s_1(z)-s_2(z)|.
+$$
+
+If the window includes zero, $s_i(0)$ is the limit from positive speeds. Take $C_0=2M$. For all sufficiently small $\delta>0$, a constant $C$ depending only on the lapse bounds and the window gives
+
+$$
+W_1(P_1,P_2)\le \frac{C}{\log(C_0/\delta)}.
+$$
+
+At $\delta=0$ the distributions coincide. The estimate holds for any two probability measures on $[m,M]$. Reversing a lapse profile preserves the fraction of arclength spent at every rate and hence every arrival reading. The two clocks can still accumulate different proper times partway along the routes. [Equal rate distributions in G.10](appendix-a-arc-body-transport.md#ou-clairaut-proper-time-speed-sweep)
+
+First put $t=z-z_0$ and push both measures forward by $\lambda'=\sqrt{\lambda^2-z_0}$. The kernel becomes $\sqrt{(\lambda')^2-t}$ on $[0,z_1-z_0]$, with lapse bounds $\sqrt{m^2-z_0}$ and $\sqrt{M^2-z_0}$. The return map $r\mapsto\sqrt{r^2+z_0}$ has derivative at most one, so taking any coupling back to the original rates can only decrease its cost. In the proof let $m,M,z_1$ denote the translated bounds and window width, keeping the original $C_0$. Write $\eta=\delta/C_0$.
+
+**From the real interval to a complex disk.** Set $F=s_1-s_2$, $R=m^2/2$ and $b=\min(z_1,m^2/16)>0$. On $|z|<m^2$ the square-root branch positive at zero has a power series that converges uniformly in $\lambda$ on each compact subdisk. Thus $F$ is analytic, with $|F(z)|\le2\sqrt{M^2+R}$ on $|z|\le R$. Interpolate $F$ by the Lagrange polynomial $p_N$ at $x_j=jb/N$ for $0\le j\le N$, $N\ge1$. For $|z|\le b$ each numerator factor in the cardinal polynomial $\ell_j$ has magnitude at most $2b$, and its denominator has magnitude $(b/N)^N j!(N-j)!$. Since $N!\ge(N/e)^N$,
+
+$$
+\sum_{j=0}^N|\ell_j(z)|\le (2N)^N\sum_{j=0}^N\frac{1}{j!(N-j)!}
+=\frac{(4N)^N}{N!}\le(4e)^N,\qquad |p_N(z)|\le\delta(4e)^N.
+$$
+
+The contour formula for the interpolation remainder gives
+
+$$
+F(z)-p_N(z)=\frac{1}{2\pi i}\oint_{|\zeta|=R}
+\frac{F(\zeta)}{\zeta-z}\prod_{j=0}^N\frac{z-x_j}{\zeta-x_j}\,d\zeta .
+$$
+
+Each numerator factor has magnitude at most $2b$, each denominator factor has magnitude at least $R-b$, and $|\zeta-z|\ge R-b$. The remainder is therefore bounded by $C\rho^{N+1}$ with $\rho=2b/(R-b)\le2/7$. Take $N=\lfloor\log(1/\eta)/(2\log(4e))\rfloor$. The interpolant is bounded by $C_0\eta^{1/2}$. With $\gamma=\min\{1/2,\log(1/\rho)/(2\log(4e))\}>0$ this gives $\sup_{|z|\le b}|F(z)|\le C\eta^\gamma$, a constant times $\delta^\gamma$.
+
+**From Taylor coefficients to transport distance.** Put $x=\lambda^{-2}$, $J=[M^{-2},m^{-2}]$ and $\nu=(\lambda\mapsto\lambda^{-2})_*(\lambda\,d(P_1-P_2))$. The coefficient of $z^k$ in $F$ is $(-1)^k\binom{1/2}{k}\int_J x^k\,d\nu$. The binomial magnitudes start at $1$, with first ratio $1/2$ and subsequent ratios $(k-1/2)/(k+1)\ge1/4$ for $k\ge1$. The $k$th magnitude is thus at least $4^{-k}$. Cauchy's estimate at radius $b$ gives
+
+$$
+\left|\int_J x^k\,d\nu\right|\le C\eta^\gamma(4/b)^k,\qquad k\ge0.
+$$
+
+Take a $1$-Lipschitz test $h$ and subtract a constant so that $h(m)=0$. Then $g(x)=\sqrt{x}\,h(x^{-1/2})$ satisfies $\int h\,d(P_1-P_2)=\int_J g\,d\nu$. Both the sup norm and the Lipschitz constant of $g$ are bounded independently of $h$, since $|h|\le M-m$ and $\sqrt{x}$ and $x^{-1/2}$ have bounded derivatives on $J$. Let $u:J\to[-1,1]$ be the increasing affine bijection and write $u(x)=\cos\theta$. Convolving the resulting even periodic function with the normalized even Jackson kernel of degree at most $K$ gives a cosine polynomial, hence a polynomial $p$ in $x$. The convolution error is bounded by the Lipschitz constant in $\theta$ times the first absolute moment of the kernel, giving $\|g-p\|_{\infty,J}\le C/K$. [First absolute moment of the Jackson kernel in §3.2](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+Write $p(x)=\sum_{j=0}^K p_jx^j=\sum_{k=0}^K a_k T_k(u(x))$. Cosine orthogonality gives $|a_k|\le2\|p\|_{\infty,J}\le C$. With $t=\max(1,4/b)$, use the weighted monomial norm $\|p\|_t=\sum_j|p_j|t^j$. Convolution of coefficients gives $\|pq\|_t\le\|p\|_t\|q\|_t$. Put $D=\|u\|_t$ and $A=2D+1>1$. Starting from $T_0=1,T_1=u$, the recurrence $T_{k+1}=2uT_k-T_{k-1}$ gives $\|T_k(u)\|_t\le A^k$ by induction, since $2D+A^{-1}\le A$. Summing the geometric series bounds $\sum_j|p_j|t^j$ by $CA^K$.
+
+Use $\|\nu\|_{\rm TV}\le2M$ to bound the integral of $g-p$, and the moment estimates to bound the integral of $p$. Taking the supremum over $h$ in the dual formula for $W_1$ gives
+
+$$
+W_1(P_1,P_2)\le C/K+C\eta^\gamma A^K.
+$$
+
+Taking $K=\lfloor\gamma\log(1/\eta)/(2\log A)\rfloor$ bounds the second term by $C\eta^{\gamma/2}$ and yields the stated logarithmic estimate. If $\delta=0$, the analytic function $F$ vanishes on the interval, so all its Taylor coefficients vanish. Every polynomial then integrates to zero against $\nu$, and letting $K\to\infty$ gives $W_1=0$.
+
+Return to the original lapse bounds and window. Suppose the raw readings $v\tau(v)$ have deterministic error at most $\varepsilon$ throughout the window. Divide the data by $L$. Probability measures on $[m,M]$ form a weakly compact set, and joint continuity of the kernel on the compact rectangle of rates and scan parameters makes weak convergence imply uniform convergence of scans. Some probability measure therefore has a scan nearest to the data in sup norm. The true scan is within $\varepsilon/L$ of the data, so the nearest scan and the true scan differ by $\delta\le2\varepsilon/L$.
+
+Take $v_*=c\sqrt{z_1}$ and $q=z_1/m^2<1$ in the smooth route examples above. Restricting their scans to $[z_0,z_1]$ keeps the raw discrepancy at most $C_1q^{k+1}$ and the distribution gap at least $c_1/(k+2)$. Choose the least nonnegative $k$ with $C_1q^{k+1}\le2\varepsilon$. The pointwise mean of the two scans is compatible with both distributions, so the recovery error for one of them is at least $c_1/[2(k+2)]$. As $\varepsilon$ tends to zero, $k$ grows proportionally to $\log(C_1/(2\varepsilon))$. Thus for fixed lapse bounds, route length and a fixed subcritical window of positive width, the optimal worst-case $W_1$ error for deterministic continuum readings has reciprocal-logarithmic order. [Lower-bound examples for the speed sweep](#ou-clairaut-speed-noise)
+
 ## Inverting and calibrating four anchored normal clocks {#ou-four-anchor-normal-clock-calibration}
 
 [Actual right joins and their endpoint normal clock](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)

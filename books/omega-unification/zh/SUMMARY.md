@@ -93,6 +93,7 @@
   - [G.8 霍普夫纤维的原生门计时](appendix-a-hopf-fiber-clocks.md)
   - [G.9 实际圆弧体注册与切标架输运](appendix-a-actual-body-transport.md)
   - [G.10 极小圆弧体上的边界输运与时钟](appendix-a-arc-body-transport.md)
+    - [太极子弧的输运与时钟](appendix-a-arc-body-taiji-subarc-clocks.md)
   - [G.11 两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
   - [G.12 实际法线时间与相干标架动力学](appendix-a-actual-normal-frame-dynamics.md)
     - [G.12.1 尖点的等时折点与联合读数](appendix-a-tip-joint-clock-and-transport.md)

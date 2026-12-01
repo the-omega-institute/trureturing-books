@@ -211,6 +211,63 @@ $$
 
 分布间距的下界按 $1/(K+2)$ 衰减，而对每个 $\alpha>0$，$D_K^\alpha$ 的上界都指数衰减。即使固定上述空间梯度界，任何有限常数 $C$ 都不能在这类场上给出一致的 Hölder 估计 $W_1(\mu_1/L,\mu_2/L)\le C D_K^\alpha$，其中 $\alpha=1$ 即 Lipschitz 情形。
 
+### 固定亚临界速度窗上，钟速分布的恢复精度 {#ou-clairaut-speed-log-stability}
+
+`ARGUED` 在上述静态度规中，以恒定坐标速度 $v$ 行完长为 $L$ 的路线。令 $P_i=\mu_i/L$，则 $P_i(E)$ 是钟速落在 $E$ 中的路段所占的弧长比例。固定 $0<m<M$ 和 $I=[z_0,z_1]$，其中 $0\le z_0<z_1<m^2$。把整个窗口上的到达读数除以路长，得到
+
+$$
+s_i(z)=\frac{v\tau_i(v)}{L}=\int_{[m,M]}\sqrt{\lambda^2-z}\,dP_i(\lambda),
+\qquad z=(v/c)^2,\qquad \delta=\sup_{z\in I}|s_1(z)-s_2(z)|.
+$$
+
+若窗口含零，$s_i(0)$ 取正速度趋于零的极限。取 $C_0=2M$。存在仅依赖钟速界和窗口的常数 $C$，使得对充分小的 $\delta>0$，有
+
+$$
+W_1(P_1,P_2)\le \frac{C}{\log(C_0/\delta)}.
+$$
+
+当 $\delta=0$ 时，两分布相等。这个结论适用于 $[m,M]$ 上任意两种概率测度。反向遍历同一钟速剖面会保持每种钟速所占的弧长，从而保持所有到达读数。两路在途中仍可以有不同的累计固有时。[G.10 的等分布路线](appendix-a-arc-body-transport.md#ou-clairaut-proper-time-speed-sweep)
+
+先令 $t=z-z_0$、$\lambda'=\sqrt{\lambda^2-z_0}$，把两测度沿此映射推前。核变成 $\sqrt{(\lambda')^2-t}$，窗口变成 $[0,z_1-z_0]$，钟速界变成 $\sqrt{m^2-z_0}$ 和 $\sqrt{M^2-z_0}$。返回原钟速的映射 $r\mapsto\sqrt{r^2+z_0}$ 导数至多为 $1$，故将任一耦合推回时，其搬运代价至多与原来相等。以下用 $m,M,z_1$ 表示变换后的两界与窗宽，并保留原先的 $C_0$。记 $\eta=\delta/C_0$。
+
+**从实区间到复圆盘。** 取 $F=s_1-s_2$、$R=m^2/2$ 和 $b=\min(z_1,m^2/16)>0$。在 $|z|<m^2$ 内，取在零点为正的平方根分支，其幂级数在每个紧子圆盘上对 $\lambda$ 一致收敛。故 $F$ 解析，且在 $|z|\le R$ 上有 $|F(z)|\le 2\sqrt{M^2+R}$。在 $x_j=jb/N$（$0\le j\le N$，$N\ge1$）处作拉格朗日插值 $p_N$。对 $|z|\le b$，第 $j$ 个基多项式 $\ell_j$ 的分子各因子至多为 $2b$（按绝对值计），分母绝对值是 $(b/N)^N j!(N-j)!$。由 $N!\ge(N/e)^N$ 得
+
+$$
+\sum_{j=0}^N|\ell_j(z)|\le (2N)^N\sum_{j=0}^N\frac{1}{j!(N-j)!}
+=\frac{(4N)^N}{N!}\le(4e)^N,\qquad |p_N(z)|\le\delta(4e)^N.
+$$
+
+在 $|\zeta|=R$ 上，插值余项的围道积分为
+
+$$
+F(z)-p_N(z)=\frac{1}{2\pi i}\oint_{|\zeta|=R}
+\frac{F(\zeta)}{\zeta-z}\prod_{j=0}^N\frac{z-x_j}{\zeta-x_j}\,d\zeta .
+$$
+
+每个分子因子的模至多为 $2b$，每个分母因子的模至少为 $R-b$，且 $|\zeta-z|\ge R-b$。故余项至多为 $C\rho^{N+1}$，其中 $\rho=2b/(R-b)\le2/7$。取 $N=\lfloor\log(1/\eta)/(2\log(4e))\rfloor$，插值部分至多为 $C_0\eta^{1/2}$。取 $\gamma=\min\{1/2,\log(1/\rho)/(2\log(4e))\}>0$，便有 $\sup_{|z|\le b}|F(z)|\le C\eta^\gamma$，亦即至多为常数乘以 $\delta^\gamma$。
+
+**从泰勒系数到搬运距离。** 写 $x=\lambda^{-2}$、$J=[M^{-2},m^{-2}]$，令 $\nu=(\lambda\mapsto\lambda^{-2})_*(\lambda\,d(P_1-P_2))$。$F$ 的 $z^k$ 系数是 $(-1)^k\binom{1/2}{k}\int_J x^k\,d\nu$。二项式系数的绝对值始于 $1$，第一次乘以 $1/2$，从第 $k$ 项到第 $k+1$ 项（$k\ge1$）乘以 $(k-1/2)/(k+1)\ge1/4$，故第 $k$ 项至少为 $4^{-k}$。在半径 $b$ 上作柯西估计，得到
+
+$$
+\left|\int_J x^k\,d\nu\right|\le C\eta^\gamma(4/b)^k,\qquad k\ge0.
+$$
+
+取 $1$-Lipschitz 函数 $h$，减去常数使 $h(m)=0$。令 $g(x)=\sqrt{x}\,h(x^{-1/2})$，则 $\int h\,d(P_1-P_2)=\int_J g\,d\nu$。因 $|h|\le M-m$，且 $\sqrt{x}$ 和 $x^{-1/2}$ 在 $J$ 上导数有界，$g$ 的上确界范数与 Lipschitz 常数都有与 $h$ 无关的界。用仿射映射 $u:J\to[-1,1]$ 将两端点依次对应，令 $u(x)=\cos\theta$。所得偶周期函数与次数至多为 $K$ 的归一化偶 Jackson 核卷积后成为余弦多项式，亦即 $x$ 的多项式 $p$。卷积误差至多为该周期函数的 Lipschitz 常数乘以核的一阶绝对矩，故 $\|g-p\|_{\infty,J}\le C/K$。[第 3.2 节的 Jackson 核一阶绝对矩](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+写 $p(x)=\sum_{j=0}^K p_jx^j=\sum_{k=0}^K a_k T_k(u(x))$。由余弦正交性，$|a_k|\le2\|p\|_{\infty,J}\le C$。令 $t=\max(1,4/b)$，在单项式系数上用范数 $\|p\|_t=\sum_j|p_j|t^j$。系数相乘的卷积公式给出 $\|pq\|_t\le\|p\|_t\|q\|_t$。取 $D=\|u\|_t$ 和 $A=2D+1>1$。从 $T_0=1,T_1=u$ 起，由 $T_{k+1}=2uT_k-T_{k-1}$ 归纳得 $\|T_k(u)\|_t\le A^k$，因为 $2D+A^{-1}\le A$。求几何级数即得 $\sum_j|p_j|t^j\le CA^K$。
+
+由 $\|\nu\|_{\rm TV}\le2M$ 控制 $g-p$ 的积分，再用矩估计控制 $p$ 的积分。对 $h$ 取上确界，$W_1$ 的对偶公式给出
+
+$$
+W_1(P_1,P_2)\le C/K+C\eta^\gamma A^K.
+$$
+
+取 $K=\lfloor\gamma\log(1/\eta)/(2\log A)\rfloor$，第二项至多为 $C\eta^{\gamma/2}$，即得所述对数上界。当 $\delta=0$ 时，解析函数 $F$ 在区间上为零，故全部泰勒系数为零。此时每个 $p$ 的积分都为零，令 $K\to\infty$ 即得 $W_1=0$。
+
+回到原来的钟速界和窗口。若整个窗口上 $v\tau(v)$ 的确定性测量误差至多为 $\varepsilon$，将原始数据除以 $L$。$[m,M]$ 上的概率测度族弱紧，核在钟速与扫描参数的紧矩形上联合连续，故测度的弱收敛给出扫描曲线的一致收敛。因此有一个概率测度使其扫描曲线到数据的上确界距离最小。真实分布的曲线到数据至多相距 $\varepsilon/L$，由三角不等式，最近曲线与真实曲线之间有 $\delta\le2\varepsilon/L$。
+
+在上一节的光滑路线例子中取 $v_*=c\sqrt{z_1}$、$q=z_1/m^2<1$。将扫描限制到 $[z_0,z_1]$ 后，原始读数差仍至多为 $C_1q^{k+1}$，分布间距仍至少为 $c_1/(k+2)$。取使 $C_1q^{k+1}\le2\varepsilon$ 的最小非负整数 $k$。两条曲线的逐点均值与两种分布都相容，故对其中一种分布，恢复误差至少为 $c_1/[2(k+2)]$。当 $\varepsilon$ 趋于零时，$k$ 与 $\log(C_1/(2\varepsilon))$ 同阶。于是固定钟速界、路长和正宽度的亚临界窗口后，连续扫描在确定性一致误差下恢复弧长分布的最优最坏误差恰为对数倒数阶。[速度扫描的下界例子](#ou-clairaut-speed-noise)
+
 ## 四锚法线钟的反演与标定 {#ou-four-anchor-normal-clock-calibration}
 
 [实际直角接合与端点法线钟](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
