@@ -495,7 +495,7 @@ To reproduce the finite comparison, form the eight sign choices from the numerat
 $$
 e^{4\rho_2(G)}=\max\{T,U/G^2\},\qquad T=\frac{838128739851}{800354804146},\qquad U=\frac{217554146329}{204707382916}.
 $$
-Addresses $\{1,6\}$ attain the bound for $1\le G\le\sqrt{U/T}$, and $\{3,22\}$ attain it for $G\ge\sqrt{U/T}$. The crossover is about $1.00740207$. For the wider gain intervals the log difference of the latter two readings distinguishes all eight candidates, with a per-coordinate error threshold $\tfrac14\log T\approx0.0115291$.
+Addresses $\{1,6\}$ attain the bound for $1\le G\le\sqrt{U/T}$, and $\{3,22\}$ attain it for $G\ge\sqrt{U/T}$. The crossover is about $1.00740207$. In fact one can keep $\{3,22\}$ throughout. For these addresses the candidate pair numbered $0,2$ attains $A=T$ and $B=U$ simultaneously, and all other pairs have $A\ge T,\ B\ge U$. The crossover changes which constraint sets the precision. For the wider gain intervals the log difference of the latter two readings distinguishes all eight candidates, with a per-coordinate error threshold $\tfrac14\log T\approx0.0115291$.
 
 `ARGUED` To verify the whole interval, tabulate $A=M/m,\ B=\max(M,1/m)^2$ for the 28 candidate pairs of each address choice. Every choice has at least one pair with both $A\le T$ and $B\le U$, giving the upper bound. The minimum $A$ for addresses $\{3,22\}$ is $T$, and the minimum $\max(A,B)$ for $\{1,6\}$ is $U$. Since $G\ge1$, we have $\max(A,B/G^2)\ge\max(A,B)/G^2$. The two exhibited choices give the required lower bounds.
 
