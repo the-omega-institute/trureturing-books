@@ -70,6 +70,7 @@
   - [D.6 整数方形与旋子重建](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
   - [D.7 旋子时钟与原生门读数](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
   - [D.8 完整 64 门词的逐词频率](ch03-s04-s16-individual-gate-word-frequencies.md)
+  - [原生门词中的带标记素数频率](appendix-d-marked-native-words.md)
   - [D.9 谱截断与三时刻路径记忆](appendix-a-window-cutoffs-and-path-memory.md)
   - [D.10 有限凯莱标签的最小互信息](appendix-a-cayley-label-information.md)
 - [附录 E CKM 质量重线趋于正交时的过渡区](appendix-e.md)

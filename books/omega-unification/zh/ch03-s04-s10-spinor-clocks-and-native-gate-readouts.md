@@ -198,6 +198,43 @@ $$
 
 其中十个系数向量由协议固定。精确可辨识的观测输出具有相互正交的支撑，其任意纯化也相互正交。因此十二个标签要求十二个非零正交纯向量，与十维上界矛盾。这给出任意辅助系统和自适应已知操作下的两次调用不可能性。
 
+**三次并行调用所需的最小辅助维数恰为二。** `ARGUED` 上面的六维辅助系统可缩减为一个辅助比特，总共四个比特便足够。下界也涵盖混合探针与任意固定后处理。没有辅助系统时，三个被查询比特的空间维数为八，容不下十二个两两正交的非零密度算子支撑。精确识别要求这些支撑正交，而任何固定后处理及其读出都可拉回为原输出上的测量，因此辅助维数至少为二。
+
+在二十四元 Hurwitz 单位群 $H$ 上，令 $t(q)=\operatorname{tr}U(q)$，并由循环类商 $r\colon H\to\mathbb Z/3\mathbb Z$ 定义 $\chi(q)=e^{2\pi\mathrm i r(q)/3}$。基本表示 $U$ 不可约，因为两个坐标 Pauli 生成元没有公共特征直线。三个表示 $U,\chi U,\bar\chi U$ 两两不等价，因为在循环类为一的半单位上，$t(q)\ne0$，三个特征标值分别为 $t(q),\chi(q)t(q),\bar\chi(q)t(q)$，互不相同。零类上 $t\in\{\pm2,0\}$，另两类上 $t\in\{\pm1\}$，逐类给出特征标恒等式
+
+$$
+t^3=(2+\chi+\bar\chi)t,\qquad
+U^{\otimes3}\cong U^{\oplus2}\oplus\chi U\oplus\bar\chi U.
+$$
+
+后一分解由有限群复表示的特征标唯一性得到。在三个被查询比特中，对每个 $\alpha\in\{1,\chi,\bar\chi\}$，选定一个与 $\alpha U$ 等价的不变副本，取其已知正交归一基 $e_{\alpha,0},e_{\alpha,1}$。这些副本相互正交。制备
+
+$$
+\lvert\Phi\rangle=\frac1{\sqrt6}
+\sum_{\alpha\in\{1,\chi,\bar\chi\}}\sum_{j=0}^1
+\lvert e_{\alpha,j}\rangle\otimes\lvert j\rangle_A.
+$$
+
+六个求和项正交，故 $\|\Phi\|^2=6/6=1$。令 $\lvert\Phi_q\rangle=(U(q)^{\otimes3}\otimes I_A)\lvert\Phi\rangle$。对相对单位 $g=q^{-1}q'$，不变副本的正交性与各块的迹给出
+
+$$
+\langle\Phi_q\mid\Phi_{q'}\rangle
+=\frac{t(g)(1+\chi(g)+\bar\chi(g))}{6}
+=\frac{t(g)^3-t(g)}6.
+$$
+
+此值在中心外为零，在 $g=1,-1$ 时分别为 $1,-1$，所以十二个射影标签仍给出十二个正交纯态。对这些已知态的投影测量精确识别端点。由此，在保留同一个端点、已知输入制备与输出测量的理想普通信道模型中，三次并行调用所需的辅助系统恰为一个比特。
+
+对三个被查询比特与任意有限辅助系统 $A$ 上的归一化纯探针 $\lvert\psi\rangle$，令 $R=\operatorname{tr}_A\lvert\psi\rangle\langle\psi\rvert$ 为被查询比特的约化密度矩阵。在上述分解中写 $U^{\otimes3}=\bigoplus_\alpha(I_{M_\alpha}\otimes D_\alpha)$，其中 $D_\alpha=\alpha U$，$M_\alpha$ 是重数空间，$\Pi_\alpha$ 是对应等型块的正交投影。先把 $R$ 压缩到该块，再对重数空间取部分迹，定义 $R_\alpha=\operatorname{tr}_{M_\alpha}(\Pi_\alpha R\Pi_\alpha)$。于是 $f(g)=\operatorname{tr}(R U^{\otimes3}(g))=\sum_\alpha\operatorname{tr}(R_\alpha D_\alpha(g))$。
+
+输出内积为 $f(q^{-1}q')$，所以十二个射影标签的 Gram 矩阵为单位阵，当且仅当 $f(\pm1)=\pm1$ 且 $f$ 在中心外为零。有限群矩阵系数的正交关系给出
+
+$$
+R_\alpha=\frac2{24}\sum_{g\in H}f(g)D_\alpha(g)^\dagger=\frac2{24}\bigl(I_2+(-1)(-I_2)\bigr)=\frac{I_2}{6}.
+$$
+
+反之，若三个 $R_\alpha$ 均为 $I_2/6$，则 $f(g)=t(g)(1+\chi(g)+\bar\chi(g))/6=(t(g)^3-t(g))/6$，恰好满足上述 Gram 条件。
+
 对随机原生射线律，每次理想试验保留同一个抽样端点跨越三次调用，测量便以概率一给出该次的完整射线标签。跨试验独立重抽后，标签频率估计十二条射线的完整概率律。这个结论将前面的循环类读出扩展为完整端点读出，资源计数属于上述理想信道模型，硬件实现另需制备、控制与探测的实验验证。
 
 这里的实随机射线载体不能换成任意 CPTP 过程。量子比特重置信道 $\mathcal E(\sigma)=\lvert0\rangle\langle0\rvert\operatorname{tr}\sigma$ 的归一化 Choi 态为 $\lvert0\rangle\langle0\rvert\otimes I_2/2$，纯度为 $1/2$；完全退极化信道的 Choi 态为 $I_4/4$，纯度为 $1/4$。每个酉 Choi 向量的两边边缘态都是 $I_2/2$，故这两个过程对全部酉 Choi 投影的接受率都为 $1/4$。十二参考反演对两者都返回 $I_4/4$，不能据此宣称测得任意过程的纯度。对本段经典酉混合，$J(e_a)$ 基中的 Choi 矩阵恰为实矩阵 $\rho$，上述纯度公式才适用。
@@ -668,6 +705,50 @@ $$
 在 $(1/4,1)$ 内取一个长度为 $L<3/4$ 的闭区间，令 $n=m+1$，在其中排开 $n+1$ 个间距为 $h=L/n$ 的节点 $v_j$，其中 $0\le j\le n$。一个源只占偶数节点，另一个只占奇数节点，各自所占节点的质量为 $2^{1-n}\binom nj$。二项式恒等式保证两边各有总质量 $1$。次数至多 $m$ 的多项式的 $n$ 阶有限差分为零，所以两源具有相同的记录律。
 
 以 $|v-v'|$ 为搬运代价，两源的一阶 Wasserstein 距离等于其累积分布函数之差的绝对值积分。因为 $\sum_{i=0}^{j}(-1)^i\binom ni=(-1)^j\binom{n-1}{j}$，每个相邻节点区间上的绝对差为 $2^{1-n}\binom{n-1}{j}$，对全部间隔积分恰得 $h$。让 $L$ 趋近 $3/4$，可知所有记录律相同的源对中，距离的上确界至少为 $3/[4(m+1)]$。这个下界适用于允许自由选频的模型和命中概率坐标。经典 RH 仍是上文用实际零点制备频率源时的输入。[有限二值记录的矩与距离下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7318921816)
+
+### 有限素数幂和能分辨小弧上的次序差吗？ {#ou-prime-power-small-arc}
+
+`ARGUED / CERT` [正交双段与直达单弧](#ou-single-arc-orthogonal-order)的二次系数也能从素数端给出区间。由 [@thm-ou-ch03-imported-rh]，非平凡零点满足 $\Re\rho=1/2$。设 $H(z)=\sum_{\gamma>0}(\gamma^2+z)^{-1}$，按重数计。则 $A^2=1/H(0)$，二次系数为 $C=\sum_{n\ge1}H(A^2/(4n^2))/(2\pi^2 n^2H(0))$。将 $\xi$ 的零点配对写成乘积，得到 $z>0$ 时的恒等式 $H(z)=(\xi'/\xi)(1/2+\sqrt z)/(2\sqrt z)$。由此可以在欧拉乘积绝对收敛的半平面内取值，复算同一系数。
+
+展开 $H(16-y)=\sum_{j\ge0}B_j y^j$，其中 $B_j=\sum_{\gamma>0}(\gamma^2+16)^{-j-1}$。取整数截断点 $X\ge2$，在 $s=1/2+\sqrt{16-y}$ 处计入 $\xi$ 的伽马因子和初等因子，并用素数幂和 $-\sum_{p^m\le X}(\log p)p^{-ms}$ 计算 $\zeta$ 的对数导数。在 $|y|\le8$ 内有 $\Re s\ge\sigma=1/2+\sqrt8$。截去的级数对 $H$ 的贡献绝对值至多为 $E=(2\sqrt8)^{-1}\int_X^\infty(\log v)v^{-\sigma}\,dv$。由柯西估计，$B_j$ 的误差至多为 $E/8^j$。
+
+从素数端还能算出 $q=16\sqrt{B_1}<0.092$。每项 $(\gamma^2+16)^{-1}$ 均不超过 $\sqrt{B_1}$，故在整个 $0\le y\le16$ 上，$J$ 次截断的余项介于零与 $B_0q^{J+1}/(1-q)$ 之间。取 $y=16$ 可夹住 $H(0)$，并核实 $A^2/4<16$。将 $(16-A^2/(4n^2))^j/n^2$ 对所有 $n$ 求和，只需用伯努利数算出至 $\zeta(2j+2)$ 的各偶数点值。权重 $1/(2\pi^2 n^2)$ 的总和为 $1/12$，故除以 $H(0)$ 之前，这一截断对分子的误差贡献至多为上述一致余项界的十二分之一。取 $X=2^{20}$、$J=10$，所得区间给出 $0.08241472216<C<0.08241472235$。这一包围使用 82,267 个素数幂以及无穷处因子。[区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/27c94ba2c4250c72413de3a1e63bd78b3324b6bc/experiments/ch39-omega-research/replay/native-axis-order/prime-power-small-arc.py)
+
+### 单弧与两段正交路线的哪些读数相同？ {#ou-single-arc-orthogonal-order}
+
+`MODEL / ARGUED` 从单位四元数的恒等元出发。固定一个正零点纵标 $\gamma$，用速率同为 $A>0$ 的三个独立指数时延构造角度 $\Theta=\gamma H$ 和 $\Theta'=\gamma(H_2-H_1)$，角度按 $2\pi$ 取模。两个时延之差的密度为 $Ae^{-A|h|}/2$，故 $\Theta'$ 与乘上独立均匀正负号的 $\Theta$ 同分布。把每个角折叠到它在圆上距零的角距离 $s\in[0,\pi]$，两种制备所得的距离同分布。在成对制备中，给定 $s$ 后主值角的正负号各占一半。[角时钟与频率归一化](#ou-angular-sector-frequency-source)
+
+指定总腿长 $0<L\le\pi/2$，记 $t=s/\pi$，令 $a=Lt$、$b=L(1-t)$。单次制备取通往 $Q_+=e^{ia}e^{jb}$ 的最短测地弧。成对制备沿两条正交轴依次移动，由折叠前的主值角符号选择 $Q_+$ 或反序乘积 $Q_-=e^{jb}e^{ia}$。长度采用单位三维球面上的角距离。按 $1,i,j,k$ 的坐标 $(w,x,y,z)$ 展开乘积，得到
+
+$$
+Q_\pm=(\cos a\cos b,\ \sin a\cos b,\ \cos a\sin b,\ \pm\sin a\sin b).
+$$
+
+在 $w>0$ 处，两种次序给出相同的对数读数 $-\log w$。若 $L=\pi/2$ 且 $t\in\{0,1\}$，读数趋于 $+\infty$。这两个分段比的概率均为零。直达弧长为 $\arccos w$，两腿总长为 $L$。三条路径上的每一点到恒等元的角距离都至多为 $L$。当 $L=\pi/2$ 且 $0<s<\pi$ 时，对数读数为 $-\log((\sin s)/2)$。[四元数坐标与时钟制备核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7319312390)
+
+对每个固定的 $L$，有界可测端点读数 $F$ 在两种制备中**逐个正纵标**给出相同均值，当且仅当 $F(Q_+(s))=F(Q_-(s))$ 对几乎所有 $s$ 成立。此条件也使读数的整个分布相同。为证必要性，记两端读数之差为 $g$。由折叠密度，在每个 $\lambda=A/\gamma$ 处有 $\int_0^\pi g(s)\cosh(\lambda(\pi-s))\,ds=0$。积分关于 $\lambda$ 为整函数。正纵标无界，这些参数便在零处聚集，故零点处各偶阶导数都消失。$(\pi-s)^2$ 的多项式在 $[0,\pi]$ 上的连续函数中稠密，因此 $g$ 几乎处处为零。若仅对一个给定频率律取平均，所得测量条件较弱。
+
+**小弧上的读数差有多大？** 选原生 Hurwitz 参考 $U=(1+i+j+k)/2$，做一次成功概率为 $\langle U,Q\rangle^2$ 的伯努利读出。对整数代表，严格声明 `Omega.Ternion.kappa` 用点积的平方除以两范数平方的乘积。在 $L=\pi/2$、$\tan(s/2)=1/2$ 处，两种次序的整数代表为 $(2,1,4,\pm2)$，读数分别为 $81/100$、$25/100$。在 `trureturing@3c2b40898227` 的严格 Omega 后端，空内核重放了 `Omega.AxisRayReadout` 命名空间下的四个根声明（`forwardDot`、`backwardDot`、`forwardReference`、`backwardReference`）。其传递依赖闭包共 204 个声明，使用零条公理。[严格保真度定义](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Ternion/Heap/Fidelity.lean#L27) · [严格重放](https://github.com/the-omega-institute/trureturing-experiments/blob/d776b7915096c6f738874be8458721933c4aeca5/experiments/ch39-omega-research/replay/ch39-native-axis-order-frame.md#复算)
+
+对任意上述 $L$，直达路线的成功概率比公平选择两种次序时的平均成功概率高出
+
+$$
+\Delta_L(t)=\tfrac12(\cos a\cos b+\sin L)\sin a\sin b.
+$$
+
+这是因为 $x+y=\sin L$，两种次序的重叠平方相减，再除以二即得公平混合的差值。两条腿都有正长度时，差值严格为正，同一投影设置就能给出两个不同的伯努利分布。对所有分段比取最大值，等分 $a=b=L/2$ 达到锐界 $(1-\cos L)(1+\cos L+2\sin L)/8$。事实上，令 $d=\cos(a-b)$，差值的八倍为 $(d-\cos L)(d+\cos L+2\sin L)$，在 $[\cos L,1]$ 上严格递增。
+
+`ARGUED / CERT` 当 $L\downarrow0$ 时，$\Delta_L(t)/L^2$ 在 $0\le t\le1$ 上一致趋于 $t(1-t)/2$。沿用临界线输入 [@thm-ou-ch03-imported-rh]，设 $S_2=\sum_{\gamma>0}\gamma^{-2}$，按重数计，对每枚零点赋予 $\gamma^{-2}/S_2$ 的抽样权，并取 $A=S_2^{-1/2}$。平均差值除以 $L^2$ 的极限为 $0.0824147222546582034792\ldots$。设 $k=\pi A/\gamma$，则 $t$ 的条件密度为 $k\cosh(k(1-t))/\sinh k$。对 $t(1-t)/2$ 积分得到 $\coth(k/2)/(2k)-1/k^2$。将双曲余切展开为部分分式，平均系数便为 $\sum_{n\ge1}T(A/(2n))/(2\pi^2 n^2)$，其中 $T(u)=\mathbb E[\gamma^2/(\gamma^2+u^2)]$。各预解式的级数交替，比值绝对值至多为 $A^2/(4\gamma_1^2)<0.055$。复算程序从 $\log\xi$ 提取负次矩，用首个省略项控制余项。这一比较固定了时钟律和参考相位。把仪器的物理用时对应到路径角长，还需要速度标定。[区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/d776b7915096c6f738874be8458721933c4aeca5/experiments/ch39-omega-research/replay/native-axis-order/small-orthogonal-order.py)
+
+**一个固定的观察标架能交换两种次序吗？** 设 $R(w,x,y,z)=(w,x,y,-z)$。固定 $L$ 后，对每个 $s$ 都把 $Q_+(s)$ 送到 $Q_-(s)$ 的正向正交变换唯一，等于 $G_L=R(I-2nn^\mathsf{T})$，其中 $n=(\sin L,-\cos L,-\cos L,-\sin L)/\sqrt2$。正序弧满足 $w-z=\cos L$、$x+y=\sin L$，故落在 $n^\perp$ 内。它的两个端点线性无关，中点又有非零 $k$ 分量，因此这条弧张成整个超平面。超平面上的限制与行列式共同确定四个坐标上的作用。特别地，$G_L$ 将共同起点移动角距离 $\arccos(\cos^2 L)$。在 $L=\pi/2$ 时，$G(w,x,y,z)=(z,x,y,-w)$，以它共轭会置换原生的 64 个门址。独立公平抽选恒等或 $G$ 作用于正序端点，得到成对制备的端点律。单一确定标架会保持支撑的拓扑，而这里两种支撑分别是一条闭弧和两条仅在两端相接的弧。[整数实现与原生门置换](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7320657691)
+
+### 两腿总长取何值时，交换次序仍能保持原生门字典？ {#ou-variable-scale-native-observer}
+
+`MODEL / ARGUED` 沿用上一节的两个端点和唯一观察标架 $G_L$，其中 $0<L\le\pi/2$、$a+b=L$。两端点的弦距为 $2\sin a\sin b=\cos(a-b)-\cos L$，在 $a=b$ 时达到最大值 $1-\cos L$。观察标架本身移动了多远？定义 $G_L$ 的两个反射超平面的单位法向量为 $k$ 和 $n$，满足 $\langle k,n\rangle=-\sin L/\sqrt2$。两次反射在法向量张成的平面内旋转，转角是法向量夹角的两倍，在正交补上固定每一点。因此 $G_L$ 到恒等变换的欧氏算子距离为 $\|G_L-I\|=2\sqrt{1-\sin^2 L/2}$。当弧长趋零，端点的最大弦距按二阶趋零，观察标架的算子距离趋于二。[一般尺度下的观察标架](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321851610)
+
+用 $G_L$ 共轭恰在 $L=\pi/4$ 和 $L=\pi/2$ 时置换全部 64 个双侧原生门址。要看门字典怎样约束角度，记 $s=\sin L$、$c=\cos L$。在四元数基底 $(1,i,j,k)$ 上，取 $P=(s,c,-c,-s)/\sqrt2$、$R=(s,c,-c,s)/\sqrt2$，则 $G_L(q)=Pq\bar R$。原生门因子形如 $(1,\alpha)/2$，其中 $\alpha\in\{\pm1\}^3$。左右两侧的共轭都须保持这八个符号顶点。$P$ 对纯虚四元数所诱导的旋转第一行为 $(0,-\cos 2L,-\sin 2L)$。在其余允许尺度上，总能选择符号使像的第一坐标绝对值为 $|\cos 2L|+\sin 2L>1$。在 $\pi/4$ 处，两个因子都是原生半单位，$G_L$ 本身就是单门 $182=2\cdot7\cdot13$。在 $\pi/2$ 处，两侧的伴随旋转都置换立方体顶点，门址置换由十六个四周期组成。此时因子 $(1\mp k)/\sqrt2$ 在原生因子所在的二元四面体群之外，因而仅在 $\pi/4$ 处可用门字实现 $G_L$。严格整数计算核对了未归一化的行恒等式和四元数分子的范数平方。[门址置换与严格整数恒等式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321851610)
+
+也可以逐点选择不同的原生门字。在参数区间的两个端点，一条腿长为零，两种次序相同。在内点，存在将 $Q_+$ 送到 $Q_-$ 的原生门字，当且仅当 $a+b,a,b,|a-b|$ 至少有一项等于 $\pi/4$。因此在 $0<L<\pi/4$ 时，任何内点都没有这样的门字。为得到这一判据，对 $q=(w,x,y,z)$ 取 $D(q)=wxyz\prod_{e,f,g=\pm1}(w+ex+fy+gz)$。这是二十四胞体十二个短根线性形式的乘积，原生群保持其值，反射 $z\mapsto-z$ 使其变号。它的零集是相应反射超平面的并。位于其中任一超平面上的点被该面的反射固定，再与 $z$ 反射复合，所得变换属于原生群，故 $D=0$ 也充分。在内点用 $\cos a\cos b$ 除 $Q_+$，得到 $(1,\tan a,\tan b,\tan a\tan b)$，其余八个因子恰给出上述角度条件。原生群包含 $-I$，因此同一判据也适用于这些单位旋子的投影射线。[逐点分类与单门见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321951865)
 
 ### 哪些旋子对称性可以唯一确定制备？ {#spinor-ou-gate-invariant-radial-preparations}
 
