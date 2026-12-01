@@ -610,6 +610,42 @@ The scaled radial coordinate of $A$ exceeds that of $B$ by $a\epsilon^2/(8h^2\rh
 
 Subtract the three-leg length and divide by $\epsilon^2$. At $\epsilon=0$ the result is $b(t_0-t)/(2\rho_0)$, with $t$ derivative $-b/(2\rho_0)$ at $t=t_0$. Its $\epsilon$ derivative there is $h(1/2-b)-3[(\sqrt2-1)b^2-a^2]/(4\rho_0)$. At $t=t_0$ the bracket is $1/\sqrt2$ and $b=1+1/\sqrt2$. The implicit function theorem gives the asserted shift. Strict concavity in $\phi$ yields the local two, one and zero counts by crossing the maximizing level. The formula applies with the angular leg last.
 
+### Transport separates the two corners below the folded threshold {#ou-body-intrinsic-tip-fold-branch}
+
+Let $\Delta=t_{\rm c}(\epsilon)-t>0$ and use the same endpoint-normal axis for both competing routes. With $\gamma$ the positive ordinate fixing the Cayley scale and $D_0=(a+b)/2-ab\log(b/a)$ at $t=t_0$, the difference of the two actual transport readings satisfies
+
+$$
+\gamma^2|\chi_+-\chi_-|
+=\frac{2^{1/4}D_0}{3\sqrt3}\sqrt{\Delta}\,[1+O(\epsilon+\Delta)].
+$$
+
+The formula holds uniformly as $\epsilon,\Delta\downarrow0$ within the fold neighborhood. The two branches share the exact elapsed length, and their once-joined round-normal transverse readings are both zero.
+
+To prove this, let $F(t,\epsilon,\phi)$ be the short-minus-long length divided by $\epsilon^2$, and let $m(t,\epsilon)$ be its maximum. With $b_0=b$ at $t=t_0$, one has $m=[b_0/(2\rho_0)+O(\epsilon+\Delta)]\Delta$. At the maximizing angle $\phi_m$, Taylor expansion with integral remainder writes $F=m-A(\phi-\phi_m)^2$ with smooth positive $A$ taking the value $b_0\sqrt2/(4\rho_0)$ at the limit. The smooth change of coordinate $v=\sqrt A(\phi-\phi_m)$ puts the two roots at $v=\pm\sqrt m$.
+
+The normalized actual reading $\gamma^2\chi$ is smooth in these coordinates. The local transport equation is smooth in the shooting parameters and its closed-loop linear term vanishes, so the squared scale factors out. Its $\phi$ derivative in magnitude at the limiting fold is $D_0/(6\sqrt3)$. Indeed on the zero-scale equal-length curve, the angular area factor is $2\cos\phi\sin\phi$, and $dt/d\phi=0$ at the fold. The derivative thus follows from the signed actual transport coefficient across that curve. Subtracting the values at the two roots cancels the even terms and leaves the linear term in $\sqrt m$ with error $O(m^{3/2})$. This gives the formula.
+
+For fixed calibrated $t$ in this neighborhood, if each report can have additive error up to $\eta$, the reports can be guaranteed distinct exactly when $2\eta<|\chi_+-\chi_-|$. Thus finite precision requires a gap from the shifted threshold on the order of $\gamma^4\eta^2$.
+
+### Equal total duration and the retiming of the three legs {#ou-body-intrinsic-tip-clock-retiming}
+
+The flat Taiji S-arc law adds two exact half-length contributions at the same Euclidean speed. In the equal-angle tip experiment all three normal legs instead occupy equal shares of the normal duration. This holds for either the prescribed normal short-arc clock or the additive logarithmic overlap clock. The intrinsic physical clock at fixed speed assigns those legs durations proportional to
+
+$$
+\frac{a\epsilon^2}{2\rho_0}+O_t(\epsilon^3),\qquad
+h\epsilon+O_t(\epsilon^3),\qquad
+\frac{b\epsilon^2}{2\rho_0}+O_t(\epsilon^3).
+$$
+
+Among increasing absolutely continuous retimings of the unit interval with positive essential infimum of the derivative, match the three leg boundaries under these two normalized clocks. Define the rate ratio as the essential supremum of the derivative divided by its essential infimum. Integration on each of the three intervals forces the rate ratio to be at least the largest ratio of their average slopes. Piecewise affine retiming attains equality. At fixed $t$ the least ratio is therefore
+
+$$
+\frac{2h\rho_0}{a\epsilon}+O_t(1)
+=\frac{\sqrt{12}}{a}\gamma+O_t(1).
+$$
+
+The least symmetric bi-Lipschitz bound on a normalized retiming and its inverse is one third of this leading value. The largest average slope tends to three, while the smallest is $3a\epsilon/(2h\rho_0)+O_t(\epsilon^2)$. A joint endpoint report of physical duration and normal duration can therefore agree exactly while the matched interior clocks require increasing distortion. [The flat S-arc equality](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.

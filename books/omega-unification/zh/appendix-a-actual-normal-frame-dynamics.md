@@ -612,6 +612,42 @@ $A$ 的缩放径向坐标比 $B$ 大 $a\epsilon^2/(8h^2\rho_0^2)+O(\epsilon^3)$�
 
 减去三腿路线长度并除以 $\epsilon^2$，在 $\epsilon=0$ 得 $b(t_0-t)/(2\rho_0)$，在 $t=t_0$ 的 $t$ 导数为 $-b/(2\rho_0)$。该点的 $\epsilon$ 导数为 $h(1/2-b)-3[(\sqrt2-1)b^2-a^2]/(4\rho_0)$。在 $t=t_0$，方括号等于 $1/\sqrt2$，且 $b=1+1/\sqrt2$。由隐函数定理得到所述移位。长度关于 $\phi$ 严格凹，过最大值时局部解数依次为二、一、零。该式适用于角向腿后置。
 
+### 移位阈值下方的实际输运可区分两支折点 {#ou-body-intrinsic-tip-fold-branch}
+
+记 $\Delta=t_{\rm c}(\epsilon)-t>0$，用同一个端点法向轴读取两条竞争路线。设 $\gamma$ 为固定 Cayley 尺度的正纵坐标，$D_0=(a+b)/2-ab\log(b/a)$ 在 $t=t_0$ 处取值。两支的实际输运读数差满足
+
+$$
+\gamma^2|\chi_+-\chi_-|
+=\frac{2^{1/4}D_0}{3\sqrt3}\sqrt{\Delta}\,[1+O(\epsilon+\Delta)].
+$$
+
+在折叠邻域中，当 $\epsilon,\Delta\downarrow0$ 时该式一致成立。两支实际行程弧长精确相同，一次接合的法向球面横向读数均为零。
+
+记 $F(t,\epsilon,\phi)$ 为短路线弧长减长路线弧长后除以 $\epsilon^2$，记其最大值为 $m(t,\epsilon)$。记 $b_0=b$ 在 $t=t_0$ 处的值，则 $m=[b_0/(2\rho_0)+O(\epsilon+\Delta)]\Delta$。在最大点 $\phi_m$ 附近，带积分余项的 Taylor 展开给出 $F=m-A(\phi-\phi_m)^2$，其中 $A$ 光滑且为正，极限值为 $b_0\sqrt2/(4\rho_0)$。取光滑坐标 $v=\sqrt A(\phi-\phi_m)$，两根便为 $v=\pm\sqrt m$。
+
+规一化实际读数 $\gamma^2\chi$ 在这些坐标下光滑。局部输运方程对射击参数光滑，闭环线性项消去，故可提取尺度平方。在极限折点，读数的 $\phi$ 导数绝对值为 $D_0/(6\sqrt3)$。确实，在零尺度的等长曲线上，角向面积因子为 $2\cos\phi\sin\phi$，且折叠点的 $dt/d\phi=0$。沿该曲线带符号的实际输运系数给出所求导数。两根的读数相减消去偶数项，留下关于 $\sqrt m$ 的线性项，余项 $O(m^{3/2})$。于是得到所述展开。
+
+在上述邻域内固定已标定的 $t$，每个报告可有至多 $\eta$ 的加性误差时，保证报告不同恰要求 $2\eta<|\chi_+-\chi_-|$。因此给定精度下，径向比需与移位阈值保持 $\gamma^4\eta^2$ 量级的间隔。
+
+### 共同总时长与三条腿的换钟 {#ou-body-intrinsic-tip-clock-retiming}
+
+平面太极 S 弧律在同一个欧氏速率下相加两段精确的半长。尖点等角实验的三条法向腿各占相同的法向时长份额，采用规定的法向短弧钟或可加的对数重叠钟都如此。在固定实际速度下，三腿实际时长正比于
+
+$$
+\frac{a\epsilon^2}{2\rho_0}+O_t(\epsilon^3),\qquad
+h\epsilon+O_t(\epsilon^3),\qquad
+\frac{b\epsilon^2}{2\rho_0}+O_t(\epsilon^3).
+$$
+
+考虑在单位区间上递增、绝对连续且导数本质下确界为正的换钟，要求两种规一化钟的腿边界对应。把导数的本质上确界除以下确界，定义为速率比。分区间积分可知，速率比至少为各区间平均斜率的最大比。分段仿射换钟取得等号。因此固定 $t$ 时，最小速率比为
+
+$$
+\frac{2h\rho_0}{a\epsilon}+O_t(1)
+=\frac{\sqrt{12}}{a}\gamma+O_t(1).
+$$
+
+换钟与逆换钟的最小对称双 Lipschitz 界，首项为上述首项的三分之一。最大平均斜率趋于三，最小平均斜率为 $3a\epsilon/(2h\rho_0)+O_t(\epsilon^2)$。因此两条路线的端点实际时长和法向时长可以分别精确共报，而对应行程内的钟需要越来越大的速率差。[平面 S 弧等长律](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
 ## 有理法线输运与实际累积几何扩散时钟 {#ou-actual-normal-frame-diffusion}
 
 `MODEL` 取正则体边界带 $[-L,L]\times S^{d-1}$，其中 $0<L<\pi/(4\sqrt2)$、边界维数 $d=2,3$。实际度规为 $du^2+f(u)^2g_S$，$f=(\sqrt2\cos(\sqrt2u)-1)/2$。记 $m=d-1$、$p(u)=f(u)^m$。三维时有向标架可表示为环境 $F\in SO(4)$，首列 $F e_0=N(u,v)$，其余列为有向切标架。法线为 $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$，精确法线旋转在 $S=\operatorname{diag}(-1,1,1,1)$ 下满足 $C(SP,SN)=SC(P,N)S^T$。
