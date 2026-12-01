@@ -314,6 +314,15 @@ $$
 
 `ARGUED` 同一零点抽样律也能估计一次末态测量错过范数素数的概率。固定有理齐次输入 $a$，设 $N=\sum a_j^2=pr^2$，其中 $p$ 为素数、$0\ne r\in\mathbb Q$。把 $a/\sqrt N$ 送入深度 $d\ge1$ 的门字，左右单位转子为 $g,h$。沿用前述非零强度的判据，末态恰在 $I=\operatorname{Re}(ga\bar h)^2/N=0$ 时失去素数标签。令 $\delta=4^{-d}$。在 Haar 律下，无向探测线 $[\bar gh]$ 的四根坐标轴各有权重 $(1+2\delta)/12$，八根半整方向各有权重 $(1-\delta)/12$。依[单侧旋子卷积](https://github.com/the-omega-institute/trureturing-books/blob/f48cfbdc4b38e06fe89ad5562a98a16f3e22cc2c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)，将零强度的坐标轴与半整线分别按上述权重求和。$d=1$ 时每根权重依次为 $8/64$、$4/64$，正好恢复前述单门计数。对同一范数平方类的所有输入取最大，零读数概率在 $p=2$ 时为 $1/2$，在 $p\equiv1,5\bmod8$ 时为 $(1+2\delta)/6$，在 $p\equiv3\bmod8$ 时为 $(1+2\delta)/12$，在 $p\equiv7\bmod8$ 时恒为零。把上文逐词估计加在各输入的零门字上，在相同高度范围内，前三种最坏概率均获得相对修正 $O(2^d/\log T)$。最后一种在任意门字上均可由一次精确有理强度读数认出 $p$。[探测方向的卷积、四档取等与逐词复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7322894023)
 
+`ARGUED` 同一深度下，前述坐标起点 $q_0$ 与两次半步的终点 $q_2$ 的 Haar 边缘强度分布相同。若将同一个隐藏门字施于两态，相对固定标架的 $1$ 保留配对读数，就能由两个相邻深度的配对均值恢复保真度。取实单位旋量 $x,y$。每次重新制备两态，按上述六素数相位的 Haar 律选取归一化双侧门字。在深度 $d\ge1$，记 $\kappa=(x\cdot y)^2$，$E_d=\mathbb E[(I_x-I_y)^2]$。令 $D=xx^t-yy^t$，$K=\sum_i D_{ii}^2$。探测方向 $b$ 给出强度差 $b^tDb$，而 $\operatorname{tr}D=0$。四根坐标探测线贡献的平方差之和为 $K$。在八根半整线上平均符号乘积，混合项相消，所以十二根线的未加权总和为 $\operatorname{tr}(D^2)=2(1-\kappa)$。代入两族的门字权重后，
+
+$$
+ E_d=\frac{1-4^{-d}}6(1-\kappa)+\frac{4^{-d}}4K,\qquad
+ \kappa=1-2(4E_{d+1}-E_d).
+$$
+
+两种深度可以独立采样，同一深度内两态须共用门字。两份均值各有至多 $\varepsilon$ 的绝对误差时，所得保真度误差至多 $10\varepsilon$。在 §15.5.2 的同方向坐标圆弧上，分别比较起点与一、两次半步的终点，读出 $1/2$ 与 $0$。若只问一拍的两条精确强度是否不同，起点与两步终点的异读概率为 $1/4$，半步与两步终点的异读概率为 $3/4$。[共用门字的辨别概率](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7324647437) · [双深度保真度反演](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7324678178)
+
 `ARGUED / CERT` 有限零点窗里，射影分布可以固定，同时消掉带符号门的零迹偏差。这里另取前十二个素数，将同一纵标 $\gamma$ 的 $\operatorname{sgn}\cos(\gamma\log p)$ 每三位分给 $L_1,R_1,L_2,R_2$。冻结的经典 RH 给出归一化相位 $p^{\rho-1/2}=e^{i\gamma\log p}$。两拍终态为 $T(x)=(L_2L_1)x\overline{R_2R_1}$。零迹意味着至少一侧乘积纯虚。对那一侧将两旋子逆序共轭，便把 $T$ 变为 $-T$，同时保持原生地址集合。整数枚举得到 63 个这样的反号对。实际零点在前 512 枚中只呈现了 47 对的两侧，第 1709 枚时为 62 对。第 1710 枚首次补齐，截断高度可取 $2208$。只出现一侧的对无法用逐项严格正权配平。
 
 设 $N=1710$，一对两侧各有 $a,b$ 个样本。分别赋每个样本 $(a+b)/(2Na)$ 和 $(a+b)/(2Nb)$，其余样本仍取 $1/N$。每对总质量维持 $(a+b)/N$，而两侧质量相等。由三角不等式，每对两侧的总质量改变量的绝对值之和至少为 $|a-b|/N$。所给权逐对取等，达到最小总变差 $151/1710$。最后补齐的一对两侧计数为 $1$ 与 $11$，迫使全窗权重的最大最小之比至少为 $11$，上述权恰好取到。由于只在中心对内搬移质量，固定输入的 Hopf 读数及其他换号偶读数保留原分布。权重按实际目录选定。要应用于同一弧体上一次与两次正交，仍须在共同联络和端架下验证两路提升相差中心符号，并独立核对沿程钟时。[零点区间、配平和最优性复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7315388308)
