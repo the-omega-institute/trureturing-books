@@ -174,6 +174,33 @@ $$
 
 against the continuous optimum. Here $C=1$ for full circular distance and $C=\sin(h/2)$ for a single lift of known orientation. The empty and full sets realize the pure settings exactly. The bound uses a label draw independent of both the candidate state and the arithmetic score sample. At $X=4096$, rational enclosures of the logarithms give $0.179029<E_X<0.179031$. The weight of the residues $1$ modulo $4$ exceeds $1/2$ by between $0.000383$ and $0.000384$. [Arithmetic scheduling derivation and interval check](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308792211)
 
+### Residue labels that preserve the change-of-line shells {#ou-native-gate-shell-residues}
+
+To distinguish the change-of-line shells, register the addresses so that the residue retains the mask of changed lines. Encode the two trigrams by three-bit addresses $a,b$. Put $t=a\mathbin{\mathrm{xor}}b=t_0+2t_1+4t_2$, $p=(t_0+t_1+t_2)\bmod2$, and $u=t_1+2t_2$. Register the pair as $r=(-1)^p5^{4a+u}\pmod{128}$. Since $5$ has order $32$ modulo $128$, $r$ determines the sign $p$ and exponent $4a+u$, which recover $a,b$. Modulo $4$ reads parity and modulo $16$ reads the whole mask $t$. The four shells $d_H=0,1,2,3$ correspond respectively to residues $\{1\},\{7,11,15\},\{5,9,13\},\{3\}$ modulo $16$. Each odd class modulo $16$ has eight lifts modulo $128$. Modulo $8$ and smaller powers of two, every such fiber contains at least sixteen addresses. The eight pure doubled hexagrams thus force $16$ as the smallest power-of-two modulus that distinguishes all four shells. [Change-of-line stratification of the 64 bilateral rotors](https://github.com/the-omega-institute/trureturing-books/blob/79d3970974ce7dee229c07d4cde7ede2198725a3/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+
+On the identity seed, the relative rotor's scalar fidelity is $\kappa=(1-d_H/2)^2$. With $H=\{r\equiv1\bmod16\}$ and $K=\{r\equiv1\bmod4\}$, write $\kappa=1_H+\tfrac14 1_{K^{\mathrm c}}$. Let $S$ be the sum of the six characters modulo $16$ other than the principal character and $\chi_4$. Orthogonality gives $S=8\,1_H-1-\chi_4$, so
+
+$$
+\kappa=\frac14+\frac18S,\qquad
+\kappa^2=\frac5{32}+\frac3{32}\chi_4+\frac18S.
+$$
+
+The parity character $\chi_4$ cancels in the mean fidelity and survives in the second moment. Under the same smoothed arithmetic weights, the deviation of the mean from $1/4$ is at most $\sqrt6/8$ times the Euclidean norm of the corresponding six values $W_\chi/W_0$, with each character lifted to modulus $128$. The weight bound above gives $O(X^{-1/2})$. At $X=4096$, rational enclosures place the mean deviation between $-0.001568299$ and $-0.001568298$. [Residue labels and fidelity moments](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309212408)
+
+### Optimal registration averages that preserve change-of-line parity {#ou-native-parity-registration-averaging}
+
+For an arithmetic sample with residue $r$ modulo $16$, draw $j=0,1,2,3$ independently and look up the address at $5^jr$. The registration probabilities are $\nu_j$, and each registration preserves change-of-line parity modulo $4$. The averaged fidelity is $\nu_j$ at $r=5^{-j}$ and $1/4$ on the odd shells. Subtract $1/4$ to obtain a function $g$ which takes values $\nu_j-1/4$ on the four residues with even change-of-line parity and zero elsewhere. Thus $g$ is orthogonal to the principal character and $\chi_4$.
+
+For an arbitrary address law, let $\mathcal E$ be the Euclidean norm of its six character expectations other than the principal and parity characters. For the smoothed prime-power law these are $W_\chi/W_0$. The deviation of the averaged fidelity from $1/4$ is at most $\mathcal E\,\sqrt{(\sum_j\nu_j^2-1/4)/8}$. This is the product of the norm of $g$ in the uniform inner product and the norm of the six modes of the address law. On the eight residues modulo $16$, probabilities $(1+\varepsilon g(r))/8$ attain equality for all sufficiently small nonzero real $\varepsilon$. With at most $k$ registrations, $\sum_j\nu_j^2\ge1/k$ gives the smallest universal coefficient
+
+$$
+\sqrt{\frac{4-k}{32k}},\qquad 1\le k\le4.
+$$
+
+Equal weights on any $k$ distinct registrations attain this coefficient. With four equal weights the mean is $1/4$ pointwise, for every finite $X$. For the other fixed registrations, the arithmetic error is $O(X^{-1/2})$ by the frozen classical RH and Dirichlet GRH used earlier in this section. When the address law is known in advance, the four pure-registration means average to $1/4$. Weighting the smallest and largest of those means also gives $1/4$ exactly.
+
+Square the fidelity after one random registration and then take its expectation. With four equally weighted registrations this second moment still differs from $5/32$ by $(3/32)\mathbb E[\chi_4(r)]$. To give both uniform-registration moments for every address law, all seven nonprincipal character expectations of the registration law must vanish, since the two moments together contain all seven modes. Character inversion then requires equal weights on all eight units modulo $16$. Multiplication here changes the gate address selected by an arithmetic sample. Both moments refer to the address statistics on the identity seed. [Sharp bounds for registration averaging and exact checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309900369)
+
 ## Accumulated error and path time
 
 ### Worst closed gate errors at a fixed step count {#ou-closed-error-finite-polygon-optimum}
