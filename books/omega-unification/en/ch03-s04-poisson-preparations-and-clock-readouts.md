@@ -953,7 +953,7 @@ A fifth channel retains a strictly positive signal. Take the $12$ neighboring po
 
 `ARGUED` Strict positivity extends to any finite channel count $d$ and fixed delay $t\ne0$. The positive-zero phases $e^{it\gamma}$ are equidistributed on the circle and visit every open arc. The preparation gives each zero positive mass. A nonzero polynomial of finite degree has only finitely many roots on the circle, so its expected squared modulus is strictly positive. Equidistribution determines the support in this argument. The numerical bounds use the actual Poisson weights. [Ford and Zaharescu on equidistribution and discrepancy](https://arxiv.org/abs/math/0405459)
 
-Labeled gates turn the Clifford-torus memory share into a reading of the spinor rotation matrix. For readout counts and error bounds with fixed or adaptive settings, see [spinor readout with labeled gates](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-labeled-gate-spinor-readout).
+Labeled gates turn the Clifford-torus memory share into a reading of the spinor rotation matrix. For readout counts and error bounds with fixed or adaptive settings, see [spinor readout with labeled gates](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-labeled-gate-spinor-readout).
 
 An isotropic preparation can give one orthogonal hop and a two-hop turn the same distribution of endpoints. [Endpoints and Hopf observations of isotropic arc pairs](ch03-s04-s01-isotropic-arc-pair-observations.md) compares the turn laws distinguishable from a full spinor or a fixed-axis projection.
 
