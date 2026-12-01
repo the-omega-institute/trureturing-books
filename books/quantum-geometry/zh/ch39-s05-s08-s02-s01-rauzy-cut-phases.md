@@ -108,7 +108,7 @@ $K_1$ 与 $K_2$ 的首零分割只使用 $\alpha$、$\alpha^2$ 的缩放，平�
 
 ## 固定正耦合下哪些熵极限会分开？
 
-考虑 O.2.2 的偶边长方格环面，边长至少四个格点，每点一量子比特，哈密顿量为 $H(g)=-\sum_v Z_v-g\sum_{\langle uv\rangle}X_uX_v$。令 $S_g$ 为其唯一基态的切口冯诺依曼熵，自然对数计量。[附录 O.2.2](ch39-s05-s08-s02-maximal-entropy.md#sec-ch39-s05-s08-s02-maximal-entropy) 的弱耦合两项展开给出每条跨边熵贡献的一致估计。令 $a_g=\tfrac18 g^2\log(1/g)$，则有 $\varepsilon_g\to0$（$g\downarrow0$），使所有上述环面与切口满足
+考虑 O.2.2 的偶边长方格环面，边长至少四个格点，每点一量子比特，哈密顿量为 $H(g)=-\sum_v Z_v-g\sum_{\langle uv\rangle}X_uX_v$。令 $S_g$ 为其唯一基态的切口冯诺依曼熵，自然对数计量。[附录 O.2.2](ch39-s05-s08-s02-maximal-entropy.md#ch39-p2e-ising-weak-cut-expansion) 的弱耦合两项展开给出每条跨边熵贡献的一致估计。令 $a_g=\tfrac18 g^2\log(1/g)$，则有 $\varepsilon_g\to0$（$g\downarrow0$），使所有上述环面与切口满足
 
 $$
 a_g(1-\varepsilon_g)m\le S_g\le a_g(1+\varepsilon_g)m.
