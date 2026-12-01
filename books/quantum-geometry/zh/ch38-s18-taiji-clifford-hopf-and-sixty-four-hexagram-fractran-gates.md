@@ -143,6 +143,16 @@ $$
 
    怎样用 §38.18.1 的 Hopf 纤维读出两条路的差别？另选位置图 $z=R(2u-1+2iw)$、$R>0$，把同一起始旋量沿标准连接水平搬运。截面 $\psi(z)=(1,z)/\sqrt{1+|z|^2}$ 的连接形式为 $A=\operatorname{Im}(\bar z\,dz)/(1+|z|^2)$，水平相位为 $e^{-i\int A}$。S 弧的两半段关于中心反演，积分抵消。上外半圆的极角从 $\pi$ 减到 $0$，积分为 $-\pi R^2/(1+R^2)$。因此 S 弧终点相对于外弧终点的相位是 $e^{-i\pi R^2/(1+R^2)}$。用 $q=z_1+jz_2$ 表示复旋量 $(z_1,z_2)$，共同复相位作用在四元数右侧。取 $R=1$，两路终点相差右乘 $-i$。依次右乘下文的 $\bar g_1$、$\bar g_2$ 能给出同一作用，因为 $g_2g_1=i$。固定 $i$ 轴的 Hopf 读出看见同一端点，换用 $j$ 轴则看见两个对径点。若再用凯莱模 $R=|(\rho-1)/\rho|$ 标定这个位置图，[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 给出 $\operatorname{Re}\rho=1/2$，再由 [@thm-cayley-critical-line-criterion] 得 $R=1$。这一步选取了标尺与连接，谱高仍需单独记录。[相对相位、两门实现与离轴残差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264712398)
 
+   **手工推导。** 固定连接，若两路在 $R=1$ 的图中共同平移 $\delta=a+ib$，相对相位变为 $e^{-i\Phi(\delta)}$。原图中两路围成的有向区域记为 $D$。由 Stokes 公式，$\Phi$ 是 $D+\delta$ 上曲率密度 $2/(1+|z|^2)^2$ 的积分。在中心有 $\Phi(0)=\pi/2$，其微分为 $-\pi\,da/(2\sqrt2)-db$，所以中心附近的单相位等值集是一条曲线。
+
+   再把未平移的路径图绕中心转四分之一圈，然后施加同一实验室平移。径向曲率密度给出第二相位 $\Phi(-i\delta)$。令 $G$ 收集两个相位的连续实值，记 $s=\sqrt{1+\pi^2/8}$。$G$ 在中心的导数是放大倍数为 $s$ 的旋转。密度的 Hessian 范数至多为 $8$，乘以区域面积 $\pi/2$ 可界每个相位的二阶变化。对半径 $s/(8\sqrt2\pi)\approx0.04204919$ 的闭盘内任意两个偏移，有
+
+   $$
+   \frac{s}{2}|\delta-\delta'|\le\|G(\delta)-G(\delta')\|\le\frac{3s}{2}|\delta-\delta'|.
+   $$
+
+   两次相位由此唯一确定盘内偏移。两路共同平移仍保持平面弧长和给定恒速下的用时。 [相位微分、Hessian 界与复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7278610225)
+
 据此，古典太极易学六大核心范畴与零公理 `OmegaMath` / $\mathrm{AXIOM}\text{-}\Omega$ 算子结构建立如下逐行同构总表（`MODEL`）：
 
 | 古典太极与易学原语 | 传统定性哲学描述 | `OmegaMath` / `AXIOM-Ω` 精确数学与观察者结构 |
@@ -287,6 +297,16 @@ $$
    如果把三个实验的末态分布交给下一位观察者，他能直接作《OMEGA MATH》的三元比较 $[p,q,r]=pq^{-1}r$ 吗？在包含 $V$ 的旋转子群中，中间输入 $1$ 和 $v\in V$ 同读。取外侧输入 $p$ 与 $p^{-1}$，三元比较分别给出 $1$ 和 $pv^{-1}p^{-1}$。两者仍同读恰要求后者落在 $V$。因此整个子群上的双陪集读数能承载三元比较，当且仅当每个旋转都把三个坐标半转互相置换。此时 $V$ 正规，三元比较直接在群商中计算。最大的这类子群是保向带符号坐标置换群，其商只记录三根轴的置换。对[八分球面上的两条路径](ch34-s02-octant-and-rotor-curvature.md)，方向旗正好读出这个置换的奇偶性。
 
    取旋子 $p=(3+4k)/5$，令 $v$ 为绕第一轴的半转。共轭后的半转轴为 $(-7,24,0)/25$，故两次三元结果在完整双轴实验中可以区分。精确的有理旋转还有一种相容的较粗读数。把旋转矩阵的一根单位列写成最小公共分母形式 $(a,b,c)/m$。若 $m$ 为偶数，等式 $a^2+b^2+c^2=m^2$ 在模 $4$ 下迫使三个分子都为偶数。于是分母必为奇数。模 $2$ 后，每列或者是一个基向量，或者是 $(1,1,1)$。后者与其余单位列的内积为 $1$，违反正交。矩阵便约化为三轴置换，约化保留乘积，也把 $V$ 中的半转约为恒等。这六种读数因此能在精确有理旋转上承载同一个三元公式。若事先把矩阵的最小公共分母限制在 $D$ 以内，不同矩阵之间的 Frobenius 距离至少为 $\sqrt{2}/D$。这一界来自两个正交矩阵的距离平方 $2(3-\operatorname{tr}(R^{\mathsf T}S))$ 及迹的有理分母。界内的解码精度依赖这个算术约束。[三元比较、分母误差与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7265920744)
+
+   **手工推导。** 若对每个输入都把全部 $64$ 个门的输出两两比较，哪些读出在一次和两次施门下给出同一等价关系？固定一侧卦名，另一侧的门间比值遍历除 $-1$ 外的 $23$ 枚 Hurwitz 单位，而 $i^2=-1$。因此，一步全比较通过恰要求读出在 $G=(2T\times2T)/\langle(-1,-1)\rangle$ 下不变，其中 $2T$ 是二元四面体群。每个 $G$ 轨道只留下一个共同读数。两步全比较中先固定第一道门。让原输入遍历单位球时，第一道门的输出也遍历单位球，所以第二道门恢复一步的全部比较。反向由读出的 $G$ 不变性成立。次数为 $6$ 的球面谐波已给出非常值的不变读出。
+
+   在实单位球上取同一 Haar 初态，并独立抽取两个均匀的 $m$ 步门词。设 $E_m$ 为两路读出差的均方根，$\Pi_G$ 为群平均。单侧八枚 Hurwitz 单位均匀平均，在偶宇称上有特征值 $1,0,-1/2$，在奇宇称上有特征值 $1/2,-1/4$。左右独立，所以双侧平均在不变子空间的正交补上的范数为 $1/2$。由读出差的方差恒等式得
+
+   $$
+   \|F-\Pi_G F\|_2\le \frac{E_m}{\sqrt{2(1-4^{-m})}},\qquad m\ge1.
+   $$
+
+   次数为 $8$ 的球面谐波可在一侧取平凡字符，另一侧取商群 $2T/Q_8$ 的非平凡字符。取实部给出等号见证。 [完整比较、卷积谱与整数四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7279308672)
 
 ::: {.viz src="taiji-clifford-hopf-hexagram-fractran-sandbox" preset="eight-trigrams-and-sixty-four-bilateral-rotors" height="520"}
 **伏羲八卦体对角旋量 $\mathcal{O}_8$ 与 $8 \times 8 = 64$ 卦双侧有理旋转变爻分层实验卡（`eight-trigrams-and-sixty-four-bilateral-rotors`）。** 紫色三维球极舞台点亮 `Hurwitz.Core` 的 12 枚晶核（8 枚青色体对角八卦旋量 $\mathcal{O}_8$ 全部锁在 $\kappa_+ = \kappa_- = 1/2$ 环面与 $\kappa = 1/4$ 鱼眼层上，配 4 枚品红色坐标轴单位），下方条带同步展开可点选的 $8 \times 8 = 64$ 双侧算子卦格 $H_{\boldsymbol{\alpha},\boldsymbol{\beta}}(q) = u_{\boldsymbol{\alpha}} q \overline{u_{\boldsymbol{\beta}}}$；拨动琥珀色外卦 $\boldsymbol{\beta}$ 手柄或按变爻汉明距离 $d_H \in \{0, 1, 2, 3\}$ 筛选按钮点选任一重卦，实时核验 `8 + 24 + 24 + 8 = 64` 四壳层与系综均值 $\langle\kappa\rangle_{64} = 16/64 = 1/4$（蓝色 `LEAN ✓ · 无公理` 锚定 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)，绿色 `LEAN ✓` 锚定 [`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)、[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit) 与 [`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation)）。
