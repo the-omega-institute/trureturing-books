@@ -220,6 +220,14 @@ More precisely the left side equals $(\mu_2g^2/4+\mu_4g^4/12)uv+O_{T,g}(uv(u+v))
 
 Now shrink equal legs $a=b$ to zero. With fixed finite bandwidth the direct loss divided by the sum of the equal-leg losses tends to one. In the full centered Poisson preparation of paired zeros the leading loss is proportional to chord length times the logarithm of its reciprocal, and the same ratio tends to $1/\sqrt2$. The two calculations use the same endpoints and logarithmic elapsed time and take frozen classical RH as the spectral input. The bandwidth and the choice to record losses separately on each leg specify the additivity being tested.
 
+`ARGUED` The finite-band spectral loss admits a calibrated clock that adds exactly. Suppose the retained spectral weights and gain $g$ are known, and take $0<X<2$ with $gT\sqrt X\le\pi/2$. Restrict the squared chord to $0\le x\le X$. The sinc derivative above gives $\mu_2g^2/\pi\le f'(x)\le\mu_2g^2/2$, so a single loss $z=f(x)$ determines $x$. Write $x\oplus y=x+y-xy/2$. If a continuous scale $H$ is required to satisfy $H(f(x\oplus y))=H(f(x))+H(f(y))$ on every admissible orthogonal concatenation, its form on the entire reading interval must be
+$$
+H(z)=-K\log\!\left(1-\frac{f^{-1}(z)}2\right).
+$$
+Indeed $1-(x\oplus y)/2=(1-x/2)(1-y/2)$. In the variable $t=-\log(1-x/2)$, the requirement is the continuous additive equation on a bounded interval. Divide the interval into equal parts and use density of the rationals to obtain $Kt$ throughout. Assigning a positive time to any nonzero reference arc fixes $K>0$.
+
+The derivative also bounds the effect of calibration on errors. At $z=f(x)$ one has $H'(z)=K/[(2-x)f'(x)]$, bounded below by $K/(\mu_2g^2)$ and above by $L_H=\pi K/[\mu_2g^2(2-X)]$. Suppose the three raw readings for the shortcut and two legs have absolute error at most $\epsilon$ each. Clip each reading to $[0,f(X)]$ before changing scale. The resulting discrepancy between the direct time and the sum of the two leg times is at most $3L_H\epsilon$ whenever $x,y,x\oplus y$ are in the calibrated interval. This gives separate calculations of the strict difference between raw losses, the exact calibrated time, and the discrepancy permitted by noise in the same model.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the preceding cusp gives
