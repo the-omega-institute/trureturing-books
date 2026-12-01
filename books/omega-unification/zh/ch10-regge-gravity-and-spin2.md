@@ -228,6 +228,10 @@ $$
 
 离开等边拓扑模型，转向允许平方边长连续微扰的四维周期弗罗伊登塔尔—库恩（Freudenthal–Kuhn）坐标链剖分。在平直背景度量 $g = I - J/5$ 上（每个平移胞含 $15$ 条无向边、$50$ 张三角面与 $24$ 个四单纯形，所有角亏 $\delta_h = 0$），取裸欧氏雷吉作用 $S_R = \sum_f A_f\delta_f$ 与标准线性源耦合，将 $15$ 个胞内边长自由度拆为 $10$ 个慢变度量方向 $h$ 与 $5$ 个在零动量处严格有隙的非度量方向。
 
+在这个平直背景上，哪些边长变化会留下可读的曲率？`CERT` 先看长波极限。五个生成方向两两张成十个平面，其截面读数在十维 Weyl 张量空间上的秩为五。对纯 Weyl 曲率，或扣除已知的 Ricci 贡献后，这十个读数能恢复 Weyl 曲率的五个独立组合。剖分还含另一类三角形，一条边沿单个生成方向，另一条边沿另外两个生成方向之和。加入这十五个平面后，读数能恢复一点处代数曲率张量的全部二十个分量。在有限晶格间距上，二十五个读数由顶点星内的角亏一阶变分加权得到，作用于每个傅里叶特征标的十五个平方边长振幅。在例外的非平凡特征标上，读数的秩为七，因而漏掉四个额外的边长方向。在平凡特征标上，读数全为零。若保留顶点周围全部 150 个铰链角亏的一阶变化，则在每个非平凡傅里叶特征标上，十五个平方边长振幅中，恰有四个由移动顶点产生的方向不可见。[平面的两条对称轨道、局部角亏构造与逐动量秩](appendix-a-regge-stability.md#ou-regge-sectional-curvature-rank)
+
+`CERT` 第 10.3.2 节另一个主阶反演把平移胞内 50 个铰链按交换链式三角形的两个相继步长配对。每对取一个角亏的一阶变分并乘以 $\sin(\theta_h^0)$，其中四价代表有十五个（$\theta_h^0=\pi/2$），六价代表有十个（$\theta_h^0=\pi/3$）。对以三角形首顶点为原点的黎曼正规坐标二阶曲率微扰和常值非度量微扰，每对的两行相等。在复算所用的基下，有理 $25\times25$ 矩阵的行列式为 $-2{,}660{,}511{,}744$，可反求二十个曲率分量和五个非度量分量。[第 10.3.2 节](ch10-s03-finite-hinge-loads.md#sec-ch10-curved-5432-cubic) · [曲率反演复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-hinge-curvature-inverse.py)
+
 ### 10.2.1 守恒源极点、两螺旋度与十种时间切片的反射正性 {#sec-ch10-propagator-slices}
 
 精确展开中点傅里叶（Fourier）符号并作舒尔消元后，重非度量块仅从 $O(|k|^4)$ 起修正度量动能。施加四维规范固定函数 $F(h) = h k^\sharp - \tfrac{1}{2}k\operatorname{tr}_g(h)$ 并加入 $2\|F(h)\|_g^2/20$，二次型化为标准菲尔茨—泡利（Fierz–Pauli）张量 $k^2\bigl(h:h - \tfrac{1}{2}(\operatorname{tr}_g h)^2\bigr)/20$。由此得到任意有界守恒源 $(T, S)$ 的长波传播子首项（[守恒源长波核证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-conserved-source.py)）：

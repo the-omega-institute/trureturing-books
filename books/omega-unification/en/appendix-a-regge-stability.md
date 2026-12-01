@@ -113,6 +113,59 @@ omitting the last term for $D=0$, the rates lie in $[15/8,5]$ and $\|\xi\|_\inft
 
 Scale each of the six independent coefficients as $h^{11-n}$ times a free variable, where $n$ is the starting power. At any fixed six nodes, divide the six reading differences by $h^{11}$. At $h=0$ they extend analytically to an affine map. The linear part has columns given by the six divided differences of $s^n$, for $n=3,4,5,6,7,9$, times nonzero factors. Factoring a cube at each node leaves the powers $0,1,2,3,4,6$. The remainder of $x^6$ modulo the six-node polynomial has fifth-degree coefficient $\sum_{i=1}^6 s_i$. The divided-difference matrix is therefore invertible, including at repeated nodes. The implicit function theorem gives exact agreement in six readings, and the conditional masses tend to the strictly positive starting values as $h\to0$. Seven readings give the uniform bound for sufficiently small couplings. Six readings admit exact agreement within the same class. The calculation assumes the fixed shape marginal, equal coupling magnitudes with opposite signs, and rate gaps bounded on the $h^2$ scale. The full coupling window up to $10^{-3}$, comparisons with unequal magnitudes or rate marginals, and the connection to the radial power $1920$ and continuous shape law of the physical $4^4$ lattice remain open.
 
+## How much four-dimensional curvature do the triangular planes resolve? {#ou-regge-sectional-curvature-rank}
+
+Use the flat metric $g=I-\mathbf1\mathbf1^{\mathsf T}/5$, the four coordinate steps $v_1,\ldots,v_4$ and $v_5=-\sum_{i=1}^4v_i$. The three directed edges around a triangle in a chain simplex are the vector sums in a partition of the five steps into three nonempty blocks. Up to starting vertex and orientation, the block sizes $(1,1,3)$ give ten planes spanned by $a=v_i,b=v_j$. The sizes $(1,2,2)$ give fifteen planes spanned by $a=v_i,b=v_j+v_k$. Permutations of the generators act transitively within each class. Let $T_a f(x)=f(x+a)$ and $D_a=T_a-I$. Base the squared-length variation at the initial vertex, $h_a(x)=\delta\ell^2_{x,x+a}$, so $h_{-a}=T_{-a}h_a$. Each plane supplies a row
+
+$$
+L_{ab}h=D_aD_bh_{a+b}-D_{a+b}(D_bh_a+D_ah_b).
+$$
+
+`ARGUED` For a smooth metric perturbation $H$, substitute $h_a=H(a,a)$. The leading long-wave term is $2\partial_a\partial_b H(a,b)-\partial_b^2H(a,a)-\partial_a^2H(b,b)$. Use the curvature sign convention in which this equals $2R^{\rm lin}(a,b,a,b)$. The sectional reading $r_{ab}=R(a,b,a,b)$ weights the usual sectional curvature by the squared area of the parallelogram on the two generating edges.
+
+**Reconstructing the tensor.** Let $M$ take a four-dimensional algebraic curvature tensor to its vector of twenty-five sectional readings. Give $\Lambda^2$ the metric induced by $g$ and use the Hilbert–Schmidt norm for the curvature operator. With $w_e=a_e\wedge b_e$, the Gram matrix of the readings is $G=MM^*$ with entries $G_{ef}=\langle w_e,w_f\rangle^2$. The rank-one operator representing a reading satisfies the first Bianchi identity because $w_e$ is decomposable. `CERT` The separate orbits have ranks $10,15$. Restricted to the ten-dimensional space of Weyl tensors, the first orbit has rank $5$. For the two orbits together the positive eigenvalues of $G$ and their multiplicities are
+
+$$
+\tfrac{11}{5}\ (1),\quad\tfrac45\ (4),\quad\tfrac25\ (5),\quad
+\tfrac{29-\sqrt{241}}{50}\ (5),\quad\tfrac{29+\sqrt{241}}{50}\ (5).
+$$
+
+Thus $M$ is injective on the twenty-dimensional curvature space, and both orbits are needed when selecting whole orbits. With $G^+$ the Moore–Penrose inverse, the least-squares reconstruction from readings $r$ is $M^*G^+r$. An error $\delta r$ in those readings changes the reconstructed tensor by at most $\sqrt{50/(29-\sqrt{241})}\,\|\delta r\|_2$. [Frame and Gram spectrum `verify_sectional_frame()`](https://github.com/the-omega-institute/trureturing-experiments/blob/5a4aa724078399a2fc1cf5e9d345fea9443b021f/experiments/ch39-omega-research/replay/regge_sectional_curvature_frame.py#L38) · [Research notes on both plane orbits](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295665770)
+
+**Realizing the rows with four-dimensional deficits.** `CERT` For a hinge $h$ incident to a vertex $p$, let $\varepsilon_h$ be $2\pi$ minus the sum of its interior dihedral angles in the incident four-simplices. For each of the ten planes spanned by a pair of generators $a,b$, the nonlinear cross-kernel construction sums the raw deficits $\varepsilon_h$ of the hinges $h=(p,p+r,p+s)$ with $\det[a,b,r,s]\ne0$, weighting each of the 36 four-valent hinges by $1/6$ and each of the 18 six-valent hinges by $\sqrt3/9$. The derivative of each sum at the flat metric is $(L_{ab}h)(p-a-b)$. [First-orbit derivative `verify_hinge_rows()`](https://github.com/the-omega-institute/trureturing-experiments/blob/5a4aa724078399a2fc1cf5e9d345fea9443b021f/experiments/ch39-omega-research/replay/regge_ambient_hinge_action.py#L248) · [Construction notes](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058)
+
+For the second-orbit representative $a=v_1,b=v_2+v_3$, take the transverse hinges $h=(p,p+r,p+s)$ with $\det[a,b,r,s]\ne0$. The $16$ point symmetries preserving the plane partition these hinges into five orbits. The table gives the offsets $r,s$ for one representative per orbit. Each hinge in its orbit contributes $c\sin(\theta_h^0)\varepsilon_h$, with background dihedral angle $\theta_h^0$ equal to $\pi/2,\pi/3$ for valences four and six, respectively. `CERT` Matching $L_{ab}h$ based at $p-a-b$ in all $180$ edge coordinates uniquely determines the five coefficients in this table. Symmetry supplies the positive-weight construction for the other planes of this type. [Second-orbit coefficients `verify_mixed_hinge_planes()`](https://github.com/the-omega-institute/trureturing-experiments/blob/5a4aa724078399a2fc1cf5e9d345fea9443b021f/experiments/ch39-omega-research/replay/regge_sectional_curvature_frame.py#L112) · [Shared hinge-star routine `star()`](https://github.com/the-omega-institute/trureturing-experiments/blob/5a4aa724078399a2fc1cf5e9d345fea9443b021f/experiments/ch39-omega-research/replay/regge_ambient_hinge_action.py#L215)
+
+| $r$ | $s$ | Orbit size | Valence | $c$ |
+|---|---|---:|---:|---:|
+| $(-1,-1,-1,-1)$ | $(-1,-1,0,0)$ | 16 | 4 | $1/4$ |
+| $(-1,-1,-1,-1)$ | $(-1,-1,0,-1)$ | 16 | 6 | $1/6$ |
+| $(-1,-1,-1,-1)$ | $(0,-1,0,-1)$ | 16 | 4 | $1/8$ |
+| $(-1,-1,0,-1)$ | $(-1,-1,0,0)$ | 16 | 4 | $1/8$ |
+| $(-1,-1,-1,-1)$ | $(0,-1,0,0)$ | 8 | 6 | $1/3$ |
+
+**What can escape detection at fixed lattice momentum?** Put $z_i=e^{ik\cdot v_i}$, so $\prod_i z_i=1$. At a fixed character the input consists of fifteen unoriented squared-edge amplitudes. One can keep the individual deficits or combine them into the twenty-five sectional readings. `CERT` The two linear maps have the following ranks, up to permutation of the phases.
+
+| Five generator phases | Sectional rank | Rank of the 150 incident hinge deficits |
+|---|---:|---:|
+| All other nontrivial characters | 11 | 11 |
+| $(1,1,1,q,q^{-1})$, $q\ne1$ | 7 | 11 |
+| $(1,-1,-1,-1,-1)$ | 7 | 11 |
+| $(1,1,1,1,1)$ | 0 | 5 |
+
+The two exceptional nontrivial patterns give ten phase lines and five isolated points. To cover continuous momenta, label an oriented edge step by a nonempty proper subset $A$ and write $z_A=\prod_{i\in A}z_i$. The edge reversal convention gives $h_{A^c}=z_A^{-1}h_A$. When $z_A\ne1$, put $u_A=h_A/(z_A-1)$, giving $u_{A^c}=-u_A$. If all three phases in a partition $A,B,C$ differ from one, its row reduces to a nonzero multiple of $u_A+u_B+u_C$. If only $z_A=1$, the row tests just $h_A$. If all are one, the row vanishes. The rank therefore depends only on which singleton and pair products equal one. Classifying the five phases into $+1,-1$ and inverse pairs, then performing rational elimination for each realizable pattern with product one, gives the sectional ranks in the table.
+
+Moving vertices within a flat embedding leaves every deficit zero. At a nontrivial character pick a generator whose phase differs from one. Projections along nonneutral steps and along their pair sums with neutral steps recover the displacement vector, so vertex displacements span four directions. The ambient deficit rank is therefore at most eleven. Every sectional row is a combination of ambient rows, and the first class in the table already attains this upper bound. On an exceptional line, scale each deficit derivative by its $\sin(\theta_h^0)$. The matrix has an $11\times11$ minor equal to $2187(q-1)^{12}/(8192q^{10})$, nonzero along the entire line with $q=1$ removed. Rational elimination and permutation give rank eleven at the five isolated sign patterns, and rational elimination gives rank five at the trivial character. The ten constant metric variations preserve flatness and are independent because single and double steps distinguish symmetric bilinear forms. They therefore exhaust the ten-dimensional deficit kernel at the trivial character. [Character classification `classify()`](https://github.com/the-omega-institute/trureturing-experiments/blob/5a4aa724078399a2fc1cf5e9d345fea9443b021f/experiments/ch39-omega-research/replay/regge_hinge_character_ranks.py#L84) · [Ambient minor and special ranks `verify_ambient_minor()`](https://github.com/the-omega-institute/trureturing-experiments/blob/5a4aa724078399a2fc1cf5e9d345fea9443b021f/experiments/ch39-omega-research/replay/regge_hinge_character_ranks.py#L131) · [Shared hinge-star routine `star()`](https://github.com/the-omega-institute/trureturing-experiments/blob/5a4aa724078399a2fc1cf5e9d345fea9443b021f/experiments/ch39-omega-research/replay/regge_ambient_hinge_action.py#L215) · [Research notes on the rank argument](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295753456)
+
+`ARGUED` For a single smooth metric wave, integration along a background edge gives $h_a=s(k_a)H(a,a)$, where $k_a=k\cdot a$, $s(w)=(e^{iw}-1)/(iw)$ and $s(0)=1$. Substitution in the difference row relates the continuum curvature to the lattice measurements by
+
+$$
+L_{ab}h=s(k_a)s(k_b)s(k_a+k_b)
+\,[k_b^2H(a,a)+k_a^2H(b,b)-2k_ak_bH(a,b)].
+$$
+
+Near zero momentum all of these factors are nonzero. Dividing by their product gives $2R^{\rm lin}(a,b,a,b)$, so in the linearized model the continuum sectional reading is $r_{ab}=\frac{L_{ab}h}{2s(k_a)s(k_b)s(k_a+k_b)}$. The four extra blind directions on a small-momentum exceptional line thus occur in the general edge-length data. Whenever these factors are nonzero for all twenty-five planes (in particular near zero momentum), any nonzero linearized curvature of such a metric wave gives at least one nonzero sectional reading.
+
 ## Five-Variable Parameter-Rectangle Certificates, Exact Four-Graviton Einstein–Hilbert Vertex, Coordinate-Time Reduced Reflection Positivity, and $\alpha = 2$ Exclusion Neighborhoods {#regge-stability-rectangles}
 
 Upgrading Section 10.3.6 from isolated witnesses and three-point vertices to closed parameter rectangles, four-graviton interactions, Wick-rotated reflection positivity, and quantitative $\alpha = 2$ perturbation exclusions establishes four exact model-internal results (tracking issue `#2864`):
