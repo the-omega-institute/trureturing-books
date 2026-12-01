@@ -144,6 +144,14 @@ $$
 
 Indeed, the depth-$r$ cylinder $C_r(y)$ has length comparable to $\Lambda^{-r}$. Its tilted mass has logarithm $-r\log\Lambda+tS_r-r\psi(t)+O(1)$, so the almost-sure score limit and the two measure bounds give $\log\nu(C_r(y))=-rD\log\Lambda+o(r)$. To pass to balls, a ball of radius $\Lambda^{-r}$ meets at most a fixed number of neighboring cylinders. At a fixed depth the total mass of cells for which this neighborhood has more than $e^{\eta r}$ times the cell's mass is at most $C e^{-\eta r}$, by summing the neighboring masses. Borel–Cantelli applies for every positive rational $\eta$. A cylinder a fixed number of levels deeper fits inside the ball at $y$. These bounds prove the limit, since consecutive radii have fixed ratio. In particular the dimension of the measure equals the exponent counting the physical lengths, even though the prefactor varies. On common limiting root intervals, measures for distinct thresholds are mutually singular because $S_r/r$ tends to the corresponding distinct $x$; changing its incoming state of the same type and parity changes $S_r$ by a bounded amount. The normalized phase profile also has derivative $-D\sqrt{\log\Lambda}\,F(u)/u^{D+1}$ for Lebesgue-almost every $u$, since $F$ has singular distributional derivative.
 
+The same comparison gives all positive Rényi dimensions of the phase measure. Restrict $\nu$ to a complete cylinder inside $(18,64)$ and normalize its mass to one. For $p>0$, $p\ne1$, partition that interval into cells of size $\epsilon$. The limit of $\log\sum_J\nu(J)^p/[(p-1)\log\epsilon]$ exists and equals
+
+$$
+ D_p=1+\frac{p\psi(t)-\psi(pt)}{(p-1)\log\Lambda}.
+$$
+
+Indeed a depth-$r$ cylinder has mass within fixed factors of $\Lambda^{-r}e^{tS_r-r\psi(t)}$. Raising these masses to $p$ and summing over descendants gives a sum comparable to $\Lambda^{(1-p)r}e^{r[\psi(pt)-p\psi(t)]}$ by the partition estimate at tilt $pt$. A regular mesh of scale $\Lambda^{-r}$ and the depth-$r$ partition have bounded overlap with each other. Splitting a mass into a bounded number of pieces changes its power sum by a bounded factor, so both partitions give the same exponent. This comparison also covers intermediate scales. At $p=1$ the continuous limit is $D$. Strict convexity of $\psi$ and $t\ne0$ make $D_p$ strictly decreasing with $p$.
+
 **Moderate deviations of the physical midpoint entropy**. Equations (1), (4), (8) and (10) below refer to the [midpoint fluctuation formulas of Appendix O.2.7.2](ch39-s05-s08-s07-s02-midpoint-clt.md).
 
 Fix $0<\rho<1$ and sample $n$ uniformly from $[M,2M)\cap\mathbb Z$. Use the depth $K$ and the pressure $\psi$ of (8), with $\mu=\psi'(0)$ and $\sigma^2=\psi''(0)>0$. Let $x_K\to\mu$ with $\sqrt K\,|x_K-\mu|\to\infty$. For large $K$ there is a unique $t=t_K$ near zero satisfying $\psi'(t)=x_K$. Write $q=\operatorname{sgn}t$ and $I(x_K)=tx_K-\psi(t)$. Uniformly in the starting site $s$,
