@@ -538,7 +538,7 @@ $$
 
 在秩十四盲点，同平面内每次只读一个模。已知正范数时，任意两轴的共同法向给出读数相同的反向纯态。未知范数时，三个迹配对在四实维厄米空间内有非零核元。不定核元的正负谱部分各秩一，给出碰撞。半定核元的支撑中同一射线取两个范数也给出碰撞。四个正四面体方向的 $Q_j$ 张成该厄米空间，且和为 $2I$。各次读数保留互补块，交叉块经相加除以二恢复，故四次足够。
 
-**等范数的锐界（手工推导）。** 写 $m=\sum_j w_j$、$S=\sum_j w_jn_j$、$\Gamma=\sum_j w_jn_jn_j^{\mathsf T}$ 和 $\lambda=\lambda_{\min}(\Gamma)$。任一非零等范数外积差可缩放为 $X=uu^*-zz^*$，其中 $u,z$ 正交归一且 $\|X\|_{\mathrm F}^2=2$。对 $J\mathbb C^2$ 及其补空间分块，记 $X$ 的三块为 $A=aI+b\cdot\sigma,C,D$。记 $V=[u_{\mathrm{plane}},z_{\mathrm{plane}}]$、$H=V^*V$、$s=\operatorname{tr} H$、$d=2-s$、$e=\det(I-H)$，且 $VV^*=(s/2)I+\ell\cdot\sigma$。由 $0\preceq H\preceq I$，$e+a^2=d^2/4-|H_{12}|^2\le1$。取行列式及 $\operatorname{tr}(A VV^*)$ 得 $|b|^2=a^2+1-d+e$、$b\cdot\ell=as/2$、$|\ell|^2=d^2/4-e$，故 $|\ell-ab|^2=d^2/4-e-a^2(1-e-a^2)\le d^2/4$。
+**等范数的锐界（手工推导）。** 取有限组非负实权 $w_j\ge0$。写 $m=\sum_j w_j$、$S=\sum_j w_jn_j$、$\Gamma=\sum_j w_jn_jn_j^{\mathsf T}$ 和 $\lambda=\lambda_{\min}(\Gamma)$。任一非零等范数外积差可缩放为 $X=uu^*-zz^*$，其中 $u,z$ 正交归一且 $\|X\|_{\mathrm F}^2=2$。对 $J\mathbb C^2$ 及其补空间分块，记 $X$ 的三块为 $A=aI+b\cdot\sigma,C,D$。记 $V=[u_{\mathrm{plane}},z_{\mathrm{plane}}]$、$H=V^*V$、$s=\operatorname{tr} H$、$d=2-s$、$e=\det(I-H)$，且 $VV^*=(s/2)I+\ell\cdot\sigma$。由 $0\preceq H\preceq I$，$e+a^2=d^2/4-|H_{12}|^2\le1$。取行列式及 $\operatorname{tr}(A VV^*)$ 得 $|b|^2=a^2+1-d+e$、$b\cdot\ell=as/2$、$|\ell|^2=d^2/4-e$，故 $|\ell-ab|^2=d^2/4-e-a^2(1-e-a^2)\le d^2/4$。
 
 由 $X^2=uu^*+zz^*$ 可得 $CC^*=VV^*-A^2$ 和 $\|C\|_{\mathrm F}^2+\|D\|_{\mathrm F}^2=d$。每次压缩的平方范数是 $(a+n_j\cdot b)^2+2\operatorname{tr}(Q_jCC^*)+\|D\|_{\mathrm F}^2$。加权求和得
 
@@ -550,7 +550,7 @@ $$
 
 当 $S\ne0$，取 $h=S/|S|$。$h^\perp$ 上的平均 Rayleigh 商给出 $\lambda\le(m-h^{\mathsf T}\Gamma h)/2\le m-|S|$，末一步来自 $(1-c^2)/2\le1-c$ 对 $c=h\cdot n_j$ 成立。$S=0$ 时用 $\lambda\le m/3$。这就给出平方比下界 $\lambda/2$。在平面内取对应最弱本征轴的两相反布洛赫纯态即取等。权重均为一的三轴有 $\operatorname{tr}\Gamma=3$，故最大下界为 $1/2$，恰在正交时取得。例如 $(1,0,0),(0,1,0),(3/5,0,4/5)$ 给出最弱轴 $(1,0,-2)/\sqrt5$ 和锐下界 $1/5$。
 
-记 $d_\phi(x,y)=\min_{|\alpha|=1}\|x-\alpha y\|_2$。同范数 $r>0$ 的外积差满足 $\|xx^*-yy^*\|_{\mathrm F}^2=(r^2+|x^*y|)d_\phi(x,y)^2$。对齐投影向量的相位再拆外积，有 $\|P_j(xx^*-yy^*)P_j\|_{\mathrm F}\le 2r\,d_\phi(P_jx,P_jy)$。截断逆把振幅欧氏误差放大至多 $1/\beta$，逆控制为等距，故加权联合原读数距离至少为 $\beta\sqrt{\lambda/2}\,d_\phi(x,y)/2$。正交三轴下，若两组拟合各距同一记录至多 $\varepsilon$，其相位类距离至多 $4\sqrt2\varepsilon/\beta$。正交三轴的正下界也证明已知范数时三次足够。任意配权下，正向读数的 Lipschitz 常数至多为 $\sqrt m\|B\|$。这一误差保证要求标定各荷的二维酉控制与同次读数的跨荷相位。
+记 $d_\phi(x,y)=\min_{|\alpha|=1}\|x-\alpha y\|_2$。同范数 $r>0$ 的外积差满足 $\|xx^*-yy^*\|_{\mathrm F}^2=(r^2+|x^*y|)d_\phi(x,y)^2$。对齐投影向量的相位再拆外积，有 $\|P_j(xx^*-yy^*)P_j\|_{\mathrm F}\le 2r\,d_\phi(P_jx,P_jy)$。截断逆把振幅欧氏误差放大至多 $1/\beta$，逆控制为等距，故加权联合原读数距离至少为 $\beta\sqrt{\lambda/2}\,d_\phi(x,y)/2$。正交三轴下，若两组拟合各距同一记录至多 $\varepsilon$，其相位类距离至多 $4\sqrt2\varepsilon/\beta$。正交三轴的正下界也证明已知范数时三次足够。任意非负配权下，正向读数的 Lipschitz 常数至多为 $\sqrt m\|B\|$。这一误差保证要求标定各荷的二维酉控制与同次读数的跨荷相位。
 
 ### 四谱共同截止的两拍效率门槛 {#sec-ou-appa-gravity-clock-efficiency}
 
