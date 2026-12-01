@@ -98,6 +98,14 @@ $$
 $$
 The $\log2$ from $D(2\alpha)$ cancels the constant in $\log(1/\alpha)$. For a fixed height cutoff $|\Gamma|\le H$ of positive acceptance probability with fourth conditional moment $\mu_4$, the same calculation gives $16\mu_4t^{10}+O_H(t^{12})$ by Taylor expansion record by record. The trace of the relative three-dimensional rotation $R$ is $4W^2-1$. Thus $1-\operatorname{tr}R/3=(4/3)(1+W)(1-W)$, and the factor multiplying the lift deficit is uniformly $8/3+O(t^2)$ since $0\le1-W\le2u$. The choice of admitted zero heights therefore affects both measurements even though all the geometric routes are fixed.
 
+How much of that spectral effect follows from the single-loop distribution? Give $A$ and $B$ gains $\Gamma_1,\Gamma_2$ with the same centered Poisson marginal law and reuse the pair when reversing their order. Let $h=\alpha$, write $X_h(x)=1-\cos(hx)$ and retain $u=1-a^4$. The commutator calculation gives the mean lift deficit as $(u/2)\mathbb E[X_h(\Gamma_1)X_h(\Gamma_2)]$. Thus only the joint factor needs to be compared.
+
+`ARGUED` If the two ordinates have the same magnitude on every acquisition, the joint factor equals $2D(h)-D(2h)/2\sim D(h)$. Independent draws give $D(h)^2$ exactly. A third coupling pairs opposite quantiles of the magnitudes. Write $Q$ for the quantile function of $|\Gamma|$, take $V$ uniform on $(0,1)$ and use magnitudes $Q(V),Q(1-V)$ with independent fair signs drawn independently of $V$. Let $\gamma_1$ be the least positive ordinate. Its Poisson mass is positive. Fix $0<p<1/2$ smaller than that mass. On $0<V<p$ the first loss is exactly $X_h(\gamma_1)$. The integral of the second loss on that interval is $D(h)+O(h^2)$ because the omitted quantiles are bounded by $Q(1-p)$. The interval $1-p<V<1$ contributes the same amount to the product. On the middle interval both magnitudes are bounded, giving an integrated product $O(h^4)$. Consequently the joint factor under this coupling is
+$$
+2X_h(\gamma_1)D(h)+O(h^4)\sim\gamma_1^2 h^2D(h).
+$$
+Since $D(h)\sim Ch\log(1/h)$, these three choices give successively smaller order responses with identical individual gain laws. If the apparatus shares the ordinate with probability $\rho$ and draws independently otherwise, its joint factor divided by $D(h)^2$ tends to $1+c$ whenever $\rho/D(h)\to c<\infty$. Writing $J(h)=2D(h)-D(2h)/2$, the two contributions have equal weight at $\rho_*(h)=D(h)^2/[J(h)+D(h)^2]\sim D(h)$.
+
 ### Can a single gain distinguish all zero ordinates? {#ou-cayley-full-spectrum-gain}
 
 `ARGUED` Let $S$ contain the signed principal half-angles $\pm\arctan(1/(2\gamma))$ for all distinct positive zero ordinates $\gamma$, together with their unique accumulation point $0$. Including $0$ allows comparison with the limiting readings of arbitrarily high zeros. For $0<t<1$, the exact real reading $X+tY$ distinguishes every ordered pair in $S^2$ except at the following gains:
