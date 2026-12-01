@@ -305,6 +305,35 @@ Expansion gives unit norm and $wz=xy$. Since $XY=c<1$ and $X\ne Y$, the overlaps
 
 The three preparations use the same spectral clock and give three distinct lags. The Landau arithmetic weight in the zero cosine sum is $\Lambda(Q)/\sqrt Q$. The lag $\log16$ gives the prime-power weight $(\log2)/4$, whereas $\log23$ gives $(\log23)/\sqrt{23}$.
 
+### Can the same exact lag occur for infinitely many rational preparations? {#square-ou-rational-clock-doubling}
+
+`ARGUED` Keep $c=(Q-1)/(Q+1)$ and a positive slope $X$ satisfying the [two-square test](#square-ou-rational-clock-ratios). Write $x=X^2$, $D=2X\sqrt{x+1}\sqrt{x+c^2}$ and form
+$$
+X'=\frac{|x^2-c^2|}{D}.
+$$
+For $x\ne c$ this gives another positive rational slope with both required squares, since
+$$
+(x^2-c^2)^2+D^2=(x^2+2x+c^2)^2,\qquad
+(x^2-c^2)^2+c^2D^2=(x^2+2c^2x+c^2)^2 .
+$$
+The update is also the square root of the doubled point's first coordinate on $y^2=x(x+1)(x+c^2)$. The two displayed identities verify the square conditions directly.
+
+Let $v_2$ denote the exponent of $2$ in a nonzero rational number, and assume $s=v_2(X)<\min(0,v_2(c))$. Then $\sqrt{x+1}$ and $\sqrt{x+c^2}$ both have valuation $s$. The numerator has valuation $4s$ because $4s<2v_2(c)$, while $v_2(D)=1+3s$. Thus $v_2(X')=s-1$. Iterating gives infinitely many distinct positive slopes, always with $X^2\ne c$. The companion $c/X$ has positive valuation, so interchanging the two slopes cannot identify two iterates. The overlaps are distinct as well. The smaller one obeys
+$$
+a^2=\frac{(1-c)^2}{1+c^2+X^2+c^2/X^2},\qquad b=Qa.
+$$
+Equal values of $a$ force the same unordered pair $\{X,c/X\}$. Each iterate therefore gives a different pair of positive leg angles at the same lag $\log Q$. The adjustable input is the rational preparation spinor. The two conjugation words and the clock gain stay fixed.
+
+`CERT` Choosing the indicated order of the slopes from the preceding table gives the following updates.
+
+| $Q$ | Initial $X$ | $v_2(X)$ | Next $X'$ |
+|---:|---:|---:|---:|
+| $13$ | $45/28$ | $-2$ | $405449/756840$ |
+| $16$ | $495/952$ | $-3$ | $2575337119/4382217840$ |
+| $23$ | $105/208$ | $-4$ | $13061332951/19937604960$ |
+
+Here $v_2(c)$ is respectively $1,0,-2$, so all three rows generate infinite families. For the next preparation in the $Q=13$ row the overlaps are $43837145880/656830623601$ and $569882896440/656830623601$. Their ratio is exactly $13$.
+
 ## D.6.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
 
 `ARGUED` What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus
