@@ -23,7 +23,7 @@ $$
 \end{aligned}
 $$
 
-In Lean, unfolding `Qform` and `eisNorm` followed by `ring` verifies the identity directly. The full proof is checked by the Lean kernel.
+The frozen proof uses a polynomial certificate over the integer ring to verify that the two expansions agree. The full proof is checked by the Lean kernel.
 :::
 
 Why does the integer shear $\begin{pmatrix} 1 & -(t+1) \\ 0 & 1 \end{pmatrix} \in \mathrm{SL}_2(\mathbb{Z})$ collapse $\operatorname{Qform}(t, P, Q)$ back to $x^2 + xy + y^2$ for every $t \in \mathbb{Z}$? Because its discriminant $\Delta = b^2 - 4ac$ is locked identically at $-3$, independent of $t$.
@@ -47,17 +47,17 @@ Expanding $(2t + 1)^2 - 4(t^2 + t + 1) = (4t^2 + 4t + 1) - (4t^2 + 4t + 4)$ canc
 Because the shear map $(P, Q) \mapsto (P - (t+1)Q, Q)$ is a bijection on $\mathbb{Z} \times \mathbb{Z}$ with explicit integer inverse $(x, y) \mapsto (x + (t+1)y, y)$, the set of integers represented by $\operatorname{Qform}(t, \cdot, \cdot)$ is independent of $t$ and coincides with the set of Eisenstein/Löschian norms.
 
 ::: {.corollary #cor-qform-range-eq-eisnorm title="Range Invariance: Every Crossing Form Represents Exactly the Eisenstein Norms" lean="D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_range_eq_eisNorm"}
-For every integer $t \in \mathbb{Z}$, the range (`Set.range`) of $(P, Q) \mapsto \operatorname{Qform}(t, P, Q)$ on $\mathbb{Z} \times \mathbb{Z}$ equals the range of $(x, y) \mapsto \operatorname{eisNorm}(x, y)$:
+For every pair of integers $t,n$, the two forms represent $n$ under the following equivalent conditions.
 
 $$
-\operatorname{ Set.range }\bigl(\lambda p : \mathbb{Z} \times \mathbb{Z} \Rightarrow \operatorname{Qform}(t, p.1, p.2)\bigr)
-\;=\;
-\operatorname{ Set.range }\bigl(\lambda p : \mathbb{Z} \times \mathbb{Z} \Rightarrow \operatorname{eisNorm}(p.1, p.2)\bigr).
+\bigl(\exists\,P,Q\in\mathbb Z,\ \operatorname{Qform}(t,P,Q)=n\bigr)
+\quad\Longleftrightarrow\quad
+\bigl(\exists\,x,y\in\mathbb Z,\ \operatorname{eisNorm}(x,y)=n\bigr).
 $$
 :::
 
 ::: proof
-By set extensionality: ($\subseteq$) if $n = \operatorname{Qform}(t, P, Q)$, then [@thm-qform-eq-eisnorm] gives $n = \operatorname{eisNorm}(P - (t+1)Q, Q)$ in the right-hand range; ($\supseteq$) if $n = \operatorname{eisNorm}(x, y)$, evaluating $\operatorname{Qform}(t, x + (t+1)y, y)$ via [@thm-qform-eq-eisnorm] and cancelling $(x + (t+1)y) - (t+1)y = x$ yields $\operatorname{eisNorm}(x, y) = n$. The full proof is checked by the Lean kernel.
+Given a witness $(P,Q)$ for $n$, the shear sends it to $(P-(t+1)Q,Q)$. Its Eisenstein norm is $n$ by [@thm-qform-eq-eisnorm]. Conversely, given $\operatorname{eisNorm}(x,y)=n$, take $(P,Q)=(x+(t+1)y,y)$. The first coordinate of its shear reduces to $x$, so the same identity gives $\operatorname{Qform}(t,P,Q)=n$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.viz src="norm-lattice" preset="range" height="500"}

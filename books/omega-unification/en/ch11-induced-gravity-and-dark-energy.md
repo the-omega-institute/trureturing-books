@@ -25,6 +25,10 @@ $$
 
 :::
 
+::: {.viz src="curvature-and-vacuum" preset="vacuum-stencil" height="500"}
+Set $D=1$ and vary the dimensionless heat time $at$. Compare the four signed heat-trace terms with their sum, $-(1-e^{-at})^3$. [Watch the chapter film](ch11-04-gravity-balance-sheet.md#watch-four-layer-vacuum).
+:::
+
 Chapter 5 fixes the charged matter and heavy vector masses in the parent spectrum. Applying the kernels above tests Newton calibration, the curvature target, and stability under cutoff changes. The [parent-spectrum case study](ch11-parent-spectrum-calibration.md) gives the spectral counts and mass constructions.
 
 Applying [@def-ou-ch11-four-layer-vacuum] directly to the **visible heavy spectrum** established in Volume II immediately reveals a massive mismatch. At the electroweak-symmetric origin, the massless Standard Model layer carries net polarization $24 + 4 - 90 = -62$, joined by 16 heavy Dirac multiplets in each of the five gauge-charge sectors (pure Dirac per-level weights $-24, -12, -12, -8, -4$ for charges $1, 4, 2, 3, 6$; combining the charge-$3$ Dirac doublet with the $16$ equal-mass heavy complex scalar doublets of $+4$ gives the merged charge-$3$ threshold weight $-4$, while the $19$-doublet variant adds $3$ further scalar doublets), and 18 neutral heavy vector layers (each carrying 12 massive Proca vectors, net $+36$; totaling $1{,}790$ visible real polarizations and signed $g = -310$ in the $16$-doublet baseline), with center-odd masses $\kappa h$ and center-even masses $R\kappa h$.
@@ -38,11 +42,7 @@ Ordering all masses from lightest to heaviest makes the physical obstruction tra
 | $R \ge 16$ | $16$ | $62$ | $0.0118037$ |
 | $R \ge 16$ | $19$ | $50$ | $0.0091134$ |
 
-In particular, for the three-generation gauge-crossing benchmark ($16$ heavy scalars, $R = 32$, chord $d = 724$, $\kappa = \bar{M}_P/724^2$), every dual-clock phase and cutoff with $G > 0$ enforces **$\Lambda G > 0.01180$**—at least 119 orders of magnitude above $10^{-122}$! Enclosing the unique maximum of $K/(R\kappa)^2$ along the cutoff axis further proves
-
-$$
-\frac{G^{-1}}{M_P^2} < 6.688\times 10^{-6} \quad (< 7.369\times 10^{-6} \text{ for } 19 \text{ heavy scalars}),
-$$
+In particular, for the three-generation gauge-crossing benchmark ($16$ heavy scalars, $R = 32$, chord $d = 724$, $\kappa = \bar{M}_P/724^2$), every dual-clock phase and cutoff with $G > 0$ enforces **$\Lambda G > 0.01180$**—at least 119 orders of magnitude above $10^{-122}$! Enclosing the unique maximum of $K/(R\kappa)^2$ along the cutoff axis further proves $\frac{G^{-1}}{M_P^2} < 6.688\times 10^{-6} \quad (< 7.369\times 10^{-6} \text{ for } 19 \text{ heavy scalars})$,
 
 less than $6.69\,\mathrm{ppm}$ of the observed squared Planck mass $M_P^2$! (For comparison, the earlier vector-like two-tier crossing spectrum yields an induced inverse Newton constant below $1.591\times 10^{-11}$ of observed.)
 

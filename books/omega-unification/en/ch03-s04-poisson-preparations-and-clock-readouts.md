@@ -1,4 +1,4 @@
-# 3.4.1.1 Poisson Preparations and Clock Readouts
+# C.7 Poisson Preparations and Clock Readouts
 
 Write $\gamma_n$ for the height of the $n$th positive zeta zero, counted with multiplicity. The starting point is the finite window around $\gamma_{11431}$ in [§3.4](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4). Here the preparation draws from the full spectrum of signed zero ordinates. At a chosen center it uses the normalized Poisson weights below. For several centers, first draw the center, then draw the signed ordinate conditional on it. Flavor probabilities and clock intensities are averaged over that same draw.
 
@@ -147,6 +147,12 @@ Return to the [octant routes](#ou-octant-orthogonal-routes) on the unit two-sphe
 
 Among the $24$ orientation-preserving rotations of the coordinate axes, $8$ preserve this equivalence for all inputs and $16$ separate the routes. For each of the latter rotations the two readings on the accepted-record octant probe differ by $\pm\sin\phi$. The mean squared difference on the accepted signed-zero records is again between $0.50399$ and $0.50401$. The counting and gluing criterion are exact geometry. The average uses the conditional clock law. A path equivalence used to compose physical operations needs a specified set of observable quantities and allowed subsequent operations.
 
+<a id="ou-rational-quarter-turn-parity"></a>
+
+`ARGUED` Allow each beat to use any unit axis with rational components in a fixed oriented orthonormal basis. A single oriented probe can still miss a beat. A turn about $e_3$ sends $e_1$ to $e_2$, and a second turn about $e_2$ leaves that probe at $e_2$. Read two nonparallel oriented probes from the same initial frame and the rotation must also carry their cross product to the final cross product. The three vectors span space. Express both the initial and final orthonormal frames as column matrices $F_0,F$ in the prescribed coordinates. The two probes then determine the active rotation $R=FF_0^{\mathsf T}$. Write $Q_u=(1,u)$ for one beat. On the rational quaternion rays used in the AXIOM-Ω model, representatives of the same conjugation differ by a nonzero rational factor. Clearing denominators extends multiplicativity of the squared norm $N$ to these rational representatives. Each beat has $N(Q_u)=2$. The ray for an $\ell$-beat word therefore has square class $[2^\ell]$, where $[s]$ denotes a positive rational number $s$ modulo rational squares. [The rational ray model in Omega Math, §3.2](https://github.com/the-omega-institute/trureturing-books/blob/bcb437580689d072cc3121685f53286e0961d750/books/omega-math/en/ch03-canonical-ternion-manifold.md#sec-ch03-canonical-ternions) · [Rational adjoint action in §5.3](https://github.com/the-omega-institute/trureturing-books/blob/bcb437580689d072cc3121685f53286e0961d750/books/omega-math/en/ch05-rational-cayley-rotations.md#def-ch05-rational-adjoint) · [Squared norm multiplicativity for integer quaternions](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul)
+
+Read $1+\operatorname{tr} R$ and $1+2R_{jj}-\operatorname{tr} R$ for $j=1,2,3$. These are $4w^2/N(q),4x^2/N(q),4y^2/N(q),4z^2/N(q)$ in order, where $q=(w,x,y,z)$ represents $R$. All four are nonnegative and sum to four. Any nonzero entry has class $1$ for even or $2$ for odd. Turning once about each of $k,i,k$ in that order gives the half-turn ray $(0,1,0,1)$, whose vector entries report odd parity. A rational oriented orthonormal change of basis preserves the class. An instrument reporting in real coordinates needs a known calibration back to the prescribed coordinates, since parity cannot be read from the real conjugacy class alone. Approximate the exact real axes above by rational unit axes and the frame angle between two beats and one can tend to zero. A finite denominator bound gives a positive gap for this comparison. [Published derivation of the exact readings](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301604663) · [Denominator bounds and a hand calculation](appendix-a-native-frame-return-tests.md#ou-app-native-rational-quarter-turn-resolution)
+
 Can the one-arc and two-arc transports be identified for every observer while allowing arbitrary concatenations? Suppose an invariant of the full rotation group respects multiplication and identifies both routes in the octant. It sends their relative quarter turn to the identity and hence does the same to quarter turns about every axis. This forces the invariant to be constant on $SO(3)$. Indeed, let $H(n)$ be the quarter turn about the unit axis $n$. A quaternion lift of $H(n)H(m)^{-1}$ has scalar part $(1+n\cdot m)/2$. For any desired rotation angle $\alpha\in[0,\pi]$, choose $n\cdot m=2\cos(\alpha/2)-1$. Simultaneously rotating $n$ and $m$ gives the required rotation axis. Thus two such factors suffice for every rotation.
 
 There is a quantitative version for a multiplicative invariant taking values in a group with a bi-invariant distance. If the image of each relative quarter turn has distance at most $\varepsilon$ from the identity, the image of every rotation has distance at most $2\varepsilon$ from it. The factor $2$ is attained for the identity map and the ordinary rotation-angle distance by a half turn. This conclusion concerns invariants of the rotation alone. An observable that remembers the endpoints or the observer axis carries further data, as in the preceding axial readout.
@@ -280,6 +286,48 @@ A finite arc also selects a range of zero heights. On the S curve in §38.18 of 
 
 `ARGUED` For the full four-center Poisson clock, put $J_0=\int_0^\infty G_\beta(x)\,dx/x^2$ and $J_1=\int_0^\infty G_\beta(x)\log(x/(2\pi))\,dx/x^2$. The paired zero density above gives $\mathbb E G_\beta(t|\Gamma|)=(At/\pi)[J_0\log(1/t)+J_1]+O_\beta(t^2\log(1/t))$. Only the interval $\min(\beta,\pi-\beta)\le x\le\pi+\beta$ contributes. Exactly one starting distance cancels the logarithmic term. For $\beta\le\pi/2$ the inward start always gives an angular deviation at most as large as the outward start's, so $J_0>0$. Beyond the halfway point, moving the start farther out strictly decreases the positive contribution from crossing the junction and increases the magnitude of the negative contribution from the outward route stopping early. They cancel at $\beta/\pi\approx0.58922149$. Here $G_\beta$ changes sign from negative to positive at $3\beta-\pi$. Using $\log(x/(3\beta-\pi))$ in $J_1$ leaves its value unchanged and gives a nonnegative integrand that is positive on an interval. The mean readings therefore still distinguish the two starts at linear order. [Integral derivation, uniqueness and interval check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7271483542)
 
+At the native right corner built from the gates in §38.18, the direct arc and the two orthogonal legs have equal accumulated clock time. What can a third observation at their junction measure? In the following instrument model, all three exposures share one signed zero ordinate $\Gamma$ from the Poisson preparation above, using the book's frozen classical RH input. Put $Z_t=e^{it\Gamma}$ with real inner product $\langle X,Y\rangle=\Re\mathbb E(\bar X Y)$. The comparison $(1+\Re F(t-s))/2$ is nonnegative, invariant under a common time shift and positive semidefinite. Indeed it is the Gram kernel of $(1,Z_t)/\sqrt2$. This realizes the Gram positivity clause of Law II of AXIOM-Ω for these readings.
+
+`MODEL` Take readings at $0,hu,h(u+v)$ with $u,v>0$ fixed and $h\downarrow0$. Equal native legs correspond to $u=v=1$ and $h$ equal to the calibrated phase gain times one leg's clock duration. Let $\rho$ be the cosine between $Z_{hu}-Z_0$ and $Z_{h(u+v)}-Z_{hu}$. Polarization gives
+$$
+\rho=\frac{D(h(u+v))-D(hu)-D(hv)}{2\sqrt{D(hu)D(hv)}} .
+$$
+The shared terminal reading can therefore be supplemented by a test using the intermediate exposure. With $L=\log(1/h)$, the full paired spectrum gives
+$$
+L\rho\longrightarrow-\frac{(u+v)\log(u+v)-u\log u-v\log v}{2\sqrt{uv}} .
+$$
+`ARGUED` Substituting the short-delay expansion cancels both the $hL$ term and the term proportional to $Bh$. The numerator is negative for small $h$ since $(u+v)\log(u+v)-u\log u-v\log v>0$. For equal legs the increments approach a right angle from the obtuse side, with $L\rho\to-\log2$.
+
+At a fixed accepted bandwidth with conditional moments $\mu_j=\mathbb E[\Gamma^j\mid |\Gamma|\le H]$ and $\mu_2>0$, the same readings approach the same direction. Expanding $D_H(x)=\mu_2x^2/2-\mu_4x^4/24+O(x^6)$ in the ratio gives
+$$
+1-\rho_H=\frac{\mu_4}{8\mu_2}(u+v)^2h^2+O(h^4).
+$$
+More generally set $Y_t=Z_{ht}-Z_0$. For any finite selection of signed $s,t$, the full Gram entries $\langle Y_s,Y_t\rangle/[A hL]$ tend to $(|s|+|t|-|s-t|)/2$. At fixed bandwidth the entries divided by $\mu_2h^2$ tend to $st$. Both limits follow from $D(hs)+D(ht)-D(h(t-s))$. These are second moments of a specified detector. Any identification with physical transport requires a measurement law for the common ordinate.
+
+Can repeated acquisitions resolve the obtuse angle? In each acquisition, keep the common ordinate for all three readings at $0,h,2h$. Draw an independent ordinate for each of $m$ acquisitions. Set $c=\cos(h\Gamma)$, $X=1-c$ and $Y=2c(1-c)$. Then the empirical cosine is $\bar Y/(2\bar X)$ whenever $\bar X>0$, where bars denote sample means. If the same finite set of ordinates is reused as $h\downarrow0$, this empirical cosine tends to $1$ almost surely. Indeed it is a weighted average of the finitely many $c$ with weights $1-c$ and every sampled nonzero ordinate eventually has $1-c>0$.
+
+`ARGUED` The full-population cosine approaches zero from below. To measure its sign, let $m=m(h)$ and set $C=A/2$, $L=\log(1/h)$. The short-delay cusp and the cosine product formula give
+$$
+\begin{aligned}
+\mathbb E X&=D(h)\sim ChL,& \mathbb E Y&=D(2h)-2D(h)\sim-2Ch\log2,\\
+\mathbb E X^2&=2D(h)-D(2h)/2,&
+\mathbb E Y^2&=6D(h)-4D(2h)+2D(3h)-D(4h)/2.
+\end{aligned}
+$$
+The variances of $X,Y$ are consequently asymptotic to $ChL$ and $2ChL$. The relative mean-square error of $\bar X$ tends to zero exactly when $mhL\to\infty$. For $\bar Y$ the criterion is $mh/L\to\infty$. The acquisition scales therefore differ by a factor of order $L^2$.
+
+When $mhL\to\infty$ and $mh/L\to\kappa\in[0,\infty)$, the probability that the sample gives a negative numerator tends to $\Phi(\sqrt{2C\kappa}\,\log2)$, where $\Phi$ is the standard normal distribution function. The centered summands $Y-\mathbb EY$ are bounded, so the diverging total variance $m\operatorname{Var}Y$ gives the triangular-array central limit theorem. At $mh/L\to\infty$ the probability tends to one by Chebyshev's inequality. Thus recording more points in one fixed set of smooth phase trajectories and independently preparing more spectral records have different effects on the measured angle.
+
+What does the same three-exposure instrument report at the acquisition scale $mh\log(1/h)\to\tau\in(0,\infty)$? With independent records and a common ordinate within each record, the sample cosine has a random limit. Take a Poisson point process of jump sizes $w\in(0,2)$ with intensity
+$$
+\nu_\tau(dw)=\frac{C\tau}{\pi w\sqrt{w(2-w)}}\,dw,\qquad C=A/2 .
+$$
+Writing $S_j=\sum w^j$, the limiting cosine is $R_\tau=1-S_2/S_1$. The process has infinitely many small jumps and $0<S_1<\infty$ almost surely. Both acute and obtuse readings have positive probability.
+
+`ARGUED` The paired-zero tail gives $\Pr(|\Gamma|>x)\sim(2C/\pi)\log(x)/x$. Hence for $y=h|\Gamma|$ the expected number of the $m$ records in $(a,b]$ tends to $(2C\tau/\pi)(1/a-1/b)$ for $0<a<b$. The multinomial law gives independent Poisson limits on disjoint intervals. Records with $y>R$ occur with limiting probability at most $2C\tau/(\pi R)$. For $y<\varepsilon$, partial integration of the tail against $y^2$ bounds the limiting expected sum of $1-\cos y$ by $O_\tau(\varepsilon)$. These estimates also control squared jumps since $0\le w=1-\cos y\le2$. To push the intensity through this map, put $\theta=\arccos(1-w)$. The positive preimages have reciprocal squares summing to $\sum_{k\in\mathbb Z}(2\pi k+\theta)^{-2}=1/(2w)$, and $|dw/dy|=\sqrt{w(2-w)}$. Applying the empirical ratio to the limiting sums gives the stated law.
+
+To obtain either sign, require exactly one jump in a small interval on the chosen side of $1$, away from $0$ and $2$, and no other jumps above $\delta$. This event has positive probability. Independently the total of the smaller jumps can be made small with positive probability since its expectation vanishes with $\delta$. As $\tau\downarrow0$, the largest jump tends to zero in probability, so $S_2/S_1\le\max w$ gives $R_\tau\to1$. In the opposite limit $\sqrt{2C\tau}\,R_\tau$ converges in law to a standard normal. Indeed $S_1/(C\tau)\to1$ in probability, and the centered Poisson sum $2(S_1-S_2)$ has variance $2C\tau$. Its jumps are bounded, so expansion of its characteristic exponent gives the normal limit. These limits quantify the variability of the readout across independently prepared experiments.
+
 Can a detector with a finite range of zero heights resolve this cusp at short delays? Keep records with $|\Gamma|\le H$ from the same Poisson mixture and renormalize. Let the actual delay be $tU$, where the rate $U$ has a fixed law independent of the ordinate, $0<m\le U\le M$, and $\mathbb E U=1$. Write $D_H^U(t)=\mathbb E[1-\cos(tU\Gamma)\mid |\Gamma|\le H]$. At fixed $H$ of positive acceptance probability the first term is $t^2\mathbb E[U^2]\mathbb E[\Gamma^2\mid |\Gamma|\le H]/2$. If $t\to0$ and $H|t|\to\lambda\in(0,\infty)$, the leading coefficient depends on the observable frequency range,
 
 $$
@@ -291,6 +339,20 @@ $$
 `ARGUED` Condition on $U=v$. The paired kernel has leading tail $2A/\gamma^2$. Replace the positive zero count by the smooth density above and put $y=|t|v\gamma$. The integral multiplying $\log(1/|t|)$ now ends at a point tending to $\lambda v$. Integration by parts of the counting error adds a cutoff term of order $O(H^{-2}\log H)$ to the interior remainder. These estimates are uniform for $m\le v\le M$, and the acceptance probability tends to $1$. When $H|t|\to\infty$, the omitted mass is $O(\log H/H)$, so the full cusp coefficient $A/2$ is recovered. For the full spectrum the loss differs from that of a constant unit rate by $-(A/2)|t|\mathbb E[U\log U]+o(|t|)$, by averaging the short-delay expansion above over $v$.
 
 `CERT` Take equiprobable rates $U=3/4,5/4$. Relative to the constant rate $U=1$, the normalized coefficient increases by between $0.01984$ and $0.01985$ at $\lambda=\pi/2$ and decreases by between $0.01785$ and $0.01786$ at $\lambda=3\pi/2$. The direction of each change also follows from curvature. The second derivative of $vK(\lambda v)$ equals $2\sin(\lambda v)/(\pi v)$, positive throughout the rate interval in the first experiment and negative throughout it in the second.
+
+How wide must the detector band be to resolve the obtuse angle found by reading two equal legs? Use the shared-ordinate model at $0,h,2h$, put $C=A/2$ and write $L=\log(1/h)$. The adjacent-increment cosine is $\rho_H=D_H(2h)/(2D_H(h))-1$. The cutoff formula above at unit rate gives $\rho_H\to K(2\lambda)/K(\lambda)-1>0$ when $Hh\to\lambda\in(0,\infty)$. The inequality follows because the integrand defining $K$ is nonnegative and positive except at isolated points.
+
+`ARGUED` A larger cutoff resolves the sign change. For $Hh/L\to\kappa\in(0,\infty)$,
+$$
+L\rho_H\longrightarrow-\log 2+\frac1{\pi\kappa}.
+$$
+Hence the two increments eventually make an acute angle for $\kappa<1/(\pi\log2)$ and an obtuse angle for $\kappa>1/(\pi\log2)$. To see the coefficient, use the unnormalized accepted measure in the ratio, since its total mass cancels. The full numerator $D(2h)-2D(h)$ is $-2Ch\log2+O(h^2L^2)$. Removing the rejected ordinates adds their mass $P_H$ plus a linear combination of their first two cosine integrals. Summing the paired tail against the positive zero count gives
+$$
+P_H=\frac{2C}{\pi H}[\log H+O(1)] .
+$$
+For $j=1,2$, the smooth tail integral with factor $\cos(jh x)$ is $O(\log H/(hH^2))$ by integration by parts. Using the $O(\log x)$ zero-count discrepancy against the differentiated kernel adds $O(\log H/H^2+h\log H/H)$. Both estimates apply with either convention at the cutoff. On the stated scale the combined oscillatory error is $O(h/L)$ and the unnormalized denominator is $2ChL+O(h)$. This proves the limit.
+
+At the exact choice $Hh=L/(\pi\log2)$ the leading coefficients cancel. Keeping $\log H=L+\log L-\log(\pi\log2)$ in the rejected mass then gives $L^2\rho_H/\log L\to\log2$. Thus the critical setting is eventually acute. The acquisition time and the terminal phase law before filtering are common to these comparisons. The angle measures the effect of admitting different zero heights.
 
 How many cutoff settings determine the clock-rate distribution? An exact scan of $C(\lambda)=\mathbb E[UK(\lambda U)]$ on any open interval gives the cosine transform of the rate through its derivative and hence identifies the bounded positive rate law. At any finite set of prescribed cutoffs, distinct mean-one rate laws can still agree. [Inverse calculation and four-rate example](appendix-c.md#sec-ou-cutoff-rate-inversion)
 
@@ -517,6 +579,12 @@ $$
 $$
 If $\rho$ is a nontrivial zero of $\zeta$, classical RH gives $u=0$. Perturbing $u$ at fixed height tests the error propagation of the chart. At a fixed nonzero height and $0\le\sigma\le1$, the derivative is $\pi(b-u^2)/(b+u^2)^2$. It ranges from $\pi\gamma^2/(\gamma^2+1/2)^2$ at the strip edges to $\pi/(\gamma^2+1/4)$ at the midpoint. Inverting near the midpoint therefore amplifies angular error by a first-order factor of $(\gamma^2+1/4)/\pi$.
 
+`MODEL` How much of this displacement survives in two endpoint frames of the outer semicircle? Write $c=(1-R^2)/(1+R^2)=u/(b+u^2)$ and observe two directed axes through fixed unknown left and right frames. `ARGUED` Put $\lambda=R^2/(1+R^2)$. After a planar angle $\phi$ from departure, the horizontal spinor is $q_R(\phi)=(e^{i\lambda\phi}-jR e^{-i(1-\lambda)\phi})/\sqrt{1+R^2}$. The real inner product of the endpoint spinors is $c\sin(\pi c/2)$, so their principal attitude angle falls short of a half turn by $\Delta=2\arcsin[c\sin(\pi c/2)]$. Frozen RH gives a half turn at every actual nontrivial zero. At nearby calibration points, $\Delta=\pi c^2+O(c^4)$. The entire movies at radii $R$ and $1/R$ satisfy $q_{1/R}(\phi)=i q_R(\phi) k$. Those fixed half turns permute the native left and right trigrams, so a hidden gate can absorb the reflection. The endpoint angle determines $|c|$ uniquely. [Horizontal lift, reciprocal-radius registration and endpoint error](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299048306)
+
+`ARGUED` Add a frame at half the elapsed time and compute the two successive attitude increments $U=F_0^{-1}F_m$ and $V=F_m^{-1}F_1$. Their discrepancy $U^{-1}V$ has principal angle $4\arcsin(\sqrt{(1-c^2)/2}\,|\sin(\pi c/4)|)$, with leading term $\pi|c|/\sqrt2$ near the critical line. Compare the calibrated outer arc at radius $R$ with the unit-radius outer arc $R=1$. Allow each interpretation any fixed pair of left and right frames. The two endpoint images first admit a common report at per-frame angular error $\Delta/4$. With all three raw images the sharp threshold near the line is $\pi|c|/[4(1+\sqrt2)]+o(|c|)$. `CERT` At the calibration point $u=1/4,\ \gamma=14$, the two-frame threshold is about $1.27372\times10^{-6}$ radians and the three-frame threshold about $4.14292\times10^{-4}$ radians. The extra reading resolves a smaller displacement magnitude. The same pair of half turns still identifies its two signs. [Optimal three-frame registration and raw angular error](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299082748)
+
+`CERT` Would recording the entire outer arc at these same two radii, $R$ and $1$, raise this threshold? Measure each frame by its principal angular error, synchronize the two movies by arc progress, and keep each pair of reference frames fixed throughout. For every $|c|\le1/256$, the continuous movie and the three timed exposures have exactly the same common-report threshold. The optimal three-frame registration meets its error bound at every intermediate time. After dividing the difference of the two unit spinors by $c$, six time intervals suffice to verify the whole nonzero parameter range at once. This covers the strip $|u|\le1/2,\ \gamma^2\ge255/2$, since $|c|\le1/(2\gamma^2+1)$ there. At $c=0$ the two orientations agree at every frame. [Uniform interval certificate for the continuous movie](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299735718)
+
 An alternative calibration uses the known height before reading the arcs. Set $\widetilde R=R^b$. The center is still selected by $\widetilde R=1$, and the angular deviation is $\widetilde\delta+\pi=\pi\tanh h(u)$, where $h(u)=b\operatorname{artanh}(u/(b+u^2))$. When $|\gamma|\ge1$ and $|u|\le1/2$,
 $$
 h'(u)=\frac{b(b-u^2)}{(b+u^2)^2-u^2}\in[5/9,1].
@@ -616,48 +684,9 @@ For a rational proxy height on $u=0$, put $c_z=(z-1)/z$ and take $a=(1+i)/2$ and
 
 For any rational proxy, set $N=2S_z$. A rational unit representative exists exactly when $N$ has even valuation at every prime $p\equiv3\pmod4$, since the common multiplier $\mu\in\mathbb Q(i)$ must satisfy $|\mu|^2=1/N$. Liftable and nonliftable rational proxies are both dense. Stereographic projection gives dense rational unit quaternions, hence dense liftable proxies. For the nonliftable family, choose $z=(B_1+iB_2)/B_0$ with all three integers congruent to $1\bmod9$, which gives $v_3(N)=1$. [Norm criterion and density](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7282894624)
 
-`MODEL` Translating the chart disk changes the calibration for interpreting that arithmetic phase. Let its complex center be $c$ and its radius $R>0$. The region between the upper outer arc and the S-arc decreases strictly by inclusion as $p$ runs from zero to one. Its Hopf curvature flux therefore runs from the whole disk flux down to zero. Rotational invariance about the chart origin gives the whole flux as
+Four signed whole-circle measurements suffice to recover the center and radius of the translated chart. [Calibrating a translated chart from signed flux](appendix-a-two-shape-tangent-clocks.md#ou-chart-flux-translations)
 
-$$
-T_c=2J(|c|,R)=\pi(1-h),\qquad
-h=\frac{1+|c|^2-R^2}{\sqrt{(1+|c|^2-R^2)^2+4R^2}}.
-$$
-
-A transverse direction identifies every interior split exactly when $R^2\le1+|c|^2$. At equality the disk maps stereographically to a hemisphere.
-
-For a split-independent phase test, now pair the experiment at center $c$ and split $p$ with the one at center $-c$ and split $1-p$. Central inversion interchanges the complementary regions and preserves the curvature form. Their fiber angles add to $T_c$, so in the detector coordinate $j\mapsto1,\ k\mapsto i$ their product is $e^{-2iT_c}=e^{2\pi i h}$. Since $|h|<1$, this product equals one precisely at $R^2=1+|c|^2$. For a test coordinate $\rho=\beta+i\gamma$ with $R=|(\rho-1)/\rho|$ and $\beta<1/2$, an offset of magnitude $\sqrt{1-2\beta}/|\rho|$ gives that same reading. For example $\rho=1/4+2i$ gives $R^2=73/65$ and $|c|^2=8/65$. Thus using unit product to identify the critical line also requires calibrating the center. The example specifies a complex test point.
-
-`MODEL` Four fixed translations suffice to calibrate an unknown planar chart center $c$ and radius $R$ from **signed fiber phases**. At each known displacement $z$, compare the two outer semicircles using the same S-arc as the intermediate reference. Adding the two complementary fluxes removes the split and gives the full disk phase $e^{-iT}$. Since $0<T<2\pi$, this phase determines $T$. With $h=1-T/\pi$ form the reading
-
-$$
-Y(z)=\frac{2h}{\sqrt{1-h^2}}=\frac{1+|c+z|^2-R^2}{R}.
-$$
-
-Take $z=0,\ell,-\ell,i\ell$ with known $\ell>0$. The second difference $Y(\ell)+Y(-\ell)-2Y(0)=2\ell^2/R$ determines $R$. The difference of the two horizontal readings then gives $\Re c$, and $Y(i\ell)-Y(0)$ gives $\Im c$.
-
-`ARGUED` Four is the minimum for a fixed translation design covering all centers and radii. For any three noncollinear placements write $z=o+w$, where $|w|=r$ is their common circumradius. Fix $v=(c+o)/R$ with $|v|>1$. All three readings can then be written as $2v\cdot w+(1+r^2)/R+(|v|^2-1)R$. Thus two distinct positive radii with product $(1+r^2)/(|v|^2-1)$ give identical data after choosing $c=Rv-o$ for each. Three collinear placements admit a mirror ambiguity. For an exact example, the placements $0,1,i$ give identical readings at $(c,R)=(0,1/2)$ and $(c,R)=((5+5i)/2,3)$. The additional placement $-1$ separates them. This use of phase requires a signed fiber reference or independent knowledge of the phase branch.
-
-`MODEL` In the same complex detector coordinate each translated whole-circle reading gives $e^{-2iT(z)}=e^{2\pi i h(z)}$. Four adaptively chosen placements recover the center and radius in exact data, even without a fiber reference. Start at $0,1,i$. Each phase admits at most two lifts $h\in(-1,1)$. For each lift triple compute $Y$ as above. Differences of the three readings determine $v$ in the circumcircle formula, and its constant term gives a quadratic in $R$ with at most two positive roots. This leaves at most 16 candidate charts. Choose a fourth translation far enough for every candidate to have $h>0$. There the phase distinguishes all distinct $Y$ values. The equality of $Y$ for any pair of distinct candidate charts describes a circle, a line, or the empty set. Choose the translation outside their finite union. This design needs exact phases and allows arbitrarily large translations.
-
-`ARGUED` Three adaptive placements cannot work for all charts, even with the full signed flux. Give the first two distinct placements the same reading $Y=L>0$. In coordinates with placements $(\pm d/2,0)$ the consistent centers $(0,y)$ have radii satisfying $y^2=R^2+LR-1-d^2/4$, with one positive $R(y)$ for each real $y$. The first two readings fix the third placement $(u,b)$. Its excess over $L$ is $g(y)=(D+2by)/R(y)$, where $D=u^2+b^2-d^2/4$. For $b=0$ the two center signs agree in every reading. Orient the vertical axis so that otherwise $b>0$. The limits of $g$ at the two ends are $-2b$ and $2b$. Its leading corrections there are $(D-bL)/|y|$ and $(D+bL)/|y|$, respectively. Since $bL>0$, at least one tail extends beyond the interval between the limits. A continuous injective real function would be strictly increasing between those limits. Thus two charts give an identical three-reading history. Repeated placements add no information.
-
-`ARGUED` Conversely, which clocks make every S-arc take the same time as the outer semicircle? Suppose a semicircle reading depends only on its radius $r$ and its direction of bending. Write the two nonnegative readings as $T_+(r),T_-(r)$ and add readings when arcs join. Every pair of positive radii must obey $T_+(r+s)=T_+(r)+T_-(s)$. Exchanging $r,s$ shows that $T_+-T_-$ is a constant $C$, so $T_-$ is additive. A nonnegative additive function is monotone, and rational approximation gives $T_-(r)=Kr$, $T_+(r)=Kr+C$ with $K,C\ge0$. Requiring the mirrored split to give equal times forces $C=0$. If the local reading per unit arclength depends only on signed curvature, its value at all nonzero curvatures is therefore $K/\pi$. If it can also depend on the tangent angle $\theta$ relative to the observer, the density $1+\eta\cos(2\theta)$ with $|\eta|<1$ gives the same total as unit density on every semicircle. These experiments then leave the pointwise rate undetermined.
-
-For continuous semicircle readings, at each radius it suffices to test the equal split, its mirror, and a split with radii in the ratio $1:2$. The first two give a common reading $T$ for both bend directions and $T(2r)=2T(r)$. The third gives $T(3r)=3T(r)$. Thus $T(r)/r$ is a continuous function of $\log r$ with incommensurable periods $\log2,\log3$, forcing it to be constant. Finite precision can leave a large uncertainty in the rate. For a reference radius $r_0>0$, take $T(r)/r=1+\tfrac14\sin(2\pi\cdot665\log_2(r/r_0))$. The equal split is exact. The absolute $1:2$ split residual divided by $3r$ has a `CERT` upper bound below $0.000100$ over all scales, even though the normalized rate can depart from $1$ by $1/4$.
-
-An independent smoothness calibration makes the split tests quantitatively informative. Write $x=\log_2(r/r_0)$ and $h(x)=T(r)/r$. Assume exact equal splits in both mirror orientations and a Lipschitz constant at most $1$ for $h$ in this scale coordinate, measured in octaves. Set $\alpha=\log_2 3$ and allow an absolute normalized residual $\delta=10^{-4}$ in the one-to-two split, so $|h(x+\alpha)-h(x)|\le\delta$. A `CERT` enclosure places the sharp peak-to-trough bound over all admissible clocks between $0.01037500432693$ and $0.01037500432694$.
-
-`ARGUED` Both calibrations enter the bound. Exact halving makes $h$ periodic with period $1$. Taking $k$ steps of the rotation by $\alpha$ around the scale circle costs at most $|k|\delta$ in reading difference. The smoothness calibration bounds the remaining difference by the circular distance to the target $u$. Thus the largest possible reading difference at separation $u$ is
-
-$$
-D(u)=\inf_{k\in\mathbb Z}\bigl(|k|\delta+\|u-k\alpha\|_{\mathbb R/\mathbb Z}\bigr).
-$$
-
-The norm here is distance to the nearest integer. The function $D$ itself satisfies both calibrations and vanishes at the origin. Adding a positive constant gives a positive clock attaining this variation. Maximizing the finite envelope for $|k|\le180$ interval by interval gives an upper bound below $181\delta$, so more distant terms cannot improve it. `MODEL` The units and size of the smoothness bound are experimental inputs to this recovery precision.
-
-`MODEL` If the clock rate per unit arclength is a positive function $w$ of position in the plane, the same S-arc can measure its spatial gradient. At disk center $z$, let the unit vector $e$ point along the diameter and the perpendicular unit vector $n$ point toward the outer semicircle. Use the same inner radii $pR,(1-p)R$, the first semicircle on the $n$ side and the second on the opposite side. Subtract the sum of their readings from the outer arc's $\int w\,ds$. Length and the first moment along $e$ cancel. The first moment along $n$ of an upper semicircle of radius $r$ is $2r^2$. For each fixed $0<p<1$ and twice continuously differentiable $w$, the difference is therefore $4(1-p)R^2\,\partial_n w(z)+O(R^3)$. Repeat at every center with two nonparallel normals. Exact timing agreement on all sufficiently small arcs then forces $w$ to be constant on a connected region.
-
-`ARGUED` A single fixed orientation also has a precise interpretation. The first moment gives $\partial_n w=0$ everywhere. The outer arc's second tangential moment exceeds that of the inner pair by exactly $\pi p(1-p)R^3/2$. The next Taylor term thus gives $\partial_e^2 w=0$, making $w$ an affine function of the tangential coordinate. Conversely, every such positive affine function gives equal times on every S-arc in that orientation, by the exact agreement of lengths and first tangential moments. This inference uses an isotropic reading density depending only on position. For direction-dependent clocks the invisible angular harmonics described above are still possible.
+Equal and unequal splits of the same S-arc constrain the semicircle clock and the spatial gradients of its rate. [Inferring the clock rate from splits of an S-arc](appendix-a-two-shape-tangent-clocks.md#ou-s-arc-clock-calibration)
 
 `MODEL` Feed the timing difference $\Delta_R$ of each S-arc pair to the same signed-zero clock. Its real and imaginary parts carry different information about the gradient. Take the native four-center Poisson preparation of width $a=10^{-5}$ and retain the same ordinate $\gamma$ on both routes. Write $p_j$ for the mixture probabilities, $u_j$ for the centers and $L_j=(\xi'/\xi)(1/2+a+i u_j)$. Pairing positive and negative zeros gives
 
@@ -736,6 +765,8 @@ Retain the same actual ordinate $\gamma$ and prescribe the phase law $t=\phi+\ga
 
 One native right trigram always cycles the unoriented coordinate axes. On the preparation side, two opposite cycles restore the fixed-axis clock equivalence, which holds for exactly half the ordered double gates. A general ternary transport has a latitude of possible outputs under one axis, and a relative-rotation probe can resolve that ambiguity. [Double-gate clock equivalence and Hopf transport](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-hopf-clock-equivalence)
 
+Read two fixed bilateral gates in a common oriented frame. If the shorter arc between the preparation phases is strictly less than a half-turn, the two readings recover the weights of the two nonzero residue classes modulo three. When the starting phases of the two rounds are only approximately shared, the allowed preparation angles determine the error gain. [Directed weight readings with two native gates](ch03-s04-s04-prime-frequency-clock-filters.md#ou-two-gate-directed-weight-readout)
+
 **How many uniform gate choices can one zero ordinate supply?** `ARGUED` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Use the calibration of *Quantum Geometry* §38.18. Sample one nontrivial zero $\rho=1/2+i\gamma$ with $0<\gamma\le T$, giving equal weight to each occurrence counted with analytic multiplicity. Write $N(T)$ for the count. Retain $x_p=\gamma\log p/(2\pi)\bmod 1$ for $p=2,3,5,7,11,13$ throughout the word. At step $0\le j<d$, take the sign of $\cos(2\pi 2^j x_p)$, assigning a positive bit at zero. In prime order the first and last three signs give the left and right native trigrams. Write $W_d(x)$ for the word. Under Haar probability on the six-torus, a half-turn in one coordinate flips just its first bit almost surely, and doubling preserves uniform measure. Induction on the remaining bits and independence across coordinates give the law $U_d$ of $d$ independent uniform hexagrams. For the zero-phase law $\mu$, a hand derivation gives
 
 $
@@ -789,40 +820,7 @@ $$
 
 Thus the direct route and the route through any intermediate point give the same endpoint transport map. Law II preserves readings under either side of heap transport. The rank-five selection in §39.1 uses the minimality clause of Law III together with reading completeness, chain connectivity, and zero-touching to identify this model.
 
-Let $b$ be the right-angle vertex, and take perpendicular unit tangents $u,v\in T_bS^3$. For $0<\epsilon\le\pi/2$, write $c=\cos\epsilon$, $s=\sin\epsilon$, $x=cb+su$, and $z=cb+sv$. Each leg of the broken route has length $\epsilon$. The direct short arc has length $d=\arccos(c^2)=2\arcsin(s/\sqrt{2})$, since $\langle x,z\rangle=c^2$. The routes share the endpoint reading $\kappa(x,z)=(1+c^2)/2$.
-
-Choose a fixed reference state $p\in S^3$ and accumulate its reading along spatial arclength, $J_p(\gamma)=\int_\gamma\kappa(p,q)\,ds$. The arclength metric is recovered from $d_{S^3}(x,y)=\arccos(2\kappa(x,y)-1)$. For a short arc of length $0<\alpha<\pi$ with endpoints $a,h$, integrating the unit-speed great-circle parametrization gives $\int_\gamma q\,ds=\tan(\alpha/2)(a+h)$, hence $J_p(\gamma)=(\alpha+\tan(\alpha/2)\langle p,a+h\rangle)/2$. Let $\Delta_p$ be the broken-route reading minus the direct-route reading and set $Q=\sqrt{1+c^2}$. Applying the arc formula gives
-
-$$
-\begin{aligned}
-L&=2\epsilon-d,\\
-A&=2s(1-c/Q),\qquad B=(1-c)-s^2/Q,\\
-D&=A b+B(u+v),\qquad
-\Delta_p=\frac{L+\langle p,D\rangle}{2}.
-\end{aligned}
-$$
-
-Here $D$ is the difference of the vector arclength integrals, using $\tan(d/2)=s/Q$. With $p=b$ and $\epsilon=\pi/2$, the exact difference is $\Delta_b=1+\pi/4$. Hold the triangle's tangent frame and the probe fixed. Expanding $L=(2-\sqrt{2})\epsilon+\sqrt{2}\epsilon^3/12+O(\epsilon^5)$ and using $A=sL'$ gives
-
-$$
-\begin{aligned}
-\Delta_p
-&=\frac{2-\sqrt{2}}{2}(1+\langle p,b\rangle)\epsilon+O(\epsilon^2),\\
-\Delta_{-b}
-&=-\frac{\sqrt{2}-1}{6}\epsilon^3+O(\epsilon^5).
-\end{aligned}
-$$
-
-The vertex probe therefore distinguishes arbitrarily small triangles of this kind. The antipodal probe first registers a difference at cubic order. The complete blind set is given by $\langle p,D\rangle=-L$. This affine hyperplane cuts $S^3$ in a two-sphere because $0<L<A\le\lVert D\rVert$. Indeed, $L'=2(1-c/Q)>0$ and $A=sL'$. Differentiating gives
-
-$$
-(A-L)'=\frac{2(1-c)}{Q^3}\left(1+c-\frac{Q^2}{Q+c}\right)>0
-\qquad (0<\epsilon<\pi/2),
-$$
-
-since $Q^2\le 1+c\le Q+c$. The difference starts at zero at $\epsilon=0$, and continuity includes $\epsilon=\pi/2$. In the octant example the blind condition reduces to $\langle p,b\rangle=-\pi/4$.
-
-A reading-preserving change of frame $g$ preserves arclength, so transforming the entire path and reference state together gives $J_{gp}(g\gamma)=J_p(\gamma)$ and carries the blind set with them. For example, the unit-quaternion map $g(q)=rqt^{-1}$ also preserves the heap and satisfies $T_{gx,gy}(gw)=gT_{xy}(w)$. Choosing a different physical probe can change the difference. With the same probe throughout, the arc integral is additive on concatenation, so a common prefix and suffix cancel exactly in the difference.
+The sign and size of the difference between accumulated reference readings depend on the position of the probe. For the vertex probe the leading difference is linear in the leg length, and for the antipodal probe it is cubic. [Integrating a fixed spherical reference along a right corner](appendix-a-two-shape-tangent-clocks.md#ou-spherical-reference-arc-integral)
 
 The arc integral is a chosen observable constructed from the model reading. Using it as a detector readout requires an accumulation rule, and interpreting the arcs as physical trajectories also requires a spacetime metric, admissible motion, and clock coupling. The gap above uses unit-sphere arclength. With physical arclength on a sphere of radius $R$, the integrated gap is multiplied by $R$. The [static-product octant example](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes) with equal arrival and proper times retains the difference above because waiting contributes zero spatial arclength. For smaller triangles take the parameter $T(a)=-\log\cos a$ used in this section, so $T(d)=2T(\epsilon)$. In the projection onto zeta-zero ordinates, the routes then accumulate equal spectral phases when they share the same sampled ordinate. The geometric calculation is independent of the zero spectrum and applies to the chosen readout and the right-angle arc pair studied here.
 
@@ -944,7 +942,7 @@ A fifth channel retains a strictly positive signal. Take the $12$ neighboring po
 
 `ARGUED` Strict positivity extends to any finite channel count $d$ and fixed delay $t\ne0$. The positive-zero phases $e^{it\gamma}$ are equidistributed on the circle and visit every open arc. The preparation gives each zero positive mass. A nonzero polynomial of finite degree has only finitely many roots on the circle, so its expected squared modulus is strictly positive. Equidistribution determines the support in this argument. The numerical bounds use the actual Poisson weights. [Ford and Zaharescu on equidistribution and discrepancy](https://arxiv.org/abs/math/0405459)
 
-Labeled gates turn the Clifford-torus memory share into a reading of the spinor rotation matrix. For readout counts and error bounds with fixed or adaptive settings, see [spinor readout with labeled gates](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-labeled-gate-spinor-readout).
+Labeled gates turn the Clifford-torus memory share into a reading of the spinor rotation matrix. For readout counts and error bounds with fixed or adaptive settings, see [spinor readout with labeled gates](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-labeled-gate-spinor-readout).
 
 An isotropic preparation can give one orthogonal hop and a two-hop turn the same distribution of endpoints. [Endpoints and Hopf observations of isotropic arc pairs](ch03-s04-s01-isotropic-arc-pair-observations.md) compares the turn laws distinguishable from a full spinor or a fixed-axis projection.
 

@@ -1,0 +1,521 @@
+# H.2.1 Reflection Positivity and Elapsed Time for Native Arc Paths
+
+## Link reflection positivity of two-step native circular-arc paths {#ou-native-pell-link-reflection-detail}
+
+`MODEL` Consider the 96-state rational unit Pell orbit from [the native shell calculation](appendix-a-rational-orthogonal-gates.md#ou-native-integral-clock-gap). Write $H$ for the 24 Hurwitz units. The odd-norm integral-prefix operator group $K$ consists of the maps $q\mapsto Aq\bar B$ with $A,B\in H$ and $A\bar B\in Q_8$, identifying $(A,B)$ with $(-A,-B)$. Equivalently it is the 96 even signed coordinate permutations, with both permutation and sign parity even. The orbit is free under $K$. The 32 integral native addresses are the pairs with sign triples of even Hamming distance, and they act by a three-cycle of coordinate slots. Both this alphabet and its inverses are preserved by conjugation in $K$.
+
+Fix a positive function $w$ of a raw acute overlap $u\in(0,N)$ and give a legal instruction edge $X\to gX$ weight $w(X\cdot gX)$, excluding edges whose overlaps are outside $(0,N)$. For instance, the logarithmic arc clock $-\log(u/N)$ gives the Boltzmann weight $(u/N)^\beta$ for real $\beta\ge0$. Include every admissible address with its multiplicity, including its inverse. Let $A(X,Y)$ be the sum of these weights over addresses taking $X$ to $Y$. At least one acute edge leaves the canonical point $(1,0,t,t)$, as address 1 gives overlap $1+t^2$, and by transitivity every point has positive total weight. Inverse closure and orthogonality give $A(X,Y)=A(Y,X)$. Conjugation invariance and transitivity give the same positive row sum $d$ at every point. Thus $P=A/d$ is a symmetric stochastic transfer matrix with uniform stationary measure $\mu$.
+
+There is a canonical three-class obstruction to positivity for this choice of single-instruction time. Identify each state with the unique $k\in K$ taking the canonical state to it, and use the character of $K$ into $A_4/V_4\simeq\mathbb Z/3\mathbb Z$ given by its underlying coordinate permutation modulo the Klein four subgroup. There are 32 states in each class. Every acute instruction changes class by $+1$ or $-1$. Conjugation invariance makes the total one-step probability of either class increment independent of the initial state. Inverse symmetry makes those two probabilities equal, since reversal exchanges increments and the uniform measure is stationary. Each is therefore $1/2$. This argument works for every specified positive overlap weight $w$.
+
+The real observable $f$ taking values $2,-1,-1$ on the three classes satisfies $Pf=-f/2$. In $L^2(\mu)$ its squared norm is 2, so
+
+$$
+\langle f,Pf\rangle=-1,\qquad \langle f,P^2 f\rangle=1/2.
+$$
+
+For independent exact checks, using doubled sign trigrams $(1,\pm1,\pm1,\pm1)$, multiply their left and conjugate right factors against each of the four basis vectors and divide the resulting matrix by four. Precisely 32 matrices are integral, all with nonzero class increment. On $t=2,12,70$ the unweighted acute row degree is respectively $22,24,24$. For weights $u$ the corresponding row sums are $100,3460,117604$, and for weights $u^2$ they are $548,503428,576436004$. In each case the exact integer row identity for $f$ is $2Af=-df$.
+
+`ARGUED` For a finite reversible stationary Markov chain with transition $P$, consider the reflection about the link between times 0 and 1. For any observable $F$ of its future path with times at least 1, let $g(x)$ be the conditional expectation of $F$ given $X_1=x$. Stationarity, reversal symmetry and the Markov property give the reflection pairing
+
+$$
+\mathbb E[\overline{F\circ\vartheta}\,F]=\langle g,Pg\rangle_{L^2(\mu)},\qquad \vartheta(n)=1-n.
+$$
+
+Thus link reflection positivity for all such path observables is equivalent to positivity of the transfer. The displayed $f$ is an actual negative pairing on the native single-instruction carrier. Now sample the same stationary path only at the ends of two-instruction blocks. Its transfer is $T=P^2$, with the intermediate native state summed using the prescribed arc weights. The link pairing is $\langle g,Tg\rangle=\|Pg\|^2\ge0$, for every future path observable. This establishes link reflection positivity for the complete blocked finite path measure, including the clock-dependent weights. Reflection about a time site has the distinct pairing $\|g\|^2$ without a crossing transfer.
+
+The blocking length has an exact parity criterion. Every odd power $P^{2m+1}$ retains the negative class eigenvalue $(-1/2)^{2m+1}$ and every even power $P^{2m}$ is positive semidefinite. The least positive blocking length giving link positivity is two. On its three-class sector, the nonconstant modes have transfer eigenvalue $1/4$ and dimensionless energy $-\log(1/4)=\log4$. This number also occurs in the canonical Pell directed-word prefix comparison in the same orbit. The normalized clock mismatch there is $\Delta_{\mathrm{prefix}}=2\log(N/(t^2+2t))$, satisfying the exact relation
+
+$$
+\log4-\Delta_{\mathrm{prefix}}=2\log\!\left(1+\frac{4t-1}{N}\right),\qquad
+\sqrt N(\log4-\Delta_{\mathrm{prefix}})\longrightarrow4\sqrt2.
+$$
+
+The energy belongs to the chosen two-instruction transfer, while the clock mismatch belongs to its stated individual paths. Their quantitative agreement in the large-shell limit is independent of the positive overlap weight in the transfer. A physical equality of these two calibrations still needs an intertwining map between the energy and path-clock observables.
+
+In the two-instruction model the OS Hilbert space is the completion of the future observables modulo the null space of their pairing, equivalently the range of $T^{1/2}$ in $L^2(\mu)$ under the map $F\mapsto T^{1/2}g$. The equivalence follows because every function $g$ is the conditional expectation of a one-site observable. Symmetry and stochasticity put the spectrum of $P$ in $[-1,1]$. The positive reconstructed transfer on the range therefore has spectrum in $(0,1]$. With a fixed physical duration $a>0$ per block one can define the finite self-adjoint nonnegative Hamiltonian $\mathsf H=-a^{-1}\log(T|_{\operatorname{ran}T})$ and unitary evolution $e^{-it\mathsf H}$. This is the finite path construction for a specified time blocking and arc weight. Extending it to the entire minimal circular-arc body, deriving its microscopic time and weight selection, and proving Lorentzian field reconstruction remain the broader analytic questions in [the second red line](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#prob-ou-ch15-three-unclosed-red-lines).
+
+**Extension to the rational unit sphere.** Allow every rational unit quaternion and every one of the 64 native bilateral addresses, including intermediate states with changed coordinate denominator. The finite group $G=(H\times H)/\{(1,1),(-1,-1)\}$ acts on this countable sphere, so it partitions into finite orbits of size at most 288. For each orbit $O$ let $h(O)$ be the minimum positive common coordinate denominator occurring there. The number of orbits of minimum height $h$ is at most $(2h+1)^4$, by choosing one numerator of that denominator. Give each point in $O$ mass $h(O)^{-6}/Z$, where $Z$ is the sum of these weights over all rational points, finite since $|O|\le288$ and $\sum_{h\ge1}h^4/h^6<\infty$. This defines a full-support probability invariant under $G$.
+
+The acute-edge graph has positive degree at every point of this larger carrier. Indeed for a unit quaternion $q$, let $\alpha\in\{\pm1\}^3$ and let $\alpha'=\operatorname{Ad}_{\bar q}\alpha$. Choose $\beta\in\{\pm1\}^3$ whose signs make $\alpha'\cdot\beta=\|\alpha'\|_1$, so the overlap for the pair of corresponding half-trigrams is $(1+\|\alpha'\|_1)/4$. This lies in $(0,1]$ because $\|\alpha'\|_2=\sqrt3$. If it equals one, then $\alpha'$ is a sign triple, and flipping one sign of $\beta$ changes the overlap to $1/2$. Therefore each point has a positive nontrivial overlap. Conjugation in $G$ preserves the 64-address alphabet and all overlaps, so the weighted row sum is constant and positive within each orbit. As above the transition is symmetric within that orbit. The resulting Markov operator is a self-adjoint contraction on the direct sum of the finite $L^2$ spaces with the orbit masses just defined. Its square has link reflection positivity on the whole stationary rational path model by the same conditional-expectation identity.
+
+The one-instruction obstruction persists on this carrier. The full $G$ orbit of the odd Pell point has 288 states, because an operator fixing an odd integer quaternion must belong to the integral subgroup $K$ and the $K$ stabilizer there is trivial. On this orbit its unique group labels have the class character $G\to H/Q_8$ of the left factor. All 64 letters change this class by either nonzero residue, the two probabilities being equal by conjugation and inverse symmetry. The contrast again gives eigenvalue $-1/2$. Extend it by zero on the other orbits. Its norm is positive under the full-support measure, giving a strict negative one-instruction pairing. Hence even blocking is again exactly the criterion for positivity of the complete rational path model.
+
+For the two-instruction model the reconstructed space is the closure of the range of $P$ in the weighted direct sum. Diagonalize on each finite orbit and retain the eigenvectors of $P^2$ with eigenvalues $\lambda>0$. For any fixed block duration $a$, define energy $-a^{-1}\log\lambda$ on these modes. The domain consists of vectors whose energy-weighted coefficients are square summable. This densely defined diagonal Hamiltonian is self-adjoint and nonnegative, and multiplication by the unit phases $e^{it\log\lambda/a}$ gives its real-time unitary group, even if the nonzero eigenvalues accumulate at zero. The construction also restricts to any nonempty union of full native orbits, with the same height prescription after normalization. To identify the original chosen meridians of $\mathcal B_\Omega$ with these paths requires a map preserving their domain and connections, and a derivation of the physical duration and weight. The height exponent six is a specified measure choice in this existence result.
+
+<a id="ou-native-endpoint-continuous-limit-detail"></a>
+
+**Continuous limits of finite endpoint ranges.** `ARGUED` A static observation of a native endpoint path
+has at most 288 values, or 144 if it identifies antipodes; this also holds on the real unit carrier.
+In one common metric target, any joint finite-dimensional limit with almost surely continuous paths
+is therefore a random constant. Random preparations and persistent marks, endpoint time changes,
+blocking and stopping preserve this pathwise bound when the observation is fixed along each path.
+The [complete finite-range proof and native instantiation](appendix-a-actual-body-transport.md#ou-boundary-native-endpoint-limit)
+give the exact sampling hypotheses, signed acute guard, and scope for body registration and interpolation.
+
+**The quotient transition of the boundary observation.** The [complete registration-fiber proof](appendix-a-actual-body-transport.md#ou-boundary-native-observation) shows that for every strictly positive acute weight and finite $n\ge1$, this full rational kernel $P^n$ fails strong lumpability and the boundary observation of the specified full-support stationary law is non-Markov. The same proof retains the lumpable twelve-Hurwitz-ray exception and the almost-everywhere Markov factor for the real Haar preparation. With addresses and the actual acute raw clocks retained, the coarsest refinement is projective equality, by the complete [guarded return tomography argument](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state).
+
+<a id="ou-raw-duration-coarsening-detail"></a>
+
+**Raw summed durations obstruct every further coarsening.** `ARGUED` For every $n\ge1$ and every state observation $\sigma=\phi\circ\rho$ coarser than $\rho$, the original full rational unit carrier has no representative-independent joint factor law for $(\sigma(X_n),S_n)$, where $S_n$ sums the raw durations of the $n$ actual acute instructions. The duration marginal already obstructs this even when $\sigma$ is constant.
+
+Use $x=i,v=(3i+4j)/5$, the Hurwitz unit group $H$, and address $g(q)=Aq\bar B$ from the [registration-fiber proof](appendix-a-actual-body-transport.md#ou-boundary-native-observation), where $A=(1+i+j+k)/2,B=(1+i+j-k)/2$. The entire orbit of $x$ lies in $H$, where distinct units have overlaps only in $\{0,\pm1/2,\pm1\}$. Every legal edge therefore has overlap $1/2$, giving $S_n=n\log2$ almost surely. In contrast, direct multiplication gives $gv=(-1+7i+7j+k)/10$ and $v\cdot gv=49/50$. Alternating $g,g^{-1}$ for any $n$ steps gives a legal path with this overlap on every edge. Strictly positive weights give the path positive probability. Thus $S_n=t_n:=n\log(50/49)$ has positive probability at $v$ and zero probability at $x$. Since $\sigma(x)=\sigma(v)$, this disproves each proposed joint factor law.
+
+The difference also survives the specified two-sided stationary reversible preparation. Let $S_n^-,S_n^+$ sum the $n$ instruction durations immediately before and after time zero, respectively; put $r_n(q)=\Pr(S_n^+=t_n\mid X_0=q)$ and $C_\sigma=\sigma(x)=\sigma(v)$. Given $X_0$, past and future are independent. Reversing the addresses replaces each letter by its inverse and preserves overlaps and durations, so reversibility makes both conditional probabilities equal to $r_n(X_0)$. Hence
+
+$$
+\operatorname{Cov}\!\left(1_{\{S_n^-=t_n\}},1_{\{S_n^+=t_n\}}
+\mid\sigma(X_0)=C_\sigma\right)
+=\operatorname{Var}_\mu\!\left(r_n(X_0)\mid\sigma(X_0)=C_\sigma\right)>0.
+$$
+
+Strictness follows because $x,v$ have positive mass in that fiber and $r_n(x)=0<r_n(v)$. This excludes conditionally independent past and future raw block clocks given the coarse state, and a predictive transition for the next endpoint and block duration based on that state alone. It does not assert that every coarse state sequence is itself non-Markov: a constant sequence remains Markov.
+
+The [finite Hurwitz and Haar exceptions](appendix-a-actual-body-transport.md#ou-boundary-native-observation) retain their raw-clock joint factors: the former has $S_n=n\log2$ deterministically; the latter uses injective registration on the invariant conull domain $\mathcal D$ to recover the state and all legal edge durations.
+
+**The spectral clock and a positive Euclidean companion.** Keep the full multiplicity-weighted signed Poisson zero law. Under the imported RH theorem `D5.S3.Zeros.GRH.riemannHypothesis` its support gives the actual nontrivial zeros on the critical line. Let $p_\lambda$ be the aggregate probability of absolute ordinate $\lambda>0$, so $\sum_\lambda p_\lambda=1$. Its calibrated real-time cosine reading is $C(t)=\sum_\lambda p_\lambda\cos(\lambda t)$. It cannot itself serve as a reflection-positive Euclidean Hankel kernel $C(s+t)$ on positive times. In fact, by absolute convergence and the elementary long-interval integrals of cosines,
+
+$$
+\lim_{R\to\infty}\frac1R\int_0^R C(t)dt=0,\qquad
+\lim_{R\to\infty}\frac1R\int_0^R C(t)^2dt=\frac12\sum_\lambda p_\lambda^2>0.
+$$
+
+If $C$ were nonnegative at every sufficiently large time, then $C^2\le C$ there, contradicting these limits. Hence there are arbitrarily large positive $t$ with $C(2(t/2))<0$, which violate the diagonal reflection inequality. This obstruction uses the full discrete spectral law and persists at any fixed positive clock gain by rescaling time.
+
+The Euclidean positive-energy companion is $L(t)=\sum_\lambda p_\lambda e^{-\lambda t}$ on $t\ge0$. For finitely many nonnegative times $t_j$ and complex coefficients $v_j$ its exact reflection pairing is
+
+$$
+\sum_{i,j}\bar v_i v_j L(t_i+t_j)=\sum_\lambda p_\lambda\left|\sum_j v_j e^{-\lambda t_j}\right|^2\ge0.
+$$
+
+The sum defines an analytic function on the open right half-plane, with continuous boundary values by the summable probability weights. Its real part at time $it$ is $C(t)$. Equivalently the squared-summable spectral space has positive multiplication Hamiltonian $H_\Gamma(\lambda)=\lambda$ and vector with coordinates $\sqrt{p_\lambda}$. Its real-time unitary correlation has real part $C(t)$. The positive-energy prescription gives a precise time continuation for this specified spectral observable.
+
+### Reflecting the zero spectrum at a common tilt {#ou-same-tilt-zero-reflection-detail}
+
+Tilt the same clock toward real time with positive slope $r$. With conjugation at one end the reflection matrix remains a Gram matrix. Applying the same slope at both ends allows the lowest level to give a negative reflection reading. [The spectral argument and finite exposures](appendix-a-window-cutoffs-and-path-memory.md#ou-tilted-zero-reflection-shutters)
+
+One joint native model uses a fixed gain $\kappa>0$ and the blocked transfer $T=P^2$. On the product Hilbert space, $T\otimes e^{-a\kappa H_\Gamma}$ is positive and has energy $\mathsf H\otimes I+I\otimes\kappa H_\Gamma$ on the spectral support. A different joint model retains the same ordinate throughout each path and reweights each acute edge by its actual logarithmic overlap clock $\tau(X,Y)=-\log((X\cdot Y)/N)$. For an absolute ordinate $\lambda$, replace $w(u)$ by $w(u)e^{-\kappa\lambda\tau(X,Y)}$. The conditional native transition $P_\lambda$ is again symmetric and normalized on each orbit, since the weight depends only on the overlap. With the same full spectral probabilities and orbit measure, the enlarged persistent-mark carrier has self-adjoint contraction $\bigoplus_\lambda P_\lambda$. Two native instructions have the positive transfer $\bigoplus_\lambda P_\lambda^2$. Its reflection pairing is the sum over the marks of $p_\lambda\|P_\lambda g_\lambda\|^2$. This remains nonnegative for observations that hide the mark. Each conditional class contrast on the Pell orbit still has eigenvalue $-1/2$ before blocking and $1/4$ afterward. Both constructions specify the spectral and path couplings explicitly. A physical identification of the reconstructed block time with the sum of variable edge durations requires an additional time construction.
+
+`ARGUED` This existing positive persistent spectral coupling also retains the [support obstruction for $x,v,D_n$ above](appendix-a-actual-body-transport.md#ou-boundary-native-observation). For every finite $\lambda$, the weight $w(u)e^{-\kappa\lambda\tau}$ is strictly positive. Thus for every finite $n$ the same $D_n$ satisfies $P_\lambda^n(x,\rho^{-1}D_n)>0$ and $P_\lambda^n(v,\rho^{-1}D_n)=0$. If the mark is visible, apply the conditional-variance proof at each fixed mark of positive spectral probability. If it is hidden, retain the original stationary product law $\mu(q)p_\lambda$ on $(q,\lambda)$, transfer $T=\bigoplus_\lambda P_\lambda^n$, and observation $\rho(q)$ alone. The two conditional event probabilities given $(q,\lambda)$ are $r(q,\lambda)=P_\lambda^n(q,\rho^{-1}D_n)$. The same conditional-variance identity holds and is strictly positive because $r$ is positive at $x$ and zero at $v$. Since $0\le r,r^2\le1$ and $\sum p_\lambda=1$, all mixed expectations converge absolutely and every tail error is at most that tail's spectral mass. No zero truncation or persistent-mark resampling is used. RH remains the proved input [@thm-ou-ch03-imported-rh], whose frozen record uses the three standard axioms `Classical.choice`, `Quot.sound`, and `propext`. The new support and conditional-variance arguments are written deductions; positive spectral smoothing does not remove the native-orbit information hidden by tip registration.
+
+Likewise, put $r_{n,\lambda}(q)=\Pr_\lambda(S_n=n\log(50/49)\mid X_0=q)$. At every finite mark, $r_{n,\lambda}(x)=0<r_{n,\lambda}(v)$ because reweighting removes no legal edge. With the mark visible, the raw-clock conditional variance is strictly positive at each mark of positive probability. With it hidden, the variance is that of $r_{n,\lambda}(q)$ under $\mu(q)p_\lambda$ conditional on $\sigma(q)$ and is again strictly positive. Thus the full persistent RH reweighting retains the joint endpoint/duration obstruction for every state coarser than $\rho$. The bound $0\le r_{n,\lambda}\le1$ ensures convergence of the infinite mark mixture. Projective equality retains the geometric successor and duration of each given address; the current ray alone does not determine the hidden persistent mark's predictive law. Geometric $F$ also has no involutive lift through $\rho$ on this uncollapsed full projective carrier, by the [tip-fiber test](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection); its ordinary rational formula and square-class restrictions retain their stated scope.
+
+<a id="ou-native-persistent-posterior-detail"></a>
+
+**Predictive state of the same persistent native process.** `ARGUED` How much predictive information belongs to the current complete ray and to the hidden mark? The [exact classification in spinor reconstruction](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure) answers this: away from the 24 real binary-octahedral rays, the least deterministic predictive state retaining the ray must also retain the effective mark $z=\kappa\lambda$. The original rational-unit preparation contains only the 12 Hurwitz exception rays. An observer who does not read the mark instead retains the current ray and its history-conditioned posterior. We derive that posterior from the original normalizer.
+
+Keep the full rational unit sphere, orbit-height law $\mu$, complete absolute-ordinate probabilities $p_\lambda$ and fixed positive gain $\kappa$ above. The probabilities still aggregate all signed occurrences with $|\gamma|=\lambda$, counting multiplicities, at the original Poisson center and width. There is no truncation, resampling or refresh. Observe at every instruction epoch, recording each complete ray $x_j=[q_j]$ and each actual raw duration; address labels may be retained or erased. Rays identify antipodal points without collapsing the whole imaginary subspace. Adjacent legal rays determine the unique positive overlap $u=|q_j\cdot q_{j+1}|$ and $\tau=-\log u$, since the actual guard requires positive signed overlap. This contract does not cover endpoint-only records, hidden intermediate instructions or cuts at random physical times.
+
+The [joint posterior at a source-holding cut](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction) and
+[age-censored filter](#ou-native-censored-epoch-filter-detail) specify those observation and preparation contracts separately.
+
+On the unit carrier write $a=(\ell,r)$ and $g_aq=L_\ell q\overline{R_r}$, where $L_\ell=(1+\ell_1i+\ell_2j+\ell_3k)/2$ and $R_r$ has the same form. Admit exactly $0<u_a(q)=q\cdot g_aq<1$, without turning negative overlaps into legal edges. With the original finite strictly positive weight $w(u)$, define on a native $G$-orbit $O$
+
+$$
+\begin{aligned}
+D_O(z)&=\sum_{a\text{ legal at }q}w(u_a(q))e^{-z\tau_a(q)},\\
+K_z(q,a)&=\frac{w(u_a(q))e^{-z\tau_a(q)}}{D_O(z)},\qquad q\in O.
+\end{aligned}
+$$
+
+Every address and its multiplicity remains in the sum. Acute-edge existence above gives $0<D_O(z)<\infty$. For $h\in G$, the map $a\mapsto hah^{-1}$ bijects the actual alphabet and satisfies $u_{hah^{-1}}(hq)=u_a(q)$. Thus the entire histogram of legal durations is constant on $O$, beyond constancy of the row sum. Write $T_O$ for its finite duration set and $c_O(t)$ for the number of addresses of duration $t$. Given the same persistent mark and the full past, the next duration always has law
+
+$$
+f_{O,z}(t)=\frac{c_O(t)w(e^{-t})e^{-zt}}{D_O(z)},\qquad t\in T_O.
+$$
+
+Multiplication of conditional probabilities proves that successive durations are IID conditional on the mark and starting orbit. The rays need not be independent, and no irreducibility of the acute graph is required. This conditional composition law comes from the original kernel; matching single-step marginals cannot replace it.
+
+For a legal record of length $n$, put $S_n=\sum_{j=1}^n\tau_j$. Conditional on the initial ray and mark, its likelihood is
+
+$$
+\left(\prod_{j=1}^n w(e^{-\tau_j})\right)
+\frac{e^{-zS_n}}{D_O(z)^n}.
+$$
+
+After address erasure, all legal addresses reaching the same successor ray have the same positive overlap. Multiply the leading product by their known multiplicities at each step; this factor is still independent of the mark. The initial ray and mark are independent under the specified product preparation, so Bayes' formula gives
+
+$$
+\pi_n(\lambda)=
+\frac{p_\lambda e^{-\kappa\lambda S_n}D_O(\kappa\lambda)^{-n}}
+{\displaystyle\sum_\nu p_\nu e^{-\kappa\nu S_n}D_O(\kappa\nu)^{-n}}.
+$$
+
+The denominator is finite and strictly positive: after restoring the common positive factor, each summand is prior mass times an actual record probability bounded by one. At $n=0$, $\pi_0=p$. On the binary-octahedral exception, each row has 24 equally weighted addresses and every duration is $\log2$. All marks therefore have the same record likelihood and $\pi_n=p$ throughout.
+
+At the current ray, the predictive probability of the next address is $\sum_\lambda\pi_n(\lambda)K_{\kappa\lambda}(q_n,a)$. Update the posterior with the conditional probability of the next observed record. Hence $(x_n,\pi_n)$ closes all future prediction, and $(x_n,n,S_n)$ realizes it from the specified prior, since the current ray determines its native orbit. A posterior truncation has predictive error controlled by its current posterior tail mass; the initial prior tail mass generally cannot replace it.
+
+Minimality here concerns all future laws. The [infinite raw-clock history proof](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification) shows that the future duration mean recovers $z$ almost surely on each nonexceptional orbit. Different posteriors therefore give different infinite future mixture laws. If all finite cylinder probabilities agreed, their countable-product path laws would agree, contradicting the different distributions of the recovered mark. With the ray retained, posterior equality is thus exactly predictive equivalence; on the exception the posterior can be discarded altogether.
+
+Finite-history statistics have an exact equivalence classification as well. Put $\ell_O(z)=\log D_O(z)$. Differentiating the finite sum gives $\ell_O''(z)=\operatorname{Var}_{O,z}(\tau)>0$, with strictness exactly on nonexceptional orbits. At fixed $n$, equality of posteriors, by taking the ratio of any two positive prior masses, forces equality of $S_n$. If $(n,S)$ and $(n',S')$ give the same posterior, then on every supported mark
+
+$$
+-(S-S')z-(n-n')\ell_O(z)=\text{constant}.
+$$
+
+With at least three distinct marks, strict convexity excludes $n\ne n'$, and then $S=S'$. The original complete zero law has infinitely many distinct marks. With only two supported marks, one posterior odds realizes the state across different $n$; with one mark there is no hidden-mark uncertainty. These statements classify predictive equivalence and do not bound the number of numerical storage registers.
+
+These conclusions assume exact relative weights $w$, known $\kappa$, and exact ray and clock readings. If $\kappa$ is unknown, a single persistent path identifies $z$. It distinguishes neither the sign of the original ordinate nor an occurrence label within an aggregated absolute ordinate. If relative weights are also unknown, $z\mapsto z+c$ and $w(u)\mapsto w(u)u^{-c}$ preserve every conditional kernel wherever $z+c>0$, giving further calibration ambiguity. The real-unit extension keeps finite strictly positive Borel weights. The classification, likelihood and limits are written deductions on the specified `MODEL`, valid for any finite or countable law of distinct finite positive marks with positive masses. Proved RH [@thm-ou-ch03-imported-rh] supplies the actual critical-line zero identity in the original model; these probability deductions are not new RH proofs.
+
+<a id="ou-native-censored-epoch-filter-detail"></a>
+
+**Age censoring of an unfinished instruction.** `ARGUED` Extend the epoch record to a
+[source-holding raw-clock cut](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction)
+under its contract of no advance preview of the pending edge.
+Starting from the original epoch product preparation, suppose $n$ instructions have completed,
+with sum $S_n$, observed current age $a$ and no subsequent jump.
+Then $H_{O,z}(a)=\sum_{t>a}f_{O,z}(t)$ gives the exact posterior
+
+$$
+\pi_{n,a}(\lambda)=
+\frac{\pi_n(\lambda)H_{O,\kappa\lambda}(a)}
+{\sum_\nu\pi_n(\nu)H_{O,\kappa\nu}(a)}.
+$$
+
+Substitution of $\pi_n$ normalizes the likelihood
+$p_\lambda e^{-\kappa\lambda S_n}D_O(\kappa\lambda)^{-n}H_{O,\kappa\lambda}(a)$;
+the remaining factors from completed ray/address records are mark independent.
+Feasible ages satisfy $0\le a<\max T_O$. Every finite mark has a positive survival factor at most one,
+so the denominator is finite and positive. At $a=0$, $H=1$ recovers the epoch posterior;
+at a supported duration use strict $t>a$.
+The first edge after the cut is conditioned on survival; after completion the original persistent kernel continues.
+
+A stationary preparation needs its own initial law. Put $\bar m_O=\sum_\lambda p_\lambda m_O(\kappa\lambda)$.
+Given the complete current ray, the joint mark/age densities under the
+[two stationary preparations](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations) are
+
+$$
+\begin{aligned}
+P^{\mathrm{Palm}}(\lambda,A\in da\mid x)
+&=\frac{p_\lambda H_{O,\kappa\lambda}(a)}{\bar m_O}\,da,\\
+P^{\mathrm{comp}}(\lambda,A\in da\mid x)
+&=\frac{p_\lambda H_{O,\kappa\lambda}(a)}{m_O(\kappa\lambda)}\,da.
+\end{aligned}
+$$
+
+Both normalize because $\int_0^\infty H_{O,z}(a)da=m_O(z)$.
+Observed age gives mark posteriors proportional to $p_\lambda H_{O,z}(a)$ and
+$p_\lambda H_{O,z}(a)/m_O(z)$, respectively. Hidden age instead gives, after integration,
+posteriors proportional to $p_\lambda m_O(z)$ and $p_\lambda$.
+The age conditionals are regular conditional densities almost everywhere;
+the survival formula supplies a natural version at every feasible age.
+Further actual history must condition the joint law again.
+
+**Finite records, population laws and unbounded elapsed time.** Under the original epoch preparation
+or these two stationary preparations, finite data still do not certify the realized mark.
+Given the initial ray, every legal finite word and feasible survival factor is positive at every mark.
+For an exact stationary waiting time with unknown age, use Lebesgue density rather than
+positive point probability of an exact reading. Record laws at different marks are mutually
+absolutely continuous on every finite time window. A fixed orbit's positive minimum duration
+bounds its number of jumps, legal words are countable, and the feasible density support is mark independent.
+An almost surely finite nonanticipating stopping rule also gives no zero-error certificate:
+a positive-probability certificate event meets some finite-time stopping event in positive probability,
+and absolute continuity makes that same event possible at another mark.
+
+At known age, the exact first-jump population ratio at two distinct surviving total durations
+$t_1,t_2>a$ still gives $z$ by the [epoch population inversion](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification),
+replacing $f_j$ by
+$f_{O,z}(t_j)/H_{O,z}(a)$. If only one duration survives, this first-jump law does not identify $z$;
+subsequent complete instructions still can.
+Under the specified stationary phase contract, given $x,z$ with age hidden,
+
+$$
+\Pr(R>r\mid x,z)=\frac{\sum_t(t-r)_+f_{O,z}(t)}{m_O(z)},\qquad
+\Pr(R\le r\mid x,z)=\frac r{m_O(z)}\quad(0<r<t_*(O)).
+$$
+
+Integrating phase within each edge proves these formulas. The exact conditional population law
+therefore determines $m_O(z)$, and then $z$ off the exception.
+It uses no unobserved age as data and makes no assertion for arbitrary alternative age laws
+or assignment of an individual mark from an already mixed population.
+
+From any such cut the time to the $n$th completion is $U_n=R_0+\sum_{j=1}^{n-1}\tau_j$.
+The first residual is bounded, so $R_0/n\to0$; the [complete-duration limit](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification) gives $U_n/n\to m_O(z)$.
+If $C(t)$ counts completions after the cut, nonexplosion and bounded maximum duration give $C(t)\to\infty$.
+The inequalities $U_{C(t)}\le t<U_{C(t)+1}$ imply $C(t)/t\to1/m_O(z)$ almost surely.
+This requires $t\to\infty$ and recovers $z$ off the exception even with hidden initial age.
+The rational exception mass remains $24/Z$ under the epoch preparation and $P^{\mathrm{comp}}$,
+and is $(24/Z)\log2/M_\mu$ under $P^{\mathrm{Palm}}$; recovery applies to the respective complements.
+Known gain is needed for $\lambda=z/\kappa$. Ordinate sign, occurrence labels sharing an absolute ordinate,
+and the calibration ambiguity $z\mapsto z+c$, $w(u)\mapsto w(u)u^{-c}$ with unknown relative weights
+remain as in the epoch argument.
+Source holding changes none of the observation contracts of the geometric results,
+continuous endpoint limit or nearest-endpoint reflection test.
+
+<a id="ou-native-source-holding-reflection-detail"></a>
+
+**Reversal and the full-ray reflection form in the source-held raw clock.** `ARGUED`
+In the [stationary raw-clock preparations](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations),
+the source ray is read until its instruction completes. Ordinary elapsed-time reversal of this complete-ray process
+holds exactly for preparations supported on the
+[constant-duration exception $\mathcal E$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure).
+Nevertheless, every stipulated stationary component probability, including these reversible exceptions,
+has a strictly negative OS pairing on the complete-ray cylinder algebra; two positive-time readings suffice.
+The issue is which endpoint owns a holding interval and which interval lengths an elapsed-time cut sees.
+
+Dependence between holding time and successor direction is an established issue in semi-Markov reversal theory;
+see the direction-time independence condition in Ertel, van der Meer and Seifert,
+[*Operationally Accessible Uncertainty Relations for Thermodynamically Consistent Semi-Markov Processes*, Section II.5](https://arxiv.org/html/2111.13113#S2.SS5).
+The direct proof below gives the exact consequence for this native process, including atomic durations and hidden-mark mixtures,
+without importing an unchecked extension of that paper's density formulation.
+
+Keep all 64 addresses with multiplicity, the signed guard $0<u<1$, finite strictly positive weights,
+a finite mark value $z=\kappa\lambda$ on each path (retaining the full countable spectral mixture),
+and the original instruction-by-instruction conditional composition;
+weights on the real carrier are Borel functions.
+Write $i=(O,\lambda)$, $m_i=m_O(z)$ and $\delta(O)=\min T_O>0$ for the existing component data,
+$p_i(x,y)$ for the address-erased complete-ray epoch kernel, and $\pi_O$ for the uniform ray law on its orbit.
+Inverse addresses make $p_i$ symmetric. The full duration histogram is orbit constant, so the source-ray law
+at a time cut under $P_i$ is also $\pi_O$: summing the length bias at each source gives the same $m_i$.
+Take any component probability $\alpha(di)$, allowing orbit/mark correlations, and put
+$P_\alpha=\int P_i\alpha(di)$. Neither finite $J_\alpha=\int m_i^{-1}\alpha(di)$
+nor a uniform cross-orbit holding-time floor is assumed.
+
+Reflection here is $(\Theta X)(t)=X(-t)$, without the spatial reflection $F$.
+The full complete-ray future cylinder algebra contains all bounded Borel functions of rays at finitely many positive times;
+For every such $F$, OS positivity requires $Q_\alpha(F)=\mathbb E_{P_\alpha}[\overline{F(\Theta X)}F(X)]\ge0$.
+Every deterministic time has zero probability of being an epoch in each component and hence in the mixture.
+On the space of right-continuous paths with left limits, use $X((-t)-)$ for reversal;
+it has the same deterministic-time cylinder laws as the displayed convention.
+The full-path total variation below also uses this right-continuous version.
+Every legal address changes the complete ray: otherwise the absolute overlap is one, violating the guard.
+Adjacent legal rays therefore determine their duration
+$\tau(x,y)=-\log|q_x\cdot q_y|$, with unit representatives $q_x,q_y$.
+The absolute value decodes an already legal positive overlap and admits no negative-overlap edge.
+
+**Exact reversal classification.** Let $\mathscr S$ be the two-sided ray-path event that every complete interval
+holding $x_n$ has length $L_n=\tau(x_n,x_{n+1})$.
+Each path has only finitely many genuine jumps on compact time windows. Dense rational-time complete-ray readings
+therefore recover these intervals, neighboring rays and lengths, making $\mathscr S$ measurable;
+$P_\alpha(\mathscr S)=1$.
+After reversal the same interval has successor $x_{n-1}$, so the reversed path belongs to $\mathscr S$ exactly when
+$L_n=\tau(x_n,x_{n-1})=L_{n-1}$ for every $n$.
+Off $\mathcal E$, the [original conditional duration law](#ou-native-persistent-posterior-detail)
+is IID with at least two positive-probability values.
+The probability that all subsequent complete durations agree is zero: if their probabilities are $a_j$,
+the probability that the first $N$ agree is $\sum_j a_j^N\to0$.
+Stationary suspension length-biases the current edge; subsequent complete instructions retain the original conditional law.
+Thus $\Theta_*P_i(\mathscr S)=0$ off the exception.
+On $\mathcal E$ all durations are $\ell=\log2$, and the kernel is mark independent and reversible.
+Reversing the stationary epoch ray sequence and sending uniform phase $r\mapsto\ell-r$ preserves $P_i$.
+Writing $e_\alpha=\alpha\{i:O\subset\mathcal E\}$ gives
+
+$$
+P_\alpha=\Theta_*P_\alpha\quad\Longleftrightarrow\quad e_\alpha=1,
+\qquad
+\|P_\alpha-\Theta_*P_\alpha\|_{\mathrm{TV}}=1-e_\alpha,
+\quad \|P-Q\|_{\mathrm{TV}}:=\sup_B|P(B)-Q(B)|.
+$$
+
+The event $\mathscr S$ gives the lower bound, since $\Theta_*P_\alpha(\mathscr S)=e_\alpha$.
+The exceptional submeasure of mass $e_\alpha$ shared by the two laws gives the upper bound.
+The event does not read the mark, so the conclusion holds for hidden or visible marks and component mixtures.
+Rational-time cylinders generate the measurable structure of these paths; failure of reversal invariance therefore
+also appears in some finite cylinder law. The exact total variation formula concerns complete infinite paths.
+It asserts neither singularity in every finite window or sparse sampling nor a finite-record discrimination rate.
+
+**A negative cylinder without a uniform holding-time floor.** For a bounded real ray reading $f$,
+fix a component and take $0\le u<\delta(O)$. At most one jump is crossed.
+In the stationary phase integral the phases crossing the next epoch have length exactly $u$, so
+
+$$
+\begin{aligned}
+\mathbb E_{P_i}(f(X_u)-f(X_0))^2
+&=\frac{u}{m_i}\mathbb E_{Q_i}(f(x_1)-f(x_0))^2,\\
+R_i^f(u):=\mathbb E_{P_i}[f(X_0)f(X_u)]
+&=\pi_O(f^2)-\frac{u}{2m_i}\mathbb E_{Q_i}(f(x_1)-f(x_0))^2.
+\end{aligned}
+$$
+
+The second identity expands the squared increment using stationarity alone; it requires neither reversal invariance
+nor a Markov source-holding process.
+To obtain one test under the full mixture, put $B_n=\{O:\delta(O)\ge1/n\}$.
+The finite legal-overlap formulas make $\delta$ a Borel invariant readable from the current complete ray;
+$B_n$ increases to all orbits. Choose $\alpha(B_n)>0$ and set $\epsilon=1/n$.
+The ten projector coordinates $\phi_{ab}([q])=q_aq_b$ for unit $q$, $0\le a\le b\le3$, separate complete rays.
+Every legal edge changes at least one coordinate, so at least one $\phi=\phi_{ab}$ satisfies
+
+$$
+\begin{aligned}
+A&=\int_{B_n}\pi_O(\phi^2)\,\alpha(di)>0,\\
+b&=\int_{B_n}\frac{\mathbb E_{Q_i}(\phi(x_1)-\phi(x_0))^2}{2m_i}\,\alpha(di)>0.
+\end{aligned}
+$$
+
+Take $h(x)=1_{B_n}(O(x))\phi(x)$. This is a current-ray observable in the original law,
+not a separately conditioned physical preparation.
+It vanishes along the entire path outside $B_n$; inside $B_n$, $m_i\ge\epsilon$, so
+$b\le2\|\phi\|_\infty^2/\epsilon<\infty$.
+Integrating the preceding identities gives $R_h(u)=A-bu$ for $0\le u<\epsilon$.
+Only a bounded local intensity is integrated. The argument applies when $J_\alpha=\infty$
+and exchanges no divergent global derivative with an integral.
+
+In any prescribed future window $(0,T)$, choose distinct positive $s,t<T$ small enough that
+$2\max(s,t)<\epsilon$ and $R_h(2t)>0$.
+By stationarity, the ordinary reflection matrix of $h(X_s),h(X_t)$ and its determinant are
+
+$$
+H=\begin{pmatrix}A-2bs&A-b(s+t)\\A-b(s+t)&A-2bt\end{pmatrix},
+\qquad \det H=-b^2(s-t)^2<0.
+$$
+
+The actual two-time cylinder
+$F=h(X_s)-R_h(s+t)h(X_t)/R_h(2t)$ therefore has
+$Q_\alpha(F)=\mathbb E_{P_\alpha}[\overline{F(\Theta X)}F(X)]=\det H/R_h(2t)<0$.
+Negativity also holds in the full continuous complete-ray cylinder algebra and in the projector-coordinate polynomial cylinder algebra.
+Indeed, the time-cut marginal is a Borel probability on compact $\mathbb{RP}^3$, including for rationally supported preparations.
+Continuous functions are dense in its $L^2$ space. Projector coordinates separate points and their algebra contains constants,
+so Stone–Weierstrass makes their polynomials uniformly dense in continuous functions.
+Approximate $h$ by these polynomials in that $L^2$ norm.
+Stationarity gives the same approximation error at every positive and reflected test time;
+Cauchy–Schwarz makes the finitely many reflection products converge.
+A sufficiently good finite-degree approximation retains a strictly negative pairing.
+No continuity of the jump paths is required.
+
+**An explicit negative value in the reversible exception.** On the rational-unit carrier the exception consists of twelve Hurwitz rays.
+Set $h_H(x)=1_{\{x=[1]\}}$, which vanishes on every other native orbit.
+If this orbit has time mass $e_H>0$, the uniform source law and constant duration $\ell$ give
+$R_H(u)=(e_H/12)(1-u/\ell)$ for $0\le u<\ell$: a legal single jump must leave $[1]$.
+At $s=\ell/8,t=\ell/4$,
+
+$$
+Q_\alpha\bigl(4h_H(X_s)-5h_H(X_t)\bigr)=-\frac{e_H}{24}.
+$$
+
+The Hurwitz-only preparation thus gives $-1/24$, despite having reversible paths and an erasable mark.
+For the original rational height law the three preparations have exact exceptional time masses
+
+$$
+e_{\mathrm{comp}}=\frac{24}{Z},\qquad
+e_{\mathrm{Palm}}=\frac{24\ell}{ZM_\mu},\qquad
+e_{\mathrm{mark}}=\frac{24\ell}{Z}\sum_\lambda\frac{p_\lambda}{B_\mu(\kappa\lambda)}.
+$$
+
+Each lies strictly between zero and one: nonexceptional orbits also have positive mass,
+and every preparation density is finite and strictly positive.
+The explicit negative values are respectively $-1/Z$, $-\ell/(ZM_\mu)$ and
+$-(\ell/Z)\sum_\lambda p_\lambda/B_\mu(\kappa\lambda)$; the full-path reversal distances are respectively $1-e$.
+The real exception has 24 rays and is null in the separately specified Haar preparation,
+so all three absolutely continuous suspensions have $e=0$.
+Their forward and reversed complete path laws are mutually singular.
+Their OS obstruction follows from positive-mass localization by $B_n$; a Haar-null Hurwitz atom cannot establish it.
+
+For a general localized reading the slope vanishes exactly when its difference across every legal edge
+vanishes on almost every selected component.
+[Acute connectivity](appendix-a-actual-body-transport.md#ou-boundary-full-acute-orbits) makes this equivalent to being orbit constant.
+Orbit invariants and the persistent mark alone, if visible, are constant along each path, and their algebra has
+$Q(F)=\mathbb E|F|^2$.
+The determinant vanishes in this zero-energy case or when $s=t$; the full complete-ray algebra always supplies a reading with $b>0$.
+Thus the conclusion does not exclude positivity on smaller algebras.
+A single finite mark, hidden marks or $\kappa=0$ leaves the geometric support and negativity arguments intact;
+zero weights or an infinite-tilt limit deleting edges changes the hypotheses.
+
+This calculation uses stationary source-holding preparations; the age-zero epoch-started experiment remains a different experiment.
+The two-instruction epoch theorem for $P_\lambda^2$ uses its Markov link cut.
+The Pell nearest-endpoint observation below uses a reversal-even block-midpoint convention.
+Neither identifies outgoing-edge-dependent source intervals with a positive ordinary elapsed-time reflection form.
+The [local absolute-continuity criterion for actual positions](#ou-actual-position-os-obstruction-detail)
+concerns continuous paths and cannot be applied directly to these jump paths.
+Classical RH remains the proved input [@thm-ou-ch03-imported-rh]; these probability deductions for the specified native process
+add neither a physical identification nor a new Lean-verified statement.
+
+**Which filters of the actual elapsed arc clock preserve positivity?** Keep a symmetric nonnegative edge kernel $A$ on a finite state space and symmetric positive edge durations $\tau_{xy}$. For a real function $f$ on positive elapsed times, form the unnormalized two-instruction kernel
+
+$$
+K_f(x,y)=\sum_z A(x,z)A(z,y)f(\tau_{xz}+\tau_{zy}).
+$$
+
+The filter preserves positive semidefiniteness for every such choice of symmetric edge kernel and clock exactly when $[f(s_i+s_j)]_{i,j}$ is positive semidefinite for every finite list of positive durations. For sufficiency, each fixed intermediate point $z$ contributes the matrix $[f(\tau_{xz}+\tau_{zy})]_{x,y}$ multiplied by the nonnegative edge weight on both indices, which preserves positivity, and their sum is positive. For necessity take a star with one center and as many leaves as the given list of durations, with unit weights and edge durations $s_i$. The two-instruction block of $K_f$ on the leaves is exactly $[f(s_i+s_j)]$. In particular, every positive mixture of exponential filters $e^{-\lambda t}$, $\lambda\ge0$, satisfies the criterion. The Euclidean companion $L$ above is such a mixture, and its actual clock weighting requires no choice of a time-independent edge duration.
+
+There is also an exact failure for the actual native Pell arcs when conditioning on a specified total elapsed duration. The directed two-address path $(1,26)$ from $X$ to $Y$ has consecutive positive integer overlaps $u=t^2+2t$ and $v=t^2+t$, and hence total duration $\tau_*=-\log(uv/N^2)$. Take the exact elapsed-time filter $f=1_{\{\tau_*\}}$. Since $uv=t^2(t+1)(t+2)$ and $(t+1)(t+2)$ lies strictly between the consecutive squares $(t+1)^2$ and $(t+2)^2$, the integer $uv$ is not a square. Every returning two-step native path $x\to z\to x$ has identical overlap on both edges by symmetry, so its overlap product is a square. No such path has total duration $\tau_*$. Thus the filtered matrix has zero diagonal at every state, while $K_f(X,Y)>0$ from the given two-address path. It has a strictly negative quadratic pairing on the contrast supported with values $1$ at $X$ and $-1$ at $Y$. This obstruction holds for any positive acute edge weighting. Even blocking and positive Laplace filtering therefore have exact reflection positivity, whereas exact selection by the actual summed instruction clock has a concrete native obstruction.
+
+**A stationary physical clock can still fail reflection positivity.** Fix one Pell orbit and one persistent absolute ordinate $\lambda$, and use the stationary two-instruction addressed chain for $P_\lambda^2$. Give each block its actual summed duration $\ell$ and let $a_\lambda=\mathbb E_\lambda\ell$. All block durations have a positive minimum $m$ on this finite carrier. The stationary elapsed-time path law is obtained by integrating the block-epoch law against uniform phase $r\in[0,\ell)$ and dividing by $a_\lambda$. Time shifts preserve this probability by splitting a shift shorter than $m$ into intervals staying in the block and intervals entering the next block, and applying shift invariance of the epoch law to the latter. Repeating and inverting these shifts proves stationarity. It is also invariant under path reversal with phase $r\mapsto\ell-r$, because every addressed block and its reversed inverse have the same stationary probability and duration.
+
+At time within a block with endpoints $Y_0,Y_1$ observe $F=f(Y_0)$ in its first half and $F=f(Y_1)$ in its second half, with the class contrast $f=(2,-1,-1)$. This nearest-endpoint observation is unchanged under the reversal at the same physical time. For $0<q<m/2$, a forward elapsed-time shift of length $q$ changes $F$ only during the phase interval of length $q$ just before a block midpoint. Crossing a block boundary alone gives the same endpoint observation on both sides. Consequently its stationary autocorrelation satisfies
+
+$$
+R_\lambda(q)=R_\lambda(0)-\frac{q}{2a_\lambda}\mathbb E_\lambda[(f(Y_1)-f(Y_0))^2]
+=R_\lambda(0)-\frac{3q}{2a_\lambda}.
+$$
+
+The last expectation uses $\|f\|^2=2$ and $\langle f,P_\lambda^2 f\rangle=1/2$ at block epochs. For distinct positive test times $s,t$ with $2\max(s,t)<m/2$, the Hankel determinant is $R_\lambda(2s)R_\lambda(2t)-R_\lambda(s+t)^2=-(3/(2a_\lambda))^2(s-t)^2<0$. Since the observation is reversal-even, this is an actual negative Euclidean reflection test. The same calculation holds after mixing the stationary per-mark time laws, with a strictly negative finite mean slope because $a_\lambda\ge m$. In the persistent-mark model $a_\lambda=2\sum_e\tau_e w_e e^{-\kappa\lambda\tau_e}/\sum_e w_e e^{-\kappa\lambda\tau_e}$ over the acute outgoing instructions at a state. Its derivative is $-2\kappa\operatorname{Var}_\lambda(\tau_e)<0$, since different acute clock overlaps occur on the orbit. Thus even the mean duration needed to calibrate the block energy varies with the mark.
+
+**Haar and selected-ray constraints on the geometric identification.** The full rational stationary law above cannot realize every scalar Omega Haar moment. In the real normalized Haar realization the variable $k(q)=(\operatorname{Re}q)^2$ has moments $C_j/4^j$ at all nonnegative integer orders, where $C_j$ are Catalan numbers. Its distribution has no atoms, since each level surface is a finite union of latitudes or poles of zero surface measure. A countably supported probability gives an atom $s$ of its scalar distribution. The polynomials $[1-(x-s)^2]^n$ on $[0,1]$ have values in $[0,1]$ tending to the indicator of $s$. Equality of all moments forces equality of these polynomial expectations and hence of the atom masses, a contradiction. On rational states the coefficients of these polynomials are rational as well. The obstruction remains under projection to rational rays using the homogeneous scalar reading. On the real carrier take finite strictly positive Borel weights $w$ so that the transition kernel is measurable. On the real unit sphere the actual normalized Haar measure is stationary for these native symmetric overlap weights by changing variables through each orthogonal gate and pairing it with its inverse. The even-block reflection proof extends to this real carrier.
+
+The specified rational height law and real Haar law both have $\mathbb E k=1/4$ and $\mathbb E(k\circ F)=3/4$. The [native path test of geometric reflection](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection) proves these means from $G$-invariance and gives the complete fixed two-instruction link pairing $-\|Ph\|^2<0$ for the full-support rational law, with $h=k-1/2$, including the persistent RH-mark extension. Ordinary time-index link reflection positivity remains as proved in this section.
+
+There is a separate exact vertex constraint for the selected minimal circular-arc body. The literal projective map from rational unit quaternions omits the two named half-beat rays $[1:1:0:0]$ and $[1:0:1:0]$, whose normalization would require a rational $c$ with $2c^2=1$. More generally the squared-norm square class of a rational ray is invariant under all 64 native orthogonal gates. Starting from $[1:0:0:0]$, of square class one, cannot reach either half-beat ray, of square class two, even on the entire rational projective carrier. The original selected meridians therefore require a vertex and connector map accounting for this square class and intertwining their stipulated past–future involution with the physical reflection. The block model, the Haar measure on the real carrier, and the elapsed-time obstruction provide concrete constraints on such a map.
+
+## The exact elapsed-time renewal law of the native Pell class contrast {#ou-pell-elapsed-renewal-law-detail}
+
+`ARGUED` In the signed 96-state Pell orbit and the actual-duration nearest-endpoint observation above, fix a persistent mark $z=\kappa\lambda$. Write $D(z)=\sum_e w(u_e)e^{-z\tau_e}$, where $\tau_e=\log(N/u_e)>0$ over the common acute row with all address multiplicities, and assume the stated conditional native transition law at every instruction. For any raw overlap the two nonzero class increments have equal outgoing counts, by conjugation invariance, inverse symmetry and counting over the transitive orbit. Thus the conditional pair of duration and class increment given every past is a fixed product law, with the increment uniform on $\{-1,1\}$. Iteration makes these pairs independent at successive instructions, conditional on the mark. The block duration $L=\tau_1+\tau_2$ has finite positive support, mean $a$, and Laplace transform $\phi(s)=[D(z+s)/D(z)]^2$. The contrast has block factor $\alpha=1/4$ and squared norm 2.
+
+At a stationary elapsed-time origin write $B(t)$ for the number of block midpoints crossed in time $t$. Conditional on durations and the initial phase the contrast correlation is $R_z(t)=2\mathbb E\alpha^{B(t)}$. The duration law viewed from a block midpoint is the original independent block law. The $n$th following midpoint has displacement $L_0/2+L_1+\cdots+L_{n-1}+L_n/2$. For the count of successors $N(t)$ at this midpoint origin put $G_P(t)=\mathbb E\alpha^{N(t)}$. Using $\alpha^N=(1-\alpha)\sum_{n>N}\alpha^{n-1}$ yields $G_P(t)=\Pr(Y>t)$, where $Y=L_0/2+L_1+\cdots+L_J+L_{J+1}/2$ and $J$ is independent with $\Pr(J=j)=(1-\alpha)\alpha^j$, $j\ge0$. The block lengths in this expression are independent.
+
+The stationary midpoint point process has intensity $1/a$. In the integral over uniform phase of each current block, sum over midpoint indices and reindex the stationary block record to each indicated midpoint. The resulting phase intervals partition the real line, giving the ordinary block law and Lebesgue intensity $1/a$. Applying this identity to the pathwise telescope $1-\alpha^{B(t)}=(1-\alpha)\sum_{u\in(0,t]\ \mathrm{midpoint}}\alpha^{\#\mathrm{midpoints\ in\ }(u,t]}$ gives the exact formula
+
+$$
+\frac{R_z(t)}2=1-\frac{1-\alpha}{a}\int_0^t G_P(v)\,dv=\frac{1-\alpha}{a}\mathbb E[(Y-t)_+].
+$$
+
+The second equality uses $\mathbb E\alpha^{B(t)}\to0$ as $t\to\infty$. In particular, writing $m=\min L>0$, the correlation is exactly affine throughout $0\le t\le m$, where its initial slope is $-2(1-\alpha)/a$. Its normalized Laplace transform at real $s>0$ is
+
+$$
+\int_0^\infty e^{-st}\frac{R_z(t)}2\,dt=\frac1s-\frac{1-\alpha}{as^2}+\frac{(1-\alpha)^2\phi(s/2)^2}{as^2(1-\alpha\phi(s))}.
+$$
+
+Define $r>0$ by $\alpha\mathbb E e^{rL}=1$, equivalently $D(z-r)=2D(z)$. This root is unique by positivity of the durations. The law is nonarithmetic. Indeed the Pell parameter $k\ge2$ in $N=2k^2+1=h^2$ is even. The common row contains the positive acute overlaps $w=k^2+1$, $u=k(k+2)$ and $v=k(k+1)$ by the exact native word computations. Any prime $p\mid k+1$ is odd, divides $v$, and divides neither $u$ nor $w$ since $k\equiv-1\pmod p$. Therefore $v/w$ and $u/w$ have different $p$-valuations, respectively positive and zero. Their positive logarithms have irrational ratio, by raising a hypothetical rational logarithm ratio to integral powers and comparing valuations. The three supported block durations $2\log(N/w),2\log(N/u),2\log(N/v)$ have two differences with irrational ratio, excluding even an affine lattice containing the support.
+
+For the exact leading coefficient, tilt the block law $F$ to $F_r(dx)=\alpha e^{rx}F(dx)$, a probability of mean $\mu_r=\alpha\mathbb E[L e^{rL}]$. Let $H_r(dx)=e^{rx}\operatorname{Law}(L/2)(dx)$ and $U_r=\sum_{j\ge0}F_r^{*j}$. The geometric sum identity gives $e^{rx}\operatorname{Law}(Y)(dx)=(1-\alpha)H_r*U_r*H_r(dx)$. By Blackwell's renewal theorem, $U_r((t,t+\delta])\to\delta/\mu_r$ for each fixed $\delta>0$. On each interval of width $\delta$ the renewed exponential tail integral is squeezed by the two endpoint exponentials. The minimum step $m$ bounds the renewal mass of each interval uniformly, giving geometric domination, and $\delta\downarrow0$ yields $1/(r\mu_r)$. The finite half-block measures have total mass $\phi(-r/2)$ each, so $e^{rt}G_P(t)\to(1-\alpha)\phi(-r/2)^2/(r\mu_r)$. Applying the stationary tail integral above proves
+
+$$
+R_z(t)\sim C_z e^{-rt},\qquad C_z=\frac{2(1-\alpha)^2\phi(-r/2)^2}{a r^2\mu_r}>0.
+$$
+
+There are uniform exponential bounds on this fixed Pell shell over all marks. At a block epoch $T=\min\{n\ge1:S_n>t\}$ with $S_n$ the sum of the first $n$ durations, the bounded stopping identity for the mean-one martingale $\alpha^n e^{rS_n}$ gives $\alpha^{-1}e^{-r(t+M)}\le\mathbb E\alpha^{T-1}\le\alpha^{-1}e^{-rt}$, where $M=\max L$. A stationary origin has residual time in $[0,M]$, and the epoch and midpoint counts differ by at most one. Thus $2\alpha e^{-rM}e^{-rt}\le R_z(t)\le2\alpha^{-1}e^{rM}e^{-rt}$. Since $r\le\log(4)/m$, these constants can be uniform. Strict positivity of the duration variance gives $\partial_z\log[D(z-r)/D(z)]=\mathbb E_z\tau-\mathbb E_{z-r}\tau<0$, so the decay roots increase strictly with the marks. For the full RH absolute-ordinate occurrence law the mixed stationary correlation consequently has leading term $p_{\lambda_1} C_{\kappa\lambda_1}e^{-r_{\kappa\lambda_1}t}$, with the sum of the higher-mark contributions bounded by $O(e^{-r_{\kappa\lambda_2}t})$ for the second distinct ordinate. Here the weights refer to persistent marks at stationary observation.
+
+The conditional native sampling premise is essential to this law. A reversible alternative samples the first address as before, and the second from its conditional original distribution given the opposite class increment. That sign class has conditional mass $1/2$, so the duration law is unchanged, every one-instruction marginal remains the original one, and the two-edge path law is the original law multiplied by twice the indicator of zero total class increment. This multiplier is invariant under reversing the block, giving reversibility. Every block contrast then stays constant, despite the same independent elapsed durations. The geometric arc clocks and original one-instruction marginals therefore leave a dynamical composition condition to be determined. The exact decay above uses the specified conditional composition.
+
+**The tail amplitude cannot be normalized as a positive semigroup on later shells.** Write $K=C_z/2$, $Y=e^{r\tau}$, $M_1=\mathbb E\log Y$, $J_1=\mathbb E(Y\log Y)$, and $V_1=\mathbb E\sqrt Y$. The independent two-instruction duration law gives $\mathbb EY=2$, $a=2M_1/r$, $\mu_r=J_1/r$, hence $K=9V_1^4/(32M_1J_1)$. The initial normalized slope is $-b$, with $b/r=3/(8M_1)$.
+
+For every later Pell parameter $k\ge12$ the minimum and maximum acute overlap are $U_-=k^2-2k$ and $U_+=k^2+2k$. The duration ratio $\tau_{\max}/\tau_{\min}\le5/3$ follows from $U_+^5\le N^2U_-^3$: at $k=12$ the ratio of the two sides is $9680832/10440125$, and both factors $(U_+/U_-)^3$ and $(U_+/N)^2$ decrease thereafter. Write $A=\min Y$, $B=\max Y$. Then $B\le A^{5/3}$ and $A\le2\le B$, giving $A\ge a_0=2^{3/5}>3/2$. The variance $\sigma^2$ is at most $(2-A)(B-2)$. On $[a_0,2]$ the convex function $A^{5/3}-2$ is bounded above by its secant, so
+
+$$
+\sigma^2\le (2^{5/3}-2)(2-a_0)/4<3/20.
+$$
+
+In addition $M_1\ge(3/5)\log2>3/8$, giving $r>b$. The exact square-root remainder about 2 gives $V_1/\sqrt2=1-\mathbb E[(Y-2)^2/(4(\sqrt Y+\sqrt2)^2)]>497/500$. For $h(y)=(y+2)\log y$ one has $h''(y)=(y-2)/y^2\le1/8$. The upper Taylor bound about 2 implies $M_1+J_1/2\le2\log 2+\sigma^2/32<279/200$, using $\log2<25/36$ from the geometric tail of the inverse hyperbolic tangent series at $1/3$. Since $M_1J_1\le(M_1+J_1/2)^2/2$ and $(497/500)^4\ge122/125$, we obtain the explicit uniform gap
+
+$$
+ K>\frac{9760}{8649}>\frac98.
+$$
+
+The bound holds for every strictly positive overlap weighting at every persistent mark on these shells. A normalized matrix coefficient of a nonnegative self-adjoint Hamiltonian is a Laplace transform of a probability measure. If its leading rate is $r$, then its leading coefficient is the spectral mass at $r$, at most one. Thus the exact leading rate and leading amplitude of the specified physical-time correlation cannot both be attained by such a normalized semigroup. Among normalized fits with rate $r$ the minimum asymptotic scaled absolute error is $K-1$, attained by the single spectral rate $r$. The gap remains as the Pell shell grows, with $K\to9/[16(\log2)^2]$ uniformly over weights because the acute durations concentrate near $\log2$.
+
+The first shell $k=2$ has a wider duration range and permits both sides of the threshold. For an exact example let $e=1/100000$, $p_5=p_6=e$, $p_2=50952933697/52282968750000$ and $p_8=3264435634808/3267685546875$. The four positive rational probabilities sum to one and have $\sum p_u(9/u)^4=2$, giving $r=4$. Set $M_0=4p_8/9$, $J_0=(4/9)p_8(9/8)^4+(16/3)p_2(9/2)^4$, $V=\sum p_u(9/u)^2$. The inequalities $\log(9/8)>1/9$, $\log(9/2)>4/3$ give $M_1>M_0$, $J_1>J_0$. Exact rational cross multiplication gives $27V^4<64M_0J_0$, whence $K<2/3$. Concentrating positive weights near any one overlap instead gives the deterministic limiting coefficient greater than one. Continuity also realizes equality. The normalization obstruction for the exact short-time affine correlation persists in either regime.
+
+## Reflection positivity of the full physical position algebra {#ou-actual-position-os-obstruction-detail}
+
+`ARGUED` Consider a compact position space $K\subset\mathbb R^d$ with continuous involution $R:K\to K$ and a stationary probability law on continuous two-sided paths $X$ in the same physical elapsed clock. Assume that the paths are almost surely locally absolutely continuous. The past–future map acts by $(\Theta X)_t=R(X_{-t})$. Give the polynomial algebra of the position coordinates at finitely many times in $0<t<T$, for any fixed $T>0$, the reflection form
+
+$$
+Q(F)=\mathbb E[\overline{F(\Theta X)}F(X)].
+$$
+
+This form is nonnegative on the whole stated position algebra precisely when almost every path is constant at a point fixed by $R$. The proof also gives a local obstruction for a single reflection-even scalar position readout without requiring an integrable velocity or a uniform speed bound across preparations.
+
+First, the continuous functions $g_j(x)=x_j-(Rx)_j$ are reflection-odd. By polynomial approximation on the compact carrier, the positivity assumption at each $h\in(0,T)$ implies $Q(g_j(X_h))\ge0$. As $h\downarrow0$, continuity and bounded convergence give a limit $-\mathbb E[g_j(X_0)^2]$. Hence $RX_0=X_0$ almost surely, and stationarity and path continuity give this identity simultaneously at all times. For the actual spindle reflection $R(U,W)=(1-U,W)$ the coordinate polynomial $U-1/2$ already tests the first condition at the cut.
+
+Now let $Y_t=f(X_t)$ be any bounded real reflection-even readout differentiable almost surely at zero, with derivative $d$. If $\Pr(d\ne0)>0$, choose $\eta>0$, and put $b(a)=\max(-1,\min(1,a))$. The observed two-time secants give the bounded probes $B_h=b((Y_{2h}-Y_h)/(h\eta))$. The two factors in the reflection form tend respectively to $b(-d/\eta)$ and $b(d/\eta)$, so
+
+$$
+\lim_{h\downarrow0} Q(B_h)=-\mathbb E\min(1,d^2/\eta^2)<0.
+$$
+
+For polynomial probes, fix a bound $M>0$ for $|Y_t|$. The Bernstein polynomial of degree $n$ approximating $x\mapsto b(x/(h\eta))$ on $[-2M,2M]$ has norm at most one and uniform error at most $2M/(h\eta\sqrt n)$. This follows by interpreting its value as a binomial mean and using the Lipschitz constant of the clipped function and the binomial variance. Taking $n$ with $h\sqrt n\to\infty$ gives the same strictly negative limiting form for a polynomial of the two scalar positions. For a continuous readout $f$, the resulting two-time function is continuous on $K^2$ and can itself be uniformly approximated by coordinate polynomials on that compact set. For bounded Borel $f$ use the sum of the forward and reflected two-time position laws on $K^2$. Continuous functions are dense in its $L^2$ space, coordinate polynomials are uniformly dense in the continuous ones, and Cauchy–Schwarz gives convergence of the reflected products. Consequently even a positive two-point covariance of $Y$ is insufficient to establish positivity of its full polynomial cylinder algebra.
+
+After the first cut test, the coordinate readouts themselves are reflection-even on the support. Local absolute continuity gives differentiability at almost every time on almost every path. Fubini and stationarity imply differentiability almost surely at the deterministic cut. If the whole position algebra were positive, the two-reading test would force every coordinate derivative to vanish there almost surely. Stationarity, Fubini, and the fundamental theorem for locally absolutely continuous functions then give constant paths. Conversely, constant paths at fixed points of $R$ yield $Q(F)=\mathbb E|F|^2$.
+
+Apply the local even-readout test to the genuine meridional arc metric of the spindle, whose line element is $d\theta/\sqrt2$. Its rational radial invariant is $J=\cos^2\theta\sin^2\theta=4U^2(1-U)^2$, so the coordinate polynomial $Y=1-32U^2(1-U)^2=\cos(4\theta)$ is reflection-even. A stationary uniform phase on the retraced meridian with physical arclength rate $w>0$ gives $Y_t=\cos(\Phi+4\sqrt2 w t)$. On the centered two-semicircle S arc put $x=U-1/2$, $y=W$ and $\rho=1/4$. The two circle equations give $x^2+y^2=2\rho |x|$. Thus the even coordinate polynomial $Y=(x^2+y^2)/(2\rho^2)-1$ equals $|x|/\rho-1=\cos(s/\rho)$ in the arclength coordinate $s$ from the past tip. The same stationary retraced constant-rate construction applies. A half-Cauchy frequency preparation of parameter $\lambda>0$ has $\mathbb E[Y_0Y_t]=e^{-\lambda|t|}/2$. Its linear position sector therefore passes every positive-time Hankel test. Each path nevertheless has a finite rate and derivative $d=-\omega\sin\Phi$ almost surely. The two-reading polynomial obstruction applies, with negative limiting magnitude at least $(2/3)(1-(2/\pi)\arctan(2\eta/\lambda))$ by restricting to $\omega\ge2\eta$ and $|\sin\Phi|\ge1/2$. The exact constant-rate S experiment and the actual spherical arc clock thus place a constraint on which observables and time laws can support a nontrivial positive reconstruction. The finite two-instruction native and joint Regge reflection forms concern their specified cuts and observables.
+
+For stationary continuous time-homogeneous Markov paths the full position polynomial criterion, without absolute continuity, is exactly support on the fixed locus of $R$ together with reversibility of every transition. The cut proof gives the fixed locus. A one-time probe at $h<T$ then has form $\langle g,P_{2h}g\rangle$. Polynomial density, contraction and polarization imply self-adjointness of $P_{2h}$, and the semigroup property extends this to every positive time. Conversely detailed balance and conditioning on the cut give the squared conditional norm. The waist circle of the actual revolved boundary permits reversible Brownian motion on its fixed locus, while the centered S-divider has just its join as fixed point. On that S-divider a moving arclength diffusion can still be positive on the reflection-pair quotient algebra: fold stationary Brownian motion on the circle of circumference $2L$ to $s\in[0,L]$ by $s=\min(q,2L-q)$, with $L$ the S length. The projection is Markov by the symmetric heat kernel and reversible for uniform $ds/L$. Reflection acts on the arc by $s\mapsto L-s$. The readout $Z=(U-1/2)^2$ separates the reflected pairs. Every polynomial cylinder in $Z$ therefore has the positive ordinary Markov conditional-square form. The even contrast $Y$ above has normalized cosine arclength frequency $2\pi/L$, so diffusivity $D=\lambda(L/(2\pi))^2$ gives exactly the same two-point exponential covariance as the half-Cauchy finite-speed mixture. Their full quotient-algebra reflection forms differ by the clipped-secant test.

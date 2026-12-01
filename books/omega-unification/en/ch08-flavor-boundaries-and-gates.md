@@ -1,8 +1,8 @@
-# Flavor Boundaries, Covariant Selection, and Spectral Gates
+# 8.5 Flavor Boundaries, Covariant Selection, and Spectral Gates
 
-This child page collects the supplementary Sections 8.4.3–8.4.6 of [Chapter 8](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-ckm-reconstructions).
+This child page collects the supplementary Sections 8.5.1–8.5.4 of [Chapter 8](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-ckm-reconstructions).
 
-## 8.4.3 Lepton–Neutrino Witnesses, Universal 3D Nelson–Barr Strong CP Realization, and Transport Gram Heavy-Block Bounds {#sec-ou-ch08-leptons-nelsonbarr-gram-bounds}
+## 8.5.1 Lepton–Neutrino Witnesses, Universal 3D Nelson–Barr Strong CP Realization, and Transport Gram Heavy-Block Bounds {#sec-ou-ch08-leptons-nelsonbarr-gram-bounds}
 
 For the flavor half of Question 3 (tracking issue `#2375`), independent derivations and companion verifications pin down three structural boundaries covering the lepton sector, the Strong CP mechanism, and the origin of transport heavy-block penalties:
 
@@ -60,7 +60,7 @@ $$
 
 A two-site counterexample ($P_L = |1\rangle\langle 1|$, $P_R = |2\rangle\langle 2|$, one-hop $Y = |1\rangle\langle 2|$ vs. $|2\rangle\langle 1|$) proves that principal angles and site leakage alone imply neither a positive heavy–heavy lower bound nor an upper cap. At #22027, #28325, and #2,306,888,100,085, unconstrained fixed-$h$ operator-ratio brackets stay small—$[0.0349, 0.1048]$ ($8$ terms) and $[0.00514, 0.0127]$ ($27$ terms)—whereas enforcing the required light mass-hierarchy ratios $r_d = 61.365$, $r_e = 84.981$ via positive-semidefinite Gram certificates $s G_{\mathrm{HH}} - U + \mu(D - U) \succeq 0$ lifts the floors to $16.637$–$16.687$ ($8$ terms) and $0.2977$–$0.4473$ ($27$ terms), demonstrating that the severe heavy-block penalty of Section 8.2 is driven by cross-sector hierarchy constraints rather than light-subspace angles alone.
 
-## 8.4.4 Full Functional-Calculus Covariant Flavor Selection, Single-Spoke Commutator Identity, and Native-Deficit CP Obstruction {#sec-ou-ch08-covariant-spectral-flavor-nogo}
+## 8.5.2 Full Functional-Calculus Covariant Flavor Selection, Single-Spoke Commutator Identity, and Native-Deficit CP Obstruction {#sec-ou-ch08-covariant-spectral-flavor-nogo}
 
 Addressing the connection-covariant spectral escape route left open by the fixed-matrix rigidity ladder of Section 8.4.2 (tracking issue `#2466`), extending cyclic character selection to the full functional calculus and testing single-spoke softening at native and free deficits establish three sharp results:
 
@@ -76,7 +76,7 @@ $$
 Y \;=\; f(L_{q_L})\operatorname{diag}\bigl(g(L_{q_H})h\bigr)\tilde{f}(L_{q_R})
 $$
 
-as well as all compositions across matching intermediate charges and sums between equal endpoint charges are strictly gauge-covariant. On the unbroken $\mathbb{Z}_3$-symmetric shell ($[P, L_q]=0$, character multiplicities $(7,6,6)$), a single-character Higgs $Ph = \omega^k h$ (including $k=0$ states generated from an invariant seed) permits nonzero matrix elements only for $j_L - j_R \equiv k \pmod 3$; when the common light space carries one line of each character and squared masses are simple, CKM and Dirac PMNS remain strictly permutation-and-phase ($J = 0$). The same selection law extends the cyclic Majorana Takagi degeneracy $(|a|,|b|,|b|)$ of Section 8.4.3 to the entire single-character functional calculus and seesaw mechanism: on a multiplicity-free active space with one line per character, if $P_L Y P_R^\dagger = \omega^a Y$ and $\overline{P_R} M_R P_R^\dagger = \omega^b M_R$ with invertible $M_R$, the Schur complement obeys $P_L(Y M_R^{-1} Y^T)P_L^T = \omega^{2a-b}(Y M_R^{-1} Y^T)$, excluding three distinct active Majorana masses across all single-character spectral vertices (summing over distinct Higgs characters preserves gauge covariance while generically lifting the single-character selection rule).
+as well as all compositions across matching intermediate charges and sums between equal endpoint charges are strictly gauge-covariant. On the unbroken $\mathbb{Z}_3$-symmetric shell ($[P, L_q]=0$, character multiplicities $(7,6,6)$), a single-character Higgs $Ph = \omega^k h$ (including $k=0$ states generated from an invariant seed) permits nonzero matrix elements only for $j_L - j_R \equiv k \pmod 3$; when the common light space carries one line of each character and squared masses are simple, CKM and Dirac PMNS remain strictly permutation-and-phase ($J = 0$). The same selection law extends the cyclic Majorana Takagi degeneracy $(|a|,|b|,|b|)$ of Section 8.5.1 to the entire single-character functional calculus and seesaw mechanism: on a multiplicity-free active space with one line per character, if $P_L Y P_R^\dagger = \omega^a Y$ and $\overline{P_R} M_R P_R^\dagger = \omega^b M_R$ with invertible $M_R$, the Schur complement obeys $P_L(Y M_R^{-1} Y^T)P_L^T = \omega^{2a-b}(Y M_R^{-1} Y^T)$, excluding three distinct active Majorana masses across all single-character spectral vertices (summing over distinct Higgs characters preserves gauge covariance while generically lifting the single-character selection rule).
 
 2. **Single-Spoke Commutator Identity and Bounded-Response Native-Deficit CP Obstruction (ARGUED / NUM).** Reducing the weight of the single pole spoke $(17,17,17)\text{--}(1,5,29)$ by $\epsilon$ adds the $q$-independent rank-one perturbation $-\epsilon E$ ($E = (e_p - e_{(1,5,29)})(e_p - e_{(1,5,29)})^\dagger$) to $L_q$ in pole gauge, giving the exact cyclic-breaking commutator norm $\|P L_q P^\dagger - L_q\|_{\mathrm{op}} = \sqrt{3}\,\epsilon$, while replacing the native three-spoke $\delta(\gamma)$-star ($\delta(\gamma) = \frac{(23/25)2^{-20}}{\gamma^2 + 30 + 1/4 + 2/15}$) with a single $\delta(\gamma)$-spoke shifts $L_q$ by norm $3\delta$. Across all seven benchmark zeros (`28325, 48067, 58214, 22027, 11661, 11934, 12207`) and the entire single-spoke range $0 \le \epsilon \le 1$, dyadic directed-interval certification confirms that the mass cut $|\lambda(\lambda - c)| < 9$ ($c = \operatorname{tr}(L_0)/18$) retains the same three simple light lines across all four charged sectors (raw light–heavy separation $>0.60$) and the isolated 10th $q=3$ Higgs eigenline (separation $>0.017$). Consider the width-$1$ real rational covariant response family
 
@@ -114,9 +114,9 @@ $$
 
 **Mass and mixing on the second spoke interval.** A single width-one parameter set at $\epsilon=60.564$ gives a seven-zero joint mass and CKM score $0.162<\mathrm{RMS}<0.164$ (CERT), including the signed Jarlskog residual. The global minimum and exact joint benchmark attainment on the two rank-three components remain open. [#3552](https://github.com/the-omega-institute/trureturing-books/issues/3552#issuecomment-7254776325)
 
-## 8.4.5 Multi-Character Light Higgs, Single-Site Covariant Phase Anchor, Spectral Gates, and Shared-Higgs Seven-Zero Flavor {#sec-ou-ch08-multicharacter-covariant-flavor}
+## 8.5.3 Multi-Character Light Higgs, Single-Site Covariant Phase Anchor, Spectral Gates, and Shared-Higgs Seven-Zero Flavor {#sec-ou-ch08-multicharacter-covariant-flavor}
 
-Directly testing the multi-character escape route flagged in Section 8.4.4 (tracking issue `#2611`) shows that combining the three light Higgs characters on the unbroken $\mathbb{Z}_3$-symmetric 19-site shell overcomes the single-character and native-spoke CP obstructions while simultaneously calibrating quarks, charged leptons, and seesaw neutrinos across all seven benchmark zeros with one shared coefficient set:
+Directly testing the multi-character escape route flagged in Section 8.5.2 (tracking issue `#2611`) shows that combining the three light Higgs characters on the unbroken $\mathbb{Z}_3$-symmetric 19-site shell overcomes the single-character and native-spoke CP obstructions while simultaneously calibrating quarks, charged leptons, and seesaw neutrinos across all seven benchmark zeros with one shared coefficient set:
 
 The same Higgs coefficients test quark and lepton mixing across seven zeros. The appendix gives the phase anchors, the orders of the spectral gates, and the errors across the zeros. [Certificate details](appendix-a-core-replay-certificates.md#sec-ou-appa-seven-zero-higgs)
 
@@ -188,7 +188,7 @@ At six phase centers take the four independent entries of the doubly stochastic 
 
 **Any fixed finite depth (ARGUED).** For each prespecified finite depth one may choose a fresh pair of clocks with identical laws for all classical row and exit histories sharing a height, yet different $\mathbb E_\nu[J]$. The numerical lower bound above applies to the single-transition comparison. Equality of the complete four-transition history law already fixes $\mathbb E_\nu[J^2]$ by the score identity. [Finite-depth proof](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295110237)
 
-## 8.4.6 Dynamical $\mathbb{Z}_3$-Breaking Shell Quartics, Blind Flagship Transfer, Light Strong-CP Audit, and Low-Degree Full-Vertex Gates {#sec-ou-ch08-dynamical-z3-higgs-blind-transfer-strong-cp}
+## 8.5.4 Dynamical $\mathbb{Z}_3$-Breaking Shell Quartics, Blind Flagship Transfer, Light Strong-CP Audit, and Low-Degree Full-Vertex Gates {#sec-ou-ch08-dynamical-z3-higgs-blind-transfer-strong-cp}
 
 The four checks examine minima of the cyclic-breaking potential (including explicit four-operator full-shell CP-violating minimum orbits with $J_{\mathrm{CKM}} \in (9.42094, 9.42095)\times 10^{-9}$ and a separate raw-light breaking witness, `#3226`), transfer of fixed flavor coefficients to unseen zeros, the light-sector strong-CP phase, and the gate degree needed to control the full vertex norm (including the hard-star continuum bounds $\|Y_u\|_{\mathrm{op}} < 0.999$, $\|Y_d\|_{\mathrm{op}} < 0.0205$ and accepted rectangle area $\ge 4\times 10^{-24}\,\mathrm{rad}^2$ for the frozen $G_3$ refit). [Derivations and numerical witnesses in Appendix A.6.2](appendix-a.md#sec-ou-appa-dynamical-flavor-checks)
 
