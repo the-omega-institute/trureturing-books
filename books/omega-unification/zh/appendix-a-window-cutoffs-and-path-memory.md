@@ -47,6 +47,55 @@ $$
 
 ## 正高度 Li 权的双轴读数 {#ou-app-li-two-axis}
 
+### 相位支撑、平面秩与近返 {#ou-app-li-two-axis-rank}
+
+沿用正文的有向读数模型。取固定右手正交标架，先绕 $x$ 轴转 $tG_1$，再绕 $y$ 轴转 $tG_2$。两种制备分别共用一次高度和按同一边缘律独立重抽。各不同高度的概率为 $p_\gamma=n_\gamma w_\gamma/Z$，其中 $n_\gamma$ 是解析重数，$w_\gamma\ge0$ 且 $Z=\sum_{\gamma>0}n_\gamma w_\gamma$ 满足 $0<Z<\infty$。连续转角和联合抽样是 `MODEL` 输入。[素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+`ARGUED` 记 $u_\gamma=(\sin(t\gamma),\cos(t\gamma))^{\mathsf T}$、$\mu=\mathbb E u_G$。旋转均值差只有输出 $(x,z)$、输入 $(y,z)$ 的块 $C(t)=\mathbb E[u_Gu_G^{\mathsf T}]-\mu\mu^{\mathsf T}$ 可能非零。对任意平面向量 $v$，有 $v^{\mathsf T}C(t)v=\operatorname{Var}(v^{\mathsf T}u_G)$。非零 $v$ 落在核内恰当所有正概率相位点都在同一条垂直于 $v$ 的直线上。直线与圆至多相交于两点。因此一个、恰好两个、至少三个不同相位分别给出秩 $0,1,2$，有限或可数窗口均适用。不同高度也会在 $t(\gamma_i-\gamma_j)\in2\pi\mathbb Z$ 时相位重合。完整三维矩阵的输入 $x$ 轴恒在核内。
+
+设 $\lambda_-\le\lambda_+$ 为 $C(t)$ 的两个特征值，也是该块的奇异值。对任一单位输入 $v$，若 $C(t)v\ne0$，沿 $C(t)v$ 的单位方向分析，可得最大绝对均值差 $\|C(t)v\|$。取所有平面单位输入的最小值就得到 $\lambda_-(t)$。正文的反相两点窗在最佳有向分析轴上的逐次投影为 $+1$ 或 $-1$。在这个算例中，两种制备若先逐次平方再平均，都会读到 $1$。
+
+**三角面积下界。** 枚举正概率高度，简记 $u_i=u_{\gamma_i}$、$p_i=p_{\gamma_i}$，以 $A_{ijk}$ 表示三相位点围成的面积。令 $b_i=(1,u_i^{\mathsf T})^{\mathsf T}$。增广二阶矩 $\sum_i p_i b_i b_i^{\mathsf T}$ 的左上角为 $1$，对应的 Schur 补为 $C(t)$。有限头部的增广矩是以 $\sqrt{p_i}\,b_i$ 为列的矩阵与其转置的乘积。Cauchy–Binet 公式把行列式展开为各三列子式的平方和。对可数窗口，有限头部用原概率求和，逐项逼近完整矩阵，右侧非负项也单调求和。于是
+
+$$
+\begin{aligned}
+\det C(t)&=\sum_{i<j<k}p_i p_j p_k(2A_{ijk})^2,\\
+\operatorname{tr}C(t)&=1-\|\mu\|^2\le1.
+\end{aligned}
+$$
+
+因 $\lambda_+\le1$，由 $\det C=\lambda_-\lambda_+$ 得 $\lambda_-\ge\det C$。保留任一三角形即得 $\lambda_-(t)\ge p_i p_j p_k(2A_{ijk})^2$。若报告块的算子范数误差至多 $\eta$，奇异值的极值刻画与三角不等式给出两个奇异值各自的偏差至多 $\eta$。若每一项由两个绝对误差各至多 $\varepsilon$ 的坐标均值相减而来，Frobenius 范数至多 $4\varepsilon$，可取 $\eta=4\varepsilon$。
+
+**有理相位算例。** 取三组 $(p_i,\cos(t\gamma_i),\sin(t\gamma_i))$ 为 $(1/2,1,0)$、$(1/3,0,1)$、$(1/6,3/5,4/5)$。这些是合成相位。共用时只取三个配对 $(i,i)$，独立时取九个有序配对 $(i,j)$，相应权为 $p_i$ 和 $p_i p_j$。按 $R_yR_x$ 的顺序，每个配对在指定块上贡献 $u_j u_i^{\mathsf T}$。三项共用给出 $\mu=(7/15,3/5)^{\mathsf T}$ 和二阶矩 $\left(\begin{smallmatrix}11/25&2/25\\2/25&14/25\end{smallmatrix}\right)$，九项独立之和为 $\mu\mu^{\mathsf T}$。相减得
+
+$$
+C=\begin{pmatrix}2/9&-1/5\\-1/5&1/5\end{pmatrix},
+\qquad \det C=\frac{1}{225}.
+$$
+
+三角形的两倍面积为 $2/5$，代入面积公式也得到 $1/225$。若把第三个相位改成第一个，保持三项概率，块变为 $\frac29\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$，沿 $(1,1)^{\mathsf T}$ 的输入对所有分析轴均无差异。若三相位全相同，块为零。
+
+**实际正零点高度。** 固定 $t>0$。对 $k=1,2$，令 $x=e^{kt}$。附录 C.1 的闭端点 Landau 界给出按重数的 $\sum_{0<\gamma\le T}x^\rho=O_x(T)$。最近素数幂项所含的积分模长至多 $T$，包括 $x$ 本身是素数幂的情形。由冻结的临界线定理 [@thm-ou-ch03-imported-rh]，$x^\rho/\sqrt{x}=e^{ikt\gamma}$。再除以 $N(T)\sim T\log T/(2\pi)$，两个经验 Fourier 模式都趋于零。因此按高度计重取平均时，正弦和余弦的一阶矩趋于零，平方矩各趋于 $1/2$，交叉矩趋于零。经验协方差趋于 $I_2/2$。若全谱只有至多两个相位，所有这些有限协方差的行列式都为零，与极限矛盾。这里使用计数概率来证明相位至少有三个。制备窗对每个不同实际正高度赋严格正权，保证这些相位在实验模型中也有正概率。[闭端点 Landau 和](appendix-c.md#尖截断的陆道和) · [零点计数](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+也可以从素数幂的斜率跃量独立排除有限相位。取第一 Li 权的余弦读数 $F(y)=W^{-1}\sum_{\gamma>0}n_\gamma\cos(y\gamma)/(\gamma^2+1/4)$，其中 $W$ 是这组正高度权的总质量。由共轭配对，积分显式公式给出 $2W e^{y/2}F(y)=U(e^y)-\log(2\pi)+\mathrm{trivialT}(y)$（$y>0$）。临界线上没有零高度项，因为交错级数 $\eta(1/2)$ 为正且 $\zeta(1/2)=\eta(1/2)/(1-\sqrt2)$。从 $U(x)$ 的局部折线项 $\sum_{n\ge2}(\Lambda(n)/n)(x-n)_+$ 可见 $F$ 在 $\log p$（$p$ 为素数）处的右导数减左导数为 $\log p/(2W\sqrt p)$。离开素数幂的对数时，正半轴上的 $F$ 局部解析。[余弦读数的局部推导](#ou-app-li-two-axis-prime-two) · [冻结的积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)
+
+若 $t\gamma$ 只取有限个圆周相位 $\theta_i$，置 $P(z)=\prod_i(z^2-2\cos(\theta_i)z+1)=\sum_{j=0}^d P_j z^j$。每个正负频率的平移乘子 $e^{\pm it\gamma}$ 都是 $P$ 的根。由绝对收敛，$\sum_{j=0}^d P_j F(y+jt)=0$。从有限个有理数 $e^{jt}$（$1\le j\le d$）的既约分子、分母的素因子之外选取素数 $p$。若 $e^{jt}$ 无理，则 $p e^{jt}$ 无理。若它是既约分数 $a/b$，$b>1$ 时乘 $p$ 后仍非整数，$b=1$ 时 $a>1$ 且乘 $p$ 后至少有两个不同素因子。因此 $y=\log p$ 处只有零位移项有导数跃量。它的系数 $P_0=1$，与恒等式矛盾。第一 Li 窗在此充当证明实际算术谱相位支撑的工具。满秩结论适用于任何覆盖同一正高度谱的严格正权有限质量窗。
+
+**紧区间与任意晚的近返。** 有界三角函数和 $\sum_\gamma p_\gamma=1$ 保证 $C(t)$ 连续。固定全支撑窗后，$\lambda_-(t)>0$ 在非空紧区间 $K\subset(0,\infty)$ 上取得正最小值。第一 Li 窗 $w_\gamma=(\gamma^2+1/4)^{-1}$ 满足这些条件，由 $N(T)=O(T\log T)$ 分部求和可得有限质量。
+
+考察晚时刻度时，给定 $B>0$，取整数 $M>B$ 和有限非空头部 $I$，令 $\tau=\sum_{\gamma\notin I}p_\gamma$。给定整数 $Q\ge2$，将 $0$ 到 $Q^{|I|}$ 的各个整数倍向量 $(M\gamma/(2\pi))_{\gamma\in I}$ 取逐坐标小数部分，放进单位立方的 $Q^{|I|}$ 个小盒。同盒中两向量的倍数之差给出 $1\le q\le Q^{|I|}$。取 $t=Mq$，头部每一项的弦长 $|e^{it\gamma}-1|$ 至多 $2\pi/Q$。均值使到常向量的期望平方距离最小，因此
+
+$$
+\begin{aligned}
+0\le\lambda_-(t)\le\lambda_+(t)
+&\le\operatorname{tr}C(t)\\
+&\le\mathbb E\|u_G-(0,1)^{\mathsf T}\|^2\\
+&\le(1-\tau)(2\pi/Q)^2+4\tau.
+\end{aligned}
+$$
+
+任给 $\varepsilon>0$，取头部使 $\tau<\varepsilon/8$，再选 $Q$ 使 $(2\pi/Q)^2<\varepsilon/2$，即得 $t>B$ 且两个奇异值同时小于 $\varepsilon$。这一步只用可数离散概率窗。它控制的总迹就是两个相位坐标的方差之和。实际谱的全支撑窗还保证每个正刻度的分辨严格非零。
+
 ### 短时矩阵与移动截止 {#ou-app-li-two-axis-short-time}
 
 `ARGUED` 沿用前文的旋转顺序。在固定右手正交标架中，先主动绕 $x$ 轴转 $tG_1$，再绕 $y$ 轴转 $tG_2$。共用与独立抽样下，各臂的边缘律均为全体正零点纵坐标的 Li 权 $n_\gamma/[W(\gamma^2+1/4)]$。第一步的 $z$ 分量是 $y\sin(tG_1)+z\cos(tG_1)$，再乘 $\sin(tG_2)$ 或 $\cos(tG_2)$ 便得到进入输出 $x$ 或 $z$ 的项。单臂项在相减时抵消，独立抽样使乘积的期望分解。因此共用减独立的子块为 $C(t)=\operatorname{Cov}(f(tG),f(tG))$，其中 $f(u)=(\sin u,\cos u-1)^{\mathsf T}$。把余弦坐标平移一个常数，协方差保持原值。[素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)

@@ -47,6 +47,55 @@ Use the same height-dependent probability $r=3/4+f_1/4$ for both preparations. A
 
 ## Two-axis readings with positive-ordinate Li weights {#ou-app-li-two-axis}
 
+### Phase support, planar rank, and near returns {#ou-app-li-two-axis-rank}
+
+Use the signed readout of the chapter. In a fixed right-handed orthonormal frame, rotate about $x$ by $tG_1$, then about $y$ by $tG_2$. One preparation shares a single draw. The other redraws independently from the same marginal law. Each distinct ordinate has probability $p_\gamma=n_\gamma w_\gamma/Z$, where $n_\gamma$ is its analytic multiplicity, $w_\gamma\ge0$, and $Z=\sum_{\gamma>0}n_\gamma w_\gamma$ satisfies $0<Z<\infty$. Continuous angles and joint sampling are `MODEL` inputs. [Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+`ARGUED` Put $u_\gamma=(\sin(t\gamma),\cos(t\gamma))^{\mathsf T}$ and $\mu=\mathbb E u_G$. In the difference of mean rotations, only the block $C(t)=\mathbb E[u_Gu_G^{\mathsf T}]-\mu\mu^{\mathsf T}$ in output rows $(x,z)$ and input columns $(y,z)$ can be nonzero. For any planar vector $v$, we have $v^{\mathsf T}C(t)v=\operatorname{Var}(v^{\mathsf T}u_G)$. A nonzero $v$ lies in the kernel exactly when all positive-probability phase points lie on a line perpendicular to $v$. A line meets the circle in at most two points. Thus one, exactly two, and at least three distinct phases give ranks $0,1,2$, respectively, for finite or countable windows. Distinct ordinates can have coincident phases when $t(\gamma_i-\gamma_j)\in2\pi\mathbb Z$. The $x$ input axis always lies in the kernel of the full three-dimensional matrix.
+
+Let $\lambda_-\le\lambda_+$ be the two eigenvalues of $C(t)$, which are also its singular values. For any unit input $v$ with $C(t)v\ne0$, analyzing in the unit direction of $C(t)v$ gives the largest absolute gap $\|C(t)v\|$. Minimizing over unit planar inputs gives $\lambda_-(t)$. In the antipodal two-point window in the chapter, each trial along the best signed analyzer gives $+1$ or $-1$. Squaring before averaging gives $1$ for both preparations in this example.
+
+**A lower bound from triangle area.** Enumerate the positive-probability ordinates and write $u_i=u_{\gamma_i}$, $p_i=p_{\gamma_i}$. Let $A_{ijk}$ be the area of the triangle through the three phase points. Set $b_i=(1,u_i^{\mathsf T})^{\mathsf T}$. The upper-left entry of the augmented second moment $\sum_i p_i b_i b_i^{\mathsf T}$ is $1$, and the corresponding Schur complement is $C(t)$. For a finite head, the augmented matrix is the product of the matrix with columns $\sqrt{p_i}\,b_i$ and its transpose. Cauchy–Binet expands its determinant as the sum of the squared three-column minors. For a countable window, the finite heads use the original probabilities and converge entrywise to the full matrix. The sum of nonnegative terms increases to its limit. Hence
+
+$$
+\begin{aligned}
+\det C(t)&=\sum_{i<j<k}p_i p_j p_k(2A_{ijk})^2,\\
+\operatorname{tr}C(t)&=1-\|\mu\|^2\le1.
+\end{aligned}
+$$
+
+Since $\lambda_+\le1$, the identity $\det C=\lambda_-\lambda_+$ gives $\lambda_-\ge\det C$. Keeping any one triangle gives $\lambda_-(t)\ge p_i p_j p_k(2A_{ijk})^2$. If the reported block has operator-norm error at most $\eta$, the variational formula for singular values and the triangle inequality give an error of at most $\eta$ in each singular value. If each entry subtracts two coordinate means with absolute errors of at most $\varepsilon$ each, the Frobenius norm of the error is at most $4\varepsilon$, so one can take $\eta=4\varepsilon$.
+
+**A rational phase example.** Take the three synthetic triples $(p_i,\cos(t\gamma_i),\sin(t\gamma_i))$ to be $(1/2,1,0)$, $(1/3,0,1)$, and $(1/6,3/5,4/5)$. The shared preparation takes the three pairs $(i,i)$ with weights $p_i$. The independent preparation takes the nine ordered pairs $(i,j)$ with weights $p_i p_j$. In the order $R_yR_x$, each pair contributes $u_j u_i^{\mathsf T}$ to the block. The three shared pairs give $\mu=(7/15,3/5)^{\mathsf T}$ and the second moment $\left(\begin{smallmatrix}11/25&2/25\\2/25&14/25\end{smallmatrix}\right)$. The nine independent pairs sum to $\mu\mu^{\mathsf T}$. Subtraction gives
+
+$$
+C=\begin{pmatrix}2/9&-1/5\\-1/5&1/5\end{pmatrix},
+\qquad \det C=\frac{1}{225}.
+$$
+
+Twice the triangle area is $2/5$, so the area formula also gives $1/225$. Replace the third phase with the first, keeping all three probabilities. The block becomes $\frac29\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$, and the input along $(1,1)^{\mathsf T}$ gives zero difference for every analyzer. If all three phases coincide, the block is zero.
+
+**The actual positive zero ordinates.** Fix $t>0$. For $k=1,2$, set $x=e^{kt}$. The inclusive Landau bound of Appendix C.1 gives $\sum_{0<\gamma\le T}x^\rho=O_x(T)$ with multiplicity. The integral in the nearest-prime-power term has modulus at most $T$, including when $x$ itself is a prime power. By the frozen critical-line theorem [@thm-ou-ch03-imported-rh], $x^\rho/\sqrt{x}=e^{ikt\gamma}$. Dividing by $N(T)\sim T\log T/(2\pi)$ makes both empirical Fourier modes tend to zero. Thus, in the counting average, the sine and cosine first moments tend to zero, their squared moments tend to $1/2$, and the mixed moment tends to zero. The empirical covariance tends to $I_2/2$. If the whole spectrum had at most two phases, all these finite covariance matrices would have determinant zero, contradicting the limit. This argument uses the counting law to find at least three phase points. A preparation window with strictly positive weight on each distinct actual positive ordinate gives those phases positive probability. [Landau sum with a sharp height cutoff](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Zero counting](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+The prime-power slope jumps independently rule out a finite phase set. Use the first Li cosine reading $F(y)=W^{-1}\sum_{\gamma>0}n_\gamma\cos(y\gamma)/(\gamma^2+1/4)$ with positive-ordinate mass $W$. Pairing conjugate zeros in the integrated explicit formula gives $2W e^{y/2}F(y)=U(e^y)-\log(2\pi)+\mathrm{trivialT}(y)$ for $y>0$. There is no zero at ordinate zero on the critical line because the alternating series $\eta(1/2)$ is positive and $\zeta(1/2)=\eta(1/2)/(1-\sqrt2)$. The locally finite hinge sum $\sum_{n\ge2}(\Lambda(n)/n)(x-n)_+$ in $U(x)$ gives a right-minus-left derivative jump of $\log p/(2W\sqrt p)$ for $F$ at $\log p$, where $p$ is prime. On the positive axis away from logs of prime powers, $F$ is locally analytic. [Local derivation for the cosine reading](#ou-app-li-two-axis-prime-two) · [Frozen integrated explicit formula](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)
+
+If $t\gamma$ has only finitely many phases $\theta_i$ modulo $2\pi$, set $P(z)=\prod_i(z^2-2\cos(\theta_i)z+1)=\sum_{j=0}^d P_j z^j$. Every translation multiplier $e^{\pm it\gamma}$ is a root of $P$. Absolute convergence gives $\sum_{j=0}^d P_j F(y+jt)=0$. Choose a prime $p$ outside the finite set of prime divisors of the reduced numerators and denominators of the rational values among $e^{jt}$ for $1\le j\le d$. If $e^{jt}$ is irrational, $p e^{jt}$ is irrational. If it is a reduced fraction $a/b$ with $b>1$, multiplying by $p$ leaves it nonintegral. If $b=1$, then $a>1$ and $pa$ has at least two distinct prime factors. Thus at $y=\log p$ only the unshifted term has a derivative jump. Its coefficient is $P_0=1$, a contradiction. The first Li window here supplies a proof about the phase support of the arithmetic spectrum. The rank conclusion applies to any finite-mass window with strictly positive weights across that spectrum.
+
+**Compact intervals and arbitrarily late near returns.** The trigonometric functions are bounded and $\sum_\gamma p_\gamma=1$, so $C(t)$ is continuous. For a fixed window of full support, $\lambda_-(t)>0$ attains a positive minimum on each nonempty compact interval $K\subset(0,\infty)$. The first Li window $w_\gamma=(\gamma^2+1/4)^{-1}$ meets these conditions. Partial summation with $N(T)=O(T\log T)$ gives finite mass.
+
+For late ticks, fix $B>0$, choose an integer $M>B$ and a finite nonempty head $I$, and let $\tau=\sum_{\gamma\notin I}p_\gamma$. For an integer $Q\ge2$, take coordinatewise fractional parts of the $0$ through $Q^{|I|}$ integer multiples of $(M\gamma/(2\pi))_{\gamma\in I}$. Put them in $Q^{|I|}$ equal boxes in the unit cube. The difference of two multiples in the same box gives $1\le q\le Q^{|I|}$. At $t=Mq$ each head phase has chord distance $|e^{it\gamma}-1|$ at most $2\pi/Q$. The mean minimizes the expected squared distance to a constant vector, so
+
+$$
+\begin{aligned}
+0\le\lambda_-(t)\le\lambda_+(t)
+&\le\operatorname{tr}C(t)\\
+&\le\mathbb E\|u_G-(0,1)^{\mathsf T}\|^2\\
+&\le(1-\tau)(2\pi/Q)^2+4\tau.
+\end{aligned}
+$$
+
+Given $\varepsilon>0$, choose the head with $\tau<\varepsilon/8$ and take $Q$ with $(2\pi/Q)^2<\varepsilon/2$. Then some $t>B$ gives both singular values below $\varepsilon$. This step uses only a countable discrete probability window. It bounds the trace, which is the sum of the two phase-coordinate variances. Full support on the actual spectrum also guarantees a strictly positive gain at every positive tick.
+
 ### The short-time matrix and a moving cutoff {#ou-app-li-two-axis-short-time}
 
 `ARGUED` Keep the order of rotations from the chapter. In a fixed right-handed orthonormal frame, rotate actively about $x$ by $tG_1$, then about $y$ by $tG_2$. In both the shared and independent preparations, each arm has the same marginal law on all positive zero ordinates, with Li weights $n_\gamma/[W(\gamma^2+1/4)]$. The first turn gives the $z$ component $y\sin(tG_1)+z\cos(tG_1)$. The second multiplies this by $\sin(tG_2)$ for the $x$ output and by $\cos(tG_2)$ for the $z$ output. Single-arm terms cancel in the difference, and under independence the expectations of products factor. The shared-minus-independent block is therefore $C(t)=\operatorname{Cov}(f(tG),f(tG))$, where $f(u)=(\sin u,\cos u-1)^{\mathsf T}$. The covariance is invariant under a constant shift of the cosine coordinate. [Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md)

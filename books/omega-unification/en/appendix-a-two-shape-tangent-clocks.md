@@ -205,3 +205,19 @@ N_\alpha=\left\lceil\frac{\log\alpha}{\log(1-q_\epsilon)}\right\rceil
 $$
 
 This calculation assumes a fixed scale on every trial and zero dark counts for the flat clock. The logarithmic factor comes from the full zero spectrum, and the spherical constant comes from sampling the orthogonal frame.
+
+## Separating one signed arc from two with a variance calibration {#ou-signed-orthogonal-noise-boundary}
+
+`ARGUED` Use the shared constant-speed timing convention for the [one-arc and two-step signed readouts](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-native-gates). Let the positive normalized leg lengths be $\ell_1,\ell_2$, and write $A=\ell_1+\ell_2$, $D=|\ell_1-\ell_2|$, $S=A^2$, and $\Delta=A^2-D^2=4\ell_1\ell_2$. At a relative short-arc scale $\epsilon$, one arc has a fair signed report $\pm\epsilon A$. The two-step readout is symmetric under common sign reversal. Its absolute report is $\epsilon A$ with probability $1-q$ and $\epsilon D$ with probability $q$, where $q$ is the probability that the two signs disagree. Add independent Gaussian readout noise of variance $1+\delta\epsilon^2$, with unknown $\delta\in[-c,c]$. Require each hypothesis's error to meet a common target uniformly over its own calibrations.
+
+For $q=0$ the entire signed increment law agrees. For $q>0$ the two second-moment coefficients differ by $q\Delta$. The fourth cumulant of the one-arc signal is $-2S^2\epsilon^4$. The two-step signal has second and fourth moment coefficients $S-q\Delta$ and $S^2-2Sq\Delta+q\Delta^2$. Therefore the fourth cumulant gap is $\epsilon^4\Delta_4$, with
+
+$$
+\Delta_4=q\Delta\,[4S+(1-3q)\Delta]>0.
+$$
+
+Gaussian noise adds to the second cumulant and leaves the fourth cumulant fixed. Put $g=q\Delta-2c$ and $z=\Phi^{-1}(1-\eta)$ for target error $0<\eta<1/2$. If $g>0$, the two variance bands have a gap $g\epsilon^2$. The sample second moment has limiting per-reading variance $2$. The nearest endpoint pair has single-reading chi-squared distance with leading term $g^2\epsilon^4/2$. The normal threshold at the gap midpoint and the endpoint likelihood lower bound give leading count $8z^2\epsilon^{-4}/g^2$.
+
+For $g\le0$ two allowed calibrations give equal variance. The sample fourth cumulant uses $\overline{Y^4}-3(\overline{Y^2})^2$, whose centered influence at the standard normal limit is $H_4(Y)=Y^4-6Y^2+3$ and has variance $24$. Its mean gap is asymptotically $\Delta_4\epsilon^4$, uniformly over the compact calibration band. At exactly matched variance, the two densities' relative Hermite expansions first differ in $H_4$, giving single-reading chi-squared leading term $\Delta_4^2\epsilon^8/24$. The independent likelihood limit meets the same error as the midpoint cumulant test. Thus the leading count is $96z^2\epsilon^{-8}/\Delta_4^2$, including variance bands that touch.
+
+If $c>0$ and $q=q(\epsilon)$ decreases to zero, the matched-variance density difference has a factor $q$, since the two laws coincide at $q=0$. The Hermite remainder after the fourth term can be bounded by $O(q\epsilon^6)$ in Gaussian weighted norms by differentiating the matched densities in $q$. The same threshold and likelihood comparisons give leading count $96z^2\epsilon^{-8}/[q^2\Delta^2(4S+\Delta)^2]$. When actual zero ordinates select the gate labels, use classical RH for the zero preparation and calibrate the sign-disagreement probability in that protocol. [Zero-window gate preparation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7293931854)
