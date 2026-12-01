@@ -247,7 +247,7 @@ The [positive zero count](ch03-s04-poisson-preparations-and-clock-readouts.md#ou
 
 ### Can three speed settings measure the weight of an isolated zero? {#ou-corner-three-cap-test}
 
-Take the [speed scan](#ou-corner-speed-cap-scan) at fixed arc size and gain. Use the calibrated threshold coordinate $p=k_h(H)$ and set $V=k_h(F_h)$. Since $k_h$ increases on $[0,\pi/h]$, the normalized mean at this setting is $J_h(p)=\mathbb E\min(V,p)$. Choose $0<d<p$ with $p+d<k_h(\pi/h)$. Set the three physical speed caps using $H=k_h^{-1}(p-d),k_h^{-1}(p),k_h^{-1}(p+d)$ in turn. Then
+`ARGUED` Take the [speed scan](#ou-corner-speed-cap-scan) at fixed arc size and gain. Use the calibrated threshold coordinate $p=k_h(H)$ and set $V=k_h(F_h)$. Since $k_h$ increases on $[0,\pi/h]$, the normalized mean at this setting is $J_h(p)=\mathbb E\min(V,p)$. Choose $0<d<p$ with $p+d<k_h(\pi/h)$. Set the three physical speed caps using $H=k_h^{-1}(p-d),k_h^{-1}(p),k_h^{-1}(p+d)$ in turn. Then
 $$
 B_h(p,d)=\frac{2J_h(p)-J_h(p-d)-J_h(p+d)}d
 =\mathbb E\left(1-\frac{|V-p|}d\right)_+ .
@@ -285,9 +285,9 @@ For fixed gain $g>0$, $\rho\sim8g^4t^{10}$ and $\tau\sim2Kt^2$. The total actuat
 
 ### How many gain settings resolve a height folded by full turns? {#ou-corner-folded-height-gains}
 
-The [speed scan](#ou-corner-speed-cap-scan) at gain scale $h$ reads the folded height $f_T(x)=\operatorname{dist}(x,T\mathbb Z)$ for $x=|\Gamma|$ and $T=2\pi/h$. Consider a device that can keep one preparation fixed while comparing gains. For example, an ideal sweep of the cap on one stored draw gives a reading proportional to $k_h(\min(f_T(x),H))$. Its increasing part ends at $H=f_T(x)$, including the limiting cases of an identically zero signal and saturation at $T/2$. This is a joint measurement assumption.
+`MODEL` The [speed scan](#ou-corner-speed-cap-scan) at gain scale $h$ reads the folded height $f_T(x)=\operatorname{dist}(x,T\mathbb Z)$ for $x=|\Gamma|$ and $T=2\pi/h$. Consider a device that can keep one preparation fixed while comparing gains. For example, an ideal sweep of the cap on one stored draw gives a reading proportional to $k_h(\min(f_T(x),H))$. Its increasing part ends at $H=f_T(x)$, including the limiting cases of an identically zero signal and saturation at $T/2$. This is a joint measurement assumption.
 
-Two heights $x,y\ge0$ coincide in channel $i$ exactly when $y-x\in T_i\mathbb Z$ or $y+x\in T_i\mathbb Z$. If $T_1/T_2$ is irrational, the same choice of sign in both channels implies $x=y$. With opposite choices the distinct candidates are precisely the pairs
+`ARGUED` Two heights $x,y\ge0$ coincide in channel $i$ exactly when $y-x\in T_i\mathbb Z$ or $y+x\in T_i\mathbb Z$. If $T_1/T_2$ is irrational, the same choice of sign in both channels implies $x=y$. With opposite choices the distinct candidates are precisely the pairs
 $$
 \left\{\tfrac12|kT_1-\ell T_2|,\ \tfrac12|kT_1+\ell T_2|\right\},\qquad k,\ell\in\mathbb Z,\quad k\ell\ne0 .
 $$
