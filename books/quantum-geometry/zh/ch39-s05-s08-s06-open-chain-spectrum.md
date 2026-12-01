@@ -364,7 +364,7 @@ $$
 若 $N\ge K_\rho e^u$，则 $p_{N,s}(\varepsilon)>0$ 且 $\log(1/p_{N,s}(\varepsilon))=u+O_\rho(1)$，余项对 $N,s,\varepsilon$ 一致。
 
 对下界，先取奇数 $k\ge3$。按 $W=\tau^{k+2}(W)$ 将键字分块时，每个完整块 $\tau^{k+2}(X)$ 都以 $\tau^{k+1}(A)$ 开头。设块的首键在链内编号为 $j$，取站点偏移
-$b=j+m_{k-1}$、$d=j+m_k$、$c=j+m_{k+1}$。这里 $m_i=|U_i|$，$U_i$ 是 $\tau^i(A)$ 的前缀，交替电荷为 $q_i=1-(-1)^i(i^2+3i+1)$。各 $\tau^i(A)$ 相互嵌套，故这三个 $U_i$ 都是共同首块 $\tau^{k+1}(A)$ 的前缀。$U_{k+1}$ 后还有非空尾字，因此 $b<d<c$ 都落在该完整块的键指标范围内，也都是物理站点。由 $m_i\equiv i\pmod 2$，$d-b$ 为奇数、$c-b$ 为偶数，对块起点 $j$ 的两种奇偶性都成立。前缀及其电荷见 [@thm-ch39-p2e-tribonacci-prefix-log-refutation] 的证明。
+$b=j+m_{k-1}$、$d=j+m_k$、$c=j+m_{k+1}$。这里 $m_i=|U_i|$，$U_i$ 是 $\tau^i(A)$ 的前缀，交替电荷为 $q_i=1-(-1)^i(i^2+3i+1)$。各 $\tau^i(A)$ 相互嵌套，故这三个 $U_i$ 都是共同首块 $\tau^{k+1}(A)$ 的前缀。上文的前缀递推式给出 $m_{i+1}-m_i=|\tau^{i+1}(C)|>0$，而 $U_{k+1}$ 后还有非空尾字。因此 $b<d<c$ 都落在该完整块的键指标范围内，也都是物理站点。由 $m_i\equiv i\pmod 2$，$d-b$ 为奇数、$c-b$ 为偶数，对块起点 $j$ 的两种奇偶性都成立。前缀及其电荷见 [@thm-ch39-p2e-tribonacci-prefix-log-refutation] 的证明。
 
 记 $F([v,z))$ 为链内键 $v,\ldots,z-1$ 的交替电荷，首项取正号。由于 $m_{k-1}$ 是偶数，从 $b$ 重新计数得到
 
