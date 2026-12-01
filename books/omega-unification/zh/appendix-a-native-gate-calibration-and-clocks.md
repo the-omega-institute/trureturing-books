@@ -174,6 +174,19 @@ $$
 
 这里完整圆周取 $C=1$，已知取向的单提升取 $C=\sin(h/2)$。空集和全集精确实现纯设置。以上误差界要求门址抽取独立于候选状态及用于得分的算术样本。以 $X=4096$ 为例，逐项用有理区间包围对数，得到 $0.179029<E_X<0.179031$，模 $4$ 余 $1$ 的半集权重比 $1/2$ 多 $0.000383$ 至 $0.000384$。 [算术门址推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308792211)
 
+### 保留变爻壳的剩余类登记 {#ou-native-gate-shell-residues}
+
+若比较要区分变爻壳，可以用保留变爻掩码的登记。把内外卦记为三个二进制位组成的地址 $a,b$，令 $t=a\mathbin{\mathrm{xor}}b=t_0+2t_1+4t_2$，$p=(t_0+t_1+t_2)\bmod2$，$u=t_1+2t_2$。把这对门址登记为 $r=(-1)^p5^{4a+u}\pmod{128}$。因为 $5$ 模 $128$ 的阶为 $32$，从 $r$ 可读回符号 $p$ 和指数 $4a+u$，进而恢复 $a,b$。模 $4$ 读出奇偶，模 $16$ 读出整个 $t$。四个壳 $d_H=0,1,2,3$ 分别对应模 $16$ 余数 $\{1\},\{7,11,15\},\{5,9,13\},\{3\}$。每个模 $16$ 奇剩余类有八个模 $128$ 提升。模 $8$ 及更低的二幂模数，每个这样的归约纤维至少有十六枚门址。八枚纯卦因此确定了四壳同时可读的最小二幂模数 $16$。 [六十四个双侧旋子的变爻分层](https://github.com/the-omega-institute/trureturing-books/blob/79d3970974ce7dee229c07d4cde7ede2198725a3/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+
+单位种子态上相对旋子的标量保真度为 $\kappa=(1-d_H/2)^2$。设 $H=\{r\equiv1\bmod16\}$，$K=\{r\equiv1\bmod4\}$，则 $\kappa=1_H+\tfrac14 1_{K^{\mathrm c}}$。记 $S$ 为模 $16$ 的六个除主特征和 $\chi_4$ 以外的特征之和。正交性给出 $S=8\,1_H-1-\chi_4$，从而
+
+$$
+\kappa=\frac14+\frac18S,\qquad
+\kappa^2=\frac5{32}+\frac3{32}\chi_4+\frac18S.
+$$
+
+奇偶特征 $\chi_4$ 在保真度均值中精确相消，在二阶矩中保留。用同一平滑算术权重取平均，均值相对 $1/4$ 的偏差至多为 $\sqrt6/8$ 乘相应六项 $W_\chi/W_0$ 的欧氏范数，其中各特征提升到模 $128$。上节的权重界给出 $O(X^{-1/2})$。在 $X=4096$，有理区间把均值偏差夹在 $-0.001568299$ 和 $-0.001568298$ 之间。 [剩余类登记与保真度矩](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309212408)
+
 ## 累积误差与路径用时
 
 ### 固定门数下的最坏闭合误差 {#ou-closed-error-finite-polygon-optimum}
