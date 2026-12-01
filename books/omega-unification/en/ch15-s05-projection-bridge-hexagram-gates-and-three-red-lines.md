@@ -276,6 +276,16 @@ For any fixed unit seed $X$, translate the two arcs $X\to r_aX\to r_aX\bar r_b$ 
 
 For fixed $X$, summing the address law over the $k(X)$ qualifying labels gives $\Pr_T(\text{continuation}\mid X)=k(X)(1+O(1/\log T))/64$. The probability is exactly zero when no labels qualify. Its leading term is $1/32$ for two labels and $1/8$ for eight. Continuation here concerns oriented arcs in the round quaternion sphere. The physical path and duration of a compiled gate depend on its implementation.
 
+`ARGUED` Fix the gate set and vary the input ray. Choose $a\in\mathbb Q^4\setminus\{0\}$ and write $N=\sum a_j^2$. In one registered frame, apply the $64$ gates to independently prepared copies of $a/\sqrt N$. Record the exact scalar intensity of each gate and erase the addresses, retaining multiplicities. For left and right unit rotors $l,r$, the probe line is spanned by $b=\bar l r$ and the intensity is $I=\langle a,b\rangle^2/N$. Each of the four coordinate axes occurs eight times and each of the eight half-integral probe lines occurs four times. Every nonzero reading gives the same rational square class $[I]=[N]$.
+
+Along one imaginary coordinate direction, prepare the start $[1:0:0:0]$, half-step $[1:1:0:0]$ and second step $[0:1:0:0]$ separately and probe each with the full gate set. The start and the second step each give $24$ zeros, $32$ quarters and $8$ ones. The half-step gives $32$ zeros and $32$ halves. Complete reports from different norm square classes share at most $24$ entries, all zero. If the same damaged report fits both originals, at least $64-e-2t$ entries must match between them. If $e$ entries are erased and at most $t$ retained entries arbitrarily replaced, $e+2t<40$ guarantees unique recovery of the square class. At equality the half-step and second-step records can be changed into one common report. [Gate counts and construction of the common report](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7322900336)
+
+Suppose $N=pu^2$ for a prime $p$ and $0\ne u\in\mathbb Q$. In any nonzero intensity written in lowest terms, $p$ is the unique prime whose exponents in the numerator and denominator differ by an odd integer. For example, $v_7(1/28)=-1$. How many gates can read zero in this square class? The maximum is $32$ for $p=2$, $16$ for odd primes $p\equiv1,5\pmod8$, $8$ for $p\equiv3\pmod8$, and zero for $p\equiv7\pmod8$. In the last case, a rational orthogonal transformation carries any chosen probe direction to a coordinate axis. A zero intensity would give $A^2+B^2+C^2=pD^2$ after clearing denominators. If $D$ is even, reduction modulo four forces $A,B,C$ all even. After common factors have been removed, $D$ is odd and three squares would have to sum to seven modulo eight. Thus for this class the exact rational intensity of any one gate identifies $p$. [Bounds and extremal inputs in the other three cases](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7322557257)
+
+`ARGUED` When intensity measurements carry error, the preparation height affects prime discrimination. Choose an integer quaternion $a$ of squared length exactly $n\equiv7\pmod8$, and prepare $x=a/\sqrt n$. With $l,r$ among the eight unit trigram rotors, the ideal intensity of the normalized rotation against reference state $1$ is $I=\operatorname{Re}(lx\bar r)^2$. Any of the $64$ gate addresses may have been used. The report contains only an estimate of $I$. Over all inputs on this integer shell and all addresses, the possible ideal intensities are precisely $j^2/(4n)$ for $1\le j\le\lfloor2\sqrt n\rfloor$ with $8\nmid j$. An even index $j=2k$ uses a coordinate probe, so $n-k^2$ must be a sum of three integer squares. Its residue modulo eight is seven if $4\mid k$, and three or six otherwise. The three-square theorem permits precisely the last two residues here. For odd $j$, write $4n-j^2$ as a sum of three odd squares and choose signs on their roots so their sum with $j$ is divisible by four. In the order-four Hadamard matrix with all-positive first row and two sign changes in each other row, all four transformed entries are then divisible by four. Dividing by four gives an integer input with signed coordinate sum $j$, attaining the required intensity on a half-integral probe line.
+
+If $n$ is known to be either $7$ or $23$, the closest intensities from the two classes are $1/28$ and $1/23$. With the address erased and absolute reporting error at most $\varepsilon$, the condition $\varepsilon<5/1288$ guarantees discrimination. At equality both classes can report the midpoint. If instead $n=pu^2$ for an unknown $p\in\{7,23\}$ and a positive odd integer $u$ of unbounded size, the minimum intensity $1/(4pu^2)$ can approach zero in each class, so there is no uniform positive error threshold. [Integer-shell spectrum and attaining inputs](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7323586544)
+
 `ARGUED` How can one scalar reading tell whether the state has returned to the integer lattice at a given step? Start at $q_0=1$ and apply the normalized gate $q_n=u_{\alpha_n}q_{n-1}\overline{u_{\beta_n}}$ at each beat. Half-integral intermediate states are allowed, so the trajectory evolves in the group of unit Hurwitz quaternions. Fix a unit probe $v=(a,b,c)/D$ with integer $a,b,c,D$, $D>0$, $\gcd(a,b,c,D)=1$, and $a^2+b^2+c^2=D^2$. Regard $v$ as a pure imaginary quaternion. With $q=q_n$ the state after step $n$, measure at that step $x=v\cdot(qv\bar q)$, the dot product of the initial and rotated directions. Squares modulo four are zero or one, so $D$ is odd and exactly one of $a,b,c$ is odd. An integral unit acts by coordinate sign changes. Its numerator $D^2x$ is a signed sum of the three squares and is odd. A half-integral unit acts by a signed three-cycle. Its numerator is a signed sum of $ab,bc,ca$ and is even. The first odd numerator at a positive beat gives the first return to the integer lattice. An odd scaled numerator on the first beat counts as an immediate return. If all numerators in a finite record are even, the trajectory is still outside the lattice at its final beat. Taking the absolute value preserves parity. If the error in each scalar reading has magnitude strictly less than $1/(2D^2)$, multiplying the reading by the known $D^2$ and rounding to the nearest integer recovers the class.
 
 Equality permits two different endpoints for infinitely many denominators. Choose $v=(t,t,t+1)/D$. Starting at $(s,D)=(1,1)$, iterate $(s,D)\mapsto(7s+12D,4s+7D)$ and put $t=(s-1)/3$. The recurrence preserves $s^2-3D^2=-2$ and $s\equiv1\pmod3$, giving $2t^2+(t+1)^2=D^2$. Set $u=(1+i+j+k)/2$. On the first beat the rotor labels $(u_{\alpha_1},u_{\beta_1})=(u,u)$ give $u\bar u=1$. The labels $(u,\bar u)$ give $uu=u^2$, which sends $(i,j,k)$ to $(k,i,j)$. Their readings are $1$ and $1-1/D^2$. The midpoint is compatible with either state. For example, $v=(6,6,7)/11$ gives $1$ and $120/121$. [Gate replay and error boundary](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7295939024)
@@ -301,6 +311,8 @@ $$
 `NUM` With $s=2^{-d}$, at depths $d\ge3$ the total-variation distances from uniform on the 288 linear maps and on the 144 ray maps are both $\frac89s-(-1)^d\frac49s^2$. For the 576 signed pairs the distance is $\frac{209}{144}s+\frac{71}{144}s^2-\frac{23}{18}s^3+\frac13s^4$ at even depths $d\ge4$, and $\frac{209}{144}s-\frac{35}{144}s^2-\frac{29}{18}s^3-\frac13s^4$ at odd depths $d\ge5$. To obtain the table, let $P$ be convolution by the uniform measure on the eight trigrams and $\mu_1$ the one-step law. Exact rational convolution on the 24 units gives $(P-I)(P+I/2)(P-I/2)(P+I/4)\mu_1=0$. Projecting onto these four distinct roots gives the displayed coefficients (`ARGUED`). Summing pair probabilities over central signs gives the two visible distributions. For each parity the deviation of an orbit mass from its uniform value is a polynomial of degree at most four in $s$. Exact rational checks show that its Bernstein coefficients have one weak sign on $[0,1/16]$ for even depths or $[0,1/32]$ for odd depths. Summing the resulting absolute deviations and dividing by two gives the formula for those depths. At depth three, direct convolution gives $17/144$ for both the linear and ray maps and $6481/36864$ for the signed pairs. [Exact convolution, sign orbits and Bernstein coefficients](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298808639)
 
 `ARGUED` Under Chapter 3's sharp-cutoff sampling law, draw one ordinate $\gamma$ of a nontrivial zeta zero with $0<\gamma\le T$, giving equal weight to each occurrence counted with analytic multiplicity. Use this same $\gamma$ to form the six prime phases and successively double those phases to obtain the word. For a sufficiently large fixed $C$ and $\log T\ge C2^d$, Chapter 3 gives relative error $O(2^d/\log T)$ from the Haar probability, uniformly in the word and depth, using the frozen RH theorem as its critical-line input. Summing over all words with endpoint in any nonempty attainable set gives the same relative error for its probability. The resulting endpoint law is within $O(2^d/\log T)$ in total variation of the Haar endpoint law. Taking $d=\lfloor\tfrac12\log_2\log T\rfloor$ gives distance $O((\log T)^{-1/2})$ from uniform under each of the three endpoint conventions. [@thm-ou-ch03-imported-rh] · [Individual word frequencies under the sharp cutoff](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+`ARGUED` The same zero sampling law bounds the probability that a single endpoint measurement misses a norm prime. Fix a rational homogeneous input $a$ with $N=\sum a_j^2=pr^2$, where $p$ is prime and $0\ne r\in\mathbb Q$. Apply a word of depth $d\ge1$ with left and right unit rotors $g,h$ to $a/\sqrt N$. By the preceding criterion for a nonzero intensity, the endpoint loses its prime label exactly when $I=\operatorname{Re}(ga\bar h)^2/N=0$. Write $\delta=4^{-d}$. Under the Haar law the unoriented probe line $[\bar gh]$ has weight $(1+2\delta)/12$ on each of the four coordinate axes and $(1-\delta)/12$ on each of the eight half-integral directions. Using the [one-sided rotor convolution](https://github.com/the-omega-institute/trureturing-books/blob/f48cfbdc4b38e06fe89ad5562a98a16f3e22cc2c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3), sum these weights over the coordinate axes and half-integral lines that give zero. At $d=1$ their respective weights are $8/64$ and $4/64$ per line, recovering the single-gate counts above. Maximized over inputs in the given norm square class, the probability of a zero reading is $1/2$ for $p=2$, $(1+2\delta)/6$ for $p\equiv1,5\bmod8$, $(1+2\delta)/12$ for $p\equiv3\bmod8$, and zero for $p\equiv7\bmod8$. Summing the individual-word estimate above over the zero words for each input gives a relative correction $O(2^d/\log T)$ to each of the first three maxima in the same height range. In the last class a single exact rational intensity reading identifies $p$ for every gate word. [Direction convolution, extremal inputs and word counts](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7322894023)
 
 `ARGUED / CERT` In a finite zero window one can balance the signs of the trace-zero gates while preserving the distribution on projective endpoints. For this experiment take the first twelve primes and at one ordinate $\gamma$ split $\operatorname{sgn}\cos(\gamma\log p)$ into trigrams for $L_1,R_1,L_2,R_2$. The frozen classical RH gives the normalized phase $p^{\rho-1/2}=e^{i\gamma\log p}$. The two-beat endpoint is $T(x)=(L_2L_1)x\overline{R_2R_1}$. Trace zero means that at least one factor is purely imaginary. Reversing and conjugating the two rotors on that side sends $T$ to $-T$ within the native address set. Integer enumeration gives 63 such pairs. Both signs occur for 47 pairs among the first 512 actual zeros and for 62 through zero 1709. Zero 1710 first completes the support, and the cutoff can be $2208$. Strictly positive weights cannot balance a pair represented on only one side.
 
@@ -395,6 +407,97 @@ $$
 For $\alpha,\beta\in\{\chi,\bar\chi\}$ the multiplicity is one, so this partial trace does not increase rank. A pure joint probe with ancillary dimension $d_A$ has $\operatorname{rank}R\le d_A$, and compression cannot increase rank. Hence $4=\operatorname{rank}R_{\alpha\beta}\le d_A$. If a fixed POVM exactly distinguishes the outputs of a mixed probe, every pure component with positive weight in a positive decomposition has the same deterministic outcomes for every label, because error probabilities are nonnegative. The lower bound therefore covers mixed probes too, and fixed postprocessing pulls back to an output POVM. The minimum ancillary dimension is consequently four for both candidate sets.
 
 This ancillary lower bound concerns exactly three parallel calls. To estimate a random process law by label frequencies, retain one draw within each trial and redraw independently across trials. These resource counts belong to the ideal access model and give no hardware runtime or performance bounds.
+
+### Optimal worst-case success from zero to three calls {#ou-bilateral-process-minimax-success}
+
+`ARGUED` In the same ideal access model, let $p_k$ be the optimal worst-case probability of identifying the exact process label with at most $k$ ordinary calls. Each trial retains the same unknown process, allowing ordered adaptive known operations and arbitrary finite ancillas. The probability concerns the protocol's measurement randomness, minimized over promised labels, separately from a sampling law for process labels or hardware noise. Its exact values are
+
+| Candidate count $N$ / ordinary calls $k$ | $0$ | $1$ | $2$ | $3$ |
+| --- | --- | --- | --- | --- |
+| $64$ | $1/64$ | $1/4$ | $49/64$ | $1$ |
+| $144$ | $1/144$ | $1/9$ | $25/36$ | $1$ |
+
+Purify and pad any protocol as above, and pull its final readout back to a POVM $\{E_x\}_{x=1}^N$ on the purified outputs. Let $P$ project onto the shared span of all unit outputs $\lvert\Psi_x\rangle$, with $d=\operatorname{tr}P$. Since $\lvert\Psi_x\rangle\langle\Psi_x\rvert\le P$ and $\sum_xE_x=I$,
+
+$$
+\min_x\langle\Psi_x\rvert E_x\lvert\Psi_x\rangle
+\le\frac1N\sum_x\operatorname{tr}\bigl(E_x\lvert\Psi_x\rangle\langle\Psi_x\rvert\bigr)
+\le\frac{\operatorname{tr}P}{N}.
+$$
+
+The uniform prior serves only this upper bound. With no calls $d=1$. One call has four linear coordinates per side, giving $d\le4^2=16$. For two calls the preceding result gives $d\le49$ or $100$, proving every nontrivial upper bound in the table.
+
+Fixed parallel probes and measurements attain these bounds. Partition the twelve native rays into the three four-element classes of the cyclic quotient above, taking its two nonzero classes for the elementary set. Put $m=2$ or $3$, so each side has $N_0=4m$ labels and $N=N_0^2$. For one call use the Bell probe $\Phi$ on each side, conjugated on the right. D.6's normalized Choi vectors form a four-dimensional orthonormal basis within each class. Their $m$ bases therefore have projector sum $mI_4$, a local tight frame of rank four.
+
+For two parallel calls use any purification of the following reduced state of each side's two queried qubits, conjugating both probe and readout on the right,
+
+$$
+R=\alpha P_{\mathrm{singlet}}+\frac{1-\alpha}{3}P_{\mathrm{sym}},\qquad
+\alpha=\frac1{3m+1}.
+$$
+
+The singlet and symmetric irreducible blocks have dimensions one and three, with weights $1/7,6/7$ for the elementary set and $1/10,9/10$ for the full set. For a relative unitary of trace $t$, their characters are $1,t^2-1$, so the local output overlap is $\alpha+(1-\alpha)(t^2-1)/3$. The native coordinates give $t=0$ for distinct labels in the same class and $t=\pm1$ across classes. Thus the Gram matrix has diagonal one, same-class off-diagonal $u=(4\alpha-1)/3$ and cross-class entry $\alpha$. On the within-class zero-sum subspaces its eigenvalue is $1-u=4(1-\alpha)/3$ with multiplicity $3m$. On normalized class-constant vectors every matrix entry is $4\alpha$, giving eigenvalue $4m\alpha$ and $m-1$ zeros. Both nonzero eigenvalues equal $4m/(3m+1)$, so the local outputs form a tight frame of rank $d_0=3m+1$.
+
+For either local unit tight frame $\{\lvert v_x\rangle\}_{x=1}^{N_0}$ with support projection $P_0$, take the fixed measurement
+
+$$
+\sum_x\lvert v_x\rangle\langle v_x\rvert=\frac{N_0}{d_0}P_0,\qquad
+E_x=\frac{d_0}{N_0}\lvert v_x\rangle\langle v_x\rvert+\frac{I-P_0}{N_0}.
+$$
+
+These positive effects sum to $I$ and succeed with probability $d_0/N_0$ for every label. Taking products of the left and right probes and measurements gives $16/N$ for one call and $(7/8)^2=49/64$ or $(10/12)^2=25/36$ for two. Uniform guessing attains $1/N$ with no calls, and the preceding exact identification protocol attains one with three calls.
+
+### Two ordinary calls stably recover the population process law {#ou-bilateral-process-population-inversion}
+
+`ARGUED` For the 64 or 144 processes above, two ordinary ququart calls per draw are necessary and sufficient to recover an arbitrary population process law from exact report probabilities. Each trial draws a fresh bilateral label independently from the same unknown distribution and retains that process for both calls. The joint law of the left and right labels may have arbitrary correlations. Reusing the preceding two-call probe and fixed product measurement gives an explicit population inverse with sharp stability constants.
+
+Let $m=2$ or $3$ be the number of cyclic classes, with $n=4m$ labels per side and local output span dimension $d=3m+1$. Write $G$ for the preceding local Gram matrix, $x$ for the hidden label and $y$ for the measurement report. Every output lies in the frame support, so the measurement's completion outside that support contributes zero probability. The local response is
+
+$$
+T_{yx}=\Pr(y\mid x)=\frac dn|G_{yx}|^2
+=\begin{cases}
+d/n,&y=x,\\
+(m-1)^2/(nd),&y\ne x\text{ in the same class},\\
+1/(nd),&\text{different classes}.
+\end{cases}
+$$
+
+$T$ is symmetric and each row sums to $d/n+3(m-1)^2/(nd)+4(m-1)/(nd)=1$. Vectors summing to zero within each class have eigenvalue $\lambda_w=2(m+1)/d$, obtained by subtracting a same-class off-diagonal entry from the diagonal. Vectors constant within classes and summing to zero overall have eigenvalue $\lambda_c=3m/d$, obtained by adding three same-class off-diagonal entries to the diagonal and subtracting four cross-class entries. Together with the constant vectors of eigenvalue one, these subspaces have dimensions $3m,m-1,1$ and exhaust all $n$ dimensions. Thus the spectral values are $1,6/7$ for $m=2$ and $1,9/10,4/5$ for $m=3$, with least eigenvalues $6/7,4/5$, respectively.
+
+The inverse can be implemented explicitly by class averages. Let $J_k$ be the $k\times k$ all-ones matrix and let $B=\operatorname{diag}(J_4/4,\ldots,J_4/4)$ have $m$ blocks. Define the three orthogonal projections by
+
+$$
+\Pi_0=J_n/n,\qquad \Pi_w=I-B,\qquad \Pi_c=B-\Pi_0,
+\qquad
+T^{-1}=\Pi_0+\frac{d}{2(m+1)}\Pi_w+\frac{d}{3m}\Pi_c.
+$$
+
+Write an arbitrary bilateral joint law as an $n\times n$ probability matrix $P$, whose rows and columns index the hidden left and right labels. Conditional on both labels, the product measurement gives independent local reports. The population probability matrix $Q$ of report pairs therefore satisfies
+
+$$
+Q=TPT^{\mathsf T},\qquad P=T^{-1}QT^{-\mathsf T},\qquad
+\operatorname{vec}(Q)=(T\otimes T)\operatorname{vec}(P).
+$$
+
+No independence of the hidden left and right factors is required. The operator $T\otimes T$ is invertible, and any two population laws and their report laws satisfy the Frobenius bound
+
+$$
+\|P-P'\|_F\le C_m\|Q-Q'\|_F,\qquad
+C_2=\left(\frac76\right)^2=\frac{49}{36},\qquad
+C_3=\left(\frac54\right)^2=\frac{25}{16}.
+$$
+
+These are the exact inverse Lipschitz constants in the $\ell^2$ norm of vectorized probabilities. Take $v=(e_1-e_2)/\sqrt2$, using two coordinate unit vectors in the same class. In both cases it belongs to the least-eigenvalue subspace. For $0<\varepsilon<2/n^2$, both $P_\pm=J_n/n^2\pm\varepsilon vv^{\mathsf T}$ are strictly positive probability laws, since the perturbation has total mass zero and changes each entry by at most $\varepsilon/2$. Their difference is multiplied by exactly $\lambda_w^2$ under $T(\cdot)T^{\mathsf T}$, attaining the bound within probability laws. When the conditional process model is accurate, the same linear inverse propagates report-probability error by $\|T^{-1}\widehat QT^{-\mathsf T}-P\|_F\le C_m\|\widehat Q-Q\|_F$. This is an error bound within that model and gives no universal hardware or finite-sample guarantee.
+
+The one-call obstruction already occurs for two uniform coset laws. Take the two nonzero four-element classes $C_1,C_2$ of the cyclic quotient, fix the same right octant label $b_0$, and distribute the left label uniformly on either $C_1$ or $C_2$. These are distinct bilateral population laws available in both candidate sets. Each $C_j$ is a left coset of the Klein four subgroup, so its four unitary conjugations are the Pauli conjugations followed by a fixed unitary conjugation. Hence every single-qubit operator $A$ satisfies
+
+$$
+\frac14\sum_{x\in C_j}U(x)AU(x)^\dagger
+=\mathcal D(A),\qquad \mathcal D(A)=\frac{\operatorname{tr}(A)}2I_2,
+\qquad j=1,2.
+$$
+
+Both averaged ququart channels are the tensor product of the completely depolarizing left channel $\mathcal D$ with the same fixed right channel. They remain equal after tensoring with the identity channel on any ancilla. Fresh independent draws ensure the same averaged channel at each trial conditional on the existing record, so arbitrarily many independent one-call trials have identical statistics even with ancillas and deterministic adaptive processing. One call cannot identify an arbitrary population law, and the two-call inverse attains the minimum. Three calls accomplish the further exact task of reporting the full process label of every retained draw with certainty.
 
 ::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" preset="hexagram-mod4-gates-and-red-lines" height="540"}
 **Exact `8 + 24 + 32 = 64` Mod-4 Divisibility Split of the 64 Bilateral Hexagram Rotor Gates (`hexagram-mod4-gates-and-red-lines`).** Inside the rotation-vector ball, the central cyan bead marks the identity landing `1 · κ = 1` (`8` pure $d_H = 0$ gates), the six violet axial poles mark `i, j, k · κ = 0` (`24` double-flip $d_H = 2$ solid violet `PASS` arrows, with the default still showing `Qian · Zhen` at `(0, 0, 0, 1) ∈ ℤ⁴`), and the inner magenta cube and shell mark `(±½, ±½, ±½, ±½) · κ = 1/4` (where dragging the amber current-gate handle or bottom rail across the `32` odd-flip gates switches to dashed magenta `BLOCKED` arrows and rings; anchored by [@thm-ou-ch15-omega-axiom-free-anchors] and [@thm-ou-ch15-rh-bridge-robin-wilson-anchors]).

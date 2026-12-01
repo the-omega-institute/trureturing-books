@@ -277,7 +277,7 @@ $$
 
 任意两个不同归一化移位的情形也可用同一消元。记它们的中点为 $m$、半间距为 $q>0$。唯一可能的非单点纤维在 $A=q^2-(a-m)^2$ 上。令 $L=\operatorname{dist}(m,[-1,1])^2$、$U=(1+|m|)^2$。当 $q^2$ 严格介于 $1+e+L$ 和 $4+e+U$ 时存在非单点纤维。上端在 $m=0$ 时也有两个同读角点，其余边界保持单射。加入第三个不同移位会细化这个纤维。沿旧纤维写出第三读数后，其导数具有固定的非零符号。因而两道同读的代理输入可由下一次共同标定区分。 [双移位分类和三次标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7282342399)
 
-若仪器可制备完整的复凯莱射影态，[霍普夫向量的三项读数](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-full-cayley-hopf-preparation) 还给出精确弦距和联合反演。
+若仪器可制备完整的复凯莱射影态，[霍普夫向量的三项读数](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-signed-hopf-cayley-preparation) 还给出精确弦距和联合反演。
 
 **临界线的分辨阈值。** `ARGUED` 在高度盒 $|u|\le H,\ H\le h\le2H$ 内比较 $u=0$ 和 $|u|\ge\delta$，其中 $0<\delta\le H$。经典 RH 把实际非平凡零点置于第一类。第二类使用复坐标代理。设仪器使用已知尺度 $\lambda>0$，记 $A=4H^2+\lambda^2/4$。完整霍普夫报告的最短跨类弦由顶边的 $(0,2H)$ 与 $(\pm\delta,2H)$ 达到。理由是两态弦距的分子至少为 $\lambda|u|$，固定 $u$ 时两分母因子在共同顶高处最大。报告误差的欧氏范数小于半弦长时，两类可确定区分。等号处两态可共用中点报告。
 

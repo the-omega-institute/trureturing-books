@@ -32,6 +32,26 @@ $$
 
 两腿总长为 $L=\pi/4$ 或 $L=\pi/2$ 时，正向换序标架保留全部 64 个原生门址。[标架分类与例外分割比](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)
 
+## 隐藏原生标架后，还能分辨哪些换序效应？ {#ou-native-orbit-circle}
+
+`MODEL / ARGUED` 取两腿总长 $L=\pi/2$。在此标定下，两种次序的单位端点为 $Q_\epsilon(s)=(\sin s,1-\cos s,1+\cos s,\epsilon\sin s)/2$，其中 $0\le s\le\pi$，$\epsilon=\pm1$。 允许观察者使用原生门生成的 288 个标架变换。对于两条标定端点弧 $Q_\epsilon(s)$，其中次序 $\epsilon=\pm1$、$0\le s\le\pi$，取 $y=\epsilon\cos(2s)$，并将坐标区间的 $-1$ 与 $1$ 认同，就能给每条原生轨道唯一编号。按时间次序施加门址 $1,55$，可在正序路线上把 $s$ 与 $\pi-s$ 认同。对 $0\le s\le\pi/2$，门址 $5$ 把正序的 $s$ 送到反序的 $\pi/2-s$。这个四分之一周区间的两个端点都是 Hurwitz 单位，属于同一轨道。在区间内部，Hurwitz 不变六次矩确定 $|y|$，短根线性形式之积 $D$ 确定非零 $y$ 的符号。所得拓扑圆上的每个点恰代表一条原生轨道。[轨道分类与门字恒等式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321234357)
+
+这两种制备在同一圆上有不同的概率密度。给定正频率 $\gamma$ 与指数钟速率 $A$，直达制备取正序端点，成对制备对每个保留的端点只选择一次次序，给定频率与折叠角后，两种次序的条件概率均为 $1/2$。判据 $D>0$ 在每个频率上都使两种轨道律的事件概率差达到最大。取临界线定理 [@thm-ou-ch03-imported-rh] 为输入，按逆平方加权的全体正零点取样，总变差为 $\frac12\mathbb E[1-\operatorname{sech}(\pi A/(4\gamma))]$，取值在 $(0.0102968735575984499630,0.0102968735575984499635)$。若重复对同一端点进行射线观测，并始终保留同一个均匀抽取的隐藏原生标架，可以逼近这个值。每个固定有限观测次数可达到的距离都更小。在两种制备先验等概率时，若一种观测给出的总变差为 $V$，最优判对概率就是 $(1+V)/2$。[折叠密度、射线重构与 xi 区间核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321234357) · [轨道区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b8bff4bbc57952c8edc73dfb745ca44b12835772/experiments/ch39-omega-research/replay/native-axis-order/native-orbit-circle.py)
+
+在四元数坐标 $(w,x_1,x_2,x_3)$ 中，取[原生门标架分类](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)中的短根乘积 $D=w x_1x_2x_3\prod_{e,f,g=\pm1}(w+ex_1+fx_2+gx_3)$。在两个有序端点上，$D(Q_\epsilon)=\epsilon\sin^4(2s)\cos(2s)/256$。令 $t=\arccos y$，$a=A/(2\gamma)$，则直达制备在 $t$ 处的密度为 $a\cosh(a(\pi-t))/\sinh(\pi a)$。逆序密度由它关于 $\pi/2$ 反射得到。对每个正频率，直达密度大于反射密度的区间都是 $0<t<\pi/2$。在该区间积分即得上述最优事件及总变差。
+
+给定单位参考 $p$，一次射线测量命中的概率是 $\langle p,q\rangle^2$。重复测量使用同一单位端点 $q$ 的独立副本，始终保留同一个独立均匀抽取的原生标架。给定端点与标架，每次所选参考确定当前读数的命中概率，试验使用独立随机数。 最少需要联合使用六次观测的结果，才能区分两种制备的读数分布。短根乘积的坐标次数为十二。次数低于十二的标量原生不变多项式，在二十四胞体的全部对称下均保持不变，其中有一个标架变换可在相同角度把正序端点送到反序。因此，前五次观测的所有二元序列在两种制备下均同分布。即使允许根据先前读数改变单位参考，最优六次试验仍可重复使用同一个校准种子，仅保留命中次数的奇偶位。对于同一零点律，其总变差在 $(0.00001850088309121661189897464,0.00001850088309121661189897465)$。取 $0$ 与 $z^3-12z^2+36z-24$ 的三个根，各自除以十二后取带符号平方根，再撤销把 $D$ 化为范德蒙德乘积的正交坐标变换，即得最优种子。[六次观测的阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7320973759) · [最优校准与命中奇偶位](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321197177) · [六测最优值复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b8bff4bbc57952c8edc73dfb745ca44b12835772/experiments/ch39-omega-research/replay/native-axis-order/native-optimal-parity.py)
+
+观测剩余次序差异所需的精度来自弧的接触方式。在轨道坐标区间认同的端点，依时间次序施加门址 $1,65$，两条符号分支的切向会对齐。同一相位 $s$ 下，两旋子的距离变为 $1-\cos s$。即使另外优化对侧分支的相位，距离仍按 $s^2$ 缩小。在完整正零点钟下，最优 $n$ 次观测总变差距离轨道总变差的差额因而是 $n^{-1/4}$ 量级。下界允许依据前次读数选择任意单位参考，上界仅用原生 Hurwitz 射线作层析重构。[二阶接触、统计界与门字核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321434780) · [切向对齐复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b8bff4bbc57952c8edc73dfb745ca44b12835772/experiments/ch39-omega-research/replay/native-axis-order/native-orbit-contact.py)
+
+## 投影到原生轨道圆以后，还能读出哪些谱信息？ {#ou-native-orbit-spectrum}
+
+`ARGUED / CERT` 令 $x=A/\gamma$ 为钟速率与正频率之比。圆上一点的坐标是 $y=\epsilon\cos(2s)$，区间两端认同。对每个有限正速率，折叠角均有密度，故粘合点的概率为零，混合后亦然。在此点给奇数阶切比雪夫多项式指定任意值，都得到同一总体均值。它的偶数阶切比雪夫矩满足 $\mathbb E T_{2k}(y)=\mathbb E[x^2/(x^2+16k^2)]$，可确定 $x$ 在 $(0,\infty)$ 上的完整分布。即使根据已实现的折叠角度选择次序 $\epsilon$，这一恢复仍然成立。对于按逆平方加权的正零点律，取 $A=(\sum_i\gamma_i^{-2})^{-1/2}$，以 $m_\gamma$ 表示解析重数。原子 $x$ 的质量等于 $m_\gamma x^2$，因此精确总体观测给出归一化零点高度及其整数重数。另给一个独立尺度就能确定绝对高度。若给定频率后角度与次序独立，记 $b(x)=2\Pr(\text{正序}\mid x)-1$，以 $\mu$ 表示速率比的分布。对奇数 $n$，$T_n$ 的矩等于 $x^2/(x^2+4n^2)$ 对 $b(x)\,d\mu(x)$ 的积分。全体奇数阶矩合起来确定几乎每个频率上的正序概率。[变换唯一性、尺度与 xi 核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321670163) · [谱矩与有限反例复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b8bff4bbc57952c8edc73dfb745ca44b12835772/experiments/ch39-omega-research/replay/native-axis-order/orbit-spectrum-identification.py)
+
+给定全体正偶数阶或全体正奇数阶的子列，可在右半平面作变换 $H_\lambda(z)=\int x^2z/(x^2+z^2)\,d\lambda(x)$ 来证明唯一性。对有限正测度有 $\operatorname{Re}H_\lambda\ge0$。若两个这样的测度在相应子列上的读数相同，则两者的有界 Cayley 变换在该子列的 $z=2n$ 处相同。映到单位圆盘后，因 $\sum_n 2/(2n+1)$ 发散，这些采样点违反 Blaschke 条件。因此变换在整个右半平面相同，再由 Stieltjes 变换的唯一性恢复测度。对奇数阶数据，将同一论证用于带符号差测度的正部和负部。逆平方零点律的二阶和四阶谐波分别为 $0.00430692514294113707\ldots$ 和 $0.00108516108685975824\ldots$。有限多个读数可以在支撑不交的两种速率律上精确相同。第一种在 $x=2,4$ 处取概率 $119/151,32/151$，第二种在 $x=1,3$ 处取概率 $1547/4832,3285/4832$。二阶、四阶谐波逐项相同，而六阶谐波相差的绝对值为 $4032/13771955$。
+
+允许次序依赖角度时，同一轨道律可以对应相距很远的正序概率。令 $f$ 为直达制备在坐标 $t=\arccos y$ 上的密度，记 $f^R(t)=f(\pi-t)$，以 $g$ 表示观测密度。若 $g+g^R=f+f^R$，可实现的正序先验恰是 $[\operatorname{TV}(g,f^R),\,1-\operatorname{TV}(g,f)]$。写出分给正序的质量密度 $h$，就可将其夹在 $(g-f^R)_+$ 与 $\min(f,g)$ 之间，两个端值都满足 $g=h+f^R-h^R$。在实际正零点律上，独立公平选序产生的精确报告也可由约 $0.01029687$ 到 $0.98970313$ 之间的任一正序先验实现。[正序先验的精确可辨区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321677558)
+
 ## 有限素数幂和能分辨小弧上的次序差吗？ {#ou-small-arc-prime-calibration}
 
 `ARGUED / CERT` [正交双段与直达单弧](#ou-small-arc-order-comparison)的二次系数也能从素数端给出区间。由 [@thm-ou-ch03-imported-rh]，非平凡零点满足 $\Re\rho=1/2$。设 $H(z)=\sum_{\gamma>0}(\gamma^2+z)^{-1}$，按重数计。则 $A^2=1/H(0)$，二次系数为 $C=\sum_{n\ge1}H(A^2/(4n^2))/(2\pi^2 n^2H(0))$。将 $\xi$ 的零点配对写成乘积，得到 $z>0$ 时的恒等式 $H(z)=(\xi'/\xi)(1/2+\sqrt z)/(2\sqrt z)$。由此可以在欧拉乘积绝对收敛的半平面内取值，复算同一系数。
@@ -53,3 +73,21 @@ $$
 对指定的零点逆平方加权律，四次伯努利多项式 $m^2-1/30$ 的傅里叶余弦系数为 $-3/(\pi^4 n^4)$。记 $k=\pi A/\gamma$，则折叠钟给 $\cos(2\pi nt)$ 的条件均值为 $k^2/(k^2+4\pi^2 n^2)$。将一减去该分式后对频率取平均，得到 $\mathbb E[m^2]=3\sum_{n\ge1}H(A^2/(4n^2))/(\pi^4 n^4 H(0))$。上述有限素数幂计算给出 $-0.03307019642<D_4<-0.03307019625$。[素数幂区间与有理恒等式](https://github.com/the-omega-institute/trureturing-experiments/blob/4eb9dacd0a6cd77889e96440fc2716927784996f/experiments/ch39-omega-research/replay/native-axis-order/prime-small-arc-quartic.py)
 
 另取原生参考 $U'=(1-i-j+k)/2$，其命中概率差为 $\Delta_{U'}=(w-\sin L)z/2$。两种读数都用同一分割比律比较直达与公平双序。因为 $w-z=\cos L$，逐点有 $\Delta_U+\Delta_{U'}-\cot L\,(\Delta_U-\Delta_{U'})=z^2$。将这一组合的均值除以 $L^4$，对 $\mathbb E[m^2]$ 的向下偏差至多为 $L^2/48$。事实上，由两腿范围上的 $0\le x-\sin x\le x^3/6$ 可得 $0\le m-z/L^2\le m(1-2m)L^2/6$。两种概率差相减时的绝对测量误差，在该组合中的系数为 $|\cot L|$。[推导与读出协议](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7322853739)
+
+## 扫描弧长，一个参考能读出多少分割信息？ {#ou-pure-axis-angle-scan}
+
+`MODEL / ARGUED` 固定两条腿的轴，把仪器标定到单位四元数 $k$。每次重新制备端点，只测一次命中。各角长 $L$ 共用同一分割比分布，两种先后次序给出相同的总体命中率 $F(L)=\mathbb E[\sin^2(Lt)\sin^2(L(1-t))]$。若在任意开的小弧区间精确知道这条曲线，就能恢复两腿的无序分割，即 $v=|2t-1|$ 的完整分布。交换两腿 $t\leftrightarrow1-t$ 保持每次试验的命中概率。
+
+写 $\phi(u)=\mathbb E\cos(uv)$。由积化和差，
+
+$$
+8F(L)=1+\phi(2L)-4\cos L\,\phi(L)+2\cos^2 L.
+$$
+
+由于 $0\le v\le1$，该式给出 $F$ 的整函数延拓。在 $L=n\pi$ 处，令 $b_n=(-1)^n\phi(n\pi)=\mathbb E\cos(2\pi nt)$，则 $4b_n=3-8F(n\pi)+b_{2n}$。迭代 $J$ 次后，余项 $b_{2^Jn}/4^J$ 的绝对值至多 $4^{-J}$。这给出 $\cos(\pi v)$ 的全部切比雪夫矩，从而确定 $v$ 的分布。这里使用了精确曲线在实测区间外的延拓。对于上文的折叠指数钟，给定 $x=A/\gamma$ 时，第 $n$ 个余弦均值为 $x^2/(x^2+4n^2)$。当 $x$ 有界时，所有 $b_n$ 给出 $G(y)=\mathbb E[yx^2/(1+yx^2)]$ 在 $y=1/(4n^2)$ 的值，由零点附近的解析性确定 $x^2$ 的各阶矩。在逆平方正零点钟下，$x$ 处的原子质量是 $m_\gamma x^2$，所以能恢复归一化高度与重数。求绝对高度还需给定尺度 $A$。
+
+上节的双参考方案从固定角长的路线差读出同一个 $z^2$。正序端点对 $U=(1+i+j+k)/2$ 的命中概率为 $[\cos(Lv)+\sin L]^2/4$。将其总体曲线 $P$ 精确延拓后，由 $P(L)-P(-L)=\sin L\,\phi(L)$ 也能恢复 $\phi(L)$。对两种先后次序，标定到 $k$ 的参考的条件命中概率都是四元数第四坐标的平方 $z^2$。严格 Omega 见证核验有理端点的整数代表对 $U$ 的读数。连续角长的反演和稳定性界由本节的解析推导给出。 [双参考恒等式](#ou-small-arc-quartic-readout) · [整数见证](https://github.com/the-omega-institute/trureturing-experiments/blob/d776b7915096c6f738874be8458721933c4aeca5/experiments/ch39-omega-research/replay/native-axis-order/OmegaAxisRayReadout.lean)
+
+**要多精确才能区分两个分割律？** 取 $v=j/N$，分别以公平二项分布 $\operatorname{Bin}(N,1/2)$ 在偶数和奇数条件下抽取 $j$。若以 $|v-v'|$ 衡量距离，两个分布的运输距离 $W_1$ 为 $1/N$。这是因为在 $0\le j<N$ 时，截至第 $j$ 格的累积概率差为 $(-1)^j\binom{N-1}{j}/2^{N-1}$，其绝对值在各格上的积分恰为 $1/N$。两个特征函数之差为 $2^{1-N}(1-e^{iu/N})^N$。将其实部代入上式，在 $0\le L\le\ell\le\pi/2$ 上，命中率之差不超过 $(1/4+2^{-N})(\ell/N)^N$。例如 $N=16$ 时，两种分割相距 $1/16$，而整个可测角长范围内的命中率差小于 $2\times10^{-17}$。对任意分割律，上界比 $N$ 的每个负幂都衰减得快，因此不存在以该区间内 $F$ 的最大误差控制 $W_1$ 的统一正 Hölder 指数。
+
+若允许给实际正零点重新配权，固定钟速 $A$，以 $|x-x'|$ 为运输成本，频率比律之间的运输距离也无法由同一区间内 $F$ 的最大误差按任何统一的正 Hölder 指数控制。为看出这一点，选 $N+2$ 个真实高度，对每个写出条件矩 $1,\mathbb E[v^2\mid x],\ldots,\mathbb E[v^{2N}\mid x]$。矩阵有非零核向量，其正负部归一化成支撑不交的两组概率。余弦的泰勒余项使它们的命中率差在整个区间至多为 $[(2\ell)^{2N+2}+4\ell^{2N+2}]/[4(2N+2)!]$。由黎曼–冯·曼戈尔特计数的 $O(\log T)$ 余项，固定充分大的 $D$，每个充分高的 $(T,T+D]$ 都有零点。可在 $(3Dj,3Dj+D]$ 中各取一个，$j=N,\ldots,2N+1$。所选高度为 $O(N)$，间距至少 $2D$，所以两组频率比之间的 $W_1$ 至少为 $c_A/N^2$。阶乘上界的任意固定正幂都比它衰减更快。这里比较的是可重配的频率概率。书中的完整逆平方钟对所有正零点指定权重。 [弧长扫描反演与精度界的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324551132)
