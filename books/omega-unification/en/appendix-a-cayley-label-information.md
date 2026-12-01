@@ -554,7 +554,9 @@ To approach the two limiting rotations with actual words, write $\theta$ for the
 $$
 U=(A^nD^{-n})^r,\qquad V=(A^nB^{-n})^r .
 $$
-Both comprise $2nr$ blocks. The unit axes satisfy $n_A-n_D=\lambda j$ and $n_A-n_B=\lambda k$. Before repetition, the two products have rotation vectors $\lambda\alpha j+O(\alpha^2)$ and $\lambda\alpha k+O(\alpha^2)$ by the first-order product expansion at the identity. After $r$ repetitions the rotation vectors in these exponential representations tend to $\pi j$ and $\pi k$. Continuity gives the claimed limits. For example, at exponent $46$ and $r=15794$ the two words each use $1453048$ blocks. Their angular distance is approximately $3.141592651$ radians and the largest gap among the four raw traces is approximately $2.3420\times10^{-5}$. Any fixed positive trace-error allowance therefore admits common readings for native transports almost $\pi$ apart when the word length can grow.
+Both comprise $2nr$ blocks. The unit axes satisfy $n_A-n_D=\lambda j$ and $n_A-n_B=\lambda k$. Before repetition, the two products have rotation vectors $\lambda\alpha j+O(\alpha^2)$ and $\lambda\alpha k+O(\alpha^2)$ by the first-order product expansion at the identity. After $r$ repetitions the rotation vectors in these exponential representations tend to $\pi j$ and $\pi k$. Continuity gives the claimed limits. Any fixed positive trace-error allowance therefore admits common readings for native transports almost $\pi$ apart when the word length can grow.
+
+`NUM` For example, at exponent $46$ and $r=15794$ the two words each use $1453048$ blocks. Their angular distance is approximately $3.141592651$ radians and the largest gap among the four raw traces is approximately $2.3420\times10^{-5}$.
 
 The six probes $E,A,B,D,AB,AD$ give a uniform angular bound. Let $p_i$ be their unit quaternion rows and set
 $$
