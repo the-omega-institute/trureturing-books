@@ -150,7 +150,7 @@ $$
 
 任选四个方向也有不可辨的一对。实对称三阶矩阵构成六维空间，四个线性读数的公共核至少二维。在核内取一个二维平面的单位圆，行列式在对径点异号或为零，故圆上存在非零奇异矩阵 $D$。只要有两个方向互不平行，$\sum_t(I-tt^\mathsf T)$ 即正定，核内非零矩阵不能半正定或半负定。因而这个 $D$ 有一正一负两个非零特征值，可写成 $pp^\mathsf T-qq^\mathsf T$。同时缩小 $p,q$ 可使二者范数都不超过一，便得到两种可实现且相互并非逆转的旋转。若所有方向平行，一开始沿该方向的任意转动即与恒等给出同一组读数。
 
-`MODEL` 若观测仪用配对黎曼零点的相位来记录这五个方向，能保留哪些几何量？对有标号的方向 $t_i$，两条路线的终态弦长是 $q_i=2\sin(\alpha_i/2)=2\|p\|\sqrt{1-(n\cdot t_i)^2}$。取共同的仪器增益 $g>0$，控制偏移量 $\lambda>0$。假定仪器把第 $i$ 个方向的弦长换为延迟 $g\lambda q_i$，并记录全体带符号零点的居中 Poisson 制备所给的损失 $Y_i(\lambda)=1-\Re F(g\lambda q_i)$。经典 RH 在这里由冻结的临界线定理给出。制备的谱权重、弦长到延迟的耦合和共同增益都是读数模型的输入。[冻结声明](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [带符号零点的短延迟公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+`MODEL` 若观测仪用配对黎曼零点的相位来记录这五个方向，能保留哪些几何量？对有标号的方向 $t_i$，两条路线的终态弦长是 $q_i=2\sin(\alpha_i/2)=2\|p\|\sqrt{1-(n\cdot t_i)^2}$。取共同的仪器增益 $g>0$，控制偏移量 $\lambda>0$。假定仪器把第 $i$ 个方向的弦长换为延迟 $g\lambda q_i$，并记录全体带符号零点的居中 Poisson 制备所给的损失 $Y_i(\lambda)=1-\Re F(g\lambda q_i)$。由[第三章的冻结临界线定理](ch03-riemann-zeros-fejer-and-landau.md)，黎曼 ζ 函数的所有非平凡零点均在临界线上。制备的谱权重、弦长到延迟的耦合和共同增益都是读数模型的输入。[冻结声明](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [带符号零点的短延迟公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
 
 短延迟公式给出 $1-\Re F(x)=C|x|[\log(1/|x|)+B]+O(x^2\log^2(1/|x|))$，其中 $C=A_{\rm P}/2>0$，$B=1-\gamma_{\rm E}-\log(2\pi)$。取同一增益下已知弦长 $q_0>0$ 的参考读数 $Y_0$。对 $q_i>0$，置 $L=\log(1/\lambda)$，当 $\lambda\downarrow0$ 时
 $$
@@ -363,7 +363,7 @@ $$
 
 ## 3.4.1.1.6.3 两条腿各自选轴时，什么分布给出最大损失？ {#periodic-ou-axis-cusp-maximum}
 
-`MODEL` 把两根有向单位轴的起点放在一起。两根轴越接近，各自执行等角正转和逆转后的合成越接近恒等。设 $X,Y$ 在球面上按同一分布 $\mu$ 独立抽取，整对操作共用一次抽取的算术自旋，$B_\mu$ 是终点的平均迹读数。小角处，相对旋转角精确为 $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$。把上一节的尖点代入可得
+`MODEL` 把两根有向单位轴的起点放在一起。两根轴越接近，各自执行等角正转和逆转后的合成越接近恒等。设 $X,Y$ 在球面上按同一分布 $\mu$ 独立抽取，整对操作共用一次抽取的算术自旋，$B_\mu$ 是终点的平均迹读数。小角处，相对旋转角精确为 $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$。代入[各向同性多重态的尖点展开](#periodic-ou-periodic-so3-extension)可得
 
 $$
 D(\mu)=\mathbb E|X-Y|,\qquad
