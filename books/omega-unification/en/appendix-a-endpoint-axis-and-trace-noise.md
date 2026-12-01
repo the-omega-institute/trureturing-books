@@ -170,3 +170,24 @@ The finite symmetric algebraic alphabet has the same spectral-gap compilation bo
 The coefficients of a unit gate spinor are rational. If $p$ is its primitive integral lift, the norm $N=\|p\|$ is rational and its square is an integer, so $N$ is integral. Its positive scalar component $w'=p_0/N$ has $1-w'$ of order $\gamma^{-6}$ because the imaginary norm is of order $\gamma^{-3}$. The difference $N-p_0$ is a positive integer. Consequently $N=\Omega(\gamma^6)$ and $N^2=\Omega(\gamma^{12})$. For $k$ pure connector letters of denominator $25$, the spinor multiplied by $25^k$ is in the Hurwitz order. The original word uses Hurwitz units and clearing denominators puts the connectors in the order. Thus $N\le 2\cdot25^k$, giving $k\ge (6/\log 25)\log\gamma-O(1)$.
 
 The short reflection $\rho(w,x,y,z)=(w,x,-y,z)$ is quaternion conjugation followed by conjugation by $j$, and also preserves the alphabet with fixed overhead. It commutes with $\tau$. It takes the compiled spinor to another gate spinor on the same long wall and reverses the short-wall product. These two exact gate spinors have the same extended acute return profile, since $\rho$ is an $F_4$ short reflection. Their signs distinguish the registered native classes. [Acute word reachability and the collapsed tip](appendix-a-actual-body-transport.md#ou-boundary-full-acute-orbits)
+
+### Exact axial cancellation imposes a second arithmetic condition {#ou-body-intrinsic-tip-axis-long-wall-arithmetic}
+
+Fix an oriented analysis axis $e=(e_1,e_2,e_3)$ with $e_2\ne0$ and impose the direct axis reading $e\cdot V=0$ on a compiled spinor with positive scalar part. On the long wall $v_3=-v_1$ this reads $v_2=\theta v_1$, where $\theta=(e_3-e_1)/e_2$. For irrational $\theta$, the only rational unit spinor in the positive-scalar half of this slice is the identity. The equation forces $v_1=v_2=v_3=0$.
+
+For $\theta=r/s$ with coprime integers $r,s$ and $s>0$, a primitive integer lift of an exact unit spinor has the form $(A,Bs,Br,-Bs)$, with integral norm $N$. Set $D=2s^2+r^2$. The norm equation is
+$$
+A^2+DB^2=N^2.
+$$
+For the pure square-connector alphabet $N$ divides $2\cdot25^k$ by closure of the Hurwitz order after clearing the $k$ connector denominators. If $-D$ is a nonsquare modulo five, $5\mid N$ would imply $5\mid A,B$, contradicting primitivity. Thus $N\mid2$. In chord distance less than one from the identity the real coordinate exceeds $1/2$. The lattice of scalar coordinates with this denominator then forces the identity.
+
+More generally write $D=5^\nu D_0$ with $5\nmid D_0$. If $\nu$ is odd or $-D_0$ is a nonsquare modulo five, then $v_5(N)\le\lfloor\nu/2\rfloor$. Indeed if $5\mid N$, primitivity and the norm equation give $v_5(B)=0$. For $\nu=0$ the nonsquare case was handled above. For $\nu>0$, when $2v_5(A)\ne\nu$ the smaller valuation is $2v_5(N)$. When the valuations are equal, cancellation at the lowest power of five would force $-D_0$ to be a square. This bounds the denominator and leaves only finitely many exact preparations on the slice in these cases.
+
+The obstructed rational slopes are dense. In any interval choose a ratio $r/s$ with both integers congruent to one modulo five. After reducing the ratio, $D$ is three times a nonzero square modulo five, so $-D$ is a nonsquare. The slopes with nontrivial preparations are dense as well. Approximate a near-identity wall spinor of any chosen slope with nonzero $v_1$ by the exact wall words above. The resulting slopes converge to it. For a fixed prepared spinor with chord distance less than one from the identity and nonzero imaginary part, $2w$ lies strictly between one and two. The associated complex unit in its axial circle cannot be a root of unity, whose rational trace would be an integer. Its powers therefore give dense preparations on that particular circle, each satisfying both wall and axis equations.
+
+For an obstructed slope of the nonsquare type, a nonidentity long-wall word of chord distance less than one must instead give a nonzero axis reading. If its lift has integer coordinates $p_j$ and norm $N$, this residual is
+$$
+|e\cdot V|=\frac{2|w e_2|}{sN}|s p_2-r p_1|
+\ \ge\ \frac{2|w e_2|}{sN}.
+$$
+In this model, a prescribed tolerance $\eta$ on the direct axis reading requires $N\ge 2|w e_2|/(s\eta)$ even for a word satisfying the long wall exactly.
