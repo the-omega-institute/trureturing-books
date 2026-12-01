@@ -67,6 +67,10 @@ $$
 **转满 $360^\circ$：矢量回来了，旋量没有。** 按 [@ex-ch39-even-clifford-spinor-bilinear-fierz] 在 $\mathbf{e}_2\mathbf{e}_3$ 面里转满一圈：青色的 $\mathbf{J}$ 绕回 $\mathbf{e}_3$，品红的 $\mathbf{S}$ 也回到原样；紫色小旗却沿单侧光带滑到另一面，与虚线的出发小旗方向相反——$\psi = -\psi_0$。旗尖走过的那一半边是实线，另一半还是淡虚线。
 :::
 
+怎样在仪器上读出这个负号？在理想的两臂干涉仪中，让未极化的自旋以相等振幅走两条路，校准相对动力学相位，使两臂都沿直路时有一个输出端全暗。现在让一臂改走[同钟的球面正交折路](ch34-s04-infinitesimal-trihedron.md)，两臂沿同一测地线返回。用 $\phi$ 记换入折路后相对于双直路基准增加的两臂标量动力学相位差。两只钟相等时，这个相位仍可改变。换入折路后需在保留几何旋量输运的同时，独立校准至 $\phi=0\pmod{2\pi}$。第一枚正黎曼零点的高度 $\gamma_1$ 给出每圈球面角超 $E=2\arctan(1/(4\gamma_1^2))$。从零面积连续选择相对旋量的符号，走完 $n$ 圈时，其两个本征相位为 $\pm nE/2$。合束时，未极化自旋的两个本征通道等权，暗端概率为 $P_-=(1-\cos\phi\cos(nE/2))/2$。两臂若共用同一对有符号的[双侧卦门](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)，相对旋量只作共轭，这个概率保持不变。
+
+第 $2498089$ 圈，两路的实验室用时和固有时逐圈相等，折路累积转角仅比 $1990\pi$ 多约 $1.27\times10^{-7}$ 弧度。双轴标架几乎回到原姿态。在上述相位校准下，由于 $1990\pi$ 含有奇数个整转，相对旋量接近 $-I$，原先的暗端现在以超过 $0.999999$ 的概率响应。若两臂的相对符号逐次等概率随机翻转，同一端口的平均概率为 $1/2$。辨认这次换号需要保留两条路径之间的相位参考。[模型推导与首达圈数复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7274458408)
+
 [@ex-ch39-even-clifford-spinor-bilinear-fierz] 第 4 步揭示的“外部表象走一圈（$360^\circ$）、本体旋量翻一面（$+1 \mapsto -1$）、走满两圈（$720^\circ$）方才归家”，绝非某种坐标选取的人为瑕疵！在 `trureturing` 的概念拓扑模块中，圆周平方双覆叠映射 $\operatorname{square}(z) = z^2$ 上的两条严格内核定理彻底封死了“把旋量双叶全局一刀切成互不相干的主体叶与客体叶”的任何企图：
 
 ::: {.theorem #thm-ch39-double-cover-no-section-and-720-lift title="圆周平方双覆叠无连续全局截面定理与历史依赖提升及 360° 换叶翻转定理" lean="D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"}

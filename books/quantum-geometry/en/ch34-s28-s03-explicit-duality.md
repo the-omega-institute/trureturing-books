@@ -13,7 +13,7 @@ Bridging the base of this four-grade tower (Grade-0 prime cells $\Lambda^0$) and
 
 - **Kernel-verified unconditional integrated explicit formula (Clause 6 of [@thm-ch34-riemann-prime-arc-bridge], `LEAN ✓`)**: Without assuming the Riemann Hypothesis, at every strictly positive logarithmic action point `0 < y` ($y = \ln x > 0$, i.e., scale $x = e^y > 1$), the weighted Laplace sum $\operatorname{actualH}(y) = \sum_{k \in \mathbb{N}} \frac{e^{y\rho_k}}{\rho_k(1 - \rho_k)}$ over all actual nontrivial zeros counted with multiplicity equals the arithmetic Mertens–Chebyshev discrepancy $U(e^y) - \ln(2\pi) + \operatorname{trivialT}(y)$ unconditionally!
 
-- **The remainder modulo $1$ and a window bound under RH.** The Dirichlet character modulo $1$ is identically $1$. For $x\ge 1$ both sums run over $I_x=\{1,\ldots,\lfloor x\rfloor\}$, including the right endpoint when $x$ is an integer. Expanding each summand and using $\psi(x)=\sum_{n\in I_x}\Lambda(n)$ gives
+- **The remainder modulo $1$ and a window bound from the Riemann Hypothesis.** The Dirichlet character modulo $1$ is identically $1$. For $x\ge 1$ both sums run over $I_x=\{1,\ldots,\lfloor x\rfloor\}$, including the right endpoint when $x$ is an integer. Expanding each summand and using $\psi(x)=\sum_{n\in I_x}\Lambda(n)$ gives
 
   $$
   \sum_{n\in I_x}\Lambda(n)\left(\frac{x}{n}-1\right)
@@ -22,7 +22,7 @@ Bridging the base of this four-grade tower (Grade-0 prime cells $\Lambda^0$) and
 
   Adding $-x\ln x+(1+\gamma_{\mathrm{EM}})x$ to both sides gives $G_z(x)=U(x)$ (`manual derivation`), where $G_z$ is the modulus-one remainder and $U$ is the function of [@def-divisor-ratio-mertens-error]. [External definition `Formalism.Gz`](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/src/Formalism/StatementOC.lean#L9-L13) · [`U_eq_complete_ramps`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/CompleteMangoldtLaplace.U_eq_complete_ramps)
 
-  Assume the Riemann hypothesis. Set $G(y)=e^{-y/2}U(e^y)$ and $M=2+\gamma_{\mathrm{EM}}-\ln(4\pi)$. The first conclusion of `actual_G_control` says that for each $\varepsilon>0$, all sufficiently large real $y$ satisfy $\lvert G(y)\rvert<M+\varepsilon$. [Lean declaration](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHSharpActualEnvelope.actual_G_control)
+  Use the critical-line theorem [@conj-riemann-hypothesis]. Set $G(y)=e^{-y/2}U(e^y)$ and $M=2+\gamma_{\mathrm{EM}}-\ln(4\pi)$. The first conclusion of `actual_G_control` says that for each $\varepsilon>0$, all sufficiently large real $y$ satisfy $\lvert G(y)\rvert<M+\varepsilon$. [Lean declaration](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHSharpActualEnvelope.actual_G_control)
 
   Since $M<1$, take $\varepsilon=1-M>0$ to get $\lvert G(y)\rvert<1$ for all sufficiently large $y$. Substituting $y=\ln x$ gives a threshold $Y_0>1$ such that $\lvert U(x)\rvert<\sqrt{x}$ for all $x\ge Y_0$. The same threshold works for every $\theta\ge 1/2$. For every $Y\ge Y_0$ and every $x\in[Y,Y^{3/2}]$, we have $U(x)\le\lvert U(x)\rvert<\sqrt{x}\le x^\theta$ (`manual derivation`). [Constant bound `firstLiMass_lt_one`](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one)
 

@@ -55,7 +55,7 @@ $$
 =-\frac{2\delta}{(1/2+\delta)^2+t^2}.
 $$
 
-对固定的非零 $\delta$，偏差幅度随 $|t|$ 增大按 $|t|^{-2}$ 衰减。以经典 RH 为输入只约束零点的这个轴向读出，将 $\delta$ 固定为零。三锚对应比较两个轴向区间及其反射。要同时记下谱高，可在旋转体的每个横截面外圆上选取一个坐标图。对 $0<u<1$、$t\in\mathbb R$，设
+对固定的非零 $\delta$，偏差幅度随 $|t|$ 增大按 $|t|^{-2}$ 衰减。[@conj-riemann-hypothesis] 只约束零点的这个轴向读出，将 $\delta$ 固定为零。三锚对应比较两个轴向区间及其反射。要同时记下谱高，可在旋转体的每个横截面外圆上选取一个坐标图。对 $0<u<1$、$t\in\mathbb R$，设
 
 $$
 q(t)=1-\frac{1}{1/2+it},
@@ -71,7 +71,7 @@ m_n=\sum_\rho\frac{z_\rho^n}{\rho^2(1-\rho)^2},\qquad n\in\mathbb Z.
 $$
 权的绝对值随谱高按 $|t|^{-4}$ 衰减。对固定滞后，零点计数使这项和绝对收敛。利用 $\rho\mapsto1-\rho$ 及复共轭，得到 $m_{-n}=m_n\in\mathbb R$。对 $n\ge2$，逐零点展开五项差分，得 $m_n=-(\lambda_{n+2}-4\lambda_{n+1}+6\lambda_n-4\lambda_{n-1}+\lambda_{n-2})$，其中 $\lambda_j$ 采用导数定义，并由零点实部和 $\sum_\rho(1-\operatorname{Re}z_\rho^j)$ 给出，$\lambda_0=0$。有限零点和按共同的对称截止 $|\operatorname{Im}\rho|\le T$ 取极限，两侧都保留重数和端点。 [李系数零点和](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZeroData/CanonicalLiZeroSum.lean#L472)
 
-以经典 RH 为输入，四阶权为 $(t^2+1/4)^{-2}$，于是各 $m_n$ 是正单位圆测度的矩，$|m_n|\le m_0$，所有滞后的绝对截断尾界统一为 $O(\log T/T^3)$。具体地，$T\ge5$ 时用 $|\rho^2(1-\rho)^2|^{-1}\le |t|^{-4}$，在参数 $A=128$、$L=\log(T+4)$ 下应用两侧逆四次幂尾界。不预设 RH 时，正负滞后都可给同一尾界乘上 $(1+1/T)^{|n|}$，因为 $z_\rho$ 和 $z_\rho^{-1}$ 的模均不超过 $1+1/T$。 [逆四次幂尾界](https://github.com/the-omega-institute/trureturing/blob/de12310548effea808b5e987554faf4e90747a1c/D5/S3/Weil/BurnolGram/ExplicitWeilFourthMomentTail.lean#L199)反向可从有界性检验径向信息。若有离线零点，反射给出最大凯莱模 $R>1$。由于 $z_\rho\to1$，外层只有有限个互异相位，并与其余模之间有严格间隔。把 $m_n$ 除以 $R^n$。同一外层相位对应唯一零点，先以解析重数乘上该点的权。所得有限相位和的平方模作算术平均，趋于合并后权模方的正和，其余项趋零。因此 $\limsup |m_n|^{1/n}=R$，并有任意大的滞后使两点托普利茨主子式 $m_0^2-|m_n|^2$ 为负。由此，所有两点主子式非负与 RH 等价。改用 $q(t)$ 会把同一检验的径向输入固定在单位圆上。
+应用 [@conj-riemann-hypothesis]，四阶权为 $(t^2+1/4)^{-2}$，于是各 $m_n$ 是正单位圆测度的矩，$|m_n|\le m_0$，所有滞后的绝对截断尾界统一为 $O(\log T/T^3)$。具体地，$T\ge5$ 时用 $|\rho^2(1-\rho)^2|^{-1}\le |t|^{-4}$，在参数 $A=128$、$L=\log(T+4)$ 下应用两侧逆四次幂尾界。不预设 RH 时，正负滞后都可给同一尾界乘上 $(1+1/T)^{|n|}$，因为 $z_\rho$ 和 $z_\rho^{-1}$ 的模均不超过 $1+1/T$。 [逆四次幂尾界](https://github.com/the-omega-institute/trureturing/blob/de12310548effea808b5e987554faf4e90747a1c/D5/S3/Weil/BurnolGram/ExplicitWeilFourthMomentTail.lean#L199)反向可从有界性检验径向信息。若有离线零点，反射给出最大凯莱模 $R>1$。由于 $z_\rho\to1$，外层只有有限个互异相位，并与其余模之间有严格间隔。把 $m_n$ 除以 $R^n$。同一外层相位对应唯一零点，先以解析重数乘上该点的权。所得有限相位和的平方模作算术平均，趋于合并后权模方的正和，其余项趋零。因此 $\limsup |m_n|^{1/n}=R$，并有任意大的滞后使两点托普利茨主子式 $m_0^2-|m_n|^2$ 为负。由此，所有两点主子式非负与 RH 等价。改用 $q(t)$ 会把同一检验的径向输入固定在单位圆上。
 
 **有限滞后的噪声检验（手工推导）。** 实测矩 $a_0,\ldots,a_L$ 给出矩阵 $T(a)_{ij}=a_{|i-j|}$。设每条滞后允许校正至多 $\eta$，同一滞后的条目共用一个校正。令 $c_k(v)=\sum_{i=0}^{L-k}v_iv_{i+k}$，其中 $v\in\mathbb R^{L+1}$。存在半正定校正恰好要求对每个 $v$ 都有
 $$
@@ -79,7 +79,15 @@ v^{\mathsf T}T(a)v+\eta\left[c_0(v)+2\sum_{k=1}^L |c_k(v)|\right]\ge0 .
 $$
 误差盒和半正定锥的分离给出对半正定检验矩阵的判据。实 Fejér–Riesz 分解把该矩阵的对角线和化为一个实向量的自相关，得到同一个预算。两点子式可能全部通过，完整记录仍可排除校正。例如 $(1,3/4,-3/4)$ 需要至少 $\eta=1/6$。用 $v=(1,-1,1)$ 得下界，用 $(1/6,-1/6,1/6)$ 校正可达到。 [有限矩的精确噪声界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270521528)
 
-对固定正预算 $\eta$，可在质量有统一上限的正背景上加入一个合成共轭反射四元组。若离线点为 $1/2-\delta+it$，其中 $0<\delta<1/2$ 固定，固定整数 $r\ge1$，令每个谱点的权为 $[\rho(1-\rho)]^{-r}$。首次不可修复所需的最大滞后为 $(2r/\delta)t^2\log t+O(t^2)$。下界来自噪声可逐滞后抵消整个四元组。上界在相隔约 $\pi t/2$ 的两条滞后中挑出一个外侧相位贡献，超出背景质量和噪声的总预算。四阶差分的情形取 $r=2$。经典 RH 条件下，真实正谱的截断尾界可以计入观测预算。 [高谱尺度与合成谱复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270679587)
+对固定正预算 $\eta$，可在质量有统一上限的正背景上加入一个合成共轭反射四元组。若离线点为 $1/2-\delta+it$，其中 $0<\delta<1/2$ 固定，固定整数 $r\ge1$，令每个谱点的权为 $[\rho(1-\rho)]^{-r}$。首次不可修复所需的最大滞后为 $(2r/\delta)t^2\log t+O(t^2)$。下界来自噪声可逐滞后抵消整个四元组。上界在相隔约 $\pi t/2$ 的两条滞后中挑出一个外侧相位贡献，超出背景质量和噪声的总预算。四阶差分的情形取 $r=2$。由临界线定理得到的真实正谱截断尾界可以计入观测预算。 [高谱尺度与合成谱复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270679587)
+
+**原始李系数上的误差（手工推导）。** 若仪器先读 $\lambda_j$ 再作中心差分，令 $D_r$ 为从原始系数到矩的线性映射。固定 $\lambda_0=0$，负指标按 $\lambda_{-j}=\lambda_j$ 折回。对 $\|e\|_\infty\le\eta$ 的原始误差，证人 $v$ 的修正预算为 $\eta\|D_r^{\mathsf T}d(v)\|_1$，其中 $d(v)=(c_0(v),2c_1(v),\ldots,2c_L(v))$。用这项替换上式的误差项，仍得到精确的半正定修复判据。重叠差分进入同一个原始坐标的贡献先相加，再取绝对值。例如四阶差分、$L=1$ 时，$v=(1,1)$ 对应的原始系数权为 $(2,4,-2)$。矩记录 $(5/8,-7/8)$ 所需的原始系数修正半径恰为 $1/16$，由原始修正 $(1,1,-1)/16$ 达到。
+
+对同一份原始读数和共同对称截断，相邻两阶满足
+$$
+T_L(m^{(r+1)})=G^{\mathsf T}T_{L+1}(m^{(r)})G,
+$$
+其中 $G$ 的列为 $e_j-e_{j+1}$。因此在原始系数的最大指标相同、两阶共用可选的原始修正和截断时，高阶判据拒绝半正定修复，低阶判据也会拒绝。提高差分阶数可减小谱尾，同时把低阶矩阵的检验限制到 $G$ 的像。 [共同误差、截断条件和取等复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7276428505)
 
 若合成离轴谱有两个同偏移的四元组，高度分别为 $t,t+b$，其增长项可近乎反相。固定 $\delta$、逐滞后正误差预算和背景质量上界，让 $0\le b\le B$，其中 $B>0$ 固定。四阶权下最坏情形的首次不可修复滞后为
 $$
@@ -149,7 +157,7 @@ $
 
 2. **凯莱比单位圆临界线充要判据与有限幂和托普利茨半正定圆周锁**（[`cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line)、[`toeplitz_posSemidef_iff_norm_eq_one`](lean:D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one)）：对任意 $s \in \mathbb{C}$，凯莱比 $\operatorname{cayleyRatio}(s) = \frac{s - 1}{s}$（按 Lean 全函数除法在 $s = 0$ 处取值 $0$）满足 $\lVert\operatorname{cayleyRatio}(s)\rVert = 1 \iff \operatorname{Re}(s) = \frac{1}{2}$；对满足倒共轭置换不变 $u(\sigma(j)) = (\overline{u(j)})^{-1}$ 的任意有限非零复数族 $u : \operatorname{Fin}\,m \to \mathbb{C}$ 及满足 $\lvert\operatorname{range}(u)\rvert \le N + 1$ 的 $N \in \mathbb{N}$，幂和托普利茨矩阵 $[p_{j-k}]_{0 \le j,k \le N}$（$p_n = \sum_j u_j^n$）半正定当且仅当对一切 $j$ 有 $\lVert u(j)\rVert = 1$；
 
-3. **无条件积分显式公式与 `RiemannHypothesis` 前提下的平方根幂次门槛**（[`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)、[`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)）：对一切实数 $y > 0$，按重数遍历全体非平凡零点的积分显式和 $\operatorname{actualH}(y) = \sum_\rho \frac{e^{y\rho}}{\rho(1 - \rho)}$ 无条件恒等于 $U(e^y) - \ln(2\pi) + \operatorname{trivialT}(y)$；且在 Mathlib 命题 `hRH : RiemannHypothesis`（即 `riemannZeta` 除负偶数 $-2(n+1)$ 与 $1$ 外的全体零点均满足 $\operatorname{Re}(\rho) = \frac{1}{2}$）前提下，对一切实数 $\theta \in \mathbb{R}$ 有 $\lim_{x \to +\infty} U(x)/x^\theta = 0 \iff \frac{1}{2} < \theta$；
+3. **积分显式公式与平方根幂次门槛**（[`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)、[`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)）：对一切实数 $y > 0$，按重数遍历全体非平凡零点的积分显式和 $\operatorname{actualH}(y) = \sum_\rho \frac{e^{y\rho}}{\rho(1 - \rho)}$ 无条件恒等于 $U(e^y) - \ln(2\pi) + \operatorname{trivialT}(y)$；用 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 填入幂次门槛定理的参数 `hRH : RiemannHypothesis`（即 `riemannZeta` 除负偶数 $-2(n+1)$ 与 $1$ 外的全体零点均满足 $\operatorname{Re}(\rho) = \frac{1}{2}$），对一切实数 $\theta \in \mathbb{R}$ 有 $\lim_{x \to +\infty} U(x)/x^\theta = 0 \iff \frac{1}{2} < \theta$；
 
 4. **非零有理数阿代尔有限乘积守恒公式**（[`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula)）：对一切非零有理数 $x \in \mathbb{Q} \setminus \{0\}$，其实绝对值与遍历全体素数的有限支撑乘积 `finprod` 满足 $\lvert x\rvert \cdot \prod^{\mathrm{fin}}_{p : \mathrm{Nat.Primes}} \operatorname{padicNorm}(p, x) = 1$；
 
@@ -227,7 +235,7 @@ $$
 
 ## 31.9.3 极小圆弧体与黎曼临界线的四重对偶总表及离轴破缺定量审计 {#sec-ch31-9-3}
 
-我们将极小圆弧体与黎曼临界线赤道谱守恒及 $m$ 步拉锯平衡模型、四重对偶总表、外部形式化与经典文献边界及精确有理对账算例正式汇总如下：
+我们将极小圆弧体与黎曼临界线赤道谱守恒及 $m$ 步拉锯平衡模型、四重对偶总表、冻结定理与经典文献边界及精确有理对账算例正式汇总如下：
 
 ::: {.definition #def-ch31-arc-body-riemann-seesaw-duality title="极小圆弧体与黎曼临界线赤道自对偶谱守恒及 m 步拉锯平衡模型（MODEL）"}
 在三元流形 $\mathbb{T}_3 \cong S^3(1)$ 与原初极小圆弧时空体 $\mathcal{B}_\Omega$ 上，定义**赤道自对偶谱守恒与拉锯平衡综合模型**（`MODEL`）$\mathfrak{S}_{\mathrm{ARC\text{-}RH}} = \bigl(\mathcal{B}_\Omega,\; \{0, \frac{1}{2}, 1\},\; k_{\mathrm{ramp}},\; \det\mathbf{G},\; \mathcal{E}_{\mathrm{total}}(m; x)\bigr)$：
@@ -248,8 +256,8 @@ $$
 | **3. 最优步数与 `1/2` 起源** | 琴森凸性使 $m$ 段圆弧链在对称等分步角处最小化累积正矢 | $m$ 步 $\theta$-提升拉锯对偶：入口残差 $\frac{x}{m}$ 加分母税 $m$ 在 $m_* \asymp x^{1/2}$ 锁死 $2x^{1/2}$ | 边界切向误差发散（$m \ll \sqrt{x}$）或中间素分母复杂度雪崩（$m \gg \sqrt{x}$） |
 | **4. 各向同性谱磨光** | 赫维茨／LPS 素旋子（`hurwitz_core_unit`、`lps_hecke_traces`）编织无折角圆弧纺锤 | 狄利克雷 GRH 保证全部模 $q$ 互素同余类 $\pi(X; q, a)/X$ 一致 $O(X^{-1/2}\ln(qX))$ 平方根相消 | 素数分布出现方向性偏聚褶皱，流形退化出 $90^\circ$ 光锥小菱形折角尖刺 |
 
-::: {.remark #rem-ch31-alpoge-landau-seesaw-literature title="外部形式化证明凭据、经典数论与自守提升文献及未决开放前沿边界（文献结果 / OPEN）"}
-为严守本书认识论分层契约，我们将外部形式化事实、经典数学文献与未决开放边界明确区分如下：
+::: {.remark #rem-ch31-alpoge-landau-seesaw-literature title="冻结的 RH 与狄利克雷 GRH、经典数论与自守提升文献及未决开放前沿边界（文献结果 / OPEN）"}
+为严守本书认识论分层契约，我们将冻结定理、经典数学文献与未决开放边界明确区分如下：
 
 1. **经典解析数论、行列式与自守拉锯对偶文献（`文献结果`，超出 [@thm-ch31-arc-rh-omega-axiom-free-anchors]–[@thm-ch31-arc-rh-critical-adelic-explicit-anchors] 的部分未在本书锁文件形式化）**：完备 $\xi(s)$ 函数方程与临界线猜想源于 B. Riemann（1859）；非负系数狄利克雷级数在收敛横坐标实轴点必有奇点的单侧正性引理源于 E. Landau（*Math. Ann.* **61**, 527–550, 1905）；正定格拉姆行列式对角积上界源于 J. Hadamard（*Bull. Sci. Math.* **17**, 240–246, 1893）；正交—辛／酉群对偶约化对的 $\theta$-提升拉锯恒等式（seesaw dual reductive pairs）源于 S. S. Kudla（*Progr. Math.* **46**, 244–268, 1984）；紧致四元数拉马努金素旋子图源于 A. Lubotzky, R. Phillips & P. Sarnak（*Combinatorica* **8**, 261–277, 1988）。
 

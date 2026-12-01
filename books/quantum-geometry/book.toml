@@ -1,7 +1,7 @@
 # 《量子计算的几何直觉》书籍元数据
 [book]
 version = "0.1.0"
-authors = ["Auric"]
+authors = ["Auric & Lexa"]
 license = "CC-BY-4.0"
 editions = ["zh", "en"]
 # 含空行与代码的单页 Markdown 源码行数上限。
