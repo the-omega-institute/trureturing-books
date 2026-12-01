@@ -239,6 +239,20 @@ For sharpness write $d=L/n$ and $f(x)=\varepsilon dG(x/d)$. Take $G=0$ on $[0,1]
 
 For $\varepsilon>0$, the continuous increasing reading $f(x)=\varepsilon x\log_2(eL/x)$ for $0<x\le L$ has the same defect bound. Its defect divided by $\varepsilon(x+y)$ is the binary entropy of $x/(x+y)$, at most one. Its slope $f(x)/x$ grows unboundedly as $x$ tends to zero. [Subdivision bound and attaining readings](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291740351)
 
+### An explicit amplitude bound for every step count {#ou-closed-error-explicit-polygon-radius}
+
+`ARGUED` Let $m\ge3$, $\sum_jz_j=0$, and $E=\sum_j|z_j|^2>0$. If $0<|\epsilon|\sqrt{mE}\le2^{-21}$, a regular planar $m$-gon of error edges maximizes the principal angle of $\exp(\epsilon[z_m]_\times)\cdots\exp(\epsilon[z_1]_\times)$. Every maximizing sequence is a common rotation of that polygon. This is a sufficient amplitude bound.
+
+Normalize $E=1$ and set $t=\epsilon\sqrt m$. The complex cross-product operator satisfies $\|[z]_\times\|_{\rm op}=|z|$, so the sum of the factor exponent norms is at most $h=|t|\|z\|_2$. Cancellation gives $\|P_t-I\|\le e^h-1-h$. For $|t|\le1/8$ and $\|z\|_2\le2$, the logarithm series gives $\|\log P_t\|\le h^2$. Let $F_t$ be the square of the axis vector of $\log P_t/t^2$, extended holomorphically using the complex bilinear inner product. Then $|F_t|\le16$ on this domain. For $G_t=F_t-F_0$, Cauchy estimates in $t$ and in one or two edge directions of radius $1/2$ give $\|DG_t\|\le512|t|$ and $\|D^2G_t\|\le1024|t|$ on $\|z\|_2\le1$, for $|t|\le1/16$.
+
+The limit is $F_0=|B|^2/m^2$, where $B$ is the vector area of the closed polygon. Project onto the area plane and write $E_1$ for its first positive Fourier mode's edge energy. The normalized area-to-energy coefficient is $C_m=\cot(\pi/m)/(4m)>1/24$. The other planar modes and the perpendicular energy each lose at least $1/32$, from the Fourier coefficient gap $1/[4m\sin(2\pi/m)]\ge1/(8\pi)$. The normalized first mode is a regular polygon at squared edge distance at most $2(1-E_1)$. Taking a nearest regular polygon $r$ and $D=\|z-r\|_2$ gives
+
+$$
+F_0(r)-F_0(z)\ge D^2/1536.
+$$
+
+A cyclic shift followed by the inverse plane rotation fixes $r$. The fixed tangent vectors change only its phase, so rotational invariance makes $r$ stationary on the sphere for both $F_t$ and $F_0$. Thus $DG_t(r)$ is radial. On the straight segment from $r$ to $z$, use $\langle r,z-r\rangle=-D^2/2$ and the derivative bounds to get $|G_t(z)-G_t(r)|\le768|t|D^2$. For $|t|\le2^{-21}$ this is strictly smaller than the area deficit whenever $D>0$. [Explicit constants and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299417376)
+
 ## Clock comparisons on closed routes
 
 `CERT` Can the words that stand still on one side test equal timing for a direct step and two orthogonal steps? Return to the exact preparation $q$ and the critical frame above. From any of the $17$ reachable reference states take two consecutive positive-overlap native steps $x\to y\to z$ of nonzero length, requiring the implemented state to stay at $q$. Let $h=x\cdot y,\ k=y\cdot z,\ g=x\cdot z$. At $y$ the unit tangents toward $x$ and $z$ make an angle $\phi$ satisfying

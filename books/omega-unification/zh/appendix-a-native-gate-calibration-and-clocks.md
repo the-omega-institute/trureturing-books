@@ -239,6 +239,20 @@ $$
 
 对 $\varepsilon>0$，在 $0<x\le L$ 上取连续递增读数 $f(x)=\varepsilon x\log_2(eL/x)$，并令 $f(0)=0$，也满足同一误差界。其缺陷除以 $\varepsilon(x+y)$ 就是 $x/(x+y)$ 的二元熵，至多为一。当 $x$ 趋于零，斜率 $f(x)/x$ 无界增长。 [细分锐界与取等读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291740351)
 
+### 对所有门数适用的显式幅值界 {#ou-closed-error-explicit-polygon-radius}
+
+`ARGUED` 令 $m\ge3$、$\sum_jz_j=0$、$E=\sum_j|z_j|^2>0$。若 $0<|\epsilon|\sqrt{mE}\le2^{-21}$，则平面正 $m$ 边形的误差边序列达到 $\exp(\epsilon[z_m]_\times)\cdots\exp(\epsilon[z_1]_\times)$ 的最大主转角。全部取等序列都是该正多边形的共同旋转。这是一个充分幅值界。
+
+先归一化 $E=1$，并取 $t=\epsilon\sqrt m$。复叉乘算子满足 $\|[z]_\times\|_{\rm op}=|z|$，所以各因子指数的范数之和至多为 $h=|t|\|z\|_2$。闭合给出 $\|P_t-I\|\le e^h-1-h$。当 $|t|\le1/8$ 且 $\|z\|_2\le2$ 时，对数级数给出 $\|\log P_t\|\le h^2$。记 $F_t$ 为 $\log P_t/t^2$ 的轴向量平方，按复双线性内积作全纯延拓，则在此域上 $|F_t|\le16$。取 $G_t=F_t-F_0$。在 $t$ 及一条或两条半径 $1/2$ 的边方向圆盘上作 Cauchy 估计，当 $|t|\le1/16$ 时，在 $\|z\|_2\le1$ 上有 $\|DG_t\|\le512|t|$ 与 $\|D^2G_t\|\le1024|t|$。
+
+极限为 $F_0=|B|^2/m^2$，其中 $B$ 为闭多边形的有向面积向量。投影到面积平面，记第一正向 Fourier 模的边能量为 $E_1$。归一化的面积与能量之比为 $C_m=\cot(\pi/m)/(4m)>1/24$。由 Fourier 间隙 $1/[4m\sin(2\pi/m)]\ge1/(8\pi)$，其他平面模与法向能量的系数亏量均至少为 $1/32$。归一化第一模给出正多边形，边平方距离至多为 $2(1-E_1)$。取最近的正多边形 $r$，记 $D=\|z-r\|_2$，遂得
+
+$$
+F_0(r)-F_0(z)\ge D^2/1536.
+$$
+
+循环移位后施加反向平面旋转，得到固定 $r$ 的变换。其固定切向量只能改变相位，共同旋转不变性使 $r$ 成为 $F_t$ 和 $F_0$ 在球面上的驻点。因此 $DG_t(r)$ 沿径向。沿连接 $r,z$ 的线段，利用 $\langle r,z-r\rangle=-D^2/2$ 及导数界，得到 $|G_t(z)-G_t(r)|\le768|t|D^2$。在 $|t|\le2^{-21}$ 下，只要 $D>0$，该修正就严格小于面积亏量。[显式常数与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299417376)
+
 ## 闭合路径的时钟比较
 
 `CERT` 这些在一侧停驻的门词能否检验一次直达与两段正交拼接的等时性？回到精确制备 $q$ 与上述临界标架。对参考侧可达的 $17$ 个状态，取连续两次正重叠、非零长度的原生步 $x\to y\to z$，要求实际侧仍停在 $q$。令 $h=x\cdot y,\ k=y\cdot z,\ g=x\cdot z$。在 $y$ 处，向 $x$ 和 $z$ 的两根单位切向量的夹角 $\phi$ 满足
