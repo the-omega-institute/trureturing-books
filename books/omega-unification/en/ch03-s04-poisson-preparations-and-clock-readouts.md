@@ -286,6 +286,24 @@ A finite arc also selects a range of zero heights. On the S curve in §38.18 of 
 
 `ARGUED` For the full four-center Poisson clock, put $J_0=\int_0^\infty G_\beta(x)\,dx/x^2$ and $J_1=\int_0^\infty G_\beta(x)\log(x/(2\pi))\,dx/x^2$. The paired zero density above gives $\mathbb E G_\beta(t|\Gamma|)=(At/\pi)[J_0\log(1/t)+J_1]+O_\beta(t^2\log(1/t))$. Only the interval $\min(\beta,\pi-\beta)\le x\le\pi+\beta$ contributes. Exactly one starting distance cancels the logarithmic term. For $\beta\le\pi/2$ the inward start always gives an angular deviation at most as large as the outward start's, so $J_0>0$. Beyond the halfway point, moving the start farther out strictly decreases the positive contribution from crossing the junction and increases the magnitude of the negative contribution from the outward route stopping early. They cancel at $\beta/\pi\approx0.58922149$. Here $G_\beta$ changes sign from negative to positive at $3\beta-\pi$. Using $\log(x/(3\beta-\pi))$ in $J_1$ leaves its value unchanged and gives a nonnegative integrand that is positive on an interval. The mean readings therefore still distinguish the two starts at linear order. [Integral derivation, uniqueness and interval check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7271483542)
 
+At the native right corner built from the gates in §38.18, the direct arc and the two orthogonal legs have equal accumulated clock time. What can a third observation at their junction measure? In the following instrument model, all three exposures share one signed zero ordinate $\Gamma$ from the Poisson preparation above, using the book's frozen classical RH input. Put $Z_t=e^{it\Gamma}$ with real inner product $\langle X,Y\rangle=\Re\mathbb E(\bar X Y)$. The comparison $(1+\Re F(t-s))/2$ is nonnegative, invariant under a common time shift and positive semidefinite. Indeed it is the Gram kernel of $(1,Z_t)/\sqrt2$. This realizes the Gram positivity clause of Law II of AXIOM-Ω for these readings.
+
+`MODEL` Take readings at $0,hu,h(u+v)$ with $u,v>0$ fixed and $h\downarrow0$. Equal native legs correspond to $u=v=1$ and $h$ equal to the calibrated phase gain times one leg's clock duration. Let $\rho$ be the cosine between $Z_{hu}-Z_0$ and $Z_{h(u+v)}-Z_{hu}$. Polarization gives
+$$
+\rho=\frac{D(h(u+v))-D(hu)-D(hv)}{2\sqrt{D(hu)D(hv)}} .
+$$
+The shared terminal reading can therefore be supplemented by a test using the intermediate exposure. With $L=\log(1/h)$, the full paired spectrum gives
+$$
+L\rho\longrightarrow-\frac{(u+v)\log(u+v)-u\log u-v\log v}{2\sqrt{uv}} .
+$$
+`ARGUED` Substituting the short-delay expansion cancels both the $hL$ term and the term proportional to $Bh$. The numerator is negative for small $h$ since $(u+v)\log(u+v)-u\log u-v\log v>0$. For equal legs the increments approach a right angle from the obtuse side, with $L\rho\to-\log2$.
+
+At a fixed accepted bandwidth with conditional moments $\mu_j=\mathbb E[\Gamma^j\mid |\Gamma|\le H]$ and $\mu_2>0$, the same readings approach the same direction. Expanding $D_H(x)=\mu_2x^2/2-\mu_4x^4/24+O(x^6)$ in the ratio gives
+$$
+1-\rho_H=\frac{\mu_4}{8\mu_2}(u+v)^2h^2+O(h^4).
+$$
+More generally set $Y_t=Z_{ht}-Z_0$. For any finite selection of signed $s,t$, the full Gram entries $\langle Y_s,Y_t\rangle/[A hL]$ tend to $(|s|+|t|-|s-t|)/2$. At fixed bandwidth the entries divided by $\mu_2h^2$ tend to $st$. Both limits follow from $D(hs)+D(ht)-D(h(t-s))$. These are second moments of a specified detector. Any identification with physical transport requires a measurement law for the common ordinate.
+
 Can a detector with a finite range of zero heights resolve this cusp at short delays? Keep records with $|\Gamma|\le H$ from the same Poisson mixture and renormalize. Let the actual delay be $tU$, where the rate $U$ has a fixed law independent of the ordinate, $0<m\le U\le M$, and $\mathbb E U=1$. Write $D_H^U(t)=\mathbb E[1-\cos(tU\Gamma)\mid |\Gamma|\le H]$. At fixed $H$ of positive acceptance probability the first term is $t^2\mathbb E[U^2]\mathbb E[\Gamma^2\mid |\Gamma|\le H]/2$. If $t\to0$ and $H|t|\to\lambda\in(0,\infty)$, the leading coefficient depends on the observable frequency range,
 
 $$
