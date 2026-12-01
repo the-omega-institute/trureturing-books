@@ -272,3 +272,34 @@ $$
 The first reading is continuous in the profile. Whenever the preceding $j-1$ readings are continuous, so are the selected slowness and the $j$th reading. Thus the full vector of $q$ readings is continuous on the boundary of the cube of bump translations used above. The Borsuk–Ulam antipodes give the same reading history and profile separation $\Omega(q^{-1})$. The shared history also selects the same controls.
 
 The noise lower bound allows any deterministic selection rule. In the construction that translates a bump between adjacent intervals, the two exact readings differ by at most $Cr^3$ for every admissible control. If $Cr^3\le2\varepsilon$, report their midpoint at each step. The two profiles have the same history, so the next control is shared and each error stays within the allowed bound. The resulting common transcript gives the uniform error lower bound $\Omega(\varepsilon^{1/3})$. The preassigned controls already attain the matching upper bound and are constant functions of the history.
+
+### An exact-data lower bound for arbitrary deterministic feedback {#ou-lapse-unrestricted-adaptive-lower}
+
+`ARGUED` Even if the control rule can jump as the reading history varies, $q\ge1$ exact readings can leave two different peak positions indistinguishable. Set $n=2^q$ and divide $J$ into $n$ cells of width $\ell=B/n$ with centers $s_i$. Use the bump $\beta$ and $D=\|\beta'\|_\infty$ from the fixed-control construction, now taking parameters in the whole closed cube $X=[-1,1]^n$. Set
+
+$$
+a_n=\min\{M-m,KB/(Dn)\},\qquad
+N_x(s)=m+a_n\sum_{i=1}^n\beta\!\left((s-s_i)/\ell-x_i/4\right).
+$$
+
+Each peak stays in its cell and its absolute slope is at most $a_nD/\ell\le K$. Translation preserves the arclength distribution of rates in each cell, so all profiles agree on the entire constant-speed sweep. If $x_i=-1$ and $z_i=1$, at $s_i-\ell/4$ the two profiles take the values $m+a_n$ and $m$, respectively. Both range in $[m,m+a_n]$, so $\|N_x-N_z\|_{\infty,J}=a_n$.
+
+Fix any deterministic rule. The parameters giving a particular history of exact readings form its fiber $H$. The empty history has fiber $X$. On each $H$ the rule selects a single slowness $p$. Translation makes $N_x$ continuous in $x$ in the uniform norm, so the preceding reading estimate makes the next reading $f(x)=\tau_{N_x}(p)$ continuous on $H$. Fixing its value $t$ gives the next history fiber $f^{-1}(t)$. Starting from $X$ and taking these closed subsets successively shows that every history fiber is compact.
+
+Suppose every terminal fiber misses at least one face of each opposite pair of $X$. By induction on the number $k$ of readings left, we show that $H$ has a finite relatively open cover whose members each miss at least one face of every pair and whose multiplicity is at most $2^k$ (the maximum number of members containing a point). For $k=0$ use $H$ itself. For $k>0$ fix $t\in f(H)$ and take the inductive cover of the compact fiber $f^{-1}(t)$, of multiplicity at most $d=2^{k-1}$. Cover the fiber by relative open balls whose closures each lie in an assigned cover member. Take a finite subcover and unite the closures assigned to each member to obtain a closed cover shrinking the original one.
+
+Thicken the nonempty closed sets to open neighborhoods of a common radius in $H$. For small enough radius they still miss their chosen faces, and every intersection of $d+1$ neighborhoods stays empty. Otherwise points in a forbidden intersection at radii tending to zero have a subsequence converging to a point common to a closed set and its missed face, or to the same $d+1$ closed sets. There are only finitely many such intersections, including those with faces. Write $U_t$ for the union of the neighborhoods. The compact set $f(H\setminus U_t)$ misses $t$, so $t$ has an open interval neighborhood $V_t$ satisfying $f^{-1}(V_t)\subset U_t$.
+
+Cover the real line by open intervals centered at $jh$ of radius $2h/3$, for $j\in\mathbb Z$. Choose $2h$ smaller than a Lebesgue number of the cover $\{V_t\}$ on the compact set $f(H)$. Only finitely many grid intervals meet $f(H)$, the part of each in $f(H)$ lies in an assigned $V_t$, and each real number belongs to at most two grid intervals. Intersect the preimage of each grid interval with the individual neighborhoods making up its assigned $U_t$. These sets cover $H$, preserve the missed faces and have multiplicity at most $2d=2^k$.
+
+At the empty history this gives multiplicity at most $2^q=n$, contradicting the Lebesgue cube covering lemma. To see why, assign each cover member a vertex lying on every face that member meets. Each coordinate has at most one prescribed sign, so such a vertex exists. Weight each member $E$ by the distance from $x$ to $X\setminus E$ and divide by the sum of these distances, which is positive everywhere. Use this continuous partition of unity to average the assigned vertices. The resulting continuous map $g:X\to X$ sends each face into itself. For any $y\in(-1,1)^n$, clamp each coordinate of $x+y-g(x)$ to $[-1,1]$. By Brouwer's fixed point theorem this continuous self-map has a fixed point $x$. A boundary coordinate $x_i=\pm1$ would give $g_i(x)=x_i$, so after clamping that coordinate would equal $y_i$ instead. Thus the fixed point is interior, clamping is inactive there, and $g(x)=y$. The image therefore contains the whole interior. Yet multiplicity at most $n$ allows at most $n$ positive weights at each point, putting the image in a finite union of convex hulls of at most $n$ vertices. Each hull has dimension at most $n-1$, so their finite union has empty interior.
+
+Some terminal fiber therefore meets both faces of an opposite pair. A point from each face in that fiber gives the same readings and controls, with profiles separated by $a_n$. The earlier angular cutoffs realize this pair on the two tracks in one smooth static field. The triangle inequality gives uniform error at least $a_n/2$ on one profile for every estimator. Let $R_{\mathrm{ad}}(q,\varepsilon)$ denote the optimal worst-case uniform error over all deterministic feedback rules. Zero noise is always admissible, and $a_n\ge 2^{-q}\min\{M-m,KB/D\}$. Combining this with the preceding midpoint noise bound and the fixed-control upper bound gives, for $q\ge3$ and all sufficiently small $\varepsilon\ge0$,
+
+$$
+c_1\max\{2^{-q},\varepsilon^{1/3}\}
+\le R_{\mathrm{ad}}(q,\varepsilon)
+\le c_2\max\{q^{-1},\varepsilon^{1/3}\}.
+$$
+
+The constants $c_1,c_2>0$ and the noise threshold depend only on the previously fixed parameters. For exact readings these bounds leave the optimal dependence on $q$ for arbitrary deterministic feedback undetermined.
