@@ -458,6 +458,22 @@ $$
 
 使 $A_k$ 取过负值的 $k$ 组成开集，因为可固定取得负值的 $u$ 再连续改变 $k$。其补集包含于可数集 $E$。映射 $t\mapsto k$ 连续、双射且有连续逆，所以上述开集在 $(0,1)$ 内的原像开且稠密。原生输入参数的每个开子区间中因而都有有理数 $t$ 可实现精确相等。这个有理旋子存在性结论容许个别指定输入是否落在例外集中仍待判定。对任何 $\ell\downarrow0$ 的这种相等序列，首个素数之前的正差额迫使 $w=\sqrt2 g\sin\ell>\log2$，于是增益至少按 $(\log2)/(\sqrt2\sin\ell)$ 的下界发散。增益有界时，小弧上的分离仍然成立。
 
+`ARGUED` 对充分大的高度截断，剩下的直达延迟 $0<w<\delta_T$ 也能分辨。记 $\operatorname{Si}(y)=\int_0^y\sin z\,dz/z$。对每列 $T\to\infty$，将两条正长度弧的延迟排序为 $u\ge v$。取子列后可分为三种范围。
+
+若 $wT$ 有界，令 $V_T=\sum_{\gamma\le T}\gamma^2m_\gamma$，对正纵标求和。以 $\gamma^2m_\gamma/V_T$ 为权重的 $z=\gamma/T$ 分布弱收敛于 $[0,1]$ 上的均匀分布，因为 $\gamma^2m_\gamma\to1$，且对 $0<c\le1$ 有 $N(cT)/N(T)\to c$。函数 $B_TT^2 D_T(\sqrt x/T)/V_T$ 是 $(1-\cos(z\sqrt x))/z^2$ 的加权平均。核及其关于 $x$ 的前两阶导数在 $z=0$ 和 $x=0$ 处都可连续延拓。故这些平均及其前两阶导数在每个紧 $x$ 区间上一致收敛到下式及其对应导数。
+$$
+H(x)=\sqrt x\,\operatorname{Si}(\sqrt x)-(1-\cos\sqrt x).
+$$
+取 $y=\sqrt x>0$，有 $H'(x)=\operatorname{Si}(y)/(2y)>0$、$H''(x)=(\sin y-\operatorname{Si}(y))/(4y^3)<0$。在 $(0,\pi]$ 上，$\sin y-y\cos y$ 从零出发，在内部导数 $y\sin y>0$，故 $\operatorname{Si}(y)-\sin y$ 的导数为正。在 $y\ge\pi$ 上，把每个正半波与后一个负半波配对，由权重 $1/z$ 递减可知 $\operatorname{Si}$ 在偶数倍 $\pi$ 处的极小值递增。首个极小值大于一，因为分部积分给出 $|\int_{2\pi}^\infty\sin z\,dz/z|\le1/\pi$，而狄利克雷积分为 $\pi/2$。在 $x=0$ 时两阶导数的极限分别为 $1/2$ 和 $-1/36$。故充分大 $T$ 时，有限谱函数在给定紧区间上严格递增且严格凹。又有 $(wT)^2\le(uT)^2+(vT)^2$，由从零出发的严格凹性得损失差额为正，容许 $v/u\to0$。
+
+若 $uT\to\infty$，在 $u\le s\le w<\delta_T$ 上有一致导数估计
+$$
+D_T'(s)=\frac{\log(1/s)\operatorname{Si}(sT)}{2\pi B_T}+O(1+s\log^2 T).
+$$
+将 $\gamma m_\gamma\sin(s\gamma)$ 对零点计数积分。在固定高度以上，用 $1/\gamma$ 替换 $\gamma m_\gamma$ 的误差因差值绝对可和而为 $O(1)$。再以 $[\log(t/2\pi)/(2\pi)]dt$ 替换 $dN(t)$，对 $O(\log t)$ 的计数余项作分部积分，含端点的误差为 $O(1+s\log^2 T)$。密度积分中置 $z=st$。$(\log z)\sin z/z$ 在零点附近可积，在无穷远由狄利克雷判别法知积分收敛，因此各截断积分一致有界，即得上式。因 $\delta_T\log^2T\to0$，且在此区间上一致有 $\operatorname{Si}(sT)\to\pi/2$，故 $D_T'(s)=(C+o(1))\log(1/s)$，其中 $C=1/(4Z)$。
+
+若 $vT$ 由 $M$ 界住而 $uT\to\infty$，则 $T/(2+M)$ 以下的纵标由同一正二次下界给出 $D_T(v)\ge c_M v^2 T\log T$。由导数估计及 $w-u\le v^2/(2u)$，$D_T(w)-D_T(u)=O(v^2\log T/u)=o(D_T(v))$。最后若 $vT\to\infty$，截断与重新归一化给出 $|D_T(v)-D(v)|\le2\tau_T$。因 $\log(1/v)\ge\log(1/\delta_T)\sim\frac12\log T$，这一误差为 $o(v\log(1/v))$。全谱尖点展开遂给出 $D_T(v)\sim Cv\log(1/v)$，而 $w-u\le(\sqrt2-1)v$ 给出直达读数增量至多为 $(\sqrt2-1+o(1))Cv\log(1/v)$。三种范围均排除了趋向零延迟的相等序列。因此，充分大高度截断下，在所有正长度锐弧中首次相等的直达延迟与单段延迟都满足 $|W_T-W|\le\tau_T$、$(u-U)^2+(v-U)^2\le0.9\tau_T$。这是关于带宽的渐近保证。
+
 ## 3.4.1.1.6.3 两条腿各自选轴时，什么分布给出最大损失？ {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` 把两根有向单位轴的起点放在一起。两根轴越接近，各自执行等角正转和逆转后的合成越接近恒等。设 $X,Y$ 在球面上按同一分布 $\mu$ 独立抽取，整对操作共用一次抽取的算术自旋，$B_\mu$ 是终点的平均迹读数。小角处，相对旋转角精确为 $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$。代入[各向同性多重态的尖点展开](#periodic-ou-periodic-so3-extension)可得
