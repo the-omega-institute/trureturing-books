@@ -1,6 +1,6 @@
 # E.8.1.9 Hilbert and Real $L_1$ Coefficient Reversal, Circle Gains, and $\mathrm{SU}(2)$ Bounds {#sec-appe-hilbert-reversal-circle-su2}
 
-With the same budget for triangle defects, how does changing the target of the gains affect reconstruction? For cliques of size at most $4$, real $L_1$ has a smaller uniform coefficient than real inner-product spaces. At clique size at most $5$, the order reverses. On path powers, gains in a fixed circle subgroup have optimal uniform coefficient $1$ even when the potential can range over the entire unit-quaternion group. For unrestricted gains, the width-$4$ family gives a lower bound of $\sqrt{3/2}$ in the round metric. A layered construction on chordal graphs gives upper bounds from spherical caps.
+With the same budget for triangle defects, how does changing the target of the gains affect reconstruction? For cliques of size at most $4$, real $L_1$ has a smaller uniform coefficient than real inner-product spaces. At clique size at most $5$, the order reverses. Gains in one circle have sharp uniform coefficient $1$ on all path powers and on all chordal graphs with cliques of size at most five, even when potentials range over the entire unit-quaternion group. For unrestricted gains, the width-$4$ family gives a lower bound of $\sqrt{3/2}$ in the round metric. A layered construction on chordal graphs gives upper bounds from spherical caps.
 
 ## E.8.1.9.1 Euclidean Projection and Clique Bounds in Inner-Product Spaces
 
@@ -85,7 +85,7 @@ We have $\inf\mathcal L_4=1$ and $1<H_4$. We also have $H_5<3/2\le\inf\mathcal L
 For cliques of size at most $4$, the real $L_1$ Jung bound gives coefficient $1$. Apply [@thm-appe-chordal-exact-l1-clique-four] with counting measure on one point for the reverse inequality. The two inner-product inequalities follow from the preceding separation results. A finite real coordinate $\ell_1$ space is isometric to real $L_1$ for the corresponding counting measure, so the lower bound for $\mathcal F_5$ applies to $\mathcal L_5$. Real $L_1$ spaces are complete, so $\mathcal B_5\subseteq\mathcal L_5$. The group bound for cliques of size at most $5$ supplies a common admissible bound $3$, allowing comparison of the infima. The full proof is checked by the Lean kernel.
 :::
 
-## E.8.1.9.3 The Exact Coefficient for Circle Gains on Path Powers
+## E.8.1.9.3 Circle Gains on Path Powers and Chordal Graphs
 
 Write $P_n^k$ for the $k$th power of a path on $\mathrm{Fin}(n)$, with edges between distinct indices at distance at most $k$. Use the conventions for skewness, triangle defect, and fitting in [@def-appe-chordal-su2-skew], [@def-appe-chordal-su2-triangle-bound], and [@def-appe-chordal-su2-fits]. The unit-quaternion group $U$ carries the round metric $d$. Parametrize the fixed circle by $\operatorname{ph}(t)=\cos t+\mathbf i\sin t$, where $\mathbf i$ is the first imaginary quaternion unit. The circle condition applies to edge gains.
 
@@ -123,6 +123,16 @@ Let $C\in\mathbb R$. For every $n,k\in\mathbb N$, every gain $g:\mathrm{Fin}(n)\
 By [@thm-appe-circle-path-upper] and $\delta\ge0$, every $C\ge1$ is admissible. Conversely, given $C<1$, choose $L$ with $L/(L+1)>C$. The preceding two theorems give a finite squared path with positive budget $\varepsilon_L$ on which every unit-quaternion potential requires an error bound greater than $C\varepsilon_L$. The full proof is checked by the Lean kernel.
 :::
 
+The acute argument also gives an exact defect range on any finite chordal graph. Suppose all gains lie in one circle after a vertex gauge, and let $L$ be the length of a longest simple cycle. For a triangle budget $0\le\delta<\pi/2$, the ambient fitting radius satisfies
+$$
+ R\le(1-2/L)\delta .
+$$
+The supremum over this budget attains the right side whenever $(L-2)\delta\le\pi$. A forest fits exactly by integrating the gains along its edges.
+
+To see this, write $f_{ijk}$ for the signed principal angle of the face $ijk$. On a four-clique the alternating sum of the four angles is a multiple of $2\pi$ with absolute value at most $4\delta<2\pi$, hence is zero. Insert vertices in reverse perfect elimination order. At $v$ choose an earlier neighbor $a$, if one exists, and any real lift $b_{av}$ of its edge angle. For each other earlier neighbor $i$ set $b_{iv}=b_{av}-b_{ai}+f_{aiv}$ and use the negative on each reverse edge. These are lifts and have the prescribed curl on faces through $a$. Since the earlier neighbors form a clique, the four-face identity gives the same result for every new face $ijv$. Apply the real circumference bound [@thm-appe-chordal-exact-scalar-circumference] and exponentiate its potential. For equality, rank the vertices along a longest cycle after removing its last edge, then extend the order to all vertices. Assign $\operatorname{ph}(\delta)$ along each increasing edge. The cycle product has angle $(L-2)\delta$ and hence principal distance $(L-2)\delta$ in the stated range. A fit in the entire unit-quaternion group with edge error $r$ would bound that distance by $Lr$, by telescoping and bi-invariance.
+
+For clique number at most five the sharp **coefficient uniform over all such graphs and all defect budgets is one**, allowing arbitrary vertex potentials. Indeed the closed-hemisphere bound [@thm-appe-chordal-su2-clique-five] handles $\delta\ge\pi/2$. Squared paths already require coefficients approaching one. Each fixed finite graph in this class has a strict coefficient below one. For the high-defect range, choose potentials in elimination order so that at every future vertex the already assigned targets are linearly independent in $\mathbb R^4$. At the next vertex there are at most four independent targets. The potential can have positive inner product with every target, by solving the linear system with right-hand sides one and normalizing. The available directions form a nonempty open set (the entire sphere if there are no targets). Each later neighbor forbids the inverse image of the span of at most three existing targets under right multiplication by its edge gain. Finitely many proper subspaces leave an available direction. Thus every assignment on this graph admits a fit of radius strictly below $\pi/2$. By compactness of the gain space and continuity of the optimal radius, its maximum $A_G$ is still below $\pi/2$. For a graph with cycles the coefficient is at most $\max\{1-2/L,2A_G/\pi\}<1$.
+
 ## E.8.1.9.4 From the Round Metric to Euclidean Three-Space
 
 On a finite simple graph $G$, let $\mathcal R(G,C)$ mean that for every $g:V\times V\to U$ and every strictly positive real $\delta$, if $g$ reverses by inversion on edges and has triangle defect at most $\delta$, then some $p:V\to U$ has round error at most $C\delta$ on every directed edge. As the gains approach the identity, this round-metric estimate transfers to the three-dimensional space of imaginary quaternions.
@@ -158,6 +168,25 @@ Let $C\in\mathbb R$ with $0\le C<\sqrt{3/2}$. There are $n\in\mathbb N$, $g:\mat
 ::: {.proof #pf-appe-su2-tangent-width-four-obstruction}
 If $\mathcal R(P_n^4,C)$ held at every finite length, it would contradict [@thm-appe-su2-tangent-width-four-lower]. Expanding the negation at a length where it fails gives the gain, positive budget, and, for each potential, a directed edge exceeding the proposed bound. The full proof is checked by the Lean kernel.
 :::
+
+**A finite obstruction at width three.** On $P_{2000}^3$ there is a noncommuting rational gain with largest triangle defect $e<2849/20000$ whose optimum radius $R$ exceeds $827/5000$. In particular $R/e>3308/2849>2/\sqrt3$. For $N=5000$ and $v\in\mathbb Z^3$ put
+$$
+ Q(v)=(N^2-|v|^2,2Nv)/(N^2+|v|^2)
+$$
+in real and imaginary coordinates. This has norm one. Give increasing edges of lengths $1,2,3$ gains $A=Q(0,0,2768)$, $B=Q(-894,-97,9040)$, $C=Q(-58597,-6369,-5376)$, and reverse by inversion. The three possible triangle cosines are $A^2\cdot B,AB\cdot C,BA\cdot C$. Their minimum is below one and above $1-E^2/2+E^4/24$ for $E=2849/20000$, so $0<e<E$. The loops with products $U=CA^{-3}$ and $AUA^{-1}$ can both be based at zero by translating the first loop by one vertex and using edge $01$. Their imaginary parts are nonparallel, as the [rational certificate](../replay/cubic-path-quaternion-bound.py) verifies.
+
+To test an arbitrary potential, extend a weighted sequence of its values by zero outside the path. On finitely supported quaternion sequences $f_i$ consider
+$$
+ T(f)=\sum_i \left[w(f_i B)\cdot f_{i+2}+(1-w)(f_i C)\cdot f_{i+3}\right],
+ \qquad w=29/800 .
+$$
+In Fourier coordinates the largest eigenvalue of the Hermitian part of the shift operator is at most $s+|V|$, where $s=w\operatorname{Re} B\cos(2\theta)+(1-w)\operatorname{Re} C\cos(3\theta)$ and $V=w\operatorname{Im} B\sin(2\theta)+(1-w)\operatorname{Im} C\sin(3\theta)$. Indeed right multiplication by the imaginary quaternion $V$ is skew-adjoint and squares to $-|V|^2 I$. Complexification multiplies this part by $\pm i$. Put $q=98633/100000$. The certificate checks $q>w|\operatorname{Re}B|+(1-w)|\operatorname{Re}C|$, then puts $x=\cos\theta$ and expands $(q-s)^2-|V|^2$ as a degree-six polynomial in $x$. On each of the 128 equal subintervals of $[-1,1]$ its seven Bernstein coefficients exceed $10^{-7}$. The Bernstein basis is nonnegative and sums to one, so $s+|V|<q$. Plancherel gives $T(f)\le q\sum_i|f_i|^2$.
+
+For $n=2000$ take $a_i=\sin(\pi(i+1)/(n+1))$ on $0\le i<n$, zero elsewhere, and $f_i=a_i x_i$ there for any unit potentials $x_i$. Write $S=\sum_i a_i^2$ and $\phi=\pi/(n+1)$. The sine recurrence gives $\sum_i a_i a_{i+1}=S\cos\phi$. Telescoping $j$ shifts in $\ell^2$ yields $\sum_i a_i a_{i+j}\ge S[1-j^2(1-\cos\phi)]$. A fit of radius $r=827/5000$ would therefore satisfy $q\ge\cos r[1-9(1-\cos\phi)]$, since each product $a_i a_{i+j}$ is nonnegative. But
+$$
+ (1-r^2/2+r^4/24-r^6/720)\bigl(1-9(22/7)^2/(2(n+1)^2)\bigr)>q+10^{-5}.
+$$
+Both factors bound the corresponding positive factors on the right of the necessary inequality from below. Compactness of the potentials now gives $R>r$.
 
 ## E.8.1.9.5 Spherical Caps Across Defect Budgets
 
