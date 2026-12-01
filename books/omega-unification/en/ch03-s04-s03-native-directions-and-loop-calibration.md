@@ -563,6 +563,18 @@ $$
 $$
 The three probe edges have common overlap $b=1/2-t(1-t^2)/(1+t^2)^2$, with $1/4\le b<1/2$ since $(1+t^2)^2-4t(1-t^2)=(t^2+2t-1)^2$. Their extra clock time $-3K\log b$ tends to $3K\log 2$. At $t=1/2$ their common overlap is $13/50$. The same edge formula gives the exact signed gap $-22431424/106269975$. For these two known routes a single trace reading with absolute error at most $\varepsilon$ distinguishes them in every case exactly when twice that error is smaller than the absolute gap. The reference loop thus gives quadratic sensitivity at a finite clock cost as the tested right corner shrinks.
 
+`MODEL / ARGUED` How many independent one-bit records distinguish the same two routes? Let a transport $R\in SO(3)$ give a success with probability $(1+\operatorname{tr}R)/4$. This is the squared modulus of the normalized trace of either spin lift. With no probe, the direct return succeeds with certainty. The broken return fails with probability $\delta=t^4/(1+t^4)$. With equal priors, a single failure identifies the broken route, and an all-success record favors the direct one. For $n$ records the optimal average error is $(1-\delta)^n/2$. With the address-$2$ reference, the success probability of the direct route tends to $25/27$ and that of the broken route differs from it by $-10t^2/27+O(t^3)$. If $nt^4\to C\in(0,\infty)$, the two optimal errors therefore tend to
+$$
+ \tfrac12 e^{-C}\quad\text{and}\quad \Phi(-\sqrt{C/2}),
+$$
+respectively, with $\Phi$ the standard normal distribution function. For the second limit, the binomial log likelihood has asymptotic variance $n(p_{\rm broken}-p_{\rm direct})^2/[p_{\rm direct}(1-p_{\rm direct})]\to2C$ and means tending to $\pm C$. Both experiments require $nt^4\to\infty$ for their errors to vanish. A rare failure carries the evidence in the first experiment.
+
+`MODEL / ARGUED` Allow the detector to flip each bit independently with a known probability $0\le\beta_t\le\beta_{\max}<1/2$. Without the reference the two failure probabilities are $\beta_t$ and $\beta_t+(1-2\beta_t)\delta$. The squared difference of their square roots is of order $\delta^2/(\beta_t+\delta)$, and the complementary outcome contributes at most a constant times $\delta^2$. Multiplying the one-record affinities for independent repetitions gives the necessary and sufficient vanishing-error condition $nt^8/(\beta_t+t^4)\to\infty$. With the reference, both probabilities stay separated from zero and one, and the condition remains $nt^4\to\infty$. Count only the scalar clock time $L$ spent traversing the specified paths. Each route with its direct return takes $-4K\log a\sim8Kt^2$, and the reference adds $3K\log2+o(1)$ per record. Thus the respective consistency conditions in total clock time are
+$$
+ \frac{Lt^6}{\beta_t+t^4}\longrightarrow\infty,\qquad Lt^4\longrightarrow\infty .
+$$
+Their required clock scales cross when the bit-flip probability is of order $t^2$. This comparison uses the stipulated one-bit law and excludes preparation and detector time.
+
 ### Closing the two orders into a right rectangle {#ou-native-halfturn-rectangle-flux}
 
 The same four corners support three different measurements. Compare the [ordered ternary completion](#ou-native-ternary-rectangle), the [clock over repeated laps](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-fixed-time), and the [arithmetic scan](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes).
