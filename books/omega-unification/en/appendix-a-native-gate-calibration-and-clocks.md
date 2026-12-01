@@ -174,6 +174,26 @@ $$
 
 against the continuous optimum. Here $C=1$ for full circular distance and $C=\sin(h/2)$ for a single lift of known orientation. The empty and full sets realize the pure settings exactly. The bound uses a label draw independent of both the candidate state and the arithmetic score sample. At $X=4096$, rational enclosures of the logarithms give $0.179029<E_X<0.179031$. The weight of the residues $1$ modulo $4$ exceeds $1/2$ by between $0.000383$ and $0.000384$. [Arithmetic scheduling derivation and interval check](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308792211)
 
+### Residue labels that preserve the change-of-line shells {#ou-native-gate-shell-residues}
+
+To distinguish the change-of-line shells, register the addresses so that the residue retains the mask of changed lines. Encode the two trigrams by three-bit addresses $a,b$. Put $t=a\mathbin{\mathrm{xor}}b=t_0+2t_1+4t_2$, $p=(t_0+t_1+t_2)\bmod2$, and $u=t_1+2t_2$. Register the pair as $r=(-1)^p5^{4a+u}\pmod{128}$. Since $5$ has order $32$ modulo $128$, $r$ determines the sign $p$ and exponent $4a+u$, which recover $a,b$. Modulo $4$ reads parity and modulo $16$ reads the whole mask $t$. The four shells $d_H=0,1,2,3$ correspond respectively to residues $\{1\},\{7,11,15\},\{5,9,13\},\{3\}$ modulo $16$. Each odd class modulo $16$ has eight lifts modulo $128$. Modulo $8$ and smaller powers of two, every such fiber contains at least sixteen addresses. The eight pure doubled hexagrams thus force $16$ as the smallest power-of-two modulus that distinguishes all four shells. [Change-of-line stratification of the 64 bilateral rotors](https://github.com/the-omega-institute/trureturing-books/blob/79d3970974ce7dee229c07d4cde7ede2198725a3/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+
+On the identity seed, the relative rotor's scalar fidelity is $\kappa=(1-d_H/2)^2$. With $H=\{r\equiv1\bmod16\}$ and $K=\{r\equiv1\bmod4\}$, write $\kappa=1_H+\tfrac14 1_{K^{\mathrm c}}$. Let $S$ be the sum of the six characters modulo $16$ other than the principal character and $\chi_4$. Orthogonality gives $S=8\,1_H-1-\chi_4$, so
+
+$$
+\kappa=\frac14+\frac18S,\qquad \kappa^2=\frac5{32}+\frac3{32}\chi_4+\frac18S.
+$$
+
+The parity character $\chi_4$ cancels in the mean fidelity and survives in the second moment. Under the same smoothed arithmetic weights, the deviation of the mean from $1/4$ is at most $\sqrt6/8$ times the Euclidean norm of the corresponding six values $W_\chi/W_0$, with each character lifted to modulus $128$. The weight bound above gives $O(X^{-1/2})$. At $X=4096$, rational enclosures place the mean deviation between $-0.001568299$ and $-0.001568298$. [Residue labels and fidelity moments](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309212408)
+
+<a id="ou-native-parity-registration-averaging"></a>
+
+[Parity-preserving registration averages](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-native-parity-registration-averaging-details)
+
+<a id="ou-native-joint-registration-averaging"></a>
+
+[Joint registration for signed scalar and squared fidelity](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-native-joint-registration-averaging-details)
+
 ## Accumulated error and path time
 
 ### Worst closed gate errors at a fixed step count {#ou-closed-error-finite-polygon-optimum}
@@ -502,6 +522,10 @@ The worst local amplification factor $4$ is the smallest possible under these co
 
 Equal-length routes can share endpoints and clock readings. Endpoint tangents, the rotation angle around a closed path and the signed area read from a frame provide separate measurements. The [tangent and frame transport calculation](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details) compares paths with one and two turns.
 
+`ARGUED` Place a half-turn about the first coordinate axis beside a half-turn about the second. Both rotations have zero off-diagonal entries. All eight native right trigrams give the same readings on them, even though they send the first basis vector in opposite directions. A ninth reading can resolve this ambiguity. In the same registered orthonormal basis at the common base point, send a unit tangent $v$ around the loop. For transport $U\in SO(3)$ its inner product with the initial direction is $h_v(U)=v^TUv$.
+
+Which direction resolves every rotation depends on how the probe is mounted. A single probe suffices with known registration. A common mounting and two independent mountings give different tolerances. [Probe direction, native readings and mounting tolerance](appendix-a-arc-body-transport.md#ou-native-tangent-probe-calibration)
+
 ### Registering continuous attitudes on the two equal-length arcs {#ou-continuous-gate-tag-registration}
 
 The [common arclength parameter for the fiber clocks](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-finite-slew) lets the observer compare full attitudes throughout each route.
@@ -608,6 +632,31 @@ If $f$ is nonnegative throughout $S$, then $f^2-\sqrt D\,f$ is at most zero on $
 Both $D$ and $E$ grow cubically with $L$. An even depth $n=(3/\beta)\log L+O(1)$ with a sufficiently large additive constant makes the spectral-gap term at most $1/2$. It then suffices to have $\varepsilon<1/(4D)$. By the zero-word estimate above, taking $\log T$ to be a sufficiently large constant times $L^{3(1+\log 2/\beta)}$ gives this bound.
 
 To compute a depth bound, only the two-step operators on spins $1,\ldots,4L$ are needed. With $\rho_\ell$ the spin-$\ell$ representation, put $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$. Use the two-dimensional complex matrices of the unit quaternions acting on the symmetric power of degree $2\ell$. In the monomial basis the Gram matrix is $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$. All operator entries belong to $\mathbb Q(i)$, so positive definiteness of $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ can be checked by exact principal minors. Once every check passes, the condition can use $s_n=q_*^{\lfloor n/2\rfloor}$. For $L=1$, the rational loops pass all four spin tests with $q_*=97/100$. With $D=34$ and $E=164$, depth $n=354$ gives $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$. Thus at this depth the full word set supplies exact quadrature, and $\varepsilon<1/136$ suffices for the RH sample.
+
+## Sampling proper time with bounded acceleration {#ou-two-axis-proper-time-acceleration}
+
+`ARGUED` Use exact samples of two nonparallel oriented Hopf axes, a known signed starting spinor, a fixed laboratory duration $L$ and a speed cap $0<v<1$. In the unit spherical spatial factor, let the ambient velocity be absolutely continuous with acceleration of norm at most $A$. If the maximum sample interval $\Delta$ obeys $v\Delta<\pi/2$, the nearer lift gives the signed spinor at each sample. Write $d_j$ for the spherical distance over a sample interval of duration $\Delta_j$. The geodesic estimate satisfies
+
+$$
+0\le \sum_j\sqrt{\Delta_j^2-d_j^2}-\tau(q)
+\le \frac{A^2 L\Delta^2}{24(1-v^2)^{3/2}} .
+$$
+
+In a gap of duration $h$, the spherical endpoint distance is at least the Euclidean chord $h|\bar u|$, where $\bar u$ is the mean ambient velocity. The Hessian bound for $\sqrt{1-|u|^2}$ then controls the error by $\int|u-\bar u|^2/[2(1-v^2)^{3/2}]$. The velocity variance is at most $A^2h^3/12$ because $|u(s)-u(t)|\le A|s-t|$. Cumulative errors give the bound. The estimator uses separate shortest arcs between the samples. [Proof and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302849227)
+
+When all signed samples coincide on a uniform mesh of spacing $h$ and endpoint velocities are free, the largest proper-time deficit from rest is $A^2Lh^2/24+O(h^4)$. In each gap the mean velocity is zero, so the variance bound and $|u|\le Ah/2$ give the upper coefficient. For attainment at leading order, move on a fixed great circle with angular velocity $(-1)^jA_h(t-T_{j-1}-h/2)$ in gap $j$, where $A_h=A/\sqrt{1+A^2h^4/16}$. This ramp integrates to zero and matches endpoint velocities across the joins. The ambient acceleration squared is at most $A_h^2+A_h^4h^4/16\le A^2$. Integrating the squared speed gives $A_h^2Lh^2/12$, yielding the sharp proper-time coefficient. [Sharp coefficient and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302901744)
+
+### Moving geodesic samples {#ou-two-axis-proper-time-moving-samples}
+
+`ARGUED` For a gap of duration $h$, put $s=d/h$, with $d$ the signed endpoint distance. The loss from the geodesic estimate is bounded by
+
+$$
+\frac{A^2-s^4}{24(1-s^2)^{3/2}}h^3+O_{A,v}(h^4).
+$$
+
+In normal coordinates based at the first spinor, the deviation of the velocity from the radial direction is $O_{A,v}(h)$ and the transverse metric differs from the identity by $O_v(h^2)$. Hence the squared-speed correction is $O_{A,v}(h^4)$. The ambient normal acceleration already has squared norm $|\dot q|^4=s^4+O_{A,v}(h)$. The remaining acceleration bound gives the variance coefficient $A^2-s^4$. The Hessian norm at the mean speed is $(1-s^2)^{-3/2}$.
+
+For samples a uniform time $h$ apart on a fixed constant-speed great circle, the resulting leading cumulative coefficient is sharp when $0<s<v$ and $s^2<A$. Add the alternating ramps to the angular speed $s$ with slope magnitude $B_h=\sqrt{A^2-(s+Bh/2)^4}$, where $B=\sqrt{A^2-s^4}$. They preserve every signed sample and match velocities across joins. The radial and tangential acceleration squares satisfy the budget, and their proper-time loss is $(A^2-s^4)Lh^2/[24(1-s^2)^{3/2}]+O(h^3)$. At $s=\sqrt A$ feasibility forces uniform shortest motion. [Moving samples and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7303135222)
 
 ## Spatial curvature from frame comparisons
 
@@ -747,39 +796,7 @@ $$
 
 The difference $N^2-(2+r)D^2/4$ equals $(-704-480r)[d^2+(2+2r)d-(5+2r)]$. The positive ratio is therefore $\cos(\pi/8)$. The signed switch slopes give a test of whether the same-clock readout errors share one rotation or vary independently.
 
-## The six exact arithmetic states of the native and half-beat words {#ou-native-six-state-continuation}
-
-`ARGUED` Extend the 64 bilateral native letters by the rational left and right half-beat multipliers $1+i$ and $1+j$, and their rational inverses. The two sheets are indexed by $s=v_2(N(q))\bmod2$ for a nonzero rational quaternion $q$, where $N(q)=q\cdot q$. Scale the representative by a power of two to make its norm valuation exactly $s$. The remaining odd clearing denominator $D$ is irrelevant to the residue and can be any positive odd integer for which the following coordinates are integral. On sheet zero write $2Dq=B(X)$, and on sheet one write $2Dq=(1+i)B(X)$, with
-
-$$
-B(a,b,c,d)=(2a+d,2b+d,2c+d,d),\qquad X=(a,b,c,d)\in\mathbb Z^4.
-$$
-
-To justify this chart, express the normalized quaternion with a primitive integral numerator over a denominator $2^j D$. According as one, two, three or four numerator coordinates are odd, its norm valuation is $0,1,0,2$ respectively by squares modulo eight. Thus on sheet zero it has either an odd-norm integral numerator over an odd denominator, or four odd half-integral coordinates over an odd denominator. On sheet one it has two odd integral coordinates over an odd denominator. In the second case multiplication by the conjugate of $1+i$ gives four coordinates of common parity in the doubled chart. The displayed $B$ is the exact common-parity coordinate chart in both cases. Its inverse uses $d=B_z$ and the three even differences $(B_l-d)/2$.
-
-The norm of $B(X)/2$ is $a^2+b^2+c^2+d(a+b+c)+d^2$. Modulo two this is $r+rd+d$ with $r=a+b+c\pmod2$. It is odd exactly when $(r,d\bmod2)\ne(0,0)$. Label the three possibilities $(1,0),(0,1),(1,1)$ by $k=0,1,2$ respectively. Odd rescaling acts trivially on these residues, so $(s,k)$ is intrinsic to the rational ray. Equivalently it records the integral or two strict half-integral Hurwitz residue classes after removing the sheet-one factor $1+i$.
-
-For a native letter $q\mapsto a q\bar b$, let $A,B\in\{1,-1\}\subset\mathbb Z/3$ be the products of the three signs of the respective doubled trigrams $(1,\pm1,\pm1,\pm1)$. The exact continuation rule is
-
-| Letter | Output from $(s,k)$ |
-|:--|:--|
-| native $(a,b)$ | $(s,k+(-1)^s A-B)$ |
-| left multiplication by $1+i$ | $(1-s,k)$ |
-| left multiplication by $1+j$ | $(1-s,k+(-1)^s)$ |
-| right multiplication by $1+i$ | $(1-s,-k)$ |
-| right multiplication by $1+j$ | $(1-s,1-k)$ |
-
-All second coordinates are modulo three; inverse letters use inverse permutations. The normalized connector factor divides by two exactly when the source sheet is one. An inverse literal connector also has its original denominator two, which must be tracked separately in literal execution.
-
-`CERT` The arbitrary-input rule has a finite integer certificate. Define $Q_0(X)=B(X),Q_1(X)=(1+i)B(X)$. The numerator matrix $M$ of a native letter is $Y\mapsto(2a)Y\overline{2b}$ with cleared denominator $E=4$, and for a connector it is the specified left or right integer multiplication with $E=2^s$. For each letter and source sheet, on each coordinate basis vector $e_l$ divide the integer output into the target chart and verify $M Q_s(e_l)=E Q_{s'}(v_l)$. The four decoded column vectors define the integer-linear map $C$ and hence the equality for every integer $X$. The kernel of the residue $(a+b+c,d)\bmod2$ is generated by $e_0+e_1,e_0+e_2$ and twice all integer vectors. Testing the two generators and the three residue representatives $(1,0,0,0),(0,0,0,1),(-1,0,0,1)$ proves the stated output rule for arbitrary $X$. Exact replay with all 64 native addresses and the eight forward/inverse connectors on both sheets gives 576 column identities, 288 kernel checks and 432 representative checks. These are finite cleared integer equalities and residue comparisons. The arbitrary word theorem then follows by induction on letters.
-
-More explicitly, write $P$ for the unreduced integer output numerator on a prefix containing $n$ native letters and $m$ connectors of either direction, starting from $Q_s(X)$. Let $s'=(s+m)\bmod2$, $e=\lfloor(s+m)/2\rfloor$. The repeated chart identity gives $P=4^n2^e Q_{s'}(X')$. Set $T=P$ on sheet zero and $T=\overline{(1+i)}P$ on sheet one, and $L=4^n2^{e+s'}$. Then $T=L B(X')$. All its coordinates are zero modulo $2L$ for $k'=0$ and all are $L$ modulo $2L$ for $k'=1,2$. In the latter two cases their sum is respectively zero or $2L$ modulo $4L$. This recovers the exact residue of every prefix without a real normalization.
-
-The six states are minimal for predicting the normalized residue test $k=0$ under all native continuations. Integer inputs $Q_s(R_k)$ for the six representatives in order $(0,0),(0,1),(0,2),(1,0),(1,1),(1,2)$ give the actual vectors $(2,0,0,0),(1,1,1,1),(-1,1,1,1),(2,2,0,0),(0,2,0,2),(-2,0,0,2)$. Test after each single address in order $(2,1,14,7)$. Their four-bit signatures are $0110,1000,0001,1001,0100,0010$, all distinct. Hence no smaller deterministic quotient can predict all of those tests. In particular addresses 1 and 30030 have identical shift on sheet zero but different shifts on sheet one. The same two native operations after a left $1+i$ connector on input $1$ produce respectively $1+k$ and $1+j$, which a subsequent native residue test distinguishes.
-
-The four native shift pairs on the two sheets are $(0,\pm1),(\pm1,0)$, each from sixteen addresses. Thus the native words generate independent $C_3$ translations on the two sheets. The left $1+i$ connector swaps sheets, so the left-extended permutation group has order 18, isomorphic to $S_3\times C_3$. The right $1+i$ connector swaps sheets and negates the residue. The two commuting involutions act on the independent translation coordinates $(A,B)$ by separate signs, giving the group $S_3\times S_3$ of order 36. This is the exact arithmetic quotient of the corresponding $S_4\times S_4$ projective connector action (kernel the two Klein-four subgroups). Adding the half-beat diamond Householder yields the group of order 72 preserving or exchanging the two triples. These actions refer to specified normalized projective residues.
-
-**Literal integer prefixes also read scale.** On a nonzero fixed rational lift keep $h=v_2(N(q))$ itself. Each forward connector increments $h$ and each inverse decrements it, while native letters preserve it. Membership of all coordinates in the dyadic rationals is invariant under these invertible dyadic matrices. If some coordinate has an odd denominator in lowest terms, every literal integer guard fails. For a dyadic input the endpoint is integral exactly when $h>0$, or $h=0$ and $k=0$, by the primitive norm chart above. Apply this to every prefix, including the initial state, to decide literal all-prefix execution. With forward and inverse connectors this height together with $k$ is necessary for arbitrary endpoint continuation: adjust two equal-height states to height zero by copies of the $1+i$ connector or its inverse (preserving $k$), then use a native shift to send just one residue to zero. For unequal heights adjust the larger to zero and the smaller becomes negative. Thus the finite projective quotient and raw integrality are linked by an exact computable scale counter. The word of four left $1+i$ connectors is $-4I$ and has identity ray action. Appending the inverse connector to input $1$ then gives $-2+2i$, whereas appending it to the empty word gives $(1-i)/2$. Only the former passes the integer guard. The 64-gate word algebra therefore retains additional arithmetic data when actual integer prefixes are part of the physical execution.
+<a id="ou-native-six-state-continuation"></a>[Six exact arithmetic states of the native and half-beat words](appendix-a-hopf-fiber-clocks.md#ou-fiber-six-state-native-continuation).
 
 ## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence-details}
 
@@ -884,33 +901,4 @@ Uniform averaging over these double gates gives an exact memory statistic. Expan
 
 ## Reading two CKM probabilities with two or three clock harmonics {#sec-ou-appa-ckm-harmonic-means}
 
-**`MODEL`** In the calibrated six-face model of Chapter 12 the height $g$ enters the two CKM probabilities through $c=C\cos\phi$, where $C=816/\sqrt{667443}$ and $\phi=(\theta_{804}-\theta_{724})g$, with $\theta_d=\arccos(1-d/1734)$. The drive continues through the whole angle at every height. **`ARGUED`** With actual spatial rotation angles $\alpha=j\phi$ and $\delta$ about the $x$ and $y$ axes, respectively, the $yy$ reading of $R_y(\delta)R_x(\alpha)$ equals $\cos\alpha$ for every $\delta$. Thus a fixed phase origin and normalization give $m_j=\mathbb E_\nu\cos(j\phi)$, with $m_0=1$. A frequency offset $\Delta\omega$ changes the first rotation by $jg\Delta\omega$ and requires its own calibration. [Two-axis readout](ch03-s04-s04-prime-frequency-clock-filters.md) · [Six-face model](ch12-shared-arithmetic-clock.md)
-
-**`CERT`** Multiply each row by $(1,m_1,\ldots,m_n)$ and divide by $10^{17}$. The last column bounds the pointwise approximation error for exact readings with the six-face model calibrated at any height in the interval below. The same bounds hold after averaging under any flavor law $\nu$. **`ARGUED`** If each measured mean has absolute error at most $\epsilon$, add $0.000911497\epsilon$ for the up row or $0.000781507\epsilon$ for the charm row. These factors bound the sums of the absolute nonconstant coefficients in either degree.
-
-| Quantity | $n$ | Constant | $m_1$ | $m_2$ | $m_3$ | Error below |
-|---|---:|---:|---:|---:|---:|---:|
-| $\mathbb E_\nu\lvert V_{ub}\rvert^2$ | 2 | 91523392902452 | −91143526741350 | −6115759429 | — | $2.239\times10^{-12}$ |
-| $\mathbb E_\nu\lvert V_{cb}\rvert^2$ | 2 | 97695580352502 | 78143873795638 | 6754972061 | — | $3.961\times10^{-12}$ |
-| $\mathbb E_\nu\lvert V_{ub}\rvert^2$ | 3 | 91523392902452 | −91143526741350 | −6115759418 | −223792 | $1.14\times10^{-16}$ |
-| $\mathbb E_\nu\lvert V_{cb}\rvert^2$ | 3 | 97695580352502 | 78143873795638 | 6754972068 | 396001 | $7.24\times10^{-17}$ |
-
-**`MODEL`** Write the reference matrix $Y(c)$ in the up-quark mass basis $(u,c,t)$ ordered by increasing mass. Let $V_0$ be the standard CKM matrix with exact sines of $\theta_{12},\theta_{23},\theta_{13}$ and CP phase $(0.22501,0.04183,0.003732,1.147)$, with phase in radians. Use the down-type Yukawa singular values at calibration $y=(0.0000135,0.000268,0.01401)$. Set $B_{ij}=(V_0)_{ij}y_j\,\overline{(V_0)_{jj}}/|(V_0)_{jj}|$ and fix $Y_{ii}=B_{ii}$. Put $s=e^{i\arccos(c)/3}$. For $i\ne j$, take $(u_s,v_s)=(s,\bar s^2)$ if $i-j\equiv1\pmod3$ and $(\bar s,s^2)$ otherwise. Set $Y_{ij}=a_{ij}u_s+b_{ij}v_s$, with the unique real coefficients fixed by $Y_{ij}(c_*)=B_{ij}$ at $c_*=C\cos((\theta_{804}-\theta_{724})\gamma_{11661})$. [Reference matrix calibration](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-neutral-flavor-phase.py#L38-L86)
-
-**`ARGUED`** Put $H=YY^\dagger/(0.01401)^2$ and write its characteristic polynomial as $p(t)=t^3-e_1t^2+e_2t-e_3$. When the largest eigenvalue $t$ is positive and simple, the first two diagonal entries of its spectral projector are the two probabilities. They equal $[(H^2)_{ii}+(t-e_1)H_{ii}+e_3/t]/p'(t)$. The table uses the polynomial basis $T_j(x)=\cos(j\phi)$ for $x=\cos\phi$.
-
-**`CERT`** Use the exact decimal endpoints $(a,b)=(11282.45619319082459115659611507693504937,\,11282.45619319082459115659611507693504938)$. At 256-bit precision, Python-flint 0.9.0 verifies that the imaginary part of `acb.zeta_zero(11661)` lies strictly in $(a,b)$. Applying `arb.zeta_nzeros` at the endpoints gives the cumulative positive-ordinate counts $N(a)=11660$ and $N(b)=11661$, counted with analytic multiplicity, so the enclosed zero is simple. The model error bounds use the exact parameters above and hold for any calibration height in $[a,b]$. The archived replay uses the enclosure of the indexed zero. To replay the full-interval checks, substitute an Arb enclosure of $[a,b]$ for the height inside `singlet(11661)` before constructing the reference matrix, and keep the printed estimator coefficients fixed. The probability calculation divides $x\in[-1,1]$ into 1024 equal cells. On each it checks $p(0.85)<0<p(1.15)$, $p'>0$ on $[0.85,1.15]$, and $p''(0.85)>0$, isolating a simple positive largest eigenvalue. It encloses the residual and its first derivative at each midpoint and the second derivative on the whole cell to obtain the tabulated bounds. [Calibration height in the pinned model](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-neutral-flavor-phase.py#L13-L17) · [Spectral projector and largest-eigenvalue checks](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-two-ckm-probabilities.py#L37-L58) · [Harmonic and four-phase replay at the indexed zero](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294369003)
-
-**`ARGUED`** When arbitrary phase laws are allowed, take base weights $1,2,2,1$ at $\phi=k\pi/3$ for $k=0,1,2,3$ and normalize the even and odd indices separately. Both laws give $m_1=m_2=0$. For each observable, take half the absolute difference between the two mean probabilities. Any rule using only $m_1,m_2$ incurs at least that much error on one of the laws. **`CERT`** An Arb interval calculation at the four phases using the same calibration interval gives absolute half-gaps above $2.2379\times10^{-12}$ for up and $3.9600\times10^{-12}$ for charm. **`OPEN`** Sharpness on selected zeta ordinates remains open.
-
-**`MODEL`** For the signed Jarlskog invariant $J$, use the intrinsic flavor angle $\beta=\arccos c$ on the reference branch $e^{i\beta/3}$. A probe calibrated to $j\beta$ supplies $s_j=\mathbb E_\nu\sin(j\beta)$. The first arm for $m_j$ turns through $j\phi$.
-
-**`ARGUED`** Use one-based indices and write $H=V\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)V^\dagger$ in the up-quark mass basis above. For unitary $V$ and real eigenvalues $\lambda_1<\lambda_2<\lambda_3$, the CKM quartet convention $J=\operatorname{Im}(V_{12}V_{23}\overline{V_{13}V_{22}})$ gives
-
-$$
-J=\frac{\operatorname{Im}(H_{12}H_{23}H_{31})}{(\lambda_2-\lambda_1)(\lambda_3-\lambda_1)(\lambda_3-\lambda_2)}.
-$$
-
-The formula follows from the frozen cycle identity `down_cycle_im` by shifting to one-based indices and dividing by the positive Vandermonde product. The denominator is the positive square root of the discriminant of $p$. Reversing the cycle conjugates the product and flips its imaginary part. Conjugating the flavor branch also reverses the sign of $J$. For the reference matrix the numerator equals $\sin\beta\,Q(c)$ with $\deg Q\le3$. After factoring out $\sin\beta$, the estimator uses $\sin\beta\,U_{j-1}(\cos\beta)=\sin(j\beta)$. [Frozen cycle identity](https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Quantum/Gauge/KobayashiMaskawaJarlskogRigidity.lean#L483-L485) · [Reference readout sign convention](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-neutral-flavor-phase.py#L48-L64)
-
-**`CERT`** Using the same calibration interval, Arb verifies that the discriminant of $p$ is positive on each of 1024 equal cells covering $c\in[-1,1]$ and encloses the residual after factoring out $\sin\beta$. The estimate $(1573280984609831s_1+214106105710785s_2-2451200400255s_3)/10^{19}$ for $\mathbb E_\nu J$ has absolute error below $6.11\times10^{-9}$ for exact readings. [Signed readout replay at the indexed zero](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294369003)
+See [Reading two CKM probabilities with two or three clock harmonics](appendix-a-native-ckm-clock-harmonics.md).

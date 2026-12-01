@@ -150,7 +150,7 @@ For $0<|A|<|Y|^2/4$ both junctions give the prescribed area and the same total c
 
 ### Can the native gate orbit select the junction from its two area reconstructions? {#square-ou-gnomonic-native-branch}
 
-Take the [rational half-turn corner](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) at $p=(1,t,t,t^2)/(1+t^2)$, with junction $C_i p$ and endpoint $r=C_k p$. Its successive overlaps are $a=(1-t^2)/(1+t^2)$ and its end-to-end overlap is $a^2$. In the [signed-area reconstruction](#square-ou-gnomonic-junction-area), the chart vectors of the junction and endpoint satisfy $|X|^2=a^{-2}-1$ and $|Y|^2=a^{-4}-1$. Thus the actual junction has longitudinal fraction $\lambda=|X|^2/|Y|^2=a^2/(1+a^2)$. The second candidate has fraction $1-\lambda$ and overlap with $p$ equal to
+`ARGUED` Take the [rational half-turn corner](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) at $p=(1,t,t,t^2)/(1+t^2)$, with junction $C_i p$ and endpoint $r=C_k p$. Its successive overlaps are $a=(1-t^2)/(1+t^2)$ and its end-to-end overlap is $a^2$. In the [signed-area reconstruction](#square-ou-gnomonic-junction-area), the chart vectors of the junction and endpoint satisfy $|X|^2=a^{-2}-1$ and $|Y|^2=a^{-4}-1$. Thus the actual junction has longitudinal fraction $\lambda=|X|^2/|Y|^2=a^2/(1+a^2)$. The second candidate has fraction $1-\lambda$ and overlap with $p$ equal to
 $$
 b=\frac1{\sqrt{1+(1-\lambda)|Y|^2}}=\frac{a^2}{\sqrt{1-a^2+a^4}}.
 $$
@@ -179,14 +179,14 @@ The clock gap follows from $\Delta T_1/K=\log(u_1/u_2)$. In the cosine gap the f
 
 ### Can a spatially weighted area distinguish the two junctions? {#square-ou-weighted-junction-area}
 
-Keep the endpoints and the nonzero oriented area of the [gnomonic right-corner reconstruction](#square-ou-gnomonic-junction-area). In the chart the route runs from $0$ through $X$ to $Y$. The two candidate junctions are $X=b+\lambda Y$ and $X'=b+(1-\lambda)Y$, with $b\perp Y$. For a unit normal $n$ in the calibrated tangent frame write $m_n=n\cdot(X\times Y)/2$, the same for both candidates. Consider a detector whose area response at chart position $z$ is multiplied by a known real sensitivity $f(z)$. Its reading along the route is
+`MODEL` Keep the endpoints and the nonzero oriented area of the [gnomonic right-corner reconstruction](#square-ou-gnomonic-junction-area). In the chart the route runs from $0$ through $X$ to $Y$. The two candidate junctions are $X=b+\lambda Y$ and $X'=b+(1-\lambda)Y$, with $b\perp Y$. For a unit normal $n$ in the calibrated tangent frame write $m_n=n\cdot(X\times Y)/2$, the same for both candidates. Consider a detector whose area response at chart position $z$ is multiplied by a known real sensitivity $f(z)$. Its reading along the route is
 $$
 I_{n,f}=\tfrac12\int f(z)\,n\cdot(z\times dz)
 =m_n\int_0^1 f((1-s)X+sY)\,ds .
 $$
 The first segment is radial, so its contribution vanishes. On the second, $z\times dz=(X\times Y)\,ds$. The direct arc has zero reading. This assumes the instrument can weight the path as it is traversed.
 
-Let $L>0$ bound the change in sensitivity per unit Euclidean chart distance. Compare the two route integrals at the same $s$. Their sample positions are $(1-s)|X-X'|$ apart, giving
+`ARGUED` Let $L>0$ bound the change in sensitivity per unit Euclidean chart distance. Compare the two route integrals at the same $s$. Their sample positions are $(1-s)|X-X'|$ apart, giving
 $$
 \sup_{\operatorname{Lip}(f)\le L}|I_{n,f}(X)-I_{n,f}(X')|
 =\frac{L}{2}|m_n|\,|1-2\lambda|\,|Y|.
@@ -197,26 +197,34 @@ If any normal can be selected, take it along $X\times Y$. The largest reading ga
 
 ### Can a native junction give an exact prime-power clock lag? {#square-ou-native-prime-thirteen}
 
-Consider the [two native half-turn conjugations](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) $C_i,C_j$ on the rational unit spinor
+`CERT` Consider the [two native half-turn conjugations](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) $C_i,C_j$ on the rational unit spinor
 $$
 p=(1271,341,1189,319)/1802 .
 $$
-Its numerator is $(41\cdot31,11\cdot31,41\cdot29,11\cdot29)$, with $41^2+11^2=31^2+29^2=1802$. Write its coordinates as $(w,x,y,z)$. Both orders reach $C_k p$, and $wz=xy$ makes the shorter arcs meet at right angles at both candidate junctions. The successive overlaps in the route through $C_i p$ are $a=60/901$ and $b=780/901$. In the route through $C_j p$ they are $b,a$, and the direct overlap is $ab$. With spectral time calibrated to minus the logarithm of the overlap, all three routes reach the same endpoint at time $-\log(ab)$. Their two intermediate readings occur at times $t_i=-\log a$ and $t_j=-\log b$, separated by exactly $\log13$.
+Its numerator is $(41\cdot31,11\cdot31,41\cdot29,11\cdot29)$, with $41^2+11^2=31^2+29^2=1802$. Write its coordinates as $(w,x,y,z)$. Both orders reach $C_k p$, and $wz=xy$ makes the shorter arcs meet at right angles at both candidate junctions. The successive overlaps in the route through $C_i p$ are $a=60/901$ and $b=780/901$. In the route through $C_j p$ they are $b,a$, and the direct overlap is $ab$.
 
-Sample one positive zero ordinate $\Gamma$ uniformly through height $H$, counting multiplicities, and use it for both route records. The relative endpoint phase is one in every record. At the junctions the squared phase distance equals $2-2\cos(\Gamma\log13)$. With $N(H)$ the count used in the preparation, the [classical critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) and the [fixed-lag Landau formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) yield
+`MODEL` With spectral time calibrated to minus the logarithm of the overlap, all three routes reach the same endpoint at time $-\log(ab)$. Their two intermediate readings occur at times $t_i=-\log a$ and $t_j=-\log b$, separated by exactly $\log13$.
+
+`MODEL` Sample one positive zero ordinate $\Gamma$ uniformly through height $H$, counting multiplicities, and use it for both route records. The relative endpoint phase is one in every record. At the junctions the squared phase distance equals $2-2\cos(\Gamma\log13)$.
+
+`ARGUED` With $N(H)$ the count used in the preparation, the [classical critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) and the [fixed-lag Landau formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) yield
 $$
 \mathbb E_H|e^{i\Gamma t_i}-e^{i\Gamma t_j}|^2
 =2+\frac{H\log13}{\pi N(H)\sqrt{13}}+O(H^{-1}).
 $$
 The term of order $1/\log H$ comes from the prime power $13$. Halving the spectral time scale preserves the geometry and changes the lag to $(\log13)/2$. Its exponential is $\sqrt{13}$, where the prime-power weight vanishes. The corresponding mean squared distance is $2+O(H^{-1})$.
 
-An endpoint can supply a phase reference when each route has its own clock offset. Both routes have true arrival time $T$, and their first-leg times differ by $v=t_i-t_j=\log13$. On a single zero draw, let $B_r$ be the same offset at the junction and the endpoint of route $r$. Write the two measured unit phases as $J_r=e^{i\Gamma(t_r+B_r)}$ and $E_r=e^{i\Gamma(T+B_r)}$. The four phases satisfy the record-by-record identity
+`MODEL` An endpoint can supply a phase reference when each route has its own clock offset. Both routes have true arrival time $T$, and their first-leg times differ by $v=t_i-t_j=\log13$. On a single zero draw, let $B_r$ be the same offset at the junction and the endpoint of route $r$. Write the two measured unit phases as $J_r=e^{i\Gamma(t_r+B_r)}$ and $E_r=e^{i\Gamma(T+B_r)}$.
+
+`ARGUED` The four phases satisfy the record-by-record identity
 $$
 (J_i\overline{J_j})\,\overline{E_i}E_j=e^{i\Gamma v}.
 $$
 This recovers the prime readout above even if the offsets depend on the sampled ordinate, provided each route keeps its offset through both readings. The operation requires the relative phases at the junctions and at the endpoints.
 
-What does the junction alone measure? Fix $\delta>0$, give each offset the uniform law on $[-\delta,\delta]$, and take the offset pair independently of $\Gamma$. With probability $\theta$ both routes receive one common offset. Otherwise they draw independently. Conditional on $\Gamma=\gamma$, the mean relative offset phase is $\theta+(1-\theta)\operatorname{sinc}^2(\delta\gamma)$, where $\operatorname{sinc}(x)=\sin(x)/x$ with value one at zero. Since $N(U)=O(U\log(2+U))$, summation over dyadic intervals gives $\sum_{\gamma>0}\operatorname{sinc}^2(\delta\gamma)<\infty$ with multiplicity. Hence
+`MODEL` What does the junction alone measure? Fix $\delta>0$, give each offset the uniform law on $[-\delta,\delta]$, and take the offset pair independently of $\Gamma$. With probability $\theta$ both routes receive one common offset. Otherwise they draw independently.
+
+`ARGUED` Conditional on $\Gamma=\gamma$, the mean relative offset phase is $\theta+(1-\theta)\operatorname{sinc}^2(\delta\gamma)$, where $\operatorname{sinc}(x)=\sin(x)/x$ with value one at zero. Since $N(U)=O(U\log(2+U))$, summation over dyadic intervals gives $\sum_{\gamma>0}\operatorname{sinc}^2(\delta\gamma)<\infty$ with multiplicity. Hence
 $$
 \begin{aligned}
 \mathbb E_H\Re(E_i\overline{E_j})&=\theta+O_\delta(1/N(H)),\\
@@ -225,15 +233,15 @@ $$
 $$
 The second line uses the fixed-lag Landau formula for the common-offset part. Fully independent offsets suppress the leading prime correction to the scale of the remainder. The real endpoint reading lies in $[-1,1]$. Its average over $m$ independent records estimates $\theta$ with mean squared error $O_\delta(m^{-1}+N(H)^{-2})$ under the specified sampling rule.
 
-There is a size constraint on this experiment. If both positive leg angles are at most $\ell<\pi/2$ and the clock reads $-K\log(\text{overlap})$ for fixed $K>0$, the difference between first-leg times is strictly below $-K\log\cos\ell$. For a fixed geometry a prime-power term requires a spectral lag at least $\log2$. A further gain $g>0$ must therefore satisfy $g>\log2/(-K\log\cos\ell)$, whose right side is asymptotic to $2\log2/(K\ell^2)$ as $\ell$ shrinks. This necessary bound concerns the prime term in the fixed-lag formula. The two intermediate phases can differ at smaller lags as well.
+`ARGUED` There is a size constraint on this experiment. If both positive leg angles are at most $\ell<\pi/2$ and the clock reads $-K\log(\text{overlap})$ for fixed $K>0$, the difference between first-leg times is strictly below $-K\log\cos\ell$. For a fixed geometry a prime-power term requires a spectral lag at least $\log2$. A further gain $g>0$ must therefore satisfy $g>\log2/(-K\log\cos\ell)$, whose right side is asymptotic to $2\log2/(K\ell^2)$ as $\ell$ shrinks. This necessary bound concerns the prime term in the fixed-lag formula. The two intermediate phases can differ at smaller lags as well.
 
-How closely can the same native gates approach the gain bound as the arcs shrink? Fix a prime power $Q\ge2$. For two positive leg angles $h<\ell<\pi/2$ in opposite orders, the first-leg clock difference is
+`ARGUED` How closely can the same native gates approach the gain bound as the arcs shrink? Fix a prime power $Q\ge2$. For two positive leg angles $h<\ell<\pi/2$ in opposite orders, the first-leg clock difference is
 $$
 \Delta=K\log(\cos h/\cos\ell)=K\int_h^\ell \tan x\,dx .
 $$
-Calibrate the spectral gain to $g=\log Q/\Delta$. The lag seen by the two junctions is then exactly $\log Q$. Since $1\le\tan(x)/x\le\tan(\ell)/\ell$ on this interval, $\Delta=\tfrac K2(\ell^2-h^2)(1+O(\ell^2))$, even when the two leg lengths approach one another. For $h/\ell\to r<1$, this gives $g\ell^2\to 2\log Q/[K(1-r^2)]$. When $h/\ell\to1$, the product diverges. Equal legs have zero clock difference at every gain.
+`ARGUED` Calibrate the spectral gain to $g=\log Q/\Delta$. The lag seen by the two junctions is then exactly $\log Q$. Since $1\le\tan(x)/x\le\tan(\ell)/\ell$ on this interval, $\Delta=\tfrac K2(\ell^2-h^2)(1+O(\ell^2))$, even when the two leg lengths approach one another. For $h/\ell\to r<1$, this gives $g\ell^2\to 2\log Q/[K(1-r^2)]$. When $h/\ell\to1$, the product diverges. Equal legs have zero clock difference at every gain.
 
-The least asymptotic coefficient is accessible with the two native half-turn words above. Write $(A_t,B_t)=((1-t^2)/(1+t^2),2t/(1+t^2))$. Take $u=1/n$, $v=1/n^2$, $n\ge3$, and prepare
+`ARGUED` The least asymptotic coefficient is accessible with the two native half-turn words above. Write $(A_t,B_t)=((1-t^2)/(1+t^2),2t/(1+t^2))$. Take $u=1/n$, $v=1/n^2$, $n\ge3$, and prepare
 $$
 p_n=(A_vA_u,B_vA_u,A_vB_u,B_vB_u).
 $$
@@ -251,24 +259,28 @@ $$
 $$
 In the Riemann–von Mangoldt count, subtract $x(\log(x/(2\pi))-1)/(2\pi)$, extended by zero at $x=0$. The remainder is $O(\log(2+x))$. Integration by parts against $\cos(sx/H)$ costs $O((1+|s|)\log(2+H))$ in the unnormalized sum. With $u=x/H$, the smooth integral uses $\int_0^1\cos(su)\log u\,du=-\operatorname{Si}(s)/s$. Dividing by $N(H)=HL_H/(2\pi)+O(\log H)$ gives the expansion. [Zero-count discrepancy](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
 
-As $H\to\infty$ and $\ell\to0$, the junction distance squared tends to $0$ if $Hd\to0$, to $2-2\operatorname{sinc}(c)$ if $Hd\to c\in(0,\infty)$, and to $2$ if $Hd\to\infty$. In the last regime $s/H=d\to0$, so the error still vanishes. For $s\to0$, integrating $u^2$ against the same count and expanding the cosine yields $D_H(d)=s^2[1/3+2/(9L_H)+O(H^{-1}+s^2)]$. In the rational native family above, $d\sim8gK/n^2$. Hence a cutoff with $H/n^2\to\tau>0$ gives $D_H(d)\to2-2\operatorname{sinc}(8gK\tau)$.
+`ARGUED` As $H\to\infty$ and $\ell\to0$, the junction distance squared tends to $0$ if $Hd\to0$, to $2-2\operatorname{sinc}(c)$ if $Hd\to c\in(0,\infty)$, and to $2$ if $Hd\to\infty$. In the last regime $s/H=d\to0$, so the error still vanishes. For $s\to0$, integrating $u^2$ against the same count and expanding the cosine yields $D_H(d)=s^2[1/3+2/(9L_H)+O(H^{-1}+s^2)]$. In the rational native family above, $d\sim8gK/n^2$. Hence a cutoff with $H/n^2\to\tau>0$ gives $D_H(d)\to2-2\operatorname{sinc}(8gK\tau)$.
 
 Here the main sinc profile comes from the zero count at a lag approaching zero. The nearby [prime-power detuning calculation](#square-ou-native-prime-detuning) instead centers the frequency window at a nonzero prime-power lag.
 
-The order of the two limits matters for unequal legs. Shrinking them at fixed $H$ first gives zero. At each fixed unequal pair, taking $H\to\infty$ first gives $2$ by the fixed-frequency Landau estimate on the book's classical critical line, and the subsequent shrinking limit is still $2$. For a finite-height check, at $H=300$ and $s=\pi$, the $138$ positive ordinates give $2.39940<D_H(\pi/H)<2.39941$ by $128$-bit interval evaluation. [Fixed-frequency Landau estimate](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) · [Frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+`ARGUED` The order of the two limits matters for unequal legs. Shrinking them at fixed $H$ first gives zero. At each fixed unequal pair, taking $H\to\infty$ first gives $2$ by the fixed-frequency Landau estimate on the book's classical critical line, and the subsequent shrinking limit is still $2$.
+
+`CERT` For a finite-height check, at $H=300$ and $s=\pi$, the $138$ positive ordinates give $2.39940<D_H(\pi/H)<2.39941$ by $128$-bit interval evaluation. [Fixed-frequency Landau estimate](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) · [Frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 ### How much gain detuning resolves the prime in the junction signal? {#square-ou-native-prime-detuning}
 
-Keep the [two native junctions separated by $v=\log13$](#square-ou-native-prime-thirteen). Suppose the actual gain is equally likely to be $1+s/(Hv)$ or $1-s/(Hv)$, independently of the selected ordinate. Both gains are positive for $H>|s|/v$. Their average converts the cosine of the spectral phase difference into $\cos(v\gamma)\cos(s\gamma/H)$. Here $s$ is adjustable, and a frequency shift of $s/H$ corresponds to a relative gain shift of $s/(Hv)$.
+`MODEL` Keep the [two native junctions separated by $v=\log13$](#square-ou-native-prime-thirteen). Suppose the actual gain is equally likely to be $1+s/(Hv)$ or $1-s/(Hv)$, independently of the selected ordinate. Both gains are positive for $H>|s|/v$. Their average converts the cosine of the spectral phase difference into $\cos(v\gamma)\cos(s\gamma/H)$. Here $s$ is adjustable, and a frequency shift of $s/H$ corresponds to a relative gain shift of $s/(Hv)$.
 
-For uniform sampling through $H$, let $M_H(s)$ denote the mean squared junction phase distance after averaging both gains. Put $a=\log13/(2\pi\sqrt{13})$. Then
+`ARGUED` For uniform sampling through $H$, let $M_H(s)$ denote the mean squared junction phase distance after averaging both gains. Put $a=\log13/(2\pi\sqrt{13})$. Then
 $$
 M_H(s)=2+\frac{2aH}{N(H)}\frac{\sin s}{s}
 +O\!\left(\frac{1+|s|}{H}\right)
 $$
 with the ratio set to one at $s=0$. Indeed the fixed-lag Landau sum through $U$ is $-aU+O(\log(2+U))$. Multiply its counting measure, with cosine weights, by $\cos(sU/H)$ and integrate by parts. The linear term integrates to $-aH\sin(s)/s$. The endpoint error is $O(\log(2+H))$ and the derivative of the multiplier has total absolute integral at most $|s|$. Division by $N(H)$ gives the estimate. The first zero of the leading prime term is at $s=\pi$, and its sign reverses on $(\pi,2\pi)$.
 
-A window taper changes the response. Give each positive occurrence through $H$ weight proportional to $w(\gamma/H)=2(1-\gamma/H)$ and write $N_w(H)=\sum_{0<\gamma\le H}w(\gamma/H)$. Since $N_w(H)=(2/H)\int_0^H N(u)\,du$, the positive-zero count gives $N_w(H)\sim N(H)$. The corresponding mean $M_{w,H}$ satisfies
+`MODEL` A window taper changes the response. Give each positive occurrence through $H$ weight proportional to $w(\gamma/H)=2(1-\gamma/H)$ and write $N_w(H)=\sum_{0<\gamma\le H}w(\gamma/H)$.
+
+`ARGUED` Since $N_w(H)=(2/H)\int_0^H N(u)\,du$, the positive-zero count gives $N_w(H)\sim N(H)$. The corresponding mean $M_{w,H}$ satisfies
 $$
 \frac{N_w(H)}{2aH}(M_{w,H}(s)-2)
 =\frac{2(1-\cos s)}{s^2}+O\!\left(\frac{(1+|s|)\log(2+H)}H\right).
@@ -277,7 +289,7 @@ The leading function equals $\int_0^1 2(1-u)\cos(su)\,du$, with value one at zer
 
 ### Which clock lags can rational spinors realize at fixed gain? {#square-ou-rational-clock-ratios}
 
-Keep the [two half-turn conjugation routes](#square-ou-native-prime-thirteen) on the locus $wz=xy$. Fix unit gain and $K=1$, and take a rational $Q>1$. A rational unit spinor realizes the lag $\log Q$ with first-leg overlaps $0<a<b<1$ exactly when the following test has a solution. Put $c=(Q-1)/(Q+1)$. There must be a positive rational $X$ such that $1+X^2$ and $X^2+c^2$ are rational squares and $X^2\ne c$.
+`ARGUED` Keep the [two half-turn conjugation routes](#square-ou-native-prime-thirteen) on the locus $wz=xy$. Fix unit gain and $K=1$, and take a rational $Q>1$. A rational unit spinor realizes the lag $\log Q$ with first-leg overlaps $0<a<b<1$ exactly when the following test has a solution. Put $c=(Q-1)/(Q+1)$. There must be a positive rational $X$ such that $1+X^2$ and $X^2+c^2$ are rational squares and $X^2\ne c$.
 
 To see this, set $(U,u)=(w+z,y-x)$ and $(V,v)=(w-z,x+y)$. The unit norm and $wz=xy$ put both coordinate pairs on the rational unit circle. The first-leg overlaps are $a=UV-uv$ and $b=UV+uv$, so $UV>0$ and $uv>0$. Their absolute slopes $X=|u/U|$ and $Y=|v/V|$ satisfy $XY=c$. The two circle equations give $1+X^2=1/U^2$ and $X^2+c^2=X^2/V^2$. Equal slopes would give the two circle vectors dot product $b=1$, whereas both legs have positive length.
 
@@ -287,6 +299,8 @@ $$
 $$
 Expansion gives unit norm and $wz=xy$. Since $XY=c<1$ and $X\ne Y$, the overlaps satisfy $0<a<b<1$, and their ratio is $(1+c)/(1-c)=Q$. Both native gate orders still reach the same endpoint, and their total clock times agree with the direct arc.
 
+`CERT` The three preparations give the following exact rational overlaps.
+
 | $Q$ | $X$ | $Y$ | $a$ | $b$ |
 |---:|---:|---:|---:|---:|
 | $13$ | $8/15$ | $45/28$ | $60/901$ | $780/901$ |
@@ -295,7 +309,9 @@ Expansion gives unit norm and $wz=xy$. Since $XY=c<1$ and $X\ne Y$, the overlaps
 
 The three preparations use the same spectral clock and give three distinct lags. The Landau arithmetic weight in the zero cosine sum is $\Lambda(Q)/\sqrt Q$. The lag $\log16$ gives the prime-power weight $(\log2)/4$, whereas $\log23$ gives $(\log23)/\sqrt{23}$.
 
-What extra reading distinguishes two preparations with the same $Q$? Their junction phase difference is $e^{i\Gamma\log Q}$ on every common zero draw. Record also the absolute, calibrated endpoint time $T=-\log(ab)$. In terms of the absolute circle slopes and $h=|\log(X/Y)|$, one obtains
+`MODEL` What extra reading distinguishes two preparations with the same $Q$? Their junction phase difference is $e^{i\Gamma\log Q}$ on every common zero draw. Record also the absolute, calibrated endpoint time $T=-\log(ab)$.
+
+`ARGUED` In terms of the absolute circle slopes and $h=|\log(X/Y)|$, one obtains
 $$
 T=\log\frac{1+c^2+2c\cosh h}{1-c^2},\qquad
 \{X,Y\}=\{\sqrt c\,e^{h/2},\,\sqrt c\,e^{-h/2}\}.
@@ -306,7 +322,9 @@ The lower boundary $T_0=\log Q$ corresponds to equal slopes and a zero-length le
 
 ### Can three junction readings calibrate a shared spectral gain? {#square-ou-three-prime-gain}
 
-Use the [three rational preparations](#square-ou-rational-clock-ratios) with $Q=13,16,23$, holding their geometry fixed and applying the same positive spectral gain $g$ to each. Let $M_Q(H,g)$ be the mean squared phase distance between the two junctions on a single ordinate drawn uniformly, with multiplicity, from positive zeros through height $H$. For each fixed $g$, the [fixed-frequency Landau formula](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) gives the normalized coefficient
+`MODEL` Use the [three rational preparations](#square-ou-rational-clock-ratios) with $Q=13,16,23$, holding their geometry fixed and applying the same positive spectral gain $g$ to each. Let $M_Q(H,g)$ be the mean squared phase distance between the two junctions on a single ordinate drawn uniformly, with multiplicity, from positive zeros through height $H$.
+
+`ARGUED` For each fixed $g$, the [fixed-frequency Landau formula](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) gives the normalized coefficient
 $$
 W_Q(g)=\lim_{H\to\infty}\frac{\pi N(H)}{H}\bigl(M_Q(H,g)-2\bigr)
 =\frac{\Lambda(Q^g)}{\sqrt{Q^g}},
@@ -315,13 +333,17 @@ where $\Lambda$ is extended by zero off positive integer prime powers. All three
 
 If all three are positive, then $13^g,16^g,23^g$ are integers. Unique factorization makes $\log13,\log16,\log23$ linearly independent over the rationals. If $g$ were irrational, $1,g$ would also be independent over the rationals. The six exponentials theorem applied to these two sets would make at least one of the six exponentials of their pairwise products transcendental, while all six here are integers. Thus $g=m/n$ is a positive fraction in lowest terms. Writing $13^{m/n}=k$ gives $k^n=13^m$, and comparison of the powers of $13$ forces $n=1$. Conversely, every positive integer gain takes all three bases to integer prime powers. The classical input is stated in [Waldschmidt, Theorem 10](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SurveyTrdceEllipt2006.pdf).
 
-At positive integer gain $m$, the ratio $W_{13}/W_{23}=(\log13/\log23)(23/13)^{m/2}$ increases strictly with $m$ and identifies the integer. Given this integer-gain promise, substituting the two exact finite-height mean corrections in the ratio gives an estimate of $m$ that rounds to the correct integer for all sufficiently large $H$. At the control gain $g=1/2$ only the $16$ channel has a positive coefficient, equal to $(\log2)/2$. These criteria compare limiting coefficients at a fixed gain. A finite-height mean also contains its truncation error.
+At positive integer gain $m$, the ratio $W_{13}/W_{23}=(\log13/\log23)(23/13)^{m/2}$ increases strictly with $m$ and identifies the integer. Given this integer-gain promise, substituting the two exact finite-height mean corrections in the ratio gives an estimate of $m$ that rounds to the correct integer for all sufficiently large $H$.
 
-Once an integer gain $m\ge1$ is calibrated, can the junctions tell which way the gain drifts? Measure the *complex* relative phase in each of the $Q=13,23$ preparations. Assume a deterministic gain $g_H=m+s/H$ and bounded unknown $s$. Set $z_Q=s\log Q$, $W_Q=(\log Q)Q^{-m/2}$, and form
+`CERT` At the control gain $g=1/2$ only the $16$ channel has a positive coefficient, equal to $(\log2)/2$.
+
+`ARGUED` These criteria compare limiting coefficients at a fixed gain. A finite-height mean also contains its truncation error.
+
+`MODEL` Once an integer gain $m\ge1$ is calibrated, can the junctions tell which way the gain drifts? Measure the *complex* relative phase in each of the $Q=13,23$ preparations. Assume a deterministic gain $g_H=m+s/H$ and bounded unknown $s$. Set $z_Q=s\log Q$, $W_Q=(\log Q)Q^{-m/2}$, and form
 $$
 Z_Q=-\frac{2\pi}{H W_Q}\sum_{0<\gamma\le H}e^{i\gamma g_H\log Q}.
 $$
-The [fixed-frequency Landau sum](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) at $Q^m$ through height $U$ is $-W_QU/(2\pi)+O_{Q,m}(\log(2+U))$. Partial summation against $e^{iz_Q U/H}$ therefore gives
+`ARGUED` The [fixed-frequency Landau sum](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) at $Q^m$ through height $U$ is $-W_QU/(2\pi)+O_{Q,m}(\log(2+U))$. Partial summation against $e^{iz_Q U/H}$ therefore gives
 $$
 Z_Q=F(z_Q)+O_{Q,m}\bigl((1+|z_Q|)\log(2+H)/H\bigr),\qquad
 F(z)=\int_0^1e^{izu}\,du .
@@ -330,14 +352,20 @@ The real part of $F$ is even. Its imaginary part retains the sign of $z$ whereve
 
 A single channel loses its leading signal at each nonzero multiple of $2\pi$ in $z_Q$. The two channels have no common null because $\log13/\log23$ is irrational. On any fixed interval $|s|\le S$, compactness therefore bounds $\max_Q|F(s\log Q)|$ below by a positive constant. Choose the channel with larger $|Z_Q|$ and report $2\Im Z_Q/(|Z_Q|^2\log Q)$. For large $H$ the selected denominator stays bounded away from zero. The inversion gives $s$ with error $O_{S,m}(\log H/H)$ for exact zero sums.
 
-For sampling in place of the full catalogue, take $n$ independent records per channel and multiply the sample phase mean by $-2\pi N(H)/(HW_Q)$. A unit phase has variance at most one, so the root mean square error of each complex input is $O_m(\log H/\sqrt n)$. If $n/(\log H)^2\to\infty$, both inputs converge in probability to the required values, and selection by their larger modulus consistently recovers the signed drift on each fixed bounded range.
+`MODEL` For sampling in place of the full catalogue, take $n$ independent records per channel and multiply the sample phase mean by $-2\pi N(H)/(HW_Q)$.
 
-The bounded drift range matters when the two channels have finite precision. Put $\alpha=\log23/\log13$. There are infinitely many $k\ge1$ and integers $l$ with $|k\alpha-l|<1/k$ by rational approximation of an irrational number. At the two opposite drifts $s=\pm s_k$, with $s_k=2\pi k/\log13$, the $13$ channel vanishes for both signs. In the $23$ channel their limiting complex readings differ by
+`ARGUED` A unit phase has variance at most one, so the root mean square error of each complex input is $O_m(\log H/\sqrt n)$. If $n/(\log H)^2\to\infty$, both inputs converge in probability to the required values, and selection by their larger modulus consistently recovers the signed drift on each fixed bounded range.
+
+`ARGUED` The bounded drift range matters when the two channels have finite precision. Put $\alpha=\log23/\log13$. There are infinitely many $k\ge1$ and integers $l$ with $|k\alpha-l|<1/k$ by rational approximation of an irrational number. At the two opposite drifts $s=\pm s_k$, with $s_k=2\pi k/\log13$, the $13$ channel vanishes for both signs. In the $23$ channel their limiting complex readings differ by
 $$
 2|\Im F(2\pi k\alpha)|=\frac{2(1-\cos(2\pi k\alpha))}{2\pi k\alpha}
 <\frac{2\pi}{\alpha k^3}.
 $$
-Here $1-\cos(2\pi k\alpha)\le(2\pi(k\alpha-l))^2/2$. An instrument allowing absolute error $\pi/(\alpha k^3)$ on each complex input can give the midpoint of the two readings for either drift. For $k=9$, $l=11$, the actual separation in the $23$ channel is about $2.17449\times10^{-6}$. Thus any fixed positive error admits opposite signs that the two channels cannot distinguish over the whole real line.
+Here $1-\cos(2\pi k\alpha)\le(2\pi(k\alpha-l))^2/2$. An instrument allowing absolute error $\pi/(\alpha k^3)$ on each complex input can give the midpoint of the two readings for either drift.
+
+`CERT` For $k=9$, $l=11$, the actual separation in the $23$ channel is about $2.17449\times10^{-6}$.
+
+`ARGUED` Thus any fixed positive error admits opposite signs that the two channels cannot distinguish over the whole real line.
 
 This comparison also has a finite-height regime. The preceding partial summation bound controls the difference between each normalized catalogue sum and $F$ by $O_m((1+k)\log(2+H)/H)$ at both signs. Along the approximants above, if $k\to\infty$ and $k^4\log H/H\to0$, the two normalized catalogue vectors still differ by $O_m(k^{-3})$ in the maximum of the two channel distances. The two physical gains $m\pm s_k/H$ then remain positive.
 
@@ -412,6 +440,73 @@ Equality in Cauchy–Schwarz makes $\ell\cdot t=\pm3$ possible only when $t=\pm\
 Conversely, $g(-q)=-gq$ and $u_{\ell r}(-q)=u_{\ell r}(q)$, so antipodal equality preserves the guards, every weight and row normalization, positive raw clocks and every addressed successor class; it refines $\ker\rho$. Induction over instructions retains the probability, all durations and successor classes of every finite legal addressed word. This proves necessity and sufficiency using the existing observations. The table of exact means at the [twelve native references](#ou-twelve-native-rh-readout) also reads this projective state.
 
 The guard/duration identifiability argument also applies to all nonzero rational rays and to real rays using the homogeneous normalized overlap above. Rational unit spinors cover only rays of squared-norm class one. The stationary probability here remains the original rational unit height law; no preparation on the other square classes is introduced. At a fixed visible persistent spectral mark the same strictly positive weights retain the conclusion. With the mark hidden, recovering the current ray recovers the geometric state and does not establish recovery of the hidden mark's posterior predictive law.
+
+<a id="ou-native-mark-erasure"></a>
+
+**When can the persistent mark be erased?** `ARGUED` For the [original persistent spectral process](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior), geometric reconstruction leaves a probability-row classification to settle. Take known strictly positive weights, at least two distinct finite positive supported marks and fixed $\kappa>0$, and put $z=\kappa\lambda$. With the complete ray retained, the mark can be erased exactly on
+
+$$
+\mathcal E=\{[q]:O_q\text{ is a signed coordinate-permutation matrix of determinant one}\}.
+$$
+
+This set has 24 real projective rays and exactly 12 on the original rational-unit carrier. Each row there has 24 legal addresses, all of probability $1/24$ and raw duration $\log2$. At every other ray, distinct effective marks already give distinct one-step conditional rows. The exception describes all future laws; we prove its exactness and invariance together.
+
+For any two legal addresses, the original normalizer cancels to give
+
+$$
+\frac{K_z(q,a)}{K_z(q,b)}
+=\frac{w(u_a)}{w(u_b)}e^{-z(\tau_a-\tau_b)}.
+$$
+
+Two distinct finite $z$ therefore have the same row exactly when all legal durations in that row agree. To classify this geometric condition, fix a right sign triple $r$ and put $t=O_qr$ and $M=\sum_i|t_i|$, with $\|t\|=\sqrt3$. If $t$ has at least two nonzero coordinates and is not a sign triple, equality in Cauchy–Schwarz gives $M<3$. Choose the left signs aligned with $t$, then flip a smallest nonzero absolute coordinate $m$. The resulting distinct dot products are $M$ and $M-2m$. The latter is nonnegative and both are below three, so both overlaps $(1+\ell\cdot t)/4$ lie strictly in $(0,1)$ and give distinct durations.
+
+Thus a constant-duration row requires each $O_qr$ to be a sign triple or a vector with one nonzero coordinate. The eight sign vertices give four lines, with absolute dot product one between representatives of distinct lines. At most one image line can be a coordinate axis, since dot products of coordinate-axis images have absolute value zero or three. There is consequently at least one sign-triple image. Such an image gives legal overlap $1/2$, whereas an axis image gives $(1+\sqrt3)/4$; constant duration excludes their coexistence. All eight vertices must map to cube vertices. Their convex hull is preserved, so its faces and face normals are permuted, making $O_q$ a signed coordinate permutation.
+
+Conversely, such a matrix gives $\ell^{\mathsf T}O_qr\in\{-3,-1,1,3\}$. Only the value one passes the guard, giving overlap $1/2$. The other overlaps are $-1/2,0,1$, all excluded. For each right triple exactly three left triples give one, so there are $8\cdot3=24$ legal addresses. This also treats the zero-duration, zero-overlap and negative-overlap boundaries. At $\kappa=0$ all marks have identical conditional kernels. Allowing zero weights can remove distinct-duration edges, so the exact classification requires the stated positivity and finiteness conditions.
+
+Conjugation by each Hurwitz factor is a signed coordinate permutation, and
+
+$$
+O_{Aq\bar B}=O_A O_q O_B^{-1}.
+$$
+
+Hence $\mathcal E$ and its complement are invariant under every native gate and its inverse. Mark blindness on the exception persists at every successor. Multiplication gives probability $24^{-n}$ for every legal addressed history there, independent of the mark. Off the exception, the probability ratio already proves necessity. Erasing addresses while retaining all rays gives the same conclusion: legal addresses to one successor ray share its unique positive overlap, so aggregation multiplies by known multiplicities. Distinct durations reach distinct successor rays, and their probability ratio still distinguishes $z$ strictly.
+
+To check the real and rational-unit domains, write $e_0=1,e_1=i,e_2=j,e_3=k$. The unit lifts of $\mathcal E$ are exactly
+
+$$
+\{\pm e_i\}_{i=0}^3\ \cup
+\{(\pm1\pm i\pm j\pm k)/2\}\ \cup
+\{(\pm e_i\pm e_j)/\sqrt2:0\le i<j\le3\}.
+$$
+
+The first two sets are the 24 Hurwitz units, whose conjugations are even sign changes and three-cycles. The last set has 24 elements: quarter turns about coordinate axes and half turns about coordinate face diagonals also permute the axes. All listed units are distinct. There are $3!\,2^2=24$ proper signed coordinate permutations, each with two unit-quaternion lifts, so the 48 listed units exhaust them. Antipodal identification gives 24 real rays. The last set has no rational unit representative, but has rational representatives $e_i\pm e_j$ of squared-norm class two. The part of the exception lying in the original square-class-one carrier is exactly the 12 rays $H/\{\pm1\}$. The set $H$ is one native orbit of minimum height one, so the original height law gives exceptional mass $24/Z>0$. It is a finite null set under the real Haar preparation.
+
+<a id="ou-native-least-predictive-factor"></a>
+
+**Minimality of the deterministic predictive factor.** On the original latent state $(x,\lambda)$ define
+
+$$
+J(x,\lambda)=
+\begin{cases}(x,*),&x\in\mathcal E,\\(x,z),&x\notin\mathcal E.\end{cases}
+$$
+
+The set $\mathcal E$ is Borel and invariant. Its rows are mark-independent, while off it $J$ retains the full effective state. Thus $J$ is a measurable Markov factor preserving original addresses, guards, durations and all finite history laws. More precisely, $\sigma(J)$ is the least Markov-operator-invariant sigma algebra containing the complete current ray. Invariance means that $Pf$ remains measurable in this algebra for every bounded function $f$ measurable in it; this is not minimization of a one-step average under one preparation.
+
+For leastness, any such algebra makes the next-ray conditional law measurable. Approximate the bounded Borel function $u(x,y)=|q\cdot q'|$ by simple rectangle functions of the current and next rays. It follows that $M(q,z)=\mathbb E_z u(q,q_{\rm next})$ is measurable as well. Differentiation of the finite row gives
+
+$$
+\partial_z M=-\operatorname{Cov}_z(u,\tau),\qquad
+\operatorname{Cov}_z(u,\tau)=\frac12\sum_{a,b}K_z(q,a)K_z(q,b)(u_a-u_b)(\tau_a-\tau_b).
+$$
+
+Since $\tau=-\log u$ strictly decreases, every summand is nonpositive. Off the exception distinct durations occur with positive probabilities, making the covariance strictly negative. Thus $M(q,z)$ is continuous and strictly increasing there. Extend the same finite sum to real parameters $r\ge0$; its inverse is
+
+$$
+z=\inf\{r\in\mathbb Q_{\ge0}:M(q,r)\ge M(q,z)\}.
+$$
+
+The right side is measurable, so every admissible algebra contains $J$. For a standard-Borel observation factor $h$, this means that a measurable $F$ satisfies $J=F\circ h$. The same bounded overlap mean remains visible after address erasure, so the proof still applies. Known $\kappa$ makes $z$ equivalent to $\lambda$; a single supported mark requires no additional storage. This classification does not measure latent $z$ from one current-ray reading. An observer hiding it needs the [history posterior](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior). If an observation must be a function of the current visible ray alone, no such preparation-independent predictive closure exists off the exception.
 
 `ARGUED` **What can a fixed reference see?** Let $q,q'$ be the terminal spinors of two paths in the same calibrated frame. Prepare a separate unit reference $h$. On a fresh copy at each labeled bilateral gate $q\mapsto a q\bar b$ of §38.18, read the squared overlap $P_{ab}(q)=|\langle h,a q\bar b\rangle_{\mathbb R^4}|^2$. Give all $64$ addresses equal weight. Two paths with the same projective endpoint give identical intensities at every address. Conversely, the table distinguishes any two different projective endpoints, even with the reference held fixed.
 
