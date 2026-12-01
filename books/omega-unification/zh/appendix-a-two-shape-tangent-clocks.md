@@ -205,3 +205,19 @@ N_\alpha=\left\lceil\frac{\log\alpha}{\log(1-q_\epsilon)}\right\rceil
 $$
 
 这里假定平坦时钟没有暗计数，且每次保持同一固定尺度。该尺度的对数因子来自完整零点谱，而球面常数来自正交标架的取样。
+
+## 方差校准下一段与两段带符号弧时的分辨 {#ou-signed-orthogonal-noise-boundary}
+
+`ARGUED` 沿用[一段与两次正交读数](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-native-gates)的共同恒速标定。设两腿的归一化长度为 $\ell_1,\ell_2>0$，记 $A=\ell_1+\ell_2$、$D=|\ell_1-\ell_2|$、$S=A^2$、$\Delta=A^2-D^2=4\ell_1\ell_2$。短弧尺度为 $\epsilon$ 时，一段读数公平取 $\pm\epsilon A$。两次正交读数在共同换号下对称，其绝对值以概率 $1-q$ 取 $\epsilon A$，以概率 $q$ 取 $\epsilon D$，其中 $q$ 为两次结果异号的概率。仪器加独立高斯噪声，方差为 $1+\delta\epsilon^2$，$\delta\in[-c,c]$ 未知。两种假设各自在所有允许校准上满足同一目标误判率。
+
+$q=0$ 时完整带符号增量律同读。$q>0$ 时两者二阶矩系数相差 $q\Delta$。单段信号的第四累积量为 $-2S^2\epsilon^4$。两次读数的二阶、四阶矩系数分别为 $S-q\Delta$ 与 $S^2-2Sq\Delta+q\Delta^2$，故第四累积量差为 $\epsilon^4\Delta_4$，其中
+
+$$
+\Delta_4=q\Delta\,[4S+(1-3q)\Delta]>0.
+$$
+
+高斯噪声加到二阶累积量，第四累积量保持不变。令 $g=q\Delta-2c$，目标误判 $0<\eta<1/2$ 时取 $z=\Phi^{-1}(1-\eta)$。若 $g>0$，两个方差带相距 $g\epsilon^2$。样本二阶矩的单次极限方差为 $2$。最近两端点的单次卡方首项为 $g^2\epsilon^4/2$。方差间隙中点的阈值和端点似然下界给出首项试验量 $8z^2\epsilon^{-4}/g^2$。
+
+若 $g\le0$，可选两校准使方差完全相同。样本第四累积量取 $\overline{Y^4}-3(\overline{Y^2})^2$。在标准高斯极限处其中心化影响函数为 $H_4(Y)=Y^4-6Y^2+3$，方差为 $24$。均值差在紧校准带上一致以 $\Delta_4\epsilon^4$ 为首项。精确配平方差后，两密度的相对 Hermite 展开从 $H_4$ 开始分离，单次卡方首项为 $\Delta_4^2\epsilon^8/24$。独立读数的似然极限与第四累积量中点阈值给出相同误判。首项试验量为 $96z^2\epsilon^{-8}/\Delta_4^2$，包括两个方差带正好接触。
+
+若 $c>0$ 且 $q=q(\epsilon)$ 趋零，配平方差后的密度差带有因子 $q$，因为 $q=0$ 时两律完全相同。对配平密度作 $q$ 微分后，第四项之后的 Hermite 余项在高斯加权范数中由 $O(q\epsilon^6)$ 控制。同一阈值和似然比较此时给出首项 $96z^2\epsilon^{-8}/[q^2\Delta^2(4S+\Delta)^2]$。若用实际零点择门，以经典 RH 为零点制备输入，并在该协议中标定异号概率。[零点窗门制备](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7293931854)

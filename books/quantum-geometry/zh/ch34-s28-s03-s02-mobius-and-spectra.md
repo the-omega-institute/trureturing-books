@@ -21,7 +21,7 @@ $$
 :::
 
 ::: proof
-在 RH 下，Costa Pereira 的夹逼从 $\psi-\vartheta$ 中分出平方根和立方根处的 $\psi$，余项至多为 $\psi(x^{1/5})$。积分并归一化后，立方主项贡献 $(3/2)x^{-1/6}$。再作一次对数窗口积分，得到系数 $9$。平方截断取 $y=\sqrt{x}$ 后，中心化修正为 $2Q(y)-2y\int_y^\infty Q(s)s^{-2}\,ds$。代入完整尾项的积分显式公式，得到逐零系数 $-2/[\rho(2-\rho)]$。积分这些模式便得到 $A_2(B)-A_2(a)$。
+正向蕴含中，Costa Pereira 的夹逼从 $\psi-\vartheta$ 中分出平方根和立方根处的 $\psi$，余项至多为 $\psi(x^{1/5})$。积分并归一化后，立方主项贡献 $(3/2)x^{-1/6}$。再作一次对数窗口积分，得到系数 $9$。平方截断取 $y=\sqrt{x}$ 后，中心化修正为 $2Q(y)-2y\int_y^\infty Q(s)s^{-2}\,ds$。代入完整尾项的积分显式公式，得到逐零系数 $-2/[\rho(2-\rho)]$。积分这些模式便得到 $A_2(B)-A_2(a)$。
 
 平方截断项使用相位 $e^{i\gamma_\rho\ln(x)/2}$，其平方是同一零点在 $\phi(\ln x)$ 中的相位。剩余对数密度受常数倍的 $x^{-3/10}$ 控制。在实际窗口上积分保留两端，误差界因而随窗口收缩而消失。[Costa Pereira 夹逼的复述](https://arxiv.org/html/2002.11068v2#S3.E16)
 
@@ -29,7 +29,7 @@ $$
 :::
 
 ::: {.theorem #thm-ch31-rh-prime-fifth-window title="实际素数窗口的五次幂项" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/RHFifthWindow.prime_window_fifth_of_rh"}
-在 RH 下，令 $R(a,B)$ 为上面立方项与平方谱估计绝对值内的有符号表达式。记 $D_s(a,B)=a^{-s}-B^{-s}$。存在 $a_0\ge2$ 与 $K>0$，使得每对实数 $B\ge a\ge a_0$ 都满足
+由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，令 $R(a,B)$ 为上面立方项与平方谱估计绝对值内的有符号表达式。记 $D_s(a,B)=a^{-s}-B^{-s}$。存在 $a_0\ge2$ 与 $K>0$，使得每对实数 $B\ge a\ge a_0$ 都满足
 $$
 \left|R(a,B)-\frac{25}{6}D_{3/10}(a,B)\right|\le K D_{1/3}(a,B).
 $$
@@ -39,7 +39,7 @@ $$
 
 有限 Chebyshev 分解把每个 $\psi(t^{1/d})$ 写为 $\vartheta(t^{1/k})$ 之和，其中 $k$ 遍历 $d$ 的倍数，始终使用同一个素数幂截止点 $t$。在 $\psi(t)-\vartheta(t)-\psi(t^{1/2})-\psi(t^{1/3})-\psi(t^{1/5})$ 中，指数 $2$ 至 $5$ 的系数全部抵消，指数 $6$ 的系数为 $-1$。当 $t\ge2$ 时，其余项的绝对值之和至多为 $4\ln(t)t^{1/7}$。将六次根项与这段余项合计，得到 $O(t^{1/6})$ 的无条件算术界。
 
-五次根主项对 $dt/t^2$ 积分，再乘 $\sqrt{x}$，给出对数密度项 $(5/4)x^{-3/10}$。RH 下，中心化五次根尾项为 $x^{-2/5}$ 阶，而算术误差经同样的积分和缩放后为 $x^{-1/3}$ 阶。在 $[\ln a,\ln B]$ 上积分得到五次幂贡献 $(25/6)D_{3/10}(a,B)$，以及由 $D_{1/3}(a,B)$ 的常数倍控制的余量。两项均在 $B=a$ 时消失。原相位与半对数相位依旧沿同一组实际零点计算。 完整证明由 Lean 内核检查。
+五次根主项对 $dt/t^2$ 积分，再乘 $\sqrt{x}$，给出对数密度项 $(5/4)x^{-3/10}$。由 [@conj-riemann-hypothesis]，中心化五次根尾项为 $x^{-2/5}$ 阶，而算术误差经同样的积分和缩放后为 $x^{-1/3}$ 阶。在 $[\ln a,\ln B]$ 上积分得到五次幂贡献 $(25/6)D_{3/10}(a,B)$，以及由 $D_{1/3}(a,B)$ 的常数倍控制的余量。两项均在 $B=a$ 时消失。原相位与半对数相位依旧沿同一组实际零点计算。 完整证明由 Lean 内核检查。
 :::
 
 对 $B>a$，在 $[a,B]$ 上比较两个幂函数的导数可得 $D_{1/3}(a,B)\le(10/9)a^{-1/30}D_{3/10}(a,B)$。因此当 $a\to\infty$ 时，$R(a,B)/D_{3/10}(a,B)$ 一致趋于 $25/6$，范围包括所有 $B>a$，也包括宽度趋于零的窗口。
@@ -54,7 +54,7 @@ $$
 求和仍取原零点谱与平方根谱所用的全部实际零点，重数照计。
 
 ::: {.theorem #thm-ch31-prime-window-seventh title="六次幂、七次幂与立方根谱" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/RHSeventhWindow.prime_window_seventh_of_rh"}
-在 RH 下，存在 $a_0\ge2$ 与 $K>0$，使得每一对实数 $B\ge a\ge a_0$ 都满足
+由 [@conj-riemann-hypothesis] 提供 `RiemannHypothesis`，存在 $a_0\ge2$ 与 $K>0$，使得每一对实数 $B\ge a\ge a_0$ 都满足
 
 $$
 \left|R(a,B)-\frac{25}{6}D_{3/10}(a,B)
@@ -65,7 +65,7 @@ $$
 :::
 
 ::: proof
-有限 Chebyshev 分解给第六、七次幂赋予系数 $-1$ 与 $+1$，第八次幂抵消。从第九次幂起，余项绝对值至多为 $4\ln(t)t^{1/9}$。在 RH 下，把前两项中的 $\vartheta(t^{1/n})$ 换成 $t^{1/n}$，与这段余项合并后，所得误差为 $O(t^{1/8})$。对尾积分归一化后，六、七次幂的主密度分别为 $-(6/5)x^{-1/3}$ 和 $(7/6)x^{-5/14}$，算术误差密度为 $O(x^{-3/8})$。 [六、七次幂的归一化估计](lean:D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SeventhCutoff.sixth_seventh_normalized)
+有限 Chebyshev 分解给第六、七次幂赋予系数 $-1$ 与 $+1$，第八次幂抵消。从第九次幂起，余项绝对值至多为 $4\ln(t)t^{1/9}$。应用 [@conj-riemann-hypothesis]，把前两项中的 $\vartheta(t^{1/n})$ 换成 $t^{1/n}$，与这段余项合并后，所得误差为 $O(t^{1/8})$。对尾积分归一化后，六、七次幂的主密度分别为 $-(6/5)x^{-1/3}$ 和 $(7/6)x^{-5/14}$，算术误差密度为 $O(x^{-3/8})$。 [六、七次幂的归一化估计](lean:D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SeventhCutoff.sixth_seventh_normalized)
 
 立方根谱的模态系数为 $-3/[\rho(3-\rho)]$，相位为 $e^{i\gamma_\rho\ln(x)/3}$，其幂衰减为 $x^{-1/3}$，与六次幂主密度同阶。平方根和立方根中心化尾项各自与对应谱密度相差 $O(x^{-1/2})$，完整尾项的显式公式误差也为 $O(x^{-1/2})$。五次根中心化尾项为 $O(x^{-2/5})$。取共同起点足够大，使整个窗口上的 $-Q_\vartheta(x)$ 为正，负部质量便可写成对数坐标下的有符号积分。对谱逐项积分得到 $A_3(B)-A_3(a)$，对六、七次幂的主密度积分得到系数 $-18/5$ 与 $49/15$。在同一个区间 $[\ln a,\ln B]$ 上积分误差密度，所得界为常数乘 $D_{3/8}(a,B)$，涵盖 $B=a$。
 
@@ -115,7 +115,7 @@ $$
 :::
 
 ::: proof
-固定对数坐标 $u=\ln x$，令 $q=m+1$、$\lambda=u/q$。对同一个未纳入谱展开的中心化根尾项，实际零点系数给出 $(1+\ln n)^2$ 量级的因子，RH 下的 Chebyshev 误差经尾项积分则给出 $(1+u/n)^2$ 量级。后一个估计在根变量接近一时使用 $\psi$ 的全局线性界。因为未纳入的次数满足 $2n\ge q$，可用 $\min\{(1+2\lambda)^2,(1+\ln m)^2\}$。
+固定对数坐标 $u=\ln x$，令 $q=m+1$、$\lambda=u/q$。对同一个未纳入谱展开的中心化根尾项，实际零点系数给出 $(1+\ln n)^2$ 量级的因子，由 [@conj-riemann-hypothesis] 得到的 Chebyshev 误差经尾项积分则给出 $(1+u/n)^2$ 量级。后一个估计在根变量接近一时使用 $\psi$ 的全局线性界。因为未纳入的次数满足 $2n\ge q$，可用 $\min\{(1+2\lambda)^2,(1+\ln m)^2\}$。
 
 提出目标衰减因子后，每项仍带权重 $\exp[-u(1/q-1/(2n))]$。从第一个未纳入次数 $\lceil q/2\rceil$ 开始，这些权重受一个几何级数控制。总和至多为 $m$，当 $\lambda>0$ 时也至多为 $1+q/\lambda$。两种因子相乘，在 $\lambda\le1$、$1<\lambda\le1+\ln m$ 和 $\lambda>1+\ln m$ 三个范围内都由常数乘 $m(1+\ln m)$ 控制。已保留谱项的平凡零点误差也符合该界。最后在原来的对数窗口上积分。因 $s_m\ge1/6$，积分因子至多为六。完整证明由 Lean 内核检查。
 :::
@@ -135,7 +135,7 @@ $$
 :::
 
 ::: proof
-平凡零点项利用 Möbius 权重的符号。由恒等式 $\mu(n)\ln n=-(\mu*\Lambda)(n)$、RH 下的 Chebyshev 误差界和倒数加权的 Möbius 和有界性，可得 Möbius 部分和的对数节省。固定 $u=\ln x\ge0$，平凡零点级数的正响应随次数增加，且至多为 $(1+\ln n)/2$。Abel 求和将这个增长与部分和的节省结合。提出 $e^{-u/2}$ 后，直到次数 $m$ 的加权响应由常数乘 $m$ 控制。
+平凡零点项利用 Möbius 权重的符号。由恒等式 $\mu(n)\ln n=-(\mu*\Lambda)(n)$、由 [@conj-riemann-hypothesis] 得到的 Chebyshev 误差界和倒数加权的 Möbius 和有界性，可得 Möbius 部分和的对数节省。固定 $u=\ln x\ge0$，平凡零点级数的正响应随次数增加，且至多为 $(1+\ln n)/2$。Abel 求和将这个增长与部分和的节省结合。提出 $e^{-u/2}$ 后，直到次数 $m$ 的加权响应由常数乘 $m$ 控制。
 
 令 $q=m+1$。若 $u\le q$，未纳入谱的根项满足 $u/n\le2$，逐项使用中心化 Chebyshev 估计即可保持目标衰减。若 $u\ge q$，对数根坐标 $u/n$ 的间距至少为 $1/q$。按 $2u/q-u/n$ 的单位带分组。在每个带内对有限零点和及其对数坐标导数使用局部高斯均方界。有符号的单位窗零点计数保留解析重数，使频率箱质量的平方可和。相邻次数之差控制系数变化。每个带在乘权重 $\exp[-(2u/q-u/n)/2]$ 前的贡献至多为常数乘 $q$。几何求和包含权重可能等于一的首带。各采样点上的值级数绝对收敛，完整级数继承该界。
 
@@ -198,7 +198,7 @@ $$
 令按倒数加权的前缀为 $S(x)=\sum_{1\le n\le x}\mu(n)/n$。无零点条件保证能量 $\int_1^\infty S(x)^2 x^{-\alpha}\,dx$ 有限。在整数 $N\ge2$ 取 $H=|S(N)|$。此后每次跳变的大小至多为 $1/N$，所以在实区间 $N<x\le N+HN/2$ 上有 $|S(x)|\ge H/2$。该区间上的能量控制 $H^3N^{1-\alpha}$。分部求和把所得逐点界传给普通前缀，而 $N=1$ 可吸收到常数中。
 :::
 
-在 RH 下取 $\theta=1/2$、$\alpha=1/4$。所得 $N^{3/4}$ 界为素数尾窗证明的近区提供消去。逆对数尾窗界还需远区谱估计及其到两个实数端点的转移。 [逆对数尾窗问题](https://github.com/the-omega-institute/trureturing/issues/33096)
+应用 [@conj-riemann-hypothesis]，可取 $\theta=1/2$、$\alpha=1/4$。所得 $N^{3/4}$ 界为素数尾窗证明的近区提供消去。逆对数尾窗界还需远区谱估计及其到两个实数端点的转移。 [逆对数尾窗问题](https://github.com/the-omega-institute/trureturing/issues/33096)
 
 ::: {.theorem #thm-ch31-mobius-short-average title="无零半平面给出的逐点 Möbius 前缀界" lean="D5/S3/Weil/ZetaPntBounds/MobiusShortAverage.ordinary_mobius_prefix_of_zero_free"}
 设实数 $\tfrac12\le\theta<1$，并假定在每个满足 $\operatorname{Re}z>\theta$ 且 $z\ne1$ 的点上有 $\zeta(z)\ne0$。对每个 $\varepsilon>0$，存在 $C>0$，使所有整数 $N\ge1$ 都满足
@@ -207,7 +207,7 @@ $$
 \left|\sum_{1\le n\le N}\mu(n)\right|\le C N^{\theta+\varepsilon}.
 $$
 
-在 RH 下可取 $\theta=1/2$。这是 Littlewood 的经典前缀界，见 [Soundararajan，第 1 页，式 (1)](https://arxiv.org/pdf/0705.0723v2)。
+应用 [@conj-riemann-hypothesis]，可取 $\theta=1/2$。这是 Littlewood 的经典前缀界，见 [Soundararajan，第 1 页，式 (1)](https://arxiv.org/pdf/0705.0723v2)。
 :::
 
 ::: proof
@@ -264,7 +264,7 @@ $$
 取 $H=\lfloor\sqrt q\rfloor$，三项都由 $O(q^{3/4+2\eta})$ 控制。近区和算术修正使用逐点 Möbius 前缀界。取足够小的 $\eta>0$，在 $\ln a$ 和 $\ln B$ 之间积分得到原端点差。$a=B$ 时两边均为零。完整证明由 Lean 内核检查。
 :::
 
-这一结论给出 RH 下的统一上界。原带符号余项的最优阶仍有待确定。
+将 [@conj-riemann-hypothesis] 代入便得到统一上界。原带符号余项的最优阶仍有待确定。
 
 
 ::: {.theorem #thm-ch31-prime-window-eight-ninths title="有符号素数窗的九分之八阶界" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusEightNinths.prime_window_mobius_eight_ninths_of_rh"}
@@ -308,7 +308,7 @@ $$
 近区和算术尾项由同一前缀界控制。平凡零点项多出的 $1+\ln q$ 可吸收到 $\beta$ 和 $(2+\beta)/3$ 之间的正差内。选取足够小的 $\eta$，再对密度界积分，就得到原端点幂差。$B=a$ 时两边都为零。完整证明由 Lean 内核检查。
 :::
 
-在 RH 下，逐点 Möbius 前缀估计允许取 $\beta=1/2+\delta$，其中 $0<\delta<1/2$ 可任意小。给定最终余量 $\varepsilon>0$，取 $\delta=\min(\varepsilon,1/4)$，把 $\varepsilon-\delta/3$ 留给窗估计，便得到 $|E_m(a,B)|\le C m^{5/6+\varepsilon}D_{s_m}(a,B)$。该上界对所有允许的端点统一成立。余项是否达到这一阶仍是开放的。
+应用 [@conj-riemann-hypothesis]，逐点 Möbius 前缀估计允许取 $\beta=1/2+\delta$，其中 $0<\delta<1/2$ 可任意小。给定最终余量 $\varepsilon>0$，取 $\delta=\min(\varepsilon,1/4)$，把 $\varepsilon-\delta/3$ 留给窗估计，便得到 $|E_m(a,B)|\le C m^{5/6+\varepsilon}D_{s_m}(a,B)$。该上界对所有允许的端点统一成立。余项是否达到这一阶仍是开放的。
 
 
 ::: {.theorem #thm-ch31-prime-window-late-spacing title="晚起点带符号素数窗的指数改进" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHMobiusLateSpacing.prime_window_mobius_late_spacing_of_rh"}
@@ -433,7 +433,7 @@ $$
 ::: proof
 在对数坐标中，根原函数是根密度 $s e^{-su}S_r(u)$ 的积分。把增量写成区间 $[u,u+L]$ 上的积分，并用 $D_s=e^{-su}(1-e^{-sL})$。由 $1-e^{-sL}=s\int_0^L e^{-st}\,dt$ 得到归一化加权平均。
 
-在 RH 下，每个居中后的零点模态具有纯虚指数，因而一致连续。系数的模可和，所以有限部分和在整条实线上一致收敛。对照仓库也用同样的绝对可和尾项控制来提取指数级数的系数。由 $S_r$ 的一致连续性，加权平均逼近 $S_r(u)$ 所需的窗宽阈值与 $u$ 无关。将偶数截断展开除以 $D_s$，其余误差由 $K_m e^{-\delta_m u}$ 控制。 [对照证明](https://github.com/the-omega-institute/riemann-hypothesis/blob/b8864ecd5798c6030a03d756fab95f0b89a12754/src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExpSumCoeffEqZeroOfVanishing.lean#L124-L143)
+应用 [@conj-riemann-hypothesis]，每个居中后的零点模态具有纯虚指数，因而一致连续。系数的模可和，所以有限部分和在整条实线上一致收敛。对照仓库也用同样的绝对可和尾项控制来提取指数级数的系数。由 $S_r$ 的一致连续性，加权平均逼近 $S_r(u)$ 所需的窗宽阈值与 $u$ 无关。将偶数截断展开除以 $D_s$，其余误差由 $K_m e^{-\delta_m u}$ 控制。 [对照证明](https://github.com/the-omega-institute/riemann-hypothesis/blob/b8864ecd5798c6030a03d756fab95f0b89a12754/src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExpSumCoeffEqZeroOfVanishing.lean#L124-L143)
 :::
 
 固定一个允许的截断阶数。窗宽趋于零且起点下界趋于无穷时，逼近误差一致趋于零。若固定起点，误差界中仍含 $K_m e^{-\delta_m u}$。
@@ -604,7 +604,7 @@ $$
 令 $h=L/2$。从中点校正的带符号误差中减去 $\mu(r)(S_r(u+h)-S_r(u))$，便得到左端点校正的带符号误差。对 $\gamma\le r/h$ 的根谱模态作线性近似，再估计剩余的高频尾部，得到根谱增量的近似式 $(2h/s)\sum_{0<\gamma\le r/h}w_\gamma\sin(\gamma u/r)$，其误差对所有 $u$ 一致由常数乘 $h\log(1/h)$ 控制。正弦多项式的奇性使它的实上确界等于绝对值的上确界。共同相位复现使任意接近该上确界的取值在任意晚的起点出现。中点误差属于较低阶，而 $W(T)/\log^2 T\to1/(4\pi)$。代入 $T=2r/L$ 即得公式与等价条件。当 $\mu(r)=0$ 时，两种校正相同，充分小窗宽的晚期上极限为零。
 :::
 
-仅在 RH 下，实际零点是否满足 $D(T)\to0$ 仍是开放问题。在每个截断范围内，$D(T)$ 是对共同时刻 $v$ 取下确界得到的 $1-\sin(\gamma v)$ 加权平均。
+实际零点是否满足 $D(T)\to0$ 仍是开放问题。在每个截断范围内，$D(T)$ 是对共同时刻 $v$ 取下确界得到的 $1-\sin(\gamma v)$ 加权平均。
 
 ::: {.theorem #thm-ch31-sparse-zero-phase title="稀疏遗漏零点计数保证左端点取得完整首项系数" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHSparseZeroPhaseAlignment.omittedMass_tendsto_zero D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHSparseZeroPhaseAlignment.weightedPhaseDefect_le_omittedMass D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHSparseZeroPhaseAlignment.weightedPhaseDefect_tendsto_zero D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHSparseZeroPhaseAlignment.signed_window_even_cutoff_full_coefficient_of_sparse_count"}
 形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供。沿用 [@thm-ch31-weighted-phase-limsup] 的正零点纵坐标和权重。对一组纵坐标 $S$，定义遗漏计数 $B_S(T)$ 和遗漏质量 $W_{\mathrm{omit},S}(T)$，都在 $0<\gamma\le T$ 上求和。
@@ -658,7 +658,7 @@ $$
 :::
 
 ::: {.corollary #cor-ch31-relation-left-limsup title="正比例的相位亏损降低左端点首项" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHWeightedRelationLimsup.signed_window_limsup_le_of_eventually_disjoint_relations"}
-沿用 [@thm-ch31-weighted-phase-limsup] 的 RH 假设与实际零点权重，并设 $\mu(r)\ne0$。若存在 $\varepsilon>0$，使每个充分大的 $T$ 都有一族支撑不交的非零整数关系，令 [@thm-ch31-relation-phase-deficit] 的第二个下界至少为 $\varepsilon$，则
+形式化声明的 `RiemannHypothesis` 参数由 [@conj-riemann-hypothesis] 提供，因此实际非平凡零点都在临界线上。沿用 [@thm-ch31-weighted-phase-limsup] 的实际零点权重，并设 $\mu(r)\ne0$。若存在 $\varepsilon>0$，使每个充分大的 $T$ 都有一族支撑不交的非零整数关系，令 [@thm-ch31-relation-phase-deficit] 的第二个下界至少为 $\varepsilon$，则
 
 $$
 \limsup_{L\downarrow0}
@@ -868,7 +868,7 @@ $$
 
 对 [@thm-ch31-weighted-phase-limsup] 的实际 ζ 零点，采用 [@conj-riemann-hypothesis] 的临界线结论，并假设 Lamzouri 的有效线性无关猜想。猜想将系数上界取为按解析重数计的 $N(X)$。由于 $N(X)\to\infty$，它给出每个固定系数盒所需的分离量。不同纵坐标数至多为 $N(X)=O(X\log X)$。实际权重 $m_\gamma\gamma/(1/4+\gamma^2)$ 满足 $W(T)/\log^2 T\to1/(4\pi)$，因此 $W(T)>0$ 最终成立，且 $q_\alpha=\alpha^2$。通用结论于是给出该正弦和的统一等待尺度。猜想允许 $C_d$ 取无效常数。Lamzouri 的定理 1.5 则在其系数假设下对 $[2,X]$ 上截断至 $X^2$ 的和式取极值。 [Lamzouri 原文](https://arxiv.org/html/2311.04860v2)
 
-取 $\beta=1$，对任意 $\varepsilon>0$ 都能在每个长度为 $e^T$ 的区间找到一次命中，因此 $0\le D(T)<\varepsilon$ 最终成立。在 RH 与有效线性无关猜想下，若 $\mu(r)\ne0$，[@thm-ch31-weighted-phase-limsup] 的左端点误差取得完整的首项系数 $|\mu(r)|/(4\pi s)$。
+取 $\beta=1$，对任意 $\varepsilon>0$ 都能在每个长度为 $e^T$ 的区间找到一次命中，因此 $0\le D(T)<\varepsilon$ 最终成立。在有效线性无关猜想下，若 $\mu(r)\ne0$，[@thm-ch31-weighted-phase-limsup] 的左端点误差取得完整的首项系数 $|\mu(r)|/(4\pi s)$。
 
 ::: {.theorem #thm-ch31-zeta-local-average title="短区间平均改进幂次截断的亏损界" lean="D5/S3/Analytic/Oscillation/SpectrumThreeBandRecurrence.eventual_sine_three_band_recurrence"}
 沿用 [@thm-ch31-zeta-cutoff-recurrence] 的频谱、非负权重和 $W(T),S(T,v)$。固定 $r,\beta>0$，令 $m=\min(\beta,1)$。假设存在在 $m$ 连续的函数 $q$，使得对每个 $0<p<1$，有 $W(T^p)/W(T)\to q(p)$。再假设对每个 $e>0$，当 $X$ 充分大时，$W(X)>0$，且每个长度为 $\exp X$ 的区间都有一个 $b$ 满足 $1-S(X,b/r)/W(X)<e$。
@@ -884,7 +884,7 @@ $$
 取 $0<\alpha<\kappa<\nu<m$，使 $\alpha,\nu$ 足够接近 $m$，并取充分小的 $e>0$。先在 $X=T^\alpha$ 取得低频命中 $b$，再对 $[b,b+h]$ 上的全段得分作平均，其中 $h=T^{-\kappa}$，第二个截断为 $Y=T^\nu$。截至 $X$ 的相位漂移使得分至多降低 $(hX/r)W(X)$。中段得分至少为 $-(W(Y)-W(X))$。对高于 $Y$ 的频率逐项积分，得到尾段的平均得分至少为 $-(2r/(hY))(W(T)-W(Y))$。连续性给出一个达到平均值的时刻。归一化后，低频漂移与高频平均误差均趋零，亏损上界趋于 $1+q(\nu)-2q(\alpha)+e\,q(\alpha)$。由 $q$ 在 $m$ 连续，可使它小于 $\varepsilon$。最终有 $\exp X+h\le\exp(T^\beta)$。
 :::
 
-对实际的 ζ 零点，在 RH 和有效线性无关猜想下，[@thm-ch31-zeta-cutoff-recurrence] 取指数 $1$ 给出前提中的低频命中，实际调和质量比给出 $q(p)=p^2$。于是充分阈值降为 $1-\min(\beta,1)^2$。[有限指数平均的参考实现](https://github.com/the-omega-institute/riemann-hypothesis/blob/b8864ecd5798c6030a03d756fab95f0b89a12754/src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExpSumCoeffEqZeroOfVanishing.lean#L32-L62)
+对实际的 ζ 零点，在有效线性无关猜想下，[@thm-ch31-zeta-cutoff-recurrence] 取指数 $1$ 给出前提中的低频命中，实际调和质量比给出 $q(p)=p^2$。于是充分阈值降为 $1-\min(\beta,1)^2$。[有限指数平均的参考实现](https://github.com/the-omega-institute/riemann-hypothesis/blob/b8864ecd5798c6030a03d756fab95f0b89a12754/src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExpSumCoeffEqZeroOfVanishing.lean#L32-L62)
 
 ::: {.theorem #thm-ch31-finite-missing-window title="任意晚出现的正弦得分受限窗口" lean="D5/S3/Fourier/Concentration/FiniteSineMissingWindow.exists_arbitrarily_late_missing_window"}
 设 $J$ 有限，$H\subseteq J$，$w_j\ge0$，实频率 $f_j$ 在 $\mathbb Q$ 上线性无关。取 $R,B\in\mathbb R$ 与 $h,\delta>0$。令 $V=\sum_{j\notin H}w_j^2$、$M=\sum_{j\in H}w_j+\delta+h\sum_{j\notin H}w_j|f_j|$。假设 $V=0$ 或
@@ -898,11 +898,11 @@ $$
 给尾段各坐标独立加上初相位 $0$ 或 $\pi$，各以概率 $1/2$ 选取。每个网格点 $kh$ 的尾段得分是独立中心化变量的和，第 $j$ 项的绝对值至多为 $w_j$。Hoeffding 不等式将得分达到 $\delta$ 的概率控制在 $\exp(-\delta^2/(2V))$ 以下。对所有网格点取并集上界，就能选出一组在每个网格点都合格的相位。若 $V=0$，尾段恒为零。由 $|\sin x-\sin y|\le |x-y|$，从左侧网格点出发可将尾段界延伸到整个 $[0,R]$。首段得分至多等于其总权重。有理线性无关使有限相位轨道在任意起点之后仍稠密。用单位圆上的弦距离逼近所选相位。时间演化只给每条弦乘以单位复数，所以平移后的整个区间共用同一误差界。取误差小于 $(B-M)/(1+\sum_j w_j)$ 即可。
 :::
 
-对 RH 下的实际 ζ 零点，假设**互异的正纵坐标**在 $\mathbb Q$ 上线性无关。固定 $r>0$、$0<\beta<1$ 与 $0<\varepsilon<1-\beta^2$。沿用按解析重数计权和包含端点的截断。当 $T$ 充分大时，任意晚仍会出现长度为 $\exp(T^\beta)$ 的区间，在整个区间内都有 $1-S(T,u/r)/W(T)>\varepsilon$。
+对由 [@conj-riemann-hypothesis] 定位的实际 ζ 零点，假设**互异的正纵坐标**在 $\mathbb Q$ 上线性无关。固定 $r>0$、$0<\beta<1$ 与 $0<\varepsilon<1-\beta^2$。沿用按解析重数计权和包含端点的截断。当 $T$ 充分大时，任意晚仍会出现长度为 $\exp(T^\beta)$ 的区间，在整个区间内都有 $1-S(T,u/r)/W(T)>\varepsilon$。
 
 取 $\beta<\kappa<\alpha<\sqrt{1-\varepsilon}$，以 $X=T^\alpha$ 截取首段，并取 $c>0$ 使 $\alpha^2<1-\varepsilon-3c$。由 $W(X)/W(T)\to\alpha^2$，首段质量最终至多为 $(1-\varepsilon-3c)W(T)$。对 $(\gamma-1,\gamma]$ 的局部零点计数给出 $m_\gamma=O(\log(\gamma+2))$。因此存在 $C>0$，使每个尾段权重至多为 $CT^{-\kappa}$，从而 $V\le CT^{-\kappa}W(T)$。取 $\delta=cW(T)$ 与 $h=cr/T$，则网格点数最终至多为 $\exp(2T^\beta)$。若 $V>0$，因为 $\kappa>\beta$ 且最终 $W(T)\ge1$，Hoeffding 指数 $\delta^2/(2V)$ 最终超过 $2T^\beta$。网格点之间的误差至多为 $h(T/r)W(T)=cW(T)$。所以 $M<(1-\varepsilon)W(T)$，可取 $B=(1-\varepsilon)W(T)$ 应用有限定理。 [调和质量极限](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHRootWeightedSine.lean) · [局部计数](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Weil/ZeroData/ZetaSpectrumLocalCount.lean) · [相关有限集中估计，定理 3.1](https://doi.org/10.1007/s13398-022-01369-4)
 
-在 RH 和有效线性无关猜想下，若 $0<\beta<1$，统一命中的上界和缺失窗口从两侧确定阈值 $1-\beta^2$。有效线性无关蕴含普通线性无关，因为每个固定的整数关系最终都会进入它所控制的系数盒。[研究问题](https://github.com/the-omega-institute/trureturing/issues/33477)
+在有效线性无关猜想下，若 $0<\beta<1$，统一命中的上界和缺失窗口从两侧确定阈值 $1-\beta^2$。有效线性无关蕴含普通线性无关，因为每个固定的整数关系最终都会进入它所控制的系数盒。[研究问题](https://github.com/the-omega-institute/trureturing/issues/33477)
 
 ::: {.theorem #thm-ch31-critical-missing-window title="临界质量比例处的缺失窗口" lean="D5/S3/Analytic/Oscillation/SpectrumCriticalMissingWindow.eventual_critical_missing_window"}
 沿用 [@thm-ch31-zeta-cutoff-recurrence] 中包含端点的质量 $W(T)$ 和正弦得分 $S(T,v)$。假设频率在有理数上独立，且权重非负。假设 $W(Y)=a_0\log^2Y+O(1+\log Y)$，其中 $a_0>0$。再假设对每个 $\eta>0$，当 $X$ 充分大时，对所有 $T\ge X$ 都有
@@ -927,9 +927,9 @@ $$
 取一族可数无限的有理线性无关实数。将每项乘以非零有理数，使第 $n$ 个频率位于 $(n+1)^{1/4}$ 与 $(n+2)^{1/4}$ 之间，其中 $n\ge0$。赋予该频率权重 $\log^2(n+2)-\log^2(n+1)$。完整频段的权重相消求和，给出质量系数 $16$ 和所需误差界。权重平方为 $O((n+1)^{-3/2})$，超过 $X$ 的频率从阶为 $X^4$ 的下标开始。平方和尾界为 $O(X^{-2})$，对上截断一致。
 :::
 
-在 RH 下，对实际 ζ 零点，已有质量误差界给出 $a_0=1/(4\pi)$。尾段平方和的改进来自 $m_\gamma=o(\log\gamma)$，其中 $m_\gamma$ 是解析重数。固定 $\epsilon>0$，取 $s=e^{-4/\epsilon}/2$。对零点 $\rho=1/2+i\gamma$，取 $c=\rho+s/4$ 并令 $g(z)=\zeta(c+z/4)/\zeta(c)$。圆盘上的 ζ 增长界与圆心处的倒数界给出 $|g(z)|\le C\gamma^2$，其中 $|z|\le1/2$。对零点 $z=-s$ 用 Jensen 估计，当 $\gamma$ 充分大时，得到 $m_\gamma\le\log(C\gamma^2)/\log((1/2)/s)\le\epsilon\log\gamma$。Goldston 与 Gonek 给出了更强的 $O(\log\gamma/\log\log\gamma)$ 阶。 [Goldston 与 Gonek，推论 1](https://arxiv.org/pdf/math/0511092#page=2)
+应用 [@conj-riemann-hypothesis]，对实际 ζ 零点，已有质量误差界给出 $a_0=1/(4\pi)$。尾段平方和的改进来自 $m_\gamma=o(\log\gamma)$，其中 $m_\gamma$ 是解析重数。固定 $\epsilon>0$，取 $s=e^{-4/\epsilon}/2$。对零点 $\rho=1/2+i\gamma$，取 $c=\rho+s/4$ 并令 $g(z)=\zeta(c+z/4)/\zeta(c)$。圆盘上的 ζ 增长界与圆心处的倒数界给出 $|g(z)|\le C\gamma^2$，其中 $|z|\le1/2$。对零点 $z=-s$ 用 Jensen 估计，当 $\gamma$ 充分大时，得到 $m_\gamma\le\log(C\gamma^2)/\log((1/2)/s)\le\epsilon\log\gamma$。Goldston 与 Gonek 给出了更强的 $O(\log\gamma/\log\log\gamma)$ 阶。 [Goldston 与 Gonek，推论 1](https://arxiv.org/pdf/math/0511092#page=2)
 
-将 $X$ 以上分成二进区间，由 $N(Y)=O(Y\log Y)$ 得到 $m_\gamma\log\gamma/\gamma^2$ 的尾和为 $O(\log^2 X/X)$。由 $w_\gamma^2\le m_\gamma^2/\gamma^2$ 和重数的次对数界，得出所需的统一小 $o$ 界。因此在 RH 和互异正纵坐标有理线性无关的假设下，当 $T$ 充分大时，任意晚都有长度为 $\exp(T^\beta)$ 的窗口，其全段亏损严格大于 $1-\beta^2+\log T/W(T)$。再结合有效线性无关假设下的 [@thm-ch31-zeta-local-average]，等号处仍存在错过所求相位对齐的窗口。[等号情形研究](https://github.com/the-omega-institute/trureturing/issues/33482)
+将 $X$ 以上分成二进区间，由 $N(Y)=O(Y\log Y)$ 得到 $m_\gamma\log\gamma/\gamma^2$ 的尾和为 $O(\log^2 X/X)$。由 $w_\gamma^2\le m_\gamma^2/\gamma^2$ 和重数的次对数界，得出所需的统一小 $o$ 界。因此在互异正纵坐标有理线性无关的假设下，当 $T$ 充分大时，任意晚都有长度为 $\exp(T^\beta)$ 的窗口，其全段亏损严格大于 $1-\beta^2+\log T/W(T)$。再结合有效线性无关假设下的 [@thm-ch31-zeta-local-average]，等号处仍存在错过所求相位对齐的窗口。[等号情形研究](https://github.com/the-omega-institute/trureturing/issues/33482)
 
 ::: {.theorem #thm-ch31-logarithmic-missing-window title="临界等待指数的对数增益" lean="D5/S3/Analytic/Oscillation/SpectrumLogarithmicMissingWindow.eventual_logarithmic_missing_window"}
 沿用 [@thm-ch31-critical-missing-window] 中正频谱、非负权重、有理线性无关性及质量假设。设有常数 $C>0$，使对每个充分大的 $X$ 和所有 $T\ge X$，
@@ -958,7 +958,7 @@ $$
 [@thm-ch31-critical-missing-window-model] 的四次根频段模型具有对上截断一致的 $O(X^{-2})$ 平方尾界，因而满足所需的对数平方尾界。
 :::
 
-在 RH 下，实际 ζ 纵坐标的权重为 $w_\gamma=m_\gamma\gamma/(1/4+\gamma^2)$，其中 $m_\gamma$ 是解析重数。Baluyot、Goldston、Suriajaya 与 Turnage-Butterbaugh 的一致配对相关公式给出归一化 Montgomery 和对 $[0,1]$ 上权重 $2(1-\alpha)$ 的有界平均。在临界线上，平均后每个纵坐标差的贡献非负。三角权重的余弦变换在非零处为 $2(1-\cos z)/z^2$，在零处为 $1$。因此同纵坐标项对归一化平均的贡献恰为 $2\pi\sum_{0<\gamma\le Y}m_\gamma^2/(Y\log Y)$。由平均有界得 $\sum_{0<\gamma\le Y}m_\gamma^2=O(Y\log Y)$。在 $X$ 以上逐个二进区间用 $w_\gamma^2\le m_\gamma^2/\gamma^2$ 再求几何级数，即得对 $T\ge X$ 一致的 $V(X,T)=O(\log X/X)$。互异正纵坐标有理线性无关时可应用上述频谱定理。解析配对相关公式来自文献。现有界仍留下最优等待尺度这一开放问题。 [配对相关公式，定理 1 与 §7](https://arxiv.org/abs/2306.04799)
+应用 [@conj-riemann-hypothesis]，实际 ζ 纵坐标的权重为 $w_\gamma=m_\gamma\gamma/(1/4+\gamma^2)$，其中 $m_\gamma$ 是解析重数。Baluyot、Goldston、Suriajaya 与 Turnage-Butterbaugh 的一致配对相关公式给出归一化 Montgomery 和对 $[0,1]$ 上权重 $2(1-\alpha)$ 的有界平均。在临界线上，平均后每个纵坐标差的贡献非负。三角权重的余弦变换在非零处为 $2(1-\cos z)/z^2$，在零处为 $1$。因此同纵坐标项对归一化平均的贡献恰为 $2\pi\sum_{0<\gamma\le Y}m_\gamma^2/(Y\log Y)$。由平均有界得 $\sum_{0<\gamma\le Y}m_\gamma^2=O(Y\log Y)$。在 $X$ 以上逐个二进区间用 $w_\gamma^2\le m_\gamma^2/\gamma^2$ 再求几何级数，即得对 $T\ge X$ 一致的 $V(X,T)=O(\log X/X)$。互异正纵坐标有理线性无关时可应用上述频谱定理。解析配对相关公式来自文献。现有界仍留下最优等待尺度这一开放问题。 [配对相关公式，定理 1 与 §7](https://arxiv.org/abs/2306.04799)
 
 ::: {.theorem #thm-ch31-finite-tail-moment-window title="由有限阶尾段矩得到的缺失窗口" lean="D5/S3/Fourier/Concentration/FiniteTailMomentMissingWindow.exists_arbitrarily_late_tail_window"}
 设 $J$ 有限，频率 $g_j$ 为实数，权重 $w_j$ 非负，$p$ 为正整数。假设对每个整数向量 $k$，若 $\sum_j k_jg_j=0$ 且 $\sum_j|k_j|\le2p$，则 $k=0$。给定 $h,\delta>0$ 和实数长度 $H$，记 $V=\sum_jw_j^2$、$B=\sum_jw_j|g_j|$、$N=\lfloor H/h\rfloor_++1$，其中下取整取自然数。若 $V=0$ 或 $N(2pV/\delta^2)^p<1$，则对任意实数 $A$，存在 $a>A$ 使

@@ -18,6 +18,7 @@
     - [3.4.1.1.7 Clocked Rectangles and Observer Readouts](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
     - [3.4.1.1.8 Ray Catalogues and Mirror Contrast](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
     - [3.4.1.1.9 Zero-Spectrum Readouts and Prime Smoothing](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
+    - [3.4.1.1.9.7 Clock Calibration from Prime-Power Jumps](ch03-s04-s09-s01-prime-jump-calibration.md)
     - [3.4.1.1.10 Spinor Clocks and Native Gate Readouts](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
     - [3.4.1.1.11 Composable Smoothing Windows](ch03-s04-s11-composable-smoothing-windows.md)
     - [Frequencies of Individual 64-Gate Words](ch03-s04-s16-individual-gate-word-frequencies.md)
@@ -55,6 +56,7 @@
 - [Chapter 13 The 529-Triangle Dual-Clock Action, the Winding Ladder, and the Joint Zero Witness](ch13-winding-ladder-and-joint-vacuum.md)
 - [Chapter 14 The 624 Internal Channels, Local Memory Rank, and Inverse-Identifiability Limits](ch14-624-channels-and-memory-rank.md)
 - [Chapter 15 The Four-Question Balance Sheet, Five Structural Tensions, and the Open Roadmap](ch15-unified-verdict-and-open-roadmap.md)
+  - [15.5 Cross-Ledger Projection Bridge, Orthogonal Spacetime Law, Mod-4 Divisibility Gates for the 64 Hexagrams, and Three Unclosed Red Lines](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
 
 # Coda and Appendix
 
