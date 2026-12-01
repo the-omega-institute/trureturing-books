@@ -314,6 +314,22 @@ The two within-plane comparisons force each pair of normalized diagonals $C_i=A_
 
 The constants give a linear inverse exponent. That exponent is sharp since rotating a line into the complementary plane gives arbitrarily small positive $\delta$ and still satisfies $\varepsilon\le3\delta$.
 
+### Ten equality comparisons and their two error scales {#sec-ch38-12-memory-native-ten-comparisons}
+
+**Finite projection model (`MODEL`).** For the two rational eigenplanes of the same letter, use the basis $e_i$ above. In each plane compare $e_i$ with $e_j$, $e_i+e_j$ and $e_i-e_j$. Let $C_i,C_j$ denote normalized diagonal entries of $N=H^*MH$. The first test gives a common absolute value $r$. The other two require $|D+w|=|D-w|=r$, with $D$ their length-weighted diagonal average and $w$ the normalized cross term. This gives $Dw=0$. If $r=0$, both vanish. If $r>0$, the unequal basis lengths prevent a zero weighted average of $r$ and $-r$. Thus $w=0$, and $|D|=r$ forces equal signs. These six comparisons force the two diagonal blocks of $N$ to be scalar, say $aI_2$ and $dI_2$.
+
+We have $a+d=1/2$ by trace. The spectral identity $N^2-\tfrac12N-\tfrac12I=0$ gives $BB^*=(1-a)(a+1/2)I_2$ for the cross block. If $B$ is nonzero it is invertible. Next compare $e_1+q$ and $e_1-q$ for $q=e_3,e_4,e_3+e_4$. Their shared midpoint terms are $a+2d$, $a+6d$ and $a+8d$. At most one vanishes. For each other term equality forces $\langle e_1,Nq\rangle=0$. Any two of the three $q$ span the complementary plane, leaving the first cross-block row zero and hence $B=0$. The tenth comparison, the signed-collision pair above, excludes the swapped scalar assignment. The ten comparisons thus certify $N=M$ for arbitrary real orthogonal $H$.
+
+Write $Q=H^*PH$, and let $\varepsilon$ be the largest acute cosine discrepancy on these pairs. For sufficiently small $\varepsilon$, $N$ is close to $M$ by compactness and the exact criterion. In the orthonormalized eigenbasis, compare $e_1+e_2$ and $e_1-e_2$ through their two comparisons with $e_1$. Both signed values are positive near $M$, giving $N_{12}=O(\varepsilon)$. The two cross pairs with $q=e_4,e_3+e_4$ both have negative signed values there and give two independent bounds, so $N_{13},N_{14}=O(\varepsilon)$. The first diagonal entry of the spectral identity yields
+
+$$
+(1-N_{11})(N_{11}+1/2)=\sum_{j=2}^4|N_{1j}|^2.
+$$
+
+It follows that $1-N_{11}=O(\varepsilon^2)$. The comparison with $e_2$ implies $1-N_{22}=O(\varepsilon)$. The identity $\|Q-P\|_{\mathrm F}^2=(4/3)((1-N_{11})+(1-N_{22}))$ yields a square-root inverse. For sharpness rotate the line of $e_2$ toward that of $e_3$ by a small angle $\theta$. The cross tests at $e_1$ stay equal, and all other discrepancies are $O(\theta^2)$. The first pair differs by exactly $(3/2)\sin^2\theta$ and the plane moves by $|\sin\theta|$.
+
+If the largest discrepancy is $\eta$ in acute angles in radians, then $\varepsilon\le\eta$. The row argument now gives $\arccos N_{11}=O(\eta)$, and the first angle comparison gives $\arccos N_{22}=O(\eta)$. Both diagonal deficits are $O(\eta^2)$, so the same projector identity gives a linear inverse bound. In the rotation witness the first angle discrepancy is $2\arcsin((\sqrt3/2)|\sin\theta|)$, and all other angle discrepancies are $O(|\theta|)$. This gives the sharp linear exponent for angular error.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
