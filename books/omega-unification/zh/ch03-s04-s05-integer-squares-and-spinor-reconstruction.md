@@ -243,6 +243,24 @@ p_n=(A_vA_u,B_vA_u,A_vB_u,B_vB_u).
 $$
 这是满足 $wz=xy$ 的有理单位旋量。以 $i$ 共轭使最后两个坐标变号，重叠量为 $A_u^2-B_u^2=\cos(4\arctan u)$。以 $j$ 共轭则得 $\cos(4\arctan v)$。两种顺序到达同一终点，两个接缝均成直角，两段弧角 $\ell_n=4\arctan u$、$h_n=4\arctan v$ 在两条路线上互换。随 $n$ 增大，$h_n/\ell_n\to0$，且 $g_n\ell_n^2\to 2\log Q/K$。取 $Q=2$ 即可逼近上一段下界的渐近系数。这个构造固定门指令，对每次制备分别校准增益。
 
+### 增益固定时，零点目录需要覆盖多高？ {#square-ou-fixed-gain-zero-height}
+
+`MODEL` 对上面的两条原生路线固定 $g,K>0$。每次比较都从高度 $H$ 以下的 $N(H)$ 个正零点纵标中按重数等权抽取，两条路线共用所抽到的 $\gamma$。置 $d=gK\log(\cos h/\cos\ell)$、$s=Hd$。两条路线的终端计时相同，接缝处两个单位复相位之间的平均平方距离为 $D_H(d)=2-2\mathbb E_H\cos(d\gamma)$。
+
+`ARGUED` 记 $L_H=\log(H/(2\pi))-1$、$\operatorname{sinc}(s)=\sin(s)/s$、$\operatorname{Si}(s)=\int_0^s\operatorname{sinc}(v)\,dv$。$\operatorname{sinc}(s)$ 与 $\operatorname{Si}(s)/s$ 在零处的连续延拓值均为 $1$。当 $H\to\infty$ 时，对所有实数 $s$ 一致地有
+$$
+\mathbb E_H\cos(s\gamma/H)=\operatorname{sinc}(s)+
+\frac{\operatorname{sinc}(s)-\operatorname{Si}(s)/s}{L_H}
++O\!\left(\frac{1+|s|}{H}\right).
+$$
+从 Riemann–von Mangoldt 计数中减去 $x(\log(x/(2\pi))-1)/(2\pi)$，其在 $x=0$ 处延拓为零。余项为 $O(\log(2+x))$。对 $\cos(sx/H)$ 分部积分，在未归一化的和中产生 $O((1+|s|)\log(2+H))$ 的误差。令 $u=x/H$，光滑主项用到 $\int_0^1\cos(su)\log u\,du=-\operatorname{Si}(s)/s$。除以 $N(H)=HL_H/(2\pi)+O(\log H)$ 即得展开式。[零点计数误差](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+当 $H\to\infty$ 且 $\ell\to0$ 时，若 $Hd\to0$，接缝平均平方距离趋于 $0$。若 $Hd\to c\in(0,\infty)$，则趋于 $2-2\operatorname{sinc}(c)$。若 $Hd\to\infty$，则趋于 $2$。最后一种情形仍有 $s/H=d\to0$，故误差趋于零。在 $s\to0$ 时，对同一计数积分 $u^2$ 并展开余弦，得 $D_H(d)=s^2[1/3+2/(9L_H)+O(H^{-1}+s^2)]$。在上面的有理原生族中，$d\sim8gK/n^2$。因此取 $H/n^2\to\tau>0$ 时，$D_H(d)\to2-2\operatorname{sinc}(8gK\tau)$。
+
+这里的主项来自时延趋零时的零点计数。[素数幂时延的失谐计算](#square-ou-native-prime-detuning)给出了频率窗以非零素数幂时延为中心时的修正项。
+
+对不等长的两段弧，交换取极限的次序会改变结果。在 $H$ 固定时先收缩两段弧，所得极限为零。对每组固定的不等长弧先令 $H\to\infty$，由书中经典临界线定理与固定频率的 Landau 估计得到 $2$，再收缩弧时仍为 $2$。取 $H=300$、$s=\pi$ 作有限高度核验，用 $128$ 位区间计算其中 $138$ 个正零点的贡献，得到 $2.39940<D_H(\pi/H)<2.39941$。[固定频率的 Landau 估计](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) · [冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
 ### 接缝信号中的素数项能分辨多小的增益偏移？ {#square-ou-native-prime-detuning}
 
 固定[相隔 $v=\log13$ 的两个原生接缝](#square-ou-native-prime-thirteen)。设实际增益等概率地取 $1+s/(Hv)$ 或 $1-s/(Hv)$，与抽取的纵坐标独立。当 $H>|s|/v$ 时两种增益都为正。两种设置下相位差的余弦取平均，便得到 $\cos(v\gamma)\cos(s\gamma/H)$。这里 $s$ 可调，频率偏移 $s/H$ 对应相对增益偏移 $s/(Hv)$。

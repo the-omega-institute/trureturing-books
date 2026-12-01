@@ -243,6 +243,24 @@ p_n=(A_vA_u,B_vA_u,A_vB_u,B_vB_u).
 $$
 This is a rational unit spinor satisfying $wz=xy$. Conjugation by $i$ reverses the last two coordinates, giving overlap $A_u^2-B_u^2=\cos(4\arctan u)$. Conjugation by $j$ gives $\cos(4\arctan v)$. The two orders have the same endpoint, with right corners and leg angles $\ell_n=4\arctan u$ and $h_n=4\arctan v$ in opposite orders. As $n$ grows, $h_n/\ell_n\to0$ and $g_n\ell_n^2\to 2\log Q/K$. Taking $Q=2$ reaches the limiting coefficient in the preceding bound. This construction fixes the gate words and recalibrates the gain for each preparation.
 
+### How high must the zero catalogue reach at fixed gain? {#square-ou-fixed-gain-zero-height}
+
+`MODEL` Hold $g,K>0$ fixed for the two native routes above. In each comparison use the same positive zero ordinate $\gamma$, drawn uniformly among the $N(H)$ occurrences through $H$, with multiplicity. Set $d=gK\log(\cos h/\cos\ell)$ and $s=Hd$. The terminal clocks agree. At the junction the mean squared distance between the two unit complex phases is $D_H(d)=2-2\mathbb E_H\cos(d\gamma)$.
+
+`ARGUED` Write $L_H=\log(H/(2\pi))-1$, $\operatorname{sinc}(s)=\sin(s)/s$ and $\operatorname{Si}(s)=\int_0^s\operatorname{sinc}(v)\,dv$. Both $\operatorname{sinc}(s)$ and $\operatorname{Si}(s)/s$ extend to $1$ at zero. As $H\to\infty$ the following error bound holds uniformly for real $s$.
+$$
+\mathbb E_H\cos(s\gamma/H)=\operatorname{sinc}(s)+
+\frac{\operatorname{sinc}(s)-\operatorname{Si}(s)/s}{L_H}
++O\!\left(\frac{1+|s|}{H}\right).
+$$
+In the Riemann–von Mangoldt count, subtract $x(\log(x/(2\pi))-1)/(2\pi)$, extended by zero at $x=0$. The remainder is $O(\log(2+x))$. Integration by parts against $\cos(sx/H)$ costs $O((1+|s|)\log(2+H))$ in the unnormalized sum. With $u=x/H$, the smooth integral uses $\int_0^1\cos(su)\log u\,du=-\operatorname{Si}(s)/s$. Dividing by $N(H)=HL_H/(2\pi)+O(\log H)$ gives the expansion. [Zero-count discrepancy](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+As $H\to\infty$ and $\ell\to0$, the junction distance squared tends to $0$ if $Hd\to0$, to $2-2\operatorname{sinc}(c)$ if $Hd\to c\in(0,\infty)$, and to $2$ if $Hd\to\infty$. In the last regime $s/H=d\to0$, so the error still vanishes. For $s\to0$, integrating $u^2$ against the same count and expanding the cosine yields $D_H(d)=s^2[1/3+2/(9L_H)+O(H^{-1}+s^2)]$. In the rational native family above, $d\sim8gK/n^2$. Hence a cutoff with $H/n^2\to\tau>0$ gives $D_H(d)\to2-2\operatorname{sinc}(8gK\tau)$.
+
+Here the main sinc profile comes from the zero count at a lag approaching zero. The nearby [prime-power detuning calculation](#square-ou-native-prime-detuning) instead centers the frequency window at a nonzero prime-power lag.
+
+The order of the two limits matters for unequal legs. Shrinking them at fixed $H$ first gives zero. At each fixed unequal pair, taking $H\to\infty$ first gives $2$ by the fixed-frequency Landau estimate on the book's classical critical line, and the subsequent shrinking limit is still $2$. For a finite-height check, at $H=300$ and $s=\pi$, the $138$ positive ordinates give $2.39940<D_H(\pi/H)<2.39941$ by $128$-bit interval evaluation. [Fixed-frequency Landau estimate](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) · [Frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
 ### How much gain detuning resolves the prime in the junction signal? {#square-ou-native-prime-detuning}
 
 Keep the [two native junctions separated by $v=\log13$](#square-ou-native-prime-thirteen). Suppose the actual gain is equally likely to be $1+s/(Hv)$ or $1-s/(Hv)$, independently of the selected ordinate. Both gains are positive for $H>|s|/v$. Their average converts the cosine of the spectral phase difference into $\cos(v\gamma)\cos(s\gamma/H)$. Here $s$ is adjustable, and a frequency shift of $s/H$ corresponds to a relative gain shift of $s/(Hv)$.
