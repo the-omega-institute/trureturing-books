@@ -191,3 +191,91 @@ $$
 \ \ge\ \frac{2|w e_2|}{sN}.
 $$
 In this model, a prescribed tolerance $\eta$ on the direct axis reading requires $N\ge 2|w e_2|/(s\eta)$ even for a word satisfying the long wall exactly.
+
+### Deciding exact preparation on a rational axial circle {#ou-body-intrinsic-tip-exact-axis-circle}
+
+Let $H$ be the Hurwitz unit group and $\mathcal H$ its integral order. For each of the six signed coordinate units $\eta$, set $g_\eta=(3+4\eta)/5$. The two-sided extension of the native letters contains every pair of Hurwitz units and every pair $(g_\eta,g_\zeta)$, obtained by independently conjugating both factors of the added connector. Put $L=\langle H,g_\eta\rangle$. [Pure-factor construction for the bilateral alphabet](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
+In the split algebra modulo five take $i=\operatorname{diag}(2,-2)$ and $j=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. These matrices with $1$ and $ij$ span the matrix algebra. Each numerator $3+4\eta$ is rank one and idempotent modulo five. The product of two such numerators is zero precisely for opposite $\eta$. For a repeated direction idempotence gives a nonzero product. For distinct coordinate axes the real coefficient is $9\bmod5$. A product of rank-one matrices is nonzero whenever all adjacent products are nonzero, by the one-dimensional factorizations into a column and a row. A Hurwitz unit is invertible modulo five.
+
+Move every Hurwitz factor to the right by conjugation and cancel adjacent inverse connectors. A reduced connector word of length $n$ followed by a Hurwitz unit has denominator exponent exactly $n$ at five by the rank-one calculation. If a spinor had two different reduced connector words, their quotient would reduce to a nonempty word lying in $H$, whose five exponent is zero. The matching connector word then determines a unique trailing unit. The parity map $\pi:L\to\mathbb Z/2$ counts connectors modulo two.
+
+Every bilateral word has $\pi(a)=\pi(b)$ in its two factors. Conversely any two connectors can be composed as a pure factor via $(g_\eta,g_i)(g_\zeta,g_i^{-1})=(g_\eta g_\zeta,1)$, and the reversed-side version is available. Thus every pair of the same parity occurs. The outputs $a\bar b$ from identity are precisely the spinors in $L$ of even parity. If the reduced length is $n=2m$, split its connector word into its first $m$ letters $a$ and last $m$ letters $b$, followed by a Hurwitz unit $u$. Apply the pair $(a,\overline{bu})$ with corresponding signed-axis factors in parallel. It prepares the target with exactly $m$ added bilateral connectors. This count is optimal because one added bilateral connector can increase the denominator exponent of the output by at most two.
+
+This normal form can be recovered from any rational unit candidate. Its least common denominator $N$ must divide $2\cdot 5^n$, where $n=v_5(N)$. At $n>0$ use $p=Nq$ and test the six conditions $(3-4\eta)p\equiv0\pmod{25}$. A successful test is equivalent to reducing the denominator exponent by one through left multiplication by $g_\eta^{-1}$. There is at most one success because the six rank-one kernels modulo five are different. Their different lines follow from the same two-factor calculation for $(3-4\eta)(3+4\zeta)$. Repeat until the exponent is zero and check the residual Hurwitz unit. A recovered word with even initial exponent gives the optimal bilateral connector count. A failed step excludes exact preparation in this alphabet.
+
+For a long-wall axial circle with rational slope $r/s$, put $D=2s^2+r^2$ and use the fixed imaginary direction $v=(s,r,-s)$. When five is inert or ramified in the quadratic field $F=\mathbb Q(v)$, the finite denominator argument above applies. To handle the split case, use the larger formal alphabet $\pi_\eta/\sqrt5$ with $\pi_\eta=2+\eta$. The squared norm of $\pi_\eta$ is five. Its matrix modulo five has rank one. The six images are different because $(2-\eta)(2+\zeta)$ has nonzero real coefficient $4+\eta\cdot\zeta$ modulo five when $\eta\ne\zeta$, and the product for equal directions is exactly five. For a quaternion $p\in\mathcal H$ of squared norm $5^n$ with $n>0$ and nonzero reduction modulo five, the image line of its rank-one reduction determines a unique $\eta$ for which $p'=(2-\eta)p/5\in\mathcal H$. The squared norm drops by a factor of five. The quotient still has nonzero reduction because $p=(2+\eta)p'$. Iteration recovers a reduced word in these factors followed by a unique Hurwitz unit.
+
+Multiplying a unit of $\mathcal H[1/5]$ by its minimal $5^n$ gives such a numerator of squared norm $5^{2n}$. Thus its larger normalized word has length $2n$. In this alphabet the $g_\eta$ are squares of the letters. Membership of a rational unit in $L$ is equivalent to all maximal runs of a repeated signed-axis letter in its larger reduced word having even length. For one direction this follows by grouping adjacent letter pairs. For the other direction, even runs are preserved in reduced products of squared-letter words. The split quadratic field provides a single unit to test for existence of a nontrivial attainable circle rotation.
+
+Choose a prime ideal $\mathfrak p$ above five and a positive power $\mathfrak p^h=(\alpha)$ using finiteness of the ideal class group. Then $\alpha/\bar\alpha$ has norm one and infinite order. Its reduction in the finite unit group modulo the part of the order conductor coprime to five has finite order. The corresponding power lies in $(F\cap\mathcal H)[1/5]$, since multiplication by a power of five is invertible there. Call the resulting unit $q_0$. Every norm-one unit in $(F\cap\mathcal H)[1/5]$ is a unit at all primes outside five, since it and its inverse satisfy the monic equation $T^2-2\operatorname{Re}(q)T+1=0$ over $\mathbb Z[1/5]$. At a single prime above five in the inert or ramified case, conjugation fixes the prime, so norm one gives zero valuation there. Only the finite unit group of the imaginary quadratic field is available in that case. At the two split primes the valuations are opposite, with finite kernel. Consequently each infinite-order point of the circle in this localized order has a power in common with $q_0$.
+
+In the larger normal form the projection to the trailing Hurwitz unit is a homomorphism, since the native conjugations permute signed axes. Raise $q_0$ to its $24$th power to clear that unit. Let the resulting free word be $w=a u a^{-1}$ with $u$ cyclically reduced. If $u$ has several axis runs, the two exterior merges and each interior $u$-to-$u$ seam have the same form for all powers $w^k$ with $k\ge2$. If $u$ consists of a single signed axis, the reduced exterior word has no seam merge and only the central run length is multiplied by $k$. Therefore if any positive power has all runs even, either $w$ or $w^2$ has all runs even. Testing these two words and then squaring a successful result to obtain even bilateral parity decides whether the circle admits non-torsion preparations. A successful word yields powers dense in that fixed circle. In the obstructed split example $r/s=2$, the norm equation admits the unit $(1,2,4,-2)/5$, yet the first connector test already excludes its entire non-torsion circle. Indeed $5\nmid D$, so the imaginary integer coefficient of $v$ is a unit modulo five in every primitive lift of positive five exponent. Its components perpendicular to $\eta$ after multiplication by $3-4\eta$ must vanish modulo $25$. For $\eta=\pm j$ this requires $s\equiv0\pmod{25}$. For $\eta=\pm i,\pm k$ it requires $r\equiv7s$ or $18s\pmod{25}$. The stated slope meets none of these conditions.
+
+The exact replay checks the norm-five reduction, ordinary connector reduction, optimal bilateral splitting and the finite power test on explicit samples. Run from the repository root.
+
+```sh
+python3 books/omega-unification/replay/two-sided-connector-normal-form.py
+```
+
+### Physical routes realize both arithmetic outcomes at one ordinate {#ou-body-intrinsic-tip-physical-axis-slopes}
+
+Use the direct relative projection $\chi_{\mathrm{rel}}=e\cdot V$ in the two-report comparison. Each of the two closed transport loops based at the initial endpoint is $I+O(\epsilon^2)$. The bilinear product term therefore changes the paired reading by $O(\epsilon^4)$, including one weighted latitude derivative or one shape derivative. In the normalized chart these changes are $O(\epsilon)$ and $O(\epsilon\log\gamma)$. The local existence and uniqueness of the simultaneous zero, its sharp error estimates and the logarithmic law for $Y-M$ consequently hold with $\chi_{\mathrm{rel}}$ as well. The new zero satisfies $e\cdot V=0$ and $V_1+V_3=0$ exactly.
+
+Fix $M$ and vary $t=X/M$ in a compact interval about $1$. At a sufficiently large positive conditional ordinate $\gamma$, the two shooting maps and the invertible two-report Jacobian give an analytic branch of the local simultaneous zeros in $t$. Its axis slope is
+$$
+\theta_\gamma(t)=\frac{e_3-e_1}{e_2}
+=-\frac{Y-M}{X}+O(\epsilon).
+$$
+The second equality uses the uniformly normalized endpoint axis $(M,-X,Y)/\sqrt{X^2+M^2+Y^2}+O(\epsilon)$. As $Y-M\sim X/\log\gamma$, reciprocating the error costs $O(\epsilon(\log\gamma)^2)=o(1)$. The logarithmic expansion hence gives
+$$
+-\frac{1}{\theta_\gamma(t)}
+=\log\gamma+\log\log\gamma+f(t)+o(1),
+\qquad f(t)=\log(8\sqrt{t^2+2})-1+\frac{1}{t}.
+$$
+The estimate is uniform on the interval. The derivative $f'(1)=-2/3$ makes the slopes at two fixed nearby values of $t$ distinct for large $\gamma$. Their difference has order $(\log\gamma)^{-2}$, so the range of the physical slopes contains an interval of this width at each such ordinate.
+
+The analytic slope function is nonconstant on every open subinterval in $t$, because a real analytic function constant on an open interval is constant on its connected domain. Its image on each such subinterval contains an interval. Therefore the physical profiles realizing the rational slopes with the nonsquare obstruction are dense. The profiles with slopes of nontrivial exact gate preparations are also dense. At each of the latter profiles, powers of a non-torsion gate spinor with the same slope approximate the geometric spinor arbitrarily while satisfying both the direct axial and long-wall equations. For each profile with the nonsquare obstruction, only the identity meets both equations among the near-identity rational gate spinors.
+
+Every rational slope has a discrete preimage in the analytic interval. Thus the profiles with a nonidentity exact preparation in the near-identity region form a countable dense set. For almost every profile the slope is irrational and the identity is the only rational unit spinor with positive scalar part that satisfies both equations.
+
+The interval of physical slopes also gives examples with bounded arithmetic cost. In an interval of width of order $(\log\gamma)^{-2}$, choose $s\equiv1\pmod5$ of order $(\log\gamma)^2$ so the interval multiplied by $s$ contains an integer $r\equiv1\pmod5$. Reduction of $r/s$ retains the nonsquare condition and can only decrease $s$. For this physical profile the modulus bound on the direct axis residual of any nonidentity near-identity long-wall gate is $\Omega(1/(N(\log\gamma)^2))$. For a realizable slope in the same interval, take a real wall spinor whose slope is the interval midpoint and whose first imaginary coordinate is a small fixed positive constant. Compile it on the wall to chord error a sufficiently small multiple of the interval width. The ratio of its middle and first imaginary coordinates varies Lipschitz-continuously in this neighborhood, so the compiled slope lies in the physical interval. The wall compilation requires $O(\log\log\gamma)$ letters to exhibit a non-torsion gate spinor on such an axis circle. Conversely, the primitive lift of any prepared spinor with a slope in this interval has $0<|p_2/p_1|=O(1/\log\gamma)$. Thus $|p_1|\ge c\log\gamma$, and the uniform word-denominator bound forces $\Omega(\log\log\gamma)$ letters to exhibit a spinor with that slope.
+
+### Which signed transport coordinates survive native trace collisions? {#ou-body-native-skew-collision-spaces}
+
+Let $\ell\ne0$ be a fixed real vector in the three-coordinate register, and let $V=2w\mathbf v$ be the signed skew vector of a rotation. The least number of fixed native traces needed globally to recover $\ell\cdot V$ is two if the three absolute coordinates of $\ell$ are equal, four if exactly two are equal, and six if they are pairwise distinct. The least number for the full $V$ is six. Exactly sixteen six-reference sets attain full recovery, obtained by taking three half-unit references from each of the two sign-parity bases.
+
+For the upper bounds, a half-unit pair of opposite imaginary triples $s,-s$ gives $s\cdot V=(T_{r_s}-T_{r_{-s}})/2$. Normalize $\ell$ by $\|\ell\|_\infty$ and take a square face of the sign cube on which one coordinate attains its maximum absolute value. Every point in that face is a convex combination of at most three sign vertices. If two absolute coordinates are equal, the point lies on an edge or a diagonal and is a convex combination of two vertices. If all three absolute coordinates are equal it is a vertex. Therefore the respective two, four and six traces recover the contrast with absolute error at most $\|\ell\|_\infty\eta$ when the chosen traces have error at most $\eta$. Each sign-parity half-unit set is an orthonormal basis of the four-dimensional spinor space. Three traces determine the fourth because the four traces sum to zero. Three traces in each parity therefore give all eight and recover the full $V$.
+
+For exact lower bounds, take unit lifts $q,p$ with identical native reports. Set $u=q+p$ and $v=q-p$. Then $u\cdot v=0$, and every reference $r$ has either $u\cdot r=0$ or $v\cdot r=0$. Conversely, for any partition of the references between these two conditions, a nonzero compatible pair $u,v$ with $u\cdot v=0$ gives equal-report lifts by normalizing $u\pm v$. Their skew-vector difference is proportional to
+$$
+u_0\mathbf v+v_0\mathbf u .
+$$
+Write $U,W$ for the orthogonal complements of the two parts of a partition. The rank-one tensors $u\otimes v$ with zero pairing span the kernel of the pairing on $U\otimes W$. To see this choose bases in which the pairing has an identity block of its rank and all other entries zero. Off-diagonal basis tensors are already in the kernel, and the paired diagonal differences follow from $(e_i+e_j)\otimes(f_i-f_j)$ and the off-diagonal tensors. It follows that for each partition the collision differences span the image of this tensor kernel under the displayed linear map on tensors.
+
+The replay uses rational coordinates to sum these images over all partitions. The recoverable contrasts form the orthogonal complement of the resulting collision space. The counts of reference sets are as follows.
+
+| References | Collision rank 0 | Collision rank 1 | Collision rank 2 | Collision rank 3 |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 0 | 0 | 0 | 12 |
+| 2 | 0 | 0 | 4 | 62 |
+| 3 | 0 | 0 | 40 | 180 |
+| 4 | 0 | 6 | 182 | 307 |
+| 5 | 0 | 72 | 416 | 304 |
+| 6 | 16 | 240 | 504 | 164 |
+
+At two and three references the only nonzero recoverable spaces are the four body-diagonal rays. At four and five references the rank-one collision spaces have normals corresponding to the six coordinate equality planes $\ell_i=\pm\ell_j$ of recoverable contrasts. The rank-two collision spaces have recoverable rays only among the four body diagonals and three coordinate rays. Thus any additional contrast requires six reports. The sixteen rank-zero cases are exactly the two parity triples above.
+
+For the joint physical reports $e\cdot V$ and $V_1+V_3$, a four- or five-trace design can recover the pair globally only when $e_1=e_3$, because the only equality plane containing $(1,0,1)$ is $\ell_1=\ell_3$. On the simultaneous-zero physical branch, $e_3-e_1=(Y-M)/\sqrt{X^2+M^2+Y^2}+O(\epsilon)$ is nonzero for sufficiently large ordinates, so the pair requires six fixed native traces globally. Near identity three independent half-unit traces recover the full imaginary vector by the inverse function theorem. Two fixed traces cannot recover two independent skew contrasts there. The common fibers would force the reference span to contain the range $\operatorname{span}\{1,\ell\}$ of each corresponding rank-two quadratic form, which is impossible for independent $\ell$.
+
+With the whole native library, the exact minimax error for the contrast, at any absolute noise budget $\eta$, is
+$$
+\max_{\|v\|_2\le1,\ \|v\|_1\le\eta}\ell\cdot v .
+$$
+For two states compatible with the same noisy reports, the signed-pair differences give $\|\Delta V/2\|_1\le\eta$, while $\|\Delta V/2\|_2\le1$. The midpoint of the feasible contrast range gives the upper bound. Conversely every vector in the displayed intersection is the skew vector of a unit lift whose opposite imaginary lift has skew $-v$ at the same scalar part. The coordinate-reference traces agree and half-unit trace differences are $2s\cdot v$. Their shared midpoints have errors at most $\eta$, yielding the matching lower bound. For $0\le\eta\le1$, the value is $\|\ell\|_\infty\eta$ and the minimum-size designs above already attain it.
+
+Run the collision-space enumeration from the repository root.
+
+```sh
+python3 books/omega-unification/replay/native-skew-collision-spaces.py
+```
