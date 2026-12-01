@@ -108,7 +108,7 @@ The first-zero pieces of $K_1$ and $K_2$ use only the contractions $\alpha$ and 
 
 ## Which entropy limits separate at fixed positive coupling?
 
-Use the even square tori of O.2.2 with side length at least four sites and one qubit per site. The Hamiltonian is $H(g)=-\sum_v Z_v-g\sum_{\langle uv\rangle}X_uX_v$. Let $S_g$ be the von Neumann cut entropy of its unique ground state, using natural logarithms. The two-term weak-coupling expansion in [Appendix O.2.2](ch39-s05-s08-s02-maximal-entropy.md#sec-ch39-s05-s08-s02-maximal-entropy) gives a uniform bound on the entropy per crossing edge. With $a_g=\tfrac18 g^2\log(1/g)$ there is an $\varepsilon_g\to0$ as $g\downarrow0$ such that all these tori and cuts satisfy
+Use the even square tori of O.2.2 with side length at least four sites and one qubit per site. The Hamiltonian is $H(g)=-\sum_v Z_v-g\sum_{\langle uv\rangle}X_uX_v$. Let $S_g$ be the von Neumann cut entropy of its unique ground state, using natural logarithms. The two-term weak-coupling expansion in [Appendix O.2.2](ch39-s05-s08-s02-maximal-entropy.md#ch39-p2e-ising-weak-cut-expansion) gives a uniform bound on the entropy per crossing edge. With $a_g=\tfrac18 g^2\log(1/g)$ there is an $\varepsilon_g\to0$ as $g\downarrow0$ such that all these tori and cuts satisfy
 
 $$
 a_g(1-\varepsilon_g)m\le S_g\le a_g(1+\varepsilon_g)m.

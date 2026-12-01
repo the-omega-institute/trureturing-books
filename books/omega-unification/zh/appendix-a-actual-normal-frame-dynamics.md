@@ -38,6 +38,45 @@ $$
 
 而且共同全模式谱律在旋转等变对称 Markov 半群中刻画此刷新机制。若每个 $m\ne0$ 的非恒定 Fourier 能量为 $2m^2+\kappa\lambda$，则在全部特征函数上相等推出半群为热半群乘以 $e^{-\kappa\lambda u}I+(1-e^{-\kappa\lambda u})\Pi$。对于总质量 $M$ 的有限对称角跳测度 $\nu$，共同位移要求对全部非零 $m$ 有 $\int(1-\cos m\theta)d\nu=\kappa\lambda$，由 Fourier 唯一性得 $\nu=\kappa\lambda\,\text{Haar}+(M-\kappa\lambda)\delta_0$。非负性要求 $M\ge\kappa\lambda$，零点原子对位置无影响。仅第一模式读数也可由速率 $\kappa\lambda/2$ 的反点跳跃得到，其仅使奇模式能量移动，或由条件 Brownian 系数 $2+\kappa\lambda$ 得到，其使模式 $m$ 移动 $m^2\kappa\lambda$。这些可逆正模型有相同第一模式 RH 余弦而有不同高模式预测。
 
+## 哪些法向大圆弧仍是实际弧体的测地线？ {#ou-body-normal-geodesic-class}
+
+`ARGUED` 用弧体 Gauss 映射拉回一条正则单位法向大圆弧。其逆 Gauss 像恰在经线和腰部赤道时为内在测地线。写 $N=(\sin\lambda,\cos\lambda\,v)$、$r(\lambda)=(\sqrt2\cos\lambda-1)/2$。大圆的虚部方向留在固定平面，因此非经向弧位于一个经纬截面。法向和实际截面度量分别是 $d\lambda^2+\cos^2\lambda\,d\varphi^2$ 与 $d\lambda^2/2+r(\lambda)^2d\varphi^2$。[实际法向旋子与正则带](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+按单位法向速率参数化，记法向 Clairaut 常数为 $p=\cos^2\lambda\,\varphi'$，并令 $z=\cos\lambda$。逆像路径的实际速度平方为
+$$
+v_B^2=\frac12+\frac{p^2(1-2\sqrt2 z)}{4z^4}.
+$$
+实际 Clairaut 读数的平方为
+$$
+\left(r^2\frac{d\varphi}{d\ell_B}\right)^2
+=\frac{p^2(\sqrt2 z-1)^4}{16[z^4/2+p^2(1-2\sqrt2 z)/4]}.
+$$
+当 $p\ne0$ 且 $z$ 变化时，该表达式无法在区间上保持常数。分子对 $z$ 的三次项和二次项均非零，分母中两项均为零。恒定纬度的法向大圆位于腰部，因为其第一坐标关于法向弧长满足单位圆简谐方程。$p=0$ 时，方向固定且逆像路径是经线。经线和腰部赤道都满足实际测地线方程。
+
+若法向弧在纬度 $\lambda$ 以纬向切向出发，规定纬度增加为正，则初始实际测地曲率为
+$$
+k_g=-\frac{\sin\lambda}{2r(\lambda)^2}.
+$$
+该点的法向纬度加速度为 $-\tan\lambda$，法向速率到实际速率的换算为 $r(\lambda)/\cos\lambda$。按实际弧长计，实际测地线方程要求纬度加速度为 $2r'(\lambda)/r(\lambda)$。从换算后的加速度减去此量，再乘纬度坐标向量的长度 $1/\sqrt2$，得到所列曲率。分类和曲率针对正则度量。指定的逆 Gauss 弧仍实现精确法向旋子和法向钟比较。
+
+## 内在测地线上的等时路线 {#ou-body-intrinsic-equal-time}
+
+`ARGUED` 在弧体自身的短测地线上，可以构造实际一次与两次正交接合，保持实际弧长相等、端点相同，并满足全程法向钟乘积。在腰部附近取实际 Riemann 正规坐标，以经向为第一轴。令 $r_0=(\sqrt2-1)/2$。由经纬 Gauss 尺度，腰部的法向微分平方为 $G=\operatorname{diag}(2,r_0^{-2},r_0^{-2})$。以 $N_i$ 表示实际坐标为 $\epsilon x_i$ 的顶点的 Gauss 法向。[实际直角接合处的 Gauss 尺度](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
+
+对以 $j$ 为中心的接合，把$j$ 点两条实际测地线对数的内积和法向误差 $N_i\cdot N_k-(N_i\cdot N_j)(N_j\cdot N_k)$ 都除以 $\epsilon^2$。记两项为 $B_{ijk},G_{ijk}$。每个投影法向差及测地线对数都至少一阶消失，故两式都光滑穿过 $\epsilon=0$。其极限形式分别是 $x_i-x_j$ 与 $x_k-x_j$ 在实际腰部度量和 $G$ 下的内积。
+
+令 $x_B=0$、$x_A=u$、$x_C=v$、$x_D=v+r$。令 $B_{ABC},G_{ABC},B_{BCD},G_{BCD}$ 为零，施加两个实际和两个法向直角。再令全程端点误差为零，写作
+$$
+J=\frac{N_A\cdot N_D-(N_A\cdot N_B)(N_B\cdot N_C)(N_C\cdot N_D)}{\epsilon^2}.
+$$
+在 $J$ 中减去 $G_{ABC}+G_{BCD}$ 后，极限形式为 $u^{\mathsf T}Gr$。取 $u=(u_0,X,0)$、$v=(M,v_1,v_2)$、$r=(r_m,r_1,Y)$，其中 $M,X,Y>0$。在五个变量全为零的参考点，前两条线性化方程为 $Mu_0+Xv_1$ 和 $2Mu_0+r_0^{-2}Xv_1$。随后两条是 $-Mr_m-Yv_2$ 和 $-2Mr_m-r_0^{-2}Yv_2$。末条是 $r_0^{-2}Xr_1$。因两种 Gauss 尺度不同，两个成对方程都可逆，末条系数非零。隐函数定理给出实际顶点，足够小的 $\epsilon>0$ 时五项误差都为零。三条内在腿长除以 $\epsilon$ 后趋向 $X,M,Y$。
+
+在每个尺度固定此族的实际端点。在切平面极限中，令一次接合路线的末腿为角向向量 $q$，且 $|q|=x$。正交要求 $|q|^2=d_{\rm ang}\cdot q$，其中 $d_{\rm ang}$ 是 $x_D-x_A$ 的角向部分。长度和除以 $\epsilon$ 后趋向 $x+\sqrt{M^2+X^2+Y^2-x^2}$。取 $X=1$、$M=Y=1/10$，沿 $1/10\le x\le1/2$ 的连续纬向族。令 $G_a=r_0^{-2}$，差 $G_{AKD}-G_a B_{AKD}$ 对接合点经向坐标的导数非零，因为首腿的经向分量幅度为 $M$。$B_{AKD}$ 在纬向平面内的导数垂直于圆 $|q|^2=d_{\rm ang}\cdot q$，在所取区间处处非零。由隐函数定理，小正尺度时得到满足两种直角条件的连续精确族。其两个区间端点的极限长度和为 $(1+\sqrt{101})/10$ 和 $(5+\sqrt{77})/10$，分列 $6/5$ 两侧。由连续性得到实际精确等长解。所有弧均为强凸正则邻域内唯一的短测地线。
+
+因此两条路线的端点法向钟、以同一恒定实际速率遍历的坐标时间，以及静态乘积时空中的固有时间都相同。剩下的输运差可用实际截面曲率校准分析器。腰部的经向平面曲率为 $K_m=\sqrt2/r_0$，纬向平面曲率为 $K_a=1/r_0^2$。经 Hodge 星，作用于有向面积的曲率算子化为作用于转轴向量的正自伴算子 $L$。令分析轴沿 $L^{-1}d$ 并归一化，其中 $d=(M,-X,Y)$ 是线性化端点方向。短测地多边形沿直达测地线返回后，其输运反对称部分的首项是 $\epsilon^2L$ 作用于极限多边形的有向面积向量。它由正规坐标中线性联络的积分及腰部曲率得出。故分析器首项把面积向量与 $d$ 收缩。一次接合三角形的收缩为零。两次折线的收缩幅度为 $XMY/2$，来自独立腿方向的混合积。一次接合的信号为 $o(\epsilon^2)$，两次接合的信号幅度为 $\epsilon^2XMY/(2\|L^{-1}d\|)+o(\epsilon^2)$。
+
+该三腿族的端点法向重叠从一开始下降，其二次项严格为负。光滑展开给出小正尺度下重叠严格递减。对足够高的正零点选定 Cayley 重叠 $w_\gamma=\gamma/\sqrt{\gamma^2+1/4}$ 时，尺度为 $\gamma^{-1}$ 阶，输运分离量为 $\gamma^{-2}$ 阶。[冻结的经典 RH 陈述](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
 ## 有理法线输运与实际累积几何扩散时钟 {#ou-actual-normal-frame-diffusion}
 
 `MODEL` 取正则体边界带 $[-L,L]\times S^{d-1}$，其中 $0<L<\pi/(4\sqrt2)$、边界维数 $d=2,3$。实际度规为 $du^2+f(u)^2g_S$，$f=(\sqrt2\cos(\sqrt2u)-1)/2$。记 $m=d-1$、$p(u)=f(u)^m$。三维时有向标架可表示为环境 $F\in SO(4)$，首列 $F e_0=N(u,v)$，其余列为有向切标架。法线为 $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$，精确法线旋转在 $S=\operatorname{diag}(-1,1,1,1)$ 下满足 $C(SP,SN)=SC(P,N)S^T$。
