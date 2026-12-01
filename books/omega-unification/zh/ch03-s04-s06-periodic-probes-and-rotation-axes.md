@@ -76,6 +76,26 @@ $$
 
 这里按整数素数拍给截面端点等权。固定原生双侧门的模 $3$ 特征读数采用素数幂与 $\Lambda(p^k)=\log p$ 权重，并由经典 RH 与狄利克雷 GRH [@thm-ou-ch03-imported-rh] 控制显式公式中相应的零点项。[素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)给出该读数的推导。[原始算例](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298667721)
 
+### 谱时钟能从中途的时间标记恢复什么？ {#periodic-ou-finite-timed-markers}
+
+`MODEL` 让两条路线共用时间原点和钟速。在经过时刻 $t_j$ 时，仪器把已知复振幅 $c_j$ 计入记录。先合并同一时刻的振幅，得到有限测度 $\mu=\sum_j c_j\delta_{t_j}$。一次比较中，两条路线共用从中心泊松配备抽取的同一个有符号零点纵坐标 $\Gamma$，每个纵坐标都有正概率。具有稳定相位参考的仪器读出 $A_\mu(\Gamma)=\sum_j c_j e^{i\Gamma t_j}$，强度仪器读出 $|A_\mu(\Gamma)|^2$。两种仪器都先在共用的纵坐标上比较两条路线的读数，再对差的模平方取均值。下面所用的直达与折线路径见[直角接缝的相位输运](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-right-phase-transport)。
+
+`ARGUED` 相干通道中，读数的均方差为零当且仅当两个有限测度相同。任取不同实数时刻 $s_j$ 和复数 $b_j$。由冻结的经典 RH 输入和本节开头的朗道固定频率估计，
+$$
+\frac1{N(T)}\sum_{0<\gamma\le T}\left|\sum_j b_j e^{i\gamma s_j}\right|^2
+\longrightarrow\sum_j |b_j|^2 .
+$$
+当 $s_j\ne s_k$ 时，交叉项的相位和为 $O_{s_j-s_k}(T)$，而按重数计的正零点数 $N(T)\sim T\log T/(2\pi)$。泊松权下均方差为零要求每个零点上的两次读数都相同。将上式用于 $\mu-\nu$ 的各个原子即得结论。[谱相位的朗道估计](#periodic-ou-projective-periodic-harmonics) · [冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+在强度通道里，置 $\widetilde\mu(E)=\overline{\mu(-E)}$。强度等于 $\mu*\widetilde\mu$ 的振幅读数，它在时间差 $t_j-t_k$ 上累加系数 $c_j\overline{c_k}$。用同一证明可知，强度的均方差为零当且仅当两个自相关测度相同。若直达弧与两段正交弧有相同的端点和总时间 $T$，只在时刻 $0,T$ 添加相同标记，两通道都给出相同结果。若端点标记为正，再在两段弧的接缝 $0<s<T$ 添加正标记，它的自相关就出现正时间差 $s$。直达路线只有时间差 $0,\pm T$，故强度通道也能辨出这个已标记的接缝。对于等间隔时间网格，振幅模平方的逐对展开也有冻结的 Lean 证明。[有限信号的自相关恒等式](lean:D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq)
+
+`CERT` 更长的时间表可能具有完全相同的时间差。取 Bloom 的两组时刻，各标记振幅均为一，并将时间同时乘以任意 $\varepsilon>0$，
+$$
+\varepsilon(0,1,4,10,12,17),\qquad
+\varepsilon(0,1,8,11,13,17).
+$$
+两者的正时间差都是 $\varepsilon\{1,2,\ldots,13,16,17\}$，各出现一次。两表端点相同，绕时间中点反射也不能使两表重合。它们的强度在每个频率上一致。因为差测度恰有六个系数的模为一，对每个固定 $\varepsilon>0$，在正零点上不加权平均的振幅差模平方都趋于 $6$。取 $\varepsilon=1/7$，用 $192$ 位区间在第一个正零点处计算，两振幅的距离落在 $(2.25904,2.25906)$。对中心泊松分布，设 $t\to0$ 时 $1-\Re F(t)\sim c|t|\log(1/|t|)$。以 $d_i$ 记原表时刻 $x_i$ 上的有符号差系数，则 $\sum_i d_i=0$ 且 $-\sum_{i,j}d_i d_j|x_i-x_j|=12$。按有限个时间差展开，$\varepsilon\downarrow0$ 时的泊松加权均方差为 $12c\varepsilon\log(1/\varepsilon)(1+o(1))$。这里两张时间表展示了读数的歧义，计算只需指定六个标记时刻。[Bloom 的六点例](https://www.sciencedirect.com/science/article/pii/0097316577900139) · [泊松时钟的短时延展开](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
 ## G.4.2 从单一相位轴到任意标架旋转 {#periodic-ou-periodic-so3-extension}
 
 只比较一次与两次的读者可从[原生门字与恒速钟](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock)入手，再用[旋量球上的直角判据](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)检验具体输入。若两条腿由不同观察者选轴，可查[轴分布的输运成本](#periodic-ou-axis-law-transport)。
