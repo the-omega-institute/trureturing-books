@@ -241,6 +241,23 @@ The jump between the one-sided slopes of the ideal mean curve recovers the paire
 
 The [positive zero count](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) also controls the finite-scale ambiguity. Fix $H_0>0$ and take $hH_0<\pi$. For $0<H\le H_0$, a height $X>H$ counted as $F_h\le H$ lies within $H_0$ of some $2\pi j/h$ with integer $j\ge1$. Each interval has $O_{H_0}(\log(2+j/h))$ zeros counted with multiplicity, by subtracting the counting formula at its ends. Each paired Poisson weight per occurrence is $O(h^2/j^2)$. Summing over $j$ bounds the probability of this ambiguity by $O_{H_0}(h^2\log(1/h))$, uniformly in the scan range. The same estimate holds with strict and weak inequalities interchanged. It bounds the error in each slope after division by $k'_h(H)$, relative to the corresponding tail of $X$. These formulas concern the ensemble mean. Estimating one-sided slopes from finitely many noisy readings asks for an additional statistical model.
 
+### Can three speed settings measure the weight of an isolated zero? {#ou-corner-three-cap-test}
+
+Take the [speed scan](#ou-corner-speed-cap-scan) at fixed arc size and gain. Use the calibrated threshold coordinate $p=k_h(H)$ and set $V=k_h(F_h)$. Since $k_h$ increases on $[0,\pi/h]$, the normalized mean at this setting is $J_h(p)=\mathbb E\min(V,p)$. Choose $0<d<p$ with $p+d<k_h(\pi/h)$. Set the three physical speed caps using $H=k_h^{-1}(p-d),k_h^{-1}(p),k_h^{-1}(p+d)$ in turn. Then
+$$
+B_h(p,d)=\frac{2J_h(p)-J_h(p-d)-J_h(p+d)}d
+=\mathbb E\left(1-\frac{|V-p|}d\right)_+ .
+$$
+Indeed a single sample contributes zero outside $[p-d,p+d]$, one at $p$, and a linear function on each side. Thus three mean readings give the mass weighted by this triangular window.
+
+Suppose the height $H_*>0$ is known and the interval $(H_-,H_+)$ contains no other positive zero height, with $0<H_-<H_*<H_+$. Set $p=k_h(H_*)$ and fix $d>0$ strictly below both $H_*^4-H_-^4$ and $H_+^4-H_*^4$. For small $h$, the three thresholds then lie strictly inside that gap because $k_h(x)\to x^4$. Every occurrence at $H_*$ contributes one. All extra contributions come from folded high ordinates within $H_+$ of a positive multiple of $2\pi/h$. The [wrapped-window bound](#ou-corner-speed-cap-scan) gives
+$$
+0\le B_h(p,d)-\Pr(|\Gamma|=H_*)=O_{H_+}(h^2\log(1/h)).
+$$
+This uses the full centered Poisson preparation at fixed width.
+
+Allow an absolute error at most $\sigma$ in the mean **raw commutator scalar** at each of the three settings. The errors in $B_h$ sum in absolute value to at most $32\sigma/(u h^4d)$ after normalization. If $w_*=2\eta/[Z(\eta^2+H_*^2)]$ is known, rounding the measured contrast divided by $w_*$ returns the multiplicity whenever the sum of the alias bound and the propagated error is below $w_*/2$. With fixed $d$ this holds eventually for $\sigma=o(u h^4)$. For $h=g\alpha$ at fixed $g>0$, one has $u h^4\sim128g^4t^{10}$. To see the effect of a fixed error floor, every raw mean for $H\le H_+$ lies between $1-u h^4H_+^4/8$ and $1$. Once the width of this interval is at most $2\sigma$, its midpoint is an admissible reading for every preparation at every setting in the range. Repeating a reading can reproduce the same error under this deterministic bound.
+
 ### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` In the native right-corner order test, suppose the apparatus can multiply each loop's calibrated angle by its own known gain while preserving its axis, and can reuse the same pair of signed ordinates $(\Gamma_1,\Gamma_2)$ for both orders. Divide the mean lift deficit by the positive geometric factor from the preceding calculation. With effective angle scales $h,k$ this gives $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$, where $X_h(x)=1-\cos(hx)$. The single-channel calibrations give $D_j(h)=\mathbb E X_h(\Gamma_j)$. [Spectral order deficit](#ou-native-spectral-order-deficit) · [Order of two native right corners](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
