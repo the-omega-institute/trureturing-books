@@ -210,6 +210,56 @@ For fixed $X$, summing the address law over the $k(X)$ qualifying labels gives $
 
 Equality permits two different endpoints for infinitely many denominators. Choose $v=(t,t,t+1)/D$. Starting at $(s,D)=(1,1)$, iterate $(s,D)\mapsto(7s+12D,4s+7D)$ and put $t=(s-1)/3$. The recurrence preserves $s^2-3D^2=-2$ and $s\equiv1\pmod3$, giving $2t^2+(t+1)^2=D^2$. Set $u=(1+i+j+k)/2$. On the first beat the rotor labels $(u_{\alpha_1},u_{\beta_1})=(u,u)$ give $u\bar u=1$. The labels $(u,\bar u)$ give $uu=u^2$, which sends $(i,j,k)$ to $(k,i,j)$. Their readings are $1$ and $1-1/D^2$. The midpoint is compatible with either state. For example, $v=(6,6,7)/11$ gives $1$ and $120/121$. [Gate replay and error boundary](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7295939024)
 
+### Return of a word and identification of its endpoint {#ou-native-gate-endpoint-observation}
+
+`ARGUED` Choose a word of length $d$ under the Haar law of the six prime phases. Each complete word has probability $64^{-d}$. Starting from $g=h=1$, its successive gates multiply the left and right factors on the left by their respective trigrams from $\{(1\pm i\pm j\pm k)/2\}$. The accumulated factors $g,h$ are independent walks on the 24 Hurwitz units. Their signed pair sends an input quaternion to $F(x)=gx\bar h$. `NUM` Exact rational convolution gives positive mass to all 576 signed pairs at depth three. For $d\ge1$ the probability of a particular pair is $p_d(2\Re g)p_d(2\Re h)$, where
+
+$$
+ p_d(r)=\frac1{24}+b_r(-1/2)^d+c_r(1/2)^d+e_r(-1/4)^d .
+$$
+
+| $r$ | Number of units | $b_r$ | $c_r$ | $e_r$ |
+|---:|---:|---:|---:|---:|
+| $-2$ | 1 | $1/12$ | $-1/6$ | $-1/3$ |
+| $-1$ | 8 | $-1/24$ | $-1/12$ | $1/12$ |
+| $0$ | 6 | $1/12$ | $0$ | $0$ |
+| $1$ | 8 | $-1/24$ | $1/12$ | $-1/12$ |
+| $2$ | 1 | $1/12$ | $1/6$ | $1/3$ |
+
+`ARGUED` The probability of returning at step $d$ to the signed identity pair is $p_d(2)^2$. For the identity linear transformation it is $p_d(2)^2+p_d(-2)^2$. Indeed, evaluating $F$ at $1$ gives $g=h$, and identity at every input forces $g$ to lie in the centre $\{1,-1\}$. For identity on unoriented quaternion rays the probability is $(p_d(2)+p_d(-2))^2$. An orthogonal map preserving every line is a scalar sign. The twelve native rays already distinguish all 144 induced ray maps, as the response-matrix certificate below verifies. These probabilities count return at the specified step, including words that returned earlier.
+
+`NUM` With $s=2^{-d}$, at depths $d\ge3$ the total-variation distances from uniform on the 288 linear maps and on the 144 ray maps are both $\frac89s-(-1)^d\frac49s^2$. For the 576 signed pairs the distance is $\frac{209}{144}s+\frac{71}{144}s^2-\frac{23}{18}s^3+\frac13s^4$ at even depths $d\ge4$, and $\frac{209}{144}s-\frac{35}{144}s^2-\frac{29}{18}s^3-\frac13s^4$ at odd depths $d\ge5$. To obtain the table, let $P$ be convolution by the uniform measure on the eight trigrams and $\mu_1$ the one-step law. Exact rational convolution on the 24 units gives $(P-I)(P+I/2)(P-I/2)(P+I/4)\mu_1=0$. Projecting onto these four distinct roots gives the displayed coefficients (`ARGUED`). Summing pair probabilities over central signs gives the two visible distributions. For each parity the deviation of an orbit mass from its uniform value is a polynomial of degree at most four in $s$. Exact rational checks show that its Bernstein coefficients have one weak sign on $[0,1/16]$ for even depths or $[0,1/32]$ for odd depths. Summing the resulting absolute deviations and dividing by two gives the formula for those depths. At depth three, direct convolution gives $17/144$ for both the linear and ray maps and $6481/36864$ for the signed pairs. [Exact convolution, sign orbits and Bernstein coefficients](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298808639)
+
+`ARGUED` Under Chapter 3's sharp-cutoff sampling law, draw one ordinate $\gamma$ of a nontrivial zeta zero with $0<\gamma\le T$, giving equal weight to each occurrence counted with analytic multiplicity. Use this same $\gamma$ to form the six prime phases and successively double those phases to obtain the word. For a sufficiently large fixed $C$ and $\log T\ge C2^d$, Chapter 3 gives relative error $O(2^d/\log T)$ from the Haar probability, uniformly in the word and depth, using the frozen RH theorem as its critical-line input. Summing over all words with endpoint in any nonempty attainable set gives the same relative error for its probability. The resulting endpoint law is within $O(2^d/\log T)$ in total variation of the Haar endpoint law. Taking $d=\lfloor\tfrac12\log_2\log T\rfloor$ gives distance $O((\log T)^{-1/2})$ from uniform under each of the three endpoint conventions. [@thm-ou-ch03-imported-rh] · [Individual word frequencies under the sharp cutoff](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+`ARGUED` The origin-free arc equivalence of §15.5.2 also tests successive applications of the same word. Sample one word under the Haar law with endpoint $F(x)=gx\bar h$ and apply this entire word twice at a fixed native input ray $x$. The squared normalized dot product gives equal fidelities for the arcs $(x,F(x))$ and $(F(x),F^2(x))$ because $F$ is an isometry. The heap condition $(a,b)\sim_\Omega(c,d)$ means $ab^{-1}d=c$ in the ray group, equivalently $ba^{-1}=dc^{-1}$. Set $E_x=F(x)x^{-1}=g(xhx^{-1})^{-1}$. Then $E_{F(x)}=gE_xg^{-1}$. Thus all successive increments agree exactly when $g$ commutes with $xhx^{-1}$ in $A_4$, or equivalently when $h$ commutes with $x^{-1}gx$. At a fixed input, exactly 16 of the 64 single gates satisfy this condition (`NUM`, direct enumeration). Each left letter allows either of the two right letters about the conjugated body diagonal. At depth $d\ge1$ put $z=(-1/2)^d$. The one-sided mass on the Klein four subgroup is $u=(1+2z)/3$ from its quotient of order three, and the identity has mass $e=u/4$ by the table. The remaining order-three mass is shared equally among four diagonal lines. Conjugation by $x$ preserves this law. Counting commuting pairs with an identity, two nonidentity involutions, or order-three elements on the same diagonal gives the Haar probability of equal directed increments,
+
+$$
+ 2e-e^2+(u-e)^2+(1-u)^2/4=\frac{1+(-1/2)^d+4^{-d}}3 .
+$$
+
+Under the Haar law this gives $1/4$ for one gate and $7/16$ for a two-gate word repeated in the same order. Under the sharp-cutoff zero law in the stated range, summing the individual-word estimate gives the displayed Haar probability multiplied by $1+O(2^d/\log T)$. [Exact counts by direct heap comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298965409)
+
+OmegaMath defines rational ray equivalence by requiring two nonzero integer representatives to have a common nonzero integer multiple, with either sign allowed for the two scale factors. `ARGUED` Among normalized native units this identifies precisely the two antipodes. [Definition of rational ray equivalence](https://github.com/the-omega-institute/omegamath/blob/7c27e57f7671c6739b42c5c0b6639f9dd3108f50/src/OmegaMath/Ternion/Heap/Core.lean#L24-L29)
+
+How many preparations identify the action of one fixed unknown word? For the table, take $d\ge2$ and allow any of the twelve unit Hurwitz rays $x$ on each trial, with exact readings of the same endpoint throughout. At depth two each side reaches every signed unit except $-1$, whose ray is represented by $1$. Multiplication by a fixed trigram permutes the rays, so the two independent sides give all 144 ray maps at every depth $d\ge2$. At depth one there are 64 ray maps. A Hopf detector with fixed imaginary unit $u$ reads the vector $F(x)u\overline{F(x)}$ or its unoriented line. Its visible map assigns the reading to each native input. The table gives the visible-map counts and the least worst-case number of preparations to recover the whole map (`NUM`, exact response-matrix enumeration). Later inputs may depend on previous replies.
+
+| Reading | Visible maps | Fewest preparations |
+|---|---:|---:|
+| Output quaternion ray | 144 | 3 |
+| Hopf vector on a coordinate axis | 72 | 5 |
+| Hopf line on a coordinate axis | 3 | 1 |
+| Hopf vector or line on a body diagonal | 48 | 3 |
+| Hopf vector on any other axis | 144 | 3 |
+| Hopf line in a coordinate plane, away from its coordinate axes | 72 | 5 |
+| Hopf line with all coordinates nonzero, away from the body diagonals | 144 | 3 |
+
+`ARGUED` On imaginary quaternions the twelve native conjugations form the tetrahedral rotation group $A_4$. The output is $\operatorname{Ad}(g)\operatorname{Ad}(x)\operatorname{Ad}(h)^{-1}u$. Two readouts coincide precisely when the corresponding relative rotation stabilizes the measured vector or line. A coordinate vector has stabilizer of order two and its line has the normal Klein four subgroup. The quotient of order three acts regularly on those three lines, so one input determines the entire map. A body diagonal has stabilizer of order three for either readout. Each axial half-turn fixes its axis and negates its perpendicular plane. The rotations of order three fix only their body diagonals and have no negative real eigenvalue. These possibilities exhaust the detector directions.
+
+`ARGUED` For each stabilizer, tabulate the twelve replies for every pair of native rays $(g,h)$ and identify identical rows. A set of candidate rows can be distinguished in zero further trials precisely when its size is at most one. It can be distinguished within $k$ trials precisely when some input partitions it by reply into sets all distinguishable within $k-1$ trials. `NUM` Evaluating this recursion on the exact response matrices gives the lower bounds in the table. In doubled quaternion coordinates the fixed preparations $(1,1,1,-1),(1,1,1,1),(2,0,0,0)$ attain every three-input bound. Adding $(1,1,-1,-1),(1,1,-1,1)$ attains both five-input bounds. Each of the twelve native preparations works for the one-input case. [Exact response matrices, optimal fixed inputs and adaptive lower bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298888291)
+
+`ARGUED` Under a uniform prior on the 144 ray maps the visible maps are uniform, since all their fibres for a given detector have the same size. For the sharp-cutoff zero law their probabilities are sums over the corresponding endpoint fibres.
+
 ::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" preset="hexagram-mod4-gates-and-red-lines" height="540"}
 **Exact `8 + 24 + 32 = 64` Mod-4 Divisibility Split of the 64 Bilateral Hexagram Rotor Gates (`hexagram-mod4-gates-and-red-lines`).** Inside the rotation-vector ball, the central cyan bead marks the identity landing `1 · κ = 1` (`8` pure $d_H = 0$ gates), the six violet axial poles mark `i, j, k · κ = 0` (`24` double-flip $d_H = 2$ solid violet `PASS` arrows, with the default still showing `Qian · Zhen` at `(0, 0, 0, 1) ∈ ℤ⁴`), and the inner magenta cube and shell mark `(±½, ±½, ±½, ±½) · κ = 1/4` (where dragging the amber current-gate handle or bottom rail across the `32` odd-flip gates switches to dashed magenta `BLOCKED` arrows and rings; anchored by [@thm-ou-ch15-omega-axiom-free-anchors] and [@thm-ou-ch15-rh-bridge-robin-wilson-anchors]).
 :::

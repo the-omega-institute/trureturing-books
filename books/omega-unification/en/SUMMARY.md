@@ -75,6 +75,7 @@
 - [Appendix G Spinor Parallel Transport, Hopf-Fiber Geometric Phase, and Relativistic Proper-Time Kinematics](appendix-g.md)
   - [G.1 Endpoints and Hopf Observations of Isotropic Arc Pairs](ch03-s04-s01-isotropic-arc-pair-observations.md)
   - [G.2 Geometry and Timing of Four-Leg Orthogonal Routes](ch03-s04-s02-four-leg-orthogonal-routes.md)
+    - [G.2.1 Gain ratios of two first-click detectors](ch03-s04-s17-paired-first-click-detectors.md)
   - [G.3 Native Directions and Loop Calibration](ch03-s04-s03-native-directions-and-loop-calibration.md)
   - [G.4 Periodic Probes and Rotation Axes](ch03-s04-s06-periodic-probes-and-rotation-axes.md)
   - [G.5 Clocked Rectangles and Observer Readouts](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)

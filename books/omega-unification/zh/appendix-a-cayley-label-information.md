@@ -295,6 +295,18 @@ $$
 
 若三个设置各自的**原始交换子标量均值**绝对误差至多为 $\sigma$，经归一化后 $B_h$ 的误差至多为 $32\sigma/(u h^4d)$。设单重的配对权重 $w_*=2\eta/[Z(\eta^2+H_*^2)]$ 已知。只要混叠上界与上述传播误差之和小于 $w_*/2$，将测得的 $B_h$ 除以 $w_*$ 再取最近整数，就得到重数。固定 $d$ 且 $\sigma=o(u h^4)$ 时，小弧极限中终将满足这个条件。固定 $g>0$ 并取 $h=g\alpha$ 时，有 $u h^4\sim128g^4t^{10}$。还可以直接看固定误差对辨识的限制。$H\le H_+$ 时，任一制备的原始均值都落在 $1-u h^4H_+^4/8$ 与 $1$ 之间。一旦区间宽度至多为 $2\sigma$，其中点就是各制备在整个扫描范围内都允许的读数。确定性误差界允许重复观测每次都出现同一偏差。
 
+### 用素数幂预测定长自旋子端点的三尺度响应 {#ou-shell-prime-power-ratio}
+
+**`MODEL`** 以概率 $w_n=\gamma_n^{-2}/S_2$ 选取正零点高度 $\gamma_n$，按重数计，且 $S_2=\sum_n\gamma_n^{-2}$。尺度 $a>0$ 给定弧长 $r=\arctan(a/\gamma_n)$。在单位圆球面 $S^3$ 上由同一中心沿三个独立各向同性切方向走此精确弧长，得到参考分布下的三个端点 $q_i$。在每个固定半径取 $P_i=q_iq_i^\top$、$A_i=P_i-E P_i$ 与 $F=\operatorname{tr}(A_1A_2A_3)$，按条件密度 $1\pm cF/\|F\|_\infty$ 制备，并在所有尺度共用强度 $0<c<1$。对任一端点积分都保持其余两点的参考边缘。对同次试验的三个端点，观测三边乘积 $B=(q_1\cdot q_2)(q_2\cdot q_3)(q_3\cdot q_1)$。若三边符号比较给定端点后条件独立，且取正的概率为 $(1+q_i\cdot q_j)/2$，则三个符号乘积的条件均值也是 $B$。 [定长壳的响应](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312898737)
+
+**`ARGUED`** 记两种制备的 $B$ 总体均值差为 $\Delta_a$。固定壳半径后，均值差除以 $2c$ 等于 $g(s)=s^2[(1-s)^2+7s^2/225]/(9-8s)$，其中 $s=\sin^2r=a^2/(\gamma_n^2+a^2)$。由引入的 RH 定理 [@thm-ou-ch03-imported-rh] 及中心化的 ξ 乘积，有 $R(z)=\sum_n(\gamma_n^2+z)^{-1}=\xi^{\prime}(1/2+\sqrt z)/(2\sqrt z\,\xi(1/2+\sqrt z))$。取 $z=a^2$，对谱均值 $\sum_n w_n g(s)$ 作部分分式分解得到
+
+$$
+\frac{S_2\Delta_a}{2c}=\frac{7S_2}{225}+\frac{443}{14400}R(z)-\frac{43z}{1800}R^{\prime}(z)+\frac{29z^2}{450}R^{\prime\prime}(z)-\frac{99}{1600}R(z/9).
+$$
+
+**`CERT`** 对 $a=6,9,12$，计算对数导数所用的最小实部为 $5/2$。三尺度的差分比消去 $c$ 和公共全谱归一。枚举 $p^k\le50{,}000$，加入实 Gamma 因子，对 $j=0,1,2$ 阶 Taylor 系数的余项以 $\int_{50{,}000}^{\infty}(\log t)^{j+1}t^{-\sigma}\,dt/j!$ 控制，得到 $1.227<(\Delta_{12}-\Delta_9)/(\Delta_9-\Delta_6)<1.229$。直接用区间算术求 ξ 导数给出 $[1.227798413688,1.227798413690]$。预测以给定的零点高度到弧长的标定及跨尺度共用制备强度为前提。 [素数幂计算与区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/dcab780a0936f000fbae56a7b45ecb3a59210c07/experiments/ch39-omega-research/replay/ch39-shell-prime-readout.md)
+
 ### 只读一位的换序探测器需要多长观测时间？ {#ou-corner-speed-cap-clicks}
 
 `MODEL` 对[三个已标定的限速设置](#ou-corner-three-cap-test)各作 $n$ 次独立比较。每次比较抽取一个有符号纵坐标，在两种顺序中共用。给定交换子标量 $W_c$，二值探测器以 $(1-W_c)/2$ 的概率响应。报告的比特再以已知概率 $0\le\beta=\beta_h\le\beta_*<1/2$ 独立翻转。这给出了探测及其噪声的具体模型。每次比较占用 $16\tau$ 的执行器时间。
