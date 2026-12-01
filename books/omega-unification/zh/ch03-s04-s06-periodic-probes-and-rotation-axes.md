@@ -60,6 +60,22 @@ $$
 
 `ARGUED` 将该路径重复 $m$ 次。若整个实验保持纵标，只在每条腿上重新舍入，则当 $x\to0$ 且 $mx^2\to\lambda>0$ 时，由有界收敛可知平均可见度趋于 $\mathbb E e^{-\lambda r(1-r)}$。若每条腿上都独立重抽纵标与舍入随机数，则可见度为 $|H(x)|^{2m}$。在全谱中心泊松制备中，每对往返的损失渐近为 $A_{\rm P}\kappa |x|\log(1/|x|)$，因此这种可见度在上述二次尺度上趋于零。在更细的尺度 $m|x|\log(1/|x|)\to\lambda$ 下，后者趋于 $e^{-A_{\rm P}\kappa\lambda}$，而只重抽舍入的协议趋于一。每种情形中几何路径都精确闭合。这些不同读数检验接缝两侧实际保留了哪一种随机选择。
 
+`ARGUED` 固定观察截面的法向量 $m=(0,1,2)$，在单位球的大圆 $C=\{v:\|v\|=1,\ m\cdot v=0\}$ 上从 $e_1=(1,0,0)$ 出发。给定有理数 $t,h$，满足 $t^4+5h^2=1$ 和 $0<|t|<1$，令每拍端点更新为 $w=R(v)=t^2v+h(m\times v)$。截面上的转角 $\theta$ 满足 $\cos\theta=t^2$、$\sin\theta=\sqrt5h$。实际步进是绕有理单位轴 $a=[t(v+w)+v\times w]/(1+t^2)$ 的正向 $90^\circ$ 转动。由 $v\cdot w=t^2$ 得 $\|a\|=1$、$a\cdot v=t$，代入四分之一转公式得 $a\times v+ta=w$。每拍按当前端点重算轴，拍间轨迹可以离开截面。[单步构造](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298342225)
+
+先固定这个转角，再让观测窗增长。若 $e^{i\theta}$ 是单位根，则 $2t^2$ 是介于 $0$ 与 $2$ 之间的有理代数整数，只能等于 $1$，与 $t$ 有理矛盾。故 $\theta/(2\pi)$ 无理，Vinogradov 的素数等分布定理给出 $p\theta/(2\pi)$ 模 $1$ 等分布。因此，对任意连续函数 $f$，素数拍 $R^p(e_1)$ 上的等权平均趋于 $f$ 对 $C$ 上归一化弧长的积分。这一步是无条件的。[Vinogradov，第 XI 章的定性定理](https://books.google.com/books?id=VT0sA-gE6f4C) · [定量区间计数，R. C. Vaughan，*On the distribution of αp modulo 1*（1977），推论 2.2，第 136 页](https://personal.science.psu.edu/rcv4/personal/Publications/on_the_distribution_of_p_modulo_1.pdf#page=2)
+
+若先定整数 $N\ge2$，再从同一截面的上述可达角中选一个角用于整窗，则首谐波满足
+
+$$
+\sup_{\theta}\left|\frac{1}{\pi(N)}\sum_{p\le N}e^{ip\theta}\right|=1 ,
+$$
+
+其中 $p$ 遍历素数，$\pi(N)$ 计数。三角不等式给出上界。为逼近上界，取椭圆曲线 $y^2=x^3-25x$ 上的 $P=(25/4,75/8)$。对横坐标二进赋值 $k=v_2(x)<0$ 的点，曲线方程给出 $2v_2(y)=3k$。倍点式 $(x^2+25)^2/(4y^2)$ 的赋值为 $k-2$。因此 $P$ 反复倍点的横坐标赋值一直下降，$P$ 有无限阶。在紧的实射影曲线上，从 $P$ 的互异整数倍中取收敛子列。相邻项之差趋于无穷远单位元，仿射横坐标 $x$ 趋于 $+\infty$。令 $A=x^2+10x-25$、$B=x^2-10x-25$，则 $A^4-B^4=80y^2(x^2+25)^2$，故 $t=B/A$、$h=4y(x^2+25)/A^2$ 给出 $0<t<1$ 且 $t\to1$ 的一列可达角。此时 $|e^{ip\theta}-1|\le N|e^{i\theta}-1|$ 对窗内每个素数拍成立，首谐波均值可任意接近 $1$。当 $N\ge3$ 时，素数拍 $2$ 和 $3$ 的相位不同，模长达不到 $1$。[书面证明与精确算例](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299385731)
+
+例如取 $(t,h)=(1/3,4/9)$。截面以 $e_1$ 和 $(m\times e_1)/\sqrt5$ 作正交标架，每拍的复乘子是 $(1+4\sqrt{-5})/9$。将第 $n$ 拍写成 $(a_n+b_n\sqrt{-5})/9^n$，从 $(1,0)$ 按 $(a,b)\mapsto(a-20b,4a+b)$ 更新，第 $2$、$3$ 拍的实部依次为 $-79/81$、$-239/729$。所以 $N=3$ 的首谐波实部为 $-475/729$。
+
+这里按整数素数拍给截面端点等权。固定原生双侧门的模 $3$ 特征读数采用素数幂与 $\Lambda(p^k)=\log p$ 权重，并由经典 RH 与狄利克雷 GRH [@thm-ou-ch03-imported-rh] 控制显式公式中相应的零点项。[素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)给出该读数的推导。[原始算例](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298667721)
+
 ## 3.4.1.1.6.2 从单一相位轴到任意标架旋转 {#periodic-ou-periodic-so3-extension}
 
 只比较一次与两次的读者可从[原生门字与恒速钟](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock)入手，再用[旋量球上的直角判据](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)检验具体输入。若两条腿由不同观察者选轴，可查[轴分布的输运成本](#periodic-ou-axis-law-transport)。
