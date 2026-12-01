@@ -315,6 +315,19 @@ $$
 $$
 already account for all eight rational points. Their only positive $x$ is $d$, whereas $u^2$ would be a positive rational square. Neither $2$ nor $3$ is such a square. The obstruction concerns exact lags for rational initial spinors at fixed unit gain. Changing the gain, as in the shrinking-arc construction above, changes that arithmetic condition.
 
+The exact exclusions for $Q_0=2,3$ leave a question for a finite-height experiment. Can rational preparations approach the corresponding prime reading while the gain stays at one? Take the rational circle slope $X=3/4$ and set $Y_*=(Q_0-1)/[X(Q_0+1)]$, which gives $4/9$ and $2/3$ respectively. The half-angle parameter $t_*=Y_*/(1+\sqrt{1+Y_*^2})$ is $(\sqrt{97}-9)/4$ or $(\sqrt{13}-3)/2$. For its positive continued-fraction convergents $p_j/q_j=t_j$, put
+$$
+Y_j=\frac{2t_j}{1-t_j^2},\qquad r_j=\frac{1+XY_j}{1-XY_j},\qquad e_j=\log r_j-\log Q_0.
+$$
+The unit circle coordinates for $Y_j$ are rational. For sufficiently large $j$, both native legs have positive length since $Y_j\to Y_*\ne X$ and $XY_*<1$. The lag is exactly $\log r_j$. The smooth map from $t$ to log lag has bounded derivative near $t_*$, so $0<|e_j|=O(q_j^{-2})$. In particular $r_j$ lies strictly between consecutive integers for all sufficiently large $j$.
+
+Normalize the mean squared phase distance $M_j(H)$ over positive zeros through $H$ by $D_j(H)=\pi N(H)(M_j(H)-2)/H$. For each of these fixed preparations, the Landau coefficient is zero. For each fixed cutoff, the finite sum is continuous in the lag. With $W=(\log Q_0)/\sqrt{Q_0}$ this gives
+$$
+\lim_{j\to\infty}\lim_{H\to\infty}D_j(H)=0,\qquad
+\lim_{H\to\infty}\lim_{j\to\infty}D_j(H)=W .
+$$
+More quantitatively, multiply the fixed-frequency Landau sum at $Q_0$ by the phase factor $e^{ie_j u}$ using partial summation, then take the real part. This gives $D_j(H)=W\operatorname{sinc}(He_j)+O_{Q_0}((1+H|e_j|)\log(2+H)/H)$, with $\operatorname{sinc}(0)=1$. If $H,q_j\to\infty$ with $H/q_j^2\to0$, the observed normalized coefficient tends to $W$. This approximation varies only the rational initial spinor.
+
 `MODEL` What extra reading distinguishes two preparations with the same $Q$? Their junction phase difference is $e^{i\Gamma\log Q}$ on every common zero draw. Record also the absolute, calibrated endpoint time $T=-\log(ab)$.
 
 `ARGUED` In terms of the absolute circle slopes and $h=|\log(X/Y)|$, one obtains
