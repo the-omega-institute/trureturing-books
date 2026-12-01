@@ -204,6 +204,75 @@ $$
 
 On any sequence in this seed family with $\kappa\to1/2$, both $|D|/N$ and $2|ab|/N$ tend to $1/\sqrt2$. The smaller factor has absolute value at least one, so the limiting constant is optimal. The optimal $N^{-1}$ order is for this fixed word and two-coordinate family. At the intermediate state the two segment fidelities are both $a^4/N^2$, while the cosine of the angle between the two tangents at the join is $-b^2/(2a^2+b^2)$. The two-segment path thus has its own geometric readings as the endpoint comparison approaches a half-step.
 
+## The minimum nonzero transport loss on a native Pell shell {#ou-native-pell-gram-minimum}
+
+`ARGUED` Take a positive Pell solution $h^2-2t^2=1$, $h\ge3$, so $N=h^2=2t^2+1$. Consider the whole native integer-prefix orbit of $Y=(1,0,t,t)$, normalized by $h$. Compare direct and folded shortest round arcs of any ordered triple in this orbit with all raw overlaps $U,V,W$ strictly between $0$ and $N$. The [Gram transport formula](appendix-a-hopf-fiber-clocks.md#ou-s3-transport-gram-deficit) gives the loss
+
+$$
+\delta(X,Y,Z)=\frac{D}{M},\quad D=N^3+2UVW-N(U^2+V^2+W^2),\quad M=2(N+U)(N+V)(N+W).
+$$
+
+The least strictly positive loss on the shell is exactly $1/442$ at $(h,t)=(3,2)$, and $1/(2N-1)^2$ at every subsequent positive Pell solution. The latter equals the whole-arc transport loss of the sharp integer-clock triple.
+
+The native orbit has precisely the 96 signed coordinate rearrangements of $(1,0,t,t)$. At odd norm, a native integer-prefix step must be a signed permutation as established above. For a direct generation proof, addresses 1 and 26 act as the unsigned maps $(w,y,z,x)$ and $(z,w,y,x)$. They generate the twelve even permutations: their action is transitive on the four coordinate slots, and the stabilizer of the scalar slot contains the three powers of address 1. Address 35 acts as $(-z,-w,y,x)$, so composing 35 after the inverse of 26 flips the first two signs. Conjugation by the even permutations gives every two-coordinate sign flip, and these generate all even sign patterns. An even coordinate permutation suffices for any rearrangement of the two indistinguishable tail entries, and the sign on the zero slot can adjust the sign parity. This proves orbit transitivity. The 96 count follows by choosing the zero and unit-magnitude slots in $4\cdot3$ ways and the three nonzero signs in $2^3$ ways. In particular it suffices to fix the middle state $Y$ in enumerating the loss.
+
+The exact finite polynomial calculation for the whole infinite tail of this family is as follows. Use the polynomial ring $\mathbb Z[s]$ with $t=4+s$ and $s\ge0$. Enumerate the distinct signed permutations of $(1,0,4+s,4+s)$. For a polynomial $f$, let $P(f)$ mean its constant coefficient is positive and every coefficient is nonnegative, and $Z(f)$ mean every coefficient is zero. For the three raw overlaps form $D,M$ as above. The following enumeration uses ordinary polynomial arithmetic and coefficient comparisons.
+
+```text
+for X,Z in all 96 states, independently:
+    U,V,W = dot(X,Y), dot(Y,Z), dot(X,Z)
+    for a in [U,V,W]:
+        require P(a) and P(N-a),
+        or verify all coefficients of a or N-a are nonpositive and skip
+    if Z(D): skip
+    verify P(D) and P(M)
+    H = D*(2*N-1)^2 - M
+    verify every coefficient of H is nonnegative
+    if Z(H): count equality; otherwise verify H(0)>0
+```
+
+The exact counts are 990 positive-loss ordered pairs, 254 different ordered overlap tuples (57 up to permutation), six equality pairs, and minimum constant coefficient $2076096$ among the other $H$. The six pairs choose any two distinct points among $(-1,0,t,t),(0,-1,t,t),(0,1,t,t)$. Their overlap multisets are $\{N-2,N-1,N-1\}$. Thus the coefficient test proves the minimum for every real $t\ge4$ on the stated rearrangement carrier, and hence for all later Pell shells, whose next value is $t=12$. For the first shell $t=2$, the same enumeration with constant coordinates gives 874 positive-loss ordered pairs and 42 unordered overlap types. The minimum occurs in precisely 12 ordered pairs, with multiset $\{4,7,8\}$, giving $D=16$ and $M=7072$. All other positive ratios exceed $1/442$. This case and the coefficient comparisons require no floating-point approximations.
+
+`MODEL` This gives a finite-shell margin for an actual two-axis tangent detector. If two source unit probe axes have acute unoriented angle $\alpha$, write $s_\alpha=\sin(\alpha/2)$. For a relative destination rotation of angle $\phi$ and unit axis $a$, its chord on test axis $n_i$ is $2\sin(\phi/2)\sqrt{1-(a\cdot n_i)^2}$. The minimum, over all axes $a$, of the larger of the two chords is $2s_\alpha\sin(\phi/2)$, attained by a bisector. Indeed use the orthonormal directions proportional to $n_1+n_2$ and $n_1-n_2$, to bound the average of the two squared projections by $\cos^2(\alpha/2)$.
+
+Suppose the direct and folded vector reports have Euclidean error radii $e_D,e_F$, separately for each of the two axes, and the common destination frame is unknown. The broad comparison model permits arbitrary relative rotation axes, with alternative angles at least $2\arcsin\sqrt{\delta_*}$ for a prescribed positive loss margin $\delta_*$. A uniform detector exists precisely when
+
+$$
+\arcsin\min(1,e_D/s_\alpha)+\arcsin\min(1,e_F/s_\alpha)<\arcsin\sqrt{\delta_*}.
+$$
+
+In fact, intersection of one arm's two noisy records bounds the angular distance of its ideal rotations by $2\arcsin\min(1,e_X/s_\alpha)$. The triangle inequality bounds the relative angle in a collision with an equality record by the sum of the two angular radii. Conversely, in the broad model, choose both rotations around a common bisector, split the minimum relative angle between the two arms and use the midpoints of their respective probe vectors as reports. This attains a collision at or above the threshold. With orthogonal probes and equal radii, the condition is $e<\tfrac12\sqrt{1-\sqrt{1-\delta_*}}$.
+
+For the finite Pell orbit and any two distinct coordinate axes among $i,j,k$, a stronger exact chord margin follows from the same enumeration. For each triple use $J=\operatorname{Im}(\bar X Y)\times\operatorname{Im}(\bar X Z)$ and $C=N(N+U+V+W)$. The relative rotor is represented by $C+J$, so its squared norm is $P=C^2+|J|^2$ and $\delta=|J|^2/P$. The two coordinate-axis squared chords are $4(|J|^2-J_i^2)/P$. A native even signed permutation is a bilateral unit map, and under such a transformation the two body products and $J$ transform by conjugation of the right factor. That conjugation gives a signed cyclic permutation of the three imaginary coordinate axes. Address 1 itself cycles the axes. Consequently a fixed middle state and all three unordered pairs of coordinate axes suffice to find the global minimum of the larger chord for any fixed pair of distinct native coordinate axes.
+
+For $t\ge4$, again expand in $s=t-4$. In each of the 990 positive-loss triples, compute the three polynomials
+
+$$
+G_i=4(|J|^2-J_i^2)N(2N-1)-2P.
+$$
+
+For each of the 2970 pair comparisons at least one polynomial of its pair has all coefficients nonnegative. Precisely 18 comparisons have one identically zero polynomial and the other nonpositive coefficientwise. In every other pair, at least one polynomial has positive constant coefficient and all coefficients nonnegative. Constant arithmetic at $t=2$ gives the corresponding first-shell minimum. Hence the exact minimum of the maximum of the two squared chords is
+
+$$
+L_N=\begin{cases}10/1989,&N=9,\\2/[N(2N-1)],&\text{later Pell shells}.\end{cases}
+$$
+
+The six minimal-Gram pairs on the tail have $J$ with absolute coordinates $(4t^2,2t,2t)$ up to permutation. For the finite comparison with equal radius $e$, write $\psi_N=2\arcsin(\sqrt{L_N}/2)$. A collision necessarily satisfies $e\ge\sin(\psi_N/4)$. Indeed the alternative chord is at least $\sqrt{L_N}$ on one probe. Its two unit ideal directions have angle at least $\psi_N$, and the best intermediate unit direction has maximal distance at least $2\sin(\psi_N/4)$ from them. The two reports could belong to an equality record only if that distance is at most $2e$.
+
+For every later Pell shell this lower bound is attainable. Choose a minimal-Gram pair and two coordinate probes, one on its large axis component $a_i^2=1-1/N$ and the other on a small component $a_j^2=1/(2N)$. Its principal angle $\phi$ has $s=\sin(\phi/2)=1/(2N-1)$. In the common geodesic midpoint frame the two alternative rotations are by angles $\pm\phi/2$ about $a$. Write $c=\cos(\phi/2)$. Their two ideal directions on the larger-chord probe have arithmetic mean $m_j=c e_j+(1-c)(a\cdot e_j)a$. Use the normalized mean $u_j=m_j/|m_j|$ as the equality direction. It gives maximal distance $2\sin(\psi_N/4)$ from those two ideal directions. The normalization inequality $|m/|m|-v|\le2|m-v|$ for unit $v$ gives $|u_j-e_j|\le2(1-c)\le2s^2$. Use the normalized orthogonal projection $u_i$ of $e_i$ onto $u_j^\perp$ as the second equality direction. The same inequality gives $|u_i-e_i|\le2|e_i\cdot u_j|\le4s^2$. Its distances from the respective alternative directions are bounded by $4s^2+2\sin(\phi/4)/\sqrt N\le s(4s+\sqrt{2/N})$. For $N\ge33$ the last factor in parentheses is less than $1/\sqrt2$, whereas $2\sin(\psi_N/4)\ge\sin(\psi_N/2)=s\sqrt{1-1/(2N)}\ge s/\sqrt2$. Thus the two orthogonal equality directions define a common oriented orthogonal frame whose distances on both probes fit the lower bound. Midpoint reports yield the collision at equality. The precise finite-shell threshold on every later Pell shell is therefore
+
+$$
+e<\sin\!\left(\tfrac12\arcsin\frac{1}{\sqrt{2N(2N-1)}}\right)\sim\frac{1}{4N}.
+$$
+
+At the first shell the exact optimum has a different form. The 2622 constant-coordinate probe comparisons have 12 attaining $L_9=10/1989$, all with $(C,|J|^2,J_i^2,J_j^2)=(252,144,64,64)$, and next distinct squared maximum $L'=250/44217$. For an attaining pair write the two alternative rotations in their midpoint frame as $M\pm sK$, where $c=21/\sqrt{442}$, $s=1/\sqrt{442}$, $M=cI+(1-c)aa^\mathsf{T}$, $Kx=a\times x$. Reverse probe signs if necessary so that $a\cdot e_i=a\cdot e_j=2/3$. In the orthonormal basis $u=(e_i+e_j)/\sqrt2$, $v=(e_i-e_j)/\sqrt2$, $w=u\times v$, write $a=A u+B w$ with $A=2\sqrt2/3$ and $B^2=1/9$. Let $r=(1-c)B$, for which $|r|\le s$. Then $b_i=(M-rK)e_i$ and $b_j=(M+rK)e_j$ are convex combinations of the corresponding alternative directions. They satisfy $(b_i+b_j)/\sqrt2=u$ and $(b_i-b_j)/\sqrt2=\lambda v$, $\lambda=c-(1-c)B^2>0$. For any equality rotation $Q$, the smallest of its four probe dot products is at most their convex average $(Qe_i\cdot b_i+Qe_j\cdot b_j)/2=(Qu\cdot u+\lambda Qv\cdot v)/2\le(4+5c)/9$. The equality frame $Q=I$ achieves this value on all four dot products. Its optimal collision radius is therefore $E_9=\sqrt{(5/18)(1-c)}$. Since $16E_9^2/L_9=2/(1+c)<16/15<325/289=L'/L_9$, the triangle bound excludes every nonattaining comparison at or below $E_9$. Hence the exact entire first-shell criterion is
+
+$$
+e<E_9=\sqrt{\frac5{18}\left(1-\frac{21}{\sqrt{442}}\right)}.
+$$
+
+The endpoint clock gap along the sequence is of order $N^{-2}$.
+
 ## Coincidence at one initial state {#sec-ou-gate-coincidences}
 
 **Can a single initial state identify the direct gate?** `CERT` Fix native gates $F,G,H$ and follow the path from $q$ through $Fq$ to $GFq$. If only $Hq=GFq$ is required, a distinct map $H\ne GF$ can reach the same full spinor. Among the $64^3$ ordered triples, the real dimension of $\ker(GF-H)$ is $0,2,4$ in $173952,87552,640$ cases, respectively. The coincidences in the middle class lie on a great circle. Require nondegenerate legs of equal length that meet at a right angle. On those circles the cosine of their common angular length $a$ can then take only $0,1/2$ or the two real roots of the following equation. All four values occur.
