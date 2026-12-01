@@ -615,6 +615,16 @@ $$
 
 在 $B_0=\lceil\pi/\theta\rceil$ 次调用时可使两个输出精确正交。记 $v=B_0\theta/2$，两个极端相位的平均值为 $\cos v\le0$。若 $B_0$ 为偶数，中间相位为零，其单位复数为 $1$。若为奇数，取中间的一对相位 $\pm\theta/2$，其平均值为 $\cos(\theta/2)>0$。记这个正数为 $c_0$，将总权重 $c_0/(c_0-\cos v)$ 等分给两端，其余权重分给中间项，两部分相加恰为零。联合输入在这些本征向量上的振幅取对应权重的平方根即可。预算更大时可只用这 $B_0$ 次。例如 $t=1/2$ 时 $\theta=2\arctan(1/4)$，最少需七次调用。所需累计钟时 $B_0\tau$ 在小弧极限趋于 $4\pi K$。
 
+`MODEL / ARGUED` 若转轴已知而角度标定只能保证一个区间，精确排程还需要多少钟时？令每次调用的实际自旋转角为 $a\theta$。直达候选允许 $a\in[-\lambda,\lambda]$，折线候选允许 $a\in[1-\lambda,1+\lambda]$。同一次实验中 $a$ 固定，判别器只知道两个区间。若 $\lambda\ge1/2$，两区间含有同一个通道。若 $0<\lambda<1/2$，在上述联合并行测量模型内，使两个区间上的最坏错误率都趋零的充要条件是 $B\tau\to\infty$。
+
+先取最接近 $\pi/\theta$ 的整数 $m$ 为每组调用数。用两个极端本征向量的等权叠加态作输入，投影回输入态失败的概率为 $\sin^2(ma\theta/2)$。当 $t\to0$ 时，直达候选的最大失败概率趋于 $\sin^2(\pi\lambda/2)$，折线候选的最小失败概率趋于 $\cos^2(\pi\lambda/2)$。两者保持正距离。每组耗时趋于 $4\pi K$，因此总预算趋于无穷即可使用越来越多的独立组，由样本频率判别。
+
+反过来，设某子列上的 $B\tau$ 有界。即使允许辅助系统，也可将联合输入纯化，再按 $B$ 个自旋的总磁量子数分解。比较直达的 $a=0$ 与任一折线参数 $a$，两纯输出的内积为
+$$
+ \chi_t(a)=\sum_{k=0}^B w_k e^{ia\theta(k-B/2)},\qquad w_k\ge0,\quad\sum_k w_k=1 .
+$$
+所有频率都在同一紧区间内，因为 $B\theta$ 有界。沿进一步子列，这些权重分布弱收敛到一个概率测度，其特征函数 $\chi$ 延拓为整函数且 $\chi(0)=1$。若两个最坏错误率都趋零，则纯态判别下界要求 $\chi(a)=0$ 对整个 $[1-\lambda,1+\lambda]$ 成立。由于该区间有正长度，这与整函数的恒等定理矛盾。这里消耗无界钟时的要求来自固定宽度的标定区间。
+
 ### 把两种正交次序拼成闭合矩形 {#ou-native-halfturn-rectangle-flux}
 
 在同一组四个顶点上，可以比较[有序三元补角](#ou-native-ternary-rectangle)、[重复绕圈的时钟](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-fixed-time)和[输运的算术扫描](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)。
