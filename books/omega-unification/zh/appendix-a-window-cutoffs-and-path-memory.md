@@ -180,6 +180,22 @@ J=\min\{1,(c_*+m_*)/(L+m_*)\}.
 $$
 给定间隔 $h=q-p$，若 $a\le b$，共报条件的右端为 $a+pm_*$，在 $p=1-h,q=1$ 达到最大。若 $b\le a$，右端为 $b+(1-q)m_*$，在 $p=0,q=h$ 达到最大。两种情形都给出 $(L+m_*)h\le c_*+m_*$。当 $J>0$ 时，可在 $h=J$ 用前面的中点方法构造共报。$J=0$ 时，每个非空区间都是单点。因此可行概率区间的最大长度恰为 $J$。用区间中点估计，最坏绝对误差为 $J/2$。当同一报告允许相差 $J$ 的两种概率时，任何估计在其中至少一种情形下的误差都达到或超过 $J/2$。三项误差上限均为 $\delta$ 时，最坏误差恰为 $\min(1/2,2\delta/L)$。具体路线的相位区间还会限制可取概率。 [最大误差及达到上界的构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306627380)
 
+### 选定有向提升后的相位分辨率 {#ou-signed-arc-phase-threshold}
+
+**模型内推导。** 沿用横向霍普夫圆和共用标架。射影线报告给出角度 $\theta$，已标定的取向选定一个提升，真实相位落在 $I=[\theta-\epsilon,\theta+\epsilon]$，其中 $0<2\epsilon<\pi$。射影线给两个相反提升同一个报告。太极 S 弧上，反射点切向相同也会掩去弧长符号。 [《量子几何》§38.18.2 的切向读数](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+取 $v(\phi)=(\cos\phi,\sin\phi)$ 和 $t(\phi)=(-\sin\phi,\cos\phi)$。按绝对斜率权重混合两项原生比较及其补位，取 $|d_x|/a+|d_y|/b\le1$、$a=1/2$、$b=1/4$，余下权重用公平比特补齐。每个已选比较器给出概率 $p_d(\phi)=p_0+d\cdot v(\phi)$，其中 $p_0$ 是该混合的基线。两相位的概率差消去基线。两项参考与一项路线读数的残余误差上限同为 $\delta$ 时，沿用上面的精确共报条件 $L|p_d(\phi)-p_d(\psi)|\le4\delta$。
+
+给定目标间隔 $0<h\le2\epsilon$，令 $\nu=\epsilon-h/2$、$P=t(\theta-\nu)$、$Q=t(\theta+\nu)$。定义
+$$
+M=\min_{x\in[P,Q]}\max(a|x_x|,b|x_y|).
+$$
+一个最优斜率能区分 $I$ 中任意相距至少 $h$ 的两相位，当且仅当 $\delta<(L/2)\sin(h/2)M$。在等号处，每个斜率都容许一对间距恰为 $h$ 的相位共报。
+
+间距为 $\Delta$、中点角为 $m$ 的有序相位对，其概率差为 $2\sin(\Delta/2)d\cdot t(m)$。间距为 $h$ 时，若内积在中点区间内有零点，就有一对概率相同的相位。否则翻转斜率可使内积为正。这时内积是凹函数，最小值在 $P,Q$ 处取得。间距再增大时，中点区间收缩而 $\sin(\Delta/2)$ 增大，所以最小概率差在间距 $h$ 处取得。取沿 $t(\theta)$ 的斜率可得到正间隔。再对斜率菱形与线段 $[P,Q]$ 使用双线性极小极大交换，最优概率间隔即 $2\sin(h/2)M$。计算 $M$ 只需检查线段两端及它与 $ax_x=\pm bx_y$ 的交点。
+
+$\theta=0$ 时，纯正弦给出 $M=b\cos\nu$，而纯余弦给反射相位相同的读数。对固定 $\epsilon$，正弦的误差阈值随 $h$ 缩小为 $(Lb\cos\epsilon)h/4+O(h^2)$。当 $\theta=\arctan(b/a)$ 时，两加权坐标在弦中点同幅，沿 $t(\theta)$ 的混合斜率达到 $M=ab\cos\nu/\sqrt{a^2+b^2}$。此处的增益下界 $L$ 仍由上文的固定算术窗给出。 [相位阈值及达到等号的构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307298791)
+
 ## 随高度收窄的费耶尔相位快门 {#ou-app-height-dependent-fejer-shutters}
 
 `MODEL` 固定窗会使相邻时长档的方向差相消。若让相位快门随零点高度收窄，陆道公式则能分辨两种角度分辨率随零点高度提高的快门。由 [@thm-ou-ch03-imported-rh]，非平凡零点的实部均为 $1/2$。取其正纵坐标 $\gamma\le T$，按解析重数计数，原总体中的各次出现等权。固定素数 $p$，令 $\theta_\gamma=\gamma\log p$，钟读数为 $b_\gamma=\gamma/(\gamma^2+1/4)$。在高度区间 $[2^k,2^{k+1})$ 内令 $M=\max(1,\lfloor c\log(2^k)\rfloor)$。给定高度后，在圆上按归一化到积分为一的 $M$ 阶费耶尔核抽取独立角噪声 $U$，只保留 $\cos(\theta_\gamma+U)>0$ 的记录。记 $B_0(T)$ 为全部记录的钟均值，$B_+(T)$ 为按此机制条件化后的总体均值。若 $0<c<2/\log p$，则
