@@ -761,6 +761,22 @@ k_j=\frac C{j!}\sum_{\gamma,c} b^{j+1}\sin(bh)\cos(A+j\pi/2).
 $$
 On $|w|\le W$ the remainder is at most $C\sum_{\gamma,c}b|\sin(bh)|(bW)^9/9!<0.000002486$. Expanding the interval for $k_0$ in both directions by $\sum_{j=1}^8|k_j|W^j$ plus this remainder gives the derivative bound on the whole window. The finite table thus supplies a strictly monotone calibration. Give each flank a total error allowance $\epsilon$, including the numerical error of using representative tabulated values. Clipping the difference to the calibration range and inverting gives an offset error at most $2\epsilon/1.758$. Divide by $10000$ for the error in log scale. This inversion uses the specified window and table. Identifying an exact prime-power center is still subject to the [nearby-scale ambiguity at finite height](#ou-native-finite-height-prime-alias).
 
+<a id="ou-native-jitter-prime-clock"></a>
+
+**How much of a prime-power peak survives scale jitter when the same zeros are measured?** `MODEL` For the [height-normalized flank readings](#ou-native-certified-finite-flanks), take nominal log scale $\log2+w/T$. Each trial adds the common log-scale shift $J/T$, where $J$ is a centered Gaussian independent of the ordinate and has standard deviation $s$. Use the same cosine phase function for every real log scale to define the Gaussian average. For route multiplier $c$ and ordinate $\gamma$, averaging multiplies the cosine by $\exp[-(cs\gamma/T)^2/2]$. The normalization subtracts six from the mean energy and multiplies by $2\pi N(T)/T$.
+
+`ARGUED` Use the book's [classical RH and Landau zero sum](#ou-native-echo-landau-prime-clock) and apply partial summation at the fixed center $u=\log2$. The linear terms in the zero sums occur on the routes selecting $4,8$, with coefficients $b_2=\log2,\ b_3=\log2/\sqrt2$. In the height limit the Gaussian-averaged reading is
+$$
+F_s(w)=\sum_{c=2,3} b_c\int_0^1 e^{-(cs t)^2/2}\cos(cwt)\,dt .
+$$
+At the peak center $w=0$ the weight has total variation at most one on $[0,1]$, uniformly over $s\ge0$. The remainder in the fixed-center zero sum therefore gives a uniform $O(\log T/T)$ error in $s$. The peak height decreases strictly with $s$, and
+$$
+\lim_{s\to\infty}sF_s(0)=\sqrt{\pi/2}\left(\frac{b_2}{2}+\frac{b_3}{3}\right).
+$$
+If the input log-scale standard deviation is $\sigma_T$, then $s=T\sigma_T$. Even a vanishing $\sigma_T$ erases the normalized peak in the limit when $T\sigma_T\to\infty$. Fixed $s$ retains the positive height given by the integral above.
+
+On the same $T=10000$ table, summing the $10142$ positive ordinates with half-width $3\cdot10^{-9}$ at $s=0,1,3,10$ gives central normalized readings of $1.17710,0.61482,0.20907,0.05994$, respectively, rounded to five decimal places. These differences arise by attenuating the same cosine components.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
