@@ -523,6 +523,16 @@ $$
 $$
 The waiting traveler accumulates more proper time below this speed, and the uniformly slower traveler accumulates more above it. Comparing the traveling clocks requires only the final reunion.
 
+<a id="mirror-s-arc-proper-speed-budget"></a>
+
+**How tightly does speed variance determine the proper-time deficit on a Taiji loop?** In the [constant-speed reunion](#mirror-s-arc-reunion-gyroscope), fix the laboratory duration $T$, length $\ell=2\pi R$, mean speed $m=\ell/T$ and speed cap $m<V<c$. The [capped-speed clock interval](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes) already gives the endpoints for measurable schedules with $0\le v(t)\le V$. Write $f(w)=\sqrt{1-w^2/c^2}$ and $\tau=\int_0^T f(v(t))\,dt$. At positive speed variance, the sharp fixed-mean comparison is
+$$
+Q_m(0)\le\frac{f(m)-\tau/T}{\operatorname{Var}(v)}\le Q_m(V),\qquad
+Q_m(x)=\int_0^1(1-s)\frac{ds}{c^2 f(m+s(x-m))^3}.
+$$
+
+`ARGUED` Taylor's formula gives $f(m)+f'(m)(x-m)-f(x)=(x-m)^2 Q_m(x)$. Averaging over time cancels the linear term. The ratio is then an average of $Q_m(v)$ weighted by $(v-m)^2$. The integrand defining $Q_m$ increases with $x$, so its minimum and maximum are at the stated endpoints. To approach either constant, spend a fraction $p$ of the time at $x=0$ or $x=V$ and the rest at $(m-px)/(1-p)$. Both schedules maintain mean $m$ for small $p$, and the latter speed contributes only $O(p^2)$ to the variance. The limiting ratios as $p\downarrow0$ give the two sharp constants. In particular, two clocks can have the same length and arrival event while the variance of their speed schedules controls their deficits from the uniform-speed reading. This protocol imposes only a speed cap.
+
 <a id="mirror-s-arc-reunion-gyroscope"></a>
 
 **Can two clocks on different Taiji arcs reunite with the same velocity and elapsed time, carrying gyroscopes a quarter-turn apart?** `MODEL` In one inertial laboratory in flat Minkowski spacetime, travel at constant speed $0<v<c$ along the [outer semicircle and inner S-arc](#mirror-s-arc-octant-clock-grid). Going left to right, the outer arc bends upward, and the inner arc has an upper left and a lower right arm. Return along the lower semicircle for the outer route. For the inner route, follow the reflection of its outgoing path across the vertical midline, now going right to left. Both round trips have length $2\pi R$. Both clocks have the same upward velocity at departure and reunion, giving a common instantaneous rest frame for comparing two initially aligned torque-free gyroscopes at the same event. Put $\gamma=(1-v^2/c^2)^{-1/2}$. Both clocks accumulate proper time $2\pi R/(\gamma v)$.
