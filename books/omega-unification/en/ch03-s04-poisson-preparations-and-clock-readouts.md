@@ -594,6 +594,22 @@ $$
 $$
 Take $u_*=\log2$. At $v=0$ the coefficient is $(1+1/\sqrt2)\log2$. Moving to $v=\pi/2$ cancels the contribution from $4$, and the contribution from $8$ gives the negative coefficient $-2\log2/(3\pi\sqrt2)$. At $v=\pi$ both contributions to the leading correction vanish. For the 10142 tabulated heights at $T=10000$, interval summation with radius $3\cdot10^{-9}$ per height gives respective mean energies $6.184719$, $5.983019$ and $5.999444$ rounded to six decimal places. The same finite set of zeros thus resolves the sign change of the response at detunings of order $1/T$.
 
+<a id="ou-native-echo-haar-tail"></a>
+
+**Does the third light path give a uniform recovery accuracy as the zero-frequency catalogue grows?** Use the [echo clock calibrated at zeta ordinates](#ou-native-rh-echo-conditioning) with $D_0=1$. For each positive ordinate $\gamma$ put $\theta=\gamma\bmod 2\pi$ and $\phi=\sqrt2\gamma\bmod2\pi$. The two-route and three-route amplification factors for its amplitude are $A_2=H_2^{-1/2}$ and $A_3=H_3^{-1/2}$, where
+$$
+H_2=4\sin^2\theta+4\sin^2(3\theta/2),\qquad H_3=H_2+4\sin^2(\phi/2).
+$$
+
+`ARGUED` Count the ordinates $0<\gamma\le T$ with equal weight and analytic multiplicity. Every nonzero integer pair $(m,n)$ gives $\lambda=m+n\sqrt2\ne0$. Using the book's [classical RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), Landau's formula at fixed $X=e^{|\lambda|}$ gives $\sum_{0<\gamma\le T}e^{i\lambda\gamma}=O_\lambda(T)$. Dividing by $N(T)\sim T\log T/(2\pi)$ gives zero in the limit. Weyl's criterion therefore makes $(\theta,\phi)$ equidistributed for normalized area on the two-torus. The limiting fraction at a fixed threshold can be computed from that area. [Simultaneous distribution of zero ordinates](https://arxiv.org/abs/1511.06814)
+
+The only zero of $H_2$ on the circle is $\theta=0$, where $H_2=13\theta^2+O(\theta^4)$. The only zero of $H_3$ on the torus is $(0,0)$, with leading term $13\theta^2+\phi^2$. The threshold $A_j>K$ selects a short interval on the circle and an approximately elliptical region on the torus, with boundaries of measure zero. Taking the height limit first and then letting $K$ grow gives
+$$
+\Pr(A_2>K)\sim\frac1{\pi\sqrt{13}\,K},\qquad
+\Pr(A_3>K)\sim\frac1{4\pi\sqrt{13}\,K^2}.
+$$
+A positive fraction of ordinates still exceeds each fixed large threshold. The third path changes the high-amplification tail from reciprocal to inverse-square decay. For the limiting uniform distribution, $A_2$ has infinite mean and $A_3$ has finite mean but infinite second moment. Passing to unbounded empirical moments would also require control of ordinates exceptionally close to the origin of the phase torus.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
