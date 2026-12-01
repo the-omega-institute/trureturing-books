@@ -656,6 +656,25 @@ $$
 
 因而，只用探针实现完美辨识所需的最少调用数介于 $B_*$ 与 $B_*+2$ 之间。取 $t=1/2$，范围为十二至十四次。在小弧极限中，多出的两次调用花费 $2\tau\to0$。由两个漏报率界的夹逼，即使每个自旋都经过路线，最坏漏报率仍有相同的极限，累计输运钟时的门槛仍为 $8\pi K$。这个测量模型允许对自旋及副本自由度作联合制备与联合读出。
 
+### 哪一个卦门参考能同时放大两种旋量读数？ {#ou-direct-broken-finite-spinor-kernels}
+
+`MODEL` 在直达弧和正交折线后各接同一条逆向直达弧。在基点的定向标架 $(pi,pj,pk)$ 中，两次闭合输运分别为恒等和绕第三轴转 $-2\arctan(t^2)$，其中 $0<t<1$。若仪器把这个标架输运的旋量提升记入寄存器，两种输入可写成 $1$ 和 $u=(1-t^2 k)/\sqrt{1+t^4}$。以下两个核都与提升的正负号无关。两条空间路径本身的终点相同。把标架输运写入寄存器，是这一比较另加的测量条件。[原生路径和定向约定](#ou-direct-broken-biased-trace)
+
+`CODE` 《量子几何》§38.18 对单位输入实现了两个读数。四元数投影核为 $K_Q(q,r)=\langle q,r\rangle^2$，射线核为 $K_i(q,r)=(1+h(q)\cdot h(r))/2$，其中 $h(q)=qi\bar q$。固定同一个参考 $r$，比较它在两种输入上的读数，记绝对差为 $(\Delta_Q,\Delta_i)$。参考独立从 $1$ 出发，只允许用 64 卦门的有限词制备。每一门的左右因子都是 Hurwitz 单位，故再长的词也只能给出坐标单位或四个坐标均为 $\pm1/2$ 的单位。[§38.18 的门与核实现](https://github.com/the-omega-institute/trureturing-books/blob/00e5dc897eccde0c18ccdc234f680cee24283632/books/quantum-geometry/viz/taiji-clifford-hopf-hexagram-fractran-sandbox/main.js)
+
+`ARGUED` 令 $x=t^2/(1+t^4)$、$y=t^4/(1+t^4)$。任何参考的两个差值均逐项不超过下表的某一行，且两行都能用一个门达到。
+
+| 参考门址 | $r$ | $h(r)$ | $\Delta_Q$ | $\Delta_i$ |
+| --- | --- | --- | ---: | ---: |
+| $1$ | $1$ | $i$ | $y$ | $y$ |
+| $11$ | $(1-i-j+k)/2$ | $j$ | $x/2$ | $x$ |
+
+事实上，$h(u)=(1-2y)i-2xj$。坐标单位的 Hopf 像为 $\pm i$，射线差均为 $y$。其中 $\pm1,\pm k$ 给出四元数差 $y$，$\pm i,\pm j$ 给出零。其余单位的 Hopf 像为 $\pm j$ 或 $\pm k$，射线差相应为 $x$ 或零。写 $r=(r_0,r_1,r_2,r_3)$，四元数差是 $\left| (r_0-t^2r_3)^2/(1+t^4)-r_0^2\right|$。四坐标均为半整数时，$r_0^2=r_3^2=1/4$，只余交叉项，其绝对值为 $x/2$。
+
+由此，两读数各自的最优差为 $\max(y,x/2)$ 和 $x$。同一门址 $11$ 能同时达到两个最优值，当且仅当 $t^2\le1/2$。超过这个阈值，要使四元数差最大可选门址 $1$，要使射线差最大可选门址 $11$，两者无法由同一参考兼得。例如 $t=3/4$ 时，两行依次给出 $(81,81)/337$ 与 $(72,144)/337$。若只用其中一种标量读数并已知 $t$，则在最坏情形下区分两条路径，允许的绝对误差必须严格小于该核最优差的一半。
+
+若把参考放宽到任意单位旋量，两核各自能达到的最大差均为 $\sqrt y$。对四元数核，这等于二次型 $uu^\mathsf{T}-e_0e_0^\mathsf{T}$ 的谱半径，其中 $e_0=(1,0,0,0)$。该矩阵在 $\operatorname{span}(e_0,u)$ 上的迹为零、行列式为 $-y$。对射线核，最优差等于 $|h(u)-i|/2=\sqrt y$，任选沿差向量的 Hopf 像即可达到。因此射线核的门参考保留连续最优差的 $1/\sqrt{1+t^4}$，四元数核保留 $\max(t^2,1/2)/\sqrt{1+t^4}$。后一比例在 $t^2=1/2$ 两侧分别递减、递增，最小值为 $1/\sqrt5$。
+
 ### 把两种正交次序拼成闭合矩形 {#ou-native-halfturn-rectangle-flux}
 
 在同一组四个顶点上，可以比较[有序三元补角](#ou-native-ternary-rectangle)、[重复绕圈的时钟](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-fixed-time)和[输运的算术扫描](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)。

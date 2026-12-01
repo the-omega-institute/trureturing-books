@@ -656,6 +656,25 @@ The difference counts states of spin projection $j$ after subtracting those alre
 
 Thus the first perfect probe-only experiment needs between $B_*$ and $B_*+2$ calls. At $t=1/2$ this gives twelve to fourteen calls. In the small-arc limit the extra two calls cost $2\tau\to0$. Squeezing between the two error curves gives the same limiting worst-case miss and the same $8\pi K$ cumulative transport threshold even when every spin traverses the route. Joint preparation and measurement of the spin and copy degrees of freedom are part of this model.
 
+### Which hexagram reference maximizes both spinor readings? {#ou-direct-broken-finite-spinor-kernels}
+
+`MODEL` Append the same reverse direct arc to the direct arc and the orthogonally broken route. In the oriented frame $(pi,pj,pk)$ at their base point, the two closed transports are the identity and the rotation through $-2\arctan(t^2)$ about the third axis, with $0<t<1$. Suppose a register records a spin lift of the transported frame. Its two possible inputs are $1$ and $u=(1-t^2 k)/\sqrt{1+t^4}$. Both kernels below are independent of the lift sign. The spatial paths share an endpoint. Recording the frame transport requires the additional measurement specified here. [Native paths and orientation](#ou-direct-broken-biased-trace)
+
+`CODE` For unit inputs, §38.18 of *Quantum Geometry* implements the quaternion projective kernel $K_Q(q,r)=\langle q,r\rangle^2$ and the ray kernel $K_i(q,r)=(1+h(q)\cdot h(r))/2$, where $h(q)=qi\bar q$. Hold a single reference $r$ fixed and let $(\Delta_Q,\Delta_i)$ be the absolute differences between the respective readings on the two inputs. Prepare the reference separately from $1$ using any word in the 64 hexagram gates. Each left and right gate factor is a Hurwitz unit, so a word of any length yields either a signed coordinate unit or a unit with all four coordinates equal to $\pm1/2$. [§38.18 gate and kernel implementation](https://github.com/the-omega-institute/trureturing-books/blob/00e5dc897eccde0c18ccdc234f680cee24283632/books/quantum-geometry/viz/taiji-clifford-hopf-hexagram-fractran-sandbox/main.js)
+
+`ARGUED` Put $x=t^2/(1+t^4)$ and $y=t^4/(1+t^4)$. The gap pair for every reference is bounded coordinatewise by one of the following two rows. A single gate attains each row.
+
+| Reference address | $r$ | $h(r)$ | $\Delta_Q$ | $\Delta_i$ |
+| --- | --- | --- | ---: | ---: |
+| $1$ | $1$ | $i$ | $y$ | $y$ |
+| $11$ | $(1-i-j+k)/2$ | $j$ | $x/2$ | $x$ |
+
+Indeed, $h(u)=(1-2y)i-2xj$. The signed coordinate units have Hopf image $\pm i$, giving ray gap $y$. Their quaternion gap is $y$ for $\pm1,\pm k$ and zero for $\pm i,\pm j$. The remaining units have Hopf image $\pm j$ or $\pm k$, giving ray gap $x$ or zero, respectively. Writing $r=(r_0,r_1,r_2,r_3)$ gives quaternion gap $\left| (r_0-t^2r_3)^2/(1+t^4)-r_0^2\right|$. For half-integer coordinates $r_0^2=r_3^2=1/4$, leaving only a cross term of absolute value $x/2$.
+
+The two separate maxima are therefore $\max(y,x/2)$ and $x$. Address $11$ attains both exactly when $t^2\le1/2$. Above that threshold the quaternion gap is maximized at address $1$ and the ray gap at address $11$, with no common maximizer. For example, at $t=3/4$ the two rows give $(81,81)/337$ and $(72,144)/337$. For a known $t$ and either scalar kernel alone, worst-case discrimination is possible precisely when the absolute error bound is strictly below half that kernel's maximal gap.
+
+If any unit spinor can serve as the reference, the maximal gap for each kernel is $\sqrt y$. For the quaternion kernel this is the spectral radius of $uu^\mathsf{T}-e_0e_0^\mathsf{T}$, with $e_0=(1,0,0,0)$. Its restriction to $\operatorname{span}(e_0,u)$ has trace zero and determinant $-y$. For the ray kernel the maximal gap is $|h(u)-i|/2=\sqrt y$, attained by choosing a Hopf image along the difference vector. The native ray reference thus retains a fraction $1/\sqrt{1+t^4}$ of the continuous optimum. For the quaternion kernel the fraction is $\max(t^2,1/2)/\sqrt{1+t^4}$. It decreases up to $t^2=1/2$ and then increases, giving a sharp minimum of $1/\sqrt5$.
+
 ### Closing the two orders into a right rectangle {#ou-native-halfturn-rectangle-flux}
 
 The same four corners support three different measurements. Compare the [ordered ternary completion](#ou-native-ternary-rectangle), the [clock over repeated laps](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-fixed-time), and the [arithmetic scan](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes).
