@@ -1,4 +1,4 @@
-# Minimum mutual information for finite Cayley labels
+# D.10 Minimum Mutual Information for Finite Cayley Labels
 
 A direct run draws a signed angle $\theta_i$ with its Li weight. Condition on the chosen conjugate pairs of zeros and let $w_i$ be the resulting normalized probabilities. Both legs use these same probabilities. The first takes angle $\theta_I/2$ and the second $\theta_J/2$. The instrument observes their sum. Given a total variation error budget $\varepsilon\in[0,1]$, how much mutual information must the two label choices retain? Logarithms are natural and information is measured in nats. [The Cayley phase experiments in Chapter 3](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations)
 
@@ -82,6 +82,74 @@ Z-r^m=-(r^mA-C)x+(D-r^mB)h/x.
 $$
 
 Both parenthesized coefficients are strictly positive because the left group lies below $m$, the right group lies above $m$, and both endpoint weights are positive. The right side strictly decreases from $+\infty$ to $-\infty$ on $x>0$, so it determines $x$ uniquely. Then $y=h/x$ and total mass gives $w_m$. For even spans, the count is minimal among fixed continuous scalar reading schemes that distinguish all strictly positive laws. These laws form an open $n$-simplex. If a continuous scheme used only $q<n$ readings, padding its output with zeros would give a continuous injection into $\mathbb R^n$ whose image lies in a proper linear subspace. Invariance of domain requires that image to be open.
+
+## Can a scalar clock detect the order of two native right corners? {#ou-native-corner-holonomy}
+
+Use the [rational right corner](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) at $q=(1,t,t,t^2)/(1+t^2)$ with $0<t<1$. Traverse $q,C_iq,C_kq,q$ along short great-circle arcs and call that closed path $A$. Exchanging $i$ and $j$ gives a second path $B$. On each loop the middle corner is right, because the overlaps on the legs are both $a=(1-t^2)/(1+t^2)$ and the direct overlap is $a^2$. Thus both concatenations $AB$ and $BA$ return to $q$ with exactly the same six successive logarithmic times, two copies of $(\tau,\tau,2\tau)$ for $\tau=-K\log a$. Any fixed abelian connection gives the same terminal holonomy for these two concatenations. This includes a fixed Hopf fiber phase. The record of elapsed times also gives the same phases at all six endpoints for a spectral clock using one common zero ordinate.
+
+`ARGUED` The round tangent frame resolves the order. At $q$ the unit normals to the two great two-spheres can be taken to be
+$$
+n_A=\frac{(-t^2,t,-t,1)}{1+t^2},\qquad n_B=\frac{(-t^2,-t,t,1)}{1+t^2}.
+$$
+Each normal is perpendicular to the three vertices of its triangle, so round transport fixes it. These choices of normal have scalar product $a^2$. Orienting both normals consistently with the two traversals gives $-n_A,n_B$ up to simultaneous reversal, whose scalar product is $-a^2$. On the orthogonal tangent plane each loop rotates by the spherical excess, of magnitude $\alpha=2\arctan(t^2)$ since the two perpendicular legs have half-angle tangent $t$. Write $R_A,R_B$ for the frame rotations. The relative rotation between $R_BR_A$ and $R_AR_B$ is a commutator up to inversion or conjugation. For rotations with half-angle sine $s$ about unit axes $n,m$, the scalar part of the lifted commutator is $1-2s^4(1-(n\cdot m)^2)$, as in the [frame comparison by reordered rotations](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-periodic-so3-extension). Reversing the sign convention on either axis preserves this scalar. Hence for sufficiently small $t$ the principal angle of the difference is
+$$
+\kappa(t)=4\arcsin\!\left[\frac{t^4}{1+t^4}\sqrt{1-a^4}\right]
+=8\sqrt2\,t^5+O(t^7).
+$$
+It is positive at arbitrarily small rational scales. The fifth power comes from the product of two factors. The commutator compares two rotations of order $t^2$, and the sine between their axes is $\sqrt{1-a^4}=2\sqrt2\,t+O(t^3)$. The clock, the fiber phase and the frame are specified readouts of the same paths.
+
+[Repeating and reordering loops at fixed elapsed time](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders) gives the frame-angle bounds for repeated blocks and arbitrary orderings.
+
+### Can a zero-ordinate gain reveal the order of two corner loops? {#ou-native-spectral-order-deficit}
+
+For the [two right-corner loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order), the common arc parameter is $0<t<1$. Each loop rotates the transported frame by an angle of magnitude $\alpha=2\arctan(t^2)$. The two oriented axes have inner product $-a^2$ with $a=(1-t^2)/(1+t^2)$. As a `MODEL`, let the apparatus multiply each single-loop rotation angle $\alpha$ by one common signed zero ordinate $\Gamma$. Use the full centered Poisson preparation based on the book's frozen classical RH input. The clock still records the same elapsed times in the two orders. The new assumption concerns how the instrument acts on the tangent frame. Put $u=1-a^4$ and denote the scalar part of the relative unit-quaternion lift by $W$. The vertices come from the [rational half-turn construction](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner). Applying the [common-ordinate commutator formula](ch03-s04-s04-prime-frequency-clock-filters.md) to these moving axes gives
+$$
+W=1-2u\sin^4(\alpha\Gamma/2),\qquad
+\mathbb E(1-W)=\frac{u}{4}\,[4D(\alpha)-D(2\alpha)] ,
+$$
+where $D(x)=1-\mathbb E\cos(x\Gamma)$. The second identity follows by expanding the fourth power into cosines.
+
+`ARGUED` Write the [short-delay expansion](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) as $D(x)=Cx[\log(1/x)+B]+O(x^2\log^2(1/x))$ for positive $x$, with $C=A/2$ in that section's notation. Since $\alpha=2\arctan(t^2)$ and $u=8t^2+O(t^4)$, substitution gives
+$$
+\mathbb E(1-W)=16Ct^4\log(1/t)+8CBt^4+O(t^6\log^2(1/t)).
+$$
+The $\log2$ from $D(2\alpha)$ cancels the constant in $\log(1/\alpha)$. For a fixed height cutoff $|\Gamma|\le H$ of positive acceptance probability with fourth conditional moment $\mu_4$, the same calculation gives $16\mu_4t^{10}+O_H(t^{12})$ by Taylor expansion record by record. The trace of the relative three-dimensional rotation $R$ is $4W^2-1$. Thus $1-\operatorname{tr}R/3=(4/3)(1+W)(1-W)$, and the factor multiplying the lift deficit is uniformly $8/3+O(t^2)$ since $0\le1-W\le2u$. The choice of admitted zero heights therefore affects both measurements even though all the geometric routes are fixed.
+
+How much of that spectral effect follows from the single-loop distribution? Give $A$ and $B$ gains $\Gamma_1,\Gamma_2$ with the same centered Poisson marginal law and reuse the pair when reversing their order. Let $h=\alpha$, write $X_h(x)=1-\cos(hx)$ and retain $u=1-a^4$. The commutator calculation gives the mean lift deficit as $(u/2)\mathbb E[X_h(\Gamma_1)X_h(\Gamma_2)]$. Thus only the joint factor needs to be compared.
+
+`ARGUED` If the two ordinates have the same magnitude on every acquisition, the joint factor equals $2D(h)-D(2h)/2\sim D(h)$. Independent draws give $D(h)^2$ exactly. A third coupling pairs opposite quantiles of the magnitudes. Write $Q$ for the quantile function of $|\Gamma|$, take $V$ uniform on $(0,1)$ and use magnitudes $Q(V),Q(1-V)$ with independent fair signs drawn independently of $V$. Let $\gamma_1$ be the least positive ordinate. Its Poisson mass is positive. Fix $0<p<1/2$ smaller than that mass. On $0<V<p$ the first loss is exactly $X_h(\gamma_1)$. The integral of the second loss on that interval is $D(h)+O(h^2)$ because the omitted quantiles are bounded by $Q(1-p)$. The interval $1-p<V<1$ contributes the same amount to the product. On the middle interval both magnitudes are bounded, giving an integrated product $O(h^4)$. Consequently the joint factor under this coupling is
+$$
+2X_h(\gamma_1)D(h)+O(h^4)\sim\gamma_1^2 h^2D(h).
+$$
+Since $D(h)\sim Ch\log(1/h)$, these three choices give successively smaller order responses with identical individual gain laws. If the apparatus shares the ordinate with probability $\rho$ and draws independently otherwise, its joint factor divided by $D(h)^2$ tends to $1+c$ whenever $\rho/D(h)\to c<\infty$. Writing $J(h)=2D(h)-D(2h)/2$, the two contributions have equal weight at $\rho_*(h)=D(h)^2/[J(h)+D(h)^2]\sim D(h)$.
+
+### How precisely can repeated order measurements resolve a short arc? {#ou-native-order-sampling-time}
+
+Use the [common-ordinate gain](#ou-native-spectral-order-deficit) and fix $g>0$. In each record run $AB$ and $BA$ in succession with the same ordinate and read their relative lift exactly. Draw the next ordinate independently. Put $h=g\alpha$ and write the measured loss as $2uY$ with $Y=\sin^4(h\Gamma/2)$. Each loop costs $4\tau$, so one comparison costs $16\tau$. Serial acquisition and exact readout are `MODEL` choices.
+
+For the centered Poisson preparation let $C$ be the coefficient in $D(h)\sim Ch\log(1/h)$. Expanding the fourth power gives $\mathbb EY=[4D(h)-D(2h)]/8$. The coefficients of $D(h),D(2h),D(3h),D(4h)$ in $\mathbb EY^2$ are $(56,-28,8,-1)/128$. Consequently
+$$
+\mathbb EY\sim \tfrac14 Ch\log(1/h),\qquad
+\operatorname{Var}Y\sim\tfrac{5}{32}Ch\log(1/h).
+$$
+
+Fix total time $S>0$. With the geometric path time as the only cost, $N=\lfloor S/(16\tau)\rfloor$ independent comparisons fit. For their sample mean $\bar Y_N$, substitution of $\tau\sim2Kt^2$ and $h\sim2gt^2$ gives
+$$
+\frac{\operatorname{Var}\bar Y_N}{(\mathbb EY)^2}\sim\frac{20K}{CSg\log(1/t)}.
+$$
+The same relative variance holds for the measured loss $2uY$. The relative error tends to zero in probability. The centered sum divided by $\sqrt{N\operatorname{Var}Y}$ converges in law to a standard normal, since each centered observation is bounded by one in absolute value and $N\operatorname{Var}Y\to\infty$.
+
+If each comparison also takes a fixed preparation time $d>0$, then $N=\lfloor S/(16\tau+d)\rfloor$ stays bounded. Whenever at least one acquisition fits for all sufficiently small $t$, the sample mean divided by its positive expectation tends to zero in probability. To see this, use one fixed finite list of sampled ordinates for all $t$. Every ordinate on the list is finite, so its $Y$ is $O_\Gamma(h^4)$, while the ensemble mean has order $h\log(1/h)$. The normalized sample mean has expectation one at every such $t$.
+
+### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
+
+`MODEL` In the native right-corner order test, suppose the apparatus can multiply each loop's calibrated angle by its own known gain while preserving its axis, and can reuse the same pair of signed ordinates $(\Gamma_1,\Gamma_2)$ for both orders. Divide the mean lift deficit by the positive geometric factor from the preceding calculation. With effective angle scales $h,k$ this gives $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$, where $X_h(x)=1-\cos(hx)$. The single-channel calibrations give $D_j(h)=\mathbb E X_h(\Gamma_j)$. [Spectral order deficit](#ou-native-spectral-order-deficit) · [Order of two native right corners](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
+
+`ARGUED` With both scales independently variable over all positive values, these observations determine the joint law of $(|\Gamma_1|,|\Gamma_2|)$. Indeed $1-D_1(h)-D_2(k)+B(h,k)=\mathbb E[\cos(h\Gamma_1)\cos(k\Gamma_2)]$. By even reflection and continuity this gives the characteristic function on the whole plane of the pair obtained by multiplying the two magnitudes by independent fair signs. Uniqueness of characteristic functions then recovers the law of the magnitudes by taking absolute values. Conversely, every such scan is a function of this magnitude law. Even with centered signed marginals, one fair sign shared across the two coordinates and two opposite fair signs give identical scans on the same positive magnitude pair.
+
+For a known common support $0<g_1<\cdots<g_m$ of magnitudes with both marginal tables known, take $0<\tau<\pi/g_m$. Sample the mixed readings at $(h,k)=(j\tau,l\tau)$ for $1\le j,l<m$. The cosine table including its known marginal row and column is $C=VPV^\mathsf T$, where $P$ is the joint mass table and $V_{ji}=\cos(j\tau g_i)$ for $0\le j<m$. Chebyshev polynomials of degrees $0,\dots,m-1$ evaluated at the distinct $\cos(\tau g_i)$ form an invertible matrix. Thus $P=V^{-1}CV^{-\mathsf T}$. There are $(m-1)^2$ mixed readings. Fewer fixed scalar readings of this form leave a nonzero kernel on the space of perturbations of $P$ with zero row and column sums, which has dimension $(m-1)^2$. A sufficiently small perturbation of a strictly positive table in either direction preserves positivity.
+
+`CERT` A diagonal scan can miss the direction of dependence at every gain. Condition the centered Poisson preparation of half-width $1/2$ on the first three positive magnitudes $g_i$ of the zeros. Normalize $p_i\propto(1/4+g_i^2)^{-1}$. Let $T_{12}=T_{23}=T_{31}=1$, put $-1$ at the reversed indices and zero on the diagonal. The two tables $pp^\mathsf T\pm\varepsilon T$ with $\varepsilon=\min_{i<j}(p_i p_j)/2$ are positive and have the same marginals. Fair signs preserve the centered single-channel laws. At $h=k$, antisymmetry gives $X_h^\mathsf T T X_h=0$, writing $X_h=(X_h(g_i))_i$. At $h=\pi/g_1$ and $k=\pi/g_2$, the plus-minus difference in normalized readings is $2\varepsilon X_h^\mathsf T T X_k\in(0.025230,0.025232)$ by $192$-bit interval evaluation of the three ordinates and their cosines. This experiment distinguishes which channel carries which magnitude even though it has no access to the signs.
 
 ### Can a single gain distinguish all zero ordinates? {#ou-cayley-full-spectrum-gain}
 

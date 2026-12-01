@@ -1,4 +1,4 @@
-# Shell-Triality Algebra and Discrete Anomaly Inflow
+# 9.3 Shell-Triality Algebra and Discrete Anomaly Inflow
 
 ## 9.3.1 Minimal $\mathfrak{su}(5) \oplus \mathfrak{su}(10)$ Closure and Locking Potential Thresholds
 

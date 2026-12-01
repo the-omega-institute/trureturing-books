@@ -1,4 +1,4 @@
-# CM Weil 局部化与短窗障碍
+# I.4 CM Weil 局部化与短窗障碍
 
 短支撑的强制性只控制局部测试。下面接续[完整 CM Weil 形式及其 Gamma 能量](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-weil-tests)，推导滑动窗口的精确交互项，再检验局部裕量能否覆盖该项。全部分析仍属手工推导（`ARGUED`）。
 

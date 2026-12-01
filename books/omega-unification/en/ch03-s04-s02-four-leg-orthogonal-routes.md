@@ -1,4 +1,4 @@
-# 3.4.1.1.2 Geometry and Timing of Four-Leg Orthogonal Routes
+# G.2 Geometry and Timing of Four-Leg Orthogonal Routes
 
 On the unit three-sphere, follow two arcs that meet at a right angle. The inner product of the first and last spinors equals the product of the cosines of the two arc lengths. After two more legs, one can compare the time accumulated along the route with the time inferred from its endpoints. The arithmetic clock uses the [short-delay readings of the Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp).
 
