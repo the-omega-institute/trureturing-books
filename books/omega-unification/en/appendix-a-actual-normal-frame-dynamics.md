@@ -165,6 +165,30 @@ Return to the original lapse bounds and window. Suppose the raw readings $v\tau(
 
 Take $v_*=c\sqrt{z_1}$ and $q=z_1/m^2<1$ in the smooth route examples above. Restricting their scans to $[z_0,z_1]$ keeps the raw discrepancy at most $C_1q^{k+1}$ and the distribution gap at least $c_1/(k+2)$. Choose the least nonnegative $k$ with $C_1q^{k+1}\le2\varepsilon$. The pointwise mean of the two scans is compatible with both distributions, so the recovery error for one of them is at least $c_1/[2(k+2)]$. As $\varepsilon$ tends to zero, $k$ grows proportionally to $\log(C_1/(2\varepsilon))$. Thus for fixed lapse bounds, route length and a fixed subcritical window of positive width, the optimal worst-case $W_1$ error for deterministic continuum readings has reciprocal-logarithmic order. [Lower-bound examples for the speed sweep](#ou-clairaut-speed-noise)
 
+### How many speeds determine a distribution on at most $r$ clock rates? {#ou-clairaut-finite-speed-sparse-rates}
+
+`ARGUED` Fix an integer $r\ge1$, lapse bounds $0<m<M$ and a known route length $L>0$. Let the arclength distribution $\mu$ have total mass $L$, with $P=\mu/L$ supported on at most $r$ unknown rates in $[m,M]$. At any $2r-1$ distinct constant coordinate speeds $0<v_j<cm$, the exact Clairaut arrival readings $v_j\tau(v_j)$ determine the support and weights of $P$. The length supplies the normalization $\int 1\,dP=1$, and each speed supplies one equation
+
+$$
+\frac{v_j\tau(v_j)}{L}=\int_{[m,M]}\sqrt{\lambda^2-z_j}\,dP(\lambda),\qquad z_j=(v_j/c)^2.
+$$
+
+Set $x=\lambda^2$, $f_0=1$ and $f_j(x)=\sqrt{x-z_j}$. On $x>\max_j z_j$, form the Wronskian of each prefix with functions in columns. Expand along the constant column. Factor the nonzero falling factorial $a_\ell=\prod_{h=0}^{\ell-1}(1/2-h)$ from derivative row $\ell$ and $(x-z_j)^{-1/2}$ from column $j$. With $t_j=(x-z_j)^{-1}$ the remaining entries are $t_j^{\ell-1}$, giving
+
+$$
+W(f_0,\ldots,f_k)=
+\left(\prod_{\ell=1}^k a_\ell\right)\left(\prod_{j=1}^k(x-z_j)^{-1/2}\right)
+\prod_{1\le i<j\le k}(t_j-t_i)\ne0 .
+$$
+
+Here $W(f_0)=1$, and the Vandermonde product is nonzero because the $z_j$ are distinct. By the Rolle argument of Chapter 10, a nontrivial combination of the first $s$ functions has at most $s-1$ distinct zeros. At each step divide the functions by the first and differentiate. Division preserves nonvanishing of the leading Wronskians, and expansion along the normalized constant column gives the corresponding Wronskians of the derivatives of the remaining functions. Rolle's theorem then gives the zero count by induction. [Finite mixtures in §10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear)
+
+Suppose two candidates give the same readings. Push their difference forward by $\lambda\mapsto x$. A nonzero difference has $s\le2r$ support nodes $x_i$. The first $s$ equations, including the mass row, have an invertible matrix $(f_j(x_i))_{0\le j<s,\,1\le i\le s}$. A row dependence would give a nontrivial combination vanishing at all $s$ nodes. Hence every weight of the difference is zero, a contradiction.
+
+For sharpness, fix any $2r-2$ distinct positive subcritical speeds and any levels $m<\lambda_1<\cdots<\lambda_{2r}<M$. Evaluate the mass row and all probe rows at $x_i=\lambda_i^2$. Let $D_i$ be the determinant after deleting column $i$. Each $D_i$ evaluates the same continuous determinant on an increasing $(2r-1)$-tuple. The zero count makes this determinant nonzero throughout the connected domain of ordered tuples, so all $D_i$ have the same sign. Cofactor expansion gives a null vector $d_i=(-1)^iD_i$ with alternating signs and $r$ nodes of each sign. The mass row balances its positive and negative parts. Normalizing each part on the corresponding rates $\lambda_i$ gives two probabilities with disjoint $r$-point supports and identical readings. For $r=1$ only the mass row remains, which any two distinct point masses satisfy.
+
+One smooth lapse field realizes these plateau distributions on the disjoint tracks of G.10. Both profiles start at $m$, visit all $\lambda_i$ in order and return to $m$, using identical smooth transitions of fixed arclength with all derivatives zero at the ends. Reserve the same total plateau length $A>0$ on each track and allocate it in proportion to its weights, allowing zero length at unused levels. Translating a transition in arclength preserves its distribution. Set the lapse to $m$ on the rest of each route. The angular cutoffs of G.10 extend both profiles to one field, with full arclength distributions $\mu_i=\beta+A P_i$ for the common background $\beta$ from transitions and the rest of the route. Subtracting the known contribution of $\beta$ from each reading and dividing by $A$ gives the finite-support problem above. A nonconstant continuous transition traverses an interval of rates and spends positive arclength in every open subinterval. The probe count concerns exact readings. The preceding logarithmic error bound concerns noisy readings across a continuous speed window. [Shared lapse construction in G.10](appendix-a-arc-body-transport.md#ou-clairaut-proper-time-speed-sweep)
+
 ## Inverting and calibrating four anchored normal clocks {#ou-four-anchor-normal-clock-calibration}
 
 [Actual right joins and their endpoint normal clock](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
