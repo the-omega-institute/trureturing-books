@@ -311,6 +311,99 @@ At each prime power the incoming summand starts at zero. On compact delay interv
 
 Let $\psi(x)=\sum_{n\le x}\Lambda(n)$, with the value just after each jump. The rescaled difference $R(x)=2[ZF(\log x)-G_0(\log x)]/\sqrt x$ equals $\int_1^x\psi(t)t^{-2}\,dt$, since the integral of each summand begins at $n$. Thus $R$ is continuous and nondecreasing and $x^2R'_+(x)=\psi(x)$ for every $x>1$, including prime powers. The averaging that smooths the prime staircase is explicit, as is the one-sided derivative that recovers its jumps.
 
+`MODEL` A prime-power counter can use the geometric clock directly. Measure an acute arc of length $a$ in units $t=-\log\cos a$. Start the counter at a real coordinate $A\ge5000$, advance to $B=Ae^t$, and record $P_A(t)=\sum_{A<n\le B}\Lambda(n)/n$. Geometric times add at a right-angle junction. When the second leg takes over the first leg's terminal coordinate, the two readings satisfy $P_A(t)+P_{Ae^t}(u)=P_A(t+u)$ exactly. The half-open intervals count a prime power at the common boundary once. Carrying the counter coordinate across the junction is an instrument choice.
+
+`ARGUED` How wide a window makes the mean reading per unit time approach one? Write $E(x)=\psi(x)-x$. The frozen Chebyshev estimate gives $|E(x)|\le(7/8)\sqrt{x}\log^2 x$ for real $x\ge5000$. The frozen classical theorem supplies its RH argument. Partial summation gives $P_A(t)-t=E(B)/B-E(A)/A+\int_A^B E(x)x^{-2}\,dx$. Integrating the error bound gives
+$$
+|P_A(t)-t|\le\frac78\left(\frac{3\log^2 A+8\log A+16}{\sqrt A}
+-\frac{\log^2 B+8\log B+16}{\sqrt B}\right).
+$$
+An antiderivative of $x^{-3/2}\log^2x$ is $-2(\log^2x+4\log x+8)/\sqrt x$. The absolute error therefore tends uniformly to zero over $t\ge0$ as $A\to\infty$. For positive windows varying with $A$, the condition $t\sqrt A/\log^2 A\to\infty$ suffices for $P_A(t)/t\to1$. [Frozen Chebyshev estimate](https://github.com/the-omega-institute/trureturing/blob/c6e33789b62838156275034ddf2ce5a2fd8edc47/D5/S3/Weil/Mertens/Cryptids/Schoenfeld.lean#L45) · [Frozen classical RH](https://github.com/the-omega-institute/trureturing/blob/c6e33789b62838156275034ddf2ce5a2fd8edc47/D5/S3/Zeros/GRH.lean#L18)
+
+A junction at a power of two tests a much narrower window. Put $q=2^k$ with $k\ge13$, $A=q-1/2$ and $t=\log(q/A)$. Two equal legs of length $\arccos(e^{-t})$ can meet at a right angle. The first window contains only $q$, and $q<q^2/A<q+1$ leaves the next carried window empty. The shortcut registers $(\log2)/q$. Resetting both legs to $A$ counts that jump twice. For repeated observations with a fixed total time scale $S>0$, take $N=\lfloor S/t\rfloor$ equal exposures. As $k\to\infty$, $Nt\to S$ and $qt\to1/2$. The carried reading $P_A(Nt)$ tends to $S$, while the reset sum $N(\log2)/q$ tends to $2(\log2)S$. The choice of record carried across each junction can affect the total even in the limit of fine time slices.
+
+`MODEL` Can the mean of a single exposure reveal a coordinate reset? Near the same prime power $q=2^k$, set $t=(\log2)/(2q)$ and choose $0<d_q<t$. Use two reset coordinates $A_\pm=q\exp(-t\pm d_q)$. Both lie in $(q-1,q)$ since $q e^{-2t}>q-\log2>q-1$. The positive choice crosses $q$ and stops short of the next integer since $q e^{d_q}<q+1$. The negative choice ends below $q$. The two readings are $2t$ and zero, even when the positive perturbation $d_q$ tends arbitrarily rapidly to zero.
+
+Choose the first sign with equal probabilities. At each subsequent exposure, independently decide with probability $\rho_N$ to draw a fresh fair sign. Otherwise retain the previous sign. Fix $S>0$, put $N=\lfloor S/t\rfloor$ and write $Y_N$ for the total reading. Each exposure has marginal mean $t$. Two signs separated by $h$ exposures remain correlated only when all intervening refresh decisions keep the old sign. Thus $\mathbb EY_N=Nt$ and
+$$
+\operatorname{Var}(Y_N)=t^2\left[N+2\sum_{h=1}^{N-1}(N-h)(1-\rho_N)^h\right].
+$$
+
+If $N\rho_N\to\lambda<\infty$, the sum with weights $(N-h)/N^2$ is a Riemann sum, giving $\operatorname{Var}(Y_N)/S^2\to2\int_0^1(1-x)e^{-\lambda x}\,dx$. This equals $2(\lambda-1+e^{-\lambda})/\lambda^2$ at $\lambda>0$ and one at $\lambda=0$. If $N\rho_N\to\infty$, summing the geometric series gives $\operatorname{Var}(Y_N)\le t^2N(1+2/\rho_N)\to0$. Conversely, any bounded subsequence of $N\rho_N$ has a convergent subsequence on which the integral is strictly positive. Thus $Y_N$ converges to $S$ in mean square exactly when $N\rho_N\to\infty$. Choosing either coordinate once and then carrying it forward gives the limit $S$ for both starting choices by the uniform bound above. These comparisons concern repeated exposures of equal duration. Coordinate resets and sign refreshes specify the physical preparation.
+
+`ARGUED` The same preparation gives a second way to measure memory. For $N\ge1$, count the records at either extreme, $Y_N=0$ or $Y_N=2Nt$. A refresh changes a fair sign with probability $1/2$. Equivalently, start with a fair sign and independently flip it at each boundary with probability $\rho_N/2$. This gives the same transition probabilities. The number $K$ of actual flips is binomial with parameters $N-1,\rho_N/2$, independent of the first sign. The total probability of the two extreme readings is exactly $(1-\rho_N/2)^{N-1}$, split equally. When $N\rho_N\to\lambda<\infty$, their combined probability tends to $e^{-\lambda/2}$.
+
+For the readings between the extremes, condition on $K=m\ge1$. The $m$ flip boundaries form a uniformly chosen subset of the $N-1$ available boundaries. At fixed $m$, dividing the successive run lengths by $N$ gives in the limit the spacings of $m$ uniform order statistics, with joint density $m!$ on the unit simplex in its first $m$ coordinates. Write $i=\lceil(m+1)/2\rceil$ and $j=\lfloor(m+1)/2\rfloor$. For a positive initial sign the fraction $Y_N/(2Nt)$ is the total length of the $i$ positive runs. Integrating the constant density at fixed fraction $x$ gives the beta density proportional to $x^{i-1}(1-x)^{j-1}$. A negative initial sign exchanges $i,j$. Mixing these two laws equally and mixing over the limiting Poisson flip count of mean $\lambda/2$ gives the full limiting distribution, with the extreme readings assigned to $m=0$. One or two actual flips each yield a uniform limiting fraction after averaging over the first sign. Thus the record histogram contains a memory measurement even when the average of every individual exposure is calibrated.
+
+`MODEL` How does a paired-zero phase detector see the fluctuations of the prime counter? Refresh the sign independently on every exposure, keeping the same dyadic windows and $N=\lfloor S/t\rfloor$. Compare the counter with a reference clock reporting the geometric time $Nt$. The time difference is $\delta=t\sum_{j=1}^N X_j$ with independent fair signs $X_j$. Assign both arms the same signed zeta ordinate $\gamma$, sampled independently of the signs, and read their relative phase $e^{i\omega\gamma\delta}$ at a fixed gain $\omega\ne0$. For the centered Poisson preparation of half-width $1/2$, put $D(s)=1-\mathbb E_\gamma\cos(s\gamma)$ and let $C>0$ be its short-delay cusp coefficient. The mean real-part loss $L_N=\mathbb E D(\omega\delta)$ satisfies
+$$
+L_N=1-\mathbb E_\gamma\cos(\omega t\gamma)^N,\qquad
+L_N\sim\frac{C|\omega|S}{\sqrt{2\pi N}}\log N .
+$$
+
+`ARGUED` Conditioning on the ordinate gives the exact expression by independence. For the asymptotic, write $Z_N=\sum_j X_j/\sqrt N$ and $h=|\omega|t\sqrt N$. Then $h\sim|\omega|S/\sqrt N$. The central limit theorem and $\mathbb E Z_N^2=1$ give $\mathbb E|Z_N|\to\sqrt{2/\pi}$. Also $\mathbb E[|Z_N|\,|\log|Z_N||]$ is bounded uniformly, taking $0\log0=0$, since $x|\log x|$ is bounded on $[0,1]$ and at most $x^2$ above one. For any fixed small $b>0$, the probability of $h|Z_N|>b$ is at most $h^2/b^2$. Its contribution to the loss, bounded by two, is $O(h^2)$, and its contribution to $\mathbb E|Z_N|$ is at most $h/b$. On the remaining interval apply $D(s)\sim C|s|\log(1/|s|)$, taking $b$ small enough for any prescribed relative accuracy. This gives $L_N\sim Ch\log(1/h)\sqrt{2/\pi}$.
+
+For fixed finite bandwidth with positive second moment $\mu_2$, the quadratic expansion instead gives $L_N\sim\mu_2\omega^2 S^2/(2N)$. Indeed $\mathbb E Z_N^4=3-2/N$ bounds the fourth-order error by $O(h^4)$ for a fixed cutoff. If a single sign is retained throughout, the corresponding full-spectrum loss tends to $D(\omega S)$, positive at every $|\omega|S>0$. Indeed Landau's phase sum divided by the count of positive zeros tends to zero at each fixed nonzero delay, so the positive-mass phases cannot all agree. [Phase test with all signed ordinates](ch03-s04-poisson-preparations-and-clock-readouts.md) These predictions compare the same geometric time with three choices of which records the detector retains.
+
+`ARGUED` How much zero bandwidth is needed to recover half of the full loss in this reset experiment? Retain $0<\gamma\le T$ with multiplicity and normalize the weights $a_\gamma=(1/4+\gamma^2)^{-1}$ to sum to one within the window. Call the resulting loss $L_{N,T}$ and keep $h=|\omega|t\sqrt N$. If $hT\to b\in(0,\infty)$, then
+$$
+\lim\frac{L_{N,T}}{L_N}
+=\sqrt{\frac2\pi}\int_0^b\frac{1-e^{-v^2/2}}{v^2}\,dv
+=\operatorname{erf}(b/\sqrt2)-\sqrt{\frac2\pi}\,\frac{1-e^{-b^2/2}}{b}.
+$$
+The integrand extends to $1/2$ at zero and is positive at every finite $v$. Thus the limiting fraction determines $b$ uniquely. At half recovery the unique solution is in $(1.47040228435,1.47040228437)$, by direct interval evaluation of the last expression. Since $h\sim|\omega|S/\sqrt N$, the required height grows as $\sqrt N$.
+
+To see how the zero count enters, write $N_0(y)$ for the number of positive ordinates through $y$ with multiplicity. For fixed $x>0$, $N_0(x/h)\sim x\log(1/h)/(2\pi h)$. Thus the measures placing mass $2\pi h/\log(1/h)$ at each $h\gamma$ converge on compact intervals to ordinary length. In the retained sum the numerator at $v=h\gamma$ is $1-\cos(v/\sqrt N)^N$. Dividing by $v^2$ gives functions converging uniformly on each compact to $(1-e^{-v^2/2})/v^2$, including zero, by the expansion of $\log\cos(v/\sqrt N)$. Replacing $a_\gamma$ by $\gamma^{-2}$ before summation costs $O(h^2)$, using $1-\cos(h\gamma/\sqrt N)^N\le h^2\gamma^2/2$ and $\sum_{\gamma>0}\gamma^{-2}<\infty$. The unnormalized sum is therefore asymptotic to $h\log(1/h)/(2\pi)$ times the displayed integral without its prefactor. Its normalizer tends to $Z=\sum_{\gamma>0}a_\gamma$. Substituting $C=1/(4Z)$ in the full-spectrum loss above gives the claimed ratio. Integration by parts gives the error-function expression and the limits zero and one at the two ends. For cutoffs tending to infinity with $hT\to0$ or $hT\to\infty$, the same limits follow by bounding the unnormalized positive sums by those at fixed $hT$.
+
+`MODEL` The same prime-power junction can be prepared using rational spinors and the [bilateral half-turn words of §38.18](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner). Let $q=4^m$ for $m\ge7$, set $r=2^{-m-1}$ and $x=r^2=1/(4q)$, and prepare $(1+ri+rj+r^2k)/(1+r^2)$. The $C_i,C_j$ route and the $C_k$ route have identical final spinors. Connect the successive states by short great-circle arcs. The broken route has an exact right corner and equal leg lengths $\ell=2\arctan r$. Each leg takes logarithmic time $\tau=-\log\cos\ell=2\operatorname{artanh}x$ in units $K=1$. The direct arc takes $2\tau$.
+
+Choose the rational starting coordinate $A=qe^{-\tau}=q(4q-1)/(4q+1)$. Then $q-1<A<q$ and $q<qe^\tau<q+1$. The first leg reaches $q$ exactly and the second carried window is empty. Acquire $M=\lfloor S/(2\tau)\rfloor$ identical comparisons at fixed $0<S<2\pi$, preparing the same spinor anew each time. A counter whose coordinate persists on each arm through the entire acquisition gives exactly $P_A(2M\tau)$ on both arms. This tends to $S$ by the uniform Chebyshev bound above. Reset the counter to $A$ on every recorded arc instead. Each direct acquisition now sees the jump $(\log2)/q$ once, and each broken acquisition sees it twice. Since $q\tau\to1/2$, the two reset totals tend to $(\log2)S$ and $2(\log2)S$ respectively.
+
+`ARGUED` Transport can be compared on the same preparations by replaying the oriented loop from the common base, along the broken route and back along the direct route. Within each fixed preparation every replay acts about the same tangent-frame axis. The round Levi-Civita angle per replay is the spherical excess $\alpha=2\arctan x$ of the equal-leg right triangle. Hence the accumulated angle $M\alpha$ tends to $S/2$, using $\alpha/\tau\to1$. The restriction on $S$ keeps that limit inside the principal-angle interval. For the reference Hopf connection and orientation of the linked calculation, the loop integral is $J=(2/3)\ell^3+O(\ell^5)$. Since $\tau\sim\ell^2/2$, the accumulated integral $MJ$ tends to zero. The acquisition time $S$ is measured separately along each route in the comparison. The additional return arc belongs to the separate loop-transport measurement. This family gives the endpoint, elapsed time, two counting protocols and two transports for the same sequence of shrinking native corners.
+
+`ARGUED` What changes if the instrument counts only primes? Set $Q_A(t)=\sum_{A<p\le B}(\log p)/p$ where $B=Ae^t$. The contribution of higher powers has an expansion uniform in $B\ge A$ as $A\to\infty$,
+$$
+P_A(t)-Q_A(t)=A^{-1/2}-B^{-1/2}
++\tfrac12(A^{-2/3}-B^{-2/3})+O(A^{-3/4}\log^2 A).
+$$
+In particular, for fixed $t>0$, $\sqrt A(P_A(t)-Q_A(t))\to1-e^{-t/2}$. Both carried counters have the same smooth time limit. Their leading difference measures the prime squares.
+
+Indeed $\theta(y)=\sum_{p\le y}\log p=y+O(\sqrt y\log^2y)$. This follows from the frozen estimate for $\psi$ above, since primes $p\le\sqrt y$ each contribute at most $\log y$ to $\psi(y)-\theta(y)$. For $k=2,3$, summation by parts gives
+$$
+\sum_{p>y}\frac{\log p}{p^k}
+=-\frac{\theta(y)}{y^k}+k\int_y^\infty\frac{\theta(v)}{v^{k+1}}\,dv
+=\frac{y^{1-k}}{k-1}+O(y^{1/2-k}\log^2 y).
+$$
+Take $y=A^{1/k}$. For $k\ge4$, sum over all exponents first. Each prime $p\le A^{1/4}$ contributes at most $2\log p/A$ from powers above $A$. Above $A^{1/4}$ each prime contributes at most $2\log p/p^4$. Summing these bounds over integers gives $O(A^{-3/4}\log A)$. Subtract the tail at $B$ from the tail at $A$ to obtain the window expansion, with the error uniform for $B\ge A$.
+
+At the native junction $q=4^m$ above, the prime-only counter gives zero on every individually reset arc because the only integer it could record is composite. A junction centered at a genuine prime can instead greatly amplify the reset reading. Let $p$ increase through primes, take $A=p-1/2$ and give each exposure time $t=\log(p/A)$. Its window contains just $p$. With $N=\lfloor S/t\rfloor$ and $S>0$ fixed, the reset total is $N\log p/p\sim2S\log p$, whereas the continuously carried total tends to $S$. This latter construction uses freely chosen exposure times. It quantifies the difference between a smooth count over a carried window and repeatedly reading a single prime.
+
+`ARGUED` The same divergence at genuine primes is attainable with rational native spinors over a range of starting coordinates. For any prime $p\ge5003$ put $n=\lceil\sqrt p\rceil$, $r=1/(2n)$ and use the native right corner above. Its per-leg counter multiplier is $v=e^\tau=(4n^2+1)/(4n^2-1)$. The exact set of $A$ for which $p$ is the only integer in the full window and falls on the first leg is
+$$
+\max(p-1,p/v)\le A<\min(p,(p+1)/v^2).
+$$
+The first lower bound excludes $p-1$ under the half-open convention, and the second includes $p$ by the first endpoint. The two upper bounds exclude a start at $p$ and exclude the next integer from the full window.
+
+In particular the whole interval $p-3/8\le A\le p-1/8$ works. On it, $(p-3/8)(v-1)>3/8$ follows from $n<\sqrt p+1$ and $p>6\sqrt p+15/4$. Also $p(v^2-1)=16pn^2/(4n^2-1)^2\le(1-1/(4n^2))^{-2}<9/8$. Thus even the smaller first endpoint exceeds $p$ and the larger final endpoint is below $p+1$. As $p$ increases, $p(v-1)\to1/2$ and $p(v^2-1)\to1$, so the width of the exact interval tends to $1/2$.
+
+Repeat the two-route comparison $M=\lfloor S/(2\tau)\rfloor$ times as for the powers of four. Since $p\tau\to1/2$, a reset on every recorded arc gives direct and broken totals asymptotic to $S\log p$ and $2S\log p$. The counter carrying its coordinate through the acquisition tends to $S$ on both routes, uniformly for these starting coordinates. The spinors are rational at every $p$. In particular the divergence persists with an absolute starting-coordinate tolerance of $1/8$ about $p-1/4$.
+
+`MODEL` Another observer may choose a different unit fiber direction $n=(n_i,n_j,n_k)$ at the same rational native corner. Calibrate the phase of its signed Hopf integral as $e^{iMJ_n}$ and read the round-frame rotation as $e^{iM\alpha}$ using the positive loop orientation. These are scalar readings of two specified transports. Take $0<S<\pi$. In the [three-component loop calculation](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner), $J_n=n\cdot V$ where, putting $f=d/\sqrt{1+\cos^2\ell}$,
+$$
+V=(f-\ell\cos\ell,\ f\cos\ell-\ell,\ \ell\sin\ell).
+$$
+In the repeated experiment the limit is uniform over observer directions,
+$$
+MJ_n\longrightarrow S n_k,\qquad M\alpha\longrightarrow S/2 .
+$$
+Indeed $M=S/\ell^2+O_S(1)$ and $V=\ell^2 k+O(\ell^3)$. The limiting signed phases agree precisely on the latitude $n_k=1/2$, since the range of possible angle differences excludes nonzero multiples of $2\pi$. If the observer reports only the magnitude of the principal angle, agreement occurs at $|n_k|=1/2$.
+
+`ARGUED` At any sufficiently small fixed $\ell>0$, the directions giving exact equality of the lifted single-loop readings obey $n\cdot V=\alpha$. They form a circle since $\alpha/|V|=1/2+O(\ell^2)$. Can one direction stay on these circles as the arcs shrink? For a fixed $n$ with $n_k=1/2$, the expansion of the three components gives
+$$
+M(J_n-\alpha)=\frac S3(2n_i-n_j)\ell+O_S(\ell^2).
+$$
+The first-order discrepancy vanishes only for $(n_i,n_j)=\pm\sqrt{3/20}(1,2)$. At those directions $n_i V_i+n_j V_j=O(\ell^5)$. Meanwhile $V_k/2=\ell^2/2-\ell^4/12+O(\ell^6)$ and $\alpha=2\arctan(\tan^2(\ell/2))=\ell^2/2+\ell^4/12+O(\ell^6)$. The repeated discrepancy is consequently $-S\ell^2/6+O_S(\ell^3)$. Every fixed direction therefore distinguishes the two signed readings at sufficiently small positive scales, including directions where their limits agree. The gate endpoints and the carried prime count are independent of this fiber calibration.
+
 For the unmodified loss $D$, the first prime gives a sharp local maximum at $s=\log2$. The smooth solution gives $4.87136<D'(\log2-)<4.87137$. Subtracting $\log2/(2Z\sqrt2)$ gives $-5.73947<D'(\log2+)<-5.73945$. Both one-sided slopes were enclosed with $200$-bit interval arithmetic. The smooth local maximum already found before $\log2$ and this prime-power maximum have different signatures in a delay scan.
 
 `CERT` The positive excess before the first prime can change sign when the gain is increased. Keep the same two native half-turn words and fix the rational input $t=5/6$. Now $\cos\ell=11/61$, the leg delay is $u=10g/\sqrt{61}$ and the direct delay is $ku$ with $k=\sqrt{72/61}$. The paths, their logarithmic times, and their reference Hopf transport all stay fixed as the detector gain $g$ varies. In particular the signed integral above satisfies $1.26329<J<1.26330$ throughout.

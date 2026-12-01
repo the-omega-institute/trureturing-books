@@ -153,6 +153,10 @@ $$
 
    怎样用 §38.18.1 的 Hopf 纤维读出两条路的差别？另选位置图 $z=R(2u-1+2iw)$、$R>0$，把同一起始旋量沿标准连接水平搬运。截面 $\psi(z)=(1,z)/\sqrt{1+|z|^2}$ 的连接形式为 $A=\operatorname{Im}(\bar z\,dz)/(1+|z|^2)$，水平相位为 $e^{-i\int A}$。S 弧的两半段关于中心反演，积分抵消。上外半圆的极角从 $\pi$ 减到 $0$，积分为 $-\pi R^2/(1+R^2)$。因此 S 弧终点相对于外弧终点的相位是 $e^{-i\pi R^2/(1+R^2)}$。用 $q=z_1+jz_2$ 表示复旋量 $(z_1,z_2)$，共同复相位作用在四元数右侧。取 $R=1$，两路终点相差右乘 $-i$。依次右乘下文的 $\bar g_1$、$\bar g_2$ 能给出同一作用，因为 $g_2g_1=i$。固定 $i$ 轴的 Hopf 读出看见同一端点，换用 $j$ 轴则看见两个对径点。若再用凯莱模 $R=|(\rho-1)/\rho|$ 标定这个位置图，[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 给出 $\operatorname{Re}\rho=1/2$，再由 [@thm-cayley-critical-line-criterion] 得 $R=1$。这一步选取了标尺与连接，谱高仍需单独记录。[相对相位、两门实现与离轴残差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264712398)
 
+   在这个单位尺度的位置图中，起点 $z=-1$ 的旋子是 $q_0=(1-j)/\sqrt2$。两路从起点到终点的姿态转角都是 $\pi$。若在起点与共同弧长钟的半程各读一次有序双轴，外弧的相对姿态转角为 $\pi/2$，S 弧为 $\arccos[(\cos(2\alpha)-1)/2]$，其中 $\alpha=\pi(1-1/\sqrt2)/2$ 是 S 弧前半段积出的水平相位角。这两个转角约为 $90^\circ$ 和 $101.370352^\circ$。即使各试次的门地址、初始纤维相位与固定实验室标架未知，只要每次姿态报告的转角误差严格小于两角之差的四分之一，就能判路。达到该值（约 $2.842588^\circ$）时，两路能给出同一对报告。[半程水平提升与临界误差的取等构造](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7296278592)
+
+   若在同一试次的终点再读一次，三次姿态必须共用同一标定。外弧首末的单位旋子正交，半程旋子是两者的归一化和。S 弧的两端为 $(1\mp j)/\sqrt2$，半程为 $\exp(i\alpha)$。令 $\tau$ 为 $(0,\alpha)$ 中满足 $\cos(\alpha-\tau)=(1+\cos\tau)/2$ 的角。固定标架下，半程与两端的最佳配准在这两个量相等时达到。逐次主转角误差严格低于 $\alpha-\tau\approx10.909103^\circ$ 即可判路。等号处，允许两种制备有各自的固定纤维初相时，同一枚门也能给出三份相同报告。[三次姿态的配准与取等构造](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7297357693)
+
    **手工推导。** 固定连接，若两路在 $R=1$ 的图中共同平移 $\delta=a+ib$，相对相位变为 $e^{-i\Phi(\delta)}$。原图中两路围成的有向区域记为 $D$。由 Stokes 公式，$\Phi$ 是 $D+\delta$ 上曲率密度 $2/(1+|z|^2)^2$ 的积分。在中心有 $\Phi(0)=\pi/2$，其微分为 $-\pi\,da/(2\sqrt2)-db$，所以中心附近的单相位等值集是一条曲线。
 
    再把未平移的路径图绕中心转四分之一圈，然后施加同一实验室平移。径向曲率密度给出第二相位 $\Phi(-i\delta)$。令 $G$ 收集两个相位的连续实值，记 $s=\sqrt{1+\pi^2/8}$。$G$ 在中心的导数是放大倍数为 $s$ 的旋转。密度的 Hessian 范数至多为 $8$，乘以区域面积 $\pi/2$ 可界每个相位的二阶变化。对半径 $s/(8\sqrt2\pi)\approx0.04204919$ 的闭盘内任意两个偏移，有
@@ -476,7 +480,7 @@ $$
 
    若固定一个门步，改问门前的自旋沿 $i$ 测过一次，还是先沿 $i$ 再沿 $j$ 测过两次，一个门比特就能改变答案。两路用相同总时长，测量均为强度 $\eta$ 的无偏二值 Lüders 测量，舍去测量结果。测量轴上的极化保留，横向极化乘以 $\lambda=\sqrt{1-\eta^2}$。从六十四卦均匀抽门，在探针自旋上读右旋子 $u_s=(1+s_1i+s_2j+s_3k)/2$ 的作用 $r\mapsto u_s r\bar u_s$。擦去门标签后，八个右旋子的平均把两路的任何输入都送到完全混合态。
 
-   现在随自旋保留一个符号 $t$。读头以概率 $(1-v)/2$ 翻转 $s_1$，其中 $0\le v\le1$。翻转所用的随机量独立于整枚门和输入自旋。因此，对每个完整门地址 $s$ 都有 $\Pr(t\mid s)=(1+t s_1v)/2$。给定 $t$，八个旋转的条件平均把 $r$ 送到 $tv(i\times r)/2$。按符号撤去绕 $i$ 的四分之一转，令 $y=v\lambda/2$，则一次与两次的 Bloch 矩阵分别是 $\operatorname{diag}(0,y,y)$ 与 $\operatorname{diag}(0,y,\lambda y)$。沿 $k$ 制备和测量即读出两路的最大差，未减半的 diamond 距离为 $v\lambda(1-\lambda)/2$。例如 $\eta=3/5$ 且门比特正确率为 $7/8$ 时，距离为 $3/50$。在带相位参考的钟上，可另行为 $s_1=\pm1$ 制备指针地址 $x_0\pm d$。设给定整枚门和输入自旋时，二值读数的分布只依赖所选地址 $x$，其均值为 $\sin[\gamma(x-x_0)]$，其中 $\gamma$ 为经典 RH 下一个非平凡零点的正纵标，按已知相位定向便有 $v=|\sin(\gamma d)|$。因而同一台仪器在 $\gamma d\in\pi\mathbb Z$ 处给出完全相同的输出，在 $0<\lambda<1$ 的其余相位能分辨测量路线。[条件通道的推导、六十四门枚举与双端口实现](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7288388775)
+   现在随自旋保留一个符号 $t$。读头以概率 $(1-v)/2$ 翻转 $s_1$，其中 $0\le v\le1$。翻转所用的随机量独立于整枚门和输入自旋。因此，对每个完整门地址 $s$ 都有 $\Pr(t\mid s)=(1+t s_1v)/2$。给定 $t$，八个旋转的条件平均把 $r$ 送到 $tv(i\times r)/2$。按符号撤去绕 $i$ 的四分之一转，令 $y=v\lambda/2$，则一次与两次的 Bloch 矩阵分别是 $\operatorname{diag}(0,y,y)$ 与 $\operatorname{diag}(0,y,\lambda y)$。沿 $k$ 制备和测量即读出两路的最大差，未减半的 diamond 距离为 $v\lambda(1-\lambda)/2$。例如 $\eta=3/5$ 且门比特正确率为 $7/8$ 时，距离为 $3/50$。在带相位参考的钟上，可另行为 $s_1=\pm1$ 制备指针地址 $x_0\pm d$。选取虚部 $\gamma>0$ 的非平凡黎曼零点。由冻结定理 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)，这个零点可写为 $1/2+i\gamma$。钟以 $\gamma$ 为频率。设给定整枚门和输入自旋时，二值读数的分布只依赖所选地址 $x$，其均值为 $\sin[\gamma(x-x_0)]$。按已知相位给读数定向，便有 $v=|\sin(\gamma d)|$。因而同一台仪器在 $\gamma d\in\pi\mathbb Z$ 处给出完全相同的输出，在 $0<\lambda<1$ 的其余相位能分辨测量路线。[条件通道的推导、六十四门枚举与双端口实现](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7288388775)
 
    仪器也可以选择记录门的哪一个比特。沿 $i$ 制备正极化，右卦把这根轴等概率送到 $+j,-j,+k,-k$。记录出射方向在 $j+k$ 上的投影符号，再按这个符号测量 $(j+k)/\sqrt2$，可获得 $(1-\lambda)/\sqrt2$ 的未减半通道距离。在所有使用一个无噪声门比特的方案中，这个距离最大。用两位记录四个有符号方向，则达到 $1-\lambda$。四个方向各自的概率和右旋子的二阶矩给出了这两个上界。[最佳单比特编码与逐门复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7289078969)
 
@@ -500,7 +504,7 @@ $$
    $$
    在该时刻，墙路读数是带符号坐标轴，直路与其最接近的坐标分量决定距离。两分支分别由采用同一门的配对和相差一个带符号三轴循环的配对达到。这些配对沿整段路线的距离都不超过 $D$。锐噪声半径为 $D/2$。用 [§31.9.1](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-1) 的 RH 临界线 Cayley 角标定时，高谱首项为 $1/(4h_0)$，其中 $h_0$ 是实际零点的高度。 [全程距离界与独立四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270721108)
 
-   也可按高度取样生成这些标签（模型与手工推导）。对每枚正零点 $\rho=1/2+i\gamma$，令 $\theta_p=\gamma\log p$，以 $\operatorname{sgn}\cos(2^j\theta_p)$ 给寄存器素数 $p$ 指定第 $j$ 步的爻，遇零取正。六个素数的对数在有理数上线性无关，故每个非零整数模态的频率 $t=\sum_p k_p\log p$ 均非零。取 $X=e^{|t|}$，经典 RH 把 $X^\rho$ 写成共同因子 $\sqrt X$ 与相位 $e^{i\gamma\log X}$ 的乘积。负频率取共轭。由 [@thm-ch34-landau-inclusive-cutoff]，固定 $t$ 的相位和为 $O_t(T)$，其中 $0<\gamma\le T$ 且按解析重数计。除以黎曼–冯·曼戈尔特公式给出的计数 $N(T)\sim T\log T/(2\pi)$，再用韦伊判据，六个初始相位等分布于六维环面。
+   也可按高度取样生成这些标签（模型与手工推导）。由冻结定理 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每枚虚部为 $\gamma>0$ 的非平凡黎曼零点均可写成 $\rho=1/2+i\gamma$。令 $\theta_p=\gamma\log p$，以 $\operatorname{sgn}\cos(2^j\theta_p)$ 给寄存器素数 $p$ 指定第 $j$ 步的爻，遇零取正。六个素数的对数在有理数上线性无关，故每个非零整数模态的频率 $t=\sum_p k_p\log p$ 均非零。取 $X=e^{|t|}$，于是 $X^\rho$ 分解为共同因子 $\sqrt X$ 与相位 $e^{i\gamma\log X}$ 的乘积。负频率取共轭。由 [@thm-ch34-landau-inclusive-cutoff]，固定 $t$ 的相位和为 $O_t(T)$，其中 $0<\gamma\le T$ 且按解析重数计。除以黎曼–冯·曼戈尔特公式给出的计数 $N(T)\sim T\log T/(2\pi)$，再用韦伊判据，六个初始相位等分布于六维环面。
 
    对固定字长，取整边界是零测集。离开边界时，平移半周翻转首爻，倍增后的各爻保持原值。倍增保持均匀测度，按字长归纳，每个长度 $d$ 的门字占正零点的比例趋于 $64^{-d}$。因此，对 $0<\gamma\le T$ 的正零点按重数各取一个双门字，其中保持同纤维等价关系的比例趋于 $1/2$。逐步倍增属于给定的编码规则。[六爻取样推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264642771)
 
@@ -518,7 +522,7 @@ $$
    $$
    实际零点对的存在性由前段在检验函数正支撑内的计数下界给出。固定 $b$ 和充分大的固定 $K$，每对有序门名的符号权重和上述恢复总权重与各自极限的差均为 $O(\log\log T/\log T)$。既约有理频率 $a/c$ 的共振系数由 $\log^2(2ac)/\sqrt{ac}$ 控制，在六个素数的傅里叶模态上可求和。把高度差从 $b$ 移到实际值时，移动的符号边界造成额外误差。
 
-   令 $L=\log T$，把检验函数改为 $R_*(u)=(1-u^2/A^2)[\sin(\pi u/96)/(\pi u/96)]^6$，在 $u=0$ 处连续取值。取充分大的固定 $A>0$ 使积分为正，并以 $b-4\pi A/L$ 为高度差中心。较快的尾部衰减使移动边界的误差降至 $O(1/L)$。用新试验的符号总权重归一化后，每对门名和恢复总权重都以 $O(1/L)$ 的误差趋向上面的同一极限。解析估计使用经典 RH，有限旋子的恢复判据来自四元数运算。 [有限高度误差推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7270789238)
+   令 $L=\log T$，把检验函数改为 $R_*(u)=(1-u^2/A^2)[\sin(\pi u/96)/(\pi u/96)]^6$，在 $u=0$ 处连续取值。取充分大的固定 $A>0$ 使积分为正，并以 $b-4\pi A/L$ 为高度差中心。较快的尾部衰减使移动边界的误差降至 $O(1/L)$。用新试验的符号总权重归一化后，每对门名和恢复总权重都以 $O(1/L)$ 的误差趋向上面的同一极限。解析估计用到 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 给出的零点实部 $1/2$。有限旋子的恢复判据来自四元数运算。 [有限高度误差推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7270789238)
 
    当 $b$ 随 $T$ 缩小时，翻转 $h$ 爻的指定有序门名对在冻结差值 $b$ 的 Haar 模型中有 $b^h$ 阶质量。用 $(1-u^2/A^2)[\sin(\pi u/192)/(\pi u/192)]^{12}$ 作检验，仍取中心 $b-4\pi A/L$ 与充分大的固定 $A,K$。对 $0\le b\le1/2$，归一化符号权重与该 Haar 质量的差在 $h=0$ 时为 $O(1/L)$，在 $1\le h\le6$ 时为 $O((b+L^{-1})^{h-1}/L)$。比较两次截断时保留余弦项，给出直至 $b=0$ 的统一正归一化下界。每个额外翻转爻把移动边界限制在另外一个窄带，保留了误差中的小体积因子。因此当 $bL\to\infty$，每对门名的相对误差为 $O(1/(bL))$，带顶窗口内至少有常数倍 $b^hT/L$ 个实际有序零点对的高度差落在 $[b-6\pi A/L,b-2\pi A/L]$ 内，仍按解析重数计。 [缩小高度差时的误差与计数](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7270987449)
 
