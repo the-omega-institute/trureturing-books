@@ -928,6 +928,6 @@ $$
 
 Here $D=T[g(\mu)-\mathbb E g(V)]$. Taylor's formula with integral remainder about $\mu$ bounds the concavity loss using the minimum and maximum of $-g''$ on $[m,M]$. On a finite interval $[\theta_a,\theta_b]$ the second moment follows from $\bigl(\sin\theta/(3-\cos\theta)\bigr)'=8/(3-\cos\theta)^2-3/(3-\cos\theta)$. Both contributions are positive on the open arm.
 
-<a id="ou-taiji-gate-planar-clock"></a>[Native gate words and the planar clock](appendix-a-actual-body-transport.md#ou-taiji-gate-planar-clock).
+<a id="ou-taiji-gate-planar-clock"></a>[Native gate words and the planar clock](appendix-a-actual-body-transport.md#ou-planar-clock-native-gate-word).
 
-<a id="ou-taiji-gate-action-direction-inverse"></a>[Inverting a single direction report](appendix-a-actual-body-transport.md#ou-taiji-gate-action-direction-inverse).
+<a id="ou-taiji-gate-action-direction-inverse"></a>[Inverting a single direction report](appendix-a-actual-body-transport.md#ou-planar-clock-direction-inverse).

@@ -970,7 +970,7 @@ It remains to pad the ratio $C/B<1$ by an identity route. For a positive residue
 
 Under the persistent RH mark calibration the same logged clock gives the same scalar $e^{-\kappa\lambda \tau}$ with $\tau=-2\log C$ for each of these different signed endpoints. Equality of physical duration at fixed speed is a separate arclength constraint. The construction uses rational raw normals on a common shell and the regular inverse Gauss image of each actual arc.
 
-## Native gate words and the planar clock {#ou-taiji-gate-planar-clock}
+## Native gate words and the planar clock {#ou-planar-clock-native-gate-word}
 
 `ARGUED` Use the directed Hopf quotient $\pi_i(q)=qi\bar q$ and the 64 bilateral gates $H(q)=aq\bar b$, where the left and right spinors are independently chosen from the eight trigrams. For a fixed gate word the same form holds with the corresponding ordered products $a,b$. The output of the Hopf quotient is $\operatorname{Ad}_a(q\bar b i b\bar q)$. It is constant on each right fibre $qS^1_i$ exactly when $\bar b i b=\epsilon i$, $\epsilon=\pm1$. The descended map is $G(N)=\epsilon\operatorname{Ad}_a N$ and preserves round lengths. For the connection $A_i=\langle i,q^{-1}dq\rangle$ the word satisfies $H^*A_i=\epsilon A_i$. A transported horizontal loop has its phase multiplied by $\epsilon$ modulo $2\pi$. [Native bilateral gates, §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
 
@@ -989,7 +989,7 @@ One calibrated rate at $\theta_A$ separates the six poles by at least $1/25$. Th
 
 For a fixed gate, tracking the target axis $i'=bi\bar b$ gives $\pi_{i'}(H(q))=\operatorname{Ad}_a\pi_i(q)$ and preserves the corresponding horizontal spaces. With time-dependent factors the comparison of connection readings includes $\langle\pi_i(q),a^{-1}\dot a\rangle-\langle i,b^{-1}\dot b\rangle$ from differentiating $aqb^{-1}$. A time-dependent transport comparison therefore needs the interpolating paths as well as the gate word.
 
-## One Taiji direction report and the descended gate action {#ou-taiji-gate-action-direction-inverse}
+## One Taiji direction report and the descended gate action {#ou-planar-clock-direction-inverse}
 
 `ARGUED` The two-step words descending through the fixed Hopf axis induce the 24 maps $G=\epsilon A$, with $\epsilon=\pm1$ and $A$ in the tetrahedral rotation group $A_4$. They are the three cyclic coordinate permutations followed by all choices of coordinate signs. The eight diagonal maps have 128 ordered realizations each, and the other sixteen maps have 64 each.
 

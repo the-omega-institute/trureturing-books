@@ -398,7 +398,7 @@ Put $\lambda=4a$. With probability $\lambda$ the reading splits the original mea
 
 At fixed $M$, $a$ is proportional to $(1+2r^m)(1+2r^n)$ for $r=-1/2$, so it suffices to maximize $r^m+r^n$. For even $M$, two even gaps give a positive sum maximized at the outer pair $(2,M-2)$ by strict convexity of $2^{-m}+2^{m-M}$. For odd $M$, writing $j$ for the even gap gives $2^{-j}-2^{j-M}$, strictly decreasing in $j$. The most informative reading is therefore exactly two steps from either end. One step from either end gives $a=0$. For example, at $M=6$ the gaps $(1,5),(3,3),(2,4)$ give $\lambda=0,2/11,6/11$, respectively. All three have mean prediction accuracy $17/32$. These probabilities count equally likely paths. A coherent path integral requires assigning a complex amplitude with a specified phase to each path and summing those amplitudes.
 
-`ARGUED` The same depth of four readings also recovers an arbitrary random endpoint law on the native orbit. Use each of the $24$ signed Hurwitz units as a reference $e$. For every possible endpoint $q$, the score coordinate $x=\langle q,e\rangle$ takes only the values $-1,-1/2,0,1/2,1$, with $x=1$ exactly at $q=e$. On these five values the point indicator is the polynomial
+`ARGUED` The [four readings of a shared endpoint](#spinor-ou-native-random-clock-moments) also recover an arbitrary random endpoint law on the native orbit. Use each of the $24$ signed Hurwitz units as a reference $e$. For every possible endpoint $q$, the score coordinate $x=\langle q,e\rangle$ takes only the values $-1,-1/2,0,1/2,1$, with $x=1$ exactly at $q=e$. On these five values the point indicator is the polynomial
 
 $$
 \mathbf{1}_{q=e}=\frac23(x+1)x(x^2-1/4).

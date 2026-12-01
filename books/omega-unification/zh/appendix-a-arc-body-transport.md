@@ -930,6 +930,6 @@ $$
 
 这里 $D=T[g(\mu)-\mathbb E g(V)]$。在 $\mu$ 处使用带积分余项的泰勒公式，以 $-g''$ 在 $[m,M]$ 的最小值和最大值夹住凹性损失。有限区间 $[\theta_a,\theta_b]$ 上的二阶矩可由 $\bigl(\sin\theta/(3-\cos\theta)\bigr)'=8/(3-\cos\theta)^2-3/(3-\cos\theta)$ 求得。上半弧内部的两项贡献均为正。
 
-<a id="ou-taiji-gate-planar-clock"></a>[原生门词与平面钟](appendix-a-actual-body-transport.md#ou-taiji-gate-planar-clock)。
+<a id="ou-taiji-gate-planar-clock"></a>[原生门词与平面钟](appendix-a-actual-body-transport.md#ou-planar-clock-native-gate-word)。
 
-<a id="ou-taiji-gate-action-direction-inverse"></a>[一次方向读数的反演](appendix-a-actual-body-transport.md#ou-taiji-gate-action-direction-inverse)。
+<a id="ou-taiji-gate-action-direction-inverse"></a>[一次方向读数的反演](appendix-a-actual-body-transport.md#ou-planar-clock-direction-inverse)。

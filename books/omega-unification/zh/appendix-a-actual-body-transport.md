@@ -931,7 +931,7 @@ $$
 
 在持续 RH 标记的校准下，对这些不同的带符号端点，同一对数钟给出同一个标量 $e^{-\kappa\lambda\tau}$，其中 $\tau=-2\log C$。固定速度下的物理时长相等需要独立的弧长约束。本构造在共同范数壳上使用有理原始法线及各实际圆弧的正则逆 Gauss 像。
 
-## 原生门词与平面钟 {#ou-taiji-gate-planar-clock}
+## 原生门词与平面钟 {#ou-planar-clock-native-gate-word}
 
 `ARGUED` 取有向霍普夫商 $\pi_i(q)=qi\bar q$ 与 64 个双侧门 $H(q)=aq\bar b$，左右旋子各自取八个卦旋子之一。固定门词仍有同样形式，$a,b$ 为相应的有序乘积。霍普夫商的输出为 $\operatorname{Ad}_a(q\bar b i b\bar q)$。它在每条右纤维 $qS^1_i$ 上为常数，当且仅当 $\bar b i b=\epsilon i$，其中 $\epsilon=\pm1$。下降后的映射为 $G(N)=\epsilon\operatorname{Ad}_a N$，保持圆球弧长。对联络 $A_i=\langle i,q^{-1}dq\rangle$，有 $H^*A_i=\epsilon A_i$，故输运后的水平闭环相位乘以 $\epsilon$，按 $2\pi$ 取模。 [原生双侧卦门 §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
 
@@ -950,7 +950,7 @@ $\theta_A$ 处的一次已校准速率读数以至少 $1/25$ 的间隔分开六�
 
 对固定门，跟踪目标轴 $i'=bi\bar b$ 得 $\pi_{i'}(H(q))=\operatorname{Ad}_a\pi_i(q)$，并保持相应水平空间。若因子随时间变化，对 $aqb^{-1}$ 求导会给联络读数添上 $\langle\pi_i(q),a^{-1}\dot a\rangle-\langle i,b^{-1}\dot b\rangle$。比较动态输运时，门词还需配合插值路径。
 
-## 用一次太极方向读数恢复下降后的门作用 {#ou-taiji-gate-action-direction-inverse}
+## 用一次太极方向读数恢复下降后的门作用 {#ou-planar-clock-direction-inverse}
 
 `ARGUED` 经固定霍普夫轴下降的两步门词诱导 24 个映射 $G=\epsilon A$，其中 $\epsilon=\pm1$，$A$ 属于四面体旋转群 $A_4$。它们由三种循环坐标置换与任意坐标换号组成。八个对角映射各有 128 种有序实现，其余十六个各有 64 种。
 
