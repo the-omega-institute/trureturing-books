@@ -392,14 +392,39 @@ Form $B_m$ from $m$ copies of $K_4$ by identifying the edge $01$ in all of them 
 
 $$
  C_1=c_*,\qquad C_m<\alpha\quad(m<\infty),\qquad
- C_m\ge 2/3>c_*\quad(m\ge2),\qquad \alpha-C_m=\Theta(m^{-1}).
+ C_m>2/3+1/4000>c_*\quad(m\ge2),\qquad \alpha-C_m=\Theta(m^{-1}).
 $$
 
 For the upper bound, gauge every edge out of $0$ to the unit quaternion, and fix the common endpoint potentials $x_0=x_1=1$. The single-page pinned bound gives a fit of radius at most $\alpha e$ on each page. Their private potentials combine to give the same bound on $B_m$. Duplicating a page preserves the defect and radius of an assignment, so $C_m$ is nondecreasing.
 
 **Two pages and the sharp small-defect radius.** For every $m\ge2$ and each fixed $0<e\le\pi/4$, the largest fitting radius on the book is exactly $2e/3$. For the upper bound, pin $01$ on every page. In this interval the collapsed quadrilateral gives the larger term $2e/3$ in the sharp pinned formula of Section E.8.1.15.2. A page of smaller defect satisfies the same bound with its own defect.
 
-For attainment, take unit spokes and $A=\exp(Ie)$, $B=C=\exp(-Ie)$ on the first page. Reverse all three angles on the second. Each page has maximum face defect $e$. The two three-edge paths from $0$ through the respective private vertices $2,3$ to $1$ have gain products $\exp(-2Ie)$ and $\exp(2Ie)$. Following the first path out and the second back gives a six-cycle of principal angle $4e\le\pi$. By bi-invariance and the triangle inequality, a fit with edge errors at most $r$ must satisfy $6r\ge4e$. Duplicating a page gives any larger page count. In particular $C_2\ge2/3>c_*$. The sharp two-page coefficient over all defects remains open.
+For attainment, take unit spokes and $A=\exp(Ie)$, $B=C=\exp(-Ie)$ on the first page. Reverse all three angles on the second. Each page has maximum face defect $e$. The two three-edge paths from $0$ through the respective private vertices $2,3$ to $1$ have gain products $\exp(-2Ie)$ and $\exp(2Ie)$. Following the first path out and the second back gives a six-cycle of principal angle $4e\le\pi$. By bi-invariance and the triangle inequality, a fit with edge errors at most $r$ must satisfy $6r\ge4e$. Duplicating a page gives any larger page count.
+
+**Two pages can exceed $2e/3$.** There is a book of two tetrahedra sharing only the edge $01$ for which $R/e>2/3+1/4000$. Put $a=546/625$, $h=1747/2000$, $k=4a^3-3a$, $c=\sqrt{k}$ and $b=\sqrt{(1-k)/2}$. We construct gains with defect $e=3\arccos a=\arccos k$ and exclude the fitting radius $r=2\arccos h$. Write $u=\cos r=2h^2-1$ and $s=\sin r$. Here $0<e<\pi/2$ and $0<r<\pi/3$.
+
+For standard imaginary units $I,J,K$ with $IJ=K$, take the cyclic square
+$$
+ P=c+bI-bJ,\quad Q=c+bI+bJ,\quad T=c-bI+bJ,\quad S=c-bI-bJ .
+$$
+Set $(p,q,t)=(PS^{-1},QS^{-1},TS^{-1})$. On the first page give all spokes from $0$ unit gain and give the directed edges $12,23,31$ gains $A=qp^{-1},B=p,C=t^{-1}$ respectively. The imaginary parts of $A,B$ are $2cbJ+2b^2K,2cbI+2b^2K$, so these gains do not commute. On the second page conjugate every gain by $(I+K)/\sqrt2$. This preserves the common edge and sends $(I,J,K)$ to $(K,-J,I)$. On each page the scalar parts of $A,B,C,ABC$ are the four successive side dot products of the square, all equal to $k$.
+
+Fix $x_0=1$. A fit at radius $r$ must have a single $W=x_1$ with $\operatorname{Re}W\ge u$. Its square root with positive real part is $\ell=\gamma+XI+FJ+YK$, where $\gamma\ge h$ and $\gamma^2+X^2+F^2+Y^2=1$. On the first page $y=x_2B$ must be within $r$ of $p,Wq$, and $z=x_3$ within $r$ of $1,Wt$, with $d(y,z)\le r$. Right multiplication by $S$ followed by left multiplication by $\ell^{-1}$ turns the center pairs into $(\ell^{-1}P,\ell Q)$ and $(\ell^{-1}S,\ell T)$. Their means are $H_\pm=\gamma(c\pm bI)+b(XK-F-YI)$. With $m_\pm=|H_\pm|$ we obtain
+$$
+ M=b^2+k\gamma^2-2cb\gamma F,\qquad B_0=2b^2\gamma,\qquad
+ m_\pm^2=M\mp B_0Y,\qquad L=H_+\cdot H_-=M-2b^2\gamma^2 .
+$$
+
+Averaging each pair of center constraints gives $m_\pm\ge u$. The fitted point for that pair lies within $\beta_\pm=\arccos(u/m_\pm)$ of its mean direction. Thus the mean directions are at distance at most $r+\beta_++\beta_-\le3r<\pi$. Put $V_\pm=\sqrt{m_\pm^2-u^2}$, $Z=V_++V_-$ and $D=M-u^2\ge0$. Taking cosines yields $L\ge u(u^2-V_+V_-)-suZ$. Since $V_+V_-=Z^2/2-D$ and $(V_+V_-)^2=D^2-B_0^2Y^2$, every fit satisfies
+$$
+ Z\ge Z_0=\left[\sqrt{[s^2+2(M-L/u)]_+}-s\right]_+,\qquad
+ Y^2\le U(M)=\frac{D^2-[Z_0^2/2-D]_+^2}{B_0^2},
+ \qquad [v]_+=\max(v,0).
+$$
+
+Expressing the same $\ell$ in the second page's axes gives $(\gamma,Y,-F,X)$. Hence the first page bounds $Y^2$ by $U(M_-)$ and the second bounds $X^2$ by $U(M_+)$, where $M_\pm=b^2+k\gamma^2\pm2cb\gamma F$. Both $D$ values and both bounds must be nonnegative, and $U(M_-)+U(M_+)\ge1-\gamma^2-F^2$. These necessary conditions are invariant under $F\mapsto-F$.
+
+The arithmetic certificate covers $[h,1]\times[0,\sqrt{1-h^2}]$ in $(\gamma,|F|)$ by closed rectangles. It rounds interval endpoints outward to multiples of $10^{-12}$ using integer arithmetic and integer square roots. It discards a rectangle only when an upper endpoint proves $1-\gamma^2-F^2<0$ or violates a necessary condition above. Replacing $D$ by $[D]_+$ before squaring retains every hypothetical fit. All 706 leaves were excluded after checking 1411 rectangles, with maximum depth 15. Compactness of the potentials now gives $R>r$. Finally $h>\sqrt3/2$ implies $r-2e/3=2(\arccos h-\arccos a)>4(a-h)=1/2500$. Since $e<\pi/2<8/5$, the claimed strict coefficient bound follows. The exact two-page coefficient remains open. [Arithmetic certificate](../replay/two-page-quaternion-check.py)
 
 **Page counts at a fixed acute defect.** Let $M_m(e)$ be the maximum free fit radius over assignments of defect exactly $e$ on $B_m$. Write $e_0$ for the crossover between the collapsed quadrilateral and the square in Section E.8.1.15.2. For $0<e<e_0$ pinning the common edge gives $M_m(e)\le 2e/3$ for every $m$. For $\pi/4<e<e_0$ one has
 
