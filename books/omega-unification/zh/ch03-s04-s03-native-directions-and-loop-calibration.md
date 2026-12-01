@@ -680,7 +680,7 @@ $$
 
 ### 用一对已标定方向恢复空间变化 {#ou-frame-horizontal-recovery}
 
-[带符号的恢复公式](appendix-a-native-gate-calibration-and-clocks.md#ou-app-horizontal-curvature-recovery) 用遍及各基点的一对已标定方向确定每个非常系数。
+[带符号的恢复公式](appendix-a-native-gate-calibration-and-clocks.md#ou-app-horizontal-curvature-recovery) 用遍及各基点的一对已标定方向确定每个非常数系数函数。
 
 [零点谱读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)。
 

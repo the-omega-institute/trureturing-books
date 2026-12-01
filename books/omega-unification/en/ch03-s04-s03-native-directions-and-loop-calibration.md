@@ -680,7 +680,7 @@ The [global curvature estimate](appendix-a-native-gate-calibration-and-clocks.md
 
 ### Recovering spatial variation from one calibrated plane {#ou-frame-horizontal-recovery}
 
-The [signed recovery formula](appendix-a-native-gate-calibration-and-clocks.md#ou-app-horizontal-curvature-recovery) determines every nonconstant coefficient from one calibrated plane at all basepoints.
+The [signed recovery formula](appendix-a-native-gate-calibration-and-clocks.md#ou-app-horizontal-curvature-recovery) determines every nonconstant coefficient function from one calibrated plane at all basepoints.
 
 [Zero-Spectrum Readouts and Prime Smoothing](ch03-s04-s09-zero-readouts-and-prime-smoothing.md).
 
