@@ -202,21 +202,21 @@ $$
 **手工推导。** 沿用本节的 $b_*=\log2/\log\Lambda$、实际中点熵 $E_s(n)$ 和高侧计数指数 $D_+$。对固定 $0<\rho<1$，当 $\tau\downarrow0$ 时，
 
 $$
-D_+(b_*-\tau)=\frac{2}{\Delta}\tau\log(1/\tau)+O_\rho(\tau),
+D_+(b_*-\tau)=\frac{2\tau}{\Delta}\left[\log\!\left(\frac{\Delta}{\tau\log\Lambda}\right)+1\right]+O_\rho(\tau^{1+\zeta}),
 \qquad \Delta=2\bigl[\log2-h_{\rm bin}((1-\alpha)/2)\bigr],
 \quad\alpha=\frac{\rho}{\sqrt{1+2\rho^2}}.
 $$
 
-$h_{\rm bin}$ 为自然对数二元熵。每个固定阈值处先取对起点一致的长度极限，再令 $\tau\downarrow0$。取得 $e_\rho=b_*$ 的平稳测度恰为下文两条周期轨道测度的凸组合，熵率均为零。写 $U=\log M$，令 $S_s(M,H)$ 为 $M\le n<2M$ 内满足 $E_s(n)>b_*\log n-H$ 的整数半链长数。对固定 $0<\rho<1$，存在 $H_0,\varepsilon_\rho>0$，使所有充分大的 $M$ 及所有 $H_0\le H\le\varepsilon_\rho U$ 满足
+$h_{\rm bin}$ 为自然对数二元熵，$\zeta=\zeta_\rho>0$ 在下文给出。每个固定阈值处先取对起点一致的长度极限，再令 $\tau\downarrow0$。取得 $e_\rho=b_*$ 的平稳测度恰为下文两条周期轨道测度的凸组合，熵率均为零。写 $U=\log M$，令 $S_s(M,H)$ 为 $M\le n<2M$ 内满足 $E_s(n)>b_*\log n-H$ 的整数半链长数。对固定 $0<\rho<1$，存在 $H_0,\varepsilon_\rho>0$，使所有充分大的 $M$ 及所有 $H_0\le H\le\varepsilon_\rho U$ 满足
 
 $$
-\log S_s(M,H)=\frac{2H}{\Delta}\log(U/H)
-       +O_\rho\bigl(H+\log(U/H)\bigr).
+\log S_s(M,H)=\frac{2H}{\Delta}\left[\log\!\left(\frac{\Delta U}{H\log\Lambda}\right)+1\right]
+       +O_\rho\!\left(H(H/U)^\zeta+\log U\right).
 $$
 
 误差对起点及容差一致，计入阈值上的等号也有同一估计。每个固定非负容差下，计数关于 $M$ 至多为多对数阶。
 
-**逐层计入熵亏量。** 使用 O.2.8 的缓冲区、分量符号 $D_k^{\rm model}$、归一化核嵌入 $B_k$ 与粗层纯符号 $\Sigma_{k+1}$。未旋转的细层符号是 $X_k=D_k^{\rm model}+B_k\Sigma_{k+1}B_k^*$。同一切口处，实际熵与最细保留模型的熵相差 $O_\rho(1)$，因为二者的符号交叉块迹范数之差有界，且熵函数为 $1$-Lipschitz。旋转前后的熵增量之差至多 $48\epsilon_k$，$\sum_k\epsilon_k<\infty$。两端省去固定个数的层只需吸收常数。下标从零起计。在 $R(X)$ 的每条地址边上标记所有 $A$ 型子键。若 $X=B,C$，另标记下标 $1,|R(X)|-2$ 的两条外侧 $B$ 键。记 $V(w)$ 为长度 $K$ 的地址 $w$ 中标记数。将证明存在 $\Delta_\rho>0$ 使
+**逐层计入熵亏量。** 使用 O.2.8 的缓冲区、分量符号 $D_k^{\rm model}$、归一化核嵌入 $B_k$ 与粗层纯符号 $\Sigma_{k+1}$。未旋转的细层符号是 $X_k=D_k^{\rm model}+B_k\Sigma_{k+1}B_k^*$。同一切口处，实际熵与最细保留模型的熵相差 $O_\rho(1)$，因为二者的符号交叉块之差的迹范数有界。对该块的奇异值 $z$，单项熵为 $\varphi(z)=h_{\rm bin}((1-\sqrt{1-z^2})/2)$，O.2.8 已证明 $|\varphi'(z)|\le1$。旋转前后的熵增量之差至多 $48\epsilon_k$，$\sum_k\epsilon_k<\infty$。两端省去固定个数的层只需吸收常数。下标从零起计。在 $R(X)$ 的每条地址边上标记所有 $A$ 型子键。若 $X=B,C$，另标记下标 $1,|R(X)|-2$ 的两条外侧 $B$ 键。记 $V(w)$ 为长度 $K$ 的地址 $w$ 中标记数。将证明存在 $\Delta_\rho>0$ 使
 
 $$
 E_s(n)\le K\log2-\Delta_\rho V(w)+O_\rho(1),
@@ -247,22 +247,31 @@ $$
 
 外侧 $A$ 添加一个外端双站点。在它们与 $B_ke_{g'}$ 的三维符号压缩中，一条耦合的绝对值为 $a_5=(1+q)/2$，另一条为 $\alpha$，第三条为零。故增量为 $2h_{\rm bin}((1-t)/2)$，其中 $t^2=a_5^2+\alpha^2=1-(1-q)^2/4$。它小于上述单站点增量。事实上 $q>1/\sqrt3$ 给出 $t>31/32$，所以 $2h_{\rm bin}((1-t)/2)\le(1+\log64)/32<(\log2)/3$。另一方面，展开 $\log2-h_{\rm bin}((1-x)/2)=\sum_{j\ge1}x^{2j}/[2j(2j-1)]\le x^2\log2$，且 $\alpha^2<1/3$，所以单站点增量至少为 $(\log2)/3$。因此每一个紧接常规步的非常规步至少损失 $\Delta$，所需两层误差已计入上文。
 
-**非常规步的连续段。** 写 $U=\log M$。对满足 $E_s(n)\ge b_*\log n-H$ 的中点，记 $j$ 为非常规步的总数，$t$ 为其极大连续段的个数。未标记的非常规步只能从 $A$ 进入 $B,C$，除首步外，它的前一步必为进入 $A$ 的标记步。故 $j\le2V(w)+1=O_\rho(H+1)$。紧接常规步的每个段首先损失至少 $\Delta$，旋转误差可求和。初段和略去的有界个端层只计入常数，其余各步在旋转前至多增加 $\log2$。全窗有 $b_*\log n=K\log2+O(1)$，故 $t\le H/\Delta+C_\rho$。
+**连续段的亏量。** 把长 $K$ 的地址词分为常规步和非常规步的极大连续段。对前后各有一个常规步的内部段，记其长度为 $\ell$、首步以后的标记数为 $v$；若首步的子型为 $A$，取 $I=1$，否则取零。未标记的非常规步从 $A$ 出发，可配给前一个进入 $A$ 的标记步，故 $\ell-1\le2v+I$。上文已算得，段首先切外侧 $B$ 时亏量为 $\Delta$，首先切 $A$ 时则至少为 $\Delta+\eta$，其中 $\eta=\eta_\rho>0$。这是因为外端 $A$ 的切片给出严格亏量差，而拆开的 $A$ 亏去整个 $\log2$。其后每个标记至少亏去 $g=\Delta_\rho$。令 $\kappa=\min(g/2,\eta)$，内部段的亏量至少为 $\Delta+\kappa(\ell-1)$。首尾非常规段按标记数至少亏去 $g(\ell-1)_+/2$，全词仅含一个非常规段时亦然。空端段的亏量取零。这些下界可相加，每层自身的亏量只计一次，从前一层引入的修正也至多计一次，略去的端层只影响有界个步。因此所列亏量之和至多为 $b_*\log n-E_s(n)+O_\rho(1)$，对所有物理实现一致。
 
-固定 $j,t\ge1$。选定 $t$ 个段首、$j$ 的一个由 $t$ 个正整数组成的有序分拆及段内 $j$ 个下标，至多有 $\binom Kt\,2^j13^j$ 种选择。补集中至多有 $t+1$ 段，每段沿中央自环行进，至多使用一次下标 $3$ 或 $7$ 的 $B\to C$ 转换。给定根后，指定转换位置及下标便确定所有常规步。令 $r=\lfloor H/\Delta+C_\rho\rfloor+1$。当 $H_0\le H\le\varepsilon_\rho U$ 时，取足够小的 $\varepsilon_\rho$ 即可保证充分大 $M$ 下有 $r<K/2$。转换位置与下标总计至多有 $(r+1)2^r\binom Kr$ 种选法。计入有界个根、$O((H+1)^2)$ 种 $j,t$ 组合及全由常规步构成的词，得
+**按亏量计数。** 对亏量下界为 $c$ 的段赋权 $e^{-tc}$，每个常规步赋权一，写 $w=e^{-t\Delta}$。内部段的首尾类型均为 $B$ 或 $C$。若长一，只能从这两种父型各取两个外侧 $B$ 下标之一。它们和单个常规步给出下列权重矩阵的显式部分，其中源与目标均按 $B,C$ 排列，
 
 $$
-\log S_s(M,H)\le 2r\log(eK/r)+O_\rho(H)
-=\frac{2H}{\Delta}\log(U/H)+O_\rho\bigl(H+\log(U/H)\bigr).
+N(t)=\begin{pmatrix}1+2w&2\\ 2w&1\end{pmatrix}
+       +O_\rho(w e^{-t\kappa})\qquad(t\ge t_0).
 $$
 
-这里 $K=U/\log\Lambda+O(1)$，$r=H/\Delta+O_\rho(1)$。上界也计入恰在阈值上的中点。对固定 $0\le H<H_0$，由单调性及 $H_0+1$ 处的估计同样得到多对数上界。
+各长度 $\ell$ 至多有 $13^\ell$ 种下标序列，故 $t_0$ 足够大时，按长度求几何级数便得到逐矩阵元的余项。用端段亏量同理求和，首尾因子也在 $t\ge t_0$ 上一致有界。取 $u=(1,\sqrt w)^{\mathsf T}$，则逐分量有 $N(t)u\le[1+2\sqrt w+O_\rho(w+\sqrt w\,e^{-t\kappa})]u$ 且 $\boldsymbol1\le w^{-1/2}u$。每个单独的常规步或完整内部段对应一个矩阵因子。对至多 $K$ 个因子的所有乘积求和，允许长度或衔接不合条件的选择，从而得到上界。计入每个物理窗内有界个根块及完全由非常规步构成的词后，矩阵幂以外的乘数至多为 $O_\rho((K+1)w^{-1/2})$。
 
-**交替转换的见证。** 在窗内的一个完整块中用两步到达 $B$。在剩余 $k=K-2$ 步的偶数位置中任选 $2a+1$ 个。从 $B$ 出发，在这些位置交替作下标 $3$ 的 $B\to C$ 与下标 $1$ 的 $C\to B$，其余位置沿当前类型的中央自环行进。全部 $a+1$ 次去程转换都是常规步。$a$ 次回程各紧接一个常规步，每次亏量恰为 $\Delta$，所需两层误差可求和。计入两端及根部连接后，每个如此构造的互异中点都满足 $b_*\log n-E_s(n)\le a\Delta+C'_\rho$，常数与 $a,s,M$ 无关。
+达到或超过 $b_*\log n-H$ 的每个中点，其权重至少为 $e^{-t(H+C_\rho)}$。取 $t=(2/\Delta)\log(\Delta K/H)$，并取足够小的 $\varepsilon_\rho$ 使 $t\ge t_0$。于是 $K\sqrt w=H/\Delta$、$t=O_\rho(\log K)$，且 $\zeta=\min(1,2\kappa/\Delta)>0$。取对数得
 
-取 $a=\lfloor(H-C'_\rho-1)/\Delta\rfloor$。必要时增大 $H_0$、减小 $\varepsilon_\rho$，使上述范围内 $a\ge0$ 且 $b=2a+1\le N=\lfloor k/2\rfloor$。这些见证均严格超过阈值。由乘积公式 $\binom Nb\ge(N/b)^b$，又因 $N$ 与 $U$ 同阶且 $b=2H/\Delta+O_\rho(1)$，见证数的对数至少为 $(2H/\Delta)\log(U/H)-O_\rho(H+\log(U/H))$。这给出有限窗估计。对固定 $a\ge0$，同一构造在容差 $a\Delta+C'_\rho+1$ 下给出至少常数倍 $(\log M)^{2a+1}$ 个见证。即使 $a=0$，仍有一次可自由选位置的常规转换。
+$$
+\log S_s(M,H)\le \frac{2H}{\Delta}\left[\log(\Delta K/H)+1\right]
+       +O_\rho\!\left(H(H/K)^\zeta+\log K\right).
+$$
 
-相对阈值 $(b_*-\tau)\log n$ 的加性容差介于 $\tau U$ 和 $\tau(U+\log2)$ 之间，故相应计数夹在这两个固定容差的计数之间。对任何 $\tau\to0$ 且 $\tau U\to\infty$ 的序列，误差均为 $o_\rho(\tau U\log(1/\tau))$，对起点一致。对固定的小 $\tau$，除以 $U$ 再取长度极限，得 $D_+(b_*-\tau)=(2/\Delta)\tau\log(1/\tau)+O_\rho(\tau)$。对固定的大 $H$，改除以 $\log U$，则归一化对数计数的上、下极限均与 $2H/\Delta$ 相差至多 $O_\rho(1)$。指定有限容差下的最优幂仍待确定。[@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
+对更小的固定容差，用单调性和 $H_0+1$ 处的估计也给出多对数上界，包括恰好位于阈值的点。
+
+**交替转换的见证。** 在窗内完整块中用两步到达 $B$，于其余 $k=K-2$ 步中任选 $b=2a+1$ 个位置。从 $B$ 开始，交替作下标 $3$ 或 $7$ 的 $B\to C$ 与下标 $1$ 或 $5$ 的 $C\to B$，其余位置沿当前类型的中央自环行进。每个 $B\to C$ 都是常规步。即使转换位置相邻，每个回到 $B$ 的步也紧接着这个常规转换或 $C$ 的常规自环。因此只有 $a$ 次回程各损失 $\Delta$，误差按层可求和。这 $2^b\binom kb$ 个互异中点全都满足 $b_*\log n-E_s(n)\le a\Delta+C'_\rho$，常数一致。
+
+取 $a=\lfloor(H-C'_\rho-1)/\Delta\rfloor$。增大 $H_0$ 并减小 $\varepsilon_\rho$ 后有 $1\le b\le k/2$，每个见证均严格超过阈值。由 $b!$ 的 Stirling 公式及 $\sum_{i<b}\log(1-i/k)=O(b^2/k)$，得 $\log(2^b\binom kb)=b[\log(2k/b)+1]+O(b^2/k+\log(b+1))$。把 $b=2H/\Delta+O_\rho(1)$ 代入主项只需 $O_\rho(\log K)$ 的误差，再用 $K=U/\log\Lambda+O(1)$ 即得匹配下界。对固定 $a\ge0$，同一构造在容差 $a\Delta+C'_\rho+1$ 下给出至少常数倍 $(\log M)^{2a+1}$ 个见证。即使 $a=0$，仍有一次可自由选位置的转换。
+
+相对阈值 $(b_*-\tau)\log n$ 对应的容差介于 $\tau U$ 与 $\tau(U+\log2)$ 之间。分别代入有限窗估计，除以 $U$ 并取固定 $\tau$ 的长度极限，即得所述 $D_+$ 展开。若 $\tau\to0$ 且 $\tau U\to\infty$，则对数计数的首项为 $(2/\Delta)\tau U\log(1/\tau)$，也对起点一致。对固定的大 $H$，$\log S_s(M,H)/\log U$ 的上、下极限均与 $2H/\Delta$ 相差至多 $O_\rho(1)$。指定有限容差下的最优幂仍待确定。[@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-strong-modulation-coefficient title="强调制极限下的典型中点熵系数"}
