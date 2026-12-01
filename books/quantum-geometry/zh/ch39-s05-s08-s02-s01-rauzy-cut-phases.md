@@ -71,12 +71,10 @@ $\beta$ 与 $\rho$ 都是单根，其余特征值的模均严格小于 $\rho$。
 $$
 \frac{F_{\mathcal R}(\alpha^n w)}{|\mathcal R|}
 =(\rho/\beta)^n\bigl[L(w)+o(1)\bigr],\qquad
-L(w)=e_0^\top P_\rho d(w),\qquad |w|\le1,
+L(w)=e_0^\top P_\rho d(w),\qquad |w|\le1.
 $$
 
-投影公式对所有复数 $w$ 定义 $L(w)$，上面的渐近公式用于 $|w|\le1$。
-
-其中误差一致趋于零。平移在 $L^1$ 中连续，故 $L$ 连续。
+在 $|w|\le1$ 上，误差一致趋于零。投影公式对所有复数 $w$ 定义 $L(w)$。平移在 $L^1$ 中连续，因此 $L$ 连续。
 
 ## 两个角度为什么能在同一径向相位实现？
 

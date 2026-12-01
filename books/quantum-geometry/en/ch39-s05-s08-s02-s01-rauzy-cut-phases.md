@@ -71,12 +71,10 @@ For $|w|\le1$, the symmetric difference under translation by $\alpha^n w$ lies i
 $$
 \frac{F_{\mathcal R}(\alpha^n w)}{|\mathcal R|}
 =(\rho/\beta)^n\bigl[L(w)+o(1)\bigr],\qquad
-L(w)=e_0^\top P_\rho d(w),\qquad |w|\le1,
+L(w)=e_0^\top P_\rho d(w),\qquad |w|\le1.
 $$
 
-The projection formula defines $L(w)$ for every complex $w$. The asymptotic formula above is used for $|w|\le1$.
-
-where the error tends to zero uniformly. Translation is continuous in $L^1$, so $L$ is continuous.
+The error tends to zero uniformly for $|w|\le1$. The projector defines $L(w)$ for every complex $w$, and translation continuity in $L^1$ makes $L$ continuous.
 
 ## How can both angles occur at the same radial phase?
 
