@@ -394,6 +394,21 @@ $$
 $$
 角差及其带符号的标架分量从同一次输运实验中保留了不同的信息。
 
+`ARGUED` 两个参数给出同一转角时，需要多精确的标架读数才能区分它们？令 $\mu=1-\lambda$、$d=\sin((2\lambda-1)h)$、$C=\cos h$。在 $SO(3)$ 的通常转角距离下，两种候选相对旋转的距离为
+$$
+d_{\rm rot}(R_\lambda,R_\mu)=2\arccos|1-4b^2d^2|.
+$$
+所以能给出共同标架报告的最小角误差半径恰为该距离的一半。必要性来自三角不等式，取最短旋转弧的中点就能达到这个误差界。
+
+确实，记 $a_\lambda=\operatorname{Re}T_+=\cos^2(\lambda h)$、$y_\lambda=(\operatorname{Im}T_+)\cdot j$，前面的乘积给出
+$$
+y_\lambda=-\frac{C\sin h\sin(2\lambda h)+\sin^2h\sin^2(\lambda h)}{\sin c},\qquad
+\operatorname{Im}R_\lambda=2b(a_\lambda e-y_\lambda\,j\times e).
+$$
+$a_\lambda$ 和 $y_\lambda$ 分别减去在 $\mu$ 处的值，得到 $-\sin h\,d$ 和 $-\sqrt{1+C^2}\,d$。两个候选旋子的实部相同，故其四元数欧氏距离为 $2\sqrt2\,b|d|$。同一个旋转允许正负两种四元数提升，由此得到上式的转角距离。
+
+固定 $0<\lambda<1$ 且 $\lambda\ne1/2$，标架转角距离为 $2\lambda(1-\lambda)|2\lambda-1|c^3+O(c^5)$。仅比较 $e$ 分量时，差为 $-2b\sin h\,d=O(c^4)$，而 $j\times e$ 分量的差在三阶便已出现。两个分量用来分辨互补参数时，所需的测量精度不同。
+
 还能在第一段弧的中点加测一次。该点的单位四元数为 $(1+U_\pm)/\sqrt{2(1+\cos h)}$。代入 $H$ 得到两个 $j$ 分量互为相反数，间距为
 $$
 \frac{2\sin(c/2)\sin\beta}{1+\cos h}=\tfrac14c^2+O(c^4),

@@ -394,6 +394,21 @@ $$
 $$
 The angle and the signed component use different information from the same transport experiment.
 
+`ARGUED` How precisely must a labeled frame be read to distinguish the two values giving the same angle? Put $\mu=1-\lambda$, $d=\sin((2\lambda-1)h)$ and $C=\cos h$. In the usual rotation-angle metric on $SO(3)$, the distance between the two candidate relative rotations is
+$$
+d_{\rm rot}(R_\lambda,R_\mu)=2\arccos|1-4b^2d^2|.
+$$
+Consequently the first angular error radius at which a common measured frame can fit both is half this distance. The triangle inequality gives necessity, and the midpoint of a shortest rotation arc attains the bound.
+
+Indeed, writing $a_\lambda=\operatorname{Re}T_+=\cos^2(\lambda h)$ and $y_\lambda=(\operatorname{Im}T_+)\cdot j$, the multiplication above gives
+$$
+y_\lambda=-\frac{C\sin h\sin(2\lambda h)+\sin^2h\sin^2(\lambda h)}{\sin c},\qquad
+\operatorname{Im}R_\lambda=2b(a_\lambda e-y_\lambda\,j\times e).
+$$
+The differences of $a_\lambda$ and $y_\lambda$ from their values at $\mu$ are $-\sin h\,d$ and $-\sqrt{1+C^2}\,d$, respectively. Both candidate rotors have the same real part. Their Euclidean quaternion distance is therefore $2\sqrt2\,b|d|$, giving the displayed rotation distance after accounting for the common sign convention of a rotation lift.
+
+For fixed $0<\lambda<1$, $\lambda\ne1/2$, the rotation distance is $2\lambda(1-\lambda)|2\lambda-1|c^3+O(c^5)$. The difference of the $e$ components alone is only $-2b\sin h\,d=O(c^4)$. The component along $j\times e$ already changes at cubic order. The two components therefore require different measurement precisions to distinguish the complementary parameters.
+
 One extra reading at the midpoint of the first leg resolves the ambiguity. Its unit quaternion is $(1+U_\pm)/\sqrt{2(1+\cos h)}$. Substitution into $H$ gives opposite $j$ components, separated by
 $$
 \frac{2\sin(c/2)\sin\beta}{1+\cos h}=\tfrac14c^2+O(c^4),
