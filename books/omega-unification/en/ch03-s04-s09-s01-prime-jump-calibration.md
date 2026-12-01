@@ -303,6 +303,25 @@ since $J(z)=z/\pi+O(z^3)$ near zero. Here the two readouts scale as $t^3$ and $t
 
 `CERT` Fix $\eta=g=K=W=1$, use constant angular speed within each leg and take $t=1/32$, $H=1024$. The $668$ positive ordinates in range yield $0.788<I/(b_2m)<0.790$ and $0.0791<II/(b_2m)<0.0792$ at $p=2$. At $p=3$ the corresponding intervals are $(0.770,0.772)$ and $(0.0786,0.0787)$. These are finite-spectrum values. To reproduce them, take each tabulated ordinate within $3\cdot10^{-9}$ and use $\ell=2\arctan t$, $R_j=4t/(1+t^2)^2$. Integration of the spherical interpolation gives $m=TR_j(1+\sin\ell/\ell)/(4\cos^2(\ell/2))$. For $I$, use $1024$ midpoint panels per leg in $v\in[0,1]$. The quadratic form $R=2w(x-y)$ has operator norm $\sqrt2$, so $|R'|\le2\sqrt2\,\ell$ and $|R''|\le4\sqrt2\,\ell^2$. The midpoint error per cosine mean is therefore at most $\ell^2(8\gamma^2+4\sqrt2\,\gamma)/(24\cdot1024^2)$ before multiplying by the spectral coefficient and the transit fraction $T/W$. [Odlyzko's catalogue and ordinate accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+<a id="jump-native-shutter-critical-retention"></a>
+
+**How high must the zero catalogue reach to retain a given fraction?** `ARGUED` Keep the uniform fixed-width shutter covering the entire run. At $p=2,3$, normalize by the respective full-spectrum leading signal $b_pm$. For the display that measures the spectrum first put $z=4gHt$. On bounded intervals of $z$,
+$$
+ \frac{I}{b_pm}=Q(z)+O_{p,\eta,g}(t\log(2/t)),\qquad
+ Q(z)=2\int_0^1 uJ(zu)\,du
+     =J(z)-\frac{2}{\pi z}\left(1-\frac{\sin z}{z}\right),\qquad Q(0)=0 .
+$$
+During the transit, sample the two legs for equal times. The leading delays divided by $4gt$ are $u=f_0(v)$ and $u=1-f_0(v)$, respectively. Under constant angular speed each is already uniform. For the logarithmic clock reset on each leg, $f_0(v)=\sqrt v$, so the two densities are $2u$ and $2(1-u)$. Their equal mixture is again uniform. Weighting by signal amplitude therefore gives the density $2u$ in the integral for both clock laws. Integration by parts gives the closed form. The error follows from the prime-weighted sum above and the uniform $O(t^2)$ error in the within-leg profile. For the display that averages the delay first, the original kernel gives $II/(b_pm)=J(Hm)+O_{p,\eta}(m\log(2/m))$.
+
+Since $Q'(z)=4(1-\sin z/z)/(\pi z^2)>0$ for all $z>0$, $Q$ increases strictly from zero to one. For a target fraction $0<q<1$, the leading critical heights are $Q^{-1}(q)/(4gt)$ and $J^{-1}(q)/m$, respectively, where $m\sim(8Kg/W)t^3$. For $q=1/2,0.9,0.95$, bisecting the closed form on $[0.1,128]$ with $160$-bit ball arithmetic puts $Q^{-1}(q)$ in $(2.63196225,2.63196226)$, $(12.65679038,12.65679039)$ and $(25.42645279,25.42645280)$. The corresponding values of $J^{-1}(q)$ are about $1.69957,5.33148,13.02469$. At finite $t$, the error budget for the measured fraction must include the asymptotic remainder along with catalogue and measurement errors. [Original cutoff kernel and its numerical inverse](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)
+
+The two critical readouts have different sensitivity to the height near $z_0=2\pi$. From $Q'(2\pi)=1/\pi^3$ and $J'(z)=2(1-\cos z)/(\pi z^2)$,
+$$
+ Q(z_0+y)-Q(z_0)=y/\pi^3+O(y^2),\qquad
+ J(z_0+y)-J(z_0)=y^3/(12\pi^3)+O(y^4).
+$$
+Suppose the normalized reading interval is centered at the respective critical value and has total error radius $\epsilon$. After inverting $Q$, both endpoints have parameter errors asymptotic to $\pi^3\epsilon$. After inverting $J$, the errors are asymptotic to $(12\pi^3\epsilon)^{1/3}$. These errors refer to the respective scaled heights. Both primes share the calibration after this normalization.
+
 ### Can one extra width certify that a list of jumps is complete? {#jump-native-positive-support-certificate}
 
 `MODEL` Keep the same whole-lap delay cell, clock gain and origin. At each preparation width $h$, subtract the calibrated smooth and exterior contributions and divide the jump heights by that width's own $h/Z_h$. The two residual combinations then give moments of the same positive masses against $e^{\pm h x}$, with $x$ measured from the common origin. Fix $\eta>0$, write $z=e^{\eta x}\in[A,B]$ with $0<A<B$, and let $\mu$ be the finite positive measure in this coordinate. Width $k\eta$ supplies $M_{\pm k}=\int z^{\pm k}\,d\mu$. In the arithmetic experiment the shared masses are $b_m=\Lambda(m)/\sqrt m$. [Whole-lap normalization and two-node inversion](#jump-native-four-moment-inverse)
