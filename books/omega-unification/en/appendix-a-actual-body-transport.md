@@ -171,16 +171,16 @@ For continuous physical-time position paths, the [full position-algebra criterio
 
 ## The actual boundary transport of a short orthogonal pair {#ou-actual-body-holonomy}
 
-See the corresponding appendix section on [The actual boundary transport of a short orthogonal pair](appendix-a-arc-body-transport.md#ou-actual-body-holonomy).
+See the corresponding appendix section on [The actual boundary transport of a short orthogonal pair](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport).
 
 ## Bilateral rational rotors for the actual normal connection {#ou-body-normal-bilateral-rotor}
 
-See the corresponding appendix section on [Bilateral rational rotors for the actual normal connection](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor).
+See the corresponding appendix section on [Bilateral rational rotors for the actual normal connection](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport).
 
 ## Exact right-join normal clocks on actual arc paths {#ou-body-normal-right-join}
 
-See the corresponding appendix section on [Exact right-join normal clocks on actual arc paths](appendix-a-arc-body-transport.md#ou-body-normal-right-join).
+See the corresponding appendix section on [Exact right-join normal clocks on actual arc paths](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport).
 
 ## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
 
-See the corresponding appendix section on [The Gram determinant measures direct and folded tangent transport](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit).
+See the corresponding appendix section on [The Gram determinant measures direct and folded tangent transport](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit-transport).

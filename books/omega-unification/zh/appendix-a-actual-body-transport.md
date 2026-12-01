@@ -171,16 +171,16 @@ $$
 
 ## 短正交双路的实际边界输运 {#ou-actual-body-holonomy}
 
-见专题附录中的[短正交双路的实际边界输运](appendix-a-arc-body-transport.md#ou-actual-body-holonomy)。
+见专题附录中的[短正交双路的实际边界输运](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)。
 
 ## 实际法线联络的双侧有理旋子 {#ou-body-normal-bilateral-rotor}
 
-见专题附录中的[实际法线联络的双侧有理旋子](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor)。
+见专题附录中的[实际法线联络的双侧有理旋子](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)。
 
 ## 实际圆弧路径上的精确法线正交接合时钟 {#ou-body-normal-right-join}
 
-见专题附录中的[实际圆弧路径上的精确法线正交接合时钟](appendix-a-arc-body-transport.md#ou-body-normal-right-join)。
+见专题附录中的[实际圆弧路径上的精确法线正交接合时钟](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)。
 
 ## Gram 行列式度量直达与折行切标架输运之差 {#ou-s3-transport-gram-deficit}
 
-见专题附录中的[Gram 行列式度量直达与折行切标架输运之差](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit)。
+见专题附录中的[Gram 行列式度量直达与折行切标架输运之差](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit-transport)。
