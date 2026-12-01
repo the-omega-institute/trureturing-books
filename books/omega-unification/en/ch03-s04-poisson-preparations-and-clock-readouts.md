@@ -749,6 +749,18 @@ $$
 $$
 The estimate is uniform in the common detuning $v$. As the table grows, a new center with no prime-power resonance can reproduce the resonant center's finite readings to increasing accuracy. Applying the separation radius of the limiting vectors at finite height requires an error bound covering the candidate centers.
 
+<a id="ou-native-two-flank-clock"></a>
+
+**Once the zero table localizes a center near one resonance, how can it tell which side of the peak it is on?** `MODEL` In the [finite-height scan](#ou-native-finite-height-prime-alias), assume the log scale lies at $\log2+w/T$, with $|w|\le\pi/12$ and known peak amplitudes. Put $A=\log2,\ B=\log2/\sqrt2$. The explicit formula at the fixed center $\log2$ gives the local limiting response $F(x)=A\operatorname{sinc}(2x)+B\operatorname{sinc}(3x)$. With the normalization $2\pi N(T)/T$, the reading differs from $F$ by $O(\log T/T)$ on each fixed bounded detuning interval, by partial summation of the zero sums at that center.
+
+`ARGUED` The peak reading $F(w)$ is even in the offset. Set $K=(4A+9B)/3$ and $\kappa=2\sqrt2/(3\pi)$. For $0\le x\le\pi/4$,
+$$
+\kappa K x\le -F'(x)\le Kx .
+$$
+Indeed $\operatorname{sinc}(cx)=\int_0^1\cos(cxt)\,dt$, and $\kappa\le\operatorname{sinc}(cxt)\le1$ for $0\le cxt\le3\pi/4$. Differentiate and integrate $t^2$ to obtain the two bounds. The reading at either offset of magnitude $|w|$ consequently drops from the peak by between $\kappa K w^2/2$ and $K w^2/2$.
+
+Now sample the two flanks at nominal offsets $\pm h$, with $h=\pi/6$. Their signed difference is $D(w)=F(h+w)-F(h-w)$. It satisfies $D(0)=0$ and $2\kappa Kh\le-D'(w)\le2Kh$, since $h\pm w$ stay in $[\pi/12,\pi/4]$ where the two slopes have the same sign. If each reading has total error at most $\epsilon$, clip the measured difference to the range of $D$ and invert. The resulting offset obeys $|\widehat w-w|\le\epsilon/(\kappa Kh)$. Divide by $T$ to obtain the error in log scale. The signed measurement has a first-order response where the single peak reading changes quadratically. For a finite zero table the error budget must include the finite-height bias at this peak.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.

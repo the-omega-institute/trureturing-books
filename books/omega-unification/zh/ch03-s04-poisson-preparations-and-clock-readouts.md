@@ -749,6 +749,18 @@ $$
 $$
 估计对同一失谐设定 $v$ 一致成立。随着表格增高，始终可以另选一个没有素数幂共振的中心，给出与共振中心越来越近的有限读数。要把极限向量间的判别半径用于有限高度，须有覆盖候选中心的误差界。
 
+<a id="ou-native-two-flank-clock"></a>
+
+**零点表已经把中心定位在一个共振峰附近，怎样辨认偏向哪一侧？** `MODEL` 以[有限高度的双点读数](#ou-native-finite-height-prime-alias)为实验，假定中心的对数尺度位于 $\log2+w/T$，$|w|\le\pi/12$，并且峰的振幅已知。令 $A=\log2,\ B=\log2/\sqrt2$。固定中心 $\log2$ 的显式公式给出局部极限响应 $F(x)=A\operatorname{sinc}(2x)+B\operatorname{sinc}(3x)$。按 $2\pi N(T)/T$ 归一化后，在任一固定有界失谐区间上，读数与 $F$ 的差为 $O(\log T/T)$。这个估计来自对固定中心的零点和作分部求和。
+
+`ARGUED` 峰顶读数 $F(w)$ 关于偏移量是偶函数。取 $K=(4A+9B)/3$、$\kappa=2\sqrt2/(3\pi)$。在 $0\le x\le\pi/4$ 上，
+$$
+\kappa K x\le -F'(x)\le Kx .
+$$
+事实上，$\operatorname{sinc}(cx)=\int_0^1\cos(cxt)\,dt$，对 $0\le cxt\le3\pi/4$ 有 $\kappa\le\operatorname{sinc}(cxt)\le1$。微分并积分 $t^2$ 即得两端。因此从峰顶向左右移动 $|w|$ 造成的读数下降在 $\kappa K w^2/2$ 与 $K w^2/2$ 之间。
+
+再在峰两侧各读一次，设 $h=\pi/6$。保留有符号差 $D(w)=F(h+w)-F(h-w)$，则 $D(0)=0$，且 $2\kappa Kh\le-D'(w)\le2Kh$。这里 $h\pm w$ 始终在 $[\pi/12,\pi/4]$，两个斜率同号。若每个读数总误差至多 $\epsilon$，将实测差截入 $D$ 的值域再求逆，得到 $|\widehat w-w|\le\epsilon/(\kappa Kh)$。换算到对数尺度，误差再除以 $T$。实验从单点的二次响应变为可辨方向的一阶响应。使用有限零点表时，误差预算须包含该峰的有限高度偏差。
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **各地钟速和钟面零点都不同时，一次对钟与两次对钟能否始终一致？** `MODEL` 在十二条射线的每条边上，用保向仿射函数 $f_{pq}(t)=a_{pq}t+b_{pq}$ 换算两个静止钟的时间戳，$a_{pq}>0$，逆向用逆函数。假定读数指向同一个授时事件，或信号传播延迟已经校正。在[十二射线图的每个真正三角面](#ou-native-face-phase-torsion)上，用两个相异的起点时间戳检验直达换算 $f_{pr}$ 和经 $q$ 的换算 $f_{qr}\circ f_{pq}$。两者都是仿射函数，两个样本相等就处处相等。若只在起点的零时刻测试，即使每条边都有错误的倍率，所有零截距换算仍可通过。
