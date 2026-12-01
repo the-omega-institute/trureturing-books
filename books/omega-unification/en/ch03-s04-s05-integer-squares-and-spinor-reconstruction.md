@@ -224,6 +224,24 @@ p_n=(A_vA_u,B_vA_u,A_vB_u,B_vB_u).
 $$
 This is a rational unit spinor satisfying $wz=xy$. Conjugation by $i$ reverses the last two coordinates, giving overlap $A_u^2-B_u^2=\cos(4\arctan u)$. Conjugation by $j$ gives $\cos(4\arctan v)$. The two orders have the same endpoint, with right corners and leg angles $\ell_n=4\arctan u$ and $h_n=4\arctan v$ in opposite orders. As $n$ grows, $h_n/\ell_n\to0$ and $g_n\ell_n^2\to 2\log Q/K$. Taking $Q=2$ reaches the limiting coefficient in the preceding bound. This construction fixes the gate words and recalibrates the gain for each preparation.
 
+### How much gain detuning resolves the prime in the junction signal? {#square-ou-native-prime-detuning}
+
+Keep the [two native junctions separated by $v=\log13$](#square-ou-native-prime-thirteen). Suppose the actual gain is equally likely to be $1+s/(Hv)$ or $1-s/(Hv)$, independently of the selected ordinate. Both gains are positive for $H>|s|/v$. Their average converts the cosine of the spectral phase difference into $\cos(v\gamma)\cos(s\gamma/H)$. Here $s$ is adjustable, and a frequency shift of $s/H$ corresponds to a relative gain shift of $s/(Hv)$.
+
+For uniform sampling through $H$, let $M_H(s)$ denote the mean squared junction phase distance after averaging both gains. Put $a=\log13/(2\pi\sqrt{13})$. Then
+$$
+M_H(s)=2+\frac{2aH}{N(H)}\frac{\sin s}{s}
++O\!\left(\frac{1+|s|}{H}\right)
+$$
+with the ratio set to one at $s=0$. Indeed the fixed-lag Landau sum through $U$ is $-aU+O(\log(2+U))$. Multiply its counting measure, with cosine weights, by $\cos(sU/H)$ and integrate by parts. The linear term integrates to $-aH\sin(s)/s$. The endpoint error is $O(\log(2+H))$ and the derivative of the multiplier has total absolute integral at most $|s|$. Division by $N(H)$ gives the estimate. The first zero of the leading prime term is at $s=\pi$, and its sign reverses on $(\pi,2\pi)$.
+
+A window taper changes the response. Give each positive occurrence through $H$ weight proportional to $w(\gamma/H)=2(1-\gamma/H)$ and write $N_w(H)=\sum_{0<\gamma\le H}w(\gamma/H)$. Since $N_w(H)=(2/H)\int_0^H N(u)\,du$, the positive-zero count gives $N_w(H)\sim N(H)$. The corresponding mean $M_{w,H}$ satisfies
+$$
+\frac{N_w(H)}{2aH}(M_{w,H}(s)-2)
+=\frac{2(1-\cos s)}{s^2}+O\!\left(\frac{(1+|s|)\log(2+H)}H\right).
+$$
+The leading function equals $\int_0^1 2(1-u)\cos(su)\,du$, with value one at zero. The multiplier $w(u)\cos(su)$ has total variation at most $2+2|s|$, so the same fixed-center remainder applies. The leading term stays nonnegative and first vanishes at $2\pi$. At either window’s zero, the error bounds still permit a finite-height residual.
+
 ## D.6.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
 
 `ARGUED` What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus
