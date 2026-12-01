@@ -148,6 +148,17 @@ For $0<|A|<|Y|^2/4$ both junctions give the prescribed area and the same total c
 
 `CERT` For $p=(1,0,0,0)$ and $r=(2,0,6,9)/11$, consider $q_1=(2,4,2,1)/5$ and $q_2=(13,26,38,44)/65$. The pairs of overlaps $(p\cdot q_i,q_i\cdot r)$ are $(2/5,5/11)$ and $(1/5,10/11)$, both with product $2/11$. With $Y=(0,3,9/2)$ the two areas are both $A=(3/2,-9/2,3)$, giving $\sqrt{3}(m_1,m_2,m_3,m_4)=(0,3,-9,6)$. The first diagonal sees zero on all three routes. The other three distinguish the direct route from either broken route. The common total time is $K\log(11/2)$, while the two first-leg times are $K\log(5/2)$ and $K\log5$.
 
+### Can the native gate orbit select the junction from its two area reconstructions? {#square-ou-gnomonic-native-branch}
+
+Take the [rational half-turn corner](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) at $p=(1,t,t,t^2)/(1+t^2)$, with junction $C_i p$ and endpoint $r=C_k p$. Its successive overlaps are $a=(1-t^2)/(1+t^2)$ and its end-to-end overlap is $a^2$. In the [signed-area reconstruction](#square-ou-gnomonic-junction-area), the chart vectors of the junction and endpoint satisfy $|X|^2=a^{-2}-1$ and $|Y|^2=a^{-4}-1$. Thus the actual junction has longitudinal fraction $\lambda=|X|^2/|Y|^2=a^2/(1+a^2)$. The second candidate has fraction $1-\lambda$ and overlap with $p$ equal to
+$$
+b=\frac1{\sqrt{1+(1-\lambda)|Y|^2}}=\frac{a^2}{\sqrt{1-a^2+a^4}}.
+$$
+
+For $t=1/n$ with any integer $n\ge2$, $b=(n^2-1)^2/\sqrt{n^8+14n^4+1}$. At $n=2$ the radicand is $481$, between $21^2$ and $22^2$. For $n\ge3$ let $m=n^4$. Then $(m+6)^2<m^2+14m+1<(m+7)^2$ since $2m>35$. Hence $b$ is irrational. The left and right trigram rotors in the 64 native gates have rational quaternion coordinates. Multiplication and conjugation preserve rational coordinates, so every finite native word applied to this $p$ gives a rational spinor, whose overlap with $p$ is rational. The area data admit exactly one junction on this orbit, realized by $C_i p$. The sign change of a spinor also preserves rationality.
+
+The numerical separation still shrinks. Writing $D=1-a^2+a^4$ gives $a-b=a(1-a^2)^2/[\sqrt D(\sqrt D+a)]\sim8t^4$ as $t\downarrow0$. If the first overlap is measured with absolute error at most $e$, the two candidate intervals are disjoint exactly when $2e<a-b$. Thus the rational orbit supplies exact information about this family. A meter used to distinguish the two continuum candidates has a separate precision requirement.
+
 ## D.6.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
 
 `ARGUED` What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus
