@@ -637,6 +637,43 @@ $$
 
 `MODEL` 这些比较采用选定的时空度规、连接、位置和相位标尺。把凯莱半径与两只钟实现为实际读数，以及标定端点轴、误差模型和允许的空间换标架，均需独立的仪器依据。
 
+### 平面计时、弧体固有时与原生门可达性 {#ou-s-arc-actual-spindle-metric}
+
+`ARGUED` 用垂直霍普夫坐标把同一立体投影轨迹送入选定的实际三维弧体。平面点写成 $z=\rho e^{i\phi}$，则 $\theta=\arctan\rho$，方位取共同旋转下的同一标定。弧体度量为 $d\theta^2/2+r(\theta)^2d\phi^2$，其中 $r=(\cos\theta+\sin\theta-1)/2$。记 $s$ 为共同的平面弧长。腰部外半圆有 $\rho=1$、$|\phi'|=1$，故每单位 $s$ 的弧体速度恒为 $r_0=(\sqrt2-1)/2$。S 弧的两半满足 $\rho=|\cos s|$ 和几乎处处的 $|\phi'|=1$。两半会于 $\rho=0$，即登记的过去尖点。这两半每单位 $s$ 的弧体速度平方为
+$$
+U(\rho)^2=\frac{1-\rho^2}{2(1+\rho^2)^2}
++\frac14\left(\frac{1+\rho}{\sqrt{1+\rho^2}}-1\right)^2.
+$$
+有理化角向半径之差得 $r_0-r=(1-\rho)^2/[2(1+\rho^2)(\sqrt2+(1+\rho)/\sqrt{1+\rho^2})]$。因 $r_0+r<1$，当 $\rho<1$ 时角向平方亏损严格小于 $(1-\rho)^2/[2(1+\rho^2)]$。由 $1+\rho\ge(1-\rho)(1+\rho^2)$，径向项至少等于此数。因此端点之外有 $U^2>r_0^2$。两路以同一亚光速的平面速率运行时实验时长相同，实际 S 弧的静态乘积固有时较短。两半都以有界度量速度延至尖点。把整个弧体路径反射则保持其度量速度和固有时。[实际度量证明](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306047373)
+
+允许重新排定速度时有精确的同钟阈值。记两路弧体长度为 $\ell_{\mathrm S}>\ell_{\mathrm o}$，共同持续时长为 $T$，弧体速度允许在 $[0,c]$ 内变化，其中 $c<1$。对 $\ell\le cT$，可实现固有时区间是 $[T-\mu\ell,\sqrt{T^2-\ell^2}]$，其中 $\mu=c/(1+\sqrt{1-c^2})$。凹的固有时率的弦界与切线界分别由满速走停和恒速达到，插值速度控制得到各中间时钟。两路能够精确同钟的条件为
+$$
+T\ge\frac{\ell_{\mathrm S}^2+\mu^2\ell_{\mathrm o}^2}
+{2\mu\ell_{\mathrm o}}.
+$$
+这是 $T-\mu\ell_{\mathrm o}\le\sqrt{T^2-\ell_{\mathrm S}^2}$ 的等价式。阈值严格大于 $\ell_{\mathrm S}/c$，故达到阈值时两路均可走完。[计时排程证明](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306156183)
+
+若还规定标量弧体速度起末为零，且 Lipschitz 常数至多为 $A>0$，用凸的亏损率 $F(u)=1-\sqrt{1-u^2}$。对可行长度 $\ell$，最小总亏损为
+$$
+D_{\min}=(T-2a/A)F(a)+\frac2A\int_0^a F(w)\,dw,\qquad
+aT-a^2/A=\ell,\quad 0<a\le\min(c,AT/2).
+$$
+极值速度是 $\min(a,At,A(T-t))$。在起末包络截断的时刻，其他可行速度均不高于包络，故斜率 $F'(a)$ 的支撑线仍可给出与中央平台相同的积分下界。
+
+最大亏损使用 $h_*=\min(c,\sqrt{A\ell})$ 和
+$$
+B_\ell(h)=\frac{F(h)}h(\ell-h^2/A)+\frac2A\int_0^h F(w)\,dw .
+$$
+有 $D_{\max}=B_\ell(h_*)$。让速度以最大变化率升至 $h_*$，走完剩余距离所需的平台段，再以最大变化率降至零即可取等。任意峰值为 $h$ 的速度需要上、下各经过整个速度区间。因此非负函数 $F(h)w/h-F(w)$ 的时间积分至少为其在 $[0,h]$ 上的积分除以 $A$ 后的两倍。这给出 $B_\ell(h)$ 上界，且在 $h\le h_*$ 时递增。长路的 $D_{\min}$ 降至短路的 $D_{\max}$ 时达到同钟阈值。前者随时长严格下降，后者固定，故此阈值唯一。这里控制给定路径上的标量速度变化。[标量变速证明](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306473205)
+
+速度变化预算 $A$ 增大时，阈值从上方趋近不设变速限制的阈值，正修正为 $A^{-1}$ 阶。$A$ 很小时，阈值为 $(\ell_{\mathrm S}/y+y)/\sqrt A+O(\sqrt A)$，其中 $y$ 是 $3\ell_{\mathrm S}y-y^3=2\ell_{\mathrm o}^{3/2}$ 在 $(0,\sqrt{\ell_{\mathrm S}})$ 内的唯一根。将 $F(w)=w^2/2+O(w^4)$ 代入两项亏损可得此根。[速度变化阈值的极限](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306571612)
+
+在过去尖点，设入射方位为 $v_-$，登记后两侧环境导数为 $(-1,-v_-)/2$ 和 $(1,-v_-)/2$，其点积为零。因此在这条登记 S 路径上保持环境速度连续，须在尖点将速度降为零。加上此复位条件与标量变速限制，两半 S 弧的弧体长度相同。最小亏损为 $2D_{\min}(\ell_{\mathrm S}/2;T/2)$，因为最小亏损关于时长为凸函数。最大亏损为 $2D_{\max}(\ell_{\mathrm S}/2)$。同钟阈值严格晚于允许直接通过尖点时的阈值。$A$ 大时，S 路的斜坡首项修正变为两倍。[尖点几何与复位阈值](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306682934)
+
+对尖点附近的对称 S 样本，两方位相差 $\pi$，共同的弧体径向距离为 $u=\arctan(\sin t)/\sqrt2$。报告球上的最短距离经过极点可加。实际弧体中，尖点展开 $r(\sqrt2u)=u/\sqrt2+O(u^2)$ 使锥面展开角为 $\pi/\sqrt2$。由锥上的直弦和局部度量比较，实际直达距离为 $2u\sin(\pi/(2\sqrt2))+O(u^2)$，而过尖点的径向折行长度为 $2u$。两段实际 S 样本路径的折行长度也为 $2u+O(u^3)$。若各路均按自身的恒定弧体速度走完固定时长 $T$，直达路的固有时多出 $(2/T)\cos^2(\pi/(2\sqrt2))u^2+O_T(u^3)$。[尖点附近的距离比较](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306768517)
+
+精确有理样本另有固定原生门的可达条件。有理立体投影点 $z$ 的登记逆像为 $[1-(\Im z)i+(\Re z)j]$。两路的起点为 $1-j$，平方范数为 $2$。S 弧点 $z=(-4+2i)/5$ 得到射线 $5-2i-4j$，平方范数 $45$ 属于不同的有理平方类。外半圆点 $z=(-3+4i)/5$ 的平方范数为 $2$ 的代表是 $\pm(1-4i/5-3j/5)$。任意原生门词保持起始范数与二进有理坐标环。因此这两个精确样本均不能从字面的 64 门字母到达。若允许状态依赖的有理左因子，$p\bar q/N(q)$ 将指定代表 $q$ 送至 $p$，因子的平方范数为 $N(p)/N(q)$。这给出实现有理边所需的算术条件。[精确有理核验](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306246063)
+
 ## 四项读数能多精确地恢复高度？ {#ou-four-exposure-box-height}
 
 `ARGUED` 取临界线坐标 $W(h)=((h^2-p)/(h^2+p),2h\sqrt p/(h^2+p))$，其中 $p=(\lambda/2)^2>0$。在地址 $1,30,1001,30030$ 各作一次单门曝光，四项读数共享未知右相位。校准已知符号后，记录为 $uW(h)^{\mathsf T}$，其中 $u$ 是单位相位向量。每项报告的绝对误差至多为 $\epsilon$。制备取实际零点时，冻结定理 [@thm-ou-ch03-imported-rh] 给出 $\rho=1/2+ih$。代入已标定的霍普夫读数即得 $W(h)$。 [临界线高度读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
