@@ -511,6 +511,36 @@ has positive scalar and imaginary norm-square class $[t\cdot t]$. Rescaling $t$ 
 
 The homogeneous quadratic degree is minimal for a polynomial ray representative on the ordinary domain when $\dim V\ge2$. The coordinates $(B,ab_1,\ldots,ab_d)$ have no common polynomial factor, since the greatest common divisor of the last entries is $a$ and $B$ is independent of $a$. Any polynomial tuple representing the same ray on the rational open domain has all corresponding two-by-two minors zero identically, by polynomial identity on a Zariski-dense set. It is therefore a polynomial multiple of this relatively prime tuple, which forces its degree to be at least two and forces it to vanish on the scalar tip. This gives an exact arithmetic reason for the separate tip rule.
 
+## The actual boundary transport of a short orthogonal pair {#ou-actual-body-holonomy}
+
+`ARGUED` Use the induced Euclidean metric of the revolved arc boundary. On the two-direction section with $v(\varphi)=\cos\varphi\,i+\sin\varphi\,j$, let $u=(\theta-\pi/4)/\sqrt2$ be signed meridian arclength from the waist and $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2$ its transverse width. The metric is $du^2+f(u)^2d\varphi^2$. In the four-dimensional body this section is totally geodesic because it is the fixed set of reflection of the third imaginary coordinate. In the oriented orthonormal section frame $(e_1,e_2)=(\partial_u,f^{-1}\partial_\varphi)$ the connection has $\nabla e_1=f'(u)d\varphi\,e_2$ and $\nabla e_2=-f'(u)d\varphi\,e_1$, from the Christoffel symbols $\Gamma^u_{\varphi\varphi}=-ff'$ and $\Gamma^\varphi_{u\varphi}=f'/f$. Thus parallel transport advances the vector angle by $-\int f'(u)d\varphi$, with $f'=(\cos\theta-\sin\theta)/\sqrt2$. The round spinor metric on the same chart gives angle $-\int\cos\theta\,d\varphi$. The actual reflection $(u,\varphi)\mapsto(-u,\varphi)$ negates the body connection angle and its frame map sends $e_1$ to $-e_1$, $e_2$ to $e_2$.
+
+At a based loop away from the waist, prepare the oriented unit width gradient $X=\nabla f/|\nabla f|$ and analyze along $Y=e_2$. The signed scalar $\langle Y,P_\gamma X\rangle=\operatorname{sgn}(f'(u_{\rm base}))\sin J$, where $J$ is the loop transport angle. Both factors change sign under the actual past–future reflection, so their product is preserved. Reversing traversal at a fixed base negates its sine. At the waist the width gradient vanishes and conjugating a rotation by the reflected frame identifies $J$ with $-J$; an oriented waist reading needs a further frame direction or side label.
+
+For an explicit prescribed loop, take the four rational rays $[4+3i],[4+3j],[3+4j],[3+4i]$ in order. The two longitudinal positions have widths $1/5$ and causal coordinates $2/5,3/5$. Connect along their latitudes and meridians, with latitude direction from angle 0 to $\pi/2$. The two folded routes have equal length and right joins. The meridian portions contribute zero to the body transport angle, and the two latitudes have connection coefficients $\pm1/(5\sqrt2)$, giving angle $-\pi/(5\sqrt2)$ around the comparison loop. The round connection coefficients on the same registered paths are $4/5$ and $3/5$, giving $-\pi/10$. Their spin lifts have half these angles. The vertices and the paths' circle coordinates admit exact rational parametrizations: the latitude direction uses $v=((1-t^2)i+2tj)/(1+t^2)$, the meridian uses the rational book slope. The prescribed non-waist latitudes need no claim of shortest geodesic. The body phase $e^{-i\pi/(5\sqrt2)}$ and its spin half-angle phase are transcendental by Gelfond–Schneider (they are values of a complex power of $-1$ with algebraic irrational exponent). Algebraic sine or cosine would make the corresponding phase algebraic by its quadratic equation. Hence finite rational heap and algebraic normalization operations alone cannot exactly evaluate these registered body transport matrix entries. The geometric causal coordinates and symbolic transport integrals remain exact.
+
+There is also a genuine shortest-route comparison in the actual metric. Take the three rational rays
+
+$$
+A=[101+100i],\qquad B=[1+i],\qquad C=[10001+9999i+200j].
+$$
+
+Their $(u,\varphi)$ coordinates are $(-a,0),(0,0),(0,b)$ with $a=\arctan(1/201)/\sqrt2$ and $b=2\arctan(1/100)$. The folded route $F=A\to B\to C$ consists of a meridian geodesic followed by a waist latitude geodesic ($f'(0)=0$) and has a right join. Its length $a+f(0)b$ is below $1/100$. Every competing path of at most this length stays in $|u|<1/50$, where $f>1/6$ and $|f'|/f<1/5$ by the elementary sine and cosine bounds. A shortest path exists by constant-speed compactness on this regular band. In the full angular sphere, replacing any angular path with longer total angular variation than $b$ by the short great-circle arc at the same fractions of its angular arclength strictly shortens the path. Thus a shortest route lies in the indicated section.
+
+Parametrize it with constant speed $L\le L_F$ on $[0,1]$. Its geodesic equation gives $|u''|\le L^2|f'|/f<L^2/5$. Its mean $u'$ is $a>1/1000$, so $u'>0$ everywhere. Clairaut's constant $p=f^2 d\varphi/d\ell$ is then in $(0,f(-a))$, since the angular displacement is positive. The equation
+
+$$
+ b=\int_{-a}^{0}\frac{p}{f(u)\sqrt{f(u)^2-p^2}}\,du
+$$
+
+is strictly increasing in $p$ in this range and thus gives uniqueness of the shortest path $D$. Its angular graph satisfies $u_{\varphi\varphi}=ff'+2(f'/f)u_\varphi^2>0$, so it lies below the chord $-a(1-\varphi/b)$. The body connection has zero integral along both legs of $F$. The loop $F$ followed by reversed $D$ has positive angle $J=\int_0^b f'(u(\varphi))d\varphi$. The bounds $f'\ge-u$ and $f'\le f'(-a)=1/\sqrt{40402}$ in this band give
+
+$$
+0<ab/2\le J\le b/\sqrt{40402}<1/10000.
+$$
+
+The signed analyzer above gives zero for direct followed by its own reverse and $\sin J$ for folded followed by reverse direct, with the same scores after past–future reflection. A deterministic closed score error below $\sin J/2$ is necessary and sufficient for disjoint report intervals. The shortest route has strictly less length, because a right corner at a regular point cannot minimize length. On the same registered curves the round loop integrand is $\cos(\pi/4+\sqrt2u)-1/\sqrt2$, strictly between zero and $f'(u)/\sqrt2$ for $-a\le u<0$. Its angle and spin half-angle differ from the body transports. These exact right-join routes and the reflection-invariant analyzer thus distinguish the geometric transport law on the actual arc boundary. The endpoint heap has chain-independent endpoint transports, so its closed comparison would be the identity. A joint registration of the actual metric parallel transport and the endpoint equivalence must account for this nontrivial holonomy.
+
 ## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
 
 `ARGUED` On round unit $S^3$ in the quaternions, take three unit points $x,y,z$ with nonantipodal consecutive pairs and nonantipodal endpoints. Write $u=x\cdot y$, $v=y\cdot z$, $w=x\cdot z$. Compare actual shortest-arc Levi-Civita transport from $x$ to $z$, directly and via $y$, in the common left-trivialized tangent frames. For projective fidelity of their unit rotation spinors, the exact loss is

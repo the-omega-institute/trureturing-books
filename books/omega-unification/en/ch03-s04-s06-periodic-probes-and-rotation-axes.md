@@ -327,6 +327,8 @@ The leg sum involves $n=2,3,4,5$ throughout. The direct sum acquires $n=7$ as $u
 
 Choose the tail mass and phase neighborhood small enough that these shifts satisfy $|A(u+\tau)-A(u)|<0.007$ for all $u$. Each discarded cosine changes by at most twice its weight, and a common phase tolerance controls the retained terms. The signs at the three sample points above are $+,-,+$ and survive every such shift. By continuity, each translated window contains two distinct exact zeros. Rescaling by $g=u\sqrt{61}/10$ gives the claim in gain units. This argument uses the orbit closure of the actual zero ordinates and allows rational relations among them. The gap bound depends on the finite cover and has no numerical value specified here.
 
+### 3.4.1.1.6.2.3 At what delay can the raw losses first agree? {#periodic-ou-first-agreement}
+
 `CERT` What is the earliest direct delay at which an acute equal-leg right corner can have exactly additive raw losses? Allow the gain and the real input $0<t<1$ of the native family to vary. For a given direct delay $w$, the available leg delays are $w/\sqrt2<u<w$. The first agreement occurs at
 $$
 1.94259358<w_*<1.94259361,\qquad 1.78075836935<u_*<1.78075836937.
@@ -393,6 +395,8 @@ $$
 $$
 Below it at least one pair of error caps is disjoint. At equality, at the worst orientation, the two routes can report a common midpoint for each labelled direction. The interval bounds use the full-clock enclosures for $U,W$. They describe a tangent-frame experiment with this specified connection and readout.
 
+### 3.4.1.1.6.2.4 How does a finite zero spectrum shift the first agreement? {#periodic-ou-truncated-first-agreement}
+
 `ARGUED` How accurately can a finite zero spectrum locate this first agreement? Require each leg delay to be at least $1/8$ and let $\tau$ be the omitted Poisson probability. Renormalize the remaining spectrum and assume $0<\tau\le10^{-4}$. Its earliest agreeing direct delay $W_N$ over this range exists and obeys
 $$
 |W_N-W|\le\tau,\qquad (u-U)^2+(v-U)^2\le0.9\tau
@@ -410,6 +414,8 @@ $$
 Search down to direct delay $\delta_T=(\log T)^2/\sqrt T$. For all sufficiently large $T$, the earliest agreement with $w\ge\delta_T$ is within $\tau_T$ of $W$, and each minimizing pair satisfies $(u-U)^2+(v-U)^2\le0.9\tau_T$.
 
 To see why shorter legs add no earlier agreements in this scan, order $u\ge v$ and take $v<1/8$ and $\delta_T\le w\le1.945$. If $v\ge13\tau_T$, the full excess is greater than $0.49v$ before the first prime, and greater than $4.55v$ on the remaining range by the short-leg estimate. Subtracting $6\tau_T$ preserves positivity. For $v<13\tau_T$, all ordinates up to $\sqrt T$ satisfy $\gamma v\le1$ eventually. Using $1-\cos x\ge x^2/4$ in this band and $\gamma^2/(1/4+\gamma^2)$ bounded below there by a fixed positive constant gives $D_T(v)\ge c v^2 N(\sqrt T)$ with $c>0$. On the other hand $w-u\le v^2/(2u)$ and $u\ge\delta_T/\sqrt2$, so $D_T(w)-D_T(u)\le C_1v^2\sqrt T$. The count $N(\sqrt T)$ grows on the order of $\sqrt T\log T$, and the excess is positive uniformly over these legs. The longer-leg minimum and its quantitative localization follow from the preceding estimate on $v\ge1/8$.
+
+### 3.4.1.1.6.2.5 Which frame observations survive repeated route substitutions? {#periodic-ou-frame-substitutions}
 
 `ARGUED` Suppose the first spectrally agreeing pair of routes is treated as interchangeable under path concatenation. What information could then remain in a scalar depending only on the final transported frame? Express all relative transports in one calibrated tangent frame. First allow every spatial orientation of the triangle. Its relative Levi-Civita rotations are all the $R_n(\alpha)$ with unit axis $n$ and the same angle $1.19523<\alpha<1.19524$. Reversing the axis supplies the inverse. These rotations generate the entire rotation group, and exactly three factors suffice in the worst case.
 
