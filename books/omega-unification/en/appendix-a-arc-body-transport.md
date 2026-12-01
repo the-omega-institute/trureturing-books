@@ -156,6 +156,42 @@ For completeness, normal coordinates at $p$ give endpoint coordinates $x=\rho e_
 
 Suppose a common finite real-valued function $A(d)$ of distance satisfies $A(c)=A(a)+A(b)$ at every sufficiently short actual geodesic right join in that region. No continuity or analyticity of $A$ is required. Choose two regular base points of different curvatures and a path joining them within a patch with a continuously varying orthonormal frame and a common convex radius. For all sufficiently small positive $\rho$, their equal-leg opposite-end distances $c_1(\rho),c_2(\rho)$ differ by the curvature expansion. Moving the base along the patch realizes every distance between them by continuity. At all these distances $A$ must equal $2A(\rho)$, so $A$ is constant on the entire interval. The midpoint $m(\rho)=(c_1(\rho)+c_2(\rho))/2$ is continuous, positive for $\rho>0$, and tends to zero as $\rho\downarrow0$. The intermediate-value theorem shows that every sufficiently small positive $d$ occurs as such a midpoint, interior to its interval of constancy. Thus $A$ is locally constant at every point of a full connected positive interval, and consequently constant there. Taking legs and their opposite-end distance inside that interval forces the constant to equal twice itself, hence to be zero. The curvature-dependent normal clock constructed above has explicit registered endpoint dependence and a specified path family, which is how it achieves the exact scalar equivalence.
 
+### Exact trace separation at the common normal clock {#ou-matched-orthogonal-trace-separation}
+
+Consider the two- and three-leg constructions above with positive acute normal leg angles. In the three-leg construction, each new residual direction is perpendicular to the full span of the preceding normal directions. Assume the two routes have the same endpoints, total normal angle and product of leg overlaps, and close both by the same minor normal arc. Their normalized closed tangent traces satisfy $T_3>T_2$. The inequality holds at any mounting that preserves those leg data, including the equal-physical-length mountings.
+
+In an adapted frame write $N_0=e_0$ and $N_j=c_j N_{j-1}+s_j e_j$, with $c_j=\cos\alpha_j$ and $s_j=\sin\alpha_j$. The forward rotation product $M$ maps $e_0$ to $N_n$ and maps $e_j$ to $-s_jN_{j-1}+c_je_j$. Every later plane rotation fixes that latter vector because it is orthogonal to its plane. Put $P=\prod_j c_j$ and $V=N_n-Pe_0$. The closing rotation has matrix
+
+$$
+C=I+(P-1)e_0e_0^\top-\frac{VV^\top}{1+P}-Ve_0^\top+e_0V^\top.
+$$
+
+Since $M$ is orthogonal, $V^\top MV=-P e_0^\top MV$ and $V^\top Me_0=1-P^2$. Also $e_0^\top MV=-\sum_j(1-c_j^2)\prod_{i\ne j}c_i$, from the displayed columns. Taking the trace and subtracting the fixed normal direction gives the unnormalized tangent trace on the chain span
+
+$$
+\frac{\sum_j c_j+\sum_j \prod_{i\ne j}c_i}{1+P}.
+$$
+
+Every unused tangent direction contributes one. These are the normal-plane rotations for actual transport along the inverse-Gauss arcs, so changing the ambient mounting conjugates the closed transport and preserves its trace.
+
+For the triple write $A,B,C_0$ for its leg cosines, $P=ABC_0$, $Q=A+B+C_0+AB+AC_0+BC_0$ and $S$ for the common total angle. The sum of the matching pair's cosines is $\sqrt{(1+\cos S)(1+2P-\cos S)}$. This follows from the cosine addition formula and the fact that the two leg cosines are positive. With $W=(1+\cos S)(1+2P-\cos S)$ the preceding trace formula gives
+
+$$
+T_3=\frac{Q}{3(1+P)},\qquad
+T_2=\frac{1+2\sqrt W/(1+P)}3.
+$$
+
+Let $x,y,z$ be the triple's positive half-angle tangents and $D=(1+x^2)(1+y^2)(1+z^2)$. Substitution of the half-angle formulas and clearing denominators give
+
+$$
+D^2[(Q-1-P)^2-4W]
+=64xyz(x+y+z)\bigl[2(1-xy-xz-yz)+xyz(x+y+z)\bigr].
+$$
+
+The right side is positive, since $1-xy-xz-yz>0$ follows from $S<\pi$. Along the rescaling of $(x,y,z)$ towards zero the same positivity holds, and $W>0$. Thus $Q-1-P$ has its limiting positive sign throughout that rescaling, which proves $Q-1-P>2\sqrt W$.
+
+For the stated leg tangents $1/20,1/15,1/3$, the fractions are $P=178752/226565$, $\cos S=144957/226565$, $T_3=1214683/1215951$ and $W/(1+P)^2=163139768464/164281870489$. Exact squared comparisons enclose $T_3-T_2$ between $0.0012785$ and $0.0012787$. The geometric equal-length construction gives the common physical time at a common speed. The common critical-line phase at the same retained zero and logged exposure can therefore coexist with a strict difference in the actual closed tangent transport. [Frozen critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
 ### Sectional curvature and the fourth-order radial clock error {#ou-body-radial-clock-curvature}
 
 `ARGUED` On the three-dimensional regular boundary of the four-dimensional revolved arc body, keep both angular directions. The embedding above gives the induced metric $du^2+f(u)^2g_{S^2}$, where $u$ is signed meridian arclength and $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2>0$. Differentiating the unit normal above gives principal curvature magnitudes $\sqrt2$ in the meridian direction and $(2f+1)/(\sqrt2 f)$ in both angular directions. The Gauss equation gives the two sectional curvatures
@@ -199,6 +235,10 @@ To measure the axial component with the 64 native gates, align the third body ax
 Can the observers eliminate this difference by turning their instruments independently? Retain the oriented unit axis $n$ determined by the endpoints and allow each frame to rotate about it. Write the unit loop quaternions as $(w,an+u)$ and $(w',a'n+v)$ with $u,v\perp n$. The rotations are equivalent for these observers precisely when $(w,a)=\pm(w',a')$, since only the azimuth of the transverse component remains free. The largest ray overlap amplitude over all azimuths is $M=|ww'+aa'|+\lVert u\rVert\lVert v\rVert$, giving minimum operator distance $2\sqrt{1-M^2}$. For the equal-time pair, both positive scalar parts have square $405000/405317$, and the axial coordinates have squares zero and $1/95626$. Substitution gives minimum operator distance about $0.006478447739$. Even in their closest orientations, the transports differ by a relative rotation of $0.37118836^\circ$. Allowing a reflection fixing the endpoint axis gives the same value because one axial coordinate vanishes. At a half-turn the antisymmetric axis component always vanishes, so resolving the tilt to the endpoint axis also requires $n^TUn$. [Complete azimuth criterion, half-turn case and interval evaluation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312260811)
 
 With exact endpoint alignment the gate can also select a prime-frequency reading. At zero height $\gamma$, choose the right trigram with probability $(1-s_3\cos(\gamma\log m))/8$ for a fixed integer $m>1$. Uniformly averaging right trigrams gives zero. Applying the weighted selection and discarding the gate label leaves the mean $(\chi/3)\cos(\gamma\log m)$. On the same pair of equal-time, equal-trace loops, this readout vanishes for two legs and retains the harmonic for three. The frozen [classical Riemann hypothesis](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives $\rho=1/2+i\gamma$, so $m^{\rho-1/2}=e^{i\gamma\log m}$ in the Landau zero sum. The ordinates come from the zero catalogue and the preparation sets the gate-selection probabilities. On the positively oriented three-leg loop, averaging over the first 512 positive zero ordinates gives approximately $-0.0001902340$ for $m=4$ and $0.0000021690$ for $m=6$. The Landau normalization at this cutoff multiplies errors in either mean by approximately $1805.27$. [Right-trigram averages, finite zero window and limiting prime-power weight](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308436117)
+
+Registering the azimuth separately at each zero and registering an entire catalogue with one setting give different experiments. Keep both equal-time paths fixed and rotate the second readout frame about the endpoint axis by $\gamma\log2$. By the frozen [classical Riemann hypothesis](lean:D5/S3/Zeros/GRH.riemannHypothesis), $2^{\rho-1/2}=e^{i\gamma\log2}$ supplies the unit phase for this azimuth. Put $A=405000/405317$, $v=317/405317$ and $B=\sqrt{v(v-1/95626)}$. An additional fixed instrument azimuth $\phi$ gives inner product $A+B\cos(\gamma\log2+\phi)$ between the unit lifts. Adjusting the setting at each zero gives minimum operator distance $2\sqrt{1-(A+B)^2}$ throughout. With only one setting, Landau's formula at powers of two and Weyl's criterion give equidistribution of the phases of actual positive zeros counted with multiplicity. The supremal distance is then $2\sqrt{1-(A-B)^2}\approx0.1116331954$, and the root mean square distance tends to $2\sqrt{1-A^2-B^2/2}\approx0.0790770340$.
+
+For a finite catalogue, order the phases in turns and find the largest gap $G$, including the wraparound gap. The shortest arc covering all phases spans $1-G$ turns. Center it on the best direction to obtain minimum worst distance $2\sqrt{1-[A-B\cos(\pi G)]^2}$ over the first $N$ zeros with a common registration. For $N=8,32,128$ the respective values are approximately $0.09369970,0.10639892,0.11070843$. If the experiment need only cover the most favorable labels of limiting fraction $\tau$, the shortest arc spans $\tau$ turns, and the corresponding minimum worst distance is $2\sqrt{1-[A+B\cos(\pi\tau)]^2}$. [Largest gaps at actual zeros and the error of a fixed registration](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312354323)
 
 Take the outgoing unit tangent $v$ at the start and the forward unit tangent $w$ on arrival. Project both onto the orthogonal complement of the plane spanned by the endpoints. Its orientation comes from the starting point $q_0$ and the direct unit tangent $n$ toward the endpoint. Read the signed area $D=\det(q_0,n,v,w)$. For endpoint angle $d$, substitute $n=(q_m-\cos d\,q_0)/\sin d$ and expand $v,w$ along their first and last legs to obtain
 

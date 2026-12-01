@@ -546,6 +546,38 @@ $$
 
 在边界注册之前，十二个原生投影姿态承载四面体群 $T\cong A_4$ 的左右平移。平移相容等价的单位元类是正规子群。半转种子正规生成四元子群，保留三个等价类。任意异类姿态的相对角为 $2\pi/3$。三循环种子正规生成整个群。若将同一有限门群作用在全部姿态上，单对的传播只触及经过两个种子点的有限轨道。仍在注册前，对大小为 $144$ 的自由轨道，取相对门元素阶为二，可留下 $72$ 个两点类。这是含非平凡等价对的单轨道能保留的最多类数。
 
+### 由趋零的 Cayley 角测定全局报告增益 {#ou-ternary-report-gain}
+
+`ARGUED` 设 $\ell$ 是 $\mathrm{SO}(3)$ 上任意报告伪距离，$\theta$ 是主转角距离，记 $c(t)=\sup_{\theta(p,q)=t}\ell(p,q)$。上一节的最短因子分解把相对角为 $\beta$ 的两点用 $N_t(\beta)$ 次角长为 $t$ 的跳跃连接起来。三角不等式给出 $c(\beta)\le N_t(\beta)c(t)$，即使同一角长的报告随种子的位置和朝向改变也成立。固定任意 $\beta>0$，当 $t\downarrow0$ 时 $tN_t(\beta)\to\beta$，因此
+
+$$
+\operatorname{Lip}_{\theta}(\ell)
+=\sup_{0<\beta\le\pi}\frac{c(\beta)}{\beta}
+=\lim_{t\downarrow0}\frac{c(t)}{t}.
+$$
+
+下界可逐个 $\beta$ 应用，所以无穷增益也满足末项等式。冻结的经典 RH 定理 [@thm-ou-ch03-imported-rh] 给出非平凡零点的临界线位置 $\rho=1/2+i\gamma$。以正零点高度 $\gamma$ 的 Cayley 相位给出主转角 $t_\gamma=2\arctan(1/(2\gamma))$，单位四元数提升取其半角。由 $\gamma t_\gamma\to1$，全局增益等于 $\lim_{\gamma\to\infty}\gamma c(t_\gamma)$。若固定报告满足 $c(t_\gamma)=o(t_\gamma)$，则它在任意两点间的报告距离都为零。若报告可随标定而变，全搬运种子满足 $c(t_\gamma)=O(t_\gamma^2)$ 时，因子数上界给出 $O(1/\gamma)$ 的报告直径。
+
+单个位置的报告差为零时，全局增益仍可为正。取 $p=I$、$q=Q$ 为绕 $e_3$ 的正四分之一转，使用霍普夫型报告 $p\mapsto pe_3$，两者起初均报告 $e_3$。同时右乘绕 $e_2$ 的正四分之一转 $B$ 后，报告分别为 $e_1$ 与 $e_2$。随体标架的相对元 $p^{-1}q$ 变成 $B^{-1}QB$，共轭类与主角均保持。空间标架的相对元 $qp^{-1}$ 仍为 $Q$。要从某个正交时钟比较中的二次信号损失推出全载体上的结论，需要控制搬运后的种子。
+
+若已知全局界 $\ell\le L\theta$ 及 $c(\alpha)\le\delta$，点态锐上包络为
+
+$$
+D_{L,\delta}(p,q)=\inf_{k\ge0}\bigl(k\delta+
+L\operatorname{dist}_\theta(p^{-1}q,\mathcal C_\alpha^k)\bigr).
+$$
+
+先走 $k$ 次种子跳跃，再按角距离修正，便得到该上界。路径的三角不等式与共轭对称性使 $D_{L,\delta}$ 成为双不变伪距离，并满足两项约束，所以所有角度的上界由同一个报告同时达到。若 $L,\delta>0$，由 $D_{L,\delta}\ge\min(L,\delta/\alpha)\theta$ 可知它是连续真距离。任一预算为零时得到零伪距离，$\delta\ge L\alpha$ 时得到 $L\theta$。
+
+在 $L>0$ 且 $0\le\delta\le L\alpha$ 时，取 $x=\delta/(L\alpha)$、$y=\beta/\alpha$。上包络除以 $L\alpha$ 后，在 $0\le y\le1$ 上为 $\min(y,x+1-y,2x)$，在 $y=m+s\ge1$ 时为 $mx+\min(s,x)$，其中 $m$ 是整数且 $0\le s<1$。这是到单位元、角 $\alpha$ 的共轭类和多因子角球的距离所给出的结果。扣除 $xy$ 后，首区间在 $y=\min(2x,(1+x)/2)$ 处达到最大值，后续每个区间的超出量最多为 $x(1-x)$。相对 $(\delta/\alpha)\beta$ 的全局最大超出量为
+
+$$
+L\alpha\begin{cases}
+2x(1-x),&0\le x\le1/3,\\
+(1-x^2)/2,&1/3\le x\le1.
+\end{cases}
+$$
+
 ### 从有限个零点频率读数恢复固有时 {#ou-actual-body-finite-frequency-clock}
 
 `ARGUED` 经典黎曼猜想的冻结定理给出每个非平凡零点的形式 $\rho=1/2+i\gamma$。固定一条正则弧体子午线，从这些实纵坐标中取有限集 $\Gamma$。规定有符号报告高度属于固定区间上的实空间 $V=\operatorname{span}\{1,\cos(\gamma t),\sin(\gamma t):\gamma\in\Gamma\}$，维数记为 $d$。这给出预先限定的有限频率高度模型。高度为 $z$ 时，圆盘半径为 $\sqrt{1-z^2}$，沿正则子午线的弧体速度平方为 $z'^2/[8(1-z^2)]$。[经典黎曼猜想的冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)

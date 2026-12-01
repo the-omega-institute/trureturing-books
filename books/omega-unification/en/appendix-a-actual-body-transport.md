@@ -576,6 +576,38 @@ For the actual boundary registration $\rho$, both $[i]$ and $[j]$ register at th
 
 Before boundary registration, the twelve native projected attitudes carry the left and right translations of the tetrahedral group $T\cong A_4$. The identity class of a translation-compatible equivalence is a normal subgroup. A half-turn seed normally generates the four-element subgroup, so three classes remain, with relative angle $2\pi/3$ between different classes. A three-cycle seed normally generates the whole group. When the same finite gate group acts on all attitudes, propagating a single pair only touches the two finite orbits through the seed. On a free orbit of size $144$, also before boundary registration, a seed from an element of order two leaves $72$ two-point classes, the maximum number of classes on one orbit containing a nontrivial pair.
 
+### Global report gain from small Cayley angles {#ou-ternary-report-gain}
+
+`ARGUED` For any report pseudodistance $\ell$ on $\mathrm{SO}(3)$, put $c(t)=\sup_{\theta(p,q)=t}\ell(p,q)$, where $\theta$ denotes the principal-angle distance. The preceding least-factor expression joins any two rotations at angle $\beta$ by $N_t(\beta)$ jumps of angular length $t$. The triangle inequality gives $c(\beta)\le N_t(\beta)c(t)$ even for a report that varies with the placement and orientation of the seed. At each fixed $\beta>0$, for $0<t<\beta$ we have $tN_t(\beta)\to\beta$ as $t\downarrow0$. It follows that
+
+$$
+\operatorname{Lip}_{\theta}(\ell)
+=\sup_{0<\beta\le\pi}\frac{c(\beta)}{\beta}
+=\lim_{t\downarrow0}\frac{c(t)}{t}.
+$$
+
+The last equality also holds for infinite gain because the lower bound applies separately to every $\beta$. The frozen classical RH theorem [@thm-ou-ch03-imported-rh] supplies the critical-line position $\rho=1/2+i\gamma$ of each nontrivial zero. At positive zero height $\gamma$, take the principal angle $t_\gamma=2\arctan(1/(2\gamma))$ from the Cayley phase and use half of that angle in its unit-quaternion lift. Since $\gamma t_\gamma\to1$, the global gain is $\lim_{\gamma\to\infty}\gamma c(t_\gamma)$. A fixed report with $c(t_\gamma)=o(t_\gamma)$ therefore has zero report distance everywhere. For reports that vary with the calibration, the factor count gives diameter $O(1/\gamma)$ when the whole transported seed family has $c(t_\gamma)=O(t_\gamma^2)$.
+
+A zero report gap at one placement can coexist with positive global gain. Take $p=I$, let $q=Q$ be a positive quarter-turn about $e_3$, and use the Hopf-type report $p\mapsto pe_3$. Both initial reports are $e_3$. Right multiplication by the positive quarter-turn $B$ about $e_2$ gives reports $e_1$ and $e_2$. The body-frame relative element $p^{-1}q$ becomes $B^{-1}QB$, preserving its conjugacy class and principal angle. The spatial relative element $qp^{-1}$ remains $Q$. A quadratic loss in one orthogonal clock comparison therefore constrains the full carrier only with a bound on the transported seeds.
+
+With a global bound $\ell\le L\theta$ and $c(\alpha)\le\delta$, the exact upper envelope is
+
+$$
+D_{L,\delta}(p,q)=\inf_{k\ge0}\bigl(k\delta+
+L\operatorname{dist}_\theta(p^{-1}q,\mathcal C_\alpha^k)\bigr).
+$$
+
+A chain of $k$ seed jumps followed by an angular correction gives this bound. The chain triangle inequality and conjugation symmetry make the envelope a bi-invariant pseudodistance satisfying both bounds, so it attains the envelope simultaneously. For $L,\delta>0$ it is a continuous metric because $D_{L,\delta}\ge\min(L,\delta/\alpha)\theta$. A zero budget gives the zero pseudodistance, and $\delta\ge L\alpha$ gives $L\theta$.
+
+For $0\le\delta\le L\alpha$ and $L>0$, let $x=\delta/(L\alpha)$ and $y=\beta/\alpha$. The radial envelope divided by $L\alpha$ is $\min(y,x+1-y,2x)$ for $0\le y\le1$ and $mx+\min(s,x)$ for $y=m+s\ge1$, with $m$ integral and $0\le s<1$. The formula follows from the angular distances to the identity, the angle-$\alpha$ sphere and the higher factor balls. Subtracting $xy$, the first interval attains its maximum at $y=\min(2x,(1+x)/2)$, while every later interval has excess at most $x(1-x)$. The sharp global excess over $(\delta/\alpha)\beta$ is
+
+$$
+L\alpha\begin{cases}
+2x(1-x),&0\le x\le1/3,\\
+(1-x^2)/2,&1/3\le x\le1.
+\end{cases}
+$$
+
 ### Clock recovery from a finite set of zeta zero frequencies {#ou-actual-body-finite-frequency-clock}
 
 `ARGUED` The frozen Riemann Hypothesis theorem gives $\rho=1/2+i\gamma$ for every nontrivial zeta zero. Fix a regular spindle meridian and take a finite set $\Gamma$ of these real ordinates. Take the signed report height from the fixed real space $V=\operatorname{span}\{1,\cos(\gamma t),\sin(\gamma t):\gamma\in\Gamma\}$, of dimension $d$, on a fixed interval. This is the model with a prescribed finite spectral height. The disk radius is $\sqrt{1-z^2}$ for height $z$, and the regular meridian speed squared is $z'^2/[8(1-z^2)]$. [Frozen Riemann Hypothesis theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
