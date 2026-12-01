@@ -214,6 +214,22 @@ $$
 
 With $(i,k)$ and one shared ideal rotor, the minimum joint chord also equals $L_N$. Its square is $4(\|b\|^2+b_j^2)$. Writing $r=w+v$, the absolute overlap with an ideal rotor is at most $(w+\|v\|)/\sqrt2$, attained by $u=(1+v/\|v\|)/\sqrt2$. Here $b$ is parallel to $v$ and $b_j=0$, attaining the bound. If each report may move within a closed ball in the ambient Euclidean space, guaranteed discrimination holds exactly when twice the error radius is strictly below the corresponding minimum chord. At equality the midpoint of the nearest reports is common to both candidates.
 
+**Axis calibration and probe choice.** `ARGUED` With only the $k$ probe, suppose the ideal half-step axis $n$ makes an angle at most $\phi\in[0,\pi/2]$ with $k$. Its reports fill the spherical cap of polar radius $\beta=\arccos(\cos^2\phi)$. Indeed $u=(1+n)/\sqrt2$ gives $H_k(u)=n(n\cdot k)+n\times k$, with polar cosine $(n\cdot k)^2$. Rotating $n$ about $k$ at a fixed tilt sweeps the corresponding latitude. The actual report has polar angle $\alpha=2\arcsin(1/N)$. The shortest chord to the cap stays on its meridian and has length
+
+$$
+2\sin\!\left(\frac{\max(0,\alpha-\beta)}2\right).
+$$
+
+The first noiseless collision occurs at $\phi=\arcsin(\sqrt2/N)$. For $\phi=\gamma/N$ with fixed $\gamma\ge0$, the chord times $N$ tends to $\max(0,2-\sqrt2\gamma)$.
+
+If the ideal axis is unknown and the two real orthogonal probes may be chosen for the specified actual endpoint, the largest minimum joint chord is $\sqrt2 L_N$. Write $r=w+v$, $s=\|v\|$, and $m=v/s$. For any probe pair with common unit normal $\ell$, the coaxial ideal rotor $(1+m)/\sqrt2$ makes the squared joint chord at most $8\|b\|^2=2L_N^2$. To attain this bound, choose $\ell=m$. For any ideal axis $n$, put $t=n\cdot m$. The expressions $a=(w+st)/\sqrt2$ and $b\cdot m=(s-wt)/\sqrt2$ give one quarter of the squared joint chord as
+
+$$
+1+\frac{s^2-w^2}{2}(1-t^2)-2ws t.
+$$
+
+Since $s>w>0$, the minimum occurs at $t=1$. One attaining pair is $j$ and $(Di-k)/\sqrt{1+D^2}$. These probes are chosen for the seed. For closed Euclidean error balls, the collision radius again equals half the corresponding minimum chord.
+
 ## Coincidence at one initial state {#sec-ou-gate-coincidences}
 
 **Can a single initial state identify the direct gate?** `CERT` Fix native gates $F,G,H$ and follow the path from $q$ through $Fq$ to $GFq$. If only $Hq=GFq$ is required, a distinct map $H\ne GF$ can reach the same full spinor. Among the $64^3$ ordered triples, the real dimension of $\ker(GF-H)$ is $0,2,4$ in $173952,87552,640$ cases, respectively. The coincidences in the middle class lie on a great circle. Require nondegenerate legs of equal length that meet at a right angle. On those circles the cosine of their common angular length $a$ can then take only $0,1/2$ or the two real roots of the following equation. All four values occur.
