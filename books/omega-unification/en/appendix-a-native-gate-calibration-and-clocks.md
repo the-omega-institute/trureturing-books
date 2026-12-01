@@ -145,6 +145,56 @@ See [The decision threshold with two noisy reference scores](appendix-a-window-c
 - [Finite-precision return tests](appendix-a-native-frame-return-tests.md#ou-app-native-finite-precision)
 - <a id="ou-rational-quarter-turn-resolution"></a>[Rational axis denominators and frame resolution](appendix-a-native-frame-return-tests.md#ou-app-native-rational-quarter-turn-resolution)
 
+## Scheduling with smoothed prime powers {#ou-smoothed-prime-power-native-scheduling}
+
+Use the registered slope diamond $d(s)=(\sigma_xas,\sigma_yb(1-s))$, where $s$ is the probability of selecting the cosine setting and $L$ is the gain floor in the two-reference calibration. [Address rounding and score thresholds](appendix-a-window-cutoffs-and-path-memory.md#ou-native-64-label-slope-grid)
+
+Take $X>3$ and assign the 64 odd classes modulo $128$ to addresses by $2j+1\mapsto j$. Independently draw an odd integer $m\le X$ with weight $\Lambda(m)(1-m/X)$. The weight is supported on odd prime powers. Write $W_\chi=\sum_{m\le X}\Lambda(m)(1-m/X)\chi(m)$ for the Dirichlet characters modulo $128$. The principal character gives the total mass $W_0>0$. Write $\mu_X$ for the resulting address distribution. Character orthogonality gives, for each set $A$ of $k$ addresses,
+
+$$
+\begin{aligned}
+\mu_X(A)-\frac{k}{64}
+  &=\frac{\sum_{\chi\ne\chi_0}W_\chi\sum_{r\in A}\overline{\chi(r)}}{64W_0},\\
+\left|\mu_X(A)-\frac{k}{64}\right|
+  &\le \frac{\sqrt{k(64-k)}}{64}E_X,\qquad
+E_X=\frac{\big(\sum_{\chi\ne\chi_0}|W_\chi|^2\big)^{1/2}}{W_0}.
+\end{aligned}
+$$
+
+In the first line, identify $A$ with its odd residue classes. Dividing the principal term by the same total mass gives exactly $k/64$. The second line uses the squared norm $64k-k^2$ of the nonprincipal character coefficients. For example, select the 32 addresses with residues $1$ modulo $4$. Their bias is exactly $W_{\chi_4}/(2W_0)$, where $\chi_4$ is the lift to modulus $128$ of the nonprincipal character modulo $4$.
+
+A single linear smoothing gives the zero term a denominator $\rho(\rho+1)$. For a primitive character, divide Ethan S. Lee's integrated explicit formula in §4 before equation (22) by $X$. The nontrivial-zero term is $-\sum_\rho X^\rho/[\rho(\rho+1)]$. The remaining residues and trivial zeros contribute $O(1+\log X)$ at fixed conductor, alongside $X/2$ from the pole in the zeta case. Each nonprincipal primitive conductor has the same prime divisor $2$ as $128$, so lifting preserves its weighted sum exactly. For the principal character, removing powers of $2$ from the zeta sum costs at most $\log X$. Frozen classical RH and Dirichlet GRH put the nontrivial zeros of zeta and the nonprincipal primitive $L$-functions, respectively, on the critical line. Zero counting at fixed conductor makes the reciprocal denominators absolutely summable. Thus $W_0=X/2+O(\sqrt X)$, nonprincipal $W_\chi=O(\sqrt X)$, and $E_X=O(X^{-1/2})$. [Integrated explicit formula and zero counting](https://arxiv.org/pdf/2301.13457#page=15) · [Frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Frozen Dirichlet GRH](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re)
+
+Round a continuous optimal weight $s_*$ to $k/64$ and use the actual weight $\mu_X(A)$ of the selected set. The score-error threshold loses at most
+
+$$
+\frac{LC}{2}\sqrt{a^2+b^2}
+\left(\left|s_*-\frac{k}{64}\right|+\frac{\sqrt{k(64-k)}}{64}E_X\right)
+$$
+
+against the continuous optimum. Here $C=1$ for full circular distance and $C=\sin(h/2)$ for a single lift of known orientation. The empty and full sets realize the pure settings exactly. The bound uses a label draw independent of both the candidate state and the arithmetic score sample. At $X=4096$, rational enclosures of the logarithms give $0.179029<E_X<0.179031$. The weight of the residues $1$ modulo $4$ exceeds $1/2$ by between $0.000383$ and $0.000384$. [Arithmetic scheduling derivation and interval check](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308792211)
+
+### Residue labels that preserve the change-of-line shells {#ou-native-gate-shell-residues}
+
+To distinguish the change-of-line shells, register the addresses so that the residue retains the mask of changed lines. Encode the two trigrams by three-bit addresses $a,b$. Put $t=a\mathbin{\mathrm{xor}}b=t_0+2t_1+4t_2$, $p=(t_0+t_1+t_2)\bmod2$, and $u=t_1+2t_2$. Register the pair as $r=(-1)^p5^{4a+u}\pmod{128}$. Since $5$ has order $32$ modulo $128$, $r$ determines the sign $p$ and exponent $4a+u$, which recover $a,b$. Modulo $4$ reads parity and modulo $16$ reads the whole mask $t$. The four shells $d_H=0,1,2,3$ correspond respectively to residues $\{1\},\{7,11,15\},\{5,9,13\},\{3\}$ modulo $16$. Each odd class modulo $16$ has eight lifts modulo $128$. Modulo $8$ and smaller powers of two, every such fiber contains at least sixteen addresses. The eight pure doubled hexagrams thus force $16$ as the smallest power-of-two modulus that distinguishes all four shells. [Change-of-line stratification of the 64 bilateral rotors](https://github.com/the-omega-institute/trureturing-books/blob/79d3970974ce7dee229c07d4cde7ede2198725a3/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+
+On the identity seed, the relative rotor's scalar fidelity is $\kappa=(1-d_H/2)^2$. With $H=\{r\equiv1\bmod16\}$ and $K=\{r\equiv1\bmod4\}$, write $\kappa=1_H+\tfrac14 1_{K^{\mathrm c}}$. Let $S$ be the sum of the six characters modulo $16$ other than the principal character and $\chi_4$. Orthogonality gives $S=8\,1_H-1-\chi_4$, so
+
+$$
+\kappa=\frac14+\frac18S,\qquad
+\kappa^2=\frac5{32}+\frac3{32}\chi_4+\frac18S.
+$$
+
+The parity character $\chi_4$ cancels in the mean fidelity and survives in the second moment. Under the same smoothed arithmetic weights, the deviation of the mean from $1/4$ is at most $\sqrt6/8$ times the Euclidean norm of the corresponding six values $W_\chi/W_0$, with each character lifted to modulus $128$. The weight bound above gives $O(X^{-1/2})$. At $X=4096$, rational enclosures place the mean deviation between $-0.001568299$ and $-0.001568298$. [Residue labels and fidelity moments](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309212408)
+
+<a id="ou-native-parity-registration-averaging"></a>
+
+[Parity-preserving registration averages](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-native-parity-registration-averaging-details)
+
+<a id="ou-native-joint-registration-averaging"></a>
+
+[Joint registration for signed scalar and squared fidelity](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-native-joint-registration-averaging-details)
+
 ## Accumulated error and path time
 
 ### Worst closed gate errors at a fixed step count {#ou-closed-error-finite-polygon-optimum}
@@ -473,6 +523,20 @@ The worst local amplification factor $4$ is the smallest possible under these co
 
 Equal-length routes can share endpoints and clock readings. Endpoint tangents, the rotation angle around a closed path and the signed area read from a frame provide separate measurements. The [tangent and frame transport calculation](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details) compares paths with one and two turns.
 
+`ARGUED` Place a half-turn about the first coordinate axis beside a half-turn about the second. Both rotations have zero off-diagonal entries. All eight native right trigrams give the same readings on them, even though they send the first basis vector in opposite directions. A ninth reading can resolve this ambiguity. In the same registered orthonormal basis at the common base point, send a unit tangent $v$ around the loop. For transport $U\in SO(3)$ its inner product with the initial direction is $h_v(U)=v^TUv$.
+
+For each sign triple $s\in\{-1,1\}^3$, the native reading is $r_s(U)=\mathrm{tr}(R_sU)/3$, with $R_s=(ss^T-I+[s]_\times)/2$ and $[s]_\times w=s\times w$. In the signed averages of these readings, the weights $s_i$ and $s_js_k$ pick out the antisymmetric and symmetric parts of the corresponding off-diagonal pair. Thus two rotations $U,V$ have all eight readings equal precisely when $E=U-V$ is diagonal. Write $d=\lVert E\rVert_2$ for the operator norm. Since $E=U(I-U^TV)$ and a three-dimensional rotation fixes an axis, the singular values of $E$ are $d,d,0$. In a nonzero diagonal difference the two nonzero entries therefore have magnitude $d$.
+
+Put $x_i=v_i^2$. Among pairs with the eight native readings equal and $d>0$, the smallest possible ratio $|h_v(U)-h_v(V)|/d$ is $\min_{i<j}|x_i-x_j|$. Every signed sum of two different weights has magnitude at least this gap, and half-turns about the corresponding coordinate axes attain it. For the ordered weights $x\le y\le z$, two gaps of size at least $g$ require $1=x+y+z\ge3x+3g$. The largest guaranteed ratio is therefore $1/3$, attained exactly by permutations of the squared coordinates $(0,1/3,2/3)$. One optimal probe is $v=(0,1,\sqrt2)/\sqrt3$.
+
+With this probe, suppose the corresponding native readings differ by at most $\epsilon$ and the ninth readings by at most $\eta$. Then $\lVert U-V\rVert_2\le3\eta+15\sqrt2\,\epsilon$. This bound allows error on all nine readings. Only the coefficient for exactly matching native readings is asserted to be sharp. It compares transport around the two loops in a common frame, which gives a test even when an endpoint clock has the same reading on both routes. [Signed averages and rotation ambiguities](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307046165) · [Stability calculation and exact noise checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307885626)
+
+A probe that is mounted once can have an unknown tilt common to both routes. How much tilt preserves the ability to tell every pair apart? The failure directions lie on the six great circles $v_i=\pm v_j$. Order the absolute coordinates of the nominal direction as $a\le b\le c$. Its angular distance to the nearest circle is $\arcsin(\min(b-a,c-b)/\sqrt2)$. If the smaller gap is $m$, then $1\ge a^2+(a+m)^2+(a+2m)^2\ge5m^2$. The largest critical angle is $r_*=\arcsin(1/\sqrt{10})$, attained at signed permutations of $(0,1,2)/\sqrt5$. Every tilt smaller than $r_*$ preserves separation. At the critical angle the probe can point along $(0,1,1)/\sqrt2$, where half-turns about the second and third axes agree. Under a common tilt of at most $\delta<r_*$ about this optimal mounting, each factor $|v_i\pm v_j|$ is at least $\sqrt2\sin(r_*-\delta)$. The ninth reading therefore preserves at least the fraction $2\sin^2(r_*-\delta)$ of the operator distance on pairs with matching native readings.
+
+When the tilt allowance is known, the probe can be set to maximize the remaining signal. For example, suppose the calibration assigns angle budget $\delta(\gamma)=\arctan(\log16/\gamma)$ to each positive zero ordinate $\gamma$. The largest cap occurs at the first ordinate $\gamma_1$, so one mounting optimized for that cap gives the best uniform guarantee over all the ordinates. Write $d=\log16/\gamma_1$ and choose the nominal direction $(0,\sin\theta,\cos\theta)$ with $\tan\theta=(1-\sqrt2\,d)/(\sqrt2-d)$. At this budget the two limiting probes tilt in opposite directions in the same coordinate plane. Their smaller squared-coordinate gaps are $\sin^2(\theta-\delta)$ and $\cos(2(\theta+\delta))$. Equalizing them gives the displayed direction. A global optimum lies in that plane because the cones defined by lower bounds on both gaps are convex and symmetric in the first coordinate. Averaging a cap center with its reflection and then normalizing preserves every supporting half-space margin. The optimal angle is about $30.67792^\circ$ and the guaranteed ratio of the ninth-reading difference to the operator distance is about $0.11230725$. The inverse error gain is about $8.90414$. Here the prime power and the zero height specify a calibrated angle budget. [Cap optimization, contact directions and first-zero calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308957432)
+
+If the probe is remounted separately before each trial, the angle bound has a different consequence. For nominal direction $(0,1,2)/\sqrt5$, tilt toward and away from $(0,2,-1)/\sqrt5$ by $2\arctan(1/20)$. The two squared second coordinates are $x_\pm=(399\pm80)^2/(5\cdot401^2)$. Rotate about the second coordinate axis with the same positive sine and opposite cosines $\pm c$, where $c=(x_+-x_-)/(2-x_+-x_-)$. The eight native readings agree. Choosing $x_-$ for the positive cosine and $x_+$ for the negative cosine also makes the ninth readings agree, since $x_-+(1-x_-)c=x_+-(1-x_+)c$. The two transports differ by $31920/159601$ in operator norm. The same construction works for arbitrarily small independent tilts whenever one squared nominal coordinate lies strictly between zero and one. A nominal coordinate axis already admits two indistinguishable half-turns at zero tilt. [Angular threshold, independent remounting, and a prime-power clock calibration](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308214542)
+
 ### Registering continuous attitudes on the two equal-length arcs {#ou-continuous-gate-tag-registration}
 
 The [common arclength parameter for the fiber clocks](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-finite-slew) lets the observer compare full attitudes throughout each route.
@@ -579,6 +643,31 @@ If $f$ is nonnegative throughout $S$, then $f^2-\sqrt D\,f$ is at most zero on $
 Both $D$ and $E$ grow cubically with $L$. An even depth $n=(3/\beta)\log L+O(1)$ with a sufficiently large additive constant makes the spectral-gap term at most $1/2$. It then suffices to have $\varepsilon<1/(4D)$. By the zero-word estimate above, taking $\log T$ to be a sufficiently large constant times $L^{3(1+\log 2/\beta)}$ gives this bound.
 
 To compute a depth bound, only the two-step operators on spins $1,\ldots,4L$ are needed. With $\rho_\ell$ the spin-$\ell$ representation, put $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$. Use the two-dimensional complex matrices of the unit quaternions acting on the symmetric power of degree $2\ell$. In the monomial basis the Gram matrix is $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$. All operator entries belong to $\mathbb Q(i)$, so positive definiteness of $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ can be checked by exact principal minors. Once every check passes, the condition can use $s_n=q_*^{\lfloor n/2\rfloor}$. For $L=1$, the rational loops pass all four spin tests with $q_*=97/100$. With $D=34$ and $E=164$, depth $n=354$ gives $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$. Thus at this depth the full word set supplies exact quadrature, and $\varepsilon<1/136$ suffices for the RH sample.
+
+## Sampling proper time with bounded acceleration {#ou-two-axis-proper-time-acceleration}
+
+`ARGUED` Use exact samples of two nonparallel oriented Hopf axes, a known signed starting spinor, a fixed laboratory duration $L$ and a speed cap $0<v<1$. In the unit spherical spatial factor, let the ambient velocity be absolutely continuous with acceleration of norm at most $A$. If the maximum sample interval $\Delta$ obeys $v\Delta<\pi/2$, the nearer lift gives the signed spinor at each sample. Write $d_j$ for the spherical distance over a sample interval of duration $\Delta_j$. The geodesic estimate satisfies
+
+$$
+0\le \sum_j\sqrt{\Delta_j^2-d_j^2}-\tau(q)
+\le \frac{A^2 L\Delta^2}{24(1-v^2)^{3/2}} .
+$$
+
+In a gap of duration $h$, the spherical endpoint distance is at least the Euclidean chord $h|\bar u|$, where $\bar u$ is the mean ambient velocity. The Hessian bound for $\sqrt{1-|u|^2}$ then controls the error by $\int|u-\bar u|^2/[2(1-v^2)^{3/2}]$. The velocity variance is at most $A^2h^3/12$ because $|u(s)-u(t)|\le A|s-t|$. Cumulative errors give the bound. The estimator uses separate shortest arcs between the samples. [Proof and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302849227)
+
+When all signed samples coincide on a uniform mesh of spacing $h$ and endpoint velocities are free, the largest proper-time deficit from rest is $A^2Lh^2/24+O(h^4)$. In each gap the mean velocity is zero, so the variance bound and $|u|\le Ah/2$ give the upper coefficient. For attainment at leading order, move on a fixed great circle with angular velocity $(-1)^jA_h(t-T_{j-1}-h/2)$ in gap $j$, where $A_h=A/\sqrt{1+A^2h^4/16}$. This ramp integrates to zero and matches endpoint velocities across the joins. The ambient acceleration squared is at most $A_h^2+A_h^4h^4/16\le A^2$. Integrating the squared speed gives $A_h^2Lh^2/12$, yielding the sharp proper-time coefficient. [Sharp coefficient and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302901744)
+
+### Moving geodesic samples {#ou-two-axis-proper-time-moving-samples}
+
+`ARGUED` For a gap of duration $h$, put $s=d/h$, with $d$ the signed endpoint distance. The loss from the geodesic estimate is bounded by
+
+$$
+\frac{A^2-s^4}{24(1-s^2)^{3/2}}h^3+O_{A,v}(h^4).
+$$
+
+In normal coordinates based at the first spinor, the deviation of the velocity from the radial direction is $O_{A,v}(h)$ and the transverse metric differs from the identity by $O_v(h^2)$. Hence the squared-speed correction is $O_{A,v}(h^4)$. The ambient normal acceleration already has squared norm $|\dot q|^4=s^4+O_{A,v}(h)$. The remaining acceleration bound gives the variance coefficient $A^2-s^4$. The Hessian norm at the mean speed is $(1-s^2)^{-3/2}$.
+
+For samples a uniform time $h$ apart on a fixed constant-speed great circle, the resulting leading cumulative coefficient is sharp when $0<s<v$ and $s^2<A$. Add the alternating ramps to the angular speed $s$ with slope magnitude $B_h=\sqrt{A^2-(s+Bh/2)^4}$, where $B=\sqrt{A^2-s^4}$. They preserve every signed sample and match velocities across joins. The radial and tangential acceleration squares satisfy the budget, and their proper-time loss is $(A^2-s^4)Lh^2/[24(1-s^2)^{3/2}]+O(h^3)$. At $s=\sqrt A$ feasibility forces uniform shortest motion. [Moving samples and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7303135222)
 
 ## Spatial curvature from frame comparisons
 

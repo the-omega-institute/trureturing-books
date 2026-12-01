@@ -712,3 +712,70 @@ $$
 Put $v(g)=(1,\operatorname{vec}g)/2$, a real unit vector with $v(g)\cdot v(h)=s(g,h)$. Uniform geometric expansion expresses $D_\eta$ as $(1-\eta)\sum_{r\ge1}\eta^{r-1}\|\int v(g)^{\otimes r}\,d(\nu-\nu*\nu)(g)\|^2$. Therefore it is nonnegative, and zero forces equality of all coordinate polynomial moments. These polynomials separate points on the compact group, so Stone–Weierstrass gives equality of the two measures. The converse follows directly. With generating support the idempotent reset is full Haar by the preceding contractive projection proof. On the coherent signed unit-quaternion group the same argument uses $s=(1+g\cdot h)/2$ and $v(g)=(1,g)/\sqrt2$, retaining the central sign. The pair score is a full-population criterion. A finite number of polynomial moments alone cannot identify Haar idempotence, since a positive Haar density perturbation $1+\epsilon\chi_l$ at an unmeasured irreducible degree leaves the lower polynomial moments unchanged while its convolution multiplier is nonidempotent. The rational score tests all degrees through its convergent expansion.
 
 Together with the conditional two-time normal-elapsed mode test, these give exact observable conditions selecting the carried mark, isolated Haar refresh and marked rate within the stated actual body frame dynamics. The path's actual noncommuting tangent transport remains an observable of the same registered experiment.
+
+## An actual signed central transfer at equal-clock block epochs {#ou-actual-central-transfer}
+
+`ARGUED` Use the two rational waist routes of the [coherent loop experiment](appendix-a-hopf-fiber-clocks.md#ou-waist-central-refinement), with common prescribed elapsed normal-clock duration $\tau>0$. Their endpoint positions, scalar elapsed times and terminal projected tangent frame agree. Let the carried coherent central state be $\sigma\in\{-1,1\}$. A path of central sign $\chi$ updates it by $\sigma\mapsto\chi\sigma$. Conditional on a persistent absolute ordinate $\Lambda$ of the full critical-zero Poisson occurrence law, specify the probability of the negative loop by
+
+$$
+p_\Lambda=\tfrac12(1-e^{-\kappa\Lambda\tau}),\qquad \kappa>0.
+$$
+
+This is the unique negative-loop probability giving the calibrated one-block signed amplitude $e^{-\kappa\Lambda\tau}$. Independently choose the loops at successive blocks conditional on the same $\Lambda$. With the initial central state fair, its conditional transfer matrix has diagonal $1-p_\Lambda$ and off-diagonal $p_\Lambda$, with eigenvalues $1,e^{-\kappa\Lambda\tau}$. It is symmetric, stochastic and positive. Conditioning on the shared cut state gives a squared conditional norm for site reflection forms, and its positive matrix gives the link form. Integrating over the persistent mark preserves positivity. The signed correlation at block epochs is
+
+$$
+\mathbb E[\sigma_0\sigma_n]=\mathbb E e^{-\kappa n\tau\Lambda}=L_{\mathrm{RH}}(\kappa n\tau).
+$$
+
+The nonnegative spectral logarithm of this transfer has energy $\kappa\Lambda$ on the sign mode. Its reconstructed unitary cosine gives the full signed RH cosine law at all real spectral times. At unbounded heights the direct-integral logarithm is generally unbounded. The calibrated selection law, persistent mark, common signed reference and block epochs specify this physical preparation. Positivity above concerns its block-cut observation algebra. Actual positions inside the prescribed routes require an additional reversible bridge law and cut positivity tests.
+
+For the Regge shared-cut sector experiment choose the calibrated relative sign $Q_n=S_1(z_n)\operatorname{sgn}T_n$ equal to the carried central state $\sigma_n$ by a common signed reference at the chosen seam winding. Use fresh conditionally independent native midpoints and Regge local slice emissions given $(\sigma_n,\Lambda)$, with the native signed sectors uniform. The local slice law retains the earlier Regge cut positivity and the repeated block forms are then positive by conditional integration. Its relative seam correlation is exactly $L_{\mathrm{RH}}(\kappa n\tau)$. In fixed curved sectors $T_n=t_*S_1(z_n)Q_n$, $t_*=(31+3/\sqrt{10})/32$, so the calibrated trace product $\mathbb E[(S_1(z_0)T_0)(S_1(z_n)T_n)]$ is $t_*^2 L_{\mathrm{RH}}(\kappa n\tau)$. The uncalibrated trace product has mean zero for $n\ge1$ with the specified fresh balanced native signs.
+
+A matched Wilson matrix comparison of two sectors differing by the prescribed flat center twist and using the same underlying curved links gives $H_sH_{\mathrm{ref}}^{-1}=\chi I$ on the selected winding under this registration. Both matrices require the same based spin frame. The actual negative waist loop is contractible in the regular band, and a flat relative central character gives $+1$ on contractible loops. Global identification with that character is therefore obstructed. The finite selected signed experiment specifies a curvature-sensitive geometric bit that can be registered to the relative Regge seam. At every block the center-only transfer preserves all even representations of the Spin fiber and multiplies odd ones by $e^{-\kappa\Lambda\tau}$. A full Haar refresh at the same odd eigenvalue also changes nonconstant even modes, and an adjoint matrix coefficient detects this difference.
+
+## A reflection-even coherent Spin mode with an exact RH energy shift {#ou-coherent-spin-rh-mode}
+
+`ARGUED` On the compact regular reflected three-dimensional body band write $\rho=\sqrt2u$, $N=\sin\rho+v\cos\rho$, $f(u)=(\sqrt2\cos\rho-1)/2$ and $a=2+2\cos^2\rho/f^2$ for the normal time speed. Set $S_v=\exp[(\pi/2-\rho)v/2]$, so $S_v^2=N$. Every signed registered frame pair has the unique global form $(A,B)=(S_vq,\bar qS_v)$, $q\in\operatorname{Spin}(3)$. The orientation-corrected spatial reflection acts on the signed pair by $(A,B)\mapsto(\bar B i,i\bar A)$, an exact involution, and on this gauge by
+
+$$
+(u,v,q)\mapsto(-u,v,-vqi).
+$$
+
+The normal-plane rotor differential equation $dA=(dN\bar N/2)A$ gives $dq=b(v\times dv)q$, $b=(1-\sin\rho)/2$. Let $X_i=e_i\times v$ and $Y_i=e_i-v_i v$ for the three unit coordinate directions. The horizontal fields are $H_i=(X_i,bY_iq)$. The identities $\sum_i X_i(Y_i)=0$, $\sum_iY_i^2=-2$, $vY_i=-X_i$, $\sum_i X_i^2(v)=-2v$ and $\sum_iX_iY_i=2v$ (the last sum uses quaternion multiplication) give
+
+$$
+\sum_iH_i^2 q=-2b^2 q,\qquad
+\sum_iH_i^2(vq)=-2(1-b)^2vq.
+$$
+
+For the reversible normal-clock horizontal diffusion with reflecting radial boundary, the two orthogonal radial sectors have Hamiltonians in $L^2(af^2\,du)$
+
+$$
+H_-=-\frac{1}{af^2}\partial_u(f^2\partial_u)+\frac{2b^2}{af^2},\qquad
+H_+=-\frac{1}{af^2}\partial_u(f^2\partial_u)+\frac{2(1-b)^2}{af^2}.
+$$
+
+Their positive ground states $g_-,g_+$ with Neumann conditions have the same strictly positive energy $E$ since the two operators are interchanged by $u\mapsto-u$. Existence follows from compactness of the regular interval form embedding, and positivity from the scalar ODE. Select $g_+(u)=g_-(-u)$. The quaternion-valued observable
+
+$$
+F_{\mathrm{spin}}=g_-q-g_+vqi
+$$
+
+is reflection-even, odd under $q\mapsto-q$ and has Haar fiber mean zero. It is an exact eigenmode of energy $E$ and has positive squared norm. The orthogonality of its two sectors follows from Haar averaging $\bar qvq$ to zero. Its pointwise signed separation has a precise scope. For $u>0$ the Wronskian $W=f^2(g_-'g_+-g_-g_+')$ satisfies $W'=-2\sin\rho\,g_-g_+<0$ and $W(L)=0$ at the positive radial boundary. Thus $(g_-/g_+)'=W/(f^2g_+^2)>0$, and the ratio is one at zero. The two terms have different norms off the waist. On the waist the observable vanishes exactly at $q^{-1}vq=-i$, where reflection itself identifies the two signed states. Every reflection-even state observation aliases that pair.
+
+The specified persistent absolute-ordinate law $\Lambda$ and conditionally uniform signed Haar refresh at rate $\kappa\Lambda$ add $\kappa\Lambda$ to this mode energy, since the Haar projection kills the mode and commutes with the horizontal diffusion. The conditional Euclidean scalar is $e^{-(E+\kappa\Lambda)t}$. Its reconstructed real-time unitary scalar with the geometric phase removed gives the full RH cosine law. The statement uses the reversible actual normal-time diffusion and independently specified mark-rate calibration.
+
+There is an exact quantitative rate test on this same coherent mode. Normalize $F_{\mathrm{spin}}$ and consider a bounded nonnegative even radial refresh rate $r\in H^1$. On its two reducing radial sectors set $K=H-E\ge0$ and write $d\eta$ for the normalized radial weight $af^2(g_-^2+g_+^2)du$. Since $KF_{\mathrm{spin}}=rF_{\mathrm{spin}}$, testing the ground state ODE with $r^2g_\pm$ gives shifted spectral moments $S_1=\int r\,d\eta$, $S_2=\int r^2d\eta$ and
+
+$$
+S_3=\int [r^3+|r'|^2/a]d\eta.
+$$
+
+Let $M(t)$ be the unshifted normalized mode amplitude and $\Delta=M(2t)-M(t)^2$. In terms of independent samples $X,Y$ of the shifted mode spectral law, $e^{2Et}\Delta=\frac12\mathbb E(e^{-tX}-e^{-tY})^2$. Comparing the integral slope $\int_Y^X e^{-ts}ds$ with $X-Y$ gives
+
+$$
+0\le \operatorname{Var}_{\eta}(r)-e^{2Et}\Delta/t^2
+\le t(S_3-S_1S_2)\le tS_3.
+$$
+
+The middle error divided by $t$ tends to $S_3-S_1S_2$ as $t\downarrow0$ by dominated convergence. For $R>0$, splitting at $\max(X,Y)\le R$ also gives $\operatorname{Var}_\eta(r)\le e^{2t(E+R)}\Delta/t^2+S_3/R$. The exact equality $\Delta=0$ at any positive time forces a point spectral law and a constant rate. These moment estimates hold conditional on a recorded mark or with an explicit finite moment budget. The full untruncated Poisson height mixture has divergent higher moments even for a spatially constant rate proportional to height.

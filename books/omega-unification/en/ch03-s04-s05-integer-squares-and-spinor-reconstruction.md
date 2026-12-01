@@ -177,6 +177,73 @@ Conversely, $g(-q)=-gq$ and $u_{\ell r}(-q)=u_{\ell r}(q)$, so antipodal equalit
 
 The guard/duration identifiability argument also applies to all nonzero rational rays and to real rays using the homogeneous normalized overlap above. Rational unit spinors cover only rays of squared-norm class one. The stationary probability here remains the original rational unit height law; no preparation on the other square classes is introduced. At a fixed visible persistent spectral mark the same strictly positive weights retain the conclusion. With the mark hidden, recovering the current ray recovers the geometric state and does not establish recovery of the hidden mark's posterior predictive law.
 
+<a id="ou-native-mark-erasure"></a>
+
+**When can the persistent mark be erased?** `ARGUED` For the [original persistent spectral process](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior), geometric reconstruction leaves a probability-row classification to settle. Take known strictly positive weights, at least two distinct finite positive supported marks and fixed $\kappa>0$, and put $z=\kappa\lambda$. With the complete ray retained, the mark can be erased exactly on
+
+$$
+\mathcal E=\{[q]:O_q\text{ is a signed coordinate-permutation matrix of determinant one}\}.
+$$
+
+This set has 24 real projective rays and exactly 12 on the original rational-unit carrier. Each row there has 24 legal addresses, all of probability $1/24$ and raw duration $\log2$. At every other ray, distinct effective marks already give distinct one-step conditional rows. The exception describes all future laws; we prove its exactness and invariance together.
+
+For any two legal addresses, the original normalizer cancels to give
+
+$$
+\frac{K_z(q,a)}{K_z(q,b)}
+=\frac{w(u_a)}{w(u_b)}e^{-z(\tau_a-\tau_b)}.
+$$
+
+Two distinct finite $z$ therefore have the same row exactly when all legal durations in that row agree. To classify this geometric condition, fix a right sign triple $r$ and put $t=O_qr$ and $M=\sum_i|t_i|$, with $\|t\|=\sqrt3$. If $t$ has at least two nonzero coordinates and is not a sign triple, equality in Cauchy–Schwarz gives $M<3$. Choose the left signs aligned with $t$, then flip a smallest nonzero absolute coordinate $m$. The resulting distinct dot products are $M$ and $M-2m$. The latter is nonnegative and both are below three, so both overlaps $(1+\ell\cdot t)/4$ lie strictly in $(0,1)$ and give distinct durations.
+
+Thus a constant-duration row requires each $O_qr$ to be a sign triple or a vector with one nonzero coordinate. The eight sign vertices give four lines, with absolute dot product one between representatives of distinct lines. At most one image line can be a coordinate axis, since dot products of coordinate-axis images have absolute value zero or three. There is consequently at least one sign-triple image. Such an image gives legal overlap $1/2$, whereas an axis image gives $(1+\sqrt3)/4$; constant duration excludes their coexistence. All eight vertices must map to cube vertices. Their convex hull is preserved, so its faces and face normals are permuted, making $O_q$ a signed coordinate permutation.
+
+Conversely, such a matrix gives $\ell^{\mathsf T}O_qr\in\{-3,-1,1,3\}$. Only the value one passes the guard, giving overlap $1/2$. The other overlaps are $-1/2,0,1$, all excluded. For each right triple exactly three left triples give one, so there are $8\cdot3=24$ legal addresses. This also treats the zero-duration, zero-overlap and negative-overlap boundaries. At $\kappa=0$ all marks have identical conditional kernels. Allowing zero weights can remove distinct-duration edges, so the exact classification requires the stated positivity and finiteness conditions.
+
+Conjugation by each Hurwitz factor is a signed coordinate permutation, and
+
+$$
+O_{Aq\bar B}=O_A O_q O_B^{-1}.
+$$
+
+Hence $\mathcal E$ and its complement are invariant under every native gate and its inverse. Mark blindness on the exception persists at every successor. Multiplication gives probability $24^{-n}$ for every legal addressed history there, independent of the mark. Off the exception, the probability ratio already proves necessity. Erasing addresses while retaining all rays gives the same conclusion: legal addresses to one successor ray share its unique positive overlap, so aggregation multiplies by known multiplicities. Distinct durations reach distinct successor rays, and their probability ratio still distinguishes $z$ strictly.
+
+To check the real and rational-unit domains, write $e_0=1,e_1=i,e_2=j,e_3=k$. The unit lifts of $\mathcal E$ are exactly
+
+$$
+\{\pm e_i\}_{i=0}^3\ \cup
+\{(\pm1\pm i\pm j\pm k)/2\}\ \cup
+\{(\pm e_i\pm e_j)/\sqrt2:0\le i<j\le3\}.
+$$
+
+The first two sets are the 24 Hurwitz units, whose conjugations are even sign changes and three-cycles. The last set has 24 elements: quarter turns about coordinate axes and half turns about coordinate face diagonals also permute the axes. All listed units are distinct. There are $3!\,2^2=24$ proper signed coordinate permutations, each with two unit-quaternion lifts, so the 48 listed units exhaust them. Antipodal identification gives 24 real rays. The last set has no rational unit representative, but has rational representatives $e_i\pm e_j$ of squared-norm class two. The part of the exception lying in the original square-class-one carrier is exactly the 12 rays $H/\{\pm1\}$. The set $H$ is one native orbit of minimum height one, so the original height law gives exceptional mass $24/Z>0$. It is a finite null set under the real Haar preparation.
+
+<a id="ou-native-least-predictive-factor"></a>
+
+**Minimality of the deterministic predictive factor.** On the original latent state $(x,\lambda)$ define
+
+$$
+J(x,\lambda)=
+\begin{cases}(x,*),&x\in\mathcal E,\\(x,z),&x\notin\mathcal E.\end{cases}
+$$
+
+The set $\mathcal E$ is Borel and invariant. Its rows are mark-independent, while off it $J$ retains the full effective state. Thus $J$ is a measurable Markov factor preserving original addresses, guards, durations and all finite history laws. More precisely, $\sigma(J)$ is the least Markov-operator-invariant sigma algebra containing the complete current ray. Invariance means that $Pf$ remains measurable in this algebra for every bounded function $f$ measurable in it; this is not minimization of a one-step average under one preparation.
+
+For leastness, any such algebra makes the next-ray conditional law measurable. Approximate the bounded Borel function $u(x,y)=|q\cdot q'|$ by simple rectangle functions of the current and next rays. It follows that $M(q,z)=\mathbb E_z u(q,q_{\rm next})$ is measurable as well. Differentiation of the finite row gives
+
+$$
+\partial_z M=-\operatorname{Cov}_z(u,\tau),\qquad
+\operatorname{Cov}_z(u,\tau)=\frac12\sum_{a,b}K_z(q,a)K_z(q,b)(u_a-u_b)(\tau_a-\tau_b).
+$$
+
+Since $\tau=-\log u$ strictly decreases, every summand is nonpositive. Off the exception distinct durations occur with positive probabilities, making the covariance strictly negative. Thus $M(q,z)$ is continuous and strictly increasing there. Extend the same finite sum to real parameters $r\ge0$; its inverse is
+
+$$
+z=\inf\{r\in\mathbb Q_{\ge0}:M(q,r)\ge M(q,z)\}.
+$$
+
+The right side is measurable, so every admissible algebra contains $J$. For a standard-Borel observation factor $h$, this means that a measurable $F$ satisfies $J=F\circ h$. The same bounded overlap mean remains visible after address erasure, so the proof still applies. Known $\kappa$ makes $z$ equivalent to $\lambda$; a single supported mark requires no additional storage. This classification does not measure latent $z$ from one current-ray reading. An observer hiding it needs the [history posterior](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior). If an observation must be a function of the current visible ray alone, no such preparation-independent predictive closure exists off the exception.
+
 `ARGUED` **What can a fixed reference see?** Let $q,q'$ be the terminal spinors of two paths in the same calibrated frame. Prepare a separate unit reference $h$. On a fresh copy at each labeled bilateral gate $q\mapsto a q\bar b$ of §38.18, read the squared overlap $P_{ab}(q)=|\langle h,a q\bar b\rangle_{\mathbb R^4}|^2$. Give all $64$ addresses equal weight. Two paths with the same projective endpoint give identical intensities at every address. Conversely, the table distinguishes any two different projective endpoints, even with the reference held fixed.
 
 Write $Q=O_q,\ U=O_h,\ V=O_a^{\mathsf T}UO_b$. The rotation trace identity gives $4P_{ab}-1=\langle V,Q\rangle_{\rm F}$. A uniformly sampled trigram rotation sends coordinate axis $i$ uniformly to the four oriented ends of the other two axes. Multiplication on either side by a diagonal Klein four rotation permutes the addresses, so products of distinct entries of $V$ have mean zero. The mean of $V_{ij}^2$ is the mean square of the four entries left after removing row $i$ and column $j$ of $U$. By row and column normalization this equals $(1+U_{ij}^2)/4$. Multiplying $4P_{ab}-1$ by $V_{ij}$ and averaging thus recovers each entry of $Q$.
