@@ -563,6 +563,18 @@ $$
 $$
 三条探针弧的共同重叠量为 $b=1/2-t(1-t^2)/(1+t^2)^2$。由 $(1+t^2)^2-4t(1-t^2)=(t^2+2t-1)^2$，得 $1/4\le b<1/2$。三弧另耗的钟时 $-3K\log b$ 趋于 $3K\log 2$。取 $t=1/2$ 时，三边的共同重叠量为 $13/50$。用同一沿边输运公式可复算出精确的带符号迹差 $-22431424/106269975$。只考虑这两条已知路线时，一项绝对误差至多为 $\varepsilon$ 的迹读数在最坏情形也能辨别二者，当且仅当误差的两倍严格小于迹差的绝对值。因此在待测直角逐渐缩小时，这个参考回路以有限钟时换得了二阶的迹响应。
 
+`MODEL / ARGUED` 要区分同一对路线，需要多少条独立的一位记录？设输运 $R\in SO(3)$ 以 $(1+\operatorname{tr}R)/4$ 的概率给出成功。这个概率等于任一自旋提升的归一化迹的模平方。不加探针时，直达返回一定成功，折线返回以 $\delta=t^4/(1+t^4)$ 的概率失败。取相等先验，出现一次失败即可认出折线，全成功的记录则较支持直达。读取 $n$ 次的最优平均错误率为 $(1-\delta)^n/2$。加入地址 $2$ 的参考回路，直达的成功概率趋于 $25/27$，折线与直达的概率差为 $-10t^2/27+O(t^3)$。若 $nt^4\to C\in(0,\infty)$，两种读法的最优平均错误率分别趋于
+$$
+ \tfrac12 e^{-C}\quad\text{及}\quad \Phi(-\sqrt{C/2}),
+$$
+其中 $\Phi$ 为标准正态分布函数。第二式来自二项分布的对数似然比，其渐近方差为 $n(p_{\rm broken}-p_{\rm direct})^2/[p_{\rm direct}(1-p_{\rm direct})]\to2C$，两个假设下的均值分别趋于 $\pm C$。两种实验的错误率趋零都要求且只要求 $nt^4\to\infty$。第一种读法从少见的失败事件取得证据。
+
+`MODEL / ARGUED` 设探测器还会以已知概率 $0\le\beta_t\le\beta_{\max}<1/2$ 独立翻转各位。不加参考时，两路的失败概率为 $\beta_t$ 与 $\beta_t+(1-2\beta_t)\delta$。两者平方根之差的平方与 $\delta^2/(\beta_t+\delta)$ 同阶，互补结果的贡献至多为常数乘 $\delta^2$。对独立重测取单条记录亲和度的乘积，得到错误率趋零的充要条件 $nt^8/(\beta_t+t^4)\to\infty$。有参考时，两种概率都与零和一保持正距离，充要条件仍为 $nt^4\to\infty$。只计算执行指定路径所花的总标量钟时 $L$。每条路线加直达逆弧共耗时 $-4K\log a\sim8Kt^2$，参考回路每次另需 $3K\log2+o(1)$。按总钟时写成的充要条件依次为
+$$
+ \frac{Lt^6}{\beta_t+t^4}\longrightarrow\infty,\qquad Lt^4\longrightarrow\infty .
+$$
+当翻转概率与 $t^2$ 同阶时，两种方案所需钟时的量级相同。此处采用指定的一位读出律，制备与探测用时另计。
+
 ### 把两种正交次序拼成闭合矩形 {#ou-native-halfturn-rectangle-flux}
 
 在同一组四个顶点上，可以比较[有序三元补角](#ou-native-ternary-rectangle)、[重复绕圈的时钟](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-fixed-time)和[输运的算术扫描](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)。
