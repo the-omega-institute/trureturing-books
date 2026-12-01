@@ -147,6 +147,12 @@ $$
 
 在 $24$ 个保持取向的坐标轴旋转中，$8$ 个对所有输入保持这一等价，$16$ 个能区分两路。对后者中的每个旋转，八分球面路线中用于接受记录的探针的两路读数之差为 $\pm\sin\phi$，对接受的正负零点记录取均方，结果仍介于 $0.50399$ 与 $0.50401$ 之间。计数与拼接条件来自精确几何，均方值采用条件时钟分布。用路径等价来复合物理操作，需要指定观测量和允许续接的操作。
 
+<a id="ou-rational-quarter-turn-parity"></a>
+
+`ARGUED` 若把每拍的轴扩展到固定定向正交坐标中的任意有理单位向量，单个有向探针仍会漏掉一拍。例如绕 $e_3$ 将 $e_1$ 送到 $e_2$，再绕 $e_2$ 转一拍，探针仍指向 $e_2$。若从同一个起始标架读出两个不平行的有向探针，旋转还须把它们的叉积送到末态叉积。这三个向量张成整个空间。将起、终正交标架的列向量都写在题定坐标中，分别记为 $F_0,F$，两个探针便唯一确定主动旋转 $R=FF_0^{\mathsf T}$。写 $Q_u=(1,u)$ 表示一拍。在 AXIOM-Ω 模型所用的有理四元数射线上，同一共轭作用的代表元只相差非零有理倍数。清分母即可由整四元数的模方乘法得到平方范数 $N$ 的乘法性。每拍 $N(Q_u)=2$，所以 $\ell$ 拍的射线平方类为 $[2^\ell]$。这里 $[s]$ 表示把正有理数 $s$ 模去有理平方所得的类。 [《OMEGA MATH》§3.2 的有理射线模型](https://github.com/the-omega-institute/trureturing-books/blob/bcb437580689d072cc3121685f53286e0961d750/books/omega-math/zh/ch03-canonical-ternion-manifold.md#sec-ch03-canonical-ternions) · [§5.3 的有理共轭作用](https://github.com/the-omega-institute/trureturing-books/blob/bcb437580689d072cc3121685f53286e0961d750/books/omega-math/zh/ch05-rational-cayley-rotations.md#def-ch05-rational-adjoint) · [整四元数模方乘法](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul)
+
+读出奇偶只需取 $1+\operatorname{tr} R$ 与 $1+2R_{jj}-\operatorname{tr} R$（$j=1,2,3$）。它们依次是 $4w^2/N(q),4x^2/N(q),4y^2/N(q),4z^2/N(q)$，其中 $q=(w,x,y,z)$ 代表 $R$。四项非负、和为四，任一非零项的平方类为 $1$ 或 $2$，分别读出偶拍或奇拍。按顺序绕 $k,i,k$ 各转一拍，得到半周射线 $(0,1,0,1)$，此时从空间项读出奇拍。换用有理定向正交基会保留该平方类。若仪器在实坐标中报告，须用已知换基换回题定坐标，单凭实共轭类无法读出这项奇偶。用有理单位轴逼近上面的实轴精确分解，两拍与一拍的整标架角差可趋于零。有限分母才给这一比较提供正间隙。 [精确读出的公开推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301604663) · [分母限额与手算](appendix-a-native-gate-calibration-and-clocks.md#ou-rational-quarter-turn-resolution)
+
 若允许任意拼接，能否对所有观察者都把一步与两步的输运视为等价？设有定义在整个旋转群上、保持乘法的不变量，它将八分球面上的两条路线识别为同一元素。它就把两路相对的四分之一圈旋转送到单位元；经共轭，绕任意轴的四分之一圈旋转也都送到单位元。这样，该不变量在 $SO(3)$ 上只能是常值。事实上，令 $H(n)$ 是绕单位轴 $n$ 的四分之一圈旋转，$H(n)H(m)^{-1}$ 的一个四元数提升的实部为 $(1+n\cdot m)/2$。给定任意转角 $\alpha\in[0,\pi]$，取 $n\cdot m=2\cos(\alpha/2)-1$，再同时旋转 $n,m$ 即可把所得旋转轴对准指定方向。因此两个这样的因子已足以给出每一个旋转。
 
 若保持乘法的不变量取值于带双不变距离的群，还能得到定量结论。若每个相对四分之一圈旋转的像到单位元的距离至多为 $\varepsilon$，则所有旋转的像到单位元的距离都至多为 $2\varepsilon$。取恒等映射和通常的转角距离，半圈旋转便达到因子 $2$。这一结论针对仅依赖旋转本身的不变量。前述轴向读出还记录了端点或观察轴，这给观测增加了数据。
