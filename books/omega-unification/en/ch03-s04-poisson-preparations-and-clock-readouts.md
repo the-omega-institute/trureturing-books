@@ -498,6 +498,29 @@ For the converse, use the three-face switch. Drive all its edges by a single ang
 
 To attain the bound, use the three-face winding above. Take real edge angles $a_e$ with face sum $2\pi$ on $003,112,221$ and zero elsewhere, and with sum $\pi$ on $000$. Choose a unit imaginary quaternion $I$ and set $U_e=\exp(Ia_e/2)$. Precisely those three faces give $-1$, and the spatial holonomy of $000$ is a half-turn. Every flat frame table in this class is related to this example by vertex frame changes. Fix the frames along a spanning tree and align the half-turn axes at the root. Lifting those changes preserves the central face products, so the minimum applies to each such frame table.
 
+<a id="ou-native-defect-gate-word-cost"></a>
+
+**Which hexagram addresses produce a negative spinor on the three faces?** Fix the axis $I=i$ in the [three-face construction](#ou-native-flat-frame-spin-defects). The primes $2,3,5$ specify the left trigram signs, and $7,11,13$ the right signs, with a positive sign when the corresponding prime divides the address. Each instruction acts by $q\mapsto Lq\bar R$. Executing the addresses in the displayed order gives these actions for every input $q$. The empty word costs zero instructions.
+
+| Action | Addresses in execution order | Composed $(L,R)$ | Minimum |
+| --- | --- | --- | ---: |
+| $q\mapsto q$ | empty | $(1,1)$ | 0 |
+| $q\mapsto iq$ | $2,10010$ | $(i,1)$ | 2 |
+| $q\mapsto-iq$ | $1,3003$ | $(-i,1)$ | 2 |
+| $q\mapsto-q$ | $1,6,10$ | $(1,-1)$ | 3 |
+
+`ARGUED` Every single gate has a right trigram of scalar part $1/2$, so none acts by pure left multiplication on every input. The smallest scalar part of a product of two trigrams is $-1/2$. Both factor pairs $(1,-1),(-1,1)$ for the antipodal action require a factor $-1$, proving the three-step lower bound. To implement $\operatorname{Ad}(i)=\operatorname{Ad}(-i)$ directly on labelled spatial vectors, the word $1,33$ gives the pair $(-i,-i)$. A single bilateral gate implementing this half-turn on the three imaginary basis vectors would also have to fix $1$, since it preserves four-dimensional orientation and the half-turn preserves spatial orientation. This gives $L=R$, and conjugation by a single trigram has order three. The half-turn thus requires two steps. Both $\operatorname{Ad}(\pm1)$ take the empty word.
+
+`CERT` A reproducible edge table uses row and column indices from $0$ through $3$. The three matrices record exponents $e$ on the forward edges $A_iB_j,B_jC_k,A_iC_k$, respectively. The lift is $i^e$ and the reverse edge takes its inverse.
+$$
+E_{AB}=\begin{pmatrix}0&0&0&0\\0&2&1&1\\0&1&2&1\\0&1&1&0\end{pmatrix},\quad
+E_{BC}=\begin{pmatrix}1&0&0&2\\0&-1&0&0\\0&0&-1&0\\0&0&0&1\end{pmatrix},\quad
+E_{AC}=\begin{pmatrix}0&0&0&0\\1&1&0&2\\1&0&1&2\\1&0&0&1\end{pmatrix}.
+$$
+Around $A,B,C,A$, add the first two edge exponents and subtract the third. Among the $48$ genuine faces, $003,112,221$ give $2$ and the others give $0$. The additional loop $000$ gives $1$, so its spatial transport is a half-turn. On a negative face the final spinor $-q$ has signed inner product $-1$ with the input $q$. The other faces give $+1$. A spatial frame returns to its starting orientation on all of them.
+
+Executing every edge separately once requires $27$ identities, $14$ left multiplications by $i$, two by $-i$ and five antipodal actions. The total is $47$ instructions for the signed table or $32$ for spatial conjugations. The minimum signed total remains $47$ under central sign changes at the vertices. Fix $\sigma_{A_0}=0$, enumerate the other eleven binary labels and replace every exponent by $e_{pq}+2(\sigma_p-\sigma_q)\bmod 4$. Sixteen edges always have odd exponent. Among the $2048$ labellings, the least number of edges with exponent $2$ is five, attained by five labellings. The edge table also gives a direct lower bound. The three negative triangles and the two six-edge loops $A_0B_1C_3A_1B_0C_1A_0$ and $A_0B_2C_3A_2B_0C_2A_0$ share no edges. Each uses only central edges and has product $-1$, so each must retain a negative central edge. These totals count independent prescribed inputs and outputs on each edge. If only the final action of a negative face is required, the three-step word in the table suffices.
+
 <a id="ou-native-spin-defect-zero-spectrum"></a>
 
 **After randomizing the edge lift signs, does counting the negative faces distinguish the two frame classes?** `MODEL` Fix a face-flat spatial frame table. Use $b=0,1$ for identity or half-turn frame transport around the generator. Independently choose either spin lift with equal probability on each of the $48$ undirected edges, using its inverse on reversal. Let $W$ count the faces with spin product $-1$ among the $48$ faces. One trial uses the same edge sign in every face that contains it.
