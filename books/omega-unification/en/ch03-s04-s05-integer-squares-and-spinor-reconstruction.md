@@ -450,6 +450,23 @@ On the two branches the absolute second component is respectively $D$ and $aD$. 
 
 `ARGUED` For a device that reconstructs components from the 64 labeled returns, a uniform bound $\delta$ on each return gives the sufficient component bound $8\delta$ by the signed averages above.
 
+`ARGUED` For the rational $Q=13$ clock, how many labeled measurements of the full spinor return are needed? Prepare a fresh copy at each of a fixed set $S$ of native addresses. Retain the signed-return reading $b_n$ in the normalization used above, with absolute error at most $\delta$ in each entry. For the eight candidates, the sharp threshold is
+$$
+\rho(S)=\tfrac12\min_{q\ne q'}\max_{n\in S}|b_n(q)-b_n(q')|.
+$$
+If $\delta<\rho(S)$, the error boxes of any two candidates are disjoint. At equality, the midpoint of a closest pair of reading vectors belongs to both boxes.
+
+`CERT` At $Q=13$ every single address gives identical readings for at least two candidates. Two fixed addresses already distinguish all eight with exact readings. The table gives the largest threshold among sets of each size and one set attaining it.
+
+| Number of addresses | Example $S$ | Largest $\rho(S)$ |
+|---|---|---|
+| $1$ | $\{1\}$ | $0$ |
+| $2$ | $\{1,5\}$ | $13981/3247204$ |
+| $3$ | $\{1,2,11\}$ | $2387/47753$ |
+| $4$ | $\{2,5,7,13\}$ | $196185/1623602$ |
+
+To reproduce the finite comparison, form the eight sign choices from the numerator $(1271,341,1189,319)$ over $1802$. For each address form its two sign vectors $\ell,r$ and calculate all eight values $(5+\ell^{\mathsf T}O_q r)/8$, with $O_q v=qv\bar q$. Take the 28 absolute pairwise differences in each row. The minimum of the column maxima over all 64 rows is $2(196185/1623602)$. At that target, mark a pair in a row when its difference reaches or exceeds the target. The 64 rows give eight distinct marked subsets. The largest unions of one, two, three and four subsets contain respectively $20,24,26,28$ pairs. Thus four fixed addresses attain the full catalogue's tolerance. The smaller thresholds in the table follow by taking the column maxima for each one-, two- and three-row choice in the same difference table.
+
 ### Which two native addresses distinguish the eight preparations? {#square-ou-eight-native-address-pairings}
 
 `ARGUED` Fix $0<a<b<1$ and direct signed overlap $ab$. Write $q=(w,v)$ with $w>0$ and $v=(x,y,z)$. All eight preparations have the same coordinate magnitudes. The branch is the sign of $xyz$. For any native address $(\ell,r)$, let $J=\operatorname{diag}(\ell_i r_i,\ell_j r_j,\ell_k r_k)$ and $S=(\det J)J$. Then $J\ell=r$, $Jr=\ell$, and $S$ is a proper rotation. Conjugating the inverse rotation $O_q^{\mathsf T}$ by $S$ gives the rotation of $q'=(w,-Sv)$. Since $S$ differs from $J$ by an overall sign,
