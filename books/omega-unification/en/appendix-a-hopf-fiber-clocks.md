@@ -123,13 +123,9 @@ By continuity and the central equality-frame characterization, every maximizing 
 
 `ARGUED` Even when fiber length varies over the base, one native gate can test whether the three-dimensional timing metric is round. Fix the preceding base scale $a$ and the standard Hopf horizontal distribution. Replace the vertical scale $b$ by $f(H(q))>0$ for a smooth function on the base, where $H(q)=qi\bar q$. For a native gate $F(q)=Lq\bar R$, its differential acts in body coordinates by $u\mapsto Ru\bar R$. On each of the $64$ native gates, $Ri\bar R$ is one of $\pm j,\pm k$. The rotation thus takes the source vertical axis to a target horizontal axis and one source horizontal axis to the target vertical axis.
 
-At $q$ the three metric singular values of the differential, in no prescribed order, are $a/f(H(q)),\, f(H(F(q)))/a,\,1$. The remaining matched axes are horizontal at both ends. Let $C_F$ be the least constant for which every piecewise smooth curve $\sigma$ satisfies $C_F^{-1}\ell(\sigma)\le\ell(F\sigma)\le C_F\ell(\sigma)$. Since $F$ is bijective and $H$ is onto, integrating the three stretch bounds and testing shrinking arcs in extremal directions gives
+At $q$ the source fiber direction is stretched by $a/f(H(q))$, the horizontal direction sent to the target fiber by $f(H(F(q)))/a$, and the remaining horizontal direction by $1$. Let $C_F$ be the least constant such that $C_F^{-1}\ell(\sigma)\le\ell(F\sigma)\le C_F\ell(\sigma)$ for every piecewise smooth curve $\sigma$. Integrating along the curve gives the upper bound. Both $H$ and $H\circ F$ are onto, so shrinking probe arcs approach the stretch factors at the largest and smallest fiber scales. Thus $C_F=\max\{(\max f)/a,\,a/(\min f)\}$.
 
-$$
-C_F=\max\!\left\{\frac{\max f}{a},\,\frac{a}{\min f}\right\}.
-$$
-
-Thus any one native gate that preserves timing to within a factor $C$ on all inputs and arbitrarily short arcs gives $a/C\le f\le Ca$ everywhere on the base. Conversely, this bound gives the same length bound for every native gate. Exact length preservation for one gate on all curves already forces $f\equiv a$. A closed loop tested at a single base point can measure the fiber scale there. The global criterion requires varying the input and probe direction.
+A single gate preserves timing within a factor $C$ at every starting point, for arbitrarily short probe arcs in every tangent direction, exactly when $a/C\le f\le Ca$ on the entire base. Under this condition all native gates satisfy the same length bound. In particular, one gate preserving length everywhere forces $f\equiv a$. The vertical half of the mixed circuit above can resolve the fiber scale at its starting base point. The global test also requires varying the starting point and probe direction.
 
 ## Shrinking a three-gate circuit {#ou-fiber-clock-shrinking}
 
@@ -316,6 +312,12 @@ A native word that must preserve the Hopf reading pointwise for all inputs has c
 
 If the detector instead averages the signed output vectors over a random choice of words, the smallest operator error is $(\cos a+\sin a-1)/\sqrt2$. Every Hurwitz output $(w,x,y,z)$ of input $1$ satisfies $w+x\le1$. The perpendicular projection of the target onto $w+x=1$ lies on the edge from $1$ to $i$. Mixing the two corresponding right multiplications realizes that projection with the same error for every unit input. A detector that divides the averaged vector by its norm can even reproduce the target direction exactly on every input. Choose the two words with probabilities proportional to $\cos a$ and $\sin a$. The retained norm is then $1/(\cos a+\sin a)$, the greatest possible when the mean must point in the exact target direction for input $1$. Recording this norm distinguishes directional agreement from exact action on each spinor.
 
+### Approximating a fiber phase with native words under Hopf observation {#ou-fiber-phase-hopf-direction-errors}
+
+The single-word and randomized simulations above read signed spinors. Here the target is still right multiplication $T_a$, and each record yields a Hopf direction. The input is uniform over the $24$ Hurwitz spinors, and the word is sampled independently.
+
+The numerical example below uses the [four-center preparation in Chapter 14](ch14-624-channels-and-memory-rank.md). The short-time error uses its [real-part cusp](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) and [signed slope](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-paired-ordinate-sine-derivative).
+
 `MODEL` Averaging the Hopf directions on individual records gives another test of an attempted continuous fiber phase. Use all $24$ Hurwitz input spinors $q$ equally often, with a random native word $W$ chosen independently of the input. Write $h_n(q)=qn\bar q$. Record two correlations,
 
 $$
@@ -345,6 +347,10 @@ For a fixed nonzero ordinate $\gamma$, $F(t)=e^{i\gamma t}$ has $u/b\to0$. The o
 `ARGUED` For the input-frame average used above, how many different native preparations are necessary? Overall spinor sign does not change its rotation, so combine antipodal inputs from the $24$ Hurwitz units into $12$ rays. Suppose the average of $R_q^T M R_q$ is required to equal $(\operatorname{tr} M)I_3/3$ for every real matrix $M$. Then **every one of the twelve rays must have weight $1/12$**. Each ray acts on coordinates by one of three cyclic permutations with one of four sign patterns of product $1$. The tests on diagonal matrix units require total weight $1/3$ in each permutation. For an off-diagonal matrix unit each permutation contributes to its own entry. Its sign is a product of two signs, equal to the third sign. The tests therefore require three vanishing weighted sign sums in each permutation. Inverting these sums together with the total weight gives four equal probabilities within that permutation.
 
 This calibration has a sharp finite tolerance. If every matrix-unit test is accurate to $\eta$ in each entry, every ray probability differs from $1/12$ by at most $\eta$. Indeed each probability is one quarter of the permutation weight plus its three appropriately signed sums, all four terms enclosed to accuracy $\eta$. Omitting one ray therefore costs at least $1/12$ in some tested entry. The bound is attained by leaving the other three weights in its permutation unchanged and distributing the missing mass equally among the eight rays of the other two permutations. This minimum concerns a single distribution that calibrates the entire conjugation average.
+
+### Calibration on real spinor rays {#ou-fiber-real-spinor-ray-calibration}
+
+[Calibration on real spinor rays](appendix-a-native-frame-return-tests.md#ou-return-real-spinor-ray-calibration).
 
 ## Recovering a relative phase through a hidden native word {#ou-fiber-hidden-native-phase}
 
@@ -476,7 +482,7 @@ In the first branch use $V,U$ above. The unit-circle identity gives $(V^2+U^2)c=
 
 ## Raw-clock histories of the same native process {#ou-native-clock-history-identification}
 
-`ARGUED` Under the observation contract for the [persistent native kernel and posterior](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior), a finite record, an exact population law and an infinite history have different identifying power. Use the same $G$-orbit $O$, finite duration set $T_O$, original address multiplicities $c_O(t)$, positive weights and fixed effective mark $z=\kappa\lambda$. Record complete rays and individual raw clocks, without preparing the same geometric point afresh or resampling the mark. The [complete classification and invariance](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure) of $\mathcal E$ determine every strictness condition below.
+`ARGUED` Under the observation contract for the [persistent native kernel and posterior](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail), a finite record, an exact population law and an infinite history have different identifying power. Use the same $G$-orbit $O$, finite duration set $T_O$, original address multiplicities $c_O(t)$, positive weights and fixed effective mark $z=\kappa\lambda$. Record complete rays and individual raw clocks, without preparing the same geometric point afresh or resampling the mark. The [complete classification and invariance](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure) of $\mathcal E$ determine every strictness condition below.
 
 **A finite legal record never determines the mark.** At every finite supported mark, every original legal edge has strictly positive probability. Each finite legal record therefore has positive likelihood at every supported mark, giving $\pi_n(\lambda)>0$. With at least two marks, this refutes the assertion that every finite exact ray/raw-clock record uniquely determines its persistent ordinate. Even if an observer chooses when to stop from the observed history, a finite stopping prefix has positive probability under other marks and triggers the same stopping decision. Conditional on the initial ray, the countably many finite stopping prefixes thus cannot give a zero-error mark certificate. Single-step conditional distributions may nevertheless differ: statistical identifiability does not identify a parameter from a finite random realization.
 
@@ -530,45 +536,58 @@ $$
 
 If one additionally assumes error at most $\delta$ in each reported duration, the sample-mean error increases to at most $\varepsilon+\delta$. Project the reported mean onto $m_O(I)$ and invert. The mean value theorem bounds the $z$ error by $(\varepsilon+\delta)/c_I$, and the $\lambda$ error by this quantity divided by known $\kappa$. These bounds require true $z\in I$, calibrated relative weights and the declared duration-error contract. They do not control noisy ray reconstruction near guard boundaries. Variance tends to zero as $z\to\infty$, so this inverse bound has no uniform positive variance floor across the full spectrum.
 
+<a id="ou-native-censored-epoch-filter"></a>
+
+**Age censoring of an unfinished instruction.** [The complete filter and identification argument](appendix-h-native-reflection-and-elapsed-time.md#ou-native-censored-epoch-filter-detail)
+extends the epoch posterior above to source-holding cuts, distinguishing observed age,
+hidden stationary age, finite records and unbounded elapsed time.
+
 Raw-clock histories concern the persistent spectral mark along one random path. The next experiment uses fresh copies of one calibrated input and known continuations to identify an unknown gate action.
 
-## Identifying a gate action from four scalar readings {#ou-four-projective-continuation-readings}
+<a id="ou-fiber-timed-native-corner-probe"></a>[Shutter timing for one intermediate Hopf reading](appendix-a-native-gate-calibration-and-clocks.md#ou-native-path-shutter-corner-probe).
 
-**How many continued scalar readings distinguish a gate action?** On fresh copies of the same input, apply an unknown bilateral action $g(q)=Aq\bar B$, then a known continuation, and read the fixed memory fraction $\kappa_i=(1+i\cdot R_q i)/2$. The continuation selects a left and right axis pair $(x,y)$. Its imbalance $2\kappa_i-1$ is $(R_A^{-1}x)\cdot R_q(R_B^{-1}y)$. Equality of these functions on all unit spinors identifies the two pulled-back axes up to a simultaneous sign. Their quadratic form is a bilateral involution, whose factors are determined up to a common central sign.
+<a id="ou-four-projective-continuation-readings"></a>[Identifying a gate action from four scalar readings](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings).
 
-Draw one edge per selected pair between the left and right coordinate axes. If two actions agree at each setting, their relative rotations act by a sign on the tested axes, with equal signs at the endpoints of each edge. The current reading tests $(i,i)$. All native one-step continuations offer four further unoriented pairs in $\{j,k\}\times\{j,k\}$. The graph has two components. The signs at the $i$ vertices must be positive by determinant, while the other component can flip together. The remaining ambiguity is a half-turn about $i$ on both sides. Among $144$ projective actions the counts of scalar response classes are $18$ at depth zero and $72$ through depth one.
+## How do three native right-corner phases determine one Hopf axis? {#ou-fiber-three-scale-corner-axis}
 
-Four settings distinguish all $144$ actions. Use $(i,i),(j,j),(j,k),(i,j)$. With $a=u_{---}$, $b=u_{-+-}$ and $c=u_{--+}$, these come from the empty word, $(a,a)$, $(a,b)$, and $(a,c)$ followed by $(b,c)$. The last word connects the two components. The three observed right axes force the common sign positive by determinant. Two left axes already determine the left rotation. Three settings leave an ambiguity. If one side sees only one axis, it can turn about it. With two axes on each side, flip both on each side. With two axes on one side and three on the other, flip the degree-two vertex, its two neighbors and the unobserved axis. With three axes on both sides, the three edges form a matching and two edges can flip. These are Hurwitz half-turns. This proves the depth-two and four-setting bounds for the labeled probe functions.
-
-Exact integer replay on the calibrated spinor $q_*=(1,6,11,13)/\sqrt{327}$ gives $144$ different four-reading tuples. The least maximum-coordinate difference of the imbalance tuples is $26/327$. Thus per-reading imbalance errors below $13/327$ permit unique decoding, or below $13/654$ for the memory fractions themselves. This is a finite certificate. For integer execution, start with $(2,12,22,26)\in D_4$ for each trial. It represents the same unit direction, and native prefixes preserve the lattice. The experiment identifies an unknown projective gate action using known continuations of one known input.
-
-If we change the calibration, how close can the four-reading records of two different actions come? Prepare four copies of the same unit spinor $q$, set $M=R_q$, and number the axes $i,j,k$ by $0,1,2$. Two distinct actions whose one-step readings agree for every unit input differ by a half-turn about $i$ on both sides. A two-step continuation can select $i$ on one side and $j$ or $k$ on the other, giving opposite readings. If that entry vanishes, the two candidates still agree at this setting.
-
-`ARGUED` Of the choices of four distinct edges among the nine axis pairs, exactly $81$ distinguish the projective actions as functions of the input. Of the other $45$, $9$ form rectangles and $36$ contain a three-edge matching covering all six axes. Each allows an undetectable choice of axis sign reversals. For any separating design $E$, keep the settings in order and form nine tuples of magnitudes
-
+`MODEL` Use the same oriented unit axis $n$ in three independently prepared trials, with common quaternion coordinates $i,j,k$ fixed by left translation and a consistent phase sign. Give both legs of the right corner length $h$, $2h$ and $3h$ in the three respective trials. Start each trial at $q_t=(1+ti+tj+t^2k)/(1+t^2)$, where $t$ is the tangent of half that trial's leg length. The word endpoints of $W_i=(1,33)$ and $W_j=(1,65)$ specify the two short arcs. Close them with the reverse of the direct arc specified by $W_k=(1,14)$. Take the connection $\langle q^{-1}dq,n\rangle$. At leg length $s$ the signed phase integral is $J_n(s)=V(s)\cdot n$, where
 $$
-t_{ab}=\bigl(|M_{r+a,s+b}|\bigr)_{(r,s)\in E},
-\qquad a,b\in\{0,1,2\},
+V(s)=(f-s\cos s,\ f\cos s-s,\ s\sin s),\qquad
+f=\frac{\arccos(\cos^2 s)}{\sqrt{1+\cos^2 s}} .
 $$
+Even if the detector records only the complex phase $e^{-iJ_n}$, all three integrals lie in $(-\pi,\pi)$ for sufficiently small $h$, uniformly over unit axes. The principal argument then recovers the signed value with the specified convention. [Loop, connection and edge calculation](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
 
-with indices added modulo three. Two independent axis signs on each side allow the four reading signs to vary independently. Within one tuple of magnitudes the closest pair flips a smallest entry. Between two tuples, matching corresponding signs attains the closest distance. Thus the least maximum-coordinate distance between imbalance records of distinct actions is
-
+`ARGUED` Form the matrix $A_h$ with rows $V(mh)^\mathsf{T}$ for $m=1,2,3$. The three readings are $A_h n$. Write $v_r=(1,2^r,3^r)^\mathsf{T}$. In the orthonormal basis $k,(2i-j)/\sqrt5,(i+2j)/\sqrt5$, the edge formula above gives the three columns
 $$
-\Delta=\min\left\{2\min_{r,s}|M_{rs}|,\
-\min_{(a,b)\ne(c,d)}\|t_{ab}-t_{cd}\|_\infty\right\}.
+h^2v_2+O(h^4),\qquad
+\frac{\sqrt5}{3}h^3v_3+O(h^5),\qquad
+-\frac{1}{5\sqrt5}h^5v_5+O(h^7).
+$$
+Since $v_2\times v_3=(36,-18,4)$ and $(v_2\times v_3)\cdot v_5=432$, the determinant satisfies $|\det A_h|\sim144h^{10}/5$. The cross product of the first two columns has order five, and both other column pairs have higher orders. The operator norm of the second exterior power, the product of the two largest singular values, is therefore asymptotic to $(\sqrt5/3)\|v_2\times v_3\|h^5$. Dividing the absolute determinant by that product gives
+$$
+\sigma_{\min}(A_h)\sim\frac{216}{5\sqrt{2045}}\,h^5 .
 $$
 
-One calibrated input identifies all $144$ actions exactly when all nine entries are nonzero and the nine ordered tuples of magnitudes are distinct. Individual magnitudes may repeat. In the preceding example the two candidate gaps are $26/327$ and $52/327$. With an error of at most $\epsilon$ in each imbalance, recovery is guaranteed exactly when $2\epsilon<\Delta$. At equality the midpoint between two closest records fits both actions. Applying the calculation to physical arcs requires a calibration relating arc operations, preparations and instrument readings. A preparation using actual zero phases also requires a specified phase encoding and a margin calculation for the resulting preparation.
+Thus the three readings determine $n$ uniquely for every sufficiently small positive $h$. If the three phase integrals have a joint Euclidean error of at most $\varepsilon$, linear inversion has axis error at most $\varepsilon/\sigma_{\min}(A_h)$. Knowing that the axis has unit length still gives the same worst-case error order. Choose a right singular vector $v$ for the smallest singular value and a unit vector $w$ perpendicular to it. The two unit axes $\sqrt{1-r^2}\,w\pm rv$ have readings exactly $2r\sigma_{\min}(A_h)$ apart. At $r=\min(1,\varepsilon/\sigma_{\min}(A_h))$ both allow the same noisy record, giving every estimator a worst-case error of at least $r$. Uniform recovery as $h\to0$ therefore requires and is ensured by $\varepsilon=o(h^5)$. If only two scales $ah,bh$ are retained, their row cross product has leading term $(\sqrt5/3)a^2b^2(b-a)h^5(i+2j)/\sqrt5$. Thus they are independent for sufficiently small positive $h$. The two unit axes along $V(ah)\times V(bh)$ both give two zero readings. This line tends to the line through $i+2j$ as $h\to0$.
 
-**Denominator bounds and the precision of a rational rotation reading (hand derivation).** The preceding example used four numbers to identify a gate. Suppose the apparatus reports the entire rotation matrix and we wish to recover one arithmetic bit. Represent a rational rotation in three dimensions by conjugation with a nonzero rational quaternion $q$. Write $N(q)=q\bar q$ and set $b_2(R_q)=v_2(N(q))\bmod 2$. Rescaling $q$ by a nonzero rational multiplies its norm by a square, so the bit depends only on the rotation. Bound the least positive integer $n$ such that $nR_q$ has integer entries by the same integer $D\ge1$ for every candidate. Write $\delta_D$ for the minimum Frobenius distance between matrices of opposite bits.
+`MODEL` If the base scale has rational $t=\tan(h/2)$ with $0<t<2-\sqrt3$, the three preparations use $t$, $2t/(1-t^2)$ and $(3t-t^3)/(1-3t^2)$, all rational and in $(0,1)$. For example, $t=1/20$ gives $40/399$ and $1199/7940$ for the other two settings. This constructs the three initial states, gate endpoints and their inner products exactly. Each initial state is supplied by the preparation. The phase values come from the chosen connection and the signed readout along the arcs.
 
-For a primitive integral representative $q=(c,\mathbf v)$ the matrix denominator is the odd part of $N(q)$. A relative rotation with odd bit therefore has norm $2M$, where $M$ is its denominator. Its squared distance from the identity is $4(2M-c^2)/M$. The relative denominator divides the product of the original denominators and so can be written $mn$ for odd $m,n\le D$. Conversely, choose $c=\lfloor\sqrt{2mn}\rfloor$. The remainder $2mn-c^2$ is one or two modulo four, so the three-square theorem supplies a vector part of that squared norm. After dividing out common factors, Euclidean factorization in the Hurwitz quaternions allocates the odd factors to the two rotations within their individual denominator caps. This attains the corresponding distance and gives the finite formula
+### Can squared phases from twelve native loops at one scale determine the axis line? {#ou-fiber-tetrahedral-squared-phase-axis}
 
+`MODEL` Keep the detector axis $n$ fixed and prepare twelve conjugates of the preceding right corner with the same leg length $h$. Address $30030$ cycles $i,j,k$. The words $W_i=(1,33)$ and $W_j=(1,65)$ give half-turns about the corresponding axes and generate the even coordinate sign changes. Write $P$ for one of the twelve resulting rotations. For the chosen native conjugation $q\mapsto u q\bar u$, prepare the conjugated initial state and word endpoints and traverse the conjugated short arcs. Conjugation is an isometry, so it preserves leg lengths, endpoint overlaps and logarithmic times. It sends $q^{-1}dq$ to $u(q^{-1}dq)\bar u$, so the loop integral vector becomes $PV(h)$. Rational initial coordinates give rational conjugated endpoints. The experiment rotates each loop with the detector calibration held fixed across trials. Rotating the detector axis along with the loop would preserve every inner product. [Native conjugations and edge convention](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
+
+Suppose the detector reports the square of the real phase integral, $y_P=(n\cdot PV)^2$, where $V=(a,b,c)=V(h)$. A calibrated cosine detector also yields this reading at small phase. With $x=J^2$, the response $2(1-\cos J)=2(1-\cos\sqrt{x})=x+O(x^2)$ has a smooth inverse near zero. These readings require the specified detector response. [Frame readout with seven fixed rays](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-periodic-so3-extension)
+
+`ARGUED` Give symmetric matrices the Frobenius norm and the twelve raw readings the Euclidean norm. Set $(\mathcal L_h D)_P=(PV)^\mathsf T D(PV)$. For each cyclic permutation, averaging over its four even sign changes applies one cyclic permutation of $(a^2,b^2,c^2)$ to the diagonal of $D$. If $C$ has these three rows, the map from the diagonal to all twelve readings has the singular values of $2C$. Since $a\sim2h^3/3$, $b\sim-h^3/3$ and $c\sim h^2$, the matrix $C/h^4$ tends to a permutation matrix. All three singular values of the diagonal map are therefore asymptotic to $2h^4$.
+
+Across each group of four readings, the sign functions of the three cross terms are orthogonal to each other and to the constant. Write $E_{ij}$ for a matrix unit. Each off-diagonal basis direction $(E_{ij}+E_{ji})/\sqrt2$ has coefficient $\sqrt2(PV)_i(PV)_j$. Summing its square over the twelve readings gives each of the three off-diagonal columns the same length
 $$
-\delta_D^2=4\min_{\substack{1\le m,n\le D\\m,n\ {\rm odd}}}\frac{2mn-\lfloor\sqrt{2mn}\rfloor^2}{mn}.
+\lambda_h=\sqrt{8(a^2b^2+b^2c^2+c^2a^2)}
+\sim \frac{2\sqrt{10}}{3}\,h^5 .
 $$
+These three columns are mutually orthogonal and orthogonal to all diagonal columns. For every sufficiently small $h>0$, the least singular value is therefore exactly $\lambda_h$. The twelve readings determine $nn^\mathsf T$. Its two signed unit representatives give identical data.
 
-For $D=3,13,29$ the squared distances are $8/9,8/99,4/841$. The numerator is a positive integer, so $\delta_D\ge2/D$, with equality precisely when $2D^2-1$ is a square. Across all integer caps, $D\delta_D\to2$. Fix consecutive convergents $p/q,p^\prime/q^\prime$ to $\sqrt2$. For even $j>0$ the plane vectors $(q,jq+q^\prime)$ and $(p,jp+p^\prime)$ have determinant of absolute value one. The first squared length is odd and the second is twice an odd integer. Their matrix denominators are $M=q^2+(jq+q^\prime)^2$ and $N=(p^2+(jp+p^\prime)^2)/2$, and their squared distance is $4/(MN)$. For each sufficiently large $D$ take the largest even $j$ with $\max(M,N)\le D$. Successive values of this maximum have ratio tending to one, so $\max(M,N)/D\to1$. Since $N/M\to p^2/(2q^2)$, this gives $\limsup D\delta_D\le2\max(p/(\sqrt2 q),\sqrt2 q/p)$. Advancing the convergents gives the claimed limit. If the instrument can report any real matrix, error strictly below $\delta_D/2$ always distinguishes the bit. At half that distance a midpoint between nearest matrices can be a common report. [Factorization, asymptotic construction and exact enumeration](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286731524)
+Actual axis lines attain this weakest gain. The lines through $(i+j)/\sqrt2$ and $(i-j)/\sqrt2$ have a purely off-diagonal projector difference of Frobenius length $\sqrt2$. Their readings are exactly $\sqrt2\lambda_h$ apart. More generally, the lines through $\cos\beta\,i\pm\sin\beta\,j$ have projector distance $\sqrt2|\sin(2\beta)|$ and reading distance exactly $\lambda_h$ times this value. At total measurement error at most $\varepsilon$, linear inversion estimates the projector with error at most $\varepsilon/\lambda_h$. Any two lines with reading distance at most $2\varepsilon$ allow the same midpoint record. Uniform recovery of the axis line as $h\to0$ is therefore possible precisely when $\varepsilon=o(h^5)$. This bound concerns absolute squared-phase errors on the twelve shrinking loops.
 
 ## How much uncertainty does one Hopf direction leave in a signed comparison? {#ou-fiber-clock-signed-score-interval}
 
@@ -773,6 +792,8 @@ For the four-needle design, the row Gram matrix is $G_{rs}=(n_r\cdot n_s)^2-1/3$
 
 `MODEL` Take the certified nontrivial zero with positive ordinate $\gamma$ near $14.134725$. The frozen Riemann Hypothesis theorem gives $\rho=1/2+i\gamma$. Calibrate the relative half-angle with the square root of the Cayley phase $(\rho-1)/\rho$ having positive real part. This gives $c=\arctan(1/(2\gamma))$ and $g=2/(4\gamma^2+1)$. The two equal-clock preparations still agree exactly on the four body diagonals. The omitted coordinate needle distinguishes them by between $0.00249$ and $0.00250$. Using the zero label as an angle is a specified instrument calibration. [Certified height window](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings) · [Frozen Riemann Hypothesis theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
+When the mounting persists across coherent calls, [return discrimination at an unknown height](appendix-a-two-shape-tangent-clocks.md#ou-untagged-coherent-hopf-returns) quantifies how many calls distinguish the direct route from the broken route.
+
 Now fix the reference preparation $p=1$, observe every needle's dot product continuously, and calibrate the positive sign of $w$ at the start. On $-1<t<1$ put $b(t)=e^{-1/t^2}$, with $b(0)=0$. Use $q=w+\sqrt{1-w^2}\,i$ for both paths. The first has $w=b(t)$ throughout. The second takes $b(t)$ for $t\le0$ and $-b(t)$ for $t>0$. Both paths are smooth and give identical dot products on every needle at every time, yet their signed scores $(1+w)/2$ differ for $t>0$. If $w$ is additionally real analytic on a connected time interval and its sign is calibrated at a nonzero reading, the identity theorem gives a unique continuation of the sign along the path. Applying that restriction to an instrument requires independent evidence.
 
 **Common space, observation sections, and action class.** Take $M=\mathbb R_t\times\mathrm{Sp}(1)$, with the latter calibrated by the Clifford--Hopf unit spinor $q=(1+jz)/\sqrt{1+|z|^2}$ from §38.18. Use the metric $-dt^2+g_{a,b}$, where
@@ -966,18 +987,11 @@ See [Boundary registration and native stationary observations](appendix-a-actual
 
 See [Geometric reflection and native path pairings](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection).
 
-## The actual boundary transport of a short orthogonal pair {#ou-actual-body-holonomy}
+## Normal transport on the actual boundary
 
-See [The actual boundary transport of a short orthogonal pair](appendix-a-actual-body-transport.md#ou-actual-body-holonomy).
+For a direct and a folded path with the same starting point, compare boundary transport, its rotor representation, the clock reading, and the Gram deficit.
 
-## Bilateral rational rotors for the actual normal connection {#ou-body-normal-bilateral-rotor}
-
-See [Bilateral rational rotors for the actual normal connection](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor).
-
-## Exact right-join normal clocks on actual arc paths {#ou-body-normal-right-join}
-
-See [Exact right-join normal clocks on actual arc paths](appendix-a-actual-body-transport.md#ou-body-normal-right-join).
-
-## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
-
-See [The Gram determinant measures direct and folded tangent transport](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit).
+- <a id="ou-actual-body-holonomy"></a>[The actual boundary transport of a short orthogonal pair](appendix-a-actual-body-transport.md#ou-actual-body-holonomy)
+- <a id="ou-body-normal-bilateral-rotor"></a>[Bilateral rational rotors for the actual normal connection](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor)
+- <a id="ou-body-normal-right-join"></a>[Exact right-join normal clocks on actual arc paths](appendix-a-actual-body-transport.md#ou-body-normal-right-join)
+- <a id="ou-s3-transport-gram-deficit"></a>[The Gram determinant measures direct and folded tangent transport](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)

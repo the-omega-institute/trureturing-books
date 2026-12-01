@@ -123,13 +123,9 @@ $$
 
 `ARGUED` 去掉纤维长度处处相同的假设，单门仍可检验三维计时是否轮圆。固定上述基球尺度 $a$ 和标准霍普夫水平分布，在每条纤维上用 $f(H(q))>0$ 代替竖直尺度 $b$，其中 $H(q)=qi\bar q$，$f$ 在基球上光滑。给定一个原生门 $F(q)=Lq\bar R$，其微分在体坐标中为 $u\mapsto Ru\bar R$。对全部 $64$ 个原生门，$Ri\bar R$ 均为 $\pm j$ 或 $\pm k$，故这个旋转把源竖直轴送到目标水平轴，也把一个源水平轴送到目标竖直轴。
 
-在任一 $q$ 处，微分相对于这两个度量的三个奇异值，无序写为 $a/f(H(q)),\, f(H(F(q)))/a,\,1$。其余一根对应轴在两端都是水平的。令 $C_F$ 为使所有分段光滑曲线 $\sigma$ 都满足 $C_F^{-1}\ell(\sigma)\le\ell(F\sigma)\le C_F\ell(\sigma)$ 的最小常数。因为 $F$ 为双射而 $H$ 满射，积分上述三个倍率并在取极值的点沿相应方向缩短试探弧，得到
+在任一 $q$ 处，源纤维方向的长度倍率为 $a/f(H(q))$，送到目标纤维的水平方向倍率为 $f(H(F(q)))/a$，其余水平方向倍率为 $1$。设 $C_F$ 是所有分段光滑曲线 $\sigma$ 的最小双侧长度界，即 $C_F^{-1}\ell(\sigma)\le\ell(F\sigma)\le C_F\ell(\sigma)$。沿曲线积分给出上界。由于 $H$ 和 $H\circ F$ 都满射，取渐短的探测弧可以分别实现最大、最小纤维尺度对应的极限倍率，故 $C_F=\max\{(\max f)/a,\,a/(\min f)\}$。
 
-$$
-C_F=\max\!\left\{\frac{\max f}{a},\,\frac{a}{\min f}\right\}.
-$$
-
-因此任取一个原生门，若它在所有输入及任意短弧上将时间保持到因子 $C$ 内，在全基球上便有 $a/C\le f\le Ca$。反过来，这一界保证每个原生门都满足同样的长度界。特别地，只需一个门在所有曲线上精确保长就有 $f\equiv a$。只在一个起点测试闭合回路能测到该处的纤维尺度；上述全局判据要求可以改变起点和试探方向。
+单门在每个起点、每个切向方向的任意短探测弧上将时间保持到因子 $C$ 内，当且仅当全基球上 $a/C\le f\le Ca$。满足这一界时，全部原生门都满足相同的长度界。特别地，单门处处精确保长便给出 $f\equiv a$。上节的混合闭路可由竖直半圈的用时测出起点处的纤维尺度。全局判据还需改变起点与试探方向。
 
 ## 收缩的三门闭路 {#ou-fiber-clock-shrinking}
 
@@ -316,6 +312,12 @@ $B(X)/2$ 的模平方为 $a^2+b^2+c^2+d(a+b+c)+d^2$。模二为 $r+rd+d$，其�
 
 如果探测器对随机抽取门串所得的带符号输出向量求平均，最小的算子误差为 $(\cos a+\sin a-1)/\sqrt2$。输入 $1$ 的每个赫尔维茨输出 $(w,x,y,z)$ 都满足 $w+x\le1$。将目标垂直投影到 $w+x=1$ 上，投影落在连接 $1$ 与 $i$ 的边内。混合相应的两种右乘，在每个单位输入上均可实现这一投影对应的误差。探测器若再用平均向量的模作归一化，便可对每个输入精确复现目标方向。让两串门的概率分别正比于 $\cos a$ 和 $\sin a$ 即可。此时保留的模为 $1/(\cos a+\sin a)$，这是输入 $1$ 时要求平均向量沿目标方向所能保留的最大值。同时记录这个模，即可分辨方向一致与逐个旋子上作用相同。
 
+### 原生门串在霍普夫观测下的相位逼近 {#ou-fiber-phase-hopf-direction-errors}
+
+上文的单串与随机模拟读出带符号旋子。这里仍以右乘 $T_a$ 为目标，改为逐条读取霍普夫方向。输入在 $24$ 个赫尔维茨旋子上均匀分布，门串独立于输入抽取。
+
+下文的数值例采用[第 14 章的四中心制备](ch14-624-channels-and-memory-rank.md)。短时误差用到这套制备的[实部尖点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)和[带符号斜率](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-paired-ordinate-sine-derivative)。
+
 `MODEL` 逐条记录读取霍普夫方向再求平均，可以进一步检验原生门串对连续纤维相位的模拟。以相等频率制备全部 $24$ 个赫尔维茨输入旋子 $q$，独立于输入随机抽取原生门串 $W$。写 $h_n(q)=qn\bar q$，读取两项相关量，
 
 $$
@@ -345,6 +347,10 @@ $$
 `ARGUED` 上述输入标架平均至少需要多少种不同的原生制备？旋子整体变号不改变其旋转，因此将 $24$ 个赫尔维茨单位元中的对跖点合并为 $12$ 条射线。若对每个实矩阵 $M$ 都要求 $R_q^T M R_q$ 的平均为 $(\operatorname{tr} M)I_3/3$，则**十二条射线的权重必须全部等于 $1/12$**。每条射线在坐标上施加三种循环置换之一，并附上四种乘积为 $1$ 的符号模式之一。以对角矩阵单位测试，得到每种置换的总权重为 $1/3$。对于一个非对角矩阵单位，各置换分别向不同的矩阵元贡献数值，符号则是两个符号的乘积，等于第三个符号。故每种置换内的三个带符号权重和都必须为零。把它们连同总权重一起反演，得到该置换内的四项等概率。
 
 这项标定还给出锐利的有限误差界。若所有矩阵单位测试的每个矩阵元都准确到 $\eta$，则每条射线的概率与 $1/12$ 之差至多为 $\eta$。这是因为每个概率等于该置换的总权重与三个带相应符号的权重和相加后除以四，四项的误差各不超过 $\eta$。因此，遗漏一条射线必使某个受测矩阵元出现至少 $1/12$ 的误差。在同组其余三条射线上保留原权重，把缺失质量均分给另外两组的八条射线，正好达到这个界。此处的最少制备数针对用同一分布标定整个共轭平均的要求。
+
+### 实旋子射线上的标定 {#ou-fiber-real-spinor-ray-calibration}
+
+[实旋子射线的三轴标定与复算](appendix-a-native-frame-return-tests.md#ou-return-real-spinor-ray-calibration)。
 
 ## 通过隐藏原生门字恢复相对相位 {#ou-fiber-hidden-native-phase}
 
@@ -476,7 +482,7 @@ $$
 
 ## 同一原生过程的原始钟历史 {#ou-native-clock-history-identification}
 
-`ARGUED` 在[持久原生核及其后验](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior)的观测合同下，有限记录、精确总体律和无限历史具有不同的识别能力。这里使用同一 $G$ 轨道 $O$、有限时长集 $T_O$、原地址重数 $c_O(t)$、正权重及固定有效标记 $z=\kappa\lambda$。完整射线与逐条原始钟都被记录；没有重复制备同一几何点，也没有重抽标记。例外集 $\mathcal E$ 的[完整分类及不变性](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure)决定以下每个严格性条件。
+`ARGUED` 在[持久原生核及其后验](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail)的观测合同下，有限记录、精确总体律和无限历史具有不同的识别能力。这里使用同一 $G$ 轨道 $O$、有限时长集 $T_O$、原地址重数 $c_O(t)$、正权重及固定有效标记 $z=\kappa\lambda$。完整射线与逐条原始钟都被记录；没有重复制备同一几何点，也没有重抽标记。例外集 $\mathcal E$ 的[完整分类及不变性](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure)决定以下每个严格性条件。
 
 **有限合法记录永不确定标记。** 每个有限支持标记下，每条原合法边的概率严格正。因此任一有限合法记录在每个支持标记下都有正似然，后验 $\pi_n(\lambda)>0$。至少两个支持标记时，这否定“每条有限精确射线／原始钟记录唯一确定其持久纵坐标”这一断言。即使观察者按已经读到的历史选择停止，只要停在有限前缀，同一前缀在其他标记下也有正概率且触发相同停止决定。给定初始射线的可数个有限停止前缀遂不能给出零错误的标记证书。这个结论允许单步条件分布彼此不同；分布可辨识不等于有限随机实现已辨认。
 
@@ -530,45 +536,57 @@ $$
 
 若另假定每条时长报告误差至多为 $\delta$，样本均值误差只增至 $\varepsilon+\delta$。先将报告均值投影至区间 $m_O(I)$ 再反演，均值定理给出 $z$ 误差至多 $(\varepsilon+\delta)/c_I$，$\lambda$ 误差再除以已知 $\kappa$。这些界要求真实 $z\in I$、相对权重已标定及已声明的时长误差合同。它们不控制守卫边界附近的带噪射线重建；$z\to\infty$ 时方差趋零，上述反演常数没有全谱统一下界。
 
+<a id="ou-native-censored-epoch-filter"></a>
+
+**未完成指令的年龄删失。** [完整滤波与识别论证](appendix-h-native-reflection-and-elapsed-time.md#ou-native-censored-epoch-filter-detail)
+将上述历元后验延至源保持切口，分别处理已观测年龄、隐藏平稳年龄、有限记录与无限流逝时间。
+
 原始钟历史考察的是同一随机路径上的持久谱标记。接下来改用同一标定输入的独立副本和已知续接词，辨认未知门作用。
 
-## 用四项标量读数辨认门作用 {#ou-four-projective-continuation-readings}
+<a id="ou-fiber-timed-native-corner-probe"></a>[途中一次霍普夫读数可分辨的快门误差](appendix-a-native-gate-calibration-and-clocks.md#ou-native-path-shutter-corner-probe)。
 
-**区分一个卦门作用需要多少次续接标量读数？** 在同一输入的独立副本上，先施加未知双侧作用 $g(q)=Aq\bar B$，再加已知续接词，读取固定记忆份额 $\kappa_i=(1+i\cdot R_q i)/2$。续接词选择左、右轴 $(x,y)$，有符号差 $2\kappa_i-1$ 为 $(R_A^{-1}x)\cdot R_q(R_B^{-1}y)$。在所有单位旋子上比较此函数，两条拉回的轴只剩同时反号的歧义。因为该二次型对应由这两条有向轴给出的双侧对合，两个因子只能同取一个中心符号。
+<a id="ou-four-projective-continuation-readings"></a>[用四项标量读数辨认门作用](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings)。
 
-把每对选轴记为连接左右坐标轴的边。若两个作用在各设定下的读数都相等，它们的相对旋转在每条已测轴上只改变符号，边的两端必须同号。当前读数测 $(i,i)$，所有原生一步续接还给出 $\{j,k\}\times\{j,k\}$ 的四种无向配对。这些边分成两个连通分量。行列式迫使两个 $i$ 轴取正号，其余顶点仍可同时反号。剩下的歧义是左右同时绕 $i$ 半转。在 $144$ 个射影作用中，深度零的标量读数有 $18$ 类，计入一步续接后有 $72$ 类。
+## 三个原生直角回路的相位怎样确定同一根 Hopf 轴？ {#ou-fiber-three-scale-corner-axis}
 
-四个设定即可区分全部 $144$ 个作用。取 $(i,i),(j,j),(j,k),(i,j)$。记 $a=u_{---}$、$b=u_{-+-}$、$c=u_{--+}$，依次使用空词、$(a,a)$、$(a,b)$，以及先 $(a,c)$ 后 $(b,c)$。最后一个词把两个连通分量接在一起。右侧三条轴的符号乘积为正，迫使公共符号为正，左侧两轴已足以确定旋转。三个设定总留有歧义。一侧若只测一轴，可绕该轴半转。两侧若各测两轴，可在两侧各翻转两条已测轴。一侧测两轴而另一侧测三轴时，翻转度为二的顶点、它的两个邻点及未测轴。两侧各测三轴时，三条边构成匹配，任选两条边翻转两端符号。这些歧义都可由赫维茨半转实现。这就给出带标签的读数函数所需的深度二和四个设定。
-
-取已知标定输入 $q_*=(1,6,11,13)/\sqrt{327}$，整数复算给出 $144$ 个不同的四项读数组。有符号差的读数组在最大坐标范数下的最小间距为 $26/327$。每项有符号差的绝对误差小于 $13/327$ 时仍可唯一解码。直接测量记忆份额时，阈值为 $13/654$。这些数值来自有限证书。整数执行时，每次从 $(2,12,22,26)\in D_4$ 准备同一单位方向，原生门的每个前缀都保持该格。这个实验用同一个已知输入及已知续接辨认未知射影门作用。
-
-换一个标定输入，不同作用的四项读数组至少相隔多远？沿用同一单位旋子 $q$ 的四份制备，记 $M=R_q$，将坐标轴 $i,j,k$ 依次编号为 $0,1,2$。若两个不同作用在所有单位输入上的一步续接读数都相同，它们必相差左右同时绕 $i$ 半转。两步续接能把一端的探测轴选为 $i$、另一端选为 $j$ 或 $k$，使两路读数互为相反数。若该项恰为零，这次读数仍分不开它们。
-
-`ARGUED` 把读数看成单位输入的函数。在九对坐标轴中任选四条不同的边，恰有 $81$ 种选择能使各射影作用的响应函数互不相同。其余 $45$ 种中，$9$ 种是矩形，$36$ 种含覆盖左右全部六根轴的三边匹配。这两种情形都留下一组不可见的轴反号。对任一可区分的设计 $E$，按设定顺序写出四项大小，只需考虑九组
-
+`MODEL` 三次独立制备都使用同一根有向单位轴 $n$，以四元数左平移确定共同的 $i,j,k$ 坐标，并使用一致的相位符号。令两直角边的弧长分别在三次试验中取 $h,2h,3h$。每次从 $q_t=(1+ti+tj+t^2k)/(1+t^2)$ 出发，其中 $t$ 为本次弧长的一半的正切。用 $W_i=(1,33)$、$W_j=(1,65)$ 的词端点确定两条短弧，再沿 $W_k=(1,14)$ 确定的直达弧反向闭合。取联络 $\langle q^{-1}dq,n\rangle$。对边长为 $s$ 的试验，有符号相位积分为 $J_n(s)=V(s)\cdot n$，其中
 $$
-t_{ab}=\bigl(|M_{r+a,s+b}|\bigr)_{(r,s)\in E},
-\qquad a,b\in\{0,1,2\},
+V(s)=(f-s\cos s,\ f\cos s-s,\ s\sin s),\qquad
+f=\frac{\arccos(\cos^2 s)}{\sqrt{1+\cos^2 s}} .
 $$
+即使仪器只能记录复相位 $e^{-iJ_n}$，充分小的 $h$ 也使三个积分对所有单位 $n$ 都落入 $(-\pi,\pi)$，因而可以用主辐角还原符号和数值。[回路、联络与逐边计算](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
 
-其中下标按模三相加。左右各有两个独立的轴符号，四个读数的符号由此可以独立选择。在同一组中，只翻转最小项的符号即可取得最近距离。比较两组时，让对应项同号即可。于是不同作用的有符号差读数组在最大坐标范数下的最小间距为
-
+`ARGUED` 令 $A_h$ 的三行为 $V(mh)^\mathsf{T}$，$m=1,2,3$。于是三读数组成 $A_hn$。记 $v_r=(1,2^r,3^r)^\mathsf{T}$。按 $k,(2i-j)/\sqrt5,(i+2j)/\sqrt5$ 排列三个正交单位方向，前述逐边公式给出矩阵三列
 $$
-\Delta=\min\left\{2\min_{r,s}|M_{rs}|,\
-\min_{(a,b)\ne(c,d)}\|t_{ab}-t_{cd}\|_\infty\right\}.
+h^2v_2+O(h^4),\qquad
+\frac{\sqrt5}{3}h^3v_3+O(h^5),\qquad
+-\frac{1}{5\sqrt5}h^5v_5+O(h^7).
+$$
+由 $v_2\times v_3=(36,-18,4)$ 和 $(v_2\times v_3)\cdot v_5=432$ 得 $|\det A_h|\sim144h^{10}/5$。前两列的叉积为五阶，其余两对列的叉积为更高阶。故二阶外幂的算子范数，即两大奇异值的乘积，等价于 $(\sqrt5/3)\|v_2\times v_3\|h^5$。由行列式除以这个乘积得到
+$$
+\sigma_{\min}(A_h)\sim\frac{216}{5\sqrt{2045}}\,h^5 .
 $$
 
-九个矩阵项都非零且九组有序大小两两不同时，同一标定输入足以辨认全部 $144$ 个作用。个别项可以等大。上例中两个候选间距分别为 $26/327$ 与 $52/327$。若每项有符号差的误差至多为 $\epsilon$，保证唯一解码的充要条件是 $2\epsilon<\Delta$。恰取等号时，最近两个读数组的中点兼容两种作用。应用到物理圆弧还需标定圆弧操作、制备与仪器读数之间的对应。若用实际零点相位制备旋子，还须给定相位编码，并对所得制备计算间距。
+对所有充分小的正 $h$，三读数因此唯一确定 $n$。若三个相位积分的误差向量的欧氏范数至多为 $\varepsilon$，线性反演给出轴向量误差上界 $\varepsilon/\sigma_{\min}(A_h)$。单位长度先验也无法一致改善此误差阶。取最小奇异值的右奇异向量 $v$ 和与它正交的单位向量 $w$，则两根单位轴 $\sqrt{1-r^2}\,w\pm rv$ 的读数距离恰为 $2r\sigma_{\min}(A_h)$。令 $r=\min(1,\varepsilon/\sigma_{\min}(A_h))$，两根轴就允许同一份带噪记录，任何估计的最坏误差至少为 $r$。于是当 $h\to0$ 时，一致恢复轴方向恰需 $\varepsilon=o(h^5)$。若只留任意两种尺度 $a h,b h$，两行的叉积首项是 $(\sqrt5/3)a^2b^2(b-a)h^5(i+2j)/\sqrt5$，故它们在充分小的正 $h$ 上线性独立。其正交方向为 $V(ah)\times V(bh)$。沿这条线的两根单位轴给出相同的两个零读数。这条线在 $h\to0$ 时趋向 $i+2j$ 所在的直线。
 
-**有理旋转的分母限制与读数精度（手工推导）。** 上例读四个数来辨认某个门。若装置报告整个旋转矩阵，只要求读出一个算术奇偶位，问题又怎样变化？用非零有理四元数 $q$ 的共轭作用表示三维有理旋转 $R_q$。记 $N(q)=q\bar q$，取 $b_2(R_q)=v_2(N(q))\bmod 2$。把 $q$ 乘以非零有理数会给范数乘一个平方，故这个比特只依赖于旋转。现在给每个候选矩阵规定同一分母上限 $D\ge1$，也就是使 $nR_q$ 的所有系数为整数的最小正整数 $n$ 必须不超过 $D$。设 $\delta_D$ 是相反比特的两矩阵间最小的 Frobenius 距离。
+`MODEL` 若基本尺度满足 $t=\tan(h/2)\in\mathbb Q$ 且 $0<t<2-\sqrt3$，则三次有理制备分别使用 $t$、$2t/(1-t^2)$ 和 $(3t-t^3)/(1-3t^2)$，三者均落在 $(0,1)$。例如 $t=1/20$ 给出另两个参数 $40/399$ 和 $1199/7940$。有理性保证三个初态、门端点及它们的内积可以精确构造。三次初态由制备提供，积分值则由所选联络和逐边相位读出确定。
 
-写 $q=(c,\mathbf v)$ 为本原整数四元数，矩阵分母是 $N(q)$ 的奇数部分。两旋转的相对旋转若带奇比特，就有范数 $2M$，其中 $M$ 是其分母。于是与恒等矩阵的距离平方为 $4(2M-c^2)/M$。相对分母整除原来两分母的乘积，故可写成 $mn$，其中 $m,n\le D$ 都为奇数。反过来，取 $c=\lfloor\sqrt{2mn}\rfloor$，余数 $2mn-c^2$ 模四为一或二，因而由三平方定理可作虚部范数。除去公因子后，用 Hurwitz 四元数的欧几里得分解把两个奇数因子分配给两次旋转，即可在各自分母上限内达到该距离。这样得到有限算式
+### 同一尺度的十二个原生回路能从平方相位恢复轴线吗？ {#ou-fiber-tetrahedral-squared-phase-axis}
 
+`MODEL` 固定探测轴 $n$，在同一边长 $h$ 下分别制备上述直角回路的十二个共轭。门址 $30030$ 循环置换 $i,j,k$，门词 $W_i=(1,33)$ 和 $W_j=(1,65)$ 绕对应轴转半周，产生偶数个坐标换号。它们的十二种组合写成 $P$。对选定的原生共轭 $q\mapsto u q\bar u$，制备共轭后的初态和各词端点，沿共轭后的短弧行进。共轭是等距变换，保留弧长、端点内积和对数钟时。它把 $q^{-1}dq$ 变为 $u(q^{-1}dq)\bar u$，故回路积分向量变为 $PV(h)$。若原初态坐标有理，这些原生共轭的端点也都有理。十二次试验只转动回路，探测器的坐标标定在各次试验间保持一致。若连探测轴也一起转动，每次内积都会回到原值。[原生共轭与逐边约定](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
+
+设探测器报告实相位积分的平方 $y_P=(n\cdot PV)^2$，其中 $V=(a,b,c)=V(h)$。具有标定增益的余弦探测器在小相位也可给出这一记录。令 $x=J^2$，则 $2(1-\cos J)=2(1-\cos\sqrt{x})=x+O(x^2)$，在零附近可平滑反演。以上记录要求探测器具有指定的响应。[七条固定射线的标架读出](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-periodic-so3-extension)
+
+`ARGUED` 以 Frobenius 范数比较对称矩阵，以欧氏范数比较十二项原始读数。令 $(\mathcal L_h D)_P=(PV)^\mathsf T D(PV)$。对每个循环置换，按四种偶换号取平均，就得到平方分量 $a^2,b^2,c^2$ 的循环排列对 $D$ 对角元的作用。设这三行为矩阵 $C$，则从对角元到十二项读数的奇异值是 $2C$ 的奇异值。因为 $a\sim2h^3/3$、$b\sim-h^3/3$、$c\sim h^2$，故 $C/h^4$ 趋于一个置换矩阵，三个奇异值都等价于 $2h^4$。
+
+在每组四个读数中，三种交叉项的符号函数两两正交，且与常量正交。对非对角方向 $(E_{ij}+E_{ji})/\sqrt2$，设 $E_{ij}$ 为矩阵单位，其系数为 $\sqrt2(PV)_i(PV)_j$。在十二次读数上平方求和，非对角三列得到相同的长度
 $$
-\delta_D^2=4\min_{\substack{1\le m,n\le D\\m,n\ {\rm odd}}}\frac{2mn-\lfloor\sqrt{2mn}\rfloor^2}{mn}.
+\lambda_h=\sqrt{8(a^2b^2+b^2c^2+c^2a^2)}
+\sim \frac{2\sqrt{10}}{3}\,h^5 .
 $$
+三列相互正交，也与全部对角列正交。因此对于所有充分小的 $h>0$，最小奇异值恰为 $\lambda_h$。十二个读数确定 $nn^\mathsf T$，其正负两种单位代表给出同一记录。
 
-例如 $D=3,13,29$ 时，距离平方分别为 $8/9,8/99,4/841$。分子是正整数，因此 $\delta_D\ge2/D$，等号恰在 $2D^2-1$ 为平方时成立。沿全部整数上限还有 $D\delta_D\to2$。固定 $\sqrt2$ 的一对相邻收敛分数 $p/q,p^\prime/q^\prime$。对正偶数 $j$，平面向量 $(q,jq+q^\prime)$ 与 $(p,jp+p^\prime)$ 的行列式绝对值为一，前者范数平方为奇数，后者范数平方为奇数的两倍。对应矩阵分母是 $M=q^2+(jq+q^\prime)^2$ 和 $N=(p^2+(jp+p^\prime)^2)/2$，距离平方为 $4/(MN)$。对每个充分大的 $D$，取满足 $\max(M,N)\le D$ 的最大偶数 $j$。这个最大分母的相邻两项之比趋于一，因而 $\max(M,N)/D\to1$。又因 $N/M\to p^2/(2q^2)$，故 $\limsup D\delta_D\le2\max(p/(\sqrt2 q),\sqrt2 q/p)$。最后令收敛分数的指标趋于无穷，即得所述极限。若仪器可报告任意实矩阵，误差严格小于 $\delta_D/2$ 时比特总能分辨。达到半间距时，一对最近矩阵的中点可充当共同报告。[分解、渐近构造与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286731524)
+这个最弱增益可以用真正的轴线达到。沿 $(i+j)/\sqrt2$、$(i-j)/\sqrt2$ 的两根轴线，其投影矩阵之差只有非对角元，Frobenius 长度为 $\sqrt2$，读数距离恰为 $\sqrt2\lambda_h$。更一般地，$\cos\beta\,i\pm\sin\beta\,j$ 的投影矩阵距离为 $\sqrt2|\sin(2\beta)|$，其读数距离恰为该值乘以 $\lambda_h$。若总测量误差至多为 $\varepsilon$，线性反演所得矩阵误差至多为 $\varepsilon/\lambda_h$。对于读数距离至多 $2\varepsilon$ 的一对轴线，二者的读数中点都可能被观测到。因此在 $h\to0$ 时，一致恢复轴线的充要精度是 $\varepsilon=o(h^5)$。这是十二个实际收缩回路在绝对平方相位误差下的界。
 
 ## 一条霍普夫方向给有符号比较留下多大误差？ {#ou-fiber-clock-signed-score-interval}
 
@@ -773,6 +791,8 @@ $$
 
 `MODEL` 取经区间认证的非平凡零点，其正纵坐标 $\gamma$ 接近 $14.134725$。经典黎曼猜想的冻结定理给出 $\rho=1/2+i\gamma$。把凯莱相位 $(\rho-1)/\rho$ 的正实部平方根用作相对半角标定，得到 $c=\arctan(1/(2\gamma))$ 和 $g=2/(4\gamma^2+1)$。此时上述同钟制备的四针体对角读数仍完全相同，遗漏的坐标针读数差介于 $0.00249$ 与 $0.00250$。把零点标签用作角度是给定的仪器标定。[认证高度区间](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings) · [经典黎曼猜想的冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
+相同标架若能跨多次相干调用保持，可用[未知高度的返回判别](appendix-a-two-shape-tangent-clocks.md#ou-untagged-coherent-hopf-returns)定量比较同一条路径与折线路径。
+
 再让参考制备固定为 $p=1$，连续观察所有针的点积，并在开始时标定 $w$ 的正号。在 $-1<t<1$ 上令 $b(t)=e^{-1/t^2}$，取 $b(0)=0$。两条单位旋子路径均写成 $q=w+\sqrt{1-w^2}\,i$，第一条取 $w=b(t)$，第二条在 $t\le0$ 取 $b(t)$，在 $t>0$ 取 $-b(t)$。两条路径均光滑，并在每一时刻给出完全相同的逐针点积，却在 $t>0$ 给出不同的有符号得分 $(1+w)/2$。若额外要求 $w$ 在一个连通时间区间内实解析，并在某一非零读数处标定符号，则解析恒等定理使整条路径的符号延拓唯一。实际仪器能否满足这种约束，需要独立论据。
 
 **共同空间、观测截面与作用类。** 取 $M=\mathbb R_t\times\mathrm{Sp}(1)$，后者用 $q=(1+jz)/\sqrt{1+|z|^2}$ 标定为 §38.18 的 Clifford--Hopf 单位旋子，度规为 $-dt^2+g_{a,b}$，其中
@@ -966,18 +986,11 @@ $$
 
 见[几何反射与原生路径配对](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection)。
 
-## 短正交双路的实际边界输运 {#ou-actual-body-holonomy}
+## 实际边界上的法线输运
 
-见[短正交双路的实际边界输运](appendix-a-actual-body-transport.md#ou-actual-body-holonomy)。
+同一起点出发的直达与折行路径，可以依次比较边界输运、旋子表示、时钟和 Gram 亏损。
 
-## 实际法线联络的双侧有理旋子 {#ou-body-normal-bilateral-rotor}
-
-见[实际法线联络的双侧有理旋子](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor)。
-
-## 实际圆弧路径上的精确法线正交接合时钟 {#ou-body-normal-right-join}
-
-见[实际圆弧路径上的精确法线正交接合时钟](appendix-a-actual-body-transport.md#ou-body-normal-right-join)。
-
-## Gram 行列式度量直达与折行切标架输运之差 {#ou-s3-transport-gram-deficit}
-
-见[Gram 行列式度量直达与折行切标架输运之差](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)。
+- <a id="ou-actual-body-holonomy"></a>[短正交双路的实际边界输运](appendix-a-actual-body-transport.md#ou-actual-body-holonomy)
+- <a id="ou-body-normal-bilateral-rotor"></a>[实际法线联络的双侧有理旋子](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor)
+- <a id="ou-body-normal-right-join"></a>[实际圆弧路径上的精确法线正交接合时钟](appendix-a-actual-body-transport.md#ou-body-normal-right-join)
+- <a id="ou-s3-transport-gram-deficit"></a>[Gram 行列式度量直达与折行切标架输运之差](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)

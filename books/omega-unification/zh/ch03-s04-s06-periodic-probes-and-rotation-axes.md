@@ -62,7 +62,7 @@ $$
 
 `ARGUED` 固定观察截面的法向量 $m=(0,1,2)$，在单位球的大圆 $C=\{v:\|v\|=1,\ m\cdot v=0\}$ 上从 $e_1=(1,0,0)$ 出发。给定有理数 $t,h$，满足 $t^4+5h^2=1$ 和 $0<|t|<1$，令每拍端点更新为 $w=R(v)=t^2v+h(m\times v)$。截面上的转角 $\theta$ 满足 $\cos\theta=t^2$、$\sin\theta=\sqrt5h$。实际步进是绕有理单位轴 $a=[t(v+w)+v\times w]/(1+t^2)$ 的正向 $90^\circ$ 转动。由 $v\cdot w=t^2$ 得 $\|a\|=1$、$a\cdot v=t$，代入四分之一转公式得 $a\times v+ta=w$。每拍按当前端点重算轴，拍间轨迹可以离开截面。[单步构造](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298342225)
 
-先固定这个转角，再让观测窗增长。若 $e^{i\theta}$ 是单位根，则 $2t^2$ 是介于 $0$ 与 $2$ 之间的有理代数整数，只能等于 $1$，与 $t$ 有理矛盾。故 $\theta/(2\pi)$ 无理，Vinogradov 的素数等分布定理给出 $p\theta/(2\pi)$ 模 $1$ 等分布。因此，对任意连续函数 $f$，素数拍 $R^p(e_1)$ 上的等权平均趋于 $f$ 对 $C$ 上归一化弧长的积分。这一步是无条件的。[Vinogradov，第 XI 章的定性定理](https://books.google.com/books?id=VT0sA-gE6f4C) · [定量区间计数，R. C. Vaughan，*On the distribution of αp modulo 1*（1977），推论 2.2，第 136 页](https://personal.science.psu.edu/rcv4/personal/Publications/on_the_distribution_of_p_modulo_1.pdf#page=2)
+先固定这个转角，再让观测窗增长。若 $e^{i\theta}$ 是单位根，则 $2t^2$ 是介于 $0$ 与 $2$ 之间的有理代数整数，只能等于 $1$，与 $t$ 有理矛盾。故 $\theta/(2\pi)$ 无理，Vinogradov 的素数等分布定理给出 $p\theta/(2\pi)$ 模 $1$ 等分布。因此，对任意连续函数 $f$，素数拍 $R^p(e_1)$ 上的等权平均趋于 $f$ 对 $C$ 上归一化弧长的积分。这一步是无条件的。[I. M. Vinogradov，*The Method of Trigonometrical Sums in the Theory of Numbers*（Dover，2004 年重印 1954 年版），第 XI 章](https://books.google.com/books?id=VT0sA-gE6f4C) · [定量区间计数，R. C. Vaughan，*On the distribution of αp modulo 1*（1977），推论 2.2，第 136 页](https://personal.science.psu.edu/rcv4/personal/Publications/on_the_distribution_of_p_modulo_1.pdf#page=2)
 
 若先定整数 $N\ge2$，再从同一截面的上述可达角中选一个角用于整窗，则首谐波满足
 
@@ -73,6 +73,12 @@ $$
 其中 $p$ 遍历素数，$\pi(N)$ 计数。三角不等式给出上界。为逼近上界，取椭圆曲线 $y^2=x^3-25x$ 上的 $P=(25/4,75/8)$。对横坐标二进赋值 $k=v_2(x)<0$ 的点，曲线方程给出 $2v_2(y)=3k$。倍点式 $(x^2+25)^2/(4y^2)$ 的赋值为 $k-2$。因此 $P$ 反复倍点的横坐标赋值一直下降，$P$ 有无限阶。在紧的实射影曲线上，从 $P$ 的互异整数倍中取收敛子列。相邻项之差趋于无穷远单位元，仿射横坐标 $x$ 趋于 $+\infty$。令 $A=x^2+10x-25$、$B=x^2-10x-25$，则 $A^4-B^4=80y^2(x^2+25)^2$，故 $t=B/A$、$h=4y(x^2+25)/A^2$ 给出 $0<t<1$ 且 $t\to1$ 的一列可达角。此时 $|e^{ip\theta}-1|\le N|e^{i\theta}-1|$ 对窗内每个素数拍成立，首谐波均值可任意接近 $1$。当 $N\ge3$ 时，素数拍 $2$ 和 $3$ 的相位不同，模长达不到 $1$。[书面证明与精确算例](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299385731)
 
 例如取 $(t,h)=(1/3,4/9)$。截面以 $e_1$ 和 $(m\times e_1)/\sqrt5$ 作正交标架，每拍的复乘子是 $(1+4\sqrt{-5})/9$。将第 $n$ 拍写成 $(a_n+b_n\sqrt{-5})/9^n$，从 $(1,0)$ 按 $(a,b)\mapsto(a-20b,4a+b)$ 更新，第 $2$、$3$ 拍的实部依次为 $-79/81$、$-239/729$。所以 $N=3$ 的首谐波实部为 $-475/729$。
+
+`ARGUED` 仍在同一截面，记 $z=t^2+i\sqrt5\,h$，以 $D$ 表示 $t^2,h$ 的最小正公分母。固定 $A>0$。对每个 $N$，考虑所有满足 $D\le N^A$ 的可达转角，所选转角在整窗内保持固定。半开弧中素数拍所占的比例与归一化弧长之差，在所有这些转角和所有半开弧上一致趋于零。这一结论是无条件的。前面的慢转角构造保证每个有限窗都能使首谐波的模超过任意固定阈值 $0<\varepsilon<1$。使模至少为该阈值的最小分母 $D_{\min}(N,\varepsilon)$ 满足 $D_{\min}(N,\varepsilon)/N^A\to\infty$，对每个固定的 $A>0$ 都成立。[全弧极限与最小分母的推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300890938)
+
+若某个固定谐波 $k$ 的均值模沿一列增长的窗保持正下界，素数指数和估计先把 $z^k$ 以整圈为单位的相位限制在小分母有理数附近。Siegel–Walfisz 主项中的 Ramanujan 因子再把这些分母限制在有限集合内，迫使 $z$ 落在有限个单位根之一的 $O((\log N)^{20}/N)$ 邻域内。取 $t>0$，把 $z$ 送到同一椭圆曲线上的点 $(-5t^2,25th)$。每个相关单位根对应一个代数点，两个曲线点的距离至多为圆上弦距的平方根乘以常数。与此同时，横坐标的对数高度至多为 $\log(5D)$。沿子列固定单位根后，Siegel 的椭圆曲线逼近定理给出对数逆距离 $o(\log N)$，而上述逼近要求它至少为 $(\tfrac12-o(1))\log N$。这项推导给出渐近极限。对指定偏差容限或分母预算，可计算的统一起始窗长仍待求出，即使用下文的 GRH 计数估计也是如此。于是每个固定谐波一致趋零，Erdős–Turán 不等式把这一结论转为全弧偏差界。[Montgomery 与 Vaughan，*Multiplicative Number Theory II: Primes and Sieves*，宾州州立大学 MATH 571 课程所用版，引理 18.2 与式 (18.7)](https://personal.science.psu.edu/rcv4/571s25/montgomery-vaughanII.pdf#page=120) · [Silverman，*The Arithmetic of Elliptic Curves*，第 2 版（2009），定理 IX.3.1](https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=290) · [Erdős–Turán 不等式，定理 F.3](https://personal.science.psu.edu/rcv4/571s25/montgomery-vaughanII.pdf#page=386)
+
+主弧的逐类计数也可用经典狄利克雷 GRH 的平方根误差。声明 `LFunction_eq_zero_re` 给出狄利克雷 $L$ 函数在开临界带内的每个零点的实部为 $1/2$。以此为输入，Ernvall-Hytönen 和 Palojärvi 的推论 2 对充分大的 $N$，在 $3\le q\le(\log N)^{20}$、$\sqrt N\le u\le N$ 的范围内，给出截至 $u$ 的模 $q$ 互素剩余类素数计数误差 $O(\sqrt u\log N)$。逐类误差界来自论文的书面证明，分部求和、曲线转接与全弧一致性也都是书面推导。[§3.1 的狄利克雷 GRH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Ernvall-Hytönen 与 Palojärvi，*Explicit bound for the number of primes in arithmetic progressions assuming the Generalized Riemann Hypothesis*，arXiv 第四版（2022），推论 2](https://arxiv.org/pdf/2003.01925v4#page=2)
 
 这里按整数素数拍给截面端点等权。固定原生双侧门的模 $3$ 特征读数采用素数幂与 $\Lambda(p^k)=\log p$ 权重，并由经典 RH 与狄利克雷 GRH [@thm-ou-ch03-imported-rh] 控制显式公式中相应的零点项。[素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)给出该读数的推导。[原始算例](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298667721)
 
@@ -638,6 +644,10 @@ $$
 记这些旋转生成的子群在 $SO(3)$ 中的闭包为 $H$。因 $\pi/3<\alpha<2\pi/5$，每个生成元的阶至少为六或为无穷。有限旋转群包括循环群、二面体群以及正四面体、正八面体、正二十面体旋转群。循环群和二面体群中阶大于二的旋转共轴，其余三群的最高阶分别为三、四、五，故 $H$ 为无限群。它作为紧闭李子群具有正维李代数。$\mathfrak{so}(3)$ 的李括号可写成叉积，因而没有二维子代数。若维数为一，$H$ 中每个元素都须由共轭保持其轴直线。转角严格介于零与 $\pi$ 间的旋转仅保持自身的实轴直线，与存在两条不平行轴矛盾。故 $H=SO(3)$。
 
 若 $f(QR_{gn}(\alpha))=f(Q)$ 对所有标架 $Q$ 和以上原生定向成立，同一关系也对逆旋转和群乘积成立。连续性因而迫使 $f$ 为常数。在这个离散替换集合上，连续性有实质作用。有限门字组成可数子群，其示性函数就是不连续的不变量。这里的制备前提是，整条比较路线可通过原生换架重新定向，并可接在任意先行标架输运之后。
+
+在有理原生角点 $t=1/2$，两条路线有相同的终点与对数钟时。接上直达回程后，输运为 $I$ 或绕 $k$ 轴的旋转 $H_k$，后者的有向转角绝对值为 $\theta=2\arctan(1/4)$。单位相位 $e^{i\theta}=(15+8i)/17$ 具有无穷阶，因为 $\mathbb Q(i)$ 中的单位根只有 $1,-1,i,-i$。若只允许在词的末端绕 $k$ 轴替换，连续读数对每个初始标架 $R$ 都满足 $F(R)=F(RH_k)$。$H_k$ 的幂在固定 $k$ 的旋转圆群 $C_k$ 中稠密，各条轨道 $RC_k$ 恰好由给出同一向量 $Rk$ 的标架组成，因而这样的读数都只是该方向的函数。[原生直达与正交折线路线](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-direct-broken-biased-trace)
+
+若在较长的词内作替换，后续操作也参与决定所保留的信息。若允许的后缀为 $B$，把 $AIB$ 换成 $AH_kB$，相当于在 $R=AB$ 的末端施加 $B^{-1}H_kB$。用原生旋子 $(1+i+j+k)/2$ 作共轭可循环置换三条坐标轴。若可在共同的标架空间中将该换轴作为后缀，同一条替换规则就要求读数对另一个正交轴的旋转圆群也不变。由欧拉角分解，该读数在 $SO(3)$ 上为常数。这里允许任意多次重复，因而能精确区分同一个替换动作放在不同位置时所保留的标架信息。
 
 `ARGUED` 观测者的角利普希茨常数为 $L$ 时，近似的拼接不变性能把读数限制到什么程度？在 $SO(3)$ 上取主转角距离，并像上述三因子计算那样允许任意定向。设一次规定的替换使实读数变化至多 $\epsilon$，则所有这类 $L$-利普希茨观测中的最大振幅恰为
 $$

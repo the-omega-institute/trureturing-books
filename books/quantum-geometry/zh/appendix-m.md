@@ -99,7 +99,7 @@ $$
 
 第一项的 $\epsilon$ 系数为 $4\partial_a\log\Xi(ia)=4\pi\sum_{\gamma\in\mathcal Z}m_\gamma P_a(\gamma)$，可在乘积中逐项求导。第二项中，取尺度 $2\epsilon$ 和深度 $1$。[单零点亏损的一致局部化](lean:D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit.poisson_deficit_localization)给出重数为 $m$ 的零点对系数的贡献，[深度为一的亏损积分](lean:D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit.endpoint_deficit_mass)给出它的闭式
 $2P_a(\gamma)\int_{\mathbb R}[1-(u^2/(1+u^2))^m]\,du=4\pi m c_m P_a(\gamma)$。
-有限多个不同纵坐标的系数相加。每对不同纵坐标中，$t$ 至少离其中一个有两者间距的一半，因而该因子的亏损为 $O(\epsilon^2)$，与另一因子亏损相乘再积分为 $O(\epsilon^3)$。
+有限多个不同纵坐标的系数相加。对每一对固定的不同纵坐标，取尺度 $2\epsilon$、两项深度均为 $1$，[两零点亏损的重叠界](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitOverlap.poisson_deficit_overlap)给出加权重叠积分为 $O(\epsilon^3)$。有限集内可逐对求和。
 
 对无穷尾，用各因子亏损之和控制乘积亏损，并用 $1-(1-u)^m\le mu$。Poisson 卷积 $P_a*P_{2\epsilon}=P_{a+2\epsilon}$ 使尾部积分除以 $\epsilon$ 后至多为 $2\pi\sum_{\gamma\,\mathrm{在尾部}}m_\gamma P_{a+2\epsilon}(\gamma)$。对小 $\epsilon$，可用可和的常数倍 $m_\gamma P_a(\gamma)$ 一致控制每一项，故可以先处理有限和，再令纵坐标截断趋于无穷。取 $a=1/2$，将两项相减并传回 Mellin 范数，得
 
