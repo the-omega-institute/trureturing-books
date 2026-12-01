@@ -146,6 +146,17 @@ For the reported direction $w=v(\theta)$ the largest admissible slope along $w$ 
 
 At a fixed report angle, $C_\theta$ is half the sum of two endpoint segments and may collapse to a segment or point. It lies in the upper half-plane, so the minimum of the weighted norm is on the boundary. On each edge compare its endpoints and its intersections with $ax_x=\pm bx_y$. If the supplied angular sines and cosines are real algebraic numbers, split at clipping transitions and set $t=\tan(\theta/2)$. Each candidate value is a rational function of degree at most four in its numerator and denominator. Taking the minimum over the admissible piece boundaries and the stationary values gives the global minimum. The stationary equations have degree at most six. [Equality criterion, subdivisions, and degenerate cases](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300913807)
 
+<a id="ou-fold-touching-bands-margin"></a>
+
+**A closed threshold where the line bands touch (manual derivation).** For $D=\pi/2$ set $\ell=\pi/2-u>0$ and $\beta=\arctan(b/a)=\arctan(1/2)$. When $0\le\epsilon<G/2$, the uniform score condition is $\delta<D_QH$ with
+$$
+H=\begin{cases}
+b\cos\ell,&\ell\le\epsilon,\\
+b\cos\epsilon\,\cos\!\bigl(\min\{\epsilon,\ell-\epsilon,\beta\}\bigr),&\ell>\epsilon.
+\end{cases}
+$$
+Reflection reduces the report angle to $\theta=\pi/2+s$ with $0\le s\le\epsilon$. The two arcs on either side of $\pi/2$ have lengths $\min(\ell,\epsilon-s)$ and $\min(\ell,\epsilon+s)$. If $\ell\le\epsilon$, both reach $\ell$ at $s=0$, where the vertical coordinate of the endpoint average gives the exact threshold. If $\ell>\epsilon$, before the right arc clips at $\ell$ the endpoint average is $\cos\epsilon(-\sin s,\cos s)$. Its weighted norm is determined by the vertical coordinate through $s=\beta$. Beyond this angle the slope $b(-t,1)/(1+(b/a)t)$ with $t=\tan((\epsilon+s)/2)$ gives an increasing lower bound, agreeing with the earlier bound at $s=\beta$. Once the right arc clips, it stays fixed while the left arc shrinks. The sum of their convex hulls shrinks accordingly, and the minimum norm can only increase. [Closed formula and its boundary cases](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301072477)
+
 **Resolution with the full record.** `ARGUED` In this two-lag experiment let $C$ be the comparator bit. Conditional on $C=i$, let $K_i$ be the law of the full record $X$, which can retain the raw score and the independently drawn zero label. If the routes share the comparator calibration, spectral sampling law, and acceptance rule, the route enters the record only through the click probability $p$, giving $P_p=(1-p)K_0+pK_1$.
 
 Take $q\in(0,1)$ as the reference click probability and put $w(X)=\Pr_q(C=1\mid X)$. Bayes' rule gives the likelihood ratio $dP_p/dP_q=1+(p-q)(w-q)/(q(1-q))$. The chi-square divergence $\chi^2(P_p\Vert P_q)=\mathbb E_q[(dP_p/dP_q-1)^2]$ equals $(p-q)^2\operatorname{Var}_q(w)/[q^2(1-q)^2]$. Total variance bounds this divergence above by $(p-q)^2/[q(1-q)]$. For $p\ne q$, equality holds exactly when the full record determines the comparator bit almost surely. If the record retains the original score $S\in[-1,1]$, its two conditional means differ by $D_Q$. Apply Cauchy–Schwarz to the centered score and the likelihood ratio minus one, and use $\operatorname{Var}_q(S)\le1$ to get $D_Q^2(p-q)^2\le\chi^2(P_p\Vert P_q)$.
