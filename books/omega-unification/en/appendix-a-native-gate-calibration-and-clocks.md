@@ -724,6 +724,23 @@ Linear frame readings provide an upper bound on the gap. The average of the four
 
 Both residuals are mean squares over Haar-distributed starting frames. An experiment can pair the readings before and after each replacement at the same starting frame and bound the residuals using its calibrated sampling and detector errors. For a fixed finite set of starting frames, one can choose a continuous reading supported in an open set disjoint from all visited frames. Its measured residuals vanish although its Haar variance is positive.
 
+### How much frame variation can one terminal replacement axis control? {#ou-native-corner-single-axis-bandwidth}
+
+`MODEL` Keep only the terminal replacement about $k$ at $t=1/2$. Write $C_\phi$ for the positive rotation about $k$. One replacement sends $R$ to $RC_\theta$ with $\theta=2\arctan(1/4)$. Give $SO(3)$ its probability Haar measure. For a square-integrable readout $F$, define
+$$
+(PF)(R)=\frac1{2\pi}\int_0^{2\pi}F(RC_\phi)\,d\phi .
+$$
+This is the conditional mean given the terminal direction $Rk$. Since $\theta/(2\pi)$ is irrational, the readings fixed by one replacement are precisely the functions of $Rk$, up to Haar-null sets. Adding a second axis gives a variance bound in terms of the two residuals. [Two-axis variance bound](#ou-native-corner-haar-gap)
+
+`ARGUED` Suppose the calibrated readout contains only Fourier weights $|m|\le B$ along this right circle action, for an integer $B\ge1$. Distinct weights are orthogonal, and the residual multiplier at weight $m$ has magnitude $2|\sin(m\theta/2)|$. The sharp bound relative to the fiber mean is therefore
+$$
+d_B\,\|F-PF\|_2\le \|F(\,\cdot\, C_\theta)-F\|_2,\qquad
+d_B=\min_{1\le m\le B}2|\sin(m\theta/2)|.
+$$
+Every term in the minimum is attained by a real observable of the frame itself. Set $z(R)=R_{11}+\mathrm i R_{12}$. Then $z(RC_\phi)=e^{-\mathrm i\phi}z(R)$. For $m\ge1$ the continuous reading $\operatorname{Re}(z^m)$ is nonzero, has zero mean on each circle fiber, and its two conjugate weights have residual multipliers of equal magnitude. Choosing a minimizing $m$ gives equality. [Residual calculation for a planar angular bandwidth](appendix-a-two-shape-tangent-clocks.md#ou-clock-precision-harmonics)
+
+This angle also admits an integer calculation. Since $e^{\mathrm i\theta/2}=(4+\mathrm i)/\sqrt{17}$, one has $|\sin(m\theta/2)|=|\operatorname{Im}((4+\mathrm i)^m)|/17^{m/2}$ with a nonzero integer numerator. Among the $B+1$ points $0,\theta,\ldots,B\theta$ modulo $2\pi$, the shortest circular gap between adjacent points is at most $2\pi/(B+1)$. Hence $2\,17^{-B/2}\le d_B\le2\sin(\pi/(B+1))$. For example, at $B=13$ the minimum occurs at $m=13$, giving $d_{13}\approx0.08623$. As the bandwidth grows, normalize the corresponding real readings to unit norm. Their fiber means vanish and their replacement residuals tend to zero.
+
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-app-native-finite-frame-symmetry}
 
 `ARGUED` The [single-triangle criterion](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias) assumes invariance under **all** left and right translations. Requiring the finite native gate symmetries of §38.18 allows an analytic counterexample on any prescribed finite set of great-circle arcs. Let $\mathcal P$ contain their two-dimensional linear planes and all images of these planes under the native gate group. On the unit spinor sphere put

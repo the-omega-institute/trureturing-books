@@ -724,6 +724,23 @@ $$
 
 这两项残差都是以 Haar 分布抽取初始标架的均方量。实验上可为每个初始标架配对记录替换前后的读数，再用标定后的抽样误差与仪器误差给出残差上界。单独检验一组固定的有限初始标架时，可以取一个连续读数，仅在全部被访问标架以外的一处开集上非零。它的被测残差都为零，Haar 方差仍为正。
 
+### 只允许绕同一根轴替换，能控制多大的标架波动？ {#ou-native-corner-single-axis-bandwidth}
+
+`MODEL` 只保留 $t=1/2$ 时绕 $k$ 轴的末端替换。记 $C_\phi$ 为绕 $k$ 的正向旋转，一次替换将 $R$ 变为 $RC_\theta$，其中 $\theta=2\arctan(1/4)$。给 $SO(3)$ 配概率 Haar 测度。对平方可积读数 $F$，定义
+$$
+(PF)(R)=\frac1{2\pi}\int_0^{2\pi} F(RC_\phi)\,d\phi .
+$$
+这是给定末端方向 $Rk$ 的条件均值。因为 $\theta/(2\pi)$ 无理，固定一次替换的读数恰是只依赖 $Rk$ 的函数，等式按 Haar 几乎处处理解。增加第二根轴时方差由两项残差控制。[双轴方差界](#ou-native-corner-haar-gap)
+
+`ARGUED` 设标定后的读数沿上述右作用的圆只有 $|m|\le B$ 的傅里叶分量，其中 $B\ge1$ 为整数。各权分量正交，权 $m$ 上一次替换的残差乘子的绝对值为 $2|\sin(m\theta/2)|$。因此相对纤维均值的精确界为
+$$
+d_B\,\|F-PF\|_2\le \|F(\,\cdot\, C_\theta)-F\|_2,\qquad
+d_B=\min_{1\le m\le B}2|\sin(m\theta/2)|.
+$$
+每一项都能由标架本身的实读数达到。令 $z(R)=R_{11}+\mathrm i R_{12}$，则 $z(RC_\phi)=e^{-\mathrm i\phi}z(R)$。对 $m\ge1$，$\operatorname{Re}(z^m)$ 是非零的连续读数，在每条圆纤维上均值为零，且其两个共轭权的残差乘子大小相同。取达到极小值的 $m$ 即得到等号。[平面角向带宽的残差计算](appendix-a-two-shape-tangent-clocks.md#ou-clock-precision-harmonics)
+
+这个角度允许整数复算。因为 $e^{\mathrm i\theta/2}=(4+\mathrm i)/\sqrt{17}$，故 $|\sin(m\theta/2)|=|\operatorname{Im}((4+\mathrm i)^m)|/17^{m/2}$，分子为非零整数。模 $2\pi$ 的 $B+1$ 个点 $0,\theta,\ldots,B\theta$ 中，相邻两点的最短圆弧至多为 $2\pi/(B+1)$。于是 $2\,17^{-B/2}\le d_B\le 2\sin(\pi/(B+1))$。例如 $B=13$ 时极小值在 $m=13$ 取得，$d_{13}\approx0.08623$。随着带宽增大，将相应的实读数归一为单位范数，即得到一列逐纤维均值为零且替换残差趋于零的标架读数。
+
 ### 保留全部卦门对称，有限次检验还能决定全局平坦性吗？ {#ou-app-native-finite-frame-symmetry}
 
 `ARGUED` [单三角形判据](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias)使用了**所有**左右平移下的不变性。如果只要求 §38.18 的有限原生门群对称，则任何有限条指定的大圆弧都允许一个解析反例。令 $\mathcal P$ 为这些弧所在的二维线性平面及其全部原生门像组成的有限集。在单位旋量球上定义
