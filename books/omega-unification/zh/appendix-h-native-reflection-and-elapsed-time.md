@@ -43,6 +43,91 @@ $$
 
 对两指令模型，重构空间为加权直和中 $P$ 的像之闭包。在各有限轨道上对角化，保留 $P^2$ 中特征值 $\lambda>0$ 的特征向量。对指定分块时长 $a$，各模式能量定义为 $-a^{-1}\log\lambda$。其定义域由能量加权系数平方可和的向量组成。这个稠密定义的对角 Hamiltonian 自伴且非负，各分量乘单位相位 $e^{it\log\lambda/a}$ 给出实时酉群，即使非零特征值积聚于零。构造也可按同一高度处方归一化限制在任一非空完整原生轨道并集。若要将原定义 $\mathcal B_\Omega$ 选定的子午线认同为这些路径，还须给出保持定义域及联络的映射，并推导物理时长及权重。高度指数六是此存在性构造中指定的测度选择。
 
+<a id="ou-native-body-support-retention-detail"></a>
+
+**正支撑上保留哪些实际体信息？** `ARGUED` 对[两个完整恒时长例外分量](appendix-a-actual-body-transport.md#ou-native-exception-body-algebras)，最大等距可重构体读数代数分别是 Hurwitz 分量的三类代数 $\mathcal A_H\cong\mathbb C^3$ 与第二个实旋子例外分量的常量 $\mathcal A_R=\mathbb C1$。关键是将上述正支撑对数构造的支撑与实际注册纤维相交；正的两指令转移本身并不保留全部等时信息。[共同钟的零谱原子判据](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7281924890)给出同一机制的一般形式，以下给出本例所需的完整有限维论证及精确损失。
+
+先固定其中一个完整分量 $O$，保留二十四个带符号单位状态、全部 64 地址及重数、严格带符号守卫、有限严格正权和原持久标记准备。体读数反极不变，故可在十二条射线上计算，原分量概率为 $\pi(x)=1/12$，内积为 $\langle f,g\rangle_\pi=\frac1{12}\sum_{x\in O}\bar f(x)g(x)$。记 $P$ 为此射影转移，$T=P^2$，$\mathcal B=\{f\circ\rho:f:\rho(O)\to\mathbb C\}$ 为全部体读数的拉回空间。读数与其拉回沿用同一符号。原始时长恒为 $\ell=\log2$；对任一有限有效标记 $z=\kappa\lambda$，合法权共有正因子 $w(1/2)e^{-z\ell}$，它在逐行归一化时消去，所以原完整持久标记混合在这些分量上也给出同一个核，$z=0$ 时亦然。原平稳源保持射线过程 $X(t)$ 在间隔 $a=2\ell$ 上恰前进两次 $P$ 转移，也适用于平稳随机相位；令 $Y(t)=\rho(X(t))$。
+
+精确保留合同如下：对含常量且在共轭下封闭的子代数 $\mathcal A\subseteq\mathcal B$，存在到 Hilbert 空间 $\mathscr H$ 的线性等距映射 $J$，以及 $S(0)=I$ 的强连续半群 $S(t)$，其中每个 $S(t)$（$t\ge0$）都是正自伴压缩，使全部 $f,g\in\mathcal A$ 和 $n\in\mathbb Z$ 满足
+
+$$
+\langle Jf,S(|n|a)Jg\rangle_{\mathscr H}
+=\mathbb E[\overline{f(Y(0))}g(Y(na))]
+=\langle f,T^{|n|}g\rangle_\pi.
+$$
+
+$n=0$ 保留原等时内积；平稳可逆性给出负采样间隔的同一公式。这是两时刻重构合同，观测过程的自主 Markov 因子及未采样路径的认同是另外的要求。
+
+**从字面地址得到三类转移。** 在 Hurwitz 输入 $1$ 处，每个合法后继 $h=(1+\epsilon_1i+\epsilon_2j+\epsilon_3k)/2$ 有内积 $1/2$。令右因子 $B=(1+\beta_1i+\beta_2j+\beta_3k)/2$，则左因子必须是 $A=hB$。条件 $\operatorname{Re}A=1/2$ 等价于 $\sum_j\epsilon_j\beta_j=-1$，恰有三个符号三元组解；相应的 $A$ 均为字面半单位因子。左乘任一 Hurwitz 单位经共轭置换左因子字母表，所以每点都有相同计数。$H/Q_8$ 的三类正是 $C_0,C_+,C_-$，八个合法增量各到达另外两类中的一条射线。因此每个异类后继恰有三个地址，概率为 $3/24=1/8$，同类转移为零。
+
+第二个实轨道的带符号单位提升为 $rH$，其中 $r=(1+i)/\sqrt2$。$r$ 的共轭是坐标轴的带符号置换，故保持 Hurwitz 因子及字母表；左乘 $r$ 将上述地址计数和内积原样运到这个轨道。直接相乘把三个类送到 $D_1,D_2,D_3$，即三种互补坐标支撑配对，每类四条射线。这个比较映射不把 $r$ 加入原生门集。两个分量上的共同转移因而为完全三部图转移。记 $\mathcal Q$ 为各四射线类内平均的正交投影，$\Pi$ 为十二条射线上的总平均，则
+
+$$
+P=\frac{3\Pi-\mathcal Q}{2},\qquad
+T=\frac{3\Pi+\mathcal Q}{4}
+=\Pi+\frac14(\mathcal Q-\Pi),\qquad
+\operatorname{ran}T=\operatorname{ran}\mathcal Q.
+$$
+
+这里 $P$ 的谱为 $1,-1/2,0$，重数依次为 $1,2,9$；这是十二射线上的反极偶扇区谱，不是完整二十四状态带符号算子的谱。全部原生带符号路径及地址重数仍被保留。
+
+**等距保留的必要性与充分性。** 对合同中的 $R=S(a)$，若 $Rv=0$，则 $\|S(a/2)v\|^2=\langle v,Rv\rangle=0$。逐次二分并用强连续性得到 $v=0$，故 $R$ 单射。取实多项式 $h(t)=(t-1)(t-1/4)$。上述转移有 $Th(T)=0$ 及 $h(T)=(I-\mathcal Q)/4$。采样合同给出所有非负整数矩，因而对任意 $v=Jf$ 有
+
+$$
+\|Rh(R)v\|^2=\|Th(T)f\|_\pi^2=0,\qquad
+\|h(R)v\|^2=\|h(T)f\|_\pi^2
+=\frac1{16}\|(I-\mathcal Q)f\|_\pi^2.
+$$
+
+这些等式由展开实多项式平方得到。单射性先迫使 $h(R)v=0$，再迫使 $(I-\mathcal Q)f=0$。因此扩大目标 Hilbert 空间也不能保留带零模分量的体读数。反之，在 $\operatorname{ran}\mathcal Q$ 上，原内积下的正支撑对数给出
+
+$$
+S(t)=\Pi+e^{-t}(I-\Pi),\qquad
+\mathsf H=I-\Pi,\qquad e^{-a}=1/4.
+$$
+
+取 $J$ 为包含映射即可满足全部合同。故精确保留恰要求 $\mathcal A\subseteq\mathcal B\cap\operatorname{ran}\mathcal Q$。Hurwitz 的注册纤维包含于各类，交集是三类函数代数；第二个实分量的未来尖端纤维同时遇到三个类，交集恰为常量。这证明两个最大性结论。Hurwitz 保留空间的原始钟能量为 $0,1,1$；常量空间上 $S(t)=I$。
+
+**等时 Gram 矩阵的精确损失。** 正支撑正交投影在应用对数前删除的信息为
+
+$$
+\begin{aligned}
+L(f,g)&=\langle f,g\rangle_\pi-\langle\mathcal Qf,\mathcal Qg\rangle_\pi
+=\langle(I-\mathcal Q)f,(I-\mathcal Q)g\rangle_\pi,\\
+D(f)&=L(f,f)=\frac1{12}\sum_{E}\sum_{x\in E}|f(x)-m_E|^2,
+\qquad m_E=\frac14\sum_{x\in E}f(x).
+\end{aligned}
+$$
+
+这里 $E$ 遍历所选分量的三个类。全部正采样间隔有 $\langle f,T^ng\rangle=\langle\mathcal Qf,T^n\mathcal Qg\rangle$，$n\ge1$，而 $n=0$ 的差恰为 $L(f,g)$。任意有限读数列的损失 Gram 矩阵 $[L(f_i,f_j)]$ 正半定，且为零恰当且仅当每个 $f_i$ 都类常值。$\mathcal Qf$ 在第二个实分量上未必是体读数：它可以区分同一未来尖端的隐藏代表元；只有上述交集内的读数等距保留。
+
+在 Hurwitz 体上，令 $p,c$ 分别为过去、未来尖端值，$b_\epsilon$ 为八分区值，$m_\sigma=\frac14\sum_{\epsilon_1\epsilon_2\epsilon_3=\sigma}b_\epsilon$。因 $C_0$ 的四个射线值为 $p,c,c,c$，精确损失为
+
+$$
+D_H(f)=\frac{|p-c|^2}{16}
++\frac1{12}\sum_{\sigma=\pm1}\sum_{\epsilon_1\epsilon_2\epsilon_3=\sigma}|b_\epsilon-m_\sigma|^2.
+$$
+
+十维体空间因此有七个独立的丢失方向；零损失恰要求 $p=c$ 且每个符号积组内四值相同，也就是 $f\in\mathcal A_H$。
+
+在第二个实分量的注册体上，令 $c=f(C)$、$x_{j,\pm}=f(\rho[1\pm e_j])$，$u_j=(x_{j,+}+x_{j,-})/2$、$d_j=(x_{j,+}-x_{j,-})/2$、$\bar u=\frac13\sum_j u_j$，并记 $\operatorname{Var}_\pi(f)=\|f-\Pi f\|_\pi^2$。类平均为 $m_j=(u_j+c)/2$。将各类的四值代入上式，得到
+
+$$
+\begin{aligned}
+D_R(f)&=\frac1{12}\sum_j|u_j-c|^2+\frac16\sum_j|d_j|^2,\\
+\operatorname{Var}_\pi(f)&=\frac16\sum_j|u_j-\bar u|^2+\frac16\sum_j|d_j|^2+\frac14|\bar u-c|^2,\\
+D_R(f)-\tfrac12\operatorname{Var}_\pi(f)&=\frac18|\bar u-c|^2+\frac1{12}\sum_j|d_j|^2,\\
+\operatorname{Var}_\pi(f)-D_R(f)&=\frac1{12}\sum_j|u_j-\bar u|^2.
+\end{aligned}
+$$
+
+所以 $\operatorname{Var}_\pi(f)/2\le D_R(f)\le\operatorname{Var}_\pi(f)$。下界取等恰当且仅当每对普通点同值且 $\bar u=c$；上界取等恰当且仅当三个对均值相同。零损失恰为常量。在七维体空间内，$u_j=-c$ 与任意 $d_j$ 给出四维完全零转移空间；$c=0,d_j=0,\sum_j u_j=0$ 给出另外二维中心化空间，其正支撑投影恰保留一半模平方。因此损失二次型的秩为六，而不是六个体方向全为转移零模。
+
+两分量共享一个实际坐标见证：[连续体读数](appendix-a-actual-body-transport.md#ou-boundary-body-reflection-dependencies) $k=(1+|W|-U)^2=q_0^2/\|q\|^2$。Hurwitz 上它在四轴类的值为 $1,0,0,0$，在半单位类恒为 $1/4$；第二个实分量的每类值为 $1/2,1/2,0,0$。因此两者均有 $\mathcal Qk=1/4$、$\|k-1/4\|_\pi^2=1/16$ 及 $P(k-1/4)=0$。这 $1/16$ 等时信息在每个正采样间隔完全消失，故完整体代数均不满足等距合同。
+
+进一步偶数分块仍有相同零模。Hurwitz 的非零中心化保留读数 $g$（$\Pi g=0$）在原始时刻 $\ell$ 的关联为 $-\|g\|^2/2$，而重构 $S(\ell)$ 给出 $+\|g\|^2/2$。因此所得半群精确插值所述偶历元关联，未将源保持原生路径在采样之间认同为该半群。这些是原 `MODEL` 上的书面推导；经典 RH 保持为 [@thm-ou-ch03-imported-rh] 的已证冻结输入，原过程与实际体动力学之间的完整交织映射仍须另行构造。
+
 <a id="ou-native-endpoint-continuous-limit-detail"></a>
 
 **有限端点值域的连续极限。** `ARGUED` 原生端点路径的静态观测至多取 288 个值；

@@ -331,6 +331,30 @@ $$
 
 $G$ 有限，所以其补集是有限个射影超平面的并，Haar 测度为零。$\mathcal D$ 对 $G$ 不变，而 $\rho$ 在其上单射，故原生链经此一一映射确实给出 $\rho(\mathcal D)$ 上几乎处处的 Markov 因子；同一映射保留各合法边的原始时长及每个有限总时长。全局尖端失败不构成 Haar 几乎处处的不可能性；有理全支撑律却不能丢弃这些正质量纤维。这里也未赋予选定二维盲平面以原本没有的闭合性。
 
+<a id="ou-native-exception-body-algebras"></a>
+
+**恒时长例外上能精确保留的体读数。** `ARGUED` 两指令转移为正以后，哪些实际注册体读数还能同时保留等时内积和全部整数采样两时刻关联？在原平稳分量概率下，完整 Hurwitz 分量恰保留一个三类函数代数；另一个实旋子例外分量恰保留常量。这是上述正谱支撑构造在实际注册纤维上的应用；[精确保留合同、最大性与损失证明](appendix-h-native-reflection-and-elapsed-time.md#ou-native-body-support-retention-detail)给出所需的等距强连续重构。
+
+沿用[恒时长例外分类](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure)及整个虚部空间的注册 $\rho$，令 $e_0=1,e_1=i,e_2=j,e_3=k$。两个完整射影分量为 $O_H=H/\{\pm1\}$ 和 $O_R=\{[e_a\pm e_b]:0\le a<b\le3\}$，各有十二条射线、二十四个带符号单位提升。保留全部 64 个字面地址及其重数、守卫 $0<u<1$、原有限严格正重叠权和持久标记。每点恰有二十四个合法地址，概率各为 $1/24$，时长均为 $\ell=\log2$；故原分量平稳律在射线上为 $\pi=1/12$。恒时长使[平稳原始钟准备](#ou-native-raw-clock-preparations)的相位及长度偏置不改变这个分量律，在原始间隔 $a=2\ell$ 采样恰前进两条指令。这里不采用一次均匀抽取 64 地址的参考律。$O_R$ 的均匀律指其单独指定的有限平稳分量准备；该轨道在实 Haar 准备下为零测，且不属于原有理单位载体。
+
+在 $O_H$ 上取三个四射线类
+
+$$
+C_0=\{[1],[i],[j],[k]\},\qquad
+C_\sigma=\{[1+\epsilon_1i+\epsilon_2j+\epsilon_3k]:\epsilon_j=\pm1,\ \epsilon_1\epsilon_2\epsilon_3=\sigma\},\quad \sigma=\pm1.
+$$
+
+注册只合并 $[i],[j],[k]$，所以得到十个体点：过去尖端质量 $1/12$，未来尖端 $C$ 质量 $1/4$，八个普通八分区点各为 $1/12$。可精确保留的代数是在 $\rho(C_0),\rho(C_+),\rho(C_-)$ 上分别为常量的函数；三类质量均为 $1/3$。它由实际坐标多项式读数生成：令 $b=(\sqrt3-1)/(4\sqrt3)$，则
+
+$$
+\chi(U,W)=\frac{W_1W_2W_3}{b^3},\qquad
+\mathcal A_H=\operatorname{span}_{\mathbb C}\{1,\chi,\chi^2\}\cong\mathbb C^3.
+$$
+
+因为普通八分区点有 $W_j=b\epsilon_j$，$\chi$ 在三类上依次为 $0,+1,-1$。因此这个非平凡代数确实由注册体坐标读取，精确保留会将两个尖端视为同一类，并合并每组四个同符号积八分区点。
+
+在 $O_R$ 上，三个四射线类为 $D_j=\{[1+e_j],[1-e_j],[e_k+e_l],[e_k-e_l]\}$，其中 $\{j,k,l\}=\{1,2,3\}$。六个普通点 $\rho[1\pm e_j]$ 位于腰部，质量各为 $1/12$；六条纯虚射线都注册为质量 $1/2$ 的未来尖端 $C$，故共有七个体点。每个 $D_j$ 都含两条到达 $C$ 的射线，因此类常值函数若还是体读数，三个类值必须相同。最大精确保留代数因而是 $\mathcal A_R=\mathbb C1$。这里使用完整原生轨道；[五态平面例子](#ou-boundary-outer-top-five-state)另行要求中间状态留在所选平面，具有不同的核与概率。
+
 <a id="ou-boundary-body-reflection-dependencies"></a>
 
 **塌缩尖端后仍可读取的变化与时长失配。** `ARGUED` 以下使用整个虚部空间

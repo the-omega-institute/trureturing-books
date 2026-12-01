@@ -52,6 +52,48 @@ $$
 
 允许次序依赖角度时，同一轨道律可以对应相距很远的正序概率。令 $f$ 为直达制备在坐标 $t=\arccos y$ 上的密度，记 $f^R(t)=f(\pi-t)$，以 $g$ 表示观测密度。若 $g+g^R=f+f^R$，可实现的正序先验恰是 $[\operatorname{TV}(g,f^R),\,1-\operatorname{TV}(g,f)]$。写出分给正序的质量密度 $h$，就可将其夹在 $(g-f^R)_+$ 与 $\min(f,g)$ 之间，两个端值都满足 $g=h+f^R-h^R$。在实际正零点律上，独立公平选序产生的精确报告也可由约 $0.01029687$ 到 $0.98970313$ 之间的任一正序先验实现。[正序先验的精确可辨区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321677558)
 
+## 第二拍能揭示首拍分子的哪些信息？ {#ou-native-hidden-lift-laws}
+
+`MODEL / ARGUED` 沿用[整数右指令与六素数观测律](appendix-a-rational-orthogonal-gates.md#ou-six-prime-instruction-depth)。首拍分子能否执行，由它对于该拍分母的剩余类决定。超过当前分母所需的随机数位会影响实际后继。取 $P=(6,3,2,1)$、$Q=(6,3,2,-1)$，依次使用分母五和二。首拍分子的四个坐标独立均匀取自 $0,1,2,3,4$，次拍四个坐标独立均匀取自 $0,1$。在一万条等可能路径中，两步都成功的路径分别有 224 和 208 条。首拍改取中心代表 $-2,-1,0,1,2$，计数变为 176 和 240 条，差值改变符号。若首拍每个坐标都扩至 $0,\ldots,9$，两态的两步成功概率同为 $1/50$。这三套首拍取样所得模五分布完全相同。一般地，对任意两个非零的整数四元数初态，若每步都按剩余分母之积独立均匀取样，则两个初态在任意正整数分母的每个有限序列上，直到首次失败为止观测到的成功与失败记录同分布，当且仅当其平方范数和各自的坐标最大公因数都相同。[整数代表反例与完整分类证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324305732) · [两拍计数](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/hidden-chain-lifts.py)
+
+## 哪些有理分割具有相同的反序执行阈值？ {#ou-native-primitive-height}
+
+`MODEL / ARGUED` 总半角为 $\pi/4$ 时，取首段斜率 $n/m$，其中 $0<n<m$，且 $m,n$ 互素。令 $g=\gcd(m+n,m-n)$。使反序端点也能撤销正序第二段的最小正整数倍为 $d=(m^2+n^2)/g$，两个原始端点的平方范数都为 $2d^2$。对任意 $d>1$，若其素因子都模四余一，恰有 $2^{\omega(d)}$ 个首段斜率具有这一高度，否则个数为零。这里 $\omega(d)$ 是不同素因子的个数。高斯整数分解在每对共轭素因子中选取一个，交换互补角段会交换原始斜率的两类奇偶性。[执行阈值与高度重数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324281953)
+
+取六素数门址，将隐藏分子按剩余分母之积均匀抽取。在这条弧上，全部停止指令记录的观测律只辨别 $v_5(d)$ 和 $v_{13}(d)$。两赋值的任意给定组合在每个开角窗内都稠密，且高度无上界。给高度至多 $H$ 的每个原始斜率一票，斜率总数渐近于 $H/\pi$，角度趋于均匀分布。两个可见赋值在极限中彼此独立，并与角度独立。在每个固定的开角窗内，两个赋值均为零的斜率占比趋于 $4/7$。高度上限为十万时，首段斜率至多 $1/2$ 的 18,797 个样本中有 10,741 个属于此类，斜率大于 $1/2$ 的 13,041 个样本中有 7,451 个属于此类。[角度计数律与原始剩余类密度](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324281953) · [高度重数](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/critical-height-fibers.py) · [角窗计数](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/critical-height-statistics.py)
+
+## 哪些 ζ 零点进入执行阈值计数与角度测量？ {#ou-native-height-zeta}
+
+`MODEL / ARGUED` 每个原始内点首段斜率在其反序执行阈值 $d$ 处计一票，在 $d=1$ 处另加一个形式常数项。高度在高斯整数中的分解给出 Dirichlet 级数
+
+$$F(s)=\prod_{p\equiv1\ (4)}\frac{1+p^{-s}}{1-p^{-s}}
+=\frac{\zeta(s)L(s,\chi_{-4})}{(1+2^{-s})\zeta(2s)}.$$
+
+其在一处的留数为 $1/\pi$。本书钉住了 Lean 定理 `riemannHypothesis` 和 `LFunction_eq_zero_re`。由这两条定理，每个非平凡 ζ 零点 $\rho$ 对应的 $s=\rho/2$ 处分子的两个因子都非零。每个这样的点都是同重数的极点。限定到某个六素数观测等价类，相当于固定 $v_5(d)$ 和 $v_{13}(d)$，给含形式常数项的级数 $F$ 乘上两个在 $\operatorname{Re}s>0$ 无零点的局部因子。计算实际内点时，恰在 $(0,0)$ 类须从乘积减去形式项 $1$。由完整类内计数得到的延拓保留全部这些极点。有限直方图给出的是整的 Dirichlet 多项式。
+
+`CERT` 首个半零点的留数区间给出下式的数值界。令 $A(H)$ 为 $d\le H$ 的内点首段斜率数，仅用第一个半零点就得到
+
+$$\limsup_{H\to\infty}\frac{|A(H)-H/\pi|}{H^{1/4}}>0.12418987072.$$
+
+[极点重数、冻结输入及留数区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324414585) · [首个留数](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/critical-height-zeta.py) · [Lean 定理](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/D5/S3/Zeros/GRH.lean#L18) · [量词](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/D5/S3/Zeros/GRH/Statements.lean#L17) · [书仓锁定记录](https://github.com/the-omega-institute/trureturing-books/blob/c4f522f58fd9ae02cc5f09c52de82b923bfab24b/trureturing.lock.json)
+
+`ARGUED` 取前六对零点组成非负余弦乘积，可对不带角权的计数分别给出正向与负向的偏差界。`CERT` 令 $E(H)=A(H)-H/\pi$，则 $E(H)/H^{1/4}$ 的上极限至少为 $0.36611966299$，下极限至多为 $-0.36611966299$。区间计算逐一排除了相差一个符号视为同一频率的全部 358 个混合频率上的共振。 [六频率证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324503263) · [带符号频率核验](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/six-height-oscillations.py)
+
+测量角度的 $\cos(8\theta)$ 时，分子变为高斯 Hecke 特征 $(z/|z|)^8$ 的 $L$ 函数。`CERT` 调和 theta 计算核准它在前六个 ζ 半零点处非零。令 $W(H)$ 为对所有高度至多 $H$ 的原始内点斜率求和所得的 $\cos(8\arctan(n/m))$ 总量。则 $\limsup_{H\to\infty} W(H)/H^{1/4}\ge 0.26244541460$，且 $\liminf_{H\to\infty} W(H)/H^{1/4}\le-0.26244541460$。`OPEN` 对这一角度测量，其余半零点处是否发生抵消仍待判定。
+
+`ARGUED` 固定原始有理角 $v$、方向一侧及在 5、13 处任意给定的一对非负赋值。在该侧取具有这对赋值且满足 $d(w)\le H$ 的其他斜率 $w$。保持上述选择固定并令 $H\to\infty$，最小角距 $\Delta_H$ 满足 $\sin\Delta_H\sim1/\sqrt{2d(v)H}$。因此局部间距可恢复原角所对应的反序执行阈值。[高斯 theta、六个核验频率与极小弧间距](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324429311) · [高斯角谐波](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/height-angle-theta.py)
+
+## 计入射线的每个正向整数代表后会怎样？ {#ou-native-ray-dilation-spectrum}
+
+`MODEL / ARGUED` 固定正序时，原始端点 $P$ 的坐标最大公因数为一，其正向整数代表恰为 $X=\ell P$，$\ell=1,2,\ldots$。它们的径向高度 $h(X)=\sqrt{N(X)/2}$ 等于 $\ell d(P)$。固定撤销指令在反序状态 $\ell Q$ 上还需放大 $d(P)/\gcd(d(P),\ell)$ 倍才首次可行，在 $\ell P$ 上已经可行。同一个径向高度 493 既可由原始阈值 17 放大 29 倍产生，也可由原始阈值 29 放大 17 倍产生。两态还具有同一六素数停止指令观测律。
+
+固定 $v_5(d),v_{13}(d)$，用 $A(s)$ 计数实际原始内点的高度，排除高度一处的形式项，再按径向高度计数这些射线的全体正整数代表。直接枚举即得后一个级数在 $\operatorname{Re}s>1$ 等于 $\zeta(s)A(s)$。若在六个门址素数处进一步指定 $k_p=v_p(\ell)$，所得状态类的级数与原始级数之比为
+
+$$\frac{C_{\mathbf k}(s)}{A(s)}=L^{-s}\zeta(s)\prod_{p\mid30030}(1-p^{-s}),\qquad L=\prod_{p\mid30030}p^{k_p}.$$
+
+此处取由 $\operatorname{Re}s>1$ 延拓所得的亚纯函数商，零点出现在 $\rho$ 本身。其延拓在 $0<\operatorname{Re}s<1$ 内的零点恰为全部非平凡 ζ 零点，且重数相同。这个枚举恒等式独立于对零点位置的判定。若最小原始高度为 $d_0$，截至 $H$ 的两份精确重数直方图所能恢复的共同放大系数范围恰到 $\lfloor H/d_0\rfloor$。[两个计数之商、个体反例与有限反演边界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324933632)
+
+
 ## 有限素数幂和能分辨小弧上的次序差吗？ {#ou-small-arc-prime-calibration}
 
 `ARGUED / CERT` [正交双段与直达单弧](#ou-small-arc-order-comparison)的二次系数也能从素数端给出区间。由 [@thm-ou-ch03-imported-rh]，非平凡零点满足 $\Re\rho=1/2$。设 $H(z)=\sum_{\gamma>0}(\gamma^2+z)^{-1}$，按重数计。则 $A^2=1/H(0)$，二次系数为 $C=\sum_{n\ge1}H(A^2/(4n^2))/(2\pi^2 n^2H(0))$。将 $\xi$ 的零点配对写成乘积，得到 $z>0$ 时的恒等式 $H(z)=(\xi'/\xi)(1/2+\sqrt z)/(2\sqrt z)$。由此可以在欧拉乘积绝对收敛的半平面内取值，复算同一系数。
@@ -73,3 +115,21 @@ $$
 对指定的零点逆平方加权律，四次伯努利多项式 $m^2-1/30$ 的傅里叶余弦系数为 $-3/(\pi^4 n^4)$。记 $k=\pi A/\gamma$，则折叠钟给 $\cos(2\pi nt)$ 的条件均值为 $k^2/(k^2+4\pi^2 n^2)$。将一减去该分式后对频率取平均，得到 $\mathbb E[m^2]=3\sum_{n\ge1}H(A^2/(4n^2))/(\pi^4 n^4 H(0))$。上述有限素数幂计算给出 $-0.03307019642<D_4<-0.03307019625$。[素数幂区间与有理恒等式](https://github.com/the-omega-institute/trureturing-experiments/blob/4eb9dacd0a6cd77889e96440fc2716927784996f/experiments/ch39-omega-research/replay/native-axis-order/prime-small-arc-quartic.py)
 
 另取原生参考 $U'=(1-i-j+k)/2$，其命中概率差为 $\Delta_{U'}=(w-\sin L)z/2$。两种读数都用同一分割比律比较直达与公平双序。因为 $w-z=\cos L$，逐点有 $\Delta_U+\Delta_{U'}-\cot L\,(\Delta_U-\Delta_{U'})=z^2$。将这一组合的均值除以 $L^4$，对 $\mathbb E[m^2]$ 的向下偏差至多为 $L^2/48$。事实上，由两腿范围上的 $0\le x-\sin x\le x^3/6$ 可得 $0\le m-z/L^2\le m(1-2m)L^2/6$。两种概率差相减时的绝对测量误差，在该组合中的系数为 $|\cot L|$。[推导与读出协议](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7322853739)
+
+## 扫描弧长，一个参考能读出多少分割信息？ {#ou-pure-axis-angle-scan}
+
+`MODEL / ARGUED` 固定两条腿的轴，把仪器标定到单位四元数 $k$。每次重新制备端点，只测一次命中。各角长 $L$ 共用同一分割比分布，两种先后次序给出相同的总体命中率 $F(L)=\mathbb E[\sin^2(Lt)\sin^2(L(1-t))]$。若在任意开的小弧区间精确知道这条曲线，就能恢复两腿的无序分割，即 $v=|2t-1|$ 的完整分布。交换两腿 $t\leftrightarrow1-t$ 保持每次试验的命中概率。
+
+写 $\phi(u)=\mathbb E\cos(uv)$。由积化和差，
+
+$$
+8F(L)=1+\phi(2L)-4\cos L\,\phi(L)+2\cos^2 L.
+$$
+
+由于 $0\le v\le1$，该式给出 $F$ 的整函数延拓。在 $L=n\pi$ 处，令 $b_n=(-1)^n\phi(n\pi)=\mathbb E\cos(2\pi nt)$，则 $4b_n=3-8F(n\pi)+b_{2n}$。迭代 $J$ 次后，余项 $b_{2^Jn}/4^J$ 的绝对值至多 $4^{-J}$。这给出 $\cos(\pi v)$ 的全部切比雪夫矩，从而确定 $v$ 的分布。这里使用了精确曲线在实测区间外的延拓。对于上文的折叠指数钟，给定 $x=A/\gamma$ 时，第 $n$ 个余弦均值为 $x^2/(x^2+4n^2)$。当 $x$ 有界时，所有 $b_n$ 给出 $G(y)=\mathbb E[yx^2/(1+yx^2)]$ 在 $y=1/(4n^2)$ 的值，由零点附近的解析性确定 $x^2$ 的各阶矩。在逆平方正零点钟下，$x$ 处的原子质量是 $m_\gamma x^2$，所以能恢复归一化高度与重数。求绝对高度还需给定尺度 $A$。
+
+上节的双参考方案从固定角长的路线差读出同一个 $z^2$。正序端点对 $U=(1+i+j+k)/2$ 的命中概率为 $[\cos(Lv)+\sin L]^2/4$。将其总体曲线 $P$ 精确延拓后，由 $P(L)-P(-L)=\sin L\,\phi(L)$ 也能恢复 $\phi(L)$。对两种先后次序，标定到 $k$ 的参考的条件命中概率都是四元数第四坐标的平方 $z^2$。严格 Omega 见证核验有理端点的整数代表对 $U$ 的读数。连续角长的反演和稳定性界由本节的解析推导给出。 [双参考恒等式](#ou-small-arc-quartic-readout) · [整数见证](https://github.com/the-omega-institute/trureturing-experiments/blob/d776b7915096c6f738874be8458721933c4aeca5/experiments/ch39-omega-research/replay/native-axis-order/OmegaAxisRayReadout.lean)
+
+**要多精确才能区分两个分割律？** 取 $v=j/N$，分别以公平二项分布 $\operatorname{Bin}(N,1/2)$ 在偶数和奇数条件下抽取 $j$。若以 $|v-v'|$ 衡量距离，两个分布的运输距离 $W_1$ 为 $1/N$。这是因为在 $0\le j<N$ 时，截至第 $j$ 格的累积概率差为 $(-1)^j\binom{N-1}{j}/2^{N-1}$，其绝对值在各格上的积分恰为 $1/N$。两个特征函数之差为 $2^{1-N}(1-e^{iu/N})^N$。将其实部代入上式，在 $0\le L\le\ell\le\pi/2$ 上，命中率之差不超过 $(1/4+2^{-N})(\ell/N)^N$。例如 $N=16$ 时，两种分割相距 $1/16$，而整个可测角长范围内的命中率差小于 $2\times10^{-17}$。对任意分割律，上界比 $N$ 的每个负幂都衰减得快，因此不存在以该区间内 $F$ 的最大误差控制 $W_1$ 的统一正 Hölder 指数。
+
+若允许给实际正零点重新配权，固定钟速 $A$，以 $|x-x'|$ 为运输成本，频率比律之间的运输距离也无法由同一区间内 $F$ 的最大误差按任何统一的正 Hölder 指数控制。为看出这一点，选 $N+2$ 个真实高度，对每个写出条件矩 $1,\mathbb E[v^2\mid x],\ldots,\mathbb E[v^{2N}\mid x]$。矩阵有非零核向量，其正负部归一化成支撑不交的两组概率。余弦的泰勒余项使它们的命中率差在整个区间至多为 $[(2\ell)^{2N+2}+4\ell^{2N+2}]/[4(2N+2)!]$。由黎曼–冯·曼戈尔特计数的 $O(\log T)$ 余项，固定充分大的 $D$，每个充分高的 $(T,T+D]$ 都有零点。可在 $(3Dj,3Dj+D]$ 中各取一个，$j=N,\ldots,2N+1$。所选高度为 $O(N)$，间距至少 $2D$，所以两组频率比之间的 $W_1$ 至少为 $c_A/N^2$。阶乘上界的任意固定正幂都比它衰减更快。这里比较的是可重配的频率概率。书中的完整逆平方钟对所有正零点指定权重。 [弧长扫描反演与精度界的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324551132)

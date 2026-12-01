@@ -43,6 +43,91 @@ The one-instruction obstruction persists on this carrier. The full $G$ orbit of 
 
 For the two-instruction model the reconstructed space is the closure of the range of $P$ in the weighted direct sum. Diagonalize on each finite orbit and retain the eigenvectors of $P^2$ with eigenvalues $\lambda>0$. For any fixed block duration $a$, define energy $-a^{-1}\log\lambda$ on these modes. The domain consists of vectors whose energy-weighted coefficients are square summable. This densely defined diagonal Hamiltonian is self-adjoint and nonnegative, and multiplication by the unit phases $e^{it\log\lambda/a}$ gives its real-time unitary group, even if the nonzero eigenvalues accumulate at zero. The construction also restricts to any nonempty union of full native orbits, with the same height prescription after normalization. To identify the original chosen meridians of $\mathcal B_\Omega$ with these paths requires a map preserving their domain and connections, and a derivation of the physical duration and weight. The height exponent six is a specified measure choice in this existence result.
 
+<a id="ou-native-body-support-retention-detail"></a>
+
+**Which actual body information survives on the positive support?** `ARGUED` On the [two complete constant-duration exception components](appendix-a-actual-body-transport.md#ou-native-exception-body-algebras), the maximal isometrically reconstructable body-reading algebras are the Hurwitz three-class algebra $\mathcal A_H\cong\mathbb C^3$ and the constants $\mathcal A_R=\mathbb C1$ on the second real component. The mechanism intersects the support of the positive-support logarithm above with the actual registration fibers. Positive two-instruction transfer alone does not preserve all equal-time information. The [shared-clock zero-spectral-atom criterion](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7281924890) gives the general mechanism; the following finite argument supplies the complete application and exact loss.
+
+Fix one complete component $O$, retaining its twenty-four signed unit states, all 64 addresses and multiplicities, strict signed guard, finite strictly positive weights and original persistent-mark preparation. Body readings are antipodal-even, so compute on the twelve rays with the original component probability $\pi(x)=1/12$ and inner product $\langle f,g\rangle_\pi=\frac1{12}\sum_{x\in O}\bar f(x)g(x)$. Let $P$ be this projective transfer, $T=P^2$, and $\mathcal B=\{f\circ\rho:f:\rho(O)\to\mathbb C\}$ the space of all body pullbacks. Use the same symbol for a reading and its pullback. The original duration is constantly $\ell=\log2$. For any finite effective mark $z=\kappa\lambda$, every legal weight shares the positive factor $w(1/2)e^{-z\ell}$, which cancels from each row; the entire original persistent-mark mixture therefore has the same kernel on these components, also at $z=0$. The original stationary source-holding ray process $X(t)$ advances two $P$ transitions at spacing $a=2\ell$, also at a stationary random phase. Put $Y(t)=\rho(X(t))$.
+
+The exact retention contract asks, for a unital conjugation-closed subalgebra $\mathcal A\subseteq\mathcal B$, for a linear isometry $J$ into a Hilbert space $\mathscr H$ and a strongly continuous semigroup $S(t)$, $t\ge0$, of positive self-adjoint contractions with $S(0)=I$, such that every $f,g\in\mathcal A$ and $n\in\mathbb Z$ satisfy
+
+$$
+\langle Jf,S(|n|a)Jg\rangle_{\mathscr H}
+=\mathbb E[\overline{f(Y(0))}g(Y(na))]
+=\langle f,T^{|n|}g\rangle_\pi.
+$$
+
+The case $n=0$ preserves the original equal-time inner product; stationary reversibility supplies the same formula for negative sampled lags. This is a two-time reconstruction contract. An autonomous Markov factor for the observed process and identification of its unsampled paths are separate requirements.
+
+**The three-class transfer from literal addresses.** At the Hurwitz input $1$, every legal successor $h=(1+\epsilon_1i+\epsilon_2j+\epsilon_3k)/2$ has overlap $1/2$. For right factor $B=(1+\beta_1i+\beta_2j+\beta_3k)/2$, the left factor must be $A=hB$. The condition $\operatorname{Re}A=1/2$ is $\sum_j\epsilon_j\beta_j=-1$, with exactly three sign-triple solutions; each resulting $A$ is a literal half-unit factor. Left multiplication by any Hurwitz unit conjugates and permutes the left-factor alphabet, transporting these counts to every state. The three cosets of $H/Q_8$ are exactly $C_0,C_+,C_-$, and the eight legal increments reach each ray of the other two classes. Every different-class successor therefore has three addresses and probability $3/24=1/8$, with no within-class transition.
+
+The signed unit lifts of the second real orbit are $rH$, where $r=(1+i)/\sqrt2$. Conjugation by $r$ is a signed coordinate-axis permutation and preserves the Hurwitz factors and alphabet. Left multiplication by $r$ therefore transports the same address counts and overlaps to this orbit. Direct multiplication sends the three classes to $D_1,D_2,D_3$, the three complementary coordinate-support matchings, each with four rays. This comparison does not adjoin $r$ as a native gate. Both components consequently have the same complete-tripartite transfer. Let $\mathcal Q$ be the orthogonal projection averaging within each four-ray class and $\Pi$ the mean over all twelve rays. Then
+
+$$
+P=\frac{3\Pi-\mathcal Q}{2},\qquad
+T=\frac{3\Pi+\mathcal Q}{4}
+=\Pi+\frac14(\mathcal Q-\Pi),\qquad
+\operatorname{ran}T=\operatorname{ran}\mathcal Q.
+$$
+
+Here $P$ has eigenvalues $1,-1/2,0$ with multiplicities $1,2,9$. This is the antipodal-even twelve-ray spectrum, rather than the spectrum of the complete twenty-four-state signed operator. All original signed paths and address multiplicities remain in the process.
+
+**Necessity and sufficiency for isometric retention.** For $R=S(a)$ in the contract, $Rv=0$ implies $\|S(a/2)v\|^2=\langle v,Rv\rangle=0$. Repeated halving and strong continuity give $v=0$, so $R$ is injective. Take the real polynomial $h(t)=(t-1)(t-1/4)$. The displayed transfer satisfies $Th(T)=0$ and $h(T)=(I-\mathcal Q)/4$. The sampling contract supplies all nonnegative integer moments, so for every $v=Jf$,
+
+$$
+\|Rh(R)v\|^2=\|Th(T)f\|_\pi^2=0,\qquad
+\|h(R)v\|^2=\|h(T)f\|_\pi^2
+=\frac1{16}\|(I-\mathcal Q)f\|_\pi^2.
+$$
+
+These identities follow by expanding the squares of the real polynomials. Injectivity first forces $h(R)v=0$ and then $(I-\mathcal Q)f=0$. Enlarging the target Hilbert space therefore cannot retain a body reading with a zero-mode component. Conversely, on $\operatorname{ran}\mathcal Q$ the positive-support logarithm in the original inner product gives
+
+$$
+S(t)=\Pi+e^{-t}(I-\Pi),\qquad
+\mathsf H=I-\Pi,\qquad e^{-a}=1/4.
+$$
+
+With $J$ the inclusion, this satisfies the entire contract. Exact retention is thus equivalent to $\mathcal A\subseteq\mathcal B\cap\operatorname{ran}\mathcal Q$. Hurwitz registration fibers lie within the classes, so this intersection is the three-class function algebra. On the second real component the future-tip fiber meets all three classes, so the intersection is exactly the constants. This proves both maximality statements. The Hurwitz retained energies in raw-clock units are $0,1,1$; on constants $S(t)=I$.
+
+**Exact loss of the equal-time Gram matrix.** Orthogonal support projection, before applying the logarithm, deletes exactly
+
+$$
+\begin{aligned}
+L(f,g)&=\langle f,g\rangle_\pi-\langle\mathcal Qf,\mathcal Qg\rangle_\pi
+=\langle(I-\mathcal Q)f,(I-\mathcal Q)g\rangle_\pi,\\
+D(f)&=L(f,f)=\frac1{12}\sum_{E}\sum_{x\in E}|f(x)-m_E|^2,
+\qquad m_E=\frac14\sum_{x\in E}f(x).
+\end{aligned}
+$$
+
+Here $E$ ranges over the three classes of the selected component. Every positive sampled lag has $\langle f,T^ng\rangle=\langle\mathcal Qf,T^n\mathcal Qg\rangle$, $n\ge1$, whereas the difference at $n=0$ is exactly $L(f,g)$. For any finite list of readings the loss Gram matrix $[L(f_i,f_j)]$ is positive semidefinite and vanishes exactly when every $f_i$ is class constant. On the second real component $\mathcal Qf$ need not itself be a body reading: it can distinguish hidden representatives of the same future tip. Isometric retention holds on the intersection computed above.
+
+On the Hurwitz body let $p,c$ be the past- and future-tip values, $b_\epsilon$ the octant values, and $m_\sigma=\frac14\sum_{\epsilon_1\epsilon_2\epsilon_3=\sigma}b_\epsilon$. Since the four ray values in $C_0$ are $p,c,c,c$, the exact loss is
+
+$$
+D_H(f)=\frac{|p-c|^2}{16}
++\frac1{12}\sum_{\sigma=\pm1}\sum_{\epsilon_1\epsilon_2\epsilon_3=\sigma}|b_\epsilon-m_\sigma|^2.
+$$
+
+Thus the ten-dimensional body space has seven independent lost directions. Zero loss requires exactly $p=c$ and equality of the four values in each sign-product group, or $f\in\mathcal A_H$.
+
+On the second real body put $c=f(C)$, $x_{j,\pm}=f(\rho[1\pm e_j])$, $u_j=(x_{j,+}+x_{j,-})/2$, $d_j=(x_{j,+}-x_{j,-})/2$, and $\bar u=\frac13\sum_j u_j$, and write $\operatorname{Var}_\pi(f)=\|f-\Pi f\|_\pi^2$. The class mean is $m_j=(u_j+c)/2$. Substituting each class's four values gives
+
+$$
+\begin{aligned}
+D_R(f)&=\frac1{12}\sum_j|u_j-c|^2+\frac16\sum_j|d_j|^2,\\
+\operatorname{Var}_\pi(f)&=\frac16\sum_j|u_j-\bar u|^2+\frac16\sum_j|d_j|^2+\frac14|\bar u-c|^2,\\
+D_R(f)-\tfrac12\operatorname{Var}_\pi(f)&=\frac18|\bar u-c|^2+\frac1{12}\sum_j|d_j|^2,\\
+\operatorname{Var}_\pi(f)-D_R(f)&=\frac1{12}\sum_j|u_j-\bar u|^2.
+\end{aligned}
+$$
+
+Hence $\operatorname{Var}_\pi(f)/2\le D_R(f)\le\operatorname{Var}_\pi(f)$. Lower equality holds exactly when each ordinary pair has equal values and $\bar u=c$; upper equality holds exactly when the three pair means agree. Zero loss occurs exactly for constants. Within the seven-dimensional body space, $u_j=-c$ with arbitrary $d_j$ describes four completely zero-transfer directions. The further two-dimensional centered space $c=0,d_j=0,\sum_j u_j=0$ retains exactly half its squared norm under support projection. The loss form thus has rank six; the six nonconstant body directions are not all transfer zero modes.
+
+Both components have the same actual coordinate witness: the [continuous body reading](appendix-a-actual-body-transport.md#ou-boundary-body-reflection-dependencies) $k=(1+|W|-U)^2=q_0^2/\|q\|^2$. On Hurwitz its values are $1,0,0,0$ on the axial class and constantly $1/4$ on the half-unit classes. On the second real component each class has values $1/2,1/2,0,0$. Both therefore satisfy $\mathcal Qk=1/4$, $\|k-1/4\|_\pi^2=1/16$, and $P(k-1/4)=0$. This $1/16$ of equal-time information disappears at every positive sampled lag, excluding isometric reconstruction of either full body algebra.
+
+Further even blocking retains the same zero modes. A nonzero centered retained Hurwitz reading $g$, with $\Pi g=0$, has original correlation $-\|g\|^2/2$ at raw time $\ell$, whereas $S(\ell)$ gives $+\|g\|^2/2$. The semigroup therefore interpolates precisely the stipulated even-epoch correlations; it does not identify the source-holding native path between samples with that semigroup. These are written deductions on the original `MODEL`. Classical RH remains the proved frozen input [@thm-ou-ch03-imported-rh], and a complete intertwiner between the original process and actual-body dynamics still requires a separate construction.
+
 <a id="ou-native-endpoint-continuous-limit-detail"></a>
 
 **Continuous limits of finite endpoint ranges.** `ARGUED` A static observation of a native endpoint path
