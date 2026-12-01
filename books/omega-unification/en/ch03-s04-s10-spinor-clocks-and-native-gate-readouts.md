@@ -112,6 +112,36 @@ $$
 
 Random signs do not change the ray. Native bilateral transport acts by orthogonal conjugation on $\rho$ and preserves $t$. The mean table still need not determine the full law: the uniform laws on the four axial rays and on the eight octant rays both give $\rho=I_4/4$. With the other two inputs fixed at $1$, their three-input product laws remain different.
 
+**One unsigned Hopf axis setting completes the native law.** `ARGUED` Restrict $q$ to the twelve projective Hurwitz rays with the same law across all probes. On the imaginary basis $(e_0,e_1,e_2)=(i,j,k)$ in this passage, write $O_{r,s}e_i=s_i e_{i+r}$ for $r\in\mathbb Z/3\mathbb Z$, $s\in\{\pm1\}^3$ and $\prod_i s_i=1$. Let $\pi_{r,s}$ be its probability, $c_r=\sum_s\pi_{r,s}$ its cyclic class mass and $M=\mathbb E O_q$. Write $u_{r,s}=(m_{r,s}-B)/G$ for the normalized RH mean at the corresponding reference. The existing rotation trace identity gives
+
+$$
+4u_{r,s}-1=\langle O_{r,s},M\rangle_{\rm F}
+=\sum_i s_iM_{i+r,i},\qquad
+M=\sum_{r,s}u_{r,s}O_{r,s}.
+$$
+
+The inverse follows from $\sum_s s_i=0$, $\sum_s s_i s_j=4\delta_{ij}$ and the disjoint cyclic supports. The four normalized means in each of [D.6's three orthonormal bases](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-sharp-native-reference-budget) still sum to $1$ under mixing. Thus three exact means per basis complete the table, so nine settings suffice to recover the mixed mean $M$.
+
+`MODEL` Assume in addition that an instrument reports the unsigned Hopf line $\mathbb R(qi\bar q)=\mathbb R(O_qe_0)$ in the registered frame on fresh repeatable samples with the same law. The report $\mathbb R e_r$ labels exactly class $r$, with population probability $c_r$. This is one three-category setting, with population probabilities obtained over repeated trials. `ARGUED` For fixed $r$, one has $M_{i+r,i}=\sum_t\pi_{r,t}t_i$ and $\sum_i s_it_i=4\mathbf1_{s=t}-1$. Hence [D.13's four-character inversion](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-triplet-transfer) gives
+
+$$
+\pi_{r,s}=\frac{c_r+\sum_i s_iM_{i+r,i}}4
+=u_{r,s}-\frac{1-c_r}4.
+$$
+
+The two category indicator means $c_0,c_1$ suffice, since $c_2=1-c_0-c_1$. They are the minimum number of additional scalar linear expectations for recovery of every law. Indeed, the inverse shows that a law difference $h$ of total mass zero satisfies $M(h)=0$ exactly when $h_{r,s}=a_r/4$ with $\sum_r a_r=0$, giving a two-dimensional kernel. Any one further linear expectation leaves a nonzero kernel direction. Sufficiently small opposite perturbations along it at the uniform interior give distinct probability laws with the same mean table and extra expectation. Adaptive selection based on the prior mean table still fixes the same setting for that table.
+
+For mutually independent native inputs $X,Y,Z$, one has $O_{XY^{-1}Z}=O_XO_Y^{\mathsf T}O_Z$, and the cyclic class label satisfies $r(xy^{-1}z)=r(x)-r(y)+r(z)$. Independence factors the matrix expectation and the class probabilities, giving the three-input composition on complete statistics
+
+$$
+(M_{XY^{-1}Z},c_{XY^{-1}Z})
+=\bigl(M_XM_Y^{\mathsf T}M_Z,\ c_X*\check c_Y*c_Z\bigr),\qquad
+(a*b)_r=\sum_{t\in\mathbb Z/3\mathbb Z}a_t b_{r-t},\quad
+\check c_r=c_{-r}.
+$$
+
+Applying the inverse above recovers the full output law.
+
 This real random-ray carrier cannot be replaced by arbitrary CPTP processes. The qubit reset channel $\mathcal E(\sigma)=\lvert0\rangle\langle0\rvert\operatorname{tr}\sigma$ has normalized Choi state $\lvert0\rangle\langle0\rvert\otimes I_2/2$ and purity $1/2$. The completely depolarizing channel has Choi state $I_4/4$ and purity $1/4$. Every unitary Choi vector has both marginals $I_2/2$, so both channels have acceptance $1/4$ against every unitary Choi projector. The twelve-reference inverse returns $I_4/4$ for both and cannot measure arbitrary process purity. For the classical unitary mixtures here, the Choi matrix in the $J(e_a)$ basis is exactly the real matrix $\rho$, which is why the purity formula applies.
 
 **Independent means still compose.** `ARGUED` Take quaternion coordinate basis $e_0=1,e_1=i,e_2=j,e_3=k$, let $L_a$ be the real matrix of left multiplication by $e_a$, and set $C=\operatorname{diag}(1,-1,-1,-1)$. For second moments $R,S$ realizable by random rays define

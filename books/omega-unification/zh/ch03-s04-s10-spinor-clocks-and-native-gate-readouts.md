@@ -112,6 +112,36 @@ $$
 
 随机符号不改变射线。原生双侧迁移以正交共轭作用于 $\rho$，故保持 $t$。均值表一般仍不确定完整律：四条轴向射线的均匀律与八条八分体射线的均匀律都有 $\rho=I_4/4$；另两输入固定为 $1$ 时，三输入乘积的完整律仍不同。
 
+**一个无向 Hopf 轴分类设置补全原生律。** `ARGUED` 将 $q$ 限于十二条射影 Hurwitz 射线，所有探针使用同一分布。在本段虚轴基 $(e_0,e_1,e_2)=(i,j,k)$ 上，写 $O_{r,s}e_i=s_i e_{i+r}$，其中 $r\in\mathbb Z/3\mathbb Z$、$s\in\{\pm1\}^3$、$\prod_i s_i=1$。记其概率为 $\pi_{r,s}$、循环类质量为 $c_r=\sum_s\pi_{r,s}$、$M=\mathbb E O_q$，并以 $u_{r,s}=(m_{r,s}-B)/G$ 表示对应参考的归一化 RH 均值。已有旋转迹恒等式给出
+
+$$
+4u_{r,s}-1=\langle O_{r,s},M\rangle_{\rm F}
+=\sum_i s_iM_{i+r,i},\qquad
+M=\sum_{r,s}u_{r,s}O_{r,s}.
+$$
+
+反演式来自 $\sum_s s_i=0$、$\sum_s s_i s_j=4\delta_{ij}$ 及三个循环支撑互不相交。[D.6 的三组正交基](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-sharp-native-reference-budget)中，每组四个归一化均值之和为 $1$，对混合律仍成立。因此每组精确读三个均值即可补齐全表，九个设置足以恢复混合均值 $M$。
+
+`MODEL` 另假设仪器能在已登记的坐标架中，对同律的新鲜可重复制备报告无向 Hopf 直线 $\mathbb R(qi\bar q)=\mathbb R(O_qe_0)$。报告为 $\mathbb R e_r$ 恰好标记循环类 $r$，类别总体概率就是 $c_r$。这是一个三分类设置，由重复试验取得总体概率。`ARGUED` 对固定 $r$，有 $M_{i+r,i}=\sum_t\pi_{r,t}t_i$，且 $\sum_i s_it_i=4\mathbf1_{s=t}-1$。于是 [D.13 的四字符反演](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-triplet-transfer)给出
+
+$$
+\pi_{r,s}=\frac{c_r+\sum_i s_iM_{i+r,i}}4
+=u_{r,s}-\frac{1-c_r}4.
+$$
+
+两个类别示性函数的总体均值 $c_0,c_1$ 已足够，因为 $c_2=1-c_0-c_1$。要恢复每一种律，额外标量线性期望的最少数量恰为两个。事实上，上式说明总质量为零的律差 $h$ 满足 $M(h)=0$，当且仅当 $h_{r,s}=a_r/4$ 且 $\sum_r a_r=0$，故不可见部分恰为二维。任一额外线性期望在此平面上仍有非零核方向。沿该方向在均匀内点作足够小的正负扰动，得到均值表和这一个额外期望相同的两个不同概率律。依据先前均值表自适应选择设置时，同一张表仍固定同一个设置。
+
+对相互独立的原生输入 $X,Y,Z$，有 $O_{XY^{-1}Z}=O_XO_Y^{\mathsf T}O_Z$，而循环类标签满足 $r(xy^{-1}z)=r(x)-r(y)+r(z)$。独立性分别分解矩阵期望与类别概率，得到完整统计量上的三输入复合
+
+$$
+(M_{XY^{-1}Z},c_{XY^{-1}Z})
+=\bigl(M_XM_Y^{\mathsf T}M_Z,\ c_X*\check c_Y*c_Z\bigr),\qquad
+(a*b)_r=\sum_{t\in\mathbb Z/3\mathbb Z}a_t b_{r-t},\quad
+\check c_r=c_{-r}.
+$$
+
+再用上式反演便恢复输出的完整律。
+
 这里的实随机射线载体不能换成任意 CPTP 过程。量子比特重置信道 $\mathcal E(\sigma)=\lvert0\rangle\langle0\rvert\operatorname{tr}\sigma$ 的归一化 Choi 态为 $\lvert0\rangle\langle0\rvert\otimes I_2/2$，纯度为 $1/2$；完全退极化信道的 Choi 态为 $I_4/4$，纯度为 $1/4$。每个酉 Choi 向量的两边边缘态都是 $I_2/2$，故这两个过程对全部酉 Choi 投影的接受率都为 $1/4$。十二参考反演对两者都返回 $I_4/4$，不能据此宣称测得任意过程的纯度。对本段经典酉混合，$J(e_a)$ 基中的 Choi 矩阵恰为实矩阵 $\rho$，上述纯度公式才适用。
 
 **独立均值仍可复合。** `ARGUED` 取四元数坐标基 $e_0=1,e_1=i,e_2=j,e_3=k$，令 $L_a$ 为左乘 $e_a$ 的实矩阵，$C=\operatorname{diag}(1,-1,-1,-1)$。对可由随机射线实现的二阶矩 $R,S$ 定义
