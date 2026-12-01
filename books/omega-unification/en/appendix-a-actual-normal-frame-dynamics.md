@@ -142,6 +142,30 @@ Both are positive semidefinite. Their exact features in the complexified Hilbert
 
 For the rational actual direct/folded right join with overlaps $24/25$, $23/41$, and $552/1025$, the clocks agree at $t=\log(1025/552)$. The relative tangent rotation has cosine $1559/1577$ and in dimension three the invariant trace reading is $1565/1577$. Hence the two real-time feature distance squares are determined by the Gram entry $K_{DF}=1565/1577$, giving $\|\Phi_D-\Phi_F\|^2=24/1577$. The Euclidean feature distance square is $L(2\kappa t)\,24/1577>0$. In the rotated plane the fixed unit probe separation is $6/\sqrt{1577}$. The scalar elapsed equivalence and path-dependent frame distinction therefore coexist in an explicitly positive spectral algebra.
 
+`ARGUED` **Self-calibration with separately unknown gains.** The same geometric witness also compares effective route delays without prior knowledge of either fixed detector amplitude. More generally, fix registered tangent isometries $T_1,T_2$ with calibrated geometric factor $r=\operatorname{tr}(T_1^*T_2)/d$ satisfying $0<r\le1$. The route clocks $t_i>0$ are known; positive clock gains $\kappa_i$ and detector amplitudes $a_i$ are separately unknown, with no equality assumed. Put $s_i=\kappa_i t_i$. The absolute marks $\Lambda_1,\Lambda_2$ have the same nondegenerate probability marginal $\mu$ on finite positive real numbers, with arbitrary coupling; here $L(u)=\int e^{-u\lambda}d\mu(\lambda)$. Specify instrument outputs $Z_i=a_i e^{-s_i\Lambda_i}T_i$, with $\kappa_i,a_i,T_i$ fixed across records and no added noise or offset. Use the uncentered population second-moment reading
+
+$$
+\rho=\frac{\mathbb E\operatorname{tr}(Z_1^*Z_2)/d}
+{\sqrt{\mathbb E\|Z_1\|_{\rm HS}^2\,\mathbb E\|Z_2\|_{\rm HS}^2}}
+=r\,\frac{\mathbb E e^{-s_1\Lambda_1-s_2\Lambda_2}}
+{\sqrt{L(2s_1)L(2s_2)}},
+\qquad \|M\|_{\rm HS}^2=\operatorname{tr}(M^*M)/d .
+$$
+
+Then exactly
+
+$$
+0<\rho\le r,\qquad
+\rho=r\quad\Longleftrightarrow\quad
+s_1=s_2\ \text{and}\ \Lambda_1=\Lambda_2\ \text{almost surely}.
+$$
+
+To prove this, the two positive exponential variables have finite nonzero second moments, so normalization cancels $a_1,a_2$ and Cauchy–Schwarz gives the bound. Equality holds exactly when $e^{-s_1\Lambda_1}=c e^{-s_2\Lambda_2}$ almost surely for some $c>0$. Taking logarithms gives $s_1\Lambda_1=s_2\Lambda_2-\log c$. Let $Q(p)$ be the common marginal quantile for $0<p<1$. Positive affine transformations preserve quantiles, so $s_1Q(p)=s_2Q(p)-\log c$ for every $p$. A nondegenerate finite mark has two different finite quantiles; subtracting yields $s_1=s_2$, then $c=1$ and $\Lambda_1=\Lambda_2$ almost surely. Substitution proves the converse. No first or second moment of the marks is required.
+
+For the rational direct/folded witness, insert $r=1565/1577$ and the common $t=\log(1025/552)>0$. Saturation at this one population reading certifies both $\kappa_D=\kappa_F$ and persistence of the absolute mark across routes. In general it certifies $\kappa_1t_1=\kappa_2t_2$, or relative gain $\kappa_1/\kappa_2=t_2/t_1$; the saturation value alone determines neither the common absolute gain nor the detector amplitudes. The witness transports remain different at saturation because $r<1$. This supplements [the equal scalar clock example in G.2](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram) with a normalized cross second moment of positive exponential outputs.
+
+The common nondegenerate marginal is essential to the equivalence. If both marks are the same constant $\lambda_0>0$, then $\rho=r$ for any positive $s_1,s_2$. Allowing different marginals also permits saturation with $s_1\ne s_2$ by setting $\Lambda_2=(s_1/s_2)\Lambda_1$. At $r=0$ the reading is always zero, hence its exclusion. This result concerns exact population readings and supplies no finite-sample or near-saturation error bound. The critical-line input is [the imported RH](lean:D5/S3/Zeros/GRH.riemannHypothesis): it makes the frequencies of the book's full zero occurrence law real; zero counting supplies normalization and nondegeneracy. The equivalence itself applies to any $\mu$ as above. Positive exponential response, fixed detector amplitudes, common marginals and registered transport are separate instrument assumptions, which RH does not imply; the test does not identify zero signs.
+
 These kernels also connect directly to the prime smoothing in the book. Let $P_v(s)$ be the Gaussian-variance-$v$ smoothing of the two-sided prime-power weights at $\pm\log n$, and subtract its pole and gamma contributions under the convention in the composable smoothing windows, obtaining the residual $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$. By the imported RH the frequencies are real. Since $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$, absolute summability of the Poisson law permits integration of this combined residual and gives
 
 $$
@@ -233,6 +257,18 @@ $$
 Put $v(g)=(1,\operatorname{vec}g)/2$, a real unit vector with $v(g)\cdot v(h)=s(g,h)$. Uniform geometric expansion expresses $D_\eta$ as $(1-\eta)\sum_{r\ge1}\eta^{r-1}\|\int v(g)^{\otimes r}\,d(\nu-\nu*\nu)(g)\|^2$. Therefore it is nonnegative, and zero forces equality of all coordinate polynomial moments. These polynomials separate points on the compact group, so Stone–Weierstrass gives equality of the two measures. The converse follows directly. With generating support the idempotent reset is full Haar by the preceding contractive projection proof. On the coherent signed unit-quaternion group the same argument uses $s=(1+g\cdot h)/2$ and $v(g)=(1,g)/\sqrt2$, retaining the central sign. The pair score is a full-population criterion. A finite number of polynomial moments alone cannot identify Haar idempotence, since a positive Haar density perturbation $1+\epsilon\chi_l$ at an unmeasured irreducible degree leaves the lower polynomial moments unchanged while its convolution multiplier is nonidempotent. The rational score tests all degrees through its convergent expansion.
 
 Together with the conditional two-time normal-elapsed mode test, these give exact observable conditions selecting the carried mark, isolated Haar refresh and marked rate within the stated actual body frame dynamics. The path's actual noncommuting tangent transport remains an observable of the same registered experiment.
+
+### How much low-frequency mismatch can one equal split conceal? {#ou-equal-split-low-frequency-certificate}
+
+Use the oriented comparison of a direct arc with its right-angle replacement. On each trial jointly draw the direct frequency $G$ and leg frequencies $H,K$ with the same marginal on the positive zero ordinates $a_i$, ordered with multiplicity. The first five heights are distinct and strictly below the sixth. Use two equal leg times and an independent common log-clock reading uniform on $[0,1/100]$. With a common calibrated phase reference, the mean binary rejection is $W=\mathbb E r(G,H,K)$, where $m=(H+K)/2$ and $r=(1-\operatorname{sinc}((G-m)/100))/2$. Let $E$ mean that at least one height belongs to the first five and the three heights do not all agree. [Two-split comparison and clock calibration](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-shared-frequency-right-corner)
+
+`CERT` **The probability of $E$ is at most $123440W$.** To compute the bound, assign a value $v$ to each of the first sixteen heights and zero to the rest. The three identical marginals give $\mathbb E[v(G)-(v(H)+v(K))/2]=0$. It is therefore enough to verify the pointwise inequality
+$$1_E+v(G)-(v(H)+v(K))/2\le 123440\,r(G,H,K).$$
+The certificate lists the sixteen rational values. They are nonnegative and at least two on each of the first five heights. If $G\ge a_{17}$ and $E$ occurs, one leg is among the first five and contributes at least one after averaging. This bounds the left side by zero for every triple with $G\ge a_{17}$. If $G\le a_{16}$ and a leg is at or above $a_{65}$, then $m-G\ge(a_{65}+a_1)/2-a_{16}$. The global lower bound on $1-\operatorname{sinc}$ gives a ratio below $3187$ for this tail. For the remaining triples, direct interval arithmetic bounds every positive numerator divided by $r$ below $123440$.
+
+`ARGUED / CERT` Even for the specified inverse-square RH marginal, any coefficient valid for every coupling is greater than $104977$. A finite witness uses 97 triples with positive integer masses and interchanges the two leg roles with equal probability. At each height, twice the outgoing direct mass equals the sum of the two leg masses. This gives the same marginal $\nu$ in all three roles and a ratio $\Pr(E)/W$ between $104977.40$ and $104977.42$. For the reference marginal with weights $w_i$, each of the finitely many witness heights has positive probability. Choose $0<\eta\le\min_{i:\nu_i>0} w_i/\nu_i$, assign the witness mass $\eta$, and fill the remaining marginal at each index with the diagonal triple $(a_i,a_i,a_i)$. This keeps the ratio exactly. The sharp coefficient lies between the two certified bounds. [Rational potential, circulation and interval replay](https://github.com/the-omega-institute/trureturing-experiments/blob/f342c6e8f6087edc6c8d8e12f63b07d9147b7feb/experiments/ch39-omega-research/replay/ch39-half-time-five-frequency-bound.py)
+
+For example, with 37 million independent trials in this model, observing zero rejections gives the one-sided 95% upper confidence limit $1-0.05^{1/37000000}$ for $W$. Multiplying this limit by $123440$ bounds the mismatch probability below one percent. This calculation assumes the calibrated rejection instrument and counts differences of heights. Distinct ordinal labels at the same height give the same phase.
 
 ## An actual signed central transfer at equal-clock block epochs {#ou-actual-central-transfer}
 
@@ -390,3 +426,27 @@ D=O\big(\epsilon^{1/3}\log^{2/3}(1/\epsilon)\big).
 For $h\le\min(\Lambda_1,\Lambda_2)<2h$, the clipped rate difference is at most $C h|e^{-\Lambda_1/h}-e^{-\Lambda_2/h}|$. Use Cauchy–Schwarz with the mass of this dyadic range and $G(1/h)$, then sum the resulting $O(\sqrt{\epsilon h\log(2h)})$ over $h\le R$. The remainder is $O(\log R/R)$. Balance at $R\asymp(\log(1/\epsilon)/\epsilon)^{1/3}$. For the matching lower, partition $[R,2R]$ into cells of fixed length and exchange equal masses between two fixed-width separated intervals within each. The total exchanged mass is of order $\log R/R$. The two rates differ by at most a fixed constant, so uniformly for all $c>0$ the exponential difference is at most $Cce^{-cR}\le C/R$. Hence the clock gaps are $O(\log R/R^3)$, and the clipped rate discrepancy attains the stated order.
 
 Unequal logged leg calibrations $c,d>0$ also enforce exact persistence for any coupling of the same marginals. Put $X_i=e^{-c\Lambda_i}$ and $\Phi(x)=x^{1+d/c}/(1+d/c)$. The directed gap $\mathbb E e^{-(c+d)\Lambda_1}-\mathbb E e^{-c\Lambda_1-d\Lambda_2}$ equals the expected strictly convex divergence $\Phi(X_1)-\Phi(X_2)-\Phi'(X_2)(X_1-X_2)$. The dyadic estimates carry over to any fixed positive ratio $d/c$ by integrating the exponential derivatives over the first unit of rate difference. The bounded-distance swaps above have directed gaps $O(\log R/R^3)$ uniformly over both positive calibrations, so measuring all such pairs at the same accuracy preserves the sharp order.
+
+### One averaged calibration and fixed calibration laws {#ou-rh-mark-weighted-calibrations}
+
+`ARGUED` Use the equal-marginal coupling model above. The frozen RH theorem [@thm-ou-ch03-imported-rh] places the zeros on the critical line. The mass lower bound for fixed-width height windows used in the exchange argument also uses the Riemann–von Mangoldt count. The sharp rate estimate can use one weighted average of the measured gaps. Take dyadic heights $h_j=2^j h_0$ with a fixed $h_0\ge2$ below the first height, and write $R=h_J$. The band where the smaller rate is in $[h_j,2h_j)$ contributes at most $C a_j\sqrt{G(1/h_j)}$ to $D$, with $a_j=\sqrt{h_j\log(2h_j)}$. Here and below both clocks use the same random calibration, drawn independently of the latent rate pair.
+
+Choose weights $w_j=a_j/\sum_{i=0}^J a_i$ for $0\le j\le J$, and measure $\bar G_R=\sum_{j=0}^Jw_jG(1/h_j)$. Weighted Cauchy–Schwarz and the tail estimate yield
+
+$$
+D\lesssim\sqrt{R\log(2R)\,\bar G_R}+\frac{\log(2R)}{R}.
+$$
+
+In the band estimate the squared coefficient $\sum_j a_j^2/w_j$ is minimized at these weights, with value $(\sum_j a_j)^2=O(R\log(2R))$. For $\bar G_R\le\epsilon$, choosing $R$ comparable to $(\log(1/\epsilon)/\epsilon)^{1/3}$ gives $D=O(\epsilon^{1/3}\log^{2/3}(1/\epsilon))$. The bounded-distance swaps above give the matching lower order uniformly over every probability mixture of positive calibrations.
+
+A continuous design uses density proportional to $c^{-3/2}$ on $[1/(2R),1/h_0]$. The calibration interval $[1/(2h_j),1/h_j]$ has mass comparable to $\sqrt{h_j/R}$. On its corresponding rate band the exponential gap is bounded below by a constant times $\min(1,|\Lambda_1-\Lambda_2|)/h_j$. Applying Cauchy–Schwarz on each band costs a squared coefficient of order $h_j\log(2h_j)/\sqrt{h_j/R}$. These squared coefficients sum to $O(R\log(2R))$ and the calibration intervals are disjoint except for endpoints, giving the same estimate.
+
+For a fixed law independent of $\epsilon$, let $H$ be positive and nondecreasing on $[1,\infty)$, with $H(2u)\le B H(u)$ for a constant $B$. Write $Q=\log(1/\epsilon)$. A fixed calibration law can guarantee
+
+$$
+D=O\!\left(\epsilon^{1/3}Q^{2/3}H(Q)^{1/3}\right)
+$$
+
+whenever its averaged gap is at most $\epsilon$ if and only if $\sum_{j\ge1}1/H(j)<\infty$. For the upper bound use the fixed weights $w_j\propto1/H(j+1)$. The squared coefficients through $R$ sum to $O(R\log(2R)H(\log(2R)))$. For $R$ of order $(Q/(\epsilon H(Q)))^{1/3}$, the doubling condition gives $\log R\sim Q/3$ and $H(\log R)\asymp H(Q)$. Both the square-root term and the tail are then $O(Q/R)$.
+
+For any fixed law $\nu$, the same swaps at $R=2^j$ give $D_R\gtrsim\log R/R$ and $\bar G_\nu\lesssim(\log R)R^{-3}I_j$, where $I_j=\int (2^jc)^2e^{-2\,2^jc}\,d\nu(c)$. The sum of $I_j$ is finite by the geometric estimate for $2^j c\le1$ and exponential decay above one, uniformly in $c>0$. If the reciprocal series diverges, some subsequence satisfies $I_jH(j)\to0$. Set $\epsilon_j=C(\log R)R^{-3}I_j$ from the swap bound. For $b=\log R$, $a=-\log I_j$, and $Q_j=\log(1/\epsilon_j)$, the cubed ratio of $D_R$ to the proposed bound is at least a constant times $b^2e^a/(Q_j^2H(Q_j))$. When $a\le b$, we have $Q_j\asymp j$ and the ratio diverges by $I_jH(j)\to0$. When $a>b$, we have $Q_j=O(a)$ and the doubling bound gives at most polynomial denominator growth. The ratio again diverges. For $H(u)=u(\log u)^\gamma$ at large $u$, the criterion gives the iterated logarithm factor $[\log\log(1/\epsilon)]^{\gamma/3}$ exactly for $\gamma>1$.

@@ -84,6 +84,27 @@ $$
 
 注册后，直接词端点关系不传递。过去尖点 $[1]$ 和外半圆顶 $[1-i]$ 都有词通向未来尖点，前者到达 $[i]$，后者到达 $[i+j]$。两者有不同有理平方范数类，所以注册之前无词连通。由注册后词端点生成的等价关系恰好合并所有与纯虚纤维相交的射影 Hurwitz 轨道。合并类为十二个截面 $\{[q]:\langle h,q\rangle=0\}$ 的并，其中 $h$ 取 Hurwitz 单位射线。这由 $\operatorname{Re}(Lq\bar R)=\langle\bar L R,q\rangle$ 得出。并集之外每个轨道自成一类。整个所选平面 $E$ 属于其中一个截面，因为左乘 $k$ 将其送到纯虚纤维。
 
+### 锐重叠阈值与大标记谱隙 {#ou-boundary-native-acute-spectral-gap}
+
+`ARGUED` 使用单位旋子的完整原生轨道，允许中间态遍历四个坐标。带符号重叠 $u$ 满足 $0<u<1$ 时地址可用。射线上的重叠用输入的同一个有号提升及其原地址像计算，换号不改变 $u$。记 $U$ 为最大可用重叠，$B$ 为只保留 $u\ge B$ 的边仍使轨道连通的最大阈值。每个轨道都有 $B\ge1/2$，且恰在起始旋子归一化 Hurwitz 单位群时取等号。
+
+对地址 $((1+\alpha)/2,(1+\beta)/2)$，重叠为 $(1+x\cdot\beta)/4$，其中 $x=\bar q\alpha q$、$\|x\|^2=3$。固定 $\beta$ 三个符号的乘积后，内积最大值至少是 $\sum_i|x_i|-2\min_i|x_i|\ge\max_i|x_i|$。若 $x$ 不在立方体对角线上，该下界严格大于一，且 Cauchy 不等式排除重叠一。令 $S=\{h\in H\mid\operatorname{Re}h=1/2\}$，即八个实部为正的半单位，作为字面地址的因子。对代表元 $(1+\beta)/2\in S$，$\beta$ 的三个符号乘积标记其在 $H/Q_8$ 中的非平凡陪集，因为共轭以两个方向之一循环置换坐标轴。代表元变号后陪集不变。先选取实部为正的代表元，再读符号乘积。
+
+若两个无向对角轴均送到对角轴，共轭便是八面体旋转。将两轴定向到内积 $1/3$，八面体群在第一个有向对角上传递，其稳定子循环置换与它具有该内积的另外三个方向。匹配两个线性无关向量即唯一确定旋转，所以它保持 Hurwitz 单位群。故正规化子外的种子至少有六个左因子，各自在 $u>1/2$ 的地址中配到两种右陪集标记。交换左右得到同一结论。强地址子群的两侧投影都生成 $H$。同一陪集的两个不同所选因子的比为 $Q_8$ 中的非中心元，由半单位共轭可生成全部坐标轴。半单位也生成三阶商群。
+
+两侧投影均满的子群由一对同构商群的等式给出。两侧与恒等元配对的集合是正规核，子群内的配对定义商群同构。$H$ 的任何真正规子群包含于 $Q_8$。若含 $Q_8$ 外的元素，其与坐标单位的非中心交换子经共轭生成 $Q_8$。因此真子直积必须使两侧三阶标记对应，因为在每个非平凡商中，$Q_8$ 的像是唯一的 Sylow 二子群。同一左因子可配两个不同的右标记，排除该约束。所以强地址子群是满直积，得 $B>1/2$。正规化子情形的有号轨道为 $qH$，唯一可用重叠是 $1/2$。每个增量 $h\in S$ 都可实现。实部为 $-1/2$ 的增量重叠为负，因此不满足有号急性守卫。翻转 $h$ 的一个虚部符号得到 $a\in S$，令 $c=h\bar a$，则 $\operatorname{Re}c=\langle h,a\rangle=1/2$，取 $q^{-1}Lq=c,\ \bar R=a$ 即可。这些增量生成整轨道。[锐阈值与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7313485171)
+
+取重叠权 $u^s$、$s\ge0$ 的归一核 $P_s$。共轭置换地址且保留重叠，故有号或射影轨道上的均匀律平稳。边权重叠至少为 $1/2$ 的生成树给统一谱隙 $1-\lambda_2(P_s)\ge2^{-s}/(32\cdot288\cdot287)$。对任意两点沿树路径用 Cauchy 不等式，其平方差至多为树边平方差之和的 287 倍。轨道大小 $n\le288$、权行和 $Z_s\le64$ 时，每条树边的电导至少为 $2^{-s}/(nZ_s)$。一对互逆地址在三周期上作用，或固定一个被守卫排除的状态，故 $P_s\ge-I/2$。这些界适用于单轨道，或轨道混合准备中垂直于轨道常数的部分。[一致谱隙及符号谱界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7313202990)
+
+现在固定一个轨道。令 $m_U$ 为每点最大重叠的地址数。先取只保留重叠严格大于 $B$ 的图的连通分量，再在分量常数函数上用重叠恰为 $B$ 的地址定义计数 Laplacian。每个分量的质量是其大小除以轨道大小，地址按重数累加。记其首个正特征值为 $\Lambda_B$。则
+
+$$
+1-\lambda_2(P_s)=\frac{\Lambda_B}{m_U}(B/U)^s(1+o(1))
+\qquad(s\to+\infty).
+$$
+
+把未归一型乘 $B^{-s}$，较大权发散、较小权消失。取分量常数的试探函数给出上界 $\Lambda_B$。有界缩放能量的单位零均值极小元可取收敛子列，极限在每个分量内为常数。保留临界权项得匹配的下界。行和为 $m_U U^s(1+o(1))$。当 $B=U$ 时，严格大于 $B$ 的图只有单点，公式仍成立。冻结模块 `D5.S3.Zeros.GRH` 的定理 `riemannHypothesis` 给出 $\zeta$ 的每个非平凡零点位于临界线。在这个纯幂核中，固定 $\kappa>0$，在正纵坐标 $\gamma$ 处取 $s=\kappa\gamma$ 作为模型的权重标定。沿趋向无穷的正零点纵坐标序列，$s\to\infty$，固定轨道的速率为 $\exp[-\kappa\gamma\log(U/B)]$，首系数由该轨道的重叠数据给出。[大标记谱隙与分量质量](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7313335318) · [临界线冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
 ### 实际弧体到合并类的距离 {#ou-boundary-actual-acute-tip-metric}
 
 `ARGUED` 取全虚部推广 $V=\operatorname{Im}\mathbb H$，在四维环境中的三维弧体边界上用内在长度，把上述急性原生词的识别定为零代价。若在原选定载体 $E=\operatorname{span}(1,i,j)$ 上采用允许离开 $E$ 的词，则对所有 $q\in E$ 有 $\operatorname{Re}(kq)=0$，其注册点都落入合并类。该选定载体诱导的商仅有一点，覆盖数为一。记 $a\le b$ 为单位旋子的十二个 Hurwitz 壁绝对配对中最小的两个，$o$ 为合并类。到 $o$ 的距离上下均受 $ab$ 的常数倍控制。
@@ -123,7 +144,7 @@ $D=(\mathbb Q\cap I)\cup\{0,T\}$，对其所有 $M+1$ 元时刻组同时排除�
 
 在原生 `MODEL` 的有理或实单位载体中，每个带符号态路径都留在 $Gq_0$ 内，至多有 288 个态。
 $G$ 含 $q\mapsto-q$，且非零态无反极不动点，故反极不变的静态读数至多有 144 个值。
-具体地，对每个 $n$，任取可随 $n$ 变化的随机初态与持久标记 $z_n$，按[原条件核](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior)逐指令复合，
+具体地，对每个 $n$，任取可随 $n$ 变化的随机初态与持久标记 $z_n$，按[原条件核](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail)逐指令复合，
 并用沿整条路径固定的观测 $f_n(q,z_n)\in E$ 定义
 
 $$
@@ -239,7 +260,7 @@ $G$ 有限，所以其补集是有限个射影超平面的并，Haar 测度为�
 
 **保留完整射线仍有持久标记记忆。** `ARGUED` 上面的 Haar 因子针对固定条件核；隐藏原持久标记后，还要通过[精确预测状态分类](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure)，例外集记为 $\mathcal E$。在原平稳乘积准备 $\bar\mu(x)p_\lambda$ 中，$x$ 是未塌缩的完整射线、$\bar\mu$ 是原单位准备的射影像。给定标记的转移在此律下可逆。虽然每个单独历元的 $x_j$ 与 $\lambda$ 独立，完整射线序列在非例外部分仍不满足任何有限阶 Markov 性质。
 
-为证明这一点，在一个非例外原生轨道上令 $t_*=\min T_O$、$r_z=\Pr_z(\tau=t_*)$。由[轨道恒定时长律](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior)，
+为证明这一点，在一个非例外原生轨道上令 $t_*=\min T_O$、$r_z=\Pr_z(\tau=t_*)$。由[轨道恒定时长律](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail)，
 
 $$
 \frac{d}{dz}\log r_z=m_O(z)-t_*>0.
@@ -255,6 +276,219 @@ $$
 两事件均由紧邻的完整射线恢复，无需地址标签；片段本身确定所用轨道及 $t_*$。假如射线序列为 $m$ 阶 Markov，给定任一长至少 $m$ 个状态的片段后，下一射线与更早过去应条件独立，令上式为零，矛盾。取单个当前射线时 $\pi_h=p$，已否定一阶闭合。因此“每个历元射线与标记独立，故将先验平均核逐步相乘就得到原持久路径律”这一推论为假；先验平均只给出平稳单时刻条件转移。
 
 在有理高度律上，每个非例外射线及合法有限片段都有正质量，所以这是原准备的实际失败。在实 Haar 乘积律上，同一分解对几乎每个当前射线及其条件合法片段成立，有限例外集为零测。全部无限标记和由 $0\le r_z\le1$ 控制。$\mathcal E$ 上条件核完全相同，盲集上的射线过程确为 Markov。此非 Markov 结论使用指定平稳可逆乘积准备；已知固定标记，或标记本来由可见不变轨道确定的其他准备，均有不同条件，不能由此排除。
+
+### 原始钟的平稳准备与历元 Palm 律 {#ou-native-raw-clock-preparations}
+
+`ARGUED` 在随机时刻读取原生端点，须先说明这个时刻怎样准备。
+同一核允许任意不变分量混合；指定原历元 Palm 律后，有限强度的平稳准备则唯一。
+这里 Palm 律指按事件强度汇集的典型指令历元律，而非每条路径任选一个历元。
+保留[原持久核](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail)的全部合法地址、
+重数、有限严格正权重和完整可数谱概率 $p_\lambda$，并置 $z=\kappa\lambda$、$\kappa>0$。
+经典 RH 仍由 [@thm-ou-ch03-imported-rh] 提供实际零点的临界线身份；
+以下均是此 `MODEL` 上的书面推导。
+
+令 $Q_{O,\lambda}$ 为给定有符号原生轨道 $O$ 与标记的双侧平稳历元路径律，
+其起点均匀分布在 $O$，每步依原条件核 $K_z$ 抽样，标记全程不变。
+[锐角可达性](#ou-boundary-full-acute-orbits)使有限轨道上的链连通；
+对称转移的平稳向量在最大值处迫使每个邻点同值，沿路径传播即为均匀向量。
+故这里的分量历元律确实唯一，不要求非周期性。
+原有理高度律或另行指定的实 Haar 律记作 $\eta$，其轨道分布为 $\nu$。
+$G$ 不变性使给定轨道的条件律均匀：对任意函数取有限群平均即得到轨道平均。
+有理情形的轨道积分为可数求和，Haar 情形则按其轨道分布积分。
+
+在一条历元路径 $\omega$ 上写 $x_n=[q_n]$、$S_0=0$、
+$S_{n+1}-S_n=\tau_n$，对每个整数 $n$ 使用同一实际正时长。
+给定相位 $r\in[0,\tau_0)$，唯一选择 $N_r(t)$ 使
+
+$$
+S_{N_r(t)}\le r+t<S_{N_r(t)+1},\qquad
+X(t)=x_{N_r(t)},\qquad A(t)=r+t-S_{N_r(t)}.
+$$
+
+观测在每条半开区间保持源射线，到达历元立即改用新源、年龄归零。
+每个固定轨道的 $0<t_*(O)=\min T_O\le\max T_O<\infty$ 保证双向非爆炸，
+从而所有实时间的逆钟均有定义。这不提供跨轨道的统一时长下界或全局可积性。
+这也没有给出弧内插值；它与已有两指令 Pell 模型的最近端点反射观测不同。
+
+**原准备的全局均值有限且正。** 记
+$m_O(z)=\sum_{t\in T_O}t f_{O,z}(t)$，并定义
+
+$$
+B_\eta(z)=\int m_O(z)\,\nu(dO),\qquad
+M_\eta=\sum_\lambda p_\lambda B_\eta(\kappa\lambda).
+$$
+
+在最小高度代表 $q=v/h$ 处，每个原生门矩阵的系数属于 $\tfrac14\mathbb Z$，
+故正重叠是分母为 $4h^2$ 的整数，至少为 $1/(4h^2)$。
+轨道恒定的完整重叠直方图把 $\tau\le\log(4h^2)$ 传播到整个轨道。
+任何正归一加权均值均不超过此界。已有高度计数因此给出
+
+$$
+\frac{24\log2}{Z}\le M_\mu
+\le\frac{288}{Z}\sum_{h\ge1}(2h+1)^4h^{-6}\log(4h^2)<\infty.
+$$
+
+下界来自质量 $24/Z$、恒时长 $\log2$ 的 Hurwitz 轨道；
+上界级数由 $\sum h^{-2}(1+\log h)$ 控制。
+
+实 Haar 情形复用[单地址重叠律](appendix-a-hopf-fiber-clocks.md#ou-bilateral-gate-continuation-fibers)：
+每个有符号重叠 $u_b$ 在 $[-1/2,1]$ 上密度为 $2/3$。
+置 $b_b(q)=-\log u_b(q)$ 当 $0<u_b(q)<1$，在非法边上置零。
+有限和 $\sum_{b=1}^{64}b_b(q)$ 控制每个 $m_O(z)$，且
+
+$$
+M_{\mathrm{Haar}}\le\frac{128}{3}\int_0^1-\log u\,du=\frac{128}{3}.
+$$
+
+此反常积分是 $1+\epsilon\log\epsilon-\epsilon$ 在 $\epsilon\downarrow0$ 时的极限一。
+不需要各地址独立。为给出统一正下界，取 $c=253/256$。
+单地址 $\Pr(u_b>c)=1/128$，并集界使至少一半的种子上全部重叠不超过 $c$。
+在此事件每条合法时长至少为 $\log(256/253)$，所以
+$B_{\mathrm{Haar}}(z)\ge\tfrac12\log(256/253)>0$。
+两个几何控制量均与权重及有限 $z$ 无关；Tonelli 定理据此处理完整标记混合，
+不需要有界权重、谱矩或纵坐标截断；实载体上的权重仍按原核要求为 Borel 函数。
+
+**分量混合与指定 Palm 准备。** 简记 $i=(O,\lambda)$、$m_i=m_O(\kappa\lambda)$。
+若 $\Phi_t$ 表示上述相位流，分量的平稳时间律为
+
+$$
+P_i(F)=\frac1{m_i}\mathbb E_{Q_i}\int_0^{\tau_0}F(\Phi_r(\omega,0))\,dr.
+$$
+
+为直接检验平稳性，令 $f_\omega(v)=F(\Phi_v(\omega,0))$，$F$ 有界。
+平移 $t\ge0$ 改变未归一积分的量为
+$\int_{\tau_0}^{\tau_0+t}f_\omega(v)dv-\int_0^t f_\omega(v)dv$。
+跨过 $\tau_0$ 后第一项等于 $\int_0^t f_{\theta\omega}(v)dv$，
+其中 $\theta$ 为历元移位；两项期望因 $Q_i$ 的移位不变性而相等。
+每项至多为 $t\|F\|_\infty$，再用逆流即得全部实平移不变性。
+给定边时相位均匀，但在时间切口抽到的边按其时长加权。
+
+任意分量概率 $\alpha(di)$ 的混合 $P_\alpha=\int P_i\,\alpha(di)$ 都平稳。
+在每个固定分量上，平稳相位的密度在保持区间内对平移不变，因而为常数；
+加上唯一的历元律和归一化即得 $P_i$。按不变标签分解，故上述混合穷尽此悬挂上的平稳准备。
+其事件强度是 $J_\alpha=\int m_i^{-1}\alpha(di)$，允许为无穷。
+若 $0<J_\alpha<\infty$，其归一历元 Palm 分量律为
+$\beta(di)=\alpha(di)/(m_iJ_\alpha)$。
+反过来，对有限正强度 $j$、指定 Palm 律 $Q_\beta=\int Q_i\,\beta(di)$，
+把单位时间积分按实际保持区间分割，再对各区间起点应用事件强度测度
+$j\,ds\,Q_\beta$，Tonelli 定理给出占据恒等式
+
+$$
+\mathbb E_P F=j\mathbb E_{Q_\beta}\int_0^{\tau_0}F(\Phi_r(\omega,0))\,dr.
+$$
+
+取 $F=1$ 得 $j\int m_i\beta(di)=1$。
+因此指定 $Q_\beta$ 的有限强度平稳悬挂存在恰当条件为
+$0<M_\beta:=\int m_i\beta(di)<\infty$，且唯一：
+$\alpha(di)=m_i\beta(di)/M_\beta$、$j=1/M_\beta$。
+这个必要性论证不假设混合律遍历，也不假设统一轨道时长下界。
+
+对原乘积历元律 $\beta(dO,\lambda)=\nu(dO)p_\lambda$，以上界保证存在性。
+其唯一悬挂记作 $P^{\mathrm{Palm}}$，有
+
+$$
+\begin{aligned}
+P^{\mathrm{Palm}}(dO,\lambda)&=\frac{m_O(\kappa\lambda)}{M_\eta}\nu(dO)p_\lambda,\\
+P^{\mathrm{Palm}}(dq,\lambda)&=\frac{m_{O(q)}(\kappa\lambda)}{M_\eta}\eta(dq)p_\lambda,\\
+P^{\mathrm{Palm}}(\lambda)&=\frac{p_\lambda B_\eta(\kappa\lambda)}{M_\eta}.
+\end{aligned}
+$$
+
+第二行将出边求和，得到源点处的轨道恒定均值 $m_O$。
+原标记边际被保留，当且仅当 $B_\eta(\kappa\lambda)=M_\eta$ 对全部正质量标记成立。
+原源点／标记乘积律被保留的更强条件是 $m_O(\kappa\lambda)=M_\eta$ 几乎处处成立。
+已有有限和微分给出 $m_O'(z)=-\operatorname{Var}_{O,z}(\tau)$：
+在[不变例外集 $\mathcal E$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure)
+上为零且 $m_O=\log2$，其外严格负。
+逐项比较两个有限 $z$，只要非例外轨道有正质量，便得 $B_\eta$ 严格递减；
+没有交换无穷和与微分。原高度律和 Haar 律都满足此严格性。
+故原完整多标记谱在这两种 Palm 悬挂中均改变边际，较小 $z$ 的相对权重增加。
+在 $\kappa>0$ 且至少两个不同标记的乘积准备中，保留标记边际恰当条件为
+$\eta(\mathcal E)=1$。单标记总保留其边际，但仍可有源点偏置；
+例外集准备保留整个乘积律。在边界 $\kappa=0$ 标记边际也保留，源点偏置仍可能存在。
+
+另一个明确准备是先逐分量归一、再按原权重混合：
+$P^{\mathrm{comp}}=\sum_\lambda p_\lambda\int P_{O,\lambda}\nu(dO)$。
+它在每个平稳切口保留原源点／标记乘积律；若
+$J=\sum_\lambda p_\lambda\int m_O(\kappa\lambda)^{-1}\nu(dO)<\infty$，
+其 Palm 分量律却为 $\nu(dO)p_\lambda/(m_O(\kappa\lambda)J)$。
+若 $J=\infty$，它仍是平稳概率，但没有有限强度的全局 Palm 概率归一。
+它与 $P^{\mathrm{Palm}}$ 相等恰当条件为 $m_i$ 在原分量支撑上几乎处处恒定。
+也可先在每个标记内归一：
+
+$$
+P^{\mathrm{mark}}=\sum_\lambda p_\lambda
+\int\frac{m_O(\kappa\lambda)}{B_\eta(\kappa\lambda)}P_{O,\lambda}\,\nu(dO).
+$$
+
+它保留时间标记律 $p$，强度为 $J_{\mathrm{mark}}=\sum_\lambda p_\lambda/B_\eta(\kappa\lambda)$，
+Palm 标记律则为 $p_\lambda/(B_\eta(\kappa\lambda)J_{\mathrm{mark}})$。
+上述统一正下界保证此强度有限。这些是不同准备，未由物理规律选定。
+有理律的例外质量在 $P^{\mathrm{Palm}}$ 下为 $(24/Z)\log2/M_\mu$，
+在 $P^{\mathrm{comp}}$ 下为 $24/Z$；二者在例外内的标记律均为 $p$。
+实 Haar 的有限例外集在这些绝对连续悬挂下仍为零测。
+
+这种准备比较不表示持久标记随时间重新分配。
+从原历元乘积律出发，任意确定的流逝时间都有标记边际 $p$，因为每条路径的标记不变。
+源点边际也仍为 $\eta$：给定一个时长，按该时长条件化的后继矩阵由逆地址配对而对称，
+轨道恒定重数使其随机且保持均匀律。给定任意时长序列和标记，逐步相乘仍保持该律；
+$N_0(t)$ 只依赖时长，所以求和得到每个确定 $t$ 的乘积边际。
+这不使历元起始实验成为平稳悬挂：起始年龄恒为零，而平稳相位的零年龄概率为零。
+
+### 源保持切口的完整未来预测 {#ou-native-raw-cut-prediction}
+
+`ARGUED` 在上述原始钟约定下，究竟要保留哪些信息才能预测完整未来？
+固定未塌缩的当前完整射线 $x$，保留每次跳跃的准确时刻与后继完整射线；
+每条合法边都改变射线，否则其绝对重叠为一而被守卫排除。
+因而这个观测看见每条指令的完成；它不同于隐藏中间跳跃的稀疏采样。
+切口允许来自已观测过去的非预见选择，或上述明确平稳准备。
+设 $R>0$ 为未完成边的剩余时长，$Y$ 为其后继射线，且这条边完成后仍按原 $K_z$ 逐步抽样。
+
+置 $z^\dagger=z$ 在 $\mathcal E$ 外，在 $\mathcal E$ 上置共同符号 $*$。
+给定实际已观测信息 $\mathscr H$，完整未来律的精确状态为
+
+$$
+\Lambda_{\mathscr H}=\operatorname{Law}(R,Y,z^\dagger\mid x,\mathscr H).
+$$
+
+两条历史在同一 $x$ 的完整未来律相等，当且仅当这些联合后验相等。
+充分性由“保持 $x$ 至 $R$、跳到 $Y$、再按原条件历元律续接”直接给出；
+在 $\mathcal E$ 上该续接与标记无关。
+必要性先从未来读取首跳的 $R,Y$。
+其后丢弃首条残余，使用[已证的完整时长均值极限](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification)：
+在不变集 $\mathcal E$ 外，后续条件 IID 时长均值几乎必然趋于严格递减的 $m_O(z)$，
+故恢复唯一 $z$。于是完整未来几乎必然恢复该三元组，其律必须相同。
+该极限逐个适用于每个有限标记和每个轨道，再对准备积分仍有概率一。
+若地址在完成时也被报告，将 $Y$ 换成未完成地址；同一恢复论证给出相应等价。
+这是一条完整未来律分类，不是单步平均行或一次有限实现的识别。
+
+**何时可约为年龄／标记后验？** 现在额外要求未完成边不被提前预览，
+且给定 $x,z,A=a$ 后，关于这条边的信息只有其尚未完成。
+原历元起始的已完成记录与上述相位准备满足此合同；任意另行编码的准备须单独核对。
+令 $H_{O,z}(a)=\sum_{t>a}f_{O,z}(t)$。对 $0\le a<\max T_O$，它严格正，且
+
+$$
+\Pr(b\mid x,z,A=a)=
+\frac{K_z(x,b)1_{\{\tau_b(x)>a\}}}{H_{O,z}(a)},\qquad
+R=\tau_b(x)-a,\quad Y=[g_bq].
+$$
+
+用当前射线的任一单位提升 $q$ 计算，正负提升给同一律。
+年龄等于支持时长时仍用严格 $\tau_b>a$；该时长的边已完成。
+$a=\max T_O$ 不属于未完成状态；在 $a<\min T_O$ 时 $H=1$。
+给定联合后验 $\Theta=\operatorname{Law}(z,A\mid x,\mathscr H)$，对此核积分即可求完整未来。
+若年龄未被观测，必须积分，不能把一个未知年龄当作数据。
+例如再过 $h$ 未跳跃的似然为 $H_{O,z}(a+h)/H_{O,z}(a)$，年龄变为 $a+h$。
+
+这一约化也精确：首跳后完整射线对给出
+$\tau(x,Y)=-\log|q\cdot q_Y|$，故未来恢复 $A=\tau(x,Y)-R$。
+绝对值只解码已合法的正重叠，没有接受负重叠。
+再用后续均值恢复 $z$，所以在 $\mathcal E$ 外预测等价恰为 $\Theta$ 相等；
+在 $\mathcal E$ 上恰为年龄边际相等，因为每条时长都是 $\log2$、全部续接核相同。
+任意年龄与标记的输入相关性仍可在残余时长中编码信息；
+这里擦去的是条件续接所需的标记，不是宣称所有准备下历史都与标记独立。
+若只剩一个时长严格超过 $a$，首条存活边律可以与 $z$ 无关，
+但在非例外轨道后续完整时长仍区分 $z$，所以不能用首跳律替代完整未来分类。
 
 ### 几何反射与原生路径配对 {#ou-boundary-native-geometric-reflection}
 
@@ -300,6 +534,70 @@ $$
 对连续物理时间位置路径，[完整位置代数的判据](appendix-a-transfer-spectrum.md#ou-actual-position-os-obstruction)另在局部绝对连续等假设下给出结论；这里固定两指令核的精确配对不使用连续性或速度假设。
 
 实际体已有另外两项正比较结果。[实际法线时间标架上的 RH 能量](appendix-a-actual-normal-frame-dynamics.md#ou-marked-normal-frame-rh)保持实际水平输运及其累积法线时钟，另外选择速率 $\kappa\lambda$ 的条件 Haar 刷新，并以一次／两次历时模式测试刻画该速率。[正路径 Gram](appendix-a-actual-normal-frame-dynamics.md#ou-normal-path-rh-gram)将共同标记、实际输运矩阵与路径钟接入完整素数幂热平滑，给出精确时钟／输运零空间及定量分离。这些已得结果保留其指定动力学与标定条件。此处分类使用同一原 64 地址、原高度准备、原逐指令钟和持久倾斜核；刷新没有加入这个核。尚需建立的是这个原过程与上述实际体动力学或特征之间同时保持路径、联络、反射、概率、准备和时钟的交织，并导出物理权重与增益选择。预测状态分类本身不提供该交织，也不改变[四项零拟合物理导出](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-4)的未完成状态。
+
+### 单个观测等价对的三元比较闭包 {#ou-ternary-single-pair-closure}
+
+`ARGUED` 在只识别总体符号的单位四元数群 $G=\operatorname{Sp}(1)/\{\pm1\}\cong\mathrm{SO}(3)$ 上工作。假设观测等价对 Omega 三元比较 $[x,y,z]=xy^{-1}z$ 的每个槽都全局相容。固定中槽为单位元即得到乘法，故任意左右平移均保持等价。
+
+设已识别的 $x,y$ 的相对转动 $h=x^{-1}y$ 具有主角 $\alpha>0$。记其共轭类为 $\mathcal C_\alpha$。取该类中分别沿单位轴 $u,v$ 作角 $\alpha$ 转动的单位提升。二者乘积的标量部为 $\cos^2(\alpha/2)-\sin^2(\alpha/2)u\cdot v$，其绝对值从 $\max(0,\cos\alpha)$ 取到一。共轭乘积可任取转轴。因此两个因子的乘积恰给出主角不超过 $\min(2\alpha,\pi)$ 的转动。归纳得 $k\ge2$ 个因子恰覆盖转角 $\min(k\alpha,\pi)$ 的球。增加因子时，主角至少为 $\alpha$ 的转动可沿同轴拆分。更小的主角可先由两因子实现，再按归纳展开其中一个。转角的三角不等式也给出必要上界。
+
+相对角为 $\beta$ 时的最少因子数为
+
+$$
+N_\alpha(\beta)=
+\begin{cases}
+0,&\beta=0,\\
+1,&\beta=\alpha,\\
+\max(2,\lceil\beta/\alpha\rceil),&\text{otherwise}.
+\end{cases}
+$$
+
+每个因子都传播最初的识别，故单个非平凡等价对足以使全局三元相容的观测空间只剩一类。若报告度量 $\ell$ 对所有 $a,b,x,y$ 满足 $\ell(axb,ayb)\le\ell(x,y)+\varepsilon$，且种子对满足 $\ell(x,y)\le\delta$，则从 $p$ 到 $pghg^{-1}$ 的一步耗差至多 $\delta+\varepsilon$，因为可取 $a=pgx^{-1}$ 与 $b=g^{-1}$。所以相对角为 $\beta$ 的一对满足 $\ell(p,q)\le N_\alpha(\beta)(\delta+\varepsilon)$。当 $\alpha$ 趋零时，条件 $(\delta+\varepsilon)/\alpha\to0$ 使报告直径趋零。
+
+对每个指定角 $\beta$，可以用连续的报告度量取到该因子数。以 $\theta$ 表示普通转角距离，定义
+
+$$
+d_M(p,q)=\inf_{k\ge0}\bigl(k+M\,\operatorname{dist}_\theta(p^{-1}q,\mathcal C_\alpha^k)\bigr),\qquad
+\mathcal C_\alpha^0=\{1\}.
+$$
+
+取逆与共轭均保持这些集合。将 $k$ 因子与 $\ell$ 因子的逼近相乘，转角余差与因子数都至多相加，给出三角不等式。当 $\theta(p,q)<1/M$，零因子项严格小于所有正因子项，故局部有 $d_M=M\theta$，诱导通常拓扑。对固定的角 $\beta$，少于 $N_\alpha(\beta)$ 个因子的集合均为紧集且与该转动有正距离。取足够大的 $M$ 使这些项的代价都至少为 $N_\alpha(\beta)$，并取 $M\alpha\ge1$。于是种子距离为一，双不变性给出 $\varepsilon=0$，指定角度处的距离恰为 $N_\alpha(\beta)$。
+
+在实际边界注册 $\rho$ 下，$[i]$ 与 $[j]$ 同归未来尖点。同乘左因子 $-i$ 后分别成为 $[1]$ 与 $[-k]$，注册到过去尖点与未来尖点。固定三元比较的两槽即可得到该左平移。它分开同一注册纤维中的两点，所以全局三元比较无法下降到实际边界。每个拟用于边界的作用都需要各自满足下降条件。
+
+在边界注册之前，十二个原生投影姿态承载四面体群 $T\cong A_4$ 的左右平移。平移相容等价的单位元类是正规子群。半转种子正规生成四元子群，保留三个等价类。任意异类姿态的相对角为 $2\pi/3$。三循环种子正规生成整个群。若将同一有限门群作用在全部姿态上，单对的传播只触及经过两个种子点的有限轨道。仍在注册前，对大小为 $144$ 的自由轨道，取相对门元素阶为二，可留下 $72$ 个两点类。这是含非平凡等价对的单轨道能保留的最多类数。
+
+### 由趋零的 Cayley 角测定全局报告增益 {#ou-ternary-report-gain}
+
+`ARGUED` 设 $\ell$ 是 $\mathrm{SO}(3)$ 上任意报告伪距离，$\theta$ 是主转角距离，记 $c(t)=\sup_{\theta(p,q)=t}\ell(p,q)$。上一节的最短因子分解把相对角为 $\beta$ 的两点用 $N_t(\beta)$ 次角长为 $t$ 的跳跃连接起来。三角不等式给出 $c(\beta)\le N_t(\beta)c(t)$，即使同一角长的报告随种子的位置和朝向改变也成立。固定任意 $\beta>0$，当 $t\downarrow0$ 时 $tN_t(\beta)\to\beta$，因此
+
+$$
+\operatorname{Lip}_{\theta}(\ell)
+=\sup_{0<\beta\le\pi}\frac{c(\beta)}{\beta}
+=\lim_{t\downarrow0}\frac{c(t)}{t}.
+$$
+
+下界可逐个 $\beta$ 应用，所以无穷增益也满足末项等式。冻结的经典 RH 定理 [@thm-ou-ch03-imported-rh] 给出非平凡零点的临界线位置 $\rho=1/2+i\gamma$。以正零点高度 $\gamma$ 的 Cayley 相位给出主转角 $t_\gamma=2\arctan(1/(2\gamma))$，单位四元数提升取其半角。由 $\gamma t_\gamma\to1$，全局增益等于 $\lim_{\gamma\to\infty}\gamma c(t_\gamma)$。若固定报告满足 $c(t_\gamma)=o(t_\gamma)$，则它在任意两点间的报告距离都为零。若报告可随标定而变，全搬运种子满足 $c(t_\gamma)=O(t_\gamma^2)$ 时，因子数上界给出 $O(1/\gamma)$ 的报告直径。
+
+单个位置的报告差为零时，全局增益仍可为正。取 $p=I$、$q=Q$ 为绕 $e_3$ 的正四分之一转，使用霍普夫型报告 $p\mapsto pe_3$，两者起初均报告 $e_3$。同时右乘绕 $e_2$ 的正四分之一转 $B$ 后，报告分别为 $e_1$ 与 $e_2$。随体标架的相对元 $p^{-1}q$ 变成 $B^{-1}QB$，共轭类与主角均保持。空间标架的相对元 $qp^{-1}$ 仍为 $Q$。要从某个正交时钟比较中的二次信号损失推出全载体上的结论，需要控制搬运后的种子。
+
+若已知全局界 $\ell\le L\theta$ 及 $c(\alpha)\le\delta$，点态锐上包络为
+
+$$
+D_{L,\delta}(p,q)=\inf_{k\ge0}\bigl(k\delta+
+L\operatorname{dist}_\theta(p^{-1}q,\mathcal C_\alpha^k)\bigr).
+$$
+
+先走 $k$ 次种子跳跃，再按角距离修正，便得到该上界。路径的三角不等式与共轭对称性使 $D_{L,\delta}$ 成为双不变伪距离，并满足两项约束，所以所有角度的上界由同一个报告同时达到。若 $L,\delta>0$，由 $D_{L,\delta}\ge\min(L,\delta/\alpha)\theta$ 可知它是连续真距离。任一预算为零时得到零伪距离，$\delta\ge L\alpha$ 时得到 $L\theta$。
+
+在 $L>0$ 且 $0\le\delta\le L\alpha$ 时，取 $x=\delta/(L\alpha)$、$y=\beta/\alpha$。上包络除以 $L\alpha$ 后，在 $0\le y\le1$ 上为 $\min(y,x+1-y,2x)$，在 $y=m+s\ge1$ 时为 $mx+\min(s,x)$，其中 $m$ 是整数且 $0\le s<1$。这是到单位元、角 $\alpha$ 的共轭类和多因子角球的距离所给出的结果。扣除 $xy$ 后，首区间在 $y=\min(2x,(1+x)/2)$ 处达到最大值，后续每个区间的超出量最多为 $x(1-x)$。相对 $(\delta/\alpha)\beta$ 的全局最大超出量为
+
+$$
+L\alpha\begin{cases}
+2x(1-x),&0\le x\le1/3,\\
+(1-x^2)/2,&1/3\le x\le1.
+\end{cases}
+$$
 
 ### 从有限个零点频率读数恢复固有时 {#ou-actual-body-finite-frequency-clock}
 

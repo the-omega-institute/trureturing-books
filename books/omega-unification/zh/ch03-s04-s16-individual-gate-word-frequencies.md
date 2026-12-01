@@ -805,6 +805,19 @@ $$
 
 `ARGUED` 由临界线定理 [@thm-ou-ch03-imported-rh]、附录 C.1 的尖截断陆道估计和 Weyl 判据，按解析重数计入 $0<\gamma\le T$ 的六素数相位趋于联合 Haar 分布。固定六档编码器的半圆边界在 Haar 测度下为零，因而其十二个报告概率收敛到上述 Haar 值。相邻两个试验数处的证书都有严格余量，所以对充分大的 $T$，固定六档编码器对每个标架达到 95% 识别率所需的最少试验数恰为 **32,502,550**。具体起始高度仍待求出。[尖截断的陆道和](appendix-c.md#尖截断的陆道和)
 
+### 在同一个比特中读取素数平方信号与标架 {#ou-hidden-prime-square}
+
+`MODEL` 按解析重数从 $g\le T$ 的正高度黎曼 ζ 零点中均匀取样，用未知 Hurwitz 标架 $O$ 制备六素数原生门。正交事件 $Y$ 指起始射线与同一枚一层门连续两次作用后的两条射线三者两两正交。每次曝光重新抽取[原生标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301666970)规定的联合门偏移，得到 $\Pr(Y=1\mid g,O)=3/8-c\langle O,f(g)\rangle$，其中 $c=1/(18\pi^2)$，$f_{ji}(g)=\cos(g\log(p_i/q_j)+a_i-b_j)$，$(p_i)=(2,3,5)$、$(q_j)=(7,11,13)$，使用该标定的固定偏置。给定 $g$ 后，私有设置与符号抽样独立于门的随机性。跨试验固定标架 $O$ 与协议 $j$。每次独立试验由发送端等概率私下选择两种报告之一。第一种把正交事件 $Y$ 与条件均值为 $F=\sum L_{ji}f_{ji}(g)$ 的私有符号比较，其中 $f_{ji}$ 是包含预设偏移的左右相位差的余弦，$21L$ 的三行是 $(2,1,0),(6,1,0),(10,1,0)$。按权重选择一条边生成符号，与 $2Y-1$ 同号时发送一。第二种以 $(1+\cos(g\log4))/2$ 的概率发送一，其对照为公平抛币。接收端知道高度上界和两种协议，每次只收到一个比特，设置编号保留在发送端。[六档相位传感器](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302055617)
+
+`ARGUED` 用 $j=0,1$ 表示公平抛币和按相位报告。十二个标架对应 $k_O=21\langle O,L\rangle=-11,-9,\ldots,11$，并令 $c=1/(18\pi^2)$、$L_T=T/(2\pi N(T))$。$N(T)>0$ 是 $0<g\le T$ 的正高度零点数，计入解析重数。由引入的 RH 定理 [@thm-ou-ch03-imported-rh] 可把尖截断和化为相位和，从而得到
+$$
+p_{O,j}(T)=\frac12-\frac{ck_O}{84}-j\frac{\log2}{8}L_T+
+O\!\left(\frac{\log^2(3T)}{N(T)}\right).
+$$
+$F$ 与 $F f_{ji}$ 的每个非常数频率的素因子指数之和都为零。向量 $\mathbb E[Ff]$ 的常数贡献只有 $L/2$，故尖截断公式给出标架分支所写的误差项。按相位报告时，$4=2^2$ 贡献 $\Lambda(4)/\sqrt4=(\log2)/2$。不同标架的极限概率之间有固定正间距，而这个指定的算术信号所引起的概率变化按 $L_T$ 衰减。[尖截断公式](https://github.com/the-omega-institute/trureturing-books/blob/962af14dc6591f63e3f6f1f86672ea3a287713d5/books/omega-unification/en/appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+在这个实验中，若要对每个标架和两种读出方式都以至少 95% 概率**同时判对两项标签**，最少固定独立试验数满足 $n_{95}(T)L_T^2\to360.39898374\ldots$。令 $a=(\log2)/8$、$\sigma_*^2=1/4-(c/84)^2$。令 $T\to\infty$，记 $\Phi$ 为标准正态分布函数。当 $nL_T^2\to u$ 且 $0<u<\infty$，最优的最坏情形识别率趋于 $\Phi(a\sqrt u/(2\sigma_*))$。对每个固定标架，区分两个伯努利分布的似然比阈值与两参数中点在频率尺度上相差 $O(L_T^2)$。二项分布的中心极限定理给出两种假设下相同的渐近识别率。$|k_O|=1$ 的标架达到最大的极限方差，其等先验二元检验给出上界。为达到该界，先从十二个极限概率中选最近的一个以判定标架，再用所选标架在有限高度下两项实际报告概率的中点判别报告方式；固定的标架间距使第一步的误差趋零。反解极限识别率就得到试验数常数。`CERT` 在前 128 个正高度零点上，按相位报告对每个标架的最终概率都产生 $-0.0306499034781644\ldots$ 的偏移。用区间算术核算，全部二十四个概率两两不同，最小间距为 $0.00000133154538481955\ldots$。[证明与有限高度复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303037933)
+
 ### 为指定门词匹配目标高度 {#ou-poisson-word-target-heights}
 
 `ARGUED` 单个零点的重数还能用经典黎曼猜想推出的辐角项界控制。黎曼–冯·曼戈尔特公式中，辐角项 $S(t)$ 在纵坐标 $\gamma$ 的跳跃等于该零点的解析重数。将此界 $|S(t)|=O(\log T/\log\log T)$ 分别用于左、右极限，就得到窗内重数的一致上界 $O(\log T/\log\log T)$。[Carneiro、Chandee 与 Milinovich，定理 1](https://arxiv.org/pdf/1503.00955)

@@ -106,6 +106,9 @@ Likewise, put $r_{n,\lambda}(q)=\Pr_\lambda(S_n=n\log(50/49)\mid X_0=q)$. At eve
 
 Keep the full rational unit sphere, orbit-height law $\mu$, complete absolute-ordinate probabilities $p_\lambda$ and fixed positive gain $\kappa$ above. The probabilities still aggregate all signed occurrences with $|\gamma|=\lambda$, counting multiplicities, at the original Poisson center and width. There is no truncation, resampling or refresh. Observe at every instruction epoch, recording each complete ray $x_j=[q_j]$ and each actual raw duration; address labels may be retained or erased. Rays identify antipodal points without collapsing the whole imaginary subspace. Adjacent legal rays determine the unique positive overlap $u=|q_j\cdot q_{j+1}|$ and $\tau=-\log u$, since the actual guard requires positive signed overlap. This contract does not cover endpoint-only records, hidden intermediate instructions or cuts at random physical times.
 
+The [joint posterior at a source-holding cut](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction) and
+[age-censored filter](#ou-native-censored-epoch-filter-detail) specify those observation and preparation contracts separately.
+
 On the unit carrier write $a=(\ell,r)$ and $g_aq=L_\ell q\overline{R_r}$, where $L_\ell=(1+\ell_1i+\ell_2j+\ell_3k)/2$ and $R_r$ has the same form. Admit exactly $0<u_a(q)=q\cdot g_aq<1$, without turning negative overlaps into legal edges. With the original finite strictly positive weight $w(u)$, define on a native $G$-orbit $O$
 
 $$
@@ -153,6 +156,91 @@ $$
 With at least three distinct marks, strict convexity excludes $n\ne n'$, and then $S=S'$. The original complete zero law has infinitely many distinct marks. With only two supported marks, one posterior odds realizes the state across different $n$; with one mark there is no hidden-mark uncertainty. These statements classify predictive equivalence and do not bound the number of numerical storage registers.
 
 These conclusions assume exact relative weights $w$, known $\kappa$, and exact ray and clock readings. If $\kappa$ is unknown, a single persistent path identifies $z$. It distinguishes neither the sign of the original ordinate nor an occurrence label within an aggregated absolute ordinate. If relative weights are also unknown, $z\mapsto z+c$ and $w(u)\mapsto w(u)u^{-c}$ preserve every conditional kernel wherever $z+c>0$, giving further calibration ambiguity. The real-unit extension keeps finite strictly positive Borel weights. The classification, likelihood and limits are written deductions on the specified `MODEL`, valid for any finite or countable law of distinct finite positive marks with positive masses. Proved RH [@thm-ou-ch03-imported-rh] supplies the actual critical-line zero identity in the original model; these probability deductions are not new RH proofs.
+
+<a id="ou-native-censored-epoch-filter-detail"></a>
+
+**Age censoring of an unfinished instruction.** `ARGUED` Extend the epoch record to a
+[source-holding raw-clock cut](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction)
+under its contract of no advance preview of the pending edge.
+Starting from the original epoch product preparation, suppose $n$ instructions have completed,
+with sum $S_n$, observed current age $a$ and no subsequent jump.
+Then $H_{O,z}(a)=\sum_{t>a}f_{O,z}(t)$ gives the exact posterior
+
+$$
+\pi_{n,a}(\lambda)=
+\frac{\pi_n(\lambda)H_{O,\kappa\lambda}(a)}
+{\sum_\nu\pi_n(\nu)H_{O,\kappa\nu}(a)}.
+$$
+
+Substitution of $\pi_n$ normalizes the likelihood
+$p_\lambda e^{-\kappa\lambda S_n}D_O(\kappa\lambda)^{-n}H_{O,\kappa\lambda}(a)$;
+the remaining factors from completed ray/address records are mark independent.
+Feasible ages satisfy $0\le a<\max T_O$. Every finite mark has a positive survival factor at most one,
+so the denominator is finite and positive. At $a=0$, $H=1$ recovers the epoch posterior;
+at a supported duration use strict $t>a$.
+The first edge after the cut is conditioned on survival; after completion the original persistent kernel continues.
+
+A stationary preparation needs its own initial law. Put $\bar m_O=\sum_\lambda p_\lambda m_O(\kappa\lambda)$.
+Given the complete current ray, the joint mark/age densities under the
+[two stationary preparations](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations) are
+
+$$
+\begin{aligned}
+P^{\mathrm{Palm}}(\lambda,A\in da\mid x)
+&=\frac{p_\lambda H_{O,\kappa\lambda}(a)}{\bar m_O}\,da,\\
+P^{\mathrm{comp}}(\lambda,A\in da\mid x)
+&=\frac{p_\lambda H_{O,\kappa\lambda}(a)}{m_O(\kappa\lambda)}\,da.
+\end{aligned}
+$$
+
+Both normalize because $\int_0^\infty H_{O,z}(a)da=m_O(z)$.
+Observed age gives mark posteriors proportional to $p_\lambda H_{O,z}(a)$ and
+$p_\lambda H_{O,z}(a)/m_O(z)$, respectively. Hidden age instead gives, after integration,
+posteriors proportional to $p_\lambda m_O(z)$ and $p_\lambda$.
+The age conditionals are regular conditional densities almost everywhere;
+the survival formula supplies a natural version at every feasible age.
+Further actual history must condition the joint law again.
+
+**Finite records, population laws and unbounded elapsed time.** Under the original epoch preparation
+or these two stationary preparations, finite data still do not certify the realized mark.
+Given the initial ray, every legal finite word and feasible survival factor is positive at every mark.
+For an exact stationary waiting time with unknown age, use Lebesgue density rather than
+positive point probability of an exact reading. Record laws at different marks are mutually
+absolutely continuous on every finite time window. A fixed orbit's positive minimum duration
+bounds its number of jumps, legal words are countable, and the feasible density support is mark independent.
+An almost surely finite nonanticipating stopping rule also gives no zero-error certificate:
+a positive-probability certificate event meets some finite-time stopping event in positive probability,
+and absolute continuity makes that same event possible at another mark.
+
+At known age, the exact first-jump population ratio at two distinct surviving total durations
+$t_1,t_2>a$ still gives $z$ by the [epoch population inversion](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification),
+replacing $f_j$ by
+$f_{O,z}(t_j)/H_{O,z}(a)$. If only one duration survives, this first-jump law does not identify $z$;
+subsequent complete instructions still can.
+Under the specified stationary phase contract, given $x,z$ with age hidden,
+
+$$
+\Pr(R>r\mid x,z)=\frac{\sum_t(t-r)_+f_{O,z}(t)}{m_O(z)},\qquad
+\Pr(R\le r\mid x,z)=\frac r{m_O(z)}\quad(0<r<t_*(O)).
+$$
+
+Integrating phase within each edge proves these formulas. The exact conditional population law
+therefore determines $m_O(z)$, and then $z$ off the exception.
+It uses no unobserved age as data and makes no assertion for arbitrary alternative age laws
+or assignment of an individual mark from an already mixed population.
+
+From any such cut the time to the $n$th completion is $U_n=R_0+\sum_{j=1}^{n-1}\tau_j$.
+The first residual is bounded, so $R_0/n\to0$; the [complete-duration limit](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification) gives $U_n/n\to m_O(z)$.
+If $C(t)$ counts completions after the cut, nonexplosion and bounded maximum duration give $C(t)\to\infty$.
+The inequalities $U_{C(t)}\le t<U_{C(t)+1}$ imply $C(t)/t\to1/m_O(z)$ almost surely.
+This requires $t\to\infty$ and recovers $z$ off the exception even with hidden initial age.
+The rational exception mass remains $24/Z$ under the epoch preparation and $P^{\mathrm{comp}}$,
+and is $(24/Z)\log2/M_\mu$ under $P^{\mathrm{Palm}}$; recovery applies to the respective complements.
+Known gain is needed for $\lambda=z/\kappa$. Ordinate sign, occurrence labels sharing an absolute ordinate,
+and the calibration ambiguity $z\mapsto z+c$, $w(u)\mapsto w(u)u^{-c}$ with unknown relative weights
+remain as in the epoch argument.
+Source holding changes none of the observation contracts of the geometric results,
+continuous endpoint limit or nearest-endpoint reflection test.
 
 **Which filters of the actual elapsed arc clock preserve positivity?** Keep a symmetric nonnegative edge kernel $A$ on a finite state space and symmetric positive edge durations $\tau_{xy}$. For a real function $f$ on positive elapsed times, form the unnormalized two-instruction kernel
 
