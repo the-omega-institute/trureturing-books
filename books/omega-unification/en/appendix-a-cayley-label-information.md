@@ -186,6 +186,25 @@ M_H\sim\frac{\eta}{48\pi Z}h^4H^3\log H .
 $$
 The logarithm here depends on the detector height. When $hH\to\infty$ the loss per attempted draw satisfies $M_\infty-M_H\sim 3\eta\log H/(8\pi ZH)$. For this estimate the constant harmonic multiplies the Poisson tail mass $\sim\eta\log H/(\pi ZH)$. Each oscillatory tail at frequency $h$ or $2h$ contributes $O(\log H/(hH^2))$ in the smooth density. The zero-count discrepancy adds $O(\log H/H^2+h\log H/H)$ by partial summation. These errors are $o(\log H/H)$. The conditional mean has the same leading loss since $M_H(P_H^{-1}-1)=o(\log H/H)$.
 
+### What does it cost to apply a zero-ordinate gain in a fixed loop time? {#ou-corner-quadratic-control}
+
+In the [common-ordinate comparison](#ou-native-spectral-order-deficit), prepare the signed ordinate $\Gamma$ before the serial run $AB,BA$. The native loops set the two signed axes and give each of the four steps a slot of duration $4\tau$. The actuator `MODEL` prescribes the endpoint rotation about each axis by $h\Gamma$ modulo $2\pi$, where $h=g\alpha$. The four slots occupy $16\tau$. The model charges the time integral of squared angular speed in these slots. Preparation and frame readout have separate costs. We use the rotation metric in which distance to the identity equals the principal angle.
+
+Write $\delta(x)=\operatorname{dist}(x,2\pi\mathbb Z)$. Cauchy–Schwarz bounds the cost of a loop below by $\delta(h\Gamma)^2/(4\tau)$. A constant-speed shortest rotation attains the bound, so the minimum total cost per comparison is $Q=\delta(h\Gamma)^2/\tau$. Define $W$ as the scalar part of the relative commutator formed from two quaternion lifts of the prescribed endpoint rotations, using the same lift of each rotation in both orders. Central signs then cancel. To realize this readout with continuous actuator paths, use the same shortest signed rotation in both occurrences of each loop, including a common choice at a half-turn. Adding a full turn to just one occurrence reverses the sign of the measured relative lift. An actuator required to execute the unwrapped angle has infinite mean quadratic cost under the full Poisson law, since $\mathbb E\Gamma^2$ diverges.
+
+The frozen RH result places the zeros on the critical line. The Poisson law specifies their sampling weights. For fixed width $\eta$, use the normalizer $Z$ of the signed zero law and put $C=\eta/(2Z)$. The [scaled zero counts](#ou-native-order-critical-levy) give the limiting density $\eta/(\pi Z x^2)$ for $h|\Gamma|$ after division of its law by $h\log(1/h)$. This limit applies to the function $\delta(x)^2$, which is bounded by $\pi^2$ and at most $x^2$ near zero. Indeed the zero count gives $\mathbb E[\Gamma^2\mathbf1_{|\Gamma|\le H}]=O(H\log(2+H))$. Thus the contribution from $h|\Gamma|\le d$ after normalization has limiting upper bound $O(d)$, and that from $h|\Gamma|\ge M$ is $O(1/M)$. Folding the integral into intervals of length $2\pi$ gives
+$$
+\int_0^\infty\frac{\delta(x)^2}{x^2}\,dx
+=\int_0^\pi\frac{\theta^2}{4\sin^2(\theta/2)}\,d\theta=2\pi\log2.
+$$
+The first equality sums the reciprocal squares at $\theta+2\pi j$ over integer $j$. Integration by parts in the second uses $\int_0^\pi\log\sin(\theta/2)\,d\theta=-\pi\log2$.
+
+It follows that $\mathbb EQ\sim4C(\log2)(h/\tau)\log(1/h)$. The [mean order loss](#ou-native-order-sampling-time) obeys $\mathbb E(1-W)\sim(C/2)u h\log(1/h)$ with $u=1-a^4$. Their ratio gives
+$$
+\frac{\mathbb E(1-W)}{u\tau\,\mathbb EQ}\longrightarrow\frac1{8\log2}.
+$$
+For fixed positive gain the mean cost diverges logarithmically as the arcs shrink. If the apparatus may instead choose $g(t)>0$ with $h\to0$ and $\limsup\mathbb EQ\le P$, its limiting upper bound for $\mathbb E(1-W)/(u\tau)$ is $P/(8\log2)$. For $P>0$ this value is attained asymptotically by taking $g(t)\sim PK/[4C(\log2)\log(1/\alpha)]$, since $\tau/\alpha\to K$. Here $P$ bounds the expected integrated cost of one comparison. Dividing that cost by its duration would give a rate budget.
+
 ### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` In the native right-corner order test, suppose the apparatus can multiply each loop's calibrated angle by its own known gain while preserving its axis, and can reuse the same pair of signed ordinates $(\Gamma_1,\Gamma_2)$ for both orders. Divide the mean lift deficit by the positive geometric factor from the preceding calculation. With effective angle scales $h,k$ this gives $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$, where $X_h(x)=1-\cos(hx)$. The single-channel calibrations give $D_j(h)=\mathbb E X_h(\Gamma_j)$. [Spectral order deficit](#ou-native-spectral-order-deficit) · [Order of two native right corners](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
