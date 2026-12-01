@@ -18,7 +18,7 @@ At common constant speed $v_0$, a lap takes $2(a+b)/v_0$. If the total duration 
 
 ## 3.4.1.1.7.2 Scanning prime powers through rectangle transport {#clock-ou-native-rectangle-prime-slopes}
 
-`MODEL` Fix the logarithmic time budget above and multiply the lifted real integral by a calibrated gain $\kappa>0$. For $n_k\ne0$, varying the aspect ratio over $0<r<1$ makes the limiting parameter $s=2Lr/(1+r^2)$ range over $(0,L)$, where $L=\kappa |n_k|T/K$. Use the arithmetic reading $F_\eta(s)=Z^{-1}\sum_\gamma\eta e^{i\gamma s}/(\eta^2+\gamma^2)$ with $Z=Z_\eta(0)$ and $\eta>0$. Assume classical RH and include every signed zero ordinate $\gamma$ with multiplicity. Pairing makes the reading real.
+`MODEL` Fix the logarithmic time budget above and multiply the lifted real integral by a calibrated gain $\kappa>0$. For $n_k\ne0$, varying the aspect ratio over $0<r<1$ makes the limiting parameter $s=2Lr/(1+r^2)$ range over $(0,L)$, where $L=\kappa |n_k|T/K$. Use the arithmetic reading $F_\eta(s)=Z^{-1}\sum_\gamma\eta e^{i\gamma s}/(\eta^2+\gamma^2)$ with $Z=Z_\eta(0)$ and $\eta>0$. By [@thm-ou-ch03-imported-rh], every nontrivial zero lies on the critical line. Include every signed zero ordinate $\gamma$ with multiplicity. Conjugate pairing makes the reading real.
 
 `ARGUED` On $s>0$ the Guinand–Weil explicit formula gives the following distributional identity, with $\Lambda$ the von Mangoldt function,
 
@@ -56,7 +56,126 @@ On integration by parts the jumps of the window slope at $-d,0,d$ are $1,-2\cosh
 
 Suppose each real sample has absolute error at most $\delta$, with calibrated gain, $Z$, and background integral. The statistic's error is bounded by $(2Z/\eta)[1+\cosh(\eta d)]\delta$. The error intervals for an empty window and a centered single atom are strictly separated when $\delta<\Lambda(m)\tanh(\eta d/2)/(4Z\sqrt m)$. This is the threshold for this statistic when the three errors may independently take either sign. A finite experiment also requires realizing the prescribed lags for the three samples.
 
-`MODEL` A finite example fixes the parameters of the prime-power scan. Take one lap, $q_+$, $n=k$, and unit gain. Set the budget so that $\cos a\cos b=9/25$. The rectangle can vary continuously from a vanishing edge to $a=b=2\arctan(1/2)$. The accessible lag includes all positive values up to $2a\sin a=(16/5)\arctan(1/2)>1.48$. At spectral width $\eta=1/2$, classical RH gives
+**Moving the window centers to cancel the leading zero-cutoff bias (written argument, `ARGUED`).** If both neighboring prime-power addresses $\log8=a$ and $\log9=b$ are accessible, the frequency windows can move with the height cutoff. Put $B=b-a$ and take $m=2,4$. The profiles are $F_2(z)=1-|z|$ for $|z|\le1$, $F_4(z)=1-6z^2+6|z|^3$ for $|z|\le1/2$, and $F_4(z)=2(1-|z|)^3$ for $1/2\le|z|\le1$, vanishing outside their support. They are the densities of averages of $m$ independent uniform variables on $[-1,1]$, divided by their peak values $p_m(0)$, with $p_2(0)=1,\ p_4(0)=4/3$. Their real even zero tests are $h_{m,c}(t)=B\operatorname{sinc}^m(Bt/m)\cos(ct)/(\pi p_m(0))$, with $\operatorname{sinc}(x)=\sin(x)/x$ extended continuously at zero. In the angular-frequency convention the Fourier transform is $F_m((u-c)/B)+F_m((u+c)/B)$.
+
+Retain classical RH and a right-closed height cutoff, counting multiplicities. Write $\mathcal B(u)=2\cosh(u/2)-e^{-u/2}/(1-e^{-2u})$. The same explicit formula gives the background-calibrated reading
+
+$$
+Y_{m,H}(c)=\int F_m((u-c)/B)\mathcal B(u)\,du
+-\frac{2B}{p_m(0)}\sum_{0<\gamma\le H}\operatorname{sinc}^m(B\gamma/m)\cos(c\gamma).
+$$
+
+Take centers $c_L=a+k/H,\ c_R=b-k/H$ with $z=k/(BH)\in[0,1/4]$. The positive frequency support contains just the prime powers $8,9$, since its exponential range lies in $[64/9,81/8]$. The full-spectrum reading vector is $M_mw$, where $w=(\log2/\sqrt8,\log3/3)^{\mathsf T}$, both diagonal entries of the matrix are $F_m(z)$ and both off-diagonal entries are $F_m(1-z)$. The symmetric and antisymmetric components are scaled by the sum and difference of the two coefficients. The inverse maximum norm is $G_m=[F_m(z)-F_m(1-z)]^{-1}$, bounded by $2$ and $16/11$ for the two kernels, respectively, and tending to one as $H\to\infty$. Retaining the address labels recovers both masses. Erasing the labels recovers their class under interchange.
+
+Use Landau's fixed-frequency formula $S_u(t)=\sum_{0<\gamma\le t}e^{iu\gamma}=-t\Lambda(e^u)e^{-u/2}/(2\pi)+R_u(t)$, with $R_u(t)=O_u(\log(2t))$ for $u>0$, and apply partial summation with $f(t)=t^{-m}e^{i\kappa t/H}$. Since $|f'|\le mt^{-m-1}+|\kappa|t^{-m}/H$, the remainder $-f(H)R_u(H)-\int_H^\infty f'R_u\,dt=O(H^{-m}\log H)$ is uniform for bounded $\kappa$. The leading term is $-\Lambda(e^u)e^{-u/2}H^{1-m}\int_1^\infty v^{-m}e^{i\kappa v}\,dv/(2\pi)$. [Fixed-frequency formula, Gonek equation (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
+
+Expand $\sin^m v$ as $\sum_j q_j e^{2ijv}$, where $q_j=(-1)^j2^{-m}\binom{m}{m/2+j}$ and $-m/2\le j\le m/2$. The left window uses fixed frequencies $a+2jB/m$ and the right window uses $b+2jB/m$, with modulation $\kappa=k,-k$, respectively. Only the central frequency and the endpoint toward the other address contribute linear terms. Let $Q_m$ have diagonal entries $q_0$ and off-diagonal entries $q_{m/2}$, and put $\Phi_m(k)=\int_1^\infty v^{-m}\cos(kv)\,dv$. Taking the largest remainder constant of the finitely many fixed frequencies gives the vector difference
+
+$$
+Y_{m,H}-M_mw=-\frac{m^m H^{1-m}}{\pi p_m(0)B^{m-1}}\,\Phi_m(k)Q_mw+O(H^{-m}\log H).
+$$
+
+At fixed centers $k=0$, $\Phi_m(0)=1/(m-1)$ and the eigenvalues of $Q_m$ are $(1/4,3/4)$ and $(7/16,5/16)$, respectively. The maximum coordinate truncation bias for the actual two masses is thus $\Theta(H^{1-m})$. Integration by parts gives $\Phi_2(k)=\cos k-k(\pi/2-\operatorname{Si}(k))$ and $\Phi_4(k)=\cos k/3-k\sin k/6-k^2\Phi_2(k)/6$, with $\operatorname{Si}(k)=\int_0^k\sin v\,dv/v$. Alternating Taylor remainder bounds verify a sign change of $\Phi_2$ in $(0.87547510432583495,0.87547510432583500)$ and of $\Phi_4$ in $(1.14562955559984078,1.14562955559984082)$. Choose an exact root $k_m$ in the corresponding interval for each kernel. The leading truncation bias cancels in both windows, giving reconstruction biases of $O(H^{-2}\log H)$ and $O(H^{-4}\log H)$, respectively. Using approximate roots $k'_H$ for the displacements $k'_H/H$ preserves these bounds when $|k'_H-k_m|=O(\log H/H)$, since $\Phi'_m$ is bounded near the root. When the actual centers are used in the inverse, additional reading errors bounded by $\eta$ contribute at most $G_m\eta$ to the maximum-norm error. The asymptotic constants depend on the fixed bandwidth and frequencies. Accurate window calibration and the realization of the two arithmetic readings through geometric lags belong to the instrument model.
+
+`ARGUED` Could a continuous scan of the entire window tolerate more noise? Translate the suspected position $\log m$ to $0$ and scan $[-a,b]$ with $a,b>0$. Assume the analytic background on the window is known and treat the two homogeneous coefficients left by data outside the window as free. Compare an empty window with a single known slope jump $J=(\eta/Z)\Lambda(m)/\sqrt m>0$ at $0$. The smallest uniform distance between the two classes of local curves is
+
+$$
+E=\frac{J}{\eta\bigl[\coth(\eta a/2)+\coth(\eta b/2)\bigr]} .
+$$
+
+To construct an extremal difference $f$, assign the values $E,-E,E$ at $-a,0,b$ and solve $f''=\eta^2 f$ on each side. In the outward coordinate $x$ on a side of length $\ell$, the solution is $E\sinh(\eta(x-\ell/2))/\sinh(\eta\ell/2)$. It is monotone and stays within absolute value $E$. Its two pieces give exactly the prescribed derivative jump $J$ at the center. Subtracting this extremizer from any other difference with the same jump gives a homogeneous solution across the center. Reducing the absolute error below $E$ at all three sample positions would force two sign changes in this solution, whereas a nonzero $\alpha e^{\eta x}+\beta e^{-\eta x}$ has at most one zero. The three readings therefore already attain the lower bound for uniform distance.
+
+With independently bounded absolute error $\delta$ per reading, guaranteed discrimination holds precisely for $\delta<E/2$. At equality the midpoint of the two extremal curves is consistent with both models throughout the window. For fixed total width, strict convexity of $\coth$ on the positive half-line gives the greatest noise tolerance at $a=b$. For $a=b=d$ the threshold is $J\tanh(\eta d/2)/(4\eta)$, agreeing with the three-point statistic above. This observation model calibrates the local background. Additional global spectral information can constrain the two free coefficients.
+
+`MODEL` Can the first prime power reveal which stages of a four-leg route reuse a draw of a zero ordinate? Suppose each preparation chooses a random partition $\Pi$ of the four positions. Each block independently draws a signed zero ordinate from the same centered Poisson-weighted law above, with all positions in that block reusing its draw. For a nonempty subset $S$, apply an equal delay $s/|S|$ at its positions and read the mean total-phase cosine $R_S(s)$. Conditional on $\Pi$, the characteristic function is $\prod_C F_\eta(|C\cap S|s/|S|)$ over blocks meeting $S$. Sign symmetry makes the reading real. If $S$ is contained in one block, its derivative jumps at $s=\log 2$ by $J=(\eta/Z)\log(2)/\sqrt2$. Otherwise every factor has argument strictly between $0$ and $\log 2$ at the scan point and is smooth nearby. Dividing the slope jump of the mixed reading by $J$ therefore gives the probability that $S$ lies in one block. This uses the explicit formula above. Independent draws in separate blocks are an instrument assumption. Two draws that happen to return the same ordinate still count as separate draws.
+
+`ARGUED` Scanning every subset separately can miss dependence. One preparation chooses the partitions $12|34$ or $1|2|3|4$ with equal probability. Another chooses $12|3|4$ or $1|2|34$ with equal probability. Every subset has the same probability of lying in one block, yet the probabilities that each of the two indicated pairs shares a block internally are $1/2$ and $0$ for the simultaneous event.
+
+An instrument that can redraw zeros independently under the same $\Pi$ and read one subset on each trial can also measure the expected product of the two cosines. It must retain the partition and refresh the draws between trials. For two disjoint pairs of positions, take the first-derivative jump in each delay variable at $\log 2$. Conditional on $\Pi$ the expected product factors, so the two jumps multiply. Dividing by $J^2$ gives the joint probability that each pair shares a block internally. Doing this for the $3$ pairings of four positions recovers the probabilities of all $15$ partitions. For each target partition $\pi$, let $z_\pi$ be the probability that each of its blocks is contained in a block of $\Pi$. Normalization, the single-subset experiments and the two-subset experiments above give all these values. Starting with the coarsest partition, recover the probability of exactly $\pi$ by $p_\pi=z_\pi-\sum_{\tau\text{ strictly coarser than }\pi}p_\tau$.
+
+`MODEL` The two preparations above agree on every subset's slope jump at the first prime power. If each stage admits phase reversal, set the four delays to $(t,-t,t,-t)$ and record one cosine of the total phase per preparation. Put $f=F_\eta(t)$. A pair sharing a draw cancels its two opposite delays. Independent draws on the pair give cosine mean $f^2$. For the equal mixture of $12|34$ and $1|2|3|4$ the mean total reading is $(1+f^4)/2$. For the equal mixture of $12|3|4$ and $1|2|34$ it is $f^2$. Their difference is $(1-f^2)^2/2$. Each record uses one preparation, with repetition needed to estimate its expectation.
+
+`CERT` Take centered Poisson width $\eta=1/2$ and $t=1/16$. The combined mass of positive ordinate $j$ and its negative is $[\lambda_1(1/4+\gamma_j^2)]^{-1}$. The tabulated $\widehat\gamma_j$ has absolute error at most $3\times10^{-9}$, and $\lambda_1=1+\gamma_{\rm E}/2-\log(4\pi)/2<0.023096$, with $\gamma_{\rm E}$ Euler's constant. For the combined mass of both signs use the lower bound $w_j=10^{-12}\lfloor10^{12}/[0.023096(1/4+(\widehat\gamma_j+3\times10^{-9})^2)]\rfloor$, rounding down to a multiple of $10^{-12}$. For the first $1500$ entries compute $\sum_j w_j\cos(t\widehat\gamma_j)$, add and subtract the unallocated mass $1-\sum_j w_j$, and include the angular uncertainty of the tabulated ordinates. This gives $|f|<0.032$. The first mean is therefore at least $1/2$, and the second is below $0.001024$. Compare the mean cosine of $160$ independent preparations to the threshold $1/4$, selecting the first model above the threshold. Ideal readings lie in $[-1,1]$. The probability of either kind of misclassification is below $0.01$ because the one-sided Hoeffding bound is at most $\exp[-160(1/4-0.001024)^2/2]$. This sample size assumes calibrated signed delays and ideal cosine readings. [Zero table and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+`ARGUED` Recording a single cosine of the total phase per preparation can recover the full distribution of random partitions of four positions. Allow the four leg delays to follow calibrated ratios $c=(1,s,s^2,s^3)$, with $s>0$ and adjustable common scale $t\ge0$. Preparations are independent, the partition probability vector $p$ is fixed, and each block draws independently from the same known, sign-symmetric discrete zero spectrum. Conditional on the partition $\pi$, the mean of one reading is
+
+$$
+G_\pi(t)=\prod_{C\in\pi}F_\eta\!\left(t\sum_{j\in C}c_j\right).
+$$
+
+Separate preparations at each delay estimate $\sum_\pi p_\pi G_\pi(t)$. There are delay ratios and $14$ nonzero scales for which these scalar means and the normalization $\sum_\pi p_\pi=1$ uniquely determine all $15$ weights.
+
+Consider the four ordinates actually drawn. Group positions with equal values into an observed partition $\rho$. It can only equal or coarsen the preparation partition $\pi$. Ordering by refinement makes the matrix of conditional probabilities triangular. A diagonal entry is the probability that $|\pi|$ independent draws have distinct values. It is positive whenever the spectrum contains at least four distinct atoms of positive mass. Accidental equality between independent block draws contributes only off the diagonal. Thus the $15$ conditional laws of the four ordinates are linearly independent.
+
+Let $S$ be the countable set of atoms. Two distinct tuples $x,y\in S^4$ project to the same total frequency only if $s$ is a root of the nonzero polynomial $(x-y)\cdot(1,s,s^2,s^3)$. Excluding these at most countably many positive roots makes a single projection injective on all tuples. Their projected laws remain linearly independent. Each projected law is sign-symmetric, so its cosine transform is its characteristic function at every real argument. Uniqueness of characteristic functions makes the functions $G_\pi$ linearly independent on $t\ge0$. Their evaluation rows span the full $15$-dimensional space. Starting with the row of ones at $t=0$, one can select another $14$ rows to obtain an invertible matrix $M$. For fixed settings each scalar mean supplies one linear constraint, so identifying arbitrary weights in the simplex requires at least these $14$ constraints.
+
+If the preparation conditions on a finite height cutoff and retains four distinct atoms, the functions $G_\pi$ are finite cosine sums and hence real analytic. Their evaluation rows span the full space on any open delay interval, from which one can select the required nonzero scales. For the complete countable spectrum the argument on the full ray gives existence of a finite set of settings. Once the matrix is calibrated, absolute errors at most $\delta$ in the means give coordinate errors at most $\|M^{-1}\|_\infty\delta$ under direct linear inversion. The scan range and conditioning must be assessed for the chosen spectrum and instrument.
+
+`CERT` Can all delays be specified in advance, with an error bound for the recovered partition probabilities? Keep the centered Poisson width $\eta=1/2$, allow independent control of delay signs, and set $t=1/16$. Assign one integer row $d^\pi$ to each partition $\pi$ of the four positions, ordering positions within a block from smallest to largest. Give singleton blocks the value $0$. If there is just one nonsingleton block, assign its $m$ positions the values $(1,\ldots,1,1-m)$. For two pairs, assign $(1,-1)$ to the block containing the smallest position and $(2,-2)$ to the other. The delays are $t d^\pi$. The all-zero row gives normalization $1$. Each of the other $14$ rows measures one total-phase cosine mean.
+
+For the actual partition $\tau$, sum the integer gains within each block $C$. Put $f_k=F_{1/2}(kt)$. The readout matrix is $M_{\pi\tau}=\prod_{C\in\tau} f_{|\sum_{j\in C}d^\pi_j|}$ and the largest index is $3$. If $p$ is the true partition probability vector, the means form $Mp$. On the full zero spectrum these fixed settings satisfy $\|M^{-1}\|_\infty<180$. With an exactly calibrated $M$, absolute errors at most $\epsilon$ in each mean therefore give absolute errors at most $180\epsilon$ in each recovered probability.
+
+To reproduce the bound, use $f_0=1$ and enclose $f_1,f_2,f_3$ in closed intervals of half-width $0.0236$ around $0.0077,-0.1946,-0.1918$, respectively. Sum the certified lower masses of the first $1500$ ordinates times their phase cosines, allowing the full unallocated mass as error. Let $A$ be the matrix computed at the interval centers. For factors with centers $c_j$ and radii $r_j$ set $\Delta_{\pi\tau}=\prod_j(|c_j|+r_j)-\prod_j|c_j|$, using radius $0$ at index zero. Rational elimination gives $\|A^{-1}\|_\infty<26.72$ and $\||A^{-1}|\Delta\|_\infty<0.8513$, with entrywise absolute values on matrices. The geometric series yields $\|M^{-1}\|_\infty\le\|A^{-1}\|_\infty/(1-\||A^{-1}|\Delta\|_\infty)<180$. These enclosures certify invertibility for the full-spectrum matrix. If the matrix itself is calibrated from measurements, its calibration error must also enter the inversion.
+
+`CERT` If a clock can accumulate phase only in the forward direction, $14$ nonzero settings still recover the $15$ probabilities. Keep the centered Poisson width $\eta=1/2$ and the independent draws across blocks. Each four-digit string below lists the four delay coefficients in stage order, in units of $2/5$. The first six settings place the same delay on each of the six possible pairs of positions.
+
+$$
+0022,\ 0202,\ 0220,\ 2002,\ 2020,\ 2200,\quad
+2110,\ 2101,\ 0112,\ 1021,\quad
+3331,\ 1111,\ 1331,\ 3311 .
+$$
+
+Add the normalization row $0000$ and construct the matrix by the block products above. The largest sum of coefficients within a block is $10$. On the full zero spectrum its inverse satisfies $\|M^{-1}\|_\infty<67$. With an exactly calibrated matrix, absolute error at most $\epsilon$ in each mean cosine therefore gives absolute error at most $67\epsilon$ in each recovered partition probability.
+
+For $k=1,\ldots,10$ the values $F_{1/2}(2k/5)$ lie in intervals of half-width $0.000970$ around the following centers in order:
+
+$$
+0.111272,\ 0.085979,\ 0.057252,\ -0.389590,\ -0.154115,\ -0.343811,\ -0.127128,\ 0.044310,\ 0.129199,\ 0.239373.
+$$
+
+For the first $100000$ tabulated ordinates, multiply each lower mass bound by an enclosure for its phase cosine. The unallocated mass under the same normalization is less than $0.000968$ and is included in the interval bounds. Rational elimination as above gives $\|A^{-1}\|_\infty<52.32$ and $\||A^{-1}|\Delta\|_\infty<0.217$, yielding the stated error factor. The settings use only forward or zero delay, with maximum individual delay $6/5$. [Zero data and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+`CERT` The ten published interval centers also give an estimator that can be used directly. Let $A$ be the matrix at those centers, $M$ the exact full-spectrum matrix and $p$ the partition probability vector. Collect $N$ independent preparations at each nonzero setting, recording ideal total-phase cosines in $[-1,1]$. Let $\widehat m$ contain the empirical means and set the normalization row exactly to $1$. The estimator $\widehat p=A^{-1}\widehat m$ uses only the listed centers and the observations. With probability at least $0.99$, all $15$ coordinates simultaneously satisfy
+
+$$
+|\widehat p_i-p_i|\le0.01775+\sqrt{2(298.38)\log(3000)/N}.
+$$
+
+For example, $710000$ independent preparations per setting give simultaneous absolute errors below $0.10$. With $4600000$ per setting the bound falls below $0.05$. These are sufficient counts under the specified ideal readout model.
+
+The first term comes from the finite widths of the spectral enclosures. Expand each entry of $A^{-1}M-I$ in the ten errors $h_k$ about the stated centers. Collect like monomials before summing their absolute bounds with $|h_k|\le0.000970$. Every resulting entry is bounded in absolute value by $0.01775$. Occurrences of the same $h_k$ across the matrix refer to the same spectral calibration error. Because $p$ is nonnegative with sum $1$, the entrywise bound controls the bias on every probability vector. The second term covers sampling. In each row of $A^{-1}$, sum the squared coefficients outside the normalization column. The largest such sum is below $298.38$. The weighted Hoeffding inequality for the independent bounded cosines, followed by a union bound for both tails of the $15$ coordinates, gives the displayed guarantee.
+
+`MODEL` If the four-leg delay experiment has an unknown common phase gain $g$, can its partition probabilities and gain both be inferred from the same data? First take the full centered spectrum above. The readout matrix $M(1)$ is invertible at $g=1$, and its entries are continuous in $g$. For any interior probability vector $p$, the exact data $M(1)p$ also equal $M(g)p(g)$ at every gain sufficiently close to $1$, where $p(g)=M(g)^{-1}M(1)p$ stays strictly positive. The normalization row keeps its sum at $1$. Thus these settings alone leave an interval of indistinguishable gains even with exact means.
+
+`CERT` Conditioning on the first four conjugate pairs and renormalizing also gives an explicit change in the partition probabilities. Take positive ordinates $14.134725142,21.022039639,25.010857580,30.424876126$ with error half-width $0.000000003$ each and pair masses proportional to $(1/4+\gamma^2)^{-1}$. Use the same nonnegative delays on this finite preparation. Give each partition probability $1/15$ in $p$. The exact readings at gain $1.00001$ are reproduced at gain $1$ by $p'=M(1)^{-1}M(1.00001)p$. Interval elimination gives $0.06656<p'_j<0.06673$. On row $0022$, changing the gain at fixed $p$ increases the mean cosine by a quantity in $(0.000023,0.000025)$, so $p'\ne p$. [Tabulated ordinates](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+For that same finite preparation, add a reference experiment in which all stages are known to share one ordinate. Write $F(t)=\mathbb E\cos(t\Gamma)$ and suppose its click probability is $q_t=b+h[1-F(gt)]/2$, with $h>0$ and $b,h,g$ constant across reference settings and giving valid probabilities. Use the three delays $t=0,2/5,4/5$. The difference ratio
+
+$$
+\frac{q_{4/5}-q_0}{q_{2/5}-q_0}
+=\frac{1-F(4g/5)}{1-F(2g/5)}
+$$
+
+cancels the dark-count offset and contrast. On $0.999\le g\le1.001$ the denominator $1-F(2g/5)>0.746$, and the derivative of the right side with respect to $g$ lies in $(-8.37,-8.28)$. To reproduce the bounds, divide the gain interval into $1000$ equal parts and apply interval arithmetic to the weighted cosine sum and its derivative on each. Exact reference means identify the gain on this interval. The zero delay and one nonzero delay then give $b,h$ respectively. This calibration requires a reference preparation with known block structure.
+
+`CERT` How accurately can the four-pair preparation be calibrated when both the references and the four-leg readings have errors? Keep the finite preparation and fixed detector above, assume $0<h_0\le h\le1$, and take the unknown gain in $I=[0.999,1.001]$. Suppose every reference and partition-experiment click probability has absolute error at most $\epsilon$. Put $d_*=0.373h_0$ and require $2\epsilon<d_*$. Project the observed difference ratio onto the range of the theoretical ratio over $I$, then invert the monotone function above to obtain $\widehat g$. Then
+
+$$
+|\widehat g-g|\le Z=\frac{2\epsilon(1+1.087)}{8.28(d_*-2\epsilon)} .
+$$
+
+The reference denominator $q_{2/5}-q_0$ is at least $d_*$. The numerator and denominator each have error at most $2\epsilon$, and the true ratio is below $1.087$. These bounds and the lower bound on the slope magnitude give the result. Set $\widehat b=\widehat q_0$ and project $2(\widehat q_{2/5}-\widehat q_0)/[1-F(2\widehat g/5)]$ onto $[h_0,1]$ to get $\widehat h$. Since $1-F(2g/5)>0.746$ and its gain derivative has magnitude below $1.5$, we have $|\widehat h-h|\le H=(4\epsilon+1.5Z)/0.746$.
+
+For each reported partition-experiment probability $\widehat q_j$, estimate the mean cosine by $1-2(\widehat q_j-\widehat b)/\widehat h$. Keep the normalization row fixed at $1$. Inverting with $M(\widehat g)$ yields
+
+$$
+\|\widehat p-p\|_\infty
+\le 28.63\left[(4\epsilon+2H)/h_0+15.43Z\right].
+$$
+
+On $I$ one has $\|M(g)^{-1}\|_\infty<28.63$ and every entry has gain derivative of magnitude below $15.43$. To reproduce these bounds, split $I$ into $100$ equal subintervals, invert the matrices over each using the preceding ordinate enclosures, and differentiate the block products. Since the true probabilities sum to $1$, matrix drift changes each predicted mean by at most $15.43Z$. The other terms come from removing the dark-count offset and contrast. For example, $h_0=0.8$ and $\epsilon=0.0001$ give gain error below $0.000170$ and error below $0.16$ in every partition probability. If $\epsilon$ is statistical, the conclusion holds on the event that all input errors simultaneously meet the bound.
+
+`MODEL` A finite example fixes the parameters of the prime-power scan. Take one lap, $q_+$, $n=k$, and unit gain. Set the budget so that $\cos a\cos b=9/25$. The rectangle can vary continuously from a vanishing edge to $a=b=2\arctan(1/2)$. The accessible lag includes all positive values up to $2a\sin a=(16/5)\arctan(1/2)>1.48$. At spectral width $\eta=1/2$, the centered Poisson law gives
 
 $$
 Z_{1/2}(0)=\frac{\xi'(1)}{\xi(1)}
@@ -76,6 +195,12 @@ $$
 
 With $\epsilon=0.15$ and $M=631$ the right side is below $0.01$. Thus with exact background and spectral normalization, no lag bias, and the stated independent sampling, a total of $3786$ records suffices for all six means to fall within tolerance with probability at least $0.99$. This is a sufficient design bound. Systematic error in preparation or clock calibration would consume part of the same error budget.
 
+**How many zero pairs distinguish the two arcs? (model, hand derivation and interval calculation).** Keep the three-sample prime-$2$ readout and compare one direct arc with two equal orthogonal legs. At the first positive zero ordinate $\gamma_1$, put $a=2\arctan(1/(2\gamma_1))$ and $\Delta=2a-\arccos(\cos^2a)$. Calibrate the nominal lags of the direct and broken routes to $c=\log2$ and $b=c+\Delta$. The actual lag on either route may differ from its center by at most $\tau=0.01$, with the same offset on all three samples of a preparation. Set $h=\Delta-\tau$ and $\eta=1/2$. Use the same fixed background baseline and retain only the three-sample linear contrast.
+
+Suppose the instrument can isolate the conjugate zero pairs indexed by $J$, retaining their original weights and the full normalization $Z=Z_{1/2}(0)$. Its clean contrast is $S_J(s)=\sum_{j\in J}w_j\cos(\gamma_j s)$ up to a common constant, with $w_j=2[\cos(\gamma_jh)-\cosh(\eta h)]/[\eta(\gamma_j^2+\eta^2)]$. Independent errors bounded by $\delta$ on each normalized raw sample allow all contrast errors in $[-N\delta,N\delta]$, where $N=2Z[1+\cosh(\eta h)]/\eta$. The clean response on each lag interval ranges over a compact interval. Their distance divided by $2N$ is the critical raw error, and guaranteed classification requires a strictly smaller error.
+
+At $\delta=0.01$, taking the leading $K$ pairs in height order succeeds exactly for $K=14$ or $K\ge17$. Pair 14 raises the critical value to approximately $0.01240928$. With 15 and 16 pairs it falls to $0.00856389$ and $0.00922455$. Interval arithmetic bounds the responses on the finite prefixes. Beyond the first 2116 pairs the omitted mass of the complete spectrum gives a uniform critical value above $0.01007686$. If distinct indices can be selected freely, three suffice. The unique triple maximizing the critical value is $\{10,13,20\}$, with critical value approximately $0.01306991$. Comparing the adjacent endpoints of the two lag intervals bounds the critical value of every two-pair set below $0.009404$. For triples the endpoint comparison and a bound on the higher indices leave only $10,13,20,27$ as possible indices for a maximizer. Comparing the extrema of the surviving three-term responses on both intervals identifies the optimal triple. [Fixed weights, interval certificates and index selection](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287659279)
+
 `ARGUED` The same spectral reading can calibrate a clock offset. For nominal lag $s$ and actual lag $s+x$, the full signed Poisson spectrum gives
 
 $$
@@ -87,6 +212,76 @@ $$
 The first inequality applies Cauchy–Schwarz to the expectation of $e^{is\Gamma}(e^{ix\Gamma}-1)$. The second uses the real cosine response of the paired zeros. Its error is $\mathbb E[\cos(s\Gamma)(\cos(x\Gamma)-1)]$, whose modulus is at most $\mathbb E[1-\cos(x\Gamma)]$. If offsets $+x$ and $-x$ can be imposed with equal probability independently of the ordinate, the symmetrized reading still admits one bounded outcome per draw.
 
 For example, retain the preceding statistical tolerance of $0.15$ and bound systematic bias by $0.006$. Their sum is below the exact threshold for the prime two window. For a one-sided offset it suffices that $1-F_\eta(x)\leq0.000018$. For equiprobable opposite offsets it suffices that $1-F_\eta(x)\leq0.006$. Both conditions measure the same normalized response near the origin and can be checked against the instrument's offset calibration.
+
+**Locating two clock shifts by feedback (model, hand derivation).** If the clock can take two shifts on individual preparations, can population readings recover both shifts and their weights? Let the law of $T$ have at most two atoms on a known interval $[L,L+H]$, with $0<H<d$ and $\eta>0$. At every setting assume the window isolates the same known prime power. Correct the background on each preparation and divide by its known prime-power mass. The instrument reports the exact population reading $O(c)=\mathbb E W_d(T-c)$ of the same law and can select the next center from earlier readings.
+
+First read the left endpoint $L$. Since $f(t)=W_d(t-L)$ decreases strictly on the known interval, $c=f^{-1}(O(L))$ is unique. Read $O(c)$ and put $D=W_d(0)-O(c)$. If $D=0$, all the mass is at $c$. Otherwise the two atoms satisfy $x<c<y$. Let $p$ be the mass at $x$ and $K=\cosh(\eta d)$. The bounds $1\le|f'|\le K$ and the identity $p(f(x)-f(c))=(1-p)(f(c)-f(y))$ place the ratio of $p(c-x)$ and $(1-p)(y-c)$ between $1/K$ and $K$. Hence $D\le K(K+1)\min(c-x,y-c)$. The third center $c'=c+D/[2K(K+1)]$ also lies strictly between the atoms.
+
+Why do these three readings suffice? Put $X=e^{\eta(x-L)},Y=e^{\eta(y-L)},E=e^{\eta d}$ and $U=pX,V=p/X,J=(1-p)Y,Z=(1-p)/Y$. At each of the two interior centers, set $k=e^{\eta(c-L)}$ or $e^{\eta(c'-L)}$. The corresponding $2\eta O$ has the form $Ak+B/k$, where $A=EZ-V/E$ and $B=EU-J/E$. The distinct centers determine $A,B$. The endpoint reading now gives $V-U=(2\eta O(L)-A-B)/(E+1/E)$. As functions of $V$, all of $U,J,Z$ are affine with positive slope. Where all four are positive, the left side of $\sqrt{UV}+\sqrt{JZ}=1$ increases strictly, and the input model guarantees a root. Thus $p=\sqrt{UV},X=\sqrt{U/V},Y=\sqrt{J/Z}$ recover positions and weights.
+
+Two adaptive centers cannot identify every two-atom law. Fix a first reading and choose two disjoint open intervals of possible atom positions whose point responses straddle that reading. The weights can vary continuously to keep the first reading fixed, so the second center is fixed too. Its response is a continuous function of the position pair. On a small circle of such pairs, the difference between responses at opposite ends of a diameter changes sign after half a turn. Somewhere two distinct pairs therefore give the same second reading. If the first point response is constant, take equal weights. This minimum number of readings concerns deterministic feedback from exact population means. [Reconstruction, the two-reading lower bound and noisy center selection](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286493397)
+
+`ARGUED` Take six readings $Y_j=g_kF_k(s_j)+b_k$ at each bandwidth $k=\eta,2\eta$ on the same calibrated grid $s_j=s_0+jd$ ($j=0,\ldots,5$, $0<s_0<s_5<L_N$). Each set has its own unknown positive gain and constant offset. Suppose both satisfy the local Poisson identity with known background $B$ and the same finite nonzero positive source $\mu$ on $[s_2,s_3]$. Center the hat $W_i$ of half-width $d$ at $s_i$, using bandwidth $k$, and put $I_i=\int W_iB$ and $r_i=\int W_i\,d\mu$. The three-point contrast of $F_k$ is $(k/Z_k)(r_i-I_i)$. [Three-point hat integral and background correction](https://github.com/the-omega-institute/trureturing-books/blob/90a828d62e23e2b53cf6f4f97ab65919e39688f1/books/omega-unification/zh/ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
+
+Write $c_k=2\cosh(kd)$ and $y_i=Y_{i-1}-c_kY_i+Y_{i+1}$. Then $y_i=(2-c_k)b_k+\lambda_k(r_i-I_i)$, with effective gain $\lambda_k=g_kk/Z_k$. The two outer hats vanish on the central cell, including its endpoints. Since $B$ increases, $J=I_4-I_1>0$. With $\tau_i=(I_i-I_1)/J$, the outer contrasts calibrate each set and cancel its offset:
+
+$$
+\lambda_k=\frac{y_1-y_4}{J},\qquad
+r_i=\frac{y_i-(1-\tau_i)y_1-\tau_i y_4}{\lambda_k}\quad(i=2,3),\qquad
+M(\pm k)=\frac{k(r_2+e^{\pm kd}r_3)}{\sinh(kd)}.
+$$
+
+Expanding the two inner hats gives $W_2(s)+e^{\pm kd}W_3(s)=\sinh(kd)e^{\pm k(s-s_2)}/k$ throughout the central cell, so $M(\pm k)=\int e^{\pm k(s-s_2)}d\mu(s)$. Put $P_k=M(k)M(-k)$, $D=P_{2\eta}-P_\eta$, $A=\eta d$ and $m=\mu([s_2,s_3])$. Averaging the product integral with its variables exchanged gives $P_k=\iint\cosh(k(s-t))\,d\mu(s)d\mu(t)$. Thus $D$ integrates $h(\eta(s-t))$, where $h(u)=\cosh(2u)-\cosh u$. The positive even-power coefficients give $3u^2/2\le h(u)\le h(A)u^2/A^2$ for $|u|\le A$. Using $\iint(s-t)^2d\mu(s)d\mu(t)=2m^2V$ for the lag variance $V$ under $\mu/m$, and $m^2\le P_\eta\le m^2\cosh A$, gives
+
+$$
+\frac{d^2D}{2h(A)P_\eta}\le V\le\frac{\cosh(A)D}{3\eta^2P_\eta}.
+$$
+
+In particular, $D=0$ exactly when the source is concentrated at one point.
+
+**The mass range of the common Poisson source.** `ARGUED` Put $x=e^{\eta(s-s_2)}\in[1,R]$ with $R=e^{\eta d}$, move the source measure to the $x$ coordinate, and set $d\nu=x^{-2}d\mu$. The four readings give moments $m_j=\int x^j\,d\nu=M((j-2)\eta)$ for $j=0,1,3,4$. The missing moment $m_2=z$ is the total source mass. The feasible masses form a closed interval consisting of the values of $z$ for which both matrices are positive semidefinite.
+
+$$
+\begin{pmatrix}m_0&m_1&z\\m_1&z&m_3\\z&m_3&m_4\end{pmatrix},
+\qquad
+\begin{pmatrix}
+(R+1)m_1-Rm_0-z & (R+1)z-Rm_1-m_3\\
+(R+1)z-Rm_1-m_3 & (R+1)m_3-Rz-m_4
+\end{pmatrix}.
+$$
+
+The first matrix tests squares of quadratics. The second tests squares of linear polynomials multiplied by $(x-1)(R-x)$. These tests suffice because every nonnegative polynomial of degree at most four on the interval has such a sum-of-squares representation. The unique source at the lower endpoint uses at most two support points. The unique source at the upper endpoint is supported on the cell endpoints and at most one interior point. The endpoints can differ even with exact readouts. If the source is known to have at most two support points, the four moments identify it uniquely. [Proof of the mass range, extremizers, and a five-point witness](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7284519604)
+
+The readings also test whether the actual source uses only cell endpoints. The quantity $-M(2\eta)+R M(\eta)+M(-\eta)-R M(-2\eta)$ is the integral of the nonnegative polynomial $(x-1)(R-x)(x^2+x+1)$ against $\nu$. It vanishes exactly for endpoint sources, whose weights follow from two independent moment equations.
+
+For equally spaced bandwidths $\eta,\ldots,n\eta$, set $d\nu=x^{-n}d\mu$. Only the middle moment $m_n=z$ is unknown. The two positivity tests extend to $(m_{i+j})_{0\le i,j\le n}$ and $((R+1)m_{i+j+1}-Rm_{i+j}-m_{i+j+2})_{0\le i,j<n}$. Their simultaneous positive semidefiniteness still gives the exact interval of compatible masses. Each endpoint has a unique source. One uses at most $n$ points, and the other uses only the cell endpoints and at most $n-1$ interior points. The former minimizes the mass for even $n$ and maximizes it for odd $n$.
+
+There is also a sharp bound across all possible readings. Set $U=\cosh(\eta d/2)$ and $T_n(\cos\theta)=\cos(n\theta)$. If two positive sources give the same $2n$ moments, their masses $m_+\ge m_->0$ satisfy
+
+$$
+\frac{m_+-m_-}{m_++m_-}\le \frac1{C_n(U)},\qquad
+C_n(U)=\frac1\pi\int_0^\pi T_n\!\left(\frac{U+1-2\cos\theta}{U-1}\right)d\theta.
+$$
+
+In the centered coordinate $u=\cosh(\eta(s-s_2)-\eta d/2)\in[1,U]$, put $P(u)=T_n((U+1-2u)/(U-1))$. Its absolute value is at most one on this interval. Because $1-P/C_n$ has zero constant Chebyshev coefficient, its integral is computable from the centered sums of positive and negative moments. It estimates the mass of any positive source to relative error at most $1/C_n$. Lagrange interpolation at the alternating extrema $P=\pm1$, followed by reflection about the cell center, gives two positive sources with the same $2n$ readings that attain the bound. Their $2n+1$ distinct locations are also the minimum needed for such an ambiguity. For example, at $e^{\eta d}=4$ the largest mass ratios for $n=1,2,3$ are $5/4,113/112,3173/3172$. [Moment interval, extremizers, and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7286178387)
+
+The calibration coordinates determine how this mass estimator amplifies moment errors. Let $h=(U+3)/(U-1)$ and bound the independent absolute error of each moment by $\varepsilon$. For this linear estimator the maximum additional error is $\varepsilon[T_n(h)/C_n-1]$ for centered moments and $\varepsilon[T_n(h+2)/C_n-1]$ when the same error box applies to the original uncentered moments. The alternating Chebyshev coefficient signs of $1-P/C_n$ give these factors by evaluation at $-1$ and $-U$, respectively. For fixed cell width, the first amplification grows as $\sqrt n$ and the second grows exponentially. [Noise amplification and asymptotic proof](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7286232889)
+
+`MODEL` For the normalized full Poisson spectra, the explicit formula above supplies the same prime-power masses $\Lambda(n)/\sqrt n$ at both bandwidths. Take $s_2=\log127$, $s_3=\log128$, $d=\log(128/127)$ and $\eta d=\log2$. After exponentiation, the scan endpoints lie in $(125,126)$ and $(130,131)$, respectively. Of the intervening integers, only $127$ and $128=2^7$ are prime powers. Their masses $a=\log127/\sqrt{127}$ and $b=\log2/\sqrt{128}$ lie at the central endpoints. Only the two cross terms contribute to $D$, giving $2ab\,h(\log2)=7ab/4$. The first three terms of $\log2=2\sum_{n\ge0}3^{-2n-1}/(2n+1)$ and a geometric tail bound give $0.693<\log2<0.694$. With $1/128<d<1/127$ and $\log127=7\log2-d$, this gives $0.0458<D<0.0465$ and $a+b<1/2$.
+
+For effective gains $3/2$ and $7/5$, allow absolute errors of at most $10^{-12}$ in each raw reading. Each contrast error is at most $E=(25/4)10^{-12}$ because $c_k\le17/4$. On this scan $B'>\sinh(s/2)>5$. The outer hats are shifted by $3d$ and each has area at least $d^2$, so $J>15d^3$. The fitted gain therefore changes by at most $2E/J<2\cdot10^{-6}$ and stays above one. Each inner numerator is an interior contrast minus a convex combination of the outer contrasts, so its error is at most $2E$. Since $k/\sinh(kd)<128$, $e^{\pm kd}\le4$, $M(k)<2$ and $M(-k)<1/2$, each recovered moment changes by less than $2E\cdot128\cdot5+4\cdot10^{-6}<5\cdot10^{-6}$. Expanding both products gives $|\widehat D-D|<3\cdot10^{-5}$, so $0.0457<\widehat D<0.0466$. A physical implementation still has to prepare both spectra, reach the six lags, and verify the common source, empty outer hats, affine response and error budget.
+
+**Six-lag mass readout at zero width.** `ARGUED` Use [@thm-ou-ch03-imported-rh] for the critical-line input and let $S_j=\sum_\gamma|\gamma|^{-j}$ count both signs and multiplicity. Both $S_2$ and $S_4$ are finite. The normalized spectrum has $k/Z_k\to1/S_2$, so its zero-width law has probability weights $|\gamma|^{-2}/S_2$. The sum of absolute probability differences from this law at width $k$ is at most $2k^2S_4/S_2$, by $|\gamma|^{-2}-(k^2+\gamma^2)^{-1}\le k^2|\gamma|^{-4}$ and normalization. Thus $F_k$ converges uniformly, and the local explicit formula passes to zero width.
+
+On the same fixed six-lag grid, the zero-width contrast is $y_i=Y_{i-1}-2Y_i+Y_{i+1}$ and the hats are triangles $W_i(s)=(d-|s-s_i|)_+$. Keep the definitions of $I_i,J,\tau_i$. The two inner hats sum to $d$ on the central cell, where the outer hats vanish. Write $D_0=y_1-y_4$ and $A_0=y_2+y_3-(2-\tau_2-\tau_3)y_1-(\tau_2+\tau_3)y_4$. With positive zero-width detector gain $g_0$, the two statistics are $D_0=\lambda_0J$ and $A_0=\lambda_0dm$, where $\lambda_0=g_0/S_2$ and $m$ is the mass of the central source. Hence a single spectrum recovers $m=JA_0/(dD_0)$ from readings with unknown gain and offset.
+
+If each raw reading has absolute error at most $\varepsilon$, then $D_0,A_0$ change by at most $8\varepsilon,12\varepsilon$, respectively. For $8\varepsilon<\lambda_0J$, the mass error is at most
+
+$$
+\frac{(12J/d+8m)\varepsilon}{\lambda_0J-8\varepsilon}.
+$$
+
+If the instrument provides positive widths, averaging the two centered moments at small $k$ incurs relative mass bias at most $\cosh(kd/2)-1$. On a fixed grid with the effective gain bounded below, the six-lag calibration keeps a bounded error coefficient as $k\to0$. Taking $k=O(\sqrt\varepsilon)$ thus keeps the mass error at $O(\varepsilon)$. [Zero-width proof and error replay](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7286378072)
 
 ## 3.4.1.1.7.3 When is a spectral ordinate drawn again? {#clock-ou-native-rectangle-spectral-memory}
 
@@ -103,6 +298,52 @@ $$
 Indeed, the factors are positive near one, and $-\log F_\eta(x)\sim c_\eta|x|\log(1/|x|)$ has a uniform relative error bound on a shrinking window. Also $\sum_j|s_j|\log(1/|s_j|)=V[H(\omega)-\log V]$ and $H(\omega)\geq\log(1/\max_j\omega_j)\to\infty$. These relations give the limit.
 
 For example, at fixed aspect ratio and fixed total logarithmic time take each of the $N$ laps as an independent block. When the total absolute lag tends to $V_*>0$, the reading is $N^{-c_\eta V_*+o(1)}$. Reversing every other lap in an even-length sequence gives exactly one for a single ordinate retained throughout, while refreshing at each lap still gives this decay. With fixed total time on the constant-speed clock, a fixed aspect ratio gives per-lap lag $O(N^{-2})$. The total logarithmic loss with refresh is then $O(\log N/N)$ and tends to zero. The arithmetic distinction depends on both the clock and the timing of spectral sampling.
+
+`MODEL` With both arms matched in endpoint and accumulated time, can a terminal reading test whether the spectral reference was refreshed along the way? Use the [two native closed words of the Pell family](appendix-a-rational-orthogonal-gates.md), writing $B=(30030,14,33)$ for the broken route and $D=(910,33)$ for the direct route. Each cycle returns to the starting spinor and the normalized time difference is $d_H>0$. One arm executes $B^mD^m$ and the other $D^mB^m$. The arms have relative lags $t=md_H$ and $-t$ before and after the exchange, with exactly equal total clock times. Assume a shared zero ordinate held fixed within each half. At the midpoint redraw it from the same symmetric law with probability $r$ independent of the ordinate. Under ideal cosine detection, let $p$ be the click probability for the first half alone and $p_{\rm e}$ the probability for the complete exchange. The centered spectral characteristic function $F$ is real, giving
+
+$$
+p=(1-F(t))/2,\qquad p_{\rm e}=r[1-F(t)^2]/2=2r p(1-p).
+$$
+
+Whenever $0<p<1$, these two population rates identify $r$ in this model. A retained ordinate cancels its own phase exactly across the exchange. An independent redraw gives the squared modulus of the characteristic function. The test assumes a shared reference within each half and an instrument with no additional phase drift.
+
+`CERT` Take $H=25,\ m=1805$, so $t=1805\log(1+16/673^2)$. By the critical-line theorem [@thm-ou-ch03-imported-rh], with the centered Poisson preparation of width $1/2$, $|F(t)|<0.0015$. For the first $100000$ tabulated positive ordinates $g$, use half-width $0.000000003$ and lower pair masses $w_g=[0.023096(1/4+(g+0.000000003)^2)]^{-1}$. Take the absolute value of their weighted interval cosine sum and add the entire unallocated mass $1-\sum_gw_g$ to obtain the bound. With a redraw at every midpoint, the probability of missing every click in $10$ independent records is below $0.001$. Holding the same reference throughout gives exactly zero click probability in the ideal instrument.
+
+`MODEL` Can two equal halves distinguish the direction of a general stationary transition at the midpoint? Let $(X,Y)$ be the signed zero ordinates for the two halves, with the same marginal distribution. At every delay $t$ the exchange reads $\mathbb E\cos(t(X-Y))$, invariant under exchanging $X,Y$. In the preceding centered spectrum of width $1/2$, take the first three positive ordinates $g_i$, indexed cyclically. From the mass of each pair that would keep its original value, move $0.06$, split equally between signs, from $\pm g_i$ to the same sign of $\pm g_{i+1}$. Keep all remaining mass at its original value. Each pair has mass exceeding $0.06$, and incoming and outgoing masses agree at every pair. Reversing the cycle gives a second transition with the same marginals. Their entire cosine curves agree for all balanced two-block exchanges.
+
+Both endpoints and total arm times can still be matched in a discriminating experiment. Take $H=25$ and set $s=11200d_H,\ t=10600d_H$. Use the native closed words above to implement successive relative lags $(s,-t,t-s)$ and make an independent centered spectral draw for the third block. Use a second set of independent records for $(t,-s,s-t)$. Both sums of lags vanish, with a common real factor $F(s-t)$ from the third block. For the forward cycle, the mean cosine in the first setting minus that in the second is
+
+$$
+0.06F(s-t)\sum_i[\cos(sg_i-tg_{i+1})-\cos(sg_{i+1}-tg_i)] .
+$$
+
+The reverse cycle changes its sign. Every diagonal mass contributes equally to the two cosine means and cancels in their difference.
+
+`CERT` For the specified full spectrum and precision, $F(600d_H)>0.43$ and the bracketed terms sum to more than $1.97$. Hence the ideal click probabilities of the settings differ by more than $0.025$. The first bound uses the same table of $100000$ pairs and the entire unallocated mass. The second uses only the first three pairs. Take $7500$ independent records per setting and classify the direction by the sign of the difference of the two click rates. Hoeffding's inequality for the independent bounded readings gives error at most $\exp[-7500(0.025)^2]<0.01$. The two candidate transition directions are specified by construction. An independently refreshed third block is a separately calibratable observation assumption.
+
+For $a,b$ independent records in the two settings, count a tie as an error. In either direction the one-sided Hoeffding bound on the error probability is $\exp[-2(0.025)^2ab/(a+b)]$. With $N=a+b$ fixed, the product $ab$ is largest when the counts differ by at most one. At $N=14736$ the best bound is about $0.01000170$. At $N=14737$ a split of $7368$ and $7369$ gives about $0.00999858$. Thus $14737$ is the smallest total that certifies an error probability below one percent using this inequality and the established lower bound $0.025$ on the probability gap.
+
+Keeping both spectral bounds before rounding reduces the record count. The detector assigns click probability $(1-C)/2$ to a mean cosine $C$. The forward cycle gives the first setting the larger cosine mean and the smaller click probability. The ordering reverses for the reverse cycle. The absolute click-probability gap exceeds $0.06\cdot0.43\cdot1.97/2=0.025413$. Using this margin gives a best bound of about $0.01000147$ at a total of $14261$ and about $0.00999824$ at $7131$ records per setting. Thus the two spectral bounds lower the total needed for this guarantee from $14737$ to $14262$.
+
+`ARGUED` If the viewing axis may turn between two observations of one route, how far must it turn to hide both displacements within tolerance? Use the [native right turn](appendix-a-rational-orthogonal-gates.md) and the [notation for a common Hopf axis](appendix-a-native-gate-calibration-and-clocks.md#ou-native-gate-common-hopf-axis), with initial spinor $q$, junction $y$, and endpoint $z$. Put $v=\operatorname{Im}(\bar q y),\ w=\operatorname{Im}(\bar q z)$, and let $\theta$ be the acute angle between their unoriented real axes. In each reading use the same axis for the initial-state control and the relevant vertex, allowing a projected chord of at most $\epsilon$. If the projective angle between the viewing axes is at most $\delta$, a choice hiding both displacements exists exactly when
+
+$$
+\delta+\arcsin\min(1,\epsilon/(2|v|))+\arcsin\min(1,\epsilon/(2|w|))\ \ge\ \theta .
+$$
+
+Each reading equals twice the magnitude of the cross product of the corresponding imaginary vector with the viewing axis, so the axes must lie in projective balls of the indicated angular radii. The triangle inequality gives necessity. Choosing the two axes toward each other on a shortest arc joining $[v],[w]$ attains the minimum separation.
+
+In the preceding integer right turn, $\cos\theta=(k-hg)/\sqrt{(1-h^2)(1-g^2)}$. At $\epsilon=0.1$ the minimum viewing-axis change lies between $0.54$ and $0.56$ radians. Equal short legs have $h=k=s,\ g=s^2$, giving $\cos\theta=s/\sqrt{1+s^2}$. At $\epsilon=0$, the viewing-axis change needed to hide both motions completely tends to $\pi/4$ as the leg length tends to zero. At fixed positive precision both displacements enter tolerance for sufficiently short legs.
+
+Gate labels can also carry memory from one draw to the next. Remove a hidden subset of the 64 hexagram gates, shuffle the $R$ remaining gates uniformly and use each once. At each gate prepare a fresh unbiased spin, measure along $i$, transport by the right trigram, and measure along $j$. The sign product $U$ is always positive on 16 gates, always negative on 16 and fair on 32. If the three remaining counts $P,N,Z$ are fixed, then $\mathbb E U_1=(P-N)/R$ for $R>0$, and $\mathbb E[U_1U_2]=((P-N)^2-P-N)/(R(R-1))$ for $R\ge2$. For known $R\ge2$ these two readings recover all three counts. If the counts themselves are drawn from a hidden distribution, the total number $L$ of positive products has probability generating polynomial $G(z)=\mathbb E[z^P((1+z)/2)^Z]$. Given $L$, every ordered word with $L$ positive products is equally likely. Two preparations therefore agree on every future record exactly when they have the same $G$. For example, the fixed counts $(15,15,30)$ have the same future law as an equal mixture of $(16,15,29)$ and $(15,16,29)$. [Fixed counts, hidden mixtures and ordered records](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7281578204)
+
+When both legs have length $h$, equal signs contribute a fair $\pm2h$ and opposite signs contribute zero. After all remaining gates have been used, the transform of the total clock at ordinate $\gamma$ is $G(\cos(2\gamma h))$. An arbitrary hidden mixture requires exactly $d=\min(R,32,2(64-R))$ suitably chosen scalar expectations. Each $G$ contains the factor $F=z^{(R-48)_+}((1+z)/2)^{(R-32)_+}$, and the quotients span the affine space of polynomials of degree at most $d$ that equal one at $1$. Values at $d$ distinct nodes away from $1$ and the zeros of $F$ determine the quotient by interpolation. Fewer readings leave ambiguity among feasible mixtures. At $h=1/256$, for example, the first 32 positive zeta ordinates supply enough nodes for every $R$. If $m=64-R$ lies between 1 and 16, fixing $2m$ distinct positive ordinates gives worst-case inverse error gain $\Theta(h^{-4m})$ for the quotient coefficients in powers of $1-z$, in the maximum norm on both input and output. [Sample count and short-arc gain](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7281799750)
+
+Once a trial ends with signed time $2hK$, what else must be kept? Since $K$ and $L$ have the same parity, saving $\lfloor(L-(R-48)_+)/2\rfloor$ as well preserves the discrimination power of the full record. For $1\le R\le63$ the smallest possible additional alphabet has $\lceil(R-2(R-48)_++1)/2\rceil$ values. It peaks at 25 when 48 gates remain, so five extra bits suffice throughout. For $R=1$, $L=|K|$. When $K=0$, the two opposite-sign records are equally likely. When $|K|=1$, both signs are determined by $K$. The endpoint therefore suffices to reproduce the full record. For $2\le R\le63$, the full endpoint distribution still determines $G$, but a single observed endpoint can lose discrimination power. When one gate has been removed, for example, two feasible preparations have total variation distance about $0.01516$ in the full record and only $0.00005577$ at the endpoint. [Dimension and minimal additional records for all inventories](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282237203) · [Preparations attaining the total variation bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282134274)
+
+`MODEL` A finite gate table gives an experiment whose batch requirement can be calculated exactly. Measure first along $i$ to obtain the sign $\sigma$, then use the right-trigram spinor $R$ to transport the polarization to $\sigma RiR^{-1}$. The left trigram only labels the address. Among the 64 addresses, $RiR^{-1}$ takes each of the directions $+j,-j,+k,-k$ 16 times. Secretly remove one label from each axis per batch. Their direction signs agree in preparation A and disagree in B, with fair marginals in both. Draw two of the remaining 62 gates uniformly without replacement. Reset the spin to an unbiased state for each gate, measure first along $i$, and use $j,k$ in that order for the second measurements. The observer receives just the four measured signs from each batch. The addresses and directions of both the removed and the drawn gates are hidden. `ARGUED` Let $W$ be the product of the four signs. The two preparations give $\Pr(W=1)=(1\pm1/3782)/2$, and the remaining sign record has the same conditional law given $W$. Repeat the batches independently under the same unknown preparation. For a fixed batch count, the likelihood ratio selects the majority of the $W$ votes, with a fair coin resolving ties. This rule maximizes the smaller of the two success probabilities. An even batch count gives the same success probability as the preceding odd count. Reaching $95\%$ requires at least $38\,698\,805$ batches. At the preceding odd count, two batches earlier, the success probability is only $0.94999999808$. Interval evaluation of the model's binomial law brackets the target success probability at these consecutive odd counts (`CERT`). [Gate removal and the joint law for two transverse axes](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282456722)
+
+`ARGUED` Each gate has two legs of length $h$, signed by their corresponding measurement outcomes. Set $K=(\sigma_1+\tau_1+\sigma_2+\tau_2)/2$, where $\sigma_r,\tau_r$ are the first and second outcomes for gate $r$. The signed time per batch is $2hK$, and $(-1)^K=W$. Keeping just the endpoint parity therefore preserves the information needed for this test. The frozen classical RH puts the normalized zero at $\rho-1/2=i\gamma$. Use its real ordinate $\gamma$ to calibrate the phase. If the per-batch reading is $\cos(2\gamma hK)$, even endpoints give one of $1,\cos(4\gamma h)$ and odd endpoints give $\cos(2\gamma h)$. Error-free decoding is guaranteed when the absolute error per reading is strictly below half the smallest gap between opposite parities. At the first positive zero with $h=1/128$, this threshold is about $0.01214$ (`CERT`). If the instrument reports only the expected cosine, the two expectations differ by about $7.80\times10^{-8}$. Choosing $h=\pi/(2\gamma)$ makes the cosine equal $W$ in every batch. [Minimum batch count, interval verification and phase resolution](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282777176)
 
 ## 3.4.1.1.7.4 Which Hopf direction best separates the paths at instruction boundaries? {#clock-ou-native-padding-hopf-ticks}
 
@@ -122,6 +363,256 @@ For front and middle insertions, reading $3$ is the state following the first ga
 `CERT` Take every Hopf image in the native orbit, join two images when their squared chord distance is strictly less than $32/125$, and group by connected component. Exact traversal under the gates gives $288$ spinors and $60$ distinct images. The distance graph has $12$ singleton components and $8$ components of six images each. Write $A,B,C,D'$ for four distinct components. The direct route reads $A,B,C$ and the broken route reads $A,B,A,D',C$, reducing to $A,D',C$.
 
 `ARGUED` Hence, for any insertions of inverse pairs into both programs giving the same final instruction count, at least one synchronized Hopf chord is at least $\sqrt{32/125}$. If all distances were strictly smaller, the synchronized vertices would be in the same components and the component records would agree at every tick, contradicting their distinct reduced paths. This lower bound covers nested insertions. Its optimality remains open.
+
+### Do three matching Hopf readings determine transport on a small arc? {#clock-ou-mirrored-right-arcs}
+
+`MODEL` On the round unit $S^3$, take the short great-circle arc from $1$ to $Q=e^{jc}$ with $0<c<\pi/2$. Its midpoint is $M=e^{jc/2}$. Consider two broken routes with respective midpoints
+$$
+U_\pm=M e^{\pm i\beta},\qquad \cos h=\sqrt{\cos c},\qquad
+\cos\beta=\frac{\cos h}{\cos(c/2)},\quad 0<\beta<\pi/2 .
+$$
+Both legs of each route have length $h$ because the real inner products of $U_\pm$ with the endpoints equal $\cos h$. Since $\cos c=\cos^2h$, the spherical cosine law makes each corner a right angle. The Hopf readout $H(q)=qi\bar q$ gives $H(U_+)=H(M)=H(U_-)$. At fractions $0,1/2,1$ of each route’s own arclength the three projected samples agree point by point. At common speed $v$, both broken routes take time $2h/v$ and the direct route takes $c/v$.
+
+`ARGUED` Use Levi-Civita transport for the round metric. All four vertices lie on the great two-sphere cut out by $\operatorname{span}_{\mathbb R}\{1,j,Mi\}$. The two triangles with the direct route as common edge are reflections with the same area $E$ and opposite orientations. In the spherical half-area formula the absolute determinant of the three unit vertices in that three-dimensional space is $1-\cos^2 h$. The denominator is $1+2\cos h+\cos c=(1+\cos h)^2$, giving $\tan(E/2)=\tan^2(h/2)$. The normal to the great two-sphere is parallel along the loop. The area formula for parallel transport on the unit sphere therefore gives the relative rotation angle of the frames transported along the two broken paths,
+$$
+2E=4\arctan\!\bigl(\tan^2(h/2)\bigr)=\tfrac12c^2+O(c^4).
+$$
+The angle is positive at every sufficiently small positive scale.
+
+`MODEL` For the same two routes, how much of this angle comes from the chosen connection? Keep all vertices, arcs and clocks fixed and use the [bi-invariant family](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-invariant-frame-rectangle) $\nabla^\lambda_XY=\lambda[X,Y]$ on left-invariant fields, with $0\le\lambda\le1$. In the principal branch the relative frame rotation angle of the two broken routes is
+$$
+\Phi_\lambda=4\arcsin b,\qquad
+b=\frac{\sin(\lambda h)\sin((1-\lambda)h)}{\cos(c/2)} .
+$$
+The two flat endpoints of the parameter interval give identical transport on the two routes. Every interior parameter separates them. The angle is largest at the Levi-Civita value $\lambda=1/2$, since twice the sine product equals $\cos((2\lambda-1)h)-\cos h$. At fixed $\lambda$ the angle is $2\lambda(1-\lambda)c^2+O(c^4)$.
+
+`ARGUED` To compute it, write $U_+=e^{hp}$ and $U_+^{-1}Q=e^{hv}$ for the unit imaginary body directions, and put $B=p\times v$. The right corner gives $p\cdot v=0$. The vector part of $Q$ gives $\sin c\,j=\sin h\cos h(p+v)+\sin^2 h B$. With $\perp$ denoting projection perpendicular to $j$, this yields $(p+v)_\perp=-\tan h\,B_\perp$, $B\cdot j=\sin^2 h/\sin c$, and $|B_\perp|=\cos h/\cos(c/2)$. Along a leg with body direction $p$, the parallel equation in left coordinates transports by conjugation with $e^{-\lambda hp}$. On the plus route the product is $T_+=e^{-\lambda hv}e^{-\lambda hp}$. The minus route is its conjugate by $j$, since the reflection takes $U_+$ to $U_-$ and fixes $Q$. Multiplication gives $\operatorname{Re}T_+=\cos^2(\lambda h)$ and $(\operatorname{Im}T_+)_\perp=b e$ with $e=B_\perp/|B_\perp|$. Hence the relative rotor $R=T_-^{-1}T_+$ has real part $1-2b^2$. Here $b\le(1-\cos h)/(2\cos(c/2))<1/\sqrt2$, so $R$ has positive real part and its rotation angle is the one displayed above.
+
+A detector measuring only $\Phi_\lambda$ gives the same answer for $\lambda$ and $1-\lambda$. Suppose it also measures the relative rotation in the labeled initial frame and the first route fixes the sign of $e$. Then quaternion multiplication gives $(\operatorname{Im}R)\cdot e=2b\cos^2(\lambda h)$. For $0<\lambda<1$, one pair of routes at any fixed $0<c<\pi/2$ therefore determines the parameter,
+$$
+\lambda=\frac1h\arccos\sqrt{\frac{(\operatorname{Im}R)\cdot e}{2\sin(\Phi_\lambda/4)}} .
+$$
+The angle and the signed component use different information from the same transport experiment.
+
+`ARGUED` How precisely must a labeled frame be read to distinguish the two values giving the same angle? Put $\mu=1-\lambda$, $d=\sin((2\lambda-1)h)$ and $C=\cos h$. In the usual rotation-angle metric on $SO(3)$, the distance between the two candidate relative rotations is
+$$
+d_{\rm rot}(R_\lambda,R_\mu)=2\arccos|1-4b^2d^2|.
+$$
+Consequently the first angular error radius at which a common measured frame can fit both is half this distance. The triangle inequality gives necessity, and the midpoint of a shortest rotation arc attains the bound.
+
+Indeed, writing $a_\lambda=\operatorname{Re}T_+=\cos^2(\lambda h)$ and $y_\lambda=(\operatorname{Im}T_+)\cdot j$, the multiplication above gives
+$$
+y_\lambda=-\frac{C\sin h\sin(2\lambda h)+\sin^2h\sin^2(\lambda h)}{\sin c},\qquad
+\operatorname{Im}R_\lambda=2b(a_\lambda e-y_\lambda\,j\times e).
+$$
+The differences of $a_\lambda$ and $y_\lambda$ from their values at $\mu$ are $-\sin h\,d$ and $-\sqrt{1+C^2}\,d$, respectively. Both candidate rotors have the same real part. Their Euclidean quaternion distance is therefore $2\sqrt2\,b|d|$, giving the displayed rotation distance after accounting for the common sign convention of a rotation lift.
+
+For fixed $0<\lambda<1$, $\lambda\ne1/2$, the rotation distance is $2\lambda(1-\lambda)|2\lambda-1|c^3+O(c^5)$. The difference of the $e$ components alone is only $-2b\sin h\,d=O(c^4)$. The component along $j\times e$ already changes at cubic order. The two components therefore require different measurement precisions to distinguish the complementary parameters.
+
+One extra reading at the midpoint of the first leg resolves the ambiguity. Its unit quaternion is $(1+U_\pm)/\sqrt{2(1+\cos h)}$. Substitution into $H$ gives opposite $j$ components, separated by
+$$
+\frac{2\sin(c/2)\sin\beta}{1+\cos h}=\tfrac14c^2+O(c^4),
+\qquad \sin\beta=\tan(c/2).
+$$
+The direct route has zero $j$ component at the corresponding quarter of its arclength. Thus the additional sample distinguishes all three paths while the broken routes retain identical original Hopf readings and elapsed times. These arcs, the round metric and the speed law specify a continuous geometric model. Realization of the vertices by a particular program over the 64 gates requires checking its instructions.
+
+`ARGUED` On the equally timed broken routes the quarter and three-quarter samples attain the largest separation available to a detector reading $H$ alone. Start at the outer endpoint $P$ of either leg ($1$ or $Q$) and travel a fraction $t$ of that leg toward the corner. The two possible spinors are $aP+bU_\pm$ with $a=\sin((1-t)h)/\sin h$ and $b=\sin(th)/\sin h$. Substitution into $H$ gives equal $i,k$ components and a difference of magnitude $d(t)=4ab\sin(c/2)\sin\beta$ along $j$. The identity $ab=[\cos((1-2t)h)-\cos h]/(2\sin^2 h)$ gives a unique maximum at $t=1/2$ on each leg. The maximum chord $d_{\max}$ is therefore the quarter-route gap above.
+
+Suppose the detector samples continuously at common elapsed times and may report a point on the unit sphere with angular error up to $\epsilon$ at each instant. The first radius allowing a common report for both broken routes is $\arcsin(d_{\max}/2)=c^2/8+O(c^4)$. At the quarter sample the two ideal readings make an angle $2\arcsin(d_{\max}/2)$, so any common report needs at least half that angle. Conversely, normalize the sum of the two ideal readings at every instant. This gives a continuous common report attaining the stated radius at the quarter sample. The measurement model requires continuity and a pointwise angular error bound.
+
+`ARGUED` A detector that reads the initial forward direction of the Hopf trace can distinguish the reflected paths even after reparameterization. On a unit-speed great-circle arc $q\exp(\ell w)$ with unit imaginary $w$, the tangent to the Hopf image is a conjugate of $[w,i]$. Its speed is the constant $2\sqrt{1-\langle w,i\rangle^2}$. From either outer endpoint $1$ or $Q$ toward the corner, the magnitude of the $i$ component of the unit body tangent is $\cos(c/2)\sin\beta/\sin h=1/\sqrt{2}$. Each broken leg therefore projects at speed $\sqrt{2}$. At $1$ the projected initial unit tangents are $\mp\sin\beta\,j-\cos\beta\,k$, making an angle $2\beta=c+O(c^3)$. An oriented velocity reading detects this first-order difference. A positive change of speed along either trace preserves the direction.
+
+Accumulating only the arclength of the Hopf image gives $2\sqrt{2}\,h$ for either broken route. The direct route has body generator $j$ and projected length $2c$. Expanding $\cos^2 h=\cos c$ at zero gives $h=(c/\sqrt{2})(1+c^2/24+O(c^4))$. The excess of broken over direct projected length is consequently $c^3/12+O(c^5)$. For this family the initial directions of the reflected routes differ at first order, their largest projected position gap is second order, and their excess length over the direct projection is third order.
+
+`ARGUED` The ambiguity has a rank test that also applies to unequal leg lengths. Suppose the initial and final spinors $P,Q$ and the middle Hopf image $H(u)$ are known. Choose any unit lift $u$ of that image. Every possible middle spinor is $x=u\cos\alpha+ui\sin\alpha$. The two spherical distances give the cosine readings
+$$
+\begin{pmatrix}\cos d(P,x)\\ \cos d(Q,x)\end{pmatrix}
+=A\binom{\cos\alpha}{\sin\alpha},\qquad
+A=\begin{pmatrix}\langle P,u\rangle&\langle P,ui\rangle\\
+\langle Q,u\rangle&\langle Q,ui\rangle\end{pmatrix}.
+$$
+For compatible exact readings, rank two determines the spinor uniquely. At rank one the remaining line cuts the unit circle in two points or is tangent at one. At rank zero both distances equal $\pi/2$ and the entire fiber is possible. For a specified angular gap $\Delta\in[0,\pi]$, the smallest Euclidean separation of the two cosine records over all pairs with that gap is $2\sigma_{\min}(A)\sin(\Delta/2)$. Their chord has length $2\sin(\Delta/2)$ and can point in any direction in the coefficient plane. Rotating the chosen lift changes the basis of that plane and preserves the singular values.
+
+A reference spinor gives a different measurement of the middle point. Add the cosine of its distance to $P i$, retaining its cosine relative to $P$. If the row for $P$ is $(a,b)$, the row for $Pi$ is $(-b,a)$ by orthogonality of right multiplication by $i$. Together these readings scale every chord on the fiber by $\sqrt{a^2+b^2}$, the length of the projection of $P$ onto its plane. For the reflected routes, $P=1$ and the extra reference is $i$. Its cosine readings at $U_-,M,U_+$ are $-\sin(c/2),0,\sin(c/2)$. The adjacent gap is first order in $c$. The quarter-route Hopf sample above resolves the same alternatives with a second-order gap and uses only the projected path. For the two broken routes alone, the greatest possible difference from one fixed unit reference is $\|U_+-U_-\|=2\tan(c/2)$, attained by $Mi$ because it points along their chord.
+
+### When can one direct arc and two orthogonal legs give exactly the same frame? {#clock-ou-one-right-route-flatness}
+
+`ARGUED` Compare just the plus broken route with the direct arc to $Q$. All real $\lambda$ in the bi-invariant connection family are now admissible. Their endpoints coincide. For the logarithmic clock $\tau(x)=-K\log\cos x$ with $K>0$, their times also coincide, since $\cos c=\cos^2h$. Their parallel transports have rotors $T_\lambda=e^{-\lambda hv}e^{-\lambda hp}$ and $e^{-\lambda cj}$ in the same left frames. The direct rotor has zero component transverse to $j$. The preceding product gives the transverse component of $T_\lambda$ as $e\sin(\lambda h)\sin((1-\lambda)h)/\cos(c/2)$ for real $\lambda$. Equality of the two frame rotations, which identifies opposite rotor signs, therefore requires one sine to vanish. If $\lambda h\in\pi\mathbb Z$, then $T_\lambda=1$. If $(1-\lambda)h\in\pi\mathbb Z$, the two integral-turn signs cancel and $T_\lambda=e^{-hv}e^{-hp}=Q^{-1}$. Consequently the two frame rotations agree precisely when
+$$
+\{\lambda h,\lambda c\}\subset\pi\mathbb Z
+\quad\text{or}\quad
+\{(1-\lambda)h,(1-\lambda)c\}\subset\pi\mathbb Z .
+$$
+When $c/h$ is irrational, the only solutions are the two flat connections, $\lambda=0,1$.
+
+There are explicit tests at arbitrarily small scales. For $0<h<\pi/2$ with $h/\pi$ rational, the ratio $c/h$ is irrational except at $h=\pi/4$. Indeed, if $c/\pi$ were rational, $2\cos c$ would be a sum of two roots of unity and hence an algebraic integer. The relation $\cos(2h)=2\cos c-1$ would then make $\cos(2h)$ an algebraic integer as well. Write $\zeta=e^{2ih}$. Its order exceeds two, and each conjugate of $(\zeta+\zeta^{-1})/2$ is the real part of a primitive root of the same order. All have absolute value strictly less than one. A nonzero algebraic integer has nonzero integer norm, contradicting this product bound. The remaining case $\cos(2h)=0$ gives $h=\pi/4,\ c=\pi/3$ and the exact solutions $\lambda\in12\mathbb Z\cup(1+12\mathbb Z)$. Thus $h_n=\pi/(3\cdot2^n)$, $n\ge0$, gives an explicit family in which a single direct-versus-broken comparison at any one scale tests flatness exactly.
+
+For positive measurement error this inference requires control of the range of $\lambda$. At any of the irrational ratios choose convergents $n/m$ to $c/h$ and set $\lambda=m\pi/h$. The broken rotor equals one, while the direct frame differs from the identity by at most $2\pi|mc/h-n|$, tending to zero for unbounded $m$. The curvature coefficient $|\lambda(1-\lambda)|$ grows without bound along this sequence. The exact test and its finite-precision limitation both use the specified paths, clock and connection family.
+
+Suppose each of the two final frames, transported from the same labeled initial frame, is measured with angular error at most $\epsilon$. How much curvature is compatible with a common reading? Let $d$ be the principal rotation-angle distance between the true final frames in $SO(3)$, in radians. The right spherical triangle on the unit sphere has area $E=2\arctan(\tan^2(h/2))$. For every real parameter,
+$$
+2\arcsin\frac{|\sin(\lambda h)\sin((1-\lambda)h)|}{\cos(c/2)}
+\ \le d\le\ 4|\lambda(1-\lambda)|E .
+$$
+The imaginary part of the relative rotor gives the lower bound. Left multiplication by the inverse direct transport rotates the plane perpendicular to $j$ and preserves the magnitude of the transverse component computed above. For the upper bound, sweep the opposite side of the triangle by short geodesics from the start, interpolating between the direct and broken transports. On each narrow strip, the angular velocity of transport is the integral of curvature transported back to a common frame along the sweep geodesics. This follows by commuting the covariant derivatives in the two surface parameters and also applies to the connections with torsion here. Since $R^\lambda(X,Y)Z=\lambda(\lambda-1)[[X,Y],Z]$, its infinitesimal rotation per unit area has norm $4|\lambda(1-\lambda)|$. Parallel transport preserves this norm. Integrating first along a geodesic and then over the sweep gives the area bound.
+
+Fix $L$ and take $|\lambda|\le L$. Expanding both bounds gives $d=2|\lambda(1-\lambda)|h^2(1+O_L(h^2))$, uniformly throughout the parameter interval, with zero distance at the flat parameters. If $h(L+1)\le\pi/2$ and $0\le\epsilon\le\pi/2$, a common reading requires $d\le2\epsilon$. Applying $|\sin x|\ge2|x|/\pi$ to both sine factors gives
+$$
+|\lambda(1-\lambda)|\le
+\frac{\pi^2\cos(c/2)\sin\epsilon}{4h^2}.
+$$
+Thus an angular error of $o(h^2)$ per instrument suffices to force the compatible curvature coefficient to zero as the legs shrink. The observable is the full labeled frame, with endpoint and logarithmic time already matched.
+
+The near coincidences above use an unbounded sequence of parameters. A prior bound $|\lambda|\le L$ gives a computable exclusion threshold even at a fixed, large angle. Take $h=\pi/3$ and $c=\arccos(1/4)$. If each measurement has angular error at most $\epsilon\in[0,\pi/2]$ and the two routes admit a common reading, the transverse component computed above has magnitude at most $\sin\epsilon$. The angles $\lambda h$ and $(1-\lambda)h$ sum to $h$. Their distances to $\pi\mathbb Z$ therefore sum to at least $h$, so at least one absolute sine reaches $\sin(h/2)=1/2$. When $2\cos(c/2)\sin\epsilon<1$, the distance of the other angle to $\pi\mathbb Z$ gives
+$$
+|\lambda-\ell|\le u=\frac{\arcsin(2\cos(c/2)\sin\epsilon)}{h},
+\qquad \ell=a+3m,\quad a\in\{0,1\},\quad m\in\mathbb Z.
+$$
+At each candidate $\ell$ the direct and broken transports have rotation-angle distance exactly $2\arcsin|\sin(3mc)|$. Moving the parameter from $\lambda$ to $\ell$ changes the direct transport by at most $2c|\lambda-\ell|$ and each of the two leg transports by at most $2h|\lambda-\ell|$. Thus $d$ is Lipschitz in the parameter with constant $K_{\rm rot}=2(c+2h)$.
+
+Set $M=\lfloor(L+1+u)/3\rfloor$ and let $W_M$ be the minimum of $2\arcsin|\sin(3mc)|$ over $1\le m\le M$, with $W_0=+\infty$. If $2\epsilon+K_{\rm rot}u<W_M$, the candidate above must have $m=0$, giving $\min(|\lambda|,|\lambda-1|)\le u$. Integer arithmetic suffices to rank this finite set. For $k\ge1$ write $\sin(kc)=\sqrt{15}\,S_k/2^{k+1}$. Sine addition gives $S_1=S_2=1$ and $S_{k+1}=S_k-4S_{k-1}$ for $k\ge2$. Every $S_k$ is odd, so every candidate angle in the minimum is positive and the squared sines are exact rationals. For example, with $L=100$ and $\epsilon=10^{-3}$ radians, $M=33$. The minimum occurs at $m=27$, with $W_{33}>0.0934$ radians and $2\epsilon+K_{\rm rot}u<0.0124$ radians. A common reading therefore places $\lambda$ within $0.00151$ of one of the flat parameters.
+
+### How many equal arcs can distinguish connections from the total turn alone? {#clock-ou-five-native-torsion-trace}
+
+`ARGUED` For parallel transport around a closed path on the unit round $S^3$, recording the principal angle is equivalent to recording the trace of the frame rotation. Every loop of at most four equal short geodesic arcs gives the same trace for complementary parameters $\lambda$ and $1-\lambda$. Indeed $\nabla^\lambda_XY=\nabla^{1/2}_XY+(2\lambda-1)X\times Y$, where the metric and orientation define the cross product. An orientation-reversing round isometry interchanges the two connections. The vertices of a geodesic triangle lie in a three-dimensional linear subspace through the origin. Reflection in that subspace fixes the three short arcs pointwise, conjugating their transports. For an equilateral quadrilateral write the vertices in cyclic order as $v_0,v_1,v_2,v_3$. If $v_1\ne v_3$, reflection with normal $v_1-v_3$ fixes $v_0,v_2$ and exchanges $v_1,v_3$, since consecutive vertices have equal inner products. It reverses the loop, and an inverse rotation has the same trace. If $v_1=v_3$, retraced arcs cancel in pairs. A two-leg loop also retraces its arc. All short arcs here are unique minimizing geodesics.
+
+Five equal arcs suffice for every complementary pair with $0<\lambda<1$, $\lambda\ne1/2$. In the bilateral rotor convention of *Quantum Geometry* §38.18, execute gate addresses $(2,2,5,5,66)$ from $1$. In coordinates $(1,i,j,k)$ the successive vertices, multiplied by two, are
+$$
+(2,0,0,0),\ (1,1,-1,1),\ (1,-1,-1,1),\
+(0,-2,0,0),\ (1,-1,-1,-1),\ (2,0,0,0).
+$$
+Consecutive unit vertices have inner product $1/2$, so each leg has length $\pi/3$ and the total logarithmic time is $5K\log2$. Put $t=\tan(\lambda\pi/3)/\sqrt3$. Write $\bar v_r v_{r+1}=(1+w_r)/2$, where the three coordinates of the imaginary quaternion $w_r$ are all $\pm1$. To compose the frame transports in path order, the last leg contributes the leftmost factor. The real part of $(1-tw_4)\cdots(1-tw_0)$ is $P(t)=1-2t^2+20t^3+t^4+12t^5$. Each factor has norm $\sqrt{1+3t^2}$, giving frame-rotation trace $4P(t)^2/(1+3t^2)^5-1$. [Definition of the bilateral rotors and gate addresses](https://github.com/the-omega-institute/trureturing-books/blob/3e45b3cc242f0f2c425424298b18f21aeb958d8f/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+The complementary parameter gives $t'=(1-t)/(1+3t)$. Set $Q=(1+3t)^5P(t')$. Since $1+3t'^2=4(1+3t^2)/(1+3t)^2$, the traces match exactly when $(32P-Q)(32P+Q)=0$. Expansion gives
+$$
+32P-Q=128t^2(3t-1)(t-1)^2,\qquad
+32P+Q=64(1+t)^3(6t^2-3t+1).
+$$
+The only solution in $0<t<1$ is $t=1/3$, corresponding to $\lambda=1/2$. For example, the total angles for $\lambda=1/4$ and $3/4$ are about $1.05431$ and $0.92444$ radians. The word closes at the chosen signed initial state, and the reading requires only the total rotation angle.
+
+What information survives if repeated loops yield only a histogram of total angles? Inversion $I(q)=\bar q$ of unit quaternions fixes $1$ and reverses the orientation of $S^3$, carrying the connection at $\lambda$ to that at $1-\lambda$. Every bilateral gate $G_{L,R}(q)=Lq\bar R$ satisfies $IG_{L,R}I=G_{R,L}$. Thus any word distribution invariant under swapping the two sign triples in every address gives the same distribution of total angles for closed loops from $1$ under the two connections. One may first condition on closure and leg lengths, which inversion preserves. The mirror of the five-step example uses $(7,7,13,13,231)$, and the two routes exchange their angle readings between parameters. The symmetry holds at every word length.
+
+`CERT` With route labels retained, we can count exactly how many five-step samples discriminate the two parameters. Starting at $1$, select at each step a distinct signed endpoint with inner product $1/2$ with the present unit vertex. Apply all 64 gates at the vertex, retain distinct successors satisfying the inner-product condition, recurse to depth five and keep sequences returning to $1$. Compare vertices using doubled coordinates. For each loop multiply the five linear quaternion polynomials as above and group by their scalar part $P$. There are $8^5$ routes, of which $1440$ close. The example polynomial accounts for $120$ loops and its mirror $Q/32=1+2t^2+29t^4$ accounts for another $120$. The three remaining scalar parts are $1-6t^2+16t^3+21t^4$ ($120$ loops), $1+2t^2+8t^3+13t^4+8t^5$ ($240$), and $1+6t^2+4t^3+9t^4+12t^5$ ($840$). Substitution gives $(1+3t)^5P(t')=32P(t)$ for each of these three. Thus for a uniformly sampled closed vertex sequence with its label recorded, exactly one sixth of the routes give different angles for every distinct interior complementary pair. Erasing the labels exchanges two classes of weight $1/12$ each and leaves the entire histogram identical.
+
+In one uniformly sampled closed-loop trial, keeping one route bit alongside the angle attains the discrimination available from the full route label. Set $T=1$ on the $120$ routes with the example polynomial $P$ and $T=0$ on all others. The gate word specifies this tag before measurement. Let $A,B$ be the distinct angles of that class under the two connections. Allow the same instrument to turn angle $x$ into any probability law $K_x$, with errors independent of the route and connection given the angle. The difference of the two joint record laws on $T=1$ is $(K_A-K_B)/12$. On $T=0$ it is exactly the negative of this difference, since the untagged distributions agree. The two tags have disjoint support, so the total variation distance of the joint laws is $\operatorname{TV}(K_A,K_B)/6$. Full route labels give the same distance, since the other five sixths of the routes have identical responses. If the tag independently flips with probability $e$, each signed difference is multiplied by $1-2e$ and the total variation is multiplied by $|1-2e|$. With equal priors the optimal one-trial success probability is $(1+\operatorname{TV})/2$.
+
+`MODEL` Take $K_x$ to be the binary response of the triangular-window zero-spectrum detector above, with click probability $p_x=(1-F(gx))/2$. With a faithful tag, the optimal one-trial success probability exceeds $1/2$ by exactly $|p_A-p_B|/12$. At fixed connection and route, the cusp of the critical-line spectrum gives leading advantage $g|A-B|\log(1/g)/(24\eta Z)$ as the positive gain $g$ tends to zero. The angles use the same physical unit and both parameter values use the same detector preparation.
+
+Draw $N$ closed routes independently with replacement under the same unknown connection. With exact total angles, the preceding bit per route attains the full-route optimal average error $\tfrac12(5/6)^N$. To check for angle coincidences write $D=Q/32$ for the mirror polynomial and $U,V,W$ for the other three in the order listed above. All five are positive for $0<t<1$. For example, $U=(1-3t^2)^2+16t^3+12t^4$ and $P=(1-t^2)^2+20t^3+12t^5$. Subtracting coefficients gives $U<\min(P,D)\le\max(P,D)<V<W$. Indeed $P-U=4t^2(1-t)^2(1+3t)$, $D-U=8t^2(1-t)^2$, $V-P=4t^2(1-t)^3$, $V-D=8t^3(1-t)^2$, and $W-V=4t^2(1-t)^2(1+t)$. The rotor normalization is common to all five. Thus at $t\ne1/3$, observing $A$ or $B$ identifies a sensitive route, and the tag resolves the hypothesis. Every remaining angle has identical probability under both hypotheses. A guess is needed only if all $N$ draws fall in that set.
+
+When each trial reports only a click or its absence from the zero-spectrum detector, the required labels change. Fix the two connections and take a sufficiently small positive gain, so $0<p_A,p_B<1$ and $p_A\ne p_B$, by the spectral cusp. The angle for class $U$ exceeds both $A$ and $B$ and also has click probability strictly between zero and one. Three tag values suffice for every trial count. Record $P$, $D$, or a single tag for all other routes. The tag and click determine the likelihood ratio for each sensitive trial, and the ratio on the remaining tag is one. Multiplying these ratios gives the full likelihood ratio.
+
+Every fixed binary function of the route strictly loses discrimination in two trials. Choose one route from each of $P,D,U$. Two must have the same tag. For a click followed by a nonclick, reversing the order of those two routes preserves the compressed record. If one is sensitive and the other insensitive, the two orderings have likelihood ratios on opposite sides of one, since a click and a nonclick favor opposite hypotheses on the sensitive route. If the two routes belong to $P,D$, exchanging them inverts a likelihood ratio different from one. Both orderings have positive probability, so merging them strictly contracts total variation. Three is therefore the smallest fixed tag alphabet retaining full-route optimal two-trial discrimination for this small-gain binary detector.
+
+### Does the total angle distinguish torsion when every gate step shrinks? {#clock-ou-small-native-latitude-trace}
+
+`ARGUED` The five-step example above has legs of length $\pi/3$. For the same family of connections, an equilateral loop with vertices on one latitude of $S^3$ gives exactly equal total angles at complementary parameters, for any number of legs. A common latitude means that all unit vertices have the same inner product with some unit four-vector $p$. Move $p$ to $1$ by an orientation-preserving round isometry. The vertices become $q_u=a+ru$ for pure imaginary unit quaternions $u$, with $a^2+r^2=1$. Take $r>0$ and common short-geodesic length $0<h<\pi$. Neighbors satisfy $u\cdot v=d=(\cos h-a^2)/r^2$. In the left frames at its ends the leg transport has rotor
+$$
+T(u,v)=A+B(u-v)+C(u\times v),\qquad
+(A,B,C)=\left(\cos(\lambda h),\frac{ar\sin(\lambda h)}{\sin h},\frac{r^2\sin(\lambda h)}{\sin h}\right).
+$$
+This follows by taking the real and imaginary parts of $\bar q_uq_v$. Choose constants $m,n$ with $m^2+n^2=1$ and $n(A-C(1+d))=2mB$. A homogeneous linear equation in two variables always admits a unit solution. Put $G(u)=m+nu$. Every leg satisfies
+$$
+T(-u,-v)G(u)=G(v)T(u,v).
+$$
+The difference between the two sides expands to $\bigl(n(A-C(1+d))-2mB\bigr)(u-v)$, using $(u\times v)u-v(u\times v)=-(1+d)(u-v)$. Multiplying around the loop cancels the intermediate factors $G$. Thus inversion $q_u\mapsto\bar q_u=q_{-u}$ conjugates the total transport. Inversion also interchanges the connections at $\lambda$ and $1-\lambda$, proving equality of the traces and total angles on the original path. This argument uses equal leg lengths. For a full-frame reading, conjugation can still change the rotation axis.
+
+For the 64 gates in §38.18 sufficiently short steps guarantee a common latitude. Each gate acts by two Hurwitz units as $q\mapsto Lq\bar R$. Each side has $24$ units, and changing both signs gives the same action. Every signed vertex orbit of the gate group therefore has at most $288$ points. In one orbit join distinct points whose spherical distance is at most $h$. The group preserves this graph, and any two points in the same connected component are related by a group element preserving the component. If the component has $m$ vertices, their spherical distances from any chosen vertex are at most $(m-1)h$, since a shortest graph path has at most $m-1$ edges. For $0<h<\pi/574$ every point has positive inner product with the chosen vertex, so their sum is nonzero. Its unit direction $p$ is fixed by the component symmetry group, giving the same inner product with every vertex. For any closed equal-leg gate word at such a scale, regardless of its length, the total angle alone cannot distinguish $\lambda$ from $1-\lambda$. The bound $\pi/574$ is sufficient.
+
+For this gate alphabet the imaginary axes of the Hurwitz units improve the uniform step bound to
+$$
+\delta_* = 1-1/\sqrt2,\qquad h_* = 2\arcsin(\delta_*/2).
+$$
+For an initial state $q$, let $D_h$ be all elements of the gate group moving $q$ by spherical distance at most $h$, and let $H$ be the subgroup they generate. Every gate path with legs of length at most $h$ stays in $Hq$. If the current point is $kq$ with $k\in H$, the displacement of the next gate $g$ equals that of $k^{-1}gk$ at $q$, so $k^{-1}gk\in D_h$. For $h<h_*$ there is a unit quaternion $p$ fixed by all of $H$, as follows. Every vertex of $Hq$ then has the same inner product with $p$.
+
+Write $g(q)=Lq\bar R$. For $g\in D_h$ one has $|L-qR\bar q|\le\delta=2\sin(h/2)<\delta_*<1/2$. Real parts of Hurwitz units are half-integers, so $L,R$ have equal real parts. Apart from the identity action, their unit imaginary axes are both coordinate directions or both cube diagonals, with imaginary length $b\ge\sqrt3/2$. Denote the right and left unit axes by $r_i,l_i$. The angle between $qr_i\bar q$ and $l_i$ is less than $\alpha=\arcsin(1/3)$, since the chord is at most $\delta/b$ and $2\sin(\alpha/2)=2\delta_*/\sqrt3$. A pairwise angle therefore changes by less than $2\alpha$. For fixed axis types the possible inner products are $0,\pm1$ for coordinate pairs, $\pm1/\sqrt3$ for mixed pairs, and $\pm1,\pm1/3$ for diagonal pairs. Within each type distinct angles differ by at least $2\alpha$. The corresponding right and left axes thus have identical Gram matrices.
+
+If the axes span three dimensions, orientation also matters. Every nonzero scalar triple product of unit axes has magnitude at least $1/\sqrt3$. With zero, one, two, or three diagonals, respectively, the nonzero determinant magnitudes are at least $1,1/\sqrt3,2/3,4/(3\sqrt3)$ by the coordinate signs. Replacing the axes in a triple product one at a time changes it by at most $3(2\delta/\sqrt3)<2/\sqrt3$. Corresponding nonzero determinants therefore have the same sign. The isometry from right to left axes belongs to $SO(3)$, with the orientation free on the orthogonal complement in lower rank. Lift it to a unit quaternion $p$. Then $pR\bar p=L$ simultaneously for all generators. The latitude transport formula now gives equal total angles for complementary parameters on every closed gate path with common leg length $h<h_*$.
+
+`CERT` At the critical step $h=h_*$ itself, a native loop already distinguishes a pair. Put $s=\sqrt2$ and start at the signed state $q=(2+s,-s,s-2,-s)/4$. Execute, in order,
+$$
+(1,1,70,70,1365,6006,39,2730,858,195).
+$$
+Apply the six-prime address convention to compute $v_0=q$, $v_{j+1}=L_jv_j\bar R_j$. Every intermediate vertex belongs to $\tfrac14\mathbb Z[\sqrt2]^4$. All ten consecutive inner products equal $(1+2\sqrt2)/4=1-\delta_*^2/2$ exactly, and $v_{10}=q$. Every leg therefore has length $h_*$, and the total logarithmic time is $-10K\log((1+2\sqrt2)/4)$. For each leg put $w_j=\bar v_jv_{j+1}$ and start the transport recursion at $T_0=1$,
+$$
+T_{j+1}=\left(\cos(\lambda h_*)-\frac{\sin(\lambda h_*)}{\sin h_*}\operatorname{Im}w_j\right)T_j .
+$$
+At $256$-bit interval precision, $4(\operatorname{Re}T_{10})^2-1$ lies in $(2.87150303,2.87150305)$ at $\lambda=1/4$ and in $(2.87212506,2.87212509)$ at $\lambda=3/4$. The intervals are disjoint. Together with the proof at all steps below $h_*$, this makes $h_*$ the smallest equal leg length at which any closed loop of the 64 gates on the signed unit sphere distinguishes at least one complementary pair by its total rotation angle. Both the allowed routes and the specified observable enter this minimum.
+
+The same word at the critical step distinguishes every distinct interior complementary pair. Put $h=h_*$, $C=\cos h$, and reparametrize $0\le\lambda\le1$ by
+$$
+z=\frac{\sin(\lambda h)}{\sin(\lambda h)+\sin((1-\lambda)h)},\qquad y=z(1-z).
+$$
+The denominator is positive and the numerator after differentiation is $h\sin h>0$. Thus $z$ increases strictly from zero to one, and exchanging parameters sends $z$ to $1-z$. The preceding leg rotor can also be written as $(1-(1-C)z-z\operatorname{Im}w_j)/N$, where $N^2=1-2(1-C)y$. Let $P(z)$ be the real part of the product of the ten numerators in the given order of composition. Multiplication along the word in $\mathbb Q(\sqrt2)[z]$ and antisymmetry of $P(z)-P(1-z)$ give
+$$
+P(z)-P(1-z)=y^2(1-2z)
+\left(\frac{-17+12\sqrt2}{8}+\frac{181-128\sqrt2}{8}y+
+\frac{-1731+1224\sqrt2}{32}y^2\right).
+$$
+All three coefficients in parentheses are strictly negative, as follows by squaring the positive quantities being compared. To pass from rotor real parts to principal frame angles, their signs also matter. The total rotor is $1$ at $\lambda=0$, and at $\lambda=1$ the leg product telescopes to $1$. The spherical distance of the product from these endpoint rotors is at most $10\lambda h$ and $10(1-\lambda)h$, respectively. Each factor differs from the corresponding endpoint factor by at most the parameter change times $h$, and multiplication on either side is isometric. Thus the rotor lies within $5h<\pi/2$ of $1$ and has positive real part throughout. The normalizing denominator $N^{10}$ is common. For every $0<\lambda<1$ with $\lambda\ne1/2$ the two principal frame angles differ. The same word attains the smallest distinguishing step for each such pair.
+
+How sensitive is the critical loop near a flat parameter or near the torsion-free parameter? Let $\Theta(\lambda)$ be the principal angle of its frame rotation. For $\xi=\lambda\downarrow0$, put $m_b=\lVert\sum_j\operatorname{Im}(\bar v_jv_{j+1})\rVert/\sin h$ and $m_s=\lVert\sum_j\operatorname{Im}(v_{j+1}\bar v_j)\rVert/\sin h$. Differentiating the leg rotors at zero gives the sum of their body-coordinate axes times $-h$ as the first-order imaginary part of the product. At one the full product telescopes to $1$. Each differentiated term is conjugated by the preceding steps, giving the spatial axes up to a common change of frame at the starting point. Hence
+$$
+|\Theta(\lambda)-\Theta(1-\lambda)|=k_0\,\xi+O(\xi^2),\qquad k_0=2h|m_b-m_s|.
+$$
+The two axis-sum norms for the critical word are approximately $3.16920073,3.15533940$, giving $0.00814908<k_0<0.00814910$.
+
+Now take $\xi=|2\lambda-1|\downarrow0$. Write $J(y)$ for the quadratic after $y^2(1-2z)$ above, $N_0=\sqrt{(1+C)/2}$, and $\sigma_0=\operatorname{Re}T_{10}(1/2)$. Using $z'(1/2)=h\cot(h/2)/2$ and the angle conversion $\Theta=2\arccos(\operatorname{Re}T_{10})$ gives
+$$
+|\Theta(\lambda)-\Theta(1-\lambda)|=k_m\,\xi+O(\xi^3),\qquad
+k_m=\frac{h\cot(h/2)|J(1/4)|}{16N_0^{10}\sqrt{1-\sigma_0^2}} .
+$$
+Here $\sigma_0$ lies in $(0.97068,0.97070)$ and $0.00246814<k_m<0.00246815$. The signed difference is odd about the midpoint, so the remainder starts at cubic order.
+
+`MODEL` For a given parameter pair, preset an angular reference to the prediction of the first connection, and feed the absolute angular mismatch to the comparator. Use the preceding ideal triangular-window detector at fixed gain $g>0$, with one shared signed ordinate per trial and independent preparations across trials. To obtain at least one click with probability at least $1-\alpha$ under the other connection, the required trial count is asymptotic to $2\eta Z\log(1/\alpha)/(gk\,\xi\log(1/\xi))$, with $k=k_0$ or $k_m$. The constant combines the angular sensitivity of the critical word with the full-spectrum cusp obtained using the frozen critical-line result.
+
+At the critical step two individually indistinguishable triangles can be concatenated into a distinguishing measurement. From the same initial state execute address $1$ three times, followed by address $154$ three times. Each address uses left and right Hurwitz units with real part $1/2$, so both units cube to $-1$ and each three-step word acts as the identity on every signed input. At this preparation every triangle edge has length $h_*$. Reflection gives the same total angle for an individual triangle under both connections. When traversing the triangles consecutively, pass the full frame at the common starting point into the second triangle. With the same $z,y,N$, the real part $P_6$ of the product of the six numerators satisfies the shorter identity
+$$
+P_6(z)-P_6(1-z)=\frac{17-12\sqrt2}{8}\,y^2(1-2z).
+$$
+It follows by multiplying the six addresses in the same quadratic-field recursion. The normalizing denominator is $N^6$ under both parameters, and the total rotor is within $3h_*<\pi/2$ of $1$, so its real part is positive. Thus the total angle of the concatenation differs for every distinct interior complementary pair. The angle reported separately by each triangle omits the angle between the two rotation axes, which enters the scalar part of their rotor product.
+
+`CERT` Gate count and corner angles can also be checked for this preparation. In the quadratic-field coordinates above, start at $q$, apply the 64 gates, retain distinct successors having inner product $C=(1+2\sqrt2)/4$ with the present point, and continue until no new vertex appears. There are $288$ vertices with four such neighbors each. Enumerate closed routes from the specified start without repeated vertices, counting traversal directions separately. At lengths three, four and five the counts are $4,0,0$. A closed route of length at most five that repeats a vertex splits into two shorter loops. One has at most two steps and identity transport. The remaining loop has at most three steps, and changing basepoint only conjugates its transport. Hence six is the shortest distinguishing word at this step for the given initial state. Throughout the graph, the inner product of the first and third vertices on a non-retracing two-leg route takes only the values $(2+\sqrt2)/4$ and $C$, both different from the right-corner requirement $C^2$. This concatenation measures transport along equal-leg native routes whose corner angles can each be checked from the vertices.
+
+At the critical step, the gate-count and right-corner conclusions for the specified preparation also extend to all signed initial states. If a loop distinguishes complementary connections by total angle, its subgroup $H$ has no common unit fixed point, since otherwise the vertices share a latitude. The triple-product orientation bound in the axis argument remains strict at $h=h_*$. Thus some Gram entry of the paired axes must differ. Only two cube diagonals permit a gap exactly $2\alpha$, with inner product $1/3$ on one side and $-1/3$ on the other. Write the right pair as $r_1,r_2$ and the left pair as $l_1,l_2$, with respective angles $\beta,\gamma$. Let $u_r,v_r$ be the unit directions of the right sum and difference, likewise on the left, and put $O=\operatorname{Ad}_q$. Then
+$$
+\sum_{i=1}^2 l_i\cdot Or_i
+=2\cos(\beta/2)\cos(\gamma/2)\,u_l\cdot Ou_r
+ +2\sin(\beta/2)\sin(\gamma/2)\,v_l\cdot Ov_r
+\le 2\cos\alpha .
+$$
+Each individual axis error is at most $\alpha$, forcing equality. Both coefficients are positive. Thus $O$ must take the ordered sum and difference directions to their counterparts, determining $O$ uniquely.
+
+For either specified inner product there are $24$ ordered pairs of cube diagonals. The $24$ proper cube rotations act transitively on them, since only the identity fixes two nonparallel directed axes. Write $q_*$ for the initial state of the ten-step example. Gates $30030$ and $154$ each attain the limiting displacement at $q_*$. Their right axes have inner product $1/3$ and their left axes $-1/3$. Every potentially distinguishing initial state therefore has the form $\pm a q_* \bar b$ or $\pm a\bar q_* \bar b$, where $a,b$ lift independent proper cube rotations. Independent signed coordinate permutations on each side permute the corresponding gate sign triples, and inversion swaps the triples. These operations preserve the gate graph, lengths, and corner angles, with inversion exchanging the two connections. Thus six is also the minimum distinguishing word length at this step across all preparations. In particular, if a loop has even one genuine right corner, its total angles at the critical step still agree for complementary connections. This restriction concerns the total-angle observable. A frame measurement at each vertex also records rotation axes.
+
+There is also a certified gap above $h_*$ for distinguishing words with a right corner. Put
+$$
+h_0=2\arcsin\!\left(\tfrac12\sqrt{\delta_*^2+1/4096}\right).
+$$
+For every $h\le h_0$, a closed equal-leg word containing even one genuine right corner gives the same total angle under complementary connections. It remains to prove this for $h_*\le h\le h_0$. Place the starting point $q$ at the right corner, write $\delta=2\sin(h/2)$ and $E=\delta^2-\delta_*^2$. A distinguishing loop still requires a mismatched Gram entry. Indeed $\delta<1/3$, so the scalar matching and triple-product orientation arguments continue to apply. The axis errors are at most $\epsilon=2\arcsin(\delta/\sqrt3)$. By the finite angle table, $2\epsilon$ is less than the smallest gap other than $2\alpha$, namely $\arccos(1/3)$. Thus only the two pairs with inner products $\pm1/3$ can mismatch.
+
+Let $O_*$ align the two sum and difference directions exactly. Since $\beta+\gamma=\pi$, the coefficients of both dot products in the preceding formula are $2\sqrt2/3$. Also $\sum_i l_i\cdot Or_i\ge2\cos\epsilon$. Thus the squared chord errors of $O$ and $O_*$ on the two orthogonal test directions sum to at most $3\sqrt2(\cos\alpha-\cos\epsilon)=2\sqrt2 E$. If their relative rotation angle is $\theta$, this sum is at least $4\sin^2(\theta/2)$, since the squared projections of two orthogonal unit directions on the rotation axis sum to at most one. Choosing the nearer quaternion lift $q_*$ of $O_*$ gives $\lVert q-q_*\rVert\le2^{1/4}\sqrt E$, a distance bound to a critical preparation.
+
+Changing the initial state from $q$ to $q_*$ changes an inner product between the images of two specified gates by at most $2\cdot2^{1/4}\sqrt E$, including the case where one action is the identity. In the $288$-point critical orbit every overlap with the starting vertex other than $C=\cos h_*$ is at least $1-C$ away from $C$, by comparison of the quadratic-field coordinates. Here $2\cdot2^{1/4}\sqrt E+E<0.0375<C-C^2<1-C$ and $\cos h=C-E/2$. Consequently both legs at the corner must have overlap $C$ at $q_*$, using the inverse gate for the incoming leg. The overlap between the two neighbors at $q_*$ must be $1,C$, or $(2+\sqrt2)/4$, each at distance at least $C-C^2$ from $C^2$. At $q$ the right corner requires that overlap to equal $\cos^2 h$, and $|\cos^2 h-C^2|\le E$, contradicting the error bound. This gives a sufficient exclusion interval for right corners. The sharp right-corner threshold remains open here.
+
+Can one direct arc and two orthogonal legs be compared within a distinguishing loop at finite logarithmic time? Start at $q=(4,2,0,4)/6$ and execute $(30030,546,770,77,26,33)$. In order, the signed vertices multiplied by six are
+$$
+(4,2,0,4),\ (4,4,2,0),\ (0,4,4,2),\ (-2,4,0,4),\
+(0,2,-4,4),\ (4,0,-4,2),\ (4,2,0,4).
+$$
+Every consecutive overlap is $C=2/3$, and the first and third vertices have overlap $4/9=C^2$, so the first two legs form an exact right corner. Replace these two legs by the direct short arc to the third vertex. Both routes reach the same point in time $2K\log(3/2)$ under $\tau(x)=-K\log\cos x$. Appending the same four remaining legs also preserves total elapsed time. The original loop consists of six native steps of length $h=\arccos(2/3)$. Its direct replacement uses the round geodesic structure.
+
+The six-step native loop distinguishes every distinct interior complementary pair by its total rotation angle. Use the same $z,y,N$ with the present $h,C$. The six-factor polynomial recursion gives scalar part $P$ with $P(z)-P(1-z)=16y^2(1-2z)/27$. Its sign also matters since the angle reading discards the sign of a normalized rotor. In the degree-six Bernstein basis $\binom6j z^j(1-z)^{6-j}$, the coefficients of $P$ in order from $j=0$ to $6$ are
+$$
+1,\quad 2/3,\quad 473/1215,\quad 314/1215,\quad 85/243,\quad 2/3,\quad 1 .
+$$
+All coefficients are positive and the basis weights sum to one. As a numerical check, the full-loop frame traces at $\lambda=1/4$ and $3/4$ are $1.92312127$ and $1.81514973$, respectively, rounded to eight decimal places. Thus the infimum of distinguishing step lengths for loops containing a right corner lies in $[h_0,\arccos(2/3)]$, with the lower endpoint itself already excluded as a distinguishing step.
+
+With endpoint and time matched at this corner, can the full frame still distinguish the two routes? Let $c=\arccos(4/9)$ be the length of the direct arc. Under the same connection, transporting both frames along the common four-leg suffix preserves their principal rotation-angle distance, since the suffix multiplies both rotations on the left. At $\lambda=1/2$ the Levi-Civita angle equals the spherical triangle area $2\arctan(\tan^2(h/2))=2\arctan(1/5)$, approximately $0.39479112$ radians. Direct rotor multiplication gives a distance in $(0.29305849,0.29305850)$ radians at each of $\lambda=1/4,3/4$. Reflection in the triangle also gives equality of these two distances, even though the total angles of the full six-step loops differ.
+
+At the two flat parameters $\lambda=0,1$ the two frames coincide exactly. They are distinct throughout $0<\lambda<1$ by the earlier direct-versus-right-route criterion, since both $\lambda h$ and $(1-\lambda)h$ lie in $(0,\pi/2)$ and neither belongs to $\pi\mathbb Z$. The meaning of one traversal can also be checked against the instruction alphabet. Applying each of the 64 addresses to the initial state $(4,2,0,4)/6$ yields no single gate with target $(0,4,4,2)/6$. The direct geodesic in this comparison realizes one continuous transport. A single native instruction requires its own reachability check.
+
+If word length is also to be minimized, five steps already suffice at the same $h=\arccos(2/3)$. Starting again at $(4,2,0,4)/6$, execute $(6,77,858,26,6)$. The five successive vertices before closure, multiplied by six, are $(4,2,0,4),(0,4,-2,4),(-2,0,-4,4),(0,4,-4,2),(2,0,-4,4)$, followed by the starting state. Consecutive overlaps are all $2/3$. The overlaps of the preceding and following vertices at the five corners, in order, are $(24,8,32,28,16)/36$, so only the last corner is right. The scalar part of the five rotor numerators satisfies $P(z)-P(1-z)=-4y^2(1-2z)/27$. Its degree-five Bernstein coefficients are $1,2/3,443/810,91/162,2/3,1$, all positive. The total angle therefore distinguishes every distinct interior complementary pair. By the reflection obstruction for at most four steps, five is the minimum count when step length is freely chosen and at least one exact right corner is required. Fixing the critical length $h_*$ instead gives the separate six-step bound above.
 
 ## 3.4.1.1.7.5 When does linearization amplify an error? {#clock-ou-native-word-error-transport}
 
@@ -184,6 +675,187 @@ In the body frame at $q=q(\theta,\theta)$ from the square construction, the row 
 
 At target log time $t>0$ run $m=\lfloor t/\tau_M\rfloor$ cycles. The actual time tends to $t$ and coherent orientation gives a signed angle tending to $t/(4K)$. If orientations are instead sampled independently and uniformly at each return, let $D_m$ be the root-mean-square labeled reading difference from the initial frame. For this sampling law $\mathbb E D_m^2=[1-(\cos\Phi_M)^m]/16\to0$. Indeed the characteristic function of the sum of the signed angles is $(\cos\Phi_M)^m$ at unit argument, and $m\Phi_M^2\to0$. The two orientation procedures have exactly the same word clock at every finite height and cycle count.
 
+### Can three exposures cancel a phase origin that drifts with time? {#clock-ou-three-exposure-affine-phase}
+
+`MODEL` Prepare the same two-leg orthogonal route three times, taking the first-leg directions $+i,-i,+i$ with the same angle $h$ and keeping the second-leg angle fixed. Write $\theta=(1-2\lambda)h$. At exposure times $0,rT,T$, where $0<r<1$, the ideal unit phasors $z_0,z_1,z_2$ have geometric phases $\theta,-\theta,\theta$, each shifted by the instrument origin $\chi(t)$. First take $\chi(t)=\alpha+vt$ with unknown intercept and slope, both fitted for each candidate connection.
+
+`ARGUED` If $r=p/q$ in lowest terms, the complete invariant of the three readings under affine drift is
+$$
+z_0^{\,q-p}z_1^{-q}z_2^{\,p}=e^{2q\mathrm i\theta}.
+$$
+The three integer coefficients sum to zero, as does their time-weighted sum. Conversely, if the products of two records agree, choose an affine phase to match the first and last readings. Adding $k$ full turns to the lifted last phase adds $2\pi kp/q$ to the middle correction. Coprimality makes these corrections run through all $q$ residue classes, and equality of the products ensures that one matches the middle reading.
+
+Write the measured readings as $\widetilde z_j=z_j e^{i\epsilon_j}$ with $|\epsilon_j|\le\delta$. If the drift-free invariant phases of two candidates have angular separation $L\in[0,\pi]$ and each raw phase has independent angular error up to $\delta$, the first ambiguity radius is exactly $L/(4q)$. The coefficients have absolute sum $2q$, so each candidate’s errors can move its invariant by at most $2q\delta$. Target the midpoint of the shorter arc and distribute equal raw errors with the signs of the coefficients in each candidate to attain the bound. For example, equal timing $r=1/2$ and $h=\pi/6$ give equally spaced invariant phases for the two flat transports and Levi-Civita transport, with raw radius $\pi/12$.
+
+If the origin has bounded curvature $|\chi''|\le A$, the linear interpolation remainder bounds the additional invariant phase by $K=qAT^2r(1-r)/2$. Quadratic origins attain every value from $-K$ to $K$ and still allow an arbitrary affine term. Allowing each candidate its own admissible drift, the critical radius is $(L-2K)_+/(4q)$. A common curvature residual translates both invariant phases by the same angle and preserves their separation $L$. Exact timing ratios matter. For irrational $r$ and an unbounded slope, adding $k$ turns at the last exposure after aligning the endpoints rotates the middle phase by $2\pi kr$. These angles are dense on the circle. Every positive raw error radius then allows a common measured record for any prescribed pair of transports. Exact coincidence at zero error depends on the two geometric phases.
+
+`ARGUED` With an instrumental slope bound $|v|\le V$, an irrational exposure ratio also has a computable discrimination radius. Let $D$ be the difference of the two geometric angles and put $B=2VT$. The relative slope accumulates any phase $x\in[-B,B]$ between the endpoint exposures. Up to an adjustable common offset, the three phase differences are $0,rx-2D,x$. Write $W(x)$ for the length of the shortest arc containing these three points. With raw angular error at most $\delta$ in each measurement, a common report exists precisely when $W(x)\le4\delta$ for some admissible $x$. The relative intercept centers the enclosing arc at zero, and the two candidates can split each remaining discrepancy equally.
+
+The minimum of $W$ can be found by checking $x=\pm B$ and the full turns $x=2\pi k$ within the interval. To see this, lift the two angles to the real line and put $y=x-2\pi k$, $a=2\pi(kr-m)-2D$. The range of the three lifts is
+$$
+\max\{|y|,\ |a+ry|,\ |a-(1-r)y|\}.
+$$
+It is convex in $y$ and takes its minimum $|a|$ at zero, since the signed expressions inside the last two absolute values average to $a$ with weights $1-r,r$. For each lift take the admissible $y$ nearest to zero and then minimize over lifts. When $B=2\pi N$ for an integer $N\ge0$, the endpoints are full turns too. The first raw angular error radius admitting an ambiguity is exactly
+$$
+\delta_N=\frac{\pi}{2}\min_{\substack{|k|\le N\\m\in\mathbb Z}}|kr-m-D/\pi|.
+$$
+
+For example, take $r=(\sqrt5-1)/2$ and $h=\pi/6$. The candidate transports give pairwise differences $D/\pi=j/6$ with $j=1,2$, up to sign. For the nearest integer $m$, write $b=6kr-6m-j$, so $|b|\le3$. Its product with its quadratic conjugate $b'$ is a nonzero integer, and $|b'|\le3+6\sqrt5N$. Thus every pair satisfies $\delta_N\ge\pi/[12(3+6\sqrt5N)]$. For an upper bound, take the Fibonacci convergent $p/q$ to $r$ with largest denominator $q\le N+1$. The points $kp/q$ for $0\le k<q$ cover a grid of spacing $1/q$ modulo one, and $|r-p/q|<1/q^2$. Hence $\delta_N\le3\pi/(4q)$. `CERT` Enumerating the full turns at $N=20$ gives radii of $0.021478$ and $0.011145$ radians for $j=1,2$, respectively, to six decimal places. For these observation times a finite slope keeps the ideal transport records a positive distance apart. The separation tends to zero as the permitted number of relative turns grows.
+
+`MODEL` Three exposures can also test whether two draws retain the same zero record. In the rational timing experiment above, fix $p/q$ and the geometric angle $\theta$. Add spectral phases $rT\Gamma_1$ and $T\Gamma_2$ at the two nonzero exposure times. Give both draws the preceding tent distribution. The [classical critical-line theorem](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18) writes each zero as $1/2+\mathrm i\gamma$. Give the signed ordinate $\gamma$ probability $\pi_\gamma=m_\gamma H(\gamma)/Z$, with multiplicity $m_\gamma$, $H(y)=\frac1{20}\operatorname{sinc}^2(y/40)$ and $Z=\sum_\gamma m_\gamma H(\gamma)$ summed over distinct ordinates. Use affine instrumental drift and divide the three-exposure invariant by its calibrated factor $e^{2q\mathrm i\theta}$. What remains is exactly $e^{\mathrm is(\Gamma_2-\Gamma_1)}$ with $s=pT$.
+
+`ARGUED` Keep the joint law fixed as $s$ varies and call the mean of that normalized factor $G(s)$. Average $\operatorname{Re}G(s)$ over $0\le s\le R$. At each nonzero difference $d$ the average is $\sin(Rd)/(Rd)$, and at $d=0$ it is one. Bounded convergence gives the limit $\Pr(\Gamma_1=\Gamma_2)$. If the second exposure reuses the draw with probability $\rho$ and otherwise redraws independently, put $F(s)=\sum_\gamma\pi_\gamma e^{\mathrm is\gamma}$. Then $G(s)=\rho+(1-\rho)|F(s)|^2$, and the averaged limit is $\rho+(1-\rho)Q$, where $Q=\sum_\gamma\pi_\gamma^2$ is the probability that independent draws coincide by chance.
+
+`CERT` For this tent, $0.01385<Q<0.01392$. To reproduce the enclosure, truncate at $T_0=74000$. The first $98625$ positive ordinates are below this height and their tabulated intervals of radius $3\times10^{-9}$ are disjoint. Accumulate $Z_0=2\sum_{0<\gamma\le T_0}H(\gamma)$ and $B_0=2\sum_{0<\gamma\le T_0}H(\gamma)^2$. With $96$-bit ball arithmetic the enclosures give $1.66637813<Z_0<1.66637816$ and $0.03863275<B_0<0.03863276$. The [tail bound for the tent](ch03-s04-s04-prime-frequency-clock-filters.md) gives omitted mass $D\le U(T_0)<0.003571$. Conjugation puts mass $D/2$ on each side, so the omitted sum of squared masses after grouping equal ordinates is at most $D^2/2$, even with multiple high zeros. Hence
+$$
+\frac{B_0}{(Z_0+U(T_0))^2}\le Q\le
+\frac{B_0+U(T_0)^2/2}{Z_0^2}.
+$$
+This chance-coincidence rate enters the interpretation of a long scan in the reuse-or-redraw model. [Zero table and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [Zero-sum tail bound](https://doi.org/10.1090/mcom/3652)
+
+`ARGUED` A finite scan also bounds the probability of equal ordinates. Put $D_0=\Pr(\Gamma_1=\Gamma_2)$ and take the triangularly weighted average of the ideal mean curve,
+$$
+J_R=\frac{2}{R}\int_0^R(1-s/R)\operatorname{Re}G(s)\,ds .
+$$
+For a difference $d$ the integral gives $\operatorname{sinc}^2(Rd/2)$. Equal ordinates contribute one, and every other contribution lies between zero and $\min(1,4/(R^2d^2))$. For each of the first $98625$ positive ordinates, let $g_j$ bound its distance to any other distinct signed ordinate from below. Subtract the tabulation errors at both endpoints of each neighboring gap. At the first positive ordinate use its negative partner on the left. At the last one use one extra table row on the right. The negative ordinates have the same gap bounds.
+
+Condition on the first ordinate. If it lies in the tabulated range and the second draw differs, the kernel is at most $4/(R^2g_j^2)$. Above the cutoff in absolute height the kernel is at most one, and the first draw has marginal probability at most $U(T_0)/(Z_0+U(T_0))$ there. Thus every fixed joint law with the stated marginals satisfies
+$$
+0\le J_R-D_0
+\le\frac{U(T_0)}{Z_0+U(T_0)}
++\frac{4}{R^2Z_0}\sum_{j=1}^{98625}\frac{2H(\gamma_j)}{g_j^2}
+<0.002138+\frac{1.969}{R^2}.
+$$
+`CERT` To enclose the right side, assign each tabulated ordinate an interval of radius $3\times10^{-9}$ and take the smaller lower bound for its two neighboring gaps. The least tabulated gap exceeds $0.01470146$, and the sum uses the individual $g_j$ for each row. For example, a scan to $R=100$ places the coincidence probability in $[J_R-0.002335,J_R]$. This bounds the bias from finite scan length. Sampling error in estimating $G$ depends on the experimental preparation. [Odlyzko’s zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+`ARGUED` A single delay measures the reuse probability $\rho$ in the reuse-or-independent-redraw preparation. Keep the geometric angle $\theta$ fixed across trials and allow each trial its own affine clock drift. Let $I$ be the unit complex number from the three exposures. The preceding calculation gives $|\mathbb E I|=\rho+(1-\rho)|F(s)|^2$. The signed zero weights are symmetric, so $F(s)=S(s)/Z$. Set $s_*=pT=\log 8+d_*$, where $0.02089<d_*<0.02090$ is the first positive offset that gives a zero of the window centered at $\log 8$. Then $S(s_*)=0$ and $|\mathbb E I|=\rho$. Average the complex readings before taking their modulus. This eliminates the unknown fixed geometric phase. Independent draws can land on the same ordinate, yet their total complex mean vanishes at this delay. [Sign change of the prime-power window](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+At the nominal setting $s_0=\log 8+0.020895$ the error $|s_0-s_*|$ is less than $5\times10^{-6}$. For $|s-s_0|\le10^{-4}$ the only contributing prime power is $8$, whose term has slope $20\log 2/\sqrt 8$. For the background kernel $A(x)$ of the preceding section, $s<2.101$, $s-\eta>2$ and $-A'(x)=A(x)(1/2+2/(e^{2x}-1))$ give $0<B'(s)<0.08$. Consequently $|S'(s)|<5$. With $Z>1.6663$ this gives
+$$
+0\le|\mathbb E I|-\rho\le (1-\rho)\left(\frac{5|s-s_*|}{1.6663}\right)^2 .
+$$
+`CERT` The bias is below $2.26\times10^{-10}$ at $s_0$ and below $10^{-7}$ with an additional delay error of up to $10^{-4}$. The latter bound also covers timing jitter independent of the draws and the reuse decision if every trial has $|pT-s_0|\le10^{-4}$, the exposures retain the proportions $0,pT/q,T$, and $\theta$ stays fixed across trials. The corresponding bound on total-duration error is $|T-s_0/p|\le10^{-4}/p$.
+
+`ARGUED` Repeat the experiment independently $n\ge2$ times at the exact delay $s_*$, and write $\bar I=n^{-1}\sum_{j=1}^n I_j$. Even under pure redraw, $|\bar I|^2$ has expectation $1/n$. Pairing each reading with the others gives an unbiased estimator of $\rho^2$ at any fixed geometric phase,
+$$
+U_n=\frac{n|\bar I|^2-1}{n-1}
+=\binom n2^{-1}\sum_{j<k}\operatorname{Re}(I_j\overline{I_k}).
+$$
+Independence across trials gives each summand mean $|\mathbb E I|^2=\rho^2$. When $\rho=0$, the mean reading is zero. Even two distinct pairs sharing one index have zero covariance, by conditioning on their shared reading. One summand has second moment $(1+|\mathbb E I^2|^2)/2$, and independent redraw gives $|\mathbb E I^2|=|F(2s_*)|^2$. Thus
+$$
+\operatorname{Var}_{\rho=0}(U_n)=\frac{1+|F(2s_*)|^4}{n(n-1)} .
+$$
+
+`CERT` The prime side determines the variance factor. Put $t=2s_*=\log 64+v$, where $0.04178<v<0.04180$. The only prime powers in the window are $64$ and $67$. With the tent $g$ of the preceding section, $S(t)=B(t)-(\log 2)g(v)/8-(\log67)g(\log67-t)/\sqrt{67}$. Use $\eta=1/20$ and $H(i/2)=8(\cosh(\eta/2)-1)/\eta$. Enclose the integral in the background between $\eta A(t+\eta)$ and $\eta A(t-\eta)$, and bound $Z$ by its retained mass and tail bound above. This gives $-0.0471<F(t)<-0.0466$, so the variance numerator is below $1.000005$. For example, with $100$ independent trials, declaring reuse when $U_{100}\ge0.04382$ has a false-positive probability of at most $5\%$ under pure redraw by the one-sided Chebyshev inequality. This test uses the exact window zero and ideal complex readings from the three exposures.
+
+### How many zero-spectrum readings resolve a shrinking arc? {#clock-ou-tent-cusp-route-sampling}
+
+`ARGUED` Use the signed triangular-window preparation above with $\eta=1/20$, total mass $Z$, and characteristic function $F$. The frozen critical-line theorem places each nontrivial zero at $1/2+i\gamma$, where $\gamma$ is its ordinate. For $s\downarrow0$ the full spectrum satisfies
+$$
+1-F(s)=\frac{s}{\eta Z}
+ \left[\log(1/s)+1-\gamma_{\rm E}-\log(2\pi)\right]
+ +O_\eta\!\left(s^2\log(1/s)\right),
+$$
+where $\gamma_{\rm E}$ is Euler’s constant. Conjugate pairing extends the expansion to negative delays by replacing $s$ with $|s|$. [Frozen critical-line declaration](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18)
+
+To derive the coefficient, put $f(x)=(1-\cos x)/x^2$ with $f(0)=1/2$, and $k_s(y)=s^2 f(sy)$. Summing over positive ordinates with multiplicity gives $1-F(s)=4(\eta Z)^{-1}\sum_{\gamma>0}(1-\cos(\eta\gamma))k_s(\gamma)$. The zero count is $N(y)=(y/(2\pi))[\log(y/(2\pi))-1]+O(\log(2+y))$. As $1<e^\eta<2$, the von Mangoldt term in Landau’s fixed-argument formula vanishes, and using the critical line gives $\sum_{0<\gamma\le y}\cos(\eta\gamma)=O_\eta(\log(2+y))$. In Stieltjes integration against $k_s$, both logarithmic error terms contribute $O_\eta(s^2\log(1/s))$. Indeed $f'(x)=O(x)$ near zero and $O(x^{-2})$ at infinity. The remaining integral is $s(2\pi)^{-1}\int_0^\infty f(x)[\log(1/s)+\log x-\log(2\pi)]\,dx$. Integration by parts gives $\int_0^\infty x^z f(x)\,dx=\Gamma(z)\sin(\pi z/2)/(1-z)$ for $0<z<1$. The integral and its derivative extend to $z=0$ by dominated convergence. Its value there is $\pi/2$ and its derivative is $\pi(1-\gamma_{\rm E})/2$. Substitution gives the expansion. [Landau’s fixed-argument formula and the zero count, equations (1.1) and (1.6)](https://www.ford126.web.illinois.edu/wwwpapers/fz.pdf)
+
+`MODEL` In each independent trial draw one signed ordinate for both arms, and let a positive signal difference $\Delta$ produce a click with conditional probability $(1-\cos(g\Gamma\Delta))/2$, at fixed gain $g>0$. At a vanishing difference the ideal detector never clicks. For $\Delta\sim a c^m$ the number $n_\alpha$ of trials required for at least one click with probability $1-\alpha$, $0<\alpha<1$, satisfies
+$$
+n_\alpha\sim\frac{2\eta Z\log(1/\alpha)}
+ {mga\,c^m\log(1/c)} .
+$$
+Indeed the mean click probability is $p=(1-F(g\Delta))/2$, and the no-click probability is $(1-p)^n$. For the reflected routes the initial bearing uses $(m,a)=(1,1)$, the relative parallel transport $(2,1/2)$, and the quarter-route chord $(2,1/4)$. Comparing the projected length of either broken route with the direct one gives $(3,1/12)$. Each comparison requires a gain calibrated in its own units. Under a fixed finite spectral preparation with positive second moment $\mu_2$, the same click probability instead behaves as $\mu_2g^2a^2c^{2m}/4$. The bandwidth and independent trial preparation belong to the detector model.
+
+`ARGUED` The maximum ordinate $T$ recorded by the detector may increase as the arc shrinks. Let $F_T$ retain only $|\gamma|\le T$ and renormalize by the retained mass $Z_T$. As $s\downarrow0$ and $T\to\infty$ with $sT\to b\in(0,\infty)$,
+$$
+\frac{1-F_T(s)}{1-F(s)}
+\longrightarrow \frac2\pi\int_0^b\frac{1-\cos x}{x^2}\,dx .
+$$
+Stopping the preceding integrations by parts at height $T$ adds a boundary error of $O_\eta(s^2\log(2+T))$, since $k_s(T)=O(s^2)$. The main integral now ends at $sT$, and $Z_T\to Z$, giving the displayed coefficient of the leading logarithmic term relative to the full spectrum. If $sT\to\infty$, the omitted unnormalized deficit is $O_\eta(\log T/T)$ by $H(y)=O_\eta(y^{-2})$ and the zero count. Dividing this error by $s\log(1/s)$ gives zero in the limit, so the ratio tends to one.
+
+If $sT\to0$, then $1-\cos(s\gamma)=(s\gamma)^2(1+O((sT)^2))/2$ uniformly throughout the band. Since $\sum_{0<\gamma\le T}(1-\cos(\eta\gamma))\sim T\log T/(2\pi)$, one obtains
+$$
+1-F_T(s)\sim \frac{s^2T\log T}{\pi\eta Z}.
+$$
+Its ratio to the full deficit tends to zero. In the detector model above, take $T=c^{-2}$ and $s=g\Delta$. The initial bearing reaches the full-spectrum limit. Relative transport and the quarter-route chord retain the transition fractions at $b=g/2$ and $b=g/4$, respectively. The projected-length difference lies in the $sT\to0$ regime. The same instrumental bandwidth thus retains different fractions of the signal for each geometric measurement.
+
+`ARGUED` A specified retention fraction $0<\lambda<1$ of the full-spectrum click probability determines an asymptotic cutoff for the instrument. Integration by parts gives
+$$
+J(b)=\frac2\pi\left[\operatorname{Si}(b)-\frac{1-\cos b}{b}\right],
+\qquad \operatorname{Si}(b)=\int_0^b\frac{\sin x}{x}\,dx.
+$$
+Since $J'(b)=2(1-\cos b)/(\pi b^2)$ vanishes only at isolated points, $J$ increases strictly from zero to one. There is a unique $b_\lambda$ with $J(b_\lambda)=\lambda$. Along a route with $\Delta\sim a c^m$, choosing $T\sim b_\lambda/(ga c^m)$ retains the specified fraction in the small-arc limit. The cutoff $T$ is the largest absolute ordinate recorded.
+
+`CERT` Evaluate $\operatorname{Si}$ with $128$-bit ball arithmetic and bisect $[0,128]$, verifying on which side of the target each interval for $J(b)$ lies. This gives $1.69957004<b_{1/2}<1.69957005$, $5.33147663<b_{0.9}<5.33147664$ and $13.02469127<b_{0.95}<13.02469128$. For example, taking $T=c^{-2}$ and $g=1$ in the respective measurement units retains about $15.81\%$ of the full signal for the relative transport angle of the mirrored routes, and about $7.94\%$ for their quarter-route chord. These fractions are $J(1/2)$ and $J(1/4)$, respectively.
+
+`ARGUED` The same three-delay measurement distinguishes the edge of the triangular window from a prime-power frequency. Put $D_t(s)=F(t+s)+F(t-s)-2F(t)$ and define
+$$
+K_v(s)=\sum_{\gamma>0}\cos(v\gamma)\frac{1-\cos(s\gamma)}{\gamma^2},
+\qquad A(v)=e^{-|v|/2}\Lambda(e^{|v|})\quad(v\ne0),
+$$
+with $\Lambda(x)=0$ for nonintegral $x$. For fixed $v\ne0$, Landau’s formula on the frozen critical line gives the cumulative cosine sum $-A(v)T/(2\pi)+O_v(\log(2+T))$. Integrating against $k_s$ as above gives $K_v(s)=-A(v)s/4+O_v(s^2\log(1/s))$ for $s\downarrow0$. The factor $1/4$ comes from $\int_0^\infty k_s(y)\,dy=\pi s/2$.
+
+At the window edge $t=\eta$, the product-to-sum identity gives
+$$
+D_\eta(s)-[1-F(s)]=\frac{4}{\eta Z}\,[K_{2\eta}(s)-K_\eta(s)] .
+$$
+Both $e^\eta$ and $e^{2\eta}$ lie strictly between $1$ and $2$. Hence the edge difference agrees with the central deficit through its $s\log(1/s)$ and $s$ terms. At each fixed $t>\eta$, expanding the same cosine product instead gives
+$$
+\lim_{s\downarrow0}\frac{D_t(s)}s
+=\frac{2}{\eta Z}\left[A(t)-\frac{A(t+\eta)+A(t-\eta)}2\right].
+$$
+Thus at $t=\log8$ the limiting slope is $2\log 2/(\eta Z\sqrt 8)$, while at $t=\log6$ it vanishes. A centered difference of the signed mean at three delays eliminates the smooth background to first order. The positive prime-power residue at $8$ and the logarithmic term at the edge have different small-delay scales.
+
+`MODEL` Whether the detector reuses the same ordinate within a trial changes the precision of this difference. Draw $\Gamma$ once for the readings at $t-s,t,t+s$, and draw afresh across trials. The individual three-reading difference is $X=-2\cos(t\Gamma)(1-\cos(s\Gamma))$ with mean $D_t(s)$. Put $B_u=-D_u(s)+D_u(2s)/4$. The identity $(1-\cos z)^2=2(1-\cos z)-(1-\cos 2z)/2$ gives
+$$
+\mathbb E X^2=2(B_0+B_{2t}),\qquad
+B_0=2[1-F(s)]-[1-F(2s)]/2 .
+$$
+At either $t=\eta$ or $t=\log8$, one has $2t>\eta$ and $B_{2t}=O(s)$. The squared mean $D_t(s)^2$ is of smaller order than $s\log(1/s)$. Thus the single-trial variance on both windows is asymptotic to $2s\log(1/s)/(\eta Z)$.
+
+`ARGUED` For the mean of $n$ independent trials, require root-mean-square error at most $\epsilon |D_t(s)|$ with fixed $\epsilon>0$. The least such $n$ is the ceiling of $\operatorname{Var}(X)/(\epsilon^2 D_t(s)^2)$. At $\log8$, put $L_8=2\log2/(\eta Z\sqrt8)$. The required count is asymptotic to $2\log(1/s)/(\epsilon^2\eta Z L_8^2s)$. At the edge it is asymptotic to $2\eta Z/(\epsilon^2s\log(1/s))$. If the three readings within a trial use independent ordinates, the limiting trial variance instead equals $6\operatorname{Var}(\cos(t\Gamma))$ by bounded convergence. It is positive at either delay, as the first two positive ordinates have positive weights and distinct cosines at both settings. The same precision at $\log8$ then requires order $s^{-2}$ trials. These counts use ideal cosine readings and the stated within-trial coupling.
+
+`MODEL` A binary flag for “reuse failed” can hide which exposures kept the same ordinate. Partition the three exposures with coefficients $(1,-2,1)$ into blocks. Use one ordinate per block, independently across blocks, and choose the partition independently of the ordinates. Let $p_d$ denote the probability of three separate draws, $p_e$ the probability that only the outer exposures share, and $p_l,p_r$ the probabilities that only the left or right adjacent pair shares. Their sum $q=q(s)$ is the probability that the three exposures fail to share one draw. Every partition has the same mean $D_t(s)$.
+
+`ARGUED` Fix either $t=\eta$ or $t=\log8$ and write $V_t=\operatorname{Var}(\cos(t\Gamma))>0$ and $v(s)=2s\log(1/s)/(\eta Z)$. At $s=0$, sum the coefficients within each block and then add their squares. Independence across blocks gives variances $6V_t,8V_t,2V_t,2V_t$ for the four possible failures, respectively. Bounded convergence gives the same limits as $s\downarrow0$. There are only four failure patterns, so the error in their weighted sum is $o(q)$ even for delay-dependent probabilities. The total variance is
+$$
+(1-q)v(s)(1+o(1))+
+V_t(6p_d+8p_e+2p_l+2p_r)+o(q).
+$$
+The variance retains the all-shared leading coefficient precisely when $q=o(v(s))$. It stays of order $v(s)$ precisely when $q=O(v(s))$, since each unit of failure probability contributes between $2V_t+o(1)$ and $8V_t+o(1)$. Preserving the outer pair alone produces four times the limiting variance of preserving either adjacent pair alone.
+
+`ARGUED` Can the five partition probabilities be recovered from measurements? Keep their law fixed across the following calibrated probes. At the previously isolated delay $s_*$ with $F(s_*)=0$, measure the mean of $e^{is_*(\Gamma_j-\Gamma_i)}$ for each pair. Call it $\ell_{ij}$. The linked case contributes one and the independent case contributes $|F(s_*)|^2=0$, so $\ell_{ij}$ is the probability that slots $i,j$ share a draw. Let $a$ be the probability that all three share. Pair measurements alone allow every value in
+$$
+\max\!\left(0,\frac{\ell_{12}+\ell_{13}+\ell_{23}-1}{2}\right)
+ \le a\le \min(\ell_{12},\ell_{13},\ell_{23}).
+$$
+Indeed each pair-only probability equals its link probability minus $a$, and the all-separate probability equals $1-\ell_{12}-\ell_{13}-\ell_{23}+2a$. With all three links equal to $1/3$, for example, both $a=0$ and $a=1/3$ are possible. Even the full variance of the three-cosine difference at any fixed delays uses only the single-slot and pair distributions, by expansion of its square.
+
+A joint phase measurement supplies the missing value. Write $f=|F(2s_*)|^2$ and measure the calibrated mean $H=\mathbb E e^{is_*(\Gamma_1-2\Gamma_2+\Gamma_3)}$. It equals one on the all-shared partition. If only the two outer slots share, the conditional mean is $f$. Every other partition contains an independent singleton with coefficient $1$, supplying a factor $F(s_*)=0$. Hence
+$$
+H=a+(\ell_{13}-a)f,\qquad a=\frac{H-\ell_{13}f}{1-f}.
+$$
+The doubled-delay enclosure above gives $f<0.00223$. In this model the three pair means and one joint mean thus determine all five probabilities, including intentional three-way sharing despite accidental coincidences between independently drawn ordinates.
+
+### How do background clicks affect discrimination of two connections? {#clock-ou-rotation-background-clicks}
+
+`MODEL` Fix a null parameter $0<\lambda<1$, $\lambda\ne1/2$. At each known arc scale $c$, fix the order of the mirrored routes and a common oriented, labeled initial frame. Before measurement, preset a reference to the predicted $R_\lambda(c)$. The comparator reads the principal angle of $R_\lambda(c)^{-1}R_{\rm actual}(c)$, the mismatch between the observation and the preset. If the actual connection has parameter $\lambda$, the angular mismatch is zero. At $1-\lambda$ the input is the distance of the full labeled frame from the reference, $\Delta=d_{\rm rot}(R_\lambda,R_{1-\lambda})\sim a c^3$, where $a=2\lambda(1-\lambda)|2\lambda-1|$. This reading needs a directional reference. The unsigned angle between the routes alone is identical at both parameters. Prepare a fresh trial of the preceding zero-spectrum detector each time, at fixed gain $g>0$. The triangular-window cusp on the critical line gives the signal-click probability under the alternative,
+$$
+p=(1-F(g\Delta))/2\sim\frac{3ga}{2\eta Z}\,c^3\log(1/c).
+$$
+Allow an independent background click with known probability $q$ on each trial, and record one when either signal or background fires. The two parameter values now give Bernoulli laws with click probabilities $q$ and $r=q+(1-q)p$.
+
+`ARGUED` Give the two parameters equal prior probability. Let $N_\alpha$ be the least number of trials for which the optimal average error is at most a fixed $0<\alpha<1/2$. Put $\rho=\sqrt{qr}+\sqrt{(1-q)(1-r)}$. The affinity of the two laws for $N$ independent trials is $\rho^N$. Bounding the pointwise minimum by the geometric mean and bounding total variation by Cauchy–Schwarz place the optimal average error between $(1-\sqrt{1-\rho^{2N}})/2$ and $\rho^N/2$. Also $2(1-\rho)=(\sqrt r-\sqrt q)^2+(\sqrt{1-r}-\sqrt{1-q})^2$. Rationalizing each difference shows that $1-\rho$ is bounded above and below by positive multiples of $p^2/(q+p)$ uniformly for $0\le q\le q_{\max}<1$. Consequently
+$$
+N_\alpha=\Theta_{\alpha,q_{\max}}\!\left(\frac{q+p}{p^2}\right).
+$$
+A background probability of order $p$ or smaller preserves the trial count of order $1/p$. A fixed positive background raises it to order $1/p^2$, or $c^{-6}/\log^2(1/c)$ for these connections. The background probability, fresh preparations and reference frame are conditions on the detector model.
+
+For fixed $0<q<1$ the leading constant is also accessible. Write $z_{1-\alpha}$ for the standard normal quantile at $1-\alpha$. The likelihood-ratio threshold for the observed click fraction expands to $q+(r-q)/2+O_q((r-q)^2)$. If $N(r-q)^2$ tends to a finite positive limit, the centered and standardized binomial counts under both parameters converge to the standard normal law. Monotonicity of the optimal error in $N$ then gives $N_\alpha\sim4q z_{1-\alpha}^2/((1-q)p^2)$. At $q=0$ the optimal average error is exactly $(1-p)^N/2$, giving $N_\alpha\sim\log(1/(2\alpha))/p$.
+
+When background and signal are comparable, the limiting error has a direct count interpretation. If $q/p\to\kappa\ge0$ and $Np\to t<\infty$, the total counts under the two hypotheses converge in total variation to $\operatorname{Pois}(t\kappa)$ and $\operatorname{Pois}(t(\kappa+1))$, respectively. Indeed, both one-trial probabilities $x=q,r$ satisfy $Nx^2\to0$, so the binomial-to-Poisson approximation error vanishes. The count is sufficient, and the limiting optimal average error is half the sum of the pointwise minimum of the two Poisson mass functions. The single-trial affinity also satisfies $1-\rho\sim p(\sqrt{\kappa+1}-\sqrt\kappa)^2/2$.
+
 ## 3.4.1.1.7.7 What survives when the addresses are erased? {#clock-ou-unlabeled-native-return-histogram}
 
 `ARGUED` Suppose the observer retains only the multiset of all $64$ exact return readings taken once per address. For the four tetrahedral triples $v_i$ form $M_{ij}=v_i^\mathsf{T}O_qv_j$. From the centered values $8b-5$ one obtains the unordered magnitudes of these $16$ entries with a known fourfold repetition. Away from a finite union of exceptional linear sections of the rotation group, the multiset determines the rotation up to independent proper cube rotations on its left and right, and transposition.
@@ -214,7 +886,7 @@ At a generic orientation the recovery also has an explicit tolerance. Let $g>0$ 
 
 ## 3.4.1.1.7.8 Reading the erased addresses through the paired zeros {#clock-ou-unlabeled-native-spectral-probe}
 
-`MODEL` Assume classical RH and take a signed ordinate $\Gamma$ from the [centered full Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp), independently of the uniformly drawn gate. Use the centered return $Z=8b-5$ as phase gain and record $G_q(t)=\mathbb E\cos(t\Gamma Z)$. This specifies a coupling of the gate readout to the arithmetic reference. From the paired-ordinate cusp with coefficient $A_{\rm P}/2$, averaging the finitely many gate gains gives
+`MODEL` Use [@thm-ou-ch03-imported-rh] for the critical-line input and take a signed ordinate $\Gamma$ from the [centered full Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp), independently of the uniformly drawn gate. Use the centered return $Z=8b-5$ as phase gain and record $G_q(t)=\mathbb E\cos(t\Gamma Z)$. This specifies a coupling of the gate readout to the arithmetic reference. From the paired-ordinate cusp with coefficient $A_{\rm P}/2$, averaging the finitely many gate gains gives
 
 $$
 \lim_{t\to0}\frac{1-G_q(t)}{|t|\log(1/|t|)}
@@ -249,5 +921,47 @@ C h^{1-s}\left[\frac{1+\log(1/h)}{1-s}+\frac1{(1-s)^2}\right]
 $$
 
 The three terms follow by integrating the cusp bound below $h$, the uniform error inside the window and the bound $1-G_q\leq2$ above $L$. For instance, take $h=\varepsilon/\log(1/\varepsilon)$ and $L=1/\varepsilon$ as $\varepsilon\to0$. The errors of all sixteen recovered power sums are then $O(\varepsilon^{1/17}[\log(1/\varepsilon)]^{16/17})$, with constants depending on the calibrated arithmetic preparation. The Newton coefficients are polynomial functions of these bounded sums. If the sixteen transformed gains are distinct, simple-root inversion is locally Lipschitz, with the sensitivity at a root $u_j$ involving $1/|\prod_{i\ne j}(u_j-u_i)|$. Thus a quantitative assignment of individual gains also requires their separation. The integral estimate itself remains applicable when gains coincide.
+
+## 3.4.1.1.7.9 Arrival time and proper time along two routes {#clock-ou-proper-time-spacetime-routes}
+
+A spacetime model can also realize exact equality of both arrival time and proper time. Take a static product of time with a round sphere of radius $R$, so that a point clock moving at speed $v$ accumulates $d\tau=dt\sqrt{1-v^2/c^2}$. Let $L=\pi R/2$ be the length of one octant edge and $b=L/c$. Permit piecewise timelike motion and waiting, with no backtracking. For paths of lengths $L$ and $2L$ with common arrival time $T$, equal proper times are attainable exactly when $T>5b/2$. On the broken route the largest possible proper time is $\sqrt{T^2-4b^2}$, attained at constant speed. On the direct route the infimum is $T-b$, approached by waiting and traversing the arc ever closer to light speed. The constant-speed direct route gives a larger proper time than the broken maximum. Varying the direct speed and waiting time fills all intermediate values.
+
+For an exact witness take $T=10b/3$. Traverse the broken route at $3c/5$. On the direct route wait for $9b/4$, then travel at $12c/13$. Both clocks record $8b/3$ and both paths reach the same spacetime event. Their parallel-transported spatial tangents still differ by a quarter turn. A paired zeta clock driven only by the proper-time difference has unit visibility in this example. The static metric, the speed schedules and this choice of clock coupling are physical `MODEL` inputs.
+
+`MODEL` Suppose the experiment also imposes a common speed limit $\beta c$, with $0<\beta<1$. How early can both clocks arrive with equal proper time? Write the two path lengths as light travel times $\ell<h$ and put $k=\beta/(1+\sqrt{1-\beta^2})$. Waiting and piecewise speed changes remain admissible. At a fixed arrival time $T\ge h/\beta$, waiting and travel at maximum speed attain the shorter route's minimum proper time $T-k\ell$, since $\sqrt{1-v^2/c^2}$ lies above the chord joining the endpoints of the admissible interval. Uniform motion on the longer route attains its maximum $\sqrt{T^2-h^2}$. The shorter route fills its interval of attainable readings continuously. Thus equal arrival and equal proper time are feasible exactly when
+
+$$
+T\ge\frac{h^2+k^2\ell^2}{2k\ell}.
+$$
+
+`ARGUED` Equality is attainable. For octant lengths $h=2\ell$ and speed limit $3c/5$ one has $k=1/3$. The earliest shared arrival time is $37\ell/6$. On the shorter route wait $9\ell/2$ and then travel at $3c/5$. On the longer route travel uniformly at $12c/37$. Both clocks record $35\ell/6$. The speed cap and permission to wait are physical model inputs. A Riemann-zero phase clock coupled to the shared proper time gives equal phases record by record at this threshold.
+
+`MODEL` A proper acceleration limit makes the shared vertex relevant to arrival time. In the same static product spacetime, require both routes to start and finish at rest and constrain each spatial path to the prescribed geodesic arcs. Admissible velocities are continuous, with absolutely continuous momentum on each leg. For $g>0$ the magnitude of proper acceleration is bounded by $g$ almost everywhere, and each leg allows finitely many acceleration switches. Continuous velocity at the broken route’s right-angle corner must vanish. On a leg of length $d$, let $p=\gamma v$ denote momentum per unit rest mass. Along a spatial geodesic $|dp/dt|\le g$, so $p(t)\le g\min(t,T-t)$. Integrating $v=p/\sqrt{1+p^2/c^2}$ gives an upper bound attained by accelerating at $g$ through the first half and decelerating at the same magnitude through the second. Inverting gives the earliest coordinate time $T_{\min}(d)=\sqrt{d^2/c^2+4d/g}$.
+
+`ARGUED` On a round sphere of radius $R$ take two orthogonal legs of equal angular length $\epsilon$. The direct arc has angular length $a_\epsilon=2\arcsin(\sin\epsilon/\sqrt2)$. The broken route must stop at the intermediate vertex, so the ratio of its earliest travel time to the direct route’s is $2T_{\min}(R\epsilon)/T_{\min}(Ra_\epsilon)$. With $R,g,c$ fixed, this ratio tends to $2^{3/4}$ as $\epsilon$ tends to zero. The routes can have identical endpoints while their earliest arrivals retain a relative difference on arbitrarily small scales under this acceleration and endpoint-velocity calibration. Rounding the corner would specify a different spatial trajectory.
+
+`MODEL` A clock that accumulates local travel time imposes a short-scale constraint even with directional dependence. Suppose its local tangent cost $F(v)>0$ for $v\ne0$ depends continuously on position and direction, and $F(tv)=tF(v)$ for $t>0$. In any tangent plane take perpendicular unit vectors $u,v$. As the scale tends to zero, the time along the two equal short legs divided by that along the direct arc tends to $[F(u)+F(v)]/F(u+v)$. Both routes travel continuously according to their local cost. `ARGUED` Every tangent plane contains an oriented orthogonal pair for which this limit is at least $\sqrt2$. Write $e_k$ for directions spaced by $\pi/4$ in the plane and $f_k=F(e_k)$, with indices periodic modulo $8$. The pair centered on $e_k$ gives the ratio $(f_{k-1}+f_{k+1})/(\sqrt2 f_k)$. Summing the numerators and denominators separately gives a ratio of exactly $\sqrt2$, so the travel-time ratio is at least $\sqrt2$ for some direction.
+
+The bound is sharp. In a plane the maximum ratio is exactly $\sqrt2$ if and only if the directional cost has period $\pi/4$, since equality on each cycle requires $2f_k=f_{k-1}+f_{k+1}$. In a three-dimensional tangent space, attaining this optimal upper bound on all planes requires constant cost on the unit sphere. Indeed, any two directions at distance at most $\pi/2$ have a common direction at angle $\pi/4$ from each, and such pairs connect the sphere. Thus even a direction-dependent clock with positive, degree-one homogeneous local cost gives a measurable relative discrepancy if every small equal-leg right turn is required to take the same time as its direct route.
+
+`ARGUED` If the quantity to be identified is a reading on small displacements, the equivalence can select its scaling. Suppose at a point that $T(\varepsilon v)=\varepsilon^p J(v)+o(\varepsilon^p)$, where $p>0$ and $J$ is continuous, strictly positive away from zero and homogeneous of degree $p$. If the readings on the legs add, each denominator in the eight-direction calculation becomes $2^{p/2}J(e_k)$. Over all equal perpendicular legs, the largest absolute deviation of the leading broken-to-direct ratio from $1$ is at least $|2^{1-p/2}-1|$. An isotropic reading attains this bound. Requiring the leading terms to match in every direction therefore forces $p=2$. In a three-dimensional tangent space the common-direction argument further forces $J(v)=K\|v\|^2$, with $K>0$ allowed to depend on the basepoint. This identifies the local leading term. The scale across positions and physical timing along a path still require calibration.
+
+`MODEL` In a three-dimensional tangent space one can hold the direct direction fixed and record only the mean broken-route reading over azimuth. Let $w$ be the unit direct direction. Choose two equal perpendicular legs symmetric about $w$, with uniform azimuth about $w$. Write $f(w)=J(w)$ on the sphere of unit directions and let $Sf(w)$ denote its average on the circle at angle $\pi/4$ from $w$. Equality of the leading mean broken-route and direct readings now requires $2Sf=2^{p/2}f$. The circle average preserves uniform measure on the sphere. Integrating both sides and using $f>0$ still gives $p=2$.
+
+`ARGUED` At this degree the averaged measurements also calibrate directional error. With root-mean-square norm for uniform probability measure and spherical mean $\bar f$,
+
+$$
+\|f-\bar f\|_2\le(2+\sqrt2)\|f-Sf\|_2 .
+$$
+
+A first-order variation $f(w)=1+\eta w_z$ with $0<|\eta|<1$ attains equality. The circle average multiplies a spherical harmonic of degree $\ell$ by $P_\ell(1/\sqrt2)$. The first three nonconstant multipliers are $1/\sqrt2,1/4,-1/(4\sqrt2)$. From $\ell=4$ on, the absolute value of the Legendre integral is bounded by the azimuthal mean of $[(1+\cos^2\phi)/2]^2$, which is $19/32$. Thus exact agreement of the averaged readings forces constant directional cost, and the inequality controls its root-mean-square variation at finite precision. [Spherical harmonics and the addition formula](https://dlmf.nist.gov/14.30), [Legendre integral representation](https://dlmf.nist.gov/18.10.E5)
+
+The timing choice can be made once per directed edge and then used on any concatenation. Give a finite directed acyclic network of equal orthogonal arcs an integer rank increasing along every edge. Suppose the smallest and largest rank jumps are $1$ and $D$. In units of $b=L/c$, assign coordinate time $dA$ and proper time $dS$ on an edge of jump $d$, with $x=A-S>0$. Such an assignment by timelike motion and waiting exists precisely when $Dx<1$ and $2Ax-x^2\ge1$. Indeed, traversing one edge requires $dA-1<dS\le\sqrt{(dA)^2-1}$. The largest jump gives the strict inequality on $x$ and the smallest gives the square inequality. The infimum of the coordinate time per rank is therefore $b(D+1/D)/2$.
+
+For a common construction choose $x=1/(D+1)$, $A=(1+x^2)/(2x)$ and $S=A-x$. On a jump of size $d$, travel at speed $c\,2dx/(1+d^2x^2)$ and spend the rest of the allotted coordinate time waiting. The two times telescope along every directed path. Any paths with the same ends therefore agree in both elapsed readings, including after any common future extension. The case $D=2$ recovers the rational octant schedules in which both routes arrive at $T=10b/3$. This `MODEL` uses a causal ranking and a local clock prescription. Parallel transport of a tangent can still record the choice of path.
+
+Which causal rankings can an observer supply on the six signed coordinate vertices? A static assignment of future directions on the edges that is invariant under every proper octahedral rotation is impossible. For any edge a half turn about its bisector exchanges its ends. Include an observer direction $n$ in the data, with the three absolute components nonzero and distinct. Orient each orthogonal edge by increasing signed projection $n\cdot u$. This gives $24$ possible edge orientations. Orienting by the squared projection $(n\cdot u)^2$ gives $6$. In the signed case the largest and middle absolute components each have a relevant sign, while changing the sign of the smallest exchanges only two opposite, nonadjacent vertices. In the squared case only the ordering of the three magnitudes matters.
+
+These choices have different timing costs in the preceding rank-clock model. For signed projection order the components by decreasing magnitude and orient their axes so they are positive. The chain $-e_1,-e_2,e_3,e_2$ has three edges and its first and last vertices are also adjacent. With integer ranks any such shortcut jumps at least three levels. Ranks $-2,-1,0,0,1,2$ in increasing projection order attain $D=3$. For squared projection, put each opposite pair at one rank. A triangle forces a jump of at least two and the three pair ranks attain $D=2$. With the smallest rank jump equal to one, the respective infima of coordinate time per level are $5b/3$ and $5b/4$. The static rank choice and its clock interpretation are `MODEL` inputs.
 
 Continue with [closed gate words at fixed elapsed time](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-clock-loops).

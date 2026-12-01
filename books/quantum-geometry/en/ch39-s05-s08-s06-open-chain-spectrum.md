@@ -285,9 +285,131 @@ Here $J$ is independent of $\rho$. The conclusion covers the entire open interva
 This is a paper application of the displayed window construction, full-inverse mass estimate and finite-dimensional spectral conversion, with no separate Lean verification badge; the parameter correspondence and formal sources are given in the [formalization interface](https://github.com/the-omega-institute/trureturing/issues/30166). This finite open-chain spectral bound neither constructs a many-body ground state nor determines entanglement across a spatial cut or the dimension of the Rauzy boundary.
 :::
 
-The example gives a paper $1/N_j$ bound and convergence to zero for the specified even open prefixes. The planar subtile Bell pairs give a local gapped realization. Whether a translation-invariant or lattice-uniform local gapped model can realize the scaling with interactions independent of the prescribed cut and its matching is posed in [@prob-ch39-p2e-fractal-horizon].
+::: {.remark #rem-ch39-p2e-tribonacci-zero-energy-asymptotic title="Zero-Energy Spectral Distance for Every Even Tribonacci Open Chain"}
+**Manual derivation.** Fix $0<\rho<1$ and take any even $N\ge2$ and start $s\ge0$. Use the $N-1$ bonds of the actual factor $W_{[s,s+N-1)}$ to form the zero-diagonal open chain $H$ on $N$ sites, with hopping $t_i=\rho^{w(W_{s+i})}$ at bond $i$ and $(w(A),w(B),w(C))=(2,1,0)$. Write $\delta_\rho(s,N)=\min_{\lambda\in\operatorname{Spec}(H)}|\lambda|$. Let $\beta\in(1,2)$ solve $\beta^3=\beta^2+\beta+1$ and set $\Lambda=\beta^4$. For sufficiently large even $N$,
 
-The preceding quantitative paper application already gives a stronger rate. A separate argument needs only the actual prefixes constructed in the proof of [@thm-ch39-p2e-tribonacci-prefix-log-refutation]: their charge is positive and unbounded at odd levels, making one entry of the full inverse sufficiently large.
+$$
+\log\frac1{\delta_\rho(s,N)}
+=\frac{2\log(1/\rho)}{(\log\Lambda)^2}(\log N)^2
+ +O_\rho(\log N).
+$$
+
+All logarithms are natural. Both the error constant and the length threshold can be chosen independently of $s$.
+
+**Intervals in the inverse matrix.** Use the even–odd block decomposition of [@ex-ch39-p2e-open-chain-residual]. The positive diagonal makes the lower bidiagonal block $C$ invertible, and $\delta_\rho(s,N)^{-1}=\|C^{-1}\|_{2\to2}$ because the full-chain energies are the singular values of $C$ and their negatives. Forward substitution gives
+
+$$
+\begin{aligned}
+\bigl|(C^{-1})_{ij}\bigr|
+&=\frac{\prod_{r=j}^{i-1}t_{2r+1}}{\prod_{r=j}^i t_{2r}}\\
+&=\rho^{-F(W_{[s+2j,s+2i+1)})},
+\qquad 0\le j\le i<N/2.
+\end{aligned}
+$$
+
+The entries above the diagonal vanish. Each nonzero entry corresponds to an interval of an odd number of bonds starting at a bond $2j$ even in the chain's local numbering. Let $M(s,N)$ be the maximum $F$ over these intervals, with signs starting at plus in each interval. The maximum absolute entry is $\rho^{-M(s,N)}$. The operator norm is at least this absolute entry and at most the Frobenius norm, which is at most $N/2$ times the maximum absolute entry. Thus, with $\alpha=\log(1/\rho)$,
+
+$$
+0\le \log\frac1{\delta_\rho(s,N)}-\alpha M(s,N)
+\le\log(N/2).
+$$
+
+This holds for every even $N\ge2$. At $N=2$, $M(s,2)=w(W_s)$ and $\delta_\rho(s,2)=t_0$, so the error is zero. The zero-site chain has empty spectrum.
+
+**Substitution levels and the upper charge bound.** Use $\tau=\sigma^4$ from Appendix O.2.5. Assign the letters $A,B,C$ length weights $1,\beta-1,\beta^{-1}$, distinct from the charge weights $w$. By $\beta^3=\beta^2+\beta+1$, applying $\sigma$ multiplies the total length weight by $\beta$. Each weight lies between $\beta^{-1}$ and $1$, so for each letter $X$,
+
+$$
+\Lambda^j/\beta\le |\tau^j(X)|\le\beta\Lambda^j.
+$$
+
+Since $W=\tau^j(W)$, these images partition $W$ into consecutive blocks in word order. Let $P_j$ be the maximum absolute charge of any prefix of a level-$j$ block. Each level-$(j+1)$ prefix has a sequence of complete level-$j$ children and at most one child's prefix. All children have odd length, so the signs for complete children alternate. In the three literal images $\tau(X)$, the zero-based $C$ positions are $3,10$ or just $3$. The signed count of $C$ in any literal prefix therefore has absolute value at most $1$, and the complete $C$ children contribute at most $|c_j|\le 2j+4$ in absolute value. The $A,B$ children have charges $a_j=2$, $b_j=2-(-1)^j$, and there are at most $13$ children altogether. The contribution from $A,B$ children is thus $O(1)$. Consequently,
+
+$$
+P_0=2,\qquad P_{j+1}\le P_j+2j+O(1),
+\qquad P_j\le j^2+O(j+1).
+$$
+
+Choose the least $j\ge0$ with $\Lambda^j/\beta>N-1$. Then $j=\log N/\log\Lambda+O(1)$. Every bond interval in the chain meets at most two level-$j$ blocks. Inside one block, the difference of two prefix charges bounds the absolute charge by $2P_j$. Across a block boundary, the interval is a suffix followed by a prefix. Express the suffix charge using the whole left block and its omitted prefix. The concatenation identity then gives the upper bound $2P_j+2j+4$. Therefore $M(s,N)\le2j^2+O(j+1)$ independently of the start.
+
+**A matching lower bound in every chain.** Take the largest $n\ge0$ with $2\beta\Lambda^{n+1}\le N-1$. For sufficiently large $N$, $n\ge2$ and $n=\log N/\log\Lambda+O(1)$. From any starting bond, the remainder of its level-$(n+1)$ block and the whole next block take at most $2\beta\Lambda^{n+1}$ bonds. The chain therefore contains a complete level-$(n+1)$ block. Every $\tau(X)$ begins with $A$, so this complete block begins with $\tau^n(A)$. Write $b$ for the starting bond of that $A$ block in local coordinates.
+
+Appendix O.2.5 constructs a prefix $U_i$ of $\tau^i(A)$ with length $m_i$ and charge $q_i=1-(-1)^i(i^2+3i+1)$. Since $\tau(A)$ begins with $A$, the words $\tau^i(A)$ form a nested sequence of prefixes. For $1\le k\le n$, both $U_{k-1}$ and $U_k$ are prefixes of the same $\tau^n(A)$ block. The recursion gives $m_k-m_{k-1}=|\tau^k(C)|$, which is positive and odd, so $m_i\equiv i\pmod 2$. The interval $v_k$ between these two prefix ends has odd length and starts at bond $b+m_{k-1}$. Resetting the sign to plus at that bond gives
+
+$$
+F(v_k)=(-1)^{k-1}(q_k-q_{k-1})=2k(k+2).
+$$
+
+For example, $m_0=0$, $m_1=7$, $m_2=88$ and $q_0=0$, $q_1=6$, $q_2=-10$, so the two intervals have charges $6$ and $16$. Choose $k$ from $n-1,n$ so that $b+k-1$ is even. The resulting $v_k$ starts at a locally even bond and its right endpoint site is in the chain. Thus $M(s,N)\ge2k(k+2)=2n^2+O(n)$. Substituting the levels from the two bounds into the inverse estimate gives the stated leading coefficient.
+
+The existence and value of a limit for the remainder divided by $\log N$, uniformly over starts, remain open here. The maximum $M(s,N)$ selects both a start and an allowed odd length inside a fixed chain, while $E(m)$ in Appendix O.2.5 takes the supremum over starts at a prescribed length $m$. Spatial entropy at half filling depends on the compression of the negative-energy projection to a spatial interval. See [@rem-ch39-p2e-tribonacci-half-filled-interval].
+
+For each fixed $\rho$, the spectral distance decays faster than any inverse power. The preceding example gives the bound $73728/N_j$ for the specified prefixes uniformly over $0<\rho<1$. As $\rho$ tends to $1$, the leading coefficient tends to zero. At $\rho=1$, the sine eigenvectors of the equal-hopping chain give the smallest absolute energy $2\sin(\pi/[2(N+1)])$. By continuity of the finite-matrix eigenvalues, the faster-than-power decay at fixed coupling cannot give a parameter-uniform $o(1/N)$ bound as $\rho$ approaches $1$.
+:::
+
+::: {.remark #rem-ch39-p2e-tribonacci-near-zero-mode-fraction title="Fraction of Near-Zero Modes in Finite Tribonacci Open Chains"}
+**Manual derivation.** Fix $0<\rho<1$. For integers $N\ge1$ and $s\ge0$, take the actual Tribonacci open chain $H$ with hopping $t_i=\rho^{w(W_{s+i})}$ on bond $i$ for $0\le i<N-1$. Use the weights $w$, substitution $\tau=\sigma^4$, and length multiplier $\Lambda=\beta^4$ from [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic]. Let $p_{N,s}(\varepsilon)$ be the number of energies in the closed window $[-\varepsilon,\varepsilon]$, counted with multiplicity and divided by $N$. Put $\alpha=\log(1/\rho)$ and $a_\rho=2\alpha/(\log\Lambda)^2$. For $0<\varepsilon<1$, define using natural logarithms
+
+$$
+u=\log\Lambda\sqrt{\frac{\log(1/\varepsilon)}{2\alpha}}.
+$$
+
+There are $\varepsilon_0(\rho)\in(0,1)$ and positive constants $c_\rho,C_\rho,K_\rho$ such that for every $0<\varepsilon<\varepsilon_0(\rho)$, every $N\ge1$, and every $s\ge0$,
+
+$$
+c_\rho e^{-u}-\frac{3}{N}
+\ \le\ p_{N,s}(\varepsilon)\
+\le\ C_\rho e^{-u}+\frac{1}{N}.
+$$
+
+If $N\ge K_\rho e^u$, then $p_{N,s}(\varepsilon)>0$ and $\log(1/p_{N,s}(\varepsilon))=u+O_\rho(1)$, with the remainder uniform in $N,s,\varepsilon$.
+
+For the lower bound, start with an odd integer $k\ge3$. In the decomposition $W=\tau^{k+2}(W)$, each complete block $\tau^{k+2}(X)$ begins with $\tau^{k+1}(A)$. Write $j$ for its first bond in chain coordinates and use the sites $b=j+m_{k-1}$, $d=j+m_k$, and $c=j+m_{k+1}$. Here $m_i=|U_i|$, where $U_i$ is a prefix of $\tau^i(A)$ with alternating charge $q_i=1-(-1)^i(i^2+3i+1)$. Since the words $\tau^i(A)$ are nested, all three $U_i$ are prefixes of the initial $\tau^{k+1}(A)$ block. The prefix recursion above gives $m_{i+1}-m_i=|\tau^{i+1}(C)|>0$, and a nonempty suffix follows $U_{k+1}$. Hence $b<d<c$ lie in the block's bond index range and are all physical sites. Since $m_i\equiv i\pmod 2$, $d-b$ is odd and $c-b$ is even, for either parity of $j$. The proof of [@thm-ch39-p2e-tribonacci-prefix-log-refutation] supplies the prefixes and their charges.
+
+Write $F([v,z))$ for the alternating charge of chain bonds $v,\ldots,z-1$, starting with a plus sign. Since $m_{k-1}$ is even, resetting the sign at $b$ gives
+
+$$
+\begin{aligned}
+F([b,d))&=q_k-q_{k-1}=2k(k+2),\\
+F([b,c))&=q_{k+1}-q_{k-1}=-4k-6.
+\end{aligned}
+$$
+
+Take a trial vector $x$ supported on $b+1,b+3,\ldots,c-1$. Set $x_{b+1}=1/t_b$ and, for $i=b+1,b+3,\ldots,c-3$, set
+
+$$
+x_{i+2}=-\frac{t_i}{t_{i+1}}x_i.
+$$
+
+All rows of the same parity as the support vanish. The two hopping terms cancel at each intermediate site $i+1$ in the recurrence. The initial value and recurrence give $|x_i|=\rho^{-F([b,i))}$ at every site in the support. Only $b,c$ can contribute to $Hx$. Their components are $t_bx_{b+1}=1$ and $t_{c-1}x_{c-1}$, whose absolute value is $\rho^{-F([b,c))}=\rho^{4k+6}$. Thus
+
+$$
+\|x\|_2\ge |x_d|=\rho^{-2k(k+2)},\qquad
+\frac{\|Hx\|_2}{\|x\|_2}\le\sqrt{2}\,\rho^{2k(k+2)}.
+$$
+
+Choose the least odd integer $k$ at least $\max\{3,u/\log\Lambda\}$. For sufficiently small $\varepsilon$, $k<u/\log\Lambda+2$ and $\sqrt{2}\,\rho^{2k(k+2)}\le\varepsilon\sqrt{2}\,e^{-4\alpha k}\le\varepsilon$. Normalize the vector from each complete block. Their supports are disjoint, and the images under $H$ also have disjoint supports because each image lies within its own block's bond index range. Every $y$ in the span therefore satisfies $\langle y,H^2 y\rangle=\|Hy\|_2^2\le\varepsilon^2\|y\|_2^2$. The min–max principle gives at least one eigenvalue of $H^2$ in $[0,\varepsilon^2]$ per complete block. This counts eigenvalues of $H$ in the closed window with their multiplicities.
+
+Each block has at most $\beta\Lambda^{k+2}\le\beta\Lambda^4 e^u$ bonds, and at most two partial blocks meet the ends of the $N-1$ bond word. There are at least $(N-1)/(\beta\Lambda^4 e^u)-2$ complete blocks, which gives the lower bound with $c_\rho=1/(\beta\Lambda^4)$. The block length estimate comes from [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic].
+
+For the upper bound, the spectral distance estimate gives a constant $B_\rho>0$ such that $\log(1/\delta_\rho(s,m))\le a_\rho(\log m)^2+B_\rho\log m$ for all sufficiently large even lengths $m$, with a threshold independent of $s$. For the remaining even lengths $m\ge2$, there are finitely many possible bond words and positive hopping makes each even chain invertible. These short chains have a common positive lower bound on the spectral distance. Choose $D_\rho>B_\rho/(2a_\rho)$ and let $L$ be $e^{u-D_\rho}$ rounded down to an even integer. For sufficiently small $\varepsilon$, $L\ge e^{u-D_\rho}/2$, and for even $m\le L$ in the range of the spectral distance estimate,
+
+$$
+\begin{aligned}
+\log(1/\delta_\rho(s,m))&\le a_\rho(u-D_\rho)^2+B_\rho(u-D_\rho)\\
+&<a_\rho u^2=\log(1/\varepsilon).
+\end{aligned}
+$$
+
+The strict inequality follows because expansion gives $B_\rho-2a_\rho D_\rho<0$ as the coefficient of $u$ after subtracting $a_\rho u^2$. Taking $\varepsilon$ below the common lower bound for short chains gives $\delta_\rho(s,m)>\varepsilon$ for every even $2\le m\le L$. See [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic].
+
+For even $N$, partition the sites into blocks of length $L$ and a possibly empty even remainder. The direct sum after cutting the bonds between blocks has no energies in the closed window. Each cut changes the matrix by rank at most two, and there are at most $N/L$ cuts. For two Hermitian matrices of the same size with difference of rank $r$, intersecting the spectral subspace for a cumulative count with the kernel of the difference loses at most $r$ dimensions. Applying min–max in both directions bounds the absolute difference of cumulative counts by $r$, for both strict and inclusive thresholds. The closed-window count is $\#\{\lambda\le\varepsilon\}-\#\{\lambda<-\varepsilon\}$, so restoring the bonds adds at most $4N/L$ energies to the window. If $N$ is odd, deleting the last site gives an even principal submatrix. By interlacing, each of the two cumulative counts for the full chain exceeds the corresponding count for the submatrix by zero or one, so the closed-window count increases by at most one. The one-site chain has just one zero energy. It follows that $C_\rho=8e^{D_\rho}$ suffices.
+
+Take $K_\rho\ge6/c_\rho$. For $N\ge K_\rho e^u$, the bounds give $(c_\rho/2)e^{-u}\le p_{N,s}(\varepsilon)\le(C_\rho+1/K_\rho)e^{-u}$, and taking logarithms yields the stated estimate. In an even chain the energies pair with opposite signs and zero is absent, so $p_{N,s}(\varepsilon)$ is also the fraction of occupied negative energies in $[-\varepsilon,0)$ at half filling.
+:::
+
+On the planar patches, the proximity graph state has gap $1$ and entropy $\Theta(R_n^{D_F})$ across the subtile cut under one local rule independent of the cut. See [Appendix O.2.2](ch39-s05-s08-s02-maximal-entropy.md#sec-ch39-s05-s08-s02-maximal-entropy). The half-filled chain has the interval entropy bound derived below. [@rem-ch39-p2e-tribonacci-half-filled-interval] Stricter interaction rules and the sharp growth of half-filled entropy remain open. [@prob-ch39-p2e-fractal-horizon]
+
+The following full-sequence convergence theorem needs only the actual prefixes constructed in the proof of [@thm-ch39-p2e-tribonacci-prefix-log-refutation]: their charge is positive and unbounded at odd levels, making one entry of the full inverse sufficiently large.
 
 ::: {.theorem #thm-ch39-p2e-tribonacci-open-chain-zero-gap title="Vanishing Spectral Distance for Actual Positive Tribonacci Open Chains" lean="D5/S3/Quantum/Dynamics/TribonacciOpenPathGap.gap_tendsto_zero"}
 Let $W$ be the actual fixed word starting from $A$ for $\sigma(A)=AB$, $\sigma(B)=AC$, $\sigma(C)=A$, with weights $w(A)=2$, $w(B)=1$, $w(C)=0$. For each fixed real $0<\rho<1$, set $t_i=\rho^{w(W_i)}$. For integers $j\ge1$, define
@@ -386,7 +508,75 @@ The source declaration defines `gap` at $j=0$ to be $0$ to avoid the empty eigen
 The full proof is checked by the Lean kernel.
 :::
 
-This standalone convergence theorem states only the full-sequence limit for each fixed positive $\rho$; its single-inverse-entry argument supplies no $1/N_j$ rate. The preceding [@ex-ch39-p2e-tribonacci-prefix-rate] already gives the stronger paper bound $73728/N_j$ and convergence uniform in the parameter, using actual repeated windows and full-inverse mass. The evidence scopes of the two arguments remain distinct. The relation between this open chain's cuts and its internal window geometry remains to be established.
+This standalone convergence theorem states only the full-sequence limit for each fixed positive $\rho$; its single-inverse-entry argument supplies no $1/N_j$ rate. The preceding [@ex-ch39-p2e-tribonacci-prefix-rate] already gives the stronger paper bound $73728/N_j$ and convergence uniform in the parameter, using actual repeated windows and full-inverse mass. The sharp asymptotic for fixed coupling and arbitrary starts is given in [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic]. The relation between this open chain's cuts and its internal window geometry remains to be established.
+
+**Strong-$C$ filling (manual application of the area law).** Take a nonempty open chain with a contiguous bond word from $W$, hoppings $(\rho^2,\rho,1)$ for $A,B,C$ and fixed $0<\rho<(\sqrt5-1)/2$. Set $b=\rho+\rho^2$ and let $k$ count $C$ bonds. Every substitution image starts with $A$ and any non-$A$ letter is terminal, so non-$A$ letters are never adjacent. The factor $CAC$ would require adjacent $AC$ images of consecutive $B$ letters and is therefore absent. The odd–even hopping block $T$ has nonincreasing singular values $\sigma_i$. Its positive values give energy pairs $\pm\sigma_i$. Selecting rows and columns at $C$ dimer endpoints gives a permuted identity. A bond between dimers would be the middle bond of $CAC$, $CBC$, or $CCC$, all excluded. Singular-value min–max gives $\sigma_k\ge1$ for $k>0$.
+
+After removing the rank-$k$ matching, each site meets at most two bonds, at most one of them $B$. The absolute row and column sums thus give remainder norm at most $b$, so $\sigma_{k+1}\le b$ whenever defined. At $\mu=-(1+b)/2$, exactly $k$ levels lie below $\mu$, with zero modes above it. Filling these levels gives the unique Slater ground state of $\sum_i(\varepsilon_i-\mu)n_i$ (vacuum if $k=0$). Each occupation change costs at least $(1-b)/2$, bounding the Fock gap.
+
+The finite open-chain Jordan–Wigner map in the site occupation basis gives uniformly bounded nearest-neighbor spin terms and on-site fields. Hastings uniformly bounds the gapped state's prefix entropy at fixed $\rho$. Purity and subadditivity bound every interval's entropy by the sum for its complementary end segments.
+
+The specified even prefixes start with $A$, leaving the first site unmatched, so $k<N_j/2$. For $N_3=6$, the bond word $ABACA$ gives one occupied mode at strong-$C$ filling and three at half filling. [Hastings, *An area law for one-dimensional quantum systems*](https://doi.org/10.1088/1742-5468/2007/08/P08024)
+
+::: {.remark #rem-ch39-p2e-tribonacci-half-filled-interval title="Interval Entropy at Half Filling in Actual Tribonacci Open Chains"}
+**Manual derivation.** Fix $0<\rho<1$. Let $W$ be the Tribonacci fixed word starting from $A$, with substitution $A\mapsto AB$, $B\mapsto AC$, $C\mapsto A$. For every even $N\ge2$ and start $s\ge0$, use the $N-1$ bonds of the actual factor $W_{[s,s+N-1)}$. The full single-particle Hamiltonian $H$ on sites $0,\ldots,N-1$ has zero diagonal and hopping $t_{W_{s+i}}$ across $(i,i+1)$, where $(t_A,t_B,t_C)=(\rho^2,\rho,1)$. There is no closing bond between the physical ends. The bidiagonal block below makes this even open chain invertible, and the alternating site signs pair positive and negative energies. Filling the $N/2$ modes of the negative-energy projection $P_-$ therefore gives the unique Slater ground state at $\mu=0$. For a set of sites $I$, let $S(I)$ be the entropy of its reduced state in the site occupation tensor product, using natural logarithms. For every interval $I$,
+
+$$
+S(I)\le C_\rho\bigl[\log(2+\min\{|I|,N-|I|\})\bigr]^2 .
+$$
+
+The constant $C_\rho$ is independent of $N$, $s$, and the position of $I$. Odd intervals have $S(I)\ge\ln 2$, and a single site has entropy exactly $\ln 2$.
+
+Let $J:\mathbb C^{|I|}\to\mathbb C^N$ include the interval coordinates, $Q=JJ^*$ project onto them, and $C_I=J^*P_-J$ be the interval correlation matrix. The Slater entropy is $S(I)=\operatorname{Tr}h(C_I)$, with $h(x)=-x\log x-(1-x)\log(1-x)$ and $h(0)=h(1)=0$. To apply the prefix formula to an interior interval, move $I$ ahead of the left segment, keeping the order within each of the three segments. This multiplies a Slater determinant amplitude by $(-1)^{n_L n_I}$, where $n_L,n_I$ are the occupation counts of the left segment and interval. Each product in the partial trace holds the exterior occupation string fixed. The full state has fixed particle number, so the two nonzero amplitudes in the product have the same $n_I$ and the signs cancel. The ordinary prefix partial trace in the new order is thus exactly the original interval reduced state. [Appendix O.2.3 derives the Slater prefix formula and cites Peschel's original calculation.](ch39-s05-s08-s03-slater-prefix.md#rem-ch39-p2e-physical-tribonacci-interface)
+
+The alternating site-sign matrix $D=\operatorname{diag}((-1)^i)$ satisfies $DHD=-H$, so $DP_-D=1-P_-$. Its restriction $D_I=J^*DJ$ gives $D_IC_ID_I=1-C_I$. The correlation eigenvalues pair as $x,1-x$. An odd-dimensional compression has at least one eigenvalue $1/2$, contributing $\ln 2$. For a single site $i$, $(P_-)_{ii}=1-(P_-)_{ii}$, so its empty and occupied states each have probability $1/2$, and its entropy is $h(1/2)=\ln 2$.
+
+For a nonempty even interval $I$, write $\ell=|I|$ and let $a$ be its first site. Deleting the cut bonds gives the local open-chain matrix $H_I=J^*HJ$, with internal hoppings $u_r=t_{W_{s+a+r}}$ for $0\le r\le\ell-2$. In local even–odd site order its off-diagonal block $T$ is lower bidiagonal, with diagonal $u_{2i}$ and subdiagonal $u_{2i-1}$. The positive diagonal makes the block invertible, including when $I$ is the full chain. Bidiagonal substitution gives, for $0\le j\le i<\ell/2$,
+
+$$
+\bigl|(T^{-1})_{ij}\bigr|
+=\frac{\prod_{r=j}^{i-1}u_{2r+1}}{\prod_{r=j}^{i}u_{2r}}
+=\rho^{-F(v)},\qquad v=W_{[s+a+2j,s+a+2i+1)} .
+$$
+
+The entries above the diagonal vanish. The factor $v$ has $2(i-j)+1$ bonds, and $F(v)$ is its alternating charge with weights $(2,1,0)$ and an initial plus sign. The frozen charge bound gives $|F(v)|\le C_0[\log(|v|+2)]^2$, with one constant $C_0$ for all factors. [@thm-ch39-p2e-tribonacci-uniform-log-squared]
+
+The off-diagonal blocks of $H_I^{-1}$ are $T^{-1}$ and its adjoint in reversed positions, so the entry bound yields
+
+$$
+\|H_I^{-1}\|\le \ell\,\rho^{-C_0[\log(\ell+2)]^2},
+\qquad
+\delta:=\min_{\lambda\in\operatorname{Spec}H_I}|\lambda|=\|H_I^{-1}\|^{-1}>0 .
+$$
+
+Here $\|\cdot\|$ is the operator norm. The maximum absolute row sum is at most $2$, so all absolute energies of $H_I$ lie in $[\delta,2]$. The same block decomposition for the full open chain appears in [@ex-ch39-p2e-open-chain-residual].
+
+Let $b$ count the physical bonds from $I$ to its complement within the chain, so $0\le b\le2$. Each cut bond contributes a rank-one term to $K=HJ-JH_I$, giving $\operatorname{rank}K\le b$. Write $P_\pm$ and $R_\pm$ for the positive and negative spectral projections of $H$ and $H_I$, respectively. For either sign, let $X_\pm=P_\mp J R_\pm$ act from the $R_\pm$ subspace to the $P_\mp$ subspace. If $A,B$ are the full and local absolute-energy operators on those respective target and source subspaces, then for $X=X_\pm$,
+
+$$
+AX+XB=\mp P_\mp K R_\pm,\qquad A\ge0,\quad \delta\le B\le2 .
+$$
+
+For $t>0$, set $M_t(U)=(U-t)(U+t)^{-1}$, where scalars in operator expressions stand for multiples of the identity. Multiplication gives
+
+$$
+X-M_t(A)X M_t(B)
+=2t(A+t)^{-1}(AX+XB)(B+t)^{-1}.
+$$
+
+The difference has rank at most $b$ and norm at most $2$, since $\|X\|\le1$ and both transforms are contractions. Use $k=1+\lfloor\log_2(2/\delta)\rfloor$ shifts $t_j=2^j\delta$ for $0\le j<k$. Each eigenvalue $\lambda$ of $B$ lies in $[t_j,2t_j]$ for some $j$. Its transform for that shift has absolute value at most $1/3$, and every other factor has absolute value at most $1$. The product on the $B$ side has norm at most $1/3$, and the product on the $A$ side has norm at most $1$. Telescope the difference between $X$ and the result of multiplying in all the factors on both sides. Each summand is a difference of rank at most $b$ as above, multiplied on both sides by contractions. Writing $\|\cdot\|_1$ for the trace norm (the sum of singular values) gives $\|X\|_1\le2bk+\|X\|_1/3$, hence $\|X_\pm\|_1\le3bk$. The lower bound $\delta$ enters only on the local side.
+
+Set $Y=J^*P_-(1-Q)$, the block of the occupied projection from the complement to the interval, extended to the full domain. Since $J^*(1-Q)=0$ and $P_-+P_+=1$, we have $R_+Y=X_+^*(1-Q)$ and $R_-Y=-X_-^*(1-Q)$, so $\|Y\|_1\le6bk$. The identity $P_-^2=P_-$ gives $YY^*=C_I(1-C_I)$. For $0<x<1$, apply Jensen's inequality for the logarithm to $x^{-1/2},(1-x)^{-1/2}$ with weights $x,1-x$ to obtain
+
+$$
+h(x)\le 2\log(\sqrt{x}+\sqrt{1-x})
+=\log(1+2\sqrt{x(1-x)})\le2\sqrt{x(1-x)}.
+$$
+
+Continuity covers the endpoints. Thus $S(I)\le2\|Y\|_1\le12bk$. The local inverse estimate gives $\log(2/\delta)\le\log(2\ell)+C_0\log(1/\rho)[\log(\ell+2)]^2$, so $S(I)=O_\rho([\log(\ell+2)]^2)$.
+
+For an odd interval, remove one endpoint. Subadditivity bounds its entropy by that of the remaining even interval plus $\ln 2$. The single-site case was computed above, and an empty interval or the full chain has zero entropy. Finally, purity gives $S(I)=S(I^c)$. The complement consists of two end segments $L,R$, either of which may be empty, so $S(I^c)\le S(L)+S(R)$. Each length is at most $N-|I|$. Combining this with the direct estimate in $|I|$ proves the stated bound in the smaller size. Whether the half-filled entropy can grow without bound as the smaller size grows, and its sharp order of growth, remain open. [@prob-ch39-p2e-fractal-horizon]
+:::
 
 We can now gather all eight concepts into a single line-break-free epistemic alignment table so that the formal core, classical literature, numerical evaluations, and interpretive boundaries of every link stand side by side:
 
@@ -399,6 +589,6 @@ We can now gather all eight concepts into a single line-break-free epistemic ali
 | **5. Clifford Line–Plane Split** | Cubic Minkowski real-linear coordinate embedding $E_\parallel^1 \oplus E_\perp^2$ and internal damped rotor $\beta_3^{-1/2}(\cos\vartheta + B_\perp\sin\vartheta)$ | `MODEL` (requires declared basis/metric; observer line–plane dictionary in [@rem-ch39-p2e-unification-model]) |
 | **6. Self-Referential Scale Comparison** | Positive cosine fixed-point endpoint $\cos\theta^* = \theta^*$ [`rational_inverse_endpoint`](lean:D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint) alongside Tribonacci conjugate norm $|\alpha| = \beta_3^{-1/2}$ [`tribonacci_secondary_root_mul_conjugate`](lean:D5/S3/Constants/Irrationality/TribonacciTraceLattice.tribonacci_secondary_root_mul_conjugate) | `LEAN ✓` (separate identities) + `Literature` (transcendence of $\theta^*$) + `NUM` ($\approx 0.234\%$ proximity, strictly unequal) + `MODEL` ($\psi=\psi(\psi)$ motif, [@ex-ch39-p2e-pisot-dottie-numerics]) |
 | **7. Cross-Cut Direct-Encoder Ranks** | Attainable page-rank rectangle $1 \le r_b \le R_b$ and sharp entropy bound $\ln R_b$ under $\tau(x)+\iota(y)<K$ [`complete_original_direct_rank_entropy`](lean:D5/S3/Quantum/Entanglement/KBonacciDirectRankEntropy.complete_original_direct_rank_entropy) ([@thm-ch39-p2e-direct-encoder-ranks]) with spectral necessity [`actual_encoder_spectral_obstruction`](lean:D5/S3/Quantum/Entanglement/KBonacciDirectSupportObstruction.actual_encoder_spectral_obstruction) | `LEAN ✓` (rank $K$ conditional on $K \le R_b$, not universal) + `NUM` (e.g. $R_0=6, R_1=5$) + `Literature` (golden chain & Rydberg arrays, [@rem-ch39-p2e-rydberg-anyon-literature]) |
-| **8. Parry Law, Escape Pairs & Entropy** | Signed reset-chain Parry stationary law [`parry_stationary_law`](lean:D5/S3/TotalVariation/ParryResetLaw.parry_stationary_law) ([@thm-ch39-p2e-parry-escape-laws]), actual bilateral law and cylinders ([@thm-ch39-p2e-native-bilateral-parry-law]), boundary cylinder bound [`parry_boundary_cylinder_bound`](lean:D5/S3/TotalVariation/ParryBoundaryCylinderBound.parry_boundary_cylinder_bound), and finite escape-pair criterion [`lowersEscape_iff_uniqueCaptureCount_pos`](lean:D5/S3/ConceptDynamics/InformationEscape/ExactRate.lowersEscape_iff_uniqueCaptureCount_pos) | cited probability laws and counts + [@thm-ch39-p2e-parry-ks-entropy] (KS bound and attainment for the same unsigned law) + [@thm-ch39-p2e-parry-ks-maximizer] (uniqueness of the maximizing law) + `Literature` (topological-entropy identification & first-return Abramov formula, [@rem-ch39-p2e-abramov-literature]) + `manual derivation` (the interval ceiling and planar Bell pairs) + `OPEN` (translation-invariant or lattice-uniform local gapped models, spatial entanglement of the Slater state of the physical Tribonacci hopping chain, general anisotropic Pisot windows with $K\ge4$, and necessary and sufficient gap and locality criteria for failure of the codimension-one area law, [@prob-ch39-p2e-fractal-horizon]) |
+| **8. Parry Law, Escape Pairs & Entropy** | Signed reset-chain Parry stationary law [`parry_stationary_law`](lean:D5/S3/TotalVariation/ParryResetLaw.parry_stationary_law) ([@thm-ch39-p2e-parry-escape-laws]), actual bilateral law and cylinders ([@thm-ch39-p2e-native-bilateral-parry-law]), boundary cylinder bound [`parry_boundary_cylinder_bound`](lean:D5/S3/TotalVariation/ParryBoundaryCylinderBound.parry_boundary_cylinder_bound), and finite escape-pair criterion [`lowersEscape_iff_uniqueCaptureCount_pos`](lean:D5/S3/ConceptDynamics/InformationEscape/ExactRate.lowersEscape_iff_uniqueCaptureCount_pos) | cited probability laws and counts + [@thm-ch39-p2e-parry-ks-entropy] (KS bound and attainment for the same unsigned law) + [@thm-ch39-p2e-parry-ks-maximizer] (uniqueness of the maximizing law) + `Literature` (topological-entropy identification & first-return Abramov formula, [@rem-ch39-p2e-abramov-literature]) + `manual derivation` (interval ceiling, planar Bell pairs, a cut-independent graph state, the strong-$C$ band gap with the one-dimensional area-law bound, and the squared-logarithmic interval bound and odd-interval lower bound at half filling, [@rem-ch39-p2e-tribonacci-half-filled-interval]) + `OPEN` (existence and value of a leading coefficient, stricter interactions, unboundedness and sharp growth at half filling, spatial entanglement at other fillings, general anisotropic Pisot windows with $K\ge4$, and criteria for area-law failure, [@prob-ch39-p2e-fractal-horizon]) |
 
 Stepping the order dial from $K = 2$ to $K = 3$ and beyond in the [full laboratory in §35.6.7](ch39-s05-s09-entanglement-entropy-sandtable.md) brings the multi-facet geometry of carry-free self-referential table expansion into immediate visual focus: at $K = 2$, the transverse contracting space is still a one-dimensional segment; the instant $K$ reaches $3$, complex conjugate roots spin out the three-branch self-covering, null-boundary Rauzy fractal window in the orthogonal plane; and across every order, kernel-verified counts, unit-disk root bounds, refinement ultrametrics, attainable rank rectangles, and Parry stationary weights form the green formal backbone supporting clearly demarcated classical literature, numerical experiments, and geometric synthesis. Beyond this discrete self-referential sandtable, we step into Chapter 35's closing section, [§35.7 `trureturing`'s "Golden Cut-and-Project" Formal Primitives and the Geometric Interpretation of Soul–Ruin Attractors](coda-s03-golden-cut-observers.md), completing the chapter across Minkowski model sets and bounded-gap torus returns before entering [Chapter 36](ch38-observer-memory-pointer-and-ontological-qram.md) on dream quantum erasure and ontological QRAM.

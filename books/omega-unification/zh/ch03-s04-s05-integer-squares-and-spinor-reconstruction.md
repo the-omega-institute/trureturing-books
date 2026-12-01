@@ -48,7 +48,7 @@ $$
 
 `CERT` 分解的选择也会影响读数。对每个交换，各有 $32$ 个最短门字在所有旋子上实现同一作用。枚举时对 $64$ 个基本门取有序对，将左、右因子各自按执行次序相乘，并识别同时变号的两组因子。在这 $32$ 种分解中，恰有 $8$ 种的首条指令固定极限态 $(1,1,1,1)/2$。它们的两条指令钟时之和与端点钟时之比可趋于 $1,2,3$。具体地，记 $\alpha=y^2$、$\beta=x^2$、$\gamma=3n^2+3n+1$。乘开旋子后，两段重叠亏量分别乘以 $N$ 所得的无序对为 $\{\alpha,\beta\},\{\alpha,\gamma\},\{\beta,\gamma\},\{\gamma,\gamma\}$，每种出现两次。其余分解的首段重叠趋于 $0$ 或 $1/2$，至少一段内部弧长保持远离零。
 
-`MODEL` 这个方形还可用于检验算术投影。以经典黎曼猜想为输入，采用[对称零点纵标的全谱中心泊松制备](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)，记特征函数为 $F$，正的尖点系数为 $A_{\rm P}$。每次试验的两臂共用一个带符号纵标 $\Gamma$，探测器以条件概率 $(1-\cos(\Gamma z))/2$ 产生一次计数。分别校准两种探针。计时探针比较折线和直达，取 $z=\kappa_t(2a-c)/v_0$；输运探针比较两种交换次序，取 $z=\kappa_J J$。两个正增益分别将各自的读数换算为相位自变量。在高度 $H=H_n$ 时，两个自变量分别渐近等于 $C_t/\sqrt H$ 和 $C_J/H$，其中 $C_t=(2-\sqrt2)\kappa_t/v_0$，$C_J=2\kappa_J$。代入 $(1-\Re F(z))/2\sim(A_{\rm P}/4)|z|\log(1/|z|)$，得到单次计数概率
+`MODEL` 这个方形还可用于检验算术投影。采用[对称零点纵标的全谱中心泊松制备](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)，记特征函数为 $F$，正的尖点系数为 $A_{\rm P}$。每次试验的两臂共用一个带符号纵标 $\Gamma$，探测器以条件概率 $(1-\cos(\Gamma z))/2$ 产生一次计数。分别校准两种探针。计时探针比较折线和直达，取 $z=\kappa_t(2a-c)/v_0$；输运探针比较两种交换次序，取 $z=\kappa_J J$。两个正增益分别将各自的读数换算为相位自变量。在高度 $H=H_n$ 时，两个自变量分别渐近等于 $C_t/\sqrt H$ 和 $C_J/H$，其中 $C_t=(2-\sqrt2)\kappa_t/v_0$，$C_J=2\kappa_J$。代入 $(1-\Re F(z))/2\sim(A_{\rm P}/4)|z|\log(1/|z|)$，得到单次计数概率
 
 $$
 p_t\sim \frac{A_{\rm P}C_t\log H}{8\sqrt H},\qquad
@@ -156,5 +156,132 @@ $$
 在最后两次询问中选取左卦，使 $|e\cdot(\ell\times\ell')|$ 最大。六个叉积沿面对角线，其坐标为 $(\pm1,\pm1,0)$ 的排列乘以二，允许整体变号。最大值是 $e$ 的两个最大坐标绝对值之和的两倍，因此至少为 $2$。以 $\ell,\ell',e$ 为行的矩阵，其 Frobenius 范数平方为 $7$，行列式绝对值至少为 $2$。最大的两个奇异值之积至多为 $7/2$，所以最小奇异值至少为 $4/7$。用两个实测投影及 $e\cdot u\approx(r_1\cdot r_2)/\sqrt3$ 求 $u=O_qr_2$，其中第三个投影的误差至多为 $16\sqrt3\,\varepsilon$。于是 $\|\hat u-u\|\leq14\sqrt{14}\,\varepsilon$。
 
 特别地，若两个状态在全部五个读数上的拟合误差均至多为 $\varepsilon$，则 $\sin d\leq14\sqrt{14}\,\varepsilon$。事实上，对于一个范数为 $\sqrt3$ 的输入向量，两种旋转像的间距等于 $2\sqrt3\sin d$ 乘以输入向量与相对转轴夹角的正弦。两个四面体输入轴线的锐夹角为 $\arccos(1/3)$，故其中至少一条的这一正弦不小于 $1/\sqrt3$。将两组拟合与同一对重建像比较即得所述界。这个误差常数足以保证五问程序的一致稳定性。
+
+`ARGUED` **固定参考能看见什么？** 设两条路线在同一已校准标架下的终点旋子为 $q,q'$。另备一个单位参考旋子 $h$，每次在新副本上运行 §38.18 的一个带地址双侧门 $q\mapsto a q\bar b$，测量平方内积 $P_{ab}(q)=|\langle h,a q\bar b\rangle_{\mathbb R^4}|^2$。地址均匀取遍 $64$ 门。若两条路线抵达同一射影终点，它们在每个地址的强度都相同。反过来，即使参考始终固定，这张表也能区分任意两个不同的射影终点。
+
+令 $Q=O_q,\ U=O_h,\ V=O_a^{\mathsf T}UO_b$。旋转的迹公式给出 $4P_{ab}-1=\langle V,Q\rangle_{\rm F}$。均匀抽取的三爻旋转等概率地把第 $i$ 根坐标轴送往其余两轴的四个有向端。任一侧乘上对角克莱因四元群中的符号旋转，都只会置换地址，因此不同矩阵元的乘积均值为零。$V_{ij}^2$ 的均值是删去 $U$ 的第 $i$ 行和第 $j$ 列后四个矩阵元的平方均值，由行、列归一化等于 $(1+U_{ij}^2)/4$。故把 $4P_{ab}-1$ 乘以 $V_{ij}$ 再取均值，即可逐项解出 $Q$。
+
+这一反演在短弧上需要多高的读数精度？设 $D$ 是两张强度表逐地址之差的均方根，$d=\arccos|\langle q,q'\rangle|$。用上述二阶矩和 $\|O_q-O_{q'}\|_{\rm F}^2=8\sin^2d$，可得 $\sin^2d/8\le D^2\le\sin^2d/4$。取参考 $h=1$，绕 $k$ 轴正反各转四分之一圈的两个姿态达到下界，原姿态与绕该轴转半圈的姿态达到上界。也可用两种参考消去方向依赖：四分之一试次取 $1$，其余取 $(i+j+k)/\sqrt3$，保留参考标签。两个参考的 $U_{ij}^2$ 加权均值处处为 $1/3$，于是 $D^2=\sin^2d/6$。这些终点读数逐一适用于各个零点制备。若要区分射影终点重合的直达弧和正交折线，还须读取沿途的姿态或时钟。
+
+沿用上述两种带标签的参考设置，在直达弧 $xz$ 与经过直角顶点 $y$ 的折线上沿途读表，即便两只时钟可以任意单调调速，也能给出精确的分辨尺度。设两腿 $a,b$ 均为正锐角，$\cos c=\cos a\cos b$。把 $y$ 放在 $e_0$，取 $x=\cos a\,e_0+\sin a\,e_1$，$z=\cos b\,e_0+\sin b\,e_2$。$y$ 到 $x,z$ 所张平面的法向分量为 $\sin a\sin b/\sin c$。它在折线上达到最大，沿第一腿按已走角度的正弦递增，沿第二腿按剩余角度的正弦递减。把各点正交投到该平面并归一化，足点沿直达短弧依次前行，因为 $y$ 的投影在基 $x,z$ 下两个系数均为正。按足点对时，就达到了任何配对在顶点都必须承担的差值。因此两张沿途记录在最佳对时下的最大均方根差恰为 $\sin a\sin b/(\sqrt6\sin c)$。两腿均为 $\pi/4$ 时，这一差值为 $1/\sqrt{18}$，终点表的差值仍为零。 [固定参考的重建计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7275951305) · [直角路径的最佳对时](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7276204721)
+
+<a id="ou-twelve-native-rh-readout"></a>
+
+**十二个原生参考如何接入 RH 读数？** `ARGUED` 上述固定参考重建和两参考等方性说明了平方内积能保留什么。现在用十二条有理 Hurwitz 射线实现等方的完整记录，再把它接入[两个固定算术延迟的通道](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)。这里复用已有的射影重建机制；新增的是这个有限原生设置的算术读数及其[三输入复合误差界](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition)。
+
+载体取 $\mathcal P=\mathbb H(\mathbb Q)^\times/\mathbb Q^\times$：非零有理四元数只按非零有理倍数识别。写
+
+$$
+N(q)=q\bar q,\qquad P_q=\frac{qq^{\mathsf T}}{N(q)},\qquad
+\kappa(q,r)=\frac{(q\cdot r)^2}{N(q)N(r)}=\operatorname{tr}(P_qP_r).
+$$
+
+这里沿用《OMEGA MATH》§4.3.1 的射影核与秩一投影表示。$q$ 在矩阵式中是四维实列向量；$P_q$ 的元素仍为有理数，不必为 $q$ 选择有理单位代表元。在一个已标定的四元数参考标架中，选取带标签的单位代表
+
+$$
+V=\{1,i,j,k\}\cup
+\left\{\frac{1+\sigma_1i+\sigma_2j+\sigma_3k}{2}:\sigma\in\{-1,1\}^3\right\}.
+$$
+
+这十二条射线已在 §38.18 的原生目录中。也可始终使用物理参考 $1$，只切换十二个初等门：对 $g_d(q)=L_dq\bar R_d$，有效参考是 $g_d^{-1}(1)=\bar L_dR_d$。轴向参考 $1,i,j,k$ 依次选地址 $1,10,6,15$；八个符号三元组按 $---,--+,-+-, -++,+--,+-+,++-,+++$ 排列，依次选 $66,2,5,11,3,13,7,30$。将地址 $d$ 在素数 $2,3,5,7,11,13$ 上的整除位转换为左右三爻符号，直接相乘即得这些参考，允许整体变号。以下每条参考权重均为 $1/12$；均匀抽取全部 $64$ 地址具有不同的射线重数。
+
+`MODEL` 每个设置重复制备同一个确定端点，或同一个保留标签条件下的确定端点，比较位的点击概率为 $p_r(q)=\kappa(q,r)$。这里读取的是四元数实射线的平方内积；只读一根 Hopf 方向的消相位比较不能提供这一契约。每次独立于比较位抽取零点样本，点击时用延迟 $s(2)$，不点击时用 $s(-2)$，并沿用相同的接收权重与截断 $Q\ge4096$。保留参考标签，且共用已知的偏置和增益
+
+$$
+A=R_Q(-2),\qquad D=R_Q(2)-R_Q(-2)\ge4c>0,\qquad
+F(q)_r=A+D\kappa(q,r).
+$$
+
+正增益来自所引通道的 RH 割线估计；可重复制备、真实比较位、共同参考标架、标定和谱抽样独立性仍是实验模型前提。十二个设置指十二个期望值，不是一个有限精度无损的结果字母表。下面的有限代数对任意 $A\in\mathbb R,D>0$ 都成立。
+
+**平方比较位的一种过程实现。** `ARGUED` 复用[归一化量子比特 Choi 比较](https://github.com/the-omega-institute/trureturing-books/blob/a35f6a2d043478b65fcd5bbf32d1d3586ff771f3/books/quantum-geometry/zh/ch39-s22-ternion-field-transformer-and-rational-rotor-dynamics.md?plain=1#L191)，可将上述实射线编码到两个量子比特。对 $q=a+bi+cj+dk\ne0$ 置
+
+$$
+U(q)=\frac1{\sqrt{N(q)}}
+\begin{pmatrix}a+bi&c+di\\-c+di&a-bi\end{pmatrix},\qquad
+\lvert J(q)\rangle=(U(q)\otimes I_2)\lvert\Phi\rangle,\qquad
+\lvert\Phi\rangle=\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}.
+$$
+
+这里矩阵内的 $i$ 是复数单位。四个基矩阵满足四元数乘法关系，故 $U(xy)=U(x)U(y)$、$U(\bar q)=U(q)^\dagger$。直接展开 $\Phi$ 得 $\langle\Phi\rvert(M\otimes I_2)\lvert\Phi\rangle=\operatorname{tr}M/2$，于是
+
+$$
+\langle J(r)\mid J(q)\rangle
+=\frac{\operatorname{tr}(U(r)^\dagger U(q))}{2}
+=\frac{r\cdot q}{\sqrt{N(r)N(q)}}.
+$$
+
+因此投影到 $J(r)$ 的 Born 点击率恰为 $\kappa(q,r)$。四个 $J(1),J(i),J(j),J(k)$ 构成复正交基；编码的实系数为 $q/\sqrt{N(q)}$，其投影恰好只识别实射线。这包括没有有理单位提升的有理射线。对单位 $L,R$，由 $(A\otimes B)\Phi=(AB^{\mathsf T}\otimes I_2)\Phi$ 得
+
+$$
+J(Lq\bar R)=(U(L)\otimes\overline{U(R)})J(q).
+$$
+
+所以施加已知的原生左右控制，再用固定的 $\Phi$ 投影，便得到前述十二地址的 $\kappa(q,\bar L R)$。等价地，可在第一半上作已知参考补偿 $U(r)^\dagger$ 后测 Bell 返回。这里用的是归一化过程态的标准迹配对，而非新的通用过程层析。[过程比较的归一化约定，§II 与 §IV](https://doi.org/10.1103/PhysRevA.71.062310)
+
+`MODEL` 此实现需要共同乘法标架、Bell 制备与检测，以及每试次可调用的 $U(q)$，或可重复制备的编码端点 $J(q)$。从 Bell 输入执行已知原生门字足以制备该门字的端点；任意有理端点还需相应的已标定制备。已知的初始四元数端点 $q_0$ 可用已标定的左逆控制撤去；未知参考态本身不提供逆操作。这里无需受控调用未知酉，也不把一份未知量子态当作可复制的过程。单根 $H_i(q)=qi\bar q/N(q)$ 在 $q=1,i$ 时相同，而 $\kappa(1,i)=0$，所以它不满足这个实射线比较契约。编码也只测端点：四维双侧作用 $G(q)=iq\bar i$ 与恒等作用都把 $1$ 送到 $1$，但 $G$ 的矩阵为 $\operatorname{diag}(1,1,-1,-1)$，其与恒等作用的完整过程 Choi 保真度为 $|\operatorname{tr}G/4|^2=0$。端点比较与完整双侧过程比较须分别指定。
+
+**只需均值时，可换用 Pauli 返回。** `ARGUED` 若有同一个量子比特过程及已知参考控制，可从三个 Pauli 轴均匀选轴、从其两个本征态公平选符号，制备该态，执行相对过程，再检测是否返回。写相对单位四元数 $x=x_0+v$，其三维旋转矩阵的对称部分为 $(2x_0^2-1)I_3+2vv^{\mathsf T}$，反对称部分迹为零。由 $\|v\|^2=1-x_0^2$ 得 $\operatorname{tr}R_x=4x_0^2-1$；沿轴 $e$ 的返回率为 $(1+e^{\mathsf T}R_xe)/2$。平均六个输入便得
+
+$$
+p^{\rm P}_r(q)=\frac12+\frac{\operatorname{tr}R_x}{6}
+=\frac{1+2\kappa(q,r)}3,\qquad x=r^{-1}q\ \text{（单位化）}.
+$$
+
+已知原生设置也可作为过程的前后控制。Pauli 位不是 $\kappa$ 位，但同一谱通道的均值为 $B+G\kappa$，其中 Bell 取 $(B,G)=(A,D)$，Pauli 取 $(B,G)=(A+D/3,2D/3)$。下述反演及复合公式用于 Pauli 均值时，须统一把 $A,D$ 换成 $B,G$。这给出不使用纠缠探针的充分均值方案，不声称资源最少或实测成本更低。[平均门保真度与纠缠保真度的关系，式 (3)](https://arxiv.org/abs/quant-ph/0205035)
+
+**从制备到均值的预算。** `ARGUED` 在上述 `MODEL` 内，迹距离约定为 $T(\sigma,\tau)=\|\sigma-\tau\|_1/2$。设输入制备的迹距离误差至多 $b$，端点过程和参考控制的半 diamond 范数误差分别至多 $u,g_r$，最终检测效应的算子范数误差至多 $h_r$。状态与检测效应须有效；Pauli 方案的 $b,h_r$ 取六个输入设置的平均界。已直接制备编码端点时，可把该制备总误差计入 $b$ 并取 $u=0$。迹距离在信道下收缩、逐项替换以及检测效应界给出实际点击率误差
+
+$$
+|\widetilde p_r-p_r^{\rm ideal}|\le\delta_r:=b+u+g_r+h_r.
+$$
+
+设实际谱通道两个条件均值与规定值各相差至多 $a_r$，报告对实际均值的误差至多 $s_r$。条件律与制备／比较随机性独立的抽样契约必须保留。两条件均值的凸组合误差至多 $a_r$，点击偏差再乘以原谱增益 $D$，故两种方案均有
+
+$$
+|\widehat m_r-(B+G\kappa(q,r))|\le\varepsilon_r
+:=s_r+a_r+D\delta_r,\qquad
+\varepsilon=\left(\frac1{12}\sum_r\varepsilon_r^2\right)^{1/2}.
+$$
+
+若实际谱偏置、增益的误差分别至多 $\alpha,\beta$，可取 $a_r=\alpha+\beta$，因为实际点击率在 $[0,1]$。这些是待独立认证的标定条件，不是本文提供的硬件测量。有限抽样也需单独的置信依据：每参考 $n$ 条独立同分布的 $[-1,1]$ 谱分数，Hoeffding 界与十二设置的并集界给出 $s_r=\sqrt{2\log(24/\xi)/n}$ 同时成立的概率至少 $1-\xi$，$0<\xi<1$。校准界若也属概率事件，须再合并其失败概率。经典 RH 已证明并提供 $D>0$；它不认证这些实验前提。
+
+`ARGUED` 十二个均值精确恢复 $P_q$，其均方根距离满足
+
+$$
+\begin{aligned}
+P_q&=\sum_{r\in V}\frac{F(q)_r-A}{D}\,rr^{\mathsf T}-\frac{I_4}{2},\\
+d_F(q,q')^2&:=\frac1{12}\sum_{r\in V}|F(q)_r-F(q')_r|^2
+=\frac{D^2}{6}\bigl(1-\kappa(q,q')\bigr).
+\end{aligned}
+$$
+
+证明只需有限符号求和。对指标 $a,b,c,d\in\{0,1,2,3\}$，
+
+$$
+\sum_{r\in V}r_ar_b=3\delta_{ab},\qquad
+\sum_{r\in V}r_ar_br_cr_d
+=\frac{\delta_{ab}\delta_{cd}+\delta_{ac}\delta_{bd}+\delta_{ad}\delta_{bc}}2.
+$$
+
+第四阶式的四个指标相同时，和为 $1+8/16=3/2$；两对不同指标时为 $8/16=1/2$；其余情形的奇次符号相消。这穷尽全部情形。因此对任意对称 $4\times4$ 矩阵 $X$，有 $\sum_r(r^{\mathsf T}Xr)rr^{\mathsf T}=X+(\operatorname{tr}X)I_4/2$。代入迹为一的 $P_q$ 得反演式。再代入迹为零的 $X=P_q-P_{q'}$ 并与 $X$ 作迹配对，得 $\sum_r(r^{\mathsf T}Xr)^2=\operatorname{tr}(X^2)=2(1-\kappa(q,q'))$，即距离式。
+
+若两张表相同，其秩一投影相同，故两个有理向量共线；取一个非零坐标之比可知比例也是有理数。反过来同一射线显然给出同一张表。$P_q$ 的任意非零列就是一个有理代表元，所以反演不需求平方根。这是对全部非零有理输入的单射性证明。上述投影与距离恒等式也成立于实射影空间；那是单独的几何延拓，不再满足法则 II 的有理值要求。
+
+已知原生续接 $g(q)=Lq\bar R$ 只置换表的标签：$F(gq)_r=F(q)_{\bar LrR}$，右侧参考按射线识别。为核对封闭性，轴向 Hurwitz 单位的乘法只改变坐标次序与符号；两个半整数单位的乘积坐标为整数的一半，范数一迫使其为轴向单位或四个坐标均为 $\pm1/2$。共轭也保持这些单位。因此全部原生门及其字都置换 $V$，精确保留均方根误差。共同双侧标架变换须同时变换状态和每条实际参考；任意标架变换后，不能假定参考仍是原来的十二个坐标标签。
+
+若每次独立均匀重抽参考后抹去标签，$\sum_r rr^{\mathsf T}=3I_4$ 给出平均点击率 $1/4$。在上述共同两通道模型中，若比较位为 $b$ 时整条谱记录的条件分布为 $K_b$，抹去标签后的整条记录分布就是 $(3/4)K_0+(1/4)K_1$，对所有端点相同。隐去同一参考并跨记录重复使用是另一种实验。有限第四阶恒等式支撑了这里的投影反演，不推出一般非多项式谱观测的 Haar 平均或强制性估计。
+
+### 3.4.1.1.5.2.1 四个标定好的门设置能看清多小的端点差？ {#ou-four-native-hopf-gain}
+
+`ARGUED` 把同一个单位霍普夫轴 $v=(x,y,z)$ 装在每个输入副本上，测量输出的三维方向。使用空指令和地址 $30030,462,2730$，各次从读数中撤去已知的左旋转。对门 $q\mapsto Lq\bar R$，这使体坐标轴变为 $\bar RvR$。四个设置的体坐标轴 $M_jv$ 依次为
+
+$$
+(x,y,z),\qquad(y,z,x),\qquad(-z,x,-y),\qquad(z,-x,-y).
+$$
+
+设两个候选端点的射影旋子距离为 $\theta\in[0,\pi/2]$。它们在体坐标中的相对作用是绕单位轴 $u$ 旋转 $2\theta$。设置 $j$ 给出的向量弦差为 $2\sin\theta\sqrt{1-(u^\mathsf{T}M_jv)^2}$。任意 $u,v$ 的四次读数中最大弦差至少为 $2\sin\theta/\sqrt3$，且系数最优。因而同一观测若在弦误差 $\epsilon$ 内同时容许两个端点，必有 $\sin\theta\le\sqrt3\,\epsilon$。
+
+`ARGUED` 需要的精确极值为 $\max_{u,v}\min_j|u^\mathsf{T} M_jv|=\sqrt{2/3}$，其中两向量取单位长度。令 $e_j$ 是各投影的符号，统一翻转 $u$ 可令首符号为正，零投影任取其符号。对正权 $w_j$，所求最小值至多为 $\|\sum_j w_j e_j M_j\|_{\mathrm{op}}/\sum_jw_j$。对符号型 $+-+-$、$+--+$ 取权 $(2,2,1,1)$；对应带权和矩阵的最大奇异值平方均为 $24$。其余符号型取等权；在 $++--$ 时最大奇异值平方为 $9$，其他型至多为 $10$，可对和矩阵乘以其转置后取最大绝对行和核对。由此得上界。取 $u=(1,-1,0)/\sqrt2$、$v=(1,-1,1)/\sqrt3$，四个投影乘以 $\sqrt6$ 后依次是 $2,-2,-2,2$，得到取等的端点方向。
 
 接续阅读[匀速 S 弧的校准](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration)。

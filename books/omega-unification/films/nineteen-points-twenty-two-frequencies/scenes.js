@@ -10,6 +10,14 @@
               four layers (computed).
      edges    pairs with squared distance d² ≤ 804: 135 of the 171 pairs, 36 dropped, 529 triangles, degree sum
               270 = 2·135 with degrees 18, 18, 14, 16, 10 by layer (computed).
+     shortest the whole-shell closest pair of §1.1, on x² + y² + z² = R = 3u² for u = 15, 17, 41: every nonnegative
+              integer point enumerated (28, 19, 43 sites), the closest pairs (3 swaps (5, 17, 19) ↔ (5, 19, 17) at d² = 8;
+              3 steps (11, 11, 25) ↔ (13, 13, 23) at d² = 12; 6 swaps (17, 23, 65) ↔ (23, 17, 65) and (5, 47, 53) ↔
+              (5, 53, 47) at d² = 72) and the unit-sphere readings min d²/R = 8/675 < 4/289 < 24/1681 (computed). That
+              among all shells with a positive diagonal point and at least two sites a reading in the open interval
+              (8/675, 24/1681) identifies the 19-point shell up to multiplying every coordinate by 2ᵏ is the published
+              integer certificate the chapter links (argued, not recomputed here); how the matter action would select
+              this global search is open (open).
      arcs     the 23 squared lengths j and the arc angles cos θ_j = 1 − j/1734 (computed); each α_j = e^{iθ_j} lies in
               ℚ(√−D_j), D_j the square-free part of j(3468 − j) (computed); that angles from different fields carry no
               rational relation is the chapter's Galois-character argument (argued).
@@ -135,6 +143,47 @@ function npSphere(o) {
 }
 const npPos = (i, o) => npProj(NP_U[i], o);
 
+/* ---- the whole-shell closest pair on R = 3u² (u = 15, 17, 41): every site, every pair, the minimum ---- */
+const npGcd = (a, b) => (b ? npGcd(b, a % b) : a);
+function npShell(u) {
+  const R = 3 * u * u, pts = [];
+  for (let x = 0; x * x <= R; x++) for (let y = 0; x * x + y * y <= R; y++) {
+    const z2 = R - x * x - y * y, z = Math.round(Math.sqrt(z2));
+    if (z * z === z2) pts.push([x, y, z]);
+  }
+  const d2s = new Set();
+  let min = Infinity, pairs = [];
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+    const d2 = npD2(pts[i], pts[j]);
+    d2s.add(d2);
+    if (d2 < min) { min = d2; pairs = []; }
+    if (d2 === min) pairs.push([i, j]);
+  }
+  const g = npGcd(min, R), sum = p => p[0] + p[1] + p[2];
+  return {
+    u, R, pts, pairs, min,
+    next: [...d2s].sort((p, q) => p - q)[1],                 // the second squared chord length on the shell
+    U: pts.map(npUnit),
+    order: pts.map((_, i) => i).sort((i, j) => sum(pts[j]) - sum(pts[i]) || i - j),   // from the pole outwards
+    diag: pts.findIndex(p => p[0] === u && p[1] === u && p[2] === u),
+    r: min / R, raw: `${min}/${R}`, frac: `${min / g}/${R / g}`
+  };
+}
+const NP_WS = [15, 17, 41].map(npShell);
+/* per shell: colour, pearl and one closest pair per σ-orbit (FILM.init checks that their σ-images are all the pairs) */
+const NP_WS_STYLE = [
+  { col: 'mag', pearl: 'm', reps: [[[5, 17, 19], [5, 19, 17]]] },
+  { col: 'cyan', pearl: 'c', reps: [[[11, 11, 25], [13, 13, 23]]], ours: true },
+  { col: 'mag', pearl: 'm', reps: [[[17, 23, 65], [23, 17, 65]], [[5, 47, 53], [5, 53, 47]]] }
+];
+/* the reading line and the rising threshold τ on it: τ runs from NP_WS_T0 to NP_WS_T1, below every second chord */
+const NP_WS_T0 = 0.0112, NP_WS_T1 = 0.0148;
+const NP_NL = { x0: 200, x1: 1720, y: 662 };
+const npNx = v => NP_NL.x0 + ((v - NP_WS_T0) / (NP_WS_T1 - NP_WS_T0)) * (NP_NL.x1 - NP_NL.x0);
+/* the octant rim and the three mirrors x_i = x_j (straight through the pole in this projection) */
+const NP_RIM = [[[1, 0, 0], [0, 1, 0]], [[0, 1, 0], [0, 0, 1]], [[0, 0, 1], [1, 0, 0]]];
+const NP_MIRRORS = [[[0, 0, 1], npUnit([1, 1, 0])], [[1, 0, 0], npUnit([0, 1, 1])], [[0, 1, 0], npUnit([1, 0, 1])]];
+
 /* exact rank of an integer matrix by fraction-free (Bareiss) elimination in BigInt */
 function npRank(M) {
   const A = M.map(r => r.map(v => BigInt(v))), n = A.length, m = A[0].length;
@@ -227,7 +276,38 @@ FILM.init.push(() => {
   const Ih = npSimpson(npH, 0, 12), If = npSimpson(npF, 0, 12), rp = Math.sqrt(Math.PI);
   check(Math.abs(Ih - rp) < 1e-9 && Math.abs(2 * If - rp) < 1e-9, '∫h = 2∫f = √π');
 });
-Object.assign(FILM.speed, { hook: 0.02, orbits: 0.016, edges: 0.016, arcs: 0.014, relation: 0.016, lean: 0.014, gram: 0.014, close: 0.025 });
+/* the whole-shell closest pair (§1.1): sites by brute force over the cube, pairs, readings, against the chapter */
+FILM.init.push(() => {
+  const E = window.FILM_ERRORS;
+  let bad = 0;
+  const check = (ok, m) => { if (!ok && bad++ < 12) E.push('nineteen-points film (whole shell): ' + m); };
+  const want = [[15, 28, 8, 3, '8/675'], [17, 19, 12, 3, '4/289'], [41, 43, 72, 6, '24/1681']];
+  const pairKey = (p, q) => [npKey(p), npKey(q)].sort().join('|');
+  NP_WS.forEach((sh, k) => {
+    const [u, n, m, np, fr] = want[k], top = Math.floor(Math.sqrt(sh.R));
+    let brute = 0;
+    for (let x = 0; x <= top; x++) for (let y = 0; y <= top; y++) for (let z = 0; z <= top; z++) if (x * x + y * y + z * z === sh.R) brute++;
+    check(sh.u === u && sh.R === 3 * u * u, `R = 3·${u}²`);
+    check(sh.pts.length === n && brute === n, `${n} sites on 3·${u}² (${sh.pts.length}, ${brute})`);
+    check(sh.diag >= 0, `(${u}, ${u}, ${u}) is a site`);
+    check(sh.min === m && sh.pairs.length === np, `closest d² ${m}, ${np} pairs on 3·${u}² (${sh.min}, ${sh.pairs.length})`);
+    check(sh.frac === fr, `reading ${fr} (${sh.frac})`);
+    check(sh.next / sh.R > NP_WS_T1 && sh.r > NP_WS_T0, `the threshold sweep catches only the closest pairs on 3·${u}²`);
+    const got = new Set(sh.pairs.map(([i, j]) => pairKey(sh.pts[i], sh.pts[j]))), exp = new Set();
+    for (const [p, q] of NP_WS_STYLE[k].reps) {
+      let P = p, R2 = q;
+      for (let s = 0; s < 3; s++) { exp.add(pairKey(P, R2)); P = npSigma(P); R2 = npSigma(R2); }
+    }
+    check(got.size === exp.size && [...exp].every(e => got.has(e)), `closest pairs on 3·${u}² are the σ-images of the listed ones`);
+  });
+  /* u = 17 is the 19-point shell of the other scenes, and its closest chord is the shortest edge */
+  check(NP_WS[1].pts.map(npKey).sort().join() === NP.raw.map(npKey).sort().join(), 'u = 17 is the 19-point shell');
+  check(NP_WS[1].min === NP.lengths[0], 'closest chord = shortest edge 12');
+  /* the readings in order, exactly: 8/675 < 4/289 < 24/1681 */
+  const lt = (a, b) => a.min * b.R < b.min * a.R;
+  check(lt(NP_WS[0], NP_WS[1]) && lt(NP_WS[1], NP_WS[2]), '8/675 < 4/289 < 24/1681');
+});
+Object.assign(FILM.speed, { hook: 0.02, orbits: 0.016, edges: 0.016, shortest: 0.014, arcs: 0.014, relation: 0.016, lean: 0.014, gram: 0.014, close: 0.025 });
 
 /* ======================================================================= */
 /*                                  drawing                                  */
@@ -410,7 +490,112 @@ SCENES.edges = S => {
 };
 
 /* ======================================================================= */
-/*                               scene 4 · 23 LENGTHS                        */
+/*                             scene 4 · SHORTEST CHORD                      */
+/* ======================================================================= */
+/* one line in several fonts and colours, left to right */
+function npRich(parts, x, y, size, a) {
+  if (a <= 0.003) return;
+  for (const [s, fam, c] of parts) { txt(s, x, y, { size, fam, w: 700, c, a }); x += tw(s, size, fam, 700); }
+}
+const npWsBox = k => ({ x: 130 + k * 563, y: 178, w: 534, h: 362 });
+/* shell k seen along its pole: every site, popping in from the pole outwards; the closest pairs light up once τ
+   passes min d²/R; ra, da, oa: the reading, the diagonal point and the "ours" frame fading in */
+function npShellPanel(S, a, k, tau, ra, da, oa) {
+  const sh = NP_WS[k], st = NP_WS_STYLE[k], B = npWsBox(k), col = C[st.col];
+  const pa = a * at(S, 0, 0.5, 0.15 * k);
+  if (pa <= 0.003) return;
+  panel(B.x, B.y, B.w, B.h, pa, col, `u = ${sh.u} · R = 3u² = ${sh.R}` + (st.ours ? ' · OURS · 原壳' : ''));
+  box(B.x - 7, B.y - 7, B.w + 14, B.h + 14, C.now, a * oa, 2.5);
+  const o = { cx: B.x + B.w / 2, cy: B.y + 188, R: 176, rot: 0 };
+  ctx.save(); ctx.setLineDash([6, 8]);
+  for (const [p, q] of NP_RIM) npArc(p, q, o, C.dim, pa * 0.5, 1.5);
+  for (const [p, q] of NP_MIRRORS) npArc(p, q, o, C.dim, pa * 0.25, 1.2);
+  ctx.restore();
+  const p = clamp((tau - sh.r) / 0.00022);
+  for (const [i, j] of sh.pairs) npArc(sh.U[i], sh.U[j], o, C.now, pa * p, 4, eo(p));
+  const t0 = lineAt(S, 0).s + 0.2 + 0.15 * k, step = 1.3 / sh.pts.length;
+  sh.order.forEach((i, r) => {
+    const s = clamp((S.u - t0 - r * step) / 0.3);
+    if (s <= 0.003) return;
+    const [x, y] = npProj(sh.U[i], o);
+    dot(x, y, 6.5 * (0.6 + 0.4 * eo(s)), i === sh.diag ? 'w' : st.pearl, pa * s);
+  });
+  for (const [i, j] of sh.pairs) for (const v of [i, j]) {
+    const [x, y] = npProj(sh.U[v], o);
+    ring(x, y, 8 + 12 * (1 - eo(p)), C.now, pa * p, 2.5);
+  }
+  ring(o.cx, o.cy, 13, C.white, pa * da, 2.5);
+  /* top left: the sites counted as they appear, and the diagonal point; top right: the closest squared chord */
+  const shown = S.u > t0 ? Math.min(sh.pts.length, Math.floor((S.u - t0) / step) + 1) : 0;
+  if (shown > 0) {
+    txt(String(shown), B.x + 24, B.y + 88, { size: 44, fam: F.orb, w: 900, c: col, a: pa });
+    txt('sites · 非负整点', B.x + 24, B.y + 116, { size: 17, fam: F.zh, w: 700, c: C.white, a: pa });
+  }
+  txt(npTriple(sh.pts[sh.diag]), B.x + 24, B.y + 146, { size: 16, fam: F.mono, w: 700, c: C.white, a: pa * da });
+  const xr = B.x + B.w - 22;
+  txt(`min d² = ${sh.min}`, xr, B.y + 84, { size: 22, fam: F.mono, w: 700, align: 'right', c: C.now, a: pa * p });
+  txt(`${sh.pairs.length} pairs · ${sh.pairs.length} 对`, xr, B.y + 112, { size: 17, fam: F.zh, w: 700, align: 'right', c: C.now, a: pa * p });
+  /* bottom: one closest pair per σ-orbit (the σ-images give the rest), then the reading */
+  const reps = st.reps.map(([u, v]) => `(${u.join(',')})↔(${v.join(',')})`).join(' · ');
+  txt(reps, o.cx, B.y + 320, { size: 18, fam: F.mono, w: 700, align: 'center', c: C.now, a: pa * p });
+  const read = sh.raw === sh.frac ? `min d² / R = ${sh.frac}` : `min d² / R = ${sh.raw} = ${sh.frac}`;
+  txt(read, o.cx, B.y + 350, { size: 22, fam: F.math, w: 700, align: 'center', c: C.white, a: pa * ra });
+}
+SCENES.shortest = S => {
+  const a = npFade(S);
+  if (a <= 0) return;
+  badgeQ(S, [[0, null, 'computed'], [2, 'published integer certificate', 'argued'], [4, 'how matter would select it', 'open']]);
+  /* line 0: τ rises along the reading line; each shell's closest pairs light up as τ passes its min d²/R */
+  const sw = Q(S, 0, 'closest pair', 3.0, 0.4);
+  const tau = NP_WS_T0 + (NP_WS_T1 - NP_WS_T0) * sw;
+  const read = [Q(S, 1, '8 over 675', 0.5), Q(S, 1, '4 over 289', 0.5), Q(S, 1, '24 over 1681', 0.5)];
+  const da = Q(S, 2, 'positive diagonal point', 0.5), oa = Q(S, 3, 'picks out ours', 0.6);
+  NP_WS.forEach((_, k) => npShellPanel(S, a, k, tau, read[k], da, k === 1 ? oa : 0));
+  /* the reading line: computed on screen for the three shells */
+  const la = a * Q(S, 0, 'closest pair', 0.5), y = NP_NL.y;
+  panel(130, 556, 1660, 146, la, C.cyan, 'UNIT-SPHERE READING  min d² / R · 单位球面读数');
+  txt('3 shells enumerated here · 三颗壳在片中穷举', 1774, 578, { size: 15, fam: F.zh, w: 700, align: 'right', c: C.dim, a: la });
+  line(NP_NL.x0, y, NP_NL.x1, y, C.dim, la, 2);
+  for (let m = 115; m <= 145; m += 5) line(npNx(m / 1e4), y, npNx(m / 1e4), y + 8, C.dim, la, 1.5);
+  /* line 3: the open interval of the published certificate; the endpoints belong to other shells */
+  const [x15, x17, x41] = NP_WS.map(sh => npNx(sh.r));
+  const ia = a * Q(S, 3, 'strictly between', 0.8);
+  if (ia > 0.003) {
+    fillBox(x15 + 14, y - 8, x41 - x15 - 28, 16, C.argued, ia * 0.3);
+    line(x15 + 14, y, x41 - 14, y, C.argued, ia, 3);
+    ring(x15, y, 14, C.argued, ia, 2.5);
+    ring(x41, y, 14, C.argued, ia, 2.5);
+    txt('open interval · 开区间', (x15 + x17) / 2, 612, { size: 20, fam: F.zh, w: 700, align: 'center', c: C.argued, a: ia });
+  }
+  NP_WS.forEach((sh, k) => {
+    const st = NP_WS_STYLE[k], col = C[st.col], x = npNx(sh.r), p = clamp((tau - sh.r) / 0.00022);
+    const markerAlpha = st.ours ? 1 : 1 - ia;
+    dot(x, y, 10 * (0.6 + 0.4 * eo(p)), st.pearl, la * p * markerAlpha);
+    txt(`u = ${sh.u}`, x, 612, { size: 17, fam: F.mono, w: 700, align: 'center', c: col, a: la * p });
+    txt(sh.frac, x, 640, { size: 24, fam: F.math, w: 700, align: 'center', c: col, a: la * read[k] });
+    txt(`≈ ${sh.r.toFixed(5)}`, x, 690, { size: 15, fam: F.mono, w: 700, align: 'center', c: C.dim, a: la * read[k] });
+  });
+  ring(x17, y, 18, C.now, a * oa, 3);
+  /* the rising threshold τ, gone once the readings are named */
+  const ma = la * (sw > 0 ? 1 : 0) * (1 - at(S, 1, 0.6, 0.3));
+  line(npNx(tau), 598, npNx(tau), 676, C.now, ma, 2.5);
+  /* lines 2–3: the published certificate (argued, not recomputed in the film) */
+  const ca = a * Q(S, 2, 'published integer certificate', 0.5);
+  panel(130, 716, 1000, 118, ca, C.argued, 'PUBLISHED INTEGER CERTIFICATE · 已发布的整数证书');
+  txt('not recomputed in this film · 片中未复算', 1114, 738, { size: 15, fam: F.zh, w: 700, align: 'right', c: C.dim, a: ca });
+  npRich([['all shells through (u, u, u), u ≥ 1, with ≥ 2 sites', F.math, C.white], ['  ·  含正对角点、至少两个站点', F.zh, C.white]],
+    160, 778, 20, ca * Q(S, 2, 'positive diagonal point', 0.5));
+  npRich([[`reading ∈ (${NP_WS[0].frac}, ${NP_WS[2].frac})  ⇒  ours, coordinates × 2ᵏ`, F.math, C.argued], ['  ·  即原壳或其 2 的幂倍', F.zh, C.argued]],
+    160, 816, 20, ca * Q(S, 3, 'strictly between', 0.5));
+  /* line 4: the physical selection of this global search is open */
+  const qa = a * Q(S, 4, 'global observation', 0.5);
+  panel(1156, 716, 634, 118, qa, C.open, 'OPEN · 开放问题');
+  txt('whole-shell search: an extra global observation', 1186, 778, { size: 19, fam: F.zh, w: 700, c: C.white, a: qa });
+  txt('how would matter select it? · 物质作用如何选定它？', 1186, 816, { size: 21, fam: F.zh, w: 700, c: C.open, a: a * Q(S, 4, 'how matter would select it', 0.5) });
+};
+
+/* ======================================================================= */
+/*                               scene 5 · 23 LENGTHS                        */
 /* ======================================================================= */
 const NP_CHIP = { x0: 150, y0: 250, dx: 206, dy: 108, w: 188, h: 92, cols: 8 };
 function npChips(S, a, mode, hiTwo) {
@@ -471,7 +656,7 @@ SCENES.arcs = S => {
 };
 
 /* ======================================================================= */
-/*                              scene 5 · ONE RELATION                       */
+/*                              scene 6 · ONE RELATION                       */
 /* ======================================================================= */
 SCENES.relation = S => {
   const a = npFade(S);
@@ -542,7 +727,7 @@ SCENES.relation = S => {
 };
 
 /* ======================================================================= */
-/*                             scene 6 · TWO LEAN PILLARS                    */
+/*                             scene 7 · TWO LEAN PILLARS                    */
 /* ======================================================================= */
 SCENES.lean = S => {
   const a = npFade(S);
@@ -586,7 +771,7 @@ SCENES.lean = S => {
 };
 
 /* ======================================================================= */
-/*                                scene 7 · 21, NOT 18                       */
+/*                                scene 8 · 21, NOT 18                       */
 /* ======================================================================= */
 /* the vertices in layer order for the heatmap */
 SCENES.gram = S => {
@@ -645,7 +830,7 @@ SCENES.gram = S => {
 };
 
 /* ======================================================================= */
-/*                                 scene 8 · LEDGER                          */
+/*                                 scene 9 · LEDGER                          */
 /* ======================================================================= */
 SCENES.close = S => {
   badgeQ(S, [[0, null, 'lean']]);
