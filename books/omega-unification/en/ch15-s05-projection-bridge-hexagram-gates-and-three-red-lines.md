@@ -214,6 +214,20 @@ Equality permits two different endpoints for infinitely many denominators. Choos
 **Exact `8 + 24 + 32 = 64` Mod-4 Divisibility Split of the 64 Bilateral Hexagram Rotor Gates (`hexagram-mod4-gates-and-red-lines`).** Inside the rotation-vector ball, the central cyan bead marks the identity landing `1 · κ = 1` (`8` pure $d_H = 0$ gates), the six violet axial poles mark `i, j, k · κ = 0` (`24` double-flip $d_H = 2$ solid violet `PASS` arrows, with the default still showing `Qian · Zhen` at `(0, 0, 0, 1) ∈ ℤ⁴`), and the inner magenta cube and shell mark `(±½, ±½, ±½, ±½) · κ = 1/4` (where dragging the amber current-gate handle or bottom rail across the `32` odd-flip gates switches to dashed magenta `BLOCKED` arrows and rings; anchored by [@thm-ou-ch15-omega-axiom-free-anchors] and [@thm-ou-ch15-rh-bridge-robin-wilson-anchors]).
 :::
 
+**Recovering six prime exponents after the mod-$4$ filter.** `ARGUED` Using the same sign encoding on the left and right, assign their six bits in order to $P=\{2,3,5,7,11,13\}$. The parity of the six bits equals that of $d_H$. On the identity seed the mod-$4$ filter therefore retains the 32 even addresses, while the 32 odd addresses give half-integral outputs. Write an address as the set $S\subseteq P$ of primes whose bits are one and put $d_S=\prod_{p\in S}p$. For an unknown positive integer $n$, read $\sigma(nd_S)/(nd_S)$ on the chosen parity class. The logarithmic report has an arbitrary common offset and a separate error of magnitude at most $\varepsilon$ at each address.
+
+Set $e_p=\operatorname{ord}_p(n)$ and $F_p(e)=\sum_{k=0}^e p^{-k}$. By multiplicativity of the divisor sum, the reading at address $S$ divided by the reading at the empty address is $\prod_{p\in S}r_p(e_p)$, where $r_p(e)=F_p(e+1)/F_p(e)=1+(p-1)/[p(p^{e+1}-1)]$. Thus for two candidates $n,n'$, the difference of their ideal log readings is a constant plus $\sum_{p\in S}s_p$, with $s_p=\log(r_p(e_p)/r_p(e'_p))$. Write $L=\sum_p|s_p|$, $a=\min_p|s_p|$, and let $j$ be the number of positive terms. On addresses with $|S|\equiv b\pmod 2$, the range of the differences is
+
+$$
+W_b=\begin{cases}L,& b\equiv j\pmod 2,\\ L-2a,& b\not\equiv j\pmod 2.\end{cases}
+$$
+
+Taking all positive terms gives a maximum, and its complement gives a minimum. With six bits, an address and its complement have the same parity. If the maximizing address lies outside the chosen class, every flip into that class costs at least $a$, and flipping one bit of smallest absolute weight costs exactly $a$. Taking the complement gives the minimum in the same class, so the range shrinks by $2a$. A zero weight allows a parity flip with the full range available in both classes.
+
+Guaranteed discrimination is equivalent to $4\varepsilon<W_b$. A common report requires the adjusted readings to differ by at most $2\varepsilon$ in each coordinate, so their range is at most $4\varepsilon$. Conversely, if $W_b\le4\varepsilon$, the difference of the two common offsets can center the largest and smallest differences around zero. Every adjusted difference then has magnitude at most $2\varepsilon$. Taking the midpoint at each address gives a report compatible with both candidates.
+
+When all six exponents lie in $0,\ldots,E$ with $E\ge1$, put $g=\min_{p\in P,\,0\le k<E}\log(r_p(k)/r_p(k+1))>0$. Since $r_p$ is strictly decreasing, each nonzero $|s_p|$ is at least $g$. For distinct exponent vectors that share a coordinate, $W_b=L\ge g$. If all six coordinates differ, $W_b\ge L-2a\ge4a\ge4g$. Changing only the adjacent exponents that attain $g$ gives $W_b=g$ in both classes, with a common report at $4\varepsilon=g$. Either set of 32 addresses therefore preserves the sharp uniform recovery threshold $4\varepsilon<g$ of the full set of 64. [Written derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7306708557)
+
 ---
 
 ## 15.5.4 Epistemic Balance Sheet, the Six-Prime Robin Certificate Interface, and Three Unclosed Red Lines {#sec-ou-ch15-5-4}
