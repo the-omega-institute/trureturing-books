@@ -275,6 +275,30 @@ $$
 
 The bracket lies between zero and $2n^{-1/2}$, giving a tail at integer $X\ge2$ of at most $4(\log X+2)/\sqrt X$. For any given $b>0$, $M=\lfloor b/(2\pi)\rfloor$ suffices. Within this power-subtraction method, removing one fewer term whenever $M\ge1$ leaves a kernel asymptotic to a nonzero constant times $n^{-p}$ with $p\le1$. The prime number theorem then implies that the remaining sum with weights $\Lambda(n)$ fails to converge absolutely. The gain thus determines which prime smoothing formula applies.
 
+<a id="ou-native-bridge-trace-spectrum-recovery"></a>
+
+**Which zero data survive in the full gain curve of the area trace?** Let $Z_b$ be the [bridge area trace over the zero spectrum](#ou-native-bridge-weil-prime-trace), counting both signs with multiplicity. For every required gain $kb$, the [all-gain prime formula](#ou-native-bridge-weil-critical-band) uses $M=\lfloor kb/(2\pi)\rfloor$ Euler terms and its convergent remainder. For $b>0$ set $H(b)=Z_b/(4b)$ and $G(b)=\sum_{\gamma>0}\gamma e^{-b\gamma}$. Expanding $1/\sinh(b\gamma)$ in odd exponential multiples gives
+
+$$
+H(b)=\sum_{k\ge1,\ k\ {\rm odd}}G(kb),\qquad
+G(b)=\sum_{k\ge1,\ k\ {\rm odd}}\mu(k)H(kb).
+$$
+
+`ARGUED` The terms on the right of the first identity are positive. The second uses the ordinary arithmetic Möbius function $\mu$ and the identity $\sum_{d\mid n}\mu(d)=\mathbf1_{n=1}$ for each odd index. Absolute convergence follows from the first positive ordinate $\gamma_1>0$ and exponential decay. More explicitly, given $0<a\le\gamma_1$ and $b\ge b_0>0$, we have $H(kb)\le H(b_0)e^{-a(kb-b_0)}$. Keeping only $k=1,3,\ldots,2J-1$ gives an absolute truncation error of at most
+
+$$
+H(b_0)\frac{\exp[-a((2J+1)b-b_0)]}{1-e^{-2ab}}.
+$$
+
+With $G$ recovered from the exact trace at all gains, the first positive height and its multiplicity $m_1$ are given by
+
+$$
+\gamma_1=-\lim_{b\to\infty}\frac{\log G(b)}b,\qquad
+m_1=\lim_{b\to\infty}\frac{e^{b\gamma_1}G(b)}{\gamma_1}.
+$$
+
+After multiplication by $e^{b\gamma_1}$, the first group contributes exactly $m_1\gamma_1$, and a summable exponential bound lets the higher contributions tend to zero. Subtracting $m_1\gamma_1e^{-b\gamma_1}$ allows the same two limits to recover the next distinct height and multiplicity in turn. At finite $b$, the ratio $G(2b)/G(b)$ is a positive weighted average of $e^{-b\gamma}$, so $-\log(G(2b)/G(b))/b$ is an upper bound for $\gamma_1$. Successive exact recovery uses the full gain function. Comparisons of finitely precise truncated curves require the measurement and truncation errors.
+
 How much freedom remains when orthogonal composition is accurate only to a fixed tolerance? Put $x=-\log\cos a$ and write the reading as $f(x)$, with $f(0)=0$ and $f\ge0$. Suppose $|f(x+y)-f(x)-f(y)|\le\varepsilon$ for every $x,y\ge0$. Then a unique $K\ge0$ satisfies $|f(x)-Kx|\le\varepsilon$ everywhere. The successive differences of $2^{-n}f(2^nx)$ are bounded by $\varepsilon/2^{n+1}$. The limit is additive and nonnegative, so it is linear. The example $f(x)=Kx+\varepsilon(1-e^{-x})$ attains the error bound in the limit. [Hyers's stability argument](https://doi.org/10.1073/pnas.27.4.222)
 
 A bounded calibration range has a different sharp constant. If the same defect bound is known only for $x+y\le L$, with $L>0$, then $|f(x)-xf(L)/L|\le2\varepsilon$ on $[0,L]$. Extend by assigning $nf(L)+f(r)$ to $nL+r$ for $0\le r<L$. Addition across a multiple of $L$ uses the original estimate twice, by splitting one remainder at the distance to $L$. The extended nonnegative function therefore has defect at most $2\varepsilon$ and its limiting slope is $f(L)/L$. For $L=\varepsilon=1$ take $f(x)=2\lceil Mx\rceil-1$ for $x>0$, with $f(0)=0$ and positive integer $M$. Its defect is at most one. Just above $1-1/M$, its deviation from the endpoint calibration approaches two as $M$ increases. If the slope can be fitted from the whole band, the sharp uniform error is $\varepsilon$. All these results assume a uniform defect bound over the indicated continuum of leg pairs. [Finite-band fitting](#ou-clock-free-finite-calibration)
