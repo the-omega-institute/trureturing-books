@@ -987,19 +987,7 @@ $$
 
 ## 同一原生钟时的精确等权求积 {#ou-s3-native-equal-weight-existence}
 
-`ARGUED` 对未圆滑的有理闭路对和固定的代数圆滑闭路对，令 $B=2L$，其中 $L\ge1$。已有正有理权求积在单一前缀深度 $n=O(\log(L+1))$ 精确积分 $V_B$。有理闭路在 $\mathbb Q$ 上直接构造。固定圆滑闭路的构造使用全实八次数域的八个嵌入，并以三次 Galois 卷积取得有理权重。以下 $n$ 均指构造完成后的前缀深度。设 $K$ 为相应数域，取固定正整数 $D$，使两旋转矩阵乘 $D$ 后的矩阵元都是代数整数。
-
-取包含常数 $1$ 的旋转矩阵元单项式基。在 $K$ 的固定整基中展开非常数单项式的取值，将矩条件写成有理线性方程，并保留全为一的归一化行。沿有理仿射依赖移动权重，每次去掉一个权重降至零的节点，直至支撑仿射独立。其节点数满足 $s\le 1+k(d_B-1)$，其中 $k=[K:\mathbb Q]$，而 $d_B=\dim V_B$。因此 $s=O(L^3)$。选出含归一化行的 $s$ 个独立行。对其中次数为 $b_i\ge1$ 的非常数行乘以 $D^{nb_i}$，得到整数矩阵 $A$。每个原生字在所有嵌入下都是旋转，故该行的整数坐标绝对值至多为 $C_K D^{nb_i}$，其中 $C_K$ 只取决于固定整基和嵌入矩阵。
-
-次数至多 $j\ge1$ 的整数系数矩阵元多项式的 Haar 矩公分母为 $H_j=\operatorname{lcm}(1,\ldots,j+1)/2$。令 $H_B^{(D)}=\prod_{p\nmid D}p^{v_p(H_B)}$。有理 Haar 矩在整基中的坐标等于该有理数乘以 $1$ 的整数坐标。由于 $v_p(H_{b_i})\le\lfloor\log_p(b_i+1)\rfloor\le b_i$，对每个 $p\mid D$，当 $n\ge1$ 时，因子 $D^{nb_i}$ 已清去这一部分的分母。其余素数的分母整除 $H_B^{(D)}$，归一化行的右端为 $1$。由 Cramer 法则，取 $N=H_B^{(D)}|\det A|$，每个正权重乘 $N$ 都是正整数。按这些整数重复各节点，恰得 $N$ 项。Hadamard 不等式给出
-
-$$
-N\le H_B^{(D)}s^{s/2}C_K^{s-1}D^{n\sum_{i=1}^{s-1}b_i}.
-$$
-
-由此，两种闭路都能在同一钟时以 $\log N=O(L^4\log(L+1))$ 的等权表精确积分 $V_{2L}$。局部化的公分母 $H_{2L}^{(D)}$ 必须整除 $N$。对这两个指定模型，整值二项式给出更高的渐近下界，有理闭路为 $2L\log L-O(L)$，固定圆角闭路为 $\tfrac{1}{4} L\log L-O_{K,D}(L)$。这里数的是含重复项的前缀总数。[同一份前缀表的分母检验](#ou-s3-native-padic-binomial)
-
-等权表中的每条完整路线都可用零点纵坐标选出。设 $w$ 是表中长度为 $n$ 的前缀。在两对闭路各自的同钟构造中，$wgg,wgh,whg$ 共用此前缀，完整字长均为 $d=n+2$。对任一这样的二元词，$\log T\ge C2^{n+2}$ 即足以在高度 $T$ 内选到代表纵坐标。用整词总变差控制单词质量给出的充分门槛是 $\log T\ge C_0 4^{n+2}$。改进来自首个素数的二元选择，闭路的等时性仍由各自的几何构造给出。[单条门词的零点高度门槛](#ou-s3-native-single-word-zero-height) · [圆角闭路的正有理权求积](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-positive-rational-cubature)
+`ARGUED` 有理闭路对与固定圆角闭路对都可用含重复项的前缀表，在同一钟时精确积分 $V_{2L}$。表长 $N$ 满足 $\log N=O(L^4\log(L+1))$。 [同钟有理权重如何化为等权前缀表](appendix-a-native-gate-calibration-and-clocks.md#ou-s3-native-equal-weight-existence-derivation)
 
 ## 单条门词的零点高度门槛 {#ou-s3-native-single-word-zero-height}
 

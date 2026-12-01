@@ -986,18 +986,11 @@ See [Boundary registration and native stationary observations](appendix-a-actual
 
 See [Geometric reflection and native path pairings](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection).
 
-## The actual boundary transport of a short orthogonal pair {#ou-actual-body-holonomy}
+## Normal transport on the actual boundary
 
-See [The actual boundary transport of a short orthogonal pair](appendix-a-actual-body-transport.md#ou-actual-body-holonomy).
+For a direct and a folded path with the same starting point, compare boundary transport, its rotor representation, the clock reading, and the Gram deficit.
 
-## Bilateral rational rotors for the actual normal connection {#ou-body-normal-bilateral-rotor}
-
-See [Bilateral rational rotors for the actual normal connection](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor).
-
-## Exact right-join normal clocks on actual arc paths {#ou-body-normal-right-join}
-
-See [Exact right-join normal clocks on actual arc paths](appendix-a-actual-body-transport.md#ou-body-normal-right-join).
-
-## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
-
-See [The Gram determinant measures direct and folded tangent transport](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit).
+- <a id="ou-actual-body-holonomy"></a>[The actual boundary transport of a short orthogonal pair](appendix-a-actual-body-transport.md#ou-actual-body-holonomy)
+- <a id="ou-body-normal-bilateral-rotor"></a>[Bilateral rational rotors for the actual normal connection](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor)
+- <a id="ou-body-normal-right-join"></a>[Exact right-join normal clocks on actual arc paths](appendix-a-actual-body-transport.md#ou-body-normal-right-join)
+- <a id="ou-s3-transport-gram-deficit"></a>[The Gram determinant measures direct and folded tangent transport](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)

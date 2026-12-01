@@ -985,18 +985,11 @@ $$
 
 见[几何反射与原生路径配对](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection)。
 
-## 短正交双路的实际边界输运 {#ou-actual-body-holonomy}
+## 实际边界上的法线输运
 
-见[短正交双路的实际边界输运](appendix-a-actual-body-transport.md#ou-actual-body-holonomy)。
+同一起点出发的直达与折行路径，可以依次比较边界输运、旋子表示、时钟和 Gram 亏损。
 
-## 实际法线联络的双侧有理旋子 {#ou-body-normal-bilateral-rotor}
-
-见[实际法线联络的双侧有理旋子](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor)。
-
-## 实际圆弧路径上的精确法线正交接合时钟 {#ou-body-normal-right-join}
-
-见[实际圆弧路径上的精确法线正交接合时钟](appendix-a-actual-body-transport.md#ou-body-normal-right-join)。
-
-## Gram 行列式度量直达与折行切标架输运之差 {#ou-s3-transport-gram-deficit}
-
-见[Gram 行列式度量直达与折行切标架输运之差](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)。
+- <a id="ou-actual-body-holonomy"></a>[短正交双路的实际边界输运](appendix-a-actual-body-transport.md#ou-actual-body-holonomy)
+- <a id="ou-body-normal-bilateral-rotor"></a>[实际法线联络的双侧有理旋子](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor)
+- <a id="ou-body-normal-right-join"></a>[实际圆弧路径上的精确法线正交接合时钟](appendix-a-actual-body-transport.md#ou-body-normal-right-join)
+- <a id="ou-s3-transport-gram-deficit"></a>[Gram 行列式度量直达与折行切标架输运之差](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)

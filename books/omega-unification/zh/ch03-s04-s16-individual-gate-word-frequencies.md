@@ -221,7 +221,7 @@ $$
 | 知道该次实际目录，拍数须适用于每份允许目录 | 9 | 7 | 8 | 7 |
 | 只知道印刷值与高度带 | 12 | 12 | 12 | 12 |
 
-用有理区间定位前十二拍余弦的全部变号点，把每段允许高度的门字乘到第十二拍并记下标签，再查同一读数前缀下是否有不同标签。知道实际目录时，两个不同标签的候选必须来自该目录中不同的数据行。逐行独立选定高度使不同行的盒内候选能在同一份允许目录中同时实现。只知道高度带时，zeros4 第 2956 个数据行（从 1 起算）的印刷高度减去或加上 $10^{-6}$，前十一拍的带符号四元数逐拍相同，标签却分别为 $>12$ 和 $12$。它们是同一行在两份可能目录中的两种解释。读完十二拍就能逐拍分开整态和半整态，得到标签。[zeros4 原表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros4)、[zeros5 原表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros5)、[精确枚举与最短性见证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7297401093)
+用有理区间定位前十二拍余弦的全部变号点，把每段允许高度的门字乘到第十二拍并记下标签，再查同一读数前缀下是否有不同标签。知道实际目录时，两个不同标签的候选必须来自该目录中不同的数据行。逐行独立选定高度使不同行的盒内候选能在同一份允许目录中同时实现。只知道高度带时，取 zeros4 第 2956 个数据行和 zeros5 第 1587 个数据行（从 1 起算）。对每一行，将印刷高度减去或加上 $10^{-6}$，前十一拍的带符号四元数逐拍相同，标签却分别为 $>12$ 和 $12$。每对高度都是同一行在两份可能目录中的两种解释。读完十二拍就能逐拍分开整态和半整态，得到标签。[zeros4 原表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros4)、[zeros5 原表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros5)、[精确枚举与最短性见证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7297401093)
 
 `ARGUED` 由经典临界线定理 [@thm-ou-ch03-imported-rh]，取 $0<\gamma\le T$ 的正零点纵坐标，按解析重数编号，记总索引数为 $N(T)$。当 $N(T)\ge2$ 时，从所有索引互异的有序对中等权抽取一对。对任意固定 $1\le m\le d$，记 $F$ 为前 $m$ 拍报告相容且 $d$ 拍首返标签不同的极限频率。沿用以上两种探针和误差半径，得到
 
