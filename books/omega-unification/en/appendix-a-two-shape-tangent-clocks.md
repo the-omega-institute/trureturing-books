@@ -369,6 +369,18 @@ Since $|\phi|<\pi/4$, one calibrated probability gives $\phi=\pi/4-\arccos(2P_{\
 
 For a separate finite phase model take $U=e^{2\pi i j/N}$, $N\ge3$, and allow integer repetitions of the calibrated octant, so $\alpha=k\pi/4$. Distinct labels $j,l$ collide exactly when $j+l+kN/4$ is an integer multiple of $N$. Such a pair exists precisely when $4\mid kN$, since the involution $j\mapsto-kN/4-j$ fixes at most two labels. Thus one setting suffices if $4\nmid N$. For $4\mid N$ each single setting has an ambiguity, and the two settings $0,\pi/2$ read the real and negative imaginary parts of $U$. For $N=1$ the phase is known in advance. For $N=2$ a single setting suffices, with a collision only for $k\equiv2\pmod4$. These counts assume the given finite phase alphabet and count distinct population-probability settings within the calibration family. The acute triangle supplies its own restricted phase interval.
 
+<a id="ou-native-bargmann-noisy-port"></a>
+
+**When do two spatial slices have distinguishable port probabilities?** `MODEL` At each slice keep the [folded-arm phase convention](#ou-native-bargmann-ported-octant) and write the population probability as $P_\alpha(\phi)=(1+V\cos(\alpha+e-\phi))/2$. The local visibility satisfies $v\le V\le1$, with $v>0$, and the phase reference error in radians satisfies $|e|\le\epsilon<\pi/4$. If two mirror runs at phases $\pm\phi$, $0<\phi<\pi/4$, share the same calibration, the $\alpha=\pi/4$ probabilities differ by $V\sin(\pi/4+e)\sin\phi$. Their exact worst-case gap is $v\sin(\pi/4-\epsilon)\sin\phi$.
+
+`ARGUED` When the calibrations can drift independently between slices, a single probability may agree even with exact phase calibration. In the example $q=12/25$, the two centered scores $2P_{\pi/4}-1$ lie in $[7v,7]/\sqrt{74}$ and $[5v,5]/\sqrt{74}$ at $\epsilon=0$. Their probability intervals are disjoint exactly when $v>5/7$. At equality, visibility $5/7$ on the positive orientation gives the same probability as visibility one on its mirror.
+
+Use two one-arm settings $0,\pi/2$, the second obtained by two calibrated octant circuits. At each slice the settings share $V,e$ and have calibrated relative phase $\pi/2$. Allow $V,e$ to vary independently between slices. The centered probability vector $(P_0-1/2,P_{\pi/2}-1/2)$ is $(V/2)(\cos(\phi-e),\sin(\phi-e))$. If $d\in[0,\pi]$ is the shorter circular distance between the candidate phases, the exact distance between their sets of possible probability vectors is
+$$
+D=v\sin\!\left(\frac{(d-2\epsilon)_+}{2}\right),\qquad t_+=\max(t,0).
+$$
+Each set is an annular sector centered at the origin. The closest allowed directions differ by $\Delta=(d-2\epsilon)_+$. At radii $r,s\ge v/2$, the squared distance equals $(r-s)^2+4rs\sin^2(\Delta/2)$ for that angle, with minimum at $r=s=v/2$. If the sectors overlap in angle, choosing the same direction and radius gives identical records. With an additional Euclidean error radius $\tau$ on each probability vector, their possible reported records are disjoint exactly when $D>2\tau$. This compares phase values in locally registered frames. Errors from finite trial counts enter through a confidence radius for the estimated probabilities.
+
 <a id="ou-native-area-splice-observation"></a>
 
 **How can route equivalence be made compatible with subsequent path composition?** For a piecewise smooth planar path starting at the origin, record the displacement $a$ and its signed area relative to its chord, $A=\frac12\int x\wedge dx$, where $x\wedge y=x_1y_2-x_2y_1$. Measure the next segment in coordinates based at its own start, then translate it to the joint. Direct integration gives the composition law
