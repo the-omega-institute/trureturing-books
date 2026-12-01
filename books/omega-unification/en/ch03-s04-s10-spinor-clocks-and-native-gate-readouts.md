@@ -390,3 +390,16 @@ The factor $5$ is attained. For sufficiently small $t>0$, take $A_j=t,B_j=-t$ at
 Keeping all four registrations lowers the sharp factor to $2$, including when the two parity masses differ. Exchange the laws so $T\ge0$. Each report TV equals $T$ plus the distances of $A_j$ and $-B_j$ from $[0,T]$. Group the eight entries by sign and use the distance budget $\delta-T$ in each row to obtain $\operatorname{TV}(\mu,\mu')\le2\delta$. With $T=0$, $A=(t,t,-t,-t)$, and $B=0$, every report has TV $t$ and the address TV is $2t$. [Sign decomposition and the sharp four-registration bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310843240)
 
 Squaring gives the probabilities $(a_j,M-a_j,1-M)$ for $1,0,1/4$. Even with all four registrations, the odd classes containing the one-line and three-line changes contribute a single total. Redistributing mass within those classes leaves every squared readout unchanged. The recovery concerns the law modulo $16$. With the smoothed prime-power preparation, reducing addresses modulo $128$ to these eight classes gives that law. [Inversion, sharp factors, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310764063)
+
+### How can three settings use four registrations? {#spinor-ou-mixed-residue-settings}
+
+For setting $i=1,2,3$, use the common baseline registration $0$ with probability $a$, and registration $i$ with probability $1-a$. The choice is independent of the address. Each record consists of setting $i$ and the signed scalar. The internal registration choice is unrecorded. Exchange the candidate laws so $T\ge0$. Put $e_j=A_j$ and $f_j=-B_j$, so both columns sum to $T$. The two report entries are $y_i=ae_0+(1-a)e_i$ and $z_i=af_0+(1-a)f_i$. Each report TV is $T$ plus the distances of $y_i,z_i$ from $[0,T]$. Invert the first column from its three $y_i$
+
+$$
+e_0=\frac{\sum_i y_i-(1-a)T}{4a-1},
+\qquad e_i=\frac{y_i-ae_0}{1-a}.
+$$
+
+The second column has the same inverse. The choices $a=1/4$ and $a=1$ allow nonzero invisible redistributions. With $a=1/2$, clip $y_i,z_i$ to $[0,T]$. Invert the clipped part with parity difference $T$ and the residual part with parity difference $0$. The worst clipped part occurs at vertices of the two $[0,T]^3$ cubes and has TV at most $4T$. The two residuals in each row have absolute values summing to at most $\delta-T$. Checking the vertices of the three diamonds bounds the residual TV by $4(\delta-T)$, so the address TV is at most $4\delta$. Taking $T=t$ and all three $y_i=z_i=t$ gives the same inverse column $(5t,-t,-t,-t)/2$ twice and attains factor $4$.
+
+The weight $a=1/2$ is uniquely optimal within this family of mixtures with a common baseline. Normalize the maximum report TV to $1$ and take $T=1$. For invertible $a<1/2$, set all $y_i=z_i=1$. The inverse gives address TV greater than $4$. For $1/2<a<1$, take both columns to be $(1,1,0)$ to get the same strict lower bound. With arbitrary parity masses, equal mixing lowers the sharp factor from $5$ for three pure registrations to $4$ for three mixed settings. For laws of equal parity mass, the respective sharp factors are $3$ and $4$. [Mixture inversion, optimal weight, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7311075311)
