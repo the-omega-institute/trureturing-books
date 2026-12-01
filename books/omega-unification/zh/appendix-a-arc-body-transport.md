@@ -274,7 +274,7 @@ $$
 
 选取与全部 $d_i$ 互素的四个不同保护素数 $p,q,r,s$。偶数 $i<L$ 取 $c_i=p^i q^{L-i}$，奇数 $i<L$ 取 $c_i=r^i s^{L-i}$，并令 $c_L=1$。以 $Q=c_0x_0$ 为初态，规则为 $Q\mapsto c_{i+1}B_i Q/(c_i d_i)$。给整数分子乘正标量标签后仍是双侧分子。指定规则把 $c_i x_i$ 精确送到 $c_{i+1}x_{i+1}$。
 
-对每个保护素数，$x_i$ 各坐标的最低赋值始终为零。初值由本原性得到，且 $B_i$ 在该素数模下可逆、$d_i$ 为单位，所以这一性质保持。规则 $j$ 的输出标签 $c_{j+1}$ 与 $c_j$ 的支持无交集。在状态 $c_i x_i$，规则通过整除须有 $c_j\mid c_i$。各非终止标签的指数和均为 $L$，两族标签支持不交，故只能是 $j=i$。到达 $c_L=1$ 后全部保护条件失效，精确执行指定门字后停机。对带有理扩展的原生门，除数可取 $4,25$，四个保护素数可固定选取。新增径向比例与单个保护标签占 $O(L)$ 位，直接规则表共占 $O(L^2)$ 位。[Omega Math 的有序整除语义](../../omega-math/zh/ch16-omega-fractran-and-nonabelian-stack.md#def-om-ch16-omega-fractran-machine)
+对每个保护素数，$x_i$ 各坐标的最低赋值始终为零。初值由本原性得到，且 $B_i$ 在该素数模下可逆、$d_i$ 为单位，所以这一性质保持。规则 $j$ 的输出标签 $c_{j+1}$ 与 $c_j$ 的支持无交集。在状态 $c_i x_i$，规则通过整除须有 $c_j\mid c_i$。各非终止标签的指数和均为 $L$，两族标签支持不交，故只能是 $j=i$。到达 $c_L=1$ 后全部保护条件失效，精确执行指定门字后停机。对带有理扩展的原生门，除数可取 $4,25$，四个保护素数可固定选取。新增径向比例与单个保护标签占 $O(L)$ 位，直接规则表共占 $O(L^2)$ 位。[Omega Math 的有序整除语义](https://github.com/the-omega-institute/trureturing-books/blob/31ca62e13aefed1802c1fb0e38df5f2dd981b10d/books/omega-math/zh/ch16-omega-fractran-and-nonabelian-stack.md?plain=1#L116-L124)
 
 ### 截面曲率与径向钟的四阶误差 {#ou-body-radial-clock-curvature}
 
