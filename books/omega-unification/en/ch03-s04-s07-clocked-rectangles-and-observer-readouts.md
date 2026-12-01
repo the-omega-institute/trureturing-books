@@ -472,6 +472,24 @@ At each candidate $\ell$ the direct and broken transports have rotation-angle di
 
 Set $M=\lfloor(L+1+u)/3\rfloor$ and let $W_M$ be the minimum of $2\arcsin|\sin(3mc)|$ over $1\le m\le M$, with $W_0=+\infty$. If $2\epsilon+K_{\rm rot}u<W_M$, the candidate above must have $m=0$, giving $\min(|\lambda|,|\lambda-1|)\le u$. Integer arithmetic suffices to rank this finite set. For $k\ge1$ write $\sin(kc)=\sqrt{15}\,S_k/2^{k+1}$. Sine addition gives $S_1=S_2=1$ and $S_{k+1}=S_k-4S_{k-1}$ for $k\ge2$. Every $S_k$ is odd, so every candidate angle in the minimum is positive and the squared sines are exact rationals. For example, with $L=100$ and $\epsilon=10^{-3}$ radians, $M=33$. The minimum occurs at $m=27$, with $W_{33}>0.0934$ radians and $2\epsilon+K_{\rm rot}u<0.0124$ radians. A common reading therefore places $\lambda$ within $0.00151$ of one of the flat parameters.
 
+### How many equal arcs can distinguish connections from the total turn alone? {#clock-ou-five-native-torsion-trace}
+
+`ARGUED` For parallel transport around a closed path on the unit round $S^3$, recording the principal angle is equivalent to recording the trace of the frame rotation. Every loop of at most four equal short geodesic arcs gives the same trace for complementary parameters $\lambda$ and $1-\lambda$. Indeed $\nabla^\lambda_XY=\nabla^{1/2}_XY+(2\lambda-1)X\times Y$, where the metric and orientation define the cross product. An orientation-reversing round isometry interchanges the two connections. The vertices of a geodesic triangle lie in a three-dimensional linear subspace through the origin. Reflection in that subspace fixes the three short arcs pointwise, conjugating their transports. For an equilateral quadrilateral write the vertices in cyclic order as $v_0,v_1,v_2,v_3$. If $v_1\ne v_3$, reflection with normal $v_1-v_3$ fixes $v_0,v_2$ and exchanges $v_1,v_3$, since consecutive vertices have equal inner products. It reverses the loop, and an inverse rotation has the same trace. If $v_1=v_3$, retraced arcs cancel in pairs. A two-leg loop also retraces its arc. All short arcs here are unique minimizing geodesics.
+
+Five equal arcs suffice for every complementary pair with $0<\lambda<1$, $\lambda\ne1/2$. In the bilateral rotor convention of *Quantum Geometry* §38.18, execute gate addresses $(2,2,5,5,66)$ from $1$. In coordinates $(1,i,j,k)$ the successive vertices, multiplied by two, are
+$$
+(2,0,0,0),\ (1,1,-1,1),\ (1,-1,-1,1),\
+(0,-2,0,0),\ (1,-1,-1,-1),\ (2,0,0,0).
+$$
+Consecutive unit vertices have inner product $1/2$, so each leg has length $\pi/3$ and the total logarithmic time is $5K\log2$. Put $t=\tan(\lambda\pi/3)/\sqrt3$. Write $\bar v_r v_{r+1}=(1+w_r)/2$, where the three coordinates of the imaginary quaternion $w_r$ are all $\pm1$. To compose the frame transports in path order, the last leg contributes the leftmost factor. The real part of $(1-tw_4)\cdots(1-tw_0)$ is $P(t)=1-2t^2+20t^3+t^4+12t^5$. Each factor has norm $\sqrt{1+3t^2}$, giving frame-rotation trace $4P(t)^2/(1+3t^2)^5-1$. [Definition of the bilateral rotors and gate addresses](https://github.com/the-omega-institute/trureturing-books/blob/3e45b3cc242f0f2c425424298b18f21aeb958d8f/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+The complementary parameter gives $t'=(1-t)/(1+3t)$. Set $Q=(1+3t)^5P(t')$. Since $1+3t'^2=4(1+3t^2)/(1+3t)^2$, the traces match exactly when $(32P-Q)(32P+Q)=0$. Expansion gives
+$$
+32P-Q=128t^2(3t-1)(t-1)^2,\qquad
+32P+Q=64(1+t)^3(6t^2-3t+1).
+$$
+The only solution in $0<t<1$ is $t=1/3$, corresponding to $\lambda=1/2$. For example, the total angles for $\lambda=1/4$ and $3/4$ are about $1.05431$ and $0.92444$ radians. The word closes at the chosen signed initial state, and the reading requires only the total rotation angle.
+
 ## 3.4.1.1.7.5 When does linearization amplify an error? {#clock-ou-native-word-error-transport}
 
 `ARGUED` On two inputs to the same native word, multiplication by the left and right unit rotors preserves the real inner product exactly. Both spherical distance and projective distance after sign identification are therefore preserved. If a new error enters each diagonal instruction in the preceding experiment, the outcome depends on correlations. Let $G_j$ be the intended spatial rotation and execute $\exp(\epsilon[Z_j]_\times)G_j$, where $[z]_\times v=z\times v$. Write $P=G_m\cdots G_1$ for the intended product and $\widehat P$ for the realized product. For fixed word length and bounded perturbations, transport each error direction to the terminal frame by the rest of the program to obtain
