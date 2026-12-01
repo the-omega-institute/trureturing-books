@@ -156,6 +156,24 @@ Bisect the longest interval in the $c,s$ box for the aligned case and in the $c,
 
 For the lower witness take $c=8063/5000$, $b=98583/100000$, and $\tan(\theta/2)=201/1000$ with aligned signs. The replay verifies $M>U$ and $\sqrt{M^2+U^2}<T<M+U$ with outward bounds. Its coefficient exceeds $0.02032502$. Run `python3 books/omega-unification/replay/intrinsic-waist-design.py` from the repository root to reproduce the bounds.
 
+### The unique maximizing waist shape {#ou-body-intrinsic-waist-maximizing-shape}
+
+`ARGUED` Up to the reflections, exchange and scale used above, the unique maximizing limiting shape has aligned meridian signs and saturates $T=M+U$. Its normalized parameters satisfy
+$$
+\begin{aligned}
+1.612565231464&<c_*<1.612565231467,\\
+0.386359355248&<s_*<0.386359355251,\\
+0.98579857042&<b_*<0.98579857045 .
+\end{aligned}
+$$
+The optimal coefficient lies in $(0.02032509493820270,0.02032509493820285)$.
+
+To localize the optimum, rerun the upper-bound search against the strict feasible lower bound $0.02032502$. In the aligned search keep the rectangle $[1.605,1.620]\times[0.380,0.394]$ in $(c,s)$. The replay excludes every aligned cell outside it and every opposite-sign cell. Inside the rectangle, the length cap $b_{\max}(c,s)$ lies strictly between $1/2$ and $\min(2,\sqrt{(1+c^2)/2})$. Hence the coefficient is still strictly increasing in $b$ when it reaches the cap. Write $F(c,s)$ for the coefficient evaluated there.
+
+Outward interval differentiation on a $24\times24$ subdivision bounds the negative Hessian of $F$ below by $0.0056 I$. The replay takes the rational center $q=(1.612565231465483,0.386359355249521)$ and radius $r=2\times10^{-12}$. The ball lies inside the rectangle, and $2\|\nabla F(q)\|<0.0056r$. Strong concavity then gives $F(q+v)<F(q)$ for $\|v\|=r$, so the ball contains an interior stationary point. Strict concavity makes it the unique maximizer on the whole rectangle. The same curvature bound places it within $\|\nabla F(q)\|/0.0056$ of $q$ and bounds the increase in coefficient by $\|\nabla F(q)\|^2/(2\cdot0.0056)$.
+
+At the cap, $M,U>0$ and $\sqrt{M^2+U^2}<M+U$. With all other parameters held fixed, a sufficiently small reduction of $b_*$ gives $\sqrt{M^2+U^2}<T<M+U$. The resulting strict designs lift to intrinsic equal-time geodesic comparisons and their coefficients approach the boundary value. Thus the stationary point gives the supremum for the intrinsic families as well as the unique maximizing shape of the closed limiting problem.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.
