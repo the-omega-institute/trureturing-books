@@ -667,6 +667,21 @@ For $d>0$ every finite positive width gives a ratio below one, even when the two
 
 `CERT` At $t=1/2$ with $M=L=\hbar=K=1$, $d^2=8/25$ and $\chi=8/[25\log(5/3)]$. At the matched width the intensity ratio lies between $0.53449$ and $0.53450$. This can also be checked by direct complex integration on $|Y|\le |c|+20\sigma$ for each of $c=0,d$. After removing the common kernel prefactor, the absolute tail is bounded by $2\sigma e^{-200}/20$.
 
+<a id="ou-native-paired-phase-cut"></a>
+
+**Can endpoint intensity locate a phase mask calibrated with the same conjugate zero pair?** `MODEL` Use the point endpoints, transverse coordinate $Y$, aperture centers $c=0,d$ and propagation scale $a=\hbar T/(4M)$ of the [equal-time cut](#ou-native-fresnel-midcut). For the positive ordinate $\gamma$ of a conjugate pair, a dimensionless gain $g$ sets the phase gradient $k=g\gamma/L$ in inverse length units. The classical RH result used by the book fixes the real part at $1/2$. The ordinate and the gain are separate inputs. [Verification of classical RH](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) At the cut, the mixed protocol applies $e^{ikY}$ or $e^{-ikY}$ with equal probability on each run and averages the intensities. The coherent protocol uses the real amplitude transmission $\cos(kY)$ and then measures the intensity. At the same cut plane each mask commutes with the Gaussian aperture because both act by multiplication.
+
+`ARGUED` For each protocol measure the intensities $I_d,I_0$ at the two aperture centers and divide their ratio by its value with the mask off, $D=(I_d/I_0)/(I_d^{\rm off}/I_0^{\rm off})$. With the mask at the point endpoint $Y=0$ after propagation, every transmission factor is one, so $D_{\rm end}=1$. With the mask at the cut, let $\sigma$ be the width parameter of the Gaussian amplitude transmission and write $v=\sigma^2/a$ and $z=|dk|$. Completing the phase to $(Y+ak)^2/(2a)-ak^2/2$ gives the positive-gradient amplitude $A_c(k)=e^{-iak^2/2}A_{c+ak}(0)$. Substituting both signs into the preceding Gaussian aperture formula gives
+$$
+ p=\frac{2z}{1+v^2},\qquad q=\frac{2zv}{1+v^2},\qquad
+ D_{\rm mix}=\cosh q,\qquad D_{\rm coh}=\frac{\cosh q+\cos p}{2}.
+$$
+The matched width $v=1$ gives $p=q=z$. As the arc shrinks at fixed $g,\gamma$, the mixed contrast is $D_{\rm mix}-1=z^2/2+O(z^4)$ and the coherent contrast is $D_{\rm coh}-1=z^4/24+O(z^8)$, where $z=\sqrt2\,|g|\gamma t/(1+t^2)$. Both signals distinguish the mask location at this width and both are invariant under ordinate sign reversal.
+
+For $0<z\le\pi/2$ exactly one finite positive width ratio gives $D_{\rm coh}=D_{\rm end}$. On $0<v<1$, $q$ increases strictly and $p\in(0,\pi)$ decreases strictly. Thus $D_{\rm coh}$ rises from $\cos^2 z<1$ to $(\cosh z+\cos z)/2>1$. For $v\ge1$, $q\ge p>0$, so $\cosh q>1+q^2/2$ and $\cos p\ge1-p^2/2$ give $D_{\rm coh}>1$. Even at the width where the coherent ratio returns to baseline, the mixed reading exceeds one.
+
+`CERT` Use the first zero pair with $\gamma=14.134725142\pm0.000000003$, $t=1/2$ and $g=1/8$, giving $z=\sqrt2\,\gamma/20$. Interval substitution at the matched width yields $1.04160<D_{\rm coh}<1.04161$ and $1.54246<D_{\rm mix}<1.54248$. The three readings are separated by more than $0.0416$, so absolute error below $0.0208$ in the normalized ratio distinguishes all three settings. At the two endpoints of $0.91305<v<0.91306$ the formula puts the coherent ratio on opposite sides of its baseline, enclosing the unique crossing. [Odlyzko's zero tables and their stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
 ## Locating the right junction from timing and orientation {#ou-timed-right-junction-location}
 
 `ARGUED` What does a constant-speed detector learn about a single exact right replacement? Fix the initial and terminal spinor lifts $p,r$ at acute distance $c>0$. Let a right route through $q$ have acute leg lengths $0<a,b<\pi/2$ and total length $L$. If both routes move at the same known speed $v>0$ without waiting, their arrival-time difference is $(L-c)/v$. Their logarithmic costs agree. In the continuous spinor model the complete timing window and the inverse formula are
