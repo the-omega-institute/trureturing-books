@@ -728,6 +728,19 @@ $$
 $$
 For $\eta<\eta_*$ the target box is disjoint from every competitor's box. At equality the midpoint of $V(2)$ and $V(3)$ is compatible with both. The radius is about $135.47$ times the allowance using $b_3$ alone in this example. For an actual detuning scan, propagate measurement and finite-height errors into the coefficients first. Sharpness here refers to the resulting model with independently variable coefficient errors.
 
+<a id="ou-native-right-bend-finite-resolution"></a>
+
+**What can one finite right-triangle loop say about the local transfer defect at its corner?** In the Euclidean coordinate plane of the [radial potential estimate](#ou-native-right-bend-rate-stability), take a triangle with right corner at the origin and two legs of length $h$. Write $K(x)=(d\alpha)_x(e_1,e_2)$ and suppose $K$ has Lipschitz constant at most $H$. The measured log loop factor is $z=\int_{\triangle}K\,dA+\eta$, where $|\eta|\le\epsilon$. Use $2z/h^2$ to estimate $K(0)$.
+
+`ARGUED` The supremum of the absolute error from that one loop is
+$$
+\frac{2\epsilon}{h^2}+C Hh,\qquad
+C=\frac{1+\log(1+\sqrt2)/\sqrt2}{3}.
+$$
+The first term comes from area normalization. The second is $H$ times the mean distance from the corner over the triangle. Polar integration gives that distance as $(2h/3)\int_0^{\pi/2}(\cos\theta+\sin\theta)^{-3}d\theta=Ch$. For the same datum $z$, take $K_\pm(x)=2z/h^2\pm[2\epsilon/h^2+H(Ch-|x|)]$ and errors $\mp\epsilon$. Both produce $z$, and their corner values lie on opposite sides of the estimate at the stated distance. For smooth $K$, approximate the radius smoothly and recenter by its area mean to approach both extremes. This also proves optimality among estimators based on the single scalar reading.
+
+If $H,\epsilon>0$ and the triangle fits inside the chart, the minimizing leg size is $h_*=[4\epsilon/(CH)]^{1/3}$. Smaller right turns eventually increase the noise term. Inferring a regional potential error from this local curvature component also requires observations at the other positions and orthogonal planes throughout the region.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
