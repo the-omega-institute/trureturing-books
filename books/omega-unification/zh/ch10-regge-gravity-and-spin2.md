@@ -855,6 +855,8 @@ $$
 
 在速率与形状独立的模型中，物理耦合满足 $\lvert\beta-\beta'\rvert^3\le 4\lvert u-u'\rvert$。若每个读数的误差至多为 $\varepsilon$，任何误差预算内的拟合与真实模型的读数相距至多 $2\varepsilon$。因此 $u$ 与 $\beta$ 的最坏误差分别为 $O(\varepsilon)$ 与 $O(\varepsilon^{1/3})$，且两阶都是锐的。固定一个容许的补偿速率，比较 $\beta=\pm h$。读数差按 $h^3$ 缩小，而带号立方坐标与物理耦合的差分别为 $2h^3$ 与 $2h$，故允许达到读数差一半的噪声时，两组都能给出相同的观测。[有限差商推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/1906#issuecomment-7238707033)
 
+固定一支在三枚互异内点上取严格正权的参照。令两支耦合异号且充分小，沿用与速率独立的两点形状律，并在相同六个平移处读取体积均值。竞争速率律支撑在 $[15/8,5]$。六个均值精确相合时，裸速率均值与方差的最小值由同一四原子律唯一达到，最大值亦然。接近均值极值时，速率律到相应端点律的最大输运距离按缺额的平方根缩小。[端点律与输运误差](appendix-a-regge-stability.md#sec-ou-regge-rate-mean-variance)
+
 若六个体积均值和裸速率均值同时精确相合，裸方差差仍可用来比较两支（手工推导与有理证书，`ARGUED`）。沿用 [附录 A.11](appendix-a.md#sec-ou-appa-regge-rate-mixtures) 的耦合带算例，取 $k=1$，形状 $T=S_R/\sqrt V$ 在 $-1,2$ 上的概率分别为 $2/3,1/3$，与裸速率独立。正支的补偿速率为 $(5/2,7/2,9/2)$，概率为 $(1/5,3/10,1/2)$。正负耦合为 $h>0$ 和 $-t<0$，负支补偿速率律 $\nu$ 支撑于 $I=[l,u]=[15/8,5]$，令 $s=h^3+t^3$。使用联合坐标
 $$
 X=\frac{t^2-h^2}{s},\qquad Y=\frac{\operatorname{Var}_\nu(w)-61/100}{s}.

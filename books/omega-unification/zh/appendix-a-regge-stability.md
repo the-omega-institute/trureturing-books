@@ -1,6 +1,64 @@
 # 雷吉稳定域与四引力子检验
 
-本附录先补足[第 10.2.2 节](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear)中有限速率模型的合流读数证明，随后承接[第 10.3.6 节](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization)的局部参数矩形、完整动量区、零移位稳定带与在壳散射检验。
+本附录从[第 10.2.2 节](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear)的体积均值出发，先求六个读数固定时的速率矩极值，再分析七项合流读数。后半部分承接[第 10.3.6 节](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization)的稳定域与在壳散射。
+
+## 六点体积均值固定时的裸速率均值与方差 {#sec-ou-regge-rate-mean-variance}
+
+[附录 A.11](appendix-a.md#sec-ou-appa-regge-rate-mixtures) 的端点构造也给出方差的极值（手工推导，`ARGUED`）。取径向幂 $k=1$，形状 $T=S_R/\sqrt V$ 独立于速率，取 $-1,2$ 的概率为 $2/3,1/3$。令 $b_j=(j-1/(2j))^2-2$（$1\le j\le6$），$I=[l,u]=[15/8,5]$。固定正支参照 $\mu=\sum_i a_i\delta_{x_i}$，三枚速率满足 $l<x_1<x_2<x_3<u$，权重 $a_i>0$ 且和为一。对每一对充分小的固定耦合 $h,-t$（$h,t>0$），考察支撑于 $I$ 且精确匹配六个体积均值的全部负支补偿速率概率律。下端律 $\nu_l$ 同时唯一最小化两种裸速率矩统计量，上端律 $\nu_u$ 同时唯一最大化它们。每支有三枚移动内点和一枚固定端点。以下的均值和方差按总体积偏置前的速率律计算。加上裸均值相合条件后，A.11 的两个耦合带边分别对应不同的 $t$。
+
+令 $D=-\partial_b$、$K(z)=e^{-z^2}(2e^{-z}+e^{2z})/3$，并记 $f_{\gamma,w}(b)=\int_0^\infty e^{-(b+w)v}K(\gamma\sqrt v)\,dv$。在 A.11 的记号下，$F_j(w)=(D-m_{+,j})f_{-t,w}(b_j)$，零耦合时为 $R_j(w)=(b_j+w)^{-2}-m_j^0/(b_j+w)$。六点相合等价于 $\int F\,d\nu=0$。因为 $b_1+l=1/8$，在充分小的复邻域内，任意固定阶的积分导数都有 $C(1+v^N)e^{-cv+C\sqrt v}$（$c>0$）作可积支配。
+
+在零耦合处，把 $Z_0(b)=\sum_i a_i/(b+x_i)$ 写成 $P/Q$，其中 $Q(b)=\prod_i(b+x_i)$。相邻极点间 $Z_0$ 严格递减且两端发散异号，所以 $P$ 的根是 $-\zeta_1,-\zeta_2$，其中 $x_1<\zeta_1<x_2<\zeta_2<x_3$。令 $f_w(b)=(b+w)^{-1}$。把五个方向 $f_{x_i}-f_{x_3}$（$i=1,2$）和 $\partial_w f_w|_{x_i}$（$i=1,2,3$）逐一除以 $Z_0$，它们张成极点列表 $\mathbf d_5=(x_1,x_2,x_3,\zeta_1,\zeta_2)$ 对应的简单极点空间。再接 $(f_y-f_{x_3})/Z_0$ 得 $\mathbf d_6=(\mathbf d_5,y)$ 的空间。两组方向在除法前由极点的主部可见独立，除法后均为严格真分式。施以 $D$ 后在前五或六个平移处取值，得到可逆的取值矩阵。普通 Cauchy 行列式给出两组节点的 Vandermonde 乘积除以 $\prod_{j,i}(b_j+d_i)$，Borchardt 恒等式再将平方 Cauchy 行列式写为普通行列式乘永久式。永久式的每项都为正。[Borchardt 恒等式的证明](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v11i1r48)
+
+给定 $m=5$ 或 $6$，从 $(f_w-f_{x_3})/Z_0$ 扣去上述前 $m$ 个方向的线性组合，得到 $H_w$，使 $DH_w(b_j)=0$（$1\le j\le m$）。记 $p_5(w)=\prod_i(w-x_i)^2$、$p_6(w)=(w-y)p_5(w)$，$\mathbf d=(\mathbf d_m,w)$，$P_i$ 为前 $m$ 行、删第 $i$ 列的 Cauchy 永久式，$P_*=P_{m+1}$。在 $-w$ 的留数 $Q(-w)/P(-w)$ 乘以 $\prod_{i=1}^m(w-d_i)$ 等于 $-p_m(w)$。将这一留数代入第 $m+1$ 行的行列式比，按末行展开永久式，得
+
+$$
+DH_w(B)=-\frac{p_m(w)}{\prod_{j=1}^m(b_j+w)}
+\frac{\prod_{j=1}^m(B-b_j)}{\prod_{i=1}^{m+1}(B+d_i)}
+\frac{\sum_i P_i/(B+d_i)}{P_*},\qquad B>b_m.
+$$
+
+右式对 $w\ge l$ 连续，也覆盖接触点与交错根。取 $m=5,B=b_6$，可把 $-DH_w(b_6)$ 写成 $\ell R(w)$。此行泛函消去三个旧槽的值和导数，因为前五方向被消去且 $\sum_i a_iR(x_i)=0$。上式给出 $\ell R(w)/p_5(w)>0$，在旧槽取连续值。[《OMEGA 数学》§8.1](https://github.com/the-omega-institute/trureturing-books/blob/23b138e7d7afecb4acc7a7a2080d0fb3c2edeae5/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-dfinite-calculus-laws) 的射流乘法给 $K(z)=1+z^3/3+O(z^4)$，故 $\int F\,d\mu=-(h^3+t^3)U+O((h+t)^4)$，其中 $U_j=(\sqrt\pi/4)\sum_i a_i(5/2-m_j^0(b_j+x_i))/(b_j+x_i)^{7/2}$。恒等式 $v^{3/2}/3=(4\sqrt\pi)^{-1}\int_0^\infty(e^{-zv}-1+zv)z^{-5/2}\,dz$ 可由两次分部积分取得。括号内至多为 $\min((zv)^2/2,zv)$，足以交换积分。于是 $\ell U=(4\sqrt\pi)^{-1}\sum_i a_i\int_0^\infty\ell R(x_i+z)z^{-5/2}\,dz>0$。隐函数定理以两枚独立权重、三枚移动速率和端点权重为坐标，雅可比由六方向的取值矩阵给出。新增质量首项为 $(h^3+t^3)\ell U/\ell R(y)>0$，所以两端均存在严格正权的四原子律。
+
+对 $m=6$，设 $M=\int w\,d\mu$。以 $1,R_1,\ldots,R_6$ 插值 $w$ 和 $(w-M)^2$，在三个旧槽取值与一阶导数，在 $y$ 取值。将两种余项记为 $g_y,E_y$。同一线性组合作用于 $(B+w)^{-1}/Z_0(B)$，再施以 $D$，得到 $DH_w(B)=-g_y B^{-2}+2(E_y+Mg_y)B^{-3}+O(B^{-4})$。与行列式比的展开逐项对照得
+
+$$
+g_y(w)=p_6(w)\frac{\sum_i P_i}{P_*\prod_j(b_j+w)},\qquad
+E_y(w)=g_y(w)\,\frac{\sum_j b_j+\sum_i d_i+\sum_i d_i P_i/\sum_i P_i-2M}{2}.
+$$
+
+乘子的最后一个速率平均以正永久式为权。由 $\sum_j b_j>70$、$d_i\ge l$ 和 $M\le u$ 得乘子大于 $75/2$。在有限耦合处，用 $1,F_1,\ldots,F_6$ 在三枚移动速率 $\xi_{y,i}$ 与端点 $y$ 插值 $w$ 和 $(w-c_y)^2$，其中 $c_y=\int w\,d\nu_y$。记余项为 $G_y=w-c_y-L_y^F F(w)$ 和 $E_y=(w-c_y)^2-V_y-N_y^F F(w)$，其中 $V_y=\operatorname{Var}(\nu_y)$。这两个截距由对 $\nu_y$ 积分得到。余项除去 $(w-y)\prod_i(w-\xi_{y,i})^2$ 后是七阶合流差商，可写为七阶导数在八节点凸组合上的平均除以 $7!$。由紧致性，充分小的耦合下，均值余项的商在整个 $I$ 上为正，方差余项的商至少为它的 $20$ 倍。因此 $G_l\ge0$、$E_l\ge20G_l$，且 $G_u,E_u\le0$。四个余项都仅在各自的接触点上消失。
+
+对 $I$ 上任意概率律 $\nu$，令 $c=\int w\,d\nu$、$r=\int F\,d\nu$、$s=u-l=25/8$。则 $c-c_y=L_y^F r+\int G_y\,d\nu$，且
+$$
+\operatorname{Var}(\nu)-V_y=N_y^F r+\int E_y\,d\nu-(c-c_y)^2.
+$$
+因为 $|c-c_l|\le s$，平方项至多为 $s(\int G_l\,d\nu+|L_l^F r|)$。因此
+$$
+\begin{aligned}
+c_l+L_l^F r&\le c\le c_u+L_u^F r,\\
+V_l+N_l^F r-s|L_l^F r|&\le\operatorname{Var}(\nu)\le V_u+N_u^F r .
+\end{aligned}
+$$
+
+精确相合时 $r=0$，下端方差界还留有 $(20-s)\int G_l\,d\nu$ 的余量。任一极值取等都迫使支撑落在相应的四个接触点。可逆插值矩阵的四个取值行保证这些点的质量唯一。给速率统一加上 $t^2$ 得到裸速率，因此只须把均值区间平移 $t^2$。如果还要求裸均值与正支相同，可混合两端律达到其中任意均值，条件恰为 $c_l+t^2\le M+h^2\le c_u+t^2$。
+
+若六项均值各有偏差至多 $\delta$，则 $r_j=Z_{-,j}(m_{-,j}-m_{+,j})$。由 $b_j+w\ge1/8$ 和 $2t\sqrt v\le v/16+16t^2$ 可取 $\|r\|_\infty\le16e^{16t^2}\delta$。各行的 $\ell^1$ 范数遂给出均值区间与方差区间的外移上界。耦合邻域可以依赖参照，物理周期格的径向幂和形状律还需独立的几何论证。
+
+**到端点律的输运误差。** 记 $\sigma_l=1,\sigma_u=-1$，$g=\sigma_yG_y$，四枚接触点组成集合 $A=\{y,\xi_1,\xi_2,\xi_3\}$，三枚内点质量为 $a_i^*=\nu_y\{\xi_i\}$。令 $Q_y=\sigma_y(c-c_y-L_y^F r)=\int g\,d\nu$，并以 $|w-w'|$ 为 $W_1$ 的搬运成本。由端点的简单零点和内点的二重零点，$g\ge\kappa_y\operatorname{dist}(w,A)^2$，其中 $\kappa_y>0$。具体地，令 $\Delta$ 为接触点最小间距，$\theta_y$ 为 $G_y/((w-y)\prod_i(w-\xi_i)^2)$ 在 $I$ 上的最小值。与零耦合的正永久式公式比较，可在充分小的耦合邻域内取 $\theta_y\ge(2\prod_j(b_j+u))^{-1}$。于是可取 $\kappa_y=\theta_y\min((\Delta/2)^5,(\Delta/2)^6/s)$。这是因为除最近接触点以外的距离都不小于 $\Delta/2$，且到最近点的距离不超过 $s$。将质量搬到最近的接触点，平局取较小者，得到概率律 $\nu^P$。这一步的成本 $d$ 至多 $\sqrt{Q_y/\kappa_y}$。令 $\Psi(w)=(1,F(w))^{\mathsf T}$，用 $A$ 上四列组成矩阵，取左逆 $B_y=(C_y^{\mathsf T}C_y)^{-1}C_y^{\mathsf T}$，其中 $C_y$ 是上述四列矩阵。记 $M_F=\sup_I\|F'(w)\|_\infty$。接触质量之差的 $\ell^1$ 范数至多 $\|B_y\|_{\infty\to1}(\|r\|_\infty+M_F d)$。把多余的质量移到缺额处，单位质量的路程至多 $s$，故
+
+$$
+W_1(\nu,\nu_y)\le d+\tfrac{s}{2}\|B_y\|_{\infty\to1}(\|r\|_\infty+M_Fd),\qquad
+d\le\sqrt{Q_y/\kappa_y}.
+$$
+
+固定耦合后，裸速率的共同平移保持这个距离。若只知道六点均值误差 $\delta$，可用 $16e^{16t^2}\delta$ 代入残差范数，并以上界 $|c-c_y|+16e^{16t^2}\delta\|L_y^F\|_1$ 代入 $Q_y$。
+
+六点精确相合时，$\gamma_i=g''(\xi_i)/2>0$。在均值缺额至多 $q$ 的可行律中，最大输运距离（概率律集合在紧区间上弱紧，约束与 $W_1$ 连续）除以 $\sqrt q$ 在 $q\downarrow0$ 时趋于 $(\sum_{i=1}^3a_i^*/\gamma_i)^{1/2}$。为见上界，把各点投到最近接触点 $p(w)$。在投到端点 $y$ 的区域，$g$ 控制 $|w-y|$，所以端点区域的一阶搬运成本为 $O(q)$。将 $\Psi$ 在各自的 $p(w)$ 处展开到一阶。二阶余项积分为 $O(q)$，端点一阶项也为 $O(q)$，而读数差为零。以四个值列 $\Psi(z)$、$z\in A$，及三个导数列 $\Psi'(\xi_i)$ 组成的七阶 Hermite 矩阵可逆。因此各投影质量与该端点律的质量只差 $O(q)$。在每个内点的固定小邻域内用 $g(w)\ge(\gamma_i-o(1))|w-\xi_i|^2$，这里 $o(1)$ 随邻域缩小。邻域之外的质量与成本为 $O(q)$，常数可依邻域。Cauchy–Schwarz 给出所述上界，先令 $q$ 趋零，再缩小邻域。
+
+达到该系数可把三个内点分别等权分成位于中心两侧、半宽为 $e/\gamma_i$ 的两点，保留 $y$。半宽为零时，三内点中心与四枚总质量在总质量为一的约束下有六个自由坐标。其读数残差的雅可比由同一 Hermite 矩阵给出，因内点权重严格正而可逆。隐函数定理给出满足 $r=0$ 的正权，质量和中心的改变量为 $O(e^2)$，因为两侧展开的一阶项抵消。于是缺额为 $e^2\sum_i a_i^*/\gamma_i+O(e^3)$，而到原接触集的搬运成本为 $e\sum_i a_i^*/\gamma_i+O(e^2)$。每种到 $\nu_y$ 的搬运至少付出到接触集的成本。缺额沿这条解析分支在充分小的正 $e$ 上严格递增，故可使它正好等于 $q$。这给出锐系数，也表明六点相合后，接近均值端点仍允许内点簇按平方根尺度展宽。
+
+取参照 $x=(9/4,13/4,17/4)$、$a=(7/32,9/16,7/32)$，并取 $h=1/2000,t=1/2500$ 作数值复算。用 $f_{\gamma,w}$ 的第 $j$ 个体积矩的级数 $\sum_{n\ge0}\Gamma(1+j+n/2)(2(-1)^n+2^n)\gamma^n/[3n!(b+w+\gamma^2)^{1+j+n/2}]$ 计算读数和导数。以两枚自由权重、三枚内点及端点权重解六项相合方程，再解七阶 Hermite 插值。下端和上端所得平方根系数分别约为 $266.43200968$、$261.77645809$。半宽参数 $e=10^{-14}$ 的分裂重算所得 $W_1/\sqrt q$ 分别约为 $266.43201010$、$261.77645838$。这些近似值检验局部构造的尺度。
 
 ## 共用速率边缘的七项体积辨号 {#sec-ou-appa-regge-seven-reading-bound}
 
