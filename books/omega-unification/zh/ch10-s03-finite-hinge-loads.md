@@ -104,6 +104,8 @@ $$
 
 从而在这一阶可通过反演分离全部 $20$ 个曲率分量与 $5$ 个非度量分量（[二十五角亏反演证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-hinge-curvature-inverse.py)）。在主阶对角立方假设中，所有四价铰链共用一个 $\delta_h^3$ 系数，所有六价铰链共用另一个系数。两组共线引力波洛伦兹助推检验迫使这两个系数均为零（两列矩阵的行列式为 $16{,}777{,}216\sqrt{3}/625$）。利用这一反演矩阵构造跨面三标记正概率分布，可使零点时钟直接耦合至洛伦兹不变量曲率算子立方迹 $\operatorname{tr}(\mathcal{R}^3)$，在复化在壳三波上把 #11366 与 #11431 分离出 $-3.7816\times 10^{-9}$（[协变曲率立方证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-clock-covariant-cubic.py)）。若把三个标记分散到沿格向排列的三座胞上，则一切单胞与双胞完整边缘概率都保持不变，三胞相关却仍能改变 $\operatorname{tr}(\mathcal{R}^3)$ 耦合，且三位全一概率足以分辨全部 $1{,}238$ 枚零点（最小间隔约 $4.48\times 10^{-13}$，出现在 #11870 与 #11943 之间，见[三胞边缘证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-gravity-three-cell-marginals.py)）。
 
+<a id="watch-deficit-angles-and-spin-two"></a>
+
 ::: {.film src="deficit-angles-and-spin-two"}
 **角亏就是曲率：它在长波里承载两个自旋二螺旋度，落到整数铰链负载上却撞上 $\sqrt{3}$ 墙（2 分 51 秒）。** 青色楔子以二面角 $\theta = \arccos(1/4) \approx 75.52^\circ$ 围着铰链展开，四个留下 $+57.91^\circ$ 的品红缺口，五个多出 $-17.61^\circ$；从 $(6, 20)$ 经两次帕赫纳移动到 $(10, 30)$ 与 $(12, 34)$ 的计数在屏幕上由顶点集算出，第一步减两倍第二步得 $G = A/(2(d_1 - 2d_2))$。源椭圆转过 $\theta$ 时，品红箭头 $(T^{11} - T^{22}, 2T^{12})$ 转过 $2\theta$；$16\times 16$ 点阵逐一点亮 $255$ 个非零动量，琥珀色条标出唯一反号的共形模；佩尔卡片给出 $3\cdot 2911^2 - 4\cdot 2521^2 = -1$ 与第 $11366$ 枚零点的 $5432$ 槽整数基态。这些是屏幕计算或本章离散模型内的复算证书（青色 NUM）。绿色 LEAN ✓ 只给三角形上的上边缘恒等式 [@thm-ou-ch10-coboundary-zero] 与紫色圆周上八拍闭合的直角旋量 [@thm-ou-ch10-sqrt2-spinor]；红色 OPEN 标出从单一极小圆弧导出雷吉作用仍未解决。
 :::
@@ -265,7 +267,7 @@ $$
 
 ## 10.3.7 五变量参数矩形稳定证书、精确四引力子爱因斯坦—希尔伯特顶点、坐标时间约化反射正性与 $\alpha = 2$ 排除邻域 {#sec-ou-ch10-two-rectangle-four-graviton-and-reduced-rp}
 
-两个含零移位见证的参数矩形在整个布里渊区都具有时间稳定性。[附录 A 的参数矩形证书](appendix-a-regge-stability.md#regge-stability-rectangles)列出精确证书、四引力子顶点和约化反射正性的适用条件。
+两个含零移位见证的参数矩形在整个布里渊区都具有时间稳定性。[附录 H.1 的参数矩形证书](appendix-a-regge-stability.md#regge-stability-rectangles)列出精确证书、四引力子顶点和约化反射正性的适用条件。
 
 ## 10.3.8 全局欧氏共形惯性、零移位连通稳定带、全局 $\alpha = 2$ 排除与在壳四引力子交换 {#sec-ou-ch10-global-ghp-band-alpha2-and-klt}
 
@@ -311,7 +313,7 @@ $$
 
 这里 $\delta^{(4)}$ 是一维 delta 分布的四阶导数。取 $y=t-(t\cdot n)n$，空间微分因子为 $1/(2\pi|y|^3)$，且 $t\cdot y=|y|^2>0$。因此可在镜面正侧分别涂抹两种读数，使镜射后两者的位移靠近此处，从而得到非零混合配对。反射正性要求每个零范数涂抹与其余涂抹的配对均为零，故单独改变标量自协方差无法消除这一障碍。雷吉–球壳测度仍须导出实际的曲率混合核，检验其反射正性，并建立相互作用的洛伦兹连续极限。
 
-全区检验确定了欧氏共形惯性和零移位稳定带，并给出移位背景的排除条件。在壳四引力子振幅的主阶等式与有限格距修正见[附录 A 的全区稳定性检验](appendix-a-regge-stability.md#regge-global-stability)。
+全区检验确定了欧氏共形惯性和零移位稳定带，并给出移位背景的排除条件。在壳四引力子振幅的主阶等式与有限格距修正见[附录 H.1 的全区稳定性检验](appendix-a-regge-stability.md#regge-global-stability)。
 
 | 检验维度 | 基准对比（#11366 vs #11431 或全窗极值） | 模型内已确立的精确结果或边界 | 遗留的第一性原理缺口 |
 | --- | --- | --- | --- |

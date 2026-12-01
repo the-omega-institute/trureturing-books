@@ -1,4 +1,4 @@
-# 两种直角构型下的切平面时钟
+# G.11 两种直角构型下的切平面时钟
 
 在欧氏切平面上，先分别测量两条正交腿的位移读数，再把它们相加，与直达位移的读数比较。“拼接等时”指这两个数相等。两条腿可一起转动或按同一比例缩放。[第三章的两种构型实验](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-two-shape-clock-readings)
 
@@ -388,6 +388,85 @@ $$
 
 因此在全零点目录中，$d_\delta$ 至多为 $\max(\delta,1/\log H)$ 的常数倍。当 $\liminf_{H\to\infty}\delta\log H>0$，且 $\delta\le H/10$，此界与 $d_\delta>2\delta$ 给出同阶的样本界。更细的精度可直接用实际目录的 $d_\delta$ 换算。带内双窗的存在性使用无条件的二阶矩界，冻结的临界线定理为相应的实际零点制备给出凯莱坐标。
 
+## 三次曝光能否消去随时间漂移的相位零点？ {#ou-two-shape-three-exposure-affine-phase}
+
+`MODEL` 对同一种联络重复制备三次正交折路，首段方向依次取 $+i,-i,+i$，角长均为 $h$，第二段角长相同。设 $\theta=(1-2\lambda)h$。对于曝光时刻 $0,rT,T$，其中 $0<r<1$，仪器的理想单位相位 $z_0,z_1,z_2$ 分别有几何相位 $\theta,-\theta,\theta$，另叠加零点漂移 $\chi(t)$。先让 $\chi(t)=\alpha+vt$，截距和斜率都未知，拟合每个候选联络时均可选取。
+
+`ARGUED` 若 $r=p/q$ 是既约分数，则三次读数给出完整的漂移不变量
+$$
+z_0^{\,q-p}z_1^{-q}z_2^{\,p}=e^{2q\mathrm i\theta}.
+$$
+三个整数系数之和与它们对时间的加权和都为零。反过来，若两个记录在这个乘积上相等，用一条仿射相位先对齐两端。改变末端的整周绕数 $k$ 可使中间时刻 $rT$ 处的修正增加 $2\pi kp/q$。因 $p,q$ 互素，这些修正遍历全部 $q$ 个剩余类，乘积相等保证中间记录也可对齐。
+
+记实测相位为 $\widetilde z_j=z_j e^{i\epsilon_j}$，其中 $|\epsilon_j|\le\delta$。若两个候选在无漂移时的不变量相位相距 $L\in[0,\pi]$，允许每个原始相位各有角误差 $\delta$，首次共同报告的半径恰为 $L/(4q)$。系数绝对值之和为 $2q$，每组报告可把不变量移动至多 $2q\delta$。令两组都到达短弧中点，每组内按系数符号分配等大的原始角误差，便取到该界。比如等时距 $r=1/2$ 且 $h=\pi/6$ 时，两种平坦输运和 Levi-Civita 输运对应的三个不变量相位等距，半径为 $\pi/12$。
+
+若允许零点有曲率 $|\chi''|\le A$，线性插值余项使不变量增加的角度至多为 $K=qAT^2r(1-r)/2$。每个介于 $-K$ 和 $K$ 的值均可由二次零点函数取到，其上还可叠加任意仿射项。允许两个候选各自选取容许的漂移时，临界半径为 $(L-2K)_+/(4q)$。若两者共用同一个曲率余项，两个不变量的相位同时转过相同角度，间隔仍为 $L$。时刻比例的精确性也有作用。若 $r$ 无理且斜率无界，对齐两端后，改变末端绕数使中间相位转过 $2\pi kr$，这些角在圆上稠密。于是对于任意给定的两种输运，任意正的误差半径都允许一组共同的实测报告。误差为零时能否精确相合还取决于两种几何相位。
+
+`ARGUED` 若仪器给出斜率上界 $|v|\le V$，无理曝光比例也有可计算的辨别半径。设两个候选的几何角之差为 $D$，令 $B=2VT$。相对斜率在两端之间积累的相位 $x$ 可取 $[-B,B]$ 中任一值。去掉共同可调的常量后，三次理想记录的相位差为 $0,rx-2D,x$。记 $W(x)$ 为覆盖这三点的最短圆弧长。两组原始读数各有角误差 $\delta$ 时，能给出同一报告恰当且仅当 $W(x)\le4\delta$ 对某个容许 $x$ 成立。事实上，相对截距可把覆盖弧的中点移到零，两组读数可平分余下的逐点差异。
+
+求最小弧长只须检查 $x=\pm B$ 以及区间内的整周 $x=2\pi k$。为此将两个角分别提升到实轴。写 $y=x-2\pi k$、$a=2\pi(kr-m)-2D$，则三个提升值的极差为
+$$
+\max\{|y|,\ |a+ry|,\ |a-(1-r)y|\}.
+$$
+它关于 $y$ 凸，且在 $y=0$ 取最小值 $|a|$，因为后两项绝对值内的量以权重 $1-r,r$ 平均恰为 $a$。对每种提升取容许区间中距离零最近的 $y$，再对提升取最小值，即得上述有限搜索。当 $B=2\pi N$、$N$ 为非负整数时，端点也是整周，首次歧义的原始角误差半径恰为
+$$
+\delta_N=\frac{\pi}{2}\min_{\substack{|k|\le N\\m\in\mathbb Z}}|kr-m-D/\pi|.
+$$
+
+例如取 $r=(\sqrt5-1)/2$、$h=\pi/6$。三种候选输运的成对差异可取 $D/\pi=j/6$，$j=1,2$。取最近的 $m$，令 $b=6kr-6m-j$，则 $|b|\le3$。它与二次共轭 $b'$ 的积为非零整数，且 $|b'|\le3+6\sqrt5N$，所以每对都有 $\delta_N\ge\pi/[12(3+6\sqrt5N)]$。反向上界可由 $r$ 的斐波那契连分数收敛分数 $p/q$ 求出。取 $q\le N+1$ 最大的斐波那契分母，$kp/q$（$0\le k<q$）在圆周上遍历间距 $1/q$ 的格点，且 $|r-p/q|<1/q^2$，于是 $\delta_N\le3\pi/(4q)$。`CERT` 对 $N=20$ 枚举整周，$j=1,2$ 的半径分别为 $0.021478$ 与 $0.011145$ 弧度（取六位小数）。可见在这组观测切片中，有限斜率使不同输运的理想记录保持正距离，允许的相对绕数增大时该距离逐渐缩小。
+
+<a id="ou-three-exposure-signed-tent"></a>
+
+`MODEL` 三次曝光也能检验两次抽取是否保留同一条零点记录。在上面的有理时刻模型中，固定 $p/q$ 和几何角 $\theta$，令两个非零时刻另积累相位 $rT\Gamma_1$ 与 $T\Gamma_2$。两次抽取使用相同的边缘分布，其权重来自[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)。由 [@thm-ou-ch03-imported-rh]，将每个非平凡零点写成 $1/2+\mathrm i\gamma$，在有符号纵坐标 $\gamma$ 上赋概率 $\pi_\gamma=m_\gamma H(\gamma)/Z$，其中 $m_\gamma$ 为重数，$H(y)=\frac1{20}\operatorname{sinc}^2(y/40)$，$Z=\sum_\gamma m_\gamma H(\gamma)$ 对不同纵坐标求和。采用仿射仪器漂移，除去三次曝光不变量中已标定的 $e^{2q\mathrm i\theta}$。剩下的因子恰为 $e^{\mathrm is(\Gamma_2-\Gamma_1)}$，其中 $s=pT$。
+
+`ARGUED` 设扫描 $s$ 时两次抽取的联合分布固定，归一化因子的均值记为 $G(s)$。将 $\operatorname{Re}G(s)$ 在 $0\le s\le R$ 上积分并除以 $R$。对于每个非零差 $d$，对应的平均为 $\sin(Rd)/(Rd)$，在 $d=0$ 时为一。由有界收敛，极限恰为 $\Pr(\Gamma_1=\Gamma_2)$。若以概率 $\rho$ 沿用原抽样，其余情况独立重抽，写 $F(s)=\sum_\gamma\pi_\gamma e^{\mathrm is\gamma}$，则 $G(s)=\rho+(1-\rho)|F(s)|^2$，平均的极限为 $\rho+(1-\rho)Q$，其中 $Q=\sum_\gamma\pi_\gamma^2$ 是独立抽样偶然取到相同值的概率。
+
+`CERT` 对于这里的窗，$0.01385<Q<0.01392$。复算可截在 $T_0=74000$，[Odlyzko 的序号表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)给出半径 $3\times10^{-9}$ 的区间，第 $98625$、$98626$ 项分别低于和高于截点。[Platt 定理 5.1 及其图灵计数](https://research-information.bris.ac.uk/ws/files/78836669/platt_zeta_submitted.pdf#page=9)验证了这段有限高度内零点的单性与计数的完备性。累加 $Z_0=2\sum_{0<\gamma\le T_0}H(\gamma)$ 与 $B_0=2\sum_{0<\gamma\le T_0}H(\gamma)^2$，以 $96$ 位球算术得到 $1.66637813<Z_0<1.66637816$、$0.03863275<B_0<0.03863276$。[三角窗的零点尾界](ch03-s04-s04-prime-frequency-clock-filters.md)给出遗漏总权重 $D\le U(T_0)<0.003571$。共轭配对使正负两侧各占 $D/2$，即使高处有重零点，按相同坐标分组后的平方和也至多为 $D^2/2$。故
+$$
+\frac{B_0}{(Z_0+U(T_0))^2}\le Q\le
+\frac{B_0+U(T_0)^2/2}{Z_0^2}.
+$$
+用上述复用与独立重抽的混合模型解释长扫描时，应把这项偶合率计入读数。[零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [零点尾界](https://doi.org/10.1090/mcom/3652)
+
+`ARGUED` 有限扫描也可给出相同纵坐标概率的上下界。设 $D_0=\Pr(\Gamma_1=\Gamma_2)$，在理想的均值曲线上取三角加权平均
+$$
+J_R=\frac{2}{R}\int_0^R(1-s/R)\operatorname{Re}G(s)\,ds .
+$$
+对于差 $d$，这项积分给出 $\operatorname{sinc}^2(Rd/2)$。相同纵坐标贡献一，其他差值贡献在零与 $\min(1,4/(R^2d^2))$ 之间。对前 $98625$ 个正纵坐标，令 $g_j$ 为第 $j$ 个到其他任一有符号纵坐标的距离下界。[有限区间的单性与计数完备性](https://research-information.bris.ac.uk/ws/files/78836669/platt_zeta_submitted.pdf#page=9)保证相邻序号确实对应相邻零点。对左右间距各扣除两端的[表列误差](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)就可得到 $g_j$。在第一个正纵坐标左边取其负伴侣，在最后一个右边多读一行表。负纵坐标用相同距离界。
+
+按第一次抽到的纵坐标求和。它位于已查高度内且第二次抽到不同值时，核贡献至多 $4/(R^2g_j^2)$。落在已查范围以外时，核至多为一，其边缘概率至多为 $U(T_0)/(Z_0+U(T_0))$。于是对具有上述边缘分布的任何固定联合分布，都有
+$$
+0\le J_R-D_0
+\le\frac{U(T_0)}{Z_0+U(T_0)}
++\frac{4}{R^2Z_0}\sum_{j=1}^{98625}\frac{2H(\gamma_j)}{g_j^2}
+<0.002138+\frac{1.969}{R^2}.
+$$
+`CERT` 计算右端时，把每行纵坐标扩为误差半径 $3\times10^{-9}$ 的区间，在相邻两间隔的下界中取较小者。由此得到表中最小间隔大于 $0.01470146$，但求和保留每行各自的 $g_j$。例如扫描至 $R=100$，偶合率就在 $[J_R-0.002335,J_R]$ 内。该界量化有限扫描长度造成的系统偏差，有限样本估计 $G$ 时的抽样误差还需按实际制备评估。[Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="ou-three-exposure-calibrated-zero"></a>
+
+`ARGUED` 在“以概率 $\rho$ 复用，否则独立重抽”的制备下，只用一个延迟也可读出 $\rho$。在各次试验中固定几何角 $\theta$，允许每次试验有各自的仿射时钟漂移。记三次曝光给出的单位复数为 $I$。由上式，$|\mathbb E I|=\rho+(1-\rho)|F(s)|^2$。有符号零点的权重对称，故 $F(s)=S(s)/Z$。取 $s_*=pT=\log 8+d_*$，其中 $0.02089<d_*<0.02090$ 是中心在 $\log 8$ 的窗向右移动时的首个变号偏移。此时 $S(s_*)=0$，所以 $|\mathbb E I|=\rho$。计算时要先平均复读数再取模。固定的未知几何相位在取模后消去。独立重抽有时也会碰到同一纵坐标，它的整个复均值在这个延迟恰好为零。[素数幂窗的变号点](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+若把延迟设在 $s_0=\log 8+0.020895$，则 $|s_0-s_*|<5\times10^{-6}$。在 $|s-s_0|\le10^{-4}$ 内只有 $8$ 的素数幂项有贡献。其斜率是 $20\log 2/\sqrt 8$。取[背景项 $B$ 及其核 $A(x)=e^{-x/2}/(1-e^{-2x})$](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-background-kernel)，由 $s<2.101$、$s-\eta>2$ 和 $-A'(x)=A(x)(1/2+2/(e^{2x}-1))$ 得 $0<B'(s)<0.08$，故 $|S'(s)|<5$。再用 $Z>1.6663$，
+$$
+0\le|\mathbb E I|-\rho\le (1-\rho)\left(\frac{5|s-s_*|}{1.6663}\right)^2 .
+$$
+`CERT` 在标称设置 $s_0$，偏差小于 $2.26\times10^{-10}$。再容许 $10^{-4}$ 的总延迟误差，偏差小于 $10^{-7}$。若时长抖动与抽样及复用选择独立，且每次试验均满足 $|pT-s_0|\le10^{-4}$、三次曝光保持 $0,pT/q,T$ 的比例、$\theta$ 跨试验固定，则后一偏差界同样成立。对应的总时长误差条件为 $|T-s_0/p|\le10^{-4}/p$。
+
+`ARGUED` 在准确延迟 $s_*$ 重复 $n\ge2$ 次独立试验，记 $\bar I=n^{-1}\sum_{j=1}^n I_j$。即便完全独立重抽，$|\bar I|^2$ 的期望也有 $1/n$ 的底数。将每条记录与其他记录配对，可得到固定几何相位下 $\rho^2$ 的无偏估计
+$$
+U_n=\frac{n|\bar I|^2-1}{n-1}
+=\binom n2^{-1}\sum_{j<k}\operatorname{Re}(I_j\overline{I_k}).
+$$
+不同次试验独立，故每项的期望都是 $|\mathbb E I|^2=\rho^2$。当 $\rho=0$ 时，$\mathbb E I=0$，两对的指标即使有一个相同，其乘积的期望仍为零，只需在共有读数上取条件期望。单项平方的期望为 $(1+|\mathbb E I^2|^2)/2$，而独立重抽给出 $|\mathbb E I^2|=|F(2s_*)|^2$。因此
+$$
+\operatorname{Var}_{\rho=0}(U_n)=\frac{1+|F(2s_*)|^4}{n(n-1)} .
+$$
+
+<a id="ou-three-exposure-doubled-delay"></a>
+
+`CERT` 这个方差可由素数侧核算。令 $t=2s_*=\log 64+v$，其中 $0.04178<v<0.04180$。窗内仅有两个素数幂 $64$ 与 $67$。取[三角窗 $g(x)=(1-|x|/\eta)_+$](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)，则 $S(t)=B(t)-(\log 2)g(v)/8-(\log67)g(\log67-t)/\sqrt{67}$。取 $\eta=1/20$、$H(i/2)=8(\cosh(\eta/2)-1)/\eta$，用 $\eta A(t+\eta)$ 与 $\eta A(t-\eta)$ 夹住背景的积分项，再用上面的截断质量及尾界夹住 $Z$，得到 $-0.0471<F(t)<-0.0466$。故方差分子小于 $1.000005$。例如做 $100$ 次独立试验，若以 $U_{100}\ge0.04382$ 判定有复用，单侧切比雪夫不等式给出纯重抽下误报概率至多 $5\%$。这个判据使用准确的窗零点以及三次曝光的理想复读数。
+
 ## 多少截面能确定三维方向上的钟？ {#ou-two-shape-meridian-clock}
 
 `ARGUED` 在三维切空间的小球内取一条固定轴 $e$。若每个包含这条轴的平面都通过上述两形状及镜像的精确拼接检验，连续非负读数在每个截面上必为 $c_P|v|^2$。各截面在同一段轴上重合。任选允许的 $r>0$，读数 $F(re)/r^2$ 就给出所有 $c_P$ 的共同值。因此这些共轴截面足以推出三维球内的同一二次钟。这一实验要求在各个受测平面内改变方位。
@@ -490,6 +569,69 @@ N_\alpha=\left\lceil\frac{\log\alpha}{\log(1-q_\epsilon)}\right\rceil
 $$
 
 这里假定平坦时钟没有暗计数，且每次保持同一固定尺度。该尺度的对数因子来自完整零点谱，而球面常数来自正交标架的取样。
+
+## 抹去高度标签后，哪一阶矩还能辨路？ {#ou-clock-untagged-octave-even-moments}
+
+`MODEL` 取一个正零点高度 $\gamma\in[T,2T)$，按解析重数抽样。在临界线输入下，以 $x=T/\gamma$ 表示归一化尺度。零点计数给出极限倍频程密度 $x^{-2}$，支撑为 $[1/2,1]$。固定 $\kappa>0$，令短腿为 $b=\kappa\gamma/(\gamma^2+1/4)$，长腿为 $3b$。直达弧长为 $\arccos(\cos(3b)\cos b)$。乘 $T/\kappa$ 后，两腿的和与差在整段倍频程上一致趋于 $4x,2x$，直达弧一致趋于 $y=\sqrt{10}\,x$。以下矩方程使用这些极限半径。两次正交的边际符号各自公平，符号间的相关性可以依赖高度，故折行半径以概率 $t(x)$ 取 $4x$，以其余概率取 $2x$。读数只保留 $y$。[临界线输入](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [倍频程模型与低阶矩](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301964333)
+
+`ARGUED` 要让第 $2j$ 阶矩相同，折行所选的外半径必须满足
+
+$$
+\int_{1/2}^1 x^{2j-2}t(x)\,dx
+=\frac{10^j-2^{2j}}{4^{2j}-2^{2j}}\int_{1/2}^1x^{2j-2}\,dx.
+$$
+
+在固定二阶矩之后，可以先确定其余两项矩能够取到的全部范围。记 $I=[1/2,1]$，$M_k(t)=\int_I x^kt(x)\,dx$。
+
+::: {.theorem #ou-clock-octave-selector-region title="选择函数的精确矩域" lean="D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments.octave_selector_moments"}
+对任意实数 $q,z$，存在 $t:\mathbb R\to\mathbb R$ 关于限制在 $I$ 上的勒贝格测度几乎处处强可测、几乎处处满足 $0\le t\le1$，且
+
+$$
+(M_0(t),M_2(t),M_4(t))=(1/4,7q/24,31z/160),
+$$
+
+当且仅当 $19/56\le q\le37/56$ 且 $L(q)\le z\le1-L(1-q)$，其中 $L(q)=(15680q^2+280q-1)/8928$。
+:::
+
+对上面的两路，目标点是 $(q,z)=(7/20,13/56)$。在这一横坐标上，下、上界分别为 $1121/4960$ 与 $1179/4960$，故目标点严格在两条曲线之间。
+
+即使控制器只知道 $x$ 是否小于某个阈值，也能同时匹配二、四、六阶矩。令 $F_k(v)=(v^{k-1}-2^{1-k})/(1-2^{1-k})$，并取 $v$ 为 $7(8v^3+12v^2+14v+15)/(31(2v+3))=25/14$ 在 $(1/2,1)$ 内的根。写 $J=F_2(v)-F_4(v)$，在 $x\le v$ 处取 $t=1/2+3(1-F_2(v))/(20J)$，其余处取 $t=1/2-3F_2(v)/(20J)$。数值上 $v\approx0.74870921$，两概率约为 $0.96935790$ 和 $0.03546393$。按两段积分即可核对三项矩。这个阈值比特记录抽到的 $x$ 落在阈值的哪一侧。六个素数相位的符号虽然给出 64 个原生地址，但只用地址选取外半径时，地址与高度的相关性还受相位律约束。[阈值比特](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302269847) · [六素数地址](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302168787)
+
+现在允许编码器在给定 $x$ 时以概率 $t(x)$ 发送比特 $1$。这里 $t$ 可以是任意可容许的可测函数，几乎处处取值于 $[0,1]$，单阈值编码是其中一种选择。以二阶矩的归一化权重积分，发送 $1$ 的质量为 $m=2M_0(t)$。写 $\ell=m/2$，令
+$$
+Q_-(m)=\tfrac87[(1/2+\ell)^3-1/8],\qquad Q_+(m)=\tfrac87[1-(1-\ell)^3],
+$$
+并置 $v=7q/(12m)-\ell^2/12$ 和 $B(m,q)=(160/31)\ell(v^2+\ell^2v/2+\ell^4/80)$。以 $\mathcal R_m$ 表示满足 $Q_-(m)\le q\le Q_+(m)$ 及 $B(m,q)\le z\le 1-B(1-m,1-q)$ 的所有 $(q,z)$。
+
+::: {.theorem #ou-clock-octave-variable-region title="指定选择质量的矩域" lean="D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments.octave_selector_variable_moments"}
+给定 $0<m<1$ 和任意实数 $q,z$，存在可容许选择器 $t$ 使 $(M_0(t),M_2(t),M_4(t))=(m/2,7q/24,31z/160)$，当且仅当 $(q,z)\in\mathcal R_m$。
+:::
+
+令比特以概率 $\eta$ 独立翻转，收到 $0,1$ 后分别以概率 $p_0,p_1$ 选择外半径。此时读数函数是 $D(u)=p_0+(p_1-p_0)[\eta+(1-2\eta)u]$。给定质量 $m$，使基准读数等于 $1/2$ 时的最大斜率为 $w_m=[2(\max(m,1-m)+\eta/(1-2\eta))]^{-1}$。
+
+::: {.theorem #ou-clock-octave-bit-flip-decoder title="有翻转误差时的解码判据" lean="D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments.noisy_octave_decoder"}
+设 $0\le\eta<1/2$，$X,Y$ 为任意实数。存在可容许选择器 $t$ 及 $0\le p_0\le p_1\le1$，使 $D$ 在 $2M_0(t),24M_2(t)/7,160M_4(t)/31$ 的值依次为 $1/2,1/2+X,1/2+Y$，当且仅当存在 $0<m<1$ 使 $(m+X/w_m,m+Y/w_m)\in\mathcal R_m$。
+:::
+
+两路可同时匹配二、四、六阶矩。加入八阶矩后，同一多项式读数的期望对两路有严格间隔。取
+
+$$
+W(y)=-\frac{25y^2}{1728}+\frac{4921y^4}{1244160}-\frac{35y^6}{82944}+\frac{y^8}{65280}.
+$$
+
+将两路均值相减，选择器 $t$ 的系数恰为 $P(x)=(x^2-4/9)(x^2-9/16)(x^2-25/36)$。由于 $0\le t\le1$，$\int Pt\ge\int\min(P,0)=-23815/13934592$，积分区间均为 $[1/2,1]$。若四项偶数矩都匹配，代入前式会给出 $\int Pt=-157871/84602880$。所以折行的 $W$ 均值比直达至少大 $61973/394813440$。取 $t=\mathbf 1_{\{P<0\}}$ 即达到此读数的下界。这个常数属于极限倍频程。正、负部分的积分在有限倍频程中趋于各自的极限，因此充分高的倍频程也保有正间隔。[八阶分离多项式与精确积分](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302057968)
+
+### 未知标架下的相干霍普夫返回 {#ou-untagged-coherent-hopf-returns}
+
+`MODEL` 让直达和正交折行都接上直达输运的逆算符。对二分量旋量，直达返回是恒等算符。取 [@thm-ou-ch03-imported-rh] 的正纵坐标 $\gamma$，以单位霍普夫底球上角长为 $2\alpha,2\beta$ 的两条正交大圆弧为两边，按 $\tan\alpha=\tan\beta=1/\gamma$ 标定两边。水平提升的两段四元数之积在标量轴和竖直轴上的坐标分别是 $\cos\alpha\cos\beta$ 和 $\sin\alpha\sin\beta$。直达提升选取正实相位，所以折行相对它的纤维角满足 $\tan\theta=\tan\alpha\tan\beta$。相应的二分量左乘算符 $U$ 有特征值 $e^{\pm i\theta}$，其中 $\theta=\arctan(\gamma^{-2})$。同一个未知装配标架和同一个未知高度贯穿全部调用。已知支撑是 $[T,2T)$ 的 $M$ 个相异高度 $\gamma_j$，每次调用将同一正向返回算符施于所选旋量，分路可受相干控制。调用之间可使用与未知参数无关的酉操作、辅助旋量及已标定的实振幅。[返回算符的标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7306410648)
+
+`ARGUED` 若每个高度和每种装配方向都要求零误差，所需的最少调用次数 $n_0$ 在充分大 $T$ 时满足
+$$
+\frac{((2M)!)^{1/(2M)}}{(\prod_j\theta_j)^{1/M}}\le n_0\le\sum_j\left\lceil\frac{\pi}{2\theta_j}\right\rceil,\qquad \theta_j=\arctan(\gamma_j^{-2}).
+$$
+固定一根空间轴，以有号角 $t$ 参数化返回。将中途测量纯化后，最终态与零角最终态的重叠实部是次数至多 $n$ 的三角多项式 $f$。它满足 $|f|\le1$、$f(0)=1$。轴向可以反转，故完美判别要求 $f(\pm\theta_j)=0$。在这 $2M$ 个根处作实插值，并用 Bernstein 不等式 $\|f^{(2M)}\|_\infty\le n^{2M}$，即得下界。对上界，单态的一枚旋量经 $k$ 次返回后，与原态的重叠为 $\operatorname{tr}(U^k)/2=\cos(k\theta_j)$。对充分大 $T$，有 $0<\theta_j<\pi/2$，故 $d_j=\lceil\pi/(2\theta_j)\rceil\ge2$。相干选择两条分路，一条把全部 $d_j$ 次用在这枚旋量上，另一条只用 $d_j-2$ 次，并把余下两次分给一个辅助单态的两枚旋量。$U\otimes U$ 保持辅助单态，两条分路的重叠分处零的两侧或取零，因此可调出零重叠。每个候选高度各准备一组，联合投影到恒等情形的初态。实际高度对应的因子必为零，故精确判别的代价为 $\Theta(MT^2)$。
+
+若两路先验各半，只要求对每个高度、每个标架成功率至少 $3/4$，取 $a=\arctan((2T)^{-2})$、$b=\arctan(T^{-2})$，令 $d$ 为最接近 $\pi/(a+b)$ 的整数。在两个单态中各选一枚旋量调用 $d$ 次，两组均返回单态才判为直达。折行的误判概率是 $\cos^4(d\theta)$。取遍 $[a,b]$ 中所有相位得到的统一成功率下界趋于 $1-\cos^4(\pi/5)/2>0.7858$。即使已知高度，单次调用的态重叠实部也至少为 $\cos\theta$。逐次替换恒等调用，用射影角三角不等式得两最终纯态的射影角至多为 $n\theta$。等先验成功率 $3/4$ 要求迹距离至少为 $1/2$，即射影角至少为 $\pi/6$，故此时的代价为 $\Theta(T^2)$。例如 $[600,1200)$ 有 472 个相异正纵坐标，完美判别的上述下界和上界分别为 276422871 和 632140945 次，双单态实验只用 1809558 次。[472 个高度的逐项区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7319569168) · [书面推导与三个倍频程的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7307493572)
 
 ## 方差校准下一段与两段带符号弧时的分辨 {#ou-signed-orthogonal-noise-boundary}
 

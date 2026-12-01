@@ -18,6 +18,7 @@
  "scenes": [
   {
    "id": "hinge",
+   "chapter": {"zh": "铰链上的角亏", "en": "Deficit around a hinge"},
    "name": "RIGID ORIGAMI",
    "lead": 1.9,
    "tail": 0.5,
@@ -98,6 +99,7 @@
   },
   {
    "id": "spin",
+   "chapter": {"zh": "自旋二的两种偏振", "en": "Two spin-two polarizations"},
    "name": "SPIN TWO",
    "lead": 0.5,
    "tail": 0.6,
@@ -170,6 +172,7 @@
   },
   {
    "id": "wall",
+   "chapter": {"zh": "整数铰链负载", "en": "Integer hinge loads"},
    "name": "THE ROOT-THREE WALL",
    "lead": 0.5,
    "tail": 0.6,

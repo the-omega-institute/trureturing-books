@@ -45,6 +45,10 @@ $$
 
 :::
 
+::: {.viz src="phase-readouts" preset="quaternion-axes" height="500"}
+Turn the second imaginary axis and watch the parallelogram it spans with the first. Its squared area reaches $16/25$ at a right angle and vanishes when the axes align.
+:::
+
 If an observer retains only the antipodal class of each unit quaternion, write $P_a=aa^{\mathsf T}$ for its rank-one projector in a common real four-dimensional frame. This connects the two-axis Hopf readout in Quantum Geometry §38.18 to the dual-clock comparison. With $e=\mathbf 1$ as the common reference, the pairwise readings $\operatorname{tr}(P_eP_U)$, $\operatorname{tr}(P_eP_V)$ and $\operatorname{tr}(P_UP_V)$ are $x^2,y^2,z^2$, respectively. They come from one Frobenius Gram kernel. The triple reading
 
 $$
@@ -248,6 +252,24 @@ Equip every vertex and continuous arc of the $R = 867$ shell graph with two inte
 | $(-1000,\; -204000,\; -215000)$ | $\le 0.331$ | $\le 5.196 \times 10^{10}$ |
 
 Because $\operatorname{Lip}_\infty(A_1^{-1} R) \le 0.331 < 1$, the triangle inequality guarantees **global injectivity** over the entire compact three-dimensional conjugacy space! By invariance of domain, no continuous map from a three-dimensional open interior into $\mathbb{R}^2$ can be injective, so **three real probes are strictly minimal**. At a fixed zero height such as zero #35, even a single zero-shift comparison separates coaxial from geometric dual axes by $+0.0154019\ldots$ (lying strictly in $(0.0146267, 0.0161849)$ across the $\pm 0.01$ phase box), and this zero-shift readout is exactly invariant under arbitrary arc subdivisions that preserve edge-transport products.
+
+**Recovering the distribution of the number of independent clocks from first-arrival probabilities (direct derivation, `ARGUED`).** Finite readouts can identify geometric parameters of the dual clocks. With a Haar preparation, they can also identify how many independent clocks compete to arrive first. Draw a signed partition of $n\ge1$ sites. Conditional on the entire partition, draw an independent Haar representative for each block and put the prescribed signed copy at each site in that block. Suppose each representative supplies an exponential clock of known rate $A>0$, and let $p_r$ be the probability of exactly $r$ blocks. Conditional on $r$, the first arrival time $T$ has survival probability $\Pr(T>t\mid r)=e^{-rAt}$ for $t\ge0$, since all $r$ clocks must arrive after $t$. In the coherent projection model, the amplitude at frequency $\gamma$ is $\mathbb E[e^{i\gamma T}]=L_p(-i\gamma)$, where
+
+$$
+a_r=rA,\qquad L_p(z)=\sum_{r=1}^n\frac{p_r a_r}{a_r+z}.
+$$
+
+The even rational function $J(z)=L_p(z)L_p(-z)$ has residue $p_ra_rL_p(a_r)$ at $-a_r$ and tends to zero at infinity. Its partial fraction expansion is
+
+$$
+J(z)=\sum_{r=1}^n\frac{w_ra_r^2}{a_r^2-z^2},\qquad w_r=2p_rL_p(a_r).
+$$
+
+Since $J(0)=1$, the weights sum to one, and $w_r>0$ exactly when $p_r>0$. The noiseless probability $J(i\gamma)$ is thus a positive mixture of the kernels $a_r^2/(a_r^2+\gamma^2)$.
+
+The weights $w$ uniquely determine $p$. Keep only the positive weights and write $J$ as the function $\sum_r w_ra_r^2/(a_r^2-u)$ of $u=z^2$. Between successive poles it increases strictly from negative to positive infinity. Its numerator has degree one less than the number of poles, so the roots in these intervals account for all its zeros in $u$. The real part of $L_p$ is strictly positive in the closed right half-plane, so $L_p$ must take the negative real zeros and negative poles of $J$ in $z$. Its scale is fixed by $L_p(0)=1$. Conversely, given any probability weights $w$, construct the rational function with these negative zeros and negative poles. The zeros and poles interlace, so with a monic denominator every residue has the sign of the leading numerator coefficient. The value $L(0)$ is the sum of these residues divided by their respective $a_r$. Normalizing to $L(0)=1$ therefore makes all residues positive, and dividing each residue by its $a_r$ gives probability weights $p$. Then $L(z)L(-z)$ and $J(z)$ have identical zeros and poles and both equal one at zero, so they coincide.
+
+Set $x=\gamma^2$. Multiplying the difference of two mixture probabilities by $\prod_r(x+a_r^2)$ gives a polynomial of degree at most $n-1$. Normalization supplies a root at $x=0$, and agreement at any $n-1$ distinct positive frequencies supplies $n-1$ more roots. The difference vanishes identically, so the weights agree. With fewer than $n-1$ fixed frequencies, the linear constraints on $w$ from the readings and normalization have a nonzero homogeneous solution. A sufficiently small perturbation of the uniform weights along this direction gives two positive weight vectors with identical readings and hence two distinct block-count distributions. The exact minimum is therefore $n-1$ readings. Here the frequencies are selectable projection parameters. [Original first-arrival derivation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310709667)
 
 ## 2.3 Optimal Density-$1/(2\pi)$ Zero-Driven Haar Integration on the Standard Model Group {#sec-ou-2-3}
 

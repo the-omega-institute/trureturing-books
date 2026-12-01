@@ -19,6 +19,7 @@
  "scenes": [
   {
    "id": "hook",
+   "chapter": {"zh": "一条正热迹", "en": "One positive heat trace"},
    "name": "KINETIC LEDGER",
    "lead": 1.9,
    "tail": 0.5,
@@ -146,6 +147,7 @@
   },
   {
    "id": "scales",
+   "chapter": {"zh": "两个尺度的配平", "en": "Balancing at two scales"},
    "name": "TWO SCALES",
    "lead": 0.5,
    "tail": 0.6,
@@ -222,6 +224,7 @@
   },
   {
    "id": "ceiling",
+   "chapter": {"zh": "紫外封顶", "en": "The ultraviolet ceiling"},
    "name": "UV CEILING",
    "lead": 0.5,
    "tail": 0.6,

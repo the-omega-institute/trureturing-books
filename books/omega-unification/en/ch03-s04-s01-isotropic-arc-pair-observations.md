@@ -1,4 +1,4 @@
-# 3.4.1.1.1 Endpoints and Hopf Observations of Isotropic Arc Pairs
+# G.1 Endpoints and Hopf Observations of Isotropic Arc Pairs
 
 After traversing a pair of arcs on the unit three-sphere, an observer can record the endpoint spinor or its projection onto the Hopf sphere for a fixed axis. This section studies how leg length and pair count affect recovery of the turn distribution from each record. The clock experiments use the characteristic function $F$, cusp coefficient $A$ and four-center law of the [Poisson preparation and its short-delay expansion](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp).
 
@@ -151,7 +151,7 @@ Can the same endpoint and clock reading hide a difference in transport? On the u
 $$
 8\sin^2(\phi/2)=\frac{4h}{(1+c)(1+k)A}.
 $$
-The resulting bounds $h/2\le \operatorname{dist}^2\le4h$ are sharp as both legs shrink and at the octant, respectively. For example, $c=k=3/5$ gives $h=256/625$ and $\operatorname{dist}^2=8/17$.
+The resulting bounds $h/2\le \operatorname{dist}^2\le4h$ are sharp as both legs shrink and at the octant, respectively. For example, $c=k=3/5$ gives $h=256/625$ and $\operatorname{dist}^2=8/17$. When the input and output frames can be adjusted separately, one scale can be hidden entirely. Any three distinct sufficiently high critical-line heights separate the routes. Selecting heights in each high octave whose normalized scales tend to $1/2,5/6,1$ gives a fourth-order lower bound uniform over frames. [Common-frame criterion and bound](appendix-a-arc-body-transport.md#ou-transport-remounted-heights)
 
 Now rotate both routes about $e_1$ while holding the instrument axes fixed. By the bilateral sign classification, the nine variances agree precisely if $B=LDE$ for even diagonal sign matrices $L,E$. Equality in column one requires $Lv=E_{11}v$. When $v_1>0$, a nonidentity $L$ can occur only if one transverse component vanishes. Its axis is that missing coordinate axis, which $D$ fixes, so $D$ commutes with $L$. The relative rotation would have angle zero or $\pi$, which excludes equality. When $v_1=0$ and both transverse entries are nonzero, the additional $L$ is the half-turn about $e_1$. Conjugation by $D$ makes it the half-turn about $v$, and $E$ must be the half-turn about one of the two transverse coordinate axes. On their plane this product is a rotation through twice the endpoint bearing $\beta$ modulo $\pi$. Hence the variances agree exactly when $2\beta=\phi\bmod\pi$, with $\beta$ measured from $e_2$ toward $e_3$. A transverse coordinate endpoint makes $D$ a signed permutation and gives no such equality for $\phi>0$, consistent with this condition.
 
@@ -392,21 +392,16 @@ $$
 
 Here $P_\ell$ is the Legendre polynomial normalized by $P_\ell(1)=1$. Conditional on $Xu=y$, the vector $Xeu$ is uniform on the latitude circle with dot product $t$ against $y$. This averaging commutes with rotations, so it acts by a scalar in each spherical harmonic degree. Evaluate it at $y$ on the zonal harmonic $z\mapsto P_\ell(y\cdot z)$ to find the scalar $P_\ell(t)$. Expanding $\|F-R_eF\|_2^2$ gives the formula.
 
-The two relative rotation axes above have cosine $662/1187$. The angle of $e$ has cosine $2(562/625)^2-1$. Resolving $u$ along and perpendicular to the axis of $e$ gives $t=13654421/18546875$. Set $z_\theta=t+i\sqrt{1-t^2}\cos\theta$. The Legendre integral gives $P_\ell(t)=\pi^{-1}\int_0^\pi z_\theta^\ell\,d\theta$. Since $|z_\theta|\le1$, every $\ell\ge4$ satisfies
+Let $M(t)=\max_{\ell\in\{1,2,3,4,5,7,8\}}P_\ell(t)$. These seven polynomials give the maximum over all positive degrees on $[-1,1]$. Even moments in the integral representation bound the high degrees, and rational Bernstein coefficients compare the remaining polynomials. Each listed degree uniquely attains the maximum at some rational axis dot product. For $-1<t<1$ and $0<r<1$, the sharp bound is
 
 $$
-|P_\ell(t)|\le\frac1\pi\int_0^\pi|z_\theta|^4\,d\theta
-=\frac{3+2t^2+3t^4}{8}<t.
+\left\|F-\int F\right\|_2\le
+\frac{E_{2,r}}{\sqrt{4r(1-r)(1-M(t))}} .
 $$
 
-The last inequality follows from $73/100<t<74/100$. Both $P_2(t)=(3t^2-1)/2$ and $P_3(t)=(5t^3-3t)/2$ are also strictly below $P_1(t)=t$. Thus for $0<r<1$,
+Any nonzero spherical harmonic of a maximizing degree attains equality. At $t=1$ every readout survives the comparison. At $t=-1$ the even degrees survive. The two relative axes of the native loops have cosine $662/1187$, and the angle of $e$ has cosine $2(562/625)^2-1$. This gives $t=13654421/18546875>1/3$. On $[1/3,1]$ we have $M(t)=t$, giving the sharp linear-readout bound for this loop pair. [Proof and rational replay for all axis angles](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7319589845)
 
-$$
-\left\|F-\int F\right\|_2
-\le\frac{E_{2,r}}{\sqrt{4r(1-r)(1-t)}} .
-$$
-
-Every nonzero linear readout $f(y)=v\cdot y$ attains equality. The optimal constant applies on the space of one-choice-invariant readouts. [Integral representation of Legendre polynomials](https://dlmf.nist.gov/18.10.E5)
+If the readout retains only the unoriented axis $[Xu]\in\mathbb{RP}^2$, then $f$ is even. The sharp denominator uses $M_{\rm ev}(|t|)=\max_{\ell\in\{2,4,6,8,10,14\}}P_\ell(|t|)$ in place of $M(t)$. Each of these degrees is the unique maximizer at some rational dot product. Even moments of the integral and rational Bernstein coefficients cover the remaining even degrees. At $t=1/2$, the spherical readout gives a maximum of $1/2$, while the unoriented-axis readout gives $P_6(1/2)=331/1024$. At $|t|=1$ the two word classes give the same unoriented axis. [Sharp bound and replay for unoriented axes](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7320159459)
 
 With the zero sampling above, we have $E_{2,r}=E_{2,T}$ and the marginal for the leftmost written factor satisfies $|r-1/2|\le\Delta$. For $\Delta<1/2$ the denominator can therefore be bounded below by $\sqrt{(1-4\Delta^2)(1-t)}$. On this space the sampling bias enters the squared difference only through the probability that the leftmost factors differ, so the relative loss is quadratic in the bias. The value of $t$ comes from the tangent transport of the equal-clock loops.
 
@@ -966,7 +961,7 @@ The third reading falls beyond both seams. Along unit directions on those four l
 
 ### Choosing coordinates to recover the rotation of one spinor {#ou-adaptive-hopf-coordinate-recovery}
 
-With a fresh copy of the same spinor at every setting, two calibrated gate instructions turn a signed Hopf reading into a coordinate of the rotation matrix. Five adaptively chosen coordinates determine the rotation matrix of an individual input and hence its spinor up to the overall sign $q\sim -q$. [Spinor readout with labeled gates, including coordinate selection, error bounds, and a four-reading counterexample](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-labeled-gate-spinor-readout)
+With a fresh copy of the same spinor at every setting, two calibrated gate instructions turn a signed Hopf reading into a coordinate of the rotation matrix. Five adaptively chosen coordinates determine the rotation matrix of an individual input and hence its spinor up to the overall sign $q\sim -q$. [Spinor readout with labeled gates, including coordinate selection, error bounds, and a four-reading counterexample](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-labeled-gate-spinor-readout)
 
 ### Aperture threshold for unoriented Hopf readouts {#ou-unoriented-hopf-layer}
 
@@ -980,7 +975,7 @@ A third labeled unoriented axis can remove all these ambiguities. For example, t
 
 ## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence}
 
-With an unknown preparation phase, whether a known gate preserves the clock equivalence depends on where it acts. The two placements use the setup for [clock readouts on Poisson preparations](ch03-s04-poisson-preparations-and-clock-readouts.md).
+With an unknown preparation phase, whether a known gate preserves the clock equivalence depends on where it acts. For a known seed whose three coordinates of $R_{q_*}i$ have nonzero, pairwise distinct absolute values, repeat all [four labelled settings](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings) on the same unknown bilateral gate at $t_k=\phi+2\pi k/3$, $k=0,1,2$, with one common unknown offset $\phi$. The twelve readings recover the constant and the two first-harmonic coefficients relative to that offset. The two placements use the setup for [clock readouts on Poisson preparations](ch03-s04-poisson-preparations-and-clock-readouts.md).
 
 [Double-gate clock equivalence and Hopf transport derivations](appendix-a-native-gate-calibration-and-clocks.md#ou-hopf-clock-equivalence-details)
 
