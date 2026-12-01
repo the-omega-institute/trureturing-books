@@ -195,3 +195,65 @@ $$
 这里 $-F_{pp}(n,p)=c^{-2}/[n(p^2-c^{-2}/n^2)^{3/2}]$ 为正，分母随 $n$ 严格递增。事实上，导数 $\partial_n(-F_{pp})=-c^{-2}n(n^2p^2+2c^{-2})/(n^2p^2-c^{-2})^{5/2}$ 在上述紧致类时范围内的最大值严格小于零。三角权重非负，且 $d_i$ 在一个开区间上非零，故 $H_i$ 连续且严格递减。于是 $H_i(\max_{I_i}N)\le\Delta_i\le H_i(\min_{I_i}N)$，反演值 $H_i^{-1}(\Delta_i)$ 落在该格的钟速范围内。
 
 在每个 $s\in J$ 取最近中点的反演值作为 $\widehat N(s)$。从 $s$ 到该格内任一点的距离至多为 $\ell'$，故 $\|\widehat N-N\|_{\infty,J}\le\min\{M-m,KB/k\}$。结合 $A/2$ 的下界，$q\ge3$ 次预定的精确读数所能达到的最优最坏情形一致误差为 $\Theta(\min\{M-m,KB/q\})$，比较常数与 $q$ 无关。
+
+## 终点读钟有误差时，沿途次序还能分辨多细？ {#ou-lapse-noisy-budget-order}
+
+`ARGUED` 在一小段路上放慢速度，再在已知钟速的路段补回同样的坐标时间。把这两处的调速方向都反过来再走一次，两次终点读数之差便可用来估计第一段的钟速。调速段越短，定位越精细，但给定的加速度上限也使读数之差对钟速越来越不敏感。
+
+沿用长为 $L$ 的路线和长为 $B>0$ 的闭区间 $J$。剖面 $N$ 取值于 $[m,M]$，其中 $0<m<M$，满足 $\operatorname{Lip}(N)\le K$（$K>0$），且在 $J$ 外恒为 $m$。固定参照点 $y$ 和半径 $\rho>0$，使 $[y-\rho,y+\rho]\subset(0,L)\setminus J$。把慢度限于固定区间 $[p_-,p_+]$，即坐标速度 $v=1/p$ 限于 $[1/p_+,1/p_-]$。设 $p_-<p_0=T/L<p_+$，且 $mp_->\sqrt{2}/c$。每次所用的慢度 $p$ 绝对连续，满足 $\int_0^L p\,ds=T$，纵向坐标加速度几乎处处满足 $|dv/dt|=|p'|/p^3\le A$，其中 $A>0$ 固定。
+
+预先选定 $q\ge3$ 个控制，第 $j$ 次观测为 $\tau_N(p_j)+e_j$，其中 $|e_j|\le\varepsilon$。对所有容许剖面和误差取最坏情形，再对控制的选择和由读数构造的估计取下确界，记所得的 $J$ 上一致误差为 $R(q,\varepsilon)$。固定上述模型参数后，对一切 $q\ge3$ 和充分小的 $\varepsilon\ge0$ 都有
+
+$$
+R(q,\varepsilon)\asymp\max\{q^{-1},\varepsilon^{1/3}\},
+\qquad R(q,\varepsilon)\le M-m .
+$$
+
+比较常数和噪声阈值可依赖路线、参照区间、钟速与慢度范围、$p_0,c,K,A$，均与 $q,\varepsilon$ 无关。
+
+**用已知背景标定一对读数。** 取光滑非负函数 $\psi$，支撑紧含于 $(-1,1)$，且 $P=\int_{-1}^1\psi(u)\,du>0$。对 $0<r\le\rho$ 记 $I_z=[z-r,z+r]$。取中点 $x$ 使 $I_x\subset J$，则 $I_x$ 与 $I_y$ 不交。令
+
+$$
+d_z(s)=\kappa r\psi((s-z)/r),\qquad
+p^{\pm}(s)=p_0\pm(d_x(s)-d_y(s)).
+$$
+
+两处凸起的积分同为 $\kappa r^2P$，故两次都在 $T$ 抵达。固定 $\kappa>0$ 使 $\kappa\rho\|\psi\|_\infty\le\min\{p_0-p_-,p_+-p_0\}$ 且 $\kappa\|\psi'\|_\infty\le A p_-^3$。由于两处支撑不交，这组控制对所有这样的 $x,r$ 都满足慢度和加速度限制。
+
+记 $G(n,d)=F(n,p_0+d)-F(n,p_0-d)$，其中 $F(n,p)=\sqrt{n^2p^2-c^{-2}}$ 是终点读数 $\tau_N(p)=\int_0^L F(N(s),p(s))\,ds$ 的核。用常值钟速 $n$ 标定目标区间，得到 $H_r(n)=\int_{I_x}G(n,d_x(s))\,ds$。平移保持该积分，参照区间对原始读数之差的贡献便是 $-H_r(m)$。用 $H_r(m)$ 校正这个差值，恰好得到
+
+$$
+\Delta_x=\tau_N(p^+)-\tau_N(p^-)+H_r(m)
+=\int_{I_x}G(N(s),d_x(s))\,ds .
+$$
+
+在紧矩形 $[m,M]\times[p_-,p_+]$ 上，混合偏导数满足
+
+$$
+F_{np}(n,p)=\frac{np(n^2p^2-2c^{-2})}{(n^2p^2-c^{-2})^{3/2}},
+\qquad 0<\lambda\le F_{np}(n,p)\le\Lambda .
+$$
+
+正下界来自 $mp_->\sqrt{2}/c$。对 $d=d_x(s)\ge0$，有 $\partial_n G(n,d)=\int_{p_0-d}^{p_0+d}F_{np}(n,p)\,dp\ge2\lambda d$，于是 $H_r'(n)\ge 2\lambda\kappa P r^2$。逐点单调性给出 $H_r(\min_{I_x}N)\le\Delta_x\le H_r(\max_{I_x}N)$，精确反演值便落在局部钟速范围内。
+
+两次原始读数各有至多 $\varepsilon$ 的误差，加回背景后的差值与 $\Delta_x$ 至多相差 $2\varepsilon$。先把这个观测值截到 $[H_r(m),H_r(M)]$ 内，再用 $H_r^{-1}$ 反演，记结果为 $\widehat n_x$。截断只会缩短到真值的距离，而 $I_x$ 上的钟速与 $N(x)$ 至多相差 $Kr$，故
+
+$$
+|\widehat n_x-N(x)|\le Kr+\frac{\varepsilon}{\lambda\kappa P r^2}.
+$$
+
+当 $\varepsilon>0$ 时，固定 $b>0$，取 $r=b\varepsilon^{1/3}$。令噪声足够小，使 $r\le\min\{\rho,B/4\}$。把 $J$ 等分成 $k=\min\{\lfloor q/2\rfloor,\lfloor B/(2r)\rfloor\}$ 格，在各格中点各用上述一对控制。每格都容得下 $I_x$，且 $1\le k$、$2k\le q$。余下次数可用基准慢度 $p_0$。在 $J$ 上取最近中点的估计值，至多再增加 $KB/(2k)$ 的误差。因 $B/k\le C\max\{B/q,r\}$，便得到所求上界。反演值总在 $[m,M]$ 内，一致误差自然至多为 $M-m$。当 $\varepsilon=0$ 时，前节的精确读数构造已给出同阶上界，只需缩小其中的调速幅度，使之落在此处的固定慢度带内。
+
+**把同一个峰移到相邻路段。** 在 $J$ 内取相邻的两个长为 $r$ 的区间，内部不交，设前一段的左端为 $s_0$。固定支撑紧含于 $(0,1)$ 的光滑非负函数 $\beta$，其最大值为一。令 $h(s)=a\beta((s-s_0)/r)$，其中 $a=\alpha r$，固定 $\alpha>0$ 使 $\alpha\|\beta'\|_\infty\le K$。对充分小的 $r$ 有 $a\le M-m$。两条容许剖面 $N_1(s)=m+h(s)$ 和 $N_2(s)=m+h(s-r)$ 有相同的钟速弧长分布，而 $\|N_1-N_2\|_{\infty,J}=a$。
+
+对任一容许控制 $p$，先从两次积分中各减去共同背景 $\tau_m(p)$。令 $D(h,p)=F(m+h,p)-F(m,p)$，再按平移配对，得到
+
+$$
+\tau_{N_1}(p)-\tau_{N_2}(p)
+=\int_{s_0}^{s_0+r}
+\bigl[D(h(s),p(s))-D(h(s),p(s+r))\bigr]\,ds .
+$$
+
+由混合偏导数的上界，$|\partial_p D(h,p)|\le\Lambda h$。加速度限制给出 $|p'|\le A p_+^3$，故两处慢度至多相差 $A p_+^3 r$。在长为 $r$ 的支撑区间上积分，每个控制都满足 $|\tau_{N_1}(p)-\tau_{N_2}(p)|\le\Lambda A p_+^3 a r^2=C r^3$，其中 $C=\Lambda A p_+^3\alpha$ 与读数次数无关。
+
+给定充分小的 $\varepsilon>0$，取 $r=(2\varepsilon/C)^{1/3}$。两个精确读数向量的逐坐标中点与任一向量都相差至多 $\varepsilon$。从同一观测值作估计，在其中一条剖面上的一致误差至少为 $a/2$。另一方面，零误差也是容许的，前节的 Borsuk–Ulam 构造对这里每组预定控制仍给出同读数的两条剖面，从而给出与 $\min\{M-m,KB/q\}$ 同阶的下界。两个下界取大者，即与上界相合。
