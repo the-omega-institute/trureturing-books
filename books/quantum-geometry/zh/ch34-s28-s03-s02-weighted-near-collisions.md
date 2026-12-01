@@ -218,7 +218,7 @@ $d>0$ 时，$c$ 严格介于零与一之间。两矩稳定性给出的两个理�
 
 对实际 ζ 纵坐标，可按前一节在 $X=e^{-D}T^\beta$ 以上截取尾段，并取 $\delta=\log T$、$g_\gamma=\gamma/r$。给定 $H=\exp(cT^\beta\log T)$，可取 $N=\lfloor HT^2/r\rfloor_++1$，使网格误差不超过 $rB/(2T^2)$。要得到有限的起点范围，还需在某个 $L=L(T)$ 上证明相应的严格预算 $KNE_p(2/L)<(\log T)^{2p}$。目标阶数 $p$ 随 $T^\beta\log T$ 增长。对固定的有限尾段和固定 $p$，随着 $L$ 增大，$E_p(2/L)$ 最终等于精确碰撞质量 $E_p(0)$。若要量化 $L$，仍须控制正分辨率下的加权近碰撞。Tao、Trudgian 与 Yang 的定义 7 计数的是单位尺度的无权四元组，定理 64 的估计适用于固定的 $\sigma\ge7/10$。临界线尾段的增长阶数加权界仍待证。 [定义 7 与定理 64](https://arxiv.org/html/2501.16779v1) · [研究问题](https://github.com/the-omega-institute/trureturing/issues/33519)
 
-设 $x=e^{s/r}>1$，则时间 $s$ 处的单频项是 $x^{i\gamma}$。Ford 与 Zaharescu 的显式公式给出 $t>1$ 时的累积和 $\sum_{0<\gamma\le t}x^\rho$。令 $n_x$ 为最接近 $x$ 的素数幂，$\theta=\log(x/n_x)$。主项等于 $-\Lambda(n_x)/(2\pi)$ 乘以 $\int_0^t e^{i\theta u}\,du$。在黎曼猜想下，除以 $\sqrt{x}$ 后的累积和就是按重数计入的纵坐标相位和。 [Ford 与 Zaharescu，引理 1](https://arxiv.org/pdf/math/0405459)
+设 $x=e^{s/r}>1$，则时间 $s$ 处的单频项是 $x^{i\gamma}$。Ford 与 Zaharescu 的显式公式给出 $t>1$ 时的累积和 $\sum_{0<\gamma\le t}x^\rho$。令 $n_x$ 为最接近 $x$ 的素数幂，$\theta=\log(x/n_x)$。主项等于 $-\Lambda(n_x)/(2\pi)$ 乘以 $\int_0^t e^{i\theta u}\,du$。应用 [@conj-riemann-hypothesis]，除以 $\sqrt{x}$ 后的累积和就是按重数计入的纵坐标相位和。 [Ford 与 Zaharescu，引理 1](https://arxiv.org/pdf/math/0405459)
 
 取权重 $w(u)=u/(u^2+1/4)$，记 $J_\theta(X,T)=\int_X^T w(u)e^{i\theta u}\,du$。对 $1/2\le X\le T$，
 
@@ -238,7 +238,7 @@ w(T)R(T)-w(X)R(X)-\int_X^T w'(u)R(u)\,du.
 $$
 若 $w\ge0$ 且递减，三角不等式与对 $wE$ 的分部积分把误差控制在 $2w(X)E(X)+\int_X^T w(u)E'(u)\,du$ 以内。右端的 $w(T)E(T)$ 正好相消。
 
-当 $T\ge X>1$、$x>1$ 且黎曼猜想成立时，引理 1 允许取 $E(u)=A\log^2(2xu)+B\log(2u)$，其中 $A=K\sqrt{x}$、$B=K/(\sqrt{x}\log x)$，$K$ 是原显式公式的统一误差常数。用 $w(u)\le1/u$ 积掉包络的导数，得到
+当 $T\ge X>1$、$x>1$ 时，应用已证的黎曼猜想，引理 1 允许取 $E(u)=A\log^2(2xu)+B\log(2u)$，其中 $A=K\sqrt{x}$、$B=K/(\sqrt{x}\log x)$，$K$ 是原显式公式的统一误差常数。用 $w(u)\le1/u$ 积掉包络的导数，得到
 $$
 \left|\sum_{X<\gamma\le T} w(\gamma)e^{i\gamma\log x}
       +\frac{\Lambda(n_x)}{2\pi\sqrt{x}}J_\theta(X,T)\right|
@@ -343,7 +343,7 @@ $$
 
 Stirling 公式给出前因子 $O(\sqrt p)$。如果至少 $\kappa p$ 个指标满足 $p w_j^2/V\ge a$，其中 $\kappa,a>0$ 与 $p$ 无关，那么乘积至多为 $[1-(1-e^{-a/2})^2]^{\kappa p}$。
 
-在 RH 下，取 $X=e^{-K}T^\beta$，固定 $K$ 和 $0<\beta<1$，取 $p\asymp X\log X$，按不同纵坐标合并重数，令 $w_\gamma=m_\gamma\gamma/(1/4+\gamma^2)$。用[对数尺度尾段的重数平方和上界](ch34-s28-s03-s02-mobius-and-spectra.md#thm-ch31-logarithmic-missing-window) $\sum_{0<\gamma\le Y}m_\gamma^2=O(Y\log Y)$。Riemann–von Mangoldt 公式对每个固定 $C\ge2$ 给出 $\sum_{X<\gamma\le CX}m_\gamma\sim(C-1)X\log X/(2\pi)$。Cauchy–Schwarz 因而给出此带中互异纵坐标数 $M\gg CX\log X$，隐含下界常数可取为与 $C$ 无关，取定 $C$ 后让 $X$ 充分大。可选固定 $C$ 使 $M\ge2p$，且最终 $CX\le T$。每个带内权重至少为 $1/(2CX)$。由 $V=O(\log X/X)$，这些指标满足上式的折减条件。另一方面，对角和中恰好选取 $p$ 个不同带内指标的项给出
+应用 [@conj-riemann-hypothesis]，取 $X=e^{-K}T^\beta$，固定 $K$ 和 $0<\beta<1$，取 $p\asymp X\log X$，按不同纵坐标合并重数，令 $w_\gamma=m_\gamma\gamma/(1/4+\gamma^2)$。用[对数尺度尾段的重数平方和上界](ch34-s28-s03-s02-mobius-and-spectra.md#thm-ch31-logarithmic-missing-window) $\sum_{0<\gamma\le Y}m_\gamma^2=O(Y\log Y)$。Riemann–von Mangoldt 公式对每个固定 $C\ge2$ 给出 $\sum_{X<\gamma\le CX}m_\gamma\sim(C-1)X\log X/(2\pi)$。Cauchy–Schwarz 因而给出此带中互异纵坐标数 $M\gg CX\log X$，隐含下界常数可取为与 $C$ 无关，取定 $C$ 后让 $X$ 充分大。可选固定 $C$ 使 $M\ge2p$，且最终 $CX\le T$。每个带内权重至少为 $1/(2CX)$。由 $V=O(\log X/X)$，这些指标满足上式的折减条件。另一方面，对角和中恰好选取 $p$ 个不同带内指标的项给出
 
 $$
 D_p\ge (p!)^2\binom{M}{p}(2CX)^{-2p}
@@ -385,7 +385,7 @@ $$
 
 对较大纵坐标为 $h$ 的一对，较小纵坐标至少为 $h-\delta\ge h/2$。于是其权重至多为 $2m_i m_j/h^2$。把 $1/h^2$ 写成 $1/T^2+\int_h^T 2y^{-3}\,dy$，交换有限和与积分，得到总权重至多为 $2B(T)/T^2+4\int_X^T B(y)y^{-3}\,dy$。代入累计上界并积分即得结论。 [有限加权上界的 Lean 证明](lean:D5/S3/Fourier/Concentration/WeightedClosePairTail.weighted_close_pairs_le)
 
-在 RH 下，对不同正纵坐标合并重数并令 $w_\gamma=m_\gamma\gamma/(1/4+\gamma^2)$。本章的频率为 $g_\gamma=\gamma/r$，其中 $r>0$，所以频率差上限 $\eta$ 对应纵坐标差上限 $\delta=r\eta$。取 $0\le\eta\le1/(4r\log T)$。将高度 $y$ 的 Montgomery 函数在 $[0,1]$ 上按 $2(1-\alpha)$ 平均。文献中一致的展开式给出 $O(1)$ 的平均。平均后的每对都带因子 $2(1-\cos u)/u^2$，其中 $u=(\gamma_i-\gamma_j)\log y$，零点取连续值一。因此所有贡献非负。纵坐标差至多为 $\delta$ 的配对满足 $|u|\le1/4$，这个因子及 Montgomery 的因子 $4/[4+(\gamma_i-\gamma_j)^2]$ 都有正的绝对下界。去掉其他配对并乘回归一化因子，得到 $B(y)\ll y\log y$，对充分大的 $X$ 一致成立。 [Baluyot、Goldston、Suriajaya 与 Turnage-Butterbaugh，定理 1](https://arxiv.org/abs/2306.04799)
+应用 [@conj-riemann-hypothesis]，对不同正纵坐标合并重数并令 $w_\gamma=m_\gamma\gamma/(1/4+\gamma^2)$。本章的频率为 $g_\gamma=\gamma/r$，其中 $r>0$，所以频率差上限 $\eta$ 对应纵坐标差上限 $\delta=r\eta$。取 $0\le\eta\le1/(4r\log T)$。将高度 $y$ 的 Montgomery 函数在 $[0,1]$ 上按 $2(1-\alpha)$ 平均。文献中一致的展开式给出 $O(1)$ 的平均。平均后的每对都带因子 $2(1-\cos u)/u^2$，其中 $u=(\gamma_i-\gamma_j)\log y$，零点取连续值一。因此所有贡献非负。纵坐标差至多为 $\delta$ 的配对满足 $|u|\le1/4$，这个因子及 Montgomery 的因子 $4/[4+(\gamma_i-\gamma_j)^2]$ 都有正的绝对下界。去掉其他配对并乘回归一化因子，得到 $B(y)\ll y\log y$，对充分大的 $X$ 一致成立。 [Baluyot、Goldston、Suriajaya 与 Turnage-Butterbaugh，定理 1](https://arxiv.org/abs/2306.04799)
 
 这给出 $R_1(\eta)\ll(\log X+1)/X$。由固定计数差的上界，加权近碰撞质量 $E_p(\eta)$ 中残余次数恰为一的部分至多为 $p^2 D_{p-1}R_1(\eta)$。沿用固定 $K$ 和 $0<\beta<1$ 的截点 $X=e^{-K}T^\beta$，并取 $p\asymp X\log X$ 时，对角估计使这部分相对 $p!V^p$ 保留指数折减，因为 $V\asymp\log X/X$ 且 $p$ 倍的多项式因子可被吸收。残余次数随 $p$ 增长时，仍需额外的算术输入。
 
@@ -409,7 +409,7 @@ $
 
 末项不等式取指数级数在 $\sqrt{\rho x}$ 处的第 $D$ 项，再将两边平方。两个上界均与频率分辨率无关。 [共同计数上界的 Lean 证明](lean:D5/S3/Fourier/Concentration/FiniteMultinomialOverlap.weighted_overlap_le_diagonal)
 
-沿用上文的 ζ 尾段，固定 $K$ 与 $0<\beta<1$，取 $X=e^{-K}T^\beta$ 及 $p\asymp X\log X$。在 RH 与所引重数估计下，$W^2/V=O(p(\log T)^2)$。对所有 $p/2\le k\le p$，对角估计可用相同的常数 $A,c>0$。区间 $(X,CX]$ 提供至少固定倍数的 $p$ 个指标，在这些指标上 $kw_j^2/V$ 对该范围内的 $k$ 有统一的正下界。Stirling 公式产生的 $O(\sqrt{k})$ 因子可吸收到指数中。令 $L=\log T$，取 $\rho=(L\log L)^{-2}$。于是 $2\sqrt{\rho x}=O(p/\log L)$。若 $D\le\varepsilon p/\log L$，截断代价 $D\log(1/\rho)$ 至多为 $(2+o(1))\varepsilon p$。任取固定的 $0<\varepsilon<c/2$，整个截断范围都有与 $\eta$ 无关的指数节省。实际纵坐标的剩余近碰撞质量仍需对截断以上的残余次数作估计。 [重数估计，定理 1 与第 7 节](https://arxiv.org/abs/2306.04799)
+沿用上文的 ζ 尾段，固定 $K$ 与 $0<\beta<1$，取 $X=e^{-K}T^\beta$ 及 $p\asymp X\log X$。应用已证的黎曼猜想与所引重数估计，$W^2/V=O(p(\log T)^2)$。对所有 $p/2\le k\le p$，对角估计可用相同的常数 $A,c>0$。区间 $(X,CX]$ 提供至少固定倍数的 $p$ 个指标，在这些指标上 $kw_j^2/V$ 对该范围内的 $k$ 有统一的正下界。Stirling 公式产生的 $O(\sqrt{k})$ 因子可吸收到指数中。令 $L=\log T$，取 $\rho=(L\log L)^{-2}$。于是 $2\sqrt{\rho x}=O(p/\log L)$。若 $D\le\varepsilon p/\log L$，截断代价 $D\log(1/\rho)$ 至多为 $(2+o(1))\varepsilon p$。任取固定的 $0<\varepsilon<c/2$，整个截断范围都有与 $\eta$ 无关的指数节省。实际纵坐标的剩余近碰撞质量仍需对截断以上的残余次数作估计。 [重数估计，定理 1 与第 7 节](https://arxiv.org/abs/2306.04799)
 
 ## 可逐点匹配的高阶残余项 {#matched-residual-occupations}
 
@@ -481,7 +481,7 @@ $$
 \left(\frac{d!e^d}{d^d}\right)^2
 \exp\!\left(-\sum_j(1-e^{-d w_j/W})^2\right).
 $$
-由 Stirling 公式，前因子渐近于 $2\pi d$。在 RH 下沿用上文合并重数的 ζ 尾段权重，并取 $d\asymp p\asymp X\log X$。在固定区间 $(X,CX]$ 内，至少有常数倍 $X\log X$ 个不同纵坐标，且各自满足 $w_j\ge1/(2CX)$。这些指标满足 $d w_j/W\gg1/\log T$，因此折减项之和至少为常数倍 $d/(\log T)^2$。另一方面，由 $x\ge0$ 时 $1-e^{-x}\le x$，该和至多为 $d^2 V/W^2=O(d/(\log T)^2)$。在 $d=p$ 时，归一化上界的量级为 $p\exp(-\Theta(p/(\log T)^2))$。而缺失窗口的矩预算即使只取一个网格点，也要求归一化质量至多为 $\exp(-2p\log\log T+O(p))$。仍需估计互斥对中满足频率条件的权重比例。 [Stirling 展开，DLMF §5.11(i)](https://dlmf.nist.gov/5.11.E1)
+由 Stirling 公式，前因子渐近于 $2\pi d$。沿用上文合并重数的 ζ 尾段权重，并取 $d\asymp p\asymp X\log X$。在固定区间 $(X,CX]$ 内，至少有常数倍 $X\log X$ 个不同纵坐标，且各自满足 $w_j\ge1/(2CX)$。这些指标满足 $d w_j/W\gg1/\log T$，因此折减项之和至少为常数倍 $d/(\log T)^2$。另一方面，由 $x\ge0$ 时 $1-e^{-x}\le x$，该和至多为 $d^2 V/W^2=O(d/(\log T)^2)$。在 $d=p$ 时，归一化上界的量级为 $p\exp(-\Theta(p/(\log T)^2))$。而缺失窗口的矩预算即使只取一个网格点，也要求归一化质量至多为 $\exp(-2p\log\log T+O(p))$。仍需估计互斥对中满足频率条件的权重比例。 [Stirling 展开，DLMF §5.11(i)](https://dlmf.nist.gov/5.11.E1)
 [乘积界的 Lean 证明](lean:D5/S3/Fourier/Concentration/DisjointSupportOccupationMass.scaled_disjoint_mass)
 
 
