@@ -963,7 +963,7 @@ $$
 
 ### 选择坐标以确定单个旋子的转动 {#ou-adaptive-hopf-coordinate-recovery}
 
-若每次读出都在同一旋子的新副本上进行，两条已标定的门指令就能把有符号的霍普夫读数化为转动矩阵的一个坐标。依次选取探针轴时，五项自适应坐标足以确定单个输入的转动矩阵，旋子由此确定到整体符号 $q\sim -q$。 [带标签卦门的旋子读出：坐标选择、误差估计与四项反例](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-labeled-gate-spinor-readout)
+若每次读出都在同一旋子的新副本上进行，两条已标定的门指令就能把有符号的霍普夫读数化为转动矩阵的一个坐标。依次选取探针轴时，五项自适应坐标足以确定单个输入的转动矩阵，旋子由此确定到整体符号 $q\sim -q$。 [带标签卦门的旋子读出：坐标选择、误差估计与四项反例](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-labeled-gate-spinor-readout)
 
 ### 无向霍普夫读数的口径阈值 {#ou-unoriented-hopf-layer}
 
@@ -977,7 +977,7 @@ $$
 
 ## 双门时钟等价与霍普夫输运 {#ou-hopf-clock-equivalence}
 
-从相位未知的制备出发，可考察已知门在输出侧与制备侧保持等价的条件。取已知种子使 $R_{q_*}i$ 的三个坐标绝对值非零且两两不同。在 $t_k=\phi+2\pi k/3$、$k=0,1,2$ 的三处相位，对同一未知双侧门重复[四个带标号的读数设置](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings)，其中 $\phi$ 为共有的未知偏移量。所得十二个读数确定相对于该偏移量的常数项与两个一次谐波系数。两侧插入方式对应 [泊松制备中的时钟读出](ch03-s04-poisson-preparations-and-clock-readouts.md)。
+从相位未知的制备出发，可考察已知门在输出侧与制备侧保持等价的条件。取已知种子使 $R_{q_*}i$ 的三个坐标绝对值非零且两两不同。在 $t_k=\phi+2\pi k/3$、$k=0,1,2$ 的三处相位，对同一未知双侧门重复[四个带标号的读数设置](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings)，其中 $\phi$ 为共有的未知偏移量。所得十二个读数确定相对于该偏移量的常数项与两个一次谐波系数。两侧插入方式对应 [泊松制备中的时钟读出](ch03-s04-poisson-preparations-and-clock-readouts.md)。
 
 [双门时钟等价与霍普夫输运的推导](appendix-a-native-gate-calibration-and-clocks.md#ou-hopf-clock-equivalence-details)
 
