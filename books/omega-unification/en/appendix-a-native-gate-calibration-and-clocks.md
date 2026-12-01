@@ -669,6 +669,34 @@ The first two identities follow from the curvature formula and the third from th
 
 There is an explicit recovery step. Wherever $Xf$ or $Yf$ is nonzero, choose that direction $D$. Then $f=(1-(DK)/(4Df))/2$. Starting from such a point, the three recovered derivatives determine the value elsewhere by integration. If $Xf=Yf=0$ everywhere, the bracket makes $f$ constant. This identification uses oriented frame readings and their variation with basepoint. Measuring only unsigned frame angles loses the signs used to obtain the directional derivatives.
 
+## Proper time from two oriented Hopf axes {#ou-two-axis-proper-time}
+
+`ARGUED` Two calibrated nonparallel oriented body axes $m,n$ determine the spatial rotation of a spinor from their Hopf vectors. Form the frame $m,(n-cm)/\sqrt{1-c^2},(m\times n)/\sqrt{1-c^2}$ with $c=m\cdot n$. The two vectors determine the rotated frame by the same formulas. Given a continuous record and known signed starting spinor, lifting this rotation path recovers the signed trajectory.
+
+For body velocity $\xi=\bar q\dot q$, the stacked report derivative has squared norm $4\xi^{\mathsf T}(2I-mm^{\mathsf T}-nn^{\mathsf T})\xi$. Its weakest singular value is $2\sqrt{\mu}$, with $\mu=1-|c|$, and orthogonal axes maximize it. At a fixed calibrated attitude, the sharp derivative inversion factor is $1/(2\sqrt\mu)$. For two spinors $p,q$, put $d=\min(|p-q|,|p+q|)$. Their stacked chord $E$ is at least $2\sqrt\mu\,d\sqrt{1-d^2/4}$, also sharply. With the same signed start and a uniform report discrepancy $\epsilon<2\sqrt\mu$, their signed trajectories stay on the near branch and $\|p-q\|_\infty\le\rho=\sqrt{2-2\sqrt{1-\epsilon^2/(4\mu)}}$. [Two-axis derivation and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302297755)
+
+### Finite readings and signed lift choices {#ou-two-axis-sampled-proper-time}
+
+`ARGUED` Let $R_j$ be the exact rotations at sample times $T_j$ in the static product spacetime, with speed cap $0<v<1$. The known signed start and any prescribed signed end must project to the corresponding samples. Put $\Delta_j=T_j-T_{j-1}$. A candidate signed sequence of sample lifts, with consecutive spherical distances $d_j$, is feasible exactly when $d_j\le v\Delta_j$ for every $j$. Its exact proper-time interval is
+
+$$
+\left[\sqrt{1-v^2}\sum_j\Delta_j,\ \sum_j\sqrt{\Delta_j^2-d_j^2}\right].
+$$
+
+Shortest arcs at constant speeds attain the upper endpoint. Append finite retracings and reparametrize at constant speed on each interval to reach the other values. With no prescribed terminal sign, choose the nearer lift on each edge, at distance $a_j=\theta_j/2$ for the principal relative rotation angle $\theta_j$. If the required terminal sign is opposite, there must be an odd number of farther choices at distances $b_j=\pi-a_j$. The maximum is the near-sequence maximum less the smallest penalty $\sqrt{\Delta_j^2-a_j^2}-\sqrt{\Delta_j^2-b_j^2}$ among edges with $b_j\le v\Delta_j$. With all samples equal to one signed spinor, the interval between stationary motion and speed-cap retracings keeps its full width at any finite sample count. [Exact finite-sample interval and review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302432737)
+
+### Sampling with bounded velocity variation {#ou-two-axis-finite-stability}
+
+`ARGUED` Suppose the trajectories have the same signed endpoints, speed at most $v$ and the sum of their ambient velocity variations at most $B_q$. Let their stacked discrepancies at sample times be at most $\epsilon<2\sqrt\mu$, and let $\Delta$ be the largest sample gap. The signs agree at the samples when $2v\Delta<\pi-4\arcsin(\rho/2)$, since an opposite sign requires more relative travel across an interval. Comparison with the nearer sample gives uniform signed chord at most $\rho+v\Delta$. The Hessian of $\sqrt{1-|u|^2}$ on the velocity ball has norm at most $(1-v^2)^{-3/2}$. Interpolating the velocities and integrating by parts with matched endpoints gives
+
+$$
+|\tau(p)-\tau(q)|\le\frac{(\rho+v\Delta)B_q}{2(1-v^2)^{3/2}}.
+$$
+
+For two trajectories compatible with the same noisy readings of error at most $\eta$, use $\epsilon=2\eta$. Even with exact samples, a single out-and-back motion at speed $v$ in one gap gives a proper-time difference $\Delta(1-\sqrt{1-v^2})$ from resting, with variation at most $4v+v^2\Delta$. Thus the linear sampling order is sharp for a fixed variation budget. [Finite-sampling stability and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302568438)
+
+The sign bound is sharp at fixed tolerance if the experiment is long enough. Put $\alpha=2\arcsin(\rho/2)$ and let $e$ be a weakest body axis for the two reports. Opposite geodesics $e^{ex}$ and $e^{-ex}$ have report gap $2\sqrt\mu|\sin 2x|$. A single gap can run at speed $v$ from $x=\alpha/2$ to $x=(\pi-\alpha)/2$ in time $(\pi-2\alpha)/(2v)$, reaching the other signed branch with the same optical discrepancy. Reversing this passage and joining both ends to $x=0$ gives common signed endpoints. The minimal laboratory duration for such an opposite-sign sample to occur is $(\pi-\alpha)/v$, since the relative spherical distance must rise to at least $\pi-\alpha$ and return at speed at most $2v$. [Sharp sign and duration thresholds](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302691210)
+
 ## Calibration on real spinor rays
 
 `ARGUED` Which preparations can test the bilateral frame if the detector compares only real spinor rays $[q]=\{q,-q\}$? Use three independently calibrated states

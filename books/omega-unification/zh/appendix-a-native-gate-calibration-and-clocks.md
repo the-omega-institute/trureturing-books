@@ -669,6 +669,34 @@ $$
 
 还有一个恢复步骤。只要 $Xf$ 或 $Yf$ 在一点非零，取相应方向 $D$，就有 $f=(1-(DK)/(4Df))/2$。从该点起，已恢复的三个方向导数给出其余各点的值。若处处 $Xf=Yf=0$，李括号保证 $f$ 为常数。这个辨识使用带定向的标架读数及其基点变化；单独测量标架旋转角的绝对值会丢失求方向导数所用的符号。
 
+## 两个有向 Hopf 轴与固有时 {#ou-two-axis-proper-time}
+
+`ARGUED` 两个已校准的非平行有向体轴 $m,n$ 的霍普夫向量确定旋子的空间旋转。令 $c=m\cdot n$，取正交标架 $m,(n-cm)/\sqrt{1-c^2},(m\times n)/\sqrt{1-c^2}$，对两读数使用相同公式即得旋转后的标架。给定连续记录和已知带符号起点，提升这条旋转轨迹可恢复带符号旋子。
+
+对体速度 $\xi=\bar q\dot q$，两个读数导数合并后的范数平方为 $4\xi^{\mathsf T}(2I-mm^{\mathsf T}-nn^{\mathsf T})\xi$。最小奇异值是 $2\sqrt{\mu}$，其中 $\mu=1-|c|$，两轴正交时此值最大。固定已校准姿态后，导数反演的锐增益为 $1/(2\sqrt\mu)$。对两旋子 $p,q$，记 $d=\min(|p-q|,|p+q|)$，合并弦差 $E$ 的锐下界为 $2\sqrt\mu\,d\sqrt{1-d^2/4}$。有共同带符号起点且统一读数差 $\epsilon<2\sqrt\mu$ 时，带符号轨迹保持在近支，且 $\|p-q\|_\infty\le\rho=\sqrt{2-2\sqrt{1-\epsilon^2/(4\mu)}}$。[双轴推导与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302297755)
+
+### 有限读数与带符号提升 {#ou-two-axis-sampled-proper-time}
+
+`ARGUED` 设静态乘积时空中，在时刻 $T_j$ 精确读出旋转 $R_j$，速率上限 $0<v<1$。已知带符号起点和另行指定的带符号终点须投影到相应采样。令 $\Delta_j=T_j-T_{j-1}$。对给定带符号采样提升，若相邻球面距离为 $d_j$，可行条件恰为每段 $d_j\le v\Delta_j$。其固有时的完整区间为
+
+$$
+\left[\sqrt{1-v^2}\sum_j\Delta_j,\ \sum_j\sqrt{\Delta_j^2-d_j^2}\right].
+$$
+
+恒速最短弧取得上端。每段追加有限往返并作恒速重参数化，即可实现其余各值。末端符号未指定时，逐段选择距离为 $a_j=\theta_j/2$ 的较近提升，$\theta_j$ 为主相对旋转角。若要求相反末端符号，须在奇数条边上选择距离 $b_j=\pi-a_j$ 的较远提升。最大固有时是近提升序列的上端减去满足 $b_j\le v\Delta_j$ 的边上最小罚值 $\sqrt{\Delta_j^2-a_j^2}-\sqrt{\Delta_j^2-b_j^2}$。所有采样同为一个带符号旋子时，静止与按速率上限往返之间的区间在任意有限采样数下都保持同样宽度。[精确采样区间与复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302432737)
+
+### 有速度变差预算的采样 {#ou-two-axis-finite-stability}
+
+`ARGUED` 设两迹带符号起终点相同、速率至多为 $v$，且环境空间的速度变差之和至多为 $B_q$。采样时合并读数差至多为 $\epsilon<2\sqrt\mu$，最大采样间隔为 $\Delta$。当 $2v\Delta<\pi-4\arcsin(\rho/2)$ 时，各采样处符号一致，因为跨到异号支需要更大的相对行程。比较较近的采样点，得到统一带符号弦差至多为 $\rho+v\Delta$。在速度球内 $\sqrt{1-|u|^2}$ 的 Hessian 范数至多为 $(1-v^2)^{-3/2}$。对两速度插值并利用同端点分部积分，得到
+
+$$
+|\tau(p)-\tau(q)|\le\frac{(\rho+v\Delta)B_q}{2(1-v^2)^{3/2}}.
+$$
+
+若两个轨迹都与同一组误差至多为 $\eta$ 的读数相容，则用 $\epsilon=2\eta$。即使精确采样，仅在一个间隔以速率 $v$ 往返一次，也会比全程静止少 $\Delta(1-\sqrt{1-v^2})$ 的固有时，速度变差至多为 $4v+v^2\Delta$。故固定变差预算下，采样间隔的一次阶可取锐。[有限取样稳定界与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302568438)
+
+实验总时足够长时，符号窗在固定误差容限下可取锐。设 $\alpha=2\arcsin(\rho/2)$，取 $e$ 为两轴读数的最弱体轴。反向大圆 $e^{ex}$ 和 $e^{-ex}$ 的读数差是 $2\sqrt\mu|\sin 2x|$。在一个间隔内以速率 $v$ 从 $x=\alpha/2$ 走至 $x=(\pi-\alpha)/2$，用时 $(\pi-2\alpha)/(2v)$，光学差不变而带符号支改变。反向走回并在两端接到 $x=0$，即可匹配带符号起终点。出现此类异号采样的最短实验室总时为 $(\pi-\alpha)/v$，因为相对球面距离须至少增至 $\pi-\alpha$ 再返回，相对速率至多为 $2v$。[符号窗与总时锐界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302691210)
+
 ## 实旋子射线上的标定
 
 `ARGUED` 若探测器只能比较实旋子射线 $[q]=\{q,-q\}$，哪些制备可以检验双侧标架？取三个独立标定的初态
