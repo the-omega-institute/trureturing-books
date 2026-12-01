@@ -146,6 +146,29 @@ $$
 
 例如取 $\eta=\pi/12$、$m=M=5\pi/12$ 与 $\epsilon=F=5\pi/24$。把得分除以同一个 $D_Q$，最优半间距约为 $0.08342298$，正弦比较给出约 $0.07590079$。最优斜率的两个分量均非零。 [分段公式、量词消去与闭式算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303318792)
 
+### 用有限报告网格与零点截断夹住得分阈值 {#ou-wrapped-fold-margin-certificate}
+
+**手工推导。** 在报告区间 $T$ 上取有限网格，覆盖半径为 $r$。逐点将 $H(\theta)$ 算到误差至多 $e$，记所得近似值的最小值为 $\widehat H$。则
+$$
+H_{\rm lo}=\max(0,\widehat H-e-2a\sin(r/2))\ \le H_*\le\
+H_{\rm hi}=\widehat H+e.
+$$
+报告角移动 $t$ 时，上面的每个相位区间端点至多移动 $t$。将原相位夹到新闭区间中，两个单位相位向量的弦距至多为 $2\sin(t/2)$。斜率的欧氏范数至多为 $a$，所以每个得分区间的上下端点至多改变 $2a\sin(t/2)$。相邻间隔的半值保有同一个界。依次比较各顺序与斜率时，这个界仍成立。对包含两端的均匀网格，$r$ 是网格间距的一半。$T$ 为单点时 $r=0$。
+
+在[同一三角窗实验](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-fold-overlap-vertical-margin)中，令 $D_Q=R_Q(2)-R_Q(-2)$，并用 $D_\infty$ 表示保留全部零点时的同一差值。两者共用归一化 $MS$。冻结的临界线定理 [@thm-ou-ch03-imported-rh] 给出谱和所用的非平凡零点实部。当 $Q\ge4096$ 时，由正纵坐标计数上界 $N_+(t)\le t\log t$ 分部求和，得 $\sum_{\gamma>Q}\gamma^{-4}\le4Q^{-3}((\log Q)/3+1/9)$。两项平方 sinc 窗的乘积至多为 $16/(d^2g^2|\gamma-Y|^4)$。把正负纵坐标均计入，两端余弦读数之差的绝对值至多为 $2$，所以
+$$
+|D_\infty-D_Q|\le E_Q=
+\frac{256}{MS\,d^2g^2(1-Y/Q)^4Q^3}
+\left(\frac{\log Q}{3}+\frac19\right).
+$$
+这个界用于两个固定滞后读数，随 $Q$ 的阶为 $O(\log Q/Q^3)$。
+
+设 $c>0$ 是该实验已有的割线斜率下界。全谱的同一判别阈值 $D_\infty H_*$ 落在
+$$
+[\max(4c,D_Q-E_Q)H_{\rm lo},\ (D_Q+E_Q)H_{\rm hi}]
+$$
+中。截断实验的区间为 $[D_QH_{\rm lo},D_QH_{\rm hi}]$。得分误差严格小于相应下端时，任何允许报告都可分辨路径。达到或超过上端时，存在共用报告和得分。 [网格界与固定滞后谱尾推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303685903)
+
 ## 有限精度的回返检验
 
 `ARGUED` 若标架在参考标定附近，有限精度的三条回路读数能把标架转角限制到多小？设已由独立标定确定 $R$ 的主转角 $\beta\in[0,\pi/2]$。记上述三个回路的有符号旋子弦长残差中的最大值为 $E$。在所有转角恰为 $\beta$ 的旋转中，
