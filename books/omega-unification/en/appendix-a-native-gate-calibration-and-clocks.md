@@ -28,6 +28,92 @@ $$
 
 If two words close, each unit axis maps to itself up to sign. Their inner product is $-1/3$, so its invariance forces the two signs to agree. Two positive signs give the identity rotation. Two negative signs give a half-turn about the common normal. For the first two axes take the normal $(0,1,-1)/\sqrt2$. The formula above gives return distance $\sqrt2$ on the third circuit at every unit input for this half-turn. If all three words close, the three independent axes must carry the same sign. Taking all signs negative would give determinant $-1$, so $R$ is the identity and $u=\pm1$. All gates then act as originally calibrated. Any two distinct body diagonals admit the half-turn just described, making three tests minimal within this family of four-gate commutators. The conclusion assumes the same left multiplication throughout the negative component and a full signed return reading.
 
+<a id="ou-native-cycle-rh-loss"></a>
+
+## RH mean comparison for the finite native cycle
+
+One resettable native input already compares identity with the native conjugation cycle. Does the actual-zero response preserve a positive mean gap, and how much variance does finite-ensemble loss control? The following is a `written deduction / ARGUED`. Use [the response $R_Q$ in the main text](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock), with its full normalization, $Q\ge4096$ including $Q=\infty$, and all secant slopes in $[c,3c]$, where $c=gA_2/(2d^2MS)>0$. Signed zero occurrences, with multiplicity, follow the full Poisson law. Scores outside the cutoff are zero and the denominator remains the full-spectrum $MS$, without conditioning on the cutoff.
+
+Classical RH is a proved input: Levent Alpöge's [frozen theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) puts the actual nontrivial zeros on real part $1/2$, with official axiom record `{Classical.choice, Quot.sound, propext}`. The main text's explicit formula, background, and cutoff estimates provide the secant interface used here. The finite-group and variance deductions below add no Lean verification or strict Omega `axioms=[]` record. Rational preparation nodes do not make the spectral probabilities or $R_Q$ means rational.
+
+### Endpoint loss for both preparations and all equality cases
+
+The [six-direction joint law](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#ch38-native-cycle-finite-loss) uses $H_i(q)=qi\bar q$ and $C(q)=u q\bar u$, $u=(1+i+j+k)/2$. Uniform twelve-projective-state and uniform sixty-four-address preparation are different laws. Put $p=1/3$ or $1/2$, respectively. The scalar $x=H_i(q)\cdot i$ has masses $p/2,1-p,p/2$ at $-1,0,1$. The pair $(x,x(Cq))$ has mass $p/4$ at each of the four endpoint pairs $(\pm1,\pm1)$ and remaining mass $1-p$ at $(0,0)$.
+
+First take any real function $R$ with finite values at these three points. Set
+
+$$
+s=R(0)-R(-1),\quad t=R(1)-R(0),\quad
+\Delta=s+t,\quad h=t-s.
+$$
+
+After subtracting $R(0)$, the readings are $-s,0,t$, with mean $ph/2$ and second moment $p(s^2+t^2)/2$. Only the two opposite-sign endpoint pairs contribute to the loss, so
+
+$$
+D_p^2=\frac{p\Delta^2}{2},\qquad
+V_p=\frac{p\Delta^2}{4}+\frac{p(1-p)h^2}{4}
+=\frac{D_p^2}{2}+\frac{p(1-p)h^2}{4}.
+$$
+
+Thus twelve points give $D_{12}^2=\Delta^2/6$ and $V_{12}=\Delta^2/12+h^2/18$; sixty-four addresses give $D_{64}^2=\Delta^2/4$ and $V_{64}=\Delta^2/8+h^2/16$. Without secant restrictions, $D_p=0$ exactly when $R(1)=R(-1)$, and $V_p=0$ exactly when all three values agree. These statements do not control values between the nodes. If $\Delta=0$ but $h\ne0$, variance is still positive.
+
+Suppose every secant slope of $R$ on $[-1,1]$ lies in $[a,b]$, with $0<a\le b$. Then $s,t\in[a,b]$ and
+
+$$
+\frac{|t-s|}{t+s}\le\frac{b-a}{b+a},\qquad
+\frac12D_p^2\le V_p\le
+\left[\frac12+\frac{1-p}{2}\left(\frac{b-a}{b+a}\right)^2\right]D_p^2.
+$$
+
+The lower bound is equality exactly when $s=t$. For $a<b$, the upper bound is equality exactly when $(s,t)=(a,b)$ or $(b,a)$. For necessity, on $t\ge s$ the ratio $(t-s)/(t+s)$ increases with $t$ and decreases with $s$; the other half is symmetric. When an endpoint secant attains $a$, the function $R(x)-ax$ is nondecreasing with equal endpoints on that half-interval and hence constant throughout it. Apply the same argument to $bx-R(x)$ for an attained upper slope. Thus upper equality means precisely that $R$ is affine on the two half-intervals with slopes $a,b$ in either order. The loss range is $a\sqrt{2p}\le D_p\le b\sqrt{2p}$, with endpoint equality precisely when $R$ is affine on all of $[-1,1]$ with slope $a$ or $b$, respectively. If $a=b$, the whole class consists of affine functions of that slope, and both variance constants equal $1/2$.
+
+For the actual $R=R_Q$, take $a=c,b=3c$ to obtain
+
+$$
+\begin{aligned}
+&2c\le\Delta_Q\le6c,\\
+&\frac12D_{12}^2\le V_{12}\le\frac7{12}D_{12}^2,
+\qquad c\sqrt{2/3}\le D_{12}\le3c\sqrt{2/3},\\
+&\frac12D_{64}^2\le V_{64}\le\frac9{16}D_{64}^2,
+\qquad c\le D_{64}\le3c.
+\end{aligned}
+$$
+
+Every constant is sharp for the stated secant class: a continuous piecewise affine function with slopes $c,3c$ on the two halves attains each upper variance bound, and constant slope $c$ or $3c$ attains the loss endpoints. For the actual analytic response $R_Q$ we use the bounds without asserting attainment of these class extrema or treating it as a band-limited affine function. At the boundary $a=0<b$, the variance upper bound still holds for $D_p>0$; monotonicity makes $D_p=0$ force constancy on the interval. If $a=b=0$, both quantities vanish and their ratio is undefined.
+
+### A conservative rational gain without a zero table
+
+The main text normalizes with $L=\log2$, $g=\log(3/2)/16$, $d=6g$, $Y=16\pi/L$, $A_2=L/\sqrt2$, and $M=1/4+2Y^2+8/d^2$. The full-spectrum mass identity is $S=2+\gamma_{\rm E}-\log(4\pi)$; see [the Poisson mass in the same chapter](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery), where the letter $M$ denotes the present $S$. Only elementary strict bounds are needed below.
+
+In $\log((1+z)/(1-z))=2\sum_{n\ge0}z^{2n+1}/(2n+1)$, substitute $z=1/5,1/3$ to get $\log(3/2)>2/5$ and $L>2/3$. The integral $\int_1^{3/2}dt/t<1/2$ supplies the upper bound. Together with $\sqrt2<3/2$ and $\pi<22/7$, these give
+
+$$
+\frac1{40}<g<\frac1{32},\qquad
+A_2>\frac49,\qquad Y<\frac{528}{7}<76,
+\qquad M<\frac14+2\cdot76^2+\frac{3200}{9}
+=\frac{428681}{36}<12000.
+$$
+
+Positive full-spectrum mass gives $S>0$. Comparing harmonic sums with their integrals gives $\gamma_{\rm E}<1$; $e<3$ and $\pi>3$ give $e^2<9<4\pi$, hence $\log(4\pi)>2$ and $S<1$. Therefore
+
+$$
+c=\frac{A_2}{72gMS}
+>\frac{4/9}{72(1/32)12000}
+=\frac1{60750}>c_*:=\frac1{100000}.
+$$
+
+This conservative rational bound uses the full normalization and is uniform for $Q\ge4096$. It follows from the main text's secant constant, which already includes the cutoff error. It is not an instrument precision obtained by executing spectral sampling.
+
+### The strict error boundary at one fixed input
+
+`MODEL` Retain preparation labels, or reset to known input $q=i$ before each report, using one oriented reference axis and the same score law. Identity and $C$ have ideal scalar inputs $+1,-1$, candidate means $R_Q(1),R_Q(-1)$, and distance $\Delta_Q\ge2c$. Closed absolute-error balls of radius $\varepsilon$ around the two candidate means are disjoint exactly when $2\varepsilon<\Delta_Q$; at equality they share their midpoint. Thus $\varepsilon<c$ is a uniform sharp sufficient radius over the secant class, while $\varepsilon<c_*$ is a conservative choice requiring no zero table. This error is the radius of each candidate mean report. If a difference of two reports is used, its error must instead be added by the triangle inequality.
+
+For mean vectors retaining all preparation labels, use $\|z\|_{2,\mu}^2=\sum_q\mu(q)z_q^2$. The candidate distance is $D_{12}$ or $D_{64}$ above, so the exact conditions for equal-radius candidate balls are $\varepsilon<\Delta_Q/(2\sqrt6)$ and $\varepsilon<\Delta_Q/4$, respectively. Uniform sufficient conditions are $\varepsilon<c/\sqrt6$ and $\varepsilon<c/2$, with boundaries attained by an affine response of slope $c$ and midpoint reports. These are candidate-ball conditions, distinct from a protocol comparing zero residual with nonzero residual.
+
+Input calibration has a separate budget. If each candidate's actual scalar input differs from its ideal input by at most $\eta\in[0,1]$, the actual input stays in $[-2,2]$. If additional score-mean error is at most $\epsilon\ge0$, the $3c$-Lipschitz bound gives total radius at most $\epsilon+3c\eta$. A sufficient budget at the fixed input is $\epsilon+3c\eta<c$; the more conservative $\epsilon+3c\eta<c_*$ also suffices. For vectors, bound the additional error in the same weighted RMS norm and control input error at every label; replace the right side by $c/\sqrt6$ or $c/2$, respectively. This is a sufficient budget, not the exact input-error limit of the particular $R_Q$.
+
+Both uniform twelve-point and uniform sixty-four-address preparation are preserved by $C$. For any common output readout kernel, erasing preparation labels gives exactly the same full output law under identity and $C$. Positive ensemble loss therefore does not imply discrimination from unlabelled pooled samples. The two candidate mean reports at fixed $q=i$ already consume the existing mean-report contract, with no new twelve- or sixty-four-setting sampling schedule. Actual preparation, reset, frame, signed lag control, score law, and achieved errors still require model or experimental premises. The mathematical gap does not establish continuum gravitational dynamics or physical unification.
+
 ## Finite-precision return tests
 
 `ARGUED` How tightly do three finite-precision return readings constrain a frame already calibrated near its reference? Suppose an independent calibration places the principal angle of $R$ in $\beta\in[0,\pi/2]$. Write $E$ for the largest signed spinor chord residual on the three circuits above. Over all rotations with this fixed angle,
@@ -468,6 +554,40 @@ If all three projective probes on each of the four loops satisfy $\eta<\sqrt{2\l
 Among the $12$ real rays determined by the $24$ Hurwitz units, this choice maximizes the smallest Gram eigenvalue used in the three-input sign test. Here the edges joining nonorthogonal preparations must connect the three vertices. The absolute inner product of two different native rays is either $0$ or $1/2$, directly from the coordinate basis and the half-integral sign vectors. A connected triple contains a pair of absolute inner product $1/2$, whose two-dimensional Gram submatrix has smallest eigenvalue $1/2$. Extend a minimizing eigenvector on those two coordinates by zero and use its Rayleigh quotient in the full matrix to get $\lambda_{\min}\le1/2$. The stated triple attains the bound. This optimality concerns the Gram error estimate. The actual tolerance of a bilateral calibration also depends on the loop structure.
 
 [Continue with gate actions that agree at one initial state.](appendix-a-rational-orthogonal-gates.md#sec-ou-gate-coincidences)
+
+## The six exact arithmetic states of the native and half-beat words {#ou-native-six-state-continuation}
+
+`ARGUED` Extend the 64 bilateral native letters by the rational left and right half-beat multipliers $1+i$ and $1+j$, and their rational inverses. The two sheets are indexed by $s=v_2(N(q))\bmod2$ for a nonzero rational quaternion $q$, where $N(q)=q\cdot q$. Scale the representative by a power of two to make its norm valuation exactly $s$. The remaining odd clearing denominator $D$ is irrelevant to the residue and can be any positive odd integer for which the following coordinates are integral. On sheet zero write $2Dq=B(X)$, and on sheet one write $2Dq=(1+i)B(X)$, with
+
+$$
+B(a,b,c,d)=(2a+d,2b+d,2c+d,d),\qquad X=(a,b,c,d)\in\mathbb Z^4.
+$$
+
+To justify this chart, express the normalized quaternion with a primitive integral numerator over a denominator $2^j D$. According as one, two, three or four numerator coordinates are odd, its norm valuation is $0,1,0,2$ respectively by squares modulo eight. Thus on sheet zero it has either an odd-norm integral numerator over an odd denominator, or four odd half-integral coordinates over an odd denominator. On sheet one it has two odd integral coordinates over an odd denominator. In the second case multiplication by the conjugate of $1+i$ gives four coordinates of common parity in the doubled chart. The displayed $B$ is the exact common-parity coordinate chart in both cases. Its inverse uses $d=B_z$ and the three even differences $(B_l-d)/2$.
+
+The norm of $B(X)/2$ is $a^2+b^2+c^2+d(a+b+c)+d^2$. Modulo two this is $r+rd+d$ with $r=a+b+c\pmod2$. It is odd exactly when $(r,d\bmod2)\ne(0,0)$. Label the three possibilities $(1,0),(0,1),(1,1)$ by $k=0,1,2$ respectively. Odd rescaling acts trivially on these residues, so $(s,k)$ is intrinsic to the rational ray. Equivalently it records the integral or two strict half-integral Hurwitz residue classes after removing the sheet-one factor $1+i$.
+
+For a native letter $q\mapsto a q\bar b$, let $A,B\in\{1,-1\}\subset\mathbb Z/3$ be the products of the three signs of the respective doubled trigrams $(1,\pm1,\pm1,\pm1)$. The exact continuation rule is
+
+| Letter | Output from $(s,k)$ |
+|:--|:--|
+| native $(a,b)$ | $(s,k+(-1)^s A-B)$ |
+| left multiplication by $1+i$ | $(1-s,k)$ |
+| left multiplication by $1+j$ | $(1-s,k+(-1)^s)$ |
+| right multiplication by $1+i$ | $(1-s,-k)$ |
+| right multiplication by $1+j$ | $(1-s,1-k)$ |
+
+All second coordinates are modulo three; inverse letters use inverse permutations. The normalized connector factor divides by two exactly when the source sheet is one. An inverse literal connector also has its original denominator two, which must be tracked separately in literal execution.
+
+`CERT` The arbitrary-input rule has a finite integer certificate. Define $Q_0(X)=B(X),Q_1(X)=(1+i)B(X)$. The numerator matrix $M$ of a native letter is $Y\mapsto(2a)Y\overline{2b}$ with cleared denominator $E=4$, and for a connector it is the specified left or right integer multiplication with $E=2^s$. For each letter and source sheet, on each coordinate basis vector $e_l$ divide the integer output into the target chart and verify $M Q_s(e_l)=E Q_{s'}(v_l)$. The four decoded column vectors define the integer-linear map $C$ and hence the equality for every integer $X$. The kernel of the residue $(a+b+c,d)\bmod2$ is generated by $e_0+e_1,e_0+e_2$ and twice all integer vectors. Testing the two generators and the three residue representatives $(1,0,0,0),(0,0,0,1),(-1,0,0,1)$ proves the stated output rule for arbitrary $X$. Exact replay with all 64 native addresses and the eight forward/inverse connectors on both sheets gives 576 column identities, 288 kernel checks and 432 representative checks. These are finite cleared integer equalities and residue comparisons. The arbitrary word theorem then follows by induction on letters.
+
+More explicitly, write $P$ for the unreduced integer output numerator on a prefix containing $n$ native letters and $m$ connectors of either direction, starting from $Q_s(X)$. Let $s'=(s+m)\bmod2$, $e=\lfloor(s+m)/2\rfloor$. The repeated chart identity gives $P=4^n2^e Q_{s'}(X')$. Set $T=P$ on sheet zero and $T=\overline{(1+i)}P$ on sheet one, and $L=4^n2^{e+s'}$. Then $T=L B(X')$. All its coordinates are zero modulo $2L$ for $k'=0$ and all are $L$ modulo $2L$ for $k'=1,2$. In the latter two cases their sum is respectively zero or $2L$ modulo $4L$. This recovers the exact residue of every prefix without a real normalization.
+
+The six states are minimal for predicting the normalized residue test $k=0$ under all native continuations. Integer inputs $Q_s(R_k)$ for the six representatives in order $(0,0),(0,1),(0,2),(1,0),(1,1),(1,2)$ give the actual vectors $(2,0,0,0),(1,1,1,1),(-1,1,1,1),(2,2,0,0),(0,2,0,2),(-2,0,0,2)$. Test after each single address in order $(2,1,14,7)$. Their four-bit signatures are $0110,1000,0001,1001,0100,0010$, all distinct. Hence no smaller deterministic quotient can predict all of those tests. In particular addresses 1 and 30030 have identical shift on sheet zero but different shifts on sheet one. The same two native operations after a left $1+i$ connector on input $1$ produce respectively $1+k$ and $1+j$, which a subsequent native residue test distinguishes.
+
+The four native shift pairs on the two sheets are $(0,\pm1),(\pm1,0)$, each from sixteen addresses. Thus the native words generate independent $C_3$ translations on the two sheets. The left $1+i$ connector swaps sheets, so the left-extended permutation group has order 18, isomorphic to $S_3\times C_3$. The right $1+i$ connector swaps sheets and negates the residue. The two commuting involutions act on the independent translation coordinates $(A,B)$ by separate signs, giving the group $S_3\times S_3$ of order 36. This is the exact arithmetic quotient of the corresponding $S_4\times S_4$ projective connector action (kernel the two Klein-four subgroups). Adding the half-beat diamond Householder yields the group of order 72 preserving or exchanging the two triples. These actions refer to specified normalized projective residues.
+
+**Literal integer prefixes also read scale.** On a nonzero fixed rational lift keep $h=v_2(N(q))$ itself. Each forward connector increments $h$ and each inverse decrements it, while native letters preserve it. Membership of all coordinates in the dyadic rationals is invariant under these invertible dyadic matrices. If some coordinate has an odd denominator in lowest terms, every literal integer guard fails. For a dyadic input the endpoint is integral exactly when $h>0$, or $h=0$ and $k=0$, by the primitive norm chart above. Apply this to every prefix, including the initial state, to decide literal all-prefix execution. With forward and inverse connectors this height together with $k$ is necessary for arbitrary endpoint continuation: adjust two equal-height states to height zero by copies of the $1+i$ connector or its inverse (preserving $k$), then use a native shift to send just one residue to zero. For unequal heights adjust the larger to zero and the smaller becomes negative. Thus the finite projective quotient and raw integrality are linked by an exact computable scale counter. The word of four left $1+i$ connectors is $-4I$ and has identity ray action. Appending the inverse connector to input $1$ then gives $-2+2i$, whereas appending it to the empty word gives $(1-i)/2$. Only the former passes the integer guard. The 64-gate word algebra therefore retains additional arithmetic data when actual integer prefixes are part of the physical execution.
 
 ## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence-details}
 

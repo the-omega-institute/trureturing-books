@@ -125,6 +125,27 @@ $$
   $$
   终态 $\mathbf{q}_2 = [0 : u_x : u_y : u_z]$ 在四维齐次内积下与过去锚严格正交（$\langle\mathbf{q}_0, \mathbf{q}_2\rangle = 0$，对应一维射影闭环的对径极点 $[1:0]$，[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)），在三维空间伴随旋转下完成 $180^\circ$ 相位翻转并闭合成 **`1` 阶未来极点**，触发 `1 ↦ 0'` 写入新记忆帧——在 `MODEL` 物理诠释中，**连续两次空间正交半旋（$\perp^2$）恒等于向前走完一拍结构时间闭合（$\Delta\tau$）**，揭示了相对论量子力学中“一阶空间旋量狄拉克算符平方等于二阶因果演化拉普拉斯算符（$\mathcal{D}^2 = \Delta$）”的零公理几何根源。
 
+`ARGUED` 第二段与第一段等长，怎样检验它是否沿同一大圆同向延续？在单位 $S^3$ 的球面度量下，取 $0<\theta<\pi/2$，记 $r(u)=c+su$，其中 $c=\cos\theta$、$s=\sin\theta$。固定已知的首步单位纯虚轴 $u$，两次沿大圆右乘的站点依次为 $1,\ q_1=r(u),\ Q=q_1r(v)$，其中 $v\in S^2$。两段弧长均为 $\theta$，以同一恒速行进时耗时相等。同向延续的参照终点为 $Q_*=q_1^2$。由 $[1,q_1,Q]=\bar q_1 Q=r(v)$，且 $r(u),r(v)$ 的实部同为 $c>0$，流群射线等价 $[1,q_1,Q]\sim_{\mathrm{ray}}q_1$ 恰好要求 $v=u$。平面太极 S 弧的无 $\pi$ 恒速律比较的是两段半圆的总弧长与外半圆弧长。见 [`ORTHO//QUANTUM` §38.18.2](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)。
+
+令 $w=v-u$、$z=\lVert w\rVert^2$，则 $u\cdot w=-z/2$。分别取 $Q$ 与相对旋子 $R=\bar Q_*Q=\overline{r(u)}r(v)$ 的实部平方，得到相对种子与相对延续终点的保真度。
+
+$$
+\begin{aligned}
+\kappa(1,Q)&=(c^2-s^2u\cdot v)^2,\\
+\kappa(Q_*,Q)&=(c^2+s^2u\cdot v)^2=(1-s^2z/2)^2.
+\end{aligned}
+$$
+
+单位探针 $p$ 的有向霍普夫读数为 $H_p(Q)=Qp\bar Q$。令 $h=\operatorname{Im}R=s(cw-su\times w)$。共轭保持范数，而 $Rp-pR=2h\times p$，故相对延续终点的读数弦差为 $\Delta_p=\lVert H_p(Q)-H_p(Q_*)\rVert=2\lVert h\times p\rVert$。对 $u^\perp$ 内任意一对标准正交探针 $p_1,p_2$，将 $h$ 沿 $p_1,p_2,u$ 分解即得
+
+$$
+E=\Delta_{p_1}^2+\Delta_{p_2}^2=4\bigl(\lVert h\rVert^2+(u\cdot h)^2\bigr).
+$$
+
+在上面的 $\theta=\pi/4$ 半步中，$Q=(1+u)(1+v)/2$、$Q_*=u$。此时 $\kappa(1,Q)=z^2/16$，$\kappa(Q_*,Q)=(1-z/4)^2$。令 $Ax=x-u\times x$，则 $2h=Aw$。单探针与参照读数相等，当且仅当 $w=t b$，其中 $b=A^{-1}p$。由 $\lVert u+tb\rVert=1$ 及 $u\cdot b=u\cdot p$，得 $t=0$ 或 $t=-2(u\cdot p)/\lVert b\rVert^2$。故每个 $u\cdot p\ne0$ 的探针恰有一个误判方向。取 $p=u=\mathbf i$ 时，$v=u$ 与 $v=-u$ 相距最远，终点分别为 $\mathbf i$ 与 $1$，探针却都读出 $\mathbf i$。
+
+若 $p\perp u$，则 $\Delta_p=\lVert Aw\times p\rVert\ge\lvert u\cdot Aw\rvert=z/2$。对每个 $0\le z\le4$，取 $u\cdot w=-z/2$，并令 $w$ 在 $u^\perp$ 内的分量沿 $A^{-1}p$、长度为 $\sqrt{z-z^2/4}$，即达到等号。两个正交切向探针则给出 $E=\lVert Aw\rVert^2+(u\cdot w)^2=2\lVert v-u\rVert^2$，可直接读出第二步偏离首步方向的弦长。
+
 ::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" preset="heap-equivalence-double-orthogonality" height="540"}
 **极小圆弧体无源流群等价（$\sim_\Omega$）与“一次正交即空间、两次正交即时间”实验卡（`heap-equivalence-double-orthogonality`）。** 在外边界对径点粘合（紫色外球壳 `κ = 0 · 对径点粘合`）的射影四元数转动向量球内，中心 $\mathbf{q}_0 = [1:0:0:0]$ 出发沿青色首段弧抵达青色同心内壳 $\kappa = 1/2$ 上的琥珀色当前站 $\mathbf{q}_1 = [1:r\mathbf{u}]$（$r = 1$ 时对应 $\perp^1$ 空间切面），再沿品红色第二步倍弧 $\mathbf{q}_1 \to \mathbf{q}_2 = [\mathbf{q}_1, \mathbf{q}_0, \mathbf{q}_1]$ 闭合至 $\kappa = 0$ 外边界 $\mathbf{q}_2 = [0:\mathbf{u}]$（$\perp^2$ 完整时间拍）；紫色虚线圆弧与圆珠同步画出平移对搬运后的等保真三点 `[q₀, g, h]`（锚定 [@thm-ou-ch15-omega-axiom-free-anchors] 与 [@thm-ou-ch15-heap-orthogonality-taiji-anchors]）。
 :::
@@ -161,14 +182,27 @@ $$
 对四分量施加 $\Omega\text{-FRACTRAN}$ 零余数模 $4$ 整除判据 $\mathbf{L}_a \bar{\mathbf{R}}_b \equiv \mathbf{0} \pmod 4$（步进语义锚定 [`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)），$64$ 卦当场呈现出零自由参数的 **`32` 玻色整格门 $+$ `32` 费米半整旋量门** 精确对称分裂（`8 + 24 + 32 = 64`）：
 
 - **当 $d_H(a, b) = 0$（$\mathbf{v}_b = \mathbf{v}_a$，共 $8 \times \binom{3}{0} = 8$ 门八纯卦）**：标量部为 $4 - 0 = 4$，虚部 $\mathbf{v}_a - \mathbf{v}_a - \mathbf{v}_a \times \mathbf{v}_a = \mathbf{0}$，故 $\mathbf{L}_a \bar{\mathbf{R}}_a = (4, 0, 0, 0) \equiv \mathbf{0} \pmod 4$，单拍整除通过并输出 $\mathcal{G}_{a,a}(\mathbf{1}) = (1, 0, 0, 0) \in \mathbb{Z}^4$（$\kappa = 1$）。
-- **当 $d_H(a, b) = 2$（恰有两爻反号、一爻同号，共 $8 \times \binom{3}{2} = 24$ 门双爻变偶卦）**：标量部为 $4 - 4 = 0$；不妨设第 $1$ 爻同号（$\epsilon_{b,1} = \epsilon_{a,1}$）而第 $2, 3$ 爻反号（$\epsilon_{b,2} = -\epsilon_{a,2},\; \epsilon_{b,3} = -\epsilon_{a,3}$），则 $\mathbf{v}_a - \mathbf{v}_b = (0,\, 2\epsilon_{a,2},\, 2\epsilon_{a,3})$，而叉积 $\mathbf{v}_a \times \mathbf{v}_b = (0,\, 2\epsilon_{a,1}\epsilon_{a,3},\, -2\epsilon_{a,1}\epsilon_{a,2})$！由于 $\epsilon_{a,k} \in \{\pm 1\}$，两项相减使其中一翻转轴精准相消为 $2 - 2 = 0$、另一翻转轴同号叠加为 $\pm 4$，故 $\mathbf{L}_a \bar{\mathbf{R}}_b \in \{(0, \pm 4, 0, 0),\, (0, 0, \pm 4, 0),\, (0, 0, 0, \pm 4)\} \equiv \mathbf{0} \pmod 4$，单拍整除通过并以 $4 : 1$ 满射落入六枚坐标轴纯虚极点 $\mathcal{G}_{a,b}(\mathbf{1}) \in \{\pm\mathbf{i}, \pm\mathbf{j}, \pm\mathbf{k}\} \subset \mathbb{Z}^4$（$\kappa = 0$，即 §15.5.2 的**两次正交**时间闭合极点！）。
+- **当 $d_H(a, b) = 2$（恰有两爻反号、一爻同号，共 $8 \times \binom{3}{2} = 24$ 门双爻变偶卦）**：标量部为 $4 - 4 = 0$；不妨设第 $1$ 爻同号（$\epsilon_{b,1} = \epsilon_{a,1}$）而第 $2, 3$ 爻反号（$\epsilon_{b,2} = -\epsilon_{a,2},\; \epsilon_{b,3} = -\epsilon_{a,3}$），则 $\mathbf{v}_a - \mathbf{v}_b = (0,\, 2\epsilon_{a,2},\, 2\epsilon_{a,3})$，而叉积 $\mathbf{v}_a \times \mathbf{v}_b = (0,\, 2\epsilon_{a,1}\epsilon_{a,3},\, -2\epsilon_{a,1}\epsilon_{a,2})$！由于 $\epsilon_{a,k} \in \{\pm 1\}$，两项相减使其中一翻转轴精准相消为 $2 - 2 = 0$、另一翻转轴同号叠加为 $\pm 4$，故 $\mathbf{L}_a \bar{\mathbf{R}}_b \in \{(0, \pm 4, 0, 0),\, (0, 0, \pm 4, 0),\, (0, 0, 0, \pm 4)\} \equiv \mathbf{0} \pmod 4$，单拍整除通过并以 $4 : 1$ 满射落入六枚坐标轴纯虚极点 $\mathcal{G}_{a,b}(\mathbf{1}) \in \{\pm\mathbf{i}, \pm\mathbf{j}, \pm\mathbf{k}\} \subset \mathbb{Z}^4$。这些终点与种子的交叠为零，即 $\kappa(1,Q)=0$。两步因子的轴内积为 $1/3$，在全错卦（$d_H=3$）中两轴才同向。
 - **当 $d_H(a, b) \in \{1, 3\}$（单爻变 $24$ 门 $+$ 全错卦 $8$ 门，共 $32$ 门奇变卦）**：标量部 $4 - 2 d_H \in \{+2, -2\} \equiv 2 \pmod 4$，且三纯虚分量各自取 $\pm 2 \equiv 2 \pmod 4$（对 $d_H = 1$，未变两爻的差为 $0$、叉积为 $\pm 2$，变爻的差为 $\pm 2$、叉积为 $0$；对 $d_H = 3$，$\mathbf{v}_b = -\mathbf{v}_a \implies \mathbf{v}_a \times \mathbf{v}_b = \mathbf{0}$ 且 $\mathbf{v}_a - \mathbf{v}_b = 2\mathbf{v}_a$），四分量模 $4$ 余数全为 $2$，故单拍被模 $4$ 整格门严格阻断于半整赫维茨旋量壳 $\mathcal{G}_{a,b}(\mathbf{1}) = (\pm\frac{1}{2}, \pm\frac{1}{2}, \pm\frac{1}{2}, \pm\frac{1}{2}) \notin \mathbb{Z}^4$（$\kappa = \frac{1}{4}$）。按手工推导，从单位种子 $1$ 出发并允许有理中间态。两个归一化因子均属赫维茨单位群 $2T$，故各步仍在群内。其整坐标单位是 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$。令 $c:2T\to 2T/Q_8\cong\mathbb Z/3\mathbb Z$ 为商映射，$u_a=\mathbf L_a/2$、$u_b=\mathbf R_b/2$。每一步给出 $c(\mathcal G_{a,b}(X))=c(X)+c(u_a)-c(u_b)$。由于 $2T\cap\mathbb Z^4=Q_8$，恰好两枚奇门后回整当且仅当两步增量相消。互换内外卦把增量取反，所以 $32$ 枚奇门的两个非零增量各占 $16$ 枚。$32^2=1{,}024$ 对有序奇门中有 $512$ 对满足此条件，包括全部 $32$ 对镜像门 $\mathcal G_{b,a}\circ\mathcal G_{a,b}$。首次回整也可以发生在第三拍。例如取 $u=(1+i+j+k)/2$，取 $u_a=u,\ u_b=\bar u$（$\mathbf v_b=-\mathbf v_a$），则 $G(X)=uXu$ 从 $1$ 依次到达 $(-1+i+j+k)/2$、$(-1-i-j-k)/2$ 和 $1$。若要求每一步都通过整除检验，这条路径在第一步即被拒绝。
 
-| 卦象拓扑分类 | 三爻汉明距离 $d_H(a,b)$ | 门数量 | 分子 $\mathbf{L}_a\bar{\mathbf{R}}_b \bmod 4$ | $\Omega\text{-FRACTRAN}$ 单拍输出 $\mathcal{G}_{a,b}(\mathbf{1})$ | 保真度 $\kappa$ 与时空正交角色（`MODEL`） |
-| :--- | :---: | :---: | :---: | :--- | :--- |
-| **八纯卦（内外同卦）** | $d_H = 0$ | **$8$ 门** | $(0, 0, 0, 0)$ | **整除通过** $\mapsto (1, 0, 0, 0) \in \mathbb{Z}^4$ | $\kappa = 1$ · `0` 阶过去恒等稳定子（三维卦限轴轮换） |
-| **双爻变偶卦** | $d_H = 2$ | **$24$ 门** | $(0, 0, 0, 0)$ | **整除通过** $\mapsto (0, \pm 1, 0, 0)$ 等六极点 $\in \mathbb{Z}^4$ | $\kappa = 0$ · `1` 阶**两次正交**因果时间闭合跃迁（$\perp^2$） |
-| **单爻变／全错奇卦** | $d_H \in \{1, 3\}$ | **$32$ 门** | $(2, 2, 2, 2)$ | **模 $4$ 余 $2$ 阻断** $\mapsto (\pm\frac{1}{2}, \pm\frac{1}{2}, \pm\frac{1}{2}, \pm\frac{1}{2}) \notin \mathbb{Z}^4$ | $\kappa = \frac{1}{4}$ · `1/2` 阶费米半整旋量壳（有理路径可在后续步骤回整） |
+`ARGUED` 在单位种子上，$Q=\mathcal G_{a,b}(1)=(\mathbf L_a/2)(\bar{\mathbf R}_b/2)$。代入 §15.5.2 的比较式，首轴为 $u=\mathbf v_a/\sqrt3$，次轴为 $v=-\mathbf v_b/\sqrt3$，两因子的球面步长为 $\theta=\pi/3$，延续参照为 $Q_*=(\mathbf L_a/2)^2$。于是 $u\cdot v=2d_H/3-1$，$z=4(1-d_H/3)$。在 $E$ 的式中代入 $c=1/2$、$s^2=3/4$ 与 $u\cdot w=-z/2$，得 $E=3z-3z^2/8$。无论在已知首轴的切平面内选哪一对标准正交探针，$E$ 都区分这四个汉明层。同层可有相同终点，例如八门内外同卦均回到 $1$。这些读数来自门在种子 $1$ 上的因子乘积。编译后门的物理路径与时钟另需给定。
+
+| $d_H$（卦类） | 门数 | $4Q\bmod 4$ | 单拍输出 $Q$ | $\kappa(1,Q)$ | $\kappa(Q_*,Q)$ | $E$ | 终点（`MODEL`） |
+| :--- | ---: | :---: | :--- | :---: | :---: | :---: | :--- |
+| $0$（八纯卦） | $8$ | $(0,0,0,0)$ | 整除，$1$ | $1$ | $1/4$ | $6$ | `0` 阶恒等稳定子 |
+| $1$（单爻变） | $24$ | $(2,2,2,2)$ | 余 $2$，半整 | $1/4$ | $0$ | $16/3$ | `1/2` 阶半旋量壳 |
+| $2$（双爻变） | $24$ | $(0,0,0,0)$ | 整除，六枚轴极点 | $0$ | $1/4$ | $10/3$ | 与种子零交叠的终点 |
+| $3$（全错卦） | $8$ | $(2,2,2,2)$ | 余 $2$，半整 | $1/4$ | $1$ | $0$ | 首步同向延续，$Q=Q_*$ |
+
+`ARGUED` 若用一个零点选择表中的门，只读种子保真度会错过哪些延续？先选定已知单位四元数种子 $X$，再在 $0<\gamma\le T$ 的非平凡零点中按解析重数抽样，每次出现等权。第 3 章的逐词频率律以经典黎曼猜想的冻结定理 [@thm-ou-ch03-imported-rh] 为输入，零点写作 $1/2+i\gamma$。在深度 $d=1$，取 $s_p=+1$ 当 $\cos(\gamma\log p)\ge0$，否则取 $-1$。左卦与右卦的符号向量依次为 $\mathbf v_a=(s_2,s_3,s_5)$、$\mathbf v_b=(s_7,s_{11},s_{13})$。在原估计的范围 $\log T\ge C2^d$ 内，每个门址的概率一致地为 $(1+O(1/\log T))/64$。零点决定门址，给定种子和门址后，两段圆弧及其保真度全由几何决定。[第 3 章的六素数逐词频率律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+在 $X=1$ 处，记 $h=d_H(a,b)$、$r_a=(1+\mathbf v_a)/2$。仪器按首步左卦 $a$ 设定延续参照 $Q_*=r_a^2$。解码器只接收指定的平方保真度读数，也可获知 $a$。每个 $a$ 有 $\binom{3}{h}$ 个右卦位于第 $h$ 层，故四层各有 $8,24,24,8$ 个门址。只读 $\kappa(1,Q)$ 时，$1$ 与 $0$ 分别确定 $h=0$ 与 $h=2$，而 $1/4$ 对应 $h=1$ 或 $h=3$，其中只有 $h=3$ 延续首弧。对每个 $a$，两种解释分别占三个门址和一个门址。由一致的逐址估计，充分大的 $T$ 下前三址的总概率严格大于后一址。因此在无噪声、误判代价相同的情形，遇到 $1/4$ 就判 $h=1$ 可使错误概率最小。无论判四层还是只判是否延续，有无左卦标签，贝叶斯误差都恰为 $\Pr_T(h=3)=1/8+O(1/\log T)$。
+
+若两次读数各有绝对值至多 $\varepsilon$ 的确定性误差，按最大坐标差选取表中最近的保真度对。四行间的最小距离为 $1/4$，故 $\varepsilon<1/8$ 时必能判对汉明层。等号处，$h=1,2$ 均可报 $(1/8,1/8)$。若只判延续，单读 $\kappa(Q_*,Q)$ 即可。延续时真值为 $1$，其余至多 $1/4$，故 $\varepsilon<3/8$ 时以读数大于 $5/8$ 判延续即可。等号处，$h=2,3$ 均可报 $(1/8,5/8)$。两组歧义都可取同一左卦，故即使给出两次读数与左卦，这两个界仍是锐的。
+
+对任意预先固定的单位种子 $X$，把两段弧 $X\to r_aX\to r_aX\bar r_b$ 同时右乘 $\bar X$。首步因子为 $r_a$，次步因子为 $X\bar r_b\bar X$，二者实部都为 $1/2$，故次弧同向延续首弧的充要条件是 $X\mathbf v_b\bar X=-\mathbf v_a$。每条被该旋转送到立方体体对角线上的体对角线贡献两个门址，对应两个有向端点。若有两条相合，可在两线上各选一个顶点组成一条有向棱。这两个顶点的像仍相邻。立方体的 $24$ 个保向旋转能将一条有向棱送到所有 $24$ 条有向棱，因为两条不共线的端点向量的像唯一确定旋转。于是该旋转保持整个立方体，四条体对角线全部相合。恒等旋转给出八个门址，绕一条体对角线转过充分小的非零角则给出两个。对每个指定门址，满足条件的种子组成一条 Hopf 纤维圆。这些圆的并集是 Haar 零测集，故独立按 Haar 测度抽取种子时，延续概率为零。
+
+固定 $X$ 后，将相合的 $k(X)$ 个门址的概率相加，得到 $\Pr_T(\text{延续}\mid X)=k(X)(1+O(1/\log T))/64$。无相合门址时概率恰为零，有两个或八个时，主项分别是 $1/32$ 或 $1/8$。这里的延续指四元数球面在圆度量下的同向圆弧。编译门的物理路径和用时由其实现决定。
 
 `ARGUED` 只用一个标量，怎样判断每拍的状态是否回到整格？从 $q_0=1$ 出发，每拍按归一化门 $q_n=u_{\alpha_n}q_{n-1}\overline{u_{\beta_n}}$ 更新。中间态可为半整，整个轨迹留在单位 Hurwitz 四元数群内。取固定探针 $v=(a,b,c)/D$，其中 $D>0$，四个整数的最大公约数为 $1$，且 $a^2+b^2+c^2=D^2$。将 $v$ 视为纯虚四元数。以 $q=q_n$ 表示第 $n$ 拍更新后的状态，在该拍同步读出 $x=v\cdot(qv\bar q)$，即初始方向与旋转后方向的点积。平方模四只能是零或一，故 $D$ 为奇数且 $a,b,c$ 中恰有一个奇数。整格单位对坐标轴只作符号翻转，$D^2x$ 是三个带符号平方之和，为奇数。半整单位带符号地循环置换三根轴，$D^2x$ 是 $ab,bc,ca$ 的带符号和，为偶数。从第一拍起，首次出现奇数的拍号就是首次回整时间。首拍为奇数就记为一拍回整。若有限记录全部为偶数，只能确定到末拍仍在整格之外。取绝对值仍保留奇偶性。已知 $D$ 时，只要每拍标量读数的绝对误差严格小于 $1/(2D^2)$，将读数放大 $D^2$ 倍后取最近整数即可判别。
 

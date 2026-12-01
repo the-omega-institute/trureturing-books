@@ -133,6 +133,16 @@ Contrasting this S-divider directly against the flat-tangent causal diamond $\di
 
    To compare clocks on these equal-length paths in flat spacetime, specify a spatial speed $0<v<1$ in units where the speed of light is $1$. At the same constant speed, both paths of length $L$ take coordinate time $L/v$ and accumulate proper time $(L/v)\sqrt{1-v^2}$. An accelerometer distinguishes them. In the length units of this section the outer semicircle has curvature magnitude $2$, and each inner semicircle has magnitude $4$. The proper accelerations are $2v^2/(1-v^2)$ and $4v^2/(1-v^2)$ respectively. Acceleration reverses direction at the join of the S-curve while velocity stays continuous. Calibrating the information rate against spatial speed is an additional input to this clock model. [Clock and accelerometer readings on the two paths](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264656142)
 
+   **Hand derivation.** Squared displacement between two positions separated by a lag $h$ can also distinguish the two paths with identical clock readings. Let $T$ be their common travel time, take $0<h<T$, and set $x=\pi h/T$. The outer semicircle gives $Q_O=\sin^2(x/2)$ in every window. If the window stays on one arm of the S-curve, the outer reading exceeds the inner reading by $\sin^4(x/2)>0$. For a window crossing the join, let $y$ be $2\pi/T$ times the signed difference between its start time and that of the centered window. Adding the two chord vectors gives
+
+   $$
+   4(Q_O-Q_S)=(1-\cos y)(1+\cos y-2\cos x).
+   $$
+
+   Since $|y|\le\min(x,\pi-x)$, the readings coincide only for the window centered at the join. Sampling the start uniformly over its allowed range gives distinct mean squared displacements at every interior lag. At $h=T/2$, the outer and inner means are $1/2$ and $3/8$, respectively. The means distinguish the paths when the absolute error is below $1/16$.
+
+   Suppose each squared-displacement report can be perturbed by up to $\eta$, and require correct classification of every allowed report from the outer semicircle. A report from the S-curve can then be misclassified only if $Q_O-Q_S\le2\eta$. At half the travel time, $4(Q_O-Q_S)=\sin^2y$ with $y$ uniform on $[-\pi/2,\pi/2]$. With $N$ independent start times and the individual reports available, the smallest worst-case probability of missing the S-curve is exactly $\left[\frac{2}{\pi}\arcsin(\min(1,\sqrt{8\eta}))\right]^N$. The possible reports from the outer semicircle form a box. Accepting only reports in that box attains the bound. For one window and small errors, the miss probability grows as $\sqrt{\eta}$ because the gap vanishes quadratically at the centered window. [Chord derivation, means and independent checks](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7277540641)
+
    Give both travelers a free gyroscope aligned with the same laboratory frame and let them start together at rest. Let $\ell\in[0,L]$ measure arclength from departure and give both travelers the same speed $w(\ell)$ at corresponding positions. On each moving leg, take coordinate time to be the integral of $d\ell/w$, assumed finite. Allow stops of equal duration at the same finite set of positions. On a moving leg the two proper-time increments are both $\sqrt{1-w^2}\,d\ell/w$. At rest both clocks gain the duration of the stop. The times therefore agree at each position. Let $R_{\text{out}}$ be the outer radius, so $L=\pi R_{\text{out}}$. The gyroscopes undergo Fermi–Walker transport. Remove the instantaneous velocity of each gyroscope by a standard rotation-free boost relative to the same laboratory. The resulting spatial rotation in the plane is $-\int(\Gamma-1)\,d\phi$, where $\Gamma=(1-w^2)^{-1/2}$ and $\phi$ is the signed tangent angle. Let $I_1,I_2$ be the arclength integrals of $\Gamma-1$ over the two halves. The gyroscope turns by $(I_1+I_2)/R_{\text{out}}$ on the outer semicircle and by $2(I_1-I_2)/R_{\text{out}}$ on the S-arc. At constant speed, $I_1=I_2$. The two turns on the S-arc cancel, and the outer route gives a rotation of $\pi(\Gamma-1)$. [Written derivation of planar transport](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7266078471)
 
    For $w\le3/5$, the difference is less than a full turn, so the final spatial rotations agree exactly when $I_1=3I_2$. If both travelers end at rest, their entire comoving frames then agree as well. In the idealized two-stage cruise, take speeds $3/5$ and $5/13$. On each route the coordinate time is $32L/15$, the proper time is $28L/15$, and the final rotation is $\pi/6$. If the travelers brake to rest along their tangents at halfway, the outer route reads $\pi/8$, while the S-arc reads $\pi/4$. With equal final spatial rotations and arbitrarily rapid starts and stops, the infimum of coordinate travel times is $32L/15$. Write $a=\Gamma-1$. The time per unit arclength $\frac{1+a}{\sqrt{a(a+2)}}$ is strictly decreasing and strictly convex. The mean of $a$ on the first and second halves is at most $1/4$ and $1/12$, respectively. Applying Jensen's inequality on each half gives the bound. [Speed-limited bound and inner semicircle radius](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7266238994)
@@ -229,6 +239,55 @@ Today, `OmegaMath` welds both lineages into one: **using *Taiji*'s exteriorless 
    $$
    \langle\kappa\rangle_{64} \;=\; \frac{8(1) + 24\bigl(\frac{1}{4}\bigr) + 24(0) + 8\bigl(\frac{1}{4}\bigr)}{64} \;=\; \frac{16}{64} \;=\; \mathbf{\frac{1}{4}} \;=\; \langle\kappa\rangle_{\mathrm{Haar}}!
    $$
+
+   <a id="ch38-native-cycle-finite-loss"></a>
+
+   **Which part of a reading does the finite native cycle lose? (Written deduction / ARGUED)** The $64$-address mean above matches a first Haar moment, but a general readout has a three-dimensional zero-loss space. On the same rational carrier we can give the complete decomposition and connect the actual RH response to a comparison at one fixed input.
+
+   Let $\mathcal H=\{\pm1,\pm i,\pm j,\pm k\}\cup\{(\pm1\pm i\pm j\pm k)/2\}$ be the $24$ signed Hurwitz units. Compare two existing preparation laws: $\mu_{12}$ is uniform on $\mathcal H/\{\pm1\}$, equivalently uniform on the $24$ signed units for these even observations; $\mu_{64}$ chooses the address $(\alpha,\beta)$ uniformly and prepares $q=u_\alpha\bar u_\beta$. The latter puts mass $1/8$ on each of $[1],[i],[j],[k]$ and $1/16$ on each of the eight projective octant states. It is not uniform on twelve points. Fix the native gate $C(q)=u q\bar u$, $u=(1+i+j+k)/2$, and readings in one reference frame $X=H_i(q)=qi\bar q$, $Y=H_i(Cq)$.
+
+   **The complete joint law on six signed axes.** Put $\mathcal S=\{\pm i,\pm j,\pm k\}$. For every $a\in\{i,j,k\}$ and $s,t\in\{\pm1\}$,
+
+   $$
+   \Pr(X=sa,Y=ta)=\frac{p_a}{4},\qquad
+   (p_i,p_j,p_k)=
+   \begin{cases}(1/3,1/3,1/3),&\mu_{12},\\(1/2,1/4,1/4),&\mu_{64}.
+   \end{cases}
+   $$
+
+   Every other ordered pair has probability zero. Work in the projective tetrahedral group $T$. With $U=\operatorname{Ad}_u$, each rotation has a unique expression $D U^r$, where $r=0,1,2$ and $D$ is one of the four diagonal sign matrices of positive determinant. The map $U$ cycles the axes; $X=D U^r i$ and $Y=U D U^{r-1}i$ have the same unsigned axis, with signs from two different entries of $D$. Uniform $D$ makes those signs independent and fair. Uniform twelve-point preparation makes $r$ uniform. For the $64$ addresses, let $\tau,v$ be uniform measures on $T$ and its coordinate half-turn subgroup $V$. The eight octants have projective law $g_T=(3\tau-v)/2$, preserved by inversion. Their relative rotor therefore has law $g_T*g_T=(3\tau+v)/4$, using $\tau*\tau=\tau*v=v*\tau=\tau$ and $v*v=v$. Thus $r$ has masses $1/2,1/4,1/4$, with $D$ uniform within each layer. This proves all twelve nonzero joint probabilities.
+
+   For any real function $\phi:\mathcal S\to\mathbb R$, define its even and odd parts on each axis, its mean, and its loss by
+
+   $$
+   a_e=\frac{\phi(e)+\phi(-e)}2,\quad
+   b_e=\frac{\phi(e)-\phi(-e)}2,\quad
+   m=\sum_e p_ea_e,\quad
+   D_\mu^2=\mathbb E_\mu(\phi(Y)-\phi(X))^2.
+   $$
+
+   Conditional on axis $e$, write $\phi(se)=a_e+sb_e$. Averaging the four sign pairs gives squared difference $2b_e^2$, conditional variance $b_e^2$, and conditional mean $a_e$. Total variance gives the complete identities
+
+   $$
+   D_\mu^2=2\sum_ep_eb_e^2,\qquad
+   \operatorname{Var}_\mu\phi(X)=\frac{D_\mu^2}{2}
+   +\sum_ep_e(a_e-m)^2.
+   $$
+
+   All three $p_e$ are positive, so $D_\mu=0$ exactly when $\phi(e)=\phi(-e)$ on every axis. This is the entire three-dimensional kernel $\mathcal K$, and the squared distance to $\mathcal K$ in $L^2(\Pr_X)$ is exactly $D_\mu^2/2$. Full variance equals $D_\mu^2/2$ exactly when $a_i=a_j=a_k$, including constants and every odd reading plus a constant. The conditional kernel is $\Pr(Y=te\mid X=se)=1/2$. It describes this two-time observation; the actual map satisfies $C^3=\mathrm{id}$, so repeated gates do not repeatedly draw independently from this kernel.
+
+   For an affine sphere readout $\phi(v)=b+\ell\cdot v$, all three even parts equal $b$, so this equality always holds. Under $\mu_{12}$ its variance is $\|\ell\|^2/3$, equal to the real Haar variance, and every nonzero $\ell$ attains the coefficient $1/2$. Under $\mu_{64}$ the variance is $\ell_i^2/2+(\ell_j^2+\ell_k^2)/4$. Degree two already exceeds this domain: $\phi(v)=v_i^2-1/3$ is a spherical harmonic of degree two, with homogeneous harmonic extension $v_i^2-\|v\|^2/3$. Both preparations give $D_\mu=0$, but their variances are $2/9,1/4$, respectively. No finite constant can control full variance by loss on this larger domain.
+
+   A further boundary covers words of every length. Hurwitz units are closed under multiplication and inversion, and every native bilateral gate maps $\mathcal H$ to itself. Starting from these preparations, the $H_i$ image of every gate word remains in $\mathcal S$. The quadratic spherical harmonic $v_i v_j$ vanishes throughout $\mathcal S$, so all such finite-orbit observations miss it. On the uniform sphere it has mean zero and variance $1/15$: write $A=\mathbb E v_i^4$ and $B=\mathbb E v_i^2v_j^2$. Rotating the axis by $45^\circ$ and cancelling odd terms by reflection gives $A=(2A+6B)/4$, hence $A=3B$; expanding $(v_i^2+v_j^2+v_k^2)^2=1$ gives the value. Thus finite native preparation supplies no Haar norm guarantee for arbitrary sphere functions, nor can it evaluate Haar $L^2$ equivalence classes that have no specified point values.
+
+   The actual arithmetic response needs just three real values, without an affine approximation. Take $R_Q$ from *OMEGA Unification*, with $Q\ge4096$, including the infinite cutoff, and secant bounds $[c,3c]$. Put $\phi(v)=R_Q(v\cdot i)$ and $\Delta_Q=R_Q(1)-R_Q(-1)\ge2c$. The identities give exactly
+
+   $$
+   D_{12}^2=\frac{\Delta_Q^2}{6},\qquad
+   D_{64}^2=\frac{\Delta_Q^2}{4}.
+   $$
+
+   The [endpoint variances, sharp constants, and calibration budget](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/en/appendix-a-native-gate-calibration-and-clocks.md#ou-native-cycle-rh-loss) explain the sharp secant-class constants $7/12$ and $9/16$ for these two laws and give the conservative rational gain $1/100000<c$. Both preparation laws are preserved by $C$, so erasing preparation labels gives identical output marginals. Positive loss concerns the labelled comparison. The smallest existing fixed input is $q=i$: identity reads $+i$, whereas $C(i)=j$ reads $-i$, with ideal mean gap exactly $\Delta_Q$. This needs only the two candidate mean reports at one controlled reset input; the ensemble identities themselves require no additional twelve- or sixty-four-setting experiment. Preparation, reset, reference frame, and score calibration are `MODEL` assumptions. This scalar comparison preserves the role of the existing twelve-reference reconstruction when a full composable state is needed. It also respects bilateral fidelity invariance under simultaneous transformation of two states: here the reference axis is fixed.
 
    <a id="ch38-native-projective-norm-character"></a>
 
