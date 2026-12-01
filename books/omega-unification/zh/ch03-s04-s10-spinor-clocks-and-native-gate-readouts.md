@@ -17,6 +17,27 @@ $$
 
 `ARGUED` 在同一个零点纵标 $\gamma$ 上，对上述六个素数 $\ell$ 读取 $\cos(k\gamma\log\ell)$ 的符号，依次令 $k=1,2$ 得到两枚门，零归正号。由经典临界线定理 [@thm-ou-ch03-imported-rh]，可将非平凡零点写为 $1/2+i\gamma$。按解析重数等权抽取 $0<\gamma\le T$。[逐词频率](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)给每个有序门对以相同主项 $1/4096$ 及一致相对误差 $O(1/\log T)$。取最初的 $p_0=(31,8,0,8)/33$，对两个各含 64 词的类别分别求和，等时概率趋于 $1/32$，给定等时后同向与对跖各趋于 $1/2$。按 Odlyzko 原表给出的纵坐标分类，即使将各表值扰动 $\pm10^{-6}$，两类的计数也稳定。[表 4](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros4)、[表 5](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros5) 中，编号 $10^{21}+1$ 至 $10^{21}+10^4$ 的一万行有 323 行等时，编号 $10^{22}+1$ 至 $10^{22}+10^4$ 的一万行有 316 行等时。[取样条件、表值精度与独立区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7291479149)
 
+`ARGUED` 两枚固定的原生双侧门可以从同一个未知姿态分读素数幂权。两轮均从同一个可重复的完整姿态 $Q\in SO(3)$ 启动，从第零拍开始计数，门和有向读数共用同一套标定的右手正交单位坐标 $i,j,k$。每轮重复自己的门 $q\mapsto a q\bar b_\pm$，左旋子 $a$ 固定为任一原生旋子 $(1,\pm1,\pm1,\pm1)/2$，右旋子取 $b_+=(1-i-j-k)/2$、$b_-=(1+i+j-k)/2$。记它们的共轭旋转为 $A,R_\pm$。第 $n$ 拍的有向 $i$ 读数是 $A^n Q R_\pm^{-n}i$。直接相乘给出 $R_\pm^{-1}i=j$、$R_\pm^{-2}i=\pm k$。原生旋子的立方为 $-1$，所以这些旋转的三次幂为恒等，故两轮在余数 $1,2\bmod 3$ 上分别读出 $d=AQj$ 和 $\pm e=\pm A^2Qk$，两者均为单位向量。
+
+固定 $x\ge1$，将第 $n$ 拍的方向乘冯·曼戈尔特权 $\Lambda(n)$ 后对 $n\le x$ 求和，其中 $\Lambda(p^m)=\log p$，其余为零。记余数 $1,2\bmod 3$ 的总权为 $U,V$。余数为零的素数幂恰是 $3$ 的幂，总权为 $B=\lfloor\log_3 x\rfloor\log 3$。求和时略去这些幂，或实测初始方向 $Qi$，从两份完整记录各减去 $BQi$。记无噪声的校正记录为 $Z_\pm$。由 $U,V\ge0$，相加和相减后取范数便得
+
+$$
+Z_\pm=Ud\pm Ve,\qquad
+U=\tfrac12\|Z_++Z_-\|,\qquad V=\tfrac12\|Z_+-Z_-\|.
+$$
+
+由此恢复总权 $\psi=B+U+V$ 和模三非主实特征差额 $T=U-V$，即使 $d,e$ 共线也成立。若校正记录分别含加性误差 $\epsilon_\pm$，以同一公式估计，则反三角不等式与平行四边形恒等式给出
+
+$$
+|\widehat\psi-\psi|^2+|\widehat T-T|^2
+=2\bigl(|\widehat U-U|^2+|\widehat V-V|^2\bigr)
+\le\|\epsilon_+\|^2+\|\epsilon_-\|^2.
+$$
+
+范数都是欧氏范数。用有误差 $\eta$ 的同一份初始方向读数扣除 $3$ 的幂时，原始记录误差 $\delta_\pm$ 对应 $\epsilon_\pm=\delta_\pm-B\eta$。固定共同姿态，比较两组非负权重的无噪记录即可取等，故常数 $1$ 为锐界。
+
+共同初始方向仍可掩盖绕该方向的旋转。取 $x=2$、$a=b_+$，两轮的初始单位四元数分别为 $1$ 和 $(3+4i)/5$。两个姿态分别记作 $Q_+,Q_-$，初始方向均为 $Q_\pm i=i$。记录分别为 $i\log 2$ 和 $(7i+24k)\log 2/25$，套用公式会把真实的 $(0,\log 2)$ 读成 $(4\log 2/5,3\log 2/5)$。共同制备要求同一个完整的 $Q$，即初始单位四元数可相差整体符号。[推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298958292)
+
 <a id="spinor-ou-native-ternary-descent"></a>
 
 `ARGUED` 在给读数类套用拼接估计前，先要确认类本身能相乘。[原生 Hopf 纤维的算术比较](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L201)用带符号有理单位旋子群 $G$、三个坐标圆 $T_i,T_j,T_k$ 及其生成群 $K$，给出被全部原生双侧门保持的等价关系 $x\sim y\iff x^{-1}y\in K$。这是一种门作用下的商。若还要求 AXIOM-Ω 迁移 $[x,y,z]=xy^{-1}z$ 在类上与代表元无关，则必须且只须 $K\triangleleft G$。充分性来自商群运算；必要性来自取中槽为 $1$ 恢复乘法，再把 $n\sim1$ 左乘 $g$、右乘 $g^{-1}$，得到 $gng^{-1}\sim1$。这正是[《OMEGA MATH》§1.3“把整行相同的点合成一类”的正规性判据](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/omega-math/zh/ch01-axiom-omega-and-cic.md?plain=1#L310)。
