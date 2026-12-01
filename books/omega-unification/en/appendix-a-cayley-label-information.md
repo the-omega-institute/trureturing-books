@@ -123,6 +123,24 @@ $$
 $$
 Since $D(h)\sim Ch\log(1/h)$, these three choices give successively smaller order responses with identical individual gain laws. If the apparatus shares the ordinate with probability $\rho$ and draws independently otherwise, its joint factor divided by $D(h)^2$ tends to $1+c$ whenever $\rho/D(h)\to c<\infty$. Writing $J(h)=2D(h)-D(2h)/2$, the two contributions have equal weight at $\rho_*(h)=D(h)^2/[J(h)+D(h)^2]\sim D(h)$.
 
+### How precisely can repeated order measurements resolve a short arc? {#ou-native-order-sampling-time}
+
+Use the [common-ordinate gain](#ou-native-spectral-order-deficit) and fix $g>0$. In each record run $AB$ and $BA$ in succession with the same ordinate and read their relative lift exactly. Draw the next ordinate independently. Put $h=g\alpha$ and write the measured loss as $2uY$ with $Y=\sin^4(h\Gamma/2)$. Each loop costs $4\tau$, so one comparison costs $16\tau$. Serial acquisition and exact readout are `MODEL` choices.
+
+For the centered Poisson preparation let $C$ be the coefficient in $D(h)\sim Ch\log(1/h)$. Expanding the fourth power gives $\mathbb EY=[4D(h)-D(2h)]/8$. The coefficients of $D(h),D(2h),D(3h),D(4h)$ in $\mathbb EY^2$ are $(56,-28,8,-1)/128$. Consequently
+$$
+\mathbb EY\sim \tfrac14 Ch\log(1/h),\qquad
+\operatorname{Var}Y\sim\tfrac{5}{32}Ch\log(1/h).
+$$
+
+Fix total time $S>0$. With the geometric path time as the only cost, $N=\lfloor S/(16\tau)\rfloor$ independent comparisons fit. For their sample mean $\bar Y_N$, substitution of $\tau\sim2Kt^2$ and $h\sim2gt^2$ gives
+$$
+\frac{\operatorname{Var}\bar Y_N}{(\mathbb EY)^2}\sim\frac{20K}{CSg\log(1/t)}.
+$$
+The same relative variance holds for the measured loss $2uY$. The relative error tends to zero in probability. The centered sum divided by $\sqrt{N\operatorname{Var}Y}$ converges in law to a standard normal, since each centered observation is bounded by one in absolute value and $N\operatorname{Var}Y\to\infty$.
+
+If each comparison also takes a fixed preparation time $d>0$, then $N=\lfloor S/(16\tau+d)\rfloor$ stays bounded. Whenever at least one acquisition fits for all sufficiently small $t$, the sample mean divided by its positive expectation tends to zero in probability. To see this, use one fixed finite list of sampled ordinates for all $t$. Every ordinate on the list is finite, so its $Y$ is $O_\Gamma(h^4)$, while the ensemble mean has order $h\log(1/h)$. The normalized sample mean has expectation one at every such $t$.
+
 ### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` In the native right-corner order test, suppose the apparatus can multiply each loop's calibrated angle by its own known gain while preserving its axis, and can reuse the same pair of signed ordinates $(\Gamma_1,\Gamma_2)$ for both orders. Divide the mean lift deficit by the positive geometric factor from the preceding calculation. With effective angle scales $h,k$ this gives $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$, where $X_h(x)=1-\cos(hx)$. The single-channel calibrations give $D_j(h)=\mathbb E X_h(\Gamma_j)$. [Spectral order deficit](#ou-native-spectral-order-deficit) · [Order of two native right corners](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)

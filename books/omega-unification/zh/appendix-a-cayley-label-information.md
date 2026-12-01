@@ -123,6 +123,24 @@ $$
 $$
 由于 $D(h)\sim Ch\log(1/h)$，这三种配对在各自增益的分布完全相同时，依次给出越来越小的换序响应。若仪器以概率 $\rho$ 共用同一个零点，其余时候独立抽取，则当 $\rho/D(h)\to c<\infty$ 时，联合因子除以 $D(h)^2$ 趋于 $1+c$。记 $J(h)=2D(h)-D(2h)/2$，两项贡献相等时的共用比例恰为 $\rho_*(h)=D(h)^2/[J(h)+D(h)^2]\sim D(h)$。
 
+### 重复换序测量能以多高的精度分辨小弧？ {#ou-native-order-sampling-time}
+
+沿用[共用零点纵坐标的增益](#ou-native-spectral-order-deficit)，固定 $g>0$。每条记录中，用同一纵坐标先走 $AB$ 再走 $BA$，精确读取两者的相对提升。下一条记录重新独立抽取纵坐标。记 $h=g\alpha$，将测得的亏损写作 $2uY$，其中 $Y=\sin^4(h\Gamma/2)$。每个回路耗时 $4\tau$，故采集一次比较耗时 $16\tau$。串行采集与精确读数均为仪器的 `MODEL` 设定。
+
+在中心泊松配备中，记 $D(h)\sim Ch\log(1/h)$ 的系数为 $C$。展开四次幂得 $\mathbb EY=[4D(h)-D(2h)]/8$。在二阶矩 $\mathbb EY^2$ 中，$D(h),D(2h),D(3h),D(4h)$ 的系数依次为 $(56,-28,8,-1)/128$。因此
+$$
+\mathbb EY\sim \tfrac14 Ch\log(1/h),\qquad
+\operatorname{Var}Y\sim\tfrac{5}{32}Ch\log(1/h).
+$$
+
+固定总时间 $S>0$，若采集只消耗几何路径时间，则可以完成 $N=\lfloor S/(16\tau)\rfloor$ 次独立比较。对样本均值 $\bar Y_N$，代入 $\tau\sim2Kt^2$ 和 $h\sim2gt^2$，得到
+$$
+\frac{\operatorname{Var}\bar Y_N}{(\mathbb EY)^2}\sim\frac{20K}{CSg\log(1/t)}.
+$$
+实测亏损 $2uY$ 的相对方差相同。相对误差依概率趋于零。中心化总和除以 $\sqrt{N\operatorname{Var}Y}$ 依分布趋于标准正态，因为各个中心化读数的绝对值至多为一，而 $N\operatorname{Var}Y\to\infty$。
+
+若每次比较还需固定准备时间 $d>0$，则 $N=\lfloor S/(16\tau+d)\rfloor$ 始终有界。只要对充分小的 $t$ 仍能采集至少一条记录，样本均值除以其正期望就依概率趋于零。可对所有 $t$ 共用一个长度有界的纵坐标样本表。表中每个纵坐标都是有限值，相应的 $Y$ 为 $O_\Gamma(h^4)$，而总体均值的量级是 $h\log(1/h)$。这个归一化样本均值在每个这样的 $t$ 上期望仍为一。
+
 ### 独立扫描两路增益可以还原哪些零点标签？ {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` 在原生直角回路的换序实验中，设仪器可以在保持各自转轴时，对两个回路的标定角各乘以一个已知增益，并在两种次序下复用同一对有符号零点纵坐标 $(\Gamma_1,\Gamma_2)$。将平均提升亏量除以上一节算出的正几何因子，当两路的有效角尺度为 $h,k$ 时，读数为 $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$，其中 $X_h(x)=1-\cos(hx)$。单通道标定给出 $D_j(h)=\mathbb E X_h(\Gamma_j)$。[谱增益换序亏量](#ou-native-spectral-order-deficit) · [两个原生直角回路的次序](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
