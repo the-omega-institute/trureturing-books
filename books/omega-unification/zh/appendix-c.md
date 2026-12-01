@@ -167,12 +167,13 @@ K_Q=\max_{-1\le x\le1}\sqrt{1-x^2}\,R_Q'(x).
 $$
 任一方向的角度导数绝对值都不超过 $K_Q$。取直达的登记角 $\eta$ 和正向折线的登记角 $m-\eta$，得 $\Delta_Q\le K_QG$。选取使上式取极大的 $x$ 并取 $\phi=\arccos x$，则 $F_{\phi,Q}'(0)=K_Q$，且 $F_{\phi,Q}''(0)=0$。当 $D$ 足够小时，此方向在整个登记角区间内严格递增。
 
-两平方 sinc 窗使 $R_Q''$ 在相距 $h$ 的两输入上之差为 $O(h\log^2(e/h))$。对 $|\gamma|\le1/h$ 的高纵标，逐项用余弦差上界 $gh|\gamma-Y|$，其中 $g$ 是素数窗的固定时延增益。这样留下随高度衰减如 $|\gamma|^{-1}$ 的求和，由零点计数给出对数平方。对 $|\gamma|>1/h$ 的纵标，用余弦差不超过 $2$，其 $|\gamma|^{-2}$ 尾和为 $O(h\log(e/h))$。由链式法则和 $F_{\phi,Q}''(0)=0$，积分一次后，角度导数在 $[-D,D]$ 内至多比 $K_Q$ 小 $O(D^2\log^2(e/D))$。再沿类间角距积分可得
+两平方 sinc 窗给出 $[-1,1]$ 上一致有界的三阶导数。令 $v=\gamma-Y$，取 $d=6g$ 与 $s(x)=\log2+3g+gx$。三阶导数带来 $g^3v^3\sin(s(x)v)$。乘上两窗后可展开为 $\sin(tv)/v$ 的线性组合，其中 $t=s(x)+jd+kg$，$j,k\in\{-1,0,1\}$。这些频率严格介于 $\log(3/2)$ 和 $\log3$，且离 $\log2$ 至少 $g$。经典 RH 和一致 Landau 公式给出这些频带上的 $\sum_{0<\gamma\le T}e^{it\gamma}=O(\log(eT))$。对权重 $(\gamma-Y)^{-1}$ 分部求和，负纵标用共轭处理，得到一致的三阶导数界及 $O(\log(eQ)/Q)$ 的截止尾。靠近 $Y$ 的纵标用展开前的 sinc 窗计算。
+
+由链式法则，$F_{\phi,Q}'''$ 一致有界。在使斜率最大的轴上，从 $F_{\phi,Q}''(0)=0$ 积分，斜率的下降至多为 $C\psi^2$。当 $D$ 足够小时，最小得分差在相邻两类中的一对端点取得，对应在 $[\eta,m-\eta]$ 或 $[-m+\eta,-\eta]$ 上积分。两个区间上 $\psi^2$ 的平均都为 $(m^2-m\eta+\eta^2)/3$。因此
 $$
-0\le K_Q-\frac{\Delta_Q}{G}
-=O\bigl(D^2\log^2(e/D)\bigr)
+0\le K_Q-\frac{\Delta_Q}{G}\le C'(m^2-m\eta+\eta^2).
 $$
-在 $D\downarrow0$ 时对 $Q\ge4096$ 一致。证明中的最小角距始终是 $G$，所以即使标架误差逼近 $m/2$，归一化后的余项仍有效。得分绝对误差的判别半径严格小于 $\Delta_Q/2$，达到等号时最近两类可共报得分中点。由前述导数尾项，$|K_Q-K_\infty|=O(Q^{-2}\log Q)$。素数窗使用经典 RH 的冻结声明，球面提升、取向登记和投影到时延的换算由模型给定。 [完整推导与截止估计](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298470481)
+此界对 $Q\ge4096$ 一致，包括 $Q=\infty$，也允许正角距 $G$ 任意趋近零。得分绝对误差的判别半径严格小于 $\Delta_Q/2$，达到等号时最近两类可共报得分中点。由前述导数尾项，$|K_Q-K_\infty|=O(Q^{-2}\log Q)$。素数窗使用经典 RH 的冻结声明，球面提升、取向登记和投影到时延的换算由模型给定。 [原得分差推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298470481) · [Landau 估计与截止证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298792066)
 
 **同一高度带上的矩形窗与三角窗（手工推导）。** 在固定的霍普夫标架中，把从极轴 $e_3$ 转到赤道点 $e_1$ 的四分之一大圆弧，与继续沿正交方向转到 $e_2$ 的折线相比。两个终点的极轴及其正交补投影权重都是 $(0,1)$。若仪器独立标定赤道方位 $\phi$ 的标称失谐为 $z_0=2\pi+4\phi$，两条路径便分别对应 $2\pi$ 与 $4\pi$。[第 3.1 节的冻结声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
