@@ -170,7 +170,7 @@
      "接上顶边就得到包络；这一步只是论证，未作引用。"
     ],
     [
-     "At the required scales, Lean checks that the normalized weighted near-collision sum tends to one over root pi.",
+     "At the required scales, Lean checks that the scaled near-collision total tends to one over root pi.",
      "在满足尺度条件时，Lean 检验归一化的加权近碰撞和趋于 1/√π。"
     ]
    ],
