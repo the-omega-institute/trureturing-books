@@ -270,4 +270,4 @@ $$
 
 这是因为两次纤维相位角之和为 $2\pi R^2/(1+R^2)$，而 $|\delta|<1/2$ 与 $|\gamma|\ge1$ 保证 $|\alpha|<\pi$。高度已知时，令 $B=\gamma^2+1/4$、$s=\alpha/(2\pi)$。将二次方程的根有理化，得到 $\delta=2Bs/(1+\sqrt{1-4Bs^2})$，其中也含 $s=0$。对圆心位于原点的测试点 $\rho=1/4+2i$，探测器读出 $\alpha=-8\pi/69$，代入逆式得到 $\delta=-1/4$。在临界线附近，角度误差换算为实部误差的因子为 $B/(2\pi)$。由冻结的临界线定理 [@thm-ou-ch03-imported-rh]，范围内每个非平凡零点都有 $\delta=0$，故对应的两个镜像读数之积等于一。比较不同高度时，必须计入这项几何标定随高度变化的精度。
 
-[续读完整凯莱制备与霍普夫读数。](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-full-cayley-hopf-preparation)
+[续读完整凯莱制备与霍普夫读数。](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-signed-hopf-cayley-preparation)
