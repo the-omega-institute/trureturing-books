@@ -71,6 +71,7 @@
   - [Timing the Hopf fiber with native gates](appendix-a-hopf-fiber-clocks.md)
   - [Boundary transport and clocks on the minimal arc body](appendix-a-arc-body-transport.md)
   - [Tangent-plane clocks from two right triangles](appendix-a-two-shape-tangent-clocks.md)
+  - [Choosing complementary calibration settings](appendix-a-complementary-calibration-design.md)
   - [Spectral Cutoffs and Three-Time Path Memory](appendix-a-window-cutoffs-and-path-memory.md)
   - [Minimum mutual information for finite Cayley labels](appendix-a-cayley-label-information.md)
   - [Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)

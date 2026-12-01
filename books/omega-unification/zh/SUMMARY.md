@@ -71,6 +71,7 @@
   - [霍普夫纤维的原生门计时](appendix-a-hopf-fiber-clocks.md)
   - [极小圆弧体上的边界输运与时钟](appendix-a-arc-body-transport.md)
   - [两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
+  - [互补角校准设置的选择](appendix-a-complementary-calibration-design.md)
   - [谱截断与三时刻路径记忆](appendix-a-window-cutoffs-and-path-memory.md)
   - [有限凯莱标签的最小互信息](appendix-a-cayley-label-information.md)
   - [雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
