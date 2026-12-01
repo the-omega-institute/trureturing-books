@@ -517,6 +517,18 @@ $$
 
 Enclose each tabulated height within $3\cdot10^{-9}$. Subtracting $6\cdot10^{-9}$ from each central frequency gap before taking its reciprocal and summing by row gives $B<5.907$. Summing the squared sine terms for these frequencies gives $\min_i d_i^2>0.00514075$. Thus at $T=80$ the smallest singular value of the joint operator exceeds $0.0661$. Least-squares recovery bounds the Euclidean error in the signed coefficient vector by $15.2$ times the stated trace error. The positive-frequency amplitudes in the real-part convention are $c_j=2x_{\gamma_j}$. The bound assumes continuous records on the stated common time window and a preparation restricted to the calibrated frequencies. [Zero data and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+<a id="ou-native-clock-lipschitz-small-divisors"></a>
+
+**If clock rates have a known slope bound, how strongly can noise on the third echo affect the inferred variation?** Suppose the [direct and relayed durations](#ou-native-redshift-return-periods) $2D_0,3D_0$ are measured exactly, so the log difference $w$ of two compatible rates is $D_0$-periodic. Assume $w$ has Lipschitz constant at most $M$ and the two predicted log-frequency records on the third route differ by at most $\delta$, meaning $|w(t+\sqrt2D_0)-w(t)|\le\delta$ for all $t$. Here $\delta$ bounds the difference between the two predictions.
+
+`ARGUED` Take a continued-fraction convergent $p/q$ of $\sqrt2$ and let $Q$ be the next denominator. For $0\le j<q$, the numbers $jp/q$ modulo one form a uniform grid, and $|j\sqrt2-jp/q|<1/Q$. Every target shift modulo $D_0$ is therefore within $D_0(1/(2q)+1/Q)$ of some $j\sqrt2D_0$. Each step along the third route incurs a discrepancy at most $\delta$. Applying the slope bound on the remaining distance gives
+$$
+\sup w-\inf w\ \le\ (q-1)\delta+MD_0\left(\frac1{2q}+\frac1Q\right).
+$$
+For $0<\delta<MD_0$ choose the first denominator $q\ge\sqrt{MD_0/\delta}$. Consecutive denominators satisfy $q<Q<3q$, yielding the upper bound $(9/2)\sqrt{MD_0\delta}$. A separate clock calibration fixes the additive constant.
+
+The square-root order is attainable. Along these convergent denominators use $w_q(t)=MD_0\sin(2\pi qt/D_0)/(2\pi q)$, all with the same slope bound. Their third-route discrepancy is at most $MD_0/(qQ)\le\delta_q=MD_0/q^2$, and the first two routes agree exactly, yet $\sup w_q-\inf w_q=\sqrt{MD_0\delta_q}/\pi$. Even for an irrational duration, the clock's variation scale and the precision of the measurements determine which variations are distinguishable.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
