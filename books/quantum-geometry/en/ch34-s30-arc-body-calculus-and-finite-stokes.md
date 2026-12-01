@@ -588,6 +588,59 @@ $$
 
 For the second eigenvalue one can keep the exact midpoint time factor $(1-n^{-2})/12$. Its relative logarithmic correction is $-2/[p(p+2)L]$. The estimate is relative to the individual eigenvalue even when its magnitude is below the absolute kernel error of the fixed-ratio limit.
 
+**Exact midpoint factors and the next Li–Cayley bandwidth term.** For a fixed eigenvalue index $j\ge0$, take $n,T\to\infty$ and $b=n/T\to0$. Put $p=2r-1$ and $L=\log(T/(2\pi))$. The squared norm $h_j^{(n)}$ of the monic degree-$j$ polynomial for the uniform time midpoint law is exact for $j<n$:
+
+$$
+h_j^{(n)}
+=\frac{(j!)^4}{(2j)!(2j+1)!}
+\prod_{\ell=1}^j\left(1-\frac{\ell^2}{n^2}\right).
+$$
+
+To see this, use integer nodes $x=0,\ldots,n-1$ before scaling. Set $Q_j(x)=(x)_{\downarrow j}(x-n)_{\downarrow j}$, where the subscript denotes the falling factorial. The polynomial $P_j=j!\Delta^j Q_j/(2j)!$ is monic. Summation by parts transfers the $j$ forward differences to $j$ backward differences of a test polynomial. The boundary terms vanish because $Q_j$ vanishes at $0,\ldots,j-1$ and $n,\ldots,n+j-1$. This proves orthogonality to all lower degrees. On testing against $P_j$, the backward difference is $j!$. The weight sum is
+
+$$
+\sum_{y=j}^{n-1}(-1)^jQ_j(y)
+=(j!)^2\sum_{y=j}^{n-1}\binom{y}{j}\binom{n+j-1-y}{j}
+=(j!)^2\binom{n+j}{2j+1}.
+$$
+
+Multiplying the resulting norm on integer nodes by $n^{-2j-1}$ accounts for the scale of the monic polynomial and the probability weights. Expanding the binomial gives the product above.
+
+For either even time or even frequency law, let $S_k$ be the sum of the first $k$ monic recurrence coefficients $h_\ell/h_{\ell-1}$. Use the midpoint time law and the limiting frequency law $(p/2)|u|^{p-1}\,du$ to form
+
+$$
+\begin{aligned}
+S_k^x(n)
+&=\left(1-\frac{1}{4n^2}\right)\frac{k(k+1)}{8(2k+1)}
+-\frac{k(k+1)(2k+1)}{96n^2},\\
+S_k^u(p)&=\frac{m(k+p/2-m)}{k+p/2},
+\qquad m=\left\lfloor\frac{k+1}{2}\right\rfloor,\qquad
+A_k=S_k^x(n)S_k^u(p).
+\end{aligned}
+$$
+
+The first sum follows from the product for $h_\ell^{(n)}$, whose consecutive ratio is $(1-\ell^2/n^2)\ell^2/[4(4\ell^2-1)]$. The second follows by taking the coefficient of $u^{k-1}$ in the monic degree-$(k+1)$ polynomial, using the shifted Jacobi polynomial in $u^2$. In either recurrence this coefficient is $-S_k$. Set
+
+$$
+C_0=0,\qquad C_1=A_1/2,\qquad
+C_k=\frac{A_k}{k(k+1)}+\frac{A_{k-1}}{(k-1)k}\quad(k\ge2).
+$$
+
+Then the $(j+1)$-st eigenvalue of the actual trace-normalized matrix is
+
+$$
+\lambda_j
+=\frac{b^{2j}h_j^{(n)}h_j(p)}{(j!)^2}
+\left[
+1-\frac{h'_j(p)}{Lh_j(p)}-2(C_{j+1}-C_j)b^2
++O_{r,j}\left(b^4+\frac{b^2}{L}+L^{-2}+T^{-1}\right)
+\right].
+$$
+
+Here $h_j(p)$ is the limiting frequency norm from the growing-cutoff expansion. For the bandwidth correction, expand the $k$-th exterior power of the Fourier operator. The set of degrees $0,\ldots,k-1$ gives the lowest-order rank-one term. The term one order higher lies in the opposite reflection block. At two orders higher, replace degree $k-1$ by $k+1$, or the two degrees $k-2,k-1$ by $k-1,k$. Their projections onto the leading wedge direction have coefficients $S_k$ and $-S_{k-1}$ on each side. The factorial ratios are $1/[k(k+1)]$ and $1/[(k-1)k]$, and the common relative Fourier phase is $-1$. Only the first replacement occurs for $k=1$.
+
+After dividing the leading block by its lowest power of $b$, its top singular value has a simple positive limit and a relative correction $-C_k b^2$. Reflection leaves the next error in this block of order $b^4$. Bounded support gives a uniform bound for the series remainder, and the fixed-degree moment Gram determinants are bounded away from zero for large $n,T$. The other block has order $b$ after the same division. The consecutive squared singular-value product ratio therefore contributes $-2(C_{j+1}-C_j)b^2$. The actual frequency recurrence sums differ from the limiting ones by $O_{r,j}(L^{-1})$, which contributes the mixed error $O_{r,j}(b^2/L)$. The factor $h_j^{(n)}$ and the time recurrence sums retain the finite midpoint dependence exactly.
+
 ## 30.3.3 Zero-Error Finite-Mesh Stokes Exactness on `1—3—3—1`, a Three-Line Gauss–Bonnet Proof, and Non-Abelian Surface Whiskering {#sec-ch34-30-3}
 
 Conventional numerical analysis teaches a deeply ingrained habit of thought: *"Continuum calculus is exact, whereas partitioning a curved surface into a finite mesh makes the discretized Stokes's theorem $\int_{\partial\Sigma}\omega = \int_\Sigma d\omega$ carry an $\mathcal{O}(h^2)$ error that disappears only in the infinite-refinement limit $h \to 0, M \to \infty$."*
