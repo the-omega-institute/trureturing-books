@@ -294,6 +294,25 @@ The absolute inner product with the initial state is $1$ on its own ray, zero on
 
 The best schedule has $k-1$ single-step gaps and one gap of length $M-k+1$. Put $F(j)=5-2(-1/2)^j$. If $m,n\ge2$, replacing those two gaps by $1,m+n-1$ preserves the powers of two in the product. Its remaining factors increase strictly since $F(m)F(n)\le(21/4)^2<6(39/8)\le F(1)F(m+n-1)$. Iterating gives the claim. Allowing the next waiting time to depend on past ray readings gives the same optimum under the fixed time and snapshot budgets. Given the record so far, the expected absolute bias factor from the next gap of length $j$ is always $b_j$. Backward induction makes the best remaining factor a function only of the remaining steps and gaps. For six steps and three gaps, the evenly spaced schedule $(2,2,2)$ gives mean absolute bias $27/512$, while $(1,1,4)$ gives $52/512$. This is a mean-success criterion for the specified transition probabilities and observation times.
 
+<a id="ou-native-return-checkpoint-placement"></a>
+
+**When should the rays be sampled if only returns to the starting ray are scored?** Use the [random walk with a hidden lift](#ou-native-sampled-lift-kernel). Fix $M\ge2$ total steps and $k$ positive gaps, start at the known lift $x$ and retain runs ending on $[x]$. Let $B$ be the adjacency matrix of the complete tripartite graph with four rays per part, writing $x$ for the ray index $[x]$. After a gap of $m$ steps, the absolute differences between positive and negative lift counts form the matrix
+$$
+K_m=d_m I+n_m B,\qquad
+d_m=\frac{4^m+2(-2)^m}{3},\qquad n_m=\frac{4^m-(-2)^m}{6}.
+$$
+For fixed gaps $m_1+\cdots+m_k=M$, write $A$ for the mean absolute sign bias conditional on returning. Multiplying the gap counts and summing over intermediate rays gives $A=(K_{m_1}\cdots K_{m_k})_{xx}/(B^M)_{xx}$. The denominator counts every return path. The numerator sums the absolute difference of terminal sign counts separately for each visible record. Predicting the more probable sign gives mean accuracy $(1+A)/2$.
+
+With one intermediate sample, every placement gives $A=2^{2-M}$, the same accuracy as the endpoint alone. The intermediate ray can change the confidence of a prediction, but the product of the two inner products is a square and one may always predict a positive sign. For $k\ge3$, the optimal gaps are precisely $k-1$ single steps and one gap of length $M-k+1$, in any order. For example, at $M=6$ the gaps $(1,1,4)$ give accuracy $6/11$, and the evenly spaced $(2,2,2)$ give $47/88$.
+
+`ARGUED` Replacing gaps $m,n$ by $1,m+n-1$ gives
+$$
+B K_{m+n-1}-K_mK_n=\tfrac18 d_m d_n (B^2-2B-8I).
+$$
+Replace $B$ temporarily by a variable $z$. Both polynomials vanish at $z=4,-2$ since $d_j+n_j z=z^j$ at those two points. The constant coefficient gives the identity. The matrix in parentheses is zero on the diagonal, $8$ between distinct rays of the same part and $2$ across parts. The replacement therefore increases or preserves each entry. With exactly two gaps the diagonal always equals $8n_{M-1}=d_M$. If there is at least one other gap and $m,n\ge2$, the remaining factors give positive weight to a walk from the starting ray to a different part. The replacement then strictly increases the return diagonal. Repeating it determines all optimal fixed schedules.
+
+The same fixed schedule attains the highest accuracy when the next waiting time can depend on the rays seen so far. For the specified terminal ray $[x]$, let $V(t,r)$ be the column of optimal unnormalized numerators with $t$ steps and $r$ gaps remaining. Each past record scales the future signed count difference by a common factor. The last gap gives $V(t,1)=K_t e_x$. Backward induction takes the componentwise maximum of $K_jV(t-j,r-1)$ for $1\le j\le t-r+1$. The matrix inequality and commutation of the factors give $V(t,r)=B^{r-1}K_{t-r+1}e_x$ by induction. Taking a single step each time until the last gap attains this value at every intermediate ray.
+
 `ARGUED` The same depth of four readings also recovers an arbitrary random endpoint law on the native orbit. Use each of the $24$ signed Hurwitz units as a reference $e$. For every possible endpoint $q$, the score coordinate $x=\langle q,e\rangle$ takes only the values $-1,-1/2,0,1/2,1$, with $x=1$ exactly at $q=e$. On these five values the point indicator is the polynomial
 
 $$
