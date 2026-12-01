@@ -349,6 +349,19 @@ $$
 
 `ARGUED` 在[带符号旋子的全局光路](#ou-native-hopf-optical-fiber-return)上取 $N=1$ 和光滑的 $\beta=2\xi R^2\eta$，仍取 $L>2c|\xi|R^2$。每次在完整旋子空间中从同一标记点出发并返回。令 $p$ 投到北极，取 $\Omega=\exp(\lambda X)$，其中 $X$ 为单位底球的第一个坐标，$\lambda\in\mathbb R$。位于 $A$ 上方的静止钟 $q$，相对于起点钟的速率在度量 $g$ 中为 $1$，在 $g'$ 中为 $\exp(\lambda\sin a)$。令两地各停相同的坐标时长 $D$，新增固有时的差为 $D[\exp(\lambda\sin a)-1]$。把它除以 $aD$，在极小弧极限便读出 $\lambda$。也可让 $q$ 处的一只独立标定的钟每隔一个固有周期发出一束光。定常传播使相邻光束的坐标传播时长相同，故 $p$ 接收频率与 $q$ 发射频率之比为 $N'(q)/N'(p)$。这两项测量都引入了沿途的钟。单站往返光时只依赖上述光学组合沿闭合导路的积分；要把路径等价提升为区域钟速的预测，须另行给定可测的钟律或确定 $\Omega$ 的动力学。
 
+<a id="ou-native-optical-einstein-clock"></a>
+
+**真空场方程允许哪些静止钟速？** `MODEL` 将[源点回光实验](#ou-native-conformal-clock-degeneracy)限制在连通坐标域内，取 $x^0=ct$、$\eta=\operatorname{diag}(-1,1,1,1)$ 和 $g'=\Omega(\mathbf x)^2\eta$。正的 $C^2$ 因子在源点满足 $\Omega(0)=1$。记 $F=1/\Omega$。按[三钟实验的曲率约定](#ou-static-three-clock-curvature)，共形度量的 Ricci 张量为
+$$
+\operatorname{Ric}'_{\mu\nu}=\frac{2\partial_\mu\partial_\nu F}{F}
++\eta_{\mu\nu}\left(\frac{\Delta F}{F}-\frac{3|\nabla F|^2}{F^2}\right),
+$$
+其中 $\Delta$ 和 $\nabla$ 都是欧氏空间坐标上的算子。$\operatorname{Ric}'=\Lambda g'$ 的时间分量给出括号内的量等于 $\Lambda/F^2$，再代入空间分量便得 $\partial_i\partial_jF=0$。因此全域上 $F=1+\mathbf b\cdot\mathbf x$。代回即得 $\Lambda=-3|\mathbf b|^2$，也验证每个这样的 $F$ 在其正值域内都给出解。在这个定常类中，$\Lambda=0$ 将各处相对于源点的静止钟速都定为一。[Kühnel 与 Rademacher，*Conformally Einstein product spaces*](https://arxiv.org/abs/1607.03332)
+
+`ARGUED` 取 $k>0$，固定 $\Lambda=-3k^2$。在 $|kx|<1$ 内，$\Omega_\pm=(1\pm kx)^{-1}$ 都满足同一场方程。在有标记的 $x=1/(2k)$ 处，两解相对于源点的静止钟速分别为 $2/3$ 和 $2$。从源点直达标记再折返，两解给出的源钟用时都是 $1/(kc)$。沿任何指定的零驻留理想光路都有 $dt=|d\mathbf x|/c$，故源点记下的全部回光用时相同。反射 $x\mapsto-x$ 把两个度量互换，并将正侧标记送到负侧。用钟速区分两解需要保留标记。
+
+单独要求标量曲率 $R'=4\Lambda$ 会容许更多钟速分布。这里 $R'=-6\Omega^{-3}\Delta\Omega$。取 $\Omega''=2k^2\Omega^3$ 满足 $\Omega(0)=1$、$\Omega'(0)=0$ 的局部正解，整个区间上都有 $R'=-12k^2$。源点的 $\operatorname{Ric}'_{00}=2k^2$，而张量方程要求 $\Lambda g'_{00}=3k^2$。
+
 <a id="ou-native-hopf-winding-heat-sum"></a>
 
 **同一切口允许多条返回路线时，相加后还看得见每条路的时差吗？** 在上述霍普夫底圈上记 $\delta=nE/2$。闭合提升的纤维积分取值 $\phi_m=\delta+2\pi m$。沿用[旋子光探针](#ou-native-hopf-optical-fiber-return)的 $\beta=2\xi R^2\eta$、$L>2c|\xi|R^2$，出发钟读到的时差为 $4\xi R^2\phi_m$。每次先抽一个绕数，再沿该类的最短平均时长导路发光。`MODEL` 取 $u>0$，按 $\exp(-\phi_m^2/(4u))$ 归一化抽样。这是用方差 $2u$ 的实高斯变量按模 $2\pi$ 值 $\delta$ 作条件化所得的权重，也可由圆周热核取得。路径的选择规则在这里是可调的实验制备。
