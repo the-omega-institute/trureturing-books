@@ -189,6 +189,27 @@ Here $\psi=\Gamma'/\Gamma$ and $\Lambda(p^k)=\log p$, with $\Lambda$ zero at oth
 
 At $b=\pi/4$, the subtracted prime term becomes $8\sum_{n\ge2}\Lambda(n)n^{7/2}/(1+n^4)^2$. For an integer cutoff $X\ge2$, using $\Lambda(n)\le\log n$ and an integral comparison bounds the omitted magnitude between zero and $8X^{-7/2}(2\log X/7+4/49)$. At $X=10000$ the sum includes $1280$ prime powers, with a prime tail below $2.18\times10^{-13}$. As a numerical check, the right side at this cutoff is approximately $0.0006748367059953$, while the first $25$ pairs of zeros on the left give approximately $0.0006748367059726$. The analytic estimate concerns the omitted prime terms. The displayed decimals are numerical evaluations.
 
+<a id="ou-native-hopf-finite-polygon-phase"></a>
+
+**Can finitely many spherical images recover the spinor phase of a loop?** In the [stereographic bridge preparation](#ou-native-hopf-stereographic-bridge), take a standard planar bridge and record its complex positions $B_j$ at the endpoints of $n\ge2$ equal time steps over duration $T$, with $B_0=B_n=0$. Join consecutive images by shortest base-sphere geodesics. The northern section assigns the unit spinor $s_j=(1,\rho B_j)/\sqrt{1+\rho^2|B_j|^2}$. The horizontal lift of each edge ends at the phase representative whose overlap with the starting spinor is positive real. Consecutive images are antipodal with probability zero. Multiplying around the loop gives the spinor phase on returning to the starting base point
+
+$$
+P_{\rho,n}=\prod_{j=0}^{n-1}
+\frac{\overline{1+u_j}}{|1+u_j|},\qquad u_j=\rho^2\overline{B_j}B_{j+1}.
+$$
+
+The finite frames determine this product. Intermediate phase conventions cancel around the closed loop. For an integer $m\ge1$ and fixed calibrated frequency $\lambda=|g\gamma|>0$ choose $\rho^2=\lambda/(2m)$. The observable $P_{\rho,n}^m$ requires no winding labels. The corresponding [planar polygon area](#ou-native-bridge-polygon-area-spectrum) gives the mean reading $F_n(z)$ with $z=\lambda T/2$.
+
+`ARGUED` When every frame satisfies $|B_j|\le1/(\sqrt2\rho)$, we have $|u_j|\le1/2$, and the logarithm series gives $|\arg(1+u_j)-\Im u_j|\le |u_j|^2$. Also $m\sum_j\Im u_j$ is $\lambda$ times the signed area of the planar polygon. Both coordinate variances at each interior frame are at most $T/4$, so the probability of exceeding the frame bound is at most $(n-1)\exp[-1/(\rho^2 T)]$. Each frame has $\mathbb E|B_j|^4\le T^2/2$. Cauchy–Schwarz bounds the product of two consecutive squared radii, and $u_j$ vanishes on the first and last edges. Hence
+
+$$
+\left|\mathbb E P_{\rho,n}^m-F_n(z)\right|
+\le \frac{(n-2)\lambda^2T^2}{8m}
++2(n-1)e^{-2m/(\lambda T)}.
+$$
+
+At fixed $\lambda,T$, taking $n=\max(2,\lfloor\sqrt m\rfloor)$ and using the $O(1/n)$ planar polygon bias makes the mean spherical harmonic reading converge to $z/\sinh z$ with error $O(m^{-1/2})$. The lifted curve here follows the prescribed spherical guide connecting the observed frames.
+
 How much freedom remains when orthogonal composition is accurate only to a fixed tolerance? Put $x=-\log\cos a$ and write the reading as $f(x)$, with $f(0)=0$ and $f\ge0$. Suppose $|f(x+y)-f(x)-f(y)|\le\varepsilon$ for every $x,y\ge0$. Then a unique $K\ge0$ satisfies $|f(x)-Kx|\le\varepsilon$ everywhere. The successive differences of $2^{-n}f(2^nx)$ are bounded by $\varepsilon/2^{n+1}$. The limit is additive and nonnegative, so it is linear. The example $f(x)=Kx+\varepsilon(1-e^{-x})$ attains the error bound in the limit. [Hyers's stability argument](https://doi.org/10.1073/pnas.27.4.222)
 
 A bounded calibration range has a different sharp constant. If the same defect bound is known only for $x+y\le L$, with $L>0$, then $|f(x)-xf(L)/L|\le2\varepsilon$ on $[0,L]$. Extend by assigning $nf(L)+f(r)$ to $nL+r$ for $0\le r<L$. Addition across a multiple of $L$ uses the original estimate twice, by splitting one remainder at the distance to $L$. The extended nonnegative function therefore has defect at most $2\varepsilon$ and its limiting slope is $f(L)/L$. For $L=\varepsilon=1$ take $f(x)=2\lceil Mx\rceil-1$ for $x>0$, with $f(0)=0$ and positive integer $M$. Its defect is at most one. Just above $1-1/M$, its deviation from the endpoint calibration approaches two as $M$ increases. If the slope can be fitted from the whole band, the sharp uniform error is $\varepsilon$. All these results assume a uniform defect bound over the indicated continuum of leg pairs. [Finite-band fitting](#ou-clock-free-finite-calibration)
