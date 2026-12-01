@@ -169,6 +169,24 @@ $$
 
 在本节抹去中心标签的四因子接受律下，取有符号零点纵坐标 $X=\gamma$，两臂增益为 $a=b=\omega/2$。无偏移径向探针 $v=n=e_z$ 的共享减独立平方均值差 $S_{00}$ 是 $\cos(\omega X)$ 方差的四分之一，只用到前两阶时钟谐波的实部。代入上文同一接受律的正交回路界，得到 $0.1239949994<S_{00}<0.1240050006$。固定接受归一化，只去掉 $\log 2$ 项，完整读数减去去项后的读数介于 $-0.001005$ 和 $-0.000995$ 之间。附录还给出仅由谐波模长推出的四组探针最大绝对差的下界。 [径向区间与四组读轴](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
 
+**有限个余弦读数能把短时方差定到多准？** `MODEL` 沿用右手标架、先绕 $x$ 后绕 $y$ 的顺序和两种同边缘制备。两臂都用转角增益 $t$，以 $e_y$ 入射，沿有向轴 $e_x$ 分析。分析轴换号也会使单次投影换号，因此探针保留轴的方向标记。选中的矩阵元为 $\sin(tG_2)\sin(tG_1)$。于是，共用减独立的平均投影差为 $\operatorname{Var}(\sin(tG))$（`ARGUED`）。若 $\mathbb E G^2<\infty$，除以 $t^2$ 后趋于 $\operatorname{Var}(G)$。若另有 $\mathbb E G^4\le M_4$，这个商与方差相差至多 $2M_4t^2/3$。
+
+预先选定步长 $h>0$，只读 $A_j=\mathbb E\cos(jhG)$，$1\le j\le N$。在 $v=1/64$ 的固定高斯窗中，这些量由 $R_v(jh)/R_v(0)$ 给出，$R_v$ 是扣除极点与伽马项的素数读数。固定窗的方差是一个确定的数。反演问题允许改变制备权重，只给两条原始矩上界 $\mathbb E G^2\le247$、$\mathbb E G^4\le73653$。固定高斯窗满足这两条上界。[显式公式与矩上界复算](appendix-a-window-cutoffs-and-path-memory.md#ou-app-cosine-gaussian-moments)
+
+::: {.example #ex-ou-cosine-variance-alias title="相同的等距实读数与偶矩可以给出不同的方差"}
+`ARGUED` 取 $h=\pi/2$。一律在高度 $1,5$ 上各放一半质量，另一律在 $3,7$ 上放 $9/10,1/10$。四个高度的余弦读数都按 $j\bmod4$ 循环为 $1,0,-1,0$。两律的二阶、四阶矩同为 $13,313$，均值分别为 $3,17/5$，所以方差为 $4,36/25$。即使把两个精确偶矩也交给估计者，这组步长的最坏绝对误差仍至少为 $32/25$。
+:::
+
+`ARGUED` 在任意正高度概率律的候选类上，令 $E_N$ 为先选 $h$ 和估计方法，再对候选律取最坏绝对方差误差所得的最优值。对每个 $N\ge1$，精确读数给出
+
+$$
+0.00055\,N^{-2/3}\le E_N\le 900\,N^{-2/3}.
+$$
+
+步长过大时，整周期相隔的高度可以同读。步长很小时，首读数能精确到二阶矩的低阶近似，但只采到频率 $Nh$，还难以还原求均值所需的折返尖角。已知高度至少为 $a>0$ 时，可以在零点附近磨平尖角，均值估计在支撑的低端仍准确。这使统一方差上界降至 $O((\log N)^2/N^2)$，其中常数可依赖 $a$。实际 $\zeta$ 正纵标具有这样的间隙，因此可在该支撑上自由重配权重而使用同一上界。[误差界与同读构造](appendix-a-window-cutoffs-and-path-memory.md#ou-app-finite-cosine-variance)
+
+在实际正纵标上，每个固定 $h$ 和有限 $N$ 仍容许同读异方差的配重。允许 $h$ 任意大且读数精确时，量词改变了。如果每个有限整数关系 $\sum_i k_i\gamma_i=0$ 都满足 $\sum_i k_i\in4\mathbb Z$，只用前两项读数就能让最坏误差对 $h$ 取下确界为零。实际纵标是否满足这个条件仍是开放问题。有限步长预算和读数误差要进入保证式时，最优误差还取决于预算与精度。[固定网格的方差半径与四分之一圈相位](appendix-a-window-cutoffs-and-path-memory.md#ou-app-cosine-quarter-phase)
+
 AXIOM-Ω 给出三元迁移与有理保真度的模型结构。原生指令实现还须落实可达门字、共同总钟、抽样制备和读出标定。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [零点读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md) · [原生门的方向](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-four-leg-native-axes)
 
 **能从两轴的有向投影反推出每个高度的抽取概率吗？** `ARGUED` 设不同的正零点高度已知，按 $g_1<g_2<\cdots$ 排列，前三个高度的概率 $p_1,p_2,p_3$ 都为正。让两臂取相同时延，保留共用高度与独立重抽的投影差及其符号。记等时延的协方差块为 $C(t)=\operatorname{Cov}(u_t,u_t)$，行列均按正弦、余弦坐标 $s,c$ 排列。取复数读数 $\mathcal{D}(t)=C_{cc}(t)-C_{ss}(t)+i[C_{sc}(t)+C_{cs}(t)]=m(2t)-m(t)^2$。只要知道复数读数 $\mathcal{D}(t)$ 在任一非空开时延区间上每一点的精确值，就能确定每个高度的概率。在读数的频谱中，前三个高度的两两和各占一条独立的谱线。$g_i+g_j$ 处的系数为 $-2p_ip_j$，因为独立重抽可以按两种顺序取得这两个高度。将三条线的系数分别取负，记为 $B_{12},B_{13},B_{23}$。于是 $p_1=\sqrt{B_{12}B_{13}/(2B_{23})}$。由此沿 $g_1+g_n$ 逐个求其余权重。即使别的高度对也给出这个和，那些高度的权重都已在前面求出。同一高度的多重零点只给出该高度的总概率。若前三个权重中最小的一个趋近于零，这种反推可能放大误差。
@@ -184,6 +202,8 @@ $$
 =\begin{pmatrix}\pi/2&-\log 2\\-\log 2&\pi/2\end{pmatrix}+O(1/L).
 $$
 
+这时的 $C(t)$ 是在第一 Li 权下计算的等时延协方差块。由于 $\gamma^2/(\gamma^2+1/4)\to1$，且全谱的正纵标有无穷多个，二阶矩发散，短时读数需要另一种归一化。
+
 两个奇异值在同一尺度上的系数分别为 $\pi/2+\log 2$ 和 $\pi/2-\log 2$。取源向量 $(0,1,-1)/\sqrt2$ 与分析轴 $(1,0,-1)/\sqrt2$，便得到 $\Delta(t,t)$ 的首阶系数 $\pi/2+\log 2$。若每臂只接受 $G\le B(t)$ 并按接受质量归一化，同一归一化下恢复完整矩阵的充要条件是 $tB(t)\to\infty$。若 $tB(t)\to\beta\in(0,\infty)$，极限保留相位 $0\le u\le\beta$ 的积分，而且第一个对角元严格大于第二个。若 $tB(t)\to0$，极限为零。[计数缩放与截止证明](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time)
 
 **同一读数怎样看见素数 $2$？** 用 $e_z$ 制备，沿 $e_x$ 读取带符号投影。写 $m(y)=F(y)+iS(y)$，共用减独立的差就是 $C_{12}(t)=S(2t)/2-S(t)F(t)$。短时首项只需要零点计数的主项。要看见单个素数，把刻度移到 $t_0=(\log 2)/2$，此时倍频项恰好经过 $\log 2$。令 $M=2W=2+\gamma_E-\log(4\pi)$。在 $t_0$ 附近，有向差包含
@@ -195,7 +215,7 @@ $$
 
 `ARGUED` 在 $h=0$ 把这一项取为零，扣除它后读数局部为 $C^1$。系数来自实余弦读数在 $\log 2$ 处的斜率跃量，经只取正频率的 Hilbert 变换转入正弦。若以平滑计数密度或其离散中点高度替换零点，并各自以同样的倒平方型权归一化，两种对照保留短时尺度，却在 $t_0$ 都有连续导数。固定有限谱也有连续导数。有限精度下作比较时，可以按逐渐缩小的刻度偏移选取高度截止和读数精度。[余弦斜率跃量](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery) · [局部推导、双尺度读数与误差](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-prime-two)
 
-`ARGUED` 换用从 $e_y$ 到 $e_x$ 的投影，两臂取相同时延 $t$。共用高度与独立重抽的均值之差给出单个实读数 $C_{11}(t)=\operatorname{Var}(\sin(tG))$。在全正高度第一 Li 制备下，固定中心 $a>0$，对每个 $0<h<a/2$ 取 $a,a\pm h,a\pm2h$ 五个时延，并在 $u=h,2h$ 处计算中心差 $D(u)=C_{11}(a+u)+C_{11}(a-u)-2C_{11}(a)$。当 $h\downarrow0$ 时，$-D(h)/h$ 的极限给出倍时延 $2a$ 的素数幂权。$D(2h)-2D(h)$ 消去线性项，其 $h^2\log^2h$ 项的系数决定时延 $a$ 的素数幂权。若平均相量 $m(a)$ 为零，这两个极限仍成立。例如 $a=\log2$ 时，两项极限权分别来自 $4$ 与 $2$，由显式公式算得约为 $7.50299$ 和 $10.61083$。[五时延极限、读数误差与高度截断](appendix-a-window-cutoffs-and-path-memory.md#ou-li-five-delay-prime-weights)
+`ARGUED` 换用从 $e_y$ 到 $e_x$ 的投影，两臂取相同时延 $t$。共用高度与独立重抽的均值之差给出单个实读数 $C_{11}(t)=\operatorname{Var}(\sin(tG))$。在全正高度第一 Li 制备下，固定中心 $a>0$，对每个 $0<h<a/2$ 取 $a,a\pm h,a\pm2h$ 五个时延，并在 $u=h,2h$ 处计算中心差 $D(u)=C_{11}(a+u)+C_{11}(a-u)-2C_{11}(a)$。当 $h\downarrow0$ 时，$-D(h)/h$ 的极限给出倍时延 $2a$ 的素数幂权。$D(2h)-2D(h)$ 消去线性项，其 $h^2\log^2h$ 项的系数为 $-4J(a)^2/\pi^2$，其中 $J(a)$ 是时延 $a$ 的非负素数幂权，在其他时延取零。即使平均相量 $m(a)$ 为零，这两个极限仍成立。例如 $a=\log2$ 时，倍时延与原时延的权分别为 $\log 2/(2M)\approx7.50299$ 和 $\log 2/(\sqrt2 M)\approx10.61083$，对应 $4$ 与 $2$。[五时延极限、读数误差与高度截断](appendix-a-window-cutoffs-and-path-memory.md#ou-li-five-delay-prime-weights)
 
 个别零点相对平滑计数的偏移，在辨认球壳时也能直接看见。取第一章中含正对角点且至少有两站的完整非负整点壳，把点投影到单位球面，并给每个无序不同点对相同权重。对夹角 $\theta$，用载频 $f=\log 2-\theta/(32s)$、$s=19/160$，取十二次窗 $W(t)=[\sin(t/384)/(t/384)]^{12}$。带内唯一可能的素数幂是 $2$。在窗心零处，从极点与无穷位项中减去高度 $56000$ 以内正负零点的窗加权余弦和，再对点对取均值，记所得实数为 $R$。逐枚核验截止内的 $72152$ 枚正零点都在临界线上，并在整个临界带控制截止外的尾项，得到误差小于 $4.8140\times10^{-23}$。因此，$10^{-22}<R<10^{-16}$ 恰好选出原十九点壳及其整体二倍幂伸缩。原壳用实际零点算得 $R\approx3.31\times10^{-22}$，沿用同一壳、窗、非素数项和高度截止，用 光滑计数 $\bar N$ 的上升支上满足 $\bar N(g_n)=n-1/2$ 的 $72151$ 个正中点及其负镜像求和，得到 $R\approx0.53744$，超出了识别区间。 [完整壳定义](ch01-behrend-shell-and-frequencies.md#sec-ou-1-1) · [素数 2 单窗的临界带尾界](https://github.com/the-omega-institute/trureturing-experiments/blob/5ab858b4c28d4c201a3e719dbda557719f6216a9/experiments/ch39-omega-research/replay/%E7%B4%A0%E6%95%B0%E4%BA%8C%E5%8D%95%E7%AA%97%E6%95%B4%E5%A3%B3%E5%88%A4%E5%AE%9A%E5%8F%AA%E9%9C%80%E6%9C%89%E9%99%90%E4%B8%B4%E7%95%8C%E7%BA%BF%E8%AE%A4%E8%AF%81.md) · [同窗的光滑计数对照](https://github.com/the-omega-institute/trureturing-experiments/blob/5ab858b4c28d4c201a3e719dbda557719f6216a9/experiments/ch39-omega-research/replay/%E4%B8%A4%E9%A1%B9%E6%9C%89%E9%99%90%E9%9B%B6%E7%82%B9%E8%AF%BB%E6%95%B0%E8%AF%86%E5%88%AB%E5%AE%8C%E6%95%B4%E5%8D%81%E4%B9%9D%E7%82%B9%E5%A3%B3.md)
 

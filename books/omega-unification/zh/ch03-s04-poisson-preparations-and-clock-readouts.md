@@ -151,7 +151,7 @@ $$
 
 `ARGUED` 若把每拍的轴扩展到固定定向正交坐标中的任意有理单位向量，单个有向探针仍会漏掉一拍。例如绕 $e_3$ 将 $e_1$ 送到 $e_2$，再绕 $e_2$ 转一拍，探针仍指向 $e_2$。若从同一个起始标架读出两个不平行的有向探针，旋转还须把它们的叉积送到末态叉积。这三个向量张成整个空间。将起、终正交标架的列向量都写在题定坐标中，分别记为 $F_0,F$，两个探针便唯一确定主动旋转 $R=FF_0^{\mathsf T}$。写 $Q_u=(1,u)$ 表示一拍。在 AXIOM-Ω 模型所用的有理四元数射线上，同一共轭作用的代表元只相差非零有理倍数。清分母即可由整四元数的模方乘法得到平方范数 $N$ 的乘法性。每拍 $N(Q_u)=2$，所以 $\ell$ 拍的射线平方类为 $[2^\ell]$。这里 $[s]$ 表示把正有理数 $s$ 模去有理平方所得的类。 [《OMEGA MATH》§3.2 的有理射线模型](https://github.com/the-omega-institute/trureturing-books/blob/bcb437580689d072cc3121685f53286e0961d750/books/omega-math/zh/ch03-canonical-ternion-manifold.md#sec-ch03-canonical-ternions) · [§5.3 的有理共轭作用](https://github.com/the-omega-institute/trureturing-books/blob/bcb437580689d072cc3121685f53286e0961d750/books/omega-math/zh/ch05-rational-cayley-rotations.md#def-ch05-rational-adjoint) · [整四元数模方乘法](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul)
 
-读出奇偶只需取 $1+\operatorname{tr} R$ 与 $1+2R_{jj}-\operatorname{tr} R$（$j=1,2,3$）。它们依次是 $4w^2/N(q),4x^2/N(q),4y^2/N(q),4z^2/N(q)$，其中 $q=(w,x,y,z)$ 代表 $R$。四项非负、和为四，任一非零项的平方类为 $1$ 或 $2$，分别读出偶拍或奇拍。按顺序绕 $k,i,k$ 各转一拍，得到半周射线 $(0,1,0,1)$，此时从空间项读出奇拍。换用有理定向正交基会保留该平方类。若仪器在实坐标中报告，须用已知换基换回题定坐标，单凭实共轭类无法读出这项奇偶。用有理单位轴逼近上面的实轴精确分解，两拍与一拍的整标架角差可趋于零。有限分母才给这一比较提供正间隙。 [精确读出的公开推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301604663) · [分母限额与手算](appendix-a-native-gate-calibration-and-clocks.md#ou-rational-quarter-turn-resolution)
+读出奇偶只需取 $1+\operatorname{tr} R$ 与 $1+2R_{jj}-\operatorname{tr} R$（$j=1,2,3$）。它们依次是 $4w^2/N(q),4x^2/N(q),4y^2/N(q),4z^2/N(q)$，其中 $q=(w,x,y,z)$ 代表 $R$。四项非负、和为四，任一非零项的平方类为 $1$ 或 $2$，分别读出偶拍或奇拍。按顺序绕 $k,i,k$ 各转一拍，得到半周射线 $(0,1,0,1)$，此时从空间项读出奇拍。换用有理定向正交基会保留该平方类。若仪器在实坐标中报告，须用已知换基换回题定坐标，单凭实共轭类无法读出这项奇偶。用有理单位轴逼近上面的实轴精确分解，两拍与一拍的整标架角差可趋于零。有限分母才给这一比较提供正间隙。 [精确读出的公开推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301604663) · [分母限额与手算](appendix-a-native-frame-return-tests.md#ou-app-native-rational-quarter-turn-resolution)
 
 若允许任意拼接，能否对所有观察者都把一步与两步的输运视为等价？设有定义在整个旋转群上、保持乘法的不变量，它将八分球面上的两条路线识别为同一元素。它就把两路相对的四分之一圈旋转送到单位元；经共轭，绕任意轴的四分之一圈旋转也都送到单位元。这样，该不变量在 $SO(3)$ 上只能是常值。事实上，令 $H(n)$ 是绕单位轴 $n$ 的四分之一圈旋转，$H(n)H(m)^{-1}$ 的一个四元数提升的实部为 $(1+n\cdot m)/2$。给定任意转角 $\alpha\in[0,\pi]$，取 $n\cdot m=2\cos(\alpha/2)-1$，再同时旋转 $n,m$ 即可把所得旋转轴对准指定方向。因此两个这样的因子已足以给出每一个旋转。
 
@@ -592,6 +592,9 @@ W=4\arcsin\left(\sqrt{(1-c^2)/2}\,|\sin(\pi c/4)|\right).
 $$
 
 在中线附近首项为 $\pi|c|/\sqrt2$。比较 $R=1$ 和测试半径，并允许两种解释各自选任意固定左右标架。若每帧的误差都按姿态主转角计，两端照片首次能共报的逐帧误差为 $\Delta/4$。比较全部三张照片时，锐阈值在中线附近为 $\pi|c|/[4(1+\sqrt2)]+o(|c|)$。`CERT` 在标定点 $u=1/4,\ \gamma=14$，两帧阈值约为 $1.27372\times10^{-6}$ 弧度，三帧约为 $4.14292\times10^{-4}$ 弧度。半程帧提高了对偏移幅值的分辨力。整段录像仍与互倒半径共报，故定向相位保留的符号在这里发生合并。[三帧最优配准与逐帧角误差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299082748)
+
+`CERT` 若仍比较半径 $R$ 与 $1$ 并拍摄整条外弧，能否再提高这个阈值？把每张照片的误差仍按主转角计，两路录像共用同一进度，各自沿用同一对标架。对所有 $|c|\le1/256$，连续录像与三张定时照片的共报阈值恰好相同。三帧的最优标架已在所有中间时刻达到误差要求。将两条单位旋子的差除以 $c$ 后，六个时间区间便可同时核验整个非零参数带。这个带覆盖 $|u|\le1/2,\ \gamma^2\ge255/2$，因为此时 $|c|\le1/(2\gamma^2+1)$。在 $c=0$ 处两路姿态逐帧重合。[连续录像的统一区间证书](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299735718)
+
 
 在测量前可用已知高度重新标定圆弧图，取 $\widetilde R=R^b$。中心位置仍由 $\widetilde R=1$ 选定，而且偏差为 $\widetilde\delta+\pi=\pi\tanh h(u)$，其中 $h(u)=b\operatorname{artanh}(u/(b+u^2))$。当 $|\gamma|\ge1$ 且 $|u|\le1/2$ 时，
 $$

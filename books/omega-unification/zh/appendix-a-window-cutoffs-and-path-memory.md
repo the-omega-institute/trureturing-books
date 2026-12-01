@@ -208,7 +208,7 @@ $$
 
 若 $d\cdot v$ 在 $I$ 内有零点，则该点的两个相反提升已共报。否则可翻转整个斜率，使 $d\cdot v$ 在 $I$ 内为正。两种提升之间的最小概率差等于 $d\cdot v$ 的最小值的两倍，并由同一端点的两个提升达到。同一提升内，若 $d\cdot t$ 在间距 $h$ 所对应的中点区间有零点，便有一对相距 $h$ 的相位共报。否则取其恒定符号 $\sigma$，沿用上节对切向两端的最小值计算。联合最小概率差因此为这四个内积的最小值的两倍。对两个符号分别用凸包与斜率菱形作极小极大交换，即得上述判别界。等号处，取得最小值的跨提升相位对或同提升间距 $h$ 的相位对可共报。
 
-设 $\alpha$ 为斜率方向相对 $\theta$ 的角度。选定 $d\cdot v$ 的正号后，跨提升严格分离要求 $|\alpha|<\pi/2-\epsilon$，而同提升的切向内积保持严格同号要求 $|\alpha|>\nu$。两条件有解恰在 $\epsilon+\nu<\pi/2$ 时。在等号及其以上，每个斜率即使在零误差下也有上述一种共报。若 $h\le\pi-2\epsilon$，所有跨提升相位对的圆周短弧距离都至少为 $h$，此时联合要求恰与整圆上的角距判别一致。
+设 $\alpha$ 为斜率方向相对 $\theta$ 的角度。选定 $d\cdot v$ 的正号后，跨提升严格分离要求 $|\alpha|<\pi/2-\epsilon$，而同提升的切向内积保持严格同号要求 $|\alpha|>\nu$。两条件有解恰在 $\epsilon+\nu<\pi/2$ 时。在等号及其以上，每个斜率即使在零误差下也有上述一种共报。
 
 在 $\theta=0$ 且 $\epsilon+\nu<\pi/2$ 时，令正象限斜率的长度为 $r=(\cos\alpha/a+\sin\alpha/b)^{-1}$。两种半间距分别为 $r\cos(\alpha+\epsilon)$ 与 $rk\sin(\alpha-\nu)$。以 $\tan\alpha$ 为变量，前者严格递减而后者严格递增。令二者相等，得到
 $$
@@ -216,6 +216,16 @@ M_+=M_-=\frac{k\cos(\epsilon+\nu)}
  {(\sin\epsilon+k\cos\nu)/a+(\cos\epsilon+k\sin\nu)/b}.
 $$
 这里须沿用同一固定算术窗的增益下界。 [联合判别界与等号见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307504190)
+
+### 用圆周短弧距离衡量分辨率 {#ou-native-circular-resolution}
+
+现在只要求区分两条允许弧中圆周短弧距离至少为 $h$ 的相位对，其中 $0<h\le\pi$。跨提升的最小得分差由同一端点的两个相反提升达到。它们的圆周距离是 $\pi$，所以删去距离小于 $h$ 的跨提升相位对，最小差仍相同。如果 $d\cdot v$ 在某处为零，那个相位及其相反提升也仍在检验范围内。
+
+因此 $h\le2\epsilon$ 时，圆周距离的精确阈值就是上面的四点凸包界。当 $2\epsilon<h\le\pi$ 时，只有跨提升相位对达到目标距离。令 $V_\pm=v(\theta\pm\epsilon)$，两端凸组合的加权范数给出恒定阈值
+$$
+\delta<\frac{L}{2}\min_{x\in[V_-,V_+]}\max(a|x_x|,b|x_y|).
+$$
+在等号处可用一对相反提升构造共报。以 $\theta=0$ 为例，超过 $2\epsilon$ 后，纯余弦给出的阈值为 $(L/2)a\cos\epsilon$。在 $h=2\epsilon$，同一提升的端点对仍须区分，前一小节的四点最小值为 $\sin\epsilon\cos\epsilon/(2\sin\epsilon/a+\cos\epsilon/b)$，严格小于 $a\cos\epsilon$。这给出 $h=2\epsilon$ 处向右的阈值跳跃。 [完整圆周阈值与端点构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307864978)
 
 ## 随高度收窄的费耶尔相位快门 {#ou-app-height-dependent-fejer-shutters}
 
@@ -470,7 +480,7 @@ A=\frac{\pi}{2}\sqrt{-\lim_{h\downarrow0}
 \frac{D(2h)-2D(h)}{h^2\log^2h}} .
 $$
 
-为求两项系数，在各自中心附近取不含其他素数幂对数的小邻域。积分显式公式给出 $F(a+h)=f(h)+2A\sinh(h/2)\mathbf1_{h>0}$，其中 $f$ 实解析。正频率支撑确定正弦读数的 Hilbert 变换符号，得到 $S(a+h)=s(h)+(2A/\pi)\sinh(h/2)\log|h|$，其中 $s$ 实解析。在局部积分中，将解析因子在 $h$ 处的值从分子中减去，余下的差商解析，正半区间上核 $1/[\pi(h-v)]$ 的积分产生对数。远处用减去常数项的核，其增量受可积的 $O(|v|^{-2})$ 控制。[余弦斜率跃量的显式公式](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery)
+为求两项系数，在各自中心附近取不含其他素数幂对数的小邻域。按积分显式公式，将 $U(e^{a+h})$ 中的算术折项乘以 $e^{-(a+h)/2}/M$，得到 $F(a+h)=f(h)+2A\sinh(h/2)\mathbf1_{h>0}$，其中 $f$ 实解析。正频率支撑确定正弦读数的 Hilbert 变换符号，得到 $S(a+h)=s(h)+(2A/\pi)\sinh(h/2)\log|h|$，其中 $s$ 实解析。在局部积分中，将解析因子在 $h$ 处的值从分子中减去，余下的差商解析，正半区间上核 $1/[\pi(h-v)]$ 的积分产生对数。远处的核减去在 $h=0$ 的值后，可在 $h=0$ 附近展开成幂级数，且增量受可积的 $O(|v|^{-2})$ 控制。[积分显式公式](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) · [余弦斜率跃量](ch03-s04-s09-s01-prime-jump-calibration.md#jump-local-prime-power-recovery)
 
 对称差中，倍时延的折点贡献 $-B\sinh h$，正弦平方中含 $S(a)h\log|h|$ 的奇项消失。两侧剩下的平方项相加，得
 
@@ -481,6 +491,98 @@ $$
 将 $h$ 加倍再减去原式的两倍，最高对数项的系数变为 $-4(A/\pi)^2$。由于 $A\ge0$，取非负平方根即可恢复其值。若 $a=\log(p^k)/2$，则 $B=\log p/(M p^{k/2})$。奇数 $k$ 给出 $A=0$，偶数 $k$ 给出 $A=\log p/(M p^{k/4})$。在 $a=\log2$ 处，$[D(2h)-2D(h)]/(h^2\log^2h)$ 的极限约为 $-45.6308527023$。
 
 按 $a-2h,a-h,a,a+h,a+2h$ 排列，$D(2h)-2D(h)$ 的读数系数为 $(1,-2,2,-2,1)$。若各读数的绝对误差至多为 $\eta$，则该组合的最大绝对误差恰为 $8\eta$，误差取对应系数的符号且绝对值为 $\eta$ 时达到。故 $\eta=o(h^2\log^2h)$ 足以保留两个极限。截断到 $G\le H$ 并重新归一化，记 $\tau=\Pr(G>H)$。对 $X=\sin(tG)$ 及其独立副本 $X'$，有 $\operatorname{Var}(X)=\mathbb E[(X-X')^2/2]$。被积量在 $[0,2]$ 内。截断后的独立双抽样相当于在两次抽样都满足截断条件的事件上取条件分布，该事件的概率为 $(1-\tau)^2$。因此每个 $C_{11}$ 读数的变化至多为 $2[1-(1-\tau)^2]\le4\tau$。Li 尾质量为 $O(\log H/H)$，取 $H=h^{-2}$ 就使每个读数的截断误差为 $O(h^2\log(1/h))=o(h^2\log^2h)$。固定高度截断产生光滑三角和，其局部差分无法读出上述非零极限。[五时延展开与算例复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296011339)
+
+## 有限等距余弦读数与方差 {#ou-app-finite-cosine-variance}
+
+[正文的有向探针](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-cosine-variance-alias)在两臂共用高度时读得 $\mathbb E\sin^2(tG)$，独立重抽时读得 $(\mathbb E\sin(tG))^2$。`ARGUED` 令 $X_t=\sin(tG)/t$，则 $|X_t|\le G$、$|X_t-G|\le t^2G^3/6$。第一条给出方差的支配收敛。第二条给出 $|\mathbb E X_t^2-\mathbb E G^2|\le t^2M_4/3$。均值平方之差也至多为 $t^2M_4/3$，因为 $\mathbb E G\,\mathbb E G^3\le M_4$。两个界相加就是正文的有限增益余项。
+
+对固定中心，记 $A(\mu)$ 为律 $\mu$ 的余弦读数向量，$V(\mu)$ 为方差。令报告误差在每坐标至多为 $\eta\ge0$。报告 $y$ 的可行律满足 $\|A(\mu)-y\|_\infty\le\eta$，估计可取可行方差上、下确界的中点。两律能产生同一份报告当且仅当它们的读数向量相距至多 $2\eta$，此时可取两读数向量的中点。因此固定中心的最优最坏误差为
+
+$$
+\frac12\sup_{\|A(\mu)-A(\nu)\|_\infty\le2\eta}|V(\mu)-V(\nu)|,
+$$
+
+其中两律都满足给定的支撑与矩约束。若中心有 $d$ 个不同的非零绝对值，每律可换成至多 $d+4$ 个原子。保留 $d$ 个余弦期望及 $G,G^2,G^4$ 的期望。这个 $d+3$ 维期望向量属于取值向量的凸包。若它落在闭凸包的相对边界，支撑超平面上的非负线性差的期望为零，故取值几乎处处落在该面。逐次降维到相对内部后，应用 Carathéodory 定理即可。
+
+### 一般正高度的上下界 {#ou-app-cosine-positive-rate}
+
+`ARGUED` 写 $M_2=247$、$M_4=73653$。用 $2(1-A_1)/h^2$ 估计二阶矩，余弦的四阶 Taylor 余项给出误差 $M_4h^2/12$。用周期折返函数 $F_h(x)=\operatorname{dist}(x,(2\pi/h)\mathbb Z)$ 估计均值。它在 $[0,\pi/h]$ 上等于 $x$，在正轴上介于 $0$ 与 $x$ 之间。其绝对收敛的余弦展开可写为
+
+$$
+F_h(x)=\frac{4}{\pi h}\sum_{j\ge1,\ j\ \mathrm{odd}}\frac{1-\cos(jhx)}{j^2}.
+$$
+
+截取前 $N$ 个谐波并代入 $A_j$，均值误差至多 $M_4(h/\pi)^3+8/(\pi Nh)$。第一项来自 $\mathbb E[G\,\mathbf 1_{G>\pi/h}]$，第二项用 $\sum_{j>N}j^{-2}\le1/N$。将均值估计截到 $[0,\sqrt{M_2}]$，取平方至多放大误差 $2\sqrt{M_2}$ 倍。取 $h=N^{-1/3}/8$，二阶矩及均值两项合成的方差误差至多 $900N^{-2/3}$，代入后的系数小于 $882.071$。
+
+下界要覆盖估计者可能预选的每个 $h$。先取 $s=(2\pi/h)\max(1,\lceil h/(2\pi)\rceil)$ 及 $p=(1+s)^{-4}$。$\delta_1$ 与 $(1-p)\delta_1+p\delta_{1+s}$ 在所有网格点同读，四阶矩均至多 $2$。因 $1\le s\le(1+2\pi)/\min(1,h)$，半个方差差 $p(1-p)s^2/2$ 至少为
+
+$$
+\frac{15}{512(1+2\pi)^2}\min(1,h^2).
+$$
+
+很小的 $h$ 用集中在 $\theta=0$ 附近的正核。令 $m=\max(2,N,\lceil1/h\rceil)$、$K=4m$、$Q(\theta)=|\sum_{r=0}^{m-1}e^{ir\theta}|^6$。所有积分在 $[-\pi,\pi]$ 上以 $d\theta/(2\pi)$ 计算，令 $D=\int Q$、$J=Q/D$。$J$ 有非负对称的 Fourier 系数，次数为 $3(m-1)$。$J(1+\cos K\theta)$ 与 $J(1-\cos K\theta)$ 都是概率密度，且 $0$ 至 $N$ 次余弦矩相同，因为调制后的最低频率为 $m+3>N$。把两律分别推到 $G=|\theta|/h$，再各与同一个 $\delta_b$ 等权混合，其中 $b=1$ 或 $2$。连续部分在零处的质量为零。
+
+为核对矩约束，几何和的模至多为 $\min(m,\pi/|\theta|)$，在 $|\theta|\le1/m$ 上至少为 $2m/\pi$。由此 $(2/\pi)^6m^5/\pi\le D\le m^5$。在 $|\theta|=\pi/m$ 分段积分给出 $\int\theta^4 J\le(6\pi^{11}/320)m^{-4}<5600m^{-4}$。混合律的四阶矩至多 $8+5600/(mh)^4\le5608$，二阶矩至多 $\sqrt{5608}<247$。
+
+记 $I_r=\int|\theta|^rJ\cos K\theta$、$J_1=\int|\theta|J$。设 $\Delta_b$ 为两混合律按正调制减负调制的方差差。展开两均值的平方得 $\Delta_b=I_2/h^2-(b+J_1/h)I_1/h$，所以 $|\Delta_2-\Delta_1|=|I_1|/h$。$|\theta|$ 的非零次 Fourier 系数在奇数频率 $j$ 为 $-2/(\pi j^2)$，偶次为零。卷积到偶频率 $K$ 时，同号项对应 $J$ 的奇次系数，所用频率的绝对值至多 $7m$。这些奇次系数之和为 $(J(0)-J(\pi))/2$，而 $J(0)\ge m$、$J(\pi)\le J(0)/m^6$。所以 $|I_1|\ge(1-1/64)/(49\pi m)$。两个 $b$ 中至少一个给出不小于 $|I_1|/(2h)$ 的绝对方差差。共同报告使最坏误差至少为 $(1-1/64)/(196\pi mh)$。当 $h\ge N^{-1/3}$ 时用周期构造。否则 $mh\le 2N^{2/3}$，用正核构造。两支的系数均大于 $0.00055$。
+
+取 $N=m=4$、$h=1/4$、$b=2$ 可手算这两个同读律。把 $(1+z+z^2+z^3)^3$ 的系数与自身作自相关，$0$ 至 $9$ 次依次为 $(580,546,456,336,216,120,56,21,6,1)$。除以 $580$ 得 $\widehat J_j$，负次取镜像。两律四项读数均为 $(\widehat J_j+\cos(j/2))/2$，$j=1,\ldots,4$。以 $\theta^2$ 的非零次系数 $2(-1)^j/j^2$ 及上述 $|\theta|$ 的系数求矩，两个方差分别约为 $0.605581787980$ 和 $0.484976175261$。复算可用 $\int|\theta|J=\pi/2+\sum_{j\ne0}\widehat J_j\widehat{|\theta|}_j$，并以常数项 $\pi^2/3$ 同样求 $\int\theta^2J$。求 $I_r$ 时将所取的系数频率改为 $16-j$。
+
+### 支撑离零的间隙 {#ou-app-cosine-support-gap}
+
+`ARGUED` 已知 $G\ge a>0$，取 $Y$ 为 $k\ge1$ 个独立的 $[-a/k,a/k]$ 均匀变量之和。令 $T=\pi/h-a$。对 $a\le g\le T$，有 $F_h(g+Y)=g+Y$，取 $Y$ 的均值得 $g$。对所有 $g\ge a$，有 $0\le F_h(g+Y)\le g+Y$。令 $Y$ 与 $G$ 独立。当 $T>0$ 时，平均后的偏差至多为 $\mathbb E[G\mathbf 1_{G>T}]\le M_4/T^3$。平均只改变估计系数。令 $\operatorname{sinc}x=\sin(x)/x$ 且 $\operatorname{sinc}0=1$，则每个余弦模乘上 $\operatorname{sinc}(ajh/k)^k$，仍只需原始的 $A_j$。采用以 $\pi/(2h)$ 为常数项的展开，前 $N$ 项估计为
+
+$$
+b_N=\frac{\pi}{2h}-\frac{4}{\pi h}
+\sum_{1\le j\le N,\ j\ \mathrm{odd}}
+\frac{\operatorname{sinc}(ajh/k)^k A_j}{j^2}.
+$$
+
+选 $k=\lceil2\log_2N\rceil$、$h=2k/(aN)$，$N\ge16$。由 $ah=2k/N\le(4\log_2 N+2)/N\le 9/8<\pi/2$，可得 $T\ge\pi/(2h)$，且 $j>N$ 的乘子绝对值至多 $2^{-k}$。所以均值误差至多 $M_4/T^3+4\cdot2^{-k}/(\pi Nh)$。仍用第一读数估计二阶矩并截断均值，得到一致方差上界
+
+$$
+\frac{M_4h^2}{12}+2\sqrt{M_2}\left(\frac{M_4}{T^3}+\frac{4\cdot2^{-k}}{\pi Nh}\right).
+$$
+
+主项为 $O(h^2)$，即 $O((\log N)^2/N^2)$。例如取 $a=14$、$N=2^{32}$、$k=64$，用 $\pi>3$、$\sqrt{247}<16$ 作有理数比较，上界小于 $3\times10^{-14}$。同一 $N$ 在一般正支撑类的下界超过 $10^{-10}$。经典 RH 把实际零点置于临界线，$\zeta$ 在 $1/2$ 处解析且零点孤立，因此某个 $a>0$ 存在。首枚正纵标的认证区间允许取 $a=14$。[@thm-ou-ch03-imported-rh] · [正零点纵坐标证书](#ou-app-two-axis-weight-recovery)
+
+### 四分之一圈相位与任意大的步长 {#ou-app-cosine-quarter-phase}
+
+`ARGUED` 实际正纵标组成无界离散集。固定有限网格后，函数 $\gamma$ 在该集合上不属于 $1,\gamma^2,\gamma^4$ 与有限个余弦函数的线性张成。沿无界纵标依次除以 $\gamma^4$、$\gamma^2$ 和 $\gamma$ 即见矛盾。因此有限多个纵标上存在一个有号向量 $q$，消去上述函数但 $\sum_\gamma\gamma q_\gamma\ne0$。这是线性代数结论。若每个有限子集都能把 $\gamma$ 表为上述函数的线性组合，先选使这些函数的取值矩阵达到最大秩的有限集，再逐点加行，就会给出全支撑上的同一线性关系。固定高斯权在每个纵标上严格为正，故可加减足够小的 $\varepsilon q$，保留质量、余弦读数及两个偶矩。原均值为 $\mu_1>0$，两方差之差的绝对值为 $4\varepsilon\mu_1|\sum_\gamma\gamma q_\gamma|>0$。
+
+现在假定每个有限整数零关系 $\sum_i k_i\gamma_i=0$ 的系数和均在 $4\mathbb Z$ 中。选 $K\ge1$，在有限块 $\gamma\le R=K^2$ 上指定相位 $\pi/2-\gamma/K$。连续 Kronecker 定理把轨道闭包刻画为满足全部整数零关系的相位向量，以上模 $4$ 条件正使这些目标相位满足关系。正时轨道有同一闭包，由紧环面上的回返还可取任意大的正时刻。因此可以在观察前选 $h$ 使该块上的 $\cos(h\gamma)$ 与 $\sin(\gamma/K)$ 相差至多 $K^{-4}$。
+
+用 $KA_1$ 与 $K^2(1+A_2)/2$ 估计一、二阶矩，后者利用 $\cos^2 u=(1+\cos2u)/2$。在有限块上，Taylor 余项及相位近似给出平均误差至多 $(1+\sqrt{M_2M_4}/6)K^{-2}$、$(2+M_4/3)K^{-2}$。尾部概率至多 $M_4/R^4$，均值和二阶矩尾分别至多 $M_4/R^3$、$M_4/R^2$。故尾部另给两估计增添至多 $M_4/R^3+KM_4/R^4$ 和 $M_4/R^2+K^2M_4/R^4$。截断均值再取平方，方差误差在所有允许权重上一致为 $O(K^{-2})$。例如 $K=2^{20}$ 时上界小于 $4.4\times10^{-8}$，前提是 $h$ 达到上述有限块容差。若两项报告各有误差至多 $\eta$，仅报告扰动就给上界增添至多 $(K^2/2+2\sqrt{M_2}K)\eta$。
+
+对任何固定的全支撑高斯权 $p_\gamma>0$，令 $S_v(h)=\sum_\gamma p_\gamma\sin(h\gamma)$。相同的模 $4$ 条件允许用 Kronecker 定理在有限块逼近常相位 $\pi/2$。令该块外的质量趋零，就得到 $\sup_{h>0}S_v(h)=1$。反之，若存在一个违例关系，令 $d=\operatorname{dist}(\sum_i k_i,4\mathbb Z)>0$，取 $h\gamma_i-\pi/2$ 的主值余数 $u_i\in[-\pi,\pi]$。则 $|\sum_i k_i u_i|\ge\pi d/2$。由 $1-\cos u_i\ge 2u_i^2/\pi^2$ 及加权 Cauchy–Schwarz 不等式，对每个 $h$ 有
+
+$$
+1-S_v(h)\ge\frac{d^2}{2\sum_i k_i^2/p_{\gamma_i}}>0.
+$$
+
+这样，模 $4$ 条件与全支撑高斯读数的正弦分量能任意逼近 $1$ 等价。对有限时段，[相位支撑结论](#ou-app-li-two-axis-rank)给每个 $h>0$ 至少三个相位，故 $S_v(h)<1$。由连续性与 $S_v(0)=0$，$1-S_v$ 在每个 $[0,H]$ 上有正下界。这一界针对正弦亏量。一个模 $4$ 违例关系本身也无法给出方差误差的正下界。例如在合成支撑 $\{1,3\}$ 上，关系 $3\cdot1-3=0$ 的系数和为 $2$，但取 $h=\pi/3$ 就有 $A_1=3p/2-1$，可精确恢复高度 $1$ 的质量 $p$ 及方差。
+
+`CERT` 取书中八个半宽 $10^{-6}$ 的纵标区间。把区间中心以 $10^{-6}$ 为单位写成整数向量 $c$，则 $10^6|\sum_i k_i\gamma_i|\ge|k\cdot c|-\|k\|_1$。对所有 $\|k\|_1\le17$ 且系数和不被 $4$ 整除的向量，这一整数下界最小为 $14$，共排除 $50{,}170{,}384$ 个向量。复算时把 $k$ 拆成两个四元组，将右组按范数及系数和模 $4$ 分桶，按与 $c$ 对应部分的点积排序。对每个左组，在每个容许桶中数入全桶，并以二分查找取最接近负左点积的值。若把范数上限增到 $18$，向量 $(-3,-2,-1,4,1,2,-4,1)$ 的区间为 $[-12,24]\times10^{-6}$，仍含零。全谱条件需要超出这个有限表的证据。[八个输入包围区间](https://github.com/the-omega-institute/trureturing-books/blob/6c7e8b2d7555bc553d444a4fb603d6e35acbc50a/books/omega-unification/zh/appendix-a-transfer-spectrum.md#L321)
+
+::: {.problem #prob-ou-cosine-variance-budget title="实际正纵标上的有限时间与有限精度反演"}
+给定 $0<h\le H$ 且每项余弦报告的绝对误差至多 $\eta$，在两条原始矩上界下，实际正纵标可变权的最优最坏方差误差如何依赖 $N,H,\eta$？若全谱满足模 $4$ 条件，允许任意大步长时，两项精确读数的最坏误差对步长取下确界为零。 [双正交轴与同边缘制备的研究问题](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290611564)
+:::
+
+### 固定高斯窗的矩上界 {#ou-app-cosine-gaussian-moments}
+
+`ARGUED` 在 $v=1/64$，令 $Z_r=\sum_{\gamma>0}n_\gamma\gamma^r e^{-\gamma^2/128}$，$r=0,2,4$。经典 RH 提供 $1/2+i\gamma$ 的位置，$\zeta(1/2)\ne0$ 可由交错 $\eta$ 级数的成对正和得到。对偶检验函数 $f_r(x)=x^re^{-x^2/128}$，取 Fourier 变换 $\widehat f_r(u)=\int_{\mathbb R} f_r(x)e^{-iux}\,dx$。高斯形式的 Guinand–Weil 显式公式给出
+
+$$
+\begin{aligned}
+Z_r &= f_r(i/2)+\frac{1}{2\pi}\int_0^\infty
+       f_r(x)\bigl(\operatorname{Re}\psi(1/4+ix/2)-\log\pi\bigr)\,dx\\
+    &\quad-\frac{1}{2\pi}\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\widehat f_r(\log n),
+\end{aligned}
+$$
+
+其中 $\psi=\Gamma'/\Gamma$。取 $r=0$ 并将检验函数乘以 $\cos(tx)$，半谱公式给出 $Z_0(t)=\sum_{\gamma>0}n_\gamma e^{-\gamma^2/128}\cos(t\gamma)$，其中 $Z_0(0)=Z_0$。正文在素数侧扣除全谱的极点项与伽马项，所得余量为 $R_v(t)=-2Z_0(t)$，在 $t=0$ 时约为 $-0.50022771753570884$。因此归一化读数 $A_j=R_v(jh)/R_v(0)=Z_0(jh)/Z_0(0)$，因子 $-2$ 在比值中消去。高斯窗的二、四阶矩为 $Z_2/Z_0$、$Z_4/Z_0$。[@thm-ou-ch03-imported-rh] · [Guinand–Weil 显式公式，命题 5](https://doi.org/10.1007/s00209-021-02820-9)
+
+`CERT` 复算时枚举 $p^\ell\le4096$，在 $[0,96]$ 上用步长 $1/64$ 的梯形和，以 180 位 Arb 求 $\psi$。将 $\sqrt{128\pi}\,e^{-32u^2}$ 分别乘以 $1$、$64-(64u)^2$ 与 $(64u)^4-384(64u)^2+3\cdot64^2$，即得三项变换。条带 $|\operatorname{Im}x|\le1/4$ 内，将伽马因子的实部延拓为两个 $\psi(1/4\pm ix/2)$ 的平均。由 $\psi$ 的级数，该平均减 $\log\pi$ 的模至多为 $14+|\operatorname{Re}x|$。对三个被积函数，两条边界的绝对积分之和均小于 $10^{10}$。无限梯形和的误差至多 $10^{10}/(e^{32\pi}-1)$。被省略的实轴节点及末节点的半权由 $(14+x)x^4e^{-x^2/128}$ 的递减尾积分与首项控制，半轴误差小于 $10^{-21}$。将定义 Fourier 变换的积分向下移 $16i$，得到 $|\widehat f_r(u)|\le10^9 e^{-16u}$（$u\ge0$）。于是素数幂尾用 $10^9\int_{4096}^\infty (\log x)x^{-33/2}\,dx<10^{-45}$ 控制。三个 $Z_r$ 各外扩 $10^{-18}$ 足以覆盖这些余项，给出 $0.2501138587678544<Z_0<0.2501138587678545$、$246.2171069434733<Z_2/Z_0<246.2171069434734$ 和 $73652.251473549440<Z_4/Z_0<73652.251473549442$。 [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/) · [实轴无限梯形和的条带界，定理 5.1](https://doi.org/10.1137/130932132)
 
 ## 单条门词的零点高度门槛 {#ou-s3-native-single-word-zero-height-proof}
 
