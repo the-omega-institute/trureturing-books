@@ -40,7 +40,7 @@ $$
 
 ## 哪些法向大圆弧仍是实际弧体的测地线？ {#ou-body-normal-geodesic-class}
 
-`ARGUED` 用弧体 Gauss 映射拉回一条正则单位法向大圆弧。其逆 Gauss 像恰在经线和腰部赤道时为内在测地线。写 $N=(\sin\lambda,\cos\lambda\,v)$、$r(\lambda)=(\sqrt2\cos\lambda-1)/2$。大圆的虚部方向留在固定平面，因此非经向弧位于一个经纬截面。法向和实际截面度量分别是 $d\lambda^2+\cos^2\lambda\,d\varphi^2$ 与 $d\lambda^2/2+r(\lambda)^2d\varphi^2$。[实际法向旋子与正则带](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor)
+`ARGUED` 用弧体 Gauss 映射拉回一条正则单位法向大圆弧。其逆 Gauss 像恰在经线和腰部赤道时为内在测地线。写 $N=(\sin\lambda,\cos\lambda\,v)$、$r(\lambda)=(\sqrt2\cos\lambda-1)/2$。大圆的虚部方向留在固定平面，因此非经向弧位于一个经纬截面。法向和实际截面度量分别是 $d\lambda^2+\cos^2\lambda\,d\varphi^2$ 与 $d\lambda^2/2+r(\lambda)^2d\varphi^2$。[实际法向旋子与正则带](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
 
 按单位法向速率参数化，记法向 Clairaut 常数为 $p=\cos^2\lambda\,\varphi'$，并令 $z=\cos\lambda$。逆像路径的实际速度平方为
 $$
@@ -61,7 +61,7 @@ $$
 
 ## 内在测地线上的等时路线 {#ou-body-intrinsic-equal-time}
 
-`ARGUED` 在弧体自身的短测地线上，可以构造实际一次与两次正交接合，保持实际弧长相等、端点相同，并满足全程法向钟乘积。在腰部附近取实际 Riemann 正规坐标，以经向为第一轴。令 $r_0=(\sqrt2-1)/2$。由经纬 Gauss 尺度，腰部的法向微分平方为 $G=\operatorname{diag}(2,r_0^{-2},r_0^{-2})$。以 $N_i$ 表示实际坐标为 $\epsilon x_i$ 的顶点的 Gauss 法向。[实际直角接合处的 Gauss 尺度](appendix-a-arc-body-transport.md#ou-body-normal-right-join)
+`ARGUED` 在弧体自身的短测地线上，可以构造实际一次与两次正交接合，保持实际弧长相等、端点相同，并满足全程法向钟乘积。在腰部附近取实际 Riemann 正规坐标，以经向为第一轴。令 $r_0=(\sqrt2-1)/2$。由经纬 Gauss 尺度，腰部的法向微分平方为 $G=\operatorname{diag}(2,r_0^{-2},r_0^{-2})$。以 $N_i$ 表示实际坐标为 $\epsilon x_i$ 的顶点的 Gauss 法向。[实际直角接合处的 Gauss 尺度](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
 
 对以 $j$ 为中心的接合，把$j$ 点两条实际测地线对数的内积和法向误差 $N_i\cdot N_k-(N_i\cdot N_j)(N_j\cdot N_k)$ 都除以 $\epsilon^2$。记两项为 $B_{ijk},G_{ijk}$。每个投影法向差及测地线对数都至少一阶消失，故两式都光滑穿过 $\epsilon=0$。其极限形式分别是 $x_i-x_j$ 与 $x_k-x_j$ 在实际腰部度量和 $G$ 下的内积。
 
