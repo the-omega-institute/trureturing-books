@@ -150,6 +150,22 @@ $$
 
 在 $B$ 坐标中，短腿分支可延拓到 $B\in[\tau^2,10\tau^2]$，仍有 $\ell\asymp\tau$。用同一报告兼容的任意两组参数时，三项真读数各相差至多 $2\eta$。先比较同一 $B$ 上的两点，补偿 $B$ 变化只引入 $O(\tau^2\eta)$ 的 $J$ 差与 $O(\tau^3\eta)$ 的 $|D|$ 差。固定 $B$ 的两个子午割线分别给出 $\big||s_1|^2-|s_2|^2\big|\lesssim\eta/\tau^4$ 与 $\big||s_1|-|s_2|\big|\lesssim\eta/\tau^5$。隐式反演满足 $|\partial_B\ell|\lesssim\tau^{-1}$、$|\partial_s\ell|\lesssim\tau^3|s|$，因此腿长相差至多 $O(\eta/\tau)$。因 $|dt/d\ell|\asymp\tau^{-2}$，得到高度上界。各目标可用其相容极值的中点估计。下界分别取同一 $B=B(0,3\tau/2)$ 的腰部与邻近点，以及同一比较点的两条略有不同的腿长。按上述误差量乘充分小的常数分离时，两组真读数可共用中点报告。
 
+### 两项报告与单读数的高度分辨限 {#sec-ch31-9-minimal-clock-report}
+
+令 $A_{\max}=\max(A_+,A_-)$。两项报告 $B,A_{\max}$ 已能恢复反射类与腿长，并保留三项方案的误差阶。在固定 $B=b$ 的短腿分支上，$A_{\max}-B=J+|D|/2$。正半带上两个分量同增，因此对 $0\le s_1\le s_2$，这个合成差的增量与 $b^2(s_2^2-s_1^2)+b^{5/2}(s_2-s_1)$ 同阶。对 $b$ 的导数为 $O(b)$，补偿两组参数间的 $B$ 差可沿用三项报告的估计。下界也仍由同一 $B$ 的腰部对和同一位置的腿长对给出。这里的两项是报告数量。取最大值需要两个原始候选，或先配准子午取向再直接取得较长对角线。若要恢复连续的两个坐标，任一单实数连续报告在参数平面内一个小圆上都有一对同值的对踵点。
+
+若仪器直接报告 $\sqrt B,\sqrt{A_{\max}}$，每项绝对长度误差为 $\varepsilon$，则同一小尺度窗内每条真对角线长度均与 $\tau$ 同阶。两状态的平方读数差等于长度读数差乘以两条真长度之和。因此直接比较可共享同一报告的两组真参数，可把平方读数的误差尺度换成 $\eta\asymp\tau\varepsilon$，上下界都保留。恢复 $|s|$ 的最小最坏误差为 $\asymp\min\{U,\sqrt{\varepsilon/\tau^3},\varepsilon/\tau^4\}$，恢复谱高的为 $\asymp\min\{\tau^{-1},\varepsilon/\tau^2\}$。腰部两项误差尺度在 $\varepsilon\asymp\tau^5$ 交接。
+
+保留固定标记的 $A_+$ 时，固定 $B=b$ 的函数 $A_+-B=J+D/2$ 严格凸。其在腰部的导数为负，远离腰部的半带内为正，故唯一极小落在 $s_b=\sqrt b\,K_m''(0)/(2^{5/2}G''(0))+O(b^{3/2})$。此式来自 $J$ 偶而 $D$ 奇，在腰部展开 $J'$ 和 $D'$。极小两侧有同值点。固定 $B$ 时正半带内腿长随 $s$ 严增，因为 $B_\ell>0$，而 $B_s=-K_t'(s)\ell^4/3+O(\ell^6s)<0$，故两点的标定高度不同。
+
+单独保留 $B$ 仍能分开间距足够大的预定高度。对正则带 $|s|\le U$，固定 $\ell$ 时其值域恰为 $[B(U,\ell),B(0,\ell)]$。固定较高的 $t_2$，令 $t_*$ 为 $B(U,\ell(t_*))=B(0,\ell(t_2))$ 的小腿长根所对应的高度。对于 $t_1<t_2$，精确共报当且仅当 $t_2-t_1\le t_2-t_*$，其中
+
+$$
+t_2-t_*=\frac{K_t(U)-K_t(0)}{12t_2}+O(t_2^{-3}).
+$$
+
+把 $B$ 的展开代入根方程得到 $\ell(t_*)-\ell(t_2)=[K_t(U)-K_t(0)]\ell(t_2)^3/12+O(\ell(t_2)^5)$，再用 $t'(\ell)=-(t^2+1/4)$ 得到高度阈值。若两次报告各允许绝对误差 $\eta$，则共报的精确条件为 $B(U,\ell(t_1))-B(0,\ell(t_2))\le2\eta$。
+
 两座看似相隔千里的几何与算术结构，沿着 **`0 · 1/2 · 1` 三锚对称骨架**呈现出分毫不差的三重对应：
 
 1. **两极对称闭合（`0` 与 `1`）**：在 $\mathcal{B}_\Omega$ 中，$u = 0$ 是正反共轭圆弧 $(\Gamma_+, \Gamma_-)$ 以正交余量 $\frac{1}{4}$（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）分岔出发的“过去极点”，$u = 1$ 是双弧凭链回路守恒（[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)）重新聚拢收口的“未来极点”；在完备黎曼谱中，$s = 0$ 与 $s = 1$ 恰是临界带 $0 \le \operatorname{Re}(s) \le 1$ 的左右边界极点，去极点完备读数 [`xi_reading_eq_completed_zeta`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta) 在两端对称锁定精确有理值 $\operatorname{xiReading}(0) = \operatorname{xiReading}(1) = \frac{1}{2}$（下文 [@thm-ch31-arc-rh-critical-adelic-explicit-anchors] 第 1 款 [`xi_reading_endpoint_values`](lean:D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values)）。
