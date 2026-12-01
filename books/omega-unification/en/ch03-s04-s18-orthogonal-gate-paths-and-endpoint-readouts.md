@@ -309,6 +309,36 @@ $$
 $$
 Different gate classes are separated by $c$. Within one class the phase difference is $-2\Phi$ or $-2\Phi+\pi$. A total memory-fraction error per reading below one quarter of the lower bound suffices to distinguish the routes. Near $R=1$, the leading term of $|\cos\Phi|$ is $\pi|R-1|/2$. Using the same gate or its compensating right half-turn gives the upper bound $2\min(|\sin\Phi|,|\cos\Phi|)$, so the ideal separation tends to zero in proportion to the radius error. If the radius is assigned by the Cayley calibration $R=|(\rho-1)/\rho|$, classical RH puts every nontrivial zeta zero at this coincidence.
 
+## Observers and frame transport along orthogonal arcs {#orthogonal-observer-frame-transport}
+
+Which observers see an orthogonal turn as a spatial right angle? In a local Lorentzian tangent space with signature $(-,+,+,+)$, let $X=(0,1,0,0)$ and $Y=(0,0,1,0)$ be two spatial directions of one rest frame. Compare those same tangent vectors for an observer of four-velocity $U=\Gamma(1,\beta_x,\beta_y,\beta_z)$, with light speed set to $1$. Orthogonal projection onto that observer's rest space gives spatial Gram entries $h_U(X,Y)=g(X,Y)+g(U,X)g(U,Y)$. Thus the measured spatial angle satisfies
+
+$$
+\cos\theta_U=\frac{\Gamma^2\beta_x\beta_y}
+ {\sqrt{(1+\Gamma^2\beta_x^2)(1+\Gamma^2\beta_y^2)}} .
+$$
+
+It stays right exactly when $\beta_x\beta_y=0$. At fixed speed $\beta$, the largest possible absolute cosine is $\beta^2/(2-\beta^2)$, attained by a boost in the plane with equal absolute components. Indeed, with the sum of the squared planar components fixed, their product is largest when they are equal, and the resulting maximum increases with that sum. For $(\beta_x,\beta_y,\beta_z)=(2/3,2/3,0)$ one obtains $\Gamma=3$ and $\cos\theta_U=4/5$. Retaining the two temporal projections as well as the spatial Gram entry recovers the invariant $g(X,Y)=0$. This local comparison specifies a Lorentzian metric and the projection used by each observer. The round spinor arc construction alone supplies spatial angle data in its chosen frame.
+
+Do the same round arcs fix the transport of a frame? On the AXIOM-Ω unit-quaternion model, require a smooth affine connection invariant under both left and right translations. In the left translation frame, every such connection on left-invariant vector fields has the form $\nabla^\lambda_XY=\lambda[X,Y]$ for a real $\lambda$. Conjugations act as all rotations of the three-dimensional imaginary tangent space, so the bilinear map must be rotation-equivariant. The tensor product of two vector representations contains one vector summand, in its antisymmetric part, leaving one cross-product coefficient. Each choice preserves the round metric. The term $[X,X]$ vanishes in the geodesic equation, so all choices give the same parametrized great-circle arcs. [Bi-invariant connections on Lie groups](https://arxiv.org/abs/1408.0975)
+
+Their torsion is $(2\lambda-1)[X,Y]$ and their curvature is $R(X,Y)Z=\lambda(\lambda-1)[[X,Y],Z]$. Torsion freedom selects the round Levi-Civita transport at $\lambda=1/2$. Since $S^3$ is simply connected, requiring transport along every path to depend only on its endpoints selects precisely the flat connections at $\lambda=0,1$. Group inversion exchanges left and right translations and takes $\lambda$ to $1-\lambda$. Requiring inversion also to preserve the connection again selects $\lambda=1/2$. Thus the same arc lengths and endpoint comparisons admit two flat transports with universal path independence. Inversion symmetry selects a curved frame transport that can distinguish path histories.
+
+`ARGUED` Two ordered orthogonal arcs can measure this connection. At the unit quaternion $1$, mark the perpendicular tangent directions $i,j$. Walk an angular length $a$ along $i$, parallel transport $j$ along this first leg, and walk an angular length $b$ along the transported direction. In the left translation frame the first leg sends $j$ to $e^{-\lambda ai}j e^{\lambda ai}$, so the endpoint is $q_{ij}=e^{(1-\lambda)ai}e^{bj}e^{\lambda ai}$. Every connection gives the same radial reading $\Re q_{ij}=\cos a\cos b$. For $0<b<\pi$, signed AXIOM-Ω comparisons with the calibrated axes $j,k$ recover a phase,
+
+$$
+\frac{j\cdot q_{ij}+\mathrm i\,k\cdot q_{ij}}{\sin b}
+=\exp\!\bigl(\mathrm i(1-2\lambda)a\bigr).
+$$
+
+Here $\mathrm i$ is the complex unit used to record the two real readings. Two first-leg lengths with irrational ratio identify any real $\lambda$, since agreement would require both phase differences to be integer multiples of $2\pi$. The flat connections $\lambda=0,1$ give opposite signs to the $k$ component for $0<a<\pi$, although their radial readings coincide.
+
+Now exchange the initially marked axes and use the same small angular length $\epsilon$ on each leg. The difference of the two endpoints has $k$ component $2\sin\epsilon\,\sin((1-2\lambda)\epsilon)$, and the other components differ by at most order $\epsilon^3$. Thus requiring the quaternion chord error under exchange to be $o(\epsilon^2)$ selects precisely $\lambda=1/2$ in this family. The residual chord length then has leading term $\epsilon^3/\sqrt2$. `MODEL` The experiment needs the initial calibrated axes and a procedure that transports the second direction using the selected connection.
+
+Can the single octant test distinguish all the connections just described? Use the direct arc $1\to j$ and the two arcs $1\to i\to j$ in the unit-quaternion model. On a leg $q(t)=q(0)\exp(tX)$ the frame velocity $V$ in left coordinates obeys $V'=-\lambda[X,V]$. Write $C=\cos(\lambda\pi/2)$ and $S=\sin(\lambda\pi/2)$. End-to-end tangent transport in these coordinates is conjugation by $C-Sj$ on the direct arc and by $(C+Sk)(C-Si)$ on the broken arc. The two rotations of the tangent space agree precisely when the two conjugating quaternions agree up to sign. The $i$ and $k$ components of the broken expression force $CS=0$, and each of these possibilities gives agreement. Thus this particular frame comparison is blind to **every integer** $\lambda$.
+
+More quantitatively, let $H$ be the direct transport inverted and composed with the broken transport. The frame discrepancy is $3-\operatorname{tr}H=4[1-(C^3+S^3)^2]$. It equals $2$ for Levi-Civita transport at $\lambda=1/2$. The value $\lambda=2$ passes the octant test despite having nonzero curvature. For a fixed connection, repeating the comparison on shrinking right triangles probes transport around arbitrarily small loops. Universal agreement there forces curvature to vanish in every tangent plane and leaves only the two flat choices $\lambda=0,1$. The scale range in which the equivalence is tested therefore matters even when the observer retains the full final frame.
+
 ## Cayley calibration and transverse frame readings {#orthogonal-cayley-transverse-frames}
 
 **How sensitive is the Cayley calibration to displacement from the critical line?** For the symmetric S-arc set $R=|(\rho-1)/\rho|$, write $\rho=\sigma+i\gamma$, $u=\sigma-1/2$ and $b=\gamma^2+1/4$, with $\gamma\ne0$. The endpoint rotation difference is $\delta=-2\pi R^2/(1+R^2)$. Its exact deviation from the half-turn compensation is
