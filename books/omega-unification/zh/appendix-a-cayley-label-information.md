@@ -300,7 +300,7 @@ $$
 
 若谱源不提供符号位，可增设二值参考 $R$，使其条件均值为 $\sin(t\Gamma)$，并使信号 $Y$ 在给定同一带符号抽样后与 $R$ 条件独立。两者单独看都等概率取正负一，乘积的均值为 $\sigma H(t)$，其中由[余弦尖点公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)得 $H(t)=[1-F_\eta(2t)]/2\sim t\log(1/t)/(4W)$。此法连零点的正负号也无需读取。同样的亲和度计算给出试验数条件 $NH(t)^2\to\infty$。符号标签与这种共用抽样参考的对比度之比满足 $A(t)/H(t)\sim\log(1/t)/\pi$。
 
-`CERT` 在 $\eta=1/2$、$g=1$、$n=8$ 时，简单符号位给出 $0.44735<A(t)<0.44927$，乘积均值绝对值的最大值介于 $0.65676$ 与 $0.65773$ 之间。在此半宽下 $W=1+\gamma_{\rm E}/2-\log(4\pi)/2$。将前 $100000$ 个正纵标各放入半径为 $3\times10^{-9}$ 的区间，分别对加权正弦及其绝对值求和。剩余质量小于 $0.000956$，因此其余零点的贡献绝对值也在此界内。[Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+`CERT` 在 $\eta=1/2$、$g=1$、$n=8$ 时，简单符号位给出 $0.44735<A(t)<0.44927$，乘积均值绝对值的最大值介于 $0.65676$ 与 $0.65773$ 之间。在此半宽下，由[冻结的临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)，每对共轭零点为 $1/2\pm i\gamma$。在 $s=1$ 处，它们对配对 $\xi$ 乘积的对数导数贡献 $1/(1/4+\gamma^2)$，故 $W=\xi'(1)/\xi(1)=1+\gamma_{\rm E}/2-\log(4\pi)/2$。将前 $100000$ 个正纵标各放入半径为 $3\times10^{-9}$ 的区间，分别对加权正弦及其绝对值求和。剩余质量小于 $0.000956$，因此其余零点的贡献绝对值也在此界内。[Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
 ### 一位谱窗口标签能达到读取完整纵标的样本量级吗？ {#ou-native-right-rare-sign-window}
 
