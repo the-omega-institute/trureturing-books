@@ -28,6 +28,21 @@ $$
 在同一半径的第一象限中，分量差越小，斜率越大。端点等式给出两个旋子半径相同，等长条件和正弦、余弦的加法公式给出所需的分量差次序。完整证明由 Lean 内核检查。
 :::
 
+若两路使用同一条腿，能否用同一套有理刻度匹配总长与端点？设三腿半角正切依次为 $a,b,c$。记 $C(x)=(1-x^2)/(1+x^2)$、$S(x)=2x/(1+x^2)$，以 $\sigma=\pm1$ 记录两次同向或异向转弯。写 $C_a=C(a)$、$S_a=S(a)$，其余下标同理。三腿的端点余弦是 $T=C_a C_b C_c+\sigma S_a S_c$。等长两腿路若保留第一条外腿，其端点余弦为 $U=C_a(C_bC_c-S_bS_c)$；若保留中腿，则为 $V=C_b(C_aC_c-S_aS_c)$。
+
+::: {.theorem #thm-ou-cayley-shared-leg-gap title="共用一腿时的端点余弦差" lean="D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.shared_leg_criterion D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.equal_setting_gap"}
+设 $a,b,c\in\mathbb Q$、$0<a\le1$、$b>0$、$c\ne0$。则 $U-T=-S_c(C_aS_b+\sigma S_a)$，$V-T=-(C_b+\sigma)S_aS_c\ne0$。$U=T$ 当且仅当 $\sigma=-1$ 且 $S_a=C_aS_b$；此时存在面积为一的正有理直角三角形。对任意 $p\in\mathbb Q$，取 $a=b=c=p^{-1}$、$\sigma=-1$，令 $g(p)=U-T$，约定 $0^{-1}=0$。则 $g(p)=8p^2/(p^2+1)^3$，且对任意 $q\in\mathbb Q$、$q^2\ge p^2$，
+$$
+\frac{8}{q^2+1}\le 8-q^4g(q)\le\frac{24}{p^2+1}.
+$$
+:::
+
+::: proof
+展开两个端点差。在外腿匹配时，$t=S_b>0$、$X=1/C_a$、$Y=|C_b|$ 满足 $X^2=1+t^2$、$Y^2=1-t^2$。两条直角边 $(X+Y)/t,(X-Y)/t$ 与斜边 $2/t$ 给出所需三角形。取相同刻度时，令 $s=q^2/(1+q^2)$，则 $8-q^4g(q)=8(1+s+s^2)/(q^2+1)$，其中 $0\le s\le1$。完整证明由 Lean 内核检查。
+:::
+
+费马的面积定理排除上述有理三角形，因而排除有理刻度下的外腿精确匹配。取 $p=5$ 时两路余弦仍相差 $25/2197$；当 $|p|$ 增大，差值的四阶系数趋于 $8$。[费马的有理直角三角形定理](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
+
 这个角差也有一个全程可按分数核对的算例。取三腿角的半角正切为 $(1/18,1/21,11/24)$，两外腿伸向同侧。取两腿角的半角正切为 $(1/3,3/14)$，两条路线的总角半角正切均为 $23/39$，端点内积均为 $748/1025$。在上文的 $i,j,k$ 坐标中，从两路共同的初始单位指针 $j$ 出发。两腿路线选取端点两侧的两个镜像折点时，与三腿路线的终端指针弦距平方分别为 $17056900/1895470369$ 和 $1764/48841$。两种镜像都能分辨。[有理顶点与逐腿输运](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314121004) · [用闭合路径的球面面积核对弦距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314184348)
 
 逐腿相加的时钟给出更小的信号。令 $P=c^2\cos(5b)$，三腿累加钟减端点钟为 $\log(H/P)=\log(1+\sigma\tan^2 b/\cos(5b))=\sigma b^2+O(b^4)$。当这项钟差趋于零时，随路输运的切向读数绝对值仍相差一。[路线构造与有限高度校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7311543372)

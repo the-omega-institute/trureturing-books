@@ -28,6 +28,21 @@ Let $s=(x,y)$ and $t=(u,v)$ satisfy $x,u>0$, $y,v\ge0$, and $x^2+y^2=u^2+v^2$. T
 On a common circle in the first quadrant, a smaller component difference gives a larger slope. The endpoint identity gives equal radii for the two spins. The length constraint and the sine and cosine addition formulas order the component differences. The full proof is checked by the Lean kernel.
 :::
 
+Can two routes that share a leg match both total length and endpoint with rational controls? Let $a,b,c$ be the half-angle tangents of the three legs, in order. Write $C(x)=(1-x^2)/(1+x^2)$, $S(x)=2x/(1+x^2)$ and use $\sigma=+1$ for like turn signs, $\sigma=-1$ for opposite signs. Abbreviate $C(a),S(a)$ to $C_a,S_a$ and use the same convention for $b,c$. The three-leg endpoint cosine is $T=C_a C_b C_c+\sigma S_a S_c$. The two-leg route of the same length has cosine $U=C_a(C_bC_c-S_bS_c)$ if it retains the first outer leg, or $V=C_b(C_aC_c-S_aS_c)$ if it retains the middle leg.
+
+::: {.theorem #thm-ou-cayley-shared-leg-gap title="Endpoint cosine gaps with one shared leg" lean="D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.shared_leg_criterion D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.equal_setting_gap"}
+Let $a,b,c\in\mathbb Q$ satisfy $0<a\le1$, $b>0$ and $c\ne0$. Then $U-T=-S_c(C_aS_b+\sigma S_a)$ and $V-T=-(C_b+\sigma)S_aS_c\ne0$. The equality $U=T$ holds exactly when $\sigma=-1$ and $S_a=C_aS_b$. Such a match yields a right triangle of positive rational side lengths and area one. For any $p\in\mathbb Q$, take $a=b=c=p^{-1}$ and $\sigma=-1$, with $0^{-1}=0$, and let $g(p)=U-T$. Then $g(p)=8p^2/(p^2+1)^3$, and for any $q\in\mathbb Q$ with $q^2\ge p^2$,
+$$
+\frac{8}{q^2+1}\le 8-q^4g(q)\le\frac{24}{p^2+1}.
+$$
+:::
+
+::: proof
+Expand both endpoint differences. At an outer-leg match, $t=S_b>0$, $X=1/C_a$ and $Y=|C_b|$ satisfy $X^2=1+t^2$ and $Y^2=1-t^2$. The rational legs $(X+Y)/t,(X-Y)/t$ and hypotenuse $2/t$ give the required triangle. For the equal setting, put $s=q^2/(1+q^2)$. The deficit is $8-q^4g(q)=8(1+s+s^2)/(q^2+1)$ with $0\le s\le1$. The full proof is checked by the Lean kernel.
+:::
+
+Fermat's right-triangle theorem excludes the rational triangle and hence an exact outer-leg match with rational controls. At $p=5$ the endpoint cosines differ by $25/2197$. As $|p|$ grows, $p^4g(p)$ tends to $8$. [Fermat's rational right-triangle theorem](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
+
 For an example that can be checked with fractions throughout, take three legs whose half-angle tangents are $(1/18,1/21,11/24)$, with the outer legs on the same side. Match them with two legs whose half-angle tangents are $(1/3,3/14)$. Both paths have total half-angle tangent $23/39$ and endpoint inner product $748/1025$. Start both with the unit pointer $j$ in the $i,j,k$ coordinates above. The two mirror choices for the one-turn join give squared chord distances $17056900/1895470369$ and $1764/48841$ from the pointer carried along three legs. Either choice gives a detectable difference in exact readings. [Rational vertices and leg-by-leg transport](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314121004) · [Independent check by the enclosed spherical area](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314184348)
 
 The clock that sums the three leg readings gives a smaller signal. Put $P=c^2\cos(5b)$. Its excess over the endpoint clock is $\log(H/P)=\log(1+\sigma\tan^2 b/\cos(5b))=\sigma b^2+O(b^4)$. Thus the scalar from the carried tangent retains a unit separation even as the clock discrepancy tends to zero. [Route construction and finite-height calibration](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7311543372)

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "178fab78ea904a08fb6ea07119e5b3da4136661c",
-  "pinned_at": "2026-12-01T19:12:53Z",
+  "commit": "e99b5ba5f70c5ba4c8de8bd6f185d68491f72558",
+  "pinned_at": "2026-12-01T19:50:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14100,6 +14100,32 @@
       "statement_id": "sha256:543186071db0cc0eef579cbd4969a4847cf4e44ff72fca5e2b0079c21d4973b2",
       "line": 155,
       "signature": "theorem native_coincidence_iff (length : Option ℕ) (a : ℝ) (ha : 0<a) (hb : a<Real.pi/4) : coincides length (Real.tan a) ↔ a=Real.pi/8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.equal_setting_gap": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap",
+      "name": "D5.S3.Geometry.WrappedGyroscope.CayleySharedLegGap.equal_setting_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:5e41ae46a9e548db85c0f00ced7ebd87fb9e5e40233b21ec82c75861aef62b0d",
+      "line": 119,
+      "signature": "theorem equal_setting_gap (p : ℚ) : outerEndpoint p⁻¹ p⁻¹ p⁻¹-twoEndpoint p⁻¹ p⁻¹ p⁻¹ false = 8*p^2/(p^2+1)^3 ∧ ∀ q : ℚ, p^2≤q^2 → 8/(q^2+1) ≤ 8-q^4*(outerEndpoint q⁻¹ q⁻¹ q⁻¹-twoEndpoint q⁻¹ q⁻¹ q⁻¹ false) ∧ 8-q^4*(outerEndpoint q⁻¹ q⁻¹ q⁻¹-twoEndpoint q⁻¹ q⁻¹ q⁻¹ false) ≤ 24/(p^2+1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.shared_leg_criterion": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap",
+      "name": "D5.S3.Geometry.WrappedGyroscope.CayleySharedLegGap.shared_leg_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:5e41ae46a9e548db85c0f00ced7ebd87fb9e5e40233b21ec82c75861aef62b0d",
+      "line": 56,
+      "signature": "theorem shared_leg_criterion (a b c : ℚ) (same : Bool) (ha : 0<a) (ha' : a≤1) (hb : 0<b) (hc : c≠0) : outerEndpoint a b c-twoEndpoint a b c same = -cayleySin c*(cayleyCos a*cayleySin b+(if same then 1 else -1)*cayleySin a) ∧ middleEndpoint a b c-twoEndpoint a b c same = -(cayleyCos b+(if same then 1 else -1))*cayleySin a*cayleySin c ∧ middleEndpoint a b c ≠ twoEndpoint a b c same ∧ (outerEndpoint a b c=twoEndpoint a b c same ↔ same=false ∧ cayleySin a=cayleyCos a*cayleySin b) ∧ (outerEndpoint a b c=twoEndpoint a b c same → AreaOneTriangle)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
