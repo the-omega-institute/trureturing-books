@@ -146,6 +146,29 @@ $$
 
 例如取 $\eta=\pi/12$、$m=M=5\pi/12$ 与 $\epsilon=F=5\pi/24$。把得分除以同一个 $D_Q$，最优半间距约为 $0.08342298$，正弦比较给出约 $0.07590079$。最优斜率的两个分量均非零。 [分段公式、量词消去与闭式算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303318792)
 
+### 用有限报告网格与零点截断夹住得分阈值 {#ou-wrapped-fold-margin-certificate}
+
+**手工推导。** 在上述短弧条件下，$T$ 与各相位区间非空。在 $T$ 上取有限网格，覆盖半径为 $r$。逐点将 $H(\theta)$ 算到误差至多 $e$，记所得近似值的最小值为 $\widehat H$。则
+$$
+H_{\rm lo}=\max(0,\widehat H-e-2a\sin(r/2))\ \le H_*\le\
+H_{\rm hi}=\widehat H+e.
+$$
+报告角移动 $t$ 时，上面的每个相位区间端点至多移动 $t$。将原相位夹到新闭区间中，两个单位相位向量的弦距至多为 $2\sin(t/2)$。斜率的欧氏范数至多为 $a$，所以每个得分区间的上下端点至多改变 $2a\sin(t/2)$。相邻间隔的半值保有同一个界。依次比较各顺序与斜率时，这个界仍成立。对包含两端的均匀网格，$r$ 是网格间距的一半。$T$ 为单点时 $r=0$。
+
+在[同一三角窗实验](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-fold-overlap-vertical-margin)中，令 $D_Q=R_Q(2)-R_Q(-2)$，并用 $D_\infty$ 表示保留全部零点时的同一差值。窗口常数 $M,S,d,g$ 为正。把 $|\gamma|>Q$ 的读数置零，沿用原采样分布和同一个归一化 $MS$。[冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出非平凡零点的实部 $1/2$。当 $Q\ge4096$ 且 $Q>Y$ 时，由正纵坐标计数上界 $N_+(t)\le t\log t$ 分部求和，得 $\sum_{\gamma>Q}\gamma^{-4}\le4Q^{-3}((\log Q)/3+1/9)$。两项平方 sinc 窗的乘积至多为 $16/(d^2g^2|\gamma-Y|^4)$。把正负纵坐标均计入，两端余弦读数之差的绝对值至多为 $2$，所以
+$$
+|D_\infty-D_Q|\le E_Q=
+\frac{256}{MS\,d^2g^2(1-Y/Q)^4Q^3}
+\left(\frac{\log Q}{3}+\frac19\right).
+$$
+这个界用于两个固定滞后读数，随 $Q$ 的阶为 $O(\log Q/Q^3)$。
+
+设 $c>0$ 是该实验已有的割线斜率下界。全谱的同一判别阈值 $D_\infty H_*$ 落在
+$$
+[\max(4c,D_Q-E_Q)H_{\rm lo},\ (D_Q+E_Q)H_{\rm hi}]
+$$
+中。截断实验的区间为 $[D_QH_{\rm lo},D_QH_{\rm hi}]$。得分误差严格小于相应下端时，任何允许报告都可分辨路径。达到或超过上端时，存在共用报告和得分。 [网格界与固定滞后谱尾推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303685903)
+
 ## 有限精度的回返检验
 
 `ARGUED` 若标架在参考标定附近，有限精度的三条回路读数能把标架转角限制到多小？设已由独立标定确定 $R$ 的主转角 $\beta\in[0,\pi/2]$。记上述三个回路的有符号旋子弦长残差中的最大值为 $E$。在所有转角恰为 $\beta$ 的旋转中，
@@ -600,6 +623,22 @@ $$
 固定有序腿长，共同保向等距变换留下两个镜向类，由 $\chi$ 的符号区分。允许共同反射时两类合并，$|\chi|$ 仍可区分两种转弯数。固定首末参考方向时，$F\mapsto\chi$ 在算子范数下的增益恰为一，恢复行列式的增益为 $2\sin d$。两路的标量误差若各至多 $\eta$，恰在 $2\eta<|\chi|$ 时保证分离。等腿缩小为 $a$ 时，间距为 $a^2/(2\sqrt3)+o(a^2)$。例如令每腿余弦为 $3/5$，三个相继的正交余量取正取向，则 $\sin d\,\chi=32/125$，一次转弯时为零。
 
 [首末切向的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299256624) · [标架回转的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299254770)
+
+### 等弧长太极两路的连续姿态标定 {#ou-continuous-gate-tag-registration}
+
+沿用[霍普夫纤维钟的共同弧长参数](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-finite-slew)，可以在两路行进中逐帧比较完整姿态。
+
+若两路都沿标准联络水平提升，又允许读出两根有序正交有向轴，门标签能使两份记录接近多少？**MODEL。** 取同一初始纤维相位，使外半圆与 S 弧以相同平面弧长进度行进。在同一对录像中用同一枚固定双侧门。实验室按门标签选择固定的相对标架。定义 $R_K$ 为两种解释能在每个地址、每个时刻给出同一连续报告所需的最小逐份姿态误差，误差以 $SO(3)$ 主转角计，$K$ 为可用标签值数。
+
+**ARGUED。** 设 $T=q_S\bar q_O$ 为两路相对旋子的连续提升。它从 $1$ 走到 $k$，左卦 $a$ 把整条轨迹送到 $aT\bar a$，右卦消去。若所有门共用标架，则 $R_1=90^\circ$。因为轨迹有共用起点，而有些有向端点互为负值，任一标定都在某道门、某一时刻与真实相对旋子正交。若标上 $ak\bar a$ 的四种方向，逐向标定可达 $R_4=45^\circ$。[连续提升与端点中分标架](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7297675087)
+
+中间两档满足 $56.8629^\circ<R_2<56.8631^\circ$ 及 $55.8432^\circ<R_3<55.8434^\circ$。对一组门共用的单位标定 $L$，半径 $R<90^\circ$ 要求整条提升上 $L\cdot(aT\bar a)\ge\cos R$。这说明怎样排除一种标记方案：若组内几个采样旋子的凸组合长度小于 $\cos R$，就无法用一个标架覆盖它们。反过来，给每组选定一个标架，并沿水平提升的两段都验证点积下界，便可逐时取两种姿态的中分报告。第三个标签值使所需逐份误差至少降低 $1.0195^\circ$。这里同时使用了姿态的时间次序与门号，单看两条弧的终点会丢失前一项信息。[所有标签分配的下界及连续全程证书](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7297930200)
+
+**MODEL。** 若两路可各自单调校时，同一试次的弧长进度可以怎样核对？令进度寄存器同时驱动姿态和一个谱探针。用[实际零点谱钟](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection)的概率 $p_j$ 抽取正高度 $h_j$，在进度 $t\in[0,1]$ 读取存活均值 $H(t)=\sum_j p_j e^{-h_jt/h_1}$。**ARGUED。** 凸性使 $H(v)-H(v+a)$ 在末段最小。因此每份钟读数若有绝对误差 $\epsilon$，共报所容许的最大进度差 $a$ 由 $H(1-a)-H(1)=2\epsilon$ 给出，超过全程半钟差时取 $a=1$。外弧在 $SO(3)$ 中每单位进度恰转 $\pi$。将有误差的共报重新对齐到每个 S 弧时刻，逐份共报姿态的最小误差最多可比同步值降低 $\pi a/2$。取 $a=1/90$，完整零点谱的末段钟差的一半约为 $0.000995982$。逐份归一化钟误差不超过 $0.00099598$ 时，两标签与三标签的最小姿态误差仍相差超过 $0.0195^\circ$。这个保证要求钟和姿态在同一进度下制备。[进度反演、角速度及全谱误差界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298332809)
+
+同一进度也可驱动[有限带的素数二窗](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)。取 $Q=4096$，以实际零点的带符号读数 $R_Q(x)$ 校时。它在 $[-2,2]$ 上严格递增。令 $B=R_Q(2)-R_Q(-2)$，把窗心编程为 $x(t)=R_Q^{-1}(R_Q(-2)+Bt)$。此时每份窗读数若有绝对误差 $\epsilon$，两种解释能共报的进度差至多为 $2\epsilon/B$。若要求差不超过 $1/90$，这套标定可容许 $\epsilon=B/180$。任何递增的全程标定都须把 $B$ 分给九十个等进度小段，至少一段的读数增量不超过 $B/90$，故更大的误差无法保证所需分辨率。对 $3573$ 个正纵坐标及其负伴复算，$B\approx0.0042637076513$，逐份误差界约为 $2.36872647\times10^{-5}$。这个界以原始素数窗读数计量。[素数二项、最优窗心程序与有限谱复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298482544)
+
+进度寄存器也可由同一试次的门前位置直接驱动。设单位图中的外半圆和 S 弧都从左端向右端行进。两弧并集上，位置 $z\ne0$ 的共同弧长进度为 $T(z)=\arccos(-\Re z/|z|)/\pi$，在原点取 $T(0)=1/2$。当两次进度相差 $a\le1/2$ 时，两路任选真位置之间的最小弦距恰为 $\sin(\pi a)$。若测得的位置有欧氏误差 $\sigma<1/2$，可取误差圆盘内所有可行弧点的进度中点。每次的最坏进度误差恰为 $\arcsin(2\sigma)/(2\pi)$。把它送入素数二窗后，两份原始窗读数的误差各为 $\epsilon$ 时，共报允许的进度差至多为 $\arcsin(2\sigma)/\pi+2\epsilon/B$。例如位置误差为 $0.01$ 时，窗读数每份仍可容许 $1.01145\times10^{-5}$ 的误差，同时保持 $1/90$ 的进度分辨率。传感器使用已标定的门前平面图，交给姿态仪的只有进度标量。[两条弧的距离公式与位置误差预算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298589778)
 
 ## 同一原生钟时的有理求积 {#ou-app-exact-native-prefix-cubature}
 

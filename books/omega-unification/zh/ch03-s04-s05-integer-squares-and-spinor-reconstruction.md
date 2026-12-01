@@ -159,7 +159,7 @@ $$
 
 <a id="ou-guarded-addressed-state"></a>
 
-**保留地址与原始钟需要多细的状态？** `ARGUED` 在[原全有理单位核](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection)上，令 $\rho$ 为[极小圆弧体注册](appendix-a-hopf-fiber-clocks.md#ou-revolved-projective-reflection)。记 $N(q)=q\cdot q$。设等价关系 $E\subseteq\ker\rho$ 保留实际带地址转移律：等价输入对每个地址有相同的合法性与概率，合法时有相同正原始时长，且输出仍然 $E$ 等价。满足此要求的最粗关系恰为反足等价 $q'=\pm q$；在射影载体上就是相等。这里保留的是原地址，锐角守卫与原始带符号内积均不改变。
+**保留地址与原始钟需要多细的状态？** `ARGUED` 在[原全有理单位核](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection)上，令 $\rho$ 为[极小圆弧体注册](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection)。记 $N(q)=q\cdot q$。设等价关系 $E\subseteq\ker\rho$ 保留实际带地址转移律：等价输入对每个地址有相同的合法性与概率，合法时有相同正原始时长，且输出仍然 $E$ 等价。满足此要求的最粗关系恰为反足等价 $q'=\pm q$；在射影载体上就是相等。这里保留的是原地址，锐角守卫与原始带符号内积均不改变。
 
 为证明必要性，令 $\ell,r\in\{\pm1\}^3$ 为地址两侧的虚部符号三元组，$O_q$ 为归一化共轭旋转 $O_q(s)=qs\bar q/N(q)$。沿用[带标签返回层析](#square-ou-native-return-tomography)的四元数乘法，实际内积与合法时长为
 
