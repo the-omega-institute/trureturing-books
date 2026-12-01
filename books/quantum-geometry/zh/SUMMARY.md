@@ -347,6 +347,7 @@
       - [O.2.4.1 新增同行三元组的最小数](ch39-s05-s08-s04-s01-minimum-internal-additions.md)
     - [O.2.5 替代词交替偏差与对数平方界](ch39-s05-s08-s05-substitution-discrepancy.md)
     - [O.2.6 三对角局部化与开链谱距离](ch39-s05-s08-s06-open-chain-spectrum.md)
+      - [O.2.6.1 二聚体填充的体能带与链端态](ch39-s05-s08-s06-s01-dimer-bulk-bands.md)
     - [O.2.7 半填充开链的纠缠下界](ch39-s05-s08-s07-entanglement-lower-bounds.md)
     - [O.2.8 半填充开链的最大切口熵](ch39-s05-s08-s08-maximal-cut-entropy.md)
     - [O.2.9 中点熵单侧偏差的计数指数](ch39-s05-s08-s09-midpoint-tail-exponents.md)

@@ -49,6 +49,14 @@ $$
 
 若读点只能定位到相邻档距的某个比例，仍可保持四档同样清晰。设各读点实际在 $\log p+(i+b_i)h$，两种制备共用这些位置，且每个 $|b_i|\le E<1/2$。把窗口中央 $|u|\le E$ 做成高度为一的平顶，让它在 $|u|\ge1-E$ 处消失。只要 $h\le\min(\Delta_-/4,\Delta_+/9)$，窗口仍然只读到中心素数。第 $i$ 档正好落在平顶内，任何其他档离平顶中心都至少有 $1-E$，因此四个读数依旧逐项等于 $d_i$。半个档距是四个独立定位读点的锐界。允许偏移依次取半格、负半格、半格、负半格时，前两次测量落在同一点，后两次也落在同一点。四个方向量此时最多只有两个独立读数。即使额外知道首符号无偏，一般仍有不同的方向分布给出相同数据。[平顶窗、半格同读的有理算例与频带代价](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7280129512) [共同线性时漂下的反序扫描](appendix-c.md#ou-prime-reversed-clock-scans)仍可区分一对绝对位移律和有向均值相同的制备。 若固定窗宽而缩小档距 $h$，三个镜像时长档在合报中可抵消到五阶。逐档读数仍有一阶差，两个有向制备的输运距离为 $h/5$。[固定窗的五阶算例与零点截尾界](appendix-a-window-cutoffs-and-path-memory.md#ou-appc-pooled-direction-bins)
 
+**用素数 $5$ 的两次窗读数辨路（模型内算例）。** 沿最短弧连接 $i\to k$ 与 $i\to j\to k$ 各自的相邻顶点。两路以同一恒定速率行进，允许瞬时转弯，每条边的时延为 $\log2$。取 $n=(i+2j+2k)/3$，两路到达 $k$ 时给出相同的霍普夫投影平方 $\langle qkq^*,n\rangle^2=4/9$。分别在到达时和共同续行 $k\to i$ 后取一次窗读数，两次都加上 $\log(5/4)$。直达路线的标称中心依次为 $\log(5/2),\log5$，折线路线则为 $\log5,\log10$。
+
+取峰值为一的三次样条 $F_4$，窗半宽为 $d=(4/5)\log(11/10)$，每次中心可独立漂移至多 $d/4$。窗连同漂移在指数坐标中至多伸展 $11/10$ 倍。两端的窗内没有素数幂，$11$ 恰可落在末窗的零值边界上。中间的窗只读到素数 $5$。在实际窗心计算连续背景积分。由冻结的临界线定理，每个非平凡零点可写成 $1/2+i\gamma$，故零点和可用有符号纵坐标作指标。从该积分中减去按重数计入正负纵坐标的加权余弦和，得到素数幂加权分数 $A(c)=\int F_4((u-c)/d)\,d\mu(u)$，其中 $\mu$ 在 $\log m$ 的质量为 $\Lambda(m)/\sqrt m$。 [经典 RH 的冻结声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [全谱标定与样条窗](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+设每组有序记录在背景校正后共用未知偏置 $q$ 与增益 $g\in[g_0,2g_0]$，其中 $g_0>0$。校正分数乘以 $g$ 再加 $q$，观察者只收到这两个有序分数。用第二次读数减第一次，偏置消去，正号判作直达，负号判作折线。令 $m=(23/32)g_0\log5/\sqrt5$，其中 $23/32$ 是漂移区间上最小的窗值。无噪声差值的绝对值至少为 $m$。两次读数的绝对误差若各小于 $m/2$，差值保号。在 $m/2$ 处，无偏置的两组记录 $(0,m)$ 与 $(m,0)$ 可同时移到同一个中点。
+
+若只保留 $|\gamma|\le256$ 并沿用全谱权重，计数界给出每次截断误差小于 $0.019g$。因此仪器另有至多 $g_0/5$ 的逐次误差时，总误差仍小于 $0.238g_0<m/2$。 [计数界、截断误差与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302831890)
+
 ### 交换两个原生直角回路的顺序，会在哪里读到素数幂？ {#ou-native-order-prime-scan}
 
 沿用[两个直角回路的谱增益模型](appendix-a-cayley-label-information.md#ou-native-spectral-order-deficit)，固定几何构造。仪器可独立于用时改变公共增益 $g\ge0$，令两个单回路的有符号转角均为 $h\Gamma$，其中 $h=g\alpha$，$\alpha>0$ 固定。记 $u=1-a^4>0$。对以零为中心、宽度为 $\eta$ 的泊松配备，设 $D(h)=1-F_\eta(h)$。读取相对旋转的单位四元数标量部 $W$，归一化平均亏损为
@@ -245,7 +253,7 @@ $$
 
 ### 在最后一个可达素数附近，三点读数能容忍多大的钟差？ {#jump-native-clock-offset-three-readings}
 
-`MODEL` 固定 $N$，用[$N$ 个三角回路的主转角扫描显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)。记每个设置可达的最大延迟为 $S=g\min\{\pi,N\arctan(\sinh(T/(4KN)))\}$。要检验 $s_0=\log m$ 处的孤立斜率跳跃 $J=\eta\Lambda(m)/(Z\sqrt m)$，依次设定三个延迟 $s_0-d,s_0,s_0+d$。三个延迟共用未记录的钟差 $u\in[-\tau,\tau]$。设 $0\le\tau<d$、$0<s_0-d-\tau$、$s_0+d+\tau\le S$，且扩大后的区间以对数为坐标时仅含待测素数幂。要在两侧取点，尤其必须有 $2\tau<S-s_0$。
+`MODEL` 固定 $N$，用[$N$ 个三角回路的主转角扫描显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)。记每个设置可达的最大延迟为 $S=g\min\{\pi,N\arctan(\sinh(T/(4KN)))\}$。要检验 $s_0=\log m$ 处的孤立斜率跳跃 $J=\eta\Lambda(m)/(Z\sqrt m)$，依次设定三个延迟 $s_0-d,s_0,s_0+d$。三个延迟共用未记录的钟差 $u\in[-\tau,\tau]$。设 $0\le\tau<d$、$0<s_0-d-\tau$、$s_0+d+\tau\le S$，且扩大后的区间以对数为坐标时仅含待测素数幂。要在两侧取点，尤其必须有 $2\tau<S-s_0$。
 
 比较局部空窗与含指定原子的窗口。两种模型均按实际延迟使用已知的阿基米德强迫项 $B(s)=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$，两个齐次解 $e^{\pm\eta s}$ 的系数可以自由取值。对三个读数使用系数为 $Q=(1,-2\cosh(\eta d),1)$ 的线性泛函。空窗在钟差 $u$ 下给出
 $$
@@ -264,24 +272,7 @@ $$
 
 若每个采样时刻能独自发生未记录的钟差，则即使函数值完全精确，也可能出现三点都相同的读数。对原子模型，取三点均在设定时刻采样。对空窗模型，只让中点发生足够小的非零允许偏移。第一种模型的齐次读数空间为 $\ker Q$。在第二种模型中，连 $e^{\eta s}$ 的三个值都不属于该平面，因为只有中间值发生了变化。两个仿射平面的方向空间不同，故它们在 $\mathbb R^3$ 中相交。此反例使用了自由的局部齐次系数，并允许两种候选模型分别采用各自与读数相容的采样时刻。
 
-### 接近上界的净转角能把每圈钟时和两腿之差约束到什么范围？ {#jump-native-finite-clock-near-equality}
-
-`MODEL` 在[有限次三角回路扫描](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)中，记两腿的无量纲钟时为 $r_i=-\log\cos a_i$、$s_i=-\log\cos b_i$。一圈耗时 $L_i=2K(r_i+s_i)$。对 $N\ge2$，令 $X=T/(4K)$、$x_i=L_i/(4K)$、$v_i=(r_i-s_i)/2$、$\mu=X/N$，于是 $\sum_i x_i=X$、$|v_i|\le x_i$。置 $f(x)=\arctan(\sinh x)$，设 $S=Nf(\mu)\le\pi$。若测得的主转角保证 $A\ge S-\epsilon$，则任意一圈的耗时与两腿失衡量 $(x,v)$ 满足
-$$
- \arccos\frac{\cosh v}{\cosh x}+(N-1)f\!\left(\frac{X-x}{N-1}\right)\ge S-\epsilon .
-$$
-第一项是这一圈的球面盈角。由凹性，第二项是其余回路的转角之和所能达到的上界。给定该圈两腿后，令其余各圈均分总剩余钟时，每圈内两腿等长，再让各圈法向对齐。这一构造同时达到两项，其和不超过 $S\le\pi$。因此，对实测角的下界，上式给出的区域是精确的，含零长度腿的边界取作极限。[两腿钟时与球面盈角](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-rational-lag-rank)
-
-`ARGUED` 同一读数还能给出全部偏差的联合界
-$$
- \sum_i\left[\frac{(x_i-\mu)^2(x_i+2\mu)}{6\cosh^2 X}
-      +\frac{v_i^2}{2\sinh x_i}\right]\le\epsilon .
-$$
-当 $x_i=0$ 时第二项取零。因为在 $[0,X]$ 上有 $-f''(x)=\sinh(x)/\cosh^2(x)\ge x/\cosh^2 X$，函数 $f(x)+x^3/(6\cosh^2 X)$ 为凹函数。对它在 $\mu$ 处的切线界求和即得第一项。记第 $i$ 圈转角为 $\Phi_i$，则 $(\cosh v_i-1)/\cosh x_i=\cos\Phi_i-\cos f(x_i)\le(f(x_i)-\Phi_i)\tanh x_i$。用 $\cosh v_i-1\ge v_i^2/2$ 并把两种损失相加，再用 $A\le\sum_i\Phi_i$ 即得所示界。
-
-在总时间缩小、偶数 $N$ 固定时，取两腿平衡、法向对齐的各圈，将耗时交替设为 $x_i=(1\pm c)\mu$，其中 $0<c<1$ 固定。由展开 $f(x)=x-x^3/6+O(x^5)$ 得 $S-A=Nc^2\mu^3/2+O(N\mu^5)$。此时 $A/S\to1$，各圈耗时仍偏离均值固定的比例。还可直接读出 $N^{-1}\sum_i[(x_i-\mu)/\mu]^2\le3\cosh^2(X)\epsilon/(N\mu^3)$。若 $X$ 有界且 $\epsilon=o(N\mu^3)$，前述界保证各圈耗时的相对均方偏差趋于零。若 $S>\pi$，则精确达到主角 $A=\pi$ 也允许各圈耗时不等。将等时分配稍微调成不等，仍有 $\sum_i f(x_i)>\pi$。在保持法向对齐时连续调节两腿之比，即可把转角之和降到 $\pi$。
-
-`CERT` 取 $K=1$、$N=3$、$T=12$、$\epsilon=0.001$ 弧度，各圈耗时的精确可行区间两端近似为 $3.79225810$ 和 $4.20811941$。在第一个不等式中取 $v=0$，分别在 $x=1$ 的两侧二分求根即可复算。若所选一圈恰好耗时 $4$，则两腿耗时差的绝对值至多为 $2\operatorname{arcosh}[\cosh(1)\cos(f(1)-0.001)]$，约为 $0.09693177$。
+<a id="jump-native-finite-clock-near-equality"></a>[接近上界的净转角能把每圈钟时和两腿之差约束到什么范围？](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-finite-clock-near-equality)。
 
 ## C.9.7.6 离散的素数幂跳跃在什么尺度显出平滑密度？ {#readout-ou-local-prime-jump-density}
 
